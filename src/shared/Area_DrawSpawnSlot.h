@@ -20,10 +20,10 @@ MATCH void Area_DrawSpawnSlot(AreaSpawnSlot* slot) {
     angle  = 0;
     do {
         primitive = GFX_BeginPolyG3(1);
-        setXY2(primitive, screen.vx, screen.vy, screen.vx + ((radius * rcos((u16)angle)) >> 0xC), screen.vy + ((radius * rsin((u16)angle)) >> 0xC));
+        setXY2(primitive, screen.vx, screen.vy, screen.vx + FIXED_MUL(radius, rcos((u16)angle)), screen.vy + FIXED_MUL(radius, rsin((u16)angle)));
         angle += 128;
-        primitive->x2 = screen.vx + ((radius * rcos((u16)angle)) >> 0xC);
-        primitive->y2 = screen.vy + ((radius * rsin((u16)angle)) >> 0xC);
+        primitive->x2 = screen.vx + FIXED_MUL(radius, rcos((u16)angle));
+        primitive->y2 = screen.vy + FIXED_MUL(radius, rsin((u16)angle));
         core          = slot->core_shade;
         primitive->b0 = 0;
         primitive->g0 = core;

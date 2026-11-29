@@ -24,8 +24,8 @@ MATCH void GFX_DrawColorFan(s32* pos, s16 origin, s32 flags) {
         primitive = GFX_BeginPolyG3(1);
         setXY2(primitive, screen.vx, screen.vy, point.vx, point.vy);
         angle += 128;
-        point.vx      = screen.vx + (((s16)scale.vx * rcos((u16)angle)) >> 0xC);
-        point.vy      = screen.vy + (((s16)scale.vx * rsin((u16)angle)) >> 0xC);
+        point.vx      = screen.vx + FIXED_MUL((s16)scale.vx, rcos((u16)angle));
+        point.vy      = screen.vy + FIXED_MUL((s16)scale.vx, rsin((u16)angle));
         primitive->x2 = point.vx;
         primitive->y2 = point.vy;
         setRGB0(primitive, (flags & 4) << 5, (flags & 2) << 6, (flags & 1) << 7);

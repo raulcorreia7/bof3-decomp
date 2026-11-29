@@ -166,8 +166,8 @@ MATCH void func_801EF600(u8 start, u16 radius) {
         SetLineG2(line);
         SetSemiTrans(line, 1);
         g_ScratchPad.cells.halves[4] = (i & 0x1F) << 7;
-        setXY2(line, g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[0] + ((rcos(g_ScratchPad.cells.halves[4]) * radius) >> 12),
-               g_ScratchPad.cells.halves[1] + ((rsin(g_ScratchPad.cells.halves[4]) * radius) >> 12));
+        setXY2(line, g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[0] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), radius),
+               g_ScratchPad.cells.halves[1] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), radius));
         setRGB0(line, 0x80, 0x70, 0x60);
         setRGB1(line, 1, 1, 1);
         GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(LINE_G2));
@@ -203,11 +203,11 @@ MATCH void BMagic_DrawShrinkingRing(void) {
         SetLineF2(line);
         SetSemiTrans(line, 1);
         g_ScratchPad.cells.halves[4] = i << 7;
-        setXY0(line, g_ScratchPad.cells.halves[0] + ((rsin((s16)(i << 7)) * g_ScratchPad.cells.halves[2]) >> 12),
-               g_ScratchPad.cells.halves[1] + ((rcos(g_ScratchPad.cells.halves[4]) * g_ScratchPad.cells.halves[2]) >> 12));
+        setXY0(line, g_ScratchPad.cells.halves[0] + FIXED_MUL(rsin((s16)(i << 7)), g_ScratchPad.cells.halves[2]),
+               g_ScratchPad.cells.halves[1] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[2]));
         g_ScratchPad.cells.halves[4] = (i + 1) << 7;
-        line->x1                     = g_ScratchPad.cells.halves[0] + ((rsin((s16)((i + 1) << 7)) * g_ScratchPad.cells.halves[2]) >> 12);
-        line->y1                     = g_ScratchPad.cells.halves[1] + ((rcos(g_ScratchPad.cells.halves[4]) * g_ScratchPad.cells.halves[2]) >> 12);
+        line->x1                     = g_ScratchPad.cells.halves[0] + FIXED_MUL(rsin((s16)((i + 1) << 7)), g_ScratchPad.cells.halves[2]);
+        line->y1                     = g_ScratchPad.cells.halves[1] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[2]);
         setRGB0(line, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5]);
         GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(LINE_F2));
     }

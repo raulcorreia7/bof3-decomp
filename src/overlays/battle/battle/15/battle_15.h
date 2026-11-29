@@ -1154,9 +1154,7 @@ static inline void BattleSelectionDelta(s32 mode) {
     }
 
     result = g_Battle.target_record;
-    if (result->hp_change < 0) {
-        result->hp_change = 0;
-    }
+    CLAMP_MIN(result->hp_change, 0);
 }
 
 /* Set the selection flag on the chosen battler or mark the pending record,

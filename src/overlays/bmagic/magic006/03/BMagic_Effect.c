@@ -312,8 +312,8 @@ MATCH void func_801F0100(void) {
         angle_cell                              = &D_1F800008;
         *angle_cell                             = phase << 9;
         actor                                   = g_Battle.selected_actor;
-        SELF(PartyMember)->pos.x.fixed          = actor->pos.x.fixed + ((rcos((s16)(phase << 9)) * 0xC000) >> 12);
-        (work = SELF(PartyMember))->pos.y.fixed = actor->pos.y.fixed + ((rsin(*angle_cell) * 0xC000) >> 12);
+        SELF(PartyMember)->pos.x.fixed          = actor->pos.x.fixed + FIXED_MUL(rcos((s16)(phase << 9)), 0xC000);
+        (work = SELF(PartyMember))->pos.y.fixed = actor->pos.y.fixed + FIXED_MUL(rsin(*angle_cell), 0xC000);
         work->pos.z.fixed                       = actor->pos.z.fixed;
         work->unk_09                            = 0;
         SELF(PartyMember)->timer                = 4;

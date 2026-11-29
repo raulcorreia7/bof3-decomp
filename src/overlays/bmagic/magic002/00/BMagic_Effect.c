@@ -78,8 +78,8 @@ MATCH void func_801EF030(s32 x, s32 y, u16 radius, s32 phase) {
 
     for (i = 0; i < 6; i++) {
         angle        = (i << 12) / 6 + (u16)phase;
-        points[i].vx = x + ((rsin(angle) * radius) >> 12);
-        points[i].vy = y + ((rcos(angle) * radius) >> 12);
+        points[i].vx = x + FIXED_MUL(rsin(angle), radius);
+        points[i].vy = y + FIXED_MUL(rcos(angle), radius);
     }
     tpage = GetTPage(0x3C0, 0x100, 0, 0);
     GFX_ADD_DRAW_MODE(tpage);

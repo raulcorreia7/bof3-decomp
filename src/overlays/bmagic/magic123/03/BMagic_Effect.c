@@ -113,7 +113,7 @@ MATCH void func_801EF28C(void) {
 
     SELF(PartyMember)->param.unk_0B++;
     angle                        = &g_ScratchPad.cells.halves[2];
-    *angle                       = SELF(PartyMember)->unk_14 + ((rsin((SELF(PartyMember)->param.unk_0B & 0x3F) << 6) * 128) >> 12);
+    *angle                       = SELF(PartyMember)->unk_14 + FIXED_MUL(rsin((SELF(PartyMember)->param.unk_0B & 0x3F) << 6), 128);
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_0C;
     SELF(PartyMember)->screen_x.value += FIXED_MUL(rsin(*angle), g_ScratchPad.cells.halves[0]);
     SELF(PartyMember)->screen_y.value += FIXED_MUL(rcos(*angle), g_ScratchPad.cells.halves[0]);

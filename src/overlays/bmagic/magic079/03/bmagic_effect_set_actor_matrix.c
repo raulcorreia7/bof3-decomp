@@ -173,7 +173,7 @@ MATCH void func_801EF458(void) {
     tick                         = SELF(PartyMember)->param.unk_0B << 1;
     g_ScratchPad.cells.halves[2] = 0;
     *angle                       = tick;
-    sway.vx                      = (3 * rsin((g_FrameCount & 0x3F) << 6)) >> 12;
+    sway.vx                      = FIXED_MUL(3, rsin((g_FrameCount & 0x3F) << 6));
     g_ScratchPad.cells.halves[6] = SELF(PartyMember)->timer & 0xF;
     if (SELF(PartyMember)->header.step >= 2) {
         g_ScratchPad.cells.halves[4] = D_801F02DC[g_ScratchPad.cells.halves[6]];
@@ -191,7 +191,7 @@ MATCH void func_801EF458(void) {
         g_ScratchPad.cells.halves[2] = -(ring * 40);
         sway2.vx                     = sway.vx;
         swing                        = 3 * rsin(((g_FrameCount + ring) & 0x3F) << 6);
-        sway.vx                      = (swing * ring) >> 12;
+        sway.vx                      = FIXED_MUL(swing, ring);
         g_ScratchPad.cells.halves[1] = g_ScratchPad.cells.halves[0];
         g_ScratchPad.cells.halves[5] = g_ScratchPad.cells.halves[4];
         g_ScratchPad.cells.halves[6] = (SELF(PartyMember)->timer + ring) & 0xF;

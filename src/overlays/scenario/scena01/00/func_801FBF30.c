@@ -151,9 +151,7 @@ MATCH void func_801FBF30(void) {
             }
             if (g_ScriptVars[3] == 0x19) {
                 if ((g_UIWindowChannel & FRONTEND_FLAG_CONFIRM) != 0u) {
-                    g_ScriptVars[1] = 0;
-                    g_ScriptVars[2] = 0;
-                    g_ScriptVars[3] = 0;
+                    SCRIPT_VARS_CLEAR_EXCEPT_CHOICE();
                     Game_ClearScriptActive();
                     SCENARIO_RETURN_TO_START();
                     SYS_SetFlag(g_SceneFlags, 0x3D);

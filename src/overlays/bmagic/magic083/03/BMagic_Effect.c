@@ -492,10 +492,10 @@ MATCH void BMagic_SetXFixed(s32 radius) {
         poly = (POLY_G3*)g_GfxPrimCursor;
         SetPolyG3(poly);
         SetSemiTrans(poly, 1);
-        setXY3(poly, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, SELF(PartyMember)->screen_x.value + ((rsin(i << 9) * g_ScratchPad.cells.halves[0]) >> 12),
-               SELF(PartyMember)->screen_y.value + ((rcos(i << 9) * g_ScratchPad.cells.halves[0]) >> 12),
-               SELF(PartyMember)->screen_x.value + ((rsin((i + 1) << 9) * g_ScratchPad.cells.halves[0]) >> 12),
-               SELF(PartyMember)->screen_y.value + ((rcos((i + 1) << 9) * g_ScratchPad.cells.halves[0]) >> 12));
+        setXY3(poly, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]),
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), g_ScratchPad.cells.halves[0]),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 9), g_ScratchPad.cells.halves[0]));
         setRGB0(poly, 0x80, 0x80, 0x80);
         setRGB1(poly, 1, 1, 1);
         setRGB2(poly, 1, 1, 1);
