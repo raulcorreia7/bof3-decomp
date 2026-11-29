@@ -323,7 +323,6 @@ extern Callback           g_PersonalActions[19];
 extern Callback           D_801CD1B0[2];
 /* D_801CD1B8 */
 extern u8                 s_EncounterStepThresholds[16];
-extern u8                 D_801CD1B9[];
 /* D_801CD1C8 */
 extern u8                 s_MenuBattlerTypes[4];
 /* D_801CD1CC */
