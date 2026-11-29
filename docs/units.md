@@ -80,7 +80,7 @@ The studio's pipeline, as the disc records it, and the target that runs each ste
 | pack each EMI from code and assets                                | `tools/disc.py rebuild` runs `bof3 emi pack` per archive                          | exists; assets are the extracted retail entries                                          |
 | master the disc                                                   | `bof3 assets import disc` patches a copy of the retail image                      | partial: system area, directories, Form 2 streams and track 2 come from the retail image |
 | one assembly file per function of a multi-function `c` row        | `tools/split.py`                                                                  | exists: `build/asm/<image>/<function>.s`, so a draft or `INCLUDE_ASM` sits inside a unit |
-| a `c` row named by its path from `src/` (`engine/sound/sound`)    | `tools/split.py`, `tools/bof3/resolve/`                                           | missing: the engine images use 758 `../` rows                                            |
+| a `c` row named by its path from `src/` (`engine/sound/sound`)    | `tools/split.py`, `tools/bof3/resolve/`                                           | exists: the 758 engine rows use it; `check-tree` rejects a `../` row                     |
 
 The ISO volume (`BREATH_OF_FIRE3`, preparer `CAPCOM CO.,LTD.`) was mastered on 1998-03-26. Every
 archive that holds code has that date, and the data-only archives keep older ones (BENEMY
@@ -147,13 +147,13 @@ bodies in address order, delete the thin wrappers and the merged files, replace 
 `tools/check_matches.py public/main` and the full `pre-push`; no `Match-Removed`, `Kept-Removed` or
 `Quality-Allowed` line.
 
-| Order | Images                                                                              | Today (files)              | After (about) |
-| ----- | ----------------------------------------------------------------------------------- | -------------------------- | ------------- |
-| 1     | boss (35, no draft)                                                                 | 771                        | 120           |
-| 2     | scenario without drafts (19), `batl_end`, `batl_ovr`                                | 300                        | 130           |
-| 3     | area without drafts (177), 30 images per PR                                         | 3,500                      | 900           |
-| 4     | images with drafts: area (26), menu (13), battle (2), bmagic (10)                   | 1,800                      | 500           |
-| 5     | `game/00`, then the executable, one engine module per PR, after the row-path change | 269 and the engine folders | 160           |
+| Order | Images                                                            | Today (files)              | After (about) |
+| ----- | ----------------------------------------------------------------- | -------------------------- | ------------- |
+| 1     | boss (35, no draft)                                               | 771                        | 120           |
+| 2     | scenario without drafts (19), `batl_end`, `batl_ovr`              | 300                        | 130           |
+| 3     | area without drafts (177), 30 images per PR                       | 3,500                      | 900           |
+| 4     | images with drafts: area (26), menu (13), battle (2), bmagic (10) | 1,800                      | 500           |
+| 5     | `game/00`, then the executable, one engine module per PR          | 269 and the engine folders | 160           |
 
 Files counted include data files and headers. bmagic and plchar already hold one or a few units
 per image.
@@ -170,7 +170,7 @@ src/overlays/<group>/shared/<name>.h            a body or run several images of 
 src/shared/<name>.h                             a body several groups link
 ```
 
-What goes: 1,050 thin wrapper files, about 5,500 per-function `c` rows, the 758 `../` rows, and
+What goes: 1,050 thin wrapper files, about 5,500 per-function `c` rows, and
 about 5,000 one-function files. What stays: one header per image and per module, the 494 shared
 body headers (fewer, as a recurring run becomes one header).
 

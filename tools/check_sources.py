@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 from bof3.core.io import repo_layout
-from bof3.resolve.layout import read_splat
+from bof3.resolve.layout import read_splat, source_stem
 
 
 def layout_names(document: dict) -> set[str]:
@@ -90,13 +90,14 @@ def images(root: Path) -> dict[str, tuple[str, set[str]]]:
             continue
         folder = src_path.removeprefix("src/")
         layout = splat.relative_to(root).as_posix()
-        # A row named for a file in another folder (``../sound/SND_Init``) claims it there.
+        # A row named for a file in another folder (``engine/sound/SND_Init``) claims it there.
         home = set()
         for name in layout_names(document):
             if "/" not in name:
                 home.add(name)
                 continue
-            other, stem = os.path.split(os.path.normpath(os.path.join(folder, name)))
+            path = source_stem(f"src/{folder}", name).removeprefix("src/")
+            other, stem = os.path.split(path)
             found.setdefault(other, (layout, set()))[1].add(stem)
             add_included(root, found, layout, other, {stem})
         names = home | found.get(folder, (layout, set()))[1]
