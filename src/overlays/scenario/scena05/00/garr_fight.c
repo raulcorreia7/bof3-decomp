@@ -1,4 +1,4 @@
-/* scena05: one object of the overlay link; its role is not known yet. */
+/* scena05: garr fight. */
 #include "scena05_00.h"
 #include "area/map.h"
 

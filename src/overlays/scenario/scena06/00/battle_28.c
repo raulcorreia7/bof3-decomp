@@ -1,4 +1,4 @@
-/* scena06: one object of the overlay link; its role is not known yet. */
+/* scena06: battle 28. */
 #include "scena06_00.h"
 #include "sys/exe.h"
 

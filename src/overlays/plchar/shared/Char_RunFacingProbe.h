@@ -1,4 +1,4 @@
-/* Counts down the work timer at +0x0A; at zero it marks the field actor one facing step ahead and probes that route cell, then its right and lower neighbours when the position is off the cell grid, with PlChar_ProbeCellSpawn, and advances the step. A statement macro: each image names its function. */
+/* Counts down the work timer at +0x0A, then probes the route cell one facing step ahead. A statement macro: each image names its function. */
 #define CHAR_RUN_FACING_PROBE()                                                                     \
     {                                                                                               \
         s32 x;                                                                                      \

@@ -10,14 +10,14 @@ segments:
       - [0x0, .data, D_801F6C00]
       - [0x4, .rodata, scene_modes]
       - [0x78, .rodata, D_801F6C78]
-      - [0x7C, .rodata, 4ADC]
+      - [0x7C, .rodata, fairy_village_dolphin]
       - [0x98, .rodata, D_801F6C98]
-      - [0x9C, .rodata, 4D14]
+      - [0x9C, .rodata, battle_30]
       - [0xD0, .rodata, D_801F6CD0]
       - [0xD4, .rodata, scenario_triggers]
       - [0x1CC, c, scene_modes]
-      - [0x4ADC, c, 4ADC]
-      - [0x4D14, c, 4D14]
+      - [0x4ADC, c, fairy_village_dolphin]
+      - [0x4D14, c, battle_30]
       - [0x56D0, c, scenario_triggers]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data

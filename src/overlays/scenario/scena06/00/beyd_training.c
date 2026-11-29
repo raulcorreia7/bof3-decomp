@@ -1,4 +1,4 @@
-/* scena06: one object of the overlay link; its role is not known yet. */
+/* scena06: beyd training. */
 #include "scena06_00.h"
 #include "area/map.h"
 #include "menu/gameui.h"
