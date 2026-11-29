@@ -40,14 +40,12 @@ ASSERT_SIZE(CommuSelectionPair, 0x2);
 
 /* A piece of the fairy screens: the texture position and size, then the palette column and row. */
 typedef struct FairyPiece {
-    u8 u;
-    u8 v;
-    u8 w;
-    u8 h;
-    u8 clut_x;
-    u8 clut_y;
+    UvRect uv;
+    u8     clut_x;
+    u8     clut_y;
 } FairyPiece;
 
+ASSERT_OFFSET(FairyPiece, clut_x, 0x4);
 ASSERT_SIZE(FairyPiece, 0x6);
 
 /* The caption rows of g_FairyMenuText the room type list takes before the option lists. */
@@ -63,10 +61,8 @@ ASSERT_OFFSET(CommuTypeRows, first, 0x0);
 ASSERT_OFFSET(CommuTypeRows, count, 0x1);
 ASSERT_SIZE(CommuTypeRows, 0x2);
 
-extern u16            D_80010000[];
 extern s8             D_801455C2;
 extern u8             D_801455C4;
-extern u8             D_801455C9[];
 /* The commu request slot run's byte columns: the type grid line, the cursor box
  * row and the byte the commit clears, each at the run's eight-byte row stride. */
 extern u8             D_801457A9[][8];
@@ -82,13 +78,13 @@ extern u16            g_FairyRoomMessages[];
 /* D_801D4BB8 */
 extern u16            g_FairyListMessages[10];
 /* D_801D4BCC */
-extern Callback       g_Commu01Steps[COMMU01_STEP_COUNT];
+extern Callback       g_Commu01StepRoutines[COMMU01_STEP_COUNT];
 /* D_801D4BD8 */
-extern Callback       g_Commu01Step2Steps[COMMU01_STEP2_COUNT];
+extern Callback       g_Commu01Step2StepRoutines[COMMU01_STEP2_COUNT];
 /* D_801D4BE4 */
-extern Callback       g_Commu01MoveSteps[];
+extern Callback       g_Commu01MoveStepRoutines[];
 /* D_801D4BEC */
-extern Callback       g_Commu01Step2Sub1Steps[COMMU01_STEP2_SUB1_COUNT];
+extern Callback       g_Commu01Step2Sub1StepRoutines[COMMU01_STEP2_SUB1_COUNT];
 /* D_801D4C04 */
 extern u8             g_FairyListOptionTypes[12];
 /* D_801D4C10 */

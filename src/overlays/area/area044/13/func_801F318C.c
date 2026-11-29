@@ -7,7 +7,7 @@ MATCH void func_801F318C(u8 facing, u8 actor_index) {
     s8     slot;
     s32    step_y;
 
-    g_PartyActors[actor_index].vx    = ((Offset2*)g_FacingSteps)[facing].x >> 2;
+    g_PartyActors[actor_index].vx    = ((Offset2*)g_FacingStepOffsets)[facing].x >> 2;
     step_y                           = g_FacingStepY[facing * 2];
     g_PartyActors[actor_index].vz    = 0;
     g_PartyActors[actor_index].timer = 0x20;

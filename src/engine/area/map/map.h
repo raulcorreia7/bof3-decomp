@@ -14,6 +14,8 @@ typedef struct SpriteCell {
     u8 v;    /* 0x04 */
 } SpriteCell;
 
+ASSERT_SIZE(SpriteCell, 0x5);
+
 /* The 0xC-byte panel sort rows at 0x80147CFC: func_8015AD00 fills one row per
  * quad, Area_DrawGridActors walks the list, and MATH_SwapVectors swaps two rows. The
  * list's second row starts at 0x80147D08 and the depth word at 0x80147D0C, so

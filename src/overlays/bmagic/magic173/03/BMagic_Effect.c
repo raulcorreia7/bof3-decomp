@@ -49,7 +49,7 @@ MATCH void BMagic_IntimidateInit(void) {
 
 /* func_801EEE34 */
 MATCH void BMagic_IntimidateStreakUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicIntimidateStreakSteps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicIntimidateStreakStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->unk_04 != 0) {
         if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
             BMagic_IntimidateDrawStreakNarrow();
@@ -344,7 +344,7 @@ MATCH void BMagic_IntimidateDrawStreakWide(void) {
 /* func_801F0488 */
 MATCH void BMagic_IntimidateImpactUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicIntimidateImpactSteps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicIntimidateImpactStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Battle_ProjectRange();
         BMagic_IntimidateDrawImpactBurst();

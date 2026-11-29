@@ -26,6 +26,8 @@ typedef struct Area106Corner {
     u8 depth;
 } Area106Corner;
 
+ASSERT_SIZE(Area106Corner, 0x3);
+
 extern Area106Corner D_801F3EE8[][4];
 extern u8            D_801F3F18[];
 extern u32           D_801F3F20[];

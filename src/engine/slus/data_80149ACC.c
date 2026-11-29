@@ -1,6 +1,6 @@
 #include "slus.h"
 
-const MessageSteps g_UIMessageSteps = {{
+const MessageStepRoutines g_UIMessageStepRoutines = {{
     UI_MessageAnswerSet0,
     UI_MessageAnswerSet1,
     UI_MessageAnswerSet2,

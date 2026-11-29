@@ -8,7 +8,7 @@ MATCH void func_801AC1DC(s32* out, u8 selector) {
     u16     world;
 
     PushMatrix();
-    setVector(&rot, SELF(Actor)->angle_x, SELF(Actor)->angle_y, SELF(Actor)->angle_z);
+    setVector(&rot, SELF(Actor)->angle.x, SELF(Actor)->angle.y, SELF(Actor)->angle.z);
     RotMatrix(&rot, &matrix);
     trans.vz = 0;
     trans.vy = 0;

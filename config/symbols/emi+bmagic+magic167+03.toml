@@ -15,6 +15,6 @@ BMagic_DispatchEffectMode = { addr = 0x801EF2D8, type = "func", source = "Runs t
 Effect_CountUpAndStep = { addr = 0x801EF3C0, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 16 in magic167 (Last Resort)." }
 Effect_StepWhileTickUnderTwo = { addr = 0x801EF410, type = "func", source = "Advances header.step (byte 0x02) while the ticker (byte 0x0B) of battler g_BattleEffectBattler is under 2 in magic167 (Last Resort)." }
 Effect_TickOnTimerZero = { addr = 0x801EF454, type = "func", source = "Counts the effect timer (byte 0x09) down by 1 per frame; at zero lowers the ticker (byte 0x0B) of battler g_BattleEffectBattler and clears the effect in magic167 (Last Resort)." }
-g_BMagicEffectModes = { addr = 0x801F08B0, source = "Handlers of magic167 (Last Resort), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeRoutines = { addr = 0x801F08B0, source = "Handlers of magic167 (Last Resort), run by header.mode (byte 0x01)." }
 D_801F08B8 = { addr = 0x801F08B8, source = "Step handlers of magic167, run by header.step (byte 0x02) from func_801EF31C." }
 D_801F08C4 = { addr = 0x801F08C4, source = "Step handlers of magic167, run by header.step (byte 0x02) from func_801EF9B8." }

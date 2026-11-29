@@ -5,7 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* The effects the task spawns: header.mode picks the routine g_BMagicEffectModes runs. */
+/* The effects the task spawns: header.mode picks the routine g_BMagicEffectModeRoutines runs. */
 typedef enum BMagicWhelpBreathEffectMode {
     BMAGIC_WHELP_BREATH_EFFECT_STREAM,
     BMAGIC_WHELP_BREATH_EFFECT_ACTOR
@@ -25,7 +25,7 @@ typedef enum BMagicWhelpBreathActor {
 #define BMAGIC_WHELP_BREATH_GROWN     1
 
 /* D_801F0CB0 */
-extern Callback g_BMagicWhelpBreathStreamSteps[];
+extern Callback g_BMagicWhelpBreathStreamStepRoutines[];
 
 /* D_801F0CE4: the offset of each of the three rows of puffs from an enemy, in 16.16. */
 extern Pos3 g_BMagicWhelpBreathPuffOffsets[];
@@ -54,6 +54,6 @@ void BMagic_WhelpBreathDrawShade(void);
 void BMagic_WhelpBreathDrawShadeWedge(void);
 
 /* D_801F0CC4 */
-extern Callback BMagic_Steps[];
+extern Callback BMagic_StepRoutines[];
 
 #endif

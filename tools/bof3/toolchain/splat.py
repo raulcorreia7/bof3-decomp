@@ -79,11 +79,24 @@ _ENDLABEL = re.compile(r"^endlabel\s+([A-Za-z_]\w*)\s*$")
 
 
 def _extract_functions(base: Path) -> None:
-    """Write one file per function from Splat's per-TU full-disassembly files."""
+    """Write one file per function from Splat's per-TU full-disassembly files.
+
+    A function of a multi-function unit gets the unit file's header (`macro.inc`, `.set`, the
+    section), so its file assembles alone, as the file of a one-function unit does.
+    """
     for path in sorted(base.glob("*.s")):
         lines = path.read_text(encoding="utf-8", errors="replace").splitlines(
             keepends=True
         )
+        first = next(
+            (
+                i
+                for i, line in enumerate(lines)
+                if _NONMATCHING.match(line) or _GLABEL.match(line)
+            ),
+            0,
+        )
+        header = "".join(lines[:first])
         index = 0
         while index < len(lines):
             start = _NONMATCHING.match(lines[index]) or _GLABEL.match(lines[index])
@@ -105,7 +118,7 @@ def _extract_functions(base: Path) -> None:
             destination = base / f"{name}.s"
             if not destination.exists():
                 destination.write_text(
-                    "".join(lines[index : end + 1]), encoding="utf-8"
+                    header + "".join(lines[index : end + 1]), encoding="utf-8"
                 )
             index = end + 1
 
@@ -207,16 +220,16 @@ def _build_manifest(root: Path, target: str) -> Path:
     return path
 
 
-_ROW_NAME = re.compile(r"^(\s+- \[0x[0-9A-Fa-f]+, [.\w]+, )([./\w]+)\]", re.M)
+_ROW_NAME = re.compile(r"^(\s+- \[0x[0-9A-Fa-f]+, ([.\w]+), )([./\w]+)\]", re.M)
 _C_ROW = re.compile(r"^\s+- \[0x[0-9A-Fa-f]+, c, ([./\w]+)\]", re.M)
 
 
 def _from_common_folder(root: Path, document: dict, rows: str, options: dict) -> str:
     """Name each row of an image that takes files from other folders from their common folder.
 
-    Splat writes a row's assembly beside the source it names, so a row named ``../sound/SND_Init``
-    would leave the image's asm folder. The returned rows name ``sound/SND_Init`` and
-    ``slus/func_8014AA04`` from ``src/engine``, which ``options["src_path"]`` becomes.
+    Splat writes a row's assembly beside the source it names, so a row named ``engine/sound/SND_Init``
+    (a path from ``src/``) would leave the image's asm folder. The returned rows name ``sound/SND_Init``
+    and ``slus/func_8014AA04`` from ``src/engine``, which ``options["src_path"]`` becomes.
     """
     outside = outside_sources(document)
     if not outside:
@@ -224,11 +237,13 @@ def _from_common_folder(root: Path, document: dict, rows: str, options: dict) ->
     home = document["options"]["src_path"]
     common = os.path.commonpath([home, *map(os.path.dirname, outside)])
     prefix = os.path.relpath(home, common)
-    stems = {name for name in _C_ROW.findall(rows) if not name.startswith("../")}
+    stems = {name for name in _C_ROW.findall(rows) if "/" not in name}
 
     def rename(match: re.Match[str]) -> str:
-        name = match[2]
-        if (
+        kind, name = match[2], match[3]
+        if kind in ("c", ".rodata") and "/" in name and not name.startswith("."):
+            name = os.path.relpath(f"src/{name}", common)
+        elif (
             name.startswith("../")
             or name in stems
             or (root / home / f"{name}.c").is_file()

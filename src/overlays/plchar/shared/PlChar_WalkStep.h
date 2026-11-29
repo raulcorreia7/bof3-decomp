@@ -16,8 +16,8 @@ MATCH void PlChar_WalkStep(void) {
             }
         }
     }
-    x    = SELF(Actor)->pos.x.fixed + g_FacingSteps[SELF(Actor)->direction].x;
-    y    = SELF(Actor)->pos.y.fixed + g_FacingSteps[SELF(Actor)->direction].y;
+    x    = SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[SELF(Actor)->direction].x;
+    y    = SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[SELF(Actor)->direction].y;
     dist = Area_HeightRead(x, y) - COORD_INT(SELF(Actor)->pos.z);
     Area_HeightReadStep(x, y, SELF(Actor)->direction);
     if (SP_REF(u8, 0x0u) != 0 && dist >= 65) {
@@ -25,14 +25,14 @@ MATCH void PlChar_WalkStep(void) {
         SELF(Actor)->header.step++;
     } else {
         SELF(Actor)->unk_2B = 1;
-        x                   = SELF(Actor)->pos.x.fixed + g_FacingSteps[FACING_RIGHT].x;
-        y                   = SELF(Actor)->pos.y.fixed + g_FacingSteps[FACING_RIGHT].y;
+        x                   = SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[FACING_RIGHT].x;
+        y                   = SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[FACING_RIGHT].y;
         dist                = Area_HeightReadStep(x, y, FACING_RIGHT);
         if (SP_REF(u8, 0x0u) != 0 && dist >= 65 && COORD_INT(SELF(Actor)->pos.z) < Area_HeightRead(x, y)) {
             SELF(Actor)->unk_2B = 0;
         }
-        x    = SELF(Actor)->pos.x.fixed + g_FacingSteps[FACING_DOWN].x;
-        y    = SELF(Actor)->pos.y.fixed + g_FacingSteps[FACING_DOWN].y;
+        x    = SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[FACING_DOWN].x;
+        y    = SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[FACING_DOWN].y;
         dist = Area_HeightReadStep(x, y, FACING_DOWN);
         if (SP_REF(u8, 0x0u) != 0 && dist >= 65 && COORD_INT(SELF(Actor)->pos.z) < Area_HeightRead(x, y)) {
             SELF(Actor)->unk_2B = 0;

@@ -10,7 +10,7 @@ MATCH void Actor_RunFlee(Actor* entity) {
     u8     param;
 
     saved = SELF(Actor)->direction;
-    g_ActorPaceSteps[SELF(Actor)->header.step](entity, 0, 1);
+    g_ActorPaceStepRoutines[SELF(Actor)->header.step](entity, 0, 1);
     if (SELF(Actor)->timer != 0) {
         Area_SetXFixed(entity);
         return;
@@ -21,7 +21,7 @@ MATCH void Actor_RunFlee(Actor* entity) {
         if (mode == 0) {
             return;
         }
-        if (g_ActorPaceSteps[SELF(Actor)->header.step](entity, param, 2) != 0) {
+        if (g_ActorPaceStepRoutines[SELF(Actor)->header.step](entity, param, 2) != 0) {
             value = ((s32 (*)(Actor*))Actor_PickFleeFacing)(entity);
             if (SELF(Actor)->timer != 0) {
                 entity->unk_7B = (RANDOM_MASK(3) + 3);
@@ -30,7 +30,7 @@ MATCH void Actor_RunFlee(Actor* entity) {
             value = 0xFF;
         }
     } else {
-        g_ActorPaceSteps[SELF(Actor)->header.step](entity, param, 2);
+        g_ActorPaceStepRoutines[SELF(Actor)->header.step](entity, param, 2);
         value = ((s32 (*)(Actor*, s32))Actor_PickFacingByLeaderDistance)(entity, 1);
         entity->unk_7B -= 1;
     }

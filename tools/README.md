@@ -33,7 +33,7 @@ as `+`. Run each Python tool with `.venv/bin/python tools/<name>.py` or directly
 | Write the seed bundle of one function    | `tools/seed.py <target>@<func>`                                          | [m2c sweep](#m2c-sweep)                                   |
 | Find twins in one image                  | `bin/coddog match <target> <func> -t 0.95`                               | [coddog](../docs/toolchain.md#coddog)                     |
 | Find repeated C bodies in the source     | `ripwire src --clones`                                                   | `--help`                                                  |
-| Rename a function or global everywhere   | `tools/symbol.py rename OLD NEW` (an address name: `--image <target> --local`); its layout rows and unit file follow | [rename steps](../docs/naming.md#rename-steps)  |
+| Rename a function or global everywhere   | `tools/symbol.py rename OLD NEW` (an address name: `--image <target> --local`); its layout rows and unit file follow, unless the unit holds other functions: it keeps its name | [rename steps](../docs/naming.md#rename-steps)  |
 | Rename parameters                        | `tools/symbol.py params <func> old=new ...`                              | same                                                      |
 | Rank units to name first                 | `tools/symbol.py refs src/<path>`                                        | same                                                      |
 | Find the symbol and member at an address | `tools/symbol.py at <target> 0x<ADDR>`                                   | [lookup](#lookup)                                         |
@@ -138,7 +138,7 @@ a tree with uncommitted changes fails before any check runs. `BASE_REF` defaults
 | `check-headers` | a public header does not compile alone                                                  | compiler   |
 | `objdiff`       | a unit has no compiled object, or the objdiff project cannot be written (about 30 s)   | disc       |
 | `check-plain`   | a source does not build as plain C                                                      | compiler   |
-| `check-tree`    | an added line has a register pin, decompiler local, stack name, task offset, m2c macro, raw address, duplicate prototype, wrong header guard or shared body; a prototype differs from its definition without a `sig-kept:` note; a tracked file is game data or over 1 MiB, a relative include or import, an old-style (K&R) definition, or an enum member | none |
+| `check-tree`    | an added line has a register pin, decompiler local, stack name, task offset, m2c macro, raw address, duplicate prototype, wrong header guard or shared body; a prototype differs from its definition without a `sig-kept:` note; a tracked file is game data or over 1 MiB, a relative include or import, a `../` splat row, an old-style (K&R) definition, or an enum member | none |
 | `externs`       | a `.c` file gains an `extern` line                                                      | none       |
 | `check-asm`   | there are more `INCLUDE_ASM` lines than at the base ref, in total or in one image       | none       |
 | `format-check`  | C, Python, TOML or Markdown differs from the formatter                                  | none       |
@@ -147,7 +147,7 @@ a tree with uncommitted changes fails before any check runs. `BASE_REF` defaults
 | `typeloss`      | a rename, move or retype weakens a type                                                 | none       |
 | `markers`       | a definition in `src/` lacks exactly one status marker, a change adds a `NON_MATCHING` draft with no `config/attempts.jsonl` object, or an `attempts.jsonl` row carries other keys or another key order | none |
 | `drafts`        | a `.c` file the change touches holds a `NON_MATCHING` draft that does not compile with `-DNON_MATCHING` | compiler   |
-| `names`         | a new name carries an 8-digit address, a listed legacy one is gone, an added line names a parameter `argN`, or a changed image keeps an address-named layout row for a named symbol | none |
+| `names`         | a new name carries an 8-digit address, a listed legacy one is gone, an added line (not one the change also removes, as when files fold into one unit) names a parameter `argN`, or a changed image keeps an address-named layout row for a named symbol | none |
 | `addrs`         | a symbol address that `config/symbols/<image>.toml` records on `main` is gone                   | none       |
 | `kept`          | a named helper, define, global, type, member or function is lost or degraded; a `FAKE_` name may go | none       |
 | `matches`       | a function that is `MATCH` C at the base is not at an address of its image, without `Match-Removed:` | none       |
@@ -174,7 +174,7 @@ Meson, setup or another tool calls these. A contributor does not run them.
 | File                                         | Job                                                                     |
 | -------------------------------------------- | ----------------------------------------------------------------------- |
 | `setup.py`, `setup.sh`, `psyq.sh`, `psyq_lib.py`, `fetch_verified.sh` | Install the toolchain and extract the disc                |
-| `split.py`, `link_symbols.py`                | Split an image and write its link script                                |
+| `split.py`, `link_symbols.py`                | Split an image (one `<function>.s` per function of a row) and write its link script |
 | `cc.py`, `psxdecomp/dmpsx.py`                | The compiler wrapper (it caches objects in `~/.cache/bof3-cc`, bounded, `--prune` and `--stats` run by hand; `BOF3_CC_CACHE=0` turns that off) and the DMPSX rewrite |
 | `objdiff_config.py`, `rzproject.py`          | Build the objdiff project and the Rizin projects                        |
 | `check_addrs.py`, `check_kept.py`, `check_matches.py`, `check_markers.py`, `check_names.py`, `check_asm.sh`, `check_externs.sh`, `check_configured.sh`, `check_plain.sh`, `check_tree.sh`, `check_enum_members.py`, `check_signatures.py` | The bodies of the `addrs`, `kept`, `matches`, `markers`, `names`, `check-asm`, `externs`, `check-headers`, `check-plain` and `check-tree` gates |

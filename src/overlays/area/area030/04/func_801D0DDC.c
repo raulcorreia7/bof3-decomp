@@ -15,5 +15,5 @@ MATCH void func_801D0DDC(void) {
         work->cursor_10     = 0xAE;
         work->handler_index = state + 1;
     }
-    Fishing_DrawHud(12, SELF(FishingState)->cursor_10);
+    Fishing_DrawHUD(12, SELF(FishingState)->cursor_10);
 }

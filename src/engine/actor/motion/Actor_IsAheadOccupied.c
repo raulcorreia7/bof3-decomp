@@ -12,9 +12,9 @@ MATCH bool Actor_IsAheadOccupied(Actor* record) {
 
     rec   = record;
     route = rec->direction & 0x7;
-    pos_x = rec->pos.x.fixed + g_FacingSteps[route].x;
+    pos_x = rec->pos.x.fixed + g_FacingStepOffsets[route].x;
     x     = pos_x;
-    pos_y = rec->pos.y.fixed + g_FacingSteps[route].y;
+    pos_y = rec->pos.y.fixed + g_FacingStepOffsets[route].y;
     y     = pos_y;
     if (Actor_FindInRange(x, y, SELF(Actor)->voice_flags.scene_flag) == -1) {
         return Game_GetPartySize(x, y, SELF(Actor)->voice_flags.scene_flag) != -1;

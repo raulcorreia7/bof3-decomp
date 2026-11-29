@@ -59,8 +59,8 @@ The glosses are in [naming: disc words](naming.md#disc-words).
 Id to path: `emi/<family>/<archive>/<slot>` lives in `src/<root>/<archive>/<slot>`, where `<root>` is
 `overlays/<family>` unless the `source_folder` table in `tools/bof3/resolve/ids.py` names another;
 `exe/slus_004_22` is `src/engine/slus` and `exe/logo` is `src/logo`.
-An engine image takes its files from several folders: a `c` row names a file outside the image folder
-by its path from that folder (`[0xC6D00, c, ../sound/SND_Init]`; `../../sound/SND_Init` in `game/00`).
+An engine image takes its files from several folders: a `c` or `.rodata` row names a file outside the image folder
+by its path from `src/` (`[0xC6D00, c, engine/sound/SND_Init]`), the same in `game/00`; a name without a folder sits in the image folder. `check-tree` rejects a `../` row.
 A system folder holds the files of both engine images, and the row says which image links a file.
 A named file lives in the module folder of its name prefix: `sys` (boot, flags, math), `input/pad`, `cd`
 (drive, `lz77`), `emi/loader`, `gfx` (palette, fade, prim), `sound` (seq, vab, xa, se), `sdk` (PsyQ
@@ -99,7 +99,8 @@ the role follows the entry's load address, which each `config/emi/**/splat.yaml`
 ### Multi-function units
 
 A `.c` file holds several functions only where one `c` row of its image's `splat.yaml` covers them
-(`BMagic_Effect.c`, offset-named files, hand-named files).
+(`BMagic_Effect.c`, offset-named files, hand-named files). The split writes `build/asm/<image>/<function>.s`
+for each of them, so a draft or an `INCLUDE_ASM` line inside the unit falls back to its own function.
 [Matching](matching.md#a-function-in-a-file-with-other-functions) describes the split.
 
 ### Translation units of an image
@@ -146,8 +147,7 @@ headers include it. A prototype that only the executable and `game/00` sources s
 view in a second block of the header, behind `ENGINE_LOCAL_DECLS`: an overlay that calls the function without
 a prototype compiles the call differently. A module whose functions are not contiguous in link order stays one unit per function
 file, or joins its neighbour where the bytes need it (`emi/loader/emi.c` holds the CD drive states of
-`cd/drive`, which interleave with the loader). A function with `INCLUDE_ASM` stays out of a unit: the
-split assembly is named for the row; `actor/ops`, `area/action` and `gfx/palette` of `game/00` also stay per function, because
+`cd/drive`, which interleave with the loader). A draft or `INCLUDE_ASM` function stays inside its unit ([multi-function units](#multi-function-units)); `actor/ops`, `area/action` and `gfx/palette` of `game/00` also stay per function, because
 their jump-table `.rodata` alternates with `.data` rows of other objects, which one unit cannot hold. `game/00` is never one unit: `"%d"` is pooled twice in its
 `.rodata`, so `Actor_DrawValueDigits` and `AreaAction_FindSmall` lie in different objects.
 

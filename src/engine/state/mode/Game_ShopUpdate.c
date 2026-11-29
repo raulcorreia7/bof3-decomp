@@ -4,7 +4,7 @@ MATCH void Game_ShopUpdate(void) {
     Callback* handlers;
     u16       state;
 
-    handlers = (Callback*)g_GameShopSteps;
+    handlers = (Callback*)g_GameShopStepRoutines;
     state    = g_GameEntrySubstate;
     handlers[state]();
 }

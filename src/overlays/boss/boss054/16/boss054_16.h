@@ -8,26 +8,20 @@
 #include "overlays/battle/battle.h"
 #include "battle/records.h"
 
-typedef struct Boss054Modes {
+typedef struct Boss054ModeRoutines {
     Callback modes[10];
-} Boss054Modes;
+} Boss054ModeRoutines;
 
-ASSERT_OFFSET(Boss054Modes, modes, 0x00);
-ASSERT_SIZE(Boss054Modes, 0x28);
+ASSERT_OFFSET(Boss054ModeRoutines, modes, 0x00);
+ASSERT_SIZE(Boss054ModeRoutines, 0x28);
 
-extern Boss054Modes D_800C1804;
+extern Boss054ModeRoutines D_800C1804;
 
-#define BOSS054_EFFECT_STEP_COUNT 3
-
-typedef struct BossEffect054Steps {
-    Callback steps[BOSS054_EFFECT_STEP_COUNT];
-} BossEffect054Steps;
-
-extern BossEffect054Steps D_800C182C;
-extern u8                 D_800C2078[];
-extern u16                D_800C2084[];
-extern Callback           D_800C2090[];
-extern Callback           D_800C20C0[];
+extern StepRoutines3 D_800C182C;
+extern u8            D_800C2078[];
+extern u16           D_800C2084[];
+extern Callback      D_800C2090[];
+extern Callback      D_800C20C0[];
 
 void func_800C18E0(s32 mode);
 void func_800C1D7C(void);

@@ -24,8 +24,8 @@ MATCH void EMI_Init(void) {
 
     *loader_state   = bootstrap_address;
     g_EmiStreamMode = 0;
-    g_CdState       = CD_STATE_IDLE;
-    g_CdSyncStatus  = 0;
+    g_CDState       = CD_STATE_IDLE;
+    g_CDSyncStatus  = 0;
     g_SndXAStreamId = 0xFFFF;
 
     do {

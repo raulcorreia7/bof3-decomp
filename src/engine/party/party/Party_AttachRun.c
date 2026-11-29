@@ -12,9 +12,9 @@ MATCH void Party_AttachRun(void) {
         work->pos.x.fixed = g_PartyActors[work->unk_18].pos.x.fixed;
         work->pos.y.fixed = g_PartyActors[work->unk_18].pos.y.fixed;
         work->pos.z.fixed = FIELD(s32, &g_PartyActors[0].pos.z.fixed, work->unk_18 * ACTOR_SIZE);
-        work->angle_x     = g_PartyActors[work->unk_18].angle_x;
-        work->angle_y     = g_PartyActors[work->unk_18].angle_y;
-        work->angle_z     = g_PartyActors[work->unk_18].angle_z;
+        work->angle.x     = g_PartyActors[work->unk_18].angle.x;
+        work->angle.y     = g_PartyActors[work->unk_18].angle.y;
+        work->angle.z     = g_PartyActors[work->unk_18].angle.z;
         func_801AC1DC(delta, FIELD(u8, g_Self, 0x1Cu));
         work = SELF(Actor);
         work->pos.x.fixed += delta[0];

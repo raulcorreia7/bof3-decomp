@@ -1,7 +1,7 @@
 #ifndef OVERLAY_AREA_SPRITE_H
 #define OVERLAY_AREA_SPRITE_H
 
-#include "common/vector.h"
+#include "common/geometry.h"
 #include "psx/psyq.h"
 
 typedef struct AreaSprite {

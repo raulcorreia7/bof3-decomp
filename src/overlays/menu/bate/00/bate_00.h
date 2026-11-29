@@ -12,7 +12,6 @@
 /* FAKE: the callers pass and read the cost as s32, the width the real prototype (u8) lacks. */
 #define Char_AbilityGetCost ((s32 (*)(s32, s32, s32))Char_AbilityGetCost)
 
-extern u8  D_80148339;
 extern u8  D_8014835F;
 extern u8  D_80148361;
 extern s16 D_80148388;
@@ -22,15 +21,10 @@ extern u8  D_80148654;
 #define g_ScenarioState (*(struct ScenarioState*)&g_ScenarioState)
 
 extern s8   D_80144DE4;
-extern u8   D_80144DF3;
-extern u8   D_80144DF4;
 extern char g_MenuStatFormat[];
 extern char g_MenuExperienceFormat[];
 extern char g_MenuExperienceBlank[];
 extern char g_MenuZennyFormat[];
-extern u8   D_80144DF5;
-extern u8   D_80144DF6;
-extern u8   D_80144DF7;
 extern s8   D_80148511;
 extern u8   D_80148656;
 extern s8   D_80148658;
@@ -74,7 +68,7 @@ extern u8   g_SaveCardPortLabelSecond[];
 /* The overlay's step and sub-step handler pools; the tables are views into one
  * callback run, selected by the shared menu step bytes. */
 /* D_801D86E0 */
-extern Callback g_MenuBateSteps[MENU_BATE_STEP_COUNT];
+extern Callback g_MenuBateStepRoutines[MENU_BATE_STEP_COUNT];
 extern s8       D_801D86F0;
 extern u8       g_MenuLabelAgility[];
 extern u8       D_801D8B18[];
@@ -87,7 +81,7 @@ extern u8       D_801D8B48[];
 extern u8       D_801D8B4C[];
 extern u8       g_MenuPortraitAtlas[];
 /* D_801D8700 */
-extern Callback g_MenuBateStep2Steps[MENU_BATE_STEP2_COUNT];
+extern Callback g_MenuBateStep2StepRoutines[MENU_BATE_STEP2_COUNT];
 extern u8       g_MenuCaptionIcon[];
 extern u8       g_MenuClockColon[];
 extern u8*      g_MenuCommandLabels[];
@@ -95,15 +89,15 @@ extern u8       g_MenuCommandRows[][5];
 extern u8*      g_ItemCategoryIds[];
 extern u8*      g_ItemCategoryCounts[];
 /* D_801D870C */
-extern Callback g_MenuBateStep2Sub0Steps[MENU_BATE_STEP2_SUB0_COUNT];
+extern Callback g_MenuBateStep2Sub0StepRoutines[MENU_BATE_STEP2_SUB0_COUNT];
 /* D_801D8718 */
-extern Callback g_MenuBateStep2Sub1Steps[MENU_BATE_STEP2_SUB1_COUNT];
+extern Callback g_MenuBateStep2Sub1StepRoutines[MENU_BATE_STEP2_SUB1_COUNT];
 /* D_801D8720 */
-extern Callback g_MenuBateStep2Sub2Steps[MENU_BATE_STEP2_SUB2_COUNT];
+extern Callback g_MenuBateStep2Sub2StepRoutines[MENU_BATE_STEP2_SUB2_COUNT];
 /* D_801D8764 */
-extern Callback g_MenuBateStep3Steps[MENU_BATE_STEP3_COUNT];
+extern Callback g_MenuBateStep3StepRoutines[MENU_BATE_STEP3_COUNT];
 /* D_801D8770 */
-extern Callback g_MenuBateStep3Sub0Steps[MENU_BATE_STEP3_SUB0_COUNT];
+extern Callback g_MenuBateStep3Sub0StepRoutines[MENU_BATE_STEP3_SUB0_COUNT];
 extern u8       D_801D8778[];
 /* D_801D893C */
 extern u8       g_MenuListTab2OffSprites[];
@@ -132,6 +126,8 @@ typedef struct BateState {
     /* The equipped item in each slot before the change. */
     u8 equipped_items[EQUIP_SLOT_COUNT];
 } BateState;
+
+ASSERT_SIZE(BateState, 0x12);
 
 extern s8        D_80148659;
 extern u8        D_801D86F8[];
@@ -178,6 +174,5 @@ extern char D_801D0C24[];
 extern char D_801D0C2C[];
 extern u8   D_801D8780[];
 extern u8   D_801D8EE0[];
-extern s32  D_801D8F0C[];
 
 #endif

@@ -7,34 +7,27 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* The twelve step callbacks at D_801EEC10, copied to the stack and indexed by the work state byte. */
-#define BMAGIC064_STEP_COUNT 12
 
-typedef struct Magic064MainSteps {
-    Callback steps[BMAGIC064_STEP_COUNT];
-} Magic064MainSteps;
-
-extern Magic064MainSteps D_801EEC10;
+extern StepRoutines12 D_801EEC10;
 
 /* The battle work image a party member's record begins with. */
 static inline BattleWorkImage* BMagic_MemberImage(PartyMember* member) {
     return (BattleWorkImage*)member;
 }
 
-#define MAGIC064_STEP_COUNT 4
+extern StepRoutines4 D_801EEC40;
+extern StepRoutines3 D_801EEC50;
+/* The five step handlers of func_801F009C, copied to the stack and run by header.step. */
+extern StepRoutines5 D_801EEC5C;
+extern StepRoutines3 D_801EEC70;
 
-typedef struct Magic064Steps {
-    Callback steps[MAGIC064_STEP_COUNT];
-} Magic064Steps;
+/* The screen offset of the ring centre from a battler, by facing. */
+extern s8 D_801F138C[][2];
 
-#define MAGIC064_SECOND_STEP_COUNT 3
+/* One sprite cell's texture coordinates: u and v of the cell in the effect's texture page. */
+typedef Pos2u Magic064SpriteUv;
 
-typedef struct Magic064SecondSteps {
-    Callback steps[MAGIC064_SECOND_STEP_COUNT];
-} Magic064SecondSteps;
-
-extern Magic064Steps       D_801EEC40;
-extern Magic064SecondSteps D_801EEC50;
-extern Magic064SecondSteps D_801EEC70;
+extern Magic064SpriteUv D_801F13A4[];
 
 /* The record D_801F28B4 points at: a ring of line segments that spreads from its centre. */
 typedef struct Magic064Ring {
@@ -59,31 +52,11 @@ ASSERT_OFFSET(Magic064Ring, inner_speed, 0x14);
 ASSERT_OFFSET(Magic064Ring, outer_speed, 0x18);
 ASSERT_SIZE(Magic064Ring, 0x1C);
 
-extern Magic064Ring* D_801F28B4;
-
 /* The 0xC0 rings; func_801F009C runs each live one through D_801F28B4. */
 #define MAGIC064_RING_COUNT 0xC0
 
-extern Magic064Ring D_801F13B4[MAGIC064_RING_COUNT];
-
-/* The five step handlers of func_801F009C, copied to the stack and run by header.step. */
-#define MAGIC064_RING_STEP_COUNT 5
-
-typedef struct Magic064RingSteps {
-    Callback steps[MAGIC064_RING_STEP_COUNT];
-} Magic064RingSteps;
-
-ASSERT_SIZE(Magic064RingSteps, 0x14);
-
-extern Magic064RingSteps D_801EEC5C;
-
-/* The screen offset of the ring centre from a battler, by facing. */
-extern s8 D_801F138C[][2];
-
-/* One sprite cell's texture coordinates: u and v of the cell in the effect's texture page. */
-typedef Pos2u Magic064SpriteUv;
-
-extern Magic064SpriteUv D_801F13A4[];
+extern Magic064Ring  D_801F13B4[MAGIC064_RING_COUNT];
+extern Magic064Ring* D_801F28B4;
 
 void func_801EF8F4(void);
 void func_801F001C(void);

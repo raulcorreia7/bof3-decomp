@@ -61,7 +61,7 @@ MATCH void BMagic_MeteorStrikeInit(void) {
 /* func_801EF048 */
 MATCH void BMagic_MeteorStrikeUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicMeteorStrikeSteps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicMeteorStrikeStepRoutines, SELF(PartyMember)->header.step);
     if ((SELF(PartyMember)->header.flags & BMAGIC_EFFECT_IN_USE) != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         Area_AddGridActor();
@@ -204,12 +204,12 @@ MATCH void BMagic_MeteorStrikeEnd(void) {
 
 /* func_801EFD84 */
 MATCH void BMagic_MeteorStrikeSlotUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicMeteorStrikeSlotModes, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicMeteorStrikeSlotModeRoutines, 1, g_Self);
 }
 
 /* func_801EFDC8 */
 MATCH void BMagic_MeteorStrikeFragmentUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicMeteorStrikeFragmentSteps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicMeteorStrikeFragmentStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         BMagic_MeteorStrikeDrawFragment();
@@ -313,7 +313,7 @@ MATCH void BMagic_MeteorStrikeDrawFragment(void) {
 
 /* func_801F04D4 */
 MATCH void BMagic_MeteorStrikeRingUpdate(void) {
-    BMAGIC_DISPATCH_AND_DRAW(g_BMagicMeteorStrikeRingSteps, BMagic_MeteorStrikeDrawRing);
+    BMAGIC_DISPATCH_AND_DRAW(g_BMagicMeteorStrikeRingStepRoutines, BMagic_MeteorStrikeDrawRing);
 }
 
 /* func_801F055C */

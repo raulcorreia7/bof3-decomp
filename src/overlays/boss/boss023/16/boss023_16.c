@@ -1,0 +1,46 @@
+/* boss023: one source file; the bytes show no boundary inside this image. */
+#include "boss023_16.h"
+
+MATCH void func_800C1804(void) {
+    SYS_DISPATCH_TASK((Callback*)&D_800C1A70, 1, g_Self);
+}
+
+MATCH void func_800C1848(void) {
+    if (SELF(Actor)->unk_05 == 3) {
+        g_BattleCurrentEnemy->script = D_800C1A4C;
+    } else {
+        g_BattleCurrentEnemy->script = D_800C1A40;
+    }
+    if (SELF(Actor)->unk_05 == 3) {
+        g_BattleCurrentEnemy->unk_E8 = D_800C1A58;
+    } else if (SELF(Actor)->unk_05 == 4) {
+        g_BattleCurrentEnemy->unk_E8 = D_800C1A60;
+    } else {
+        g_BattleCurrentEnemy->unk_E8 = D_800C1A68;
+    }
+    g_BattleCurrentEnemy->unk_E4 = func_800C1934;
+    SELF(Actor)->header.mode     = 2;
+    Script_AnimStepLoop();
+}
+
+MATCH void func_800C1934(s32 mode) {
+    D_800C1AA0[(u8)mode]();
+}
+
+MATCH void func_800C196C(void) {
+}
+
+MATCH void func_800C1974(void) {
+}
+
+MATCH void func_800C197C(void) {
+}
+
+#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+
+MATCH u8 Boss_RunBattleEvent(u32 mode) {
+    return 0;
+}
+
+#include "overlays/boss/shared/Boss_ChooseBattleEnding3.h"
+#include "overlays/boss/shared/Boss_EndBattle2.h"

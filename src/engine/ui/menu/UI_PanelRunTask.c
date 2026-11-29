@@ -6,7 +6,7 @@ MATCH void UI_PanelRunTask(void) {
     s16 value;
     u8* color;
 
-    g_UIPanelTaskSteps[g_UIPanelCurrent->state]();
+    g_UIPanelTaskStepRoutines[g_UIPanelCurrent->state]();
     func_801D50E8(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, (s16)g_UIPanelCurrent->u.message.w, 0x13, (s32)GAME_WINDOW_STYLE);
     value = (s16)g_UIPanelCurrent->u.message.id;
     if (value != 0) {

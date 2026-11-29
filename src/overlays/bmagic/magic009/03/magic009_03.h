@@ -8,15 +8,9 @@
 /* The timer reloads from the second table. */
 #define EFFECT_TIMER_RELOAD func_800B0058
 
-extern Magic004Steps D_801EEC04;
+extern StepRoutines5 D_801EEC04;
 
-#define MAGIC009_STEP_COUNT 4
-
-typedef struct Magic009Steps {
-    Callback steps[MAGIC009_STEP_COUNT];
-} Magic009Steps;
-
-extern Magic009Steps D_801EEC18;
+extern StepRoutines4 D_801EEC18;
 extern Callback      D_801EF8A4[];
 /* The per-ticker position offset func_801EF198 adds to the selected actor: x,
  * y and z in 16.16. */

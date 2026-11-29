@@ -1,0 +1,137 @@
+/* boss007: one source file; the bytes show no boundary inside this image. */
+#include "boss007_16.h"
+
+MATCH void func_800C1820(void) {
+    SYS_DISPATCH_TASK(D_800C1DA0, 1, g_Self);
+}
+
+MATCH void func_800C1864(void) {
+    Boss_StartEnemyScript(D_800C1D78, func_800C18BC, D_800C1D90);
+}
+
+MATCH void func_800C18BC(s32 mode) {
+    D_800C1DD0[(u8)mode]();
+}
+
+MATCH void func_800C18F4(void) {
+}
+
+MATCH void func_800C18FC(void) {
+}
+
+MATCH void func_800C1904(void) {
+}
+
+MATCH void func_800C190C(void) {
+    SYS_DISPATCH_TASK(D_800C1DDC, 1, g_Self);
+}
+
+MATCH void func_800C1950(void) {
+    EnemyBattler* work;
+
+    work = g_BattleCurrentEnemy;
+    EnemyBattler_SetScript(work, D_800C1D84, func_800C19B4, D_800C1D98);
+    SELF(Actor)->direction = FACING_UP_LEFT;
+    ACTOR_SET_MODE(2);
+    Script_AnimStepLoop();
+}
+
+MATCH void func_800C19B4(s32 mode) {
+    D_800C1E0C[(u8)mode]();
+}
+
+MATCH void func_800C19EC(void) {
+}
+
+MATCH void func_800C19F4(void) {
+    FIELD(u16, D_80146390, 0x4) = 0;
+}
+
+MATCH void func_800C1A04(void) {
+}
+
+#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+
+MATCH u8 Boss_RunBattleEvent(u32 mode) {
+    u8* text;
+    u8* message_state;
+
+    switch ((u8)mode) {
+        case BOSS_EVENT_RESTART_BEGIN:
+            if ((g_Battle.flags & BATTLE_STATE_REPRISAL_PENDING) && (g_Battle.target_selector == 0)) {
+                g_BattleBossFlags |= 1;
+            }
+            break;
+        case BOSS_EVENT_ACTION_START:
+            if (g_Battle.active_battler != 0) {
+                break;
+            }
+            if (g_Battle.action_type != BATTLE_ACTION_ABILITY) {
+                break;
+            }
+            if (g_Battle.action->unk_02 != ABILITY_WHELP_BREATH) {
+                break;
+            }
+            text = (u8*)&D_80149298;
+            g_BattleResult |= 4;
+            g_Game.members[0].u.turn.action_flags.value &= ~BATTLER_ACTION_DRAGON_FORM;
+            SYS_CopyString(text, (u8*)&g_Abilities[ABILITY_WHELP_BREATH], 0xC);
+            func_801DE560(1, 1, 0, 0x1E, text);
+            message_state               = (u8*)&g_BattleMessageState;
+            *message_state              = 1;
+            SP_REF(PartyMember*, 0x44u) = &g_Game.members[0];
+            Script_Select(0x2C);
+            g_BattleSelection   = 0x3C;
+            g_Battle.phase.mode = BATTLE_MODE_ROUND_END;
+            g_Battle.phase.step = 2;
+            break;
+        case BOSS_EVENT_TURN_END:
+            if (g_BattleResult & 4) {
+                g_BattleSelection--;
+                if ((u8)g_BattleSelection != 0) {
+                    return BOSS_EVENT_PENDING;
+                }
+            }
+            break;
+        case BOSS_EVENT_TICK:
+            if (g_Game.members[0].chr.hp == 0) {
+                g_Game.members[0].u.turn.action_flags.volatile_value &= ~BATTLER_ACTION_DRAGON_FORM;
+            }
+            break;
+        case BOSS_EVENT_EFFECTS_LOADED:
+            break;
+        case BOSS_EVENT_RESTART_END:
+            if (g_BattleBossFlags & 1) {
+                g_Game.members[0].u.turn.command.type   = BATTLE_ACTION_ABILITY;
+                g_Battle.action_type                    = BATTLE_ACTION_ABILITY;
+                g_Game.members[0].u.turn.command.target = BATTLE_TARGET_ENEMY_SIDE;
+                g_Battle.target_selector                = BATTLE_TARGET_ENEMY_SIDE;
+                g_Game.members[0].u.turn.command.id     = ABILITY_WHELP_BREATH;
+            }
+            break;
+        case BOSS_EVENT_BATTLE_RESET:
+            g_Game.members[0].u.turn.action_flags.value |= BATTLER_ACTION_DRAGON_FORM;
+            break;
+    }
+    return 0;
+}
+
+MATCH void Boss_ChooseBattleEnding(void) {
+    u8* result;
+
+    result = &g_BattleResult;
+    if (*result & BATTLE_RESULT_DEFEAT) {
+        g_Game.battle_order      = 6;
+        g_ScenarioState.state_04 = 6;
+        g_ScenarioState.step     = 50;
+    } else {
+        g_Game.battle_order = 2;
+        g_AreaDrawFlags     = 0;
+        *result |= BATTLE_RESULT_NO_BGM;
+        g_SndBGMId = 4;
+        g_ScenarioState.step++;
+    }
+    Battle_EndToArea();
+}
+
+#include "overlays/boss/shared/Boss_EndBattle.h"

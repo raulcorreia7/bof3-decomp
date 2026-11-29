@@ -2,5 +2,5 @@
 
 /* func_801B1AE8 */
 MATCH void Game_LeaderSwitchRun(void) {
-    g_GameLeaderSwitchSteps[SELF(Actor)->header.step]();
+    g_GameLeaderSwitchStepRoutines[SELF(Actor)->header.step]();
 }

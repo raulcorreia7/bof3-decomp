@@ -1,7 +1,8 @@
 #ifndef OVERLAY_SCENARIO_SCENA00_00_H
 #define OVERLAY_SCENARIO_SCENA00_00_H
 
-#include "common/vector.h"
+#include "common/geometry.h"
+#include "common/color.h"
 #include "overlays/scenario/scenario.h"
 #include "common/util.h"
 
@@ -161,10 +162,7 @@ extern s16* volatile D_1F800010;
 /* D_80144900 */
 /* D_80144904 */
 extern u8                D_80145518[][4];
-extern s32               D_801468A0;
 extern s32               D_801468A4;
-extern s32               D_801469EC;
-extern s32               D_801469F0;
 extern u32               D_80147B28;
 extern SceneLineColor    D_801F6C04;
 extern Callback          D_801FC980[];

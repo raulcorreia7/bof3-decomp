@@ -15,4 +15,4 @@ Effect_StepWhileTickUnderTwo = { addr = 0x801EF5EC, type = "func", source = "Adv
 Effect_TickOnTimerZero = { addr = 0x801EF630, type = "func", source = "Counts the effect timer (byte 0x09) down by 1 per frame; at zero lowers the ticker (byte 0x0B) of g_BattleEffectBattler and clears the effect in magic088 (Molasses, Tarbaby, Slow…)." }
 Effect_CountDownTimerStep = { addr = 0x801EF990, type = "func", source = "Counts the effect timer (byte 0x09) down and advances header.step (byte 0x02) at zero in magic088 (Molasses, Tarbaby, Slow…)." }
 Effect_CountUpAndStepAt32 = { addr = 0x801EF9DC, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 32 in magic088 (Molasses, Tarbaby, Slow…)." }
-g_BMagicEffectModes = { addr = 0x801F0028, source = "Handlers of magic088 (Molasses, Tarbaby, Slow…), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeRoutines = { addr = 0x801F0028, source = "Handlers of magic088 (Molasses, Tarbaby, Slow…), run by header.mode (byte 0x01)." }

@@ -21,7 +21,7 @@
 #define MENU_START_PANEL_CURSOR_FRAME 19 /* frame drawn around the cursor */
 #define MENU_START_PANEL_CURSOR       21 /* pointing-hand cursor */
 
-/* Panel modes of the start menu: the index into g_MenuStartPanelModes. Modes
+/* Panel modes of the start menu: the index into g_MenuStartPanelModeRoutines. Modes
  * whose draw helper is not yet read keep their number. */
 #define MENU_START_MODE_CHARACTER     0
 #define MENU_START_MODE_ZENNY         1
@@ -183,6 +183,8 @@ typedef struct Start08Rotation {
     s32 unk_04;
 } Start08Rotation;
 
+ASSERT_SIZE(Start08Rotation, 0x8);
+
 extern Start08Rotation D_801EC4D0[];
 
 /* One 8-byte label row: glyph count, signed x nudge (read through (s8)), then
@@ -192,6 +194,8 @@ typedef struct StartLabel {
     u8 offset_x;
     u8 text[6];
 } StartLabel;
+
+ASSERT_SIZE(StartLabel, 0x8);
 
 extern StartLabel D_801ECD24[];
 
@@ -211,19 +215,15 @@ typedef struct NameEntryLabels {
     u8 start[5];
 } NameEntryLabels;
 
+ASSERT_SIZE(NameEntryLabels, 0x14);
+
 extern u16 D_80145594[];
 
 extern u8              D_80148480;
 extern u8              D_8014849B;
-extern s8              D_801484BD;
-extern s8              D_801484BE;
-extern s8              D_801484BF;
 extern s16             D_801484C0;
 extern s16             D_801484C2;
 extern s16             D_801484CC;
-extern s8              D_801484E1;
-extern s8              D_801484E2;
-extern s8              D_801484E3;
 extern s16             D_801484E4;
 extern s16             D_801484E6;
 extern u8              D_801484EB;
@@ -240,32 +240,19 @@ extern u8              D_8014850F;          /* the panel's group first entry */
 extern u8              D_80148510;          /* the panel's group cursor */
 extern s8              D_80148511;          /* signed scalar view of the panel's drawn cursor */
 extern u8*             D_80148524;
-extern u8              D_80148531;
 extern u8              D_80148532;
 extern u8              D_80148533;
-extern u8              D_80148534;
 extern s8              D_8014854C;
-extern s8              D_8014854D;
-extern s8              D_8014854E;
-extern s8              D_8014854F;
-extern s16             D_80148550;
-extern s16             D_80148552;
-extern u8              D_80148556;
 /* D_80148570: the battle choice panel record, also the skill-order work area. */
 extern u8              g_BattleChoicePanel[];
-extern s8              D_80148571;
-extern s8              D_80148572;
 extern s16             D_80148576;
 extern u8              D_80148594;
-extern s8              D_80148595;
-extern s8              D_80148596;
 extern s16             D_80148598;
 extern s16             D_8014859A;
 extern u16             D_801485BC;
 extern u16             D_801485BE;
 extern MenuPanelTask   g_CursorFramePanel; /* slot 19 of g_UIPanelTasks, the cursor frame */
 extern u8              D_801485DD;
-extern u8              D_801485DE;
 extern u8              D_801485E7;
 extern s16             D_80148628; /* the computed bar length; func_801D8188 stores it with sh at 0x801D81FC */
 extern u16             D_8014862A; /* the second bar length; func_801D8188 stores it with sh at 0x801D8210 */
@@ -311,6 +298,8 @@ typedef struct WillpowerCurve {
     u8 base;
 } WillpowerCurve;
 
+ASSERT_SIZE(WillpowerCurve, 0x2);
+
 extern Character      g_NewGameCharacters[CHAR_INDEX_COUNT];
 extern WillpowerCurve g_NewGameWillpowerCurves[CHAR_INDEX_COUNT];
 extern u8             s_CampMenuPanelIds[8];
@@ -343,13 +332,13 @@ extern u8             s_CampMenuPanelIds[8];
 #define MENU_START_PANEL20_STATE_COUNT 3
 
 /* D_801EC35C */
-extern Callback g_MenuStartSteps[MENU_START_STEP_COUNT];
+extern Callback g_MenuStartStepRoutines[MENU_START_STEP_COUNT];
 extern Callback D_801EC380[];
 extern u8       D_801EC38C[];
 /* D_801EC394 */
-extern Callback g_MenuStartStep6Steps[MENU_START_STEP6_COUNT];
+extern Callback g_MenuStartStep6StepRoutines[MENU_START_STEP6_COUNT];
 /* D_801EC3A8 */
-extern Callback g_MenuStartStep2Steps[MENU_START_STEP2_COUNT];
+extern Callback g_MenuStartStep2StepRoutines[MENU_START_STEP2_COUNT];
 extern Callback D_801EC3D4[];
 extern Callback D_801EC400[7];
 extern Callback D_801EC41C[];
@@ -362,9 +351,9 @@ extern Callback D_801EC498[];
 extern Callback D_801EC4B0[5];
 extern Callback D_801EC4C4[];
 /* D_801EC518 */
-extern Callback g_MenuPartySteps[MENU_PARTY_STEP_COUNT];
+extern Callback g_MenuPartyStepRoutines[MENU_PARTY_STEP_COUNT];
 /* D_801EC530 */
-extern Callback g_MenuFormationSteps[MENU_FORMATION_STEP_COUNT];
+extern Callback g_MenuFormationStepRoutines[MENU_FORMATION_STEP_COUNT];
 extern Callback D_801EC53C[];
 extern Callback D_801EC578[];
 extern Callback D_801EC58C[];
@@ -406,27 +395,27 @@ extern s32 (*D_801ED224[])(u8 caster_index, u8 target_index, u8 use_battle_recor
 extern s32 (*D_801ED24C[])(u8 save_slot, u8 record_value);
 extern u8       g_SaveRecordTypeCommands[92];
 /* D_801ED330 */
-extern Callback g_MenuStartPanelModes[MENU_START_MODE_COUNT];
+extern Callback g_MenuStartPanelModeRoutines[MENU_START_MODE_COUNT];
 /* D_801ED384 */
-extern Callback g_MenuStartCharacterSteps[MENU_START_PANEL0_STATE_COUNT];
+extern Callback g_MenuStartCharacterStepRoutines[MENU_START_PANEL0_STATE_COUNT];
 /* D_801ED3B0 */
-extern Callback g_MenuStartZennySteps[MENU_START_PANEL1_STATE_COUNT];
+extern Callback g_MenuStartZennyStepRoutines[MENU_START_PANEL1_STATE_COUNT];
 /* D_801ED3BC */
-extern Callback g_MenuStartPlayTimeSteps[MENU_START_PANEL2_STATE_COUNT];
+extern Callback g_MenuStartPlayTimeStepRoutines[MENU_START_PANEL2_STATE_COUNT];
 /* D_801ED3C8 */
-extern Callback g_MenuStartCampIconsSteps[MENU_START_PANEL3_STATE_COUNT];
+extern Callback g_MenuStartCampIconsStepRoutines[MENU_START_PANEL3_STATE_COUNT];
 /* D_801ED3D4 */
-extern Callback g_MenuStartTitleSteps[MENU_START_PANEL4_STATE_COUNT];
+extern Callback g_MenuStartTitleStepRoutines[MENU_START_PANEL4_STATE_COUNT];
 /* D_801ED3E0 */
-extern Callback g_MenuStartStatsSteps[MENU_START_PANEL5_STATE_COUNT];
+extern Callback g_MenuStartStatsStepRoutines[MENU_START_PANEL5_STATE_COUNT];
 /* D_801ED3FC */
-extern Callback g_MenuStartEquipmentSteps[MENU_START_PANEL6_STATE_COUNT];
+extern Callback g_MenuStartEquipmentStepRoutines[MENU_START_PANEL6_STATE_COUNT];
 /* D_801ED408 */
-extern Callback g_MenuStartPanel7Steps[MENU_START_PANEL7_STATE_COUNT];
+extern Callback g_MenuStartPanel7StepRoutines[MENU_START_PANEL7_STATE_COUNT];
 /* D_801ED414 */
-extern Callback g_MenuStartPanel8Steps[MENU_START_PANEL8_STATE_COUNT];
+extern Callback g_MenuStartPanel8StepRoutines[MENU_START_PANEL8_STATE_COUNT];
 /* D_801ED420 */
-extern Callback g_MenuStartMessageSteps[MENU_START_PANEL9_STATE_COUNT];
+extern Callback g_MenuStartMessageStepRoutines[MENU_START_PANEL9_STATE_COUNT];
 
 typedef struct CursorFrameSize {
     u16 w;
@@ -445,26 +434,26 @@ ASSERT_SIZE(PartyChangeCell, 8);
 
 extern CursorFrameSize g_MenuStartCursorFrames[4];
 /* D_801ED43C */
-extern Callback        g_MenuStartPanel11Steps[MENU_START_PANEL11_STATE_COUNT];
+extern Callback        g_MenuStartPanel11StepRoutines[MENU_START_PANEL11_STATE_COUNT];
 /* D_801ED448 */
-extern Callback        g_MenuStartInventorySteps[MENU_START_PANEL12_STATE_COUNT];
+extern Callback        g_MenuStartInventoryStepRoutines[MENU_START_PANEL12_STATE_COUNT];
 /* D_801ED45C */
-extern Callback        g_MenuStartCommandsSteps[MENU_START_PANEL13_STATE_COUNT];
+extern Callback        g_MenuStartCommandsStepRoutines[MENU_START_PANEL13_STATE_COUNT];
 extern u8              D_801ED468[];
 extern u8              D_801ED48C[];
 extern u8              D_801ED498[];
 extern u32             D_801ED534[];
 extern u8              D_801ED560[][6];
 /* D_801ED58C */
-extern Callback        g_MenuStartEquipCompareSteps[MENU_START_PANEL16_STATE_COUNT];
+extern Callback        g_MenuStartEquipCompareStepRoutines[MENU_START_PANEL16_STATE_COUNT];
 /* D_801ED5A0 */
-extern Callback        g_MenuStartAbilitiesSteps[MENU_START_PANEL17_STATE_COUNT];
+extern Callback        g_MenuStartAbilitiesStepRoutines[MENU_START_PANEL17_STATE_COUNT];
 /* D_801ED5B4 */
-extern Callback        g_MenuStartPanel18Steps[MENU_START_PANEL18_STATE_COUNT];
+extern Callback        g_MenuStartPanel18StepRoutines[MENU_START_PANEL18_STATE_COUNT];
 /* D_801ED5C8 */
-extern Callback        g_MenuStartPanel19Steps[MENU_START_PANEL19_STATE_COUNT];
+extern Callback        g_MenuStartPanel19StepRoutines[MENU_START_PANEL19_STATE_COUNT];
 /* D_801ED5E4 */
-extern Callback        g_MenuStartPanel20Steps[MENU_START_PANEL20_STATE_COUNT];
+extern Callback        g_MenuStartPanel20StepRoutines[MENU_START_PANEL20_STATE_COUNT];
 extern u8              s_PartyCharacterIds[3];
 extern u8              D_801ED613[];
 extern s8              D_801ED618;
@@ -494,10 +483,6 @@ extern u8              D_801ED7F4;
 extern u8              D_801ED7F8;
 /* D_801ED860 */
 extern u8              g_MenuStartReturnStep;
-extern u8              D_801ED8BC;
-extern u8              D_801ED8BD;
-extern u8              D_801ED8D4;
-extern u8              D_801ED8D5;
 extern u8              g_MenuCampStep;
 extern u8              D_801ED864;
 extern u8              D_801ED868;
@@ -513,8 +498,8 @@ extern u8              g_SndMono_nv;
 extern u8              s_SkillOrderCursors[4][4];
 extern u8              s_SkillOrderGroups[4][6];
 extern u8              s_SkillOrderTypes[3][6];
-extern Callback        g_MenuCampSubSteps[5];
-extern Callback        g_MenuCampSteps[5];
+extern Callback        g_MenuCampSubStepRoutines[5];
+extern Callback        g_MenuCampStepRoutines[5];
 /* D_801ED05C */
 extern u8              g_NameEntryControlsFrame[];
 
@@ -821,7 +806,6 @@ static inline void MenuAdvancePanelYField6(void) {
 }
 
 s32                    Char_GetExpForLevel(s32 character, s32 level);
-extern s8              D_8014850C;
 extern u8              D_801485B9;
 extern u8              D_801485BA;
 extern s8              D_80148659;

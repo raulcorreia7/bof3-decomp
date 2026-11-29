@@ -1,0 +1,302 @@
+/* boss008: one source file; the bytes show no boundary inside this image. */
+#include "boss008_16.h"
+
+MATCH void func_800C1804(void) {
+    SYS_DISPATCH_TASK(D_800C2660, 1, g_Self);
+}
+
+MATCH void func_800C1848(void) {
+    Boss_StartEnemyScript(D_800C264C, func_800C1C88, D_800C2658);
+}
+
+MATCH void func_800C18A0(void) {
+    SYS_DISPATCH_TASK(D_800C2690, 2, g_Self);
+}
+
+MATCH void func_800C18E4(void) {
+    SYS_DISPATCH_TASK(D_800C26A8, 3, g_Self);
+}
+
+MATCH void func_800C1928(void) {
+    SYS_DISPATCH_TASK(D_800C26B0, 4, g_Self);
+}
+
+MATCH void func_800C196C(void) {
+    SELF(PartyMember)->unk_09 = 0x40;
+    SELF(PartyMember)->timer  = 64;
+    SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 1));
+    SELF(PartyMember)->unk_04++;
+}
+
+MATCH void func_800C19C0(void) {
+    s32 idx;
+    u32 b0;
+    u32 b1;
+    u32 b2;
+    u32 color;
+
+    if (SELF(PartyMember)->unk_09 == SELF(PartyMember)->timer) {
+        idx   = g_BattleCurrentEnemy->unk_F0 - 8;
+        b0    = D_800C2640[idx].r >> 3;
+        b1    = D_800C2640[idx].g >> 3;
+        b2    = D_800C2640[idx].b >> 3;
+        color = (b0 << 10) + (b1 << 5);
+        func_801D9DBC(0, 0, 11, b2 | color, 1);
+        SELF(PartyMember)->timer >>= 1;
+    } else {
+        SELF(PartyMember)->unk_09 -= 1;
+    }
+    if (SELF(PartyMember)->unk_09 == 0) {
+        SELF(PartyMember)->unk_04 += 1;
+    }
+}
+
+MATCH void func_800C1AB4(void) {
+    PartyMember* work;
+    PartyMember* spad;
+
+    func_800C236C(SELF(PartyMember)->unk_09);
+    work = SELF(PartyMember);
+    if (work->unk_09 == 0x30) {
+        work->unk_48  = 2;
+        spad          = SELF(PartyMember);
+        spad->scale.x = 0x10000;
+        spad->scale.y = 0x10000;
+        SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 2));
+        SELF(PartyMember)->unk_04++;
+    } else {
+        work->unk_09 += 4;
+    }
+}
+
+MATCH void func_800C1B48(void) {
+    u32 value;
+    u32 value2;
+    u8  value3;
+
+    func_800C236C(SELF(PartyMember)->unk_09);
+    value3 = SELF(PartyMember)->unk_09;
+    if (value3 == 0) {
+        SELF(PartyMember)->unk_48 = 0;
+        Area_SceneSelectRecord(0x83);
+        Script_Select(0U);
+        Battle_DefeatEnemy();
+        SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
+        SELF(PartyMember)->header.mode = 6;
+        SELF(PartyMember)->header.step = 4;
+        SELF(PartyMember)->unk_03 += 1;
+        SELF(PartyMember)->unk_04 = 0;
+        return;
+    }
+    SELF(PartyMember)->unk_09 = value3 - 4;
+    value                     = SELF(PartyMember)->scale.x;
+    if ((s32)value > 0) {
+        SELF(PartyMember)->scale.x = value - 0x2000;
+    } else {
+        SELF(PartyMember)->scale.x = 0;
+    }
+    value2 = SELF(PartyMember)->scale.y;
+    if ((s32)value2 > 0) {
+        SELF(PartyMember)->scale.y = value2 - 0x2000;
+        return;
+    }
+    SELF(PartyMember)->scale.y = 0;
+}
+
+MATCH void func_800C1C68(void) {
+    Script_AnimStepLoop();
+}
+
+MATCH void func_800C1C88(s32 mode) {
+    D_800C26C0[(u8)mode]();
+}
+
+MATCH void func_800C1CC0(void) {
+}
+
+MATCH void func_800C1CC8(void) {
+}
+
+MATCH void func_800C1CD0(void) {
+}
+
+MATCH void func_800C1CD8(void) {
+    SYS_DISPATCH_TASK(D_800C26CC, 1, g_Self);
+}
+
+MATCH void func_800C1D1C(void) {
+    Boss_StartEnemyScript(D_800C264C, func_800C1D74, D_800C2658);
+}
+
+MATCH void func_800C1D74(s32 mode) {
+    D_800C26FC[(u8)mode]();
+}
+
+MATCH void func_800C1DAC(void) {
+}
+
+MATCH void func_800C1DB4(void) {
+}
+
+MATCH void func_800C1DBC(void) {
+}
+
+MATCH void func_800C1DC4(void) {
+    SYS_DISPATCH_TASK(D_800C2708, 1, g_Self);
+}
+
+MATCH void func_800C1E08(void) {
+    Boss_StartEnemyScript(D_800C264C, func_800C1E60, D_800C2658);
+}
+
+MATCH void func_800C1E60(s32 mode) {
+    D_800C2738[(u8)mode]();
+}
+
+MATCH void func_800C1E98(void) {
+}
+
+MATCH void func_800C1EA0(void) {
+}
+
+MATCH void func_800C1EA8(void) {
+}
+
+MATCH void func_800C1EB0(void) {
+    SYS_DISPATCH_TASK(D_800C2744, 1, g_Self);
+}
+
+MATCH void func_800C1EF4(void) {
+    Boss_StartEnemyScript(D_800C264C, func_800C1F4C, D_800C2658);
+}
+
+MATCH void func_800C1F4C(s32 mode) {
+    D_800C2774[(u8)mode]();
+}
+
+MATCH void func_800C1F84(void) {
+}
+
+MATCH void func_800C1F8C(void) {
+}
+
+MATCH void func_800C1F94(void) {
+}
+
+#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+
+MATCH u8 Boss_RunBattleEvent(u32 mode) {
+    return 0;
+}
+
+MATCH void Boss_ChooseBattleEnding(void) {
+    if BATTLE_IS_VICTORY () {
+        g_ScriptVars[0] = 0x11;
+        Battle_EndVictory();
+    } else {
+        Battle_EndDefeat();
+    }
+}
+
+MATCH void Boss_EndBattle(void) {
+    BOSS008_END_BATTLE_BEGIN(0);
+    BOSS008_END_BATTLE_FINISH();
+}
+
+#include "overlays/boss/shared/Boss_InstallBattleHooks2.h"
+
+MATCH u8 Boss_RunBattleEvent2(u32 mode) {
+    return 0;
+}
+
+MATCH void Boss_ChooseBattleEnding2(void) {
+    if BATTLE_IS_VICTORY () {
+        g_ScriptVars[0] = 0x20;
+        Battle_EndVictory();
+    } else {
+        Battle_EndDefeat();
+    }
+}
+
+MATCH void Boss_EndBattle2(void) {
+    BOSS008_END_BATTLE_BEGIN(1);
+    SELF(PartyMember)->unk_2A = 1;
+    BOSS008_END_BATTLE_FINISH();
+}
+
+#include "overlays/boss/shared/Boss_InstallBattleHooks3.h"
+
+MATCH u8 Boss_RunBattleEvent3(u32 mode) {
+    return 0;
+}
+
+MATCH void Boss_ChooseBattleEnding3(void) {
+    if BATTLE_IS_VICTORY () {
+        g_ScriptVars[0] = 0x30;
+        Battle_EndVictory();
+    } else {
+        Battle_EndDefeat();
+    }
+}
+
+MATCH void Boss_EndBattle3(void) {
+    BOSS008_END_BATTLE_BEGIN(2);
+    SELF(PartyMember)->unk_2A = 1;
+    BOSS008_END_BATTLE_FINISH();
+}
+
+MATCH void func_800C2280(void) {
+    g_Battle.choose_ending_hook = Boss_ChooseBattleEnding4;
+    g_Battle.end_hook           = Boss_EndBattle4;
+    g_Battle.boss_event_hook    = Boss_RunBattleEvent4;
+}
+
+MATCH u8 Boss_RunBattleEvent4(u32 mode) {
+    return 0;
+}
+
+MATCH void Boss_ChooseBattleEnding4(void) {
+    if BATTLE_IS_VICTORY () {
+        g_ScriptVars[0] = 0x44;
+        Battle_EndVictory();
+    } else {
+        Battle_EndDefeat();
+    }
+}
+
+MATCH void Boss_EndBattle4(void) {
+    BOSS008_END_BATTLE_BEGIN(3);
+    BOSS008_END_BATTLE_FINISH();
+}
+
+/* Draws a 64-triangle ring of radius phase around the current enemy, white at its centre and the enemy kind's D_800C2640 colour at the rim. */
+MATCH void func_800C236C(u8 phase) {
+    s32           ring[64][2];
+    EnemyBattler* enemy;
+    POLY_G3*      prim;
+    u8            i;
+    s32           next;
+
+    i = 0;
+    do {
+        ring[i][0] = FIXED_MUL(rsin(i << 7), phase);
+        ring[i][1] = FIXED_MUL(rcos(i << 7), phase);
+        i++;
+    } while (i < 64);
+
+    GFX_ADD_LAYER_DRAW_MODE(3, GetTPage(0, 0, 0x3C0, 0));
+    i = 0;
+    do {
+        prim = (POLY_G3*)g_GfxPrimCursor;
+        SetPolyG3(prim);
+        setRGB0(prim, 0xFF, 0xFF, 0xFF);
+        setRGB1(prim, D_800C2640[g_BattleCurrentEnemy->unk_F0 - 8].r, D_800C2640[g_BattleCurrentEnemy->unk_F0 - 8].g, D_800C2640[g_BattleCurrentEnemy->unk_F0 - 8].b);
+        setRGB2(prim, D_800C2640[g_BattleCurrentEnemy->unk_F0 - 8].r, D_800C2640[g_BattleCurrentEnemy->unk_F0 - 8].g, D_800C2640[g_BattleCurrentEnemy->unk_F0 - 8].b);
+        enemy = SELF(EnemyBattler);
+        next  = (i + 1) & 0x1F;
+        setXY3(prim, enemy->screen_x, enemy->screen_y, enemy->screen_x + ring[i][0], enemy->screen_y + ring[i][1], enemy->screen_x + ring[next][0], enemy->screen_y + ring[next][1]);
+        SetSemiTrans(prim, 1);
+        GFX_AddPrim(3, sizeof(POLY_G3));
+        i++;
+    } while (i < 64);
+}

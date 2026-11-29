@@ -7,25 +7,11 @@
 
 extern s16 D_1F800008;
 
-extern BMagicEffectSteps D_801EEC04;
+extern StepRoutines6 D_801EEC04;
+extern StepRoutines3 D_801EEC1C;
+extern StepRoutines4 D_801EEC28;
 /* The outer radius of each blade func_801EF478 draws, indexed by half its angle step. */
-extern s16               D_801F0A30[];
-
-#define MAGIC006_STEP_COUNT 3
-
-typedef struct Magic006Steps {
-    Callback steps[MAGIC006_STEP_COUNT];
-} Magic006Steps;
-
-#define MAGIC006_SECOND_STEP_COUNT 4
-
-typedef struct Magic006SecondSteps {
-    Callback steps[MAGIC006_SECOND_STEP_COUNT];
-} Magic006SecondSteps;
-
-extern Magic006Steps D_801EEC1C;
-
-extern Magic006SecondSteps D_801EEC28;
+extern s16           D_801F0A30[];
 
 void func_801EEC90(void);
 

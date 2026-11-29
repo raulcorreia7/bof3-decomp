@@ -2,8 +2,8 @@
 
 /* func_801E9074 */
 MATCH void Battle_UpdatePanel(void) {
-    BattlePanelModes handlers;
+    BattlePanelModeRoutines handlers;
 
-    handlers = g_BattlePanelModes;
+    handlers = g_BattlePanelModeRoutines;
     handlers.modes[g_UIPanelCurrent->mode]();
 }

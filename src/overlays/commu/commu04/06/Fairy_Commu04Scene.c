@@ -7,14 +7,14 @@ __asm__(".include \"include/match/macro.inc\"\n");
 /* The commu04 overlay entry: the shared commu step byte selects the handler,
  * then the menu panels refresh while the game state is still zero. */
 MATCH void func_801D0C04(void) {
-    g_Commu04Steps[D_801F294C]();
+    g_Commu04StepRoutines[D_801F294C]();
     if (g_GameStateIndex == GAME_REQUEST_IDLE) {
         UI_PanelUpdateTasks();
     }
 }
 
 MATCH void func_801D0C5C(void) {
-    SYS_DISPATCH_BYTE(g_Commu04Step0Steps, D_801F294D);
+    SYS_DISPATCH_BYTE(g_Commu04Step0StepRoutines, D_801F294D);
 }
 
 MATCH void func_801D0C98(void) {
