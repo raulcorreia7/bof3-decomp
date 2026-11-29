@@ -1,5 +1,69 @@
+/* area193: one source file; the bytes show no boundary inside this image. */
 #include "area193_13.h"
 #include "menu/save_data.h"
+
+/* func_801F2C70 */
+MATCH void UI_MessageAnswerSet(void) {
+    g_UIMessageRequest = D_801F39FC[g_UIMessageChoice];
+}
+
+MATCH s32 func_801F2C9C(void) {
+    g_UIMessageRequest = D_801F3A08[g_UIMessageChoice];
+    if (g_UIMessageChoice == 1) {
+        Game_SetScriptActive();
+        g_ScenarioState.state_04 = 1;
+        g_ScenarioState.step     = 0;
+    }
+}
+
+/* func_801F2CFC */
+MATCH void Area_RefillWaterJugs(void) {
+    g_UIMessageRequest = D_801F3A10[g_UIMessageChoice];
+    if (g_UIMessageChoice == 1) {
+        Item_Add(ITEM_CATEGORY_ITEM, ITEM_WATER_JUG, 16 - (u16)Item_Count(ITEM_CATEGORY_ITEM, ITEM_WATER_JUG, 0), 0);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+    }
+}
+
+MATCH void func_801F2D70(void) {
+    Actor* record;
+
+    record = g_ScriptWorkRecord;
+    MESSAGE_REQUEST_CLEAR();
+    record->unk_18 = D_801F3A18[g_UIMessageChoice * 2];
+    /* FAKE: retail reloads the selection byte after the 0x18 store; the
+     * compiler keeps the first load without a barrier (pure-C best 0x48/0x58). */
+    FAKE_BARRIER();
+    record->unk_1C = D_801F3A19[g_UIMessageChoice * 2];
+}
+
+MATCH void func_801F2DC8(void) {
+    struct SelectionPair {
+        u16 first;
+        u16 second;
+    };
+
+    struct MessageSelections {
+        struct SelectionPair pair[3];
+    } table;
+
+    s32 selection;
+
+    selection          = g_UIMessageChoice;
+    table              = *(struct MessageSelections*)D_801F2C04;
+    g_UIMessageRequest = table.pair[selection].first;
+    /* FAKE: Retail stores the first field before it loads the second. */
+    FAKE_BARRIER();
+    g_SceneEventState.step = table.pair[selection].second;
+}
+
+MATCH void func_801F2E38(void) {
+    g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
+    if (g_Game.members[0].chr.character_id == CHAR_ID_RYU_ADULT) {
+        Game_SetScriptActive();
+        g_CurrentActor->unk_7E += 1;
+    }
+}
 
 MATCH void func_801F2EA0(void) {
     switch (g_SceneEventState.step) {
@@ -74,5 +138,23 @@ MATCH void func_801F2EA0(void) {
                 g_SceneEventState.step = 0;
             }
             break;
+    }
+}
+
+MATCH bool func_801F315C(s32 entry_x, s32 entry_y) {
+    if ((entry_x == TO_COORD(1) + COORD_HALF) || (entry_y == TO_COORD(1) + COORD_HALF) || (entry_x == TO_COORD(51) + COORD_HALF) || (entry_y == TO_COORD(51) + COORD_HALF)) {
+        Scene_StartEvent(0x39, 0xA);
+        return 1;
+    }
+    return 0;
+}
+
+MATCH void func_801F31C0(void) {
+    if (SYS_TestFlag(g_SceneEventFlags, 138)) {
+        g_SceneEventState.mode = 0x39;
+        g_AreaDrawFlags        = 0;
+        g_SceneEventState.step = 0x14;
+    } else {
+        g_GameRequestType = 1;
     }
 }
