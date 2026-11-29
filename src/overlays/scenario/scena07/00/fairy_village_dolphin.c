@@ -1,4 +1,4 @@
-/* scena07: one object of the overlay link; its role is not known yet. */
+/* scena07: fairy village dolphin. */
 #include "scena07_00.h"
 #include "area/map.h"
 

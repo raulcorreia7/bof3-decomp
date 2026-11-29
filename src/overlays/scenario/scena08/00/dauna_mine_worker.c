@@ -1,4 +1,4 @@
-/* scena08: one object of the overlay link; its role is not known yet. */
+/* scena08: dauna mine worker. */
 #include "scena08_00.h"
 #include "area/map.h"
 

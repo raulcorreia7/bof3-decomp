@@ -1,4 +1,4 @@
-/* scena06: one object of the overlay link; its role is not known yet. */
+/* scena06: beyd battles. */
 #include "scena06_00.h"
 
 #if BOF3_USE_ASM

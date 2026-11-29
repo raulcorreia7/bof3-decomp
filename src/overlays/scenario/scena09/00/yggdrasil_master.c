@@ -1,4 +1,4 @@
-/* scena09: one object of the overlay link; its role is not known yet. */
+/* scena09: yggdrasil master. */
 #include "scena09_00.h"
 #include "menu/gameui.h"
 

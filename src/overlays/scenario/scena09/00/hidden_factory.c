@@ -1,4 +1,4 @@
-/* scena09: one object of the overlay link; its role is not known yet. */
+/* scena09: hidden factory. */
 #include "scena09_00.h"
 #include "sys/exe.h"
 
