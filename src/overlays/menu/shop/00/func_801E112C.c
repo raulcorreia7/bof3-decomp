@@ -1,7 +1,6 @@
 #include "shop_00.h"
 
-/* Draws the ability stock panel: the stocked abilities with their icon rows,
- * the tab strips, the count and the window frame. */
+/* Draws the ability stock panel. */
 MATCH void func_801E112C(MenuPanelTask* task) {
     u8       row_offset;
     u8       count;

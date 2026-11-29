@@ -1,8 +1,6 @@
 #include "start_08.h"
 
-/* Bubble-sorts the nine-entry item-id list the battle selection resolves by ability cost,
- * after Menu_PackSkills has moved the empty entries to the end.
- */
+/* Bubble-sorts the nine-entry item-id list the battle selection resolves by ability cost, after Menu_PackSkills has moved the empty entries to the end. */
 /* func_801D9548 */
 MATCH void Menu_SortSkillsAscending(void) {
     u8* work;

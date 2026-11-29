@@ -1,7 +1,6 @@
 #include "start_08.h"
 
-/* Draws the party summary rows of the character panel: each listed slot's window,
- * portrait, name, level, status label and HP/AP values. */
+/* Draws the party summary rows of the character panel. */
 MATCH void func_801EAA14(MenuPanelTask* task) {
     Character* character;
     u8*        item;

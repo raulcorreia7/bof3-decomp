@@ -28,7 +28,7 @@ MATCH void func_801D1F74(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
         D_80148656 = 0;
         count      = g_MenuStep.state + 1;
-        goto store; /* store the computed value */
+        goto store;
     }
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
     count = g_MenuStep.state - 3;

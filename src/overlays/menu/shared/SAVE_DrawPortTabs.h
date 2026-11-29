@@ -1,4 +1,4 @@
-/* Draws the memory card port panel: the title, the two port tabs and the cursor at the selected port. Each image defines its own g_SaveCardPortLabelFirst and g_SaveCardPortLabelSecond. */
+/* Draws the memory card port panel. */
 /* func_801D8508 (bate), func_801D94B0 (shisu), func_801DDFB0 (shop) */
 MATCH void SAVE_DrawPortTabs(s16 x, s16 y, u32 tab_flags, u8 port, u8 variant) {
     s16 left;

@@ -1,7 +1,6 @@
 #include "shop_00.h"
 
-/* File-local declarations: frontend flag word, party-size byte, party pointer
- * table, and helpers owned by this target or the executable overlay. */
+/* File-local declarations: frontend flag word, party-size byte, party pointer table, and helpers owned by this target or the executable overlay. */
 
 MATCH void func_801D61C0(void) {
     s16 value;
@@ -22,8 +21,7 @@ MATCH void func_801D61C0(void) {
         D_801E6100[i] = value;
         if (value != 0) {
             SsSepPause(0, i);
-            /* FAKE: the order fence keeps the next-value increment in
-             * the cue call's delay slot. */
+            /* FAKE: the order fence keeps the next-value increment in the cue call's delay slot. */
             FAKE_ORDER_FENCE();
         }
         next = i + 1;

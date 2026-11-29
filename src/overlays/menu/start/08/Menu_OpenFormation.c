@@ -1,7 +1,6 @@
 #include "start_08.h"
 
 /* func_801DAC1C */
-/* Lays out the formation grid: a member cell per filled row and a card for each open formation slot. */
 MATCH void Menu_OpenFormation(void) {
     u8*            table;
     MenuPanelTask* panel;
@@ -24,7 +23,7 @@ MATCH void Menu_OpenFormation(void) {
             group_base = 1;
             limit      = 3;
             break;
-        case 3: /* a full party takes the default layout */
+        case 3:
         default:
             group_base = 4;
             limit      = 6;

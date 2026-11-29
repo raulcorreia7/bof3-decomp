@@ -31,7 +31,7 @@ loop:
             Menu_DrawCharacterWindow(s0 & HALF_MASK, (((s1 & BYTE_MASK) * 0x36) + 0x3E) & 0xFFFE, id, 0, 0);
         }
         s1 += 1;
-        goto loop; /* try the next entry */
+        goto loop;
     }
     Menu_DrawZennyWindow((s2 << 5) + 0xB4, 0x26, 0, g_Zenny);
 }

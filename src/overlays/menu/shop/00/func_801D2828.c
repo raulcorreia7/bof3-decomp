@@ -11,8 +11,7 @@ MATCH void func_801D2828(void) {
     g_UIPanelTasks[7].panel    = 7;
     g_UIPanelTasks[7].mode     = 9;
     g_UIPanelTasks[7].state    = 2;
-    /* Pointer form: retail keeps one base register across the counter load and
-     * the store, which a symbol access would re-materialize. */
+    /* Pointer form: retail keeps one base register across the counter load and the store, which a symbol access would re-materialize. */
     state                      = &g_MenuStep.state;
     g_UIPanelTasks[7].unk_0A   = 0;
     g_UIPanelTasks[7].unk_0B   = 0;

@@ -1,8 +1,7 @@
 #include "shop_00.h"
 
 MATCH void func_801DE200(void) {
-    /* FAKE: retail reserves 0x18 frame bytes no statement touches (only ra at
-     * 0x28 is accessed); no struct, array or argument explains them. */
+    /* FAKE: retail reserves 0x18 frame bytes no statement touches (only ra at 0x28 is accessed); no struct, array or argument explains them. */
     FAKE_STACK_PADS(u8, 24);
     s32 party_count;
     s32 search_limit;
@@ -10,15 +9,12 @@ MATCH void func_801DE200(void) {
     s32 flag_index;
     s32 standby_index;
     s32 record_offset;
-    /* FAKE: retail homes the inner search index in $v1; gcc 2.7.2 assigns the
-     * opposite pair without a pin. */
+    /* FAKE: retail homes the inner search index in $v1; gcc 2.7.2 assigns the opposite pair without a pin. */
     FAKE_REG(s32, order_index, "v1");
-    /* FAKE: retail homes the flag counter in $v1; the flag loop and the
-     * standby loop share that home. */
+    /* FAKE: retail homes the flag counter in $v1; the flag loop and the standby loop share that home. */
     FAKE_REG(s32, marked, "v1");
     s32 clear_index;
-    /* FAKE: retail homes the standby counter in $v1; gcc 2.7.2 assigns the pair
-     * swapped. */
+    /* FAKE: retail homes the standby counter in $v1; gcc 2.7.2 assigns the pair swapped. */
     FAKE_REG(s32, standby_count, "v1");
     u8* record;
     u8  standby_total;
@@ -27,9 +23,7 @@ MATCH void func_801DE200(void) {
     u8  standby_value;
     s32 total;
 
-    /* The retail copies the whole $v0 (move t1,v0); shop_00.h declares
-     * Party_CountOrder as u8(u8), so the call is made through a word-typed
-     * pointer. */
+    /* The retail copies the whole $v0 (move t1,v0); shop_00.h declares Party_CountOrder as u8(u8), so the call is made through a word-typed pointer. */
     count         = ((s32 (*)(u8))Party_CountOrder)(0);
     search_limit  = count & BYTE_MASK;
     record        = &g_Characters[0].character_id;

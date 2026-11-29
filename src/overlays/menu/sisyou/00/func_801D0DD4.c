@@ -1,7 +1,6 @@
 #include "sisyou_00.h"
 
-/* Stock list (stride 0x140 per entry) and the character records' master id
- * byte at +0x1B (stride 0xA4). */
+/* Stock list (stride 0x140 per entry) and the character records' master id byte at +0x1B (stride 0xA4). */
 
 MATCH void func_801D0DD4(s32 message_id, s32 confirm) {
     u16* padp;
@@ -24,17 +23,17 @@ MATCH void func_801D0DD4(s32 message_id, s32 confirm) {
         item = g_Game.members[g_MenuMasterCursor].character_index;
         if (g_Characters[item].master_id == g_SceneEventState.selection) {
             if ((confirm & BYTE_MASK) == 0) {
-                goto play_stop; /* both row-state cases share this exit */
+                goto play_stop;
             }
         } else {
             if ((confirm & BYTE_MASK) != 0) {
-                goto play_stop; /* the complementary row state takes the same exit */
+                goto play_stop;
             }
         }
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
         g_MenuMasterSubStep += 1;
         g_MenuMasterBannerLock = 0;
-        goto after_input; /* stock cue queued: skip the cursor/selection block */
+        goto after_input;
     play_stop:
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
     } else if (pad & g_InputMasks[MENU_INPUT_CANCEL]) {

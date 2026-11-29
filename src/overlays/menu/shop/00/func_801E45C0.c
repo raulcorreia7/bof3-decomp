@@ -1,7 +1,5 @@
 #include "shop_00.h"
 
-/* Draws the message panel: the packed entry rows with their cursor shading and
- * class icon, then the tab strips and the scrollbar. */
 MATCH void func_801E45C0(MenuPanelTask* task) {
     u8  entries[17];
     u8  row_offset;
@@ -17,7 +15,6 @@ MATCH void func_801E45C0(MenuPanelTask* task) {
     s32 enabled;
     s32 rows;
 
-    /* The list shows nine rows at a time. */
     rows    = 9;
     first   = 0x7F;
     current = 0x7F;

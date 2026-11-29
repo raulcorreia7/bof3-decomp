@@ -15,8 +15,7 @@ MATCH void func_801D2CA4(void) {
     } else {
         i = 0;
         do {
-            /* FAKE: shift form avoids the phantom stack slot * 0x140
-             * allocates. */
+            /* FAKE: shift form avoids the phantom stack slot * 0x140 allocates. */
             g_TextVariables[0][i] = g_Characters[g_Game.members[g_MenuMasterCursor].character_index].name[i];
             i += 1;
         } while (i < 5);

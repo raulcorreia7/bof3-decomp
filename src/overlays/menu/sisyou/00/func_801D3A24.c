@@ -4,11 +4,7 @@
 
 /* Active master id; the master bit buffers follow at +0x63B and +0x693. */
 
-/* Per-master halfword table. */
-
 /* Master-menu step counter. */
-
-/* Party-slot record index (stride 0x140). */
 
 /* Master-menu flags byte. */
 

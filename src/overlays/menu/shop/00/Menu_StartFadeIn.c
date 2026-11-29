@@ -1,8 +1,6 @@
 #include "shop_00.h"
 
-/* File-local declaration: UI_ModeSet is the game UI mode setter owned by
- * the game UI contract (include/menu/gameui.h) and is not declared by
- * shop_00.h. */
+/* File-local declaration. */
 
 /* func_801DE3C8 */
 MATCH void Menu_StartFadeIn(void) {

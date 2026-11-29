@@ -1,9 +1,7 @@
 #ifndef OVERLAY_ETC_START_09_H
 #define OVERLAY_ETC_START_09_H
 
-/* The etc/start/09 save overlay's local declarations: the save directory, the card
- * name and prefix tables, the TIM image records and the card file header. Only this
- * image includes the file. */
+/* The etc/start/09 save overlay's local declarations. */
 
 #include "shared/etc.h"
 #include <string.h>
@@ -172,8 +170,7 @@ ASSERT_OFFSET(SaveHeader, clut, 0x60);
 ASSERT_OFFSET(SaveHeader, icons, 0x80);
 ASSERT_SIZE(SaveHeader, SAVE_HEADER_SIZE);
 
-/* The card file header at the start of the save file buffer; the code addresses it as a
- * literal (lui/ori), so it is a fixed-address view, not a linked symbol. */
+/* The card file header at the start of the save file buffer; the code addresses it as a literal (lui/ori), so it is a fixed-address view, not a linked symbol. */
 #define g_SaveHeader (*MEM_PTR(SaveHeader, SAVE_FILE_ADDR))
 
 /* Retail-address data symbols, in address order. */
@@ -186,9 +183,7 @@ extern char            D_801EEC14[];
 extern s32             D_801EEC1C;
 extern s32             D_801EEC24;
 extern char            D_801EEC2C[];
-/* The asset span asset_save_icons holds three TimIcon records at 0x801EFE54, 0x801EFF14 and
- * 0x801EFFD4. SAVE_BuildFileHeader copies icon 0's CLUT colors and each icon's pixels into the
- * card file header g_SaveHeader; nothing reads the TIM headers or uploads them to VRAM. */
+/* The asset span asset_save_icons holds three TimIcon records at 0x801EFE54, 0x801EFF14 and 0x801EFFD4. */
 extern u8              D_801EFE68[]; /* icon 0 clut.data */
 extern u8              D_801EFE94[]; /* icon 0 image.data */
 extern u8              D_801EFF54[]; /* icon 1 image.data */

@@ -1,4 +1,4 @@
-/* The equip list of the camp and shop menus: the inventory rows of the chosen slot's category that the party member can equip, gathered into g_MenuEquipChoiceIds and g_MenuEquipChoiceCounts and drawn in the inventory panel's frame. */
+/* The equip list of the camp and shop menus. */
 /* func_801E0A70 (start), func_801DD578 (shop), func_801D7AD0 (bate), func_801D8A78 (shisu) */
 MATCH void Menu_DrawEquipChoiceWindow(MenuPanelTask* task) {
     u8   scroll_y;

@@ -56,7 +56,6 @@ MATCH void Menu_DrawFormationPreview(u16 x, u16 y, u8 index, u8 blink, s32 angle
         g_MenuFormationArrowTurned[i][1] = (g_MenuFormationArrow[i][0] * rsin(angle) + g_MenuFormationArrow[i][1] * rcos(angle)) >> 12;
     }
 
-    /* The arrow brightens toward the front. */
     poly = (POLY_G3*)g_GfxPrimCursor;
     SetPolyG3(poly);
     setXY3(poly, x + FORMATION_PREVIEW_CENTER_X - 1 + g_MenuFormationArrowTurned[0][0], y + FORMATION_PREVIEW_CENTER_Y + g_MenuFormationArrowTurned[0][1],

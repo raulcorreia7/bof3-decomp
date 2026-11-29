@@ -1,7 +1,5 @@
 #include "start_08.h"
 
-/* The name entry cursor: the page, row and column of the cell it sits on, and the
- * command cells the grid carries in its label column. */
 MATCH void func_801E4744(void) {
     u8  cell_index;
     u8  col;

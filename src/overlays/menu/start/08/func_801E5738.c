@@ -1,8 +1,6 @@
 #include "start_08.h"
 
-/* The staged shop record is a 0x1C-byte slot and the byte at +0x15 marks the
- * slot hidden (0xFF); g_SaveSlots[0].bytes.card_index is that byte of the first slot, so the cursor's
- * slot sits one stride per index above it. */
+/* The staged shop record is a 0x1C-byte slot and the byte at +0x15 marks the slot hidden (0xFF); g_SaveSlots[0].bytes.card_index is that byte of the first slot, so the cursor's slot sits one stride per index above it. */
 #define SHOP_SLOT_STRIDE 0x1C
 
 MATCH void func_801E5738(void) {

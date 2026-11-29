@@ -60,7 +60,6 @@ MATCH void func_801D3174(void) {
         if ((u32)(step_up & BYTE_MASK) >= 4U) {
             g_UIPanelTasks[MENU_START_PANEL_ITEMS].unk_0A = 0;
         }
-    /* Shared tail of both cursor-step directions. */
     store_selection:
         g_UIPanelTasks[MENU_START_PANEL_ITEMS].unk_0C = s_ChoiceMenuCursors[g_UIPanelTasks[13].unk_0A];
         g_UIPanelTasks[MENU_START_PANEL_ITEMS].unk_0B = s_ChoiceMenuValues[g_UIPanelTasks[13].unk_0A];
@@ -128,7 +127,6 @@ MATCH void func_801D3174(void) {
                                 *row = 0;
                             }
                         } else {
-                            /* Result outside the accepted set reports failure. */
                             goto fail;
                         }
                     } else {
@@ -136,11 +134,9 @@ MATCH void func_801D3174(void) {
                         D_80148656                                     = 0;
                         g_UIPanelTasks[MENU_START_PANEL_CURSOR].active = 0;
                         counter                                        = g_MenuStep.sub_step + 4;
-                        /* Both success arms converge on the commit block. */
                         goto commit;
                     }
                 } else {
-                    /* The confirm call rejected the selection. */
                     goto fail;
                 }
             } else {
@@ -148,17 +144,14 @@ MATCH void func_801D3174(void) {
                     saved      = base[0xC];
                     D_8014865B = 0;
                     counter    = g_MenuStep.sub_step + 3;
-                /* Shared tail of both selection-commit arms. */
                 commit:
                     base[0xD]           = saved;
                     g_MenuStep.sub_step = counter;
                     return;
                 }
-                /* The row has no selectable entry. */
                 goto fail;
             }
         } else {
-        /* Failure path of the confirm mask queues the error cue. */
         fail:
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
         }

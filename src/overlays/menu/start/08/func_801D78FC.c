@@ -1,8 +1,6 @@
 #include "start_08.h"
 
-/* Updates the start menu's ability order list: the group and entry cursors, the
- * selected ability's description, the confirm that learns it or opens the
- * character's ability list, and the cancel. */
+/* Updates the start menu's ability order list: the group and entry cursors. */
 MATCH void func_801D78FC(void) {
     MenuPanelTask* panel;
     u8*            abilities;

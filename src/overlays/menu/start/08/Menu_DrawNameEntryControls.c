@@ -53,8 +53,6 @@
 #define CONTROLS_SPRITE_SHADE     0x80
 
 /* func_801E6784 */
-/* Draws the name entry control window: the OK, Del, Next and Back labels beside the character grid and the button
- * icons that select them. */
 MATCH s32 Menu_DrawNameEntryControls(u8 page, s32 x, s32 y) {
     SPRT*   sprite;
     UvRect* rect;
@@ -66,11 +64,9 @@ MATCH s32 Menu_DrawNameEntryControls(u8 page, s32 x, s32 y) {
     left = x;
     top  = y;
 
-    /* The window. */
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
     UI_WindowDraw(x + CONTROLS_WINDOW_INSET, y + CONTROLS_WINDOW_INSET, CONTROLS_WINDOW_WIDTH, CONTROLS_WINDOW_HEIGHT, 0, g_WindowStyle);
 
-    /* The panel sprite. */
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, CONTROLS_SPRITE_TPAGE_X, CONTROLS_SPRITE_TPAGE_Y));
     rect   = UI_SpriteGetRect(CONTROLS_SPRITE_ID, 1);
     sprite = GFX_CURSOR(SPRT);
@@ -83,7 +79,6 @@ MATCH s32 Menu_DrawNameEntryControls(u8 page, s32 x, s32 y) {
     setRGB0(sprite, CONTROLS_SPRITE_SHADE, CONTROLS_SPRITE_SHADE, CONTROLS_SPRITE_SHADE);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 
-    /* The command labels. */
     for (row = 0; row < NAME_ENTRY_COMMAND_COUNT; row++) {
         UI_TextDrawString(x + CONTROLS_LABEL_X, top + row * CONTROLS_ROW_HEIGHT + CONTROLS_ROW_Y, 0, CONTROLS_LABEL_LENGTH, g_NameEntryCommandLabels[row]);
     }
@@ -96,14 +91,12 @@ MATCH s32 Menu_DrawNameEntryControls(u8 page, s32 x, s32 y) {
     Menu_DrawPanelIcon(left + CONTROLS_LABEL_X + 3 * CONTROLS_ICON_STEP, top + row * CONTROLS_ROW_HEIGHT + CONTROLS_ROW_Y, 3, CONTROLS_ICON_FOOTER_V, GetClut(0, MENU_ICON_CLUT_Y),
                        CONTROLS_ICON_SHADE);
 
-    /* The dot grid. */
     for (row = 0; row < CONTROLS_DOT_ROWS; row++) {
         for (column = 0; column < CONTROLS_DOT_COLUMNS; column++) {
             UI_TextDrawString(left + column * CONTROLS_DOT_STEP + CONTROLS_DOT_X, top + row * CONTROLS_ROW_HEIGHT + CONTROLS_ROW_Y, 0, 1, g_NameEntryGridDot);
         }
     }
 
-    /* The button icons, blended. */
     GFX_AddDrawMode(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
 
     Menu_DrawPanelIcon(left + CONTROLS_BUTTON_X, top + CONTROLS_ROW_Y, CONTROLS_ICON_OK, CONTROLS_ICON_BUTTONS_V, GetClut(CONTROLS_BUTTON_CLUT_X, MENU_ICON_CLUT_Y), CONTROLS_ICON_SHADE);
@@ -116,6 +109,5 @@ MATCH s32 Menu_DrawNameEntryControls(u8 page, s32 x, s32 y) {
     Menu_DrawPanelIcon(left + CONTROLS_PAIR_X, top + CONTROLS_FOOTER_Y, CONTROLS_ICON_PAIR_FIRST, CONTROLS_ICON_PAIR_V, GetClut(0, MENU_ICON_CLUT_Y), CONTROLS_ICON_SHADE);
     Menu_DrawPanelIcon(left + CONTROLS_PAIR_X + CONTROLS_ICON_STEP, top + CONTROLS_FOOTER_Y, CONTROLS_ICON_PAIR_SECOND, CONTROLS_ICON_PAIR_V, GetClut(0, MENU_ICON_CLUT_Y), CONTROLS_ICON_SHADE);
 
-    /* The window frame. */
     return func_801AF390(left, top, g_NameEntryControlsFrame, 0);
 }

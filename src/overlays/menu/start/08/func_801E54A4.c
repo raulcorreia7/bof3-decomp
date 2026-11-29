@@ -16,7 +16,6 @@ MATCH void func_801E54A4(void) {
             return;
         }
         g_SaveCardStatus = SAVE_LOAD_STATUS_NO_FILE;
-        /* Join the path where g_SaveCardStatus was already nonzero. */
         goto queue_cue;
     }
 queue_cue:

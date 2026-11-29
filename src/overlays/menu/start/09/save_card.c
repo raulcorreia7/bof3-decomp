@@ -1,8 +1,5 @@
 #include "start_09.h"
 
-/* Waits for the memory card to settle, then opens `name` on `port` and hands
- * the descriptor to func_801EFB44. Mode 0x200 reopens the file in mode 1.
- * Returns 0 on success (or when mode is 0) and -1 on failure. */
 MATCH s32 SAVE_AccessFile(u8 port, char* name, s32 mode, s32 size, s32 offset) {
     u8  tries;
     u8  retry;
@@ -351,7 +348,7 @@ loop:
             goto write_path; /* the mode 2 branch writes the file */
         }
         remain = count & BYTE_MASK;
-        goto check; /* an unknown mode reuses the counter test */
+        goto check;
     }
 read_path:
     lseek(fd, offset, 0);
@@ -359,7 +356,7 @@ read_path:
         close(fd);
         return 0;
     }
-    goto retry; /* a failed read polls the card again */
+    goto retry;
 
 write_path:
     lseek(fd, offset, 0);
@@ -367,7 +364,7 @@ write_path:
         close(fd);
         return 0;
     }
-    goto retry; /* a failed write polls the card again */
+    goto retry;
 
 retry:
     SAVE_PollCard();
@@ -385,7 +382,7 @@ check:
     if (remain == 0) {
         return 0;
     }
-    goto loop; /* the countdown still has frames left */
+    goto loop;
 }
 
 /* Copies matching card-directory entries into the 15-slot table. */

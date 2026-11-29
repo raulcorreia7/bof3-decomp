@@ -1,8 +1,7 @@
 #ifndef OVERLAY_ETC_SHISU_00_H
 #define OVERLAY_ETC_SHISU_00_H
 
-/* The etc/shisu/00 overlay's local declarations. Only this image
- * includes the file. */
+/* The etc/shisu/00 overlay's local declarations. */
 
 #include "scenario/party.h"
 #include "shared/etc.h"
@@ -20,9 +19,7 @@ extern char g_MenuStatFormat[];
 /* The value formats Menu_DrawCharacterWindow prints. */
 extern char g_MenuCurrentValueFormat[];
 extern char g_MenuMaxValueFormat[];
-/* The sprite run it draws under the record. */
 extern u8   D_801D97A4[];
-/* The poison and confusion labels it draws beside the name. */
 extern u8   D_801D9B3C[];
 extern u8   D_801D9B44[];
 extern char g_MenuZennyFormat[];
@@ -52,8 +49,7 @@ extern char g_SaveCardPortLabelSecond[];
 /* How far above and below the ground the topping and base models start, in 16.16. */
 #define SHISU_HEIGHT_BIAS       (512 << 16)
 
-/* The overlay's step and sub-step handler pools; the tables are views into one
- * callback run, selected by the shared menu step byte. */
+/* The overlay's step and sub-step handler pools; the tables are views into one callback run, selected by the shared menu step byte. */
 /* D_801D96DC */
 extern Callback g_ShisuStepRoutines[SHISU_STEP_COUNT];
 /* D_801D96F0 */
@@ -193,8 +189,7 @@ extern Actor            D_801DA0C0;
 extern u8               D_801DA0C6;
 extern s32              D_801DA0FC;
 extern u32              g_ShisuToppingScale;
-/* kept: func_801D2ADC reads the tint bytes as three globals; one array shares their base register
-   and leaves it eight bytes short. */
+/* kept: func_801D2ADC reads the tint bytes as three globals; one array shares their base register and leaves it eight bytes short. */
 extern s8               g_ShisuTopping[3];
 extern u8               g_ShisuToppingR;
 extern u8               g_ShisuToppingG;

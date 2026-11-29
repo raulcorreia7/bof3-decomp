@@ -482,8 +482,7 @@ MATCH void func_801D26E0(s16 x, s16 y) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F2));
 }
 
-/* Draws one party member's status window from g_Characters: portrait, name, level, the poison
- * and confusion labels, HP, AP and the experience bar. */
+/* Draws one party member's status window from g_Characters. */
 MATCH void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s32 shaded, s32 unused) {
     Character* records;
     Character* stats;

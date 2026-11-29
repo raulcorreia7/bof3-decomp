@@ -44,7 +44,7 @@ MATCH void func_801E05E0(void) {
         } else {
             D_801483CB -= 9;
             new_scroll = D_801483CA - 9;
-            goto block_22; /* shared scroll join */
+            goto block_22;
         }
     } else if (pad & 8) {
         scroll_hi = D_801483CA & BYTE_MASK;
@@ -76,7 +76,7 @@ MATCH void func_801E05E0(void) {
                 *item_ptr               = slot;
                 D_8014546C[*cursor_ptr] = swapped;
                 cue                     = 0x103;
-                goto block_32; /* shared cue join */
+                goto block_32;
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
             return;

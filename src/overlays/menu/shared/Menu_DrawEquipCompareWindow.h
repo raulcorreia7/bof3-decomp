@@ -1,4 +1,3 @@
-/* The equipment compare window: a party member's name, power, defense, intelligence and agility, the value each stat would reach with the equipment in patch (func_80164EF8) beside an icon chosen by its compare flag, and the six equipment slots, with the task's two selected slots raised. */
 #define MENU_EQUIP_COMPARE_WINDOW_WIDTH  120
 #define MENU_EQUIP_COMPARE_WINDOW_HEIGHT 163
 #define MENU_EQUIP_COMPARE_STATS         4 /* power, defense, intelligence and agility */

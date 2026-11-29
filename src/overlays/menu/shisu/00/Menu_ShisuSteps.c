@@ -189,7 +189,6 @@ MATCH void func_801D11F4(void) {
     func_801D2DA8();
 }
 
-/* Reads the ingredient list and updates the selected amounts. */
 MATCH void func_801D14C0(void) {
     volatile u16* input;
     s32           buttons;

@@ -1,6 +1,6 @@
 #include "start_08.h"
 
-/* func_801DAE14: lists the joined characters outside the field party and opens the party change panel */
+/* Menu_OpenPartyChange: lists the joined characters outside the field party and opens the party change panel */
 MATCH void Menu_OpenPartyChange(u16 buttons) {
     s32 count;
     u8  n;

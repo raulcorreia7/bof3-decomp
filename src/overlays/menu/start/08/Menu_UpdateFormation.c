@@ -92,7 +92,6 @@ MATCH void Menu_UpdateFormation(void) {
             D_80148654       = 0;
             g_PartyFormation = (u8)g_FormationRow * 2 + (g_FormationColumn - 1);
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
-            /* The six party cards sit seven slots before the cursor frame. */
             for (i = 0, cards = closed - 7; i < 6; i++) {
                 if (cards[i].active != 0 && cards[i].mode == 0xB) {
                     cards[i].state = 1;

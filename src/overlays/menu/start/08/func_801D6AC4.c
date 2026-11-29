@@ -1,8 +1,7 @@
 #include "start_08.h"
 #include "menu/inventory.h"
 
-/* Picks the lightest item of each equipment slot, breaking ties by the higher
- * power and then the lower id. */
+/* Picks the lightest item of each equipment slot, breaking ties by the higher power and then the lower id. */
 MATCH void func_801D6AC4(u8 character) {
     Character* record;
     u8*        slots[EQUIP_SLOT_ARMOR + 1];

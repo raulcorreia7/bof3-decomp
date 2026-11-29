@@ -289,8 +289,7 @@ MATCH void func_801D3320(MenuPanelTask* task) {
     } while (i < 0x11);
 }
 
-/* Draws one party member's status window from g_Characters: portrait, name, level, the poison
- * and confusion labels, HP, AP and the experience bar. */
+/* Draws one party member's status window from g_Characters. */
 MATCH void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s32 shaded, s32 unused) {
     Character* records;
     Character* stats;
@@ -382,8 +381,7 @@ MATCH void func_801D4158(s16 x, s16 y, u8 index, u8 flag) {
     s16        label_x;
     s32        text_x;
     s32        exp_value;
-    /* FAKE: retail reserves 24 frame bytes between the outgoing arguments and
-     * the saved registers that no statement in the body uses. */
+    /* FAKE: retail reserves 24 frame bytes between the outgoing arguments and the saved registers that no statement in the body uses. */
     FAKE_STACK_PADS(u8, 24);
 
     UI_WindowDraw((u16)(x + 3), (u16)(y + 3), 0x65, 0x25, 0, CHARACTER_BLOCK->window_style);

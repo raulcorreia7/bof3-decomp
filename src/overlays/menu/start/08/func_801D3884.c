@@ -22,7 +22,6 @@ MATCH void func_801D3884(void) {
         if (step_down < 0) {
             g_UIPanelTasks[MENU_START_PANEL_ITEMS].unk_0A = 3;
         }
-        /* Both directions store the stepped entry. */
         goto store_selection;
     }
     if (trigger & PADLright) {
@@ -34,7 +33,6 @@ MATCH void func_801D3884(void) {
             g_UIPanelTasks[MENU_START_PANEL_ITEMS].unk_0A = 0;
         }
     store_selection:
-        /* Shared tail of both step directions. */
         g_UIPanelTasks[MENU_START_PANEL_ITEMS].unk_0B = s_ChoiceMenuValues[g_UIPanelTasks[MENU_START_PANEL_ITEMS].unk_0A];
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {

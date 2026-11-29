@@ -1,7 +1,6 @@
 #include "start_08.h"
 
-/* Settings list: draws the selected row, applies the row's toggle, then moves
- * the selection. */
+/* Settings list: draws the selected row, applies the row's toggle, then moves the selection. */
 MATCH void func_801E1C20(void) {
     u8*  selection;
     u8*  option;

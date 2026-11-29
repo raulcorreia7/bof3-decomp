@@ -1,8 +1,6 @@
 #include "start_08.h"
 
-/* Character grid of the name entry window: page `page` of D_801ECDBC holds 8 rows of 12 cells. The cells in column 10
- * of rows 3 to 7 hold a command id 1 to 5, drawn as a label; column 11 of those rows is part of that label. The
- * cursor sits at (D_801ED7E0, D_801ED7E4). */
+/* Character grid of the name entry window. */
 MATCH void Menu_DrawNameEntryGrid(u8 page, s16 grid_x, s32 grid_y) {
     NameEntryLabels labels;
     u16             base_y;

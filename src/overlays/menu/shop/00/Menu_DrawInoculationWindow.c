@@ -1,14 +1,11 @@
 #include "shop_00.h"
 
-/* The per-slot shop byte arrays (stride 0x140), the item records addressed by
- * byte offset (stride 0xA4), the shop caption buffer and the panel helpers are
- * declared by shop_00.h; func_8014F800 is declared by gfx/prim.h. */
+/* The per-slot shop byte arrays (stride 0x140), the item records addressed by byte offset (stride 0xA4), the shop caption buffer and the panel helpers are declared by shop_00.h; func_8014F800 is declared by gfx/prim.h. */
 /* func_801D7E1C */
 MATCH void Menu_DrawInoculationWindow(u8 slot, s32 x, s32 y, s32 style, u8 cursor) {
     u8  item;
     s32 rec;
-    /* FAKE: the retail build homes the x copy in s4 and reuses x's s2 for gx;
-     * unpinned the allocator merges x and xpos into one pseudo (82.98). */
+    /* FAKE: the retail build homes the x copy in s4 and reuses x's s2 for gx; unpinned the allocator merges x and xpos into one pseudo (82.98). */
     FAKE_REG(s32, xpos, "s4");
     s32 sel;
     u32 enabled;
@@ -30,8 +27,7 @@ MATCH void Menu_DrawInoculationWindow(u8 slot, s32 x, s32 y, s32 style, u8 curso
         sel = -(enabled != 0) & 0x7;
     }
     i   = 0;
-    /* The x - x term keeps x live across the xpos copy, so the allocator keeps
-     * the copy instruction instead of merging xpos with x. */
+    /* The x - x term keeps x live across the xpos copy, so the allocator keeps the copy instruction instead of merging xpos with x. */
     rec = item * 164 + x - x;
     gx  = xpos + 8;
     do {

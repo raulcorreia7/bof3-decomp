@@ -1,4 +1,3 @@
-/* Fills a menu panel and draws its tiled border. */
 /* func_801D6470 (bate), func_801DBF18 (shop), func_801D7418 (shisu), func_801DF410 (start) */
 MATCH void Menu_DrawFilledPanel(s16 x, s16 y, s16 width, s32 height) {
     u8 i;

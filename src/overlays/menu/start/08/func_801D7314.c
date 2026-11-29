@@ -1,8 +1,6 @@
 #include "start_08.h"
 
-/* Runs the command-row cursor of the start menu: moves D_801ED648 on
- * left/right, then on confirm advances the menu step by the chosen row, or on
- * cancel backs out to the previous panel. */
+/* Runs the command-row cursor of the start menu. */
 MATCH void func_801D7314(void) {
     s32 buttons;
     u8  old;

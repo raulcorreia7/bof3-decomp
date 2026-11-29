@@ -1,4 +1,4 @@
-/* Draws the experience window of one character at x, y: the caption and value of the character's EXP (flag 0) or of the EXP to the next level (flag 1), under the window sprites. A statement macro: the two captions and the sprite run differ per image. Every change must verify every member. */
+/* Every change must verify every member. */
 /* func_801D31B0 (bate), func_801D8C58 (shop), func_801DC150 (start) */
 #define MENU_DRAW_EXPERIENCE_WINDOW(exp_caption, next_caption, sprites)                                                                                                        \
     {                                                                                                                                                                          \

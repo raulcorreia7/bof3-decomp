@@ -40,8 +40,7 @@ MATCH void func_801D3A98(void) {
         }
         g_UIPanelTasks[MENU_START_PANEL_ITEMS].flags  = 0xFF;
         g_UIPanelTasks[MENU_START_PANEL_ITEMS].unk_0C = s_ChoiceMenuCursors[g_UIPanelTasks[MENU_START_PANEL_ITEMS].unk_0A];
-        /* g_MenuStep.state through g_MenuStep.sub_step: retail keeps the symbol-relative
-         * address in a register for the read-modify-write. */
+        /* g_MenuStep.state through g_MenuStep.sub_step: retail keeps the symbol-relative address in a register for the read-modify-write. */
         (&g_MenuStep.sub_step)[1]++;
     } else if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));

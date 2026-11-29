@@ -252,7 +252,7 @@ u8 *D_801E5FC0[17] = {
 
 u32 unk_801E6004[2] = { 0xA4120A13, 0x00000000 };
 
-/* Portrait cells by portrait index, read by func_801E4FC8 (0x801E4FC8); the same cells as g_MenuPortraitAtlas. */
+/* Portrait cells by portrait index, read by func_801E4FC8; the same cells as g_MenuPortraitAtlas. */
 MenuPortraitSprite g_ShopPortraitAtlas[12] = {
     {120, 0, 176, 2},  {40, 48, 240, 2}, {80, 0, 32, 2},   {160, 0, 192, 2},  {200, 0, 208, 2}, {40, 0, 0, 2},
     {80, 48, 208, 1},  {0, 0, 16, 2},    {120, 48, 224, 1}, {120, 0, 176, 2},  {0, 48, 224, 2},  {160, 48, 240, 1},

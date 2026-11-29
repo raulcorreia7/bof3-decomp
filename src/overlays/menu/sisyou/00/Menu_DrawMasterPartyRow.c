@@ -10,8 +10,7 @@ MATCH void Menu_DrawMasterPartyRow(u16 x, u16 y, u8 entry, u8 icon) {
 
     base = &g_WindowStyle;
     UI_WindowDraw((x + 3), (y + 3), MENU_CHARACTER_WINDOW_WIDTH, MENU_CHARACTER_WINDOW_HEIGHT, 0, base[0]);
-    /* FAKE: the record base is formed straight from the byte symbol; folding the offset through the pointer local
-     * places the address pair too early. */
+    /* FAKE: the record base is formed straight from the byte symbol; folding the offset through the pointer local places the address pair too early. */
     record = (Character*)(&g_WindowStyle + 0x16) + entry;
     Menu_DrawPortrait((x + 86), (y + 0x2), record->character_id, ((record->status >> 6) & 2));
     UI_TextDraw((x + 20), (y + 3), 0, CHARACTER_NAME_LENGTH, (u8*)record);

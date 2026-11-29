@@ -67,7 +67,6 @@ MATCH void func_801E18D0(void) {
     }
     if (g_GameEntryState == 2) {
         if (g_PadStates[0].pressed & PADstart) {
-            /* Both arms converge on the shared advance block. */
             goto advance;
         }
     } else if (g_PadStates[0].pressed & g_InputMasks[INPUT_SLOT_CANCEL]) {

@@ -1,8 +1,6 @@
 #include "shop_00.h"
 
-/* The ability cost is the sort key. Indexed at each use
- * so the symbol address rematerializes per access (no held base pointer).
- */
+/* Indexed at each use so the symbol address rematerializes per access (no held base pointer). */
 
 /* func_801E1D84 */
 MATCH void Menu_SortAbilityStockByCostAscending(void) {

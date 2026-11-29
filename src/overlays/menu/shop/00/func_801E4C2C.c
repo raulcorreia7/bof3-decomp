@@ -19,7 +19,6 @@ MATCH s32 func_801E4C2C(s32 item_class) {
             enabled = g_PartyMenuFlags & 0x20;
             break;
         default:
-            /* Other classes scan the entry list after the flag tests. */
             goto scan;
     }
     if (enabled == 0) {
@@ -36,7 +35,6 @@ scan:
     }
     do {
         if ((Party_HasSkill(value) & BYTE_MASK) == 0) {
-            /* An entry that misses ends the scan. */
             goto fail;
         }
         entry++;

@@ -1,12 +1,10 @@
 #include "shop_00.h"
 
-/* The description panel's frame is this wide and this tall. */
 #define SHOP_DESC_PANEL_WIDTH    0xAA
 #define SHOP_DESC_PANEL_HEIGHT   0x1C
 /* The border sprite rows along the panel's top and bottom edges. */
 #define SHOP_DESC_BORDER_COLUMNS 20
 #define SHOP_DESC_BORDER_ROWS    2
-/* Each border sprite is one cell wide. */
 #define SHOP_DESC_BORDER_STRIDE  8
 /* Layout in pixels: the window, the lines inside it and the frame edges. */
 #define SHOP_DESC_SHADOW_OFFSET  3
@@ -22,9 +20,7 @@
 #define SHOP_DESC_BOTTOM_Y       24
 #define SHOP_DESC_RIGHT_X        168
 
-/* The shared panel task names the shop fields only by offset: unk_06 is the
- * panel's y origin, unk_0A the item category, unk_0B the item id, unk_0C the
- * quantity (the "*%2d" line) and unk_0D the discount flag. */
+/* The shared panel task names the shop fields only by offset. */
 
 MATCH void func_801E37F4(MenuPanelTask* task) {
     char* buffer;

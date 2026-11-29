@@ -1,7 +1,6 @@
 #include "start_08.h"
 
-/* Draws the inventory panel of the character menu: its item list from the
- * g_SaveData.found_genes flag word, the title, the corner and edge frame sprites. */
+/* Draws the inventory panel of the character menu. */
 #ifdef NON_MATCHING
 NON_MATCHING void func_801EAF98(MenuPanelTask* task) {
     u8   scroll_y;
