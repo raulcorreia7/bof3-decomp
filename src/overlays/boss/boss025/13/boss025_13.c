@@ -71,7 +71,8 @@ MATCH void func_800C1AA0(void) {
     }
 }
 
-MATCH void func_800C1AF8(void) {
+/* func_800C1AF8 */
+MATCH void Boss_DoNothing(void) {
 }
 
 MATCH void func_800C1B00(void) {
@@ -147,7 +148,8 @@ MATCH void func_800C1D64(void) {
 MATCH void func_800C1D78(void) {
 }
 
-MATCH void func_800C1D80(void) {
+/* func_800C1D80 */
+MATCH void Boss_DoNothing_800C1D80(void) {
 }
 
 /* func_800C1D88 */
@@ -245,7 +247,8 @@ MATCH void func_800C2160(void) {
     *flag |= 0x20;
 }
 
-MATCH void func_800C217C(void) {
+/* func_800C217C */
+MATCH void Boss_DoNothing_800C217C(void) {
 }
 
 MATCH void func_800C2184(void) {

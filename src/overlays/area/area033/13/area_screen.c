@@ -42,18 +42,20 @@ MATCH void Area_WidenActor(void) {
 
 #include "overlays/area/shared/Actor_SetScreenOrigin.h"
 
-MATCH void func_801F3350(void) {
+/* func_801F3350 */
+MATCH void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F4F78, SELF(Actor)->header.mode);
 }
 
 #include "overlays/area/shared/Actor_NextStep.h"
 
 MATCH void func_801F33D4(void) {
-    func_801F33FC();
+    Area_RunStep();
     func_801F35C0();
 }
 
-MATCH void func_801F33FC(void) {
+/* func_801F33FC */
+MATCH void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F4F80, SELF(Actor)->header.step);
 }
 

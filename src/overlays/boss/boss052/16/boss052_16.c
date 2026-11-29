@@ -32,7 +32,8 @@ MATCH void Boss_EnemyScriptMode(s32 mode) {
     D_800C1F98[(u8)mode]();
 }
 
-MATCH void func_800C19BC(void) {
+/* func_800C19BC */
+MATCH void Boss_DoNothing(void) {
 }
 
 MATCH void func_800C19C4(void) {

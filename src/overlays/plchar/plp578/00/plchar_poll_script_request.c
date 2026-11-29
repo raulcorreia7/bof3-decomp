@@ -11,11 +11,13 @@ __asm__(".include \"include/match/macro.inc\"\n");
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801CE610(void) {
+/* func_801CE610 */
+MATCH void PlChar_RunStep2(void) {
     SYS_DISPATCH_TASK(D_801CFAC4, 2, g_Self);
 }
 
-MATCH void func_801CE654(void) {
+/* func_801CE654 */
+MATCH void PlChar_StartFreeFacing(void) {
     CHAR_START_FREE_FACING;
 }
 
@@ -27,7 +29,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/plchar/shared/PlChar_PollScriptRequest.h"
 
-MATCH void func_801CEA00(void) {
+/* func_801CEA00 */
+MATCH void PlChar_RunStep3(void) {
     SYS_DISPATCH_TASK(D_801CFAD0, 2, g_Self);
 }
 

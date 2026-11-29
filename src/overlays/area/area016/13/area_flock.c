@@ -14,7 +14,8 @@ MATCH void func_801F40C4(s16 x, s16 y) {
     UI_TextDraw(x + 4, y + 4, 0, TEXT_LENGTH_MAX, (u8*)(D_80010008 + 0x80010000u));
 }
 
-MATCH void func_801F4178(void) {
+/* func_801F4178 */
+MATCH void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F51AC, SELF(Actor)->header.mode);
 }
 
@@ -24,7 +25,8 @@ MATCH void func_801F4178(void) {
 
 #include "overlays/area/shared/Actor_Fly.h"
 
-MATCH void func_801F45CC(void) {
+/* func_801F45CC */
+MATCH void Area_RunMode2(void) {
     SYS_DISPATCH_BYTE(D_801F51D0, SELF(Actor)->header.mode);
 }
 

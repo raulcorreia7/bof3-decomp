@@ -24,10 +24,12 @@ MATCH void func_800C18EC(u8 index) {
     D_800C1C54[index]();
 }
 
-MATCH void func_800C1924(void) {
+/* func_800C1924 */
+MATCH void Boss_DoNothing(void) {
 }
 
-MATCH void func_800C192C(void) {
+/* func_800C192C */
+MATCH void Boss_DoNothing_800C192C(void) {
 }
 
 MATCH void func_800C1934(void) {
@@ -44,18 +46,21 @@ MATCH void Boss_EnemyScriptMode(s32 mode) {
     D_800C1C90[(u8)mode]();
 }
 
-MATCH void func_800C1A1C(void) {
+/* func_800C1A1C */
+MATCH void Boss_DoNothing_800C1A1C(void) {
 }
 
-MATCH void func_800C1A24(void) {
+/* func_800C1A24 */
+MATCH void Boss_DoNothing_800C1A24(void) {
 }
 
-MATCH void func_800C1A2C(void) {
+/* func_800C1A2C */
+MATCH void Boss_DoNothing_800C1A2C(void) {
 }
 
 MATCH void func_800C1A34(void) {
     g_Battle.choose_ending_hook = func_800C1B10;
-    g_Battle.end_hook           = func_800C1B74;
+    g_Battle.end_hook           = Boss_DoNothing_800C1B74;
     g_Battle.boss_event_hook    = func_800C1B08;
     g_Battle.target_selector    = BATTLE_TARGET_ENEMY_SIDE;
     SELF_SET(&g_BattleEnemyBattlers[7]);
@@ -82,7 +87,8 @@ MATCH void func_800C1B10(void) {
     Battle_EndDefeat();
 }
 
-MATCH void func_800C1B74(void) {
+/* func_800C1B74 */
+MATCH void Boss_DoNothing_800C1B74(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"

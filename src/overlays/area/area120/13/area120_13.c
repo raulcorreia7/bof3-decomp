@@ -1,0 +1,545 @@
+/* area120: one source file; the bytes show no boundary inside this image. */
+#include "area120_13.h"
+
+/* func_801F2C18 */
+MATCH void Area_GaistSparksRun(void) {
+    SYS_DISPATCH_BYTE(D_801F43B8 + 0x8, SELF(Actor)->header.mode);
+}
+
+/* func_801F2C5C */
+MATCH void Area_GaistSparksStart(void) {
+    Actor* actor;
+
+    Area_GaistInitSparks();
+    actor         = SELF(Actor);
+    actor->unk_06 = 0;
+    actor->unk_32 = 0x78;
+    SELF(Actor)->header.mode++;
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));
+}
+
+/* func_801F2CB4 */
+MATCH void Area_GaistSparksGather(void) {
+    s16 timer;
+
+    Area_GaistAddSpark();
+    Area_GaistAddSpark();
+    Area_GaistAddSpark();
+    Area_GaistAddSpark();
+    Area_GaistRunSparks();
+    timer               = SELF(Actor)->unk_32 - 1;
+    SELF(Actor)->unk_32 = timer;
+    if (timer == 0) {
+        SELF(Actor)->unk_06 = 1;
+        SELF(Actor)->unk_32 = 0x3C;
+        SELF(Actor)->header.mode++;
+    }
+}
+
+/* func_801F2D40 */
+MATCH void Area_GaistSparksWait(void) {
+    Area_GaistRunSparks();
+    if (g_ScriptVars[0] == 0x11) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x03));
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x02));
+        SELF(Actor)->unk_06 = 2;
+        SELF(Actor)->header.mode++;
+    }
+}
+
+MATCH void func_801F2DB0(void) {
+    if (!(Area_GaistRunSparks() & BYTE_MASK)) {
+        Actor_Clear();
+    }
+}
+
+/* func_801F2DE4 */
+MATCH void Area_GaistTilesRun(void) {
+    SYS_DISPATCH_BYTE(D_801F43B8 + 0x18, SELF(Actor)->header.mode);
+}
+
+/* Spawns a copy of the g_Actors[2] row in a free actor slot and advances the current task's mode. */
+/* func_801F2E28 */
+MATCH void Area_GaistTilesCapture(void) {
+    SpawnedActor* slot;
+    Actor*        previous;
+    u8            index;
+
+    index = Actor_FindFreeSpawned();
+    if (index != GAME_NONE) {
+        slot = &g_SpawnedActors[index];
+        GFX_ClearRect(832, 256, 128, 256);
+        *slot              = *(SpawnedActor*)&g_Actors[2];
+        slot->header.flags = 1;
+        slot->pos.x.fixed  = g_Actors[2].pos.x.fixed;
+        slot->pos.y.fixed  = g_Actors[2].pos.y.fixed;
+        slot->pos.z.fixed  = g_Actors[2].pos.z.fixed;
+        slot->screen_x     = AREA120_IMAGE_RECT->box.x;
+        slot->screen_y     = AREA120_IMAGE_RECT->box.y;
+        slot->unk_24 |= 0x88;
+        previous = SELF(Actor);
+        SELF_SET(slot);
+        Area_AddGridActor();
+        Actor_Clear();
+        SELF_SET(previous);
+        previous->timer = 2;
+    }
+    SELF(Actor)->header.mode += 1;
+}
+
+MATCH void func_801F2F84(void) {
+    Actor* actor = SELF(Actor);
+    RECT   rect;
+
+    actor->timer--;
+    if (actor->timer == 0) {
+        setRECT(&rect, 832, 256, AREA120_IMAGE_RECT->box.w, AREA120_IMAGE_RECT->box.h);
+        StoreImage(&rect, (u32*)AREA_WORK);
+        SELF(Actor)->header.mode++;
+    }
+}
+
+/* func_801F3010 */
+MATCH void Area_GaistTilesScatter(void) {
+    s32             point[3];
+    DVECTOR         screen;
+    u8              scratch[32];
+    u16*            pixels;
+    AreaRiseTile*   tile;
+    u8              row;
+    u8              col;
+    AreaScreenRect* rect;
+
+    for (row = 0; row < 0x50; row++) {
+        D_801F4F34[row] = 0;
+    }
+    Camera_SetMatrix(scratch);
+    point[0] = g_Actors[2].pos.x.fixed;
+    point[1] = g_Actors[2].pos.y.fixed;
+    point[2] = g_Actors[2].pos.z.fixed;
+    Camera_ProjectPoint(point, &screen);
+    pixels     = MEM_PTR(u16, AREA_WORK);
+    tile       = MEM_PTR(AreaRiseTile, AREA_WORK + 0x2D00u);
+    D_801F4FD4 = 0;
+    for (row = 0; row < LOH(AREA120_IMAGE_RECT->box.h); row++) {
+        rect = AREA120_IMAGE_RECT;
+        for (col = 0; (s16)col < (s16)AREA120_IMAGE_RECT->box.w; col++) {
+            if (*pixels != 0) {
+                tile->color = *pixels;
+                tile->x     = (col + (screen.vx - rect->box.x)) << 4;
+                tile->y     = (screen.vy - rect->box.y + row) << 4;
+                if (D_801F4F34[col] < (s16)tile->y) {
+                    D_801F4F34[col] = tile->y;
+                }
+                tile->timer = rect->box.h - row + RANDOM_MASK(7);
+                tile->step  = RANDOM_MASK(0x1F);
+                tile->limit = col;
+                tile++;
+                D_801F4FD4++;
+            }
+            pixels++;
+        }
+    }
+    SELF(Actor)->header.mode++;
+}
+
+MATCH void func_801F3224(void) {
+    u8* row;
+    u16 i;
+
+    row = MEM_PTR(u8, 0x800E7500u);
+    for (i = 0; i < D_801F4FD4; i++) {
+        *row = 3;
+        row += 12;
+    }
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));
+    SELF(Actor)->header.mode++;
+}
+
+/* Steps the rising tiles: pulse the colour, grow the height, then drop the tile past its limit. */
+/* func_801F3298 */
+MATCH void Area_GaistTilesFall(void) {
+    AreaRiseTile* tile;
+    TILE_1*       prim;
+    u16           y;
+    u8            flags;
+    u8            timer;
+    u8            missed;
+    u16           i;
+
+    missed = 1;
+    tile   = MEM_PTR(AreaRiseTile, AREA_WORK + 0x2D00u);
+    i      = 0;
+    g_Actors[2].header.flags |= ACTOR_FLAG_HIDDEN;
+    if (D_801F4FD4 != 0) {
+        do {
+            flags = tile->flags;
+            if ((flags & 0x1) != 0) {
+                switch (flags & 0xF0) {
+                    case 0:
+                        timer       = tile->timer - 1;
+                        tile->timer = timer;
+                        if (timer == 0) {
+                            tile->flags += 0x10;
+                            tile->timer = 0x10;
+                        }
+                        break;
+                    case 0x10:
+                        tile->step += 2;
+                        y       = tile->y + tile->step;
+                        tile->y = y;
+                        if (D_801F4F34[tile->limit] < (s16)y) {
+                            tile->flags = 0;
+                        }
+                        break;
+                }
+                prim = (TILE_1*)g_GfxPrimCursor;
+                SetTile1(prim);
+                setXY0(prim, (s16)tile->x >> 4, (s16)tile->y >> 4);
+                setRGB0(prim, (tile->color & 0x1F) << 3, (tile->color & 0x3E0) >> 2, (tile->color & 0x7C00) >> 7);
+                GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(TILE_1));
+                missed = 0;
+            }
+            tile++;
+            i++;
+        } while (i < D_801F4FD4);
+    }
+    if (missed != 0) {
+        Actor_Clear();
+    }
+}
+
+/* func_801F3468 */
+MATCH void Area_GaistDrawSpark(AreaEffect* effect) {
+    SVECTOR screen[7];
+    TILE_1* dot;
+    TILE*   tile;
+    u8      blue;
+
+    GFX_SET_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100));
+    Area_CellAddPrim(effect->x, effect->z, 0, 0xC);
+    Camera_ProjectPoint(&effect->x, (DVECTOR*)&screen[0]);
+
+    dot = (TILE_1*)g_GfxPrimCursor;
+    SetTile1(dot);
+    SetSemiTrans(dot, 1);
+    setXY0(dot, screen[0].vx, screen[0].vy);
+    dot->g0 = 0x80;
+    dot->r0 = 0x80;
+    blue    = RANDOM_MASK(1) << 7;
+    dot->b0 = blue;
+    Area_CellAddPrim(effect->x, effect->z, 0, 0xC);
+
+    tile = (TILE*)g_GfxPrimCursor;
+    SetTile(tile);
+    SetSemiTrans(tile, 1);
+    setXY0(tile, screen[0].vx - 1, screen[0].vy - 1);
+    setWH(tile, 3, 3);
+    tile->g0 = 0x20;
+    tile->r0 = 0x20;
+    blue     = RANDOM_MASK(1) << 5;
+    tile->b0 = blue;
+    Area_CellAddPrim(effect->x, effect->z, 0, 0x10);
+}
+
+/* func_801F35B8 */
+MATCH void Area_GaistInitSparks(void) {
+    u8* p;
+    u16 i;
+
+    SELF(Actor)->pos.x.fixed = TO_COORD(37);
+    SELF(Actor)->pos.y.fixed = TO_COORD(116) + COORD_HALF;
+    SELF(Actor)->pos.z.fixed = Area_HeightSample(SELF(Actor)->pos.x.fixed, TO_COORD(116) + COORD_HALF) << 16;
+    p                        = MEM_PTR(u8, AREA_WORK);
+    for (i = 0; i < AREA_EFFECT_COUNT; i++) {
+        *p = 0;
+        p += AREA_EFFECT_STRIDE;
+    }
+}
+
+/* func_801F3630 */
+MATCH void Area_GaistAddSpark(void) {
+    u8* p;
+    u16 i;
+
+    p = MEM_PTR(u8, AREA_WORK);
+    for (i = 0; i < AREA_EFFECT_COUNT; i++) {
+        if (p[0] == 0) {
+            p[0] = 1;
+            p[2] = 0;
+            p[3] = D_801F43E4;
+            D_801F43E4 ^= 1;
+            return;
+        }
+        p += AREA_EFFECT_STRIDE;
+    }
+}
+
+/* func_801F36B0 */
+MATCH u8 Area_GaistRunSparks(void) {
+    AreaEffect* effect;
+    u8          scratch[32];
+    u16         i;
+    u8          handled;
+
+    Camera_SetMatrix(scratch);
+
+    handled = 0;
+    effect  = MEM_PTR(AreaEffect, AREA_WORK);
+    i       = 0;
+    do {
+        if (effect->active != 0) {
+            switch (effect->state) {
+                case 0:
+                    effect->timer = 0x20;
+                    effect->x     = SELF(Actor)->pos.x.fixed;
+                    effect->z     = SELF(Actor)->pos.y.fixed + (effect->side != 0 ? TO_COORD_HALF(2) : -TO_COORD_HALF(2));
+                    effect->y     = SELF(Actor)->pos.z.fixed + TO_COORD(384);
+                    effect->speed = ((RANDOM_MASK(0x1FF) - 0x180) << 16) / 32;
+                    effect->state += 1;
+                    break;
+                case 1:
+                    effect->x -= 0x2C00;
+                    effect->z += effect->side != 0 ? -0xC00 : 0xC00;
+                    effect->y += effect->speed;
+                    if (--effect->timer == 0) {
+                        effect->angle = RANDOM_MASK(0x1F) | (effect->side != 0 ? ANGLE_90 : -ANGLE_90);
+                        effect->state += SELF(Actor)->unk_06 + 1;
+                        effect->timer = 0x20;
+                    }
+                    break;
+                case 2:
+                    effect->x     = (rcos(effect->angle) << 4) + SELF(Actor)->pos.x.fixed - TO_COORD_HALF(5);
+                    effect->z     = (rsin(effect->angle) << 4) + SELF(Actor)->pos.y.fixed;
+                    effect->angle = (effect->angle + (effect->side != 0 ? 128 : -128)) & ANGLE_MASK;
+                    if (--effect->timer == 0) {
+                        effect->active = 0;
+                    }
+                    break;
+                case 3:
+                    effect->x     = (rcos(effect->angle) << 4) + SELF(Actor)->pos.x.fixed - TO_COORD_HALF(5);
+                    effect->z     = (rsin(effect->angle) << 4) + SELF(Actor)->pos.y.fixed;
+                    effect->angle = (effect->angle + (effect->side != 0 ? 128 : -128)) & ANGLE_MASK;
+                    if (SELF(Actor)->unk_06 == 2) {
+                        effect->speed = RANDOM_MASK(0x7F) + 128;
+                        effect->timer = 16;
+                        effect->state += 1;
+                    }
+                    break;
+                case 4:
+                    effect->x += (effect->speed * rcos(effect->angle)) >> 4;
+                    effect->z += (effect->speed * rsin(effect->angle)) >> 4;
+                    if (--effect->timer == 0) {
+                        effect->active = 0;
+                    }
+                    break;
+            }
+            Area_GaistDrawSpark(effect);
+            handled = 1;
+        }
+        effect++;
+        i++;
+    } while (i < AREA_EFFECT_COUNT);
+    return handled;
+}
+
+/* func_801F3A38 */
+MATCH void Area_GaistPulseRun(void) {
+    SYS_DISPATCH_BYTE(D_801F43B8 + 0x30, SELF(Actor)->header.step);
+}
+
+/* func_801F3A7C */
+MATCH void Area_GaistPulsePlace(void) {
+    s16 index;
+
+    index                    = SELF(Actor)->pos.x.part.integer;
+    SELF(Actor)->pos.x.fixed = D_801F4404[index * 2] << 16;
+    SELF(Actor)->pos.y.fixed = D_801F4405[index * 2] << 16;
+    SELF(Actor)->vel.x       = (s32)(D_801EB748 + index * 0x118);
+    SELF(Actor)->timer       = 0;
+    SELF(Actor)->unk_0A      = 0;
+    SELF(Actor)->header.step += 1;
+    Area_GaistDrawPulse(0x80, 0x40, 1, 0);
+}
+
+/* func_801F3B28 */
+MATCH void Area_GaistPulseWaitBattle(void) {
+    if (g_GameEntryStateWord == 0x50005) {
+        SELF(Actor)->header.step += 1;
+    }
+    Area_GaistDrawPulse(0x80, 0x40, 1, 0);
+}
+
+MATCH void func_801F3B84(void) {
+    s32 arg;
+
+    if (g_GameEntryState == GAME_MODE_BATTLE && g_GameEntrySubstate != g_GameEntryState) {
+        SELF(Actor)->header.step -= 1;
+    }
+    if ((MEM(u32, SELF(Actor)->vel.x) & 0xFFFF00) == 0x20800) {
+        SELF(Actor)->header.step = 4;
+    }
+    if ((MEM(u32, SELF(Actor)->vel.x) & 0xFFFF00) == 0x10600) {
+        SELF(Actor)->header.step = 6;
+    }
+    if ((MEM(u32, SELF(Actor)->vel.x) & 0xFFFF00) == 0x20600) {
+        SELF(Actor)->header.step = 6;
+    }
+    if ((MEM(u32, SELF(Actor)->vel.x) & 0xFFFF00) == 0x30600) {
+        SELF(Actor)->header.step = 5;
+    }
+    if ((MEM(u32, SELF(Actor)->vel.x) & 0xFFFF00) == 0x40600) {
+        SELF(Actor)->header.step = 3;
+    }
+    arg = 0x80;
+    if ((MEM(u32, SELF(Actor)->vel.x) & 0xFFFF00) == 0x10300) {
+        arg = (g_Battle.unk_24[4] * 6 + 0x3F) & 0xF8;
+    }
+    Area_GaistDrawPulse(arg, 0x40, 1, 0);
+}
+
+MATCH void func_801F3D14(void) {
+    u8 step;
+
+    SELF(Actor)->timer += 2;
+    step = SELF(Actor)->timer;
+    Area_GaistDrawPulse(0x80 - (step * 2), 0x40 - step, 1, 0);
+    if (SELF(Actor)->timer >= 64U) {
+        Actor_Clear();
+    }
+}
+
+MATCH void func_801F3D94(void) {
+    if ((MEM(u32, SELF(Actor)->vel.x) & 0xFFFF00) != 0x20800) {
+        SELF(Actor)->header.step = 2;
+    }
+    Area_GaistDrawPulse(0xE0, 0x70, 2, 0);
+}
+
+/* func_801F3DF0 */
+MATCH void Area_GaistPulseStep(void) {
+    Actor* t;
+    FAKE_REG(u32, timer, "v1");
+    FAKE_REG(s32, a, "a0");
+    s32 v;
+
+    SELF(Actor)->timer++;
+    t     = SELF(Actor);
+    timer = t->timer;
+    a     = 8;
+    v     = a - timer;
+    if (v < 0) {
+        v = -v;
+    }
+    a = a - v;
+    if (timer >= 0x10) {
+        t->timer                 = 0;
+        SELF(Actor)->header.step = 2;
+    }
+    Area_GaistDrawPulse(0x80, 0x40, 1, -a << 4);
+}
+
+MATCH void func_801F3E7C(void) {
+    s32 x;
+    s32 y;
+
+    if ((MEM(s32, SELF(Actor)->vel.x) & 0xFFFF00) == 0x30600) {
+        SELF(Actor)->timer       = 0;
+        SELF(Actor)->header.step = 5;
+        Area_GaistPulseStep();
+    } else {
+        SELF(Actor)->timer += 8;
+        x = abs(64 - SELF(Actor)->timer) + 0x40;
+        y = abs(0x20 - (SELF(Actor)->timer >> 1)) + 0x20;
+        if (SELF(Actor)->timer >= 128) {
+            SELF(Actor)->timer       = 0;
+            SELF(Actor)->header.step = 2;
+        }
+        Area_GaistDrawPulse(x, y, 1, 0);
+    }
+}
+
+#define AREA_EFFECT_PART_TAG  (0xBF00u << 16)
+#define AREA_EFFECT_PART_TILE 0x9111u
+#define AREA_EFFECT_PART_WORD (AREA_EFFECT_PART_TAG | AREA_EFFECT_PART_TILE)
+
+/* Draws the two ground quads of a field-effect part at the task's position: each
+ * one projects the four scratchpad corners and queues a textured tile. The task's
+ * phase byte advances by phase_step and wraps at twelve; halved, it picks the two
+ * tiles of the pair, the second one two rows on and wrapping at six. */
+/* func_801F3F5C */
+MATCH void Area_GaistDrawPulse(s32 part, s32 span, s32 phase_step, s32 offset) {
+    POLY_FT4* prim;
+    long      depth;
+    long      flag;
+    u32       part_words[2];
+    s32       x;
+    s32       y;
+    s32       tpage;
+    s32       i;
+
+    SELF(Actor)->unk_0A += phase_step;
+    SELF(Actor)->unk_0A = (SELF(Actor)->unk_0A < 12) ? SELF(Actor)->unk_0A : SELF(Actor)->unk_0A - 12;
+    part_words[0]       = SELF(Actor)->unk_0A >> 1;
+    part_words[1]       = (part_words[0] + 2 < 6U) ? part_words[0] + 2 : part_words[0] - 4;
+    for (i = 0; i < 2; i++) {
+        part_words[i] = (((u32)part << 16) | AREA_EFFECT_PART_WORD) + part_words[i];
+    }
+
+    y = ((SELF(Actor)->pos.y.part.integer - 0x80) << 7) + 0x10;
+    x = ((SELF(Actor)->pos.x.part.integer - 0x80) << 7) + 0x10;
+    for (i = 0; i < 2; i++) {
+        tpage = getTPage(1, 0, 320, 256);
+        GFX_SET_DRAW_MODE(tpage);
+        Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, 0xC);
+        prim = (POLY_FT4*)g_GfxPrimCursor;
+        SetPolyFT4(prim);
+        SetShadeTex(prim, 0);
+
+        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[2].vx = x + i * span;
+        g_ScratchPadVectors[1].vx = g_ScratchPadVectors[3].vx = x - i * span;
+        g_ScratchPadVectors[0].vy                             = (i == 0) ? y + span - offset : y - offset;
+        g_ScratchPadVectors[2].vy                             = (i == 0) ? y + span : y;
+        g_ScratchPadVectors[1].vy                             = (i == 0) ? y - span - offset : y - offset;
+        g_ScratchPadVectors[3].vy                             = (i == 0) ? y - span : y;
+        g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz = -(s16)Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) / 2 - (s16)(span * 2 + 0xC0);
+        g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz = -(s16)Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) / 2 - 0xC0;
+
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &depth, &flag);
+        Area_ApplyTileToQuad(part_words[i], prim, 1);
+        Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, 0x28);
+    }
+}
+
+MATCH void func_801F42F0(void) {
+    MESSAGE_REQUEST_CLEAR();
+    if (MENU_SELECTION_ARMED()) {
+        g_ScriptVars[0] = 0x14;
+    } else {
+        g_ScriptVars[0] = 0xA;
+    }
+}
+
+MATCH void func_801F4320(void) {
+    MESSAGE_REQUEST_CLEAR();
+    if (MENU_SELECTION_ARMED()) {
+        g_ScriptVars[0] = 0x1E;
+    } else {
+        g_ScriptVars[0] = 0x28;
+    }
+}
+
+MATCH void func_801F4350(void) {
+    u16* count;
+
+    if (g_UIMessageChoice == 0) {
+        count = &g_ScriptWorkRecord->unk_7E;
+        MESSAGE_REQUEST_CLEAR();
+        *count += 1;
+        g_ScenarioState.state_04 = 0xD;
+        g_ScenarioState.step     = 8;
+    } else {
+        g_UIMessageRequest = MSG_AREA120_DECLINE_TAKE_TIME;
+    }
+}

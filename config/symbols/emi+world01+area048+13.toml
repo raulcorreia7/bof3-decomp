@@ -1,3 +1,4 @@
 ["emi/world01/area048/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_ClearActor = { addr = 0x801F2EA0, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Area_RunStep = { addr = 0x801F37B0, type = "func", source = "body runs the table the task mode or step selects" }
