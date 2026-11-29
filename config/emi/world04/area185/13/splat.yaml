@@ -8,7 +8,7 @@ segments:
     section_order: [.data, .rodata]
     subsegments:
       - [0x0, .data, g_AreaModuleId]
-      - [0x4, .rodata, fairy_answers]
+      - [0x4, .rodata, area185_13]
   # Placement: a source shared with the earlier segment must claim its sections first.
   - name: main
     type: code
@@ -17,7 +17,6 @@ segments:
     align: 4
     section_order: [.text, .data, .rodata, .bss]
     subsegments:
-      - [0x18, c, fairy_answers]
-      - [0x874, c, area_801f3474]
+      - [0x18, c, area185_13]
       - [0xB14, .data, D_801F3714]
   - [0xE88]
