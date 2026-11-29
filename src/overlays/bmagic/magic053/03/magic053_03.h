@@ -15,7 +15,8 @@ extern BattleEffect D_801F0578[];
 #define BMAGIC_EFFECT_SLOTS D_801F0578
 #define BMAGIC_EFFECT_COUNT 32
 void func_801EFD50(void);
-void func_801F01C0(void);
+/* func_801F01C0 */
+void BMagic_LavaburstRecordDraw(void);
 
 extern StepRoutines3 D_801EEC04;
 

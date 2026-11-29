@@ -8,7 +8,8 @@
 extern StepRoutines6 D_801EEC04;
 extern BMagicEffect* D_801F20DC;
 
-void func_801EED18(void);
+/* func_801EED18 */
+void BMagic_VigorSpawn(void);
 void func_801EF710(void);
 void func_801F0440(void);
 

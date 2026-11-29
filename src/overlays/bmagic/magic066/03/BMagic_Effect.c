@@ -6,7 +6,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-MATCH void func_801EEC70(void) {
+/* func_801EEC70 */
+MATCH void BMagic_TsunamiStart(void) {
     PartyMember* task;
     PartyMember* battler;
     u32          slot;
@@ -42,7 +43,8 @@ MATCH void func_801EEC70(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-MATCH void func_801EEDB8(void) {
+/* func_801EEDB8 */
+MATCH void BMagic_TsunamiRings(void) {
     u8           timer;
     u32          slot;
     PartyMember* work;
@@ -64,14 +66,16 @@ MATCH void func_801EEDB8(void) {
 /* func_801EEEBC */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EEF00(void) {
+/* func_801EEF00 */
+MATCH void BMagic_TsunamiWaveRun(void) {
     SYS_DISPATCH_BYTE(D_801F006C, SELF(PartyMember)->header.step);
     if (BATTLE_ACTIVE_WORK->param.unk_0B != 0xFF) {
-        BMAGIC_DRAW_IN_ACTOR_MATRIX(func_801EF158);
+        BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_TsunamiWaveDraw);
     }
 }
 
-MATCH void func_801EEF78(void) {
+/* func_801EEF78 */
+MATCH void BMagic_TsunamiWaveStart(void) {
     SELF(PartyMember)->pos.x.fixed  = g_AreaScrollTargetX + 0xFFEE0000;
     SELF(PartyMember)->pos.y.fixed  = g_AreaScrollTargetY + 0x880000;
     SELF(PartyMember)->pos.z.fixed  = g_BattleEffectBattler->pos.z.fixed;
@@ -95,7 +99,8 @@ MATCH void func_801EEFF8(void) {
     }
 }
 
-MATCH void func_801EF04C(void) {
+/* func_801EF04C */
+MATCH void BMagic_TsunamiWaveGrow(void) {
     s32 phase;
 
     SELF(PartyMember)->param.unk_0B = (SELF(PartyMember)->param.unk_0B - 1) & 0x1F;
@@ -106,7 +111,8 @@ MATCH void func_801EF04C(void) {
     }
 }
 
-MATCH void func_801EF0A4(void) {
+/* func_801EF0A4 */
+MATCH void BMagic_TsunamiWaveShrink(void) {
     SELF(PartyMember)->param.unk_0B = (SELF(PartyMember)->param.unk_0B - 1) & 0x1F;
     SELF(PartyMember)->unk_14 -= 2;
     SELF(PartyMember)->unk_10 -= 2;
@@ -115,7 +121,8 @@ MATCH void func_801EF0A4(void) {
     }
 }
 
-MATCH void func_801EF108(void) {
+/* func_801EF108 */
+MATCH void BMagic_TsunamiWaveEnd(void) {
     s32 count;
 
     count = SELF(PartyMember)->unk_10 - 1;
@@ -127,7 +134,8 @@ MATCH void func_801EF108(void) {
     }
 }
 
-MATCH void func_801EF158(void) {
+/* func_801EF158 */
+MATCH void BMagic_TsunamiWaveDraw(void) {
     POLY_FT4* poly;
     POLY_G4*  prim;
     long      depth;
@@ -239,7 +247,8 @@ MATCH void func_801EF878(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF8C8(void) {
+/* func_801EF8C8 */
+MATCH void BMagic_TsunamiRingsGrow(void) {
     u8 timer;
 
     func_801EF984();
@@ -250,7 +259,8 @@ MATCH void func_801EF8C8(void) {
     }
 }
 
-MATCH void func_801EF930(void) {
+/* func_801EF930 */
+MATCH void BMagic_TsunamiRingsEnd(void) {
     u8 timer;
 
     func_801EF984();
@@ -284,7 +294,7 @@ MATCH void func_801EF984(void) {
             work->pos.y.fixed               = g_BattleEnemyBattlers[i].pos.y.fixed + D_801F008C[j].y;
             work->pos.z.fixed               = g_BattleEnemyBattlers[i].pos.z.fixed + D_801F008C[j].z;
             func_801EFFB0();
-            func_801EFCC8();
+            BMagic_TsunamiRingDrawQuads();
             PopMatrix();
         }
     }
@@ -300,7 +310,7 @@ MATCH void func_801EF984(void) {
             work->pos.y.fixed               = g_Game.members[i].pos.y.fixed + D_801F008C[j].y;
             work->pos.z.fixed               = g_Game.members[i].pos.z.fixed + D_801F008C[j].z;
             func_801EFFB0();
-            func_801EFCC8();
+            BMagic_TsunamiRingDrawQuads();
             PopMatrix();
         }
     }
@@ -316,7 +326,8 @@ MATCH void func_801EF984(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-MATCH void func_801EFCC8(void) {
+/* func_801EFCC8 */
+MATCH void BMagic_TsunamiRingDrawQuads(void) {
     POLY_FT4* poly;
     long      depth;
     long      flag;

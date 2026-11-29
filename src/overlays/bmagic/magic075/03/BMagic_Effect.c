@@ -6,7 +6,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-MATCH void func_801EEC70(void) {
+/* func_801EEC70 */
+MATCH void BMagic_PurifyStart(void) {
     PartyMember* actor;
     PartyMember* work;
     u32          slot;
@@ -40,7 +41,8 @@ MATCH void func_801EEC70(void) {
     SND_SEQueueSelection(0x100);
 }
 
-MATCH void func_801EEDE0(void) {
+/* func_801EEDE0 */
+MATCH void BMagic_PurifyGlow(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r = SELF(PartyMember)->param.unk_0B * 2;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g = SELF(PartyMember)->param.unk_0B * 2;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b = SELF(PartyMember)->param.unk_0B * 2;
@@ -66,7 +68,8 @@ MATCH void func_801EEEB0(void) {
 /* func_801EEFF4 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF038(void) {
+/* func_801EF038 */
+MATCH void BMagic_PurifyMoteTask(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(D_801EF7A0 + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -75,7 +78,8 @@ MATCH void func_801EF038(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-MATCH void func_801EF0D0(void) {
+/* func_801EF0D0 */
+MATCH void BMagic_PurifyMotePlace(void) {
     s32          angle;
     s32*         angle_cell;
     u8           count;

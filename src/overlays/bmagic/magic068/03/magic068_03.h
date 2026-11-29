@@ -13,6 +13,7 @@ extern u16           D_801EFCA4[][3];
 
 void func_801DE8C0(s8 index, s8 record_type, u8* text);
 
-void func_801EF55C(void);
+/* func_801EF55C */
+void BMagic_ForetellDrawTiles(void);
 
 #endif

@@ -11,14 +11,16 @@ MATCH void func_801EECDC(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-MATCH void func_801EECFC(void) {
+/* func_801EECFC */
+MATCH void BMagic_WeretigerRun(void) {
     StepRoutines12 steps;
 
     steps = D_801EEC10;
     steps.steps[SELF(PartyMember)->header.step]();
 }
 
-MATCH void func_801EED7C(void) {
+/* func_801EED7C */
+MATCH void BMagic_WeretigerPose(void) {
     PartyMember* saved;
     PartyMember* battler;
 
@@ -32,7 +34,8 @@ MATCH void func_801EED7C(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EEE1C(void) {
+/* func_801EEE1C */
+MATCH void BMagic_WeretigerWaitPose(void) {
     PartyMember* battler;
 
     battler = SELF(PartyMember);
@@ -46,7 +49,8 @@ MATCH void func_801EEE1C(void) {
     battler->header.step += 1;
 }
 
-MATCH void func_801EEEA8(void) {
+/* func_801EEEA8 */
+MATCH void BMagic_WeretigerFocusActor(void) {
     s32*         scroll_x;
     s32*         scroll_y;
     PartyMember* target;
@@ -74,7 +78,8 @@ MATCH void func_801EEEA8(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EEFF8(void) {
+/* func_801EEFF8 */
+MATCH void BMagic_WeretigerBurst(void) {
     u32          effect_slot;
     u8           timer;
     PartyMember* task;
@@ -146,16 +151,17 @@ MATCH void func_801EF20C(void) {
 MATCH void func_801EF29C(void) {
 }
 
-MATCH void func_801EF2A4(void) {
+/* func_801EF2A4 */
+MATCH void BMagic_WeretigerLoadForm(void) {
     PartyMember* battler;
     u32          value;
 
     battler = SELF(PartyMember);
     g_Self  = &g_Game.members[g_Battle.active_battler];
-    func_801F0EEC(1, 2, (0x80 - battler->unk_09) & BYTE_MASK);
-    func_801F0EEC(0, 1, (0x80 - battler->unk_09) & BYTE_MASK);
-    func_801F0EEC(3, 2, battler->unk_09);
-    func_801F0EEC(2, 1, battler->unk_09);
+    BMagic_WeretigerDrawSprite(1, 2, (0x80 - battler->unk_09) & BYTE_MASK);
+    BMagic_WeretigerDrawSprite(0, 1, (0x80 - battler->unk_09) & BYTE_MASK);
+    BMagic_WeretigerDrawSprite(3, 2, battler->unk_09);
+    BMagic_WeretigerDrawSprite(2, 1, battler->unk_09);
     g_Self = battler;
     if (g_BattleEffectBattler->unk_2C.value == 0) {
         value = EMI_SLOT_RTU00;
@@ -172,15 +178,16 @@ MATCH void func_801EF2A4(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF3C8(void) {
+/* func_801EF3C8 */
+MATCH void BMagic_WeretigerFadeIn(void) {
     PartyMember* battler;
 
     battler = SELF(PartyMember);
     g_Self  = &g_Game.members[g_Battle.active_battler];
-    func_801F0EEC(1, 2, (0x80 - battler->unk_09) & BYTE_MASK);
-    func_801F0EEC(0, 1, (0x80 - battler->unk_09) & BYTE_MASK);
-    func_801F0EEC(3, 2, battler->unk_09);
-    func_801F0EEC(2, 1, battler->unk_09);
+    BMagic_WeretigerDrawSprite(1, 2, (0x80 - battler->unk_09) & BYTE_MASK);
+    BMagic_WeretigerDrawSprite(0, 1, (0x80 - battler->unk_09) & BYTE_MASK);
+    BMagic_WeretigerDrawSprite(3, 2, battler->unk_09);
+    BMagic_WeretigerDrawSprite(2, 1, battler->unk_09);
     if (battler->unk_09 != 0x80) {
         battler->unk_09 += 2;
     } else if (EMI_IsReady()) {
@@ -196,7 +203,8 @@ MATCH void func_801EF3C8(void) {
     g_Self = battler;
 }
 
-MATCH void func_801EF570(void) {
+/* func_801EF570 */
+MATCH void BMagic_WeretigerWaitScript(void) {
     PartyMember* battler;
 
     battler = SELF(PartyMember);
@@ -209,7 +217,8 @@ MATCH void func_801EF570(void) {
     battler->header.step += 1;
 }
 
-MATCH void func_801EF5FC(void) {
+/* func_801EF5FC */
+MATCH void BMagic_WeretigerReturn(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -225,7 +234,8 @@ MATCH void func_801EF5FC(void) {
     }
 }
 
-MATCH void func_801EF69C(void) {
+/* func_801EF69C */
+MATCH void BMagic_WeretigerEnd(void) {
     u8 timer;
 
     if (SELF(PartyMember)->timer != 0) {
@@ -246,14 +256,16 @@ MATCH void func_801EF69C(void) {
     Effect_Reset();
 }
 
-MATCH void func_801EF78C(void) {
+/* func_801EF78C */
+MATCH void BMagic_WeretigerChildTask(void) {
     StepRoutines4 table;
 
     table = D_801EEC40;
     SYS_DISPATCH_TASK(table.steps, 1, g_Self);
 }
 
-MATCH void func_801EF7F8(void) {
+/* func_801EF7F8 */
+MATCH void BMagic_WeretigerCopyRun(void) {
     StepRoutines3 handlers;
 
     handlers = D_801EEC50;
@@ -268,13 +280,14 @@ MATCH void func_801EF87C(void) {
 }
 
 MATCH void func_801EF89C(void) {
-    Callback table[2] = {func_801EF8F4, func_801F001C};
+    Callback table[2] = {BMagic_WeretigerCopySpawn, func_801F001C};
 
     table[SELF(PartyMember)->unk_03]();
 }
 
 /* Stages the effect's four sprite rows over the active battler's work image. */
-MATCH void func_801EF8F4(void) {
+/* func_801EF8F4 */
+MATCH void BMagic_WeretigerCopySpawn(void) {
     PartyMember*     saved;
     u8               slot;
     u16*             stage;
@@ -396,17 +409,18 @@ MATCH void func_801F009C(void) {
     }
 }
 
-MATCH void func_801F01C4(void) {
+/* func_801F01C4 */
+MATCH void BMagic_WeretigerBurstStart(void) {
     SELF(PartyMember)->param.unk_0B = 0;
     SELF(PartyMember)->unk_09       = 64;
-    func_801F03D8();
+    BMagic_WeretigerStreakAlloc();
     SELF(PartyMember)->header.step++;
 }
 
 MATCH void func_801F0214(void) {
     u8 timer;
 
-    func_801F03D8();
+    BMagic_WeretigerStreakAlloc();
     timer                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = timer;
     if (timer == 0) {
@@ -414,10 +428,11 @@ MATCH void func_801F0214(void) {
     }
 }
 
-MATCH void func_801F0278(void) {
+/* func_801F0278 */
+MATCH void BMagic_WeretigerBurstGrow(void) {
     u8 ticks;
 
-    func_801F03D8();
+    BMagic_WeretigerStreakAlloc();
     if (!(g_FrameCount & 0x1)) {
         ticks = SELF(PartyMember)->param.unk_0B;
         if (ticks >= 0x18U) {
@@ -429,14 +444,16 @@ MATCH void func_801F0278(void) {
     }
 }
 
-MATCH void func_801F0310(void) {
+/* func_801F0310 */
+MATCH void BMagic_WeretigerBurstWaitOwner(void) {
     if (g_BattleEffectBattler->header.step == 0xA) {
         SELF(PartyMember)->header.step += 1;
     }
-    func_801F03D8();
+    BMagic_WeretigerStreakAlloc();
 }
 
-MATCH void func_801F0364(void) {
+/* func_801F0364 */
+MATCH void BMagic_WeretigerBurstEnd(void) {
     u16 i;
 
     i = 0;
@@ -450,7 +467,8 @@ MATCH void func_801F0364(void) {
     Effect_Reset();
 }
 
-MATCH void func_801F03D8(void) {
+/* func_801F03D8 */
+MATCH void BMagic_WeretigerStreakAlloc(void) {
     u16 count;
     u16 i;
 
@@ -469,14 +487,15 @@ MATCH void func_801F03D8(void) {
 }
 
 MATCH void func_801F0448(void) {
-    Callback table[2] = {func_801F04A0, func_801F05A4};
+    Callback table[2] = {BMagic_WeretigerStreakStart, func_801F05A4};
 
     table[D_801F28B4->mode]();
 }
 
 /* Start the magic064 ring at the active battler: a random angle, both radii at the effect ticker,
  * their speeds, and the centre at the battler screen point plus its facing offset. */
-MATCH void func_801F04A0(void) {
+/* func_801F04A0 */
+MATCH void BMagic_WeretigerStreakStart(void) {
     D_801F28B4->angle       = rand() & 0xFFF;
     D_801F28B4->inner.fixed = TO_COORD(SELF(PartyMember)->param.unk_0B);
     D_801F28B4->outer.fixed = TO_COORD(SELF(PartyMember)->param.unk_0B);
@@ -494,23 +513,29 @@ MATCH void func_801F05A4(void) {
     D_801F28B4->outer.fixed += D_801F28B4->outer_speed;
     D_801F28B4->inner_speed = D_801F28B4->inner_speed * 5 / 4;
     D_801F28B4->outer_speed = D_801F28B4->outer_speed * 5 / 4;
-    func_801F0B8C(D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle), D_801F28B4->inner.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle), D_801F28B4->inner.part.integer),
-                  D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle), D_801F28B4->outer.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle), D_801F28B4->outer.part.integer));
-    func_801F0B8C(D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 1), D_801F28B4->inner.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 1), D_801F28B4->inner.part.integer),
-                  D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 1), D_801F28B4->outer.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 1), D_801F28B4->outer.part.integer));
-    func_801F0B8C(D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 2), D_801F28B4->inner.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 2), D_801F28B4->inner.part.integer),
-                  D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 2), D_801F28B4->outer.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 2), D_801F28B4->outer.part.integer));
-    func_801F0B8C(D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 3), D_801F28B4->inner.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 3), D_801F28B4->inner.part.integer),
-                  D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 3), D_801F28B4->outer.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 3), D_801F28B4->outer.part.integer));
-    func_801F0B8C(D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 4), D_801F28B4->inner.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 4), D_801F28B4->inner.part.integer),
-                  D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 4), D_801F28B4->outer.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 4), D_801F28B4->outer.part.integer));
+    BMagic_WeretigerStreakDrawLine(
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle), D_801F28B4->inner.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle), D_801F28B4->inner.part.integer),
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle), D_801F28B4->outer.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle), D_801F28B4->outer.part.integer));
+    BMagic_WeretigerStreakDrawLine(
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 1), D_801F28B4->inner.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 1), D_801F28B4->inner.part.integer),
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 1), D_801F28B4->outer.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 1), D_801F28B4->outer.part.integer));
+    BMagic_WeretigerStreakDrawLine(
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 2), D_801F28B4->inner.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 2), D_801F28B4->inner.part.integer),
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 2), D_801F28B4->outer.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 2), D_801F28B4->outer.part.integer));
+    BMagic_WeretigerStreakDrawLine(
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 3), D_801F28B4->inner.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 3), D_801F28B4->inner.part.integer),
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 3), D_801F28B4->outer.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 3), D_801F28B4->outer.part.integer));
+    BMagic_WeretigerStreakDrawLine(
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 4), D_801F28B4->inner.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 4), D_801F28B4->inner.part.integer),
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 4), D_801F28B4->outer.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 4), D_801F28B4->outer.part.integer));
     if (D_801F28B4->outer.part.integer > 0x1C0) {
         D_801F28B4->active = 0;
         D_801F28B4->mode   = 0;
     }
 }
 
-MATCH void func_801F0B8C(s16 x0, s16 y0, s16 x1, s16 y1) {
+/* func_801F0B8C */
+MATCH void BMagic_WeretigerStreakDrawLine(s16 x0, s16 y0, s16 x1, s16 y1) {
     LINE_G2* primitive;
 
     primitive = (LINE_G2*)g_GfxPrimCursor;
@@ -522,7 +547,8 @@ MATCH void func_801F0B8C(s16 x0, s16 y0, s16 x1, s16 y1) {
     GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(LINE_G2));
 }
 
-MATCH void func_801F0C38(void) {
+/* func_801F0C38 */
+MATCH void BMagic_WeretigerImageRun(void) {
     StepRoutines3 handlers;
 
     handlers = D_801EEC70;
@@ -532,7 +558,8 @@ MATCH void func_801F0C38(void) {
     }
 }
 
-MATCH void func_801F0CBC(void) {
+/* func_801F0CBC */
+MATCH void BMagic_WeretigerImagePlay(void) {
     Script_Request(SELF(PartyMember)->param.unk_0B);
     do {
     } while (!(Script_AnimStepOnce() & BYTE_MASK));
@@ -554,7 +581,8 @@ MATCH void func_801F0D64(void) {
 
 #include "overlays/bmagic/shared/Effect_ClearTimerNextStep.h"
 
-MATCH void func_801F0DD8(void) {
+/* func_801F0DD8 */
+MATCH void BMagic_WeretigerDimDown(void) {
     PartyMember* work;
     s8           counter;
 
@@ -567,7 +595,8 @@ MATCH void func_801F0DD8(void) {
     Area_PaletteUpdateTint((s8)SELF(PartyMember)->unk_09);
 }
 
-MATCH void func_801F0E50(void) {
+/* func_801F0E50 */
+MATCH void BMagic_WeretigerDimWaitOwner(void) {
     PartyMember* active;
     PartyMember* work;
 
@@ -589,7 +618,8 @@ MATCH void func_801F0E90(void) {
     Area_PaletteUpdateTint((s8)SELF(PartyMember)->unk_09);
 }
 
-MATCH void func_801F0EEC(u32 sprite, s32 blend, s32 color) {
+/* func_801F0EEC */
+MATCH void BMagic_WeretigerDrawSprite(u32 sprite, s32 blend, s32 color) {
     SPRT* prim;
     /* FAKE: the task pointer must stay in v0 across the branch; an unpinned local lands in v1, and the best pure-C body is 0x14C against retail's 0x150. */
     FAKE_REG(PartyMember*, task, "v0");

@@ -8,8 +8,10 @@
 extern Callback D_801EF81C[];
 /* func_800AF3A0 */
 void            Battle_StepRangeToward(VECTOR pos, s16 step);
-void            func_801EF234(void);
-void            func_801EF5C8(void);
+/* func_801EF234 */
+void            BMagic_DreamBreathMoteDraw(void);
+/* func_801EF5C8 */
+void            BMagic_DreamBreathMotePushMatrix(void);
 void            func_801EF6A0(void);
 
 #endif

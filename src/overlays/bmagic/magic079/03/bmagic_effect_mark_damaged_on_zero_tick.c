@@ -9,6 +9,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 /* func_801EED98 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EEDDC(void) {
-    BMAGIC_DISPATCH_AND_DRAW(D_801F02B4, func_801EF458);
+/* func_801EEDDC */
+MATCH void BMagic_DrainOrbATask(void) {
+    BMAGIC_DISPATCH_AND_DRAW(D_801F02B4, BMagic_DrainOrbDraw);
 }

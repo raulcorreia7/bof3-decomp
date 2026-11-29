@@ -4,7 +4,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EF0A8(void) {
+/* func_801EF0A8 */
+MATCH void BMagic_LavaburstChildRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(D_801F0554, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags & 0x1) {
@@ -22,7 +23,8 @@ MATCH void func_801EF0A8(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-MATCH void func_801EF174(void) {
+/* func_801EF174 */
+MATCH void BMagic_LavaburstChildLaunch(void) {
     PartyMember* work;
     PartyMember* sprite;
     s16*         angle;
@@ -74,7 +76,8 @@ MATCH void func_801EF174(void) {
     }
 }
 
-MATCH void func_801EF420(void) {
+/* func_801EF420 */
+MATCH void BMagic_LavaburstChildRise(void) {
     PartyMember* work;
     PartyMember* owner;
     u8           count;
@@ -169,7 +172,7 @@ MATCH void func_801EFD50(void) {
 }
 
 MATCH void func_801EFD94(void) {
-    BMAGIC_DISPATCH_AND_DRAW(D_801F056C, func_801F01C0);
+    BMAGIC_DISPATCH_AND_DRAW(D_801F056C, BMagic_LavaburstRecordDraw);
 }
 
 /* func_801EFE1C */
@@ -231,7 +234,8 @@ MATCH void func_801F0018(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
-MATCH void func_801F01C0(void) {
+/* func_801F01C0 */
+MATCH void BMagic_LavaburstRecordDraw(void) {
     POLY_FT4* prim;
     long      depth;
     long      flag;

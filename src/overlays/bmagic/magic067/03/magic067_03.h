@@ -13,6 +13,7 @@ extern Callback      D_801F04D8[];
 /* func_801EF688 */
 void Effect_SetFacingMatrix(void);
 void func_801EF79C(void);
-void func_801F00C4(void);
+/* func_801F00C4 */
+void BMagic_ChillFlashDraw(void);
 
 #endif

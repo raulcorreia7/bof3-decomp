@@ -4,19 +4,21 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC04(void) {
+/* func_801EEC04 */
+MATCH void BMagic_TornadoTask(void) {
     PartyMember* saved_task;
     PartyMember* saved_battler;
     u8           i;
 
-    BMagic_DispatchTaskPair(func_801EED0C, func_801EF118);
+    BMagic_DispatchTaskPair(BMagic_TornadoStart, func_801EF118);
     Battle_ProjectRange();
 
     BMAGIC_RUN_EFFECT_SLOTS(D_801F0694, func_801EFE48);
 }
 
+/* func_801EED0C */
 #ifdef NON_MATCHING
-NON_MATCHING void func_801EED0C(void) {
+NON_MATCHING void BMagic_TornadoStart(void) {
     u16*         palette_src;
     u16*         palette_dst;
     u32          i;
@@ -97,7 +99,7 @@ NON_MATCHING void func_801EED0C(void) {
     SELF(PartyMember)->header.mode++;
 }
 #else
-INCLUDE_ASM(func_801EED0C);
+INCLUDE_ASM(BMagic_TornadoStart);
 #endif
 
 /* Moves the effect one step around a circle. */
@@ -127,22 +129,22 @@ MATCH void func_801EF224(void) {
     SYS_DISPATCH_BYTE(D_801F0670, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         func_801EF638();
-        func_801EF70C(-SELF(PartyMember)->unk_09 & 0x3F, 0x20);
-        func_801EF70C((8 - SELF(PartyMember)->unk_09) & 0x3F, 0x20);
-        func_801EF70C((16 - SELF(PartyMember)->unk_09) & 0x3F, 0x20);
-        func_801EF70C((24 - SELF(PartyMember)->unk_09) & 0x3F, 0x20);
-        func_801EF70C((32 - SELF(PartyMember)->unk_09) & 0x3F, 0x20);
-        func_801EF70C((40 - SELF(PartyMember)->unk_09) & 0x3F, 0x20);
-        func_801EF70C((48 - SELF(PartyMember)->unk_09) & 0x3F, 0x20);
-        func_801EF70C((56 - SELF(PartyMember)->unk_09) & 0x3F, 0x20);
-        func_801EF70C((4 - SELF(PartyMember)->unk_09 * 2) & 0x3E, 0x50);
-        func_801EF70C((12 - SELF(PartyMember)->unk_09 * 2) & 0x3E, 0x50);
-        func_801EF70C((20 - SELF(PartyMember)->unk_09 * 2) & 0x3E, 0x50);
-        func_801EF70C((28 - SELF(PartyMember)->unk_09 * 2) & 0x3E, 0x50);
-        func_801EF70C((36 - SELF(PartyMember)->unk_09 * 2) & 0x3E, 0x50);
-        func_801EF70C((44 - SELF(PartyMember)->unk_09 * 2) & 0x3E, 0x50);
-        func_801EF70C((52 - SELF(PartyMember)->unk_09 * 2) & 0x3E, 0x50);
-        func_801EF70C((60 - SELF(PartyMember)->unk_09 * 2) & 0x3E, 0x50);
+        BMagic_TornadoFunnelDrawBand(-SELF(PartyMember)->unk_09 & 0x3F, 0x20);
+        BMagic_TornadoFunnelDrawBand((8 - SELF(PartyMember)->unk_09) & 0x3F, 0x20);
+        BMagic_TornadoFunnelDrawBand((16 - SELF(PartyMember)->unk_09) & 0x3F, 0x20);
+        BMagic_TornadoFunnelDrawBand((24 - SELF(PartyMember)->unk_09) & 0x3F, 0x20);
+        BMagic_TornadoFunnelDrawBand((32 - SELF(PartyMember)->unk_09) & 0x3F, 0x20);
+        BMagic_TornadoFunnelDrawBand((40 - SELF(PartyMember)->unk_09) & 0x3F, 0x20);
+        BMagic_TornadoFunnelDrawBand((48 - SELF(PartyMember)->unk_09) & 0x3F, 0x20);
+        BMagic_TornadoFunnelDrawBand((56 - SELF(PartyMember)->unk_09) & 0x3F, 0x20);
+        BMagic_TornadoFunnelDrawBand((4 - SELF(PartyMember)->unk_09 * 2) & 0x3E, 0x50);
+        BMagic_TornadoFunnelDrawBand((12 - SELF(PartyMember)->unk_09 * 2) & 0x3E, 0x50);
+        BMagic_TornadoFunnelDrawBand((20 - SELF(PartyMember)->unk_09 * 2) & 0x3E, 0x50);
+        BMagic_TornadoFunnelDrawBand((28 - SELF(PartyMember)->unk_09 * 2) & 0x3E, 0x50);
+        BMagic_TornadoFunnelDrawBand((36 - SELF(PartyMember)->unk_09 * 2) & 0x3E, 0x50);
+        BMagic_TornadoFunnelDrawBand((44 - SELF(PartyMember)->unk_09 * 2) & 0x3E, 0x50);
+        BMagic_TornadoFunnelDrawBand((52 - SELF(PartyMember)->unk_09 * 2) & 0x3E, 0x50);
+        BMagic_TornadoFunnelDrawBand((60 - SELF(PartyMember)->unk_09 * 2) & 0x3E, 0x50);
         PopMatrix();
     }
 }
@@ -153,7 +155,8 @@ MATCH void func_801EF4C4(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF504(void) {
+/* func_801EF504 */
+MATCH void BMagic_TornadoFunnelGrow(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -198,7 +201,8 @@ MATCH void func_801EF638(void) {
 /* Draws fifteen steps of two quads each: an inner, an outer and a trailing far point sweep a ring whose
  * radii grow by thirteen and whose depth falls by 0x40 a step, the far point one step behind; the
  * shades alternate between the effect ticker and the flat white. */
-MATCH void func_801EF70C(s32 phase, s32 radius) {
+/* func_801EF70C */
+MATCH void BMagic_TornadoFunnelDrawBand(s32 phase, s32 radius) {
     POLY_G4* prim;
     SVECTOR  inner;
     SVECTOR  outer;
@@ -296,7 +300,8 @@ MATCH void func_801EFE48(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines + 5, 1, g_Self);
 }
 
-MATCH void func_801EFE8C(void) {
+/* func_801EFE8C */
+MATCH void BMagic_TornadoMoteTask(void) {
     s16* angle;
 
     SYS_DISPATCH_BYTE(D_801F0684, SELF(PartyMember)->header.step);
@@ -308,7 +313,7 @@ MATCH void func_801EFE8C(void) {
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + ((rsin(*angle) * g_ScratchPad.cells.halves[0]) >> 3);
         SELF(PartyMember)->pos.y.fixed += (rcos((g_FrameCount & 0x3F) << 6) * 128) >> 3;
         Battle_ProjectRange();
-        func_801F01A4();
+        BMagic_TornadoMoteDraw();
     }
 }
 
@@ -320,7 +325,8 @@ MATCH void func_801F0018(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH void func_801F0070(void) {
+/* func_801F0070 */
+MATCH void BMagic_TornadoMoteRise(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -333,7 +339,8 @@ MATCH void func_801F0070(void) {
     }
 }
 
-MATCH void func_801F00DC(void) {
+/* func_801F00DC */
+MATCH void BMagic_TornadoHold(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(unk_09, 1, 160);
@@ -354,7 +361,8 @@ MATCH void func_801F012C(void) {
     }
 }
 
-MATCH void func_801F01A4(void) {
+/* func_801F01A4 */
+MATCH void BMagic_TornadoMoteDraw(void) {
     POLY_FT4* prim;
 
     SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), 0);

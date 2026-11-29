@@ -12,4 +12,6 @@ BMagic_DispatchMode = { addr = 0x801EEC10, type = "func", source = "Runs the han
 Effect_CountDownTimerQueueEffect = { addr = 0x801EEDB0, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero queues the selection sound (0x100) and advances header.mode (byte 0x01) in magic048 (Dream Breath)." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EEE10, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic048 (Dream Breath)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEE70, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic048." }
+BMagic_DreamBreathMoteDraw = { addr = 0x801EF234, type = "func", source = "DreamBreath effect routine: mote draw. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_DreamBreathMotePushMatrix = { addr = 0x801EF5C8, type = "func", source = "DreamBreath effect routine: mote push matrix. Role read from the body, with the port's routine at the same address as evidence." }
 g_BMagicEffectModeRoutines = { addr = 0x801EF818, source = "Handlers of magic048 (Dream Breath), run by header.mode (byte 0x01)." }

@@ -12,10 +12,12 @@ extern s32 D_801F02DC[];
 extern s32 D_801F031C[];
 extern s32 D_801F037C[];
 
-void func_801EF458(void);
+/* func_801EF458 */
+void BMagic_DrainOrbDraw(void);
 
 extern Callback D_801F02C8[];
-void            func_801F002C(void);
+/* func_801F002C */
+void            BMagic_DrainOrbDrawDisc(void);
 
 extern Callback D_801F035C[];
 
