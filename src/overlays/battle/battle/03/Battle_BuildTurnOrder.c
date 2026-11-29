@@ -1,24 +1,26 @@
 #include "battle_03.h"
 
 /* func_801DAAE4 */
-MATCH void Battle_BuildTurnOrder(void) {
+#ifdef NON_MATCHING
+NON_MATCHING void Battle_BuildTurnOrder(void) {
     BattleRank temp;
     u16        total;
     u16        maximum;
     u16        agility;
     u8         index;
     u8         count;
+    u8         left;
+    u8         right;
     u8         rank;
-    u8         enemy_rank;
     s32        mode;
     u8*        ability_mode;
 
     total   = 0;
     maximum = 0;
-    for (count = 0; count < 3; count++) {
-        if (D_801463BA == 0 || (g_Game.members[count].u.turn.action_flags.volatile_value & BATTLER_ACTION_PREEMPTIVE_TURN)) {
-            if (func_801DB9E4(count)) {
-                agility = g_Game.members[count].chr.stats.agility;
+    for (index = 0; index < 3; index++) {
+        if (D_801463BA == 0 || (g_Game.members[index].u.turn.action_flags.volatile_value & BATTLER_ACTION_PREEMPTIVE_TURN)) {
+            if (func_801DB9E4(index)) {
+                agility = g_Game.members[index].chr.stats.agility;
                 total += agility;
                 if (maximum < agility) {
                     maximum = agility;
@@ -27,7 +29,8 @@ MATCH void Battle_BuildTurnOrder(void) {
         }
     }
 
-    for (count = (u8)total >> 8, index = 0; index < 3; index++) {
+    count = (u8)total >> 8;
+    for (index = 0; index < 3; index++) {
         if (D_801463BA == 0 || (g_Game.members[index].u.turn.action_flags.volatile_value & BATTLER_ACTION_PREEMPTIVE_TURN)) {
             if (func_801DB9E4(index)) {
                 D_801EB550[count].index = index;
@@ -59,8 +62,8 @@ MATCH void Battle_BuildTurnOrder(void) {
     for (index = 3; index < 11; index++) {
         if (D_801463BA == 0 || (g_BattleEnemyBattlers[index - 3].turn.action_flags.value & BATTLER_ACTION_PREEMPTIVE_TURN)) {
             if (func_801DB9E4(index)) {
-                enemy_rank              = func_801DB434(g_BattleEnemyBattlers[index - 3].level, 0);
-                D_801EB550[count].value = g_BattleEnemyBattlers[index - 3].stats.agility + D_801EAF48[enemy_rank][rand() & 0xF];
+                rank                    = func_801DB434(g_BattleEnemyBattlers[index - 3].level, 0);
+                D_801EB550[count].value = g_BattleEnemyBattlers[index - 3].stats.agility + D_801EAF48[rank][rand() & 0xF];
                 D_801EB550[count].index = index;
                 count++;
             }
@@ -69,22 +72,25 @@ MATCH void Battle_BuildTurnOrder(void) {
 
     g_Battle.turn_count = count;
     if (count >= 2) {
-        for (index = 0; index < g_Battle.turn_count - 1; index++) {
-            for (count = index + 1; count < g_Battle.turn_count; count++) {
-                if (D_801EB550[index].value < D_801EB550[count].value) {
-                    temp              = D_801EB550[index];
-                    D_801EB550[index] = D_801EB550[count];
-                    D_801EB550[count] = temp;
+        for (left = 0; left < g_Battle.turn_count - 1; left++) {
+            for (right = left + 1; right < g_Battle.turn_count; right++) {
+                if (D_801EB550[left].value < D_801EB550[right].value) {
+                    temp              = D_801EB550[left];
+                    D_801EB550[left]  = D_801EB550[right];
+                    D_801EB550[right] = temp;
                 }
             }
         }
     }
 
-    for (count = 0; count < 11; count++) {
-        g_Battle.turn_order[count] = 0xFF;
+    for (index = 0; index < 11; index++) {
+        g_Battle.turn_order[index] = 0xFF;
     }
-    for (count = 0; count < g_Battle.turn_count; count++) {
-        g_Battle.turn_order[count] = D_801EB550[count].index;
+    for (index = 0; index < g_Battle.turn_count; index++) {
+        g_Battle.turn_order[index] = D_801EB550[index].index;
     }
     g_Battle.turn_cursor = 0;
 }
+#else
+INCLUDE_ASM(Battle_BuildTurnOrder);
+#endif
