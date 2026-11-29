@@ -90,6 +90,22 @@ before. The EMI packer leaves fixed fill (`0x2E` after the table of contents, `0
 payload) and no stamp; files lie in directory order, which is the order of the executable's disc
 file table.
 
+## Build stages
+
+The studio built in stages; each is one target, so a change that touches one stage rebuilds that
+stage and the ones after it.
+
+| Stage      | Target                                       | Builds                                                               | Size                                                                                       | State                                                                          |
+| ---------- | -------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `engine`   | `meson compile -C build/meson engine`        | the two executable images (`exe+logo`, `exe+slus_004_22`)            | 2 images, 1,224 `.c` files in `src/engine`                                                 | exists                                                                         |
+| `overlays` | `meson compile -C build/meson overlays`      | every overlay image (`emi/...`), each linked against the executable  | 426 images, about 6,300 `.c` files                                                         | exists                                                                         |
+| `archives` | none: `tools/disc.py rebuild` runs all of it | one EMI archive per group of overlays from their code and the assets | 11 archives (`battle`, `bmagic`, `boss`, `etc`, `plchar`, `scenario`, `world00`-`world04`) | open: one Meson target per archive, so one changed overlay repacks one archive |
+| `disc`     | `meson compile -C build/meson disc`          | the disc image, compared with `config/disc.toml`                     | 1 image                                                                                    | exists; needs the game files                                                   |
+| `check`    | `meson compile -C build/meson check`         | every image's checksum against retail                                | 428 images                                                                                 | exists; needs the game files                                                   |
+
+The next step is the `archives` target: `tools/disc.py` already packs per archive, so the work is one
+`custom_target` per archive over the image binaries it lists, and `disc` depends on them.
+
 ## Disc round trip
 
 ```sh
@@ -158,6 +174,14 @@ bodies in address order, delete the thin wrappers and the merged files, replace 
 Boss is done: 34 of its 35 images show no proven boundary (only data-cluster edges, which no rule
 cuts at), so each is one `<archive>_<slot>.c`; `boss004/13` has three units at proven fill words.
 A one-unit image's file takes that name everywhere.
+
+Scenario and `plchar` follow the same rule. Scenario folds at proven fill words and leaves probable
+edges alone; `sce10eff` keeps three files because its `.data` lies in two runs, which one object
+cannot hold, and no function boundary is proven. `plchar` folds at its recurrence edges, so its
+`.c` count rises (121 to 162) while each image gets one file per object. `commu00` has two `.text`
+runs and so at least two objects, but no boundary between them is proven; its 68 files stay. A
+split of `commu02` at its one recurrence edge and of `commu05` at its duplicate string moved bytes,
+so both stay as they are until the edge is placed inside its interval.
 
 Files counted include data files and headers. bmagic and plchar already hold one or a few units
 per image.

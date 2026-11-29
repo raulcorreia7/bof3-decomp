@@ -264,6 +264,8 @@ endif
 
 
 image_bins = []
+engine_bins = []
+overlay_bins = []
 checksums = []
 rz_projects = []
 link_maps = {}
@@ -320,6 +322,11 @@ if have_game
       build_by_default: true,
       command: [objcopy, '-O', 'binary', '@INPUT@', '@OUTPUT@'])
     image_bins += image_bin
+    if image.startswith('exe/')
+      engine_bins += image_bin
+    else
+      overlay_bins += image_bin
+    endif
     checksums += unit['retail_sha1'] + '  ' + bld / flat + '.bin'
 
     run_target('check-' + flat,
@@ -345,6 +352,11 @@ foreach row : fs.read(tools / 'gate.txt').split('\n')
 endforeach
 format_sh = find_program(tools / 'format.sh')
 run_target('format', command: [format_sh])
+# Build stages (docs/units.md#build-stages): the executable images, then the overlay images.
+if have_game
+  alias_target('engine', engine_bins)
+  alias_target('overlays', overlay_bins)
+endif
 # Rebuild the disc from the built images and compare it with config/disc.toml (needs the disc; not a push check).
 if have_game
   run_target('disc', command: [venv_python, tools / 'disc.py', 'rebuild'], depends: image_bins)
