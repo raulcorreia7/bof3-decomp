@@ -820,4 +820,11 @@ static inline void FishingDrawCue(u8 accessoryCue) {
     }
 }
 
+/* The accessory slot list sits this far past the panel style byte. */
+#define FISHING_ACCESSORY_SLOT_OFFSET 0x87A
+/* The accessory slot list: one byte per slot, naming the accessory type. */
+#define FISHING_ACCESSORY_SLOT_COUNT  128
+/* Each accessory row is one icon cell tall. */
+#define FISHING_ACCESSORY_ROW_HEIGHT  13
+
 #endif

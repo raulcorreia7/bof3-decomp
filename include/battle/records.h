@@ -190,10 +190,10 @@ typedef struct BattleEffect {
     u8                  unk_0B;
     s32                 unk_0C;
     s32                 unk_10;
-    u8                  pad_14[4];
+    s32                 unk_14;
     s32                 unk_18;
     s32                 unk_1C;
-    u8                  pad_20[4];
+    s32                 unk_20;
     u8                  active_flags; /* +0x24 the task's ActorActiveFlags byte; magic064 sets 0x88 on the effects it queues */
     u8                  pad_25[2];
     u8                  unk_27;
@@ -209,7 +209,9 @@ typedef struct BattleEffect {
     u8                  pad_49[2];
     u8                  unk_4B; /* +0x4B the panel cell index battle/battle/15 stores */
     struct PartyMember* unk_4C; /* +0x4C a linked battle task; magic078 hands its phase to it through param */
-    u8                  pad_50[0xC];
+    u8                  pad_50[8];
+    u16                 unk_58;
+    u8                  pad_5A[2];
     u8                  unk_5C; /* +0x5C func_801DE1D4 clears it with the byte row below */
     u8                  unk_5D;
     u8                  unk_5E;
@@ -221,10 +223,13 @@ typedef struct BattleEffect {
 
 ASSERT_OFFSET(BattleEffect, unk_07, 0x07);
 ASSERT_OFFSET(BattleEffect, unk_08, 0x08);
+ASSERT_OFFSET(BattleEffect, unk_14, 0x14);
+ASSERT_OFFSET(BattleEffect, unk_20, 0x20);
 ASSERT_OFFSET(BattleEffect, active_flags, 0x24);
 ASSERT_OFFSET(BattleEffect, screen_x, 0x2E);
 ASSERT_OFFSET(BattleEffect, screen_y, 0x30);
 ASSERT_OFFSET(BattleEffect, depth, 0x32);
+ASSERT_OFFSET(BattleEffect, unk_58, 0x58);
 ASSERT_SIZE(BattleEffect, 0x78);
 
 /* The effect_type of a magic effect (slot mode 1): the index into g_BattleMagicEffectStepRoutines of the routine that runs it. */

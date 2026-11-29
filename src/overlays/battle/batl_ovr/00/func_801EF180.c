@@ -35,9 +35,8 @@ MATCH void func_801EF180(s32 shade) {
 
     sprt       = (SPRT*)g_GfxPrimCursor;
     sprt->clut = GetClut(0, 0x1FA);
-    sprt->y0   = 156;
     setRGB0(sprt, shade, shade, shade);
-    sprt->x0 = x;
+    setXY0(sprt, x, 156);
     setUV0(sprt, 224, 0);
     setWH(sprt, 32, 64);
     SetSprt(sprt);

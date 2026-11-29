@@ -13,13 +13,13 @@ MATCH void func_801EEC78(void) {
     g_BattleEffects[index].header.mode               = 0;
     g_BattleEffects[index].unk_0C                    = g_Game.members[0].screen_x.signed_value << 16;
     g_BattleEffects[index].unk_10                    = g_Game.members[0].screen_y.signed_value << 16;
-    D_801EC344[index].value                          = 0;
+    g_BattleEffects[index].unk_14                    = 0;
     g_BattleEffects[index].unk_18                    = 40;
     g_BattleEffects[index].arg.unk_09                = 0;
     g_BattleEffects[index].unk_1C                    = ((g_Battle.selected_actor->screen_x.signed_value - g_Game.members[0].screen_x.signed_value) << 16) / 10;
-    D_801EC350[index].value                          = ((g_Battle.selected_actor->screen_y.signed_value - g_Game.members[0].screen_y.signed_value) << 16) / 10;
+    g_BattleEffects[index].unk_20                    = ((g_Battle.selected_actor->screen_y.signed_value - g_Game.members[0].screen_y.signed_value) << 16) / 10;
     g_BattleEffects[index].target_index.target_index = 0x100;
-    D_801EC388[index].value                          = 0x100;
+    g_BattleEffects[index].unk_58                    = 0x100;
     D_801EC2E0->target.effect                        = &g_BattleEffects[index];
     SELF(PartyMember)->header.mode += 1;
 }
