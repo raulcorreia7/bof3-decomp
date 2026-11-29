@@ -12,4 +12,4 @@ BMagic_DispatchEffectMode = { addr = 0x801EEE68, type = "func", source = "Runs t
 BMagic_UpdateDragonBreath = { addr = 0x801EEEAC, type = "func", source = "Runs the step handler selected by header.step (byte 0x02); while the effect is active and header.step is nonzero, re-rolls work bytes 0x5D-0x5F every 8th frame, spawns the breath particles and draws the breath through BMagic_DrawDragonBreath in magic121 (DragonBreath)." }
 Effect_CountUpWorkByteAndStep = { addr = 0x801EF2D4, type = "func", source = "Counts work byte 0x04 up by two and advances header.step (byte 0x02) at 16 in magic121 (DragonBreath)." }
 BMagic_DrawDragonBreath = { addr = 0x801EF414, type = "func", source = "Draws the DragonBreath effect with semi-transparent gouraud quads placed by rsin and rcos in magic121 (DragonBreath)." }
-g_BMagicEffectModes = { addr = 0x801F0C38, source = "Handlers of magic121 (DragonBreath), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeRoutines = { addr = 0x801F0C38, source = "Handlers of magic121 (DragonBreath), run by header.mode (byte 0x01)." }

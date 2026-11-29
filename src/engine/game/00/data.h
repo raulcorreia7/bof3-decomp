@@ -114,9 +114,9 @@ typedef void (*AreaActionCallback)(s32 character_id, s32 index);
 extern Step2                s_BattleScrollCellSteps[4];
 extern WorldMapRegion       g_WorldMapRegions[WORLD_MAP_REGION_COUNT];
 /* D_801C83BC */
-extern ActorStepCallback    g_ActorPaceSteps[ACTOR_PACE_COUNT];
+extern ActorStepCallback    g_ActorPaceStepRoutines[ACTOR_PACE_COUNT];
 /* D_801C83D8 */
-extern ActorModeCallback    g_ActorModes[ACTOR_MODE_COUNT];
+extern ActorModeCallback    g_ActorModeRoutines[ACTOR_MODE_COUNT];
 extern ScenarioHandlers*    g_ScenarioHandlers[20];
 extern AreaHooks            g_AreaHooks;
 /* D_801C890C */

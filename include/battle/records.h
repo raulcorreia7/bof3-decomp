@@ -223,7 +223,7 @@ ASSERT_OFFSET(BattleEffect, screen_y, 0x30);
 ASSERT_OFFSET(BattleEffect, depth, 0x32);
 ASSERT_SIZE(BattleEffect, 0x78);
 
-/* The effect_type of a magic effect (slot mode 1): the index into g_BattleMagicEffectSteps of the routine that runs it. */
+/* The effect_type of a magic effect (slot mode 1): the index into g_BattleMagicEffectStepRoutines of the routine that runs it. */
 typedef enum BMagicEffectType {
     BMAGIC_EFFECT_SUPER_COMBO        = 1,
     BMAGIC_EFFECT_NOTING             = 3,
@@ -513,15 +513,6 @@ typedef struct BattleOwner {
 } BattleOwner;
 
 ASSERT_SIZE(BattleOwner, 0x24);
-
-/* Ability category records at 0x801CA719 have a 0x14-byte stride: the ability byte at
- * +0x00, the rest unnamed. Char_GetAbilities reads the low two bits. */
-typedef volatile struct BattleAbilityCategory {
-    u8 value;
-    u8 pad_001[0x13];
-} BattleAbilityCategory;
-
-ASSERT_SIZE(BattleAbilityCategory, 0x14);
 
 typedef enum PartyMemberFlags {
     PARTY_MEMBER_FLAG_OCCUPIED     = 1 << 0,
@@ -925,7 +916,7 @@ ASSERT_OFFSET(BattleOutcome, reward_exp, 0x08);
 ASSERT_OFFSET(BattleOutcome, drops, 0x10);
 ASSERT_SIZE(BattleOutcome, BATTLE_OUTCOME_SIZE);
 
-/* The battle modes, the rows of g_BattlePhases: set-up and entrance once, then rounds of commands, turn order, actions and round end, then the result. */
+/* The battle modes, the rows of g_BattleModeRoutines: set-up and entrance once, then rounds of commands, turn order, actions and round end, then the result. */
 typedef enum BattleMode {
     BATTLE_MODE_ENTRANCE   = 0,
     BATTLE_MODE_COMMANDS   = 1,
@@ -935,7 +926,7 @@ typedef enum BattleMode {
     BATTLE_MODE_RESULT     = 5,
 } BattleMode;
 
-/* The battle's phase tuple at 0x801462E0: the mode selects the g_BattlePhases handler, the step runs inside it and
+/* The battle's phase tuple at 0x801462E0: the mode selects the g_BattleModeRoutines handler, the step runs inside it and
  * the sub-step inside the step. BattleSetEnding writes the three bytes together; the intro and panel code reset
  * step and sub-step together and advance the mode through one base. */
 typedef struct BattlePhase {
@@ -947,23 +938,6 @@ typedef struct BattlePhase {
 ASSERT_OFFSET(BattlePhase, step, 0x01);
 ASSERT_OFFSET(BattlePhase, sub_step, 0x02);
 ASSERT_SIZE(BattlePhase, 3);
-
-/* Battle sprite cell record consumed by Battle_SetCellPaletteStp, Battle_ClearCellPaletteStp
- * and Battle_CopyCellPalette: +0x24 bit 2 selects the second cell bank, +0x27 is
- * the quotient/remainder source and +0x28 indexes D_800B6C28/D_800B6C30/
- * D_800B6C38. */
-typedef struct BattleSpriteCell {
-    u8 pad_00[0x24]; /* +0x00 .. +0x23 */
-    u8 flags;        /* +0x24 bit 2 selects the +0x10 bank */
-    u8 pad_25[2];    /* +0x25 .. +0x26 */
-    u8 cell_value;   /* +0x27 quotient/remainder source */
-    u8 bank_index;   /* +0x28 cell-table index */
-} BattleSpriteCell;
-
-ASSERT_OFFSET(BattleSpriteCell, flags, 0x24);
-ASSERT_OFFSET(BattleSpriteCell, cell_value, 0x27);
-ASSERT_OFFSET(BattleSpriteCell, bank_index, 0x28);
-ASSERT_SIZE(BattleSpriteCell, 0x29);
 
 /* The battle state word g_Battle.flags, read and written by both battle overlays
  * and the boss/bmagic handlers. Bit 3 (0x0008) is set by func_801D277C and

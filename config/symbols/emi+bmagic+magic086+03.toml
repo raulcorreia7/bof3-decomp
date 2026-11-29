@@ -14,4 +14,4 @@ BMagic_DispatchEffectMode = { addr = 0x801EF278, type = "func", source = "Runs t
 Effect_CountUpAndStep = { addr = 0x801EF784, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 16 in magic086 (Barrier)." }
 Effect_CountDownTickerAndStep = { addr = 0x801EF8A0, type = "func", source = "Counts the effect ticker (byte 0x0B) down and advances header.step (byte 0x02) at zero in magic086 (Barrier)." }
 Effect_NextStepOnLastTick = { addr = 0x801F00C0, type = "func", source = "Advances header.step (byte 0x02) when the active battler's ticker (byte 0x0B) is 1 in magic086 (Barrier)." }
-g_BMagicEffectModes = { addr = 0x801F0354, source = "Handlers of magic086 (Barrier), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeRoutines = { addr = 0x801F0354, source = "Handlers of magic086 (Barrier), run by header.mode (byte 0x01)." }

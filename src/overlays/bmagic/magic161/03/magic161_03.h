@@ -7,11 +7,11 @@
 
 #define MAGIC161_STEP_COUNT 5
 
-typedef struct Magic161Steps {
+typedef struct Magic161StepRoutines {
     Callback steps[MAGIC161_STEP_COUNT];
-} Magic161Steps;
+} Magic161StepRoutines;
 
-extern Magic161Steps D_801EEC10;
+extern Magic161StepRoutines D_801EEC10;
 
 void func_801EF1DC(void);
 

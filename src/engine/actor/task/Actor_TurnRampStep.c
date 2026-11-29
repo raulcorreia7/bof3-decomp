@@ -21,14 +21,14 @@ MATCH void Actor_TurnRampStep(void* unused) {
         if (old_a != 0) {
             g_ActorTurnRamps[index].frames_xy = old_a - 1;
             work                              = SELF(Actor);
-            work->angle_x += g_ActorTurnRamps[index].delta_x;
-            work->angle_y += g_ActorTurnRamps[index].delta_y;
+            work->angle.x += g_ActorTurnRamps[index].delta.x;
+            work->angle.y += g_ActorTurnRamps[index].delta.y;
         }
         old_b = g_ActorTurnRamps[index].frames_z;
         if (old_b != 0) {
             g_ActorTurnRamps[index].frames_z = old_b - 1;
             work                             = SELF(Actor);
-            work->angle_z += g_ActorTurnRamps[index].delta_z;
+            work->angle.z += g_ActorTurnRamps[index].delta.z;
         }
     }
 }

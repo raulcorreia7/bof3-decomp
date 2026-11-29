@@ -12,4 +12,4 @@ BMagic_DispatchMode = { addr = 0x801EEC10, type = "func", source = "Runs the han
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EEEA8, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic050 (Pollen, Venom Breath)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEF08, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic050." }
 Effect_CountUpTimerByTwoAndStep = { addr = 0x801EF0E8, type = "func", source = "Counts the effect counter (byte 0x0A) up by two and advances header.step (byte 0x02) at 16 in magic050 (Pollen, Venom Breath)." }
-g_BMagicEffectModes = { addr = 0x801EFA9C, source = "Handlers of magic050 (Pollen, Venom Breath), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeRoutines = { addr = 0x801EFA9C, source = "Handlers of magic050 (Pollen, Venom Breath), run by header.mode (byte 0x01)." }

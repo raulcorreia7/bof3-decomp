@@ -12,5 +12,5 @@ MATCH void Fishing_PromptRun(void) {
         Actor_Clear();
         return;
     }
-    g_FishingPromptSteps[SELF(FishingState)->handler_index]();
+    g_FishingPromptStepRoutines[SELF(FishingState)->handler_index]();
 }

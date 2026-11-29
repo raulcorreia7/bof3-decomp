@@ -56,7 +56,7 @@ MATCH void BMagic_CombustionInit(void) {
 /* func_801EEF24 */
 MATCH void BMagic_CombustionActorUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicCombustionActorSteps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicCombustionActorStepRoutines, SELF(PartyMember)->header.step);
     if ((SELF(PartyMember)->header.flags & 0x1) && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         Area_AddGridActor();
@@ -165,7 +165,7 @@ MATCH void BMagic_CombustionActorFade(void) {
 
 /* func_801EF5A4 */
 MATCH void BMagic_CombustionShadowUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicCombustionShadowSteps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicCombustionShadowStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
         BMagic_CombustionDrawShadow();
@@ -247,7 +247,7 @@ MATCH void BMagic_DrawDarkRing(void) {
 
 /* func_801EFDEC */
 MATCH void BMagic_CombustionSparkUpdate(void) {
-    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(g_BMagicCombustionSparkSteps, Effect_SetActorMatrix3, BMagic_CombustionDrawSpark);
+    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(g_BMagicCombustionSparkStepRoutines, Effect_SetActorMatrix3, BMagic_CombustionDrawSpark);
 }
 
 /* func_801EFE74 */
@@ -349,7 +349,7 @@ MATCH void BMagic_CombustionDrawSpark(void) {
 
 /* func_801F0504 */
 MATCH void BMagic_CombustionWaveUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicCombustionWaveSteps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicCombustionWaveStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_CombustionDrawWave();
         BMagic_CombustionDrawWave();

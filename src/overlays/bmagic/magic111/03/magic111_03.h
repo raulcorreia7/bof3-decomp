@@ -13,11 +13,11 @@ extern s16 D_1F800002;
 
 #define MAGIC111_STEP_COUNT 3
 
-typedef struct Magic111Steps {
+typedef struct Magic111StepRoutines {
     Callback steps[MAGIC111_STEP_COUNT];
-} Magic111Steps;
+} Magic111StepRoutines;
 
-extern Magic111Steps D_801EEC10;
+extern Magic111StepRoutines D_801EEC10;
 
 extern Callback D_801EFAB8[];
 

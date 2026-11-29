@@ -11,4 +11,4 @@ BMagic_DispatchMode = { addr = 0x801EEC10, type = "func", source = "Runs the han
 Effect_PlayOnIdleTick = { addr = 0x801EEE5C, type = "func", source = "When the effect ticker (byte 0x0B) is 0xFF marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic066 (Tsunami)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEEBC, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic066." }
 Effect_SetActorMatrix = { addr = 0x801EF784, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic066 (Tsunami)." }
-g_BMagicEffectModes = { addr = 0x801F0064, source = "Handlers of magic066 (Tsunami), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
+g_BMagicEffectModeRoutines = { addr = 0x801F0064, source = "Handlers of magic066 (Tsunami), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }

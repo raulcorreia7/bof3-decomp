@@ -234,13 +234,13 @@ MATCH void func_801EF54C(void) {
 }
 
 MATCH void func_801EFF40(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModes + 5), 1, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 5), 1, g_Self);
 }
 
 MATCH void func_801EFF84(void) {
     s32 tpage;
 
-    SYS_DISPATCH_BYTE((g_BMagicEffectModes + 6), SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE((g_BMagicEffectModeRoutines + 6), SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
         SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);

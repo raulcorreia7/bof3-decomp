@@ -82,7 +82,7 @@ MATCH void func_801EF02C(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EF0C4(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModes + 1), 2, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 2, g_Self);
 }
 
 MATCH void func_801EF108(void) {
@@ -128,11 +128,11 @@ MATCH void func_801EF3A4(void) {
 }
 
 MATCH void func_801EF3D8(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModes + 4), 1, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 4), 1, g_Self);
 }
 
 MATCH void func_801EF41C(void) {
-    SYS_DISPATCH_BYTE((g_BMagicEffectModes + 6), SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE((g_BMagicEffectModeRoutines + 6), SELF(PartyMember)->header.step);
     SELF(PartyMember)->param.unk_0B += 1;
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();

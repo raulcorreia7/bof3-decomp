@@ -2,8 +2,8 @@
 
 /* func_801E90FC */
 MATCH void Battle_UpdatePartyPanel(void) {
-    BattlePartyPanelSteps handlers;
+    BattlePartyPanelStepRoutines handlers;
 
-    handlers = g_BattlePartyPanelSteps;
+    handlers = g_BattlePartyPanelStepRoutines;
     handlers.steps[BATTLE_PANEL_TASK->state]();
 }

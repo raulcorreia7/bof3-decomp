@@ -5,7 +5,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 MATCH void func_801EEC24(void) {
-    Magic067Steps handlers;
+    Magic067StepRoutines handlers;
 
     handlers = D_801EEC04;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
@@ -296,7 +296,7 @@ MATCH void func_801F00C4(void) {
 }
 
 MATCH void func_801F02A0(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModes + 12, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines + 12, 2, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_QueueEntry.h"
@@ -304,7 +304,7 @@ MATCH void func_801F02A0(void) {
 #include "overlays/bmagic/shared/Effect_TickOnZeroTick.h"
 
 MATCH void func_801F038C(void) {
-    Magic067SecondSteps handlers;
+    Magic067SecondStepRoutines handlers;
 
     handlers = D_801EEC18;
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);

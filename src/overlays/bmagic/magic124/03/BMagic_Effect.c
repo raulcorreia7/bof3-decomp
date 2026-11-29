@@ -5,11 +5,11 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 MATCH void func_801EEC14(void) {
-    Magic010Steps handlers;
-    PartyMember*  saved_task;
-    PartyMember*  saved_battler;
-    s32           tpage;
-    u8            i;
+    Magic010StepRoutines handlers;
+    PartyMember*         saved_task;
+    PartyMember*         saved_battler;
+    s32                  tpage;
+    u8                   i;
 
     handlers = D_801EEC04;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
@@ -102,7 +102,7 @@ MATCH void func_801EF2B4(void) {
     u8           slot;
     PartyMember* battler;
 
-    SYS_DISPATCH_TASK(g_BMagicEffectModes + 2, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines + 2, 2, g_Self);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         SELF(PartyMember)->param.unk_0B++;
         func_801EF6E8();

@@ -83,7 +83,7 @@ MATCH void func_801EEFE0(void) {
 MATCH void func_801EF104(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicEffectModes + 2, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicEffectModeRoutines + 2, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
     }
@@ -158,7 +158,7 @@ MATCH void func_801EF454(void) {
 }
 
 MATCH void func_801EF4B4(void) {
-    Magic154Steps handlers = D_801EEC14;
+    Magic154StepRoutines handlers = D_801EEC14;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {

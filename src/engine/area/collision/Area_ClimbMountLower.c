@@ -16,9 +16,9 @@ MATCH s32 Area_ClimbMountLower(void) {
 
     work     = SELF(Actor);
     rise     = work->voice_flags.scene_flag + 2;
-    ahead_x  = work->pos.x.fixed + g_FacingSteps[work->direction].x * rise;
+    ahead_x  = work->pos.x.fixed + g_FacingStepOffsets[work->direction].x * rise;
     target_x = ahead_x;
-    ahead_y  = work->pos.y.fixed + g_FacingSteps[work->direction].y * rise;
+    ahead_y  = work->pos.y.fixed + g_FacingStepOffsets[work->direction].y * rise;
     target_y = ahead_y;
     z        = COORD_INT(work->pos.z);
     landed   = 0;

@@ -6,10 +6,10 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801EEC14 */
 MATCH void BMagic_TemptationUpdate(void) {
-    BMagicTemptationModes handlers = g_BMagicTemptationModes;
-    PartyMember*          saved_task;
-    PartyMember*          saved_battler;
-    u8                    i;
+    BMagicTemptationModeRoutines handlers = g_BMagicTemptationModeRoutines;
+    PartyMember*                 saved_task;
+    PartyMember*                 saved_battler;
+    u8                           i;
 
     SYS_DISPATCH_BYTE(handlers.modes, SELF(PartyMember)->header.mode);
 
@@ -163,7 +163,7 @@ MATCH void BMagic_TemptationSpawnTargetEffects(void) {
 /* func_801EF31C */
 MATCH void BMagic_TemptationFlashUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicTemptationFlashSteps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicTemptationFlashStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_TemptationDrawFlash();
         BMagic_TemptationDrawGlow(0x30, 0x10, 0x52, 0);
@@ -284,13 +284,13 @@ MATCH void BMagic_TemptationDrawFlash(void) {
 
 /* func_801EFE0C */
 MATCH void BMagic_TemptationSlotUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicTemptationActorSteps, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicTemptationActorStepRoutines, 1, g_Self);
 }
 
 /* func_801EFE50 */
 MATCH void BMagic_TemptationActorUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicTemptationActorSteps + 1, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicTemptationActorStepRoutines + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
     }

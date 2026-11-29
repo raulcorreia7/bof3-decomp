@@ -14,12 +14,12 @@ Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer,
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true }
 g_BattleEffects = { addr = 0x801EC330, alias = true }
-g_BMagicSkillStrikeModes = { addr = 0x801EEC4C, source = "The mode routines of the skill strike task: Init, the wait for the strike effect and the follow-up launch, then the start-on-zero-tick end." }
+g_BMagicSkillStrikeModeRoutines = { addr = 0x801EEC4C, source = "The mode routines of the skill strike task: Init, the wait for the strike effect and the follow-up launch, then the start-on-zero-tick end." }
 D_801EEC58 = { addr = 0x801EEC58, source = "Six step handlers of the magic008 effect, copied to the stack and run by header.step (byte 0x02) from func_801F0294." }
-D_801EEC70 = { addr = 0x801EEC70, type = "Magic008ThirdSteps", source = "Five step handlers of the magic008 effect, copied to the stack and run by header.step (byte 0x02) from func_801F0568." }
-g_BMagicSkillStrikeSteps = { addr = 0x801EEC84, source = "The step routines of the strike effect: Start, Swing, Hit, End." }
-D_801EECAC = { addr = 0x801EECAC, type = "Magic008EarlySteps", source = "Seven step handlers of the magic008 effect, run by header.step (byte 0x02) from func_801F1294." }
-D_801EECC8 = { addr = 0x801EECC8, type = "Magic008Steps", source = "Ten step handlers of the magic008 effect, copied to the stack and run by header.step (byte 0x02) from func_801F1708." }
+D_801EEC70 = { addr = 0x801EEC70, type = "Magic008ThirdStepRoutines", source = "Five step handlers of the magic008 effect, copied to the stack and run by header.step (byte 0x02) from func_801F0568." }
+g_BMagicSkillStrikeStepRoutines = { addr = 0x801EEC84, source = "The step routines of the strike effect: Start, Swing, Hit, End." }
+D_801EECAC = { addr = 0x801EECAC, type = "Magic008EarlyStepRoutines", source = "Seven step handlers of the magic008 effect, run by header.step (byte 0x02) from func_801F1294." }
+D_801EECC8 = { addr = 0x801EECC8, type = "Magic008StepRoutines", source = "Ten step handlers of the magic008 effect, copied to the stack and run by header.step (byte 0x02) from func_801F1708." }
 Effect_StartPlaying = { addr = 0x801EEFDC, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic008 (Gambit, Mind Flay, Blind…)." }
 Effect_PlayOnce = { addr = 0x801EF010, type = "func", source = "Plays the effect the target selector chose, raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic008 (Gambit, Mind Flay, Blind…)." }
 BMagic_ChargeEnd = { addr = 0x801EF6AC, type = "func", source = "same body as emi/bmagic/magic015/00@0x801EF150 BMagic_ChargeEnd" }
@@ -40,5 +40,5 @@ BMagic_SkillStrikeEffectEnd = { addr = 0x801F0B44, type = "func", source = "Draw
 Effect_DrawScreenFade = { addr = 0x801F0BBC, type = "func", source = "Draws the two-part screen fade whose shade is the effect timer (byte 0x09) times 16 in magic008 (Gambit, Mind Flay, Blind…)." }
 Effect_SetDuration = { addr = 0x801F133C, type = "func", source = "Reloads the effect timer (byte 0x09) with the value func_800AFF98 returns and advances header.step (byte 0x02) in magic008 (Gambit, Mind Flay, Blind…)." }
 Effect_ReloadTimerAndStep2 = { addr = 0x801F17BC, type = "func", source = "Reloads the effect timer (byte 0x09) with the value func_800AFF98 returns and advances header.step (byte 0x02) in magic008 (Gambit, Mind Flay, Blind…)." }
-g_BMagicEffectModes = { addr = 0x801F1BEC, source = "Handlers of magic008 (Gambit, Mind Flay, Blind…), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeRoutines = { addr = 0x801F1BEC, source = "Handlers of magic008 (Gambit, Mind Flay, Blind…), run by header.mode (byte 0x01)." }
 D_801F1C04 = { addr = 0x801F1C04, type = "Offset2", source = "Velocity pairs func_801F0E54 reads by the effect ticker (byte 0x0B): unk_0C takes x and unk_10 y before func_801DD350 integrates them." }

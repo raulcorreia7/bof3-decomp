@@ -19,11 +19,11 @@ MATCH void Script_Begin(s32 script_index, s32 position) {
         if (!(SELF(Actor)->active_flags & 0x2)) {
             modes                = (u8(*)[3])D_80181B34;
             hint                 = g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK;
-            SELF(Actor)->angle_x = modes[hint][SELF(Actor)->unk_2C];
-            SELF(Actor)->angle_y = SELF(Actor)->sheet_row;
+            SELF(Actor)->angle.x = modes[hint][SELF(Actor)->unk_2C];
+            SELF(Actor)->angle.y = SELF(Actor)->sheet_row;
             SELF(Actor)->active_flags ^= 3;
         }
-        entry = ((s32*)&D_80181C7C)[SELF(Actor)->angle_x];
+        entry = ((s32*)&D_80181C7C)[SELF(Actor)->angle.x];
         entry += (script_index & 0x7F) * 4;
         Area_SceneSelectRecord(*(u16*)entry);
         SELF(Actor)->script_record = *(u8*)(entry + 2);
@@ -33,7 +33,7 @@ MATCH void Script_Begin(s32 script_index, s32 position) {
         if (flags & 0x2) {
             flags &= 0xFC;
             /* FAKE: the retail call passes script_index as a third argument the real prototype lacks. */
-            ((void (*)(s32, s32, s32))Party_MemberLoadSprite)((u8)SELF(Actor)->angle_x, (SELF(Actor)->angle_y / 80) & BYTE_MASK, script_index);
+            ((void (*)(s32, s32, s32))Party_MemberLoadSprite)((u8)SELF(Actor)->angle.x, (SELF(Actor)->angle.y / 80) & BYTE_MASK, script_index);
             SELF(Actor)->active_flags = SELF(Actor)->active_flags | flags;
         }
         SELF(Actor)->script_record = selector;

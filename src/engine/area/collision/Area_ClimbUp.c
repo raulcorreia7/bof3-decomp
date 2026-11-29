@@ -20,8 +20,8 @@ MATCH void Area_ClimbUp(void) {
     work    = SELF(Actor);
     reach   = work->voice_flags.scene_flag + 2;
     /* FAKE: non-const view of the facing table on the first read keeps retail's store order. */
-    ahead_x = (*(Offset2(*)[8])g_FacingSteps)[facing].x * reach;
-    ahead_y = g_FacingSteps[facing].y * reach;
+    ahead_x = (*(Offset2(*)[8])g_FacingStepOffsets)[facing].x * reach;
+    ahead_y = g_FacingStepOffsets[facing].y * reach;
     ground  = Area_HeightRead(work->pos.x.fixed + ahead_x, work->pos.y.fixed + ahead_y);
 
     hold_offset = g_AreaClimbHeightOffsets[g_Game.current->chr.character_id];

@@ -8,4 +8,4 @@ D_801EC2E4 = { addr = 0x801EC2E4, source = "Byte the magic065 effect tests again
 BMagic_DispatchEffectMode = { addr = 0x801EF20C, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic065." }
 Effect_SetDuration = { addr = 0x801EF2E0, type = "func", source = "Reloads the effect timer (byte 0x09) with the value func_800AFF98 returns and advances header.step (byte 0x02) in magic065 (Pilfer)." }
 BMagic_SetTextItemName = { addr = 0x801EF428, type = "func", source = "Copies the name of an equipment item into a text variable." }
-g_BMagicEffectModes = { addr = 0x801EF510, source = "Handlers of magic065 (Pilfer), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeRoutines = { addr = 0x801EF510, source = "Handlers of magic065 (Pilfer), run by header.mode (byte 0x01)." }

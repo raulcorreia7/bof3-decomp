@@ -14,5 +14,5 @@ jtbl_801EEC24 = { addr = 0x801EEC24, type = "Callback", source = "The switch tab
 Effect_CountDownAndMarkDamaged = { addr = 0x801EF0BC, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic114 (Fire Whip)." }
 BMagic_DispatchEffectMode = { addr = 0x801EF774, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic114." }
 BMagic_ApplyDamageFlags = { addr = 0x801EFF1C, type = "func", source = "wraps Battle_ApplyDamageFlags" }
-g_BMagicEffectModes = { addr = 0x801F121C, source = "Handlers of magic114 (Fire Whip), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
+g_BMagicEffectModeRoutines = { addr = 0x801F121C, source = "Handlers of magic114 (Fire Whip), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
 D_801F1230 = { addr = 0x801F1230, source = "Step handlers of the bmagic/magic114/03 effect, run by header.step from func_801EFDD8." }

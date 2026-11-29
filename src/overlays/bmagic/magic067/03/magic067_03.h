@@ -7,20 +7,20 @@
 
 #define MAGIC067_STEP_COUNT 5
 
-typedef struct Magic067Steps {
+typedef struct Magic067StepRoutines {
     Callback steps[MAGIC067_STEP_COUNT];
-} Magic067Steps;
+} Magic067StepRoutines;
 
 #define MAGIC067_SECOND_STEP_COUNT 3
 
-typedef struct Magic067SecondSteps {
+typedef struct Magic067SecondStepRoutines {
     Callback steps[MAGIC067_SECOND_STEP_COUNT];
-} Magic067SecondSteps;
+} Magic067SecondStepRoutines;
 
-extern Magic067Steps       D_801EEC04;
-extern Magic067SecondSteps D_801EEC18;
-extern Callback            D_801F04C8[];
-extern Callback            D_801F04D8[];
+extern Magic067StepRoutines       D_801EEC04;
+extern Magic067SecondStepRoutines D_801EEC18;
+extern Callback                   D_801F04C8[];
+extern Callback                   D_801F04D8[];
 
 /* func_801EF688 */
 void Effect_SetFacingMatrix(void);

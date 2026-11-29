@@ -60,7 +60,7 @@ MATCH void func_801EED04(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EF0EC(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModes + 1), 2, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 2, g_Self);
 }
 
 MATCH void func_801EF130(void) {
@@ -217,7 +217,7 @@ MATCH void func_801EF580(s32 phase) {
 }
 
 MATCH void func_801EF958(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModes + 6), 1, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 6), 1, g_Self);
 }
 
 MATCH void func_801EF99C(void) {

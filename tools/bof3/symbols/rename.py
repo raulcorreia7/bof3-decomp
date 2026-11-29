@@ -117,6 +117,12 @@ def unit_definitions(path: Path) -> set[str]:
     return claims.unit_definitions(path) if path.is_file() else set()
 
 
+def named_unit(path: Path, old: str) -> bool:
+    """Whether ``path`` is a unit that holds ``old`` among other functions: it keeps its name."""
+    held = unit_definitions(path)
+    return old in held and len(held) > 1
+
+
 def under_scope(ctx: Context, path: Path, scope: list[str]) -> bool:
     return any(
         path == ctx.root / folder or ctx.root / folder in path.parents
@@ -217,7 +223,12 @@ def with_address_comment(path: Path, old: str, new: str, text: str) -> str:
 
 
 def check_rename(
-    ctx: Context, old: str, edits: dict[Path, str], scope: list[str], address: bool
+    ctx: Context,
+    old: str,
+    edits: dict[Path, str],
+    scope: list[str],
+    address: bool,
+    keep: frozenset[Path] = frozenset(),
 ) -> None:
     """Reject old references in the planned or current source tree."""
     pattern = re.compile(rb"\b" + re.escape(old.encode()) + rb"\b")
@@ -225,6 +236,8 @@ def check_rename(
     for name in names.rstrip("\0").split("\0"):
         path = ctx.root / name
         if not name.startswith(("src/", "include/", "config/")) or not path.is_file():
+            continue
+        if path in keep:
             continue
         if name.startswith(HISTORY):
             continue
@@ -270,6 +283,7 @@ def apply_rename(
     scope: list[str],
     address: bool,
     verify: bool = True,
+    keep: frozenset[Path] = frozenset(),
 ) -> None:
     """Publish the index only after every file edit, move and reference check succeeds."""
     index = Path(
@@ -293,7 +307,7 @@ def apply_rename(
                 for source, target in moves:
                     ctx.git("mv", "--", source, target, env=env)
                 if verify:
-                    check_rename(ctx, old, {}, scope, address)
+                    check_rename(ctx, old, {}, scope, address, keep)
                 shutil.copyfile(private_index, lock)
                 os.chmod(lock, index.stat().st_mode)
                 os.replace(lock, index)
@@ -509,7 +523,11 @@ def _rename_moves(
     moves: list[tuple[str, str]] = []
 
     def add_move(path: Path) -> None:
-        if not path.is_file() or not under_scope(ctx, path, scope):
+        if (
+            not path.is_file()
+            or not under_scope(ctx, path, scope)
+            or named_unit(path, old)
+        ):
             return
         pair = (
             path.relative_to(ctx.root).as_posix(),
@@ -543,8 +561,13 @@ def rename(ctx: Context, req: RenameRequest) -> RenameResult:
             f"symbol: give --image for {old}; no table has a row of that name"
         )
     scope = _rename_scope(ctx, req, address, images)
-    rows = [row for image in images for row in layout_rows(ctx, image, old)]
-    files = grep_files(ctx, old, scope)
+    every = [row for image in images for row in layout_rows(ctx, image, old)]
+    rows = [row for row in every if not named_unit(row.source, old)]
+    # A row of a unit that holds other functions names the unit, not the symbol: its file keeps it.
+    layouts = {row.splat for row in every} - {row.splat for row in rows}
+    files = [
+        name for name in grep_files(ctx, old, scope) if ctx.root / name not in layouts
+    ]
     if not files and not rows:
         raise RenameError(f"symbol: {old} does not occur under {' '.join(scope)}")
     _require_rows_in_scope(ctx, rows, scope, old)
@@ -569,6 +592,15 @@ def rename(ctx: Context, req: RenameRequest) -> RenameResult:
     moves = _rename_moves(ctx, rows, files, old, new, scope)
     # The edits are the files the scope allows; --local and --scope limit the check with them.
     if not repair:
-        check_rename(ctx, old, edits, scope, bool(address))
-    apply_rename(ctx, edits, moves, old, scope, bool(address), verify=not repair)
+        check_rename(ctx, old, edits, scope, bool(address), frozenset(layouts))
+    apply_rename(
+        ctx,
+        edits,
+        moves,
+        old,
+        scope,
+        bool(address),
+        verify=not repair,
+        keep=frozenset(layouts),
+    )
     return RenameResult([str(path) for path in edits], applied=True)

@@ -9,8 +9,8 @@ MATCH s8 Game_FindRockAhead(s32 route_index, s32 route_flags) {
 
     index = 0;
     route = SELF(Actor)->direction;
-    pos_x = SELF(Actor)->pos.x.fixed + g_FacingSteps[route].x;
-    pos_y = SELF(Actor)->pos.y.fixed + g_FacingSteps[route].y;
+    pos_x = SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[route].x;
+    pos_y = SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[route].y;
     do {
         if (g_SpawnedActors[index].header.flags != 0 && g_SpawnedActors[index].type == ACTOR_TYPE_ROCK) {
             /* FAKE: Actor_IsInRange reads the row through the field actor layout. */

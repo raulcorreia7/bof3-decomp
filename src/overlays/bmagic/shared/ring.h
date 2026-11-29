@@ -17,9 +17,9 @@
 #define BMAGIC_RING_BAND_SHRINK_LIMIT 0x10
 
 /* D_801EEC04 */
-extern BMagicActorSteps g_BMagicRingModes;
+extern BMagicActorStepRoutines g_BMagicRingModeRoutines;
 /* D_801EFC64 */
-extern Callback         g_BMagicRingBandModes[];
+extern Callback                g_BMagicRingBandModeRoutines[];
 
 /* func_801EF240 */
 void BMagic_RingBandDraw(void);

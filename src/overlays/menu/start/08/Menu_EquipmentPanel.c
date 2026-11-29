@@ -5,6 +5,6 @@
 
 /* func_801E98F8 */
 MATCH void Menu_EquipmentPanel(void) {
-    g_MenuStartEquipmentSteps[g_UIPanelCurrent->state]();
+    g_MenuStartEquipmentStepRoutines[g_UIPanelCurrent->state]();
     Menu_DrawEquipmentPanel(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_CharSlot[g_PartyFieldOrder[g_UIPanelCurrent->unk_0A]]);
 }

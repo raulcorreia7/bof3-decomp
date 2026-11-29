@@ -48,7 +48,7 @@ ASSERT_OFFSET(Magic109Task, twist, 0x64);
 /* Masks a segment index back onto the ring. */
 #define BMAGIC_SWIRL_WRAP         (BMAGIC_SWIRL_SEGMENTS - 1)
 
-extern Magic010Steps D_801EEC04;
+extern Magic010StepRoutines D_801EEC04;
 
 /* func_801EF0F8 */
 void BMagic_SwirlDraw(s32 twist);

@@ -2,7 +2,7 @@
 
 /* func_801EA7DC */
 MATCH void Battle_UpdateMessagePanel(void) {
-    BattleMessagePanelSteps table = g_BattleMessagePanelSteps;
+    BattleMessagePanelStepRoutines table = g_BattleMessagePanelStepRoutines;
 
     table.steps[g_UIPanelCurrent->state]();
 }

@@ -21,7 +21,7 @@ g_BattleTurnCursor = { addr = 0x80146322, source = "Index into g_BattleTurnOrder
 g_BattleTurnCount = { addr = 0x80146323, source = "Number of battlers ranked in g_BattleTurnOrder, set by Battle_BuildTurnOrder; the turn_count member of g_Battle.", alias = true }
 g_BattleActionType_nv = { addr = 0x80146375, alias = true, source = "The g_Battle.action_type byte (0x80146375) under a symbol of its own; battle/03's func_801DFCB4 and func_801E3C14 read it and need the separate %hi/%lo load." }
 g_BGMTracks = { addr = 0x80181EB8, size = 0x294, source = "Music tracks: the BGM archive slot, SEP package and sequence of each track id." }
-g_BattlePhases = { addr = 0x801D0C04, source = "Battle mode handlers, one per battle mode." }
+g_BattleModeRoutines = { addr = 0x801D0C04, source = "Battle mode handlers, one per battle mode." }
 g_BattleEntrances = { addr = 0x801D0C1C, source = "Battle entrance handlers." }
 jtbl_801D0C2C = { addr = 0x801D0C2C, type = "Callback", source = "The switch table of func_801D5024: the jump targets of its jr dispatch." }
 g_BattleIconPalette = { addr = 0x801D0C64, source = "The palette entries of the battle icon CLUT row." }
@@ -30,24 +30,24 @@ g_BattleEvents = { addr = 0x801D0C84, source = "Battle event handlers." }
 s_BattleSeIds = { addr = 0x801D0C98, source = "Picks a random battle SE id for the battle mode." }
 jtbl_801D0CA0 = { addr = 0x801D0CA0, type = "Callback", source = "The switch table of func_801DEFE4: the jump targets of its jr dispatch." }
 g_BattleDropChances = { addr = 0x801D0CB8, source = "Enemy item drop chances." }
-g_BattleEffectModes = { addr = 0x801D0CC0, source = "Battle effect mode handlers, indexed by the slot mode." }
-g_BattleBattlerEffectSteps = { addr = 0x801D0CD0, source = "Battle effect handlers for the battler effects (damage number, pose, ghost, form change), one per effect type." }
-g_BattleMagicEffectSteps = { addr = 0x801D0D1C, source = "Battle effect handlers for the magic effects the bmagic overlays queue, one per effect type." }
-g_BattleBossEffectSteps = { addr = 0x801D0ED4, source = "Battle effect handlers for the boss effects the boss overlays queue, one per effect type." }
-g_BattleDamageNumberSteps = { addr = 0x801D0EF4, source = "The damage number effect's five step routines" }
+g_BattleEffectModeRoutines = { addr = 0x801D0CC0, source = "Battle effect mode handlers, indexed by the slot mode." }
+g_BattleBattlerEffectStepRoutines = { addr = 0x801D0CD0, source = "Battle effect handlers for the battler effects (damage number, pose, ghost, form change), one per effect type." }
+g_BattleMagicEffectStepRoutines = { addr = 0x801D0D1C, source = "Battle effect handlers for the magic effects the bmagic overlays queue, one per effect type." }
+g_BattleBossEffectStepRoutines = { addr = 0x801D0ED4, source = "Battle effect handlers for the boss effects the boss overlays queue, one per effect type." }
+g_BattleDamageNumberStepRoutines = { addr = 0x801D0EF4, source = "The damage number effect's five step routines" }
 jtbl_801D0F0C = { addr = 0x801D0F0C, type = "Callback", source = "The switch table of func_801E5CA4: the jump targets of its jr dispatch." }
-g_BattleScreenFlashSteps = { addr = 0x801D0F20, source = "The screen flash effect's three step routines" }
-g_BattleScreenFadeSteps = { addr = 0x801D0F2C, source = "The screen fade effect's three step routines" }
-g_BattleAilmentActorSteps = { addr = 0x801D0F44, source = "The ailment actor's five step routines" }
-g_BattleFormChangeSteps = { addr = 0x801D0F6C, source = "The form change effect's five step routines." }
-g_BattlePanelModes = { addr = 0x801D0F80, source = "Battle panel update handlers." }
-g_BattlePartyPanelSteps = { addr = 0x801D0FA0, source = "The party panel's three state steps." }
-g_BattleMenuRowsPanelSteps = { addr = 0x801D0FAC, source = "The menu rows panel's three state steps." }
-g_BattleEnemyPanelSteps = { addr = 0x801D0FD0, source = "The enemy panel's four state steps." }
-g_BattleMemberPanelSteps = { addr = 0x801D0FE0, source = "The party member panel's three state steps." }
+g_BattleScreenFlashStepRoutines = { addr = 0x801D0F20, source = "The screen flash effect's three step routines" }
+g_BattleScreenFadeStepRoutines = { addr = 0x801D0F2C, source = "The screen fade effect's three step routines" }
+g_BattleAilmentActorStepRoutines = { addr = 0x801D0F44, source = "The ailment actor's five step routines" }
+g_BattleFormChangeStepRoutines = { addr = 0x801D0F6C, source = "The form change effect's five step routines." }
+g_BattlePanelModeRoutines = { addr = 0x801D0F80, source = "Battle panel update handlers." }
+g_BattlePartyPanelStepRoutines = { addr = 0x801D0FA0, source = "The party panel's three state steps." }
+g_BattleMenuRowsPanelStepRoutines = { addr = 0x801D0FAC, source = "The menu rows panel's three state steps." }
+g_BattleEnemyPanelStepRoutines = { addr = 0x801D0FD0, source = "The enemy panel's four state steps." }
+g_BattleMemberPanelStepRoutines = { addr = 0x801D0FE0, source = "The party member panel's three state steps." }
 g_BattlePanelTaskForwarders = { addr = 0x801D0FEC, source = "Forwarders that hand a battle panel task its arguments." }
-g_BattleEventPanelSteps = { addr = 0x801D0FF8, source = "The event panel's three state steps." }
-g_BattleMessagePanelSteps = { addr = 0x801D1004, source = "The message panel's four state steps." }
+g_BattleEventPanelStepRoutines = { addr = 0x801D0FF8, source = "The event panel's three state steps." }
+g_BattleMessagePanelStepRoutines = { addr = 0x801D1004, source = "The message panel's four state steps." }
 Battle_Update = { addr = 0x801D1014, type = "func", source = "Runs one frame of battle." }
 Battle_DispatchMode = { addr = 0x801D112C, type = "func", source = "Runs the current battle mode." }
 Battle_DispatchStep = { addr = 0x801D11D8, type = "func", source = "Runs the current battle step." }
@@ -82,7 +82,7 @@ Battle_GetActionLock = { addr = 0x801D64C4, type = "func", source = "the body re
 Battle_WaitVoiceSlots = { addr = 0x801D656C, type = "func", source = "Waits for the voice slots to clear." }
 Battle_UpdateResult = { addr = 0x801D6774, type = "func", source = "Battle mode 5: runs the g_BattleStep handler of the battle result." }
 Battle_LoadEndOverlay = { addr = 0x801D6A14, type = "func", source = "Finishes the battle setup pass: returns while a party battler has BATTLER_DAMAGE_FORM_EFFECT_PLAYING, steps g_BattleSubStep back when g_BattleSelection differs from g_BattlePartyCount, otherwise on no defeat revives or cures each party battler, sets g_BattleStep to 2 or 1 by the result flags and starts the EMI_SLOT_BATL_END load." }
-Battle_WaitAreaReload = { addr = 0x801D716C, type = "func", source = "Step after Battle_ReloadAreaAudio in the g_BattleCommandSteps table: when EMI_IsReady, moves the battle phase to step 4 with sub_step 0." }
+Battle_WaitAreaReload = { addr = 0x801D716C, type = "func", source = "Step after Battle_ReloadAreaAudio in the g_BattleCommandStepRoutines table: when EMI_IsReady, moves the battle phase to step 4 with sub_step 0." }
 Battle_WriteBackParty = { addr = 0x801D7350, type = "func", source = "Copies the party's battle state back to the field characters." }
 Battle_DrawPartyPanel = { addr = 0x801D750C, type = "func", source = "Draws the party panel, one cell per party member." }
 Battle_DrawPanels = { addr = 0x801D7A40, type = "func", source = "Draws the queued battle panels and the two entrance origins around (x, y)." }
@@ -211,9 +211,9 @@ Battle_SlideOutMessagePanel = { addr = 0x801EA9FC, type = "func", source = "Mess
 Battle_DrawMessagePanel = { addr = 0x801EAAB8, type = "func", source = "Draws the message panel frame and the current message." }
 Battle_AdvanceMessage = { addr = 0x801EAB38, type = "func", source = "Steps to the next message; true when the queue is drained." }
 Battle_CountMessageChars = { addr = 0x801EAB6C, type = "func", source = "Counts a message's characters, a code that takes an argument as one." }
-g_BattleCommandSteps = { addr = 0x801EABB8, source = "The command mode's five steps." }
-g_BattleCommandPanelSteps = { addr = 0x801EABD8, source = "The command panel's three steps." }
-g_BattleRunCommandSteps = { addr = 0x801EABE4, source = "The command handlers, eight per sub-step." }
+g_BattleCommandStepRoutines = { addr = 0x801EABB8, source = "The command mode's five steps." }
+g_BattleCommandPanelStepRoutines = { addr = 0x801EABD8, source = "The command panel's three steps." }
+g_BattleRunCommandStepRoutines = { addr = 0x801EABE4, source = "The command handlers, eight per sub-step." }
 g_BattleRecallAbilities = { addr = 0x801EAC58, source = "Abilities that Recall can cast." }
 g_BattleMagicShuffleAbilities = { addr = 0x801EAC78, source = "Abilities that MagicShuffle and Trump can cast." }
 s_BattlePanelOffsets = { addr = 0x801EAE94, source = "Battle panel positions." }
@@ -227,7 +227,7 @@ g_BattlePanelOffsets = { addr = 0x801EB0B0, source = "Battle panel positions." }
 D_801EB0B1 = { addr = 0x801EB0B1, alias = true, source = "Position offsets by party character (8 bytes each) and facing (2 bytes each) that func_801D3624 adds to the target position." }
 s_BattlePanelYOffsets = { addr = 0x801EB108, source = "Battle panel vertical positions." }
 s_BattleCharacterSprites = { addr = 0x801EB18C, source = "Battle sprite step ids per party character." }
-g_BattleTaskSteps = { addr = 0x801EB1B4, source = "Battle task state handlers." }
+g_BattleTaskStepRoutines = { addr = 0x801EB1B4, source = "Battle task state handlers." }
 g_BattleCharacterStepIds = { addr = 0x801EB230, source = "Step id of each character (0x28 entries) that func_801E16B4 stores in the task byte 0x09 by character_id." }
 g_BattleEnemies = { addr = 0x801EB2E8, alias = true, source = "The enemy battlers." }
 s_BattlePartialPartyTargetWeights = { addr = 0x801EB394, source = "Target weights for a party with two active members." }

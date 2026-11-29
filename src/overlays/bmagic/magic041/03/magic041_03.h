@@ -5,23 +5,23 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern BMagicEffectSteps D_801EEC04;
+extern BMagicEffectStepRoutines D_801EEC04;
 
 #define MAGIC041_STEP_COUNT 3
 
-typedef struct Magic041Steps {
+typedef struct Magic041StepRoutines {
     Callback steps[MAGIC041_STEP_COUNT];
-} Magic041Steps;
+} Magic041StepRoutines;
 
 #define MAGIC041_SECOND_STEP_COUNT 4
 
-typedef struct Magic041SecondSteps {
+typedef struct Magic041SecondStepRoutines {
     Callback steps[MAGIC041_SECOND_STEP_COUNT];
-} Magic041SecondSteps;
+} Magic041SecondStepRoutines;
 
-extern Magic041Steps D_801EEC1C;
+extern Magic041StepRoutines D_801EEC1C;
 
-extern Magic041SecondSteps D_801EEC28;
+extern Magic041SecondStepRoutines D_801EEC28;
 
 void func_801EF670(void);
 

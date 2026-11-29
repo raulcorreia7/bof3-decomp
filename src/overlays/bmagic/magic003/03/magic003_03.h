@@ -24,17 +24,17 @@ typedef enum BMagicSuperComboMode {
 
 #define MAGIC003_STEP_COUNT        5
 
-typedef struct Magic003Steps {
+typedef struct Magic003StepRoutines {
     Callback steps[MAGIC003_STEP_COUNT];
-} Magic003Steps;
+} Magic003StepRoutines;
 
 #define MAGIC003_SECOND_STEP_COUNT 4
 
-typedef struct Magic003SecondSteps {
+typedef struct Magic003SecondStepRoutines {
     Callback steps[MAGIC003_SECOND_STEP_COUNT];
-} Magic003SecondSteps;
+} Magic003SecondStepRoutines;
 
-extern Magic003Steps D_801EEC04;
+extern Magic003StepRoutines D_801EEC04;
 
 /* func_801EF324 */
 void BMagic_SuperComboStrikeUpdate(void);
@@ -55,17 +55,17 @@ void BMagic_SuperComboStrikeSpawn(void);
 void BMagic_SuperComboAfterimageSpawn(void);
 
 /* The target column of g_BattleEffects: each store forms its own slot base. */
-extern BattleEffectTargetColumn D_801EC3A4[];
-extern Magic003SecondSteps      D_801EEC18;
+extern BattleEffectTargetColumn   D_801EC3A4[];
+extern Magic003SecondStepRoutines D_801EEC18;
 /* D_801F0A84 */
-extern u8                       g_BMagicSuperComboPressTimes[];
+extern u8                         g_BMagicSuperComboPressTimes[];
 /* D_801F0A98 */
-extern u8                       g_BMagicSuperComboButtonMasks[];
+extern u8                         g_BMagicSuperComboButtonMasks[];
 /* D_801F0AD8 */
-extern Callback                 g_BMagicSuperComboModes[];
-extern u8                       D_801F0B04[];
+extern Callback                   g_BMagicSuperComboModeRoutines[];
+extern u8                         D_801F0B04[];
 /* func_801F03F0 */
-void                            BMagic_SuperComboDrawButton(s32 button);
+void                              BMagic_SuperComboDrawButton(s32 button);
 
 /* A palette fade colour per row: the signed red, green and blue steps. */
 /* D_801F0A78 */

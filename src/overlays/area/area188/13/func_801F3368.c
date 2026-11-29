@@ -6,7 +6,7 @@ MATCH void func_801F3368(void) {
 
     screen_x              = SELF(Actor)->screen_x + 0x20;
     SELF(Actor)->screen_x = screen_x;
-    GFX_DrawColorFan(&SELF(Actor)->angle_x, (s16)screen_x, 6);
+    GFX_DrawColorFan(&SELF(Actor)->angle.x, (s16)screen_x, 6);
     ACTOR_COUNT_DOWN(SELF(Actor), mode, timer);
     if (!(mode & BYTE_MASK)) {
         SELF(Actor)->timer = 128;

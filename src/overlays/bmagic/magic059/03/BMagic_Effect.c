@@ -293,7 +293,7 @@ MATCH void func_801EF70C(s32 phase, s32 radius) {
 }
 
 MATCH void func_801EFE48(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModes + 5, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines + 5, 1, g_Self);
 }
 
 MATCH void func_801EFE8C(void) {

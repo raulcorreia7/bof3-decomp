@@ -40,14 +40,12 @@ ASSERT_SIZE(CommuSelectionPair, 0x2);
 
 /* A piece of the fairy screens: the texture position and size, then the palette column and row. */
 typedef struct FairyPiece {
-    u8 u;
-    u8 v;
-    u8 w;
-    u8 h;
-    u8 clut_x;
-    u8 clut_y;
+    UvRect uv;
+    u8     clut_x;
+    u8     clut_y;
 } FairyPiece;
 
+ASSERT_OFFSET(FairyPiece, clut_x, 0x4);
 ASSERT_SIZE(FairyPiece, 0x6);
 
 /* The caption rows of g_FairyMenuText the room type list takes before the option lists. */
@@ -82,13 +80,13 @@ extern u16            g_FairyRoomMessages[];
 /* D_801D4BB8 */
 extern u16            g_FairyListMessages[10];
 /* D_801D4BCC */
-extern Callback       g_Commu01Steps[COMMU01_STEP_COUNT];
+extern Callback       g_Commu01StepRoutines[COMMU01_STEP_COUNT];
 /* D_801D4BD8 */
-extern Callback       g_Commu01Step2Steps[COMMU01_STEP2_COUNT];
+extern Callback       g_Commu01Step2StepRoutines[COMMU01_STEP2_COUNT];
 /* D_801D4BE4 */
-extern Callback       g_Commu01MoveSteps[];
+extern Callback       g_Commu01MoveStepRoutines[];
 /* D_801D4BEC */
-extern Callback       g_Commu01Step2Sub1Steps[COMMU01_STEP2_SUB1_COUNT];
+extern Callback       g_Commu01Step2Sub1StepRoutines[COMMU01_STEP2_SUB1_COUNT];
 /* D_801D4C04 */
 extern u8             g_FairyListOptionTypes[12];
 /* D_801D4C10 */

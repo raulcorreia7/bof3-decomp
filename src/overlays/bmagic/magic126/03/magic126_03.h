@@ -8,7 +8,7 @@
 extern s16 D_1F800004;
 extern s16 g_ScratchPadHalves;
 
-/* The effects the task spawns: header.mode picks the routine g_BMagicEffectModes runs. */
+/* The effects the task spawns: header.mode picks the routine g_BMagicEffectModeRoutines runs. */
 typedef enum BMagicShadowBreathEffectMode {
     BMAGIC_SHADOW_BREATH_EFFECT_GLOW,
     BMAGIC_SHADOW_BREATH_EFFECT_PILLAR,
@@ -68,17 +68,17 @@ void BMagic_ShadowBreathMoteFree(void);
 void BMagic_ShadowBreathMoteProject(void);
 
 /* D_801F1268 */
-extern Callback         g_BMagicShadowBreathGlowSteps[];
+extern Callback         g_BMagicShadowBreathGlowStepRoutines[];
 /* D_801F1278 */
-extern Callback         g_BMagicShadowBreathPillarSteps[];
+extern Callback         g_BMagicShadowBreathPillarStepRoutines[];
 /* D_801F1288 */
-extern Callback         g_BMagicShadowBreathOrbSteps[];
+extern Callback         g_BMagicShadowBreathOrbStepRoutines[];
 /* D_801F1298 */
 extern BMagicTint       g_BMagicShadowBreathOrbTints[];
 /* D_801F12A8 */
-extern Callback         g_BMagicShadowBreathMoteModes[];
+extern Callback         g_BMagicShadowBreathMoteModeRoutines[];
 /* D_801F12AC */
-extern Callback         g_BMagicShadowBreathMoteSteps[];
+extern Callback         g_BMagicShadowBreathMoteStepRoutines[];
 /* D_801F12BC */
 extern ShadowBreathMote g_BMagicShadowBreathMotes[];
 /* D_801F22BC */

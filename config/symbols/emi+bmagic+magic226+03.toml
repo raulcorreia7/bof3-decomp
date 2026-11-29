@@ -35,11 +35,11 @@ Effect_SetActorMatrix = { addr = 0x801F0724, type = "func", source = "Sets the a
 BMagic_MeteorStrikeDrawRing = { addr = 0x801F07D4, type = "func", source = "Draws a ring of 32 additive quads whose inner and outer radius follow the effect counter and whose outer colour follows the timer." }
 BMagic_AllocEffect = { addr = 0x801F0B8C, type = "func", source = "Claims the first free slot of the 48-entry effect table (bit 0 of header.flags) and returns its index, or 0xFF when every slot is in use in magic226 (MeteorStrike)." }
 Actor_Clear = { addr = 0x801F0BF0, type = "func", source = "Clears the effect work record: header flags, mode (byte 0x01), step (byte 0x02) and bytes 0x03 and 0x04." }
-g_BMagicEffectModes = { addr = 0x801F0C40, source = "Handlers of magic226 (MeteorStrike), run by header.mode (byte 0x01)." }
-g_BMagicMeteorStrikeSteps = { addr = 0x801F0C44, source = "The steps of the meteor effect: start, fall, swing the camera, start the tint, end." }
+g_BMagicEffectModeRoutines = { addr = 0x801F0C40, source = "Handlers of magic226 (MeteorStrike), run by header.mode (byte 0x01)." }
+g_BMagicMeteorStrikeStepRoutines = { addr = 0x801F0C44, source = "The steps of the meteor effect: start, fall, swing the camera, start the tint, end." }
 g_BMagicMeteorStrikeFragmentTints = { addr = 0x801F0C58, source = "The tint byte each group of eight fragments starts with." }
-g_BMagicMeteorStrikeSlotModes = { addr = 0x801F0C60, source = "The handlers of the slot table, run by header.mode: fragment and ring." }
+g_BMagicMeteorStrikeSlotModeRoutines = { addr = 0x801F0C60, source = "The handlers of the slot table, run by header.mode: fragment and ring." }
 g_BMagicMeteorStrikeFragmentRiseSpeeds = { addr = 0x801F0C68, source = "The four rise speeds (z velocity) a fragment's arc picks by its ticker." }
-g_BMagicMeteorStrikeFragmentSteps = { addr = 0x801F0C78, source = "The steps of a fragment: launch, rise, fall." }
-g_BMagicMeteorStrikeRingSteps = { addr = 0x801F0C84, source = "The steps of the ring: place, rise, fade." }
+g_BMagicMeteorStrikeFragmentStepRoutines = { addr = 0x801F0C78, source = "The steps of a fragment: launch, rise, fall." }
+g_BMagicMeteorStrikeRingStepRoutines = { addr = 0x801F0C84, source = "The steps of the ring: place, rise, fade." }
 D_801F0C90 = { addr = 0x801F0C90, source = "Effect slot table of the magic226 effect, scanned by BMagic_AllocEffect." }

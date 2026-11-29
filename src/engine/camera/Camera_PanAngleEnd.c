@@ -8,7 +8,7 @@ MATCH void Camera_PanAngleEnd(void) {
 
     work  = SELF(Actor);
     flags = &g_ScenarioState.flags_01;
-    setVector(&g_AreaCameraAngle, work->angle_x, work->angle_y, work->angle_z);
+    setVector(&g_AreaCameraAngle, work->angle.x, work->angle.y, work->angle.z);
     *flags &= ~SCENARIO_STATE_CAMERA_MOVING;
     Actor_Clear();
 }

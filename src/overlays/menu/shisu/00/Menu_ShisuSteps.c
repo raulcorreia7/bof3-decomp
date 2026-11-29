@@ -6,7 +6,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* The shisu overlay entry: the shared menu step byte selects the handler. */
 MATCH void func_801D0D80(void) {
-    SYS_DISPATCH_BYTE(g_ShisuSteps, g_MenuStep.step);
+    SYS_DISPATCH_BYTE(g_ShisuStepRoutines, g_MenuStep.step);
 }
 
 MATCH void func_801D0DBC(void) {
@@ -31,7 +31,7 @@ MATCH void func_801D0DBC(void) {
 }
 
 MATCH void func_801D0E4C(void) {
-    SYS_DISPATCH_BYTE(g_ShisuStep1Steps, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE(g_ShisuStep1StepRoutines, g_MenuStep.sub_step);
 }
 
 MATCH void func_801D0E88(void) {
@@ -55,7 +55,7 @@ MATCH void func_801D0EC4(void) {
 }
 
 MATCH void func_801D0F24(void) {
-    SYS_DISPATCH_BYTE(g_ShisuStep3Steps, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE(g_ShisuStep3StepRoutines, g_MenuStep.sub_step);
 }
 
 MATCH void func_801D0F60(void) {
@@ -122,7 +122,7 @@ MATCH void func_801D1018(void) {
 
 MATCH void func_801D11A4(void) {
     Menu_DrawClutStrip(g_WindowClut);
-    g_ShisuStep2Steps[g_MenuStep.sub_step]();
+    g_ShisuStep2StepRoutines[g_MenuStep.sub_step]();
 }
 
 /* Reads the command row input: left and right flip mix or leave, up and down open the ingredient list. */
@@ -305,7 +305,7 @@ MATCH void func_801D14C0(void) {
 MATCH void func_801D1898(void) {
     Callback handler;
 
-    handler = g_ShisuStep2Sub2Steps[g_MenuStep.state];
+    handler = g_ShisuStep2Sub2StepRoutines[g_MenuStep.state];
     handler();
     func_801D2C0C();
     func_801D2DA8();
@@ -636,7 +636,7 @@ NON_MATCHING void func_801D2308(void* record) {
         ScaleMatrix(&m, &normal);
     }
     light = m;
-    func_8015B2AC(light_mtx.m[0], &SELF(Actor)->angle_x);
+    func_8015B2AC(light_mtx.m[0], &SELF(Actor)->angle.x);
     Camera_ApplyMatrix(&light);
     SetLightMatrix(&light_mtx);
 
@@ -718,9 +718,9 @@ MATCH void func_801D27BC(void) {
     D_801DA048.header.mode = 0;
     D_801DA048.unk_48      = 0;
     D_801DA048.scale.x     = 0x1000;
-    D_801DA048.angle_x     = 0;
-    D_801DA048.angle_y     = 0;
-    D_801DA048.angle_z     = 0;
+    D_801DA048.angle.x     = 0;
+    D_801DA048.angle.y     = 0;
+    D_801DA048.angle.z     = 0;
     g_ShisuBase[0]         = -0x80;
     g_ShisuBase[1]         = -0x80;
     g_ShisuBase[2]         = -0x80;
@@ -733,9 +733,9 @@ MATCH void func_801D27BC(void) {
     D_801DA0C0.header.mode = 0;
     D_801DA0C0.unk_48      = 0;
     D_801DA0C0.scale.x     = 0x1000;
-    D_801DA0C0.angle_x     = 0;
-    D_801DA0C0.angle_y     = 0;
-    D_801DA0C0.angle_z     = 0;
+    D_801DA0C0.angle.x     = 0;
+    D_801DA0C0.angle.y     = 0;
+    D_801DA0C0.angle.z     = 0;
     g_ShisuTopping[0]      = -0x80;
     g_ShisuTopping[1]      = -0x80;
     g_ShisuTopping[2]      = -0x80;

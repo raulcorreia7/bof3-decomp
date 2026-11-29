@@ -2,5 +2,5 @@
 
 /* func_801D22AC */
 MATCH void Battle_UpdateCommandPanel(void) {
-    g_BattleCommandPanelSteps[g_Battle.phase.sub_step]();
+    g_BattleCommandPanelStepRoutines[g_Battle.phase.sub_step]();
 }

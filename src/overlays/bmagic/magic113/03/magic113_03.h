@@ -19,7 +19,7 @@ typedef enum BMagicNotingStage {
     BMAGIC_NOTING_STAGE_RELEASE  = 0x84
 } BMagicNotingStage;
 
-/* The effects the task starts: header.mode picks the routine g_BMagicEffectModes runs. */
+/* The effects the task starts: header.mode picks the routine g_BMagicEffectModeRoutines runs. */
 typedef enum BMagicNotingEffectMode {
     BMAGIC_NOTING_EFFECT_RING  = 0,
     BMAGIC_NOTING_EFFECT_STAR  = 1,
@@ -60,25 +60,25 @@ static inline void Effect_CountUpTimer(void) {
 
 #define BMAGIC_NOTING_STEP_COUNT 8
 
-typedef struct BMagicNotingSteps {
+typedef struct BMagicNotingStepRoutines {
     Callback steps[BMAGIC_NOTING_STEP_COUNT];
-} BMagicNotingSteps;
+} BMagicNotingStepRoutines;
 
 /* D_801EEC04 */
-extern BMagicNotingSteps g_BMagicNotingSteps;
+extern BMagicNotingStepRoutines g_BMagicNotingStepRoutines;
 
 /* D_801F0BA4 */
 extern s32      g_BMagicNotingRingRadii[];
 /* D_801F0BAC */
-extern Callback g_BMagicNotingRingSteps[];
+extern Callback g_BMagicNotingRingStepRoutines[];
 /* D_801F0BB8: the corner angles of the star, in steps of 273 (a fifteenth of a turn). */
 extern s8       g_BMagicNotingStarCorners[];
 /* D_801F0BC0 */
-extern Callback g_BMagicNotingStarSteps[];
+extern Callback g_BMagicNotingStarStepRoutines[];
 /* D_801F0BCC */
-extern Callback g_BMagicNotingWallSteps[];
+extern Callback g_BMagicNotingWallStepRoutines[];
 /* D_801F0BD8 */
-extern Callback g_BMagicNotingActorSteps[];
+extern Callback g_BMagicNotingActorStepRoutines[];
 /* func_801EFDA0 */
 void            BMagic_NotingDrawStar(void);
 /* func_801F02CC */

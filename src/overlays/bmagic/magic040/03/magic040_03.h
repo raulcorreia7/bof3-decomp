@@ -7,14 +7,14 @@
 
 #define MAGIC040_STEP_COUNT 4
 
-typedef struct Magic040Steps {
+typedef struct Magic040StepRoutines {
     Callback steps[MAGIC040_STEP_COUNT];
-} Magic040Steps;
+} Magic040StepRoutines;
 
-extern Magic040Steps D_801EEC10;
-extern Pos2          D_801EFC74[][2];
-extern Pos2          D_801EFCCC[][2];
-extern u8            D_801EFD24[];
+extern Magic040StepRoutines D_801EEC10;
+extern Pos2                 D_801EFC74[][2];
+extern Pos2                 D_801EFCCC[][2];
+extern u8                   D_801EFD24[];
 
 void func_801EF430(void* task);
 void BMagic_DrawShrinkingRing(void);
