@@ -1,4 +1,4 @@
-/* scena01: one object of the overlay link; its role is not known yet. */
+/* scena01: farm. */
 #include "scena01_00.h"
 #include "area/map.h"
 #include "menu/panel.h"

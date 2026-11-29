@@ -10,14 +10,14 @@ segments:
       - [0x0, .data, D_801F6C00]
       - [0x4, .rodata, scene_modes]
       - [0xF0, .rodata, D_801F6CF0]
-      - [0xF4, .rodata, 34A4]
+      - [0xF4, .rodata, wyndia_lower]
       - [0x120, .rodata, D_801F6D20]
-      - [0x124, .rodata, 374C]
+      - [0x124, .rodata, genmel]
       - [0x1E0, .rodata, D_801F6DE0]
       - [0x1E4, .rodata, scenario_triggers]
       - [0x270, c, scene_modes]
-      - [0x34A4, c, 34A4]
-      - [0x374C, c, 374C]
+      - [0x34A4, c, wyndia_lower]
+      - [0x374C, c, genmel]
       - [0x4668, c, scenario_triggers]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data

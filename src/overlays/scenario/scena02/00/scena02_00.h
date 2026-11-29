@@ -14,7 +14,7 @@ extern Callback           D_801FE288[];
 extern Callback           D_801FE294[];
 extern SceneActorCallback D_801FE304[66];
 
-/* The party-in-range triggers of 5A4.c: while g_GameCellType is 0, start func_801FCB54 when the party position (g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed) lies inside a window around g_Actors[actor_id]. Each macro is one window shape; the members differ only in the distances. */
+/* The party-in-range triggers of scenario_triggers.c: while g_GameCellType is 0, start func_801FCB54 when the party position (g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed) lies inside a window around g_Actors[actor_id]. Each macro is one window shape; the members differ only in the distances. */
 
 /* Within `y_pad` of the actor's y, and from its x to `x_len` past it. */
 #define SCENA02_TRIGGER_NEAR_Y(actor_id, y_pad, x_len)                                                                                                                    \

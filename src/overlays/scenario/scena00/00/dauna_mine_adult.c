@@ -1,4 +1,4 @@
-/* scena00: one object of the overlay link; its role is not known yet. */
+/* scena00: dauna mine adult. */
 #include "scena00_00.h"
 #include "area/map.h"
 

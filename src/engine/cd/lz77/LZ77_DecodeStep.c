@@ -34,6 +34,7 @@ HAND_ASM s32 LZ77_DecodeStep(void) {
             ctrl = ctx->pending;
             goto match_offset; /* resume with the saved control byte */
         case LZ77_DECODER_LITERAL_TAIL:
+            /* Retail copies the remainder from the refilled window without re-checking the limit. */
             /* The remainder of a literal run: the original copies it straight from the refilled window without re-checking the limit. */
             src = (u8*)SCRATCH_PAD;
             len = ctx->pending;

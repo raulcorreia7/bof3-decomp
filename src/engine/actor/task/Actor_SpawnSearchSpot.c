@@ -79,6 +79,7 @@ MATCH void Actor_SpawnSearchSpot(const volatile u8* data) {
             SELF(Actor)->header.flags = 0;
             return;
         }
+        /* The 16-bit halves of the two position words have no named members. */
         if (COORD_FRAC(SELF(Actor)->pos.x) == 0 && COORD_FRAC(SELF(Actor)->pos.y) == 0) {
             Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), 0x10);
         }
