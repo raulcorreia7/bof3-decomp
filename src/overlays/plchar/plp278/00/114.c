@@ -1,26 +1,34 @@
+/* plp278: one object of the overlay link; its role is not known yet. */
 #include "plp278_00.h"
 
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801CFA64(void) {
-    SYS_DISPATCH_TASK(D_801CFCEC, 2, g_Self);
+#include "overlays/plchar/shared/PlChar_RunStepScriptGarr.h"
+
+MATCH void func_801CE610(void) {
+    SYS_DISPATCH_TASK(D_801CFCC0, 2, g_Self);
 }
 
-#include "overlays/plchar/shared/PlChar_ClaimHelperSlotStep.h"
+/* func_801CE654 */
+#include "overlays/plchar/shared/PlChar_RunGarrFieldTask.h"
 
-/* func_801CFAA8 */
-MATCH void PlChar_StartSpawnedActorTurn(void) {
-    PlChar_ClaimHelperSlotStep();
+MATCH void PlChar_RunGarrFieldTask(void) {
+    PLCHAR_RUN_GARR_FIELD_TASK(func_801CEAE0);
 }
 
-#include "overlays/plchar/shared/PlChar_ClearModeIfSlotFree.h"
+#include "overlays/plchar/shared/PlChar_TickPauseTimer.h"
 
-MATCH void func_801CFC2C(void) {
-    D_801CFCF4[SELF(Actor)->unk_2C]();
+/* func_801CE8AC */
+#include "overlays/plchar/shared/PlChar_FindGarrActorSlot.h"
+
+#include "overlays/plchar/shared/PlChar_FollowerInReach.h"
+
+#include "overlays/plchar/shared/PlChar_ProbeFacingFollower.h"
+
+MATCH void func_801CEBFC(void) {
+    SYS_DISPATCH_TASK(D_801CFCC8, 2, g_Self);
 }
 
-MATCH void func_801CFC70(void) {
-    D_801CFD00[SELF(Actor)->unk_2C]();
-}
+#include "overlays/plchar/shared/PlChar_StartFacingTurn.h"

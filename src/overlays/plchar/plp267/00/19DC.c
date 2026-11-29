@@ -1,3 +1,4 @@
+/* plp267: one object of the overlay link; its role is not known yet. */
 #include "plp267_00.h"
 #include "engine/game/00/game_00.h"
 
@@ -5,13 +6,10 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-/* func_801CF62C */
-#include "overlays/plchar/shared/PlChar_SpawnLinkedActor.h"
+#include "overlays/plchar/shared/PlChar_RunStepScriptRyuAdult.h"
 
-MATCH void func_801CF718(void) {
-    SYS_DISPATCH_TASK(D_801D09C4, 3, g_Self);
+MATCH void func_801CFED8(void) {
+    SYS_DISPATCH_TASK(D_801D09DC, 2, g_Self);
 }
 
-MATCH void func_801CF75C(void) {
-    CHAR_START_FACING_TURN(PlChar_ProbeFacingClearance);
-}
+#include "overlays/plchar/shared/PlChar_WalkStep.h"

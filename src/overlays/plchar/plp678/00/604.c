@@ -1,3 +1,4 @@
+/* plp678: one object of the overlay link; its role is not known yet. */
 #include "plp678_00.h"
 #include "engine/game/00/game_00.h"
 
@@ -5,19 +6,39 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801D0314(void) {
-    SYS_DISPATCH_TASK(D_801D05BC, 2, g_Self);
+#include "overlays/plchar/shared/PlChar_AdvancePaletteScript.h"
+
+#include "overlays/plchar/shared/PlChar_StartFacingScript.h"
+
+#include "overlays/plchar/shared/PlChar_ClearSlotRefIfUnused.h"
+
+MATCH s32 func_801CEC28(s16 x, s16 y) {
+    CHAR_PROBE_CELL_CODE(PlChar_SpawnLinkedActor);
 }
 
-/* func_801D0358 */
-#include "overlays/plchar/shared/PlChar_StartSpawnedActorTurn.h"
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
 
-#include "overlays/plchar/shared/PlChar_ClearModeIfSlotFree.h"
+/* func_801CEE34 */
+#include "overlays/plchar/shared/PlChar_SpawnLinkedActor.h"
 
-MATCH void func_801D04DC(void) {
-    D_801D05C4[SELF(Actor)->unk_2C]();
+MATCH void func_801CEF20(void) {
+    SYS_DISPATCH_TASK(D_801D058C, 3, g_Self);
 }
 
-MATCH void func_801D0520(void) {
-    D_801D05D0[SELF(Actor)->unk_2C]();
+MATCH void func_801CEF64(void) {
+    CHAR_START_FACING_TURN(PlChar_ProbeFacingClearance);
 }
+
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+#include "overlays/plchar/shared/PlChar_ReleaseSpawnedActor.h"
+
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+#include "overlays/plchar/shared/PlChar_ClearModeIfUnused.h"
