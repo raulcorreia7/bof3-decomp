@@ -1,0 +1,983 @@
+/* area082: one source file; the bytes show no boundary inside this image. */
+#include "area082_13.h"
+
+/* func_801F2C04 */
+MATCH s32 Area_AngelTowerRingRun(void) {
+    SYS_DISPATCH_BYTE(D_801F5734, SELF(Actor)->header.mode);
+    if (SELF(Actor)->header.mode != 0) {
+        Area_AngelTowerRingDraw();
+    }
+}
+
+/* func_801F2C6C */
+MATCH void Area_AngelTowerRingStart(void) {
+    Actor* actor;
+
+    actor              = SELF(Actor);
+    actor->unk_2C      = 0x20;
+    actor->angle.x     = 0;
+    actor->angle.y     = 0;
+    actor->angle.z     = 0;
+    actor->header.mode = actor->header.mode + 1;
+}
+
+/* func_801F2C9C */
+MATCH s32 Area_AngelTowerRingGrow(void) {
+    u16 remaining;
+
+    remaining           = SELF(Actor)->unk_2C - 1;
+    SELF(Actor)->unk_2C = remaining;
+    SELF(Actor)->angle.x += 4;
+    SELF(Actor)->angle.y += 4;
+    if (!(remaining & HALF_MASK)) {
+        SELF(Actor)->unk_2C = 0x10;
+        SELF(Actor)->header.mode += 1;
+    }
+}
+
+/* func_801F2CF0 */
+MATCH void Area_AngelTowerRingWait(void) {
+    u16    timer;
+    Actor* actor;
+
+    actor         = SELF(Actor);
+    timer         = actor->unk_2C - 1;
+    actor->unk_2C = timer;
+    if (!(timer & HALF_MASK)) {
+        actor->unk_2C      = 12;
+        actor->header.mode = actor->header.mode + 1;
+    }
+}
+
+/* func_801F2D30 */
+MATCH void Area_AngelTowerRingRise(void) {
+    Actor* work;
+    u16    timer;
+
+    work         = SELF(Actor);
+    work->unk_2C = timer = work->unk_2C - 1;
+    work->pos.z.fixed += TO_COORD(64);
+    work->angle.x -= 6;
+    work->angle.y += 6;
+    if (timer == 0) {
+        work->unk_2C = 0x18;
+        work->header.mode++;
+    }
+}
+
+/* func_801F2D90 */
+MATCH void Area_AngelTowerRingShrink(void) {
+    u16 remaining;
+
+    remaining           = SELF(Actor)->unk_2C - 1;
+    SELF(Actor)->unk_2C = remaining;
+    SELF(Actor)->angle.x += 3;
+    SELF(Actor)->angle.y -= 3;
+    if (!(remaining & HALF_MASK)) {
+        SELF(Actor)->unk_2C = 0x10;
+        SELF(Actor)->header.mode += 1;
+    }
+}
+
+/* func_801F2DE4 */
+MATCH void Area_AngelTowerRingAim(void) {
+    DVECTOR from[2];
+    DVECTOR to[2];
+    s32     pos[3];
+    MATRIX  matrix;
+
+    SELF(Actor)->unk_2C -= 1;
+    if (SELF(Actor)->unk_2C == 0) {
+        Camera_SetMatrix(&matrix);
+        pos[0] = SELF(Actor)->pos.x.fixed;
+        pos[1] = SELF(Actor)->pos.y.fixed;
+        pos[2] = SELF(Actor)->pos.z.fixed;
+        Camera_ProjectPoint(pos, from);
+        pos[1] += 0x10000;
+        Camera_ProjectPoint(pos, to);
+        SELF(Actor)->angle.z = ratan2(to[0].vy - from[0].vy, to[0].vx - from[0].vx) + 0x400;
+        SELF(Actor)->unk_2C  = 30;
+        SELF(Actor)->vel.y   = 0;
+        SELF(Actor)->header.mode += 1;
+    }
+}
+
+/* func_801F2EC8 */
+MATCH void Area_AngelTowerRingFall(void) {
+    Actor* work = SELF(Actor);
+
+    work->vel.y += 8192;
+    work->pos.y.fixed += work->vel.y;
+    work->angle.x -= 6;
+    if (work->angle.x < 8) {
+        work->angle.x = 8;
+    }
+    SELF(Actor)->angle.y += 6;
+    if (--SELF(Actor)->unk_2C == 0) {
+        Actor_Clear();
+    }
+}
+
+/* Draws one shaded ring of 16 triangles around pos, rotated by angle_b. */
+MATCH void func_801F2F50(Vec3S32* pos, s16 radius_a, s16 radius_b, u16 angle_b, u8 shade_a, u8 shade_b) {
+    DVECTOR  screen;
+    DVECTOR  size;
+    DVECTOR  scale;
+    DVECTOR  rot;
+    MATRIX   camera;
+    POLY_G3* prim;
+    u16      angle;
+    u8       phase;
+    u8       i;
+
+    Camera_SetMatrix(&camera);
+    Camera_ProjectPoint((s32*)pos, &screen);
+    size.vx = radius_a;
+    size.vy = radius_b;
+    Game_ProjectWorldPoint(pos, &size, &scale);
+    phase = g_FrameCount & 1;
+    scale.vx += phase;
+    scale.vy += phase;
+    angle = 0;
+    i     = 0;
+    do {
+        prim = (POLY_G3*)g_GfxPrimCursor;
+        SetPolyG3(prim);
+        SetSemiTrans(prim, 1);
+        setXY0(prim, screen.vx, screen.vy);
+        rot.vx   = FIXED_MUL(scale.vx, rcos(angle));
+        rot.vy   = FIXED_MUL(scale.vy, rsin(angle));
+        prim->x1 = screen.vx + ((rot.vx * rcos(angle_b) - rot.vy * rsin(angle_b)) >> 12);
+        prim->y1 = screen.vy + ((rot.vx * rsin(angle_b) + rot.vy * rcos(angle_b)) >> 12);
+        angle += ONE / 16;
+        rot.vx   = FIXED_MUL(scale.vx, rcos(angle));
+        rot.vy   = FIXED_MUL(scale.vy, rsin(angle));
+        prim->x2 = screen.vx + ((rot.vx * rcos(angle_b) - rot.vy * rsin(angle_b)) >> 12);
+        prim->y2 = screen.vy + ((rot.vx * rsin(angle_b) + rot.vy * rcos(angle_b)) >> 12);
+        setRGB0(prim, shade_a, shade_a, phase ? shade_a : 0);
+        setRGB1(prim, shade_b, shade_b, phase ? shade_b : 0);
+        setRGB2(prim, shade_b, shade_b, phase ? shade_b : 0);
+        GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G3));
+        i++;
+    } while (i < 16);
+}
+
+/* func_801F3264 */
+MATCH void Area_AngelTowerRingDraw(void) {
+    Vec3S32 pos;
+    s16     x;
+    s16     y;
+    u16     z;
+
+    GFX_AddDitheredDrawMode(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100));
+    pos.x = SELF(Actor)->pos.x.fixed;
+    pos.y = SELF(Actor)->pos.y.fixed;
+    pos.z = SELF(Actor)->pos.z.fixed;
+    x     = SELF(Actor)->angle.x;
+    y     = SELF(Actor)->angle.y;
+    z     = SELF(Actor)->angle.z;
+    func_801F2F50(&pos, x, y, z, 0xC0, 0);
+}
+
+/* func_801F3304 */
+MATCH void Area_AngelTowerSparkRun(void) {
+    D_801F5750[SELF(Actor)->header.mode]();
+    if (SELF(Actor)->header.mode != 0) {
+        Area_AngelTowerSparkDraw();
+    }
+}
+
+/* func_801F336C */
+MATCH void Area_AngelTowerSparkStart(void) {
+    Actor* actor;
+
+    actor              = SELF(Actor);
+    actor->screen_x    = 256;
+    actor->screen_y    = 0;
+    actor->unk_32      = 24;
+    actor->header.mode = actor->header.mode + 1;
+}
+
+/* func_801F3398 */
+MATCH void Area_AngelTowerSparkRise(void) {
+    s16 t;
+
+    SELF(Actor)->screen_y += 0x80;
+    t                   = SELF(Actor)->unk_32 - 1;
+    SELF(Actor)->unk_32 = t;
+    if (t == 0) {
+        Area_ClearWorkColumn();
+        SELF(Actor)->unk_32 = 300;
+        SELF(Actor)->header.mode++;
+        SND_SEPlay(0x209);
+    }
+}
+
+/* func_801F3408 */
+MATCH void Area_AngelTowerSparkEmit(void) {
+    if (g_FrameCount & 1) {
+        Area_AddSpark();
+    }
+    Area_StepSparks();
+    if (*g_ScriptVars == 0x29) {
+        SELF(Actor)->header.mode++;
+    }
+}
+
+/* func_801F3470 */
+MATCH void Area_AngelTowerSparkSettle(void) {
+    if (Area_StepSparks() == 0) {
+        SELF(Actor)->unk_32 = 0x10;
+        SELF(Actor)->header.mode++;
+    }
+}
+
+/* func_801F34B8 */
+MATCH void Area_AngelTowerSparkShrink(void) {
+    u16 scroll;
+    u16 count;
+
+    scroll                = SELF(Actor)->screen_x - 0x10;
+    count                 = SELF(Actor)->unk_32 - 1;
+    SELF(Actor)->unk_32   = count;
+    SELF(Actor)->screen_x = scroll;
+    scroll                = (count << 16) == 0;
+    if (scroll) {
+        Actor_Clear();
+    }
+}
+
+/* Draws a pillar of light at the task's position: sixteen semi-transparent Gouraud quads between a ring at the
+ * task's radius and the same ring raised by the task's screen_y, with a shade that alternates each frame and
+ * steps by 4 per segment. */
+/* func_801F3500 */
+MATCH void Area_AngelTowerSparkDraw(void) {
+    DVECTOR  last_inner;
+    DVECTOR  last_outer;
+    DVECTOR  inner;
+    DVECTOR  outer;
+    s32      point[3];
+    MATRIX   matrix;
+    u8       camera[48];
+    POLY_G4* prim;
+    s32      angle;
+    s32      shade;
+    u8       i;
+
+    /* The camera call ignores its argument, so camera stays unused. */
+    Camera_SetMatrix(&matrix);
+    angle    = 0;
+    point[0] = SELF(Actor)->pos.x.fixed + (((s16)SELF(Actor)->screen_x * rcos(0)) >> 4);
+    point[1] = SELF(Actor)->pos.y.fixed + (((s16)SELF(Actor)->screen_x * rsin(0)) >> 4);
+    point[2] = SELF(Actor)->pos.z.fixed;
+    Camera_ProjectPoint(point, &inner);
+    point[2] = SELF(Actor)->pos.z.fixed + TO_COORD(SELF(Actor)->screen_y);
+    Camera_ProjectPoint(point, &outer);
+    shade = ((g_FrameCount & 1) << 2) | 0x20;
+    for (i = 0; i < AREA_RING_POINTS; i++) {
+        last_inner = inner;
+        last_outer = outer;
+        angle += AREA_RING_ANGLE_STEP;
+        point[0] = SELF(Actor)->pos.x.fixed + (((s16)SELF(Actor)->screen_x * rcos((u16)angle)) >> 4);
+        point[1] = SELF(Actor)->pos.y.fixed + (((s16)SELF(Actor)->screen_x * rsin((u16)angle)) >> 4);
+        point[2] = SELF(Actor)->pos.z.fixed;
+        Camera_ProjectPoint(point, &inner);
+        point[2] = SELF(Actor)->pos.z.fixed + TO_COORD(SELF(Actor)->screen_y);
+        Camera_ProjectPoint(point, &outer);
+
+        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
+        Area_CellAddPrim(point[0], point[1], 0, sizeof(DR_MODE));
+        prim = GFX_BeginPolyG4(1);
+        setXY4(prim, last_inner.vx, last_inner.vy, last_outer.vx, last_outer.vy, inner.vx, inner.vy, outer.vx, outer.vy);
+        setRGB0(prim, shade, shade, shade);
+        setRGB1(prim, shade, shade, shade);
+        if ((u8)(i - 4) >= 8) {
+            shade += 4;
+        } else {
+            shade -= 4;
+        }
+        setRGB2(prim, shade, shade, shade);
+        setRGB3(prim, shade, shade, shade);
+        Area_CellAddPrim(point[0], point[1], 0, sizeof(POLY_G4));
+        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
+        Area_CellAddPrim(point[0], point[1], 0, sizeof(DR_MODE));
+    }
+}
+
+#include "shared/Area_DrawSparkCell.h"
+
+/* func_801F3910 */
+#include "shared/Area_ClearWorkColumn.h"
+
+/* func_801F393C */
+#include "shared/Area_AddSpark.h"
+
+#include "shared/Area_StepSparks.h"
+
+/* Dispatch the scratchpad state byte through the overlay's handler table. */
+/* func_801F3B5C */
+MATCH void Area_AngelTowerSpinRun(void) {
+    SYS_DISPATCH_BYTE(D_801F576C, SELF(Actor)->header.step);
+}
+
+/* func_801F3BA0 */
+MATCH void Area_AngelTowerSpinStart(void) {
+    Actor* task;
+    s32    vx;
+    s32    vy;
+
+    if (g_ScriptVars[0] != 5) {
+        return;
+    }
+    SYS_SetFlag(g_Scenario2Flags + 0x40, 4);
+    task               = SELF(Actor);
+    vx                 = task->vel.x;
+    vy                 = task->vel.y;
+    task->pos.z.fixed  = 0x3A0;
+    task->pos.x.fixed  = ((vx + 0x4B8000) >> 9) - AREA_CELL_ORIGIN;
+    task->pos.y.fixed  = ((vy + 0x568000) >> 9) - AREA_CELL_ORIGIN;
+    task->vel.z        = 340000;
+    task->screen_y     = 128;
+    task->unk_32       = 0;
+    task->vel.y        = 0;
+    task->vel.x        = 0;
+    task->param.unk_0B = 2;
+    SELF(Actor)->timer = 0;
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
+    SELF(Actor)->header.step++;
+    Area_AngelTowerSpinDrawImage();
+}
+
+MATCH void func_801F3C7C(void) {
+    SELF(Actor)->timer += 1;
+    if (SELF(Actor)->timer >= 17U) {
+        SELF(Actor)->timer        = 0;
+        SELF(Actor)->param.unk_0B = 1;
+        SELF(Actor)->header.step += 1;
+    }
+    Area_AngelTowerSpinDrawImage();
+}
+
+MATCH void func_801F3D04(void) {
+    SELF(Actor)->timer += 1;
+    if (SELF(Actor)->timer >= 17U) {
+        SELF(Actor)->timer        = 0;
+        SELF(Actor)->param.unk_0B = 2;
+        SELF(Actor)->header.step += 1;
+    }
+    Area_AngelTowerSpinDrawImage();
+}
+
+MATCH void func_801F3D8C(void) {
+    SELF(Actor)->timer++;
+    if (SELF(Actor)->timer >= 17) {
+        SELF(Actor)->timer = 0;
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));
+        SELF(Actor)->header.step++;
+    }
+    Area_AngelTowerSpinDrawImage();
+}
+
+/* Emit the effect's four sprites, then its ring from the offset table, and advance the step. */
+/* func_801F3E08 */
+MATCH void Area_AngelTowerSpinTrailsIn(void) {
+    s32 i;
+    s32 x;
+    s32 y;
+
+    setVector(&g_ScratchPadVectors[0], -0x1A40, -0x14C0, 0x160);
+    g_ScratchPadVectors[1].vx = 0x620;
+    g_ScratchPadVectors[1].vy = 0;
+
+    i = 0;
+    do {
+        g_ScratchPadVectors[1].vz = (g_FrameCount << 5) + (i << 10);
+        Area_AngelTowerDrawTrail(SELF(Actor)->timer << 2, 0x1F, 0xE00 + i * 0x400, 0x18);
+        i++;
+    } while (i < 4);
+
+    if (SELF(Actor)->timer >= 3) {
+        g_ScratchPadVectors[0].vz = 0x3A0;
+        g_ScratchPadVectors[1].vx = 0x400;
+        g_ScratchPadVectors[1].vy = 0;
+
+        i = 0;
+        do {
+            x                         = D_801F5764[i].x * 3;
+            x                         = ((x << 16) + 0x4B8000) >> 9;
+            g_ScratchPadVectors[0].vx = x - AREA_CELL_ORIGIN;
+            y                         = D_801F5764[i].y * 3;
+            y                         = ((y << 16) + 0x568000) >> 9;
+            g_ScratchPadVectors[0].vy = y - AREA_CELL_ORIGIN;
+            g_ScratchPadVectors[1].vz = (g_FrameCount << 5) + (i << 10);
+            Area_AngelTowerDrawTrail(0, 0x1E, i << 10, 0x10);
+            i++;
+        } while (i < 4);
+    }
+
+    Area_AngelTowerSpinDrawImage();
+    SELF(Actor)->timer++;
+    if (SELF(Actor)->timer >= 8) {
+        SELF(Actor)->header.step++;
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
+    }
+}
+
+/* Emit the effect's four ring points from the offset table and step its timer. */
+/* func_801F4008 */
+MATCH void Area_AngelTowerSpinTrailsOut(void) {
+    s32 i;
+    s32 x;
+    s32 y;
+
+    g_ScratchPadVectors[0].vz = 0x3A0;
+    g_ScratchPadVectors[1].vx = 0x400;
+    g_ScratchPadVectors[1].vy = 0;
+
+    i = 0;
+    do {
+        x                         = D_801F5764[i].x * 3;
+        x                         = ((x << 16) + 0x4B8000) >> 9;
+        g_ScratchPadVectors[0].vx = x - AREA_CELL_ORIGIN;
+
+        y                         = D_801F5764[i].y * 3;
+        y                         = ((y << 16) + 0x568000) >> 9;
+        g_ScratchPadVectors[0].vy = y - AREA_CELL_ORIGIN;
+        g_ScratchPadVectors[1].vz = (g_FrameCount << 5) + (i << 10);
+
+        Area_AngelTowerDrawTrail((SELF(Actor)->timer - 8) << 2, 0x1E, i << 10, 0x10);
+        i++;
+    } while (i < 4);
+
+    Area_AngelTowerSpinDrawImage();
+    SELF(Actor)->timer++;
+    if (SELF(Actor)->timer >= 0x10) {
+        g_ScriptVars[0]++;
+        SELF(Actor)->timer = 0;
+        SELF(Actor)->header.step++;
+    }
+}
+
+/* func_801F4190 */
+MATCH void Area_AngelTowerSpinTurn(void) {
+    Actor* work;
+    Actor* band;
+    Actor* actor;
+    s32    value;
+    s32    quotient;
+    s32    roll;
+
+    work     = SELF(Actor);
+    value    = work->vel.z;
+    quotient = value / 10000;
+    value += quotient * (quotient - 10);
+    work->unk_32 = (work->unk_32 - work->vel.z / 10000) & 0xFFD;
+    work->vel.z  = value;
+    if ((work->screen_x & 0x800) != (work->unk_32 & 0x800)) {
+        work->param.unk_0B = ((s16)work->unk_32 >> 11) + 1;
+    }
+    band           = SELF(Actor);
+    band->screen_x = band->unk_32;
+    if ((u32)(band->vel.z - 680000) <= 340000u) {
+        roll               = rand();
+        SELF(Actor)->vel.x = roll & 0x1000;
+        roll               = rand();
+        SELF(Actor)->vel.y = roll & 0x1000;
+    }
+    if (SELF(Actor)->vel.z > 1019999) {
+        roll               = rand();
+        SELF(Actor)->vel.x = roll & 0x2000;
+        roll               = rand();
+        SELF(Actor)->vel.y = roll & 0x2000;
+        if (g_ScriptVars[0] == 6) {
+            g_ScriptVars[0]++;
+        }
+    }
+    actor = SELF(Actor);
+    if (actor->vel.z > 1369999) {
+        actor->header.step++;
+    }
+    Area_AngelTowerSpinDrawImage();
+}
+
+/* func_801F4334 */
+MATCH void Area_AngelTowerSpinFade(void) {
+    Actor* task;
+    u16    x;
+    s16    y;
+
+    task         = SELF(Actor);
+    task->unk_32 = (task->unk_32 - (task->vel.z / 10000)) & 0xFFD;
+
+    SELF(Actor)->vel.x = rand() & 0x2000;
+    SELF(Actor)->vel.y = rand() & 0x2000;
+
+    if ((SELF(Actor)->screen_x & 0x800) != (SELF(Actor)->unk_32 & 0x800)) {
+        if (SELF(Actor)->screen_y >= 0x41) {
+            SELF(Actor)->param.facing = ((s16)SELF(Actor)->unk_32 >> 11) + 1;
+        }
+    }
+
+    y                     = SELF(Actor)->screen_y - 2;
+    x                     = SELF(Actor)->unk_32;
+    SELF(Actor)->screen_y = y;
+    SELF(Actor)->screen_x = x;
+    if (y == 0) {
+        g_ScriptVars[0] += 1;
+        func_80196070();
+    }
+    Area_AngelTowerSpinDrawImage();
+}
+
+/* Draws the four tiled sections of the actor's rotating ground ring. */
+/* func_801F4430 */
+MATCH void Area_AngelTowerSpinDrawImage(void) {
+    SVECTOR   rot;
+    SVECTOR   pos;
+    MATRIX    matrix;
+    long      flag;
+    long      depth;
+    POLY_FT4* prim;
+    SVECTOR*  quad;
+    s32       i;
+    s32       next;
+    s16       screen_y;
+    s32       y;
+    u32       tile;
+
+    setVector(&pos, SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->pos.z.fixed);
+    rot.vy = 0;
+    rot.vx = 0;
+    rot.vz = SELF(Actor)->unk_32;
+
+    PushMatrix();
+    RotTransMatrix(&pos, matrix, &flag);
+    RotMatrix(&rot, &matrix);
+    MulMatrix2(&g_CameraMatrix, &matrix);
+    SetRotMatrix(&matrix);
+    SetTransMatrix(&matrix);
+
+    if (SELF(Actor)->param.unk_0B != 0) {
+        tile = (1U << 28) | (3U << 24) | (1U << 15) | (TPAGE_ABR_ADD << 12) | 0x0F;
+        SND_SEPlay(SELF(Actor)->param.unk_0B + 0x201);
+        SELF(Actor)->param.unk_0B = 0;
+    } else {
+        tile = (1U << 28) | (3U << 24) | (1U << 15) | (TPAGE_ABR_ADD << 12) | (1U << 11) | 0x0C;
+    }
+
+    i    = 0;
+    quad = g_ScratchPadVectors;
+    do {
+        prim = (POLY_FT4*)g_GfxPrimCursor;
+        SetPolyFT4(prim);
+        SetShadeTex(prim, 0);
+
+        quad[1].vy = 0;
+        quad[0].vy = 0;
+        quad[1].vx = 0;
+        quad[0].vx = 0;
+        quad[2].vx = (D_801F5764[i].x * 3) << 7;
+        quad[2].vy = (D_801F5764[i].y * 3) << 7;
+        next       = (i + 1) & 3;
+        quad[3].vx = (D_801F5764[next].x * 3) << 7;
+        quad[3].vy = (D_801F5764[next].y * 3) << 7;
+        quad[1].vz = -0x240;
+        quad[0].vz = -0x240;
+        quad[3].vz = 0;
+        quad[2].vz = 0;
+
+        RotTransPers4(&quad[0], &quad[1], &quad[2], &quad[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
+
+        screen_y = SELF(Actor)->screen_y;
+        if (screen_y >= 0x41) {
+            y = (rcos(SELF(Actor)->unk_32 + (i << 10)) >> 7) + 0x20;
+            y = SELF(Actor)->screen_y - y;
+        } else {
+            y = screen_y;
+        }
+        Area_ApplyTileToQuad(tile | ((u32)(y & -8) << 16), prim, 1);
+        GFX_AddPrim(GFX_LAYER_SCENE_BACK, 0x28);
+        i++;
+    } while (i < 4);
+
+    PopMatrix();
+}
+
+/* func_801F46C8 */
+MATCH void Area_AngelTowerDrawTrail(s32 turn, s32 count, s32 angle, s32 height) {
+    MATRIX   matrix;
+    POLY_G4* prim;
+    long     depth;
+    long     flag;
+    s32      i;
+    s32      j;
+    s32      side;
+    s32      tpage;
+    s32      ring_offset;
+
+    PushMatrix();
+    tpage = getTPage(0, 1, 320, 256);
+    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_SCENE_BACK, tpage);
+
+    RotTrans(&g_ScratchPadVectors[0], (VECTOR*)matrix.t, &flag);
+    RotMatrix(&g_ScratchPadVectors[1], &matrix);
+    RotMatrixZ(angle, &matrix);
+    MulMatrix2(&g_CameraMatrix, &matrix);
+    SetRotMatrix(&matrix);
+    SetTransMatrix(&matrix);
+
+    for (i = turn; i < count; i++) {
+        g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = 0;
+        ring_offset                                           = (i + 1) * 2;
+        g_ScratchPadVectors[2].vy                             = D_801F578A[ring_offset + 1] * height;
+        g_ScratchPadVectors[3].vy                             = D_801F578A[ring_offset + 3] * height;
+        g_ScratchPadVectors[2].vz                             = -D_801F578A[ring_offset] * 48;
+        g_ScratchPadVectors[3].vz                             = -D_801F578A[ring_offset + 2] * 48;
+
+        j    = 0;
+        side = -1;
+        do {
+            prim = (POLY_G4*)g_GfxPrimCursor;
+            SetPolyG4(prim);
+            SetSemiTrans(prim, 1);
+            RotTransPers3(&g_ScratchPadVectors[2], &g_ScratchPadVectors[3], &g_ScratchPadVectors[0], (long*)&prim->x0, (long*)&prim->x1, (long*)D_1F800034, &depth, &flag);
+            setRGB0(prim, 0xC8, 0xB4, 0x0A);
+            setRGB1(prim, 0xC8, 0xB4, 0x0A);
+            setRGB2(prim, 0, 0, 0);
+            setRGB3(prim, 0, 0, 0);
+            prim->x2 = prim->x0 - side;
+            prim->x3 = prim->x1 - side;
+            prim->y2 = prim->y0 - side;
+            prim->y3 = prim->y1 - side;
+            GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(POLY_G4));
+            side += 2;
+            j++;
+        } while (j < 2);
+    }
+
+    tpage = getTPage(0, 1, 320, 256);
+    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_SCENE_BACK, tpage);
+    PopMatrix();
+}
+
+/* Dispatch the scratchpad state byte through the overlay's handler table. */
+/* func_801F49D4 */
+MATCH void Area_AngelTowerSkyRun(void) {
+    SYS_DISPATCH_BYTE(D_801F57D0, SELF(Actor)->header.step);
+}
+
+/* func_801F4A18 */
+MATCH s32 Area_AngelTowerSkyStart(void) {
+    s32    x_offset = TO_COORD(35) + COORD_HALF;
+    s32    y_offset = TO_COORD(27) + COORD_HALF;
+    Actor* work     = SELF(Actor);
+    s32    x;
+    s32    y;
+    u8     state;
+
+    work->pos.z.fixed = -0x4C0;
+    x                 = work->vel.x;
+    y                 = work->vel.y;
+    state             = work->header.step + 1;
+    work->vel.z       = 340000;
+    work->unk_32      = 0;
+    work->screen_y    = 96;
+    work->vel.y       = 0;
+    work->vel.x       = 0;
+    work->pos.x.fixed = ((x + x_offset) >> 9) - 0x4000;
+    work->pos.y.fixed = ((y + y_offset) >> 9) - 0x4000;
+    work->header.step = state;
+}
+
+/* func_801F4A90 */
+MATCH void Area_AngelTowerSkyWaitDim(void) {
+    if (*g_ScriptVars == 0x26) {
+        Area_AngelTowerShadePalette(0x40);
+        D_8014933A = 0;
+        Area_DrawGradient(-1);
+        SELF(Actor)->timer = 0;
+        SELF(Actor)->header.step++;
+    }
+}
+
+/* func_801F4AFC */
+MATCH void Area_AngelTowerSkyUndim(void) {
+    Actor* actor;
+
+    Area_AngelTowerShadePalette(0x80);
+    actor              = SELF(Actor);
+    D_8014933A         = 1;
+    actor->header.step = actor->header.step + 1;
+}
+
+/* func_801F4B3C */
+MATCH void Area_AngelTowerSkyWarm(void) {
+    Actor* drawCell;
+    Actor* incCell;
+    Actor* gateCell;
+    Actor* resetCell;
+    s32    level;
+    u32    color;
+
+    drawCell   = SELF(Actor);
+    level      = drawCell->timer;
+    color      = (u32)1 << 28 | ((u32)(0x1F - level * 27 / 100) << 10) | ((u32)(0x19 - level * 27 / 100) << 5) | (u32)(u8)((u32)level / 17);
+    D_8014933A = 0;
+    Area_DrawGradient((s32)color);
+    incCell = SELF(Actor);
+    incCell->timer++;
+    gateCell = SELF(Actor);
+    if (gateCell->timer >= 0x5B) {
+        gateCell->timer = 0;
+        resetCell       = SELF(Actor);
+        resetCell->header.step++;
+    }
+}
+
+MATCH void func_801F4C34(void) {
+    D_8014933A = 0;
+    Area_DrawGradient(0x10001805);
+    if (g_ScriptVars[0] == 0x29) {
+        SELF(Actor)->header.step++;
+    }
+}
+
+/* Steps the screen ramp colour with the work timer and flags its end. */
+MATCH void func_801F4C90(void) {
+    s32 level;
+    u32 color;
+
+    level      = SELF(Actor)->timer;
+    color      = (u32)1 << 28 | ((u32)(level / 5 + 6) << 10) | ((u32)(level / 5) << 5) | (u32)(5 - (u8)((u32)level / 24));
+    D_8014933A = 0;
+    Area_DrawGradient((s32)color);
+    SELF(Actor)->timer++;
+    if (SELF(Actor)->timer >= 0x79) {
+        D_8014933A = 1;
+        SELF(Actor)->header.step++;
+    }
+}
+
+/* func_801F4D6C */
+MATCH void Area_AngelTowerSkyWaitSound(void) {
+    if (g_ScriptVars[0] == 0x32) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x08));
+        SELF(Actor)->timer = 0;
+        SELF(Actor)->header.step++;
+    }
+}
+
+/* Advances the area fade: the blend colour and shade follow the timer, the
+ * three offset bytes take the scroll nudge, and the step ends after 0x5B frames. */
+/* func_801F4DC8 */
+MATCH void Area_AngelTowerSkyDim(void) {
+    Actor* colorCell;
+    Actor* shadeCell;
+    Actor* offsetCell;
+    Actor* incCell;
+    Actor* gateCell;
+    Actor* resetCell;
+    s32    level;
+    s32    offset;
+    u32    color;
+
+    colorCell  = SELF(Actor);
+    level      = colorCell->timer;
+    color      = (u32)1 << 28 | ((u32)(0x1F - level * 27 / 100) << 10) | ((u32)(0x19 - level * 27 / 100) << 5) | (u32)(u8)((u32)level / 17);
+    D_8014933A = 0;
+    Area_DrawGradient((s32)color);
+    shadeCell = SELF(Actor);
+    Area_AngelTowerShadePalette(0x80 - (u8)((u32)shadeCell->timer / 3));
+    offsetCell               = SELF(Actor);
+    offset                   = -(s32)offsetCell->timer / 3;
+    g_Game.members[0].unk_5F = offset;
+    g_Game.members[0].unk_5E = offset;
+    g_Game.members[0].unk_5D = offset;
+    incCell                  = SELF(Actor);
+    incCell->timer++;
+    gateCell = SELF(Actor);
+    if (gateCell->timer >= 0x5B) {
+        gateCell->timer = 0;
+        resetCell       = SELF(Actor);
+        resetCell->header.step++;
+    }
+}
+
+MATCH void func_801F4F28(void) {
+    D_8014933A = 0;
+    Area_DrawGradient(0x10001805);
+    if (g_ScriptVars[0] == 0x35) {
+        SELF(Actor)->header.step++;
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));
+    }
+}
+
+/* func_801F4F88 */
+MATCH void Area_AngelTowerSkyTrail(void) {
+    setVector(&g_ScratchPadVectors[0], -0x2E40, -0x3240, -0x3E0);
+    setVector(&g_ScratchPadVectors[1], 0, 0, g_FrameCount << 5);
+    Area_AngelTowerDrawTrail(SELF(Actor)->timer * 4, 0x1F, 0, 0x18);
+    D_8014933A = 0;
+    Area_DrawGradient(0x10001805);
+    SELF(Actor)->timer++;
+    if (SELF(Actor)->timer >= 8) {
+        SELF(Actor)->header.step++;
+    }
+}
+
+MATCH void func_801F5068(void) {
+    D_8014933A = 0;
+    Area_DrawGradient(0x10001805);
+    if (g_ScriptVars[0] == 0x37) {
+        SELF(Actor)->header.step++;
+    }
+}
+
+/* func_801F50C4 */
+MATCH void Area_AngelTowerSkyFlash(void) {
+    D_8014933A = 0;
+    Area_DrawGradient(-1);
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x02));
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));
+    SELF(Actor)->timer = 0;
+    SELF(Actor)->header.step++;
+}
+
+/* func_801F5124 */
+MATCH void Area_AngelTowerSkySpin(void) {
+    D_8014933A = 0;
+    Area_DrawGradient(0x10001805);
+    SELF(Actor)->unk_32 = (SELF(Actor)->unk_32 - SELF(Actor)->vel.z / 10000) & 0xFFD;
+    Area_AngelTowerSpinDrawImage();
+    if (*g_ScriptVars == 0x3A) {
+        SELF(Actor)->header.step++;
+    }
+}
+
+/* func_801F51BC */
+MATCH void Area_AngelTowerSkySpinFade(void) {
+    D_8014933A = 0;
+    Area_DrawGradient(0x10001805);
+    SELF(Actor)->screen_y -= 6;
+    SELF(Actor)->unk_32 = (SELF(Actor)->unk_32 - (SELF(Actor)->vel.z / 10000)) & 0xFFD;
+    Area_AngelTowerSpinDrawImage();
+    SELF(Actor)->timer += 1;
+    if (SELF(Actor)->timer >= 16U) {
+        SELF(Actor)->header.step += 1;
+    }
+}
+
+MATCH void func_801F527C(void) {
+    D_8014933A = 0;
+    Area_DrawGradient(0x10001805);
+    if (g_ScriptVars[0] == 0x3B) {
+        SELF(Actor)->header.step++;
+    }
+}
+
+/* func_801F52D8 */
+MATCH void Area_AngelTowerSkyWhiteOut(void) {
+    POLY_F4* poly = (POLY_F4*)g_GfxPrimCursor;
+
+    SetPolyF4(poly);
+    setXY4(poly, 0, 0, 320, 0, 0, 240, 320, 240);
+    setRGB0(poly, 0xFF, 0xFF, 0xFF);
+    GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, 24);
+    SND_SEPlay(0x202);
+    D_8014933A = 1;
+    Area_AngelTowerShadePalette(0x80);
+    D_80145EED[2] = 0;
+    D_80145EED[1] = 0;
+    D_80145EED[0] = 0;
+    func_80196070();
+}
+
+/* Scales the 0x100 colours of the palette source window by scale (0x80 is unity)
+ * into the working copy, then flags the upload. */
+/* func_801F5388 */
+MATCH void Area_AngelTowerShadePalette(s32 scale) {
+    u16*       dst;
+    const u16* src;
+    u32        color;
+    s32        red;
+    s32        green;
+    s32        blue;
+    s32        i;
+
+    i   = 0;
+    dst = (u16*)(AREA_PALETTE_WORK + 0x800);
+    src = (const u16*)(AREA_PALETTE_ARENA + 0x800);
+    do {
+        color = *src++;
+        red   = ((s32)(color & 0x1F) * scale) >> 7;
+        green = ((s32)((color & 0xFFFF) >> 5 & 0x1F) * scale) >> 7;
+        blue  = ((s32)((color & 0xFFFF) >> 10 & 0x1F) * scale) >> 7;
+        *dst  = (u16)((color & PSX_COLOR_STP_BIT) | (blue << 10) | (green << 5) | red);
+        dst++;
+        i++;
+    } while (i < 0x100);
+    g_GfxPalettePending = 1;
+}
+
+/* func_801F5428 */
+MATCH void Area_DrawGradient(s32 colors) {
+    POLY_G4* polygon;
+    s32      texturePage;
+    u32      packedColors = colors;
+    u8       topRed, topGreen, topBlue, bottomRed, bottomGreen, bottomBlue;
+
+    texturePage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
+    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_FIELD_SCENE, texturePage);
+    polygon = (POLY_G4*)g_GfxPrimCursor;
+    SetPolyG4(polygon);
+    topRed      = (packedColors & 31) << 3;
+    topGreen    = (packedColors >> 2) & 0xF8;
+    topBlue     = (packedColors >> 7) & 0xF8;
+    bottomRed   = (packedColors >> 13) & 0xF8;
+    bottomGreen = (packedColors >> 18) & 0xF8;
+    bottomBlue  = (packedColors >> 23) & 0xF8;
+    setXY4(polygon, 0, 0, SCREEN_WIDTH, 0, 0, SCREEN_HEIGHT, SCREEN_WIDTH, SCREEN_HEIGHT);
+    setRGB0(polygon, polygon->r1 = topRed, polygon->g1 = topGreen, polygon->b1 = topBlue);
+    setRGB2(polygon, polygon->r3 = bottomRed, polygon->g3 = bottomGreen, polygon->b3 = bottomBlue);
+    GFX_AddPrim(GFX_LAYER_FIELD_SCENE, sizeof(POLY_G4));
+    texturePage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
+    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_FIELD_SCENE, texturePage);
+}
+
+MATCH void func_801F5594(void) {
+    u8 slot;
+
+    slot = g_Game.current->chr.character_id;
+    if (slot != 8) {
+        if (slot == 4) {
+            g_ScriptState->cursor += 0xA;
+        } else {
+            g_ScriptState->cursor += 0x16;
+        }
+    }
+}
+
+MATCH void func_801F55F4(void) {
+    SELF(Actor)->voice_flags.raw = 5;
+}
+
+MATCH void func_801F5608(void) {
+    if (g_Game.current->chr.character_id == CHAR_ID_NINA_ADULT) {
+        g_ScriptState->cursor = g_ScriptState->cursor;
+    }
+    if (g_Game.current->chr.character_id == CHAR_ID_MOMO) {
+        g_ScriptState->cursor += 3;
+    }
+    if (g_Game.current->chr.character_id == CHAR_ID_REI) {
+        g_ScriptState->cursor += 6;
+    }
+    if (g_Game.current->chr.character_id == CHAR_ID_PECO) {
+        g_ScriptState->cursor += 9;
+    }
+}
+
+/* func_801F56EC */
+MATCH void Area_ShowEntryDenied(void) {
+    UI_MessageStartArea(SYS_TestFlag(g_SceneFlags, 4) ? MSG_AREA082_ENTRY_DENIED_HOLY_GROUND : MSG_AREA082_ENTRY_DENIED_PERMIT);
+    g_GameStateIndex = 2;
+}
