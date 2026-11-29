@@ -59,7 +59,7 @@ Callback g_UIPanelStepRoutines[3] = {UI_PanelStepIdle, UI_PanelSlideOutMenu, UI_
 
 Callback g_MenuOptionStepRoutines[3] = {UI_PanelStepIdle, UI_PanelSlideOutOption, UI_PanelSlideLeft};
 
-Callback g_MenuActionStepRoutines[3] = {UI_PanelStepIdle, UI_PanelSlideOutAction, UI_PanelSetPosX};
+Callback g_MenuActionStepRoutines[3] = {UI_PanelStepIdle, UI_PanelSlideOutMenu_801997EC, UI_PanelSetPosX};
 
 Callback g_UIPanelTaskStepRoutines[4] = {UI_PanelStepIdle, UI_PanelSlideOutTask, UI_PanelSlideInTaskTop, UI_PanelSlideInTaskLow};
 
@@ -480,9 +480,9 @@ Callback D_801C8904[2] = {func_801ACC08, func_801ACCD8};
 
 AreaActionCallback g_AreaActions[11] = {
     (AreaActionCallback)AreaAction_RunSteps, (AreaActionCallback)AreaAction_RunReact, (AreaActionCallback)AreaAction_None,
-    (AreaActionCallback)AreaAction_RunAltSteps, (AreaActionCallback)AreaAction_NoneAlt, (AreaActionCallback)AreaAction_RunFadeSteps,
+    (AreaActionCallback)AreaAction_RunAltSteps, (AreaActionCallback)AreaAction_None_801AD69C, (AreaActionCallback)AreaAction_RunFadeSteps,
     (AreaActionCallback)AreaAction_RunAltSteps, (AreaActionCallback)AreaAction_RunSteps, (AreaActionCallback)AreaAction_RunReact,
-    (AreaActionCallback)AreaAction_RunSteps, (AreaActionCallback)AreaAction_NoneAlt};
+    (AreaActionCallback)AreaAction_RunSteps, (AreaActionCallback)AreaAction_None_801AD69C};
 
 u8 g_FindZenny[4] = {0x00, 0x00, 0x01, 0x0A};
 

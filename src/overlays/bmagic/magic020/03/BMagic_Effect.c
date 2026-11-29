@@ -201,7 +201,8 @@ MATCH void func_801EF7D0(void) {
     }
 }
 
-MATCH void func_801EF874(void) {
+/* func_801EF874 */
+MATCH void Effect_End(void) {
     Effect_Reset();
 }
 
@@ -247,7 +248,8 @@ MATCH void func_801EFA70(void) {
     }
 }
 
-MATCH void func_801EFAD4(void) {
+/* func_801EFAD4 */
+MATCH void Effect_End_801EFAD4(void) {
     Effect_Reset();
 }
 

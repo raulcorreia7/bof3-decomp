@@ -97,7 +97,8 @@ MATCH void func_801F6FF8(void) {
     }
 }
 
-MATCH void func_801F7064(void) {
+/* func_801F7064 */
+MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
@@ -286,7 +287,8 @@ MATCH void func_801F78F4(void) {
     }
 }
 
-MATCH void func_801F7A64(void) {
+/* func_801F7A64 */
+MATCH void Scene_ClearActor_801F7A64(void) {
     Actor_Clear();
 }
 

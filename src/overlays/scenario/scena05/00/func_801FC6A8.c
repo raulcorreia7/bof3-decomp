@@ -269,7 +269,7 @@ MATCH void Party_JoinGarr(void) {
 
 #include "overlays/scenario/shared/Scene_JoinNina.h"
 
-MATCH void Scene_JoinNina2(void) {
+MATCH void Scene_JoinNina_801FD49C(void) {
     SCENE_JOIN_NINA();
 }
 

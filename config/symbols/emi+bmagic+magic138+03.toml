@@ -10,5 +10,6 @@ g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect wor
 D_801EEC1C = { addr = 0x801EEC1C, type = "Magic138StepRoutines", source = "Step handlers of magic138 (Whelp Breath's sibling in this image), run by header.step (byte 0x02) from func_801EF52C." }
 BMagic_DispatchMode = { addr = 0x801EEC28, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic138 (Main Cannon)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEF60, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic138." }
+Effect_End = { addr = 0x801EF50C, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
 Effect_TickDownAndClear = { addr = 0x801EF6F8, type = "func", source = "Lowers the active battler's ticker (byte 0x0B) and clears the effect in magic138 (Main Cannon)." }
 g_BMagicEffectModeRoutines = { addr = 0x801EF72C, source = "Handlers of magic138 (Main Cannon), run by header.mode (byte 0x01)." }

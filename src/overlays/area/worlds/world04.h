@@ -48,7 +48,7 @@ void Area_Update();
 
 /* Reset the answer message request, then copy the menu selection into the
  * image's byte. */
-static inline void UI_MessageAnswerStore(u8* target) {
+static inline void UI_MessageAnswerCopy(u8* target) {
     MESSAGE_REQUEST_CLEAR();
     *target = g_UIMessageChoice;
 }

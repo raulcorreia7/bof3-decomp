@@ -80,7 +80,7 @@ void        UI_PanelSlideOutOption(void);
 /* func_8019977C */
 void        UI_PanelRunAction(void);
 /* func_801997EC */
-void        UI_PanelSlideOutAction(void);
+void        UI_PanelSlideOutMenu_801997EC(void);
 /* func_8019986C */
 void        UI_PanelRunTask(void);
 /* func_80199938 */

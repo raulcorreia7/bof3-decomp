@@ -71,6 +71,8 @@ void Actor_StartFlying(void);
 /* func_801F4528 */
 void func_801F4610(void);
 void Area_StepStreamSetDrawMode(void);
+/* func_801F3224 */
+void Area_WidenActor(void);
 
 /* The value of func 801f2eec table in the shared func_801F2EEC body. */
 

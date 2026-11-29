@@ -18,5 +18,7 @@ AreaSlotWork* func_801F3004(void);
 void          func_801F318C(s16 radius);
 void          func_801F3414(void);
 void          func_801F3424(void);
+/* func_801F2D1C */
+void          Area_ClearActor(void);
 
 #endif

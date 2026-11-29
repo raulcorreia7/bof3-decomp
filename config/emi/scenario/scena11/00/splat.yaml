@@ -25,7 +25,7 @@ segments:
       - [0x4B4, .rodata, D_801F70B4]
       - [0x4BC, c, 4BC]
       - [0x6E4, c, Scene_ModeEnterArea]
-      - [0xB48, c, func_801F7748]
+      - [0xB48, c, Scene_ModeRun]
       - [0xB8C, c, func_801F778C]
       - [0xFFC, c, func_801F7BFC]
       - [0x10C8, c, func_801F7CC8]

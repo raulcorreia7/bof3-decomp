@@ -30,7 +30,8 @@ MATCH void func_801D0CC4(void) {
     }
 }
 
-MATCH void func_801D0D18(void) {
+/* func_801D0D18 */
+MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
@@ -95,7 +96,8 @@ MATCH void func_801D1028(void) {
     Scene_AdvanceActorMode();
 }
 
-MATCH void func_801D1048(void) {
+/* func_801D1048 */
+MATCH void Scene_ClearActor_801D1048(void) {
     Actor_Clear();
 }
 
@@ -235,7 +237,8 @@ MATCH void func_801D1614(void) {
     }
 }
 
-MATCH void func_801D16BC(void) {
+/* func_801D16BC */
+MATCH void Scene_ClearActor_801D16BC(void) {
     Actor_Clear();
 }
 

@@ -13,7 +13,7 @@ segments:
       - [0x13C, c, func_801F2D3C]
       - [0x180, c, func_801F2D80]
       - [0x348, c, func_801F2F48]
-      - [0x380, c, func_801F2F80]
+      - [0x380, c, Area_ClearActor]
       - [0x3A0, c, func_801F2FA0]
       - [0x5DC, c, func_801F31DC]
       - [0x994, c, func_801F3594]

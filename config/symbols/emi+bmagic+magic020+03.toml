@@ -15,4 +15,6 @@ Effect_DispatchMode = { addr = 0x801EEC48, type = "func", source = "Runs the han
 Effect_StartPlaying = { addr = 0x801EF31C, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic020 (Disembowel)." }
 Effect_PlayOnce = { addr = 0x801EF350, type = "func", source = "Plays the effect the target selector chose, raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic020 (Disembowel)." }
 BMagic_DispatchEffectMode = { addr = 0x801EF398, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic020." }
+Effect_End = { addr = 0x801EF874, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
+Effect_End_801EFAD4 = { addr = 0x801EFAD4, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
 g_BMagicEffectModeRoutines = { addr = 0x801EFEB8, source = "Handlers of magic020 (Disembowel), run by header.mode (byte 0x01)." }
