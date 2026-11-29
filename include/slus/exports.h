@@ -57,8 +57,6 @@ extern u8           D_80142CC4[];
 extern u16          g_GameEntrySubstate;
 /* D_80143C10 */
 extern volatile u16 g_UITitleState;
-/* D_80143C12 */
-extern volatile u16 g_UITitleSubstate;
 /* D_80143C20 */
 extern u16          g_UITitleTimer;
 /* D_80143C22 */

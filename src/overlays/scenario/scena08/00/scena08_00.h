@@ -55,8 +55,6 @@ void          func_801F823C(s16 x, s16 y, s16 half_height, s16 half_width);
 
 void func_801F9688(void);
 
-extern Callback jtbl_801F6C8C[11];
-extern Callback jtbl_801F6CE4[16];
 extern Callback D_801FE908[];
 extern Callback D_801FE910[];
 

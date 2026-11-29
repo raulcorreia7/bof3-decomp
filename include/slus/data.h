@@ -200,6 +200,4 @@ extern const u8 D_80181B34[20][3];
  * callbacks the engine installs (0x8016C548 sits in the image, the second is
  * null-checked before the call). D_801856A4 is an s32 slot array whose address
  * is taken (`addiu v0, v0, %lo(D_801856A4)`, exe/slus_004_22@0x801750C4). */
-/* D_801862D8 */
-extern s16      SQRT[192];
 #endif

@@ -63,8 +63,6 @@ ASSERT_OFFSET(AreaDrawState, actor_count, 0x00);
 ASSERT_OFFSET(AreaDrawState, flags, 0x02);
 ASSERT_SIZE(AreaDrawState, 4);
 
-extern AreaDrawState g_AreaDrawState;
-
 /* retail addresses */
 
 /* The menu header bar every screen draws at the top: geometry in pixels, y at its resting row. */

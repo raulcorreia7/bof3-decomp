@@ -9,8 +9,6 @@
 
 extern u8                 D_801460FB;
 extern u32                D_801F6C00;
-extern Callback           jtbl_801F6CF4[6];
-extern Callback           jtbl_801F704C[18];
 extern u8                 D_801FE26C[];
 extern Callback           D_801FE288[];
 extern Callback           D_801FE294[];
