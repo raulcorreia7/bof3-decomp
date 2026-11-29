@@ -4,7 +4,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC04(void) {
+/* func_801EEC04 */
+MATCH void BMagic_DragonBreathTask(void) {
     Callback handlers[2] = {func_801EEC5C, func_801EEE08};
     SYS_DISPATCH_TASK(handlers, 1, g_Self);
 }
@@ -78,7 +79,8 @@ MATCH void BMagic_UpdateDragonBreath(void) {
 
 /* Aim the dragon breath: stage the target screen point, project the caster, step its screen
  * point once and face the shot from there to the target. */
-MATCH void func_801EF03C(void) {
+/* func_801EF03C */
+MATCH void BMagic_DragonBreathBeamAim(void) {
     PartyMember* task;
     PartyMember* battler;
     PartyMember* work;
@@ -118,13 +120,15 @@ MATCH void func_801EF03C(void) {
     }
 }
 
-MATCH void func_801EF218(void) {
+/* func_801EF218 */
+MATCH void BMagic_DragonBreathBeamWiden(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(timer, 8, 32);
 }
 
-MATCH void func_801EF268(void) {
+/* func_801EF268 */
+MATCH void BMagic_DragonBreathBeamHit(void) {
     u8 timer;
 
     timer                           = SELF(PartyMember)->param.unk_0B + 1;
@@ -137,7 +141,8 @@ MATCH void func_801EF268(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpWorkByteAndStep.h"
 
-MATCH void func_801EF324(void) {
+/* func_801EF324 */
+MATCH void BMagic_DragonBreathBeamHold(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -156,7 +161,8 @@ MATCH void func_801EF35C(void) {
     }
 }
 
-MATCH void func_801EF3A8(void) {
+/* func_801EF3A8 */
+MATCH void BMagic_DragonBreathBeamEnd(void) {
     u8 ticks;
     u8 count;
 

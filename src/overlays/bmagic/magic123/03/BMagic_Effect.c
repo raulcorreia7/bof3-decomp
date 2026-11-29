@@ -4,13 +4,14 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC04(void) {
+/* func_801EEC04 */
+MATCH void BMagic_FrostBreathTask(void) {
     PartyMember* saved_task;
     PartyMember* saved_battler;
     s32          tpage;
     u8           i;
 
-    BMagic_DispatchTaskPair(func_801EEDAC, Effect_MarkDamagedOnZeroTick);
+    BMagic_DispatchTaskPair(BMagic_FrostBreathStart, Effect_MarkDamagedOnZeroTick);
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 
@@ -20,7 +21,8 @@ MATCH void func_801EEC04(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-MATCH void func_801EEDAC(void) {
+/* func_801EEDAC */
+MATCH void BMagic_FrostBreathStart(void) {
     PartyMember* owner;
     u32          i;
     u8           slot;
@@ -86,7 +88,8 @@ MATCH void func_801EF108(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 2), 2, g_Self);
 }
 
-MATCH void func_801EF14C(void) {
+/* func_801EF14C */
+MATCH void BMagic_FrostBreathMoteLaunch(void) {
     u8 timer;
 
     timer                     = SELF(PartyMember)->unk_09 - 1;
@@ -108,7 +111,8 @@ MATCH void func_801EF14C(void) {
     }
 }
 
-MATCH void func_801EF28C(void) {
+/* func_801EF28C */
+MATCH void BMagic_FrostBreathMoteFly(void) {
     s16* angle;
 
     SELF(PartyMember)->param.unk_0B++;
@@ -135,8 +139,8 @@ MATCH void func_801EF28C(void) {
     }
     if (SELF(PartyMember)->screen_x.signed_value < 320 && SELF(PartyMember)->screen_y.signed_value < 240 && SELF(PartyMember)->screen_x.signed_value > 0 &&
         SELF(PartyMember)->screen_y.signed_value > 0) {
-        func_801EF584();
-        func_801EF750();
+        BMagic_FrostBreathMoteDrawHex();
+        BMagic_FrostBreathMoteDrawRing();
     }
 }
 
@@ -152,7 +156,7 @@ MATCH void func_801EF4AC(void) {
         Actor_Clear();
         return;
     }
-    func_801EF9E0();
+    BMagic_FrostBreathMoteDrawBurst();
 }
 
 /* func_801EF550 */
@@ -161,7 +165,8 @@ MATCH void Effect_ClearEffect(void) {
     Actor_Clear();
 }
 
-MATCH void func_801EF584(void) {
+/* func_801EF584 */
+MATCH void BMagic_FrostBreathMoteDrawHex(void) {
     POLY_G3* prim;
     s32      i;
     u8       phase;
@@ -188,7 +193,8 @@ MATCH void func_801EF584(void) {
 }
 
 /* Draws the six-quad ring arc around the effect position, blue at the inner rim and fading outward. */
-MATCH void func_801EF750(void) {
+/* func_801EF750 */
+MATCH void BMagic_FrostBreathMoteDrawRing(void) {
     POLY_G4* prim;
     s32      i;
     u16      phase;
@@ -220,7 +226,8 @@ MATCH void func_801EF750(void) {
 }
 
 /* Draws the eight-spark fan around the task screen position, turned by the step timer. */
-MATCH void func_801EF9E0(void) {
+/* func_801EF9E0 */
+MATCH void BMagic_FrostBreathMoteDrawBurst(void) {
     POLY_G3* prim;
     s16*     params;
     s32      angle;

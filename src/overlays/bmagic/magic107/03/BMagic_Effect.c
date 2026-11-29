@@ -4,13 +4,17 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC04(void) {
-    ACTOR_RUN_MODE_HANDLER(func_801EEC5C, func_801EED40);
+void BMagic_SleepStart(void);
+
+/* func_801EEC04 */
+MATCH void BMagic_SleepTask(void) {
+    ACTOR_RUN_MODE_HANDLER(BMagic_SleepStart, func_801EED40);
 }
 
 /* The g_Self base for the span read must be fetched before the D_801EC364 store and the
  * z member read kept in place; both inline reads or an early span local shift the reload. */
-MATCH void func_801EEC5C(void) {
+/* func_801EEC5C */
+MATCH void BMagic_SleepStart(void) {
     PartyMember* work;
     s32          scroll_x;
     u32          offset;
@@ -31,18 +35,19 @@ MATCH void func_801EEC5C(void) {
 
 #include "overlays/bmagic/shared/Effect_PlayOnIdleTick.h"
 
-MATCH void func_801EEDA0(void) {
+/* func_801EEDA0 */
+MATCH void BMagic_SleepChild(void) {
     SYS_DISPATCH_BYTE(D_801F048C, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0) {
         func_801EEFD4();
-        func_801EF0E4();
-        func_801EF544();
-        func_801EF290();
+        BMagic_SleepDrawStem();
+        BMagic_SleepDrawDome();
+        BMagic_SleepDrawFan();
         PopMatrix();
         Effect_SetActorMatrixQuarterRoll();
-        func_801F01AC();
-        func_801EFAE0();
-        func_801EFEA8();
+        BMagic_SleepDrawShadowFan();
+        BMagic_SleepDrawTrail();
+        BMagic_SleepDrawTrailLines();
         PopMatrix();
     }
 }
@@ -54,7 +59,8 @@ MATCH void func_801EEE50(void) {
     SELF(PartyMember)->header.mode++;
 }
 
-MATCH void func_801EEEA0(void) {
+/* func_801EEEA0 */
+MATCH void BMagic_SleepChildGrow(void) {
     SELF(PartyMember)->unk_09 += 1;
     SELF(PartyMember)->timer += 1;
     if (SELF(PartyMember)->unk_09 == 0x20) {
@@ -64,7 +70,8 @@ MATCH void func_801EEEA0(void) {
 
 #include "overlays/bmagic/shared/Effect_AdvanceOnTick.h"
 
-MATCH void func_801EEF5C(void) {
+/* func_801EEF5C */
+MATCH void BMagic_SleepChildFade(void) {
     PartyMember* active;
 
     SELF(PartyMember)->unk_09 = SELF(PartyMember)->unk_09 + 1;
@@ -96,7 +103,8 @@ MATCH void func_801EEFD4(void) {
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 
-MATCH void func_801EF0E4(void) {
+/* func_801EF0E4 */
+MATCH void BMagic_SleepDrawStem(void) {
     LINE_G3* prim;
     long     depth;
     long     flag;
@@ -128,7 +136,8 @@ MATCH void func_801EF0E4(void) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(LINE_G3));
 }
 
-MATCH void func_801EF290(void) {
+/* func_801EF290 */
+MATCH void BMagic_SleepDrawFan(void) {
     POLY_F3* prim;
     long     depth;
     long     flag;
@@ -170,7 +179,8 @@ MATCH void func_801EF290(void) {
     }
 }
 
-MATCH void func_801EF544(void) {
+/* func_801EF544 */
+MATCH void BMagic_SleepDrawDome(void) {
     POLY_F4* prim;
     long     depth;
     long     flag;
@@ -226,7 +236,8 @@ MATCH void func_801EF544(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrixQuarterRoll.h"
 
-MATCH void func_801EFAE0(void) {
+/* func_801EFAE0 */
+MATCH void BMagic_SleepDrawTrail(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;
@@ -268,7 +279,8 @@ MATCH void func_801EFAE0(void) {
     }
 }
 
-MATCH void func_801EFEA8(void) {
+/* func_801EFEA8 */
+MATCH void BMagic_SleepDrawTrailLines(void) {
     LINE_G4* prim;
     long     depth;
     long     flag;
@@ -312,7 +324,8 @@ MATCH void func_801EFEA8(void) {
 }
 
 /* Draws the sixteen-segment fan of semi-transparent triangles around the effect, shaded by the timer. */
-MATCH void func_801F01AC(void) {
+/* func_801F01AC */
+MATCH void BMagic_SleepDrawShadowFan(void) {
     POLY_G3* prim;
     s32      y;
     s16      centre;

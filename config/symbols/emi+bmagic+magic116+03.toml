@@ -1,3 +1,10 @@
 ["emi/bmagic/magic116/03"]
 Battle_MarkDamaged = { addr = 0x800A9820, alias = true, source = "Marks the selected battlers as damaged." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
+BMagic_UtmostAttackStart = { addr = 0x801EEC80, type = "func", source = "UtmostAttack effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_UtmostAttackWaitCaster = { addr = 0x801EED2C, type = "func", source = "UtmostAttack effect routine: wait caster. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_UtmostAttackStream = { addr = 0x801EEDB0, type = "func", source = "UtmostAttack effect routine: stream. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_UtmostAttackDrawStreak = { addr = 0x801EEE7C, type = "func", source = "UtmostAttack effect routine: draw streak. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_UtmostAttackClearStreaks = { addr = 0x801EEFF4, type = "func", source = "UtmostAttack effect routine: clear streaks. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_UtmostAttackInitStreak = { addr = 0x801EF020, type = "func", source = "UtmostAttack effect routine: init streak. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_UtmostAttackDrawStreaks = { addr = 0x801EF118, type = "func", source = "UtmostAttack effect routine: draw streaks. Role read from the body, with the port's routine at the same address as evidence." }

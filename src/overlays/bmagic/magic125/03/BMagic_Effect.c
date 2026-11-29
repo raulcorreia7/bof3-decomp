@@ -4,17 +4,21 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC04(void) {
+void BMagic_DivineBreathStart(void);
+
+/* func_801EEC04 */
+MATCH void BMagic_DivineBreathTask(void) {
     PartyMember* saved_task;
     PartyMember* saved_battler;
     u8           i;
 
-    BMagic_DispatchTaskPair(func_801EED04, Effect_MarkDamagedOnZeroTick);
+    BMagic_DispatchTaskPair(BMagic_DivineBreathStart, Effect_MarkDamagedOnZeroTick);
 
     BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, func_801EFB48);
 }
 
-MATCH void func_801EED04(void) {
+/* func_801EED04 */
+MATCH void BMagic_DivineBreathStart(void) {
     u8 slot;
     u8 i;
 
@@ -49,8 +53,8 @@ MATCH void func_801EEF04(void) {
             SELF(PartyMember)->unk_5F = (RANDOM_MASK(3)) + 4;
         }
         Effect_SetActorMatrix();
-        func_801EF258();
-        func_801EF508();
+        BMagic_DivineBreathBeamDrawDisc();
+        BMagic_DivineBreathBeamDrawWall();
         PopMatrix();
     }
 }
@@ -90,7 +94,8 @@ MATCH void Effect_Rise(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
-MATCH void func_801EF258(void) {
+/* func_801EF258 */
+MATCH void BMagic_DivineBreathBeamDrawDisc(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;
@@ -126,7 +131,8 @@ MATCH void func_801EF258(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-MATCH void func_801EF508(void) {
+/* func_801EF508 */
+MATCH void BMagic_DivineBreathBeamDrawWall(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;
@@ -171,10 +177,11 @@ MATCH void func_801EF508(void) {
 }
 
 MATCH void func_801EF808(void) {
-    BMAGIC_DISPATCH_AND_DRAW(D_801F05EC, func_801EF508);
+    BMAGIC_DISPATCH_AND_DRAW(D_801F05EC, BMagic_DivineBreathBeamDrawWall);
 }
 
-MATCH void func_801EF890(void) {
+/* func_801EF890 */
+MATCH void BMagic_DivineBreathBurstWait(void) {
     u8 timer;
 
     timer                     = SELF(PartyMember)->unk_09 - 1;
@@ -194,7 +201,8 @@ MATCH void func_801EF890(void) {
     }
 }
 
-MATCH void func_801EF960(void) {
+/* func_801EF960 */
+MATCH void BMagic_DivineBreathBurstShrink(void) {
     PartyMember* battler;
     s32          speed;
     u8           i;
@@ -243,7 +251,8 @@ MATCH void func_801EFB48(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 8), 1, g_Self);
 }
 
-MATCH void func_801EFB8C(void) {
+/* func_801EFB8C */
+MATCH void BMagic_DivineBreathMoteRun(void) {
     s32 tpage;
 
     SYS_DISPATCH_BYTE((g_BMagicEffectModeRoutines + 9), SELF(PartyMember)->header.step);
@@ -252,15 +261,16 @@ MATCH void func_801EFB8C(void) {
         SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
         func_800AF764();
-        func_801EFFC8();
-        func_801F020C();
+        BMagic_DivineBreathMoteDrawStar();
+        BMagic_DivineBreathMoteDrawRing();
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
         SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     }
 }
 
-MATCH void func_801EFCE4(void) {
+/* func_801EFCE4 */
+MATCH void BMagic_DivineBreathMoteLaunch(void) {
     s32 phase;
 
     if (--SELF(PartyMember)->unk_09 == 0) {
@@ -302,7 +312,8 @@ MATCH void func_801EFE8C(void) {
     }
 }
 
-MATCH void func_801EFFC8(void) {
+/* func_801EFFC8 */
+MATCH void BMagic_DivineBreathMoteDrawStar(void) {
     POLY_G3* prim;
     s32      i;
 
@@ -328,7 +339,8 @@ MATCH void func_801EFFC8(void) {
     }
 }
 
-MATCH void func_801F020C(void) {
+/* func_801F020C */
+MATCH void BMagic_DivineBreathMoteDrawRing(void) {
     POLY_G4* prim;
     s32      i;
 

@@ -12,6 +12,7 @@ extern StepRoutines3 D_801EEC10;
 void Effect_SetFacingMatrix(void);
 
 extern Callback D_801F0104[];
-void            func_801EFDF8(void);
+/* func_801EFDF8 */
+void            BMagic_CoronaFlashDraw(void);
 
 #endif

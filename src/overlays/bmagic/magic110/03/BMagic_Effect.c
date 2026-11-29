@@ -6,7 +6,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/Effect_DispatchMode.h"
 
-MATCH void func_801EEC94(void) {
+/* func_801EEC94 */
+MATCH void BMagic_RagnarokStart(void) {
     PartyMember* work;
     u32          slot;
     s32          i;
@@ -46,7 +47,8 @@ MATCH void func_801EEC94(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-MATCH void func_801EEE68(void) {
+/* func_801EEE68 */
+MATCH void BMagic_RagnarokWaitChildren(void) {
     if (SELF(PartyMember)->param.unk_0B == 2) {
         SND_SEQueueSelection(0x101);
         SELF(PartyMember)->unk_09 = 0;
@@ -55,11 +57,12 @@ MATCH void func_801EEE68(void) {
     }
 }
 
-MATCH void func_801EEEDC(void) {
+/* func_801EEEDC */
+MATCH void BMagic_RagnarokFadeIn(void) {
     u8 timer;
     u8 count;
 
-    func_801EF148();
+    BMagic_RagnarokDrawScreenTint();
     if (g_FrameCount & 0x1) {
         timer = SELF(PartyMember)->timer;
         if (timer < 16U) {
@@ -73,12 +76,13 @@ MATCH void func_801EEEDC(void) {
     }
 }
 
-MATCH void func_801EEF80(void) {
+/* func_801EEF80 */
+MATCH void BMagic_RagnarokBurst(void) {
     u8           i;
     u32          slot;
     PartyMember* work;
 
-    func_801EF148();
+    BMagic_RagnarokDrawScreenTint();
     if (SELF(PartyMember)->param.unk_0B == 0) {
         func_800A9610(g_Battle.target_selector, 16);
         for (i = 0; i < 6; i++) {
@@ -93,11 +97,12 @@ MATCH void func_801EEF80(void) {
     }
 }
 
-MATCH void func_801EF068(void) {
+/* func_801EF068 */
+MATCH void BMagic_RagnarokFadeOut(void) {
     u8 timer;
     u8 count;
 
-    func_801EF148();
+    BMagic_RagnarokDrawScreenTint();
     if (!(g_FrameCount & 0x3)) {
         timer = SELF(PartyMember)->timer;
         if (timer != 0) {
@@ -116,7 +121,8 @@ MATCH void func_801EF068(void) {
 
 /* Covers the screen with two semi-transparent quads in one flat shade of timer times 15;
  * the shade from byte 0x09 is stored first and overwritten. */
-MATCH void func_801EF148(void) {
+/* func_801EF148 */
+MATCH void BMagic_RagnarokDrawScreenTint(void) {
     POLY_G4* prim;
     s16*     shade;
 
@@ -142,7 +148,8 @@ MATCH void func_801EF148(void) {
 /* func_801EF3F8 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF43C(void) {
+/* func_801EF43C */
+MATCH void BMagic_RagnarokSpriteChild(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(D_801F0478, SELF(PartyMember)->header.step);
     if ((SELF(PartyMember)->header.flags & 0x1) && SELF(PartyMember)->header.step >= 2) {
@@ -153,7 +160,8 @@ MATCH void func_801EF43C(void) {
 
 #include "overlays/bmagic/shared/Effect_CountDownTimerStep.h"
 
-MATCH void func_801EF528(void) {
+/* func_801EF528 */
+MATCH void BMagic_RagnarokSpriteInit(void) {
     PartyMember* work;
     PartyMember* next;
 
@@ -186,7 +194,8 @@ MATCH void func_801EF528(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF648(void) {
+/* func_801EF648 */
+MATCH void BMagic_RagnarokSpriteRise(void) {
     PartyMember* work;
 
     SELF(PartyMember)->screen_x.value = (RANDOM_MASK(3)) + 0x9F;
@@ -198,7 +207,8 @@ MATCH void func_801EF648(void) {
     }
 }
 
-MATCH void func_801EF6B4(void) {
+/* func_801EF6B4 */
+MATCH void BMagic_RagnarokSpriteClimb(void) {
     u16 position;
 
     SELF(PartyMember)->screen_x.value = RANDOM_MASK(3) + 0x9F;
@@ -210,7 +220,8 @@ MATCH void func_801EF6B4(void) {
     }
 }
 
-MATCH void func_801EF740(void) {
+/* func_801EF740 */
+MATCH void BMagic_RagnarokSpriteLeave(void) {
     u16 position;
 
     SELF(PartyMember)->screen_x.value = RANDOM_MASK(3) + 0x9F;
@@ -226,13 +237,14 @@ MATCH void func_801EF7B4(void) {
     SYS_DISPATCH_BYTE(D_801F048C, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
-        func_801EFA48();
+        BMagic_RagnarokDrawDisc();
         BMagic_DrawDarkRing();
         PopMatrix();
     }
 }
 
-MATCH void func_801EF844(void) {
+/* func_801EF844 */
+MATCH void BMagic_RagnarokRingInit(void) {
     PartyMember* work;
 
     work              = SELF(PartyMember);
@@ -246,7 +258,8 @@ MATCH void func_801EF844(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH void func_801EF8C0(void) {
+/* func_801EF8C0 */
+MATCH void BMagic_RagnarokRingGrow(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -261,7 +274,8 @@ MATCH void func_801EF8C0(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
-MATCH void func_801EFA48(void) {
+/* func_801EFA48 */
+MATCH void BMagic_RagnarokDrawDisc(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;
@@ -299,10 +313,11 @@ MATCH void BMagic_DrawDarkRing(void) {
 }
 
 MATCH void func_801EFFB8(void) {
-    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801F049C, func_801F0138, func_801F01E8);
+    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801F049C, func_801F0138, BMagic_RagnarokDrawSpark);
 }
 
-MATCH void func_801F0040(void) {
+/* func_801F0040 */
+MATCH void BMagic_RagnarokSparkInit(void) {
     PartyMember* work;
     s32*         channel;
 
@@ -328,7 +343,7 @@ MATCH void func_801F00D8(void) {
     }
 }
 
-MATCH void Effect_SetActorMatrix2(void) {
+MATCH void Effect_SetActorMatrix_801F0138(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
@@ -337,7 +352,8 @@ MATCH void Effect_SetActorMatrix2(void) {
     BMAGIC_SET_ACTOR_MATRIX();
 }
 
-MATCH void func_801F01E8(void) {
+/* func_801F01E8 */
+MATCH void BMagic_RagnarokDrawSpark(void) {
     POLY_FT4* prim;
     long      depth;
     long      flag;

@@ -4,7 +4,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC14(void) {
+/* func_801EEC14 */
+MATCH void BMagic_ThundrBreathTask(void) {
     StepRoutines4 handlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
@@ -16,12 +17,13 @@ MATCH void func_801EEC14(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
     BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_DispatchEffectMode);
-    func_801EF0B0();
+    BMagic_ThundrBreathDrawOrb();
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-MATCH void func_801EEDD8(void) {
+/* func_801EEDD8 */
+MATCH void BMagic_ThundrBreathStart(void) {
     PartyMember* task;
     u32          slot;
     u32          i;
@@ -66,7 +68,8 @@ MATCH void func_801EEFF0(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-MATCH void func_801EF0B0(void) {
+/* func_801EF0B0 */
+MATCH void BMagic_ThundrBreathDrawOrb(void) {
     POLY_G3* poly;
     s32      radius;
     u8       red;
@@ -98,14 +101,15 @@ MATCH void func_801EF268(void) {
 /* func_801EF270 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF2B4(void) {
+/* func_801EF2B4 */
+MATCH void BMagic_ThundrBreathThunderBoltTask(void) {
     u8           slot;
     PartyMember* battler;
 
     SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines + 2, 2, g_Self);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         SELF(PartyMember)->param.unk_0B++;
-        func_801EF6E8();
+        BMagic_ThundrBreathThunderBoltDraw();
         if ((SELF(PartyMember)->param.unk_0B & 3) == 0) {
             if (SELF(PartyMember)->header.step == 1) {
                 if (SELF(PartyMember)->timer != 0) {
@@ -124,7 +128,8 @@ MATCH void func_801EF2B4(void) {
     }
 }
 
-MATCH void func_801EF3FC(void) {
+/* func_801EF3FC */
+MATCH void BMagic_ThundrBreathThunderBoltAim(void) {
     PartyMember* battler;
 
     if (--SELF(PartyMember)->unk_09 == 0) {
@@ -149,7 +154,8 @@ MATCH void func_801EF3FC(void) {
     }
 }
 
-MATCH void func_801EF588(void) {
+/* func_801EF588 */
+MATCH void BMagic_ThundrBreathThunderBoltGrow(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(timer, 4, 16);
@@ -185,7 +191,8 @@ MATCH void func_801EF654(void) {
 #define RIBBON_PREV_X     g_ScratchPad.cells.halves[6]
 #define RIBBON_PREV_Y     g_ScratchPad.cells.halves[7]
 
-MATCH void func_801EF6E8(void) {
+/* func_801EF6E8 */
+MATCH void BMagic_ThundrBreathThunderBoltDraw(void) {
     POLY_G4* prim;
     s16      sway;
     u8       grey;
@@ -308,12 +315,13 @@ MATCH void func_801EF6E8(void) {
 MATCH void func_801F020C(void) {
     SYS_DISPATCH_BYTE(D_801F08F4, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        func_801F03E0();
-        func_801F05B4();
+        BMagic_ThundrBreathThunderSparkDrawFan();
+        BMagic_ThundrBreathThunderSparkDrawRing();
     }
 }
 
-MATCH void func_801F028C(void) {
+/* func_801F028C */
+MATCH void BMagic_ThundrBreathThunderSparkStart(void) {
     SELF(PartyMember)->unk_5D = 8;
     SELF(PartyMember)->unk_5E = 6;
     SELF(PartyMember)->unk_5F = 15;
@@ -322,7 +330,8 @@ MATCH void func_801F028C(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH void func_801F02FC(void) {
+/* func_801F02FC */
+MATCH void BMagic_ThundrBreathThunderSparkGrow(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -350,7 +359,8 @@ MATCH void func_801F0368(void) {
     }
 }
 
-MATCH void func_801F03E0(void) {
+/* func_801F03E0 */
+MATCH void BMagic_ThundrBreathThunderSparkDrawFan(void) {
     POLY_G3* poly;
     s32      radius;
     u8       red;
@@ -380,7 +390,8 @@ MATCH void func_801F03E0(void) {
     } while (i < 8);
 }
 
-MATCH void func_801F05B4(void) {
+/* func_801F05B4 */
+MATCH void BMagic_ThundrBreathThunderSparkDrawRing(void) {
     POLY_G4* poly;
     s32      outer;
     s32      inner;

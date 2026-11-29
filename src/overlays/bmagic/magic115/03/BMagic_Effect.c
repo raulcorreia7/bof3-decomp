@@ -6,7 +6,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/func_801EEC14.h"
 
-MATCH void func_801EEC80(void) {
+/* func_801EEC80 */
+MATCH void BMagic_RemedyStart(void) {
     PartyMember* actor;
     PartyMember* work;
     u32          slot;
@@ -36,7 +37,8 @@ MATCH void func_801EEC80(void) {
     SELF(PartyMember)->header.mode++;
 }
 
-MATCH void func_801EEDDC(void) {
+/* func_801EEDDC */
+MATCH void BMagic_RemedyTintUp(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r = SELF(PartyMember)->unk_09 * 2;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g = SELF(PartyMember)->unk_09 * 2;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b = SELF(PartyMember)->unk_09 * 2;
@@ -62,7 +64,8 @@ MATCH void func_801EEEB0(void) {
 /* func_801EF054 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF098(void) {
+/* func_801EF098 */
+MATCH void BMagic_RemedyOrbitRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(D_801EF8C0 + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -71,7 +74,8 @@ MATCH void func_801EF098(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-MATCH void func_801EF130(void) {
+/* func_801EF130 */
+MATCH void BMagic_RemedyOrbitStart(void) {
     SELF(PartyMember)->pos.x.fixed        = g_BattleEffectBattler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed        = g_BattleEffectBattler->pos.y.fixed;
     SELF(PartyMember)->pos.z.part.integer = g_BattleEffectBattler->pos.z.part.integer + 0x2C0;
@@ -96,7 +100,8 @@ MATCH void func_801EF130(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF27C(void) {
+/* func_801EF27C */
+MATCH void BMagic_RemedyOrbit(void) {
     s32          angle;
     s32*         angle_cell;
     u8           count;
@@ -135,7 +140,8 @@ MATCH void func_801EF27C(void) {
     }
 }
 
-MATCH void func_801EF49C(void) {
+/* func_801EF49C */
+MATCH void BMagic_RemedyOrbitFade(void) {
     s32  value = -0x80;
     s32* d;
     u8   tick;
@@ -156,7 +162,8 @@ MATCH void func_801EF49C(void) {
 
 #include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
 
-MATCH void func_801EF5F8(void) {
+/* func_801EF5F8 */
+MATCH void BMagic_RemedyMoteRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(D_801EF8D0 + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -165,7 +172,8 @@ MATCH void func_801EF5F8(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-MATCH void func_801EF690(void) {
+/* func_801EF690 */
+MATCH void BMagic_RemedyMoteStart(void) {
     SELF(PartyMember)->unk_25       = 0x1D;
     SELF(PartyMember)->unk_26       = 0;
     SELF(PartyMember)->scale.x      = 0x10000;
@@ -186,7 +194,8 @@ MATCH void func_801EF690(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF7A4(void) {
+/* func_801EF7A4 */
+MATCH void BMagic_RemedyMoteTick(void) {
     Script_AnimStepOnce();
     if (Script_AnimStepOnce() != 0u) {
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 2;

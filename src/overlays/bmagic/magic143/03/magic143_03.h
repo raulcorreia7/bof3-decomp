@@ -21,7 +21,9 @@ extern s32 D_1F800008;
 extern s32 D_1F80000C;
 
 void func_801EED24(void);
-void func_801EF23C(s16 band_height, s16 radius, s16 jitter_mask);
-void func_801EFC74(void);
+/* func_801EF23C */
+void BMagic_ThunderClapBoltDrawBand(s16 band_height, s16 radius, s16 jitter_mask);
+/* func_801EFC74 */
+void BMagic_ThunderClapBoltDrawFlash(void);
 
 #endif

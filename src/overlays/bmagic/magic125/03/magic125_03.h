@@ -10,9 +10,12 @@ extern Callback     D_801F05EC[];
 extern BattleEffect D_801F0604[];
 #define BMAGIC_EFFECT_SLOTS D_801F0604
 #define BMAGIC_EFFECT_COUNT 64
-void func_801EF508(void);
+/* func_801EF508 */
+void BMagic_DivineBreathBeamDrawWall(void);
 void func_801EFB48(void);
-void func_801EFFC8(void);
-void func_801F020C(void);
+/* func_801EFFC8 */
+void BMagic_DivineBreathMoteDrawStar(void);
+/* func_801F020C */
+void BMagic_DivineBreathMoteDrawRing(void);
 
 #endif
