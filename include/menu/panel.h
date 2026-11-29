@@ -173,19 +173,27 @@ typedef struct MenuPanelGrow {
     u16 target_y;     /* 0x1A the y the panel settles at */
 } MenuPanelGrow;
 
+ASSERT_SIZE(MenuPanelGrow, 0xc);
+
 typedef struct MenuPanelMessage {
     u16 id; /* 0x10 the message the bar draws, 0 for none */
     u16 w;  /* 0x12 the bar's width */
 } MenuPanelMessage;
+
+ASSERT_SIZE(MenuPanelMessage, 0x4);
 
 typedef struct MenuPanelList {
     u16 tabs;   /* 0x10 the tab marks; the high nibble counts the frame down */
     u16 scroll; /* 0x12 the scroll position, row in the high nibbles */
 } MenuPanelList;
 
+ASSERT_SIZE(MenuPanelList, 0x4);
+
 typedef struct MenuPanelIcons {
     u16 grow; /* 0x10 pixels the selected icon is grown by, up to 3 */
 } MenuPanelIcons;
+
+ASSERT_SIZE(MenuPanelIcons, 0x2);
 
 typedef struct MenuPanelBattle {
     u16 cursor;   /* 0x10 */
@@ -196,6 +204,8 @@ typedef struct MenuPanelBattle {
     u16 max_hp; /* 0x1C */
     u16 max_ap; /* 0x1E */
 } MenuPanelBattle;
+
+ASSERT_SIZE(MenuPanelBattle, 0x10);
 
 /* Cells read by address where the bytes change from use to use. */
 typedef struct MenuPanelRaw {
@@ -208,6 +218,8 @@ typedef struct MenuPanelRaw {
     u16 unk_1C;
     u16 unk_1E;
 } MenuPanelRaw;
+
+ASSERT_SIZE(MenuPanelRaw, 0x10);
 
 /* Where a message panel opens: x and y in screen units, 16 per panel position step. Bank 0 is for the wide panels
  * (UI_MessageOpenPanel gives them width 0xC8), bank 1 for the narrow ones (width 0x78, panel flags & 2). */

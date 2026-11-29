@@ -219,6 +219,8 @@ typedef struct ActorToss {
     s32 gravity;
 } ActorToss;
 
+ASSERT_SIZE(ActorToss, 0x8);
+
 extern ActorToss s_ActorTossArcs[3];
 extern Callback  D_801C8120[3];
 

@@ -371,11 +371,15 @@ typedef struct AreaScripts {
     u32 section_offset[1]; /* 0x04 - L-1 entries, block-relative, strictly increasing */
 } AreaScripts;
 
+ASSERT_SIZE(AreaScripts, 0x8);
+
 /* One section: `slot_size == 2 * M`, and the distinct `record_offset` values increase strictly and tile the section, one stream each. */
 typedef struct AreaScriptSection {
     u16 slot_size;        /* 0x00 - == 2 * M */
     u16 record_offset[1]; /* 0x02 - M entries, relative to the section base */
 } AreaScriptSection;
+
+ASSERT_SIZE(AreaScriptSection, 0x4);
 
 /* `0x800E3800` - the scene table: a `u32` count then 8-byte records.
  * `exe/slus_004_22@0x8014DD3C` copies `script_section` to work+0x2C;
@@ -408,6 +412,8 @@ typedef struct AreaActorDefs {
     u32          count;      /* 0x00 - == (size - 4) / 8 in 200/200, count 4-51 */
     AreaActorDef records[1]; /* 0x04 */
 } AreaActorDefs;
+
+ASSERT_SIZE(AreaActorDefs, 0xc);
 
 /* `0x801459F0` - the four pointers the loader publishes together. Each word has
  * its own name in the tree (`g_Scripts` the script table, `g_SceneActorDefs` the scene

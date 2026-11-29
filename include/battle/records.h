@@ -155,6 +155,8 @@ typedef union BattleTargetIndex {
     u16 capture_count; /* the low halfword, as battle/battle/03 draws it */
 } BattleTargetIndex;
 
+ASSERT_SIZE(BattleTargetIndex, 0x4);
+
 /* What a queued effect acts on: a party or enemy battler, another effect, or a payload address. */
 typedef union BattleEffectTarget {
     struct PartyMember*  party;
@@ -163,6 +165,8 @@ typedef union BattleEffectTarget {
     u8*                  bytes;
     u32                  address;
 } BattleEffectTarget;
+
+ASSERT_SIZE(BattleEffectTarget, 0x4);
 
 /* The byte a spawner sets for its effect (a start count, a grid row); on a battler's home row it is the signed sway of a confused battler, -11 to 12. */
 typedef union BattleEffectArg {
@@ -273,6 +277,8 @@ typedef union BattlerFlags {
     volatile u32 volatile_value;
 } BattlerFlags;
 
+ASSERT_SIZE(BattlerFlags, 0x4);
+
 /* One battler's turn: the command it queued, the HP and AP the hit deals, the target state bits and counter, and the damage and action flag words. */
 typedef struct BattleTurn {
     BattleCommandSlot command;
@@ -301,11 +307,15 @@ typedef union ScreenCoord {
     s16 signed_value;
 } ScreenCoord;
 
+ASSERT_SIZE(ScreenCoord, 0x2);
+
 /* The cell at +0x90 of a local work record: battle/battle/03 reads the halfword, and battle/battle/15 reads the low byte of it. */
 typedef union BattleLocalCell {
     u16 half;
     u8  value;
 } BattleLocalCell;
+
+ASSERT_SIZE(BattleLocalCell, 0x2);
 
 /* The cell at +0x0A of a battle panel task. battle/battle/03 reads it as the
  * selected battler slot (the row index is slot - 3) and battle/battle/15 reads it
@@ -315,6 +325,8 @@ typedef union BattlePanelSelection {
     u8 slot;
     u8 mode;
 } BattlePanelSelection;
+
+ASSERT_SIZE(BattlePanelSelection, 0x1);
 
 /* The battle panel entries at 0x80148332: one 0x24-byte entry a panel, which
  * battle/battle/03 opens and bmagic/magic151/03 fills. The base symbol is the
@@ -531,6 +543,8 @@ typedef union PanelCounter {
     s8 value;
     u8 unsigned_value;
 } PanelCounter;
+
+ASSERT_SIZE(PanelCounter, 0x1);
 
 /* The field's view of the 0x14 bytes where a battle row keeps its queued turn. */
 typedef struct FieldMode {

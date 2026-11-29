@@ -256,6 +256,8 @@ typedef struct SoundVoice {
     u8  pad_84[0x28]; /* +0x84 */
 } SoundVoice;
 
+ASSERT_SIZE(SoundVoice, 0xac);
+
 /* Stack snapshots of the fixed dispatch tables the step handlers copy to the frame and index: UI_MessageDispatchState/UI_MessageRunChoice copy the eight-entry tables at g_UIMessageStateStepRoutines/g_UIMessageChoiceStateStepRoutines, UI_MessageRunScrollChoice/UI_MessageDispatchChoiceMode the six-entry tables at g_UIMessageScrollStateStepRoutines/g_UIMessageChoiceModeRoutines, func_8015196C/UI_MessageChoiceRampRun build the two-entry tables on the stack, and g_UIMessageStepRoutines is the sixteen-entry handler table UI_MessageDispatchStep copies. */
 typedef struct {
     Callback steps[8];
@@ -331,12 +333,16 @@ typedef struct EMIAudioLink {
     u8  unk_10[4];
 } EMIAudioLink;
 
+ASSERT_SIZE(EMIAudioLink, 0x14);
+
 /* The selected record byte at 0x80146870/0x80146874: the equality and order
  * tests read it unsigned, the getter returns it sign-extended. */
 typedef union RecordKey {
     s8 sbyte; /* 0x00 */
     u8 ubyte; /* 0x00 */
 } RecordKey;
+
+ASSERT_SIZE(RecordKey, 0x1);
 
 /* The six-byte panel row view that starts at row +2: its last halfword is the
  * next row's +0. UI_MessageDrawPresetCursor indexes it by the selection byte. */
@@ -346,12 +352,16 @@ typedef struct PanelRowWindow {
     u16 next_row_first;
 } PanelRowWindow;
 
+ASSERT_SIZE(PanelRowWindow, 0x6);
+
 /* The loader cursor cell 0x80146844: the header scan walks it by byte, the
  * transfer path indexes it by the 0x10-byte slot. */
 typedef union OverlaySlotCursor {
     u8*          bytes; /* 0x00 */
     EMITocEntry* slots; /* 0x00 */
 } OverlaySlotCursor;
+
+ASSERT_SIZE(OverlaySlotCursor, 0x4);
 
 typedef s8 (*ActorMovementCallback)(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, s32 flags);
 
@@ -366,6 +376,8 @@ typedef struct AreaCellPacketList {
     P_TAG* head;
     P_TAG* tail;
 } AreaCellPacketList;
+
+ASSERT_SIZE(AreaCellPacketList, 0x8);
 
 /* D_80142CC0 as lists: six per grid row. */
 extern AreaCellPacketList g_AreaCellPacketLists[][6];
@@ -625,6 +637,8 @@ typedef struct MessageWindowBlock {
     u8        pad_01[3];        /* 0x01-0x03 */
     MenuState window;           /* 0x04 - g_UIMessageWindow */
 } MessageWindowBlock;
+
+ASSERT_SIZE(MessageWindowBlock, 0x14);
 
 extern u8                                 D_801490B8[]; /* base form: UI_TextDrawGlyph takes its address and reads [0] */
 extern u8                                 D_801490B9;

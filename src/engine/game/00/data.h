@@ -23,6 +23,8 @@ typedef struct WorldMapDestination {
     Pos2u pos;
 } WorldMapDestination;
 
+ASSERT_SIZE(WorldMapDestination, 0x8);
+
 /* One of five source slots; func_801C0F9C reads the four bytes. */
 typedef struct SlotSource {
     u8 unk_00;
@@ -30,6 +32,8 @@ typedef struct SlotSource {
     u8 unk_02;
     u8 unk_03;
 } SlotSource;
+
+ASSERT_SIZE(SlotSource, 0x4);
 
 /* Eight-byte map hook: the map id byte and the handler at +4. Game_CallArea
  * scans the rows by byte offset, because the retail loop keeps a running
@@ -39,6 +43,8 @@ typedef struct AreaHook {
     u8       pad_01[3];
     Callback handler;
 } AreaHook;
+
+ASSERT_SIZE(AreaHook, 0x8);
 
 /* Four-byte world routing row: a world id and the context seed it selects. */
 typedef struct WorldMapBattlefield {
@@ -56,10 +62,14 @@ typedef union AreaHooks {
     u8       bytes[224];
 } AreaHooks;
 
+ASSERT_SIZE(AreaHooks, 0xe0);
+
 typedef union WorldMapBattlefields {
     WorldMapBattlefield rows[10];
     u8                  bytes[40];
 } WorldMapBattlefields;
+
+ASSERT_SIZE(WorldMapBattlefields, 0x28);
 
 /* The handlers of one scenario, behind g_ScenarioHandlers: update (+0x00), record, step_test, cell_test and call (+0x10). */
 typedef struct ScenarioHandlers {
