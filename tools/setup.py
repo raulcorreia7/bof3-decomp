@@ -59,6 +59,7 @@ def extractor() -> str:
             "setup: tools/bof3-tools is empty; run: git submodule update --init tools/bof3-tools"
         )
     target = (ROOT / (os.environ.get("CARGO_TARGET_DIR") or "build/rust")).resolve()
+    print("setup: building the disc extractor (cargo downloads its crates)")
     subprocess.run(
         ["cargo", "build", "--locked", "--release", "--no-default-features",
          "--bin", "bof3", "--manifest-path", str(manifest), "--target-dir", str(target)],
