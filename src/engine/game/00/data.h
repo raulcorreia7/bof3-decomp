@@ -1,8 +1,7 @@
 #ifndef GAME_00_DATA_H
 #define GAME_00_DATA_H
 
-/* The game overlay's data tables: sprite rectangles, map hooks, world routes and
- * the handler rows its frontend walks. Only this image includes the file. */
+/* The game overlay's data tables. */
 
 #define WORLD_MAP_REGION_COUNT       11
 
@@ -14,8 +13,7 @@
 #define ENCOUNTER_SPAWN_OFFSET_COUNT 50
 #define ENTITY_SPAWN_SEARCH_COUNT    (ENCOUNTER_SPAWN_OFFSET_COUNT - 1)
 
-/* Eight-byte area entry: the area id it applies to, then the map id and the
- * x and y that func_801B6470 stages for the transition. */
+/* Eight-byte area entry: the area id it applies to, then the map id and the x and y that func_801B6470 stages for the transition. */
 typedef struct WorldMapDestination {
     u16 area_id;
     u16 map_id;
@@ -35,9 +33,7 @@ typedef struct SlotSource {
 
 ASSERT_SIZE(SlotSource, 0x4);
 
-/* Eight-byte map hook: the map id byte and the handler at +4. Game_CallArea
- * scans the rows by byte offset, because the retail loop keeps a running
- * offset instead of an index. */
+/* Eight-byte map hook: the map id byte and the handler at +4. */
 typedef struct AreaHook {
     u8       map;
     u8       pad_01[3];
@@ -55,8 +51,7 @@ typedef struct WorldMapBattlefield {
 /* The ten rows fill the 40 bytes of D_801CD224. */
 ASSERT_SIZE(WorldMapBattlefield, 0x4);
 
-/* Byte views of two typed tables. The retail readers walk the bytes by offset,
- * so the union keeps both the record rows and the byte view. */
+/* Byte views of two typed tables. */
 typedef union AreaHooks {
     AreaHook rows[28];
     u8       bytes[224];
@@ -82,8 +77,7 @@ typedef struct ScenarioHandlers {
 
 ASSERT_SIZE(ScenarioHandlers, 0x14);
 
-/* Four-byte battle party slot. Area_EncounterPlaceParty marks it active, stores its sort
- * key and orders the slots by that key. */
+/* Four-byte battle party slot. */
 typedef struct PartySlot {
     u8 active;
     u8 key;
@@ -95,14 +89,7 @@ ASSERT_OFFSET(PartySlot, active, 0x0);
 ASSERT_OFFSET(PartySlot, key, 0x1);
 ASSERT_SIZE(PartySlot, 0x4);
 
-/* One 0x1C-byte world map region row. WorldMap_FindRegion returns the row whose
- * area id at +0x18 matches the current world state. Each row carries the five
- * actor steps the region runs (the party's cell walk, the exit-cell entry, the
- * bird flock, the region script and the cloud draw) and +0x14 points to the
- * region's map points, four-byte rows (x, y, area id, type) that func_801B690C
- * searches for the actor cell; Fishing_ShowLocation walks the same rows. The
- * only reader of the member is WorldMap_GetPoints; the rows are written by the
- * data initialiser only. */
+/* One 0x1C-byte world map region row. */
 typedef struct WorldMapRegion {
     Callback       walk;
     Callback       entry;

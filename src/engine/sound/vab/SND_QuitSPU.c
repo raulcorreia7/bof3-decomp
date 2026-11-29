@@ -1,7 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* calls SpuQuit with no arguments.
- */
+/* Calls SpuQuit with no arguments. */
 /* func_8016BA04 */
 MATCH void SND_QuitSPU(void) {
     SpuQuit();

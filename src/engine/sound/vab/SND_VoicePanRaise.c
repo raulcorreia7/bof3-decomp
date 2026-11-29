@@ -1,7 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* adds amount to the voice's pan position and derives its clamped target pan from it.
- */
+/* Adds amount to the voice's pan position and derives its clamped target pan from it. */
 MATCH void SND_VoicePanRaise(s32 voice, s32 amount) {
     u32  index;
     u16* target_pan_slot;

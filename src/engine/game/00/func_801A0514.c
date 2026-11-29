@@ -39,11 +39,11 @@ MATCH void func_801A0514(void) {
                         next_u8 = index & BYTE_MASK;
                     } else {
                         Area_AddGridActor();
-                        goto block_10; /* the type is not 10, step the slot */
+                        goto block_10;
                     }
                 }
             } else {
-                goto block_10; /* the slot is not active, step it */
+                goto block_10;
             }
         } else {
         block_10:

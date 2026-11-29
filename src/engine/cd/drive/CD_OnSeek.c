@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* latches the loader status, selecting the error status when the
- * recorded state is negative.
- */
+/* Latches the loader status, selecting the error status when the recorded state is negative. */
 MATCH void CD_OnSeek(void) {
     s32 state;
 

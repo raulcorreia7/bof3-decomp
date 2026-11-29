@@ -17,7 +17,7 @@ MATCH void func_801AC768(ScriptState* cursor_state, s32 mode_byte, s32 value_18,
             if (cursor_state->move_mode != 0) {
                 func_801AC0A0(extra_value);
             }
-            goto advance; /* share the caller step advance */
+            goto advance;
         }
     } else {
         if (SELF(Actor)->header.step == status) {

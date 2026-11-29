@@ -1,9 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* clamps `amount` to one below the selected character's HP, debits that amount and, when the limit in
- * quarter units no longer covers the gauge, raises bit 0x2000 on the record's flags and the work area's +0x80;
- * returns the clamped amount as 16 bits.
- */
+/* Clamps `amount` to one below the selected character's HP, debits that amount and, when the limit in quarter units no longer covers the gauge, raises bit 0x2000 on the record's flags and the work area's +0x80. */
 MATCH u16 Char_HPLose(s32 amount, s32 character_id) {
     PartyMember* block;
     u16          count;

@@ -1,9 +1,6 @@
 #include "game_00.h"
 
-/* Game front-end data, 0x801C7AC0..0x801CD958, in retail order.
- * Each table is its own object; the callback words that point into the
- * world/scenario overlays stay literal addresses because those modules load
- * at fixed RAM addresses and no target symbol names them. */
+/* Game front-end data, 0x801C7AC0..0x801CD958, in retail order. */
 
 u8 s_PaletteFadeCounts[8] = {0x01, 0x10, 0x02, 0x04, 0x08, 0x00, 0x00, 0x00};
 
@@ -307,7 +304,6 @@ Callback g_ActorRockModeRoutines[ACTOR_ROCK_MODE_COUNT] = {
 
 Callback D_801C8144[4] = {func_8019C664, func_8019C794, func_8019C910, func_8019C954};
 
-/* Block mode handlers by ActorBlockMode, run by Actor_BlockRun with header.mode. */
 Callback g_ActorBlockModeRoutines[ACTOR_BLOCK_MODE_COUNT] = {
     /* ACTOR_BLOCK_MODE_START */ Actor_BlockStart,
     /* ACTOR_BLOCK_MODE_WAIT */ Actor_BlockWait,
@@ -2195,8 +2191,7 @@ u8 s_RouteStepScratch[32] = {0x04, 0x00, 0x03, 0x00, 0x02, 0x00, 0x01, 0x00, 0x0
                              0x01, 0x02, 0x01, 0x03, 0x01, 0x09, 0x00, 0x08, 0x00, 0x07, 0x00,
                              0x06, 0x00, 0x05, 0x00, 0x06, 0x01, 0x07, 0x01, 0x08, 0x01};
 
-/* Read as s8 [index] by Game_LeaderSwitchGather and as an s32 at [index * 4] by func_801B21E8: eight 4-byte rows.
- * needs: type, the row width (s8 or s32). */
+/* Read as s8 [index] by Game_LeaderSwitchGather and as an s32 at [index * 4] by func_801B21E8: eight 4-byte rows. needs: type, the row width (s8 or s32). */
 s8 s_EntityPlacementOffsets[32] = {
     0x00, 0x03, 0x03, 0x00, 0xFE, 0x02, 0x01, 0x04, 0xFD, 0x00, 0x00, 0x03, 0xFE, 0xFE, 0xFC, 0x01,
     0x00, 0xFD, 0xFD, 0x00, 0x02, 0xFE, 0xFF, 0xFC, 0x03, 0x00, 0x00, 0xFD, 0x02, 0x02, 0x04, 0xFF,
@@ -2274,7 +2269,6 @@ Callback g_PartyScriptWalkStepRoutines[6] = {Party_ScriptWalkAlign, Party_Script
 /* Fade-in sub-steps by unk_03, run by Party_FadeInRun; 2 rows. */
 Callback g_PartyFadeInStepRoutines[2] = {Party_FadeInStart, Party_FadeInWait};
 
-/* Jump sub-steps by PartyJumpStep, run by Party_JumpRun. */
 Callback g_PartyJumpStepRoutines[PARTY_JUMP_STEP_COUNT] = {
     /* PARTY_JUMP_STEP_START */ Party_JumpStart,
     /* PARTY_JUMP_STEP_LAUNCH */ Party_JumpLaunch,
@@ -2283,7 +2277,6 @@ Callback g_PartyJumpStepRoutines[PARTY_JUMP_STEP_COUNT] = {
     /* PARTY_JUMP_STEP_LAND */ Party_JumpLand,
 };
 
-/* Ladder transits by PartyLadderTransit, run by Party_LadderTransitRun. */
 Callback g_PartyLadderTransits[PARTY_LADDER_TRANSIT_COUNT] = {
     /* PARTY_LADDER_TRANSIT_UP */ Party_LadderUpRun,
     /* PARTY_LADDER_TRANSIT_DOWN */ Party_LadderDownRun,
@@ -2407,8 +2400,7 @@ Pos2 D_801CD778[5] = {
     {4, 0}, {0, 4}, {-4, 0}, {0, -4}, {0, 0},
 };
 
-/* Stride 4: Game_BattleStartScripted reads byte 0 of the row [mode * 4] as the battle seed; bytes 1 to 3 have
- * no reader. needs: type. */
+/* Stride 4: Game_BattleStartScripted reads byte 0 of the row [mode * 4] as the battle seed; bytes 1 to 3 have no reader. needs: type. */
 u8 s_BattleModeRecords[224] = {
     0x00, 0x00, 0x00, 0x00, 0x4F, 0x01, 0x04, 0x04, 0x0D, 0x03, 0x07, 0x01, 0x25, 0x03, 0x07, 0x01, 0x45, 0x00, 0x07,
     0x02, 0x45, 0x01, 0x06, 0x02, 0x45, 0x00, 0x05, 0x02, 0x87, 0x00, 0x07, 0x03, 0x05, 0x02, 0x07, 0x05, 0x05, 0x03,
@@ -2446,8 +2438,7 @@ static u8 s_gap_801CD8CB = 0x00;
 
 s32 D_801CD8CC = 0;
 
-/* 0x74 bytes, all zero: the Actor view Area_EncounterBuild points g_Self at. Actor is larger (ACTOR_SIZE), so the
- * array stays bytes; needs: type, the real extent of this work row. */
+/* 0x74 bytes, all zero: the Actor view Area_EncounterBuild points g_Self at. Actor is larger (ACTOR_SIZE), so the array stays bytes; needs: type, the real extent of this work row. */
 u8 D_801CD8D0[116] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
                       0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
                       0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,

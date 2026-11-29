@@ -1,6 +1,5 @@
 #include "game_00.h"
 
-/* Steps each active palette fade: copies its cells into the work palette with the fade offset, each channel clamped. */
 MATCH void func_8019625C(void) {
     PaletteFade* fade;
     s32          i;

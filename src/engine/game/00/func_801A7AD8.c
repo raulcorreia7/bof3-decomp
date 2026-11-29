@@ -17,7 +17,6 @@ MATCH s8 func_801A7AD8(u8* entry, u8 count, u8 x, u8 y) {
                     continue;
                 }
                 if (y == entry[2] + j) {
-                    /* Own branch to the type test: jump2 would merge a continue. */
                     goto found;
                 }
                 continue;
@@ -27,8 +26,7 @@ MATCH s8 func_801A7AD8(u8* entry, u8 count, u8 x, u8 y) {
             }
         found:
             type = entry[3] & 0xF;
-            /* The literal address reloads the work-row byte on every test;
-             * the g_Game.members[0].facing symbol is hoisted out of the loops by loop.c. */
+            /* The literal address reloads the work-row byte on every test; the g_Game.members[0].facing symbol is hoisted out of the loops by loop.c. */
             if (type == 8 || type == MEM(u8, 0x80145E98u)) {
                 return i;
             }

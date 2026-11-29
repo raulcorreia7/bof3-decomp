@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* for each of the shield, helmet and armor ids, adds its table defense and weight to the stat
- * block, then applies the item's own resistance and stat bonuses.
- */
+/* For each of the shield, helmet and armor ids. */
 MATCH void Char_ApplyArmor(Character* character) {
     u8     type_bytes[3];
     u8*    type;

@@ -58,14 +58,14 @@ MATCH void func_801B146C(void) {
             if (g_Game.walk_flags & 0x2000) {
                 g_Game.flags |= GAME_FLAG_SCRIPT_ACTIVE;
                 Actor_RequestRoute(SELF(Actor)->direction);
-                goto block_46; /* re-arm the frame flags */
+                goto block_46;
             }
             work_d = SELF(Actor);
             if ((Area_CellGetCode(COORD_INT(work_d->pos.x), COORD_INT(work_d->pos.y)) & BYTE_MASK) == 0xC0) {
                 work_e = SELF(Actor);
                 Area_RequestLinkAtCell(COORD_INT(work_e->pos.x), COORD_INT(work_e->pos.y));
             }
-            goto block_24; /* continue with the front request */
+            goto block_24;
         }
         if ((state_flags & 0x2) &&
             ((work_f = SELF(Actor), speed = work_f->voice_flags.scene_flag, route_index2 = work_f->direction * 2,
@@ -73,7 +73,7 @@ MATCH void func_801B146C(void) {
               (pos_x == TO_COORD(2)) || (pos_y == TO_COORD(2)) || (pos_x == ((g_AreaMapBundle.width - 3) << 0x10)) || (pos_y == ((g_AreaMapBundle.height - 3) << 0x10))))) {
             Script_Request(SELF(Actor)->direction);
             Game_RequestAreaChange(g_GameLastAreaId, g_GameLastX, g_GameLastY, FACING_DOWN_RIGHT);
-            goto block_46; /* re-arm the frame flags */
+            goto block_46;
         }
     block_24:
         work_g = SELF(Actor);
@@ -82,7 +82,7 @@ MATCH void func_801B146C(void) {
             Area_RequestLinkAtCell(COORD_INT(work_h->pos.x), COORD_INT(work_h->pos.y));
             g_GameStateIndex = GAME_REQUEST_AREA_CHANGE;
             Script_Request(SELF(Actor)->direction);
-            goto block_46; /* re-arm the frame flags */
+            goto block_46;
         }
         work_i = SELF(Actor);
         if (!(Area_CellTestCorners(work_i->pos.x.fixed, work_i->pos.y.fixed, work_i->voice_flags.scene_flag, 0xA6, 0U) & BYTE_MASK)) {
@@ -99,7 +99,7 @@ MATCH void func_801B146C(void) {
             work_j->timer = (work_j->timer - 1);
             Actor_MovementUpdate();
             SELF(Actor)->header.step = 2;
-            goto block_end; /* leave the frame flags alone */
+            goto block_end;
         }
         counter          = g_EncounterSteps;
         g_EncounterSteps = counter + 1;
@@ -119,7 +119,7 @@ MATCH void func_801B146C(void) {
                 ACTOR_CLEAR_STEP();
                 return;
             }
-            goto block_38; /* the request was not made */
+            goto block_38;
         }
     block_38:
         g_Game.current->u.field.counter.unsigned_value = 3U;
@@ -127,7 +127,7 @@ MATCH void func_801B146C(void) {
             work_k = SELF(Actor);
             if (((s32 (*)(s32, s32))func_801A79A4)(work_k->pos.x.fixed, work_k->pos.y.fixed) != 0) {
                 Actor_RequestRoute(SELF(Actor)->direction);
-                goto block_46; /* re-arm the frame flags */
+                goto block_46;
             }
             func_801C329C();
             if (!GAME_SCRIPT_ACTIVE() && !(g_AreaWalkFlags & AREA_WALK_ENTRY_PENDING) && (g_Game.input & (g_InputMasks[FIELD_INPUT_INTERACT] | INPUT_DIRECTIONAL))) {

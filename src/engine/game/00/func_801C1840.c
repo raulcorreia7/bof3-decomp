@@ -19,6 +19,6 @@ loop:
     outer += 1;
     entry += 3;
     if (outer < 3) {
-        goto loop; /* clear the next entry */
+        goto loop;
     }
 }

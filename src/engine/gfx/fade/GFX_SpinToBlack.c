@@ -1,9 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* spins the shared tint step on the g_AreaCameraAngle.vz rotation cell until
- * the step reports completion, then clears the six tint bytes and releases the
- * thread.
- */
+/* Spins the shared tint step on the g_AreaCameraAngle.vz rotation cell until the step reports completion, then clears the six tint bytes and releases the thread. */
 /* func_8014F460 */
 MATCH void GFX_SpinToBlack(void) {
     s32  flag;

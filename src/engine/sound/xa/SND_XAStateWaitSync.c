@@ -1,7 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* syncs the CD reader and stores the pending result word.
- */
+/* Syncs the CD reader and stores the pending result word. */
 MATCH void SND_XAStateWaitSync(void) {
     s16* base;
 

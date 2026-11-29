@@ -1,9 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* spins GFX_FadeUpdateScreen until it reports a nonzero masked status,
- * stepping the two g_AreaCameraAngle.vx coordinates up by 0xB and the g_AreaCameraOffsetZ count
- * down by 0x32 each pass and re-arming the callback count.
- */
+/* Spins GFX_FadeUpdateScreen until it reports a nonzero masked status. */
 /* func_8014F24C */
 MATCH void GFX_ZoomToBlackSlower(void) {
     s32  flag;

@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* initializes two coordinates and fades them toward an endpoint
- * while waiting for the scheduler.
- */
+/* Initializes two coordinates and fades them toward an endpoint while waiting for the scheduler. */
 /* func_8014F024 */
 MATCH void GFX_ZoomFromBlackSlow(void) {
     u16  level;

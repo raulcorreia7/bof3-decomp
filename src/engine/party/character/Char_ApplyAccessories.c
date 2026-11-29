@@ -1,9 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* applies the per-type adjustments for the two equipped accessories:
- * a stat delta from the type table, then the type's own counter updates, until two
- * types have been handled.
- */
+/* Applies the per-type adjustments for the two equipped accessories. */
 MATCH void Char_ApplyAccessories(Character* character) {
     u8     types[2];
     Stats* stats;

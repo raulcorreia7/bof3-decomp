@@ -1,7 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* The flags byte of the row the category selects; a vital item has none. Item_GetEquipability and Item_GetIcon read
- * the equipability and type bytes of the same rows. */
+/* The flags byte of the row the category selects; a vital item has none. */
 MATCH u32 Item_GetFlags(u32 category, u32 item) {
     switch (category & BYTE_MASK) {
         case ITEM_CATEGORY_ITEM:

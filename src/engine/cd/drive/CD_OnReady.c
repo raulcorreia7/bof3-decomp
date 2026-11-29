@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* services the active EMI CD-ready callback, validates the sector
- * source, dispatches the current loader phase, and advances the streaming ring.
- */
+/* Services the active EMI CD-ready callback, validates the sector source, dispatches the current loader phase, and advances the streaming ring. */
 MATCH void CD_OnReady(u8 status, u8* result) {
     u8*           read_progress;
     CdlLOC*       current_pos;
@@ -25,10 +23,10 @@ MATCH void CD_OnReady(u8 status, u8* result) {
         current_pos = &g_EmiSectorPosition;
         CdGetSector(current_pos, 3);
         if (g_EmiSectorCursor != CdPosToInt(current_pos)) {
-            goto fail; /* sector position mismatch */
+            goto fail;
         }
     } else {
-        goto fail; /* CD-ready status mismatch */
+        goto fail;
     }
 
     state = g_EmiEntryType;

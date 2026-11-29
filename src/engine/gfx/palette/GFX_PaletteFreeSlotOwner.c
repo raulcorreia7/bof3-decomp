@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* scans the 0x10-stride slot table at D_80145DA0 and hands the index
- * of every entry whose key word equals owner to func_8014E484.
- */
+/* Scans the 0x10-stride slot table at D_80145DA0 and hands the index of every entry whose key word equals owner to GFX_PaletteFreeSlot. */
 MATCH void GFX_PaletteFreeSlotOwner(void* owner) {
     s32   index;
     s32   offset;

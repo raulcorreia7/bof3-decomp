@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* syncs the CD reader, sets double-speed mode, and latches ready
- * state 2 when both commands succeed.
- */
+/* Syncs the CD reader, sets double-speed mode, and latches ready state 2 when both commands succeed. */
 MATCH void CD_SetSpeed(void) {
     u8  param[8];
     u8* result;

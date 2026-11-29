@@ -1,7 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* clears one frame's ordering table and arms its draw environment to clear the background to black.
- */
+/* Clears one frame's ordering table and arms its draw environment to clear the background to black. */
 MATCH void SYS_ResetDisplayFrame(struct GfxFrame* frame) {
     DRAWENV* draw;
 

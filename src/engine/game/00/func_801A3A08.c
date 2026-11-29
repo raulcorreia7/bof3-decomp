@@ -9,7 +9,7 @@ MATCH void func_801A3A08(void) {
         mode = work->unk_06;
         /* Retail shares one dispatch tail for both mode tests. */
         if ((u8)mode == 1 || (u32)(mode - 3) < 2)
-            goto dispatch; /* the mode selects the shared dispatch tail */
+            goto dispatch;
     } else if (work->unk_06 == 4) {
         goto dispatch; /* Retail shares one dispatch tail for both mode tests. */
     }

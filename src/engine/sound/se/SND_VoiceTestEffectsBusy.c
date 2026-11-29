@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* returns 1 when no effect voice is free; otherwise returns 0 and writes the first entry with a
- * bound sep id whose seq slot reports end-of-sequence back as (entry index, seq).
- */
+/* Returns 1 when no effect voice is free; otherwise returns 0 and writes the first entry with a bound sep id whose seq slot reports end-of-sequence back as (entry index, seq). */
 MATCH bool SND_VoiceTestEffectsBusy(u8* out_index, u8* out_seq) {
     s32 i;
     s32 j;

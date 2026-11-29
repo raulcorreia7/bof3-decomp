@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* clears the record fields of the three 0x140-stride slots whose mode flag
- * is set.
- */
+/* Clears the record fields of the three 0x140-stride slots whose mode flag is set. */
 MATCH void Party_BattlersClearActive(void) {
     s32 index;
 

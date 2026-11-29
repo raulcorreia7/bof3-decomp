@@ -1,9 +1,7 @@
 #include "engine/slus/slus.h"
 #include "common/copy.h"
 
-/* snapshots the target-local EMI callback table and invokes the
- * callback selected by the current loader mode.
- */
+/* Snapshots the target-local EMI callback table and invokes the callback selected by the current loader mode. */
 MATCH void CD_Update(void) {
     Cpy16*       dst;
     const Cpy16* src;

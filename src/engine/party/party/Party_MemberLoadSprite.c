@@ -1,8 +1,7 @@
 #include "engine/game/00/game_00.h"
 
 /* func_801C1254 */
-/* Loads the party member's field sprite into the work record: the character sprites section, sprite page, sheet row,
- * CLUT selector (party_slot + 0x78), palette type and the slot's palette. */
+/* Loads the party member's field sprite into the work record. */
 MATCH void Party_MemberLoadSprite(s32 character_id, s32 party_slot) {
     Actor*    work;
     const u8* base;

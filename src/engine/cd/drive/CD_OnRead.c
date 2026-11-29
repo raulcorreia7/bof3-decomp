@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* selects the CD-read completion mode from the latched sync status
- * and clears the retry flag on failure.
- */
+/* Selects the CD-read completion mode from the latched sync status and clears the retry flag on failure. */
 MATCH void CD_OnRead(void) {
     u8 mode;
 

@@ -20,7 +20,7 @@ MATCH void func_8019DFB4(void) {
 
     world_id = g_GameAreaId;
     index    = 8;
-loop_1: /* scan the world-id table down from index 8 */
+loop_1:
     if (s_AreaSEIds[index] != world_id) {
         index -= 1;
         if (index >= 0) {

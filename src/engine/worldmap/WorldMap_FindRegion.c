@@ -17,7 +17,7 @@ loop:
         count += 1;
         offset += 0x1C;
         if (count < WORLD_MAP_REGION_COUNT) {
-            goto loop; /* try the next handler row */
+            goto loop;
         }
     }
     return count;

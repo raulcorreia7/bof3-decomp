@@ -13,7 +13,7 @@ loop:
     }
     offset += 4;
     if (offset < 0x28) {
-        goto loop; /* try the next table entry */
+        goto loop;
     }
 end:;
 }

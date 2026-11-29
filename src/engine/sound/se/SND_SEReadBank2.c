@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* Bank 2's SE reader: loads SE g_SndSERecord of the bank into layer 0,
- * fills one more layer on each next voice (wrapping at 24), then lets
- * an alias bank supply the tone and voice. */
+/* Bank 2's SE reader: loads SE g_SndSERecord of the bank into layer 0. */
 /* func_8015F5C8 */
 MATCH void SND_SEReadBank2(void) {
     SLUS_READ_BANK_SE_HEAD(2, g_SndBankSE[2], g_SndBankHeaders[2])

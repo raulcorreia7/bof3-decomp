@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* refreshes the stage palette to VRAM when the stage serial is set,
- * then clears the serial.
- */
+/* Refreshes the stage palette to VRAM when the stage serial is set, then clears the serial. */
 MATCH void GFX_PaletteUpload(void) {
     RECT rect;
 

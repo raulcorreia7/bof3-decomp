@@ -1,7 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* copies two 0x400-byte halves of the active CD sector to scratchpad.
- */
+/* Copies two 0x400-byte halves of the active CD sector to scratchpad. */
 MATCH void EMI_SectorCopyToScratchpad(void) {
     /* FAKE: retail keeps the CD-sector base in a0. */
     FAKE_REG(u32, base, "a0");

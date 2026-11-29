@@ -3,8 +3,7 @@
 
 #include "types.h"
 
-/* The repeatable buttons of a pad mask: INPUT_GetRepeatedButtons sees the held keys
- * filtered to the buttons that repeat. */
+/* The repeatable buttons of a pad mask. */
 #define INPUT_DIRECTIONAL                (PADLup | PADLright | PADLdown | PADLleft)
 #define INPUT_ACTION_BUTTONS             (PADRup | PADRdown | PADRleft | PADRright | PADL1 | PADL2 | PADR1 | PADR2 | PADstart | PADselect)
 #define INPUT_REPEATED(pressed, buttons) (INPUT_GetRepeatedButtons((pressed) & (buttons)))
@@ -25,9 +24,7 @@ ASSERT_SIZE(PadState, 0x08);
 /* D_80145AA4: pad 1, then pad 2 */
 extern PadState g_PadStates[2];
 
-/* Pad masks, one slot per game action. The config screen remaps the six
- * labelled Speak, Move, Action, Menu, View and Change; Confirm and Cancel are
- * read by the menu-like states. Each game state names the slots it reads. */
+/* Pad masks, one slot per game action. */
 typedef enum InputSlot {
     INPUT_SLOT_SPEAK,
     INPUT_SLOT_MOVE,
@@ -41,9 +38,7 @@ typedef enum InputSlot {
     INPUT_SLOT_COUNT
 } InputSlot;
 
-/* Field: X talks to people, examines objects and opens chests; the run button
- * walks or runs by the Auto Run option; the triangle starts the lead
- * character's personal action. */
+/* Field: X talks to people, examines objects and opens chests. */
 #define FIELD_INPUT_INTERACT        INPUT_SLOT_SPEAK
 #define FIELD_INPUT_RUN             INPUT_SLOT_MOVE
 #define FIELD_INPUT_MENU            INPUT_SLOT_MENU
@@ -51,9 +46,7 @@ typedef enum InputSlot {
 #define FIELD_INPUT_SWITCH_LEADER   INPUT_SLOT_CHANGE
 #define FIELD_INPUT_PERSONAL_ACTION INPUT_SLOT_ACTION
 
-/* World map: X enters the location under the party; the triangle shows a short
- * text guide to the current location; the areas that run the world map variant
- * read the run and view buttons too. */
+/* World map: X enters the location under the party; the triangle shows a short text guide to the current location; the areas that run the world map variant read the run and view buttons too. */
 #define WORLD_INPUT_ENTER           INPUT_SLOT_SPEAK
 #define WORLD_INPUT_RUN             INPUT_SLOT_MOVE
 #define WORLD_INPUT_VIEW            INPUT_SLOT_VIEW

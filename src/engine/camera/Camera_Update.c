@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* steps the field camera toward its scroll goal, wraps the tile origin when it passes 0x200 either way (each wrap
- * calls one of the four edge refills), then rebuilds the rotation, view translation and projection matrix.
- */
+/* Steps the field camera toward its scroll goal, wraps the tile origin when it passes 0x200 either way (each wrap calls one of the four edge refills), then rebuilds the rotation, view translation and projection matrix. */
 /* func_801527E4 */
 MATCH void Camera_Update(void) {
     SVECTOR view;
@@ -19,8 +17,7 @@ MATCH void Camera_Update(void) {
         func_801F2C04();
         return;
     }
-    /* FAKE: the block around the x step and one local for the x position, then the y distance: together they give
-     * both steps the retail register homes. */
+    /* FAKE: the block around the x step and one local for the x position, then the y distance: together they give both steps the retail register homes. */
     do {
         value = g_AreaCameraX;
         dist  = 0x800000 - ((value + 1) << 8) - (g_AreaScrollTargetX & ~0x7FFF);

@@ -1,11 +1,6 @@
 #include "engine/slus/slus.h"
 
-/*
- * initializes the current thread to the thread table, then walks all
- * four threads once: opens threads marked open, counts down yield
- * timers, and switches into any thread whose timer expired or that requested
- * a forced switch.
- */
+/* Initializes the current thread to the thread table, then walks all four threads once. */
 MATCH void SYS_ThreadRun(void) {
     g_SysCurrentThread = g_SysThreads;
     {
@@ -17,7 +12,7 @@ MATCH void SYS_ThreadRun(void) {
                     EnterCriticalSection();
                     g_SysCurrentThread->thread_id = OpenTh((long (*)())g_SysCurrentThread->entry, g_SysCurrentThread->stack, g_SysCurrentThread->gp);
                     ExitCriticalSection();
-                    goto dispatch; /* a freshly opened thread switches in at once, like a forced switch */
+                    goto dispatch;
 
                 case SYS_THREAD_YIELD:
                     if (--g_SysCurrentThread->countdown != 0) {

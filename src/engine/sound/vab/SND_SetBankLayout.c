@@ -1,9 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* lays out the seven sound banks of one layout row (0x1C bytes: header size, sequence size and SPU address per bank):
- * the banks follow one another from the sound heap base; each header and sequence address goes to g_SndBankHeaders and
- * g_SndBankSequences, the SPU address, header, sequence buffer and bank number to the g_EmiBanks records.
- */
+/* Lays out the seven sound banks of one layout row (0x1C bytes: header size, sequence size and SPU address per bank): the banks follow one another from the sound heap base. */
 MATCH void SND_SetBankLayout(u32 layout) {
     s32 off;
     /* FAKE: pin keeps the accumulator in v1. */

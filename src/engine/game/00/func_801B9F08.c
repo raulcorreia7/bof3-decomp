@@ -16,11 +16,11 @@ MATCH u8 func_801B9F08(u8 cell0, u8 cell1, s8 cell2) {
     pos   = cells;
     end   = cells + 3;
 loop:
-    if (*pos == 0) /* a zero cell ends the scan */
+    if (*pos == 0)
         goto done;
     pos++;
     count++;
-    if ((s32)pos < (s32)end) /* still inside the three cells */
+    if ((s32)pos < (s32)end)
         goto loop;
 done:
 

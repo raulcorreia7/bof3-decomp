@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* fades the full-screen tint in a loop, then exits the callback
- * thread.
- */
+/* Fades the full-screen tint in a loop, then exits the callback thread. */
 MATCH void GFX_FadeRunWhite(s32 delta, s32 semi_trans, s32 order) {
     s32 step;
     s16 delta16;
