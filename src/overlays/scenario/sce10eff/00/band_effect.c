@@ -410,3 +410,16 @@ MATCH void func_801D1DE0(void) {
     SELF(SceneBandEffect)->proj_z = D_801D2744->proj_z;
     SELF(SceneBandEffect)->step_index++;
 }
+
+MATCH void func_801D1EFC(void) {
+    SceneBandEffect* work;
+
+    work = SELF(SceneBandEffect);
+    if (work->band < 16) {
+        work->band += 2;
+    } else {
+        work->timer = 60;
+        work        = SELF(SceneBandEffect);
+        work->step_index++;
+    }
+}

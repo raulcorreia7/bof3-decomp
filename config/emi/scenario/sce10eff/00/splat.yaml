@@ -17,7 +17,6 @@ segments:
     section_order: [.text, .data, .rodata, .bss]
     subsegments:
       - [0x10, c, band_effect]
-      - [0x12FC, c, band_grow]
       - [0x1350, c, orbit_effect]
       - [0x1B08, .data, orbit_effect]
   - [0x1B48]
