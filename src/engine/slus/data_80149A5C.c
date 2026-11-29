@@ -1,6 +1,6 @@
 #include "slus.h"
 
-const MessageStateStepRoutines g_UIMessageStateStepRoutines = {{
+const StepRoutines8 g_UIMessageStateStepRoutines = {{
     UI_MessageRunScript,
     UI_MessageTickChoiceTimer,
     UI_MessageRunEnd,
@@ -11,7 +11,7 @@ const MessageStateStepRoutines g_UIMessageStateStepRoutines = {{
     UI_MessageRunBoxEnd,
 }};
 
-const MessageStateStepRoutines g_UIMessageChoiceStateStepRoutines = {{
+const StepRoutines8 g_UIMessageChoiceStateStepRoutines = {{
     UI_MessageWaitInput,
     UI_MessageOpenChoice,
     UI_MessageWaitChoiceReady,
@@ -22,7 +22,7 @@ const MessageStateStepRoutines g_UIMessageChoiceStateStepRoutines = {{
     UI_MessageEndAfterChoice,
 }};
 
-const MessageChoiceStepRoutines g_UIMessageScrollStateStepRoutines = {{
+const StepRoutines6 g_UIMessageScrollStateStepRoutines = {{
     UI_MessageClosePanel,
     UI_MessageWaitChoiceOpen,
     UI_MessageScrollChoice,

@@ -5,7 +5,7 @@
  */
 /* func_801598F4 */
 MATCH void UI_MessageUpdateChoicePanel(void) {
-    struct MenuPanelStepRoutines table;
+    struct StepRoutines5 table;
 
     table = g_UIMessageChoiceStepRoutines;
     table.steps[g_UIPanelCurrent->state]();
