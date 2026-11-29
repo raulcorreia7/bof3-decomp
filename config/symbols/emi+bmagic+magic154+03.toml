@@ -14,4 +14,5 @@ Effect_MarkDamagedOnZeroTick = { addr = 0x801EF060, type = "func", source = "Whe
 BMagic_DispatchEffectMode = { addr = 0x801EF0C0, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic154." }
 Effect_SetDuration = { addr = 0x801EF544, type = "func", source = "Reloads the effect timer (byte 0x09) with the value func_800AFF98 returns and advances header.step (byte 0x02) in magic154 (Mighty Chop)." }
 Effect_LowerTickerStepOnReady = { addr = 0x801EF648, type = "func", source = "same body as emi/bmagic/magic004/03@0x801EFA70 Effect_LowerTickerStepOnReady" }
+Effect_End = { addr = 0x801EF6AC, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
 g_BMagicEffectModeRoutines = { addr = 0x801EF6CC, source = "Handlers of magic154 (Mighty Chop), run by header.mode (byte 0x01)." }

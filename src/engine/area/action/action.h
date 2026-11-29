@@ -34,7 +34,7 @@ void AreaAction_RunAltSteps(void);
 /* func_801AD4DC */
 void AreaAction_RollAltStep(void);
 /* func_801AD69C */
-void AreaAction_NoneAlt(void);
+void AreaAction_None_801AD69C(void);
 /* func_801AD6BC */
 void AreaAction_RunFadeSteps(void);
 /* func_801AD734 */

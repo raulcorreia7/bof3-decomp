@@ -180,14 +180,14 @@ MATCH s32 func_801FAB6C(void) {
 
 #include "overlays/scenario/shared/Scene_JoinMomo.h"
 
-MATCH void Scene_JoinAdultNinaMomo2(void) {
+MATCH void Scene_JoinAdultNinaMomo_801FAC48(void) {
     SCENE_JOIN_ADULT_NINA_AND_MOMO();
 }
 
 /* func_801FAC94 */
 #include "overlays/scenario/shared/Scene_JoinMomoWithGarr.h"
 
-MATCH void Scene_JoinMomo2(void) {
+MATCH void Scene_JoinMomo_801FACD8(void) {
     SCENE_JOIN_MOMO();
 }
 

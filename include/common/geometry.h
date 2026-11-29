@@ -17,7 +17,7 @@ typedef struct Cell2 {
 /* A screen or map position: the SDK's 2-D short vector. */
 typedef DVECTOR Pos2;
 
-/* A position stored unsigned. */
+/* A position or cell stored as two unsigned halfwords. */
 typedef struct Pos2u {
     u16 x;
     u16 y;

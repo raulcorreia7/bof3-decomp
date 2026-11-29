@@ -13,7 +13,7 @@ segments:
       - [0x25C, c, func_801F2E5C]
       - [0x3D0, c, WorldMap_StartScene]
       - [0x45C, c, func_801F305C]
-      - [0x594, c, func_801F3194]
+      - [0x594, c, Area_WidenActor]
       - [0x610, c, Area_RequestRestartOnEntryChange]
       - [0x6D0, c, Actor_ZoomOut]
       - [0x770, c, Actor_SetScreenOrigin]

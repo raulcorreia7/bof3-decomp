@@ -1,7 +1,7 @@
 #include "func_801F2C1C.c"
 #include "func_801F2C60.c"
 #include "Area_UpdateSpin.c"
-#include "func_801F2E10.c"
+#include "Area_ClearActor.c"
 #include "Area_DrawSpinTriangle.c"
 #include "Area_InitSpin.c"
 #include "func_801F31E8.c"

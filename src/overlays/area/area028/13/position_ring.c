@@ -4,7 +4,7 @@
 static Callback s_PositionRingModeRoutines[3] = {
     func_801F2C48,
     func_801F2C80,
-    func_801F2D1C,
+    Area_ClearActor,
 };
 
 /* Variable-length script records; no reader names a field, so the block stays a byte array. */
@@ -120,7 +120,8 @@ MATCH void func_801F2C80(void) {
     }
 }
 
-MATCH void func_801F2D1C(void) {
+/* func_801F2D1C */
+MATCH void Area_ClearActor(void) {
     Actor_Clear();
 }
 

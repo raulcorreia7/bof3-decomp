@@ -292,7 +292,7 @@ MATCH void BMagic_BoneDanceShakeUp(void) {
 
 /* Shake step 2: clears the effect. */
 /* func_801EF81C */
-MATCH void BMagic_BoneDanceShakeEnd(void) {
+MATCH void Effect_End_801EF81C(void) {
     Effect_Reset();
 }
 
@@ -358,6 +358,6 @@ MATCH void BMagic_BoneDanceGroundFollow(void) {
 
 /* Ground step 2: clears the effect. */
 /* func_801EFABC */
-MATCH void BMagic_BoneDanceGroundEnd(void) {
+MATCH void Effect_End(void) {
     Effect_Reset();
 }

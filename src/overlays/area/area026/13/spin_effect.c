@@ -4,8 +4,8 @@
 static const Callback s_SpinEffectModeRoutines[4] = {
     func_801F2C48,
     func_801F2C94,
-    func_801F2D1C,
-    func_801F2D3C,
+    Area_ClearActor,
+    Area_ClearActor_801F2D3C,
 };
 
 /* Per-effect signed deltas passed to func_801F2E04. */
@@ -262,11 +262,13 @@ MATCH void func_801F2C94(void) {
     }
 }
 
-MATCH void func_801F2D1C(void) {
+/* func_801F2D1C */
+MATCH void Area_ClearActor(void) {
     Actor_Clear();
 }
 
-MATCH void func_801F2D3C(void) {
+/* func_801F2D3C */
+MATCH void Area_ClearActor_801F2D3C(void) {
     Actor_Clear();
 }
 

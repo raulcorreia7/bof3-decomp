@@ -102,7 +102,7 @@ MATCH void func_801F754C(void) {
 
 #include "shared/Actor_Reveal.h"
 
-MATCH void Actor_FreePaletteFades2(void) {
+MATCH void Scene_FreePaletteFades(void) {
     ACTOR_FREE_PALETTE_FADES();
 }
 
@@ -364,7 +364,8 @@ MATCH void func_801F8370(void) {
     }
 }
 
-MATCH void func_801F842C(void) {
+/* func_801F842C */
+MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
@@ -413,7 +414,8 @@ MATCH void func_801F853C(void) {
     }
 }
 
-MATCH void func_801F85DC(void) {
+/* func_801F85DC */
+MATCH void Scene_ClearActor_801F85DC(void) {
     Actor_Clear();
 }
 
@@ -457,7 +459,8 @@ MATCH void Area_ShrinkDisc(void) {
     }
 }
 
-MATCH void func_801F88DC(void) {
+/* func_801F88DC */
+MATCH void Scene_ClearActor_801F88DC(void) {
     Actor_Clear();
 }
 

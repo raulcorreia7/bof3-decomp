@@ -5,7 +5,7 @@ u32 D_801F2C00 = 84;
 
 /* Work-state handlers; func_801F30A8 enters the same table at its sixth entry (D_801F3F80). */
 static const Callback s_MarkerModeRoutines[8] = {
-    Actor_TrackFocus, func_801F2D18, func_801F2DAC, Area_ShrinkDisc, Scene_ClearActor, func_801F30EC, Actor_Reveal, Actor_FreePaletteFades,
+    Actor_TrackFocus, func_801F2D18, func_801F2DAC, Area_ShrinkDisc, Area_ClearActor, func_801F30EC, Actor_Reveal, Actor_FreePaletteFades,
 };
 
 /* Variable-length script records; no reader names a field, so the block stays a byte array. */
@@ -138,7 +138,7 @@ MATCH void Area_ShrinkDisc(void) {
 }
 
 /* func_801F2EE4 */
-MATCH void Scene_ClearActor(void) {
+MATCH void Area_ClearActor(void) {
     Actor_Clear();
 }
 

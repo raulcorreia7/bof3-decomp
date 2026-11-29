@@ -15,5 +15,6 @@ BMagic_DispatchEffectMode = { addr = 0x801EF0DC, type = "func", source = "Runs t
 Effect_CountUpTimersByTwoNextStep = { addr = 0x801EF2D4, type = "func", source = "Counts the effect timer (byte 0x09) and counter (byte 0x0A) up by two and runs the next-step routine when the timer reaches 16 in magic009 (Chlorine)." }
 Effect_CountDownTimer = { addr = 0x801EF340, type = "func", source = "Raises the effect timer (byte 0x09) by 1, counts the effect counter (byte 0x0A) down and at zero lowers the active battler's ticker (byte 0x0B) and clears the effect in magic009 (Chlorine)." }
 Effect_SetDuration = { addr = 0x801EF740, type = "func", source = "Reloads the effect timer (byte 0x09) with the value func_800B0058 returns and advances header.step (byte 0x02) in magic009 (Chlorine)." }
+Effect_End = { addr = 0x801EF87C, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
 g_BMagicEffectModeRoutines = { addr = 0x801EF89C, source = "Handlers of magic009 (Chlorine), run by header.mode (byte 0x01)." }
 D_801EF8A4 = { addr = 0x801EF8A4, source = "Step handlers of magic009 (Chlorine), run by header.step (byte 0x02) from func_801EF120." }

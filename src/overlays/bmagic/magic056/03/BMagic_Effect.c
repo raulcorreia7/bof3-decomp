@@ -203,7 +203,7 @@ MATCH void BMagic_SacrificeShadowUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW(g_BMagicSacrificeShadowStepRoutines, BMagic_SacrificeDrawShadow);
 }
 
-MATCH void Effect_CopyBattlerCoords2(void) {
+MATCH void Effect_CopyBattlerCoords_801EFAD8(void) {
     BMAGIC_COPY_BATTLER_COORDS();
 }
 
@@ -407,6 +407,6 @@ MATCH void BMagic_SacrificeCloneReturn(void) {
 }
 
 /* func_801F0724 */
-MATCH void BMagic_SacrificeCloneEnd(void) {
+MATCH void Effect_End(void) {
     Effect_Reset();
 }

@@ -3,9 +3,9 @@
 
 static Scene00Tables D_801FC980_Tables = {
     {
-        func_801F6E04, func_801F6E48, func_801F7264, func_801F72A0, func_801F7350, func_801F7350, func_801F73A8, func_801F7484, (Callback)func_801F74EC,
-        func_801F7670, func_801F78CC, func_801F7A5C, func_801F7B0C, func_801F7B80, func_801F7C34, func_801F7CF0, func_801F7DC8, func_801F7EE0,
-        func_801F8014, func_801F8140, func_801F82B4, func_801F878C, func_801F882C, func_801F8930, func_801F89F0, func_801F8AB8,
+        func_801F6E04, func_801F6E48,    func_801F7264, func_801F72A0, func_801F7350, func_801F7350, func_801F73A8, func_801F7484, (Callback)func_801F74EC,
+        func_801F7670, Scene_ClearActor, func_801F7A5C, func_801F7B0C, func_801F7B80, func_801F7C34, func_801F7CF0, func_801F7DC8, func_801F7EE0,
+        func_801F8014, func_801F8140,    func_801F82B4, func_801F878C, func_801F882C, func_801F8930, func_801F89F0, func_801F8AB8,
     },
     0x0C,
     (s8)0xC8,
@@ -365,7 +365,8 @@ MATCH void func_801F7670(void) {
     }
 }
 
-MATCH void func_801F78CC(void) {
+/* func_801F78CC */
+MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
