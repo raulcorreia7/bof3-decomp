@@ -58,14 +58,8 @@ static inline void Effect_CountUpTimer(void) {
     COORD_INT(g_BattleEffects[slot].pos.z) = COORD_INT(SELF(PartyMember)->pos.z);                     \
     SELF(PartyMember)->header.mode += 1
 
-#define BMAGIC_NOTING_STEP_COUNT 8
-
-typedef struct BMagicNotingStepRoutines {
-    Callback steps[BMAGIC_NOTING_STEP_COUNT];
-} BMagicNotingStepRoutines;
-
 /* D_801EEC04 */
-extern BMagicNotingStepRoutines g_BMagicNotingStepRoutines;
+extern StepRoutines8 g_BMagicNotingStepRoutines;
 
 /* D_801F0BA4 */
 extern s32      g_BMagicNotingRingRadii[];

@@ -9,8 +9,12 @@ NON_MATCHING u8* Menu_DrawGlyphAt(s16 x, s16 y, u8 color, u8* cursor, u8 glyph_l
     int       code;
     u8        left8;
     u8        right8;
-    s16       x1;
-    s16       y1;
+    s16       right_a;
+    s16       right_b;
+    s16       right_c;
+    s16       bottom_a;
+    s16       bottom_b;
+    s16       bottom_c;
 
     left8  = glyph_left;
     right8 = glyph_right;
@@ -25,9 +29,9 @@ NON_MATCHING u8* Menu_DrawGlyphAt(s16 x, s16 y, u8 color, u8* cursor, u8 glyph_l
             return cursor + 1;
         case 21:
             cursor += 1;
-            x1 = x + (right8 - left8);
-            y1 = y + 12;
-            setXY4(poly, x, y, x1, y, x, y1, x1, y1);
+            right_a  = x + (right8 - left8);
+            bottom_a = y + 12;
+            setXY4(poly, x, y, right_a, y, x, bottom_a, right_a, bottom_a);
             poly->u0 = glyph_left + ((*cursor + 0x64) % 21) * 12;
             poly->v0 = ((*cursor + 0x64) / 21) * 12;
             poly->u1 = glyph_right + ((*cursor + 0x64) % 21) * 12;
@@ -43,9 +47,9 @@ NON_MATCHING u8* Menu_DrawGlyphAt(s16 x, s16 y, u8 color, u8* cursor, u8 glyph_l
         case 18:
         case 19:
             cursor += 1;
-            x1 = x + (right8 - left8);
-            y1 = y + 12;
-            setXY4(poly, x, y, x1, y, x, y1, x1, y1);
+            right_b  = x + (right8 - left8);
+            bottom_b = y + 12;
+            setXY4(poly, x, y, right_b, y, x, bottom_b, right_b, bottom_b);
             poly->u0 = glyph_left + GLYPH_COL(*cursor) * 12;
             poly->v0 = GLYPH_ROW(*cursor) * 12;
             poly->u1 = glyph_right + GLYPH_COL(*cursor) * 12;
@@ -59,9 +63,9 @@ NON_MATCHING u8* Menu_DrawGlyphAt(s16 x, s16 y, u8 color, u8* cursor, u8 glyph_l
             poly->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 960, 256);
             break;
         default:
-            x1 = x + (right8 - left8);
-            y1 = y + 12;
-            setXY4(poly, x, y, x1, y, x, y1, x1, y1);
+            right_c  = x + (right8 - left8);
+            bottom_c = y + 12;
+            setXY4(poly, x, y, right_c, y, x, bottom_c, right_c, bottom_c);
             if (*cursor < 0x5B) {
                 poly->u0 = left8 + GLYPH_COL(*cursor) * 12;
                 poly->v0 = GLYPH_ROW(*cursor) * 12;

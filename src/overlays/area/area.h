@@ -168,12 +168,12 @@ void            func_801F385C(void);
 void            func_801F38DC(void);
 void            func_801F39BC(void);
 void            func_801F39D8(s32 x, s32 y, u32 sprite_id);
-void            Area_DrawHudSprite(s32 x, s32 y, u32 sprite_id);
+void            Area_DrawHUDSprite(s32 x, s32 y, u32 sprite_id);
 void            func_801F3A64(void);
 void            func_801F3A78(void);
 void            func_801F3D28(void);
 void            Area_DrawGradientDiamond(s16 x, s16 y);
-void            Area_DrawHudBanner(s16 x, s16 y);
+void            Area_DrawHUDBanner(s16 x, s16 y);
 void            func_801F4178(void);
 void            func_801F41D8(void);
 void            func_801F455C(void);
@@ -310,7 +310,7 @@ static inline s32 Area_StepIntoTrigger(s32 x, s32 y, s32 first_row) {
         g_ScriptVars[3] = (s8)(step);                            \
     } while (0)
 
-void Area_DrawHud(s16 x, s16 y);
+void Area_DrawHUD(s16 x, s16 y);
 
 void Actor_StopMoving(void);
 void Area_ClearWorkColumn(void);

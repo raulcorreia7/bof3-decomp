@@ -260,7 +260,7 @@ MATCH void BMagic_SacrificeDrawShadow(void) {
 
 /* func_801EFF28 */
 MATCH void BMagic_SacrificeCloneUpdate(void) {
-    BMagicSacrificeCloneStepRoutines handlers;
+    StepRoutines9 handlers;
 
     handlers = g_BMagicSacrificeCloneStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

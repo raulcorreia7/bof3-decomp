@@ -513,7 +513,7 @@ D_801C8144 = { addr = 0x801C8144, size = 0x10, source = "The four mode handlers 
 g_ActorBlockModeRoutines = { addr = 0x801C8154, source = "The four block mode handlers (start, wait, slide, shatter) that Actor_BlockRun runs by header.mode." }
 D_801C8164 = { addr = 0x801C8164, size = 0x18, source = "The six mode handlers func_8019DE10, func_8019E264, func_8019E424, func_8019E780, func_8019E918 and func_8019EAD4 that func_8019DDCC runs by g_Self->header.mode." }
 D_801C817C = { addr = 0x801C817C, size = 0x10, source = "The four step handlers func_8019DE54, func_8019DF8C, func_8019DFB4 and func_8019E1A0 that func_8019DE10 runs by g_Self->header.step." }
-s_AreaSeIds = { addr = 0x801C818C, size = 0xC, source = "Sound SE id per world id; func_8019DFB4 scans it from index 8 for the current world id." }
+s_AreaSEIds = { addr = 0x801C818C, size = 0xC, source = "Sound SE id per world id; func_8019DFB4 scans it from index 8 for the current world id." }
 D_801C8198 = { addr = 0x801C8198, size = 0x8, source = "The two step handlers func_8019E2A8 and func_8019E36C that func_8019E264 runs by g_Self->header.step." }
 D_801C81A0 = { addr = 0x801C81A0, size = 0x10, source = "The four step handlers func_8019E468, func_8019E4A8, func_8019E5D4 and func_8019E6F8 that func_8019E424 runs by g_Self->header.step." }
 D_801C81B0 = { addr = 0x801C81B0, size = 0x8, source = "The two step handlers func_8019E7C4 and func_8019E884 that func_8019E780 runs by g_Self->header.step." }

@@ -69,7 +69,7 @@ MATCH u8 Battle_PickEnemyTarget(u8 enemy_index) {
                 }
                 return Battle_PickFormationTarget();
             }
-            return Battle_PickLowestHpTarget();
+            return Battle_PickLowestHPTarget();
         default:
             return g_BattleEnemyBattlers[enemy_index].slot;
     }

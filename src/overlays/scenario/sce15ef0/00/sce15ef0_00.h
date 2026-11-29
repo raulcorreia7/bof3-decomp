@@ -4,7 +4,7 @@
 /* The scenario/sce15ef0/00 overlay's local declarations. Only this image
  * includes the file. */
 
-#include "common/vector.h"
+#include "common/geometry.h"
 #include "menu/gameui.h"
 #include "overlays/scenario/scenario.h"
 

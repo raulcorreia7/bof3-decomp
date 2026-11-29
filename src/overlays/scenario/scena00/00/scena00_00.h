@@ -1,7 +1,8 @@
 #ifndef OVERLAY_SCENARIO_SCENA00_00_H
 #define OVERLAY_SCENARIO_SCENA00_00_H
 
-#include "common/vector.h"
+#include "common/geometry.h"
+#include "common/color.h"
 #include "overlays/scenario/scenario.h"
 #include "common/util.h"
 

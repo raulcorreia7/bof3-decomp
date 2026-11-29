@@ -21,6 +21,8 @@ typedef struct DesertCrossing {
     /* 0x3 */ u8  reserve; /* 0xF0 on the way in; each step spends 3 by day and 1 by night */
 } DesertCrossing;
 
+ASSERT_SIZE(DesertCrossing, 0x4);
+
 /* The world-map spot a field trip returns to: the start menu, the fairy entry and the desert keep it. */
 typedef struct ReturnPoint {
     /* 0x0 */ u32 x; /* 16.16 */
@@ -29,6 +31,8 @@ typedef struct ReturnPoint {
     /* 0xA */ u8  pending; /* nonzero while the trip is away from the spot */
     /* 0xB */ u8  facing;
 } ReturnPoint;
+
+ASSERT_SIZE(ReturnPoint, 0xc);
 
 /* The persistent game state: SYS_StartFrontend clears it, SAVE_BuildSlotImage copies it to the memory card file
  * payload (file offset 0x200, so the frame-relative offsets of menu/save.h are these plus 0x200) and

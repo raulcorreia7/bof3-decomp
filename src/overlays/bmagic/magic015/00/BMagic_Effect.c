@@ -6,7 +6,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801EECA0 */
 MATCH void BMagic_ChargeUpdate(void) {
-    Magic015StepRoutines table = g_BMagicChargeTaskModeRoutines;
+    StepRoutines4 table = g_BMagicChargeTaskModeRoutines;
 
     SYS_DISPATCH_TASK(table.steps, 1, g_Self);
 }
@@ -67,7 +67,7 @@ MATCH void BMagic_ChargeEnd(void) {
 #include "shared/Effect_PlayOnce.h"
 
 MATCH void func_801EF248(void) {
-    Magic015StepRoutines table = D_801EEC14;
+    StepRoutines4 table = D_801EEC14;
 
     SYS_DISPATCH_TASK(table.steps, 1, g_Self);
 }
@@ -117,7 +117,7 @@ MATCH void Effect_StartPlaying2(void) {
 
 /* func_801EF644 */
 MATCH void BMagic_FlyingKickUpdate(void) {
-    Magic015StepRoutines table = g_BMagicFlyingKickTaskModeRoutines;
+    StepRoutines4 table = g_BMagicFlyingKickTaskModeRoutines;
 
     SYS_DISPATCH_TASK(table.steps, 1, g_Self);
 }
@@ -172,7 +172,7 @@ MATCH void Effect_StartPlaying4(void) {
 
 /* func_801EFA28 */
 MATCH void BMagic_ChargeLeadUpdate(void) {
-    Magic015SecondStepRoutines handlers = g_BMagicChargeLeadStepRoutines;
+    StepRoutines8 handlers = g_BMagicChargeLeadStepRoutines;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -297,7 +297,7 @@ MATCH void BMagic_ChargeLeadEnd(void) {
 
 /* func_801EFF1C */
 MATCH void BMagic_ChargeTrailUpdate(void) {
-    Magic015ThirdStepRoutines handlers;
+    StepRoutines5 handlers;
 
     handlers = g_BMagicChargeTrailStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

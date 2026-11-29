@@ -315,7 +315,7 @@ segments:
       - [0x11D48, c, func_801E2948]
       - [0x11DB4, c, Battle_PickRandomTarget]
       - [0x11E88, c, Battle_PickEnemyTarget]
-      - [0x120A4, c, Battle_PickLowestHpTarget]
+      - [0x120A4, c, Battle_PickLowestHPTarget]
       - [0x1214C, c, func_801E2D4C]
       - [0x12190, c, func_801E2D90]
       - [0x12230, c, Battle_PickFormationTarget]

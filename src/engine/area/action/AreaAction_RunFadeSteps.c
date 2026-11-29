@@ -2,8 +2,8 @@
 
 /* func_801AD6BC */
 MATCH void AreaAction_RunFadeSteps(void) {
-    Actor*                     work;
-    AreaActionFadeStepRoutines table;
+    Actor*        work;
+    StepRoutines6 table;
 
     work  = SELF(Actor);
     table = g_AreaActionFadeStepRoutines;

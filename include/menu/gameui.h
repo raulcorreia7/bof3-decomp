@@ -97,6 +97,8 @@ typedef struct MessageTable {
     u16 offsets[1];
 } MessageTable;
 
+ASSERT_SIZE(MessageTable, 0x2);
+
 #define AREA_MESSAGE_TABLE            ((MessageTable*)0x80010000)
 #define MESSAGE_TABLE_TEXT(table, id) ((u8*)(table) + (table)->offsets[id])
 

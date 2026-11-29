@@ -3,7 +3,7 @@
 
 #include "common/callback.h"
 #include "common/facing.h"
-#include "common/vector.h"
+#include "common/geometry.h"
 #include "types.h"
 
 typedef enum AreaId {

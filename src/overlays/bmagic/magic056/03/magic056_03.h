@@ -13,20 +13,15 @@ typedef enum BMagicSacrificeEffectMode {
 } BMagicSacrificeEffectMode;
 
 /* The steps of the clone effect. */
-#define BMAGIC_SACRIFICE_CLONE_STEP_COUNT 9
-
-typedef struct BMagicSacrificeCloneStepRoutines {
-    Callback steps[BMAGIC_SACRIFICE_CLONE_STEP_COUNT];
-} BMagicSacrificeCloneStepRoutines;
 
 /* D_801EEC10 */
-extern BMagicSacrificeCloneStepRoutines g_BMagicSacrificeCloneStepRoutines;
+extern StepRoutines9 g_BMagicSacrificeCloneStepRoutines;
 /* D_801F0754 */
-extern Callback                         g_BMagicSacrificeDomeStepRoutines[];
+extern Callback      g_BMagicSacrificeDomeStepRoutines[];
 /* func_801EF4C0 */
-void                                    BMagic_SacrificeDrawDome(void);
+void                 BMagic_SacrificeDrawDome(void);
 /* func_800AFB48 */
-u8                                      Battle_CopyCellPalette(PartyMember* battler);
+u8                   Battle_CopyCellPalette(PartyMember* battler);
 
 /* D_801F0760 */
 extern Callback g_BMagicSacrificeShadowStepRoutines[];

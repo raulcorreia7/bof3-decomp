@@ -2,7 +2,7 @@
 
 /* func_801E91FC */
 MATCH void Battle_UpdateMenuRowsPanel(void) {
-    BattleMenuRowsPanelStepRoutines handlers;
+    StepRoutines3 handlers;
 
     handlers = g_BattleMenuRowsPanelStepRoutines;
     handlers.steps[BATTLE_PANEL_TASK->state]();

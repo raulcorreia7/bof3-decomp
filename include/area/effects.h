@@ -3,7 +3,7 @@
 
 /* The work records of the area effects the area and scenario overlays share: sparks, the spin effect and the motion trail. */
 
-#include "common/vector.h"
+#include "common/geometry.h"
 #include "area/area.h"
 #include "psx/psyq.h"
 

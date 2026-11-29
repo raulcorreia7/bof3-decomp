@@ -6,7 +6,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801EEC24 */
 MATCH void BMagic_NotingUpdate(void) {
-    BMagicNotingStepRoutines handlers;
+    StepRoutines8 handlers;
 
     BMAGIC_DISPATCH_STEP_HANDLERS(g_BMagicNotingStepRoutines, header.mode);
     BMAGIC_DRAW_IF_ALIVE(BMagic_NotingDrawShadow);

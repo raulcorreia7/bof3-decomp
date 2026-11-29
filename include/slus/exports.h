@@ -5,7 +5,7 @@
 
 #include "types.h"
 #include "common/fixed.h"
-#include "common/vector.h"
+#include "common/geometry.h"
 #include "menu/gameui.h"
 #include "menu/panel.h"
 #include "slus/functions.h"
