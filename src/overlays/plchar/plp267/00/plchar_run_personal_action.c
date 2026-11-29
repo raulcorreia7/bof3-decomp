@@ -1,3 +1,4 @@
+/* plp267: one object of the overlay link; its role is not known yet. */
 #include "plp267_00.h"
 #include "engine/game/00/game_00.h"
 
@@ -5,14 +6,5 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-#include "overlays/plchar/shared/PlChar_RunPersonalAction.h"
-
-#include "overlays/plchar/shared/PlChar_AdvancePaletteScript.h"
-
-#include "overlays/plchar/shared/PlChar_StartFacingScript.h"
-
-#include "overlays/plchar/shared/PlChar_ClearSlotRefIfUnused.h"
-
-MATCH s32 func_801CF420(s16 x, s16 y) {
-    CHAR_PROBE_CELL_CODE(PlChar_SpawnLinkedActor);
-}
+#include "overlays/plchar/shared/Char_ProbeFacingBlocked.h"
+CHAR_DEFINE_PROBE_FACING_BLOCKED(func_801CF99C);

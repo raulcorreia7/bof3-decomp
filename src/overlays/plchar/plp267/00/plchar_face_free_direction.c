@@ -1,3 +1,4 @@
+/* plp267: one object of the overlay link; its role is not known yet. */
 #include "plp267_00.h"
 #include "engine/game/00/game_00.h"
 
@@ -5,18 +6,39 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801CEE08(void) {
-    Script_AnimStepLoop();
+#include "overlays/plchar/shared/PlChar_AdvancePaletteScript.h"
+
+#include "overlays/plchar/shared/PlChar_StartFacingScript.h"
+
+#include "overlays/plchar/shared/PlChar_ClearSlotRefIfUnused.h"
+
+MATCH s32 func_801CF420(s16 x, s16 y) {
+    CHAR_PROBE_CELL_CODE(PlChar_SpawnLinkedActor);
 }
 
-MATCH void func_801CEE28(void) {
-    SYS_DISPATCH_TASK(D_801D09A8, 2, g_Self);
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+/* func_801CF62C */
+#include "overlays/plchar/shared/PlChar_SpawnLinkedActor.h"
+
+MATCH void func_801CF718(void) {
+    SYS_DISPATCH_TASK(D_801D09C4, 3, g_Self);
 }
 
-MATCH void func_801CEE6C(void) {
-    SYS_DISPATCH_TASK(D_801D09B0, 3, g_Self);
+MATCH void func_801CF75C(void) {
+    CHAR_START_FACING_TURN(PlChar_ProbeFacingClearance);
 }
 
-MATCH void PlChar_FaceFreeDirection(void) {
-    CHAR_FACE_FREE_DIRECTION(func_801CF99C, PlChar_ProbeFacingClearance);
-}
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+#include "overlays/plchar/shared/PlChar_ReleaseSpawnedActor.h"
+
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+#include "overlays/plchar/shared/PlChar_ClearModeIfUnused.h"

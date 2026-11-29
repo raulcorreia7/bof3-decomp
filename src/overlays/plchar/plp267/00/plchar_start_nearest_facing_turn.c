@@ -1,3 +1,4 @@
+/* plp267: one object of the overlay link; its role is not known yet. */
 #include "plp267_00.h"
 #include "engine/game/00/game_00.h"
 
@@ -5,22 +6,30 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-#include "overlays/plchar/shared/PlChar_StartNearestFacingTurn.h"
+#include "overlays/plchar/shared/PlChar_RunStepScriptGarr.h"
 
-#include "overlays/plchar/shared/PlChar_RunStepScriptRyuAdult.h"
-
-MATCH void func_801CFED8(void) {
-    SYS_DISPATCH_TASK(D_801D09DC, 2, g_Self);
+MATCH void func_801CE610(void) {
+    SYS_DISPATCH_TASK(D_801D0994, 2, g_Self);
 }
 
-#include "overlays/plchar/shared/PlChar_WalkStep.h"
+/* func_801CE654 */
+#include "overlays/plchar/shared/PlChar_RunGarrFieldTask.h"
 
-#include "overlays/plchar/shared/Char_RunFacingProbe.h"
-
-MATCH void func_801D0268(void) {
-    CHAR_RUN_FACING_PROBE()
+MATCH void PlChar_RunGarrFieldTask(void) {
+    PLCHAR_RUN_GARR_FIELD_TASK(func_801CEAE0);
 }
 
-#include "overlays/plchar/shared/PlChar_AdvanceScript.h"
+#include "overlays/plchar/shared/PlChar_TickPauseTimer.h"
 
-#include "overlays/plchar/shared/PlChar_ProbeCellSpawn.h"
+/* func_801CE8AC */
+#include "overlays/plchar/shared/PlChar_FindGarrActorSlot.h"
+
+#include "overlays/plchar/shared/PlChar_FollowerInReach.h"
+
+#include "overlays/plchar/shared/PlChar_ProbeFacingFollower.h"
+
+MATCH void func_801CEBFC(void) {
+    SYS_DISPATCH_TASK(D_801D099C, 2, g_Self);
+}
+
+#include "overlays/plchar/shared/PlChar_StartTurn.h"

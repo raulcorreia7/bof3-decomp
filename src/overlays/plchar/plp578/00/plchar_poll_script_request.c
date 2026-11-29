@@ -1,4 +1,25 @@
+/* plp578: one object of the overlay link; its role is not known yet. */
 #include "plp578_00.h"
+
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+#include "overlays/plchar/shared/PlChar_RunStepScriptMomo.h"
+
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+MATCH void func_801CE610(void) {
+    SYS_DISPATCH_TASK(D_801CFAC4, 2, g_Self);
+}
+
+MATCH void func_801CE654(void) {
+    CHAR_START_FREE_FACING;
+}
+
+#include "overlays/plchar/shared/PlChar_ClaimLinkSlot.h"
 
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
@@ -11,21 +32,3 @@ MATCH void func_801CEA00(void) {
 }
 
 #include "overlays/plchar/shared/PlChar_StartFacingTurn.h"
-
-#include "overlays/plchar/shared/PlChar_RunStepScript.h"
-
-MATCH void func_801CEC34(void) {
-    SYS_DISPATCH_TASK(D_801CFADC, 2, g_Self);
-}
-
-#include "overlays/plchar/shared/PlChar_WalkStep.h"
-
-#include "overlays/plchar/shared/Char_RunFacingProbe.h"
-
-MATCH void func_801CEFC4(void) {
-    CHAR_RUN_FACING_PROBE()
-}
-
-#include "overlays/plchar/shared/PlChar_AdvanceScript.h"
-
-#include "overlays/plchar/shared/PlChar_ProbeCellSpawn.h"

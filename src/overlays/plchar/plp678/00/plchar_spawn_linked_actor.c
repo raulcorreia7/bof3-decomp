@@ -1,3 +1,4 @@
+/* plp678: one object of the overlay link; its role is not known yet. */
 #include "plp678_00.h"
 #include "engine/game/00/game_00.h"
 
@@ -5,13 +6,10 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-/* func_801CEE34 */
-#include "overlays/plchar/shared/PlChar_SpawnLinkedActor.h"
+#include "overlays/plchar/shared/Char_RunFacingProbe.h"
 
-MATCH void func_801CEF20(void) {
-    SYS_DISPATCH_TASK(D_801D058C, 3, g_Self);
+MATCH void func_801CFA70(void) {
+    CHAR_RUN_FACING_PROBE()
 }
 
-MATCH void func_801CEF64(void) {
-    CHAR_START_FACING_TURN(PlChar_ProbeFacingClearance);
-}
+#include "overlays/plchar/shared/PlChar_AdvanceScript.h"
