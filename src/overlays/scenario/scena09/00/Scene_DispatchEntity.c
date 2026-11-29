@@ -78,7 +78,7 @@ MATCH s32 func_801F75BC(void) {
         particle->pos.vz += particle->velocity.vz;
         particle->velocity.vz -= 0x40000;
         particle->header.shade -= 4;
-        particle->frame       = rand() & 7;
+        particle->frame       = RANDOM_MASK(7);
         life                  = particle->header.life - 1;
         particle->header.life = life;
         if (life == 0) {
@@ -101,19 +101,19 @@ MATCH void func_801F76D0(void) {
     i     = 0;
     do {
         if (SELF(Actor)->unk_06 == 0) {
-            setVector(&spark->pos, ((rand() & 0x1FF) << 8) + 0x120000, ((rand() & 0x1FF) << 8) + 0x2E8000, TO_COORD(2112) - ((spark->pos.vx - 0x120000) << 7));
-            setVector(&spark->velocity, (spark->pos.vx - 0x130000) >> 4, (spark->pos.vy - 0x2F8000) >> 4, (-(rand() & 0xFF)) << 5);
+            setVector(&spark->pos, (RANDOM_MASK(0x1FF) << 8) + 0x120000, (RANDOM_MASK(0x1FF) << 8) + 0x2E8000, TO_COORD(2112) - ((spark->pos.vx - 0x120000) << 7));
+            setVector(&spark->velocity, (spark->pos.vx - 0x130000) >> 4, (spark->pos.vy - 0x2F8000) >> 4, (-RANDOM_MASK(0xFF)) << 5);
             spark->velocity.vx -= 0x800;
         } else {
-            setVector(&spark->pos, ((rand() & 0x1FF) << 8) + 0x78000, ((rand() & 0x1FF) << 8) + 0x318000, TO_COORD(2112) - ((spark->pos.vy - 0x318000) << 7));
-            setVector(&spark->velocity, (spark->pos.vx - 0x88000) >> 4, (spark->pos.vy - 0x328000) >> 4, (-(rand() & 0xFF)) << 5);
+            setVector(&spark->pos, (RANDOM_MASK(0x1FF) << 8) + 0x78000, (RANDOM_MASK(0x1FF) << 8) + 0x318000, TO_COORD(2112) - ((spark->pos.vy - 0x318000) << 7));
+            setVector(&spark->velocity, (spark->pos.vx - 0x88000) >> 4, (spark->pos.vy - 0x328000) >> 4, (-RANDOM_MASK(0xFF)) << 5);
             spark->velocity.vy = -0x800;
         }
         spark->header.active = 1;
         spark->header.life   = 0x18;
         spark->header.type   = 0;
         spark->header.shade  = 0x60;
-        spark->frame         = rand() & 7;
+        spark->frame         = RANDOM_MASK(7);
         spark++;
         i++;
     } while (i < 32);

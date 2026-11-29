@@ -36,7 +36,7 @@ MATCH void func_801F2F30(s32* first, s32* second) {
         vertex.vz = vz;
         vertex.vy += delta >> 4;
         if (i < 16) {
-            vertex.vz = vertex.vz - (0x800000 - ((rand() & 0xFFF) << 12));
+            vertex.vz = vertex.vz - (0x800000 - (RANDOM_MASK(0xFFF) << 12));
         }
         Camera_ProjectPoint(&vertex.vx, &screen);
         prim->x1 = screen.vx;

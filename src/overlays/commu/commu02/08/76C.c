@@ -92,8 +92,8 @@ MATCH void func_801D15A4(void) {
         D_801DB0B4 += 1;
         if ((s8)D_801DB0B4 == 9) {
             D_801DB0B8 = 0;
-            if ((rand() & 3) == 0) {
-                r = rand() & 0xF;
+            if (RANDOM_MASK(3) == 0) {
+                r = RANDOM_MASK(0xF);
                 if (r < 8) {
                     n = 1;
                 } else if (r < 0xE) {
@@ -102,7 +102,7 @@ MATCH void func_801D15A4(void) {
                     n = 3;
                 }
                 while (n != 0) {
-                    bit = rand() & 7;
+                    bit = RANDOM_MASK(7);
                     if (((D_801DB0B8 >> bit) & 1) == 0) {
                         D_801DB0B8 |= 1 << bit;
                         n--;
@@ -935,8 +935,8 @@ MATCH void func_801D3E44(void) {
         D_801F294D++;
     } else {
         sprintf((char*)g_TextVariables[0], D_801D0C20, (s8)D_801DB0B4 + 1);
-        if ((D_801DB0B8 = rand() & 3) >= 3) {
-            D_801DB0B8 -= rand() & 3;
+        if ((D_801DB0B8 = RANDOM_MASK(3)) >= 3) {
+            D_801DB0B8 -= RANDOM_MASK(3);
             D_801DB0B8 = (D_801DB0B8 < 0) ? 0 : ((D_801DB0B8 < 3) ? D_801DB0B8 : 2);
         }
         idx    = ((s8)D_801DB0B4 * 3 + D_801DB0B8) * 2 + D_801448F2 * 48;
@@ -1293,7 +1293,7 @@ MATCH void func_801D51D0(void) {
 
     FAKE_STACK_PADS(u8, 0x20); /* FAKE: retail reserves 0x20 unused stack bytes. */
 
-    D_801DB0B4                = rand() & 0x7;
+    D_801DB0B4                = RANDOM_MASK(0x7);
     D_801DB080.words.count[0] = 0;
     D_801DB080.words.count[1] = 0;
     D_801DB080.words.count[2] = 0;
@@ -1336,7 +1336,7 @@ MATCH void func_801D51D0(void) {
         }
     }
 
-    roll = rand() & 0x7;
+    roll = RANDOM_MASK(0x7);
     for (digit = 0; digit < 3; digit++) {
         if (roll >= D_801DADE0[digit][0]) {
             break;
@@ -1348,11 +1348,11 @@ MATCH void func_801D51D0(void) {
         digit = 2;
     }
 
-    if (rand() & 1) {
+    if RANDOM_MASK (1) {
         row = 0;
         if (D_801DB080.words.count[D_801DADE0[digit][1]] - 1 > 0) {
             do {
-                if (rand() & 1) {
+                if RANDOM_MASK (1) {
                     break;
                 }
                 row++;
@@ -1365,11 +1365,11 @@ MATCH void func_801D51D0(void) {
 
     if (D_801DADE0[digit][2] == 0xFF) {
         D_801DB0AE = 0xFF;
-    } else if (rand() & 1) {
+    } else if RANDOM_MASK (1) {
         row = 0;
         if (D_801DB080.words.count[D_801DADE0[digit][2]] - 1 > 0) {
             do {
-                if (rand() & 1) {
+                if RANDOM_MASK (1) {
                     break;
                 }
                 row++;

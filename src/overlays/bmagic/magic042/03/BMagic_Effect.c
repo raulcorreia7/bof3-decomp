@@ -206,5 +206,5 @@ MATCH void BMagic_BurstDrawGlow(void) {
     s32      tpage;
     s32      i;
 
-    EFFECT_DRAW_GLOW_FAN((SELF(PartyMember)->timer >> 1) + (rand() & 3), 0x60);
+    EFFECT_DRAW_GLOW_FAN((SELF(PartyMember)->timer >> 1) + RANDOM_MASK(3), 0x60);
 }

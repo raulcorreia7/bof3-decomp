@@ -45,7 +45,7 @@ MATCH void func_801EED18(void) {
             BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
             BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;
             BMAGIC_EFFECT_SLOTS[slot].target.party = target;
-            BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = ((i >> 3) << 4) + (rand() & 0xF) + 1;
+            BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = ((i >> 3) << 4) + RANDOM_MASK(0xF) + 1;
             SELF(PartyMember)->param.unk_0B++;
         }
     }

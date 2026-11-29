@@ -6,7 +6,7 @@
 MATCH void func_801E25E0(u8 battler) {
     EnemyBattler* enemy;
 
-    g_Battle.action_type = (D_800B51F8[g_BattleEnemyBattlers[battler].choice_ai] >> ((rand() & 3) * 2)) & 3;
+    g_Battle.action_type = (D_800B51F8[g_BattleEnemyBattlers[battler].choice_ai] >> (RANDOM_MASK(3) * 2)) & 3;
     if ((g_Battle.flags & BATTLE_STATE_OVER) && g_BattleEnemyBattlers[battler].stats.intelligence < 2) {
         g_Battle.action_type = 0;
     }
@@ -32,7 +32,7 @@ MATCH void func_801E25E0(u8 battler) {
         case 3:
             if (g_BattleEnemyBattlers[battler].event_flags & 0x20) {
                 g_Battle.action_type                           = 4;
-                g_BattleEnemyBattlers[battler].turn.command.id = g_BattleEnemyBattlers[battler].skills[rand() & 7];
+                g_BattleEnemyBattlers[battler].turn.command.id = g_BattleEnemyBattlers[battler].skills[RANDOM_MASK(7)];
             } else {
                 g_Battle.action_type = 1;
             }

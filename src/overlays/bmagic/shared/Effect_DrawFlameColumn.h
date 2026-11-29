@@ -19,7 +19,7 @@ MATCH void Effect_DrawFlameColumn(void) {
         g_ScratchPad.cells.halves[4] = FIXED_MUL(rsin((i + 1) << 6), g_ScratchPad.cells.halves[0]);
         g_ScratchPad.cells.halves[5] = FIXED_MUL(rsin(i << 6), g_ScratchPad.cells.halves[0]);
         g_ScratchPad.cells.halves[7] = FIXED_MUL(rsin(i << 6), g_ScratchPad.cells.halves[1]);
-        g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_09 * 3 + (rand() & 0xF);
+        g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_09 * 3 + RANDOM_MASK(0xF);
         g_ScratchPad.cells.halves[6] = FIXED_MUL(rsin((i + 1) << 6), g_ScratchPad.cells.halves[1]);
 
         prim = (POLY_GT4*)g_GfxPrimCursor;

@@ -62,7 +62,7 @@ MATCH void func_801EEC90(void) {
     }
     value = D_801EB6C8[g_Battle.target_selector - 3].rate;
     value = D_801EF508[value] * scale;
-    if ((rand() & 0xFF) < value) {
+    if (RANDOM_MASK(0xFF) < value) {
         item = D_801EB6C8[g_Battle.target_selector - 3].item;
         if (item != 0) {
             if (Item_Add(item >> 8, item & BYTE_MASK, 1, 0)) {

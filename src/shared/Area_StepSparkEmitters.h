@@ -18,13 +18,13 @@ MATCH s32 Area_StepSparkEmitters(void) {
                     spark = Area_FindFreeSpriteRow();
                     if (spark != NULL) {
                         spark->active = 1;
-                        spark->life   = (rand() & 0x1F) + 0x20;
-                        setVector(&spark->pos, emitter->pos.vx + ((rand() & 0xFF) << 8) - 0x10000, emitter->pos.vy + ((rand() & 0xFF) << 8) - 0x10000, emitter->pos.vz);
+                        spark->life   = RANDOM_MASK(0x1F) + 0x20;
+                        setVector(&spark->pos, emitter->pos.vx + (RANDOM_MASK(0xFF) << 8) - 0x10000, emitter->pos.vy + (RANDOM_MASK(0xFF) << 8) - 0x10000, emitter->pos.vz);
                         spark->z_delta = 0;
-                        spark->blink   = rand() & 1;
+                        spark->blink   = RANDOM_MASK(1);
                     }
                 }
-                emitter->timer = rand() & 7;
+                emitter->timer = RANDOM_MASK(7);
             }
         }
     }

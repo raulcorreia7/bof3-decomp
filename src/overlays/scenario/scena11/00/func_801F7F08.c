@@ -26,7 +26,7 @@ MATCH void func_801F7F08(void) {
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].pos.x.fixed = TO_COORD(37);
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].pos.y.fixed = TO_COORD(11);
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].pos.z.fixed = TO_COORD(1280);
-            roll                                                     = rand() & 0xF;
+            roll                                                     = RANDOM_MASK(0xF);
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.mode = D_801FAECC[roll];
             switch (D_801FAECC[roll]) {
                 case 0:

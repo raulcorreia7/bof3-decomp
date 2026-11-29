@@ -115,7 +115,7 @@ MATCH void func_801DF334(void) {
             grade = 0;
         }
 
-        if ((rand() & 0xF) < odds[grade << 2] && SELF(FishingState)->bounce.half.key >= -0x3F && (s8)SELF(FishingState)->step_index > 0) {
+        if (RANDOM_MASK(0xF) < odds[grade << 2] && SELF(FishingState)->bounce.half.key >= -0x3F && (s8)SELF(FishingState)->step_index > 0) {
             g_SpawnedActors[0].header.flags |= 0x40;
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
             Area_SceneSelectRecord(FISHING_ENTRY(SELF(FishingState)->cue_index)->hook_scene_id);
@@ -129,11 +129,11 @@ MATCH void func_801DF334(void) {
             SELF(FishingState)->flag_04 = 3;
             return;
         }
-        if ((rand() & 0xF) < (&odds[grade << 2])[1]) {
+        if (RANDOM_MASK(0xF) < (&odds[grade << 2])[1]) {
             if ((s16)FISHING_ROW->ext.fishing.stamina > ((u16)FISHING_ROW->ext.fishing.stamina_max << 16 >> 20)) {
                 SELF(FishingState)->cursor_10 = (rand() & (D_801E2AD5[SELF(FishingState)->cue_index * sizeof(FishingSceneCue)] & 0x7)) + 1;
                 if ((s8)SELF(FishingState)->step_index < 0) {
-                    SELF(FishingState)->cursor_10 += rand() & 1;
+                    SELF(FishingState)->cursor_10 += RANDOM_MASK(1);
                 }
                 {
                     FishingState* work = SELF(FishingState);
@@ -157,8 +157,8 @@ MATCH void func_801DF334(void) {
             }
 
             if (D_801E2AD8[SELF(FishingState)->cue_index * sizeof(FishingSceneCue)] != 0) {
-                if (rand() & 1) {
-                    if (rand() & 1) {
+                if RANDOM_MASK (1) {
+                    if RANDOM_MASK (1) {
                         SELF(FishingState)->pos_x = 0x1000;
                     } else {
                         SELF(FishingState)->pos_x = -0x1000;
@@ -171,7 +171,7 @@ MATCH void func_801DF334(void) {
             }
             SELF(FishingState)->counter_08 = 1;
             SELF(FishingState)->flag_04    = 0;
-        } else if ((rand() & 0xF) < odds[(grade << 2) + 2]) {
+        } else if (RANDOM_MASK(0xF) < odds[(grade << 2) + 2]) {
             SELF(FishingState)->pos_x     = 0;
             SELF(FishingState)->cursor_10 = 0;
             FISHING_ROW->timer_75         = 1;
@@ -182,7 +182,7 @@ MATCH void func_801DF334(void) {
             SELF(FishingState)->pos_x     = 0;
             SELF(FishingState)->flag_04   = 2;
         }
-        SELF(FishingState)->timer = (8 - grade) * ((rand() & 3) + 1);
+        SELF(FishingState)->timer = (8 - grade) * (RANDOM_MASK(3) + 1);
     } else {
         SELF(FishingState)->timer -= 1;
         if ((s8)FISHING_ROW->timer_75 > 0) {

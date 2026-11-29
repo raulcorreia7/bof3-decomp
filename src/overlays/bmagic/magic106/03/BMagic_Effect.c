@@ -49,7 +49,7 @@ MATCH void func_801EECE4(void) {
         D_801EFA14[slot << 3] = SELF(PartyMember);
         D_801EF9F8[row + 1]   = 0;
         D_801EF9F8[row + 4]   = i;
-        growth                = ((i >> 1) & 0x70) + (rand() & 0xF) + 1;
+        growth                = ((i >> 1) & 0x70) + RANDOM_MASK(0xF) + 1;
         D_801EF9F8[row + 10]  = growth;
         D_801EF9F8[row + 8]   = 0x40 - growth;
         SELF(PartyMember)->param.unk_0B += 1;

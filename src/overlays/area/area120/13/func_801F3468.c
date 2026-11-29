@@ -16,7 +16,7 @@ MATCH void func_801F3468(AreaEffect* effect) {
     setXY0(dot, screen[0].vx, screen[0].vy);
     dot->g0 = 0x80;
     dot->r0 = 0x80;
-    blue    = (rand() & 1) << 7;
+    blue    = RANDOM_MASK(1) << 7;
     dot->b0 = blue;
     Area_CellAddPrim(effect->x, effect->z, 0, 0xC);
 
@@ -27,7 +27,7 @@ MATCH void func_801F3468(AreaEffect* effect) {
     setWH(tile, 3, 3);
     tile->g0 = 0x20;
     tile->r0 = 0x20;
-    blue     = (rand() & 1) << 5;
+    blue     = RANDOM_MASK(1) << 5;
     tile->b0 = blue;
     Area_CellAddPrim(effect->x, effect->z, 0, 0x10);
 }

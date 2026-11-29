@@ -320,9 +320,9 @@ MATCH void BMagic_TemptationActorPlace(void) {
         work->pos.z.fixed         = caster->pos.z.fixed + TO_COORD(256);
         SELF(PartyMember)->unk_14 = ratan2(battler->pos.x.fixed - work->pos.x.fixed, battler->pos.y.fixed - work->pos.y.fixed);
         if (SELF(PartyMember)->param.unk_0B & 1) {
-            SELF(PartyMember)->unk_14 += rand() & 0xFF;
+            SELF(PartyMember)->unk_14 += RANDOM_MASK(0xFF);
         } else {
-            SELF(PartyMember)->unk_14 -= rand() & 0xFF;
+            SELF(PartyMember)->unk_14 -= RANDOM_MASK(0xFF);
         }
         SELF(PartyMember)->unk_25       = 0x1D;
         SELF(PartyMember)->unk_26       = 0x80;

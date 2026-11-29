@@ -385,10 +385,10 @@ MATCH void func_801F8490(void) {
     work->line.color.b     = 255;
     work->line.color.g     = 255;
     work->line.color.r     = 255;
-    if (rand() & 1) {
+    if RANDOM_MASK (1) {
         work->line.color.r = 0;
     }
-    if (rand() & 1) {
+    if RANDOM_MASK (1) {
         work->line.color.b = 0;
     }
     SELF(Actor)->header.mode++;

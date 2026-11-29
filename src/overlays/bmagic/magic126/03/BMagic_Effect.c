@@ -381,7 +381,7 @@ MATCH void BMagic_ShadowBreathOrbBurst(void) {
             g_BMagicShadowBreathMotes[slot].battler     = g_BattleEffectBattler;
             g_BMagicShadowBreathMotes[slot].header.mode = 0;
             g_BMagicShadowBreathMotes[slot].unk_04      = i;
-            g_BMagicShadowBreathMotes[slot].unk_05      = ((i & 1) << 4) + (rand() & 0xF) + 24;
+            g_BMagicShadowBreathMotes[slot].unk_05      = ((i & 1) << 4) + RANDOM_MASK(0xF) + 24;
             g_BattleEffectBattler->param.unk_0B += 1;
         }
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);

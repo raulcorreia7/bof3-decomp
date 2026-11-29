@@ -458,9 +458,9 @@ MATCH void func_801F8478(FallingSpark* spark) {
     spark->header.shade  = 0;
     spark->speed         = 0;
     spark->life_reload   = 1;
-    yaw                  = rand() & 0x7FF;
-    pitch                = rand() & 0xFFF;
-    radius               = ((rand() % 2) << 12) | (rand() & 0xFFF);
+    yaw                  = RANDOM_MASK(0x7FF);
+    pitch                = RANDOM_MASK(0xFFF);
+    radius               = (RANDOM_MOD(2) << 12) | RANDOM_MASK(0xFFF);
     spark->pos.vx        = SELF(Actor)->pos.x.fixed + ((radius * ((rsin(yaw) * rcos(pitch)) >> 12)) >> 8);
     spark->pos.vy        = SELF(Actor)->pos.y.fixed + ((radius * ((rsin(yaw) * rsin(pitch)) >> 12)) >> 8);
     spark->pos.vz        = SELF(Actor)->pos.z.fixed + radius * rcos(yaw) + TO_COORD(512);
@@ -822,7 +822,7 @@ MATCH void func_801F9E10(u8* effect) {
     effect[2] = 16;
     cell[6]   = 0;
     cell[5]   = 0;
-    radius    = ((rand() % 2) << 16) | ((rand() & BYTE_MASK) << 8);
+    radius    = (RANDOM_MOD(2) << 16) | ((rand() & BYTE_MASK) << 8);
     angle     = rand() & 0xFC0;
     cell[1]   = SELF(Actor)->pos.x.fixed + ((radius * rcos(angle)) >> 12);
     cell[2]   = SELF(Actor)->pos.y.fixed + ((radius * rsin(angle)) >> 12);

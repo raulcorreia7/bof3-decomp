@@ -396,7 +396,7 @@ MATCH void BMagic_NotingDrawWall(void) {
             if (SELF(PartyMember)->unk_09 - i < 16) {
                 g_ScratchPad.cells.words[2] = (SELF(PartyMember)->unk_09 - i) * 32;
             } else {
-                g_ScratchPad.cells.words[2] = (rand() & 0x3F) + 0x200;
+                g_ScratchPad.cells.words[2] = RANDOM_MASK(0x3F) + 0x200;
                 if (i == 32) {
                     g_ScratchPad.cells.words[2] = 0x200;
                 }

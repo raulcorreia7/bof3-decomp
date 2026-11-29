@@ -19,8 +19,8 @@ MATCH void func_801F395C(void) {
     D_801F44A4->origin.y.fixed = SELF(Actor)->pos.y.fixed;
     D_801F44A4->origin.z.fixed = SELF(Actor)->pos.z.fixed + TO_COORD(1536);
 
-    angle  = rand() & 0xFFF;
-    spread = (rand() & 0x1FF) - 0x100;
+    angle  = RANDOM_MASK(0xFFF);
+    spread = RANDOM_MASK(0x1FF) - 0x100;
 
     D_801F44A4->pos.x.fixed = SELF(Actor)->pos.x.fixed + (rcos(angle) << 8);
     D_801F44A4->pos.y.fixed = SELF(Actor)->pos.y.fixed + (rsin(angle) << 8);
@@ -33,7 +33,7 @@ MATCH void func_801F395C(void) {
 
     /* The eight spark colours follow the handler table in the image's data blob. */
     colors             = (CVECTOR*)(D_801F3DAC + 0x18);
-    D_801F44A4->color  = colors[rand() & 7];
+    D_801F44A4->color  = colors[RANDOM_MASK(7)];
     D_801F44A4->active = 1;
     D_801F44A4->life   = 0x20;
 

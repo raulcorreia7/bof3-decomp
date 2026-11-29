@@ -59,24 +59,24 @@ MATCH void BMagic_MagicBallCoreUpdate(void) {
             case 1:
             default:
                 Battle_ProjectRange();
-                BMagic_MagicBallDrawBoltWide(rand() & 0x1FF, 3);
-                BMagic_MagicBallDrawBoltNarrow((rand() & 0x1FF) + 0x333, 3);
-                BMagic_MagicBallDrawBoltWide((rand() & 0x1FF) + 0x666, 3);
-                BMagic_MagicBallDrawBoltNarrow((rand() & 0x1FF) + 0x999, 3);
-                BMagic_MagicBallDrawBoltWide((rand() & 0x1FF) + 0xCCC, 3);
+                BMagic_MagicBallDrawBoltWide(RANDOM_MASK(0x1FF), 3);
+                BMagic_MagicBallDrawBoltNarrow(RANDOM_MASK(0x1FF) + 0x333, 3);
+                BMagic_MagicBallDrawBoltWide(RANDOM_MASK(0x1FF) + 0x666, 3);
+                BMagic_MagicBallDrawBoltNarrow(RANDOM_MASK(0x1FF) + 0x999, 3);
+                BMagic_MagicBallDrawBoltWide(RANDOM_MASK(0x1FF) + 0xCCC, 3);
                 BMagic_MagicBallDrawDisc();
                 BMagic_MagicBallDrawRing();
                 break;
             case 2:
                 Battle_ProjectRange();
-                BMagic_MagicBallDrawBoltWide(rand() & 0x1FF, 7);
-                BMagic_MagicBallDrawBoltNarrow((rand() & 0x1FF) + 0x333, 7);
-                BMagic_MagicBallDrawBoltWide((rand() & 0x1FF) + 0x666, 7);
-                BMagic_MagicBallDrawBoltNarrow((rand() & 0x1FF) + 0x999, 7);
-                BMagic_MagicBallDrawBoltWide((rand() & 0x1FF) + 0xCCC, 7);
-                BMagic_MagicBallDrawBoltWide((rand() & 0x1FF) + 0x400, 15);
-                BMagic_MagicBallDrawBoltWide((rand() & 0x1FF) + 0x800, 15);
-                BMagic_MagicBallDrawBoltWide((rand() & 0x1FF) + 0xC14, 15);
+                BMagic_MagicBallDrawBoltWide(RANDOM_MASK(0x1FF), 7);
+                BMagic_MagicBallDrawBoltNarrow(RANDOM_MASK(0x1FF) + 0x333, 7);
+                BMagic_MagicBallDrawBoltWide(RANDOM_MASK(0x1FF) + 0x666, 7);
+                BMagic_MagicBallDrawBoltNarrow(RANDOM_MASK(0x1FF) + 0x999, 7);
+                BMagic_MagicBallDrawBoltWide(RANDOM_MASK(0x1FF) + 0xCCC, 7);
+                BMagic_MagicBallDrawBoltWide(RANDOM_MASK(0x1FF) + 0x400, 15);
+                BMagic_MagicBallDrawBoltWide(RANDOM_MASK(0x1FF) + 0x800, 15);
+                BMagic_MagicBallDrawBoltWide(RANDOM_MASK(0x1FF) + 0xC14, 15);
                 BMagic_MagicBallDrawDisc();
                 BMagic_MagicBallDrawRing();
                 BMagic_MagicBallDrawWaveInner();
@@ -89,14 +89,14 @@ MATCH void BMagic_MagicBallCoreUpdate(void) {
                 break;
             case 4:
                 Battle_ProjectRange();
-                BMagic_MagicBallDrawBoltWide(rand() & 0x1FF, 3);
-                BMagic_MagicBallDrawBoltNarrow((rand() & 0x1FF) + 0x333, 3);
-                BMagic_MagicBallDrawBoltWide((rand() & 0x1FF) + 0x666, 3);
-                BMagic_MagicBallDrawBoltNarrow((rand() & 0x1FF) + 0x999, 3);
-                BMagic_MagicBallDrawBoltWide((rand() & 0x1FF) + 0xCCC, 3);
-                BMagic_MagicBallDrawBoltWide((rand() & 0x1FF) + 0x400, 7);
-                BMagic_MagicBallDrawBoltWide((rand() & 0x1FF) + 0x800, 7);
-                BMagic_MagicBallDrawBoltWide((rand() & 0x1FF) + 0xC14, 7);
+                BMagic_MagicBallDrawBoltWide(RANDOM_MASK(0x1FF), 3);
+                BMagic_MagicBallDrawBoltNarrow(RANDOM_MASK(0x1FF) + 0x333, 3);
+                BMagic_MagicBallDrawBoltWide(RANDOM_MASK(0x1FF) + 0x666, 3);
+                BMagic_MagicBallDrawBoltNarrow(RANDOM_MASK(0x1FF) + 0x999, 3);
+                BMagic_MagicBallDrawBoltWide(RANDOM_MASK(0x1FF) + 0xCCC, 3);
+                BMagic_MagicBallDrawBoltWide(RANDOM_MASK(0x1FF) + 0x400, 7);
+                BMagic_MagicBallDrawBoltWide(RANDOM_MASK(0x1FF) + 0x800, 7);
+                BMagic_MagicBallDrawBoltWide(RANDOM_MASK(0x1FF) + 0xC14, 7);
                 break;
         }
     }

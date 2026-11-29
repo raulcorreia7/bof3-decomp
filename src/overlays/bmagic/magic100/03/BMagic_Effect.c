@@ -84,9 +84,9 @@ MATCH s32 func_801EEF3C(void) {
         WorldPos_Copy(&work->pos, &battler->pos);
         SELF(PartyMember)->unk_20 = (ratan2(battler->pos.x.fixed - work->pos.x.fixed, battler->pos.y.fixed - work->pos.y.fixed) + 0x800) & ANGLE_MASK;
         if (SELF(PartyMember)->param.unk_0B & 1) {
-            SELF(PartyMember)->unk_18 = -((rand() & 3) + 4);
+            SELF(PartyMember)->unk_18 = -(RANDOM_MASK(3) + 4);
         } else {
-            SELF(PartyMember)->unk_18 = (rand() & 3) + 4;
+            SELF(PartyMember)->unk_18 = RANDOM_MASK(3) + 4;
         }
         SELF(PartyMember)->unk_1C = (rand() & 0x30) + 0x50;
         SELF(PartyMember)->timer  = 0;

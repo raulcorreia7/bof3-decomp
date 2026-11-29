@@ -701,7 +701,7 @@ MATCH void func_801F18F4(void) {
     u8 count;
 
     MAGIC008_HIT_OR_ABORT(9);
-    if (SELF(PartyMember)->header.step != 9 && g_Battle.action_id == 11 && (rand() & 7) == 0) {
+    if (SELF(PartyMember)->header.step != 9 && g_Battle.action_id == 11 && RANDOM_MASK(7) == 0) {
         g_BattleEffectBattler->param.unk_0B = 0xFF;
         SELF(PartyMember)->header.step      = 9;
     }
