@@ -1,4 +1,4 @@
-/* boss025: one unit, no object edge proven in the bytes; probable object edge at 0x800C197C (data cluster); probable object edge at 0x800C1B6C (data cluster); probable object edge at 0x800C1C6C (data cluster); probable object edge at 0x800C1D88 (data cluster); probable object edge at 0x800C2030 (data cluster); probable object edge at 0x800C2074 (data cluster). */
+/* boss025: one source file; the bytes show no boundary inside this image. */
 #include "boss025_13.h"
 
 MATCH void func_800C1850(void) {

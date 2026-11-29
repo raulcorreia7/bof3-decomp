@@ -1,4 +1,4 @@
-/* boss017: one unit, no object edge proven in the bytes; probable object edge at 0x800C18A0 (data cluster). */
+/* boss017: one source file; the bytes show no boundary inside this image. */
 #include "boss017_16.h"
 
 MATCH void func_800C1804(void) {

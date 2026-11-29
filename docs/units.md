@@ -155,6 +155,10 @@ bodies in address order, delete the thin wrappers and the merged files, replace 
 | 4     | images with drafts: area (26), menu (13), battle (2), bmagic (10) | 1,800                      | 500           |
 | 5     | `game/00`, then the executable, one engine module per PR          | 269 and the engine folders | 160           |
 
+Boss is done: 34 of its 35 images show no proven boundary (only data-cluster edges, which no rule
+cuts at), so each is one `<archive>_<slot>.c`; `boss004/13` has three units at proven fill words.
+A one-unit image's file takes that name everywhere.
+
 Files counted include data files and headers. bmagic and plchar already hold one or a few units
 per image.
 

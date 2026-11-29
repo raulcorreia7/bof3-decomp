@@ -1,4 +1,4 @@
-/* boss015: one unit, no object edge proven in the bytes. */
+/* boss015: one source file; the bytes show no boundary inside this image. */
 #include "boss015_16.h"
 
 MATCH void func_800C1804(void) {
