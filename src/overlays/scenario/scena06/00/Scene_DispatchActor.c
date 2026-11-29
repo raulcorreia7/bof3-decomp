@@ -252,7 +252,7 @@ MATCH s8 func_801FD748(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta
 }
 
 /* func_801FD800 */
-MATCH s32 Scene_Scenario6TestStepTrigger(s32 x, s32 y) {
+MATCH s8 Scene_Scenario6TestStepTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_WYNDIA_CASTLE) {
         if ((x == TO_COORD(49) || x == TO_COORD_HALF(49)) && (u32)(y - TO_COORD(39)) <= TO_COORD_HALF(2)) {
             Game_SetScriptActive();

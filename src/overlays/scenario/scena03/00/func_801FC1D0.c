@@ -285,7 +285,7 @@ MATCH s8 func_801FCB4C(s32 entry_x, s32 entry_y) {
 #include "overlays/scenario/shared/Scene_ShowMessage.h"
 
 /* func_801FCCDC */
-MATCH s32 Scene_Scenario3TestArriveTrigger(s32 x, s32 y) {
+MATCH s8 Scene_Scenario3TestArriveTrigger(s32 x, s32 y) {
     if (MEM(u16, GAME_AREA_ID_ADDR) == AREA_ID_MOUNT_BOUMORE_SECOND) {
         return func_801FCD1C(x, y);
     }
@@ -309,7 +309,7 @@ MATCH s8 func_801FCD1C(s32 x, s32 y) {
 
 /* needs: D_801FD030 and D_801FD038 declarations. */
 /* func_801FCDB4 */
-MATCH s32 Scene_Scenario3TestCellTrigger(s32 entry_x, s32 entry_y) {
+MATCH s8 Scene_Scenario3TestCellTrigger(s32 entry_x, s32 entry_y) {
     s8  index;
     s32 result;
 

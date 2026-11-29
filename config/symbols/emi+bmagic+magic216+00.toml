@@ -5,4 +5,5 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", size = 0x8C0, source = "Battle enemy battlers, one per enemy slot." }
 BMagic_DispatchMode = { addr = 0x801EEC10, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic216 (Steal)." }
 BMagic_StealRoll = { addr = 0x801EECDC, type = "func", source = "Steal effect routine: roll. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_PilferEndWhenIdle = { addr = 0x801EEF58, type = "func", source = "same body as emi/bmagic/magic065/00@0x801EF1CC BMagic_PilferEndWhenIdle" }
 BMagic_SetTextItemName = { addr = 0x801EEF98, type = "func", source = "same body as emi/bmagic/magic065/00@0x801EF428 BMagic_SetTextItemName" }

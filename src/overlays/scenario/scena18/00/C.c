@@ -15,7 +15,8 @@ MATCH void func_801F6C40(void) {
     D_80146872 = 1;
 }
 
-MATCH void func_801F6C54(void) {
+/* func_801F6C54 */
+MATCH void Scene_ModeEnterArea(void) {
     D_80146872 = 2;
 }
 

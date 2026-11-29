@@ -85,7 +85,8 @@ MATCH void BMagic_StealRoll(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-MATCH void func_801EEF58(void) {
+/* func_801EEF58 */
+MATCH void BMagic_PilferEndWhenIdle(void) {
     u16* flags;
 
     if (D_801EC2E4 == 0) {

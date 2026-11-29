@@ -386,7 +386,7 @@ MATCH void func_801FD6FC(u8 character) {
 
 /* Starts the scene script for the trigger cell at (x, y) in the current area; returns 1 when one starts. */
 /* func_801FD780 */
-MATCH s32 Scene_Scenario2TestStepTrigger(s32 x, s32 y) {
+MATCH s8 Scene_Scenario2TestStepTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_CEDAR_WOODS_BUNYAN && SYS_TestFlag(g_SceneFlags, 0x1F) && !SYS_TestFlag(g_SceneFlags, 0x20) && (u32)(x - TO_COORD_HALF(85)) <= TO_COORD(1) &&
         (u32)(y - TO_COORD(28)) <= TO_COORD_HALF(1)) {
         Game_SetScriptActive();
