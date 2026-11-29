@@ -223,16 +223,13 @@ MATCH void func_801D1AB8(u16* base, u16* current, u16* trial, u8* change, u8* eq
     }
 }
 
-#ifdef NON_MATCHING
-/* The item tables hold this address; the reads around it name it one byte at a time. */
-
-NON_MATCHING void func_801D1C90(void) {
-    /* FAKE: these homes match the retail index scan and selected-field store. */
-    FAKE_REG(u8, i, "a0");
-    FAKE_REG(u8, terminator, "a2");
-    FAKE_REG(u8*, task, "v1");
-    FAKE_REG(u8*, selected, "a1");
-    u8 value;
+/* Opens panels 0 to 3 and closes panel 4; panel 0 selects the first party slot that holds 0 or 7. */
+MATCH void func_801D1C90(void) {
+    u8  i;
+    s32 terminator;
+    u8* task;
+    u8* selected;
+    u8  value;
 
     i                        = 0;
     terminator               = 7;
@@ -252,47 +249,44 @@ NON_MATCHING void func_801D1C90(void) {
         }
         i++;
     } while (i < 3);
-    g_UIPanelTasks[0].item_table    = (s32)D_801D8EE0;
-    g_UIPanelTasks[1].unk_0B        = 0xFF;
-    g_UIPanelTasks[1].pos.vx        = -0xAA;
-    g_UIPanelTasks[1].pos.vy        = 0x3E;
-    g_UIPanelTasks[1].unk_0C        = 7;
     g_UIPanelTasks[0].unk_09        = 0;
     g_UIPanelTasks[0].unk_0B        = 0;
     g_UIPanelTasks[0].unk_0A        = 0;
     g_UIPanelTasks[0].unk_08        = 0;
     g_UIPanelTasks[0].flags         = 0;
     g_UIPanelTasks[0].u.addr.unk_10 = 0;
+    g_UIPanelTasks[0].item_table    = (s32)D_801D8EE0;
     g_UIPanelTasks[1].panel         = 2;
     g_UIPanelTasks[1].mode          = 3;
     g_UIPanelTasks[1].state         = 2;
     g_UIPanelTasks[1].active        = 1;
-    g_UIPanelTasks[1].item_table    = (s32)D_801D8EE0;
+    g_UIPanelTasks[1].pos.vx        = -0xAA;
+    g_UIPanelTasks[1].pos.vy        = 0x3E;
     g_UIPanelTasks[1].unk_0A        = 0;
+    g_UIPanelTasks[1].unk_0C        = 7;
+    g_UIPanelTasks[1].unk_0B        = 0xFF;
     g_UIPanelTasks[1].flags         = 1;
+    g_UIPanelTasks[1].item_table    = (s32)D_801D8EE0;
     g_UIPanelTasks[2].panel         = 2;
     g_UIPanelTasks[2].mode          = 4;
     g_UIPanelTasks[2].state         = 2;
     g_UIPanelTasks[2].active        = 1;
     g_UIPanelTasks[2].pos.vx        = 0x14;
     g_UIPanelTasks[2].pos.vy        = -0x14;
-    g_UIPanelTasks[2].u.addr.unk_12 = 0x118;
     g_UIPanelTasks[2].u.addr.unk_10 = 0;
+    g_UIPanelTasks[2].u.addr.unk_12 = 0x118;
     g_UIPanelTasks[3].panel         = 2;
     g_UIPanelTasks[3].mode          = 4;
     g_UIPanelTasks[3].state         = 3;
     g_UIPanelTasks[3].active        = 1;
-    g_UIPanelTasks[3].pos.vy        = -0x14;
     g_UIPanelTasks[3].pos.vx        = 0xA4;
+    g_UIPanelTasks[3].pos.vy        = -0x14;
     g_UIPanelTasks[3].u.addr.unk_10 = 0;
     g_UIPanelTasks[3].u.addr.unk_12 = 0x80;
     g_UIPanelTasks[4].panel         = 2;
     g_UIPanelTasks[4].mode          = 1;
     g_UIPanelTasks[4].active        = 0;
 }
-#else
-INCLUDE_ASM(func_801D1C90);
-#endif
 
 /* Applies the equipment menu's trial set to the record it edits. */
 /* func_801D1E8C */

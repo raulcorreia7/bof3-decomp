@@ -5,7 +5,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 MATCH void func_801EEC18(void) {
-    Magic101StepRoutines handlers;
+    StepRoutines5 handlers;
 
     handlers = D_801EEC04;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);

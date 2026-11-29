@@ -27,7 +27,7 @@ jtbl_801D0C2C = { addr = 0x801D0C2C, type = "Callback", source = "The switch tab
 g_BattleIconPalette = { addr = 0x801D0C64, source = "The palette entries of the battle icon CLUT row." }
 g_BattleDamageSpread = { addr = 0x801D0C7C, source = "The eight random damage percentages Battle_CalcDamage picks from." }
 g_BattleEvents = { addr = 0x801D0C84, source = "Battle event handlers." }
-s_BattleSeIds = { addr = 0x801D0C98, source = "Picks a random battle SE id for the battle mode." }
+s_BattleSEIds = { addr = 0x801D0C98, source = "Picks a random battle SE id for the battle mode." }
 jtbl_801D0CA0 = { addr = 0x801D0CA0, type = "Callback", source = "The switch table of func_801DEFE4: the jump targets of its jr dispatch." }
 g_BattleDropChances = { addr = 0x801D0CB8, source = "Enemy item drop chances." }
 g_BattleEffectModeRoutines = { addr = 0x801D0CC0, source = "Battle effect mode handlers, indexed by the slot mode." }
@@ -133,7 +133,7 @@ Battle_UpdateEnemyActors = { addr = 0x801E2284, type = "func", source = "Reproje
 Battle_RequestEnemyScript = { addr = 0x801E2314, type = "func", source = "Requests the script at index script_index of the current enemy (g_BattleCurrentEnemy) for the task actor, by its facing; bit 0x80 of the script byte sets the actor flag unk_2A." }
 Battle_PickRandomTarget = { addr = 0x801E29B4, type = "func", source = "Picks a random selectable battler." }
 Battle_PickEnemyTarget = { addr = 0x801E2A88, type = "func", source = "Chooses the target of one enemy." }
-Battle_PickLowestHpTarget = { addr = 0x801E2CA4, type = "func", source = "Returns the selectable battler with the lowest hp." }
+Battle_PickLowestHPTarget = { addr = 0x801E2CA4, type = "func", source = "Returns the selectable battler with the lowest hp." }
 Battle_PickFormationTarget = { addr = 0x801E2E30, type = "func", source = "Picks a random live target by formation weight." }
 Battle_IsEnemyBlocked = { addr = 0x801E30F8, type = "func", source = "returns 1 while the current enemy is paralyzed, sleeping or suppressed, else steps its animation loop" }
 Battle_IsEnemyBlockedOnce = { addr = 0x801E3160, type = "func", source = "the enemy form of func_801DEE4C: status and suppression checks, then one animation step" }

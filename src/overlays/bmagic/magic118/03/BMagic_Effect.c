@@ -6,7 +6,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801EEC18 */
 MATCH void BMagic_UpdateBurn(void) {
-    Magic118StepRoutines handlers;
+    StepRoutines5 handlers;
 
     handlers = D_801EEC04;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);

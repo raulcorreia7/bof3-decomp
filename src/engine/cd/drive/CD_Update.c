@@ -11,7 +11,7 @@ MATCH void CD_Update(void) {
     Callback     callbacks[CD_STATE_COUNT];
 
     dst = (Cpy16*)callbacks;
-    src = (const Cpy16*)g_CdStateHandlers;
+    src = (const Cpy16*)g_CDStateHandlers;
     end = src + 2;
     do {
         *dst = *src;
@@ -20,5 +20,5 @@ MATCH void CD_Update(void) {
     } while (src != end);
     *(u32*)(dst) = src->w[0];
 
-    callbacks[g_CdState]();
+    callbacks[g_CDState]();
 }

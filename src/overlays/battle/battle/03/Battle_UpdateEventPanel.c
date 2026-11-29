@@ -2,8 +2,8 @@
 
 /* func_801EA650 */
 MATCH void Battle_UpdateEventPanel(void) {
-    BattleEventPanelStepRoutines handlers;
-    u8                           index;
+    StepRoutines3 handlers;
+    u8            index;
 
     handlers = g_BattleEventPanelStepRoutines;
     handlers.steps[g_UIPanelCurrent->state]();

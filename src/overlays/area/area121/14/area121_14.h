@@ -4,7 +4,7 @@
 /* The world03/area121/14 overlay: one file per split function
  * and its data. Only this image includes the file. */
 
-#include "common/vector.h"
+#include "common/geometry.h"
 #include "sys/actor.h"
 #include "overlays/area/worlds/world03.h"
 #include <rand.h>

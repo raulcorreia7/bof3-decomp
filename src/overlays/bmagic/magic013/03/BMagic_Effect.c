@@ -5,10 +5,10 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 MATCH void func_801EEC14(void) {
-    Magic010StepRoutines handlers = D_801EEC04;
-    PartyMember*         saved_task;
-    PartyMember*         saved_battler;
-    u8                   i;
+    StepRoutines4 handlers = D_801EEC04;
+    PartyMember*  saved_task;
+    PartyMember*  saved_battler;
+    u8            i;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 

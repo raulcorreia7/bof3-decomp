@@ -579,32 +579,6 @@ MATCH u8 func_801D1EE8(void) {
     return D_801DA044;
 }
 
-/* One 0x28-byte textured-quad record of the table at SELF(Actor)->script: the clut
- * index, four vertices, the face normal and four packed uv pairs. */
-typedef struct PanelPiece {
-    s16 clut;           /* 0x00 */
-    u16 vertices[4][3]; /* 0x02 */
-    s16 normal[3];      /* 0x1A */
-    u16 uv[4];          /* 0x20 */
-} PanelPiece;
-
-/* One 0x28-byte textured quad, with a halves view over the uv pairs. */
-typedef union PanelQuadPrim {
-    POLY_FT4 ft4;
-
-    struct {
-        u8  pad_00[0x0C];
-        u16 uv0; /* 0x0C */
-        u8  pad_0E[0x06];
-        u16 uv1; /* 0x14 */
-        u8  pad_16[0x06];
-        u16 uv2; /* 0x1C */
-        u8  pad_1E[0x06];
-        u16 uv3; /* 0x24 */
-        u8  pad_26[0x02];
-    } halves;
-} PanelQuadPrim;
-
 #ifdef NON_MATCHING
 NON_MATCHING void func_801D2308(void* record) {
     CVECTOR        color;

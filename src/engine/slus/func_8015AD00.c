@@ -1,33 +1,6 @@
 #include "engine/slus/slus.h"
 #include <inline_c.h>
 
-/* One 0x28-byte textured-quad record of the table at work->unk_50: clut index,
- * four vertices, the face normal and four packed uv pairs. */
-typedef struct PanelPiece {
-    s16 clut;           /* 0x00 */
-    u16 vertices[4][3]; /* 0x02 */
-    s16 normal[3];      /* 0x1A */
-    u16 uv[4];          /* 0x20 */
-} PanelPiece;
-
-/* One 0x28-byte primitive this function builds at the primitive cursor: a
- * POLY_FT4, with a halves view over the uv pairs retail stores whole. */
-typedef union PanelQuadPrim {
-    POLY_FT4 ft4;
-
-    struct {
-        u8  pad_00[0x0C];
-        u16 uv0; /* 0x0C */
-        u8  pad_0E[0x06];
-        u16 uv1; /* 0x14 */
-        u8  pad_16[0x06];
-        u16 uv2; /* 0x1C */
-        u8  pad_1E[0x06];
-        u16 uv3; /* 0x24 */
-        u8  pad_26[0x02];
-    } halves;
-} PanelQuadPrim;
-
 /* projects the panel's textured-quad table through the GTE into
  * the primitive list, fills one sort-list row per quad and returns the quad
  * count.

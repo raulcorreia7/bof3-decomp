@@ -38,7 +38,7 @@ char g_MenuLabelPoison[MASTER_MENU_LABEL_LONG_SIZE] = "Pois";
 char g_MenuLabelConfusion[MASTER_MENU_LABEL_LONG_SIZE] = "Conf";
 
 /* Panel atlas records. */
-// clang-format off
+/* clang-format off */
 MenuPortraitSprite g_MenuPortraitAtlas[MASTER_MENU_ATLAS_COUNT] = {
     {120, 0, 176, 2},
     {40, 48, 240, 2},
@@ -53,7 +53,7 @@ MenuPortraitSprite g_MenuPortraitAtlas[MASTER_MENU_ATLAS_COUNT] = {
     {0, 48, 224, 2},
     {160, 48, 240, 1},
 };
-// clang-format on
+/* clang-format on */
 
 /* Master skill grants: {level threshold, ability id}; MASTER_SKILL_NONE marks an empty slot. */
 MasterSkill g_MenuMasterSkills[MASTER_COUNT][MASTER_SKILL_COUNT] = {
@@ -87,7 +87,7 @@ MasterSkill g_MenuMasterSkills[MASTER_COUNT][MASTER_SKILL_COUNT] = {
 };
 
 /* Master stat bonuses: hp, ap, power, defense, agility, intelligence. */
-// clang-format off
+/* clang-format off */
 MasterStats g_MenuMasterStats[MASTER_COUNT] = {
     /* MASTER_BUNYAN */ {2, -2, 2, 1, 0, -3},
     /* MASTER_MYGAS */ {0, 1, -1, -1, 0, 2},
@@ -107,7 +107,7 @@ MasterStats g_MenuMasterStats[MASTER_COUNT] = {
     /* MASTER_LADON */ {-6, -6, 2, 2, 1, 2},
     /* MASTER_MERYLEEP */ {-1, 0, -1, -1, 2, 0},
 };
-// clang-format on
+/* clang-format on */
 
 u8 D_801D41BA = 0x00;
 u8 D_801D41BB = 0x00;

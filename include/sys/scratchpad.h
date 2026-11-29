@@ -4,7 +4,8 @@
 /* The PlayStation scratchpad, 1 KiB. Every overlay stages its current work in the base cells and
  * leaves its task in the cell at 0x44; the loader streams through the tail. */
 
-#include "common/vector.h"
+#include "common/geometry.h"
+#include "common/color.h"
 #include "psx/mem.h"
 #include "psx/psyq.h"
 #include "types.h"

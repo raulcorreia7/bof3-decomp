@@ -176,7 +176,7 @@ MATCH void BMagic_SuperComboRunEffect(void) {
 
 /* func_801EF324 */
 MATCH void BMagic_SuperComboStrikeUpdate(void) {
-    Magic003StepRoutines handlers;
+    StepRoutines5 handlers;
 
     handlers = D_801EEC04;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -287,7 +287,7 @@ MATCH void BMagic_SuperComboStrikeEnd(void) {
 
 /* func_801EF708 */
 MATCH void BMagic_SuperComboAfterimageUpdate(void) {
-    Magic003SecondStepRoutines handlers;
+    StepRoutines4 handlers;
 
     handlers = D_801EEC18;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

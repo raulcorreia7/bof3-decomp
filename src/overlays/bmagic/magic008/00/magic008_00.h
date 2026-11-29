@@ -12,62 +12,33 @@
 #define BMAGIC_SKILL_STRIKE_FOLLOW_UP_NONE      0xFF
 #define BMAGIC_SKILL_STRIKE_FOLLOW_UP_MIND_FLAY 7
 
-#define MAGIC008_EARLY_STEP_COUNT               7
-#define MAGIC008_STEP_COUNT                     10
+extern u8            D_800B6BF0[];
+extern StepRoutines4 D_801EEC04;
 
-typedef struct Magic008EarlyStepRoutines {
-    Callback steps[MAGIC008_EARLY_STEP_COUNT];
-} Magic008EarlyStepRoutines;
-
-typedef struct Magic008StepRoutines {
-    Callback steps[MAGIC008_STEP_COUNT];
-} Magic008StepRoutines;
-
-#define MAGIC008_FIRST_STEP_COUNT 4
-
-typedef struct Magic008FirstStepRoutines {
-    Callback steps[MAGIC008_FIRST_STEP_COUNT];
-} Magic008FirstStepRoutines;
-
-#define MAGIC008_SECOND_STEP_COUNT 3
-
-typedef struct Magic008SecondStepRoutines {
-    Callback steps[MAGIC008_SECOND_STEP_COUNT];
-} Magic008SecondStepRoutines;
-
-#define MAGIC008_THIRD_STEP_COUNT 5
-
-typedef struct Magic008ThirdStepRoutines {
-    Callback steps[MAGIC008_THIRD_STEP_COUNT];
-} Magic008ThirdStepRoutines;
-
-extern u8                        D_800B6BF0[];
-extern Magic008FirstStepRoutines D_801EEC04;
-
-extern Magic008SecondStepRoutines D_801EEC14;
-extern Magic008FirstStepRoutines  D_801EEC20;
-extern Magic008FirstStepRoutines  D_801EEC30;
-extern Magic008SecondStepRoutines D_801EEC40;
+extern StepRoutines3 D_801EEC14;
+extern StepRoutines4 D_801EEC20;
+extern StepRoutines4 D_801EEC30;
+extern StepRoutines3 D_801EEC40;
 /* D_801EEC4C */
-extern Magic008SecondStepRoutines g_BMagicSkillStrikeModeRoutines;
-extern BMagicEffectStepRoutines   D_801EEC58;
-extern Magic008ThirdStepRoutines  D_801EEC70;
+extern StepRoutines3 g_BMagicSkillStrikeModeRoutines;
+extern StepRoutines6 D_801EEC58;
+extern StepRoutines5 D_801EEC70;
 /* D_801EEC84 */
-extern Magic008FirstStepRoutines  g_BMagicSkillStrikeStepRoutines;
+extern StepRoutines4 g_BMagicSkillStrikeStepRoutines;
 
-extern BMagicEffectStepRoutines  D_801EEC94;
-extern Magic008EarlyStepRoutines D_801EECAC;
-extern Magic008StepRoutines      D_801EECC8;
-extern Offset2                   D_801F1C04[];
+extern StepRoutines6  D_801EEC94;
+extern StepRoutines7  D_801EECAC;
+extern StepRoutines10 D_801EECC8;
+extern Offset2        D_801F1C04[];
 /* func_800AED5C */
-u8                               Battle_CanTarget(s32 selector, u32 battler_index);
+u8                    Battle_CanTarget(s32 selector, u32 battler_index);
 /* The battle/battle/15 sprite-cell routines, called with a battler or the effect work record. */
 /* func_800AFB48 */
-u32                              Battle_CopyCellPalette(PartyMember* record);
+u32                   Battle_CopyCellPalette(PartyMember* record);
 /* func_800AFAB8 */
-void                             Battle_ClearCellPaletteEntry(PartyMember* record);
+void                  Battle_ClearCellPaletteEntry(PartyMember* record);
 /* One halfword per entry of the sprite upload queue. */
-extern u16                       D_80145A54[];
+extern u16            D_80145A54[];
 
 /* Unless the target check fails, a target still standing makes the caster play its hit script (a party
  * caster also drops its last queued sprite upload) and the effect advances; a failed check marks the

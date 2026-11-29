@@ -1,6 +1,6 @@
 #include "shop_00.h"
 
-// clang-format off
+/* clang-format off */
 Callback g_ShopPanelModeRoutines[SHOP_MODE_COUNT] = {
     Menu_MessagePanel,
     Menu_ZennyPanel,
