@@ -73,7 +73,7 @@ MATCH s32 func_801FB648(s32 x, s32 y) {
     u8  origin_hit;
     s32 cell_code;
 
-    if (LOHU(g_GameAreaId) == 0x94 && g_GameCellType == 4 && !SYS_TestFlag(g_SceneFlags, 0x10) && x == 0x738000 && (u32)((y >> 16) - 0x36) < 2) {
+    if (LOHU(g_GameAreaId) == 0x94 && g_GameCellType == 4 && !SYS_TestFlag(g_SceneFlags, 0x10) && x == 0x738000 && (u32)(FIX_INT(y) - 0x36) < 2) {
         Game_SetScriptActive();
         g_ScenarioState.state_04 = 4;
         g_ScenarioState.step     = 0;
@@ -81,17 +81,17 @@ MATCH s32 func_801FB648(s32 x, s32 y) {
     }
 
     if (LOHU(g_GameAreaId) == 0xBF && SYS_TestFlag(g_SceneFlags, 5)) {
-        map_x      = x >> 16;
-        map_y      = y >> 16;
+        map_x      = FIX_INT(x);
+        map_y      = FIX_INT(y);
         cell_count = origin_hit = (u8)Area_CellGetCode(map_x, map_y) == 0xA6;
         cell_code               = 0xA6;
         if ((u16)x != 0 && (u8)Area_CellGetCode((s16)(map_x + 1), map_y) == cell_code) {
             cell_count++;
         }
-        if ((u16)y != 0 && (u8)Area_CellGetCode(x >> 16, (s16)((y >> 16) + 1)) == 0xA6) {
+        if ((u16)y != 0 && (u8)Area_CellGetCode(FIX_INT(x), (s16)(FIX_INT(y) + 1)) == 0xA6) {
             cell_count++;
         }
-        if ((u16)x != 0 && (u16)y != 0 && (u8)Area_CellGetCode((s16)((x >> 16) + 1), (s16)((y >> 16) + 1)) == 0xA6) {
+        if ((u16)x != 0 && (u16)y != 0 && (u8)Area_CellGetCode((s16)(FIX_INT(x) + 1), (s16)(FIX_INT(y) + 1)) == 0xA6) {
             cell_count++;
         }
         if (cell_count != 0) {
@@ -108,19 +108,19 @@ MATCH s32 func_801FB84C(s32 x, s32 y) {
     if (LOHU(g_GameAreaId) == AREA_ID_RYU_DREAM_FIRST) {
         if (g_GameCellType == 0) {
             if (!SYS_TestFlag(g_SceneFlags, 21)) {
-                if (x < TO_COORD_HALF(79) && (u32)((y >> 16) - 7) < 8) {
+                if (x < TO_COORD_HALF(79) && (u32)(FIX_INT(y) - 7) < 8) {
                     Game_SetScriptActive();
                     g_ScenarioState.state_04 = 7;
                     g_ScenarioState.step     = 0;
                 }
             } else if (!SYS_TestFlag(g_SceneFlags, 22)) {
-                if (x < TO_COORD_HALF(73) && (u32)((y >> 16) - 9) < 4) {
+                if (x < TO_COORD_HALF(73) && (u32)(FIX_INT(y) - 9) < 4) {
                     Game_SetScriptActive();
                     g_ScenarioState.state_04 = 7;
                     g_ScenarioState.step     = 1;
                 }
             } else if (!SYS_TestFlag(g_SceneFlags, 23)) {
-                if (x < TO_COORD_HALF(64) && (u32)((y >> 16) - 9) < 4) {
+                if (x < TO_COORD_HALF(64) && (u32)(FIX_INT(y) - 9) < 4) {
                     Game_SetScriptActive();
                     g_ScenarioState.state_04 = 7;
                     g_ScenarioState.step     = 2;
@@ -129,13 +129,13 @@ MATCH s32 func_801FB84C(s32 x, s32 y) {
         }
         if (g_GameCellType == 1 && SYS_TestFlag(g_SceneEventFlags, 0x7A)) {
             if (!SYS_TestFlag(g_SceneFlags, 25)) {
-                if (x < TO_COORD_HALF(57) && (u32)((y >> 16) - 0x31) < 4) {
+                if (x < TO_COORD_HALF(57) && (u32)(FIX_INT(y) - 0x31) < 4) {
                     Game_SetScriptActive();
                     g_ScenarioState.state_04 = 7;
                     g_ScenarioState.step     = 3;
                 }
             } else if (!SYS_TestFlag(g_SceneFlags, 26)) {
-                if (x < TO_COORD_HALF(45) && (u32)((y >> 16) - 0x31) < 4) {
+                if (x < TO_COORD_HALF(45) && (u32)(FIX_INT(y) - 0x31) < 4) {
                     Game_SetScriptActive();
                     g_ScenarioState.state_04 = 7;
                     g_ScenarioState.step     = 4;
@@ -145,13 +145,13 @@ MATCH s32 func_801FB84C(s32 x, s32 y) {
     }
     if (LOHU(g_GameAreaId) == AREA_ID_RYU_DREAM_LAST) {
         if (g_GameCellType == 1) {
-            if (!SYS_TestFlag(g_SceneFlags, 28) && y < TO_COORD_HALF(29) && (u32)((x >> 16) - 0x13) < 4) {
+            if (!SYS_TestFlag(g_SceneFlags, 28) && y < TO_COORD_HALF(29) && (u32)(FIX_INT(x) - 0x13) < 4) {
                 Game_SetScriptActive();
                 g_ScenarioState.state_04 = 7;
                 g_ScenarioState.step     = 5;
             }
         }
-        if (g_GameCellType == 3 && !SYS_TestFlag(g_SceneFlags, 31) && x < TO_COORD_HALF(44) && (u32)((y >> 16) - 0x26) < 4) {
+        if (g_GameCellType == 3 && !SYS_TestFlag(g_SceneFlags, 31) && x < TO_COORD_HALF(44) && (u32)(FIX_INT(y) - 0x26) < 4) {
             Game_SetScriptActive();
             SND_SeqStop(0, 0);
             SND_BGMRequest(0x9F);
@@ -159,21 +159,21 @@ MATCH s32 func_801FB84C(s32 x, s32 y) {
             g_ScenarioState.step     = 10;
         }
     }
-    if (LOHU(g_GameAreaId) == AREA_ID_CAER_XHAN_LIFT_AREA && g_GameCellType == 0 && !SYS_TestFlag(g_SceneFlags, 17) && (y >> 16) == 0x1C && (u32)((x >> 16) - 0x12) < 3) {
+    if (LOHU(g_GameAreaId) == AREA_ID_CAER_XHAN_LIFT_AREA && g_GameCellType == 0 && !SYS_TestFlag(g_SceneFlags, 17) && FIX_INT(y) == 0x1C && (u32)(FIX_INT(x) - 0x12) < 3) {
         Game_SetScriptActive();
         g_ScenarioState.state_04 = 4;
         g_ScenarioState.step     = 10;
         return 1;
     }
     if (LOHU(g_GameAreaId) == AREA_ID_EDEN_TEEPO_FIGHT && g_GameCellType == 0) {
-        if (!SYS_TestFlag(g_SceneFlags, 19) && x < TO_COORD_HALF(11) && (u32)((y >> 16) - 0x3F) < 2) {
+        if (!SYS_TestFlag(g_SceneFlags, 19) && x < TO_COORD_HALF(11) && (u32)(FIX_INT(y) - 0x3F) < 2) {
             Game_SetScriptActive();
             g_ScenarioState.state_04 = 6;
             g_ScenarioState.step     = 10;
         }
     }
     if (LOHU(g_GameAreaId) == AREA_ID_DESERT_CAMP_FIRST && g_GameCellType == 0) {
-        if ((u32)((x >> 16) - 0x1D) < 5 && (u32)((y >> 16) - 0x14) < 2 && SYS_TestFlag(g_SceneFlags, 8) && !SYS_TestFlag(g_SceneFlags, 9)) {
+        if ((u32)(FIX_INT(x) - 0x1D) < 5 && (u32)(FIX_INT(y) - 0x14) < 2 && SYS_TestFlag(g_SceneFlags, 8) && !SYS_TestFlag(g_SceneFlags, 9)) {
             Game_SetScriptActive();
             g_ScenarioState.state_04 = 2;
             g_ScenarioState.step     = 0x1D;

@@ -8,8 +8,8 @@ MATCH s32 func_801A1ED8(s32 x, s32 y, s32 route, s32 unused) {
 
     switch (route & BYTE_MASK) {
         case FACING_UP: {
-            s32 col = x >> 16;
-            s32 row = (y >> 16) & HALF_MASK;
+            s32 col = FIX_INT(x);
+            s32 row = FIX_INT(y) & HALF_MASK;
 
             sum = AREA_CELL_BLOCKED(col & HALF_MASK, row);
             if (x & HALF_MASK) {
@@ -21,8 +21,8 @@ MATCH s32 func_801A1ED8(s32 x, s32 y, s32 route, s32 unused) {
         }
         case FACING_DOWN:
             if (y & HALF_MASK) {
-                s32 col = x >> 16;
-                s32 row = ((y >> 16) + 1) & HALF_MASK;
+                s32 col = FIX_INT(x);
+                s32 row = (FIX_INT(y) + 1) & HALF_MASK;
 
                 sum = AREA_CELL_BLOCKED(col & HALF_MASK, row);
                 if (x & HALF_MASK) {
@@ -31,8 +31,8 @@ MATCH s32 func_801A1ED8(s32 x, s32 y, s32 route, s32 unused) {
                     sum += func_801A223C(x + COORD_HALF, y);
                 }
             } else {
-                s32 col = x >> 16;
-                s32 row = (y >> 16) & HALF_MASK;
+                s32 col = FIX_INT(x);
+                s32 row = FIX_INT(y) & HALF_MASK;
 
                 sum = AREA_CELL_BLOCKED(col & HALF_MASK, row);
                 if (x & HALF_MASK) {
@@ -43,8 +43,8 @@ MATCH s32 func_801A1ED8(s32 x, s32 y, s32 route, s32 unused) {
             }
             break;
         case FACING_LEFT: {
-            u16 column = x >> 16;
-            s32 row    = y >> 16;
+            u16 column = FIX_INT(x);
+            s32 row    = FIX_INT(y);
 
             sum = AREA_CELL_BLOCKED(column, row & HALF_MASK);
             if (y & HALF_MASK) {
@@ -56,8 +56,8 @@ MATCH s32 func_801A1ED8(s32 x, s32 y, s32 route, s32 unused) {
         }
         case FACING_RIGHT:
             if (x & HALF_MASK) {
-                u16 column = ((x >> 16) + 1) & HALF_MASK;
-                s32 row    = y >> 16;
+                u16 column = (FIX_INT(x) + 1) & HALF_MASK;
+                s32 row    = FIX_INT(y);
 
                 sum = AREA_CELL_BLOCKED(column, row & HALF_MASK);
                 if (y & HALF_MASK) {
@@ -66,8 +66,8 @@ MATCH s32 func_801A1ED8(s32 x, s32 y, s32 route, s32 unused) {
                     sum += func_801A223C(x, y + COORD_HALF);
                 }
             } else {
-                u16 column = x >> 16;
-                s32 row    = y >> 16;
+                u16 column = FIX_INT(x);
+                s32 row    = FIX_INT(y);
 
                 sum = AREA_CELL_BLOCKED(column, row & HALF_MASK);
                 if (y & HALF_MASK) {

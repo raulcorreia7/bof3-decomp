@@ -46,7 +46,7 @@ MATCH void func_80158940(void* obj) {
         for (; j < 3; flag += sizeof(PartyMember), marker += sizeof(PartyMember), j++) {
             point_x = g_Game.members[j].pos.x.fixed + 0x8000;
             point_y = g_Game.members[j].pos.y.fixed + 0x8000;
-            if ((point_x >> 16) >= x && (point_x >> 16) < width + x && (point_y >> 16) >= y && (point_y >> 16) < height + y) {
+            if (FIX_INT(point_x) >= x && FIX_INT(point_x) < width + x && FIX_INT(point_y) >= y && FIX_INT(point_y) < height + y) {
                 if (cursor->rect & 1) {
                     *marker |= 1;
                     *flag = 4;
@@ -58,7 +58,7 @@ MATCH void func_80158940(void* obj) {
         }
         point_x = g_Game.base_x.fixed + 0x8000;
         point_y = g_Game.base_y.fixed + 0x8000;
-        if ((point_x >> 16) >= x && (point_x >> 16) < width + x && (point_y >> 16) >= y && (point_y >> 16) < height + y) {
+        if (FIX_INT(point_x) >= x && FIX_INT(point_x) < width + x && FIX_INT(point_y) >= y && FIX_INT(point_y) < height + y) {
             if (cursor->rect & 1) {
                 g_Game.unk_3E7 |= 1;
             } else {

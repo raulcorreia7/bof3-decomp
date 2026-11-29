@@ -45,7 +45,7 @@ MATCH s32 func_801F4140(s32 x, s32 y) {
         func_801F4510(5);
         return 0;
     }
-    if ((u32)((x >> 16) - 17) < 2 && (u32)((y >> 16) - 183) < 2 && !SYS_TestFlag(g_SceneEventFlags, 40)) {
+    if ((u32)(FIX_INT(x) - 17) < 2 && (u32)(FIX_INT(y) - 183) < 2 && !SYS_TestFlag(g_SceneEventFlags, 40)) {
         Game_SetScriptActive();
         g_SceneEventMode = 17;
         g_SceneEventStep = 20;

@@ -555,7 +555,7 @@ MATCH s32 func_801FD780(s32 x, s32 y) {
             g_ScenarioState.state_04 = 0xC;
             return 1;
         }
-        if (!SYS_TestFlag(g_SceneFlags, 0x13) && x == TO_COORD_HALF(13) && (u32)((y >> 16) - 3) < 2) {
+        if (!SYS_TestFlag(g_SceneFlags, 0x13) && x == TO_COORD_HALF(13) && (u32)(FIX_INT(y) - 3) < 2) {
             g_ScriptVars[0]          = 0x25;
             g_ScenarioState.step     = 0;
             g_ScenarioState.state_04 = 0xD;
