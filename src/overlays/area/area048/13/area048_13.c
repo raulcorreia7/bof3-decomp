@@ -1,0 +1,557 @@
+/* area048: one source file; the bytes show no boundary inside this image. */
+#include "area048_13.h"
+
+MATCH s32 func_801F2C04(void) {
+    SYS_DISPATCH_BYTE(D_801F4D68, SELF(Actor)->header.mode);
+}
+
+MATCH void func_801F2C48(void) {
+    Actor* work;
+    u8     step;
+
+    if (!SYS_TestFlag(g_SceneEventFlags, 13)) {
+        work = SELF(Actor);
+        step = 2;
+    } else {
+        work = SELF(Actor);
+        step = 1;
+    }
+    work->header.mode = step;
+    work              = SELF(Actor);
+    work->pos.z.fixed = TO_COORD(256);
+}
+
+MATCH void func_801F2CA4(void) {
+    s32 value;
+
+    SELF(Actor)->unk_06  = 1;
+    SELF(Actor)->vel.x   = 6324224;
+    SELF(Actor)->unk_18  = 0x6B8000;
+    SELF(Actor)->unk_1C  = 0x118000;
+    SELF(Actor)->vel.y   = 1146880;
+    value                = (Area_HeightSample(SELF(Actor)->vel.x, 0x118000) << 0x10) + 0x01000000;
+    SELF(Actor)->gravity = value;
+    SELF(Actor)->vel.z   = value;
+    func_801F302C(&SELF(Actor)->vel.x, &SELF(Actor)->unk_18, SELF(Actor));
+    func_801F2EC0();
+    if (SYS_TestFlag(g_SceneEventFlags, 13) == 0) {
+        SELF(Actor)->header.mode = 2;
+    }
+}
+
+MATCH void func_801F2D64(void) {
+    s32 top;
+
+    SELF(Actor)->unk_06  = 0;
+    SELF(Actor)->vel.x   = TO_COORD_HALF(96);
+    SELF(Actor)->unk_18  = TO_COORD_HALF(107);
+    SELF(Actor)->unk_1C  = TO_COORD_HALF(13);
+    SELF(Actor)->vel.y   = TO_COORD_HALF(13);
+    top                  = TO_COORD(Area_HeightSample(SELF(Actor)->vel.x, TO_COORD_HALF(13)) + 0x100);
+    SELF(Actor)->gravity = top;
+    SELF(Actor)->vel.z   = top;
+    func_801F302C(&SELF(Actor)->vel.x, &SELF(Actor)->unk_18, SELF(Actor));
+    func_801F2EC0();
+
+    SELF(Actor)->unk_06  = 2;
+    SELF(Actor)->vel.x   = TO_COORD_HALF(96);
+    SELF(Actor)->unk_18  = TO_COORD_HALF(107);
+    SELF(Actor)->unk_1C  = TO_COORD_HALF(21);
+    SELF(Actor)->vel.y   = TO_COORD_HALF(21);
+    top                  = TO_COORD(Area_HeightSample(SELF(Actor)->vel.x, TO_COORD_HALF(21)) + 0x100);
+    SELF(Actor)->gravity = top;
+    SELF(Actor)->vel.z   = top;
+    func_801F302C(&SELF(Actor)->vel.x, &SELF(Actor)->unk_18, SELF(Actor));
+    func_801F2EC0();
+
+    if (SYS_TestFlag(g_SceneEventFlags, 13) != 0) {
+        SELF(Actor)->header.mode = 1;
+    }
+}
+
+/* func_801F2EA0 */
+MATCH void Area_ClearActor(void) {
+    Actor_Clear();
+}
+
+/* Probe ten cells at the row's height and turn the member standing in one toward the probe. */
+MATCH void func_801F2EC0(void) {
+    u8 i;
+    u8 index;
+
+    for (i = 0; i < 10u; i++) {
+        SELF(Actor)->pos.x.fixed = TO_COORD(i + 97) | COORD_HALF;
+        SELF(Actor)->pos.y.fixed = TO_COORD(D_801F4D78[SELF(Actor)->unk_06 * 2]);
+        index                    = Game_GetPartySize(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0);
+        if (index == GAME_NONE) {
+            continue;
+        }
+        if ((g_Game.walk_flags & (AREA_WALK_TRANSITION | AREA_WALK_LEADER_SWITCH_ACTIVE)) != 0) {
+            continue;
+        }
+        if (g_GameStateIndex != GAME_REQUEST_IDLE) {
+            continue;
+        }
+        if (SELF(Actor)->pos.y.fixed - g_Game.members[index].pos.y.fixed <= 0) {
+            g_Game.members[index].facing = FACING_UP;
+        } else {
+            g_Game.members[index].facing = FACING_DOWN;
+        }
+        if (g_Game.members[index].header.mode == 1) {
+            func_8015C214(index, D_801F4D79[SELF(Actor)->unk_06 * 2]);
+        }
+    }
+}
+
+MATCH void func_801F302C(s32* first, s32* second, Actor* task) {
+    LINE_F2* line;
+    u16      size[2];
+    u16      scale[2];
+    MATRIX   camera;
+    s32      angle;
+    u16      angle1;
+    u16      angle2;
+    s16      radius1;
+    s16      radius2;
+
+    GFX_AddDitheredDrawMode(3, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
+    Camera_SetMatrix(&camera);
+    line = (LINE_F2*)g_GfxPrimCursor;
+    SetLineF2(line);
+    SetSemiTrans(line, 0);
+    Camera_ProjectPoint(first, (DVECTOR*)&line->x0);
+    Camera_ProjectPoint(second, (DVECTOR*)&line->x1);
+    setRGB0(line, D_801F4D5C[SELF(Actor)->unk_06 * 3], D_801F4D5D[SELF(Actor)->unk_06 * 3], D_801F4D5E[SELF(Actor)->unk_06 * 3]);
+    GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(LINE_F2));
+    angle   = ratan2(line->y1 - line->y0, line->x1 - line->x0);
+    size[0] = 64;
+    size[1] = 0;
+    Game_ProjectWorldPoint(first, size, scale);
+    angle1  = angle + ANGLE_90;
+    radius1 = scale[0] + (g_FrameCount & 1);
+    func_801F3274(line->x0, line->y0, radius1, angle1);
+    Game_ProjectWorldPoint(second, size, scale);
+    angle2  = angle + ANGLE_270;
+    radius2 = scale[0] + (g_FrameCount & 1);
+    func_801F3274(line->x1, line->y1, radius2, angle2);
+    func_801F3434(line->x0, line->y0, radius1, angle1, line->x1, line->y1, radius2, angle2);
+}
+
+MATCH void func_801F3274(s32 x, s32 y, s16 radius, u16 angle) {
+    POLY_G3* prim;
+    u8       i;
+
+    AREA_DRAW_TRIANGLE_FAN(x, y, radius, angle, D_801F4D5C, D_801F4D5D, D_801F4D5E);
+}
+
+/* Draws the two-quad ring segment between two circles in the task colour row. */
+MATCH void func_801F3434(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
+    POLY_G4* prim;
+
+    prim = (POLY_G4*)g_GfxPrimCursor;
+    SetPolyG4(prim);
+    SetSemiTrans(prim, 1);
+    setXY4(prim, x1, y1, x2, y2, x1 + FIXED_MUL(radius1, rcos(angle1)), y1 + FIXED_MUL(radius1, rsin(angle1)), x2 + FIXED_MUL(radius2, rcos(angle2 + ANGLE_180)),
+           y2 + FIXED_MUL(radius2, rsin(angle2 + ANGLE_180)));
+    setRGB0(prim, D_801F4D5C[SELF(Actor)->unk_06 * 3], D_801F4D5D[SELF(Actor)->unk_06 * 3], D_801F4D5E[SELF(Actor)->unk_06 * 3]);
+    setRGB1(prim, D_801F4D5C[(s16)(SELF(Actor)->unk_06 * 3)], D_801F4D5D[(s16)(SELF(Actor)->unk_06 * 3)], D_801F4D5E[(s16)(SELF(Actor)->unk_06 * 3)]);
+    setRGB2(prim, 0, 0, 0);
+    setRGB3(prim, 0, 0, 0);
+    GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_G4));
+    prim++;
+    memcpy(prim, prim - 1, sizeof(POLY_G4));
+    prim->x2 = x1 + FIXED_MUL(radius1, rcos(angle1 + ANGLE_180));
+    prim->y2 = y1 + FIXED_MUL(radius1, rsin(angle1 + ANGLE_180));
+    prim->x3 = x2 + FIXED_MUL(radius2, rcos(angle2));
+    prim->y3 = y2 + FIXED_MUL(radius2, rsin(angle2));
+    GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_G4));
+}
+
+MATCH void func_801F37B0(void) {
+    SYS_DISPATCH_BYTE(D_801F4D80, SELF(Actor)->header.step);
+}
+
+MATCH void func_801F37F4(void) {
+    func_801F3AE4(0, 0x858000, 0);
+    func_801F3AE4(0x800, 0x878000, 1);
+    if (g_AreaSceneMode != 0) {
+        SELF(Actor)->header.step++;
+        SELF(Actor)->timer = 0;
+    }
+}
+
+MATCH void func_801F3874(void) {
+    u8 timer;
+
+    timer = SELF(Actor)->timer;
+    func_801F3AE4(timer << 4, 0x858000, (timer >= 49U) << 4);
+    timer = SELF(Actor)->timer;
+    func_801F3AE4((timer + 128) * 16, 0x878000, timer >= 49U ? 0x11 : 1);
+    SELF(Actor)->timer += 1;
+    if (SELF(Actor)->timer >= 65U) {
+        SELF(Actor)->header.step += 1;
+        SELF(Actor)->timer = 0;
+    }
+}
+
+MATCH s32 func_801F3944(void) {
+    func_801F3AE4(0x400, 0x858000, 0x10);
+    func_801F3AE4(0xC00, 0x878000, 0x11);
+    SELF(Actor)->timer += 1;
+    if (SELF(Actor)->timer >= 5U) {
+        SELF(Actor)->header.step += 1;
+        SELF(Actor)->timer = 0;
+    }
+}
+
+MATCH void func_801F39E0(void) {
+    func_801F3AE4(0x400, 0x858000 - (SELF(Actor)->timer << 12), 0x10);
+    func_801F3AE4(0xC00, (SELF(Actor)->timer << 12) + 0x878000, 0x11);
+    SELF(Actor)->timer += 1;
+    if (SELF(Actor)->timer >= 17U) {
+        SELF(Actor)->header.step += 1;
+        SELF(Actor)->timer = 0;
+    }
+}
+
+MATCH void func_801F3AA4(void) {
+    func_801F3AE4(0x400, 0x848000, 0x10);
+    func_801F3AE4(0xC00, 0x888000, 0x11);
+}
+
+/* Draws the eight corner quads of the table turned by angle at pos; bit 0 of variant picks each quad's tile. */
+MATCH void func_801F3AE4(u16 angle, s32 pos, s32 variant) {
+    SVECTOR   trans;
+    SVECTOR   rot;
+    MATRIX    matrix;
+    long      flag;
+    long      depth;
+    POLY_FT4* prim;
+    u32       word;
+    s32       i;
+    s32       j;
+
+    trans.vx = (pos >> 9) - 0x4000;
+    trans.vy = -0x3A40;
+    rot.vx = rot.vy = 0;
+    rot.vz          = angle;
+    trans.vz        = -0x80;
+    PushMatrix();
+    RotTransMatrix(&trans, matrix, &flag);
+    Camera_SetModelMatrix(&rot, &matrix);
+    for (i = 0; i < 8; i++) {
+        prim = (POLY_FT4*)g_GfxPrimCursor;
+        SetPolyFT4(prim);
+        SetShadeTex(prim, 0);
+        if (D_801F4DF4[i][variant & 1] != 0) {
+            for (j = 0; j < 4; j++) {
+                g_ScratchPadVectors[j].vx = D_801F4D94[i][j][0] * 128;
+                g_ScratchPadVectors[j].vy = D_801F4D94[i][j][1] * 128;
+                g_ScratchPadVectors[j].vz = -(D_801F4D94[i][j][2] * 320);
+            }
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                          &depth, &flag);
+            word = D_801F4DF4[i][variant & 1];
+            if ((word & 0xF80000) == 0) {
+                word |= (((angle >> 5) & 0x38) + 0x50) << 16;
+            }
+            Area_ApplyTileToQuad(word, prim, 1);
+            Area_CellAddPrim(pos, 0xB8000, D_801F4E34[i][variant & 1][variant >> 4], sizeof(POLY_FT4));
+        }
+    }
+    PopMatrix();
+}
+
+MATCH void func_801F3D60(void) {
+    SYS_DISPATCH_BYTE(D_801F4E54, SELF(Actor)->header.step);
+}
+
+MATCH void func_801F3DA4(void) {
+    SELF(Actor)->timer = 0;
+    if (COORD_INT(SELF(Actor)->pos.x) == 0 && SYS_TestFlag(g_SceneEventFlags, 13) != 0) {
+        func_801F41F0(0, 3);
+        SELF(Actor)->header.step = 3;
+    } else {
+        func_801F41F0(COORD_INT(SELF(Actor)->pos.x), 0);
+        SELF(Actor)->header.step = 1;
+    }
+}
+
+MATCH void func_801F3E38(void) {
+    if (((COORD_INT(SELF(Actor)->pos.x) == 0) && (SYS_TestFlag(g_SceneEventFlags, 13) != 0)) || ((COORD_INT(SELF(Actor)->pos.x) != 0) && (D_8014686B != 0))) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x0D));
+        SELF(Actor)->timer = 0;
+        SELF(Actor)->header.step += 1;
+    }
+}
+
+MATCH void func_801F3EE4(void) {
+    func_801F41F0(COORD_INT(SELF(Actor)->pos.x), D_801F4E6C[SELF(Actor)->timer >> 1]);
+    SELF(Actor)->timer++;
+    if (SELF(Actor)->timer >= 5) {
+        SELF(Actor)->timer = 0;
+        SELF(Actor)->header.step++;
+    }
+    func_801F4258(COORD_INT(SELF(Actor)->pos.x));
+}
+
+MATCH void func_801F3F98(void) {
+    if (((COORD_INT(SELF(Actor)->pos.x) == 0) && (SYS_TestFlag(g_SceneEventFlags, 13) == 0)) || ((COORD_INT(SELF(Actor)->pos.x) != 0) && (D_8014686B == 0))) {
+        SELF(Actor)->timer = 0;
+        SELF(Actor)->header.step += 1;
+    }
+    SELF(Actor)->timer += 1;
+    if (SELF(Actor)->timer >= 65U) {
+        SELF(Actor)->timer = 0;
+        if (RANDOM_MASK(1)) {
+            SELF(Actor)->header.step = 5;
+        }
+    }
+    func_801F4258(COORD_INT(SELF(Actor)->pos.x));
+}
+
+MATCH void func_801F40B4(void) {
+    func_801F41F0(COORD_INT(SELF(Actor)->pos.x), D_801F4E70[(u8)(SELF(Actor)->timer / 3)]);
+    SELF(Actor)->timer++;
+    if (SELF(Actor)->timer >= 4) {
+        SELF(Actor)->header.step = 1;
+    }
+}
+
+MATCH void func_801F4148(void) {
+    func_801F41F0(COORD_INT(SELF(Actor)->pos.x), D_801F4E74[SELF(Actor)->timer >> 1]);
+    SELF(Actor)->timer++;
+    if (SELF(Actor)->timer >= 7) {
+        SELF(Actor)->timer       = 0;
+        SELF(Actor)->header.step = 3;
+    }
+    func_801F4258(COORD_INT(SELF(Actor)->pos.x));
+}
+
+MATCH void func_801F41F0(s32 page, s32 column) {
+    RECT rect;
+    s32  base;
+
+    rect.x = (column + 1) * 8;
+    base   = (page << 6) + 0x240;
+    rect.x += base;
+    rect.y = 352;
+    setWH(&rect, 8, 0x78);
+    SetDrawMove((DR_MOVE*)g_GfxPrimCursor, &rect, base, 0x160);
+    GFX_AddPrim(GFX_LAYER_FIELD_SCENE, sizeof(DR_MOVE));
+}
+
+/* Draws the ground patch at one cell as four Gouraud triangles: the projected centre is the shared
+ * vertex and the rim is a diamond whose extent follows the mode's radius byte and the camera angle. */
+MATCH void func_801F4258(s32 mode) {
+    POLY_G3* prim;
+    s16*     screen;
+    s16*     screen_loop;
+    long     p;
+    long     flag;
+    s32      depth;
+    s32      cell_x;
+    s32      cell_y;
+    s32      offset;
+    s32      radius;
+    s32      sway;
+    s32      i;
+
+    g_ScratchPadVectors[0].vx = (D_801F4E78[mode] - 0x80) << 7;
+    g_ScratchPadVectors[0].vy = (D_801F4E7C[mode] - 0x80) << 7;
+    g_ScratchPadVectors[0].vz = -(D_801F4E80[mode] << 3);
+    cell_x                    = D_801F4E78[mode] << 16;
+    cell_y                    = D_801F4E7C[mode] << 16;
+    depth                     = RotTransPers(g_ScratchPadVectors, (long*)D_1F800034, &p, &flag);
+    if (((u32)((u16)D_1F800034[0] + 0x3C) & HALF_MASK) >= 0x1B9) {
+        return;
+    }
+    if (((u32)((u16)D_1F800034[1] + 0x96) & HALF_MASK) >= 0x1C3) {
+        return;
+    }
+    if (depth == 0) {
+        return;
+    }
+    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), 0);
+    Area_CellAddPrim(cell_x, cell_y, 1, sizeof(DR_MODE));
+    screen                    = D_1F800034;
+    g_ScratchPadVectors[2].vx = screen[0];
+    g_ScratchPadVectors[0].vx = screen[0];
+    offset                    = 1125 * D_801F4E84[mode] / depth;
+    g_ScratchPadVectors[1].vx = screen[0] + offset;
+    offset                    = 1125 * D_801F4E84[mode] / depth;
+    g_ScratchPadVectors[3].vx = screen[0] - offset;
+    g_ScratchPadVectors[3].vy = screen[1];
+    g_ScratchPadVectors[1].vy = screen[1];
+    sway                      = (D_801F4E84[mode] * rsin(g_AreaCameraAngle.vx)) >> 13;
+    radius                    = D_801F4E84[mode] + ABS(sway);
+    offset                    = 1125 * radius / depth;
+    g_ScratchPadVectors[2].vy = screen[1] + offset;
+    sway                      = (D_801F4E84[mode] * rsin(g_AreaCameraAngle.vx)) >> 13;
+    radius                    = D_801F4E84[mode] + ABS(sway);
+    offset                    = 1125 * radius / depth;
+    g_ScratchPadVectors[0].vy = screen[1] - offset;
+    screen_loop               = screen;
+    for (i = 0; i < 4; i++) {
+        prim = (POLY_G3*)g_GfxPrimCursor;
+        SetPolyG3(prim);
+        SetSemiTrans(prim, 1);
+        setXY0(prim, screen_loop[0], screen_loop[1]);
+        prim->x1 = g_ScratchPadVectors[i].vx;
+        prim->y1 = g_ScratchPadVectors[i].vy;
+        prim->x2 = g_ScratchPadVectors[(i + 1) & 3].vx;
+        /* FAKE: Keep the second corner y store before the color fields. */
+        do {
+            prim->y2 = g_ScratchPadVectors[(i + 1) & 3].vy;
+            ;
+        } while (0);
+        prim->r0 = (((D_8014686B << 4) + 0x10) * mode) | (mode == 0 ? 0x50 : 0);
+        prim->g0 = ((D_8014686B << 4) + 0x10) * mode;
+        prim->b0 = (mode == 0 ? 0x50 : 0);
+        /* Retail clears each remaining G3 color triplet from b to r. */
+        prim->b2 = 0;
+        prim->g2 = 0;
+        prim->r2 = 0;
+        prim->b1 = 0;
+        prim->g1 = 0;
+        prim->r1 = 0;
+        Area_CellAddPrim(cell_x, cell_y, 1, sizeof(POLY_G3));
+    }
+    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), 0);
+    Area_CellAddPrim(cell_x, cell_y, 1, sizeof(DR_MODE));
+}
+
+MATCH void func_801F4790(void) {
+    MESSAGE_REQUEST_CLEAR();
+    if (!(g_UIMessageChoice & 0x1)) {
+        g_ScriptVars[0] = 0xB;
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x05));
+    } else {
+        g_ScriptVars[0] = 1;
+        Game_ClearScriptActive();
+        g_ScenarioState.state_04 = 0;
+        g_ScenarioState.step     = 0;
+    }
+}
+
+MATCH void func_801F4804(void) {
+    g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
+    if (g_CharSlot[g_Game.members[0].chr.character_id] == 1) {
+        SYS_ToggleFlag(g_SceneEventFlags, 13);
+    }
+}
+
+MATCH void func_801F4864(void) {
+    u8* counter;
+
+    g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
+    if (g_CharSlot[g_Game.members[0].chr.character_id] == 1) {
+        counter = &D_8014686B;
+        if (*counter < 8U) {
+            *counter += 1;
+        }
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x0D));
+    }
+}
+
+MATCH void func_801F48DC(void) {
+    Area_StartScriptedMove(FACING_DOWN);
+}
+
+MATCH void func_801F49C8(void) {
+    Area_StartScriptedMove(FACING_UP);
+}
+
+MATCH void func_801F4AB4(void) {
+    switch (D_8014686B) {
+        case 8:
+            g_CurrentActor->unk_77 = 8;
+            break;
+        case 6:
+            g_CurrentActor->unk_77 = 7;
+            break;
+        case 2:
+            g_CurrentActor->unk_77 = 6;
+            break;
+        default:
+            g_CurrentActor->unk_77 = 9;
+            break;
+    }
+    g_CurrentActor->unk_7E = 0xFFFE;
+}
+
+MATCH void func_801F4B40(void) {
+    u8* flags;
+    u8  value;
+
+    flags      = &g_ActorTurnRamps[1].flags;
+    value      = *flags;
+    D_8014686B = 0;
+    *flags     = value | 0x1;
+}
+
+MATCH void func_801F4B60(void) {
+    u8* selector;
+    u32 cue;
+
+    selector = &g_SceneEventState.selection;
+    if (*selector == 1) {
+        switch (D_8014686B) {
+            case 8:
+                cue = 1;
+                break;
+            case 6:
+                cue = 7;
+                break;
+            case 2:
+                cue = 6;
+                break;
+            default:
+                cue = 8;
+                break;
+        }
+        Scene_SetupParty(cue);
+    } else {
+        if (*selector == 0) {
+            Scene_SetupParty(0);
+        }
+        if (*selector == 2) {
+            Scene_SetupParty(2);
+        }
+    }
+    Game_ClearScriptActive();
+    g_SceneEventState.mode      = 0;
+    g_SceneEventState.step      = 0;
+    g_SceneEventState.selection = 0;
+}
+
+MATCH s32 func_801F4C28(s32 x, s32 y) {
+    if (FIX_INT(x) == 0x17 && (u32)(FIX_INT(y) - 0xD) < 2) {
+        g_SceneEventState.mode      = 3;
+        g_SceneEventState.selection = 0;
+        Game_SetScriptActive();
+    }
+
+    if (FIX_INT(y) == 6 || y == 360448) {
+        if ((u32)(FIX_INT(x) - 0xC) < 2) {
+            g_SceneEventState.mode      = 3;
+            g_SceneEventState.selection = 1;
+            Game_SetScriptActive();
+        }
+    }
+
+    if (FIX_INT(y) == 0xB || y == 688128) {
+        if ((u32)(FIX_INT(x) - 0x13) < 2) {
+            g_SceneEventState.mode      = 3;
+            g_SceneEventState.selection = 2;
+            Game_SetScriptActive();
+        }
+    }
+    return 0;
+}
+
+MATCH void func_801F4D2C(void) {
+    if (g_GameCellType == 5) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
+    }
+}
