@@ -2,7 +2,8 @@
 #include "scena00_00.h"
 #include "area/map.h"
 
-MATCH void func_801FB204(void) {
+/* func_801FB204 */
+MATCH void Scene_DaunaMineAdultPart1Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {
@@ -106,7 +107,8 @@ MATCH void func_801FB204(void) {
     }
 }
 
-MATCH void func_801FB620(void) {
+/* func_801FB620 */
+MATCH void Scene_DaunaMineAdultPart2Run(void) {
     volatile u8* state;
 
     state = &g_ScenarioState.step;
@@ -118,7 +120,8 @@ MATCH void func_801FB620(void) {
     }
 }
 
-MATCH void func_801FB67C(void) {
+/* func_801FB67C */
+MATCH void Scene_DaunaMineAdultPart3Run(void) {
     u8* state;
 
     state = &g_ScenarioState.step;
@@ -147,7 +150,8 @@ MATCH void func_801FB67C(void) {
  * spreading the turn over `duration` times the route's base frame count;
  * returns nonzero until it completes. */
 
-MATCH void func_801FB744(void) {
+/* func_801FB744 */
+MATCH void Scene_DaunaMineAdultPart4Run(void) {
     u8* state;
 
     state = &g_ScenarioState.step;

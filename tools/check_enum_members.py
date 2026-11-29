@@ -6,9 +6,10 @@ keeps a fixed-width integer, and an anonymous enum names its values.
 """
 
 import re
-import subprocess
 import sys
 from pathlib import Path
+
+from bof3.adapters.git import ls_files
 
 COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
 ENUM_DEF = re.compile(
@@ -18,10 +19,9 @@ AGGREGATE = re.compile(r"\b(?:struct|union)\s*\w*\s*\{")
 
 
 def tracked():
-    out = subprocess.check_output(["git", "ls-files", "include", "src"], text=True)
     return [
         f
-        for f in out.split("\n")
+        for f in ls_files("include", "src")
         if f.endswith((".c", ".h")) and not f.startswith("include/psyq/")
     ]
 

@@ -7,7 +7,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 /* Step script: party lines, a field actor for Ryu in the party, then scripted battle 0x1C. */
-MATCH void func_801FB30C(void) {
+/* func_801FB30C */
+MATCH void Scene_Battle28Part1Run(void) {
     u8 i;
 
     switch (g_ScenarioState.step) {
@@ -212,7 +213,8 @@ MATCH void func_801FBC88(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FBD88(void) {
+/* func_801FBD88 */
+MATCH void Scene_Battle28Part2Run(void) {
     SpawnedActor* actor;
     u8            slot;
     u8            i;

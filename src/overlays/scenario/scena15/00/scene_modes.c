@@ -1130,7 +1130,8 @@ MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(D_801FE678, g_ScenarioState.state_04);
 }
 
-MATCH void func_801FA9D4(void) {
+/* func_801FA9D4 */
+MATCH void Scene_ModeIdle(void) {
 }
 
 #if BOF3_USE_ASM

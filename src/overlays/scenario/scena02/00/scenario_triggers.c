@@ -527,7 +527,8 @@ MATCH void Scene_Scenario2DispatchActor(void* record) {
 MATCH void func_801FD0C4(void) {
 }
 
-MATCH void func_801FD0CC(void) {
+/* func_801FD0CC */
+MATCH void Scene_CedarWoodsHouseBeginAtStep7(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 7;
     g_ScriptVars[1]          = 0;
@@ -535,7 +536,8 @@ MATCH void func_801FD0CC(void) {
     g_ScenarioState.state_04 = 11;
 }
 
-MATCH void func_801FD114(void) {
+/* func_801FD114 */
+MATCH void Scene_CedarWoodsHouseBeginAtStep2(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 2;
     g_ScriptVars[1]          = 0;
@@ -546,7 +548,8 @@ MATCH void func_801FD114(void) {
 MATCH void func_801FD15C(void) {
 }
 
-MATCH void func_801FD164(void) {
+/* func_801FD164 */
+MATCH void Scene_ManorCourtyardPart3BeginAtStep5(void) {
     if (SYS_TestFlag(g_SceneFlags, 5) == 0) {
         g_GameFlags ^= 0x36;
         Game_SetScriptActive();
@@ -557,7 +560,8 @@ MATCH void func_801FD164(void) {
     }
 }
 
-MATCH void func_801FD1DC(void) {
+/* func_801FD1DC */
+MATCH void Scene_ManorCourtyardPart3BeginAtStep7(void) {
     if (SYS_TestFlag(g_SceneFlags, 5) == 0) {
         g_GameFlags ^= 0x36;
         Game_SetScriptActive();
@@ -597,7 +601,8 @@ MATCH void func_801FD2E0(void) {
     g_ScenarioState.state_04 = 7;
 }
 
-MATCH void func_801FD330(void) {
+/* func_801FD330 */
+MATCH void Scene_CedarWoodsHouseBegin(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -605,7 +610,8 @@ MATCH void func_801FD330(void) {
     g_ScenarioState.state_04 = 11;
 }
 
-MATCH void func_801FD374(void) {
+/* func_801FD374 */
+MATCH void Scene_CedarWoodsHouseBeginAtStep5(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 5;
     g_ScriptVars[1]          = 0;
@@ -613,7 +619,8 @@ MATCH void func_801FD374(void) {
     g_ScenarioState.state_04 = 11;
 }
 
-MATCH void func_801FD3BC(void) {
+/* func_801FD3BC */
+MATCH void Scene_ManorCourtyardPart1BeginAtStep20(void) {
     Game_SetScriptActive();
     g_ScriptVars[0]          = 20;
     g_ScenarioState.step     = 20;
@@ -622,7 +629,8 @@ MATCH void func_801FD3BC(void) {
     g_ScenarioState.state_04 = 2;
 }
 
-MATCH void func_801FD40C(void) {
+/* func_801FD40C */
+MATCH void Scene_ManorCutsceneBegin(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -630,14 +638,16 @@ MATCH void func_801FD40C(void) {
     g_ScenarioState.state_04 = 15;
 }
 
-MATCH void func_801FD450(void) {
+/* func_801FD450 */
+MATCH void Scene_ManorRoofBeginAtStep15(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 0xF;
     g_ScenarioState.state_04 = 0x10;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
 }
 
-MATCH void func_801FD490(void) {
+/* func_801FD490 */
+MATCH void Scene_BalioSunderPart2Begin(void) {
     Game_SetScriptActive();
     SCRIPT_VARS_CLEAR_ALL();
     g_ScenarioState.step     = 0;
@@ -647,7 +657,8 @@ MATCH void func_801FD490(void) {
 MATCH void func_801FD4E4(void) {
 }
 
-MATCH void func_801FD4EC(void) {
+/* func_801FD4EC */
+MATCH void Scene_ManorCourtyardPart1BeginAtStep30(void) {
     Game_SetScriptActive();
     g_ScenarioState.step = 0x1e;
     SCRIPT_VARS_CLEAR_EXCEPT_CHOICE();

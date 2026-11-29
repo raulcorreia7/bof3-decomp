@@ -5,7 +5,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F7C6C(void) {
+/* func_801F7C6C */
+MATCH void Scene_RhapalaDockPart1Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {
@@ -125,7 +126,8 @@ MATCH void func_801F7C6C(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F8188(void) {
+/* func_801F8188 */
+MATCH void Scene_RhapalaDockPart2Run(void) {
     u8  slot;
     u8* char_slots;
 
@@ -291,7 +293,8 @@ MATCH void func_801F8188(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F8B50(void) {
+/* func_801F8B50 */
+MATCH void Scene_RhapalaDockPart3Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             SCENARIO_MESSAGE_WAIT(MSG_SCENA06_013, 1);
@@ -393,7 +396,8 @@ MATCH void func_801F8B50(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F8F18(void) {
+/* func_801F8F18 */
+MATCH void Scene_RhapalaDockPart4Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             UI_ModeSet(UI_MODE_LONG_FADE_OUT);
@@ -440,7 +444,8 @@ MATCH void func_801F8F18(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F90C0(void) {
+/* func_801F90C0 */
+MATCH void Scene_RhapalaDockPart5Run(void) {
     u8 count;
     u8 slot;
 

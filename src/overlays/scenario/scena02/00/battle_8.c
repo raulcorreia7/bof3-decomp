@@ -9,7 +9,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
-MATCH void func_801F8740(void) {
+/* func_801F8740 */
+MATCH void Scene_Battle8Part1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_ScriptVars[0] == 3) {
@@ -134,7 +135,8 @@ MATCH void func_801F8740(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F8C78(void) {
+/* func_801F8C78 */
+MATCH void Scene_Battle8Part2Run(void) {
     u8  slot;
     u8* actor_slot_address;
 
@@ -230,7 +232,8 @@ MATCH void func_801F8C78(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F9134(void) {
+/* func_801F9134 */
+MATCH void Scene_Battle8Part3Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             Game_SetScriptActive();

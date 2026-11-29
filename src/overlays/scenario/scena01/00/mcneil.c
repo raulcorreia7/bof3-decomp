@@ -9,7 +9,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FBF30(void) {
+/* func_801FBF30 */
+MATCH void Scene_McneilRun(void) {
     u8 v;
 
     switch (g_ScenarioState.step) {

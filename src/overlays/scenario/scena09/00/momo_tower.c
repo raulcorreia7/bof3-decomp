@@ -5,7 +5,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FA8B8(void) {
+/* func_801FA8B8 */
+MATCH void Scene_MomoTowerPart1Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {
@@ -122,7 +123,8 @@ clear_script_state:
     g_ScenarioState.state_04 = 0;
 }
 
-MATCH void func_801FAC88(void) {
+/* func_801FAC88 */
+MATCH void Scene_MomoTowerPart2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScenarioState.step = 1;

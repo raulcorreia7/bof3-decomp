@@ -176,7 +176,8 @@ MATCH void func_801FBD6C(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FC588(void) {
+/* func_801FC588 */
+MATCH void Scene_ModeIdle_801FC588(void) {
 }
 
 MATCH void func_801FC590(void) {
@@ -185,7 +186,8 @@ MATCH void func_801FC590(void) {
     g_AreaCameraOffsetY      = g_AreaCameraOffsetY + ((cam << 24) >> 22);
 }
 
-MATCH void func_801FC5DC(void) {
+/* func_801FC5DC */
+MATCH void Scene_ModeIdle_801FC5DC(void) {
 }
 
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
@@ -193,33 +195,38 @@ MATCH void func_801FC5DC(void) {
 MATCH void func_801FC624(void) {
 }
 
-MATCH void func_801FC62C(void) {
+/* func_801FC62C */
+MATCH void Scene_YggdrasilMasterPart4Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[0]          = 0;
     g_ScenarioState.step     = 0;
     g_ScenarioState.state_04 = 5;
 }
 
-MATCH void func_801FC668(void) {
+/* func_801FC668 */
+MATCH void Scene_YggdrasilMasterPart4BeginAtStep5(void) {
     Game_SetScriptActive();
     g_ScriptVars[0]          = 0;
     g_ScenarioState.step     = 5;
     g_ScenarioState.state_04 = 5;
 }
 
-MATCH void func_801FC6A4(void) {
+/* func_801FC6A4 */
+MATCH void Scene_YggdrasilMasterPart3BeginAtStep5(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 5;
     g_ScenarioState.state_04 = 4;
 }
 
-MATCH void func_801FC6DC(void) {
+/* func_801FC6DC */
+MATCH void Scene_WyndiaCastleBasementPart1Begin(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 0xA;
     g_ScenarioState.step     = 0;
 }
 
-MATCH void func_801FC710(void) {
+/* func_801FC710 */
+MATCH void Scene_WyndiaCastleBasementPart1BeginAtStep1(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 0xA;
     g_ScenarioState.step     = 1;
@@ -236,7 +243,8 @@ MATCH void func_801FC788(void) {
     SYS_SetFlag(g_SceneFlags, 0xEU);
 }
 
-MATCH void func_801FC7B0(void) {
+/* func_801FC7B0 */
+MATCH void Scene_HiddenFactoryPart1BeginAtStep100(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 6;
     g_ScenarioState.step     = 0x64;
@@ -250,7 +258,8 @@ MATCH void func_801FC810(void) {
     SYS_SetFlag(g_SceneFlags, 0x14U);
 }
 
-MATCH void func_801FC838(void) {
+/* func_801FC838 */
+MATCH void Scene_HiddenFactoryPart3BeginAtStep15(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 8;
     g_ScenarioState.step     = 0xF;
@@ -259,19 +268,22 @@ MATCH void func_801FC838(void) {
 MATCH void func_801FC870(void) {
 }
 
-MATCH void func_801FC878(void) {
+/* func_801FC878 */
+MATCH void Scene_WyndiaCastleBasementPart2Begin(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 0xF;
     g_ScenarioState.step     = 0;
 }
 
-MATCH void func_801FC8AC(void) {
+/* func_801FC8AC */
+MATCH void Scene_WyndiaCastleBasementPart2BeginAtStep20(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 0xF;
     g_ScenarioState.step     = 0x14;
 }
 
-MATCH void func_801FC8E4(void) {
+/* func_801FC8E4 */
+MATCH void Scene_WyndiaCastleBasementPart2BeginAtStep40(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 0xF;
     g_ScenarioState.step     = 0x28;
@@ -718,7 +730,8 @@ MATCH s32 func_801FDB1C(void) {
     return 1;
 }
 
-MATCH s32 func_801FDBA8(void) {
+/* func_801FDBA8 */
+MATCH s32 Scene_HiddenFactoryPart3BeginAtStep6(void) {
     if (SYS_TestFlag(g_SceneFlags, 0x3D) == 0) {
         SYS_SetFlag(g_SceneFlags, 0x3D);
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x03));
@@ -731,7 +744,8 @@ MATCH s32 func_801FDBA8(void) {
     return 1;
 }
 
-MATCH s32 func_801FDC1C(void) {
+/* func_801FDC1C */
+MATCH s32 Scene_MomoTowerPart1BeginAtStep20(void) {
     if (SYS_TestFlag(g_SceneFlags, 0x2C) == 0) {
         Game_SetScriptActive();
         g_ScenarioState.step     = 0x14;

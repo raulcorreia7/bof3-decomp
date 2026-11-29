@@ -13,7 +13,7 @@
 #define SCN_TRI_SHADE_V1   0x6E
 #define SCN_TRI_SHADE_V2   0x64
 
-/* g_ScriptVars[2] in func_801FA7D8: retail loads every access through its own `lui $r, %hi(D_80146866)`; the array
+/* g_ScriptVars[2] in Scene_DaunaMineWhelpPart1Run: retail loads every access through its own `lui $r, %hi(D_80146866)`; the array
  * member shares one %hi across the accesses and the function grows by 12 bytes (an absolute address and a local
  * pointer also move bytes). */
 extern u8 D_80146866;
@@ -224,15 +224,25 @@ void func_801F9644(void);
 void func_801F9868(void);
 /* func_801F9B98 */
 void Scene_ModeRun(void);
+/* func_801F9BD4 */
+void Scene_ModeIdle(void);
+/* func_801F9BDC */
+void Scene_ModeIdle_801F9BDC(void);
 void func_801F9BE4(void);
 void func_801F9FB8(void);
 void func_801FA27C(void);
-void func_801FA7D8(void);
-void func_801FAF6C(void);
-void func_801FB204(void);
-void func_801FB620(void);
-void func_801FB67C(void);
-void func_801FB744(void);
+/* func_801FA7D8 */
+void Scene_DaunaMineWhelpPart1Run(void);
+/* func_801FAF6C */
+void Scene_DaunaMineWhelpPart2Run(void);
+/* func_801FB204 */
+void Scene_DaunaMineAdultPart1Run(void);
+/* func_801FB620 */
+void Scene_DaunaMineAdultPart2Run(void);
+/* func_801FB67C */
+void Scene_DaunaMineAdultPart3Run(void);
+/* func_801FB744 */
+void Scene_DaunaMineAdultPart4Run(void);
 void func_801FB924(void);
 void func_801FBE88(void);
 void Scene_DispatchActor(void* entity);

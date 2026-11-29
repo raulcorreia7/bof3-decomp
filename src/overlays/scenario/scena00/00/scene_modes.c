@@ -24,17 +24,17 @@ static Scene00Tables D_801FC980_Tables = {
         Scene_ModeStart,
         Scene_ModeEnterArea,
         Scene_ModeRun,
-        func_801F9BD4,
-        func_801F9BDC,
+        Scene_ModeIdle,
+        Scene_ModeIdle_801F9BDC,
         func_801F9BE4,
         func_801F9FB8,
         func_801FA27C,
-        func_801FA7D8,
-        func_801FAF6C,
-        func_801FB204,
-        func_801FB620,
-        func_801FB67C,
-        func_801FB744,
+        Scene_DaunaMineWhelpPart1Run,
+        Scene_DaunaMineWhelpPart2Run,
+        Scene_DaunaMineAdultPart1Run,
+        Scene_DaunaMineAdultPart2Run,
+        Scene_DaunaMineAdultPart3Run,
+        Scene_DaunaMineAdultPart4Run,
         func_801FB924,
     },
     {0xFF, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x01, 0x00},
@@ -1204,10 +1204,12 @@ MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(D_801FCA1C, g_ScenarioState.state_04);
 }
 
-MATCH void func_801F9BD4(void) {
+/* func_801F9BD4 */
+MATCH void Scene_ModeIdle(void) {
 }
 
-MATCH void func_801F9BDC(void) {
+/* func_801F9BDC */
+MATCH void Scene_ModeIdle_801F9BDC(void) {
 }
 
 /* PsyQ master volume: the left and right channel levels (SPU_VOL_MAIN_L/R). */

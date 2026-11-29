@@ -8,7 +8,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F82F4(void) {
+/* func_801F82F4 */
+MATCH void Scene_ManorAreaPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             Game_SetScriptActive();
@@ -65,7 +66,8 @@ MATCH void func_801F82F4(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F8538(void) {
+/* func_801F8538 */
+MATCH void Scene_ManorAreaPart2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScriptVars[2] = 5;

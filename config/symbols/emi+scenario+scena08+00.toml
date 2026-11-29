@@ -21,6 +21,9 @@ Scene_RunFrame = { addr = 0x801FA294, type = "func", source = "Runs the routine 
 Scene_ModeStart = { addr = 0x801FA2D0, type = "func", source = "Scenario mode 0: sets up the first frame and moves the mode byte on to 1." }
 Scene_ModeEnterArea = { addr = 0x801FA3E4, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801FAB5C, type = "func", source = "Scenario mode 2: runs the routine of the current scenario progress step." }
+Scene_ModeIdle = { addr = 0x801FAB98, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
+Scene_DaunaMineWorkerPart1Run = { addr = 0x801FB8A0, type = "func", source = "scene mode 4 of the state_04 table, in the dauna_mine_worker unit" }
+Scene_DaunaMineWorkerPart2Run = { addr = 0x801FBA70, type = "func", source = "scene mode 5 of the state_04 table, in the dauna_mine_worker unit" }
 Scene_DispatchActor = { addr = 0x801FE018, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_Scenario8TestStepTrigger = { addr = 0x801FE170, type = "func", source = "Scenario 8's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_Scenario8TestArriveTrigger = { addr = 0x801FE2A0, type = "func", source = "Scenario 8's hook that tests the party arrival in an area against the scenario triggers; the port's routine at the same address is the scenario's ArriveHook slot." }

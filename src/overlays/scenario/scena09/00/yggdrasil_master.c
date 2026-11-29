@@ -6,7 +6,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F8504(void) {
+/* func_801F8504 */
+MATCH void Scene_YggdrasilMasterPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (D_8014625A & 7) {
@@ -82,7 +83,8 @@ MATCH void func_801F8504(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F8770(void) {
+/* func_801F8770 */
+MATCH void Scene_YggdrasilMasterPart2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (!WINDOW_EFFECT_BUSY()) {
@@ -200,7 +202,8 @@ MATCH void func_801F8770(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F8D30(void) {
+/* func_801F8D30 */
+MATCH void Scene_YggdrasilMasterPart3Run(void) {
     u8 slot;
     u8 counter;
 
@@ -360,7 +363,8 @@ MATCH void func_801F8D30(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F9354(void) {
+/* func_801F9354 */
+MATCH void Scene_YggdrasilMasterPart4Run(void) {
     u8* step = &g_ScenarioState.step;
     u8* vars;
 

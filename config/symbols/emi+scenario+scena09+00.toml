@@ -16,9 +16,36 @@ Scene_ClearWorkRows = { addr = 0x801F7574, type = "func", source = "clears 32 wo
 Scene_RunFrame = { addr = 0x801F78D0, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
 Scene_ModeEnterArea = { addr = 0x801F7920, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801F83D8, type = "func", source = "Scenario mode 2: runs the routine of the current scenario progress step." }
+Scene_ModeIdle = { addr = 0x801F8414, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
+Scene_YggdrasilMasterPart1Run = { addr = 0x801F8504, type = "func", source = "scene mode 2 of the state_04 table, in the yggdrasil_master unit" }
+Scene_YggdrasilMasterPart2Run = { addr = 0x801F8770, type = "func", source = "scene mode 3 of the state_04 table, in the yggdrasil_master unit" }
+Scene_YggdrasilMasterPart3Run = { addr = 0x801F8D30, type = "func", source = "scene mode 4 of the state_04 table, in the yggdrasil_master unit" }
+Scene_YggdrasilMasterPart4Run = { addr = 0x801F9354, type = "func", source = "scene mode 5 of the state_04 table, in the yggdrasil_master unit" }
+Scene_HiddenFactoryPart1Run = { addr = 0x801F9498, type = "func", source = "scene mode 6 of the state_04 table, in the hidden_factory unit" }
+Scene_HiddenFactoryPart2Run = { addr = 0x801FA08C, type = "func", source = "scene mode 7 of the state_04 table, in the hidden_factory unit" }
+Scene_HiddenFactoryPart3Run = { addr = 0x801FA1F0, type = "func", source = "scene mode 8 of the state_04 table, in the hidden_factory unit" }
+Scene_MomoTowerPart1Run = { addr = 0x801FA8B8, type = "func", source = "scene mode 9 of the state_04 table, in the momo_tower unit" }
+Scene_MomoTowerPart2Run = { addr = 0x801FAC88, type = "func", source = "scene mode 14 of the state_04 table, in the momo_tower unit" }
+Scene_WyndiaCastleBasementPart2Run = { addr = 0x801FAE0C, type = "func", source = "scene mode 15 of the state_04 table, in the wyndia_castle_basement unit" }
+Scene_WyndiaCastleBasementPart3Run = { addr = 0x801FBC78, type = "func", source = "scene mode 16 of the state_04 table, in the wyndia_castle_basement unit" }
+Scene_WyndiaCastleBasementPart1Run = { addr = 0x801FBD0C, type = "func", source = "scene mode 10 of the state_04 table, in the wyndia_castle_basement unit" }
+Scene_ModeIdle_801FC588 = { addr = 0x801FC588, type = "func", source = "scene mode 12 of the state_04 table, in the scenario_triggers unit" }
+Scene_ModeIdle_801FC5DC = { addr = 0x801FC5DC, type = "func", source = "scene mode 13 of the state_04 table, in the scenario_triggers unit" }
 Scene_DispatchActor = { addr = 0x801FC5E4, type = "func", source = "dispatches a scenario actor to its callback handler" }
+Scene_YggdrasilMasterPart4Begin = { addr = 0x801FC62C, type = "func", source = "trigger that sets the scene mode to 5 at step 0" }
+Scene_YggdrasilMasterPart4BeginAtStep5 = { addr = 0x801FC668, type = "func", source = "trigger that sets the scene mode to 5 at step 5" }
+Scene_YggdrasilMasterPart3BeginAtStep5 = { addr = 0x801FC6A4, type = "func", source = "trigger that sets the scene mode to 4 at step 5" }
+Scene_WyndiaCastleBasementPart1Begin = { addr = 0x801FC6DC, type = "func", source = "trigger that sets the scene mode to 10 at step 0" }
+Scene_WyndiaCastleBasementPart1BeginAtStep1 = { addr = 0x801FC710, type = "func", source = "trigger that sets the scene mode to 10 at step 1" }
+Scene_HiddenFactoryPart1BeginAtStep100 = { addr = 0x801FC7B0, type = "func", source = "trigger that sets the scene mode to 6 at step 100" }
+Scene_HiddenFactoryPart3BeginAtStep15 = { addr = 0x801FC838, type = "func", source = "trigger that sets the scene mode to 8 at step 15" }
+Scene_WyndiaCastleBasementPart2Begin = { addr = 0x801FC878, type = "func", source = "trigger that sets the scene mode to 15 at step 0" }
+Scene_WyndiaCastleBasementPart2BeginAtStep20 = { addr = 0x801FC8AC, type = "func", source = "trigger that sets the scene mode to 15 at step 20" }
+Scene_WyndiaCastleBasementPart2BeginAtStep40 = { addr = 0x801FC8E4, type = "func", source = "trigger that sets the scene mode to 15 at step 40" }
 Scene_Scenario9TestStepTrigger = { addr = 0x801FC91C, type = "func", source = "Scenario 9's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_Scenario9TestCellTrigger = { addr = 0x801FD280, type = "func", source = "Scenario 9's hook that tests the party cell against the scenario cell triggers; the port's routine at the same address is the scenario's CellHook slot." }
+Scene_HiddenFactoryPart3BeginAtStep6 = { addr = 0x801FDBA8, type = "func", source = "trigger that sets the scene mode to 8 at step 6" }
+Scene_MomoTowerPart1BeginAtStep20 = { addr = 0x801FDC1C, type = "func", source = "trigger that sets the scene mode to 9 at step 20" }
 Scene_JoinAdultNinaWithGarr = { addr = 0x801FDCF4, type = "func", source = "loads RyuAdult/NinaAdult/Garr archives, builds field battlers, joins adult Nina and reloads palettes (scena09)" }
 Scene_JoinGarrWithAdultNina = { addr = 0x801FDD38, type = "func", source = "loads RyuAdult/NinaAdult/Garr archives, builds field battlers, joins Garr and reloads palettes (scena09)" }
 Scene_JoinAdultNinaMomo = { addr = 0x801FDD7C, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild, joins character 8 (CHAR_ID_NINA_ADULT) then character 5 (CHAR_ID_MOMO) with Party_MemberJoin and restages every party palette through Party_LoadPalettes." }

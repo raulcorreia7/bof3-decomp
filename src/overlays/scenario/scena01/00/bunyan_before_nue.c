@@ -10,7 +10,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
-MATCH void func_801F9AA0(void) {
+/* func_801F9AA0 */
+MATCH void Scene_BunyanBeforeNuePart1Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {
@@ -189,5 +190,6 @@ MATCH void func_801F9AA0(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FA244(void) {
+/* func_801FA244 */
+MATCH void Scene_ModeIdle_801FA244(void) {
 }

@@ -21,6 +21,8 @@ func_801F717C = { addr = 0x801F717C, alias = true, source = "Scene_DispatchEntit
 Menu_DrawHeaderBar = { addr = 0x801F765C, type = "func", source = "Draws the header bar window from x, y, width and height with window_style (the callers pass the master menu frame rect and D_80144952)." }
 Scene_ClearActor = { addr = 0x801F7E14, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_RunFrame = { addr = 0x801F7F28, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
+Scene_ModeIdle = { addr = 0x801F88A8, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
+Scene_ModeIdle_801F89FC = { addr = 0x801F89FC, type = "func", source = "scene mode 3 of the state_04 table, in the scene_modes unit" }
 Scene_DispatchActor = { addr = 0x801FC574, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_Scenario12TestArriveTrigger = { addr = 0x801FC80C, type = "func", source = "Scenario 12's hook that tests the party arrival in an area against the scenario triggers; the port's routine at the same address is the scenario's ArriveHook slot." }
 Scene_Scenario12TestStepTrigger = { addr = 0x801FC890, type = "func", source = "Scenario 12's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }

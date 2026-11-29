@@ -6,7 +6,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 /* Step script: the cutscene that swaps the party's loaded character, then the area changes that follow it. */
-MATCH void func_801FB788(void) {
+/* func_801FB788 */
+MATCH void Scene_CharacterSwapRun(void) {
     SpawnedActor* actor;
     s32           slot;
 

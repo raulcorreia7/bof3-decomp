@@ -19,9 +19,9 @@ from __future__ import annotations
 import argparse
 import collections
 import re
-import subprocess
 from collections.abc import Iterator
 
+from bof3.adapters.git import tree_texts
 from bof3.core.paths import ROOT
 
 PROTO = re.compile(
@@ -107,22 +107,9 @@ def sources(rev: str) -> Iterator[tuple[str, str]]:
             if "psyq" not in path.parts:
                 yield str(path), path.read_text(encoding="utf-8", errors="ignore")
         return
-    names = subprocess.run(
-        ["git", "ls-tree", "-r", "--name-only", rev, "src", "include"],
-        cwd=ROOT, capture_output=True, text=True, check=True,
-    ).stdout.split()  # fmt: skip
-    names = [n for n in names if n.endswith((".c", ".h")) and "/psyq/" not in n]
-    blobs = subprocess.run(
-        ["git", "cat-file", "--batch"],
-        cwd=ROOT, input="".join(f"{rev}:{n}\n" for n in names).encode(),
-        capture_output=True, check=True,
-    ).stdout  # fmt: skip
-    pos = 0
-    for name in names:
-        eol = blobs.index(b"\n", pos)
-        size = int(blobs[pos:eol].split()[-1])
-        yield name, blobs[eol + 1 : eol + 1 + size].decode(errors="ignore")
-        pos = eol + 1 + size + 1
+    for name, text in tree_texts(rev, "src", "include", root=ROOT).items():
+        if "/psyq/" not in name:
+            yield name, text
 
 
 def squash(text: str) -> str:

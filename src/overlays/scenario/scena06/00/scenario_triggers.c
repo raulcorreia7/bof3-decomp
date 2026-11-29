@@ -35,7 +35,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 MATCH void func_801FCE10(void) {
 }
 
-MATCH void func_801FCE18(void) {
+/* func_801FCE18 */
+MATCH void Scene_WyndiaCastleBegin(void) {
     Game_SetScriptActive();
     g_ScriptVars[0]          = 0;
     g_ScriptVars[1]          = 0;
@@ -45,7 +46,8 @@ MATCH void func_801FCE18(void) {
     g_ScenarioState.state_04 = 1;
 }
 
-MATCH void func_801FCE6C(void) {
+/* func_801FCE6C */
+MATCH void Scene_RhapalaDockPart1Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[0]          = 0;
     g_ScriptVars[1]          = 0;
@@ -55,7 +57,8 @@ MATCH void func_801FCE6C(void) {
     g_ScenarioState.state_04 = 2;
 }
 
-MATCH void func_801FCEC0(void) {
+/* func_801FCEC0 */
+MATCH void Scene_RhapalaDockPart1BeginAtStep10(void) {
     if (SYS_TestFlag(g_SceneFlags, 5) == 0) {
         Game_SetScriptActive();
         g_ScenarioState.step     = 0xA;
@@ -67,7 +70,8 @@ MATCH void func_801FCEC0(void) {
     }
 }
 
-MATCH void func_801FCF30(void) {
+/* func_801FCF30 */
+MATCH void Scene_RhapalaDockPart1BeginAtStep15(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 15;
     g_ScriptVars[0]          = 0;
@@ -82,7 +86,8 @@ MATCH void func_801FCF98(void) {
     SYS_SetFlag(g_SceneFlags, 12U);
 }
 
-MATCH void func_801FCFC0(void) {
+/* func_801FCFC0 */
+MATCH void Scene_RhapalaDockPart3Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[0]          = 0;
     g_ScriptVars[1]          = 0;
@@ -92,7 +97,8 @@ MATCH void func_801FCFC0(void) {
     g_ScenarioState.state_04 = 4;
 }
 
-MATCH void func_801FD014(void) {
+/* func_801FD014 */
+MATCH void Scene_RhapalaDockPart3BeginAtStep20(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 20;
     g_ScriptVars[0]          = 0;
@@ -102,7 +108,8 @@ MATCH void func_801FD014(void) {
     g_ScenarioState.state_04 = 4;
 }
 
-MATCH void func_801FD06C(void) {
+/* func_801FD06C */
+MATCH void Scene_RhapalaDockPart5Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[0]          = 1;
     g_ScriptVars[1]          = 0;
@@ -112,7 +119,8 @@ MATCH void func_801FD06C(void) {
     g_ScenarioState.state_04 = 6;
 }
 
-MATCH void func_801FD0C4(void) {
+/* func_801FD0C4 */
+MATCH void Scene_RhapalaDockPart5BeginAtStep20(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 20;
     g_ScriptVars[0]          = 0;
@@ -122,7 +130,8 @@ MATCH void func_801FD0C4(void) {
     g_ScenarioState.state_04 = 6;
 }
 
-MATCH void func_801FD11C(void) {
+/* func_801FD11C */
+MATCH void Scene_BeydBattlesPart3Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[0]          = 0;
     g_ScriptVars[1]          = 0;
@@ -132,7 +141,8 @@ MATCH void func_801FD11C(void) {
     g_ScenarioState.state_04 = 10;
 }
 
-MATCH void func_801FD170(void) {
+/* func_801FD170 */
+MATCH void Scene_Battle28Part1BeginAtStep10(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 10;
     g_ScriptVars[0]          = 0;
@@ -142,7 +152,8 @@ MATCH void func_801FD170(void) {
     g_ScenarioState.state_04 = 14;
 }
 
-MATCH void func_801FD1C8(void) {
+/* func_801FD1C8 */
+MATCH void Scene_RhapalaCheckpointPart1Begin(void) {
     Game_SetScriptActive();
     *g_ScriptVars   = 0;
     g_ScriptVars[1] = 0;
@@ -154,7 +165,8 @@ MATCH void func_801FD1C8(void) {
     g_ScenarioState.state_04 = 0x10;
 }
 
-MATCH void func_801FD234(void) {
+/* func_801FD234 */
+MATCH void Scene_RhapalaCheckpointPart1BeginAtStep20(void) {
     Game_SetScriptActive();
     *g_ScriptVars   = 0;
     g_ScriptVars[1] = 0;

@@ -6,7 +6,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FB8A0(void) {
+/* func_801FB8A0 */
+MATCH void Scene_DaunaMineWorkerPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScriptVars[0] = 0x0A;
@@ -57,7 +58,8 @@ MATCH void func_801FB8A0(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FBA70(void) {
+/* func_801FBA70 */
+MATCH void Scene_DaunaMineWorkerPart2Run(void) {
     u8            index;
     SpawnedActor* actor;
 
