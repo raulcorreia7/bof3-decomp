@@ -67,7 +67,7 @@ ASSERT_SIZE(BattleChoicePanel, 0x24);
 
 /* Entry table at D_8014688E with its parallel id byte table at D_8014691A:
  * thirty records of stride 0x98, type 7 marks a live entry
- * (Battle_FindActorEntry, func_800AC7D0). */
+ * (Battle_FindActorEntry, Battle_FindActorByEntry). */
 #define BATTLE_ENTRY_STRIDE            0x98
 #define BATTLE_ENTRY_COUNT             30
 /* The type byte of a live entry; the other types are unproven. */
@@ -386,7 +386,7 @@ extern u8                    s_BattleAbilityLine2Run[12];
 extern u8                    s_BattleAbilityLine1FlagRun[12];
 /* D_800B6DA8 */
 extern u8                    s_BattleAbilityLine2FlagRun[12];
-/* The panel slots' palette and sprite blocks; func_800B4220 hands their
+/* The panel slots' palette and sprite blocks; Battle_DrawUseEquipBoxes hands their
  * addresses to func_8014F800 and UI_SpriteDrawRun. */
 /* D_800B6DCC */
 extern u8                    s_BattlePanelSelectedMarker[6];
@@ -889,7 +889,8 @@ void        func_800A8B40(void);
 void        func_800A8BD0(void);
 void        func_800A8CC8(void);
 void        func_800A8D3C(void);
-extern u32  func_800AA874(u32 bit_index);
+/* func_800AA874 */
+extern u32  Battle_HasLearnedAbility(u32 bit_index);
 bool        func_800AA8A4(s32 battler_index);
 bool        func_800AB470(u8 battler_index);
 bool        func_800AB4BC(s32 type_index);
@@ -900,9 +901,11 @@ void        func_800AB570(s32 battler_index);
 u8          Battle_PickRandomPartySlot(u8 excluded_slot);
 /* func_800ABBE0 */
 extern void Battle_LoadScriptedEncounter(void);
-extern void func_800ABC30(void);
+/* func_800ABC30 */
+extern void Battle_InitEnemies(void);
 extern void Battle_LoadEncounterEnemies(void);
-void        func_800AD0A8(s32 enemy_index, s32 unit_index);
+/* func_800AD0A8 */
+void        Battle_SetEnemyPanelOffset(s32 enemy_slot, s32 enemy_id);
 void        func_800AD2EC(void);
 void        func_800AD434(void);
 extern void func_800AD4D4(void);
@@ -932,7 +935,8 @@ void        func_800B09CC(void);
 void        func_800B0A2C(void);
 void        func_800B0A54(void);
 void        func_800B0AB0(void);
-void        func_800B0B0C(s16 base_x, s16 base_y);
+/* func_800B0B0C */
+void        Battle_DrawChoiceBoxes(s16 base_x, s16 base_y);
 void        func_800B0CE4(void);
 void        func_800B0D54(void);
 void        func_800B0E24(void);
@@ -969,10 +973,12 @@ void        func_800B258C(void);
 /* func_800B25C0 */
 void        Menu_DrawInventoryWindow(MenuPanelTask* task);
 void        func_800B2C90(MenuPanelTask* task);
-void        func_800B3324(u8 index, s32 x, s32 y, s32 patch, u8 hide_changes, MenuPanelTask* task);
+/* func_800B3324 */
+void        Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, s32 patch, u8 hide_changes, MenuPanelTask* task);
 /* func_800B3AE8 */
 void        Menu_DrawEquipChoiceWindow(MenuPanelTask* task);
-void        func_800B4220(s16 x, s16 y, u8 selected);
+/* func_800B4220 */
+void        Battle_DrawUseEquipBoxes(s16 x, s16 y, u8 selected);
 /* func_801AF494 */
 /* func_801AF930 */
 void        UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u8 cost, u8 flags);
@@ -1032,7 +1038,8 @@ bool        func_800AA5F4(s32 slot);
 bool        func_800AA7A0(u8 slot);
 /* func_800AD044 */
 extern u32  Battle_IsEnemyDefeated(u32 bit_index);
-extern void func_800B1DAC(s16 x, s16 y, u8 sprite_arg);
+/* func_800B1DAC */
+extern void Battle_DrawAbilityIcon(s16 x, s16 y, u8 ability_type);
 u8          func_801DDE7C(u32 counter_index, u32 packed_value);
 extern u8   g_BattleUIStep_nv;
 extern u8   D_80145F20[];

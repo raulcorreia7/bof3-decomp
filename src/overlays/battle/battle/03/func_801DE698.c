@@ -14,7 +14,7 @@ MATCH void func_801DE698(void) {
         if (count == 0) {
             work->active = 0;
             *mask &= ~D_801EB4DC->event_type;
-            if ((func_801DE858(1) & BYTE_MASK) != 0) {
+            if ((Battle_IsEventIdle(1) & BYTE_MASK) != 0) {
                 g_BattleMessageState = 0;
             }
             return;

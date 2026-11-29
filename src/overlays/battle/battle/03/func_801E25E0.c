@@ -42,7 +42,7 @@ MATCH void func_801E25E0(u8 battler) {
         g_Battle.action_type = 1;
         if (func_800A9304(battler + 3)) {
             /* FAKE: retail passes the masked slot, which the s8 prototype would sign-extend. */
-            ((void (*)(u8))func_801E2948)(battler);
+            ((void (*)(u8))Battle_ChooseEnemyTarget)(battler);
         }
     } else if (func_800A9304(battler + 3)) {
         g_Battle.target_selector = Battle_PickEnemyTarget(battler);

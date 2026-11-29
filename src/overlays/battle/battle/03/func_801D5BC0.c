@@ -12,7 +12,7 @@ MATCH u8 func_801D5BC0(void) {
         if ((Battle_GetActionLock(index) == 0u) && (HAS_STATUS(g_Game.members[index], STATUS_POISONED))) {
             g_Game.members[index].u.turn.ap_change = 0u;
             g_Game.members[index].u.turn.hp_change = 0u;
-            func_801DCEF8(index);
+            Battle_SetPoisonDamage(index);
             count += 1u;
             g_Game.members[index].header.mode         = 6u;
             g_Game.members[index].header.step         = 5u;
@@ -27,7 +27,7 @@ MATCH u8 func_801D5BC0(void) {
         if ((Battle_GetActionLock(index) == 0u) && ((ENEMY_COMBATANT(index).status & STATUS_POISONED) != 0u)) {
             ENEMY_COMBATANT(index).turn.ap_change = 0u;
             ENEMY_COMBATANT(index).turn.hp_change = 0u;
-            func_801DCEF8(index);
+            Battle_SetPoisonDamage(index);
             count += 1u;
             ENEMY_COMBATANT(index).header.mode       = 6u;
             ENEMY_COMBATANT(index).header.step       = 5u;

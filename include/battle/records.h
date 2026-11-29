@@ -98,7 +98,7 @@ ASSERT_SIZE(BattleAction, 0x0A);
  *                                    at +0x00
  *   emi/etc/game/00 Area_EncounterPlaceEnemies   writes the encounter position at +0x04
  *                                    and +0x08
- *   emi/battle/battle/15 func_800ABC30 reads all three and hands the id, the
+ *   emi/battle/battle/15 Battle_InitEnemies reads all three and hands the id, the
  *                                    x and the y to Battle_InitEnemy
  *
  * The id is the index of one 0x88-byte enemy record (Battle_InitEnemy reads

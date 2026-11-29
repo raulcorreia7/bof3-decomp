@@ -38,7 +38,7 @@ MATCH void func_801E3C14(void) {
             break;
         case BATTLE_ACTION_ABILITY:
         case BATTLE_ACTION_ITEM:
-            func_8009D198();
+            Battle_ApplyQueuedHit();
             break;
     }
     if (BATTLE_IS_SCRIPTED()) {

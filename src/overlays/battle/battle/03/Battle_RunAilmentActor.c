@@ -15,7 +15,7 @@ MATCH void Battle_RunAilmentActor(void) {
         return;
     }
     if (SELF(PartyMember)->timer == 0) {
-        id = func_801E8FA8();
+        id = Battle_NextAilment();
         if (id == GAME_NONE) {
             Effect_Reset();
             return;

@@ -3,7 +3,7 @@
 /* func_801D1C90 */
 MATCH void Battle_StartCommands(void) {
     int index = 0;
-    func_801DB494();
+    Battle_ClearTurnRecords();
     func_801DA7D4();
     g_Battle.command_count = index;
     if (g_Battle.flags & BATTLE_STATE_COMMAND_ARMED) {

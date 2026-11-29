@@ -13,5 +13,5 @@ MATCH void Battle_HoldScreenFade(void) {
     sp->cells.bytes[2] = value;
     sp->cells.bytes[1] = value;
     sp->cells.bytes[0] = value;
-    func_801D99AC(0, 0, 11);
+    Battle_DrawFadeTile(0, 0, 11);
 }

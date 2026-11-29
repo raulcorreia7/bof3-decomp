@@ -9,7 +9,7 @@ MATCH void Battle_StartAilmentActor(void) {
     u8  slot;
 
     SELF(PartyMember)->param.unk_0B = 0;
-    slot                            = func_801E8FA8();
+    slot                            = Battle_NextAilment();
     index                           = slot & BYTE_MASK;
     if ((index != GAME_NONE) && (s_BattleBattlerStepIds[index] != 0xFF)) {
         SELF(PartyMember)->param.unk_0B = slot;

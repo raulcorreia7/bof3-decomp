@@ -50,10 +50,10 @@ MATCH u8 Battle_PickTarget(void) {
 
     if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
         if (targeting_flags & ABILITY_TARGET_FLAG_OPPONENT) {
-            return func_800A955C();
+            return Battle_PickRandomEnemySlot();
         }
     } else if (!(targeting_flags & ABILITY_TARGET_FLAG_OPPONENT)) {
-        return func_800A955C();
+        return Battle_PickRandomEnemySlot();
     }
 
     return func_800A94A8();

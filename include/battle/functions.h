@@ -33,8 +33,10 @@ void        Battle_ApplyFormationStats(void);
 void        Battle_QueueAction(s16 amount, u8 battler_index);
 /* func_800AAEBC */
 void        Battle_QueueActionEffect(s16 target_index, u8 battler_index);
-void        func_800AB0B8(s32 battler);
-s32         func_800AC704(s32 entry_id);
+/* func_800AB0B8 */
+void        Battle_CommitCommand(s32 battler);
+/* func_800AC704 */
+s32         Battle_FindEnemySlotById(s32 entry_id);
 /* func_800AC870 */
 void        Battle_CopyActorEntry(s32 entry_id, PartyMember* source_record, s32 mode);
 /* func_800ACF80 */
@@ -73,7 +75,8 @@ void        func_801D9484(void);
 void        func_801DAAE4(void);
 /* func_801DD350 */
 void        Effect_RotatePosition(void* work);
-s32         func_801DD59C(s32 amount);
+/* func_801DD59C */
+s32         Battle_GivePartyExp(s32 amount);
 /* func_801DD7AC */
 u8          Battle_GetCharacterSlot(s32 selector);
 /* Battle_RequestScriptAsEnemyActor */
@@ -94,7 +97,8 @@ void        func_801DD14C(u8 battler_index);
 void        Battle_PlayEffectSE(u32 effect_index);
 /* func_801DDAB4 */
 void        Battle_StartStatusFade(u32 status);
-u8          func_801DDF50(u16 entry_id, u32 table_index);
+/* func_801DDF50 */
+u8          Battle_PlayVoiceLine(u16 entry_id, u32 table_index);
 void        func_801DDFEC(u32 battler_index);
 /* func_801DE0AC */
 s16         Battle_ScaleStat(s32 stat, s32 percent);

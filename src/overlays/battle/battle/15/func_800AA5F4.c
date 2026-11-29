@@ -11,7 +11,7 @@ MATCH bool func_800AA5F4(s32 slot) {
     if (g_Game.members[slot].u.turn.command.target != LOBU(g_Battle.active_battler)) {
         return 0;
     }
-    if (func_800AA874(*(u8*)&g_Battle.action->unk_02) & BYTE_MASK) {
+    if (Battle_HasLearnedAbility(*(u8*)&g_Battle.action->unk_02) & BYTE_MASK) {
         return 0;
     }
     if (func_800AA8A4(slot) & BYTE_MASK) {

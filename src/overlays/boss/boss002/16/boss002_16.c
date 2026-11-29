@@ -24,7 +24,7 @@ MATCH void func_800C191C(void) {
     s32 index;
 
     Script_AnimStepOnce();
-    index  = (u8)func_800AC7D0(0);
+    index  = (u8)Battle_FindActorByEntry(0);
     record = &g_Actors[index].interaction_flags;
     if (!Actor_Run(record, 0, -0xE, 0x40, -0x400, 0xFF, 0)) {
         Battle_ClearSlotPending(SELF(Actor)->unk_05);

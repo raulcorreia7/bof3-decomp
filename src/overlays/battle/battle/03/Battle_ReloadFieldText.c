@@ -5,9 +5,9 @@ MATCH void Battle_ReloadFieldText(void) {
      * epilogue load above the store. */
     u8* state = (u8*)&g_Battle.phase.sub_step;
 
-    func_801DD8AC(0);
-    func_801DD8AC(1);
-    func_801DD8AC(2);
+    Battle_SaveMemberStats(0);
+    Battle_SaveMemberStats(1);
+    Battle_SaveMemberStats(2);
     UI_PanelResetTasks();
     EMI_ArchiveLoad(EMI_SLOT_AFLDKWA);
     *state = *state + 1;

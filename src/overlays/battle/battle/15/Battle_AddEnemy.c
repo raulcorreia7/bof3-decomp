@@ -23,7 +23,7 @@ MATCH void Battle_AddEnemy(s32 encounter_index, s32 enemy_slot, s32 enemy_id) {
         SELF(EnemyBattler)->unk_08                                                               = g_Battle.scroll_dir ^ 2;
         SELF(EnemyBattler)->unk_48                                                               = 0;
         Battle_LoadEnemyBattler(enemy_slot, enemy_id);
-        func_800AD0A8((u8)enemy_slot, (u8)enemy_id);
+        Battle_SetEnemyPanelOffset((u8)enemy_slot, (u8)enemy_id);
         g_BattleEnemyBattlers[(u8)enemy_slot].unk_7F = 0;
         *source |= 0x40;
         g_Battle.enemy_count++;

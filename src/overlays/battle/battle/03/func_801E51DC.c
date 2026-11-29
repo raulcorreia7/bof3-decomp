@@ -18,6 +18,6 @@ MATCH void func_801E51DC(void) {
     GFX_PaletteFreeFadeTarget(SELF(void));
     Battle_ClearSlotPending(SELF(PartyMember)->slot);
     g_BattleMessageState = 2;
-    func_801DE804();
+    Battle_ClearEventSlots();
     func_800ACFF4();
 }

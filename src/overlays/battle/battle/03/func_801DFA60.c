@@ -11,7 +11,7 @@ MATCH void func_801DFA60(void) {
     count        = work->unk_09 - 1;
     work->unk_09 = count;
     if (count == 0) {
-        if ((func_800A8F58() & BYTE_MASK) == 0) {
+        if ((Battle_RollDeathTouch() & BYTE_MASK) == 0) {
             chance = g_Game.current->chr.stats.critical_chance;
             if ((RANDOM_PERCENT()) < chance) {
                 gate = &g_Battle.flags;

@@ -6,7 +6,7 @@ MATCH void func_801F0650(void) {
     u16 x_offset;
     u16 y_offset;
 
-    func_801F039C(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, 280, g_UIPanelCurrent->unk_09);
+    Battle_DrawResultWindow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, 280, g_UIPanelCurrent->unk_09);
     for (slot = 0; slot < g_Battle.outcome.drop_count; slot++) {
         item = g_Battle.outcome.drops.items[slot];
         if (item != 0) {

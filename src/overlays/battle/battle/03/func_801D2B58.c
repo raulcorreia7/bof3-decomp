@@ -34,7 +34,7 @@ NON_MATCHING void func_801D2B58(void) {
         id = g_Battle.turn_order[g_Battle.turn_cursor];
 
         if (id < 3) {
-            func_800AB0B8(id);
+            Battle_CommitCommand(id);
         } else {
             func_801E25E0(id - 3);
         }
