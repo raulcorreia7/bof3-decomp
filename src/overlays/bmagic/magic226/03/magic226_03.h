@@ -41,10 +41,10 @@ extern BattleEffect D_801F0C90[];
 #define BMAGIC_EFFECT_SLOTS     D_801F0C90
 #define BMAGIC_EFFECT_COUNT     BATTLE_EFFECT_COUNT
 #define BMAGIC_EFFECT_SLOT_STEP BMagic_MeteorStrikeSlotUpdate
-extern Magic220StepRoutines D_801EEC04;
+extern StepRoutines3 D_801EEC04;
 /* func_801EFD84 */
-void                        BMagic_MeteorStrikeSlotUpdate(void);
+void                 BMagic_MeteorStrikeSlotUpdate(void);
 /* func_801F07D4 */
-void                        BMagic_MeteorStrikeDrawRing(void);
+void                 BMagic_MeteorStrikeDrawRing(void);
 
 #endif

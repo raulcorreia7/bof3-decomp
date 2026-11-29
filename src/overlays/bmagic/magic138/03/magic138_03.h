@@ -5,16 +5,10 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-#define MAGIC138_STEP_COUNT 3
-
-typedef struct Magic138StepRoutines {
-    Callback steps[MAGIC138_STEP_COUNT];
-} Magic138StepRoutines;
-
 extern u16 g_BattleEffectPalette[256];
 
-extern Magic138StepRoutines D_801EEC10;
+extern StepRoutines3 D_801EEC10;
 
-extern Magic138StepRoutines D_801EEC1C;
+extern StepRoutines3 D_801EEC1C;
 
 #endif

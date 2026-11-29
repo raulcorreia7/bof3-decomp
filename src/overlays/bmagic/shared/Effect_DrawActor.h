@@ -2,7 +2,7 @@
 /* func_801EEC10 (magic055), func_801EEC10 (magic091) */
 
 MATCH void Effect_DrawActor(void) {
-    BMagicActorStepRoutines handlers = g_BMagicRingModeRoutines;
+    StepRoutines3 handlers = g_BMagicRingModeRoutines;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0) {

@@ -1,7 +1,7 @@
 #include "battle_03.h"
 
 MATCH void func_801E6AA0(void) {
-    BattleEffect2StepRoutines handlers;
+    StepRoutines3 handlers;
 
     handlers = D_801D0F38;
     handlers.steps[SELF(PartyMember)->header.mode]();

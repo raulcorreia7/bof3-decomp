@@ -33,7 +33,7 @@ MATCH void BMagic_BurstInit(void) {
 
 /* func_801EEDE8 */
 MATCH void BMagic_BurstFlareUpdate(void) {
-    BMagicBurstFlareStepRoutines handlers;
+    StepRoutines5 handlers;
 
     handlers = g_BMagicBurstFlareStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
