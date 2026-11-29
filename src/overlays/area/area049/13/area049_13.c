@@ -1,4 +1,6 @@
+/* area049: one source file; the bytes show no boundary inside this image. */
 #include "area049_13.h"
+
 #include "overlays/area/shared/AreaSprite.h"
 
 #if BOF3_USE_ASM
