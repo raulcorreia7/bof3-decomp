@@ -636,7 +636,7 @@ NON_MATCHING void func_801D2308(void* record) {
         ScaleMatrix(&m, &normal);
     }
     light = m;
-    func_8015B2AC(light_mtx.m[0], &SELF(Actor)->angle_x);
+    func_8015B2AC(light_mtx.m[0], &SELF(Actor)->angle.x);
     Camera_ApplyMatrix(&light);
     SetLightMatrix(&light_mtx);
 
@@ -718,9 +718,9 @@ MATCH void func_801D27BC(void) {
     D_801DA048.header.mode = 0;
     D_801DA048.unk_48      = 0;
     D_801DA048.scale.x     = 0x1000;
-    D_801DA048.angle_x     = 0;
-    D_801DA048.angle_y     = 0;
-    D_801DA048.angle_z     = 0;
+    D_801DA048.angle.x     = 0;
+    D_801DA048.angle.y     = 0;
+    D_801DA048.angle.z     = 0;
     g_ShisuBase[0]         = -0x80;
     g_ShisuBase[1]         = -0x80;
     g_ShisuBase[2]         = -0x80;
@@ -733,9 +733,9 @@ MATCH void func_801D27BC(void) {
     D_801DA0C0.header.mode = 0;
     D_801DA0C0.unk_48      = 0;
     D_801DA0C0.scale.x     = 0x1000;
-    D_801DA0C0.angle_x     = 0;
-    D_801DA0C0.angle_y     = 0;
-    D_801DA0C0.angle_z     = 0;
+    D_801DA0C0.angle.x     = 0;
+    D_801DA0C0.angle.y     = 0;
+    D_801DA0C0.angle.z     = 0;
     g_ShisuTopping[0]      = -0x80;
     g_ShisuTopping[1]      = -0x80;
     g_ShisuTopping[2]      = -0x80;

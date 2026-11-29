@@ -55,13 +55,13 @@ MATCH bool func_801AC33C(s32 ease_in, s32 distance) {
         old_a = g_ActorTurnRamps[index].frames_xy;
         if (old_a != 0) {
             g_ActorTurnRamps[index].frames_xy = old_a - 1;
-            SELF(Actor)->angle_x += g_ActorTurnRamps[index].delta_x;
-            SELF(Actor)->angle_y += g_ActorTurnRamps[index].delta_y;
+            SELF(Actor)->angle.x += g_ActorTurnRamps[index].delta.x;
+            SELF(Actor)->angle.y += g_ActorTurnRamps[index].delta.y;
         }
         old_b = g_ActorTurnRamps[index].frames_z;
         if (old_b != 0) {
             g_ActorTurnRamps[index].frames_z = old_b - 1;
-            SELF(Actor)->angle_z += g_ActorTurnRamps[index].delta_z;
+            SELF(Actor)->angle.z += g_ActorTurnRamps[index].delta.z;
         }
     }
     if (step_x < 0) {

@@ -256,9 +256,7 @@ typedef struct Actor {
                                 *        range_54 (Area_DrawObjectSprite) */
     ActorTint       tint;              /* 0x5C */
     s32             unk_60;            /* 0x60 */
-    s32             angle_x;           /* 0x64 */
-    s32             angle_y;           /* 0x68 */
-    s32             angle_z;           /* 0x6C */
+    Angle3          angle;             /* 0x64 */
     ActorVoiceFlags voice_flags;       /* 0x70 - see ActorVoiceFlags */
     u8              interaction_flags; /* 0x74 - ActorInteractionFlags */
     u8              timer_75;          /* 0x75 */
@@ -297,9 +295,7 @@ ASSERT_OFFSET(Actor, active_flags, 0x24);
 ASSERT_OFFSET(Actor, pos, 0x34);
 ASSERT_OFFSET(Actor, range_54, 0x54);
 ASSERT_OFFSET(Actor, tint, 0x5C);
-ASSERT_OFFSET(Actor, angle_x, 0x64);
-ASSERT_OFFSET(Actor, angle_y, 0x68);
-ASSERT_OFFSET(Actor, angle_z, 0x6C);
+ASSERT_OFFSET(Actor, angle, 0x64);
 ASSERT_OFFSET(Actor, voice_flags, 0x70);
 ASSERT_OFFSET(Actor, interaction_flags, 0x74);
 ASSERT_OFFSET(Actor, unk_77, 0x77);
@@ -312,18 +308,16 @@ ASSERT_OFFSET(Actor, ext, 0x8C);
 ASSERT_OFFSET(Actor, fish_row, 0x92);
 ASSERT_SIZE(Actor, ACTOR_SIZE);
 
-/* A party slot's turn ramp: each frame Actor_TurnRampStep and func_801AC33C add the steps to Actor words 0x64..0x6C until the counts run out. */
+/* A party slot's turn ramp: each frame Actor_TurnRampStep and func_801AC33C add the steps to Actor.angle until the counts run out. */
 typedef struct ActorTurnRamp {
-    u8  flags;     /* 0x00 - bit 0 set: func_801A3080 leaves the ramp alone */
-    s8  frames_xy; /* 0x01 */
-    s8  frames_z;  /* 0x02 */
-    u8  unk_03;    /* 0x03 */
-    s32 delta_x;   /* 0x04 */
-    s32 delta_y;   /* 0x08 */
-    s32 delta_z;   /* 0x0C */
+    u8     flags;     /* 0x00 - bit 0 set: func_801A3080 leaves the ramp alone */
+    s8     frames_xy; /* 0x01 */
+    s8     frames_z;  /* 0x02 */
+    u8     unk_03;    /* 0x03 */
+    Angle3 delta;     /* 0x04 */
 } ActorTurnRamp;
 
-ASSERT_OFFSET(ActorTurnRamp, delta_z, 0x0C);
+ASSERT_OFFSET(ActorTurnRamp, delta, 0x04);
 ASSERT_SIZE(ActorTurnRamp, 0x10);
 
 /* The four party slots and the entry a non-party actor uses. */
