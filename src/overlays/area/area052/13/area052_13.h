@@ -57,7 +57,7 @@ void                   func_801F2EC8(AreaEffectRow* row);
 void                   func_801F3084(void);
 void                   func_801F3194(void);
 s32                    Area_UpdateEffectRows(void);
-s32                    func_801F3980(s32* x, s32* y);
+s32                    Area_GetCursor(s32* x, s32* y);
 void                   func_801F3A14(s32 x, s32 y);
 void                   func_801F3BA0(s32 x, s32 y);
 void                   func_801F3C4C(s32 x, s32 y);
@@ -76,7 +76,7 @@ void func_801F431C(void);
         s32 y;                                                               \
         u8  ok;                                                              \
                                                                              \
-        ok = func_801F3980(&x, &y);                                          \
+        ok = Area_GetCursor(&x, &y);                                         \
         if (ok != 0) {                                                       \
             if (g_ScriptVars[3] == 10) {                                     \
                 if (SELF(Actor)->pos.x.fixed != (stop_x)) {                  \
