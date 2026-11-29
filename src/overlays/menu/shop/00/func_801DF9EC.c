@@ -7,6 +7,7 @@ NON_MATCHING void func_801DF9EC(void) {
     u8   has_item;
     u16  item_count;
     u16* pressed;
+    u8   v;
 
     selected                        = D_801E6260;
     g_UIPanelTasks[1].unk_0B        = 0xFF;
@@ -41,25 +42,27 @@ NON_MATCHING void func_801DF9EC(void) {
                 D_8014865B = 1;
             } else {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
-                g_UIPanelTasks[2].mode   = 13;
-                g_UIPanelTasks[2].pos.vx = -150;
-                g_UIPanelTasks[2].pos.vy = 116;
-                g_UIPanelTasks[3].mode   = 12;
-                g_UIPanelTasks[3].unk_0C = 0xFF;
-                g_UIPanelTasks[2].panel  = 7;
-                g_UIPanelTasks[3].panel  = 7;
                 D_801E625C               = 0;
+                g_UIPanelTasks[2].mode   = 13;
                 g_UIPanelTasks[2].state  = 2;
+                v                        = 7;
                 g_UIPanelTasks[2].active = 1;
+                g_UIPanelTasks[3].unk_0C = 0xFF;
                 g_UIPanelTasks[3].state  = 2;
+                g_UIPanelTasks[2].pos.vy = 116;
                 g_UIPanelTasks[3].active = 1;
                 g_UIPanelTasks[3].unk_0B = 0;
+                g_UIPanelTasks[2].panel  = v;
+                g_UIPanelTasks[3].mode   = 12;
+                g_UIPanelTasks[2].pos.vx = -150;
+                g_UIPanelTasks[3].panel  = v;
+                v                        = D_801E6264[0];
+                g_UIPanelTasks[3].unk_0A = v;
                 g_UIPanelTasks[3].flags  = 0;
+                g_UIPanelTasks[2].unk_0A = v;
                 g_UIPanelTasks[3].pos.vx = 320;
                 g_UIPanelTasks[3].pos.vy = 62;
                 D_80148652               = 1;
-                g_UIPanelTasks[2].unk_0A = D_801E6264[0];
-                g_UIPanelTasks[3].unk_0A = D_801E6264[0];
                 g_MenuStep.sub_step++;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
                 g_UIPanelTasks[1].unk_0B = D_801E6260;
