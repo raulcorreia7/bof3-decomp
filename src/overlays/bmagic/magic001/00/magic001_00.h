@@ -11,21 +11,9 @@ u32  Battle_CopyCellPalette(void* record);
 /* func_800AFAB8 */
 void Battle_ClearCellPaletteEntry(void* record);
 
-#define MAGIC001_STEP_COUNT 11
-
-typedef struct Magic001StepRoutines {
-    Callback steps[MAGIC001_STEP_COUNT];
-} Magic001StepRoutines;
-
-#define MAGIC001_SECOND_STEP_COUNT 3
-
-typedef struct Magic001SecondStepRoutines {
-    Callback steps[MAGIC001_SECOND_STEP_COUNT];
-} Magic001SecondStepRoutines;
-
-extern Magic001StepRoutines       D_801EEC10;
-extern Magic001SecondStepRoutines D_801EEC3C;
-extern Callback                   D_801EEC48[];
+extern StepRoutines11 D_801EEC10;
+extern StepRoutines3  D_801EEC3C;
+extern Callback       D_801EEC48[];
 
 void func_801F0238(void);
 

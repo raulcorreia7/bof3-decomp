@@ -5,11 +5,11 @@
  */
 /* func_801E9B18 */
 MATCH void Battle_UpdateMemberPanel(void) {
-    BattleMemberPanelStepRoutines handlers;
-    u16                           flags;
-    u32                           offset;
-    u32                           slot;
-    u8*                           cell;
+    StepRoutines3 handlers;
+    u16           flags;
+    u32           offset;
+    u32           slot;
+    u8*           cell;
 
     handlers = g_BattleMemberPanelStepRoutines;
     handlers.steps[BATTLE_PANEL_TASK->state]();

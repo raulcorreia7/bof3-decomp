@@ -57,7 +57,7 @@ MATCH void func_801EEF34(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EF01C(void) {
-    Magic001StepRoutines handlers;
+    StepRoutines11 handlers;
 
     handlers = D_801EEC10;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -205,7 +205,7 @@ MATCH void func_801EF688(void) {
 }
 
 MATCH void func_801EF72C(void) {
-    Magic001SecondStepRoutines handlers;
+    StepRoutines3 handlers;
 
     handlers = D_801EEC3C;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);

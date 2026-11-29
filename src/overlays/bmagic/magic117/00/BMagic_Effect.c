@@ -48,7 +48,7 @@ MATCH void func_801EEE40(void) {
 #include "shared/Effect_PlayOnce.h"
 
 MATCH void func_801EF000(void) {
-    Magic117StepRoutines handlers;
+    StepRoutines4 handlers;
 
     handlers = D_801EEC14;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);

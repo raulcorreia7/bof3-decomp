@@ -5,25 +5,13 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-#define MAGIC076_STEP_COUNT 3
-
-typedef struct Magic076StepRoutines {
-    Callback steps[MAGIC076_STEP_COUNT];
-} Magic076StepRoutines;
-
-#define MAGIC076_MAIN_STEP_COUNT 6
-
-typedef struct Magic076MainStepRoutines {
-    Callback steps[MAGIC076_MAIN_STEP_COUNT];
-} Magic076MainStepRoutines;
-
-extern s16                      D_1F800004;
-extern Magic076MainStepRoutines D_801EEC04;
-extern Magic076StepRoutines     D_801EEC1C;
+extern s16           D_1F800004;
+extern StepRoutines6 D_801EEC04;
+extern StepRoutines3 D_801EEC1C;
 /* The number of effects each type spawns. */
-extern u8                       D_801F049C[];
+extern u8            D_801F049C[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect             D_801F04A4[];
+extern BattleEffect  D_801F04A4[];
 #define BMAGIC_EFFECT_SLOTS D_801F04A4
 #define BMAGIC_EFFECT_COUNT 64
 

@@ -149,8 +149,19 @@ def splat_facts(splat_path: Path) -> SplatFacts:
     return SplatFacts(load_address, binary, source_dir, outside_sources(document))
 
 
+def source_stem(src_dir: str, name: str) -> str:
+    """Return the repository path, without suffix, of the source a row names.
+
+    A name with a folder and no leading dot is a path from ``src/`` (``engine/sound/SND_Init``);
+    any other name sits under the image folder ``src_dir`` (``area157_13``, ``../sound/SND_Init``).
+    """
+    if "/" in name and not name.startswith("."):
+        return f"src/{name}"
+    return os.path.normpath(f"{src_dir}/{name}")
+
+
 def outside_sources(document: dict[str, Any]) -> tuple[str, ...]:
-    """Return the files ``c`` rows name outside the image folder, such as ``../sound/SND_Init``."""
+    """Return the files ``c`` rows name outside the image folder, such as ``engine/sound/SND_Init``."""
     source_dir = document["options"]["src_path"]
     found: list[str] = []
     for segment in document.get("segments", []):
@@ -160,7 +171,7 @@ def outside_sources(document: dict[str, Any]) -> tuple[str, ...]:
         for row in rows:
             parsed = _row(row)
             if parsed and parsed[1] == "c" and parsed[2] and "/" in parsed[2]:
-                found.append(os.path.normpath(f"{source_dir}/{parsed[2]}.c"))
+                found.append(f"{source_stem(source_dir, parsed[2])}.c")
     return tuple(found)
 
 

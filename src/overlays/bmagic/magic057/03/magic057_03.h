@@ -19,28 +19,16 @@ typedef enum BMagicBoneDanceEffectMode {
 #define BMAGIC_BONE_DANCE_BONE_BOUNCES 3
 #define BMAGIC_BONE_DANCE_SHAKE_COUNT  3
 
-#define MAGIC057_STEP_COUNT            4
-
-typedef struct Magic057StepRoutines {
-    Callback steps[MAGIC057_STEP_COUNT];
-} Magic057StepRoutines;
-
-#define MAGIC057_SECOND_STEP_COUNT 3
-
-typedef struct Magic057SecondStepRoutines {
-    Callback steps[MAGIC057_SECOND_STEP_COUNT];
-} Magic057SecondStepRoutines;
-
 /* D_801EEC10 */
-extern Magic057StepRoutines       g_BMagicBoneDanceTaskStepRoutines;
+extern StepRoutines4 g_BMagicBoneDanceTaskStepRoutines;
 /* D_801EEC20 */
-extern Magic057SecondStepRoutines g_BMagicBoneDanceEffectModeRoutines;
+extern StepRoutines3 g_BMagicBoneDanceEffectModeRoutines;
 /* D_801EEC2C */
-extern Magic057SecondStepRoutines g_BMagicBoneDanceBoneStepRoutines;
+extern StepRoutines3 g_BMagicBoneDanceBoneStepRoutines;
 /* D_801EEC38 */
-extern Magic057SecondStepRoutines g_BMagicBoneDanceShakeStepRoutines;
+extern StepRoutines3 g_BMagicBoneDanceShakeStepRoutines;
 /* D_801EEC44 */
-extern Magic057SecondStepRoutines g_BMagicBoneDanceGroundStepRoutines;
+extern StepRoutines3 g_BMagicBoneDanceGroundStepRoutines;
 
 /* D_801EFADC */
 extern u8 g_BMagicBoneDanceShakeFrames[];

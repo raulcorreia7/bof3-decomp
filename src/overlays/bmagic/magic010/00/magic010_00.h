@@ -15,5 +15,5 @@ typedef struct Magic010Task {
 } Magic010Task;
 
 /* Battle flag and the request hand-off these overlays toggle. */
-extern Magic010StepRoutines D_801EEC04;
+extern StepRoutines4 D_801EEC04;
 #endif

@@ -160,7 +160,7 @@ MATCH void func_801EF3B8(void) {
 }
 
 MATCH void func_801EF6B0(void) {
-    Magic009StepRoutines handlers;
+    StepRoutines4 handlers;
 
     handlers = D_801EEC18;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

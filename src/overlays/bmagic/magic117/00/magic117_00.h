@@ -6,14 +6,8 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* Battle flag and the request hand-off these overlays toggle. */
-extern Magic065StepRoutines D_801EEC04;
+extern StepRoutines4 D_801EEC04;
 
-#define MAGIC117_STEP_COUNT 4
-
-typedef struct Magic117StepRoutines {
-    Callback steps[MAGIC117_STEP_COUNT];
-} Magic117StepRoutines;
-
-extern Magic117StepRoutines D_801EEC14;
+extern StepRoutines4 D_801EEC14;
 
 #endif
