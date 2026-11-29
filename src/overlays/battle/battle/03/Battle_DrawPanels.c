@@ -38,8 +38,8 @@ MATCH void Battle_DrawPanels(s16 x, s16 y) {
     if (panel_width == 0) {
         UI_IconDrawCell(g_Battle.panel_slot, x + s_BattlePanelOffsets[g_Battle.panel_slot][0], y + s_BattlePanelOffsets[g_Battle.panel_slot][1], BATTLE_PANEL_SIZE, BATTLE_PANEL_SIZE, shade);
     } else {
-        func_801D7D10(g_Battle.panel_slot, (x + s_BattlePanelOffsets[g_Battle.panel_slot][0] - (panel_width >> 1)), (y + s_BattlePanelOffsets[g_Battle.panel_slot][1] - (panel_width >> 1)),
-                      (u8)(panel_width + BATTLE_PANEL_SIZE), (panel_width + BATTLE_PANEL_SIZE), shade);
+        Battle_DrawIcon(g_Battle.panel_slot, (x + s_BattlePanelOffsets[g_Battle.panel_slot][0] - (panel_width >> 1)), (y + s_BattlePanelOffsets[g_Battle.panel_slot][1] - (panel_width >> 1)),
+                        (u8)(panel_width + BATTLE_PANEL_SIZE), (panel_width + BATTLE_PANEL_SIZE), shade);
     }
     /* The entrance origins are the panels after the queued ones, with their
      * offsets and widths in the same two tables; a battle quad's palette row
@@ -47,13 +47,13 @@ MATCH void Battle_DrawPanels(s16 x, s16 y) {
     entrance_widths = g_Battle.panel_widths + BATTLE_PANEL_SLOT_COUNT;
     panel_width     = entrance_widths[0];
     if (panel_width != 0) {
-        func_801D7D10(BATTLE_PANEL_SLOT_COUNT, (x + s_BattlePanelOffsets[BATTLE_PANEL_SLOT_COUNT][0] - (panel_width >> 1)), (y + s_BattlePanelOffsets[BATTLE_PANEL_SLOT_COUNT][1] - (panel_width >> 1)),
-                      (u8)(panel_width + BATTLE_PANEL_SIZE), (panel_width + BATTLE_PANEL_SIZE), 0x80);
+        Battle_DrawIcon(BATTLE_PANEL_SLOT_COUNT, (x + s_BattlePanelOffsets[BATTLE_PANEL_SLOT_COUNT][0] - (panel_width >> 1)),
+                        (y + s_BattlePanelOffsets[BATTLE_PANEL_SLOT_COUNT][1] - (panel_width >> 1)), (u8)(panel_width + BATTLE_PANEL_SIZE), (panel_width + BATTLE_PANEL_SIZE), 0x80);
     }
     entrance_widths++;
     panel_width = entrance_widths[0];
     if (panel_width != 0) {
-        func_801D7D10(BATTLE_PANEL_SLOT_COUNT + 1, (x + s_BattlePanelOffsets[BATTLE_PANEL_SLOT_COUNT + 1][0] - (panel_width >> 1)),
-                      (y + s_BattlePanelOffsets[BATTLE_PANEL_SLOT_COUNT + 1][1] - (panel_width >> 1)), (u8)(panel_width + BATTLE_PANEL_SIZE), (panel_width + BATTLE_PANEL_SIZE), 0x80);
+        Battle_DrawIcon(BATTLE_PANEL_SLOT_COUNT + 1, (x + s_BattlePanelOffsets[BATTLE_PANEL_SLOT_COUNT + 1][0] - (panel_width >> 1)),
+                        (y + s_BattlePanelOffsets[BATTLE_PANEL_SLOT_COUNT + 1][1] - (panel_width >> 1)), (u8)(panel_width + BATTLE_PANEL_SIZE), (panel_width + BATTLE_PANEL_SIZE), 0x80);
     }
 }

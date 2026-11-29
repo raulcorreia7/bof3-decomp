@@ -15,6 +15,6 @@ MATCH void func_800A2668(void) {
     half                              = Battle_CalcDamage(battler_index, selection_type, BATTLE_ELEMENT_FROM_WEAPON) / 2;
     g_Battle.target_record->hp_change = half;
     if (half != 0 && Battle_PickAbility(*battler, g_Battle.target) == 0) {
-        func_800A4238(4);
+        Battle_TryAddStatus(4);
     }
 }

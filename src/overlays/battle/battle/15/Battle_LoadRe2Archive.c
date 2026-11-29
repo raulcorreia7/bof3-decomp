@@ -6,7 +6,7 @@ MATCH void Battle_LoadRe2Archive(void) {
 
     lock = &g_UIPanelTasks[21].active;
     if ((*lock & 0x1) == 0) {
-        func_80097FE8();
+        Battle_OpenChoicePanel();
         g_UIPanelTasks[17].active = 0;
         *lock                     = 0;
         Battle_ShowMessage(g_BattleMessageSlot);

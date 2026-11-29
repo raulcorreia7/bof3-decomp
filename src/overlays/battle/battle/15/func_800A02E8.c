@@ -13,7 +13,7 @@ MATCH void func_800A02E8(void) {
         if (BATTLER_IS_PLAYER(battler)) {
             g_Game.members[battler].status_counter = 0u;
         }
-        if (func_800A4238(0x800) == 0u) {
+        if (Battle_TryAddStatus(0x800) == 0u) {
             Battle_MarkDamageApplied();
             return;
         }

@@ -4,5 +4,5 @@
 MATCH void Battle_CastMight(void) {
     g_Battle.action_type = BATTLE_ACTION_ABILITY;
     g_Battle.action_id   = ABILITY_MIGHT;
-    func_800A403C(0);
+    Battle_ApplyStatChange(0);
 }

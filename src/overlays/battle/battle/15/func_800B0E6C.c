@@ -3,7 +3,7 @@
 MATCH void func_800B0E6C(void) {
     s16 value;
 
-    func_800B0F9C();
+    Battle_DrawGeneList();
     value = g_UIPanelCurrent->pos.vx;
     if (value < -0xA4) {
         UI_PanelClear();

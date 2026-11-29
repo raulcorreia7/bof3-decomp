@@ -2,7 +2,7 @@
 
 MATCH void func_800A5F80(void) {
     if (!(g_UIPanelTasks[18].active & 0x1)) {
-        func_80097FE8();
+        Battle_OpenChoicePanel();
         g_UIPanelTasks[17].active        = 0;
         g_UIPanelTasks[19].active        = 0;
         g_BattleChoicePanel.items.active = 0;

@@ -15,7 +15,7 @@
  * Only the fields below are modelled. The spans left as pad are
  * not free memory: overlays that map over this base reuse them, e.g.
  * battle/battle/03 func_801D9428 writes the bytes at +0x83C2..+0x83C7 and battle/battle/15
- * func_800A4458 the halfwords at +0x5F1E..+0x5F4E. Read a pad as "not modelled
+ * Battle_ResetPartyStats the halfwords at +0x5F1E..+0x5F4E. Read a pad as "not modelled
  * here", never as "unused". */
 typedef struct PartyState {
     u8                       pad_0000[0x4f59];

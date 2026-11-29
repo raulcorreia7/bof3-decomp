@@ -3,6 +3,6 @@
 MATCH void func_801EFE10(void) {
     Callback handlers[2];
 
-    handlers[0] = func_801EFE5C;
+    handlers[0] = Battle_DrawLevelUpRows;
     handlers[BATTLE_PANEL_TASK->state]();
 }

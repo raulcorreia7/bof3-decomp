@@ -63,7 +63,7 @@ MATCH bool Battle_Unequip(void) {
         } while ((u8)i < 3);
     }
     i = 0;
-    func_800A4458();
+    Battle_ResetPartyStats();
     if (g_BattlePartyCount != 0) {
         do {
             Battle_RescaleStats((u8)i);

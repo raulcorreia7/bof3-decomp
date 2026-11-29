@@ -1,7 +1,7 @@
 #include "battle_15.h"
 
 MATCH void func_800B0EC4(void) {
-    func_800B0F9C();
+    Battle_DrawGeneList();
     if (g_UIPanelCurrent->pos.vx >= 18) {
         g_UIPanelCurrent->pos.vx = g_UIPanelCurrent->pos.vx - 32;
     }

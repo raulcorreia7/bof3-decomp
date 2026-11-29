@@ -5,11 +5,11 @@
 /* Draws the visible band of the map: the two per-buffer lists of every grid row are emptied, then
  * each cell of the rotated band is projected, culled against the screen box, textured, and linked
  * into the list its row and the draw buffer select. */
-#ifdef NON_MATCHING
-NON_MATCHING void func_801F2DE0(void) {
+MATCH void func_801F2DE0(void) {
     u8*       base;
     u8*       next;
     s8*       rec;
+    s8*       corner;
     u32       level;
     u32       address;
     u32       row_offset;
@@ -22,6 +22,7 @@ NON_MATCHING void func_801F2DE0(void) {
     s32       orientation;
     s32       side;
     s32       idx;
+    s32       facing;
     s32       x;
     s32       y;
     s32       cell_index;
@@ -35,6 +36,8 @@ NON_MATCHING void func_801F2DE0(void) {
     u16       slot;
     POLY_FT4* prim;
     POLY_FT4* cells;
+    s32       tiles;
+    u32       link;
 
     row                   = 0;
     base                  = (u8*)&D_80142CC0;
@@ -48,10 +51,10 @@ NON_MATCHING void func_801F2DE0(void) {
         do {
             address = column_offset << 3;
             col++;
-            slot_offset                       = address + offset;
-            address                           = address + base;
-            *(u32*)(D_80142CC4 + slot_offset) = offset + address;
-            *(u32*)(D_80142CC0 + slot_offset) = 0;
+            slot_offset                          = address + offset;
+            address                              = address + base;
+            *(u8**)(D_80142CC4 + slot_offset)    = (u8*)(offset + address);
+            *(u_long*)(D_80142CC0 + slot_offset) = 0;
             column_offset += 2;
         } while (col < 2);
         row++;
@@ -61,10 +64,11 @@ NON_MATCHING void func_801F2DE0(void) {
     angle                        = (g_AreaCameraAngle.vz + 0x100) >> 9;
     orientation                  = angle & 7;
     side                         = (angle & 1) ^ 1;
-    sx                           = (s8)D_801F6108[orientation * 6] - (((((u32)g_AreaCameraX >> 8) + 0x80) & 0xFF) - 0x100);
+    facing                       = orientation * 6;
+    sx                           = (s8)D_801F6108[facing] - (((((u32)g_AreaCameraX >> 8) + 0x80) & 0xFF) - 0x100);
     g_ScratchPad.cells.halves[0] = sx;
     g_AreaTileOriginX            = sx;
-    sy                           = (s8)D_801F6108[orientation * 6 + 3] - (((((u32)g_AreaCameraY >> 8) + 0x80) & 0xFF) - 0x100);
+    sy                           = (s8)D_801F6108[facing + 3] - (((((u32)g_AreaCameraY >> 8) + 0x80) & 0xFF) - 0x100);
     g_ScratchPad.cells.words[1]  = AREA_CELL_GRID_ROWS - side * 12;
     g_ScratchPad.cells.words[2]  = side * 12 + AREA_CELL_GRID_COLS;
     g_AreaCellPrimFreeIndex      = 0;
@@ -102,33 +106,34 @@ NON_MATCHING void func_801F2DE0(void) {
             slot                    = g_AreaCellPrimFreeIndex;
             g_AreaCellPrimFreeIndex = slot + 1;
             cells                   = g_AreaCellPrims[slot];
-            cell                    = MEM(u16, MAP_BUNDLE_BASE + AREA_MAP_BUNDLE->grid_offset * 4 + cell_index * 2);
-            texture                 = MEM(u32, MAP_BUNDLE_BASE + AREA_MAP_BUNDLE->grid_offset * 4 + ((AREA_MAP_BUNDLE->width * AREA_MAP_BUNDLE->height + 1) >> 1) * 4 + cell * 4);
+            tiles                   = (AREA_MAP_BUNDLE->width * AREA_MAP_BUNDLE->height + 1) >> 1;
+            cell                    = AREA_MAP_GRID[cell_index];
+            texture                 = (AREA_MAP_SECTION(AREA_MAP_BUNDLE->grid_offset) + tiles)[cell];
             Area_CellSetTexture(texture, &cells[g_GfxBufferIndex]);
 
-            prim                       = &cells[g_GfxBufferIndex];
-            *(u32*)&prim->x0           = *(u32*)D_1F800034;
-            rec                        = D_1F800010;
-            g_ScratchPad.vectors[1].vx = (ux = g_ScratchPad.vectors[0].vx) + 0x80;
-            D_1F80001C.vy = uy         = g_ScratchPad.vectors[0].vy;
-            D_1F80001C.vz              = -(((*(s32*)rec << 16) >> 24) * 16);
-            g_ScratchPad.vectors[2].vx = ux;
-            g_ScratchPad.vectors[2].vy = uy + 0x80;
-            g_ScratchPad.vectors[2].vz = -(rec[2] * 16);
-            g_ScratchPadVectors[3].vx  = ux + 0x80;
-            g_ScratchPadVectors[3].vy  = uy + 0x80;
-            g_ScratchPadVectors[3].vz  = -(rec[3] * 16);
+            /* This draw buffer's packet of the pair. */
+            prim                      = (POLY_FT4*)(g_GfxBufferIndex * sizeof(POLY_FT4) + (u32)cells);
+            *(long*)&prim->x0         = *(long*)D_1F800034;
+            g_ScratchPadVectors[1].vx = (ux = g_ScratchPadVectors[0].vx) + 0x80;
+            D_1F80001C.vy = uy        = g_ScratchPadVectors[0].vy;
+            corner                    = D_1F800010;
+            D_1F80001C.vz             = -(((*(long*)corner << 16) >> 24) * 16);
+            g_ScratchPadVectors[2].vx = ux;
+            g_ScratchPadVectors[2].vy = uy + 0x80;
+            g_ScratchPadVectors[2].vz = -(corner[2] * 16);
+            /* The far corner reads the first corner's x again. */
+            ux                        = g_ScratchPadVectors[0].vx;
+            g_ScratchPadVectors[3].vx = ux + 0x80;
+            g_ScratchPadVectors[3].vy = uy + 0x80;
+            g_ScratchPadVectors[3].vz = -(corner[3] * 16);
             gte_ldv3c(&g_ScratchPadVectors[1]);
             gte_rtpt();
 
-            offset = (AREA_CELL_GRID_ROWS - 1 - row) * 0x30 + g_GfxBufferIndex * 8;
-            next   = *(u8**)(D_80142CC4 + offset);
+            link = g_GfxBufferIndex * 8 + (AREA_CELL_GRID_ROWS - 1 - row) * 0x30;
+            next = *(u8**)(D_80142CC4 + link);
             setaddr(next, prim);
-            *(u8**)(D_80142CC4 + offset) = (u8*)prim;
+            *(u8**)(D_80142CC4 + link) = (u8*)prim;
             gte_stsxy3(&prim->x1, &prim->x2, &prim->x3);
         }
     }
 }
-#else
-INCLUDE_ASM(func_801F2DE0);
-#endif

@@ -37,7 +37,7 @@ MATCH u8 func_801DB058(void) {
     count = 0u;
     index = 0u;
     while ((u8)index < 3u) {
-        if ((func_801DB9E4((u8)index) != 0u) && (func_801DB3A0((u8)index, total, maximum) != 0u)) {
+        if ((Battle_CanBattlerAct((u8)index) != 0u) && (func_801DB3A0((u8)index, total, maximum) != 0u)) {
             g_Game.members[(u8)index].u.turn.action_flags.value |= BATTLER_ACTION_PREEMPTIVE_TURN;
             count += 1u;
         }
@@ -70,7 +70,7 @@ MATCH u8 func_801DB058(void) {
 
     index = 3u;
     while ((u8)index < 11u) {
-        if ((func_801DB9E4((u8)index) != 0u) && (func_801DB3E4((u8)index, total, maximum) != 0u)) {
+        if ((Battle_CanBattlerAct((u8)index) != 0u) && (func_801DB3E4((u8)index, total, maximum) != 0u)) {
             u32 slot;
 
             slot = (u8)index - 3u;

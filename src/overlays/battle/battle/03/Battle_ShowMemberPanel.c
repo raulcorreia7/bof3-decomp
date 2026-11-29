@@ -2,7 +2,7 @@
 
 /* func_801E9F18 */
 MATCH void Battle_ShowMemberPanel(void) {
-    if ((g_Battle.selection_latch != 0) && (((Battle_SlotIsBlocked(g_UIPanelCurrent->unk_0A) & BYTE_MASK) == 0) || (func_80097EB8() & BYTE_MASK) || (func_8009AF7C() & BYTE_MASK))) {
+    if ((g_Battle.selection_latch != 0) && (((Battle_SlotIsBlocked(g_UIPanelCurrent->unk_0A) & BYTE_MASK) == 0) || (Battle_ReturnTrue_80097EB8() & BYTE_MASK) || (Battle_ReturnTrue() & BYTE_MASK))) {
         if (g_BattleActorTurn->command.target == g_UIPanelCurrent->unk_0A) {
             Battle_LightPanel();
         }

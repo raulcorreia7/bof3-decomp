@@ -21,7 +21,7 @@ MATCH void Battle_DrawPartyPanel(s16 x, s16 y) {
     b     = PSX_COLOR_B(color) << 3;
     for (i = 0; i < g_Battle.party_count; i++) {
         column_x = x + 0x14;
-        func_801D9DBC(column_x, (s16)(y + 0xE), 9, 0, 0);
+        Battle_DrawTile(column_x, (s16)(y + 0xE), 9, 0, 0);
         func_801D9E9C(column_x, (s16)(y + 0xE), g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].unk_0B, g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].flags, 0);
         if (g_Game.members[i].chr.stats.max_ap != 0) {
             Battle_DrawPanelLine(column_x, (s16)(y + 0xE), (s16)(x + (g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].unk_0C + 0x14)), (s16)(y + 0xE), 100, 0, 200);
@@ -43,17 +43,17 @@ MATCH void Battle_DrawPartyPanel(s16 x, s16 y) {
         } else {
             clut = (g_Game.members[i].chr.status >> 0xB) & 4;
         }
-        func_801D94D4((s16)(x + 0x48), (s16)(y + 0xF), clut, g_Game.members[i].chr.hp);
+        Battle_DrawSmallNumber((s16)(x + 0x48), (s16)(y + 0xF), clut, g_Game.members[i].chr.hp);
         if (g_Game.members[i].chr.ap == 0 || (g_Game.members[i].chr.status & 0x4000)) {
             clut = 2;
         } else {
             clut = (g_Game.members[i].chr.ap < (g_Game.members[i].chr.stats.max_ap >> 2)) << 2;
         }
-        func_801D94D4((s16)(x + 0x48), (s16)(y + 8), clut, g_Game.members[i].chr.ap);
+        Battle_DrawSmallNumber((s16)(x + 0x48), (s16)(y + 8), clut, g_Game.members[i].chr.ap);
         Battle_DrawPanelLine((s16)(x + 2), (s16)(y + 2), (s16)(x + 0x5D), (s16)(y + 2), r, g, b);
         Battle_DrawPanelLine((s16)(x + 2), (s16)(y + 3), (s16)(x + 2), (s16)(y + 0x17), r, g, b);
-        func_801DA4B4((s16)(x + 0x5D), (s16)(y + 2), (s16)(x + 0x5D), (s16)(y + 0x17), r, g, b);
-        func_801DA4B4((s16)(x + 2), (s16)(y + 0x17), (s16)(x + 0x5D), (s16)(y + 0x17), r, g, b);
+        Battle_DrawBlendedLine((s16)(x + 0x5D), (s16)(y + 2), (s16)(x + 0x5D), (s16)(y + 0x17), r, g, b);
+        Battle_DrawBlendedLine((s16)(x + 2), (s16)(y + 0x17), (s16)(x + 0x5D), (s16)(y + 0x17), r, g, b);
         x += 0x5E;
     }
 }

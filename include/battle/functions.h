@@ -9,11 +9,14 @@
 
 /* func_800975D4 */
 void        Battle_ResetAbilitySelection(void);
-u8          func_80097EB8(void);
+/* func_80097EB8 */
+u8          Battle_ReturnTrue_80097EB8(void);
 /* func_800989B4 */
 void        Battle_ResetItemSelection(void);
-u8          func_8009AF7C(void);
-void        func_800A4458(void);
+/* func_8009AF7C */
+u8          Battle_ReturnTrue(void);
+/* func_800A4458 */
+void        Battle_ResetPartyStats(void);
 /* func_800A581C */
 void        Battle_StartAbilityPose(void);
 u8          func_800A9304(u8 slot);
@@ -28,20 +31,25 @@ void        Battle_RescaleStats(u8 slot);
 void        Battle_ApplyFormationStats(void);
 /* func_800AAC88 */
 void        Battle_QueueAction(s16 amount, u8 battler_index);
-void        func_800AAEBC(s16 target_index, u8 battler_index);
+/* func_800AAEBC */
+void        Battle_QueueActionEffect(s16 target_index, u8 battler_index);
 void        func_800AB0B8(s32 battler);
 s32         func_800AC704(s32 entry_id);
 /* func_800AC870 */
 void        Battle_CopyActorEntry(s32 entry_id, PartyMember* source_record, s32 mode);
-extern void func_800ACF80(void);
-void        func_800AEEC8(s32 effect_mode, u8 target_slot);
+/* func_800ACF80 */
+extern void Battle_ClearEnemyBattlers(void);
 void        func_800AD26C(void);
 void        func_800AE014(void);
+/* func_800AEEC8 */
+void        Battle_QueueModeEffect(s32 effect_mode, u8 target_slot);
 /* func_800AEF98 */
 void        Battle_SelectActiveBattlerScript(s32 step, s32 payload);
 void        func_800AF2B4(BattleRange* target, s32 step);
-s32         func_800AF5FC(BattleRange* target, u32 extent);
-u32         func_800AF66C(BattleRange* range, u32 extent);
+/* func_800AF5FC */
+s32         Battle_IsInRangeDepth(BattleRange* target, u32 extent);
+/* func_800AF66C */
+u32         Battle_IsInRange(BattleRange* range, u32 extent);
 /* func_800AF764 */
 void        Battle_ProjectRange(void);
 /* func_800AF814 */
@@ -66,10 +74,13 @@ void        func_801DAAE4(void);
 /* func_801DD350 */
 void        Effect_RotatePosition(void* work);
 s32         func_801DD59C(s32 amount);
-u8          func_801DD7AC(s32 selector);
+/* func_801DD7AC */
+u8          Battle_GetCharacterSlot(s32 selector);
+/* Battle_RequestScriptAsEnemyActor */
 /* func_801E24F8 */
-void        func_801E24F8(u32 enemy_index, u32 script_index);
-void        func_801E257C(u32 enemy_index, u32 script_index);
+void        Battle_RequestScriptAsEnemyActor(u32 enemy_index, u32 script_index);
+/* func_801E257C */
+void        Battle_RequestScriptForEnemy(u32 enemy_index, u32 script_index);
 /* func_801E29B4 */
 /* func_800AC218 */
 void        Battle_LoadEnemyBattler(u8 slot, u8 enemy_index);
@@ -81,10 +92,12 @@ void        Battle_LoadEnemyBattler(u8 slot, u8 enemy_index);
 s16         Battle_CalcDamage(u8 attacker_slot, u8 target_slot, u16 element_id);
 void        func_801DD14C(u8 battler_index);
 void        Battle_PlayEffectSE(u32 effect_index);
-void        func_801DDAB4(u32 status);
+/* func_801DDAB4 */
+void        Battle_StartStatusFade(u32 status);
 u8          func_801DDF50(u16 entry_id, u32 table_index);
 void        func_801DDFEC(u32 battler_index);
-s16         func_801DE0AC(s32 factor_a, s32 factor_b);
+/* func_801DE0AC */
+s16         Battle_ScaleStat(s32 stat, s32 percent);
 void        Battle_SetSlotPending(u32 slot);
 void        func_801DE560(u8 event_type, u8 event_value, u8 group, u8 timer, u8* payload);
 void        func_801E35D8(void);
@@ -106,6 +119,7 @@ void        Battle_PlayEnemySE(u16 se_id);
 u32         Battle_AllocEffect(u32 mode, u32 effect_type);
 /* func_801E5988 */
 void        Effect_Reset(void);
-extern void func_801E5A38(void);
+/* func_801E5A38 */
+extern void Battle_ClearEffectSlots(void);
 
 #endif

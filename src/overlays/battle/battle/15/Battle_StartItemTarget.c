@@ -8,7 +8,7 @@ MATCH void Battle_StartItemTarget(void) {
     if ((flags & ITEM_SHOW_NAME) != 0u) {
         g_BattleActorTurn->command.target = Battle_TargetNext(3);
         g_Battle.ui_mode                  = 1u;
-    } else if (func_8009AF7C() != 0u) {
+    } else if (Battle_ReturnTrue() != 0u) {
         g_BattleActorTurn->command.target = 0u;
         g_Battle.ui_mode                  = 2u;
     } else {

@@ -90,7 +90,7 @@ MATCH void func_800A6E14(u8 value) {
     D_801EBEF0.power = chr->base.power;
     percent          = D_800B4E78[D_800B6F58][1] + func_800A7648(D_800B6F60[6]);
     if (percent > 0) {
-        stat = func_801DE0AC(chr->base.power, percent * 10);
+        stat = Battle_ScaleStat(chr->base.power, percent * 10);
     } else {
         stat = 0;
     }
@@ -101,7 +101,7 @@ MATCH void func_800A6E14(u8 value) {
     D_801EBEF0.defense = chr->base.defense;
     percent            = D_800B4E78[D_800B6F58][2] + func_800A7648(D_800B6F60[7]);
     if (percent > 0) {
-        stat = func_801DE0AC(chr->base.defense, percent * 10);
+        stat = Battle_ScaleStat(chr->base.defense, percent * 10);
     } else {
         stat = 0;
     }
@@ -112,7 +112,7 @@ MATCH void func_800A6E14(u8 value) {
     D_801EBEF0.agility = chr->base.agility;
     percent            = D_800B4E78[D_800B6F58][3] + func_800A7648(D_800B6F60[8]);
     if (percent > 0) {
-        stat = func_801DE0AC(chr->base.agility, percent * 10);
+        stat = Battle_ScaleStat(chr->base.agility, percent * 10);
     } else {
         stat = 0;
     }
@@ -123,7 +123,7 @@ MATCH void func_800A6E14(u8 value) {
     D_801EBEF0.intelligence = chr->base.intelligence;
     percent                 = D_800B4E78[D_800B6F58][4] + func_800A7648(D_800B6F60[9]);
     if (percent > 0) {
-        stat = func_801DE0AC(chr->base.intelligence, percent * 10);
+        stat = Battle_ScaleStat(chr->base.intelligence, percent * 10);
     } else {
         stat = 0;
     }

@@ -43,7 +43,7 @@ MATCH void func_8009FB38(void) {
                 index++;
             } while (index < *count);
         }
-        func_800A4458();
+        Battle_ResetPartyStats();
         index = 0;
         if (g_Battle.party_count != 0) {
             do {

@@ -74,7 +74,7 @@ MATCH void Battle_RebuildFormBattler(void) {
     g_UIPanelTasks[SELF(PartyMember)->slot + 13].unk_0C      = g_Game.members[SELF(PartyMember)->slot].chr.ap * 55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_ap;
     Script_Select(SELF(PartyMember)->facing + 4);
     GFX_PaletteLoad((u8*)(BATTLE_ACTION_BLOCK_TABLE + (SELF(PartyMember)->slot << 6)), 0);
-    func_801DDAB4(g_Game.members[SELF(PartyMember)->slot].chr.status);
+    Battle_StartStatusFade(g_Game.members[SELF(PartyMember)->slot].chr.status);
     GFX_PaletteUploadRows();
     if (g_Battle.flags & BATTLE_STATE_RELOAD_PARTY) {
         D_801454F5[0] = g_Battle.unk_F4[0];

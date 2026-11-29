@@ -66,7 +66,7 @@ MATCH void func_801E3C14(void) {
         hit_work = g_BattleCurrentEnemy;
     }
     if (hit_work->turn.target_flags & BATTLE_HIT_AP) {
-        func_800AAEBC(hit_work->turn.ap_change, SELF(PartyMember)->slot);
+        Battle_QueueActionEffect(hit_work->turn.ap_change, SELF(PartyMember)->slot);
     }
     pending = &g_Battle.pending_status;
     g_BattleCurrentEnemy->status |= *pending;
@@ -90,11 +90,11 @@ MATCH void func_801E3C14(void) {
     if (!(g_Battle.flags & BATTLE_STATE_DAMAGE_APPLIED)) {
         action_type = g_BattleActionType_nv;
         if (action_type == BATTLE_ACTION_ATTACK) {
-            func_800AB834();
+            Battle_PlayActionSound();
             func_800AB910();
         }
         if (g_BattleActionType_nv == BATTLE_ACTION_ABILITY && (D_801CA71C[g_Battle.action_id].mask & 0x800)) {
-            func_800AB834();
+            Battle_PlayActionSound();
             func_800AB910();
         }
     }

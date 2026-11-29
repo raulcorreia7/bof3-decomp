@@ -19,7 +19,7 @@ MATCH void func_801DF914(void) {
         SELF(PartyMember)->timer  = *(u8*)((u8*)&s_BattleCharacterSprites + g_Game.current->chr.character_id);
     }
     Script_Request((SELF(PartyMember)->facing + 0xC) & BYTE_MASK);
-    func_801DEDE4();
+    Battle_StepActorAnim();
     work              = SELF(PartyMember);
     work->header.mode = work->header.mode + 1;
 }

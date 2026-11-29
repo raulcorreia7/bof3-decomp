@@ -1,7 +1,6 @@
 #include "area119_13.h"
 
-#ifdef NON_MATCHING
-NON_MATCHING void func_801F3F04(s32 steps) {
+MATCH void func_801F3F04(s32 steps) {
     POLY_FT4* prim;
     long      depth;
     long      flag;
@@ -13,19 +12,19 @@ NON_MATCHING void func_801F3F04(s32 steps) {
     s32       band;
     s32       x;
     s32       y;
+    s32       top;
 
     phase = (g_FrameCount * 4) & 7;
     step  = phase * steps;
     x     = (SELF(Actor)->pos.x.fixed >> 9) - 0x4000;
     y     = (SELF(Actor)->pos.y.fixed >> 9) - 0x4000;
+    top   = -0x80;
     i     = 0;
     do {
         prim = (POLY_FT4*)g_GfxPrimCursor;
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
-        g_ScratchPadVectors[0].vx = x;
-        D_1F800016                = y;
-        D_1F800018                = -0x80 - (step + i * steps * 8);
+        setVector(&g_ScratchPadVectors[0], x, y, top - step - i * steps * 8);
         RotTransPers(g_ScratchPadVectors, (long*)D_1F800034, &depth, &flag);
         spread   = step / 16 + 4 + ((i < 4) ? i * steps / 2 : steps * 2);
         band     = ((7 - i) * 8 + (7 - phase)) << 17;
@@ -41,6 +40,3 @@ NON_MATCHING void func_801F3F04(s32 steps) {
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(POLY_FT4));
     } while (i < 8);
 }
-#else
-INCLUDE_ASM(func_801F3F04);
-#endif

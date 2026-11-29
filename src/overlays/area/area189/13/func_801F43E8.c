@@ -1,15 +1,11 @@
 #include "area189_13.h"
 
-#ifdef NON_MATCHING
 /* Draws the rain sheet: three placed tiles and a three-tile column stepping down the screen. */
-NON_MATCHING void func_801F43E8(s32 scale) {
+MATCH void func_801F43E8(s32 scale) {
     TILE_1* tile;
-    s16     cell_x;
     s16     cell_y;
-    s32     shade;
     s32     x;
     s16     y;
-    s32     row_y;
     s32     tile_y;
     s32     cy;
     s32     dx;
@@ -23,11 +19,9 @@ NON_MATCHING void func_801F43E8(s32 scale) {
     tile = (TILE_1*)g_GfxPrimCursor;
     SetTile1(tile);
     SetSemiTrans(tile, 1);
-    shade    = (scale << 8) - scale;
     tile->x0 = (((g_AreaCameraAngle.vz + 0x200) & 0xFFFu) * 5) >> 4;
     tile->y0 = 0x2D;
-    shade    = shade / 128;
-    tile->r0 = shade;
+    tile->r0 = ((scale << 8) - scale) / 128;
     tile->g0 = (rand() & 0x7F) * scale / 128;
     tile->b0 = (rand() & 0x7F) * scale / 128;
     func_801F497C(sizeof(TILE_1));
@@ -41,14 +35,15 @@ NON_MATCHING void func_801F43E8(s32 scale) {
         SetTile1(tile);
         SetSemiTrans(tile, 1);
         tile->x0 = (((g_AreaCameraAngle.vz + 0x400) & 0xFFFu) * 5) >> 4;
-        tile->r0 = shade;
+        tile->r0 = ((scale << 8) - scale) / 128;
         tile->g0 = (rand() & 0x7F) * scale / 128;
         tile->b0 = (rand() & 0x7F) * scale / 128;
         func_801F497C(sizeof(TILE_1));
         func_801F4B64(tile);
     }
 
-    dy   = 0x1400 - g_AreaTargetCellY;
+    dy = 0x1400;
+    dy -= g_AreaTargetCellY;
     dy   = abs(dy);
     tile = (TILE_1*)g_GfxPrimCursor;
     y    = dy * dy / 98304;
@@ -69,13 +64,13 @@ NON_MATCHING void func_801F43E8(s32 scale) {
         func_801F4B64(tile);
     }
 
-    dx    = abs(g_AreaTargetCellX - 0x1480);
-    dy    = abs(g_AreaTargetCellY - 0x1380);
-    dx    = dx > 0x900 ? 0x900 : dx;
-    dy    = dy > 0x400 ? 0x400 : dy;
-    row_y = (0xD00 - (dx + dy)) / 43 + 0x14;
-    row_y = row_y < 0x28 ? 0x28 : row_y;
-    x     = g_AreaTargetCellX;
+    dx = abs(g_AreaTargetCellX - 0x1480);
+    dy = abs(g_AreaTargetCellY - 0x1380);
+    dx = dx > 0x900 ? 0x900 : dx;
+    dy = dy > 0x400 ? 0x400 : dy;
+    dx = (0xD00 - (dx + dy)) / 43 + 0x14;
+    dx = dx < 0x28 ? 0x28 : dx;
+    x  = g_AreaTargetCellX;
     if (x < 0xB00) {
         x = 0xB00;
     }
@@ -85,13 +80,13 @@ NON_MATCHING void func_801F43E8(s32 scale) {
         cy = 0xF00;
     }
     cy = cy > 0x1800 ? 0x1800 : cy;
-    for (i = 0, step = 0, tile_y = row_y; i < 3; i++) {
+    for (i = 0, step = 0, tile_y = dx; i < 3; i++) {
         tile     = (TILE_1*)g_GfxPrimCursor;
         tile->y0 = tile_y;
         if ((s16)tile_y < 0x5A) {
             SetTile1(tile);
             SetSemiTrans(tile, 1);
-            angle    = ratan2(cy - 0x1380, x - 0x1480) + g_AreaCameraAngle.vz + 0x633;
+            angle    = g_AreaCameraAngle.vz + ratan2(cy - 0x1380, x - 0x1480) + 0x633;
             tile->x0 = ((angle & 0xFFF) * 5 >> 4) - step;
             tile->r0 = (rand() & 0x7F) * scale / 128;
             tile->g0 = (rand() & 0x7F) * scale / 128;
@@ -102,6 +97,3 @@ NON_MATCHING void func_801F43E8(s32 scale) {
         tile_y += 8;
     }
 }
-#else
-INCLUDE_ASM(func_801F43E8);
-#endif

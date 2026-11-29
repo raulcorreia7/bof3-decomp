@@ -19,13 +19,13 @@ MATCH void Battle_DrawEnemyPanel(s16 x, s16 y, s32 slot) {
     Battle_DrawPanelShape((s16)(x + 4), (s16)(y + 0x19), 3, 1);
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
     Battle_DrawWindowTile(x, (s16)(y + 2), 8, 0);
-    func_801D9DBC((s16)(x + 6), (s16)(y + 0xB), 9, 0, 0);
+    Battle_DrawTile((s16)(x + 6), (s16)(y + 0xB), 9, 0, 0);
     Battle_DrawPanelShape(x, y, 2, 0);
     Battle_DrawPanelShape(x, (s16)(y + 0x13), 3, 0);
     if (g_BattleEnemyBattlers[index].unk_7F == 1) {
         func_801D9E9C((s16)(x + 6), (s16)(y + 0xA), g_UIPanelCurrent->unk_0B, g_UIPanelCurrent->flags, 1);
     } else {
-        func_801D94D4((s16)(x + 0x24), (s16)(y + 0xC), 0, 0xFFFF);
+        Battle_DrawSmallNumber((s16)(x + 0x24), (s16)(y + 0xC), 0, 0xFFFF);
     }
     UI_TextDrawString((s16)(x + 4), (s16)(y + 3), 0, ENEMY_NAME_LENGTH, g_BattleEnemyBattlers[index].name);
     Battle_DrawPanelLine((s16)(x + 2), (s16)(y + 2), (s16)(x + 0x49), (s16)(y + 2), color_r, color_g, color_b);

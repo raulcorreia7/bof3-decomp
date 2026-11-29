@@ -13,9 +13,9 @@ MATCH void Battle_WriteBackParty(void) {
     volatile u16* counter;
     u16           count;
 
-    func_800ACF80();
+    Battle_ClearEnemyBattlers();
     i = 0;
-    func_801E5A38();
+    Battle_ClearEffectSlots();
     if (g_Battle.party_count != 0) {
         do {
             index = i & BYTE_MASK;

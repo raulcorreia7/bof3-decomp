@@ -491,7 +491,7 @@ extern volatile u16              D_8014862A;
 extern volatile u8               D_8014862F;
 extern volatile u8               D_80148654;
 extern u8                        D_80148656;
-/* Proven game-RAM base for battle state (0x80140000). func_800A4458 already
+/* Proven game-RAM base for battle state (0x80140000). Battle_ResetPartyStats already
  * references it through a local extern of this exact type. */
 /* Handle ring slot array: one u32 per 8-byte record (func_800A60DC writes
  * g_BattleMessages[(D_801EC328 - 1) & 0xF].text). */
@@ -543,7 +543,8 @@ void        func_80097D1C(void);
 void        Battle_SetAbilityTargetSide(void);
 /* func_80097DC0 */
 void        Battle_ToggleAbilityTargetSide(void);
-void        func_80097FE8(void);
+/* func_80097FE8 */
+void        Battle_OpenChoicePanel(void);
 /* func_800980E4 */
 void        Battle_StartExamineTarget(void);
 /* func_80098144 */
@@ -823,10 +824,12 @@ extern void Battle_AddStatClamped(s16 delta, u8 battler_index);
 u8          Battle_PickAbility(u8 battler_index, u8 selection_type);
 u8          func_800A3C9C(u8 battler_index, u8 selection_type);
 void        Battle_MarkDamageApplied(void);
-u8          func_800A403C(u8 battler_index);
+/* func_800A403C */
+u8          Battle_ApplyStatChange(u8 battler_index);
 /* func_800A41D8 */
 u8          Battle_InflictStatus(s32 status_mask);
-u8          func_800A4238(s32 input_mask);
+/* func_800A4238 */
+u8          Battle_TryAddStatus(s32 status_mask);
 /* func_800A4294 */
 s16         Battle_RollHPDamage(s32 divisor);
 void        func_800A46C4(void);
@@ -871,7 +874,8 @@ u8          func_800A6D84(void);
 void        func_800A6E14(u8 value);
 void        func_800A7C14(u8 slot);
 extern u8   func_800A805C(void);
-extern bool func_800A82A0(u8 selection_id);
+/* func_800A82A0 */
+extern bool Battle_HasGene(u8 selection_id);
 extern void Battle_SetGeneCount(void);
 void        func_800A83F8(void);
 void        func_800A8450(void);
@@ -892,7 +896,8 @@ bool        func_800AB4BC(s32 type_index);
 /* Battle_PickRandomTarget at its battle/15 address: the shared name resolves to both images' copies. */
 u8          func_800AB760(u8 excluded_slot);
 void        func_800AB570(s32 battler_index);
-u8          func_800AB68C(u8 excluded_slot);
+/* func_800AB68C */
+u8          Battle_PickRandomPartySlot(u8 excluded_slot);
 /* func_800ABBE0 */
 extern void Battle_LoadScriptedEncounter(void);
 extern void func_800ABC30(void);
@@ -934,7 +939,8 @@ void        func_800B0E24(void);
 void        func_800B0E6C(void);
 void        func_800B0EC4(void);
 void        func_800B0F30(void);
-extern void func_800B0F9C(void);
+/* func_800B0F9C */
+extern void Battle_DrawGeneList(void);
 void        func_800B138C(void);
 void        func_800B13EC(void);
 void        func_800B14BC(void);
@@ -973,17 +979,17 @@ void        UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, 
 /* func_801DB5CC */
 u8          Battle_TargetNext(s32 start_slot);
 /* func_801DB6F4 */
-s32         func_801DD7D8(s32 low_bound, s32 high_bound, s32 current);
+s32         Battle_WrapTargetIndex(s32 low_bound, s32 high_bound, s32 current);
 /* func_801DD978 */
 void        func_801DD978(void);
 /* The panel scale helper lives in battle/battle/03 (src/overlays/battle/battle/03/
- * func_801DE0AC.c). Its retail body multiplies $a0 by $a1 and reads no other
+ * Battle_ScaleStat.c). Its retail body multiplies $a0 by $a1 and reads no other
  * argument, and every call site in this target passes two words, so the
  * helper takes two parameters. */
 /* Multiplies a permanent stat by its dragon form percentage. */
 s16         func_801DE0F8(s32 base, s32 percent);
 /* Multiplies its inputs and divides by 100. */
-s16         func_801DE144(s32 amount, s32 percent);
+s16         Battle_ScaleRate(s32 base, s32 percent);
 /* func_801DE8C0 */
 void        Battle_AddMessage(u32 index, u32 record_type, u8* text);
 /* PsyQ SDK primitive setup helpers called by this target.
@@ -993,7 +999,6 @@ void        Battle_AddMessage(u32 index, u32 record_type, u8* text);
 /* func_801DEA64 */
 void        Battle_ShowMessage(void* message_slot);
 s32         func_801DEE4C();
-void        func_801E24F8(u32 enemy_index, u32 script_index);
 #if defined(MATCHING)
 /* A second name for Script_Select that also passes the payload the retail call leaves in $a1. */
 void Actor_SelectScript_keep_a1(u32 selector, u32 payload);
@@ -1039,7 +1044,7 @@ static inline void BattleApplyHalfDamage(s32 anim) {
     half                              = Battle_CalcDamage(g_Battle.active_battler, g_Battle.target, BATTLE_ELEMENT_FROM_WEAPON) / 2;
     g_Battle.target_record->hp_change = half;
     if (half != 0) {
-        func_800A4238(anim);
+        Battle_TryAddStatus(anim);
     }
 }
 

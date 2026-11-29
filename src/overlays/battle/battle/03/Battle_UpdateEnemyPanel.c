@@ -28,7 +28,7 @@ MATCH void Battle_UpdateEnemyPanel(void) {
 
     task = BATTLE_PANEL_TASK;
     cell = D_801EB35C + task->selection.slot * 0x118;
-    func_801EA1E0(&task->ratio, (cell + 0x2C), &task->max_hp, &task->hp, (cell + 0x20), &task->cursor, &task->pad_16[2], &task->unk_08);
+    Battle_DispatchPanelTaskStep(&task->ratio, (cell + 0x2C), &task->max_hp, &task->hp, (cell + 0x20), &task->cursor, &task->pad_16[2], &task->unk_08);
 
     if (Battle_SlotIsBlocked(BATTLE_PANEL_TASK->selection.slot) != 0) {
         panel = BATTLE_PANEL_TASK;

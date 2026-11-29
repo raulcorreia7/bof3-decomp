@@ -11,7 +11,7 @@ MATCH void func_800AB570(s32 battler_index) {
         value = 5;
     }
     if ((RANDOM_MOD(20)) < (s8)value && g_Battle.living_party_count != 1) {
-        result = func_800AB68C(index);
+        result = Battle_PickRandomPartySlot(index);
     } else {
         result = Battle_TargetNext(RANDOM_MASK(7) + 3);
     }

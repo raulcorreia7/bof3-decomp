@@ -16,7 +16,7 @@ NON_MATCHING void func_800AB0B8(s32 battler) {
                 goto after_retarget;
             }
             if ((rand() & 7) >= 3 && g_Battle.living_party_count != 1) {
-                g_Battle.target_selector = func_800AB68C((u8)battler);
+                g_Battle.target_selector = Battle_PickRandomPartySlot((u8)battler);
             } else {
                 g_Battle.target_selector = Battle_TargetNext((rand() & 7) + 3);
             }
@@ -65,7 +65,7 @@ after_retarget:
                     g_Battle.target_selector = battler;
                     return;
                 }
-                g_Battle.target_selector = func_800AB68C((u8)battler);
+                g_Battle.target_selector = Battle_PickRandomPartySlot((u8)battler);
             } else {
                 g_Battle.target_selector = Battle_TargetNext(turn->command.target);
             }
@@ -84,7 +84,7 @@ after_retarget:
                 }
                 if (turn->command.target < BATTLE_PARTY_CHARACTERS_COUNT) {
                     if (g_Battle.living_party_count != 1) {
-                        g_Battle.target_selector = func_800AB68C((u8)battler);
+                        g_Battle.target_selector = Battle_PickRandomPartySlot((u8)battler);
                     } else {
                         g_Battle.target_selector = battler;
                     }

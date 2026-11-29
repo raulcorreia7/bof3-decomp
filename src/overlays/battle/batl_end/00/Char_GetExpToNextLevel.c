@@ -8,7 +8,7 @@ MATCH u32 Char_GetExpToNextLevel(s32 slot) {
     u32 total;
 
     total = 0;
-    index = func_801DD7AC(g_Game.members[slot & BYTE_MASK].chr.character_id);
+    index = Battle_GetCharacterSlot(g_Game.members[slot & BYTE_MASK].chr.character_id);
     i     = 0;
     while (i <= g_Characters[index].level) {
         total += g_LevelGrowth[index][i].exp;

@@ -5,5 +5,5 @@ MATCH void func_801E4F34(void) {
         return;
     }
 
-    func_801E567C();
+    Battle_ResetEnemyTurn();
 }

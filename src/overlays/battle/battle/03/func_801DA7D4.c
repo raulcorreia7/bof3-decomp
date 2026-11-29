@@ -16,7 +16,7 @@ MATCH void func_801DA7D4(void) {
     maximum = 0;
     for (i = BATTLE_PARTY_CHARACTERS_COUNT; i < COMBATANT_COUNT; i++) {
         if (D_801463BA == 0 || (ENEMY_COMBATANT(i).turn.action_flags.value & BATTLER_ACTION_PREEMPTIVE_TURN)) {
-            if (func_801DB9E4(i)) {
+            if (Battle_CanBattlerAct(i)) {
                 agility = ENEMY_COMBATANT(i).stats.agility;
                 total += agility;
                 if (maximum < agility) {

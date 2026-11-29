@@ -36,7 +36,7 @@ MATCH void func_800A0EC4(void) {
         for (i = 0; i < g_Battle.party_count; i++) {
             *(Cpy32u*)&g_Game.members[i].chr.stats = *(Cpy32u*)&g_Game.members[i].chr.base;
         }
-        func_800A4458();
+        Battle_ResetPartyStats();
         for (i = 0; i < g_Battle.party_count; i++) {
             Battle_RescaleStats(i);
         }

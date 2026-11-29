@@ -35,9 +35,9 @@ MATCH void func_801E0F0C(void) {
         if (g_Battle.outcome.event_flags == 0) {
             Battle_OpenPanel();
             Battle_SetTextPartyName(SELF(PartyMember)->slot);
-            func_801DEBC4(0, g_Game.current->chr.character_id);
+            Battle_QueueScriptMessage(0, g_Game.current->chr.character_id);
         }
         SELF(PartyMember)->unk_03 = 2;
-        func_801DEDE4();
+        Battle_StepActorAnim();
     }
 }

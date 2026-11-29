@@ -30,14 +30,14 @@ MATCH void func_800A87D4(void) {
     type = &g_Battle.target_selector;
     if (*type < 3) {
         Battle_MoveRangeToward((BattleRange*)&g_Game.members[*type], 0x50);
-        if (func_800AF5FC((BattleRange*)&g_Game.members[*type], 0x10000) != 0) {
+        if (Battle_IsInRangeDepth((BattleRange*)&g_Game.members[*type], 0x10000) != 0) {
             Script_Select((SELF(PartyMember)->facing + 0x44) & BYTE_MASK);
             Battle_MarkDamaged(*type);
             SELF(PartyMember)->header.mode++;
         }
     } else {
         Battle_MoveRangeToward((BattleRange*)&((volatile EnemyBattler*)g_BattleEnemies)[*type], 0x50);
-        if (func_800AF5FC((BattleRange*)&((volatile EnemyBattler*)g_BattleEnemies)[*type], 0x10000) != 0) {
+        if (Battle_IsInRangeDepth((BattleRange*)&((volatile EnemyBattler*)g_BattleEnemies)[*type], 0x10000) != 0) {
             Script_Select((SELF(PartyMember)->facing + 0x44) & BYTE_MASK);
             Battle_MarkDamaged(*type);
             SELF(PartyMember)->header.mode++;

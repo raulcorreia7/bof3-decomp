@@ -17,7 +17,7 @@ MATCH void Battle_BuildTurnOrder(void) {
     maximum = 0;
     for (count = 0; count < 3; count++) {
         if (D_801463BA == 0 || (g_Game.members[count].u.turn.action_flags.volatile_value & BATTLER_ACTION_PREEMPTIVE_TURN)) {
-            if (func_801DB9E4(count)) {
+            if (Battle_CanBattlerAct(count)) {
                 agility = g_Game.members[count].chr.stats.agility;
                 total += agility;
                 if (maximum < agility) {
@@ -29,7 +29,7 @@ MATCH void Battle_BuildTurnOrder(void) {
 
     for (count = (u8)total >> 8, index = 0; index < 3; index++) {
         if (D_801463BA == 0 || (g_Game.members[index].u.turn.action_flags.volatile_value & BATTLER_ACTION_PREEMPTIVE_TURN)) {
-            if (func_801DB9E4(index)) {
+            if (Battle_CanBattlerAct(index)) {
                 D_801EB550[count].index = index;
                 D_801EB550[count].value = 0;
                 if (g_Game.members[index].u.turn.command.type == BATTLE_COMMAND_ABILITY) {
@@ -58,7 +58,7 @@ MATCH void Battle_BuildTurnOrder(void) {
 
     for (index = 3; index < 11; index++) {
         if (D_801463BA == 0 || (g_BattleEnemyBattlers[index - 3].turn.action_flags.value & BATTLER_ACTION_PREEMPTIVE_TURN)) {
-            if (func_801DB9E4(index)) {
+            if (Battle_CanBattlerAct(index)) {
                 enemy_rank              = func_801DB434(g_BattleEnemyBattlers[index - 3].level, 0);
                 D_801EB550[count].value = g_BattleEnemyBattlers[index - 3].stats.agility + D_801EAF48[enemy_rank][RANDOM_MASK(0xF)];
                 D_801EB550[count].index = index;

@@ -21,6 +21,6 @@ MATCH void func_8009F884(void) {
     ((volatile BattleTurn*)g_Battle.target_record)->hp_change = Battle_CalcDamage(battler_index, selection_type, ELEM_FROST);
     record                                                    = g_Battle.target_record->hp_change;
     if (record < base && !(flags & STATUS_SLEEPING) && record != 0) {
-        func_800A4238(0x40);
+        Battle_TryAddStatus(0x40);
     }
 }

@@ -4,5 +4,5 @@
 MATCH void Battle_CastWeaken(void) {
     g_Battle.action_type = BATTLE_ACTION_ABILITY;
     g_Battle.action_id   = ABILITY_WEAKEN;
-    func_800A403C(1);
+    Battle_ApplyStatChange(1);
 }

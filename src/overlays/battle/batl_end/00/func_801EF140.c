@@ -14,11 +14,11 @@ MATCH void func_801EF140(void) {
     }
     func_801DE9A8((g_Battle.selection - 1) & BYTE_MASK);
     g_Battle.level       = g_Characters[g_Battle.cursor.gene.column].level;
-    g_Battle.level_shown = g_Characters[g_Battle.cursor.gene.column].level + func_801EF928(g_Battle.cursor.gene.column, 0);
+    g_Battle.level_shown = g_Characters[g_Battle.cursor.gene.column].level + Battle_GetLevelUpGain(g_Battle.cursor.gene.column, 0);
     sprintf((char*)D_801490F8, D_801EEC04, g_Battle.level_shown);
     g_BattleEventSlots[0].payload = UI_MessageGetText(7);
     for (i = 1; i < 7; i++) {
-        if (func_801EF928(g_Battle.cursor.gene.column, (u8)i) != 0) {
+        if (Battle_GetLevelUpGain(g_Battle.cursor.gene.column, (u8)i) != 0) {
             height += 0x10;
         }
     }
