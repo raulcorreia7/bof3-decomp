@@ -2,11 +2,11 @@
 
 /* clang-format off */
 Callback g_ShopStep8Sub2StepRoutines[SHOP_STEP8_SUB2_COUNT] = {
-    func_801D2828,
-    func_801D28D0,
-    func_801D2D64,
-    func_801D3014,
-    func_801D3280,
+    Shop_Step2Sub3Step0,
+    Shop_Step2Sub3Step1,
+    Shop_Step2Sub3Step2,
+    Shop_Step2Sub3Step3,
+    Shop_Step2Sub3Step4,
 };
 
 u8 D_801E51E8[0xDC] = {

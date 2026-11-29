@@ -336,7 +336,8 @@ MATCH void func_801D1FA0(void) {
     D_801D8ED4.equipped_items[g_UIPanelTasks[1].unk_0A] = slot;
 }
 
-MATCH void func_801D2070(void) {
+/* func_801D2070 */
+MATCH void Menu_RunBateStep3(void) {
     SYS_DISPATCH_BYTE(g_MenuBateStep3StepRoutines, D_80148651);
 }
 
