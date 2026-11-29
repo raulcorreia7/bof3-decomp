@@ -5,10 +5,10 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 MATCH void func_801EEC28(void) {
-    Magic076MainSteps handlers;
-    PartyMember*      saved_task;
-    PartyMember*      saved_battler;
-    u8                i;
+    Magic076MainStepRoutines handlers;
+    PartyMember*             saved_task;
+    PartyMember*             saved_battler;
+    u8                       i;
 
     handlers = D_801EEC04;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
@@ -181,7 +181,7 @@ MATCH void func_801EF698(void) {
 }
 
 MATCH void func_801EF8A8(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModes + 6), 1, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 6), 1, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_DrawRings.h"

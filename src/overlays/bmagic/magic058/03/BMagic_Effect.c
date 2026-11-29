@@ -5,10 +5,10 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 MATCH void func_801EEC28(void) {
-    Magic058Steps handlers = D_801EEC04;
-    PartyMember*  saved_task;
-    PartyMember*  saved_battler;
-    u8            i;
+    Magic058StepRoutines handlers = D_801EEC04;
+    PartyMember*         saved_task;
+    PartyMember*         saved_battler;
+    u8                   i;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 
@@ -61,7 +61,7 @@ MATCH void func_801EEEDC(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EEF74(void) {
-    Magic058Steps handlers;
+    Magic058StepRoutines handlers;
 
     handlers = D_801EEC10;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -126,11 +126,11 @@ MATCH void func_801EF080(void) {
 #include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
 
 MATCH void func_801EF36C(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModes + 1), 1, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 1, g_Self);
 }
 
 MATCH void func_801EF3B0(void) {
-    Magic058Steps handlers;
+    Magic058StepRoutines handlers;
 
     handlers = D_801EEC1C;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

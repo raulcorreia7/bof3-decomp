@@ -9,7 +9,7 @@
 extern u8 s_BattlePanelYOffsets[];
 extern u8 D_801EB109[];
 
-/* The effects the task spawns: header.mode picks the routine g_BMagicEffectModes runs. */
+/* The effects the task spawns: header.mode picks the routine g_BMagicEffectModeRoutines runs. */
 typedef enum BMagicInfluenceEffectMode {
     BMAGIC_INFLUENCE_EFFECT_RIGHT_RING,
     BMAGIC_INFLUENCE_EFFECT_LEFT_RING,
@@ -26,11 +26,11 @@ void            BMagic_InfluenceDrawMark(void);
 /* func_801F0274 */
 void            BMagic_InfluenceSpawnMarks(void);
 /* D_801F0504 */
-extern Callback g_BMagicInfluenceRightRingSteps[];
+extern Callback g_BMagicInfluenceRightRingStepRoutines[];
 /* D_801F0518 */
-extern Callback g_BMagicInfluenceLeftRingSteps[];
+extern Callback g_BMagicInfluenceLeftRingStepRoutines[];
 /* The mark steps follow the left ring's two steps. */
-extern Callback g_BMagicInfluenceMarkSteps[];
+extern Callback g_BMagicInfluenceMarkStepRoutines[];
 /* func_801EFC00 */
 void            BMagic_InfluenceDrawFans(void);
 /* func_801EFF14 */

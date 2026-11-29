@@ -20,5 +20,5 @@ Effect_LowerTickerStepOnReady = { addr = 0x801EFA70, type = "func", source = "Lo
 BMagic_RunStep = { addr = 0x801EFAF4, type = "func", source = "Runs the battle magic effect step with the script table set for the overlay." }
 Effect_StepWhileTickUnderTwo = { addr = 0x801EFBA8, type = "func", source = "Advances header.step (byte 0x02) while the ticker (byte 0x0B) of g_BattleEffectBattler is under 2 in magic004 (ThundrStrike)." }
 D_801EFE40 = { addr = 0x801EFE40, source = "Sound SE id per effect index of the magic004 effect, read by func_801EF158 with the effect's unk_04 index." }
-g_BMagicEffectModes = { addr = 0x801EFE58, source = "Handlers of magic004 (ThundrStrike), run by header.mode (byte 0x01)." }
-BMagic_Steps = { addr = 0x801EFE60, source = "Step handlers of magic004, run by header.step (byte 0x02) through BMagic_RunStep." }
+g_BMagicEffectModeRoutines = { addr = 0x801EFE58, source = "Handlers of magic004 (ThundrStrike), run by header.mode (byte 0x01)." }
+BMagic_StepRoutines = { addr = 0x801EFE60, source = "Step handlers of magic004, run by header.step (byte 0x02) through BMagic_RunStep." }

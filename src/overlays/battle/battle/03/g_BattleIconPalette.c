@@ -23,7 +23,7 @@ DamageSpread g_BattleDamageSpread = {
 
 /* 0x801D0C84 */
 /* D_801D0C84 */
-BattleEventSteps g_BattleEvents = {
+BattleEventStepRoutines g_BattleEvents = {
     (Callback)func_801DE690, (Callback)func_801DE698, (Callback)func_801DE754, (Callback)func_801DE690, (Callback)func_801DE7FC,
 };
 

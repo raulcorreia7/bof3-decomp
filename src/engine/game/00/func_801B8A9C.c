@@ -24,8 +24,8 @@ loop_top:
     route = count;
     route = (work->direction + route) & 0x7;
     word  = FIELD(u32, work, 0x70u);
-    pos_x = work->pos.x.fixed + g_FacingSteps[route].x * (steps = (word & BYTE_MASK) + 1);
-    pos_y = work->pos.y.fixed + g_FacingSteps[route].y * steps;
+    pos_x = work->pos.x.fixed + g_FacingStepOffsets[route].x * (steps = (word & BYTE_MASK) + 1);
+    pos_y = work->pos.y.fixed + g_FacingStepOffsets[route].y * steps;
     if ((Game_TestPlacement(pos_x, pos_y, (u8)word, COORD_INT(SELF(Actor)->pos.z)) & BYTE_MASK) != 0u ||
         (Area_CellTestCorners(pos_x, pos_y, SELF(Actor)->voice_flags.scene_flag, 0xD0, 0) & BYTE_MASK) == 0u) {
         count++;
@@ -38,7 +38,7 @@ loop_top:
         vals[0] = COORD_INT(SELF(Actor)->pos.z);
         for (iter = 0; iter < 4; iter++) {
             index_copy = iter * 2 + 1;
-            px         = &g_FacingSteps[(index_copy & BYTE_MASK)].x;
+            px         = &g_FacingStepOffsets[(index_copy & BYTE_MASK)].x;
             py         = &g_FacingStepY[(index_copy & BYTE_MASK) * 2];
             if ((func_801B8C64(SELF(Actor)->pos.x.fixed + *px, SELF(Actor)->pos.y.fixed + *py, &vals[found], 1) & BYTE_MASK) != 0u) {
                 found++;

@@ -144,7 +144,7 @@ MATCH void func_801D2F68(void) {
 }
 
 MATCH void func_801D2F9C(void) {
-    SYS_DISPATCH_TASK(g_ShisuTaskSteps, 2, g_UIPanelCurrent);
+    SYS_DISPATCH_TASK(g_ShisuTaskStepRoutines, 2, g_UIPanelCurrent);
 }
 
 MATCH void func_801D2FE0(void) {
@@ -157,7 +157,7 @@ MATCH void UI_CursorDrawPanel(void) {
 MATCH void func_801D3018(void) {
     s16 id;
 
-    g_ShisuTask1Steps[g_UIPanelCurrent->state]();
+    g_ShisuTask1StepRoutines[g_UIPanelCurrent->state]();
     Menu_DrawHeaderBar((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
     id = (s16)g_UIPanelCurrent->u.message.id;
     if (id != 0) {
@@ -184,7 +184,7 @@ MATCH void UI_PanelSlideInTaskTop_801D3124(void) {
 
 /* func_801D3164 */
 MATCH void Shisu_UpdateCommandPanel(void) {
-    g_ShisuTask2Steps[g_UIPanelCurrent->state]();
+    g_ShisuTask2StepRoutines[g_UIPanelCurrent->state]();
     Menu_DrawCommandRow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->unk_0A, g_UIPanelCurrent->unk_0B, 0);
 }
 
@@ -206,7 +206,7 @@ MATCH void Menu_AdvancePanelY(void) {
 }
 
 MATCH void func_801D324C(void) {
-    g_ShisuTask3Steps[g_UIPanelCurrent->state]();
+    g_ShisuTask3StepRoutines[g_UIPanelCurrent->state]();
     func_801D3320(g_UIPanelCurrent);
 }
 

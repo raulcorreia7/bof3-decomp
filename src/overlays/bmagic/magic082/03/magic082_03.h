@@ -5,7 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern BMagicEffectSteps D_801EEC04;
+extern BMagicEffectStepRoutines D_801EEC04;
 
 extern s16 g_ScratchPadHalves;
 extern s16 D_1F800004;

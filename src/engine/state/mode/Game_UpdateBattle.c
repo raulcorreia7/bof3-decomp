@@ -4,7 +4,7 @@ MATCH void Game_UpdateBattle(void) {
     Callback* handlers;
     u16       state;
 
-    handlers = (Callback*)g_GameBattleSteps;
+    handlers = (Callback*)g_GameBattleStepRoutines;
     state    = g_GameEntrySubstate;
     handlers[state]();
 }

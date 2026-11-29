@@ -1,7 +1,7 @@
 #include "boss054_16.h"
 
 MATCH void func_800C1D7C(void) {
-    BossEffect054Steps handlers;
+    BossEffect054StepRoutines handlers;
 
     handlers = D_800C182C;
     handlers.steps[SELF(PartyMember)->header.step]();

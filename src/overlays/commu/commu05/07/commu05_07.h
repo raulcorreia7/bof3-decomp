@@ -45,7 +45,7 @@ extern u8 D_801D0C0C[];
 
 /* g_EmiOverlayHeader */
 /* D_801D1950 */
-extern Callback g_Commu05Steps[COMMU05_STEP_COUNT];
+extern Callback g_Commu05StepRoutines[COMMU05_STEP_COUNT];
 extern u8       D_801D195C[];
 extern u8       D_801D1964[];
 extern u8       D_801D196C[];

@@ -9,23 +9,23 @@
 /* The handlers of the task by header.mode, copied onto the stack by value as retail does. */
 #define BMAGIC_TEMPTATION_MODE_COUNT 4
 
-typedef struct BMagicTemptationModes {
+typedef struct BMagicTemptationModeRoutines {
     Callback modes[BMAGIC_TEMPTATION_MODE_COUNT];
-} BMagicTemptationModes;
+} BMagicTemptationModeRoutines;
 
-extern s32                   D_1F80000C;
+extern s32                          D_1F80000C;
 /* D_801EEC04 */
-extern BMagicTemptationModes g_BMagicTemptationModes;
+extern BMagicTemptationModeRoutines g_BMagicTemptationModeRoutines;
 /* The scratchpad base as words: BMagic_TemptationDrawGlow stages its two radii and its shade there. */
-extern s32                   D_1F800000_WORD[];
+extern s32                          D_1F800000_WORD[];
 /* D_801F038C */
-extern u8                    g_BMagicTemptationGlowColors[][3];
+extern u8                           g_BMagicTemptationGlowColors[][3];
 /* D_801F0398 */
-extern Callback              g_BMagicTemptationFlashSteps[];
+extern Callback                     g_BMagicTemptationFlashStepRoutines[];
 /* D_801F03AC */
-extern Callback              g_BMagicTemptationActorSteps[];
+extern Callback                     g_BMagicTemptationActorStepRoutines[];
 /* D_801F03BC: the effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect          g_BMagicTemptationActors[];
+extern BattleEffect                 g_BMagicTemptationActors[];
 #define BMAGIC_EFFECT_SLOTS g_BMagicTemptationActors
 #define BMAGIC_EFFECT_COUNT 32
 

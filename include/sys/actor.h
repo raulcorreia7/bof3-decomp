@@ -90,7 +90,7 @@ typedef enum ActorInteractionFlags {
     ACTOR_INTERACTION_SCRIPT_PENDING = 1 << 5,
 } ActorInteractionFlags;
 
-/* `header.mode` of a field actor row, the index of g_ActorModes. A wander, flee, chase or route mode
+/* `header.mode` of a field actor row, the index of g_ActorModeRoutines. A wander, flee, chase or route mode
  * that must turn sets mode TURN and keeps the old mode in unk_03; END_SCRIPT and the route wait
  * restore it. */
 typedef enum ActorMode {
@@ -108,7 +108,7 @@ typedef enum ActorMode {
     ACTOR_MODE_COUNT
 } ActorMode;
 
-/* `header.step` of a field actor row, the index of g_ActorPaceSteps: when a move may start. */
+/* `header.step` of a field actor row, the index of g_ActorPaceStepRoutines: when a move may start. */
 typedef enum ActorPace {
     ACTOR_PACE_FREE,
     ACTOR_PACE_FREE_1,

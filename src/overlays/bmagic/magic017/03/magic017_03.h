@@ -7,11 +7,11 @@
 
 #define MAGIC017_STEP_COUNT 10
 
-typedef struct Magic017Steps {
+typedef struct Magic017StepRoutines {
     Callback steps[MAGIC017_STEP_COUNT];
-} Magic017Steps;
+} Magic017StepRoutines;
 
-extern Magic017Steps D_801EEC10;
+extern Magic017StepRoutines D_801EEC10;
 
 /* The battle/battle/15 sprite-cell routines, called with a battler or the effect work record. */
 /* func_800AFB48 */

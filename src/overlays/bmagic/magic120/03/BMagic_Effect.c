@@ -102,7 +102,7 @@ MATCH void BMagic_WhelpBreathWaitGrown(void) {
 /* Runs the stream step that header.step selects and draws the stream once it has started, until the task's byte 0x0B is 0xFF. */
 /* func_801EF054 */
 MATCH void BMagic_WhelpBreathStreamUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicWhelpBreathStreamSteps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicWhelpBreathStreamStepRoutines, SELF(PartyMember)->header.step);
     if (g_BattleEffectBattler->param.unk_0B != 0xFF) {
         if (SELF(PartyMember)->header.step != 0) {
             BMagic_WhelpBreathDrawStream();

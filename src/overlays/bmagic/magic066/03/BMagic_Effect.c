@@ -226,7 +226,7 @@ MATCH void func_801EF158(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
 MATCH void func_801EF834(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModes + 7), 2, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 7), 2, g_Self);
 }
 
 MATCH void func_801EF878(void) {

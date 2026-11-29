@@ -2,7 +2,7 @@
 
 char D_80195F0C[4] = "%d";
 
-AreaActionAltSteps g_AreaActionAltSteps = {
+AreaActionAltStepRoutines g_AreaActionAltStepRoutines = {
     AreaAction_RollAltStep,
     AreaAction_FindSmall,
     AreaAction_FindLarge,

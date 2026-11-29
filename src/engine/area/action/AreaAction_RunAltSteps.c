@@ -2,10 +2,10 @@
 
 /* func_801AD46C */
 MATCH void AreaAction_RunAltSteps(void) {
-    Actor*             work;
-    AreaActionAltSteps table;
+    Actor*                    work;
+    AreaActionAltStepRoutines table;
 
     work  = SELF(Actor);
-    table = g_AreaActionAltSteps;
+    table = g_AreaActionAltStepRoutines;
     table.steps[work->unk_04]();
 }

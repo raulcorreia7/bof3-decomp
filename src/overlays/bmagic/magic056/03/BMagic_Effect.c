@@ -94,7 +94,7 @@ MATCH s32 BMagic_SacrificeEnd(void) {
 
 /* func_801EF1F4 */
 MATCH void BMagic_SacrificeDomeUpdate(void) {
-    BMAGIC_DISPATCH_AND_DRAW(g_BMagicSacrificeDomeSteps, BMagic_SacrificeDrawDome);
+    BMAGIC_DISPATCH_AND_DRAW(g_BMagicSacrificeDomeStepRoutines, BMagic_SacrificeDrawDome);
 }
 
 #include "overlays/bmagic/shared/Effect_CopyBattlerCoords.h"
@@ -200,7 +200,7 @@ MATCH void BMagic_SacrificeDrawDome(void) {
 
 /* func_801EFA50 */
 MATCH void BMagic_SacrificeShadowUpdate(void) {
-    BMAGIC_DISPATCH_AND_DRAW(g_BMagicSacrificeShadowSteps, BMagic_SacrificeDrawShadow);
+    BMAGIC_DISPATCH_AND_DRAW(g_BMagicSacrificeShadowStepRoutines, BMagic_SacrificeDrawShadow);
 }
 
 MATCH void Effect_CopyBattlerCoords2(void) {
@@ -260,9 +260,9 @@ MATCH void BMagic_SacrificeDrawShadow(void) {
 
 /* func_801EFF28 */
 MATCH void BMagic_SacrificeCloneUpdate(void) {
-    BMagicSacrificeCloneSteps handlers;
+    BMagicSacrificeCloneStepRoutines handlers;
 
-    handlers = g_BMagicSacrificeCloneSteps;
+    handlers = g_BMagicSacrificeCloneStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();

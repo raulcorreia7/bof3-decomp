@@ -13,4 +13,4 @@ BMagic_DispatchEffectMode = { addr = 0x801EED70, type = "func", source = "Runs t
 Effect_CountDownByTwoAndFinish = { addr = 0x801EF100, type = "func", source = "Raises the effect ticker (byte 0x0B) and counts the effect counter (byte 0x0A) down by two; at zero lowers the active battler's ticker and clears the effect in magic143 (Thunder Clap)." }
 Effect_SetActorMatrixRolled = { addr = 0x801EF188, type = "func", source = "Sets the actor's GTE matrix like Effect_SetActorMatrix, rolled by 512 (an eighth of a turn) in magic143 (Thunder Clap)." }
 Effect_DrawBolt = { addr = 0x801EF9A4, type = "func", source = "Draws the lightning bolt of the effect as LINE_G2 segments: each segment swings by the effect ticker, its length and brightness flicker at random, and it goes into the depth cell of the effect's position." }
-g_BMagicEffectModes = { addr = 0x801EFEE8, source = "Handlers of magic143 (Thunder Clap), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeRoutines = { addr = 0x801EFEE8, source = "Handlers of magic143 (Thunder Clap), run by header.mode (byte 0x01)." }

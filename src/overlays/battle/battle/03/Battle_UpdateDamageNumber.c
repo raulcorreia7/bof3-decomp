@@ -2,11 +2,11 @@
 
 /* func_801E5CA4 */
 MATCH void Battle_UpdateDamageNumber(void) {
-    BattleDamageNumberSteps handlers;
-    BattleEffect*           slot;
-    BattleEffect*           work;
+    BattleDamageNumberStepRoutines handlers;
+    BattleEffect*                  slot;
+    BattleEffect*                  work;
 
-    handlers = g_BattleDamageNumberSteps;
+    handlers = g_BattleDamageNumberStepRoutines;
     handlers.steps[D_801EC2E0->header.mode]();
     if (ACTOR_IN_USE(*SELF(PartyMember))) {
         switch (D_801EC2E0->unk_07) {

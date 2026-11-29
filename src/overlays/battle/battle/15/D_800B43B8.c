@@ -5,7 +5,7 @@ static u8 s_gap_800B43B8[28] = {
     0xC8, 0x6C, 0x09, 0x80, 0x14, 0x6E, 0x09, 0x80, 0x90, 0x6E, 0x09, 0x80,
 };
 Callback D_800B43D4[17] = {func_80096F3C, Battle_ChooseAbility, Battle_ResetAbilitySelection, Battle_RouteAbilityTarget, func_8009773C, func_80097D1C, func_80096F78, Battle_SetCommandType, Battle_SetCommandId, Battle_SelectAbilityEnemyTarget, Battle_SelectAbilityPartyTarget, Battle_ResetSelectionLatch, Battle_SetPhaseStep, Battle_SetAbilityTargetSide, Battle_ToggleAbilityTargetSide, Battle_ResetSelectionLatch, Battle_SetPhaseStep};
-Callback g_BattleExamineSteps[4] = {Battle_StartExamineTarget, Battle_SelectExamineEnemyTarget, Battle_ConfirmExamine, Battle_CancelExamine};
+Callback g_BattleExamineStepRoutines[4] = {Battle_StartExamineTarget, Battle_SelectExamineEnemyTarget, Battle_ConfirmExamine, Battle_CancelExamine};
 Callback D_800B4428[12] = {func_80098388, Battle_SelectItem, Battle_ResetItemSelection, Battle_RouteItemTarget, func_80098B08, func_80099178, func_80099328, Battle_RouteEquipItem, func_80099F90, func_8009A590, func_800983C4, Battle_StartItemCommand};
 Callback D_800B4458[5] = {Battle_StartItemTarget, Battle_SelectItemEnemyTarget, Battle_SelectItemPartyTarget, Battle_ConfirmItem, Battle_CancelItem};
 Callback D_800B446C[4] = {Battle_SetItemTargetSide, Battle_ToggleItemTargetSide, Battle_ConfirmItem, Battle_CancelItem};

@@ -55,11 +55,11 @@ MATCH void func_801EEE9C(void) {
 #include "shared/Effect_StartPlaying.h"
 
 MATCH s32 func_801EEF3C(void) {
-    SYS_DISPATCH_BYTE(g_BMagicEffectModes, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE(g_BMagicEffectModeRoutines, SELF(PartyMember)->header.mode);
 }
 
 MATCH void func_801EEF80(void) {
-    Magic161Steps handlers;
+    Magic161StepRoutines handlers;
 
     handlers = D_801EEC10;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

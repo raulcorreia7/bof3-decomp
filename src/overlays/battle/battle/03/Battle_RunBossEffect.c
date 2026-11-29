@@ -2,8 +2,8 @@
 
 /* func_801E5C1C */
 MATCH void Battle_RunBossEffect(void) {
-    BattleBossEffectSteps handlers;
+    BattleBossEffectStepRoutines handlers;
 
-    handlers = g_BattleBossEffectSteps;
+    handlers = g_BattleBossEffectStepRoutines;
     handlers.steps[D_801EC2E0->effect_type]();
 }

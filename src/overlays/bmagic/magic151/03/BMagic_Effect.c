@@ -35,9 +35,9 @@ MATCH void BMagic_AccessionTransformUpdate(void) {
 
 /* func_801EEE38 */
 MATCH void BMagic_AccessionSoloUpdate(void) {
-    BMagicAccessionStageSteps handlers;
+    BMagicAccessionStageStepRoutines handlers;
 
-    handlers = g_BMagicAccessionSoloSteps;
+    handlers = g_BMagicAccessionSoloStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 3, g_Self);
 }
 
@@ -146,9 +146,9 @@ MATCH void BMagic_AccessionTransformEnd(void) {
 
 /* func_801EF318 */
 MATCH void BMagic_AccessionMergeUpdate(void) {
-    BMagicAccessionStageSteps handlers;
+    BMagicAccessionStageStepRoutines handlers;
 
-    handlers = g_BMagicAccessionMergeSteps;
+    handlers = g_BMagicAccessionMergeStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 3, g_Self);
 }
 
@@ -260,9 +260,9 @@ MATCH void BMagic_AccessionEnd(void) {
 
 /* func_801EFA34 */
 MATCH void BMagic_AccessionSequenceUpdate(void) {
-    BMagicEffectSteps handlers;
+    BMagicEffectStepRoutines handlers;
 
-    BMAGIC_DISPATCH_STEP_HANDLERS(g_BMagicAccessionSequenceSteps, header.step);
+    BMAGIC_DISPATCH_STEP_HANDLERS(g_BMagicAccessionSequenceStepRoutines, header.step);
 }
 
 /* func_801EFAAC */
@@ -361,7 +361,7 @@ MATCH void BMagic_AccessionSequenceEnd(void) {
 
 /* func_801EFE00 */
 MATCH void BMagic_AccessionDomeUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicAccessionDomeSteps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicAccessionDomeStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
         BMagic_AccessionDrawDome();
@@ -565,7 +565,7 @@ MATCH void BMagic_AccessionDrawFlare(void) {
 MATCH void BMagic_AccessionRayUpdate(void) {
     PartyMember* work;
 
-    SYS_DISPATCH_BYTE(g_BMagicAccessionRaySteps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicAccessionRayStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
         work = SELF(PartyMember);
@@ -667,7 +667,7 @@ MATCH void BMagic_AccessionDrawRay(u8 azimuth, u8 polar) {
  * matrix and draws its three bands. */
 /* func_801F10E8 */
 MATCH void BMagic_AccessionBandUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicAccessionBandSteps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicAccessionBandStepRoutines, SELF(PartyMember)->header.step);
     Battle_ProjectRange();
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrixQuarterRoll();
@@ -827,7 +827,7 @@ MATCH void BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask
 
 /* func_801F1C3C */
 MATCH void BMagic_AccessionGlowUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicAccessionGlowSteps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicAccessionGlowStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix5();
         BMagic_DrawGlowRingInner();

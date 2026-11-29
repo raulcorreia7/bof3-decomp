@@ -1,12 +1,12 @@
 #include "engine/slus/slus.h"
 
-/* copies the eight-entry table at g_UIMessageStateSteps to the stack and
+/* copies the eight-entry table at g_UIMessageStateStepRoutines to the stack and
  * dispatches the entry selected by the selection byte g_UIMessageState.
  */
 /* func_801507BC */
 MATCH void UI_MessageDispatchState(void) {
-    MessageStateSteps handlers;
+    MessageStateStepRoutines handlers;
 
-    handlers = g_UIMessageStateSteps;
+    handlers = g_UIMessageStateStepRoutines;
     handlers.steps[g_UIMessageState.state]();
 }

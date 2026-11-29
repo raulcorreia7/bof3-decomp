@@ -84,7 +84,7 @@ MATCH s32 BMagic_ShieldVariant(void) {
 
 /* func_801EF14C */
 MATCH void BMagic_ShieldBattlerUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicShieldBattlerSteps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicShieldBattlerStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
         BMagic_ShieldDrawRing();
@@ -261,12 +261,12 @@ MATCH void BMagic_ShieldDrawRing(void) {
 
 /* func_801EFE54 */
 MATCH void BMagic_ShieldGemDispatch(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModes + 6), 1, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 6), 1, g_Self);
 }
 
 /* func_801EFE98 */
 MATCH void BMagic_ShieldGemUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModes + 7), 2, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 7), 2, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_LaunchFromRing.h"

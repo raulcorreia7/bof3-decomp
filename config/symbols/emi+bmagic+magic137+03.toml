@@ -18,4 +18,4 @@ Effect_CountDownAndStep = { addr = 0x801EFD50, type = "func", source = "Counts t
 Effect_TickOnTimerZero = { addr = 0x801EFD9C, type = "func", source = "Counts the effect timer (byte 0x09) down by 1 per frame; at zero lowers the ticker (byte 0x0B) of battler g_BattleEffectBattler and clears the effect in magic137 (Corona)." }
 Effect_DispatchStep = { addr = 0x801EFFBC, type = "func", source = "Runs the handler that header.step (byte 0x02) selects from the effect's handler table in magic137 (Corona)." }
 Effect_AddActor = { addr = 0x801F007C, type = "func", source = "Adds the effect's actor and advances header.step (byte 0x02) once BATTLE_STATE_EFFECT_PLAYING is set in magic137 (Corona)." }
-g_BMagicEffectModes = { addr = 0x801F00F8, source = "Handlers of magic137 (Corona), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
+g_BMagicEffectModeRoutines = { addr = 0x801F00F8, source = "Handlers of magic137 (Corona), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }

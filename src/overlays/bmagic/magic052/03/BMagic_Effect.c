@@ -59,7 +59,7 @@ MATCH void func_801EEE94(void) {
 }
 
 MATCH void func_801EEEE0(void) {
-    Magic052Steps handlers = D_801EEC10;
+    Magic052StepRoutines handlers = D_801EEC10;
 
     g_Scripts = BATTLE_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

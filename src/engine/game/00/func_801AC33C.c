@@ -25,8 +25,8 @@ MATCH bool func_801AC33C(s32 ease_in, s32 distance) {
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     reached_x                     = 0;
     if ((SELF(Actor)->unk_18 + SELF(Actor)->unk_1C) == 0) {
-        g_CurrentActor->walk_dest_x = SELF(Actor)->pos.x.fixed + (g_FacingSteps[SELF(Actor)->direction & 0x7].x << 1) * (distance & BYTE_MASK);
-        g_CurrentActor->walk_dest_y = SELF(Actor)->pos.y.fixed + (g_FacingSteps[SELF(Actor)->direction & 0x7].y << 1) * (distance & BYTE_MASK);
+        g_CurrentActor->walk_dest_x = SELF(Actor)->pos.x.fixed + (g_FacingStepOffsets[SELF(Actor)->direction & 0x7].x << 1) * (distance & BYTE_MASK);
+        g_CurrentActor->walk_dest_y = SELF(Actor)->pos.y.fixed + (g_FacingStepOffsets[SELF(Actor)->direction & 0x7].y << 1) * (distance & BYTE_MASK);
         if ((ease_in & BYTE_MASK) != 0) {
             SELF(Actor)->unk_18 = step_x >> (distance & BYTE_MASK);
             SELF(Actor)->unk_1C = step_y >> (distance & BYTE_MASK);

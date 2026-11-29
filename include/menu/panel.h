@@ -227,7 +227,7 @@ ASSERT_SIZE(UIPanelOrigin, 2);
 typedef struct MenuPanelTask {
     u8   active; /* set to open the panel, cleared to close it */
     u8   panel;  /* UI_PanelUpdateTasks calls g_UIPanels.handlers[panel] */
-    u8   mode;   /* the panel's own mode: g_UIPanelModes[mode], the slide target choice, and the battle mode_00 */
+    u8   mode;   /* the panel's own mode: g_UIPanelModeRoutines[mode], the slide target choice, and the battle mode_00 */
     u8   state;
     /* vx and vy are screen positions. Signed so the slides write negatives plainly; a reader that
      * loads them with lhu writes (u16) at the use. */
