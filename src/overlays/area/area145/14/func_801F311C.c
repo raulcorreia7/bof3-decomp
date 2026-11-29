@@ -6,8 +6,8 @@ MATCH void func_801F311C(s16 x0, s16 y0, s16 x1, s16 y1) {
 
     setVector(&normal, y0 - y1, x1 - x0, 0);
     VectorNormal(&normal, &normal);
-    normal.vx = (normal.vx * 5) >> 12;
-    normal.vy = (normal.vy * 5) >> 12;
+    normal.vx = FIXED_MUL(normal.vx, 5);
+    normal.vy = FIXED_MUL(normal.vy, 5);
     prim      = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
     SetSemiTrans(prim, 1);

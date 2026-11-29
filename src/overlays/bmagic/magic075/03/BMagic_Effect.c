@@ -87,8 +87,8 @@ MATCH void func_801EF0D0(void) {
         angle                                 = (SELF(PartyMember)->param.unk_0B & 0x7) << 9;
         angle_cell                            = &g_ScratchPad;
         *angle_cell                           = angle;
-        SELF(PartyMember)->pos.x.fixed        = g_BattleEffectBattler->pos.x.fixed + ((rsin(angle) * 0xA000) >> 12);
-        SELF(PartyMember)->pos.y.fixed        = g_BattleEffectBattler->pos.y.fixed + ((rcos(*angle_cell) * 0xA000) >> 12);
+        SELF(PartyMember)->pos.x.fixed        = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin(angle), 0xA000);
+        SELF(PartyMember)->pos.y.fixed        = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(*angle_cell), 0xA000);
         SELF(PartyMember)->pos.z.part.integer = g_BattleEffectBattler->pos.z.part.integer + 0x180;
         SELF(PartyMember)->unk_25             = 0x1D;
         SELF(PartyMember)->unk_26             = 0;

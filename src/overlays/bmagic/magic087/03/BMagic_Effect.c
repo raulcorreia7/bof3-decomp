@@ -191,10 +191,10 @@ MATCH void func_801EF580(s32 phase) {
         SetPolyGT4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPad.cells.words[1] = ((SELF(PartyMember)->unk_04 + i + phase + 1) & 0x1F) << 7;
-        offset                      = ((rsin(g_ScratchPad.cells.words[1]) * 8) >> 12) + 4;
+        offset                      = FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), 8) + 4;
         setXY2(prim, SELF(PartyMember)->screen_x.value - offset, SELF(PartyMember)->screen_y.value - (i + 1) * 8, prim->x0 + 8, SELF(PartyMember)->screen_y.value - (i + 1) * 8);
         g_ScratchPad.cells.words[1] = ((SELF(PartyMember)->unk_04 + phase + i) & 0x1F) << 7;
-        offset                      = ((rsin(g_ScratchPad.cells.words[1]) * 8) >> 12) + 4;
+        offset                      = FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), 8) + 4;
         prim->x2                    = SELF(PartyMember)->screen_x.value - offset;
         prim->y2                    = SELF(PartyMember)->screen_y.value - i * 8;
         prim->x3                    = prim->x2 + 8;

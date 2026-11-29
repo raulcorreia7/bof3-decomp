@@ -329,12 +329,12 @@ MATCH void func_801EFCC8(void) {
             PSX_SET_SEMI_TRANSPARENT(poly);
             g_ScratchPad.cells.halves[0] = D_801F00B0[i] * 4 + 50;
             g_ScratchPad.cells.halves[2] = D_801F00B0[i] * 15;
-            g_ScratchPadVectors[0].vx    = (rcos(0x200) * g_ScratchPad.cells.halves[0]) >> 12;
-            g_ScratchPadVectors[0].vy    = (rsin(0x200) * g_ScratchPad.cells.halves[0]) >> 12;
+            g_ScratchPadVectors[0].vx    = FIXED_MUL(rcos(0x200), g_ScratchPad.cells.halves[0]);
+            g_ScratchPadVectors[0].vy    = FIXED_MUL(rsin(0x200), g_ScratchPad.cells.halves[0]);
             g_ScratchPadVectors[0].vz    = -g_ScratchPad.cells.halves[2];
-            setVector(&g_ScratchPadVectors[1], (rcos(0x600) * g_ScratchPad.cells.halves[0]) >> 12, (rsin(0x600) * g_ScratchPad.cells.halves[0]) >> 12, -g_ScratchPad.cells.halves[2]);
-            setVector(&g_ScratchPadVectors[2], (rcos(0xE00) * g_ScratchPad.cells.halves[0]) >> 12, (rsin(0xE00) * g_ScratchPad.cells.halves[0]) >> 12, -g_ScratchPad.cells.halves[2]);
-            setVector(&g_ScratchPadVectors[3], (rcos(0xA00) * g_ScratchPad.cells.halves[0]) >> 12, (rsin(0xA00) * g_ScratchPad.cells.halves[0]) >> 12, -g_ScratchPad.cells.halves[2]);
+            setVector(&g_ScratchPadVectors[1], FIXED_MUL(rcos(0x600), g_ScratchPad.cells.halves[0]), FIXED_MUL(rsin(0x600), g_ScratchPad.cells.halves[0]), -g_ScratchPad.cells.halves[2]);
+            setVector(&g_ScratchPadVectors[2], FIXED_MUL(rcos(0xE00), g_ScratchPad.cells.halves[0]), FIXED_MUL(rsin(0xE00), g_ScratchPad.cells.halves[0]), -g_ScratchPad.cells.halves[2]);
+            setVector(&g_ScratchPadVectors[3], FIXED_MUL(rcos(0xA00), g_ScratchPad.cells.halves[0]), FIXED_MUL(rsin(0xA00), g_ScratchPad.cells.halves[0]), -g_ScratchPad.cells.halves[2]);
             poly->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x340, 0x100);
             poly->clut  = GetClut(0, 0x1E2);
             setUVWH(poly, 0, 0, 32, 32);

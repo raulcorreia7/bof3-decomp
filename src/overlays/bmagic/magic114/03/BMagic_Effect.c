@@ -482,7 +482,7 @@ MATCH void func_801F0004(void) {
         RotAverage4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth,
                     &flag);
         if (SELF(PartyMember)->header.step < 2) {
-            g_ScratchPad.cells.halves[1] = (rsin(((g_FrameCount + i) & 0x3F) << 6) * 32 >> 12) + 160;
+            g_ScratchPad.cells.halves[1] = FIXED_MUL(rsin(((g_FrameCount + i) & 0x3F) << 6), 32) + 160;
             setRGB0(prim, g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1]);
         } else {
             g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_09 * 10;

@@ -81,9 +81,9 @@ MATCH void func_801EF0B0(void) {
         poly = (POLY_G3*)g_GfxPrimCursor;
         SetPolyG3(poly);
         SetSemiTrans(poly, 1);
-        setXY3(poly, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, SELF(PartyMember)->screen_x.value + ((rsin(i << 9) * radius) >> 12),
-               SELF(PartyMember)->screen_y.value + ((rcos(i << 9) * radius) >> 12), SELF(PartyMember)->screen_x.value + ((rsin((i + 1) << 9) * radius) >> 12),
-               SELF(PartyMember)->screen_y.value + ((rcos((i + 1) << 9) * radius) >> 12));
+        setXY3(poly, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), radius),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), radius), SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), radius),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 9), radius));
         setRGB0(poly, red, green, blue);
         setRGB1(poly, 1, 1, 1);
         setRGB2(poly, 1, 1, 1);
@@ -156,7 +156,7 @@ MATCH void func_801EF588(void) {
 }
 
 MATCH void func_801EF5D8(void) {
-    SELF(PartyMember)->timer = 16 + (rsin((SELF(PartyMember)->param.unk_0B & 0x3F) << 6) * 4 >> 12);
+    SELF(PartyMember)->timer = 16 + FIXED_MUL(rsin((SELF(PartyMember)->param.unk_0B & 0x3F) << 6), 4);
     SELF(PartyMember)->unk_0C++;
     if (SELF(PartyMember)->unk_0C == 0x10) {
         SELF(PartyMember)->header.step++;
@@ -166,7 +166,7 @@ MATCH void func_801EF5D8(void) {
 MATCH void func_801EF654(void) {
     u8 timer;
 
-    SELF(PartyMember)->timer  = ((rsin((SELF(PartyMember)->param.unk_0B & 0x3F) << 6) * 4) >> 0xC) + 16;
+    SELF(PartyMember)->timer  = FIXED_MUL(rsin((SELF(PartyMember)->param.unk_0B & 0x3F) << 6), 4) + 16;
     timer                     = SELF(PartyMember)->unk_09 - 2;
     SELF(PartyMember)->unk_09 = timer;
     if (!(timer & BYTE_MASK)) {
@@ -369,9 +369,9 @@ MATCH void func_801F03E0(void) {
         poly = (POLY_G3*)g_GfxPrimCursor;
         SetPolyG3(poly);
         SetSemiTrans(poly, 1);
-        setXY3(poly, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, SELF(PartyMember)->screen_x.value + ((rsin(i << 9) * radius) >> 12),
-               SELF(PartyMember)->screen_y.value + ((rcos(i << 9) * radius) >> 12), SELF(PartyMember)->screen_x.value + ((rsin((i + 1) << 9) * radius) >> 12),
-               SELF(PartyMember)->screen_y.value + ((rcos((i + 1) << 9) * radius) >> 12));
+        setXY3(poly, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), radius),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), radius), SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), radius),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 9), radius));
         setRGB0(poly, centre, centre, centre);
         setRGB1(poly, red, green, blue);
         setRGB2(poly, red, green, blue);
@@ -399,10 +399,10 @@ MATCH void func_801F05B4(void) {
         poly = (POLY_G4*)g_GfxPrimCursor;
         SetPolyG4(poly);
         SetSemiTrans(poly, 1);
-        setXY4(poly, SELF(PartyMember)->screen_x.value + ((rsin(i << 9) * outer) >> 12), SELF(PartyMember)->screen_y.value + ((rcos(i << 9) * outer) >> 12),
-               SELF(PartyMember)->screen_x.value + ((rsin((i + 1) << 9) * outer) >> 12), SELF(PartyMember)->screen_y.value + ((rcos((i + 1) << 9) * outer) >> 12),
-               SELF(PartyMember)->screen_x.value + ((rsin(i << 9) * inner) >> 12), SELF(PartyMember)->screen_y.value + ((rcos(i << 9) * inner) >> 12),
-               SELF(PartyMember)->screen_x.value + ((rsin((i + 1) << 9) * inner) >> 12), SELF(PartyMember)->screen_y.value + ((rcos((i + 1) << 9) * inner) >> 12));
+        setXY4(poly, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), outer), SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), outer),
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), outer), SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 9), outer),
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), inner), SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), inner),
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), inner), SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 9), inner));
         setRGB0(poly, 1, 1, 1);
         setRGB1(poly, 1, 1, 1);
         setRGB2(poly, red, green, blue);

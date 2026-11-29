@@ -13,13 +13,13 @@ MATCH void GFX_DrawShadedDisc(s16 x, s16 y, s16 radius, u8 center_shade, u8 rim_
         packet = GFX_BeginPolyG3(1);
         next   = angle + 128;
         other  = (next & ANGLE_MASK);
-        setXY2(packet, x, y, (s16)(x + ((radius * rcos((u16)angle)) >> 0x0C)), (s16)(y + ((radius * rsin((u16)angle)) >> 0x0C)));
-        packet->x2 = (s16)(x + ((radius * rcos((u16)other)) >> 0x0C));
+        setXY2(packet, x, y, (s16)(x + FIXED_MUL(radius, rcos((u16)angle))), (s16)(y + FIXED_MUL(radius, rsin((u16)angle))));
+        packet->x2 = (s16)(x + FIXED_MUL(radius, rcos((u16)other)));
         scale      = rsin((u16)other);
         setRGB0(packet, center_shade, center_shade, center_shade);
         setRGB1(packet, rim_shade, rim_shade, rim_shade);
         setRGB2(packet, rim_shade, rim_shade, rim_shade);
-        packet->y2 = (s16)(y + ((radius * scale) >> 0x0C));
+        packet->y2 = (s16)(y + FIXED_MUL(radius, scale));
         GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G3));
         angle = next;
     } while ((u16)angle < ONE);

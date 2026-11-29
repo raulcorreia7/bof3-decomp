@@ -303,7 +303,7 @@ MATCH void func_801EFE8C(void) {
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         angle                          = &g_ScratchPad.cells.halves[7];
         *angle                         = ((SELF(PartyMember)->unk_09 * 3) & 0x3F) << 6;
-        g_ScratchPad.cells.halves[0]   = SELF(PartyMember)->unk_0C + ((rsin((g_FrameCount & 0xF) << 6) * 16) >> 12);
+        g_ScratchPad.cells.halves[0]   = SELF(PartyMember)->unk_0C + FIXED_MUL(rsin((g_FrameCount & 0xF) << 6), 16);
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + ((rcos(*angle) * g_ScratchPad.cells.halves[0]) >> 3);
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + ((rsin(*angle) * g_ScratchPad.cells.halves[0]) >> 3);
         SELF(PartyMember)->pos.y.fixed += (rcos((g_FrameCount & 0x3F) << 6) * 128) >> 3;

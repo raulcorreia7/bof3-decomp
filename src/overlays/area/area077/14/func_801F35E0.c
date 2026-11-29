@@ -22,7 +22,7 @@ MATCH s16 func_801F35E0(s32 origin_x, s32 origin_y, s16 scroll_x, s16 scroll_y, 
     if (angle < 0) {
         angle += 0x3F;
     }
-    offset                  = ((s16)radius * rsin((u16)((u32)angle >> 6))) >> 12;
+    offset                  = FIXED_MUL((s16)radius, rsin((u16)((u32)angle >> 6)));
     y                       = offset + 0x24;
     MEM(s16, AREA_WORK + 2) = origin_y;
     MEM(s16, AREA_WORK + 2) += y;

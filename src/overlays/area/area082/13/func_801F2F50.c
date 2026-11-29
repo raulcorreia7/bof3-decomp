@@ -27,13 +27,13 @@ MATCH void func_801F2F50(Vec3S32* pos, s16 radius_a, s16 radius_b, u16 angle_b, 
         SetPolyG3(prim);
         SetSemiTrans(prim, 1);
         setXY0(prim, screen.vx, screen.vy);
-        rot.vx   = (scale.vx * rcos(angle)) >> 12;
-        rot.vy   = (scale.vy * rsin(angle)) >> 12;
+        rot.vx   = FIXED_MUL(scale.vx, rcos(angle));
+        rot.vy   = FIXED_MUL(scale.vy, rsin(angle));
         prim->x1 = screen.vx + ((rot.vx * rcos(angle_b) - rot.vy * rsin(angle_b)) >> 12);
         prim->y1 = screen.vy + ((rot.vx * rsin(angle_b) + rot.vy * rcos(angle_b)) >> 12);
         angle += ONE / 16;
-        rot.vx   = (scale.vx * rcos(angle)) >> 12;
-        rot.vy   = (scale.vy * rsin(angle)) >> 12;
+        rot.vx   = FIXED_MUL(scale.vx, rcos(angle));
+        rot.vy   = FIXED_MUL(scale.vy, rsin(angle));
         prim->x2 = screen.vx + ((rot.vx * rcos(angle_b) - rot.vy * rsin(angle_b)) >> 12);
         prim->y2 = screen.vy + ((rot.vx * rsin(angle_b) + rot.vy * rcos(angle_b)) >> 12);
         setRGB0(prim, shade_a, shade_a, phase ? shade_a : 0);

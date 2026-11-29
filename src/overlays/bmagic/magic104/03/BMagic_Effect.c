@@ -175,9 +175,9 @@ MATCH void func_801EF370(void) {
     }
     for (k = g_ScratchPad.cells.halves[2]; k > 16; k--) {
         setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(0), FIXED_MUL(rcos((k - 1) << 7), g_ScratchPad.cells.halves[0])),
-                  FIXED_MUL(rcos(0), FIXED_MUL(rcos((k - 1) << 7), g_ScratchPad.cells.halves[0])), g_ScratchPadVectors[0].vz = (u32)(rsin((k - 1) << 7) * g_ScratchPad.cells.halves[0]) >> 12);
+                  FIXED_MUL(rcos(0), FIXED_MUL(rcos((k - 1) << 7), g_ScratchPad.cells.halves[0])), g_ScratchPadVectors[0].vz = (u32)FIXED_MUL(rsin((k - 1) << 7), g_ScratchPad.cells.halves[0]));
         setVector(&g_ScratchPadVectors[3], FIXED_MUL(rsin(0), FIXED_MUL(rcos(k << 7), g_ScratchPad.cells.halves[0])), FIXED_MUL(rcos(0), FIXED_MUL(rcos(k << 7), g_ScratchPad.cells.halves[0])),
-                  g_ScratchPadVectors[2].vz = (u32)(rsin(k << 7) * g_ScratchPad.cells.halves[0]) >> 12);
+                  g_ScratchPadVectors[2].vz = (u32)FIXED_MUL(rsin(k << 7), g_ScratchPad.cells.halves[0]));
         for (i = 1; i <= 16; i++) {
             g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
             g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;
@@ -299,7 +299,7 @@ MATCH void func_801EFE34(void) {
     s32      radius;
 
     radius                       = rcos(0x800) * 34;
-    g_ScratchPad.cells.halves[0] = radius * (SELF(PartyMember)->unk_09 + 1) >> 12;
+    g_ScratchPad.cells.halves[0] = FIXED_MUL(radius, (SELF(PartyMember)->unk_09 + 1));
     radius                       = rcos(0x800) * 34;
     g_ScratchPad.cells.halves[1] = radius * SELF(PartyMember)->unk_09 >> 12;
     g_ScratchPadVectors[1].vx    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);

@@ -30,10 +30,10 @@ MATCH void func_801F4138(s16 centre_x, s16 centre_y, s16 radius, s16 centre_shad
         prim = (POLY_G3*)g_GfxPrimCursor;
         SetPolyG3(prim);
         SetSemiTrans(prim, 1);
-        setXY2(prim, centre_x, centre_y, centre_x + ((radius * rcos((u16)phase)) >> 12), centre_y + ((radius * rsin((u16)phase)) >> 12));
+        setXY2(prim, centre_x, centre_y, centre_x + FIXED_MUL(radius, rcos((u16)phase)), centre_y + FIXED_MUL(radius, rsin((u16)phase)));
         phase += 0x80;
-        prim->x2 = centre_x + ((radius * rcos((u16)phase)) >> 12);
-        prim->y2 = centre_y + ((radius * rsin((u16)phase)) >> 12);
+        prim->x2 = centre_x + FIXED_MUL(radius, rcos((u16)phase));
+        prim->y2 = centre_y + FIXED_MUL(radius, rsin((u16)phase));
         setRGB0(prim, centre_color, centre_color, centre_color);
         setRGB1(prim, arc_color, arc_color, arc_color);
         setRGB2(prim, arc_color, arc_color, arc_color);

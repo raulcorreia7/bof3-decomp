@@ -176,10 +176,10 @@ MATCH void func_801EF540(void) {
 
     phase                     = (SELF(PartyMember)->unk_09 + SELF(PartyMember)->param.unk_0B) & 0x3F;
     SP_REF(s16, 2)            = BMAGIC_PHASE_ANGLE(phase);
-    angle                     = SELF(PartyMember)->unk_14 + ((rsin((s16)BMAGIC_PHASE_ANGLE(phase)) * 0x12C) >> 0xC);
+    angle                     = SELF(PartyMember)->unk_14 + FIXED_MUL(rsin((s16)BMAGIC_PHASE_ANGLE(phase)), 0x12C);
     SELF(PartyMember)->unk_0C = angle;
-    SELF(PartyMember)->pos.x.fixed += (rsin(angle) * 0x7000) >> 0xC;
-    SELF(PartyMember)->pos.y.fixed += (rcos(SELF(PartyMember)->unk_0C) * 0x7000) >> 0xC;
+    SELF(PartyMember)->pos.x.fixed += FIXED_MUL(rsin(angle), 0x7000);
+    SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->unk_0C), 0x7000);
     Battle_ProjectRange();
     func_801EF7E8();
     count                     = SELF(PartyMember)->unk_09 + 1;
@@ -196,10 +196,10 @@ MATCH void func_801EF660(void) {
 
     phase                     = (SELF(PartyMember)->unk_09 + SELF(PartyMember)->param.unk_0B) & 0x3F;
     SP_REF(s16, 2)            = BMAGIC_PHASE_ANGLE(phase);
-    angle                     = SELF(PartyMember)->unk_14 + ((rsin((s16)BMAGIC_PHASE_ANGLE(phase)) * 0x12C) >> 0xC);
+    angle                     = SELF(PartyMember)->unk_14 + FIXED_MUL(rsin((s16)BMAGIC_PHASE_ANGLE(phase)), 0x12C);
     SELF(PartyMember)->unk_0C = angle;
-    SELF(PartyMember)->pos.x.fixed += (rsin(angle) * 0x7000) >> 0xC;
-    SELF(PartyMember)->pos.y.fixed += (rcos(SELF(PartyMember)->unk_0C) * 0x7000) >> 0xC;
+    SELF(PartyMember)->pos.x.fixed += FIXED_MUL(rsin(angle), 0x7000);
+    SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->unk_0C), 0x7000);
     Battle_ProjectRange();
     func_801EF7E8();
     SELF(PartyMember)->unk_09 += 1;
