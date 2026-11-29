@@ -999,7 +999,6 @@ void        Battle_AddMessage(u32 index, u32 record_type, u8* text);
 /* func_801DEA64 */
 void        Battle_ShowMessage(void* message_slot);
 s32         func_801DEE4C();
-void        Battle_RequestScriptAsEnemyActor(u32 enemy_index, u32 script_index);
 #if defined(MATCHING)
 /* A second name for Script_Select that also passes the payload the retail call leaves in $a1. */
 void Actor_SelectScript_keep_a1(u32 selector, u32 payload);
