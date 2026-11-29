@@ -20,9 +20,12 @@ extern Callback D_800C2744[];
 extern Callback D_800C2774[];
 
 /* The enemy-work mode dispatch each installer publishes at unk_E4. */
-void func_800C1D74(s32 mode);
-void func_800C1E60(s32 mode);
-void func_800C1F4C(s32 mode);
+/* func_800C1D74 */
+void Boss_EnemyScriptMode2(s32 mode);
+/* func_800C1E60 */
+void Boss_EnemyScriptMode3(s32 mode);
+/* func_800C1F4C */
+void Boss_EnemyScriptMode4(s32 mode);
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss008+16.toml. */
 void Boss_ChooseBattleEnding4(void);
 void Boss_EndBattle4(void);
@@ -43,5 +46,8 @@ void func_800C236C(u8 phase);
 /* One enemy kind's colour, from kind 8 up. */
 extern RGBU8 D_800C2640[];
 void         func_801D9DBC(s16 x, s16 y, u8 template_index, u16 packed_color, u8 semi_trans);
+
+/* func_800C1C88 */
+void Boss_EnemyScriptMode(s32 mode);
 
 #endif

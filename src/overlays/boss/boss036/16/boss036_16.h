@@ -20,7 +20,9 @@ extern Callback D_800C20B0[];
 extern Callback D_800C20BC[];
 
 u8   Battle_IsEnemyBlocked(void);
-void func_800C1B24(s32 mode);
-void func_800C1D40(s32 mode);
+/* func_800C1B24 */
+void Boss_EnemyScriptMode(s32 mode);
+/* func_800C1D40 */
+void Boss_EnemyScriptMode2(s32 mode);
 
 #endif
