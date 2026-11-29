@@ -19,7 +19,7 @@ NON_MATCHING void func_801A3080(Actor* actor, u8 facing) {
     if (g_ActorTurnRamps[n].flags & 1) {
         return;
     }
-    if (work->vx + work->vy != 0) {
+    if (work->vel.x + work->vel.y != 0) {
         rise = Area_HeightSample(work->pos.x.fixed + g_FacingStepOffsets[(u8)facing].x, work->pos.y.fixed + g_FacingStepOffsets[(u8)facing].y) - COORD_INT(SELF(Actor)->pos.z);
         if (facing & 2) {
             {
