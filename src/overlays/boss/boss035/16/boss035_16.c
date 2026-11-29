@@ -1,15 +1,18 @@
 /* boss035: one source file; the bytes show no boundary inside this image. */
 #include "boss035_16.h"
 
-MATCH void func_800C181C(void) {
+/* func_800C181C */
+MATCH void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(D_800C1D2C, 1, g_Self);
 }
 
-MATCH void func_800C1860(void) {
-    Boss_StartEnemyScriptAction(D_800C1D04, func_800C18C4, D_800C1D1C);
+/* func_800C1860 */
+MATCH void Boss_InitEnemyAction(void) {
+    Boss_StartEnemyScriptAction(D_800C1D04, Boss_EnemyScriptMode, D_800C1D1C);
 }
 
-MATCH void func_800C18C4(s32 mode) {
+/* func_800C18C4 */
+MATCH void Boss_EnemyScriptMode(s32 mode) {
     D_800C1D5C[(u8)mode]();
 }
 
@@ -28,15 +31,18 @@ MATCH void func_800C190C(void) {
     }
 }
 
-MATCH void func_800C1950(void) {
+/* func_800C1950 */
+MATCH void Boss_RunMode2(void) {
     SYS_DISPATCH_TASK(D_800C1D68, 1, g_Self);
 }
 
-MATCH void func_800C1994(void) {
-    Boss_StartEnemyScriptAction(D_800C1D10, func_800C19F8, D_800C1D24);
+/* func_800C1994 */
+MATCH void Boss_InitEnemyAction2(void) {
+    Boss_StartEnemyScriptAction(D_800C1D10, Boss_EnemyScriptMode2, D_800C1D24);
 }
 
-MATCH void func_800C19F8(s32 mode) {
+/* func_800C19F8 */
+MATCH void Boss_EnemyScriptMode2(s32 mode) {
     D_800C1D98[(u8)mode]();
 }
 
@@ -50,15 +56,18 @@ MATCH void func_800C1A44(void) {
 MATCH void func_800C1A4C(void) {
 }
 
-MATCH void func_800C1A54(void) {
+/* func_800C1A54 */
+MATCH void Boss_RunMode3(void) {
     SYS_DISPATCH_TASK(D_800C1DA4, 1, g_Self);
 }
 
-MATCH void func_800C1A98(void) {
-    Boss_StartEnemyScriptAction(D_800C1D04, func_800C1AFC, D_800C1D1C);
+/* func_800C1A98 */
+MATCH void Boss_InitEnemyAction3(void) {
+    Boss_StartEnemyScriptAction(D_800C1D04, Boss_EnemyScriptMode3, D_800C1D1C);
 }
 
-MATCH void func_800C1AFC(s32 mode) {
+/* func_800C1AFC */
+MATCH void Boss_EnemyScriptMode3(s32 mode) {
     D_800C1DD4[(u8)mode]();
 }
 

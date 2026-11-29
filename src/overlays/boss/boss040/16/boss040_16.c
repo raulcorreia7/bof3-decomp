@@ -1,7 +1,8 @@
 /* boss040: one source file; the bytes show no boundary inside this image. */
 #include "boss040_16.h"
 
-MATCH void func_800C1804(void) {
+/* func_800C1804 */
+MATCH void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(D_800C1B30, 1, g_Self);
 }
 

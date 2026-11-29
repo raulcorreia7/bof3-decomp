@@ -1,7 +1,8 @@
 /* boss018: one source file; the bytes show no boundary inside this image. */
 #include "boss018_16.h"
 
-MATCH void func_800C184C(void) {
+/* func_800C184C */
+MATCH void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(D_800C2CAC, 1, g_Self);
 }
 
@@ -15,7 +16,7 @@ MATCH void func_800C1890(void) {
         SYS_SetFlag(g_SceneFlags, 53);
     }
     work = g_BattleCurrentEnemy;
-    EnemyBattler_SetScript(work, D_800C2C38, func_800C197C, D_800C2C8C);
+    EnemyBattler_SetScript(work, D_800C2C38, Boss_EnemyScriptMode, D_800C2C8C);
     ACTOR_SET_MODE(1);
     Script_Request(2);
     Script_AnimStepLoop();
@@ -28,7 +29,8 @@ MATCH void Boss_EndEntrance(void) {
     }
 }
 
-MATCH void func_800C197C(s32 mode) {
+/* func_800C197C */
+MATCH void Boss_EnemyScriptMode(s32 mode) {
     D_800C2CDC[(u8)mode]();
 }
 
@@ -58,7 +60,7 @@ MATCH void func_800C1A2C(void) {
         SYS_SetFlag(g_SceneFlags, 54);
     }
     work = g_BattleCurrentEnemy;
-    EnemyBattler_SetScript(work, D_800C2C44, func_800C1B18, D_800C2C94);
+    EnemyBattler_SetScript(work, D_800C2C44, Boss_EnemyScriptMode2, D_800C2C94);
     ACTOR_SET_MODE(1);
     Script_Request(2);
     Script_AnimStepLoop();
@@ -71,7 +73,8 @@ MATCH void Boss_EndEntrance2(void) {
     }
 }
 
-MATCH void func_800C1B18(s32 mode) {
+/* func_800C1B18 */
+MATCH void Boss_EnemyScriptMode2(s32 mode) {
     D_800C2D18[(u8)mode]();
 }
 
@@ -87,7 +90,8 @@ MATCH void func_800C1B74(void) {
 MATCH void func_800C1B7C(void) {
 }
 
-MATCH void func_800C1B84(void) {
+/* func_800C1B84 */
+MATCH void Boss_RunMode2(void) {
     SYS_DISPATCH_TASK(D_800C2D24, 1, g_Self);
 }
 
@@ -99,13 +103,14 @@ MATCH void func_800C1BC8(void) {
         SYS_SetFlag(g_SceneFlags, 55U);
     }
     g_BattleCurrentEnemy->script   = &D_800C2C50;
-    g_BattleCurrentEnemy->unk_E4   = func_800C1C6C;
+    g_BattleCurrentEnemy->unk_E4   = Boss_EnemyScriptMode3;
     g_BattleCurrentEnemy->unk_E8   = &D_800C2C9C;
     SELF(PartyMember)->header.mode = 2;
     Script_AnimStepLoop();
 }
 
-MATCH void func_800C1C6C(s32 mode) {
+/* func_800C1C6C */
+MATCH void Boss_EnemyScriptMode3(s32 mode) {
     D_800C2D54[(u8)mode]();
 }
 
@@ -152,7 +157,7 @@ MATCH void func_800C1DC4(void) {
     } else {
         g_BattleCurrentEnemy->script = D_800C2C5C;
     }
-    g_BattleCurrentEnemy->unk_E4   = func_800C2074;
+    g_BattleCurrentEnemy->unk_E4   = Boss_EnemyScriptMode4;
     g_BattleCurrentEnemy->unk_E8   = &D_800C2CA4;
     SELF(PartyMember)->header.mode = 2;
     Script_AnimStepLoop();
@@ -178,7 +183,8 @@ MATCH void func_800C1F28(void) {
     SELF(PartyMember)->unk_03      = 0;
 }
 
-MATCH void func_800C1FF8(void) {
+/* func_800C1FF8 */
+MATCH void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(D_800C2DAC, 2, g_Self);
 }
 
@@ -195,7 +201,8 @@ MATCH void func_800C2064(void) {
 MATCH void func_800C206C(void) {
 }
 
-MATCH void func_800C2074(s32 mode) {
+/* func_800C2074 */
+MATCH void Boss_EnemyScriptMode4(s32 mode) {
     D_800C2DB8[(u8)mode]();
 }
 

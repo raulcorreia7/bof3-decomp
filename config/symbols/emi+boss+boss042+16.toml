@@ -1,4 +1,5 @@
 ["emi/boss/boss042/16"]
+Boss_RunMode = { addr = 0x800C1804, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_InitEnemy = { addr = 0x800C1848, type = "func", source = "Sets up the current boss enemy of boss042: points its script at D_800C1990, its mode handler (member 0xE4) at func_800C18AC and its action table (member 0xE8) at D_800C199C, flags BATTLER_ACTION_OWN_MODE, sets header.mode (byte 0x01) to 2 and runs Script_AnimStepLoop." }
 Boss_InstallBattleHooks = { addr = 0x800C18FC, type = "func", source = "Installs the boss battle hooks of boss042: Boss_ChooseBattleEnding into g_BattleChooseEndingHook, Boss_EndBattle into g_BattleEndHook and Boss_RunBattleEvent into g_BossBattleEventHook." }
 Boss_RunBattleEvent = { addr = 0x800C1934, type = "func", source = "Handles the boss battle events of boss042: ignores every event mode and returns 0." }

@@ -1,7 +1,8 @@
 /* boss055: one source file; the bytes show no boundary inside this image. */
 #include "boss055_16.h"
 
-MATCH void func_800C1864(void) {
+/* func_800C1864 */
+MATCH void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(D_800C356C, 1, g_Self);
 }
 
@@ -22,7 +23,8 @@ MATCH void func_800C18A8(void) {
     Script_AnimStepLoop();
 }
 
-MATCH void func_800C1960(void) {
+/* func_800C1960 */
+MATCH void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(D_800C359C, 2, g_Self);
 }
 
@@ -41,7 +43,8 @@ MATCH void func_800C19FC(void) {
     SELF(PartyMember)->header.step = 0;
 }
 
-MATCH void func_800C1A48(void) {
+/* func_800C1A48 */
+MATCH void Boss_RunStep2(void) {
     SYS_DISPATCH_TASK(D_800C35A4, 2, g_Self);
 }
 
@@ -65,7 +68,8 @@ MATCH void func_800C1B08(void) {
     SELF(PartyMember)->param.unk_0B = 0;
 }
 
-MATCH void func_800C1B6C(void) {
+/* func_800C1B6C */
+MATCH void Boss_RunStep3(void) {
     SYS_DISPATCH_TASK(D_800C35AC, 2, g_Self);
 }
 
@@ -76,7 +80,8 @@ MATCH void func_800C1BB0(void) {
 
 #include "overlays/boss/shared/Boss_RaiseEffectPlaying.h"
 
-MATCH void func_800C1C40(void) {
+/* func_800C1C40 */
+MATCH void Boss_RunStep4(void) {
     SYS_DISPATCH_TASK(D_800C35B4, 2, g_Self);
 }
 
@@ -101,7 +106,8 @@ MATCH void func_800C1CFC(void) {
     SELF(PartyMember)->unk_03      = 0;
 }
 
-MATCH void func_800C1D8C(void) {
+/* func_800C1D8C */
+MATCH void Boss_RunStep5(void) {
     SYS_DISPATCH_TASK(D_800C35CC, 2, g_Self);
 }
 
