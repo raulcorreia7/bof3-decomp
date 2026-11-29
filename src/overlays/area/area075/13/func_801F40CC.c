@@ -21,12 +21,12 @@ MATCH void func_801F40CC(void) {
     } else {
         D_801F58C7 = 0;
         D_801F58C8 = 0;
-        D_801F58C9 = D_801F5870[rand() & 0xF];
+        D_801F58C9 = D_801F5870[RANDOM_MASK(0xF)];
         /* FAKE: cse folds the constant base into absolute symbol loads. */
         FAKE_OPAQUE(state);
         state[0x10] += 1;
         if (state[0x10] >= D_801F5858[state[0xF]].count) {
-            state[0xF]  = D_801F5880[rand() & 0xF];
+            state[0xF]  = D_801F5880[RANDOM_MASK(0xF)];
             state[0x10] = 0;
         }
         seq        = state[0xF];

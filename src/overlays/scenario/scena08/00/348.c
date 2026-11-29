@@ -968,7 +968,7 @@ MATCH void func_801F9F8C(WorldPos* pos, s32 unused, s16 jitter, s32 layer) {
     Camera_ProjectPoint(&pos->x.fixed, &screen);
     size.vx = size.vy = 0x50;
     Game_ProjectWorldPoint(pos, &size, &scale);
-    angle = rand() & 0xFFF;
+    angle = RANDOM_MASK(0xFFF);
     depth = layer;
     for (i = -scale.vx; i <= scale.vx; i++) {
         root = SquareRoot0((scale.vx * scale.vx) - (i * i));
@@ -986,7 +986,7 @@ MATCH void func_801F9F8C(WorldPos* pos, s32 unused, s16 jitter, s32 layer) {
             Area_CellAddPrim(cell_x.fixed, cell_y.fixed, (s8)depth, sizeof(LINE_F2));
         }
         jitter = -jitter;
-        angle += rand() & 0xFF;
+        angle += RANDOM_MASK(0xFF);
     }
 }
 

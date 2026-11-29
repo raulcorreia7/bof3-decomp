@@ -23,7 +23,7 @@ MATCH s32 func_800A8F58(void) {
             for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
                 if (!(Battle_SlotIsBlocked(i) & BYTE_MASK)) {
                     if (g_Game.members[i].chr.stats.resistances[RES_INDEX_DEATH] < 6) {
-                        if ((rand() % 12) == 0) {
+                        if (RANDOM_MOD(12) == 0) {
                             count += 1;
                             g_Game.members[i].u.turn.damage_flags.value |= 0x100;
                         }
@@ -34,7 +34,7 @@ MATCH s32 func_800A8F58(void) {
             for (i = 3; i < 11; i++) {
                 if (!(Battle_SlotIsBlocked(i) & BYTE_MASK)) {
                     if (ENEMY_COMBATANT(i).stats.resistances[RES_INDEX_DEATH] < 6) {
-                        if ((rand() % 12) == 0) {
+                        if (RANDOM_MOD(12) == 0) {
                             count += 1;
                             ENEMY_COMBATANT(i).turn.damage_flags.value |= 0x100;
                         }
@@ -47,14 +47,14 @@ MATCH s32 func_800A8F58(void) {
         }
     } else if (g_Battle.target_selector < 3) {
         if (!(Battle_SlotIsBlocked(g_Battle.target_selector) & BYTE_MASK) && (g_Game.members[g_Battle.target_selector].chr.stats.resistances[RES_INDEX_DEATH] < 6)) {
-            if ((rand() % 12) == 0) {
+            if (RANDOM_MOD(12) == 0) {
                 g_Game.members[g_Battle.target_selector].u.turn.damage_flags.value |= 0x100;
                 return 1;
             }
         }
     } else {
         if (!(Battle_SlotIsBlocked(g_Battle.target_selector) & BYTE_MASK) && (ENEMY_COMBATANT(g_Battle.target_selector).stats.resistances[RES_INDEX_DEATH] < 6)) {
-            if ((rand() % 12) == 0) {
+            if (RANDOM_MOD(12) == 0) {
                 ENEMY_COMBATANT(g_Battle.target_selector).turn.damage_flags.value |= 0x100;
                 return 1;
             }

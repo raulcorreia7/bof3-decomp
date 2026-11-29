@@ -537,9 +537,9 @@ MATCH void func_801D26BC(void) {
         if ((i & 0xF) == 0) {
             j = 0;
             do {
-                a = rand() & 0xF;
+                a = RANDOM_MASK(0xF);
                 j++;
-                b        = rand() & 0xF;
+                b        = RANDOM_MASK(0xF);
                 tmp      = order[b];
                 order[b] = order[a];
                 order[a] = tmp;
@@ -549,11 +549,11 @@ MATCH void func_801D26BC(void) {
 
         dot->active = order[j++];
         if (SELF(Actor)->param.unk_0B == 0) {
-            dot->dx = (rand() & 0x1F) - 16;
-            dot->dy = (rand() & 0x1F) - 16;
+            dot->dx = RANDOM_MASK(0x1F) - 16;
+            dot->dy = RANDOM_MASK(0x1F) - 16;
         } else {
-            dot->dx = rand() & 0xF;
-            dot->dy = rand() & 0xF;
+            dot->dx = RANDOM_MASK(0xF);
+            dot->dy = RANDOM_MASK(0xF);
             if (dot->dx < dot->dy) {
                 dot->dx ^= dot->dy;
                 dot->dy ^= dot->dx;
@@ -789,9 +789,9 @@ MATCH void func_801D32F4(void) {
         if ((i & 0xF) == 0) {
             j = 0;
             do {
-                a = rand() & 0xF;
+                a = RANDOM_MASK(0xF);
                 j++;
-                b        = rand() & 0xF;
+                b        = RANDOM_MASK(0xF);
                 tmp      = order[b];
                 order[b] = order[a];
                 order[a] = tmp;
@@ -800,8 +800,8 @@ MATCH void func_801D32F4(void) {
         }
 
         dot->active = order[j++];
-        dot->dx     = rand() & 0xF;
-        dot->dy     = rand() & 0xF;
+        dot->dx     = RANDOM_MASK(0xF);
+        dot->dy     = RANDOM_MASK(0xF);
         if (dot->dx < dot->dy) {
             dot->dx ^= dot->dy;
             dot->dy ^= dot->dx;

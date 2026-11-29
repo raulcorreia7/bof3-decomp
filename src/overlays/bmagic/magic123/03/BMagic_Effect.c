@@ -200,7 +200,7 @@ MATCH void BMagic_FrostBreathMoteDrawRing(void) {
     u16      phase;
 
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->timer;
-    g_ScratchPad.cells.halves[7] = (SELF(PartyMember)->timer << 1) + (rand() & 7);
+    g_ScratchPad.cells.halves[7] = (SELF(PartyMember)->timer << 1) + RANDOM_MASK(7);
     for (i = 0; i < 6; i++) {
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
@@ -243,7 +243,7 @@ MATCH void BMagic_FrostBreathMoteDrawBurst(void) {
     shade                        = 0x20;
 draw:
     phase     = i << 9;
-    params[0] = (SELF(PartyMember)->param.unk_0B << 1) + 4 + (rand() & 3);
+    params[0] = (SELF(PartyMember)->param.unk_0B << 1) + 4 + RANDOM_MASK(3);
     params[3] = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(phase), params[0]);
     params[4] = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(phase), params[0]);
 

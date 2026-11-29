@@ -151,7 +151,7 @@ MATCH s32 func_801FCD60(void) {
     g_ScenarioState.state_04 = state
 
 /* func_801FCD68 */
-MATCH s32 Scene_Scenario5TestStepTrigger(s32 x, s32 y) {
+MATCH s8 Scene_Scenario5TestStepTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_PLANT) {
         if (SYS_TestFlag(g_SceneFlags, 9) && SYS_TestFlag(g_SceneFlags, 11) == 0 && (x == TO_COORD(77) || x == TO_COORD_HALF(77)) && (u32)(y - TO_COORD(33)) <= TO_COORD_HALF(4)) {
             SCENE_ENTER_STATE(7);

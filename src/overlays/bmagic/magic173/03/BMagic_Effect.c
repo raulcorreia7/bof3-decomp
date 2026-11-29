@@ -405,7 +405,7 @@ MATCH void BMagic_IntimidateDrawImpactBurst(void) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
-    g_ScratchPad.cells.halves[0] = (rand() & 3) + 28;
+    g_ScratchPad.cells.halves[0] = RANDOM_MASK(3) + 28;
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_09 * 6;
     for (i = 0; i < 8; i++) {
         prim = (POLY_G3*)g_GfxPrimCursor;

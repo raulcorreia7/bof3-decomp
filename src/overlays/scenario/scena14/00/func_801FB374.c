@@ -67,7 +67,7 @@ MATCH void func_801FB5F8(void* entity) {
 }
 
 /* func_801FB648 */
-MATCH s32 Scene_Scenario14TestStepTrigger(s32 x, s32 y) {
+MATCH s8 Scene_Scenario14TestStepTrigger(s32 x, s32 y) {
     s32 map_x;
     s32 map_y;
     u8  cell_count;
@@ -106,7 +106,7 @@ MATCH s32 Scene_Scenario14TestStepTrigger(s32 x, s32 y) {
 }
 
 /* func_801FB84C */
-MATCH s32 Scene_Scenario14TestArriveTrigger(s32 x, s32 y) {
+MATCH s8 Scene_Scenario14TestArriveTrigger(s32 x, s32 y) {
     if (LOHU(g_GameAreaId) == AREA_ID_RYU_DREAM_FIRST) {
         if (g_GameCellType == 0) {
             if (!SYS_TestFlag(g_SceneFlags, 21)) {

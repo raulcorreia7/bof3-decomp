@@ -19,9 +19,9 @@ MATCH void func_801F3124(void) {
         if ((i & 0xF) == 0) {
             j = 0;
             do {
-                a = rand() & 0xF;
+                a = RANDOM_MASK(0xF);
                 j++;
-                b        = rand() & 0xF;
+                b        = RANDOM_MASK(0xF);
                 tmp      = order[b];
                 order[b] = order[a];
                 order[a] = tmp;
@@ -29,8 +29,8 @@ MATCH void func_801F3124(void) {
             j = 0;
         }
         dot->active = order[j++];
-        dot->dx     = (rand() & 0x1F) - 16;
-        dot->dy     = (rand() & 0x1F) - 16;
+        dot->dx     = RANDOM_MASK(0x1F) - 16;
+        dot->dy     = RANDOM_MASK(0x1F) - 16;
         if (SELF(Actor)->unk_06 == 0) {
             dot->life = (rand() & 0x1E) + 10;
             dot->x -= dot->dx * dot->life;

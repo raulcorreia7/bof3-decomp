@@ -222,7 +222,7 @@ MATCH void BMagic_DivineBreathBurstShrink(void) {
             BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
             BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;
             BMAGIC_EFFECT_SLOTS[slot].target.party = battler;
-            BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = (i / 6) * 8 + (rand() & 7) + 1;
+            BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = (i / 6) * 8 + RANDOM_MASK(7) + 1;
             g_BattleEffectBattler->param.unk_0B += 1;
         }
         SELF(PartyMember)->header.step += 1;
@@ -284,9 +284,9 @@ MATCH void BMagic_DivineBreathMoteLaunch(void) {
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin((s16)BMAGIC_PHASE_ANGLE(phase)), g_ScratchPad.cells.halves[0]);
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
-        SELF(PartyMember)->unk_5D      = (rand() & 7) + 5;
-        SELF(PartyMember)->unk_5E      = (rand() & 7) + 5;
-        SELF(PartyMember)->unk_5F      = (rand() & 7) + 5;
+        SELF(PartyMember)->unk_5D      = RANDOM_MASK(7) + 5;
+        SELF(PartyMember)->unk_5E      = RANDOM_MASK(7) + 5;
+        SELF(PartyMember)->unk_5F      = RANDOM_MASK(7) + 5;
         SELF(PartyMember)->unk_09      = 0;
         SELF(PartyMember)->timer       = 24;
         SELF(PartyMember)->header.step += 1;

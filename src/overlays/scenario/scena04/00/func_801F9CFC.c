@@ -24,7 +24,7 @@ MATCH s32 func_801F9DAC(void) {
 }
 
 /* func_801F9DB4 */
-MATCH s32 Scene_Scenario4TestStepTrigger(s32 x, s32 y) {
+MATCH s8 Scene_Scenario4TestStepTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_MOMO_TOWER_FIRST_FLOOR) {
         return func_801F9DF4(x, y);
     }

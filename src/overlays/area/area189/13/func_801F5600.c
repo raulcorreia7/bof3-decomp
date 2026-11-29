@@ -38,7 +38,7 @@ MATCH void func_801F5600(void) {
             MESSAGE_START_WAIT(1);
         }
     } else {
-        if (LOBU(D_80146880) >= (rand() & 7) + D_8014933C * 20 + 7) {
+        if (LOBU(D_80146880) >= RANDOM_MASK(7) + D_8014933C * 20 + 7) {
             D_80146880 = 0;
             if (LOBU(D_80146881) >= 4) {
                 Char_AddFatigue();
@@ -98,7 +98,7 @@ MATCH void func_801F5600(void) {
                 g_GameEntryPosX                = TO_COORD(25);
                 g_GameEntryPosY                = TO_COORD(25);
                 g_GameEntryFacing              = 4;
-                g_SaveData.return_point.facing = (SELF(Actor)->direction + D_801F62F0[rand() & 3]) & 0xF;
+                g_SaveData.return_point.facing = (SELF(Actor)->direction + D_801F62F0[RANDOM_MASK(3)]) & 0xF;
                 Game_RequestAreaChange(g_GameEntryAreaId, g_GameEntryPosX, g_GameEntryPosY, g_GameEntryFacing);
             } else if (!GAME_SCRIPT_ACTIVE()) {
                 if (!(g_Game.walk_flags & AREA_WALK_ENTRY_PENDING) && (g_Game.input & (g_InputMasks[FIELD_INPUT_INTERACT] | 0xB000)) != 0) {

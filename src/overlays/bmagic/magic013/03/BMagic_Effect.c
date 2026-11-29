@@ -120,7 +120,7 @@ MATCH void BMagic_SnapWaveBurst(void) {
                 BMAGIC_EFFECT_SLOTS[slot].target.party = SELF(PartyMember);
                 BMAGIC_EFFECT_SLOTS[slot].header.flags |= 0x41;
                 BMAGIC_EFFECT_SLOTS[slot].unk_0B     = i;
-                BMAGIC_EFFECT_SLOTS[slot].arg.unk_09 = (rand() & 7) + 1;
+                BMAGIC_EFFECT_SLOTS[slot].arg.unk_09 = RANDOM_MASK(7) + 1;
                 SELF(PartyMember)->param.unk_0B += 1;
             }
         }
@@ -339,7 +339,7 @@ MATCH void BMagic_SnapSparkDraw(void) {
     setVector(&g_ScratchPadVectors[1], (u32)rsin(DEG(120)) >> 8, (u32)rcos(DEG(120)) >> 8, 0);
     setVector(&g_ScratchPadVectors[2], (u32)rsin(DEG(240)) >> 8, (u32)rcos(DEG(240)) >> 8, 0);
     RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
-    setRGB0(prim, (rand() & 0xF) * SELF(PartyMember)->unk_09, (rand() & 0xF) * SELF(PartyMember)->unk_09, (rand() & 0xF) * SELF(PartyMember)->unk_09);
+    setRGB0(prim, RANDOM_MASK(0xF) * SELF(PartyMember)->unk_09, RANDOM_MASK(0xF) * SELF(PartyMember)->unk_09, RANDOM_MASK(0xF) * SELF(PartyMember)->unk_09);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_F3));
 }
 

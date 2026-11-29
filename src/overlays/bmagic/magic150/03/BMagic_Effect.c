@@ -200,7 +200,7 @@ MATCH void func_801EF4E0(void) {
         D_801EFAF8.previous = D_801EFAF8.current;
         angle += 0x80;
         x += step;
-        setVector(&D_801EFAF8.current.pos, x + (rand() & 0xFFF) * 16 - 0x8000, D_801EFA9C.origin.vy + ((D_801EFA9C.offset * rcos(angle)) >> 4),
+        setVector(&D_801EFAF8.current.pos, x + RANDOM_MASK(0xFFF) * 16 - 0x8000, D_801EFA9C.origin.vy + ((D_801EFA9C.offset * rcos(angle)) >> 4),
                   D_801EFA9C.origin.vz + ((D_801EFA9C.offset * rsin(angle)) << 4));
         step += 0x40;
         i++;

@@ -227,7 +227,7 @@ MATCH void func_801D1588(void) {
 MATCH void func_801D1614(void) {
     if (SELF(Actor)->timer == 0) {
         Scene_ClaimScanBar();
-        SELF(Actor)->timer = (rand() & 0xF) + 0x18;
+        SELF(Actor)->timer = RANDOM_MASK(0xF) + 0x18;
     } else {
         SELF(Actor)->timer--;
     }

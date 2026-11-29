@@ -205,7 +205,7 @@ MATCH void func_801EFA60(void) {
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin(phase << 8) * SELF(PartyMember)->unk_0C;
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle) * SELF(PartyMember)->unk_0C;
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + 0x800000;
-        speed                          = ((rand() & 3) << 20) + 0x200000;
+        speed                          = (RANDOM_MASK(3) << 20) + 0x200000;
         SELF(PartyMember)->unk_14      = speed;
         SELF(PartyMember)->unk_20      = speed / 16;
         SELF(PartyMember)->unk_5D      = (RANDOM_MASK(7)) + 6;

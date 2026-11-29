@@ -81,7 +81,7 @@ MATCH SpawnedActor* func_801FD610(u8 mode) {
 }
 
 /* func_801FD67C */
-MATCH s32 Scene_Scenario7TestStepTrigger(s32 x, s32 y) {
+MATCH s8 Scene_Scenario7TestStepTrigger(s32 x, s32 y) {
     if ((g_GameAreaId == AREA_ID_URKAN_TAPA) && (SYS_TestFlag(g_SceneFlags, 4) != 0) && (SYS_TestFlag(g_SceneFlags, 7) == 0) && (x == 0x348000) && ((u32)(FIX_INT(y) - 0x13) < 4U)) {
         Game_SetScriptActive();
         g_ScenarioState.state_04 = 5;

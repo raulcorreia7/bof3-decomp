@@ -143,7 +143,7 @@ MATCH void BMagic_MindSwordBladeBurst(void) {
             g_BattleEffects[slot].header.mode  = 1;
             g_BattleEffects[slot].unk_0B       = i;
             i++;
-            g_BattleEffects[slot].arg.unk_09 = (rand() & 0xF) + 1;
+            g_BattleEffects[slot].arg.unk_09 = RANDOM_MASK(0xF) + 1;
             g_BattleEffectBattler->param.unk_0B += 1;
         } while (i < 8);
         slot                               = Battle_AllocEffect(1, 83);

@@ -79,7 +79,7 @@ MATCH void BMagic_ThundrBreathDrawOrb(void) {
 
     i    = 0;
     blue = red = green = SELF(PartyMember)->timer * 15;
-    radius             = (rand() & 3) | 0x20;
+    radius             = RANDOM_MASK(3) | 0x20;
     do {
         poly = (POLY_G3*)g_GfxPrimCursor;
         SetPolyG3(poly);
@@ -142,12 +142,12 @@ MATCH void BMagic_ThundrBreathThunderBoltAim(void) {
         g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value = battler->screen_y.value;
         SELF(PartyMember)->unk_14 = ratan2(g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]);
         if (SELF(PartyMember)->unk_04 & 1) {
-            SELF(PartyMember)->unk_14 += (rand() & 7) << 6;
+            SELF(PartyMember)->unk_14 += RANDOM_MASK(7) << 6;
         } else {
-            SELF(PartyMember)->unk_14 -= (rand() & 7) << 6;
+            SELF(PartyMember)->unk_14 -= RANDOM_MASK(7) << 6;
         }
         SELF(PartyMember)->unk_0C       = 0;
-        SELF(PartyMember)->param.unk_0B = rand() & 0x3F;
+        SELF(PartyMember)->param.unk_0B = RANDOM_MASK(0x3F);
         SELF(PartyMember)->unk_09       = 0x10;
         SELF(PartyMember)->timer        = 0;
         SELF(PartyMember)->header.step++;
@@ -201,7 +201,7 @@ MATCH void BMagic_ThundrBreathThunderBoltDraw(void) {
     u8       i;
     s16      angle;
 
-    RIBBON_WIDTH              = (rand() & 1) + 3;
+    RIBBON_WIDTH              = RANDOM_MASK(1) + 3;
     red                       = SELF(PartyMember)->unk_09 * 8;
     green                     = SELF(PartyMember)->unk_09 * 4;
     grey                      = SELF(PartyMember)->unk_09 * 15;
@@ -215,13 +215,13 @@ MATCH void BMagic_ThundrBreathThunderBoltDraw(void) {
     for (i = 1; i < SELF(PartyMember)->timer + 1; i++) {
         RIBBON_PREV_WIDTH = RIBBON_WIDTH;
         if ((i & 7) == 0) {
-            RIBBON_WIDTH = (rand() & 3) + 2;
+            RIBBON_WIDTH = RANDOM_MASK(3) + 2;
         }
         RIBBON_PREV_X = RIBBON_NEXT_X;
         RIBBON_PREV_Y = RIBBON_NEXT_Y;
         g_ScratchPadVectors[0].vx += FIXED_MUL(rsin(SELF(PartyMember)->unk_14), 16);
         g_ScratchPadVectors[0].vy += FIXED_MUL(rcos(SELF(PartyMember)->unk_14), 16);
-        sway              = FIXED_MUL(rsin(((SELF(PartyMember)->param.unk_0B + i) & 0x1F) << 7), FIXED_MUL(rsin(i * (0x800 / SELF(PartyMember)->timer)), (rand() & 0xF) + 0x18));
+        sway              = FIXED_MUL(rsin(((SELF(PartyMember)->param.unk_0B + i) & 0x1F) << 7), FIXED_MUL(rsin(i * (0x800 / SELF(PartyMember)->timer)), RANDOM_MASK(0xF) + 0x18));
         RIBBON_NEXT_X     = g_ScratchPadVectors[0].vx + FIXED_MUL(rsin(angle), sway);
         RIBBON_NEXT_Y     = g_ScratchPadVectors[0].vy + FIXED_MUL(rcos(angle), sway);
         RIBBON_PREV_ANGLE = RIBBON_NEXT_ANGLE + 0x400;

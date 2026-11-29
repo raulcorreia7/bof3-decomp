@@ -25,7 +25,7 @@ MATCH void func_801F60C0(void) {
     ((void (*)())UI_WindowDraw)(0x7E, 0x2E, 0x48, 0x11, 0xF2, (s8)g_WindowStyle);
     UI_WindowDrawFrame(0x80, 0x30, 0x44, 0xD, 2);
     if (g_GameStateIndex == GAME_REQUEST_IDLE) {
-        digit = rand() & 3;
+        digit = RANDOM_MASK(3);
         digit = digit < 0 ? 0 : digit < 3 ? digit : 2;
     } else {
         digit = 0;

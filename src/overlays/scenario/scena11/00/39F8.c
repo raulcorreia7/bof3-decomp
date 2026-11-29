@@ -139,7 +139,7 @@ MATCH void func_801FAA24(void) {
 }
 
 /* func_801FAA74 */
-MATCH s32 Scene_Scenario11TestArriveTrigger(s32 y) {
+MATCH s8 Scene_Scenario11TestArriveTrigger(s32 y) {
     if (g_GameAreaId == AREA_ID_STEEL_BEACH_MAP) {
         if (SYS_TestFlag(g_SceneFlags, 0) == 0) {
             if (y <= TO_COORD(22)) {
@@ -172,7 +172,7 @@ MATCH s32 func_801FAB64(void) {
 }
 
 /* func_801FAB6C */
-MATCH s32 Scene_Scenario11TestCellTrigger(void) {
+MATCH s8 Scene_Scenario11TestCellTrigger(void) {
     return -1;
 }
 

@@ -140,7 +140,7 @@ MATCH void func_801FDAD4(void) {
 
 /* Starts the scene script for the trigger cell at (x, y) in the current area; returns 1 when one starts. */
 /* func_801FDB14 */
-MATCH s32 Scene_Scenario10TestStepTrigger(s32 x, s32 y) {
+MATCH s8 Scene_Scenario10TestStepTrigger(s32 x, s32 y) {
     u8 i;
 
     if (LOHU(g_GameAreaId) == AREA_ID_STEEL_BEACH && g_GameCellType == 1 && !SYS_TestFlag(g_SceneFlags, 0x10) && x <= TO_COORD(4) && (u32)(FIX_INT(y) - 0x6B) < 4) {
@@ -217,7 +217,7 @@ MATCH s32 Scene_Scenario10TestStepTrigger(s32 x, s32 y) {
 }
 
 /* func_801FE00C */
-MATCH s32 Scene_Scenario10TestArriveTrigger(s32 x, s32 y) {
+MATCH s8 Scene_Scenario10TestArriveTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_JUNK_TOWN) {
         if (SYS_TestFlag(g_SceneFlags, 8) && SYS_TestFlag(g_SceneFlags, 9) == 0 && y >= TO_COORD(48) && (u32)(FIX_INT(x) - 28) < 5) {
             Game_SetScriptActive();

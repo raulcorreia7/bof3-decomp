@@ -31,8 +31,8 @@ MATCH void func_801F3010(void) {
                 if (D_801F4F34[col] < (s16)tile->y) {
                     D_801F4F34[col] = tile->y;
                 }
-                tile->timer = rect->box.h - row + (rand() & 7);
-                tile->step  = rand() & 0x1F;
+                tile->timer = rect->box.h - row + RANDOM_MASK(7);
+                tile->step  = RANDOM_MASK(0x1F);
                 tile->limit = col;
                 tile++;
                 D_801F4FD4++;
