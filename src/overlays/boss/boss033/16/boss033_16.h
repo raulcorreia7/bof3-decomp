@@ -18,6 +18,7 @@ extern Callback D_800C27D0[];
 
 /* The battle target calls the battle image defines. */
 
-void func_800C1CA4(s32 mode);
+/* func_800C1CA4 */
+void Boss_EnemyScriptMode(s32 mode);
 
 #endif

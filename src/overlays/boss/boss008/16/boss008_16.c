@@ -1,15 +1,18 @@
 /* boss008: one source file; the bytes show no boundary inside this image. */
 #include "boss008_16.h"
 
-MATCH void func_800C1804(void) {
+/* func_800C1804 */
+MATCH void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(D_800C2660, 1, g_Self);
 }
 
-MATCH void func_800C1848(void) {
-    Boss_StartEnemyScript(D_800C264C, func_800C1C88, D_800C2658);
+/* func_800C1848 */
+MATCH void Boss_InitEnemyScript(void) {
+    Boss_StartEnemyScript(D_800C264C, Boss_EnemyScriptMode, D_800C2658);
 }
 
-MATCH void func_800C18A0(void) {
+/* func_800C18A0 */
+MATCH void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(D_800C2690, 2, g_Self);
 }
 
@@ -107,7 +110,8 @@ MATCH void func_800C1C68(void) {
     Script_AnimStepLoop();
 }
 
-MATCH void func_800C1C88(s32 mode) {
+/* func_800C1C88 */
+MATCH void Boss_EnemyScriptMode(s32 mode) {
     D_800C26C0[(u8)mode]();
 }
 
@@ -120,15 +124,18 @@ MATCH void func_800C1CC8(void) {
 MATCH void func_800C1CD0(void) {
 }
 
-MATCH void func_800C1CD8(void) {
+/* func_800C1CD8 */
+MATCH void Boss_RunMode2(void) {
     SYS_DISPATCH_TASK(D_800C26CC, 1, g_Self);
 }
 
-MATCH void func_800C1D1C(void) {
-    Boss_StartEnemyScript(D_800C264C, func_800C1D74, D_800C2658);
+/* func_800C1D1C */
+MATCH void Boss_InitEnemyScript2(void) {
+    Boss_StartEnemyScript(D_800C264C, Boss_EnemyScriptMode2, D_800C2658);
 }
 
-MATCH void func_800C1D74(s32 mode) {
+/* func_800C1D74 */
+MATCH void Boss_EnemyScriptMode2(s32 mode) {
     D_800C26FC[(u8)mode]();
 }
 
@@ -141,15 +148,18 @@ MATCH void func_800C1DB4(void) {
 MATCH void func_800C1DBC(void) {
 }
 
-MATCH void func_800C1DC4(void) {
+/* func_800C1DC4 */
+MATCH void Boss_RunMode3(void) {
     SYS_DISPATCH_TASK(D_800C2708, 1, g_Self);
 }
 
-MATCH void func_800C1E08(void) {
-    Boss_StartEnemyScript(D_800C264C, func_800C1E60, D_800C2658);
+/* func_800C1E08 */
+MATCH void Boss_InitEnemyScript3(void) {
+    Boss_StartEnemyScript(D_800C264C, Boss_EnemyScriptMode3, D_800C2658);
 }
 
-MATCH void func_800C1E60(s32 mode) {
+/* func_800C1E60 */
+MATCH void Boss_EnemyScriptMode3(s32 mode) {
     D_800C2738[(u8)mode]();
 }
 
@@ -162,15 +172,18 @@ MATCH void func_800C1EA0(void) {
 MATCH void func_800C1EA8(void) {
 }
 
-MATCH void func_800C1EB0(void) {
+/* func_800C1EB0 */
+MATCH void Boss_RunMode4(void) {
     SYS_DISPATCH_TASK(D_800C2744, 1, g_Self);
 }
 
-MATCH void func_800C1EF4(void) {
-    Boss_StartEnemyScript(D_800C264C, func_800C1F4C, D_800C2658);
+/* func_800C1EF4 */
+MATCH void Boss_InitEnemyScript4(void) {
+    Boss_StartEnemyScript(D_800C264C, Boss_EnemyScriptMode4, D_800C2658);
 }
 
-MATCH void func_800C1F4C(s32 mode) {
+/* func_800C1F4C */
+MATCH void Boss_EnemyScriptMode4(s32 mode) {
     D_800C2774[(u8)mode]();
 }
 
