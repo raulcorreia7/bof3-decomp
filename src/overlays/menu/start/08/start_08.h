@@ -236,7 +236,6 @@ extern NameEntryLabels D_801D0F00;
 extern u8              D_801ECDBC[][8][12]; /* name entry grid: pages of 8 rows by 12 cells */
 extern s16             D_80148508;          /* signed scalar view of the panel's x */
 extern u8              D_8014850E;          /* the panel's group */
-extern u8              D_8014850F;          /* the panel's group first entry */
 extern u8              D_80148510;          /* the panel's group cursor */
 extern s8              D_80148511;          /* signed scalar view of the panel's drawn cursor */
 extern u8*             D_80148524;
@@ -252,7 +251,6 @@ extern s16             D_8014859A;
 extern u16             D_801485BC;
 extern u16             D_801485BE;
 extern MenuPanelTask   g_CursorFramePanel; /* slot 19 of g_UIPanelTasks, the cursor frame */
-extern u8              D_801485DD;
 extern u8              D_801485E7;
 extern s16             D_80148628; /* the computed bar length; func_801D8188 stores it with sh at 0x801D81FC */
 extern u16             D_8014862A; /* the second bar length; func_801D8188 stores it with sh at 0x801D8210 */

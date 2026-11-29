@@ -34,9 +34,8 @@ MATCH void Fishing_DrawReelCursor(s16 panel_x, s16 panel_y, u8 panel_width, s8 u
         prim = (TILE*)g_GfxPrimCursor;
         SetTile(prim);
         SetSemiTrans(prim, 1);
-        prim->h = 8;
         setXY0(prim, x, y);
-        prim->w = w;
+        setWH(prim, w, 8);
         setRGB0(prim, 255, 0, 0);
         GFX_AddPrim(layer, sizeof(TILE));
     }

@@ -127,8 +127,8 @@ MATCH void func_801F3800(void) {
     dist  = abs(*tx - 0x1780);
     ty    = &g_AreaTargetCellY;
     shade = 0xC0 - (dist + abs(*ty - 0x1380)) / 3;
-    shade = shade > 0x80 ? 0x80 : shade;
-    shade = shade < 0 ? 0 : shade;
+    shade = MIN(0x80, shade);
+    shade = MAX(0, shade);
     if (shade != 0) {
         func_801F4150(shade, ((((g_AreaCameraAngle.vz + 0x800) & 0xFFF) - 0x400) * 5 >> 4) - 0x28);
     }
@@ -137,8 +137,8 @@ MATCH void func_801F3800(void) {
         dx    = *tx - 0x1780;
         dy    = *ty;
         shade = 0x100 - (abs(dx) + abs(dy - 0xE00)) / 4;
-        shade = shade > 0x80 ? 0x80 : shade;
-        shade = shade < 0 ? 0 : shade;
+        shade = MIN(0x80, shade);
+        shade = MAX(0, shade);
         if (shade != 0) {
             func_801F4150(shade, ((((g_AreaCameraAngle.vz + ratan2(dx, -dy) - 0x400) & 0xFFF) - 0x200) * 10 >> 5) - 0x28);
         }

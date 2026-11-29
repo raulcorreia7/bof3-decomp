@@ -514,8 +514,7 @@ extern u8                        D_801EBEFF;
 extern u8                        D_801EBF00;
 extern u8                        D_801EBF01;
 extern u8                        D_801EBF02;
-/* Alternate local work entries (stride 0x140) and their paired status words. */
-extern u8                        D_801EC2E8[];
+/* The status words paired with the alternate local work entries (stride 0x140). */
 extern volatile s16              D_801EC2EE;
 extern volatile u16              D_801EC2F2;
 extern volatile u16              D_801EC30C;

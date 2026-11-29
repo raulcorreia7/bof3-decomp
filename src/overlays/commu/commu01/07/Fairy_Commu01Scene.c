@@ -742,11 +742,10 @@ MATCH void Fairy_DrawOverview(void) {
             SetTile(tile);
             SetSemiTrans(tile, 1);
             entry_row = g_FairyConfirmChoice;
-            tile->y0  = 0x16;
-            tile->h   = 0x0C;
+            setXY0(tile, (entry_row << 5) + 0xF4, 0x16);
+            tile->h = 0x0C;
             setRGB0(tile, shade, shade, 0);
-            tile->x0 = (entry_row << 5) + 0xF4;
-            tile->w  = 0x19 - entry_row * 8;
+            tile->w = 0x19 - entry_row * 8;
             GFX_AddPrim(1, sizeof(TILE));
         }
     }

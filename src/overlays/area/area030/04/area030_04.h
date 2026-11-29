@@ -355,13 +355,7 @@ extern u8                    D_8014419E;
 extern u8                    D_8014420D;
 extern u8                    D_80144216;
 extern s32                   D_8014421C;
-/* The bite window's screen centre, a whole and a byte view of the same halfword. */
-extern s16                   D_8014423C;
-/* The rod and lure panel cursor rows, their row counts and the lure page offset. */
-extern s32                   D_8014428C;
 extern u16                   D_801442AC;
-/* The accessory slot the rod and the lure panel select. */
-extern s16                   D_801442B6;
 extern u16                   D_801442BE;
 extern u8                    D_801454EC[];
 extern s32                   D_80145EC4;
