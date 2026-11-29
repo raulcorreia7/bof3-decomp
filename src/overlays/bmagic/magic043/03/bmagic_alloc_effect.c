@@ -14,13 +14,13 @@ MATCH void BMagic_WardOfLightMoteLaunch(void) {
         SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
         SELF(PartyMember)->unk_0C = 0x20000;
         SELF(PartyMember)->unk_10 = 0;
-        Effect_RotatePosition(g_Self);
+        Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->unk_0C;
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->unk_10;
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + TO_COORD(256);
         SELF(PartyMember)->unk_0C      = -0x1000;
         SELF(PartyMember)->unk_10      = 0;
-        Effect_RotatePosition(g_Self);
+        Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->unk_14 = ratan2(g_BattleEffectBattler->pos.x.fixed - g_AreaScrollTargetX, g_BattleEffectBattler->pos.y.fixed - g_AreaScrollTargetY);
         SELF(PartyMember)->unk_09 = 0;
         SELF(PartyMember)->timer  = 0;

@@ -5,7 +5,7 @@ MATCH void Battle_AddEnemy(s32 encounter_index, s32 enemy_slot, s32 enemy_id) {
     volatile u8*  source;
     EnemyBattler* enemy;
 
-    source = Battle_FindActorEntry(encounter_index);
+    source = (volatile u8*)Battle_FindActorEntry(encounter_index);
     if (source != NULL) {
         enemy                    = &g_BattleEnemyBattlers[(u8)enemy_slot];
         *(BattleWorkImage*)enemy = *(BattleWorkImage*)source;

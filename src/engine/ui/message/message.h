@@ -32,4 +32,6 @@ void        UI_MessageStartRequest(void);
 void        UI_MessageDispatchChoiceMode(void);
 void        UI_MessageDispatchStep(void);
 
+void UI_MessageDrawTextRows(void);
+
 #endif

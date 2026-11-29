@@ -64,11 +64,9 @@ MATCH void Area_ZombieDragonDrawShard(void* sprite) {
     Area_CellAddPrim(work->origin.x, work->origin.y, 2, sizeof(POLY_FT4));
 }
 
-MATCH void func_801F2F1C(void* sprite) {
-    AreaSprite*     work;
+MATCH void func_801F2F1C(AreaSprite* work) {
     volatile Actor* scratch;
 
-    work           = (AreaSprite*)sprite;
     scratch        = SP_REF(volatile Actor*, 0x44u);
     work->origin.x = scratch->pos.x.fixed;
     work->origin.y = scratch->pos.y.fixed;
@@ -90,7 +88,7 @@ MATCH void Area_ZombieDragonInitShards(void) {
     D_801F63EC = MEM_PTR(u8, AREA_WORK);
     i          = 0u;
     do {
-        func_801F2F1C(D_801F63EC);
+        func_801F2F1C((AreaSprite*)D_801F63EC);
         D_801F63EC += 0x28;
         i += 1u;
     } while (i < 16u);

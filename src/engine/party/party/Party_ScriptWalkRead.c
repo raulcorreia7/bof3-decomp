@@ -13,7 +13,7 @@ MATCH void Party_ScriptWalkRead(void) {
         g_GameState->u.field.countdown = (delay - 1);
         return;
     }
-    sel = Script_Run(&g_GameState->u.field.flags, g_GameState->u.field.index);
+    sel = Script_Run((ScriptState*)&g_GameState->u.field.flags, g_GameState->u.field.index);
     if (sel != GAME_NONE) {
         flags = g_GameState->u.field.flags;
         if (flags & 0x8) {

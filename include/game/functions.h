@@ -76,7 +76,6 @@ void Actor_TurnRampStep(void* unused);
 void Actor_SpawnPartyFromDefRow(u8* record);
 /* func_801A7330 */
 void Actor_SpawnSearchSpot(const volatile u8* data);
-u8   func_801ABD68(s32 pos_x, s32 pos_y, s32 step_count, void* deltas);
 /* func_801AC1DC */
 void func_801AC1DC(s32* out, u8 selector);
 /* func_801AE214 */

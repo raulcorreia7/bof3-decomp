@@ -133,12 +133,12 @@ MATCH void BMagic_FireWhipDrawRing(void) {
         row                       = i & 3;
         SELF(PartyMember)->unk_0C = D_801F11F4[row][0] * SELF(PartyMember)->timer;
         SELF(PartyMember)->unk_10 = D_801F11F4[row][1] * SELF(PartyMember)->timer;
-        Effect_RotatePosition(g_Self);
+        Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->pos.x.fixed = SELF(PartyMember)->unk_0C;
         SELF(PartyMember)->pos.y.fixed = SELF(PartyMember)->unk_10;
         SELF(PartyMember)->unk_0C      = D_801F11F4[row + 1][0] * SELF(PartyMember)->timer;
         SELF(PartyMember)->unk_10      = D_801F11F4[row + 1][1] * SELF(PartyMember)->timer;
-        Effect_RotatePosition(g_Self);
+        Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->param.unk_0B = i;
         BMagic_FireWhipDrawTriangle(values);
         i++;
@@ -265,7 +265,7 @@ MATCH void func_801EF7FC(void) {
     SELF(PartyMember)->unk_14 = SELF(PartyMember)->pos.z.part.integer;
     SELF(PartyMember)->unk_0C = D_801F11F4[2][0] * 32;
     SELF(PartyMember)->unk_10 = D_801F11F4[2][1] * 32;
-    Effect_RotatePosition(g_Self);
+    Effect_RotatePosition(SELF(PartyMember));
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->unk_0C;
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->unk_10;
     work                           = SELF(PartyMember);
@@ -319,7 +319,7 @@ MATCH void BMagic_FireWhipDrawTrail(void) {
 
     SELF(PartyMember)->unk_0C = 0x28000;
     SELF(PartyMember)->unk_10 = 0xA0000 - (SELF(PartyMember)->unk_09 << 17);
-    Effect_RotatePosition(g_Self);
+    Effect_RotatePosition(SELF(PartyMember));
     x     = g_AreaScrollTargetX + SELF(PartyMember)->unk_0C;
     y     = g_AreaScrollTargetY + SELF(PartyMember)->unk_10;
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
@@ -330,17 +330,17 @@ MATCH void BMagic_FireWhipDrawTrail(void) {
     PSX_SET_SEMI_TRANSPARENT(prim);
     SELF(PartyMember)->unk_0C = 0;
     SELF(PartyMember)->unk_10 = -0x1000;
-    Effect_RotatePosition(g_Self);
+    Effect_RotatePosition(SELF(PartyMember));
     setVector(&g_ScratchPadVectors[0], ((SELF(PartyMember)->pos.x.fixed + SELF(PartyMember)->unk_0C) >> 9) - AREA_CELL_ORIGIN,
               ((SELF(PartyMember)->pos.y.fixed + SELF(PartyMember)->unk_10) >> 9) - AREA_CELL_ORIGIN, -COORD_INT(SELF(PartyMember)->pos.z) / 2);
     SELF(PartyMember)->unk_0C = 0;
     SELF(PartyMember)->unk_10 = 0x1000;
-    Effect_RotatePosition(g_Self);
+    Effect_RotatePosition(SELF(PartyMember));
     setVector(&g_ScratchPadVectors[1], ((SELF(PartyMember)->pos.x.fixed + SELF(PartyMember)->unk_0C) >> 9) - AREA_CELL_ORIGIN,
               ((SELF(PartyMember)->pos.y.fixed + SELF(PartyMember)->unk_10) >> 9) - AREA_CELL_ORIGIN, -COORD_INT(SELF(PartyMember)->pos.z) / 2);
     SELF(PartyMember)->unk_10 = 0xA8000 - ((SELF(PartyMember)->unk_09 * 3) << 15);
     SELF(PartyMember)->unk_0C = 0x28000;
-    Effect_RotatePosition(g_Self);
+    Effect_RotatePosition(SELF(PartyMember));
     setVector(&g_ScratchPadVectors[3], ((g_AreaScrollTargetX + SELF(PartyMember)->unk_0C) >> 9) - AREA_CELL_ORIGIN, ((g_AreaScrollTargetY + SELF(PartyMember)->unk_10) >> 9) - AREA_CELL_ORIGIN,
               -SELF(PartyMember)->unk_14 / 2);
     setVector(&g_ScratchPadVectors[2], (x >> 9) - AREA_CELL_ORIGIN, (y >> 9) - AREA_CELL_ORIGIN, -SELF(PartyMember)->unk_14 / 2);
@@ -435,13 +435,13 @@ MATCH void func_801F0004(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
     SELF(PartyMember)->unk_0C = 0x80000;
     SELF(PartyMember)->unk_10 = 0;
-    Effect_RotatePosition(g_Self);
+    Effect_RotatePosition(SELF(PartyMember));
     x = SELF(PartyMember)->pos.x.fixed + SELF(PartyMember)->unk_0C;
     y = SELF(PartyMember)->pos.y.fixed + SELF(PartyMember)->unk_10;
     setVector(&g_ScratchPadVectors[2], (x >> 9) - AREA_CELL_ORIGIN, (y >> 9) - AREA_CELL_ORIGIN, -COORD_INT(SELF(PartyMember)->pos.z) / 2);
     SELF(PartyMember)->unk_0C = -0x30000;
     SELF(PartyMember)->unk_10 = 0;
-    Effect_RotatePosition(g_Self);
+    Effect_RotatePosition(SELF(PartyMember));
     x = SELF(PartyMember)->pos.x.fixed + SELF(PartyMember)->unk_0C;
     y = SELF(PartyMember)->pos.y.fixed + SELF(PartyMember)->unk_10;
     setVector(&g_ScratchPadVectors[3], (x >> 9) - AREA_CELL_ORIGIN, (y >> 9) - AREA_CELL_ORIGIN, -COORD_INT(SELF(PartyMember)->pos.z) / 2);
@@ -462,7 +462,7 @@ MATCH void func_801F0004(void) {
             SELF(PartyMember)->unk_0C = 0x80000;
         }
         SELF(PartyMember)->unk_10 = i * -0x8000;
-        Effect_RotatePosition(g_Self);
+        Effect_RotatePosition(SELF(PartyMember));
         x                         = SELF(PartyMember)->pos.x.fixed + SELF(PartyMember)->unk_0C;
         y                         = SELF(PartyMember)->pos.y.fixed + SELF(PartyMember)->unk_10;
         g_ScratchPadVectors[2].vx = (x >> 9) - AREA_CELL_ORIGIN;
@@ -475,7 +475,7 @@ MATCH void func_801F0004(void) {
             SELF(PartyMember)->unk_0C = -0x30000;
         }
         SELF(PartyMember)->unk_10 = i * -0x8000;
-        Effect_RotatePosition(g_Self);
+        Effect_RotatePosition(SELF(PartyMember));
         x                            = SELF(PartyMember)->pos.x.fixed + SELF(PartyMember)->unk_0C;
         y                            = SELF(PartyMember)->pos.y.fixed + SELF(PartyMember)->unk_10;
         g_ScratchPadVectors[3].vx    = (x >> 9) - AREA_CELL_ORIGIN;
@@ -514,13 +514,13 @@ MATCH void func_801F04D4(s32 semi) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
     SELF(PartyMember)->unk_0C = 0x80000;
     SELF(PartyMember)->unk_10 = 0;
-    Effect_RotatePosition(g_Self);
+    Effect_RotatePosition(SELF(PartyMember));
     x = SELF(PartyMember)->pos.x.fixed + SELF(PartyMember)->unk_0C;
     y = SELF(PartyMember)->pos.y.fixed + SELF(PartyMember)->unk_10;
     setVector(&g_ScratchPadVectors[2], (x >> 9) - AREA_CELL_ORIGIN, (y >> 9) - AREA_CELL_ORIGIN, -COORD_INT(SELF(PartyMember)->pos.z) / 2);
     SELF(PartyMember)->unk_0C = -0x30000;
     SELF(PartyMember)->unk_10 = 0;
-    Effect_RotatePosition(g_Self);
+    Effect_RotatePosition(SELF(PartyMember));
     x = SELF(PartyMember)->pos.x.fixed + SELF(PartyMember)->unk_0C;
     y = SELF(PartyMember)->pos.y.fixed + SELF(PartyMember)->unk_10;
     setVector(&g_ScratchPadVectors[3], (x >> 9) - AREA_CELL_ORIGIN, (y >> 9) - AREA_CELL_ORIGIN, -COORD_INT(SELF(PartyMember)->pos.z) / 2);
@@ -544,7 +544,7 @@ MATCH void func_801F04D4(s32 semi) {
             SELF(PartyMember)->unk_0C = 0x80000;
         }
         SELF(PartyMember)->unk_10 = i * -0x8000;
-        Effect_RotatePosition(g_Self);
+        Effect_RotatePosition(SELF(PartyMember));
         x                         = SELF(PartyMember)->pos.x.fixed + SELF(PartyMember)->unk_0C;
         y                         = SELF(PartyMember)->pos.y.fixed + SELF(PartyMember)->unk_10;
         g_ScratchPadVectors[2].vx = (x >> 9) - AREA_CELL_ORIGIN;
@@ -557,7 +557,7 @@ MATCH void func_801F04D4(s32 semi) {
             SELF(PartyMember)->unk_0C = -0x30000;
         }
         SELF(PartyMember)->unk_10 = i * -0x8000;
-        Effect_RotatePosition(g_Self);
+        Effect_RotatePosition(SELF(PartyMember));
         x                            = SELF(PartyMember)->pos.x.fixed + SELF(PartyMember)->unk_0C;
         y                            = SELF(PartyMember)->pos.y.fixed + SELF(PartyMember)->unk_10;
         g_ScratchPadVectors[3].vx    = (x >> 9) - AREA_CELL_ORIGIN;
@@ -592,14 +592,14 @@ MATCH void BMagic_FireWhipDrawBeamGlow(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
     SELF(PartyMember)->unk_0C = -0x30000;
     SELF(PartyMember)->unk_10 = 0;
-    Effect_RotatePosition(g_Self);
+    Effect_RotatePosition(SELF(PartyMember));
     x                         = SELF(PartyMember)->pos.x.fixed + SELF(PartyMember)->unk_0C;
     y                         = SELF(PartyMember)->pos.y.fixed + SELF(PartyMember)->unk_10;
     g_ScratchPadVectors[1].vx = (x >> 9) - AREA_CELL_ORIGIN;
     g_ScratchPadVectors[1].vy = (y >> 9) - AREA_CELL_ORIGIN;
     SELF(PartyMember)->unk_0C = -0x50000;
     SELF(PartyMember)->unk_10 = 0;
-    Effect_RotatePosition(g_Self);
+    Effect_RotatePosition(SELF(PartyMember));
     x                         = SELF(PartyMember)->pos.x.fixed + SELF(PartyMember)->unk_0C;
     y                         = SELF(PartyMember)->pos.y.fixed + SELF(PartyMember)->unk_10;
     g_ScratchPadVectors[3].vx = (x >> 9) - AREA_CELL_ORIGIN;
@@ -623,7 +623,7 @@ MATCH void BMagic_FireWhipDrawBeamGlow(void) {
             SELF(PartyMember)->unk_0C = -0x30000;
         }
         SELF(PartyMember)->unk_10 = i * -0x8000;
-        Effect_RotatePosition(g_Self);
+        Effect_RotatePosition(SELF(PartyMember));
         x                         = SELF(PartyMember)->pos.x.fixed + SELF(PartyMember)->unk_0C;
         y                         = SELF(PartyMember)->pos.y.fixed + SELF(PartyMember)->unk_10;
         g_ScratchPadVectors[1].vx = (x >> 9) - AREA_CELL_ORIGIN;
@@ -635,7 +635,7 @@ MATCH void BMagic_FireWhipDrawBeamGlow(void) {
             SELF(PartyMember)->unk_0C = -0x50000;
         }
         SELF(PartyMember)->unk_10 = i * -0x8000;
-        Effect_RotatePosition(g_Self);
+        Effect_RotatePosition(SELF(PartyMember));
         x                         = SELF(PartyMember)->pos.x.fixed + SELF(PartyMember)->unk_0C;
         y                         = SELF(PartyMember)->pos.y.fixed + SELF(PartyMember)->unk_10;
         g_ScratchPadVectors[3].vx = (x >> 9) - AREA_CELL_ORIGIN;
@@ -703,7 +703,7 @@ MATCH void func_801F0E90(void) {
     rot.vz                    = 0;
     SELF(PartyMember)->unk_0C = 0xC000;
     SELF(PartyMember)->unk_10 = 0;
-    Effect_RotatePosition(g_Self);
+    Effect_RotatePosition(SELF(PartyMember));
     battler                = g_BattleEffectBattler;
     work                   = SELF(PartyMember);
     work->pos.x.fixed      = battler->pos.x.fixed + work->unk_0C;

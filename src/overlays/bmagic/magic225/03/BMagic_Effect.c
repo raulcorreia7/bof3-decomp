@@ -312,7 +312,7 @@ MATCH void BMagic_TemptationActorPlace(void) {
         SELF(PartyMember)->facing = caster->facing;
         SELF(PartyMember)->unk_0C = 0x10000;
         SELF(PartyMember)->unk_10 = 0;
-        Effect_RotatePosition(g_Self);
+        Effect_RotatePosition(SELF(PartyMember));
         work                      = SELF(PartyMember);
         battler                   = g_BattleEffectBattler;
         work->pos.x.fixed         = caster->pos.x.fixed + work->unk_0C;

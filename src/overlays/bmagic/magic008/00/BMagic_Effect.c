@@ -560,7 +560,7 @@ MATCH void func_801F0E54(void) {
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     SELF(PartyMember)->unk_0C      = D_801F1C04[SELF(PartyMember)->param.unk_0B].x;
     SELF(PartyMember)->unk_10      = D_801F1C04[SELF(PartyMember)->param.unk_0B].y;
-    Effect_RotatePosition(g_Self);
+    Effect_RotatePosition(SELF(PartyMember));
     SELF(PartyMember)->unk_09 = func_800AFF98();
     SELF(PartyMember)->header.step += 1;
 }
