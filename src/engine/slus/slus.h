@@ -1131,5 +1131,4 @@ extern u32 g_SndSEReaders[SND_BANK_COUNT];
 
 void SYS_ShowFileNotFound(void);
 
-
 #endif

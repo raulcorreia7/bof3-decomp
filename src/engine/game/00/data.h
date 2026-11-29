@@ -138,6 +138,6 @@ extern PartySlot           D_801CD944[3];
 
 s32 func_801A17A0(u8* entry_record);
 u16 func_801ACE9C(s32 index);
-s8 func_801A79A4(s32 handler_x, s32 handler_y);
+s8  func_801A79A4(s32 handler_x, s32 handler_y);
 
 #endif
