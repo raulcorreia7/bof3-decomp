@@ -1,0 +1,100 @@
+#include "commu05_07.h"
+
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+MATCH void func_801D129C(s16 x, s16 y, u8 group) {
+    s32 i;
+    s16 row_y;
+    u8* buffer;
+
+    UI_TextDraw(x + 0x28, y, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, MSG_AREA175_POPULATION_CHANGE));
+    row_y = y + 0x14;
+    func_801D0F50(x + 8, row_y, 0);
+    UI_TextDraw(x + 0x18, row_y, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, MSG_AREA175_BIRTH));
+    buffer = g_UITextFormatBuffer;
+    /* The row-count format and its two captions sit in the unit's data. */
+    TEXT_Format(buffer, D_801D0C0C, g_FairyVillagePendingQueueCount);
+    UI_TextDrawAscii(x + 0x6C, row_y, 0, buffer);
+    if (g_FairyVillagePendingQueueCount == 1) {
+        UI_TextDraw(x + 0x84, row_y, 0, 7, D_801D1974);
+    } else {
+        UI_TextDraw(x + 0x84, row_y, 0, 7, D_801D196C);
+    }
+    for (i = 0; i < 20; i++) {
+        if (i + group * 20 >= g_FairyVillagePendingQueueCount) {
+            break;
+        }
+        UI_TextDraw(x + 0x12 + (i % 3) * 0x48, y + 0x2C + (i / 3) * 0x10, 0, 5, D_801457E8[D_80145E48[group * 15 + i]]);
+    }
+}
+
+MATCH void func_801D14C8(s16 x, s16 y, u8 group) {
+    s32 i;
+    s32 j;
+    s32 k;
+    u8(*names)[5];
+
+    UI_TextDraw((s16)(x + 0x52), (s16)y, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, 0xEC));
+    i     = (group & 0xFF) * 8;
+    j     = 0;
+    names = D_801457E8;
+next:
+    if (i < g_FairyVillageUpdateCount) {
+        if (D_801D197C[D_80145E60[i].type][1] != 0) {
+            for (k = 0; k < 8; k++) {
+                /* FAKE: the loop weight lifts the name table base over x and y in the allocator (s2 above s3/s4). */
+                do {
+                    g_TextVariables[0][k] = names[D_80145E60[i].fairy][k];
+                } while (0);
+            }
+            g_TextVariables[0][5] = 0;
+        }
+        UI_TextDraw((s16)(x + 0x14), (s16)(y + 0x1C + j * 16), 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, D_801D197C[D_80145E60[i].type][0]));
+        i++;
+        j++;
+        if (j < 8) {
+            goto next;
+        }
+    }
+}
+
+MATCH void func_801D1670(s16 x, s16 y, u16 u, u16 v, u8 width) {
+    SPRT* sprite;
+
+    sprite = (SPRT*)g_GfxPrimCursor;
+    SetSprt(sprite);
+    setXY0(sprite, x, y);
+    setUV0(sprite, u, v);
+    setWH(sprite, (width << 4) + 0x10, 0x10);
+    sprite->clut = getClut(48, 482);
+    setRGB0(sprite, 0x80, 0x80, 0x80);
+    GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
+}
+
+MATCH void func_801D1724(u16 x, u16 y) {
+    s32 dy;
+    s32 i;
+    s32 j;
+    s32 tpage;
+    s16 row_y;
+
+    tpage = getTPage(0, 0, 832, 256);
+    GFX_SET_DRAW_MODE(tpage);
+    GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
+    for (i = 0; i < 16; i++) {
+        func_801D1670(x + i * 0x10, y, D_801D199C[i][0], D_801D199C[i][1], 0);
+    }
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 10; j++) {
+            dy    = j * 0x10 + 0x10;
+            row_y = y + dy;
+            func_801D1670(x + i * 0x40, row_y, (D_801D19DC[j][0] & 1) << 5, (D_801D19DC[j][0] << 3) & 0xF0, 1);
+            func_801D1670(x + i * 0x40 + 0x20, row_y, (D_801D19DC[j][1] & 1) << 5, (D_801D19DC[j][1] << 3) & 0xF0, 1);
+        }
+    }
+    for (i = 0; i < 16; i++) {
+        func_801D1670(x + i * 0x10, y + 0xB0, D_801D19BC[i][0], D_801D19BC[i][1], 0);
+    }
+}
