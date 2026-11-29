@@ -5,7 +5,7 @@
  */
 /* func_801518F4 */
 MATCH void UI_MessageDispatchChoiceMode(void) {
-    MessageChoiceStepRoutines handlers;
+    StepRoutines6 handlers;
 
     handlers = g_UIMessageChoiceModeRoutines;
     handlers.steps[g_UIMessageChoiceMode]();

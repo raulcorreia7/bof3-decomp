@@ -6,10 +6,10 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801EEC14 */
 MATCH void BMagic_TemptationUpdate(void) {
-    BMagicTemptationModeRoutines handlers = g_BMagicTemptationModeRoutines;
-    PartyMember*                 saved_task;
-    PartyMember*                 saved_battler;
-    u8                           i;
+    ModeRoutines4 handlers = g_BMagicTemptationModeRoutines;
+    PartyMember*  saved_task;
+    PartyMember*  saved_battler;
+    u8            i;
 
     SYS_DISPATCH_BYTE(handlers.modes, SELF(PartyMember)->header.mode);
 
