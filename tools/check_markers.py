@@ -27,7 +27,6 @@ Usage: python3 tools/check_markers.py [FILE...]    (default: every tracked src/*
 from __future__ import annotations
 
 import re
-import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -35,6 +34,7 @@ from pathlib import Path
 from bof3.adapters.attempts import PATH as ROW_PATH
 from bof3.adapters.attempts import files, read_lines, read_text
 from bof3.adapters.config import read_symbols
+from bof3.adapters.git import ls_files
 from bof3.attempts import function_of, validate
 from bof3.core.paths import ROOT
 from bof3.resolve.ids import asm_dir
@@ -243,13 +243,7 @@ def _function_name(head: list[tuple[str, int, str]]) -> str:
 
 
 def tracked_sources() -> list[str]:
-    out = subprocess.run(
-        ["git", "ls-files", "src/*.c", "src/*.h"],
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout
-    return out.split()
+    return ls_files("src/*.c", "src/*.h")
 
 
 def hand_names(hand_file: str) -> set[str]:
@@ -286,13 +280,7 @@ def check_hand_units(hand_files: list[str], sources: dict[str, str]) -> list[Vio
 
 
 def tracked_hand_files() -> list[str]:
-    out = subprocess.run(
-        ["git", "ls-files", "asm/**/hand/*.s"],
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout
-    return out.split()
+    return ls_files("asm/**/hand/*.s")
 
 
 def draft_ref(path: str, text: str, root: Path | None = None) -> str | None:
