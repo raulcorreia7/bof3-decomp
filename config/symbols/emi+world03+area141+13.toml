@@ -1,6 +1,9 @@
 ["emi/world03/area141/13"]
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x14, source = "The switch table of func_801F2F14: 5 jump targets of its jr dispatch." }
 jtbl_801F2C18 = { addr = 0x801F2C18, type = "Callback", size = 0xD0, source = "The switch table of func_801F3D28: 52 jump targets of its jr dispatch." }
+Area_RyuDreamTilesRun = { addr = 0x801F2CE8, type = "func", source = "Dispatches the tile effect's steps; port routine at the same address as evidence" }
+Area_RyuDreamTilesPlace = { addr = 0x801F2D2C, type = "func", source = "Sets the tile rectangle its variant names; port routine as evidence" }
+Area_RyuDreamTilesFade = { addr = 0x801F2FE4, type = "func", source = "Fades the tile rectangle's palette; port routine as evidence" }
 Area_RyuDreamShadeOff = { addr = 0x801F3588, type = "func", source = "area141 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_RyuDreamRunShadeDown = { addr = 0x801F3688, type = "func", source = "area141 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_RyuDreamRunShadeUp = { addr = 0x801F3838, type = "func", source = "area141 routine; role read from the body, the PC port routine at the same address agrees" }
