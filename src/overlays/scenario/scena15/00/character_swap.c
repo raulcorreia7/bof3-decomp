@@ -1,4 +1,4 @@
-/* scena15: one object of the overlay link; its role is not known yet. */
+/* scena15: character swap. */
 #include "scena15_00.h"
 
 #if BOF3_USE_ASM

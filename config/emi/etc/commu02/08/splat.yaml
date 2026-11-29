@@ -9,9 +9,9 @@ segments:
     subsegments:
       - [0x0, .data, g_EmiOverlayHeader]
       - [0x4, bin, D_801D0C04]
-      - [0x50, c, 50]
-      - [0x388, c, 388]
-      - [0x76C, c, 76C]
+      - [0x50, c, casino_steps]
+      - [0x388, c, bet_row]
+      - [0x76C, c, fairy_casino]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_3
     type: code

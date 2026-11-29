@@ -7,7 +7,7 @@ segments:
     align: 4
     subsegments:
       - [0x0, .data, D_801D0C00]
-      - [0x4, .data, 10]
+      - [0x4, .data, band_effect]
   # Placement: a source shared with the earlier segment must claim its sections first.
   - name: main
     type: code
@@ -16,8 +16,8 @@ segments:
     align: 4
     section_order: [.text, .data, .rodata, .bss]
     subsegments:
-      - [0x10, c, 10]
-      - [0x12FC, c, 12FC]
-      - [0x1350, c, 1350]
-      - [0x1B08, .data, 1350]
+      - [0x10, c, band_effect]
+      - [0x12FC, c, band_grow]
+      - [0x1350, c, orbit_effect]
+      - [0x1B08, .data, orbit_effect]
   - [0x1B48]

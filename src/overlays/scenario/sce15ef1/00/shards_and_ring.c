@@ -1,4 +1,4 @@
-/* sce15ef1: one object of the overlay link; its role is not known yet. */
+/* sce15ef1: shards and ring. */
 #include "sce15ef1_00.h"
 
 #if BOF3_USE_ASM
