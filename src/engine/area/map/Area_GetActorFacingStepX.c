@@ -17,8 +17,8 @@ MATCH s32 Area_GetActorFacingStepX(void) {
 
     work   = SELF(Actor);
     found  = 0;
-    step_x = g_FacingSteps[work->direction].x;
-    step_y = g_FacingSteps[work->direction].y;
+    step_x = g_FacingStepOffsets[work->direction].x;
+    step_y = g_FacingStepOffsets[work->direction].y;
     pos_x  = work->pos.x.fixed + step_x;
     pos_y  = work->pos.y.fixed + step_y;
     if (g_Game.flags & 0x1000) {

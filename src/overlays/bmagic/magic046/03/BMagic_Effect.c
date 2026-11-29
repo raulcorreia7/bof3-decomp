@@ -52,7 +52,7 @@ MATCH void func_801EED28(void) {
 
 MATCH void func_801EEFB4(void) {
     /* Retail dispatches a stack copy of the handlers. */
-    MagicModuleSteps handlers;
+    MagicModuleStepRoutines handlers;
 
     handlers = D_801EEC00.steps;
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
@@ -119,7 +119,7 @@ MATCH void func_801EF304(void) {
 
 MATCH void func_801EF324(void) {
     /* Retail dispatches a stack copy of the handlers. */
-    Magic046Steps handlers;
+    Magic046StepRoutines handlers;
 
     handlers = D_801EEC1C;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

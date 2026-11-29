@@ -389,9 +389,9 @@ extern Callback              D_801E1CF8[];
 extern Callback              D_801E1D00[];
 extern u8                    D_801E1D0C[];
 /* D_801E1D10 */
-extern Callback              g_FishingCastGaugeSteps[];
+extern Callback              g_FishingCastGaugeStepRoutines[];
 /* D_801E1D20 */
-extern Callback              g_FishingLureSteps[];
+extern Callback              g_FishingLureStepRoutines[];
 /* D_801E1D38 */
 extern FishingCastStep       g_FishingLureCastSteps[];
 /* D_801E1D58 */
@@ -400,7 +400,7 @@ extern s32                   D_801E1D5C;
 /* D_801E1D78 */
 extern Callback              g_FishingActorRunHandlers[];
 /* D_801E1D80 */
-extern Callback              g_FishingReelGaugeSteps[];
+extern Callback              g_FishingReelGaugeStepRoutines[];
 extern Callback              D_801E1D8C[];
 extern u16                   D_801E1DA0[];
 extern u8                    D_801E1E78[];
@@ -411,9 +411,9 @@ extern u8                    D_801E1F16[];
 /* D_801E1F20 */
 extern u8                    g_FishingPromptSets[][4];
 /* D_801E1F44 */
-extern Callback              g_FishingPromptSteps[];
+extern Callback              g_FishingPromptStepRoutines[];
 /* D_801E1F78 */
-extern Callback              g_FishingSteps[];
+extern Callback              g_FishingStepRoutines[];
 extern Callback              D_801E1FBC[];
 extern Callback              D_801E1FD4[];
 extern u8                    D_801E1FE8[];
@@ -442,16 +442,16 @@ extern s32                   D_801E21D0;
 extern u8                    D_801E21D4[];
 extern u8                    D_801E21D9[];
 /* D_801E21E0 */
-extern Callback              g_FishingSceneModes[];
+extern Callback              g_FishingSceneModeRoutines[];
 /* D_801E2210 */
-extern Callback              g_FishingEntrySteps[];
+extern Callback              g_FishingEntryStepRoutines[];
 /* D_801E221C */
-extern Callback              g_FishingReadySteps[];
+extern Callback              g_FishingReadyStepRoutines[];
 /* D_801E2248 */
-extern Callback              g_FishingCastSteps[];
+extern Callback              g_FishingCastStepRoutines[];
 extern Callback              D_801E2258[];
 /* D_801E2268 */
-extern Callback              g_FishingHookedSteps[];
+extern Callback              g_FishingHookedStepRoutines[];
 extern Callback              D_801E22A4[];
 extern Callback              D_801E22B0[];
 extern Callback              D_801E22BC[];
@@ -461,7 +461,7 @@ extern Callback              D_801E22E4[];
 extern Callback              D_801E22F0[];
 extern Callback              D_801E22FC[];
 extern Callback              D_801E2304[];
-extern void (*g_FishingFishSteps[])(void);
+extern void (*g_FishingFishStepRoutines[])(void);
 extern u8                    D_801E2330[][2]; /* the script and swim state of each swim heading */
 extern Callback              D_801E2340[];
 extern Callback              D_801E2348[];

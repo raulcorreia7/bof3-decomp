@@ -1,7 +1,7 @@
 #include "slus.h"
 /*
  * route, step and lookup tables of the resident executable, read by
- * the emi/etc/game/00 consumers (g_FacingOffsets routes, g_FacingSteps steps, g_CharSlot
+ * the emi/etc/game/00 consumers (g_FacingOffsets routes, g_FacingStepOffsets steps, g_CharSlot
  * character slots).
  */
 
@@ -39,7 +39,7 @@ const u8 g_AreaClimbRiseSteps[12] = {
     0x20, 0x20, 0x30, 0x20, 0x30, 0x30, 0x20, 0x30, 0x30, 0x20, 0x20, 0x00,
 };
 
-const Offset2 g_FacingSteps[8] = {
+const Offset2 g_FacingStepOffsets[8] = {
     {-32768, -32768}, {0, -32768}, {32768, -32768}, {32768, 0},
     {32768, 32768},   {0, 32768},  {-32768, 32768}, {-32768, 0},
 };

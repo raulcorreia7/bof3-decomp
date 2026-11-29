@@ -2,10 +2,10 @@
 
 /* func_801ACEBC */
 MATCH void AreaAction_RunSteps(void) {
-    Actor*          work;
-    AreaActionSteps table;
+    Actor*                 work;
+    AreaActionStepRoutines table;
 
     work  = SELF(Actor);
-    table = g_AreaActionSteps;
+    table = g_AreaActionStepRoutines;
     table.steps[work->unk_04]();
 }

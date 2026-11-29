@@ -12,7 +12,7 @@ MATCH void func_801EECDC(void) {
 }
 
 MATCH void func_801EECFC(void) {
-    Magic064MainSteps steps;
+    Magic064MainStepRoutines steps;
 
     steps = D_801EEC10;
     steps.steps[SELF(PartyMember)->header.step]();
@@ -247,14 +247,14 @@ MATCH void func_801EF69C(void) {
 }
 
 MATCH void func_801EF78C(void) {
-    Magic064Steps table;
+    Magic064StepRoutines table;
 
     table = D_801EEC40;
     SYS_DISPATCH_TASK(table.steps, 1, g_Self);
 }
 
 MATCH void func_801EF7F8(void) {
-    Magic064SecondSteps handlers;
+    Magic064SecondStepRoutines handlers;
 
     handlers = D_801EEC50;
     handlers.steps[SELF(PartyMember)->header.step]();
@@ -379,9 +379,9 @@ MATCH void func_801F007C(void) {
 
 /* Run the magic064 step, then draw every live ring under one draw mode. */
 MATCH void func_801F009C(void) {
-    Magic064RingSteps handlers;
-    s32               tpage;
-    u16               i;
+    Magic064RingStepRoutines handlers;
+    s32                      tpage;
+    u16                      i;
 
     handlers = D_801EEC5C;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -522,7 +522,7 @@ MATCH void func_801F0B8C(s16 x0, s16 y0, s16 x1, s16 y1) {
 }
 
 MATCH void func_801F0C38(void) {
-    Magic064SecondSteps handlers;
+    Magic064SecondStepRoutines handlers;
 
     handlers = D_801EEC70;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -548,7 +548,7 @@ MATCH void func_801F0D34(void) {
 }
 
 MATCH void func_801F0D64(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModes, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines, 2, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_ClearTimerNextStep.h"

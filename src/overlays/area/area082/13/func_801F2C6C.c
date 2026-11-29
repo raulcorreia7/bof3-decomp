@@ -5,8 +5,8 @@ MATCH void func_801F2C6C(void) {
 
     actor              = SELF(Actor);
     actor->unk_2C      = 0x20;
-    actor->angle_x     = 0;
-    actor->angle_y     = 0;
-    actor->angle_z     = 0;
+    actor->angle.x     = 0;
+    actor->angle.y     = 0;
+    actor->angle.z     = 0;
     actor->header.mode = actor->header.mode + 1;
 }

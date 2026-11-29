@@ -17,7 +17,7 @@ extern BattleEffect D_801F0578[];
 void func_801EFD50(void);
 void func_801F01C0(void);
 
-extern MagicModuleSteps D_801EEC04;
+extern MagicModuleStepRoutines D_801EEC04;
 
 extern Callback D_801F0554[];
 

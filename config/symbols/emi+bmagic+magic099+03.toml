@@ -15,4 +15,4 @@ BMagic_DispatchEffectMode = { addr = 0x801EF16C, type = "func", source = "Runs t
 Effect_SetActorMatrixRolled = { addr = 0x801EF1B0, type = "func", source = "Sets the actor's GTE matrix like Effect_SetActorMatrix, rolled by 512 (an eighth of a turn) in magic099 (Myollnir)." }
 Effect_Wait = { addr = 0x801EF3E4, type = "func", source = "Raises the effect ticker (byte 0x0B) and counts the effect timer (byte 0x09) down; advances header.step (byte 0x02) at zero in magic099 (Myollnir)." }
 Effect_DrawBolt = { addr = 0x801F043C, type = "func", source = "Draws the lightning bolt of the effect as LINE_G2 segments: each segment swings by the effect ticker, its length and brightness flicker at random, and it goes into the depth cell of the effect's position." }
-g_BMagicEffectModes = { addr = 0x801F0994, source = "Handlers of magic099 (Myollnir), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeRoutines = { addr = 0x801F0994, source = "Handlers of magic099 (Myollnir), run by header.mode (byte 0x01)." }

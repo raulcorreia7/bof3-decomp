@@ -6,7 +6,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* The overlay entry: the commu state byte selects the step handler. */
 MATCH void func_801D0C10(void) {
-    SYS_DISPATCH_BYTE(g_Commu05Steps, D_801F294C);
+    SYS_DISPATCH_BYTE(g_Commu05StepRoutines, D_801F294C);
 }
 
 MATCH void func_801D0C4C(void) {

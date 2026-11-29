@@ -16,13 +16,13 @@ MATCH void Actor_RunWanderHome(Actor* record) {
 
     spad_a = SELF(Actor);
     saved  = spad_a->direction;
-    g_ActorPaceSteps[spad_a->header.step](record, 0, 1);
+    g_ActorPaceStepRoutines[spad_a->header.step](record, 0, 1);
     spad_b = SELF(Actor);
     if (spad_b->timer == 0) {
         mode  = record->unk_78;
         param = g_RouteSpeedScale[mode];
         if (record->unk_7B == 0) {
-            if ((mode != 0) && (g_ActorPaceSteps[spad_b->header.step](record, param, 2) & BYTE_MASK)) {
+            if ((mode != 0) && (g_ActorPaceStepRoutines[spad_b->header.step](record, param, 2) & BYTE_MASK)) {
                 Actor_TurnRandom(record);
                 if (SELF(Actor)->timer != 0) {
                     timer = RANDOM_MASK(3) + 3;
@@ -30,7 +30,7 @@ MATCH void Actor_RunWanderHome(Actor* record) {
                 }
             }
         } else {
-            g_ActorPaceSteps[spad_b->header.step](record, param, 2);
+            g_ActorPaceStepRoutines[spad_b->header.step](record, param, 2);
             timer = record->unk_7B - 1;
         block_7:
             record->unk_7B = timer;

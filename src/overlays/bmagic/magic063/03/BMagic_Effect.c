@@ -66,7 +66,7 @@ MATCH void func_801EECF8(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EEF74(void) {
-    Magic063Steps handlers;
+    Magic063StepRoutines handlers;
 
     handlers = D_801EEC04;
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
@@ -162,7 +162,7 @@ MATCH void func_801EF1C8(void) {
 #include "overlays/bmagic/shared/Effect_EndOnZeroTick.h"
 
 MATCH void func_801EF340(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModes + 1, 1, g_BMagicOrbit);
+    SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines + 1, 1, g_BMagicOrbit);
 }
 
 MATCH void func_801EF384(void) {

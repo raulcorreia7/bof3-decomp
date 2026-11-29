@@ -22,7 +22,7 @@ Fishing_ShopDrawQuantity = { addr = 0x800F6C5C, type = "func", source = "Draws t
 Fishing_ShopDrawQuantityWindow = { addr = 0x800F6EE0, type = "func", source = "Draws the quantity prompt window." }
 Fishing_ShopDrawItemIcon = { addr = 0x800F7094, type = "func", source = "Draws a trade item's icon." }
 Fishing_ShopTakeTradeItems = { addr = 0x800F7100, type = "func", source = "Takes the traded quantities from the party." }
-s_ShopSteps = { addr = 0x800F71F0, source = "The shop's state handlers." }
+s_ShopStepRoutines = { addr = 0x800F71F0, source = "The shop's state handlers." }
 s_ShopItemIcons = { addr = 0x800F722C, source = "Sprite id per trade item icon." }
 s_ShopItemCount = { addr = 0x800F7240, source = "Number of stock rows the shop shows." }
 s_ShopDeclined = { addr = 0x800F7248, source = "The confirm prompt's answer: 0 yes, 1 no." }

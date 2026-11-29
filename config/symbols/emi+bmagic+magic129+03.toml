@@ -15,6 +15,6 @@ BMagic_DispatchEffectMode = { addr = 0x801EEF80, type = "func", source = "Runs t
 Effect_CountUpTimerByTwoAndStep = { addr = 0x801EF38C, type = "func", source = "Counts the effect counter (byte 0x0A) up by two and advances header.step (byte 0x02) at 16 in magic129 (Holocaust)." }
 BMagic_AllocEffect = { addr = 0x801F0500, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 64 slots are in use in magic129 (Holocaust)." }
 Actor_Clear = { addr = 0x801F0564, type = "func", source = "Clears the effect work record: header flags, mode (byte 0x01), step (byte 0x02) and bytes 0x03 and 0x04." }
-g_BMagicEffectModes = { addr = 0x801F05B4, source = "Handlers of magic129 (Holocaust), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeRoutines = { addr = 0x801F05B4, source = "Handlers of magic129 (Holocaust), run by header.mode (byte 0x01)." }
 D_801F05B8 = { addr = 0x801F05B8, source = "Step handlers of magic129, run by header.step (byte 0x02) from func_801EEFC4." }
 D_801F05D8 = { addr = 0x801F05D8, source = "Effect slot table of the magic129 effect, scanned by BMagic_AllocEffect." }

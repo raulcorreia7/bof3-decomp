@@ -6,4 +6,4 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEffects = { addr = 0x801EC330, alias = true }
 BMagic_DispatchMode = { addr = 0x801EEC10, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic075 (Purify)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEFF4, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic075." }
-g_BMagicEffectModes = { addr = 0x801EF7A0, source = "Handlers of magic075 (Purify), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeRoutines = { addr = 0x801EF7A0, source = "Handlers of magic075 (Purify), run by header.mode (byte 0x01)." }

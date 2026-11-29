@@ -20,11 +20,11 @@ u32 func_800AF720(s32 start, s32 end, s32 value);
 
 #define MAGIC219_STEP_COUNT 4
 
-typedef struct Magic219Steps {
+typedef struct Magic219StepRoutines {
     Callback steps[MAGIC219_STEP_COUNT];
-} Magic219Steps;
+} Magic219StepRoutines;
 
-extern Magic219Steps D_801EEC04;
-extern u8            D_801EF9E8[];
+extern Magic219StepRoutines D_801EEC04;
+extern u8                   D_801EF9E8[];
 
 #endif

@@ -37,7 +37,7 @@ segments:
     align: 4
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
-      - [0x320, .data, g_BattleScreenFlashSteps]
+      - [0x320, .data, g_BattleScreenFlashStepRoutines]
       - [0x414, c, Battle_Update]
       - [0x52C, c, Battle_DispatchMode]
       - [0x5D8, c, Battle_DispatchStep]
@@ -477,5 +477,5 @@ segments:
       - [0x19F38, c, Battle_AdvanceMessage]
       - [0x19F64, c, func_801EAB64]
       - [0x19F6C, c, Battle_CountMessageChars]
-      - [0x19FB8, .data, g_BattleCommandSteps]
+      - [0x19FB8, .data, g_BattleCommandStepRoutines]
   - [0x1CDD0]

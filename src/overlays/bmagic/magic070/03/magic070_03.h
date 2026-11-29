@@ -9,6 +9,6 @@
 #include "overlays/bmagic/shared/sparkle.h"
 
 /* D_801F01B0 */
-extern void (*g_BMagicSparkleRecordModes[])(void);
+extern void (*g_BMagicSparkleRecordModeRoutines[])(void);
 
 #endif

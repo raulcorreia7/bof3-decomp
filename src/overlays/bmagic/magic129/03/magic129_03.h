@@ -15,7 +15,7 @@ void func_801EFF40(void);
 void func_801F030C(void);
 
 /* The two staged screen points: the target (+0x04) and the start (+0x00). */
-extern s16              D_1F800008[];
-extern MagicModuleSteps D_801EEC04;
+extern s16                     D_1F800008[];
+extern MagicModuleStepRoutines D_801EEC04;
 
 #endif

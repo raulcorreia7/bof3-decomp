@@ -12,4 +12,4 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 Effect_RequestTargetOnTimerZero = { addr = 0x801EF03C, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero asks the target selector for targets (Battle_ApplyDamageFlags with 0x10) and advances header.mode (byte 0x01) in magic132 (Doom Breath)." }
 BMagic_DispatchEffectMode = { addr = 0x801EF114, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic132." }
-g_BMagicEffectModes = { addr = 0x801EFD58, source = "Handlers of magic132 (Doom Breath), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeRoutines = { addr = 0x801EFD58, source = "Handlers of magic132 (Doom Breath), run by header.mode (byte 0x01)." }

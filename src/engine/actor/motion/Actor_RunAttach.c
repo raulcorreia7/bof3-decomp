@@ -17,9 +17,9 @@ MATCH void Actor_RunAttach(void* work_index) {
         work->pos.y.fixed = g_Actors[index].pos.y.fixed;
         work->pos.z.fixed = g_Actors[index].pos.z.fixed;
         if (work->unk_06 != 0xA) {
-            work->angle_x = g_Actors[index].angle_x;
-            work->angle_y = g_Actors[index].angle_y;
-            work->angle_z = g_Actors[index].angle_z;
+            work->angle.x = g_Actors[index].angle.x;
+            work->angle.y = g_Actors[index].angle.y;
+            work->angle.z = g_Actors[index].angle.z;
         }
         func_801AC1DC(delta, FIELD(u8, g_Self, 0x1Cu));
         work = SELF(Actor);

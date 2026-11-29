@@ -5,13 +5,13 @@
  */
 /* func_801E9B18 */
 MATCH void Battle_UpdateMemberPanel(void) {
-    BattleMemberPanelSteps handlers;
-    u16                    flags;
-    u32                    offset;
-    u32                    slot;
-    u8*                    cell;
+    BattleMemberPanelStepRoutines handlers;
+    u16                           flags;
+    u32                           offset;
+    u32                           slot;
+    u8*                           cell;
 
-    handlers = g_BattleMemberPanelSteps;
+    handlers = g_BattleMemberPanelStepRoutines;
     handlers.steps[BATTLE_PANEL_TASK->state]();
     cell = g_Game.members[0].chr.name + BATTLE_PANEL_TASK->selection.slot * BATTLE_PARTY_STRIDE;
     func_801EA1E0((((u8*)g_UIPanelCurrent) + 0xB), (cell + 0x1C), (((u8*)g_UIPanelCurrent) + 0x1C), (((u8*)g_UIPanelCurrent) + 0x14), (cell + 0x14), (((u8*)g_UIPanelCurrent) + 0xD),

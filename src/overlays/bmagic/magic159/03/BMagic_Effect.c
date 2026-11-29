@@ -45,7 +45,7 @@ MATCH void BMagic_GloomInit(void) {
 
 /* func_801EEE28 */
 MATCH void BMagic_GloomFlareUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicGloomFlareSteps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicGloomFlareStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         SELF(PartyMember)->screen_x.value += 8;

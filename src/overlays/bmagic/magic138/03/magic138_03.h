@@ -7,14 +7,14 @@
 
 #define MAGIC138_STEP_COUNT 3
 
-typedef struct Magic138Steps {
+typedef struct Magic138StepRoutines {
     Callback steps[MAGIC138_STEP_COUNT];
-} Magic138Steps;
+} Magic138StepRoutines;
 
 extern u16 g_BattleEffectPalette[256];
 
-extern Magic138Steps D_801EEC10;
+extern Magic138StepRoutines D_801EEC10;
 
-extern Magic138Steps D_801EEC1C;
+extern Magic138StepRoutines D_801EEC1C;
 
 #endif

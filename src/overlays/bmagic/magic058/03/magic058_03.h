@@ -11,16 +11,16 @@ extern s16 g_ScratchPadHalves;
 
 #define MAGIC058_STEP_COUNT 3
 
-typedef struct Magic058Steps {
+typedef struct Magic058StepRoutines {
     Callback steps[MAGIC058_STEP_COUNT];
-} Magic058Steps;
+} Magic058StepRoutines;
 
-extern Magic058Steps D_801EEC04;
-void                 func_801EF36C(void);
-extern Magic058Steps D_801EEC10;
-extern Magic058Steps D_801EEC1C;
+extern Magic058StepRoutines D_801EEC04;
+void                        func_801EF36C(void);
+extern Magic058StepRoutines D_801EEC10;
+extern Magic058StepRoutines D_801EEC1C;
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect  D_801EFEF4[];
+extern BattleEffect         D_801EFEF4[];
 #define BMAGIC_EFFECT_SLOTS D_801EFEF4
 #define BMAGIC_EFFECT_COUNT 36
 

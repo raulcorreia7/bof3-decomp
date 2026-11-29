@@ -9,12 +9,13 @@
 
 /* One point of the glow ring: its position and the grey level of the ring edge there. */
 typedef struct AreaGlowPoint {
-    s16 x;
-    s16 y;
-    s16 z;
-    u8  shade;
-    u8  unk_07;
+    Pos3s pos;
+    u8    shade;
+    u8    unk_07;
 } AreaGlowPoint;
+
+ASSERT_OFFSET(AreaGlowPoint, shade, 0x06);
+ASSERT_SIZE(AreaGlowPoint, 0x08);
 
 /* How far out the glow reaches from a point, and the height it reaches there. */
 typedef struct AreaGlowReach {

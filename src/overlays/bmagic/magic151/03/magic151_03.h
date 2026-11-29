@@ -9,7 +9,7 @@ extern u8          D_800B4C90[];
 extern u8          D_80149298[];
 extern PartyMember s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT];
 
-/* The effects the sequence spawns: header.mode picks the routine g_BMagicEffectModes runs. */
+/* The effects the sequence spawns: header.mode picks the routine g_BMagicEffectModeRoutines runs. */
 typedef enum BMagicAccessionEffectMode {
     BMAGIC_ACCESSION_EFFECT_DOME,
     BMAGIC_ACCESSION_EFFECT_RAY,
@@ -21,9 +21,9 @@ typedef enum BMagicAccessionEffectMode {
 /* The steps of a stage of the transformation. */
 #define BMAGIC_ACCESSION_STAGE_STEP_COUNT 5
 
-typedef struct BMagicAccessionStageSteps {
+typedef struct BMagicAccessionStageStepRoutines {
     Callback steps[BMAGIC_ACCESSION_STAGE_STEP_COUNT];
-} BMagicAccessionStageSteps;
+} BMagicAccessionStageStepRoutines;
 
 /* The palette row the battle load copies. */
 extern BattlePanel D_80148332[];
@@ -42,35 +42,35 @@ void               BMagic_AccessionSoloUpdate(void);
 void               BMagic_AccessionMergeUpdate(void);
 
 /* D_801EEC10 */
-extern BMagicAccessionStageSteps g_BMagicAccessionSoloSteps;
+extern BMagicAccessionStageStepRoutines g_BMagicAccessionSoloStepRoutines;
 /* D_801EEC24 */
-extern BMagicAccessionStageSteps g_BMagicAccessionMergeSteps;
+extern BMagicAccessionStageStepRoutines g_BMagicAccessionMergeStepRoutines;
 
 /* D_801EEC38 */
-extern BMagicEffectSteps g_BMagicAccessionSequenceSteps;
-void                     func_800A68A4(void);
-void                     func_801DE190(u8 slot);
-void                     func_801DE1B0(u8 slot);
+extern BMagicEffectStepRoutines g_BMagicAccessionSequenceStepRoutines;
+void                            func_800A68A4(void);
+void                            func_801DE190(u8 slot);
+void                            func_801DE1B0(u8 slot);
 /* func_801F026C */
-void                     BMagic_AccessionDrawDome(void);
+void                            BMagic_AccessionDrawDome(void);
 /* func_801F0648 */
-void                     BMagic_AccessionDrawFlare(void);
+void                            BMagic_AccessionDrawFlare(void);
 /* func_801F0D0C */
-void                     BMagic_AccessionDrawRay(u8 azimuth, u8 polar);
+void                            BMagic_AccessionDrawRay(u8 azimuth, u8 polar);
 /* func_801F14D0 */
-void                     BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask);
+void                            BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask);
 
 /* D_801F24B8 */
-extern Callback g_BMagicAccessionDomeSteps[];
+extern Callback g_BMagicAccessionDomeStepRoutines[];
 /* The azimuth and polar angle of each ray by ray index. */
 /* D_801F24D0 */
 extern u8       g_BMagicAccessionRayAngles[][2];
 /* D_801F24F0 */
-extern Callback g_BMagicAccessionRaySteps[];
+extern Callback g_BMagicAccessionRayStepRoutines[];
 /* D_801F24FC */
-extern Callback g_BMagicAccessionBandSteps[];
+extern Callback g_BMagicAccessionBandStepRoutines[];
 /* D_801F250C */
-extern Callback g_BMagicAccessionGlowSteps[];
+extern Callback g_BMagicAccessionGlowStepRoutines[];
 void            Effect_SetActorMatrix5(void);
 void            BMagic_DrawGlowRingInner(void);
 void            BMagic_DrawGlowRingOuter(void);

@@ -1,7 +1,7 @@
 #include "game_00.h"
 
 /* D_80195ED4 */
-AreaActionSteps g_AreaActionSteps = {
+AreaActionStepRoutines g_AreaActionStepRoutines = {
     AreaAction_RollStep, AreaAction_FindSmall, AreaAction_FindLarge, AreaAction_End, AreaAction_WaitMessage,
 };
 

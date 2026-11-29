@@ -15,9 +15,9 @@ MATCH s32 Area_ClimbDismountRise(void) {
     actor    = SELF(Actor);
     step     = actor->voice_flags.scene_flag + 2;
     done     = 0;
-    sum_x    = actor->pos.x.fixed + (g_FacingSteps[actor->direction].x * step);
+    sum_x    = actor->pos.x.fixed + (g_FacingStepOffsets[actor->direction].x * step);
     target_x = sum_x;
-    sum_y    = actor->pos.y.fixed + (g_FacingSteps[actor->direction].y * step);
+    sum_y    = actor->pos.y.fixed + (g_FacingStepOffsets[actor->direction].y * step);
     target_y = sum_y;
     if (COORD_INT(actor->pos.z) < Area_HeightRead(sum_x, sum_y)) {
         COORD_INT(SELF(Actor)->pos.z) = (s16)((u16)COORD_INT(SELF(Actor)->pos.z) + g_AreaClimbRiseSteps[g_Game.current->chr.character_id]);

@@ -62,8 +62,8 @@ NON_MATCHING void func_801BCD60(s32 target_x, s32 target_y) {
         side = 0;
     retry:
         func_801BD290(target_x, target_y, &direction);
-        SELF(Actor)->pos.x.fixed = start_x + g_FacingSteps[(u8)direction].x * 2 * left;
-        SELF(Actor)->pos.y.fixed = start_y + g_FacingSteps[(u8)direction].y * 2 * left;
+        SELF(Actor)->pos.x.fixed = start_x + g_FacingStepOffsets[(u8)direction].x * 2 * left;
+        SELF(Actor)->pos.y.fixed = start_y + g_FacingStepOffsets[(u8)direction].y * 2 * left;
         height                   = Area_HeightReadStep(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (u8)direction);
         if (!(Game_TestPlacement(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->voice_flags.scene_flag, height) & BYTE_MASK)) {
             goto found;

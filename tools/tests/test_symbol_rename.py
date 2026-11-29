@@ -204,6 +204,21 @@ def test_a_rename_renames_the_layout_rows_and_moves_the_unit(repo: Path) -> None
     assert "[0x10, .rodata, New]" in text
 
 
+def test_a_symbol_inside_a_named_unit_renames_in_place(repo: Path) -> None:
+    set_files(
+        repo,
+        {
+            "config/exe/a/splat.yaml": LAYOUT + "      - [0x0, c, Old]\n",
+            "src/a/Old.c": "MATCH void Old(void) {}\nMATCH void Other(void) {}\n",
+        },
+    )
+    assert main(repo, ["rename", "Old", "New"]) == 0
+    assert (repo / "src/a/Old.c").is_file()
+    assert not (repo / "src/a/New.c").exists()
+    assert "MATCH void New(void)" in (repo / "src/a/Old.c").read_text()
+    assert "[0x0, c, Old]" in (repo / "config/exe/a/splat.yaml").read_text()
+
+
 def test_a_layout_row_outside_the_scope_is_refused(repo: Path) -> None:
     set_files(repo, {"config/exe/a/splat.yaml": LAYOUT + "      - [0x0, c, Old]\n"})
     before = snapshot(repo)

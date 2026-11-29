@@ -2,5 +2,5 @@
 
 /* func_800980A8 */
 MATCH void Battle_RunExamineCommand(void) {
-    g_BattleExamineSteps[g_Battle.ui_step]();
+    g_BattleExamineStepRoutines[g_Battle.ui_step]();
 }

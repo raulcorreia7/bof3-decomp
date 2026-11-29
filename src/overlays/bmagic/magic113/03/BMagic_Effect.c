@@ -6,9 +6,9 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801EEC24 */
 MATCH void BMagic_NotingUpdate(void) {
-    BMagicNotingSteps handlers;
+    BMagicNotingStepRoutines handlers;
 
-    BMAGIC_DISPATCH_STEP_HANDLERS(g_BMagicNotingSteps, header.mode);
+    BMAGIC_DISPATCH_STEP_HANDLERS(g_BMagicNotingStepRoutines, header.mode);
     BMAGIC_DRAW_IF_ALIVE(BMagic_NotingDrawShadow);
 }
 
@@ -193,7 +193,7 @@ MATCH void BMagic_NotingDrawShadow(void) {
 
 /* func_801EF7A0 */
 MATCH void BMagic_NotingRingUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicNotingRingSteps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicNotingRingStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrix();
         s_BMagicNotingRadius = g_BMagicNotingRingRadii[SELF(PartyMember)->param.unk_0B];
@@ -261,7 +261,7 @@ MATCH void BMagic_NotingDrawRing(void) {
 
 /* func_801EFC28 */
 MATCH void BMagic_NotingStarUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicNotingStarSteps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicNotingStarStepRoutines, SELF(PartyMember)->header.step);
     BMAGIC_DRAW_IF_ALIVE(BMagic_NotingDrawStar);
 }
 
@@ -336,7 +336,7 @@ MATCH void BMagic_NotingDrawStar(void) {
 
 /* func_801F0140 */
 MATCH void BMagic_NotingWallUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicNotingWallSteps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicNotingWallStepRoutines, SELF(PartyMember)->header.step);
     BMAGIC_DRAW_IF_ALIVE(BMagic_NotingDrawWall);
 }
 
@@ -437,7 +437,7 @@ MATCH void BMagic_NotingDrawWall(void) {
 MATCH void BMagic_NotingActorUpdate(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256));
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicNotingActorSteps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicNotingActorStepRoutines, SELF(PartyMember)->header.step);
     g_Scripts = AREA_SCRIPT_TABLE;
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256));
 }

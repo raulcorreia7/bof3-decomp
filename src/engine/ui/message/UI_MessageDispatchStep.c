@@ -5,8 +5,8 @@
  * the table's 16 entries.
  */
 MATCH void UI_MessageDispatchStep(void) {
-    MessageSteps table;
+    MessageStepRoutines table;
 
-    table = g_UIMessageSteps;
+    table = g_UIMessageStepRoutines;
     table.steps[g_UIMessageWindow.step_id - 0x80]();
 }

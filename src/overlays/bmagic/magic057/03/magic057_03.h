@@ -7,7 +7,7 @@
 
 extern BattleEffect* volatile D_801EC2E0;
 
-/* The effects the task spawns: header.mode picks the routine g_BMagicBoneDanceEffectModes runs. */
+/* The effects the task spawns: header.mode picks the routine g_BMagicBoneDanceEffectModeRoutines runs. */
 typedef enum BMagicBoneDanceEffectMode {
     BMAGIC_BONE_DANCE_EFFECT_BONE,
     BMAGIC_BONE_DANCE_EFFECT_SHAKE,
@@ -21,26 +21,26 @@ typedef enum BMagicBoneDanceEffectMode {
 
 #define MAGIC057_STEP_COUNT            4
 
-typedef struct Magic057Steps {
+typedef struct Magic057StepRoutines {
     Callback steps[MAGIC057_STEP_COUNT];
-} Magic057Steps;
+} Magic057StepRoutines;
 
 #define MAGIC057_SECOND_STEP_COUNT 3
 
-typedef struct Magic057SecondSteps {
+typedef struct Magic057SecondStepRoutines {
     Callback steps[MAGIC057_SECOND_STEP_COUNT];
-} Magic057SecondSteps;
+} Magic057SecondStepRoutines;
 
 /* D_801EEC10 */
-extern Magic057Steps       g_BMagicBoneDanceTaskSteps;
+extern Magic057StepRoutines       g_BMagicBoneDanceTaskStepRoutines;
 /* D_801EEC20 */
-extern Magic057SecondSteps g_BMagicBoneDanceEffectModes;
+extern Magic057SecondStepRoutines g_BMagicBoneDanceEffectModeRoutines;
 /* D_801EEC2C */
-extern Magic057SecondSteps g_BMagicBoneDanceBoneSteps;
+extern Magic057SecondStepRoutines g_BMagicBoneDanceBoneStepRoutines;
 /* D_801EEC38 */
-extern Magic057SecondSteps g_BMagicBoneDanceShakeSteps;
+extern Magic057SecondStepRoutines g_BMagicBoneDanceShakeStepRoutines;
 /* D_801EEC44 */
-extern Magic057SecondSteps g_BMagicBoneDanceGroundSteps;
+extern Magic057SecondStepRoutines g_BMagicBoneDanceGroundStepRoutines;
 
 /* D_801EFADC */
 extern u8 g_BMagicBoneDanceShakeFrames[];

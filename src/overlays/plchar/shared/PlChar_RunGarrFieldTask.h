@@ -25,8 +25,8 @@ s32 PlChar_FollowerInReach(u8 index);
             return;                                                                                                \
         }                                                                                                          \
     } else {                                                                                                       \
-        pos_x = SELF(Actor)->pos.x.fixed + g_FacingSteps[SELF(Actor)->direction].x * 2;                            \
-        pos_y = SELF(Actor)->pos.y.fixed + g_FacingSteps[SELF(Actor)->direction].y * 2;                            \
+        pos_x = SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[SELF(Actor)->direction].x * 2;                      \
+        pos_y = SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[SELF(Actor)->direction].y * 2;                      \
         if ((g_GameState->status.field.flags.unsigned_value & 0x01) == 0) {                                        \
             other_slot = (u8)Actor_FindInRange(pos_x, pos_y, 1);                                                   \
             if (other_slot != actor_slot) {                                                                        \

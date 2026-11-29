@@ -4,7 +4,7 @@ MATCH void Game_SceneCameraUpdate(void) {
     Callback* entry;
     Callback  handler;
 
-    entry   = &g_GameSceneCameraSteps[g_GameEntrySubstate];
+    entry   = &g_GameSceneCameraStepRoutines[g_GameEntrySubstate];
     handler = *entry;
     handler();
 }

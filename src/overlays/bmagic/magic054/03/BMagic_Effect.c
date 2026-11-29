@@ -5,7 +5,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 MATCH void func_801EEC2C(void) {
-    Magic054Steps table;
+    Magic054StepRoutines table;
 
     table = D_801EEC04;
     SYS_DISPATCH_TASK(table.steps, 1, g_Self);
@@ -94,7 +94,7 @@ MATCH void func_801EEC98(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EF19C(void) {
-    BMagicEffectSteps handlers;
+    BMagicEffectStepRoutines handlers;
 
     handlers = D_801EEC14;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

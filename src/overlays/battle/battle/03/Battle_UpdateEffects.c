@@ -4,13 +4,13 @@
  */
 /* func_801E5824 */
 MATCH void Battle_UpdateEffects(void) {
-    BattleEffectModes handlers;
-    Callback*         funcs;
-    BattleEffect*     effect;
-    PartyMember*      target;
-    s32               i;
+    BattleEffectModeRoutines handlers;
+    Callback*                funcs;
+    BattleEffect*            effect;
+    PartyMember*             target;
+    s32                      i;
 
-    handlers = g_BattleEffectModes;
+    handlers = g_BattleEffectModeRoutines;
     i        = 0;
     funcs    = handlers.modes;
     effect   = g_BattleEffects;

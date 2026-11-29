@@ -25,8 +25,8 @@ MATCH bool func_801AC33C(s32 ease_in, s32 distance) {
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     reached_x                     = 0;
     if ((SELF(Actor)->unk_18 + SELF(Actor)->unk_1C) == 0) {
-        g_CurrentActor->walk_dest_x = SELF(Actor)->pos.x.fixed + (g_FacingSteps[SELF(Actor)->direction & 0x7].x << 1) * (distance & BYTE_MASK);
-        g_CurrentActor->walk_dest_y = SELF(Actor)->pos.y.fixed + (g_FacingSteps[SELF(Actor)->direction & 0x7].y << 1) * (distance & BYTE_MASK);
+        g_CurrentActor->walk_dest_x = SELF(Actor)->pos.x.fixed + (g_FacingStepOffsets[SELF(Actor)->direction & 0x7].x << 1) * (distance & BYTE_MASK);
+        g_CurrentActor->walk_dest_y = SELF(Actor)->pos.y.fixed + (g_FacingStepOffsets[SELF(Actor)->direction & 0x7].y << 1) * (distance & BYTE_MASK);
         if ((ease_in & BYTE_MASK) != 0) {
             SELF(Actor)->unk_18 = step_x >> (distance & BYTE_MASK);
             SELF(Actor)->unk_1C = step_y >> (distance & BYTE_MASK);
@@ -55,13 +55,13 @@ MATCH bool func_801AC33C(s32 ease_in, s32 distance) {
         old_a = g_ActorTurnRamps[index].frames_xy;
         if (old_a != 0) {
             g_ActorTurnRamps[index].frames_xy = old_a - 1;
-            SELF(Actor)->angle_x += g_ActorTurnRamps[index].delta_x;
-            SELF(Actor)->angle_y += g_ActorTurnRamps[index].delta_y;
+            SELF(Actor)->angle.x += g_ActorTurnRamps[index].delta.x;
+            SELF(Actor)->angle.y += g_ActorTurnRamps[index].delta.y;
         }
         old_b = g_ActorTurnRamps[index].frames_z;
         if (old_b != 0) {
             g_ActorTurnRamps[index].frames_z = old_b - 1;
-            SELF(Actor)->angle_z += g_ActorTurnRamps[index].delta_z;
+            SELF(Actor)->angle.z += g_ActorTurnRamps[index].delta.z;
         }
     }
     if (step_x < 0) {

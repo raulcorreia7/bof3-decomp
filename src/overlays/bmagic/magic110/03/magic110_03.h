@@ -6,8 +6,8 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* The scratch shade the screen fade draws with. */
-extern s16               D_1F800004;
-extern BMagicEffectSteps D_801EEC04;
+extern s16                      D_1F800004;
+extern BMagicEffectStepRoutines D_801EEC04;
 
 extern Callback D_801F0478[];
 extern Callback D_801F049C[];

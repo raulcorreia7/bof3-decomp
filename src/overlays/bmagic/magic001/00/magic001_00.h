@@ -13,19 +13,19 @@ void Battle_ClearCellPaletteEntry(void* record);
 
 #define MAGIC001_STEP_COUNT 11
 
-typedef struct Magic001Steps {
+typedef struct Magic001StepRoutines {
     Callback steps[MAGIC001_STEP_COUNT];
-} Magic001Steps;
+} Magic001StepRoutines;
 
 #define MAGIC001_SECOND_STEP_COUNT 3
 
-typedef struct Magic001SecondSteps {
+typedef struct Magic001SecondStepRoutines {
     Callback steps[MAGIC001_SECOND_STEP_COUNT];
-} Magic001SecondSteps;
+} Magic001SecondStepRoutines;
 
-extern Magic001Steps       D_801EEC10;
-extern Magic001SecondSteps D_801EEC3C;
-extern Callback            D_801EEC48[];
+extern Magic001StepRoutines       D_801EEC10;
+extern Magic001SecondStepRoutines D_801EEC3C;
+extern Callback                   D_801EEC48[];
 
 void func_801F0238(void);
 

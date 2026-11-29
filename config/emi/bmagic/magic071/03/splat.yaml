@@ -21,7 +21,7 @@ segments:
       - [0x1598, bin, g_BMagicSparkleCounts]
       - [0x15A0, bin, g_BMagicSparkleDelays]
       - [0x15A8, bin, g_BMagicSparkleRises]
-      - [0x15B0, bin, g_BMagicSparkleRecordModes]
+      - [0x15B0, bin, g_BMagicSparkleRecordModeRoutines]
       - [0x15B4, bin, g_BMagicSparkles]
       - [0x15B8, bin, D_801F01B8]
       - [0x15DC, bin, D_801F01DC]

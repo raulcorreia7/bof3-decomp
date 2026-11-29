@@ -5,7 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* The effects the task spawns: header.mode picks the routine g_BMagicEffectModes runs. */
+/* The effects the task spawns: header.mode picks the routine g_BMagicEffectModeRoutines runs. */
 typedef enum BMagicKaiserBreathEffectMode {
     BMAGIC_KAISER_BREATH_EFFECT_DRAGON,
     BMAGIC_KAISER_BREATH_EFFECT_FLASH,
@@ -13,7 +13,7 @@ typedef enum BMagicKaiserBreathEffectMode {
     BMAGIC_KAISER_BREATH_EFFECT_BEAM
 } BMagicKaiserBreathEffectMode;
 
-/* The particles of the breath: header.mode picks the routine g_BMagicKaiserBreathParticleModes runs. */
+/* The particles of the breath: header.mode picks the routine g_BMagicKaiserBreathParticleModeRoutines runs. */
 typedef enum BMagicKaiserBreathParticleMode {
     BMAGIC_KAISER_BREATH_PARTICLE_ORB,
     BMAGIC_KAISER_BREATH_PARTICLE_SPARK
@@ -30,7 +30,7 @@ typedef enum BMagicKaiserBreathParticleMode {
 extern u16* D_800B499C[][2];
 
 /* D_801EEC04 */
-extern Callback g_BMagicKaiserBreathModes[];
+extern Callback g_BMagicKaiserBreathModeRoutines[];
 
 /* func_801F030C */
 void BMagic_KaiserBreathDrawFlash(void);
@@ -52,23 +52,23 @@ void BMagic_KaiserBreathFreeParticle(void);
 void BMagic_KaiserBreathProjectParticle(void);
 
 /* D_801F1BD4 */
-extern Callback      g_BMagicKaiserBreathDragonSteps[];
+extern Callback      g_BMagicKaiserBreathDragonStepRoutines[];
 /* D_801F1BF4 */
-extern Callback      g_BMagicKaiserBreathFlashSteps[];
+extern Callback      g_BMagicKaiserBreathFlashStepRoutines[];
 /* The ring UV rows held in the table's first words, read by the ring draw. */
 /* D_801F1C08 */
 extern u8            g_BMagicRingUvRows[];
 /* D_801F1C08 */
-extern Callback      g_BMagicKaiserBreathRingsSteps[];
+extern Callback      g_BMagicKaiserBreathRingsStepRoutines[];
 /* D_801F1C24 */
-extern Callback      g_BMagicKaiserBreathBeamSteps[];
+extern Callback      g_BMagicKaiserBreathBeamStepRoutines[];
 /* D_801F1C30 */
-extern Callback      g_BMagicKaiserBreathParticleModes[];
+extern Callback      g_BMagicKaiserBreathParticleModeRoutines[];
 /* The orbit phase of each orb, by its index; the angle is the phase shifted left by 7. */
 /* D_801F1C38 */
 extern u8            g_BMagicKaiserBreathOrbPhases[];
 /* D_801F1C48 */
-extern Callback      g_BMagicKaiserBreathOrbSteps[];
+extern Callback      g_BMagicKaiserBreathOrbStepRoutines[];
 /* The orbit phase of each spark, by its index; the angle is the phase shifted left by 6. */
 /* D_801F1C54 */
 extern u8            g_BMagicKaiserBreathSparkPhases[];
@@ -76,7 +76,7 @@ extern u8            g_BMagicKaiserBreathSparkPhases[];
 /* D_801F1C74 */
 extern u8            g_BMagicKaiserBreathSparkDepths[];
 /* D_801F1C94 */
-extern Callback      g_BMagicKaiserBreathSparkSteps[];
+extern Callback      g_BMagicKaiserBreathSparkStepRoutines[];
 /* D_801F1CA0 */
 extern BMagicEffect  g_BMagicKaiserBreathParticles[BMAGIC_KAISER_BREATH_PARTICLE_COUNT];
 /* D_801F24E0 */

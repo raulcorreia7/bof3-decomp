@@ -16,4 +16,4 @@ Effect_CountDownAndPickRandom = { addr = 0x801EF114, type = "func", source = "Co
 Effect_CountDownByTwoAndFinish = { addr = 0x801EF488, type = "func", source = "Raises the effect ticker (byte 0x0B) and counts the effect counter (byte 0x0A) down by two; at zero lowers the active battler's ticker and clears the effect in magic097 (Jolt)." }
 Effect_SetActorMatrixRolled = { addr = 0x801EF510, type = "func", source = "Sets the actor's GTE matrix like Effect_SetActorMatrix, rolled by 512 (an eighth of a turn) in magic097 (Jolt)." }
 Effect_DrawBolt = { addr = 0x801F0568, type = "func", source = "Draws the lightning bolt of the effect as LINE_G2 segments: each segment swings by the effect ticker, its length and brightness flicker at random, and it goes into the depth cell of the effect's position." }
-g_BMagicEffectModes = { addr = 0x801F0AC0, source = "Handlers of magic097 (Jolt), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeRoutines = { addr = 0x801F0AC0, source = "Handlers of magic097 (Jolt), run by header.mode (byte 0x01)." }

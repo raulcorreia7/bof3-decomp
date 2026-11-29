@@ -7,23 +7,23 @@
 
 #define MAGIC076_STEP_COUNT 3
 
-typedef struct Magic076Steps {
+typedef struct Magic076StepRoutines {
     Callback steps[MAGIC076_STEP_COUNT];
-} Magic076Steps;
+} Magic076StepRoutines;
 
 #define MAGIC076_MAIN_STEP_COUNT 6
 
-typedef struct Magic076MainSteps {
+typedef struct Magic076MainStepRoutines {
     Callback steps[MAGIC076_MAIN_STEP_COUNT];
-} Magic076MainSteps;
+} Magic076MainStepRoutines;
 
-extern s16               D_1F800004;
-extern Magic076MainSteps D_801EEC04;
-extern Magic076Steps     D_801EEC1C;
+extern s16                      D_1F800004;
+extern Magic076MainStepRoutines D_801EEC04;
+extern Magic076StepRoutines     D_801EEC1C;
 /* The number of effects each type spawns. */
-extern u8                D_801F049C[];
+extern u8                       D_801F049C[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect      D_801F04A4[];
+extern BattleEffect             D_801F04A4[];
 #define BMAGIC_EFFECT_SLOTS D_801F04A4
 #define BMAGIC_EFFECT_COUNT 64
 

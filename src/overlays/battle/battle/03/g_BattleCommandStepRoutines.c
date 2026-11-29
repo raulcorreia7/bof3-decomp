@@ -11,7 +11,7 @@
 /* In-overlay dispatch targets (split assembly units). */
 
 /* 0x801EABB8 */
-Callback g_BattleCommandSteps[5] = {
+Callback g_BattleCommandStepRoutines[5] = {
     (Callback)Battle_StartCommands, (Callback)Battle_NextCommandMember, (Callback)Battle_ReadCommandMenu, (Callback)Battle_UpdateCommandPanel, (Callback)Battle_RunCommand,
 };
 
@@ -23,14 +23,14 @@ static u32 s_gap_801EABCC[3] = {
 };
 
 /* 0x801EABD8 */
-Callback g_BattleCommandPanelSteps[3] = {
+Callback g_BattleCommandPanelStepRoutines[3] = {
     (Callback)Battle_ShrinkCommandPanel,
     (Callback)Battle_DrawEntrances,
     (Callback)Battle_GrowCommandPanel,
 };
 
 /* 0x801EABE4 */
-Callback g_BattleRunCommandSteps[8] = {
+Callback g_BattleRunCommandStepRoutines[8] = {
     (Callback)Battle_RunAttackCommand, (Callback)Battle_RunAbilityCommand, (Callback)Battle_RunItemCommand,   (Callback)Battle_RunExamineCommand,
     (Callback)Battle_StartDefend,      (Callback)Battle_ArmCommands,       (Callback)Battle_RunEscapeCommand, (Callback)func_800A4688,
 };
@@ -313,7 +313,7 @@ u8 s_BattleCharacterSprites[0x28] = {
 
 /* 0x801EB1B4 */
 /* D_801EB1B4 */
-Callback g_BattleTaskSteps[2] = {
+Callback g_BattleTaskStepRoutines[2] = {
     (Callback)func_801DFA60,
     (Callback)func_801DFB64,
 };

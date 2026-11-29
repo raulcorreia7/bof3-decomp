@@ -22,7 +22,7 @@ MATCH void Battle_UpdateEnemyPanel(void) {
     u16              flags;
     Callback         handlers[4];
 
-    memcpy(handlers, g_BattleEnemyPanelSteps, sizeof(handlers));
+    memcpy(handlers, g_BattleEnemyPanelStepRoutines, sizeof(handlers));
 
     handlers[BATTLE_PANEL_TASK->state]();
 

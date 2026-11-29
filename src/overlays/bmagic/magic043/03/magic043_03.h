@@ -7,11 +7,11 @@
 
 #define MAGIC043_STEP_COUNT 5
 
-typedef struct Magic043Steps {
+typedef struct Magic043StepRoutines {
     Callback steps[MAGIC043_STEP_COUNT];
-} Magic043Steps;
+} Magic043StepRoutines;
 
-extern Magic043Steps D_801EEC04;
+extern Magic043StepRoutines D_801EEC04;
 
 extern Callback     D_801EFC8C[];
 extern u16          D_801EFC9C[];

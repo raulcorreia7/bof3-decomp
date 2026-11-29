@@ -9,11 +9,11 @@
 /* The twelve step callbacks at D_801EEC10, copied to the stack and indexed by the work state byte. */
 #define BMAGIC064_STEP_COUNT 12
 
-typedef struct Magic064MainSteps {
+typedef struct Magic064MainStepRoutines {
     Callback steps[BMAGIC064_STEP_COUNT];
-} Magic064MainSteps;
+} Magic064MainStepRoutines;
 
-extern Magic064MainSteps D_801EEC10;
+extern Magic064MainStepRoutines D_801EEC10;
 
 /* The battle work image a party member's record begins with. */
 static inline BattleWorkImage* BMagic_MemberImage(PartyMember* member) {
@@ -22,19 +22,19 @@ static inline BattleWorkImage* BMagic_MemberImage(PartyMember* member) {
 
 #define MAGIC064_STEP_COUNT 4
 
-typedef struct Magic064Steps {
+typedef struct Magic064StepRoutines {
     Callback steps[MAGIC064_STEP_COUNT];
-} Magic064Steps;
+} Magic064StepRoutines;
 
 #define MAGIC064_SECOND_STEP_COUNT 3
 
-typedef struct Magic064SecondSteps {
+typedef struct Magic064SecondStepRoutines {
     Callback steps[MAGIC064_SECOND_STEP_COUNT];
-} Magic064SecondSteps;
+} Magic064SecondStepRoutines;
 
-extern Magic064Steps       D_801EEC40;
-extern Magic064SecondSteps D_801EEC50;
-extern Magic064SecondSteps D_801EEC70;
+extern Magic064StepRoutines       D_801EEC40;
+extern Magic064SecondStepRoutines D_801EEC50;
+extern Magic064SecondStepRoutines D_801EEC70;
 
 /* The record D_801F28B4 points at: a ring of line segments that spreads from its centre. */
 typedef struct Magic064Ring {
@@ -69,13 +69,13 @@ extern Magic064Ring D_801F13B4[MAGIC064_RING_COUNT];
 /* The five step handlers of func_801F009C, copied to the stack and run by header.step. */
 #define MAGIC064_RING_STEP_COUNT 5
 
-typedef struct Magic064RingSteps {
+typedef struct Magic064RingStepRoutines {
     Callback steps[MAGIC064_RING_STEP_COUNT];
-} Magic064RingSteps;
+} Magic064RingStepRoutines;
 
-ASSERT_SIZE(Magic064RingSteps, 0x14);
+ASSERT_SIZE(Magic064RingStepRoutines, 0x14);
 
-extern Magic064RingSteps D_801EEC5C;
+extern Magic064RingStepRoutines D_801EEC5C;
 
 /* The screen offset of the ring centre from a battler, by facing. */
 extern s8 D_801F138C[][2];

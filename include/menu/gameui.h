@@ -211,7 +211,7 @@ typedef enum GameRequest {
     UI_MessageStartArea(id);                \
     g_GameStateIndex = GAME_REQUEST_MESSAGE
 
-/* The rows of g_GameModes, the full-screen modes Game_RunMain runs. */
+/* The rows of g_GameModeRoutines, the full-screen modes Game_RunMain runs. */
 typedef enum GameMode {
     GAME_MODE_NEW_GAME     = 0,
     GAME_MODE_AREA_LOAD    = 1,

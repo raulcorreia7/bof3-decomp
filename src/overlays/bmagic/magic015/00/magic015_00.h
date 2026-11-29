@@ -5,7 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* The effects Charge starts: header.mode picks the routine g_BMagicEffectModes runs. */
+/* The effects Charge starts: header.mode picks the routine g_BMagicEffectModeRoutines runs. */
 typedef enum BMagicChargeEffectMode {
     BMAGIC_CHARGE_EFFECT_LEAD,
     BMAGIC_CHARGE_EFFECT_TRAIL
@@ -16,41 +16,41 @@ typedef enum BMagicChargeEffectMode {
 
 #define MAGIC015_STEP_COUNT             4
 
-typedef struct Magic015Steps {
+typedef struct Magic015StepRoutines {
     Callback steps[MAGIC015_STEP_COUNT];
-} Magic015Steps;
+} Magic015StepRoutines;
 
 #define MAGIC015_THIRD_STEP_COUNT 5
 
-typedef struct Magic015ThirdSteps {
+typedef struct Magic015ThirdStepRoutines {
     Callback steps[MAGIC015_THIRD_STEP_COUNT];
-} Magic015ThirdSteps;
+} Magic015ThirdStepRoutines;
 
 #define MAGIC015_SECOND_STEP_COUNT 8
 
-typedef struct Magic015SecondSteps {
+typedef struct Magic015SecondStepRoutines {
     Callback steps[MAGIC015_SECOND_STEP_COUNT];
-} Magic015SecondSteps;
+} Magic015SecondStepRoutines;
 
 /* D_801EEC04 */
-extern Magic015Steps       g_BMagicChargeTaskModes;
-extern Magic015Steps       D_801EEC14;
+extern Magic015StepRoutines       g_BMagicChargeTaskModeRoutines;
+extern Magic015StepRoutines       D_801EEC14;
 /* D_801EEC24 */
-extern Magic015Steps       g_BMagicFlyingKickTaskModes;
+extern Magic015StepRoutines       g_BMagicFlyingKickTaskModeRoutines;
 /* D_801EEC34 */
-extern Magic015SecondSteps g_BMagicChargeLeadSteps;
+extern Magic015SecondStepRoutines g_BMagicChargeLeadStepRoutines;
 /* D_801EEC54 */
-extern Magic015ThirdSteps  g_BMagicChargeTrailSteps;
-extern Callback            D_801EEC68[];
+extern Magic015ThirdStepRoutines  g_BMagicChargeTrailStepRoutines;
+extern Callback                   D_801EEC68[];
 /* Per-strength tint steps of the magic015 landing effect: the red step, then the green and blue step. */
-extern u8                  D_801F1640[][2];
+extern u8                         D_801F1640[][2];
 /* The battle/battle/15 sprite-cell routines, called with a battler or the effect work record. */
 /* func_800AFB48 */
-u32                        Battle_CopyCellPalette(PartyMember* record);
+u32                               Battle_CopyCellPalette(PartyMember* record);
 /* func_800AFAB8 */
-void                       Battle_ClearCellPaletteEntry(PartyMember* record);
+void                              Battle_ClearCellPaletteEntry(PartyMember* record);
 /* D_801EEC84 */
-extern Callback            g_BMagicFlyingKickImageSteps[];
+extern Callback                   g_BMagicFlyingKickImageStepRoutines[];
 
 /* func_801F1250 */
 void BMagic_PushGroundMatrix(void);

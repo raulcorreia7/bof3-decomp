@@ -41,7 +41,7 @@ MATCH void func_801EED04(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EEF04(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModes + 2), 2, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 2), 2, g_Self);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         if ((g_FrameCount & 0x1) == 0) {
             SELF(PartyMember)->unk_5D = (RANDOM_MASK(3)) + 4;
@@ -240,13 +240,13 @@ MATCH void func_801EFAB0(void) {
 }
 
 MATCH void func_801EFB48(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModes + 8), 1, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 8), 1, g_Self);
 }
 
 MATCH void func_801EFB8C(void) {
     s32 tpage;
 
-    SYS_DISPATCH_BYTE((g_BMagicEffectModes + 9), SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE((g_BMagicEffectModeRoutines + 9), SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
         SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);

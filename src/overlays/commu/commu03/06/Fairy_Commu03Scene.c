@@ -8,11 +8,11 @@ void func_801D1714(s16 x, s16 y, u32 clut, u8* text);
 
 /* The commu03 overlay entry: the shared commu step byte selects the handler. */
 MATCH void func_801D0C44(void) {
-    SYS_DISPATCH_BYTE(g_Commu03Steps, D_801F294C);
+    SYS_DISPATCH_BYTE(g_Commu03StepRoutines, D_801F294C);
 }
 
 MATCH void func_801D0C80(void) {
-    SYS_DISPATCH_BYTE(g_Commu03Step0Steps, D_801F294D);
+    SYS_DISPATCH_BYTE(g_Commu03Step0StepRoutines, D_801F294D);
 }
 
 MATCH void func_801D0CBC(void) {
@@ -44,7 +44,7 @@ MATCH void func_801D0D60(void) {
 }
 
 MATCH void func_801D0DEC(void) {
-    SYS_DISPATCH_BYTE(g_Commu03Step1Steps, D_801F294D);
+    SYS_DISPATCH_BYTE(g_Commu03Step1StepRoutines, D_801F294D);
 }
 
 MATCH void func_801D0E28(void) {
@@ -106,7 +106,7 @@ MATCH void func_801D1000(void) {
 }
 
 MATCH void func_801D1058(void) {
-    SYS_DISPATCH_BYTE(g_Commu03Step2Steps, D_801F294D);
+    SYS_DISPATCH_BYTE(g_Commu03Step2StepRoutines, D_801F294D);
 }
 
 MATCH void func_801D1094(void) {

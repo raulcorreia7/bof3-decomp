@@ -17,8 +17,8 @@ MATCH s32 func_801A1BC0(Actor* record) {
 
     work   = SELF(Actor);
     route  = work->direction & 0x7;
-    xstep  = g_FacingSteps[route].x;
-    ystep  = g_FacingSteps[route].y;
+    xstep  = g_FacingStepOffsets[route].x;
+    ystep  = g_FacingStepOffsets[route].y;
     next_x = record->pos.x.fixed + xstep * (steps = work->voice_flags.scene_flag + 1);
     x      = next_x;
     next_y = record->pos.y.fixed + ystep * steps;

@@ -8,18 +8,18 @@
 extern s16      D_1F800004;
 extern u16      D_1F80000A;
 /* D_801F0D64 */
-extern Callback g_BMagicCombustionActorSteps[];
+extern Callback g_BMagicCombustionActorStepRoutines[];
 /* D_801F0D7C */
-extern Callback g_BMagicCombustionShadowSteps[];
+extern Callback g_BMagicCombustionShadowStepRoutines[];
 
 /* D_801F0D8C */
-extern Callback g_BMagicCombustionSparkSteps[];
+extern Callback g_BMagicCombustionSparkStepRoutines[];
 /* func_801F0168 */
 void            Effect_SetActorMatrix3(void);
 /* func_801F0218 */
 void            BMagic_CombustionDrawSpark(void);
 
 /* D_801F0D98 */
-extern Callback g_BMagicCombustionWaveSteps[];
+extern Callback g_BMagicCombustionWaveStepRoutines[];
 
 #endif

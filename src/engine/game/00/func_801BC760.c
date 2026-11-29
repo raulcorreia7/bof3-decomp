@@ -47,8 +47,8 @@ MATCH u8 func_801BC760(void) {
     tgt_x  = member->pos.x.fixed + member->unk_0C * member->unk_09;
     tgt_y  = member->pos.y.fixed + member->unk_10 * member->unk_09;
     span   = TO_COORD(1) + COORD_HALF;
-    near_x = tgt_x - g_FacingSteps[member->facing].x * 2;
-    near_y = tgt_y - g_FacingSteps[member->facing].y * 2;
+    near_x = tgt_x - g_FacingStepOffsets[member->facing].x * 2;
+    near_y = tgt_y - g_FacingStepOffsets[member->facing].y * 2;
     if (member->speed != 0) {
         span = TO_COORD(2);
     }

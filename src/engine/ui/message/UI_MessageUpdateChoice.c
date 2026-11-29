@@ -6,7 +6,7 @@
  * count reaches zero.
  */
 MATCH void UI_MessageUpdateChoice(void) {
-    ChoiceSteps table = {{UI_MessageNextChoice, UI_MessagePrevChoice}};
+    ChoiceStepRoutines table = {{UI_MessageNextChoice, UI_MessagePrevChoice}};
 
     table.steps[g_UIMessageChoiceStep]();
     if (g_UIMessageChoiceTimer != 0xFFFFu) {
