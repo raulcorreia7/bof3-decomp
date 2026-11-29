@@ -1,0 +1,180 @@
+/* boss054: one source file; the bytes show no boundary inside this image. */
+#include "boss054_16.h"
+
+MATCH void func_800C1838(void) {
+    SYS_DISPATCH_TASK(D_800C2090, 1, g_Self);
+}
+
+MATCH void func_800C187C(void) {
+    Boss_StartEnemyScriptAction(D_800C2078, func_800C18E0, D_800C2084);
+}
+
+MATCH void func_800C18E0(s32 mode) {
+    D_800C20C0[(u8)mode]();
+}
+
+MATCH void func_800C1918(void) {
+}
+
+MATCH void func_800C1920(void) {
+}
+
+MATCH void func_800C1928(void) {
+}
+
+#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+
+MATCH u8 Boss_RunBattleEvent(u32 mode) {
+    return 0;
+}
+
+MATCH void Boss_ChooseBattleEnding(void) {
+    if BATTLE_IS_VICTORY () {
+        g_ScriptVars[0] = 50;
+        Battle_EndVictory();
+    } else {
+        Battle_EndDefeat();
+    }
+}
+
+MATCH void Boss_EndBattle(void) {
+}
+
+MATCH void func_800C19C4(void) {
+    Boss054ModeRoutines handlers;
+
+    handlers = D_800C1804;
+    handlers.modes[SELF(PartyMember)->header.mode]();
+}
+
+MATCH void func_800C1A54(void) {
+    PartyMember* saved;
+
+    saved  = SELF(PartyMember);
+    g_Self = D_801EC2E0->target.party;
+    Script_Select(2);
+    g_Self        = saved;
+    saved->unk_0C = 8;
+    saved->header.mode++;
+}
+
+MATCH void func_800C1AB4(void) {
+    PartyMember* saved_work;
+    s32          timer;
+
+    timer                     = SELF(PartyMember)->unk_0C - 1;
+    SELF(PartyMember)->unk_0C = timer;
+    if (timer == 0) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 1));
+        SELF(PartyMember)->header.mode += 1;
+    }
+    saved_work          = (SELF(PartyMember));
+    (SELF(PartyMember)) = D_801EC2E0->target.party;
+    Script_AnimStepOnce();
+    (SELF(PartyMember)) = saved_work;
+}
+
+MATCH void func_800C1B40(void) {
+    PartyMember* saved;
+
+    saved = SELF(PartyMember);
+    SELF_SET((D_801EC2E0->target.bytes));
+    if (Script_AnimStepOnce() & BYTE_MASK) {
+        saved->timer = 0;
+        saved->header.mode++;
+    }
+    SELF_SET(saved);
+}
+
+MATCH void func_800C1BA8(void) {
+    u32 slot;
+
+    slot                               = Battle_AllocEffect(1, 93) & BYTE_MASK;
+    g_BattleEffects[slot].target.party = SELF(PartyMember);
+    SELF(PartyMember)->timer += 1;
+    SELF(PartyMember)->header.mode += 1;
+}
+
+MATCH void func_800C1C18(void) {
+    u8* selector;
+    u32 slot;
+    u32 step;
+
+    if (SELF(PartyMember)->timer == 0) {
+        selector = (u8*)&g_Battle.target_selector;
+        if (Battle_SlotIsBlocked(*selector) & BYTE_MASK) {
+            SELF(PartyMember)->header.mode = 9;
+            return;
+        }
+        slot = *selector;
+        if (slot < BATTLE_PARTY_CHARACTERS_COUNT) {
+            step = g_Game.members[slot].header.mode;
+        } else {
+            step = ENEMY_COMBATANT(slot).header.mode;
+        }
+        if (step != 6) {
+            SELF(PartyMember)->header.mode += 1;
+        }
+    }
+}
+
+#include "shared/Effect_StartPlaying.h"
+
+MATCH void func_800C1D30(void) {
+    Callback handlers[1];
+
+    handlers[0] = func_800C1D7C;
+    handlers[SELF(Actor)->header.mode]();
+}
+
+MATCH void func_800C1D7C(void) {
+    StepRoutines3 handlers;
+
+    handlers = D_800C182C;
+    handlers.steps[SELF(PartyMember)->header.step]();
+    if (ACTOR_IN_USE(*SELF(PartyMember))) {
+        Script_AnimStepLoop();
+        Area_AddGridActor();
+    }
+}
+
+MATCH void func_800C1E0C(void) {
+    Area_SceneSelectRecord(467);
+    if (g_Battle.target_selector < 3) {
+        SELF(PartyMember)->pos.x = g_Game.members[g_Battle.target_selector].pos.x;
+        SELF(PartyMember)->pos.y = g_Game.members[g_Battle.target_selector].pos.y;
+    } else {
+        SELF(PartyMember)->pos.x = ENEMY_COMBATANT(g_Battle.target_selector).pos.x;
+        SELF(PartyMember)->pos.y = ENEMY_COMBATANT(g_Battle.target_selector).pos.y;
+    }
+    SELF(PartyMember)->unk_20 = -16;
+    COORD_INT(SELF(PartyMember)->pos.z) += 0x800;
+    SELF(PartyMember)->unk_14 = 0;
+    SELF(PartyMember)->unk_5D = 0;
+    SELF(PartyMember)->unk_5E = 0;
+    SELF(PartyMember)->unk_5F = 0;
+    SELF(PartyMember)->unk_5C = 0;
+    SELF(PartyMember)->unk_24 = 0;
+    SELF(PartyMember)->unk_48 = 0;
+    SELF(PartyMember)->unk_2A = 0;
+    SELF(PartyMember)->unk_29 = 2;
+    Script_Select(3);
+    SELF(PartyMember)->header.step++;
+}
+
+/* The scratchpad work area is the party member this landing moves; each use reloads the cell. */
+
+MATCH void func_800C1FA8(void) {
+    COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->unk_14;
+    SELF(PartyMember)->unk_14 += SELF(PartyMember)->unk_20;
+    /* FAKE: the s16 return is read as s32; retail adds 0x180 to the raw register. */
+    if (COORD_INT(SELF(PartyMember)->pos.z) < ((s32 (*)(s32, s32))Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x180) {
+        SELF(PartyMember)->header.step++;
+    }
+}
+
+MATCH void func_800C2030(void) {
+    Battle_MarkDamaged(g_Battle.target_selector);
+    g_BattleEffectBattler->timer--;
+    Effect_Reset();
+}
