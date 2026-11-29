@@ -1,6 +1,6 @@
 #include "shop_00.h"
 
-// clang-format off
+/* clang-format off */
 void (*g_ShopMessageStepRoutines[SHOP_PANEL0_STATE_COUNT])() = {
     Menu_IdleStep,
     UI_PanelSlideOutTask_801E2948,

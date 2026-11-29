@@ -3,7 +3,7 @@
 /* Copy-shop classes are {max price, battles that reach it, multiplier}. Task rows are {x seed, y seed, mode byte}:
  * the mode byte selects mode 0/state 1 (set) or mode 6/state 0 (clear). Variant rows hold three
  * {x seed, y seed, resource id} cells. */
-// clang-format off
+/* clang-format off */
 FairyVillage D_801F24FC_Data = {
     {391, 392, 732, 733, 734, 735},
     {0x04, 0x05, 0x05, 0x04, 0x05, 0x05, 0x04, 0x05, 0x05, 0x05, 0x00, 0x00},
@@ -184,4 +184,4 @@ FairyVillage D_801F24FC_Data = {
     {0x00, 0x00},
     0,
     {0, 0, 0, 0}};
-// clang-format on
+/* clang-format on */
