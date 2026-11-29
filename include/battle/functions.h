@@ -39,10 +39,10 @@ s32         func_800AC704(s32 entry_id);
 void        Battle_CopyActorEntry(s32 entry_id, PartyMember* source_record, s32 mode);
 /* func_800ACF80 */
 extern void Battle_ClearEnemyBattlers(void);
-/* func_800AEEC8 */
-void        Battle_QueueModeEffect(s32 effect_mode, u8 target_slot);
 void        func_800AD26C(void);
 void        func_800AE014(void);
+/* func_800AEEC8 */
+void        Battle_QueueModeEffect(s32 effect_mode, u8 target_slot);
 /* func_800AEF98 */
 void        Battle_SelectActiveBattlerScript(s32 step, s32 payload);
 void        func_800AF2B4(BattleRange* target, s32 step);
