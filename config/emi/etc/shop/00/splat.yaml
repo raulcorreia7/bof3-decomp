@@ -298,7 +298,7 @@ segments:
       - [0x12FF8, c, UI_PanelSlideOutOption_801E3BF8]
       - [0x13038, c, func_801E3C38]
       - [0x13078, c, func_801E3C78]
-      - [0x130B8, c, UI_PanelSlideOutMenu_801E3CB8]
+      - [0x130B8, c, func_801E3CB8]
       - [0x130F8, c, func_801E3CF8]
       - [0x1314C, c, UI_PanelSlideOutOption_801E3D4C]
       - [0x1318C, c, func_801E3D8C]
