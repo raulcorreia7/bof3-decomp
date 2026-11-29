@@ -1,15 +1,17 @@
 #!/bin/sh
 # Prepare a checkout: Python environment, pinned toolchain, retail payloads.
 #
-#   tools/setup.sh [--dev] [--matching] [--no-payloads] [--no-sdk]
+#   tools/setup.sh [--dev] [--matching] [--no-payloads] [--no-sdk] [--check]
 #
-#   --dev          also install pytest and Ruff
+#   --dev          also install Meson, Ninja, clang-format, Ruff, pytest and the other pinned dev tools
 #   --matching     also install the matching tools and their submodules (implies --dev)
 #   --no-payloads  skip the retail media; the disc-free checks still work
 #   --no-sdk       skip the PsyQ 3.7 library objects; the toolchain and tracked headers remain
+#   --check        only list the host tools the other options need, and which are missing
 #
-# Safe to run again: every step checks its result first. After it, run
-#   meson setup build/meson && meson compile -C build/meson check
+# Safe to run again: every step checks its result first. With --dev it ends with
+# `meson setup build/meson`. Then put .venv/bin on PATH and run
+#   meson compile -C build/meson check
 set -eu
 cd "$(dirname "$0")/.."
 
@@ -17,14 +19,16 @@ dev=
 matching=
 payloads=1
 sdk=1
+check=
 for arg; do
 	case $arg in
+	--check) check=1 ;;
 	--dev) dev=1 ;;
 	--matching) dev=1 matching=1 ;;
 	--no-payloads) payloads= ;;
 	--no-sdk) sdk= ;;
 	-h | --help)
-		sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'
+		sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'
 		exit 0
 		;;
 	*)
@@ -42,22 +46,25 @@ PARSER_SHA256=cadce246ea12f7419890f0a92835abae5c12ddc78c6b21ff66b2844a8eed2d83
 BINUTILS_URL=https://github.com/Lameguy64/PSn00bSDK/releases/download/v0.24/gcc-mipsel-none-elf-12.3.0-linux.zip
 BINUTILS_SHA256=228f031a25cf2687d8845fd1421f625bafc211fa27da428e458e80d030a726f8
 
-# Host tools, all checked before anything changes.
+# Host tools, all checked before anything changes. The rest comes pinned from uv.lock into .venv.
 missing=
-for tool in git curl tar sha256sum unzip uv; do
-	command -v "$tool" >/dev/null 2>&1 || missing="$missing $tool"
-done
-[ -z "$sdk" ] || command -v 7z >/dev/null 2>&1 || missing="$missing 7z"
-if [ -n "$payloads" ]; then
-	for tool in cargo cc; do
-		command -v "$tool" >/dev/null 2>&1 || missing="$missing $tool"
-	done
-fi
+want() {
+	for tool; do command -v "$tool" >/dev/null 2>&1 || missing="$missing $tool"; done
+}
+want git curl tar sha256sum unzip uv
+if command -v uv >/dev/null 2>&1 && ! uv python find '>=3.12' >/dev/null 2>&1; then missing="$missing python3.12"; fi
+[ -z "$sdk" ] || want 7z
+[ -z "$payloads" ] || want cargo cc
 if [ -n "$missing" ]; then
 	echo "setup: missing host tools:$missing" >&2
 	echo "setup: install them with your package manager (uv: https://docs.astral.sh/uv/, cargo: https://rustup.rs/), then run tools/setup.sh again" >&2
 	exit 1
 fi
+if [ -n "$dev" ] && ! command -v dprint >/dev/null 2>&1; then
+	echo "setup: dprint is missing; the format step needs it: https://dprint.dev/install/ (version 0.64.3)" >&2
+	[ -z "$check" ] || exit 1
+fi
+[ -z "$check" ] || { echo "setup: host tools found"; exit 0; }
 
 step() { printf 'setup: %s\n' "$*"; }
 
@@ -102,26 +109,26 @@ fi
 groups=
 [ -n "$dev" ] && groups="--group dev"
 [ -n "$matching" ] && groups="$groups --group matching"
-step "python environment"
+step "python environment (uv downloads the pinned packages)"
 # shellcheck disable=SC2086
 uv sync --locked --inexact --quiet $groups
 
 # Compiler, object parser and binutils.
 gcc_root=toolchains/gcc-2.7.2-psx
 if [ ! -x "$gcc_root/gcc" ]; then
-	step "GCC 2.7.2 PSX"
+	step "GCC 2.7.2 PSX: downloading $GCC_URL"
 	sh tools/fetch_verified.sh "$GCC_URL" "$GCC_SHA256" toolchains/downloads/gcc-2.7.2-psx.tar.gz
 	mkdir -p "$gcc_root"
 	tar -xzf toolchains/downloads/gcc-2.7.2-psx.tar.gz -C "$gcc_root"
 fi
 parser=toolchains/psyq-compilers/psyq-obj-parser-cadce246
 if [ ! -x "$parser" ]; then
-	step "psyq-obj-parser"
+	step "psyq-obj-parser: downloading $PARSER_URL"
 	sh tools/fetch_verified.sh "$PARSER_URL" "$PARSER_SHA256" "$parser" --executable
 fi
 binutils=toolchains/psn00b_toolchain
 if [ ! -x "$binutils/bin/mipsel-none-elf-as" ]; then
-	step "PSn00b binutils"
+	step "PSn00b binutils: downloading $BINUTILS_URL"
 	zip=toolchains/downloads/gcc-mipsel-none-elf-12.3.0-linux.zip
 	sh tools/fetch_verified.sh "$BINUTILS_URL" "$BINUTILS_SHA256" "$zip"
 	mkdir -p "$binutils"
@@ -136,14 +143,17 @@ else
 	step "PsyQ library objects skipped"
 fi
 
-[ -n "$payloads" ] || {
-	step "retail payloads skipped"
-	exit 0
-}
-
 # Retail payloads from the disc image in inputs/external.
-.venv/bin/python tools/setup.py
+# A missing disc still leaves the disc-free build graph below.
+failed=
+if [ -n "$payloads" ]; then .venv/bin/python tools/setup.py || failed=1; else step "retail payloads skipped"; fi
 
-step "done. Next: meson setup build/meson && meson compile -C build/meson check"
-command -v meson >/dev/null 2>&1 && command -v ninja >/dev/null 2>&1 ||
-	step "meson and ninja are not installed; run: uv tool install meson && uv tool install ninja"
+# The build graph; --reconfigure also picks up a disc added since the last run.
+if [ -x .venv/bin/meson ]; then
+	step "meson setup build/meson"
+	mkdir -p build
+	PATH="$PWD/.venv/bin:$PATH" meson setup --reconfigure build/meson >build/setup.log 2>&1 ||
+		{ echo "setup: meson setup failed; see build/setup.log" >&2; exit 1; }
+fi
+[ -z "$failed" ] || exit 1
+step "done. Put .venv/bin on PATH, then: meson compile -C build/meson check"

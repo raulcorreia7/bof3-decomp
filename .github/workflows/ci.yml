@@ -102,7 +102,7 @@ jobs:
       # The compiler and tracked headers only: no SDK object is downloaded or built.
       - if: steps.changes.outputs.code == 'true'
         run: tools/setup.sh --dev --no-payloads --no-sdk
-      # clang-format, meson, ninja, ruff, pyright and shellcheck come pinned from uv.lock.
+      # clang-format, meson, ninja, ruff, pyright and shellcheck come pinned from uv.lock; setup.sh also runs `meson setup`.
       - if: steps.changes.outputs.code == 'true'
         run: echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
       - name: Compare with main
@@ -111,8 +111,6 @@ jobs:
           git fetch --no-tags origin +main:refs/remotes/origin/main
           git update-ref refs/heads/main refs/remotes/origin/main
       # dprint/check above covers Markdown, TOML and JSON; DPRINT=true makes the gate skip its second run.
-      - if: steps.changes.outputs.code == 'true'
-        run: meson setup build/meson
       - if: steps.changes.outputs.code == 'true'
         env:
           DPRINT: "true"

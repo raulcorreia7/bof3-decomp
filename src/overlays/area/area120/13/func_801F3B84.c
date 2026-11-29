@@ -25,5 +25,5 @@ MATCH void func_801F3B84(void) {
     if ((MEM(u32, SELF(Actor)->vel.x) & 0xFFFF00) == 0x10300) {
         arg = (g_Battle.unk_24[4] * 6 + 0x3F) & 0xF8;
     }
-    func_801F3F5C(arg, 0x40, 1, 0);
+    Area_GaistDrawPulse(arg, 0x40, 1, 0);
 }

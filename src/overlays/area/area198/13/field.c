@@ -1,10 +1,10 @@
 /* area198's code in link order: one translation unit for the whole .text run. */
 #include "area198_13.h"
 
-#include "func_801F2C04.c"
+#include "Area_MyriaFightFadeRun.c"
 #include "func_801F2C48.c"
-#include "func_801F2C80.c"
-#include "func_801F2CB8.c"
+#include "Area_MyriaFightFadeWait.c"
+#include "Area_MyriaFightFadeIn.c"
 #include "func_801F2D28.c"
 #include "func_801F2E04.c"
 #include "overlays/area/shared/Actor_BeginScriptFromAreaTable.h"

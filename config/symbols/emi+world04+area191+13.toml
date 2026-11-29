@@ -1,5 +1,9 @@
 ["emi/world04/area191/13"]
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x7C, source = "The switch table of func_801F33C8: 31 jump targets of its jr dispatch." }
+Area_DesertCampTintRun = { addr = 0x801F2C80, type = "func", source = "Dispatches the tint effect's mode routines; port routine at the same address as evidence" }
+Area_DesertCampTintStart = { addr = 0x801F2CC4, type = "func", source = "Clears the tint colour and sets the timer to 0x3C; port routine as evidence" }
+Area_DesertCampTintBrighten = { addr = 0x801F2D00, type = "func", source = "Raises the tint each frame, then opens the script message; port routine as evidence" }
+Area_DesertCampTintWaitMessage = { addr = 0x801F2DBC, type = "func", source = "Waits for the message request to end, then advances the chapter step; port routine as evidence" }
 Area_DrawScreenTintOp = { addr = 0x801F2E14, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_DrawScreenTint = { addr = 0x801F2E34, type = "func", source = "Draws a semi-transparent tile over the whole screen in the colour of the task tint." }
 Area_SceneResumeAfterMessage = { addr = 0x801F2F40, type = "func", source = "Clears the message request; when the menu selection is idle sets the script-active flag, g_ScenarioState.state_04 to 1 and step_05 to 0x14." }
