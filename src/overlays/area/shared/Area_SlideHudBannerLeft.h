@@ -4,7 +4,7 @@
  */
 /* func_801F360C (area115), func_801F3620 (area121), func_801F416C
  * (area088), func_801F363C (area087) */
-MATCH void Area_SlideHudBannerLeft(void) {
+MATCH void Area_SlideHUDBannerLeft(void) {
     Actor* work;
     s16    origin_x;
     u8     mode;
@@ -22,5 +22,5 @@ MATCH void Area_SlideHudBannerLeft(void) {
         work->header.step = mode;
     }
 
-    Area_DrawHud(0x10, SELF(Actor)->screen_x);
+    Area_DrawHUD(0x10, SELF(Actor)->screen_x);
 }

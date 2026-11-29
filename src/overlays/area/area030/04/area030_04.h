@@ -532,7 +532,7 @@ void func_801D130C(void);
 void func_801D1434(void);
 void func_801D1538(void);
 /* func_801D159C */
-void Fishing_DrawHud(s16 panel_x, s16 panel_y);
+void Fishing_DrawHUD(s16 panel_x, s16 panel_y);
 void func_801D1744(s16 panel_x, s16 panel_y, u8 column_shade);
 void func_801D1818(s16 sprite_x, s16 sprite_y, u8 icon_index);
 /* func_801D18CC */

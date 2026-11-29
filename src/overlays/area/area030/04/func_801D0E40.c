@@ -4,5 +4,5 @@
  * 0x02, then opens dialog 0xC at the work area's halfword 0x10. */
 MATCH void func_801D0E40(void) {
     D_801E1CE8[SELF(FishingState)->mode_index]();
-    Fishing_DrawHud(12, SELF(FishingState)->cursor_10);
+    Fishing_DrawHUD(12, SELF(FishingState)->cursor_10);
 }

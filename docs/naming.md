@@ -495,9 +495,10 @@ US English in prose and in names, as the US game text spells it: `color`, `behav
 for "Faerie". Retail text keeps its spelling (`ITEM_FAERIE_TIARA`, "Faerie Tiara"). SDK names keep
 theirs (`CdlPause`, `SpuSetKey`).
 
-`UI` is written in capitals in every name, global and type alike (`g_UIPanelTasks`, `UIMode`,
-`UI_MessageOpen`). The casing of other acronyms is not decided; existing names keep their spelling
-(`Cd` in `SYS_ReadCd`, `Snd` in `SndBank`, `XA`, `HP`, `AP`, `BGM`, `SE` in `SND_XAIsIdle`).
+An acronym is written in capitals in every name the game's own code defines, global, function and type alike:
+`UI`, `SE`, `CD`, `HP`, `AP`, `SPU`, `HUD`, `XA` and `BGM` (`g_UIPanelTasks`, `UIMode`, `g_CDState`,
+`Battle_HealFullHP`, `Area_DrawHUD`, `g_SndSEVolumeL`, `SND_QuitSPU`). `Id` is a word, not an acronym.
+SDK names keep theirs (`CdControl`, `SpuInit`, `SeAutoPan`), and so do the SDK's own library symbols.
 `SE` is the disc's word for a sound effect, as `BGM` is for music (`BIN/BATTLE/BATL_SE`, `COMN_SE`):
 `SND_SEPlay(u16 se_id)`.
 

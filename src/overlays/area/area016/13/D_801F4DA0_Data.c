@@ -178,7 +178,7 @@ Callback D_801F511C[4] = {
     Actor_SlideScreenLeft,
     Actor_SlideScreenX,
     Area_Update,
-    Area_SlideHudBannerLeft,
+    Area_SlideHUDBannerLeft,
 };
 
 Callback D_801F512C[4] = {

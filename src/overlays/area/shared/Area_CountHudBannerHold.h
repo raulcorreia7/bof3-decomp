@@ -4,7 +4,7 @@
  * coordinate.
  */
 /* func_801F36EC (area152), func_801F3798 (area151), func_801F382C (area115), func_801F3840 (area121), func_801F385C (area087), func_801F438C (area088), func_801F38EC (area104) */
-MATCH void Area_CountHudBannerHold(void) {
+MATCH void Area_CountHUDBannerHold(void) {
     Actor* work;
 
     work = SELF(Actor);
@@ -28,5 +28,5 @@ MATCH void Area_CountHudBannerHold(void) {
 bump:
     SELF(Actor)->unk_03++;
 done:
-    Area_DrawHudBanner(0x5C, SELF(Actor)->screen_y);
+    Area_DrawHUDBanner(0x5C, SELF(Actor)->screen_y);
 }

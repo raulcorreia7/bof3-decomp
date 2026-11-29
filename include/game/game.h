@@ -251,7 +251,7 @@ extern Callback           g_ActorBlockModeRoutines[ACTOR_BLOCK_MODE_COUNT];
 extern Callback           D_801C8164[6];
 extern Callback           D_801C817C[4];
 /* D_801C818C */
-extern u8                 s_AreaSeIds[12];
+extern u8                 s_AreaSEIds[12];
 extern Callback           D_801C8198[2];
 extern Callback           D_801C81A0[4];
 extern Callback           D_801C81B0[2];

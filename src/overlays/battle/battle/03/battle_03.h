@@ -279,7 +279,7 @@ typedef struct BattleMessagePanelStepRoutines {
 
 extern BattleEventStepRoutines         g_BattleEvents;
 /* D_801D0C98 */
-extern u8                              s_BattleSeIds[];
+extern u8                              s_BattleSEIds[];
 extern DropChances                     g_BattleDropChances;
 /* D_801D0CC0 */
 extern BattleEffectModeRoutines        g_BattleEffectModeRoutines;
@@ -794,7 +794,7 @@ void               func_801E25E0(u8 battler);
 void               func_801E2948(s8 enemy_index);
 u8                 Battle_PickEnemyTarget(u8 enemy_index);
 /* func_801E2CA4 */
-u8                 Battle_PickLowestHpTarget(void);
+u8                 Battle_PickLowestHPTarget(void);
 /* bytes, caller passes a byte index, no sign extension */
 u8                 func_801E2D4C(u8 slot_offset);
 u8                 func_801E2D90(u8 slot_offset);

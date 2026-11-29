@@ -5,7 +5,7 @@
  */
 /* func_801F392C (area115), func_801F3940 (area121), func_801F448C
  * (area088), func_801F37EC (area152), func_801F395C (area087) */
-MATCH void Area_StepHudBannerDown(void) {
+MATCH void Area_StepHUDBannerDown(void) {
     Actor* work;
     s16    origin_y;
 
@@ -21,5 +21,5 @@ MATCH void Area_StepHudBannerDown(void) {
         work->unk_03 = 1;
     }
 
-    Area_DrawHudBanner(0x5C, SELF(Actor)->screen_y);
+    Area_DrawHUDBanner(0x5C, SELF(Actor)->screen_y);
 }

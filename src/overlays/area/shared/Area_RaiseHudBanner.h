@@ -4,7 +4,7 @@
  */
 /* func_801F3754 (area115), func_801F3768 (area121), func_801F3814
  * (area104), func_801F42B4 (area088) */
-MATCH void Area_RaiseHudBanner(void) {
+MATCH void Area_RaiseHUDBanner(void) {
     Actor* work;
     s16    origin_y;
 
@@ -27,5 +27,5 @@ MATCH void Area_RaiseHudBanner(void) {
 force:
     SELF(Actor)->unk_03 = 3;
 done:
-    Area_DrawHudBanner(0x5C, SELF(Actor)->screen_y);
+    Area_DrawHUDBanner(0x5C, SELF(Actor)->screen_y);
 }

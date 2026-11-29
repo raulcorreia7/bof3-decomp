@@ -21,7 +21,7 @@ MATCH s32 SYS_LoadExe(const char* path) {
     for (;;) {
         if (CdSearchFile(&file, (char*)current_path) != NULL) {
             CdControl(CdlSetloc, (u_char*)&file, NULL);
-            if (SYS_ReadCd(EMI_SECTOR_SIZE, g_SysSectorBuffer, sectors) == 0) {
+            if (SYS_ReadCD(EMI_SECTOR_SIZE, g_SysSectorBuffer, sectors) == 0) {
                 Cpy16* s = (Cpy16*)g_SysSectorBuffer;
                 Cpy16* d = (Cpy16*)&g_LogoHeader;
                 Cpy16* e = s + 8;
@@ -42,7 +42,7 @@ MATCH s32 SYS_LoadExe(const char* path) {
                 CdIntToPos(CdPosToInt(&file.pos) + 1, &file.pos);
                 CdControlB(CdlSetloc, (u_char*)&file, NULL);
 
-                if (SYS_ReadCd(exe_size[0], (void*)exe_size[-1], sectors) == 0) {
+                if (SYS_ReadCD(exe_size[0], (void*)exe_size[-1], sectors) == 0) {
                     attempts += 1;
                     return 0;
                 }

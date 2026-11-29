@@ -680,13 +680,13 @@ void        func_8009DD50(void);
 /* func_8009DE18 */
 extern void Battle_ApplyHeal(void);
 /* func_8009DE50 */
-void        Battle_Heal20Hp(void);
+void        Battle_Heal20HP(void);
 /* func_8009DE64 */
-void        Battle_Heal40Hp(void);
+void        Battle_Heal40HP(void);
 /* func_8009DE78 */
-void        Battle_Heal100Hp(void);
+void        Battle_Heal100HP(void);
 /* func_8009DE8C */
-void        Battle_HealFullHp(void);
+void        Battle_HealFullHP(void);
 /* func_8009DF70 */
 void        Battle_CureStatusChance(void);
 /* func_8009DFBC */
@@ -698,17 +698,17 @@ void        Battle_CurePetrification(void);
 /* func_8009E04C */
 void        Battle_CureAilments(void);
 /* func_8009E07C */
-void        Battle_ReviveOneHp(void);
+void        Battle_ReviveOneHP(void);
 void        func_8009E184(void);
 void        func_8009E1E0(void);
 /* func_8009E200 */
-void        Battle_Heal20Ap(void);
+void        Battle_Heal20AP(void);
 /* func_8009E224 */
-void        Battle_Heal100Ap(void);
+void        Battle_Heal100AP(void);
 /* func_8009E248 */
-void        Battle_DrainHp(void);
+void        Battle_DrainHP(void);
 /* func_8009E500 */
-extern void Battle_DrainAp(void);
+extern void Battle_DrainAP(void);
 void        func_8009E7C4(void);
 void        func_8009E7E4(void);
 /* func_8009E804 */
@@ -716,9 +716,9 @@ void        Battle_InflictSleep(void);
 /* func_8009E824 */
 void        Battle_InflictConfusion(void);
 /* func_8009E844 */
-void        Battle_ReviveQuarterHp(void);
+void        Battle_ReviveQuarterHP(void);
 /* func_8009E98C */
-void        Battle_ReviveFullHp(void);
+void        Battle_ReviveFullHP(void);
 void        func_8009EA30(void);
 void        func_8009EA8C(void);
 void        func_8009EACC(void);
@@ -772,11 +772,11 @@ void        Battle_CastBarrier(void);
 void        func_8009F6EC(void);
 void        func_8009F758(void);
 /* func_8009F7EC */
-void        Battle_ThirdHpDamage(void);
+void        Battle_ThirdHPDamage(void);
 /* func_8009F814 */
-void        Battle_FullHpDamage(void);
+void        Battle_FullHPDamage(void);
 /* func_8009F83C */
-void        Battle_HalfHpDamage(void);
+void        Battle_HalfHPDamage(void);
 /* func_8009F864 */
 void        Battle_InflictParalysis(void);
 void        func_8009F884(void);
@@ -791,13 +791,13 @@ void        func_8009FAE4(void);
 void        func_8009FB38(void);
 void        func_8009FE10(void);
 /* func_8009FE70 */
-void        Battle_Heal1Hp(void);
+void        Battle_Heal1HP(void);
 /* func_8009FE84 */
-void        Battle_Heal80Hp(void);
+void        Battle_Heal80HP(void);
 /* func_8009FE98 */
-void        Battle_Heal240Hp(void);
+void        Battle_Heal240HP(void);
 /* func_8009FEAC */
-void        Battle_Heal5Ap(void);
+void        Battle_Heal5AP(void);
 void        func_8009FED0(void);
 void        func_8009FEF4(void);
 /* func_8009FF7C */
@@ -805,7 +805,7 @@ void        Battle_CastMyollnir(void);
 /* func_8009FFB4 */
 void        Battle_FullRestore(void);
 /* func_8009FFE4 */
-void        Battle_Heal5Hp(void);
+void        Battle_Heal5HP(void);
 void        func_8009FFF8(void);
 void        func_800A0000(void);
 void        func_800A0188(void);
@@ -871,7 +871,7 @@ u8          func_800A403C(u8 battler_index);
 u8          Battle_InflictStatus(s32 status_mask);
 u8          func_800A4238(s32 input_mask);
 /* func_800A4294 */
-s16         Battle_RollHpDamage(s32 divisor);
+s16         Battle_RollHPDamage(s32 divisor);
 void        func_800A46C4(void);
 /* func_800A4700 */
 void        Battle_LoadDraArchive(void);
@@ -1189,10 +1189,10 @@ static inline void BattleSelectionDelta(s32 mode) {
 
     ctx = (BattleTargetSelection*)&g_Battle.target;
     if (ctx->sel < 3u) {
-        value                                                        = Battle_RollHpDamage(mode);
+        value                                                        = Battle_RollHPDamage(mode);
         (*(volatile BattleTurn**)&g_Battle.target_record)->hp_change = (s16)(value - g_Game.members[ctx->sel].chr.stats.defense);
     } else {
-        value                                                        = Battle_RollHpDamage(mode);
+        value                                                        = Battle_RollHPDamage(mode);
         (*(volatile BattleTurn**)&g_Battle.target_record)->hp_change = (s16)(value - ENEMY_COMBATANT(ctx->sel).stats.defense);
     }
 
