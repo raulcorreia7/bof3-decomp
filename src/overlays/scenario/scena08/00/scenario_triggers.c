@@ -1,0 +1,916 @@
+/* scena08: scenario triggers. */
+/* FAKE: retail re-reads each scroll target right after storing it. */
+#define FAKE_DECL_AREA_SCROLL_TARGET_VOLATILE
+#define FAKE_DECL_AREA_SCROLL_TARGET_Y_VOLATILE
+#include "scena08_00.h"
+#include "area/map.h"
+#include "engine/area/collision/collision.h"
+#include "engine/sound/sound.h"
+
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+MATCH void func_801FC21C(void) {
+    switch (g_ScenarioState.step) {
+        case 0:
+            if (g_ScenarioState.timer_06-- == 0) {
+                Scene_SetupParty(0);
+                g_ScenarioState.step = 1;
+            }
+            break;
+        case 1:
+            if (g_ScriptVars[0] == 0) {
+                SYS_SetFlag(g_SceneFlags, 9);
+                Game_ClearScriptActive();
+                g_ScenarioState.state_04 = 0;
+                g_ScenarioState.step     = 0;
+            }
+            break;
+        case 10:
+            Game_RequestAreaChange(AREA_ID_MCNEIL, TO_COORD(92), TO_COORD_HALF(73), AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
+            g_ScenarioState.step = 11;
+            break;
+        case 11:
+            if (g_ScriptVars[0] == 12) {
+                UI_ModeSet(UI_MODE_FADE_OUT);
+                g_ScenarioState.step = 12;
+            }
+            break;
+        case 12:
+            if (g_SysThreads[2].state == 0) {
+                g_AreaDrawFlags = 0;
+                Char_RebuildPartyStats();
+                SND_BGMPause(g_SndBGMId);
+                SND_XAStartStream(0, 1);
+                g_ScenarioState.step = 13;
+            }
+            break;
+        case 13:
+            if (SND_XAIsIdle() != 0) {
+                SND_BGMResume(g_SndBGMId);
+                g_AreaDrawFlags = 0x1F;
+                UI_ModeSet(UI_MODE_FADE_IN);
+                g_ScenarioState.step = 14;
+            }
+            break;
+        case 14:
+            if (g_SysThreads[2].state == 0) {
+                SYS_SetFlag(g_SceneFlags, 11);
+                g_ScenarioState.step = 15;
+                g_ScriptVars[0]++;
+            }
+            break;
+        case 15:
+            if (g_ScriptVars[0] == 0) {
+                g_ScriptWorkRecord->unk_06 = 5;
+                g_ScriptWorkRecord->unk_18 = 1;
+                g_ScriptWorkRecord->unk_1C = 3;
+                Game_ClearScriptActive();
+                g_ScenarioState.state_04 = 0;
+                g_ScenarioState.step     = 0;
+            }
+            break;
+    }
+}
+
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+/* Scene 08 step script: the balcony scene, the party transition and the return to the world map. */
+MATCH void func_801FC45C(void) {
+    u8 slot;
+
+    switch (g_ScenarioState.step) {
+        case 0:
+            if (!WINDOW_EFFECT_BUSY()) {
+                Game_RequestAreaChange(0xB, 0x138000, 0x238000, 0x84);
+                g_GameRequestType    = 0xFF;
+                g_GameEntryMode      = 0xFF;
+                g_GamePrevSelection  = 0xFF;
+                g_ScenarioState.step = 1;
+            }
+            break;
+        case 1:
+            if (!WINDOW_EFFECT_BUSY()) {
+                UI_MessageStartArea(0x27);
+                g_GameStateIndex     = 2;
+                g_ScenarioState.step = 2;
+            }
+            break;
+        case 2:
+            if (g_GameStateIndex != 2) {
+                g_AreaDrawFlags = 0x1F;
+                SND_BGMStart(0xC, 100, 0x20);
+                UI_ModeSet(1);
+                g_ScenarioState.step = 3;
+            }
+            break;
+        case 3:
+            if (!WINDOW_EFFECT_BUSY()) {
+                g_ScriptVars[0]      = 1;
+                g_ScenarioState.step = 4;
+            }
+            break;
+        case 4:
+            if (g_ScriptVars[0] == 2) {
+                slot       = Actor_FindFreeSpawned();
+                D_801FEA6C = slot;
+                if (slot != 0xFF) {
+                    g_SpawnedActors[slot].header.flags         = 1;
+                    g_SpawnedActors[D_801FEA6C].type           = 0x13;
+                    g_SpawnedActors[D_801FEA6C].camera_angle.x = -0x44C;
+                    g_SpawnedActors[D_801FEA6C].camera_angle.y = g_AreaCameraAngle.vy;
+                    g_SpawnedActors[D_801FEA6C].camera_angle.z = 0x124;
+                    g_SpawnedActors[D_801FEA6C].layer          = 0x40;
+                }
+                g_ScenarioState.step = 5;
+            }
+            break;
+        case 5:
+            if (g_ScriptVars[0] == 5) {
+                UI_ModeSet(6);
+                g_ScenarioState.step = 6;
+            }
+            break;
+        case 6:
+            if (!WINDOW_EFFECT_BUSY()) {
+                g_AreaDrawFlags      = 0;
+                g_ScenarioState.step = 7;
+            }
+            break;
+        case 7:
+            if (g_GameStateIndex != 2) {
+                SYS_SetFlag(g_SceneFlags, 0xC);
+                Game_RequestAreaChange(0xC, D_801FEA74, D_801FEA78, D_801FEA70);
+                g_GameEntryMode      = 0xFF;
+                g_GameRequestType    = 0xFF;
+                g_ScenarioState.step = 8;
+            }
+            break;
+        case 8:
+            if (!WINDOW_EFFECT_BUSY() && g_GameStateIndex != 5) {
+                UI_ModeSet(1);
+                g_AreaDrawFlags = 0x1F;
+                g_ScriptVars[0] = 0;
+                Game_ClearScriptActive();
+                g_ScenarioState.state_04 = 0;
+                g_ScenarioState.step     = 0;
+            }
+            break;
+        case 10:
+            if (g_ScenarioState.timer_06-- == 0) {
+                Game_ClearScriptActive();
+                Scene_SetupParty(0);
+                g_ScenarioState.step = 11;
+            }
+            break;
+        case 11:
+            if (g_ScriptVars[0] == 2) {
+                slot       = Actor_FindFreeSpawned();
+                D_801FEA6C = slot;
+                if (slot != 0xFF) {
+                    g_SpawnedActors[slot].header.flags         = 1;
+                    g_SpawnedActors[D_801FEA6C].type           = 0x13;
+                    g_SpawnedActors[D_801FEA6C].camera_angle.x = g_AreaCameraAngle.vx;
+                    g_SpawnedActors[D_801FEA6C].camera_angle.y = g_AreaCameraAngle.vy;
+                    g_SpawnedActors[D_801FEA6C].camera_angle.z = 0x2B0;
+                    g_SpawnedActors[D_801FEA6C].layer          = 0x20;
+                    g_ScenarioState.step                       = 12;
+                    g_ScenarioState.timer_06                   = 0x20;
+                    SND_StartDecrescendo(g_SelectionSepSlots[g_SndBGMId * 4], g_SelectionSequences[g_SndBGMId * 4], 100, 0x20);
+                }
+            }
+            break;
+        case 12:
+            if (g_ScenarioState.timer_06-- == 0) {
+                SND_BGMFadeOut(g_SndBGMId, 100, 0x20);
+                SND_SEPlay(0x201);
+                g_ScenarioState.step = 13;
+                g_ScriptVars[0]++;
+            }
+            break;
+        case 13:
+            if (g_ScriptVars[0] == 6) {
+                slot       = Actor_FindFreeSpawned();
+                D_801FEA6C = slot;
+                if (slot != 0xFF) {
+                    g_SpawnedActors[slot].header.flags         = 1;
+                    g_SpawnedActors[D_801FEA6C].type           = 0x13;
+                    g_SpawnedActors[D_801FEA6C].camera_angle.x = g_AreaCameraAngle.vx;
+                    g_SpawnedActors[D_801FEA6C].camera_angle.y = g_AreaCameraAngle.vy;
+                    g_SpawnedActors[D_801FEA6C].camera_angle.z = 0x200;
+                    g_SpawnedActors[D_801FEA6C].layer          = 0x20;
+                    g_ScenarioState.step                       = 14;
+                }
+            }
+            break;
+        case 14:
+            if (!(g_SpawnedActors[D_801FEA6C].header.flags & 1)) {
+                D_80146258 |= 0x20;
+                g_ScriptVars[0] = g_ScriptVars[0] + 1;
+                D_801FEA7C[0]   = g_PartyBattleOrder[0];
+                D_801FEA7C[1]   = g_PartyBattleOrder[1];
+                func_801C1E3C(0);
+                func_801FD07C();
+                g_ScenarioState.step = 15;
+            }
+            break;
+        case 20:
+            Scene_SetupParty(1);
+            g_ScenarioState.step = 21;
+            break;
+        case 21:
+            if (g_ScriptVars[0] == 10) {
+                slot       = Actor_FindFreeSpawned();
+                D_801FEA6C = slot;
+                if (slot != 0xFF) {
+                    g_SpawnedActors[slot].header.flags         = 1;
+                    g_SpawnedActors[D_801FEA6C].type           = 0x13;
+                    g_SpawnedActors[D_801FEA6C].camera_angle.x = g_AreaCameraAngle.vx;
+                    g_SpawnedActors[D_801FEA6C].camera_angle.y = g_AreaCameraAngle.vy;
+                    g_SpawnedActors[D_801FEA6C].camera_angle.z = 0x13A;
+                    g_SpawnedActors[D_801FEA6C].layer          = 0x40;
+                    g_ScenarioState.step                       = 22;
+                }
+            }
+            break;
+        case 22:
+            if (g_ScriptVars[0] == 0x12) {
+                slot       = Actor_FindFreeSpawned();
+                D_801FEA6C = slot;
+                if (slot != 0xFF) {
+                    g_SpawnedActors[slot].header.flags         = 1;
+                    g_SpawnedActors[D_801FEA6C].type           = 0x13;
+                    g_SpawnedActors[D_801FEA6C].camera_angle.x = -0x2AA;
+                    g_SpawnedActors[D_801FEA6C].camera_angle.y = g_AreaCameraAngle.vy;
+                    g_SpawnedActors[D_801FEA6C].camera_angle.z = 0x360;
+                    g_SpawnedActors[D_801FEA6C].layer          = 0x20;
+                    Area_ScrollStartRoute(0);
+                    g_ScenarioState.step = 23;
+                    D_80146258 |= GAME_FLAG_SCROLL_LOCK;
+                }
+            }
+            break;
+        case 23:
+            if (g_ScriptVars[0] == 0x16) {
+                slot       = Actor_FindFreeSpawned();
+                D_801FEA6C = slot;
+                if (slot != 0xFF) {
+                    g_SpawnedActors[slot].header.flags         = 1;
+                    g_SpawnedActors[D_801FEA6C].type           = 0x13;
+                    g_SpawnedActors[D_801FEA6C].camera_angle.x = -0x2AA;
+                    g_SpawnedActors[D_801FEA6C].camera_angle.y = g_AreaCameraAngle.vy;
+                    g_SpawnedActors[D_801FEA6C].camera_angle.z = 0x200;
+                    g_SpawnedActors[D_801FEA6C].layer          = 0x20;
+                    g_ScenarioState.step                       = 24;
+                }
+            }
+            break;
+        case 24:
+            if (g_ScriptVars[0] == 0x1A) {
+                Game_ClearScriptActive();
+                SND_BGMFadeOut(g_SndBGMId, 100, 8);
+                SYS_SetFlag(g_SceneFlags, 0xD);
+                g_ScenarioState.timer_06 = 0x3C;
+                g_ScenarioState.step     = 25;
+            }
+            break;
+        case 25:
+            if (g_ScenarioState.timer_06-- == 0) {
+                SND_BGMStart(g_GamePrevSelection, 100, 8);
+                g_ScenarioState.step = 26;
+            }
+            break;
+        case 26:
+            if (g_UIMessageRequest == 0xE && g_GameStateIndex == 2) {
+                D_801FEA70 = g_ScriptWorkRecord - g_Actors;
+                D_801FEA74 = g_ScriptWorkRecord->pos.x.fixed;
+                D_801FEA78 = g_ScriptWorkRecord->pos.y.fixed;
+                Scene_SetupParty(2);
+                g_ScenarioState.step = 27;
+            }
+            break;
+        case 27:
+            if (g_ScriptVars[0] == 0) {
+                SYS_SetFlag(g_SceneFlags, 0xE);
+                D_80146258 &= ~0x20;
+                g_Actors[D_801FEA70].header.flags = 0;
+                Scene_RunScenario(2);
+                g_PartyBattleOrder[0]                = D_801FEA7C[0];
+                g_PartyBattleOrder[1]                = D_801FEA7C[1];
+                g_Game.members[1].pos.x.fixed        = D_801FEA74;
+                g_Game.members[1].pos.y.fixed        = D_801FEA78;
+                g_Game.members[1].pos.z.part.integer = Area_HeightSample(D_801FEA74, D_801FEA78);
+                g_ScenarioState.state_04             = 0;
+                g_ScenarioState.step                 = 0;
+            }
+            break;
+    }
+}
+
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+MATCH void func_801FD07C(void) {
+    s16* counter;
+    s32  first;
+    s32  second;
+
+    first      = Actor_FindFreeField();
+    D_801FEA74 = first;
+    if (first == GAME_NONE) {
+        return;
+    }
+    g_Actors[first].header.flags = 1;
+    second                       = Actor_FindFreeField();
+    D_801FEA78                   = second;
+    if (second == GAME_NONE) {
+        g_Actors[D_801FEA74].header.flags = 0;
+        return;
+    }
+    g_Actors[second].header.flags = 1;
+    /* kept: one base register for both writes; writing the view member directly adds four bytes. */
+    counter                       = &g_ScratchPad.cells.halves[0];
+    *counter                      = D_801FEA74;
+    Actor_SpawnPartyFromRecord(D_801FE9A0);
+    Script_Begin(0x4C, 0);
+    *counter = D_801FEA78;
+    Actor_SpawnPartyFromRecord(D_801FE9A0 + 0x10);
+    Script_Begin(0x36, 0);
+}
+
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+MATCH void func_801FD1A4(void) {
+    SpawnedActor* record;
+    u8*           progress;
+    u8            progress_value;
+    u16*          countdown;
+    u16           countdown_value;
+    u8            object_index;
+
+    switch (g_ScenarioState.step) {
+        case 0:
+            if (g_ScriptVars[0] != 8) {
+                break;
+            }
+            Area_ScrollStartRoute(0);
+            g_ScenarioState.step = 1;
+            g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
+            break;
+        case 1:
+            progress       = &g_ScriptVars[0];
+            progress_value = *progress;
+            if ((progress_value & 0xFF) != 0x14) {
+                break;
+            }
+            *progress                = progress_value + 1;
+            g_ScenarioState.timer_06 = 0x78;
+            g_ScenarioState.step     = 2;
+            break;
+        case 2:
+            countdown       = &g_ScenarioState.timer_06;
+            countdown_value = *countdown - 1;
+            *countdown      = countdown_value;
+            if (countdown_value != 0) {
+                break;
+            }
+            g_ScenarioState.step = 3;
+            break;
+        case 3:
+            if (g_ScriptVars[0] != 0) {
+                break;
+            }
+            Game_ClearScriptActive();
+            Game_RequestAreaChange(0xD, TO_COORD(25), TO_COORD(16), 0x84);
+            SYS_SetFlag(g_SceneFlags, 0xF);
+            goto reset;
+        case 4:
+            break;
+        case 5:
+            Scene_SetupParty(5);
+            g_ScenarioState.step = 6;
+            break;
+        case 6:
+            if (g_ScriptVars[0] != 5) {
+                break;
+            }
+            object_index                = Actor_FindFreeSpawned();
+            g_ScratchPad.cells.bytes[0] = object_index;
+            if (object_index != 0xFF) {
+                record               = &g_SpawnedActors[object_index];
+                record->header.flags = 1;
+                record->type         = 0x5F;
+                record->header.mode  = 6;
+            }
+            g_ScenarioState.timer_06 = 0x1E;
+            g_ScenarioState.step     = 7;
+            break;
+        case 7:
+            countdown       = &g_ScenarioState.timer_06;
+            countdown_value = *countdown - 1;
+            *countdown      = countdown_value;
+            if (countdown_value != 0) {
+                break;
+            }
+            g_ScriptVars[0] = 0;
+            Game_ClearScriptActive();
+            SND_SEPlay(0x203);
+            SYS_SetFlag(g_SceneFlags, 0x10);
+            Game_RequestAreaChange(0xF, TO_COORD_HALF(25), TO_COORD(81), 1);
+        reset:
+            g_ScenarioState.state_04 = 0;
+            g_ScenarioState.step     = 0;
+            break;
+    }
+}
+
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+MATCH void func_801FD400(void) {
+    u8 slot;
+
+    switch (g_ScenarioState.step) {
+        case 0:
+            Game_ClearScriptActive();
+            Scene_SetupParty(1);
+            g_ScenarioState.state_04 = 0;
+            g_ScenarioState.step     = 0;
+            break;
+        case 10:
+            slot                        = Actor_FindFreeSpawned();
+            g_ScratchPad.cells.bytes[0] = slot;
+            if ((slot & BYTE_MASK) != GAME_NONE) {
+                g_SpawnedActors[slot].header.flags                          = ACTOR_FLAG_IN_USE;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -748;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 182;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x20;
+                g_ScenarioState.step                                        = 11;
+            }
+            break;
+        case 11:
+            if (g_ScriptVars[0] == 0x6) {
+                slot       = Actor_FindFreeSpawned();
+                D_801FEA6C = slot;
+                if ((slot & BYTE_MASK) != GAME_NONE) {
+                    g_SpawnedActors[slot].header.flags         = ACTOR_FLAG_IN_USE;
+                    g_SpawnedActors[D_801FEA6C].type           = 0x13;
+                    g_SpawnedActors[D_801FEA6C].camera_angle.x = -682;
+                    g_SpawnedActors[D_801FEA6C].camera_angle.y = g_AreaCameraAngle.vy;
+                    g_SpawnedActors[D_801FEA6C].camera_angle.z = ANGLE_45;
+                    g_SpawnedActors[D_801FEA6C].layer          = 0x20;
+                    g_ScenarioState.step                       = 12;
+                }
+            }
+            break;
+        case 12:
+            if ((g_SpawnedActors[D_801FEA6C].header.flags & ACTOR_FLAG_IN_USE) == 0) {
+                Game_ClearScriptActive();
+                SYS_SetFlag(g_SceneFlags, 0x14);
+                g_ScenarioState.state_04 = 0;
+                g_ScenarioState.step     = 0;
+            }
+            break;
+    }
+}
+
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+/* Step script: the party loads, the Rei collapse cutscene, the scripted battle and the chapter advance. */
+MATCH void func_801FD704(void) {
+    u8  slot;
+    s32 x;
+    s32 y;
+
+    switch (g_ScenarioState.step) {
+        case 0:
+            Scene_SetupParty(0);
+            EMI_PartyLoadCode(7, 8, 4);
+            g_ScenarioState.step = 1;
+            break;
+        case 1:
+            if (g_ScriptVars[0] != 1) {
+                break;
+            }
+            g_AreaScrollTargetX  = TO_COORD(23);
+            g_PartyPos.x.fixed   = TO_COORD(23);
+            g_AreaScrollTargetY  = TO_COORD(15);
+            g_PartyPos.y.fixed   = TO_COORD(15);
+            g_ScenarioState.step = 2;
+            g_AreaCameraSpeed    = g_RouteSpeedScale[5] * 8;
+            break;
+        case 2:
+            if (!EMI_IsReady()) {
+                break;
+            }
+            if (g_AreaCameraMoving != 0) {
+                break;
+            }
+            slot                        = Actor_FindFreeSpawned();
+            g_ScratchPad.cells.bytes[0] = slot;
+            if ((slot & BYTE_MASK) != GAME_NONE) {
+                SpawnedActor* actor = &g_SpawnedActors[slot];
+
+                actor->header.flags = 1;
+                actor->type         = 0x5F;
+                actor->header.mode  = 8;
+            }
+            g_ScenarioState.timer_06 = 0x10;
+            g_ScenarioState.step     = 100;
+            break;
+        case 100:
+            if (!TIMER_EXPIRED(g_ScenarioState.timer_06)) {
+                break;
+            }
+            EMI_PartyLoad(7, 8, 4, 0);
+            g_ScenarioState.step = 3;
+            g_ScriptVars[0]++;
+            break;
+        case 3:
+            if (g_ScriptVars[0] != 3) {
+                break;
+            }
+            if (!EMI_IsReady()) {
+                break;
+            }
+            Scene_RunScenario(5);
+            Scene_SetupParty(1);
+            g_ScenarioState.step = 4;
+            g_ScriptVars[0]++;
+            break;
+        case 4:
+            if (g_ScriptVars[0] != 8) {
+                break;
+            }
+            slot                        = Actor_FindFreeSpawned();
+            g_ScratchPad.cells.bytes[0] = slot;
+            if ((slot & BYTE_MASK) != GAME_NONE) {
+                SpawnedActor* actor = &g_SpawnedActors[slot];
+
+                actor->header.flags = 1;
+                actor->type         = 0x60;
+                actor->header.mode  = 0;
+            }
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
+            g_ScenarioState.timer_06 = 0xC;
+            g_ScenarioState.step     = 5;
+            break;
+        case 5:
+            if (!TIMER_EXPIRED(g_ScenarioState.timer_06)) {
+                break;
+            }
+            g_ScenarioState.step = 6;
+            g_ScriptVars[0]++;
+            break;
+        case 6:
+            if (g_ScriptVars[0] != 0x17) {
+                break;
+            }
+            g_AreaDrawFlags = 0;
+            SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, 0x20);
+            SCENARIO_MESSAGE_WAIT(MSG_SCENA08_009, 7);
+            break;
+        case 7: {
+            u8* state = &g_GameStateIndex;
+            u8* slots = (u8*)g_CharSlot;
+
+            if (*state == GAME_REQUEST_MESSAGE) {
+                break;
+            }
+            func_801FDF84();
+            *state = 6;
+            g_Characters[slots[CHAR_ID_RYU_ADULT]].party_flags |= 0x02;
+            g_Characters[slots[CHAR_ID_REI]].party_flags |= 0x02;
+            g_Characters[slots[CHAR_ID_REI]].hp = 0;
+            g_Characters[slots[CHAR_ID_REI]].status |= 0x6000;
+            g_ScenarioState.step = 8;
+            break;
+        }
+        case 8: {
+            u8* state = &g_GameStateIndex;
+
+            if (*state != 0) {
+                break;
+            }
+            *state               = 1;
+            D_80148660           = 1;
+            g_ScenarioState.step = 9;
+            break;
+        }
+        case 9:
+            if (g_GameStateIndex != 0) {
+                break;
+            }
+            Scene_SetupParty(2);
+            g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
+            UI_ModeSet(1);
+            func_801BFE34(TO_COORD(21), TO_COORD(25), 0x22);
+            g_ScenarioState.step = 10;
+            break;
+        case 10:
+            if (g_ScriptVars[0] != 0x1A) {
+                break;
+            }
+            Game_BattleStartScripted(0x22);
+            g_ScenarioState.step = 11;
+            break;
+        case 12:
+            g_ScriptVars[0]++;
+            Scene_SetupParty(3);
+            g_ScenarioState.step = 13;
+            SYS_SetFlag(g_SceneFlags, 0x15);
+            break;
+        case 13:
+            if (g_ScriptVars[0] != 0x1E) {
+                break;
+            }
+            UI_ModeSet(0);
+            g_ScenarioState.step = 14;
+            break;
+        case 14:
+            if (WINDOW_EFFECT_BUSY()) {
+                break;
+            }
+            g_AreaDrawFlags = 0;
+            Scene_RunScenario(6);
+            Game_RequestAreaChange(AREA_ID_MIKBA_CHECKPOINT, TO_COORD(17), TO_COORD(23), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
+            g_GamePrevSelection      = 0xFF;
+            g_ScenarioState.timer_06 = 0x78;
+            g_ScenarioState.step     = 15;
+            break;
+        case 15:
+            if (!TIMER_EXPIRED(g_ScenarioState.timer_06)) {
+                break;
+            }
+            g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
+            SND_BGMStart(0x73, BGM_CUE_LEVEL_DEFAULT, 0x20);
+            UI_ModeSet(1);
+            g_ScenarioState.step = 16;
+            g_ScriptVars[0]++;
+            break;
+        case 16:
+            if (g_ScriptVars[0] != 0x3A) {
+                break;
+            }
+            SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+            SND_XAStartStream(3, 1);
+            g_ScenarioState.step = 17;
+            break;
+        case 17:
+            if ((u8)SND_XAIsIdle() == 0) {
+                break;
+            }
+            UI_ModeSet(0);
+            g_ScenarioState.step = 18;
+            break;
+        case 18:
+            if (WINDOW_EFFECT_BUSY()) {
+                break;
+            }
+            g_AreaDrawFlags = 0;
+            SCENARIO_MESSAGE_WAIT(MSG_SCENA08_034, 19);
+            break;
+        case 19: {
+            u8* state = &g_GameStateIndex;
+            u8* slots = (u8*)g_CharSlot;
+
+            if (*state == GAME_REQUEST_MESSAGE) {
+                break;
+            }
+            *state = 6;
+            g_Characters[slots[CHAR_ID_RYU_ADULT]].party_flags |= 0x02;
+            g_Characters[slots[CHAR_ID_REI]].party_flags &= ~0x02;
+            g_ScenarioState.step = 20;
+            break;
+        }
+        case 20:
+            if (g_GameStateIndex != 0) {
+                break;
+            }
+            SND_BGMStart(100, BGM_CUE_LEVEL_DEFAULT, 0x20);
+            g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
+            UI_ModeSet(1);
+            g_AreaScrollTargetX = g_Game.members[0].pos.x.fixed;
+            x                   = g_AreaScrollTargetX;
+            g_AreaScrollTargetY = g_Game.members[0].pos.y.fixed;
+            y                   = g_AreaScrollTargetY;
+            g_ScriptVars[0]     = 0;
+            Area_ScrollAdvance(Area_HeightSample(x, y));
+            Area_InitMapRenderer();
+            g_ScenarioState.step = 21;
+            break;
+        case 21:
+            if (WINDOW_EFFECT_BUSY()) {
+                break;
+            }
+            Game_ClearScriptActive();
+            Scene_RequestChapterAdvance();
+            g_ScenarioState.state_04 = 0;
+            g_ScenarioState.step     = 0;
+            break;
+    }
+}
+
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+MATCH void func_801FDF84(void) {
+    g_Characters[CHAR_INDEX_REI].exp += 10000;
+    Char_ApplyLevelUps(CHAR_INDEX_REI);
+    g_Characters[CHAR_INDEX_REI].equip.weapon = WEAPON_MOON_SWORD;
+    g_Characters[CHAR_INDEX_REI].equip.shield = ARMOR_STEEL_GAUNTLETS;
+    g_Characters[CHAR_INDEX_REI].equip.helmet = ARMOR_BANDANA;
+    g_Characters[CHAR_INDEX_REI].equip.armor  = ARMOR_LIGHT_CLOTHING;
+    Char_RebuildStats(&g_Characters[CHAR_INDEX_REI]);
+    Char_HPRestore(CHAR_INDEX_REI, 0, 0);
+    Char_APRestore(CHAR_INDEX_REI, 0, 0);
+}
+
+#include "overlays/scenario/shared/Scene_DispatchActor.h"
+
+MATCH void func_801FE058(void) {
+    g_ScriptVars[0] = 0;
+    Game_SetScriptActive();
+    g_ScenarioState.state_04 = 7;
+    g_ScenarioState.timer_06 = 32;
+    g_ScenarioState.step     = 0;
+}
+
+MATCH void func_801FE0A0(void) {
+    g_ScriptVars[0] = 0;
+    Game_SetScriptActive();
+    g_ScenarioState.state_04 = 7;
+    g_ScenarioState.step     = 0xA;
+}
+
+MATCH void func_801FE0E0(void) {
+    g_ScriptVars[0] = 0;
+    Game_SetScriptActive();
+    g_ScenarioState.state_04 = 10;
+    g_ScenarioState.step     = 0;
+    SYS_SetFlag(g_SceneFlags, 19);
+}
+
+MATCH void func_801FE12C(void) {
+    s32 index;
+    u8* item;
+
+    item  = g_VitalItemIds;
+    index = 0;
+    do {
+        if (*item == 4) {
+            *item = 0xE;
+        }
+        index += 1;
+        item += 1;
+    } while ((index & BYTE_MASK) < 0x20U);
+}
+
+/* func_801FE170 */
+MATCH s8 Scene_Scenario8TestStepTrigger(s32 x, s32 y) {
+    if ((LOHU(g_GameAreaId) == AREA_ID_DAUNA_MINE_ADULT) && (x == TO_COORD(51) + COORD_HALF) && ((FIX_INT(y) - 39) < 2U)) {
+        if (SYS_TestFlag(g_SceneFlags, 6) == 0) {
+            Game_SetScriptActive();
+            g_ScenarioState.state_04 = 4;
+            g_ScenarioState.step     = 5;
+            return 1;
+        }
+        if (SYS_TestFlag(g_SceneFlags, 7) == 0) {
+            Game_SetScriptActive();
+            *g_ScriptVars            = 0;
+            g_ScenarioState.state_04 = 5;
+            g_ScenarioState.step     = 0;
+            return 1;
+        }
+        goto block_7;
+    }
+block_7:
+    if ((LOHU(g_GameAreaId) == AREA_ID_MOUNT_LEVETT) && (x == TO_COORD(56) + COORD_HALF) && ((FIX_INT(y) - 46) < 4U)) {
+        SYS_SetFlag(g_SceneFlags, 22U);
+    }
+    return 0;
+}
+
+/* Starts the scene script for the cell at x, y in the mine, the Cedar Woods house, the farm, the Ogre Road and the Mikba checkpoint; returns 1 when one starts. */
+/* func_801FE2A0 */
+MATCH s8 Scene_Scenario8TestArriveTrigger(s32 x, s32 y) {
+    if (LOHU(g_GameAreaId) == AREA_ID_DAUNA_MINE_ADULT && !SYS_TestFlag(g_SceneFlags, 5) && (u32)(FIX_INT(x) - 0x1C) < 2 && (u32)(FIX_INT(y) - 0x2B) < 2) {
+        g_ScenarioState.state_04 = 4;
+        g_ScenarioState.step     = 0;
+        Game_SetScriptActive();
+        return 1;
+    }
+    if (LOHU(g_GameAreaId) == AREA_ID_CEDAR_WOODS_HOUSE_AFTER_BALIO_SUNDER && SYS_TestFlag(g_SceneFlags, 0xB) && !SYS_TestFlag(g_SceneFlags, 0xD)) {
+        if (x == TO_COORD(0x2F) && y <= TO_COORD(0x1F) && g_ScenarioState.state_04 != 8) {
+            Game_SetScriptActive();
+            g_ScenarioState.state_04 = 8;
+            g_ScenarioState.step     = 10;
+            g_ScenarioState.timer_06 = 20;
+            return 1;
+        }
+        if (x == TO_COORD(0x1B) && y == TO_COORD(0x11) && !SYS_TestFlag(g_SceneFlags, 0x18)) {
+            SYS_SetFlag(g_SceneFlags, 0x18);
+            SND_SEPlay(0x201);
+        }
+        if (x == TO_COORD(0x16) && y == TO_COORD(0xD) && !SYS_TestFlag(g_SceneFlags, 0x19)) {
+            SYS_SetFlag(g_SceneFlags, 0x19);
+            SND_SEPlay(0x202);
+        }
+        if (x == TO_COORD(0x11) && y == TO_COORD(0x13) && !SYS_TestFlag(g_SceneFlags, 0x1A)) {
+            SYS_SetFlag(g_SceneFlags, 0x1A);
+            SND_SEPlay(0x203);
+        }
+        if (x == TO_COORD(7) && y == TO_COORD(0x13)) {
+            SND_SEPlay(0x204);
+            Game_SetScriptActive();
+            g_ScenarioState.state_04 = 8;
+            g_ScenarioState.step     = 20;
+            return 1;
+        }
+    }
+    if (LOHU(g_GameAreaId) == AREA_ID_FARM && !SYS_TestFlag(g_SceneFlags, 0x10) && SYS_TestFlag(g_SceneFlags, 0xF) && y <= 0x38000 && (u32)(FIX_INT(x) - 0x1C) < 2) {
+        Game_SetScriptActive();
+        g_ScenarioState.state_04 = 9;
+        g_ScenarioState.step     = 5;
+        return 1;
+    }
+    if (LOHU(g_GameAreaId) == AREA_ID_OGRE_ROAD && !SYS_TestFlag(g_SceneFlags, 8) && (u32)(FIX_INT(x) - 0x45) < 3 && (u32)(FIX_INT(y) - 0x37) < 3) {
+        g_ScratchPad.cells.bytes[0] = g_Game.members[0].facing;
+        if (g_ScratchPad.cells.bytes[0] != 6 && g_ScratchPad.cells.bytes[0] != 7 && g_ScratchPad.cells.bytes[0] != 0) {
+            g_ScenarioState.state_04 = 6;
+            g_ScenarioState.step     = 0;
+            Game_SetScriptActive();
+            return 1;
+        }
+    }
+    if (LOHU(g_GameAreaId) == AREA_ID_MIKBA_CHECKPOINT && SYS_TestFlag(g_SceneFlags, 0x14) && !SYS_TestFlag(g_SceneFlags, 0x15)) {
+        if (y >= TO_COORD(0xF) && (u32)(FIX_INT(x) - 0x20) < 6) {
+            Game_SetScriptActive();
+            g_ScenarioState.state_04 = 0xB;
+            g_ScenarioState.step     = 0;
+            g_ScriptVars[0]          = 0;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+/* func_801FE698 */
+MATCH void Scene_SetPartyWhelp(void) {
+    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_GARR, CHAR_ID_WHELP, 0);
+    g_Game.party_size = 0;
+    Party_MemberJoin(CHAR_ID_WHELP);
+    Party_LoadPalettes();
+}
+
+/* func_801FE6DC */
+MATCH void Scene_SetPartyRyuAdult(void) {
+    g_Characters[g_CharSlot[10]].party_flags &= ~PARTY_FLAG_JOINED;
+    g_Game.party_size = 0;
+    Party_MemberJoin(CHAR_ID_RYU_ADULT);
+}
+
+/* func_801FE740 */
+MATCH void Party_JoinGarr(void) {
+    Party_MemberJoin(CHAR_ID_GARR);
+}
+
+MATCH void func_801FE760(void) {
+    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_GARR, CHAR_ID_REI, 0);
+    g_Game.party_size = 0;
+    Party_MemberJoin(CHAR_ID_RYU_ADULT);
+    Party_MemberJoin(CHAR_ID_GARR);
+    Party_LoadPalettes();
+}
+
+#include "overlays/scenario/shared/Scene_SetPartyRyuAdultGarrNinaAdult.h"
+
+MATCH void func_801FE800(void) {
+    g_Game.party_size = 0;
+    Party_MemberJoin(CHAR_ID_RYU_ADULT);
+    Party_MemberJoin(CHAR_ID_NINA_ADULT);
+    Party_MemberJoin(CHAR_ID_REI);
+    Party_LoadPalettes();
+}
+
+MATCH void func_801FE840(void) {
+    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_NINA_ADULT, CHAR_ID_REI, 0U);
+    func_801FE800();
+}
+
+/* func_801FE874 */
+MATCH void Party_RemoveGarr(void) {
+    Party_MemberRemove(CHAR_ID_GARR);
+}
