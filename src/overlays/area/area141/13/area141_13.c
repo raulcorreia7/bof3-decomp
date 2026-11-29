@@ -1,0 +1,306 @@
+/* area141: the overlay's own code, ahead of the first recurring or proven edge. */
+#include "area141_13.h"
+
+/* Dispatch the scratchpad state byte through the overlay's handler table. */
+/* func_801F2CE8 */
+MATCH void Area_RyuDreamTilesRun(void) {
+    SYS_DISPATCH_BYTE(D_801F47E8, SELF(Actor)->header.step);
+}
+
+/* func_801F2D2C */
+MATCH void Area_RyuDreamTilesPlace(void) {
+    u32* entry;
+    s32  row;
+    s32  col;
+    s32  id;
+    u32  value;
+
+    SELF(Actor)->timer = 0;
+    for (row = D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].y0; row <= D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].y1; row++) {
+        for (col = D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].x0; col <= D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].x1; col++) {
+            entry  = &AREA_MAP_TILES[AREA_MAP_GRID_ROW(row)[col]];
+            value  = *entry;
+            *entry = value & CELL_UPLOAD_MASK;
+            id     = Area_CellGetId(col, row);
+            if (id != 0) {
+                Area_ApplyTileToQuad(*entry, &g_AreaCellPrims[id][0], 2);
+            }
+        }
+    }
+    SELF(Actor)->header.step++;
+}
+
+MATCH void func_801F2F14(void) {
+    switch (COORD_INT(SELF(Actor)->pos.x)) {
+        case 0:
+            if (SYS_TestFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 20)) {
+                SELF(Actor)->header.step++;
+            }
+            break;
+        case 1:
+            if (g_AreaSceneMode == 1) {
+                SELF(Actor)->header.step++;
+            }
+            break;
+        case 2:
+            if (SYS_TestFlag(g_SceneEventFlags, 122)) {
+                SELF(Actor)->header.step++;
+            }
+            break;
+        case 3:
+            if (SYS_TestFlag(g_SceneEventFlags, 123)) {
+                SELF(Actor)->header.step++;
+            }
+            break;
+        case 4:
+            if (SYS_TestFlag(g_SceneEventFlags, 124)) {
+                SELF(Actor)->header.step++;
+            }
+            break;
+    }
+}
+
+/* func_801F2FE4 */
+MATCH void Area_RyuDreamTilesFade(void) {
+    u32* entry;
+    s32  row;
+    s32  col;
+    s32  id;
+    u32  fade;
+    u32  value;
+
+    SELF(Actor)->timer += 1;
+    fade = SELF(Actor)->timer <= CELL_FADE_MAX ? SELF(Actor)->timer : CELL_FADE_MAX;
+    for (row = D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].y0; row <= D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].y1; row++) {
+        for (col = D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].x0; col <= D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].x1; col++) {
+            entry  = &AREA_MAP_TILES[AREA_MAP_GRID_ROW(row)[col]];
+            value  = *entry;
+            *entry = (value & CELL_UPLOAD_MASK) | (fade << CELL_FADE_SHIFT);
+            id     = Area_CellGetId(col, row);
+            if (id != 0) {
+                Area_ApplyTileToQuad(*entry, &g_AreaCellPrims[id][g_GfxBufferIndex], 1);
+            }
+        }
+    }
+    if (SELF(Actor)->timer >= CELL_FADE_MAX + 2) {
+        Actor_Clear();
+    }
+}
+
+MATCH void func_801F3234(void) {
+    TILE_1* tile;
+    long    depth;
+    long    flag;
+    s32     shade;
+    s32     i;
+    s32     j;
+
+    if (SELF(Actor)->header.step == 0) {
+        SELF(Actor)->pos.z.fixed = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
+        SELF(Actor)->header.step++;
+    }
+
+    if (abs(g_AreaCamera.scroll_x.part.integer - COORD_INT(SELF(Actor)->pos.x)) + abs(g_AreaCamera.scroll_y.part.integer - COORD_INT(SELF(Actor)->pos.y)) >= 0x15) {
+        return;
+    }
+
+    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), 0);
+    Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
+
+    SELF(Actor)->timer += 2;
+
+    for (i = 0; i < 16; i++) {
+        shade = ~(SELF(Actor)->timer - i * 16) & 0xFF;
+        for (j = 0; j < 16; j++) {
+            tile = (TILE_1*)g_GfxPrimCursor;
+            SetTile1(tile);
+            SetSemiTrans(tile, 1);
+            setRGB0(tile, shade, shade, shade);
+            g_ScratchPadVectors[0].vx = (SELF(Actor)->pos.x.fixed >> 9) - 0x4000 + (rsin((j << 8) + (u8)(g_FrameCount << 4) * D_801F47F4[i & 1]) >> 6) * 3;
+            g_ScratchPadVectors[0].vy = (SELF(Actor)->pos.y.fixed >> 9) - 0x4000 + (rcos((j << 8) + (u8)(g_FrameCount << 4) * D_801F47F4[i & 1]) >> 6) * 3;
+            g_ScratchPadVectors[0].vz = -SELF(Actor)->pos.z.fixed / 2 - (u8)(SELF(Actor)->timer - i * 16) * 2;
+            RotTransPers(&g_ScratchPadVectors[0], (long*)&tile->x0, &depth, &flag);
+            Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(TILE_1));
+        }
+    }
+
+    GFX_SET_DRAW_MODE(getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256));
+    Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
+}
+
+/* func_801F3588 */
+MATCH void Area_RyuDreamShadeOff(void) {
+    Actor* actor;
+
+    SELF(Actor)->header.flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
+    actor                   = SELF(Actor);
+    actor->tint.bytes.rgb.b = 0;
+    actor->tint.bytes.rgb.g = 0;
+    actor->tint.bytes.rgb.r = 0;
+    actor->tint.bytes.flags = 0;
+    GFX_PaletteFreeFadeTarget(g_Self);
+}
+
+MATCH void func_801F35E4(void) {
+    s32 scale;
+
+    scale = (SELF(Actor)->pos.x.fixed - 0x450000) >> 15;
+    if (scale != 0) {
+        g_ScriptState->steps   = ABS(scale);
+        SELF(Actor)->direction = 7;
+        if (g_Self == &D_80143F48) {
+            Area_SetFacingOffsetX(D_80143F48.direction);
+        } else {
+            Area_MoveActorRoute(g_ScriptState, SELF(Actor)->direction);
+        }
+    }
+}
+
+/* Dispatch the scratchpad state byte through the overlay's handler table. */
+/* func_801F3688 */
+MATCH void Area_RyuDreamRunShadeDown(void) {
+    SYS_DISPATCH_BYTE(D_801F4DC4, SELF(Actor)->unk_04);
+}
+
+MATCH void func_801F36CC(void) {
+    Actor* task;
+
+    task = SELF(Actor);
+    task->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
+    /* FAKE: retail reloads the work pointer between the flag update and the tint stores. */
+    task                          = SELF(Actor);
+    task->tint.steps.delta.b      = -60;
+    task->tint.steps.delta.g      = -60;
+    task->tint.steps.delta.r      = -60;
+    SELF(Actor)->tint.bytes.flags = 1;
+    func_801F3740();
+    SELF(Actor)->unk_04 = 1;
+}
+
+MATCH void func_801F3740(void) {
+    s8     tuneA;
+    s8     tuneB;
+    s8     tuneC;
+    Actor* spad;
+    Actor* spad2;
+
+    spad = SELF(Actor);
+    spad->pos.x.fixed += spad->vel.x;
+    spad->pos.y.fixed += spad->vel.y;
+    tuneA = spad->tint.steps.delta.r;
+    if (tuneA != -0x80) {
+        spad->tint.steps.delta.r = (tuneA - 2);
+    }
+    spad2 = SELF(Actor);
+    tuneB = spad2->tint.steps.delta.g;
+    if (tuneB != -0x80) {
+        spad2->tint.steps.delta.g = (tuneB - 2);
+        spad2                     = SELF(Actor);
+    }
+    tuneC = spad2->tint.steps.delta.b;
+    if (tuneC != -0x80) {
+        spad2->tint.steps.delta.b = (tuneC - 2);
+    }
+    if ((SELF(Actor)->tint.raw & ~0xFF) == 0x80808000) {
+        SELF(Actor)->header.flags |= 0x40;
+        SELF(Actor)->unk_04 = 0;
+    } else {
+        g_ScriptState->cursor -= 2;
+    }
+}
+
+/* Dispatch the scratchpad state byte through the overlay's handler table. */
+/* func_801F3838 */
+MATCH void Area_RyuDreamRunShadeUp(void) {
+    SYS_DISPATCH_BYTE(D_801F4DCC, SELF(Actor)->unk_04);
+}
+
+/* func_801F387C */
+MATCH void Area_RyuDreamShadeUpStart(void) {
+    Actor* work;
+
+    SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
+    SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
+    SELF(Actor)->tint.bytes.flags = 1;
+    work                          = SELF(Actor);
+    work->tint.steps.delta.b      = -0x80;
+    work->tint.steps.delta.g      = -0x80;
+    work->tint.steps.delta.r      = -0x80;
+    func_801F390C();
+    SELF(Actor)->unk_04 = 1;
+}
+
+#include "overlays/area/shared/Area_FadeActorTint.h"
+
+MATCH void func_801F390C(void) {
+    AREA_FADE_ACTOR_TINT_BODY(4);
+}
+
+MATCH void func_801F3A38(void) {
+    SYS_SetFlag(g_SceneEventFlags, 125);
+    if (g_UIMessageChoice == 0) {
+        Game_SetScriptActive();
+        Area_ScrollStartRoute(3);
+        Area_CellSetRun(D_801F4DBC, 0);
+        g_SceneEventState.mode = 0x34;
+        g_SceneEventState.step = 0x32;
+        g_UIMessageRequest     = MSG_AREA141_005;
+    } else {
+        g_UIMessageRequest = MSG_AREA141_006;
+    }
+}
+
+#include "overlays/area/shared/UI_MessageClear.h"
+
+MATCH void func_801F3B04(void) {
+    u8 i;
+
+    if (g_GameCellType == 0) {
+        Area_CellSetRun(&D_801F4D94, 1);
+        Area_CellSetRun(&D_801F4D94 + 5, 1);
+    }
+    if (g_GameCellType == 1) {
+        if (SYS_TestFlag(g_SceneEventFlags, 122) == 0) {
+            i = 2;
+            do {
+                Area_CellSetRun(i * 5 + &D_801F4D94, 1);
+                i++;
+            } while (i < 4);
+        } else {
+            i = 2;
+            do {
+                Area_CellSetRun(i * 5 + &D_801F4D94, 0);
+                i++;
+            } while (i < 4);
+        }
+        if (SYS_TestFlag(g_SceneEventFlags, 123) == 0) {
+            i = 4;
+            do {
+                Area_CellSetRun(i * 5 + &D_801F4D94, 1);
+                i++;
+            } while (i < 6);
+        } else {
+            i = 4;
+            do {
+                Area_CellSetRun(i * 5 + &D_801F4D94, 0);
+                i++;
+            } while (i < 6);
+        }
+        if (SYS_TestFlag(g_SceneEventFlags, 124) == 0) {
+            i = 6;
+            do {
+                Area_CellSetRun(i * 5 + &D_801F4D94, 1);
+                i++;
+            } while (i < 8);
+        } else {
+            i = 6;
+            do {
+                Area_CellSetRun(i * 5 + &D_801F4D94, 0);
+                i++;
+            } while (i < 8);
+        }
+    }
+    if (g_GameCellType == 2) {
+        Area_CellSetRun(D_801F4DBC, 1);
+    }
+}

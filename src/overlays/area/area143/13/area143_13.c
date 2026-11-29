@@ -1,0 +1,507 @@
+/* area143: one source file; the bytes show no boundary inside this image. */
+#include "area143_13.h"
+#include "game/functions.h"
+#include "area/map.h"
+
+/* Dispatch the scratchpad state byte through the overlay's handler table. */
+MATCH s32 func_801F2C04(void) {
+    SYS_DISPATCH_BYTE(D_801F4308, SELF(Actor)->header.mode);
+}
+
+MATCH void func_801F2C48(void) {
+    u8* work;
+
+    work                   = SELF(u8);
+    FIELD(s32, work, 0x34) = g_Game.members[0].pos.x.fixed;
+    FIELD(s32, work, 0x38) = g_Game.members[0].pos.y.fixed;
+    FIELD(s32, work, 0x3C) = g_Game.members[0].pos.z.fixed;
+    func_801F2D3C();
+    func_801F2FE0();
+    work = SELF(u8);
+    work[1]++;
+}
+
+MATCH void func_801F2CB4(void) {
+    if (g_ScriptVars[0] == 0xC) {
+        SELF(Actor)->header.mode++;
+    }
+    Area_StepSparkEmitters();
+    func_801F2EF0();
+}
+
+MATCH void func_801F2D08(void) {
+    if (!(func_801F2EF0() & BYTE_MASK)) {
+        Actor_Clear();
+    }
+}
+
+MATCH void func_801F2D3C(void) {
+    s32 index;
+    s8* row;
+    s8* tail;
+
+    row   = (s8*)AREA_WORK;
+    index = 0;
+    tail  = (s8*)(AREA_WORK + 2);
+    do {
+        *row     = 0;
+        tail[-1] = 0;
+        *tail    = 0;
+        tail += 0x18;
+        index += 1;
+        row += 24;
+    } while ((index & HALF_MASK) < 0x100U);
+}
+
+#include "shared/Area_FindFreeSpriteRow.h"
+
+MATCH void func_801F2DB8(SpriteSpark* spark) {
+    TILE_1* tile1;
+    TILE*   tile;
+
+    if (spark->blink != 0) {
+        tile1 = (TILE_1*)g_GfxPrimCursor;
+        SetTile1(tile1);
+        Camera_ProjectPoint(&spark->pos.vx, (DVECTOR*)&tile1->x0);
+        tile1->b0 = 0;
+        tile1->g0 = 0;
+        tile1->r0 = 0;
+        {
+            Coord cell_x = {spark->pos.vx};
+            Coord cell_y = {spark->pos.vy};
+
+            Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 0, sizeof(TILE_1));
+        }
+
+        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 0x3C0, 0), 0);
+        {
+            Coord cell_x = {spark->pos.vx};
+            Coord cell_y = {spark->pos.vy};
+
+            Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 0, sizeof(DR_MODE));
+        }
+
+        tile = (TILE*)g_GfxPrimCursor;
+        SetTile(tile);
+        SetSemiTrans(tile, 1);
+        Camera_ProjectPoint(&spark->pos.vx, (DVECTOR*)&tile->x0);
+        setWH(tile, 3, 3);
+        tile->b0 = 8;
+        tile->g0 = 8;
+        tile->r0 = 8;
+        tile->x0 -= 1;
+        tile->y0 -= 1;
+        {
+            Coord cell_x = {spark->pos.vx};
+            Coord cell_y = {spark->pos.vy};
+
+            Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 0, sizeof(TILE));
+        }
+    }
+}
+
+MATCH s32 func_801F2EF0(void) {
+    SpriteSpark* spark;
+    MATRIX       camera;
+    s32          active;
+    s32          step;
+    u16          i;
+    u8           life;
+
+    active     = 0;
+    D_801F5310 = 0;
+    Camera_SetMatrix(&camera);
+    spark = MEM_PTR(SpriteSpark, AREA_WORK);
+    i     = 0;
+    do {
+        if (spark->active != 0) {
+            D_801F5310++;
+            step           = spark->z_delta + 0x20000;
+            spark->z_delta = step;
+            spark->pos.vz += step;
+            spark->blink ^= 1;
+            func_801F2DB8(spark);
+            life        = spark->life - 1;
+            spark->life = life;
+            active      = 1;
+            if (life == 0) {
+                spark->active = 0;
+                spark->unk_01 = 0;
+            }
+        }
+        spark++;
+        i++;
+    } while (i < SPRITE_SPARK_COUNT);
+    return active;
+}
+
+#include "shared/Area_SeedSparkEmitters.h"
+
+MATCH void func_801F2FE0(void){AREA_SEED_SPARK_EMITTERS(D_801F42E8)}
+/* func_801F30A0 */
+#include "shared/Area_StepSparkEmitters.h"
+
+/* Dispatch the scratchpad state byte through the overlay's handler table. */
+MATCH void func_801F31EC(void) {
+    SYS_DISPATCH_BYTE(D_801F4314, SELF(Actor)->header.step);
+}
+
+MATCH void func_801F3230(void) {
+    if (g_AreaSceneMode != 1) {
+        return;
+    }
+    SELF(Actor)->param.unk_0B = 0;
+    SELF(Actor)->pos.z.fixed  = 0;
+    SELF(Actor)->header.step += 1;
+}
+
+MATCH void func_801F3278(void) {
+    s32 z;
+    s32 height;
+    s32 top;
+    s32 bottom;
+
+    z                        = SELF(Actor)->pos.z.fixed;
+    height                   = z + 8;
+    SELF(Actor)->pos.z.fixed = height;
+    if (height < 0x100) {
+        top = height;
+    } else {
+        top = 0x100;
+    }
+
+    bottom = z - 0x18;
+    if (bottom < 0) {
+        bottom = 0;
+    }
+
+    func_801F3584(top, bottom, 1);
+
+    if (bottom >= 0x100) {
+        SELF(Actor)->pos.z.fixed = 0;
+        SELF(Actor)->header.step++;
+    }
+}
+
+MATCH void func_801F3304(void) {
+    s32 current;
+    s32 height;
+    s32 top;
+    s32 value;
+    s32 point1;
+    s32 point2;
+    s32 point3;
+    s32 point4;
+    s32 point5;
+    s32 point6;
+    s32 point7;
+    s32 point8;
+
+    current                  = SELF(Actor)->pos.z.fixed;
+    height                   = current + 8;
+    SELF(Actor)->pos.z.fixed = height;
+    if (height < 0x100) {
+        top = height;
+    } else {
+        top = 0x100;
+    }
+
+    point1 = current - 0x18;
+    if (point1 < 0) {
+        point1 = 0;
+    }
+    value = 0x100;
+    if (point1 < 0x100) {
+        value = point1;
+    }
+    point1 = value;
+    point2 = current - 0x38;
+    if (point2 < 0) {
+        point2 = 0;
+    }
+    value = 0x100;
+    if (point2 < 0x100) {
+        value = point2;
+    }
+    point2 = value;
+    point3 = current - 0x58;
+    if (point3 < 0) {
+        point3 = 0;
+    }
+    value = 0x100;
+    if (point3 < 0x100) {
+        value = point3;
+    }
+    point3 = value;
+    point4 = current - 0x78;
+    if (point4 < 0) {
+        point4 = 0;
+    }
+    value = 0x100;
+    if (point4 < 0x100) {
+        value = point4;
+    }
+    point4 = value;
+    point5 = current - 0x98;
+    if (point5 < 0) {
+        point5 = 0;
+    }
+    value = 0x100;
+    if (point5 < 0x100) {
+        value = point5;
+    }
+    point5 = value;
+    point6 = SELF(Actor)->pos.z.fixed - 0xC0;
+    if (point6 < 0) {
+        point6 = 0;
+    }
+    value = 0x100;
+    if (point6 < 0x100) {
+        value = point6;
+    }
+    point6 = value;
+    point7 = SELF(Actor)->pos.z.fixed - 0xE0;
+    if (point7 < 0) {
+        point7 = 0;
+    }
+    value = 0x100;
+    if (point7 < 0x100) {
+        value = point7;
+    }
+    point7 = value;
+    point8 = SELF(Actor)->pos.z.fixed - 0x100;
+    if (point8 < 0) {
+        point8 = 0;
+    }
+    value = 0x100;
+    if (point8 < 0x100) {
+        value = point8;
+    }
+    point8 = value;
+
+    func_801F3584(top, point1, 1);
+    func_801F3584(point1, point2, 0);
+    func_801F3584(point2, point3, 1);
+    func_801F3584(point3, point4, 0);
+    func_801F3584(point4, point5, 1);
+    func_801F3584(point5, point6, 0);
+    func_801F3584(point6, point7, 1);
+    func_801F3584(point7, point8, 0);
+
+    if (top >= 0x100 && SELF(Actor)->param.unk_0B == 0) {
+        Area_CellSetPalette(0xB, 0x22);
+        SELF(Actor)->param.unk_0B = 1;
+    }
+    if (point8 >= 0x100) {
+        g_AreaSceneMode = 2;
+        func_80196070();
+    }
+}
+
+/* Draws the light beam's ring band: thirty-two textured quads between the rim at radius height and
+ * the rim at radius y. */
+MATCH void func_801F3584(s32 height, s32 y, s32 flag) {
+    POLY_FT4* prim;
+    s32       i;
+    s32       j;
+    s32       angle;
+    s32       p;
+    s32       otz;
+
+    g_ScratchPad.unk_34[0] = -0x3A40;
+    g_ScratchPad.unk_34[1] = -0x2F40;
+    g_ScratchPad.unk_38    = -0x3C0;
+
+    for (i = 0; i < 0x20; i++) {
+        prim = (POLY_FT4*)g_GfxPrimCursor;
+        SetPolyFT4(prim);
+        SetShadeTex(prim, 0);
+
+        /* The rim at height. */
+        for (j = 0; j < 2; j++) {
+            angle = i + j;
+            angle <<= 7;
+            g_ScratchPadVectors[j].vx = g_ScratchPad.unk_34[0];
+            g_ScratchPadVectors[j].vy = g_ScratchPad.unk_34[1] - ((rsin(angle) * height) >> 13);
+            g_ScratchPadVectors[j].vz = g_ScratchPad.unk_38 + ((rcos(angle) * height) >> 13);
+        }
+
+        /* The rim at y. */
+        for (j = 0; j < 2; j++) {
+            angle = i + j;
+            angle <<= 7;
+            g_ScratchPadVectors[j + 2].vx = g_ScratchPad.unk_34[0];
+            g_ScratchPadVectors[j + 2].vy = g_ScratchPad.unk_34[1] - ((rsin(angle) * y) >> 13);
+            g_ScratchPadVectors[j + 2].vz = g_ScratchPad.unk_38 + ((rcos(angle) * y) >> 13);
+        }
+
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
+                      &otz);
+
+        SetSemiTrans(prim, 0);
+        /* The chained store writes b0 first, as retail does. */
+        prim->r0 = prim->g0 = prim->b0 = 0x50;
+        prim->clut                     = getClut(0, 485);
+        prim->tpage                    = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, (flag << 7) + 0x140, 256);
+        setUV4(prim, D_801F4320[flag][0] + ((rsin(i << 7) * height) >> 16), D_801F4320[flag][1] + ((rcos(i << 7) * height) >> 16), D_801F4320[flag][0] + ((rsin((i + 1) << 7) * height) >> 16),
+               D_801F4320[flag][1] + ((rcos((i + 1) << 7) * height) >> 16), D_801F4320[flag][0] + ((rsin(i << 7) * y) >> 16), D_801F4320[flag][1] + ((rcos(i << 7) * y) >> 16),
+               D_801F4320[flag][0] + ((rsin((i + 1) << 7) * y) >> 16), D_801F4320[flag][1] + ((rcos((i + 1) << 7) * y) >> 16));
+
+        Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0, sizeof(POLY_FT4));
+    }
+}
+
+MATCH void func_801F3988(void) {
+    s32 message;
+
+    if (g_UIMessageChoice != 0) {
+        message = 0x54;
+    } else if (g_SaveData.found_genes != 0x3FFFF) {
+        message = 0x53;
+    } else {
+        g_UIMessageRequest = MSG_AREA143_MASTER_TEACH_READY;
+        return;
+    }
+    g_UIMessageRequest = message;
+    g_MenuMasterStep   = 6;
+}
+
+/* func_801F39E4 */
+MATCH void Area_AnswerMasterSubStep3(void) {
+    WORLD_FINISH_ANSWER_MESSAGE(3);
+}
+
+/* func_801F3A14 */
+MATCH void Area_AnswerMasterSubStep5(void) {
+    WORLD_FINISH_ANSWER_MESSAGE(5);
+}
+
+MATCH void func_801F3A44(void) {
+    WORLD_ARM_ANSWER_MESSAGE(MSG_AREA143_MASTER_FAREWELL);
+}
+
+MATCH void func_801F3A88(void) {
+    WORLD_ARM_ANSWER_MESSAGE(MSG_AREA143_MASTER_FAREWELL);
+}
+
+/* func_801F3ACC */
+MATCH void UI_MessageAnswerSelect(void) {
+    WORLD_SELECT_ANSWER_MESSAGE(0x4A, 0x49);
+}
+
+MATCH void func_801F3AF4(void) {
+    Actor* work;
+
+    if (g_UIMessageChoice == 0) {
+        Game_SetScriptActive();
+        g_ScenarioState.state_04 = 8;
+        if (g_UIMessageRequest == 0x44) {
+            work                 = g_ScriptWorkRecord;
+            g_ScenarioState.step = 8;
+            g_UIMessageRequest   = MSG_AREA143_075;
+            /* FAKE: retail keeps the count load after the request store. */
+            FAKE_BARRIER();
+            work->unk_7E++;
+        } else {
+            g_ScenarioState.step = 0xA;
+            g_UIMessageRequest   = MESSAGE_NONE;
+        }
+    } else {
+        g_UIMessageRequest = MSG_AREA143_076;
+    }
+}
+
+#include "overlays/area/shared/UI_MessageClearRequest.h"
+
+#include "overlays/area/shared/UI_MessageClear.h"
+
+/* func_801F3C10 */
+MATCH void Area_EnterRelayPointPortal(void) {
+    Game_RequestAreaChange(AREA_ID_RELAY_POINT_A_PORTAL, TO_COORD(12) + COORD_HALF, TO_COORD(88), AREA_ENTRY_MAP_LOADING | FACING_UP);
+}
+
+#include "overlays/area/shared/Actor_RunAreaStep.h"
+
+/* func_801F3C74 */
+MATCH void UI_MessageShowParty(void) {
+    u8 i;
+    u8 j;
+
+    WORLD_SHOW_PARTY_MESSAGE(0, i, j);
+}
+
+#include "overlays/area/shared/Area_SkipScriptIfAdultRyu.h"
+
+/* Script condition: g_GameCellType is 1, the high halves of x and y fall in
+ * 0x37..0x39 and 0x64..0x66, and g_Game.members[0].facing is 0, 6 or 7; the match clears the
+ * first script variable and calls Scene_SetupParty(0). */
+MATCH s32 func_801F3D78(s32 x, s32 y) {
+    if (g_GameCellType == 1 && (FIX_INT(x) - 55) < 3U) {
+        if ((FIX_INT(y) - 100) < 3U && (g_Game.members[0].facing == FACING_UP_LEFT || (g_Game.members[0].facing - 6) < 2U)) {
+            *g_ScriptVars = 0;
+            Scene_SetupParty(0);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+MATCH s32 func_801F3E00(void) {
+    Game_SetScriptActive();
+    g_SceneEventState.mode      = SCENE_EVENT_MASTER;
+    g_SceneEventState.selection = 0xF;
+    if (g_AreaSceneMode == 0) {
+        g_AreaSceneMode        = 1;
+        g_SceneEventState.step = 5;
+    }
+    return 0;
+}
+
+MATCH void func_801F3E60(s32 shift) {
+    s32        block;
+    s32        i;
+    u16*       destination;
+    const u16* source;
+    u16*       out;
+    const u16* in;
+    u32        color;
+    s32        red;
+    s32        green;
+    s32        blue;
+
+    block       = 3;
+    destination = MEM_PTR(u16, AREA_PALETTE_WORK + 0x600u);
+    source      = MEM_PTR(const u16, AREA_PALETTE_ARENA_33E00);
+
+    do {
+        i   = 0;
+        out = destination;
+        in  = source;
+
+        do {
+            color  = *in++;
+            red    = (s32)(color & 0x1F) >> shift;
+            green  = (s32)((color & 0xFFFFu) >> 5 & 0x1F) >> shift;
+            blue   = (s32)((color & 0xFFFFu) >> 10 & 0x1F) >> shift;
+            *out++ = (u16)((color & PSX_COLOR_STP_BIT) | (blue << 10) | (green << 5) | red);
+            i++;
+        } while (i < 0x100);
+
+        destination += 0x100;
+        block++;
+        source += 0x100;
+    } while (block < 0xE);
+
+    g_GfxPalettePending = 1;
+}
+
+/* Dispatch the scratchpad state byte through the overlay's handler table. */
+MATCH void func_801F3F04(void) {
+    SYS_DISPATCH_BYTE(D_801F5308, SELF(Actor)->header.mode);
+}
+
+#include "overlays/area/shared/Actor_SnapToGround.h"
+
+#include "overlays/area/shared/Area_DrawActorLightPillar.h"
+
+#include "overlays/area/shared/Area_DrawLightPillar.h"
