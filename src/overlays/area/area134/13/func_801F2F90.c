@@ -1,7 +1,0 @@
-#include "area134_13.h"
-
-MATCH void func_801F2F90(void) {
-    Actor* work;
-
-    AREA_SET_MODE_OR_END(g_Actors, FIELD(s32, D_801468BC, 0x0), 8);
-}

@@ -1,0 +1,129 @@
+/* area128: one source file; the bytes show no boundary inside this image. */
+#include "area128_13.h"
+
+/* Draws the six translucent glow quads of the ring: each spans two ring points and fades from their shade to black where it reaches out along the camera angle. */
+MATCH void func_801F2C04(void) {
+    POLY_G4* prim;
+    s32      quad;
+    s32      i;
+    long     depth;
+    long     flag;
+
+    g_AreaSceneMode = 1;
+    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_BATTLE_SCENE, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x2A5 : 0xB5);
+    for (quad = 0; quad < AREA128_GLOW_QUAD_COUNT; quad++) {
+        prim = (POLY_G4*)g_GfxPrimCursor;
+        SetPolyG4(prim);
+        SetSemiTrans(prim, 1);
+        for (i = 0; i < 2; i++) {
+            g_ScratchPadVectors[i].vx = D_801F32E0[D_801F334C[quad] + i].pos.x;
+            g_ScratchPadVectors[i].vy = D_801F32E0[D_801F334C[quad] + i].pos.y;
+            g_ScratchPadVectors[i].vz = D_801F32E0[D_801F334C[quad] + i].pos.z;
+        }
+        for (i = 0; i < 2; i++) {
+            g_ScratchPadVectors[i + 2].vx = D_801F32E0[D_801F334C[quad] + i].pos.x + D_801F3328[D_801F334C[quad] + i].radius * rsin(g_AreaCameraAngle.vz + 0x200) / 4096;
+            g_ScratchPadVectors[i + 2].vy = D_801F32E0[D_801F334C[quad] + i].pos.y + D_801F3328[D_801F334C[quad] + i].radius * rcos(g_AreaCameraAngle.vz + 0x200) / 4096;
+            g_ScratchPadVectors[i + 2].vz = D_801F3328[D_801F334C[quad] + i].z;
+        }
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &depth, &flag);
+        prim->r0 = prim->g0 = prim->b0 = D_801F32E0[D_801F334C[quad]].shade;
+        prim->r1 = prim->g1 = prim->b1 = D_801F32E0[D_801F334C[quad] + 1].shade;
+        prim->r2 = prim->r3 = prim->g2 = prim->g3 = prim->b2 = prim->b3 = 0;
+        GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_G4));
+    }
+    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_BATTLE_SCENE, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x225 : 0x95);
+}
+
+MATCH void func_801F2F84(void) {
+    MESSAGE_REQUEST_CLEAR();
+    if (g_UIMessageChoice == 0) {
+        g_ScriptWorkRecord->unk_7E = 11;
+        g_ScriptVars[0]            = 15;
+        g_ScenarioState.step       = 3;
+    } else {
+        g_ScenarioState.step = 8;
+    }
+}
+
+MATCH void func_801F2FD8(void) {
+    if (g_UIMessageChoice == 0) {
+        Scene_StartEvent(0x38, 0xA);
+        g_UIMessageRequest = MSG_AREA128_START_NOW;
+    } else {
+        MESSAGE_REQUEST_CLEAR();
+    }
+}
+
+MATCH void func_801F3030(void) {
+    Actor*       work;
+    PartyMember* member;
+
+    work              = SELF(Actor);
+    member            = g_Game.current;
+    work->pos.x.fixed = TO_COORD_HALF(78);
+    work->pos.z.fixed = 0;
+    if (member->chr.character_id == CHAR_ID_GARR) {
+        work->pos.y.fixed = TO_COORD_HALF(8);
+    } else {
+        work->pos.y.fixed = TO_COORD(8);
+    }
+    SELF(Actor)->direction = FACING_UP;
+}
+
+/* func_801F307C */
+MATCH void Area_SkipIfGarr(void) {
+    if (g_Game.current->chr.character_id == CHAR_ID_GARR) {
+        g_ScriptState->cursor = (g_ScriptState->cursor + 1);
+    }
+}
+
+MATCH void func_801F30BC(void) {
+    s8* state;
+
+    state = &g_SceneEventState.step;
+    switch (*state) {
+        case 0:
+            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+                Game_ClearScriptActive();
+                Scene_SetupParty(6);
+                SYS_SetFlag(state + 0x63C, 136);
+                goto done;
+            }
+            break;
+        case 10:
+            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+                Game_ClearScriptActive();
+                SYS_SetFlag(state + 0x63C, 137);
+                Game_RequestAreaChange(AREA_ID_STEEL_BEACH_MAP, TO_COORD(0x2A), TO_COORD(0x1A), 7);
+            done:
+                g_SceneEventState.mode = 0;
+                *state                 = 0;
+            }
+            break;
+    }
+}
+
+MATCH void func_801F3184(void* entity) {
+    Actor* actor;
+
+    actor = entity;
+    Scene_StartEvent(0x38, 0);
+    /* FAKE: preserve the store order. */
+    FAKE_BARRIER();
+    actor->unk_7E = actor->unk_7E + 1;
+}
+
+MATCH void func_801F31D0(void) {
+    if (g_GameLastAreaId == AREA_ID_STEEL_BEACH_MAP) {
+        SYS_SetFlag(g_SceneEventFlags, 67);
+        SYS_ClearFlag(g_SceneEventFlags, 66);
+        Area_RunBundleObjects();
+    }
+    if (g_ScenarioState.scenario_id >= 11 && SYS_TestFlag(g_SceneEventFlags, 67)) {
+        Area_CellSetCode(31, 57, 0xC0);
+        Area_CellSetCode(32, 57, 0xC0);
+        Area_CellSetCode(31, 58, 0xA1);
+        Area_CellSetCode(32, 58, 0xA1);
+    }
+}
