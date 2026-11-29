@@ -279,7 +279,8 @@ MATCH void Effect_StartPlaying_801EFA84(void) {
     BATTLE_RAISE_EFFECT_PLAYING();
 }
 
-MATCH void func_801EFAB8(void) {
+/* func_801EFAB8 */
+MATCH void BMagic_DispatchEffectModeAt1(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 1, g_Self);
 }
 

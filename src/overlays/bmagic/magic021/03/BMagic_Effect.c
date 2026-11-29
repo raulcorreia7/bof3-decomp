@@ -13,7 +13,7 @@ MATCH void BMagic_BonebreakTask(void) {
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 
-    BMAGIC_RUN_EFFECT_SLOTS(D_801EFE14, func_801EF534);
+    BMAGIC_RUN_EFFECT_SLOTS(D_801EFE14, BMagic_DispatchEffectModeAt1);
 }
 
 MATCH void func_801EED30(void) {
@@ -128,7 +128,8 @@ MATCH void Effect_End(void) {
 
 #include "overlays/bmagic/shared/Effect_DrawScreenFade.h"
 
-MATCH void func_801EF534(void) {
+/* func_801EF534 */
+MATCH void BMagic_DispatchEffectModeAt1(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 1, g_Self);
 }
 

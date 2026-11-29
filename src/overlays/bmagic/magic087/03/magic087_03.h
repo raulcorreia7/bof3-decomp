@@ -13,7 +13,7 @@ extern BattleEffect D_801F054C[];
 #define BMAGIC_EFFECT_SLOTS         D_801F054C
 #define BMAGIC_EFFECT_COUNT         80
 #define BMAGIC_EFFECT_START_HANDLER Effect_MarkDamagedOnZeroTick
-#define BMAGIC_EFFECT_SLOT_STEP     func_801EF958
+#define BMAGIC_EFFECT_SLOT_STEP     BMagic_DispatchEffectModeAt6
 /* The shade step of the square's outline for each value of the frame counter (unk_04). */
 
 /* func_801EF580 */

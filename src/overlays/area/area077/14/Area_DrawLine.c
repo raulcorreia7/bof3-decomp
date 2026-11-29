@@ -19,7 +19,7 @@ MATCH void Area_DrawLine(Pos2 first, Pos2 second, u8 shade) {
         step  = (second.vy > first.vy) ? 1 : -1;
         error = -delta.vx;
         for (i = 0; i < delta.vx; i++) {
-            func_801F3B48(&first, shade);
+            Area_LighthousePlotPoint(&first, shade);
             first.vx++;
             error += (u16)delta.vy * 2;
             if (error > 0) {
@@ -36,7 +36,7 @@ MATCH void Area_DrawLine(Pos2 first, Pos2 second, u8 shade) {
         step  = (second.vx > first.vx) ? 1 : -1;
         error = -delta.vy;
         for (i = 0; i < delta.vy; i++) {
-            func_801F3B48(&first, shade);
+            Area_LighthousePlotPoint(&first, shade);
             first.vy++;
             error += (u16)delta.vx * 2;
             if (error > 0) {

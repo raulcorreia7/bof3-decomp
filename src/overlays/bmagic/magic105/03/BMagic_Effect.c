@@ -22,7 +22,7 @@ MATCH void BMagic_KyrieTask(void) {
             swap                  = BMAGIC_EFFECT_SLOTS[(u8)count].target.party;
             g_Self                = MEM_PTR(PartyMember, &BMAGIC_EFFECT_SLOTS[(u8)count]);
             g_BattleEffectBattler = swap;
-            func_801EF880();
+            BMagic_DispatchEffectModeAt11();
             func_801EFCF0();
             g_BattleEffectBattler = saved_active;
             g_Self                = saved_work;
@@ -199,7 +199,8 @@ MATCH void BMagic_KyrieDrawOrb(void) {
     }
 }
 
-MATCH void func_801EF880(void) {
+/* func_801EF880 */
+MATCH void BMagic_DispatchEffectModeAt11(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 11), 1, g_Self);
 }
 

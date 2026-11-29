@@ -17,6 +17,7 @@ BMagic_DispatchEffectMode = { addr = 0x801EEFDC, type = "func", source = "Runs t
 Effect_SetDuration = { addr = 0x801EF0BC, type = "func", source = "Reloads the effect timer (byte 0x09) with the value func_800AFF98 returns and advances header.step (byte 0x02) in magic021 (Bonebreak)." }
 Effect_End = { addr = 0x801EF328, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
 Effect_DrawScreenFade = { addr = 0x801EF348, type = "func", source = "Draws the two-part screen fade whose shade is the effect timer (byte 0x09) times 16 in magic021 (Bonebreak)." }
+BMagic_DispatchEffectModeAt1 = { addr = 0x801EF534, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicEffectModeRoutines, starting at entry 1." }
 BMagic_BonebreakMoteRun = { addr = 0x801EF578, type = "func", source = "Bonebreak effect routine: mote run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_BonebreakMoteLaunch = { addr = 0x801EF600, type = "func", source = "Bonebreak effect routine: mote launch. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_CountUpByTwoAndStep = { addr = 0x801EF750, type = "func", source = "Counts the effect timer (byte 0x09) up by two and advances header.step (byte 0x02) at 16 in magic021 (Bonebreak)." }

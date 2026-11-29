@@ -13,6 +13,7 @@ BMagic_SanctuaryEnd = { addr = 0x801EEEDC, type = "func", source = "Sanctuary ef
 BMagic_DispatchEffectMode = { addr = 0x801EEF30, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic058." }
 BMagic_SanctuaryRingStart = { addr = 0x801EF008, type = "func", source = "Sanctuary effect routine: ring start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_TickDownAndClear = { addr = 0x801EF338, type = "func", source = "Lowers the active battler's ticker (byte 0x0B) and clears the effect in magic058 (Sanctuary)." }
+BMagic_DispatchEffectModeAt1 = { addr = 0x801EF36C, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicEffectModeRoutines, starting at entry 1." }
 BMagic_SanctuaryMoteWait = { addr = 0x801EF454, type = "func", source = "Sanctuary effect routine: mote wait. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SanctuaryMoteSlow = { addr = 0x801EF5D4, type = "func", source = "Sanctuary effect routine: mote slow. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_SetActorMatrix = { addr = 0x801EF69C, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic058 (Sanctuary)." }

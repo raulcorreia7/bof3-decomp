@@ -15,6 +15,7 @@ BMagic_KyrieOrbEmit = { addr = 0x801EF124, type = "func", source = "Kyrie effect
 BMagic_KyrieOrbHold = { addr = 0x801EF250, type = "func", source = "Kyrie effect routine: orb hold. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_TickOnZeroTick = { addr = 0x801EF2A0, type = "func", source = "When the effect ticker (byte 0x0B) is zero lowers the ticker of g_BattleEffectBattler and clears the effect in magic105 (Kyrie)." }
 BMagic_KyrieDrawOrb = { addr = 0x801EF3A0, type = "func", source = "Kyrie effect routine: draw orb. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_DispatchEffectModeAt11 = { addr = 0x801EF880, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicEffectModeRoutines, starting at entry 11." }
 BMagic_KyrieMoteRun = { addr = 0x801EF8C4, type = "func", source = "Kyrie effect routine: mote run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_KyrieMoteStart = { addr = 0x801EF930, type = "func", source = "Kyrie effect routine: mote start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_KyrieMoteDrift = { addr = 0x801EFB68, type = "func", source = "Kyrie effect routine: mote drift. Role read from the body, with the port's routine at the same address as evidence." }

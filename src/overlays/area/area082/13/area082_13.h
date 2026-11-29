@@ -20,10 +20,13 @@ extern Callback D_801F576C[];
 /* The same ring table's byte base: the spark effect reads its rows as s8 pairs. */
 extern s8       D_801F578A[];
 
-void func_801F3500(void);
+/* func_801F3500 */
+void Area_AngelTowerSparkDraw(void);
 u8   Area_StepSparks(void);
-void func_801F4430(void);
-void func_801F5388(s32 scale);
+/* func_801F4430 */
+void Area_AngelTowerSpinDrawImage(void);
+/* func_801F5388 */
+void Area_AngelTowerShadePalette(s32 scale);
 
 /* func_801F5428 */
 void Area_DrawGradient(s32 colors);
@@ -38,6 +41,7 @@ extern Callback D_801F57D0[];
 /* func_801F393C */
 void Area_AddSpark(void);
 void func_801F2F50(Vec3S32* pos, s16 a, s16 b, u16 c, u8 d, u8 e);
-void func_801F46C8(s32 turn, s32 count, s32 angle, s32 height);
+/* func_801F46C8 */
+void Area_AngelTowerDrawTrail(s32 turn, s32 count, s32 angle, s32 height);
 
 #endif
