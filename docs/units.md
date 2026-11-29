@@ -19,7 +19,7 @@ invented history.
 | same source, other table           | each image keeps its unit and includes the shared body; the value that differs is a setting in the image header ([shared bodies](../.agents/skills/decomp/references/refactor.md#shared-bodies))                                         |
 | `.rodata`                          | compiler-made: jump tables and literals stay inside the unit; the zero fill before the next unit's tables is a row of its own (a one-word data file today)                                                                               |
 | `.data`, `.bss`                    | a table only one unit uses is defined in that unit, `static` once no other unit reads it; a table several units read stays in the image's data file with one `extern` in the image header                                                |
-| draft (`NON_MATCHING`)             | stays inside its unit with its `#else INCLUDE_ASM`; the split writes one assembly file per function of a `c` row ([missing](#build))                                                                                                     |
+| draft (`NON_MATCHING`)             | stays inside its unit with its `#else INCLUDE_ASM`; the split writes one assembly file per function of a `c` row, each with the unit's header                                                                                            |
 | hand assembly (`asm/<image>/hand`) | its own row and object, as in the original link                                                                                                                                                                                          |
 | PsyQ member                        | the SDK object itself (`config/sdk/library-units.jsonl`); it bounds the game objects around it                                                                                                                                           |
 
@@ -71,16 +71,16 @@ each.
 
 The studio's pipeline, as the disc records it, and the target that runs each step here.
 
-| Step                                                              | Here                                                                              | State                                                                                        |
-| ----------------------------------------------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| compile each unit (GCC 2.7.2, ASPSX, `-O2 -G0`)                   | `tools/cc.py`, one Ninja edge per `c` row                                         | exists                                                                                       |
-| link the executable with PsyQ 3.7                                 | `exe+slus_004_22` with the SDK member objects                                     | exists                                                                                       |
-| link each overlay at its window, against the executable's symbols | one image per target; `tools/link_symbols.py` provides the executable's addresses | exists                                                                                       |
-| write the PS-X EXE and the raw overlay payloads                   | `build/meson/<image>.bin`                                                         | exists                                                                                       |
-| pack each EMI from code and assets                                | `tools/disc.py rebuild` runs `bof3 emi pack` per archive                          | exists; assets are the extracted retail entries                                              |
-| master the disc                                                   | `bof3 assets import disc` patches a copy of the retail image                      | partial: system area, directories, Form 2 streams and track 2 come from the retail image     |
-| one assembly file per function of a multi-function `c` row        | `tools/split.py`                                                                  | missing: today the split names the assembly for the row, so a draft cannot sit inside a unit |
-| a `c` row named by its path from `src/` (`engine/sound/sound`)    | `tools/split.py`, `tools/bof3/resolve/`                                           | missing: the engine images use 758 `../` rows                                                |
+| Step                                                              | Here                                                                              | State                                                                                    |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| compile each unit (GCC 2.7.2, ASPSX, `-O2 -G0`)                   | `tools/cc.py`, one Ninja edge per `c` row                                         | exists                                                                                   |
+| link the executable with PsyQ 3.7                                 | `exe+slus_004_22` with the SDK member objects                                     | exists                                                                                   |
+| link each overlay at its window, against the executable's symbols | one image per target; `tools/link_symbols.py` provides the executable's addresses | exists                                                                                   |
+| write the PS-X EXE and the raw overlay payloads                   | `build/meson/<image>.bin`                                                         | exists                                                                                   |
+| pack each EMI from code and assets                                | `tools/disc.py rebuild` runs `bof3 emi pack` per archive                          | exists; assets are the extracted retail entries                                          |
+| master the disc                                                   | `bof3 assets import disc` patches a copy of the retail image                      | partial: system area, directories, Form 2 streams and track 2 come from the retail image |
+| one assembly file per function of a multi-function `c` row        | `tools/split.py`                                                                  | exists: `build/asm/<image>/<function>.s`, so a draft or `INCLUDE_ASM` sits inside a unit |
+| a `c` row named by its path from `src/` (`engine/sound/sound`)    | `tools/split.py`, `tools/bof3/resolve/`                                           | missing: the engine images use 758 `../` rows                                            |
 
 The ISO volume (`BREATH_OF_FIRE3`, preparer `CAPCOM CO.,LTD.`) was mastered on 1998-03-26. Every
 archive that holds code has that date, and the data-only archives keep older ones (BENEMY
@@ -114,8 +114,8 @@ the Form 2 streams and the stray parity of LBA 188323; that is not built.
 
 A `c` row names a unit, never a function. A unit's tables are one `.rodata` row at their first
 address, its fill a row of its own. An image's rows shrink from one per function to one per unit (6,676 `c`
-rows to about 1,000 to 1,400). Until the split writes one assembly file per function, a unit with a
-draft keeps three rows: the matched part before it, the draft's own file, the part after it.
+rows to about 1,000 to 1,400). A draft or `INCLUDE_ASM` function stays inside its unit: the split
+writes `<function>.s` for each function of a row, and `tools/match.sh` compiles only the measured draft as C.
 
 ## Matched state
 
@@ -126,17 +126,18 @@ symbols of each image, not files. A unit PR changes no address, no marker and no
 
 ## Rules and checks the migration changes
 
-| Place                                                                | Today                                                                                          | After                                                         |
-| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| [layout: files](layout.md#files)                                     | one function per file is the default; a `.c` file claims no original source                    | one unit per evidenced object; this page holds the evidence   |
-| [layout: translation units](layout.md#translation-units-of-an-image) | the unit file includes the function files                                                      | the unit file holds the bodies                                |
-| [layout: engine modules](layout.md#engine-modules)                   | designed modules; `INCLUDE_ASM` stays out of a unit                                            | module units at proven edges, drafts inside                   |
-| [matching](matching.md#a-function-in-a-file-with-other-functions)    | split a unit to place a jump table                                                             | the unit's `.rodata` row holds every table                    |
-| `.agents/workflow.re.yml`                                            | `at_match`: keep the function in its file; `at_100`: module units; a naming lane moves no file | units are written before matching ends; a rename edits no row |
-| match brief, Never list                                              | no `splat.yaml` edit                                                                           | unit rows change only in a unit PR                            |
-| `tools/check_sources.py`, `check-tree`                               | count rows and wrappers                                                                        | unchanged: bodies in a unit are named sources                 |
-| `tools/quality.py`                                                   | sums metrics over touched files                                                                | unchanged: a moved body nets to zero                          |
-| `tools/check_kept.py`, `order_check.py`                              | by name; functions in address order per file                                                   | unchanged                                                     |
+| Place                                                                | Today                                                                                          | After                                                                                                       |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| [layout: files](layout.md#files)                                     | one function per file is the default; a `.c` file claims no original source                    | one unit per evidenced object; this page holds the evidence                                                 |
+| [layout: translation units](layout.md#translation-units-of-an-image) | the unit file includes the function files                                                      | the unit file holds the bodies                                                                              |
+| [layout: engine modules](layout.md#engine-modules)                   | designed modules; `INCLUDE_ASM` stays out of a unit                                            | module units at proven edges, drafts inside                                                                 |
+| [matching](matching.md#a-function-in-a-file-with-other-functions)    | split a unit to place a jump table                                                             | the unit's `.rodata` row holds every table                                                                  |
+| `.agents/workflow.re.yml`                                            | `at_match`: keep the function in its file; `at_100`: module units; a naming lane moves no file | units are written before matching ends; a rename edits no row                                               |
+| match brief, Never list                                              | no `splat.yaml` edit                                                                           | unit rows change only in a unit PR                                                                          |
+| `tools/check_sources.py`, `check-tree`                               | count rows and wrappers                                                                        | unchanged: bodies in a unit are named sources                                                               |
+| `tools/quality.py`                                                   | sums metrics over touched files                                                                | unchanged: a moved body nets to zero                                                                        |
+| `tools/check_kept.py`, `order_check.py`                              | by name; functions in address order per file                                                   | unchanged                                                                                                   |
+| `tools/symbol.py rename`                                             | moves the unit file and edits the row that carry the symbol's name                             | a unit that holds other functions keeps its file and row; only the definition, uses and symbol table change |
 
 ## Migration
 
@@ -151,9 +152,8 @@ bodies in address order, delete the thin wrappers and the merged files, replace 
 | 1     | boss (35, no draft)                                                                 | 771                        | 120           |
 | 2     | scenario without drafts (19), `batl_end`, `batl_ovr`                                | 300                        | 130           |
 | 3     | area without drafts (177), 30 images per PR                                         | 3,500                      | 900           |
-| 4     | the split change: one assembly file per function of a row                           | tools                      | -             |
-| 5     | images with drafts: area (26), menu (13), battle (2), bmagic (10)                   | 1,800                      | 500           |
-| 6     | `game/00`, then the executable, one engine module per PR, after the row-path change | 269 and the engine folders | 160           |
+| 4     | images with drafts: area (26), menu (13), battle (2), bmagic (10)                   | 1,800                      | 500           |
+| 5     | `game/00`, then the executable, one engine module per PR, after the row-path change | 269 and the engine folders | 160           |
 
 Files counted include data files and headers. bmagic and plchar already hold one or a few units
 per image.

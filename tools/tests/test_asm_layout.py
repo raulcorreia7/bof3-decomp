@@ -49,3 +49,17 @@ def test_split_tree_is_flattened_and_keeps_data(tmp_path: Path) -> None:
 
     assert not (base / "func_80000020.s").exists()
     assert not (base / "data").exists()
+
+
+def test_a_function_of_a_unit_keeps_the_unit_header(tmp_path: Path) -> None:
+    header = (
+        '.include "macro.inc"\n\n.set noat\n.set noreorder\n\n.section .text, "ax"\n\n'
+    )
+    body = "nonmatching func_80000040, 0x8\nglabel func_80000040\nnop\nnop\nendlabel func_80000040\n"
+    (tmp_path / "unit.s").write_text(header + body + "\n" + body.replace("40", "48"))
+
+    _extract_functions(tmp_path)
+
+    assert (tmp_path / "func_80000048.s").read_text() == header + body.replace(
+        "40", "48"
+    )

@@ -79,11 +79,24 @@ _ENDLABEL = re.compile(r"^endlabel\s+([A-Za-z_]\w*)\s*$")
 
 
 def _extract_functions(base: Path) -> None:
-    """Write one file per function from Splat's per-TU full-disassembly files."""
+    """Write one file per function from Splat's per-TU full-disassembly files.
+
+    A function of a multi-function unit gets the unit file's header (`macro.inc`, `.set`, the
+    section), so its file assembles alone, as the file of a one-function unit does.
+    """
     for path in sorted(base.glob("*.s")):
         lines = path.read_text(encoding="utf-8", errors="replace").splitlines(
             keepends=True
         )
+        first = next(
+            (
+                i
+                for i, line in enumerate(lines)
+                if _NONMATCHING.match(line) or _GLABEL.match(line)
+            ),
+            0,
+        )
+        header = "".join(lines[:first])
         index = 0
         while index < len(lines):
             start = _NONMATCHING.match(lines[index]) or _GLABEL.match(lines[index])
@@ -105,7 +118,7 @@ def _extract_functions(base: Path) -> None:
             destination = base / f"{name}.s"
             if not destination.exists():
                 destination.write_text(
-                    "".join(lines[index : end + 1]), encoding="utf-8"
+                    header + "".join(lines[index : end + 1]), encoding="utf-8"
                 )
             index = end + 1
 
