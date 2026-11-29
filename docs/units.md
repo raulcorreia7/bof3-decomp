@@ -77,7 +77,7 @@ The studio's pipeline, as the disc records it, and the target that runs each ste
 | link the executable with PsyQ 3.7                                 | `exe+slus_004_22` with the SDK member objects                                     | exists                                                                                   |
 | link each overlay at its window, against the executable's symbols | one image per target; `tools/link_symbols.py` provides the executable's addresses | exists                                                                                   |
 | write the PS-X EXE and the raw overlay payloads                   | `build/meson/<image>.bin`                                                         | exists                                                                                   |
-| pack each EMI from code and assets                                | `tools/disc.py rebuild` runs `bof3 emi pack` per archive                          | exists; assets are the extracted retail entries                                          |
+| pack each EMI from code and assets                                | `archives`: `tools/disc.py pack` runs `bof3 emi pack`, one Ninja edge per archive | exists; assets are the extracted retail entries                                          |
 | master the disc                                                   | `bof3 assets import disc` patches a copy of the retail image                      | partial: system area, directories, Form 2 streams and track 2 come from the retail image |
 | one assembly file per function of a multi-function `c` row        | `tools/split.py`                                                                  | exists: `build/asm/<image>/<function>.s`, so a draft or `INCLUDE_ASM` sits inside a unit |
 | a `c` row named by its path from `src/` (`engine/sound/sound`)    | `tools/split.py`, `tools/bof3/resolve/`                                           | exists: the 758 engine rows use it; `check-tree` rejects a `../` row                     |
@@ -95,16 +95,13 @@ file table.
 The studio built in stages; each is one target, so a change that touches one stage rebuilds that
 stage and the ones after it.
 
-| Stage      | Target                                       | Builds                                                               | Size                                                                                       | State                                                                          |
-| ---------- | -------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `engine`   | `meson compile -C build/meson engine`        | the two executable images (`exe+logo`, `exe+slus_004_22`)            | 2 images, 1,224 `.c` files in `src/engine`                                                 | exists                                                                         |
-| `overlays` | `meson compile -C build/meson overlays`      | every overlay image (`emi/...`), each linked against the executable  | 426 images, about 6,300 `.c` files                                                         | exists                                                                         |
-| `archives` | none: `tools/disc.py rebuild` runs all of it | one EMI archive per group of overlays from their code and the assets | 11 archives (`battle`, `bmagic`, `boss`, `etc`, `plchar`, `scenario`, `world00`-`world04`) | open: one Meson target per archive, so one changed overlay repacks one archive |
-| `disc`     | `meson compile -C build/meson disc`          | the disc image, compared with `config/disc.toml`                     | 1 image                                                                                    | exists; needs the game files                                                   |
-| `check`    | `meson compile -C build/meson check`         | every image's checksum against retail                                | 428 images                                                                                 | exists; needs the game files                                                   |
-
-The next step is the `archives` target: `tools/disc.py` already packs per archive, so the work is one
-`custom_target` per archive over the image binaries it lists, and `disc` depends on them.
+| Stage      | Target                                  | Builds                                                              | Size                                       | State                        |
+| ---------- | --------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------ | ---------------------------- |
+| `engine`   | `meson compile -C build/meson engine`   | the two executable images (`exe+logo`, `exe+slus_004_22`)           | 2 images, 1,224 `.c` files in `src/engine` | exists                       |
+| `overlays` | `meson compile -C build/meson overlays` | every overlay image (`emi/...`), each linked against the executable | 426 images, about 6,300 `.c` files         | exists                       |
+| `archives` | `meson compile -C build/meson archives` | one EMI archive per file of the disc, from its code and the assets  | 880 archives, 446 of them with code        | exists; needs the game files |
+| `disc`     | `meson compile -C build/meson disc`     | the disc image, compared with `config/disc.toml`                    | 1 image                                    | exists; needs the game files |
+| `check`    | `meson compile -C build/meson check`    | every image's checksum against retail                               | 428 images                                 | exists; needs the game files |
 
 ## Disc round trip
 
@@ -113,8 +110,7 @@ tools/setup.sh --dev                    # extract the disc into build/disc (once
 BOF3_CC_CACHE=0 meson compile -C build/meson disc
 ```
 
-`disc` builds every image from C, packs all 880 EMI archives from the built images and the extracted
-entries, writes them and both executables into a copy of the disc in `build/disc-rebuild/disc/`,
+`disc` builds every image from C and every archive, writes the archives and both executables into a copy of the disc in `build/disc-rebuild/disc/`,
 seals every sector it writes (EDC and parity), and compares the SHA-1 of each whole track and the cue
 sheet with `config/disc.toml`, then every extracted file. It prints both hashes of each track. In a
 worktree without its own `build/rust`, set `BOF3_CLI` to the `bof3` binary.

@@ -4,7 +4,9 @@
 The link scripts go into ``build/ld``. The graph goes to stdout, one tab-separated row per line:
 
 ``dep PATH``                     a file the graph depends on, relative to the repository
-``target ID SHA1 BINARY SCRIPT`` an image, its retail SHA-1, its payload and link script
+``target ID SHA1 BINARY SCRIPT DISC``
+                                 an image, its retail SHA-1, its payload, its link script and the
+                                 disc entries it fills (``BIN/..EMI#SLOT``, or a file), space separated
 ``d NAME SOURCE ASM_DIR``        compile the draft SOURCE (it holds a NON_MATCHING function)
                                  to the object NAME, for the progress report
 ``c NAME SOURCE ASM_DIR``        compile SOURCE to the object NAME
@@ -105,7 +107,10 @@ def split_one(job: tuple[str, str]) -> Done:
     )
     if sha1 is None:
         return Done(error=f"{manifest.splat}: no sha1")
-    head = "\t".join(("target", target, sha1[1], manifest.binary, script.as_posix()))
+    disc = " ".join([manifest.disc_id, *(copy.disc_id for copy in manifest.copies)])
+    head = "\t".join(
+        ("target", target, sha1[1], manifest.binary, script.as_posix(), disc)
+    )
     body = ("\t".join(row) for row in graph.rows(root, target, prepared.objects))
     maps = tuple(symbols.link_map(owner) for owner in symbols.link_owners(root, target))
     write_if_changed(
