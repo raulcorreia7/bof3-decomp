@@ -1,8 +1,7 @@
 #ifndef OVERLAY_BOSS_BOSS002_16_H
 #define OVERLAY_BOSS_BOSS002_16_H
 
-/* The boss/boss002/16 overlay: one file per split function
- * and its data. Only this image includes the file. */
+/* The boss/boss002/16 overlay. */
 
 #include "overlays/boss/boss.h"
 
@@ -19,8 +18,7 @@ extern Callback D_800C2054[];
 extern Callback D_800C2084[];
 /* D_801EB630 */
 
-/* The mode handler sets the image installs into the battle hooks; the
- * addresses are in config/symbols/emi+boss+boss002+16.toml. */
+/* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss002+16.toml. */
 
 s32  func_800AC7D0(u8 entry_id);
 /* The enemy-work mode dispatch each installer publishes at unk_E4. */

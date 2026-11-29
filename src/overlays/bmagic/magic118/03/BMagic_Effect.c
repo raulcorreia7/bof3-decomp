@@ -188,14 +188,12 @@ MATCH void BMagic_DrawBurnSprites(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
-/* The dark ring scratch: the inner and outer radius and the inner-edge shade, then the quad corners
- * (g_ScratchPadVectors). */
+/* The dark ring scratch. */
 #define DARK_RING_INNER g_ScratchPad.cells.halves[1]
 #define DARK_RING_OUTER g_ScratchPad.cells.halves[2]
 #define DARK_RING_SHADE g_ScratchPad.cells.halves[5]
 
-/* A ring of 32 subtractive quads from radius 128 to 192 that darkens toward its inner edge by six times the
- * effect counter (byte 0x09), then the draw mode back to plain blending. */
+/* A ring of 32 subtractive quads from radius 128 to 192 that darkens toward its inner edge by six times the effect counter (byte 0x09), then the draw mode back to plain blending. */
 MATCH void BMagic_DrawBurnFlameQuads(void) {
     POLY_G4* prim;
     long     depth;

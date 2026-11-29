@@ -9,8 +9,7 @@ extern BattleEffect* D_801EC2E0;
 
 extern Callback D_801EEC04[];
 
-/* One sparkle the eye beam draws: its live flag, its offset along the beam,
- * its angle and the frames it has left. */
+/* One sparkle the eye beam draws. */
 typedef struct Magic150Spark {
     u16 active; /* 0x00 */
     s16 offset; /* 0x02 */
@@ -24,8 +23,7 @@ ASSERT_OFFSET(Magic150Spark, angle, 0x04);
 ASSERT_OFFSET(Magic150Spark, life, 0x06);
 ASSERT_SIZE(Magic150Spark, 0x08);
 
-/* The beam origin, the ring radius, the offset and angle that place the beam's
- * path, and the eight sparks the cursor walks. */
+/* The beam origin, the ring radius, the offset and angle that place the beam's path, and the eight sparks the cursor walks. */
 typedef struct Magic150Beam {
     VECTOR        origin; /* 0x00 */
     s16           radius; /* 0x10 */
@@ -53,8 +51,7 @@ typedef struct ProjectedSpan {
 
 ASSERT_SIZE(ProjectedSpan, 0x1c);
 
-/* The two projected spans a beam segment joins: the previous span and the one
- * the segment ends in. */
+/* The two projected spans a beam segment joins. */
 typedef struct Magic150SpanPair {
     ProjectedSpan previous; /* 0x00 */
     ProjectedSpan current;  /* 0x1C */

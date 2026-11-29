@@ -149,8 +149,7 @@ MATCH void BMagic_FireWhipDrawRing(void) {
     PopMatrix();
 }
 
-/* One segment of the fan: a three-vertex Gouraud triangle from the task's two points to the
- * apex, shaded by the segment index, flashed in mode 2 and brightened in modes 3 and 4. */
+/* One segment of the fan. */
 /* func_801EF280 */
 MATCH void BMagic_FireWhipDrawTriangle(s32* values) {
     POLY_G3* prim;

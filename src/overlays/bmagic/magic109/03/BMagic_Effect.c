@@ -111,8 +111,7 @@ MATCH void BMagic_SwirlShrink(void) {
     }
 }
 
-/* Draws the swirl: a mesh of texture points, then eight bands of 16 Gouraud quads, each
- * band twisted by the twist times its depth, the quads mirrored when the twist is not positive. */
+/* Draws the swirl: a mesh of texture points. */
 /* func_801EF0F8 */
 MATCH void BMagic_SwirlDraw(s32 twist) {
     RECT      move;

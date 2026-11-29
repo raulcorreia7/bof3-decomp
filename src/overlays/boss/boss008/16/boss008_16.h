@@ -1,8 +1,7 @@
 #ifndef OVERLAY_BOSS_BOSS008_16_H
 #define OVERLAY_BOSS_BOSS008_16_H
 
-/* The boss/boss008/16 overlay: one file per split function
- * and its data. Only this image includes the file. */
+/* The boss/boss008/16 overlay. */
 
 #include "overlays/boss/boss.h"
 
@@ -24,16 +23,13 @@ extern Callback D_800C2774[];
 void func_800C1D74(s32 mode);
 void func_800C1E60(s32 mode);
 void func_800C1F4C(s32 mode);
-/* The mode handler sets the image installs into the battle hooks; the
- * addresses are in config/symbols/emi+boss+boss008+16.toml. */
+/* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss008+16.toml. */
 void Boss_ChooseBattleEnding4(void);
 void Boss_EndBattle4(void);
 void func_800C236C(u8 phase);
 /* D_801EB630 */
 
-/* The end-of-battle setup of one enemy slot. It takes the slot's record into the scratchpad and finds scene
- * record 0x83; the finish plays script 0 and copies the halfwords at +0x58 and +0x5A of the first enemy record. A
- * member that marks the record writes that statement between the two. */
+/* The end-of-battle setup of one enemy slot. */
 #define BOSS008_END_BATTLE_BEGIN(slot)          \
     Battle_ShowActorEntry(slot);                \
     g_Self = (PartyMember*)func_800AC754(slot); \

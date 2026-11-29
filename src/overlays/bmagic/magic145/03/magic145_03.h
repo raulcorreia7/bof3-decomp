@@ -7,8 +7,7 @@
 
 extern Callback D_801EF418[];
 
-/* The per-ticker position offset func_801EEEE8 adds to the selected actor: x,
- * y and z in 16.16. */
+/* The per-ticker position offset func_801EEEE8 adds to the selected actor. */
 extern Vec3S32 D_801EF424[];
 
 #endif

@@ -220,8 +220,7 @@ MATCH void BMagic_FirebreathBreathMoteFade(void) {
     }
 }
 
-/* Draw the magic046 glow quad around the effect: the radius grows with byte 0x09, the shade with
- * the timer (byte 0x0A). */
+/* Draw the magic046 glow quad around the effect: the radius grows with byte 0x09, the shade with the timer (byte 0x0A). */
 /* func_801EF7E8 */
 MATCH void BMagic_FirebreathBreathMoteDraw(void) {
     POLY_GT4* prim;

@@ -1,8 +1,7 @@
 #ifndef OVERLAY_BOSS_BOSS013_16_H
 #define OVERLAY_BOSS_BOSS013_16_H
 
-/* The boss/boss013/16 overlay: one file per split function
- * and its data. Only this image includes the file. */
+/* The boss/boss013/16 overlay. */
 
 #include "overlays/boss/boss.h"
 
@@ -24,13 +23,11 @@ extern Callback    D_800C26C8[];
 extern Callback    D_800C26D4[];
 extern u8          D_800C26E0;
 extern u8          D_80146322;
-/* The selection-type byte: battle/records.h names the cell as g_Battle.active_battler but
- * declares only the 6375 byte. */
+/* The selection-type byte: battle/records.h names the cell as g_Battle.active_battler but declares only the 6375 byte. */
 extern u8          D_80181B11;
 extern PartyMember D_801EB860;
 
-/* The mode handler sets the image installs into the battle hooks; the
- * addresses are in config/symbols/emi+boss+boss013+16.toml. */
+/* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss013+16.toml. */
 
 u8   func_800C2138(u32 mode);
 void func_800C2348(void);

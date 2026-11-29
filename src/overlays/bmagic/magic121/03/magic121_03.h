@@ -13,10 +13,7 @@ void BMagic_DrawDragonBreath(void);
 /* The two staged screen points: the target (+0x04) and the start (+0x00). */
 extern s16 D_1F800008[];
 
-/* Draws one flickering bolt of the dragon breath: a start point COUNT + 1 steps of 12 along the heading
- * unk_14, then 47 LINE_F2 segments that run on by random steps (back to a fresh start every 12) and swing
- * across the bolt by a sine, offset 32 to the side at heading + TURN. A statement macro: the member declares
- * line, tpage, i, run and wave. */
+/* Draws one flickering bolt of the dragon breath. */
 #define MAGIC121_DRAW_BOLT(COUNT, TURN)                                                                                                         \
     run   = 0;                                                                                                                                  \
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);                                                                                \

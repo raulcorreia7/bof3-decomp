@@ -25,9 +25,7 @@ extern BattleEffect  g_BMagicTemptationActors[];
 /* func_801EF7D4 */
 void BMagic_TemptationDrawGlow(s32 x, s32 y, s32 radius, s32 color);
 
-/* Mark the target and every unblocked battler on the selected side with MARK:
- * party slots below BATTLE_PARTY_CHARACTERS_COUNT, enemy rows from it. A statement
- * macro: the member declares s32 i. */
+/* Mark the target and every unblocked battler on the selected side with MARK. */
 #define BMAGIC_MARK_SELECTED_SIDE(MARK)                                                                 \
     g_BattleActiveActor->unk_29 = (MARK);                                                               \
     i                           = 0;                                                                    \

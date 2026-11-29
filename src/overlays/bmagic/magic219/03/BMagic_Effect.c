@@ -16,8 +16,7 @@ MATCH void BMagic_MagmaBreathTask(void) {
     BMAGIC_RUN_EFFECT_SLOTS(D_801EFA14, BMagic_DispatchEffectMode);
 }
 
-/* Clears the effect slots, centers the camera and reloads palette rows 2 and 26 of the work copy with the STP bit
- * set. */
+/* Clears the effect slots, centers the camera and reloads palette rows 2 and 26 of the work copy with the STP bit set. */
 MATCH void func_801EED28(void) {
     u16* dst;
     u16* src;

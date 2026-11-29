@@ -11,22 +11,19 @@
 #define BMAGIC_PHASE_ANGLE(phase)    ((phase) << 6)
 #define BMAGIC_PHASE_MASK            0x3F
 
-/* The ordering-table layers a battle magic effect draws on, relative to the battlers: Battle_InitEnemy files them on
- * GFX_LAYER_BATTLE_SCENE and the party takes g_AreaDrawMode (4 in battle). A lower layer is in front. */
+/* The ordering-table layers a battle magic effect draws on, relative to the battlers. */
 #define BMAGIC_LAYER_FOREGROUND      (GFX_LAYER_BATTLE_SCENE - 2) /* in front of the effects on layer 3 */
 #define BMAGIC_LAYER_OVER_BATTLERS   (GFX_LAYER_BATTLE_SCENE - 1) /* in front of the battlers */
 #define BMAGIC_LAYER_BEHIND_BATTLERS (GFX_LAYER_BATTLE_SCENE + 1) /* behind the battlers */
 
-/* The visible colours of palette row 26 (BATL_OVR): in the arena, and in the copy the engine uploads. A battle effect copies the arena
- * colours over with the STP bit set and clears the transparent entry 0 of g_BattleEffectPalette. */
+/* The visible colours of palette row 26 (BATL_OVR). */
 #define BATTLE_PALETTE_SOURCE_COLORS MEM_PTR(u16, AREA_PALETTE_ARENA_ROW(AREA_PALETTE_BATL_OVR_ROW) + AREA_PALETTE_FIRST_VISIBLE_COLOR * sizeof(u16))
 #define BATTLE_EFFECT_PALETTE_COLORS MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW) + AREA_PALETTE_FIRST_VISIBLE_COLOR * sizeof(u16))
 
 /* The bytes a sparkle ray reserves in its cell packet. */
 #define BMAGIC_RAY_CELL_SIZE         32
 
-/* Per-slot column views over the 0x78-byte effect slots: the trailing padding
- * carries the slot stride so each column keeps its own field base. */
+/* Per-slot column views over the 0x78-byte effect slots: the trailing padding carries the slot stride so each column keeps its own field base. */
 typedef struct BattleEffectByteColumn {
     u8 value;
     u8 pad[BATTLE_EFFECT_STRIDE - 1];
@@ -40,9 +37,7 @@ typedef struct BattleEffectTargetColumn {
 ASSERT_SIZE(BattleEffectByteColumn, BATTLE_EFFECT_STRIDE);
 ASSERT_SIZE(BattleEffectTargetColumn, BATTLE_EFFECT_STRIDE);
 
-/* The statements of Effect_SetActorMatrix after its rotation is set; each
- * member declares pos, rot, matrix and flags. SPAN_WORK is the work record
- * whose vertical span halves into the depth. */
+/* The statements of Effect_SetActorMatrix after its rotation is set; each member declares pos, rot, matrix and flags. */
 #define BMAGIC_PROJECT_ACTOR_MATRIX(SPAN_WORK)               \
     pos.vx = (SELF(PartyMember)->pos.x.fixed >> 9) - 0x4000; \
     pos.vy = (SELF(PartyMember)->pos.y.fixed >> 9) - 0x4000; \
@@ -83,8 +78,7 @@ ASSERT_SIZE(BattleEffectTargetColumn, BATTLE_EFFECT_STRIDE);
     SYS_DISPATCH_BYTE(table, SELF(PartyMember)->header.step); \
     BMAGIC_DRAW_IF_RUNNING(draw)
 
-/* Draw while the effect task is in use and past its setup step, in a matrix the
- * effect builds itself: set_matrix pushes it and PopMatrix restores. */
+/* Draw while the effect task is in use and past its setup step, in a matrix the effect builds itself. */
 #define BMAGIC_DRAW_IF_RUNNING_IN_OWN_MATRIX(set_matrix, draw)                         \
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) { \
         set_matrix();                                                                  \
@@ -97,9 +91,7 @@ ASSERT_SIZE(BattleEffectTargetColumn, BATTLE_EFFECT_STRIDE);
     SYS_DISPATCH_BYTE(table, SELF(PartyMember)->header.step);           \
     BMAGIC_DRAW_IF_RUNNING_IN_OWN_MATRIX(set_matrix, draw)
 
-/* The battler the target selector names: a party member below
- * BATTLE_PARTY_CHARACTERS_COUNT, else an enemy battler. A statement macro: the
- * member declares u8 selector and PartyMember* battler. */
+/* The battler the target selector names. */
 #define BMAGIC_SELECT_TARGET_BATTLER()                                              \
     selector = LOBU(g_Battle.target_selector);                                      \
     if (selector < BATTLE_PARTY_CHARACTERS_COUNT) {                                 \
@@ -108,11 +100,7 @@ ASSERT_SIZE(BattleEffectTargetColumn, BATTLE_EFFECT_STRIDE);
         battler = (PartyMember*)(g_BattleEnemies + selector * BATTLE_ENEMY_STRIDE); \
     }
 
-/* Free the palette fade of the battler the target selector names (a party member
- * below BATTLE_PARTY_CHARACTERS_COUNT, else an enemy battler), tell the battle UI and
- * the effect player about the selector, then raise the effect-playing state.
- * A statement macro: the member declares u32 slot, u8* selector and
- * PartyMember* battler. */
+/* Free the palette fade of the battler the target selector names (a party member below BATTLE_PARTY_CHARACTERS_COUNT, else an enemy battler). */
 #define BMAGIC_RELEASE_TARGET_AND_PLAY()                                        \
     slot = LOBU(g_Battle.target_selector);                                      \
     if (slot < BATTLE_PARTY_CHARACTERS_COUNT) {                                 \
@@ -127,12 +115,7 @@ ASSERT_SIZE(BattleEffectTargetColumn, BATTLE_EFFECT_STRIDE);
     g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;                              \
     Effect_Reset()
 
-/* The sway step of the effect work record WORK points to: phase_0C advances and
- * its low six bits set the wave (also stored in the scratchpad halfword at
- * 0x1F800006), which moves unk_20 around unk_08 by 0x18 * sin; unk_22 grows by
- * unk_0A; unk_06 drops every fourth frame; at timer_05 zero the effect steps
- * and CLEAR (the image's work-clearing function) runs. A statement macro: the
- * member declares u16 phase and u8 timer. */
+/* The sway step of the effect work record WORK points to: phase_0C advances and its low six bits set the wave (also stored in the scratchpad halfword at 0x1F800006), which moves unk_20 around unk_08 by 0x18 * sin. */
 #define BMAGIC_SWAY_EFFECT_WORK(WORK, CLEAR)                                              \
     phase            = (WORK)->phase_0C + 1;                                              \
     (WORK)->phase_0C = phase;                                                             \
@@ -150,13 +133,7 @@ ASSERT_SIZE(BattleEffectTargetColumn, BATTLE_EFFECT_STRIDE);
         CLEAR();                                                                          \
     }
 
-/* The sway-advance step of the effect work record WORK points to: phase_0C
- * advances and its low six bits set the wave (also stored in the scratchpad
- * halfword at 0x1F800006), which moves unk_20 around unk_08 by 0x18 * sin;
- * unk_22 grows by unk_0A; unk_06 counts up and the step advances whenever the
- * count reaches unk_07. A statement macro: the member declares s32 wave, u16
- * phase and u8 tick. The rsin argument keeps its (s16) truncation: the wave is
- * passed twice and the second, recomputed shift lands in the call's delay slot. */
+/* The sway-advance step of the effect work record WORK points to: phase_0C advances and its low six bits set the wave (also stored in the scratchpad halfword at 0x1F800006), which moves unk_20 around unk_08 by 0x18 * sin. */
 #define BMAGIC_SWAY_ADVANCE_WORK(WORK)                                                             \
     phase            = (WORK)->phase_0C + 1;                                                       \
     (WORK)->phase_0C = phase;                                                                      \
@@ -175,9 +152,7 @@ typedef Pos2 BMagicTrailPoint;
 
 #define BMAGIC_TRAIL_LENGTH 32
 
-/* Shift the points of the trail TRAIL[unk_04] from unk_0B up to unk_0A - 1 one
- * place toward the end, freeing the point at unk_0B. A statement macro: the
- * member declares s32 i. */
+/* Shift the points of the trail TRAIL[unk_04] from unk_0B up to unk_0A - 1 one place toward the end, freeing the point at unk_0B. A statement macro. */
 #define BMAGIC_SHIFT_TRAIL(TRAIL)                                                                \
     i = SELF(PartyMember)->timer - 1;                                                            \
     while (i >= SELF(PartyMember)->param.unk_0B) {                                               \
@@ -189,15 +164,12 @@ typedef Pos2 BMagicTrailPoint;
 /* Decrement the active effect ticker. */
 #define BMAGIC_TICK_EFFECT_WORK() (BATTLE_ACTIVE_WORK->param.unk_0B--)
 
-/* Run the module step handler the task step selects. A bare statement macro:
- * the member declares `handlers`. Kept: as an inline taking the table by value
- * the frame is 56 bytes where retail has 48 (func_801EEC1C in magic086). */
+/* Kept: as an inline taking the table by value the frame is 56 bytes where retail has 48 (func_801EEC1C in magic086). */
 #define BMAGIC_DISPATCH_STEP_HANDLERS(table, field) \
     handlers = (table);                             \
     handlers.steps[SELF(PartyMember)->field]()
 
-/* Copy the active battler's work image into a free effect slot. A statement
- * macro: the member declares u32 index, u8 active and BattleEffect* slot. */
+/* Copy the active battler's work image into a free effect slot. */
 #define BMAGIC_ALLOC_BATTLER_EFFECT()                                              \
     index  = Battle_AllocEffect(1, BMAGIC_EFFECT_SKILL_STRIKE);                    \
     active = g_Battle.active_battler;                                              \
@@ -241,8 +213,7 @@ static inline void BMagic_ResetLocalWork(void) {
         BMAGIC_EFFECT_SLOTS[i].header.step  = 0;      \
     }
 
-/* Run a handler for each effect slot in use, with the slot as the task and its target as the effect
- * battler. A statement macro: the member declares u8 i, PartyMember* saved_task and saved_battler. */
+/* Run a handler for each effect slot in use, with the slot as the task and its target as the effect battler. */
 #define BMAGIC_RUN_EFFECT_SLOTS(slots, handler)                \
     for (i = 0; i < BMAGIC_EFFECT_COUNT; i++) {                \
         if ((slots)[i].header.flags & BMAGIC_EFFECT_IN_USE) {  \
@@ -263,8 +234,7 @@ static inline void BMagic_DispatchTaskPair(Callback first, Callback second) {
     handlers[SELF(PartyMember)->header.mode]();
 }
 
-/* Add `step` to the work counter, count the effect timer down and finish the
- * effect at zero. */
+/* Add `step` to the work counter, count the effect timer down and finish the effect at zero. */
 static inline void BMagic_CountDownEffectTimer(u8 step) {
     PartyMember* work;
     PartyMember* active;
@@ -282,8 +252,7 @@ static inline void BMagic_CountDownEffectTimer(u8 step) {
     }
 }
 
-/* Go to the next effect mode and reload the work timer while the ticker is
- * under `limit`. */
+/* Go to the next effect mode and reload the work timer while the ticker is under `limit`. */
 static inline void BMagic_AdvanceEffectStep(u8 limit) {
     PartyMember* work;
 
@@ -295,9 +264,7 @@ static inline void BMagic_AdvanceEffectStep(u8 limit) {
     }
 }
 
-/* Zero `i`, point `dst` at palette row 26 (the BATL_OVR bank) in the working palette and `src` at
- * the same row in the arena. A statement macro: the member declares its pointers and index, and
- * the setup order is retail's. */
+/* A statement macro: the member declares its pointers and index, and the setup order is retail's. */
 #define BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i)                       \
     (i)   = 0;                                                         \
     (dst) = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors; \
@@ -310,10 +277,7 @@ static inline void BMagic_AdvanceEffectStep(u8 limit) {
         (dst)[i] = (src)[i] | PSX_COLOR_STP_BIT; \
     }
 
-/* Swing the area camera pitch by 20 each tick, up on odd timer values and down
- * on even ones; at zero, rest it at -60 degrees, reload the timer with
- * `settle_ticks` and go to the next step. A statement macro: as an inline the
- * function is two instructions longer. */
+/* Swing the area camera pitch by 20 each tick, up on odd timer values and down on even ones; at zero, rest it at -60 degrees, reload the timer with `settle_ticks` and go to the next step. */
 #define BMAGIC_SWING_CAMERA(settle_ticks)               \
     do {                                                \
         if ((SELF(PartyMember)->unk_09 & 1) != 0) {     \
@@ -331,9 +295,7 @@ static inline void BMagic_AdvanceEffectStep(u8 limit) {
 /* The step routines Effect_DrawRings runs, indexed by header.step (byte 0x02). */
 extern StepRoutines3 BMagic_EffectStepRoutines;
 
-/* The effect work record D_801F17B4 points to: func_801F006C clears bytes 0-4,
- * func_801EF33C dispatches on mode. magic070-072 keep a pool of them, one
- * record per sparkle; magic131 keeps a pool of 48. */
+/* The effect work record D_801F17B4 points to: func_801F006C clears bytes 0-4, func_801EF33C dispatches on mode. magic070-072 keep a pool of them, one record per sparkle; magic131 keeps a pool of 48. */
 typedef struct BMagicEffect {
     /* 0x00 */ TaskHeader   header;
     /* 0x03 */ u8           unk_03;
@@ -407,9 +369,7 @@ ASSERT_SIZE(BMagicOrbit, 0x1C);
 /* D_801F05F8 (magic106), D_801F1054 (magic063) */
 extern BMagicOrbit* g_BMagicOrbit;
 
-/* Steps the orbit work around its battler: the angle advances and the position follows it at the work's radius, the
- * vertical span grows by unk_0A, and every other frame the effect timer drops; at zero the battler's ticker drops and
- * CLEAR runs. A statement macro. */
+/* Steps the orbit work around its battler: the angle advances and the position follows it at the work's radius, the vertical span grows by unk_0A, and every other frame the effect timer drops. */
 #define BMAGIC_ORBIT_BATTLER_AND_CLEAR(CLEAR)                                                                                  \
     g_BMagicOrbit->angle       = (g_BMagicOrbit->angle + 0x40) & 0xFFF;                                                        \
     g_BMagicOrbit->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin(g_BMagicOrbit->angle) * g_BMagicOrbit->radius;      \
@@ -457,18 +417,15 @@ typedef struct BMagicTint {
 ASSERT_SIZE(BMagicTint, 0x2);
 extern u16 D_80036C00[256];
 
-/* The four scratch vectors the effect draws project their corners from; the flat name keeps the retail
- * bytes, the scratchpad view does not. */
+/* The four scratch vectors the effect draws project their corners from; the flat name keeps the retail bytes, the scratchpad view does not. */
 
-/* Pointers to character-indexed archive ids, one pair per g_Battle.dragon_form; the caller picks
- * the pair's column and g_EmiLoadedCharacterIndex picks the id. */
+/* Pointers to character-indexed archive ids, one pair per g_Battle.dragon_form. */
 extern u16*     D_800B499C[][2];
 extern Callback D_801F048C[];
 extern u8       D_801F0548[];
 extern Callback D_801F08C4[];
 
-/* Per-image effect entry points whose name is a different symbol in another
- * overlay; battle/battle/03 keeps its own view. */
+/* Per-image effect entry points whose name is a different symbol in another overlay; battle/battle/03 keeps its own view. */
 void func_800AFC54(void);
 void func_801EEC5C(void);
 void func_801EECE4(void);
@@ -510,8 +467,7 @@ void Effect_DrawTexturedQuad(void);
 /* Defined in shared/BMagic_DispatchEffectMode.h, which a member includes after its first call. */
 void BMagic_DispatchEffectMode(void);
 
-/* Count the task timer up by `increment` and advance the step at `limit`. A statement macro: the member
- * declares u8 timer; `field` is the task's timer member in the image's task type. */
+/* Count the task timer up by `increment` and advance the step at `limit`. */
 #define BMAGIC_STEP_TIMER(field, increment, limit)                           \
     timer                    = SELF(PartyMember)->field + (increment);       \
     SELF(PartyMember)->field = timer;                                        \

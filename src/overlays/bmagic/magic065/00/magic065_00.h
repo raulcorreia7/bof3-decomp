@@ -5,8 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* The enemy row's steal cells: the first drop's item and rate and the live agility, one
- * 0x118-byte row per enemy. */
+/* The enemy row's steal cells: the first drop's item and rate and the live agility, one 0x118-byte row per enemy. */
 typedef struct EnemyStealRow {
     u16 item;
     u8  rate;

@@ -41,9 +41,7 @@ static inline void Effect_CountUpTimer(void) {
     }
 }
 
-/* Starts an effect of id 3 on the task, copies the task's position into it and advances the
- * mode; MODE is the new effect's mode. A statement macro: the member declares u32 slot,
- * PartyMember* work and u8 facing. */
+/* Starts an effect of id 3 on the task, copies the task's position into it and advances the mode; MODE is the new effect's mode. */
 #define BMAGIC_NOTING_SPAWN_EFFECT(MODE)                                                              \
     slot                                   = Battle_AllocEffect(1, BMAGIC_EFFECT_NOTING) & BYTE_MASK; \
     work                                   = g_Self;                                                  \
@@ -78,8 +76,7 @@ void            BMagic_NotingDrawStar(void);
 /* func_801F02CC */
 void            BMagic_NotingDrawWall(void);
 
-/* Advance the effect's step when the effect battler's stage (byte 0x0B) is `param_value`. A statement
- * macro: the member declares PartyMember* active and PartyMember* work. */
+/* Advance the effect's step when the effect battler's stage (byte 0x0B) is `param_value`. */
 #define BMAGIC_NOTING_ADVANCE_AT_STAGE(param_value) \
     active = BATTLE_ACTIVE_WORK;                    \
     if (active->param.unk_0B == (param_value)) {    \

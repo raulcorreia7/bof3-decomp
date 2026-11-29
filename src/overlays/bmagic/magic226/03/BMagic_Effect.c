@@ -73,9 +73,6 @@ MATCH void BMagic_MeteorStrikeUpdate(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-/* Starts the meteor above the battler: copies its pose, rotates the unk_0C/unk_10 pair by the
- * facing and adds it to x and y, puts z at the battler's z plus 2304, then sets the drift, tint,
- * scale, timer and script. */
 /* func_801EF10C */
 MATCH void BMagic_MeteorStrikeStart(void) {
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
@@ -216,8 +213,7 @@ MATCH void BMagic_MeteorStrikeFragmentUpdate(void) {
     }
 }
 
-/* Starts the meteor's arc: places it on a radius-24 ring at the ticker's angle, picks the rise speed and its fall
- * rate, then waits 32 frames. */
+/* Starts the meteor's arc. */
 /* func_801EFE48 */
 MATCH void BMagic_MeteorStrikeFragmentLaunch(void) {
     s16* angle_cell;
@@ -238,8 +234,7 @@ MATCH void BMagic_MeteorStrikeFragmentLaunch(void) {
     }
 }
 
-/* Moves the effect in a circle of radius 2 around its origin by the angle byte 0x0B, arcs it in z with its
- * velocity, and relaunches the arc every 16 frames from the rise speed the ticker picks. */
+/* Moves the effect in a circle of radius 2 around its origin by the angle byte 0x0B, arcs it in z with its velocity, and relaunches the arc every 16 frames from the rise speed the ticker picks. */
 /* func_801EFF88 */
 MATCH void BMagic_MeteorStrikeFragmentRise(void) {
     s16* angle_cell;
@@ -264,8 +259,7 @@ MATCH void BMagic_MeteorStrikeFragmentRise(void) {
     }
 }
 
-/* Rocks the effect by the angle its ticker selects, drifts it along z by its velocity, and clears it when its
- * counter runs out. */
+/* Rocks the effect by the angle its ticker selects, drifts it along z by its velocity, and clears it when its counter runs out. */
 /* func_801F00B0 */
 MATCH void BMagic_MeteorStrikeFragmentFall(void) {
     s16* angle_cell;

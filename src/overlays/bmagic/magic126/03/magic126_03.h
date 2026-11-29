@@ -19,8 +19,7 @@ typedef enum BMagicShadowBreathEffectMode {
 #define BMAGIC_SHADOW_BREATH_ORB_COUNT   8
 #define BMAGIC_SHADOW_BREATH_BURST_MOTES 64
 
-/* One of the 128 records BMagic_AllocEffect claims: a task header, the spawn index and the battler it acts on;
- * the update runs each claimed record through the mote dispatch as the current mote with that battler swapped in. */
+/* One of the 128 records BMagic_AllocEffect claims. */
 typedef struct ShadowBreathMote {
     TaskHeader   header; /* 0x00 */
     u8           unk_03;

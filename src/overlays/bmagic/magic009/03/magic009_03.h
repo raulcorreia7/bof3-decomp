@@ -12,8 +12,7 @@ extern StepRoutines5 D_801EEC04;
 
 extern StepRoutines4 D_801EEC18;
 extern Callback      D_801EF8A4[];
-/* The per-ticker position offset BMagic_ChlorineCloudStart adds to the selected actor: x,
- * y and z in 16.16. */
+/* The per-ticker position offset BMagic_ChlorineCloudStart adds to the selected actor. */
 extern Vec3S32       D_801EF8B0[];
 
 /* func_801EF3B8 */

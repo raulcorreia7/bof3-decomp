@@ -25,8 +25,7 @@ typedef enum BMagicKaiserBreathParticleMode {
 
 #define BMAGIC_KAISER_BREATH_PARTICLE_COUNT 48
 
-/* Pointers to character-indexed archive ids, one row of two per g_Battle.dragon_form; the battle's
- * scroll direction picks the row's first or second pointer and g_EmiLoadedCharacterIndex picks the id. */
+/* Pointers to character-indexed archive ids, one row of two per g_Battle.dragon_form. */
 extern u16* D_800B499C[][2];
 
 /* D_801EEC04 */
@@ -82,10 +81,7 @@ extern BMagicEffect  g_BMagicKaiserBreathParticles[BMAGIC_KAISER_BREATH_PARTICLE
 /* D_801F24E0 */
 extern BMagicEffect* g_BMagicKaiserBreathParticle;
 
-/* Places the orbit point of a KaiserBreath orb or spark: the angle TABLE[unk_07]
- * shifted SHIFT goes to the scratchpad cell, and the point follows the area
- * scroll target at the radius phase_0C. A statement macro: the member declares
- * s16* angle_cell and u8 phase. */
+/* Places the orbit point of a KaiserBreath orb or spark. */
 #define MAGIC131_ORBIT_PLACE(TABLE, SHIFT)                                                                                                           \
     phase                                     = TABLE[g_BMagicKaiserBreathParticle->unk_07];                                                         \
     angle_cell                                = &D_1F800006;                                                                                         \
@@ -93,9 +89,7 @@ extern BMagicEffect* g_BMagicKaiserBreathParticle;
     g_BMagicKaiserBreathParticle->pos.x.fixed = g_AreaScrollTargetX + ((rsin(phase << (SHIFT)) * (s16)g_BMagicKaiserBreathParticle->phase_0C) >> 3); \
     g_BMagicKaiserBreathParticle->pos.y.fixed = g_AreaScrollTargetY + ((rcos(*angle_cell) * (s16)g_BMagicKaiserBreathParticle->phase_0C) >> 3)
 
-/* The grow step of a KaiserBreath orbit: unk_06 advances by two, phase_0C by
- * 0x20, the point follows at the placed angle, and the step advances at phase
- * 0x200. A statement macro: the member declares s16* angle_cell and u8 phase. */
+/* The grow step of a KaiserBreath orbit. */
 #define MAGIC131_ORBIT_GROW(TABLE, SHIFT)                       \
     g_BMagicKaiserBreathParticle->unk_06 += 2;                  \
     g_BMagicKaiserBreathParticle->phase_0C += 0x20;             \
@@ -104,10 +98,7 @@ extern BMagicEffect* g_BMagicKaiserBreathParticle;
         g_BMagicKaiserBreathParticle->header.step++;            \
     }
 
-/* The closing step of a KaiserBreath orbit: phase_0C advances by 0x10, the
- * point follows at the placed angle, and timer_05 counts down by two; at zero
- * the effect clears. A statement macro: the member declares s16* angle_cell,
- * u8 phase and u8 timer. */
+/* The closing step of a KaiserBreath orbit. */
 #define MAGIC131_ORBIT_CLOSE(TABLE, SHIFT)                                               \
     g_BMagicKaiserBreathParticle->phase_0C += 0x10;                                      \
     MAGIC131_ORBIT_PLACE(TABLE, SHIFT);                                                  \

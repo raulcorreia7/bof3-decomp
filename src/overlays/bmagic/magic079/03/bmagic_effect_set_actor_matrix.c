@@ -156,9 +156,7 @@ MATCH void func_801EF348(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
-/* Draws the effect's spiral: twenty-four rings of eight quads sweep from the effect's start angle,
- * each ring one shade darker and 0x28 deeper; the step 2 and 3 branches flicker the first ring
- * against the radius tables. */
+/* Draws the effect's spiral. */
 /* func_801EF458 */
 MATCH void BMagic_DrainOrbDraw(void) {
     POLY_G4* prim;

@@ -64,8 +64,7 @@ MATCH void func_801EF284(void) {
     BMAGIC_SETUP_EFFECT_MATRIX();
 }
 
-/* Draw the magic166 star as five flat quads round the effect, each from the centre out to a
- * point on the outer radius between two on the inner one, tinted by the work tint and the timer. */
+/* Draw the magic166 star as five flat quads round the effect. */
 MATCH void func_801EF380(void) {
     POLY_F4* prim;
     long     depth;

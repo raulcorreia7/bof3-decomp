@@ -40,9 +40,7 @@ void                  Battle_ClearCellPaletteEntry(PartyMember* record);
 /* One halfword per entry of the sprite upload queue. */
 extern u16            D_80145A54[];
 
-/* Unless the target check fails, a target still standing makes the caster play its hit script (a party
- * caster also drops its last queued sprite upload) and the effect advances; a failed check marks the
- * battler and jumps to ABORT_STEP. A statement macro: the member declares u8 count. */
+/* Unless the target check fails, a target still standing makes the caster play its hit script (a party caster also drops its last queued sprite upload) and the effect advances; a failed check marks the battler and jumps to ABORT_STEP. A statement macro. */
 /* func_801F1474, func_801F18F4 */
 #define MAGIC008_HIT_OR_ABORT(ABORT_STEP)                                                                           \
     if (!(Battle_SlotIsBlocked(g_Battle.target_selector) & BYTE_MASK)) {                                            \
@@ -88,8 +86,7 @@ extern BattleEffectTargetColumn D_801EC3A4[];
 /* func_801F0230 */
 u32                             BMagic_SkillStrikeFollowUp(void);
 
-/* Advance the effect animation, count the timer down and at zero play the given hit SE, mark the target
- * damaged and step. A statement macro: the member declares u8 timer. */
+/* Advance the effect animation, count the timer down and at zero play the given hit SE, mark the target damaged and step. */
 #define MAGIC008_COUNT_DOWN_MARK_DAMAGED(se_id)                \
     Script_AnimStepOnce();                                     \
     timer                     = SELF(PartyMember)->unk_09 - 1; \

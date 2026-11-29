@@ -8,13 +8,11 @@
 extern BattleEffect* D_801EC2E0;
 extern StepRoutines4 D_801EEC04;
 
-/* Draws every live streak segment and moves it one frame; returns 1 while any
- * segment is live. */
+/* Draws every live streak segment and moves it one frame; returns 1 while any segment is live. */
 /* func_801EF118 */
 u8 BMagic_UtmostAttackDrawStreaks(void);
 
-/* One segment of the streak pool at D_801EF2A8: two points that fall together
- * and the colour at each end of the ribbon they draw. */
+/* One segment of the streak pool at D_801EF2A8. */
 typedef struct BMagicStreakSegment {
     /* 0x00 */ u8     active;
     /* 0x01 */ u8     unk_01;

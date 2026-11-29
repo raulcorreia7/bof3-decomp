@@ -12,8 +12,7 @@ MATCH void BMagic_HowlingTask(void) {
     SYS_DISPATCH_TASK(table.steps, 1, g_Self);
 }
 
-/* Spawns one effect slot per living battler on the selected side, marks each slot busy, and
- * otherwise applies the encounter 0x37 damage flags and advances the local work. */
+/* Spawns one effect slot per living battler on the selected side, marks each slot busy, and otherwise applies the encounter 0x37 damage flags and advances the local work. */
 /* func_801EEC98 */
 MATCH void BMagic_HowlingStart(void) {
     PartyMember* member;

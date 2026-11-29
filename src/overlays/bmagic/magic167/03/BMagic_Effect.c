@@ -6,9 +6,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/Effect_DispatchMode.h"
 
-/* Copies the selected battler's pose into the effect, spawns one battle effect
- * at that position and eight more in a four-column grid, and queues the
- * selection sound. */
+/* Copies the selected battler's pose into the effect. */
 /* func_801EEC94 */
 MATCH void BMagic_LastResortStart(void) {
     PartyMember* battler;
@@ -57,8 +55,7 @@ MATCH void BMagic_LastResortStart(void) {
 
 #include "overlays/bmagic/shared/Effect_Pause.h"
 
-/* Darkens the palette fade row the effect timer indexes and, when its red reaches zero, releases the selected
- * battler's fades and advances the mode. */
+/* Darkens the palette fade row the effect timer indexes and, when its red reaches zero, releases the selected battler's fades and advances the mode. */
 MATCH void func_801EF080(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g--;
@@ -234,8 +231,6 @@ MATCH void func_801EFBE4(void) {
     }
 }
 
-/* Draws the Last Resort trail: every tick of the effect timer joins the rim point it turns to to the rim point the
- * previous tick left, four semi-transparent Gouraud quads around the join in two area cell packets. */
 /* BMagic_LastResortBeamDrawColumn */
 /* func_801EFC44 */
 MATCH void BMagic_LastResortBeamDrawColumn(void) {
@@ -289,7 +284,6 @@ MATCH void BMagic_LastResortBeamDrawColumn(void) {
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
                       &depth, &flag);
         if (SELF(PartyMember)->header.step == 2) {
-            /* The last tick darkens the join with the depth it has covered. */
             shade                       = i - (24 - SELF(PartyMember)->unk_09);
             g_ScratchPad.cells.words[1] = shade;
             if (shade >= 17) {
@@ -312,7 +306,6 @@ MATCH void BMagic_LastResortBeamDrawColumn(void) {
         }
         Area_CellAddPrim(x, y, 0, sizeof(POLY_G4));
 
-        /* The near side of the join. */
         g_ScratchPadVectors[1].vx = rim.vx;
         g_ScratchPadVectors[1].vy = rim.vy;
         g_ScratchPadVectors[1].vz = rim.vz - join / 2;
@@ -336,7 +329,6 @@ MATCH void BMagic_LastResortBeamDrawColumn(void) {
         setRGB3(poly, shade, shade, shade);
         Area_CellAddPrim(x, y, 0, sizeof(POLY_G4));
 
-        /* The far side of the join. */
         g_ScratchPadVectors[1].vx = rim.vx;
         g_ScratchPadVectors[1].vy = rim.vy;
         g_ScratchPadVectors[1].vz = rim.vz;

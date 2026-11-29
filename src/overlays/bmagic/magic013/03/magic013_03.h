@@ -32,8 +32,7 @@ void BMagic_SnapSparkDraw(void);
 #define WAVE_ANGLE  g_ScratchPad.cells.words[1]
 #define WAVE_SHADE  g_ScratchPad.cells.words[2]
 
-/* Draws the wave band of 16 shaded quads around the effect cell, turned by the facing table; LIFT is added to the
- * band height for the first and second corners. The caller declares prim, depth, flag, i and tpage. */
+/* Draws the wave band of 16 shaded quads around the effect cell, turned by the facing table. */
 #define MAGIC013_DRAW_WAVE_BAND(lift)                                                                                                                                                             \
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);                                                                                                                                  \
     SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);                                                                                                                                       \

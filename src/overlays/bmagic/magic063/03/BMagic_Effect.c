@@ -209,8 +209,7 @@ MATCH void func_801EF880(void) {
 /* func_801EF994 */
 #include "overlays/bmagic/shared/Effect_SetOrbitModelMatrix.h"
 
-/* Draws the four sparkle wedges round the orbiting effect: each a shaded triangle from
- * the centre to two corners from the wedge tables, lifted by a sine of the effect tick. */
+/* Draws the four sparkle wedges round the orbiting effect. */
 /* func_801EFA5C */
 MATCH void BMagic_SuddenDeathMoteDraw(void) {
     POLY_G3* prim;

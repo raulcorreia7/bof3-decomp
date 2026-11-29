@@ -12,8 +12,6 @@ typedef enum BMagicSacrificeEffectMode {
     BMAGIC_SACRIFICE_EFFECT_CLONE  = 3
 } BMagicSacrificeEffectMode;
 
-/* The steps of the clone effect. */
-
 /* D_801EEC10 */
 extern StepRoutines9 g_BMagicSacrificeCloneStepRoutines;
 /* D_801F0754 */

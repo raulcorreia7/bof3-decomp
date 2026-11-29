@@ -222,8 +222,7 @@ MATCH void BMagic_KaiserBreathShowParty(void) {
 /* func_801EF668 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-/* Runs the effect step with g_Scripts on the character sprites, then cycles nine colours of the
- * battle magic palette row every fourth frame. */
+/* Runs the effect step with g_Scripts on the character sprites, then cycles nine colours of the battle magic palette row every fourth frame. */
 /* func_801EF6AC */
 MATCH void BMagic_KaiserBreathRunDragon(void) {
     u16* dst;

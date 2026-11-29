@@ -10,7 +10,6 @@ MATCH void BMagic_InfluenceUpdate(void) {
     ACTOR_RUN_MODE_HANDLER(BMagic_InfluenceInit, Effect_MarkDamagedOnZeroTick);
 }
 
-/* Takes the selected actor's screen point, spawns 3 right rings and 3 left rings with delays of 1 to 3 frames, copies the palette and plays the sound. */
 /* func_801EEC5C */
 MATCH void BMagic_InfluenceInit(void) {
     u8           i;

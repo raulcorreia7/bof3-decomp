@@ -48,8 +48,7 @@ MATCH void BMagic_LightningBoltRun(void) {
 
 #include "overlays/bmagic/shared/Effect_CountDownAndPickRandom.h"
 
-/* Counts up and, at sixteen, swaps the target battler's palette fade for a
- * black one. */
+/* Counts up and, at sixteen, swaps the target battler's palette fade for a black one. */
 /* func_801EF1B4 */
 MATCH void BMagic_LightningBoltRise(void) {
     PartyMember* battler;

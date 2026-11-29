@@ -34,9 +34,7 @@ void BMagic_MagicBallDrawBoltNarrow(s32 angle, s32 spread);
 /* func_801F0908 */
 void BMagic_MagicBallDrawTrail(void);
 
-/* Draws one jagged line out from the effect cell at ANGLE: each segment turns by up to WOBBLE and grows by a
- * random share of SPREAD; before step 3 the shade falls with the length past FADE, and the line ends once it is
- * shorter than MIN. A statement macro: the member declares LINE_G2* prim, u16 x and y, and s32 i, sine and tpage. */
+/* Draws one jagged line out from the effect cell at ANGLE. */
 #define MAGIC172_DRAW_JAGGED_LINE(ANGLE, SPREAD, WOBBLE, FADE, MIN)                                                                                                                     \
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);                                                                                                                        \
     SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);                                                                                                                             \

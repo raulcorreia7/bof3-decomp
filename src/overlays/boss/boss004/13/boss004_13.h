@@ -1,8 +1,7 @@
 #ifndef OVERLAY_BOSS_BOSS004_13_H
 #define OVERLAY_BOSS_BOSS004_13_H
 
-/* The boss/boss004/13 overlay: one unit per object of the retail link (docs/units.md).
- * Only this image includes the file. */
+/* The boss/boss004/13 overlay: one unit per object of the retail link (docs/units.md). */
 
 #include "overlays/boss/boss.h"
 
@@ -16,16 +15,12 @@ extern Callback D_800C2770[];
 extern Callback D_800C2788[];
 extern Callback D_800C2794[];
 
-/* The mode handler sets the image installs into the battle hooks; the
- * addresses are in config/symbols/emi+boss+boss004+13.toml. */
+/* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss004+13.toml. */
 
 /* The enemy-work mode dispatch each installer publishes at unk_E4. */
 void func_800C1BBC(s32 mode);
 
-/* Handles one battle event of the boss004 sets (Boss_RunBattleEvent, Boss_RunBattleEvent2 and
- * Boss_RunBattleEvent3): a whelp-breath start weakens both enemies and drops the dragon form, a
- * restart arms the whelp-breath command, a reset restores the form and a tick drops it once Ryu has
- * fallen. Every change must verify every member. */
+/* Every change must verify every member. */
 #define BOSS_RUN_BATTLE_EVENT_BODY(mode)                                                               \
     switch ((mode) & BYTE_MASK) {                                                                      \
         case BOSS_EVENT_ACTION_START:                                                                  \

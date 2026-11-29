@@ -1,6 +1,4 @@
-/* Counts the effect down; at zero it places the effect on a ring of 22 units around its battler, at the angle in the
-   work byte 0x0B, and launches it upward (rise 0x40, gravity -4, a 12-frame timer). Every change must verify every
-   member. */
+/* Counts the effect down; at zero it places the effect on a ring of 22 units around its battler, at the angle in the work byte 0x0B, and launches it upward (rise 0x40, gravity -4, a 12-frame timer). */
 /* Effect_LaunchFromRing (magic062, magic082, magic083) */
 MATCH void Effect_LaunchFromRing(void) {
     s16*         angle_cell;

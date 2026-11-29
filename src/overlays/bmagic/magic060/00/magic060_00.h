@@ -7,8 +7,7 @@
 
 extern StepRoutines5 D_801EEC04;
 
-/* The text rows func_801EF174 stamps beside the character name: WEAK, EXP, a single 0x60 glyph, ITEM,
- * POINT and a bar. D_801F0B8C is the twelve-glyph bar four bytes into D_801F0B88, the one-glyph bar. */
+/* D_801F0B8C is the twelve-glyph bar four bytes into D_801F0B88, the one-glyph bar. */
 extern u8 D_801F0B64[];
 extern u8 D_801F0B6C[];
 extern u8 D_801F0B70[];
@@ -30,8 +29,7 @@ void func_801EF76C(u8* text, s32 x, s32 y);
 void func_801EF924(u8* text, s32 x, s32 y);
 void func_801EFB00(s32 value, s32 x, s32 y);
 
-/* Advance the effect mode when the effect battler's parameter is `param_value`. A statement macro:
- * the member declares PartyMember* work. */
+/* Advance the effect mode when the effect battler's parameter is `param_value`. */
 #define MAGIC060_ADVANCE_AT_EFFECT_PARAM(param_value) \
     work = (PartyMember*)g_BattleEffectBattler;       \
     if (work->param.unk_0B == (param_value)) {        \

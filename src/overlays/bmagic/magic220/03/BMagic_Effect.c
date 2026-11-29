@@ -151,8 +151,7 @@ MATCH void func_801EF40C(void) {
     }
 }
 
-/* Sways and spawns (MAGIC220_SWAY_AND_SPAWN), shakes the area camera with the
- * ticker's low bit and steps the handler at zero. */
+/* Sways and spawns (MAGIC220_SWAY_AND_SPAWN), shakes the area camera with the ticker's low bit and steps the handler at zero. */
 /* func_801EF4EC */
 MATCH void BMagic_GeoBreathChildQuake(void) {
     PartyMember* battler;
@@ -174,8 +173,7 @@ MATCH void BMagic_GeoBreathChildQuake(void) {
     }
 }
 
-/* Sways and spawns (MAGIC220_SWAY_AND_SPAWN), shakes the area camera by half
- * the ticker on odd ticks and steps the handler at zero. */
+/* Sways and spawns (MAGIC220_SWAY_AND_SPAWN), shakes the area camera by half the ticker on odd ticks and steps the handler at zero. */
 /* func_801EF6B8 */
 MATCH void BMagic_GeoBreathChildSettle(void) {
     PartyMember* battler;

@@ -173,8 +173,7 @@ MATCH void func_801EF5B0(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
 
-/* Draw the magic082 disc as a fan of sixteen shaded triangles, grey at the centre and tinted
- * at the rim by the colour row the effect picks, both scaled by the effect timer byte. */
+/* Draw the magic082 disc as a fan of sixteen shaded triangles, grey at the centre and tinted at the rim by the colour row the effect picks, both scaled by the effect timer byte. */
 /* func_801EF720 */
 MATCH void BMagic_SteroidsRingDrawDisc(void) {
     POLY_G3* prim;
@@ -216,8 +215,7 @@ MATCH void BMagic_SteroidsRingDrawDisc(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-/* Draw the magic082 ring as sixteen shaded quads between two radii, tinted at the inner edge
- * by the second colour table and dark at the outer one. */
+/* Draw the magic082 ring as sixteen shaded quads between two radii, tinted at the inner edge by the second colour table and dark at the outer one. */
 /* func_801EFA00 */
 MATCH void BMagic_SteroidsRingDrawBand(void) {
     POLY_G4* prim;

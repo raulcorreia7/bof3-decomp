@@ -77,8 +77,6 @@ MATCH void BMagic_UpdateDragonBreath(void) {
     }
 }
 
-/* Aim the dragon breath: stage the target screen point, project the caster, step its screen
- * point once and face the shot from there to the target. */
 /* func_801EF03C */
 MATCH void BMagic_DragonBreathBeamAim(void) {
     PartyMember* task;
@@ -178,10 +176,7 @@ MATCH void BMagic_DragonBreathBeamEnd(void) {
     }
 }
 
-/* Lays the dragon breath on the caster's screen point: two spine points step 12 units down the
- * heading unk_14, and every step rings them with four semi-transparent quads - a narrow lip and a
- * wider skirt at heading + 0x400, and the same pair at heading - 0x400 - shaded by unk_09 * 15,
- * its quarter on the trailing edges and white on the wide face. */
+/* Lays the dragon breath on the caster's screen point. */
 MATCH void BMagic_DrawDragonBreath(void) {
     POLY_G4* prim;
     s32      tpage;
@@ -195,12 +190,10 @@ MATCH void BMagic_DrawDragonBreath(void) {
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value;
     for (i = 1; i < SELF(PartyMember)->timer + 1; i++) {
-        /* The old spine point becomes the near end of this step's ribbon. */
         g_ScratchPad.cells.halves[6] = g_ScratchPad.cells.halves[4];
         g_ScratchPad.cells.halves[7] = g_ScratchPad.cells.halves[5];
         g_ScratchPad.cells.halves[4] += FIXED_MUL(rsin(SELF(PartyMember)->unk_14), 12);
         g_ScratchPad.cells.halves[5] += FIXED_MUL(rcos(SELF(PartyMember)->unk_14), 12);
-        /* The ribbon keeps its last thickness once the step index reaches four. */
         g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[1] = SELF(PartyMember)->param.unk_0B * 4;
         if (i - 1 < 4) {
             g_ScratchPad.cells.halves[0] = SELF(PartyMember)->param.unk_0B * (i - 1);

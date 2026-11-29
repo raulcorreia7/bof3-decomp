@@ -15,9 +15,6 @@ MATCH void BMagic_FireblastUpdate(void) {
     BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_FireblastSlotUpdate);
 }
 
-/* Clears the effect slot table and spawns one effect 0x28 at each selectable battler, the
- * enemies when the target selector holds 0x40 and the party otherwise, each starting 16
- * frames after the one before; then sets STP on colours 1 to 15 of work palette row 26. */
 /* func_801EED04 */
 MATCH void BMagic_FireblastInit(void) {
     u32 i;
@@ -258,9 +255,7 @@ MATCH void BMagic_FireblastGlowGrow(void) {
 
 #include "overlays/bmagic/shared/Effect_TickCounter.h"
 
-/* Draws the glow fan at the effect point: eight triangles of a radius 64 to 79 picked
- * once, red at the centre with a fifth of it in green and blue, redrawing the blend
- * mode for each. */
+/* Draws the glow fan at the effect point. */
 /* func_801F04BC */
 MATCH void BMagic_FireblastDrawGlow(void) {
     POLY_G3* prim;

@@ -13,8 +13,7 @@
 #define BOLT_FLICKER_BASE 0x80
 #define BOLT_FLICKER_CELL g_ScratchPad.cells.words[0]
 
-/* The bolt point g_ScratchPadVectors, also read as halfwords, and the scratch words of the bolt: the segment length, the
- * swing angle, the flicker and the segment count (g_ScratchPad.cells.words; Effect_DrawBolt reads them as scalars). */
+/* The bolt point g_ScratchPadVectors, also read as halfwords, and the scratch words of the bolt. */
 extern s32           D_1F800004;
 extern s32           D_1F800008;
 extern s32           D_1F80000C;
@@ -23,13 +22,11 @@ extern Callback      D_801F09A0[4];
 extern Callback      D_801F09B0[4];
 extern Callback      D_801F09C0[4];
 
-/* Advance the effect timer: one step of the counter, reloading the work cell on
- * every store. */
+/* Advance the effect timer: one step of the counter, reloading the work cell on every store. */
 static inline void BattleEffectTimerStep(void) {
     PartyMember* work;
 
-    /* A store through the pointer may alias the cell, so each step reloads
-     * it. */
+    /* A store through the pointer may alias the cell, so each step reloads it. */
     SELF(PartyMember)->param.unk_0B++;
     work = SELF(PartyMember);
     if (work->timer < 16) {
@@ -41,16 +38,11 @@ static inline void BattleEffectTimerStep(void) {
     }
 }
 
-/* Orbit projection step: advance the orbit counter, store the angle and its
- * depth in the scratchpad pair, then add the cos/sin velocities to the
- * projected position. */
 static inline void MagicOrbitProjectionStep(s32 depth) {
     PartyMember* work;
     s32          counter;
     s32          angle;
-    /* FAKE: retail keeps the angle cell in $s0 across both scratchpad stores;
-     * without the pin GCC rematerialises its address and the function measured
-     * 0x8 short. */
+    /* FAKE: retail keeps the angle cell in $s0 across both scratchpad stores; without the pin GCC rematerialises its address and the function measured 0x8 short. */
     FAKE_REG(s32*, angle_cell, "s0");
     s32 velocity;
 

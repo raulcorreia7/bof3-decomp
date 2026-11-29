@@ -118,8 +118,7 @@ MATCH void func_801EF1D4(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
 
-/* Draws a full-screen semi-transparent glow quad: each corner takes its colour from the sines of two angles that
- * follow the effect counters 0x0C and 0x10, scaled by the effect tick. */
+/* Draws a full-screen semi-transparent glow quad. */
 MATCH void func_801EF330(void) {
     POLY_G4* prim;
     s32      tpage;

@@ -492,8 +492,7 @@ MATCH void func_801F0448(void) {
     table[D_801F28B4->mode]();
 }
 
-/* Start the magic064 ring at the active battler: a random angle, both radii at the effect ticker,
- * their speeds, and the centre at the battler screen point plus its facing offset. */
+/* Start the magic064 ring at the active battler. */
 /* func_801F04A0 */
 MATCH void BMagic_WeretigerStreakStart(void) {
     D_801F28B4->angle       = rand() & 0xFFF;
@@ -506,8 +505,6 @@ MATCH void BMagic_WeretigerStreakStart(void) {
     D_801F28B4->mode += 1;
 }
 
-/* Spread the magic064 ring: grow both radii by their speeds, raise the speeds by a quarter and
- * draw five spokes between the radii; past an outer radius of 448 the ring ends. */
 MATCH void func_801F05A4(void) {
     D_801F28B4->inner.fixed += D_801F28B4->inner_speed;
     D_801F28B4->outer.fixed += D_801F28B4->outer_speed;
@@ -644,8 +641,7 @@ MATCH void BMagic_WeretigerDrawSprite(u32 sprite, s32 blend, s32 color) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(SPRT));
 }
 
-/* Rebuild the field map view around the scroll target: clear the cell links, place the camera,
- * stream the cell rows the remainder has passed and project every cell of the grid. */
+/* Rebuild the field map view around the scroll target: clear the cell links, place the camera, stream the cell rows the remainder has passed and project every cell of the grid. */
 MATCH void func_801F103C(void) {
     AreaCell* cell;
     u16*      order;
@@ -701,8 +697,7 @@ MATCH void func_801F103C(void) {
     Area_BundleRunOpcodes();
 }
 
-/* Report the map cell the projected point lands on: out receives
- * the cell, or zero when the probe leaves the map or hits an empty cell. */
+/* Report the map cell the projected point lands on: out receives the cell, or zero when the probe leaves the map or hits an empty cell. */
 /* func_801F12B8 */
 MATCH void BMagic_ProjectCell(s32 px, s32 py, AreaCell* out) {
     u8* buffer;
@@ -715,7 +710,7 @@ MATCH void BMagic_ProjectCell(s32 px, s32 py, AreaCell* out) {
     y = g_AreaTileOriginY + px / 2 - py;
 
     if (x > 0) {
-        buffer = MEM_PTR(u8, 0x80104000u); /* the map bundle, include/area/area.h */
+        buffer = MEM_PTR(u8, 0x80104000u);
         width  = buffer[0];
         if (x < width - 1) {
             if (y > 0) {

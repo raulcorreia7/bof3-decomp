@@ -126,10 +126,7 @@ MATCH void BMagic_IceblastEnd(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
-/* Draws a six-row ring of semi-transparent gouraud line quads around the effect, eight steps per
- * turn: row r runs from radius 0x100 - 41r (plus the row table) at z -(72r + table) to the next row,
- * the last row closing to the centre. A quad lights once unk_09 passes 7r, 6 shades per step up to
- * 0x30, alternating its lit edge between odd and even steps. */
+/* Draws a six-row ring of semi-transparent gouraud line quads around the effect, eight steps per turn. */
 /* func_801EF1FC */
 MATCH void BMagic_IceblastDrawSpires(void) {
     LINE_G4* prim;
@@ -208,9 +205,7 @@ MATCH void BMagic_IceblastDrawSpires(void) {
     }
 }
 
-/* Draws the same six-row ring as BMagic_IceblastDrawSpires with semi-transparent gouraud quads: a quad lights
- * once unk_09 passes 8r and its row-r edge brightens 48 shades per frame up to 0xC0 for four frames,
- * then its edge on row r + 1 does the same. */
+/* Draws the same six-row ring as BMagic_IceblastDrawSpires with semi-transparent gouraud quads. */
 /* func_801EF804 */
 MATCH void BMagic_IceblastDrawSpiresInner(void) {
     POLY_G4* prim;
@@ -356,11 +351,7 @@ MATCH void BMagic_IceblastIceShardRun(void) {
     }
 }
 
-/* Draws 32 semi-transparent flat triangles on a ring around the effect, one per 1/32 turn: the ring
- * radius comes from the row table (row = param.unk_0B / 2) widened by the timer, or by unk_09 while the
- * timer is 0, and its z is lowered by 72 per row; each triangle turns and shrinks with unk_09 while
- * its z rises by 4 per unk_09, and once z passes 0 it is clamped there and the timer takes unk_09.
- * The blue is random. */
+/* Draws 32 semi-transparent flat triangles on a ring around the effect, one per 1/32 turn. */
 /* func_801F012C */
 MATCH void BMagic_IceblastIceShardDraw(void) {
     POLY_F3* prim;

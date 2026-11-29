@@ -1,9 +1,7 @@
 #ifndef BMAGIC_DRAW_FLICKER_RING_H
 #define BMAGIC_DRAW_FLICKER_RING_H
 
-/* Draws eight semi-transparent triangles in a ring round the effect's screen point, the radius flickering by up to
- * seven past four per counter tick; the centre colour is the counter times the three steps, the rim colour 1. A
- * statement macro: the member declares POLY_G3* prim, s32 i and s32 tpage. */
+/* Draws eight semi-transparent triangles in a ring round the effect's screen point, the radius flickering by up to seven past four per counter tick. */
 /* func_801F083C (magic097), func_801F00C4 (magic098) */
 #define BMAGIC_DRAW_FLICKER_RING(RED_STEP, GREEN_STEP, BLUE_STEP)                                                                                                                     \
     g_ScratchPad.cells.halves[0] = (rand() & 7) + SELF(PartyMember)->timer * 4;                                                                                                       \

@@ -4,9 +4,6 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-/* Draws seventeen steps of four projected POLY_G4 bands like func_801EF5C4 of magic097 with wider band offsets: each
- * step 0x40 deeper than the last, the bands swaying with the effect ticker, their radius jittering by jitter_mask and
- * their height by up to three. */
 /* func_801EF5D4 */
 MATCH void BMagic_LightningBoltDrawBand(s16 band_height, u16 radius, u16 jitter_mask) {
     POLY_G4* prim;
@@ -116,8 +113,7 @@ MATCH void BMagic_LightningBoltDrawBand(s16 band_height, u16 radius, u16 jitter_
     }
 }
 
-/* Draws the lightning bolt of the effect as LINE_G2 segments under one draw mode chosen by the graph type: the
- * longer-radius halfword copy of Effect_DrawBolt.h that sorts every segment into the cell of the effect position. */
+/* Draws the lightning bolt of the effect as LINE_G2 segments under one draw mode chosen by the graph type. */
 /* func_801EFE24 */
 MATCH void BMagic_LightningBoltDrawArcs(void) {
     LINE_G2* primitive;

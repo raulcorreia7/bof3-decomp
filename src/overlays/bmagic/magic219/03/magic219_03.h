@@ -5,8 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* The ring radius, a word at scratch 0x00: the effect view names only halfwords there, so the word goes through
- * the scratch math word view. */
+/* The ring radius, a word at scratch 0x00: the effect view names only halfwords there, so the word goes through the scratch math word view. */
 #define MAGIC219_RING_RADIUS g_ScratchPad.cells.words[0]
 /* The orbit angle, the word after it. */
 #define MAGIC219_ORBIT_ANGLE g_ScratchPad.cells.words[1]
