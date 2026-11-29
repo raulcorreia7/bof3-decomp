@@ -19,12 +19,13 @@ MATCH void func_801D0C48(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-MATCH void func_801D0CEC(void) {
+/* func_801D0CEC */
+MATCH void Scene_Scenario15FanGrow(void) {
     Actor* work = SELF(Actor);
 
     work->tint.bytes.rgb.r += 8;
     work->screen_x += 0x10;
-    func_801D1C1C(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, SELF(Actor)->tint.bytes.rgb.r);
+    Scene_Scenario15FanDrawTrail(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, SELF(Actor)->tint.bytes.rgb.r);
     GFX_DrawColorFan(&SELF(Actor)->pos.x.fixed, SELF(Actor)->screen_x, 2);
 
     if (TIMER_EXPIRED(SELF(Actor)->timer)) {
@@ -34,8 +35,9 @@ MATCH void func_801D0CEC(void) {
     }
 }
 
-MATCH void func_801D0DB0(void) {
-    func_801D1C1C(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, SELF(Actor)->tint.bytes.rgb.r);
+/* func_801D0DB0 */
+MATCH void Scene_Scenario15FanHold(void) {
+    Scene_Scenario15FanDrawTrail(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, SELF(Actor)->tint.bytes.rgb.r);
     GFX_DrawColorFan(&SELF(Actor)->pos.x.fixed, SELF(Actor)->screen_x, 2);
 
     if (TIMER_EXPIRED(SELF(Actor)->timer)) {
@@ -45,14 +47,15 @@ MATCH void func_801D0DB0(void) {
     }
 }
 
-MATCH void func_801D0E5C(void) {
+/* func_801D0E5C */
+MATCH void Scene_Scenario15FanPanelsIn(void) {
     SELF(Actor)->tint.bytes.rgb.g += 0x40;
     if ((s8)SELF(Actor)->tint.bytes.rgb.g != 0) {
-        func_801D1220((u8)SELF(Actor)->tint.bytes.rgb.g);
+        Scene_Scenario15FanDrawPanels((u8)SELF(Actor)->tint.bytes.rgb.g);
     } else {
-        func_801D1220(0xFF);
+        Scene_Scenario15FanDrawPanels(0xFF);
     }
-    func_801D1C1C(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, SELF(Actor)->tint.bytes.rgb.r);
+    Scene_Scenario15FanDrawTrail(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, SELF(Actor)->tint.bytes.rgb.r);
     GFX_DrawColorFan(&SELF(Actor)->pos.x.fixed, SELF(Actor)->screen_x, 2);
     if (TIMER_EXPIRED(SELF(Actor)->timer)) {
         SELF(Actor)->timer = 4;
@@ -60,10 +63,11 @@ MATCH void func_801D0E5C(void) {
     }
 }
 
-MATCH void func_801D0F44(void) {
+/* func_801D0F44 */
+MATCH void Scene_Scenario15FanPanelsOut(void) {
     SELF(Actor)->tint.bytes.rgb.g -= 0x40;
-    func_801D1220(SELF(Actor)->tint.bytes.rgb.g);
-    func_801D1C1C(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, SELF(Actor)->tint.bytes.rgb.r);
+    Scene_Scenario15FanDrawPanels(SELF(Actor)->tint.bytes.rgb.g);
+    Scene_Scenario15FanDrawTrail(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, SELF(Actor)->tint.bytes.rgb.r);
     GFX_DrawColorFan(&SELF(Actor)->pos.x.fixed, SELF(Actor)->screen_x, 2);
     func_801D1914(64);
 
@@ -73,8 +77,9 @@ MATCH void func_801D0F44(void) {
     }
 }
 
-MATCH void func_801D101C(void) {
-    func_801D1C1C(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, SELF(Actor)->tint.bytes.rgb.r);
+/* func_801D101C */
+MATCH void Scene_Scenario15FanBeams(void) {
+    Scene_Scenario15FanDrawTrail(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, SELF(Actor)->tint.bytes.rgb.r);
     GFX_DrawColorFan(&SELF(Actor)->pos.x.fixed, SELF(Actor)->screen_x, 2);
     func_801D1914(64);
 
@@ -85,14 +90,15 @@ MATCH void func_801D101C(void) {
     }
 }
 
-MATCH void func_801D10C4(void) {
+/* func_801D10C4 */
+MATCH void Scene_Scenario15FanShrink(void) {
     if ((s16)SELF(Actor)->screen_x > 0) {
         SELF(Actor)->screen_x -= 0x10;
     }
     if ((s8)SELF(Actor)->tint.bytes.rgb.r > 0) {
         SELF(Actor)->tint.bytes.rgb.r -= 8;
     }
-    func_801D1C1C(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, SELF(Actor)->tint.bytes.rgb.r);
+    Scene_Scenario15FanDrawTrail(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, SELF(Actor)->tint.bytes.rgb.r);
     GFX_DrawColorFan(&SELF(Actor)->pos.x.fixed, SELF(Actor)->screen_x, 2);
     func_801D1914(64);
 
@@ -111,7 +117,8 @@ MATCH void func_801D11B4(void) {
     }
 }
 
-MATCH void func_801D1220(s32 value) {
+/* func_801D1220 */
+MATCH void Scene_Scenario15FanDrawPanels(s32 value) {
     s32      front[3];
     s32      back[3];
     POLY_F4* prim;
@@ -155,7 +162,8 @@ MATCH void func_801D1220(s32 value) {
 }
 
 /* Draw a red line between two points with a fan at each end. */
-MATCH void func_801D1370(s32* first, s32* second, s16 width) {
+/* func_801D1370 */
+MATCH void Scene_Scenario15FanDrawBeam(s32* first, s32* second, s16 width) {
     LINE_F2* line;
     u16      size[2];
     u16      scale[2];
@@ -180,15 +188,16 @@ MATCH void func_801D1370(s32* first, s32* second, s16 width) {
     Game_ProjectWorldPoint(first, size, scale);
     angle1  = angle + ANGLE_90;
     radius1 = scale[0] + (g_FrameCount & 1);
-    func_801D1540(line->x0, line->y0, radius1, angle1);
+    Scene_Scenario15FanDrawBeamEnd(line->x0, line->y0, radius1, angle1);
     Game_ProjectWorldPoint(second, size, scale);
     angle2  = angle + ANGLE_270;
     radius2 = scale[0] + (g_FrameCount & 1);
-    func_801D1540(line->x1, line->y1, radius2, angle2);
-    func_801D1690(line->x0, line->y0, radius1, angle1, line->x1, line->y1, radius2, angle2);
+    Scene_Scenario15FanDrawBeamEnd(line->x1, line->y1, radius2, angle2);
+    Scene_Scenario15FanDrawBeamSides(line->x0, line->y0, radius1, angle1, line->x1, line->y1, radius2, angle2);
 }
 
-MATCH void func_801D1540(s32 x, s32 y, s16 radius, u16 angle) {
+/* func_801D1540 */
+MATCH void Scene_Scenario15FanDrawBeamEnd(s32 x, s32 y, s16 radius, u16 angle) {
     POLY_G3* prim;
     u8       i;
 
@@ -207,7 +216,8 @@ MATCH void func_801D1540(s32 x, s32 y, s16 radius, u16 angle) {
     } while (i < 8);
 }
 
-MATCH void func_801D1690(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
+/* func_801D1690 */
+MATCH void Scene_Scenario15FanDrawBeamSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
     POLY_G4* poly;
     poly = (POLY_G4*)g_GfxPrimCursor;
     SetPolyG4(poly);
@@ -235,19 +245,19 @@ MATCH void func_801D1914(s16 amount) {
 
     setVector(&start, TO_COORD(48) + COORD_HALF, TO_COORD(113) + COORD_HALF, TO_COORD(-768));
     setVector(&end, TO_COORD(48) + COORD_HALF, TO_COORD(113) + COORD_HALF, TO_COORD(-512));
-    func_801D1370(&start, &end, amount);
+    Scene_Scenario15FanDrawBeam(&start, &end, amount);
 
     setVector(&start, TO_COORD(48), TO_COORD(113) + COORD_HALF, TO_COORD(-384));
-    func_801D1370(&start, &end, amount);
+    Scene_Scenario15FanDrawBeam(&start, &end, amount);
 
     setVector(&end, TO_COORD(48), TO_COORD(113) + COORD_HALF, TO_COORD(-256));
-    func_801D1370(&start, &end, amount);
+    Scene_Scenario15FanDrawBeam(&start, &end, amount);
 
     setVector(&start, TO_COORD(48) + COORD_HALF, TO_COORD(113) + COORD_HALF, TO_COORD(-128));
-    func_801D1370(&start, &end, amount);
+    Scene_Scenario15FanDrawBeam(&start, &end, amount);
 
     setVector(&end, TO_COORD(48) + COORD_HALF, TO_COORD(113) + COORD_HALF, 0);
-    func_801D1370(&start, &end, amount);
+    Scene_Scenario15FanDrawBeam(&start, &end, amount);
 }
 
 /* func_801D1A20 */
@@ -255,7 +265,8 @@ MATCH void func_801D1914(s16 amount) {
 
 /* Two tinted slivers between the work position and its target, then eight
  * stepped segments along the span. */
-MATCH void func_801D1C1C(s32* from, s32* to, u8 level) {
+/* func_801D1C1C */
+MATCH void Scene_Scenario15FanDrawTrail(s32* from, s32* to, u8 level) {
     POLY_G4* prim;
     TILE_1*  segment;
     Vec3S32  current;

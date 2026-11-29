@@ -1,5 +1,16 @@
 ["emi/scenario/sce15ef0/00"]
 Scene_DispatchEntity = { addr = 0x801D0C04, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801D0C0C = { addr = 0x801D0C0C, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
+Scene_Scenario15FanGrow = { addr = 0x801D0CEC, type = "func", source = "Scenario 15 fan effect routine: Grow. Role read from the body, with the port's routine at the same address as evidence." }
+Scene_Scenario15FanHold = { addr = 0x801D0DB0, type = "func", source = "Scenario 15 fan effect routine: Hold. Role read from the body, with the port's routine at the same address as evidence." }
+Scene_Scenario15FanPanelsIn = { addr = 0x801D0E5C, type = "func", source = "Scenario 15 fan effect routine: PanelsIn. Role read from the body, with the port's routine at the same address as evidence." }
+Scene_Scenario15FanPanelsOut = { addr = 0x801D0F44, type = "func", source = "Scenario 15 fan effect routine: PanelsOut. Role read from the body, with the port's routine at the same address as evidence." }
+Scene_Scenario15FanBeams = { addr = 0x801D101C, type = "func", source = "Scenario 15 fan effect routine: Beams. Role read from the body, with the port's routine at the same address as evidence." }
+Scene_Scenario15FanShrink = { addr = 0x801D10C4, type = "func", source = "Scenario 15 fan effect routine: Shrink. Role read from the body, with the port's routine at the same address as evidence." }
+Scene_Scenario15FanDrawPanels = { addr = 0x801D1220, type = "func", source = "Scenario 15 fan effect routine: DrawPanels. Role read from the body, with the port's routine at the same address as evidence." }
+Scene_Scenario15FanDrawBeam = { addr = 0x801D1370, type = "func", source = "Scenario 15 fan effect routine: DrawBeam. Role read from the body, with the port's routine at the same address as evidence." }
+Scene_Scenario15FanDrawBeamEnd = { addr = 0x801D1540, type = "func", source = "Scenario 15 fan effect routine: DrawBeamEnd. Role read from the body, with the port's routine at the same address as evidence." }
+Scene_Scenario15FanDrawBeamSides = { addr = 0x801D1690, type = "func", source = "Scenario 15 fan effect routine: DrawBeamSides. Role read from the body, with the port's routine at the same address as evidence." }
 GFX_DrawColorFan = { addr = 0x801D1A20, type = "func", source = "Draws a ring of 32 semi-transparent triangles around a projected point, the radius the point projected at the given size plus the frame parity, the centre corner coloured by the low three bits of the flags; one body shared by sce15ef0 and area098." }
+Scene_Scenario15FanDrawTrail = { addr = 0x801D1C1C, type = "func", source = "Scenario 15 fan effect routine: DrawTrail. Role read from the body, with the port's routine at the same address as evidence." }
 g_SceneEntityDispatch = { addr = 0x801D1F88, source = "scenario entity dispatch table" }
