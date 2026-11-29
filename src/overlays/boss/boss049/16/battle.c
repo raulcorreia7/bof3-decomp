@@ -1,23 +1,69 @@
-/* boss049's code in link order: one translation unit for the whole .text run. */
+/* boss049: one unit, no object edge proven in the bytes; probable object edge at 0x800C18EC (data cluster). */
 #include "boss049_16.h"
 
-#include "func_800C1804.c"
+MATCH void func_800C1804(void) {
+    SYS_DISPATCH_TASK(D_800C1B30, 1, g_Self);
+}
+
 #include "overlays/boss/shared/Boss_InitEnemy2.h"
-#include "func_800C18AC.c"
-#include "func_800C18E4.c"
-#include "func_800C18EC.c"
-#include "func_800C18F4.c"
-#include "func_800C18FC.c"
+
+MATCH void func_800C18AC(s32 mode) {
+    D_800C1B60[(u8)mode]();
+}
+
+MATCH void func_800C18E4(void) {
+}
+
+MATCH void func_800C18EC(void) {
+}
+
+MATCH void func_800C18F4(void) {
+}
+
+MATCH void func_800C18FC(void) {
+    SYS_DISPATCH_TASK(D_800C1B6C, 1, g_Self);
+}
+
 #include "overlays/boss/shared/Boss_InitEnemy3.h"
-#include "func_800C19A4.c"
-#include "func_800C19DC.c"
-#include "func_800C19E4.c"
-#include "func_800C19EC.c"
+
+MATCH void func_800C19A4(s32 mode) {
+    D_800C1B9C[(u8)mode]();
+}
+
+MATCH void func_800C19DC(void) {
+}
+
+MATCH void func_800C19E4(void) {
+}
+
+MATCH void func_800C19EC(void) {
+}
+
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"
-#include "Boss_RunBattleEvent.c"
+
+MATCH u8 Boss_RunBattleEvent(u32 mode) {
+    return 0;
+}
+
 #include "overlays/boss/shared/Boss_ChooseBattleEnding.h"
-#include "Boss_EndBattle.c"
+
+MATCH void Boss_EndBattle(void) {
+}
+
 #include "overlays/boss/shared/Boss_InstallBattleHooks2.h"
-#include "Boss_RunBattleEvent2.c"
-#include "Boss_ChooseBattleEnding2.c"
-#include "Boss_EndBattle2.c"
+
+MATCH u8 Boss_RunBattleEvent2(u32 mode) {
+    return 0;
+}
+
+MATCH void Boss_ChooseBattleEnding2(void) {
+    if BATTLE_IS_VICTORY () {
+        g_ScenarioState.step = 10;
+        Battle_EndVictory();
+    } else {
+        Battle_EndDefeat();
+    }
+}
+
+MATCH void Boss_EndBattle2(void) {
+}

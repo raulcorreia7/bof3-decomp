@@ -1,15 +1,71 @@
-/* boss032's code in link order: one translation unit for the whole .text run. */
+/* boss032: one unit, no object edge proven in the bytes; probable object edge at 0x800C18AC (data cluster). */
 #include "boss032_16.h"
 
-#include "func_800C1804.c"
-#include "func_800C1848.c"
-#include "func_800C18AC.c"
-#include "func_800C18F0.c"
-#include "func_800C1978.c"
-#include "func_800C19B0.c"
-#include "func_800C19B8.c"
-#include "func_800C19C0.c"
+MATCH void func_800C1804(void) {
+    SYS_DISPATCH_TASK(D_800C1C40, 1, g_Self);
+}
+
+MATCH void func_800C1848(void) {
+    Boss_StartEnemyScriptAction(D_800C1C2C, func_800C1978, D_800C1C38);
+}
+
+MATCH void func_800C18AC(void) {
+    SYS_DISPATCH_TASK(D_800C1C70, 2, g_Self);
+}
+
+MATCH void func_800C18F0(void) {
+    Script_Request(0);
+    Script_AnimStepOnce();
+    Battle_DefeatEnemy();
+    g_BattleCurrentEnemy->turn.damage_flags.value |= BATTLER_DAMAGE_SKIP_ACTION_STEP;
+    SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
+    ACTOR_SET_MODE(3);
+    SELF(PartyMember)->header.step = 0;
+    SELF(PartyMember)->unk_03      = 0;
+}
+
+MATCH void func_800C1978(s32 mode) {
+    D_800C1C88[(u8)mode]();
+}
+
+MATCH void func_800C19B0(void) {
+}
+
+MATCH void func_800C19B8(void) {
+}
+
+MATCH void func_800C19C0(void) {
+}
+
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"
-#include "Boss_RunBattleEvent.c"
-#include "Boss_ChooseBattleEnding.c"
-#include "Boss_EndBattle.c"
+
+MATCH u8 Boss_RunBattleEvent(u32 mode) {
+    return 0;
+}
+
+MATCH void Boss_ChooseBattleEnding(void) {
+    u8* result;
+
+    if (g_Battle.outcome.result & BATTLE_RESULT_VICTORY) {
+        BOSS_SEND_PARTY_TO_ENDING_POSE(0)
+        BOSS_SEND_PARTY_TO_ENDING_POSE(1)
+        BOSS_SEND_PARTY_TO_ENDING_POSE(2)
+        result               = &g_Battle.outcome.result;
+        g_SndBGMId           = 0x6B;
+        g_ScenarioState.step = 0xE;
+        *result |= 8;
+        Battle_EndVictory();
+        return;
+    }
+    Battle_EndDefeat();
+}
+
+MATCH void Boss_EndBattle(void) {
+    volatile u8* entry;
+
+    Battle_ShowActorEntry(0);
+    entry          = func_800AC754(0);
+    g_CurrentActor = entry;
+    SELF_SET(entry);
+    Script_Select(0);
+}

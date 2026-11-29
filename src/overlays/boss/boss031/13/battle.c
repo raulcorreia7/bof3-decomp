@@ -1,15 +1,69 @@
-/* boss031's code in link order: one translation unit for the whole .text run. */
+/* boss031: one unit, no object edge proven in the bytes; probable object edge at 0x800C18A0 (data cluster). */
 #include "boss031_13.h"
 
-#include "func_800C1804.c"
-#include "func_800C1848.c"
-#include "func_800C18A0.c"
-#include "func_800C18E4.c"
-#include "func_800C1978.c"
-#include "func_800C19B0.c"
-#include "func_800C19B8.c"
-#include "func_800C19C0.c"
+MATCH void func_800C1804(void) {
+    SYS_DISPATCH_TASK(D_800C1ACC, 1, g_Self);
+}
+
+MATCH void func_800C1848(void) {
+    Boss_StartEnemyScript(D_800C1AB8, func_800C1978, D_800C1AC4);
+}
+
+MATCH void func_800C18A0(void) {
+    SYS_DISPATCH_TASK(D_800C1AFC, 2, g_Self);
+}
+
+MATCH void func_800C18E4(void) {
+    EnemyBattler* work;
+
+    Script_Request(1);
+    SELF(Actor)->mirror = 1;
+    Script_AnimStepOnce();
+    Battle_DefeatEnemy();
+    work = g_BattleCurrentEnemy;
+    work->turn.damage_flags.value |= BATTLER_DAMAGE_SKIP_ACTION_STEP;
+    SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
+    ACTOR_SET_MODE(3);
+    SELF(Actor)->header.step = 0;
+    SELF(Actor)->unk_03      = 0;
+}
+
+MATCH void func_800C1978(s32 mode) {
+    D_800C1B14[(u8)mode]();
+}
+
+MATCH void func_800C19B0(void) {
+}
+
+MATCH void func_800C19B8(void) {
+}
+
+MATCH void func_800C19C0(void) {
+}
+
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"
-#include "Boss_RunBattleEvent.c"
-#include "Boss_ChooseBattleEnding.c"
-#include "Boss_EndBattle.c"
+
+MATCH u8 Boss_RunBattleEvent(u32 mode) {
+    return 0;
+}
+
+MATCH void Boss_ChooseBattleEnding(void) {
+    if BATTLE_IS_VICTORY () {
+        g_ScenarioState.step = 0x14;
+        Battle_EndVictory();
+    } else {
+        g_Battle.outcome.options &= 0xBF;
+        Battle_EndDefeat();
+    }
+}
+
+MATCH void Boss_EndBattle(void) {
+    volatile u8* entry;
+
+    Battle_ShowActorEntry(0);
+    entry          = func_800AC754(0);
+    g_CurrentActor = entry;
+    SELF_SET(entry);
+    Script_Select(1);
+    SELF(Actor)->mirror = 1;
+}
