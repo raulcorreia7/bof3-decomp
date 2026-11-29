@@ -9,7 +9,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #include "overlays/plchar/shared/Char_ProbeFacingBlocked.h"
 CHAR_DEFINE_PROBE_FACING_BLOCKED(func_801CF184);
 
-MATCH void func_801CF328(void) {
+/* func_801CF328 */
+MATCH void PlChar_RunStep3(void) {
     SYS_DISPATCH_TASK(D_801CF620, 2, g_Self);
 }
 

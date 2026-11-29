@@ -6,7 +6,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801CE404(void) {
+/* func_801CE404 */
+MATCH void PlChar_RunStep(void) {
     D_801D0630[SELF(Actor)->header.step]();
 }
 
@@ -14,7 +15,8 @@ MATCH void func_801CE404(void) {
 
 #include "overlays/plchar/shared/func_801CE628.h"
 
-MATCH void func_801CE72C(void) {
+/* func_801CE72C */
+MATCH void PlChar_RunStep2(void) {
     SYS_DISPATCH_TASK(D_801D063C, 2, g_Self);
 }
 

@@ -7,7 +7,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/plchar/shared/PlChar_RunStepScriptGarr.h"
 
-MATCH void func_801CE610(void) {
+/* func_801CE610 */
+MATCH void PlChar_RunStep2(void) {
     SYS_DISPATCH_TASK(D_801CFEE8, 2, g_Self);
 }
 
@@ -27,7 +28,8 @@ MATCH void PlChar_RunGarrFieldTask(void) {
 
 #include "overlays/plchar/shared/PlChar_ProbeFacingFollower.h"
 
-MATCH void func_801CEBFC(void) {
+/* func_801CEBFC */
+MATCH void PlChar_RunStep3(void) {
     SYS_DISPATCH_TASK(D_801CFEF0, 2, g_Self);
 }
 

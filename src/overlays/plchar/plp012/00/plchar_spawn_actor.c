@@ -10,7 +10,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/plchar/shared/PlChar_ProbeFacingCell.h"
 
-MATCH void func_801CF12C(void) {
+/* func_801CF12C */
+MATCH void PlChar_RunStep3(void) {
     SYS_DISPATCH_TASK(D_801CFD98, 2, g_Self);
 }
 
@@ -18,7 +19,8 @@ MATCH void func_801CF12C(void) {
 
 #include "overlays/plchar/shared/PlChar_RunStepScript.h"
 
-MATCH void func_801CF338(void) {
+/* func_801CF338 */
+MATCH void PlChar_RunStep4(void) {
     SYS_DISPATCH_TASK(D_801CFDA4, 2, g_Self);
 }
 
@@ -31,7 +33,8 @@ MATCH void PlChar_StartSpawnedActorTurn(void) {
 
 #include "overlays/plchar/shared/PlChar_ClearModeIfSlotFree.h"
 
-MATCH void func_801CF500(void) {
+/* func_801CF500 */
+MATCH void PlChar_RunStep5(void) {
     SYS_DISPATCH_TASK(D_801CFDAC, 2, g_Self);
 }
 

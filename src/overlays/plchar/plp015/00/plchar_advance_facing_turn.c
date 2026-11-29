@@ -12,11 +12,13 @@ __asm__(".include \"include/match/macro.inc\"\n");
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801CF70C(void) {
+/* func_801CF70C */
+MATCH void PlChar_RunStep6(void) {
     SYS_DISPATCH_TASK(D_801CFBBC, 2, g_Self);
 }
 
-MATCH void func_801CF750(void) {
+/* func_801CF750 */
+MATCH void PlChar_StartFreeFacing(void) {
     CHAR_START_FREE_FACING;
 }
 

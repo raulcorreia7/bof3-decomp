@@ -7,7 +7,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/plchar/shared/PlChar_RunStepScriptGarr.h"
 
-MATCH void func_801CF70C(void) {
+/* func_801CF70C */
+MATCH void PlChar_RunStep6(void) {
     SYS_DISPATCH_TASK(D_801CFDB8, 2, g_Self);
 }
 

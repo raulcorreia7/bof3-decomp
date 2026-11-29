@@ -9,7 +9,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 /* func_801CF564 */
 #include "overlays/plchar/shared/PlChar_ProbeFacingClearance.h"
 
-MATCH void func_801CF6C8(void) {
+/* func_801CF6C8 */
+MATCH void PlChar_RunStep4(void) {
     SYS_DISPATCH_TASK(D_801D03EC, 2, g_Self);
 }
 

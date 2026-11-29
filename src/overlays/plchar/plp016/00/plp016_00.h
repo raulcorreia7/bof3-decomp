@@ -10,7 +10,7 @@
 #include "overlays/plchar/plchar.h"
 
 /* The image's map-cell probe, and whether its personal action plays the character's cue. */
-#define CHAR_CELL_PROBE              func_801CFD24
+#define CHAR_CELL_PROBE              PlChar_ProbeCellSpawnLinked
 #define CHAR_PERSONAL_ACTION_HAS_CUE 1
 
 /* The SE id multiplier of this image's rare spawn cue. */
@@ -32,7 +32,8 @@ extern Callback D_801D0684[];
 extern Callback D_801D0690[];
 extern Callback D_801D069C[];
 
-s32        func_801CFD24(s16 x, s16 y);
+/* func_801CFD24 */
+s32        PlChar_ProbeCellSpawnLinked(s16 x, s16 y);
 extern s32 func_801D02A0(void);
 
 /* func_801D0444 */
