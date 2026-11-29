@@ -45,7 +45,7 @@ void func_800C236C(u8 phase);
     SELF(PartyMember)->unk_5A = g_BattleEnemyBattlers[0].unk_5A
 
 /* One enemy kind's colour, from kind 8 up. */
-extern ColorRGB8 D_800C2640[];
-void             func_801D9DBC(s16 x, s16 y, u8 template_index, u16 packed_color, u8 semi_trans);
+extern RGBU8 D_800C2640[];
+void         func_801D9DBC(s16 x, s16 y, u8 template_index, u16 packed_color, u8 semi_trans);
 
 #endif

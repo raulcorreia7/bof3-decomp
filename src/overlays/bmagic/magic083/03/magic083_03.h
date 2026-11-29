@@ -39,8 +39,8 @@ extern u8 g_BMagicShieldGemLowerShades[][4][3];
 
 /* One RGB row per effect type, scaled by the effect timer. */
 /* D_801F0ED4 */
-extern u8 g_BMagicShieldDiscTints[][3];
+extern RGBU8 g_BMagicShieldDiscTints[];
 /* D_801F0EE0 */
-extern u8 g_BMagicShieldRingTints[][3];
+extern RGBU8 g_BMagicShieldRingTints[];
 
 #endif

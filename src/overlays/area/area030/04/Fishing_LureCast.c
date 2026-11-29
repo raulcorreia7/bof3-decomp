@@ -38,9 +38,9 @@ MATCH void Fishing_LureCast(void) {
     SELF(FishingState)->counter_48   = 1;
     SELF(FishingState)->flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
     SELF(FishingState)->saved_index = 0;
-    SELF(FishingState)->tint_5D     = 0;
-    SELF(FishingState)->tint_5E     = 0;
-    SELF(FishingState)->tint_5F     = 0;
+    SELF(FishingState)->tint.r      = 0;
+    SELF(FishingState)->tint.g      = 0;
+    SELF(FishingState)->tint.b      = 0;
     SELF(FishingState)->unk_60      = 0;
     SELF(FishingState)->unk_64      = 0;
     SELF(FishingState)->unk_68      = 0;

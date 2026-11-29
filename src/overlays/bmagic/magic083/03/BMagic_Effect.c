@@ -190,9 +190,9 @@ MATCH void BMagic_ShieldDrawDisc(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_09 * 5;
-    g_ScratchPad.cells.halves[4] = g_BMagicShieldDiscTints[SELF(PartyMember)->unk_04][0] * SELF(PartyMember)->unk_09;
-    g_ScratchPad.cells.halves[5] = g_BMagicShieldDiscTints[SELF(PartyMember)->unk_04][1] * SELF(PartyMember)->unk_09;
-    g_ScratchPad.cells.halves[6] = g_BMagicShieldDiscTints[SELF(PartyMember)->unk_04][2] * SELF(PartyMember)->unk_09;
+    g_ScratchPad.cells.halves[4] = g_BMagicShieldDiscTints[SELF(PartyMember)->unk_04].r * SELF(PartyMember)->unk_09;
+    g_ScratchPad.cells.halves[5] = g_BMagicShieldDiscTints[SELF(PartyMember)->unk_04].g * SELF(PartyMember)->unk_09;
+    g_ScratchPad.cells.halves[6] = g_BMagicShieldDiscTints[SELF(PartyMember)->unk_04].b * SELF(PartyMember)->unk_09;
     g_ScratchPadVectors[2].vx    = (u32)rsin(0) >> 5;
     g_ScratchPadVectors[2].vy    = (u32)rcos(0) >> 5;
     for (i = 1; i < 17; i++) {
@@ -226,9 +226,9 @@ MATCH void BMagic_ShieldDrawRing(void) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
-    g_ScratchPad.cells.halves[4] = g_BMagicShieldRingTints[SELF(PartyMember)->unk_04][0] * SELF(PartyMember)->unk_09;
-    g_ScratchPad.cells.halves[5] = g_BMagicShieldRingTints[SELF(PartyMember)->unk_04][1] * SELF(PartyMember)->unk_09;
-    g_ScratchPad.cells.halves[6] = g_BMagicShieldRingTints[SELF(PartyMember)->unk_04][2] * SELF(PartyMember)->unk_09;
+    g_ScratchPad.cells.halves[4] = g_BMagicShieldRingTints[SELF(PartyMember)->unk_04].r * SELF(PartyMember)->unk_09;
+    g_ScratchPad.cells.halves[5] = g_BMagicShieldRingTints[SELF(PartyMember)->unk_04].g * SELF(PartyMember)->unk_09;
+    g_ScratchPad.cells.halves[6] = g_BMagicShieldRingTints[SELF(PartyMember)->unk_04].b * SELF(PartyMember)->unk_09;
     g_ScratchPadVectors[1].vx    = (u32)rsin(0) >> 5;
     g_ScratchPadVectors[1].vy    = (u32)rcos(0) >> 5;
     g_ScratchPadVectors[3].vx    = (u32)rsin(0) >> 4;

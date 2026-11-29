@@ -28,15 +28,15 @@ MATCH void func_801D6A2C(void) {
         FishingState* retired;
 
         record            = SELF(FishingState);
-        record->tint_5D   = 0;
+        record->tint.r    = 0;
         retired           = SELF(FishingState);
         record->pos_x     = 0x6A;
         record->cursor_10 = 0x6A;
-        retired->tint_5E  = 0;
+        retired->tint.g   = 0;
     }
 
-    SELF(FishingState)->tint_5F = 0;
-    SELF(FishingState)->row_4B  = 0xFF;
+    SELF(FishingState)->tint.b = 0;
+    SELF(FishingState)->row_4B = 0xFF;
 
     {
         FishingState* record;

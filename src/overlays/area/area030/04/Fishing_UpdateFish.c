@@ -37,17 +37,17 @@ MATCH void Fishing_UpdateFish(void) {
             s16 value = record->bounce.half.key;
 
             if (value > 0) {
-                record->tint_5D = base;
+                record->tint.r = base;
             } else if (value < -0x200) {
-                record->tint_5D = 0;
+                record->tint.r = 0;
             } else {
-                record->tint_5D = base - value / 8;
+                record->tint.r = base - value / 8;
             }
         } else {
-            record->tint_5D = 0;
+            record->tint.r = 0;
         }
 
-        SELF(FishingState)->tint_5E = SELF(FishingState)->tint_5D;
-        SELF(FishingState)->tint_5F = SELF(FishingState)->tint_5D;
+        SELF(FishingState)->tint.g = SELF(FishingState)->tint.r;
+        SELF(FishingState)->tint.b = SELF(FishingState)->tint.r;
     }
 }

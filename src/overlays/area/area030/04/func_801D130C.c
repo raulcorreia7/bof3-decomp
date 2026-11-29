@@ -34,9 +34,9 @@ MATCH void func_801D130C(void) {
     SELF(FishingState)->flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     SELF(FishingState)->saved_value_27 = 0x7B;
     SELF(FishingState)->unk_5C         = 1;
-    SELF(FishingState)->tint_5D        = -0x40;
-    SELF(FishingState)->tint_5E        = -0x40;
-    SELF(FishingState)->tint_5F        = -0x40;
+    SELF(FishingState)->tint.r         = -0x40;
+    SELF(FishingState)->tint.g         = -0x40;
+    SELF(FishingState)->tint.b         = -0x40;
     state_work                         = SELF(FishingState);
     g_GfxPalettePending                = 1;
     state_work->sub_index              = (state_work->sub_index + 1);

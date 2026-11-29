@@ -26,13 +26,13 @@ void func_801F3124(u8* data);
 
 /* One of the six rising light records at AREA_WORK: five projected points, a colour and its step state. */
 typedef struct LightRow {
-    /* 0x00 */ DVECTOR*  points[5];
-    /* 0x14 */ ColorRGB8 color;
-    /* 0x17 */ u8        step;
-    /* 0x18 */ u8        active;
-    /* 0x19 */ u8        timer;
-    /* 0x1A */ u8        script; /* the script the record selects ten frames into its first fade */
-    /* 0x1B */ u8        unk_1B;
+    /* 0x00 */ DVECTOR* points[5];
+    /* 0x14 */ RGBU8    color;
+    /* 0x17 */ u8       step;
+    /* 0x18 */ u8       active;
+    /* 0x19 */ u8       timer;
+    /* 0x1A */ u8       script; /* the script the record selects ten frames into its first fade */
+    /* 0x1B */ u8       unk_1B;
 } LightRow;
 
 ASSERT_OFFSET(LightRow, color, 0x14);

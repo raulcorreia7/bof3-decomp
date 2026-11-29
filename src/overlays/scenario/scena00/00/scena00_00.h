@@ -76,7 +76,7 @@ typedef struct SceneEffect {
     u8             pad_40[0x14];
     u32            unk_54;
     u8             pad_58[0x5];
-    ColorRGB8      color;     /* +0x5D..0x5F: setRGB0 source, func_801F7134 and func_801F8BCC */
+    RGBU8          color;     /* +0x5D..0x5F: setRGB0 source, func_801F7134 and func_801F8BCC */
     /* 0x60 */ s32 projected; /* RotTransPers depth result */
     Angle3         angle;
 } SceneEffect;
@@ -105,7 +105,6 @@ ASSERT_OFFSET(Scene00OverlayHeader, unk_04, 0x04);
 ASSERT_SIZE(Scene00OverlayHeader, 8);
 
 /* The scenario line colour, copied from D_801F6C04 and passed to func_801F78EC by value. */
-typedef ColorRGB8 SceneLineColor;
 
 /* The shared table block at 0x801FC980..0x801FCA84, read through several
  * overlapping views: D_801FC980 and its sub-tables at +0x08, +0x1C, +0x2C
@@ -164,7 +163,7 @@ extern s16* volatile D_1F800010;
 extern u8                D_80145518[][4];
 extern s32               D_801468A4;
 extern u32               D_80147B28;
-extern SceneLineColor    D_801F6C04;
+extern RGBU8             D_801F6C04;
 extern Callback          D_801FC980[];
 extern Callback          D_801FC988[];
 extern Callback          D_801FC99C[];
@@ -192,7 +191,7 @@ void func_801F7350(void);
 void func_801F73A8(void);
 void func_801F7440(void);
 void func_801F7670(void);
-void func_801F78EC(volatile SceneLinePoint to, volatile SceneLinePoint from, SceneLineColor color);
+void func_801F78EC(volatile SceneLinePoint to, volatile SceneLinePoint from, RGBU8 color);
 void func_801F7A5C(void);
 void func_801F7B0C(void);
 void func_801F7B80(void);

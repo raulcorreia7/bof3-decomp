@@ -267,7 +267,7 @@ MATCH void func_801F74EC(void) {
     SceneLinePoint point;
     SceneLinePoint next;
     SceneLinePoint actor_point;
-    SceneLineColor color;
+    RGBU8          color;
     s16            stop;
 
     work                = SELF(SceneEffect);
@@ -312,7 +312,7 @@ MATCH void func_801F7670(void) {
     SceneLinePoint point;
     SceneLinePoint next;
     SceneLinePoint actor_point;
-    SceneLineColor color;
+    RGBU8          color;
     s16            stop;
 
     work                = SELF(SceneEffect);
@@ -373,7 +373,7 @@ MATCH void Scene_ClearActor(void) {
 /* Draws the scenario line between two transformed points with the given color and appends one
  * LINE_F2 primitive.
  */
-MATCH void func_801F78EC(volatile SceneLinePoint to, volatile SceneLinePoint from, SceneLineColor color) {
+MATCH void func_801F78EC(volatile SceneLinePoint to, volatile SceneLinePoint from, RGBU8 color) {
     LINE_F2* prim;
     SVECTOR  vec;
     long     p;

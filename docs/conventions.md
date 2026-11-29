@@ -219,13 +219,13 @@ One definition per thing, in its owning header; local to an image only when one 
 second reader moves a type up ([lowest scope wins](layout.md#lowest-scope-wins)). A game type is shared only
 when two or more subsystems store the same layout.
 
-| Type                                     | Holds                                                                             |
-| ---------------------------------------- | --------------------------------------------------------------------------------- |
-| `Pos2`, `Vec2U16`, `Vec3S32`, `Vec3S16`  | a position (s16, u16, s32, packed s16 triple); also `Vec2U8`, `Vec2S8`, `Vec2S32` |
-| `Offset2`, `Step2`, `Cell2`              | role typedefs: an s32 offset pair; a byte step per move; a map cell               |
-| `Coord2`, `Coord3`                       | 16.16 pairs and triples (`WorldPos` over `Coord3`)                                |
-| `ColorRGB8`, `ColorRGB16`, `ColorDelta8` | a colour by channel width; a signed colour shift                                  |
-| `Coord`                                  | a 16.16 coordinate                                                                |
+| Type                                    | Holds                                                                                                         |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `Pos2`, `Vec2U16`, `Vec3S32`, `Vec3S16` | a position (s16, u16, s32, packed s16 triple); also `Vec2U8`, `Vec2S8`, `Vec2S32`                             |
+| `Offset2`, `Step2`, `Cell2`             | role typedefs: an s32 offset pair; a byte step per move; a map cell                                           |
+| `Coord2`, `Coord3`                      | 16.16 pairs and triples (`WorldPos` over `Coord3`)                                                            |
+| `RGBU8`, `RGBS8`, `RGBU16`              | three colour channels r, g, b: unsigned bytes, signed bytes, unsigned halfwords; the use is the member's name |
+| `Coord`                                 | a 16.16 coordinate                                                                                            |
 
 The shared fundamentals are defined once in `include/common/geometry.h`, `include/common/color.h` and `include/common/fixed.h`. Local types with a proven
 matching layout use the shared type and member names; a recurring role is a typedef over one

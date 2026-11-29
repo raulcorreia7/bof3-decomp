@@ -48,7 +48,7 @@ ASSERT_SIZE(PaletteOwner, 0x29);
 typedef struct PaletteFade {
     u8            flags;      /* PaletteFadeFlags */
     u8            saved_byte; /* the target byte at +0x27, restored on free */
-    ColorDelta8   offset;
+    RGBS8         offset;
     u8            table_index;
     u8            cell_index; /* the free palette cell GFX_PaletteMarkCells assigned */
     u8            unk_07;

@@ -48,13 +48,13 @@ MATCH void Fishing_LureFloat(void) {
     SELF(FishingState)->unk_5C = 0;
     if (SELF(FishingState)->bounce.half.key > 0) {
         SELF(FishingState)->flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
-        SELF(FishingState)->tint_5D = 0;
+        SELF(FishingState)->tint.r = 0;
     } else {
         SELF(FishingState)->flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     }
-    SELF(FishingState)->tint_5E = SELF(FishingState)->tint_5D;
-    SELF(FishingState)->tint_5F = SELF(FishingState)->tint_5D;
-    cursor                      = SELF(FishingState)->cursor_10;
+    SELF(FishingState)->tint.g = SELF(FishingState)->tint.r;
+    SELF(FishingState)->tint.b = SELF(FishingState)->tint.r;
+    cursor                     = SELF(FishingState)->cursor_10;
     if (cursor > 0) {
         Script_Request(2);
     } else if (cursor < 0) {

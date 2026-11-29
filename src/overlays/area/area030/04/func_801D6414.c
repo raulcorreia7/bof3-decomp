@@ -18,14 +18,14 @@ MATCH void func_801D6414(void) {
     record             = SELF(FishingState);
     record->counter_48 = 2;
 
-    center           = SELF(FishingState);
-    center->tint_5D  = 0;
-    retired          = SELF(FishingState);
-    center->unk_40   = 0x8000;
-    center->unk_44   = 0x8000;
-    retired->tint_5E = 0;
+    center          = SELF(FishingState);
+    center->tint.r  = 0;
+    retired         = SELF(FishingState);
+    center->unk_40  = 0x8000;
+    center->unk_44  = 0x8000;
+    retired->tint.g = 0;
 
-    SELF(FishingState)->tint_5F = 0;
+    SELF(FishingState)->tint.b = 0;
 
     tail        = SELF(FishingState);
     tail->timer = 0x40;
