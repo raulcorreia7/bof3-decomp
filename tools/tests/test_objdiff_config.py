@@ -266,3 +266,25 @@ def test_sdk_tail_coverage_keeps_the_adjacent_function(
     if size != 0x8C or body != COMPILED_BODY:
         expected.insert(0, f"{image}/func_801787FC")
     assert [unit["name"] for unit in units] == expected
+
+
+def test_a_match_marker_scored_under_100_is_a_disagreement(tmp_path: Path) -> None:
+    """The published count is the functions scored at 100%; each MATCH marker must be one."""
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "a.c").write_text(
+        "MATCH void f(void) {}\nMATCH void g(void) {}\n"
+    )
+    unit = {
+        "name": "img/a",
+        "metadata": {"progress_categories": ["game"], "source_path": "a.c"},
+        "functions": [
+            {"name": "f", "fuzzy_match_percent": 100.0},
+            {"name": "g", "fuzzy_match_percent": 90.9},
+        ],
+    }
+    (found,) = objdiff_config.disagreements(tmp_path, {"units": [unit]})
+    assert "img/a: 2 MATCH" in found
+    assert "1 at 100%" in found
+    assert "below 100%: g" in found
+    unit["functions"][1]["fuzzy_match_percent"] = 100.0
+    assert objdiff_config.disagreements(tmp_path, {"units": [unit]}) == []

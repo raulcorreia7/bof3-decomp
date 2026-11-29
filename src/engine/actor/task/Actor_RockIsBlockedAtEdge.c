@@ -14,7 +14,7 @@ MATCH s32 Actor_RockIsBlockedAtEdge(void) {
     switch (work->direction) {
         case FACING_UP:
             if ((((u32)y >> 15) & 0x1) == 0) {
-                hi = y >> 16;
+                hi = FIX_INT(y);
                 y &= HALF_MASK;
                 hi -= 1;
                 y |= hi << 0x10;
@@ -22,7 +22,7 @@ MATCH s32 Actor_RockIsBlockedAtEdge(void) {
             break;
         case FACING_RIGHT:
             if ((((u32)x >> 15) & 0x1) != 0) {
-                hi = x >> 16;
+                hi = FIX_INT(x);
                 x &= HALF_MASK;
                 hi += 1;
                 x |= hi << 0x10;
@@ -30,7 +30,7 @@ MATCH s32 Actor_RockIsBlockedAtEdge(void) {
             break;
         case FACING_DOWN:
             if ((((u32)y >> 15) & 0x1) != 0) {
-                hi = y >> 16;
+                hi = FIX_INT(y);
                 y &= HALF_MASK;
                 hi += 1;
                 y |= hi << 0x10;
@@ -38,7 +38,7 @@ MATCH s32 Actor_RockIsBlockedAtEdge(void) {
             break;
         case FACING_LEFT:
             if ((((u32)x >> 15) & 0x1) == 0) {
-                hi = x >> 16;
+                hi = FIX_INT(x);
                 x &= HALF_MASK;
                 hi -= 1;
                 x |= hi << 0x10;

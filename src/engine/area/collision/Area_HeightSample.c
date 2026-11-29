@@ -35,8 +35,8 @@ MATCH s16 Area_HeightSample(s32 x, s32 y) {
     /* kept: the bundle address is a constant in a register, not the g_AreaMapBundle symbol. */
     bundle  = (u8*)MAP_BUNDLE_BASE;
     width   = *bundle;
-    whole_x = x >> 16;
-    whole_y = y >> 16;
+    whole_x = FIX_INT(x);
+    whole_y = FIX_INT(y);
     outside = (u32)whole_x >> 31;
     outside |= whole_x >= width;
     outside |= (u32)whole_y >> 31;
@@ -45,9 +45,9 @@ MATCH s16 Area_HeightSample(s32 x, s32 y) {
         return 0;
     }
     y &= ~0x7FFF;
-    row_start = (y >> 16) * width;
+    row_start = FIX_INT(y) * width;
     x &= ~0x7FFF;
-    column        = x >> 16;
+    column        = FIX_INT(x);
     column_offset = column * 4;
     row_cells     = row_start * 4 + (MAP_BUNDLE_BASE + 0x30);
     cell          = (u32*)(column_offset + row_cells);

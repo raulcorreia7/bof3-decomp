@@ -7,8 +7,8 @@ MATCH u8 func_801F3CF0(s32 x, s32 y) {
     if (g_GameCellType == 2) {
         if (SYS_TestFlag(g_SceneEventFlags, 115) == 0) {
             g_ScratchPad.cells.bytes[0] = 0;
-            cx                          = x >> 16;
-            cy                          = y >> 16;
+            cx                          = FIX_INT(x);
+            cy                          = FIX_INT(y);
             if ((Area_CellGetCode(cx, cy) & BYTE_MASK) == 0x89) {
                 g_ScratchPad.cells.bytes[0] += 1;
             }
@@ -18,12 +18,12 @@ MATCH u8 func_801F3CF0(s32 x, s32 y) {
                 }
             }
             if ((y & HALF_MASK) != 0) {
-                if ((Area_CellGetCode(x >> 16, (s16)((y >> 16) + 1)) & BYTE_MASK) == 0x89) {
+                if ((Area_CellGetCode(FIX_INT(x), (s16)(FIX_INT(y) + 1)) & BYTE_MASK) == 0x89) {
                     g_ScratchPad.cells.bytes[0] += 1;
                 }
             }
             if ((x & HALF_MASK) != 0 && (y & HALF_MASK) != 0) {
-                if ((Area_CellGetCode((s16)((x >> 16) + 1), (s16)((y >> 16) + 1)) & BYTE_MASK) == 0x89) {
+                if ((Area_CellGetCode((s16)(FIX_INT(x) + 1), (s16)(FIX_INT(y) + 1)) & BYTE_MASK) == 0x89) {
                     g_ScratchPad.cells.bytes[0] += 1;
                 }
             }

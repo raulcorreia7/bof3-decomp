@@ -374,6 +374,8 @@ each unit it demotes. A listed unit can still be byte-exact in `check`, when the
 the C object spell one address differently (a symbol against a literal). `check-<image>` stays the
 verdict.
 
+The published match count is the functions whose compiled bytes equal retail's. `report` fails and lists the units where the number of `MATCH` markers differs from the functions scored 100%; the split assembly bounds a function, so a symbol inside a function's last bytes needs `alias = true` and a `size` on the function's row.
+
 A source holding a `NON_MATCHING` draft is compared from its draft object, compiled with
 `-DNON_MATCHING`, so the report carries the draft's fuzzy percent. The smallest open game unit of
 every image, ordered by code bytes:

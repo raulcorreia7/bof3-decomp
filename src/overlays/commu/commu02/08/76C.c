@@ -1223,7 +1223,7 @@ MATCH void func_801D4F88(s32 x, s32 y, s32 show_values) {
         draw_y = y << 16;
         draw_x = x;
         do {
-            func_801D2CF8((s16)draw_x, draw_y >> 16, D_801DB080.bytes[i]);
+            func_801D2CF8((s16)draw_x, FIX_INT(draw_y), D_801DB080.bytes[i]);
             draw_x += 0x20;
             i++;
         } while (i < 3);
@@ -1232,7 +1232,7 @@ MATCH void func_801D4F88(s32 x, s32 y, s32 show_values) {
         draw_y = y << 16;
         draw_x = x;
         do {
-            func_801D2CF8((s16)draw_x, draw_y >> 16, 0xFF);
+            func_801D2CF8((s16)draw_x, FIX_INT(draw_y), 0xFF);
             draw_x += 0x20;
             i++;
         } while (i < 3);
@@ -2198,7 +2198,7 @@ MATCH void func_801D8058(s32 left, s32 top) {
     UI_WindowDraw(base_x, y, 172, 26, UI_WINDOW_OPEN_TOP_LEFT, g_WindowStyle);
     i      = 0;
     grid_x = x << 16;
-    func_801D7EF0(grid_x >> 16, y);
+    func_801D7EF0(FIX_INT(grid_x), y);
     count = Fairy_CountFairies() & BYTE_MASK;
     if (count > 0) {
         y_fixed = (y + 9) << 16;
