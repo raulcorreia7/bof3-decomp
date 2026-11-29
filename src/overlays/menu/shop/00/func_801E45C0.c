@@ -15,6 +15,7 @@ MATCH void func_801E45C0(MenuPanelTask* task) {
     s32 enabled;
     s32 rows;
 
+    /* The list shows nine rows at a time. */
     rows    = 9;
     first   = 0x7F;
     current = 0x7F;

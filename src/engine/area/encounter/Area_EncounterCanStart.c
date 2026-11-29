@@ -53,6 +53,7 @@ MATCH s32 Area_EncounterCanStart(void) {
     }
     rec   = SELF(Actor);
     value = rec->pos.y.fixed;
+    /* x holds the step count, then the x sum. */
     x     = rec->timer;
     dy    = rec->vel.y * x;
     x     = rec->pos.x.fixed + rec->vel.x * x;
