@@ -31,7 +31,7 @@
 
 #include "types.h"
 #include "common/fixed.h"
-#include "common/vector.h"
+#include "common/geometry.h"
 #include "psx/mem.h"
 #include "sys/scratchpad.h"
 #include "psx/psyq.h"

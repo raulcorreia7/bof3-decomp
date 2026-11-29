@@ -4,7 +4,7 @@
 #include "types.h"
 #include "sys/task.h"
 #include "common/fixed.h"
-#include "common/vector.h"
+#include "common/geometry.h"
 
 /* Counts, row sizes and array lengths of the fixed game tables, in the units
  * the loaders use. The loaders and the menu/party code index these; the record

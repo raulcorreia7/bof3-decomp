@@ -1,7 +1,7 @@
 #ifndef MENU_PANEL_H
 #define MENU_PANEL_H
 
-#include "common/vector.h"
+#include "common/geometry.h"
 #include "gfx/prim.h"
 #include "psx/psyq.h"
 #include "types.h"

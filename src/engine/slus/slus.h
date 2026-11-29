@@ -6,7 +6,7 @@
  * state, the window state and the data symbols its units share. The shared
  * subsystem headers own the cross-image names; only this executable includes
  * this file. */
-#include "common/vector.h"
+#include "common/geometry.h"
 #include "game.h"
 #include "sys/cd.h"
 #include "sys/exe.h"

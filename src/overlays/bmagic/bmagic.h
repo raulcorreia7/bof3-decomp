@@ -1,7 +1,7 @@
 #ifndef BMAGIC_FAMILY_H
 #define BMAGIC_FAMILY_H
 
-#include "common/vector.h"
+#include "common/geometry.h"
 #include "sys/scratchpad.h"
 #include "game.h"
 #include "gfx/prim.h"

@@ -13,7 +13,7 @@
 #include "shared.h"
 
 #include "game/character.h"
-#include "common/vector.h"
+#include "common/geometry.h"
 #include "audio/bgm.h"
 #include "menu/gameui.h"
 #include <string.h>

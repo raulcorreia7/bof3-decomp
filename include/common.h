@@ -5,7 +5,7 @@
 #include "common/util.h"
 #include "common/callback.h"
 #include "common/fixed.h"
-#include "common/vector.h"
+#include "common/geometry.h"
 
 #include "psx/psyq.h"
 #include "psx/mem.h"
