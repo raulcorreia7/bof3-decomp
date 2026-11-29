@@ -39,36 +39,36 @@ NON_MATCHING void func_801EED0C(void) {
     i     = 0;
     speed = 0x80;
     for (; i < 8; i++) {
-        slot                                    = BMagic_AllocEffect();
-        BMAGIC_EFFECT_SLOTS[slot].target.party  = g_Self;
-        BMAGIC_EFFECT_SLOTS[slot].header.mode   = 0;
-        BMAGIC_EFFECT_SLOTS[slot].arg.unk_09    = i << 3;
-        BMAGIC_EFFECT_SLOTS[slot].unk_0B        = 3;
-        BMAGIC_EFFECT_SLOTS[slot].unk_0C        = speed;
-        *(s32*)BMAGIC_EFFECT_SLOTS[slot].pad_14 = 0x800000;
+        slot                                   = BMagic_AllocEffect();
+        BMAGIC_EFFECT_SLOTS[slot].target.party = g_Self;
+        BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
+        BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = i << 3;
+        BMAGIC_EFFECT_SLOTS[slot].unk_0B       = 3;
+        BMAGIC_EFFECT_SLOTS[slot].unk_0C       = speed;
+        BMAGIC_EFFECT_SLOTS[slot].unk_14       = 0x800000;
         SELF(PartyMember)->param.unk_0B++;
     }
     speed = 0xC0;
     for (i = 0, phase = 2; i < 8; i++, phase += 8) {
-        slot                                    = BMagic_AllocEffect();
-        BMAGIC_EFFECT_SLOTS[slot].target.party  = g_Self;
-        BMAGIC_EFFECT_SLOTS[slot].header.mode   = 0;
-        BMAGIC_EFFECT_SLOTS[slot].arg.unk_09    = phase;
-        BMAGIC_EFFECT_SLOTS[slot].unk_0B        = 2;
-        BMAGIC_EFFECT_SLOTS[slot].unk_0C        = speed;
-        work                                    = SELF(PartyMember);
-        *(s32*)BMAGIC_EFFECT_SLOTS[slot].pad_14 = 0x400000;
+        slot                                   = BMagic_AllocEffect();
+        BMAGIC_EFFECT_SLOTS[slot].target.party = g_Self;
+        BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
+        BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = phase;
+        BMAGIC_EFFECT_SLOTS[slot].unk_0B       = 2;
+        BMAGIC_EFFECT_SLOTS[slot].unk_0C       = speed;
+        work                                   = SELF(PartyMember);
+        BMAGIC_EFFECT_SLOTS[slot].unk_14       = 0x400000;
         work->param.unk_0B++;
     }
     speed = 0x100;
     for (i = 0, phase = 4; i < 8; i++, phase += 8) {
-        slot                                    = BMagic_AllocEffect();
-        BMAGIC_EFFECT_SLOTS[slot].target.party  = g_Self;
-        BMAGIC_EFFECT_SLOTS[slot].header.mode   = 0;
-        BMAGIC_EFFECT_SLOTS[slot].arg.unk_09    = phase;
-        BMAGIC_EFFECT_SLOTS[slot].unk_0B        = 1;
-        BMAGIC_EFFECT_SLOTS[slot].unk_0C        = speed;
-        *(s32*)BMAGIC_EFFECT_SLOTS[slot].pad_14 = 0;
+        slot                                   = BMagic_AllocEffect();
+        BMAGIC_EFFECT_SLOTS[slot].target.party = g_Self;
+        BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
+        BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = phase;
+        BMAGIC_EFFECT_SLOTS[slot].unk_0B       = 1;
+        BMAGIC_EFFECT_SLOTS[slot].unk_0C       = speed;
+        BMAGIC_EFFECT_SLOTS[slot].unk_14       = 0;
         SELF(PartyMember)->param.unk_0B++;
     }
 
