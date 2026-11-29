@@ -12,7 +12,6 @@
 /* FAKE: the callers pass and read the cost as s32, the width the real prototype (u8) lacks. */
 #define Char_AbilityGetCost ((s32 (*)(s32, s32, s32))Char_AbilityGetCost)
 
-extern u8  D_80148339;
 extern u8  D_8014835F;
 extern u8  D_80148361;
 extern s16 D_80148388;
@@ -22,15 +21,10 @@ extern u8  D_80148654;
 #define g_ScenarioState (*(struct ScenarioState*)&g_ScenarioState)
 
 extern s8   D_80144DE4;
-extern u8   D_80144DF3;
-extern u8   D_80144DF4;
 extern char g_MenuStatFormat[];
 extern char g_MenuExperienceFormat[];
 extern char g_MenuExperienceBlank[];
 extern char g_MenuZennyFormat[];
-extern u8   D_80144DF5;
-extern u8   D_80144DF6;
-extern u8   D_80144DF7;
 extern s8   D_80148511;
 extern u8   D_80148656;
 extern s8   D_80148658;
@@ -178,6 +172,5 @@ extern char D_801D0C24[];
 extern char D_801D0C2C[];
 extern u8   D_801D8780[];
 extern u8   D_801D8EE0[];
-extern s32  D_801D8F0C[];
 
 #endif

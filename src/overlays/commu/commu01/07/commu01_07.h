@@ -61,10 +61,8 @@ ASSERT_OFFSET(CommuTypeRows, first, 0x0);
 ASSERT_OFFSET(CommuTypeRows, count, 0x1);
 ASSERT_SIZE(CommuTypeRows, 0x2);
 
-extern u16            D_80010000[];
 extern s8             D_801455C2;
 extern u8             D_801455C4;
-extern u8             D_801455C9[];
 /* The commu request slot run's byte columns: the type grid line, the cursor box
  * row and the byte the commit clears, each at the run's eight-byte row stride. */
 extern u8             D_801457A9[][8];

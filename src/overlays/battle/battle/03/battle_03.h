@@ -143,7 +143,6 @@ extern BattleSelection g_BattleSelections[];
 /* D_80143F00 */
 extern volatile u8     D_80145F18[];
 extern u8              D_80145F20[];
-extern u8              D_80145F22[];
 /* One-field views of the same records: the party records (stride 0x140) and the
  * enemy records (stride 0x118), each anchored at the field the retail symbol
  * names. */
@@ -151,12 +150,8 @@ extern u8              D_80145FB1;
 extern u8              D_80145FB2[];
 /* FAKE: func_801D4B38 and Battle_GetActionLock only match with the flags cell as its own volatile word. */
 extern volatile u32    D_80145FB8[][80];
-extern u8              D_80145FC6;
-extern u8              D_80145FC7;
-extern u8              D_80145FC9;
 extern u8              D_80145FCC[];
 extern u8              D_801462F6[];
-extern u8              D_80146308; /* UI oscillator byte */
 extern u8              D_80146364[];
 extern u16             D_80146388;
 /* The active record's 0x118 result cells. */
@@ -337,7 +332,6 @@ extern u8               s_BattlePartialPartyTargetWeights[3][2];
 /* D_801EB39C */
 extern u8               s_BattleFullPartyTargetWeights[6][3];
 extern Callback         D_801EB3B0[];
-extern s32              D_801EB3DC;
 extern Callback         D_801EB3E4[];
 extern Callback         D_801EB3EC[];
 extern Callback         D_801EB3F4[];
@@ -357,7 +351,6 @@ extern u8               s_BattleBattlerStepIds[];
  * type and step (Battle_StartPoseActor). */
 extern u8               D_801EB4A4[];
 extern u8               D_801EB4B0[];
-extern s32              D_801EB4BF;
 extern u16              D_801EB4C8;
 extern u16              D_801EB4CC;
 extern s32              D_801EB4D0;
@@ -368,7 +361,6 @@ extern BattleRank       D_801EB550[];
 extern PartyMember      s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT]; /* Alternate local work entries. */
 extern u8               D_801EB6D0[];
 extern u8               D_801EBF04;
-extern s32              D_801EBFA0;
 extern BattleEffect* volatile D_801EC2E0;
 extern u8  D_801EC2E4;
 /* kept: the overlays disagree on the sign of the defense word here, and func_801DFCB4's evasion update moves its code through the typed member. */

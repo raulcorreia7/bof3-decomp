@@ -387,7 +387,6 @@ extern EMIDecodeContext   D_800327A0[];
 extern u8                 D_800E3800;
 
 extern u8                    D_80142CC0[];
-extern u8                    D_80142CE0[];
 /* D_80143740 */
 extern u32                   g_AreaCellPackets[];
 /* SLUS-only state: overlays declare these addresses with their own views, so
@@ -448,7 +447,6 @@ extern u8                    g_EmiStreamState;
 /* D_80146498 */
 extern u8                    g_EmiSyncResult[];
 extern volatile u8           g_EmiRingStates[];
-extern s32                   D_80146518[];
 extern u32                   g_EmiSlotSectors[];
 extern EMIBank               g_EmiBanks[SND_BANK_COUNT];
 /* D_80146780 */

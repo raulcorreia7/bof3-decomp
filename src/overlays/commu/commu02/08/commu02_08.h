@@ -105,7 +105,6 @@ extern const u8* D_801DB038[];
 extern const u8* volatile D_801DB054;
 extern u8  D_801DB058[][5];
 extern s32 D_801DB07C;
-extern u8  D_801DB07F;
 
 /* The overlay's scratch bytes: the Numbers row, the fairy name, and the words each category already gave. */
 typedef union Commu02Scratch {

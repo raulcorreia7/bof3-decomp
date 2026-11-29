@@ -191,9 +191,6 @@ typedef enum FrontendFlags {
     FRONTEND_FLAG_FORCE_STEP      = 1 << 8,
 } FrontendFlags;
 
-extern s32 D_80143B4C;
-extern s32 D_80143B50;
-
 /* The request code that field code writes to g_GameStateIndex. */
 typedef enum GameRequest {
     GAME_REQUEST_IDLE         = 0,
@@ -295,14 +292,7 @@ extern u8           D_8014832C;
 extern u8           g_AreaGridActorCount;
 /* D_8014832E */
 extern u8           g_AreaDrawFlags;
-extern u8           D_8014833D;
-extern u8           D_8014833E;
-extern u8           D_8014833F;
-extern u16          D_80148344;
-extern u16          D_80148346;
-extern u8           D_80148354;
 extern u8           D_80148357;
-extern u8           D_8014835D;
 extern u8           D_80148379;
 extern u8           D_8014837A;
 extern u8           D_8014839D;
@@ -312,22 +302,12 @@ extern u16          D_801483A2;
 extern u8           D_801483A6;
 extern u8           D_801483A8;
 extern u8           D_801483A9;
-extern u8           D_801483C1;
-extern u8           D_801483C2;
 /* D_801483C3 */
 extern volatile u8  g_BattleMessageState;
 extern u16          D_801483C4;
 extern u16          D_801483C6;
 extern u8           D_801483CA;
-extern u8           D_801483CC;
 extern u8           D_801483CD;
-extern u8           D_80148408;
-extern u8           D_80148409;
-extern u8           D_8014840A;
-extern u8           D_8014840B;
-extern u16          D_8014840C;
-extern u16          D_8014840E;
-extern u8           D_8014842C;
 /* The SPU has 24 voices; the sound system has 7 SEP/VAB slots. */
 #define SND_VOICE_COUNT 24
 #define SND_SLOT_COUNT  7

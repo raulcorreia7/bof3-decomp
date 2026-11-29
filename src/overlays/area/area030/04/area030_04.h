@@ -328,9 +328,6 @@ extern u8                    D_800F724D;
 extern u8                    D_800F724E;
 extern u8                    D_800F724F;
 extern u8                    D_8014403D;
-extern u8                    D_801440B1;
-extern s32                   D_801440BC;
-extern s32                   D_801440C8;
 extern u8                    D_80144124;
 extern u8                    D_80144125;
 extern u8                    D_8014412A;
@@ -343,30 +340,16 @@ extern u8                    D_80144216;
 extern s32                   D_8014421C;
 /* The bite window's screen centre, a whole and a byte view of the same halfword. */
 extern s16                   D_8014423C;
-extern u8                    D_80144288;
-extern u8                    D_8014428A;
-extern u8                    D_8014428B;
 /* The rod and lure panel cursor rows, their row counts and the lure page offset. */
 extern s32                   D_8014428C;
-extern s32                   D_80144290;
-extern s32                   D_80144298;
-extern s32                   D_8014429C;
 extern u16                   D_801442AC;
 /* The accessory slot the rod and the lure panel select. */
 extern s16                   D_801442B6;
-extern u16                   D_801442B8;
-extern s16                   D_801442BA;
-extern u16                   D_801442BC;
 extern u16                   D_801442BE;
 extern u8                    D_801454EC[];
 extern s32                   D_80145EC4;
 extern u8                    D_80145EDA;
-extern s32                   D_80145EE0;
-extern s32                   D_80145EE4;
 extern u16                   D_80145EE8;
-extern u16                   D_80145EEA;
-extern s32                   D_80146892;
-extern s32                   D_80146898;
 extern FishingSelectionState D_801468A4[];
 extern u8                    D_80146918[];
 /* D_80181AC0 */

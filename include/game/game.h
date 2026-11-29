@@ -267,7 +267,6 @@ extern u16                D_801C8384[28];
 /* D_801C8404 */
 extern u8                 s_EntityRouteIndices[8][4];
 extern u16                g_ActorFacingAngles[8];
-extern u16                D_801C842A[];
 extern Callback           D_801C8434[2];
 extern Callback           D_801C843C[2];
 /* D_801C8444 */
@@ -302,7 +301,6 @@ extern u8                 s_ItemIconIds[12];
 extern u8                 s_RouteStepScratch[32];
 /* D_801CD08C */
 extern s8                 s_EntityPlacementOffsets[32];
-extern s8                 D_801CD08D[];
 /* D_801CD0AC */
 extern Callback           g_PartyLeaderModeRoutines[15];
 extern Callback           D_801CD0E8[3];

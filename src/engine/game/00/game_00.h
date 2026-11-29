@@ -327,15 +327,9 @@ extern u32               D_80145EDC; /* 0x80145EDC */
 extern u8                D_80145F00; /* 0x80145F00 */
 extern u16               D_80145FB8; /* 0x80145FB8 */
 extern u8                D_80145FD1;
-extern u8                D_80145FD6;
 extern u8                D_80145FDB;
-extern u8                D_80146111;
-extern u8                D_80146119;
 extern u8                D_8014611B;
-extern s32               D_8014611C;
-extern s32               D_80146120;
 extern s32               D_80146144;
-extern s32               D_80146148;
 extern volatile u8       D_80146256;
 extern u8                D_80146260;
 extern u8                D_80146261;
