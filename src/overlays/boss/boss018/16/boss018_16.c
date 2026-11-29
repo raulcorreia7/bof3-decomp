@@ -222,7 +222,7 @@ MATCH u8 Boss_RunBattleEvent(u32 mode) {
 }
 
 MATCH void Boss_ChooseBattleEnding(void) {
-    s8 var_v0_2;
+    s8 next_step;
 
     if (!(g_Battle.outcome.result & BATTLE_RESULT_VICTORY)) {
         goto block_4;
@@ -249,13 +249,13 @@ block_7:
     goto block_11;
 block_8:
     Boss_SetCharacterId();
-    var_v0_2 = 0x3A;
+    next_step = 0x3A;
     goto block_10;
 block_9:
     Boss_SetCharacterId();
-    var_v0_2 = 0x1C;
+    next_step = 0x1C;
 block_10:
-    g_ScenarioState.step = var_v0_2;
+    g_ScenarioState.step = next_step;
     Battle_EndToArea();
 block_11:
     D_801FD702 = D_801EB7DC;
@@ -286,7 +286,7 @@ MATCH u8 Boss_RunBattleEvent2(u32 mode) {
 }
 
 MATCH void Boss_ChooseBattleEnding2(void) {
-    s8 var_v0_2;
+    s8 next_step;
 
     if (!(g_Battle.outcome.result & BATTLE_RESULT_VICTORY)) {
         goto block_4;
@@ -313,13 +313,13 @@ block_7:
     goto block_11;
 block_8:
     Boss_SetCharacterId();
-    var_v0_2 = 0x3A;
+    next_step = 0x3A;
     goto block_10;
 block_9:
     Boss_SetCharacterId();
-    var_v0_2 = 0x1C;
+    next_step = 0x1C;
 block_10:
-    g_ScenarioState.step = var_v0_2;
+    g_ScenarioState.step = next_step;
     Battle_EndToArea();
 block_11:
     D_801FD702 = D_801EB7DC;
