@@ -1,3 +1,4 @@
+/* area030: one source file; the bytes show no boundary inside this image. */
 #include "area030_05.h"
 
 /* D_800F71F0 */

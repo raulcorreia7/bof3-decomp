@@ -1,0 +1,23 @@
+/* area036: one source file; the bytes show no boundary inside this image. */
+#include "area036_13.h"
+
+#include "area/map.h"
+
+MATCH void Area_EnterWyndiaTeleporter(void) {
+    Game_RequestAreaChange(AREA_ID_WYNDIA_BASEMENT_TELEPORTER, TO_COORD(70), TO_COORD(52), AREA_ENTRY_MAP_LOADING | FACING_UP);
+}
+
+#include "overlays/area/shared/Actor_RunAreaStep.h"
+
+/* func_801F2C64 */
+MATCH s32 Area_TestStepTrigger(s32 x, s32 y) {
+    return Area_StepIntoTrigger(x, y, 0x23);
+}
+
+MATCH void func_801F2D18(void) {
+    SYS_DISPATCH_BYTE(D_801F3304, SELF(Actor)->header.mode);
+}
+
+#include "overlays/area/shared/Actor_SnapToGround.h"
+#include "overlays/area/shared/Area_DrawLinkedLightPillar.h"
+#include "overlays/area/shared/Area_DrawLightPillar.h"
