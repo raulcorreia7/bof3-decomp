@@ -24,7 +24,7 @@ MATCH u8 func_801F4380(s32 x, s32 y) {
         for (j = 0; j < g_PartySize; j++) {
             ahead_x = g_Game.members[j].pos.x.fixed + g_Game.members[j].unk_0C * g_Game.members[j].unk_09;
             ahead_y = g_Game.members[j].pos.y.fixed + g_Game.members[j].unk_10 * g_Game.members[j].unk_09;
-            if ((u16)((ahead_y >> 16) - D_801F4AB4[D_801F4A84[i].type].y) < 2 && (u16)((ahead_x >> 16) - D_801F4AB4[D_801F4A84[i].type].x) < 2) {
+            if ((u16)(FIX_INT(ahead_y) - D_801F4AB4[D_801F4A84[i].type].y) < 2 && (u16)(FIX_INT(ahead_x) - D_801F4AB4[D_801F4A84[i].type].x) < 2) {
                 Game_SetScriptActive();
                 g_SceneEventMode = 0x29;
                 g_SceneEventStep = 0xA;

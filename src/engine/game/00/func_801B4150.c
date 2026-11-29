@@ -28,7 +28,7 @@ MATCH s32 func_801B4150(void) {
         s32 step = SELF(Actor)->voice_flags.scene_flag + 2;
         x        = SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[dir].x * step;
         y        = SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[dir].y * step;
-        if ((Area_CellGetCode((x >> 16), (y >> 16)) & BYTE_MASK) != 0x30) {
+        if ((Area_CellGetCode(FIX_INT(x), FIX_INT(y)) & BYTE_MASK) != 0x30) {
             dir = SELF(Actor)->direction;
             x   = SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[dir].x;
             y   = SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[dir].y;

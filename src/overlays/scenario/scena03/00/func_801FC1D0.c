@@ -258,7 +258,7 @@ MATCH s8 func_801FCB4C(s32 entry_x, s32 entry_y) {
         if (entry_x != TO_COORD(10) + COORD_HALF) {
             return 0;
         }
-        if (((entry_y >> 16) - 36) >= 2U) {
+        if ((FIX_INT(entry_y) - 36) >= 2U) {
             return 0;
         }
         g_ScriptVars[1]          = 1;
@@ -266,7 +266,7 @@ MATCH s8 func_801FCB4C(s32 entry_x, s32 entry_y) {
         g_ScenarioState.step     = 5;
         return Scene_ShowMessage(MSG_SCENA03_012);
     }
-    if (g_GameCellType == 3 && entry_y == TO_COORD(11) + COORD_HALF && ((entry_x >> 16) - 5) < 2U) {
+    if (g_GameCellType == 3 && entry_y == TO_COORD(11) + COORD_HALF && (FIX_INT(entry_x) - 5) < 2U) {
         if (SYS_TestFlag(g_SceneFlags, 0x1C) == 0) {
             Game_SetScriptActive();
             g_ScenarioState.step     = 0xF;
@@ -293,7 +293,7 @@ MATCH s32 func_801FCCDC(s32 x, s32 y) {
 MATCH s8 func_801FCD1C(s32 x, s32 y) {
     if (SYS_TestFlag(g_SceneFlags, 30) == 0) {
         if (y == TO_COORD(73)) {
-            if (((x >> 16) - 14) < 4U) {
+            if ((FIX_INT(x) - 14) < 4U) {
                 Game_SetScriptActive();
                 g_ScenarioState.state_04 = 8;
                 g_ScenarioState.step     = 2;

@@ -29,38 +29,38 @@ MATCH void func_801FB414(void) {
 }
 
 MATCH s32 func_801FB464(s32 x, s32 y) {
-    if (LOHU(g_GameAreaId) == AREA_ID_STEEL_BEACH_FREIGHTER && g_GameCellType == 1 && SYS_TestFlag(g_SceneFlags, 14) == 0 && x == TO_COORD(66) + COORD_HALF && (u32)((y >> 16) - 58) < 2U) {
+    if (LOHU(g_GameAreaId) == AREA_ID_STEEL_BEACH_FREIGHTER && g_GameCellType == 1 && SYS_TestFlag(g_SceneFlags, 14) == 0 && x == TO_COORD(66) + COORD_HALF && (u32)(FIX_INT(y) - 58) < 2U) {
         Game_SetScriptActive();
         g_ScenarioState.state_04 = 4;
         g_ScenarioState.step     = 20;
         return 1;
     }
-    if (LOHU(g_GameAreaId) == AREA_ID_RELAY_POINT_A_PORTAL && g_GameCellType == 4 && SYS_TestFlag(g_SceneFlags, 15) == 0 && (u32)((x >> 16) - 54) < 3U && (u32)((y >> 16) - 50) < 4U &&
+    if (LOHU(g_GameAreaId) == AREA_ID_RELAY_POINT_A_PORTAL && g_GameCellType == 4 && SYS_TestFlag(g_SceneFlags, 15) == 0 && (u32)(FIX_INT(x) - 54) < 3U && (u32)(FIX_INT(y) - 50) < 4U &&
         g_Game.members[0].facing != 0 && (u32)(g_Game.members[0].facing - 6) >= 2U) {
         Game_SetScriptActive();
         g_ScenarioState.state_04 = 4;
         g_ScenarioState.step     = 0;
         return 1;
     }
-    if (LOHU(g_GameAreaId) == AREA_ID_STEEL_GRAVE && g_GameCellType == 0 && x == TO_COORD(3) + COORD_HALF && (u32)((y >> 16) - 6) < 3U) {
+    if (LOHU(g_GameAreaId) == AREA_ID_STEEL_GRAVE && g_GameCellType == 0 && x == TO_COORD(3) + COORD_HALF && (u32)(FIX_INT(y) - 6) < 3U) {
         SYS_SetFlag(g_SceneFlags, 6);
     }
     if (LOHU(g_GameAreaId) == AREA_ID_DRAGNIER_SURFACE) {
         if (g_GameCellType == 0) {
-            if (SYS_TestFlag(g_SceneFlags, 20) == 0 && x == TO_COORD(59) + COORD_HALF && (u32)((y >> 16) - 31) < 4U) {
+            if (SYS_TestFlag(g_SceneFlags, 20) == 0 && x == TO_COORD(59) + COORD_HALF && (u32)(FIX_INT(y) - 31) < 4U) {
                 Game_SetScriptActive();
                 g_ScenarioState.state_04 = 6;
                 g_ScenarioState.step     = 20;
                 return 1;
             }
-            if (SYS_TestFlag(g_SceneFlags, 29) != 0 && SYS_TestFlag(g_SceneFlags, 30) == 0 && x == TO_COORD(59) + COORD_HALF && (u32)((y >> 16) - 31) < 4U) {
+            if (SYS_TestFlag(g_SceneFlags, 29) != 0 && SYS_TestFlag(g_SceneFlags, 30) == 0 && x == TO_COORD(59) + COORD_HALF && (u32)(FIX_INT(y) - 31) < 4U) {
                 Game_SetScriptActive();
                 g_ScenarioState.state_04 = 8;
                 g_ScenarioState.step     = 5;
                 return 1;
             }
         }
-        if (g_GameCellType == 1 && SYS_TestFlag(g_SceneFlags, 17) == 0 && x == TO_COORD(66) + COORD_HALF && (u32)((y >> 16) - 100) < 3U) {
+        if (g_GameCellType == 1 && SYS_TestFlag(g_SceneFlags, 17) == 0 && x == TO_COORD(66) + COORD_HALF && (u32)(FIX_INT(y) - 100) < 3U) {
             Game_SetScriptActive();
             g_ScenarioState.state_04 = 6;
             g_ScenarioState.step     = 0;
@@ -68,7 +68,7 @@ MATCH s32 func_801FB464(s32 x, s32 y) {
         }
     }
     if (LOHU(g_GameAreaId) == AREA_ID_DRAGNIER_ELDER_FIGHT) {
-        if (g_GameCellType == 2 && (x >> 16) == 0x25 && (u32)((y >> 16) - 0x1D) < 2U) {
+        if (g_GameCellType == 2 && FIX_INT(x) == 0x25 && (u32)(FIX_INT(y) - 0x1D) < 2U) {
             g_ScratchPad.cells.bytes[0] = D_80145E98;
             if (((u8)(D_80145E98 - 6) < 2U) || (D_80145E98 == 0)) {
                 if (SYS_TestFlag(g_SceneFlags, 0x1B) == 0) {
@@ -100,7 +100,7 @@ MATCH s32 func_801FB464(s32 x, s32 y) {
             }
         }
     }
-    if (LOHU(g_GameAreaId) == AREA_ID_COLONY_OUTSIDE && SYS_TestFlag(g_SceneEventFlags, 45) != 0 && SYS_TestFlag(g_SceneFlags, 11) == 0 && (u32)((x >> 16) - 10) < 2U && (u32)((y >> 16) - 98) < 3U &&
+    if (LOHU(g_GameAreaId) == AREA_ID_COLONY_OUTSIDE && SYS_TestFlag(g_SceneEventFlags, 45) != 0 && SYS_TestFlag(g_SceneFlags, 11) == 0 && (u32)(FIX_INT(x) - 10) < 2U && (u32)(FIX_INT(y) - 98) < 3U &&
         (g_Game.members[0].facing == 0 || (u32)(g_Game.members[0].facing - 6) < 2U)) {
         g_ScriptVars[0] = 0;
         Scene_SetupParty(9);
@@ -108,13 +108,13 @@ MATCH s32 func_801FB464(s32 x, s32 y) {
         g_ScenarioState.step     = 20;
         return 1;
     }
-    if (LOHU(g_GameAreaId) == AREA_ID_KOMBINAT_WORLD_MAP && x == TO_COORD(20) + COORD_HALF && (u32)((y >> 16) - 18) < 9U) {
+    if (LOHU(g_GameAreaId) == AREA_ID_KOMBINAT_WORLD_MAP && x == TO_COORD(20) + COORD_HALF && (u32)(FIX_INT(y) - 18) < 9U) {
         Game_SetScriptActive();
         g_ScenarioState.state_04 = 8;
         g_ScenarioState.step     = 4;
         return 1;
     }
-    if (LOHU(g_GameAreaId) == AREA_ID_KOMBINAT && g_GameCellType == 0 && SYS_TestFlag(g_SceneFlags, 2) == 0 && x == TO_COORD(2) + COORD_HALF && (u32)((y >> 16) - 48) < 2U) {
+    if (LOHU(g_GameAreaId) == AREA_ID_KOMBINAT && g_GameCellType == 0 && SYS_TestFlag(g_SceneFlags, 2) == 0 && x == TO_COORD(2) + COORD_HALF && (u32)(FIX_INT(y) - 48) < 2U) {
         Game_SetScriptActive();
         g_ScenarioState.state_04 = 2;
         g_ScenarioState.step     = 0;
@@ -124,7 +124,7 @@ MATCH s32 func_801FB464(s32 x, s32 y) {
 }
 
 MATCH s32 func_801FBA34(s32 x, s32 y) {
-    if (LOHU(g_GameAreaId) == 0x8F && g_GameCellType == 0 && SYS_TestFlag(g_SceneFlags, 0x1C) != 0 && SYS_TestFlag(g_SceneFlags, 0x1D) == 0 && (x >> 16) == 0x2E && (u32)((y >> 16) - 0x1F) < 4U) {
+    if (LOHU(g_GameAreaId) == 0x8F && g_GameCellType == 0 && SYS_TestFlag(g_SceneFlags, 0x1C) != 0 && SYS_TestFlag(g_SceneFlags, 0x1D) == 0 && FIX_INT(x) == 0x2E && (u32)(FIX_INT(y) - 0x1F) < 4U) {
         Game_SetScriptActive();
         g_ScenarioState.state_04 = 8;
         g_ScenarioState.step     = 0;
@@ -139,10 +139,10 @@ MATCH s32 func_801FBA34(s32 x, s32 y) {
     if (SYS_TestFlag(g_SceneFlags, 0xA) != 0) {
         return 0;
     }
-    if ((u32)((x >> 16) - 0x40) >= 2U) {
+    if ((u32)(FIX_INT(x) - 0x40) >= 2U) {
         return 0;
     }
-    if ((y >> 16) != 0x6A) {
+    if (FIX_INT(y) != 0x6A) {
         return 0;
     }
     SYS_SetFlag(g_SceneFlags, 0xA);

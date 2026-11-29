@@ -476,8 +476,8 @@ MATCH void func_801F8034(s32 x, s32 y, s32 depth, s32 size, u32 tag) {
     s32  count;
     s32  addend;
 
-    index = (x >> 16) - g_AreaTileOriginX;
-    value = (y >> 16) - g_AreaTileOriginY;
+    index = FIX_INT(x) - g_AreaTileOriginX;
+    value = FIX_INT(y) - g_AreaTileOriginY;
     if (x & HALF_MASK) {
         value += 1;
     }

@@ -40,8 +40,8 @@ MATCH void PlChar_RunPersonalAction(void) {
                     g_Actors[hit].interaction_flags |= ACTOR_INTERACTION_PENDING;
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 11));
                 }
-                cell_x = x >> 16;
-                cell_y = y >> 16;
+                cell_x = FIX_INT(x);
+                cell_y = FIX_INT(y);
                 hit    = CHAR_CELL_PROBE(cell_x, cell_y);
                 if ((hit & BYTE_MASK) == 0) {
                     if ((x & HALF_MASK) != 0) {

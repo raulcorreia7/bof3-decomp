@@ -33,7 +33,7 @@ MATCH s32 func_801F9DB4(s32 x, s32 y) {
 /* Momo Tower first floor: start the scripted event for the cell the party steps on, from its facing and the scene flags. */
 MATCH s8 func_801F9DF4(s32 x, s32 y) {
     if (SYS_TestFlag(g_SceneFlags, 2) == 0) {
-        if (((x >> 16) - 0x57) < 4U && ((y >> 16) - 0x13) < 3U) {
+        if ((FIX_INT(x) - 0x57) < 4U && (FIX_INT(y) - 0x13) < 3U) {
             g_ScratchPad.cells.bytes[0] = g_Game.members[0].facing;
             if ((u8)(g_ScratchPad.cells.bytes[0] - 5) >= 2U && g_ScratchPad.cells.bytes[0] != 4) {
                 Game_SetScriptActive();
@@ -48,7 +48,7 @@ MATCH s8 func_801F9DF4(s32 x, s32 y) {
         return 0;
     }
     if (SYS_TestFlag(g_SceneFlags, 3) == 0) {
-        if (((x >> 16) - 0x57) < 4U && ((y >> 16) - 0xB) < 6U) {
+        if ((FIX_INT(x) - 0x57) < 4U && (FIX_INT(y) - 0xB) < 6U) {
             g_ScratchPad.cells.bytes[0] = g_Game.members[0].facing;
             if ((u8)(g_ScratchPad.cells.bytes[0] - 5) >= 2U && g_ScratchPad.cells.bytes[0] != 4) {
                 g_ScenarioState.state_04 = 1;
@@ -56,14 +56,14 @@ MATCH s8 func_801F9DF4(s32 x, s32 y) {
                 return Scene_ShowMessage(MSG_SCENA04_002);
             }
         }
-        if (((y >> 16) - 0x18) < 2U && x == TO_COORD_HALF(77)) {
+        if ((FIX_INT(y) - 0x18) < 2U && x == TO_COORD_HALF(77)) {
             g_ScenarioState.state_04 = 1;
             g_ScenarioState.step     = 0;
             return Scene_ShowMessage(MSG_SCENA04_003);
         }
         return 0;
     }
-    if (SYS_TestFlag(g_SceneFlags, 7) == 0 && ((x >> 16) - 0x1F) < 3U && y == TO_COORD_HALF(36)) {
+    if (SYS_TestFlag(g_SceneFlags, 7) == 0 && (FIX_INT(x) - 0x1F) < 3U && y == TO_COORD_HALF(36)) {
         g_ScenarioState.state_04 = 1;
         g_ScenarioState.step     = 0;
         return Scene_ShowMessage(MSG_SCENA04_038);

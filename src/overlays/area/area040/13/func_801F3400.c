@@ -25,8 +25,8 @@ MATCH s32 func_801F3400(s32 x, s32 y) {
         return 0;
     }
     func_801F369C();
-    test_x = x >> 16;
-    test_y = y >> 16;
+    test_x = FIX_INT(x);
+    test_y = FIX_INT(y);
     if ((u32)(test_x - 0x94) < 4U && (u32)(test_y - 0x20) < 4U) {
         cell_x = test_x;
         cell_y = test_y;

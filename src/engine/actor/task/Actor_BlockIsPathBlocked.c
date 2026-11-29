@@ -22,8 +22,8 @@ MATCH bool Actor_BlockIsPathBlocked(s32 point_x, s32 point_y) {
     }
     x &= 0xFFFF0000;
     y &= 0xFFFF0000;
-    xi = (s16)(x >> 16);
-    yi = (y >> 16);
+    xi = (s16)FIX_INT(x);
+    yi = FIX_INT(y);
     if (Actor_BlockIsCellSolid(xi, yi) & BYTE_MASK) {
         return true;
     }

@@ -23,12 +23,12 @@ MATCH void func_801F46AC(void) {
                 highest = height;
             }
             col++;
-            hi = x >> 16;
+            hi = FIX_INT(x);
             x &= 65535;
             x |= (hi + 1) << 16;
         } while (col < 4);
         row++;
-        hi = y >> 16;
+        hi = FIX_INT(y);
         y &= 65535;
         y |= (hi + 1) << 16;
     } while (row < 2);
