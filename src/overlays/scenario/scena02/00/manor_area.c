@@ -1,4 +1,4 @@
-/* scena02: one object of the overlay link; its role is not known yet. */
+/* scena02: manor area. */
 #include "scena02_00.h"
 #include "area/map.h"
 

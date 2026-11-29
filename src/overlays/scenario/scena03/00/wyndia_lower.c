@@ -1,4 +1,4 @@
-/* scena03: one object of the overlay link; its role is not known yet. */
+/* scena03: wyndia lower. */
 #include "scena03_00.h"
 #include "area/map.h"
 
