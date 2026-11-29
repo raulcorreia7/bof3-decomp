@@ -12,11 +12,13 @@ __asm__(".include \"include/match/macro.inc\"\n");
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801CEE08(void) {
+/* func_801CEE08 */
+MATCH void PlChar_RunAnimation(void) {
     Script_AnimStepLoop();
 }
 
-MATCH void func_801CEE28(void) {
+/* func_801CEE28 */
+MATCH void PlChar_RunStep4(void) {
     SYS_DISPATCH_TASK(D_801D09A8, 2, g_Self);
 }
 

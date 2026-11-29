@@ -1,0 +1,129 @@
+/* The screen slide, zoom and HUD banner routines shared by the area overlays. */
+#include "area152_13.h"
+
+#include "overlays/area/shared/WorldMap_SelectKeyScript.h"
+
+MATCH void func_801F2FB0(void) {
+    Actor* scratch;
+    s32    i;
+    u32    key;
+    u8     state;
+    u8     next_step;
+    s32    full_scale;
+
+    WORLD_MAP_SELECT_KEY_SCRIPT(D_801F4C3C);
+}
+
+/* func_801F30E8 */
+MATCH void Area_WidenActor(void) {
+    u8* scratch;
+    u8* check;
+
+    Actor_SetScreenOrigin();
+
+    scratch = SELF(u8);
+    scratch[0x09] -= 1;
+
+    check = SELF(u8);
+    *(s32*)(scratch + 0x40) += 0x2000;
+
+    if (check[0x09] == 0) {
+        check[0x48]              = 0;
+        SELF(Actor)->header.mode = 3;
+    }
+
+    Area_AddActor();
+}
+
+#include "overlays/area/shared/Area_RequestRestartOnEntryChange.h"
+
+MATCH void func_801F3224(void) {
+    u8* scratch;
+    u8* check;
+
+    Actor_SetScreenOrigin();
+
+    scratch = SELF(u8);
+    scratch[0x09] -= 1;
+
+    check = SELF(u8);
+    *(s32*)(scratch + 0x40) -= 0x2000;
+
+    if (check[0x09] == 0) {
+        if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
+            Actor_Clear();
+            return;
+        }
+        check[0x48]              = 0;
+        SELF(Actor)->header.mode = 1;
+        return;
+    }
+
+    Area_AddActor();
+}
+
+#include "overlays/area/shared/Actor_SetScreenOrigin.h"
+
+MATCH void func_801F32E0(void) {
+    SYS_DISPATCH_BYTE(D_801F4C48 + 0x124, SELF(Actor)->header.mode);
+}
+
+#include "overlays/area/shared/Actor_NextStep.h"
+
+MATCH void func_801F3364(void) {
+    func_801F338C();
+    func_801F3550();
+}
+
+MATCH void func_801F338C(void) {
+    SYS_DISPATCH_BYTE(D_801F4C48 + 0x12C, SELF(Actor)->header.step);
+}
+
+#include "overlays/area/shared/Actor_SlideScreenLeft.h"
+
+#include "overlays/area/shared/Actor_SlideScreenX.h"
+
+#include "overlays/area/shared/Area_Update.h"
+
+#include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
+
+MATCH void func_801F3550(void) {
+    SYS_DISPATCH_BYTE(D_801F4C48 + 0x13C, SELF(Actor)->unk_03);
+}
+
+#include "overlays/area/shared/Actor_SetScreenBottom.h"
+
+/* func_801F3614 */
+MATCH void Area_RaiseHUDBanner(void) {
+    Actor* scratch;
+
+    scratch = SELF(Actor);
+    scratch->screen_y -= 0xA;
+    if (scratch->screen_y < 0xC9) {
+        scratch->unk_03++;
+    }
+
+    if (D_801454F2 != 0 && SELF(Actor)->param.unk_0B != 0) {
+        goto force;
+    }
+    if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+        goto force;
+    }
+    if (GAME_SCRIPT_ACTIVE() == 0) {
+        goto done;
+    }
+force:
+    SELF(Actor)->unk_03 = 3;
+done:
+    Area_DrawHUDBanner(92, SELF(Actor)->screen_y);
+}
+
+#include "overlays/area/shared/Area_CountHUDBannerHold.h"
+
+#include "overlays/area/shared/Area_StepHUDBannerDown.h"
+
+#include "overlays/area/shared/Area_DrawHUDSprite.h"
+
+#include "overlays/area/shared/Area_DrawHUD.h"
+
+#include "overlays/area/shared/Area_DrawGradientDiamond.h"

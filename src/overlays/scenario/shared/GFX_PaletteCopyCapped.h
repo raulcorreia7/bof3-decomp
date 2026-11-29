@@ -31,8 +31,7 @@ MATCH void GFX_PaletteCopyCapped(u32 intensity) {
             merged  = scratch | value;
             packed  = merged;
         }
-        /* The write target is g_GraphicsPaletteDst; the raw base keeps one
-         * materialization, which the symbol macro does not reproduce. */
+        /* The write target is g_GraphicsPaletteDst; the raw base keeps one materialization, which the symbol macro does not reproduce. */
         scratch      = AREA_PALETTE_WORK;
         value        = dst_offset + scratch;
         *(u16*)value = (u16)packed;

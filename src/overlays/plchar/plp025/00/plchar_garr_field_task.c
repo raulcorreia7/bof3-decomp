@@ -10,7 +10,8 @@ MATCH void PlChar_RunStepScript(void) {
     CHAR_RUN_STEP_SCRIPT(CHARACTER_FACING_AWAY, CHARACTER_FACING_BACK);
 }
 
-MATCH void func_801CF338(void) {
+/* func_801CF338 */
+MATCH void PlChar_RunStep4(void) {
     SYS_DISPATCH_TASK(D_801CFFCC, 2, g_Self);
 }
 
@@ -31,7 +32,8 @@ MATCH void PlChar_RunGarrFieldTask(void) {
 
 #include "overlays/plchar/shared/PlChar_ProbeFacingFollower.h"
 
-MATCH void func_801CF924(void) {
+/* func_801CF924 */
+MATCH void PlChar_RunStep5(void) {
     SYS_DISPATCH_TASK(D_801CFFD4, 2, g_Self);
 }
 

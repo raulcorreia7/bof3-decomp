@@ -146,9 +146,7 @@ MATCH void Scene_DaunaMineAdultPart3Run(void) {
     }
 }
 
-/* Scene angle interpolation: turns the scene angle g_AreaCameraAngle.vz to `degrees`,
- * spreading the turn over `duration` times the route's base frame count;
- * returns nonzero until it completes. */
+/* Scene angle interpolation. */
 
 /* func_801FB744 */
 MATCH void Scene_DaunaMineAdultPart4Run(void) {

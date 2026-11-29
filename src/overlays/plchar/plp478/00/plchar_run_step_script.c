@@ -11,7 +11,8 @@ MATCH void func_801CE610(void) {
     g_Game.current->u.field.mode.value = 0;
 }
 
-MATCH void func_801CE620(void) {
+/* func_801CE620 */
+MATCH void PlChar_RunStep2(void) {
     SYS_DISPATCH_TASK(D_801CF6E4, 2, g_Self);
 }
 

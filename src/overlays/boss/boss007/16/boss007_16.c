@@ -16,17 +16,19 @@ MATCH void Boss_EnemyScriptMode(s32 mode) {
     D_800C1DD0[(u8)mode]();
 }
 
-MATCH void func_800C18F4(void) {
+/* func_800C18F4 */
+MATCH void Boss_DoNothing(void) {
 }
 
 MATCH void func_800C18FC(void) {
 }
 
-MATCH void func_800C1904(void) {
+/* func_800C1904 */
+MATCH void Boss_DoNothing_800C1904(void) {
 }
 
 /* func_800C190C */
-MATCH void Boss_RunMode2(void) {
+MATCH void Boss_RunModeEnemy2(void) {
     SYS_DISPATCH_TASK(D_800C1DDC, 1, g_Self);
 }
 
@@ -34,25 +36,27 @@ MATCH void func_800C1950(void) {
     EnemyBattler* work;
 
     work = g_BattleCurrentEnemy;
-    EnemyBattler_SetScript(work, D_800C1D84, Boss_EnemyScriptMode2, D_800C1D98);
+    EnemyBattler_SetScript(work, D_800C1D84, Boss_EnemyScriptModeEnemy2, D_800C1D98);
     SELF(Actor)->direction = FACING_UP_LEFT;
     ACTOR_SET_MODE(2);
     Script_AnimStepLoop();
 }
 
 /* func_800C19B4 */
-MATCH void Boss_EnemyScriptMode2(s32 mode) {
+MATCH void Boss_EnemyScriptModeEnemy2(s32 mode) {
     D_800C1E0C[(u8)mode]();
 }
 
-MATCH void func_800C19EC(void) {
+/* func_800C19EC */
+MATCH void Boss_DoNothing_800C19EC(void) {
 }
 
 MATCH void func_800C19F4(void) {
     FIELD(u16, D_80146390, 0x4) = 0;
 }
 
-MATCH void func_800C1A04(void) {
+/* func_800C1A04 */
+MATCH void Boss_DoNothing_800C1A04(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"

@@ -8,24 +8,8 @@ segments:
     section_order: [.data, .rodata, .text, .bss]
     subsegments:
       - [0x0, .data, D_801F2C00]
-      - [0x4, .rodata, func_801F3198]
-      - [0x3C, c, func_801F2C3C]
-      - [0x94, c, Area_AnswerStartEvent]
-      - [0xF0, c, func_801F2CF0]
-      - [0x12C, c, func_801F2D2C]
-      - [0x168, c, Actor_WalkWhileWithinLimit]
-      - [0x208, c, Area_BoostCounterSetCellCode51]
-      - [0x250, c, func_801F2E50]
-      - [0x2D0, c, func_801F2ED0]
-      - [0x350, c, func_801F2F50]
-      - [0x3D0, c, Area_BoostCounterSetCellCode10]
-      - [0x418, c, func_801F3018]
-      - [0x448, c, func_801F3048]
-      - [0x4C8, c, func_801F30C8]
-      - [0x548, c, Area_SubCameraOffsetY2]
-      - [0x570, c, Area_AddCameraOffsetY2]
-      - [0x598, c, func_801F3198]
-      - [0x7BC, c, func_801F33BC]
+      - [0x4, .rodata, area136_13]
+      - [0x3C, c, area136_13]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code

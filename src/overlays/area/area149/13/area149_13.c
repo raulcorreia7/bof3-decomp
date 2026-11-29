@@ -1,0 +1,279 @@
+/* area149: one source file; the bytes show no boundary inside this image. */
+#include "area149_13.h"
+
+/* Dispatch the scratchpad state byte through the overlay's handler table. */
+MATCH s32 func_801F2C04(void) {
+    SYS_DISPATCH_BYTE(D_801F37D0, SELF(Actor)->header.mode);
+}
+
+MATCH void func_801F2C48(void) {
+    u8* work;
+
+    g_AreaCameraOffsetZ      = 0x1C80;
+    g_AreaCameraRefreshCount = 2;
+    g_Game.members[0].unk_48 = 1;
+    g_Game.members[1].unk_48 = 1;
+    g_Game.members[2].unk_48 = 1;
+    work                     = SELF(u8);
+    work[0x5F]               = 0x7F;
+    work[0x5E]               = 0x7F;
+    work[0x5D]               = 0x7F;
+    SELF(Actor)->timer       = 150;
+    SELF(Actor)->header.mode = 1;
+}
+
+/* func_801F2CB4 */
+MATCH void Area_DrawScreenTintOp(void) {
+    Area_DrawScreenTint();
+}
+
+MATCH void func_801F2CD4(void) {
+    s8 value;
+    u8 value2;
+
+    ACTOR_COUNT_DOWN(SELF(Actor), value2, timer);
+    if (value2 & BYTE_MASK) {
+        g_AreaCameraOffsetZ = g_AreaCameraOffsetZ - 0x2A;
+        value               = SELF(Actor)->tint.bytes.rgb.r;
+        if (value != 0) {
+            SELF(Actor)->tint.bytes.rgb.r = value - 1;
+            SELF(Actor)->tint.bytes.rgb.g -= 1;
+            SELF(Actor)->tint.bytes.rgb.b -= 1;
+        }
+    } else {
+        g_AreaCameraOffsetZ      = 0x400;
+        SELF(Actor)->header.mode = 3;
+    }
+    g_AreaCameraRefreshCount = 2;
+    Area_DrawScreenTint();
+}
+
+MATCH void func_801F2DAC(void) {
+    u8* state;
+
+    state  = &g_ScenarioState.step;
+    *state = (*state + 1);
+    Actor_Clear();
+}
+
+#include "shared/Area_DrawScreenTint.h"
+
+MATCH void Area_DrawScreenTint(void) {
+    Screen_DrawTintLayer(5, (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));
+}
+
+#include "overlays/area/shared/Actor_PlaceAtFocus.h"
+
+/* Dispatch the scratchpad state byte through the overlay's handler table. */
+MATCH void func_801F2EFC(void) {
+    SYS_DISPATCH_BYTE(D_801F4580, SELF(Actor)->unk_04);
+}
+
+MATCH void func_801F2F40(void) {
+    if (g_AreaCameraOffsetZ < 0x880) {
+        g_PartyActors[0].unk_78 = 1;
+        g_ScriptVars[0]         = 10;
+        SND_SEPlay(1);
+        SELF(Actor)->unk_04++;
+    }
+    func_801F3140(-4);
+    g_ScriptState->cursor -= 2;
+}
+
+MATCH void func_801F2FC4(void) {
+    if (g_AreaCameraOffsetZ < 0x680) {
+        *g_ScriptVars = 0xF;
+        SND_SEPlay(0U);
+        SELF(Actor)->unk_04 += 1;
+    }
+    if (g_PartyActors[0].pos.x.fixed < (g_AreaScrollTargetX + TO_COORD(2))) {
+        g_PartyActors[0].unk_78 = 3;
+    }
+    func_801F3140(-3);
+    g_ScriptState->cursor -= 2;
+}
+
+MATCH void func_801F3068(void) {
+    if (g_AreaCameraOffsetZ == 0) {
+        *g_ScriptVars = 0x14;
+        SND_SEPlay(1);
+        SELF(Actor)->unk_04++;
+    }
+    if (g_PartyActors[0].pos.x.fixed < g_AreaScrollTargetX + TO_COORD(2)) {
+        g_PartyActors[0].unk_78 = 3;
+    }
+    func_801F3140(-2);
+    g_ScriptState->cursor -= 2;
+}
+
+MATCH void func_801F3108(void) {
+    func_801F3140(-1);
+    g_ScriptState->cursor = (g_ScriptState->cursor - 2);
+}
+
+/* The area scroll target as the one record retail reads it as: each read stays behind the store before it. */
+typedef struct {
+    s32 x;
+    s32 y;
+} AreaScrollTarget;
+
+/* Every fourth frame, two spawned actors of type 0x37 one unit either side of the scroll target. */
+MATCH void func_801F3140(s8 span) {
+    u8  slot;
+    u8  i;
+    s32 y;
+
+    if ((g_FrameCount & 3) != 0) {
+        return;
+    }
+
+    for (i = 0; i < 2; i++) {
+        slot = Actor_FindFreeSpawned();
+        if (slot != 0xFF) {
+            g_SpawnedActors[slot].header.flags     = ACTOR_FLAG_IN_USE;
+            g_SpawnedActors[slot].type             = 0x37;
+            g_SpawnedActors[slot].unk_2C           = 0x2C0;
+            g_SpawnedActors[slot].pos.x.fixed      = ((AreaScrollTarget*)&g_AreaScrollTargetX)->x + TO_COORD(span);
+            y                                      = ((AreaScrollTarget*)&g_AreaScrollTargetX)->y;
+            g_SpawnedActors[slot].pos.y.fixed      = y + (i != 0 ? -TO_COORD(1) : TO_COORD(1));
+            COORD_INT(g_SpawnedActors[slot].pos.z) = Area_HeightSample(g_SpawnedActors[slot].pos.x.fixed, g_SpawnedActors[slot].pos.y.fixed);
+            g_SpawnedActors[slot].unk_2C           = 0x2C0;
+            g_SpawnedActors[slot].layer            = 1;
+            g_SpawnedActors[slot].unk_06           = 0;
+            g_SpawnedActors[slot].unk_07           = 0;
+            g_SpawnedActors[slot].unk_29           = 6;
+        }
+    }
+}
+
+MATCH void func_801F32D4(void) {
+    s16  height;
+    u8   i;
+    s32* scroll_target;
+    s32* party_x;
+    s32* focus_x;
+
+    i = 0;
+    if (g_AreaCameraX == 0x63FF) {
+        g_AreaCameraX = 0x77FF;
+        scroll_target = &g_AreaScrollTargetX;
+        *scroll_target -= TO_COORD(20);
+        g_AreaTileOriginX -= 20;
+        party_x = &g_PartyPos.x.fixed;
+        *party_x -= TO_COORD(20);
+        height                    = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
+        g_PartyPos.z.part.integer = height;
+        Area_ScrollAdvance(height);
+        Area_CellRefreshGrid();
+        /* The live type 0x37 actors move with the camera and stay on the ground. */
+        for (; i < ACTOR_SLOT_COUNT; i++) {
+            if (ACTOR_IN_USE(g_SpawnedActors[i]) && g_SpawnedActors[i].type == 0x37) {
+                g_SpawnedActors[i].pos.x.fixed -= TO_COORD(20);
+                COORD_INT(g_SpawnedActors[i].pos.z) = Area_HeightSample(g_SpawnedActors[i].pos.x.fixed, g_SpawnedActors[i].pos.y.fixed);
+            }
+        }
+        focus_x = &g_PartyActors[0].pos.x.fixed;
+        *focus_x -= TO_COORD(20);
+        g_AreaFocus.z.part.integer = Area_HeightSample(*focus_x, g_AreaFocus.y.fixed);
+    }
+}
+
+/* Runs the lift scene: shifts the area by 20 units, then changes area. */
+MATCH void Area_SceneRunEvent(void) {
+    s8* step;
+    u16 height;
+
+    step = &g_SceneEventStep;
+    switch (*step) {
+        case 0:
+            if (g_AreaCameraX == 0x77FF) {
+                s32* scroll;
+                s32* party;
+                s32* focus;
+
+                g_AreaCameraX = 0x63FF;
+                scroll        = &g_AreaScrollTargetX;
+                party         = &g_PartyPos.x.fixed;
+                *scroll += TO_COORD(20);
+                g_AreaTileOriginX += 20;
+                *party += TO_COORD(20);
+                height                    = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
+                g_PartyPos.z.part.integer = height;
+                Area_ScrollAdvance(height);
+                Area_CellRefreshGrid();
+                focus = &g_PartyActors[0].pos.x.fixed;
+                *focus += TO_COORD(20);
+                g_AreaFocus.z.part.integer = Area_HeightSample(*focus, g_AreaFocus.y.fixed);
+            }
+            if (TIMER_EXPIRED(D_801448EE_U16)) {
+                *step = 2;
+            }
+            break;
+        case 2:
+            g_ScriptVars[3]  = 0x20;
+            g_SceneEventMode = 0;
+            *step            = 0;
+            Game_RequestAreaChange(AREA_ID_MYRIA_STATION_WORKERS, TO_COORD(40), TO_COORD(99), AREA_ENTRY_MAP_LOADING | FACING_UP);
+            break;
+        case 10:
+            if (g_AreaCameraX == 0x63FF) {
+                s32* scroll;
+                s32* party;
+                s32* focus;
+
+                g_AreaCameraX = 0x77FF;
+                scroll        = &g_AreaScrollTargetX;
+                party         = &g_PartyPos.x.fixed;
+                *scroll -= TO_COORD(20);
+                g_AreaTileOriginX -= 20;
+                *party -= TO_COORD(20);
+                height                    = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
+                g_PartyPos.z.part.integer = height;
+                Area_ScrollAdvance(height);
+                Area_CellRefreshGrid();
+                focus = &g_PartyActors[0].pos.x.fixed;
+                *focus -= TO_COORD(20);
+                g_AreaFocus.z.part.integer = Area_HeightSample(*focus, g_AreaFocus.y.fixed);
+            }
+            if (TIMER_EXPIRED(D_801448EE_U16)) {
+                *step = 12;
+            }
+            break;
+        case 12:
+            g_ScriptVars[3]  = 0x20;
+            g_SceneEventMode = 0;
+            *step            = 0;
+            Game_RequestAreaChange(AREA_ID_CAER_XHAN_LIFT_AREA, TO_COORD(10), TO_COORD(25), AREA_ENTRY_MAP_LOADING | FACING_UP);
+            break;
+    }
+}
+
+MATCH void func_801F36CC(void) {
+    s32 y;
+    s32 x;
+
+    if (g_GameLastAreaId == 0x94) {
+        D_80147A8E += 22;
+        y = g_AreaFocus.y.fixed;
+        /* FAKE: keeps the focus x load after the integer-half store; pure C differs in 11 rows. */
+        FAKE_BARRIER();
+        x                          = g_PartyActors[0].pos.x.fixed;
+        g_PartyActors[0].unk_77    = 1;
+        g_PartyActors[0].unk_7E    = 0;
+        g_AreaFocus.z.part.integer = Area_HeightSample(x, y);
+        g_AreaSceneMode            = 1;
+        if (SYS_TestFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 0x11) != 0) {
+            g_SceneEventMode = 0x21;
+            g_SceneEventStep = 0;
+            D_801448EE       = 0x5A;
+        }
+    }
+    if (g_GameLastAreaId == 0xA7) {
+        g_PartyActors[0].unk_77 = 2;
+        g_AreaSceneMode         = 2;
+        g_SceneEventMode        = 0x21;
+        g_SceneEventStep        = 0xA;
+        g_PartyActors[0].unk_7E = 0;
+        D_801448EE              = 0x5A;
+    }
+}

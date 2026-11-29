@@ -1,0 +1,229 @@
+/* area188: code that recurs in other area overlays. */
+#include "area188_13.h"
+
+#include "shared/Area_DrawSpinTriangle.h"
+
+MATCH void Area_DrawSpinTriangle(const SpinEffect* spin) {
+    Area_DrawSpinTriangleOn(spin, 2);
+}
+
+#include "shared/Area_InitSpin.h"
+
+#include "overlays/area/shared/Area_DrawSlotRecords.h"
+
+/* func_801F44B4 */
+MATCH void Area_BlackShipDrawSlots(void) {
+    AREA_DRAW_SLOT_RECORDS(func_801F40F4);
+}
+
+/* func_801F4568 */
+MATCH void Area_BlackShipDrawLine(s32* pos_a, s32* pos_b, u8 shade) {
+    LINE_F2* prim;
+    DVECTOR  xy;
+
+    prim = (LINE_F2*)g_GfxPrimCursor;
+    SetLineF2(prim);
+    PSX_SET_SEMI_TRANSPARENT(prim);
+    Camera_ProjectPoint(pos_a, &xy);
+    setXY0(prim, (u16)xy.vx, (u16)xy.vy);
+    Camera_ProjectPoint(pos_b, &xy);
+    prim->x1 = (u16)xy.vx;
+    prim->y1 = (u16)xy.vy;
+    setRGB0(prim, shade, shade, 0);
+    GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(LINE_F2));
+}
+
+MATCH void func_801F4618(void) {
+    MESSAGE_REQUEST_CLEAR();
+    if (MENU_SELECTION_IDLE()) {
+        Scene_StartEvent(0x2B, 0);
+        g_SceneEventState.selection = 0;
+    }
+}
+
+MATCH void func_801F4670(void) {
+    MESSAGE_REQUEST_CLEAR();
+    if (MENU_SELECTION_IDLE()) {
+        Scene_StartEvent(0x2B, 0);
+        g_SceneEventState.selection = 1;
+    }
+}
+
+MATCH void func_801F46CC(void) {
+    MESSAGE_REQUEST_CLEAR();
+    if (g_ScenarioState.scenario_id >= 0xD) {
+        if (g_UIMessageChoice == 0) {
+            g_SceneEventState.mode      = SCENE_EVENT_INN;
+            g_SceneEventState.step      = 0;
+            g_SceneEventState.selection = 0xFF;
+        }
+    } else if (g_UIMessageChoice != 0) {
+        if (g_UIMessageChoice == 1) {
+            Game_SetScriptActive();
+            *g_ScriptVars = 5;
+        }
+    } else {
+        Game_SetScriptActive();
+        *g_ScriptVars = 0xA;
+    }
+}
+
+/* Applies the message menu's choice: no request is pending, the two row ids the
+ * choice selects go to the script work record, and choice 1 of the first scenes
+ * starts the script step. */
+MATCH void func_801F477C(void) {
+    Actor* work;
+
+    work               = g_ScriptWorkRecord;
+    g_UIMessageRequest = MESSAGE_NONE;
+    work->unk_18       = D_801F688C[g_UIMessageChoice * 2];
+    FAKE_BARRIER(); /* FAKE: retail reads the choice again for the second row. */
+    work->unk_1C = D_801F688D[g_UIMessageChoice * 2];
+    FAKE_BARRIER(); /* FAKE: retail reads the choice again for the comparison. */
+
+    if (g_ScenarioState.scenario_id < 0xD && g_UIMessageChoice == 1) {
+        D_8014865F = 0;
+        Game_SetScriptActive();
+        g_ScenarioState.step     = 0x14;
+        g_ScenarioState.state_04 = 0x8;
+    }
+}
+
+#include "overlays/area/shared/Actor_WalkWhileWithinLimit.h"
+
+/* func_801F4840 */
+MATCH void Actor_WalkWhileWithinLimit(void) {
+    Area_WalkWhileWithinLimit(D_801F6898);
+}
+
+#include "overlays/area/shared/Area_AddCameraOffsetY2.h"
+
+#include "overlays/area/shared/Area_SubCameraOffsetY2.h"
+
+#include "overlays/area/shared/Area_ResetCameraOffsetY.h"
+
+MATCH void func_801F494C(void) {
+    Area_CellSetCode(15, 60, 0);
+    Area_CellSetCode(16, 60, 0);
+    Area_CellSetCode(15, 59, 0x51);
+    Area_CellSetCode(16, 59, 0x51);
+}
+
+MATCH void func_801F49A4(void) {
+    Area_CellSetCode(15, 60, 0xC0);
+    Area_CellSetCode(16, 60, 0xC0);
+    Area_CellSetCode(15, 59, 0xA1);
+    Area_CellSetCode(16, 59, 0xA1);
+}
+
+MATCH void func_801F49FC(void) {
+    Area_CellSetCode(28, 3, 0);
+    Area_CellSetCode(29, 3, 0);
+    Area_CellSetCode(31, 21, 0x50);
+    Area_CellSetCode(31, 22, 0x50);
+}
+
+MATCH void func_801F4A54(void) {
+    Area_CellSetCode(28, 3, 0xC0);
+    Area_CellSetCode(29, 3, 0xC0);
+    Area_CellSetCode(32, 21, 0xA1);
+    Area_CellSetCode(32, 22, 0xA1);
+}
+
+MATCH void func_801F4AAC(void) {
+    Area_CellSetCode(56, 71, 0);
+    Area_CellSetCode(56, 72, 0);
+    Area_CellSetCode(57, 71, 0);
+    Area_CellSetCode(57, 72, 0);
+    Area_CellSetCode(55, 63, 0);
+    Area_CellSetCode(55, 64, 0);
+}
+
+/* func_801F4B24 */
+MATCH void Area_BlackShipSpawnLaunch(void) {
+    s32           slot;
+    SpawnedActor* spawned_actor;
+
+    slot = Actor_FindFreeSpawned() & BYTE_MASK;
+    if (slot != GAME_NONE) {
+        spawned_actor               = &g_SpawnedActors[slot];
+        spawned_actor->header.flags = 1;
+        spawned_actor->type         = 0xB9;
+    }
+}
+
+MATCH void func_801F4B80(void) {
+    u8* state;
+
+    switch (g_SceneEventState.step) {
+        case 0:
+            if ((Item_VitalHas(VITAL_ITEM_ID_CARD) & BYTE_MASK) != 0) {
+                g_SceneEventState.step = 0xA;
+            } else {
+                g_SceneEventState.step = 1;
+            }
+            break;
+        case 1:
+            state = &g_GameStateIndex;
+            if (*state != GAME_REQUEST_MESSAGE) {
+                UI_MessageStartArea(MSG_AREA188_ID_REJECTED);
+                *state                 = GAME_REQUEST_MESSAGE;
+                g_SceneEventState.step = 2;
+            }
+            break;
+        case 2:
+            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+                g_SceneEventState.mode      = SCENE_EVENT_NONE;
+                g_SceneEventState.step      = 0;
+                g_SceneEventState.selection = 0;
+                Game_ClearScriptActive();
+            }
+            break;
+        case 10:
+            state = &g_GameStateIndex;
+            if (*state != GAME_REQUEST_MESSAGE) {
+                UI_MessageStartArea(MSG_AREA188_ID_ACCEPTED);
+                *state = GAME_REQUEST_MESSAGE;
+                SYS_ToggleFlag(g_SceneEventFlags, 0x69);
+                g_SceneEventState.step = 0xB;
+            }
+            break;
+        case 11:
+            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+                Scene_SetupParty(6);
+                g_SceneEventState.step = 0xC;
+            }
+            break;
+        case 12:
+            if (g_ScriptVars[3] == 0x28) {
+                if (g_SceneEventState.selection == 0) {
+                    Game_RequestAreaChange(AREA_ID_BLACK_SHIP, TO_COORD(51), TO_COORD(71), AREA_ENTRY_MAP_LOADING | FACING_LEFT);
+                } else {
+                    Game_RequestAreaChange(AREA_ID_BLACK_SHIP, TO_COORD(8), TO_COORD(34), AREA_ENTRY_MAP_LOADING | 8);
+                }
+                g_SceneEventState.step = 0xD;
+            }
+            break;
+        case 13:
+            if (g_ScriptVars[3] == 0) {
+                Game_ClearScriptActive();
+                g_SceneEventState.mode      = SCENE_EVENT_NONE;
+                g_SceneEventState.step      = 0;
+                g_SceneEventState.selection = 0;
+            }
+            break;
+    }
+}
+
+MATCH void func_801F4D88(void) {
+    if (g_GameLastCellType == 1) {
+        if (g_GameCellType == 4) {
+            g_PartyActors[0].unk_77 = 0xC;
+        }
+    }
+    if (g_GameLastCellType == 4) {
+        if (g_GameCellType == 1) {
+            g_PartyActors[0].unk_77 = 0xE;
+        }
+    }
+}

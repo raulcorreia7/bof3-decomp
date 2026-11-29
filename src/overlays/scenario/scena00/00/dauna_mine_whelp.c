@@ -92,8 +92,7 @@ MATCH void Scene_DaunaMineWhelpPart1Run(void) {
             if (D_80146866 == 0u) {
                 break;
             }
-            /* FAKE: the index read gets its own statement and is locked, so the scheduler cannot hoist the accum
-               address above it. */
+            /* FAKE: the index read gets its own statement and is locked, so the scheduler cannot hoist the accum address above it. */
             /* FAKE: the block holds the retail load order around the index read. */
             do {
                 index_raw = g_FrameCount;

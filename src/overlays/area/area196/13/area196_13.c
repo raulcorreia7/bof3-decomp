@@ -1,0 +1,319 @@
+/* area196: one source file; the bytes show no boundary inside this image. */
+#include "area196_13.h"
+
+MATCH s32 func_801F2C04(void) {
+    SYS_DISPATCH_BYTE(D_801F4138, SELF(Actor)->header.step);
+}
+
+MATCH void func_801F2C48(void) {
+    SELF(Actor)->timer  = 0;
+    SELF(Actor)->unk_0A = 0;
+    SELF(Actor)->header.step += 1;
+    Area_DrawRingCone(0);
+    func_801F3850();
+}
+
+MATCH void func_801F2CA4(void) {
+    if (g_AreaSceneMode == 1) {
+        SELF(Actor)->header.step += 1;
+    }
+    Area_DrawRingCone(0);
+}
+
+MATCH void func_801F2CF0(void) {
+    u8 timer;
+
+    if (g_AreaSceneMode == 2) {
+        SELF(Actor)->header.step += 1;
+    }
+    timer = SELF(Actor)->timer;
+    if (timer < 32U) {
+        SELF(Actor)->timer = timer + 1;
+    }
+    Area_DrawRingCone(32 - SELF(Actor)->timer);
+    SELF(Actor)->unk_0A += 1;
+    SELF(Actor)->unk_0A &= 0x3F;
+    func_801F3850();
+}
+
+MATCH void func_801F2DB0(void) {
+    if (g_AreaSceneMode == 3) {
+        SELF(Actor)->timer = 0;
+        SELF(Actor)->header.step += 1;
+    }
+    Area_DrawRingCone(0);
+    SELF(Actor)->unk_0A = SELF(Actor)->unk_0A + 2;
+    SELF(Actor)->unk_0A = SELF(Actor)->unk_0A & 0x3F;
+    func_801F3850();
+}
+
+MATCH void func_801F2E48(void) {
+    u8* shade0;
+    u8* shade1;
+    u8* shade2;
+    u8* shade3;
+    u8* end;
+    s32 timer;
+    u8  actor;
+
+    SELF(Actor)->timer += 1;
+    shade3 = D_801F412C + 3;
+    shade2 = shade3 - 1;
+    shade1 = shade3 - 2;
+    shade0 = shade3 - 3;
+    end    = shade3 + 9;
+
+    do {
+        if (*shade0 == 0) {
+            shade3++;
+            shade2++;
+            shade1++;
+            shade0++;
+            continue;
+        }
+        if ((u8)(*shade0 -= 2) >= 0x61) {
+            break;
+        }
+        if ((u8)(*shade1 -= 2) >= 0x61) {
+            break;
+        }
+        if ((u8)(*shade2 -= 2) >= 0x61) {
+            break;
+        }
+        *shade3 -= 2;
+        break;
+    } while ((s32)shade3 < (s32)end);
+
+    timer = SELF(Actor)->timer;
+    actor = 0x60;
+    if (timer < 0x61) {
+        actor = timer;
+    }
+    func_801F3030(actor);
+    SELF(Actor)->unk_0A += 4;
+    SELF(Actor)->unk_0A &= 0x3F;
+    func_801F3850();
+
+    if (D_801F412C[8] == 0) {
+        SELF(Actor)->timer = 0x60;
+        SELF(Actor)->header.step += 1;
+    }
+}
+
+MATCH void func_801F2FC4(void) {
+    SELF(Actor)->timer -= 4;
+    if (SELF(Actor)->timer == 0) {
+        Actor_Clear();
+    }
+    Area_DrawRingCone(SELF(Actor)->timer);
+}
+
+/* Draws the current actor's spinning cone: sixteen rotated copies of a tapered ring of twisted gouraud quads, each with a back quad, and two depth-scaled sprites per copy. */
+MATCH void Area_DrawRingCone(s32 tint) {
+    s32       row;
+    s32       i;
+    s32       size;
+    s32       angle;
+    POLY_GT4* quad;
+    POLY_GT4* back;
+    long      p;
+    long      flag;
+
+    /* The scratchpad screen pair: the actor's projected x and y at +0x00, the projected rim point at +0x0C. */
+    row           = 0;
+    D_1F800034[0] = (SELF(PartyMember)->pos.x.fixed >> 9) - 0x4000;
+    D_1F800034[1] = (SELF(PartyMember)->pos.y.fixed >> 9) - 0x4000;
+
+    for (; row < 16; row++) {
+        for (i = 7; i >= 0; i--) {
+            quad = (POLY_GT4*)g_GfxPrimCursor;
+            SetPolyGT4(quad);
+            SetSemiTrans(quad, 1);
+            g_ScratchPadVectors[0].vx = (u16)D_1F800034[0] + (rsin(row << 8) >> 8) * D_801F4150[i];
+            g_ScratchPadVectors[0].vy = (u16)D_1F800034[1] + (rcos(row << 8) >> 8) * D_801F4150[i];
+            g_ScratchPadVectors[0].vz = -(D_801F415C[i] << 5);
+            g_ScratchPadVectors[1].vx = (u16)D_1F800034[0] + (rsin((row + 1) << 8) >> 8) * D_801F4150[i];
+            g_ScratchPadVectors[1].vy = (u16)D_1F800034[1] + (rcos((row + 1) << 8) >> 8) * D_801F4150[i];
+            g_ScratchPadVectors[1].vz = -(D_801F415C[i] << 5);
+            g_ScratchPadVectors[2].vx = (u16)D_1F800034[0] + (rsin(row << 8) >> 8) * D_801F4150[i + 1];
+            g_ScratchPadVectors[2].vy = (u16)D_1F800034[1] + (rcos(row << 8) >> 8) * D_801F4150[i + 1];
+            g_ScratchPadVectors[2].vz = -(D_801F415C[i + 1] << 5);
+            g_ScratchPadVectors[3].vx = (u16)D_1F800034[0] + (rsin((row + 1) << 8) >> 8) * D_801F4150[i + 1];
+            g_ScratchPadVectors[3].vy = (u16)D_1F800034[1] + (rcos((row + 1) << 8) >> 8) * D_801F4150[i + 1];
+            g_ScratchPadVectors[3].vz = -(D_801F415C[i + 1] << 5);
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&quad->x0, (long*)&quad->x1, (long*)&quad->x2, (long*)&quad->x3,
+                          &p, &flag);
+            setUV4(quad, 0xB0, 0x20, 0xCF, 0x20, 0xB0, 0x3F, 0xCF, 0x3F);
+            quad->tpage = (GetGraphType() == 1 || GetGraphType() == 2) ? 0x325 : 0xD5;
+            quad->clut  = getClut(0, 485);
+            setRGB0(quad, D_801F412C[i], D_801F412C[i], D_801F412C[i]);
+            setRGB1(quad, D_801F412C[i], D_801F412C[i], D_801F412C[i]);
+            setRGB2(quad, D_801F412C[i + 1], D_801F412C[i + 1], D_801F412C[i + 1]);
+            setRGB3(quad, D_801F412C[i + 1], D_801F412C[i + 1], D_801F412C[i + 1]);
+            Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, (s8)D_801F4168[row], sizeof(POLY_GT4));
+
+            /* The back quad reuses the projected corners and texture with its own palette and blend mode. */
+            back = (POLY_GT4*)g_GfxPrimCursor;
+            SetPolyGT4(back);
+            SetShadeTex(back, 0);
+            SetSemiTrans(back, 1);
+            *(long*)&back->x0 = *(long*)&quad->x0;
+            *(long*)&back->x1 = *(long*)&quad->x1;
+            *(long*)&back->x2 = *(long*)&quad->x2;
+            *(long*)&back->x3 = *(long*)&quad->x3;
+            setUV4(back, 0xB0, 0x20, 0xCF, 0x20, 0xB0, 0x3F, 0xCF, 0x3F);
+            back->tpage = (GetGraphType() == 1 || GetGraphType() == 2) ? 0x2A5 : 0xB5;
+            back->clut  = getClut(0, 484);
+            setRGB0(back, D_801F412C[i], D_801F412C[i], D_801F412C[i]);
+            setRGB1(back, D_801F412C[i], D_801F412C[i], D_801F412C[i]);
+            setRGB2(back, D_801F412C[i + 1], D_801F412C[i + 1], D_801F412C[i + 1]);
+            setRGB3(back, D_801F412C[i + 1], D_801F412C[i + 1], D_801F412C[i + 1]);
+            {
+                Coord x = {SELF(PartyMember)->pos.x.fixed};
+                Coord y = {SELF(PartyMember)->pos.y.fixed};
+
+                Area_CellAddPrim(x.fixed, y.fixed, (s8)D_801F4168[row], sizeof(POLY_GT4));
+            }
+        }
+
+        /* Two sprites ride the rim of the copy, their size scaled by the camera depth. */
+        for (i = 0; i < 2; i++) {
+            angle                     = (row << 8) + (i << 7);
+            g_ScratchPadVectors[2].vx = (u16)D_1F800034[0] + (rsin(angle) >> 8) * D_801F4150[8];
+            g_ScratchPadVectors[2].vy = (u16)D_1F800034[1] + (rcos(angle) >> 8) * D_801F4150[8];
+            g_ScratchPadVectors[2].vz = -(D_801F415C[8] << 5);
+            RotTransPers(&g_ScratchPadVectors[2], (long*)&D_1F800034[6], &p, &flag);
+            size = (abs(3 - ((g_FrameCount + row / 2) & 7)) + 0x10) * 0x1194;
+            size = size / (g_AreaCameraOffsetZ + 0x1194) + (i << 3);
+            quad = (POLY_GT4*)g_GfxPrimCursor;
+            SetPolyFT4(((POLY_FT4*)quad));
+            SetShadeTex(((POLY_FT4*)quad), 0);
+            setXY4(((POLY_FT4*)quad), (u16)D_1F800034[6] - size, (u16)D_1F800034[7] - size, (u16)D_1F800034[6] + size, (u16)D_1F800034[7] - size, (u16)D_1F800034[6] - size, (u16)D_1F800034[7] + size,
+                   (u16)D_1F800034[6] + size, (u16)D_1F800034[7] + size);
+            SetSemiTrans(((POLY_FT4*)quad), 1);
+            setUV4(((POLY_FT4*)quad), 0xE0, 0x30, 0xFF, 0x30, 0xE0, 0x4F, 0xFF, 0x4F);
+            ((POLY_FT4*)quad)->tpage = (GetGraphType() == 1 || GetGraphType() == 2) ? 0xAB : 0x3B;
+            setRGB0(((POLY_FT4*)quad), tint, tint, tint / 2);
+            ((POLY_FT4*)quad)->clut = getClut(160, 483);
+            Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, (s8)(D_801F4168[row] + 1), sizeof(POLY_FT4));
+        }
+    }
+}
+
+MATCH void func_801F3850(void) {
+    RECT rect;
+
+    setRECT(&rect, 424, 320 - (SELF(Actor)->unk_0A >> 1), 16, 32);
+    SetDrawMove((DR_MOVE*)g_GfxPrimCursor, &rect, 0x198, 0x120);
+    GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MOVE));
+}
+
+/* Draws the band of light the step sweeps: four full-texture quads per column, two columns, under
+ * a draw mode whose texture window grows with the sweep. */
+MATCH void func_801F38C0(void) {
+    RECT*     window;
+    POLY_FT4* prim;
+    s32       shade[2];
+    s32       size[2];
+    s32       i;
+
+    if (g_AreaSceneMode == 0) {
+        return;
+    }
+    shade[0] = (0x80 - abs(0x80 - SELF(Actor)->timer)) >> 1;
+    if (abs(0x80 - SELF(Actor)->timer) >= 0x41) {
+        shade[1] = 0x80 - abs(0x80 - SELF(Actor)->timer);
+    } else {
+        shade[1] = ((rcos((SELF(Actor)->timer - 0x40) << 5) >> 7) + 0x60) >> 1;
+    }
+    size[0] = -(SELF(Actor)->timer & 0x3F);
+    size[1] = -((SELF(Actor)->timer << 1) & 0x3F);
+
+    for (i = 0; i < 2; i++) {
+        window          = (RECT*)g_GfxPrimCursor;
+        g_GfxPrimCursor = (u8*)(window + 1);
+        window->x       = 0;
+        window->y       = 0;
+        window->h       = 0x40;
+        window->w       = 0x40;
+        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 448, 256), window);
+        GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(DR_MODE));
+
+        prim = (POLY_FT4*)g_GfxPrimCursor;
+        SetPolyFT4(prim);
+        SetShadeTex(prim, 0);
+        SetSemiTrans(prim, 1);
+        setXY4(prim, -0x80 - size[i], size[i] - 0x80, 0x80 - size[i], size[i] - 0x80, -0x80 - size[i], size[i] + 0x80, 0x80 - size[i], size[i] + 0x80);
+        setUV4(prim, 0, 0, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF);
+        setRGB0(prim, shade[i], shade[i], shade[i]);
+        prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_QUARTER, 704, 256);
+        prim->clut  = getClut(0, 483);
+        GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_FT4));
+
+        prim = (POLY_FT4*)g_GfxPrimCursor;
+        SetPolyFT4(prim);
+        SetShadeTex(prim, 0);
+        SetSemiTrans(prim, 1);
+        setXY4(prim, 0x80 - size[i], size[i] - 0x80, 0x180 - size[i], size[i] - 0x80, 0x80 - size[i], size[i] + 0x80, 0x180 - size[i], size[i] + 0x80);
+        setUV4(prim, 0, 0, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF);
+        setRGB0(prim, shade[i], shade[i], shade[i]);
+        prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_QUARTER, 704, 256);
+        prim->clut  = getClut(0, 483);
+        GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_FT4));
+
+        prim = (POLY_FT4*)g_GfxPrimCursor;
+        SetPolyFT4(prim);
+        SetShadeTex(prim, 0);
+        SetSemiTrans(prim, 1);
+        setXY4(prim, -0x80 - size[i], size[i] + 0x80, 0x80 - size[i], size[i] + 0x80, -0x80 - size[i], size[i] + 0x180, 0x80 - size[i], size[i] + 0x180);
+        setUV4(prim, 0, 0, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF);
+        setRGB0(prim, shade[i], shade[i], shade[i]);
+        prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_QUARTER, 704, 256);
+        prim->clut  = getClut(0, 483);
+        GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_FT4));
+
+        prim = (POLY_FT4*)g_GfxPrimCursor;
+        SetPolyFT4(prim);
+        SetShadeTex(prim, 0);
+        SetSemiTrans(prim, 1);
+        setXY4(prim, 0x80 - size[i], size[i] + 0x80, 0x180 - size[i], size[i] + 0x80, 0x80 - size[i], size[i] + 0x180, 0x180 - size[i], size[i] + 0x180);
+        setUV4(prim, 0, 0, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF);
+        setRGB0(prim, shade[i], shade[i], shade[i]);
+        prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_QUARTER, 704, 256);
+        prim->clut  = getClut(0, 483);
+        GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_FT4));
+
+        window          = (RECT*)g_GfxPrimCursor;
+        g_GfxPrimCursor = (u8*)(window + 1);
+        window->x       = 0;
+        window->y       = 0;
+        window->h       = 0x100;
+        window->w       = 0x100;
+        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 448, 256), window);
+        GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(DR_MODE));
+    }
+    SELF(Actor)->timer += 4;
+    if (SELF(Actor)->timer == 0) {
+        Actor_Clear();
+    }
+}
+
+MATCH void UI_MessageShowParty(void) {
+    u8 i;
+    u8 j;
+
+    WORLD_SHOW_PARTY_MESSAGE(0, i, j);
+}
+
+/* func_801F4054 */
+MATCH void Area_ShowPartyMessage1(void) {
+    u8 i;
+    u8 j;
+
+    WORLD_SHOW_PARTY_MESSAGE(1, i, j);
+}
+
+/* func_801F4118 */
+MATCH void Area_SetSceneMode1(void) {
+    g_AreaSceneMode = 1;
+}

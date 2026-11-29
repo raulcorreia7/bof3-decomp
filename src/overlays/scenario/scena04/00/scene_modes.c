@@ -306,8 +306,7 @@ MATCH void func_801F7AC8(void) {
 }
 
 MATCH void func_801F7B00(void) {
-    /* FAKE: unused frame, 16 bytes; `particle` and `shade` also stay uninitialized
-       when the frame count skips the spawn, as in retail. */
+    /* FAKE: unused frame, 16 bytes; `particle` and `shade` also stay uninitialized when the frame count skips the spawn, as in retail. */
     FAKE_STACK_PADS(u8, 16);
     u8* particle;
     s32 shade;
@@ -595,9 +594,7 @@ MATCH void func_801F817C(void) {
                 *pad_flag &= 0xDF;
                 g_Game.members[1].unk_24 &= 0xDF;
                 g_Game.members[2].unk_24 &= 0xDF;
-                /* kept: the slot index round-trips through the scratch word so
-                 * each row address re-reads it; a local index drops 0xA8 bytes
-                 * (0x418 vs 0x4C0) and typed g_SpawnedActors rows drop 0xC0. */
+                /* kept: the slot index round-trips through the scratch word so each row address re-reads it; a local index drops 0xA8 bytes (0x418 vs 0x4C0) and typed g_SpawnedActors rows drop 0xC0. */
                 slot  = (u8*)&g_ScratchPad;
                 index = Actor_FindFreeSpawned();
                 *slot = index;

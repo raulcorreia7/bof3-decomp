@@ -181,8 +181,7 @@ MATCH void Scene_ModeEnterArea(void) {
     D_80146872 = 2;
 }
 
-/* Averages each working palette colour's red, green and blue channels into a
- * grey level and keeps the mask bit, then marks the palette for upload. */
+/* Averages each working palette colour's red, green and blue channels into a grey level and keeps the mask bit, then marks the palette for upload. */
 MATCH void func_801F7960(void) {
     u16* cell;
     u32  row;

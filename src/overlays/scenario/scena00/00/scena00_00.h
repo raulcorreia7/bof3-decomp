@@ -6,8 +6,7 @@
 #include "overlays/scenario/scenario.h"
 #include "common/util.h"
 
-/* Scene_DrawTriangle: the third vertex is `size` rotated by this angle
- * (4096 per turn); the vertices are grey (r = g = b) at these levels. */
+/* The third vertex is `size` rotated by this angle (4096 per turn); the vertices are grey (r = g = b) at these levels. */
 #define SCN_TRI_APEX_ANGLE 0x4F
 #define SCN_TRI_SHADE_V0   0x28
 #define SCN_TRI_SHADE_V1   0x6E
@@ -24,10 +23,9 @@ extern u8 D_80146866;
 #define SCENE_EFFECT_CELL_COUNT   12
 #define SCENE_EFFECT_WEIGHT_COUNT 3
 
-/* One row of the sample table at g_PartyActors[2].script: twelve sample offsets and three
- * weights per 0x28-byte record. */
+/* One row of the sample table at g_PartyActors[2].script: twelve sample offsets and three weights per 0x28-byte record. */
 
-/* The stride is a retail read: func_801FC01C walks the table as `(SceneSample *)(i * 0x28 + base)`. Twelve s16 samples sit at +0x02..+0x18 and the shifted weight halfwords at +0x1A..+0x1E; only the halfwords read here are named, the rest stays unresolved padding. */
+/* The stride is a retail read: func_801FC01C walks the table as `(SceneSample *)(i * 0x28 + base)`. */
 typedef struct SceneSample {
     u8  unk_00[2];
     s16 sample[SCENE_EFFECT_CELL_COUNT];
@@ -49,8 +47,7 @@ ASSERT_OFFSET(SceneLinePoint, y, 0x04);
 ASSERT_OFFSET(SceneLinePoint, z, 0x08);
 ASSERT_SIZE(SceneLinePoint, 0x0C);
 
-/* Scene effects: func_801F7134 draws the actor-relative sprite;
- * func_801F78EC draws its field-space lines and Scene_DrawTriangle its rotated triangles. */
+/* Scene effects: func_801F7134 draws the actor-relative sprite; func_801F78EC draws its field-space lines and Scene_DrawTriangle its rotated triangles. */
 typedef struct SceneEffect {
     u8             pad_00[0x1];
     /* 0x01 */ u8  step; /* the scenario step byte */
@@ -106,13 +103,7 @@ ASSERT_SIZE(Scene00OverlayHeader, 8);
 
 /* The scenario line colour, copied from D_801F6C04 and passed to func_801F78EC by value. */
 
-/* The shared table block at 0x801FC980..0x801FCA84, read through several
- * overlapping views: D_801FC980 and its sub-tables at +0x08, +0x1C, +0x2C
- * and +0x54 are state-handler pointer arrays; D_801FC9E8/D_801FC9E9 are s8
- * deltas; D_801FC9EC is an s8 array indexed by (work->counter_09 >> 2);
- * D_801FCA10 and D_801FCA1C are handler arrays; D_801FCA4C is a byte table
- * indexed by a value & 0xF; D_801FCA5C is a byte table indexed by a state;
- * and D_801FCA64/D_801FCA65 are byte pairs indexed by entry * 2. */
+/* The shared table block at 0x801FC980..0x801FCA84, read through several overlapping views: D_801FC980 and its sub-tables at +0x08, +0x1C, +0x2C and +0x54 are state-handler pointer arrays. */
 typedef struct Scene00Tables {
     Callback       handlers_00[26]; /* 0x000; D_801FC980, sub-views at +0x08/+0x1C/+0x2C/+0x54 */
     s8             unk_68;          /* 0x068 D_801FC9E8 */
@@ -137,8 +128,7 @@ typedef struct SceneEffectSlot {
 
 ASSERT_SIZE(SceneEffectSlot, 0x30);
 
-/* Cell `k` of the slot at byte offset `slot` in a SceneSampleEffect table. Retail addresses each
- * cell from the slot offset; indexing the table by slot number reorders the frame setup. */
+/* Cell `k` of the slot at byte offset `slot` in a SceneSampleEffect table; indexing the table by slot number reorders the frame setup. */
 #define SCENE_EFFECT_CELL(table, slot, k) (((SceneEffectSlot*)((u8*)(table) + (slot)))->cell[k])
 
 /* The per-slot sample effect: func_801FC01C seeds it from the sample table at

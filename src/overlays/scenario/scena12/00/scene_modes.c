@@ -806,8 +806,7 @@ MATCH void func_801F8A04(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-/* The step sequence of one scena12 scenario state: messages, party setups, area changes and the
- * closing scroll. */
+/* The step sequence of one scena12 scenario state. */
 MATCH void func_801F9680(void) {
     u8* state;
     u8  slot;

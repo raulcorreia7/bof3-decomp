@@ -44,8 +44,7 @@ ASSERT_OFFSET(SceneEffectRow, x, 0x04);
 ASSERT_OFFSET(SceneEffectRow, unk_1C, 0x1C);
 ASSERT_SIZE(SceneEffectRow, 0x20);
 
-/* The spawn rows func_801FC094 reads: the cell position and the scene timer value that spawn an
- * actor there. Twelve rows fill the span up to D_801FDE88. */
+/* The spawn rows func_801FC094 reads. */
 typedef struct SceneTimerSpawn {
     u16 x;     /* +0x0 */
     u16 y;     /* +0x2 */
@@ -82,9 +81,7 @@ ASSERT_SIZE(Scena07Burst, 0x14);
 extern Scena07Burst* D_801FDFBC;
 void                 func_801F97E0(Scena07Burst* burst);
 
-/* The burst buffer D_801FDFC0 points at, at D_800E4C24: the burst position,
- * the projected screen points of eight rows, their shades, its rotation angle and the scale triple its
- * draw function reads. */
+/* The burst buffer D_801FDFC0 points at, at D_800E4C24. */
 typedef struct Scena07BurstBuffer {
     VECTOR  pos;           /* 0x000 */
     DVECTOR points[8][32]; /* 0x010 */
@@ -113,9 +110,7 @@ extern Scena07BurstBuffer* D_801FDFC0;
 void                       func_801F90F4(Scena07BurstBuffer* buffer);
 void                       func_801F9330(Scena07BurstBuffer* buffer);
 
-/* The burst rotation step func_801F7960 and func_801F7C9C share: draw the burst buffer, turn it by
- * the step while the countdown is high, and clear the actor when it ends. Every change must keep
- * both members matching. */
+/* The burst rotation step func_801F7960 and func_801F7C9C share. Every change must keep both members matching. */
 static inline void Scene_TurnBurst(s32 step) {
     func_801F9330(D_801FDFC0);
     if (SELF(Actor)->vel.x >= 9) {
@@ -128,8 +123,7 @@ static inline void Scene_TurnBurst(s32 step) {
 
 void func_801F81D4(FallingSpark* spark);
 
-/* The position setup func_801F7A30 and func_801F7D6C share: place the actor at the lead member's position and
- * sample the ground there. Every change must keep both members matching. */
+/* The position setup func_801F7A30 and func_801F7D6C share. Every change must keep both members matching. */
 static inline void Scene_PlaceAtLead(void) {
     SELF(Actor)->pos.x.fixed = g_Game.members[0].pos.x.fixed;
     SELF(Actor)->pos.y.fixed = g_Game.members[0].pos.y.fixed;
@@ -150,13 +144,10 @@ void      Trail_Draw(Trail* trail);
 void      func_801FA38C(void);
 extern u8 D_801FDFC8;
 
-/* The panel's trail in the work memory: 32 points of 0x18 bytes. The panel steps shift them down
- * and draw the first 31. kept: a folded constant, so a symbol cannot replace it without growing
- * every panel step. */
+/* The panel's trail in the work memory: 32 points of 0x18 bytes. kept: a folded constant, so a symbol cannot replace it without growing every panel step. */
 #define SCENA07_TRAIL MEM_PTR(Trail, AREA_WORK + 0xE0)
 
-/* The panel fade step func_801F72E0 and func_801F80F0 share: draw the panel table, dim it by 12 and
- * advance the actor when its countdown ends. Every change must keep both members matching. */
+/* The panel fade step func_801F72E0 and func_801F80F0 share. Every change must keep both members matching. */
 #define SCENA07_PANEL_FADE_STEP()    \
     Trail_Update(SCENA07_TRAIL);     \
     Trail_Draw(SCENA07_TRAIL);       \
@@ -165,8 +156,7 @@ extern u8 D_801FDFC8;
         SELF(Actor)->header.step++;  \
     }
 
-/* The panel brighten step func_801F724C and func_801F805C share: draw the panel table, brighten it by 6
- * and re-arm the countdown to 0x20 when it ends. Every change must keep both members matching. */
+/* The panel brighten step func_801F724C and func_801F805C share. Every change must keep both members matching. */
 #define SCENA07_PANEL_BRIGHTEN_STEP() \
     Trail_Update(SCENA07_TRAIL);      \
     Trail_Draw(SCENA07_TRAIL);        \

@@ -129,8 +129,7 @@ MATCH void func_801F757C(void) {
     }
 }
 
-/* Draws the sprite at its projected position, advances the animation, and ends
- * the effect when its frame timer runs out. */
+/* Draws the sprite at its projected position, advances the animation, and ends the effect when its frame timer runs out. */
 MATCH void func_801F75E4(void) {
     u16 count;
     u16 timer;

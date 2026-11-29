@@ -62,8 +62,7 @@ MATCH void func_801F717C(void) {
     }
 }
 
-/* Draws a pillar of light at the task's position: thirty-two semi-transparent Gouraud quads between a ring at the
- * task's radius and the same ring higher up, dimmed by fade. */
+/* Draws a pillar of light at the task's position. */
 /* func_801F71B0 */
 MATCH void Scene_DrawLightPillar(u8 fade) {
     DVECTOR  last_inner;
@@ -400,7 +399,7 @@ MATCH void func_801F8488(void) {
     SYS_DISPATCH_TASK(D_801FE5B0, 1, g_Self);
 }
 
-/* The statements of func_801F84CC and func_801F87F8, byte-identical twins: set +0x29 of every party battler row to 3, clear the three tint bytes of the current work and move it to step 1. Each member declares work and i. */
+/* The statements of func_801F84CC and func_801F87F8, byte-identical twins: set +0x29 of every party battler row to 3, clear the three tint bytes of the current work and move it to step 1. */
 #define SCENA15_PARTY_SETUP()           \
     work = g_Self;                      \
     for (i = 0; i < g_PartySize; i++) { \
@@ -936,8 +935,7 @@ MATCH void func_801F9CE8(void) {
     D_80146872 = 1;
 }
 
-/* Sets up the scene of the area being entered: camera, draw flags, spawned actors and the
- * event points each cell offers, then moves the scene to its run state. */
+/* Sets up the scene of the area being entered. */
 /* func_801F9CFC */
 MATCH void Scene_ModeEnterArea(void) {
     u8 slot;

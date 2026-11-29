@@ -46,10 +46,10 @@ NON_MATCHING void func_801D2B58(void) {
             actor                 = g_BattleActiveActor;
             g_Battle.action       = action;
             index                 = actor->facing * 2 + g_Game.members[id].chr.character_id * 8;
-            dx                    = g_BattlePanelOffsets[index];
+            dx                    = g_BattlePanelOffsets[(u16)index];
             ACTIVE_X              = actor->screen_x.value + dx;
             index                 = actor->facing * 2 + g_Game.members[id].chr.character_id * 8;
-            dy                    = D_801EB0B1[index];
+            dy                    = D_801EB0B1[(u16)index];
             ACTIVE_Y              = actor->screen_y.value + dy;
             ACTIVE_DEPTH          = actor->depth;
             g_BattleCalcStats[1]  = g_Game.members[id].chr.stats;
@@ -72,10 +72,10 @@ NON_MATCHING void func_801D2B58(void) {
             TARGET_ACTION = &g_Game.members[target].u.turn.command.target;
             actor         = g_BattleSelectedActor;
             index         = g_Game.members[target].chr.character_id * 8 + actor->facing * 2;
-            dx            = g_BattlePanelOffsets[index];
+            dx            = g_BattlePanelOffsets[(u16)index];
             TARGET_X      = actor->screen_x.value + dx;
             index         = g_Game.members[target].chr.character_id * 8 + actor->facing * 2;
-            dy            = D_801EB0B1[index];
+            dy            = D_801EB0B1[(u16)index];
             TARGET_Y      = actor->screen_y.value + dy;
             TARGET_DEPTH  = actor->depth;
         } else {

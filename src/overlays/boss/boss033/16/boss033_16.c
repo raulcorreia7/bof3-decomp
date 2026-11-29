@@ -72,7 +72,8 @@ MATCH void func_800C1AF8(void) {
     }
 }
 
-MATCH void func_800C1B50(void) {
+/* func_800C1B50 */
+MATCH void Boss_DoNothing(void) {
 }
 
 /* func_800C1B58 */
@@ -128,7 +129,8 @@ MATCH void func_800C1D14(void) {
     enemy->hp = 65535;
 }
 
-MATCH void func_800C1D68(void) {
+/* func_800C1D68 */
+MATCH void Boss_DoNothing_800C1D68(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"
@@ -153,7 +155,7 @@ MATCH void Boss_EndBattle(void) {
 }
 
 /* func_800C1E2C */
-MATCH void Boss_RunMode2(void) {
+MATCH void Boss_RunModeEnemy2(void) {
     SYS_DISPATCH_TASK(D_800C27AC, 1, g_Self);
 }
 

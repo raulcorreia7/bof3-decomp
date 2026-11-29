@@ -1,8 +1,7 @@
 #ifndef OVERLAY_SCENARIO_SCENA10_00_H
 #define OVERLAY_SCENARIO_SCENA10_00_H
 
-/* The scenario/scena10/00 overlay's local declarations. Only this image
- * includes the file. */
+/* The scenario/scena10/00 overlay's local declarations. */
 
 #include "overlays/scenario/scenario.h"
 
@@ -28,9 +27,7 @@ extern u8      D_801FE874[];
 /* The g_SceneFlags bit the scene trigger row flags count from. */
 #define SCENE_TRIGGER_FLAG_BASE 0x20
 
-/* The scene trigger rows func_801FD5C0 and func_801FD734 search by cell: the scene flag bit
- * that marks the row used, the script it starts, and the cell it covers. Sixteen rows fill the
- * span up to D_801FE8F4. */
+/* The scene trigger rows func_801FD5C0 and func_801FD734 search by cell. */
 typedef struct SceneTriggerRow {
     u8  flag;   /* +0x0 - flag bit index, offset by SCENE_TRIGGER_FLAG_BASE, in g_SceneFlags */
     u8  script; /* +0x1 - Script_Select selector */

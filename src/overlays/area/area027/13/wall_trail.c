@@ -291,7 +291,8 @@ MATCH void func_801F304C(AreaTrail* trail) {
     } while ((i & BYTE_MASK) < 32u);
 }
 
-MATCH void func_801F3120(void) {
+/* func_801F3120 */
+MATCH void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F3ABC, SELF(Actor)->header.step);
 }
 

@@ -264,8 +264,7 @@ MATCH void func_801D1914(s16 amount) {
 /* func_801D1A20 */
 #include "shared/GFX_DrawColorFan.h"
 
-/* Two tinted slivers between the work position and its target, then eight
- * stepped segments along the span. */
+/* Two tinted slivers between the work position and its target, then eight stepped segments along the span. */
 /* func_801D1C1C */
 MATCH void Scene_Scenario15FanDrawTrail(s32* from, s32* to, u8 level) {
     POLY_G4* prim;

@@ -1,13 +1,11 @@
 #ifndef OVERLAY_SCENARIO_SCENA03_00_H
 #define OVERLAY_SCENARIO_SCENA03_00_H
 
-/* The scenario/scena03/00 overlay's local declarations. Only this image
- * includes the file. */
+/* The scenario/scena03/00 overlay's local declarations. */
 #include "overlays/scenario/scenario.h"
 #include "engine/game/00/game_00.h"
 
-/* The line record func_801F88FC draws at +0x0C of the task row: the radius and the two angles of
- * its direction, a scale and a colour multiplier for each end. */
+/* The line record func_801F88FC draws at +0x0C of the task row. */
 typedef struct Scena03Line {
     s16   radius;      /* +0x00 */
     s16   yaw;         /* +0x02 */
@@ -108,8 +106,7 @@ void func_801F88FC(Scena03Line* line);
 
 void func_801F7FFC(Scena03Quad* quad);
 
-/* The area probes Scene_Scenario3TestStepTrigger dispatches to: each tests the entry coordinates against the cells
- * of its area. */
+/* The area probes Scene_Scenario3TestStepTrigger dispatches to: each tests the entry coordinates against the cells of its area. */
 s32 func_801FC7EC(s32 entry_x, s32 entry_y);
 s32 func_801FC8AC(s32 entry_x, s32 entry_y);
 /* func_801FC944 */
