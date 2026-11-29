@@ -29,10 +29,10 @@ MATCH void BMagic_IceblastStart(void) {
     SELF(PartyMember)->pos.z.fixed    = actor->pos.z.fixed;
     jitter                            = D_801F065C;
     do {
-        if (rand() & 1) {
-            *jitter = -(rand() & 0xF);
+        if RANDOM_MASK (1) {
+            *jitter = -RANDOM_MASK(0xF);
         } else {
-            *jitter = rand() & 0xF;
+            *jitter = RANDOM_MASK(0xF);
         }
         jitter++;
     } while (jitter < &D_801F065C[56]);
@@ -417,7 +417,7 @@ MATCH void BMagic_IceblastIceShardDraw(void) {
                 SELF(PartyMember)->timer = SELF(PartyMember)->unk_09;
             }
         }
-        setRGB0(prim, 0x40, 0x40, (rand() & 0x7F) + 0x40);
+        setRGB0(prim, 0x40, 0x40, RANDOM_MASK(0x7F) + 0x40);
         RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         Area_CellAddPrim(x, y, 0, sizeof(POLY_F3));
     }

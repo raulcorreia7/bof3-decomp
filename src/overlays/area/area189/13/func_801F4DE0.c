@@ -27,7 +27,7 @@ MATCH void func_801F4DE0(void) {
     SELF(Actor)->script_record = 0;
     g_EncounterSteps           = 0;
 
-    value = (rand() & 0x1F) + 0x96;
+    value = RANDOM_MASK(0x1F) + 0x96;
     count = Party_CountOrder(PARTY_ORDER_FIELD);
     for (i = 0; i < count; i++) {
         if ((Char_CountEquipped(g_Game.members[i].character_index, EQUIP_GROUP_ACCESSORY, 0x15) & BYTE_MASK) != 0) {

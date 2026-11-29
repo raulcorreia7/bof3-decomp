@@ -83,46 +83,46 @@ MATCH void func_801EEFB8(void) {
         switch (SELF(PartyMember)->facing) {
             case 0:
                 if (!(SELF(PartyMember)->unk_04 & 1)) {
-                    SELF(PartyMember)->unk_18 = (rand() & 0xFF) + 0xE80;
+                    SELF(PartyMember)->unk_18 = RANDOM_MASK(0xFF) + 0xE80;
                 } else {
-                    SELF(PartyMember)->unk_18 = (rand() & 0xFF) + 0x80;
+                    SELF(PartyMember)->unk_18 = RANDOM_MASK(0xFF) + 0x80;
                 }
-                SELF(PartyMember)->unk_1C = ((rand() & 0xFF) - 0x80) & ANGLE_MASK;
-                if (!(rand() & 0xF)) {
-                    SELF(PartyMember)->unk_18 = (rand() & 0xFF) - 0x80;
+                SELF(PartyMember)->unk_1C = (RANDOM_MASK(0xFF) - 0x80) & ANGLE_MASK;
+                if (!RANDOM_MASK(0xF)) {
+                    SELF(PartyMember)->unk_18 = RANDOM_MASK(0xFF) - 0x80;
                 }
                 break;
             case 1:
                 if (!(SELF(PartyMember)->unk_04 & 1)) {
-                    SELF(PartyMember)->unk_1C = (rand() & 0xFF) + 0xE80;
+                    SELF(PartyMember)->unk_1C = RANDOM_MASK(0xFF) + 0xE80;
                 } else {
-                    SELF(PartyMember)->unk_1C = (rand() & 0xFF) + 0x80;
+                    SELF(PartyMember)->unk_1C = RANDOM_MASK(0xFF) + 0x80;
                 }
-                SELF(PartyMember)->unk_18 = ((rand() & 0xFF) - 0x80) & ANGLE_MASK;
-                if (!(rand() & 0xF)) {
-                    SELF(PartyMember)->unk_1C = (rand() & 0xFF) - 0x80;
+                SELF(PartyMember)->unk_18 = (RANDOM_MASK(0xFF) - 0x80) & ANGLE_MASK;
+                if (!RANDOM_MASK(0xF)) {
+                    SELF(PartyMember)->unk_1C = RANDOM_MASK(0xFF) - 0x80;
                 }
                 break;
             case 2:
                 if (SELF(PartyMember)->unk_04 & 1) {
-                    SELF(PartyMember)->unk_18 = (rand() & 0xFF) + 0xE80;
+                    SELF(PartyMember)->unk_18 = RANDOM_MASK(0xFF) + 0xE80;
                 } else {
-                    SELF(PartyMember)->unk_18 = (rand() & 0xFF) + 0x80;
+                    SELF(PartyMember)->unk_18 = RANDOM_MASK(0xFF) + 0x80;
                 }
-                SELF(PartyMember)->unk_1C = ((rand() & 0xFF) - 0x80) & ANGLE_MASK;
-                if (!(rand() & 0xF)) {
-                    SELF(PartyMember)->unk_18 = (rand() & 0xFF) - 0x80;
+                SELF(PartyMember)->unk_1C = (RANDOM_MASK(0xFF) - 0x80) & ANGLE_MASK;
+                if (!RANDOM_MASK(0xF)) {
+                    SELF(PartyMember)->unk_18 = RANDOM_MASK(0xFF) - 0x80;
                 }
                 break;
             case 3:
                 if (SELF(PartyMember)->unk_04 & 1) {
-                    SELF(PartyMember)->unk_1C = (rand() & 0xFF) + 0xE80;
+                    SELF(PartyMember)->unk_1C = RANDOM_MASK(0xFF) + 0xE80;
                 } else {
-                    SELF(PartyMember)->unk_1C = (rand() & 0xFF) + 0x80;
+                    SELF(PartyMember)->unk_1C = RANDOM_MASK(0xFF) + 0x80;
                 }
-                SELF(PartyMember)->unk_18 = ((rand() & 0xFF) - 0x80) & ANGLE_MASK;
-                if (!(rand() & 0xF)) {
-                    SELF(PartyMember)->unk_1C = (rand() & 0xFF) - 0x80;
+                SELF(PartyMember)->unk_18 = (RANDOM_MASK(0xFF) - 0x80) & ANGLE_MASK;
+                if (!RANDOM_MASK(0xF)) {
+                    SELF(PartyMember)->unk_1C = RANDOM_MASK(0xFF) - 0x80;
                 }
                 break;
         }

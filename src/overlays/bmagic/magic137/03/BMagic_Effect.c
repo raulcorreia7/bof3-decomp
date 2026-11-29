@@ -102,7 +102,8 @@ MATCH void BMagic_CoronaRayStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF174(void) {
+/* func_801EF174 */
+MATCH void BMagic_ChillRayGrow(void) {
     PartyMember* work = SELF(PartyMember);
     u8           count;
     u8           phase = work->param.phase;

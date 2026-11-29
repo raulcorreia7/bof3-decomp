@@ -19,7 +19,7 @@ MATCH u8 func_801F36B0(void) {
                     effect->x     = SELF(Actor)->pos.x.fixed;
                     effect->z     = SELF(Actor)->pos.y.fixed + (effect->side != 0 ? TO_COORD_HALF(2) : -TO_COORD_HALF(2));
                     effect->y     = SELF(Actor)->pos.z.fixed + TO_COORD(384);
-                    effect->speed = (((rand() & 0x1FF) - 0x180) << 16) / 32;
+                    effect->speed = ((RANDOM_MASK(0x1FF) - 0x180) << 16) / 32;
                     effect->state += 1;
                     break;
                 case 1:
@@ -27,7 +27,7 @@ MATCH u8 func_801F36B0(void) {
                     effect->z += effect->side != 0 ? -0xC00 : 0xC00;
                     effect->y += effect->speed;
                     if (--effect->timer == 0) {
-                        effect->angle = (rand() & 0x1F) | (effect->side != 0 ? ANGLE_90 : -ANGLE_90);
+                        effect->angle = RANDOM_MASK(0x1F) | (effect->side != 0 ? ANGLE_90 : -ANGLE_90);
                         effect->state += SELF(Actor)->unk_06 + 1;
                         effect->timer = 0x20;
                     }
@@ -45,7 +45,7 @@ MATCH u8 func_801F36B0(void) {
                     effect->z     = (rsin(effect->angle) << 4) + SELF(Actor)->pos.y.fixed;
                     effect->angle = (effect->angle + (effect->side != 0 ? 128 : -128)) & ANGLE_MASK;
                     if (SELF(Actor)->unk_06 == 2) {
-                        effect->speed = (rand() & 0x7F) + 128;
+                        effect->speed = RANDOM_MASK(0x7F) + 128;
                         effect->timer = 16;
                         effect->state += 1;
                     }

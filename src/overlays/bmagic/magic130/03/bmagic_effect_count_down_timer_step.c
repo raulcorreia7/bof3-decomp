@@ -147,7 +147,7 @@ MATCH void BMagic_VenomRingDrawBand(void) {
     s32      i;
 
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_14;
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_14 * 2 + (rand() & 7);
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_14 * 2 + RANDOM_MASK(7);
     g_ScratchPadVectors[0].vx    = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[1]);
     g_ScratchPadVectors[0].vy    = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[1]);
     g_ScratchPadVectors[1].vx    = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);

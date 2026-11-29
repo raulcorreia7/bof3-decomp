@@ -11,12 +11,12 @@ MATCH void Effect_StartOrbit(void) {
         g_BMagicOrbit->pos.y.fixed   = g_BattleEffectBattler->pos.y.fixed + rcos(g_ScratchPad.cells.halves[2]) * g_ScratchPad.cells.halves[0];
         g_BMagicOrbit->pos.z.fixed   = g_BattleEffectBattler->pos.z.fixed;
         g_BMagicOrbit->angle         = g_ScratchPad.cells.halves[2];
-        g_BMagicOrbit->timer_05      = (rand() & 7) + 5;
-        g_BMagicOrbit->timer_06      = (rand() & 7) + 5;
-        g_BMagicOrbit->timer_07      = (rand() & 7) + 5;
+        g_BMagicOrbit->timer_05      = RANDOM_MASK(7) + 5;
+        g_BMagicOrbit->timer_06      = RANDOM_MASK(7) + 5;
+        g_BMagicOrbit->timer_07      = RANDOM_MASK(7) + 5;
         g_BMagicOrbit->unk_03        = 0;
         g_BMagicOrbit->unk_09        = 0;
-        g_BMagicOrbit->unk_0A        = (rand() & 3) << 3;
+        g_BMagicOrbit->unk_0A        = RANDOM_MASK(3) << 3;
         g_BMagicOrbit->unk_0B        = rand();
         g_BMagicOrbit->radius        = g_ScratchPad.cells.halves[0];
         g_BMagicOrbit->header.step++;

@@ -154,7 +154,7 @@ MATCH void BMagic_BonebreakMoteLaunch(void) {
     count                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = count;
     if (!(count & BYTE_MASK)) {
-        offset                 = rand() & 0x7;
+        offset                 = RANDOM_MASK(0x7);
         actor                  = g_BattleSelectedActor;
         work                   = SELF(PartyMember);
         work->pos.x.fixed      = actor->pos.x.fixed;
@@ -162,7 +162,7 @@ MATCH void BMagic_BonebreakMoteLaunch(void) {
         COORD_INT(work->pos.z) = (s16)((u16)COORD_INT(actor->pos.z) + (offset << 5));
         radius_cell            = &g_ScratchPadHalves;
         *radius_cell           = 0xC0 - (offset << 4);
-        phase                  = rand() & 0x7;
+        phase                  = RANDOM_MASK(0x7);
         D_1F800004             = phase << 9;
         SELF(PartyMember)->pos.x.fixed += (rsin(phase << 9) * *radius_cell) >> 3;
         FAKE_BARRIER(); /* FAKE: keeps the angle load after the x update, as retail does. */

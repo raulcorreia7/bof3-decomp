@@ -58,7 +58,7 @@ MATCH void func_801FE12C(void) {
 }
 
 /* func_801FE170 */
-MATCH s32 Scene_Scenario8TestStepTrigger(s32 x, s32 y) {
+MATCH s8 Scene_Scenario8TestStepTrigger(s32 x, s32 y) {
     if ((LOHU(g_GameAreaId) == AREA_ID_DAUNA_MINE_ADULT) && (x == TO_COORD(51) + COORD_HALF) && ((FIX_INT(y) - 39) < 2U)) {
         if (SYS_TestFlag(g_SceneFlags, 6) == 0) {
             Game_SetScriptActive();
@@ -84,7 +84,7 @@ block_7:
 
 /* Starts the scene script for the cell at x, y in the mine, the Cedar Woods house, the farm, the Ogre Road and the Mikba checkpoint; returns 1 when one starts. */
 /* func_801FE2A0 */
-MATCH s32 Scene_Scenario8TestArriveTrigger(s32 x, s32 y) {
+MATCH s8 Scene_Scenario8TestArriveTrigger(s32 x, s32 y) {
     if (LOHU(g_GameAreaId) == AREA_ID_DAUNA_MINE_ADULT && !SYS_TestFlag(g_SceneFlags, 5) && (u32)(FIX_INT(x) - 0x1C) < 2 && (u32)(FIX_INT(y) - 0x2B) < 2) {
         g_ScenarioState.state_04 = 4;
         g_ScenarioState.step     = 0;

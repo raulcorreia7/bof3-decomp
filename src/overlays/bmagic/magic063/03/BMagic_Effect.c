@@ -263,9 +263,9 @@ MATCH void BMagic_SuddenDeathOrbitStart(void) {
     g_BMagicOrbit->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + (rsin(0) << 5);
     g_BMagicOrbit->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + (rcos(0) << 5);
     g_BMagicOrbit->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
-    g_BMagicOrbit->timer_05    = (rand() & 7) + 5;
-    g_BMagicOrbit->timer_06    = (rand() & 7) + 5;
-    g_BMagicOrbit->timer_07    = (rand() & 7) + 5;
+    g_BMagicOrbit->timer_05    = RANDOM_MASK(7) + 5;
+    g_BMagicOrbit->timer_06    = RANDOM_MASK(7) + 5;
+    g_BMagicOrbit->timer_07    = RANDOM_MASK(7) + 5;
     g_BMagicOrbit->angle       = 0;
     g_BMagicOrbit->unk_03      = 7;
     g_BMagicOrbit->unk_09      = 0;

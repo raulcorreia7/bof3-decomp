@@ -223,7 +223,7 @@ MATCH void BMagic_WallOfFireDrawGlow(void) {
     s32      i;
     s32      tpage;
 
-    g_ScratchPad.cells.halves[0] = (rand() & 0xF) + 0x40;
+    g_ScratchPad.cells.halves[0] = RANDOM_MASK(0xF) + 0x40;
     g_ScratchPad.cells.halves[7] = SELF(PartyMember)->unk_09 * 10;
     for (i = 0; i < 8; i++) {
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);

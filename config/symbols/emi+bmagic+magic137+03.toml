@@ -13,6 +13,7 @@ Effect_CountDownTimerCallSelector = { addr = 0x801EEEFC, type = "func", source =
 BMagic_CoronaEnd = { addr = 0x801EEF64, type = "func", source = "Corona effect routine: end. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DispatchEffectMode = { addr = 0x801EEFD4, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic137." }
 BMagic_CoronaRayStart = { addr = 0x801EF090, type = "func", source = "Corona effect routine: ray start. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_ChillRayGrow = { addr = 0x801EF174, type = "func", source = "same body as emi/bmagic/magic067/03@0x801EF44C BMagic_ChillRayGrow" }
 Effect_Drift = { addr = 0x801EF2C4, type = "func", source = "Drifts the effect actor each frame along its phase (header.param.phase) and at effect timer (byte 0x09) value 0x30 lowers the ticker (byte 0x0B) of battler g_BattleEffectBattler and clears the effect in magic137 (Corona)." }
 Effect_SetFacingMatrix = { addr = 0x801EF3B0, type = "func", source = "Sets the GTE model matrix from the effect's facing and its position, half its height span deep, viewed through the camera in magic137." }
 BMagic_CoronaRayDraw = { addr = 0x801EF4C4, type = "func", source = "Corona effect routine: ray draw. Role read from the body, with the port's routine at the same address as evidence." }

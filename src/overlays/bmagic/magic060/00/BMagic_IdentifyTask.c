@@ -114,7 +114,7 @@ MATCH void BMagic_IdentifyRoll(void) {
     if (value < -15) {
         threshold = 2;
     }
-    value      = threshold > (rand() & 0xF);
+    value      = threshold > RANDOM_MASK(0xF);
     identified = Effect_TargetIsIdentified();
     if (identified != 0) {
         SELF(PartyMember)->unk_04 = 1;

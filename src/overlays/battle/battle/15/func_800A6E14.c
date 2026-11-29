@@ -49,15 +49,15 @@ MATCH void func_800A6E14(u8 value) {
         if (g_Battle.genes[i] == 12) {
             for (j = 0; j < 14; j++) {
                 if (D_800B6F60[j] == 0) {
-                    if (rand() % 10 == 0) {
-                        if (rand() & 1) {
+                    if (RANDOM_MOD(10) == 0) {
+                        if RANDOM_MASK (1) {
                             D_800B6F60[j]++;
                         } else {
                             D_800B6F60[j]--;
                         }
                     }
-                } else if (rand() & 1) {
-                    if (rand() & 1) {
+                } else if RANDOM_MASK (1) {
+                    if RANDOM_MASK (1) {
                         D_800B6F60[j]++;
                     } else {
                         D_800B6F60[j]--;

@@ -20,7 +20,7 @@ MATCH s32 func_801F2FC4(void) {
                 spark->velocity.vz = -spark->velocity.vz;
             }
             spark->header.shade -= 2;
-            spark->frame       = rand() & 7;
+            spark->frame       = RANDOM_MASK(7);
             life               = spark->header.life - 1;
             spark->header.life = life;
             if (life == 0) {

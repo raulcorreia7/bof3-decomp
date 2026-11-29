@@ -223,7 +223,7 @@ MATCH void BMagic_ThunderClapBoltDrawFlash(void) {
     s32*     radius;
     s32      i;
 
-    g_ScratchPad.cells.words[0] = (rand() & 7) + SELF(PartyMember)->timer * 4;
+    g_ScratchPad.cells.words[0] = RANDOM_MASK(7) + SELF(PartyMember)->timer * 4;
     SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     i      = 0;

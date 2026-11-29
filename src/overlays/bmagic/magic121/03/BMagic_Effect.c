@@ -210,7 +210,7 @@ MATCH void BMagic_DrawDragonBreath(void) {
         }
         g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_09 * 15;
         prev_jitter                  = jitter;
-        jitter                       = rand() & 3;
+        jitter                       = RANDOM_MASK(3);
         prim                         = (POLY_G4*)g_GfxPrimCursor;
         g_ScratchPad.cells.halves[0] += prev_jitter;
         g_ScratchPad.cells.halves[1] += jitter;

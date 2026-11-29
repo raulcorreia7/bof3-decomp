@@ -14,10 +14,10 @@ MATCH void func_801F4B80(void) {
     second.vz = SELF(Actor)->pos.z.fixed;
     first.vz  = second.vz;
 
-    first.vx += ((rand() & 0xFF) << 8) - 0x8000;
-    first.vy += ((rand() & 0xFF) << 8) - 0x8000;
-    second.vx += ((rand() & 0xFF) << 8) - 0x8000;
-    second.vy += ((rand() & 0xFF) << 8) - 0x8000;
+    first.vx += (RANDOM_MASK(0xFF) << 8) - 0x8000;
+    first.vy += (RANDOM_MASK(0xFF) << 8) - 0x8000;
+    second.vx += (RANDOM_MASK(0xFF) << 8) - 0x8000;
+    second.vy += (RANDOM_MASK(0xFF) << 8) - 0x8000;
 
     PushMatrix();
     Camera_SetMatrix(&camera);

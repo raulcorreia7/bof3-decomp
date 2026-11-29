@@ -30,7 +30,7 @@ MATCH void func_801569B8(u8* record, s32 cell_x, s32 cell_y) {
         prim = g_GfxPrimCursor;
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
-        jitter = rand() & 3;
+        jitter = RANDOM_MASK(3);
         swing  = abs(16 - ((g_FrameCount & 0x1FFF) >> 8));
         step   = i * 32;
         step += 32;

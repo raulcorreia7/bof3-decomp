@@ -24,7 +24,7 @@ MATCH void BMagic_RecallStart(void) {
     y                                     = channel[1];
     work->pos.y.fixed                     = y;
     SELF(PartyMember)->pos.z.part.integer = Area_HeightSample(work->pos.x.fixed, y);
-    SELF(PartyMember)->param.unk_0B       = rand() & 0x3F;
+    SELF(PartyMember)->param.unk_0B       = RANDOM_MASK(0x3F);
     SELF(PartyMember)->unk_09             = 0x30;
     SELF(PartyMember)->header.mode += 1;
 }

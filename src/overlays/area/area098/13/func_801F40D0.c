@@ -14,8 +14,8 @@ MATCH void func_801F40D0(s32 unused) {
             slot->active     = 1;
             slot->type       = 0;
             slot->life       = 8;
-            angle            = rand() & 0xFFF;
-            speed            = ((rand() & 0xFFF) << 5) + 0x10000;
+            angle            = RANDOM_MASK(0xFFF);
+            speed            = (RANDOM_MASK(0xFFF) << 5) + 0x10000;
             shade            = speed / 0x300;
             slot->tail_shade = shade;
             slot->head_shade = shade;

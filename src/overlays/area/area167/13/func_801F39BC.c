@@ -22,7 +22,7 @@ MATCH void func_801F39BC(void) {
 
     layer = SELF(Actor)->param.unk_0B - 0x4B;
     if (SELF(Actor)->header.step == 0) {
-        SELF(Actor)->vel.y    = ((layer * 3) << 9) + 0xC00 + (rand() & 0xFF);
+        SELF(Actor)->vel.y    = ((layer * 3) << 9) + 0xC00 + RANDOM_MASK(0xFF);
         side                  = COORD_FRAC(SELF(Actor)->pos.x) == 0;
         SELF(Actor)->screen_x = D_801F4AC4[side][0];
         side                  = COORD_FRAC(SELF(Actor)->pos.x) == 0;

@@ -12,7 +12,7 @@ MATCH void func_801F3268(u8 count) {
     }
     for (i = 0; i < 16; i++) {
         a        = RANDOM_MASK(0xF);
-        b        = rand() & 0xF;
+        b        = RANDOM_MASK(0xF);
         tmp      = order[a];
         order[a] = order[b];
         order[b] = tmp;

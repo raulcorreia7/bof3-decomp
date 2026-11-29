@@ -121,7 +121,7 @@ MATCH void BMagic_DreamBreathMoteDraw(void) {
     g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_09 * 4;
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->unk_09 * 6;
     if (SELF(PartyMember)->unk_09 >= 9) {
-        g_ScratchPad.cells.halves[2] += rand() & 0xF;
+        g_ScratchPad.cells.halves[2] += RANDOM_MASK(0xF);
     }
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->timer * 8;
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->timer * 4;

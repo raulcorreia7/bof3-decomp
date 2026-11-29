@@ -32,7 +32,7 @@ MATCH void func_801F3768(s32 shade, s32 rise) {
             cell_x      = TO_COORD(col);
             cell_y      = TO_COORD(row);
             prim->tpage = getTPage(0, 1, 0x2C0, 0x100);
-            prim->clut  = 0x78CA;
+            prim->clut  = getClut(160, 483);
             setRGB0(prim, shade / 2, shade, shade / 2);
             Area_CellAddPrim(cell_x, cell_y, 1, sizeof(POLY_FT4));
         }

@@ -149,7 +149,7 @@ MATCH void BMagic_InfernoFlameColumnStart(void) {
     s16 phase;
     u8  mask;
 
-    SELF(PartyMember)->timer            = (rand() & 3) << 4;
+    SELF(PartyMember)->timer            = RANDOM_MASK(3) << 4;
     angle                               = 0xC0 - SELF(PartyMember)->timer;
     g_ScratchPad.cells.halves[0]        = angle;
     mask                                = SELF(PartyMember)->unk_04 & 7;
@@ -315,7 +315,7 @@ MATCH void BMagic_InfernoFlameSparkStart(void) {
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
         radius                         = &g_ScratchPad.cells.halves[0];
         *radius                        = 0x100;
-        phase                          = rand() & 7;
+        phase                          = RANDOM_MASK(7);
         g_ScratchPad.cells.halves[5]   = phase << 9;
         SELF(PartyMember)->pos.x.fixed += (rsin(phase << 9) * *radius) >> 3;
         SELF(PartyMember)->pos.y.fixed += (rcos(g_ScratchPad.cells.halves[5]) * *radius) >> 3;

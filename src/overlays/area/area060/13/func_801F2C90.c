@@ -35,7 +35,7 @@ MATCH void func_801F2C90(void) {
     setXY4(poly, 0, 0x38, 0x140, 0x38, 0, 0x58, 0x140, 0x58);
     setUV4(poly, 0, 0, 0xFF, 0, 0, 0x40, 0xFF, 0x40);
     poly->tpage = (GetGraphType() == 1 || GetGraphType() == 2) ? 0x225 : 0x95;
-    poly->clut  = 0x7900;
+    poly->clut  = getClut(0, 484);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_FT4));
 
     rect = (RECT*)g_GfxPrimCursor;
@@ -69,7 +69,7 @@ MATCH void func_801F2C90(void) {
         poly->x2    = x;
         poly->x3    = x + 0x100;
         poly->tpage = (GetGraphType() == 1 || GetGraphType() == 2) ? 0x229 : 0x99;
-        poly->clut  = 0x7980;
+        poly->clut  = getClut(0, 486);
         func_801F3288(sizeof(POLY_FT4));
     }
 

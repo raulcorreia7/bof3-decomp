@@ -6,7 +6,7 @@ MATCH void Effect_SparkleDrawDisc(void) {
 
     SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), 0);
     Area_CellAddPrim(EFFECT_SPARKLE_TASK->pos.x.fixed, EFFECT_SPARKLE_TASK->pos.y.fixed, 2, sizeof(DR_MODE));
-    g_ScratchPad.cells.halves[2] = EFFECT_SPARKLE_TASK->unk_06 + (rand() & 3);
+    g_ScratchPad.cells.halves[2] = EFFECT_SPARKLE_TASK->unk_06 + RANDOM_MASK(3);
     g_ScratchPad.cells.halves[0] = EFFECT_SPARKLE_TASK->unk_20;
     g_ScratchPad.cells.halves[1] = EFFECT_SPARKLE_TASK->unk_22;
     g_ScratchPad.cells.halves[4] = EFFECT_SPARKLE_COLORS[EFFECT_SPARKLE_TASK->unk_04][EFFECT_SPARKLE_TASK->unk_03][0] * EFFECT_SPARKLE_TASK->timer_05;

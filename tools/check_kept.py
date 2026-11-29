@@ -28,6 +28,14 @@ A dead declaration, one that only the file defining it names, goes with a line t
 
     Removed: <name> <reason>
 
+A record folded into a role typedef (`struct X` replaced by `typedef Generic X;`) passes when the
+typedef's record keeps every named member and typed member of X. Where a member would degrade
+(a typed member read as an integer, a member no longer present), the line
+
+    Folded: <X> -> <Generic>
+
+passes it when `Generic` has the same size and the same member offsets and nesting as X.
+
 A rename passes with `Renamed: <old> -> <new>` (`check_tree.sh` reads the same line) when <new> is
 in HEAD as the same kind of thing as <old> (a symbol row, function, global, typedef, record,
 enumerator or `#define`); a `#define` keeps its value with the renamed names replaced.
@@ -76,6 +84,7 @@ WEAK_WORDS = frozenset(
     "u8 s8 u16 s16 u32 s32 u64 s64 int char short long unsigned signed void const volatile".split()
 )
 KEPT_REMOVED = re.compile(r"^Kept-Removed:\s*(\S+)", re.M)
+FOLDED = re.compile(r"^Folded:\s*(\S+)\s*->\s*(\S+)", re.M)
 REMOVED = re.compile(r"^Removed:\s*(\S+)\s+\S", re.M)
 DEFINE = re.compile(r"^[ \t]*#[ \t]*define[ \t]+(\w+)(\([^)]*\))?(.*)$")
 INCLUDE = re.compile(r'^\s*#\s*include\s+"([^"]+)"', re.M)
@@ -507,13 +516,41 @@ def layout_signature(layouts: list[list[Member]]) -> set[tuple]:
     return {tuple((m.offset, m.path.count(".")) for m in layout) for layout in layouts}
 
 
+def typedef_target(name: str, snap: Snapshot) -> str | None:
+    """The name a role typedef resolves to through its chain of typedefs, or None when NAME is none."""
+    seen = {name}
+    target = snap.entities.typedefs.get(name)
+    while target:
+        target = re.sub(r"^(?:struct|union)\s+", "", target.strip())
+        if target in snap.entities.records or target not in snap.entities.typedefs:
+            return target
+        if target in seen:
+            return None
+        seen.add(target)
+        target = snap.entities.typedefs[target]
+    return None
+
+
+def same_layout(old: Entities, name: str, new: Entities, target: str) -> bool:
+    """Whether a record and the record of its typedef have one size and one member layout."""
+    return old.record_sizes.get(name) == new.record_sizes.get(target) and (
+        layout_signature(old.records[name]) == layout_signature(new.records[target])
+    )
+
+
 def compare(
-    before: Snapshot, after: Snapshot, removed: set[str], dead: set[str] = frozenset()
+    before: Snapshot,
+    after: Snapshot,
+    removed: set[str],
+    dead: set[str] = frozenset(),
+    folds: dict[str, str] | None = None,
 ) -> list[str]:
     """Every loss or degradation from BEFORE to AFTER, one line each.
 
-    REMOVED names pass outright; DEAD names pass when only one file named them in BEFORE.
+    REMOVED names pass outright; DEAD names pass when only one file named them in BEFORE; FOLDS
+    maps a record to the generic record its role typedef names, as a commit line states.
     """
+    folds = folds or {}
     problems: list[str] = []
     old, new = before.entities, after.entities
     removed = set(removed) | {
@@ -591,6 +628,15 @@ def compare(
             else:
                 problems.append(f"record {name} is gone")
                 continue
+        if layouts is None and name in new.typedefs:
+            target = typedef_target(name, after)
+            layouts = new.records.get(target) if target else None
+            if (
+                layouts
+                and folds.get(name) == target
+                and same_layout(old, name, new, target)
+            ):
+                continue
         if layouts is None:
             continue  # defined in a file this change does not touch
         for layout in old.records[name]:
@@ -606,6 +652,12 @@ def removals(base: str, head: str) -> tuple[set[str], set[str]]:
     return set(KEPT_REMOVED.findall(log)) | set(renaming.pairs(log)), set(
         REMOVED.findall(log)
     )
+
+
+def folded(base: str, head: str) -> dict[str, str]:
+    """The `Folded: <record> -> <generic>` lines of the commits in BASE..HEAD."""
+    log = git("log", "--format=%B", f"{base}..{head}", root=ROOT)
+    return dict(FOLDED.findall(log))
 
 
 def kinds(name: str, snap: Snapshot) -> set[str]:
@@ -704,7 +756,16 @@ def main(argv: list[str]) -> int:
             for n in before_entities.records
             if n in after_tokens and n not in after_entities.records
         }
-        extra = sorted(record_files(trees["after"], missing) - set(changed))
+        # A role typedef names its record, which may lie in an untouched header.
+        targets = {
+            typedef_target(n, Snapshot(after_entities, {}, {}, {}, {}))
+            for n in before_entities.records
+            if n not in after_entities.records and n in after_entities.typedefs
+        }
+        extra = sorted(
+            record_files(trees["after"], missing | {t for t in targets if t})
+            - set(changed)
+        )
         if extra:
             merge(after_entities, scan(trees["after"], extra))
         before = Snapshot(
@@ -714,7 +775,11 @@ def main(argv: list[str]) -> int:
     kept_removed, removed = removals(base, head)
     renamed = rename_problems(renaming.since(base, head), before, after)
     problems = sorted(
-        set(compare(before, after, kept_removed - set(renamed), removed))
+        set(
+            compare(
+                before, after, kept_removed - set(renamed), removed, folded(base, head)
+            )
+        )
         | set(renamed.values())
     )
     for problem in problems:

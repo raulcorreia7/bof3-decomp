@@ -269,7 +269,8 @@ MATCH void BMagic_NueStompJumpStart(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-MATCH void func_801EFA14(void) {
+/* func_801EFA14 */
+MATCH void BMagic_NueStompEndWhenChildDone_801EFA14(void) {
     BMagic_ClearWorkFlagsAndStep();
 }
 

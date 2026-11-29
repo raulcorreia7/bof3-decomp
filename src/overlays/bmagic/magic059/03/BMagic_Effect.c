@@ -169,7 +169,8 @@ MATCH void BMagic_TornadoFunnelGrow(void) {
     }
 }
 
-MATCH void func_801EF570(void) {
+/* func_801EF570 */
+MATCH void BMagic_TornadoHold_801EF570(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(unk_09, 1, 160);

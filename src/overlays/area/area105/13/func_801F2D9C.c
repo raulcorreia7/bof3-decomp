@@ -28,7 +28,7 @@ MATCH void func_801F2D9C(s32 phase) {
         SetShadeTex(prim, 0);
         SetSemiTrans(prim, 1);
         prim->tpage  = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_QUARTER, 704, 256);
-        prim->clut   = 0x78C6;
+        prim->clut   = getClut(96, 483);
         corner[0].vx = corner[2].vx = x = (phase * 4 + ((g_Area105CellRows[i].x - 0x80) << 7)) - 0x40;
         corner[1].vx = corner[3].vx = (phase * 4 + ((g_Area105CellRows[i].x + g_Area105CellRows[i].width - 0x81) << 7)) + 0x40;
         corner[0].vy = corner[1].vy = y = (phase * 4 + ((g_Area105CellRows[i].y - 0x80) << 7)) - 0x40;

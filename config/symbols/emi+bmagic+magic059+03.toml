@@ -14,6 +14,7 @@ BMagic_TornadoTask = { addr = 0x801EEC04, type = "func", source = "Tornado effec
 BMagic_TornadoStart = { addr = 0x801EED0C, type = "func", source = "Tornado effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DispatchEffectMode = { addr = 0x801EF1E0, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic059." }
 BMagic_TornadoFunnelGrow = { addr = 0x801EF504, type = "func", source = "Tornado effect routine: funnel grow. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_TornadoHold_801EF570 = { addr = 0x801EF570, type = "func", source = "same body as emi/bmagic/magic059/03@0x801F00DC BMagic_TornadoHold" }
 Effect_CountDownTimer = { addr = 0x801EF5C0, type = "func", source = "Raises the effect timer (byte 0x09) by 1, counts the effect counter (byte 0x0A) down and at zero lowers the active battler's ticker (byte 0x0B) and clears the effect in magic059 (Tornado)." }
 BMagic_TornadoFunnelDrawBand = { addr = 0x801EF70C, type = "func", source = "Tornado effect routine: funnel draw band. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_TornadoMoteTask = { addr = 0x801EFE8C, type = "func", source = "Tornado effect routine: mote task. Role read from the body, with the port's routine at the same address as evidence." }

@@ -846,9 +846,9 @@ MATCH void BMagic_KaiserBreathDrawGlow(void) {
     s32      shade;
     u8       i;
 
-    g_ScratchPad.cells.halves[0] = g_BMagicKaiserBreathParticle->unk_06 + (rand() & 3);
+    g_ScratchPad.cells.halves[0] = g_BMagicKaiserBreathParticle->unk_06 + RANDOM_MASK(3);
     if (g_BMagicKaiserBreathParticle->header.mode != 0) {
-        shade = ((rand() & 3) + 4) * g_BMagicKaiserBreathParticle->timer_05;
+        shade = (RANDOM_MASK(3) + 4) * g_BMagicKaiserBreathParticle->timer_05;
     } else {
         shade = g_BMagicKaiserBreathParticle->timer_05 * 14;
     }

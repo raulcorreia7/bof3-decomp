@@ -157,9 +157,9 @@ MATCH void func_801EF678(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_09 * 5;
-    g_ScratchPad.cells.halves[4] = ((rand() & 3) + 3) * SELF(PartyMember)->unk_09;
-    g_ScratchPad.cells.halves[5] = ((rand() & 3) + 3) * SELF(PartyMember)->unk_09;
-    g_ScratchPad.cells.halves[6] = ((rand() & 3) + 3) * SELF(PartyMember)->unk_09;
+    g_ScratchPad.cells.halves[4] = (RANDOM_MASK(3) + 3) * SELF(PartyMember)->unk_09;
+    g_ScratchPad.cells.halves[5] = (RANDOM_MASK(3) + 3) * SELF(PartyMember)->unk_09;
+    g_ScratchPad.cells.halves[6] = (RANDOM_MASK(3) + 3) * SELF(PartyMember)->unk_09;
     g_ScratchPadVectors[2].vx    = FIXED_MUL(rsin(0), 128U);
     g_ScratchPadVectors[2].vy    = FIXED_MUL(rcos(0), 128U);
     for (i = 1; i <= 16; i++) {
