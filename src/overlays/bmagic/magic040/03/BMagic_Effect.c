@@ -4,9 +4,15 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
+void BMagic_EnlightenRaysDrawDisc(void);
+void BMagic_EnlightenRingStart(void);
+
+void BMagic_EnlightenRingStart(void);
+
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-MATCH void func_801EEC80(void) {
+/* func_801EEC80 */
+MATCH void BMagic_EnlightenStart(void) {
     PartyMember* battler;
     PartyMember* work;
     PartyMember* task;
@@ -42,7 +48,8 @@ MATCH void func_801EEC80(void) {
     SND_SEQueueSelection(0x100);
 }
 
-MATCH void func_801EEDFC(void) {
+/* func_801EEDFC */
+MATCH void BMagic_EnlightenApply(void) {
     PartyMember* work;
     u8           slot;
 
@@ -80,10 +87,10 @@ MATCH void func_801EEF8C(void) {
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if ((SELF(PartyMember)->header.flags & BMAGIC_EFFECT_IN_USE) != 0 && SELF(PartyMember)->header.step != 0) {
-        func_801EF7FC();
-        func_801EF600(SELF(PartyMember)->unk_09, SELF(PartyMember)->timer * 3);
+        BMagic_EnlightenRaysDrawDisc();
+        BMagic_EnlightenRaysDrawLines(SELF(PartyMember)->unk_09, SELF(PartyMember)->timer * 3);
         next_09 = SELF(PartyMember)->unk_09 + 4;
-        func_801EF600(next_09, SELF(PartyMember)->timer * 2);
+        BMagic_EnlightenRaysDrawLines(next_09, SELF(PartyMember)->timer * 2);
     }
 }
 
@@ -92,7 +99,7 @@ MATCH void func_801EF074(void) {
     SELF(PartyMember)->pos.x.fixed = BATTLE_ACTIVE_WORK->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = BATTLE_ACTIVE_WORK->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = BATTLE_ACTIVE_WORK->pos.z.fixed;
-    func_801EF430(g_Self);
+    BMagic_EnlightenAnchorToActor(g_Self);
     SELF(PartyMember)->unk_09 = 0;
     SELF(PartyMember)->timer  = 0;
     SELF(PartyMember)->header.step += 1;
@@ -110,7 +117,7 @@ MATCH void Effect_CountDownTimer(void) {
 void func_801EF388(void);
 
 MATCH void func_801EF248(void) {
-    Callback handlers[2] = {func_801EF2D8, func_801EF388};
+    Callback handlers[2] = {BMagic_EnlightenRingStart, func_801EF388};
 
     handlers[SELF(PartyMember)->header.step]();
     if (SELF(PartyMember)->header.flags & 0x1) {
@@ -120,12 +127,13 @@ MATCH void func_801EF248(void) {
     }
 }
 
-MATCH void func_801EF2D8(void) {
+/* func_801EF2D8 */
+MATCH void BMagic_EnlightenRingStart(void) {
     SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
-    func_801EF430(g_Self);
+    BMagic_EnlightenAnchorToActor(g_Self);
     SELF(PartyMember)->param.unk_0B = 0xB;
     SELF(PartyMember)->unk_09       = 0;
     SELF(PartyMember)->timer        = 128;
@@ -144,7 +152,8 @@ MATCH void func_801EF388(void) {
 
 #include "overlays/bmagic/shared/Effect_OffsetByTargetPose.h"
 
-MATCH void func_801EF430(void* task) {
+/* func_801EF430 */
+MATCH void BMagic_EnlightenAnchorToActor(void* task) {
     PartyMember* work;
     u32          slot;
     u8           type;
@@ -152,7 +161,8 @@ MATCH void func_801EF430(void* task) {
     EFFECT_OFFSET_BY_TARGET_POSE(D_801EFD24, D_801EFCCC, D_801EFC74);
 }
 
-MATCH void func_801EF600(u8 start, u16 radius) {
+/* func_801EF600 */
+MATCH void BMagic_EnlightenRaysDrawLines(u8 start, u16 radius) {
     LINE_G2* line;
     s32      tpage;
     u8       i;
@@ -178,7 +188,8 @@ MATCH void func_801EF600(u8 start, u16 radius) {
 
 #include "overlays/bmagic/shared/Effect_DrawGlowFan.h"
 
-MATCH void func_801EF7FC(void) {
+/* func_801EF7FC */
+MATCH void BMagic_EnlightenRaysDrawDisc(void) {
     POLY_G3* poly;
     s32      tpage;
     s32      i;

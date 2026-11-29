@@ -11,6 +11,7 @@ extern StepRoutines3 D_801EEC1C;
 
 extern StepRoutines4 D_801EEC28;
 
-void func_801EF670(void);
+/* func_801EF670 */
+void BMagic_BerserkRingDraw(void);
 
 #endif

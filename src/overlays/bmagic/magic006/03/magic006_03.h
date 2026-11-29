@@ -10,15 +10,18 @@ extern s16 D_1F800008;
 extern StepRoutines6 D_801EEC04;
 extern StepRoutines3 D_801EEC1C;
 extern StepRoutines4 D_801EEC28;
-/* The outer radius of each blade func_801EF478 draws, indexed by half its angle step. */
+/* The outer radius of each blade BMagic_MindSwordBladeDrawLead draws, indexed by half its angle step. */
 extern s16           D_801F0A30[];
 
-void func_801EEC90(void);
+/* func_801EEC90 */
+void BMagic_MindSwordStart(void);
 
 /* func_800AF3A0 */
 void Battle_StepRangeToward(VECTOR pos, s16 step);
 
-void func_801F0308(void);
-void func_801F0790(void);
+/* func_801F0308 */
+void BMagic_MindSwordSparkDraw(void);
+/* func_801F0790 */
+void BMagic_MindSwordFlashDraw(void);
 
 #endif

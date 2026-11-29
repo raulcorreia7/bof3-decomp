@@ -6,14 +6,15 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-MATCH void func_801EEC94(void) {
+/* func_801EEC94 */
+MATCH void BMagic_FocusStart(void) {
     u8   i;
     u8   slot;
     u16* dst;
     u16* src;
 
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
-    SELF(PartyMember)->unk_04       = func_801EEF3C();
+    SELF(PartyMember)->unk_04       = BMagic_FocusPickVariant();
     SELF(PartyMember)->param.unk_0B = 0;
     SELF(PartyMember)->header.mode += 1;
     slot = Battle_AllocEffect(1, 59);
@@ -51,7 +52,8 @@ MATCH void func_801EEC94(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-MATCH s32 func_801EEF3C(void) {
+/* func_801EEF3C */
+MATCH s32 BMagic_FocusPickVariant(void) {
     switch (g_Battle.action_id) {
         case ABILITY_FOCUS:
         default:
@@ -64,15 +66,16 @@ MATCH s32 func_801EEF3C(void) {
 /* func_801EEF64 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EEFA8(void) {
+/* func_801EEFA8 */
+MATCH void BMagic_FocusAuraRun(void) {
     StepRoutines6 handlers;
 
     handlers = D_801EEC10;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if ((SELF(PartyMember)->header.flags & 0x1) && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
-        func_801EFAA4();
-        func_801F0054();
+        BMagic_FocusAuraDrawRing();
+        BMagic_FocusAuraDrawDisc();
         PopMatrix();
     }
 }
@@ -89,7 +92,8 @@ MATCH void func_801EF070(void) {
     SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
 }
 
-MATCH void func_801EF0D4(void) {
+/* func_801EF0D4 */
+MATCH void BMagic_FocusAuraGrow(void) {
     u8 timer;
 
     timer                     = SELF(PartyMember)->unk_09 + 2;
@@ -100,7 +104,8 @@ MATCH void func_801EF0D4(void) {
     }
 }
 
-MATCH void func_801EF134(void) {
+/* func_801EF134 */
+MATCH void BMagic_FocusAuraSwell(void) {
     u8            timer_next;
     PartyMember** selected;
 
@@ -115,7 +120,8 @@ MATCH void func_801EF134(void) {
     }
 }
 
-MATCH void func_801EF1F4(void) {
+/* func_801EF1F4 */
+MATCH void BMagic_FocusAuraBrighten(void) {
     SELF(PartyMember)->unk_09 += 1;
     g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.r += 2;
     g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.g += 2;
@@ -136,7 +142,8 @@ MATCH void func_801EF320(void) {
     }
 }
 
-MATCH void func_801EF44C(void) {
+/* func_801EF44C */
+MATCH void BMagic_FocusAuraEnd(void) {
     u8 timer_next;
 
     SELF(PartyMember)->unk_09 += 1;
@@ -150,18 +157,20 @@ MATCH void func_801EF44C(void) {
     }
 }
 
-MATCH void func_801EF4E4(void) {
+/* func_801EF4E4 */
+MATCH void BMagic_FocusMoteRun(void) {
     StepRoutines3 handlers;
 
     handlers = D_801EEC28;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (ACTOR_IN_USE(*SELF(PartyMember)) && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
-        func_801EF758();
+        BMagic_FocusMoteDraw();
     }
 }
 
-MATCH void func_801EF584(void) {
+/* func_801EF584 */
+MATCH void BMagic_FocusMoteStart(void) {
     PartyMember* work;
     s16*         angle_cell;
     u8           count;
@@ -182,7 +191,8 @@ MATCH void func_801EF584(void) {
     }
 }
 
-MATCH void func_801EF690(void) {
+/* func_801EF690 */
+MATCH void BMagic_FocusMoteGrow(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(unk_09, 16, 128);
@@ -194,7 +204,8 @@ MATCH void Effect_CountDownTimer(void) {
 
 /* Draw the effect as a shaded box above its screen point, white at the top edge and tinted
  * at the bottom by the colour row the effect picks. */
-MATCH void func_801EF758(void) {
+/* func_801EF758 */
+MATCH void BMagic_FocusMoteDraw(void) {
     POLY_G4* prim;
     s32      tpage;
 
@@ -225,7 +236,8 @@ MATCH void func_801EF758(void) {
 
 /* Draw the magic039 flame as 64 shaded quads round the effect, each with a random wobble in its
  * height and outer radius, dark at the base and tinted at the top by the colour row it picks. */
-MATCH void func_801EFAA4(void) {
+/* func_801EFAA4 */
+MATCH void BMagic_FocusAuraDrawRing(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;
@@ -288,7 +300,8 @@ MATCH void func_801EFAA4(void) {
 
 /* Draw the magic039 disc as a fan of sixteen shaded triangles, white at the centre and tinted at
  * the rim by the colour row the effect picks, the tint growing with the effect size up to 16. */
-MATCH void func_801F0054(void) {
+/* func_801F0054 */
+MATCH void BMagic_FocusAuraDrawDisc(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;

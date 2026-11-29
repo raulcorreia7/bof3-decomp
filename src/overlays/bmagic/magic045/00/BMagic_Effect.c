@@ -4,11 +4,15 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC04(void) {
-    ACTOR_RUN_MODE_HANDLER(func_801EEC5C, func_801EEE58);
+void BMagic_BoneDartStart(void);
+
+/* func_801EEC04 */
+MATCH void BMagic_BoneDartTask(void) {
+    ACTOR_RUN_MODE_HANDLER(BMagic_BoneDartStart, func_801EEE58);
 }
 
-MATCH void func_801EEC5C(void) {
+/* func_801EEC5C */
+MATCH void BMagic_BoneDartStart(void) {
     u8   first;
     u16* dst;
     u16* src;
@@ -48,7 +52,8 @@ MATCH void func_801EEC5C(void) {
 /* func_801EEEA4 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EEEE8(void) {
+/* func_801EEEE8 */
+MATCH void BMagic_BoneDartShaftRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(D_801EF8DC + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -57,7 +62,8 @@ MATCH void func_801EEEE8(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-MATCH void func_801EEF80(void) {
+/* func_801EEF80 */
+MATCH void BMagic_BoneDartShaftStart(void) {
     PartyMember* work;
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     SELF(PartyMember)->unk_0C = 0x10000;
@@ -88,7 +94,8 @@ MATCH void func_801EEF80(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF118(void) {
+/* func_801EF118 */
+MATCH void BMagic_BoneDartShaftFly(void) {
     PartyMember** selected;
     PartyMember*  work;
     VECTOR        pos;
@@ -116,7 +123,8 @@ MATCH void func_801EF118(void) {
     }
 }
 
-MATCH void func_801EF2B0(void) {
+/* func_801EF2B0 */
+MATCH void BMagic_BoneDartShaftBounce(void) {
     s32          angle;
     s32          dz;
     u8           count;
@@ -144,7 +152,8 @@ MATCH void func_801EF2B0(void) {
 
 #include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
 
-MATCH void func_801EF40C(void) {
+/* func_801EF40C */
+MATCH void BMagic_BoneDartShadowRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(D_801EF8EC + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -153,7 +162,8 @@ MATCH void func_801EF40C(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-MATCH void func_801EF4A4(void) {
+/* func_801EF4A4 */
+MATCH void BMagic_BoneDartShadowStart(void) {
     s8 c                                  = -0x40;
     SELF(PartyMember)->pos.x.fixed        = g_BattleEffectBattler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed        = g_BattleEffectBattler->pos.y.fixed;
@@ -180,7 +190,8 @@ MATCH void func_801EF4A4(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF608(void) {
+/* func_801EF608 */
+MATCH void BMagic_BoneDartShadowFollow(void) {
     s32 y;
 
     Script_AnimStepLoop();
@@ -196,7 +207,8 @@ MATCH void func_801EF608(void) {
     }
 }
 
-MATCH void func_801EF724(void) {
+/* func_801EF724 */
+MATCH void BMagic_BoneDartShadowFade(void) {
     PartyMember* work;
 
     if (g_FrameCount & 1) {
