@@ -6,7 +6,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-MATCH void func_801EEC70(void) {
+/* func_801EEC70 */
+MATCH void BMagic_CycloneStart(void) {
     PartyMember* work;
     PartyMember* counter;
     u8           slot;
@@ -42,7 +43,8 @@ MATCH void func_801EEC70(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-MATCH void func_801EED9C(void) {
+/* func_801EED9C */
+MATCH void BMagic_CycloneWait(void) {
     if (SELF(PartyMember)->unk_09 != 0) {
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10U);
         SELF(PartyMember)->header.mode += 1;
@@ -54,19 +56,21 @@ MATCH void func_801EED9C(void) {
 /* func_801EEE58 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EEE9C(void) {
+/* func_801EEE9C */
+MATCH void BMagic_CycloneFunnelTask(void) {
     SYS_DISPATCH_BYTE(D_801EFDD0, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         func_801EF434();
-        func_801EF4E8();
+        BMagic_CycloneFunnelDraw();
         PopMatrix();
         func_801EF8E8();
-        func_801EF9D4();
+        BMagic_CycloneFunnelDrawGround();
         PopMatrix();
     }
 }
 
-MATCH s32 func_801EEF3C(void) {
+/* func_801EEF3C */
+MATCH s32 BMagic_CycloneFunnelWait(void) {
     PartyMember* battler;
     PartyMember* work;
 
@@ -94,7 +98,8 @@ MATCH s32 func_801EEF3C(void) {
     }
 }
 
-MATCH void func_801EF0D8(void) {
+/* func_801EF0D8 */
+MATCH void BMagic_CycloneFunnelApproach(void) {
     u32          slot;
     PartyMember* battler;
     u8           timer;
@@ -118,7 +123,8 @@ MATCH void func_801EF0D8(void) {
     }
 }
 
-MATCH void func_801EF1DC(void) {
+/* func_801EF1DC */
+MATCH void BMagic_CycloneFunnelOrbit(void) {
     u32          slot;
     PartyMember* battler;
 
@@ -148,7 +154,8 @@ MATCH void func_801EF1DC(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH void func_801EF358(void) {
+/* func_801EF358 */
+MATCH void BMagic_CycloneFunnelRise(void) {
     PartyMember* setup_task;
     PartyMember* position_task;
     PartyMember* timer_task;
@@ -195,7 +202,8 @@ MATCH void func_801EF434(void) {
     Camera_SetModelMatrix(&rot, &matrix);
 }
 
-MATCH void func_801EF4E8(void) {
+/* func_801EF4E8 */
+MATCH void BMagic_CycloneFunnelDraw(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;
@@ -258,7 +266,8 @@ MATCH void func_801EF8E8(void) {
     Camera_SetModelMatrix(&rot, &matrix);
 }
 
-MATCH void func_801EF9D4(void) {
+/* func_801EF9D4 */
+MATCH void BMagic_CycloneFunnelDrawGround(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;

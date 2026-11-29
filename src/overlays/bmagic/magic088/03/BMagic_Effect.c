@@ -6,7 +6,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/func_801EEC20.h"
 
-MATCH void func_801EECA4(void) {
+/* func_801EECA4 */
+MATCH void BMagic_MolassesStart(void) {
     PartyMember* actor;
     u8           slot;
     u8           i;
@@ -48,7 +49,8 @@ MATCH void func_801EECA4(void) {
     SND_SEQueueSelection(0x100);
 }
 
-MATCH void func_801EEEF4(void) {
+/* func_801EEEF4 */
+MATCH void BMagic_MolassesTintOn(void) {
     PartyMember* battler;
     u8           value;
 
@@ -78,7 +80,8 @@ MATCH void func_801EEFA0(void) {
 
 #include "overlays/bmagic/shared/Effect_Pause.h"
 
-MATCH void func_801EF0A8(void) {
+/* func_801EF0A8 */
+MATCH void BMagic_MolassesLighten(void) {
     PartyMember* actor;
 
     actor = g_Battle.selected_actor;
@@ -93,7 +96,8 @@ MATCH void func_801EF0A8(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-MATCH void func_801EF1AC(void) {
+/* func_801EF1AC */
+MATCH void BMagic_MolassesApply(void) {
     u32 slot;
 
     if (SELF(PartyMember)->param.unk_0B != 0) {
@@ -158,7 +162,7 @@ MATCH s32 func_801EF34C(void) {
 
 MATCH void func_801EF524(void) {
     SYS_DISPATCH_BYTE(D_801F0030, SELF(PartyMember)->header.step);
-    BMAGIC_DRAW_IF_ALIVE(func_801EF68C);
+    BMAGIC_DRAW_IF_ALIVE(BMagic_MolassesDrawFan);
 }
 
 #include "overlays/bmagic/shared/Effect_CountUpAndStep.h"
@@ -167,7 +171,8 @@ MATCH void func_801EF524(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
 
-MATCH void func_801EF68C(void) {
+/* func_801EF68C */
+MATCH void BMagic_MolassesDrawFan(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;
@@ -206,7 +211,7 @@ MATCH void func_801EF900(void) {
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
         func_801EFAE8();
-        func_801EFB34();
+        BMagic_MolassesDrawWave();
         PopMatrix();
     }
 }
@@ -248,7 +253,8 @@ MATCH void func_801EFAE8(void) {
     }
 }
 
-MATCH void func_801EFB34(void) {
+/* func_801EFB34 */
+MATCH void BMagic_MolassesDrawWave(void) {
     POLY_F4* prim;
     long     depth;
     long     flag;

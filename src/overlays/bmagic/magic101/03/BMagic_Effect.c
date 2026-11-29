@@ -4,17 +4,19 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC18(void) {
+/* func_801EEC18 */
+MATCH void BMagic_TyphoonTask(void) {
     StepRoutines5 handlers;
 
     handlers = D_801EEC04;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->timer != 0 && SELF(PartyMember)->header.flags != 0) {
-        BMAGIC_DRAW_IN_ACTOR_MATRIX(func_801EF07C);
+        BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_TyphoonDrawFan);
     }
 }
 
-MATCH void func_801EECCC(void) {
+/* func_801EECCC */
+MATCH void BMagic_TyphoonStart(void) {
     u32 slot;
     u32 counter;
 
@@ -76,7 +78,8 @@ MATCH void func_801EEF20(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
-MATCH void func_801EF07C(void) {
+/* func_801EF07C */
+MATCH void BMagic_TyphoonDrawFan(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;
@@ -114,7 +117,7 @@ MATCH void func_801EF07C(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EF354(void) {
-    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801EFCE8, func_801EF78C, func_801EF88C);
+    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801EFCE8, func_801EF78C, BMagic_TyphoonSpiralDraw);
 }
 
 MATCH void func_801EF3DC(void) {
@@ -141,7 +144,8 @@ MATCH void func_801EF3DC(void) {
     }
 }
 
-MATCH void func_801EF4DC(void) {
+/* func_801EF4DC */
+MATCH void BMagic_TyphoonSpiralGrow(void) {
     PartyMember* effect;
     s32          wave;
     u8           timer;
@@ -157,7 +161,8 @@ MATCH void func_801EF4DC(void) {
     }
 }
 
-MATCH void func_801EF580(void) {
+/* func_801EF580 */
+MATCH void BMagic_TyphoonSpiralHold(void) {
     PartyMember* effect;
     PartyMember* effectForFacing;
     PartyMember* effectForSetup;
@@ -233,7 +238,8 @@ MATCH void func_801EF78C(void) {
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 
-MATCH void func_801EF88C(void) {
+/* func_801EF88C */
+MATCH void BMagic_TyphoonSpiralDraw(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;

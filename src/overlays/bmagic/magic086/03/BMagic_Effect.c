@@ -6,7 +6,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/Effect_DispatchMode.h"
 
-MATCH void func_801EEC94(void) {
+/* func_801EEC94 */
+MATCH void BMagic_BarrierStart(void) {
     PartyMember* actor;
     PartyMember* task;
     u8           slot;
@@ -39,7 +40,8 @@ MATCH void func_801EEC94(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-MATCH void func_801EEE44(void) {
+/* func_801EEE44 */
+MATCH void BMagic_BarrierTint(void) {
     PartyMember* battler;
 
     battler = g_Battle.selected_actor;
@@ -53,7 +55,8 @@ MATCH void func_801EEE44(void) {
 
 #include "overlays/bmagic/shared/Effect_BrightenPalette.h"
 
-MATCH void func_801EEFF0(void) {
+/* func_801EEFF0 */
+MATCH void BMagic_BarrierWaitRings(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -62,7 +65,8 @@ MATCH void func_801EEFF0(void) {
     }
 }
 
-MATCH void func_801EF024(void) {
+/* func_801EF024 */
+MATCH void BMagic_BarrierFade(void) {
     PartyMember* battler;
 
     battler = g_Battle.selected_actor;
@@ -85,10 +89,11 @@ MATCH void func_801EF024(void) {
 
 MATCH void func_801EF2BC(void) {
     SYS_DISPATCH_BYTE(D_801F0360, SELF(PartyMember)->header.step);
-    BMAGIC_DRAW_IF_ALIVE(func_801EF424);
+    BMAGIC_DRAW_IF_ALIVE(BMagic_BarrierDiscDraw);
 }
 
-MATCH void func_801EF334(void) {
+/* func_801EF334 */
+MATCH void BMagic_BarrierDiscGrow(void) {
     SELF(PartyMember)->unk_09 += 1;
     SELF(PartyMember)->timer += 1;
     if (SELF(PartyMember)->unk_09 == 0x10) {
@@ -96,7 +101,8 @@ MATCH void func_801EF334(void) {
     }
 }
 
-MATCH void func_801EF3A0(void) {
+/* func_801EF3A0 */
+MATCH void BMagic_BarrierDiscWait(void) {
     PartyMember* active;
     PartyMember* work;
 
@@ -117,7 +123,8 @@ MATCH void func_801EF3E0(void) {
     }
 }
 
-MATCH void func_801EF424(void) {
+/* func_801EF424 */
+MATCH void BMagic_BarrierDiscDraw(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;

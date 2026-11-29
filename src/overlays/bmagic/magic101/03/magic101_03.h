@@ -10,8 +10,10 @@ extern StepRoutines5 D_801EEC04;
 extern u16      D_801EFCC0[];
 extern u16      D_801EFCE0[];
 extern Callback D_801EFCE8[];
-void            func_801EF07C(void);
+/* func_801EF07C */
+void            BMagic_TyphoonDrawFan(void);
 
-void func_801EF88C(void);
+/* func_801EF88C */
+void BMagic_TyphoonSpiralDraw(void);
 
 #endif

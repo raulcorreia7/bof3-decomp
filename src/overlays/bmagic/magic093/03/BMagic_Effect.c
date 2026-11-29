@@ -107,7 +107,8 @@ MATCH void func_801EF108(void) {
     }
 }
 
-MATCH void func_801EF264(void) {
+/* func_801EF264 */
+MATCH void BMagic_InfernoScorchHit(void) {
     if (g_BattleEffectBattler->param.unk_0B < 8U) {
         if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
             Battle_MarkDamaged((SELF(PartyMember)->unk_03 + 3) & BYTE_MASK);
@@ -136,13 +137,14 @@ MATCH void func_801EF41C(void) {
     SELF(PartyMember)->param.unk_0B += 1;
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
-        func_801EF85C();
-        func_801EFAE8();
+        BMagic_InfernoFlameColumnDrawDisc();
+        BMagic_InfernoFlameColumnDrawBand();
         PopMatrix();
     }
 }
 
-MATCH void func_801EF4C8(void) {
+/* func_801EF4C8 */
+MATCH void BMagic_InfernoFlameColumnStart(void) {
     s16 angle;
     s16 phase;
     u8  mask;
@@ -181,7 +183,8 @@ MATCH void func_801EF600(void) {
     }
 }
 
-MATCH void func_801EF710(void) {
+/* func_801EF710 */
+MATCH void BMagic_InfernoFlameColumnHold(void) {
     PartyMember* active;
     PartyMember* work;
 
@@ -206,7 +209,8 @@ MATCH void func_801EF750(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
-MATCH void func_801EF85C(void) {
+/* func_801EF85C */
+MATCH void BMagic_InfernoFlameColumnDrawDisc(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;
@@ -239,7 +243,8 @@ MATCH void func_801EF85C(void) {
     }
 }
 
-MATCH void func_801EFAE8(void) {
+/* func_801EFAE8 */
+MATCH void BMagic_InfernoFlameColumnDrawBand(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;
@@ -284,15 +289,17 @@ MATCH void func_801EFAE8(void) {
     }
 }
 
-MATCH void func_801EFE5C(void) {
+/* func_801EFE5C */
+MATCH void BMagic_InfernoFlameSparkTask(void) {
     SYS_DISPATCH_BYTE(D_801F08C4, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
-        func_801F01F0();
+        BMagic_InfernoFlameSparkDraw();
     }
 }
 
-MATCH void func_801EFEDC(void) {
+/* func_801EFEDC */
+MATCH void BMagic_InfernoFlameSparkStart(void) {
     s16* radius;
     u8   count;
     u8   phase;
@@ -336,13 +343,15 @@ MATCH void func_801EFEDC(void) {
     }
 }
 
-MATCH void func_801F00A0(void) {
+/* func_801F00A0 */
+MATCH void BMagic_InfernoFlameSparkGrow(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(unk_09, 32, 192);
 }
 
-MATCH void func_801F00F0(void) {
+/* func_801F00F0 */
+MATCH void BMagic_InfernoFlameSparkStretch(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -368,7 +377,8 @@ MATCH void func_801F015C(void) {
     }
 }
 
-MATCH void func_801F01F0(void) {
+/* func_801F01F0 */
+MATCH void BMagic_InfernoFlameSparkDraw(void) {
     POLY_GT4* prim;
     s32       tpage;
     u8        shade;

@@ -4,7 +4,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC04(void) {
+/* func_801EEC04 */
+MATCH void BMagic_JoltTask(void) {
     BMagic_DispatchTaskPair(func_801EEC5C, func_801EEF38);
 }
 
@@ -23,30 +24,32 @@ MATCH void func_801EEC5C(void) {
 /* func_801EEF84 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EEFC8(void) {
+/* func_801EEFC8 */
+MATCH void BMagic_JoltBoltRun(void) {
     SYS_DISPATCH_BYTE((g_BMagicEffectModeRoutines + 1), SELF(PartyMember)->header.step);
     func_800AF764();
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrixRolled();
-        func_801EF5C4(MAGIC097_BAND_HEIGHT, 32, 0x7);
+        BMagic_JoltBoltDrawBand(MAGIC097_BAND_HEIGHT, 32, 0x7);
         SELF(PartyMember)->param.unk_0B += 4;
-        func_801EF5C4(MAGIC097_BAND_HEIGHT, 64, 0xF);
+        BMagic_JoltBoltDrawBand(MAGIC097_BAND_HEIGHT, 64, 0xF);
         Effect_DrawBolt();
         SELF(PartyMember)->param.unk_0B += 4;
-        func_801EF5C4(MAGIC097_BAND_HEIGHT, 96, 0x1F);
+        BMagic_JoltBoltDrawBand(MAGIC097_BAND_HEIGHT, 96, 0x1F);
         Effect_DrawBolt();
         SELF(PartyMember)->param.unk_0B -= 8;
         SELF(PartyMember)->screen_x.value += 16;
-        func_801F083C();
+        BMagic_JoltBoltDrawFlash();
         SELF(PartyMember)->screen_x.value -= 32;
-        func_801F083C();
+        BMagic_JoltBoltDrawFlash();
         PopMatrix();
     }
 }
 
 #include "overlays/bmagic/shared/Effect_CountDownAndPickRandom.h"
 
-MATCH void func_801EF1A4(void) {
+/* func_801EF1A4 */
+MATCH void BMagic_JoltBoltRise(void) {
     void* battler;
 
     SELF(PartyMember)->param.unk_0B += 1;
