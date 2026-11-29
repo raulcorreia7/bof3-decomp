@@ -1,0 +1,426 @@
+#include "area008_13.h"
+
+MATCH void func_801F2C18(void) {
+    SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
+}
+
+MATCH void func_801F2C5C(void) {
+    SELF(Actor)->timer       = 0;
+    D_801F53F4               = 0;
+    SELF(Actor)->header.mode = 1;
+}
+
+MATCH void func_801F2C88(void) {
+    volatile Actor* previous;
+
+    if ((g_ScriptVars[3] & 0x80u) != 0u) {
+        SELF(Actor)->header.mode = 9;
+        return;
+    }
+
+    previous                  = SELF(Actor);
+    WORLD00_AREA008_STATE_PTR = (volatile Actor*)&g_BattlePartyBattlers[1];
+    SELF_SET(&g_BattlePartyBattlers[1]);
+    D_801460E8 |= 0x40;
+    Script_Select(0x10);
+    g_ScriptVars[2]       = 1;
+    g_Self                = previous;
+    previous->header.mode = 2;
+}
+
+MATCH void func_801F2D24(void) {
+    volatile Actor* previous;
+
+    if ((g_ScriptVars[3] & 0x80u) != 0u) {
+        SELF(Actor)->header.mode = 9;
+        return;
+    }
+    if (g_ScriptVars[1] == 1) {
+        g_ScriptVars[2]          = 5;
+        g_ScriptVars[1]          = 2;
+        SELF(Actor)->header.mode = 6;
+        return;
+    }
+    previous                  = SELF(Actor);
+    WORLD00_AREA008_STATE_PTR = (volatile Actor*)&g_BattlePartyBattlers[1];
+    SELF_SET(&g_BattlePartyBattlers[1]);
+    if (g_Game.members[1].unk_58 == 4 && g_Game.members[1].unk_4A == 1) {
+        D_801F53F4            = D_801F4674[RANDOM_MASK(7)];
+        g_Self                = previous;
+        previous->header.mode = 3;
+    }
+}
+
+MATCH void func_801F2E1C(void) {
+    volatile Actor* previous;
+    u8              tmp;
+
+    if ((g_ScriptVars[3] & 0x80u) != 0u) {
+        SELF(Actor)->header.mode = 9;
+        return;
+    }
+    if (g_ScriptVars[1] == 1) {
+        g_ScriptVars[2]          = 5;
+        g_ScriptVars[1]          = 2;
+        SELF(Actor)->header.mode = 6;
+        return;
+    }
+    tmp        = (D_801F53F4 - 1);
+    D_801F53F4 = tmp;
+    if ((tmp & BYTE_MASK) < 2) {
+        g_ScriptVars[2]           = 2;
+        previous                  = SELF(Actor);
+        WORLD00_AREA008_STATE_PTR = (volatile Actor*)&g_BattlePartyBattlers[1];
+        SELF_SET(&g_BattlePartyBattlers[1]);
+        Script_Select(1);
+        D_801F53F4            = D_801F4680[RANDOM_MASK(3)];
+        g_Self                = previous;
+        previous->header.mode = 4;
+    }
+}
+
+MATCH void func_801F2F24(void) {
+    FieldSelectDrawMode();
+}
+
+MATCH void func_801F2F78(void) {
+    u8   tmp;
+    u16* halfword;
+
+    if ((g_ScriptVars[3] & 0x80u) != 0u) {
+        SELF(Actor)->header.mode = 9;
+        return;
+    }
+    halfword        = D_80146876;
+    g_ScriptVars[2] = 0;
+    if (halfword[0] == GAME_NONE) {
+        halfword[0] = 0;
+        D_801F53F4  = 2;
+    }
+    tmp        = (D_801F53F4 - 1);
+    D_801F53F4 = tmp;
+    if (tmp < 2) {
+        g_ScriptVars[1]          = 0;
+        SELF(Actor)->header.mode = 1;
+    }
+}
+
+MATCH void func_801F3010(void) {
+    volatile Actor* previous;
+
+    SELF(Actor)->timer = 0;
+    if ((g_ScriptVars[3] & 0x80u) != 0u) {
+        SELF(Actor)->header.mode = 9;
+        return;
+    }
+    previous                  = SELF(Actor);
+    WORLD00_AREA008_STATE_PTR = (volatile Actor*)&g_BattlePartyBattlers[1];
+    SELF_SET(&g_BattlePartyBattlers[1]);
+    D_801460E8 |= 0x40;
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 14));
+    Script_Select(0x57);
+    g_Self                = previous;
+    previous->header.mode = 7;
+}
+
+MATCH void func_801F30B8(void) {
+    volatile Actor* previous;
+
+    if ((g_ScriptVars[3] & 0x80u) != 0u) {
+        SELF(Actor)->header.mode = 9;
+        return;
+    }
+    previous                  = SELF(Actor);
+    WORLD00_AREA008_STATE_PTR = (volatile Actor*)&g_BattlePartyBattlers[1];
+    SELF_SET(&g_BattlePartyBattlers[1]);
+    if (g_Game.members[1].unk_58 == 8 && g_Game.members[1].unk_4A == 1) {
+        Script_Select(1);
+        D_801F53F4            = D_801F4680[RANDOM_MASK(3)];
+        g_Self                = previous;
+        previous->header.mode = 8;
+    }
+}
+
+MATCH void func_801F317C(void) {
+    FieldSelectDrawMode();
+}
+
+MATCH void func_801F31D0(void) {
+    volatile Actor* previous;
+    u8*             table;
+
+    previous                  = SELF(Actor);
+    WORLD00_AREA008_STATE_PTR = (volatile Actor*)&g_BattlePartyBattlers[1];
+    SELF_SET(&g_BattlePartyBattlers[1]);
+    Script_Select(1);
+    table        = (u8*)g_GameState;
+    table[0x118] = (table[0x118] & 0xBF);
+    g_Self       = previous;
+    Actor_Clear();
+}
+
+MATCH void func_801F3244(void) {
+    SYS_DISPATCH_BYTE(D_801F46B0, SELF(Actor)->header.mode);
+}
+
+MATCH void func_801F3288(void) {
+    SELF(Actor)->timer       = 0;
+    SELF(Actor)->header.mode = 1;
+}
+
+MATCH void func_801F32AC(void) {
+    Actor* e;
+    u8     index;
+
+    if ((g_ScriptVars[3] & 0x80u) != 0u) {
+        SELF(Actor)->header.mode = 0x0E;
+        return;
+    }
+    if (g_ScriptVars[2] == 1) {
+        index = SELF(Actor)->param.unk_0B;
+        e     = &g_Actors[index];
+        e->header.flags &= ~ACTOR_FLAG_HIDDEN;
+        SELF(Actor)->header.mode = 2;
+    }
+}
+
+MATCH void func_801F3344(void) {
+    Actor* s;
+    Actor* e;
+    u8     index;
+
+    s     = SELF(Actor);
+    index = s->param.unk_0B;
+    e     = &g_Actors[index];
+    SELF_SET(e);
+    if ((g_ScriptVars[3] & 0x80u) != 0u) {
+        s->header.mode = 0x0E;
+    } else if (g_ScriptVars[2] == 2) {
+        Script_Select(3);
+        s->header.mode = 3;
+    } else if (g_ScriptVars[2] == 5) {
+        Script_Select(3);
+        s->header.mode = 0x0A;
+    }
+    g_Self = s;
+}
+
+MATCH void func_801F33F0(void) {
+    Actor* s;
+    Actor* e;
+    u8*    flag;
+    u8     step;
+
+    s    = SELF(Actor);
+    flag = &g_ScriptVars[3];
+    step = *flag;
+    e    = &g_Actors[s->param.unk_0B];
+    SELF_SET(e);
+    if ((step & 0x80u) != 0u) {
+        s->header.mode = 0x0E;
+    } else if (g_ScriptVars[1] == 1) {
+        u8 next = (step + 1);
+
+        g_ScriptVars[1] = 2;
+        *flag           = next;
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 13));
+        if (SELF(Actor)->script_pc < 5u) {
+            D_80146876[0] = 0xFF;
+        }
+        Script_Select(2);
+        s->header.mode = 7;
+    } else if (e->script_pc == 8 && e->unk_4A == 1) {
+        Script_Select(4);
+        s->header.mode = 4;
+    }
+    g_Self = s;
+}
+
+MATCH void func_801F34FC(void) {
+    Actor* s;
+    Actor* e;
+    u8     index;
+
+    s     = SELF(Actor);
+    index = s->param.unk_0B;
+    e     = &g_Actors[index];
+    SELF_SET(e);
+    if ((g_ScriptVars[3] & 0x80u) != 0u) {
+        s->header.mode = 0x0E;
+    } else if ((e->script_pc == 2) && (e->unk_4A == 1)) {
+        s->header.mode = 5;
+    }
+    g_Self = s;
+}
+
+MATCH void func_801F357C(void) {
+    FieldActivateActor();
+}
+
+/* func_801F3654 */
+MATCH void Area_DoNothing(void) {
+}
+
+MATCH void func_801F365C(void) {
+    Actor* s;
+    Actor* e;
+    u8     index;
+
+    s     = SELF(Actor);
+    index = s->param.unk_0B;
+    e     = &g_Actors[index];
+    SELF_SET(e);
+    if ((g_ScriptVars[3] & 0x80u) != 0u) {
+        s->header.mode = 0x0E;
+    } else if ((e->script_pc == 8) && (e->unk_4A == 1)) {
+        s->header.mode = 8;
+    }
+    g_Self = s;
+}
+
+MATCH void func_801F36DC(void) {
+    FieldActivateActor();
+}
+
+/* func_801F37B4 */
+MATCH void Area_DoNothing_801F37B4(void) {
+}
+
+MATCH void func_801F37BC(void) {
+    Actor* s;
+    Actor* e;
+    u8     index;
+
+    s     = SELF(Actor);
+    index = s->param.unk_0B;
+    e     = &g_Actors[index];
+    SELF_SET(e);
+    if ((g_ScriptVars[3] & 0x80u) != 0u) {
+        s->header.mode = 0x0E;
+    } else if ((e->script_pc == 8) && (e->unk_4A == 1)) {
+        Script_Select(4);
+        s->header.mode = 0x0B;
+    }
+    g_Self = s;
+}
+
+MATCH void func_801F385C(void) {
+    Actor* s;
+    Actor* e;
+    u8     index;
+
+    s     = SELF(Actor);
+    index = s->param.unk_0B;
+    e     = &g_Actors[index];
+    SELF_SET(e);
+    if ((g_ScriptVars[3] & 0x80u) != 0u) {
+        s->header.mode = 0x0E;
+    } else if ((e->script_pc == 2) && (e->unk_4A == 1)) {
+        s->header.mode = 12;
+    }
+    g_Self = s;
+}
+
+MATCH void func_801F38DC(void) {
+    FieldActivateActor();
+}
+
+/* func_801F39B4 */
+MATCH void Area_DoNothing_801F39B4(void) {
+}
+
+MATCH void func_801F39BC(void) {
+    Actor* s;
+    Actor* e;
+    s32    index;
+
+    s = &g_Actors[SELF(Actor)->param.unk_0B];
+    s->header.flags |= ACTOR_FLAG_HIDDEN;
+    s     = SELF(Actor);
+    index = s->param.unk_0B;
+    e     = &g_Actors[index];
+    SELF_SET(e);
+    Script_Select(1);
+    g_Self = s;
+    Actor_Clear();
+}
+
+MATCH void func_801F3A64(void) {
+    SYS_DISPATCH_BYTE(D_801F46EC, SELF(Actor)->header.mode);
+}
+
+/* Thirty-second field countdown: func_801F3AA8 starts it, func_801F3AE8
+ * advances it at 30 frames per second, and func_801F3C2C draws
+ * seconds/hundredths. The work row's tint bytes hold it (0x5D and 0x5E). */
+MATCH void func_801F3AA8(void) {
+    SELF(Actor)->tint.steps.delta.r = 0;
+    SELF(Actor)->tint.steps.delta.g = 30;
+    SELF(Actor)->header.mode        = SELF(Actor)->header.mode + 1;
+}
+
+MATCH void func_801F3AE8(void) {
+    func_801F3C2C();
+    func_801F3D18();
+
+    SELF(Actor)->tint.steps.delta.r = (SELF(Actor)->tint.steps.delta.r - 1);
+    if (SELF(Actor)->tint.steps.delta.r < 0) {
+        SELF(Actor)->tint.steps.delta.r = 0x1D;
+        SELF(Actor)->tint.steps.delta.g = (SELF(Actor)->tint.steps.delta.g - 1);
+    }
+    if (SELF(Actor)->tint.steps.delta.g < 0) {
+        SELF(Actor)->tint.steps.delta.r = 0;
+        SELF(Actor)->tint.steps.delta.g = 0;
+        SELF(Actor)->header.mode        = (SELF(Actor)->header.mode + 1);
+    }
+}
+
+MATCH void func_801F3BB4(void) {
+    u8* p;
+    u8  flag;
+
+    p    = &g_ScriptVars[3];
+    flag = *p;
+    if (flag >= 0x10) {
+        *p = (flag | 0x80);
+        g_ScriptVars[2] |= 0x80;
+        SND_SeqStop(0, 2);
+    } else {
+        *p = (flag | 0x80);
+        SND_SeqStop(0, 2);
+    }
+    Actor_Clear();
+}
+
+MATCH void func_801F3C2C(void) {
+    Actor* scratch;
+    char*  buf;
+
+    Menu_DrawHeaderBar(120, 56, 70, 20, 1u);
+
+    scratch = (Actor*)WORLD00_AREA008_SCRATCH_PTR;
+    buf     = (char*)g_UITextFormatBuffer;
+    TEXT_Format(buf, WORLD00_AREA008_D_801F2C04, scratch->tint.steps.delta.g, (scratch->tint.steps.delta.r * 100) / 30);
+
+    UI_TextDrawAscii(0x86, 0x3B, 0, buf);
+
+    buf[0] = STRING_PERIOD;
+    buf[1] = STRING_END;
+
+    UI_TextDraw(151, 53, 0, TEXT_LENGTH_MAX, buf);
+    UI_TextDraw(151, 57, 0, TEXT_LENGTH_MAX, buf);
+}
+
+MATCH void func_801F3D18(void) {
+    char* buffer;
+    char* fmt;
+    u8    value;
+
+    buffer = (char*)g_UITextFormatBuffer;
+    Menu_DrawHeaderBar(200, 160, 34, 20, 1u);
+    value = g_ScriptVars[3];
+    fmt   = WORLD00_AREA008_D_801F2C10;
+    TEXT_Format(buffer, fmt, value);
+    UI_TextDrawAscii(0xD1, 0xA3, 0, buffer);
+}
+
+#include "shared/Menu_DrawHeaderBar.h"

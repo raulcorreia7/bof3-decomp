@@ -1,5 +1,0 @@
-#include "area033_13.h"
-
-MATCH void func_801F2D18(void) {
-    WORLD_MAP_SHOW_MESSAGE(D_801F4EA4, WORLD_MAP_MESSAGE_ROWS)
-}

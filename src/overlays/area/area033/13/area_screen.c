@@ -1,0 +1,136 @@
+#include "area033_13.h"
+
+#include "overlays/area/shared/WorldMap_SelectKeyScript.h"
+
+MATCH void func_801F3020(void) {
+    Actor* scratch;
+    s32    i;
+    u32    key;
+    u8     state;
+    u8     next_step;
+    s32    full_scale;
+
+    WORLD_MAP_SELECT_KEY_SCRIPT(D_801F4CB0);
+}
+
+/* func_801F3158 */
+MATCH void Area_WidenActor(void) {
+    u8* work;
+    u8* work2;
+    u8  timer;
+
+    Actor_SetScreenOrigin();
+
+    work    = SELF(u8);
+    timer   = work[9];
+    work[9] = timer - 1;
+    work2   = SELF(u8);
+    *(s32*)(work + 0x40) += 0x2000;
+
+    if (work2[9] == 0) {
+        work2[0x48] = 0;
+        work        = SELF(u8);
+        work[1]     = 3;
+    }
+
+    Area_AddActor();
+}
+
+#include "overlays/area/shared/Area_RequestRestartOnEntryChange.h"
+
+#include "overlays/area/shared/Actor_ZoomOut.h"
+
+#include "overlays/area/shared/Actor_SetScreenOrigin.h"
+
+MATCH void func_801F3350(void) {
+    SYS_DISPATCH_BYTE(D_801F4F78, SELF(Actor)->header.mode);
+}
+
+#include "overlays/area/shared/Actor_NextStep.h"
+
+MATCH void func_801F33D4(void) {
+    func_801F33FC();
+    func_801F35C0();
+}
+
+MATCH void func_801F33FC(void) {
+    SYS_DISPATCH_BYTE(D_801F4F80, SELF(Actor)->header.step);
+}
+
+#include "overlays/area/shared/Actor_SlideScreenLeft.h"
+
+#include "overlays/area/shared/Actor_SlideScreenX.h"
+
+#include "overlays/area/shared/Area_Update.h"
+
+#include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
+
+MATCH void func_801F35C0(void) {
+    SYS_DISPATCH_BYTE(D_801F4F90, SELF(Actor)->unk_03);
+}
+
+#include "overlays/area/shared/Actor_SetScreenBottom.h"
+
+MATCH void func_801F3684(void) {
+    Actor* scratch;
+
+    scratch = SELF(Actor);
+    scratch->screen_y -= 0xA;
+    if (scratch->screen_y < 0xC9) {
+        scratch->unk_03++;
+    }
+
+    if ((D_801454F2 != 0 && SELF(Actor)->param.unk_0B != 0) || g_GameStateIndex == GAME_REQUEST_MESSAGE || (g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) != 0) {
+        SELF(Actor)->unk_03 = 3;
+    }
+    func_801F3FF8(0x5C, SELF(Actor)->screen_y);
+}
+
+MATCH void func_801F375C(void) {
+    u8* scratch;
+
+    scratch = SELF(u8);
+    if (scratch[0x0B] == 0) {
+        scratch[9]++;
+        scratch = SELF(u8);
+        if (scratch[9] >= 0x5A) {
+            scratch[0x0B]++;
+        }
+    }
+
+    if (D_801454F2 != 0 && SELF(Actor)->param.unk_0B != 0) {
+        goto bump;
+    }
+    if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+        goto bump;
+    }
+    if ((g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) == 0) {
+        goto done;
+    }
+bump:
+    SELF(Actor)->unk_03++;
+done:
+    func_801F3FF8(0x5C, SELF(Actor)->screen_y);
+}
+
+MATCH void func_801F385C(void) {
+    Actor* scratch;
+    s32    armed;
+
+    scratch = SELF(Actor);
+    scratch->screen_y += 0xA;
+    if (scratch->screen_y >= 0xF0) {
+        scratch->unk_03 = 0;
+    }
+    if (D_801454F2 == 0 && g_GameStateIndex != GAME_REQUEST_MESSAGE && (g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) == 0) {
+        armed               = 1;
+        SELF(Actor)->unk_03 = armed;
+    }
+    func_801F3FF8(0x5C, SELF(Actor)->screen_y);
+}
+
+#include "overlays/area/shared/Area_DrawHUDSprite.h"
+
+#include "overlays/area/shared/Area_DrawHUD.h"
+
+#include "overlays/area/shared/Area_DrawGradientDiamond.h"
