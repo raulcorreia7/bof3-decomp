@@ -17,7 +17,7 @@ segments:
       - [0x1BC, c, func_801F2DBC]
       - [0x244, c, Area_CloseTalk]
       - [0x298, c, func_801F2E98]
-      - [0x518, c, func_801F3118]
+      - [0x518, c, Area_DesertCampSecondStartEntryEvent36]
       - [0x66C, c, func_801F326C]
       - [0x7E4, c, func_801F33E4]
       - [0x824, c, func_801F3424]

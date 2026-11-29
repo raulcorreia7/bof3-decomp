@@ -28,7 +28,7 @@ segments:
       - [0x678, c, func_801F3278]
       - [0x720, c, func_801F3320]
       - [0x7C8, c, func_801F33C8]
-      - [0xA58, c, func_801F3658]
+      - [0xA58, c, Area_DesertCampFirstStartEntryEvent35]
       - [0xBAC, c, func_801F37AC]
       - [0xD24, c, func_801F3924]
       - [0xD64, c, func_801F3964]

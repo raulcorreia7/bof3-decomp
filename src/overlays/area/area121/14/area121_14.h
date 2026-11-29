@@ -36,7 +36,8 @@ s32 func_801A79A4(s32 handler_x, s32 handler_y);
 /* func_801F35D0 */
 void Area_Update(void);
 u8   func_801F5028(s32 x, s32 y, u8 dir);
-void func_801F5380(void);
+/* func_801F5380 */
+void Area_SteelBeachWalkLeaderStep(void);
 void func_801F595C(s32 value, s32 flag);
 
 void func_801F5B90(void);
@@ -45,7 +46,8 @@ void func_801F5C7C(void);
 
 #define AREA_TURN_SYNC func_801F5C7C
 
-void func_801F4B4C(s32 input);
+/* func_801F4B4C */
+void Area_SteelBeachWalkLeaderByPad(s32 input);
 void func_801F60F4(void* actor);
 
 extern u8 D_801F68B8[];

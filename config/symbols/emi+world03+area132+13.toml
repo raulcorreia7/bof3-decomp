@@ -1,4 +1,5 @@
 ["emi/world03/area132/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_DoNothing = { addr = 0x801F2DA8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_JunkBoatDisableSceneMode = { addr = 0x801F3CA0, type = "func", source = "area132 routine; role read from the body, the PC port routine at the same address agrees" }
 D_801F4A88 = { addr = 0x801F4A88, source = "func_801F3800 and func_801F385C use this work-slot pointer" }

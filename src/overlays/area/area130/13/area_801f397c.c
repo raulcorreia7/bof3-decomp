@@ -1,2 +1,2 @@
-#include "func_801F397C.c"
-#include "func_801F39FC.c"
+#include "Area_ParchSpawnType1AtMember1.c"
+#include "Area_ParchSpawnType1AtMember2.c"

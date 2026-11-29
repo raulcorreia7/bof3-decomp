@@ -1,4 +1,7 @@
 ["emi/world02/area094/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_AnswerPickMessage = { addr = 0x801F2C04, type = "func", source = "Sets the message request from a table indexed by the chosen answer; the port's area 94 chooses the message." }
+Area_AnswerRhapalaPickMessage = { addr = 0x801F2C30, type = "func", source = "area094 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_RhapalaClearCells = { addr = 0x801F30D0, type = "func", source = "area094 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_SaveLeaderFacing = { addr = 0x801F3218, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_RhapalaGiveGuildBadge = { addr = 0x801F33B0, type = "func", source = "area094 routine; role read from the body, the PC port routine at the same address agrees" }

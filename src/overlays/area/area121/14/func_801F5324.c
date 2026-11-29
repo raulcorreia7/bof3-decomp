@@ -8,7 +8,7 @@ MATCH void func_801F5324(void) {
     work                                        = SELF(u8);
     count                                       = work[0x09];
     if (count == 0) {
-        func_801F5380();
+        Area_SteelBeachWalkLeaderStep();
     } else {
         work[0x09] = count - 1;
         Actor_MovementUpdate();
