@@ -40,7 +40,7 @@ segments:
       - [0x1704, c, Area_SkipIfHasKey]
       - [0x174C, c, Area_PauseBGM]
       - [0x1774, c, Area_ResumeBGM]
-      - [0x179C, c, func_801F439C]
+      - [0x179C, c, Area_ColonyStartEvent2CSelection15]
       - [0x17DC, c, func_801F43DC]
       - [0x1904, c, func_801F4504]
       - [0x19EC, c, func_801F45EC]

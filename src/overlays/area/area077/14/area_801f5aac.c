@@ -1,2 +1,2 @@
-#include "func_801F5AAC.c"
-#include "func_801F5B2C.c"
+#include "Area_LighthouseSpawnType3AtMember0.c"
+#include "Area_LighthouseSpawnType4AtMember0.c"

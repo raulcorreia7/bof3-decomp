@@ -34,7 +34,7 @@ segments:
       - [0xE64, c, func_801F3A64]
       - [0xEEC, c, func_801F3AEC]
       - [0x101C, c, func_801F3C1C]
-      - [0x10A0, c, func_801F3CA0]
+      - [0x10A0, c, Area_JunkBoatDisableSceneMode]
       - [0x10B0, c, func_801F3CB0]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data

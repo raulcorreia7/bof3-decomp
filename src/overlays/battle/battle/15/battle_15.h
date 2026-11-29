@@ -367,11 +367,11 @@ extern u8                    D_800B6C74[28];
 extern BattleLocalOffsets    D_800B6C90[7];
 extern u8                    D_800B6D00[28];
 extern volatile u32          D_800B6D1C[1];
-extern volatile u16          D_800B6D20[4];
-extern volatile u16          D_800B6D28[4];
-extern volatile u16          D_800B6D30[28];
+extern volatile u16          g_BattleChoiceBoxMarker[4];
+extern volatile u16          g_BattleChoiceFixedMarker[4];
+extern volatile u16          g_BattleChoiceLabels[28];
 /* The two glyph runs UI_SpriteDrawRun stamps at the frame's top-left corner;
- * they lie inside the D_800B6D30 word table, so their length is unproven. */
+ * they lie inside the g_BattleChoiceLabels word table, so their length is unproven. */
 extern u8                    D_800B6D44[];
 extern u8                    D_800B6D50[];
 /* D_800B6D5C */
@@ -553,9 +553,6 @@ void        Battle_SelectExamineEnemyTarget(void);
 void        Battle_ConfirmExamine(void);
 /* func_800982E4 */
 void        Battle_CancelExamine(void);
-void        Battle_GrantAlwaysHits(void);
-void        Battle_GrantDamageImmunity(void);
-void        Battle_GrantReprisal(void);
 void        func_80098388(void);
 void        func_800983C4(void);
 /* func_80098408 */
@@ -787,10 +784,13 @@ void        func_800A0C68(void);
 void        func_800A0D64(void);
 void        func_800A0E68(void);
 void        func_800A0EC4(void);
+void        Battle_GrantReprisal(void);
 void        func_800A14B4(void);
 void        func_800A15DC(void);
+void        Battle_GrantAlwaysHits(void);
 void        func_800A17A4(void);
 void        func_800A1978(void);
+void        Battle_GrantDamageImmunity(void);
 void        func_800A1AD0(void);
 void        func_800A1B38(void);
 void        func_800A1BE4(void);
@@ -894,11 +894,11 @@ extern u32  Battle_HasLearnedAbility(u32 bit_index);
 bool        func_800AA8A4(s32 battler_index);
 bool        func_800AB470(u8 battler_index);
 bool        func_800AB4BC(s32 type_index);
-/* Battle_PickRandomTarget at its battle/15 address: the shared name resolves to both images' copies. */
-u8          func_800AB760(u8 excluded_slot);
 void        func_800AB570(s32 battler_index);
 /* func_800AB68C */
 u8          Battle_PickRandomPartySlot(u8 excluded_slot);
+/* Battle_PickRandomTarget at its battle/15 address: the shared name resolves to both images' copies. */
+u8          func_800AB760(u8 excluded_slot);
 /* func_800ABBE0 */
 extern void Battle_LoadScriptedEncounter(void);
 /* func_800ABC30 */

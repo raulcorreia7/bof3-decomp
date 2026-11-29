@@ -8,5 +8,6 @@ UI_MessageShowParty = { addr = 0x801F403C, type = "func", source = "Looks throug
 Area_SkipIfHasKey = { addr = 0x801F4304, type = "func", source = "Script branch: skips the next 3 script bytes when Item_VitalHas(VITAL_ITEM_KEY) reports the key; no C caller, it is reached through the area145 script tables." }
 Area_PauseBGM = { addr = 0x801F434C, type = "func", source = "Pauses the BGM of g_SndBGMId through SND_BGMPause; the same body as Area_PauseBGM in area039, area057 and area108." }
 Area_ResumeBGM = { addr = 0x801F4374, type = "func", source = "Resumes the BGM of g_SndBGMId through SND_BGMResume; the same body as Area_ResumeBGM in area057 and area108." }
+Area_ColonyStartEvent2CSelection15 = { addr = 0x801F439C, type = "func", source = "area145 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_DoNothing = { addr = 0x801F5324, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 g_PartyMemberMessages = { addr = 0x801F5C9C, size = 0x24, source = "Tag and message id pairs of the party member talk: UI_MessageShowParty matches each tags[i] against byte 0 of a party member row and starts messages[i] with UI_MessageStartArea." }

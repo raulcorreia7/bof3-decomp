@@ -38,13 +38,13 @@ segments:
       - [0x1DA4, c, func_801F49A4]
       - [0x1DF8, c, func_801F49F8]
       - [0x1E4C, c, func_801F4A4C]
-      - [0x1E7C, c, func_801F4A7C]
-      - [0x1E9C, c, func_801F4A9C]
+      - [0x1E7C, c, Area_HeShellsSetGameFlags1010]
+      - [0x1E9C, c, Area_HeShellsClearGameFlags1010]
       - [0x1EBC, c, func_801F4ABC]
       - [0x1F58, c, func_801F4B58]
       - [0x27A4, c, func_801F53A4]
       - [0x2A98, c, func_801F5698]
-      - [0x2AE0, c, func_801F56E0]
+      - [0x2AE0, c, Area_HeShellsSetEventFlag103]
       - [0x2B08, c, func_801F5708]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data

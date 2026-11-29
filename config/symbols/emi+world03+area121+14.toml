@@ -1,5 +1,8 @@
 ["emi/world03/area121/14"]
 UI_MessageClearOnCancel = { addr = 0x801F2C08, type = "func", source = "Sets g_SceneEventStep to 2 when the menu selection is idle, and clears the message request." }
+Area_SteelBeachRunCamera = { addr = 0x801F2C3C, type = "func", source = "area121 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_SteelBeachCameraApproach = { addr = 0x801F2CBC, type = "func", source = "area121 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_SteelBeachSpawnEffectBA = { addr = 0x801F2DC0, type = "func", source = "area121 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_SceneInitActor = { addr = 0x801F3078, type = "func", source = "Sets active_flags to 0x80, looks up scene record 0x158, sets byte 0x29 to 5, clears byte 0x2A and the tint bytes and sets header.mode (byte 0x01) to 1." }
 Area_WidenActor = { addr = 0x801F323C, type = "func", source = "Centres the actor and moves its scale at +0x40 up by 0x2000 each frame while counting byte 0x09 down; at 0 clears byte 0x48 and sets header.mode (byte 0x01) to 3." }
 Area_RequestRestartOnEntryChange = { addr = 0x801F32B8, type = "func", source = "Outside game entry state 1, when the step byte 0x0B no longer matches option_flags, an area change is requested, or a step-1 actor no longer matches g_GameEntryAreaId, arms the restart: byte 0x48 to 2, timer to 8, header.mode to 4." }
@@ -22,7 +25,9 @@ Actor_SpawnFlock = { addr = 0x801F41D0, type = "func", source = "Every 1024 fram
 Actor_StartFlying = { addr = 0x801F430C, type = "func", source = "Gives each flock member a velocity from its facing and backs it off along it so the flock enters from out of view, members 1 and 2 two cells to either side; selects the script for that facing. Step after Actor_SpawnFlock; Actor_Fly follows." }
 Actor_Fly = { addr = 0x801F453C, type = "func", source = "Flies the flock member by its velocity each frame and runs the area projection; frees it once header.flags bit 0x80 is set after it was seen clear (it has left the screen)." }
 Area_StepStreamSetDrawMode = { addr = 0x801F4754, type = "func", source = "Calls Script_AnimStepLoop, which counts the work record's delay byte down and advances its stream at zero, then Area_SetDrawMode, which stages g_AreaDrawMode into the work record." }
+Area_SteelBeachWalkLeaderByPad = { addr = 0x801F4B4C, type = "func", source = "area121 routine; role read from the body, the PC port routine at the same address agrees" }
 Actor_FacingToward = { addr = 0x801F4F78, type = "func", source = "Returns the eight-way facing code (a g_FacingStepOffsets row) that points from the actor row to the given position: the signs of dx and dy against the row's x and y select 0 to 7, and equal positions give 1 (func_801F4A34 in area104/14, func_801F4F78 in area121/14)." }
+Area_SteelBeachWalkLeaderStep = { addr = 0x801F5380, type = "func", source = "area121 routine; role read from the body, the PC port routine at the same address agrees" }
 Game_RequestMenuOnInput = { addr = 0x801F5578, type = "func", source = "When the FIELD_INPUT_MENU button is pressed and GAME_FLAG_MENU_LOCK is clear: plays SE EMI_SE_ID(1, 5), sets g_GameStateIndex to GAME_REQUEST_MENU, clears the actor step and returns 1; otherwise returns 0." }
 Actor_StopMoving = { addr = 0x801F564C, type = "func", source = "Zeroes the actor velocity vx, vy and vz and g_AreaCameraSpeed and g_AreaCameraHeightDelta, and sets g_Game.current u.field.counter_11C to 3." }
 Actor_TurnByPad = { addr = 0x801F5684, type = "func", source = "Turns the task facing by the held pad direction: down reverses it, right steps it forward, left steps it back; returns 0 when no direction is held." }

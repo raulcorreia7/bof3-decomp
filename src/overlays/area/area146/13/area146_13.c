@@ -5,7 +5,7 @@
 #include "overlays/area/shared/Actor_RunAreaStep.h"
 #include "func_801F2C68.c"
 #include "func_801F2C9C.c"
-#include "func_801F2D50.c"
+#include "Area_ContainerYardStartEvent2CSelection4.c"
 #include "func_801F2D90.c"
 #include "overlays/area/shared/Actor_SnapToGround.h"
 #include "overlays/area/shared/Area_DrawActorLightPillar.h"

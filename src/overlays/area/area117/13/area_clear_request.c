@@ -1,6 +1,6 @@
 #include "func_801F3E70.c"
 #include "func_801F3EF0.c"
-#include "func_801F3F70.c"
+#include "Area_HiddenFactoryStartEvent2CSelection5.c"
 #include "UI_MessageClearRequest.c"
 #include "func_801F3FF0.c"
 #include "func_801F4048.c"
