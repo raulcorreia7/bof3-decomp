@@ -231,4 +231,7 @@ u8* Area_RunSetupChainBody(u8* cursor);
 /* func_801A46E8 */
 u8* Area_SkipSetupChainBody(u8* cursor);
 
+void Area_ScrollUpdateWalk(void);
+void Area_SetWalkVelocity(void);
+
 #endif

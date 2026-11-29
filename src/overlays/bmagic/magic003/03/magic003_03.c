@@ -205,7 +205,7 @@ MATCH void BMagic_SuperComboStrikeStart(void) {
         SELF(PartyMember)->unk_18  = x;
         SELF(PartyMember)->unk_1C  = y;
         SELF(PartyMember)->scale.y = z;
-        Effect_RotatePosition(g_Self);
+        Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->unk_09 = func_800AFF98();
         SELF(PartyMember)->header.step += 1;
     }
@@ -257,7 +257,7 @@ MATCH void BMagic_SuperComboStrikeHit(void) {
     if (SELF(PartyMember)->unk_09 == 0xFF) {
         SELF(PartyMember)->unk_0C = -0x2000;
         SELF(PartyMember)->unk_10 = 0;
-        Effect_RotatePosition(g_Self);
+        Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -316,7 +316,7 @@ MATCH void BMagic_SuperComboAfterimageStart(void) {
         SELF(PartyMember)->unk_18  = x;
         SELF(PartyMember)->unk_1C  = y;
         SELF(PartyMember)->scale.y = z;
-        Effect_RotatePosition(g_Self);
+        Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->header.flags |= 0x20;
         SELF(PartyMember)->unk_5C = 3;
         SELF(PartyMember)->unk_5D = -(SELF(PartyMember)->param.unk_0B << 4);
@@ -344,7 +344,7 @@ MATCH void BMagic_SuperComboAfterimageJump(void) {
 MATCH void BMagic_SuperComboAfterimageTurn(void) {
     SELF(PartyMember)->unk_0C = -0x2000;
     SELF(PartyMember)->unk_10 = 0;
-    Effect_RotatePosition(g_Self);
+    Effect_RotatePosition(SELF(PartyMember));
     Script_AnimStepOnce();
     SELF(PartyMember)->header.step += 1;
 }

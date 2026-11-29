@@ -39,4 +39,6 @@ void Game_BattleRunPartyAnims(void);
 /* func_801BFB34 */
 void Game_BattlePlaceFieldMembers(void);
 
+void Game_BattleStartEncounter(s32 origin_x, s32 origin_y, s32 scroll_mode);
+
 #endif

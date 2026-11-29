@@ -2,12 +2,13 @@
 #define OVERLAY_ACTOR_TASK_H
 
 #include "types.h"
+#include "psx/psyq.h"
 /* func_8014DC08 */
 extern void Actor_SelectSprite(u32 record_index);
 /* func_8015A944 */
 void        Actor_ProjectForDraw(void);
 /* func_8015B410 */
-void        Actor_BuildTransformMatrix(void* matrix);
+void        Actor_BuildTransformMatrix(MATRIX* matrix);
 /* func_8015C148 */
 s32         Actor_GetOwner(void);
 /* func_8015C750 */

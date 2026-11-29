@@ -1,0 +1,288 @@
+/* area091: one source file; the bytes show no boundary inside this image. */
+#include "area091_13.h"
+
+MATCH s32 func_801F2C04(void) {
+    if (MENU_SELECTION_IDLE()) {
+        if (Item_Count(ITEM_CATEGORY_ITEM, ITEM_FLOWER_JEWEL, 0) != 0) {
+            Item_Remove(ITEM_CATEGORY_ITEM, ITEM_FLOWER_JEWEL, 1, 0);
+            g_UIMessageRequest = MSG_AREA091_MASTER_ACCEPT_APPRENTICE;
+            return;
+        }
+        g_UIMessageRequest = MSG_AREA091_MASTER_NO_ITEM;
+    } else {
+        g_UIMessageRequest = MSG_AREA091_MASTER_FAREWELL;
+    }
+    g_MenuMasterStep = 6;
+}
+
+/* func_801F2C84 */
+MATCH void Area_AnswerMasterSubStep3(void) {
+    WORLD_FINISH_ANSWER_MESSAGE(3);
+}
+
+/* func_801F2CB4 */
+MATCH void Area_AnswerMasterSubStep5(void) {
+    WORLD_FINISH_ANSWER_MESSAGE(5);
+}
+
+MATCH s32 func_801F2CE4(void) {
+    WORLD_ARM_ANSWER_MESSAGE(MSG_AREA091_MASTER_FAREWELL);
+}
+
+MATCH void func_801F2D28(void) {
+    WORLD_ARM_ANSWER_MESSAGE(MSG_AREA091_MASTER_FAREWELL);
+}
+
+MATCH void func_801F2D6C(void) {
+    SYS_DISPATCH_BYTE(D_801F3B44, SELF(Actor)->unk_04);
+}
+
+MATCH void func_801F2DB0(void) {
+    if (*g_PartyFieldOrder != 6 && *g_PartyFieldOrder != 3) {
+        g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
+        return;
+    }
+    if (Item_Count(ITEM_CATEGORY_ITEM, ITEM_FAERIE_TIARA, 0) == 0) {
+        g_AreaSceneMode = 1;
+        g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));
+        return;
+    }
+    Game_SetScriptActive();
+    SELF(Actor)->unk_04 += 1;
+}
+
+MATCH void func_801F2E6C(void) {
+    if (g_Game.members[0].u.field.mode.unsigned_value == 0) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));
+        SELF(Actor)->unk_0A       = 0;
+        SELF(Actor)->param.unk_0B = 0;
+        SELF(Actor)->unk_04 += 1;
+    }
+}
+
+MATCH void func_801F2ED4(u16 radius, u16 color) {
+    SVECTOR  pos;
+    SVECTOR  rot;
+    MATRIX   matrix;
+    POLY_G3* prim;
+    long     flag;
+    long     p;
+    long     otz;
+    s32      cell_x;
+    s32      cell_y;
+    s32      angle;
+    s32      i;
+
+    PushMatrix();
+    setVector(&rot, 0, 0, 0);
+    setVector(&pos, -0x3040, -0x3300, 0x80);
+    RotTrans(&pos, (VECTOR*)matrix.t, &flag);
+    RotMatrix(&rot, &matrix);
+    MulMatrix2(&g_CameraMatrix, &matrix);
+    SetRotMatrix(&matrix);
+    SetTransMatrix(&matrix);
+
+    cell_x = TO_COORD(31) + COORD_HALF;
+    cell_y = TO_COORD(26);
+    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 896, 256), 0);
+    Area_CellAddPrim(cell_x, cell_y, 2, sizeof(DR_MODE));
+
+    i = 0;
+    do {
+        angle = i << 7;
+        /* FAKE: the counter's spare refs keep it in s1; the plain loop leaves the
+         * scratch-vector pointer there and the two swap (19 rows). */
+        i++;
+        i--;
+        g_ScratchPadVectors[0].vx = 0;
+        g_ScratchPadVectors[0].vy = 0;
+        g_ScratchPadVectors[0].vz = 0;
+        setVector(&g_ScratchPadVectors[1], (s16)FIXED_MUL(radius, rcos(angle)), (s16)FIXED_MUL(radius, rsin(angle)), 0);
+        i++;
+        angle = i << 7;
+        setVector(&g_ScratchPadVectors[2], (s16)FIXED_MUL(radius, rcos(angle)), (s16)FIXED_MUL(radius, rsin(angle)), 0);
+        prim = (POLY_G3*)g_GfxPrimCursor;
+        setPolyG3(prim);
+        SetSemiTrans(prim, 1);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &p, &otz);
+        setRGB0(prim, color, color, 0);
+        setRGB1(prim, 0, 0, 0);
+        setRGB2(prim, 0, 0, 0);
+        Area_CellAddPrim(cell_x, cell_y, 2, sizeof(POLY_G3));
+    } while (i < 32);
+    PopMatrix();
+}
+
+MATCH void func_801F312C(void) {
+    Actor* actor;
+    u32    value;
+
+    SELF(Actor)->unk_0A += 1;
+    if (SELF(Actor)->unk_0A == 0x1E) {
+        actor = SELF(Actor);
+        if (SYS_TestFlag(g_SceneEventFlags, 107) == 0) {
+            SYS_SetFlag(g_SceneEventFlags, 107U);
+            value = 0;
+        } else {
+            value = 1;
+        }
+        Scene_SetupParty(value);
+        g_AreaCamera.scroll_x.fixed = TO_COORD(31) + COORD_HALF;
+        g_AreaCamera.scroll_y.fixed = TO_COORD(26);
+        g_Self                      = actor;
+        g_AreaCameraSpeed           = 0x20;
+        actor->unk_04 += 1;
+    }
+    func_801F2ED4(SELF(Actor)->unk_0A * 0xA, 0xFF);
+}
+
+MATCH void func_801F3228(void) {
+    Actor* task;
+    s32    i;
+    u8     cell;
+    u32    row;
+    u32    col;
+    u32    palette;
+    u16*   colors;
+
+    if (g_AreaCameraMoving == 0) {
+        task                     = SELF(Actor);
+        task->pos.x.fixed        = TO_COORD_HALF(31);
+        task->voice_flags.raw    = 0;
+        task->pos.y.fixed        = TO_COORD(26);
+        task->pos.z.part.integer = -0x100;
+        task->header.flags &= ~0x40;
+        SELF(Actor)->unk_04++;
+        i = 0;
+        do {
+            cell      = SELF(Actor)->clut_select;
+            row       = (cell >> 3) * AREA_PALETTE_ROW;
+            palette   = AREA_PALETTE_WORK + row;
+            col       = (cell & 7) * AREA_PALETTE_UNIT;
+            colors    = MEM_PTR(u16, col + palette);
+            colors[i] = 0;
+            i++;
+        } while (i < 32);
+        g_GfxPalettePending++;
+        SELF(Actor)->param.unk_0B = 0;
+        SELF(Actor)->unk_0A       = 2;
+    }
+    func_801F2ED4(300, 0xFF);
+}
+
+#ifdef NON_MATCHING
+NON_MATCHING void func_801F3318(void) {
+    u16* colors;
+    u16  color_a;
+    u16  color_b;
+    u8   index;
+    u32  arena;
+    u32  work;
+
+    SELF(Actor)->unk_0A--;
+    if (SELF(Actor)->unk_0A != 0) {
+        arena   = AREA_PALETTE_ARENA;
+        colors  = MEM_PTR(u16, arena + (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW + (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT);
+        index   = SELF(Actor)->param.unk_0B;
+        color_a = (colors[index] & 0x7BDE) >> 1;
+        color_b = (colors[31 - index] & 0x7BDE) >> 1;
+    } else {
+        arena   = AREA_PALETTE_ARENA;
+        colors  = MEM_PTR(u16, arena + (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW + (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT);
+        index   = SELF(Actor)->param.unk_0B;
+        color_a = colors[index];
+        color_b = colors[31 - index];
+    }
+    work                                                                                                                                                         = AREA_PALETTE_WORK;
+    MEM_PTR(u16, work + (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW + (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT)[SELF(Actor)->param.unk_0B]      = color_a;
+    MEM_PTR(u16, work + (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW + (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT)[31 - SELF(Actor)->param.unk_0B] = color_b;
+    if (SELF(Actor)->unk_0A == 0) {
+        SELF(Actor)->unk_0A = 2;
+        SELF(Actor)->param.unk_0B++;
+        if (SELF(Actor)->param.unk_0B == 0x10) {
+            SELF(Actor)->unk_0A = 0x1E;
+            SELF(Actor)->unk_04++;
+        }
+    }
+    g_GfxPalettePending++;
+    func_801F2ED4(300, 0xFF);
+}
+#else
+INCLUDE_ASM(func_801F3318);
+#endif
+
+MATCH void func_801F3504(void) {
+    SELF(Actor)->unk_0A -= 1;
+    if (SELF(Actor)->unk_0A == 0) {
+        g_ScriptVars[3]     = 1;
+        SELF(Actor)->unk_04 = 0;
+        g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
+        g_CurrentActor->unk_7E += 1;
+        Game_ClearScriptActive();
+    }
+    func_801F2ED4(SELF(Actor)->unk_0A * 0xA, 0xFF);
+}
+
+MATCH s32 func_801F35BC(void) {
+    Game_SetScriptActive();
+    g_SceneEventState.mode      = SCENE_EVENT_MASTER;
+    g_SceneEventState.selection = 0x10;
+    return 0;
+}
+
+/* Three rings of fading lines and tiles around the task; the scene mode clears once the last has faded. */
+MATCH void func_801F35F4(void) {
+    LINE_F2* line;
+    TILE_1*  tile;
+    long     depth;
+    long     flag;
+    s32      ring;
+    s32      i;
+    s32      radius;
+    s32      shade;
+    s32      timer;
+
+    if (g_AreaSceneMode == 0) {
+        return;
+    }
+    g_ScratchPadVectors[0].vx = (SELF(Actor)->pos.x.fixed >> 9) - 0x4000;
+    D_1F800016                = (SELF(Actor)->pos.y.fixed >> 9) - 0x4000;
+    D_1F800018                = 0x80;
+    RotTransPers(g_ScratchPadVectors, (long*)D_1F800034, &depth, &flag);
+    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
+    Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 2, sizeof(DR_MODE));
+    SELF(Actor)->timer += 4;
+    for (ring = 0; ring < 3; ring++) {
+        timer  = SELF(Actor)->timer;
+        radius = timer - (ring << 5);
+        radius = MAX(0, radius);
+        shade  = 0xC8 - (timer - (ring << 4));
+        shade  = MIN(0xFF, shade);
+        shade  = MAX(0, shade);
+        for (i = 0; i < 0x40; i++) {
+            line = (LINE_F2*)g_GfxPrimCursor;
+            SetLineF2(line);
+            SetSemiTrans(line, 1);
+            setRGB0(line, shade / 2, shade / 2, shade);
+            setXY0(line, D_1F800034[0] + ((rsin(i << 6) * radius) >> 14), D_1F800034[1] + ((rcos(i << 6) * radius) >> 15));
+            line->x1 = D_1F800034[0] + ((rsin((i + 1) << 6) * radius) >> 14);
+            line->y1 = D_1F800034[1] + ((rcos((i + 1) << 6) * radius) >> 15);
+            Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 2, sizeof(LINE_F2));
+        }
+        for (i = 0; i < 0x10; i++) {
+            tile = (TILE_1*)g_GfxPrimCursor;
+            SetTile1(tile);
+            SetSemiTrans(tile, 1);
+            setRGB0(tile, shade, shade, shade);
+            setXY0(tile, D_1F800034[0] + ((rsin((i << 8) + ((g_FrameCount << 4) & 0xFF) * D_801F3BA4[ring]) * radius) >> 13),
+                   D_1F800034[1] + ((rcos((i << 8) + ((g_FrameCount << 4) & 0xFF) * D_801F3BA4[ring]) * radius) >> 14) - radius / 2);
+            Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 2, sizeof(TILE_1));
+        }
+    }
+    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
+    Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 2, sizeof(DR_MODE));
+    if (shade == 0) {
+        g_AreaSceneMode = 0;
+    }
+}

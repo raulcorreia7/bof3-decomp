@@ -99,14 +99,14 @@ MATCH void BMagic_DoomBreathOrbLaunch(void) {
         SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
         SELF(PartyMember)->unk_0C = -0x80000;
         SELF(PartyMember)->unk_10 = -0xF0000;
-        Effect_RotatePosition(g_Self);
+        Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->pos.x.fixed = g_AreaScrollTargetX + SELF(PartyMember)->unk_0C;
         SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetY + SELF(PartyMember)->unk_10;
         z                              = g_BattleEffectBattler->pos.z.fixed + 0x800000;
         SELF(PartyMember)->unk_0C      = 0x8000;
         SELF(PartyMember)->unk_10      = 0;
         SELF(PartyMember)->pos.z.fixed = z;
-        Effect_RotatePosition(g_Self);
+        Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->param.unk_0B = 0x1A;
         SELF(PartyMember)->unk_09       = 0x2C;
         SELF(PartyMember)->timer        = 0;

@@ -81,14 +81,14 @@ MATCH void BMagic_MeteorStrikeStart(void) {
     SELF(PartyMember)->unk_0C      = 0x20000;
     SELF(PartyMember)->unk_10      = 0;
     SELF(PartyMember)->unk_14      = TO_COORD(2304);
-    Effect_RotatePosition(g_Self);
+    Effect_RotatePosition(SELF(PartyMember));
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->unk_0C;
     SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->unk_10;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + SELF(PartyMember)->unk_14;
     SELF(PartyMember)->unk_0C      = -0x1000;
     SELF(PartyMember)->unk_10      = 0;
     SELF(PartyMember)->unk_20      = 0x300000;
-    Effect_RotatePosition(g_Self);
+    Effect_RotatePosition(SELF(PartyMember));
     SELF(PartyMember)->unk_25       = 0x1D;
     SELF(PartyMember)->unk_26       = 0;
     SELF(PartyMember)->unk_27       = 0x1A;

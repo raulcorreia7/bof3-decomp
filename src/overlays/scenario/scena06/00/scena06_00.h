@@ -27,4 +27,7 @@ extern s8 (*D_801FE48C[])(void);
 extern u8 D_801FE4E4;
 extern u8 D_801FE4EC[];
 
+void func_801FCB80(s32 variant);
+void func_801FCD38(void);
+
 #endif

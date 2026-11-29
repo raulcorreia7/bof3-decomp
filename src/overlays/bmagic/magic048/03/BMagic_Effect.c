@@ -57,12 +57,12 @@ MATCH s32 func_801EEF3C(void) {
         func_801EF6A0();
         SELF(PartyMember)->unk_0C = 0x10000;
         SELF(PartyMember)->unk_10 = 0;
-        Effect_RotatePosition(g_Self);
+        Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->unk_0C;
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->unk_10;
         SELF(PartyMember)->unk_0C      = 0x80000;
         SELF(PartyMember)->unk_10      = 0;
-        Effect_RotatePosition(g_Self);
+        Effect_RotatePosition(SELF(PartyMember));
         work = SELF(PartyMember);
         work->unk_0C += g_AreaScrollTargetX;
         FAKE_BARRIER(); /* FAKE: keeps the height read below the velocity store. */

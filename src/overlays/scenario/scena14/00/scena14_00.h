@@ -34,4 +34,8 @@ void func_801F7960(void);
 u16  func_801FA904(u8* tags, u16* messages);
 /* D_801FC468 */
 
+bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 layer, s32 vx);
+void func_801F8800(u8 amount);
+void func_801F8850(void);
+
 #endif

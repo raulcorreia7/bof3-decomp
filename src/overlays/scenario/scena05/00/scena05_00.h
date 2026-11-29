@@ -45,4 +45,6 @@ void func_801F7660(s32 x, s32 y, s32 z, u16 angle);
     g_ScenarioState.step     = 0;  \
     g_ScenarioState.state_04 = 13;
 
+void func_801FC808(void);
+
 #endif

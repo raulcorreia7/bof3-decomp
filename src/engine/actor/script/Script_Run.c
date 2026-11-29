@@ -17,24 +17,24 @@ typedef enum ActorScriptGroup {
 
 /* func_801A8D38 */
 /* Runs the actor script at the cursor and returns the facing it selects. */
-MATCH u8 Script_Run(void* sub, s32 target) {
+MATCH u8 Script_Run(ScriptState* sub, s32 target) {
     u8 script;
     u8 value;
     u8 sel;
 
     sel           = SELF(Actor)->direction;
-    g_ScriptState = (void*)sub;
+    g_ScriptState = sub;
     sel           = Script_OpsRunFlow(sub, (u8*)target, sel);
-    script        = ((u8*)target)[((ScriptState*)sub)->cursor];
+    script        = ((u8*)target)[sub->cursor];
     switch (script & 0xF0) {
         case ACTOR_SCRIPT_GROUP_WALK:
         case ACTOR_SCRIPT_GROUP_WALK + 0x10:
         case ACTOR_SCRIPT_GROUP_WALK + 0x20:
         case ACTOR_SCRIPT_GROUP_WALK + 0x30:
-            value = ((u8*)target)[((ScriptState*)sub)->cursor];
+            value = ((u8*)target)[sub->cursor];
             sel   = (u8)(value - 0x10) >> 3;
             value &= 7;
-            ((ScriptState*)sub)->steps = value;
+            sub->steps = value;
             if (value != 0) {
                 if (Actor_GetOwner() != 2) {
                     Area_MoveActorRoute(sub, sel);
@@ -44,7 +44,7 @@ MATCH u8 Script_Run(void* sub, s32 target) {
             }
             break;
         case ACTOR_SCRIPT_GROUP_SET_UNK_01:
-            ((ScriptState*)sub)->unk_01 = script & 0xF;
+            sub->unk_01 = script & 0xF;
             break;
         case ACTOR_SCRIPT_GROUP_FACE:
             sel = Script_OpsRunFace(sub, target, sel);
@@ -56,7 +56,7 @@ MATCH u8 Script_Run(void* sub, s32 target) {
             sel = Script_OpsRunSpawn(sub, (u8*)target, sel);
             break;
         case ACTOR_SCRIPT_GROUP_STEP_BACK:
-            ((ScriptState*)sub)->cursor--;
+            sub->cursor--;
             break;
         case ACTOR_SCRIPT_GROUP_APPEARANCE:
             sel = Script_OpsRunAppearance(sub, target, sel);
@@ -71,6 +71,6 @@ MATCH u8 Script_Run(void* sub, s32 target) {
             sel = Script_OpsRunMotion(sub, (const u8*)target, sel);
             break;
     }
-    ((ScriptState*)sub)->cursor++;
+    sub->cursor++;
     return sel;
 }

@@ -5,7 +5,7 @@ MATCH void func_801E4FA8(void) {
 
     SELF(PartyMember)->unk_18 = -ONE;
     SELF(PartyMember)->unk_1C = 0;
-    func_801DD3CC(SELF(void));
+    func_801DD3CC(SELF(PartyMember));
     work                     = SELF(PartyMember);
     work->facing             = work->facing ^ 0x2;
     work                     = SELF(PartyMember);
