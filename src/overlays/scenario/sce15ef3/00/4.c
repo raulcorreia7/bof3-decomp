@@ -406,7 +406,7 @@ MATCH void func_801D1D20(WorldPos* pos, s32* step, u8 red, u8 green) {
 }
 
 /* Draws one shaded ring of 16 triangles around pos, rotated by angle_b. */
-MATCH void func_801D1FF8(Pos3* pos, s16 radius_a, s16 radius_b, u16 angle_b, u8 shade_a, u8 shade_b) {
+MATCH void func_801D1FF8(Vec3S32* pos, s16 radius_a, s16 radius_b, u16 angle_b, u8 shade_a, u8 shade_b) {
     DVECTOR  screen;
     DVECTOR  size;
     DVECTOR  scale;
@@ -451,10 +451,10 @@ MATCH void func_801D1FF8(Pos3* pos, s16 radius_a, s16 radius_b, u16 angle_b, u8 
 
 /* func_801D230C */
 MATCH void Scene_SetXFixed(void) {
-    Pos3 pos;
-    s16  x;
-    s16  y;
-    u16  angle;
+    Vec3S32 pos;
+    s16     x;
+    s16     y;
+    u16     angle;
 
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 896, 256));
     pos.x = SELF(Actor)->pos.x.fixed;

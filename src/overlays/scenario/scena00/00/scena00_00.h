@@ -70,7 +70,7 @@ typedef struct SceneEffect {
     u8             pad_24[0x5];
     s8             ot_index;
     u8             pad_2A[0x4];
-    Pos2u          origin;
+    Vec2U16        origin;
     u8             pad_32[0x2];
     SceneLinePoint pos; /* 0x34 */
     u8             pad_40[0x14];

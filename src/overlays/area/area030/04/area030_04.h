@@ -294,15 +294,8 @@ typedef struct PanelTexture {
 ASSERT_SIZE(PanelTexture, 0xA);
 
 /* One two-byte panel anchor: signed x/y offsets from the column base. */
-typedef struct PanelAnchor {
-    s8 x;
-    s8 y;
-} PanelAnchor;
-
-ASSERT_SIZE(PanelAnchor, 2);
-
 typedef struct FishingAnchors {
-    PanelAnchor anchor[3];
+    Vec2S8 anchor[3];
 } FishingAnchors;
 
 ASSERT_SIZE(FishingAnchors, 6);

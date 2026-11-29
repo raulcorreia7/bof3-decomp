@@ -292,7 +292,7 @@ MATCH void func_801F7AEC(void) {
 }
 
 MATCH void func_801F7D1C(void) {
-    Pos2u pos;
+    Vec2U16 pos;
 
     if (g_GameStateIndex == 3 || g_GameStateIndex == 1) {
         g_Actors[SELF(Actor)->param.actor_slot].active_flags &= 0xF7;
@@ -307,7 +307,7 @@ MATCH void func_801F7D1C(void) {
 }
 
 MATCH void func_801F7E2C(void) {
-    Pos2u pos;
+    Vec2U16 pos;
 
     func_801F83AC(&pos);
     if (SELF(Actor)->tint.steps.delta.r < 0x70) {
@@ -328,7 +328,7 @@ MATCH void func_801F7E2C(void) {
 }
 
 MATCH void func_801F7F5C(void) {
-    Pos2u pos;
+    Vec2U16 pos;
 
     func_801F83AC(&pos);
     if (SELF(Actor)->tint.steps.delta.r != 0) {
@@ -379,7 +379,7 @@ MATCH void func_801F81D8(s16 x, s16 y) {
     SCENA15_SPRITE_END(prim);
 }
 
-MATCH void func_801F83AC(Pos2u* out) {
+MATCH void func_801F83AC(Vec2U16* out) {
     SVECTOR vec;
     long    depth;
     long    flag;

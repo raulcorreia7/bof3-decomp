@@ -25,7 +25,7 @@ extern StepRoutines3 D_801EEC70;
 extern s8 D_801F138C[][2];
 
 /* One sprite cell's texture coordinates: u and v of the cell in the effect's texture page. */
-typedef Pos2u Magic064SpriteUv;
+typedef Vec2U16 Magic064SpriteUv;
 
 extern Magic064SpriteUv D_801F13A4[];
 

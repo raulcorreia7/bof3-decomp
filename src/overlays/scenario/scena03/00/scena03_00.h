@@ -31,12 +31,12 @@ ASSERT_OFFSET(Scena03Work, line, 0x0C);
 ASSERT_SIZE(Scena03Work, 0x1A);
 
 typedef struct Scena03Quad {
-    Pos3   pos;        /* +0x00 centre */
-    VECTOR corner[4];  /* +0x0C the centre plus a rotated offset, placed by func_801F7FFC */
-    s16    angle;      /* +0x4C offset direction */
-    s16    rotation_y; /* +0x4E */
-    s16    rotation_z; /* +0x50 */
-    s16    length;     /* +0x52 offset length */
+    Vec3S32 pos;        /* +0x00 centre */
+    VECTOR  corner[4];  /* +0x0C the centre plus a rotated offset, placed by func_801F7FFC */
+    s16     angle;      /* +0x4C offset direction */
+    s16     rotation_y; /* +0x4E */
+    s16     rotation_z; /* +0x50 */
+    s16     length;     /* +0x52 offset length */
 } Scena03Quad;
 
 ASSERT_OFFSET(Scena03Quad, pos, 0x00);

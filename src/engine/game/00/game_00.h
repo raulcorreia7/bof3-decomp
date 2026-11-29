@@ -360,8 +360,8 @@ extern u8                D_8014691C[ENTITY_MAX][ACTOR_SIZE]; /* 0x8014691C */
 /* D_80147A58 */
 extern u16               D_801481D8;
 extern u16               D_801481E0;
-extern Pos3              D_801481E8; /* scene angle, 16.16 fixed point */
-extern Pos3              D_801481F8; /* per-frame step of D_801481E8 */
+extern Vec3S32           D_801481E8; /* scene angle, 16.16 fixed point */
+extern Vec3S32           D_801481F8; /* per-frame step of D_801481E8 */
 extern s16               D_8014820C; /* 0x8014820C */
 extern const BGMTrack    g_BGMTracks[BGM_TRACK_COUNT];
 extern s8                D_80148654;         /* 0x80148654 */

@@ -3,7 +3,7 @@
 #include "area197_13.h"
 #undef func_801F34A0
 
-MATCH void func_801F34A0(u16 start, u16 end, Pos3* from, Pos3* to) {
+MATCH void func_801F34A0(u16 start, u16 end, Vec3S32* from, Vec3S32* to) {
     AreaDropParticle* particle;
     u16               slot;
 

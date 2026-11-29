@@ -4,10 +4,10 @@
 /* The panel geometry the draw code reads: the origin x and y place the quad
  * on screen and the height is the quad's row count. */
 typedef struct BattlePanelGeometry {
-    u8    pad_00[0x0A];
-    u8    height;
-    u8    pad_0B[0x23];
-    Pos2u origin;
+    u8      pad_00[0x0A];
+    u8      height;
+    u8      pad_0B[0x23];
+    Vec2U16 origin;
 } BattlePanelGeometry;
 
 ASSERT_SIZE(BattlePanelGeometry, 0x32);
@@ -46,9 +46,9 @@ MATCH void func_800AE9C4(u8 texture_index) {
     /* The texture entry is read through the table symbol at every use: the retail
      * code materializes the table address again for each access. */
     tex_offset = texture_index * BATTLE_PANEL_TEX_STRIDE;
-    setUV4(primitive, ((Pos2u*)&g_BattlePanelUV[tex_offset])->x, ((Pos2u*)&g_BattlePanelUV[tex_offset])->y, ((Pos2u*)&g_BattlePanelUV[tex_offset])->x + BATTLE_PANEL_WIDTH,
-           ((Pos2u*)&g_BattlePanelUV[tex_offset])->y, ((Pos2u*)&g_BattlePanelUV[tex_offset])->x, SELF(BattlePanelGeometry)->height + ((Pos2u*)&g_BattlePanelUV[tex_offset])->y,
-           ((Pos2u*)&g_BattlePanelUV[tex_offset])->x + BATTLE_PANEL_WIDTH, SELF(BattlePanelGeometry)->height + ((Pos2u*)&g_BattlePanelUV[tex_offset])->y);
+    setUV4(primitive, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x + BATTLE_PANEL_WIDTH,
+           ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x, SELF(BattlePanelGeometry)->height + ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y,
+           ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x + BATTLE_PANEL_WIDTH, SELF(BattlePanelGeometry)->height + ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y);
     setRGB0(primitive, 1, 1, 1);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_FT4));
     primitive = (POLY_FT4*)g_GfxPrimCursor;
@@ -60,9 +60,9 @@ MATCH void func_800AE9C4(u8 texture_index) {
     setClut(primitive, BATTLE_PANEL_CLUT_X, BATTLE_PANEL_CLUT_Y);
     /* The second texture block reads the work record again for its last row, the
      * way the retail code reloads the scratchpad work pointer there. */
-    setUV4(primitive, ((Pos2u*)&g_BattlePanelUV[tex_offset])->x, ((Pos2u*)&g_BattlePanelUV[tex_offset])->y, ((Pos2u*)&g_BattlePanelUV[tex_offset])->x + BATTLE_PANEL_WIDTH,
-           ((Pos2u*)&g_BattlePanelUV[tex_offset])->y, ((Pos2u*)&g_BattlePanelUV[tex_offset])->x, SELF(BattlePanelGeometry)->height + ((Pos2u*)&g_BattlePanelUV[tex_offset])->y,
-           ((Pos2u*)&g_BattlePanelUV[tex_offset])->x + BATTLE_PANEL_WIDTH, SELF(BattlePanelGeometry)->height + ((Pos2u*)&g_BattlePanelUV[tex_offset])->y);
+    setUV4(primitive, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x + BATTLE_PANEL_WIDTH,
+           ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x, SELF(BattlePanelGeometry)->height + ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y,
+           ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x + BATTLE_PANEL_WIDTH, SELF(BattlePanelGeometry)->height + ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y);
     setRGB0(primitive, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_FT4));
 }

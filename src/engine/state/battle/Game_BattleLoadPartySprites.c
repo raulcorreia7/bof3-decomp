@@ -21,8 +21,8 @@ MATCH void Game_BattleLoadPartySprites(void) {
         if ((*flags & 0x1) == 0) {
             coord_a  = (volatile u16*)&g_AreaTargetCellX;
             index    = g_Battle.scroll_dir;
-            *coord_a = *coord_a + s_BattleScrollCellSteps[index].dx;
-            dy       = s_BattleScrollCellSteps[index].dy;
+            *coord_a = *coord_a + s_BattleScrollCellSteps[index].x;
+            dy       = s_BattleScrollCellSteps[index].y;
             FAKE_BARRIER(); /* FAKE: keeps the delta load before the span math. */
             span                    = D_801CD954;
             g_AreaCameraSpeed       = 0x40;

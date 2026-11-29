@@ -1,7 +1,7 @@
 #include "area082_13.h"
 
 /* Draws one shaded ring of 16 triangles around pos, rotated by angle_b. */
-MATCH void func_801F2F50(Pos3* pos, s16 radius_a, s16 radius_b, u16 angle_b, u8 shade_a, u8 shade_b) {
+MATCH void func_801F2F50(Vec3S32* pos, s16 radius_a, s16 radius_b, u16 angle_b, u8 shade_a, u8 shade_b) {
     DVECTOR  screen;
     DVECTOR  size;
     DVECTOR  scale;
