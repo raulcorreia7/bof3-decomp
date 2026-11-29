@@ -1,6 +1,6 @@
 #include "slus.h"
 
-// clang-format off
+/* clang-format off */
 /*
  * resident-executable variables and tables 0x801821E0..0x80183B78; widths follow the
  * loads and stores of the consumers, no field meaning is proven.
@@ -161,7 +161,7 @@ DiscLba g_EmiSlotLbas[EMI_SLOT_COUNT + 1] = {
     0x2BB33, 0x2BCC6, 0x2BE59, 0x2BFED, 0x2C181, 0x2C315, 0x2C482, 0x2C5F9, 0x2C794,
     0x2C925, 0x2CAAB, 0x2CBE0, 0x2CD67, 0x2CEE1, 0x2D020, 0x2D1A9, 0x2D2F0, 0x2D499,
     0x2D5FB, 0x2D78C, 0x2DC0F, 0x2DC4B, 0x2DC4C,
-    0x2E03A, // start of CD audio track 2
+    0x2E03A, /* start of CD audio track 2 */
 };
 
 char g_EmiHeaderTag[12] = "MATH_TBL";

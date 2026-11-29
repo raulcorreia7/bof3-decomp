@@ -80,8 +80,16 @@ Every type, struct, member, value and helper reads the way the game's programmer
 
 ## Language and formatting
 
-Plain C89. The one GNU extension is `static inline` where it gives the retail bytes
-([compiler chain](toolchain.md#compiler-chain)); the build's `INCLUDE_ASM` and `__attribute__` layout fixes are tooling, not source style.
+C89 with the GNU extensions the retail bytes need, and no others in `src/` and `include/` outside macros that compile away:
+
+- `static inline`, where the inlined body gives retail's code ([compiler chain](toolchain.md#compiler-chain)).
+- A brace initialiser with run-time values on an automatic record or union (`Coord x = {value};`), where it reproduces retail's frame and store order.
+- `s64` and `u64` (`long long`), where retail's temporary is a 64-bit value (`Battle_HealFullHP`).
+- `__attribute__((packed))` and `aligned(4)` on data tables, where retail's data has no padding or sits on a word boundary.
+- A named variadic macro for the SDK's `sprintf` wrapper (`TEXT_Format`), and a trailing comma after the last enum member, which GCC 2.7.2 accepts.
+
+The build's `INCLUDE_ASM` is tooling, not source style.
+
 A table indexed by an enum lists its rows in enum order with a one-line `/* NAME */` before each,
 never a designated initializer. No mixed declarations and code, no declarations in `for`, no `_Bool`, no anonymous
 unions, no `//` comments.

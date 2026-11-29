@@ -1,7 +1,7 @@
 #include "game_01.h"
 
 /* Each record supplies the glyph's UV origin, size, and CLUT Y. */
-// clang-format off
+/* clang-format off */
 static const WinGlyphGeometry D_801D1C6C[WIN_GLYPH_GEOMETRY_COUNT] = {
     {84, 60, 10, 10, 480},
     {96, 60, 12, 10, 480},
@@ -24,7 +24,7 @@ static const WinGlyphGeometry D_801D1C6C[WIN_GLYPH_GEOMETRY_COUNT] = {
     {0, 160, 48, 48, 491},
     {0, 32, 160, 16, 486},
 };
-// clang-format on
+/* clang-format on */
 
 /* The handler opens the selection-specific EXE effect for the current
  * selection.

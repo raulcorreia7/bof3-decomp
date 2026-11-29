@@ -154,6 +154,8 @@ typedef struct GameReset {
     s16 unk_0A;
 } GameReset;
 
+ASSERT_SIZE(GameReset, 0xc);
+
 typedef struct {
     u8  cx;    /* 0x00 */
     u8  cy;    /* 0x01 */
@@ -212,6 +214,7 @@ typedef struct TileRuns {
 ASSERT_OFFSET(TileRuns, party_setups, 0x14);
 ASSERT_OFFSET(TileRuns, runs, 0x2C);
 ASSERT_OFFSET(TileRuns, last_run, 0x31);
+ASSERT_SIZE(TileRuns, 0x34);
 
 /* The party leader's field action on an actor: a one-time random zenny find, flagged in the actor so
  * it pays once. The Alt table differs only in the reaction effect its roll starts. */
@@ -248,18 +251,26 @@ typedef struct FloorDamage {
     u8 status;  /* StatusFlags the step adds */
 } FloorDamage;
 
+ASSERT_SIZE(FloorDamage, 0x3);
+
 typedef struct FloorDamages {
     FloorDamage damages[PARTY_FLOOR_DAMAGE_COUNT];
 } FloorDamages;
+
+ASSERT_SIZE(FloorDamages, 0x1b);
 
 /* The PartyDamageColor each floor damage flashes the party member with. */
 typedef struct FloorDamageColors {
     u8 colors[PARTY_FLOOR_DAMAGE_COUNT];
 } FloorDamageColors;
 
+ASSERT_SIZE(FloorDamageColors, 0x9);
+
 typedef struct PaletteColors {
     u16 colors[4];
 } PaletteColors;
+
+ASSERT_SIZE(PaletteColors, 0x8);
 
 extern u16 D_1F800002; /* 0x1F800002; packed spawn record staging halfword */
 extern u16 D_1F800004; /* 0x1F800004 */

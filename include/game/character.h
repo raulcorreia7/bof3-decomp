@@ -323,6 +323,8 @@ typedef struct CharacterSpritesSection {
     u32 palette_offset; /* 0x04 section-relative offset of the palette table */
 } CharacterSpritesSection;
 
+ASSERT_SIZE(CharacterSpritesSection, 0x8);
+
 ASSERT_SIZE(CharacterSprites, 0x0C);
 ASSERT_OFFSET(CharacterSpritesSection, palette_offset, 0x04);
 

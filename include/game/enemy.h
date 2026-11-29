@@ -242,6 +242,8 @@ typedef union EnemyIdCode {
     } byte;
 } EnemyIdCode;
 
+ASSERT_SIZE(EnemyIdCode, 0x2);
+
 /* One drop of an enemy: the item id (index, then type, as Battle_RollEnemyDrops
  * compares it) and the index into the 8-byte drop chance table at 0x801D0CB8. */
 typedef struct EnemyDrop {
