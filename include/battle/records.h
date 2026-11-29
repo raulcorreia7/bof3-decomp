@@ -226,10 +226,10 @@ ASSERT_OFFSET(BattleEffect, unk_08, 0x08);
 ASSERT_OFFSET(BattleEffect, unk_14, 0x14);
 ASSERT_OFFSET(BattleEffect, unk_20, 0x20);
 ASSERT_OFFSET(BattleEffect, active_flags, 0x24);
-ASSERT_OFFSET(BattleEffect, unk_58, 0x58);
 ASSERT_OFFSET(BattleEffect, screen_x, 0x2E);
 ASSERT_OFFSET(BattleEffect, screen_y, 0x30);
 ASSERT_OFFSET(BattleEffect, depth, 0x32);
+ASSERT_OFFSET(BattleEffect, unk_58, 0x58);
 ASSERT_SIZE(BattleEffect, 0x78);
 
 /* The effect_type of a magic effect (slot mode 1): the index into g_BattleMagicEffectStepRoutines of the routine that runs it. */
