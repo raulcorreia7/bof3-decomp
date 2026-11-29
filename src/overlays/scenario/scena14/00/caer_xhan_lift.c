@@ -1,4 +1,4 @@
-/* scena14: one object of the overlay link; its role is not known yet. */
+/* scena14: caer xhan lift. */
 #include "scena14_00.h"
 #include "area/map.h"
 

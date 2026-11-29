@@ -1,4 +1,4 @@
-/* scena11: one object of the overlay link; its role is not known yet. */
+/* scena11: cafe. */
 #include "scena11_00.h"
 #include "area/map.h"
 
