@@ -1,3 +1,4 @@
+/* area024: one source file; the bytes show no boundary inside this image. */
 #include "area024_14.h"
 
 /* Dispatch handlers, indexed by the scratch dispatch byte. */
@@ -684,4 +685,25 @@ MATCH s32 func_801F3E48(u8 shade) {
 
     PopMatrix();
     SELF_SET(saved);
+}
+
+MATCH s16 func_801F4158(DVECTOR* a, DVECTOR* b, DVECTOR* c) {
+    DVECTOR edge1;
+    DVECTOR edge2;
+
+    edge1.vx = b->vx - a->vx;
+    edge1.vy = b->vy - a->vy;
+    edge2.vx = c->vx - b->vx;
+    edge2.vy = c->vy - b->vy;
+    return edge1.vx * edge2.vy - edge1.vy * edge2.vx;
+}
+
+/* func_801F41D8 */
+MATCH void Area_ClearMessage(void) {
+    MESSAGE_REQUEST_CLEAR();
+}
+
+/* func_801F41EC */
+MATCH void Area_ClearMessage_801F41EC(void) {
+    MESSAGE_REQUEST_CLEAR();
 }

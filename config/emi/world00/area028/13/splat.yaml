@@ -15,6 +15,6 @@ segments:
     align: 4
     section_order: [.text, .data, .rodata, .bss]
     subsegments:
-      - [0x4, c, position_ring]
-      - [0x8A8, .data, position_ring]
+      - [0x4, c, area028_13]
+      - [0x8A8, .data, area028_13]
   - [0x1204]

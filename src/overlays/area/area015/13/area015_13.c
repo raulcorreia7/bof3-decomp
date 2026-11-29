@@ -1,0 +1,76 @@
+/* area015: one source file; the bytes show no boundary inside this image. */
+#include "area015_13.h"
+
+/* func_801F2C04 */
+MATCH void Area_SetEncounterRatesByFlag(void) {
+    if (D_80146871 & 0x1) {
+        g_EncounterZones[g_GameAreaId][1].rate = 2;
+        g_EncounterZones[g_GameAreaId][2].rate = 2;
+    } else {
+        g_EncounterZones[g_GameAreaId][1].rate = 0;
+        g_EncounterZones[g_GameAreaId][2].rate = 0;
+    }
+}
+
+/* func_801F2CB8 */
+MATCH void UI_MessageAnswerSelectValue(void) {
+    WorldMap_SelectAnswerValue(0xFFFFu, 100, 101);
+}
+
+MATCH void func_801F2CF8(void) {
+    g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
+}
+
+#include "overlays/area/shared/Area_SubCameraOffsetY20.h"
+#include "overlays/area/shared/Area_AddCameraOffsetY20.h"
+#include "overlays/area/shared/Area_ResetCameraOffsetY.h"
+
+MATCH void func_801F2D78(void) {
+    SYS_DISPATCH_BYTE(D_801F40F0, SELF(Actor)->unk_04);
+}
+
+#include "common/util.h"
+#include "menu/gameui.h"
+
+MATCH void func_801F2DBC(void) {
+    s32 idx;
+
+    idx                 = (g_FrameCount & 0x2) >> 1;
+    SELF(Actor)->unk_0A = RANDOM_MASK(7);
+    idx                 = idx * 2;
+    Script_Request(D_801F40F8[idx]);
+    SELF(Actor)->mirror = D_801F40F9[idx];
+    SELF(Actor)->unk_04 = 1;
+    g_ScriptState->cursor -= 2;
+}
+
+MATCH void func_801F2E60(void) {
+    if (SELF(Actor)->unk_0A-- == 0) {
+        SELF(Actor)->unk_04 = 0;
+    }
+    if (g_ScenarioState.timer_06 == 0) {
+        SELF(Actor)->unk_04 = 0;
+        SELF(Actor)->unk_0A = 0;
+    } else {
+        g_ScriptState->cursor -= 2;
+    }
+}
+
+MATCH void func_801F2EE8(void) {
+    SYS_DISPATCH_BYTE(D_801F40FC, SELF(Actor)->unk_04);
+}
+
+#include "common/util.h"
+#include "menu/gameui.h"
+
+MATCH void func_801F2F2C(void) {
+    s32 idx;
+
+    idx                 = (g_FrameCount & 0x2) >> 1;
+    SELF(Actor)->unk_0A = RANDOM_MASK(7);
+    idx                 = idx * 2;
+    Script_Request(D_801F40F8[idx + 12]);
+    SELF(Actor)->mirror = D_801F40F9[idx + 12];
+    SELF(Actor)->unk_04 = 1;
+    g_ScriptState->cursor -= 2;
+}

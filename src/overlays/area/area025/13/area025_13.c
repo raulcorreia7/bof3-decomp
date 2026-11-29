@@ -1,4 +1,6 @@
+/* area025: one source file; the bytes show no boundary inside this image. */
 #include "area025_13.h"
+
 #include "game/spawn.h"
 
 /* func_801F2C04 */

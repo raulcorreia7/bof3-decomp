@@ -15,8 +15,6 @@ segments:
     align: 4
     section_order: [.text, .data, .rodata, .bss]
     subsegments:
-      - [0x14, c, sprite_draw]
-      - [0x1558, c, edge_cross]
-      - [0x15D8, c, reset_sentinel]
-      - [0x1600, .data, sprite_draw]
+      - [0x14, c, area024_14]
+      - [0x1600, .data, area024_14]
   - [0x2F04]

@@ -17,8 +17,8 @@ segments:
     align: 1
     subalign: 1
     subsegments:
-      - [0x4, c, spin_effect]
-      - [0x7EC, .rodata, spin_effect]
-      - [0x81C, .data, spin_effect]
+      - [0x4, c, area026_13]
+      - [0x7EC, .rodata, area026_13]
+      - [0x81C, .data, area026_13]
       - [0x20E4, .data, world_tail_byte]
   - [0x20E5]

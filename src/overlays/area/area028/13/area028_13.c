@@ -1,3 +1,4 @@
+/* area028: one source file; the bytes show no boundary inside this image. */
 #include "area028_13.h"
 
 /* Dispatch handlers, indexed by work byte +0x01. */

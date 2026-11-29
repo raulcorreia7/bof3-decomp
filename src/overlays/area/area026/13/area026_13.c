@@ -1,3 +1,4 @@
+/* area026: one source file; the bytes show no boundary inside this image. */
 #include "area026_13.h"
 
 /* Defined at their addresses after the functions. */
