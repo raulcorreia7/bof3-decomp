@@ -1005,7 +1005,8 @@ MATCH void func_801FA38C(void) {
     }
 }
 
-MATCH void func_801FA65C(void) {
+/* func_801FA65C */
+MATCH void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(D_801FDE10, D_80146872);
 }
 
@@ -1015,7 +1016,8 @@ MATCH void func_801FA698(void) {
 }
 
 /* Sets up the scena07 areas on entry: scroll, tiles and the scene script each area starts with. */
-MATCH void func_801FA6B4(void) {
+/* func_801FA6B4 */
+MATCH void Scene_ModeEnterArea(void) {
     u8* bgm;
 
     if (LOHU(g_GameAreaId) == AREA_ID_CAMP_BEFORE_ANGEL_TOWER && !SYS_TestFlag(g_SceneFlags, 7)) {
@@ -1085,7 +1087,8 @@ MATCH void func_801FA6B4(void) {
     D_80146872 = 2;
 }
 
-MATCH void func_801FAA2C(void) {
+/* func_801FAA2C */
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(D_801FDE1C, g_ScenarioState.state_04);
 }
 

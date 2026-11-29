@@ -162,7 +162,8 @@ MATCH void func_801F7E34(s32* pos_a, s32* pos_b, u8 shade) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F2));
 }
 
-MATCH void func_801F7F28(void) {
+/* func_801F7F28 */
+MATCH void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(D_801FD1B8, D_80146872);
 }
 

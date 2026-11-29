@@ -5,7 +5,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F72E4(void) {
+/* func_801F72E4 */
+MATCH void Scene_ModeEnterArea(void) {
     u8*           sub;
     u8            index;
     SpawnedActor* record;

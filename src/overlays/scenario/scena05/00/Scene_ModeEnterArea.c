@@ -6,7 +6,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F7AC8(void) {
+/* func_801F7AC8 */
+MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_WYNDIA_WORLD_MAP) {
         if (SYS_TestFlag(g_SceneFlags, 0x32)) {
             if (!SYS_TestFlag(g_SceneFlags, 0x3E)) {

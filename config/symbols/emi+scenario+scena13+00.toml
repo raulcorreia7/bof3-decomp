@@ -12,6 +12,10 @@ func_801F6EAC = { addr = 0x801F6EAC, alias = true, source = "Scene_DispatchEntit
 Area_DrawScreenTint = { addr = 0x801F6FF8, type = "func", source = "Draws a semi-transparent tile over the whole screen in the colour of the task tint." }
 Scene_DrawScreenTint = { addr = 0x801F7484, type = "func", source = "draws the scene screen tint layer through Screen_DrawTintLayer" }
 Scene_ReleaseActors = { addr = 0x801F7C24, type = "func", source = "clears two task-linked actor slots, frees their palette fade targets and clears the actor" }
+Scene_RunFrame = { addr = 0x801F7D14, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
+Scene_ModeStart = { addr = 0x801F7D50, type = "func", source = "Scenario mode 0: sets up the first frame and moves the mode byte on to 1." }
+Scene_ModeEnterArea = { addr = 0x801F7DBC, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
+Scene_ModeRun = { addr = 0x801F8474, type = "func", source = "Scenario mode 2: runs the routine of the current scenario progress step." }
 GFX_PaletteCopyCapped = { addr = 0x801FB0B8, type = "func", source = "Copies 16 colours from 0x80033800, replaces each 5-bit component above the argument limit with the argument, stores them at 0x80037800 with bit 15 set on non-zero colours and raises g_GfxPalettePending." }
 Scene_RestorePalette = { addr = 0x801FB164, type = "func", source = "copies 16 palette words from 0x80033800 to the graphics palette destination and marks the palette pending" }
 Scene_DispatchActor = { addr = 0x801FB350, type = "func", source = "dispatches a scenario actor to its callback handler" }

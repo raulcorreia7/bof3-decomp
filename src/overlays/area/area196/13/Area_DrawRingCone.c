@@ -1,7 +1,7 @@
 #include "area196_13.h"
 
 /* Draws the current actor's spinning cone: sixteen rotated copies of a tapered ring of twisted gouraud quads, each with a back quad, and two depth-scaled sprites per copy. */
-MATCH void Game_SetCurrentActor(s32 tint) {
+MATCH void Area_DrawRingCone(s32 tint) {
     s32       row;
     s32       i;
     s32       size;

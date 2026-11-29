@@ -5,5 +5,5 @@ MATCH void func_801F2FC4(void) {
     if (SELF(Actor)->timer == 0) {
         Actor_Clear();
     }
-    Game_SetCurrentActor(SELF(Actor)->timer);
+    Area_DrawRingCone(SELF(Actor)->timer);
 }

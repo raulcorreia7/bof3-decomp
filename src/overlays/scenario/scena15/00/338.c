@@ -923,7 +923,8 @@ MATCH void func_801F9A20(WorldPos* pos, s32* vx) {
     }
 }
 
-MATCH void func_801F9CAC(void) {
+/* func_801F9CAC */
+MATCH void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(D_801FE66C, D_80146872);
 }
 
@@ -933,7 +934,8 @@ MATCH void func_801F9CE8(void) {
 
 /* Sets up the scene of the area being entered: camera, draw flags, spawned actors and the
  * event points each cell offers, then moves the scene to its run state. */
-MATCH void func_801F9CFC(void) {
+/* func_801F9CFC */
+MATCH void Scene_ModeEnterArea(void) {
     u8 slot;
 
     if (g_GameAreaId == AREA_ID_DAUNA_MINE_WORKER && SYS_TestFlag(g_SceneFlags, 7) && !SYS_TestFlag(g_SceneFlags, 8)) {
@@ -1119,7 +1121,8 @@ MATCH void func_801FA6BC(u8 point) {
 
 MATCH bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 layer, s32 vx){SCENE_SPAWN_ACTOR(D_801FE748)}
 
-MATCH void func_801FA998(void) {
+/* func_801FA998 */
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(D_801FE678, g_ScenarioState.state_04);
 }
 

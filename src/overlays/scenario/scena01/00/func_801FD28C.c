@@ -166,7 +166,7 @@ MATCH s32 func_801FDA64(void) {
 }
 
 /* func_801FDA6C */
-MATCH s32 Scenario_TryStartPositionEvent(s32 x, s32 y) {
+MATCH s32 Scene_StartPositionEvent(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE) {
         if (SYS_TestFlag(g_SceneFlags, 28) == 0 && x == TO_COORD_HALF(105) && (u32)((y >> 16) - 6) < 2U) {
             Game_SetScriptActive();

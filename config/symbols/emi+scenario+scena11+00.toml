@@ -8,6 +8,10 @@ jtbl_801F6E74 = { addr = 0x801F6E74, type = "Callback", source = "The switch tab
 jtbl_801F6F24 = { addr = 0x801F6F24, type = "Callback", source = "The switch table of func_801F8B84: the jump targets of its jr dispatch." }
 jtbl_801F6FEC = { addr = 0x801F6FEC, type = "Callback", source = "The switch table of func_801F9184: the jump targets of its jr dispatch." }
 jtbl_801F708C = { addr = 0x801F708C, type = "Callback", source = "The switch table of func_801FA3A4: the jump targets of its jr dispatch." }
+Scene_RunFrame = { addr = 0x801F7288, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
+Scene_ModeStart = { addr = 0x801F72C4, type = "func", source = "Scenario mode 0: sets up the first frame and moves the mode byte on to 1." }
+Scene_ModeEnterArea = { addr = 0x801F72E4, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
+Scene_ModeRun = { addr = 0x801F7748, type = "func", source = "Scenario mode 2: runs the routine of the current scenario progress step." }
 Scene_DispatchActor = { addr = 0x801FA5B8, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_JoinAdultNinaMomo = { addr = 0x801FAB74, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild, joins character 8 (CHAR_ID_NINA_ADULT) then character 5 (CHAR_ID_MOMO) with Party_MemberJoin and restages every party palette through Party_LoadPalettes." }
 Scene_JoinAdultNina = { addr = 0x801FABC0, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild, joins character 8 (CHAR_ID_NINA_ADULT) with Party_MemberJoin and restages every party palette through Party_LoadPalettes." }

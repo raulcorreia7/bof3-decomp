@@ -228,7 +228,8 @@ MATCH void func_801F7EDC(void) {
     GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_F4));
 }
 
-MATCH void func_801F7FC4(void) {
+/* func_801F7FC4 */
+MATCH void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(D_801FE29C, D_80146872);
 }
 

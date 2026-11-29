@@ -13,7 +13,10 @@ Area_ClearWorkColumn = { addr = 0x801F75AC, type = "func", source = "Clears one 
 Area_AddSpark = { addr = 0x801F75D8, type = "func", source = "Adds one falling spark to the first free row of the 128-spark work table: marks it active, sets its fall speed and places it around the work position at a random angle and radius." }
 Scene_DrawSparks = { addr = 0x801F7748, type = "func", source = "Falls and draws every active light pillar spark, retiring one below the task; returns whether any remain." }
 Scene_ClearActor = { addr = 0x801F9000, type = "func", source = "clears the current actor" }
+Scene_RunFrame = { addr = 0x801F9CAC, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
+Scene_ModeEnterArea = { addr = 0x801F9CFC, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_SpawnActor = { addr = 0x801FA854, type = "func", source = "Claims a free actor slot and seeds its type, camera angles, scene step and layer; returns whether a slot was free; one role shared by scena14 and scena15." }
+Scene_ModeRun = { addr = 0x801FA998, type = "func", source = "Scenario mode 2: runs the routine of the current scenario progress step." }
 Scene_DispatchActor = { addr = 0x801FDD80, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_ShowEntityMessage = { addr = 0x801FDDC0, type = "func", source = "starts the entity callback-indexed area message for the current desert camp area and enters the message state" }
 Scene_SetPartyRyuAdultNinaAdultGarr = { addr = 0x801FE4CC, type = "func", source = "Streams the EMI family for adult Ryu, adult Nina and Garr, empties g_Game.party_size, joins the three in that order with Party_MemberJoin and restages the party palettes." }

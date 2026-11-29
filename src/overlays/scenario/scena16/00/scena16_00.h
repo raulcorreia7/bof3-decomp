@@ -33,8 +33,10 @@ extern volatile u16 SCENA16_D_80149322;
 extern volatile u16 SCENA16_D_8014932C;
 
 /* Functions, in address order. */
-void func_801F6C90(void);
-void func_801F6CCC(void);
+/* func_801F6C90 */
+void Scene_RunFrame(void);
+/* func_801F6CCC */
+void Scene_ModeStart(void);
 void func_801F6D90(void);
 void func_801F6E30(void);
 void func_801F6EB0(void);

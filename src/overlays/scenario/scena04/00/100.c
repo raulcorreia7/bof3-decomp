@@ -506,7 +506,8 @@ MATCH void func_801F8034(s32 x, s32 y, s32 depth, s32 size, u32 tag) {
     }
 }
 
-MATCH void func_801F8124(void) {
+/* func_801F8124 */
+MATCH void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(D_801FA204, D_80146872);
 }
 

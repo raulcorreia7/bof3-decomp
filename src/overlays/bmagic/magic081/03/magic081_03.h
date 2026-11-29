@@ -18,7 +18,7 @@ extern BattleEffect  D_801EFA8C[];
 
 /* Retail orders the target load after the palette store; the plain member form
  * lets the compiler move it up, so the address goes through its own type. */
-static inline PartyMember* BattleEffect_GetTarget(BattleEffect* effect) {
+static inline PartyMember* Effect_GetTarget(BattleEffect* effect) {
     return *(PartyMember**)&effect->target.party;
 }
 

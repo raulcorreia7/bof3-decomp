@@ -44,7 +44,7 @@ MATCH void func_801EED44(void) {
     effect                                                       = D_801EC2E0;
     saved                                                        = SELF(PartyMember);
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0] = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0];
-    g_Self                                                       = BattleEffect_GetTarget(effect);
+    g_Self                                                       = Effect_GetTarget(effect);
     Script_Select(1);
     g_Self = saved;
     saved->header.mode++;

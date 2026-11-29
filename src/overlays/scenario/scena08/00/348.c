@@ -1003,11 +1003,13 @@ MATCH void func_801FA19C(WorldPos* pos, s32* vx) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_G2));
 }
 
-MATCH void func_801FA294(void) {
+/* func_801FA294 */
+MATCH void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(D_801FE964, D_80146872);
 }
 
-MATCH void func_801FA2D0(void) {
+/* func_801FA2D0 */
+MATCH void Scene_ModeStart(void) {
     D_80144EC8[0]    = 0;
     g_ScriptVarsWord = 0;
     D_80146872       = 1;
@@ -1029,7 +1031,8 @@ MATCH void func_801FA32C(void) {
 }
 
 /* starts the scene events of the area and cell the party enters */
-MATCH void func_801FA3E4(void) {
+/* func_801FA3E4 */
+MATCH void Scene_ModeEnterArea(void) {
     u8  i;
     u8  slot;
     u8* flags;
@@ -1155,7 +1158,8 @@ MATCH void func_801FA3E4(void) {
     D_80146872 = 2;
 }
 
-MATCH void func_801FAB5C(void) {
+/* func_801FAB5C */
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(D_801FE970, g_ScenarioState.state_04);
 }
 

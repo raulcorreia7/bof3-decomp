@@ -8,7 +8,7 @@ segments:
     section_order: [.data, .rodata, .text, .bss]
     subsegments:
       - [0x0, .data, D_801F6C00]
-      - [0x4, .rodata, func_801F7AC8]
+      - [0x4, .rodata, Scene_ModeEnterArea]
       - [0x38, .rodata, D_801F6C38]
       - [0x3C, .rodata, func_801F8564]
       - [0x94, .rodata, func_801F87C4]
@@ -26,7 +26,7 @@ segments:
       - [0x7D8, .rodata, D_801F73D8]
       - [0x7DC, .rodata, func_801FC380]
       - [0x7F8, c, 7F8]
-      - [0xEC8, c, func_801F7AC8]
+      - [0xEC8, c, Scene_ModeEnterArea]
       - [0x17EC, c, func_801F83EC]
       - [0x1964, c, func_801F8564]
       - [0x1BC4, c, func_801F87C4]

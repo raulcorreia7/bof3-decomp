@@ -130,8 +130,10 @@ void        Area_SceneDispatch(void);
 void        Area_SceneInit(void);
 /* func_800C3254 (boss055), func_8014CE48 (slus), func_801F3DCC (area198) */
 extern s32  Area_RoundSpriteCoordinate(s32 pair, s32 step);
-/* func_80167800 (slus), func_801BC3B8 (game) */
+/* func_80167800 */
 void        Area_SceneStepTimer(void);
+/* func_801BC3B8 */
+void        Area_StepIdleActorTimer(void);
 /* func_80154438 */
 void        Area_BundleApplyObjects(void);
 

@@ -24,7 +24,7 @@ extern Pos2u D_801F4614[8];
 
 /* The distance from a camera word to the point the overlay watches, given as the
  * point's offset from zero. */
-static inline s32 Area119_Distance(s32 value, s32 point) {
+static inline s32 Area_DistanceTo(s32 value, s32 point) {
     s32 delta;
 
     delta = value + point;

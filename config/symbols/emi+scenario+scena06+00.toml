@@ -19,6 +19,7 @@ jtbl_801F7174 = { addr = 0x801F7174, type = "Callback", size = 0x7C, source = "T
 jtbl_801F71F4 = { addr = 0x801F71F4, type = "Callback", size = 0x58, source = "The switch table of func_801FC498: 22 jump targets of its jr dispatch." }
 jtbl_801F724C = { addr = 0x801F724C, type = "Callback", size = 0x2C, source = "The switch table of func_801FC718: 11 jump targets of its jr dispatch." }
 jtbl_801F727C = { addr = 0x801F727C, type = "Callback", size = 0x1C, source = "The switch table of func_801FCD38: 7 jump targets of its jr dispatch." }
+Scene_ModeEnterArea = { addr = 0x801F7300, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_DispatchActor = { addr = 0x801FCDD0, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Party_JoinMomo = { addr = 0x801FE11C, type = "func", source = "Adds Momo to the party." }
 Party_JoinPeco = { addr = 0x801FE13C, type = "func", source = "Adds Peco to the party." }
