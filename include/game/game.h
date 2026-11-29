@@ -24,7 +24,8 @@ typedef enum PaletteFadeFlags {
     PALETTE_FADE_ACTIVE = 1 << 0,
 } PaletteFadeFlags;
 
-/* The fields of a task record (actor, battler, effect) that a palette fade reads and restores. */
+/* The fields of a task record (actor, battler, effect) that a palette fade reads and restores.
+ * The battle cell routines read +0x27 as the cell number and +0x28 as the cell bank. */
 typedef struct PaletteOwner {
     u8 pad_00[0x24];
     u8 flags; /* +0x24 bit 2 is cleared when a fade that flagged its row with 0x80 frees */
@@ -33,7 +34,10 @@ typedef struct PaletteOwner {
     u8 palette_type; /* +0x28 a PaletteType: how many palette cells the owner's fade covers */
 } PaletteOwner;
 
+ASSERT_OFFSET(PaletteOwner, flags, 0x24);
+ASSERT_OFFSET(PaletteOwner, saved_byte, 0x27);
 ASSERT_OFFSET(PaletteOwner, palette_type, 0x28);
+ASSERT_SIZE(PaletteOwner, 0x29);
 
 #define PALETTE_OWNER(record) ((PaletteOwner*)(record))
 
