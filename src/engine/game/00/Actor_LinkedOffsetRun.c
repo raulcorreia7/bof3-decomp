@@ -3,7 +3,8 @@
 /* Per-slot column views over the 0x98-byte work records: the trailing padding carries the record stride so each column keeps its own field base. */
 /* Column bases: +0x2E, +0x30 and +0x29 of every work record. */
 
-MATCH void func_8019B284(void) {
+/* func_8019B284 */
+MATCH void Actor_LinkedOffsetRun(void) {
     Actor* work;
     u8     index;
 

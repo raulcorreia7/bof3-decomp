@@ -6,9 +6,10 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-/* The price row: the three digit cells, the row cursor, and the confirm and cancel steps.
+/* The bet row: the three digit cells, the row cursor, and the confirm and cancel steps.
  * The split row starts after the bin that holds the function's head. */
-MATCH void func_801D0F88(void) {
+/* func_801D0F88 */
+MATCH void FairyCasino_HighLowEditBet(void) {
     u16 input;
     s32 price;
     s32 clamped;
@@ -75,8 +76,8 @@ confirm:
 
 draw:
     if (D_801F294C == 1 && D_801F294D == 2) {
-        func_801D3184(0x6E, 0x48);
-        func_801D32A0(0x6E, 0x74, (u8)(D_801DB0B4 + 1));
-        func_801D2E60(0xB4 - (s8)D_801DB0B4 * 8, 0x99);
+        FairyCasino_DrawZennyWindow(0x6E, 0x48);
+        FairyCasino_DrawValueWindow(0x6E, 0x74, (u8)(D_801DB0B4 + 1));
+        FairyCasino_DrawCellUnderline(0xB4 - (s8)D_801DB0B4 * 8, 0x99);
     }
 }

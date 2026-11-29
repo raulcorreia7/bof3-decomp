@@ -1,5 +1,6 @@
 #include "game_00.h"
 
-MATCH void func_8019EAF4(void) {
+/* func_8019EAF4 */
+MATCH void Actor_FacingProbeRun(void) {
     D_801C81C0[SELF(Actor)->header.mode]();
 }

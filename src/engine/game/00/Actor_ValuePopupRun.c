@@ -1,5 +1,6 @@
 #include "game_00.h"
 
-MATCH void func_8019F2CC(void) {
+/* func_8019F2CC */
+MATCH void Actor_ValuePopupRun(void) {
     D_801C81CC[SELF(Actor)->header.mode]();
 }
