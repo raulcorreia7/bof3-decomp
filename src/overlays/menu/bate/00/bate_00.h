@@ -127,6 +127,8 @@ typedef struct BateState {
     u8 equipped_items[EQUIP_SLOT_COUNT];
 } BateState;
 
+ASSERT_SIZE(BateState, 0x12);
+
 extern s8        D_80148659;
 extern u8        D_801D86F8[];
 extern BateState D_801D8ED4;

@@ -116,6 +116,8 @@ typedef union Commu02Scratch {
     } words;
 } Commu02Scratch;
 
+ASSERT_SIZE(Commu02Scratch, 0x2c);
+
 extern Commu02Scratch D_801DB080;
 extern u8             D_801DB089[];
 /* The overlay's state byte the guarded step advances. */

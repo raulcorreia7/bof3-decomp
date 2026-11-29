@@ -44,6 +44,8 @@ typedef union BattleChoicePanel {
     BattleAbilityPanel abilities;
 } BattleChoicePanel;
 
+ASSERT_SIZE(BattleChoicePanel, 0x24);
+
 /* FAKE: the callers pass the counter as volatile and the delta as s32, which the real prototype (u16*, s16) lacks. */
 #define Char_AddStat                   ((s16 (*)(volatile u16*, s32))Char_AddStat)
 
@@ -123,12 +125,16 @@ typedef struct BattleSelectionAction {
     u32      unk_04;
 } BattleSelectionAction;
 
+ASSERT_SIZE(BattleSelectionAction, 0x8);
+
 /* Player flag record of the selection table: stride 0x140, flag word at the
  * record's +0x128 (the table's base symbol D_80145FB8). */
 typedef volatile struct BattleSelectionPlayer {
     volatile u32 flags; /* +0x128 */
     u8           pad_04[0x13C];
 } BattleSelectionPlayer;
+
+ASSERT_SIZE(BattleSelectionPlayer, 0x140);
 
 typedef struct BattleStatDisplayTemplate {
     s16 max_hp;         /* 0x00 */
@@ -159,6 +165,8 @@ typedef struct BattleLocalOffsets {
     s16 values[4][2];
 } BattleLocalOffsets;
 
+ASSERT_SIZE(BattleLocalOffsets, 0x10);
+
 /* Declarations and record types this target owns; the units below carried
  * the same text in their own file-local copies.
  * Evidence: tasks/types-all/decl-census.tsv, tasks/types-all/inventory.tsv. */
@@ -169,15 +177,21 @@ typedef struct BattleSlot {
     u8 gate_03;
 } BattleSlot;
 
+ASSERT_SIZE(BattleSlot, 0x4);
+
 typedef struct BattleTargetSelection {
     u8   sel;
     u8   unk_01[0x0B];
     s16* record;
 } BattleTargetSelection;
 
+ASSERT_SIZE(BattleTargetSelection, 0x10);
+
 typedef struct BattleTaskModeRoutines {
     Callback modes[4];
 } BattleTaskModeRoutines;
+
+ASSERT_SIZE(BattleTaskModeRoutines, 0x10);
 
 /* One battle event packet (0x10 bytes) of the event table at 0x800E407C: the
  * table holds four packets per enemy type record, at the type record's +0x34.
@@ -247,12 +261,16 @@ typedef struct BattleSelectionState {
     volatile u8 selection_index; /* +0xA4 */
 } BattleSelectionState;
 
+ASSERT_SIZE(BattleSelectionState, 0xa5);
+
 /* Shared battle-template stats, one row (stride 0x78) per battler slot. The
  * magic-defense path copies three defense values out of this table. */
 typedef struct BattleTemplateStats {
     u32 defense[3]; /* 0x00 */
     u8  pad_0C[0x6C];
 } BattleTemplateStats;
+
+ASSERT_SIZE(BattleTemplateStats, 0x78);
 
 /* The same cell read without the reload is g_BattleWorkCell: Battle_CureStatus's
  * save/restore keeps the plain word. A second name is the only form that keeps
@@ -264,6 +282,8 @@ extern u32 g_BattleWorkCell;
 typedef struct BattleMenuPanelModeRoutines {
     Callback modes[BATTLE_MENU_PANEL_MODE_COUNT];
 } BattleMenuPanelModeRoutines;
+
+ASSERT_SIZE(BattleMenuPanelModeRoutines, 0x14);
 
 extern StepRoutines3               D_80096994;
 extern StepRoutines3               D_800969A0;
@@ -405,6 +425,8 @@ typedef struct BattlePanelEquipTables {
     u8 pad_26[2];
     u8 rest[0x3C];
 } BattlePanelEquipTables;
+
+ASSERT_SIZE(BattlePanelEquipTables, 0x64);
 
 extern BattlePanelEquipTables            s_BattlePanelEquipTables;
 /* D_800B6F3C */

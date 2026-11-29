@@ -72,6 +72,8 @@ typedef struct DamageSpread {
     u8 percent[8];
 } DamageSpread;
 
+ASSERT_SIZE(DamageSpread, 0x8);
+
 /* The battle sub-step byte 0x801462E2 selects one of these four entrance
  * handlers, copied to the stack from 0x801D0C1C. */
 typedef struct {
@@ -89,6 +91,8 @@ typedef struct DropChances {
     u8 chance[8];
 } DropChances;
 
+ASSERT_SIZE(DropChances, 0x8);
+
 /* The battle panel entries; BattlePanel is in battle/records.h. */
 /* The battle mode byte 0x801462E0 selects one of these six handlers, copied to
  * the stack from 0x801D0C04. */
@@ -101,6 +105,8 @@ typedef struct BattleIconPalette {
     u8 bytes[7];
 } BattleIconPalette;
 
+ASSERT_SIZE(BattleIconPalette, 0x7);
+
 /* 8-byte panel frame record: origin of the frame drawn for one panel id. */
 typedef struct BattlePanelFrame {
     s16 unk_00;
@@ -108,11 +114,15 @@ typedef struct BattlePanelFrame {
     u8  pad_04[4];
 } BattlePanelFrame;
 
+ASSERT_SIZE(BattlePanelFrame, 0x8);
+
 /* Ranked owner entries at 0x801EB550 (value at +0, battler index at +2). */
 typedef struct BattleRank {
     s16 value;
     u16 index;
 } BattleRank;
+
+ASSERT_SIZE(BattleRank, 0x4);
 
 /* The queued slot's effect_type (+0x05) selects one of these 19 handlers in slot mode
  * 0 (`g_BattleEffectModeRoutines` row 0); Battle_RunBattlerEffect copies the table

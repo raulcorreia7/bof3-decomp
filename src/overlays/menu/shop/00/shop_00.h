@@ -92,6 +92,7 @@ typedef struct ShopSelection {
 } ShopSelection;
 
 ASSERT_OFFSET(ShopSelection, unk_34, 0x34);
+ASSERT_SIZE(ShopSelection, 0x40);
 
 /* D_801E60EC: the save message shown during the timed wait, named for the step it precedes. */
 enum {

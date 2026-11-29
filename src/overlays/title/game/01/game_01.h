@@ -24,12 +24,16 @@ typedef struct WinGlyphGeometry {
     u16 clut_y; /* 0x08; shifted left 6 for primitive[14] */
 } WinGlyphGeometry;
 
+ASSERT_SIZE(WinGlyphGeometry, 0xa);
+
 typedef struct GameUIBannerState {
     u16 scroll;
     u16 alpha;
     u8  reserved[11];
     u8  phase;
 } GameUIBannerState;
+
+ASSERT_SIZE(GameUIBannerState, 0x10);
 
 extern volatile u16 D_80143B40;
 /* Address symbols name the first record's interior fields. */

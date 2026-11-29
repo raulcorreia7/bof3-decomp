@@ -183,6 +183,8 @@ typedef struct Start08Rotation {
     s32 unk_04;
 } Start08Rotation;
 
+ASSERT_SIZE(Start08Rotation, 0x8);
+
 extern Start08Rotation D_801EC4D0[];
 
 /* One 8-byte label row: glyph count, signed x nudge (read through (s8)), then
@@ -192,6 +194,8 @@ typedef struct StartLabel {
     u8 offset_x;
     u8 text[6];
 } StartLabel;
+
+ASSERT_SIZE(StartLabel, 0x8);
 
 extern StartLabel D_801ECD24[];
 
@@ -210,6 +214,8 @@ typedef struct NameEntryLabels {
     u8 quit[5];
     u8 start[5];
 } NameEntryLabels;
+
+ASSERT_SIZE(NameEntryLabels, 0x14);
 
 extern u16 D_80145594[];
 
@@ -291,6 +297,8 @@ typedef struct WillpowerCurve {
     u8 level_divisor;
     u8 base;
 } WillpowerCurve;
+
+ASSERT_SIZE(WillpowerCurve, 0x2);
 
 extern Character      g_NewGameCharacters[CHAR_INDEX_COUNT];
 extern WillpowerCurve g_NewGameWillpowerCurves[CHAR_INDEX_COUNT];

@@ -16,6 +16,8 @@ typedef struct Area105CellRow {
     u8 height;
 } Area105CellRow;
 
+ASSERT_SIZE(Area105CellRow, 0x4);
+
 extern Area105CellRow g_Area105CellRows[3]; /* D_801F3320 + 0x10 */
 
 void func_801F2D9C(s32);

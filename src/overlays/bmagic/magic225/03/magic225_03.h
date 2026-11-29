@@ -13,6 +13,8 @@ typedef struct BMagicTemptationModeRoutines {
     Callback modes[BMAGIC_TEMPTATION_MODE_COUNT];
 } BMagicTemptationModeRoutines;
 
+ASSERT_SIZE(BMagicTemptationModeRoutines, 0x10);
+
 extern s32                          D_1F80000C;
 /* D_801EEC04 */
 extern BMagicTemptationModeRoutines g_BMagicTemptationModeRoutines;
