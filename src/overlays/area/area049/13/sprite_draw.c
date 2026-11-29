@@ -330,7 +330,8 @@ MATCH void func_80117BF4(void) {
     SYS_DISPATCH_BYTE(D_801181B4, SELF(Actor)->header.step);
 }
 
-MATCH void func_80117C38(void) {
+/* func_80117C38 */
+MATCH void Area_AdvanceActorStepOp(void) {
     Scene_AdvanceActorStep();
 }
 

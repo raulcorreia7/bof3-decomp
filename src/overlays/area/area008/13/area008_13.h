@@ -39,11 +39,15 @@ void func_801F3344(void);
 void func_801F33F0(void);
 void func_801F34FC(void);
 void func_801F357C(void);
-void func_801F3654(void);
+/* func_801F3654 */
+void Area_DoNothing(void);
 void func_801F365C(void);
 void func_801F36DC(void);
+/* func_801F37B4 */
+void Area_DoNothing_801F37B4(void);
 void func_801F37BC(void);
-void func_801F39B4(void);
+/* func_801F39B4 */
+void Area_DoNothing_801F39B4(void);
 void func_801F3AA8(void);
 void func_801F3AE8(void);
 void func_801F3BB4(void);
@@ -59,7 +63,8 @@ void func_801F4424(void);
 void Area_AddCameraOffsetX20(void);
 void Area_ResetCameraOffsetY(void);
 void func_801F4600(void);
-void func_801F461C(void);
+/* func_801F461C */
+void Area_ClearCellCodes(void);
 
 /* Select the work mode from the area flag bytes: mode 9 when bit 7 is set,
  * else mode 5 when the second byte is 3. */

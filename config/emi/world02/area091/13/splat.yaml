@@ -9,8 +9,8 @@ segments:
     subsegments:
       - [0x0, .data, g_AreaModuleId]
       - [0x4, c, func_801F2C04]
-      - [0x84, c, func_801F2C84]
-      - [0xB4, c, func_801F2CB4]
+      - [0x84, c, Area_AnswerMasterSubStep3]
+      - [0xB4, c, Area_AnswerMasterSubStep5]
       - [0xE4, c, func_801F2CE4]
       - [0x128, c, func_801F2D28]
       - [0x16C, c, func_801F2D6C]

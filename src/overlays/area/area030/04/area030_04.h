@@ -504,7 +504,8 @@ extern u8                    g_FishingNewRecord;
 
 /* func_800F7094 */
 s32  Fishing_ShopDrawItemIcon(s32 x, s32 y, s32 item_id, s32 category, u8 selected);
-void func_801D0C90(void);
+/* func_801D0C90 */
+void Area_DoNothing(void);
 void func_801D0CDC(void);
 void func_801D0DDC(void);
 void func_801D0E40(void);

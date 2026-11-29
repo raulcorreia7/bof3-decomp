@@ -39,7 +39,7 @@ segments:
       - [0x15EC, c, Actor_SpawnFlock]
       - [0x1728, c, Actor_StartFlying]
       - [0x1958, c, Actor_Fly]
-      - [0x19FC, c, func_801F45FC]
+      - [0x19FC, c, Area_RunModeRoutine]
       - [0x1A40, c, func_801F4640]
       - [0x1B70, c, Area_StepStreamSetDrawMode]
       - [0x1B98, c, WorldMap_UpdateClouds]

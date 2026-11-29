@@ -27,7 +27,7 @@ segments:
       - [0x6C8, c, func_801F32C8]
       - [0x754, c, func_801F3354]
       - [0x840, c, func_801F3440]
-      - [0x864, c, func_801F3464]
+      - [0x864, c, Area_DoNothing]
       - [0x86C, c, func_801F346C]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data

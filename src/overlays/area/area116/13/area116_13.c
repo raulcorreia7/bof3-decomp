@@ -2,8 +2,8 @@
 #include "area116_13.h"
 
 #include "func_801F2C04.c"
-#include "func_801F2C6C.c"
-#include "func_801F2C9C.c"
+#include "Area_AnswerMasterSubStep3.c"
+#include "Area_AnswerMasterSubStep5.c"
 #include "func_801F2CCC.c"
 #include "func_801F2D10.c"
 #include "Area_EnterWyndiaTeleporter.c"

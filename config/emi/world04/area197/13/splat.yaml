@@ -21,7 +21,7 @@ segments:
       - [0x874, c, func_801F3474]
       - [0x8A0, c, func_801F34A0]
       - [0xA28, c, func_801F3628]
-      - [0xA6C, c, func_801F366C]
+      - [0xA6C, c, Area_AdvanceActorStepOp]
       - [0xA8C, c, func_801F368C]
       - [0xAF0, c, func_801F36F0]
       - [0xB68, c, func_801F3768]

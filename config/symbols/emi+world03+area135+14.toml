@@ -3,5 +3,55 @@ D_801448EE = { addr = 0x801448EE, type = "s16", size = 0x2, source = "The countd
 UI_WindowDrawPanelBox = { addr = 0x80159B9C, type = "func", source = "Draws a window panel box at x, y of w by h tiles: a dark translucent tile, the window texture in the current style over it, a grey outline and a darker line outside each edge. The resident image owns the body." }
 UI_WindowDrawBoxOutline = { addr = 0x80159FA0, type = "func", source = "Draws the grey outline of the box at x, y of width by height: a closed line strip one pixel outside it, then its left edge again as a line. The resident image owns the body." }
 jtbl_801F2C0C = { addr = 0x801F2C0C, type = "Callback", size = 0x80, source = "The switch table of func_801F529C: 32 jump targets of its jr dispatch." }
+Area_BlackShipMarkersRun = { addr = 0x801F3064, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipMarkersWait = { addr = 0x801F30E4, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipMarkersStart = { addr = 0x801F3110, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipMarkersDraw = { addr = 0x801F3124, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipMarkersPlace = { addr = 0x801F32A0, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipMarkersDrawCross = { addr = 0x801F3308, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipPanelRun = { addr = 0x801F344C, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipPanelStart = { addr = 0x801F3490, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipPanelOpen = { addr = 0x801F34BC, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipPanelClose = { addr = 0x801F3700, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipPanelMessage = { addr = 0x801F37C4, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipPanelDrawPiece = { addr = 0x801F3830, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipGateRun = { addr = 0x801F3A78, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipGateStart = { addr = 0x801F3ABC, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipGateWaitOpen = { addr = 0x801F3B28, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipGateLower = { addr = 0x801F3B88, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipGateWaitClose = { addr = 0x801F3BF4, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipGateRaise = { addr = 0x801F3C5C, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipGateDraw = { addr = 0x801F3CA8, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipResetSelection = { addr = 0x801F40F8, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipRiseInZone = { addr = 0x801F4128, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipRiseOutsideZone = { addr = 0x801F4178, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipTakeExit = { addr = 0x801F41C8, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipRouteFromMarker = { addr = 0x801F4270, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipFollowMarker = { addr = 0x801F4464, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipFaceLeader = { addr = 0x801F44E0, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipHeldMoveUp = { addr = 0x801F456C, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipHeldMoveLeft = { addr = 0x801F460C, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipFallToFloor = { addr = 0x801F46AC, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipFallDeep = { addr = 0x801F4828, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipBlockCellsOp = { addr = 0x801F4848, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipFreeCellsOp = { addr = 0x801F4868, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipFreeCellsOnLeave = { addr = 0x801F4888, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipBranchOnOccupied = { addr = 0x801F48DC, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipQueueRun = { addr = 0x801F49A8, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipQueueMoveY = { addr = 0x801F49EC, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipQueueMoveX = { addr = 0x801F4B0C, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipWalkRun = { addr = 0x801F4BD4, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipLiftRun = { addr = 0x801F4D88, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipLiftRise = { addr = 0x801F4DCC, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipSpawnRun = { addr = 0x801F4ED4, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipSpawnSearchSpot = { addr = 0x801F4F18, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipSpawnAtLeader = { addr = 0x801F50B0, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipCellTrigger = { addr = 0x801F5130, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipStepTrigger = { addr = 0x801F5208, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipInit = { addr = 0x801F5A44, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipFindObjectAtCell = { addr = 0x801F5C60, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipBlockCells = { addr = 0x801F5D98, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipFreeCells = { addr = 0x801F5F28, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipOpenMessage = { addr = 0x801F61A8, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 D_801F69AF = { addr = 0x801F69AF, type = "u8", size = 0x1, source = "The flag byte the scene event sets during the selection animation." }
 g_SceneActorSlot = { addr = 0x801F6BC0, source = "The spawned actor slot the scene event fills and steps." }

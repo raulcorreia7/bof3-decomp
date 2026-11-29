@@ -29,6 +29,6 @@
 #include "FairySinger_AnswerHearSong.c"
 #include "func_801F32D8.c"
 #include "Area_QueueSelectEffect.c"
-#include "func_801F3348.c"
+#include "Area_PinActorToScrollX.c"
 #include "func_801F3378.c"
 #include "func_801F33E4.c"

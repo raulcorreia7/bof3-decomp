@@ -10,7 +10,7 @@ segments:
       - [0x0, .data, g_AreaModuleId]
       - [0x4, c, func_801F2C04]
       - [0x48, c, func_801F2C48]
-      - [0xB4, c, func_801F2CB4]
+      - [0xB4, c, Area_DrawScreenTintOp]
       - [0xD4, c, func_801F2CD4]
       - [0x1AC, c, func_801F2DAC]
       - [0x1E0, c, Area_DrawScreenTint]

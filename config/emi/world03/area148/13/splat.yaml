@@ -34,7 +34,7 @@ segments:
       - [0x1508, c, func_801F4108]
       - [0x1568, c, func_801F4168]
       - [0x15A0, c, func_801F41A0]
-      - [0x1674, c, func_801F4274]
+      - [0x1674, c, Area_DoNothing]
       - [0x167C, c, func_801F427C]
       - [0x16C0, c, func_801F42C0]
       - [0x175C, c, func_801F435C]

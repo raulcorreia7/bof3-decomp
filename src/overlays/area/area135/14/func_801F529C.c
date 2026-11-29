@@ -81,7 +81,7 @@ MATCH void func_801F529C(void) {
             break;
         case 21:
             if (g_AreaCameraMoving == 0) {
-                func_801F61A8(139);
+                Area_BlackShipOpenMessage(139);
                 g_SpawnedActors[g_SceneActorSlot].header.mode = 2;
                 g_SceneEventState.step                        = 22;
                 g_AreaCameraSpeed                             = g_RouteSpeedScale[3] << 3;
@@ -89,7 +89,7 @@ MATCH void func_801F529C(void) {
             break;
         case 22:
             if (g_PadStates[0].held & PADRdown) {
-                func_801F61A8(140);
+                Area_BlackShipOpenMessage(140);
                 g_SpawnedActors[g_SceneActorSlot].header.mode = 3;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
                 g_ScriptVars[3]        = 10;
@@ -99,7 +99,7 @@ MATCH void func_801F529C(void) {
         case 23:
             func_801F6168(0);
             if (g_ScriptVars[3] == 11) {
-                func_801F61A8(141);
+                Area_BlackShipOpenMessage(141);
                 g_SpawnedActors[g_SceneActorSlot].header.mode = 2;
                 g_SceneEventState.step                        = 24;
             }
@@ -111,7 +111,7 @@ MATCH void func_801F529C(void) {
             break;
         case 25:
             if (g_PadStates[0].held & PADRdown) {
-                func_801F61A8(142);
+                Area_BlackShipOpenMessage(142);
                 g_SpawnedActors[g_SceneActorSlot].header.mode = 3;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
                 g_ScriptVars[3]        = 12;
@@ -139,7 +139,7 @@ MATCH void func_801F529C(void) {
                     g_Actors[*selection].unk_7E += 3;
                     g_SceneEventState.step = 28;
                 } else {
-                    func_801F61A8(143);
+                    Area_BlackShipOpenMessage(143);
                     g_SceneEventState.step = 30;
                 }
             }
@@ -161,7 +161,7 @@ MATCH void func_801F529C(void) {
                 g_Actors[*selection].active_flags &= ~0x20;
                 g_Actors[*selection].unk_7E += 1;
                 *flags &= ~0x10;
-                func_801F61A8(143);
+                Area_BlackShipOpenMessage(143);
                 g_SceneEventState.step = 30;
             }
             break;

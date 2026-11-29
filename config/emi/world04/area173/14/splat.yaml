@@ -46,7 +46,7 @@ segments:
       - [0x1CC4, c, UI_MessageShowParty]
       - [0x1D88, c, func_801F4988]
       - [0x1E4C, c, func_801F4A4C]
-      - [0x1E9C, c, func_801F4A9C]
+      - [0x1E9C, c, Area_SkipIfGarr]
       - [0x1EDC, c, func_801F4ADC]
       - [0x1FB0, c, func_801F4BB0]
       - [0x2084, c, func_801F4C84]

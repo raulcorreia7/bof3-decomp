@@ -2,8 +2,8 @@
 #include "area074_13.h"
 
 #include "Area_AnswerMasterApprentice.c"
-#include "func_801F2C60.c"
-#include "func_801F2C90.c"
+#include "Area_AnswerMasterSubStep3.c"
+#include "Area_AnswerMasterSubStep5.c"
 #include "func_801F2CC0.c"
 #include "func_801F2D04.c"
 #include "func_801F2D48.c"

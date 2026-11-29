@@ -1,7 +1,7 @@
 /* area131's code in link order: one translation unit for the whole .text run. */
 #include "area131_13.h"
 
-#include "func_801F2C04.c"
+#include "Area_DoNothing.c"
 #include "overlays/area/shared/UI_MessageClearOnCancel.h"
 #include "func_801F2C40.c"
 #include "func_801F2CE0.c"
@@ -13,7 +13,7 @@
 #include "func_801F2E40.c"
 #include "overlays/area/shared/Area_SubCameraOffsetY2.h"
 #include "overlays/area/shared/Area_AddCameraOffsetY2.h"
-#include "func_801F2EB8.c"
+#include "Area_SaveLeaderFacing.c"
 #include "func_801F2ED0.c"
 #include "func_801F2EEC.c"
 #include "func_801F2F08.c"

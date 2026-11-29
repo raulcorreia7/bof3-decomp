@@ -1,3 +1,7 @@
 ["emi/world03/area144/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_AdvanceMode = { addr = 0x801F2D70, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_AdvanceMode_801F2D90 = { addr = 0x801F2D90, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_AdvanceMode_801F2DB0 = { addr = 0x801F2DB0, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_AdvanceMode_801F2DD0 = { addr = 0x801F2DD0, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 D_801F3E60 = { addr = 0x801F3E60, type = "u16", alias = true, source = "Sound effect ids func_801F34FC plays in turn; inside the D_801F3D80 table." }

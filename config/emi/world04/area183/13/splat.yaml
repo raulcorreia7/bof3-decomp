@@ -48,7 +48,7 @@ segments:
       - [0x660, c, FairySinger_AnswerHearSong]
       - [0x6D8, c, func_801F32D8]
       - [0x728, c, Area_QueueSelectEffect]
-      - [0x748, c, func_801F3348]
+      - [0x748, c, Area_PinActorToScrollX]
       - [0x778, c, func_801F3378]
       - [0x7E4, c, func_801F33E4]
       - [0x874, .data, D_801F3474]

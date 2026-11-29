@@ -34,8 +34,10 @@ void func_801F3080(void);
 s32  func_801F30EC(void);
 void func_801F31B4(void);
 void func_801F3250(void);
-void func_801F32D4(void);
-void func_801F32F4(void);
+/* func_801F32D4 */
+void Area_AdvanceSpriteStage(void);
+/* func_801F32F4 */
+void Area_AdvanceSpriteStage_801F32F4(void);
 void func_801F3314(void);
 void func_801F362C(void);
 void func_801F3708(void* vertices, const void* rotated, s16* transform);
@@ -44,7 +46,8 @@ void func_801F3BE4(SpinEffect* spin);
 void func_801F3D0C(void);
 void func_801F3D5C(void);
 s32  func_801F3E48(u8 shade);
-void func_801F41EC(void);
+/* func_801F41EC */
+void Area_ClearMessage_801F41EC(void);
 
 s16 func_801F4158(DVECTOR* a, DVECTOR* b, DVECTOR* c);
 

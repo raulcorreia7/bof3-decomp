@@ -13,7 +13,7 @@
 #include "func_801F30D0.c"
 #include "func_801F3118.c"
 #include "func_801F3198.c"
-#include "func_801F3218.c"
+#include "Area_SaveLeaderFacing.c"
 #include "func_801F3230.c"
 #include "func_801F32B0.c"
 #include "func_801F3330.c"

@@ -66,10 +66,10 @@ struct FishingPanelRows {
 };
 
 Callback D_801E1CD4[5] = {
-    (Callback)func_801D0CDC, (Callback)func_801D0C90, (Callback)func_801D0DDC, (Callback)func_801D0E40, (Callback)func_801D0E9C,
+    (Callback)func_801D0CDC, (Callback)Area_DoNothing, (Callback)func_801D0DDC, (Callback)func_801D0E40, (Callback)func_801D0E9C,
 };
 Callback D_801E1CE8[4] = {
-    (Callback)func_801D0C90,
+    (Callback)Area_DoNothing,
     (Callback)func_801D0F18,
     (Callback)func_801D11C0,
     (Callback)func_801D12C8,
@@ -90,13 +90,13 @@ u8 D_801E1D0C[4] = {
     0xD0,
 };
 Callback g_FishingCastGaugeStepRoutines[4] = {
-    (Callback)func_801D0C90,
+    (Callback)Area_DoNothing,
     (Callback)Fishing_CastGaugeInit,
     (Callback)Fishing_CastGaugeSweep,
     (Callback)func_801D1F38,
 };
 Callback g_FishingLureStepRoutines[6] = {
-    (Callback)func_801D0C90, (Callback)Fishing_LureCast, (Callback)Fishing_LureFly, (Callback)Fishing_LureSettle, (Callback)Fishing_LureFloat, (Callback)Fishing_LureHooked,
+    (Callback)Area_DoNothing, (Callback)Fishing_LureCast, (Callback)Fishing_LureFly, (Callback)Fishing_LureSettle, (Callback)Fishing_LureFloat, (Callback)Fishing_LureHooked,
 };
 FishingCastStep g_FishingLureCastSteps[4] = {
     {0, 0},
@@ -116,12 +116,12 @@ Callback g_FishingActorRunHandlers[2] = {
     (Callback)func_801D2AE0,
 };
 Callback g_FishingReelGaugeStepRoutines[3] = {
-    (Callback)func_801D0C90,
+    (Callback)Area_DoNothing,
     (Callback)Fishing_ReelGaugeInit,
     (Callback)Fishing_ReelGaugeUpdate,
 };
 Callback D_801E1D8C[5] = {
-    (Callback)func_801D0C90, (Callback)func_801D339C, (Callback)func_801D34A0, (Callback)func_801D3510, (Callback)func_801D3574,
+    (Callback)Area_DoNothing, (Callback)func_801D339C, (Callback)func_801D34A0, (Callback)func_801D3510, (Callback)func_801D3574,
 };
 u16 D_801E1DA0[6] = {
     0x0208, 0xFFFF, 0x0209, 0x020A, 0xFFFF, 0x0000,
@@ -159,11 +159,11 @@ u8 g_FishingPromptSets[9][4] = {
     {0x0A, 0xFF, 0xFF, 0x00}, {0x0C, 0x0B, 0x02, 0x01}, {0x0D, 0xFF, 0xFF, 0x00}, {0x0E, 0xFF, 0xFF, 0x00},
 };
 Callback g_FishingPromptStepRoutines[13] = {
-    (Callback)func_801D0C90,          (Callback)func_801D3650, (Callback)Fishing_PromptSlideIn, (Callback)func_801D36F8, (Callback)func_801D3824, (Callback)func_801D3898, (Callback)Fishing_DrawPanelHeader,
+    (Callback)Area_DoNothing,          (Callback)func_801D3650, (Callback)Fishing_PromptSlideIn, (Callback)func_801D36F8, (Callback)func_801D3824, (Callback)func_801D3898, (Callback)Fishing_DrawPanelHeader,
     (Callback)Fishing_PromptSlideOut, (Callback)func_801D39B8, (Callback)func_801D3A54,         (Callback)func_801D3C74, (Callback)func_801D3F40, (Callback)func_801D41E4,
 };
 Callback g_FishingStepRoutines[17] = {
-    (Callback)func_801D0C90,         (Callback)func_801D42E4, (Callback)func_801D4378, (Callback)func_801D4570, (Callback)func_801D45F8, (Callback)func_801D4680,
+    (Callback)Area_DoNothing,         (Callback)func_801D42E4, (Callback)func_801D4378, (Callback)func_801D4570, (Callback)func_801D45F8, (Callback)func_801D4680,
     (Callback)Fishing_CatchPageNext, (Callback)func_801D4984, (Callback)func_801D4B60, (Callback)func_801D4C84, (Callback)func_801D4E70, (Callback)func_801D5048,
     (Callback)func_801D52D4,         (Callback)func_801D5398, (Callback)func_801D54F8, (Callback)func_801D5574, (Callback)func_801D56F4,
 };

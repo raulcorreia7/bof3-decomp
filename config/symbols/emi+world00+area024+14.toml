@@ -1,2 +1,6 @@
 ["emi/world00/area024/14"]
 Area_ClearActor = { addr = 0x801F2DD8, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Area_AdvanceSpriteStage = { addr = 0x801F32D4, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_AdvanceSpriteStage_801F32F4 = { addr = 0x801F32F4, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_ClearMessage = { addr = 0x801F41D8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_ClearMessage_801F41EC = { addr = 0x801F41EC, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }

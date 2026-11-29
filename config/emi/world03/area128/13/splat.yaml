@@ -12,7 +12,7 @@ segments:
       - [0x384, c, func_801F2F84]
       - [0x3D8, c, func_801F2FD8]
       - [0x430, c, func_801F3030]
-      - [0x47C, c, func_801F307C]
+      - [0x47C, c, Area_SkipIfGarr]
       - [0x4BC, c, func_801F30BC]
       - [0x584, c, func_801F3184]
       - [0x5D0, c, func_801F31D0]

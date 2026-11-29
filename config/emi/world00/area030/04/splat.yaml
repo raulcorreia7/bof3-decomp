@@ -25,7 +25,7 @@ segments:
     align: 4
     section_order: [.text, .data, .rodata, .bss]
     subsegments:
-      - [0x90, c, func_801D0C90]
+      - [0x90, c, Area_DoNothing]
       - [0x98, c, func_801D0C98]
       - [0xDC, c, func_801D0CDC]
       - [0x1DC, c, func_801D0DDC]

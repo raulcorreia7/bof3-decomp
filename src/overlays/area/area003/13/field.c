@@ -2,10 +2,10 @@
 #include "area003_13.h"
 
 #include "UI_MessageAnswerOpen.c"
-#include "func_801F2C48.c"
-#include "func_801F2C78.c"
+#include "Area_AnswerMasterSubStep3.c"
+#include "Area_AnswerMasterSubStep5.c"
 #include "func_801F2CA8.c"
 #include "func_801F2CEC.c"
-#include "func_801F2D30.c"
+#include "Area_ClearCellCodes.c"
 #include "func_801F2D88.c"
 #include "func_801F2DE0.c"

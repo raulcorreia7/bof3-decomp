@@ -27,14 +27,14 @@ segments:
       - [0x7F0, c, func_801F33F0]
       - [0x8FC, c, func_801F34FC]
       - [0x97C, c, func_801F357C]
-      - [0xA54, c, func_801F3654]
+      - [0xA54, c, Area_DoNothing]
       - [0xA5C, c, func_801F365C]
       - [0xADC, c, func_801F36DC]
-      - [0xBB4, c, func_801F37B4]
+      - [0xBB4, c, Area_DoNothing_801F37B4]
       - [0xBBC, c, func_801F37BC]
       - [0xC5C, c, func_801F385C]
       - [0xCDC, c, func_801F38DC]
-      - [0xDB4, c, func_801F39B4]
+      - [0xDB4, c, Area_DoNothing_801F39B4]
       - [0xDBC, c, func_801F39BC]
       - [0xE64, c, func_801F3A64]
       - [0xEA8, c, func_801F3AA8]
@@ -56,7 +56,7 @@ segments:
       - [0x19C8, c, Area_ResetCameraOffsetY]
       - [0x19E4, c, func_801F45E4]
       - [0x1A00, c, func_801F4600]
-      - [0x1A1C, c, func_801F461C]
+      - [0x1A1C, c, Area_ClearCellCodes]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code

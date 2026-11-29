@@ -2,4 +2,4 @@
 #include "area063_13.h"
 
 #include "overlays/area/shared/Area_SpawnWeightedActor.h"
-#include "func_801F2D2C.c"
+#include "Area_SpawnWeightedActorOp.c"

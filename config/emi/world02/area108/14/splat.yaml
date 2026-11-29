@@ -36,9 +36,9 @@ segments:
       - [0x1190, c, GFX_DrawShadedDisc]
       - [0x1334, c, func_801F3F34]
       - [0x13F8, c, func_801F3FF8]
-      - [0x143C, c, func_801F403C]
+      - [0x143C, c, Area_AdvanceActorStepOp]
       - [0x145C, c, func_801F405C]
-      - [0x1508, c, func_801F4108]
+      - [0x1508, c, Area_AdvanceActorStepOp_801F4108]
       - [0x1528, c, func_801F4128]
       - [0x1560, c, func_801F4160]
       - [0x1698, c, func_801F4298]
@@ -65,7 +65,7 @@ segments:
       - [0x2360, c, func_801F4F60]
       - [0x24F0, c, func_801F50F0]
       - [0x29F0, c, func_801F55F0]
-      - [0x2AE0, c, func_801F56E0]
+      - [0x2AE0, c, Area_DoNothing]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code

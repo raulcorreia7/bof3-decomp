@@ -300,10 +300,12 @@ MATCH void func_801F318C(s16 radius) {
     } while (i < 32);
 }
 
-MATCH void func_801F3414(void) {
+/* func_801F3414 */
+MATCH void Area_DoNothing(void) {
 }
 
-MATCH void func_801F341C(void) {
+/* func_801F341C */
+MATCH void Area_DoNothing_801F341C(void) {
 }
 
 /* Original sets no mode argument (etc/game/00 revision ignores it); declared

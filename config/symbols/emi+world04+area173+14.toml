@@ -7,6 +7,7 @@ Actor_SlideScreenX = { addr = 0x801F4458, type = "func", source = "Adds ACTOR_SC
 Actor_SlideScreenDown16 = { addr = 0x801F4570, type = "func", source = "Subtracts 0x10 from the actor screen_y; at 0 or below sets header.step (byte 0x02) to 1 and plays SE EMI_SE_ID(2, 1) when g_GameStateIndex is GAME_REQUEST_IDLE; then runs Area_Update." }
 Area_Update = { addr = 0x801F45E0, type = "func", source = "Sets header.step (byte 0x02) to 3 when D_801454F2 is 2, then draws the area HUD at the actor screen_x with Area_DrawHUD." }
 UI_MessageShowParty = { addr = 0x801F48C4, type = "func", source = "Looks through the tags of g_PartyMemberMessages[0] for the first one matching a party member's tag byte (D_80145F09[j][0]), starts its area message and sets g_GameStateIndex to GAME_REQUEST_MESSAGE." }
+Area_SkipIfGarr = { addr = 0x801F4A9C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 D_801F4F15 = { addr = 0x801F4F15, type = "u8", source = "D_801F4ED4+0x41: the per-cell rows a part draw walks, tile x and y then four corner triples, 20 bytes each.", alias = true }
 D_801F4F16 = { addr = 0x801F4F16, type = "u8", source = "D_801F4ED4+0x42: the corner x offsets of each per-cell row, a value shifted left 6 into the vertex.", alias = true }
 D_801F4F17 = { addr = 0x801F4F17, type = "u8", source = "D_801F4ED4+0x43: the corner y offsets of each per-cell row, a value shifted left 6 into the vertex.", alias = true }

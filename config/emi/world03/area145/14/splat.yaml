@@ -31,7 +31,7 @@ segments:
       - [0x11CC, c, func_801F3DCC]
       - [0x1210, c, func_801F3E10]
       - [0x1318, c, func_801F3F18]
-      - [0x13D8, c, func_801F3FD8]
+      - [0x13D8, c, Area_EnterRelayPointPortal]
       - [0x1408, c, Actor_RunAreaStep]
       - [0x143C, c, UI_MessageShowParty]
       - [0x1500, c, func_801F4100]
@@ -49,7 +49,7 @@ segments:
       - [0x22DC, c, func_801F4EDC]
       - [0x244C, c, func_801F504C]
       - [0x2590, c, func_801F5190]
-      - [0x2724, c, func_801F5324]
+      - [0x2724, c, Area_DoNothing]
       - [0x272C, c, func_801F532C]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data

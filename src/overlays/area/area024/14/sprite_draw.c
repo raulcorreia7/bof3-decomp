@@ -2,7 +2,7 @@
 
 /* Dispatch handlers, indexed by the scratch dispatch byte. */
 static Callback D_801F4200[9] = {
-    func_801F2C58, func_801F2CB0, func_801F2D5C, func_801F2DB4, Area_ClearActor, func_801F31B4, func_801F3250, func_801F32D4, func_801F32F4,
+    func_801F2C58, func_801F2CB0, func_801F2D5C, func_801F2DB4, Area_ClearActor, func_801F31B4, func_801F3250, Area_AdvanceSpriteStage, Area_AdvanceSpriteStage_801F32F4,
 };
 
 /* Variable-length script records; no reader names a field, so the block stays a byte array. */
@@ -358,11 +358,13 @@ MATCH void func_801F3250(void) {
     AREA_SPRITE_DRIFT_STEP(D_801F5B00);
 }
 
-MATCH void func_801F32D4(void) {
+/* func_801F32D4 */
+MATCH void Area_AdvanceSpriteStage(void) {
     ((AreaSprite*)D_801F5B00)->stage++;
 }
 
-MATCH void func_801F32F4(void) {
+/* func_801F32F4 */
+MATCH void Area_AdvanceSpriteStage_801F32F4(void) {
     ((AreaSprite*)D_801F5B00)->stage++;
 }
 

@@ -13,7 +13,7 @@ segments:
       - [0xC4, c, func_801F2CC4]
       - [0x100, c, func_801F2D00]
       - [0x1BC, c, func_801F2DBC]
-      - [0x214, c, func_801F2E14]
+      - [0x214, c, Area_DrawScreenTintOp]
       - [0x234, c, Area_DrawScreenTint]
       - [0x318, c, func_801F2F18]
       - [0x340, c, Area_SceneResumeAfterMessage]

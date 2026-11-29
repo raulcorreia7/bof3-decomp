@@ -37,7 +37,7 @@ segments:
       - [0x13F4, c, func_801F3FF4]
       - [0x1434, c, func_801F4034]
       - [0x1480, c, func_801F4080]
-      - [0x14C4, c, func_801F40C4]
+      - [0x14C4, c, Area_DoNothing]
       - [0x14CC, c, func_801F40CC]
       - [0x16F0, c, func_801F42F0]
       - [0x183C, c, func_801F443C]
@@ -47,7 +47,7 @@ segments:
       - [0x1BBC, c, func_801F47BC]
       - [0x1C74, c, func_801F4874]
       - [0x1E50, c, UI_WindowDrawPanel]
-      - [0x23CC, c, func_801F4FCC]
+      - [0x23CC, c, Area_DoNothing_801F4FCC]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code

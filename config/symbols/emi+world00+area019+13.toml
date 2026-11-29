@@ -1,4 +1,7 @@
 ["emi/world00/area019/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_PushCameraOut = { addr = 0x801F2C04, type = "func", source = "Raises the camera offset Z by 0xA00 and refreshes the camera twice; the port's area 19 handler moves the camera out." }
+Area_StartScrollRoute1 = { addr = 0x801F2C54, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_StartScrollRoute2 = { addr = 0x801F2C74, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_StartScrollRoute3 = { addr = 0x801F2C94, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_StopSequence = { addr = 0x801F2D6C, type = "func", source = "same body as Area_StopSequence (emi/world03/area130/13@0x801F373C)" }

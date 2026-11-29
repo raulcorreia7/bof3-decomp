@@ -28,7 +28,7 @@ segments:
       - [0x1204, c, func_801F3E04]
       - [0x1248, c, func_801F3E48]
       - [0x1308, c, func_801F3F08]
-      - [0x1434, c, func_801F4034]
+      - [0x1434, c, Area_RunModeRoutine]
       - [0x1478, c, func_801F4078]
       - [0x14D4, c, func_801F40D4]
       - [0x15B4, c, func_801F41B4]
