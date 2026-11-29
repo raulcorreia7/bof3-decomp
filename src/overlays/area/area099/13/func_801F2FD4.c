@@ -17,16 +17,16 @@ MATCH void func_801F2FD4(void) {
     mode  = actor->unk_0A;
     /* FAKE: the barrier keeps the mode load above the vx load. */
     FAKE_BARRIER();
-    vx                 = actor->vx;
-    vy                 = actor->vy;
+    vx                 = actor->vel.x;
+    vy                 = actor->vel.y;
     actor->pos.x.fixed = x + vx;
     y                  = actor->pos.y.fixed;
-    vz                 = actor->vz;
+    vz                 = actor->vel.z;
     actor->unk_0A      = mode - 1;
     actor->pos.y.fixed = y + vy;
-    COORD_INT(actor->pos.z) += actor->vz >> 8;
-    actor->vz = vz - 0x700;
-    if (vz > 0 && SELF(Actor)->vz < 0) {
+    COORD_INT(actor->pos.z) += actor->vel.z >> 8;
+    actor->vel.z = vz - 0x700;
+    if (vz > 0 && SELF(Actor)->vel.z < 0) {
         Script_Request(0x51);
     }
     task = g_Self;

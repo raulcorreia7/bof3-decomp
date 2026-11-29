@@ -18,9 +18,9 @@ MATCH void func_8019E95C(void) {
     work                          = SELF(Actor);
     work->tint.bytes.rgb.r        = 0;
     other                         = SELF(Actor);
-    work->vy                      = -0x2000;
-    work->vx                      = 0;
-    work->vz                      = 64;
+    work->vel.y                   = -0x2000;
+    work->vel.x                   = 0;
+    work->vel.z                   = 64;
     other->tint.bytes.rgb.g       = 0;
     SELF(Actor)->tint.bytes.rgb.b = 0;
     Script_Select(0);

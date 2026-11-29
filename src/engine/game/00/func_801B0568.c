@@ -80,8 +80,8 @@ MATCH void func_801B0568(void) {
                 if (g_Game.walk_flags & (AREA_WALK_TRANSITION | 0x2000)) {
                     tmp5         = SELF(Actor);
                     tmp1         = tmp5->timer;
-                    tmp2         = tmp5->pos.x.fixed + (tmp5->vx * tmp1);
-                    tmp10        = tmp5->pos.y.fixed + (tmp5->vy * tmp1);
+                    tmp2         = tmp5->pos.x.fixed + (tmp5->vel.x * tmp1);
+                    tmp10        = tmp5->pos.y.fixed + (tmp5->vel.y * tmp1);
                     tmp5->unk_06 = (tmp5->unk_06 - 1);
                     if ((SELF(Actor)->unk_06 == 0) || (Area_CellGetCode((tmp2 >> 0x10), (tmp10 >> 0x10)) & BYTE_MASK)) {
                         g_EncounterSteps = 0;

@@ -5,7 +5,7 @@ MATCH s32 func_801F3F68(void) {
     s32    speed;
 
     actor = SELF(Actor);
-    speed = actor->vx;
+    speed = actor->vel.x;
     actor->unk_0A -= 1;
     actor->pos.x.fixed += speed;
     if (SELF(Actor)->unk_0A == 0) {

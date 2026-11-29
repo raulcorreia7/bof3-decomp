@@ -14,8 +14,8 @@ MATCH void func_801F3490(void) {
 
     for (i = 0; i < 2; i++) {
         work  = SELF(Actor);
-        x     = work->pos.x.fixed + (i + 1) * (work->vx << 16);
-        y     = work->pos.y.fixed + (i + 1) * (work->vy << 16);
+        x     = work->pos.x.fixed + (i + 1) * (work->vel.x << 16);
+        y     = work->pos.y.fixed + (i + 1) * (work->vel.y << 16);
         index = Game_GetPartySize(x, y, 0);
         if (index < 0) {
             continue;

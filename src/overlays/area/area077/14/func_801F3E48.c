@@ -21,6 +21,6 @@ MATCH void func_801F3E48(void) {
         spin += 0x2C;
     } while ((i & BYTE_MASK) < 0x20U);
     PopMatrix();
-    SELF(Actor)->vx = 0;
+    SELF(Actor)->vel.x = 0;
     SELF(Actor)->header.mode += 1;
 }

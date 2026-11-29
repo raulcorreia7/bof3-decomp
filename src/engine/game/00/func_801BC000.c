@@ -81,7 +81,7 @@ MATCH void func_801BC000(void) {
                     if (g_Game.current->chr.character_id == CHAR_ID_GARR) {
                         tmp10 = SELF(Actor);
                         tmp3  = tmp10->timer;
-                        Area_HeightRead(tmp10->pos.x.fixed + (tmp10->vx * tmp3), tmp10->pos.y.fixed + (tmp10->vy * tmp3));
+                        Area_HeightRead(tmp10->pos.x.fixed + (tmp10->vel.x * tmp3), tmp10->pos.y.fixed + (tmp10->vel.y * tmp3));
                     }
                     tmp11        = SELF(Actor);
                     tmp11->timer = (tmp11->timer - 1);

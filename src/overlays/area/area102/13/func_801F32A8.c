@@ -21,11 +21,11 @@ MATCH void func_801F32A8(void) {
     offset_distance            = Area_HeightSample(position->pos.x.fixed + 0x8000, position->pos.y.fixed - 0x8000);
     gate                       = SELF(Actor);
     if (COORD_INT(gate->pos.z) < offset_distance) {
-        gate->vx = 0;
-        gate->vy = 1;
+        gate->vel.x = 0;
+        gate->vel.y = 1;
     } else {
-        gate->vx = 1;
-        gate->vy = 0;
+        gate->vel.x = 1;
+        gate->vel.y = 0;
     }
     state = SELF(Actor);
     state->header.step++;

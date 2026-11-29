@@ -7,7 +7,7 @@ MATCH void func_801F2E98(void) {
 
     actor   = SELF(Actor);
     /* The quad a mode draws lives in the task's velocity words. */
-    rect    = (u16*)&actor->vx;
+    rect    = (u16*)&actor->vel.x;
     value   = rect[2] + 1;
     rect[2] = value;
     if ((s16)value > 0x40) {

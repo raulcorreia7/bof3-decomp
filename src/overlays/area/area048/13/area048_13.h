@@ -59,7 +59,7 @@ static inline void Area_StartScriptedMove(u8 facing) {
             g_ScriptState->flags |= 0x40;
         }
     }
-    SELF(Actor)->vz               = 0;
+    SELF(Actor)->vel.z            = 0;
     COORD_INT(SELF(Actor)->pos.z) = 1152;
 }
 

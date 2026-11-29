@@ -6,6 +6,6 @@ MATCH void Camera_PanZoomStart(void) {
     Actor* work;
 
     Camera_PanAngleStart();
-    work     = SELF(Actor);
-    work->vy = ((work->vx - g_AreaCameraOffsetZ) << 0x10) / work->timer;
+    work        = SELF(Actor);
+    work->vel.y = ((work->vel.x - g_AreaCameraOffsetZ) << 0x10) / work->timer;
 }

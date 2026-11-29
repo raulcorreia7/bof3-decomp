@@ -7,9 +7,9 @@ MATCH void func_8019E1A0(void) {
     Actor* record;
 
     work = SELF(Actor);
-    work->pos.x.fixed += work->vx;
-    work->pos.y.fixed += work->vy;
-    work->pos.z.fixed += work->vz;
+    work->pos.x.fixed += work->vel.x;
+    work->pos.y.fixed += work->vel.y;
+    work->pos.z.fixed += work->vel.z;
     Script_AnimStepLoop();
     record     = SELF(Actor);
     sceneTimer = record->timer;

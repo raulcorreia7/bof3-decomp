@@ -5,19 +5,19 @@
 MATCH void Party_JumpFall(void) {
     s16 dist;
 
-    SELF(Actor)->vz += SELF(Actor)->gravity;
+    SELF(Actor)->vel.z += SELF(Actor)->gravity;
     Actor_MovementUpdate();
     dist = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     if ((s16)COORD_INT(SELF(Actor)->pos.z) < dist) {
         COORD_INT(SELF(Actor)->pos.z) = dist;
-        if (SELF(Actor)->vz < -0x80) {
+        if (SELF(Actor)->vel.z < -0x80) {
             Script_Request((SELF(Actor)->direction >> 1) + 0x34);
         } else if (SELF(Actor)->direction == FACING_RIGHT) {
             Script_Request(0x38);
         } else {
             Script_Request(0x39);
         }
-        SELF(Actor)->vz      = 0;
+        SELF(Actor)->vel.z   = 0;
         SELF(Actor)->gravity = 0;
         SELF(Actor)->unk_03  = PARTY_JUMP_STEP_LAND;
     }

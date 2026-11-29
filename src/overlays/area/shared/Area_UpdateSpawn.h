@@ -16,8 +16,8 @@ MATCH void Area_UpdateSpawn(void) {
     SELF(Actor)->timer = timer;
     if (!(timer & 0xFF)) {
         work          = SELF(Actor);
-        work->vx      = -0x1000;
-        work->vy      = -0x400;
+        work->vel.x   = -0x1000;
+        work->vel.y   = -0x400;
         work->unk_18  = work->angle.x;
         work->unk_1C  = work->angle.y;
         work->gravity = work->angle.z;

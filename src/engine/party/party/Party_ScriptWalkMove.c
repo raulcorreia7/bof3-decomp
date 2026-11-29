@@ -19,12 +19,12 @@ MATCH void Party_ScriptWalkMove(void) {
         Party_ScriptWalkRead();
         return;
     }
-    saved                        = SELF(Actor)->vz;
+    saved                        = SELF(Actor)->vel.z;
     g_Game.current->u.field.wait = (wait - 1);
     Area_RunWalk();
     flags = g_Game.current->u.field.flags;
     if (flags & 0x80) {
-        SELF(Actor)->vz = saved;
+        SELF(Actor)->vel.z = saved;
     }
     count              = SELF(Actor)->timer;
     SELF(Actor)->timer = (count - 1);

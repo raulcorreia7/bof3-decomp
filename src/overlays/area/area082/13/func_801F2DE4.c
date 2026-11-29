@@ -17,7 +17,7 @@ MATCH void func_801F2DE4(void) {
         Camera_ProjectPoint(pos, to);
         SELF(Actor)->angle.z = ratan2(to[0].vy - from[0].vy, to[0].vx - from[0].vx) + 0x400;
         SELF(Actor)->unk_2C  = 30;
-        SELF(Actor)->vy      = 0;
+        SELF(Actor)->vel.y   = 0;
         SELF(Actor)->header.mode += 1;
     }
 }

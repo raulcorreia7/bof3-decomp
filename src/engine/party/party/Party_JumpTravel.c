@@ -7,13 +7,13 @@ MATCH void Party_JumpTravel(void) {
 
     count = SELF(Actor)->timer;
     if (count == 0) {
-        SELF(Actor)->vx     = 0;
-        SELF(Actor)->vy     = 0;
+        SELF(Actor)->vel.x  = 0;
+        SELF(Actor)->vel.y  = 0;
         SELF(Actor)->unk_03 = PARTY_JUMP_STEP_FALL;
     } else {
         SELF(Actor)->timer = (count - 1);
     }
-    SELF(Actor)->vz += SELF(Actor)->gravity;
+    SELF(Actor)->vel.z += SELF(Actor)->gravity;
     Actor_MovementUpdate();
     if (SELF(Actor)->unk_05 == 0) {
         Area_ScrollAdvance(COORD_INT(SELF(Actor)->pos.z));

@@ -277,9 +277,9 @@ static inline s32 Area_StepIntoTrigger(s32 x, s32 y, s32 first_row) {
         x      = FIX_INT(g_Game.members[0].pos.x.fixed + scaled);                                              \
         y      = FIX_INT(g_Game.members[0].pos.y.fixed + g_Game.members[0].unk_10 * g_Game.members[0].unk_09); \
                                                                                                                \
-        scratch     = g_Self;                                                                                  \
-        scratch->vx = x;                                                                                       \
-        scratch->vy = y;                                                                                       \
+        scratch        = g_Self;                                                                               \
+        scratch->vel.x = x;                                                                                    \
+        scratch->vel.y = y;                                                                                    \
                                                                                                                \
         /* The step stores re-read the work cell: the compiler must assume a call may have changed it. */      \
         if ((Area_CellGetCode(x, y) & BYTE_MASK) == 0xA1) {                                                    \

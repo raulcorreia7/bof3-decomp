@@ -17,8 +17,10 @@ MATCH void func_801F4388(void) {
     /* FAKE: indexed stores across gravity and active_flags preserve the coordinate load order. */
     MEM_PTR(s16, work)[16] = 0;
     MEM_PTR(s32, work)[9]  = 0x1000000;
-    setVector(work, x, y, z);
-    work->unk_1C = z;
+    work->vel.x            = x;
+    work->vel.y            = y;
+    work->vel.z            = z;
+    work->unk_1C           = z;
     work2->header.mode++;
     SND_SEPlay(0x208);
 }

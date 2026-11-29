@@ -5,7 +5,7 @@
 MATCH void func_801F44C4(void) {
     s16 height;
 
-    SELF(Actor)->vz += SELF(Actor)->gravity;
+    SELF(Actor)->vel.z += SELF(Actor)->gravity;
     Actor_MovementUpdate();
     height = ((s32 (*)(s32, s32))Area_HeightRead)(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     if (COORD_INT(SELF(Actor)->pos.z) < height) {
@@ -15,7 +15,7 @@ MATCH void func_801F44C4(void) {
         SELF(Actor)->tint.bytes.rgb.g = 0;
         SELF(Actor)->tint.bytes.rgb.b = 0;
         COORD_INT(SELF(Actor)->pos.z) = height;
-        SELF(Actor)->vz               = 0;
+        SELF(Actor)->vel.z            = 0;
         SELF(Actor)->gravity          = 0;
         SELF(Actor)->unk_04           = 2;
         Script_Select(0x39);

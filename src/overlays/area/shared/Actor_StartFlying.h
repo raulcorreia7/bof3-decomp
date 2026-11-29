@@ -11,8 +11,8 @@ MATCH void Actor_StartFlying(void) {
     SELF(Actor)->draw_layer   = 5;
 
     scratch              = SELF(Actor);
-    scratch->vx          = (s16)g_FlockVelocity[scratch->direction].x;
-    scratch->vy          = (s16)g_FlockVelocity[scratch->direction].y;
+    scratch->vel.x       = (s16)g_FlockVelocity[scratch->direction].x;
+    scratch->vel.y       = (s16)g_FlockVelocity[scratch->direction].y;
     scratch->pos.x.fixed = g_Game.members[0].pos.x.fixed;
     scratch->pos.y.fixed = g_Game.members[0].pos.y.fixed;
 
@@ -21,13 +21,13 @@ MATCH void Actor_StartFlying(void) {
         value                     = COORD_INT(scratch->pos.y) - ((s32)(g_FlockVelocity[scratch->direction].y << 16) >> 29);
         COORD_INT(scratch->pos.y) = value;
         if (scratch->unk_06 == 1) {
-            if (scratch->vx == 0) {
+            if (scratch->vel.x == 0) {
                 COORD_INT(scratch->pos.x) += 2;
             } else {
                 COORD_INT(scratch->pos.y) = value + 2;
             }
         } else {
-            if (scratch->vx == 0) {
+            if (scratch->vel.x == 0) {
                 COORD_INT(scratch->pos.x) -= 2;
             } else {
                 COORD_INT(scratch->pos.y) = value - 2;

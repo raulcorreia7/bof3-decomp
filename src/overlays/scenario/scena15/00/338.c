@@ -544,7 +544,9 @@ MATCH void func_801F8A5C(void) {
 MATCH void func_801F8AA0(void) {
     s32 cue;
 
-    setVector(SELF(Actor), 0, 0, 0);
+    SELF(Actor)->vel.x = 0;
+    SELF(Actor)->vel.y = 0;
+    SELF(Actor)->vel.z = 0;
     if (!(SELF(Actor)->unk_06 & 0x1)) {
         SELF(Actor)->unk_18 = 0x3000;
         SELF(Actor)->unk_1C = 0;
@@ -554,9 +556,9 @@ MATCH void func_801F8AA0(void) {
     }
     SELF(Actor)->gravity = 0x200000;
     if (SELF(Actor)->unk_06 & 0x8) {
-        SELF(Actor)->vx += SELF(Actor)->unk_18 << 3;
-        SELF(Actor)->vy += SELF(Actor)->unk_1C << 3;
-        SELF(Actor)->vz += SELF(Actor)->gravity << 3;
+        SELF(Actor)->vel.x += SELF(Actor)->unk_18 << 3;
+        SELF(Actor)->vel.y += SELF(Actor)->unk_1C << 3;
+        SELF(Actor)->vel.z += SELF(Actor)->gravity << 3;
         SELF(Actor)->header.mode += 3;
     } else {
         SELF(Actor)->timer       = 8;
@@ -582,12 +584,12 @@ MATCH void func_801F8C78(void) {
     Actor* work;
 
     Camera_SetMatrix(&matrix);
-    func_801F9020(&SELF(Actor)->pos.x, &SELF(Actor)->vx);
-    func_801F92F0(&SELF(Actor)->pos.x, &SELF(Actor)->vx);
+    func_801F9020(&SELF(Actor)->pos.x, &SELF(Actor)->vel.x);
+    func_801F92F0(&SELF(Actor)->pos.x, &SELF(Actor)->vel.x);
     work         = SELF(Actor);
-    D_801FE738.x = -work->vx;
-    D_801FE738.y = -work->vy;
-    D_801FE738.z = -work->vz;
+    D_801FE738.x = -work->vel.x;
+    D_801FE738.y = -work->vel.y;
+    D_801FE738.z = -work->vel.z;
     work->timer  = 128;
     SELF(Actor)->header.mode++;
 }
@@ -599,18 +601,18 @@ MATCH void func_801F8D30(void) {
 
     cell = &D_801FE740;
     *cell += SELF(Actor)->gravity >> 1;
-    if (*cell == SELF(Actor)->vz) {
+    if (*cell == SELF(Actor)->vel.z) {
         *cell = -*cell;
     }
     Camera_SetMatrix(&camera);
     if (g_FrameCount & 1) {
-        func_801F9A20(&SELF(Actor)->pos, &SELF(Actor)->vx);
+        func_801F9A20(&SELF(Actor)->pos, &SELF(Actor)->vel.x);
         if (!(SELF(Actor)->unk_06 & 1)) {
             SELF(Actor)->pos.x.fixed += 0x4000;
         } else {
             SELF(Actor)->pos.y.fixed += 0x4000;
         }
-        func_801F9500(&SELF(Actor)->pos, &SELF(Actor)->vx);
+        func_801F9500(&SELF(Actor)->pos, &SELF(Actor)->vel.x);
         if (!(SELF(Actor)->unk_06 & 1)) {
             SELF(Actor)->pos.x.fixed -= 0x4000;
         } else {
@@ -631,7 +633,7 @@ MATCH void func_801F8EA8(void) {
 
     Camera_SetMatrix(&matrix);
     work = SELF(Actor);
-    func_801F92F0(&work->pos.x, &work->vx);
+    func_801F92F0(&work->pos.x, &work->vel.x);
     SELF(Actor)->timer       = 8;
     SELF(Actor)->header.mode = SELF(Actor)->header.mode + 1;
     if (!(SELF(Actor)->param.unk_0B & 0x2)) {

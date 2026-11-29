@@ -7,7 +7,7 @@ MATCH void func_801F32A4(Actor* actor) {
 
     SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
     {
-        Coord cell_x = {actor->vz};
+        Coord cell_x = {actor->vel.z};
         Coord cell_y = {actor->unk_18};
 
         Area_CellAddPrim(cell_x.fixed, cell_y.fixed, -2, sizeof(DR_MODE));
@@ -16,10 +16,10 @@ MATCH void func_801F32A4(Actor* actor) {
     tile = (TILE_1*)g_GfxPrimCursor;
     SetTile1(tile);
     SetSemiTrans(tile, 1);
-    Camera_ProjectPoint(&actor->vz, (DVECTOR*)&tile->x0);
+    Camera_ProjectPoint(&actor->vel.z, (DVECTOR*)&tile->x0);
     setRGB0(tile, 0, actor->unk_03, actor->unk_03);
     {
-        Coord cell_x = {actor->vz};
+        Coord cell_x = {actor->vel.z};
         Coord cell_y = {actor->unk_18};
 
         Area_CellAddPrim(cell_x.fixed, cell_y.fixed, -2, sizeof(TILE_1));

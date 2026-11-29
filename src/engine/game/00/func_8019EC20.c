@@ -4,8 +4,8 @@ MATCH void func_8019EC20(void) {
     Actor* work;
 
     work = SELF(Actor);
-    work->pos.x.fixed += work->vx;
-    work->pos.y.fixed += work->vy;
+    work->pos.x.fixed += work->vel.x;
+    work->pos.y.fixed += work->vel.y;
     if (AREA_MAP_GRID_ROW(COORD_INT(work->pos.y))[COORD_INT(work->pos.x)] != 0) {
         if (func_8019EEE4()) {
             func_8019EE10();

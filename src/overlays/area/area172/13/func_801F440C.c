@@ -11,7 +11,9 @@ MATCH void func_801F440C(void) {
     SELF(Actor)->tint.steps.delta.b = -0x80;
     work                            = SELF(Actor);
     work->unk_04                    = 1;
-    setVector(work, 0, 0, 0);
-    work->gravity = -8;
+    work->vel.x                     = 0;
+    work->vel.y                     = 0;
+    work->vel.z                     = 0;
+    work->gravity                   = -8;
     g_ScriptState->cursor -= 2;
 }

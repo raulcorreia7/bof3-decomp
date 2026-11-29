@@ -27,15 +27,15 @@ MATCH s8 Actor_MovementInit(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_
         SELF(Actor)->param.unk_0B = 0;
     }
     SELF(Actor)->unk_0A = 16 / size;
-    SELF(Actor)->vz     = vz_start << 8;
+    SELF(Actor)->vel.z  = vz_start << 8;
 
     if ((u8)(Actor_GetOwner()) != 2) {
         if (span != 0) {
-            SELF(Actor)->vx = (dir_x << 15) / (SELF(Actor)->unk_0A * span);
-            SELF(Actor)->vy = (dir_y << 15) / (SELF(Actor)->unk_0A * span);
+            SELF(Actor)->vel.x = (dir_x << 15) / (SELF(Actor)->unk_0A * span);
+            SELF(Actor)->vel.y = (dir_y << 15) / (SELF(Actor)->unk_0A * span);
         } else {
-            SELF(Actor)->vy = 0;
-            SELF(Actor)->vx = 0;
+            SELF(Actor)->vel.y = 0;
+            SELF(Actor)->vel.x = 0;
         }
         SELF(Actor)->unk_04 = 1;
     } else {

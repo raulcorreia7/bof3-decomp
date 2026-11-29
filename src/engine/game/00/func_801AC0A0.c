@@ -17,5 +17,7 @@ MATCH void func_801AC0A0(s8 tuning_delta) {
     step               = next;
     SELF(Actor)->timer = step;
     work               = SELF(Actor);
-    setVector(work, (buf[0] - work->pos.x.fixed) / step, (buf[1] - work->pos.y.fixed) / step, (buf[2] - COORD_INT(work->pos.z)) / step);
+    work->vel.x        = (buf[0] - work->pos.x.fixed) / step;
+    work->vel.y        = (buf[1] - work->pos.y.fixed) / step;
+    work->vel.z        = (buf[2] - COORD_INT(work->pos.z)) / step;
 }

@@ -9,6 +9,6 @@ MATCH void func_801F4078(void) {
 
         SELF(Actor)->pos.z.fixed = Area_HeightSample(sample_x.fixed, sample_y.fixed) << 16;
     }
-    SELF(Actor)->vx = 300;
+    SELF(Actor)->vel.x = 300;
     SELF(Actor)->header.mode++;
 }

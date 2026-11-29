@@ -7,7 +7,7 @@ MATCH void func_801F2C48(void) {
     DVECTOR         screen;
     u8              scratch[32];
 
-    quad       = (AreaRippleQuad*)&SELF(Actor)->vx;
+    quad       = (AreaRippleQuad*)&SELF(Actor)->vel.x;
     D_801F53A0 = TO_COORD(28);
     D_801F53A4 = TO_COORD(24);
     Camera_SetMatrix(scratch);

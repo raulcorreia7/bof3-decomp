@@ -4,7 +4,7 @@ MATCH void func_801F37A0(void) {
     s32 limit;
 
     SELF(Actor)->unk_1C += 0x1000000;
-    limit = SELF(Actor)->vz + 0x8000000;
+    limit = SELF(Actor)->vel.z + 0x8000000;
     if (limit < SELF(Actor)->unk_1C) {
         SELF(Actor)->unk_1C = limit;
     }

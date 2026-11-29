@@ -10,9 +10,9 @@ MATCH void func_801F36B4(void) {
     slot = g_ScratchPad.cells.halves[0] = Actor_FindFreeField();
     if (slot != GAME_NONE) {
         Actor_SpawnFromRecord(D_801F43C0);
-        SELF(Actor)->vz                 = 8;
-        SELF(Actor)->vy                 = 0;
-        SELF(Actor)->vx                 = 0;
+        SELF(Actor)->vel.z              = 8;
+        SELF(Actor)->vel.y              = 0;
+        SELF(Actor)->vel.x              = 0;
         SELF(Actor)->timer              = 0x10;
         SELF(Actor)->pos.z.part.integer = ((rand() % 30) - 6) << 5;
         SELF(Actor)->unk_2B             = 1;

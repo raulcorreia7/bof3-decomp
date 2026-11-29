@@ -8,11 +8,13 @@ MATCH void Area_SceneReset(void) {
     Actor*       work;
     PartyMember* mode_work;
 
-    work                    = SELF(Actor);
-    mode_work               = g_Game.current;
-    g_AreaCameraSpeed       = 0;
-    g_AreaCameraHeightDelta = 0;
-    setVector(work, 0, 0, 0);
+    work                               = SELF(Actor);
+    mode_work                          = g_Game.current;
+    g_AreaCameraSpeed                  = 0;
+    g_AreaCameraHeightDelta            = 0;
+    work->vel.x                        = 0;
+    work->vel.y                        = 0;
+    work->vel.z                        = 0;
     *(u8*)&mode_work->u.turn.hp_change = 3; /* FAKE: retail stores the byte. */
     if (g_Game.input & INPUT_DIRECTIONAL) {
         func_80167428();

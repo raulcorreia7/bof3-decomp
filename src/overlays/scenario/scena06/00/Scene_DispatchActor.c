@@ -187,13 +187,13 @@ MATCH s8 func_801FD3BC(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta
         SELF(Actor)->param.unk_0B = 0;
     }
     SELF(Actor)->unk_0A = 16 / size;
-    SELF(Actor)->vz     = vz_start << 8;
+    SELF(Actor)->vel.z  = vz_start << 8;
     if (span != 0) {
-        SELF(Actor)->vx = (dir_x << 15) / (SELF(Actor)->unk_0A * span);
-        SELF(Actor)->vy = (dir_y << 15) / (SELF(Actor)->unk_0A * span);
+        SELF(Actor)->vel.x = (dir_x << 15) / (SELF(Actor)->unk_0A * span);
+        SELF(Actor)->vel.y = (dir_y << 15) / (SELF(Actor)->unk_0A * span);
     } else {
-        SELF(Actor)->vy = 0;
-        SELF(Actor)->vx = 0;
+        SELF(Actor)->vel.y = 0;
+        SELF(Actor)->vel.x = 0;
     }
     SELF(Actor)->unk_04 = 1;
     return 1;
@@ -207,19 +207,19 @@ MATCH s8 func_801FD568(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta
     s32    sum;
 
     work              = SELF(Actor);
-    speed             = work->vz;
+    speed             = work->vel.z;
     sum               = work->pos.x.fixed;
     count             = work->unk_0A - 1;
-    work->pos.x.fixed = sum + work->vx;
-    work->pos.y.fixed += work->vy;
-    COORD_INT(work->pos.z) += work->vz >> 8;
+    work->pos.x.fixed = sum + work->vel.x;
+    work->pos.y.fixed += work->vel.y;
+    COORD_INT(work->pos.z) += work->vel.z >> 8;
     work->unk_0A = count;
-    work->vz     = speed + vz_delta;
+    work->vel.z  = speed + vz_delta;
     height       = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
-    if (SELF(Actor)->vz < 0 && height > COORD_INT(SELF(Actor)->pos.z) + 576) {
+    if (SELF(Actor)->vel.z < 0 && height > COORD_INT(SELF(Actor)->pos.z) + 576) {
         COORD_INT(SELF(Actor)->pos.z) = height + 576;
     }
-    if (SELF(Actor)->vz <= 0 && speed >= 0 && landing_script != GAME_NONE) {
+    if (SELF(Actor)->vel.z <= 0 && speed >= 0 && landing_script != GAME_NONE) {
         SELF(Actor)->mirror = flags != 0;
         Script_Request(landing_script);
     }
@@ -242,8 +242,8 @@ MATCH s8 func_801FD748(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta
     distance = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     z        = COORD_INT(SELF(Actor)->pos.z);
     if (distance < z - 0x240) {
-        COORD_INT(SELF(Actor)->pos.z) = z + (SELF(Actor)->vz >> 8);
-        SELF(Actor)->vz += vz_delta;
+        COORD_INT(SELF(Actor)->pos.z) = z + (SELF(Actor)->vel.z >> 8);
+        SELF(Actor)->vel.z += vz_delta;
         return 1;
     }
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) + 0x240;

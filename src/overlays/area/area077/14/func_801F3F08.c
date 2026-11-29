@@ -26,9 +26,9 @@ MATCH void func_801F3F08(void) {
     } while (index < 0x20);
 
     PopMatrix();
-    work     = SELF(Actor);
-    frame    = work->vx + 1;
-    work->vx = frame;
+    work        = SELF(Actor);
+    frame       = work->vel.x + 1;
+    work->vel.x = frame;
     if (frame >= 0xB9) {
         func_80196070();
     }

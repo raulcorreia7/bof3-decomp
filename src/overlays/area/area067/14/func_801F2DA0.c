@@ -5,7 +5,7 @@ MATCH void func_801F2DA0(void) {
     AreaRippleQuad* quad;
     u8              count;
 
-    quad = (AreaRippleQuad*)&SELF(Actor)->vx;
+    quad = (AreaRippleQuad*)&SELF(Actor)->vel.x;
     if (SELF(Actor)->timer >= 0x1A) {
         quad->radius += 2;
     } else {

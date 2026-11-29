@@ -6,6 +6,6 @@ MATCH void func_8019A848(void) {
     D_801C80C8[SELF(Actor)->unk_06]();
 
     work = SELF(Actor);
-    work->screen_x += work->vx;
-    work->screen_y -= work->vy;
+    work->screen_x += work->vel.x;
+    work->screen_y -= work->vel.y;
 }

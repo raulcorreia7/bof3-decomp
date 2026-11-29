@@ -5,7 +5,7 @@ MATCH void func_801F2F5C(void) {
     s16*            row;
     u8              timer;
 
-    quad               = (AreaRippleQuad*)&SELF(Actor)->vx;
+    quad               = (AreaRippleQuad*)&SELF(Actor)->vel.x;
     timer              = SELF(Actor)->timer + 1;
     SELF(Actor)->timer = timer;
     quad->height += 64;

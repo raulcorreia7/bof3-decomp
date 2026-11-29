@@ -11,37 +11,37 @@ MATCH void func_8019B704(void) {
 
     SELF(Actor)->unk_06       = 0;
     SELF(Actor)->option_flags = 0;
-    if (SELF(Actor)->vx != 0) {
+    if (SELF(Actor)->vel.x != 0) {
         s32 sum;
 
-        saved           = SELF(Actor)->vx;
-        acc             = saved + SELF(Actor)->unk_18;
-        SELF(Actor)->vx = acc;
-        acc             = ABS(acc);
+        saved              = SELF(Actor)->vel.x;
+        acc                = saved + SELF(Actor)->unk_18;
+        SELF(Actor)->vel.x = acc;
+        acc                = ABS(acc);
         if (acc < ONE) {
-            SELF(Actor)->vx     = saved;
+            SELF(Actor)->vel.x  = saved;
             SELF(Actor)->unk_18 = 0;
         }
         self  = SELF(Actor);
         sum   = self->pos.x.fixed;
-        saved = self->vx;
+        saved = self->vel.x;
         sum += saved;
         self->pos.x.fixed = sum;
         gap               = abs(sum - g_Game.members[0].pos.x.fixed);
     } else {
         s32 sum;
 
-        saved           = SELF(Actor)->vy;
-        acc             = saved + SELF(Actor)->unk_1C;
-        SELF(Actor)->vy = acc;
-        acc             = ABS(acc);
+        saved              = SELF(Actor)->vel.y;
+        acc                = saved + SELF(Actor)->unk_1C;
+        SELF(Actor)->vel.y = acc;
+        acc                = ABS(acc);
         if (acc < ONE) {
-            SELF(Actor)->vy     = saved;
+            SELF(Actor)->vel.y  = saved;
             SELF(Actor)->unk_1C = 0;
         }
         self  = SELF(Actor);
         sum   = self->pos.y.fixed;
-        saved = self->vy;
+        saved = self->vel.y;
         sum += saved;
         self->pos.y.fixed = sum;
         gap               = abs(sum - g_Game.members[0].pos.y.fixed);
@@ -50,16 +50,16 @@ MATCH void func_8019B704(void) {
         SELF(Actor)->unk_06       = 1;
         SELF(Actor)->option_flags = 0;
     }
-    SELF(Actor)->vz += SELF(Actor)->gravity;
-    COORD_INT(SELF(Actor)->pos.z) += SELF(Actor)->vz;
+    SELF(Actor)->vel.z += SELF(Actor)->gravity;
+    COORD_INT(SELF(Actor)->pos.z) += SELF(Actor)->vel.z;
     if ((g_AreaCameraMoving == 0) && (gap > TO_COORD(4)) && (g_AreaScrollTargetX == g_Game.members[0].pos.x.fixed) && (g_AreaScrollTargetY == g_Game.members[0].pos.y.fixed)) {
-        if (SELF(Actor)->vx > 0) {
+        if (SELF(Actor)->vel.x > 0) {
             g_AreaTargetCellX = (s16)(g_AreaTargetCellX + 5);
-        } else if (SELF(Actor)->vx < 0) {
+        } else if (SELF(Actor)->vel.x < 0) {
             g_AreaTargetCellX = (s16)(g_AreaTargetCellX - 5);
-        } else if (SELF(Actor)->vy > 0) {
+        } else if (SELF(Actor)->vel.y > 0) {
             g_AreaTargetCellY = (s16)(g_AreaTargetCellY + 5);
-        } else if (SELF(Actor)->vy < 0) {
+        } else if (SELF(Actor)->vel.y < 0) {
             g_AreaTargetCellY = (s16)(g_AreaTargetCellY - 5);
         }
         temp                    = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
@@ -74,7 +74,7 @@ MATCH void func_8019B704(void) {
     if (dist < (s16)COORD_INT(SELF(Actor)->pos.z)) {
         SELF(Actor)->gravity = -8;
     } else {
-        SELF(Actor)->vz               = 0;
+        SELF(Actor)->vel.z            = 0;
         SELF(Actor)->gravity          = 0;
         COORD_INT(SELF(Actor)->pos.z) = (u16)dist;
     }

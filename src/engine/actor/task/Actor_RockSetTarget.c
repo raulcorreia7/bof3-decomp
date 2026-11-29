@@ -8,7 +8,7 @@ MATCH void Actor_RockSetTarget(s32 step_byte) {
 
     work = SELF(Actor);
     if (COORD_FRAC(work->pos.x) != 0) {
-        vel = work->vx;
+        vel = work->vel.x;
         if (vel > 0) {
             if ((step_byte & BYTE_MASK) == 0) {
                 work->unk_18 = (work->pos.x.fixed + TO_COORD(1)) & 0xFFFF0000;
@@ -21,7 +21,7 @@ MATCH void Actor_RockSetTarget(s32 step_byte) {
         }
         work->unk_18 = work->pos.x.fixed & 0xFFFF0000;
     } else if (COORD_FRAC(work->pos.y) != 0) {
-        vel = work->vy;
+        vel = work->vel.y;
         if (vel > 0) {
             if ((step_byte & BYTE_MASK) == 0) {
                 work->unk_18 = (work->pos.y.fixed + TO_COORD(1)) & 0xFFFF0000;

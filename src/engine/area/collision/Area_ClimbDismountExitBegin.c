@@ -17,7 +17,7 @@ MATCH bool Area_ClimbDismountExitBegin(void) {
     doubled       = work->timer * 2;
     work->timer   = (doubled * (work->voice_flags.raw + 1));
     state         = SELF(Actor);
-    work->vz      = 0;
+    work->vel.z   = 0;
     state->unk_0A = (state->timer >> 1);
     Script_Request((SELF(Actor)->direction + 8) & BYTE_MASK);
     Actor_Move();

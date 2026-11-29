@@ -14,11 +14,11 @@ MATCH void func_801F36C4(void) {
     AREA_SPAWN_TICK();
     Area_DrawYellowLine(&SELF(Actor)->unk_18, &SELF(Actor)->pos.x, 0x40);
     task = SELF(Actor);
-    task->vx -= 0x800;
-    task->vy -= 0x200;
-    task->unk_18 += task->vx;
+    task->vel.x -= 0x800;
+    task->vel.y -= 0x200;
+    task->unk_18 += task->vel.x;
     task->unk_03 -= 4;
-    task->unk_1C += task->vy;
+    task->unk_1C += task->vel.y;
     ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
     if (!(remaining & 0xFF)) {
         SELF(Actor)->timer = 16;

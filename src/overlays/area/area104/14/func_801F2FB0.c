@@ -10,9 +10,9 @@ MATCH void func_801F2FB0(void) {
     x      = FIX_INT(g_Game.members[0].pos.x.fixed + scaled);
     y      = FIX_INT(g_Game.members[0].pos.y.fixed + g_Game.members[0].unk_10 * g_Game.members[0].unk_09);
 
-    scratch     = SELF(Actor);
-    scratch->vx = x;
-    scratch->vy = y;
+    scratch        = SELF(Actor);
+    scratch->vel.x = x;
+    scratch->vel.y = y;
 
     /* The step stores re-read the work cell: the compiler must assume a call
      * may have changed it. */
