@@ -8,8 +8,8 @@ MATCH void Actor_BlockSlide(void) {
 
     SELF(Actor)->timer = (SELF(Actor)->timer - 1);
     work               = SELF(Actor);
-    work->pos.x.fixed += work->vx;
-    moved             = work->pos.y.fixed + work->vy;
+    work->pos.x.fixed += work->vel.x;
+    moved             = work->pos.y.fixed + work->vel.y;
     work->pos.y.fixed = moved;
     if (work->timer == 0) {
         if (LOHU(g_GameAreaId) == AREA_ID_ANGEL_TOWER_LOWER) {

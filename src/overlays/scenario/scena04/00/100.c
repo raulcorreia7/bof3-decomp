@@ -12,11 +12,11 @@ MATCH void func_801F6D44(void) {
     Actor*    work;
 
     work              = SELF(Actor);
-    box               = (SceneBox*)&work->vx;
-    work->vz          = TO_COORD(256);
+    box               = (SceneBox*)&work->vel.x;
+    work->vel.z       = TO_COORD(256);
     box->far.pos.vz   = TO_COORD(256);
-    work->vx          = 5668864;
-    work->vy          = 1212416;
+    work->vel.x       = 5668864;
+    work->vel.y       = 1212416;
     work->unk_1C      = 0;
     work->gravity     = TO_COORD(544);
     box->far.pos.vx   = 5668864;
@@ -34,7 +34,7 @@ MATCH void func_801F6DD4(void) {
     s32       fraction;
 
     work     = SELF(Actor);
-    box      = (SceneBox*)&work->vx;
+    box      = (SceneBox*)&work->vel.x;
     fraction = (0x10 - work->timer * 2) & 0xFE;
     box->far.pos.vx += 0x10000;
     work->pos.x.fixed += 0x2000;
@@ -53,7 +53,7 @@ MATCH void func_801F6EA4(void) {
     u8     mode;
 
     work = SELF(Actor);
-    func_801F7084((SceneBox*)&work->vx);
+    func_801F7084((SceneBox*)&work->vel.x);
     func_801F75BC(0x10, 0xFF);
     actor        = SELF(Actor);
     mode         = actor->timer - 1;
@@ -74,7 +74,7 @@ MATCH void func_801F6F2C(void) {
     work              = SELF(Actor);
     work->unk_1C      = work->unk_1C + 0x4000;
     work->pos.x.fixed = work->pos.x.fixed + TO_COORD(1);
-    func_801F7084(&work->vx);
+    func_801F7084(&work->vel.x);
     level = SELF(Actor)->timer;
     func_801F75BC(0x10, (level == 8) ? 0xFF : level << 5);
     actor        = SELF(Actor);
@@ -89,7 +89,7 @@ MATCH void func_801F6F2C(void) {
 MATCH void func_801F6FF8(void) {
     Actor* work;
 
-    func_801F7084((SceneBox*)&SELF(Actor)->vx);
+    func_801F7084((SceneBox*)&SELF(Actor)->vel.x);
     work = SELF(Actor);
     work->timer--;
     if (work->timer == 0) {
@@ -250,7 +250,7 @@ MATCH void func_801F77EC(void) {
         i++;
     } while (i < ARRAY_COUNT(work->points));
     func_801F7FCC();
-    SELF(Actor)->vx = 512;
+    SELF(Actor)->vel.x = 512;
     SELF(Actor)->header.mode++;
 }
 
@@ -263,7 +263,7 @@ MATCH void func_801F78F4(void) {
     u8             i;
 
     work = MEM_PTR(ScenePath, AREA_WORK + 0x1400);
-    if ((SELF(Actor)->vx & 0xF) == 0) {
+    if ((SELF(Actor)->vel.x & 0xF) == 0) {
         i = 0;
         do {
             particle = (SceneParticle*)func_801F7FF8();
@@ -282,7 +282,7 @@ MATCH void func_801F78F4(void) {
     }
     setVector(&work->focus, g_PartyActors[0].pos.x.fixed, g_AreaFocus.y.fixed, g_PartyActors[0].pos.z.fixed >> 8);
     func_801F7EC0();
-    if (--SELF(Actor)->vx == 0) {
+    if (--SELF(Actor)->vel.x == 0) {
         SELF(Actor)->header.mode++;
     }
 }
@@ -358,13 +358,13 @@ MATCH void func_801F7BC0(void) {
         }
     }
     func_801F7EC0();
-    SELF(Actor)->vx = 0x40;
+    SELF(Actor)->vel.x = 0x40;
 }
 
 MATCH void func_801F7CA8(void) {
     func_801F7EC0();
-    SELF(Actor)->vx = SELF(Actor)->vx - 1;
-    if (SELF(Actor)->vx == 0) {
+    SELF(Actor)->vel.x = SELF(Actor)->vel.x - 1;
+    if (SELF(Actor)->vel.x == 0) {
         func_80196070();
     }
 }

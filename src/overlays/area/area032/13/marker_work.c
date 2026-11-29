@@ -191,7 +191,7 @@ MATCH void func_801F3728(void) {
     value                         = work->pos.x.fixed;
     work->unk_04                  = flag;
     counter                       = &g_Game.current->u.field.unk_122;
-    value += work->vx;
+    value += work->vel.x;
     work->pos.x.fixed = value;
     *counter -= 2;
 }
@@ -204,7 +204,7 @@ MATCH void func_801F378C(void) {
         counter                         = (g_Game.current->u.field.unk_122 - 2);
         slot                            = SP_REF(Actor*, 0x44);
         g_Game.current->u.field.unk_122 = counter;
-        slot->pos.x.fixed += slot->vx;
+        slot->pos.x.fixed += slot->vel.x;
         return;
     }
     SP_REF(Actor*, 0x44)->unk_04 = 0;
@@ -233,7 +233,7 @@ MATCH void func_801F3844(void) {
     slot->tint.steps.delta.r      = -0x80;
     work                          = SELF(Actor);
     value                         = 0x2000;
-    work->vx                      = value;
+    work->vel.x                   = value;
     value                         = work->pos.x.fixed;
     work->unk_04                  = 1;
     base                          = g_CurrentActor;
@@ -266,7 +266,7 @@ MATCH void func_801F3920(void) {
         SELF(Actor)->unk_04           = 0;
         g_CurrentActor->unk_78        = 2;
     } else {
-        work->pos.x.fixed += work->vx;
+        work->pos.x.fixed += work->vel.x;
         g_CurrentActor->unk_7E -= 2;
     }
 }

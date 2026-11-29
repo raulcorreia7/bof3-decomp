@@ -7,7 +7,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 MATCH void func_801D0C04(void) {
     D_801D1B1C[SELF(Actor)->header.mode]();
     if (SELF(Actor)->header.mode != 0) {
-        func_801D1218(&SELF(Actor)->pos, (s16)SELF(Actor)->vx, 7);
+        func_801D1218(&SELF(Actor)->pos, (s16)SELF(Actor)->vel.x, 7);
     }
 }
 
@@ -28,7 +28,7 @@ MATCH void func_801D0CA0(void) {
 
     work        = SELF(Actor);
     timer       = work->timer - 1;
-    work->vx    = work->vx + 0x10;
+    work->vel.x = work->vel.x + 0x10;
     work->timer = timer;
     if (timer == 0) {
         SELF(Actor)->timer       = 32;
@@ -53,7 +53,7 @@ MATCH void func_801D0D5C(void) {
 
     work        = SELF(Actor);
     timer       = work->timer - 1;
-    work->vx    = work->vx - 0x10;
+    work->vel.x = work->vel.x - 0x10;
     work->timer = timer;
     if (timer == 0) {
         Actor_Clear();

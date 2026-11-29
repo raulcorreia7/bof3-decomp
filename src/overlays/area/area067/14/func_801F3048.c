@@ -4,7 +4,7 @@ MATCH void func_801F3048(void) {
     AreaRippleQuad* quad;
     u8              timer;
 
-    quad = (AreaRippleQuad*)&SELF(Actor)->vx;
+    quad = (AreaRippleQuad*)&SELF(Actor)->vel.x;
     func_801F3AD8(quad);
     quad->radius -= 8;
     ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);

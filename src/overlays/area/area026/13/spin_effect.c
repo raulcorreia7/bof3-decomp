@@ -27,7 +27,9 @@ MATCH void func_801F2C48(void) {
     work->timer  = 10;
     work2        = SELF(Actor);
     work->unk_1C = 0;
-    setVector(work, v0, v1, v2);
+    work->vel.x  = v0;
+    work->vel.y  = v1;
+    work->vel.z  = v2;
     work2->header.mode++;
 }
 
@@ -40,7 +42,7 @@ MATCH void func_801F2C94(void) {
     u8     count;
 
     work = SELF(Actor);
-    func_801F2D5C(&work->vx, work->unk_1C);
+    func_801F2D5C(&work->vel.x, work->unk_1C);
     work2 = SELF(Actor);
     work->unk_1C += 0x1199;
     count        = (work2->timer - 1);

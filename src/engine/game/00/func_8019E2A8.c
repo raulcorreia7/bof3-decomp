@@ -15,7 +15,7 @@ MATCH void func_8019E2A8(void) {
     state                           = SELF(Actor);
     state->tint.steps.delta.r       = 0;
     other                           = SELF(Actor);
-    state->vz                       = 64;
+    state->vel.z                    = 64;
     state->gravity                  = -8;
     other->tint.steps.delta.g       = 0;
     SELF(Actor)->tint.steps.delta.b = 0;

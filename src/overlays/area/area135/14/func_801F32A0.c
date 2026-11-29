@@ -13,5 +13,5 @@ MATCH void func_801F32A0(s32 value) {
     z                         = g_PartyActors[0].pos.z.fixed;
     work->pos.z.fixed         = z;
     g_AreaHeightOffsetEnabled = 1;
-    SELF(Actor)->vz           = Area_HeightRead(x, work->pos.y.fixed) << 16;
+    SELF(Actor)->vel.z        = Area_HeightRead(x, work->pos.y.fixed) << 16;
 }

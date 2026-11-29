@@ -118,10 +118,10 @@ void                       func_801F9330(Scena07BurstBuffer* buffer);
  * both members matching. */
 static inline void Scene_TurnBurst(s32 step) {
     func_801F9330(D_801FDFC0);
-    if (SELF(Actor)->vx >= 9) {
+    if (SELF(Actor)->vel.x >= 9) {
         D_801FDFC0->angle += step;
     }
-    if (--SELF(Actor)->vx == 0) {
+    if (--SELF(Actor)->vel.x == 0) {
         func_80196070();
     }
 }

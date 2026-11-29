@@ -12,9 +12,11 @@ MATCH void Actor_RockStart(void) {
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->mirror       = 0;
     ACTOR_CLEAR_TINT();
-    work               = SELF(Actor);
-    work->option_flags = 0;
-    setVector(work, 0, 0, 0);
+    work                = SELF(Actor);
+    work->option_flags  = 0;
+    work->vel.x         = 0;
+    work->vel.y         = 0;
+    work->vel.z         = 0;
     work->unk_18        = 0;
     work->unk_1C        = 0;
     work->gravity       = 0;

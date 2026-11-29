@@ -8,8 +8,8 @@ MATCH void func_801F3740(void) {
     Actor* spad2;
 
     spad = SELF(Actor);
-    spad->pos.x.fixed += spad->vx;
-    spad->pos.y.fixed += spad->vy;
+    spad->pos.x.fixed += spad->vel.x;
+    spad->pos.y.fixed += spad->vel.y;
     tuneA = spad->tint.steps.delta.r;
     if (tuneA != -0x80) {
         spad->tint.steps.delta.r = (tuneA - 2);

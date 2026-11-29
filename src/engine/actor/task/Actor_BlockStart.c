@@ -17,8 +17,10 @@ MATCH void Actor_BlockStart(void) {
     other->tint.steps.delta.g       = -0x80;
     SELF(Actor)->tint.steps.delta.b = -0x80;
     work                            = SELF(Actor);
-    setVector(work, 0, 0, 0);
-    work->timer = 0;
+    work->vel.x                     = 0;
+    work->vel.y                     = 0;
+    work->vel.z                     = 0;
+    work->timer                     = 0;
     Actor_BlockClaimCells();
     SELF(Actor)->param.unk_0B = 0U;
     counter                   = SELF(Actor);

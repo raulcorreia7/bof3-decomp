@@ -24,14 +24,14 @@ MATCH void func_801F6E54(void) {
 MATCH void func_801F6E90(void) {
     FallingSpark* spark;
 
-    if ((SELF(Actor)->vx & 0x7) == 0) {
+    if ((SELF(Actor)->vel.x & 0x7) == 0) {
         spark = func_801F8394();
         if (spark != NULL) {
             Scene_InitSpark(spark);
         }
     }
     func_801F85D8();
-    if (--SELF(Actor)->vx == 0) {
+    if (--SELF(Actor)->vel.x == 0) {
         SELF(Actor)->header.step++;
     }
 }
@@ -55,9 +55,9 @@ MATCH void func_801F6F8C(void) {
 }
 
 MATCH void func_801F6FB0(void) {
-    func_801F3C3C(SELF(Actor)->vy);
-    SELF(Actor)->vy += (g_FrameCount & 0xF) == 0;
-    if (SELF(Actor)->vy == 0) {
+    func_801F3C3C(SELF(Actor)->vel.y);
+    SELF(Actor)->vel.y += (g_FrameCount & 0xF) == 0;
+    if (SELF(Actor)->vel.y == 0) {
         Actor_Clear();
     }
 }
@@ -72,18 +72,18 @@ MATCH void func_801F7050(void) {
     u8     i;
 
     /* FAKE: the second pointer reproduces retail's copy of the scratch pointer (move into a2). */
-    work       = SELF(Actor);
-    D_800E4C1E = 0xC0;
-    actor      = work;
-    actor->vz  = 0;
+    work         = SELF(Actor);
+    D_800E4C1E   = 0xC0;
+    actor        = work;
+    actor->vel.z = 0;
     for (i = 0; i < 16; i++) {
-        actor->vz += 8388608;
+        actor->vel.z += 8388608;
         actor->pos.x.fixed += TO_COORD(1);
         actor->pos.y.fixed += 0; /* FAKE: retail reloads and stores y with no change. */
-        actor->pos.z.fixed += actor->vz;
+        actor->pos.z.fixed += actor->vel.z;
     }
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
-    SELF(Actor)->vz = -SELF(Actor)->vz;
+    SELF(Actor)->vel.z = -SELF(Actor)->vel.z;
     SELF(Actor)->header.step++;
 }
 
@@ -92,11 +92,11 @@ MATCH void func_801F70F8(void) {
     Trail_Draw(SCENA07_TRAIL);
     SELF(Actor)->pos.x.fixed -= TO_COORD(1);
     SELF(Actor)->pos.y.fixed += 0; /* FAKE: retail reloads and stores y with no change. */
-    SELF(Actor)->pos.z.fixed += SELF(Actor)->vz;
-    if (SELF(Actor)->vz != 0) {
-        SELF(Actor)->vz += TO_COORD(128);
+    SELF(Actor)->pos.z.fixed += SELF(Actor)->vel.z;
+    if (SELF(Actor)->vel.z != 0) {
+        SELF(Actor)->vel.z += TO_COORD(128);
     }
-    if (SELF(Actor)->pos.x.fixed == SELF(Actor)->vx && SELF(Actor)->pos.y.fixed == SELF(Actor)->vy) {
+    if (SELF(Actor)->pos.x.fixed == SELF(Actor)->vel.x && SELF(Actor)->pos.y.fixed == SELF(Actor)->vel.y) {
         SELF(Actor)->timer = 47;
         SELF(Actor)->header.step++;
     }
@@ -146,7 +146,7 @@ MATCH void func_801F7408(void) {
     }
     func_801F9DA8();
     SELF(Actor)->timer = 0;
-    SELF(Actor)->vx    = 95;
+    SELF(Actor)->vel.x = 95;
     SELF(Actor)->header.step++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
 }
@@ -155,7 +155,7 @@ MATCH void func_801F7480(void) {
     u8  i;
     u8* effect;
 
-    if ((SELF(Actor)->vx & D_801FDD7C[SELF(Actor)->timer]) == 0) {
+    if ((SELF(Actor)->vel.x & D_801FDD7C[SELF(Actor)->timer]) == 0) {
         D_801FDFBC->unk_10 += D_801FDD84[SELF(Actor)->timer];
         for (i = 0; i < D_801FDD84[SELF(Actor)->timer]; i++) {
             effect = func_801F9DD4();
@@ -164,11 +164,11 @@ MATCH void func_801F7480(void) {
             }
         }
     }
-    if ((SELF(Actor)->vx & 0xF) == 0) {
+    if ((SELF(Actor)->vel.x & 0xF) == 0) {
         SELF(Actor)->timer++;
     }
     func_801F9EFC();
-    if (--SELF(Actor)->vx == 0) {
+    if (--SELF(Actor)->vel.x == 0) {
         SELF(Actor)->header.step++;
     }
 }
@@ -199,20 +199,20 @@ MATCH void func_801F7638(void) {
     burst->pos.vz      = SELF(Actor)->pos.z.fixed;
     burst->unk_10      = 0;
     SELF(Actor)->timer = 0;
-    SELF(Actor)->vx    = 95;
+    SELF(Actor)->vel.x = 95;
     SELF(Actor)->header.step++;
 }
 
 MATCH void func_801F76D0(void) {
-    if ((SELF(Actor)->vx & D_801FDD9C[SELF(Actor)->timer]) == 0) {
+    if ((SELF(Actor)->vel.x & D_801FDD9C[SELF(Actor)->timer]) == 0) {
         D_801FDFBC->unk_10 += D_801FDDA4[SELF(Actor)->timer];
     }
-    if ((SELF(Actor)->vx & 0xF) == 0) {
+    if ((SELF(Actor)->vel.x & 0xF) == 0) {
         SELF(Actor)->timer++;
     }
     func_801F97E0(D_801FDFBC);
-    if (--SELF(Actor)->vx == 0) {
-        SELF(Actor)->vx = 0x10;
+    if (--SELF(Actor)->vel.x == 0) {
+        SELF(Actor)->vel.x = 0x10;
         SELF(Actor)->header.step++;
     }
 }
@@ -220,7 +220,7 @@ MATCH void func_801F76D0(void) {
 MATCH void func_801F77AC(void) {
     D_801FDFBC->unk_10 += 4;
     func_801F97E0(D_801FDFBC);
-    if (--SELF(Actor)->vx == 0) {
+    if (--SELF(Actor)->vel.x == 0) {
         SELF(Actor)->header.step += 1;
     }
 }
@@ -250,7 +250,7 @@ MATCH void func_801F78B0(void) {
     buffer->pos.vz           = SELF(Actor)->pos.z.fixed + TO_COORD(0x200);
     buffer->angle            = 0;
     func_801F90F4(MEM_PTR(Scena07BurstBuffer, AREA_WORK + 0x424));
-    SELF(Actor)->vx = 0x28;
+    SELF(Actor)->vel.x = 0x28;
     SELF(Actor)->header.step++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
 }
@@ -270,7 +270,7 @@ MATCH void func_801F7A30(void) {
     func_801F8358();
     work         = SELF(Actor);
     work->unk_06 = 1;
-    work->vx     = 40;
+    work->vel.x  = 40;
     SELF(Actor)->header.step += 1;
 }
 
@@ -278,14 +278,14 @@ MATCH void func_801F7AB0(void) {
     FallingSpark* spark;
 
     func_801F9330(D_801FDFC0);
-    if (SELF(Actor)->vx >= 9) {
+    if (SELF(Actor)->vel.x >= 9) {
         spark = func_801F8394();
-        if (((SELF(Actor)->vx & 3) == 0) && (spark != NULL)) {
+        if (((SELF(Actor)->vel.x & 3) == 0) && (spark != NULL)) {
             func_801F8478(spark);
         }
     }
     func_801F85D8();
-    if (--SELF(Actor)->vx == 0) {
+    if (--SELF(Actor)->vel.x == 0) {
         SELF(Actor)->header.step++;
     }
 }
@@ -318,7 +318,7 @@ MATCH void func_801F7BE0(void) {
     buffer->pos.vz = SELF(Actor)->pos.z.fixed + TO_COORD(0x200);
     buffer->angle  = 0x800;
     func_801F90F4(MEM_PTR(Scena07BurstBuffer, AREA_WORK + 0x424));
-    SELF(Actor)->vx = 0x28;
+    SELF(Actor)->vel.x = 0x28;
     SELF(Actor)->header.step++;
 }
 
@@ -333,14 +333,14 @@ MATCH void func_801F7D28(void) {
 MATCH void func_801F7D6C(void) {
     Scene_PlaceAtLead();
     func_801FA01C();
-    SELF(Actor)->vx = 120;
+    SELF(Actor)->vel.x = 120;
     SELF(Actor)->header.step += 1;
 }
 
 MATCH void func_801F7DDC(void) {
     func_801FA38C();
-    SELF(Actor)->vx = SELF(Actor)->vx - 1;
-    if (SELF(Actor)->vx == 0) {
+    SELF(Actor)->vel.x = SELF(Actor)->vel.x - 1;
+    if (SELF(Actor)->vel.x == 0) {
         Actor_Clear();
     }
 }
@@ -365,9 +365,9 @@ MATCH void func_801F7E68(void) {
 MATCH void func_801F7EF8(void) {
     Trail_Update(SCENA07_TRAIL);
     Trail_Draw(SCENA07_TRAIL);
-    SELF(Actor)->pos.x.fixed += SELF(Actor)->vx;
-    SELF(Actor)->pos.y.fixed += SELF(Actor)->vy;
-    SELF(Actor)->pos.z.fixed += SELF(Actor)->vz;
+    SELF(Actor)->pos.x.fixed += SELF(Actor)->vel.x;
+    SELF(Actor)->pos.y.fixed += SELF(Actor)->vel.y;
+    SELF(Actor)->pos.z.fixed += SELF(Actor)->vel.z;
     if (SELF(Actor)->pos.x.fixed == SELF(Actor)->unk_18 && SELF(Actor)->pos.y.fixed == SELF(Actor)->unk_1C) {
         SELF(Actor)->timer = 47;
         SELF(Actor)->header.step++;

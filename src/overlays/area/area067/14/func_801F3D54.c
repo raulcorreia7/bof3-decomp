@@ -6,7 +6,7 @@ MATCH void func_801F3D54(s16* row) {
     s16             radius;
     s16             y;
 
-    quad   = (AreaRippleQuad*)&SELF(Actor)->vx;
+    quad   = (AreaRippleQuad*)&SELF(Actor)->vel.x;
     angle  = rand() & 0xFC0;
     radius = rand() & 0x38;
     row[0] = quad->x + FIXED_MUL(radius, rcos(angle));

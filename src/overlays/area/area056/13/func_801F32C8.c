@@ -9,7 +9,9 @@ MATCH void func_801F32C8(void) {
     actor                   = SELF(Actor);
     COORD_INT(actor->pos.z) = height + 0x7D0;
     actor->unk_04           = 1;
-    setVector(actor, 0, 0, 0);
-    actor->gravity = -8;
+    actor->vel.x            = 0;
+    actor->vel.y            = 0;
+    actor->vel.z            = 0;
+    actor->gravity          = -8;
     g_GameState->u.field.unk_122 -= 2;
 }

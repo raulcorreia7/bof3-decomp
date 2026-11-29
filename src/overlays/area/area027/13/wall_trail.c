@@ -310,7 +310,7 @@ MATCH void func_801F31CC(void) {
 
     if (SYS_TestFlag(g_Scenario2Flags, 23) != 0) {
         SELF(Actor)->header.step += 1u;
-        SELF(Actor)->vx = 0u;
+        SELF(Actor)->vel.x = 0u;
     }
 
     point[0] = 0xE340u;
@@ -330,21 +330,21 @@ MATCH void func_801F31CC(void) {
 MATCH void func_801F32B0(void) {
     s16 point[3];
 
-    if (SELF(Actor)->vx >= ONE / 4) {
+    if (SELF(Actor)->vel.x >= ONE / 4) {
         SELF(Actor)->header.step += 1u;
     }
-    SELF(Actor)->vx += 32;
+    SELF(Actor)->vel.x += 32;
 
     point[0] = 0xE340u;
     point[1] = 0xE3C0u;
     point[2] = 0;
-    func_801F3480((const Vec3S16*)point, *(s16*)&SELF(Actor)->vx, 0x13500126u);
+    func_801F3480((const Vec3S16*)point, *(s16*)&SELF(Actor)->vel.x, 0x13500126u);
     Area_CellAddPrim(TO_COORD(70) + COORD_HALF, TO_COORD(71) + COORD_HALF, -1, 0x28);
 
     point[0] = 0xE340u;
     point[1] = 0xE4C0u;
     point[2] = 0;
-    func_801F3480((const Vec3S16*)point, (s16)(ONE / 2 - SELF(Actor)->vx), 0x13510125u);
+    func_801F3480((const Vec3S16*)point, (s16)(ONE / 2 - SELF(Actor)->vel.x), 0x13510125u);
     Area_CellAddPrim(TO_COORD(70) + COORD_HALF, TO_COORD(73) + COORD_HALF, -1, 0x28);
 }
 

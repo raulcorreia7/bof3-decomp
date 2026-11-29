@@ -6,10 +6,10 @@ MATCH void func_801F4334(void) {
     s16    y;
 
     task         = SELF(Actor);
-    task->unk_32 = (task->unk_32 - (task->vz / 10000)) & 0xFFD;
+    task->unk_32 = (task->unk_32 - (task->vel.z / 10000)) & 0xFFD;
 
-    SELF(Actor)->vx = rand() & 0x2000;
-    SELF(Actor)->vy = rand() & 0x2000;
+    SELF(Actor)->vel.x = rand() & 0x2000;
+    SELF(Actor)->vel.y = rand() & 0x2000;
 
     if ((SELF(Actor)->screen_x & 0x800) != (SELF(Actor)->unk_32 & 0x800)) {
         if (SELF(Actor)->screen_y >= 0x41) {

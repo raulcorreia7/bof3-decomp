@@ -183,7 +183,7 @@ MATCH void func_801176B8(void) {
     if (timer == 0) {
         task        = SELF(Actor);
         task->timer = 0x40;
-        task->vx    = TO_COORD(32);
+        task->vel.x = TO_COORD(32);
         SELF(Actor)->header.mode += 1;
     }
 }
@@ -195,8 +195,8 @@ MATCH void func_80117768(void) {
         D_801181DC = (AreaSprite*)Area_FindFreeWorkRow();
         if (D_801181DC != 0) {
             func_80117864(D_801181DC);
-            SELF(Actor)->vx -= TO_COORD(1);
-            D_801181DC->normal.vz = SELF(Actor)->vx;
+            SELF(Actor)->vel.x -= TO_COORD(1);
+            D_801181DC->normal.vz = SELF(Actor)->vel.x;
         }
     }
     timer              = SELF(Actor)->timer - 1;

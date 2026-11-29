@@ -22,14 +22,14 @@ MATCH void Area_SetWalkVelocity(void) {
     if ((g_Game.flags & 0x1000) != 0) {
         SELF(Actor)->timer *= 2;
     }
-    SELF(Actor)->vx = g_FacingOffsets[SELF(Actor)->direction].x * rate;
-    high            = g_FacingOffsets[SELF(Actor)->direction].y * rate;
-    SELF(Actor)->vy = high;
-    pos_x           = SELF(Actor)->pos.x.fixed + SELF(Actor)->vx * SELF(Actor)->timer;
-    pos_y           = SELF(Actor)->pos.y.fixed + high * SELF(Actor)->timer;
-    result          = Area_HeightReadStep(pos_x, pos_y, SELF(Actor)->direction);
+    SELF(Actor)->vel.x = g_FacingOffsets[SELF(Actor)->direction].x * rate;
+    high               = g_FacingOffsets[SELF(Actor)->direction].y * rate;
+    SELF(Actor)->vel.y = high;
+    pos_x              = SELF(Actor)->pos.x.fixed + SELF(Actor)->vel.x * SELF(Actor)->timer;
+    pos_y              = SELF(Actor)->pos.y.fixed + high * SELF(Actor)->timer;
+    result             = Area_HeightReadStep(pos_x, pos_y, SELF(Actor)->direction);
     if (SP_REF(volatile u8, 0x0u) != 0) {
         result = Area_HeightRead(pos_x, pos_y);
     }
-    SELF(Actor)->vz = (result - COORD_INT(SELF(Actor)->pos.z)) / SELF(Actor)->timer;
+    SELF(Actor)->vel.z = (result - COORD_INT(SELF(Actor)->pos.z)) / SELF(Actor)->timer;
 }

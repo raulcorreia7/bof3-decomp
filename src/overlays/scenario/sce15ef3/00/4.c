@@ -67,10 +67,12 @@ MATCH void func_801D0EAC(void) {
 }
 
 MATCH void func_801D0EF0(void) {
-    SELF(Actor)->pos.x.fixed = g_Game.members[2].pos.x.fixed;
-    SELF(Actor)->pos.y.fixed = g_Game.members[2].pos.y.fixed;
-    SELF(Actor)->pos.z.fixed = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed));
-    setVector(SELF(Actor), SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->pos.z.fixed);
+    SELF(Actor)->pos.x.fixed        = g_Game.members[2].pos.x.fixed;
+    SELF(Actor)->pos.y.fixed        = g_Game.members[2].pos.y.fixed;
+    SELF(Actor)->pos.z.fixed        = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed));
+    SELF(Actor)->vel.x              = SELF(Actor)->pos.x.fixed;
+    SELF(Actor)->vel.y              = SELF(Actor)->pos.y.fixed;
+    SELF(Actor)->vel.z              = SELF(Actor)->pos.z.fixed;
     SELF(Actor)->tint.steps.delta.r = 0;
     SELF(Actor)->tint.steps.delta.g = -0x80;
     SELF(Actor)->timer              = 0x20;
@@ -82,7 +84,7 @@ MATCH void func_801D0F94(void) {
 
     work = SELF(Actor);
     work->pos.z.fixed += 0x800000;
-    func_801D1D20(&work->pos, &work->vx, work->tint.bytes.rgb.r, work->tint.bytes.rgb.g);
+    func_801D1D20(&work->pos, &work->vel.x, work->tint.bytes.rgb.r, work->tint.bytes.rgb.g);
     if (g_ScriptVars[0] == 0xB) {
         SELF(Actor)->header.mode += 1;
     }

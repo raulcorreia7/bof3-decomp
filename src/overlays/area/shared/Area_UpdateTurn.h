@@ -5,7 +5,7 @@ MATCH void Area_UpdateTurn(void) {
     actor   = SELF(Actor);
     heading = actor->angle.z;
     actor->timer--;
-    actor->angle.z = (heading + actor->vz) & 0xFFF;
+    actor->angle.z = (heading + actor->vel.z) & 0xFFF;
     if (SELF(Actor)->timer == 0) {
         SELF(Actor)->header.mode = 1;
         Area_EndTurn();

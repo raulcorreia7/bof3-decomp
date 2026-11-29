@@ -8,9 +8,9 @@ MATCH void func_801F435C(void) {
         return;
     }
     actor = SELF(Actor);
-    actor->unk_18 += actor->vx;
+    actor->unk_18 += actor->vel.x;
     actor->timer -= 1;
-    actor->unk_1C += actor->vy;
+    actor->unk_1C += actor->vel.y;
     func_801F4798(&SELF(Actor)->pos, &SELF(Actor)->unk_18);
     func_801F4614();
     if (SELF(Actor)->timer == 0) {

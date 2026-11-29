@@ -3,8 +3,8 @@
 MATCH void func_801F2EC8(void) {
     Actor* work = SELF(Actor);
 
-    work->vy += 8192;
-    work->pos.y.fixed += work->vy;
+    work->vel.y += 8192;
+    work->pos.y.fixed += work->vel.y;
     work->angle.x -= 6;
     if (work->angle.x < 8) {
         work->angle.x = 8;

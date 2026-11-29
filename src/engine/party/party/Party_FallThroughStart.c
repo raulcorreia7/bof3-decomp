@@ -5,7 +5,7 @@
 MATCH void Party_FallThroughStart(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
     Area_RequestLinkAtCell(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y));
-    SELF(Actor)->vz = 0;
+    SELF(Actor)->vel.z = 0;
     Script_Request(SELF(Actor)->direction);
     SELF(Actor)->unk_03 = 1;
 }

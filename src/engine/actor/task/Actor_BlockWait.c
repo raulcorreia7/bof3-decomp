@@ -20,14 +20,14 @@ MATCH void Actor_BlockWait(void) {
         }
         if (SELF(Actor)->param.unk_0B != 0) {
             SELF(Actor)->direction = g_Game.members[0].facing;
-            SELF(Actor)->vx        = g_FacingOffsets[SELF(Actor)->direction].x * 2;
-            SELF(Actor)->vy        = g_FacingOffsets[SELF(Actor)->direction].y * 2;
+            SELF(Actor)->vel.x     = g_FacingOffsets[SELF(Actor)->direction].x * 2;
+            SELF(Actor)->vel.y     = g_FacingOffsets[SELF(Actor)->direction].y * 2;
             SELF(Actor)->timer     = 16;
             step                   = SELF(Actor)->timer;
             move_x                 = SELF(Actor)->pos.x.fixed;
             move_y                 = SELF(Actor)->pos.y.fixed;
-            move_x += SELF(Actor)->vx * step;
-            move_y += SELF(Actor)->vy * step;
+            move_x += SELF(Actor)->vel.x * step;
+            move_y += SELF(Actor)->vel.y * step;
             Actor_BlockReleaseCells();
             if (Actor_BlockIsPathBlocked(move_x, move_y) & BYTE_MASK) {
                 copy_dst   = (u8*)BATTLE_SCRIPT_TABLE;

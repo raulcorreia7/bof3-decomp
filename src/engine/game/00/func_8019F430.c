@@ -8,13 +8,13 @@ MATCH void func_8019F430(void) {
     Actor* work;
 
     record = SELF(Actor);
-    step   = record->vy + 0x14000;
+    step   = record->vel.y + 0x14000;
     record->pos.y.fixed += step;
-    record->vy = step;
+    record->vel.y = step;
     if (COORD_INT(record->pos.y) >= 0) {
         record->timer     = 6;
         work              = SELF(Actor);
-        record->vy        = (s32)-record->vy;
+        record->vel.y     = (s32)-record->vel.y;
         work->header.mode = (u8)(work->header.mode + 1);
     }
     slot         = SELF(Actor);

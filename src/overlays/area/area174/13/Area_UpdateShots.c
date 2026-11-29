@@ -20,7 +20,7 @@ MATCH u8 Area_UpdateShots(void) {
             shot->pos.x.fixed += shot->velocity.x;
             shot->pos.y.fixed += shot->velocity.y;
             shot->pos.z.fixed += shot->velocity.z;
-            shot->angle = func_801F3320(&work->pos.x.fixed, &work->vx);
+            shot->angle = func_801F3320(&work->pos.x.fixed, &work->vel.x);
             life        = shot->timer - 1;
             shot->timer = life;
             if (life == 0 || shot->pos.x.fixed >= g_PartyActors[0].pos.x.fixed - TO_COORD(1)) {

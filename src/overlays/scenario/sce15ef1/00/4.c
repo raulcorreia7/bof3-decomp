@@ -93,11 +93,13 @@ MATCH void func_801D0F10(void) {
     func_801D2088();
     func_801D1A60();
     if (g_ScriptVars[0] == 0x14) {
-        origin_x = SELF(Actor)->angle.x;
-        origin_y = SELF(Actor)->angle.y;
-        origin_z = SELF(Actor)->angle.z;
-        mode     = SELF(Actor)->header.mode + 1;
-        setVector(SELF(Actor), 0, 0, 0);
+        origin_x                 = SELF(Actor)->angle.x;
+        origin_y                 = SELF(Actor)->angle.y;
+        origin_z                 = SELF(Actor)->angle.z;
+        mode                     = SELF(Actor)->header.mode + 1;
+        SELF(Actor)->vel.x       = 0;
+        SELF(Actor)->vel.y       = 0;
+        SELF(Actor)->vel.z       = 0;
         SELF(Actor)->unk_18      = origin_x;
         SELF(Actor)->unk_1C      = origin_y;
         SELF(Actor)->gravity     = origin_z;
@@ -133,12 +135,12 @@ MATCH void func_801D106C(void) {
     func_801D1678(&SELF(Actor)->unk_18, &SELF(Actor)->pos.x, 0x40);
 
     work = SELF(Actor);
-    work->vx += work->angle.x;
-    work->vy += work->angle.y;
-    work->vz += work->angle.z;
-    work->unk_18 += work->vx;
-    work->unk_1C += work->vy;
-    work->gravity += work->vz;
+    work->vel.x += work->angle.x;
+    work->vel.y += work->angle.y;
+    work->vel.z += work->angle.z;
+    work->unk_18 += work->vel.x;
+    work->unk_1C += work->vel.y;
+    work->gravity += work->vel.z;
     if (work->unk_18 <= 0x2F7FFF) {
         work->unk_18  = 0x2F8000;
         work->unk_1C  = 0x278000;
@@ -614,8 +616,8 @@ MATCH void func_801D2BA8(void) {
 
     work         = SELF(Actor);
     work->timer  = 20;
-    work->vx     = 0;
-    work->vy     = 0;
+    work->vel.x  = 0;
+    work->vel.y  = 0;
     work->unk_18 = 0;
     work->unk_1C = 0;
     SELF(Actor)->header.mode++;
@@ -629,9 +631,9 @@ MATCH void func_801D2C00(void) {
     work = SELF(Actor);
     work->unk_18 += 0x200;
     work->unk_1C += 0x100;
-    work->vx += work->unk_18;
-    work->vy += work->unk_1C;
-    func_801D36BC(&work->pos.x.fixed, work->vx, work->vy);
+    work->vel.x += work->unk_18;
+    work->vel.y += work->unk_1C;
+    func_801D36BC(&work->pos.x.fixed, work->vel.x, work->vel.y);
     timer              = SELF(Actor)->timer - 1;
     SELF(Actor)->timer = timer;
     if (timer == 0) {
@@ -650,20 +652,20 @@ MATCH void func_801D2C94(void) {
     u8     i;
 
     work         = SELF(Actor);
-    work->vx     = 0;
-    work->vy     = 0;
+    work->vel.x  = 0;
+    work->vel.y  = 0;
     work->unk_18 = 0;
     work->unk_1C = 0;
     actor        = work;
     for (i = 0; i < 20; i++) {
         actor->unk_18 += 0x100;
         actor->unk_1C += 0x200;
-        actor->vx += actor->unk_18;
-        actor->vy += actor->unk_1C;
+        actor->vel.x += actor->unk_18;
+        actor->vel.y += actor->unk_1C;
     }
     arm        = SELF(Actor);
     arm->timer = 20;
-    pairs      = &arm->vx;
+    pairs      = &arm->vel.x;
     pairs[0]   = -pairs[0];
     pairs[1]   = -pairs[1];
     state      = SELF(Actor);
@@ -677,12 +679,12 @@ MATCH void func_801D2D5C(void) {
     u8     timer;
 
     work = SELF(Actor);
-    func_801D36BC(&work->pos.x.fixed, work->vx, work->vy);
+    func_801D36BC(&work->pos.x.fixed, work->vel.x, work->vel.y);
     work2        = SELF(Actor);
     timer        = work2->timer - 1;
     work2->timer = timer;
-    work2->vx += work2->unk_18;
-    work2->vy += work2->unk_1C;
+    work2->vel.x += work2->unk_18;
+    work2->vel.y += work2->unk_1C;
     work2->unk_18 -= 0x100;
     work2->unk_1C -= 0x200;
     if (timer == 0) {

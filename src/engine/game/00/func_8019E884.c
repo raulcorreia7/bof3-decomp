@@ -5,8 +5,8 @@ MATCH void func_8019E884(void) {
     s32    add;
     s16    dist;
 
-    add             = SELF(Actor)->vz + SELF(Actor)->gravity;
-    SELF(Actor)->vz = add;
+    add                = SELF(Actor)->vel.z + SELF(Actor)->gravity;
+    SELF(Actor)->vel.z = add;
     COORD_INT(SELF(Actor)->pos.z) += add;
     Script_AnimStepLoop();
     work = SELF(Actor);

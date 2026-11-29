@@ -38,8 +38,8 @@ MATCH void func_801F518C(void) {
             break;
         case 2:
             func_801F54B0();
-            x = SELF(Actor)->pos.x.fixed + SELF(Actor)->vx * SELF(Actor)->timer;
-            y = SELF(Actor)->pos.y.fixed + SELF(Actor)->vy * SELF(Actor)->timer;
+            x = SELF(Actor)->pos.x.fixed + SELF(Actor)->vel.x * SELF(Actor)->timer;
+            y = SELF(Actor)->pos.y.fixed + SELF(Actor)->vel.y * SELF(Actor)->timer;
             if ((u32)((x >> 24) - 0x10) < 5 && (y >> 24) >= 0x18) {
                 UI_MessageStartArea(MSG_AREA189_ASK_RETURN_BASE_CAMP);
                 *state = GAME_REQUEST_MESSAGE;

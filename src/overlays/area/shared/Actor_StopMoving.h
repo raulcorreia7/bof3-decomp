@@ -7,5 +7,7 @@ MATCH void Actor_StopMoving(void) {
     work                                           = SELF(Actor);
     g_AreaCameraSpeed                              = 0;
     g_AreaCameraHeightDelta                        = 0;
-    setVector(work, 0, 0, 0);
+    work->vel.x                                    = 0;
+    work->vel.y                                    = 0;
+    work->vel.z                                    = 0;
 }

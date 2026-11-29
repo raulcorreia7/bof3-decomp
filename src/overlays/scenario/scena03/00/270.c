@@ -125,7 +125,7 @@ MATCH void func_801F7B10(void) {
     u8     value;
 
     actor = SELF(Actor);
-    ptr   = &actor->vx;
+    ptr   = &actor->vel.x;
     func_801F7FFC((Scena03Quad*)ptr);
     func_801F8170(ptr);
     actor->tint.halves.unk_5E += 1;
@@ -143,7 +143,7 @@ MATCH void func_801F7BB0(void) {
     u8     value;
 
     actor = SELF(Actor);
-    ptr   = &actor->vx;
+    ptr   = &actor->vel.x;
     func_801F7FFC((Scena03Quad*)ptr);
     func_801F8170(ptr);
     actor->script_pc += 4;
@@ -159,7 +159,7 @@ MATCH void func_801F7C50(void) {
     s32* ptr;
     u8   value;
 
-    ptr = &SELF(Actor)->vx;
+    ptr = &SELF(Actor)->vel.x;
     func_801F7FFC((Scena03Quad*)ptr);
     func_801F8170(ptr);
     value              = SELF(Actor)->timer - 1;
@@ -176,7 +176,7 @@ MATCH void func_801F7CE0(void) {
     u8     remaining;
 
     work = SELF(Actor);
-    pos  = &work->vx;
+    pos  = &work->vel.x;
     func_801F7FFC((Scena03Quad*)pos);
     func_801F8170(pos);
     work->frame_cells -= 8;
@@ -194,7 +194,7 @@ MATCH void func_801F7D80(void) {
     s16    script_pc;
 
     work = SELF(Actor);
-    pos  = &work->vx;
+    pos  = &work->vel.x;
     func_801F7FFC((Scena03Quad*)pos);
     func_801F8170(pos);
     script_pc       = work->script_pc - 8;
@@ -225,7 +225,7 @@ MATCH void func_801F7E6C(void) {
     u8             i;
     u8             slot;
 
-    effects = (SpawnedActor**)&SELF(Actor)->vx;
+    effects = (SpawnedActor**)&SELF(Actor)->vel.x;
     for (i = 0; i < 5; i++) {
         slot = Actor_FindFreeSpawned();
         if (slot != GAME_NONE) {
@@ -252,7 +252,7 @@ MATCH void func_801F7F84(void) {
     SpawnedActor** effects; /* the five effect slots spawned at +0x0C */
     u8             i;
 
-    effects = (SpawnedActor**)&SELF(Actor)->vx;
+    effects = (SpawnedActor**)&SELF(Actor)->vel.x;
     for (i = 0; i < 5; i++) {
         if (effects[i]->unk_06 == 0) {
             return;

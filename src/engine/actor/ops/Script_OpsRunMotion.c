@@ -68,9 +68,9 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, const u8* table, u8 value) {
                     s32    den;
 
                     Area_MoveActorRoute(state, value);
-                    work     = SELF(Actor);
-                    den      = work->timer * state->steps;
-                    work->vz = ((s16)((*(table + state->cursor + 3) << 8) | *(table + state->cursor + 4)) - (s16)COORD_INT(work->pos.z)) / den;
+                    work        = SELF(Actor);
+                    den         = work->timer * state->steps;
+                    work->vel.z = ((s16)((*(table + state->cursor + 3) << 8) | *(table + state->cursor + 4)) - (s16)COORD_INT(work->pos.z)) / den;
                     state->flags |= GAME_CURSOR_FLAG_MOVING;
                 } else {
                     s16* counter;
@@ -95,10 +95,10 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, const u8* table, u8 value) {
             SELF(Actor)->timer = *(table + state->cursor + 3);
             if (SELF(Actor)->timer == 0)
                 SELF(Actor)->timer = 1;
-            work     = SELF(Actor);
-            work->vz = ((s16)((*(table + state->cursor + 1) << 8) | *(table + state->cursor + 2)) - (s16)COORD_INT(work->pos.z)) / work->timer;
-            work->vx = 0;
-            work->vy = 0;
+            work        = SELF(Actor);
+            work->vel.z = ((s16)((*(table + state->cursor + 1) << 8) | *(table + state->cursor + 2)) - (s16)COORD_INT(work->pos.z)) / work->timer;
+            work->vel.x = 0;
+            work->vel.y = 0;
             state->cursor += 3;
             break;
         }
@@ -135,7 +135,7 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, const u8* table, u8 value) {
                 }
             }
             work                   = SELF(Actor);
-            work->vz               = 0;
+            work->vel.z            = 0;
             COORD_INT(work->pos.z) = (u16)((*(table + state->cursor + 3) << 8) | *(table + state->cursor + 4));
             state->cursor += 4;
             break;

@@ -7,10 +7,12 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
 MATCH void func_801D0C48(void) {
-    SELF(Actor)->pos.x.fixed = TO_COORD(48) + COORD_HALF;
-    SELF(Actor)->pos.y.fixed = TO_COORD(116);
-    SELF(Actor)->pos.z.fixed = Area_HeightSample(SELF(Actor)->pos.x.fixed, TO_COORD(116)) << 16;
-    setVector(SELF(Actor), 0x308000, 0x718000, 0xFEC00000);
+    SELF(Actor)->pos.x.fixed      = TO_COORD(48) + COORD_HALF;
+    SELF(Actor)->pos.y.fixed      = TO_COORD(116);
+    SELF(Actor)->pos.z.fixed      = Area_HeightSample(SELF(Actor)->pos.x.fixed, TO_COORD(116)) << 16;
+    SELF(Actor)->vel.x            = 0x308000;
+    SELF(Actor)->vel.y            = 0x718000;
+    SELF(Actor)->vel.z            = 0xFEC00000;
     SELF(Actor)->screen_x         = 0;
     SELF(Actor)->tint.bytes.rgb.r = 0;
     SELF(Actor)->timer            = 8;
@@ -22,7 +24,7 @@ MATCH void func_801D0CEC(void) {
 
     work->tint.bytes.rgb.r += 8;
     work->screen_x += 0x10;
-    func_801D1C1C(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vx, SELF(Actor)->tint.bytes.rgb.r);
+    func_801D1C1C(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, SELF(Actor)->tint.bytes.rgb.r);
     GFX_DrawColorFan(&SELF(Actor)->pos.x.fixed, SELF(Actor)->screen_x, 2);
 
     if (TIMER_EXPIRED(SELF(Actor)->timer)) {
@@ -33,7 +35,7 @@ MATCH void func_801D0CEC(void) {
 }
 
 MATCH void func_801D0DB0(void) {
-    func_801D1C1C(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vx, SELF(Actor)->tint.bytes.rgb.r);
+    func_801D1C1C(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, SELF(Actor)->tint.bytes.rgb.r);
     GFX_DrawColorFan(&SELF(Actor)->pos.x.fixed, SELF(Actor)->screen_x, 2);
 
     if (TIMER_EXPIRED(SELF(Actor)->timer)) {
@@ -50,7 +52,7 @@ MATCH void func_801D0E5C(void) {
     } else {
         func_801D1220(0xFF);
     }
-    func_801D1C1C(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vx, SELF(Actor)->tint.bytes.rgb.r);
+    func_801D1C1C(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, SELF(Actor)->tint.bytes.rgb.r);
     GFX_DrawColorFan(&SELF(Actor)->pos.x.fixed, SELF(Actor)->screen_x, 2);
     if (TIMER_EXPIRED(SELF(Actor)->timer)) {
         SELF(Actor)->timer = 4;
@@ -61,7 +63,7 @@ MATCH void func_801D0E5C(void) {
 MATCH void func_801D0F44(void) {
     SELF(Actor)->tint.bytes.rgb.g -= 0x40;
     func_801D1220(SELF(Actor)->tint.bytes.rgb.g);
-    func_801D1C1C(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vx, SELF(Actor)->tint.bytes.rgb.r);
+    func_801D1C1C(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, SELF(Actor)->tint.bytes.rgb.r);
     GFX_DrawColorFan(&SELF(Actor)->pos.x.fixed, SELF(Actor)->screen_x, 2);
     func_801D1914(64);
 
@@ -72,7 +74,7 @@ MATCH void func_801D0F44(void) {
 }
 
 MATCH void func_801D101C(void) {
-    func_801D1C1C(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vx, SELF(Actor)->tint.bytes.rgb.r);
+    func_801D1C1C(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, SELF(Actor)->tint.bytes.rgb.r);
     GFX_DrawColorFan(&SELF(Actor)->pos.x.fixed, SELF(Actor)->screen_x, 2);
     func_801D1914(64);
 
@@ -90,7 +92,7 @@ MATCH void func_801D10C4(void) {
     if ((s8)SELF(Actor)->tint.bytes.rgb.r > 0) {
         SELF(Actor)->tint.bytes.rgb.r -= 8;
     }
-    func_801D1C1C(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vx, SELF(Actor)->tint.bytes.rgb.r);
+    func_801D1C1C(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, SELF(Actor)->tint.bytes.rgb.r);
     GFX_DrawColorFan(&SELF(Actor)->pos.x.fixed, SELF(Actor)->screen_x, 2);
     func_801D1914(64);
 

@@ -15,8 +15,8 @@ MATCH void Party_WalkEnter(void) {
             }
             g_Game.current->u.field.counter.value = 3;
             record                                = (u8*)g_Game.current;
-            SELF(Actor)->vx                       = 0;
-            SELF(Actor)->vy                       = 0;
+            SELF(Actor)->vel.x                    = 0;
+            SELF(Actor)->vel.y                    = 0;
             record[0x12B]                         = 0;
             SELF(Actor)->header.mode              = 1;
             ACTOR_CLEAR_STEP();

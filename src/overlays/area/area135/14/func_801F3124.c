@@ -13,7 +13,7 @@ MATCH void func_801F3124(void) {
     jitter                        = (g_FrameCount & 0xF) << 20;
     SELF(Actor)->tint.bytes.rgb.r = 0;
     height                        = SELF(Actor)->pos.z.fixed - jitter;
-    while (SELF(Actor)->vz < height) {
+    while (SELF(Actor)->vel.z < height) {
         func_801F3308(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, height, 1);
         SELF(Actor)->tint.bytes.rgb.r += 0x2A;
         if (SELF(Actor)->tint.bytes.rgb.r > 0x80) {
@@ -22,7 +22,7 @@ MATCH void func_801F3124(void) {
         height -= TO_COORD(256);
     }
     SELF(Actor)->tint.steps.delta.r = -1;
-    func_801F3308(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->vz, 0);
+    func_801F3308(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->vel.z, 0);
     if (g_ScriptVars[3] == 0xE) {
         SELF(Actor)->header.mode = 1;
     }

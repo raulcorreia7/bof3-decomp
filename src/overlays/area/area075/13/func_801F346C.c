@@ -8,9 +8,9 @@ MATCH void func_801F346C(void) {
         SELF(Actor)->tint.bytes.rgb.r = blue - 8;
         SELF(Actor)->tint.bytes.rgb.g -= 8;
         SELF(Actor)->tint.bytes.rgb.b -= 8;
-        SELF(Actor)->pos.x.fixed += SELF(Actor)->vx;
-        SELF(Actor)->pos.y.fixed += SELF(Actor)->vy;
-        COORD_INT(SELF(Actor)->pos.z) += SELF(Actor)->vz;
+        SELF(Actor)->pos.x.fixed += SELF(Actor)->vel.x;
+        SELF(Actor)->pos.y.fixed += SELF(Actor)->vel.y;
+        COORD_INT(SELF(Actor)->pos.z) += SELF(Actor)->vel.z;
         g_ScriptState->cursor -= 2;
     } else {
         SELF(Actor)->header.flags = 0;

@@ -12,12 +12,12 @@ MATCH void func_801F38DC(void) {
 
     Camera_SetMatrix(camera);
     angle = (u16)SELF(Actor)->gravity;
-    org   = *(VECTOR*)&SELF(Actor)->vx;
+    org   = *(VECTOR*)&SELF(Actor)->vel.x;
     pt[0] = org.vx + (rcos(angle) << 5);
     pt[1] = org.vy + (rsin(angle) << 5);
     pt[2] = org.vz - SELF(AreaRingDepthView)->depth;
-    if (pt[2] < SELF(Actor)->vz) {
-        pt[2] = SELF(Actor)->vz;
+    if (pt[2] < SELF(Actor)->vel.z) {
+        pt[2] = SELF(Actor)->vel.z;
     }
     Camera_ProjectPoint(pt, &a);
     pt[2] = org.vz;
@@ -35,8 +35,8 @@ MATCH void func_801F38DC(void) {
         pt[0] = org.vx + (rcos(angle) << 5);
         pt[1] = org.vy + (rsin(angle) << 5);
         pt[2] = org.vz - SELF(AreaRingDepthView)->depth;
-        if (pt[2] < SELF(Actor)->vz) {
-            pt[2] = SELF(Actor)->vz;
+        if (pt[2] < SELF(Actor)->vel.z) {
+            pt[2] = SELF(Actor)->vel.z;
         }
         Camera_ProjectPoint(pt, &a);
         pt[2] = org.vz;

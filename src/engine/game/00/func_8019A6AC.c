@@ -20,7 +20,7 @@ MATCH void func_8019A6AC(void) {
         Area_AddActor();
     } else {
         if ((work->timer & 0x1) != 0) {
-            work->vy--;
+            work->vel.y--;
         }
         Area_AddGridActor();
     }

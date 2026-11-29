@@ -7,12 +7,12 @@
 MATCH void Actor_ApplyVelocity(void) {
     s32 value;
 
-    value = SELF(Actor)->vx;
+    value = SELF(Actor)->vel.x;
     if (value > 0) {
         SELF(Actor)->pos.x.fixed += value;
     }
     SELF(Actor)->pos.x.fixed &= -0x8000;
-    value = SELF(Actor)->vy;
+    value = SELF(Actor)->vel.y;
     if (value > 0) {
         SELF(Actor)->pos.y.fixed += value;
     }

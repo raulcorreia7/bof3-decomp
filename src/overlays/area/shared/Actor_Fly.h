@@ -16,8 +16,8 @@ MATCH void Actor_Fly(void) {
     }
 
     work = SELF(Actor);
-    work->pos.x.fixed += work->vx;
-    work->pos.y.fixed += work->vy;
+    work->pos.x.fixed += work->vel.x;
+    work->pos.y.fixed += work->vel.y;
     Script_AnimStepLoop();
     Area_AddGridActor();
 }

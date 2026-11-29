@@ -18,8 +18,8 @@ MATCH void func_801F35B0(void) {
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE && g_UIMessageRequest == 0x12 && g_ScenarioState.step == 0xC) {
         task         = SELF(Actor);
         task->timer  = 0;
-        task->vx     = 40960;
-        task->vy     = 45056;
+        task->vel.x  = 40960;
+        task->vel.y  = 45056;
         task->unk_18 = 0;
         task->unk_1C = 0;
         SELF(Actor)->header.mode += 1;

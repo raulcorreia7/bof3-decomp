@@ -34,8 +34,8 @@ loop:
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
     rise                      = step + (order << 3);
-    corners->vx               = x + rise * SELF(Actor)->vx;
-    g_ScratchPadVectors[0].vy = y + rise * SELF(Actor)->vy;
+    corners->vx               = x + rise * SELF(Actor)->vel.x;
+    g_ScratchPadVectors[0].vy = y + rise * SELF(Actor)->vel.y;
     g_ScratchPadVectors[0].vz = height;
     RotTransPers(corners, (long*)D_1F800034, &depth, &flag);
     spread   = step / 16 + 4 + ((i < 4) ? order / 2 : steps * 2);
