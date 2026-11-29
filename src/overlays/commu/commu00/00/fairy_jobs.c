@@ -1,0 +1,265 @@
+#include "commu00_00.h"
+
+#include "overlays/commu/shared/Fairy_CountFairies.h"
+
+/* 60 rows of 9 bytes (0x21C bytes); only the leading byte is read here. */
+
+MATCH void func_801F0320(void) {
+    u8* sum_10;
+    u8* sum_11;
+    s32 i;
+    u8* new_var;
+    u8* new_var2;
+    u8  type;
+    s32 type_10;
+    s32 type_11;
+
+    type_10    = FAIRY_JOB_CLEAR;
+    type_11    = FAIRY_JOB_BUILD;
+    sum_10     = &D_801455C5;
+    sum_11     = sum_10 + 1;
+    *sum_10    = 0;
+    new_var    = sum_10;
+    new_var2   = sum_11;
+    D_801455C6 = 0;
+
+    for (i = 0; i < FAIRY_VILLAGE_COUNT; i++) {
+        if (g_FairyJobs[i].active != 0) {
+            type = g_FairyJobs[i].type;
+            if (type == type_10) {
+                *new_var += D_801F2706[i][0];
+            } else if (type == type_11) {
+                *new_var2 += D_801F2706[i][0];
+            }
+        }
+    }
+}
+
+MATCH void func_801F03D0(void) {
+    u8  caps[3];
+    s32 row;
+    s32 count;
+    s32 i;
+    s32 value;
+    s16 candidate;
+
+    memcpy(caps, D_801EEC08, sizeof(caps));
+
+    for (row = 0; row < 3; row++) {
+        for (count = 2; count >= 0; count--) {
+            D_801F2930[row][count] = 0;
+        }
+    }
+
+    for (row = 0; row < 3; row++) {
+        count = 0;
+        while (count < 3) {
+            value = RANDOM_MASK(0x1F);
+            while (1) {
+                if (caps[row] >= (u8)value) {
+                    break;
+                }
+                value -= RANDOM_MASK(0xF);
+            }
+            candidate = (value & 0xFF) + 0x9B;
+            for (i = 0; i < 3; i++) {
+                if ((u16)candidate == D_801F2930[row][i]) {
+                    break;
+                }
+            }
+            if ((u32)(candidate - 0x9F) < 2 || i < 3) {
+                continue;
+            }
+            D_801F2930[row][count] = candidate;
+            count++;
+        }
+    }
+}
+
+MATCH void Fairy_StartJobs(void) {
+    s32 record;
+    s32 task;
+    u8  type;
+    u8  variant;
+    u16 label;
+    u16 scene;
+    u8* types;
+
+    record = 7;
+    types  = (u8*)D_801F24FC_Data.variant_counter + 7;
+    while (record >= 0) {
+        *types = 0;
+        types--;
+        record--;
+    }
+
+    record = 0;
+    task   = 0;
+    for (; record < FAIRY_VILLAGE_COUNT; record++) {
+        if (g_FairyJobs[record].active == 0) {
+            continue;
+        }
+
+        type = g_FairyJobs[record].type;
+        if (type == FAIRY_JOB_IDLE) {
+            func_801F0BF4(task);
+            func_801F0718(record, task);
+            task++;
+        } else if (type < FAIRY_JOB_HUNT) {
+            Fairy_SpawnWorker(record, task);
+            task++;
+        } else if (type == FAIRY_JOB_CLEAR) {
+            if (g_GameAreaId >= AREA_ID_FAIRY_VILLAGE_182) {
+                label = 0xCD;
+            } else {
+                variant = RANDOM_MASK(0x7);
+                if (variant >= 6) {
+                    variant -= 5;
+                }
+                label = ((variant & BYTE_MASK) + 0xB6);
+            }
+
+            g_Actors[task].unk_7C = label;
+            func_801F0718(record, task);
+            task++;
+        } else if (type == FAIRY_JOB_BUILD) {
+            scene = g_GameAreaId;
+            if (scene == AREA_ID_FAIRY_VILLAGE_DOLPHIN || scene == AREA_ID_FAIRY_VILLAGE_178 || scene == AREA_ID_FAIRY_VILLAGE_181 || scene == AREA_ID_FAIRY_VILLAGE_185) {
+                label = 0xCE;
+            } else {
+                variant = RANDOM_MASK(0x7);
+                if (variant >= 6) {
+                    variant -= 5;
+                }
+                label = ((variant & BYTE_MASK) + 0xBC);
+            }
+
+            g_Actors[task].unk_7C = label;
+            func_801F0718(record, task);
+            task++;
+        }
+    }
+
+    while (task < 20) {
+        g_Actors[task].header.flags = 0;
+        task++;
+    }
+}
+
+/* Shapes the bytes prove: the pair handed to Area_HeightSample is read through the
+ * D_801468BC/D_801468C0 byte views of the slot's packed fields (a
+ * g_Self-relative read emits a materialized base plus zero-displacement
+ * loads instead); variant_state and the distance pair go through the
+ * g_Actors array expression while mode, state, unk_34/36/38/3a/3e,
+ * source_index and resource_id go through the g_Self scratch pointer; the
+ * unk_3A store precedes unk_38 and the unk3E store precedes source_index. No
+ * .rodata table is involved, so the jump-table alignment residual of
+ * Fairy_SpawnWorker cannot apply here. */
+/* Packed coordinate pair of each task slot, reached through its own byte view
+ * (slot stride 0x98, pair at +0x34/+0x38). */
+/* Per-task rows of three bytes; byte 2 is the mode selector and bytes 0-1 seed
+ * the packed coordinate pair. */
+
+MATCH void func_801F0718(u8 source_index, u8 task_index) {
+    s16 distance;
+
+    g_Self              = &g_Actors[task_index];
+    SELF(Actor)->unk_06 = 1;
+
+    if (D_801F2568[task_index][2] != 0) {
+        SELF(Actor)->header.mode    = 0;
+        g_Actors[task_index].unk_78 = 2;
+        SELF(Actor)->header.step    = 1;
+    } else {
+        SELF(Actor)->header.mode    = 6;
+        g_Actors[task_index].unk_78 = 0;
+        ACTOR_CLEAR_STEP();
+    }
+
+    COORD_INT(SELF(Actor)->pos.x)  = D_801F2568[task_index][0];
+    COORD_FRAC(SELF(Actor)->pos.x) = 0;
+    COORD_INT(SELF(Actor)->pos.y)  = D_801F2568[task_index][1];
+    COORD_FRAC(SELF(Actor)->pos.y) = 0;
+    distance                       = Area_HeightSample(g_Actors[task_index & BYTE_MASK].pos.x.fixed, g_Actors[task_index & BYTE_MASK].pos.y.fixed);
+    COORD_INT(SELF(Actor)->pos.z)  = distance;
+    SELF(Actor)->unk_05            = source_index;
+    Area_SceneSelectRecord(D_801F24FC[SELF(Actor)->unk_05 % 6]);
+    Script_DispatchSelector(SELF(Actor)->direction);
+}
+
+/* Variant rows: 8 record indices, 3 variants each, 3 bytes per variant. */
+
+/* func_801F08D8 */
+MATCH void Fairy_SpawnWorker(u8 source_index, u8 task_index) {
+    u8  variant_index;
+    s32 record_index;
+    u8  index;
+    s16 distance;
+    record_index                = g_FairyJobs[source_index].type - 1;
+    index                       = record_index;
+    g_Self                      = &g_Actors[task_index];
+    SELF(Actor)->unk_05         = source_index;
+    SELF(Actor)->header.mode    = 6;
+    g_Actors[task_index].unk_78 = 0;
+    ACTOR_CLEAR_STEP();
+    /* Each pair is written value half first, then the zero half the caller
+     * reads back as one 32-bit coordinate word. */
+    COORD_INT(SELF(Actor)->pos.x)  = D_801F25A4[index][D_801F2928[index]][0];
+    COORD_FRAC(SELF(Actor)->pos.x) = 0;
+    variant_index                  = index;
+    COORD_INT(SELF(Actor)->pos.y)  = D_801F25A4[index][D_801F2928[index]][1];
+    COORD_FRAC(SELF(Actor)->pos.y) = 0;
+    distance                       = Area_HeightSample(*((u32*)(&COORD_FRAC(SELF(Actor)->pos.x))), *((u32*)(&COORD_FRAC(SELF(Actor)->pos.y))));
+    COORD_INT(SELF(Actor)->pos.z)  = distance;
+    SELF(Actor)->direction         = D_801F25A4[variant_index][D_801F2928[variant_index]][2];
+    SELF(Actor)->unk_48            = 0;
+    Area_SceneSelectRecord(D_801F24FC[SELF(Actor)->unk_05 % 6]);
+    Script_DispatchSelector(SELF(Actor)->direction);
+    switch (g_FairyRooms[variant_index * 8]) {
+        case 0:
+            func_801F0BF4(task_index);
+            break;
+
+        case 4:
+            func_801F0C6C(task_index, record_index);
+            break;
+
+        case 5:
+            func_801F0D3C(task_index, record_index);
+            break;
+
+        case 6:
+            func_801F0E1C(task_index, record_index);
+            break;
+
+        case 7:
+            func_801F0EC8(task_index);
+            break;
+
+        case 8:
+            func_801F0F08(source_index, task_index, record_index);
+            break;
+
+        case 9:
+            func_801F0FBC(source_index, task_index, record_index);
+            break;
+
+        case 10:
+            func_801F1064(task_index, record_index);
+            break;
+
+        case 11:
+            func_801F1110(task_index, record_index);
+            break;
+
+        case 12:
+            func_801F1204(task_index, record_index);
+            break;
+
+        case 13:
+            func_801F1254(task_index);
+            break;
+    }
+
+    D_801F2928[(u8)record_index] += 1;
+}
