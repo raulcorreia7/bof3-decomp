@@ -137,7 +137,7 @@ a tree with uncommitted changes fails before any check runs. `BASE_REF` defaults
 | --------------- | --------------------------------------------------------------------------------------- | ---------- |
 | `check`         | an image differs from its retail SHA-1                                                  | disc       |
 | `check-headers` | a public header does not compile alone                                                  | compiler   |
-| `objdiff`       | a unit has no compiled object, or the objdiff project cannot be written (about 30 s)   | disc       |
+| `objdiff`       | a unit has no compiled object, or the objdiff project cannot be written (about 10 s)  | disc       |
 | `check-plain`   | a source does not build as plain C                                                      | compiler   |
 | `check-tree`    | an added line has a register pin, decompiler local, stack name, task offset, m2c macro, raw address, duplicate prototype, wrong header guard or shared body; a prototype differs from its definition without a `sig-kept:` note; a tracked file is game data or over 1 MiB, a relative include or import, a `../` splat row, an old-style (K&R) definition, or an enum member | none |
 | `externs`       | a `.c` file gains an `extern` line                                                      | none       |
@@ -155,7 +155,6 @@ a tree with uncommitted changes fails before any check runs. `BASE_REF` defaults
 | `quality`       | a touched file gains casts, fake helpers, `func_`/`D_` names or pasted bodies           | none       |
 | `order`         | declarations or symbols in a changed file are out of their recorded order               | none       |
 | `message-ids`   | `include/menu/message_ids.h` is stale, or a message id has no line in `include/msg/messages.def` | none       |
-| `subsystems`    | never fails; writes the debt table to `build/subsystems.md`                             | none       |
 
 `check-plain` skips a source whose plain preprocessed text compiled before: the keys are empty files
 under `~/.cache/bof3-cc/plain`, shared like the object cache, so a header change recompiles only the
