@@ -39,7 +39,8 @@ NON_MATCHING s32 func_801EF784(void) {
                             D_80145E44++;
                             continue;
                         }
-                        g_FairyJobs[index].record_state = 3;
+                        g_FairyJobs[index].record_state           = 3;
+                        D_80145E60[g_FairyVillageUpdateCount * 2] = 2;
                     } else {
                         roll = rand() & 0x7F;
                         if (roll > 100) {
@@ -50,8 +51,8 @@ NON_MATCHING s32 func_801EF784(void) {
                         } else {
                             g_FairyJobs[index].record_state = 2;
                         }
+                        D_80145E60[g_FairyVillageUpdateCount * 2] = 2;
                     }
-                    D_80145E60[g_FairyVillageUpdateCount * 2] = 2;
                     D_80145E61[g_FairyVillageUpdateCount * 2] = index;
                     g_FairyVillageUpdateCount++;
                 }
