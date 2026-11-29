@@ -8,7 +8,7 @@ MATCH void Boss_RunMode(void) {
 
 /* func_800C1848 */
 MATCH void Boss_InitEnemyScript(void) {
-    Boss_StartEnemyScript(D_800C1F9C, func_800C19C8, D_800C1FAC);
+    Boss_StartEnemyScript(D_800C1F9C, Boss_EnemyScriptMode, D_800C1FAC);
 }
 
 /* func_800C18A0 */
@@ -37,7 +37,8 @@ MATCH void func_800C191C(void) {
     }
 }
 
-MATCH void func_800C19C8(s32 mode) {
+/* func_800C19C8 */
+MATCH void Boss_EnemyScriptMode(s32 mode) {
     D_800C1FF4[(u8)mode]();
 }
 
@@ -72,17 +73,17 @@ MATCH void func_800C1AA0(void) {
 }
 
 /* func_800C1AA8 */
-MATCH void Boss_RunMode2(void) {
+MATCH void Boss_RunModeEnemy2(void) {
     SYS_DISPATCH_TASK(D_800C2000, 1, g_Self);
 }
 
 /* func_800C1AEC */
-MATCH void Boss_InitEnemyScript2(void) {
-    Boss_StartEnemyScript(D_800C1F9C, Boss_EnemyScriptMode, D_800C1FAC);
+MATCH void Boss_InitEnemyScriptEnemy2(void) {
+    Boss_StartEnemyScript(D_800C1F9C, Boss_EnemyScriptModeEnemy2, D_800C1FAC);
 }
 
 /* func_800C1B44 */
-MATCH void Boss_RunStep2(void) {
+MATCH void Boss_RunStepEnemy2(void) {
     SYS_DISPATCH_TASK(D_800C2030, 2, g_Self);
 }
 
@@ -91,7 +92,7 @@ MATCH void Boss_EndDefeat(void) {
 }
 
 /* func_800C1C08 */
-MATCH void Boss_EnemyScriptMode(s32 mode) {
+MATCH void Boss_EnemyScriptModeEnemy2(s32 mode) {
     D_800C2048[(u8)mode]();
 }
 
@@ -108,17 +109,17 @@ MATCH void Boss_DoNothing_800C1C50(void) {
 }
 
 /* func_800C1C58 */
-MATCH void Boss_RunMode3(void) {
+MATCH void Boss_RunModeEnemy3(void) {
     SYS_DISPATCH_TASK(D_800C2054, 1, g_Self);
 }
 
 /* func_800C1C9C */
-MATCH void Boss_InitEnemyAction(void) {
-    Boss_StartEnemyScriptAction(D_800C1F9C, Boss_EnemyScriptMode2, D_800C1FB4);
+MATCH void Boss_InitEnemyActionEnemy3(void) {
+    Boss_StartEnemyScriptAction(D_800C1F9C, Boss_EnemyScriptModeEnemy3, D_800C1FB4);
 }
 
 /* func_800C1D00 */
-MATCH void Boss_EnemyScriptMode2(s32 mode) {
+MATCH void Boss_EnemyScriptModeEnemy3(s32 mode) {
     D_800C2084[(u8)mode]();
 }
 

@@ -1,0 +1,85 @@
+/* area157: code that recurs in other area overlays. */
+#include "area157_13.h"
+
+MATCH void func_801F3440(void) {
+    SYS_DISPATCH_BYTE(D_801F3924, SELF(Actor)->header.step);
+}
+
+#include "overlays/area/shared/func_801F2C48.h"
+
+MATCH void func_801F3484(void) {
+    AREA_START_ENTRY_CELL(D_801F3924, 256, -2);
+}
+
+MATCH void func_801F35E0(void) {
+    if (SELF(Actor)->direction != FACING_UP_LEFT) {
+        if (abs(g_Game.members[0].pos.y.fixed - ((((s32)COORD_INT(SELF(Actor)->pos.y) - 2) << 16) | 0x8000)) <= COORD_HALF) {
+            if (abs(g_Game.members[0].pos.x.fixed - ((s32)COORD_INT(SELF(Actor)->pos.x) << 16)) <= TO_COORD(1) ||
+                abs(g_Game.members[0].pos.x.fixed - (((s32)COORD_INT(SELF(Actor)->pos.x) + 1) << 16)) <= TO_COORD(1)) {
+                if (g_GameStateIndex == 0) {
+                    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
+                }
+                SELF(Actor)->header.step++;
+            }
+        }
+    } else {
+        if (abs(g_Game.members[0].pos.x.fixed - ((((s32)COORD_INT(SELF(Actor)->pos.x) - 2) << 16) | 0x8000)) <= COORD_HALF) {
+            if (abs(g_Game.members[0].pos.y.fixed - ((s32)COORD_INT(SELF(Actor)->pos.y) << 16)) <= TO_COORD(1) ||
+                abs(g_Game.members[0].pos.y.fixed - (((s32)COORD_INT(SELF(Actor)->pos.y) + 1) << 16)) <= TO_COORD(1)) {
+                if (g_GameStateIndex == 0) {
+                    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
+                }
+                SELF(Actor)->header.step++;
+            }
+        }
+    }
+}
+
+MATCH void func_801F3718(void) {
+    SELF(Actor)->screen_y += 0x20;
+    if (SELF(Actor)->screen_y >= 0x100) {
+        SELF(Actor)->header.step++;
+    }
+}
+
+MATCH void func_801F3760(void) {
+    Actor* work;
+
+    work = SELF(Actor);
+    if (work->direction != FACING_UP_LEFT) {
+        if (abs(g_Game.members[0].pos.y.fixed - ((((s32)COORD_INT(work->pos.y) - 2) << 16) | 0x8000)) > COORD_HALF) {
+            goto advance;
+        }
+        if (abs(g_Game.members[0].pos.x.fixed - TO_COORD(COORD_INT(work->pos.x))) <= TO_COORD(2)) {
+            return;
+        }
+        if (abs(g_Game.members[0].pos.x.fixed - TO_COORD(COORD_INT(work->pos.x) + 1)) <= TO_COORD(2)) {
+            return;
+        }
+    } else {
+        if (abs(g_Game.members[0].pos.x.fixed - ((((s32)COORD_INT(work->pos.x) - 2) << 16) | 0x8000)) > COORD_HALF) {
+            goto advance;
+        }
+        if (abs(g_Game.members[0].pos.y.fixed - TO_COORD(COORD_INT(work->pos.y))) <= TO_COORD(2)) {
+            return;
+        }
+        if (abs(g_Game.members[0].pos.y.fixed - TO_COORD(COORD_INT(work->pos.y) + 1)) <= TO_COORD(2)) {
+            return;
+        }
+    }
+advance:
+    work->header.step++;
+}
+
+MATCH void func_801F3864(void) {
+    Actor* work;
+
+    work = SELF(Actor);
+    work->screen_y -= 0x20;
+    if (work->screen_y <= 0) {
+        if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
+        }
+        SELF(Actor)->header.step = 1;
+    }
+}

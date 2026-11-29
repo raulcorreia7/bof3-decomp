@@ -8,7 +8,7 @@ MATCH void Boss_RunMode(void) {
 
 /* func_800C1854 */
 MATCH void Boss_InitEnemyAction(void) {
-    Boss_StartEnemyScriptAction(D_800C1F3C, func_800C1984, D_800C1F48);
+    Boss_StartEnemyScriptAction(D_800C1F3C, Boss_EnemyScriptMode, D_800C1F48);
 }
 
 /* func_800C18B8 */
@@ -27,7 +27,8 @@ MATCH void func_800C18FC(void) {
     SELF(Actor)->unk_03      = 0;
 }
 
-MATCH void func_800C1984(s32 mode) {
+/* func_800C1984 */
+MATCH void Boss_EnemyScriptMode(s32 mode) {
     D_800C1F98[(u8)mode]();
 }
 
@@ -95,7 +96,7 @@ MATCH void Boss_EndBattle(void) {
 }
 
 /* func_800C1D54 */
-MATCH void Boss_RunMode2(void) {
+MATCH void Boss_RunModeEnemy2(void) {
     SYS_DISPATCH_TASK(D_800C1FA4, 1, g_Self);
 }
 

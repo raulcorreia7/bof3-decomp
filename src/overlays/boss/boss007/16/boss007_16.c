@@ -28,7 +28,7 @@ MATCH void Boss_DoNothing_800C1904(void) {
 }
 
 /* func_800C190C */
-MATCH void Boss_RunMode2(void) {
+MATCH void Boss_RunModeEnemy2(void) {
     SYS_DISPATCH_TASK(D_800C1DDC, 1, g_Self);
 }
 
@@ -36,14 +36,14 @@ MATCH void func_800C1950(void) {
     EnemyBattler* work;
 
     work = g_BattleCurrentEnemy;
-    EnemyBattler_SetScript(work, D_800C1D84, Boss_EnemyScriptMode2, D_800C1D98);
+    EnemyBattler_SetScript(work, D_800C1D84, Boss_EnemyScriptModeEnemy2, D_800C1D98);
     SELF(Actor)->direction = FACING_UP_LEFT;
     ACTOR_SET_MODE(2);
     Script_AnimStepLoop();
 }
 
 /* func_800C19B4 */
-MATCH void Boss_EnemyScriptMode2(s32 mode) {
+MATCH void Boss_EnemyScriptModeEnemy2(s32 mode) {
     D_800C1E0C[(u8)mode]();
 }
 

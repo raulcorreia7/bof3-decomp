@@ -17,4 +17,7 @@ extern Callback D_800C2198[];
 extern Callback D_800C21A4[];
 extern Callback D_800C21AC[];
 
+/* func_800C1AF0 */
+void Boss_EnemyScriptMode(s32 mode);
+
 #endif

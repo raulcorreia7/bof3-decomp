@@ -4,14 +4,14 @@ Boss_RunMode = { addr = 0x800C181C, type = "func", source = "body runs the table
 Boss_InitEnemyAction = { addr = 0x800C1860, type = "func", source = "body is Boss_StartEnemyScriptAction: the enemy script plus its own action mode" }
 Boss_EnemyScriptMode = { addr = 0x800C18C4, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_DoNothing = { addr = 0x800C1904, type = "func", source = "empty body" }
-Boss_RunMode2 = { addr = 0x800C1950, type = "func", source = "body runs the table the task mode byte selects" }
-Boss_InitEnemyAction2 = { addr = 0x800C1994, type = "func", source = "body is Boss_StartEnemyScriptAction: the enemy script plus its own action mode" }
-Boss_EnemyScriptMode2 = { addr = 0x800C19F8, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
+Boss_RunModeEnemy2 = { addr = 0x800C1950, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
+Boss_InitEnemyActionEnemy2 = { addr = 0x800C1994, type = "func", source = "body is Boss_StartEnemyScriptAction: the enemy script plus its own action mode" }
+Boss_EnemyScriptModeEnemy2 = { addr = 0x800C19F8, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_DoNothing_800C1A44 = { addr = 0x800C1A44, type = "func", source = "empty body" }
 Boss_DoNothing_800C1A4C = { addr = 0x800C1A4C, type = "func", source = "empty body" }
-Boss_RunMode3 = { addr = 0x800C1A54, type = "func", source = "body runs the table the task mode byte selects" }
-Boss_InitEnemyAction3 = { addr = 0x800C1A98, type = "func", source = "body is Boss_StartEnemyScriptAction: the enemy script plus its own action mode" }
-Boss_EnemyScriptMode3 = { addr = 0x800C1AFC, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
+Boss_RunModeEnemy3 = { addr = 0x800C1A54, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 3, numbered by the image's run-mode routines in address order" }
+Boss_InitEnemyActionEnemy3 = { addr = 0x800C1A98, type = "func", source = "body is Boss_StartEnemyScriptAction: the enemy script plus its own action mode" }
+Boss_EnemyScriptModeEnemy3 = { addr = 0x800C1AFC, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_DoNothing_800C1B34 = { addr = 0x800C1B34, type = "func", source = "empty body" }
 Boss_DoNothing_800C1B3C = { addr = 0x800C1B3C, type = "func", source = "empty body" }
 Boss_DoNothing_800C1B44 = { addr = 0x800C1B44, type = "func", source = "empty body" }

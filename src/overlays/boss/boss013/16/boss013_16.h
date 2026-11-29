@@ -39,6 +39,6 @@ void func_800C18FC(s32 mode);
 void Boss_EnemyScriptMode(s32 mode);
 
 /* func_800C1E58 */
-void Boss_EnemyScriptMode2(s32 mode);
+void Boss_EnemyScriptModeEnemy2(s32 mode);
 
 #endif

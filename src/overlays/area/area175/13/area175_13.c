@@ -1,0 +1,34 @@
+/* area175: the overlay's own code, ahead of the first recurring or proven edge. */
+#include "area175_13.h"
+
+MATCH void func_801F2C18(void) {
+    SYS_DISPATCH_BYTE(D_801F45EC, SELF(Actor)->header.mode);
+}
+
+MATCH void func_801F2C5C(void) {
+    u8* spin;
+    s32 i;
+
+    spin = (u8*)AREA_WORK;
+    i    = 0;
+    do {
+        Area_InitSpin(spin);
+        i += 1;
+        spin += 0x2C;
+    } while ((i & BYTE_MASK) < 0x20U);
+    SELF(Actor)->timer = 0;
+    SELF(Actor)->header.mode += 1;
+}
+
+#include "overlays/area/shared/Area_UpdateSpin.h"
+
+/* func_801F2E0C */
+MATCH void Area_ClearActor(void) {
+    Actor_Clear();
+}
+
+#include "shared/Area_DrawSpinTriangle.h"
+
+MATCH void Area_DrawSpinTriangle(const SpinEffect* spin) {
+    Area_DrawSpinTriangleOn(spin, 1);
+}

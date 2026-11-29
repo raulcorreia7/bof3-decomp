@@ -1,0 +1,302 @@
+/* area168: code that recurs in other area overlays. */
+#include "area168_13.h"
+
+/* func_801F3D6C */
+MATCH void Area_MainHallPanelRun(void) {
+    SYS_DISPATCH_BYTE(D_801F4B2C + 0x74, SELF(Actor)->header.step);
+}
+
+/* func_801F3DB0 */
+MATCH void Area_MainHallPanelStart(void) {
+    Actor* scratch;
+    Actor* work;
+
+    scratch            = SELF(Actor);
+    scratch->direction = FACING_UP;
+    /* FAKE: retail splits the re-read across the copy so the row stays in
+     * one register. */
+    work               = SELF(Actor);
+    scratch            = work;
+    scratch->header.step++;
+    COORD_INT(scratch->pos.z) = 0;
+    scratch->gravity          = 0x28709126;
+    scratch->screen_y         = 0;
+    func_801F4158_area168(0, 1);
+    func_801F4158_area168(1, 2);
+}
+
+/* func_801F3E18 */
+MATCH void Area_MainHallPanelWaitParty(void) {
+    bool found;
+    s32  i;
+
+    found = false;
+    for (i = 0; i < 3; i++) {
+        if (g_Game.members[i].header.flags == 0) {
+            continue;
+        }
+        if (abs(g_Game.members[i].pos.y.fixed - ((s32)COORD_INT(SELF(Actor)->pos.y) << 16)) > TO_COORD_HALF(1)) {
+            continue;
+        }
+        if (abs(g_Game.members[i].pos.x.fixed - ((s32)COORD_INT(SELF(Actor)->pos.x) << 16)) <= TO_COORD(1) ||
+            abs(g_Game.members[i].pos.x.fixed - (((s32)COORD_INT(SELF(Actor)->pos.x) + 1) << 16)) <= TO_COORD(1)) {
+            found = true;
+        }
+    }
+    if (found) {
+        if (g_GameStateIndex == 0) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
+        }
+        SELF(Actor)->header.step += 1;
+    }
+    func_801F4158_area168(0, 1);
+    func_801F4158_area168(1, 2);
+}
+
+/* func_801F3F54 */
+MATCH void Area_MainHallPanelOpen(void) {
+    Actor* scratch;
+
+    scratch = SELF(Actor);
+    scratch->screen_y += 0x10;
+    if (scratch->screen_y >= 0x80) {
+        scratch->header.step++;
+    }
+    func_801F4158_area168(0, 0);
+    func_801F4158_area168(1, 3);
+}
+
+/* func_801F3FBC */
+MATCH void Area_MainHallPanelWaitClear(void) {
+    bool found;
+    s32  i;
+
+    found = false;
+    for (i = 0; i < 3; i++) {
+        if (g_Game.members[i].header.flags == 0) {
+            continue;
+        }
+        if (abs(g_Game.members[i].pos.y.fixed - ((s32)COORD_INT(SELF(Actor)->pos.y) << 16)) > TO_COORD_HALF(2)) {
+            continue;
+        }
+        if (abs(g_Game.members[i].pos.x.fixed - ((s32)COORD_INT(SELF(Actor)->pos.x) << 16)) <= TO_COORD(2) ||
+            abs(g_Game.members[i].pos.x.fixed - (((s32)COORD_INT(SELF(Actor)->pos.x) + 1) << 16)) <= TO_COORD(2)) {
+            found = true;
+        }
+    }
+    if (!found) {
+        SELF(Actor)->header.step += 1;
+    }
+    func_801F4158_area168(0, 0);
+    func_801F4158_area168(1, 3);
+}
+
+/* func_801F40D8 */
+MATCH void Area_MainHallPanelClose(void) {
+    Actor* scratch;
+
+    scratch = SELF(Actor);
+    scratch->screen_y -= 0x10;
+    if (scratch->screen_y <= 0) {
+        if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
+        }
+        scratch              = SELF(Actor);
+        scratch->header.step = 1;
+    }
+    func_801F4158_area168(0, 1);
+    func_801F4158_area168(1, 2);
+}
+
+MATCH void func_801F4158_area168(s32 index, s32 row) {
+    POLY_FT4* prim;
+    long      depth;
+    long      flag;
+    s32       y;
+    s32       x;
+    s32       y1;
+    s32       x1;
+    s16       h;
+    s32       layer;
+
+    layer                     = row; /* row arrives as the draw layer and is then reused */
+    h                         = SELF(Actor)->screen_y * (s8)D_801F4BB4[index] + 0x40;
+    row                       = index - 0x80;
+    g_ScratchPadVectors[0].vx = g_ScratchPadVectors[2].vx = ((FIX_INT(SELF(Actor)->pos.x.fixed) + row) << 7) - h;
+    h                                                     = SELF(Actor)->screen_y * (s8)D_801F4BB4[index] - 0x40;
+    g_ScratchPadVectors[1].vx = g_ScratchPadVectors[3].vx = ((FIX_INT(SELF(Actor)->pos.x.fixed) + row) << 7) - h;
+    g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy = (FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7;
+
+    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), 0);
+    Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (s8)layer, sizeof(DR_MODE));
+    x                         = (g_ScratchPadVectors[0].vx + 0x4000) << 9;
+    y                         = (g_ScratchPadVectors[0].vy + 0x4000) << 9;
+    g_ScratchPadVectors[0].vz = -Area_HeightSample(x, y) / 2 - LOHU(SELF(Actor)->pos.z.part.integer) - 0x180;
+    g_ScratchPadVectors[2].vz = -Area_HeightSample(x, y) / 2 - LOHU(SELF(Actor)->pos.z.part.integer);
+    x1                        = (g_ScratchPadVectors[1].vx + 0x4000) << 9;
+    y1                        = (g_ScratchPadVectors[1].vy + 0x4000) << 9;
+    g_ScratchPadVectors[1].vz = -Area_HeightSample(x1, y1) / 2 - LOHU(SELF(Actor)->pos.z.part.integer) - 0x180;
+    g_ScratchPadVectors[3].vz = -Area_HeightSample(x1, y1) / 2 - LOHU(SELF(Actor)->pos.z.part.integer);
+    prim                      = (POLY_FT4*)g_GfxPrimCursor;
+    SetPolyFT4(prim);
+    SetShadeTex(prim, 0);
+    RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth,
+                  &flag);
+    Area_ApplyTileToQuad(SELF(Actor)->gravity + index, prim, 1);
+    Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (s8)layer, sizeof(POLY_FT4));
+}
+
+/* func_801F44B0 */
+MATCH void Area_MainHallCondLiftRun(void) {
+    SYS_DISPATCH_BYTE(D_801F4B2C + 0x8C, SELF(Actor)->header.step);
+}
+
+/* func_801F44F4 */
+MATCH void Area_MainHallCondLiftPlace(void) {
+    s32  entry;
+    s32  pair;
+    s32  quad;
+    s32* code;
+
+    entry                  = SELF(Actor)->pos.x.part.integer;
+    pair                   = entry * 2;
+    SELF(Actor)->direction = SELF(Actor)->pos.y.part.integer == 0;
+
+    SELF(Actor)->pos.x.part.integer = AREA168_ENTRY_TABLE(u8, 0x50, pair);
+    SELF(Actor)->pos.y.part.integer = AREA168_ENTRY_TABLE(u8, 0x51, pair);
+    SELF(Actor)->pos.z.part.integer = -Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) / 2 - AREA168_ENTRY_TABLE(u16, 0x30, pair);
+    quad                            = entry * 4;
+    SELF(Actor)->gravity            = AREA168_ENTRY_TABLE(s32, 0x3C, quad);
+    SELF(Actor)->screen_y           = 0;
+    SELF(Actor)->param.unk_0B       = AREA168_ENTRY_TABLE(s32, 0x9C, quad);
+
+    code = &AREA168_ENTRY_TABLE(s32, 0xB0, quad);
+    func_801A4BC0(SELF(Actor)->pos.x.part.integer, SELF(Actor)->pos.y.part.integer, *code);
+    func_801A4BC0(SELF(Actor)->pos.x.part.integer, SELF(Actor)->pos.y.part.integer + 1, *code);
+    SELF(Actor)->header.step += 1;
+    Area_Update();
+}
+
+/* func_801F4634 */
+MATCH void Area_MainHallCondLiftWait(void) {
+    u8* state;
+
+    if (g_AreaSceneMode & SELF(Actor)->param.unk_0B) {
+        state = &g_GameStateIndex;
+        if (*state != 2) {
+            func_801A4BC0(SELF(Actor)->pos.x.part.integer, SELF(Actor)->pos.y.part.integer, 0xA1);
+            func_801A4BC0(SELF(Actor)->pos.x.part.integer, SELF(Actor)->pos.y.part.integer + 1, 0xA1);
+            if (*state == 0) {
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
+            }
+            SELF(Actor)->header.step++;
+        }
+    }
+    Area_Update();
+}
+
+MATCH void func_801F46F8(void) {
+    u16 message;
+
+    AREA168_TEST_KEY_CARD();
+}
+
+MATCH void func_801F4764(void) {
+    Actor* record;
+
+    MESSAGE_REQUEST_CLEAR();
+    if (g_UIMessageChoice == 3) {
+        Scene_StartEvent(SCENE_EVENT_INN, 0x5);
+        g_SceneEventState.selection = 0xFF;
+    }
+    record         = (u8*)g_ScriptWorkRecord;
+    record->unk_18 = D_801F4F94[g_UIMessageChoice * 2];
+    /* FAKE: retail reloads the selection byte after the 0x18 store. */
+    FAKE_BARRIER();
+    record->unk_1C = D_801F4F95[g_UIMessageChoice * 2];
+}
+
+#include "overlays/area/shared/UI_MessageClearRequest.h"
+
+MATCH void func_801F4848(void) {
+    u16 message;
+
+    AREA168_TEST_KEY_CARD();
+}
+
+MATCH s32 func_801F48B4(void) {
+    u16 message;
+
+    if (g_UIMessageChoice == 0) {
+        if (Item_VitalHas(VITAL_ITEM_CARD_KEY_B) != 0) {
+            g_UIMessageRequest = AREA168_MESSAGE_ID_CHECK_PASSED;
+            g_AreaSceneMode |= 2;
+            return;
+        }
+        message = AREA168_MESSAGE_ID_CHECK_FAILED;
+    } else {
+        message = MESSAGE_NONE;
+    }
+    g_UIMessageRequest = message;
+}
+
+/* Draft matches; adjacent scene globals need a shared type. */
+MATCH void func_801F4920(void) {
+    MESSAGE_REQUEST_CLEAR();
+    if (g_UIMessageChoice == 0) {
+        SYS_SetFlag(g_SceneEventFlags, 143U);
+        Scene_StartEvent(0x3B, 0);
+    }
+}
+
+/* func_801F4980 */
+MATCH void Area_StartEvent3BStepA(void) {
+    MESSAGE_REQUEST_CLEAR();
+    if (MENU_SELECTION_IDLE()) {
+        Scene_StartEvent(0x3B, 0xA);
+    }
+}
+
+MATCH void func_801F49D4(void) {
+    if (g_UIMessageChoice == 0) {
+        g_UIMessageRequest = MSG_AREA168_NAVIGATOR_EXPLAIN;
+    } else if (g_UIMessageChoice == 1) {
+        g_UIMessageRequest = MSG_AREA168_NAVIGATOR_ALREADY_HAVE;
+    } else {
+        g_UIMessageRequest = MSG_AREA168_020;
+    }
+}
+
+MATCH void func_801F4A0C(void) {
+    switch (g_SceneEventState.step) {
+        case 0:
+            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+                g_SceneEventState.step = 1;
+            }
+            break;
+        case 1:
+            Game_RequestAreaChange(AREA_ID_MYRIA_STATION_WORKERS, 0xB0000, 0x698000, 0x89);
+            g_SceneEventState.mode = SCENE_EVENT_NONE;
+            g_SceneEventState.step = 0;
+            break;
+        case 10:
+            Area_ScrollStartRoute(0);
+            g_SceneEventState.step = 11;
+            break;
+        case 11:
+            if (g_ScriptVars[0] == 1) {
+                SND_SEPlay(0x204);
+                SYS_SetFlag(g_SceneEventFlags, 145);
+                g_SceneEventState.step = 12;
+            }
+            break;
+        case 12:
+            if (g_ScriptVars[0] == 2) {
+                Game_ClearScriptActive();
+                g_ScriptVars[0]        = 0;
+                g_SceneEventState.mode = SCENE_EVENT_NONE;
+                g_SceneEventState.step = 0;
+            }
+            break;
+    }
+}

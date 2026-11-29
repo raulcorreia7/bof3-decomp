@@ -7,7 +7,7 @@ MATCH void Boss_RunMode(void) {
 
 /* func_800C18A4 */
 MATCH void Boss_InitEnemyScript(void) {
-    Boss_StartEnemyScript(D_800C2720, func_800C1BBC, D_800C2738);
+    Boss_StartEnemyScript(D_800C2720, Boss_EnemyScriptMode, D_800C2738);
 }
 
 MATCH void func_800C18FC(void) {
@@ -59,7 +59,8 @@ MATCH void func_800C1B9C(void) {
     Script_AnimStepLoop();
 }
 
-MATCH void func_800C1BBC(s32 mode) {
+/* func_800C1BBC */
+MATCH void Boss_EnemyScriptMode(s32 mode) {
     D_800C2794[(u8)mode]();
 }
 
