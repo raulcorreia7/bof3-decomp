@@ -78,18 +78,11 @@ typedef struct Area140Trigger {
 
 ASSERT_SIZE(Area140Trigger, 0x06);
 
-/* The cell a party member's projected position must not touch. */
-typedef struct Area140Cell {
-    u16 x;
-    u16 y;
-} Area140Cell;
-
-ASSERT_SIZE(Area140Cell, 0x04);
-
 /* The trigger cell count func_801F4380 walks. */
 #define AREA140_TRIGGER_COUNT 8
 
 extern Area140Trigger D_801F4A84[AREA140_TRIGGER_COUNT];
-extern Area140Cell    D_801F4AB4[];
+/* The cells a party member's projected position must not touch. */
+extern Pos2u          D_801F4AB4[];
 
 #endif

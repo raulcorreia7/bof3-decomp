@@ -5,7 +5,7 @@
  */
 /* func_80159A20 */
 MATCH void UI_MessageUpdatePresetPanel(void) {
-    struct MenuPanelStepRoutines table;
+    struct StepRoutines5 table;
 
     table = g_UIMessagePresetStepRoutines;
     table.steps[g_UIPanelCurrent->state]();
