@@ -1,3 +1,4 @@
+/* scena16: one source file; the bytes show no boundary inside this image. */
 #include "scena16_00.h"
 #include "area/map.h"
 

@@ -1,3 +1,4 @@
+/* scena19: one source file; the bytes show no boundary inside this image. */
 #include "scena19_00.h"
 
 #if BOF3_USE_ASM

@@ -1,3 +1,4 @@
+/* sce15ef3: one source file; the bytes show no boundary inside this image. */
 #include "sce15ef3_00.h"
 
 #if BOF3_USE_ASM
