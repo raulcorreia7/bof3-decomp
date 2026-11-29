@@ -1,0 +1,213 @@
+/* area188: the overlay's own code, ahead of the first recurring or proven edge. */
+#include "area188_13.h"
+
+/* func_801F2C3C */
+MATCH void Area_BlackShipDrawShadeSub(void) {
+    POLY_G4* prim;
+
+    AREA_DRAW_DIM_QUAD(2, 0);
+}
+
+/* func_801F2D18 */
+MATCH void Area_BlackShipDrawShadeSubUntilCue(void) {
+    POLY_G4* prim;
+
+    AREA_DRAW_DIM_QUAD(2, 0);
+
+    if (g_ScriptVars[0] == 1) {
+        func_80196070();
+    }
+}
+
+/* func_801F2E10 */
+MATCH void Area_BlackShipDrawShadeHalf(void) {
+    POLY_G4* prim;
+
+    AREA_DRAW_DIM_QUAD(0, 0);
+}
+
+/* func_801F2EEC */
+MATCH void Area_BlackShipPulseRun(void) {
+    SYS_DISPATCH_BYTE(D_801F4DF4, SELF(Actor)->header.mode);
+}
+
+/* func_801F2F30 */
+MATCH void Area_BlackShipPulseStart(void) {
+    AREA_RESET_TASK_TO_MODE1();
+}
+
+/* func_801F2F6C */
+MATCH void Area_BlackShipPulseStep(void) {
+    Area_DrawFadeQuad();
+}
+
+/* func_801F30C8 */
+MATCH void Area_BlackShipPulseReleaseRun(void) {
+    SYS_DISPATCH_BYTE(D_801F4DFC, SELF(Actor)->header.mode);
+}
+
+/* func_801F310C */
+MATCH void Area_BlackShipPulseReleaseStart(void) {
+    AREA_RESET_TASK_TO_MODE1();
+}
+
+/* func_801F3148 */
+MATCH void Area_BlackShipPulseReleaseStep(void) {
+    Area_DrawFadeQuad();
+    if (g_ScriptVars[0] == 4) {
+        Actor_Clear();
+    }
+}
+
+/* func_801F32C0 */
+MATCH void Area_BlackShipLaunchRun(void) {
+    SYS_DISPATCH_BYTE(D_801F4E04, SELF(Actor)->header.mode);
+}
+
+/* func_801F3304 */
+MATCH void Area_BlackShipLaunchStart(void) {
+    Actor*    work;
+    WorldPos* pos;
+    s32       z;
+
+    work           = SELF(Actor);
+    pos            = &g_Game.members[0].pos;
+    work->angle.x  = pos->x.fixed;
+    work->angle.y  = pos->y.fixed;
+    z              = pos->z.fixed + 0x800000;
+    work->timer    = 8;
+    work->screen_x = 0;
+    work->angle.z  = z;
+    SELF(Actor)->header.mode++;
+}
+
+/* func_801F3368 */
+MATCH void Area_BlackShipLaunchGrow(void) {
+    u16 screen_x;
+    u8  mode;
+
+    screen_x              = SELF(Actor)->screen_x + 0x20;
+    SELF(Actor)->screen_x = screen_x;
+    GFX_DrawColorFan(&SELF(Actor)->angle.x, (s16)screen_x, 6);
+    ACTOR_COUNT_DOWN(SELF(Actor), mode, timer);
+    if (!(mode & BYTE_MASK)) {
+        SELF(Actor)->timer = 128;
+        SELF(Actor)->header.mode += 1;
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x14));
+    }
+}
+
+/* func_801F3400 */
+MATCH void Area_BlackShipLaunchHold(void) {
+    u8 mode;
+
+    GFX_DrawColorFan(&SELF(Actor)->angle.x, (s16)SELF(Actor)->screen_x, 6);
+    ACTOR_COUNT_DOWN(SELF(Actor), mode, timer);
+    if (!(mode & BYTE_MASK)) {
+        SELF(Actor)->timer = 32;
+        SELF(Actor)->header.mode += 1;
+    }
+}
+
+/* func_801F3484 */
+MATCH void Area_BlackShipLaunchRise(void) {
+    SpinEffect* spin;
+    u8          timer;
+    u8          i;
+
+    SELF(Actor)->angle.z += 0xC0000;
+    SELF(Actor)->screen_x -= 6;
+    GFX_DrawColorFan(&SELF(Actor)->angle.x, (s16)SELF(Actor)->screen_x, 6);
+    ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
+    if ((timer & BYTE_MASK) == 0) {
+        SELF(Actor)->timer  = 0x20;
+        SELF(Actor)->unk_06 = 0;
+        SELF(Actor)->header.mode += 1;
+        Area_ClearWorkColumn();
+        SELF(Actor)->pos.x.fixed = SELF(Actor)->angle.x;
+        SELF(Actor)->pos.y.fixed = SELF(Actor)->angle.y;
+        SELF(Actor)->pos.z.fixed = SELF(Actor)->angle.z;
+        spin                     = MEM_PTR(SpinEffect, AREA_WORK + 0xC0);
+        i                        = 0;
+        do {
+            Area_InitSpin(spin);
+            i += 1;
+            spin += 1;
+        } while ((i & BYTE_MASK) < 0x10U);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x15));
+    }
+}
+
+#include "overlays/area/shared/Area_UpdateSpawn.h"
+
+#include "overlays/area/shared/Area_SpawnSlotStep.h"
+
+/* func_801F364C */
+MATCH void Area_BlackShipLaunchSparks(void) {
+    AREA_SPAWN_SLOT_STEP(Area_BlackShipDrawSlots);
+}
+
+/* func_801F36C4 */
+MATCH void Area_BlackShipLaunchFly(void) {
+    Actor* task;
+    u8     frame;
+    u8     remaining;
+
+    frame               = SELF(Actor)->unk_06;
+    SELF(Actor)->unk_06 = frame + 1;
+    if (!(frame & 3)) {
+        Area_ClaimSpawnSlot();
+    }
+    Area_UpdateSpawnSlots();
+    AREA_SPAWN_TICK();
+    Area_DrawYellowLine(&SELF(Actor)->unk_18, &SELF(Actor)->pos.x, 0x40);
+    task = SELF(Actor);
+    task->vel.x -= 0x800;
+    task->vel.y -= 0x200;
+    task->unk_18 += task->vel.x;
+    task->unk_03 -= 4;
+    task->unk_1C += task->vel.y;
+    ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
+    if (!(remaining & 0xFF)) {
+        SELF(Actor)->timer = 16;
+        SELF(Actor)->header.mode += 1;
+    }
+}
+
+/* func_801F37CC */
+MATCH void Area_BlackShipLaunchFlyWait(void) {
+    u8 mode;
+    u8 count;
+
+    count               = SELF(Actor)->unk_06;
+    SELF(Actor)->unk_06 = count + 1;
+    if (!(count & 0x3)) {
+        Area_ClaimSpawnSlot();
+    }
+    Area_UpdateSpawnSlots();
+    Area_BlackShipDrawSlots();
+    Area_DrawYellowLine(&SELF(Actor)->unk_18, &SELF(Actor)->pos.x, 0x40);
+    if (*g_ScriptVars == 3) {
+        if (SELF(Actor)->timer == 16) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x16));
+        }
+        ACTOR_COUNT_DOWN(SELF(Actor), mode, timer);
+        if (!(mode & BYTE_MASK)) {
+            SELF(Actor)->unk_03 = 0x80;
+            SELF(Actor)->header.mode += 1;
+        }
+    }
+}
+
+/* func_801F38C0 */
+MATCH void Area_ClearActor(void) {
+    Actor_Clear();
+}
+
+#include "overlays/area/shared/Area_DrawRadialLight.h"
+
+/* Draws a fan of colored triangles. */
+/* func_801F38E0 */
+MATCH void GFX_DrawColorFan(void* position, s32 radius, s32 colors) {
+    Area_DrawRadialLight(position, radius, colors, 5);
+}
