@@ -1,6 +1,23 @@
 ["emi/world04/area188/13"]
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x38, source = "The switch table of func_801F4B80: 14 jump targets of its jr dispatch." }
+Area_BlackShipDrawShadeSub = { addr = 0x801F2C3C, type = "func", source = "Draws a full-screen gradient quad with the subtractive blend; port routine at the same address as evidence" }
+Area_BlackShipDrawShadeSubUntilCue = { addr = 0x801F2D18, type = "func", source = "Draws the same quad, then releases the effect when script variable 0 is 1; port routine as evidence" }
+Area_BlackShipDrawShadeHalf = { addr = 0x801F2E10, type = "func", source = "Draws the same quad with the half-and-half blend; port routine as evidence" }
+Area_BlackShipPulseRun = { addr = 0x801F2EEC, type = "func", source = "Dispatches the pulse effect's mode routines; port routine as evidence" }
+Area_BlackShipPulseStart = { addr = 0x801F2F30, type = "func", source = "Resets the pulse state; port routine as evidence" }
+Area_BlackShipPulseStep = { addr = 0x801F2F6C, type = "func", source = "Steps the pulse timer and draws the fan; port routine as evidence" }
+Area_BlackShipPulseReleaseRun = { addr = 0x801F30C8, type = "func", source = "Dispatches the releasing pulse effect's mode routines; port routine as evidence" }
+Area_BlackShipPulseReleaseStart = { addr = 0x801F310C, type = "func", source = "Resets the pulse state like Area_BlackShipPulseStart; port routine as evidence" }
+Area_BlackShipPulseReleaseStep = { addr = 0x801F3148, type = "func", source = "Steps the pulse, then releases the effect when script variable 0 is 4; port routine as evidence" }
+Area_BlackShipLaunchRun = { addr = 0x801F32C0, type = "func", source = "Dispatches the launch effect's mode routines; port routine as evidence" }
+Area_BlackShipLaunchStart = { addr = 0x801F3304, type = "func", source = "Takes the leader's point and sets the effect's timer" }
+Area_BlackShipLaunchGrow = { addr = 0x801F3368, type = "func", source = "Widens the glow fan each frame; port routine as evidence" }
+Area_BlackShipLaunchHold = { addr = 0x801F3400, type = "func", source = "Draws the glow until its timer ends; port routine as evidence" }
+Area_BlackShipLaunchRise = { addr = 0x801F3484, type = "func", source = "Lifts the glow while it shrinks; port routine as evidence" }
 Area_UpdateSpawn = { addr = 0x801F3598, type = "func", source = "Runs one frame of the spawn work: claims a slot every fourth frame (unk_06 & 3 is 0), runs AREA_SPAWN_TICK and Area_UpdateSpawnSlots, counts the timer down and, at 0, copies the coordinates at +0x64, +0x68 and +0x6C into +0x18, +0x1C and gravity, sets vx to -0x1000 and vy to -0x400 and adds 1 to header.mode (byte 0x01)." }
+Area_BlackShipLaunchSparks = { addr = 0x801F364C, type = "func", source = "Runs the spark slots and draws the shards; port routine as evidence" }
+Area_BlackShipLaunchFly = { addr = 0x801F36C4, type = "func", source = "Flies the launch, claiming a spark slot every few frames; port routine as evidence" }
+Area_BlackShipLaunchFlyWait = { addr = 0x801F37CC, type = "func", source = "Flies until script variable 0 leaves 3; port routine as evidence" }
 Area_ClearActor = { addr = 0x801F38C0, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 GFX_DrawColorFan = { addr = 0x801F38E0, type = "func", source = "same body as emi/scenario/sce15ef0/00@0x801D1A20 GFX_DrawColorFan" }
 Area_DrawYellowLine = { addr = 0x801F3ADC, type = "func", source = "Draws a yellow line from one point to another: two one-pixel-offset gradient quads with the colour byte intensity on the red and green channels, then up to eight dots stepped back along the line." }
@@ -10,7 +27,10 @@ Area_UpdateSpawnSlots = { addr = 0x801F3E7C, type = "func", source = "Ages every
 Area_DrawSpawnSlot = { addr = 0x801F3F30, type = "func", source = "Draws one spawn slot as a 32-segment fan of semi-transparent Gouraud triangles around the projected slot position (its +0x14 halfword is the radius, +0x16 the centre shade, +0x17 the rim shade)." }
 Area_DrawSpinTriangle = { addr = 0x801F40F4, type = "func", source = "Draws one spin-effect triangle: a gradient POLY_G3 from the record origin and its two rotated vertex offsets, shaded by the record fade; the sibling of Area_InitSpin." }
 Area_InitSpin = { addr = 0x801F4394, type = "func", source = "Starts one spin-effect record: copies the actor position to the origin, rotates two opposite unit vertices by a random rotation and picks the scale; the retail sprite pass reads these fields." }
+Area_BlackShipDrawSlots = { addr = 0x801F44B4, type = "func", source = "Draws the sixteen spark records" }
+Area_BlackShipDrawLine = { addr = 0x801F4568, type = "func", source = "Draws a semi-transparent line between two projected points" }
 Actor_WalkWhileWithinLimit = { addr = 0x801F4840, type = "func", source = "While the actor y plus the y step of its facing is at most the scene limit table entry for g_SceneEventSelection << 16, sets script unk_07 to 1, starts the script walk toward facing 5 with Area_MoveActorRoute and backs the script cursor up by 2." }
 Area_AddCameraOffsetY2 = { addr = 0x801F48E0, type = "func", source = "Adds 2 to g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_SubCameraOffsetY2 = { addr = 0x801F4908, type = "func", source = "Subtracts 2 from g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_ResetCameraOffsetY = { addr = 0x801F4930, type = "func", source = "Zeroes g_AreaCameraOffsetY, the Y shift of the camera, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
+Area_BlackShipSpawnLaunch = { addr = 0x801F4B24, type = "func", source = "Claims a spawned actor and sets it to the launch effect; port routine as evidence" }

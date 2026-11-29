@@ -22,6 +22,7 @@ Area_BlackShipGateLower = { addr = 0x801F3B88, type = "func", source = "black sh
 Area_BlackShipGateWaitClose = { addr = 0x801F3BF4, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipGateRaise = { addr = 0x801F3C5C, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipGateDraw = { addr = 0x801F3CA8, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_StartEvent12 = { addr = 0x801F3ED8, type = "func", source = "Clears the message request, then starts scene event 0x12 at step 0 once the menu selection is idle." }
 Area_BlackShipResetSelection = { addr = 0x801F40F8, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipRiseInZone = { addr = 0x801F4128, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipRiseOutsideZone = { addr = 0x801F4178, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }

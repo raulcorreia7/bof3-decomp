@@ -61,7 +61,7 @@ segments:
       - [0x2E98, c, Area_AnswerMasterSubStep5]
       - [0x2EC8, c, Area_AnswerDeisComeBackSometime]
       - [0x2F0C, c, func_801F5B0C]
-      - [0x2F50, c, func_801F5B50]
+      - [0x2F50, c, Area_StartEvent2D]
       - [0x2FA0, c, func_801F5BA0]
       - [0x31D0, c, func_801F5DD0]
       - [0x321C, c, func_801F5E1C]

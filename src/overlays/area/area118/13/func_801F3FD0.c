@@ -10,5 +10,5 @@ MATCH void func_801F3FD0(void) {
             SELF(Actor)->header.step                                                                                        = 4;
         }
     }
-    func_801F381C(0);
+    Area_FactoryDrawGate(0);
 }

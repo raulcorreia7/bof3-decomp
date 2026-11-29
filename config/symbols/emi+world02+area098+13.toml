@@ -15,3 +15,4 @@ Area_InitSpin = { addr = 0x801F5820, type = "func", source = "Starts one spin-ef
 Area_AnswerMasterSubStep3 = { addr = 0x801F5A68, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterSubStep5 = { addr = 0x801F5A98, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerDeisComeBackSometime = { addr = 0x801F5AC8, type = "func", source = "area098 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_StartEvent2D = { addr = 0x801F5B50, type = "func", source = "Clears the message request, then starts scene event 0x2D at step 0 once the menu selection is idle." }

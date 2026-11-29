@@ -9,5 +9,5 @@
 #include "Area_LighthouseInitActor4A.c"
 #include "Area_LighthouseInitActor4C.c"
 #include "func_801F60C4.c"
-#include "func_801F61DC.c"
+#include "Area_SetSceneMode2.c"
 #include "Actor_InitSlot.c"

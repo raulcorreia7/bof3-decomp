@@ -3,5 +3,10 @@ g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first
 Area_ClearActor = { addr = 0x801F2E54, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_AdvanceActorStepOp = { addr = 0x801F366C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 UI_MessageShowParty = { addr = 0x801F39E0, type = "func", source = "Looks through the tags of g_PartyMemberMessages[0] for the first one matching a party member's tag byte (D_80145F09[j][0]), starts its area message and sets g_GameStateIndex to GAME_REQUEST_MESSAGE." }
+Area_ShowPartyMessage1 = { addr = 0x801F3AA4, type = "func", source = "Shows the message of the first member of the party that g_PartyMemberMessages[1] lists." }
+Area_ShowPartyMessage2 = { addr = 0x801F3B68, type = "func", source = "Shows the message of the first member of the party that g_PartyMemberMessages[2] lists." }
+Area_ShowPartyMessage3 = { addr = 0x801F3C2C, type = "func", source = "Shows the message of the first member of the party that g_PartyMemberMessages[3] lists." }
+Area_ShowPartyMessage4 = { addr = 0x801F3CF0, type = "func", source = "Shows the message of the first member of the party that g_PartyMemberMessages[4] lists." }
+Area_ShowPartyMessage6 = { addr = 0x801F3E78, type = "func", source = "Shows the message of the first member of the party that g_PartyMemberMessages[6] lists." }
 Area_SkipScriptIfAdultRyu = { addr = 0x801F4124, type = "func", source = "Entry slot 9 of the 19-pointer area script-call table; adds 3 to the script cursor when g_Game.current chr.character_id is CHAR_ID_RYU_ADULT." }
 g_PartyMemberMessages = { addr = 0x801F4A2C, size = 0x54, source = "Tag and message id pairs of the party member talk: UI_MessageShowParty matches each tags[i] against byte 0 of a party member row and starts messages[i] with UI_MessageStartArea." }

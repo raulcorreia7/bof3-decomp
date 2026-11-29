@@ -31,10 +31,14 @@ static inline s32 Area_DistanceTo(s32 value, s32 point) {
     return ABS(delta);
 }
 
-void func_801F3324(void);
-void func_801F369C(s32 level);
-void func_801F3F04(s32 steps);
+/* func_801F301C */
+void Area_HugeSlugSlideWait(void);
 
-void func_801F301C(void);
+/* func_801F3324 */
+void Area_HugeSlugDrawSlide(void);
+/* func_801F369C */
+void Area_HugeSlugDrawRays(s32 level);
+/* func_801F3F04 */
+void Area_HugeSlugDrawColumn(s32 steps);
 
 #endif

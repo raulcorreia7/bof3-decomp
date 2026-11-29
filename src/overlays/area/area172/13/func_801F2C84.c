@@ -16,6 +16,6 @@ MATCH void func_801F2C84(void) {
     } else {
         work->header.mode = 2;
     }
-    func_801F2DF4(2);
-    func_801F2ED8();
+    Area_TeepoDrawScreenTint(2);
+    Area_TeepoRedrawSprites();
 }

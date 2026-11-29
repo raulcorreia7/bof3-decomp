@@ -3,5 +3,5 @@
 #include "overlays/area/shared/Area_TimedDrawStep.h"
 
 MATCH void func_801F3D90(void) {
-    AREA_TIMED_DRAW_STEP(func_801F3F04);
+    AREA_TIMED_DRAW_STEP(Area_HugeSlugDrawColumn);
 }

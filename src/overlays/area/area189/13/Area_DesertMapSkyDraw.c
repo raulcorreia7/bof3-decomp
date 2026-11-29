@@ -1,0 +1,147 @@
+#include "area189_13.h"
+#include "menu/save_data.h"
+
+#include <abs.h>
+
+/* Draws the area 189 sky: the textured band and the white haze tile, two rows of sky quads coloured
+ * by the desert clock, the stars, two layers of four haze bands, and the two glows by the target cell. */
+/* func_801F3800 */
+MATCH void Area_DesertMapSkyDraw(void) {
+    RECT*     window;
+    POLY_FT4* prim;
+    TILE*     tile;
+    POLY_G4*  quad;
+    POLY_G4*  first;
+    s32       shade;
+    s32       scale;
+    s32       dist;
+    s32       dx;
+    s32       dy;
+    s32       phase;
+    s32       i;
+    s32       j;
+    s16*      ty;
+    s16*      tx;
+
+    window          = GFX_CURSOR(RECT);
+    g_GfxPrimCursor = (u8*)(window + 1);
+    /* Open-coded: setRECT stores w before h, retail stores h first. */
+    window->x       = 32;
+    window->y       = 0;
+    window->h       = 32;
+    window->w       = 32;
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), window);
+    GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_MODE));
+
+    prim = GFX_CURSOR(POLY_FT4);
+    SetPolyFT4(prim);
+    SetShadeTex(prim, 1);
+    setXYWH(prim, 0, 0x5A, 0x140, 0x20);
+    setUVWH(prim, 0, 0, 0xFF, 0x40);
+    prim->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
+    prim->clut  = getClut(0, 0x1E4);
+    GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_FT4));
+
+    window          = GFX_CURSOR(RECT);
+    g_GfxPrimCursor = (u8*)(window + 1);
+    /* Open-coded for the same h-before-w order. */
+    window->x       = 0;
+    window->y       = 0;
+    window->h       = 256;
+    window->w       = 256;
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), window);
+    GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_MODE));
+
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_SUB, 320, 256), 0);
+    func_801F497C(sizeof(DR_MODE));
+
+    tile = GFX_CURSOR(TILE);
+    SetTile(tile);
+    SetSemiTrans(tile, 1);
+    setXY0(tile, 0, 0x32);
+    tile->w = 0x140;
+    tile->h = 0x28;
+    setRGB0(tile, 0xFF, 0xFF, 0xFF);
+    func_801F497C(sizeof(TILE));
+
+    if (g_SaveData.desert.clock < 0x1B0) {
+        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[0].vy = g_ScratchPadVectors[0].vz = 0;
+        g_ScratchPadVectors[1].vx = g_ScratchPadVectors[1].vy = g_ScratchPadVectors[1].vz = 0x80;
+    } else if (g_SaveData.desert.clock < 0x1E0) {
+        shade                     = (g_SaveData.desert.clock - 0x1B0) / 3;
+        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[0].vy = g_ScratchPadVectors[0].vz = shade * 8;
+        g_ScratchPadVectors[1].vx = g_ScratchPadVectors[1].vy = g_ScratchPadVectors[1].vz = 0x80 - shade * 8;
+        Area_PaletteApplyTint(0, 6, shade * 4 / 10 - 6, shade / 8 - 2, 0);
+    } else if (g_SaveData.desert.clock < 0x390) {
+        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[0].vy = g_ScratchPadVectors[0].vz = 0x80;
+        g_ScratchPadVectors[1].vx = g_ScratchPadVectors[1].vy = g_ScratchPadVectors[1].vz = 0;
+    } else {
+        shade = (g_SaveData.desert.clock - 0x390) / 3;
+        phase = shade - 6;
+        if (phase < 0) {
+            phase = 0;
+        }
+        g_ScratchPadVectors[0].vx = 0x80 - phase * 12;
+        g_ScratchPadVectors[0].vy = g_ScratchPadVectors[0].vz = 0x80 - shade * 8;
+        g_ScratchPadVectors[1].vx = g_ScratchPadVectors[1].vy = g_ScratchPadVectors[1].vz = shade * 8;
+        Area_PaletteApplyTint(0, 6, D_801F6254[shade][0], D_801F6254[shade][1], D_801F6254[shade][2]);
+    }
+
+    for (j = 0; j < 2; j++) {
+        for (i = 0; i < 3; i++) {
+            prim = GFX_CURSOR(POLY_FT4);
+            SetPolyFT4(prim);
+            SetShadeTex(prim, 0);
+            SetSemiTrans(prim, 1);
+            setXYWH(prim, (((g_AreaCameraAngle.vz * 5) >> 4) & 0xFF) + (i - 1) * 0x100, 0, 0x100, 0x5A);
+            setRGB0(prim, g_ScratchPadVectors[j].vx, g_ScratchPadVectors[j].vy, g_ScratchPadVectors[j].vz);
+            prim->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 448, 256);
+            prim->clut  = getClut(0, j + 0x1E6);
+            setUVWH(prim, 0, j * 0x60, 0xFF, 0x5A);
+            func_801F497C(sizeof(POLY_FT4));
+        }
+    }
+
+    scale = g_ScratchPadVectors[1].vx;
+    if (scale != 0) {
+        Area_DesertMapSkyDrawStars(scale);
+    }
+
+    for (j = 0; j < 2; j++) {
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, j + 1, 320, 256), 0);
+        func_801F497C(sizeof(DR_MODE));
+        first = GFX_CURSOR(POLY_G4);
+        for (i = 0; i < 4; i++) {
+            quad = &first[i];
+            SetPolyG4(quad);
+            SetSemiTrans(quad, 1);
+            setXY4(quad, D_801F6240[i], 0x5A, D_801F6240[i + 1], 0x5A, D_801F6240[i], D_801F624C[i], D_801F6240[i + 1], D_801F624C[i + 1]);
+            setRGB0(quad, g_ScratchPadVectors[j].vx, g_ScratchPadVectors[j].vy, g_ScratchPadVectors[j].vz);
+            setRGB1(quad, g_ScratchPadVectors[j].vx, g_ScratchPadVectors[j].vy, g_ScratchPadVectors[j].vz);
+            setRGB2(quad, 0, 0, 0);
+            setRGB3(quad, 0, 0, 0);
+            func_801F497C(sizeof(POLY_G4));
+        }
+    }
+
+    tx    = &g_AreaTargetCellX;
+    dist  = abs(*tx - 0x1780);
+    ty    = &g_AreaTargetCellY;
+    shade = 0xC0 - (dist + abs(*ty - 0x1380)) / 3;
+    shade = MIN(0x80, shade);
+    shade = MAX(0, shade);
+    if (shade != 0) {
+        Area_DesertMapSkyDrawGlow(shade, ((((g_AreaCameraAngle.vz + 0x800) & 0xFFF) - 0x400) * 5 >> 4) - 0x28);
+    }
+
+    if (SYS_TestFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 4) != 0) {
+        dx    = *tx - 0x1780;
+        dy    = *ty;
+        shade = 0x100 - (abs(dx) + abs(dy - 0xE00)) / 4;
+        shade = MIN(0x80, shade);
+        shade = MAX(0, shade);
+        if (shade != 0) {
+            Area_DesertMapSkyDrawGlow(shade, ((((g_AreaCameraAngle.vz + ratan2(dx, -dy) - 0x400) & 0xFFF) - 0x200) * 10 >> 5) - 0x28);
+        }
+    }
+}

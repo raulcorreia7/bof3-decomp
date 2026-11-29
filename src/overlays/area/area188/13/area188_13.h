@@ -44,10 +44,11 @@ extern u8       D_801F68A0;
 #define AREA_SPAWN_SLOT_RADIUS      0x100
 #define AREA_SPAWN_SLOT_CORE_SHADE  0x40
 #define AREA_SPAWN_SLOT_RADIUS_STEP 0x10
-void func_801F44B4(void);
+/* func_801F44B4 */
+void Area_BlackShipDrawSlots(void);
 
 /* The per-image spawn step Area_UpdateSpawn runs between the slot claim and the slot pass. */
-#define AREA_SPAWN_TICK func_801F44B4
+#define AREA_SPAWN_TICK Area_BlackShipDrawSlots
 
 /* func_801F38E0 */
 void GFX_DrawColorFan(void* position, s32 radius, s32 colors);
@@ -58,7 +59,7 @@ void func_801F40F4(s32 arg0);
 /* Draws the screen fade: advances the timer, takes the next fade colour when the
  * timer reaches its threshold and resets it, then covers the screen with one
  * semi-transparent quad.
- * func_801F2F6C and func_801F3148 draw it; every change must verify both. */
+ * Area_BlackShipPulseStep and Area_BlackShipPulseReleaseStep draw it; every change must verify both. */
 static inline void Area_DrawFadeQuad(void) {
     POLY_G4* prim;
 

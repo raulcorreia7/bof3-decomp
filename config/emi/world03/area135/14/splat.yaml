@@ -36,7 +36,7 @@ segments:
       - [0xFF4, c, Area_BlackShipGateWaitClose]
       - [0x105C, c, Area_BlackShipGateRaise]
       - [0x10A8, c, Area_BlackShipGateDraw]
-      - [0x12D8, c, func_801F3ED8]
+      - [0x12D8, c, Area_StartEvent12]
       - [0x1328, c, func_801F3F28]
       - [0x1390, c, func_801F3F90]
       - [0x149C, c, func_801F409C]
