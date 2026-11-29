@@ -3,9 +3,11 @@
 MATCH void func_801F2E58(s32 state) {
     s32 mode;
 
-    setVector(&g_AreaCameraAngle, 256, 0, 0);
-    g_AreaCameraOffsetZ = 0x100;
-    mode                = 1;
+    g_AreaCameraAngle.vx = 256;
+    g_AreaCameraOffsetZ  = 0x100;
+    g_AreaCameraAngle.vz = 0;
+    g_AreaCameraAngle.vy = 0;
+    mode                 = 1;
     if ((u8)state == 0) {
         g_PartyActors[0].pos.x.fixed = TO_COORD(4) + COORD_HALF;
         g_AreaFocus.y.fixed          = TO_COORD(10);

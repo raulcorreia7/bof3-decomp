@@ -1168,10 +1168,8 @@ static inline void BattleSelectionDelta(s32 mode) {
         (*(volatile BattleTurn**)&g_Battle.target_record)->hp_change = (s16)(value - ENEMY_COMBATANT(ctx->sel).stats.defense);
     }
 
-    result = g_Battle.target_record;
-    if (result->hp_change < 0) {
-        result->hp_change = 0;
-    }
+    result            = g_Battle.target_record;
+    result->hp_change = MAX(result->hp_change, 0);
 }
 
 /* Set the selection flag on the chosen battler or mark the pending record,

@@ -14,8 +14,10 @@ MATCH void func_801F33DC(AreaRing* ring) {
             SetPolyF3(poly);
             SetSemiTrans(poly, 1);
             setXY3(poly, ring->screen_base.vx, ring->screen_base.vy, ring->screen[i].vx, ring->screen[i].vy, ring->screen[j].vx, ring->screen[j].vy);
-            shade = ring->unk_22;
-            setRGB0(poly, shade, shade, shade);
+            shade    = ring->unk_22;
+            poly->b0 = shade;
+            poly->g0 = shade;
+            poly->r0 = shade;
             GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_F3));
         }
     }
