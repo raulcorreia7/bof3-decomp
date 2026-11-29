@@ -53,28 +53,28 @@ BattlePanelModeRoutines g_BattlePanelModeRoutines = {
 StepRoutines3 g_BattlePartyPanelStepRoutines = {
     (Callback)Battle_SlideInPartyPanel,
     (Callback)Battle_HoldPartyPanel,
-    (Callback)func_801EAB64,
+    (Callback)Battle_DoNothing,
 };
 
 /* 0x801D0FAC */
 StepRoutines3 g_BattleMenuRowsPanelStepRoutines = {
     (Callback)Battle_DrawMenuPanels,
     (Callback)Battle_AnimatePanels,
-    (Callback)func_801EAB64,
+    (Callback)Battle_DoNothing,
 };
 
 /* 0x801D0FB8 */
 StepRoutines3 D_801D0FB8 = {
-    (Callback)func_801EAB64,
+    (Callback)Battle_DoNothing,
     (Callback)func_801E949C,
-    (Callback)func_801EAB64,
+    (Callback)Battle_DoNothing,
 };
 
 /* 0x801D0FC4 */
 StepRoutines3 D_801D0FC4 = {
     (Callback)func_801E9530,
     (Callback)func_801E9538,
-    (Callback)func_801EAB64,
+    (Callback)Battle_DoNothing,
 };
 
 /* 0x801D0FD0 */
@@ -82,7 +82,7 @@ Callback g_BattleEnemyPanelStepRoutines[4] = {
     (Callback)Battle_StartEnemyPanel,
     (Callback)Battle_ShowEnemyPanel,
     (Callback)Battle_PlaceEnemyPanel,
-    (Callback)func_801EAB64,
+    (Callback)Battle_DoNothing,
 };
 
 /* 0x801D0FE0 */

@@ -35,9 +35,9 @@ src/overlays/area/area168/13/func_801F3DB0.c	func_801F4158_area168
 src/overlays/area/area168/13/func_801F3F54.c	func_801F4158_area168
 src/overlays/area/area168/13/func_801F40D8.c	func_801F4158_area168
 src/overlays/area/area168/13/func_801F4158_area168.c	func_801F4158_area168
-src/overlays/battle/battle/03/func_801D99AC.c	func_801D99AC_decl_guard
-src/overlays/battle/battle/03/func_801D9DBC.c	func_801D9DBC_decl_guard
-src/overlays/battle/battle/03/func_801DA078.c	func_801DA078_decl_guard
+src/overlays/battle/battle/03/Battle_DrawFadeTile.c	func_801D99AC_decl_guard
+src/overlays/battle/battle/03/Battle_DrawTile.c	func_801D9DBC_decl_guard
+src/overlays/battle/battle/03/Battle_DrawStatLabel.c	func_801DA078_decl_guard
 src/overlays/battle/battle/15/battle_15.h	D_801462F0_state
 src/overlays/battle/battle/15/func_800A1CB4.c	D_801462F0_state
 src/overlays/bmagic/shared/Effect_DrawBolt.h	g_ScratchPadVectorHalves

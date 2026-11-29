@@ -8,15 +8,15 @@ MATCH void Battle_UpdateParty(void) {
     battle_work = g_Game.members;
     g_GameState = battle_work;
     SELF_SET(battle_work);
-    func_801DEEB4();
+    Battle_DispatchPartyMode();
 
     next_battle_work = battle_work + 1;
     g_GameState      = next_battle_work;
     SELF_SET(next_battle_work);
-    func_801DEEB4();
+    Battle_DispatchPartyMode();
     battle_work = next_battle_work + 1;
 
     g_Game.current = battle_work;
     SELF_SET(battle_work);
-    func_801DEEB4();
+    Battle_DispatchPartyMode();
 }

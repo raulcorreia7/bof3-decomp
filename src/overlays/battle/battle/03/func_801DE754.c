@@ -17,7 +17,7 @@ MATCH void func_801DE754(void) {
     panel2 = D_801EB4DC;
     if (panel2->timer == 0u) {
         panel2->active = 0;
-        if (func_801DE858(4) != 0u) {
+        if (Battle_IsEventIdle(4) != 0u) {
             g_UIPanelTasks[0].state = 2;
         }
     } else {

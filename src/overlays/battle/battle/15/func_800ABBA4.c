@@ -5,5 +5,5 @@ MATCH void func_800ABBA4(void) {
         Battle_LoadScriptedEncounter();
         return;
     }
-    func_800ABC30();
+    Battle_InitEnemies();
 }

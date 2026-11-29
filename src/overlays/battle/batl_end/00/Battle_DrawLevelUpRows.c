@@ -6,7 +6,7 @@ MATCH void Battle_DrawLevelUpRows(void) {
     s32 y;
 
     y = 0x2C;
-    func_801F039C(0x14, 0x28, 0x118, g_UIPanelCurrent->unk_09);
+    Battle_DrawResultWindow(0x14, 0x28, 0x118, g_UIPanelCurrent->unk_09);
     if (Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 1) != 0) {
         sprintf((char*)g_TextVariables[2], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 1));
         if (Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 1) == 1) {

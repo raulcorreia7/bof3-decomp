@@ -81,6 +81,7 @@ Battle_ActionHasElement = { addr = 0x8009C8AC, type = "func", source = "Tells wh
 Battle_ApplyEnemyEvent = { addr = 0x8009C994, type = "func", source = "Applies one enemy event packet to the enemy battler: sets its event flags, status, record cells, panel or skills by the packet's effect type." }
 Battle_ScaleEnemyStat = { addr = 0x8009CCBC, type = "func", source = "Scales one of an enemy's seven stat fields by a percentage (the enemy event of type 3): hit points and magic points stay within their maximums, the other fields cap at 999." }
 Battle_MergeEnemyPanels = { addr = 0x8009CFEC, type = "func", source = "Removes the entries of the enemy panel list D_801ED9B0 that repeat an enemy type and panel id, keeping the first; called after the enemy events trigger." }
+Battle_ApplyQueuedHit = { addr = 0x8009D198, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_DealNoDamage = { addr = 0x8009DA94, type = "func", source = "Marks the damage applied and changes nothing else." }
 Battle_ApplyAbilityDamage = { addr = 0x8009DCC8, type = "func", source = "reads the ability row and stores the computed hp_change into g_Battle.target_record" }
 Battle_CurePoison = { addr = 0x8009DD20, type = "func", source = "Cures STATUS_POISONED on the action target and marks the damage applied." }
@@ -164,29 +165,38 @@ Battle_AppendComboIds = { addr = 0x800A7B40, type = "func", source = "appends th
 Battle_HasGene = { addr = 0x800A82A0, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_SetGeneCount = { addr = 0x800A82F8, type = "func", source = "the body stores into g_Battle.gene_count" }
 Effect_ShakeScreen = { addr = 0x800A8EB8, type = "func", source = "Sets the three screen shake offsets (bytes 0x5D to 0x5F) to -16 times the effect ticker (byte 0x0B) and counts the effect timer (byte 0x09) down, clearing the effect at the wrap past zero in the shared battle effects." }
+Battle_RollDeathTouch = { addr = 0x800A8F58, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_PickRandomEnemySlot = { addr = 0x800A955C, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_ApplyDamageFlags = { addr = 0x800A9610, type = "func", source = "Applies the damage flags to the selected battlers." }
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", source = "Marks the selected battlers as damaged." }
 Battle_RescaleStats = { addr = 0x800A9BD8, type = "func", source = "Rescales one battler's stats." }
 Battle_RescalePanel = { addr = 0x800A9FC4, type = "func", source = "Rescales the local battler panel." }
+Battle_HasLearnedAbility = { addr = 0x800AA874, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_ApplyFormationStats = { addr = 0x800AAA74, type = "func", source = "Applies the formation's stat changes to the party." }
 Battle_QueueAction = { addr = 0x800AAC88, type = "func", source = "Queues one battler action." }
 Battle_QueueActionEffect = { addr = 0x800AAEBC, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_CommitCommand = { addr = 0x800AB0B8, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_PickRandomPartySlot = { addr = 0x800AB68C, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_PickRandomTarget = { addr = 0x800AB760, type = "func", source = "Picks a random selectable target for a command." }
 Battle_PlayActionSound = { addr = 0x800AB834, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_LoadScriptedEncounter = { addr = 0x800ABBE0, type = "func", source = "Loads the encounter enemies with Battle_LoadEncounterEnemies and runs the setup handler D_800B5108[g_Battle.encounter]; func_800ABBA4 calls it when BATTLE_IS_SCRIPTED and func_800ABC30 otherwise." }
+Battle_InitEnemies = { addr = 0x800ABC30, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_InitEnemy = { addr = 0x800ABCE0, type = "func", source = "Sets up an enemy battler in a slot and queues its script." }
 Battle_LoadEncounterEnemies = { addr = 0x800ABF5C, type = "func", source = "Adds the enemies of the encounter to the battle." }
 Battle_AddEnemy = { addr = 0x800AC01C, type = "func", source = "Adds an enemy to the battle." }
 Battle_LoadEnemyBattler = { addr = 0x800AC218, type = "func", source = "Loads an area enemy's stats into its battler." }
+Battle_FindEnemySlotById = { addr = 0x800AC704, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_FindActorEntry = { addr = 0x800AC754, type = "func", source = "existing proposal: finds the battle actor entry for a battler" }
+Battle_FindActorByEntry = { addr = 0x800AC7D0, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_ShowActorEntry = { addr = 0x800AC844, type = "func", source = "Clears the hidden flag of the actor entry entry_id, which draws the battler again." }
 Battle_CopyActorEntry = { addr = 0x800AC870, type = "func", source = "Copies a record into the actor entry entry_id: mode 0 copies its state fields and marks the entry, mode 1 copies its position." }
 Battle_ClearActorEntry = { addr = 0x800AC934, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_PlaceEnemyPanels = { addr = 0x800AC964, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_ClearEnemyBattlers = { addr = 0x800ACF80, type = "func", source = "battle routine; role read from the body and its callers" }
 Actor_Clear = { addr = 0x800ACFF4, type = "func", source = "Clears an actor record." }
 Battle_IsEnemyDefeated = { addr = 0x800AD044, type = "func", source = "Tests the bit of an enemy type in the bit set D_80144F60 that Battle_DefeatEnemy fills; Battle_InitEnemy stores the result in the battler's unk_7F, which the enemy name panel reads." }
 Battle_SetEnemyDefeated = { addr = 0x800AD074, type = "func", source = "Sets the bit of an enemy type in the bit set D_80144F60; Battle_DefeatEnemy calls it and Battle_IsEnemyDefeated reads it." }
+Battle_SetEnemyPanelOffset = { addr = 0x800AD0A8, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_LoadSelectionEffect = { addr = 0x800AE1F8, type = "func", source = "Loads the effect module of a battle selection: the row of g_BattleSelections that the action selects gives the EMI slot, which the loader streams in." }
 Battle_AllocActionEffect = { addr = 0x800AE260, type = "func", source = "sets the action id, allocates a battle action effect from the action table and stores its target" }
 Battle_StartScreenFade_800AE390 = { addr = 0x800AE390, type = "func", source = "same body as emi/battle/battle/03@0x801E6990 Battle_StartScreenFade. Same body as emi/battle/battle/03@0x801E6990 Battle_StartScreenFade." }
@@ -209,16 +219,20 @@ Battle_CopyPalette = { addr = 0x800AFC54, type = "func", source = "battle routin
 Battle_PlayActiveBattlerSE = { addr = 0x800AFC98, type = "func", source = "Plays the active battler's SEs: a party member's two effect SEs, or the enemy SE and selection voice." }
 Battle_CenterCamera = { addr = 0x800AFD9C, type = "func", source = "Centres the battle camera on the living battlers." }
 Battle_SelectStepRule = { addr = 0x800AFF98, type = "func", source = "existing proposal: selects a battle step rule for a player battler" }
+Battle_DrawChoiceBoxes = { addr = 0x800B0B0C, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_DrawGeneList = { addr = 0x800B0F9C, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_DrawCommandList = { addr = 0x800B1728, type = "func", source = "Draws the battle command list." }
 Battle_DrawTitledFrame = { addr = 0x800B1A74, type = "func", source = "Draws a bordered battle panel with a title." }
+Battle_DrawAbilityIcon = { addr = 0x800B1DAC, type = "func", source = "battle routine; role read from the body and its callers" }
 UI_CursorDrawPanel = { addr = 0x800B20D4, type = "func", source = "Draws the front-end panel cursor at the task root x and y through UI_CursorDraw." }
 Battle_DrawInventoryPanel = { addr = 0x800B2104, type = "func", source = "runs the panel state handler and draws the inventory window" }
 Menu_SetPosX_800B23F8 = { addr = 0x800B23F8, type = "func", source = "same body as emi/etc/shisu/00@0x801D32E0 UI_PanelSetPosX" }
 UI_PanelSlideLeft = { addr = 0x800B254C, type = "func", source = "Slides the menu panel to the left." }
 Menu_DrawInventoryWindow = { addr = 0x800B25C0, type = "func", source = "Draws the inventory panel of one item category: the item rows with their counts, dimmed when the party member cannot use them and raised on the cursor rows, the category title, the held count against the capacity, the two tab runs and the scroll bar." }
 Menu_DrawPanelIcon = { addr = 0x800B326C, type = "func", source = "Draws one MenuIconPrim from uv/clut." }
+Battle_DrawEquipCompareWindow = { addr = 0x800B3324, type = "func", source = "battle routine; role read from the body and its callers" }
 Menu_DrawEquipChoiceWindow = { addr = 0x800B3AE8, type = "func", source = "Draws the equip list: gathers the inventory rows of the equipment slot's category (unk_09) that the party member can equip, armor only of the slot's type, into g_MenuEquipChoiceIds and g_MenuEquipChoiceCounts, then draws them with the category title, the choice count and the scroll bar." }
+Battle_DrawUseEquipBoxes = { addr = 0x800B4220, type = "func", source = "battle routine; role read from the body and its callers" }
 g_BattleExamineStepRoutines = { addr = 0x800B4418, source = "The Examine command's four step routines (start, pick enemy, confirm, cancel); Battle_RunExamineCommand and func_80097D1C index it." }
 g_BattleScrollDeltas = { addr = 0x800B44C0, source = "The camera scroll step of each scroll direction; the battle scroll routines add one entry indexed by g_Battle.scroll_dir." }
 g_BattleEscapeThresholds = { addr = 0x800B44F0, source = "Escape chances by party and enemy agility difference." }

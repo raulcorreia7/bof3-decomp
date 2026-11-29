@@ -1,5 +1,6 @@
 ["emi/boss/boss033/16"]
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", source = "Marks the selected battlers as damaged." }
+Battle_FindActorByEntry = { addr = 0x800AC7D0, type = "func", source = "battle routine; role read from the body and its callers" }
 g_BattleScrollDeltas = { addr = 0x800B44C0, alias = true, source = "The camera scroll step of each scroll direction." }
 Boss_InstallBattleHooks = { addr = 0x800C1D70, type = "func", source = "Installs the boss battle hooks of boss033: Boss_ChooseBattleEnding into g_BattleChooseEndingHook, Boss_EndBattle into g_BattleEndHook and Boss_RunBattleEvent into g_BossBattleEventHook." }
 Boss_RunBattleEvent = { addr = 0x800C1DA8, type = "func", source = "Handles the boss battle events of boss033: ignores every event mode and returns 0." }

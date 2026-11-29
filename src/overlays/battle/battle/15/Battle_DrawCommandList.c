@@ -40,7 +40,7 @@ MATCH void Battle_DrawCommandList(void) {
             if (g_Game.members[BATTLE_ACTIVE_MEMBER->slot].chr.ap < sum) {
                 clut = 7;
             }
-            func_800B1DAC((g_UIPanelCurrent->pos.vx + 0x10), (g_UIPanelCurrent->pos.vy + (line_y + 0x18)), slot_a & 0x1F);
+            Battle_DrawAbilityIcon((g_UIPanelCurrent->pos.vx + 0x10), (g_UIPanelCurrent->pos.vy + (line_y + 0x18)), slot_a & 0x1F);
             line_y += 0x2D;
             UI_TextDrawString((g_UIPanelCurrent->pos.vx + 16), (g_UIPanelCurrent->pos.vy + line_y), clut, TEXT_LENGTH_MAX,
                               UI_MessageGetText(((u8*)&D_800B4C90)[D_80145518[(s16)g_UIPanelCurrent->u.battle.row_base + line].gate_03 & 0x1F]));

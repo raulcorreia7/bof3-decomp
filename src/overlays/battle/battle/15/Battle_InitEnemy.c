@@ -58,7 +58,7 @@ MATCH void Battle_InitEnemy(u8 enemy_slot, u16 enemy_index, s32 x, s32 y) {
     Area_SceneSelectRecord(ENCOUNTER_ENEMY_AT(record_offset)->scene_record_id);
     g_BattleEnemyBattlers[enemy_slot].unk_8A = ENCOUNTER_ENEMY_AT(record_offset)->scene_record_id;
     Battle_LoadEnemyBattler(enemy_slot, enemy_index);
-    func_800AD0A8(enemy_slot, enemy_index & HALF_MASK);
+    Battle_SetEnemyPanelOffset(enemy_slot, enemy_index & HALF_MASK);
     g_BattleEnemyBattlers[enemy_slot].unk_7F = Battle_IsEnemyDefeated(ENCOUNTER_ENEMY_AT(record_offset)->enemy_id.byte.type);
     g_Battle.enemy_count += 1;
 }

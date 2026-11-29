@@ -9,7 +9,7 @@ MATCH void Battle_RaiseScreenFade(void) {
     D_1F800002                  = value;
     D_1F800001                  = value;
     g_ScratchPad.cells.bytes[0] = value;
-    func_801D99AC(0, 0, 11);
+    Battle_DrawFadeTile(0, 0, 11);
     next                      = SELF(PartyMember)->unk_09 + 1;
     SELF(PartyMember)->unk_09 = next;
     if (next == 0xFFu) {

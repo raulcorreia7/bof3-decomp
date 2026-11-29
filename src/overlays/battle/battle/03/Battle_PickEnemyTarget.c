@@ -20,7 +20,7 @@ MATCH u8 Battle_PickEnemyTarget(u8 enemy_index) {
                 return picked;
             }
             if (g_BattleEnemyBattlers[index].event_flags & 0x10) {
-                return func_801E2D90(index);
+                return Battle_PickWeakestPartySlot(index);
             }
             return Battle_PickFormationTarget();
         case 4:
@@ -45,7 +45,7 @@ MATCH u8 Battle_PickEnemyTarget(u8 enemy_index) {
                     return func_801E2D4C(index);
                 }
                 if (flags & 0x10) {
-                    return func_801E2D90(index);
+                    return Battle_PickWeakestPartySlot(index);
                 }
                 return Battle_PickFormationTarget();
             }
@@ -65,7 +65,7 @@ MATCH u8 Battle_PickEnemyTarget(u8 enemy_index) {
             }
             if (targeting_flags & ABILITY_TARGET_FLAG_OPPONENT) {
                 if (flags & 0x10) {
-                    return func_801E2D90(index);
+                    return Battle_PickWeakestPartySlot(index);
                 }
                 return Battle_PickFormationTarget();
             }

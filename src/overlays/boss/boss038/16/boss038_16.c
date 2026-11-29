@@ -15,7 +15,7 @@ MATCH void func_800C1848(void) {
     SELF(PartyMember)->header.mode = 2;
     Script_AnimStepLoop();
     if (SYS_TestFlag(g_SceneFlags, 2) != 0) {
-        Battle_LoadEnemyBattler((g_BattleCurrentEnemy->slot - 3) & BYTE_MASK, func_800AC704(ENEMY_ID_AMMONITE_ALT) & BYTE_MASK);
+        Battle_LoadEnemyBattler((g_BattleCurrentEnemy->slot - 3) & BYTE_MASK, Battle_FindEnemySlotById(ENEMY_ID_AMMONITE_ALT) & BYTE_MASK);
     }
 }
 

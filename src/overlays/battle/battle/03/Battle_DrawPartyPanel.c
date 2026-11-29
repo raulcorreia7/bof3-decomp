@@ -22,7 +22,7 @@ MATCH void Battle_DrawPartyPanel(s16 x, s16 y) {
     for (i = 0; i < g_Battle.party_count; i++) {
         column_x = x + 0x14;
         Battle_DrawTile(column_x, (s16)(y + 0xE), 9, 0, 0);
-        func_801D9E9C(column_x, (s16)(y + 0xE), g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].unk_0B, g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].flags, 0);
+        Battle_DrawGaugeBar(column_x, (s16)(y + 0xE), g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].unk_0B, g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].flags, 0);
         if (g_Game.members[i].chr.stats.max_ap != 0) {
             Battle_DrawPanelLine(column_x, (s16)(y + 0xE), (s16)(x + (g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].unk_0C + 0x14)), (s16)(y + 0xE), 100, 0, 200);
             if (g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].unk_0E != 0) {
@@ -36,8 +36,8 @@ MATCH void Battle_DrawPartyPanel(s16 x, s16 y) {
             clut = (g_Game.members[i].chr.status & 0xBFC) != 0;
         }
         UI_TextDrawString((s16)(x + 6), (s16)(y + 5), clut, CHARACTER_NAME_LENGTH, g_Game.members[i].chr.name);
-        func_801DA078((u16)(x + 0x3A), (u16)(y + 6), 1);
-        func_801DA078((u16)(x + 4), (u16)(y + 0xE), 0);
+        Battle_DrawStatLabel((u16)(x + 0x3A), (u16)(y + 6), 1);
+        Battle_DrawStatLabel((u16)(x + 4), (u16)(y + 0xE), 0);
         if (g_Game.members[i].chr.status & 0x4000) {
             clut = 2;
         } else {
