@@ -1,6 +1,0 @@
-#include "area057_13.h"
-
-/* func_801F2D30 */
-MATCH void Area_PauseBGM(void) {
-    SND_BGMPause(g_SndBGMId);
-}

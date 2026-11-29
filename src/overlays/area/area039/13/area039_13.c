@@ -1,20 +1,106 @@
-/* area039's code in link order: one translation unit for the whole .text run. */
+/* area039: one source file; the bytes show no boundary inside this image. */
 #include "area039_13.h"
 
-#include "func_801F2C04.c"
-#include "func_801F2C48.c"
-#include "func_801F2C88.c"
+MATCH s32 func_801F2C04(void) {
+    SYS_DISPATCH_BYTE(D_801F4C10, SELF(Actor)->unk_04);
+}
+
+MATCH void func_801F2C48(void) {
+    SELF(Actor)->unk_0A = 0x40;
+    SELF(Actor)->unk_04 = 1;
+    g_CurrentActor->unk_7E -= 2;
+}
+
+MATCH void func_801F2C88(void) {
+    Actor* work;
+
+    work = SELF(Actor);
+    if (work->unk_0A != 0) {
+        work->pos.x.fixed += ((s8*)(D_801F4C10 + 8))[work->unk_0A & 0xF] << 11;
+        work->pos.y.fixed -= ((s8*)(D_801F4C10 + 8))[work->unk_0A & 0xF] << 11;
+        work->unk_0A -= 1;
+        g_CurrentActor->unk_7E -= 2;
+    } else {
+        work->unk_04 = 0;
+    }
+}
+
 #include "overlays/area/shared/Area_SetCameraZOffset.h"
 #include "overlays/area/shared/Area_ResetCameraOffsetZ.h"
-#include "func_801F2D54.c"
-#include "func_801F2DE4.c"
-#include "func_801F2E1C.c"
-#include "func_801F2E54.c"
-#include "Area_DoNothing.c"
-#include "Area_DoNothing_801F2E94.c"
-#include "Area_PauseBGM.c"
-#include "func_801F2EC4.c"
-#include "func_801F2EEC.c"
-#include "func_801F2F0C.c"
-#include "func_801F2F68.c"
-#include "func_801F2F94.c"
+
+MATCH void func_801F2D54(void) {
+    s32 slot = Actor_FindFreeSpawned() & BYTE_MASK;
+
+    if (slot != GAME_NONE) {
+        g_SpawnedActors[slot].header.flags = 1;
+        g_SpawnedActors[slot].type         = 0x36;
+        g_SpawnedActors[slot].layer        = 0;
+    } else {
+        g_CurrentActor->unk_7E -= 2;
+    }
+}
+
+MATCH void func_801F2DE4(void) {
+    Area_CellSetCode(67, 54, 0);
+    Area_CellSetCode(68, 54, 0);
+}
+
+MATCH void func_801F2E1C(void) {
+    Area_CellSetCode(88, 13, 0x51);
+    Area_CellSetCode(89, 13, 0x51);
+}
+
+MATCH void func_801F2E54(void) {
+    Area_CellSetCode(88, 13, 0x50);
+    Area_CellSetCode(89, 13, 0x50);
+}
+
+/* func_801F2E8C */
+MATCH void Area_DoNothing(void) {
+}
+
+/* func_801F2E94 */
+MATCH void Area_DoNothing_801F2E94(void) {
+}
+
+/* func_801F2E9C */
+MATCH void Area_PauseBGM(void) {
+    SND_BGMPause(g_SndBGMId);
+}
+
+MATCH void func_801F2EC4(void) {
+    SND_BGMPlay(0xA3, 0x64, 8);
+}
+
+MATCH void func_801F2EEC(void) {
+    g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
+}
+
+MATCH void func_801F2F0C(void) {
+    s32 index;
+    u8* item;
+
+    item  = g_VitalItemIds;
+    index = 0;
+    do {
+        if (*item == 0xE) {
+            *item = 4;
+            return;
+        }
+        index += 1;
+        item += 1;
+    } while ((index & BYTE_MASK) < 0x20U);
+    Item_VitalAdd(VITAL_ITEM_PASSPORT);
+}
+
+MATCH void func_801F2F68(void) {
+    SND_SeqFadeOut(0U, 0, 4, 30);
+}
+
+MATCH void func_801F2F94(void) {
+    if (g_PartyFieldOrder[0] == 4) {
+        g_ScriptVars[1] = 0;
+        return;
+    }
+    g_ScriptVars[1] = 1;
+}

@@ -1,11 +1,82 @@
-/* area074's code in link order: one translation unit for the whole .text run. */
+/* area074: one source file; the bytes show no boundary inside this image. */
 #include "area074_13.h"
 
-#include "Area_AnswerMasterApprentice.c"
-#include "Area_AnswerMasterSubStep3.c"
-#include "Area_AnswerMasterSubStep5.c"
-#include "func_801F2CC0.c"
-#include "func_801F2D04.c"
-#include "func_801F2D48.c"
-#include "func_801F2E74.c"
-#include "func_801F2E94.c"
+/* func_801F2C04 */
+MATCH s32 Area_AnswerMasterApprentice(void) {
+    s8  sel;
+    s32 request;
+
+    sel = g_UIMessageChoice;
+    if (sel == 0) {
+        if (D_80144F94 & 0x20) {
+            g_UIMessageRequest = MSG_AREA074_MASTER_ACCEPT_APPRENTICE;
+            return;
+        }
+        request = MSG_AREA074_MASTER_REFUSE_APPRENTICE;
+    } else {
+        request = MSG_AREA074_MASTER_FAREWELL;
+    }
+    g_UIMessageRequest = request;
+    g_MenuMasterStep   = 6;
+}
+
+/* func_801F2C60 */
+MATCH void Area_AnswerMasterSubStep3(void) {
+    WORLD_FINISH_ANSWER_MESSAGE(3);
+}
+
+/* func_801F2C90 */
+MATCH void Area_AnswerMasterSubStep5(void) {
+    WORLD_FINISH_ANSWER_MESSAGE(5);
+}
+
+MATCH s32 func_801F2CC0(void) {
+    WORLD_ARM_ANSWER_MESSAGE(MSG_AREA074_MASTER_FAREWELL);
+}
+
+MATCH void func_801F2D04(void) {
+    WORLD_ARM_ANSWER_MESSAGE(MSG_AREA074_MASTER_FAREWELL);
+}
+
+MATCH void func_801F2D48(void) {
+    u8 dir;
+
+    g_CurrentActor->interaction_flags &= 0xFE;
+    if (g_Game.members[0].chr.character_id != 2) {
+        return;
+    }
+    dir = g_Game.members[0].facing & 0x7;
+    if (SELF(Actor)->timer != 0) {
+        return;
+    }
+    if (dir != 5 && dir != 1) {
+        return;
+    }
+    SELF(Actor)->direction = dir;
+    if (Actor_IsAheadBlocked(g_CurrentActor)) {
+        return;
+    }
+    g_CurrentActor->unk_7B = 3;
+    Area_MoveActorRoute(g_ScriptState, dir);
+    if (dir == 5) {
+        if (SYS_TestFlag(&g_Scenario2Flags[0x28], 6) != 0) {
+            SYS_ClearFlag(&g_Scenario2Flags[0x28], 6);
+        } else {
+            SYS_SetFlag(&g_Scenario2Flags[0x28], 5);
+        }
+    } else {
+        SYS_SetFlag(&g_Scenario2Flags[0x28], 6);
+    }
+    SND_PLAY_SE_ID(g_Game.members[0].unk_2C.value + 0x100);
+}
+
+MATCH void func_801F2E74(void) {
+    g_CurrentActor->interaction_flags = (u8)(g_CurrentActor->interaction_flags & 0xFE);
+}
+
+MATCH s32 func_801F2E94(void) {
+    Game_SetScriptActive();
+    g_SceneEventState.mode      = 4;
+    g_SceneEventState.selection = 7;
+    return 0;
+}

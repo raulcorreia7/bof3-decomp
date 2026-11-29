@@ -1,0 +1,448 @@
+/* area041: one source file; the bytes show no boundary inside this image. */
+#include "area041_13.h"
+
+MATCH s32 func_801F2C04(void) {
+    SYS_DISPATCH_BYTE(D_801F42DC, SELF(Actor)->header.step);
+}
+
+MATCH void func_801F2C48(void) {
+    u8 idx;
+
+    SELF(Actor)->param.unk_0B = SELF(Actor)->pos.x.part.integer;
+    idx                       = SELF(Actor)->param.unk_0B;
+    if (SYS_TestFlag(g_SceneFlagRows[D_801F42CC[idx]], D_801F42D0[idx])) {
+        SELF(Actor)->header.step = 3;
+        SELF(Actor)->pos.y.fixed = D_801F42C8[SELF(Actor)->param.unk_0B] + 2;
+    } else {
+        SELF(Actor)->header.step++;
+        SELF(Actor)->pos.y.fixed = D_801F42C8[SELF(Actor)->param.unk_0B];
+        func_801A4BC0(0x29, D_801F42C8[SELF(Actor)->param.unk_0B], 0x50);
+        func_801A4BC0(0x29, D_801F42C8[SELF(Actor)->param.unk_0B] + 1, 0x50);
+    }
+    SELF(Actor)->pos.x.fixed = -0x2B80;
+    SELF(Actor)->pos.y.fixed = (SELF(Actor)->pos.y.fixed << 7) - 0x4040;
+    func_801F2EFC();
+    func_801F3064();
+}
+
+MATCH void func_801F2DA8(void) {
+    if (SYS_TestFlag(g_SceneFlagRows[D_801F42CC[SELF(Actor)->param.unk_0B]], D_801F42D0[SELF(Actor)->param.unk_0B])) {
+        SELF(Actor)->timer = 0;
+        SELF(Actor)->header.step++;
+    }
+    func_801F2EFC();
+    func_801F3064();
+}
+
+MATCH void func_801F2E3C(void) {
+    SELF(Actor)->timer++;
+    SELF(Actor)->pos.y.fixed += 8;
+    if (SELF(Actor)->timer >= 32) {
+        SELF(Actor)->header.step++;
+        Area_CellSetCode(41, D_801F42C8[SELF(Actor)->param.unk_0B], 0);
+        Area_CellSetCode(41, D_801F42C8[SELF(Actor)->param.unk_0B] + 1, 0);
+    }
+    func_801F2EFC();
+}
+
+/* Draw the actor's two-row sprite quad and queue each row's cell. */
+MATCH void func_801F2EFC(void) {
+    POLY_FT4* prim;
+    SVECTOR*  quad;
+    s32       i;
+    long      depth;
+    long      flag;
+
+    i    = 0;
+    quad = g_ScratchPadVectors;
+    do {
+        prim = (POLY_FT4*)g_GfxPrimCursor;
+        SetPolyFT4(prim);
+        SetShadeTex(prim, 0);
+        quad[0].vx = quad[1].vx = quad[2].vx = quad[3].vx = SELF(Actor)->pos.x.fixed;
+        quad[0].vy = quad[2].vy = SELF(Actor)->pos.y.fixed + ((i + 1) << 7);
+        quad[1].vy = quad[3].vy = SELF(Actor)->pos.y.fixed + (i << 7);
+        quad[0].vz = quad[1].vz = -0x200;
+        quad[2].vz = quad[3].vz = -0x80;
+
+        RotTransPers4(&quad[0], &quad[1], &quad[2], &quad[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
+        Area_ApplyTileToQuad(D_801F42D4[i], prim, 1);
+        Area_CellAddPrim((SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN) << 9, (SELF(Actor)->pos.y.fixed + (i << 7) + (AREA_CELL_ORIGIN + AREA_CELL_HALF)) << 9, 1, sizeof(POLY_FT4));
+        i++;
+    } while (i < 2);
+}
+
+/* Draw the actor's sprite quad from its four projected corners and queue its cell. */
+MATCH void func_801F3064(void) {
+    POLY_FT4* prim;
+    SVECTOR*  quad;
+    SVECTOR*  corner1;
+    SVECTOR*  corner2;
+    SVECTOR*  corner3;
+    long      depth;
+    long      flag;
+
+    prim = (POLY_FT4*)g_GfxPrimCursor;
+    SetPolyFT4(prim);
+    SetShadeTex(prim, 0);
+
+    quad     = g_ScratchPadVectors;
+    corner1  = quad + 1;
+    corner2  = quad + 2;
+    corner3  = quad + 3;
+    quad->vx = corner1->vx = SELF(Actor)->pos.x.fixed + 0x10;
+    corner2->vx = corner3->vx = SELF(Actor)->pos.x.fixed + 0x10;
+    quad->vy = corner2->vy = SELF(Actor)->pos.y.fixed + 0x100;
+    corner1->vy = corner3->vy = SELF(Actor)->pos.y.fixed + 0x80;
+    quad->vz = corner1->vz = -0x160;
+    corner2->vz = corner3->vz = -0xE0;
+
+    RotTransPers4(quad, corner1, corner2, corner3, (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
+    Area_ApplyTileToQuad((0xBD50u << 16) | 0x00F9u, prim, 1);
+    Area_CellAddPrim((SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN) << 9, (SELF(Actor)->pos.y.fixed + 0x40C0) << 9, 1, sizeof(POLY_FT4));
+}
+
+MATCH void func_801F31AC(void) {
+    SYS_DISPATCH_BYTE(D_801F42EC, SELF(Actor)->header.step);
+}
+
+MATCH void func_801F31F0(void) {
+    if (SYS_TestFlag(D_80144EA0, 6)) {
+        SELF(Actor)->header.step = 6;
+        SELF(Actor)->pos.x.fixed = -0x2940;
+    } else {
+        SELF(Actor)->header.step += 1;
+        SELF(Actor)->pos.x.fixed = -0x2B80;
+    }
+    SELF(Actor)->pos.y.fixed      = -0x31C0;
+    COORD_INT(SELF(Actor)->pos.z) = -0x80;
+    func_801F2EFC();
+    func_801F3064();
+}
+
+MATCH void func_801F3290(void) {
+    if (SYS_TestFlag(D_80144EA0, 5)) {
+        SELF(Actor)->timer = 0;
+        SELF(Actor)->header.step += 1;
+    }
+    func_801F2EFC();
+    func_801F3064();
+}
+
+MATCH void func_801F32FC(void) {
+    SELF(Actor)->timer += 1;
+    SELF(Actor)->pos.x.fixed = ((SELF(Actor)->timer & 0x1) * 8) - 0x2B80;
+    if (SELF(Actor)->timer >= 8U) {
+        SELF(Actor)->timer       = 0;
+        SELF(Actor)->pos.x.fixed = -0x2B80;
+        SELF(Actor)->header.step += 1;
+    }
+    func_801F2EFC();
+    func_801F3064();
+}
+
+MATCH void func_801F338C(void) {
+    if (SYS_TestFlag(D_80144EA0, 6)) {
+        Actor* a = SELF(Actor);
+        s32    x = a->pos.x.fixed;
+
+        a->timer       = 0;
+        a->pos.x.fixed = x + 0x40;
+        SELF(Actor)->header.step++;
+    }
+    func_801F2EFC();
+    func_801F3064();
+}
+
+MATCH s32 func_801F3400(void) {
+    func_801F387C(D_801F4308[SELF(Actor)->timer] << 4);
+    SELF(Actor)->timer += 1;
+    if (SELF(Actor)->timer >= 41U) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x05));
+        SELF(Actor)->timer            = 0;
+        COORD_INT(SELF(Actor)->pos.z) = -0x88;
+        SELF(Actor)->header.step += 1;
+    }
+}
+
+MATCH void func_801F34AC(void) {
+    POLY_FT4* prim;
+    SVECTOR*  quad;
+    u16*      sxy;
+    long      p;
+    long      flag;
+    s32       i;
+
+    if (D_801F4334[SELF(Actor)->timer] != 0) {
+        func_801F387C(D_801F4334[SELF(Actor)->timer] << 4);
+    } else {
+        func_801F3704();
+    }
+
+    quad = g_ScratchPadVectors;
+    sxy  = (u16*)D_1F800034;
+    for (i = 0; i < 0xE; i += 2) {
+        prim = (POLY_FT4*)g_GfxPrimCursor;
+        SetPolyFT4(prim);
+        SetShadeTex(prim, 0);
+        setVector(quad, SELF(Actor)->pos.x.fixed + D_801F4344[i] * 0x80 + (s8)D_801F4354[i] * SELF(Actor)->timer * 8,
+                  SELF(Actor)->pos.y.fixed + D_801F4344[i + 1] * 0x80 + (s8)D_801F4354[i + 1] * SELF(Actor)->timer * 8, COORD_INT(SELF(Actor)->pos.z));
+        RotTransPers(quad, (long*)sxy, &p, &flag);
+        prim->x0 = prim->x2 = sxy[0] - SELF(Actor)->timer;
+        prim->y0 = prim->y1 = SPAD(0)->unk_34[1] - SELF(Actor)->timer;
+        prim->x1 = prim->x3 = sxy[0] + SELF(Actor)->timer;
+        prim->y2 = prim->y3 = SPAD(0)->unk_34[1] + SELF(Actor)->timer;
+        Area_ApplyTileToQuad(((0xD - SELF(Actor)->timer) << 19) + ((0xBA00u << 16) | 0x9124u), prim, 1);
+        Area_CellAddPrim((SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN) << 9, (SELF(Actor)->pos.y.fixed + AREA_CELL_ORIGIN) << 9, 6, sizeof(POLY_FT4));
+    }
+
+    SELF(Actor)->timer += 1;
+    if (SELF(Actor)->timer >= 0xE) {
+        SELF(Actor)->header.step += 1;
+    }
+}
+
+/* Draw the six-row sprite quad from the row table's cell pairs and sprite words. */
+MATCH void func_801F3704(void) {
+    POLY_FT4* prim;
+    SVECTOR*  quad;
+    u8*       cell_y;
+    u8*       cell_x;
+    s16       vz;
+    s32       i;
+    long      depth;
+    long      flag;
+
+    i      = 0;
+    quad   = g_ScratchPadVectors;
+    vz     = -0x88;
+    cell_y = D_801F4364 + 1;
+    cell_x = cell_y - 1;
+    for (; i < 6; i++) {
+        prim = (POLY_FT4*)g_GfxPrimCursor;
+        SetPolyFT4(prim);
+        SetShadeTex(prim, 0);
+        quad[0].vx = quad[1].vx = (*cell_x << 7) - (AREA_CELL_ORIGIN - AREA_CELL_HALF);
+        quad[2].vx = quad[3].vx = (*cell_x << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
+        quad[0].vy = quad[2].vy = (*cell_y << 7) - (AREA_CELL_ORIGIN - AREA_CELL_HALF);
+        quad[1].vy = quad[3].vy = (*cell_y << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
+        quad[0].vz = quad[1].vz = quad[2].vz = quad[3].vz = vz;
+
+        RotTransPers4(&quad[0], &quad[1], &quad[2], &quad[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
+        Area_ApplyTileToQuad((0xBD50u << 16) | D_801F4370[i], prim, 1);
+        Area_CellAddPrim(*cell_x << 16, *cell_y << 16, 0, sizeof(POLY_FT4));
+        cell_y += 2;
+        cell_x += 2;
+    }
+}
+
+MATCH void func_801F387C(s32 angle) {
+    SVECTOR   pos;
+    SVECTOR   rot;
+    MATRIX    matrix;
+    long      flag;
+    long      depth;
+    POLY_FT4* prim;
+    s32       i;
+
+    rot.vy = -angle;
+    rot.vz = 0;
+    rot.vx = 0;
+    setVector(&pos, SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, COORD_INT(SELF(Actor)->pos.z));
+
+    PushMatrix();
+    RotTransMatrix(&pos, matrix, &flag);
+    RotMatrix(&rot, &matrix);
+    MulMatrix2(&g_CameraMatrix, &matrix);
+    SetRotMatrix(&matrix);
+    SetTransMatrix(&matrix);
+
+    for (i = 0; i < 2; i++) {
+        prim = (POLY_FT4*)g_GfxPrimCursor;
+        SetPolyFT4(prim);
+        SetShadeTex(prim, 0);
+        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = 0;
+        g_ScratchPadVectors[0].vy = g_ScratchPadVectors[2].vy = (i + 1) << 7;
+        g_ScratchPadVectors[1].vy = g_ScratchPadVectors[3].vy = i << 7;
+        g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz = -0x180;
+        g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz = 0;
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &depth, &flag);
+        Area_ApplyTileToQuad(D_801F42D4[i], prim, 1);
+        Area_CellAddPrim((SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN) << 9, (SELF(Actor)->pos.y.fixed + (i << 7) + (AREA_CELL_ORIGIN + AREA_CELL_HALF)) << 9, 2, sizeof(POLY_FT4));
+    }
+    PopMatrix();
+}
+
+MATCH void func_801F3A48(void) {
+    s32 sel;
+    u8  value;
+
+    sel = g_UIMessageChoice;
+    MESSAGE_REQUEST_CLEAR();
+    if (sel == 0) {
+        Scene_SetupParty(1);
+        value = 0xA;
+    } else {
+        Scene_SetupParty(2);
+        value = 0x14;
+    }
+    g_ScriptVars[1] = value;
+}
+
+MATCH void func_801F3AA0(void) {
+    MESSAGE_REQUEST_CLEAR();
+    if (g_UIMessageChoice == 0) {
+        Scene_SetupParty(3U);
+        g_ScriptVars[1] = 0x1E;
+    } else {
+        Scene_SetupParty(4U);
+        g_ScriptWorkRecord->header.flags = 0;
+        g_ScriptVars[1]                  = 0x28;
+    }
+}
+
+#include "overlays/area/shared/UI_MessageClearRequest.h"
+
+MATCH void func_801F3B48(void) {
+    s32 choice;
+
+    choice             = g_UIMessageChoice;
+    g_UIMessageRequest = D_801F5678[choice];
+    if (choice == 0) {
+        if (SYS_TestFlag(g_SceneFlags, 6) == 0) {
+            SND_SEPlay(0x106);
+            Item_Add(ITEM_CATEGORY_ITEM, ITEM_CHEESE, 1, 0);
+            SYS_SetFlag(g_SceneFlags, 6);
+        }
+    }
+}
+
+MATCH void func_801F3BCC(void) {
+    u16 value;
+
+    if (g_UIMessageChoice == 0) {
+        if ((Item_Count(ITEM_CATEGORY_ITEM, ITEM_ANGLER, 0) & HALF_MASK) && (Item_Count(ITEM_CATEGORY_ITEM, ITEM_MARTIAN_SQUID, 0) & HALF_MASK) &&
+            (Item_Count(ITEM_CATEGORY_ITEM, ITEM_BEEF_JERKY, 0) & HALF_MASK) && (Item_Count(ITEM_CATEGORY_ITEM, ITEM_SWALLOW_EYE, 0) & HALF_MASK)) {
+            Item_Remove(ITEM_CATEGORY_ITEM, ITEM_ANGLER, 1, 0);
+            Item_Remove(ITEM_CATEGORY_ITEM, ITEM_MARTIAN_SQUID, 1, 0);
+            Item_Remove(ITEM_CATEGORY_ITEM, ITEM_BEEF_JERKY, 1, 0);
+            Item_Remove(ITEM_CATEGORY_ITEM, ITEM_SWALLOW_EYE, 1, 0);
+            g_UIMessageRequest = MSG_AREA041_MASTER_ACCEPT_APPRENTICE;
+            return;
+        }
+        value = 0x63;
+    } else {
+        value = 0x64;
+    }
+    g_UIMessageRequest = value;
+    g_MenuMasterStep   = 6;
+}
+
+/* func_801F3CD4 */
+MATCH s32 Area_AnswerMasterSubStep3(void) {
+    WORLD_FINISH_ANSWER_MESSAGE(3);
+}
+
+/* func_801F3D04 */
+MATCH void Area_AnswerMasterSubStep5(void) {
+    WORLD_FINISH_ANSWER_MESSAGE(5);
+}
+
+MATCH void func_801F3D34(void) {
+    WORLD_ARM_ANSWER_MESSAGE(MSG_AREA041_COME_AGAIN);
+}
+
+MATCH s32 func_801F3D78(void) {
+    WORLD_ARM_ANSWER_MESSAGE(MSG_AREA041_COME_AGAIN);
+}
+
+#include "overlays/area/shared/UI_MessageClear.h"
+
+#include "overlays/area/shared/Area_SetCameraZOffset.h"
+
+#include "overlays/area/shared/Area_ResetCameraOffsetZ.h"
+
+MATCH void func_801F3E3C(void) {
+    SYS_DISPATCH_BYTE(D_801F567C, SELF(Actor)->unk_04);
+}
+
+MATCH void func_801F3E80(void) {
+    SELF(Actor)->vel.x = 16384;
+    func_801F4118();
+    SELF(Actor)->unk_0A = 7;
+    SELF(Actor)->unk_04 = 1;
+    g_Game.current->u.field.unk_122 -= 2;
+}
+
+MATCH void func_801F3EE4(void) {
+    func_801F4118();
+    SELF(Actor)->unk_0A -= 1;
+    if (SELF(Actor)->unk_0A == 0) {
+        SELF(Actor)->unk_0A = 8;
+        SELF(Actor)->unk_04 = 2;
+    }
+    g_Game.current->u.field.unk_122 -= 2;
+}
+
+MATCH s32 func_801F3F68(void) {
+    Actor* actor;
+    s32    speed;
+
+    actor = SELF(Actor);
+    speed = actor->vel.x;
+    actor->unk_0A -= 1;
+    actor->pos.x.fixed += speed;
+    if (SELF(Actor)->unk_0A == 0) {
+        SELF(Actor)->unk_0A = 8;
+        SELF(Actor)->unk_04 = 3;
+    }
+    g_Game.current->u.field.unk_122 -= 2;
+}
+
+MATCH void func_801F3FDC(void) {
+    PartyMember* cur;
+
+    cur = g_Game.current;
+    SELF(Actor)->pos.x.fixed += SELF(Actor)->vel.x;
+    g_PaletteFades[cur->palette_fade].offset.r -= 2;
+    g_PaletteFades[g_Game.current->palette_fade].offset.g -= 2;
+    g_PaletteFades[g_Game.current->palette_fade].offset.b -= 2;
+    SELF(Actor)->unk_0A--;
+    if (SELF(Actor)->unk_0A == 0) {
+        SELF(Actor)->unk_04 = 0;
+    } else {
+        g_Game.current->u.field.unk_122 -= 2;
+    }
+}
+
+MATCH void func_801F4118(void) {
+    PartyMember* cur;
+
+    cur = g_Game.current;
+    SELF(Actor)->pos.x.fixed += SELF(Actor)->vel.x;
+    g_PaletteFades[cur->palette_fade].offset.r += 2;
+    g_PaletteFades[g_Game.current->palette_fade].offset.g += 2;
+    g_PaletteFades[g_Game.current->palette_fade].offset.b += 2;
+}
+
+MATCH void func_801F41F8(void) {
+    Area_CellSetCode(64, 40, 0);
+    Area_CellSetCode(64, 39, 0);
+}
+
+MATCH void func_801F4230(void) {
+    Area_ScrollStartRoute(8);
+}
+
+MATCH s32 func_801F4250(void) {
+    Game_SetScriptActive();
+    g_SceneEventState.mode      = 4;
+    g_SceneEventState.selection = 10;
+    return 0;
+}
+
+MATCH void func_801F4288(u8* actor) {
+    SYS_SetFlag(g_SceneEventFlags, D_801F5651[actor[0x7A]]);
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));
+}

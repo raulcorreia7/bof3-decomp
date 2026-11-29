@@ -1,6 +1,19 @@
-/* area069's code in link order: one translation unit for the whole .text run. */
+/* area069: one source file; the bytes show no boundary inside this image. */
 #include "area069_13.h"
 
-#include "Area_RunGlideStep.c"
-#include "func_801F2C48.c"
-#include "func_801F2C88.c"
+/* func_801F2C04 */
+MATCH s32 Area_RunGlideStep(void) {
+    SYS_DISPATCH_BYTE(D_801F3DF0, SELF(Actor)->unk_04);
+}
+
+MATCH void func_801F2C48(void) {
+    SELF(Actor)->unk_0A = 0x40;
+    SELF(Actor)->unk_04 = 1;
+    g_Game.current->u.field.unk_122 -= 2;
+}
+
+#include "overlays/area/shared/Area_SlideActorStep.h"
+
+MATCH void func_801F2C88(void) {
+    AREA_SLIDE_ACTOR_STEP(D_801F3DF0);
+}
