@@ -217,9 +217,7 @@ MATCH void func_801EF280(s32* values) {
                 prim->b1 = 0xC0 - SELF(PartyMember)->unk_09 * 2;
                 break;
             case 2:
-                prim->r0 = SELF(PartyMember)->unk_09 * 5 + 0x36;
-                prim->g0 = SELF(PartyMember)->unk_09 * 4 + 0x36;
-                prim->b0 = 0xB0 - SELF(PartyMember)->unk_09;
+                setRGB0(prim, SELF(PartyMember)->unk_09 * 5 + 0x36, SELF(PartyMember)->unk_09 * 4 + 0x36, 0xB0 - SELF(PartyMember)->unk_09);
                 break;
             case 5:
                 prim->r1 = SELF(PartyMember)->unk_09 * 4 + 0x50;
@@ -227,9 +225,7 @@ MATCH void func_801EF280(s32* values) {
                 prim->b1 = 0xC0 - SELF(PartyMember)->unk_09 * 2;
                 break;
             case 6:
-                prim->r0 = SELF(PartyMember)->unk_09 * 4 + 0x46;
-                prim->g0 = SELF(PartyMember)->unk_09 * 3 + 0x46;
-                prim->b0 = 0xB0 - SELF(PartyMember)->unk_09;
+                setRGB0(prim, SELF(PartyMember)->unk_09 * 4 + 0x46, SELF(PartyMember)->unk_09 * 3 + 0x46, 0xB0 - SELF(PartyMember)->unk_09);
                 break;
         }
     }

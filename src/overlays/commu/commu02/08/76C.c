@@ -2298,8 +2298,7 @@ MATCH void func_801D851C(s16 x, s16 y, s32 width, u8 index) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G4));
     prim = (POLY_G4*)g_GfxPrimCursor;
     SetPolyG4(prim);
-    prim->x0 = x;
-    prim->y0 = middle;
+    setXY0(prim, x, middle);
     prim->x1 = x + width;
     prim->y1 = middle;
     prim->x2 = prim->x0;
