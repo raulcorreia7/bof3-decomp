@@ -10,7 +10,7 @@ MATCH u8 func_801F4CF0(u16 frame) {
     } else {
         y = 4030464;
     }
-    func_801F5190(0x428000, 0x638000, y, 0x638000);
+    Area_ColonySpawnTrail(0x428000, 0x638000, y, 0x638000);
     if (frame == 5) {
         SND_SEPlay(0x206);
     }

@@ -6,7 +6,7 @@ MATCH void func_801F35B0(void) {
 
     count = SELF(Actor)->unk_0A;
     if (count == SELF(Actor)->unk_06) {
-        func_801F40D0(count);
+        Area_DeisSpawnRay(count);
         if (SELF(Actor)->unk_06 != 0) {
             SELF(Actor)->unk_06 -= 2;
         }
@@ -14,7 +14,7 @@ MATCH void func_801F35B0(void) {
     } else {
         SELF(Actor)->unk_0A = count + 1;
     }
-    func_801F42E8();
+    Area_DeisDrawRays();
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE && g_UIMessageRequest == 0x12 && g_ScenarioState.step == 0xC) {
         task         = SELF(Actor);
         task->timer  = 0;

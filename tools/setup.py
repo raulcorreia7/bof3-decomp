@@ -25,7 +25,7 @@ MEDIA = ROOT / "inputs/external"
 MISSING = f"""setup: retail media is missing. The build reads your own copy of the US disc.
 setup: dump your own disc and put the two-track CUE/BIN set (Redump, 'Breath of Fire III (USA)') in {MEDIA}/,
 setup: then run tools/setup.sh again.
-setup: until then the disc-free checks work: meson setup build/meson && meson compile -C build/meson check-tree check-asm"""
+setup: until then the disc-free checks work: meson compile -C build/meson check-tree check-asm"""
 
 
 def find_media() -> tuple[Path, list[Path]]:
@@ -59,6 +59,7 @@ def extractor() -> str:
             "setup: tools/bof3-tools is empty; run: git submodule update --init tools/bof3-tools"
         )
     target = (ROOT / (os.environ.get("CARGO_TARGET_DIR") or "build/rust")).resolve()
+    print("setup: building the disc extractor (cargo downloads its crates)")
     subprocess.run(
         ["cargo", "build", "--locked", "--release", "--no-default-features",
          "--bin", "bof3", "--manifest-path", str(manifest), "--target-dir", str(target)],

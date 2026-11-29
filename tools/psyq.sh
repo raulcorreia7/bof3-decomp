@@ -38,6 +38,7 @@ if [ ! -f "$archive" ]; then
     archive=$DOWNLOAD
     if [ ! -f "$archive" ]; then
         mkdir -p "$(dirname "$archive")"
+        echo "psyq: downloading $URL"
         curl --fail --location --silent --show-error --retry 3 -o "$archive.tmp" "$URL"
         mv "$archive.tmp" "$archive"
     fi

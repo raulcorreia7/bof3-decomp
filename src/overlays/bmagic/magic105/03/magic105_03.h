@@ -12,7 +12,8 @@ extern s16           D_801F004C[];
 extern u8            D_801F005C[][3];
 
 void                func_801EF2F0(void);
-void                func_801EF880(void);
+/* func_801EF880 */
+void                BMagic_DispatchEffectModeAt11(void);
 void                func_801EFCF0(void);
 extern s16          D_801F004E[];
 /* The step handlers the bank-swap runner dispatches. */

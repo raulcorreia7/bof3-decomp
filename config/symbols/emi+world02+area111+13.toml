@@ -2,4 +2,9 @@
 g_SceneEventStep_u8 = { addr = 0x801448EC, type = "u8", alias = true, source = "The scene event step byte (0x801448EC) as a u8 array; Fishing_ShowLocation and func_801F3EE8 read and step it." }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x60, source = "The switch table of func_801F3EE8: 24 jump targets of its jr dispatch." }
 Area_ClearActor = { addr = 0x801F2D80, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Area_RelayPlatformSlideRun = { addr = 0x801F30EC, type = "func", source = "Dispatches the slide effect's steps; port routine at the same address as evidence" }
+Area_RelayPlatformSlideStart = { addr = 0x801F3130, type = "func", source = "Sets the slide's start position; ends the effect when story flag 0x28 is set; port routine as evidence" }
+Area_RelayPlatformSlideWaitFlag = { addr = 0x801F319C, type = "func", source = "Waits for story flag 0x28, then draws; port routine as evidence" }
+Area_RelayPlatformSlideMove = { addr = 0x801F31F0, type = "func", source = "Moves the slide until its limit, then ends the effect; port routine as evidence" }
+Area_RelayPlatformDrawSlide = { addr = 0x801F3244, type = "func", source = "Draws the slide as a textured quad; port routine as evidence" }
 UI_MessageAnswerSelect = { addr = 0x801F33D0, type = "func", source = "Sets g_UIMessageRequest to 3 when g_UIMessageChoice is nonzero, otherwise to 2." }

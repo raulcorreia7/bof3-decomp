@@ -45,5 +45,5 @@ MATCH void func_801F35B0(void) {
     } while (i < 2);
     g_AreaCameraRefreshCount = 2;
     SELF(Actor)->header.step++;
-    func_801F3950(SELF(Actor)->direction, COORD_INT(SELF(Actor)->pos.z));
+    Area_BlockRoomDrawLift(SELF(Actor)->direction, COORD_INT(SELF(Actor)->pos.z));
 }

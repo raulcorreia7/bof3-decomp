@@ -13,7 +13,7 @@ MATCH void BMagic_HolocaustTask(void) {
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 
-    BMAGIC_RUN_EFFECT_SLOTS(D_801F05D8, func_801EFF40);
+    BMAGIC_RUN_EFFECT_SLOTS(D_801F05D8, BMagic_DispatchEffectModeAt5);
 }
 
 /* func_801EED18 */

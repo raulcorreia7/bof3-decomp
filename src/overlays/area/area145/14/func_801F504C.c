@@ -37,7 +37,7 @@ MATCH u8 func_801F504C(s32 t, u32 stage) {
         moved_y = duration;
     }
     y = g_PartyActors[(u8)stage].pos.y.fixed + dy * (u16)moved_y;
-    func_801F5190(g_PartyActors[(u8)stage].pos.x.fixed, g_PartyActors[(u8)stage].pos.y.fixed, x, y);
+    Area_ColonySpawnTrail(g_PartyActors[(u8)stage].pos.x.fixed, g_PartyActors[(u8)stage].pos.y.fixed, x, y);
     if (elapsed < step->duration) {
         return 1;
     }

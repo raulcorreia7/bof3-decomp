@@ -16,6 +16,7 @@ BMagic_DivineBreathBeamDrawDisc = { addr = 0x801EF258, type = "func", source = "
 BMagic_DivineBreathBeamDrawWall = { addr = 0x801EF508, type = "func", source = "DivineBreath effect routine: beam draw wall. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DivineBreathBurstWait = { addr = 0x801EF890, type = "func", source = "DivineBreath effect routine: burst wait. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DivineBreathBurstShrink = { addr = 0x801EF960, type = "func", source = "DivineBreath effect routine: burst shrink. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_DispatchEffectModeAt8 = { addr = 0x801EFB48, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicEffectModeRoutines, starting at entry 8." }
 BMagic_DivineBreathMoteRun = { addr = 0x801EFB8C, type = "func", source = "DivineBreath effect routine: mote run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DivineBreathMoteLaunch = { addr = 0x801EFCE4, type = "func", source = "DivineBreath effect routine: mote launch. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DivineBreathMoteDrawStar = { addr = 0x801EFFC8, type = "func", source = "DivineBreath effect routine: mote draw star. Role read from the body, with the port's routine at the same address as evidence." }

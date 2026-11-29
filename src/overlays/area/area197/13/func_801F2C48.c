@@ -4,8 +4,8 @@ MATCH void func_801F2C48(void) {
     Vec3S32 from;
     Vec3S32 to;
 
-    func_801F30E4();
-    func_801F3474();
+    Area_ChimeraClearChips();
+    Area_ChimeraClearDots();
 
     from.x = TO_COORD(2);
     from.y = TO_COORD(119);
@@ -13,8 +13,8 @@ MATCH void func_801F2C48(void) {
     to.x   = TO_COORD(5);
     to.y   = TO_COORD(119);
     to.z   = TO_COORD(512);
-    func_801F3110(0, 32, &from, &to);
-    func_801F34A0(0, 32, &from, &to);
+    Area_ChimeraInitChips(0, 32, &from, &to);
+    Area_ChimeraInitDots(0, 32, &from, &to);
 
     from.x = TO_COORD(5);
     from.y = TO_COORD(119);
@@ -22,8 +22,8 @@ MATCH void func_801F2C48(void) {
     to.x   = TO_COORD(10);
     to.y   = TO_COORD(119);
     to.z   = TO_COORD(512);
-    func_801F3110(32, 96, &from, &to);
-    func_801F34A0(32, 96, &from, &to);
+    Area_ChimeraInitChips(32, 96, &from, &to);
+    Area_ChimeraInitDots(32, 96, &from, &to);
 
     from.x = TO_COORD(10);
     from.y = TO_COORD(119);
@@ -31,8 +31,8 @@ MATCH void func_801F2C48(void) {
     to.x   = TO_COORD(13);
     to.y   = TO_COORD(119);
     to.z   = TO_COORD(512);
-    func_801F3110(96, 128, &from, &to);
-    func_801F34A0(96, 128, &from, &to);
+    Area_ChimeraInitChips(96, 128, &from, &to);
+    Area_ChimeraInitDots(96, 128, &from, &to);
 
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 7));
     SELF(Actor)->header.step = 0;

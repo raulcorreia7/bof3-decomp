@@ -18,7 +18,7 @@ MATCH void BMagic_SuddenDeathTask(void) {
             swap                  = Magic063ClaimTask((u8)count << 5);
             g_BMagicOrbit         = D_801F0454 + ((u8)count << 5);
             g_BattleEffectBattler = swap;
-            func_801EF340();
+            BMagic_DispatchEffectModeAt1();
             g_BattleEffectBattler = saved;
         }
         count += 1;
@@ -163,7 +163,8 @@ MATCH void func_801EF1C8(void) {
 
 #include "overlays/bmagic/shared/Effect_EndOnZeroTick.h"
 
-MATCH void func_801EF340(void) {
+/* func_801EF340 */
+MATCH void BMagic_DispatchEffectModeAt1(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines + 1, 1, g_BMagicOrbit);
 }
 

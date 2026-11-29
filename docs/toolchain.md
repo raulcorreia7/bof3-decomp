@@ -8,24 +8,25 @@ image id such as `emi/battle/battle/03`; equal addresses in different targets ar
 `pyproject.toml` and `uv.lock` pin the Python packages, each `third_party/` gitlink pins its
 checkout, and `tools/setup.sh` checks the SHA-256 of every compiler download.
 
-| Tool                                                         | Purpose                                             | Install                                                          | Needed by              |
-| ------------------------------------------------------------ | --------------------------------------------------- | ---------------------------------------------------------------- | ---------------------- |
-| `git`, `curl`, `tar`, `sha256sum`, `unzip`, `7z`             | Fetch and unpack the toolchain and the SDK          | system package                                                   | `tools/setup.sh`       |
-| [`uv`](https://docs.astral.sh/uv/)                           | Creates the `.venv` Python environment              | its installer or a system package                                | `tools/setup.sh`       |
-| `cargo` 1.99 or later, a C compiler                          | Build the disc extractor                            | [rustup](https://rustup.rs/), system package                     | extracting the disc    |
-| Meson 1.3 or later, Ninja                                    | Build and check the images                          | system package or `uv tool install meson ninja`                  | every build            |
-| `clang-format`                                               | Formats C; pinned 23.1.5 by `pyproject.toml`        | `tools/setup.sh --dev`                                           | `format`               |
-| [`dprint`](https://github.com/dprint/dprint/releases/latest) | Formats Markdown, JSON and TOML                     | release binary on `PATH`; it needs no Node runtime               | `format`               |
-| `shellcheck`                                                 | Lints the shell scripts; pinned by `pyproject.toml` | `tools/setup.sh --dev`                                           | CI shell lint          |
-| Ruff, pytest                                                 | Lint Python; run the tool tests                     | `tools/setup.sh --dev`                                           | `format`, `meson test` |
-| `splat64[mips]`, `spimdisasm`                                | Split and disassembly                               | `tools/setup.sh`                                                 | game build             |
-| `maspsx`                                                     | ASPSX emulation                                     | `third_party/` submodule, set up by `tools/setup.sh`             | game build             |
-| `decomp-permuter`, `asm-differ`, `m2c`                       | Permuter, differ, decompiler                        | `third_party/` submodules, set up by `tools/setup.sh --matching` | matching               |
-| `coddog`, `objdiff-cli`, `rizin`                             | Twin search, function diff and report, disassembly  | [matching tools](#matching-tools)                                | matching, analysis     |
+| Tool                                                         | Purpose                                                | Install                                                          | Needed by              |
+| ------------------------------------------------------------ | ------------------------------------------------------ | ---------------------------------------------------------------- | ---------------------- |
+| `git`, `curl`, `tar`, `sha256sum`, `unzip`, `7z`             | Fetch and unpack the toolchain and the SDK             | system package                                                   | `tools/setup.sh`       |
+| [`uv`](https://docs.astral.sh/uv/)                           | Creates the `.venv` Python environment                 | its installer or a system package                                | `tools/setup.sh`       |
+| `cargo` 1.99 or later, a C compiler                          | Build the disc extractor                               | [rustup](https://rustup.rs/), system package                     | extracting the disc    |
+| Meson, Ninja                                                 | Build and check the images; pinned by `pyproject.toml` | `tools/setup.sh --dev`, then `.venv/bin` on `PATH`               | every build            |
+| Python 3.12 or later                                         | Runs the tools                                         | system package                                                   | `tools/setup.sh`       |
+| `clang-format`                                               | Formats C; pinned 23.1.5 by `pyproject.toml`           | `tools/setup.sh --dev`                                           | `format`               |
+| [`dprint`](https://github.com/dprint/dprint/releases/latest) | Formats Markdown, JSON and TOML                        | release binary on `PATH`; it needs no Node runtime               | `format`               |
+| `shellcheck`                                                 | Lints the shell scripts; pinned by `pyproject.toml`    | `tools/setup.sh --dev`                                           | CI shell lint          |
+| Ruff, pytest                                                 | Lint Python; run the tool tests                        | `tools/setup.sh --dev`                                           | `format`, `meson test` |
+| `splat64[mips]`, `spimdisasm`                                | Split and disassembly                                  | `tools/setup.sh`                                                 | game build             |
+| `maspsx`                                                     | ASPSX emulation                                        | `third_party/` submodule, set up by `tools/setup.sh`             | game build             |
+| `decomp-permuter`, `asm-differ`, `m2c`                       | Permuter, differ, decompiler                           | `third_party/` submodules, set up by `tools/setup.sh --matching` | matching               |
+| `coddog`, `objdiff-cli`, `rizin`                             | Twin search, function diff and report, disassembly     | [matching tools](#matching-tools)                                | matching, analysis     |
 
 ## Setup
 
-Install the host tools above, then run the [README commands](../README.md#commands). Add
+Install the host tools above (`tools/setup.sh --check` lists what is missing), then run the [README commands](../README.md#commands). Add
 `--matching` to `tools/setup.sh` for the permuter, the differ and m2c.
 
 Put your disc in `inputs/external/` before `tools/setup.sh` ([inputs](../inputs/README.md)). The
@@ -33,13 +34,14 @@ script is safe to run again; each step checks its result first. It runs:
 
 1. `git submodule update --init` for the submodules the options need. Clone without
    `--recurse-submodules`: it would also fetch the `references/` citations and `tools/bof3-tools`.
-2. `uv sync --locked`: the base Python groups, plus pytest and Ruff with `--dev`, plus the matching
-   tools with `--matching`.
+2. `uv sync --locked`: the base Python packages, plus Meson, Ninja, clang-format, Ruff, pytest and
+   the other dev tools with `--dev`, plus the matching tools with `--matching`.
 3. The pinned GCC 2.7.2 PSX compiler, the object parser and the PSn00b binutils, each checked by
    SHA-256, and `tools/psyq.sh`, which stages PsyQ 3.7 (skipped with `--no-sdk`).
 4. `tools/setup.py`: builds the `tools/bof3-tools` extractor, checks the tracks, extracts the disc
    into `build/disc`, checks every extracted file, unpacks every EMI archive, materializes the targets
    under `build/` and checks every code image ([disc manifest](#disc-manifest)).
+5. `meson setup build/meson` (with `--dev`, which installs Meson), so a fresh clone builds with `meson compile`.
 
 `--no-payloads` skips step 4. `--no-sdk` skips `tools/psyq.sh`: no SDK object is downloaded or
 staged, and the tracked `include/psyq/` headers still work. The build uses `CARGO_TARGET_DIR` when set, else `build/rust/`. clangd reads the
@@ -97,26 +99,27 @@ curl -fL https://github.com/rizinorg/rizin/releases/download/v0.9.1/rizin-v0.9.1
 
 ## Commands
 
-Run each as `meson compile -C build/meson <name>`. `<image>` is a target id with `/` written as `+`.
-A check that compares with a base ref uses the newest of `public/main`, `origin/main` and `main`
-(`tools/lib/baseref.sh`) and compares its merge base with HEAD, so a branch that is behind does not
-look as if it dropped what newer commits added. CI has no disc and runs no byte check: the local
-`check` on every touched image is the proof.
+Run each as `meson compile -C build/meson <name>`; `meson compile -C build/meson` alone builds every
+image. `<image>` is a target id with `/` written as `+`. The first five rows are the build stages in
+order ([units: build stages](units.md#build-stages)); a change rebuilds its stage and the ones after it.
 
-| Name              | Does                                                                                                                                                                                                                                                                                                                                             |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| (none)            | Build every image to `build/meson/<image>.bin`.                                                                                                                                                                                                                                                                                                  |
-| `check`           | Build, then compare every image with its retail SHA-1.                                                                                                                                                                                                                                                                                           |
-| `check-<image>`   | The same for one image, for example `check-exe+slus_004_22`.                                                                                                                                                                                                                                                                                     |
-| `disc`            | Rebuild every EMI archive from the built images, patch a copy of your disc into `build/disc-rebuild/`, and compare every file, both tracks and the cue with `config/disc.toml`. One line per mismatch, else `disc: all N files and both tracks match`. Needs the disc and every image; not a push check, and CI skips it because CI has no disc. |
-| `check-headers`   | Compile every public header on its own.                                                                                                                                                                                                                                                                                                          |
-| `check-plain`     | Compile every C source as plain C, without `MATCHING`, so no source depends on a matching helper.                                                                                                                                                                                                                                                |
-| `check-tree`      | Reject what [pre-push](../tools/README.md#pre-push) lists for it.                                                                                                                                                                                                                                                                                |
-| `check-asm`       | Reject more `INCLUDE_ASM` lines than at the [base ref](#commands), in total or in any one image. An image is keyed by the last two folders of its source directory (`game/00`; `slus` and `logo` stand alone).                                                                                                                                   |
-| `format`          | Format C, Python, TOML and Markdown.                                                                                                                                                                                                                                                                                                             |
-| `format-check`    | The same steps in check mode; no file changes.                                                                                                                                                                                                                                                                                                   |
-| `report`          | Write `build/report.json`, the input of the status site. Needs `objdiff-cli`.                                                                                                                                                                                                                                                                    |
-| `rz+<image>.rzdb` | The Rizin project that `bin/rz` opens.                                                                                                                                                                                                                                                                                                           |
+| Name              | Does                                                                                                                                                                                                                                                         |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `engine`          | Compile and link the two executable images.                                                                                                                                                                                                                  |
+| `overlays`        | Compile and link every overlay image against the executable.                                                                                                                                                                                                 |
+| `archives`        | Pack every EMI archive of the disc to `build/meson/archive+<path>`: its extracted entries, with the built image in each slot it fills. Needs the disc and the `bof3` command.                                                                                |
+| `disc`            | Patch a copy of your disc with the packed archives and the executables into `build/disc-rebuild/`, and compare every file, both tracks and the cue with `config/disc.toml`. Needs the disc; CI has none.                                                     |
+| `check`           | Build every image, then compare each with its retail SHA-1. `check-<image>` does one image, for example `check-exe+slus_004_22`.                                                                                                                             |
+| `report`          | Write `build/report.json`, the input of the status site, and compare its MATCH count with the markers in the source. Needs `objdiff-cli`.                                                                                                                    |
+| `format`          | Format C, Python, TOML and Markdown. `format-check` runs the same steps without changing a file.                                                                                                                                                             |
+| `pre-push`        | Run every check a push needs ([pre-push](../tools/README.md#pre-push)): the byte `check` when there is a disc, then the rest. A check that compares with a base ref uses the newest of `public/main`, `origin/main` and `main`, at its merge base with HEAD. |
+| `check-headers`   | Compile every public header on its own.                                                                                                                                                                                                                      |
+| `check-plain`     | Compile every C source as plain C, without `MATCHING`, so no source depends on a matching helper.                                                                                                                                                            |
+| `check-tree`      | Reject what [pre-push](../tools/README.md#pre-push) lists for it.                                                                                                                                                                                            |
+| `check-asm`       | Reject more `INCLUDE_ASM` lines than at the base ref, in total or in any one image. An image is keyed by the last two folders of its source directory (`game/00`; `slus` and `logo` stand alone).                                                            |
+| `rz+<image>.rzdb` | The Rizin project that `bin/rz` opens.                                                                                                                                                                                                                       |
+
+CI has no disc and runs no byte check: the local `check` on every touched image is the proof.
 
 `meson test -C build/meson` runs the Python tool tests (needs `tools/setup.sh --dev`). To start over,
 delete `build/meson` and run `meson setup build/meson`; the extracted disc stays in `build/disc`.

@@ -16,5 +16,5 @@ MATCH void func_801F2EC0(void) {
 advance:
     work->header.step++;
 call:
-    func_801F3050();
+    Area_BlockRoomDrawGate();
 }

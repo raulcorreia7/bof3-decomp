@@ -11,5 +11,5 @@ MATCH void func_801F2D70(void) {
         SELF(Actor)->header.mode = 3;
     }
     Area_DrawScreenTint();
-    func_801F2FCC();
+    Area_GarrFightRedrawSprites();
 }

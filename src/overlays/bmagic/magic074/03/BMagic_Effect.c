@@ -19,7 +19,7 @@ MATCH void BMagic_VigorTask(void) {
             saved                 = g_BattleEffectBattler;
             D_801F20DC            = &BMAGIC_EFFECT_SLOTS[i];
             g_BattleEffectBattler = BMAGIC_EFFECT_SLOTS[i].battler;
-            func_801EF710();
+            BMagic_DispatchEffectModeAt1();
             g_BattleEffectBattler = saved;
         }
     }
@@ -70,7 +70,8 @@ MATCH void BMagic_VigorActorStart(void) {
 /* func_801EF6A4 */
 #include "overlays/bmagic/shared/Effect_EndRecovery.h"
 
-MATCH void func_801EF710(void) {
+/* func_801EF710 */
+MATCH void BMagic_DispatchEffectModeAt1(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 1, D_801F20DC);
 }
 

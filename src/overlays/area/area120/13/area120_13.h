@@ -26,8 +26,10 @@ ASSERT_SIZE(AreaScreenRect, 0x8);
 
 #define AREA120_IMAGE_RECT ((AreaScreenRect*)D_801F43B8)
 
-void func_801F35B8(void);
-u8   func_801F36B0(void);
+/* func_801F35B8 */
+void Area_GaistInitSparks(void);
+/* func_801F36B0 */
+u8   Area_GaistRunSparks(void);
 
 extern u8 D_801F43E4;
 
@@ -88,7 +90,8 @@ ASSERT_SIZE(AreaRiseTile, 0x0C);
 extern s16 D_801F4F34[];
 
 /* Queues the effect's sprite at its 16.16 position. */
-void func_801F3468(AreaEffect* effect);
+/* func_801F3468 */
+void Area_GaistDrawSpark(AreaEffect* effect);
 
 /* g_GameEntryState and the byte after it, read as one word. */
 extern u32 g_GameEntryStateWord;
@@ -96,8 +99,10 @@ extern u8  D_801EB748[];
 extern u8  D_801F4404[];
 extern u8  D_801F4405[];
 
-void func_801F3630(void);
+/* func_801F3630 */
+void Area_GaistAddSpark(void);
 
-void func_801F3F5C(s32 part, s32 span, s32 phase_step, s32 offset);
+/* func_801F3F5C */
+void Area_GaistDrawPulse(s32 part, s32 span, s32 phase_step, s32 offset);
 
 #endif
