@@ -236,13 +236,16 @@ MATCH void func_800C22F0(u8 index) {
     D_800C35EC[index]();
 }
 
-MATCH void func_800C2328(void) {
+/* func_800C2328 */
+MATCH void Boss_DoNothing(void) {
 }
 
-MATCH void func_800C2330(void) {
+/* func_800C2330 */
+MATCH void Boss_DoNothing_800C2330(void) {
 }
 
-MATCH void func_800C2338(void) {
+/* func_800C2338 */
+MATCH void Boss_DoNothing_800C2338(void) {
 }
 
 MATCH void func_800C2340(u8 arg0, u8 index, u8 value) {

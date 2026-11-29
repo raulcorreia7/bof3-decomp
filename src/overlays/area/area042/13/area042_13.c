@@ -1,7 +1,8 @@
 /* area042: one source file; the bytes show no boundary inside this image. */
 #include "area042_13.h"
 
-MATCH void func_801F2C40(void) {
+/* func_801F2C40 */
+MATCH void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F52D0, SELF(Actor)->header.mode);
 }
 
@@ -122,7 +123,8 @@ MATCH void func_801F3280(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2
     GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_G4));
 }
 
-MATCH void func_801F35FC(void) {
+/* func_801F35FC */
+MATCH void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F52E8, SELF(Actor)->header.step);
 }
 
@@ -192,7 +194,8 @@ MATCH void func_801F37A8(s32 depth, s32 color) {
     } while (i < AREA_PAYLOAD_QUAD_COUNT);
 }
 
-MATCH s32 func_801F3944(void) {
+/* func_801F3944 */
+MATCH s32 Area_RunStep2(void) {
     SYS_DISPATCH_BYTE(D_801F5334, SELF(Actor)->header.step);
 }
 

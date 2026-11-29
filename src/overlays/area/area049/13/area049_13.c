@@ -284,7 +284,8 @@ MATCH u8 func_80117900(void) {
     return result;
 }
 
-MATCH void func_80117A30(void) {
+/* func_80117A30 */
+MATCH void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801181AC, SELF(Actor)->header.step);
 }
 
@@ -328,7 +329,8 @@ MATCH void func_80117B60(s32 scale) {
     g_GfxPalettePending = 1;
 }
 
-MATCH void func_80117BF4(void) {
+/* func_80117BF4 */
+MATCH void Area_RunStep2(void) {
     SYS_DISPATCH_BYTE(D_801181B4, SELF(Actor)->header.step);
 }
 

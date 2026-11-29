@@ -30,19 +30,23 @@ MATCH void Boss_EnemyScriptMode(s32 mode) {
     D_800C1AF4[(u8)mode]();
 }
 
-MATCH void func_800C199C(void) {
+/* func_800C199C */
+MATCH void Boss_DoNothing(void) {
 }
 
 MATCH void func_800C19A4(void) {
 }
 
-MATCH void func_800C19AC(void) {
+/* func_800C19AC */
+MATCH void Boss_DoNothing_800C19AC(void) {
 }
 
-MATCH void func_800C19B4(void) {
+/* func_800C19B4 */
+MATCH void Boss_DoNothing_800C19B4(void) {
 }
 
-MATCH void func_800C19BC(void) {
+/* func_800C19BC */
+MATCH void Boss_DoNothing_800C19BC(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"

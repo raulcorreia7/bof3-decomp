@@ -159,7 +159,8 @@ MATCH void func_801F31D0(void) {
     Actor_Clear();
 }
 
-MATCH void func_801F3244(void) {
+/* func_801F3244 */
+MATCH void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F46B0, SELF(Actor)->header.mode);
 }
 
@@ -345,7 +346,8 @@ MATCH void func_801F39BC(void) {
     Actor_Clear();
 }
 
-MATCH void func_801F3A64(void) {
+/* func_801F3A64 */
+MATCH void Area_RunMode2(void) {
     SYS_DISPATCH_BYTE(D_801F46EC, SELF(Actor)->header.mode);
 }
 

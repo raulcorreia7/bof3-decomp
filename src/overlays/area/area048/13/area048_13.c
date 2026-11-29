@@ -167,7 +167,8 @@ MATCH void func_801F3434(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2
     GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_G4));
 }
 
-MATCH void func_801F37B0(void) {
+/* func_801F37B0 */
+MATCH void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F4D80, SELF(Actor)->header.step);
 }
 

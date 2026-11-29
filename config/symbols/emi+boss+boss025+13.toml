@@ -9,13 +9,16 @@ jtbl_800C181C = { addr = 0x800C181C, type = "Callback", size = 0x18, source = "T
 jtbl_800C1834 = { addr = 0x800C1834, type = "Callback", size = 0x18, source = "The switch table of Boss_RunBattleEvent: 6 jump targets of its jr dispatch." }
 Boss_RunMode = { addr = 0x800C1850, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_RunStep = { addr = 0x800C197C, type = "func", source = "body runs the table the task step byte selects" }
+Boss_DoNothing = { addr = 0x800C1AF8, type = "func", source = "empty body" }
 Boss_RunMode2 = { addr = 0x800C1B6C, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_RunStep2 = { addr = 0x800C1C6C, type = "func", source = "body runs the table the task step byte selects" }
 Boss_EnemyScriptMode = { addr = 0x800C1D2C, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
+Boss_DoNothing_800C1D80 = { addr = 0x800C1D80, type = "func", source = "empty body" }
 Boss_RunMode3 = { addr = 0x800C1D88, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_RunStep3 = { addr = 0x800C1EC8, type = "func", source = "body runs the table the task step byte selects" }
 Boss_RunStep4 = { addr = 0x800C2030, type = "func", source = "body runs the table the task step byte selects" }
 Boss_EnemyScriptMode2 = { addr = 0x800C20F0, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
+Boss_DoNothing_800C217C = { addr = 0x800C217C, type = "func", source = "empty body" }
 Boss_InstallBattleHooks2 = { addr = 0x800C2710, type = "func", source = "Installs the boss battle hooks of boss025 (set 2): Boss_ChooseBattleEnding2 into g_BattleChooseEndingHook, Boss_EndBattle2 into g_BattleEndHook and Boss_RunBattleEvent2 into g_BossBattleEventHook." }
 Boss_RunBattleEvent2 = { addr = 0x800C2760, type = "func", source = "Handles the boss battle events of boss025 (set 2): g_BossBattleEventHook calls it with the event mode (0 to 6) from the battle loop and tests its u8 result." }
 Boss_ChooseBattleEnding2 = { addr = 0x800C2984, type = "func", source = "Chooses how the boss battle of boss025 (set 2) ends: the ending hook (g_BattleChooseEndingHook) of this set." }
