@@ -35,7 +35,7 @@ MATCH u8 Actor_PickFacingByLeaderDistance(Actor* entity, u8 route_step) {
             wx    = SELF(Actor)->pos.x.fixed;
             wy    = SELF(Actor)->pos.y.fixed;
             route &= 7;
-            px = &g_FacingSteps[route].x;
+            px = &g_FacingStepOffsets[route].x;
             py = &g_FacingStepY[route * 2];
             dx = wx + *px;
             dy = wy + *py;

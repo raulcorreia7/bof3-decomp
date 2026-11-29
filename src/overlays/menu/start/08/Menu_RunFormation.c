@@ -2,5 +2,5 @@
 
 /* func_801D9AF0 */
 MATCH void Menu_RunFormation(void) {
-    SYS_DISPATCH_BYTE(g_MenuFormationSteps, g_MenuStep.state);
+    SYS_DISPATCH_BYTE(g_MenuFormationStepRoutines, g_MenuStep.state);
 }

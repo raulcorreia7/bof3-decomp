@@ -20,4 +20,4 @@ Effect_TickOnTimerZero = { addr = 0x801F0068, type = "func", source = "Counts th
 Effect_QueueEntry = { addr = 0x801F02E4, type = "func", source = "Writes a battle queue entry from bytes 0x04 and 0x03 (func_800AEEC8), sets the effect ticker (byte 0x0B) to 1 and advances header.step (byte 0x02) in magic067 (Chill)." }
 Effect_TickOnZeroTick = { addr = 0x801F033C, type = "func", source = "When the effect ticker (byte 0x0B) is zero lowers the ticker of g_BattleEffectBattler and clears the effect in magic067 (Chill)." }
 Effect_AddActor = { addr = 0x801F043C, type = "func", source = "Adds the effect's actor and advances header.step (byte 0x02) once BATTLE_STATE_EFFECT_PLAYING is set in magic067 (Chill)." }
-g_BMagicEffectModes = { addr = 0x801F04B8, source = "Handlers of magic067 (Chill), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
+g_BMagicEffectModeRoutines = { addr = 0x801F04B8, source = "Handlers of magic067 (Chill), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }

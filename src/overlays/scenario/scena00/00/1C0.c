@@ -686,7 +686,7 @@ MATCH void Scene_DrawTriangle(s32 size, s32 angle_x, s32 angle_y, s32 angle_z) {
     s32           v2x;
     s32           v2y;
 
-    saved         = *(SceneRotation*)&SELF(Actor)->angle_x;
+    saved         = *(SceneRotation*)&SELF(Actor)->angle.x;
     work          = SELF(SceneEffect);
     work->angle.x = angle_x;
     work->angle.y = angle_y;
@@ -713,7 +713,7 @@ MATCH void Scene_DrawTriangle(s32 size, s32 angle_x, s32 angle_y, s32 angle_z) {
     GFX_AddPrim(SELF(Actor)->draw_layer, sizeof(POLY_G3));
     PopMatrix();
 
-    *(SceneRotation*)&SELF(Actor)->angle_x = saved;
+    *(SceneRotation*)&SELF(Actor)->angle.x = saved;
 }
 
 MATCH void func_801F8748(void) {
@@ -801,9 +801,9 @@ MATCH void func_801F89F0(void) {
     setup_work->pos.x             = g_PartyActors[0].pos.x.fixed;
     setup_work->pos.y             = g_AreaFocus.y.fixed;
     FIELD(s32, setup_work, 0x3Cu) = g_PartyActors[0].pos.z.fixed;
-    setup_work->angle.x           = g_PartyActors[0].angle_x;
-    setup_work->angle.y           = g_PartyActors[0].angle_y;
-    setup_work->angle.z           = g_PartyActors[0].angle_z;
+    setup_work->angle.x           = g_PartyActors[0].angle.x;
+    setup_work->angle.y           = g_PartyActors[0].angle.y;
+    setup_work->angle.z           = g_PartyActors[0].angle.z;
     func_801AC1DC(deltas, FIELD(u8, setup_work, 0x1Cu));
     update_work                     = SELF(SceneEffect);
     update_work->pos.x              = (update_work->pos.x + deltas[0]);
@@ -2099,9 +2099,9 @@ MATCH void func_801FB924(void) {
             /* FAKE: keep the countdown address live only across its decrement/store. */
             u16* timer;
 
-            if (g_PartyActors[2].angle_x != 0 || g_PartyActors[2].angle_y != 0) {
-                g_PartyActors[2].angle_x = 0;
-                g_PartyActors[2].angle_y = 0;
+            if (g_PartyActors[2].angle.x != 0 || g_PartyActors[2].angle.y != 0) {
+                g_PartyActors[2].angle.x = 0;
+                g_PartyActors[2].angle.y = 0;
             }
             counter = &g_PadStates[0].pressed;
             if ((*counter & INPUT_DIRECTIONAL) != 0) {
@@ -2145,7 +2145,7 @@ MATCH void func_801FB924(void) {
             D_1F800010[magnitude = 1] = RANDOM_MASK(0x7) - 3;
             camera                    = D_1F800010;
             magnitude                 = 0x40;
-            counter                   = &g_PartyActors[2].angle_x;
+            counter                   = &g_PartyActors[2].angle.x;
             counter[0]                = (camera[0] >= 0) ? 0x40 : -magnitude;
             counter[1]                = (camera[1] >= 0) ? 0x40 : -magnitude;
             if ((g_FrameCount & 0x3) == 0) {
@@ -2199,20 +2199,20 @@ MATCH void func_801FBE88(void) {
     D_1F800010[0] = 0;
     if ((*pad & PADLright) != 0u) {
         D_1F800010[0] += 2;
-        g_PartyActors[2].angle_x += 0x40;
+        g_PartyActors[2].angle.x += 0x40;
     }
     if ((*pad & PADLleft) != 0u) {
         D_1F800010[0] -= 2;
-        g_PartyActors[2].angle_x -= 0x40;
+        g_PartyActors[2].angle.x -= 0x40;
     }
     D_1F800010[1] = 0;
     if ((*pad & PADLdown) != 0u) {
         D_1F800010[1] += 2;
-        g_PartyActors[2].angle_y += 0x40;
+        g_PartyActors[2].angle.y += 0x40;
     }
     if ((*pad & PADLup) != 0u) {
         D_1F800010[1] -= 2;
-        g_PartyActors[2].angle_y -= 0x40;
+        g_PartyActors[2].angle.y -= 0x40;
     }
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
 }

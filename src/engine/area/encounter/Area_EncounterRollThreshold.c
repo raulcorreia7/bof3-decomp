@@ -30,7 +30,7 @@ MATCH void Area_EncounterRollThreshold(u32 keep_armed) {
             goto check;
     }
     roll = rand();
-    cap  = D_801CD1B9[entry[4] * 2];
+    cap  = s_EncounterStepThresholds[entry[4] * 2 + 1];
     roll &= 0x1F;
     if (cap < roll)
         roll = cap;

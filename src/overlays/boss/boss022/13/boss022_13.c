@@ -1,0 +1,69 @@
+/* boss022: one source file; the bytes show no boundary inside this image. */
+#include "boss022_13.h"
+
+MATCH void func_800C1804(void) {
+    SYS_DISPATCH_TASK(D_800C1B2C, 1, g_Self);
+}
+
+MATCH void func_800C1848(void) {
+    EnemyBattler* work;
+
+    work = g_BattleCurrentEnemy;
+    EnemyBattler_SetScript(work, D_800C1B18, func_800C19B8, D_800C1B24);
+    ACTOR_SET_MODE(1);
+    Area_SceneSelectRecord(0x153);
+    SELF(Actor)->mirror = 0;
+    Script_Select(0);
+}
+
+MATCH void Boss_EndEntrance(void) {
+    if (Script_AnimStepOnce() != 0) {
+        ACTOR_SET_MODE(2);
+    }
+}
+
+MATCH void func_800C18F4(void) {
+    SYS_DISPATCH_TASK(D_800C1B5C, 2, g_Self);
+}
+
+MATCH void Boss_EndDefeat(void) {
+    BOSS_FINISH_DEFEAT();
+}
+
+MATCH void func_800C19B8(s32 mode) {
+    D_800C1B74[(u8)mode]();
+}
+
+MATCH void func_800C19F0(void) {
+}
+
+MATCH void func_800C19F8(void) {
+}
+
+MATCH void func_800C1A00(void) {
+}
+
+#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+
+MATCH u8 Boss_RunBattleEvent(u32 mode) {
+    return 0;
+}
+
+MATCH void Boss_ChooseBattleEnding(void) {
+    g_ScriptVars[0]    = 0xC;
+    g_BattlePartyOrder = 3;
+    g_SndBGMId         = 0x6A;
+    g_BattlePartyOrder = 3;
+    g_Battle.outcome.result |= BATTLE_RESULT_NO_BGM;
+    g_Battle.outcome.options &= ~BATTLE_OPT_KEEP_BGM;
+    Battle_EndToArea();
+}
+
+MATCH void Boss_EndBattle(void) {
+    Battle_ShowActorEntry(0);
+    SELF_SET(func_800AC754(0));
+    Area_SceneSelectRecord(0xAA);
+    SELF(Actor)->mirror = 0;
+    SELF(Actor)->unk_48 = 0;
+    Script_Select(6);
+}

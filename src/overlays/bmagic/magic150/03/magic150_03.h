@@ -51,6 +51,8 @@ typedef struct ProjectedSpan {
     DVECTOR screen[3]; /* 0x10 left, 0x14 centre, 0x18 right */
 } ProjectedSpan;
 
+ASSERT_SIZE(ProjectedSpan, 0x1c);
+
 /* The two projected spans a beam segment joins: the previous span and the one
  * the segment ends in. */
 typedef struct Magic150SpanPair {

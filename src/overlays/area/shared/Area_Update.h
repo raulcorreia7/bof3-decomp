@@ -9,5 +9,5 @@ MATCH void Area_Update(void) {
     }
 
     scratch = SELF(Actor);
-    Area_DrawHud(0x10, scratch->screen_x);
+    Area_DrawHUD(0x10, scratch->screen_x);
 }

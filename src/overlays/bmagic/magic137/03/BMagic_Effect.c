@@ -208,7 +208,7 @@ MATCH void func_801EF4C4(void) {
 }
 
 MATCH void func_801EFC58(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModes + 7), 2, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 7), 2, g_Self);
     if (SELF(PartyMember)->header.flags != 0) {
         func_801EFDF8();
     }

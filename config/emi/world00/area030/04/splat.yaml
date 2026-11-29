@@ -39,7 +39,7 @@ segments:
       - [0x70C, c, func_801D130C]
       - [0x834, c, func_801D1434]
       - [0x938, c, func_801D1538]
-      - [0x99C, c, Fishing_DrawHud]
+      - [0x99C, c, Fishing_DrawHUD]
       - [0xB44, c, func_801D1744]
       - [0xC18, c, func_801D1818]
       - [0xCCC, c, Fishing_DrawIcon]

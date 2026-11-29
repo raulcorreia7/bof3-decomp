@@ -117,6 +117,19 @@ def test_a_named_body_renamed_back_to_an_address_fails_the_addr_ratchet() -> Non
     assert quality.ratchet(old, new, set()) == []
 
 
+def test_an_address_named_body_merged_into_another_file_is_not_a_rename() -> None:
+    old = {
+        "src/a/x.c": "MATCH void Actor_Wake(void) { a = 1; b = 2; }\n",
+        "src/a/func_801EEC20.c": "MATCH void func_801EEC20(void) { a = 1; b = 2; }\n",
+    }
+    new = {
+        "src/a/x.c": "MATCH void Actor_Wake(void) { a = 1; b = 2; }\n"
+        "MATCH void func_801EEC20(void) { a = 1; b = 2; }\n",
+        "src/a/func_801EEC20.c": "",
+    }
+    assert quality.ratchet(old, new, {"src/a/x.c", "src/a/func_801EEC20.c"}) == []
+
+
 def test_a_draft_body_does_not_count() -> None:
     draft = (
         "#ifdef NON_MATCHING\n"

@@ -1,9 +1,9 @@
 #include "engine/slus/slus.h"
 
-/* Runs the scrolling choice step that g_UIMessageStep selects from g_UIMessageScrollStateSteps. */
+/* Runs the scrolling choice step that g_UIMessageStep selects from g_UIMessageScrollStateStepRoutines. */
 MATCH void UI_MessageRunScrollChoice(void) {
-    MessageChoiceSteps handlers;
+    MessageChoiceStepRoutines handlers;
 
-    handlers = g_UIMessageScrollStateSteps;
+    handlers = g_UIMessageScrollStateStepRoutines;
     handlers.steps[g_UIMessageStep]();
 }

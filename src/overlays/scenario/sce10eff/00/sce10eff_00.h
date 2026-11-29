@@ -1,7 +1,7 @@
 #ifndef OVERLAY_SCENARIO_SCE10EFF_00_H
 #define OVERLAY_SCENARIO_SCE10EFF_00_H
 
-#include "common/vector.h"
+#include "common/geometry.h"
 #include "overlays/scenario/scenario.h"
 #include "menu/gameui.h"
 

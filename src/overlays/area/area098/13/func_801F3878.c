@@ -6,7 +6,7 @@ MATCH void func_801F3878(void) {
 
     scroll                = SELF(Actor)->screen_x + 0x20;
     SELF(Actor)->screen_x = scroll;
-    GFX_DrawColorFan(&SELF(Actor)->angle_x, (s16)scroll, 6);
+    GFX_DrawColorFan(&SELF(Actor)->angle.x, (s16)scroll, 6);
     ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
     if (!(remaining & BYTE_MASK)) {
         SELF(Actor)->timer = 128;

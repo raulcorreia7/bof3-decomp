@@ -55,24 +55,24 @@ extern char g_SaveCardPortLabelSecond[];
 /* The overlay's step and sub-step handler pools; the tables are views into one
  * callback run, selected by the shared menu step byte. */
 /* D_801D96DC */
-extern Callback g_ShisuSteps[SHISU_STEP_COUNT];
+extern Callback g_ShisuStepRoutines[SHISU_STEP_COUNT];
 /* D_801D96F0 */
-extern Callback g_ShisuStep1Steps[SHISU_STEP1_COUNT];
+extern Callback g_ShisuStep1StepRoutines[SHISU_STEP1_COUNT];
 /* D_801D96F8 */
-extern Callback g_ShisuStep3Steps[SHISU_STEP3_COUNT];
+extern Callback g_ShisuStep3StepRoutines[SHISU_STEP3_COUNT];
 /* D_801D9700 */
-extern Callback g_ShisuStep2Steps[SHISU_STEP2_COUNT];
+extern Callback g_ShisuStep2StepRoutines[SHISU_STEP2_COUNT];
 /* D_801D970C */
-extern Callback g_ShisuStep2Sub2Steps[SHISU_STEP2_SUB2_COUNT];
+extern Callback g_ShisuStep2Sub2StepRoutines[SHISU_STEP2_SUB2_COUNT];
 extern Callback D_801D9720[];
 extern Callback D_801D9734[];
-extern Callback g_ShisuTaskSteps[SHISU_TASK_COUNT];
+extern Callback g_ShisuTaskStepRoutines[SHISU_TASK_COUNT];
 /* D_801D975C */
-extern Callback g_ShisuTask1Steps[SHISU_TASK1_STATE_COUNT];
+extern Callback g_ShisuTask1StepRoutines[SHISU_TASK1_STATE_COUNT];
 /* D_801D9768 */
-extern Callback g_ShisuTask2Steps[SHISU_TASK2_STATE_COUNT];
+extern Callback g_ShisuTask2StepRoutines[SHISU_TASK2_STATE_COUNT];
 /* D_801D9774 */
-extern Callback g_ShisuTask3Steps[SHISU_TASK3_STATE_COUNT];
+extern Callback g_ShisuTask3StepRoutines[SHISU_TASK3_STATE_COUNT];
 extern u8       g_MenuCaptionRight[];
 extern u8       g_MenuClockCaption[];
 extern u8       g_MenuCommandFrame[];
@@ -100,31 +100,20 @@ extern u8       D_801D9EF0[3];
 extern u8       D_801D9EF4[3];
 extern u8       g_MenuPortraitAtlas[];
 extern u32      g_ShisuScales[];
-extern u8       D_801D9BA8[];
 extern u8       g_MenuCaptionIcon[];
 extern u8       g_MenuClockColon[];
 extern u8*      g_MenuCommandLabels[];
 extern u8       g_MenuCommandRows[][5];
 extern char*    D_801D9EA4[];
-extern s32      D_801DA07C;
-extern s32      D_801DA080;
-extern u8       D_801DA090;
 extern s32      D_801DA098;
 /* The two work pointers retail stores and then re-reads; volatile keeps the reload. */
 extern s32* volatile D_801DA09C;
-extern s32 D_801DA0AC;
-extern s32 D_801DA0B0;
 extern s32 g_ShisuBaseAngle;
 extern s32 g_ShisuBaseScale;
-extern s32 D_801DA0F4;
-extern s32 D_801DA0F8;
 extern s32 D_801DA0FC;
-extern u8  D_801DA108;
 extern s32 D_801DA110;
 extern s32* volatile D_801DA114;
 extern s32  g_ShisuToppingAngle;
-extern s32  D_801DA124;
-extern s32  D_801DA128;
 extern s32* D_801F501C;
 
 extern const char g_MenuInventoryCountFormat[];

@@ -14,13 +14,7 @@
 void BMagic_DrawGlowRing(void);
 void func_801F0164(void);
 
-#define MAGIC096_STEP_COUNT 5
-
-typedef struct Magic096Steps {
-    Callback steps[MAGIC096_STEP_COUNT];
-} Magic096Steps;
-
-extern Magic096Steps D_801EEC10;
+extern StepRoutines5 D_801EEC10;
 
 /* The x and y offset from the battler each spawned effect starts at, one row per effect index (byte 0x04). */
 extern Offset2 D_801F0408[];

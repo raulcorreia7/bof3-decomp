@@ -5,6 +5,6 @@
 MATCH void Actor_RunMode(s32 mode_index) {
     ActorModeCallback* slot;
 
-    slot = &g_ActorModes[mode_index & BYTE_MASK];
+    slot = &g_ActorModeRoutines[mode_index & BYTE_MASK];
     (*slot)(g_CurrentActor);
 }

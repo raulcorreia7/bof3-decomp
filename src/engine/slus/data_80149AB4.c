@@ -1,6 +1,6 @@
 #include "slus.h"
 
-const MessageChoiceSteps g_UIMessageChoiceModes = {{
+const MessageChoiceStepRoutines g_UIMessageChoiceModeRoutines = {{
     UI_MessageChoiceIdle,
     UI_MessageUpdateChoice,
     UI_MessageChoiceRampRun,

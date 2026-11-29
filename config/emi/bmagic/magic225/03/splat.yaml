@@ -17,6 +17,6 @@ segments:
     vram: 0x801F0388
     align: 4
     subsegments:
-      - [0x1788, bin, g_BMagicEffectModes]
+      - [0x1788, bin, g_BMagicEffectModeRoutines]
       - [0x17BC, bin, g_BMagicTemptationActors]
   - [0x26BC]

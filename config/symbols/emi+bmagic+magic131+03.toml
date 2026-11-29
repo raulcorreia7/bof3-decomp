@@ -6,7 +6,7 @@ Battle_AllocEffect = { addr = 0x801E590C, alias = true, source = "Claims a free 
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
-g_BMagicKaiserBreathModes = { addr = 0x801EEC04, source = "The mode routines of the effect, run by header.mode." }
+g_BMagicKaiserBreathModeRoutines = { addr = 0x801EEC04, source = "The mode routines of the effect, run by header.mode." }
 BMagic_KaiserBreathUpdate = { addr = 0x801EEC24, type = "func", source = "Runs the current mode, then steps every orb and spark in use under the additive draw modes." }
 BMagic_KaiserBreathInit = { addr = 0x801EEDEC, type = "func", source = "Clears the particles, centres the camera, starts the flash and brightens the effect palette." }
 BMagic_KaiserBreathLoadDragon = { addr = 0x801EEF64, type = "func", source = "Loads the Kaizar archive of the current dragon form once the delay ends." }
@@ -59,17 +59,17 @@ BMagic_KaiserBreathDrawGlow = { addr = 0x801F1844, type = "func", source = "Draw
 BMagic_KaiserBreathAllocParticle = { addr = 0x801F1A58, type = "func", source = "Claims a free particle and returns its index, or GAME_NONE." }
 BMagic_KaiserBreathFreeParticle = { addr = 0x801F1AC4, type = "func", source = "Clears the current particle." }
 BMagic_KaiserBreathProjectParticle = { addr = 0x801F1B14, type = "func", source = "Projects the current particle to the screen." }
-g_BMagicEffectModes = { addr = 0x801F1BC4, source = "Handlers of magic131 (KaiserBreath), run by header.mode (byte 0x01)." }
-g_BMagicKaiserBreathDragonSteps = { addr = 0x801F1BD4, source = "The step routines of the dragon." }
-g_BMagicKaiserBreathFlashSteps = { addr = 0x801F1BF4, source = "The step routines of the flash." }
-g_BMagicRingUvRows = { addr = 0x801F1C08, type = "u8", source = "The u and v row bytes BMagic_KaiserBreathDrawRings reads from the first words of the callback table g_BMagicKaiserBreathRingsSteps: one row per ring (v at +0xB, the next v at +0x13).", alias = true }
-g_BMagicKaiserBreathRingsSteps = { addr = 0x801F1C08, source = "The step routines of the rings." }
-g_BMagicKaiserBreathBeamSteps = { addr = 0x801F1C24, source = "The step routines of the beam." }
-g_BMagicKaiserBreathParticleModes = { addr = 0x801F1C30, source = "The handlers of the particle modes, orb and spark." }
+g_BMagicEffectModeRoutines = { addr = 0x801F1BC4, source = "Handlers of magic131 (KaiserBreath), run by header.mode (byte 0x01)." }
+g_BMagicKaiserBreathDragonStepRoutines = { addr = 0x801F1BD4, source = "The step routines of the dragon." }
+g_BMagicKaiserBreathFlashStepRoutines = { addr = 0x801F1BF4, source = "The step routines of the flash." }
+g_BMagicRingUvRows = { addr = 0x801F1C08, type = "u8", source = "The u and v row bytes BMagic_KaiserBreathDrawRings reads from the first words of the callback table g_BMagicKaiserBreathRingsStepRoutines: one row per ring (v at +0xB, the next v at +0x13).", alias = true }
+g_BMagicKaiserBreathRingsStepRoutines = { addr = 0x801F1C08, source = "The step routines of the rings." }
+g_BMagicKaiserBreathBeamStepRoutines = { addr = 0x801F1C24, source = "The step routines of the beam." }
+g_BMagicKaiserBreathParticleModeRoutines = { addr = 0x801F1C30, source = "The handlers of the particle modes, orb and spark." }
 g_BMagicKaiserBreathOrbPhases = { addr = 0x801F1C38, source = "The orbit phase of each orb, by orb index." }
-g_BMagicKaiserBreathOrbSteps = { addr = 0x801F1C48, source = "The step routines of the orb." }
+g_BMagicKaiserBreathOrbStepRoutines = { addr = 0x801F1C48, source = "The step routines of the orb." }
 g_BMagicKaiserBreathSparkPhases = { addr = 0x801F1C54, source = "The orbit phase of each spark, by spark index." }
 g_BMagicKaiserBreathSparkDepths = { addr = 0x801F1C74, source = "The depth offset of each spark, by spark index." }
-g_BMagicKaiserBreathSparkSteps = { addr = 0x801F1C94, source = "The step routines of the spark." }
+g_BMagicKaiserBreathSparkStepRoutines = { addr = 0x801F1C94, source = "The step routines of the spark." }
 g_BMagicKaiserBreathParticles = { addr = 0x801F1CA0, source = "The pool of 48 orbs and sparks." }
 g_BMagicKaiserBreathParticle = { addr = 0x801F24E0, source = "The particle being stepped." }

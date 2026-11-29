@@ -5,6 +5,6 @@
 
 /* func_801E9140 */
 MATCH void Menu_ZennyPanel(void) {
-    g_MenuStartZennySteps[g_UIPanelCurrent->state]();
+    g_MenuStartZennyStepRoutines[g_UIPanelCurrent->state]();
     Menu_DrawZennyWindow((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, 0, g_Zenny);
 }

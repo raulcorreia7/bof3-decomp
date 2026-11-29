@@ -64,13 +64,13 @@ MATCH u8 Script_OpsRunWait(ScriptState* state, u8* base, u8 value) {
             frames = (base + state->cursor)[7];
             if (frames != 0) {
                 g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].frames_z = g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].frames_xy = frames;
-                g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].delta_z = (s16)((base + state->cursor)[5] << 8 | (base + state->cursor)[6]) / g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].frames_z;
-                g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].delta_y = (s16)((base + state->cursor)[3] << 8 | (base + state->cursor)[4]) / g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].frames_z;
-                g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].delta_x = (s16)((base + state->cursor)[1] << 8 | (base + state->cursor)[2]) / g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].frames_z;
+                g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].delta.z = (s16)((base + state->cursor)[5] << 8 | (base + state->cursor)[6]) / g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].frames_z;
+                g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].delta.y = (s16)((base + state->cursor)[3] << 8 | (base + state->cursor)[4]) / g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].frames_z;
+                g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].delta.x = (s16)((base + state->cursor)[1] << 8 | (base + state->cursor)[2]) / g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].frames_z;
             } else {
-                SELF(Actor)->angle_z = (s16)((base + state->cursor)[5] << 8 | (base + state->cursor)[6]);
-                SELF(Actor)->angle_y = (s16)((base + state->cursor)[3] << 8 | (base + state->cursor)[4]);
-                SELF(Actor)->angle_x = (s16)((base + state->cursor)[1] << 8 | (base + state->cursor)[2]);
+                SELF(Actor)->angle.z = (s16)((base + state->cursor)[5] << 8 | (base + state->cursor)[6]);
+                SELF(Actor)->angle.y = (s16)((base + state->cursor)[3] << 8 | (base + state->cursor)[4]);
+                SELF(Actor)->angle.x = (s16)((base + state->cursor)[1] << 8 | (base + state->cursor)[2]);
             }
             state->flags |= 8;
             state->cursor += 7;

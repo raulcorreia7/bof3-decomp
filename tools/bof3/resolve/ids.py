@@ -123,7 +123,7 @@ def source_folder(target: str) -> str:
 
 
 #: The engine images and their home folders. A system folder (``src/engine/sound``) holds files of
-#: both; the image's ``c`` row names such a file relative to its home, for example ``../sound/SND_Init``.
+#: both; the image's ``c`` row names such a file by its path from ``src/``, ``engine/sound/SND_Init``.
 _ENGINE_HOMES = {
     "exe/slus_004_22": "src/engine/slus",
     "emi/etc/game/00": "src/engine/game/00",
@@ -134,9 +134,14 @@ def _engine_target(source: Path, root: str | Path) -> str | None:
     """Return the engine image whose ``c`` row names a source in a system folder."""
     stem = source.with_suffix("")
     for target, home in _ENGINE_HOMES.items():
-        row = os.path.relpath(stem, Path(root) / home)
-        splat = Path(root) / "config" / target / "splat.yaml"
-        if f", c, {row}]" in splat.read_text(encoding="utf-8"):
+        text = (Path(root) / "config" / target / "splat.yaml").read_text(
+            encoding="utf-8"
+        )
+        rows = (
+            os.path.relpath(stem, Path(root) / "src"),
+            os.path.relpath(stem, Path(root) / home),
+        )
+        if any(f", c, {row}]" in text for row in rows):
             return target
     return None
 

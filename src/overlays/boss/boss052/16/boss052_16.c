@@ -1,0 +1,136 @@
+/* boss052: one source file; the bytes show no boundary inside this image. */
+#include "boss052_16.h"
+
+MATCH void func_800C1810(void) {
+    SYS_DISPATCH_TASK(D_800C1F50, 1, g_Self);
+}
+
+MATCH void func_800C1854(void) {
+    Boss_StartEnemyScriptAction(D_800C1F3C, func_800C1984, D_800C1F48);
+}
+
+MATCH void func_800C18B8(void) {
+    SYS_DISPATCH_TASK(D_800C1F80, 2, g_Self);
+}
+
+MATCH void func_800C18FC(void) {
+    Script_Request(3);
+    Script_AnimStepOnce();
+    Battle_DefeatEnemy();
+    g_BattleCurrentEnemy->turn.damage_flags.value |= BATTLER_DAMAGE_SKIP_ACTION_STEP;
+    SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
+    ACTOR_SET_MODE(3);
+    SELF(Actor)->header.step = 0;
+    SELF(Actor)->unk_03      = 0;
+}
+
+MATCH void func_800C1984(s32 mode) {
+    D_800C1F98[(u8)mode]();
+}
+
+MATCH void func_800C19BC(void) {
+}
+
+MATCH void func_800C19C4(void) {
+}
+
+/* On the task's mode-7 step-1 event, arms the active enemy's next action: copies
+ * the enemy's work record into a fresh battle-effect slot and seeds the slot's
+ * handler bytes. */
+MATCH void func_800C19CC(void) {
+    PartyMember*     task;
+    BattleWorkImage* slot;
+    BattleWorkImage* row;
+    u32              effect_slot;
+    s32              offset;
+    s32              enemy;
+
+    task = SELF(PartyMember);
+    if (task->header.mode != 7 || task->header.step != 1 || task->unk_09 != 0) {
+        return;
+    }
+
+    effect_slot                                          = Battle_AllocEffect(3, 4);
+    offset                                               = (effect_slot & BYTE_MASK) * sizeof(BattleEffect);
+    enemy                                                = g_Battle.active_battler;
+    slot                                                 = (BattleWorkImage*)((u8*)g_BattleEffects + offset);
+    row                                                  = (BattleWorkImage*)((u8*)g_BattleEnemyBattlers + (enemy - BATTLE_PARTY_CHARACTERS_COUNT) * sizeof(EnemyBattler));
+    *slot                                                = *row;
+    g_BattleEffects[effect_slot & BYTE_MASK].header.mode = 0;
+    g_BattleEffects[effect_slot & BYTE_MASK].header.step = 0;
+    g_BattleEffects[effect_slot & BYTE_MASK].unk_06      = 3;
+    g_BattleEffects[effect_slot & BYTE_MASK].effect_type = 4;
+    g_BattleEffects[effect_slot & BYTE_MASK].arg.unk_09  = 0;
+    g_BattleEffects[effect_slot & BYTE_MASK].unk_29      = 3;
+}
+
+#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+
+MATCH u8 Boss_RunBattleEvent(u32 mode) {
+    return 0;
+}
+
+MATCH void Boss_ChooseBattleEnding(void) {
+    if (g_Battle.outcome.result & BATTLE_RESULT_VICTORY) {
+        BOSS_SEND_PARTY_TO_ENDING_POSE(0)
+        BOSS_SEND_PARTY_TO_ENDING_POSE(1)
+        BOSS_SEND_PARTY_TO_ENDING_POSE(2)
+        g_ScenarioState.step = 0x1A;
+        Battle_EndVictory();
+        return;
+    }
+    Battle_EndDefeat();
+}
+
+MATCH void Boss_EndBattle(void) {
+    volatile u8* entry;
+
+    Battle_ShowActorEntry(0);
+    entry          = func_800AC754(0);
+    g_CurrentActor = entry;
+    SELF_SET(entry);
+    Script_Select(5);
+}
+
+MATCH void func_800C1D54(void) {
+    SYS_DISPATCH_TASK(D_800C1FA4, 1, g_Self);
+}
+
+#include "overlays/boss/shared/Boss_RunSubStep.h"
+
+MATCH void func_800C1DF8(void) {
+    u8 type;
+
+    SELF(Actor)->param.unk_0B = 0;
+    type                      = g_BattleEnemyBattlers[0].type;
+    SELF(Actor)->timer        = ENCOUNTER_ENEMIES[type].unk_84[2];
+    Script_Select(4);
+    Script_AnimStepLoop();
+    Area_AddActor();
+    SELF(Actor)->header.step++;
+}
+
+MATCH void func_800C1E7C(void) {
+    Actor* work;
+    u8     delay;
+
+    work  = SELF(Actor);
+    delay = work->timer;
+    if (delay != 0xFF) {
+        if (delay == 0) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 3));
+            SELF(Actor)->timer = 255;
+        } else {
+            work->timer = delay - 1;
+        }
+    }
+    Script_AnimStepLoop();
+    Area_AddActor();
+    if (g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) {
+        SELF(Actor)->header.step++;
+    }
+}
+
+MATCH void func_800C1F1C(void) {
+    Effect_Reset();
+}

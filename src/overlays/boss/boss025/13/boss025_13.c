@@ -1,0 +1,562 @@
+/* boss025: one source file; the bytes show no boundary inside this image. */
+#include "boss025_13.h"
+
+MATCH void func_800C1850(void) {
+    SYS_DISPATCH_TASK(D_800C319C, 1, g_Self);
+}
+
+MATCH void func_800C1894(void) {
+    EnemyBattler* enemy;
+    u16           v;
+
+    enemy         = g_BattleCurrentEnemy;
+    enemy->script = D_800C3174;
+    enemy->unk_E4 = func_800C1A68;
+    enemy->unk_E8 = D_800C318C;
+
+    SELF(PartyMember)->header.mode = 2;
+    Script_AnimStepLoop();
+    if (g_Battle.encounter == 26) {
+        Battle_LoadEnemyBattler(0, func_800AC704(89));
+        g_BattleCurrentEnemy->unk_7F = 1;
+        g_BattleCurrentEnemy->unk_F0 = 30;
+
+        enemy               = g_BattleCurrentEnemy;
+        v                   = g_Characters[CHAR_ID_RYU_ADULT].stats.max_hp;
+        enemy->hp           = v;
+        enemy->base.max_hp  = v;
+        enemy->stats.max_hp = v;
+
+        v                  = g_Characters[CHAR_ID_RYU_ADULT].stats.power;
+        enemy->base.power  = v;
+        enemy->stats.power = v;
+
+        v                    = g_Characters[CHAR_ID_RYU_ADULT].stats.defense;
+        enemy->base.defense  = v;
+        enemy->stats.defense = v;
+    }
+}
+
+MATCH void func_800C197C(void) {
+    SYS_DISPATCH_TASK(D_800C31CC, 2, g_Self);
+}
+
+MATCH void func_800C19C0(void) {
+    Script_Request(0xFU);
+    SELF(PartyMember)->unk_2A = 0;
+    Script_AnimStepOnce();
+    Battle_DefeatEnemy();
+    SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
+    SELF(PartyMember)->header.mode = 3;
+    SELF(PartyMember)->header.step = 0;
+    SELF(PartyMember)->unk_03      = 0;
+    if (g_Battle.encounter == 0x19) {
+        g_UIPanelMode = 2;
+        UI_MessageStartArea(MSG_BOSS025_032);
+    }
+}
+
+MATCH void func_800C1A68(u8 index) {
+    D_800C31E4[index]();
+}
+
+MATCH void func_800C1AA0(void) {
+    if (g_Battle.encounter == 25) {
+        if (D_80146322 != 0) {
+            g_BattleCurrentEnemy->turn.damage_flags.value &= ~BATTLER_DAMAGE_DEFENDING;
+        }
+        g_Battle.action_type = BATTLE_ACTION_ATTACK;
+    }
+}
+
+MATCH void func_800C1AF8(void) {
+}
+
+MATCH void func_800C1B00(void) {
+    u16* flags = &g_Battle.flags;
+
+    if ((*flags & BATTLE_STATE_WINDOW_BUSY) && WINDOW_EFFECT_IDLE()) {
+        Battle_ShowActorEntry(0);
+        g_AreaDrawFlags = 0;
+        *flags &= ~BATTLE_STATE_WINDOW_BUSY;
+    }
+}
+
+MATCH void func_800C1B6C(void) {
+    SYS_DISPATCH_TASK(D_800C31F0, 1, g_Self);
+}
+
+MATCH void func_800C1BB0(void) {
+    EnemyBattler* enemy;
+    u16           v;
+
+    enemy         = g_BattleCurrentEnemy;
+    enemy->script = D_800C3174;
+    enemy->unk_E4 = func_800C1D2C;
+    enemy->unk_E8 = D_800C318C;
+
+    SELF(PartyMember)->header.mode = 2;
+    Script_AnimStepLoop();
+    SELF(PartyMember)->facing = 1;
+
+    g_BattleCurrentEnemy->unk_7F = 1;
+
+    enemy               = g_BattleCurrentEnemy;
+    v                   = g_Characters[CHAR_ID_RYU_ADULT].stats.max_hp;
+    enemy->hp           = v;
+    enemy->base.max_hp  = v;
+    enemy->stats.max_hp = v;
+
+    v                  = g_Characters[CHAR_ID_RYU_ADULT].stats.power;
+    enemy->base.power  = v;
+    enemy->stats.power = v;
+
+    v                    = g_Characters[CHAR_ID_RYU_ADULT].stats.defense;
+    enemy->base.defense  = v;
+    enemy->stats.defense = v;
+}
+
+MATCH void func_800C1C6C(void) {
+    SYS_DISPATCH_TASK(D_800C3220, 2, g_Self);
+}
+
+MATCH void func_800C1CB0(void) {
+    Script_Request(0xF);
+    SELF(PartyMember)->unk_2A = 0;
+    Script_AnimStepOnce();
+    Battle_DefeatEnemy();
+    SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
+    SELF(PartyMember)->header.mode = 3;
+    SELF(PartyMember)->header.step = 0;
+    SELF(PartyMember)->unk_03      = 0;
+}
+
+MATCH void func_800C1D2C(s32 mode) {
+    D_800C3238[(u8)mode]();
+}
+
+MATCH void func_800C1D64(void) {
+    g_Battle.target_selector = 4;
+}
+
+MATCH void func_800C1D78(void) {
+}
+
+MATCH void func_800C1D80(void) {
+}
+
+MATCH void func_800C1D88(void) {
+    SYS_DISPATCH_TASK(D_800C3244, 1, g_Self);
+}
+
+MATCH void func_800C1DCC(void) {
+    EnemyBattler* work;
+
+    work                           = g_BattleCurrentEnemy;
+    work->script                   = D_800C3180;
+    work->unk_E4                   = func_800C20F0;
+    work->unk_E8                   = D_800C3194;
+    SELF(PartyMember)->facing      = FACING_RIGHT;
+    SELF(PartyMember)->header.mode = 2;
+    Script_AnimStepLoop();
+}
+
+MATCH void func_800C1E34(void) {
+    if ((D_801462EC & 0x2800) != 0x800) {
+        if (g_BattleCurrentEnemy->turn.damage_flags.value & BATTLER_DAMAGE_DEFENDING) {
+            Battle_RequestEnemyScript(8);
+        } else {
+            Battle_RequestEnemyScript(0);
+        }
+    } else {
+        Script_Request(0xC);
+    }
+    func_801E30F8();
+    SELF(PartyMember)->header.mode++;
+}
+
+MATCH void func_800C1EC8(void) {
+    SYS_DISPATCH_TASK(D_800C3274, 2, g_Self);
+}
+
+MATCH void func_800C1F0C(void) {
+    u8 count;
+
+    func_801E30F8();
+    count                     = SELF(PartyMember)->unk_09 - 1;
+    SELF(PartyMember)->unk_09 = count;
+    if (!(count & BYTE_MASK)) {
+        Battle_PlayEnemySE(*g_BattleCurrentEnemy->unk_E8);
+        SELF(PartyMember)->header.step += 1;
+    }
+}
+
+MATCH void func_800C1F90(void) {
+    if (func_801E30F8()) {
+        Battle_MarkDamaged(g_Battle.target_selector);
+        if (RANDOM_MASK(3) == 0) {
+            g_Battle.flags |= BATTLE_STATE_CRITICAL;
+            g_Battle.boss_flags |= 0x10;
+            Battle_AllocEffect(0, 2);
+        }
+        g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
+        func_801E567C();
+    }
+}
+
+MATCH void func_800C2030(void) {
+    SYS_DISPATCH_TASK(D_800C327C, 2, g_Self);
+}
+
+MATCH void func_800C2074(void) {
+    Script_Request(0xD);
+    SELF(PartyMember)->unk_2A = 0;
+    Script_AnimStepOnce();
+    Battle_DefeatEnemy();
+    SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
+    SELF(PartyMember)->header.mode = 3;
+    SELF(PartyMember)->header.step = 0;
+    SELF(PartyMember)->unk_03      = 0;
+}
+
+MATCH void func_800C20F0(s32 mode) {
+    D_800C3294[(u8)mode]();
+}
+
+MATCH void func_800C2128(void) {
+    if (!(g_Battle.boss_flags & 0x8)) {
+        g_Battle.target_selector = 3;
+    } else {
+        g_Battle.action_type = BATTLE_ACTION_NONE;
+    }
+}
+
+MATCH void func_800C2160(void) {
+    u8* flag = &g_Battle.boss_flags;
+    *flag |= 0x20;
+}
+
+MATCH void func_800C217C(void) {
+}
+
+MATCH void func_800C2184(void) {
+    u16  hp;
+    u16  max_hp;
+    u16  ap;
+    u16  max_ap;
+    u16* hp_cell;
+
+    g_Battle.choose_ending_hook = func_800C2634;
+    g_Battle.end_hook           = func_800C2680;
+    g_Battle.boss_event_hook    = func_800C2208;
+    g_Battle.outcome.surprise   = 3;
+
+    hp_cell = &g_BattlePartyBattlers[0].chr.hp;
+    hp      = *hp_cell;
+    max_hp  = g_BattlePartyBattlers[0].chr.stats.max_hp;
+    ap      = g_BattlePartyBattlers[0].chr.ap;
+    max_ap  = g_BattlePartyBattlers[0].chr.stats.max_ap;
+
+    D_800C32B4    = hp;
+    *hp_cell      = max_hp;
+    D_800C32B8    = ap;
+    D_80145F1A[0] = max_ap;
+}
+
+MATCH u8 func_800C2208(u32 mode) {
+    switch (mode & BYTE_MASK) {
+        case BOSS_EVENT_TICK:
+            if (!(g_Battle.boss_flags & 0x20) && g_Battle.phase.mode == 1) {
+                Battle_AllocEffect(0, 8);
+                g_Battle.boss_flags |= 0x20;
+            }
+            if (!(g_Battle.boss_flags & 0x10) && LOHU(g_Battle.phase) == 3) {
+                g_Game.members[0].u.turn.command.type       = BATTLE_COMMAND_ATTACK;
+                g_Game.members[0].chr.stats.accuracy        = 100;
+                g_Game.members[0].chr.stats.critical_chance = 0;
+                g_Game.members[0].u.turn.command.target     = 3;
+                D_801EB724                                  = 0;
+                D_801EB725                                  = 2;
+                g_Battle.turn_order[0]                      = 0;
+                g_Battle.turn_order[1]                      = 3;
+                g_Battle.turn_order[2]                      = 0;
+                g_Battle.turn_order[3]                      = 3;
+                g_Battle.turn_order[4]                      = 0;
+                g_Battle.turn_order[5]                      = 3;
+                g_Battle.turn_order[6]                      = 0;
+                g_Battle.turn_count                         = 7;
+                D_801EB730 |= 2;
+                g_Battle.boss_flags |= 0x10;
+            }
+            if (!(g_Battle.boss_flags & 1)) {
+                g_UIPanelMode = 2;
+                UI_MessageStartArea(MSG_BOSS025_025);
+                g_Battle.boss_flags |= 1;
+            } else if (!(g_Battle.boss_flags & 2)) {
+                g_Self = (PartyMember*)g_BattleEnemyBattlers;
+                Battle_RequestEnemyScript(8);
+                g_Battle.boss_flags |= 2;
+            } else if ((D_801462EC & 0x600) == 0x200) {
+                g_UIPanelMode = 2;
+                UI_MessageStartArea(MSG_BOSS025_026);
+                g_Battle.boss_flags |= 4;
+            } else {
+                if (g_Battle.turn_cursor == 4) {
+                    if ((LOW(g_Game) & 0xFFFF00) == 0x10600) {
+                        g_Game.members[0].u.turn.hp_change = 0;
+                        g_Game.members[0].u.turn.ap_change = 0;
+                        g_Battle.action_type               = 0xFF;
+                        break;
+                    }
+                    if ((LOW(g_Game) & 0xFFFF00) == 0x200) {
+                        goto set_flag;
+                    }
+                }
+                if (g_Battle.turn_cursor == 6 && (LOW(g_Game) & 0xFFFF00) == 0x200) {
+                set_flag:
+                    D_801462E8 |= 0x40;
+                }
+                break;
+            }
+            break;
+        case BOSS_EVENT_RESTART_BEGIN:
+            D_801463D0 = (g_Battle.turn_cursor >> 1) + 1;
+            if (g_Battle.turn_cursor == 1) {
+                g_UIPanelMode = 2;
+                UI_MessageStartArea(MSG_BOSS025_027);
+            } else if (g_Battle.turn_cursor == 2) {
+                g_UIPanelMode                         = 2;
+                g_Game.members[0].u.turn.command.type = BATTLE_COMMAND_ATTACK;
+                UI_MessageStartArea(MSG_BOSS025_028);
+            } else if (g_Battle.turn_cursor == 3) {
+                g_UIPanelMode = 2;
+                UI_MessageStartArea(MSG_BOSS025_029);
+            } else if (g_Battle.turn_cursor == 4 && !(g_Battle.flags & 0x40)) {
+                g_Game.members[0].u.turn.command.type = BATTLE_COMMAND_ABILITY;
+                g_Game.members[0].u.turn.command.id   = 0x46;
+            } else if (g_Battle.turn_cursor == 5) {
+                g_UIPanelMode = 2;
+                UI_MessageStartArea(MSG_BOSS025_030);
+            } else if (g_Battle.turn_cursor == 6 && !(g_Battle.flags & 0x40)) {
+                g_UIPanelMode = 2;
+                UI_MessageStartArea(MSG_BOSS025_031);
+                g_Game.members[0].u.turn.command.type       = BATTLE_COMMAND_ATTACK;
+                g_Game.members[0].chr.stats.critical_chance = 100;
+                D_801EB6C4                                  = 1;
+            }
+            break;
+        case BOSS_EVENT_ACTION_START:
+        case BOSS_EVENT_TURN_END:
+        case BOSS_EVENT_EFFECTS_LOADED:
+        case BOSS_EVENT_RESTART_END:
+            break;
+    }
+    return 0;
+}
+
+MATCH void func_800C2634(void) {
+    g_ScenarioState.step = 4;
+    D_80145F18           = D_800C32B4;
+    D_80145F1A[0]        = D_800C32B8;
+    Battle_EndToArea();
+}
+
+MATCH void func_800C2680(void) {
+    u16* flags;
+    u8   i;
+
+    BATTLE_RAISE_STATE(BATTLE_STATE_WINDOW_BUSY);
+    UI_ModeSet(4);
+    g_PartySize = D_801FE4E4;
+    for (i = 0; i < g_PartySize; i++) {
+        g_PartyBattleOrder[i] = D_801FE4EC[i];
+    }
+    g_Game.party_size = 3;
+}
+
+MATCH void Boss_InstallBattleHooks2(void) {
+    g_Battle.choose_ending_hook = Boss_ChooseBattleEnding2;
+    g_Battle.end_hook           = Boss_EndBattle2;
+    g_Battle.boss_event_hook    = Boss_RunBattleEvent2;
+    D_801FE4F0                  = 0;
+    D_801FE4E8                  = 0;
+    D_801FE4EF                  = 0;
+}
+
+MATCH u8 Boss_RunBattleEvent2(u32 mode) {
+    s16 hp_change;
+
+    switch (mode & BYTE_MASK) {
+        case BOSS_EVENT_RESTART_BEGIN:
+            if ((g_Battle.active_battler == 3) && (g_Battle.target_selector < 3)) {
+                hp_change = g_Game.members[g_Battle.target_selector].u.turn.hp_change;
+                if (hp_change > 0) {
+                    D_801FE4F0 += hp_change;
+                    break;
+                }
+            }
+            if ((g_Battle.target_selector == 3) || (g_Battle.target_selector & BATTLE_TARGET_BOTH_SIDES)) {
+                if (!(g_BattleEnemyBattlers[0].turn.damage_flags.value & BATTLER_DAMAGE_DEFENDING)) {
+                    hp_change = g_BattleEnemyBattlers[0].turn.hp_change;
+                    if (hp_change > 0) {
+                        D_801FE4E8 += hp_change;
+                        break;
+                    }
+                } else {
+                    D_801FE4EF += 1;
+                }
+            }
+            break;
+        case BOSS_EVENT_ACTION_START:
+            if (g_Battle.turn_cursor != 1) {
+                break;
+            }
+            if (g_BattleEnemyBattlers[0].choice_ai != g_Battle.turn_cursor) {
+                break;
+            }
+            g_BattleEnemyBattlers[0].header.mode       = 2;
+            g_BattleEnemyBattlers[0].header.step       = 0;
+            g_BattleEnemyBattlers[0].turn.command.type = BATTLE_COMMAND_DEFEND;
+            g_BattleEnemyBattlers[0].turn.damage_flags.value |= BATTLER_DAMAGE_DEFENDING;
+            break;
+        case BOSS_EVENT_TURN_END:
+            if (D_801463D0 == 21) {
+                g_BattleResult |= 4;
+            }
+            break;
+        case BOSS_EVENT_TICK:
+            if (g_Battle.boss_flags & 0x20) {
+                break;
+            }
+            if (g_Battle.phase.mode != BATTLE_MODE_COMMANDS) {
+                break;
+            }
+            Battle_AllocEffect(0, 8);
+            g_Battle.boss_flags |= 0x20;
+            break;
+        case BOSS_EVENT_EFFECTS_LOADED:
+        case BOSS_EVENT_RESTART_END:
+            break;
+    }
+    return 0;
+}
+
+MATCH void Boss_ChooseBattleEnding2(void) {
+    BOSS_SEND_PARTY_TO_ENDING_POSE(0)
+    BOSS_SEND_PARTY_TO_ENDING_POSE(1)
+    BOSS_SEND_PARTY_TO_ENDING_POSE(2)
+    *g_ScriptVars = 4;
+    Battle_EndToArea();
+}
+
+#include "overlays/boss/shared/Boss_SetEndWindowBody.h"
+
+MATCH void Boss_EndBattle2(void) {
+    BOSS_SET_END_WINDOW_BODY();
+}
+
+#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+
+MATCH u8 Boss_RunBattleEvent(u32 mode) {
+    u8 damage_flags;
+    u8 battler;
+
+    switch (mode & BYTE_MASK) {
+        case BOSS_EVENT_RESTART_BEGIN:
+            if (g_BattleEnemyBattlers[0].status & STATUS_KO) {
+                g_Battle.outcome.result |= 4;
+                g_Battle.boss_flags |= 1;
+            } else if (g_BattleEnemyBattlers[1].status & STATUS_KO) {
+                g_Battle.outcome.result |= 4;
+                g_Battle.boss_flags |= 2;
+            } else {
+                if (g_Battle.outcome.result == 0 && !(g_Battle.boss_flags & 8)) {
+                    battler = g_Battle.turn_order[g_Battle.turn_cursor - 1];
+                    if (BATTLER_IS_PLAYER(battler)) {
+                        damage_flags = g_Game.members[battler].u.turn.damage_flags.value;
+                        if (!(damage_flags & BATTLER_DAMAGE_COMMAND_ENTERED)) {
+                            if (!(damage_flags & BATTLER_DAMAGE_DEFENDING)) {
+                                g_Battle.outcome.result |= 4;
+                                g_Battle.boss_flags |= 4;
+                            }
+                        }
+                    }
+                }
+                if (g_Battle.boss_flags & 0x20) {
+                    g_Battle.boss_flags &= 0xD7;
+                }
+            }
+            break;
+        case BOSS_EVENT_TURN_END:
+            if (!(g_Battle.outcome.result & 4) && (g_Battle.boss_flags & 0x10)) {
+                g_Battle.boss_flags &= 0xEF;
+                SP_REF(PartyMember*, 0x44u) = (PartyMember*)D_801EB748;
+                Script_Request(0xC);
+                g_Battle.boss_flags |= 8;
+            }
+            break;
+        case BOSS_EVENT_ACTION_START:
+        case BOSS_EVENT_TICK:
+        case BOSS_EVENT_EFFECTS_LOADED:
+        case BOSS_EVENT_RESTART_END:
+            break;
+    }
+    return 0;
+}
+
+MATCH void Boss_ChooseBattleEnding(void) {
+    volatile u8* flags;
+
+    BOSS_SEND_PARTY_TO_ENDING_POSE(0)
+    BOSS_SEND_PARTY_TO_ENDING_POSE(1)
+    BOSS_SEND_PARTY_TO_ENDING_POSE(2)
+    flags = &g_Battle.boss_flags;
+    if (*flags & 0x1) {
+        g_ScenarioState.step = 0xF;
+    }
+    if (*flags & 0x2) {
+        g_ScenarioState.step = 7;
+    }
+    if (*flags & 0x4) {
+        g_ScenarioState.step = 0x14;
+    }
+    Battle_EndToArea();
+}
+
+MATCH void Boss_EndBattle(void) {
+    if (g_Battle.boss_flags & 0x1) {
+        Battle_CopyActorEntry(1, (PartyMember*)g_BattleEnemyBattlers, 0);
+    }
+    Battle_ShowActorEntry(1);
+    if (g_Battle.boss_flags & 0x2) {
+        Battle_CopyActorEntry(2, (PartyMember*)D_801EB748, 0);
+    }
+    Battle_ShowActorEntry(2);
+}
+
+MATCH void func_800C2FF4(void) {
+    SYS_DISPATCH_TASK(D_800C32A0, 1, g_Self);
+}
+
+MATCH void func_800C3038(void) {
+    if (g_UIPanelTasks[20].state == 0 && (g_Battle.outcome.event_flags & 0x2) == 0) {
+        SELF(PartyMember)->header.mode++;
+    }
+}
+
+MATCH void func_800C3088(void) {
+    u8* buf;
+
+    func_801D8270(0x6B, 0x10);
+    buf = D_801490F8;
+    sprintf((char*)buf, (char*)D_800C184C, 0x15 - D_801463D0);
+    UI_TextDrawAscii(0x70, 0x12, 4, buf);
+    UI_TextDraw(128, 18, 0, 10, D_800C32A8);
+
+    if (g_UIPanelTasks[20].state != 0 || (g_Battle.outcome.event_flags & 0x2) != 0) {
+        SELF(PartyMember)->header.mode -= 1;
+    }
+    if (g_Battle.phase.mode == BATTLE_MODE_RESULT) {
+        Effect_Reset();
+    }
+}

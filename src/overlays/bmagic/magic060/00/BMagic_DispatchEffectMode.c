@@ -125,7 +125,7 @@ MATCH void func_801F0428(void) {
 }
 
 MATCH void func_801F07E8(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModes + 11, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines + 11, 2, g_Self);
 }
 
 MATCH void func_801F082C(void) {

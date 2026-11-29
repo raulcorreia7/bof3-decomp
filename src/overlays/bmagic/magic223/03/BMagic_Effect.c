@@ -83,7 +83,7 @@ MATCH void func_801EEFB4(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EF050(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModes + 1, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines + 1, 2, g_Self);
     if (SELF(PartyMember)->header.flags != 0) {
         func_801EF1E8();
     }

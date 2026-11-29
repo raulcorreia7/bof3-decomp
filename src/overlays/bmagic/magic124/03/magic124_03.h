@@ -5,7 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern Magic010Steps D_801EEC04;
+extern StepRoutines4 D_801EEC04;
 extern Callback      D_801F08F4[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect  D_801F0900[];

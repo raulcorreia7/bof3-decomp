@@ -16,5 +16,5 @@ MATCH void EMI_ArchiveStart(void) {
     g_EmiSeekRetries = 3;
     g_EmiReadStatus  = 0;
     state            = D_8014648B;
-    g_CdState        = state == 1 ? CD_STATE_PAUSE : CD_STATE_SET_SPEED;
+    g_CDState        = state == 1 ? CD_STATE_PAUSE : CD_STATE_SET_SPEED;
 }

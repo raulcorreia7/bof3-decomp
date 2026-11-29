@@ -66,7 +66,7 @@ MATCH void func_801EEF28(void) {
         }
     }
 
-    SYS_DISPATCH_BYTE((g_BMagicEffectModes + 2), SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE((g_BMagicEffectModeRoutines + 2), SELF(PartyMember)->header.step);
 
     if (g_BattleEffectBattler->param.unk_0B != 0xFF) {
         func_801EFEB8();

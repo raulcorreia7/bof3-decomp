@@ -5,7 +5,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 MATCH void func_801EEC18(void) {
-    Magic043Steps handlers;
+    StepRoutines5 handlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Reject tracked retail media, files over 1 MiB (config/symbols/<image>.toml and config/attempts.jsonl, the append-only tables: 4 MiB), relative includes or imports, struct members of enum type, old-style (K&R) definitions, prototypes that differ from their definition, and sources no image layout compiles. Needs no build inputs.
+# Reject tracked retail media, files over 1 MiB (config/symbols/<image>.toml and config/attempts.jsonl, the append-only tables: 4 MiB), relative includes or imports, relative splat rows, struct members of enum type, old-style (K&R) definitions, prototypes that differ from their definition, and sources no image layout compiles. Needs no build inputs.
 set -eu
 case "${1:-}" in
 -h | --help) sed -n '2,2p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
@@ -25,6 +25,14 @@ if [ -n "$relative" ]; then
 	echo "check-tree: relative includes or imports:"
 	echo "$relative"
 	echo "check-tree: include from the source root (\"overlays/area/X.h\") and import as bof3.<module>"
+	exit 1
+fi
+# A splat row names a source outside its image folder by its path from src/ (engine/sound/SND_Init), never with ../.
+dotted=$(git grep -nE '^[[:space:]]+- \[0x[0-9A-Fa-f]+, (c|\.rodata), \.\./' -- ':(glob)config/**/splat.yaml') || true
+if [ -n "$dotted" ]; then
+	echo "check-tree: relative splat rows:"
+	echo "$dotted"
+	echo "check-tree: name the row by its path from src/: engine/sound/SND_Init"
 	exit 1
 fi
 # A definition takes its parameter types in the parentheses: an old-style one names only identifiers there (`f(void)` is ANSI) and declares them before its brace.

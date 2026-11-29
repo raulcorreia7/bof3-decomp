@@ -15,9 +15,6 @@ extern Callback    D_801F5748[];
 extern Callback    D_801F5760[];
 extern u8          D_801F5770[];
 #define AREA_HUD_SPRITE_CELLS D_801F5770
-extern u8       D_801F5771[];
-extern u8       D_801F5772[];
-extern u8       D_801F5773[];
 extern Callback D_801F57E0[];
 /* The signed spawn focus offsets, one (x, y) pair per spawn row. */
 /* D_801F57EC */

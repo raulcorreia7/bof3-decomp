@@ -1,7 +1,7 @@
 #include "battle_15.h"
 
 /* func_800AF8F0 */
-MATCH void Battle_SetCellPaletteStp(BattleSpriteCell* record) {
+MATCH void Battle_SetCellPaletteStp(PaletteOwner* record) {
     u8  index;
     u32 quotient;
     u32 remainder;
@@ -12,8 +12,8 @@ MATCH void Battle_SetCellPaletteStp(BattleSpriteCell* record) {
     u32 i;
     u32 clut;
 
-    index     = record->bank_index;
-    dividend  = record->cell_value;
+    index     = record->palette_type;
+    dividend  = record->saved_byte;
     divisor   = s_BattleCellRowDivisor[index];
     quotient  = dividend / divisor;
     remainder = dividend % divisor;
@@ -22,7 +22,7 @@ MATCH void Battle_SetCellPaletteStp(BattleSpriteCell* record) {
     if (record->flags & 0x4) {
         base = quotient + 0x10;
     }
-    for (i = 1; i < (s_BattleCellRowCount[record->bank_index] << 4); i++) {
+    for (i = 1; i < (s_BattleCellRowCount[record->palette_type] << 4); i++) {
         clut = (u32)g_GraphicsPaletteDst + ((base & BYTE_MASK) << 9);
         *(u16*)(clut + ((product & BYTE_MASK) + i) * 2) |= PSX_COLOR_STP_BIT;
     }

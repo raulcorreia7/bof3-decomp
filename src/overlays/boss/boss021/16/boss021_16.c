@@ -1,0 +1,106 @@
+/* boss021: one source file; the bytes show no boundary inside this image. */
+#include "boss021_16.h"
+
+MATCH void func_800C181C(void) {
+    SYS_DISPATCH_TASK(D_800C1CD8, 1, g_Self);
+}
+
+MATCH void func_800C1860(void) {
+    Boss_StartEnemyScript(D_800C1CB0, func_800C198C, D_800C1CC8);
+}
+
+MATCH void func_800C18B8(void) {
+    SYS_DISPATCH_TASK(D_800C1D08, 2, g_Self);
+}
+
+MATCH void func_800C18FC(void) {
+    EnemyBattler* work;
+
+    Script_Request(4);
+    SELF(Actor)->mirror = 0;
+    Script_AnimStepOnce();
+    Battle_DefeatEnemy();
+    work = g_BattleCurrentEnemy;
+    work->turn.damage_flags.value |= BATTLER_DAMAGE_SKIP_ACTION_STEP;
+    SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
+    ACTOR_SET_MODE(3);
+    SELF(Actor)->header.step = 0;
+    SELF(Actor)->unk_03      = 0;
+}
+
+MATCH void func_800C198C(s32 mode) {
+    D_800C1D20[(u8)mode]();
+}
+
+MATCH void func_800C19C4(void) {
+    g_Battle.action_type = BATTLE_ACTION_NONE;
+}
+
+MATCH void func_800C19D4(void) {
+}
+
+MATCH void func_800C19DC(void) {
+}
+
+MATCH void func_800C19E4(void) {
+    SYS_DISPATCH_TASK(D_800C1D2C, 1, g_Self);
+}
+
+MATCH void func_800C1A28(void) {
+    Boss_StartEnemyScript(D_800C1CBC, func_800C1A80, D_800C1CD0);
+}
+
+MATCH void func_800C1A80(s32 mode) {
+    D_800C1D5C[(u8)mode]();
+}
+
+MATCH void func_800C1AB8(void) {
+}
+
+MATCH void func_800C1AC0(void) {
+}
+
+MATCH void func_800C1AC8(void) {
+}
+
+#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+
+MATCH u8 Boss_RunBattleEvent(u32 mode) {
+    u8 slot;
+
+    switch ((u8)mode) {
+        case BOSS_EVENT_TICK:
+            for (slot = 0; slot < BATTLE_PARTY_CHARACTERS_COUNT; slot++) {
+                if (Battle_SlotIsBlocked(slot & BYTE_MASK) == 0) {
+                    g_Game.members[slot].chr.status |= STATUS_SILENCED;
+                }
+            }
+            for (slot = 3; slot < COMBATANT_COUNT; slot++) {
+                if (Battle_SlotIsBlocked(slot & BYTE_MASK) == 0) {
+                    ENEMY_COMBATANT(slot & BYTE_MASK).status |= STATUS_SILENCED;
+                }
+            }
+            break;
+        case BOSS_EVENT_RESTART_BEGIN:
+        case BOSS_EVENT_ACTION_START:
+        case BOSS_EVENT_TURN_END:
+        case BOSS_EVENT_EFFECTS_LOADED:
+        case BOSS_EVENT_RESTART_END:
+            break;
+    }
+    return 0;
+}
+
+#include "overlays/boss/shared/Boss_ChooseBattleEnding3.h"
+
+MATCH void Boss_EndBattle(void) {
+    u8* work;
+
+    Battle_ShowActorEntry(0);
+    work = (u8*)func_800AC754(0);
+    SELF_SET(work);
+    work[0x2A] = 0;
+    Script_Select(4);
+    func_800AC934(1);
+    func_800AC934(2);
+}

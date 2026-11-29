@@ -5,38 +5,38 @@
 MATCH void Actor_PlayCueByDistance(u16 cue_id, u16 index) {
     if (COORD_INT(g_Game.members[0].pos.x) <= COORD_INT(g_Actors[index].pos.x) + 22 && COORD_INT(g_Game.members[0].pos.x) >= COORD_INT(g_Actors[index].pos.x) - 22 &&
         COORD_INT(g_Game.members[0].pos.y) <= COORD_INT(g_Actors[index].pos.y) + 22 && COORD_INT(g_Game.members[0].pos.y) >= COORD_INT(g_Actors[index].pos.y) - 22) {
-        g_SndSeVolumeL = g_SndVolumeLevels[64];
-        g_SndSeVolumeR = g_SndVolumeLevels[64];
+        g_SndSEVolumeL = g_SndVolumeLevels[64];
+        g_SndSEVolumeR = g_SndVolumeLevels[64];
         SND_SEPlay(cue_id);
     }
     if (COORD_INT(g_Game.members[0].pos.x) <= COORD_INT(g_Actors[index].pos.x) + 18 && COORD_INT(g_Game.members[0].pos.x) >= COORD_INT(g_Actors[index].pos.x) - 18 &&
         COORD_INT(g_Game.members[0].pos.y) <= COORD_INT(g_Actors[index].pos.y) + 18 && COORD_INT(g_Game.members[0].pos.y) >= COORD_INT(g_Actors[index].pos.y) - 18) {
-        g_SndSeVolumeL = g_SndVolumeLevels[64];
-        g_SndSeVolumeR = g_SndVolumeLevels[64];
+        g_SndSEVolumeL = g_SndVolumeLevels[64];
+        g_SndSEVolumeR = g_SndVolumeLevels[64];
         SND_SEPlay(cue_id);
     }
     if (COORD_INT(g_Game.members[0].pos.x) <= COORD_INT(g_Actors[index].pos.x) + 12 && COORD_INT(g_Game.members[0].pos.x) >= COORD_INT(g_Actors[index].pos.x) - 12 &&
         COORD_INT(g_Game.members[0].pos.y) <= COORD_INT(g_Actors[index].pos.y) + 12 && COORD_INT(g_Game.members[0].pos.y) >= COORD_INT(g_Actors[index].pos.y) - 12) {
-        g_SndSeVolumeL = g_SndVolumeLevels[49];
-        g_SndSeVolumeR = g_SndVolumeLevels[49];
+        g_SndSEVolumeL = g_SndVolumeLevels[49];
+        g_SndSEVolumeR = g_SndVolumeLevels[49];
         SND_SEPlay(cue_id);
     }
     if (COORD_INT(g_Game.members[0].pos.x) <= COORD_INT(g_Actors[index].pos.x) + 8 && COORD_INT(g_Game.members[0].pos.x) >= COORD_INT(g_Actors[index].pos.x) - 8 &&
         COORD_INT(g_Game.members[0].pos.y) <= COORD_INT(g_Actors[index].pos.y) + 8 && COORD_INT(g_Game.members[0].pos.y) >= COORD_INT(g_Actors[index].pos.y) - 8) {
-        g_SndSeVolumeL = g_SndVolumeLevels[33];
-        g_SndSeVolumeR = g_SndVolumeLevels[33];
+        g_SndSEVolumeL = g_SndVolumeLevels[33];
+        g_SndSEVolumeR = g_SndVolumeLevels[33];
         SND_SEPlay(cue_id);
     }
     if (COORD_INT(g_Game.members[0].pos.x) <= COORD_INT(g_Actors[index].pos.x) + 6 && COORD_INT(g_Game.members[0].pos.x) >= COORD_INT(g_Actors[index].pos.x) - 6 &&
         COORD_INT(g_Game.members[0].pos.y) <= COORD_INT(g_Actors[index].pos.y) + 6 && COORD_INT(g_Game.members[0].pos.y) >= COORD_INT(g_Actors[index].pos.y) - 6) {
-        g_SndSeVolumeL = g_SndVolumeLevels[17];
-        g_SndSeVolumeR = g_SndVolumeLevels[17];
+        g_SndSEVolumeL = g_SndVolumeLevels[17];
+        g_SndSEVolumeR = g_SndVolumeLevels[17];
         SND_SEPlay(cue_id);
     }
     if (COORD_INT(g_Game.members[0].pos.x) <= COORD_INT(g_Actors[index].pos.x) + 2 && COORD_INT(g_Game.members[0].pos.x) >= COORD_INT(g_Actors[index].pos.x) - 2 &&
         COORD_INT(g_Game.members[0].pos.y) <= COORD_INT(g_Actors[index].pos.y) + 2 && COORD_INT(g_Game.members[0].pos.y) >= COORD_INT(g_Actors[index].pos.y) - 2) {
-        g_SndSeVolumeL = g_SndVolumeLevels[4];
-        g_SndSeVolumeR = g_SndVolumeLevels[4];
+        g_SndSEVolumeL = g_SndVolumeLevels[4];
+        g_SndSEVolumeR = g_SndVolumeLevels[4];
         SND_SEPlay(cue_id);
     }
 }

@@ -12,25 +12,8 @@ segments:
     section_order: [.data, .rodata, .text, .bss]
     subsegments:
       - [0x0, bin, D_800C1800]
-      - [0x4, .rodata, Boss_RunBattleEvent]
-      - [0x1C, c, func_800C181C]
-      - [0x60, c, func_800C1860]
-      - [0xB8, c, func_800C18B8]
-      - [0xFC, c, func_800C18FC]
-      - [0x18C, c, func_800C198C]
-      - [0x1C4, c, func_800C19C4]
-      - [0x1D4, c, func_800C19D4]
-      - [0x1DC, c, func_800C19DC]
-      - [0x1E4, c, func_800C19E4]
-      - [0x228, c, func_800C1A28]
-      - [0x280, c, func_800C1A80]
-      - [0x2B8, c, func_800C1AB8]
-      - [0x2C0, c, func_800C1AC0]
-      - [0x2C8, c, func_800C1AC8]
-      - [0x2D0, c, Boss_InstallBattleHooks]
-      - [0x308, c, Boss_RunBattleEvent]
-      - [0x418, c, Boss_ChooseBattleEnding]
-      - [0x464, c, Boss_EndBattle]
+      - [0x4, .rodata, boss021_16]
+      - [0x1C, c, boss021_16]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code

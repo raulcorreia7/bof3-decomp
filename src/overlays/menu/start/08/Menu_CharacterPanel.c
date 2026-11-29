@@ -2,6 +2,6 @@
 
 /* func_801E8D60 */
 MATCH void Menu_CharacterPanel(void) {
-    g_MenuStartCharacterSteps[g_UIPanelCurrent->state]();
+    g_MenuStartCharacterStepRoutines[g_UIPanelCurrent->state]();
     Menu_DrawCharacterPanel(g_UIPanelCurrent);
 }

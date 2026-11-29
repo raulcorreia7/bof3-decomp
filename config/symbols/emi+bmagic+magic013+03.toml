@@ -13,4 +13,4 @@ Effect_StartOnZeroTick = { addr = 0x801EEF84, type = "func", source = "When the 
 BMagic_DispatchEffectMode = { addr = 0x801EEFD0, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic013." }
 Effect_CountUpWorkByteAndStep = { addr = 0x801EF1A0, type = "func", source = "Counts work byte 0x04 up by two and advances header.step (byte 0x02) at 16 in magic013 (Snap)." }
 BMagic_AllocEffect = { addr = 0x801F0358, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 64 slots are in use in magic013 (Snap)." }
-g_BMagicEffectModes = { addr = 0x801F03BC, source = "Handlers of magic013 (Snap), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeRoutines = { addr = 0x801F03BC, source = "Handlers of magic013 (Snap), run by header.mode (byte 0x01)." }

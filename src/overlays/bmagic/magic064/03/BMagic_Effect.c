@@ -12,7 +12,7 @@ MATCH void func_801EECDC(void) {
 }
 
 MATCH void func_801EECFC(void) {
-    Magic064MainSteps steps;
+    StepRoutines12 steps;
 
     steps = D_801EEC10;
     steps.steps[SELF(PartyMember)->header.step]();
@@ -247,14 +247,14 @@ MATCH void func_801EF69C(void) {
 }
 
 MATCH void func_801EF78C(void) {
-    Magic064Steps table;
+    StepRoutines4 table;
 
     table = D_801EEC40;
     SYS_DISPATCH_TASK(table.steps, 1, g_Self);
 }
 
 MATCH void func_801EF7F8(void) {
-    Magic064SecondSteps handlers;
+    StepRoutines3 handlers;
 
     handlers = D_801EEC50;
     handlers.steps[SELF(PartyMember)->header.step]();
@@ -379,9 +379,9 @@ MATCH void func_801F007C(void) {
 
 /* Run the magic064 step, then draw every live ring under one draw mode. */
 MATCH void func_801F009C(void) {
-    Magic064RingSteps handlers;
-    s32               tpage;
-    u16               i;
+    StepRoutines5 handlers;
+    s32           tpage;
+    u16           i;
 
     handlers = D_801EEC5C;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -522,7 +522,7 @@ MATCH void func_801F0B8C(s16 x0, s16 y0, s16 x1, s16 y1) {
 }
 
 MATCH void func_801F0C38(void) {
-    Magic064SecondSteps handlers;
+    StepRoutines3 handlers;
 
     handlers = D_801EEC70;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -548,7 +548,7 @@ MATCH void func_801F0D34(void) {
 }
 
 MATCH void func_801F0D64(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModes, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines, 2, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_ClearTimerNextStep.h"
@@ -604,9 +604,8 @@ MATCH void func_801F0EEC(u32 sprite, s32 blend, s32 color) {
         task = SELF(PartyMember);
         setXY0(prim, task->screen_x.value - 32, task->screen_y.value - 64);
     } else {
-        task     = SELF(PartyMember);
-        prim->x0 = task->screen_x.value - 40;
-        prim->y0 = task->screen_y.value - 64;
+        task = SELF(PartyMember);
+        setXY0(prim, task->screen_x.value - 40, task->screen_y.value - 64);
     }
     setUV0(prim, D_801F13A4[sprite & BYTE_MASK].x, D_801F13A4[sprite & BYTE_MASK].y);
     setWH(prim, 80, 72);

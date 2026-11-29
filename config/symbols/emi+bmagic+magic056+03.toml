@@ -13,7 +13,7 @@ g_BattleEnemies = { addr = 0x801EB2E8, alias = true, source = "The enemy battler
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", size = 0x8C0, source = "Battle enemy battlers, one per enemy slot." }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
-g_BMagicSacrificeCloneSteps = { addr = 0x801EEC10, source = "The nine steps of the clone: start, prime the tint, hide, show, cast, hold, vanish, return, end." }
+g_BMagicSacrificeCloneStepRoutines = { addr = 0x801EEC10, source = "The nine steps of the clone: start, prime the tint, hide, show, cast, hold, vanish, return, end." }
 BMagic_DispatchMode = { addr = 0x801EEC34, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic056 (Sacrifice)." }
 BMagic_SacrificeInit = { addr = 0x801EEC94, type = "func", source = "Centres the camera, starts the clone effect on a copy of the active battler, sets STP on its palette row, copies the battler's cell palette values and marks the battler busy." }
 BMagic_SacrificeEnd = { addr = 0x801EEF3C, type = "func", source = "Once the live-effect count (byte 0x0B) is zero releases the battler, marks the target damaged and knocks the caster out (mode 6, 0 HP, KO)." }
@@ -41,6 +41,6 @@ BMagic_SacrificeCloneHold = { addr = 0x801F042C, type = "func", source = "Loops 
 BMagic_SacrificeCloneVanish = { addr = 0x801F04EC, type = "func", source = "Loops the animation while darkening the clone's tint; when black moves it onto the active actor and requests the script that follows the cast." }
 BMagic_SacrificeCloneReturn = { addr = 0x801F0658, type = "func", source = "Once the effect battler's live-effect count (byte 0x0B) is one brightens the clone's tint to zero, lowers the count and steps." }
 BMagic_SacrificeCloneEnd = { addr = 0x801F0724, type = "func", source = "Resets the clone effect." }
-g_BMagicEffectModes = { addr = 0x801F0744, source = "Handlers of magic056 (Sacrifice), run by header.mode (byte 0x01)." }
-g_BMagicSacrificeDomeSteps = { addr = 0x801F0754, source = "The steps of the dome effect: place it, expand it, widen it to the end." }
-g_BMagicSacrificeShadowSteps = { addr = 0x801F0760, source = "The steps of the shadow effect." }
+g_BMagicEffectModeRoutines = { addr = 0x801F0744, source = "Handlers of magic056 (Sacrifice), run by header.mode (byte 0x01)." }
+g_BMagicSacrificeDomeStepRoutines = { addr = 0x801F0754, source = "The steps of the dome effect: place it, expand it, widen it to the end." }
+g_BMagicSacrificeShadowStepRoutines = { addr = 0x801F0760, source = "The steps of the shadow effect." }

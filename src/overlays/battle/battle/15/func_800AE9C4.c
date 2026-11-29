@@ -1,4 +1,4 @@
-#include "common/vector.h"
+#include "common/geometry.h"
 #include "battle_15.h"
 
 /* The panel geometry the draw code reads: the origin x and y place the quad

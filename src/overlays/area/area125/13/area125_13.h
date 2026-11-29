@@ -4,7 +4,7 @@
 /* The world03/area125/13 overlay: one file per split function
  * and its data. Only this image includes the file. */
 
-#include "common/vector.h"
+#include "common/geometry.h"
 #include "overlays/area/worlds/world03.h"
 
 /* The work-window byte offset and row stride this overlay scans. */

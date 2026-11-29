@@ -214,7 +214,7 @@ MATCH void func_801EF710(void) {
 #include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
 
 MATCH void func_801EF8B8(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModes + 11), 2, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 11), 2, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_QueueEntry.h"

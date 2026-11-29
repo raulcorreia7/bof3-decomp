@@ -56,7 +56,7 @@ void Actor_SlideScreenX(void);
 /* func_801F35B8 */
 void Area_Update(void);
 /* func_801F3608 */
-void Area_SlideHudBannerLeft(void);
+void Area_SlideHUDBannerLeft(void);
 void func_801F368C(void);
 /* func_801F36D0 */
 void Actor_SetScreenBottom(void);
