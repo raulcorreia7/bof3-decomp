@@ -11,7 +11,7 @@ g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect wor
 BMagic_FrostTask = { addr = 0x801EEC04, type = "func", source = "Frost effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FrostWait = { addr = 0x801EED60, type = "func", source = "Frost effect routine: wait. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FrostRingTask = { addr = 0x801EEE4C, type = "func", source = "Frost effect routine: ring task. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_FrostRingMark = { addr = 0x801EEF1C, type = "func", source = "Frost effect routine: ring mark. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_FrostRingHit = { addr = 0x801EEF1C, type = "func", source = "Frost effect routine: ring mark. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FrostRingGrow = { addr = 0x801EEF7C, type = "func", source = "Frost effect routine: ring grow. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FrostRingSpin = { addr = 0x801EF078, type = "func", source = "Frost effect routine: ring spin. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FrostRingFade = { addr = 0x801EF0FC, type = "func", source = "Frost effect routine: ring fade. Role read from the body, with the port's routine at the same address as evidence." }

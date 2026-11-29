@@ -29,7 +29,7 @@ MATCH void BMagic_WardOfLightMoteLaunch(void) {
 }
 
 /* func_801EF55C */
-MATCH void BMagic_WardOfLightMoteOpen(void) {
+MATCH void BMagic_WardOfLightMoteGrow(void) {
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->unk_0C;
     SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->unk_10;
     SELF(PartyMember)->unk_09 += 1;

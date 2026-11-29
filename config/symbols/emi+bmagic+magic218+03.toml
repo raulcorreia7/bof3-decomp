@@ -10,7 +10,7 @@ g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect wor
 BMagic_AuraBreathTask = { addr = 0x801EEC04, type = "func", source = "AuraBreath effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EEDB8, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic218 (Aura Breath)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEE18, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic218." }
-BMagic_AuraBreathDomeGrow = { addr = 0x801EEF84, type = "func", source = "AuraBreath effect routine: dome grow. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_AuraBreathDomeGrowHit = { addr = 0x801EEF84, type = "func", source = "AuraBreath effect routine: dome grow. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_AuraBreathDomeFade = { addr = 0x801EF0F0, type = "func", source = "AuraBreath effect routine: dome fade. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_SetActorMatrix = { addr = 0x801EF1A0, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic218 (Aura Breath)." }
 BMagic_AuraBreathDomeDraw = { addr = 0x801EF250, type = "func", source = "AuraBreath effect routine: dome draw. Role read from the body, with the port's routine at the same address as evidence." }

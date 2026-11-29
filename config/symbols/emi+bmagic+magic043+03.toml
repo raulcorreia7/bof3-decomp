@@ -14,7 +14,7 @@ Effect_MarkDamagedOnZeroTick = { addr = 0x801EF300, type = "func", source = "Whe
 BMagic_DispatchEffectMode = { addr = 0x801EF360, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic043." }
 BMagic_WardOfLightMoteRun = { addr = 0x801EF3A4, type = "func", source = "WardOfLight effect routine: mote run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WardOfLightMoteLaunch = { addr = 0x801EF42C, type = "func", source = "WardOfLight effect routine: mote launch. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_WardOfLightMoteOpen = { addr = 0x801EF55C, type = "func", source = "WardOfLight effect routine: mote open. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_WardOfLightMoteGrow = { addr = 0x801EF55C, type = "func", source = "WardOfLight effect routine: mote open. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WardOfLightMoteFly = { addr = 0x801EF5E0, type = "func", source = "WardOfLight effect routine: mote fly. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WardOfLightMotePushMatrix = { addr = 0x801EF72C, type = "func", source = "WardOfLight effect routine: mote push matrix. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WardOfLightMoteDraw = { addr = 0x801EF7F8, type = "func", source = "WardOfLight effect routine: mote draw. Role read from the body, with the port's routine at the same address as evidence." }

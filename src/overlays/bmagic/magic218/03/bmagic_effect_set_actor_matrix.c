@@ -22,7 +22,7 @@ MATCH void func_801EEEE4(void) {
 }
 
 /* func_801EEF84 */
-MATCH void BMagic_AuraBreathDomeGrow(void) {
+MATCH void BMagic_AuraBreathDomeGrowHit(void) {
     s32 i;
     u8  slot;
 

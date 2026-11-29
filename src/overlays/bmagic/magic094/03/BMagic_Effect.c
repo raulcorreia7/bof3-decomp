@@ -57,7 +57,7 @@ MATCH void BMagic_FrostRingTask(void) {
 }
 
 /* func_801EEF1C */
-MATCH void BMagic_FrostRingMark(void) {
+MATCH void BMagic_FrostRingHit(void) {
     Battle_ApplyDamageFlags(g_Battle.target_selector, 32);
     SELF(PartyMember)->unk_09 = 0;
     SELF(PartyMember)->timer  = 0;
