@@ -23,6 +23,6 @@ extern s32      D_80149298;
 /* func_800C18BC */
 void Boss_EnemyScriptMode(s32 mode);
 /* func_800C19B4 */
-void Boss_EnemyScriptMode2(s32 mode);
+void Boss_EnemyScriptModeEnemy2(s32 mode);
 
 #endif

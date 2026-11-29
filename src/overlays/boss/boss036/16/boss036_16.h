@@ -23,6 +23,6 @@ u8   Battle_IsEnemyBlocked(void);
 /* func_800C1B24 */
 void Boss_EnemyScriptMode(s32 mode);
 /* func_800C1D40 */
-void Boss_EnemyScriptMode2(s32 mode);
+void Boss_EnemyScriptModeEnemy2(s32 mode);
 
 #endif
