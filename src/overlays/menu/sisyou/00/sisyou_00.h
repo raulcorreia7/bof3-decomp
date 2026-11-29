@@ -138,8 +138,10 @@ extern Callback           g_MasterMenuSubStepRoutines[MASTER_MENU_SUBSTEP_COUNT]
 
 /* Functions, in address order. */
 void Menu_ResetMasterPanel(void);
-void func_801D0C48(void);
-void func_801D0C88(void);
+/* func_801D0C48 */
+void Master_Step3Step0(void);
+/* func_801D0C88 */
+void Master_Step3Step1(void);
 void func_801D0DD4(s32 message_id, s32 confirm);
 void func_801D10AC(u32 message_id);
 void Menu_DrawMasterPartyRow(u16 x, u16 y, u8 entry, u8 icon);
@@ -152,35 +154,61 @@ void Menu_DrawStatPanel(u16 panel_x, u16 panel_y, u8 palette_index);
 #define Menu_DrawStatPanel ((void (*)(s32, s32, u8))Menu_DrawStatPanel)
 #endif
 void Menu_UpdateMaster(void);
-void func_801D2614(void);
-void func_801D2688(void);
-void func_801D26C4(void);
-void func_801D2738(void);
-void func_801D278C(void);
+/* func_801D2614 */
+void Master_MenuStep0(void);
+/* func_801D2688 */
+void Master_RunMenuSub(void);
+/* func_801D26C4 */
+void Master_MenuSubStep0(void);
+/* func_801D2738 */
+void Master_MenuSubStep1(void);
+/* func_801D278C */
+void Master_RunStep2(void);
 void Master_StartOffer(void);
-void func_801D282C(void);
-void func_801D28B0(void);
-void func_801D29C8(void);
-void func_801D2A4C(void);
+/* func_801D282C */
+void Master_Step2Step1(void);
+/* func_801D28B0 */
+void Master_Step2Step2(void);
+/* func_801D29C8 */
+void Master_Step2Step3(void);
+/* func_801D2A4C */
+void Master_Step2Step4(void);
 void Master_StartFarewell(void);
-void func_801D2BE8(void);
-void func_801D2C24(void);
-void func_801D2C64(void);
-void func_801D2CA4(void);
-void func_801D30C4(void);
-void func_801D3148(void);
-void func_801D3258(void);
-void func_801D32D4(void);
-void func_801D3350(void);
-void func_801D3390(void);
-void func_801D3714(void);
-void func_801D3798(void);
-void func_801D38A8(void);
-void func_801D3924(void);
-void func_801D3960(void);
+/* func_801D2BE8 */
+void Master_RunStep3(void);
+/* func_801D2C24 */
+void Master_Step3Step2(void);
+/* func_801D2C64 */
+void Master_Step3Step3(void);
+/* func_801D2CA4 */
+void Master_Step3Step5(void);
+/* func_801D30C4 */
+void Master_Step3Step6(void);
+/* func_801D3148 */
+void Master_Step3Step7(void);
+/* func_801D3258 */
+void Master_Step3Step8(void);
+/* func_801D32D4 */
+void Master_RunStep4(void);
+/* func_801D3350 */
+void Master_Step4Step3(void);
+/* func_801D3390 */
+void Master_Step4Step5(void);
+/* func_801D3714 */
+void Master_Step4Step6(void);
+/* func_801D3798 */
+void Master_Step4Step7(void);
+/* func_801D38A8 */
+void Master_Step4Step8(void);
+/* func_801D3924 */
+void Master_RunStep5(void);
+/* func_801D3960 */
+void Master_Step5Step0(void);
 void func_801D39CC(u32 entry);
-void func_801D3A24(void);
-void func_801D3E70(void);
+/* func_801D3A24 */
+void Master_Step5Step1(void);
+/* func_801D3E70 */
+void Master_Step5Step2(void);
 void Menu_ApplyMasterMode(void);
 void Menu_DrawSelectionBox(s32 x, s32 y, s32 width, s32 height, u8 color, u8 mask);
 
