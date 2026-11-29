@@ -76,7 +76,8 @@ typedef Offset2 SpriteScale;
 /* A rotation accumulator per axis, in whole units. */
 typedef Pos3 Angle3;
 
-/* One red, green and blue level a byte wide, without the SDK's fourth byte; CVECTOR is the padded form. */
+/* One red, green and blue level a byte wide, without the SDK's fourth byte; CVECTOR is the padded form.
+ * Enemy colour tables use it as a row. */
 typedef struct ColorRGB8 {
     u8 r;
     u8 g;
