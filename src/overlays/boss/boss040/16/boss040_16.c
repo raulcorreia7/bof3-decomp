@@ -1,0 +1,69 @@
+/* boss040: one source file; the bytes show no boundary inside this image. */
+#include "boss040_16.h"
+
+MATCH void func_800C1804(void) {
+    SYS_DISPATCH_TASK(D_800C1B30, 1, g_Self);
+}
+
+#include "overlays/boss/shared/Boss_InitEnemy2.h"
+
+MATCH void func_800C18AC(s32 mode) {
+    D_800C1B60[(u8)mode]();
+}
+
+MATCH void func_800C18E4(void) {
+}
+
+MATCH void func_800C18EC(void) {
+}
+
+MATCH void func_800C18F4(void) {
+}
+
+MATCH void func_800C18FC(void) {
+    SYS_DISPATCH_TASK(D_800C1B6C, 1, g_Self);
+}
+
+#include "overlays/boss/shared/Boss_InitEnemy3.h"
+
+MATCH void func_800C19A4(s32 mode) {
+    D_800C1B9C[(u8)mode]();
+}
+
+MATCH void func_800C19DC(void) {
+}
+
+MATCH void func_800C19E4(void) {
+}
+
+MATCH void func_800C19EC(void) {
+}
+
+#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+
+MATCH u8 Boss_RunBattleEvent(u32 mode) {
+    return 0;
+}
+
+#include "overlays/boss/shared/Boss_ChooseBattleEnding.h"
+
+MATCH void Boss_EndBattle(void) {
+}
+
+#include "overlays/boss/shared/Boss_InstallBattleHooks2.h"
+
+MATCH u8 Boss_RunBattleEvent2(u32 mode) {
+    return 0;
+}
+
+MATCH void Boss_ChooseBattleEnding2(void) {
+    if BATTLE_IS_VICTORY () {
+        g_ScenarioState.step = 38;
+        Battle_EndVictory();
+    } else {
+        Battle_EndDefeat();
+    }
+}
+
+MATCH void Boss_EndBattle2(void) {
+}
