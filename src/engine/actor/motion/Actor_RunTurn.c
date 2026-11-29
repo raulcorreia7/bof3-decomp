@@ -41,8 +41,8 @@ MATCH void Actor_RunTurn(Actor* entity) {
 
     SELF(Actor)->unk_0A    = 3u;
     current                = SELF(Actor)->direction;
-    SELF(Actor)->vy        = 0;
-    SELF(Actor)->vx        = 0;
+    SELF(Actor)->vel.y     = 0;
+    SELF(Actor)->vel.x     = 0;
     SELF(Actor)->direction = (current + sel) & 0x7u;
     entity->interaction_flags |= ACTOR_INTERACTION_MOVING;
 }

@@ -4,7 +4,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC18(void) {
+/* func_801EEC18 */
+MATCH void BMagic_WardOfLightTask(void) {
     StepRoutines5 handlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
@@ -67,7 +68,8 @@ MATCH void func_801EEEF0(void) {
     }
 }
 
-MATCH void func_801EEF98(void) {
+/* func_801EEF98 */
+MATCH void BMagic_WardOfLightBrighten(void) {
     u8 count;
 
     g_PaletteFades[SELF(PartyMember)->timer].offset.r += 2;
@@ -81,7 +83,8 @@ MATCH void func_801EEF98(void) {
     }
 }
 
-MATCH void func_801EF0B4(void) {
+/* func_801EF0B4 */
+MATCH void BMagic_WardOfLightFade(void) {
     u8*          selector;
     u8           slot;
     PartyMember* work;

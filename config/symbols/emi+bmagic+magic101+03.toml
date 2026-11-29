@@ -6,8 +6,14 @@ Battle_AllocEffect = { addr = 0x801E590C, type = "func", alias = true, source = 
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
+BMagic_TyphoonTask = { addr = 0x801EEC18, type = "func", source = "Typhoon effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_TyphoonStart = { addr = 0x801EECCC, type = "func", source = "Typhoon effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_CountDownTimerNextStep = { addr = 0x801EEED4, type = "func", source = "Counts the effect timer (byte 0x09) down and advances header.mode (byte 0x01) at zero in magic101 (Typhoon)." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EEF6C, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic101 (Typhoon)." }
 Effect_SetActorMatrix = { addr = 0x801EEFCC, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic101 (Typhoon)." }
+BMagic_TyphoonDrawFan = { addr = 0x801EF07C, type = "func", source = "Typhoon effect routine: draw fan. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DispatchEffectMode = { addr = 0x801EF310, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic101." }
+BMagic_TyphoonSpiralGrow = { addr = 0x801EF4DC, type = "func", source = "Typhoon effect routine: spiral grow. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_TyphoonSpiralHold = { addr = 0x801EF580, type = "func", source = "Typhoon effect routine: spiral hold. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_TyphoonSpiralDraw = { addr = 0x801EF88C, type = "func", source = "Typhoon effect routine: spiral draw. Role read from the body, with the port's routine at the same address as evidence." }
 g_BMagicEffectModeRoutines = { addr = 0x801EFCBC, source = "Handlers of magic101 (Typhoon), run by header.mode (byte 0x01)." }

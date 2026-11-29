@@ -19,11 +19,22 @@ extern Callback D_801F0684[];
 extern BattleEffect D_801F0694[];
 #define BMAGIC_EFFECT_SLOTS D_801F0694
 #define BMAGIC_EFFECT_COUNT 24
-void func_801EED0C(void);
+/* func_801EED0C */
+
+void BMagic_TornadoStart(void);
+
 void func_801EF118(void);
+
 void func_801EF638(void);
+
+/* func_801EF70C */
+
+void BMagic_TornadoFunnelDrawBand(s32 phase, s32 radius);
+
 void func_801EFE48(void);
-void func_801F01A4(void);
-void func_801EF70C(s32 phase, s32 radius);
+
+/* func_801F01A4 */
+
+void BMagic_TornadoMoteDraw(void);
 
 #endif

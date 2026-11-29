@@ -68,7 +68,7 @@ MATCH void Menu_UpdateFormation(void) {
             g_FormationPickRow    = g_FormationCursorRow;
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-            Menu_SwapBytes4(&g_PartyBattleOrder[g_FormationCursorRow], &g_PartyBattleOrder[g_FormationPickRow]);
+            Menu_SwapBytes_801DAC08(&g_PartyBattleOrder[g_FormationCursorRow], &g_PartyBattleOrder[g_FormationPickRow]);
             if (g_FormationCursorRow != g_FormationPickRow) {
                 D_801ED660 = g_FormationCursorRow;
                 D_801ED664 = g_FormationPickRow;

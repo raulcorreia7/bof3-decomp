@@ -7,7 +7,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 #include "overlays/scenario/shared/Scene_AppendTrailDots.h"
 
-MATCH void func_801D0C48(void) {
+/* func_801D0C48 */
+MATCH void Scene_Scenario15OrbStart(void) {
     Actor* work;
 
     work           = SELF(Actor);
@@ -20,7 +21,8 @@ MATCH void func_801D0C48(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 11));
 }
 
-MATCH void func_801D0CC0(void) {
+/* func_801D0CC0 */
+MATCH void Scene_Scenario15OrbGrow(void) {
     u16 screen_x;
     u8  mode;
 
@@ -35,7 +37,8 @@ MATCH void func_801D0CC0(void) {
     }
 }
 
-MATCH void func_801D0D54(void) {
+/* func_801D0D54 */
+MATCH void Scene_Scenario15OrbHold(void) {
     u8 mode;
 
     GFX_DrawColorFan(&SELF(Actor)->angle.x, (s16)SELF(Actor)->screen_x, 6);
@@ -47,7 +50,8 @@ MATCH void func_801D0D54(void) {
     }
 }
 
-MATCH void func_801D0DD8(void) {
+/* func_801D0DD8 */
+MATCH void Scene_Scenario15OrbRise(void) {
     SpinEffect* spin;
     u8          timer;
     u8          i;
@@ -61,7 +65,7 @@ MATCH void func_801D0DD8(void) {
         SELF(Actor)->timer  = 32;
         SELF(Actor)->unk_06 = 0;
         SELF(Actor)->header.mode++;
-        func_801D199C();
+        Scene_Scenario15OrbClearSparks();
         SELF(Actor)->pos.x.fixed = SELF(Actor)->angle.x;
         SELF(Actor)->pos.y.fixed = SELF(Actor)->angle.y;
         SELF(Actor)->pos.z.fixed = SELF(Actor)->angle.z;
@@ -81,23 +85,26 @@ MATCH void func_801D0DD8(void) {
     }
 }
 
-MATCH void func_801D0F10(void) {
+/* func_801D0F10 */
+MATCH void Scene_Scenario15OrbSparkle(void) {
     s32 origin_x;
     s32 origin_y;
     s32 origin_z;
     u8  mode;
 
     if ((SELF(Actor)->unk_06++ & 0x3) == 0) {
-        func_801D19C8();
+        Scene_Scenario15OrbSpawnSpark();
     }
-    func_801D2088();
+    Scene_Scenario15OrbDrawShards();
     func_801D1A60();
     if (g_ScriptVars[0] == 0x14) {
-        origin_x = SELF(Actor)->angle.x;
-        origin_y = SELF(Actor)->angle.y;
-        origin_z = SELF(Actor)->angle.z;
-        mode     = SELF(Actor)->header.mode + 1;
-        setVector(SELF(Actor), 0, 0, 0);
+        origin_x                 = SELF(Actor)->angle.x;
+        origin_y                 = SELF(Actor)->angle.y;
+        origin_z                 = SELF(Actor)->angle.z;
+        mode                     = SELF(Actor)->header.mode + 1;
+        SELF(Actor)->vel.x       = 0;
+        SELF(Actor)->vel.y       = 0;
+        SELF(Actor)->vel.z       = 0;
         SELF(Actor)->unk_18      = origin_x;
         SELF(Actor)->unk_1C      = origin_y;
         SELF(Actor)->gravity     = origin_z;
@@ -108,37 +115,39 @@ MATCH void func_801D0F10(void) {
     }
 }
 
-MATCH void func_801D0FEC(void) {
+/* func_801D0FEC */
+MATCH void Scene_Scenario15OrbLaunch(void) {
     if ((SELF(Actor)->unk_06++ & 0x3) == 0) {
-        func_801D19C8();
+        Scene_Scenario15OrbSpawnSpark();
     }
-    func_801D2088();
+    Scene_Scenario15OrbDrawShards();
     func_801D1A60();
     SELF(Actor)->timer = 32;
     SELF(Actor)->header.mode += 1;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x09));
 }
 
-MATCH void func_801D106C(void) {
+/* func_801D106C */
+MATCH void Scene_Scenario15OrbFly(void) {
     Actor*      work;
     SpinEffect* spin;
     u8          timer;
     u8          i;
 
     if ((SELF(Actor)->unk_06++ & 0x3) == 0) {
-        func_801D19C8();
+        Scene_Scenario15OrbSpawnSpark();
     }
     func_801D1A60();
-    func_801D2088();
-    func_801D1678(&SELF(Actor)->unk_18, &SELF(Actor)->pos.x, 0x40);
+    Scene_Scenario15OrbDrawShards();
+    Scene_Scenario15OrbDrawTrail(&SELF(Actor)->unk_18, &SELF(Actor)->pos.x, 0x40);
 
     work = SELF(Actor);
-    work->vx += work->angle.x;
-    work->vy += work->angle.y;
-    work->vz += work->angle.z;
-    work->unk_18 += work->vx;
-    work->unk_1C += work->vy;
-    work->gravity += work->vz;
+    work->vel.x += work->angle.x;
+    work->vel.y += work->angle.y;
+    work->vel.z += work->angle.z;
+    work->unk_18 += work->vel.x;
+    work->unk_1C += work->vel.y;
+    work->gravity += work->vel.z;
     if (work->unk_18 <= 0x2F7FFF) {
         work->unk_18  = 0x2F8000;
         work->unk_1C  = 0x278000;
@@ -167,20 +176,21 @@ MATCH void func_801D106C(void) {
     }
 }
 
-MATCH void func_801D12A0(void) {
+/* func_801D12A0 */
+MATCH void Scene_Scenario15OrbFlyWait(void) {
     if ((SELF(Actor)->unk_06++ & 0x3) == 0) {
-        func_801D19C8();
+        Scene_Scenario15OrbSpawnSpark();
         func_801D2138(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->unk_18);
         func_801D2138(&SELF(Actor)->pos.y.fixed, &SELF(Actor)->unk_1C);
         func_801D2138(&SELF(Actor)->pos.z.fixed, &SELF(Actor)->gravity);
-        func_801D19C8();
+        Scene_Scenario15OrbSpawnSpark();
         func_801D2138(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->unk_18);
         func_801D2138(&SELF(Actor)->pos.y.fixed, &SELF(Actor)->unk_1C);
         func_801D2138(&SELF(Actor)->pos.z.fixed, &SELF(Actor)->gravity);
     }
     func_801D1A60();
-    func_801D2088();
-    func_801D1678(&SELF(Actor)->unk_18, &SELF(Actor)->pos.x, 0x40);
+    Scene_Scenario15OrbDrawShards();
+    Scene_Scenario15OrbDrawTrail(&SELF(Actor)->unk_18, &SELF(Actor)->pos.x, 0x40);
     if (g_ScriptVars[0] == 0x17) {
         SELF(Actor)->unk_03 = 0x80;
         SELF(Actor)->timer  = 8;
@@ -195,7 +205,7 @@ MATCH void func_801D13F4(void) {
     SELF(Actor)->screen_x -= 0x10;
     SELF(Actor)->unk_03 -= 8;
     func_801D1A60();
-    func_801D1678(&SELF(Actor)->unk_18, &SELF(Actor)->pos.x, SELF(Actor)->unk_03);
+    Scene_Scenario15OrbDrawTrail(&SELF(Actor)->unk_18, &SELF(Actor)->pos.x, SELF(Actor)->unk_03);
     remaining          = SELF(Actor)->timer - 1;
     SELF(Actor)->timer = remaining;
     if (!(remaining & BYTE_MASK)) {
@@ -229,8 +239,8 @@ MATCH void GFX_DrawColorFan(s32* pos, s16 origin, s32 flags) {
         primitive = GFX_BeginPolyG3(1);
         setXY2(primitive, screen.vx, screen.vy, point.vx, point.vy);
         angle += 128;
-        point.vx      = screen.vx + (((s16)scale.vx * rcos((u16)angle)) >> 0xC);
-        point.vy      = screen.vy + (((s16)scale.vx * rsin((u16)angle)) >> 0xC);
+        point.vx      = screen.vx + FIXED_MUL((s16)scale.vx, rcos((u16)angle));
+        point.vy      = screen.vy + FIXED_MUL((s16)scale.vx, rsin((u16)angle));
         primitive->x2 = point.vx;
         primitive->y2 = point.vy;
         setRGB0(primitive, (flags & 4) << 5, (flags & 2) << 6, (flags & 1) << 7);
@@ -241,7 +251,8 @@ MATCH void GFX_DrawColorFan(s32* pos, s16 origin, s32 flags) {
     } while ((i & BYTE_MASK) < 32U);
 }
 
-MATCH void func_801D1678(s32* from, s32* to, u8 intensity) {
+/* func_801D1678 */
+MATCH void Scene_Scenario15OrbDrawTrail(s32* from, s32* to, u8 intensity) {
     POLY_G4* prim;
     TILE*    segment;
     VECTOR   current;
@@ -298,7 +309,8 @@ MATCH void func_801D1678(s32* from, s32* to, u8 intensity) {
     }
 }
 
-MATCH void func_801D199C(void) {
+/* func_801D199C */
+MATCH void Scene_Scenario15OrbClearSparks(void) {
     u8             i;
     AreaSpawnSlot* slot;
 
@@ -308,7 +320,8 @@ MATCH void func_801D199C(void) {
     }
 }
 
-MATCH void func_801D19C8(void) {
+/* func_801D19C8 */
+MATCH void Scene_Scenario15OrbSpawnSpark(void) {
     u8             i;
     AreaSpawnSlot* slot;
     Actor*         actor;
@@ -353,7 +366,8 @@ MATCH s32 func_801D1A60(void) {
 
 #include "shared/Area_DrawSpawnSlot.h"
 
-MATCH void func_801D1CD4(const SpinEffect* spin) {
+/* func_801D1CD4 */
+MATCH void Scene_Scenario15OrbDrawShard(const SpinEffect* spin) {
     SpinEffect* work;
     POLY_G3*    primitive;
     s32         point[3];
@@ -404,7 +418,8 @@ MATCH void func_801D1CD4(const SpinEffect* spin) {
 
 #include "shared/Area_InitSpin.h"
 
-MATCH void func_801D2088(void) {
+/* func_801D2088 */
+MATCH void Scene_Scenario15OrbDrawShards(void) {
     MATRIX      matrix;
     SpinEffect* spin;
     u16*        angle;
@@ -416,7 +431,7 @@ MATCH void func_801D2088(void) {
     i     = 0;
     angle = &spin->spin_angle;
     do {
-        func_801D1CD4(spin);
+        Scene_Scenario15OrbDrawShard(spin);
         spin += 1;
         *angle += 16;
         i += 1;
@@ -609,29 +624,31 @@ MATCH void func_801D2B64(void) {
     SYS_DISPATCH_TASK(D_801D396C, 1, g_Self);
 }
 
-MATCH void func_801D2BA8(void) {
+/* func_801D2BA8 */
+MATCH void Scene_Scenario15RingStart(void) {
     Actor* work;
 
     work         = SELF(Actor);
     work->timer  = 20;
-    work->vx     = 0;
-    work->vy     = 0;
+    work->vel.x  = 0;
+    work->vel.y  = 0;
     work->unk_18 = 0;
     work->unk_1C = 0;
     SELF(Actor)->header.mode++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
 }
 
-MATCH void func_801D2C00(void) {
+/* func_801D2C00 */
+MATCH void Scene_Scenario15RingGrow(void) {
     Actor* work;
     u8     timer;
 
     work = SELF(Actor);
     work->unk_18 += 0x200;
     work->unk_1C += 0x100;
-    work->vx += work->unk_18;
-    work->vy += work->unk_1C;
-    func_801D36BC(&work->pos.x.fixed, work->vx, work->vy);
+    work->vel.x += work->unk_18;
+    work->vel.y += work->unk_1C;
+    Scene_Scenario15RingDrawRing(&work->pos.x.fixed, work->vel.x, work->vel.y);
     timer              = SELF(Actor)->timer - 1;
     SELF(Actor)->timer = timer;
     if (timer == 0) {
@@ -641,7 +658,8 @@ MATCH void func_801D2C00(void) {
 
 /* Runs the actor's speed up over 20 steps, then reverses the accumulated speed
  * and hands over to the next mode. */
-MATCH void func_801D2C94(void) {
+/* func_801D2C94 */
+MATCH void Scene_Scenario15RingRewind(void) {
     Actor* work;
     Actor* actor;
     Actor* arm;
@@ -650,20 +668,20 @@ MATCH void func_801D2C94(void) {
     u8     i;
 
     work         = SELF(Actor);
-    work->vx     = 0;
-    work->vy     = 0;
+    work->vel.x  = 0;
+    work->vel.y  = 0;
     work->unk_18 = 0;
     work->unk_1C = 0;
     actor        = work;
     for (i = 0; i < 20; i++) {
         actor->unk_18 += 0x100;
         actor->unk_1C += 0x200;
-        actor->vx += actor->unk_18;
-        actor->vy += actor->unk_1C;
+        actor->vel.x += actor->unk_18;
+        actor->vel.y += actor->unk_1C;
     }
     arm        = SELF(Actor);
     arm->timer = 20;
-    pairs      = &arm->vx;
+    pairs      = &arm->vel.x;
     pairs[0]   = -pairs[0];
     pairs[1]   = -pairs[1];
     state      = SELF(Actor);
@@ -671,18 +689,19 @@ MATCH void func_801D2C94(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
 }
 
-MATCH void func_801D2D5C(void) {
+/* func_801D2D5C */
+MATCH void Scene_Scenario15RingShrink(void) {
     Actor* work;
     Actor* work2;
     u8     timer;
 
     work = SELF(Actor);
-    func_801D36BC(&work->pos.x.fixed, work->vx, work->vy);
+    Scene_Scenario15RingDrawRing(&work->pos.x.fixed, work->vel.x, work->vel.y);
     work2        = SELF(Actor);
     timer        = work2->timer - 1;
     work2->timer = timer;
-    work2->vx += work2->unk_18;
-    work2->vy += work2->unk_1C;
+    work2->vel.x += work2->unk_18;
+    work2->vel.y += work2->unk_1C;
     work2->unk_18 -= 0x100;
     work2->unk_1C -= 0x200;
     if (timer == 0) {
@@ -834,7 +853,8 @@ MATCH void Scene_ClearActor_801D369C(void) {
     Actor_Clear();
 }
 
-MATCH void func_801D36BC(s32* point, s32 orange_radius, s32 black_radius) {
+/* func_801D36BC */
+MATCH void Scene_Scenario15RingDrawRing(s32* point, s32 orange_radius, s32 black_radius) {
     VECTOR   vertex;
     DVECTOR  inner;
     DVECTOR  outer;

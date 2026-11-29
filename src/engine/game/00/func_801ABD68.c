@@ -25,7 +25,9 @@ MATCH u8 func_801ABD68(s32 pos_x, s32 pos_y, s32 step_count, void* deltas) {
         SELF(Actor)->unk_0A = count + 1;
         work3               = SELF(Actor);
         work3->header.flags |= ACTOR_FLAG_STEP_MOVE;
-        setVector(work3, dx / count, dy / count, dz / count);
+        work3->vel.x = dx / count;
+        work3->vel.y = dy / count;
+        work3->vel.z = dz / count;
     }
     return ret;
 }

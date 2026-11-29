@@ -1417,9 +1417,8 @@ MATCH void func_801D5788(void) {
     SetTile(tile);
     t = D_801DB0C4;
     setXY0(tile, 0, t + 0x10);
-    tile->w = d;
+    setWH(tile, d, 0xE0 - t);
     setRGB0(tile, 0, 0, 0);
-    tile->h = 0xE0 - t;
     GFX_AddPrim(GFX_LAYER_TOP, sizeof(TILE));
     n          = D_801DB0C4;
     D_801DB0C4 = n + 1;
@@ -2149,7 +2148,7 @@ MATCH void Fairy_StartEndMessage(void) {
 }
 
 /* func_801D7E30 */
-MATCH void Fairy_EndCommuSceneEvent3(void) {
+MATCH void Fairy_EndCommuScene_801D7E30(void) {
     COMMU_ADVANCE_STEP();
 }
 

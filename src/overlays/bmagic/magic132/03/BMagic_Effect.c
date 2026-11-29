@@ -6,7 +6,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/func_801EEC18.h"
 
-MATCH void func_801EEC88(void) {
+/* func_801EEC88 */
+MATCH void BMagic_DoomBreathStart(void) {
     u8            slot;
     u32           i;
     u16*          dst;
@@ -34,7 +35,8 @@ MATCH void func_801EEC88(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-MATCH void func_801EEDD0(void) {
+/* func_801EEDD0 */
+MATCH void BMagic_DoomBreathBrighten(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r++;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g++;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b++;
@@ -44,7 +46,8 @@ MATCH void func_801EEDD0(void) {
     }
 }
 
-MATCH void func_801EEEF4(void) {
+/* func_801EEEF4 */
+MATCH void BMagic_DoomBreathFade(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b--;
@@ -58,7 +61,8 @@ MATCH void func_801EEEF4(void) {
 
 #include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.h"
 
-MATCH void func_801EF0A4(void) {
+/* func_801EF0A4 */
+MATCH void BMagic_DoomBreathEnd(void) {
     if (SELF(PartyMember)->param.unk_0B == 0xFF) {
         g_BattleActiveActor->unk_29 = 4;
         Battle_MarkDamaged(g_Battle.target_selector);
@@ -70,20 +74,22 @@ MATCH void func_801EF0A4(void) {
 /* func_801EF114 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF158(void) {
+/* func_801EF158 */
+MATCH void BMagic_DoomBreathOrbRun(void) {
     D_801EFD5C[SELF(PartyMember)->header.step]();
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         if (SELF(PartyMember)->header.step >= 2) {
             SELF(PartyMember)->timer += 1;
         }
         func_801EF4A4();
-        func_801EF5B0();
-        func_801EF914();
+        BMagic_DoomBreathOrbDrawStream();
+        BMagic_DoomBreathOrbDrawGlow();
         PopMatrix();
     }
 }
 
-MATCH void func_801EF200(void) {
+/* func_801EF200 */
+MATCH void BMagic_DoomBreathOrbLaunch(void) {
     u8  timer;
     s32 z;
 
@@ -124,7 +130,8 @@ MATCH void func_801EF324(void) {
     }
 }
 
-MATCH void func_801EF388(void) {
+/* func_801EF388 */
+MATCH void BMagic_DoomBreathOrbGrow(void) {
     s32 phase;
 
     SELF(PartyMember)->param.unk_0B = (SELF(PartyMember)->param.unk_0B - 1) & 0x3F;
@@ -135,7 +142,8 @@ MATCH void func_801EF388(void) {
     }
 }
 
-MATCH void func_801EF3E0(void) {
+/* func_801EF3E0 */
+MATCH void BMagic_DoomBreathOrbShrink(void) {
     SELF(PartyMember)->param.unk_0B = (SELF(PartyMember)->param.unk_0B - 1) & 0x3F;
     SELF(PartyMember)->unk_1C -= 2;
     SELF(PartyMember)->unk_20 -= 2;
@@ -144,7 +152,8 @@ MATCH void func_801EF3E0(void) {
     }
 }
 
-MATCH void func_801EF44C(void) {
+/* func_801EF44C */
+MATCH void BMagic_DoomBreathOrbEnd(void) {
     SELF(PartyMember)->unk_1C -= 1;
     SELF(PartyMember)->unk_20 -= 2;
     if (SELF(PartyMember)->unk_1C == 0) {
@@ -181,7 +190,8 @@ MATCH void func_801EF4A4(void) {
 
 /* Draw the magic132 breath as a strip of 63 textured quads whose height follows a sine wave
  * running with the effect ticker, its texture rows cycling with the timer. */
-MATCH void func_801EF5B0(void) {
+/* func_801EF5B0 */
+MATCH void BMagic_DoomBreathOrbDrawStream(void) {
     POLY_FT4* prim;
     long      depth;
     long      flag;
@@ -224,7 +234,8 @@ MATCH void func_801EF5B0(void) {
 
 /* Draw the two magic132 breath bands as shaded quads along the sine wave of the effect ticker,
  * the first tinted red at its far edge and the second at its near edge, dark at the other. */
-MATCH void func_801EF914(void) {
+/* func_801EF914 */
+MATCH void BMagic_DoomBreathOrbDrawGlow(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;

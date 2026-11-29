@@ -4,7 +4,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC38(void) {
+/* func_801EEC38 */
+MATCH void BMagic_BenedictionTask(void) {
     StepRoutines4 handlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
@@ -14,7 +15,7 @@ MATCH void func_801EEC38(void) {
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.mode != 0) {
         func_800AF764();
-        func_801EF070();
+        BMagic_BenedictionDrawHalo();
     }
     BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, func_801EF860);
 }
@@ -36,7 +37,8 @@ MATCH void func_801EED8C(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-MATCH void func_801EEEB0(void) {
+/* func_801EEEB0 */
+MATCH void BMagic_BenedictionSpawn(void) {
     u8           i;
     u8           row = 0;
     u32          slot;
@@ -76,7 +78,8 @@ MATCH void func_801EEFE0(void) {
 
 #include "shared/Effect_StartPlaying.h"
 
-MATCH void func_801EF070(void) {
+/* func_801EF070 */
+MATCH void BMagic_BenedictionDrawHalo(void) {
     POLY_FT4* prim;
     s16*      shade;
     s32       tpage;
@@ -110,7 +113,8 @@ MATCH void func_801EF254(void) {
     BMAGIC_DISPATCH_STEP_HANDLERS(D_801EEC14, header.step);
 }
 
-MATCH void func_801EF2CC(void) {
+/* func_801EF2CC */
+MATCH void BMagic_BenedictionChildStart(void) {
     u8           count;
     u8           i;
     u8           slot;
@@ -180,7 +184,8 @@ MATCH void func_801EF4FC(void) {
 
 /* Darkens the palette fade row the effect timer indexes and, when its wait runs out, frees the battler byte 0x04
  * names and tells the battle UI. */
-MATCH void func_801EF688(void) {
+/* func_801EF688 */
+MATCH void BMagic_BenedictionChildFade(void) {
     u8           count;
     u8           unk04;
     PartyMember* battler;
@@ -215,7 +220,8 @@ MATCH void func_801EF860(void) {
 
 #include "overlays/bmagic/shared/Effect_DrawRings.h"
 
-MATCH void func_801EFA18(void) {
+/* func_801EFA18 */
+MATCH void BMagic_BenedictionMoteLaunch(void) {
     s32  phase;
     s32  speed;
     s16* angle_cell;

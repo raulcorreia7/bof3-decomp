@@ -4,7 +4,7 @@ MATCH void func_801F3E7C(void) {
     s32 x;
     s32 y;
 
-    if ((MEM(s32, SELF(Actor)->vx) & 0xFFFF00) == 0x30600) {
+    if ((MEM(s32, SELF(Actor)->vel.x) & 0xFFFF00) == 0x30600) {
         SELF(Actor)->timer       = 0;
         SELF(Actor)->header.step = 5;
         func_801F3DF0();

@@ -1,7 +1,5 @@
 #include "game_00.h"
 
-#define AREA_CELL_BLOCKED(x, y) ((u8 (*)(s32, s32))Area_CellIsBlocked)((x), (y))
-
 /* Accumulates the blocked-cell probes around a 16.16 point for the route's facing. */
 MATCH s32 func_801A1ED8(s32 x, s32 y, s32 route, s32 unused) {
     u8 sum;

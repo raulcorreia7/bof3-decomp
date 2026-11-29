@@ -18,8 +18,10 @@ void Battle_StepRangeToward(s32, s32, s32, s32, s32);
 extern Callback D_801EFC9C[];
 
 void func_801EF180(void);
-void func_801EF2D4(void);
+/* func_801EF2D4 */
+void BMagic_HypnotizeDrawRays(void);
 void func_801EF5C0(void);
-void func_801EF6C0(void);
+/* func_801EF6C0 */
+void BMagic_HypnotizeDrawQuads(void);
 
 #endif

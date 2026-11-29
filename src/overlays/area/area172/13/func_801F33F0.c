@@ -7,7 +7,7 @@ MATCH void func_801F33F0(void) {
     work        = SELF(Actor);
     work->timer = 32;
     actor       = SELF(Actor);
-    work->vx    = 0;
+    work->vel.x = 0;
     actor->header.mode++;
     g_AreaDrawFlags = 0;
 }

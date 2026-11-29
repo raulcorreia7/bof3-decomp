@@ -17,7 +17,7 @@ MATCH void Menu_SortAbilityStockByCostAscending(void) {
         for (j = 0; j < ABILITY_STOCK_SLOT_COUNT - 1 - i; j++) {
             cur = *abilities;
             if ((cur != 0) && (*(abilities + 1) != 0) && (g_Abilities[cur].cost > g_Abilities[*(abilities + 1)].cost)) {
-                Menu_SwapBytes6(abilities, abilities + 1);
+                Menu_SwapBytes_801E1BB8(abilities, abilities + 1);
             }
             abilities++;
         }

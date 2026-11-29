@@ -83,6 +83,6 @@ ASSERT_SIZE(Area140Trigger, 0x06);
 
 extern Area140Trigger D_801F4A84[AREA140_TRIGGER_COUNT];
 /* The cells a party member's projected position must not touch. */
-extern Pos2u          D_801F4AB4[];
+extern Vec2U16        D_801F4AB4[];
 
 #endif

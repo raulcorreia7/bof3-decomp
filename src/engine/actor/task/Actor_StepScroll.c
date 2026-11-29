@@ -7,12 +7,12 @@
 MATCH s8 Actor_StepScroll(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, s32 flags) {
     s16 limit;
 
-    COORD_INT(SELF(Actor)->pos.z) += (SELF(Actor)->vz >> 8);
-    SELF(Actor)->vz = SELF(Actor)->vz + vz_delta;
+    COORD_INT(SELF(Actor)->pos.z) += (SELF(Actor)->vel.z >> 8);
+    SELF(Actor)->vel.z = SELF(Actor)->vel.z + vz_delta;
     Area_ScrollAdvance(COORD_INT(g_PartyPos.z));
     SELF(Actor)->unk_0A = SELF(Actor)->unk_0A - 1;
     limit               = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
-    if (SELF(Actor)->vz < 0 && limit > COORD_INT(SELF(Actor)->pos.z)) {
+    if (SELF(Actor)->vel.z < 0 && limit > COORD_INT(SELF(Actor)->pos.z)) {
         COORD_INT(SELF(Actor)->pos.z) = (u16)limit;
         Area_ScrollAdvance(limit);
         /* FAKE: the single-pass block homes flags in s1 and entry in s2. */

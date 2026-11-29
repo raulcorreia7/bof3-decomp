@@ -5,7 +5,7 @@ MATCH void func_801F456C(void) {
         SELF(Actor)->direction = FACING_UP;
         g_ScriptState->steps   = 2;
         Area_MoveActorRoute(g_ScriptState, SELF(Actor)->direction);
-        SELF(Actor)->vz = 0;
+        SELF(Actor)->vel.z = 0;
         g_ScriptState->cursor -= 2;
     }
 }

@@ -13,6 +13,7 @@ extern BattleEffect D_801F08D4[];
 #define BMAGIC_EFFECT_COUNT         32
 #define BMAGIC_EFFECT_START_HANDLER func_801EF02C
 #define BMAGIC_EFFECT_SLOT_STEP     func_801EF3D8
-void func_801F01F0(void);
+/* func_801F01F0 */
+void BMagic_InfernoFlameSparkDraw(void);
 
 #endif

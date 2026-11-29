@@ -4,13 +4,16 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC14(void) {
+void BMagic_KyrieStart(void);
+
+/* func_801EEC14 */
+MATCH void BMagic_KyrieTask(void) {
     PartyMember* saved_work;
     PartyMember* saved_active;
     PartyMember* swap;
     s32          count;
 
-    BMagic_DispatchTaskPair(func_801EED1C, Effect_MarkDamagedOnZeroTick);
+    BMagic_DispatchTaskPair(BMagic_KyrieStart, Effect_MarkDamagedOnZeroTick);
     count = 0;
     do {
         if (BMAGIC_EFFECT_SLOTS[(u8)count].header.flags & 0x1) {
@@ -28,7 +31,8 @@ MATCH void func_801EEC14(void) {
     } while ((u8)count < BMAGIC_EFFECT_COUNT);
 }
 
-MATCH void func_801EED1C(void) {
+/* func_801EED1C */
+MATCH void BMagic_KyrieStart(void) {
     PartyMember* owner;
     u8           i;
     u8           slot;
@@ -72,7 +76,7 @@ MATCH void func_801EEFBC(void) {
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 3) {
         func_801EF2F0();
-        func_801EF3A0();
+        BMagic_KyrieDrawOrb();
         PopMatrix();
     }
 }
@@ -95,7 +99,8 @@ MATCH void func_801EF06C(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF124(void) {
+/* func_801EF124 */
+MATCH void BMagic_KyrieOrbEmit(void) {
     u8 slot;
     u8 tick;
 
@@ -119,7 +124,8 @@ MATCH void func_801EF124(void) {
     }
 }
 
-MATCH void func_801EF250(void) {
+/* func_801EF250 */
+MATCH void BMagic_KyrieOrbHold(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(timer, 1, 64);
@@ -140,7 +146,8 @@ MATCH void func_801EF2F0(void) {
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 
-MATCH void func_801EF3A0(void) {
+/* func_801EF3A0 */
+MATCH void BMagic_KyrieDrawOrb(void) {
     POLY_G4*     prim;
     long         depth;
     long         flag;
@@ -196,14 +203,16 @@ MATCH void func_801EF880(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 11), 1, g_Self);
 }
 
-MATCH void func_801EF8C4(void) {
+/* func_801EF8C4 */
+MATCH void BMagic_KyrieMoteRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(D_801F0078, SELF(PartyMember)->header.step);
     Battle_ProjectRange();
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-MATCH void func_801EF930(void) {
+/* func_801EF930 */
+MATCH void BMagic_KyrieMoteStart(void) {
     u16*         cell;
     s8           tint;
     s32          height;
@@ -238,7 +247,8 @@ MATCH void func_801EF930(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EFB68(void) {
+/* func_801EFB68 */
+MATCH void BMagic_KyrieMoteDrift(void) {
     SELF(PartyMember)->timer += 1;
     SELF(PartyMember)->pos.x.fixed += (rsin((SELF(PartyMember)->timer & 0x3F) << 8) * 8) >> 3;
     SELF(PartyMember)->pos.y.fixed += (rcos((SELF(PartyMember)->timer & 0x3F) << 8) * 8) >> 3;

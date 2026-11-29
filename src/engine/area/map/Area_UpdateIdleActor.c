@@ -12,7 +12,7 @@ MATCH void Area_UpdateIdleActor(void) {
         g_Game.current->u.field.counter.value = 3;
         func_801BC000();
         work = SELF(Actor);
-        if ((work->vx == 0) && (work->vy == 0) && (work->header.mode == 1)) {
+        if ((work->vel.x == 0) && (work->vel.y == 0) && (work->header.mode == 1)) {
             work->header.step = 0;
         }
     }

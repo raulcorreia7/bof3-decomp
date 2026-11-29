@@ -7,7 +7,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #include "overlays/bmagic/shared/Effect_DispatchMode.h"
 
 /* Places the effect on its battler and spawns its eight numbered parts and one mode-1 part, counting each. */
-MATCH void func_801EECB0(void) {
+/* func_801EECB0 */
+MATCH void BMagic_BerserkStart(void) {
     PartyMember* battler;
     u8           slot;
     u8           count;
@@ -35,7 +36,8 @@ MATCH void func_801EECB0(void) {
     SND_SEQueueSelection(0x100);
 }
 
-MATCH void func_801EEE14(void) {
+/* func_801EEE14 */
+MATCH void BMagic_BerserkTint(void) {
     u8            timer;
     PartyMember** selected;
 
@@ -49,7 +51,8 @@ MATCH void func_801EEE14(void) {
     }
 }
 
-MATCH void func_801EEEB4(void) {
+/* func_801EEEB4 */
+MATCH void BMagic_BerserkBrighten(void) {
     u8 timer;
 
     g_PaletteFades[SELF(PartyMember)->unk_09].offset.r += 2;
@@ -64,7 +67,8 @@ MATCH void func_801EEEB4(void) {
 
 #include "overlays/bmagic/shared/Effect_NextStepOnWorkLastTick.h"
 
-MATCH void func_801EEFF8(void) {
+/* func_801EEFF8 */
+MATCH void BMagic_BerserkFade(void) {
     g_PaletteFades[SELF(PartyMember)->unk_09].offset.r -= 2;
     g_PaletteFades[SELF(PartyMember)->unk_09].offset.g -= 1;
     g_PaletteFades[SELF(PartyMember)->unk_09].offset.b -= 1;
@@ -80,13 +84,14 @@ MATCH void func_801EEFF8(void) {
 /* func_801EF190 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF1D4(void) {
+/* func_801EF1D4 */
+MATCH void BMagic_BerserkRingRun(void) {
     StepRoutines3 handlers;
 
     handlers = D_801EEC1C;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (ACTOR_IN_USE(*SELF(PartyMember)) && SELF(PartyMember)->header.step != 0) {
-        BMAGIC_DRAW_IN_ACTOR_MATRIX(func_801EF670);
+        BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_BerserkRingDraw);
     }
 }
 
@@ -106,7 +111,8 @@ MATCH void func_801EF27C(void) {
     }
 }
 
-MATCH void func_801EF308(void) {
+/* func_801EF308 */
+MATCH void BMagic_BerserkRingGrow(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(timer, 4, 32);
@@ -129,13 +135,14 @@ MATCH void func_801EF358(void) {
     }
 }
 
-MATCH void func_801EF3D0(void) {
+/* func_801EF3D0 */
+MATCH void BMagic_BerserkGlowRun(void) {
     StepRoutines4 handlers;
 
     handlers = D_801EEC28;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (ACTOR_IN_USE(*SELF(PartyMember)) && SELF(PartyMember)->header.step != 0) {
-        BMAGIC_DRAW_IN_ACTOR_MATRIX(func_801EFAB8);
+        BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_BerserkGlowDraw);
     }
 }
 
@@ -159,7 +166,8 @@ MATCH void func_801EF484(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
 /* Draws the effect's ring of 64 red quads, each joining the inner ring of jittered radius and height to the outer ring of radius 0x80. */
-MATCH void func_801EF670(void) {
+/* func_801EF670 */
+MATCH void BMagic_BerserkRingDraw(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;
@@ -212,7 +220,8 @@ MATCH void func_801EF670(void) {
     }
 }
 
-MATCH void func_801EFAB8(void) {
+/* func_801EFAB8 */
+MATCH void BMagic_BerserkGlowDraw(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;

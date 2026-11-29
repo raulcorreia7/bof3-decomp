@@ -6,6 +6,6 @@ MATCH void Camera_PanZoomEnd(void) {
     Actor* work;
 
     work                = SELF(Actor);
-    g_AreaCameraOffsetZ = work->vx;
+    g_AreaCameraOffsetZ = work->vel.x;
     Camera_PanAngleEnd();
 }

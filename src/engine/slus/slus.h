@@ -195,14 +195,14 @@
 
 /* The text, panel and cue handlers share this state block. */
 typedef struct MenuState {
-    Pos2u text;
-    Pos2u origin;
-    u8    step_id;         /* 0x08 */
-    u8    panel_index;     /* 0x09 */
-    s8    last_row;        /* 0x0A */
-    s8    selection_index; /* 0x0B */
-    s16   cue_counter;     /* 0x0C */
-    s16   cue_timer;       /* 0x0E */
+    Vec2U16 text;
+    Vec2U16 origin;
+    u8      step_id;         /* 0x08 */
+    u8      panel_index;     /* 0x09 */
+    s8      last_row;        /* 0x0A */
+    s8      selection_index; /* 0x0B */
+    s16     cue_counter;     /* 0x0C */
+    s16     cue_timer;       /* 0x0E */
 } MenuState;
 
 ASSERT_OFFSET(MenuState, text, 0x00);

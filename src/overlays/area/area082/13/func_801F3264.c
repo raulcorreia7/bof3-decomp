@@ -1,10 +1,10 @@
 #include "area082_13.h"
 
 MATCH void func_801F3264(void) {
-    Pos3 pos;
-    s16  x;
-    s16  y;
-    u16  z;
+    Vec3S32 pos;
+    s16     x;
+    s16     y;
+    u16     z;
 
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100));
     pos.x = SELF(Actor)->pos.x.fixed;

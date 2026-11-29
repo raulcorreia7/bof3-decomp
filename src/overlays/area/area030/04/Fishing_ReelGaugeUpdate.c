@@ -88,7 +88,7 @@ MATCH void Fishing_ReelGaugeUpdate(void) {
         setRGB0(prim, 128, 0, 0);
         GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(LINE_F2));
 
-        flip    = g_Actors[g_FishingHookedFish].vy >= 0;
+        flip    = g_Actors[g_FishingHookedFish].vel.y >= 0;
         arrow_y = fish_y < 144 ? 144 : fish_y > 228 ? 228 : fish_y;
         Fishing_DrawFishArrow(arrow_y, 203, flip, 2);
         if (D_80145E92[0] == 4 && g_Actors[g_FishingHookedFish].unk_04 != 3 && (marker_y < arrow_y || arrow_y < line) && !(g_FrameCount & 0xF)) {

@@ -17,31 +17,31 @@ MATCH void Actor_RockWait(void) {
                 SELF(Actor)->unk_0A = (u8)((SELF(Actor)->unk_0A + 1) >> 1);
                 vx                  = g_FacingOffsets[SELF(Actor)->direction].x;
                 span                = (SELF(Actor)->unk_0A - 1) * 0xC00;
-                SELF(Actor)->vx     = vx * 4;
+                SELF(Actor)->vel.x  = vx * 4;
                 if ((vx * 4) > 0) {
-                    SELF(Actor)->vx = vx * 4 + span;
+                    SELF(Actor)->vel.x = vx * 4 + span;
                 } else if ((vx * 4) < 0) {
-                    SELF(Actor)->vx = vx * 4 - span;
+                    SELF(Actor)->vel.x = vx * 4 - span;
                 }
-                vy              = g_FacingOffsets[SELF(Actor)->direction].y;
-                SELF(Actor)->vy = vy * 4;
+                vy                 = g_FacingOffsets[SELF(Actor)->direction].y;
+                SELF(Actor)->vel.y = vy * 4;
                 if ((vy * 4) > 0) {
-                    SELF(Actor)->vy = vy * 4 + span;
+                    SELF(Actor)->vel.y = vy * 4 + span;
                 } else if ((vy * 4) < 0) {
-                    SELF(Actor)->vy = vy * 4 - span;
+                    SELF(Actor)->vel.y = vy * 4 - span;
                 }
                 SELF(Actor)->gravity = 0;
-                SELF(Actor)->vz      = 0;
-                if (SELF(Actor)->vx > 0) {
+                SELF(Actor)->vel.z   = 0;
+                if (SELF(Actor)->vel.x > 0) {
                     SELF(Actor)->unk_18 = -0x400;
-                } else if (SELF(Actor)->vx < 0) {
+                } else if (SELF(Actor)->vel.x < 0) {
                     SELF(Actor)->unk_18 = 0x400;
                 } else {
                     SELF(Actor)->unk_18 = 0;
                 }
-                if (SELF(Actor)->vy > 0) {
+                if (SELF(Actor)->vel.y > 0) {
                     SELF(Actor)->unk_1C = -0x400;
-                } else if (SELF(Actor)->vy < 0) {
+                } else if (SELF(Actor)->vel.y < 0) {
                     SELF(Actor)->unk_1C = 0x400;
                 } else {
                     SELF(Actor)->unk_1C = 0;

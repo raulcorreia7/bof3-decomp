@@ -5,8 +5,8 @@ MATCH void func_8019E36C(void) {
     s16 dist;
     s16 limit;
 
-    add             = SELF(Actor)->vz + SELF(Actor)->gravity;
-    SELF(Actor)->vz = add;
+    add                = SELF(Actor)->vel.z + SELF(Actor)->gravity;
+    SELF(Actor)->vel.z = add;
     COORD_INT(SELF(Actor)->pos.z) += add;
     Script_AnimStepLoop();
     dist  = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);

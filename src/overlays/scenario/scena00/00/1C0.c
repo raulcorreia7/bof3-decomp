@@ -13,16 +13,16 @@ static Scene00Tables D_801FC980_Tables = {
     {-2, -1, -1, 1},
     {1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1},
     {
-        func_801F913C,
+        Scene_RunFrame,
         (Callback)Scene_DispatchActor,
         (Callback)Scene_TestStepTrigger,
         (Callback)func_801FC8F4,
     },
     0,
     {
-        func_801F9178,
-        func_801F92DC,
-        func_801F9B98,
+        Scene_ModeStart,
+        Scene_ModeEnterArea,
+        Scene_ModeRun,
         func_801F9BD4,
         func_801F9BDC,
         func_801F9BE4,
@@ -267,7 +267,7 @@ MATCH void func_801F74EC(void) {
     SceneLinePoint point;
     SceneLinePoint next;
     SceneLinePoint actor_point;
-    SceneLineColor color;
+    RGBU8          color;
     s16            stop;
 
     work                = SELF(SceneEffect);
@@ -312,7 +312,7 @@ MATCH void func_801F7670(void) {
     SceneLinePoint point;
     SceneLinePoint next;
     SceneLinePoint actor_point;
-    SceneLineColor color;
+    RGBU8          color;
     s16            stop;
 
     work                = SELF(SceneEffect);
@@ -373,7 +373,7 @@ MATCH void Scene_ClearActor(void) {
 /* Draws the scenario line between two transformed points with the given color and appends one
  * LINE_F2 primitive.
  */
-MATCH void func_801F78EC(volatile SceneLinePoint to, volatile SceneLinePoint from, SceneLineColor color) {
+MATCH void func_801F78EC(volatile SceneLinePoint to, volatile SceneLinePoint from, RGBU8 color) {
     LINE_F2* prim;
     SVECTOR  vec;
     long     p;
@@ -949,11 +949,13 @@ MATCH void func_801F8D90(void) {
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0x11, 0x0C);
 }
 
-MATCH void func_801F913C(void) {
+/* func_801F913C */
+MATCH void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(D_801FCA10, D_80146872);
 }
 
-MATCH void func_801F9178(void) {
+/* func_801F9178 */
+MATCH void Scene_ModeStart(void) {
     volatile u16* state;
     u8(*table)[4];
     u8 i;
@@ -989,7 +991,8 @@ MATCH void func_801F9178(void) {
     D_80146872           = 1;
 }
 
-MATCH void func_801F92DC(void) {
+/* func_801F92DC */
+MATCH void Scene_ModeEnterArea(void) {
     s32  actor_slot;
     s8   next_state;
     u16  selection;
@@ -1195,7 +1198,8 @@ MATCH void func_801F9868(void) {
     }
 }
 
-MATCH void func_801F9B98(void) {
+/* func_801F9B98 */
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(D_801FCA1C, g_ScenarioState.state_04);
 }
 

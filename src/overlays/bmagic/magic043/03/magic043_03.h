@@ -13,7 +13,8 @@ extern u16          D_801EFC9C[];
 extern BattleEffect D_801EFCA4[];
 #define BMAGIC_EFFECT_SLOTS D_801EFCA4
 #define BMAGIC_EFFECT_COUNT 64
-void func_801EF7F8(void);
+/* func_801EF7F8 */
+void BMagic_WardOfLightMoteDraw(void);
 /* func_800AED5C */
 u8   Battle_CanTarget(s32 selector, u32 battler_index);
 

@@ -7,7 +7,7 @@ MATCH void func_801F4400(void) {
 
     work = SELF(Actor);
     work->unk_1C += 0x1000000;
-    limit = work->vz + 0x8000000;
+    limit = work->vel.z + 0x8000000;
     if (limit < work->unk_1C) {
         work->unk_1C = limit;
     }

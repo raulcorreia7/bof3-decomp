@@ -21,8 +21,8 @@ MATCH void func_801BD394(void) {
     work  = SELF(Actor);
     slot  = (Actor*)((u8*)g_Game.members + work->unk_06 * BATTLE_PARTY_STRIDE);
     count = slot->timer;
-    x     = slot->pos.x.fixed + slot->vx * count;
-    y     = slot->pos.y.fixed + slot->vy * count;
+    x     = slot->pos.x.fixed + slot->vel.x * count;
+    y     = slot->pos.y.fixed + slot->vel.y * count;
     range = TO_COORD(1) + COORD_HALF;
     if (slot->voice_flags.scene_flag != 0) {
         range = TO_COORD(2);

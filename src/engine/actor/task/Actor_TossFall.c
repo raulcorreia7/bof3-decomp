@@ -15,9 +15,9 @@ MATCH void Actor_TossFall(void) {
         work->header.mode++;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
     }
-    SELF(Actor)->pos.z.fixed += SELF(Actor)->vz;
-    diff            = SELF(Actor)->vz - SELF(Actor)->gravity;
-    SELF(Actor)->vz = diff;
+    SELF(Actor)->pos.z.fixed += SELF(Actor)->vel.z;
+    diff               = SELF(Actor)->vel.z - SELF(Actor)->gravity;
+    SELF(Actor)->vel.z = diff;
     Script_AnimStepLoop();
     Area_SetDrawMode();
 }

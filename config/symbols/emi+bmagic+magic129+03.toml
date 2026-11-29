@@ -9,9 +9,12 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true }
 g_BattleEffects = { addr = 0x801EC330, alias = true }
 D_801EEC04 = { addr = 0x801EEC04, type = "Magic129Steps", source = "Step handlers of magic129, run by header.mode (byte 0x01) from func_801EEC10." }
+BMagic_HolocaustTask = { addr = 0x801EEC10, type = "func", source = "Holocaust effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_HolocaustStart = { addr = 0x801EED18, type = "func", source = "Holocaust effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_RequestTargetOnTimerZero = { addr = 0x801EEEB8, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero asks the target selector for targets (Battle_ApplyDamageFlags with 0x10) and advances header.mode (byte 0x01) in magic129 (Holocaust)." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EEF20, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic129 (Holocaust)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEF80, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic129." }
+BMagic_HolocaustBeamAim = { addr = 0x801EF058, type = "func", source = "Holocaust effect routine: beam aim. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_CountUpTimerByTwoAndStep = { addr = 0x801EF38C, type = "func", source = "Counts the effect counter (byte 0x0A) up by two and advances header.step (byte 0x02) at 16 in magic129 (Holocaust)." }
 BMagic_AllocEffect = { addr = 0x801F0500, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 64 slots are in use in magic129 (Holocaust)." }
 Actor_Clear = { addr = 0x801F0564, type = "func", source = "Clears the effect work record: header flags, mode (byte 0x01), step (byte 0x02) and bytes 0x03 and 0x04." }

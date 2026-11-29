@@ -10,7 +10,7 @@ MATCH void func_8019F310(void) {
     } else {
         COORD_INT(SELF(Actor)->pos.y) = -0x14;
     }
-    SELF(Actor)->vy         = 131072;
+    SELF(Actor)->vel.y      = 131072;
     SELF(Actor)->draw_layer = 3;
     SELF(Actor)->timer      = 6;
     SELF(Actor)->header.mode++;

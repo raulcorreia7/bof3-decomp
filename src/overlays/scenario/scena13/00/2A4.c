@@ -241,11 +241,13 @@ MATCH void Scene_ReleaseActors(void) {
     Actor_Clear();
 }
 
-MATCH void func_801F7D14(void) {
+/* func_801F7D14 */
+MATCH void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(D_801FBF48, D_80146872);
 }
 
-MATCH void func_801F7D50(void) {
+/* func_801F7D50 */
+MATCH void Scene_ModeStart(void) {
     Game_SetScriptActive();
     g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
     Char_RebuildPartyStats();
@@ -255,7 +257,8 @@ MATCH void func_801F7D50(void) {
     D_80146872 = 1;
 }
 
-MATCH void func_801F7DBC(void) {
+/* func_801F7DBC */
+MATCH void Scene_ModeEnterArea(void) {
     if (LOHU(g_GameAreaId) == AREA_ID_STEEL_BEACH_FREIGHTER) {
         if (g_GameCellType == 1 && g_GameLastAreaId == AREA_ID_RELAY_POINT_A_PORTAL && SYS_TestFlag(g_SceneFlags, 0xC) != 0 && SYS_TestFlag(g_SceneFlags, 0xD) == 0) {
             Game_SetScriptActive();
@@ -366,7 +369,8 @@ MATCH void func_801F7DBC(void) {
     g_ScenarioState.mode_02 = 2;
 }
 
-MATCH void func_801F8474(void) {
+/* func_801F8474 */
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(D_801FBF54, g_ScenarioState.state_04);
 }
 

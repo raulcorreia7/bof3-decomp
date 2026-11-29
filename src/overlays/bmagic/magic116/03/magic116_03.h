@@ -10,22 +10,23 @@ extern StepRoutines4 D_801EEC04;
 
 /* Draws every live streak segment and moves it one frame; returns 1 while any
  * segment is live. */
-u8 func_801EF118(void);
+/* func_801EF118 */
+u8 BMagic_UtmostAttackDrawStreaks(void);
 
 /* One segment of the streak pool at D_801EF2A8: two points that fall together
  * and the colour at each end of the ribbon they draw. */
 typedef struct BMagicStreakSegment {
-    /* 0x00 */ u8        active;
-    /* 0x01 */ u8        unk_01;
-    /* 0x02 */ u8        life;
-    /* 0x03 */ u8        pad_03;
-    /* 0x04 */ VECTOR    head;
-    /* 0x14 */ VECTOR    tail;
-    /* 0x24 */ VECTOR    velocity;
-    /* 0x34 */ ColorRGB8 head_color;
-    /* 0x37 */ u8        pad_37;
-    /* 0x38 */ ColorRGB8 tail_color;
-    /* 0x3B */ u8        pad_3B;
+    /* 0x00 */ u8     active;
+    /* 0x01 */ u8     unk_01;
+    /* 0x02 */ u8     life;
+    /* 0x03 */ u8     pad_03;
+    /* 0x04 */ VECTOR head;
+    /* 0x14 */ VECTOR tail;
+    /* 0x24 */ VECTOR velocity;
+    /* 0x34 */ RGBU8  head_color;
+    /* 0x37 */ u8     pad_37;
+    /* 0x38 */ RGBU8  tail_color;
+    /* 0x3B */ u8     pad_3B;
 } BMagicStreakSegment;
 
 ASSERT_OFFSET(BMagicStreakSegment, life, 0x02);
@@ -39,7 +40,8 @@ ASSERT_SIZE(BMagicStreakSegment, 0x3C);
 extern BMagicStreakSegment D_801EF2A8[];
 
 BMagicStreakSegment* func_801EEFB8(void);
-void                 func_801EF020(BMagicStreakSegment* record);
+/* func_801EF020 */
+void                 BMagic_UtmostAttackInitStreak(BMagicStreakSegment* record);
 void                 func_801AFE18(void);
 
 #endif

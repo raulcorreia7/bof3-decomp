@@ -13,7 +13,7 @@ MATCH void func_801F3320(void) {
     scratch              = SELF(Actor);
     mode                 = scratch->unk_0A - 1;
     x                    = scratch->pos.x.fixed;
-    step                 = scratch->vx;
+    step                 = scratch->vel.x;
     angle                = scratch->scale.x;
     scratch->pos.x.fixed = x + step;
     spin                 = scratch->scale.y;

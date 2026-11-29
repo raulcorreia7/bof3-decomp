@@ -7,7 +7,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 /* func_801EEC10 */
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-MATCH void func_801EEC70(void) {
+/* func_801EEC70 */
+MATCH void BMagic_PollenStart(void) {
     PartyMember* work;
     u32          slot;
     u8           i;
@@ -38,7 +39,8 @@ MATCH void func_801EEC70(void) {
     SND_SEQueueSelection(0x100);
 }
 
-MATCH void func_801EEDF8(void) {
+/* func_801EEDF8 */
+MATCH void BMagic_PollenSounds(void) {
     s32 cue;
     s32 timer;
     u8  timer_next;
@@ -75,17 +77,19 @@ MATCH void func_801EEDF8(void) {
 /* func_801EEF08 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EEF4C(void) {
+/* func_801EEF4C */
+MATCH void BMagic_PollenMoteRun(void) {
     SYS_DISPATCH_BYTE(D_801EFAF0, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Battle_ProjectRange();
-        func_801EF1B0();
-        func_801EF4C4();
-        func_801EF898();
+        BMagic_PollenMoteDrawFan();
+        BMagic_PollenMoteDrawRing();
+        BMagic_PollenMoteDrawSparks();
     }
 }
 
-MATCH void func_801EEFDC(void) {
+/* func_801EEFDC */
+MATCH void BMagic_PollenMoteStart(void) {
     PartyMember* work;
     PartyMember* next;
     u8           timer;
@@ -127,7 +131,8 @@ MATCH void func_801EF138(void) {
 }
 
 /* Draws the ring of sixteen glowing triangles around the caster, sized by the timer. */
-MATCH void func_801EF1B0(void) {
+/* func_801EF1B0 */
+MATCH void BMagic_PollenMoteDrawFan(void) {
     POLY_G3* prim;
     s32      i;
     s32      tpage;
@@ -164,7 +169,8 @@ MATCH void func_801EF1B0(void) {
 }
 
 /* Draws the ring of sixteen glowing quads around the caster, from the timer out to half again its size. */
-MATCH void func_801EF4C4(void) {
+/* func_801EF4C4 */
+MATCH void BMagic_PollenMoteDrawRing(void) {
     POLY_G4* prim;
     s32      i;
     s32      tpage;
@@ -203,7 +209,8 @@ MATCH void func_801EF4C4(void) {
     }
 }
 
-MATCH void func_801EF898(void) {
+/* func_801EF898 */
+MATCH void BMagic_PollenMoteDrawSparks(void) {
     TILE_1* prim;
     s32     i;
     s32     tpage;

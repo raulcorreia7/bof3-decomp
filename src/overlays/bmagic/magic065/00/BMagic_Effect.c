@@ -8,7 +8,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* Sets the steal task up from the effect battler, queues the stolen-item effect, then rolls the
  * steal: the drop rate entry scaled by the agility lead. The result message id lands in unk_0A. */
-MATCH void func_801EEC90(void) {
+/* func_801EEC90 */
+MATCH void BMagic_PilferStart(void) {
     BattleWorkImage* row;
     s32              value;
     s32              scale;
@@ -83,7 +84,8 @@ MATCH void func_801EEC90(void) {
     }
 }
 
-MATCH void func_801EF08C(void) {
+/* func_801EF08C */
+MATCH void BMagic_PilferWait(void) {
     u8 counter;
 
     if (SELF(PartyMember)->param.unk_0B == 0) {
@@ -99,7 +101,8 @@ MATCH void func_801EF08C(void) {
     }
 }
 
-MATCH void func_801EF134(void) {
+/* func_801EF134 */
+MATCH void BMagic_PilferReport(void) {
     u16 item;
 
     if (D_801EC2E4 == 0) {
@@ -112,7 +115,8 @@ MATCH void func_801EF134(void) {
     }
 }
 
-MATCH void func_801EF1CC(void) {
+/* func_801EF1CC */
+MATCH void BMagic_PilferEndWhenIdle(void) {
     u16* battle_flags;
 
     if (D_801EC2E4 == 0) {
@@ -125,7 +129,8 @@ MATCH void func_801EF1CC(void) {
 /* func_801EF20C */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF250(void) {
+/* func_801EF250 */
+MATCH void BMagic_PilferCloneTask(void) {
     StepRoutines4 handlers;
 
     handlers = D_801EEC14;
@@ -137,7 +142,8 @@ MATCH void func_801EF250(void) {
 
 #include "overlays/bmagic/shared/Effect_SetDuration.h"
 
-MATCH void func_801EF328(void) {
+/* func_801EF328 */
+MATCH void BMagic_PilferCloneRun(void) {
     u8 timer;
 
     Script_AnimStepOnce();
@@ -149,7 +155,8 @@ MATCH void func_801EF328(void) {
     }
 }
 
-MATCH void func_801EF394(void) {
+/* func_801EF394 */
+MATCH void BMagic_PilferCloneMarkDamaged(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Battle_MarkDamaged(g_Battle.target_selector);
         BATTLE_ACTIVE_WORK->param.unk_0B -= 1;

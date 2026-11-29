@@ -36,10 +36,8 @@ MATCH void func_801FB36C(void) {
             switch (vars[0]) {
                 case 8:
                     if ((u8)Party_SpendZenny(0x32, 0) != 0) {
-                        vars[0]         = 9;
-                        g_ScriptVars[1] = 0;
-                        g_ScriptVars[2] = 0;
-                        g_ScriptVars[3] = 0;
+                        vars[0] = 9;
+                        SCRIPT_VARS_CLEAR_EXCEPT_CHOICE();
                         Game_ClearScriptActive();
                         SCENARIO_RETURN_TO_START();
                         SYS_SetFlag(g_SceneFlags, 0x24);
@@ -66,10 +64,8 @@ MATCH void func_801FB36C(void) {
             switch (vars[0]) {
                 case 8:
                     if ((u8)Party_SpendZenny(0x32, 0) != 0) {
-                        vars[0]         = 9;
-                        g_ScriptVars[1] = 0;
-                        g_ScriptVars[2] = 0;
-                        g_ScriptVars[3] = 0;
+                        vars[0] = 9;
+                        SCRIPT_VARS_CLEAR_EXCEPT_CHOICE();
                         Game_ClearScriptActive();
                         SCENARIO_RETURN_TO_START();
                         SYS_SetFlag(g_SceneFlags, 0x24);

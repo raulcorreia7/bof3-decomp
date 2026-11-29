@@ -20,7 +20,7 @@ MATCH void Menu_SortAbilityStockByCostDescending(void) {
             if (cur != 0) {
                 nxt = *(abilities + 1);
                 if ((nxt != 0) && (g_Abilities[cur].cost < g_Abilities[nxt].cost)) {
-                    Menu_SwapBytes6(abilities, abilities + 1);
+                    Menu_SwapBytes_801E1BB8(abilities, abilities + 1);
                 }
             }
             abilities++;

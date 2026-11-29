@@ -4,11 +4,16 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC04(void) {
-    ACTOR_RUN_MODE_HANDLER(func_801EEC5C, func_801EECE4);
+void BMagic_RecallRun(void);
+void BMagic_RecallStart(void);
+
+/* func_801EEC04 */
+MATCH void BMagic_RecallTask(void) {
+    ACTOR_RUN_MODE_HANDLER(BMagic_RecallStart, BMagic_RecallRun);
 }
 
-MATCH void func_801EEC5C(void) {
+/* func_801EEC5C */
+MATCH void BMagic_RecallStart(void) {
     PartyMember* work;
     s32*         channel;
     s32          y;
@@ -26,7 +31,8 @@ MATCH void func_801EEC5C(void) {
 
 /* The two handlers read the variant byte already loaded in a0, so the calls pass no argument: a
  * call with an argument adds a zero-extension the retail code folds away. */
-MATCH void func_801EECE4(void) {
+/* func_801EECE4 */
+MATCH void BMagic_RecallRun(void) {
     u8 ticks;
     u8 count;
 
@@ -34,7 +40,7 @@ MATCH void func_801EECE4(void) {
     ticks = SELF(PartyMember)->param.unk_0B;
     SELF(PartyMember)->screen_x.value -= 0x24;
     if (ticks != 0) {
-        func_801EEF5C();
+        BMagic_RecallDrawGlyphs();
     } else {
         func_801EED94();
     }
@@ -54,7 +60,8 @@ MATCH void func_801EED94(void) {
     MAGIC080_DRAW_CELLS(6, D_801EF124, 0x100);
 }
 
-MATCH void func_801EEF5C(void) {
+/* func_801EEF5C */
+MATCH void BMagic_RecallDrawGlyphs(void) {
     POLY_FT4* prim;
     s32       i;
 

@@ -13,8 +13,8 @@ MATCH void func_801F6F8C(void) {
     Actor* work;
 
     func_801F7DE8();
-    work     = SELF(Actor);
-    work->vx = 0;
+    work        = SELF(Actor);
+    work->vel.x = 0;
     work->header.mode += 1;
 }
 
@@ -23,7 +23,7 @@ MATCH void func_801F6FC4(void) {
         func_801F802C();
     }
     func_801F7E14();
-    SELF(Actor)->vx = (SELF(Actor)->vx + 0x80) & 0xFFF;
+    SELF(Actor)->vel.x = (SELF(Actor)->vel.x + 0x80) & 0xFFF;
     if (--SELF(Actor)->timer == 0) {
         SELF(Actor)->header.mode += 1;
     }
@@ -410,7 +410,7 @@ MATCH void func_801F802C(void) {
         work->origin.x = SELF(Actor)->pos.x.fixed;
         work->origin.y = SELF(Actor)->pos.y.fixed;
         work->origin.z = SELF(Actor)->pos.z.fixed >> 8;
-        angle          = (u32)rsin(SELF(Actor)->vx) >> 4;
+        angle          = (u32)rsin(SELF(Actor)->vel.x) >> 4;
         if (SELF(Actor)->unk_06 == 7) {
             angle = (u16)angle;
             angle += ANGLE_180;
@@ -568,13 +568,13 @@ MATCH void func_801F85F0(s16 x, s16 y, s16 radius) {
         SetPolyGT4(prim);
         SetSemiTrans(prim, 0);
         a        = angle;
-        prim->x0 = x - ((radius * rcos(a)) >> 12);
+        prim->x0 = x - FIXED_MUL(radius, rcos(a));
         prim->x1 = x;
         b        = (u16)(angle + 128);
-        prim->y0 = prim->y1 = y + ((radius * rsin(a)) >> 12);
-        prim->x2            = x - ((radius * rcos(b)) >> 12);
+        prim->y0 = prim->y1 = y + FIXED_MUL(radius, rsin(a));
+        prim->x2            = x - FIXED_MUL(radius, rcos(b));
         prim->x3            = x;
-        prim->y2 = prim->y3 = y + ((radius * rsin(b)) >> 12);
+        prim->y2 = prim->y3 = y + FIXED_MUL(radius, rsin(b));
         prim->u0            = 63 - ((rcos(a) << 5) >> 12);
         prim->u1            = 63;
         prim->v0 = prim->v1 = 64 + ((rsin(a) << 5) >> 12);
@@ -600,11 +600,11 @@ MATCH void func_801F85F0(s16 x, s16 y, s16 radius) {
         SetPolyGT4(prim);
         SetSemiTrans(prim, 0);
         prim->x0 = x;
-        prim->x1 = x + ((radius * rcos(a)) >> 12);
-        prim->y0 = prim->y1 = y + ((radius * rsin(a)) >> 12);
+        prim->x1 = x + FIXED_MUL(radius, rcos(a));
+        prim->y0 = prim->y1 = y + FIXED_MUL(radius, rsin(a));
         prim->x2            = x;
-        prim->x3            = x + ((radius * rcos(b)) >> 12);
-        prim->y2 = prim->y3 = y + ((radius * rsin(b)) >> 12);
+        prim->x3            = x + FIXED_MUL(radius, rcos(b));
+        prim->y2 = prim->y3 = y + FIXED_MUL(radius, rsin(b));
         count += 1;
         angle += 128;
         prim->u0 = 0;
@@ -760,10 +760,10 @@ MATCH void func_801F9688(void) {
         SetSemiTrans(prim, 1);
         setXY2(prim, inner.vx, inner.vy, outer.vx, outer.vy);
         angle += 0x100;
-        inner.vx = 160 + ((rcos((u16)angle) * 80) >> 12);
-        inner.vy = 120 + ((rsin((u16)angle) * 60) >> 12);
-        outer.vx = 160 + ((rcos((u16)angle) * 240) >> 12);
-        outer.vy = 120 + ((rsin((u16)angle) * 180) >> 12);
+        inner.vx = 160 + FIXED_MUL(rcos((u16)angle), 80);
+        inner.vy = 120 + FIXED_MUL(rsin((u16)angle), 60);
+        outer.vx = 160 + FIXED_MUL(rcos((u16)angle), 240);
+        outer.vy = 120 + FIXED_MUL(rsin((u16)angle), 180);
         prim->x2 = inner.vx;
         prim->y2 = inner.vy;
         prim->x3 = outer.vx;
@@ -792,7 +792,7 @@ MATCH void func_801F98E0(void) {
         SELF(Actor)->pos.x = 5308416;
         SELF(Actor)->pos.y = 4325376;
         SELF(Actor)->pos.z = 0x2C00000;
-        SELF(Actor)->vz    = 8388608;
+        SELF(Actor)->vel.z = 8388608;
         SELF(Actor)->header.mode += 1;
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x02));
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x03));
@@ -801,11 +801,13 @@ MATCH void func_801F98E0(void) {
 
 MATCH void func_801F995C(void) {
     SELF(Actor)->pos.x.fixed -= 0x10000;
-    SELF(Actor)->pos.z.fixed += SELF(Actor)->vz;
-    SELF(Actor)->vz -= 2097152;
+    SELF(Actor)->pos.z.fixed += SELF(Actor)->vel.z;
+    SELF(Actor)->vel.z -= 2097152;
     func_801F9F8C(&SELF(Actor)->pos, 0x20, 8, 0);
     if (SELF(Actor)->pos.x.fixed == 0x490000) {
-        setVector(SELF(Actor), 14563, 65536, 12116878);
+        SELF(Actor)->vel.x = 14563;
+        SELF(Actor)->vel.y = 65536;
+        SELF(Actor)->vel.z = 12116878;
         SELF(Actor)->header.mode += 1;
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
@@ -813,10 +815,10 @@ MATCH void func_801F995C(void) {
 }
 
 MATCH void func_801F9A10(void) {
-    SELF(Actor)->pos.x.fixed += SELF(Actor)->vx;
-    SELF(Actor)->pos.y.fixed += SELF(Actor)->vy;
-    SELF(Actor)->pos.z.fixed += SELF(Actor)->vz;
-    SELF(Actor)->vz -= 2097152;
+    SELF(Actor)->pos.x.fixed += SELF(Actor)->vel.x;
+    SELF(Actor)->pos.y.fixed += SELF(Actor)->vel.y;
+    SELF(Actor)->pos.z.fixed += SELF(Actor)->vel.z;
+    SELF(Actor)->vel.z -= 2097152;
     func_801F9F8C(&SELF(Actor)->pos, 0x20, 8, 0);
     if (SELF(Actor)->pos.y.fixed == 0x4B0000) {
         SELF(Actor)->timer = 60;
@@ -829,7 +831,9 @@ MATCH void func_801F9AC0(void) {
         SELF(Actor)->pos.x = 4915200;
         SELF(Actor)->pos.y = 4915200;
         SELF(Actor)->pos.z = Area_HeightSample(SELF(Actor)->pos.x.fixed, 4915200) << 16;
-        setVector(SELF(Actor), 0xFFFF4925, 0xFFFF0000, 4993220);
+        SELF(Actor)->vel.x = 0xFFFF4925;
+        SELF(Actor)->vel.y = 0xFFFF0000;
+        SELF(Actor)->vel.z = 4993220;
         SELF(Actor)->header.mode += 1;
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x02));
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x03));
@@ -837,10 +841,10 @@ MATCH void func_801F9AC0(void) {
 }
 
 MATCH void func_801F9B68(void) {
-    SELF(Actor)->pos.x.fixed += SELF(Actor)->vx;
-    SELF(Actor)->pos.y.fixed += SELF(Actor)->vy;
-    SELF(Actor)->pos.z.fixed += SELF(Actor)->vz;
-    SELF(Actor)->vz -= 1048576;
+    SELF(Actor)->pos.x.fixed += SELF(Actor)->vel.x;
+    SELF(Actor)->pos.y.fixed += SELF(Actor)->vel.y;
+    SELF(Actor)->pos.z.fixed += SELF(Actor)->vel.z;
+    SELF(Actor)->vel.z -= 1048576;
     func_801F9F8C(&SELF(Actor)->pos, 0x20, 8, 0);
     if (SELF(Actor)->pos.y.fixed == 0x360000) {
         func_80196070();
@@ -854,7 +858,7 @@ MATCH void func_801F9C00(void) {
     work->pos.x.fixed = TO_COORD(39);
     work->pos.y.fixed = TO_COORD(8);
     work->pos.z.fixed = TO_COORD(2048);
-    work->vz          = 0;
+    work->vel.z       = 0;
     work->header.mode += 1;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
@@ -862,8 +866,8 @@ MATCH void func_801F9C00(void) {
 
 MATCH void func_801F9C58(void) {
     SELF(Actor)->pos.y.fixed += 0x10000;
-    SELF(Actor)->pos.z.fixed += SELF(Actor)->vz;
-    SELF(Actor)->vz -= 2097152;
+    SELF(Actor)->pos.z.fixed += SELF(Actor)->vel.z;
+    SELF(Actor)->vel.z -= 2097152;
     func_801F9F8C(&SELF(Actor)->pos, 0x20, 8, 0);
     if (SELF(Actor)->pos.x.fixed == 0xF0000) {
         func_80196070();
@@ -877,15 +881,15 @@ MATCH void func_801F9CE0(void) {
     work->pos.x.fixed = TO_COORD(25);
     work->pos.y.fixed = TO_COORD(15);
     work->pos.z.fixed = TO_COORD(1536);
-    work->vz          = 0;
+    work->vel.z       = 0;
     work->header.mode += 1;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 10));
 }
 
 MATCH void func_801F9D30(void) {
     SELF(Actor)->pos.y.fixed += 0x10000;
-    SELF(Actor)->pos.z.fixed += SELF(Actor)->vz;
-    SELF(Actor)->vz -= 2097152;
+    SELF(Actor)->pos.z.fixed += SELF(Actor)->vel.z;
+    SELF(Actor)->vel.z -= 2097152;
     func_801F9F8C(&SELF(Actor)->pos, 0x20, 8, 4);
     if (SELF(Actor)->pos.y.fixed > 0x18FFFF) {
         func_80196070();
@@ -905,23 +909,25 @@ MATCH void func_801F9E00(void) {
     work->pos.x.fixed = TO_COORD(25) + COORD_HALF;
     work->pos.y.fixed = TO_COORD(25) + COORD_HALF;
     work->pos.z.fixed = TO_COORD(1024);
-    setVector(work, work->pos.x.fixed + TO_COORD(4), work->pos.y.fixed, work->pos.z.fixed);
+    work->vel.x       = work->pos.x.fixed + TO_COORD(4);
+    work->vel.y       = work->pos.y.fixed;
+    work->vel.z       = work->pos.z.fixed;
     work->header.mode = mode;
 }
 
 MATCH void func_801F9E50(void) {
     SELF(Actor)->pos.x.fixed -= TO_COORD(2);
-    SELF(Actor)->vx -= TO_COORD(2);
-    func_801FA19C(&SELF(Actor)->pos, &SELF(Actor)->vx);
+    SELF(Actor)->vel.x -= TO_COORD(2);
+    func_801FA19C(&SELF(Actor)->pos, &SELF(Actor)->vel.x);
     if (SELF(Actor)->pos.x.fixed == 0x98000) {
         SELF(Actor)->header.mode += 1;
     }
 }
 
 MATCH void func_801F9EC4(void) {
-    SELF(Actor)->vx -= TO_COORD(2);
-    func_801FA19C(&SELF(Actor)->pos, &SELF(Actor)->vx);
-    if (SELF(Actor)->vx == 622592) {
+    SELF(Actor)->vel.x -= TO_COORD(2);
+    func_801FA19C(&SELF(Actor)->pos, &SELF(Actor)->vel.x);
+    if (SELF(Actor)->vel.x == 622592) {
         SELF(Actor)->header.mode += 1;
     }
 }
@@ -969,8 +975,8 @@ MATCH void func_801F9F8C(WorldPos* pos, s32 unused, s16 jitter, s32 layer) {
         line = (LINE_F2*)g_GfxPrimCursor;
         SetLineF2(line);
         SetSemiTrans(line, 1);
-        line->x0 = jitter + (screen.vx + ((rsin((u16)angle) * 16) >> 12)) - root;
-        line->x1 = root + (jitter + (screen.vx + ((rsin((u16)angle) * 16) >> 12)));
+        line->x0 = jitter + (screen.vx + FIXED_MUL(rsin((u16)angle), 16)) - root;
+        line->x1 = root + (jitter + (screen.vx + FIXED_MUL(rsin((u16)angle), 16)));
         line->y0 = line->y1 = screen.vy + i;
         setRGB0(line, 0, 0, 0);
         {
@@ -1005,11 +1011,13 @@ MATCH void func_801FA19C(WorldPos* pos, s32* vx) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_G2));
 }
 
-MATCH void func_801FA294(void) {
+/* func_801FA294 */
+MATCH void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(D_801FE964, D_80146872);
 }
 
-MATCH void func_801FA2D0(void) {
+/* func_801FA2D0 */
+MATCH void Scene_ModeStart(void) {
     D_80144EC8[0]    = 0;
     g_ScriptVarsWord = 0;
     D_80146872       = 1;
@@ -1031,7 +1039,8 @@ MATCH void func_801FA32C(void) {
 }
 
 /* starts the scene events of the area and cell the party enters */
-MATCH void func_801FA3E4(void) {
+/* func_801FA3E4 */
+MATCH void Scene_ModeEnterArea(void) {
     u8  i;
     u8  slot;
     u8* flags;
@@ -1157,7 +1166,8 @@ MATCH void func_801FA3E4(void) {
     D_80146872 = 2;
 }
 
-MATCH void func_801FAB5C(void) {
+/* func_801FAB5C */
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(D_801FE970, g_ScenarioState.state_04);
 }
 

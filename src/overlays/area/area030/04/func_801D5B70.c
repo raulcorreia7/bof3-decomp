@@ -24,9 +24,9 @@ MATCH void func_801D5B70(void) {
     }
 
     SELF(FishingState)->step_index = 0;
-    SELF(FishingState)->tint_5D    = 0;
-    SELF(FishingState)->tint_5E    = 0;
-    SELF(FishingState)->tint_5F    = 0;
+    SELF(FishingState)->tint.r     = 0;
+    SELF(FishingState)->tint.g     = 0;
+    SELF(FishingState)->tint.b     = 0;
 
     Script_Select(0xA);
 

@@ -39,6 +39,6 @@ MATCH void WorldMap_WaveCells(void) {
     }
 
     g_AreaFocus.z.part.integer = Area_HeightSample(g_PartyActors[0].pos.x.fixed, g_AreaFocus.y.fixed);
-    g_PartyActors[0].vz        = 0;
+    g_PartyActors[0].vel.z     = 0;
     g_AreaCameraRefreshCount   = 2;
 }

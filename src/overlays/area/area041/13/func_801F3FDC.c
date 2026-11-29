@@ -4,7 +4,7 @@ MATCH void func_801F3FDC(void) {
     PartyMember* cur;
 
     cur = g_Game.current;
-    SELF(Actor)->pos.x.fixed += SELF(Actor)->vx;
+    SELF(Actor)->pos.x.fixed += SELF(Actor)->vel.x;
     g_PaletteFades[cur->palette_fade].offset.r -= 2;
     g_PaletteFades[g_Game.current->palette_fade].offset.g -= 2;
     g_PaletteFades[g_Game.current->palette_fade].offset.b -= 2;

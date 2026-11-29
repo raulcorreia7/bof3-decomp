@@ -4,14 +4,14 @@ MATCH void func_801F3354(void) {
     s16 height;
     s16 landing_height;
 
-    SELF(Actor)->vz += SELF(Actor)->gravity;
+    SELF(Actor)->vel.z += SELF(Actor)->gravity;
     Actor_MovementUpdate();
     height         = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     landing_height = height;
     FAKE_OPAQUE(height); /* FAKE: keeps the compare's sign extension on the call result in v0. */
     if (COORD_INT(SELF(Actor)->pos.z) < height) {
         COORD_INT(SELF(Actor)->pos.z) = landing_height;
-        SELF(Actor)->vz               = 0;
+        SELF(Actor)->vel.z            = 0;
         SELF(Actor)->gravity          = 0;
         SELF(Actor)->unk_04           = 2;
     }

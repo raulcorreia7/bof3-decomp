@@ -7,7 +7,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/Effect_DispatchMode.h"
 
-MATCH void func_801EEC94(void) {
+/* func_801EEC94 */
+MATCH void BMagic_CelerityStart(void) {
     PartyMember* actor;
     u16*         dst;
     u16*         src;
@@ -63,7 +64,8 @@ MATCH void Effect_NextStep(void) {
     BMagic_AdvanceEffectStep(2);
 }
 
-MATCH void func_801EF0C0(void) {
+/* func_801EF0C0 */
+MATCH void BMagic_CelerityApply(void) {
     s32          i;
     PartyMember* owner;
     u8           slot;
@@ -88,7 +90,8 @@ MATCH void func_801EF0C0(void) {
     }
 }
 
-MATCH void func_801EF2A0(void) {
+/* func_801EF2A0 */
+MATCH void BMagic_CelerityEnd(void) {
     u16* flags;
 
     if (SELF(PartyMember)->param.unk_0B == 0) {

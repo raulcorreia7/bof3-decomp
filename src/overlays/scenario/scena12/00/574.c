@@ -130,8 +130,10 @@ MATCH void func_801F7C24(void) {
     SELF(Actor)->pos.x.fixed = g_PartyActors[1].pos.x.fixed + to.vx;
     SELF(Actor)->pos.y.fixed = g_PartyActors[1].pos.y.fixed + to.vy;
     SELF(Actor)->pos.z.fixed = g_PartyActors[1].pos.z.fixed + to.vz;
-    setVector(SELF(Actor), g_PartyActors[1].pos.x.fixed + to.vx - ((s16)SELF(Actor)->screen_x << 15), g_PartyActors[1].pos.y.fixed + to.vy, g_PartyActors[1].pos.z.fixed + to.vz);
-    func_801F7E34(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vx, 0x40);
+    SELF(Actor)->vel.x       = g_PartyActors[1].pos.x.fixed + to.vx - ((s16)SELF(Actor)->screen_x << 15);
+    SELF(Actor)->vel.y       = g_PartyActors[1].pos.y.fixed + to.vy;
+    SELF(Actor)->vel.z       = g_PartyActors[1].pos.z.fixed + to.vz;
+    func_801F7E34(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, 0x40);
     SELF(Actor)->screen_x += 1;
     if ((s16)SELF(Actor)->screen_x == 330) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 22));
@@ -163,7 +165,8 @@ MATCH void func_801F7E34(s32* pos_a, s32* pos_b, u8 shade) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F2));
 }
 
-MATCH void func_801F7F28(void) {
+/* func_801F7F28 */
+MATCH void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(D_801FD1B8, D_80146872);
 }
 

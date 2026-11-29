@@ -4,8 +4,9 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC04(void) {
-    ACTOR_RUN_MODE_HANDLER(func_801EEC5C, func_801EED60);
+/* func_801EEC04 */
+MATCH void BMagic_FrostTask(void) {
+    ACTOR_RUN_MODE_HANDLER(func_801EEC5C, BMagic_FrostWait);
 }
 
 MATCH void func_801EEC5C(void) {
@@ -30,7 +31,8 @@ MATCH void func_801EEC5C(void) {
 }
 
 /* Copies the selected actor's unk_2E and unk_30 - 0x10; at unk_0B 0xFF releases the target and plays. */
-MATCH void func_801EED60(void) {
+/* func_801EED60 */
+MATCH void BMagic_FrostWait(void) {
     u32          slot;
     u8*          selector;
     PartyMember* battler;
@@ -42,7 +44,8 @@ MATCH void func_801EED60(void) {
     }
 }
 
-MATCH void func_801EEE4C(void) {
+/* func_801EEE4C */
+MATCH void BMagic_FrostRingTask(void) {
     SYS_DISPATCH_BYTE(D_801EF988, SELF(PartyMember)->header.mode);
     if (g_BattleEffectBattler->param.unk_0B != 0xFF) {
         func_801EF654();
@@ -53,14 +56,16 @@ MATCH void func_801EEE4C(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256));
 }
 
-MATCH void func_801EEF1C(void) {
+/* func_801EEF1C */
+MATCH void BMagic_FrostRingMark(void) {
     Battle_ApplyDamageFlags(g_Battle.target_selector, 32);
     SELF(PartyMember)->unk_09 = 0;
     SELF(PartyMember)->timer  = 0;
     SELF(PartyMember)->header.mode++;
 }
 
-MATCH void func_801EEF7C(void) {
+/* func_801EEF7C */
+MATCH void BMagic_FrostRingGrow(void) {
     u32          slot;
     u8           step;
     PartyMember* battler;
@@ -82,7 +87,8 @@ MATCH void func_801EEF7C(void) {
     }
 }
 
-MATCH void func_801EF078(void) {
+/* func_801EF078 */
+MATCH void BMagic_FrostRingSpin(void) {
     u8 timer;
     u8 count;
 
@@ -98,7 +104,8 @@ MATCH void func_801EF078(void) {
     }
 }
 
-MATCH void func_801EF0FC(void) {
+/* func_801EF0FC */
+MATCH void BMagic_FrostRingFade(void) {
     u8 count;
 
     count                     = SELF(PartyMember)->unk_09 + 1;

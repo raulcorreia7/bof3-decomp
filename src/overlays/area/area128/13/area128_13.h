@@ -9,9 +9,9 @@
 
 /* One point of the glow ring: its position and the grey level of the ring edge there. */
 typedef struct AreaGlowPoint {
-    Pos3s pos;
-    u8    shade;
-    u8    unk_07;
+    Vec3S16 pos;
+    u8      shade;
+    u8      unk_07;
 } AreaGlowPoint;
 
 ASSERT_OFFSET(AreaGlowPoint, shade, 0x06);

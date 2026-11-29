@@ -6,7 +6,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-MATCH void func_801EECC4(void) {
+/* func_801EECC4 */
+MATCH void BMagic_NueStompStart(void) {
     BattleEffect* slot;
     PartyMember*  work;
     u32           index;
@@ -47,7 +48,8 @@ MATCH void func_801EECC4(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-MATCH void func_801EEF34(void) {
+/* func_801EEF34 */
+MATCH void BMagic_NueStompEndWhenChildDone(void) {
     BMagic_ClearWorkFlagsAndStep();
 }
 
@@ -56,7 +58,8 @@ MATCH void func_801EEF34(void) {
 /* func_801EEFD8 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF01C(void) {
+/* func_801EF01C */
+MATCH void BMagic_NueStompChildRun(void) {
     StepRoutines11 handlers;
 
     handlers = D_801EEC10;
@@ -66,7 +69,8 @@ MATCH void func_801EF01C(void) {
     }
 }
 
-MATCH void func_801EF0E8(void) {
+/* func_801EF0E8 */
+MATCH void BMagic_NueStompChildBegin(void) {
     func_801E257C(g_Battle.active_battler, 10U);
     SELF(PartyMember)->unk_27 = g_BattleEffectBattler->unk_27;
     SELF(PartyMember)->unk_09 = 0;
@@ -74,7 +78,8 @@ MATCH void func_801EF0E8(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF164(void) {
+/* func_801EF164 */
+MATCH void BMagic_NueStompChildLeap(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Battle_PlayActiveBattlerSE(2, 0);
         func_801E257C(g_Battle.active_battler, 11U);
@@ -84,7 +89,8 @@ MATCH void func_801EF164(void) {
     }
 }
 
-MATCH void func_801EF1CC(void) {
+/* func_801EF1CC */
+MATCH void BMagic_NueStompChildRise(void) {
     SELF(PartyMember)->unk_14 += SELF(PartyMember)->unk_20;
     SELF(PartyMember)->pos.z.part.integer += SELF(PartyMember)->unk_14;
     if (SELF(PartyMember)->unk_14 == 0) {
@@ -96,7 +102,8 @@ MATCH void func_801EF1CC(void) {
     }
 }
 
-MATCH void func_801EF280(void) {
+/* func_801EF280 */
+MATCH void BMagic_NueStompChildDrop(void) {
     PartyMember* work;
     u8           timer;
 
@@ -114,14 +121,16 @@ MATCH void func_801EF280(void) {
     }
 }
 
-MATCH void func_801EF324(void) {
+/* func_801EF324 */
+MATCH void BMagic_NueStompChildCrouch(void) {
     if (Script_AnimStepOnce() != 0u) {
         func_801E257C(g_Battle.active_battler, 10);
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }
 }
 
-MATCH void func_801EF37C(void) {
+/* func_801EF37C */
+MATCH void BMagic_NueStompChildBounce(void) {
     PartyMember* work;
 
     Script_AnimStepOnce();
@@ -149,7 +158,8 @@ MATCH void func_801EF408(void) {
     }
 }
 
-MATCH void func_801EF468(void) {
+/* func_801EF468 */
+MATCH void BMagic_NueStompChildStomp(void) {
     u8 timer;
 
     Script_AnimStepOnce();
@@ -167,7 +177,8 @@ MATCH void func_801EF468(void) {
     }
 }
 
-MATCH void func_801EF518(void) {
+/* func_801EF518 */
+MATCH void BMagic_NueStompChildLand(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Battle_MarkDamaged(g_Battle.target_selector);
         SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
@@ -204,16 +215,18 @@ MATCH void func_801EF688(void) {
     EFFECT_RAMP_TINT_AND_FINISH();
 }
 
-MATCH void func_801EF72C(void) {
+/* func_801EF72C */
+MATCH void BMagic_NueStompJumpTask(void) {
     StepRoutines3 handlers;
 
     handlers = D_801EEC3C;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
 }
 
-/* Copy the active battler into a new effect as func_801EECC4 does, then take the battler sprite
+/* Copy the active battler into a new effect as BMagic_NueStompStart does, then take the battler sprite
  * cell and pass it to Battle_SetCellPaletteStp and Battle_ClearCellPaletteEntry. */
-MATCH void func_801EF78C(void) {
+/* func_801EF78C */
+MATCH void BMagic_NueStompJumpStart(void) {
     BattleEffect* slot;
     PartyMember*  work;
     u32           index;
@@ -270,7 +283,8 @@ MATCH void func_801EFAB8(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 1, g_Self);
 }
 
-MATCH void func_801EFAFC(void) {
+/* func_801EFAFC */
+MATCH void BMagic_NueStompJumpChildRun(void) {
     Callback handlers[7];
 
     memcpy(handlers, D_801EEC48, sizeof(handlers));
@@ -279,13 +293,14 @@ MATCH void func_801EFAFC(void) {
         Area_AddGridActor();
         if (SELF(PartyMember)->header.step < 5) {
             func_801F014C();
-            func_801F0238();
+            BMagic_NueStompJumpChildDrawShadow();
             PopMatrix();
         }
     }
 }
 
-MATCH void func_801EFBEC(void) {
+/* func_801EFBEC */
+MATCH void BMagic_NueStompJumpChildBegin(void) {
     SELF(PartyMember)->unk_27 = g_BattleEffectBattler->unk_27;
     SELF(PartyMember)->unk_14 = 0x100;
     SELF(PartyMember)->unk_20 = -0x10;
@@ -294,7 +309,8 @@ MATCH void func_801EFBEC(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EFC54(void) {
+/* func_801EFC54 */
+MATCH void BMagic_NueStompJumpChildRise(void) {
     SELF(PartyMember)->unk_14 += SELF(PartyMember)->unk_20;
     SELF(PartyMember)->pos.z.part.integer += SELF(PartyMember)->unk_14;
     if (SELF(PartyMember)->timer != 0) {
@@ -309,7 +325,8 @@ MATCH void func_801EFC54(void) {
     }
 }
 
-MATCH void func_801EFD28(void) {
+/* func_801EFD28 */
+MATCH void BMagic_NueStompJumpChildHover(void) {
     s32 value;
     u8  timer;
     u8  next;
@@ -335,7 +352,8 @@ MATCH void func_801EFD28(void) {
     }
 }
 
-MATCH void func_801EFE38(void) {
+/* func_801EFE38 */
+MATCH void BMagic_NueStompJumpChildReturn(void) {
     s32 value;
     u8  value2;
     u8  value3;
@@ -412,7 +430,8 @@ MATCH void func_801F014C(void) {
     SetTransMatrix(&matrix);
 }
 
-MATCH void func_801F0238(void) {
+/* func_801F0238 */
+MATCH void BMagic_NueStompJumpChildDrawShadow(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;

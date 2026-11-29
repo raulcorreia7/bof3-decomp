@@ -6,7 +6,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-MATCH void func_801EEC70(void) {
+/* func_801EEC70 */
+MATCH void BMagic_WarShoutStart(void) {
     u16          i;
     u8           slot;
     PartyMember* task;
@@ -48,7 +49,8 @@ MATCH void func_801EEC70(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-MATCH void func_801EEE14(void) {
+/* func_801EEE14 */
+MATCH void BMagic_WarShoutRally(void) {
     u8           i;
     u8           slot;
     PartyMember* work;
@@ -95,7 +97,8 @@ MATCH void func_801EEE14(void) {
 /* func_801EF0D0 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF114(void) {
+/* func_801EF114 */
+MATCH void BMagic_WarShoutMoteRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(D_801EF9A8 + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -104,7 +107,8 @@ MATCH void func_801EF114(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-MATCH void func_801EF1AC(void) {
+/* func_801EF1AC */
+MATCH void BMagic_WarShoutMoteAppear(void) {
     u8           timer;
     s8           tint;
     PartyMember* work;
@@ -140,7 +144,8 @@ MATCH void func_801EF1AC(void) {
     }
 }
 
-MATCH void func_801EF3BC(void) {
+/* func_801EF3BC */
+MATCH void BMagic_WarShoutMoteRise(void) {
     PartyMember* work;
 
     Script_AnimStepLoop();
@@ -167,7 +172,8 @@ MATCH void func_801EF3BC(void) {
 
 /* Circles the effect round the battler on its two counters, bobbing it by a radius of 0x800, and at
  * the 256th step darkens it and advances the step. */
-MATCH void func_801EF590(void) {
+/* func_801EF590 */
+MATCH void BMagic_WarShoutMoteCircle(void) {
     PartyMember* work;
     s8           tint;
 
@@ -191,7 +197,8 @@ MATCH void func_801EF590(void) {
     }
 }
 
-MATCH void func_801EF710(void) {
+/* func_801EF710 */
+MATCH void BMagic_WarShoutMoteFade(void) {
     PartyMember* work;
     s8           tint = -0x80;
 

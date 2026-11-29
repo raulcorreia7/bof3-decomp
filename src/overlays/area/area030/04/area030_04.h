@@ -199,9 +199,7 @@ typedef struct FishingState {
     u16                           flags_58;
     u16                           unk_5A;
     u8                            unk_5C;
-    s8                            tint_5D; /* the first tuning byte; -0x80 is its terminator */
-    s8                            tint_5E; /* the second tuning byte */
-    s8                            tint_5F; /* the third tuning byte */
+    RGBS8                         tint; /* 0x5D: the fade step of each channel; -0x80 ends a channel */
     u32                           unk_60;
     u32                           unk_64;
     u32                           unk_68;
@@ -209,6 +207,7 @@ typedef struct FishingState {
 } FishingState;
 
 ASSERT_OFFSET(FishingState, y_38, 0x38);
+ASSERT_OFFSET(FishingState, tint, 0x5D);
 ASSERT_SIZE(FishingState, 0x70);
 STATIC_ASSERT(FishingState_slot_3A, DECOMP_OFFSETOF(FishingState, y_38.slot.slot) == 0x3A);
 
@@ -294,15 +293,8 @@ typedef struct PanelTexture {
 ASSERT_SIZE(PanelTexture, 0xA);
 
 /* One two-byte panel anchor: signed x/y offsets from the column base. */
-typedef struct PanelAnchor {
-    s8 x;
-    s8 y;
-} PanelAnchor;
-
-ASSERT_SIZE(PanelAnchor, 2);
-
 typedef struct FishingAnchors {
-    PanelAnchor anchor[3];
+    Vec2S8 anchor[3];
 } FishingAnchors;
 
 ASSERT_SIZE(FishingAnchors, 6);
@@ -826,5 +818,12 @@ static inline void FishingDrawCue(u8 accessoryCue) {
         func_801D7EB0(FISHING_ITEM_PANEL_X, FISHING_PANEL_CONTENT_Y);
     }
 }
+
+/* The accessory slot list sits this far past the panel style byte. */
+#define FISHING_ACCESSORY_SLOT_OFFSET 0x87A
+/* The accessory slot list: one byte per slot, naming the accessory type. */
+#define FISHING_ACCESSORY_SLOT_COUNT  128
+/* Each accessory row is one icon cell tall. */
+#define FISHING_ACCESSORY_ROW_HEIGHT  13
 
 #endif

@@ -4,7 +4,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC14(void) {
+/* func_801EEC14 */
+MATCH void BMagic_SnapTask(void) {
     StepRoutines4 handlers = D_801EEC04;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
@@ -15,7 +16,8 @@ MATCH void func_801EEC14(void) {
     BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, func_801EFDB4);
 }
 
-MATCH void func_801EED28(void) {
+/* func_801EED28 */
+MATCH void BMagic_SnapStart(void) {
     PartyMember* actor;
     PartyMember* task;
     u16*         dst;
@@ -43,7 +45,8 @@ MATCH void func_801EED28(void) {
 
 #include "overlays/bmagic/shared/Effect_Pause.h"
 
-MATCH void func_801EEEA0(void) {
+/* func_801EEEA0 */
+MATCH void BMagic_SnapBuff(void) {
     u8*          selector;
     u32          slot;
     PartyMember* work;
@@ -66,19 +69,21 @@ MATCH void func_801EEEA0(void) {
 /* func_801EEFD0 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF014(void) {
+/* func_801EF014 */
+MATCH void BMagic_SnapWaveRun(void) {
     SYS_DISPATCH_BYTE(D_801F03C0, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         func_801EF4F0();
-        func_801EF79C();
+        BMagic_SnapWaveDrawRingA();
         PopMatrix();
         func_801EF648();
-        func_801EFAA8();
+        BMagic_SnapWaveDrawRingB();
         PopMatrix();
     }
 }
 
-MATCH void func_801EF0A4(void) {
+/* func_801EF0A4 */
+MATCH void BMagic_SnapWaveStart(void) {
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     SELF(PartyMember)->unk_0C = 0x20000;
     SELF(PartyMember)->unk_10 = 0;
@@ -98,7 +103,8 @@ MATCH void func_801EF0A4(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpWorkByteAndStep.h"
 
-MATCH void func_801EF1F0(void) {
+/* func_801EF1F0 */
+MATCH void BMagic_SnapWaveBurst(void) {
     s32 i;
     u8  slot;
     u8  timer;
@@ -129,7 +135,8 @@ MATCH void func_801EF1F0(void) {
     }
 }
 
-MATCH void func_801EF36C(void) {
+/* func_801EF36C */
+MATCH void BMagic_SnapWaveSwing(void) {
     s32 limit;
     u8  count;
 
@@ -228,7 +235,8 @@ MATCH void func_801EF648(void) {
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 
-MATCH void func_801EF79C(void) {
+/* func_801EF79C */
+MATCH void BMagic_SnapWaveDrawRingA(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;
@@ -238,7 +246,8 @@ MATCH void func_801EF79C(void) {
     MAGIC013_DRAW_WAVE_BAND(-80);
 }
 
-MATCH void func_801EFAA8(void) {
+/* func_801EFAA8 */
+MATCH void BMagic_SnapWaveDrawRingB(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;
@@ -256,12 +265,13 @@ MATCH void func_801EFDF8(void) {
     SYS_DISPATCH_BYTE(D_801F03DC, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->unk_09 != 0) {
         func_801F00A8();
-        func_801F0164();
+        BMagic_SnapSparkDraw();
         PopMatrix();
     }
 }
 
-MATCH void func_801EFE80(void) {
+/* func_801EFE80 */
+MATCH void BMagic_SnapSparkLaunch(void) {
     PartyMember* actor;
     s32*         angle_cell;
     u8           count;
@@ -314,7 +324,8 @@ MATCH void func_801F00A8(void) {
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 
-MATCH void func_801F0164(void) {
+/* func_801F0164 */
+MATCH void BMagic_SnapSparkDraw(void) {
     POLY_F3* prim;
     long     depth;
     long     flag;

@@ -70,13 +70,13 @@ typedef struct SceneEffect {
     u8             pad_24[0x5];
     s8             ot_index;
     u8             pad_2A[0x4];
-    Pos2u          origin;
+    Vec2U16        origin;
     u8             pad_32[0x2];
     SceneLinePoint pos; /* 0x34 */
     u8             pad_40[0x14];
     u32            unk_54;
     u8             pad_58[0x5];
-    ColorRGB8      color;     /* +0x5D..0x5F: setRGB0 source, func_801F7134 and func_801F8BCC */
+    RGBU8          color;     /* +0x5D..0x5F: setRGB0 source, func_801F7134 and func_801F8BCC */
     /* 0x60 */ s32 projected; /* RotTransPers depth result */
     Angle3         angle;
 } SceneEffect;
@@ -105,7 +105,6 @@ ASSERT_OFFSET(Scene00OverlayHeader, unk_04, 0x04);
 ASSERT_SIZE(Scene00OverlayHeader, 8);
 
 /* The scenario line colour, copied from D_801F6C04 and passed to func_801F78EC by value. */
-typedef ColorRGB8 SceneLineColor;
 
 /* The shared table block at 0x801FC980..0x801FCA84, read through several
  * overlapping views: D_801FC980 and its sub-tables at +0x08, +0x1C, +0x2C
@@ -121,7 +120,7 @@ typedef struct Scene00Tables {
     u8             pad_6A[2];
     s8             unk_6C[4];       /* 0x06C D_801FC9EC */
     u8             speed[12];       /* 0x070; no static reader */
-    Callback       unk_7C[4];       /* 0x07C func_801F913C, Scene_DispatchActor, Scene_TestStepTrigger, func_801FC8F4 */
+    Callback       unk_7C[4];       /* 0x07C Scene_RunFrame, Scene_DispatchActor, Scene_TestStepTrigger, func_801FC8F4 */
     /* 0x8C */ u32 zero;            /* 0x08C; null terminator */
     Callback       handlers_90[15]; /* 0x090 D_801FCA10; D_801FCA1C at +0x0C */
     u8             table_CC[16];    /* 0x0CC D_801FCA4C */
@@ -164,7 +163,7 @@ extern s16* volatile D_1F800010;
 extern u8                D_80145518[][4];
 extern s32               D_801468A4;
 extern u32               D_80147B28;
-extern SceneLineColor    D_801F6C04;
+extern RGBU8             D_801F6C04;
 extern Callback          D_801FC980[];
 extern Callback          D_801FC988[];
 extern Callback          D_801FC99C[];
@@ -192,7 +191,7 @@ void func_801F7350(void);
 void func_801F73A8(void);
 void func_801F7440(void);
 void func_801F7670(void);
-void func_801F78EC(volatile SceneLinePoint to, volatile SceneLinePoint from, SceneLineColor color);
+void func_801F78EC(volatile SceneLinePoint to, volatile SceneLinePoint from, RGBU8 color);
 void func_801F7A5C(void);
 void func_801F7B0C(void);
 void func_801F7B80(void);
@@ -215,12 +214,16 @@ void func_801F8AB8(void);
 void func_801F8BCC(void);
 void func_801F8D70(void);
 void func_801F8D90(void);
-void func_801F913C(void);
-void func_801F9178(void);
-void func_801F92DC(void);
+/* func_801F913C */
+void Scene_RunFrame(void);
+/* func_801F9178 */
+void Scene_ModeStart(void);
+/* func_801F92DC */
+void Scene_ModeEnterArea(void);
 void func_801F9644(void);
 void func_801F9868(void);
-void func_801F9B98(void);
+/* func_801F9B98 */
+void Scene_ModeRun(void);
 void func_801F9BE4(void);
 void func_801F9FB8(void);
 void func_801FA27C(void);

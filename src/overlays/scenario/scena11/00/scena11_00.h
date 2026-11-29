@@ -18,7 +18,7 @@ extern Callback D_801FAEF0[];
 extern Callback D_801FAEFC[];
 extern u16      g_AreaCameraOffsetZHalf;
 
-extern Pos3 D_801481E8;
-extern Pos3 D_801481F8;
+extern Vec3S32 D_801481E8;
+extern Vec3S32 D_801481F8;
 
 #endif

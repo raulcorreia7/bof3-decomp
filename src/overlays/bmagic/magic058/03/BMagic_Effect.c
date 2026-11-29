@@ -4,7 +4,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC28(void) {
+/* func_801EEC28 */
+MATCH void BMagic_SanctuaryTask(void) {
     StepRoutines3 handlers = D_801EEC04;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
@@ -42,14 +43,16 @@ MATCH void func_801EED30(void) {
     SND_SEQueueSelection(0x100);
 }
 
-MATCH void func_801EEE78(void) {
+/* func_801EEE78 */
+MATCH void BMagic_SanctuaryMessage(void) {
     if (SELF(PartyMember)->param.unk_0B == 0) {
         func_801DE8C0(1, 0x3C, UI_MessageGetText(0x14U));
         SELF(PartyMember)->header.mode += 1;
     }
 }
 
-MATCH void func_801EEEDC(void) {
+/* func_801EEEDC */
+MATCH void BMagic_SanctuaryEnd(void) {
     if (D_801EC2E4 == 0) {
         Battle_MarkDamaged(g_Battle.target_selector);
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
@@ -68,7 +71,8 @@ MATCH void func_801EEF74(void) {
     BMAGIC_DRAW_IF_ALIVE(func_801EF74C);
 }
 
-MATCH void func_801EF008(void) {
+/* func_801EF008 */
+MATCH void BMagic_SanctuaryRingStart(void) {
     PartyMember* work;
     PartyMember* actor;
     s32          z;
@@ -137,7 +141,8 @@ MATCH void func_801EF3B0(void) {
     BMAGIC_DRAW_IF_RUNNING(func_801EFA78);
 }
 
-MATCH void func_801EF454(void) {
+/* func_801EF454 */
+MATCH void BMagic_SanctuaryMoteWait(void) {
     PartyMember* work;
     u8           count;
 
@@ -163,7 +168,8 @@ MATCH void func_801EF454(void) {
     }
 }
 
-MATCH void func_801EF5D4(void) {
+/* func_801EF5D4 */
+MATCH void BMagic_SanctuaryMoteSlow(void) {
     PartyMember* work;
 
     work         = SELF(PartyMember);

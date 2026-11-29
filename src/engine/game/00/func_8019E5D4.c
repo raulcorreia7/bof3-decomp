@@ -20,7 +20,7 @@ MATCH void func_8019E5D4(void) {
     {
         Actor* record   = SELF(Actor);
         record->gravity = -8;
-        record->vz      = 0;
+        record->vel.z   = 0;
         record->pos.y.fixed += value & HALF_MASK;
     }
     value = RANDOM_MASK(3);

@@ -55,7 +55,7 @@ MATCH s32 Area_EncounterCanStart(void) {
     value = rec->pos.y.fixed;
     /* x holds the step count, then the x sum */
     x     = rec->timer;
-    dy    = rec->vy * x;
-    x     = rec->pos.x.fixed + rec->vx * x;
+    dy    = rec->vel.y * x;
+    x     = rec->pos.x.fixed + rec->vel.x * x;
     return (AREA_CELL_CODE_S16(FIX_INT(x), (value + dy) >> 16) & BYTE_MASK) == 0;
 }

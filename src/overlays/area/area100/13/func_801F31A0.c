@@ -1,8 +1,8 @@
 #include "area100_13.h"
 
 MATCH void func_801F31A0(void) {
-    Pos3   pos;
-    Actor* work = SELF(Actor);
+    Vec3S32 pos;
+    Actor*  work = SELF(Actor);
 
     pos.x = work->pos.x.fixed;
     pos.y = work->pos.y.fixed;

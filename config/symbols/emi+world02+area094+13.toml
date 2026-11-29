@@ -1,2 +1,3 @@
 ["emi/world02/area094/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_AnswerPickMessage = { addr = 0x801F2C04, type = "func", source = "Sets the message request from a table indexed by the chosen answer; the port's area 94 chooses the message." }

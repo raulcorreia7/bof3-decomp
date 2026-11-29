@@ -4,7 +4,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC04(void) {
+/* func_801EEC04 */
+MATCH void BMagic_EvilEyeTask(void) {
     BMagic_DispatchTaskPair(func_801EEC5C, func_801EEDA0);
 }
 
@@ -50,11 +51,11 @@ MATCH void func_801EEE44(void) {
     SYS_DISPATCH_BYTE(D_801F0A1C, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->unk_04 != 0) {
         if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-            func_801EF4E0();
+            BMagic_EvilEyeBeamDrawThin();
         }
     } else {
         if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-            func_801EFA4C();
+            BMagic_EvilEyeBeamDrawWide();
         }
     }
 }
@@ -149,7 +150,8 @@ MATCH void func_801EF138(void) {
     }
 }
 
-MATCH void func_801EF320(void) {
+/* func_801EF320 */
+MATCH void BMagic_EvilEyeBeamTrail(void) {
     PartyMember* work;
     u32          slot;
     u8           count;
@@ -182,7 +184,8 @@ MATCH void func_801EF320(void) {
 /* func_801EF478 */
 #include "overlays/bmagic/shared/Effect_EndTrail.h"
 
-MATCH void func_801EF4E0(void) {
+/* func_801EF4E0 */
+MATCH void BMagic_EvilEyeBeamDrawThin(void) {
     POLY_G4* prim;
     s32      k;
     s32      tpage;
@@ -236,7 +239,8 @@ MATCH void func_801EF4E0(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-MATCH void func_801EFA4C(void) {
+/* func_801EFA4C */
+MATCH void BMagic_EvilEyeBeamDrawWide(void) {
     POLY_G4* prim;
     s32      k;
     s32      tpage;
@@ -333,11 +337,12 @@ MATCH void func_801EFA4C(void) {
 MATCH void func_801F0478(void) {
     SYS_DISPATCH_BYTE(D_801F0A2C, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        func_801F06D8();
+        BMagic_EvilEyeSparkDraw();
     }
 }
 
-MATCH void func_801F04F0(void) {
+/* func_801F04F0 */
+MATCH void BMagic_EvilEyeSparkStart(void) {
     Battle_ProjectRange();
     SELF(PartyMember)->screen_y.value += 8;
     SELF(PartyMember)->unk_5D = (RANDOM_MASK(3)) + 1;
@@ -348,7 +353,8 @@ MATCH void func_801F04F0(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801F05AC(void) {
+/* func_801F05AC */
+MATCH void BMagic_EvilEyeSparkGrow(void) {
     PartyMember* work;
     PartyMember* next;
     PartyMember* state;
@@ -366,7 +372,8 @@ MATCH void func_801F05AC(void) {
     }
 }
 
-MATCH void func_801F0638(void) {
+/* func_801F0638 */
+MATCH void BMagic_EvilEyeSparkFade(void) {
     PartyMember* work;
     PartyMember* next;
     PartyMember* state;
@@ -396,7 +403,8 @@ MATCH void func_801F0638(void) {
 
 /* A 32x32 textured quad around the effect position, its corners twice the effect counter (byte 0x09) away,
  * coloured by the timer scaled per channel (bytes 0x5D-0x5F). */
-MATCH void func_801F06D8(void) {
+/* func_801F06D8 */
+MATCH void BMagic_EvilEyeSparkDraw(void) {
     POLY_FT4* prim;
 
     SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256), 0);

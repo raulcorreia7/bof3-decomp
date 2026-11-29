@@ -7,7 +7,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 MATCH void func_801D0C04(void) {
     D_801D1B1C[SELF(Actor)->header.mode]();
     if (SELF(Actor)->header.mode != 0) {
-        func_801D1218(&SELF(Actor)->pos, (s16)SELF(Actor)->vx, 7);
+        func_801D1218(&SELF(Actor)->pos, (s16)SELF(Actor)->vel.x, 7);
     }
 }
 
@@ -28,7 +28,7 @@ MATCH void func_801D0CA0(void) {
 
     work        = SELF(Actor);
     timer       = work->timer - 1;
-    work->vx    = work->vx + 0x10;
+    work->vel.x = work->vel.x + 0x10;
     work->timer = timer;
     if (timer == 0) {
         SELF(Actor)->timer       = 32;
@@ -53,7 +53,7 @@ MATCH void func_801D0D5C(void) {
 
     work        = SELF(Actor);
     timer       = work->timer - 1;
-    work->vx    = work->vx - 0x10;
+    work->vel.x = work->vel.x - 0x10;
     work->timer = timer;
     if (timer == 0) {
         Actor_Clear();
@@ -192,8 +192,8 @@ MATCH void func_801D1218(WorldPos* pos, s16 y, s32 mode) {
         primitive = GFX_BeginPolyG3(0);
         setXY2(primitive, screen.vx, screen.vy, point.vx, point.vy);
         angle += 128;
-        point.vx      = screen.vx + (((s16)scale.vx * rcos((u16)angle)) >> 12);
-        point.vy      = screen.vy + (((s16)scale.vx * rsin((u16)angle)) >> 12);
+        point.vx      = screen.vx + FIXED_MUL((s16)scale.vx, rcos((u16)angle));
+        point.vy      = screen.vy + FIXED_MUL((s16)scale.vx, rsin((u16)angle));
         primitive->x2 = point.vx;
         primitive->y2 = point.vy;
         setRGB0(primitive, (mode & 4) << 5, (mode & 2) << 6, (mode & 1) << 7);
@@ -225,8 +225,8 @@ MATCH void func_801D17A0(s16 half_width, s16 half_height, u8 shade) {
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_BACKDROP, tpage);
     parity  = (g_FrameCount & 1) << 2;
     phase   = 0x800;
-    next[0] = ((half_width * rcos(phase)) >> 12) + 0xA0 + parity;
-    next[1] = ((half_height * rsin(phase)) >> 12) + 0xF0 + parity;
+    next[0] = FIXED_MUL(half_width, rcos(phase)) + 0xA0 + parity;
+    next[1] = FIXED_MUL(half_height, rsin(phase)) + 0xF0 + parity;
     i       = 0;
     do {
         prim = (POLY_G3*)g_GfxPrimCursor;
@@ -237,8 +237,8 @@ MATCH void func_801D17A0(s16 half_width, s16 half_height, u8 shade) {
         prim->x1 = next[0];
         prim->y1 = next[1];
         angle    = phase;
-        next[0]  = ((half_width * rcos(angle)) >> 12) + 0xA0 + parity;
-        next[1]  = ((half_height * rsin(angle)) >> 12) + 0xF0 + parity;
+        next[0]  = FIXED_MUL(half_width, rcos(angle)) + 0xA0 + parity;
+        next[1]  = FIXED_MUL(half_height, rsin(angle)) + 0xF0 + parity;
         prim->x2 = next[0];
         prim->y2 = next[1];
         setRGB0(prim, shade, shade >> 2, shade >> 2);

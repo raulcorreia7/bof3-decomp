@@ -4,9 +4,14 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
+void BMagic_OvumChildRun(void);
+
+void BMagic_OvumChildRun(void);
+
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-MATCH void func_801EEC7C(void) {
+/* func_801EEC7C */
+MATCH void BMagic_OvumStart(void) {
     PartyMember* work;
 
     SELF(PartyMember)->unk_09 = 8;
@@ -15,7 +20,8 @@ MATCH void func_801EEC7C(void) {
     work->header.mode         = work->header.mode + 1;
 }
 
-MATCH void func_801EECBC(void) {
+/* func_801EECBC */
+MATCH void BMagic_OvumSpawn(void) {
     PartyMember* target;
     u8           index;
     s32          x;
@@ -43,7 +49,8 @@ MATCH void func_801EECBC(void) {
     }
 }
 
-MATCH void func_801EEE30(void) {
+/* func_801EEE30 */
+MATCH void BMagic_OvumEnd(void) {
     if (SELF(PartyMember)->timer-- == 0) {
         Battle_MarkDamaged(g_Battle.target_selector);
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
@@ -54,11 +61,12 @@ MATCH void func_801EEE30(void) {
 MATCH void func_801EEE94(void) {
     Callback handlers[2];
 
-    handlers[0] = func_801EEEE0;
+    handlers[0] = BMagic_OvumChildRun;
     handlers[SELF(PartyMember)->header.mode]();
 }
 
-MATCH void func_801EEEE0(void) {
+/* func_801EEEE0 */
+MATCH void BMagic_OvumChildRun(void) {
     StepRoutines3 handlers = D_801EEC10;
 
     g_Scripts = BATTLE_SCRIPT_TABLE;
@@ -69,7 +77,8 @@ MATCH void func_801EEEE0(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-MATCH void func_801EEF84(void) {
+/* func_801EEF84 */
+MATCH void BMagic_OvumChildStart(void) {
     PartyMember* work;
     s32          cue;
     u8           timer;

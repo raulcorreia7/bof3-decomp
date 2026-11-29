@@ -9,7 +9,7 @@ MATCH void func_801F4B0C(void) {
         g_ScriptState->steps   = (((D_801F6B3C[target] << 16) | 0x8000) - SELF(Actor)->pos.x.fixed) >> 15;
         if (g_ScriptState->steps != 0) {
             Area_MoveActorRoute(g_ScriptState, SELF(Actor)->direction);
-            SELF(Actor)->vz = 0;
+            SELF(Actor)->vel.z = 0;
         }
         SELF(Actor)->unk_04 = 0;
     }

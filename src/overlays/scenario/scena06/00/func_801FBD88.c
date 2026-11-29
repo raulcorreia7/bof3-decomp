@@ -17,10 +17,7 @@ MATCH void func_801FBD88(void) {
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            g_ScriptVars[0] = 0;
-            g_ScriptVars[1] = 0;
-            g_ScriptVars[2] = 0;
-            g_ScriptVars[3] = 0;
+            SCRIPT_VARS_CLEAR_ALL();
             Game_ClearScriptActive();
             g_ScenarioState.step     = 0;
             g_ScenarioState.state_04 = 0;

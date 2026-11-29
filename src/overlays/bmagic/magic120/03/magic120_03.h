@@ -28,7 +28,7 @@ typedef enum BMagicWhelpBreathActor {
 extern Callback g_BMagicWhelpBreathStreamStepRoutines[];
 
 /* D_801F0CE4: the offset of each of the three rows of puffs from an enemy, in 16.16. */
-extern Pos3 g_BMagicWhelpBreathPuffOffsets[];
+extern Vec3S32 g_BMagicWhelpBreathPuffOffsets[];
 
 /* D_801F0D08: the phase of the shade wedge for each facing, in 1/64 turn. */
 extern u8 g_BMagicWhelpBreathShadePhases[];

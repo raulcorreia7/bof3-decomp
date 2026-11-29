@@ -8,7 +8,8 @@
 #include "slus/functions.h"
 #include "slus/part.h"
 
-void       func_801F0488(ScenePart* part_list, s32 x, s32 y);
+/* func_801F0488 */
+void       BMagic_QuakeMapCellDrawSpinQuads(ScenePart* part_list, s32 x, s32 y);
 /* D_1F800034 read unsigned: the screen x and y RotTransPers writes. */
 extern u16 D_1F800034_U16[2];
 
@@ -26,7 +27,7 @@ extern s8 D_801F0C94[8];
 /* Per facing pair (D_801F0CBC >> 1): the divisor of the rise at each step from the target cell. */
 extern u8 D_801F0C9C[2][15];
 
-/* The caster's facing, the flag func_801EEC80 raises for encounters 0x1C, 0x23, 0x2F and 0x34, and the
+/* The caster's facing, the flag BMagic_QuakeStart raises for encounters 0x1C, 0x23, 0x2F and 0x34, and the
  * target cell the effect starts from. */
 extern u8  D_801F0CBC;
 extern u8  D_801F0CC0;

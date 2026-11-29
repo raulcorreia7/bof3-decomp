@@ -17,7 +17,7 @@ MATCH void func_801EEF24(void) {
     SYS_DISPATCH_BYTE(D_801EF9C4, g_BMagicOrbit->header.step);
     if (g_BMagicOrbit->header.flags != 0 && g_BMagicOrbit->header.step != 0) {
         Effect_SetOrbitModelMatrix();
-        func_801EF5F4();
+        BMagic_DeathDrawSpark();
         PopMatrix();
     }
 }

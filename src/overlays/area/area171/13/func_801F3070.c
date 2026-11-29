@@ -62,7 +62,7 @@ MATCH void func_801F3070(s32 sample_ground) {
         xy2 = &prim->x2;
         xy3 = &prim->x3;
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], xy0, xy1, xy2, xy3, &depth, &flag);
-        Area_ApplyTileToQuad((SELF(Actor)->vx | (0x169 << 16)) | (0x130 - i), prim, 1);
+        Area_ApplyTileToQuad((SELF(Actor)->vel.x | (0x169 << 16)) | (0x130 - i), prim, 1);
         GFX_AddPrim(GFX_LAYER_FIELD_SCENE, sizeof(POLY_FT4));
     }
 }

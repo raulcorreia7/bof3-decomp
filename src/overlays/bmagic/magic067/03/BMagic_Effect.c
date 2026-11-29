@@ -4,7 +4,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC24(void) {
+/* func_801EEC24 */
+MATCH void BMagic_ChillTask(void) {
     StepRoutines5 handlers;
 
     handlers = D_801EEC04;
@@ -12,7 +13,8 @@ MATCH void func_801EEC24(void) {
 }
 
 /* Starts the spell's effects and prepares the palette. */
-MATCH void func_801EEC94(void) {
+/* func_801EEC94 */
+MATCH void BMagic_ChillStart(void) {
     BattleWorkImage* image;
     u32              effect_offset;
     void*            effect_slots;
@@ -74,7 +76,8 @@ MATCH void func_801EEC94(void) {
 
 #include "overlays/bmagic/shared/Effect_CountDownTimerCallSelector.h"
 
-MATCH void func_801EEFA4(void) {
+/* func_801EEFA4 */
+MATCH void BMagic_ChillWaitChildren(void) {
     if (SELF(PartyMember)->param.phase == 0) {
         Battle_MarkDamaged(g_Battle.target_selector);
         SELF(PartyMember)->unk_09 = 0x1E;
@@ -82,7 +85,8 @@ MATCH void func_801EEFA4(void) {
     }
 }
 
-MATCH void func_801EF010(void) {
+/* func_801EF010 */
+MATCH void BMagic_ChillSpawnMarks(void) {
     u8 slot;
     u8 count;
     u8 battler;
@@ -139,7 +143,8 @@ MATCH void func_801EF314(void) {
     }
 }
 
-MATCH void func_801EF38C(void) {
+/* func_801EF38C */
+MATCH void BMagic_ChillRayStart(void) {
     PartyMember* work;
 
     func_800AFD9C();
@@ -157,7 +162,8 @@ MATCH void func_801EF38C(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF44C(void) {
+/* func_801EF44C */
+MATCH void BMagic_ChillRayGrow(void) {
     s32 count;
     u8  count_next;
 
@@ -263,7 +269,7 @@ MATCH void func_801EF79C(void) {
 MATCH void func_801EFF24(void) {
     D_801F04D8[SELF(PartyMember)->header.step]();
     if (SELF(PartyMember)->header.flags != 0) {
-        func_801F00C4();
+        BMagic_ChillFlashDraw();
     }
 }
 
@@ -275,7 +281,8 @@ MATCH void func_801EFF24(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
 
-MATCH void func_801F00C4(void) {
+/* func_801F00C4 */
+MATCH void BMagic_ChillFlashDraw(void) {
     POLY_G4* prim;
 
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_FOREGROUND, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
@@ -310,7 +317,8 @@ MATCH void func_801F038C(void) {
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
 }
 
-MATCH void func_801F03EC(void) {
+/* func_801F03EC */
+MATCH void BMagic_ChillEnemyStart(void) {
     SELF(PartyMember)->param.phase = 0;
     SELF(PartyMember)->unk_09      = 0;
     Script_Select(3);

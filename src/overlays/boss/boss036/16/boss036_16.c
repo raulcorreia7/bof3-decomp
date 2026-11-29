@@ -50,7 +50,7 @@ MATCH void func_800C1A54(void) {
 MATCH void func_800C1A98(void) {
     Actor* work = SELF(Actor);
 
-    work->pos.x.fixed -= work->vx;
+    work->pos.x.fixed -= work->vel.x;
     if (work->pos.x.fixed == work->unk_18) {
         work->header.step++;
     }

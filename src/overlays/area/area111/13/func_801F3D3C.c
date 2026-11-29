@@ -23,6 +23,8 @@ MATCH void func_801F3D3C(void) {
     if (g_ScriptState->move_mode != 0) {
         frames             = 32;
         SELF(Actor)->timer = 32;
-        setVector(SELF(Actor), dx / frames, dy / frames, dz / frames);
+        SELF(Actor)->vel.x = dx / frames;
+        SELF(Actor)->vel.y = dy / frames;
+        SELF(Actor)->vel.z = dz / frames;
     }
 }

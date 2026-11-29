@@ -19,9 +19,9 @@ MATCH void func_801F40D0(s32 unused) {
             shade            = speed / 0x300;
             slot->tail_shade = shade;
             slot->head_shade = shade;
-            slot->tail.vx    = SELF(Actor)->pos.x.fixed + ((speed * rcos(angle)) >> 12);
+            slot->tail.vx    = SELF(Actor)->pos.x.fixed + FIXED_MUL(speed, rcos(angle));
             slot->head.vx    = slot->tail.vx;
-            slot->tail.vy    = SELF(Actor)->pos.y.fixed + ((speed * rsin(angle)) >> 12);
+            slot->tail.vy    = SELF(Actor)->pos.y.fixed + FIXED_MUL(speed, rsin(angle));
             slot->head.vy    = slot->tail.vy;
             slot->tail.vz    = SELF(Actor)->pos.z.fixed;
             slot->head.vz    = slot->tail.vz;

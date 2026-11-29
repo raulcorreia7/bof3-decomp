@@ -24,14 +24,16 @@ ASSERT_SIZE(ScenarioCallbacks, 0x40);
 /* Declared here for the handlers below; defined at its address after them. */
 static ScenarioCallbacks D_801F8538;
 
-MATCH void func_801F6C90(void) {
+/* func_801F6C90 */
+MATCH void Scene_RunFrame(void) {
     s8 mode;
 
     mode = D_80146872;
     D_801F8538.callbacks[SCN_MODE_HANDLER_FIRST + mode]();
 }
 
-MATCH void func_801F6CCC(void) {
+/* func_801F6CCC */
+MATCH void Scene_ModeStart(void) {
     u16 flags;
 
     Scene_RunScenario(0u);
@@ -722,15 +724,15 @@ MATCH void Scene_RestorePalette(void) {
 MATCH void func_801F8530(void) {
 }
 
-/* 16 handlers at 0x801F8538. func_801F6C90 and func_801F7144 select from
+/* 16 handlers at 0x801F8538. Scene_RunFrame and func_801F7144 select from
  * entries 5 and 8; func_801F8358 calls entries 13-15 as (record, state). */
 static ScenarioCallbacks D_801F8538 = {{
-    func_801F6C90,
+    Scene_RunFrame,
     (Callback)func_801F8358,
     (Callback)func_801F83A0,
     (Callback)func_801F83A8,
     0,
-    func_801F6CCC,
+    Scene_ModeStart,
     func_801F6D90,
     func_801F7144,
     func_801F7180,

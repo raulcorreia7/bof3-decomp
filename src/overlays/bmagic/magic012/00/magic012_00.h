@@ -8,6 +8,7 @@
 /* func_800AF3A0 */
 void Battle_StepRangeToward(VECTOR pos, s16 step);
 void func_801EEEAC(void);
-void func_801EF79C(u8 unused, s32 semi);
+/* func_801EF79C */
+void BMagic_BlitzBoltDraw(u8 unused, s32 semi);
 
 #endif

@@ -20,7 +20,7 @@ MATCH void func_801F82D8(s32 slot) {
     work                    = SELF(Actor);
     work->tint.bytes.rgb.r  = 0;
     other                   = SELF(Actor);
-    work->vz                = 0;
+    work->vel.z             = 0;
     work->gravity           = -8;
     other->tint.bytes.rgb.g = 0;
 

@@ -4,11 +4,15 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC04(void) {
-    ACTOR_RUN_MODE_HANDLER(func_801EEC5C, func_801EED38);
+void BMagic_DrainStart(void);
+
+/* func_801EEC04 */
+MATCH void BMagic_DrainTask(void) {
+    ACTOR_RUN_MODE_HANDLER(BMagic_DrainStart, func_801EED38);
 }
 
-MATCH void func_801EEC5C(void) {
+/* func_801EEC5C */
+MATCH void BMagic_DrainStart(void) {
     u8           i;
     u32          slot;
     PartyMember* work;

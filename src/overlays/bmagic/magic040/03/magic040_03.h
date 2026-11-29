@@ -10,8 +10,10 @@ extern Pos2          D_801EFC74[][2];
 extern Pos2          D_801EFCCC[][2];
 extern u8            D_801EFD24[];
 
-void func_801EF430(void* task);
+/* func_801EF430 */
+void BMagic_EnlightenAnchorToActor(void* task);
 void BMagic_DrawShrinkingRing(void);
-void func_801EF600(u8 start, u16 radius);
+/* func_801EF600 */
+void BMagic_EnlightenRaysDrawLines(u8 start, u16 radius);
 
 #endif

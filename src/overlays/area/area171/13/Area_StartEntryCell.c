@@ -23,7 +23,7 @@ MATCH void Area_StartEntryCell(void) {
     cell                     = SELF(Actor);
     cell->pos.z.part.integer = z - *point;
     cell->unk_32             = *point;
-    cell->vx                 = (s32)(AREA_PAYLOAD_FIELD(D_801F3F5C, u8, 0x1C, entry) << 24);
+    cell->vel.x              = (s32)(AREA_PAYLOAD_FIELD(D_801F3F5C, u8, 0x1C, entry) << 24);
     cell->header.step += 1;
     cell->screen_y = 0;
 

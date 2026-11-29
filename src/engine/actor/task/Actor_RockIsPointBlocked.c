@@ -19,7 +19,7 @@ MATCH s32 Actor_RockIsPointBlocked(s32 x, s32 y) {
     if (Actor_RockIsCellBlocked(xh, yh) & BYTE_MASK) {
         return 1;
     }
-    if (SELF(Actor)->vx != 0) {
+    if (SELF(Actor)->vel.x != 0) {
         if ((x & HALF_MASK) == 0) {
             goto fail;
         }
@@ -30,7 +30,7 @@ MATCH s32 Actor_RockIsPointBlocked(s32 x, s32 y) {
                 return 1;
             }
         }
-        if (SELF(Actor)->vx <= 0) {
+        if (SELF(Actor)->vel.x <= 0) {
             goto fail;
         }
         next_x = (s16)(FIX_INT(x) + 1);
@@ -46,7 +46,7 @@ MATCH s32 Actor_RockIsPointBlocked(s32 x, s32 y) {
                 return 1;
             }
         }
-        if (SELF(Actor)->vy <= 0) {
+        if (SELF(Actor)->vel.y <= 0) {
             goto fail;
         }
         next_x = FIX_INT(x);

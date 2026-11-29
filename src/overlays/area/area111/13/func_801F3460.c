@@ -34,7 +34,7 @@ done:
     if (offset != 0) {
         g_ScriptState->steps = offset + 1;
     }
-    SELF(Actor)->vz = 0;
+    SELF(Actor)->vel.z = 0;
     func_801F4604(x, y, 0);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
 }

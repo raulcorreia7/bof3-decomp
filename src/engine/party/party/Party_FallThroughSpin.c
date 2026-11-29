@@ -9,9 +9,9 @@ MATCH void Party_FallThroughSpin(void) {
 
     work            = SELF(Actor);
     work->direction = (work->direction + 1) & 0x7;
-    adjustment      = work->vz - 8;
+    adjustment      = work->vel.z - 8;
     COORD_INT(work->pos.z) += adjustment;
-    work->vz = adjustment;
+    work->vel.z = adjustment;
     Script_Request(SELF(Actor)->direction);
     distance = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     if (distance - (s16)COORD_INT(SELF(Actor)->pos.z) >= 257) {

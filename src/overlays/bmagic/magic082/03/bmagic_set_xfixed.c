@@ -4,7 +4,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F00DC(void) {
+/* func_801F00DC */
+MATCH void BMagic_SteroidsSpikeSpin(void) {
     s32 value;
     s32 value2;
     u8  value3;
@@ -16,7 +17,7 @@ MATCH void func_801F00DC(void) {
         value2 = RANDOM_MASK(3) | 0x18;
     }
     BMagic_SetXFixed(value2);
-    BMAGIC_DRAW_IN_ACTOR_MATRIX(func_801F03E0);
+    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_SteroidsSpikeDraw);
     if (SELF(PartyMember)->unk_0C < 4) {
         value                     = SELF(PartyMember)->unk_10 + 1;
         SELF(PartyMember)->unk_10 = value;
@@ -40,14 +41,15 @@ MATCH void func_801F00DC(void) {
     }
 }
 
-MATCH void func_801F0260(void) {
+/* func_801F0260 */
+MATCH void BMagic_SteroidsSpikeOrbit(void) {
     s16* angle;
     u16  phase;
     u8   count;
 
     Battle_ProjectRange();
     BMagic_SetXFixed(RANDOM_MASK(3) | 0x20);
-    BMAGIC_DRAW_IN_ACTOR_MATRIX(func_801F03E0);
+    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_SteroidsSpikeDraw);
     SELF(PartyMember)->unk_10 += 4;
     SELF(PartyMember)->unk_09 += SELF(PartyMember)->unk_0C;
     phase                           = SELF(PartyMember)->param.unk_0B + 2;
@@ -68,7 +70,8 @@ MATCH void func_801F0260(void) {
 
 /* Draw the magic082 shell as two fans of four flat triangles, one above and one below the
  * effect, each shaded from its colour table and linked into the map cell by depth. */
-MATCH void func_801F03E0(void) {
+/* func_801F03E0 */
+MATCH void BMagic_SteroidsSpikeDraw(void) {
     POLY_G3* prim;
     u8*      base;
     long     depth;

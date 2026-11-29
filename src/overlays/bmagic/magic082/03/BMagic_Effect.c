@@ -6,7 +6,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/Effect_DispatchMode.h"
 
-MATCH void func_801EEC94(void) {
+/* func_801EEC94 */
+MATCH void BMagic_SteroidsStart(void) {
     u8           i;
     u8           slot;
     PartyMember* actor;
@@ -16,7 +17,7 @@ MATCH void func_801EEC94(void) {
     actor                     = g_Battle.selected_actor;
     SELF(PartyMember)->facing = actor->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &actor->pos);
-    SELF(PartyMember)->unk_04       = func_801EF3A0();
+    SELF(PartyMember)->unk_04       = BMagic_SteroidsPickVariant();
     SELF(PartyMember)->param.unk_0B = 0;
     SELF(PartyMember)->unk_09       = 16;
     SELF(PartyMember)->header.mode += 1;
@@ -70,7 +71,8 @@ MATCH void Effect_NextStep(void) {
     BMagic_AdvanceEffectStep(2);
 }
 
-MATCH void func_801EF10C(void) {
+/* func_801EF10C */
+MATCH void BMagic_SteroidsFade(void) {
     u8  timer;
     u32 slot;
 
@@ -103,7 +105,8 @@ MATCH void func_801EF10C(void) {
 
 #include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
 
-MATCH s32 func_801EF3A0(void) {
+/* func_801EF3A0 */
+MATCH s32 BMagic_SteroidsPickVariant(void) {
     s32 result;
 
     if (LOBU(g_Battle.action_type) == BATTLE_ACTION_ABILITY) {
@@ -158,8 +161,8 @@ MATCH void func_801EF5B0(void) {
     SYS_DISPATCH_BYTE(D_801F0D1C, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrix();
-        func_801EFA00();
-        func_801EF720();
+        BMagic_SteroidsRingDrawBand();
+        BMagic_SteroidsRingDrawDisc();
         PopMatrix();
     }
 }
@@ -172,7 +175,8 @@ MATCH void func_801EF5B0(void) {
 
 /* Draw the magic082 disc as a fan of sixteen shaded triangles, grey at the centre and tinted
  * at the rim by the colour row the effect picks, both scaled by the effect timer byte. */
-MATCH void func_801EF720(void) {
+/* func_801EF720 */
+MATCH void BMagic_SteroidsRingDrawDisc(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;
@@ -214,7 +218,8 @@ MATCH void func_801EF720(void) {
 
 /* Draw the magic082 ring as sixteen shaded quads between two radii, tinted at the inner edge
  * by the second colour table and dark at the outer one. */
-MATCH void func_801EFA00(void) {
+/* func_801EFA00 */
+MATCH void BMagic_SteroidsRingDrawBand(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;

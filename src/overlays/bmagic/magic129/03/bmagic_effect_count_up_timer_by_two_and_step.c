@@ -14,7 +14,8 @@ MATCH void func_801EEFC4(void) {
 
 /* Aim the holocaust shot: project the target and the casting enemy to the screen and step
  * from the caster towards the target over 16 frames. */
-MATCH void func_801EF058(void) {
+/* func_801EF058 */
+MATCH void BMagic_HolocaustBeamAim(void) {
     u8 count;
 
     count                     = SELF(PartyMember)->unk_09 - 1;
@@ -311,8 +312,8 @@ MATCH void func_801F030C(void) {
     s32      b;
     u8       i;
 
-    g_ScratchPadVectors[0].vx = SELF(PartyMember)->screen_x.value + ((rsin(0) * 32) >> 12);
-    g_ScratchPadVectors[0].vy = SELF(PartyMember)->screen_y.value + ((rcos(0) * 32) >> 12);
+    g_ScratchPadVectors[0].vx = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(0), 32);
+    g_ScratchPadVectors[0].vy = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(0), 32);
     r                         = (s8)SELF(PartyMember)->unk_5D * SELF(PartyMember)->timer;
     g                         = (s8)SELF(PartyMember)->unk_5E * SELF(PartyMember)->timer;
     b                         = (s8)SELF(PartyMember)->unk_5F * SELF(PartyMember)->timer;
@@ -323,8 +324,8 @@ MATCH void func_801F030C(void) {
         prim = (POLY_G3*)g_GfxPrimCursor;
         SetPolyG3(prim);
         SetSemiTrans(prim, 1);
-        setXY3(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, edge->vx, edge->vy, edge->vx = SELF(PartyMember)->screen_x.value + ((rsin(i << 9) * radius) >> 12),
-               edge->vy = SELF(PartyMember)->screen_y.value + ((rcos(i << 9) * radius) >> 12));
+        setXY3(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, edge->vx, edge->vy, edge->vx = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), radius),
+               edge->vy = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), radius));
         setRGB0(prim, r, g, b);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, 1, 1, 1);

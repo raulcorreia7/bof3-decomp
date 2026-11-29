@@ -9,12 +9,12 @@
 /* The line record func_801F88FC draws at +0x0C of the task row: the radius and the two angles of
  * its direction, a scale and a colour multiplier for each end. */
 typedef struct Scena03Line {
-    s16       radius;      /* +0x00 */
-    s16       yaw;         /* +0x02 */
-    s16       pitch;       /* +0x04 */
-    s16       start_scale; /* +0x06 */
-    s16       end_scale;   /* +0x08 */
-    ColorRGB8 color;       /* +0x0A */
+    s16   radius;      /* +0x00 */
+    s16   yaw;         /* +0x02 */
+    s16   pitch;       /* +0x04 */
+    s16   start_scale; /* +0x06 */
+    s16   end_scale;   /* +0x08 */
+    RGBU8 color;       /* +0x0A */
 } Scena03Line;
 
 ASSERT_OFFSET(Scena03Line, start_scale, 0x06);
@@ -31,12 +31,12 @@ ASSERT_OFFSET(Scena03Work, line, 0x0C);
 ASSERT_SIZE(Scena03Work, 0x1A);
 
 typedef struct Scena03Quad {
-    Pos3   pos;        /* +0x00 centre */
-    VECTOR corner[4];  /* +0x0C the centre plus a rotated offset, placed by func_801F7FFC */
-    s16    angle;      /* +0x4C offset direction */
-    s16    rotation_y; /* +0x4E */
-    s16    rotation_z; /* +0x50 */
-    s16    length;     /* +0x52 offset length */
+    Vec3S32 pos;        /* +0x00 centre */
+    VECTOR  corner[4];  /* +0x0C the centre plus a rotated offset, placed by func_801F7FFC */
+    s16     angle;      /* +0x4C offset direction */
+    s16     rotation_y; /* +0x4E */
+    s16     rotation_z; /* +0x50 */
+    s16     length;     /* +0x52 offset length */
 } Scena03Quad;
 
 ASSERT_OFFSET(Scena03Quad, pos, 0x00);
@@ -108,7 +108,7 @@ void func_801F88FC(Scena03Line* line);
 
 void func_801F7FFC(Scena03Quad* quad);
 
-/* The area probes func_801FC704 dispatches to: each tests the entry coordinates against the cells
+/* The area probes Scene_Scenario3TestStepTrigger dispatches to: each tests the entry coordinates against the cells
  * of its area. */
 s32 func_801FC7EC(s32 entry_x, s32 entry_y);
 s32 func_801FC8AC(s32 entry_x, s32 entry_y);

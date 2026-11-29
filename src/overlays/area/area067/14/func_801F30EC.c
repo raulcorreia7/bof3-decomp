@@ -4,7 +4,7 @@ MATCH void func_801F30EC(void) {
     AreaRippleQuad* quad;
     u8              timer;
 
-    quad = (AreaRippleQuad*)&SELF(Actor)->vx;
+    quad = (AreaRippleQuad*)&SELF(Actor)->vel.x;
     func_801F3AD8(quad);
     quad->height += 2;
     quad->y -= quad->height;

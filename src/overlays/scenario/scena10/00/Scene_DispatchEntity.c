@@ -284,7 +284,8 @@ MATCH void func_801F7DDC(void) {
     Area_AddActor();
 }
 
-MATCH void func_801F7F50(void) {
+/* func_801F7F50 */
+MATCH void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(D_801FE8F4, D_80146872);
 }
 
@@ -292,7 +293,8 @@ MATCH void func_801F7F8C(void) {
     D_80146872 = 1;
 }
 
-MATCH void func_801F7FA0(void) {
+/* func_801F7FA0 */
+MATCH void Scene_ModeEnterArea(void) {
     s32 actor_index;
     u16 updated_flags;
     u8  slot;

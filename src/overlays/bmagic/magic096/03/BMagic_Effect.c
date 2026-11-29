@@ -6,7 +6,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-MATCH void func_801EEC84(void) {
+/* func_801EEC84 */
+MATCH void BMagic_BlizzardStart(void) {
     u16* dst;
     u16* src;
     u32  i;
@@ -57,10 +58,10 @@ MATCH void func_801EEEE4(void) {
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         func_801EF43C();
-        func_801EF4FC();
+        BMagic_BlizzardShardDrawCrystal();
         PopMatrix();
         Effect_SetActorMatrix();
-        func_801EFB3C();
+        BMagic_BlizzardShardDrawFan();
         BMagic_DrawGlowRing();
         PopMatrix();
     }
@@ -132,7 +133,8 @@ MATCH void func_801EEFB8(void) {
     }
 }
 
-MATCH void func_801EF2CC(void) {
+/* func_801EF2CC */
+MATCH void BMagic_BlizzardShardGrow(void) {
     SELF(PartyMember)->unk_09 += 2;
     SELF(PartyMember)->timer += 2;
     if (SELF(PartyMember)->unk_09 == D_801F0488[SELF(PartyMember)->unk_04]) {
@@ -157,7 +159,8 @@ MATCH void func_801EF43C(void) {
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 
-MATCH void func_801EF4FC(void) {
+/* func_801EF4FC */
+MATCH void BMagic_BlizzardShardDrawCrystal(void) {
     POLY_FT3* tri;
     POLY_FT4* quad;
     long      depth;
@@ -221,7 +224,8 @@ MATCH void func_801EF4FC(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
-MATCH void func_801EFB3C(void) {
+/* func_801EFB3C */
+MATCH void BMagic_BlizzardShardDrawFan(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;

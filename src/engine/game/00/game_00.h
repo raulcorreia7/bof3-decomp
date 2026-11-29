@@ -360,8 +360,8 @@ extern u8                D_8014691C[ENTITY_MAX][ACTOR_SIZE]; /* 0x8014691C */
 /* D_80147A58 */
 extern u16               D_801481D8;
 extern u16               D_801481E0;
-extern Pos3              D_801481E8; /* scene angle, 16.16 fixed point */
-extern Pos3              D_801481F8; /* per-frame step of D_801481E8 */
+extern Vec3S32           D_801481E8; /* scene angle, 16.16 fixed point */
+extern Vec3S32           D_801481F8; /* per-frame step of D_801481E8 */
 extern s16               D_8014820C; /* 0x8014820C */
 extern const BGMTrack    g_BGMTracks[BGM_TRACK_COUNT];
 extern s8                D_80148654;         /* 0x80148654 */
@@ -1247,5 +1247,8 @@ void func_801B690C(void);
 s32 func_801BA278(u8 cell0, u8 cell1, u8 cell2, u8 cell3, u8 cell4);
 
 void func_801BBCCC(s16 from_x, s16 from_y, s16 to_x, s16 to_y);
+
+/* The blocked-cell probe, called through the retail caller's signature. */
+#define AREA_CELL_BLOCKED(x, y) ((u8 (*)(s32, s32))Area_CellIsBlocked)((x), (y))
 
 #endif

@@ -20,9 +20,9 @@ MATCH void func_801D339C(void) {
     other->counter_48   = 0;
 
     SELF(FishingState)->state_29 = 2;
-    SELF(FishingState)->tint_5D  = 0;
-    SELF(FishingState)->tint_5E  = 0;
-    SELF(FishingState)->tint_5F  = 0;
+    SELF(FishingState)->tint.r   = 0;
+    SELF(FishingState)->tint.g   = 0;
+    SELF(FishingState)->tint.b   = 0;
     SELF(FishingState)->state_2A = 0;
 
     Script_Select(SELF(FishingState)->cue_index);

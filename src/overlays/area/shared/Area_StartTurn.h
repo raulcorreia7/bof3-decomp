@@ -19,10 +19,10 @@ MATCH u8 Area_StartTurn(s32 direction, s32 previous) {
     }
     if (current != target) {
         if (target < current) {
-            SELF(Actor)->vz        = -0x40;
+            SELF(Actor)->vel.z     = -0x40;
             SELF(Actor)->direction = SELF(Actor)->direction - 1;
         } else {
-            SELF(Actor)->vz        = 0x40;
+            SELF(Actor)->vel.z     = 0x40;
             SELF(Actor)->direction = SELF(Actor)->direction + 1;
         }
         SELF(Actor)->direction &= 7;

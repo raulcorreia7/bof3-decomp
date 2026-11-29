@@ -4,7 +4,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC18(void) {
+/* func_801EEC18 */
+MATCH void BMagic_IceblastTask(void) {
     Callback handlers[5];
 
     memcpy(handlers, D_801EEC04, sizeof(handlers));
@@ -13,7 +14,8 @@ MATCH void func_801EEC18(void) {
     PopMatrix();
 }
 
-MATCH void func_801EEC9C(void) {
+/* func_801EEC9C */
+MATCH void BMagic_IceblastStart(void) {
     PartyMember* actor;
     s8*          jitter;
     u8           slot;
@@ -51,12 +53,13 @@ MATCH void func_801EEC9C(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-MATCH void func_801EEE60(void) {
+/* func_801EEE60 */
+MATCH void BMagic_IceblastChill(void) {
     u32          slot;
     PartyMember* battler;
     s32          timer;
 
-    func_801EFDDC();
+    BMagic_IceblastDrawDisc();
     if (SELF(PartyMember)->timer == 12) {
         slot = LOBU(g_Battle.target_selector);
         if (slot < BATTLE_PARTY_CHARACTERS_COUNT) {
@@ -75,12 +78,13 @@ MATCH void func_801EEE60(void) {
     }
 }
 
-MATCH void func_801EEF64(void) {
+/* func_801EEF64 */
+MATCH void BMagic_IceblastRise(void) {
     u8 counter;
 
-    func_801EF1FC();
-    func_801EF804();
-    func_801EFDDC();
+    BMagic_IceblastDrawSpires();
+    BMagic_IceblastDrawSpiresInner();
+    BMagic_IceblastDrawDisc();
     counter                   = SELF(PartyMember)->unk_09 + 1;
     SELF(PartyMember)->unk_09 = counter;
     if ((counter & BYTE_MASK) == 0x40) {
@@ -91,12 +95,13 @@ MATCH void func_801EEF64(void) {
     }
 }
 
-MATCH void func_801EEFFC(void) {
+/* func_801EEFFC */
+MATCH void BMagic_IceblastSink(void) {
     u8 timer;
 
-    func_801EF1FC();
-    func_801EF804();
-    func_801EFDDC();
+    BMagic_IceblastDrawSpires();
+    BMagic_IceblastDrawSpiresInner();
+    BMagic_IceblastDrawDisc();
     timer                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = timer;
     if (timer == 0) {
@@ -104,13 +109,14 @@ MATCH void func_801EEFFC(void) {
     }
 }
 
-MATCH void func_801EF070(void) {
+/* func_801EF070 */
+MATCH void BMagic_IceblastEnd(void) {
     u8           timer;
     u32          slot;
     u8*          selector;
     PartyMember* battler;
 
-    func_801EFDDC();
+    BMagic_IceblastDrawDisc();
     timer                    = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer = timer;
     if (timer == 0) {
@@ -124,7 +130,8 @@ MATCH void func_801EF070(void) {
  * turn: row r runs from radius 0x100 - 41r (plus the row table) at z -(72r + table) to the next row,
  * the last row closing to the centre. A quad lights once unk_09 passes 7r, 6 shades per step up to
  * 0x30, alternating its lit edge between odd and even steps. */
-MATCH void func_801EF1FC(void) {
+/* func_801EF1FC */
+MATCH void BMagic_IceblastDrawSpires(void) {
     LINE_G4* prim;
     long     depth;
     long     flag;
@@ -201,10 +208,11 @@ MATCH void func_801EF1FC(void) {
     }
 }
 
-/* Draws the same six-row ring as func_801EF1FC with semi-transparent gouraud quads: a quad lights
+/* Draws the same six-row ring as BMagic_IceblastDrawSpires with semi-transparent gouraud quads: a quad lights
  * once unk_09 passes 8r and its row-r edge brightens 48 shades per frame up to 0xC0 for four frames,
  * then its edge on row r + 1 does the same. */
-MATCH void func_801EF804(void) {
+/* func_801EF804 */
+MATCH void BMagic_IceblastDrawSpiresInner(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;
@@ -286,7 +294,8 @@ MATCH void func_801EF804(void) {
     }
 }
 
-MATCH void func_801EFDDC(void) {
+/* func_801EFDDC */
+MATCH void BMagic_IceblastDrawDisc(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;
@@ -335,10 +344,11 @@ MATCH void func_801F0070(void) {
     }
 }
 
-MATCH void func_801F00D8(void) {
+/* func_801F00D8 */
+MATCH void BMagic_IceblastIceShardRun(void) {
     u8 count;
 
-    func_801F012C();
+    BMagic_IceblastIceShardDraw();
     count                     = SELF(PartyMember)->unk_09 + 1;
     SELF(PartyMember)->unk_09 = count;
     if ((count & BYTE_MASK) == 0x20) {
@@ -351,7 +361,8 @@ MATCH void func_801F00D8(void) {
  * timer is 0, and its z is lowered by 72 per row; each triangle turns and shrinks with unk_09 while
  * its z rises by 4 per unk_09, and once z passes 0 it is clamped there and the timer takes unk_09.
  * The blue is random. */
-MATCH void func_801F012C(void) {
+/* func_801F012C */
+MATCH void BMagic_IceblastIceShardDraw(void) {
     POLY_F3* prim;
     SVECTOR  center;
     long     depth;

@@ -42,9 +42,9 @@ MATCH void func_801D0F5C(void) {
         SELF(FishingState)->saved_index = SELF(FishingState)->saved_value_27;
         SELF(FishingState)->flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
         SELF(FishingState)->saved_value_27 = 0x7B;
-        SELF(FishingState)->tint_5D        = -0x80;
-        SELF(FishingState)->tint_5E        = -0x80;
-        SELF(FishingState)->tint_5F        = -0x80;
+        SELF(FishingState)->tint.r         = -0x80;
+        SELF(FishingState)->tint.g         = -0x80;
+        SELF(FishingState)->tint.b         = -0x80;
         SELF(FishingState)->sub_index      = (SELF(FishingState)->sub_index + 1);
     }
 }

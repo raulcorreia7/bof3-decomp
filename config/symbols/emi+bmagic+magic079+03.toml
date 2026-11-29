@@ -4,9 +4,20 @@ Battle_AllocEffect = { addr = 0x801E590C, alias = true, source = "Claims a free 
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
+BMagic_DrainTask = { addr = 0x801EEC04, type = "func", source = "Drain effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_DrainStart = { addr = 0x801EEC5C, type = "func", source = "Drain effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EED38, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic079 (Drain)." }
 BMagic_DispatchEffectMode = { addr = 0x801EED98, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic079." }
+BMagic_DrainOrbATask = { addr = 0x801EEDDC, type = "func", source = "Drain effect routine: orb a task. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_DrainOrbAPlace = { addr = 0x801EEE64, type = "func", source = "Drain effect routine: orb a place. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_DrainOrbARun = { addr = 0x801EEF34, type = "func", source = "Drain effect routine: orb a run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_DrainOrbASignal = { addr = 0x801EEFB8, type = "func", source = "Drain effect routine: orb a signal. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_DrainOrbBDrop = { addr = 0x801EF1DC, type = "func", source = "Drain effect routine: orb b drop. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_DrainOrbBRun = { addr = 0x801EF23C, type = "func", source = "Drain effect routine: orb b run. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_SetActorMatrix = { addr = 0x801EF3A8, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic079 (Drain)." }
+BMagic_DrainOrbDraw = { addr = 0x801EF458, type = "func", source = "Drain effect routine: orb draw. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_DrainOrbCPlace = { addr = 0x801EFC74, type = "func", source = "Drain effect routine: orb c place. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_CountUpAndStep = { addr = 0x801EFCDC, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 16 in magic079 (Drain)." }
 Effect_CountUpAndStep_801EFF08 = { addr = 0x801EFF08, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 16 in magic079 (Drain)." }
+BMagic_DrainOrbDrawDisc = { addr = 0x801F002C, type = "func", source = "Drain effect routine: orb draw disc. Role read from the body, with the port's routine at the same address as evidence." }
 g_BMagicEffectModeRoutines = { addr = 0x801F02A4, source = "Handlers of magic079 (Drain), run by header.mode (byte 0x01)." }

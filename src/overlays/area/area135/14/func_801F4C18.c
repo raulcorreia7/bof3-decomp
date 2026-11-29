@@ -12,6 +12,6 @@ MATCH void func_801F4C18(void) {
     Area_MoveActorRoute(g_ScriptState, SELF(Actor)->direction);
     work = SELF(Actor);
     work->unk_04 += 1;
-    work->vz = 0;
+    work->vel.z = 0;
     g_ScriptState->cursor -= 2;
 }

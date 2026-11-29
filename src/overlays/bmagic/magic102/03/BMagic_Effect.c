@@ -12,7 +12,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
  * field actor and actor slot stores its height over the ground, the parts of the
  * cells around the target take the 0x28..0x2B commands this overlay draws, and the
  * effect clears its grid and queues the selection sound. */
-MATCH void func_801EEC80(void) {
+/* func_801EEC80 */
+MATCH void BMagic_QuakeStart(void) {
     ScenePart* part;
     ScenePart* end;
     u16*       run;
@@ -113,7 +114,8 @@ MATCH void func_801EEC80(void) {
 
 /* Counts this effect's steps; at the tick limit it re-arms the counter, steps
  * the magic, and flips the area camera's vertical offset with the frame parity. */
-MATCH void func_801EF218(void) {
+/* func_801EF218 */
+MATCH void BMagic_QuakeRumble(void) {
     PartyMember* work;
     u8           tick;
 
@@ -132,7 +134,8 @@ MATCH void func_801EF218(void) {
  * map cells in front of the caster from the target cell (scaled down by D_801F0C9C) and to D_801F0CCC, then every
  * party member or enemy, field actor and type-0x17 actor slot is set back on the ground at its stored height.
  * Shakes the camera, and advances header.mode once D_801F0CCC is all zero and unk_09 has reached 0x5B. */
-MATCH void func_801EF2B8(void) {
+/* func_801EF2B8 */
+MATCH void BMagic_QuakeHeave(void) {
     s32 i;
     s32 j;
     s32 rise;
@@ -217,7 +220,8 @@ MATCH void func_801EF2B8(void) {
 }
 
 /* The effect's end: the cells around the target get back the commands the start replaced with 0x28..0x2B. */
-MATCH void func_801EFD7C(void) {
+/* func_801EFD7C */
+MATCH void BMagic_QuakeEnd(void) {
     ScenePart* part;
     ScenePart* end;
     u16*       run;
@@ -367,7 +371,8 @@ MATCH void Effect_DrawShadedQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
 
 /* Draws the textured quads in part_list like the resident Area_DrawParts, but the origin depth adds func_801F0ADC of
  * the origin x and y, and every part draws in the area draw mode. */
-MATCH void func_801F0488(ScenePart* part_list, s32 x, s32 y) {
+/* func_801F0488 */
+MATCH void BMagic_QuakeMapCellDrawSpinQuads(ScenePart* part_list, s32 x, s32 y) {
     SVECTOR   pos;
     SVECTOR   rot;
     SVECTOR   part_rotation;

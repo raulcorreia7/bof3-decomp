@@ -16,6 +16,7 @@ void func_801EECFC(void);
 void Effect_PlayOnIdleTick(void);
 void func_801EFE14(LINE_F4* prim, s32* out, SVECTOR v0, SVECTOR v1, SVECTOR v2, SVECTOR v3);
 void func_801EFEB8(void);
-void func_801F02FC(void);
+/* func_801F02FC */
+void BMagic_LeechPowerOrbDrawRings(void);
 
 #endif

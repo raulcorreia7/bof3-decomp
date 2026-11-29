@@ -6,7 +6,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/func_801EEC20.h"
 
-MATCH void func_801EECA4(void) {
+/* func_801EECA4 */
+MATCH void BMagic_EyeBeamStart(void) {
     setVector(&D_801EFA9C.origin, D_801EC2E0->target.party->pos.x.fixed + 0x14000, D_801EC2E0->target.party->pos.y.fixed, D_801EC2E0->target.party->pos.z.fixed + (0x2C0 << 16));
     D_801EFA9C.radius = 0;
     D_801EFA9C.offset = 0;
@@ -17,10 +18,11 @@ MATCH void func_801EECA4(void) {
     SND_SEPlay(0x100);
 }
 
-MATCH void func_801EED60(void) {
+/* func_801EED60 */
+MATCH void BMagic_EyeBeamCharge(void) {
     u8 timer;
 
-    func_801EF6F8();
+    BMagic_EyeBeamSparksSpawn();
     func_801EF8EC();
     timer                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = timer;
@@ -29,21 +31,23 @@ MATCH void func_801EED60(void) {
     }
 }
 
-MATCH void func_801EEDCC(void) {
+/* func_801EEDCC */
+MATCH void BMagic_EyeBeamWaitSparks(void) {
     if (func_801EF8EC() == 0) {
         SELF(PartyMember)->unk_09      = 4;
         SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
     }
 }
 
-MATCH void func_801EEE24(void) {
+/* func_801EEE24 */
+MATCH void BMagic_EyeBeamWiden(void) {
     s16* radius;
     u8   timer;
 
     radius = &D_801EFA9C.radius;
     *radius += 0x40;
     D_801EFA9C.offset += 96;
-    func_801EF254();
+    BMagic_EyeBeamDraw();
     timer                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = timer;
     if (timer == 0) {
@@ -53,12 +57,13 @@ MATCH void func_801EEE24(void) {
     }
 }
 
-MATCH void func_801EEEC4(void) {
+/* func_801EEEC4 */
+MATCH void BMagic_EyeBeamFire(void) {
     u8 count;
 
     D_801EFA9C.radius = ((g_FrameCount & 0x1) * 16) + 256;
     D_801EFA9C.angle -= ANGLE_45;
-    func_801EF254();
+    BMagic_EyeBeamDraw();
     count                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = count;
     if (!(count & BYTE_MASK)) {
@@ -76,7 +81,7 @@ MATCH void func_801EEF80(void) {
     radius = &D_801EFA9C.radius;
     *radius -= 0x40;
     D_801EFA9C.offset -= 96;
-    func_801EF254();
+    BMagic_EyeBeamDraw();
     timer                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = timer;
     if (timer == 0) {
@@ -126,7 +131,8 @@ MATCH void func_801EF040(void) {
     }
 }
 
-MATCH void func_801EF254(void) {
+/* func_801EF254 */
+MATCH void BMagic_EyeBeamDraw(void) {
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x2C0, 0x100) & HALF_MASK);
     func_801AFE18();
     func_801EF040();
@@ -145,7 +151,8 @@ MATCH void BMagic_ProjectSpan(ProjectedSpan* span) {
 
 /* Draws the beam segment between two projected spans: two gouraud quads join
  * their left and right cells and a flat line joins their centres. */
-MATCH void func_801EF324(Magic150SpanPair* pair) {
+/* func_801EF324 */
+MATCH void BMagic_EyeBeamDrawSpiralSegment(Magic150SpanPair* pair) {
     POLY_G4* quad;
     LINE_F2* line;
 
@@ -198,7 +205,7 @@ MATCH void func_801EF4E0(void) {
         step += 0x40;
         i++;
         BMagic_ProjectSpan(&D_801EFAF8.current);
-        func_801EF324(&D_801EFAF8);
+        BMagic_EyeBeamDrawSpiralSegment(&D_801EFAF8);
     } while (i < 0x80);
 }
 
@@ -214,7 +221,8 @@ MATCH void func_801EF6B0(void) {
     } while (i < 8);
 }
 
-MATCH void func_801EF6F8(void) {
+/* func_801EF6F8 */
+MATCH void BMagic_EyeBeamSparksSpawn(void) {
     u8 i;
     D_801EFAF4 = D_801EFA9C.sparks;
     i          = 0;
@@ -231,7 +239,8 @@ MATCH void func_801EF6F8(void) {
     } while (i < 8);
 }
 
-MATCH void func_801EF790(s32 x, s32 y, s16 radius, u8 colour, u8 alpha) {
+/* func_801EF790 */
+MATCH void BMagic_EyeBeamSparkDrawDisc(s32 x, s32 y, s16 radius, u8 colour, u8 alpha) {
     POLY_G3* prim;
     u16      angle;
     u16      next;
@@ -265,7 +274,7 @@ MATCH u8 func_801EF8EC(void) {
             origin[1] = D_801EFA9C.origin.vy + ((D_801EFAF4->offset * rcos(D_801EFAF4->angle)) >> 4);
             origin[2] = D_801EFA9C.origin.vz + ((D_801EFAF4->offset * rsin(D_801EFAF4->angle)) << 4);
             Camera_ProjectPoint(origin, &screen);
-            func_801EF790(screen.vx, screen.vy, D_801EFAF4->life, GFX_COLOR_NEUTRAL, 0);
+            BMagic_EyeBeamSparkDrawDisc(screen.vx, screen.vy, D_801EFAF4->life, GFX_COLOR_NEUTRAL, 0);
             drawn              = 1;
             D_801EFAF4->angle  = D_801EFAF4->angle + 128;
             D_801EFAF4->offset = D_801EFAF4->offset - 96;

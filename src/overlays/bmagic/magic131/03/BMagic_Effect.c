@@ -633,7 +633,7 @@ MATCH void BMagic_KaiserBreathDrawRings(void) {
 
 /* func_801F0B44 */
 MATCH void BMagic_KaiserBreathRunBeam(void) {
-    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(g_BMagicKaiserBreathBeamStepRoutines, BMagic_KaiserBreathBeamSetMatrix, BMagic_KaiserBreathDrawBeam);
+    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(g_BMagicKaiserBreathBeamStepRoutines, Effect_SetActorMatrix_801F0D44, BMagic_KaiserBreathDrawBeam);
 }
 
 /* func_801F0BCC */
@@ -684,7 +684,7 @@ MATCH void BMagic_KaiserBreathBeamEnd(void) {
     }
 }
 
-MATCH void BMagic_KaiserBreathBeamSetMatrix(void) {
+MATCH void Effect_SetActorMatrix_801F0D44(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;

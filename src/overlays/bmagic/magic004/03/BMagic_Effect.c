@@ -8,7 +8,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.h"
 
-MATCH void func_801EEC98(void) {
+/* func_801EEC98 */
+MATCH void BMagic_ThundrStrikeStart(void) {
     PartyMember* battler;
     PartyMember* task;
     PartyMember* owner;
@@ -52,7 +53,8 @@ MATCH void func_801EEC98(void) {
     g_GfxPalettePending = 1;
 }
 
-MATCH void func_801EEF8C(void) {
+/* func_801EEF8C */
+MATCH void BMagic_ThundrStrikeTint(void) {
     PartyMember* battler;
     u8           selector;
 
@@ -74,7 +76,8 @@ MATCH void func_801EEF8C(void) {
     }
 }
 
-MATCH void func_801EF158(void) {
+/* func_801EF158 */
+MATCH void BMagic_ThundrStrikeHit(void) {
     u16 cue;
 
     if (SELF(PartyMember)->param.unk_0B == 0) {
@@ -88,7 +91,8 @@ MATCH void func_801EF158(void) {
     }
 }
 
-MATCH void func_801EF1F0(void) {
+/* func_801EF1F0 */
+MATCH void BMagic_ThundrStrikeFade(void) {
     PartyMember* battler;
     u8           selector;
 
@@ -116,7 +120,8 @@ MATCH void func_801EF1F0(void) {
     }
 }
 
-MATCH void func_801EF3E0(void) {
+/* func_801EF3E0 */
+MATCH void BMagic_ThundrStrikeEnd(void) {
     u8           slot;
     PartyMember* battler;
 
@@ -194,7 +199,8 @@ MATCH void func_801EF490(void) {
 /* func_801EF8CC */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF910(void) {
+/* func_801EF910 */
+MATCH void BMagic_ThundrStrikeCopyRun(void) {
     StepRoutines4 handlers;
 
     handlers = D_801EEC18;
@@ -206,7 +212,8 @@ MATCH void func_801EF910(void) {
 
 #include "overlays/bmagic/shared/Effect_SetDuration.h"
 
-MATCH void func_801EF9E8(void) {
+/* func_801EF9E8 */
+MATCH void BMagic_ThundrStrikeCopyPlay(void) {
     u8 counter;
 
     Script_AnimStepOnce();
@@ -234,7 +241,8 @@ MATCH void Effect_End_801EFAD4(void) {
 
 #include "overlays/bmagic/shared/Effect_StepWhileTickUnderTwo.h"
 
-MATCH void func_801EFBEC(void) {
+/* func_801EFBEC */
+MATCH void BMagic_ThundrStrikePlaceAtActor(void) {
     PartyMember* work;
 
     work                      = SELF(PartyMember);

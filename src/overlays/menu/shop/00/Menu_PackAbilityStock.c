@@ -10,7 +10,7 @@ MATCH void Menu_PackAbilityStock(void) {
         abilities = D_8014546C;
         for (j = 0; j < ABILITY_STOCK_SLOT_COUNT - 1 - i; j++) {
             if (*abilities == 0 && *(abilities + 1) != 0) {
-                Menu_SwapBytes6(abilities, abilities + 1);
+                Menu_SwapBytes_801E1BB8(abilities, abilities + 1);
             }
             abilities++;
         }

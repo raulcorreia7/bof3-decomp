@@ -18,7 +18,7 @@ NON_MATCHING void Area_AddGridActor(void) {
     s32       col;
     s32       key;
     const s8* table;
-    s32       sort;
+    s16       sort;
     s32       rot;
     Actor*    work;
     const s8* ptr;

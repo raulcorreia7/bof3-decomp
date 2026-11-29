@@ -8,4 +8,4 @@ Area_StopSequence = { addr = 0x801F373C, type = "func", source = "stops the sequ
 Area_PlaySequence = { addr = 0x801F3760, type = "func", source = "plays the sequence" }
 Area_FadeOutSequence = { addr = 0x801F378C, type = "func", source = "fades out the sequence" }
 Area_PlayBGM = { addr = 0x801F37B8, type = "func", source = "plays the sequence" }
-Item_AddSeaCharts = { addr = 0x801F3C7C, type = "func", source = "Gives the player the Sea Charts." }
+Area_GiveSeaCharts = { addr = 0x801F3C7C, type = "func", source = "Gives the player the Sea Charts." }

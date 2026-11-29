@@ -30,25 +30,25 @@ MATCH bool func_801AC33C(s32 ease_in, s32 distance) {
         if ((ease_in & BYTE_MASK) != 0) {
             SELF(Actor)->unk_18 = step_x >> (distance & BYTE_MASK);
             SELF(Actor)->unk_1C = step_y >> (distance & BYTE_MASK);
-            SELF(Actor)->vx     = 0;
-            SELF(Actor)->vy     = 0;
+            SELF(Actor)->vel.x  = 0;
+            SELF(Actor)->vel.y  = 0;
         } else {
             SELF(Actor)->unk_18 = -(step_x >> (distance & BYTE_MASK));
             SELF(Actor)->unk_1C = -(step_y >> (distance & BYTE_MASK));
-            SELF(Actor)->vx     = step_x;
-            SELF(Actor)->vy     = step_y;
+            SELF(Actor)->vel.x  = step_x;
+            SELF(Actor)->vel.y  = step_y;
         }
-        SELF(Actor)->vz = 0;
+        SELF(Actor)->vel.z = 0;
     }
-    SELF(Actor)->pos.x.fixed += SELF(Actor)->vx;
-    SELF(Actor)->pos.y.fixed += SELF(Actor)->vy;
-    SELF(Actor)->vx += SELF(Actor)->unk_18;
-    SELF(Actor)->vy += SELF(Actor)->unk_1C;
-    delta = SELF(Actor)->vy;
+    SELF(Actor)->pos.x.fixed += SELF(Actor)->vel.x;
+    SELF(Actor)->pos.y.fixed += SELF(Actor)->vel.y;
+    SELF(Actor)->vel.x += SELF(Actor)->unk_18;
+    SELF(Actor)->vel.y += SELF(Actor)->unk_1C;
+    delta = SELF(Actor)->vel.y;
     if (SELF(Actor)->unk_06 == 0x0A) {
         pos_x = SELF(Actor)->pos.x.fixed;
         slot  = (-(((s32)g_CurrentActor - (s32)g_PartyActors) * 0xD79435E5)) >> 3;
-        if ((((pos_x ^ (pos_x + SELF(Actor)->vx)) & 0x8000) != 0) || ((pos_y = SELF(Actor)->pos.y.fixed, (((pos_y ^ (pos_y + delta)) & 0x8000)) != 0))) {
+        if ((((pos_x ^ (pos_x + SELF(Actor)->vel.x)) & 0x8000) != 0) || ((pos_y = SELF(Actor)->pos.y.fixed, (((pos_y ^ (pos_y + delta)) & 0x8000)) != 0))) {
             func_801A3080(g_CurrentActor, SELF(Actor)->direction & 0x7);
         }
         index = (s8)slot;
@@ -85,8 +85,8 @@ MATCH bool func_801AC33C(s32 ease_in, s32 distance) {
     if ((reached_x & reached_y) != 0) {
         SELF(Actor)->pos.x.fixed = g_CurrentActor->walk_dest_x;
         SELF(Actor)->pos.y.fixed = g_CurrentActor->walk_dest_y;
-        SELF(Actor)->vx          = step_x;
-        SELF(Actor)->vy          = step_y;
+        SELF(Actor)->vel.x       = step_x;
+        SELF(Actor)->vel.y       = step_y;
         SELF(Actor)->unk_1C      = 0;
         SELF(Actor)->unk_18      = 0;
         return 0;

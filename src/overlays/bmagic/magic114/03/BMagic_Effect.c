@@ -4,7 +4,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC44(void) {
+/* func_801EEC44 */
+MATCH void BMagic_FireWhipTask(void) {
     Callback handlers[7];
     s32      tpage;
 
@@ -12,7 +13,7 @@ MATCH void func_801EEC44(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.mode != 0) {
-        func_801EF128();
+        BMagic_FireWhipDrawRing();
     }
     SYS_DISPATCH_BYTE(handlers, SELF(PartyMember)->header.mode);
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
@@ -73,7 +74,8 @@ MATCH void func_801EEEE4(void) {
     }
 }
 
-MATCH void func_801EEF44(void) {
+/* func_801EEF44 */
+MATCH void BMagic_FireWhipLaunch(void) {
     u8  count;
     u32 slot;
 
@@ -99,7 +101,7 @@ MATCH void func_801EEFFC(void) {
         SELF(PartyMember)->header.mode += 1;
         return;
     }
-    func_801F0FBC();
+    BMagic_FireWhipDrawRays();
 }
 
 MATCH void func_801EF060(void) {
@@ -115,7 +117,8 @@ MATCH void func_801EF060(void) {
 
 #include "overlays/bmagic/shared/Effect_CountDownAndMarkDamaged.h"
 
-MATCH void func_801EF128(void) {
+/* func_801EF128 */
+MATCH void BMagic_FireWhipDrawRing(void) {
     s32 values[8];
     s32 pos_x;
     s32 pos_y;
@@ -137,7 +140,7 @@ MATCH void func_801EF128(void) {
         SELF(PartyMember)->unk_10      = D_801F11F4[row + 1][1] * SELF(PartyMember)->timer;
         Effect_RotatePosition(g_Self);
         SELF(PartyMember)->param.unk_0B = i;
-        func_801EF280(values);
+        BMagic_FireWhipDrawTriangle(values);
         i++;
     } while (i < 8);
     pos_x = g_BattleEffectBattler->pos.x.fixed;
@@ -148,7 +151,8 @@ MATCH void func_801EF128(void) {
 
 /* One segment of the fan: a three-vertex Gouraud triangle from the task's two points to the
  * apex, shaded by the segment index, flashed in mode 2 and brightened in modes 3 and 4. */
-MATCH void func_801EF280(s32* values) {
+/* func_801EF280 */
+MATCH void BMagic_FireWhipDrawTriangle(s32* values) {
     POLY_G3* prim;
     long     p;
     long     flag;
@@ -272,11 +276,12 @@ MATCH void func_801EF7FC(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF8C0(void) {
+/* func_801EF8C0 */
+MATCH void BMagic_FireWhipTrailSpawn(void) {
     u8 slot;
     u8 count;
 
-    func_801EFA80();
+    BMagic_FireWhipDrawTrail();
     slot                                   = Battle_AllocEffect(1, 7);
     g_BattleEffects[slot].target.party     = g_BattleEffectBattler;
     g_BattleEffects[slot].header.mode      = 2;
@@ -302,7 +307,8 @@ MATCH void func_801EF8C0(void) {
     }
 }
 
-MATCH void func_801EFA80(void) {
+/* func_801EFA80 */
+MATCH void BMagic_FireWhipDrawTrail(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;
@@ -351,7 +357,7 @@ MATCH void func_801EFA80(void) {
 MATCH void func_801EFDD8(void) {
     SYS_DISPATCH_BYTE(D_801F1230, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        func_801F093C();
+        BMagic_FireWhipDrawBeamGlow();
         func_801F04D4(SELF(PartyMember)->param.unk_0B);
         func_801F0004();
     }
@@ -404,7 +410,8 @@ MATCH void BMagic_ApplyDamageFlags(void) {
     }
 }
 
-MATCH void func_801EFFB0(void) {
+/* func_801EFFB0 */
+MATCH void BMagic_FireWhipBeamFade(void) {
     PartyMember* work  = SELF(PartyMember);
     u8           timer = work->unk_09 - 1;
     work->unk_09       = timer;
@@ -482,7 +489,7 @@ MATCH void func_801F0004(void) {
         RotAverage4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth,
                     &flag);
         if (SELF(PartyMember)->header.step < 2) {
-            g_ScratchPad.cells.halves[1] = (rsin(((g_FrameCount + i) & 0x3F) << 6) * 32 >> 12) + 160;
+            g_ScratchPad.cells.halves[1] = FIXED_MUL(rsin(((g_FrameCount + i) & 0x3F) << 6), 32) + 160;
             setRGB0(prim, g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1]);
         } else {
             g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_09 * 10;
@@ -569,7 +576,8 @@ MATCH void func_801F04D4(s32 semi) {
     }
 }
 
-MATCH void func_801F093C(void) {
+/* func_801F093C */
+MATCH void BMagic_FireWhipDrawBeamGlow(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;
@@ -711,7 +719,8 @@ MATCH void func_801F0E90(void) {
 }
 
 /* A ring of 64 semi-transparent lines whose radius and shade follow the effect's counter. */
-MATCH void func_801F0FBC(void) {
+/* func_801F0FBC */
+MATCH void BMagic_FireWhipDrawRays(void) {
     LINE_F2* prim;
     long     depth;
     long     flag;

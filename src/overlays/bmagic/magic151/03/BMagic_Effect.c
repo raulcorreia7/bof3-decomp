@@ -827,7 +827,7 @@ MATCH void BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask
 MATCH void BMagic_AccessionGlowUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicAccessionGlowStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        Effect_SetActorMatrix5();
+        Effect_SetActorMatrix_801F1DC0();
         BMagic_DrawGlowRingInner();
         BMagic_DrawGlowRingOuter();
         PopMatrix();
@@ -866,7 +866,7 @@ MATCH void BMagic_AccessionGlowGrow(void) {
 /* func_801F1D60 */
 #include "overlays/bmagic/shared/Effect_RiseUntilTimerZero.h"
 
-MATCH void Effect_SetActorMatrix5(void) {
+MATCH void Effect_SetActorMatrix_801F1DC0(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;

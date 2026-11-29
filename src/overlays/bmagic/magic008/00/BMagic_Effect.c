@@ -676,7 +676,7 @@ MATCH void func_801F1708(void) {
     }
 }
 
-MATCH void Effect_ReloadTimerAndStep2(void) {
+MATCH void Effect_SetDuration_801F17BC(void) {
     BMAGIC_RELOAD_TIMER_AND_STEP();
 }
 

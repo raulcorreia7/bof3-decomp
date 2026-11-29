@@ -14,8 +14,8 @@ MATCH void func_8019C664(void) {
     work->pos.x.fixed      = g_Game.members[0].pos.x.fixed;
     work->pos.y.fixed      = g_Game.members[0].pos.y.fixed;
     COORD_INT(work->pos.z) = (s16)((u16)COORD_INT(g_Game.members[0].pos.z) + 0xC0);
-    work->vx               = (s32)(g_FacingOffsets[work->direction].x * 0x10);
-    work->vy               = (s32)(g_FacingOffsets[work->direction].y * 0x10);
+    work->vel.x            = (s32)(g_FacingOffsets[work->direction].x * 0x10);
+    work->vel.y            = (s32)(g_FacingOffsets[work->direction].y * 0x10);
     if (g_Game.members[0].chr.character_id == CHAR_ID_NINA_YOUNG) {
         work->unk_0A = 0xA;
     } else {

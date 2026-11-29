@@ -14,15 +14,15 @@ MATCH void func_801D0CDC(void) {
     SELF(FishingState)->state_29       = 2;
     SELF(FishingState)->active_flags   = 0x80;
 
-    panel                       = SELF(FishingState);
-    panel->counter_48           = 0;
-    blank                       = SELF(FishingState);
-    panel->origin_x             = 0x39;
-    panel->origin_y             = 0xC8;
-    blank->unk_5C               = 0;
-    SELF(FishingState)->tint_5D = 0;
-    SELF(FishingState)->tint_5E = 0;
-    SELF(FishingState)->tint_5F = 0;
+    panel                      = SELF(FishingState);
+    panel->counter_48          = 0;
+    blank                      = SELF(FishingState);
+    panel->origin_x            = 0x39;
+    panel->origin_y            = 0xC8;
+    blank->unk_5C              = 0;
+    SELF(FishingState)->tint.r = 0;
+    SELF(FishingState)->tint.g = 0;
+    SELF(FishingState)->tint.b = 0;
 
     state                = SELF(FishingState);
     state->cursor_10     = 0xF0;

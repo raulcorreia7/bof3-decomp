@@ -37,7 +37,7 @@ done:
         Area_SetFacingOffsetX(SELF(Actor)->direction);
         g_AreaCameraHeightDelta = 0;
         g_ScriptState->flags |= 0x40;
-        SELF(Actor)->vz               = 0;
+        SELF(Actor)->vel.z            = 0;
         COORD_INT(SELF(Actor)->pos.z) = -0x500;
     }
 }

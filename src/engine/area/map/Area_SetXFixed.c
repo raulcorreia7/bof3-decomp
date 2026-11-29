@@ -10,9 +10,9 @@ MATCH void Area_SetXFixed(Actor* entity) {
 
     start_x = SELF(Actor)->pos.x.fixed;
     if (SELF(Actor)->timer != 0) {
-        SELF(Actor)->pos.x.fixed = start_x + SELF(Actor)->vx;
-        SELF(Actor)->pos.y.fixed += SELF(Actor)->vy;
-        COORD_INT(SELF(Actor)->pos.z) += SELF(Actor)->vz;
+        SELF(Actor)->pos.x.fixed = start_x + SELF(Actor)->vel.x;
+        SELF(Actor)->pos.y.fixed += SELF(Actor)->vel.y;
+        COORD_INT(SELF(Actor)->pos.z) += SELF(Actor)->vel.z;
         SELF(Actor)->timer--;
         if (SELF(Actor)->timer == 0) {
             if (!(entity->interaction_flags & 0x80)) {

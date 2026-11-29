@@ -15,18 +15,10 @@
 extern u8 D_801F5734[];
 
 /* One ring point: the x and y byte offsets from the effect origin. */
-typedef struct RingOffset {
-    s8 x;
-    s8 y;
-} RingOffset;
-
-ASSERT_OFFSET(RingOffset, y, 0x01);
-ASSERT_SIZE(RingOffset, 0x02);
-
-extern RingOffset D_801F5764[];
-extern Callback   D_801F576C[];
+extern Vec2S8   D_801F5764[];
+extern Callback D_801F576C[];
 /* The same ring table's byte base: the spark effect reads its rows as s8 pairs. */
-extern s8         D_801F578A[];
+extern s8       D_801F578A[];
 
 void func_801F3500(void);
 u8   Area_StepSparks(void);
@@ -45,7 +37,7 @@ extern Callback D_801F57D0[];
 
 /* func_801F393C */
 void Area_AddSpark(void);
-void func_801F2F50(Pos3* pos, s16 a, s16 b, u16 c, u8 d, u8 e);
+void func_801F2F50(Vec3S32* pos, s16 a, s16 b, u16 c, u8 d, u8 e);
 void func_801F46C8(s32 turn, s32 count, s32 angle, s32 height);
 
 #endif

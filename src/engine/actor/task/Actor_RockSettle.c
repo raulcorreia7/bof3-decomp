@@ -11,9 +11,9 @@ MATCH void Actor_RockSettle(void) {
     x = SELF(Actor)->pos.x.fixed;
     y = SELF(Actor)->pos.y.fixed;
     if (SELF(Actor)->unk_18 != 0) {
-        if (SELF(Actor)->vx != 0) {
-            SELF(Actor)->pos.x.fixed = x + SELF(Actor)->vx;
-            if (SELF(Actor)->vx > 0) {
+        if (SELF(Actor)->vel.x != 0) {
+            SELF(Actor)->pos.x.fixed = x + SELF(Actor)->vel.x;
+            if (SELF(Actor)->vel.x > 0) {
                 if (SELF(Actor)->unk_18 < SELF(Actor)->pos.x.fixed) {
                     SELF(Actor)->pos.x.fixed = SELF(Actor)->unk_18;
                     SELF(Actor)->unk_18      = 0;
@@ -25,8 +25,8 @@ MATCH void Actor_RockSettle(void) {
                 }
             }
         } else {
-            SELF(Actor)->pos.y.fixed = y + SELF(Actor)->vy;
-            if (SELF(Actor)->vy > 0) {
+            SELF(Actor)->pos.y.fixed = y + SELF(Actor)->vel.y;
+            if (SELF(Actor)->vel.y > 0) {
                 if (SELF(Actor)->unk_18 < SELF(Actor)->pos.y.fixed) {
                     SELF(Actor)->pos.y.fixed = SELF(Actor)->unk_18;
                     SELF(Actor)->unk_18      = 0;
@@ -44,23 +44,23 @@ MATCH void Actor_RockSettle(void) {
         SELF(Actor)->gravity = -8;
     } else {
         SELF(Actor)->gravity = 0;
-        SELF(Actor)->vz      = 0;
+        SELF(Actor)->vel.z   = 0;
     }
-    SELF(Actor)->vz += SELF(Actor)->gravity;
-    COORD_INT(SELF(Actor)->pos.z) += SELF(Actor)->vz;
+    SELF(Actor)->vel.z += SELF(Actor)->gravity;
+    COORD_INT(SELF(Actor)->pos.z) += SELF(Actor)->vel.z;
     if ((Actor_RockHit() & BYTE_MASK) == 0) {
         if ((s16)COORD_INT(SELF(Actor)->pos.z) < dist) {
             COORD_INT(SELF(Actor)->pos.z) = (u16)Area_HeightSample(x, y);
-            SELF(Actor)->vz               = 0;
+            SELF(Actor)->vel.z            = 0;
             SELF(Actor)->gravity          = 0;
         }
-        if ((SELF(Actor)->unk_18 == 0) && (SELF(Actor)->vz == 0)) {
-            limit = SELF(Actor)->vx;
+        if ((SELF(Actor)->unk_18 == 0) && (SELF(Actor)->vel.z == 0)) {
+            limit = SELF(Actor)->vel.x;
             limit = ABS(limit);
             if (limit >= 16385) {
                 SELF(Actor)->header.mode = ACTOR_ROCK_MODE_END;
             } else {
-                limit = SELF(Actor)->vy;
+                limit = SELF(Actor)->vel.y;
                 limit = ABS(limit);
                 if (limit >= 16385) {
                     SELF(Actor)->header.mode = ACTOR_ROCK_MODE_END;

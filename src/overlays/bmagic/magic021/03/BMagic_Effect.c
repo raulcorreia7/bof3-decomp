@@ -4,7 +4,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC28(void) {
+/* func_801EEC28 */
+MATCH void BMagic_BonebreakTask(void) {
     StepRoutines3 handlers = D_801EEC04;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
@@ -131,16 +132,18 @@ MATCH void func_801EF534(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 1, g_Self);
 }
 
-MATCH void func_801EF578(void) {
+/* func_801EF578 */
+MATCH void BMagic_BonebreakMoteRun(void) {
     SYS_DISPATCH_BYTE(D_801EFE08, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
-        func_801EF7FC();
-        func_801EFA48();
+        BMagic_BonebreakMoteDrawFan();
+        BMagic_BonebreakMoteDrawRing();
     }
 }
 
-MATCH void func_801EF600(void) {
+/* func_801EF600 */
+MATCH void BMagic_BonebreakMoteLaunch(void) {
     PartyMember* actor;
     PartyMember* work;
     s16*         radius_cell;
@@ -184,7 +187,8 @@ MATCH void func_801EF7A0(void) {
     }
 }
 
-MATCH void func_801EF7FC(void) {
+/* func_801EF7FC */
+MATCH void BMagic_BonebreakMoteDrawFan(void) {
     POLY_G3* prim;
     s32      tpage;
     s32      i;
@@ -224,7 +228,8 @@ MATCH void func_801EF7FC(void) {
 
 /* Draw the magic021 ring as sixteen shaded quads between two radii around the effect,
  * tinted on the inner edge by the timer and dark on the outer one. */
-MATCH void func_801EFA48(void) {
+/* func_801EFA48 */
+MATCH void BMagic_BonebreakMoteDrawRing(void) {
     POLY_G4* prim;
     s32      tpage;
     s32      i;

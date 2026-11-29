@@ -22,7 +22,7 @@ MATCH void func_801F49EC(void) {
     }
     if (g_ScriptState->steps != 0) {
         Area_MoveActorRoute(g_ScriptState, SELF(Actor)->direction);
-        SELF(Actor)->vz = 0;
+        SELF(Actor)->vel.z = 0;
     }
     work = SELF(Actor);
     work->unk_04 += 1;

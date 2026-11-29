@@ -59,11 +59,13 @@ MATCH void func_801EED04(void) {
 /* func_801EF0A8 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF0EC(void) {
+/* func_801EF0EC */
+MATCH void BMagic_SilenceChildPhase(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 2, g_Self);
 }
 
-MATCH void func_801EF130(void) {
+/* func_801EF130 */
+MATCH void BMagic_SilenceChildSpawn(void) {
     PartyMember* work;
     u8           slot;
     u8           i;
@@ -94,7 +96,8 @@ MATCH void func_801EF130(void) {
     }
 }
 
-MATCH void func_801EF2C0(void) {
+/* func_801EF2C0 */
+MATCH void BMagic_SilenceChildWait(void) {
     if (SELF(PartyMember)->param.unk_0B == 2) {
         SELF(PartyMember)->unk_04 = 0;
         SELF(PartyMember)->unk_09 = 8;
@@ -103,7 +106,8 @@ MATCH void func_801EF2C0(void) {
     }
 }
 
-MATCH void func_801EF324(void) {
+/* func_801EF324 */
+MATCH void BMagic_SilenceChildRing(void) {
     PartyMember* work;
     u8           count;
     u8           slot;
@@ -134,11 +138,12 @@ MATCH void func_801EF324(void) {
     }
     SELF(PartyMember)->unk_04 += 1;
     Battle_ProjectRange();
-    func_801EF580(0);
-    func_801EF580(0xF);
+    BMagic_SilenceDrawColumn(0);
+    BMagic_SilenceDrawColumn(0xF);
 }
 
-MATCH void func_801EF4A0(void) {
+/* func_801EF4A0 */
+MATCH void BMagic_SilenceChildGrow(void) {
     u8 counter;
 
     counter                   = SELF(PartyMember)->unk_09 + 1;
@@ -149,11 +154,12 @@ MATCH void func_801EF4A0(void) {
     }
     SELF(PartyMember)->unk_04 += 1;
     Battle_ProjectRange();
-    func_801EF580(0);
-    func_801EF580(0xF);
+    BMagic_SilenceDrawColumn(0);
+    BMagic_SilenceDrawColumn(0xF);
 }
 
-MATCH void func_801EF530(void) {
+/* func_801EF530 */
+MATCH void BMagic_SilenceChildEnd(void) {
     PartyMember* work;
 
     if (SELF(PartyMember)->param.unk_0B == 0x80) {
@@ -166,7 +172,8 @@ MATCH void func_801EF530(void) {
 /* Draws a column of up to eight semi-transparent 8 by 8 textured quads rising from the effect's
  * screen point, each edge swayed by a sine of the frame counter plus the row and phase, brightening
  * up the column to row 6 and fading after it; step 3 starts the column higher as unk_09 grows. */
-MATCH void func_801EF580(s32 phase) {
+/* func_801EF580 */
+MATCH void BMagic_SilenceDrawColumn(s32 phase) {
     POLY_GT4* prim;
     s32       count;
     s32       i;
@@ -191,10 +198,10 @@ MATCH void func_801EF580(s32 phase) {
         SetPolyGT4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPad.cells.words[1] = ((SELF(PartyMember)->unk_04 + i + phase + 1) & 0x1F) << 7;
-        offset                      = ((rsin(g_ScratchPad.cells.words[1]) * 8) >> 12) + 4;
+        offset                      = FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), 8) + 4;
         setXY2(prim, SELF(PartyMember)->screen_x.value - offset, SELF(PartyMember)->screen_y.value - (i + 1) * 8, prim->x0 + 8, SELF(PartyMember)->screen_y.value - (i + 1) * 8);
         g_ScratchPad.cells.words[1] = ((SELF(PartyMember)->unk_04 + phase + i) & 0x1F) << 7;
-        offset                      = ((rsin(g_ScratchPad.cells.words[1]) * 8) >> 12) + 4;
+        offset                      = FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), 8) + 4;
         prim->x2                    = SELF(PartyMember)->screen_x.value - offset;
         prim->y2                    = SELF(PartyMember)->screen_y.value - i * 8;
         prim->x3                    = prim->x2 + 8;
@@ -220,18 +227,20 @@ MATCH void func_801EF958(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 6), 1, g_Self);
 }
 
-MATCH void func_801EF99C(void) {
+/* func_801EF99C */
+MATCH void BMagic_SilenceOrbitRun(void) {
     SYS_DISPATCH_BYTE(D_801F0530, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.step != 3) {
             func_801EFF50();
-            func_801F0014();
+            BMagic_SilenceDrawTriangle();
             PopMatrix();
         }
     }
 }
 
-MATCH void func_801EFA2C(void) {
+/* func_801EFA2C */
+MATCH void BMagic_SilenceOrbitStart(void) {
     u8 value;
 
     value                     = SELF(PartyMember)->unk_09 - 1;
@@ -251,7 +260,8 @@ MATCH void func_801EFA2C(void) {
     }
 }
 
-MATCH void func_801EFAD4(void) {
+/* func_801EFAD4 */
+MATCH void BMagic_SilenceOrbitSpin(void) {
     PartyMember* work;
     PartyMember* battler;
     s32          offset;
@@ -282,7 +292,8 @@ MATCH void func_801EFAD4(void) {
     }
 }
 
-MATCH void func_801EFCA0(void) {
+/* func_801EFCA0 */
+MATCH void BMagic_SilenceOrbitWait(void) {
     PartyMember* active;
     PartyMember* work;
 
@@ -309,10 +320,11 @@ MATCH void func_801EFCE0(void) {
 }
 
 MATCH void func_801EFD7C(void) {
-    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801F0540, func_801EFF50, func_801F0014);
+    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801F0540, func_801EFF50, BMagic_SilenceDrawTriangle);
 }
 
-MATCH void func_801EFE04(void) {
+/* func_801EFE04 */
+MATCH void BMagic_SilenceRiseStart(void) {
     SELF(PartyMember)->pos.x.fixed = BATTLE_ACTIVE_WORK->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = BATTLE_ACTIVE_WORK->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = BATTLE_ACTIVE_WORK->pos.z.fixed;
@@ -362,7 +374,8 @@ MATCH void func_801EFF50(void) {
 /* Outlines a square around the effect with two semi-transparent gouraud line triangles (corners at
  * 45, 135, 225 and 315 degrees), its radius 0x80 and growing by 4 per unk_09 from mode 2 on, the
  * shade timer times the frame counter's table step. */
-MATCH void func_801F0014(void) {
+/* func_801F0014 */
+MATCH void BMagic_SilenceDrawTriangle(void) {
     LINE_G3* prim;
     s32      tpage;
     long     depth;

@@ -6,9 +6,9 @@ MATCH void func_8019C794(void) {
     u8     index;
 
     work = SELF(Actor);
-    work->pos.x.fixed += work->vx;
+    work->pos.x.fixed += work->vel.x;
     work->unk_0A -= 1;
-    work->pos.y.fixed += work->vy;
+    work->pos.y.fixed += work->vel.y;
     if (SELF(Actor)->unk_0A == 0 || AREA_MAP_GRID_ROW(COORD_INT(SELF(Actor)->pos.y))[COORD_INT(SELF(Actor)->pos.x)] == 0) {
         code = 0x4E;
         /* Both reports share one call block. */

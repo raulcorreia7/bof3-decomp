@@ -18,9 +18,9 @@ MATCH void func_8019A3FC(void) {
     ptr->unk_48 = 0;
 
     work               = SELF(Actor);
-    delta              = work->vx;
+    delta              = work->vel.x;
     total              = work->screen_x + delta;
-    delta              = work->vy;
+    delta              = work->vel.y;
     work->active_flags = 0;
     work->screen_x     = total;
     total              = (u16)work->screen_y;

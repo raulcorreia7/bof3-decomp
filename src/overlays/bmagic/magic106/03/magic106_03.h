@@ -18,7 +18,8 @@ extern u8  D_801EF9F8[];
 
 /* func_801EF52C */
 void Effect_SetOrbitModelMatrix(void);
-void func_801EF5F4(void);
+/* func_801EF5F4 */
+void BMagic_DeathDrawSpark(void);
 
 /* The battler column of the D_801EF9F8 rows, eight words to a row. */
 extern PartyMember* D_801EFA14[];

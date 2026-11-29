@@ -7,7 +7,7 @@ MATCH void func_801F4624(void) {
     u8     count;
 
     work = SELF(Actor);
-    func_801F4E64(&work->vx, work->unk_1C);
+    func_801F4E64(&work->vel.x, work->unk_1C);
     work2 = SELF(Actor);
     work->unk_1C += 0x1199;
     count        = (work2->timer - 1);

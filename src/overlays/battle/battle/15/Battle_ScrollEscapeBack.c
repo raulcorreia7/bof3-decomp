@@ -12,9 +12,9 @@ MATCH void Battle_ScrollEscapeBack(void) {
         index             = g_Battle.scroll_dir;
         g_AreaCameraSpeed = 0x40;
         scroll_a          = &g_AreaTargetCellX;
-        *scroll_a += g_BattleScrollDeltas[index].dx;
+        *scroll_a += g_BattleScrollDeltas[index].x;
         counter          = g_Battle.ui_mode;
-        delta            = g_BattleScrollDeltas[index].dy;
+        delta            = g_BattleScrollDeltas[index].y;
         g_Battle.ui_mode = counter + 1;
         scroll_b         = &g_AreaTargetCellY;
         *scroll_b += delta;

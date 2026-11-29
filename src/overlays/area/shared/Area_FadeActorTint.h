@@ -8,8 +8,8 @@
         Actor* spad2;                                               \
                                                                     \
         spad = g_Self;                                              \
-        spad->pos.x.fixed += spad->vx;                              \
-        spad->pos.y.fixed += spad->vy;                              \
+        spad->pos.x.fixed += spad->vel.x;                           \
+        spad->pos.y.fixed += spad->vel.y;                           \
         tintA = spad->tint.steps.delta.r;                           \
         if (tintA < -0x40) {                                        \
             spad->tint.steps.delta.r = tintA + (increment);         \

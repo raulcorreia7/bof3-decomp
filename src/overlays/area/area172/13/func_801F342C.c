@@ -7,8 +7,8 @@ MATCH void func_801F342C(void) {
     Actor* check;
 
     scratch = SELF(Actor);
-    scratch->vx += 8;
-    func_801F4060(scratch->vx);
+    scratch->vel.x += 8;
+    func_801F4060(scratch->vel.x);
     /* FAKE: retail splits each re-read across a cell copy so the row stays
      * in one register. */
     cell_1  = SELF(Actor);
@@ -22,8 +22,8 @@ MATCH void func_801F342C(void) {
     scratch->unk_32 = 0x140;
     scratch->timer  = 16;
     check           = SELF(Actor);
-    scratch->vx     = 256;
-    scratch->vy     = 256;
+    scratch->vel.x  = 256;
+    scratch->vel.y  = 256;
     check->header.mode++;
     g_AreaDrawFlags = 0x1F;
 }
