@@ -5,9 +5,9 @@ Boss_RunMode = { addr = 0x800C181C, type = "func", source = "body runs the table
 Boss_DoNothing = { addr = 0x800C1A2C, type = "func", source = "empty body" }
 Boss_EnemyScriptMode = { addr = 0x800C1B14, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_DoNothing_800C1CBC = { addr = 0x800C1CBC, type = "func", source = "empty body" }
-Boss_RunMode2 = { addr = 0x800C1CC4, type = "func", source = "body runs the table the task mode byte selects" }
-Boss_RunStep = { addr = 0x800C1D58, type = "func", source = "body runs the table the task step byte selects" }
-Boss_EnemyScriptMode2 = { addr = 0x800C1E58, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
+Boss_RunModeEnemy2 = { addr = 0x800C1CC4, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
+Boss_RunStepEnemy2 = { addr = 0x800C1D58, type = "func", source = "body runs the table the task step byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
+Boss_EnemyScriptModeEnemy2 = { addr = 0x800C1E58, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_DoNothing_800C2004 = { addr = 0x800C2004, type = "func", source = "empty body" }
 Boss_InstallBattleHooks = { addr = 0x800C200C, type = "func", source = "Installs the boss battle hooks of boss013: Boss_ChooseBattleEnding into g_BattleChooseEndingHook, Boss_EndBattle into g_BattleEndHook and Boss_RunBattleEvent into g_BossBattleEventHook." }
 Boss_RunBattleEvent = { addr = 0x800C2044, type = "func", source = "Handles the boss battle events of boss013: ignores every event mode and returns 0." }

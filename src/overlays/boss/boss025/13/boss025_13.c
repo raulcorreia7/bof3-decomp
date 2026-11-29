@@ -86,7 +86,7 @@ MATCH void func_800C1B00(void) {
 }
 
 /* func_800C1B6C */
-MATCH void Boss_RunMode2(void) {
+MATCH void Boss_RunModeEnemy2(void) {
     SYS_DISPATCH_TASK(D_800C31F0, 1, g_Self);
 }
 
@@ -96,7 +96,7 @@ MATCH void func_800C1BB0(void) {
 
     enemy         = g_BattleCurrentEnemy;
     enemy->script = D_800C3174;
-    enemy->unk_E4 = Boss_EnemyScriptMode;
+    enemy->unk_E4 = Boss_EnemyScriptModeEnemy2;
     enemy->unk_E8 = D_800C318C;
 
     SELF(PartyMember)->header.mode = 2;
@@ -121,7 +121,7 @@ MATCH void func_800C1BB0(void) {
 }
 
 /* func_800C1C6C */
-MATCH void Boss_RunStep2(void) {
+MATCH void Boss_RunStepEnemy2(void) {
     SYS_DISPATCH_TASK(D_800C3220, 2, g_Self);
 }
 
@@ -137,7 +137,7 @@ MATCH void func_800C1CB0(void) {
 }
 
 /* func_800C1D2C */
-MATCH void Boss_EnemyScriptMode(s32 mode) {
+MATCH void Boss_EnemyScriptModeEnemy2(s32 mode) {
     D_800C3238[(u8)mode]();
 }
 
@@ -153,7 +153,7 @@ MATCH void Boss_DoNothing_800C1D80(void) {
 }
 
 /* func_800C1D88 */
-MATCH void Boss_RunMode3(void) {
+MATCH void Boss_RunModeEnemy3(void) {
     SYS_DISPATCH_TASK(D_800C3244, 1, g_Self);
 }
 
@@ -162,7 +162,7 @@ MATCH void func_800C1DCC(void) {
 
     work                           = g_BattleCurrentEnemy;
     work->script                   = D_800C3180;
-    work->unk_E4                   = Boss_EnemyScriptMode2;
+    work->unk_E4                   = Boss_EnemyScriptModeEnemy3;
     work->unk_E8                   = D_800C3194;
     SELF(PartyMember)->facing      = FACING_RIGHT;
     SELF(PartyMember)->header.mode = 2;
@@ -184,7 +184,7 @@ MATCH void func_800C1E34(void) {
 }
 
 /* func_800C1EC8 */
-MATCH void Boss_RunStep3(void) {
+MATCH void Boss_RunStepEnemy3(void) {
     SYS_DISPATCH_TASK(D_800C3274, 2, g_Self);
 }
 
@@ -230,7 +230,7 @@ MATCH void func_800C2074(void) {
 }
 
 /* func_800C20F0 */
-MATCH void Boss_EnemyScriptMode2(s32 mode) {
+MATCH void Boss_EnemyScriptModeEnemy3(s32 mode) {
     D_800C3294[(u8)mode]();
 }
 
@@ -547,7 +547,7 @@ MATCH void Boss_EndBattle(void) {
 }
 
 /* func_800C2FF4 */
-MATCH void Boss_RunMode4(void) {
+MATCH void Boss_RunModeEnemy4(void) {
     SYS_DISPATCH_TASK(D_800C32A0, 1, g_Self);
 }
 

@@ -8,7 +8,7 @@ MATCH void Boss_RunMode(void) {
 
 /* func_800C1848 */
 MATCH void Boss_InitEnemyScript(void) {
-    Boss_StartEnemyScript(D_800C2140, func_800C1AF0, D_800C214C);
+    Boss_StartEnemyScript(D_800C2140, Boss_EnemyScriptMode, D_800C214C);
 }
 
 /* func_800C18A0 */
@@ -60,7 +60,8 @@ MATCH void func_800C1A54(void) {
 
 #include "overlays/boss/shared/Boss_RaiseEffectPlaying.h"
 
-MATCH void func_800C1AF0(s32 mode) {
+/* func_800C1AF0 */
+MATCH void Boss_EnemyScriptMode(s32 mode) {
     D_800C2198[(u8)mode]();
 }
 
@@ -96,7 +97,7 @@ MATCH void Boss_EndBattle(void) {
 }
 
 /* func_800C1BEC */
-MATCH void Boss_RunMode2(void) {
+MATCH void Boss_RunModeEnemy2(void) {
     SYS_DISPATCH_TASK(D_800C21A4, 1, g_Self);
 }
 

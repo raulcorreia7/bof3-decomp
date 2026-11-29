@@ -155,7 +155,7 @@ MATCH void Boss_EndBattle(void) {
 }
 
 /* func_800C1E2C */
-MATCH void Boss_RunMode2(void) {
+MATCH void Boss_RunModeEnemy2(void) {
     SYS_DISPATCH_TASK(D_800C27AC, 1, g_Self);
 }
 
