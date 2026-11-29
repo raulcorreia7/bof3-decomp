@@ -74,6 +74,8 @@ typedef struct Scena07Burst {
     u16    unk_10;
 } Scena07Burst;
 
+ASSERT_SIZE(Scena07Burst, 0x14);
+
 /* The burst position record the start step fills. */
 #define SCENA07_BURST_RECORD MEM_PTR(Scena07Burst, AREA_WORK + 0x948)
 

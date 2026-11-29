@@ -69,6 +69,8 @@ typedef union FishingMotion {
     } half;
 } FishingMotion;
 
+ASSERT_SIZE(FishingMotion, 0x4);
+
 /* The bounce accumulator at 0x3C is a word; the key at 0x3E is its upper
  * half, read and written on its own. */
 typedef union FishingBounce {
@@ -80,6 +82,8 @@ typedef union FishingBounce {
     } half;
 } FishingBounce;
 
+ASSERT_SIZE(FishingBounce, 0x4);
+
 /* The low cell of 0x38 is read as a byte and, by func_801E0044, as a
  * halfword over 0x38-0x39: the low half of the fixed-point y, whose sign bit
  * it keeps. */
@@ -87,6 +91,8 @@ typedef union FishingStateSlotLow {
     u8  unk_38; /* the byte at 0x38 */
     s16 pos_low;
 } FishingStateSlotLow;
+
+ASSERT_SIZE(FishingStateSlotLow, 0x2);
 
 typedef struct FishingStateSlot {
     FishingStateSlotLow low;
@@ -131,6 +137,8 @@ typedef union FishingItemPointer {
     u8* pointer;
     s32 raw;
 } FishingItemPointer;
+
+ASSERT_SIZE(FishingItemPointer, 0x4);
 
 /* One fishing animation step: the animation func_8014D8D4 plays (bit 7 ends
  * the sequence), the next step index and the x/y deltas applied to the rod
@@ -201,6 +209,7 @@ typedef struct FishingState {
 } FishingState;
 
 ASSERT_OFFSET(FishingState, y_38, 0x38);
+ASSERT_SIZE(FishingState, 0x70);
 STATIC_ASSERT(FishingState_slot_3A, DECOMP_OFFSETOF(FishingState, y_38.slot.slot) == 0x3A);
 
 /* The 0x24-byte fishing scene cue rows at g_FishingSpecies, indexed by the work's
@@ -226,6 +235,8 @@ typedef struct FishingSelectionState {
     s32 state; /* 0x00 */
     u8  pad[0x94];
 } FishingSelectionState;
+
+ASSERT_SIZE(FishingSelectionState, 0x98);
 
 /* One 0x10-byte panel icon row from D_801E2424: the CLUT origin, the quad
  * size and the U/V origin Fishing_DrawSprite copies into a sprite. */
@@ -312,13 +323,19 @@ typedef struct FishingIcon {
     u8 second;
 } FishingIcon;
 
+ASSERT_SIZE(FishingIcon, 0x4);
+
 typedef struct FishingIcons {
     FishingIcon records[13];
 } FishingIcons;
 
+ASSERT_SIZE(FishingIcons, 0x34);
+
 typedef struct FishingThreshold {
     u16 thresholds[13];
 } FishingThreshold;
+
+ASSERT_SIZE(FishingThreshold, 0x1a);
 
 extern s16                   D_800396C0;
 extern s16                   D_800396FE;

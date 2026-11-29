@@ -36,6 +36,8 @@ typedef struct FairyVillageUpdate {
     u8 fairy;
 } FairyVillageUpdate;
 
+ASSERT_SIZE(FairyVillageUpdate, 0x2);
+
 extern FairyVillageUpdate D_80145E60[];
 extern char               D_801D0C04[];
 
