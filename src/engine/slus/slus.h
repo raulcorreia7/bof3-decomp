@@ -258,40 +258,11 @@ typedef struct SoundVoice {
 
 ASSERT_SIZE(SoundVoice, 0xac);
 
-/* Stack snapshots of the fixed dispatch tables the step handlers copy to the frame and index: UI_MessageDispatchState/UI_MessageRunChoice copy the eight-entry tables at g_UIMessageStateStepRoutines/g_UIMessageChoiceStateStepRoutines, UI_MessageRunScrollChoice/UI_MessageDispatchChoiceMode the six-entry tables at g_UIMessageScrollStateStepRoutines/g_UIMessageChoiceModeRoutines, func_8015196C/UI_MessageChoiceRampRun build the two-entry tables on the stack, and g_UIMessageStepRoutines is the sixteen-entry handler table UI_MessageDispatchStep copies. */
-typedef struct {
-    Callback steps[8];
-} MessageStateStepRoutines;
-
-typedef struct {
-    Callback steps[6];
-} MessageChoiceStepRoutines;
-
-typedef struct {
-    Callback steps[2];
-} ChoiceStepRoutines;
-
-typedef struct {
-    Callback steps[16];
-} MessageStepRoutines;
-
 typedef struct MenuPanelFuncs {
     Callback handlers[9];
 } MenuPanelFuncs;
 
 ASSERT_SIZE(MenuPanelFuncs, 0x24);
-
-typedef struct MenuPanelModeRoutines {
-    void (*modes[3])(void);
-} MenuPanelModeRoutines;
-
-ASSERT_SIZE(MenuPanelModeRoutines, 0x0C);
-
-typedef struct MenuPanelStepRoutines {
-    void (*steps[5])(void);
-} MenuPanelStepRoutines;
-
-ASSERT_SIZE(MenuPanelStepRoutines, 0x14);
 
 typedef struct EmiRingSteps {
     u32 steps[6];
@@ -638,92 +609,92 @@ typedef struct MessageWindowBlock {
 
 ASSERT_SIZE(MessageWindowBlock, 0x14);
 
-extern u8                                 D_801490B8[]; /* base form: UI_TextDrawGlyph takes its address and reads [0] */
-extern u8                                 D_801490B9;
-extern s8                                 D_801490BA[];
-extern u8                                 D_801490BB[];
+extern u8                         D_801490B8[]; /* base form: UI_TextDrawGlyph takes its address and reads [0] */
+extern u8                         D_801490B9;
+extern s8                         D_801490BA[];
+extern u8                         D_801490BB[];
 /* D_801490BC */
-extern MenuState                          g_UIMessageWindow;
-extern s16                                D_801490C8; /* cue counter; reads sign at the < 9 test and zero-extends elsewhere */
-extern s16                                D_801490CA;
+extern MenuState                  g_UIMessageWindow;
+extern s16                        D_801490C8; /* cue counter; reads sign at the < 9 test and zero-extends elsewhere */
+extern s16                        D_801490CA;
 /* D_801490CE */
-extern u8                                 g_UIPanelPlacement;
-extern s32                                D_801490D7;
-extern s32                                D_801492FC;
-extern s32                                D_80149300;
-extern s32                                D_80149304;
-extern u16                                D_80149336;
+extern u8                         g_UIPanelPlacement;
+extern s32                        D_801490D7;
+extern s32                        D_801492FC;
+extern s32                        D_80149300;
+extern s32                        D_80149304;
+extern u16                        D_80149336;
 /* D_8014933D */
-extern u8                                 g_AreaCellPacketCount;
+extern u8                         g_AreaCellPacketCount;
 /* D_80149340 */
-extern u8                                 D_80149341;
-extern const char                         g_ExceptionHexFormat[];
-extern const u32                          g_UIModeLocals[];
+extern u8                         D_80149341;
+extern const char                 g_ExceptionHexFormat[];
+extern const u32                  g_UIModeLocals[];
 /* D_80149A5C */
-extern const MessageStateStepRoutines     g_UIMessageStateStepRoutines;
-extern const MessageStateStepRoutines     g_UIMessageChoiceStateStepRoutines;
-extern const MessageChoiceStepRoutines    g_UIMessageScrollStateStepRoutines;
+extern const StepRoutines8        g_UIMessageStateStepRoutines;
+extern const StepRoutines8        g_UIMessageChoiceStateStepRoutines;
+extern const StepRoutines6        g_UIMessageScrollStateStepRoutines;
 /* D_80149AB4 */
-extern const MessageChoiceStepRoutines    g_UIMessageChoiceModeRoutines;
+extern const StepRoutines6        g_UIMessageChoiceModeRoutines;
 /* The 16-entry handler table (code addresses 0x80152370..0x801526C8, the step
  * handlers that follow UI_MessageDispatchStep): the shared step byte's indices at and
  * above 0x80 dispatch through it. */
 /* D_80149ACC */
-extern const MessageStepRoutines          g_UIMessageStepRoutines;
+extern const StepRoutines16       g_UIMessageStepRoutines;
 /* D_80149B30 */
-extern const struct MenuPanelModeRoutines g_UIMessagePanelModeRoutines;
+extern const struct ModeRoutines3 g_UIMessagePanelModeRoutines;
 /* D_80149B3C */
-extern const struct MenuPanelStepRoutines g_UIMessageWindowStepRoutines;
+extern const struct StepRoutines5 g_UIMessageWindowStepRoutines;
 /* D_80149B50 */
-extern const struct MenuPanelStepRoutines g_UIMessageChoiceStepRoutines;
+extern const struct StepRoutines5 g_UIMessageChoiceStepRoutines;
 /* D_80149B64 */
-extern const struct MenuPanelStepRoutines g_UIMessagePresetStepRoutines;
-extern const VECTOR                       D_80149BF0;
-extern const Callback                     g_CDStateHandlers[CD_STATE_COUNT];
-extern const EmiRingSteps                 g_EmiRingSteps;
-extern const char                         D_80149F9C[];
-extern const char                         D_80149FAC[];
-extern const u32                          D_8014AAB8[4];
-extern u8                                 D_8016432C;
+extern const struct StepRoutines5 g_UIMessagePresetStepRoutines;
+extern const VECTOR               D_80149BF0;
+extern const Callback             g_CDStateHandlers[CD_STATE_COUNT];
+extern const EmiRingSteps         g_EmiRingSteps;
+extern const char                 D_80149F9C[];
+extern const char                 D_80149FAC[];
+extern const u32                  D_8014AAB8[4];
+extern u8                         D_8016432C;
 /* D_8017F44C */
-extern const char                         D_8017F44C[];
-extern const void* const                  g_ExceptionNames[];
+extern const char                 D_8017F44C[];
+extern const void* const          g_ExceptionNames[];
 /* Retail data D_80170000-D_8017FFFF (one declaration each). */
-extern const u16                          s_DefaultInputMasks[10];
-extern const u8                           D_8017F5B4[4];
-extern const Rec_8017F5B4                 D_8017F5B8[26];
+extern const u16                  s_DefaultInputMasks[10];
+extern const u8                   D_8017F5B4[4];
+extern const Rec_8017F5B4         D_8017F5B8[26];
 /* D_8017F628 */
-extern const u16                          g_AnswerMessages[32];
-extern const CellDrawCallback             D_8017F668[77];
-extern const s16                          D_8017F7A8[54];
-extern const s16                          D_8017F814[54];
-extern const u16                          D_8017F880[10];
-extern const u32                          D_8017F8E0[4];
+extern const u16                  g_AnswerMessages[32];
+extern const CellDrawCallback     D_8017F668[77];
+extern const s16                  D_8017F7A8[54];
+extern const s16                  D_8017F814[54];
+extern const u16                  D_8017F880[10];
+extern const u32                  D_8017F8E0[4];
 /* D_8017F8F0 */
-extern const BundleOpcodeCallback         g_BundleOpcodes[7];
-extern u8                                 D_8017F91C;
-extern u8                                 D_8017F91D;
-extern const u16                          D_8017F92C[2];
-extern const u16                          D_8017F930[10];
-extern const u16                          D_8017F944[7][2];
-extern u16                                D_8017F946;
-extern const WindowTextRow                D_8017F960[3];
-extern PanelRowWindow                     D_8017F962[];
-extern s16                                D_8017F964;
-extern const u16                          D_8017F972;
-extern const EncounterZone                g_AreaEncounterZones[MAP_ZONE_COUNT];
+extern const BundleOpcodeCallback g_BundleOpcodes[7];
+extern u8                         D_8017F91C;
+extern u8                         D_8017F91D;
+extern const u16                  D_8017F92C[2];
+extern const u16                  D_8017F930[10];
+extern const u16                  D_8017F944[7][2];
+extern u16                        D_8017F946;
+extern const WindowTextRow        D_8017F960[3];
+extern PanelRowWindow             D_8017F962[];
+extern s16                        D_8017F964;
+extern const u16                  D_8017F972;
+extern const EncounterZone        g_AreaEncounterZones[MAP_ZONE_COUNT];
 /* D_80181164 */
-extern const EncounterZone* const         g_EncounterZones[MAP_ZONE_LIST_COUNT];
+extern const EncounterZone* const g_EncounterZones[MAP_ZONE_LIST_COUNT];
 /* D_80181484 */
-extern const SceneFlagPair                g_SceneFlagPairs[SCENE_FLAG_COUNT];
-extern const ScriptEntry                  D_80181BDC[40];
-extern const ScriptEntry* const           D_80181C7C[11];
-extern const BGMTrack                     g_BGMTracks[BGM_TRACK_COUNT];
-extern u8                                 D_80182174;
-extern u8                                 D_80182175;
-extern u8                                 D_80182176;
-extern u8                                 D_80182177;
-extern s32                                D_801821D0;
+extern const SceneFlagPair        g_SceneFlagPairs[SCENE_FLAG_COUNT];
+extern const ScriptEntry          D_80181BDC[40];
+extern const ScriptEntry* const   D_80181C7C[11];
+extern const BGMTrack             g_BGMTracks[BGM_TRACK_COUNT];
+extern u8                         D_80182174;
+extern u8                         D_80182175;
+extern u8                         D_80182176;
+extern u8                         D_80182177;
+extern s32                        D_801821D0;
 /* The readers resolve a tone through `g_SndBankHeaders[bank]`: one header pointer
  * per bank, installed by `SND_SetBankLayout` (`0x80161808`). The reader indexes
  * the header at `0x820 + 512*program + 32*tone` and copies the tone's volume,
@@ -736,22 +707,22 @@ extern s32                                D_801821D0;
  * slot is not `512 * program`. The quirk affects 1,248 entries, all bank 6
  * programs 3-7 in the 200 `BIN/BENEMY` banks. It is shipped-engine behavior, not
  * the record's meaning. */
-extern u16                                g_VabProgramOffsets[4];
-extern u16                                g_VabToneOffsets[80];
-extern u16                                g_SndVolumeLevels[80];
-extern s8                                 D_8018232A;
+extern u16                        g_VabProgramOffsets[4];
+extern u16                        g_VabToneOffsets[80];
+extern u16                        g_SndVolumeLevels[80];
+extern s8                         D_8018232A;
 /* D_80182348 */
-extern u32                                g_SndBankSPUAddress[SND_LAYOUT_COUNT][SND_BANK_COUNT];
+extern u32                        g_SndBankSPUAddress[SND_LAYOUT_COUNT][SND_BANK_COUNT];
 /* D_8018239C */
-extern u32                                g_SndBankHeaderSize[SND_LAYOUT_COUNT][SND_BANK_COUNT];
+extern u32                        g_SndBankHeaderSize[SND_LAYOUT_COUNT][SND_BANK_COUNT];
 /* D_801823F0 */
-extern u32                                g_SndBankSequenceSize[SND_LAYOUT_COUNT][SND_BANK_COUNT];
-extern DiscLba                            g_EmiSlotLbas[EMI_SLOT_COUNT + 1];
+extern u32                        g_SndBankSequenceSize[SND_LAYOUT_COUNT][SND_BANK_COUNT];
+extern DiscLba                    g_EmiSlotLbas[EMI_SLOT_COUNT + 1];
 /* D_80183230 */
-extern u32                                g_SndXAStreamSlots[SND_XA_STREAM_COUNT];
+extern u32                        g_SndXAStreamSlots[SND_XA_STREAM_COUNT];
 /* D_8018323C */
-extern u32                                g_SndXACues[SND_XA_STREAM_COUNT];
-extern u32                                g_EmiEntryTypes[11];
+extern u32                        g_SndXACues[SND_XA_STREAM_COUNT];
+extern u32                        g_EmiEntryTypes[11];
 extern void (*g_SndXAStates[SND_XA_STATE_COUNT])(void);
 extern u16          g_SndXACueStream2[22];
 extern u16          g_SndXACueStream1[896];
