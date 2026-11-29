@@ -21,6 +21,7 @@ BMagic_SnapWaveBurst = { addr = 0x801EF1F0, type = "func", source = "Snap effect
 BMagic_SnapWaveSwing = { addr = 0x801EF36C, type = "func", source = "Snap effect routine: wave swing. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SnapWaveDrawRingA = { addr = 0x801EF79C, type = "func", source = "Snap effect routine: wave draw ring a. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SnapWaveDrawRingB = { addr = 0x801EFAA8, type = "func", source = "Snap effect routine: wave draw ring b. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_DispatchEffectModeAt7 = { addr = 0x801EFDB4, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicEffectModeRoutines, starting at entry 7." }
 BMagic_SnapSparkLaunch = { addr = 0x801EFE80, type = "func", source = "Snap effect routine: spark launch. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SnapSparkDraw = { addr = 0x801F0164, type = "func", source = "Snap effect routine: spark draw. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_AllocEffect = { addr = 0x801F0358, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 64 slots are in use in magic013 (Snap)." }

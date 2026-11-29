@@ -44,7 +44,7 @@ extern u8 D_801F5D64[];
 extern s8 D_801F5D68[];
 
 /* One of the three spinning effects the area program keeps at the work window;
- * they are 0x4BC bytes apart and func_801F349C seeds the first 0x16 bytes. */
+ * they are 0x4BC bytes apart and Area_ZubloInitSpirals seeds the first 0x16 bytes. */
 typedef struct AreaSpinEffect {
     Vec3S32 pos;    /* 0x00 - actor position, z plus 0x03800000 */
     s32     unk_0C; /* 0x0C */
@@ -56,7 +56,8 @@ typedef struct AreaSpinEffect {
 
 ASSERT_SIZE(AreaSpinEffect, 0x4BC);
 
-void func_801F2FB8(AreaSpinEffect* effect);
+/* func_801F2FB8 */
+void Area_ZubloDrawSpiral(AreaSpinEffect* effect);
 
 /* The shared frame tail of the scripted scene steps: every fifth frame it
  * advances the cell palette cycle, then draws both cell layers and the overlay. */
@@ -71,9 +72,11 @@ static inline void Area_StepSceneFrame(void) {
     func_801F482C();
 }
 
-void func_801F349C(void);
+/* func_801F349C */
+void Area_ZubloInitSpirals(void);
 
-void func_801F352C(s32* pos, s16 radius, u8 center_shade, u8 rim_shade);
+/* func_801F352C */
+void Area_ZubloDrawGlow(s32* pos, s16 radius, u8 center_shade, u8 rim_shade);
 void func_801F5174(s32 steps, s32 radius);
 void func_801F53F0(s32 radius);
 

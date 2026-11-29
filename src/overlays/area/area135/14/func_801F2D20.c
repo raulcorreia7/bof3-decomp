@@ -21,7 +21,7 @@ NON_MATCHING void func_801F2D20(void) {
     work->pos.z.fixed = adopted->pos.z.fixed;
     SELF_SET(adopted);
     if (adopted->timer != 0) {
-        if (adopted->vz < 0) {
+        if (adopted->vel.z < 0) {
             work->timer--;
         } else {
             work->timer++;
@@ -52,8 +52,10 @@ NON_MATCHING void func_801F2D20(void) {
     if (v >= 240) {
         v        = 240;
         poly->y3 = v;
+        poly->y2 = v;
+    } else {
+        poly->y2 = v;
     }
-    poly->y2    = v;
     g_Self      = work;
     v           = GetClut(0, STAGE_PALETTE_Y + 3);
     poly->clut  = v;

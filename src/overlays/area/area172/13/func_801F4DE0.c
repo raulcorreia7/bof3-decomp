@@ -13,6 +13,6 @@ MATCH void func_801F4DE0(void) {
         *counter += 1;
         work->header.mode = 2;
     }
-    func_801F4E8C(220, 200);
+    Area_TeepoFightDrawPanel(220, 200);
     func_801F4F70((s16)SELF(Actor)->screen_x, 0xC8);
 }

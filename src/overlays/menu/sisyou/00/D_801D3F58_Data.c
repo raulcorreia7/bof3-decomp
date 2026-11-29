@@ -119,32 +119,32 @@ s16 g_MenuMasterMessageIds[MASTER_MENU_MESSAGE_ID_COUNT] = {
 
 /* Step and sub-step handlers. */
 Callback g_MasterMenuStepRoutines[MASTER_MENU_STEP_COUNT] = {
-    func_801D2614, func_801D2688, func_801D278C, func_801D2BE8, func_801D32D4, func_801D3924, Menu_ApplyMasterMode,
+    Master_MenuStep0, Master_RunMenuSub, Master_RunStep2, Master_RunStep3, Master_RunStep4, Master_RunStep5, Menu_ApplyMasterMode,
 };
 
 Callback g_MasterMenuSubStepRoutines[MASTER_MENU_SUBSTEP_COUNT] = {
-    func_801D26C4,
-    func_801D2738,
+    Master_MenuSubStep0,
+    Master_MenuSubStep1,
 };
 
 Callback g_MenuMasterStep2StepRoutines[SISYOU_SUB2_HANDLER_COUNT] = {
-    Master_StartOffer, func_801D282C, func_801D28B0, func_801D29C8, func_801D2A4C, Master_StartFarewell,
+    Master_StartOffer, Master_Step2Step1, Master_Step2Step2, Master_Step2Step3, Master_Step2Step4, Master_StartFarewell,
 };
 
 Callback g_MenuMasterStep3StepRoutines[SISYOU_SUB3_HANDLER_COUNT] = {
-    func_801D0C48, func_801D0C88, func_801D2C24, func_801D2C64, func_801D12FC,
-    func_801D2CA4, func_801D30C4, func_801D3148, func_801D3258,
+    Master_Step3Step0, Master_Step3Step1, Master_Step3Step2, Master_Step3Step3, func_801D12FC,
+    Master_Step3Step5, Master_Step3Step6, Master_Step3Step7, Master_Step3Step8,
 };
 
 Callback g_MenuMasterStep4StepRoutines[SISYOU_SUB4_HANDLER_COUNT] = {
-    func_801D0C48, func_801D0C88, func_801D3310, func_801D3350, func_801D12FC,
-    func_801D3390, func_801D3714, func_801D3798, func_801D38A8,
+    Master_Step3Step0, Master_Step3Step1, func_801D3310, Master_Step4Step3, func_801D12FC,
+    Master_Step4Step5, Master_Step4Step6, Master_Step4Step7, Master_Step4Step8,
 };
 
 Callback g_MenuMasterStep5StepRoutines[SISYOU_SUB5_HANDLER_COUNT] = {
-    func_801D3960,
-    func_801D3A24,
-    func_801D3E70,
+    Master_Step5Step0,
+    Master_Step5Step1,
+    Master_Step5Step2,
 };
 
 u8 g_MenuMasterActorModes[MASTER_ACTOR_MODE_COUNT] = {

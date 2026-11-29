@@ -1,0 +1,611 @@
+#include "commu00_00.h"
+
+MATCH void func_801F0BF4(u8 task_index) {
+    u8 variant;
+
+    variant = RANDOM_MASK(0x7);
+    if (variant >= 5) {
+        variant -= 4;
+    }
+    g_Actors[task_index].unk_06 = 1;
+    g_Actors[task_index].unk_7C = variant + 0xC2;
+}
+
+/* room `subtype` (+1 of the 8-byte room rows based at g_FairyRooms). */
+
+MATCH void func_801F0C6C(u8 task_index, u8 record_type_index) {
+    SELF(Actor)->unk_06 = 1;
+
+    if ((D_801455C4 == 7 && VILLAGE_ROOM_SUBTYPE(record_type_index) != 0) || (D_801455C3 == 0xA && VILLAGE_ROOM_SUBTYPE(record_type_index) == 0)) {
+        g_Actors[task_index].unk_7C = 0xCC;
+    } else {
+        g_Actors[task_index].unk_7C = VILLAGE_ROOM_SUBTYPE(record_type_index) + 0xC8;
+    }
+}
+
+/* Byte fields of each 8-byte record-type entry. */
+#define RECORD_TYPE_FIELD_2(index) (D_801457AA[((index) & BYTE_MASK) * 8])
+
+MATCH void func_801F0D3C(u8 task_index, u8 record_type_index) {
+    u32 key_term;
+    u32 field_term;
+
+    if (D_801F2928[record_type_index & BYTE_MASK] != 0) {
+        SELF(Actor)->unk_06                     = 1;
+        g_Actors[task_index & BYTE_MASK].unk_7C = (D_801F2928[record_type_index & BYTE_MASK] + 0xD1);
+    } else {
+        SELF(Actor)->unk_06                     = 5;
+        g_Actors[task_index & BYTE_MASK].unk_7C = 0xC008;
+        SELF(Actor)->unk_18                     = 0;
+        key_term                                = (VILLAGE_ROOM_SUBTYPE(record_type_index) << 1);
+        field_term                              = (RECORD_TYPE_FIELD_2(record_type_index) + 0x11);
+        SELF(Actor)->unk_1C                     = key_term + field_term;
+    }
+}
+
+MATCH void func_801F0E1C(u8 task_index, u8 record_type_index) {
+    if (D_801F2928[record_type_index] == 0) {
+        SELF(Actor)->unk_06                     = 5;
+        SELF(Actor)->unk_18                     = 1;
+        SELF(Actor)->unk_1C                     = 1;
+        g_Actors[task_index & BYTE_MASK].unk_7C = 0xCA;
+    } else {
+        SELF(Actor)->unk_06                     = 1;
+        g_Actors[task_index & BYTE_MASK].unk_7C = (D_801F2928[record_type_index] | 0xC000);
+    }
+}
+
+MATCH void func_801F0EC8(u8 task_index) {
+    SELF(Actor)->unk_06                     = 1;
+    g_Actors[task_index & BYTE_MASK].unk_7C = 0xC003;
+}
+
+MATCH void func_801F0F08(u8 source_index, u8 task_index, u8 record_type_index) {
+    u32 elapsed;
+    u32 bucket;
+
+    SELF(Actor)->unk_06 = 1;
+
+    elapsed = g_BattleCount - g_FairyJobs[source_index].progress_anchor;
+    if (elapsed < 20) {
+        bucket = 0;
+    } else if (elapsed < 40) {
+        bucket = 1;
+    } else {
+        bucket = 2;
+    }
+
+    g_Actors[task_index].unk_7C = D_801F2930[bucket][D_801F2928[record_type_index]];
+}
+
+MATCH void func_801F0FBC(u8 source_index, u8 task_index, u8 record_type_index) {
+    if (g_FairyJobs[source_index].record_state == 0) {
+        SELF(Actor)->unk_06                     = 1;
+        g_Actors[task_index & BYTE_MASK].unk_7C = 0x51;
+    } else if (g_FairyJobs[source_index].record_state == 1) {
+        SELF(Actor)->header.flags = 0;
+    } else {
+        SELF(Actor)->unk_06                     = 1;
+        g_Actors[task_index & BYTE_MASK].unk_7C = 0xC004;
+    }
+}
+
+MATCH void func_801F1064(u8 task_index, u8 record_type_index) {
+    if (D_801F2928[record_type_index] != 0) {
+        SELF(Actor)->unk_06                     = 1;
+        g_Actors[task_index & BYTE_MASK].unk_7C = (D_801F2928[record_type_index] + 0xCF);
+    } else {
+        SELF(Actor)->unk_06                     = 5;
+        SELF(Actor)->unk_18                     = 6;
+        SELF(Actor)->unk_1C                     = 0;
+        g_Actors[task_index & BYTE_MASK].unk_7C = 0xCB;
+    }
+}
+
+MATCH void func_801F1110(u8 task_index, u8 record_type_index) {
+    u32 variant;
+
+    SELF(Actor)->unk_06 = 1;
+    variant             = ((u8*)D_801F24FC_Data.variant_counter)[record_type_index];
+
+    if (variant == 0) {
+        g_Actors[task_index].unk_7C = 0xC009;
+    } else if (variant == 1) {
+        if (SYS_TestFlag(g_SceneEventFlags, 0x92)) {
+            g_Actors[task_index].unk_7C = 0xC00B;
+        } else {
+            g_Actors[task_index].unk_7C = 0xD4;
+        }
+    } else {
+        g_Actors[task_index].unk_7C = 0xD5;
+    }
+}
+
+MATCH void func_801F1204(u8 task_index, u8 record_type_index) {
+    SELF(Actor)->unk_06         = 1;
+    g_Actors[task_index].unk_7C = (D_801F2928[record_type_index] + 0xC005);
+}
+
+MATCH void func_801F1254(u8 task_index) {
+    SELF(Actor)->unk_06                     = 1;
+    g_Actors[task_index & BYTE_MASK].unk_7C = 0xC00A;
+}
+
+MATCH s32 func_801F1294(u8* active_ui) {
+    FAIRY_VILLAGE_ACTIVE_UI = active_ui;
+    g_SceneEventState.mode  = 14;
+    Game_SetScriptActive();
+    return 0;
+}
+
+/* FAKE: the outer index is spelled `<< 3`; `* 8` lets combine fold the -1 into
+ * the table base (D_801457AB-8) and loses the retail addiu/sll pair. */
+MATCH s32 func_801F12C8(volatile Actor* slot) {
+    g_GameShopStock[slot->unk_1C].item_count = D_801457AB[(g_FairyJobs[slot->unk_05].type - 1) << 3];
+    return 0;
+}
+
+MATCH s32 Fairy_ShowPlayRecordMessage(void) {
+    char* dest;
+    char* fmt;
+
+    dest = (char*)g_TextVariables;
+    fmt  = D_801EEC44;
+    TEXT_Format(dest, fmt, g_PlayClock.hours);
+    TEXT_Format(dest + 0x20, fmt, g_PlayClock.minutes);
+    TEXT_Format(dest + 0x40, fmt, g_BattleCount);
+    TEXT_Format(dest + 0x60, fmt, D_80145030);
+    MESSAGE_START_WAIT(MSG_AREA175_PLAY_RECORD_INTRO);
+    return 0;
+}
+
+MATCH s32 func_801F13B8(void) {
+    char* dest;
+    char* fmt;
+
+    dest = (char*)g_TextVariables;
+    fmt  = D_801EEC44;
+    TEXT_Format(dest, fmt, D_80145034);
+    TEXT_Format(dest + 0x20, fmt, D_80145038);
+    TEXT_Format(dest + 0x40, fmt, D_8014503C);
+    MESSAGE_START_WAIT(MSG_AREA175_PLAY_RECORD_DRAWERS);
+    return 0;
+}
+
+MATCH s32 func_801F1444(u8* active_ui) {
+    FAIRY_VILLAGE_ACTIVE_UI     = active_ui;
+    g_SceneEventState.mode      = 21;
+    g_SceneEventState.selection = active_ui[5];
+    Game_SetScriptActive();
+    return 0;
+}
+
+MATCH s32 func_801F1484(u8* active_ui) {
+    FAIRY_VILLAGE_ACTIVE_UI     = active_ui;
+    g_SceneEventState.mode      = 22;
+    g_SceneEventState.selection = active_ui[5];
+    Game_SetScriptActive();
+    return 0;
+}
+
+MATCH s32 func_801F14C4(u8* active_ui) {
+    FAIRY_VILLAGE_ACTIVE_UI = active_ui;
+    g_SceneEventState.mode  = 23;
+    Game_SetScriptActive();
+    return 0;
+}
+
+MATCH s32 func_801F14F8(u8* active_ui) {
+    FAIRY_VILLAGE_ACTIVE_UI = active_ui;
+    g_SceneEventState.mode  = 0x17;
+    Game_SetScriptActive();
+    D_801448F2 = 1;
+    return 0;
+}
+
+MATCH s32 func_801F1538(u8* active_ui) {
+    g_SceneEventState.mode      = 23;
+    FAIRY_VILLAGE_ACTIVE_UI     = active_ui;
+    g_SceneEventState.selection = 3;
+    Game_SetScriptActive();
+    return 0;
+}
+
+MATCH s32 func_801F1578(u8* active_ui) {
+    FAIRY_VILLAGE_ACTIVE_UI     = active_ui;
+    g_SceneEventState.mode      = 24;
+    g_SceneEventState.selection = active_ui[5];
+    Game_SetScriptActive();
+    return 0;
+}
+
+MATCH s32 func_801F15B8(u8* active_ui) {
+    FAIRY_VILLAGE_ACTIVE_UI     = active_ui;
+    g_SceneEventState.mode      = 60;
+    g_SceneEventState.selection = active_ui[5];
+    Game_SetScriptActive();
+    return 0;
+}
+
+MATCH s32 func_801F15F8(u8* active_ui) {
+    FAIRY_VILLAGE_ACTIVE_UI     = active_ui;
+    g_SceneEventState.mode      = 25;
+    g_SceneEventState.selection = active_ui[5];
+    Game_SetScriptActive();
+    return 0;
+}
+
+MATCH void func_801F1638(void) {
+    u8* record = FAIRY_VILLAGE_ACTIVE_UI;
+
+    SELF_SET(record);
+    record[8] = record[0x79];
+    Script_DispatchSelector(SELF(Actor)->direction);
+}
+
+#include "shared/Scene_ClearEventState.h"
+
+/* func_801F16BC */
+MATCH void Fairy_RunCommu01Scene(void) {
+    SYS_DISPATCH_BYTE(g_FairyCommu01StepRoutines, g_SceneEventState.step);
+}
+
+/* FAKE: holds the state cell address in a local pointer so it stays in a
+ * callee-saved register across the request call, as the original does. */
+MATCH void func_801F16F8(void) {
+    u8* state;
+    s8* variant;
+
+    state = &g_GameStateIndex;
+    if (*state != GAME_REQUEST_MESSAGE) {
+        if (g_UIMessageRequest == 0xF9) {
+            variant = &g_SceneEventState.step;
+            *variant += 1;
+        } else {
+            UI_MessageStartArea(MSG_AREA175_ASK_HELP_TOPIC);
+            *state = GAME_REQUEST_MESSAGE;
+        }
+    }
+}
+
+MATCH void Fairy_LoadCommu01(void) {
+    s8* state;
+
+    EMI_ArchiveLoad(EMI_SLOT_COMMU01);
+    state = &g_SceneEventState.step;
+    *state += 1;
+}
+
+/* Cleared here: D_801F2944/D_801F2945 also serve func_801F23A4's selection
+ * latch, while the four bytes D_801F294C..D_801F294F have no reader. */
+
+/* func_801F17A4 */
+MATCH void Fairy_EndEventLoad(void) {
+    if (EMI_IsReady()) {
+        GFX_PaletteReset();
+        g_GfxPalettePending = 1;
+        D_801F294C          = 0;
+        D_801F294D          = 0;
+        D_801F294E          = 0;
+        D_801F294F          = 0;
+        D_801F2944          = 0;
+        D_801F2945          = 0;
+        FAIRY_EVENT_STEP    = FAIRY_EVENT_STEP + 1;
+    }
+}
+
+/* FAKE: the load uses the g_SceneEventState.step symbol and the store its literal address
+ * so each access materializes its own base (retail's two symbolic accesses). */
+MATCH void Fairy_ReloadPartySprites(void) {
+    u8 variant;
+
+    g_EmiStreamFlags = 0x20;
+    EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PL);
+    variant                     = g_SceneEventState.step;
+    variant                     = variant + 1;
+    MEM_PTR(u8, 0x801448ECu)[0] = variant;
+}
+
+MATCH void func_801F1874(void) {
+    if (EMI_IsReady()) {
+        func_801F1684();
+        func_801F1638();
+        func_801F0320();
+        func_801EF52C();
+    }
+}
+
+/* func_801F18BC */
+MATCH void Fairy_RunGiftScene(void) {
+    SYS_DISPATCH_BYTE(g_FairyGiftStepRoutines, g_SceneEventState.step);
+}
+
+/* 4-byte gift-shop row: the battle count, the item index and the item type;
+ * the handlers take the type first. */
+
+MATCH void Fairy_GrantGift(void) {
+    FairyGift buf[20];
+    u8*       src;
+    s32       i;
+    s32       j;
+    u32       elapsed;
+
+    memcpy(buf, g_FairyGifts, 0x50);
+    elapsed = g_BattleCount - g_FairyJobs[g_SceneEventState.selection].progress_anchor;
+    for (i = 0; i < 20; i++) {
+        if (elapsed < buf[i].num_battles) {
+            break;
+        }
+    }
+    i -= 1;
+    if (i < 0) {
+        UI_MessageStartArea(MSG_AREA175_GIFT_NOTHING);
+    } else {
+        src = Item_GetRecord(buf[i].item_type, buf[i].item_index);
+        for (j = 0; j < 12; j++) {
+            g_TextVariables[0][j] = src[j];
+        }
+        D_801490E4[0] = 0;
+        UI_MessageStartArea(MSG_AREA175_GIFT_RECEIVED);
+        if (!(Item_Add(buf[i].item_type, buf[i].item_index, 1, 0) & BYTE_MASK)) {
+            FAIRY_EVENT_STEP = FAIRY_EVENT_STEP + 1;
+        } else {
+            g_FairyJobs[g_SceneEventState.selection].progress_anchor = g_BattleCount;
+        }
+    }
+    g_GameStateIndex = GAME_REQUEST_MESSAGE;
+    FAIRY_EVENT_STEP = FAIRY_EVENT_STEP + 1;
+}
+
+MATCH void func_801F1AFC(void) {
+    if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+        func_801F1684();
+        func_801F1638();
+    }
+}
+
+/* FAKE: holds the state cell address in a local pointer so it stays in a
+ * callee-saved register across the request call, as the original does. */
+MATCH void func_801F1B30(void) {
+    u8* state;
+
+    state = &g_GameStateIndex;
+    if (*state == GAME_REQUEST_IDLE) {
+        UI_MessageStartArea(MSG_AREA175_GIFT_ITEMS_FULL);
+        *state           = GAME_REQUEST_MESSAGE;
+        FAIRY_EVENT_STEP = FAIRY_EVENT_STEP - 1;
+    }
+}
+
+/* func_801F1B8C */
+MATCH void Fairy_RunExploreReward(void) {
+    SYS_DISPATCH_BYTE(g_FairyExploreRewardStepRoutines, g_SceneEventState.step);
+}
+
+/* 4-byte weighted-roll entry: a value followed by three weight bytes. */
+
+MATCH void Fairy_RollExploreReward(void) {
+    FairyRewardRoll buf[3];
+    u8*             edp;
+    u8*             edp_tail;
+    u8*             src;
+    u32             roll;
+    u8              state;
+    s32             i;
+    s32             offset;
+    u8              high;
+    u8              low;
+
+    memcpy(buf, D_801EEC98, 12);
+    edp   = &g_SceneEventState.selection;
+    state = g_FairyJobs[*edp].record_state;
+    if (state == 3) {
+        UI_MessageStartArea(MSG_AREA175_EXPLORE_FOUND_NOTHING);
+        g_FairyJobs[*edp].progress_anchor = g_BattleCount;
+        /* FAKE: retail keeps this arm's anchor stamp in place; the barrier
+         * stops the cross-jump that merges it into the state-2 tail. */
+        FAKE_BARRIER();
+        g_FairyJobs[*edp].record_state            = 0;
+        ((Actor*)FAIRY_VILLAGE_ACTIVE_UI)->unk_7C = 0x51;
+    } else if (state == 2) {
+        roll = RANDOM_MASK(0x7F);
+        if (roll >= 101) {
+            roll = 0x64;
+        }
+        offset = g_FairyJobs[*edp].type - 1;
+        if ((u8)roll < buf[D_801457A9[offset * 8]].value) {
+            roll = 0;
+        } else {
+            roll -= buf[D_801457A9[offset * 8]].value;
+        }
+        offset = g_FairyJobs[g_SceneEventState.selection].type - 1;
+        for (i = 1; i < 3; i++) {
+            if (buf[D_801457A9[offset * 8]].weights[i - 1] >= (u8)roll) {
+                break;
+            }
+            roll -= buf[D_801457A9[offset * 8]].weights[i - 1];
+        }
+        i      = (i - 1) * 16;
+        offset = (i + RANDOM_MASK(0xF)) * 2;
+        high   = D_801F2619[offset];
+        low    = g_FairyExploreRewards[offset];
+        if (!(Item_Add(high, low, 1, 0) & BYTE_MASK)) {
+            UI_MessageStartArea(MSG_AREA175_EXPLORE_ITEMS_FULL);
+            /* The item pair was rejected: skip the refresh tail. */
+            goto done;
+        }
+        src = Item_GetRecord(high, low);
+        for (i = 0; i < 12; i++) {
+            g_TextVariables[0][i] = src[i];
+        }
+        D_801490E4[0] = 0;
+        UI_MessageStartArea(MSG_AREA175_EXPLORE_FOUND_ITEM);
+        edp_tail                                                   = &g_SceneEventState.selection;
+        g_FairyJobs[*edp_tail].progress_anchor                     = g_BattleCount;
+        /* FAKE: retail reloads the index through the materialized pointer. */
+        g_FairyJobs[*FAKE_VOLATILE_PTR(u8, edp_tail)].record_state = 0;
+        ((Actor*)FAIRY_VILLAGE_ACTIVE_UI)->unk_7C                  = 0x51;
+    } else {
+        /* No live state: leave the record untouched. */
+        goto done;
+    }
+done:
+    g_GameStateIndex = GAME_REQUEST_MESSAGE;
+    FAIRY_EVENT_STEP = FAIRY_EVENT_STEP + 1;
+}
+
+/* func_801F1E74 */
+MATCH void Fairy_RunCommu02Scene(void) {
+    SYS_DISPATCH_BYTE(g_FairyCommu02StepRoutines, g_SceneEventState.step);
+}
+
+MATCH void Fairy_LoadCommu02(void) {
+    g_AreaWalkFlags |= AREA_WALK_BUSY_ALL;
+    if (g_SceneEventState.selection == 3) {
+        EMI_ArchiveLoad(EMI_SLOT_COMMU02B);
+    } else {
+        EMI_ArchiveLoad(EMI_SLOT_COMMU02);
+    }
+    FAIRY_EVENT_STEP = FAIRY_EVENT_STEP + 1;
+}
+
+/* func_801F1F10 */
+MATCH void Fairy_RunCommu02Events(void) {
+    SYS_DISPATCH_BYTE(g_FairyCommu02Events, g_SceneEventState.selection);
+}
+
+MATCH void func_801F1F4C(void) {
+    if (EMI_IsReady() != 0) {
+        g_AreaWalkFlags &= ~AREA_WALK_BUSY_ALL;
+        func_801F1684();
+        func_801F1638();
+    }
+}
+
+/* func_801F1F9C */
+MATCH void Fairy_RunCommu03Scene(void) {
+    SYS_DISPATCH_BYTE(g_FairyCommu03StepRoutines, g_SceneEventState.step);
+}
+
+MATCH void Fairy_LoadCommu03(void) {
+    g_AreaWalkFlags |= AREA_WALK_BUSY_ALL;
+    EMI_ArchiveLoad(EMI_SLOT_COMMU03);
+    FAIRY_EVENT_STEP = FAIRY_EVENT_STEP + 1;
+}
+
+/* func_801F2020 */
+MATCH void Fairy_RunCommu04Scene(void) {
+    SYS_DISPATCH_BYTE(g_FairyCommu04StepRoutines, g_SceneEventState.step);
+}
+
+MATCH void func_801F205C(void) {
+    u32 record_byte;
+    u8  entry_index;
+    u8  variant;
+    u16 message_id;
+    u8* src;
+    u8* edp;
+    s32 i;
+    u8  index;
+
+    record_byte = g_FairyJobs[g_SceneEventState.selection].unk_03;
+    entry_index = record_byte >> 4;
+    variant     = entry_index;
+    if (D_801F26CC[variant].count == 0) {
+        message_id = D_801F26CC[variant].message_id;
+        if (variant == 0) {
+            FAIRY_EVENT_STEP = 2;
+        } else {
+            index                       = g_SceneEventState.step;
+            index                       = index + 1;
+            MEM_PTR(u8, 0x801448ECu)[0] = index;
+        }
+    } else {
+        /* FAKE: for-loop init + indexed copy, the shape the matched twin
+         * Fairy_GrantGift in this unit uses: cc1 emits the `i = 0` before the
+         * call-result copy (retail `move v1,zero` at 0xb0, `move a0,v0` at
+         * 0xb4). */
+        src = Item_GetRecord(record_byte & 0xF, g_FairyJobs[g_SceneEventState.selection].record_state);
+        for (i = 0; i < 12; i++) {
+            g_TextVariables[0][i] = src[i];
+        }
+        D_801490E4[0] = 0;
+        edp           = &g_SceneEventState.selection;
+        if (Item_Add(g_FairyJobs[*edp].unk_03 & 0xF, g_FairyJobs[*edp].record_state,
+                     /* The pending count's low byte: retail loads one byte. */
+                     ((u8*)D_801F26CC)[entry_index * 6 + 4], 0) &
+            BYTE_MASK) {
+            g_FairyJobs[*edp].record_state = 0;
+            g_FairyJobs[*edp].unk_03       = 0;
+            message_id                     = D_801F26CC[entry_index].message_id;
+        } else {
+            message_id = D_801F26CC[entry_index].item_id;
+        }
+        FAIRY_EVENT_STEP = FAIRY_EVENT_STEP + 1;
+    }
+    MESSAGE_START_WAIT((s16)message_id);
+}
+
+MATCH void Fairy_LoadCommu04(void) {
+    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+        g_AreaWalkFlags |= AREA_WALK_BUSY_ALL;
+        EMI_ArchiveLoad(EMI_SLOT_COMMU04);
+        FAIRY_EVENT_STEP = FAIRY_EVENT_STEP + 1;
+    }
+}
+
+/* func_801F228C */
+MATCH void Fairy_RunCommu05Scene(void) {
+    SYS_DISPATCH_BYTE(g_FairyCommu05StepRoutines, g_SceneEventState.step);
+}
+
+MATCH void Fairy_LoadCommu05(void) {
+    if (D_80145E44 == 0 && g_FairyVillagePendingQueueCount == 0 && g_FairyVillageUpdateCount == 0) {
+        g_SceneEventState.mode = SCENE_EVENT_MESSAGE;
+    } else {
+        g_AreaWalkFlags |= AREA_WALK_BUSY_ALL;
+        EMI_ArchiveLoad(EMI_SLOT_COMMU05);
+        FAIRY_EVENT_STEP = FAIRY_EVENT_STEP + 1;
+    }
+}
+
+MATCH void func_801F235C(void) {
+    if (EMI_IsReady()) {
+        g_AreaWalkFlags &= ~AREA_WALK_BUSY_ALL;
+        func_801F1684();
+    }
+}
+
+/* Exe loader entry point (func_801636A0): resets the request block for `arg0`. */
+
+/* FAKE: the original reads the variant byte through its address, kept in one register. */
+MATCH void func_801F23A4(void) {
+    s8* variant;
+
+    variant = &g_SceneEventState.step;
+    switch (*variant) {
+        case 0:
+            D_801F2945 = g_SndBGMId;
+            SND_SeqStop(g_SelectionSepSlots[D_801F2945 * 4], g_SelectionSequences[D_801F2945 * 4]);
+            SND_XAStartStream(D_801F2944 == 0 ? 8 : 10, 1);
+            /* FAKE: the original spells this increment off the neighboring mode
+             * byte, so the switch's cached g_SceneEventState.step address is not reused; both
+             * expressions resolve to 0x801448EC. */
+            ((s8*)&g_SceneEventMode)[1] += 1;
+            break;
+        case 1:
+            if ((SND_XAIsIdle() & BYTE_MASK) != 0) {
+                MESSAGE_START_WAIT(MSG_AREA175_SEE_YOU_LATER_END);
+                *variant += 1;
+            }
+            break;
+        case 2:
+            if (g_GameStateIndex != *variant) {
+                SND_BGMPlay(D_801F2945, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+                g_AreaWalkFlags &= ~AREA_WALK_BUSY_ALL;
+                func_801F1684();
+                func_801F1638();
+            }
+            break;
+    }
+}

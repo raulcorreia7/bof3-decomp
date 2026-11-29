@@ -18,7 +18,7 @@ MATCH s32 func_800AA8FC(void) {
             off   = slot * BATTLE_PARTY_STRIDE;
             flags = g_Game.members[slot].u.turn.damage_flags.value;
             if (flags & 0x8) {
-                if ((func_800AA874((u8)g_Battle.action->unk_02) & BYTE_MASK) == 0) {
+                if ((Battle_HasLearnedAbility((u8)g_Battle.action->unk_02) & BYTE_MASK) == 0) {
                     type = g_Battle.action->unk_02;
                     if (D_801CA71C[type].mask & 0x200) {
                         Char_AbilityAdd(type, slot, 0, 1);

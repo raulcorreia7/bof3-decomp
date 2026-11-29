@@ -13,7 +13,7 @@ MATCH void Battle_Reset(void) {
     u8   slot;
     u8   index;
 
-    func_801DE804();
+    Battle_ClearEventSlots();
     slot          = 0;
     living_count  = &g_Battle.living_party_count;
     *living_count = 0;

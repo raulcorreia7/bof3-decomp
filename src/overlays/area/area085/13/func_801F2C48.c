@@ -11,5 +11,5 @@ MATCH void func_801F2C48(void) {
     work->tint.bytes.rgb.g   = 0;
     work->tint.bytes.rgb.r   = 0;
     Area_DrawScreenTint();
-    func_801F2FCC();
+    Area_GarrFightRedrawSprites();
 }

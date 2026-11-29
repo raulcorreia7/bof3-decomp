@@ -31,7 +31,7 @@ MATCH void func_801D8DF8(s16 x, s16 y, u8 index) {
     } else {
         mode = (g_Game.members[index].chr.status >> 0xB) & 4;
     }
-    func_801DA078((u16)(x + 2), (u16)(y + 0xA), 0);
+    Battle_DrawStatLabel((u16)(x + 2), (u16)(y + 0xA), 0);
     Battle_DrawSmallNumber((s16)(x + 0x14), (s16)(y + 0xC), mode, g_Game.members[index].chr.hp);
     mode = (g_Game.members[index].chr.status >> 0xD) & 2;
     TEXT_FormatLiteral(g_UITextFormatBuffer, D_801D0C6C);

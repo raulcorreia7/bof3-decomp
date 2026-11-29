@@ -1,0 +1,25 @@
+#include "sisyou_00.h"
+
+/* Panel-lock flag owned by the main executable. */
+
+/* Stock count and the two strided per-entry tables (0x140-byte stock records, 0xA4-byte item records); the 2-D form keeps the original's symbol+index addressing. */
+
+/* func_801D3148 */
+MATCH void Master_Step3Step7(void) {
+    s32 i;
+
+    if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+        return;
+    }
+    for (i = 0; i < g_Game.party_size; i++) {
+        if (g_Characters[g_Game.members[i].character_index].master_id != g_SceneEventState.selection) {
+            break;
+        }
+    }
+    if (i < g_Game.party_size) {
+        g_MenuMasterSubStep = 0;
+        return;
+    }
+    MESSAGE_START_WAIT((s16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_ALL_ENROLLED));
+    g_MenuMasterSubStep++;
+}

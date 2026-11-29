@@ -230,7 +230,8 @@ MATCH void func_801EF54C(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
 }
 
-MATCH void func_801EFF40(void) {
+/* func_801EFF40 */
+MATCH void BMagic_DispatchEffectModeAt5(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 5), 1, g_Self);
 }
 

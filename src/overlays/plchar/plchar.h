@@ -6,23 +6,19 @@
 #include "sys/exe.h"
 #include "common/util.h"
 
-/* The two route directions a character program turns between; an image that turns between
- * other directions defines both before including this file. */
+/* The two route directions a character program turns between; an image that turns between other directions defines both before including this file. */
 #ifndef CHARACTER_FACING_AWAY
 #define CHARACTER_FACING_AWAY FACING_DOWN
 #define CHARACTER_FACING_BACK FACING_RIGHT
 #endif
 
-/* The type-0 loader copies the character program to 0x801CE400 and compares
- * its first word with the archive TOC cache. All 19 programs carry 33 + the
- * name-order ordinal (0x21-0x33); code follows at +0x04. */
+/* The type-0 loader copies the character program to 0x801CE400 and compares its first word, 33 + the name-order ordinal (0x21-0x33), with the archive TOC cache; code follows at +0x04. */
 #define PLCHAR_PROGRAM_FIRST                                     33
 
-/* Runs one route step's script: when the facing index has reached the direction byte, it selects the script id for the turn (0x40 at the back facing, 0x41 at the away facing) and advances the task state; otherwise it counts the step timer down, and on zero re-arms it and requests the next script. The body of every PlChar_RunStepScript member; each passes the two facing values at which it selects script 0x40 and 0x41. */
+/* Runs one route step's script: when the facing index has reached the direction byte, it selects the script id for the turn (0x40 at the back facing, 0x41 at the away facing) and advances the task state. */
 #define CHAR_RUN_STEP_SCRIPT(FACING_SCRIPT_40, FACING_SCRIPT_41) CHAR_RUN_STEP_CASES(FACING_SCRIPT_40, 0x40, FACING_SCRIPT_41, 0x41)
 
-/* The same step with the two switch cases written in the given order: a member whose
- * retail switch tests the 0x41 facing first passes the 0x41 case first. */
+/* The same step with the two switch cases written in the given order: a member whose retail switch tests the 0x41 facing first passes the 0x41 case first. */
 #define CHAR_RUN_STEP_CASES(FIRST_FACING, FIRST_SCRIPT, SECOND_FACING, SECOND_SCRIPT)        \
     if (SELF(Actor)->direction == SELF(Actor)->unk_03) {                                     \
         switch (SELF(Actor)->direction) {                                                    \
@@ -44,7 +40,7 @@
         }                                                                                    \
     }
 
-/* Starts the character's walk route: picks the direction away from the work record's current route index with the resident selector (Actor_GetTurnStep), stores it in the direction byte at +0x03, arms the step timer at +0x09 and advances the task state at +0x02. The body of every PlChar_StartTurn member; each passes the two facing values it turns between. */
+/* Starts the character's walk route: picks the direction away from the work record's current route index with the resident selector (Actor_GetTurnStep), stores it in the direction byte at +0x03, arms the step timer at +0x09 and advances the task state at +0x02. */
 #define CHAR_START_TURN(FACING_BACK, FACING_AWAY)                                                \
     if (abs(SELF(Actor)->direction - FACING_BACK) > abs(SELF(Actor)->direction - FACING_AWAY)) { \
         SELF(Actor)->param.turn_delta = Actor_GetTurnStep(FACING_AWAY);                          \
@@ -56,14 +52,14 @@
     SELF(Actor)->timer = 2;                                                                      \
     SELF(Actor)->header.step++
 
-/* Runs this image's turn preparation, requests the script of the character's current facing and sets the task to state 0xB, step 1. The body of every character's facing-turn start; each passes its preparation function. */
+/* Runs this image's turn preparation, requests the script of the character's current facing and sets the task to state 0xB, step 1. */
 #define CHAR_START_FACING_TURN(PREPARE)                      \
     PREPARE();                                               \
     Script_Request((SELF(Actor)->direction - 1) / 2 + 0x42); \
     SELF(Actor)->unk_0A = 0xB;                               \
     SELF(Actor)->unk_03 = 1
 
-/* Chooses a direction and requests its script: steps direction to a free neighbouring facing when it is even (CHECK reports whether the facing is free), then runs this image's turn preparation PREPARE and starts the facing script. The body of every PlChar_FaceFreeDirection; each passes its two functions. */
+/* Chooses a direction and requests its script. */
 /* PlChar_FaceFreeDirection (plp016 0x801CF7B4, plp026 0x801CFBD8, plp056 0x801CF9DC, plp267 0x801CEEB0, plp467
  * 0x801CE8D4, plp567 0x801CECB4, plp678 0x801CE6B8) */
 #define CHAR_FACE_FREE_DIRECTION(CHECK, PREPARE)                             \
@@ -103,8 +99,7 @@
         }                                                                                                   \
     }
 
-/* Turns an even facing one step back, probes the clearance ahead and requests the script of the facing the character
- * now holds, then advances the step. The body of every plchar program's free-facing start. */
+/* Turns an even facing one step back, probes the clearance ahead and requests the script of the facing the character now holds, then advances the step. */
 /* func_801CF750 (plp015), func_801CEE4C (plp257), func_801CE870 (plp457), func_801CF37C (plp056), func_801CE654 (plp567 and plp578), func_801CFB74 (plp025) */
 #define CHAR_START_FREE_FACING                            \
     s16 dist;                                             \
@@ -199,7 +194,5 @@ s32 PlChar_ProbeCellSpawn(s16 x, s16 y);
         return 0;                                                                                                            \
     }
 
-/* The retail caller passes the cue word unmasked (the delay slot holds the
- * add, not a zero-extend), so this unit sees the resident dispatcher's
- * argument as a full word. */
+/* The retail caller passes the cue word unmasked (the delay slot holds the add, not a zero-extend), so this unit sees the resident dispatcher's argument as a full word. */
 #endif

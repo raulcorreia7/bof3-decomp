@@ -40,7 +40,7 @@ MATCH void Battle_WaitVoiceSlots(void) {
             g_Battle.panel_slot      = 0;
             EMI_ArchiveLoad(EMI_SLOT_COMN_SE);
         }
-        func_801DB494();
+        Battle_ClearTurnRecords();
         for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
             if (!Battle_SlotIsBlocked(i)) {
                 g_Game.members[i].header.mode = 2;

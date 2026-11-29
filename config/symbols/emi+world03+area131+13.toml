@@ -6,7 +6,10 @@ Area_SubCameraOffsetY10 = { addr = 0x801F2D78, type = "func", source = "Shifts t
 Area_AddCameraOffsetY10 = { addr = 0x801F2DA0, type = "func", source = "Adds 0xA to g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_SubCameraOffsetY20 = { addr = 0x801F2DC8, type = "func", source = "Shifts the area camera up." }
 Area_AddCameraOffsetY20 = { addr = 0x801F2DF0, type = "func", source = "Shifts the area camera down." }
+Area_ZigBoatSubCameraOffsetY30 = { addr = 0x801F2E18, type = "func", source = "area131 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_ZigBoatAddCameraOffsetY30 = { addr = 0x801F2E40, type = "func", source = "area131 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_SubCameraOffsetY2 = { addr = 0x801F2E68, type = "func", source = "Subtracts 2 from g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_AddCameraOffsetY2 = { addr = 0x801F2E90, type = "func", source = "Adds 2 to g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_SaveLeaderFacing = { addr = 0x801F2EB8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_ZigBoatStartEvent22 = { addr = 0x801F2F08, type = "func", source = "area131 routine; role read from the body, the PC port routine at the same address agrees" }
 Scene_ClearEventState = { addr = 0x801F2F1C, type = "func", source = "Clears the scene event state." }

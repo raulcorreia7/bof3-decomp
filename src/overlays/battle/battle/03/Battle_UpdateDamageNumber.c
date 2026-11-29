@@ -20,15 +20,15 @@ MATCH void Battle_UpdateDamageNumber(void) {
                 break;
             case 1:
                 work = D_801EC2E0;
-                func_801D9804(COORD_INT(work->pos.x), COORD_INT(work->pos.y), work->unk_27, 2);
+                Battle_DrawDamageLabel(COORD_INT(work->pos.x), COORD_INT(work->pos.y), work->unk_27, 2);
                 break;
             case 2:
                 work = D_801EC2E0;
-                func_801D9804(COORD_INT(work->pos.x), COORD_INT(work->pos.y), work->unk_27, 1);
+                Battle_DrawDamageLabel(COORD_INT(work->pos.x), COORD_INT(work->pos.y), work->unk_27, 1);
                 break;
             case 3:
                 work = D_801EC2E0;
-                func_801D9804(COORD_INT(work->pos.x), COORD_INT(work->pos.y), work->unk_27, 0);
+                Battle_DrawDamageLabel(COORD_INT(work->pos.x), COORD_INT(work->pos.y), work->unk_27, 0);
                 break;
             case 4:
                 break;

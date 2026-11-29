@@ -21,7 +21,7 @@
  * its agility, its action mode and the level-priority multiplier table at
  * 0x801EAF3C (enemy scores also add a random value), then sorts the
  * BattleRank rows at 0x801EB550 high to low. Each battler runs its step
- * handler from D_801EB120 (party) or its record's handler (enemy); actions are
+ * handler from g_BattlePartyModeRoutines (party) or its record's handler (enemy); actions are
  * queued in the 48 slots at 0x801EC330 and dispatched by Battle_UpdateEffects
  * (0x801E5824) through the handler table at 0x801D0CC0.
  *
@@ -124,7 +124,7 @@ void              func_800A8540(void);
 void              func_800A8C60(void);
 void              func_800A8D80(void);
 u8                func_800A94A8(void);
-u8                func_800A955C(void);
+u8                Battle_PickRandomEnemySlot(void);
 s32               func_800A99AC(void);
 s32               func_800A9A84(void);
 s32               func_800A9B44(void);

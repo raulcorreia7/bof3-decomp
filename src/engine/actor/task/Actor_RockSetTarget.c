@@ -15,6 +15,7 @@ MATCH void Actor_RockSetTarget(s32 step_byte) {
                 goto set_state;
             }
         } else if (vel < 0) {
+            /* keep the current tile */
         } else {
             goto set_state;
         }
@@ -27,6 +28,7 @@ MATCH void Actor_RockSetTarget(s32 step_byte) {
                 goto set_state;
             }
         } else if (vel < 0) {
+            /* keep the current tile */
         } else {
             goto set_state;
         }

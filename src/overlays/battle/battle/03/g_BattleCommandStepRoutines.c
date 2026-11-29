@@ -287,7 +287,7 @@ u8 s_BattlePanelYOffsets[20] = {
 static u8 s_gap_801EB11C[4] = {0};
 
 /* 0x801EB120 */
-Callback D_801EB120[15] = {
+Callback g_BattlePartyModeRoutines[15] = {
     (Callback)func_801DEF0C, (Callback)func_801DEFDC, (Callback)func_801DF3B8, (Callback)func_801DF3F8, (Callback)func_801DF8AC,
     (Callback)func_801DFA1C, (Callback)func_801DFBDC, (Callback)func_801E1670, (Callback)func_801E1990, (Callback)func_801E1B5C,
     (Callback)func_801E1B64, (Callback)func_801E1C78, (Callback)func_801E1CD8, (Callback)func_801DF768, (Callback)func_801DF7EC,

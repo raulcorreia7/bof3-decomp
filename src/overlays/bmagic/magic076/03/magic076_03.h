@@ -17,6 +17,7 @@ extern BattleEffect  D_801F04A4[];
 
 u8   func_801EF2E8(void);
 void func_801EF698(void);
-void func_801EF8A8(void);
+/* func_801EF8A8 */
+void BMagic_DispatchEffectModeAt6(void);
 
 #endif

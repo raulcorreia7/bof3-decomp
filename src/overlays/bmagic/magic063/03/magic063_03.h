@@ -26,7 +26,8 @@ extern s16 D_801F0434[];
 extern u8  D_801F043C[];
 /* func_801EECF8 */
 void       BMagic_SuddenDeathSpawn(void);
-void       func_801EF340(void);
+/* func_801EF340 */
+void       BMagic_DispatchEffectModeAt1(void);
 /* func_801EF994 */
 void       Effect_SetOrbitModelMatrix(void);
 /* func_801EFA5C */

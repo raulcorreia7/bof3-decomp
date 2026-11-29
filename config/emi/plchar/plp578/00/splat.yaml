@@ -9,12 +9,12 @@ segments:
     subsegments:
       - [0x0, .data, D_801CE400]
       - [0x4, c, plchar_turn_script]
-      - [0x114, c, 114]
-      - [0x738, c, 738]
-      - [0xBC4, c, BC4]
-      - [0xE4C, c, E4C]
+      - [0x114, c, plchar_poll_script_request]
+      - [0x738, c, plchar_walk_step]
+      - [0xBC4, c, plchar_advance_script]
+      - [0xE4C, c, plchar_probe_cell_spawn]
       - [0x1044, c, plchar_spawn_actor]
-      - [0x136C, c, 136C]
+      - [0x136C, c, plchar_spawned_actor_turn]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code

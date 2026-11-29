@@ -8,5 +8,5 @@ MATCH void func_801F2E64(void) {
     if ((s16)FIELD(u16, work, 0x30) < -0xFF) {
         work[2]++;
     }
-    func_801F3050();
+    Area_BlockRoomDrawGate();
 }

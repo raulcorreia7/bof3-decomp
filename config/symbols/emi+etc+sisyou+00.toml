@@ -3,6 +3,8 @@ g_MasterMenuOverlayHeader = { addr = 0x801D0C00, source = "The master menu overl
 g_MenuCurrentValueFormat = { addr = 0x801D0C08, source = "Format of the current value of an HP or AP pair printed in a party row (Menu_DrawMasterPartyRow); the maximum follows through g_MenuMaxValueFormat." }
 g_MenuMaxValueFormat = { addr = 0x801D0C10, source = "Format of the maximum value of an HP or AP pair, printed after the current value (g_MenuCurrentValueFormat)." }
 Menu_ResetMasterPanel = { addr = 0x801D0C18, type = "func", source = "Clears the master panel step, sub-step, lock and scroll bytes D_801D4285 to D_801D4289; the game overlay calls it after streaming slot 0x267." }
+Master_Step3Step0 = { addr = 0x801D0C48, type = "func", source = "Step 0 of g_MenuMasterStep3StepRoutines, referenced nowhere else; its role is the index" }
+Master_Step3Step1 = { addr = 0x801D0C88, type = "func", source = "Step 1 of g_MenuMasterStep3StepRoutines, referenced nowhere else; its role is the index" }
 Menu_DrawStatPanel = { addr = 0x801D1444, type = "func", source = "Draws the stat panel of party member palette_index at panel_x, panel_y: the power, defense, intelligence and agility labels with their u16 values from the character record, the status text when the status byte is not GAME_NONE, and the panel border sprite runs." }
 Menu_DrawMasterPartyRow = { addr = 0x801D177C, type = "func", source = "Draws one party row of the master menu: portrait, name, level and experience line, with the poison and confusion tags." }
 Menu_DrawExperienceLine = { addr = 0x801D1B28, type = "func", source = "Draws the red experience line of a character from x, y: its length is the experience gained since level, scaled by 57 over the span to the next level, and is zero when both levels need the same experience." }
@@ -12,8 +14,34 @@ Menu_DrawHeaderBar = { addr = 0x801D1E54, type = "func", source = "Draws the win
 Menu_DrawPortrait = { addr = 0x801D23A0, type = "func", source = "Draws a 40x48 character portrait from g_MenuPortraitAtlas record atlas_index at sprite_x, sprite_y, shaded dark when shade_mode is nonzero." }
 Menu_DrawPanelIcon = { addr = 0x801D2520, type = "func", source = "Draws one menu icon cell at x, y from atlas position u, v with clut and the grey level color, through MenuDrawPanelIcon." }
 Menu_UpdateMaster = { addr = 0x801D25D8, type = "func", source = "Runs the g_MasterMenuStepRoutines handler selected by the panel step byte g_MenuMasterStep; the game overlay runs it each frame." }
+Master_MenuStep0 = { addr = 0x801D2614, type = "func", source = "Step 0 of g_MasterMenuStepRoutines, referenced nowhere else; its role is the index" }
+Master_RunMenuSub = { addr = 0x801D2688, type = "func", source = "step 1 of g_MasterMenuStepRoutines: runs the g_MasterMenuSubStepRoutines step the sub-step byte selects" }
+Master_MenuSubStep0 = { addr = 0x801D26C4, type = "func", source = "Step 0 of g_MasterMenuSubStepRoutines, referenced nowhere else; its role is the index" }
+Master_MenuSubStep1 = { addr = 0x801D2738, type = "func", source = "Step 1 of g_MasterMenuSubStepRoutines, referenced nowhere else; its role is the index" }
+Master_RunStep2 = { addr = 0x801D278C, type = "func", source = "step 2 of g_MasterMenuStepRoutines: runs the g_MenuMasterStep2StepRoutines step the sub-step byte selects" }
 Master_StartOffer = { addr = 0x801D27C8, type = "func", source = "starts the master skill offer message in the sisyou menu" }
+Master_Step2Step1 = { addr = 0x801D282C, type = "func", source = "Step 1 of g_MenuMasterStep2StepRoutines, referenced nowhere else; its role is the index" }
+Master_Step2Step2 = { addr = 0x801D28B0, type = "func", source = "Step 2 of g_MenuMasterStep2StepRoutines, referenced nowhere else; its role is the index" }
+Master_Step2Step3 = { addr = 0x801D29C8, type = "func", source = "Step 3 of g_MenuMasterStep2StepRoutines, referenced nowhere else; its role is the index" }
+Master_Step2Step4 = { addr = 0x801D2A4C, type = "func", source = "Step 4 of g_MenuMasterStep2StepRoutines, referenced nowhere else; its role is the index" }
 Master_StartFarewell = { addr = 0x801D2B64, type = "func", source = "Starts the master's farewell message (g_MenuMasterMessageIds + MASTER_MESSAGE_FAREWELL) once and moves the master menu to step 6; the last entry of g_MenuMasterStep2StepRoutines, which starts with Master_StartOffer." }
+Master_RunStep3 = { addr = 0x801D2BE8, type = "func", source = "step 3 of g_MasterMenuStepRoutines: runs the g_MenuMasterStep3StepRoutines step the sub-step byte selects" }
+Master_Step3Step2 = { addr = 0x801D2C24, type = "func", source = "Step 2 of g_MenuMasterStep3StepRoutines, referenced nowhere else; its role is the index" }
+Master_Step3Step3 = { addr = 0x801D2C64, type = "func", source = "Step 3 of g_MenuMasterStep3StepRoutines, referenced nowhere else; its role is the index" }
+Master_Step3Step5 = { addr = 0x801D2CA4, type = "func", source = "Step 5 of g_MenuMasterStep3StepRoutines, referenced nowhere else; its role is the index" }
+Master_Step3Step6 = { addr = 0x801D30C4, type = "func", source = "Step 6 of g_MenuMasterStep3StepRoutines, referenced nowhere else; its role is the index" }
+Master_Step3Step7 = { addr = 0x801D3148, type = "func", source = "Step 7 of g_MenuMasterStep3StepRoutines, referenced nowhere else; its role is the index" }
+Master_Step3Step8 = { addr = 0x801D3258, type = "func", source = "Step 8 of g_MenuMasterStep3StepRoutines, referenced nowhere else; its role is the index" }
+Master_RunStep4 = { addr = 0x801D32D4, type = "func", source = "step 4 of g_MasterMenuStepRoutines: runs the g_MenuMasterStep4StepRoutines step the sub-step byte selects" }
+Master_Step4Step3 = { addr = 0x801D3350, type = "func", source = "Step 3 of g_MenuMasterStep4StepRoutines, referenced nowhere else; its role is the index" }
+Master_Step4Step5 = { addr = 0x801D3390, type = "func", source = "Step 5 of g_MenuMasterStep4StepRoutines, referenced nowhere else; its role is the index" }
+Master_Step4Step6 = { addr = 0x801D3714, type = "func", source = "Step 6 of g_MenuMasterStep4StepRoutines, referenced nowhere else; its role is the index" }
+Master_Step4Step7 = { addr = 0x801D3798, type = "func", source = "Step 7 of g_MenuMasterStep4StepRoutines, referenced nowhere else; its role is the index" }
+Master_Step4Step8 = { addr = 0x801D38A8, type = "func", source = "Step 8 of g_MenuMasterStep4StepRoutines, referenced nowhere else; its role is the index" }
+Master_RunStep5 = { addr = 0x801D3924, type = "func", source = "step 5 of g_MasterMenuStepRoutines: runs the g_MenuMasterStep5StepRoutines step the sub-step byte selects" }
+Master_Step5Step0 = { addr = 0x801D3960, type = "func", source = "Step 0 of g_MenuMasterStep5StepRoutines, referenced nowhere else; its role is the index" }
+Master_Step5Step1 = { addr = 0x801D3A24, type = "func", source = "Step 1 of g_MenuMasterStep5StepRoutines, referenced nowhere else; its role is the index" }
+Master_Step5Step2 = { addr = 0x801D3E70, type = "func", source = "Step 2 of g_MenuMasterStep5StepRoutines, referenced nowhere else; its role is the index" }
 Menu_ApplyMasterMode = { addr = 0x801D3ED0, type = "func", source = "Writes the actor mode g_MenuMasterActorModes[g_SceneEventSelection] into the header of g_Actors[g_ScriptVars[3]] and closes the panel." }
 g_MenuLabelPower = { addr = 0x801D4038, source = "Text of the power label, drawn by Menu_DrawStatPanel at the left of the first stat row." }
 g_MenuLabelDefense = { addr = 0x801D403C, source = "Text of the defense label, drawn by Menu_DrawStatPanel at the left of the second stat row." }

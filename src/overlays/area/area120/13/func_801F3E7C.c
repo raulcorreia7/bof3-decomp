@@ -7,7 +7,7 @@ MATCH void func_801F3E7C(void) {
     if ((MEM(s32, SELF(Actor)->vel.x) & 0xFFFF00) == 0x30600) {
         SELF(Actor)->timer       = 0;
         SELF(Actor)->header.step = 5;
-        func_801F3DF0();
+        Area_GaistPulseStep();
     } else {
         SELF(Actor)->timer += 8;
         x = abs(64 - SELF(Actor)->timer) + 0x40;
@@ -16,6 +16,6 @@ MATCH void func_801F3E7C(void) {
             SELF(Actor)->timer       = 0;
             SELF(Actor)->header.step = 2;
         }
-        func_801F3F5C(x, y, 1, 0);
+        Area_GaistDrawPulse(x, y, 1, 0);
     }
 }

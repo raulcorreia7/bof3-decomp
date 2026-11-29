@@ -26,7 +26,8 @@ s32               Battle_HasMidasStone(void);
 u16               Battle_GetLevelUpGain(s32 id, s32 flag);
 /* func_801EFE5C */
 extern void       Battle_DrawLevelUpRows(void);
-void              func_801F039C(s16 x, s16 y, s16 width, s16 height);
+/* func_801F039C */
+void              Battle_DrawResultWindow(s16 x, s16 y, s16 width, s16 height);
 /* The battle panel helpers of BATTLE.EMI: a corner or edge shape and the two frame lines. */
 void              func_801D9AB4(s16 x, s16 y, s32 shape, s32 shade);
 void              func_801DA5A8(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);

@@ -1,0 +1,49 @@
+#include "area016_13.h"
+
+#include "overlays/area/shared/func_801F30EC.h"
+
+#include "overlays/area/shared/Area_WidenActor.h"
+
+#include "overlays/area/shared/Area_RequestRestartOnEntryChange.h"
+
+#include "overlays/area/shared/Actor_ZoomOut.h"
+
+#include "overlays/area/shared/Actor_SetScreenOrigin.h"
+
+MATCH void func_801F341C(void) {
+    SYS_DISPATCH_BYTE(D_801F5114, SELF(Actor)->header.mode);
+}
+
+#include "overlays/area/shared/Actor_NextStep.h"
+
+#include "overlays/area/shared/func_801F34A0.h"
+
+MATCH void func_801F34C8(void) {
+    SYS_DISPATCH_BYTE(D_801F511C, SELF(Actor)->header.step);
+}
+
+#include "overlays/area/shared/Actor_SlideScreenLeft.h"
+
+#include "overlays/area/shared/Actor_SlideScreenX.h"
+
+#include "overlays/area/shared/Area_Update.h"
+
+#include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
+
+MATCH void func_801F368C(void) {
+    SYS_DISPATCH_BYTE(D_801F512C, SELF(Actor)->unk_03);
+}
+
+#include "overlays/area/shared/Actor_SetScreenBottom.h"
+
+#include "overlays/area/shared/func_801F3750.h"
+
+#include "overlays/area/shared/func_801F3828.h"
+
+#include "overlays/area/shared/func_801F3928.h"
+
+#include "overlays/area/shared/Area_DrawHUDSprite.h"
+
+#include "overlays/area/shared/Area_DrawHUD.h"
+
+#include "overlays/area/shared/Area_DrawGradientDiamond.h"

@@ -2,5 +2,5 @@
 
 MATCH void func_800B258C(void) {
     MenuPanelTask* task = g_UIPanelCurrent;
-    func_800B4220(task->pos.vx, task->pos.vy, task->unk_0B);
+    Battle_DrawUseEquipBoxes(task->pos.vx, task->pos.vy, task->unk_0B);
 }

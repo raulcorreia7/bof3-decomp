@@ -6,7 +6,7 @@ MATCH void func_801F4DE0(void) {
     g_Game.current->u.field.mode.unsigned_value = 1;
     count                                       = SELF(Actor)->timer;
     if (count == 0) {
-        func_801F4E3C();
+        Area_TidalCavesWalkLeaderStep();
     } else {
         SELF(Actor)->timer = count - 1;
         Actor_MovementUpdate();

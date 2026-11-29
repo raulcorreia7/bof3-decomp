@@ -13,7 +13,7 @@ MATCH void BMagic_TornadoTask(void) {
     BMagic_DispatchTaskPair(BMagic_TornadoStart, func_801EF118);
     Battle_ProjectRange();
 
-    BMAGIC_RUN_EFFECT_SLOTS(D_801F0694, func_801EFE48);
+    BMAGIC_RUN_EFFECT_SLOTS(D_801F0694, BMagic_DispatchEffectModeAt5);
 }
 
 /* func_801EED0C */
@@ -295,7 +295,8 @@ MATCH void BMagic_TornadoFunnelDrawBand(s32 phase, s32 radius) {
     }
 }
 
-MATCH void func_801EFE48(void) {
+/* func_801EFE48 */
+MATCH void BMagic_DispatchEffectModeAt5(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines + 5, 1, g_Self);
 }
 

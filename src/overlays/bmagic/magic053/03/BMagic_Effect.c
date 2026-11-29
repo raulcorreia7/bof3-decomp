@@ -13,7 +13,7 @@ MATCH void BMagic_LavaburstTask(void) {
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 
-    BMAGIC_RUN_EFFECT_SLOTS(D_801F0578, func_801EFD50);
+    BMAGIC_RUN_EFFECT_SLOTS(D_801F0578, BMagic_DispatchEffectModeAt6);
 }
 
 /* func_801EED18 */

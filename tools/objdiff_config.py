@@ -29,6 +29,7 @@ from collections import Counter
 from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -113,6 +114,12 @@ MAP_TEXT = re.compile(
 )
 
 
+@cache
+def _symbols_mtime(root: Path) -> float:
+    """The newest change among the symbol tables, read once."""
+    return max(path.stat().st_mtime for path in symbol_files(root))
+
+
 @dataclass(frozen=True)
 class Project:
     """One checkout and the Meson build directory the project and units live in."""
@@ -143,9 +150,9 @@ class Project:
         if icon_hand:
             output = output.with_suffix(".hand.o")
         output.parent.mkdir(parents=True, exist_ok=True)
-        inputs = [*sources, *symbol_files(self.root)]
-        if not output.is_file() or any(
-            source.stat().st_mtime > output.stat().st_mtime for source in inputs
+        newest = max([source.stat().st_mtime for source in sources], default=0)
+        if not output.is_file() or max(newest, _symbols_mtime(self.root)) > (
+            output.stat().st_mtime
         ):
             source = self._combine(sources, output, icon_hand=icon_hand)
             self._assemble(source, output)

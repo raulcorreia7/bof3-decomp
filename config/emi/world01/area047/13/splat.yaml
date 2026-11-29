@@ -8,21 +8,7 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, .data, g_AreaModuleId]
-      - [0x4, c, func_801F2C04]
-      - [0x48, c, func_801F2C48]
-      - [0x6C, c, func_801F2C6C]
-      - [0xC8, c, func_801F2CC8]
-      - [0x144, c, func_801F2D44]
-      - [0x1B4, c, func_801F2DB4]
-      - [0x360, c, Area_DrawRingQuads]
-      - [0x5F4, c, func_801F31F4]
-      - [0x698, c, func_801F3298]
-      - [0x6C4, c, func_801F32C4]
-      - [0x70C, c, func_801F330C]
-      - [0x848, c, func_801F3448]
-      - [0x8A0, c, func_801F34A0]
-      - [0xCF4, c, func_801F38F4]
-      - [0xD6C, c, func_801F396C]
+      - [0x4, c, area047_13]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code

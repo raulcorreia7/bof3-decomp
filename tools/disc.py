@@ -3,7 +3,8 @@
 
   disc.py manifest   write the manifest from a disc dump and its extracted files
   disc.py verify     check the dump, the extracted files and the code images against it
-  disc.py rebuild    build every archive from the built images, patch the disc, check it
+  disc.py pack       pack one EMI archive from its extracted entries and the built images
+  disc.py rebuild    patch a copy of the disc with the packed archives and the executables, check it
 
 The manifest lists the version, the CUE sheet, both tracks and every ISO 9660 file with its
 size and hashes. ``tools/setup.py`` runs the same checks and names each file that differs.
@@ -137,8 +138,30 @@ def _cli() -> str:
     sys.exit("disc: no bof3 command; run tools/setup.sh or set BOF3_CLI")
 
 
+def archive_file(path: str) -> Path:
+    """The packed archive of the disc file ``path``, as Meson names it."""
+    return ROOT / "build/meson" / ("archive+" + path.replace("/", "+"))
+
+
+def pack(args: argparse.Namespace) -> int:
+    """Pack one archive: each entry is a built image where ``--built`` names it, else the retail one."""
+    folder = ROOT / args.folder
+    built = {int(index): Path(image) for index, image in args.built}
+    with tempfile.TemporaryDirectory() as temp:
+        stage = Path(temp)
+        for item in json.loads((folder / "emi.json").read_text())["entries"]:
+            source = built.get(item["index"], folder / item["name"])
+            shutil.copyfile(source, stage / item["name"])
+        shutil.copyfile(folder / "emi.json", stage / "emi.json")
+        subprocess.run(
+            [_cli(), "emi", "pack", "-q", "-J", stage / "emi.json", "-o", Path(args.output).absolute(), stage],
+            check=True,
+        )  # fmt: skip
+    return 0
+
+
 def rebuild(args: argparse.Namespace) -> int:
-    """Rebuild the disc from the built images and compare it with the manifest."""
+    """Patch a copy of the disc with the packed archives and the built executables, then compare it."""
     from bof3.resolve import load_target_manifests
 
     data = disc.load_manifest(ROOT)
@@ -148,37 +171,21 @@ def rebuild(args: argparse.Namespace) -> int:
     cli = _cli()
     out = ROOT / args.output
     shutil.rmtree(out, ignore_errors=True)
-    built: dict[
-        str, Path
-    ] = {}  # disc id -> the built image (a copy row shares its target's)
+    executables = {}
     for target, manifest in load_target_manifests(ROOT).items():
-        image = ROOT / "build/meson" / (target.replace("/", "+") + ".bin")
-        if not image.is_file():
-            sys.exit(f"disc: {image.relative_to(ROOT)} is missing; run meson compile")
-        built[manifest.disc_id] = image
-        built.update({copy.disc_id: image for copy in manifest.copies})
+        if manifest.type == "executable":
+            executables[manifest.disc_id] = (
+                ROOT / "build/meson" / (target.replace("/", "+") + ".bin")
+            )
     files = []
     for entry in data["iso"]["files"]:
         path = entry["path"]
-        if not path.endswith(".EMI"):
-            if path in built:
-                files.append(f"{path}={built[path]}")
+        image = archive_file(path) if path.endswith(".EMI") else executables.get(path)
+        if image is None:
             continue
-        folder = ROOT / disc.EXTRACTED / path.removesuffix(".EMI")
-        stage = out / "stage"
-        stage.mkdir(parents=True, exist_ok=True)
-        for item in json.loads((folder / "emi.json").read_text())["entries"]:
-            source = built.get(f"{path}#{item['index']}", folder / item["name"])
-            shutil.copyfile(source, stage / item["name"])
-        shutil.copyfile(folder / "emi.json", stage / "emi.json")
-        archive = out / "emi" / path
-        archive.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run(
-            [cli, "emi", "pack", "-q", "-J", stage / "emi.json", "-o", archive, stage],
-            check=True,
-        )  # fmt: skip
-        files.append(f"{path}={archive}")
-    shutil.rmtree(out / "stage")
+        if not image.is_file():
+            sys.exit(f"disc: {image.relative_to(ROOT)} is missing; run meson compile")
+        files.append(f"{path}={image}")
     patched = out / "disc"
     subprocess.run(
         [cli, "assets", "import", "disc", found[0], "-o", patched]
@@ -223,7 +230,14 @@ def main(argv: list[str] | None = None) -> int:
     check = sub.add_parser("verify", help="check the dump, extracted files and images")
     check.add_argument("--no-images", action="store_true", help="skip the code images")
     check.set_defaults(run=verify)
-    again = sub.add_parser("rebuild", help="rebuild the disc from the built images")
+    one = sub.add_parser("pack", help="pack one EMI archive")
+    one.add_argument("folder", help="repo-relative extracted folder of the archive")
+    one.add_argument("--output", required=True)
+    one.add_argument(
+        "--built", nargs=2, action="append", default=[], metavar=("SLOT", "IMAGE")
+    )
+    one.set_defaults(run=pack)
+    again = sub.add_parser("rebuild", help="rebuild the disc from the packed archives")
     again.add_argument("--output", default="build/disc-rebuild", help="repo-relative")
     again.set_defaults(run=rebuild)
     args = parser.parse_args(argv)

@@ -121,6 +121,7 @@ if have_game
       'retail_sha1': head[1],
       'payload': head[2],
       'script': head[3],
+      'discs': head[4].split(' '),
       'sym_maps': sym_maps,
       'rows': rows,
     }]
@@ -267,6 +268,7 @@ image_bins = []
 engine_bins = []
 overlay_bins = []
 checksums = []
+archive_bins = {}
 rz_projects = []
 link_maps = {}
 if have_game
@@ -322,6 +324,12 @@ if have_game
       build_by_default: true,
       command: [objcopy, '-O', 'binary', '@INPUT@', '@OUTPUT@'])
     image_bins += image_bin
+    foreach disc_id : unit['discs']
+      if disc_id.contains('#')
+        slot = disc_id.split('#')
+        archive_bins += {slot[0]: archive_bins.get(slot[0], {}) + {slot[1]: image_bin}}
+      endif
+    endforeach
     if image.startswith('exe/')
       engine_bins += image_bin
     else
@@ -356,10 +364,25 @@ run_target('format', command: [format_sh])
 if have_game
   alias_target('engine', engine_bins)
   alias_target('overlays', overlay_bins)
-endif
-# Rebuild the disc from the built images and compare it with config/disc.toml (needs the disc; not a push check).
-if have_game
-  run_target('disc', command: [venv_python, tools / 'disc.py', 'rebuild'], depends: image_bins)
+  # One packed archive per EMI file of the disc: its extracted entries, with a built image in each slot it fills.
+  archives = []
+  foreach line : fs.read('config/disc.toml').split('\n')
+    if line.contains('.EMI"')
+      emi = line.split('"')[1]
+      folder = 'build/disc' / emi.replace('.EMI', '')
+      pack = [venv_python, tools / 'disc.py', 'pack', folder, '--output', '@OUTPUT@']
+      foreach slot, image : archive_bins.get(emi, {})
+        pack += ['--built', slot, image]
+      endforeach
+      archives += custom_target('archive+' + emi.replace('/', '+'),
+        output: 'archive+' + emi.replace('/', '+'),
+        depend_files: folder / 'emi.json',
+        command: pack)
+    endif
+  endforeach
+  alias_target('archives', archives)
+  # The disc: the packed archives and the executables patched into a copy of yours, compared with config/disc.toml.
+  run_target('disc', command: [venv_python, tools / 'disc.py', 'rebuild'], depends: archives + engine_bins)
 endif
 # Every check a push needs, one line each (tools/gate.txt, tools/pre_push.sh).
 run_target('pre-push', command: [tools / 'pre_push.sh'])

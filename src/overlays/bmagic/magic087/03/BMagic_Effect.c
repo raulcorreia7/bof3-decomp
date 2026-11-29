@@ -218,7 +218,8 @@ MATCH void BMagic_SilenceDrawColumn(s32 phase) {
     }
 }
 
-MATCH void func_801EF958(void) {
+/* func_801EF958 */
+MATCH void BMagic_DispatchEffectModeAt6(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 6), 1, g_Self);
 }
 

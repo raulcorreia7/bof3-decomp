@@ -1,0 +1,600 @@
+/* area067: one source file; the bytes show no boundary inside this image. */
+#include "area067_14.h"
+
+MATCH s32 func_801F2C04(void) {
+    SYS_DISPATCH_BYTE(D_801F4624, SELF(Actor)->header.mode);
+}
+
+/* Anchor the message banner between the first two actor rows and start message 0x14. */
+MATCH void func_801F2C48(void) {
+    AreaRippleQuad* quad;
+    s32             pos[3];
+    DVECTOR         screen;
+    u8              scratch[32];
+
+    quad       = (AreaRippleQuad*)&SELF(Actor)->vel.x;
+    D_801F53A0 = TO_COORD(28);
+    D_801F53A4 = TO_COORD(24);
+    Camera_SetMatrix(scratch);
+
+    pos[0] = g_Actors[0].pos.x.fixed;
+    pos[1] = g_Actors[0].pos.y.fixed;
+    pos[2] = g_Actors[0].pos.z.fixed;
+    Camera_ProjectPoint(pos, &screen);
+    quad->x = screen.vx;
+    quad->y = screen.vy;
+
+    pos[0] = g_Actors[1].pos.x.fixed;
+    pos[1] = g_Actors[1].pos.y.fixed;
+    pos[2] = g_Actors[1].pos.z.fixed;
+    Camera_ProjectPoint(pos, &screen);
+    quad->x += screen.vx;
+    quad->y += screen.vy;
+    quad->radius = 0;
+    quad->height = 0;
+    quad->x      = (s16)quad->x >> 1;
+    quad->y      = (s16)quad->y >> 1;
+
+    MESSAGE_START_WAIT(MSG_AREA067_020);
+    SELF(Actor)->timer = 50;
+    SELF(Actor)->header.mode++;
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
+}
+
+/* Raises the ripple's vertical span, grows its radius and counts the step down. */
+MATCH void func_801F2DA0(void) {
+    AreaRippleQuad* quad;
+    u8              count;
+
+    quad = (AreaRippleQuad*)&SELF(Actor)->vel.x;
+    if (SELF(Actor)->timer >= 0x1A) {
+        quad->radius += 2;
+    } else {
+        quad->radius -= 2;
+    }
+    quad->height += 0x40;
+    func_801F31C8(quad);
+    ACTOR_COUNT_DOWN(SELF(Actor), count, timer);
+    if (count == 0) {
+        SELF(Actor)->header.mode++;
+    }
+}
+
+MATCH void func_801F2E48(void) {
+    Pos2* vy = (Pos2*)&SELF(Actor)->vel.y;
+
+    SELF(Actor)->timer = 90;
+    /* FAKE: retail clears vy as two halfword stores. */
+    vy->vx             = 0;
+    vy->vy             = 0;
+    SELF(Actor)->header.mode++;
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
+}
+
+MATCH void func_801F2E98(void) {
+    Actor* actor;
+    u16*   rect;
+    u16    value;
+
+    actor   = SELF(Actor);
+    /* The quad a mode draws lives in the task's velocity words. */
+    rect    = (u16*)&actor->vel.x;
+    value   = rect[2] + 1;
+    rect[2] = value;
+    if ((s16)value > 0x40) {
+        rect[2] = 0x40;
+    }
+    rect[3] += 0x40;
+    func_801F358C(rect);
+    if (--SELF(Actor)->timer == 0) {
+        func_801F39AC();
+        rect[4]            = 0;
+        SELF(Actor)->timer = 0;
+        SELF(Actor)->header.mode++;
+    }
+}
+
+MATCH void func_801F2F5C(void) {
+    AreaRippleQuad* quad;
+    s16*            row;
+    u8              timer;
+
+    quad               = (AreaRippleQuad*)&SELF(Actor)->vel.x;
+    timer              = SELF(Actor)->timer + 1;
+    SELF(Actor)->timer = timer;
+    quad->height += 64;
+    quad->angle += 2;
+    if (timer == 15) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
+    }
+    func_801F358C(quad);
+    /* kept: the group header types the family's three-argument form, so this image's no-argument step keeps the cast. */
+    ((void (*)(void))func_801F39D8)();
+    func_801F3AD8(quad);
+    if ((g_FrameCount & 1) != 0) {
+        row = func_801F3A9C();
+        if (row != NULL) {
+            func_801F3D54(row);
+        }
+    }
+    if ((s16)quad->angle >= 0x101) {
+        SELF(Actor)->timer = 7;
+        SELF(Actor)->header.mode++;
+    }
+}
+
+MATCH void func_801F3048(void) {
+    AreaRippleQuad* quad;
+    u8              timer;
+
+    quad = (AreaRippleQuad*)&SELF(Actor)->vel.x;
+    func_801F3AD8(quad);
+    quad->radius -= 8;
+    ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
+    if (timer == 0) {
+        g_ScriptVars[0]    = 0x31;
+        quad->radius       = 2;
+        quad->height       = 0;
+        SELF(Actor)->timer = 15;
+        SELF(Actor)->header.mode++;
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
+    }
+}
+
+MATCH void func_801F30EC(void) {
+    AreaRippleQuad* quad;
+    u8              timer;
+
+    quad = (AreaRippleQuad*)&SELF(Actor)->vel.x;
+    func_801F3AD8(quad);
+    quad->height += 2;
+    quad->y -= quad->height;
+    func_801F3AD8(quad);
+    ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
+    if (timer == 0) {
+        SELF(Actor)->header.mode += 1;
+    }
+}
+
+MATCH void func_801F318C(void) {
+    u16* channel = (u16*)&g_UIWindowChannel;
+    u16  bits    = *channel;
+
+    g_ScriptVars[0] = 0x32;
+    *channel        = bits | 0x2;
+    Actor_Clear();
+}
+
+/* Draws the eight rays of a ripple from its centre. */
+MATCH void func_801F31C8(AreaRippleQuad* quad) {
+    LINE_G2* prim;
+    u8       i;
+    u16      angle;
+
+    GFX_SET_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100));
+    Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(DR_MODE));
+    i = 0;
+    do {
+        angle = quad->height + (i << 9);
+        prim  = (LINE_G2*)g_GfxPrimCursor;
+        SetLineG2(prim);
+        SetSemiTrans(prim, 1);
+        setXY0(prim, quad->x, quad->y);
+        prim->x1      = quad->x + ((quad->radius * rcos(angle)) >> ((i & 1) + 12));
+        LOH(prim->y1) = quad->y + ((quad->radius * rsin(angle)) >> ((i & 1) + 12));
+        setRGB0(prim, 0x80, 0x80, 0x80);
+        setRGB1(prim, 0, 0, 0);
+        Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(LINE_G2));
+        i++;
+    } while (i < 8);
+    func_801F3394(quad);
+    GFX_SET_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100));
+    Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(DR_MODE));
+}
+
+MATCH void func_801F3394(AreaRippleQuad* quad) {
+    TILE_1* tile;
+    s32     radius2;
+    s32     half;
+    s16     i;
+    s16     r;
+
+    GFX_SET_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100));
+    Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(DR_MODE));
+
+    r = quad->radius >> 2;
+    i = -r;
+    if (r >= i) {
+        radius2 = r * r;
+        do {
+            half = SquareRoot0(radius2 - i * i);
+            tile = GFX_CURSOR(TILE_1);
+            SetTile1(tile);
+            SetSemiTrans(tile, 1);
+            tile->x0                 = quad->x + half;
+            /* kept: the tile's y0 at 0xA; the field store schedules into the cell call's delay slot. */
+            *(s16*)&((u8*)tile)[0xA] = quad->y + i;
+            setRGB0(tile, 0x40, 0x40, 0x40);
+            Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(TILE_1));
+            tile++;
+            *tile                    = tile[-1];
+            /* kept: the second tile's x0 at 0x8; the field store schedules into the cell call's delay slot. */
+            *(s16*)&((u8*)tile)[0x8] = quad->x - half;
+            Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(TILE_1));
+            i++;
+        } while (i <= r);
+    }
+    GFX_SET_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100));
+    Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(DR_MODE));
+}
+
+/* Draws the ripple as eight rings of sixteen shaded quads between two draw-mode packets. */
+MATCH void func_801F358C(AreaRippleQuad* quad) {
+    POLY_G4* prim;
+    s16      ring;
+    s16      next;
+    u16      angle;
+    u16      next_angle;
+    u8       i;
+    u8       j;
+
+    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 0x380, 0x100), NULL);
+    Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(DR_MODE));
+    i = 0;
+    do {
+        ring       = (quad->radius * i) / 8;
+        next       = (quad->radius * (i + 1)) / 8;
+        angle      = quad->height - i * 0x80;
+        next_angle = quad->height - (i + 1) * 0x80;
+        j          = 0;
+        do {
+            prim = (POLY_G4*)g_GfxPrimCursor;
+            SetPolyG4(prim);
+            SetSemiTrans(prim, 1);
+            setXY2(prim, quad->x + FIXED_MUL(ring, rcos(angle)), quad->y + ((ring * rsin(angle)) >> 13), quad->x + FIXED_MUL(next, rcos(next_angle)), quad->y + ((next * rsin(next_angle)) >> 13));
+            angle += 0x100;
+            prim->x2 = quad->x + FIXED_MUL(ring, rcos(angle));
+            prim->y2 = quad->y + ((ring * rsin(angle)) >> 13);
+            next_angle += 0x100;
+            prim->x3      = quad->x + FIXED_MUL(next, rcos(next_angle));
+            /* A halfword store, not a member: the cell loads stay behind it. */
+            LOH(prim->y3) = quad->y + ((next * rsin(next_angle)) >> 13);
+            setRGB0(prim, 0, 0, 0);
+            setRGB1(prim, 0, 0, 0);
+            setRGB2(prim, 0x40, 0x40, 0x40);
+            setRGB3(prim, 0x40, 0x40, 0x40);
+            Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(POLY_G4));
+            j++;
+        } while (j < 16);
+        i++;
+    } while (i < 8);
+    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100), NULL);
+    Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(DR_MODE));
+}
+
+/* Draws the grey two-pixel bar at row[0] from row[1] - row[2] to row[1] + row[2], clamped to row[4]..row[5]. */
+MATCH void func_801F38A0(s16* row) {
+    POLY_F4* prim;
+    s16      top;
+    s16      bottom;
+
+    prim = (POLY_F4*)g_GfxPrimCursor;
+    SetPolyF4(prim);
+    SetSemiTrans(prim, 0);
+    top      = (u16)row[1] - (u16)row[2];
+    prim->y0 = prim->y1 = top;
+    if (top < row[4]) {
+        prim->y0 = prim->y1 = row[4];
+    }
+    bottom   = (u16)row[1] + (u16)row[2];
+    prim->y2 = prim->y3 = bottom;
+    if (bottom > (s16)row[5]) {
+        prim->y2 = prim->y3 = row[5];
+    }
+    prim->x0 = prim->x2 = (u16)row[0];
+    /* Halfword stores, not members: the cell loads stay behind them. */
+    LOH(prim->x1) = LOH(prim->x3) = (u16)row[0] + 2;
+    setRGB0(prim, 0x80, 0x80, 0x80);
+    Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(POLY_F4));
+}
+
+MATCH void func_801F39AC(void) {
+    s32   index;
+    void* cell;
+
+    cell  = (void*)AREA_WORK;
+    index = 0;
+    do {
+        FIELD(s16, cell, 0xCu) = 0;
+        index += 1;
+        cell += 0xE;
+    } while ((index & BYTE_MASK) < 0x80U);
+}
+
+/* The group header types this name's three-argument form; the step reads none. */
+MATCH void func_801F39D8(s32 x, s32 y, u32 sprite_id) {
+    s16* row;
+    u8   i;
+
+    row = MEM_PTR(s16, AREA_WORK);
+    for (i = 0; i < 128; i++) {
+        if (row[6] != 0) {
+            func_801F38A0(row);
+            row[1] -= row[3];
+            row[3] += row[6] & 1;
+            row[2] += 1;
+            if (--row[6] == 0) {
+                func_801F3D54(row);
+            }
+        }
+        row += 7;
+    }
+}
+
+/* Finds the first row of the 14-byte work table whose halfword at +0xC is zero. */
+MATCH s16* func_801F3A9C(void) {
+    s16* row;
+    u8   i;
+
+    row = MEM_PTR(s16, AREA_WORK);
+    for (i = 0; i < 128; i++) {
+        if (row[6] == 0) {
+            return row;
+        }
+        row += 7;
+    }
+    return NULL;
+}
+
+MATCH void func_801F3AD8(AreaRippleQuad* quad) {
+    POLY_G4* prim;
+    u8       color;
+    s16      shade;
+    u16      angle;
+    u8       i;
+
+    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100), NULL);
+    Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(DR_MODE));
+    shade = quad->angle;
+    angle = 0;
+    for (i = 0; i < 8; i++) {
+        prim = (POLY_G4*)g_GfxPrimCursor;
+        SetPolyG4(prim);
+        SetSemiTrans(prim, 1);
+        setXY0(prim, prim->x1 = quad->x + ((quad->radius * rcos(angle)) >> 12), 0);
+        prim->y1 = quad->y + ((quad->radius * rsin(angle)) >> 13);
+        color    = shade;
+        if (shade >= 0x100) {
+            color = 0xFF;
+        }
+        if (shade < 0) {
+            color = 0;
+        }
+        setRGB0(prim, color, color, color);
+        setRGB1(prim, color, color, color);
+        if (i < 2) {
+            shade += 4;
+        } else {
+            shade -= 4;
+        }
+        angle += 0x100;
+        prim->x2 = prim->x3 = quad->x + ((quad->radius * rcos(angle)) >> 12);
+        prim->y2            = 0;
+        prim->y3            = quad->y + ((quad->radius * rsin(angle)) >> 13);
+        color               = shade;
+        if (shade >= 0x100) {
+            color = 0xFF;
+        }
+        if (shade < 0) {
+            color = 0;
+        }
+        setRGB2(prim, color, color, color);
+        setRGB3(prim, color, color, color);
+        Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(POLY_G4));
+    }
+    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100), NULL);
+    Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(DR_MODE));
+}
+
+MATCH void func_801F3D54(s16* row) {
+    AreaRippleQuad* quad;
+    u16             angle;
+    s16             radius;
+    s16             y;
+
+    quad   = (AreaRippleQuad*)&SELF(Actor)->vel.x;
+    angle  = rand() & 0xFC0;
+    radius = rand() & 0x38;
+    row[0] = quad->x + FIXED_MUL(radius, rcos(angle));
+    y      = quad->y + ((radius * rsin(angle)) >> 13);
+    row[4] = 0;
+    row[2] = 0;
+    row[3] = 0;
+    row[6] = 0x20;
+    row[1] = y;
+    row[5] = y;
+}
+
+MATCH void func_801F3E04(void) {
+    s8 sel;
+
+    sel                = g_UIMessageChoice;
+    g_UIMessageRequest = D_801F5384[sel];
+    if (sel >= 0) {
+        if (sel >= 5) {
+            if (sel == 5) {
+                g_ScriptVars[0] = 6;
+            }
+        }
+    }
+}
+
+/* func_801F3E50 */
+MATCH void UI_MessageAnswerSet(void) {
+    g_UIMessageRequest = D_801F5390[g_UIMessageChoice];
+}
+
+MATCH void func_801F3E7C(void) {
+    s8 sel;
+
+    sel                = g_UIMessageChoice;
+    g_UIMessageRequest = D_801F539C[sel];
+    if (sel < 2) {
+        if (sel >= 0) {
+            g_ScriptVars[0] = 5;
+        }
+    }
+}
+
+MATCH void func_801F3EC4(void) {
+    Actor* actor;
+
+    actor               = SELF(Actor);
+    actor->active_flags = actor->active_flags | 0x10;
+}
+
+MATCH void func_801F3EE4(void) {
+    *(s32*)D_801468BC += 0x800;
+}
+
+MATCH void func_801F3F00(void) {
+    SpawnedActor* actor;
+    s32           slot;
+
+    slot = Actor_FindFreeSpawned() & BYTE_MASK;
+    if (slot != GAME_NONE) {
+        actor               = &g_SpawnedActors[slot];
+        actor->header.flags = 1;
+        actor->type         = 0x2D;
+        actor->pos.x.fixed  = SELF(Actor)->pos.x.fixed;
+        actor->pos.y.fixed  = SELF(Actor)->pos.y.fixed;
+    }
+}
+
+MATCH void func_801F3F80(void) {
+    u8  index;
+    s32 y;
+    s32 x;
+    u8  selection;
+    s32 result;
+
+    SELF_SET(&g_Game.members[0]);
+    index     = g_PartyFieldOrder[0];
+    y         = g_Game.members[0].pos.y.fixed;
+    x         = g_Game.members[0].pos.x.fixed;
+    selection = D_801F4644[index];
+    result    = Actor_SpawnHelper(3, 0, selection, x, y, g_Game.members[0].pos.z.fixed);
+    if ((u8)result != GAME_NONE) {
+        SELF(Actor)->param.unk_0B = result;
+    }
+}
+
+MATCH void func_801F400C(void) {
+    u8  index;
+    s16 y;
+    s16 x;
+    u8  selection;
+    s32 result;
+
+    SELF_SET(&g_Game.members[1]);
+    index     = g_PartyFieldOrder[1];
+    y         = g_Game.members[1].screen_y.signed_value;
+    x         = g_Game.members[1].screen_x.signed_value;
+    selection = D_801F4644[index];
+    result    = Actor_SpawnHelper(3, 0, selection, x, y, g_Game.members[1].pos.z.fixed);
+    if ((u8)result != GAME_NONE) {
+        SELF(Actor)->param.unk_0B = result;
+    }
+}
+
+MATCH void func_801F4098(void) {
+    u8  index;
+    s16 y;
+    s16 x;
+    u8  selection;
+    s32 result;
+
+    SELF_SET(&g_Game.members[2]);
+    index     = g_PartyFieldOrder[2];
+    y         = g_Game.members[2].screen_y.signed_value;
+    x         = g_Game.members[2].screen_x.signed_value;
+    selection = D_801F4644[index];
+    result    = Actor_SpawnHelper(3, 0, selection, x, y, g_Game.members[2].pos.z.fixed);
+    if ((u8)result != GAME_NONE) {
+        SELF(Actor)->param.unk_0B = result;
+    }
+}
+
+MATCH void func_801F4124(void) {
+    Area_ProbeParty(0, D_801F4644, 3);
+}
+
+MATCH void func_801F41A4(void) {
+    Area_ProbeParty(1, D_801F4644, 3);
+}
+
+MATCH void func_801F4224(void) {
+    Area_ProbeParty(2, D_801F4644, 3);
+}
+
+MATCH void func_801F42A4(void) {
+    Area_ProbeParty(0, D_801F464C, 1);
+}
+
+MATCH void func_801F4324(void) {
+    Area_ProbeParty(1, D_801F464C, 1);
+}
+
+MATCH void func_801F43A4(void) {
+    Area_ProbeParty(2, D_801F464C, 1);
+}
+
+MATCH void func_801F4424(void) {
+    *(s32*)D_801468BC -= 0x800;
+}
+
+MATCH void func_801F4440(void) {
+    void** slot;
+
+    slot  = &D_80146954;
+    *slot = (u8*)*slot + 0x800;
+}
+
+MATCH void func_801F445C(void) {
+    void** slot;
+
+    slot  = &D_80146954;
+    *slot = (u8*)*slot - 0x800;
+}
+
+MATCH void func_801F4478(void) {
+    SND_SeqStop(0, 1);
+}
+
+MATCH void func_801F449C(void) {
+    Area_ProbeParty(0, D_801F4654, 4);
+}
+
+MATCH void func_801F451C(void) {
+    if (g_Game.members[0].chr.character_id == CHAR_ID_PECO) {
+        g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
+        Game_SetScriptActive();
+        g_ScriptVars[0]          = 0;
+        g_ScriptVars[1]          = 0;
+        g_ScriptVars[2]          = 0;
+        g_ScriptVars[3]          = 0;
+        g_ScenarioState.state_04 = 4;
+        g_ScenarioState.step     = 0;
+    } else {
+        g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
+    }
+}
+
+MATCH void func_801F45BC(void) {
+    Area_CellSetCode(37, 11, 0);
+}
+
+MATCH void func_801F45E4(void) {
+    Scene_StartEvent(0x2C, 0);
+    g_SceneEventState.selection = 1;
+}

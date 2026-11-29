@@ -31,7 +31,8 @@ void func_801EF638(void);
 
 void BMagic_TornadoFunnelDrawBand(s32 phase, s32 radius);
 
-void func_801EFE48(void);
+/* func_801EFE48 */
+void BMagic_DispatchEffectModeAt5(void);
 
 /* func_801F01A4 */
 

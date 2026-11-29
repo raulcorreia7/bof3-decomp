@@ -46,7 +46,7 @@ MATCH void Battle_DrawGeneList(void) {
         UI_TextDrawAscii((g_UIPanelCurrent->pos.vx + 4), (g_UIPanelCurrent->pos.vy + (line_y + 0x20)), clut, g_UITextFormatBuffer);
         slot_a = g_BattleTargetRows[(s16)g_UIPanelCurrent->u.battle.row_base + line].gate_03;
         if (slot_a != GAME_NONE) {
-            func_800B1DAC((g_UIPanelCurrent->pos.vx + 0x10), (g_UIPanelCurrent->pos.vy + (line_y + 0x18)), slot_a & 0x1F);
+            Battle_DrawAbilityIcon((g_UIPanelCurrent->pos.vx + 0x10), (g_UIPanelCurrent->pos.vy + (line_y + 0x18)), slot_a & 0x1F);
             line_y += 0x2D;
             UI_TextDrawString((g_UIPanelCurrent->pos.vx + 16), (g_UIPanelCurrent->pos.vy + line_y), clut, TEXT_LENGTH_MAX,
                               UI_MessageGetText(D_800B4C90[g_BattleTargetRows[(s16)g_UIPanelCurrent->u.battle.row_base + line].gate_03 & 0x1F]));

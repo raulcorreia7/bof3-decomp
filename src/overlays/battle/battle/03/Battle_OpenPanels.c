@@ -48,7 +48,7 @@ MATCH void Battle_OpenPanels(void) {
         }
     }
     Battle_OpenPartyPanel(0);
-    func_800AC964();
+    Battle_PlaceEnemyPanels();
     counter = &g_Battle.phase.sub_step;
     *counter += 1;
 }

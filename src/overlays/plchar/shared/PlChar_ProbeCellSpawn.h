@@ -1,4 +1,4 @@
-/* The cell probe of the plchar programs that react to map cells 0xF2 and 0xF8 with the shared PlChar_SpawnActor: 0xF2 spawns a field record (and sometimes a second) and 0xF8 hands out the item 0x56. */
+/* The cell probe of the plchar programs that react to map cells 0xF2 and 0xF8 with the shared PlChar_SpawnActor. */
 MATCH s32 PlChar_ProbeCellSpawn(s16 x, s16 y) {
     s32 cell;
     s32 i;

@@ -13,14 +13,14 @@ segments:
       - [0xD8, c, func_801F2CD8]
       - [0x154, c, func_801F2D54]
       - [0x1D4, c, func_801F2DD4]
-      - [0x29C, c, func_801F2E9C]
-      - [0x44C, c, func_801F304C]
-      - [0x5FC, c, func_801F31FC]
-      - [0x7AC, c, func_801F33AC]
-      - [0x95C, c, func_801F355C]
-      - [0xB08, c, func_801F3708]
-      - [0xCB4, c, func_801F38B4]
-      - [0xE60, c, func_801F3A60]
+      - [0x29C, c, Area_BeydSpawnType4AtMember0]
+      - [0x44C, c, Area_BeydSpawnType3AtMember0]
+      - [0x5FC, c, Area_BeydSpawnType3AtMember1]
+      - [0x7AC, c, Area_BeydSpawnType3AtMember2]
+      - [0x95C, c, Area_BeydSpawnType1AtMember0]
+      - [0xB08, c, Area_BeydSpawnType1AtMember1]
+      - [0xCB4, c, Area_BeydSpawnType1AtMember2]
+      - [0xE60, c, Area_BeydPlayBgm3D]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code

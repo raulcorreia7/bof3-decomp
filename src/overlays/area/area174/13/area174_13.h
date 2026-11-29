@@ -29,7 +29,7 @@ extern u8*         D_801F6748[];
 /* The signed per-step offsets the scripted move adds to x and subtracts from y, indexed by the 4-bit step. */
 extern s8          D_801F6754[];
 
-/* Claims a spawn slot for an actor of the given actor_type linked to the current actor; with no slot free it backs the script cursor up by 2. func_801F43FC and func_801F4D90 share it; every change must verify both. A statement macro: an inline function loads actor_type before the call and moves the bytes. */
+/* Claims a spawn slot for an actor of the given actor_type linked to the current actor; with no slot free it backs the script cursor up by 2. Area_MyriaRoomSpawnLinkedActorA1 and Area_MyriaRoomSpawnLinkedActorA3 share it; every change must verify both. A statement macro: an inline function loads actor_type before the call and moves the bytes. */
 #define AREA_SPAWN_LINKED_ACTOR(actor_type)                                              \
     SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();                             \
     if (SELF(Actor)->param.actor_slot != GAME_NONE) {                                    \
@@ -43,7 +43,7 @@ extern s8          D_801F6754[];
         g_ScriptState->cursor -= 2;                                                      \
     }
 
-/* Claims a spawn slot for an 0xA2 actor placed 256 units ahead of the current actor and sets its mode; with no slot free it backs the script cursor up by 2. func_801F4278 and func_801F4688 share it; every change must verify both. */
+/* Claims a spawn slot for an 0xA2 actor placed 256 units ahead of the current actor and sets its mode; with no slot free it backs the script cursor up by 2. Area_MyriaRoomSpawnAheadActor0 and Area_MyriaRoomSpawnAheadActor2 share it; every change must verify both. */
 #define AREA_SPAWN_AHEAD_ACTOR(actor_mode)                                                                      \
     SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();                                                    \
     if (SELF(Actor)->param.actor_slot != GAME_NONE) {                                                           \
@@ -57,14 +57,17 @@ extern s8          D_801F6754[];
         g_ScriptState->cursor -= 2;                                                                             \
     }
 
-u8*         func_801F2E88(void);
+/* func_801F2E5C */
+void        Area_MyriaRoomClearParticles(void);
+/* func_801F2E88 */
+u8*         Area_MyriaRoomFindParticle(void);
 extern u8   Area_UpdateShots(void);
-extern void func_801F4A5C(u8* pairs, s32 facing);
-extern void func_801F4B0C(void);
+/* func_801F4A5C */
+extern void Area_MyriaRoomSetPose(u8* pairs, s32 facing);
+/* func_801F4B0C */
+extern void Area_MyriaRoomFadeTintUp(void);
 
 extern void func_801F4C68(void);
-
-void func_801F2E5C(void);
 
 typedef struct AreaShot {
     u8       pad_00[3];
@@ -85,7 +88,9 @@ ASSERT_OFFSET(AreaShot, pos, 0x0C);
 ASSERT_OFFSET(AreaShot, velocity, 0x1C);
 ASSERT_SIZE(AreaShot, 0x2C);
 
-void func_801F2FEC(s32* pos, s16, s16, u16 angle, u8, u8);
-void func_801F3378(AreaShot* shot);
+/* func_801F2FEC */
+void Area_MyriaRoomDrawBurst(s32* pos, s16, s16, u16 angle, u8, u8);
+/* func_801F3378 */
+void Area_MyriaRoomInitParticle(AreaShot* shot);
 
 #endif

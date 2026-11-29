@@ -9,7 +9,8 @@ MATCH void func_801D0D9C(void) {
     SYS_DISPATCH_BYTE(g_MenuBateStepRoutines, g_MenuStep.step);
 }
 
-MATCH void func_801D0DD8(void) {
+/* func_801D0DD8 */
+MATCH void Menu_BateStep0(void) {
     g_MenuStep.sub_step = 0;
     g_MenuStep.state    = 0;
     g_MenuStep.step     = D_8018E244 + 2;
@@ -24,7 +25,8 @@ MATCH void Menu_ResetPanels(void) {
     *count += 1;
 }
 
-MATCH void func_801D0E38(void) {
+/* func_801D0E38 */
+MATCH void Menu_RunBateStep2(void) {
     SYS_DISPATCH_BYTE(g_MenuBateStep2StepRoutines, g_MenuStep.sub_step);
 }
 

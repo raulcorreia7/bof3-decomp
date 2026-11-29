@@ -1,0 +1,187 @@
+#include "area032_13.h"
+
+/* Handlers selected by work byte +0x04. */
+static const Callback D_801F4900[2] = {
+    func_801F3728,
+    func_801F378C,
+};
+static const Callback D_801F4908[2] = {
+    func_801F3844,
+    func_801F3920,
+};
+
+#include "shared/Actor_FreePaletteFades.h"
+
+MATCH void func_801F363C(void) {
+    u8* previous;
+
+    MESSAGE_REQUEST_CLEAR();
+    if (g_UIMessageChoice == 1) {
+        previous = SELF(u8);
+        g_Self   = g_Game.members;
+        Script_Select(0x80);
+        g_Self = previous;
+    }
+}
+
+#include "overlays/area/shared/UI_MessageClear.h"
+
+MATCH void func_801F36E4(void) {
+    SYS_DISPATCH_BYTE(D_801F4900, SELF(Actor)->unk_04);
+}
+
+MATCH void func_801F3728(void) {
+    u16* counter;
+    s32  value;
+    u8   flag;
+    /* FAKE: pin the reloaded cell pointer to v1 (retail's second
+     * g_Self load lands in $v1; allocator picks $v0 without it). */
+    FAKE_REG(Actor*, work, "$3");
+
+    Actor_SetSemiTransparent();
+    flag                          = 1;
+    SELF(Actor)->tint.bytes.flags = flag;
+    work                          = SELF(Actor);
+    value                         = work->pos.x.fixed;
+    work->unk_04                  = flag;
+    counter                       = &g_Game.current->u.field.unk_122;
+    value += work->vel.x;
+    work->pos.x.fixed = value;
+    *counter -= 2;
+}
+
+MATCH void func_801F378C(void) {
+    Actor* slot;
+    u16    counter;
+
+    if ((func_801C29A0(8) & BYTE_MASK) == 0) {
+        counter                         = (g_Game.current->u.field.unk_122 - 2);
+        slot                            = SP_REF(Actor*, 0x44);
+        g_Game.current->u.field.unk_122 = counter;
+        slot->pos.x.fixed += slot->vel.x;
+        return;
+    }
+    SP_REF(Actor*, 0x44)->unk_04 = 0;
+}
+
+MATCH void func_801F3800(void) {
+    SYS_DISPATCH_BYTE(D_801F4908, SELF(Actor)->unk_04);
+}
+
+MATCH void func_801F3844(void) {
+    /* FAKE: v1 pin keeps slot pointer live; unpinned spills to a1. */
+    FAKE_REG(Actor*, work, "v1");
+    Actor* slot;
+    s32    value;
+    Actor* base;
+
+    g_CurrentActor->unk_93 = GFX_PaletteAllocFade(g_Self, 0, 0, 0, 1);
+    work                   = SELF(Actor);
+    work->header.flags |= 0x20;
+    work = SELF(Actor);
+    work->header.flags &= 0xBF;
+    SELF(Actor)->tint.bytes.flags = 1;
+    slot                          = SELF(Actor);
+    slot->tint.steps.delta.b      = -0x80;
+    slot->tint.steps.delta.g      = -0x80;
+    slot->tint.steps.delta.r      = -0x80;
+    work                          = SELF(Actor);
+    value                         = 0x2000;
+    work->vel.x                   = value;
+    value                         = work->pos.x.fixed;
+    work->unk_04                  = 1;
+    base                          = g_CurrentActor;
+    work->pos.x.fixed             = value + 0x2000;
+    base->unk_7E -= 2;
+}
+
+MATCH void func_801F3920(void) {
+    Actor* work;
+    Actor* slot;
+
+    if (SELF(Actor)->tint.steps.delta.r < -0x40) {
+        SELF(Actor)->tint.steps.delta.r += 4;
+    }
+    if (SELF(Actor)->tint.steps.delta.g < -0x40) {
+        SELF(Actor)->tint.steps.delta.g += 4;
+    }
+    if (SELF(Actor)->tint.steps.delta.b < -0x40) {
+        SELF(Actor)->tint.steps.delta.b += 4;
+    }
+    work = SELF(Actor);
+    if ((work->tint.raw & ~0xFF) == 0xC0C0C000) {
+        GFX_PaletteFreeFade(g_CurrentActor->unk_93);
+        SELF(Actor)->header.flags     = (SELF(Actor)->header.flags & 0xDF);
+        SELF(Actor)->tint.bytes.flags = 0;
+        slot                          = SELF(Actor);
+        slot->tint.steps.delta.b      = 0;
+        slot->tint.steps.delta.g      = 0;
+        slot->tint.steps.delta.r      = 0;
+        SELF(Actor)->unk_04           = 0;
+        g_CurrentActor->unk_78        = 2;
+    } else {
+        work->pos.x.fixed += work->vel.x;
+        g_CurrentActor->unk_7E -= 2;
+    }
+}
+
+/* Original passes no mode argument; declared arg-less to match. */
+
+MATCH void func_801F3A78(void) {
+    u8 index;
+
+    index                     = Actor_FindFreeSpawned();
+    SELF(Actor)->param.unk_0B = index;
+    if (SELF(Actor)->param.unk_0B == GAME_NONE) {
+        return;
+    }
+    g_SpawnedActors[SELF(Actor)->param.unk_0B].header.flags = 1;
+    g_SpawnedActors[SELF(Actor)->param.unk_0B].type         = 0x50;
+    g_SpawnedActors[SELF(Actor)->param.unk_0B].unk_06       = SELF(Actor)->direction;
+    g_SpawnedActors[SELF(Actor)->param.unk_0B].pos.x.fixed  = SELF(Actor)->pos.x.fixed;
+    g_SpawnedActors[SELF(Actor)->param.unk_0B].pos.y.fixed  = SELF(Actor)->pos.y.fixed + 0x4000;
+    g_SpawnedActors[SELF(Actor)->param.unk_0B].pos.z.fixed  = SELF(Actor)->pos.z.fixed + 0x01000000;
+    g_SpawnedActors[SELF(Actor)->param.unk_0B].layer        = 0x78;
+}
+
+MATCH void func_801F3C18(void) {
+    u8 value;
+
+    value                     = Actor_FindFreeSpawned();
+    SELF(Actor)->param.unk_0B = value;
+    if (SELF(Actor)->param.unk_0B != GAME_NONE) {
+        g_SpawnedActors[SELF(Actor)->param.unk_0B].header.flags = 1;
+        g_SpawnedActors[SELF(Actor)->param.unk_0B].type         = 0x4F;
+        g_SpawnedActors[SELF(Actor)->param.unk_0B].link         = ((s32)(-(((s32)g_CurrentActor - (s32)g_Actors) * 0xD79435E5)) >> 3);
+    }
+}
+
+MATCH void func_801F3D28(void) {
+    u8 value;
+
+    value                     = Actor_FindFreeSpawned();
+    SELF(Actor)->param.unk_0B = value;
+    if (SELF(Actor)->param.unk_0B != GAME_NONE) {
+        g_SpawnedActors[SELF(Actor)->param.unk_0B].header.flags = 1;
+        g_SpawnedActors[SELF(Actor)->param.unk_0B].type         = 0x4E;
+    }
+}
+
+/* Original passes no mode argument; declared arg-less to match. */
+
+MATCH void func_801F3DCC(void) {
+    u8 index;
+
+    index                     = Actor_FindFreeSpawned();
+    SELF(Actor)->param.unk_0B = index;
+    if (SELF(Actor)->param.unk_0B == GAME_NONE) {
+        return;
+    }
+    g_SpawnedActors[SELF(Actor)->param.unk_0B].header.flags = 1;
+    g_SpawnedActors[SELF(Actor)->param.unk_0B].type         = 0x50;
+    g_SpawnedActors[SELF(Actor)->param.unk_0B].unk_06       = SELF(Actor)->direction;
+    g_SpawnedActors[SELF(Actor)->param.unk_0B].pos.x.fixed  = SELF(Actor)->pos.x.fixed;
+    g_SpawnedActors[SELF(Actor)->param.unk_0B].pos.y.fixed  = SELF(Actor)->pos.y.fixed + COORD_HALF;
+    g_SpawnedActors[SELF(Actor)->param.unk_0B].pos.z.fixed  = SELF(Actor)->pos.z.fixed + 0x01000000;
+    g_SpawnedActors[SELF(Actor)->param.unk_0B].layer        = 0x3C;
+}

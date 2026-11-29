@@ -50,9 +50,9 @@ NON_MATCHING void func_80167428(void) {
         g_Game.current->u.field.counter.unsigned_value = 3;
         work                                           = SELF(Actor);
         work->timer                                    = 0;
-        work->vx                                       = 0;
-        work->vy                                       = 0;
-        work->vz                                       = 0;
+        work->vel.x                                    = 0;
+        work->vel.y                                    = 0;
+        work->vel.z                                    = 0;
         g_AreaCameraSpeed                              = 0;
         g_AreaCameraHeightDelta                        = 0;
         SELF(Actor)->header.mode                       = 1;
@@ -65,9 +65,9 @@ NON_MATCHING void func_80167428(void) {
         if (dx > TO_COORD(6) || dy > TO_COORD(6) || g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
             work                     = SELF(Actor);
             work->timer              = 0;
-            work->vx                 = 0;
-            work->vy                 = 0;
-            work->vz                 = 0;
+            work->vel.x              = 0;
+            work->vel.y              = 0;
+            work->vel.z              = 0;
             g_AreaCameraSpeed        = 0;
             g_AreaCameraHeightDelta  = 0;
             SELF(Actor)->header.mode = 1;

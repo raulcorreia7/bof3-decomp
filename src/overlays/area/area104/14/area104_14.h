@@ -33,7 +33,8 @@ extern u16 D_801F6B2C[][6];
 /* func_801F367C */
 void Area_Update(void);
 /* func_801F3BC4 */
-void func_801F4E3C(void);
+/* func_801F4E3C */
+void Area_TidalCavesWalkLeaderStep(void);
 void func_801F5418(s32 value, s32 flag);
 void func_801F555C(s16 x, s16 y, u8 row);
 void func_801F564C(void);
@@ -59,7 +60,8 @@ extern u16 D_80145A54[];
 /* The area overlay code base (AreaHandlerRecord.code_base), the engine's AREA_CODE_BASE. */
 #define AREA_CODE_BASE ((0x800Fu << 16) | 0x5000u)
 
-void func_801F4608(s32 input);
+/* func_801F4608 */
+void Area_TidalCavesWalkLeaderByPad(s32 input);
 void func_801F5BB0(s32 actor);
 
 void func_801F656C(void);

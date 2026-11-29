@@ -8,8 +8,8 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, .data, D_801D0C00]
-      - [0x4, c, 4]
-      - [0x87C, c, 87C]
+      - [0x4, c, orb_effect]
+      - [0x87C, c, shards_and_ring]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code

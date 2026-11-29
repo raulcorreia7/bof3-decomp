@@ -47,7 +47,7 @@ MATCH void func_801DFCB4(void) {
             break;
         case BATTLE_ACTION_ABILITY:
         case BATTLE_ACTION_ITEM:
-            func_8009D198();
+            Battle_ApplyQueuedHit();
             break;
     }
     lock_work = g_Game.current;

@@ -194,4 +194,10 @@ void func_801DA7A4(void);
         *step = *step + 1;                                                                     \
     }
 
+void func_801D4910(s32 x, s32 y);
+void func_801D8058(s32 left, s32 top);
+void func_801D2908(s16 x, s16 y, u8 mode);
+void func_801D851C(s16 x, s16 y, s32 width, u8 index);
+void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
+
 #endif

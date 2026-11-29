@@ -14,7 +14,7 @@ MATCH void BMagic_DivineBreathTask(void) {
 
     BMagic_DispatchTaskPair(BMagic_DivineBreathStart, Effect_MarkDamagedOnZeroTick);
 
-    BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, func_801EFB48);
+    BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_DispatchEffectModeAt8);
 }
 
 /* func_801EED04 */
@@ -247,7 +247,8 @@ MATCH void func_801EFAB0(void) {
     }
 }
 
-MATCH void func_801EFB48(void) {
+/* func_801EFB48 */
+MATCH void BMagic_DispatchEffectModeAt8(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 8), 1, g_Self);
 }
 

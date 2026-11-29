@@ -27,20 +27,22 @@ extern u8  D_801F55F1[];
 extern u8  D_801F55F2[];
 extern u8  D_801F55F3[];
 
-void func_801F3884(s32, s32);
-void func_801F34C8(void);
-void func_801F364C(void);
+/* func_801F2E08 */
+void Area_FactoryEntranceGateWait(void);
+/* func_801F34C8 */
+void Area_FactoryEntrancePanelShown(void);
+/* func_801F364C */
+void Area_FactoryEntrancePanelHidden(void);
+/* func_801F3884 */
+void Area_FactoryEntranceDrawPanel(s32 tile, s32 offset);
+/* func_801F3AF8 */
+void Area_FactoryEntranceDrawPanelLine(void);
+u8   func_801F4110(u8 member);
 s32  func_801F4534(s32 x, s32 y);
 
 /* The variant byte the cancel path stores in the game-overlay state. */
 #define AREA_RESET_VARIANT 0x1C
 
 /* The game-overlay state bytes the cancel path resets. */
-
-void func_801F2E08(void);
-
-void func_801F3AF8(void);
-
-u8 func_801F4110(u8 member);
 
 #endif

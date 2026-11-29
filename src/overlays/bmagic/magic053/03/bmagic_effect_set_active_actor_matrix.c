@@ -167,7 +167,8 @@ MATCH void func_801EF6D8(void) {
 
 #include "overlays/bmagic/shared/BMagic_DrawDarkRing.h"
 
-MATCH void func_801EFD50(void) {
+/* func_801EFD50 */
+MATCH void BMagic_DispatchEffectModeAt6(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 6), 1, g_Self);
 }
 

@@ -1,0 +1,7129 @@
+/* area030: one source file; the bytes show no boundary inside this image. */
+#include "area030_04.h"
+
+/* Returns without observable side effects. */
+/* func_801D0C90 */
+MATCH void Area_DoNothing(void) {
+}
+
+/* Dispatches the AREA030 scratchpad work byte 0x01 through the
+ * overlay's handler table. */
+MATCH void func_801D0C98(void) {
+    D_801E1CD4[SELF(FishingState)->handler_index]();
+}
+
+/* Copies the four AREA030 entry bytes into the scratch record and
+ * seeds its panel fields, position limit and state counter. */
+MATCH void func_801D0CDC(void) {
+    FishingState* panel;
+    FishingState* blank;
+    FishingState* state;
+
+    SELF(FishingState)->saved_25       = g_Game.members[0].unk_25;
+    SELF(FishingState)->saved_26       = g_Game.members[0].unk_26;
+    SELF(FishingState)->saved_value_27 = g_Game.members[0].unk_27;
+    SELF(FishingState)->saved_value_28 = g_Game.members[0].unk_28;
+    SELF(FishingState)->state_29       = 2;
+    SELF(FishingState)->active_flags   = 0x80;
+
+    panel                      = SELF(FishingState);
+    panel->counter_48          = 0;
+    blank                      = SELF(FishingState);
+    panel->origin_x            = 0x39;
+    panel->origin_y            = 0xC8;
+    blank->unk_5C              = 0;
+    SELF(FishingState)->tint.r = 0;
+    SELF(FishingState)->tint.g = 0;
+    SELF(FishingState)->tint.b = 0;
+
+    state                = SELF(FishingState);
+    state->cursor_10     = 0xF0;
+    state->handler_index = (state->handler_index + 1);
+}
+
+/* Subtracts 8 from the work position, clamps it to 0xAE when lower, increments the work state byte, and
+ * submits the position. */
+MATCH void func_801D0DDC(void) {
+    FishingState* work;
+    u8            state;
+    s32           position;
+
+    work            = SELF(FishingState);
+    position        = work->cursor_10 - 8;
+    work->cursor_10 = position;
+    if (position < 174) {
+        state               = work->handler_index;
+        work->cursor_10     = 0xAE;
+        work->handler_index = state + 1;
+    }
+    Fishing_DrawHUD(12, SELF(FishingState)->cursor_10);
+}
+
+/* Dispatches the per-slot handler selected by scratchpad work byte
+ * 0x02, then opens dialog 0xC at the work area's halfword 0x10. */
+MATCH void func_801D0E40(void) {
+    D_801E1CE8[SELF(FishingState)->mode_index]();
+    Fishing_DrawHUD(12, SELF(FishingState)->cursor_10);
+}
+
+/* Adds 8 to the work position and, once it reaches 0xF1, resets the
+ * position to 0xF0, clears the sub-state bytes and steps the work state, then
+ * submits the position. */
+MATCH void func_801D0E9C(void) {
+    FishingState* work;
+    s32           position;
+    FishingState* sub;
+
+    work            = SELF(FishingState);
+    position        = work->cursor_10 + 8;
+    work->cursor_10 = position;
+    if (position >= 241) {
+        work->handler_index           = 1;
+        sub                           = SELF(FishingState);
+        work->cursor_10               = 0xF0;
+        sub->mode_index               = 0;
+        SELF(FishingState)->sub_index = 0;
+    }
+    Fishing_DrawHUD(12, SELF(FishingState)->cursor_10);
+}
+
+/* Dispatches the AREA030 scratchpad work byte 0x03 through the
+ * overlay's handler table. */
+MATCH void func_801D0F18(void) {
+    D_801E1CF8[SELF(FishingState)->sub_index]();
+}
+
+/* Fills the area's 32-entry CLUT working copy from the palette
+ * block selected by g_Game.members[0].clut_select: entries 1-30 come from the selected 0x200-byte
+ * block plus the selected 0x40-byte unit, marked opaque, and entries 0 and 31
+ * are cleared. It then publishes the palette serial and either selects the
+ * late stage (g_AreaTargetCellY >= 0x39) or seeds the panel bytes before stepping the
+ * scratchpad state byte 0x03. */
+MATCH void func_801D0F5C(void) {
+    u8* selected;
+    u8* dst;
+    u32 palette;
+    u32 row;
+    u32 offset;
+    u8  entry;
+    u16 color;
+    s32 i;
+
+    i        = 1;
+    selected = &g_Game.members[0].unk_27;
+    palette  = AREA_PALETTE_WORK;
+    dst      = MEM_PTR(u8, 0x80039602u);
+    do {
+        entry  = *selected;
+        offset = i * 2;
+        row    = ((entry >> 3) << 9) + palette;
+        color  = *(u16*)(offset + (((entry & 0x7) << 6) + row));
+        i += 1;
+        *(u16*)(dst + 0xC0) = color | PSX_COLOR_STP_BIT;
+        dst += 2;
+    } while (i < 31);
+
+    D_800396C0                 = 0;
+    D_800396FE                 = 0;
+    g_GfxPalettePending        = 1;
+    SELF(FishingState)->unk_5C = 1;
+
+    if (g_AreaCamera.scroll_y.part.integer >= 0x39) {
+        SELF(FishingState)->mode_index = 3;
+        SELF(FishingState)->sub_index  = 2;
+    } else {
+        SELF(FishingState)->saved_index = SELF(FishingState)->saved_value_27;
+        SELF(FishingState)->flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
+        SELF(FishingState)->saved_value_27 = 0x7B;
+        SELF(FishingState)->tint.r         = -0x80;
+        SELF(FishingState)->tint.g         = -0x80;
+        SELF(FishingState)->tint.b         = -0x80;
+        SELF(FishingState)->sub_index      = (SELF(FishingState)->sub_index + 1);
+    }
+}
+
+/* Grows the three AREA030 scratch bytes by 0x10 and, once the first
+ * one reaches -0x40, clears them and the scratch flags before stepping the
+ * scratch state, then defers to the AREA030 handler. */
+MATCH void func_801D10AC(void) {
+    SELF(FishingState)->tint.r += 0x10;
+    SELF(FishingState)->tint.g += 0x10;
+    SELF(FishingState)->tint.b += 0x10;
+
+    if (SELF(FishingState)->tint.r >= -0x40) {
+        SELF(FishingState)->tint.r = 0;
+        SELF(FishingState)->tint.g = 0;
+        SELF(FishingState)->tint.b = 0;
+        SELF(FishingState)->flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
+        SELF(FishingState)->saved_value_27 = SELF(FishingState)->saved_index;
+        SELF(FishingState)->sub_index      = 0;
+        SELF(FishingState)->mode_index++;
+    }
+    func_801D11C0();
+}
+
+/* Copies current AREA030 settings into the active scratch record.
+ * Mode 1 clears its flag and returns; otherwise a signed world value at least
+ * 0x39 sets the flag to 3 before the remaining fields are copied. */
+/* FAKE: retail stores the +0x54..+0x5A fields through byte-pointer views; typed stores let gcc hoist the later loads.
+ */
+MATCH void func_801D11C0(void) {
+    if (D_80145E92[0] == 1) {
+        ACTOR_CLEAR_STEP();
+        return;
+    }
+    if (g_AreaCamera.scroll_y.part.integer >= 0x39) {
+        SELF(Actor)->header.step = 3;
+    }
+    SELF(Actor)->mirror         = g_Game.members[0].unk_2A;
+    SELF(Actor)->unk_49         = g_Game.members[0].unk_49;
+    SELF(Actor)->unk_4A         = g_Game.members[0].unk_4A;
+    SELF(Actor)->script_record  = g_Game.members[0].unk_4B;
+    *(s32*)&SELF(Actor)->script = g_Game.members[0].unk_50;
+    *(s32*)(SELF(u8) + 0x54)    = g_Game.members[0].unk_54;
+    *(u16*)(SELF(u8) + 0x58)    = g_Game.members[0].unk_58;
+    *(u16*)(SELF(u8) + 0x5A)    = g_Game.members[0].unk_5A;
+    Area_AddActor();
+}
+
+/* Dispatches the AREA030 scratchpad mode byte through the overlay's
+ * jump table. */
+MATCH void func_801D12C8(void) {
+    D_801E1D00[SELF(FishingState)->sub_index]();
+}
+
+/* Fills area palette entries 1-30 from the selected CLUT block,
+ * marks them opaque, resets palette state, initializes scratchpad values,
+ * and advances the work state before calling func_8014D4E0. */
+MATCH void func_801D130C(void) {
+    s32           i;
+    u8*           selected;
+    u16*          dst;
+    u32           palette;
+    u32           row;
+    u32           offset;
+    u8            entry;
+    u16           color;
+    FishingState* state_work;
+
+    i        = 1;
+    selected = &g_Game.members[0].unk_27;
+    palette  = AREA_PALETTE_WORK;
+    dst      = MEM_PTR(u16, 0x80039602u);
+    do {
+        entry  = *selected;
+        offset = i * 2;
+        row    = ((entry >> 3) << 9) + palette;
+        color  = *(u16*)(offset + (((entry & 0x7) << 6) + row));
+        i += 1;
+        dst[96] = color | PSX_COLOR_STP_BIT;
+        dst += 1;
+    } while (i < 31);
+
+    D_800396C0                      = 0;
+    D_800396FE                      = 0;
+    SELF(FishingState)->saved_index = SELF(FishingState)->saved_value_27;
+    SELF(FishingState)->flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
+    SELF(FishingState)->saved_value_27 = 0x7B;
+    SELF(FishingState)->unk_5C         = 1;
+    SELF(FishingState)->tint.r         = -0x40;
+    SELF(FishingState)->tint.g         = -0x40;
+    SELF(FishingState)->tint.b         = -0x40;
+    state_work                         = SELF(FishingState);
+    g_GfxPalettePending                = 1;
+    state_work->sub_index              = (state_work->sub_index + 1);
+    Area_AddActor();
+}
+
+/* Decays the three AREA030 scratch bytes by 0x10 and, once the first
+ * one wraps to -0x80, clears them and the scratch flags before advancing the
+ * scratch state byte; any other value defers to the AREA030 handler. */
+MATCH void func_801D1434(void) {
+    SELF(FishingState)->tint.r -= 0x10;
+    SELF(FishingState)->tint.g -= 0x10;
+    SELF(FishingState)->tint.b -= 0x10;
+
+    if (SELF(FishingState)->tint.r == -0x80) {
+        SELF(FishingState)->tint.r = 0;
+        SELF(FishingState)->tint.g = 0;
+        SELF(FishingState)->tint.b = 0;
+        SELF(FishingState)->flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
+        SELF(FishingState)->saved_value_27 = SELF(FishingState)->saved_index;
+        SELF(FishingState)->sub_index++;
+    } else {
+        func_801D11C0();
+    }
+}
+
+/* Selects the AREA030 scratch mode bytes from the world state:
+ * mode 1 clears the flag, otherwise a low world halfword sets it; either
+ * way the follow byte is cleared. */
+MATCH void func_801D1538(void) {
+    FishingState* spike;
+
+    if (D_80145E92[0] == 1) {
+        spike             = SELF(FishingState);
+        spike->mode_index = 0;
+    } else {
+        u8 bit = 1;
+
+        if (g_AreaCamera.scroll_y.part.integer >= 0x38) {
+            return;
+        }
+        spike             = SELF(FishingState);
+        spike->mode_index = bit;
+    }
+
+    spike            = SELF(FishingState);
+    spike->sub_index = 0;
+}
+
+/* Draws the AREA030 countdown panel: it lays out three icon cells,
+ * formats the remaining count from the world byte pair into the shared UI
+ * character buffer, and draws the two-line caption with an extra emphasis row
+ * when the count has reached 50 in graphics mode 4. */
+/* func_801D159C */
+MATCH void Fishing_DrawHUD(s16 panel_x, s16 panel_y) {
+    s8 value;
+
+    Fishing_SetDrawMode(5, 3);
+    Fishing_DrawSprite(13, 3, (panel_x + 24), (panel_y + 8));
+    Fishing_SetDrawMode(0, 3);
+    Fishing_DrawSprite(14, 3, panel_x, panel_y);
+    Fishing_DrawSprite(15, 3, (panel_x + 256), panel_y);
+
+    if (g_SpawnedActors[0].header.mode == 0) {
+        value = 0;
+    } else {
+        /* FAKE: retail reads the low byte of the y integer half (lbu). */
+        value = 62 - *(u8*)&COORD_INT(g_SpawnedActors[0].pos.y);
+    }
+
+    CLAMP_MIN(value, 0);
+    TEXT_Format(g_UITextFormatBuffer, D_801D0C04, value);
+
+    if (value >= 0x32 && D_80145E92[0] == 0x4 && (g_FrameCount & 4) != 0) {
+        UI_TextDrawAscii((panel_x + 240), (panel_y + 26), UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);
+    } else {
+        UI_TextDrawAscii((panel_x + 240), (panel_y + 26), 0, g_UITextFormatBuffer);
+    }
+    Fishing_DrawDepthGauge(panel_x, panel_y);
+}
+
+/* Builds the AREA030 Gouraud quad panel: two 16-pixel-wide columns
+ * whose right column repeats the left column's edge, then appends the 0x24-byte
+ * primitive with the caller's semi-transparency mode. */
+MATCH void func_801D1744(s16 panel_x, s16 panel_y, u8 column_shade) {
+    POLY_G4* primitive;
+
+    primitive = (POLY_G4*)g_GfxPrimCursor;
+    SetPolyG4(primitive);
+    primitive->x0 = panel_x;
+    primitive->x1 = panel_x + 16;
+    primitive->y0 = panel_y;
+    primitive->y1 = panel_y;
+    primitive->x2 = primitive->x0;
+    primitive->x3 = primitive->x1;
+    primitive->y2 = primitive->y0 + 32;
+    primitive->y3 = primitive->y2;
+    setRGB0(primitive, 100, 100, 128);
+    setRGB1(primitive, 100, 100, 128);
+    setRGB2(primitive, 0, 0, 80);
+    setRGB3(primitive, 0, 0, 80);
+    GFX_AddPrim(column_shade, sizeof(POLY_G4));
+}
+
+/* PsyQ SetSprt16; the SDK map omits this entry, so the address name is kept. */
+
+/* Configures the shared 16x16 sprite primitive as the AREA030 mode
+ * icon and appends it with the caller's semi-transparency mode. The sprite's U
+ * coordinate comes from the texture table entry selected by the world graphics
+ * mode bits. */
+MATCH void func_801D1818(s16 sprite_x, s16 sprite_y, u8 icon_index) {
+    SPRT_16* primitive;
+
+    Fishing_SetDrawMode(0, icon_index);
+    primitive = (SPRT_16*)g_GfxPrimCursor;
+    SetSprt16(primitive);
+    PSX_SET_NEUTRAL_RGB(primitive);
+    primitive->clut = getClut(0, 489);
+    setXY0(primitive, sprite_x, sprite_y);
+    setUV0(primitive, D_801E1D0C[(g_FrameCount >> 0x3) & 3], 72);
+    GFX_AddPrim(icon_index, sizeof(SPRT_16));
+}
+
+/* Configures the shared 8x8 sprite primitive as the dim AREA030 icon
+ * marker and appends it with the caller's semi-transparency mode. */
+/* func_801D18CC */
+MATCH void Fishing_DrawIcon(s16 sprite_x, s16 sprite_y, u8 icon_index) {
+    SPRT_8* primitive;
+
+    primitive = (SPRT_8*)g_GfxPrimCursor;
+    SetSprt8(primitive);
+    setRGB0(primitive, 128, 128, 128);
+    primitive->clut = getClut(0, 489);
+    setXY0(primitive, sprite_x, sprite_y);
+    setUV0(primitive, 184, 72);
+    GFX_AddPrim(icon_index, sizeof(SPRT_8));
+}
+
+/* PsyQ SetPolyF4; the SDK map omits this entry, so the address name is kept. */
+
+/* Draws the AREA030 panel's bottom caption bar: a Gouraud panel plus
+ * a 16x16 mode sprite, then a flat quad built from the two caption columns. The
+ * bar top tracks the world height helper unless the countdown gate is off, and
+ * the second icon slides up while the count is still running. */
+/* func_801D195C */
+MATCH void Fishing_DrawDepthGauge(s16 panel_x, s16 panel_y) {
+    POLY_F4* primitive;
+    s16      x;
+    s16      y;
+    s16      base;
+
+    func_801D1744((panel_x + 88), (panel_y + 8), 4);
+
+    if (g_SpawnedActors[0].header.mode == 0) {
+        y = panel_y;
+    } else {
+        y = panel_y - Area_HeightSample(g_SpawnedActors[0].pos.x.fixed, g_SpawnedActors[0].pos.y.fixed) / 32;
+    }
+    base = panel_y;
+    CLAMP_MIN(y, base);
+    x = (panel_x + 89);
+    func_801D1818(x, y, 4);
+
+    primitive = (POLY_F4*)g_GfxPrimCursor;
+    SetPolyF4(primitive);
+    primitive->x1 = (panel_x + 105);
+    setXY0(primitive, x, (y + 16));
+    primitive->y1 = (y + 16);
+    primitive->y2 = (base + 40);
+    primitive->y3 = (base + 40);
+    setRGB0(primitive, 72, 32, 0);
+    primitive->x2 = primitive->x0;
+    primitive->x3 = primitive->x1;
+    GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_F4));
+
+    if (g_SpawnedActors[0].header.mode == 4) {
+        y = 180;
+        if (COORD_INT(g_SpawnedActors[0].pos.z) <= 0) {
+            y = 180 - COORD_INT(g_SpawnedActors[0].pos.z) / 32;
+        }
+        Fishing_DrawIcon((panel_x + 105), y, 2);
+    }
+}
+
+/* Dispatches the AREA030 scratchpad state byte through the overlay's
+ * jump table. */
+/* func_801D1B10 */
+MATCH void Fishing_CastGaugeRun(void) {
+    g_FishingCastGaugeStepRoutines[SELF(FishingState)->handler_index]();
+}
+
+/* Seeds the AREA030 scratchpad record for the next state and advances
+ * the state byte. */
+/* func_801D1B54 */
+MATCH void Fishing_CastGaugeInit(void) {
+    FishingState* record;
+    u8            value;
+
+    record                = SELF(FishingState);
+    value                 = g_FishingRodRow->cast_power_speed;
+    record->pos_x         = 0;
+    record->cursor_10     = 0;
+    record->unk_1C        = 0;
+    record->step_delta    = value;
+    record->handler_index = (record->handler_index + 1);
+}
+
+/* Queues the two AREA030 menu icon gouraud quads: the top half with
+ * the light corners at the bottom, then the bottom half with the light corners
+ * at the top. */
+
+/* func_801D1B88 */
+MATCH void Fishing_DrawGaugeFill(s16 quad_x, s16 quad_y, s16 quad_width, u8 corner_shade) {
+    POLY_G4* primitive;
+
+    primitive = (POLY_G4*)g_GfxPrimCursor;
+    SetPolyG4(primitive);
+    setXY0(primitive, quad_x, quad_y);
+    primitive->x1 = quad_x + quad_width;
+    primitive->y1 = quad_y;
+    setRGB0(primitive, 0, 0, 0);
+    setRGB1(primitive, 0, 0, 0);
+    setRGB2(primitive, 0, 128, 0);
+    setRGB3(primitive, 0, 128, 0);
+    primitive->x2 = primitive->x0;
+    primitive->x3 = primitive->x1;
+    primitive->y2 = primitive->y0 + 4;
+    primitive->y3 = primitive->y2;
+    GFX_AddPrim(corner_shade & BYTE_MASK, sizeof(POLY_G4));
+
+    primitive = (POLY_G4*)g_GfxPrimCursor;
+    SetPolyG4(primitive);
+    primitive->x1 = quad_x + quad_width;
+    setXY0(primitive, quad_x, quad_y + 4);
+    primitive->y1 = quad_y + 4;
+    setRGB0(primitive, 0, 128, 0);
+    setRGB1(primitive, 0, 128, 0);
+    setRGB2(primitive, 0, 0, 0);
+    setRGB3(primitive, 0, 0, 0);
+    primitive->x2 = primitive->x0;
+    primitive->x3 = primitive->x1;
+    primitive->y2 = primitive->y0 + 4;
+    primitive->y3 = primitive->y2;
+    GFX_AddPrim(corner_shade & BYTE_MASK, sizeof(POLY_G4));
+}
+
+/* Advances the active AREA030 panel animation (the 0xC scroll
+ * position, the 0x10 spring) according to the panel mode, then draws the
+ * panel window and the bar whose length follows the scroll position; mode 3
+ * also seeds the next panel's position. */
+/* func_801D1CF0 */
+MATCH void Fishing_CastGaugeSweep(void) {
+    FishingState* work;
+    FishingState* fresh;
+    FishingState* back;
+    s32           speed;
+
+    work  = SELF(FishingState);
+    speed = work->step_delta;
+    if (speed != 0) {
+        switch (g_FishingRodRow->cast_sweep_direction) {
+            case 0:
+                work->pos_x = work->pos_x + speed;
+                if ((s32)work->step_delta > 0 && work->pos_x >= 0xFF) {
+                    work->pos_x      = 0xFF;
+                    work->step_delta = -work->step_delta;
+                } else {
+                    back = SELF(FishingState);
+                    if ((s32)back->step_delta < 0 && back->pos_x <= 0) {
+                        back->pos_x      = 0;
+                        back->step_delta = -back->step_delta;
+                    }
+                }
+                break;
+            case 1:
+                if (work->pos_x == GAME_NONE) {
+                    work->pos_x = 0;
+                } else {
+                    work->pos_x = work->pos_x + speed;
+                    if (work->pos_x >= 0x100) {
+                        work->pos_x = 0xFF;
+                    }
+                }
+                break;
+            case 2:
+                if (work->cursor_10 < 0) {
+                    work->cursor_10 = work->cursor_10 + speed;
+                    if (work->cursor_10 >= 0) {
+                        work->cursor_10 = -1;
+                    }
+                } else {
+                    work->cursor_10 = work->cursor_10 + speed;
+                }
+                fresh        = SELF(FishingState);
+                fresh->pos_x = fresh->pos_x + fresh->cursor_10;
+                if (fresh->cursor_10 > 0) {
+                    if (fresh->pos_x >= 0xFF) {
+                        fresh->pos_x     = 0xFF;
+                        fresh->cursor_10 = -fresh->cursor_10;
+                    }
+                } else if (fresh->pos_x <= 0) {
+                    fresh->pos_x     = 0;
+                    fresh->cursor_10 = 0;
+                }
+                break;
+        }
+    }
+    Fishing_SetDrawMode(0, 2);
+    Fishing_DrawSprite(16, 2, 135, 180);
+    Fishing_DrawGaugeFill(136, 203, ((SELF(FishingState)->pos_x * 96) / 255), 2);
+    if (D_80145E92[0] == 3) {
+        SELF(FishingState)->origin_x = 0xB8;
+        SELF(FishingState)->origin_y = 0xD1;
+        SELF(FishingState)->handler_index += 1;
+    }
+}
+
+/* Draws the AREA030 status banner: queues the current mode's label
+ * strip, then the icon quad with the elapsed-battle count clamped to 0..4. */
+
+MATCH void func_801D1F38(void) {
+    u8 label;
+    s8 count;
+    s8 elapsed;
+
+    if (g_FrameCount & 0x40) {
+        label = g_FishingEquipment.rod_id;
+        UI_TextDraw(138, 200, 0, ITEM_NAME_LENGTH, (u8*)((label * ACCESSORY_STRIDE) + (u32)g_Accessories));
+    } else {
+        label = g_FishingEquipment.lure_id;
+        UI_TextDraw(138, 200, 0, ITEM_NAME_LENGTH, (u8*)((label * ACCESSORY_STRIDE) + (u32)g_Accessories));
+    }
+
+    count = (g_SpawnedActors[0].unk_07 - g_FishingLureRow->unk_0F);
+    if (count >= 0) {
+        elapsed = count;
+        if (count >= 5) {
+            elapsed = 4;
+        }
+    } else {
+        elapsed = 0;
+    }
+
+    count = elapsed;
+    if (count != 0) {
+        func_801D2034((g_SpawnedActors[0].screen_x + 0xA), (g_SpawnedActors[0].screen_y - 0x18), 2, (u8)count);
+    }
+}
+
+/* Queues the two AREA030 icon strip primitives for the selected mode. */
+MATCH void func_801D2034(s16 strip_x, s16 strip_y, u8 icon_mode, s32 icon_count) {
+    Fishing_SetDrawMode(0, icon_mode);
+    Fishing_DrawSprite(23, icon_mode, strip_x, strip_y);
+    Fishing_DrawSprite((u8)(icon_count + 0x17), icon_mode, (strip_x + 40), strip_y);
+}
+
+/* Dispatches the AREA030 battle-intro scratchpad state byte through
+ * the overlay's jump table. */
+/* func_801D20C8 */
+MATCH void Fishing_LureRun(void) {
+    g_FishingLureStepRoutines[SELF(FishingState)->handler_index]();
+}
+
+/* Starts the lure cast and positions the camera over its travel height. */
+/* func_801D210C */
+MATCH void Fishing_LureCast(void) {
+    FishingState* work;
+    s32           distance;
+    s32           value;
+    s32           index;
+
+    work                                = SELF(FishingState);
+    work->motion.unk_34                 = g_Game.members[0].pos.x.fixed;
+    work->y_38.pos_y                    = g_Game.members[0].pos.y.fixed - COORD_HALF;
+    SELF(FishingState)->bounce.half.key = Area_HeightSample(work->motion.unk_34, work->y_38.pos_y) + 0x100;
+
+    distance                      = g_FishingRodRow->max_distance * g_SpawnedActors[2].vx / 255 + 8;
+    SELF(FishingState)->cursor_10 = distance;
+    SELF(FishingState)->cue_index = distance / 15;
+    if (SELF(FishingState)->cue_index >= 4) {
+        SELF(FishingState)->cue_index = 3;
+    }
+    value                         = SELF(FishingState)->y_38.pos_y - (SELF(FishingState)->cursor_10 << 15);
+    SELF(FishingState)->cursor_10 = value;
+    if (value >= FISHING_CAMERA_Y_MAX) {
+        g_AreaScrollTargetCoordY.fixed = FISHING_CAMERA_Y_MAX;
+    } else if (value < FISHING_CAMERA_Y_MIN) {
+        g_AreaScrollTargetCoordY.fixed = FISHING_CAMERA_Y_MIN;
+    } else {
+        g_AreaScrollTargetCoordY.fixed = value;
+    }
+
+    g_AreaCameraSpeed                = 0;
+    SELF(FishingState)->pos_x        = 0;
+    SELF(FishingState)->bounce_speed = g_FishingLureCastSteps[SELF(FishingState)->cue_index].step;
+    SELF(FishingState)->bounce_accel = g_FishingLureCastSteps[SELF(FishingState)->cue_index].limit;
+    SELF(FishingState)->active_flags = 0;
+    SELF(FishingState)->state_29     = 5;
+    SELF(FishingState)->counter_48   = 1;
+    SELF(FishingState)->flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
+    SELF(FishingState)->saved_index = 0;
+    SELF(FishingState)->tint.r      = 0;
+    SELF(FishingState)->tint.g      = 0;
+    SELF(FishingState)->tint.b      = 0;
+    SELF(FishingState)->unk_60      = 0;
+    SELF(FishingState)->unk_64      = 0;
+    SELF(FishingState)->unk_68      = 0;
+    SELF(FishingState)->unk_6C      = 0;
+    SELF(FishingState)->state_2A    = 0;
+    SELF(FishingState)->counter_48  = 1;
+
+    Area_SceneSelectRecord(g_FishingLureRow->unk_0C);
+    Script_Select(1);
+    index = Actor_FindFreeSpawned() & BYTE_MASK;
+    if (index != GAME_NONE) {
+        g_SpawnedActors[index].header.flags = 1;
+        g_SpawnedActors[index].type         = 10;
+    }
+    SELF(FishingState)->counter_07 = g_FishingLureRow->unk_0F;
+    SELF(FishingState)->handler_index++;
+}
+
+/* Clamps the work record's height to the retail range, then either
+ * settles the record on arrival (clears motion and advances the state) or steps
+ * its Y coordinate toward the target and updates X/Z from the current motion. */
+/* func_801D23F4 */
+MATCH void Fishing_LureFly(void) {
+    s32           row;
+    s32           target_y;
+    s32           step;
+    s32           current_y;
+    s32           height;
+    FishingState* work_d;
+    FishingState* work_b;
+    FishingState* work_e;
+    FishingState* work_a;
+    FishingState* work_c;
+
+    height = SELF(FishingState)->cursor_10;
+    if (height >= FISHING_CAMERA_Y_MAX) {
+        g_AreaScrollTargetCoordY.fixed = FISHING_CAMERA_Y_MAX;
+    } else if (height < FISHING_CAMERA_Y_MIN) {
+        g_AreaScrollTargetCoordY.fixed = FISHING_CAMERA_Y_MIN;
+    } else {
+        g_AreaScrollTargetCoordY.fixed = height;
+    }
+    work_a    = SELF(FishingState);
+    current_y = work_a->y_38.pos_y;
+    target_y  = work_a->cursor_10;
+    if (current_y == target_y) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
+        work_b                    = SELF(FishingState);
+        work_b->timer             = 0;
+        work_c                    = SELF(FishingState);
+        FIELD(s32, work_b, 0x3Cu) = 0;
+        work_b->bounce_speed      = 0;
+        work_b->bounce_accel      = 0;
+        work_c->step_index        = 0;
+        if (g_AreaCameraMoving == 0) {
+            work_c                = SELF(FishingState);
+            g_AreaCameraSpeed     = 0;
+            work_c->cursor_10     = 0;
+            work_c->handler_index = (work_c->handler_index + 1);
+        }
+        Script_Select(4U);
+    } else {
+        row = work_a->cue_index * 8;
+        if (current_y == (target_y + *(s32*)((u8*)&g_FishingLureFlyCueSteps + row))) {
+            work_a->bounce_accel = *(s32*)((u8*)&D_801E1D5C + row);
+        }
+        work_d               = SELF(FishingState);
+        step                 = work_d->bounce_speed + work_d->bounce_accel;
+        work_d->bounce_speed = step;
+        if (((work_d->cursor_10 + g_FishingLureFlyCueSteps[work_d->cue_index].height_offset) < work_d->y_38.pos_y) && (step < 0)) {
+            work_d->bounce_speed = 0;
+            work_d->bounce_accel = 0;
+        }
+        work_e                = SELF(FishingState);
+        work_e->motion.unk_34 = (work_e->motion.unk_34 + work_e->pos_x);
+        work_e->y_38.pos_y    = (work_e->y_38.pos_y - 0x4000);
+        work_e->bounce.unk_3C = (work_e->bounce.unk_3C + work_e->bounce_speed);
+        if (work_e->y_38.pos_y == TO_COORD(60)) {
+            g_AreaCameraSpeed = 0x40;
+        }
+        Script_AnimStepLoop();
+    }
+    Area_AddGridActor();
+}
+
+/* Advances the AREA030 state byte when the world gate is open,
+ * then runs the shared state dispatcher. */
+/* func_801D25F0 */
+MATCH void Fishing_LureSettle(void) {
+    FishingState* record;
+
+    if (Script_AnimStepOnce() != 0u) {
+        Script_Select(3);
+        record                = SELF(FishingState);
+        record->handler_index = (record->handler_index + 1);
+    }
+
+    Area_AddGridActor();
+}
+
+/* Advances the work record's motion and bounce timers and selects the walk animation direction. */
+/* func_801D2648 */
+MATCH void Fishing_LureFloat(void) {
+    s32 total;
+    s32 step;
+    s32 cursor;
+    s16 slot;
+
+    if (SELF(FishingState)->step_index != 0) {
+        SELF(FishingState)->step_index -= 1;
+        if (SELF(FishingState)->step_index == 0 && (s8)g_FishingLureRow->unk_0F < SELF(FishingState)->counter_07) {
+            SELF(FishingState)->step_index = g_FishingLureRow->unk_10;
+            SELF(FishingState)->counter_07 -= 1;
+        }
+    }
+    SELF(FishingState)->motion.unk_34 += SELF(FishingState)->pos_x;
+    SELF(FishingState)->y_38.pos_y += SELF(FishingState)->cursor_10;
+    step                              = SELF(FishingState)->bounce_speed + SELF(FishingState)->bounce_accel;
+    total                             = SELF(FishingState)->bounce.unk_3C + step;
+    SELF(FishingState)->bounce_speed  = step;
+    SELF(FishingState)->bounce.unk_3C = total;
+    if (total > 0 && SELF(FishingState)->bounce_accel == 0) {
+        if (SELF(FishingState)->saved_index == 0) {
+            SELF(FishingState)->bounce.unk_3C = 0;
+        } else {
+            SELF(FishingState)->bounce_speed = 0x40000;
+            SELF(FishingState)->bounce_accel = -0x8000;
+            slot                             = Actor_FindFreeSpawned() & BYTE_MASK;
+            if (slot != GAME_NONE) {
+                g_SpawnedActors[slot].header.flags = 1;
+                g_SpawnedActors[slot].type         = 0xA;
+            }
+        }
+    } else {
+        if (SELF(FishingState)->bounce.unk_3C < 0 && SELF(FishingState)->bounce_accel != 0) {
+            SELF(FishingState)->bounce_accel = 0;
+            SELF(FishingState)->saved_index  = 0;
+        } else {
+            if (SELF(FishingState)->bounce.unk_3C > 0) {
+                SELF(FishingState)->saved_index = 1;
+            } else {
+                SELF(FishingState)->saved_index = 0;
+            }
+        }
+    }
+    SELF(FishingState)->unk_5C = 0;
+    if (SELF(FishingState)->bounce.half.key > 0) {
+        SELF(FishingState)->flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
+        SELF(FishingState)->tint.r = 0;
+    } else {
+        SELF(FishingState)->flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
+    }
+    SELF(FishingState)->tint.g = SELF(FishingState)->tint.r;
+    SELF(FishingState)->tint.b = SELF(FishingState)->tint.r;
+    cursor                     = SELF(FishingState)->cursor_10;
+    if (cursor > 0) {
+        Script_Request(2);
+    } else if (cursor < 0) {
+        Script_Request(0);
+    } else {
+        Script_Request(3);
+    }
+    Script_AnimStepLoop();
+    SELF(FishingState)->counter_48 = 2;
+    func_801E084C();
+}
+
+/* Selects the load mode from the scheduled-area flag, then copies the
+ * selected AREA030 table row into the scratch record's probe fields and runs
+ * the per-frame tail. */
+/* func_801D28DC */
+MATCH void Fishing_LureHooked(void) {
+    FishingState* work;
+
+    if (g_SpawnedActors[5].selection < 0) {
+        Script_Request(2);
+    } else {
+        Script_Request(3);
+    }
+
+    work                  = SELF(FishingState);
+    work->motion.unk_34   = g_Actors[g_FishingHookedFish].pos.x.fixed;
+    work->y_38.pos_y      = g_Actors[g_FishingHookedFish].pos.y.fixed;
+    work->bounce.half.key = COORD_INT(g_Actors[g_FishingHookedFish].pos.z);
+
+    Script_AnimStepLoop();
+    func_801E084C();
+}
+
+/* Dispatches the AREA030 scratchpad state byte through the overlay's
+ * jump table. */
+/* func_801D2978 */
+MATCH void Fishing_ActorRun(void) {
+    g_FishingActorRunHandlers[SELF(FishingState)->handler_index]();
+}
+
+/* Initialises the AREA030 scratch work record: copies the five world
+ * state bytes at (u32)&D_80143FEC..(u32)&D_80143FF0 into scratch offsets 0x24..0x28, marks
+ * 0x29 with 5, clears the byte at 0x48 and the words at 0x3C and 0x60..0x6C,
+ * seeds the delta bytes 0x5D..0x5F with -100, then refreshes the record through
+ * func_801D2AE0 and advances the scratch work index at 0x01. */
+MATCH void func_801D29BC(void) {
+    volatile u8* world;
+    volatile u8* work;
+
+    world = D_80140000;
+
+    SELF(FishingState)->active_flags   = world[0x3FECu];
+    SELF(FishingState)->saved_25       = world[0x3FEDu];
+    SELF(FishingState)->saved_26       = world[0x3FEEu];
+    SELF(FishingState)->saved_value_27 = world[0x3FEFu];
+    SELF(FishingState)->saved_value_28 = world[0x3FF0u];
+    SELF(FishingState)->state_29       = 5;
+
+    work                       = SELF(volatile u8);
+    work[0x48u]                = 0;
+    ((u32*)work)[0x3Cu / 4u]   = 0;
+    SELF(FishingState)->unk_5C = 0;
+
+    SELF(FishingState)->tint.r = -100;
+    SELF(FishingState)->tint.g = -100;
+    SELF(FishingState)->tint.b = -100;
+    SELF(FishingState)->unk_60 = 0;
+    SELF(FishingState)->unk_64 = 0;
+    SELF(FishingState)->unk_68 = 0;
+    SELF(FishingState)->unk_6C = 0;
+
+    func_801D2AE0();
+
+    SELF(FishingState)->handler_index += 1;
+}
+
+/* Either advances the local AREA030 scratch record from the shared
+ * world state or falls back to the game-side helper when the countdown gate is
+ * not active. */
+MATCH void func_801D2AE0(void) {
+    volatile u8* scratch;
+    volatile u8* world;
+
+    world = ((volatile u8*)&D_80140000);
+
+    if ((*(s16*)(world + 0x4006u) <= 0) || (world[0x3FC9u] == 0u)) {
+        Actor_Clear();
+        return;
+    }
+
+    scratch                    = SELF(volatile u8);
+    *(u32*)((scratch + 0x34u)) = *(u32*)((world + 0x3FFCu));
+    *(u32*)((scratch + 0x38u)) = *(u32*)((world + 0x4000u));
+    scratch[0x2Au]             = world[0x3FF2u];
+
+    scratch                    = SELF(volatile u8);
+    scratch[0x49u]             = world[0x4011u];
+    scratch                    = SELF(volatile u8);
+    scratch[0x4Au]             = world[0x4012u];
+    scratch                    = SELF(volatile u8);
+    scratch[0x4Bu]             = world[0x4013u];
+    scratch                    = SELF(volatile u8);
+    *(u32*)((scratch + 0x50u)) = *(u32*)((world + 0x4018u));
+    *(u32*)((scratch + 0x54u)) = *(u32*)((world + 0x401Cu));
+    *(u16*)((scratch + 0x58u)) = *(u16*)((world + 0x4020u));
+    *(u16*)(scratch + 0x5Au)   = *(u16*)((world + 0x4022u));
+    Area_AddGridActor();
+}
+
+/* Reads byte 0x01 of the scratchpad work object pointed at by the
+ * non-volatile pointer cell at 0x1F800044, then calls the handler stored at
+ * that index in the g_FishingReelGaugeStepRoutines dispatch table. */
+/* func_801D2BF0 */
+MATCH void Fishing_ReelGaugeRun(void) {
+    Callback handler;
+
+    handler = g_FishingReelGaugeStepRoutines[SELF(Actor)->header.mode];
+    handler();
+}
+
+/* Builds the AREA030 fish arrow textured quad from page (576, 256) with CLUT
+ * (0, 489), mirrored when flip is nonzero, and queues the primitive.
+ */
+
+/* func_801D2C34 */
+MATCH void Fishing_DrawFishArrow(s16 x, s16 y, s8 flip, u8 ot_index) {
+    POLY_FT4* primitive;
+
+    primitive = (POLY_FT4*)g_GfxPrimCursor;
+    SetPolyFT4(primitive);
+
+    primitive->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 576, 256);
+    primitive->clut  = getClut(0, 489);
+    setXY0(primitive, (x - 8), y);
+    primitive->x1 = (x + 8);
+    setRGB0(primitive, 128, 128, 128);
+    primitive->y1 = y;
+    primitive->x2 = primitive->x0;
+    primitive->x3 = primitive->x1;
+    primitive->y2 = primitive->y0 + 8;
+    primitive->y3 = primitive->y2;
+
+    if ((flip & BYTE_MASK) == 0) {
+        primitive->u0 = 40;
+        primitive->u1 = 56;
+    } else {
+        primitive->u0 = 56;
+        primitive->u1 = 40;
+    }
+
+    primitive->v0 = 88;
+    primitive->v1 = 88;
+    primitive->u2 = primitive->u0;
+    primitive->u3 = primitive->u1;
+    primitive->v2 = primitive->v0 + 8;
+    primitive->v3 = primitive->v2;
+
+    GFX_AddPrim(ot_index & BYTE_MASK, sizeof(POLY_FT4));
+}
+
+/* Clears the scratch work object's bytes 0x09-0x0B and halfword
+ * 0x30, then advances its state byte 0x01. */
+/* func_801D2D74 */
+MATCH void Fishing_ReelGaugeInit(void) {
+    FishingState* record;
+    FishingState* retired;
+
+    record                          = SELF(FishingState);
+    record->timer                   = 0;
+    retired                         = SELF(FishingState);
+    record->origin_y                = 0;
+    retired->step_index             = 0;
+    SELF(FishingState)->saved_index = 0;
+    SELF(FishingState)->handler_index += 1;
+}
+
+/* func_801D2DC4 */
+/* Reel gauge: moves the cursor toward the hooked fish's limit, then draws the gauge line, the
+ * cursor row and the fish arrow. */
+MATCH void Fishing_ReelGaugeUpdate(void) {
+    LINE_F2*      prim;
+    FishingState* work;
+    FishingState* gauge;
+    FishingState* panel;
+    s16           cursor;
+    s16           line;
+    s16           marker_y;
+    s16           fish_y;
+    s16           arrow_y;
+    s16           origin;
+    s8            limit;
+    s32           step;
+    s16           bound;
+    u8            band;
+    u8            size;
+    u8            timer;
+    s8            flip;
+
+    Fishing_SetDrawMode(0, 2);
+    Fishing_DrawSprite(0x11, 2, 135, 180);
+    work = SELF(FishingState);
+    if (work->cursor_10 == 0) {
+        limit  = (s8)g_Actors[g_FishingHookedFish].unk_0A;
+        origin = work->origin_y;
+        step   = g_FishingRodRow->reel_cursor_size * 4;
+        if ((origin + step + 12 < limit) || (limit < origin - step - 12)) {
+            timer = work->timer;
+            if (timer >= 15) {
+                if (limit < origin) {
+                    work->cursor_10 = -1;
+                } else if (origin < limit) {
+                    work->cursor_10 = 1;
+                }
+            } else {
+                work->timer = timer + 1;
+            }
+        } else {
+            work->timer = 0;
+        }
+    } else {
+        work->timer = 0;
+    }
+    LOH(SELF(FishingState)->origin_y) += SELF(FishingState)->cursor_10;
+    gauge  = SELF(FishingState);
+    cursor = gauge->origin_y;
+    if (cursor < g_FishingRodRow->reel_cursor_size * 4 - 36) {
+        bound = g_FishingRodRow->reel_cursor_size * 4 - 36;
+    } else {
+        bound = 36 - g_FishingRodRow->reel_cursor_size * 4;
+        if (bound >= cursor) {
+            bound = gauge->origin_y;
+        }
+    }
+    gauge->origin_y = bound;
+    prim            = (LINE_F2*)g_GfxPrimCursor;
+    SetLineF2(prim);
+    prim->x0 = 185;
+    prim->x1 = 185;
+    prim->y0 = 201;
+    prim->y1 = 213;
+    setRGB0(prim, 128, 128, 128);
+    GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(LINE_F2));
+
+    size     = g_FishingRodRow->reel_cursor_size;
+    panel    = SELF(FishingState);
+    band     = size * 8 + 24;
+    line     = panel->origin_y - size * 4 + 173;
+    marker_y = line + size * 8 + 24;
+    fish_y   = (s8)g_Actors[g_FishingHookedFish].unk_0A + 185;
+    if ((fish_y > marker_y) || (fish_y < line)) {
+        Fishing_DrawReelCursor(line, 203, band, (panel->step_index & 7) * 2, 2, 1);
+    } else {
+        Fishing_DrawReelCursor(line, 203, band, (panel->step_index & 7) * 2, 2, 0);
+    }
+    if (g_Actors[g_FishingHookedFish].header.mode == 4) {
+        prim = (LINE_F2*)g_GfxPrimCursor;
+        SetLineF2(prim);
+        prim->x0 = 136;
+        prim->x1 = g_Actors[g_FishingHookedFish].ext.bounds.half_height * 96 / 256 + 136;
+        prim->y0 = 211;
+        prim->y1 = 211;
+        setRGB0(prim, 128, 0, 0);
+        GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(LINE_F2));
+
+        flip    = g_Actors[g_FishingHookedFish].vel.y >= 0;
+        arrow_y = fish_y < 144 ? 144 : fish_y > 228 ? 228 : fish_y;
+        Fishing_DrawFishArrow(arrow_y, 203, flip, 2);
+        if (D_80145E92[0] == 4 && g_Actors[g_FishingHookedFish].unk_04 != 3 && (marker_y < arrow_y || arrow_y < line) && !(g_FrameCount & 0xF)) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 7));
+        }
+    }
+}
+
+/* Sets the graphic-0 draw mode on the work layer, places the panel
+ * sprite at (x, y), gives it the requested width and shifts its u coordinate,
+ * then, unless the shared state word masks the layer off (bit 8), sets graphic
+ * 6 and appends the matching semi-transparent tile primitive to the layer. */
+/* func_801D3244 */
+MATCH void Fishing_DrawReelCursor(s16 panel_x, s16 panel_y, u8 panel_width, s8 u_offset, u8 ot_layer, s8 is_enabled) {
+    TILE* prim;
+    SPRT* sprite;
+    u8    width;
+    s16   x;
+    s16   y;
+    s8    u_shift;
+    u8    enabled;
+    u8    layer;
+    s32   w;
+
+    layer   = ot_layer;
+    x       = panel_x;
+    y       = panel_y;
+    enabled = is_enabled;
+    u_shift = u_offset;
+    width   = panel_width;
+
+    Fishing_SetDrawMode(0, layer);
+    sprite     = Fishing_DrawSprite(28, layer, x, y);
+    w          = width & BYTE_MASK;
+    sprite->w  = w;
+    sprite->u0 = sprite->u0 + u_shift;
+
+    if (enabled != 0 && (g_FrameCount & 0x8) == 0) {
+        Fishing_SetDrawMode(6, 2);
+        prim = (TILE*)g_GfxPrimCursor;
+        SetTile(prim);
+        SetSemiTrans(prim, 1);
+        setXY0(prim, x, y);
+        setWH(prim, w, 8);
+        setRGB0(prim, 255, 0, 0);
+        GFX_AddPrim(layer, sizeof(TILE));
+    }
+}
+
+/* Dispatches the AREA030 scratchpad state byte through the overlay's
+ * jump table. */
+MATCH void func_801D3358(void) {
+    D_801E1D8C[SELF(Actor)->header.mode]();
+}
+
+/* Declared file-locally: this module's shared header omits the callee. */
+
+/* Seeds the AREA030 panel scratch record for the cursor phase, arms
+ * the mode helper with the cursor row and queues the cue that row selects. */
+MATCH void func_801D339C(void) {
+    FishingState* panel;
+    FishingState* other;
+    FishingState* state;
+    u16           cue;
+
+    Area_SceneSelectRecord(0x2B);
+
+    panel               = SELF(FishingState);
+    panel->origin_x     = 0x186;
+    panel->active_flags = 0x80;
+    other               = SELF(FishingState);
+    panel->origin_y     = 0x6E;
+    other->counter_48   = 0;
+
+    SELF(FishingState)->state_29 = 2;
+    SELF(FishingState)->tint.r   = 0;
+    SELF(FishingState)->tint.g   = 0;
+    SELF(FishingState)->tint.b   = 0;
+    SELF(FishingState)->state_2A = 0;
+
+    Script_Select(SELF(FishingState)->cue_index);
+
+    cue = D_801E1DA0[SELF(FishingState)->cue_index];
+    if (cue != 0xFFFF) {
+        SND_SEPlay(cue);
+    }
+
+    state                = SELF(FishingState);
+    state->handler_index = (state->handler_index + 1);
+}
+
+/* Counts down the AREA030 scratch timer at +0x2E; when it falls
+ * below the threshold it reloads the counter pair and advances the state
+ * byte, then runs the shared state dispatcher. */
+MATCH void func_801D34A0(void) {
+    FishingState* work;
+    s32           val;
+    FishingState* stepped;
+
+    work = SELF(FishingState);
+
+    val            = work->origin_x - 0x1E;
+    work->origin_x = val;
+
+    if ((s16)val < 0xA1) {
+        work->timer            = 0x1E;
+        stepped                = SELF(FishingState);
+        work->origin_x         = 0xA0;
+        stepped->handler_index = (stepped->handler_index + 1);
+    }
+
+    Area_AddActor();
+}
+
+/* Ticks down the AREA030 scratch counter at +0x09, advancing the
+ * state byte when it reaches zero, then runs the shared state dispatcher. */
+MATCH void func_801D3510(void) {
+    u8* head = SELF(u8);
+    u8* tail;
+    u8  value;
+
+    value   = (head[9] - 1);
+    head[9] = value;
+
+    tail = SELF(u8);
+    if (tail[9] == 0) {
+        tail[1] = (tail[1] + 1);
+    }
+
+    Area_AddActor();
+}
+
+/* Counts down the AREA030 scratch timer at +0x2E; on expiry it
+ * resets the timer and the state byte, otherwise it runs the shared
+ * state dispatcher. */
+MATCH void func_801D3574(void) {
+    FishingState* work;
+    s32           val;
+
+    work           = SELF(FishingState);
+    val            = work->origin_x - 0x1E;
+    work->origin_x = val;
+
+    if ((s16)val < -0x45) {
+        work->origin_x      = 0xA0;
+        work->handler_index = 0;
+        return;
+    }
+
+    Area_AddActor();
+}
+
+/* When the record pointer left the D_80144124 slot and the state
+ * byte is below 4, resets the work area; otherwise dispatches the scratch
+ * record byte at +1 through the overlay's jump table. */
+/* func_801D35CC */
+MATCH void Fishing_PromptRun(void) {
+    FishingState* record;
+
+    record = SELF(FishingState);
+    if (((u8*)record != &g_SpawnedActors[3].header.flags) && (g_SpawnedActors[3].header.mode < 4u)) {
+        Actor_Clear();
+        return;
+    }
+    g_FishingPromptStepRoutines[SELF(FishingState)->handler_index]();
+}
+
+/* Resets the AREA030 scratchpad panel: it clears the state flag byte,
+ * rewinds the panel vertical offset to -0x19, and advances the state byte. */
+MATCH void func_801D3650(void) {
+    u8* ptr;
+    u8* ptr2;
+
+    ptr                 = SELF(u8);
+    ptr[7]              = 0;
+    ptr2                = SELF(u8);
+    *(s16*)(ptr + 0x30) = -0x19;
+    ptr2[1]             = (ptr2[1] + 1);
+}
+
+/* Advances the local scratch vertical offset, wraps it at the panel
+ * limit while stepping the state byte, then routes the panel draw through the
+ * helper at `0x801D9534`. */
+/* func_801D3684 */
+MATCH void Fishing_PromptSlideIn(void) {
+    s32 val;
+
+    val                          = SELF(FishingState)->origin_y + 8;
+    SELF(FishingState)->origin_y = val;
+
+    if ((s16)val >= 0x13) {
+        SELF(FishingState)->origin_y      = 0x12;
+        SELF(FishingState)->handler_index = (SELF(FishingState)->handler_index + 1);
+    }
+
+    Fishing_DrawWindowFrame(MENU_HEADER_X, SELF(FishingState)->origin_y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
+}
+
+/* TODO */
+MATCH void func_801D36F8(void) {
+    FishingState* record;
+    s8            slot;
+    u8            area;
+
+    record = SELF(FishingState);
+    if (g_FishingPromptSets[record->cue_index][3] != 0) {
+        slot = Actor_FindFreeSpawned();
+        if (slot != -1) {
+            g_SpawnedActors[slot].header.flags = 1;
+            g_SpawnedActors[slot].type         = 0xF;
+            area                               = SELF(FishingState)->cue_index;
+            g_SpawnedActors[slot].unk_4A       = 0;
+            g_SpawnedActors[slot].link         = 0;
+            g_SpawnedActors[slot].header.mode  = 8;
+            g_SpawnedActors[slot].unk_06       = area;
+        }
+        SELF(FishingState)->handler_index = 6;
+    } else {
+        record->row_4B                    = g_FishingPromptSets[record->cue_index][0];
+        SELF(FishingState)->handler_index = SELF(FishingState)->handler_index + 1;
+    }
+    Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
+}
+
+/* Runs the panel helper, then issues the 0x1D text-row draw for
+ * the fixed row selected by the scratch record byte at +0x4B. */
+MATCH void func_801D3824(void) {
+    u8* record;
+    s32 index;
+
+    Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
+    record = SELF(u8);
+    index  = (record[0x4B] * 3) << 2;
+    UI_TextDraw(29, 20, 0, D_801E1E78[index], (u8*)(*(u32*)((u8*)D_801E1E7C + index)));
+}
+
+/* Runs the panel helper, then issues the 0x1D text-row draw for the
+ * table entry selected by the scratch record byte at +0x4B. */
+MATCH void func_801D3898(void) {
+    FishingState* record;
+    s32           index;
+
+    Fishing_PromptSlideOut();
+    record = SELF(FishingState);
+    index  = (record->row_4B * 3) << 2;
+    UI_TextDraw(29, (record->origin_y + 2), 0, D_801E1E78[index], (u8*)(*(u32*)((u8*)D_801E1E7C + index)));
+}
+
+/* Draws the AREA030 panel header row through the shared helper at
+ * `0x801D9534`. */
+/* func_801D3908 */
+MATCH void Fishing_DrawPanelHeader(void) {
+    Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
+}
+
+/* Advances the local scratch vertical offset and routes the next
+ * AREA030 panel draw through the later helper at `0x801D9534`. */
+/* func_801D3938 */
+MATCH void Fishing_PromptSlideOut(void) {
+    s32 val;
+
+    val                          = SELF(FishingState)->origin_y - 8;
+    SELF(FishingState)->origin_y = val;
+
+    if ((s16)val < -0x19) {
+        if (SELF(FishingState)->counter_07 != 0u) {
+            SELF(FishingState)->handler_index = 1u;
+        } else {
+            SELF(FishingState)->handler_index = 0u;
+        }
+    }
+
+    Fishing_DrawWindowFrame(MENU_HEADER_X, SELF(FishingState)->origin_y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
+}
+
+/* Initialises the AREA030 panel scratch record from the current
+ * sub-state table entry and advances the panel animation counter. */
+MATCH void func_801D39B8(void) {
+    FishingState* record;
+    FishingState* panel;
+    FishingState* state;
+    u8(*table)[4];
+    u8* row;
+    s32 column;
+    s32 value;
+
+    record         = SELF(FishingState);
+    table          = g_FishingPromptSets;
+    column         = record->column;
+    row            = table[record->cue_index];
+    record->row_4B = row[column];
+
+    panel             = SELF(FishingState);
+    value             = D_801E1E7C[panel->row_4B * 3];
+    panel->counter_49 = 0;
+
+    state           = SELF(FishingState);
+    panel->flags_58 = 0;
+    panel->item.raw = value;
+    state->timer    = 4;
+
+    panel                = SELF(FishingState);
+    panel->origin_x      = 0x125;
+    panel->handler_index = (panel->handler_index + 1);
+}
+
+/* Panel cursor fields of the scratchpad work record. */
+#define FISHING_CURSOR_TIMER    (SELF(FishingState)->timer)
+#define FISHING_CURSOR_ROW_Y    (SELF(FishingState)->origin_x)
+#define FISHING_CURSOR_ITEM_PTR (SELF(FishingState)->item.pointer)
+#define FISHING_CURSOR_COUNT    (SELF(FishingState)->counter_49)
+#define FISHING_CURSOR_CATEGORY (SELF(FishingState)->row_4B)
+#define FISHING_CURSOR_FLAG     (SELF(FishingState)->step_index)
+#define FISHING_CURSOR_STEP     (SELF(FishingState)->handler_index)
+
+/* Ticks the AREA030 panel item cursor: counts the entry timer down and draws the shrinking row, or on expiry
+ * skips a two-byte item code, advances the item pointer and entry count, clamps the count to the category table and
+ * hands the new category row to the cursor. */
+MATCH void func_801D3A54(void) {
+    FishingState* work;
+    u8*           item;
+    u8            max;
+    u8            entry_count;
+    u8*           item_next;
+
+    work = SELF(FishingState);
+    work->timer -= 1;
+    work->origin_x -= 2;
+    if (FISHING_CURSOR_TIMER == 0) {
+        item = (u8*)FISHING_CURSOR_ITEM_PTR;
+        if (*item == 0x12 || *item == 0x15) {
+            FISHING_CURSOR_ITEM_PTR = item + 1;
+        }
+        entry_count             = FISHING_CURSOR_COUNT + 1;
+        item_next               = FISHING_CURSOR_ITEM_PTR + 1;
+        FISHING_CURSOR_ITEM_PTR = item_next;
+        FISHING_CURSOR_COUNT    = entry_count;
+        FISHING_CURSOR_TIMER    = 4;
+        max                     = D_801E1E78[FISHING_CURSOR_CATEGORY * 0xC];
+        if (FISHING_CURSOR_COUNT >= max) {
+            FISHING_CURSOR_COUNT = max;
+            if (D_801E1E80[FISHING_CURSOR_CATEGORY * 0xC] != GAME_NONE) {
+                FISHING_CURSOR_FLAG = 4;
+            } else {
+                FISHING_CURSOR_FLAG = 0;
+            }
+            FISHING_CURSOR_TIMER    = D_801E1E80[FISHING_CURSOR_CATEGORY * 0xC + 1];
+            FISHING_CURSOR_ITEM_PTR = (u8*)D_801E1E7C[FISHING_CURSOR_CATEGORY * 3];
+            FISHING_CURSOR_STEP += 1;
+        }
+    } else {
+        func_801D9740(0, (u8*)FISHING_CURSOR_ITEM_PTR, (8 - FISHING_CURSOR_TIMER * 2) & 0xFE, FISHING_CURSOR_TIMER * 2 + 0x11D);
+    }
+    if (FISHING_CURSOR_COUNT != 0) {
+        UI_TextDraw(FISHING_CURSOR_ROW_Y, (D_80144154 + 2), 0, FISHING_CURSOR_COUNT, (u8*)(D_801E1E7C[FISHING_CURSOR_CATEGORY * 3]));
+    }
+}
+
+/* One palette row of D_801E1E80 spans this many bytes. */
+#define FISHING_PALETTE_ROW_STRIDE 0xC
+/* A palette colour entry spans this many bytes in D_801E1F14 and D_801E1F16. */
+#define FISHING_COLOR_ENTRY_SIZE   3
+/* The queue table g_FishingPromptSets holds this many column slots per row. */
+#define FISHING_QUEUE_COLUMN_COUNT 3
+/* The palette entry is drawn this many pixels wide. */
+#define FISHING_PALETTE_WIDTH      8
+/* The entry animation runs this many steps. */
+#define FISHING_EXPAND_STEP_COUNT  4
+/* Each entry-animation step narrows the palette entry by this many pixels. */
+#define FISHING_EXPAND_STEP_STRIDE 2
+
+/* Slides the area-030 shop text: advances the entry animation, queues the next palette entry into the world
+ * record table, and redraws the row highlight and the fill bar. */
+MATCH void func_801D3C74(void) {
+    s32           color_offset;
+    s32           color_index;
+    s8            entry;
+    u8            count;
+    u8            anim_count;
+    u8            queue_pos;
+    u8            color;
+    FishingState* palette;
+    FishingState* queue;
+    FishingState* draw;
+    FishingState* flag;
+    FishingState* work;
+    FishingState* anim;
+    FishingState* timer;
+
+    work           = SELF(FishingState);
+    count          = work->step_index;
+    work->origin_x = (work->origin_x - 2);
+    if (count != 0) {
+        work->step_index = (count - 1);
+        anim             = SELF(FishingState);
+        anim_count       = anim->step_index;
+        color_offset     = *(D_801E1E80 + (anim->row_4B * FISHING_PALETTE_ROW_STRIDE)) * FISHING_COLOR_ENTRY_SIZE;
+        func_801D9740(*(D_801E1F16 + color_offset), color_offset + D_801E1F14, FISHING_PALETTE_WIDTH - (anim_count * FISHING_EXPAND_STEP_STRIDE),
+                      0x125 - ((FISHING_EXPAND_STEP_COUNT - anim_count) * FISHING_EXPAND_STEP_STRIDE));
+    } else {
+        work->timer = (work->timer - 1);
+        timer       = SELF(FishingState);
+        if (timer->timer == 0) {
+            timer->column = (timer->column + 1);
+            queue         = SELF(FishingState);
+            queue_pos     = queue->column;
+            if ((queue_pos >= FISHING_QUEUE_COLUMN_COUNT) || (g_FishingPromptSets[queue->cue_index][queue_pos] == GAME_NONE)) {
+                queue->column = 0U;
+            }
+            if (g_SpawnedActors[3].header.mode != 7) {
+                entry = Actor_FindFreeSpawned();
+                if (entry != -1) {
+                    g_SpawnedActors[entry].header.flags = 1;
+                    g_SpawnedActors[entry].type         = 0xF;
+                    g_SpawnedActors[entry].header.mode  = 8;
+                    g_SpawnedActors[entry].unk_06       = SELF(FishingState)->cue_index;
+                    g_SpawnedActors[entry].unk_4A       = SELF(FishingState)->column;
+                    g_SpawnedActors[entry].link         = 0;
+                }
+            }
+            flag                = SELF(FishingState);
+            flag->handler_index = (flag->handler_index + 1);
+        }
+        palette = SELF(FishingState);
+        color   = *(D_801E1E80 + (palette->row_4B * FISHING_PALETTE_ROW_STRIDE));
+        if (color != GAME_NONE) {
+            color_index = color * FISHING_COLOR_ENTRY_SIZE;
+            UI_TextDraw((palette->origin_x + (palette->counter_49 * FISHING_PALETTE_WIDTH)), (D_80144154 + 2), *(D_801E1F16 + color_index), 1U, (color_index + D_801E1F14));
+        }
+    }
+    draw = SELF(FishingState);
+    UI_TextDraw(draw->origin_x, (D_80144154 + 2), 0, draw->counter_49, draw->item.pointer);
+}
+
+/* Advances the area message scroll, draws its text line and icon strip. */
+MATCH void func_801D3F40(void) {
+    u8  id;
+    u8  ch;
+    u8  left;
+    u8  style;
+    s16 index;
+    s16 scroll;
+
+    scroll                       = (SELF(FishingState)->origin_x - 2);
+    SELF(FishingState)->origin_x = scroll;
+    if (scroll < 29 && SELF(FishingState)->counter_49 != 0) {
+        SELF(FishingState)->text.pointer = SELF(FishingState)->item.pointer;
+        ch                               = *SELF(FishingState)->item.pointer;
+        if (ch == 0x12 || ch == 0x15) {
+            SELF(FishingState)->item.pointer = SELF(FishingState)->item.pointer + 1;
+        }
+        left                             = SELF(FishingState)->counter_49 - 1;
+        SELF(FishingState)->item.pointer = SELF(FishingState)->item.pointer + 1;
+        SELF(FishingState)->counter_49   = left;
+        SELF(FishingState)->origin_x     = 0x23;
+        SELF(FishingState)->timer        = 4;
+    }
+    style = SELF(FishingState)->timer;
+    if (style != 0) {
+        style -= 1;
+        SELF(FishingState)->timer = style;
+        func_801D9740(0, SELF(FishingState)->text.pointer, ((8 - ((4 - SELF(FishingState)->timer) * 2)) & 0xFE) | 0x80, 0x1D);
+    }
+    if (SELF(FishingState)->counter_49 != 0) {
+        u16* ox = &D_80144154;
+        UI_TextDraw(SELF(FishingState)->origin_x, (*ox + 2), 0, SELF(FishingState)->counter_49, SELF(FishingState)->item.pointer);
+        id = D_801E1E80[SELF(FishingState)->row_4B * 0xC];
+        if (id != GAME_NONE) {
+            index = id * 3;
+            UI_TextDraw((SELF(FishingState)->origin_x + (SELF(FishingState)->counter_49 * 8)), (*ox + 2), D_801E1F16[index], 1, (u8*)(index + D_801E1F14));
+        }
+    } else {
+        id = D_801E1E80[SELF(FishingState)->row_4B * 0xC];
+        if (id != GAME_NONE) {
+            index = id * 3;
+            UI_TextDraw(SELF(FishingState)->origin_x, (D_80144154 + 2), D_801E1F16[index], 1, (u8*)(index + D_801E1F14));
+            if ((s16)SELF(FishingState)->origin_x == 0x1D) {
+                SELF(FishingState)->timer = 4;
+                SELF(FishingState)->handler_index += 1;
+            }
+        } else {
+            Actor_Clear();
+        }
+    }
+}
+
+/* Counts the AREA030 box timer down and, while it runs, draws the
+ * shrinking clip row for the selected entry; at zero it hands off to the box
+ * teardown. */
+MATCH void func_801D41E4(void) {
+    FishingState* work;
+    FishingState* state;
+    s32           index;
+
+    work        = SELF(FishingState);
+    work->timer = (work->timer - 1);
+
+    state = SELF(FishingState);
+    if (state->timer != 0) {
+        index = D_801E1E80[state->row_4B * 0xC] * 3;
+        func_801D9740(D_801E1F16[index], D_801E1F14 + index, ((8 - (4 - state->timer) * 2) & 0xFE) | 0x80, 0x1D);
+        return;
+    }
+    Actor_Clear();
+}
+
+/* Dispatches the AREA030 scratchpad state byte through the overlay's
+ * jump table. */
+/* func_801D42A0 */
+MATCH void Fishing_CatchPageRun(void) {
+    g_FishingStepRoutines[SELF(FishingState)->handler_index]();
+}
+
+/* Resets the AREA030 scratchpad record for the next state: clears the
+ * state, clip, and draw fields, primes the colour step and depth slots, marks
+ * the record busy and advances the state byte. */
+MATCH void func_801D42E4(void) {
+    FishingState* work;
+    FishingState* advanced;
+
+    SELF(Actor)->direction    = FACING_UP_LEFT;
+    SELF(Actor)->unk_06       = 0;
+    SELF(Actor)->option_flags = ACTOR_OPT_NO_TARGET;
+    SELF(Actor)->timer        = 4;
+    SELF(Actor)->unk_0A       = 0;
+
+    work              = SELF(FishingState);
+    work->saved_index = 0;
+    advanced          = SELF(FishingState);
+
+    work->motion.unk_34 = 0;
+    work->y_38.pos_y    = 0;
+    work->bounce.unk_3C = 0;
+    work->pos_x         = 0;
+    work->cursor_10     = 0;
+
+    advanced->unk_2C        = 0xFFFF;
+    advanced->handler_index = (advanced->handler_index + 1);
+}
+
+/* Steps the area panel back one cursor row (unk_09); when it reaches
+ * row 0 it sets the 0x0B mode and moves unk_01 to the next state, or to 4
+ * when bit 0 of unk_07 is set. It then draws the panel frame and rows at the
+ * row offset, the selection mask (1 << unk_06) appearing only in mode 0x0B
+ * once D_80145E93 is at least 3. */
+MATCH void func_801D4378(void) {
+    s32 mask;
+
+    SELF(FishingState)->timer--;
+    if (SELF(FishingState)->timer == 0) {
+        SELF(FishingState)->saved_index = 1;
+        if (!(SELF(FishingState)->counter_07 & 0x1)) {
+            SELF(FishingState)->handler_index++;
+        } else {
+            SELF(FishingState)->handler_index = 4;
+        }
+    }
+    if (SELF(FishingState)->saved_index == 0) {
+        Fishing_DrawWindowFrame(MENU_HEADER_X, (MENU_HEADER_Y - SELF(FishingState)->timer * 16) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
+        func_801D7C10((u16)(SELF(FishingState)->timer * FISHING_SHOP_SLIDE_STEP + FISHING_SHOP_COLUMNS_X), FISHING_SHOP_COLUMNS_Y, 0);
+    } else {
+        Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
+        mask = 0;
+        if (D_80145E93[0] >= 3) {
+            mask = (1 << SELF(FishingState)->cue_index) & BYTE_MASK;
+        }
+        func_801D7C10(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
+    }
+    func_801D88E0(FISHING_EQUIP_PANEL_X - SELF(FishingState)->timer * FISHING_SHOP_SLIDE_STEP, FISHING_PANEL_CONTENT_Y);
+    if (!(SELF(FishingState)->counter_07 & 0x1)) {
+        func_801D7EB0((s16)(SELF(FishingState)->timer * FISHING_SHOP_SLIDE_STEP + FISHING_ITEM_PANEL_X), FISHING_PANEL_CONTENT_Y);
+    } else {
+        func_801D8364(SELF(FishingState)->timer * FISHING_SHOP_SLIDE_STEP + FISHING_ITEM_PANEL_X, FISHING_PANEL_CONTENT_Y);
+    }
+}
+
+/* Runs the panel helper, derives the option mask from the scratch
+ * record byte at +6 when the progress counter reaches 3, then issues the
+ * three panel draws. */
+MATCH void func_801D4570(void) {
+    FishingDrawCue(0);
+}
+
+/* Runs the panel helper, derives the option mask from the scratch
+ * record byte at +6 when the progress counter reaches 3, then issues the
+ * three panel draws. */
+MATCH void func_801D45F8(void) {
+    FishingDrawCue(1);
+}
+
+/* Advances the area panel's cursor step and draws its rows: the
+ *           0x0B mode picks the full-width or indented row band, the 0x07 flag
+ *           picks the normal or alternate row renderer, and at step 4 the mode
+ *           sets the next cursor byte (advance or 0xC). */
+MATCH void func_801D4680(void) {
+    s32 x;
+    s32 y;
+    s32 t;
+    s32 flags;
+
+    SELF(FishingState)->timer++;
+    if (SELF(FishingState)->saved_index == 0) {
+        Fishing_DrawWindowFrame(MENU_HEADER_X, (MENU_HEADER_Y - (SELF(FishingState)->timer * 16)) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0U);
+        y     = FISHING_SHOP_COLUMNS_Y;
+        flags = 0;
+        t     = SELF(FishingState)->timer * 3;
+        x     = t << 4;
+        x -= t;
+        x += FISHING_SHOP_COLUMNS_X;
+        x &= HALF_MASK;
+    } else {
+        Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0U);
+        flags = 0;
+        if (D_80145E93[0] >= 3) {
+            flags = (1 << SELF(FishingState)->cue_index) & BYTE_MASK;
+        }
+        x = FISHING_SHOP_COLUMNS_X;
+        y = FISHING_SHOP_COLUMNS_Y;
+    }
+    func_801D7C10(x, y, flags);
+    func_801D88E0((FISHING_EQUIP_PANEL_X - (SELF(FishingState)->timer * FISHING_SHOP_SLIDE_STEP)), FISHING_PANEL_CONTENT_Y);
+    if (!(SELF(FishingState)->counter_07 & 0x1)) {
+        func_801D7EB0((s16)((SELF(FishingState)->timer * FISHING_SHOP_SLIDE_STEP) + FISHING_ITEM_PANEL_X), FISHING_PANEL_CONTENT_Y);
+    } else {
+        func_801D8364(((SELF(FishingState)->timer * FISHING_SHOP_SLIDE_STEP) + FISHING_ITEM_PANEL_X), FISHING_PANEL_CONTENT_Y);
+    }
+    if (SELF(FishingState)->timer == 4) {
+        if (SELF(FishingState)->saved_index == 0) {
+            SELF(FishingState)->handler_index = 0;
+            return;
+        }
+        if (SELF(FishingState)->cue_index == 1) {
+            SELF(FishingState)->handler_index++;
+        } else if (SELF(FishingState)->cue_index == 2) {
+            SELF(FishingState)->handler_index = 0xC;
+        }
+    }
+}
+
+/* Scans the 0x20-entry table at 0x80144FE4 from the work record's key
+ * word, advancing the key until it hits an occupied entry or wraps back to the
+ * start, then seeds the menu panel, the cue mask and the step timer. */
+/* func_801D4884 */
+MATCH void Fishing_CatchPageNext(void) {
+    FishingState* record;
+    FishingState* scan;
+    s16           index;
+    s16           next;
+    u32           mask;
+    s32           wrap_key;  /* the key value that marks the table scan wrapping */
+    s32           wrap_flag; /* the flag the work record gets when it wraps */
+
+    wrap_key                   = 0;
+    record                     = SELF(FishingState);
+    wrap_flag                  = 1;
+    record->bounce.half.key    = 0;
+    record->bounce.half.unk_3C = 0;
+    /* FAKE: scan copy holds the retail a0 loop base; one pointer scores 89.06%. */
+    scan                       = record;
+loop:
+    index = scan->bounce.half.key;
+    if (g_FishingBestCatch[index] == 0) {
+        next                  = index + 1;
+        scan->bounce.half.key = next;
+        if (next >= 0x20) {
+            scan->bounce.half.key = 0;
+        }
+        if (scan->bounce.half.key != wrap_key) {
+            goto loop; /* retail branches back to the loop head */
+        }
+        scan->bounce.half.unk_3C = wrap_flag;
+    }
+    Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0U);
+    mask = 0;
+    if (D_80145E93[0] >= 3) {
+        mask = (1 << SELF(FishingState)->cue_index) & BYTE_MASK;
+    }
+    func_801D7C10(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
+    SELF(FishingState)->timer = 4;
+    SELF(FishingState)->handler_index += 1;
+}
+
+/* Slides the AREA030 fishing panel in: steps the slide counter at
+ * work+0x09 down, draws the panel bars, the recorded or blank catch row keyed
+ * by work+0x3E, the counter panel and the frame offset by that counter, then
+ * the option mask, and advances the work state at work+0x01 once the counter
+ * reaches zero. */
+MATCH void func_801D4984(void) {
+    s16 key;
+    s32 mask;
+
+    SELF(FishingState)->timer--;
+    Fishing_DrawCatchBar(-(SELF(FishingState)->timer * 80), FISHING_CATCH_BAR_Y);
+    key = SELF(FishingState)->bounce.half.key;
+    if (g_FishingBestCatch[key] != 0) {
+        Fishing_DrawCatchIcon(SELF(FishingState)->timer * FISHING_CATCH_ICON_STEP + FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, key);
+        Fishing_DrawCatchRow(SELF(FishingState)->bounce.half.key & BYTE_MASK, g_FishingBestCatch[SELF(FishingState)->bounce.half.key], SELF(FishingState)->timer);
+    } else {
+        Fishing_DrawCatchIcon(SELF(FishingState)->timer * FISHING_CATCH_ICON_STEP + FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, GAME_NONE);
+        Fishing_DrawCatchRow(0xFF, 0, SELF(FishingState)->timer);
+    }
+    Fishing_DrawRank(FISHING_CATCH_RANK_X, SELF(FishingState)->timer * FISHING_CATCH_ROW_STEP + FISHING_CATCH_RANK_Y);
+    Fishing_DrawIconRow(8, SELF(FishingState)->timer * FISHING_CATCH_ROW_STEP + FISHING_CATCH_ROW_Y, 65535);
+    Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
+    mask = 0;
+    if (D_80145E93[0] >= 3u) {
+        mask = BIT(SELF(FishingState)->cue_index) & BYTE_MASK;
+    }
+    func_801D7C10(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
+    if (SELF(FishingState)->timer == 0) {
+        SELF(FishingState)->handler_index++;
+    }
+}
+
+/* Draws the AREA030 fishing panel: stages the panel bars at y 0x4E,
+ * selects the fishing record row by the scratch pose, shows the recorded or
+ * blank catch row and the pose-keyed icon, then draws the counter panel, the
+ * frame at (0x14, 0x12, 0x118, 0x13) and the option mask derived from the work
+ * slot when the area state is at least 3. */
+MATCH void func_801D4B60(void) {
+    s16 key;
+    u8  fish;
+    s32 mask;
+
+    Fishing_DrawCatchBar(0, FISHING_CATCH_BAR_Y);
+    key  = SELF(FishingState)->bounce.half.key;
+    fish = g_FishingBestCatch[key];
+    if (fish != 0) {
+        Fishing_DrawCatchRow(key & BYTE_MASK, fish, 0);
+        Fishing_DrawCatchIcon(FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, SELF(FishingState)->bounce.half.key);
+        Fishing_DrawIconRow(8, FISHING_CATCH_ROW_Y, SELF(FishingState)->bounce.half.key);
+    } else {
+        Fishing_DrawCatchRow(0xFF, 0, 0);
+        Fishing_DrawCatchIcon(FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, GAME_NONE);
+        Fishing_DrawIconRow(8, FISHING_CATCH_ROW_Y, 65535);
+    }
+    Fishing_DrawRank(FISHING_CATCH_RANK_X, FISHING_CATCH_RANK_Y);
+    func_801D7B64();
+    Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
+    mask = 0;
+    if (D_80145E93[0] >= 3u) {
+        mask = BIT(SELF(FishingState)->cue_index) & BYTE_MASK;
+    }
+    func_801D7C10(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
+}
+
+/* Advances the area panel's slide step (unk_09) and draws the fish
+ * page for fish unk_3E: its g_FishingBestCatch record byte, or id 0xFF and 0 while
+ * that byte is 0, with the title sliding left in mode 0 (unk_08) and right
+ * otherwise; at step 4 it makes unk_3C the current fish and advances unk_01. */
+MATCH void func_801D4C84(void) {
+    s32 mask;
+
+    SELF(FishingState)->timer++;
+    Fishing_DrawCatchBar(0, FISHING_CATCH_BAR_Y);
+    if (g_FishingBestCatch[SELF(FishingState)->bounce.half.key] != 0) {
+        Fishing_DrawCatchRow(SELF(FishingState)->bounce.half.key & BYTE_MASK, g_FishingBestCatch[SELF(FishingState)->bounce.half.key], 0);
+    } else {
+        Fishing_DrawCatchRow(0xFF, 0, 0);
+    }
+    if (SELF(FishingState)->counter_08 == 0) {
+        if (g_FishingBestCatch[SELF(FishingState)->bounce.half.key] != 0) {
+            Fishing_DrawCatchIcon(FISHING_CATCH_ICON_X - SELF(FishingState)->timer * FISHING_CATCH_ICON_STEP, FISHING_CATCH_ICON_Y, SELF(FishingState)->bounce.half.key);
+        } else {
+            Fishing_DrawCatchIcon(FISHING_CATCH_ICON_X - SELF(FishingState)->timer * FISHING_CATCH_ICON_STEP, FISHING_CATCH_ICON_Y, GAME_NONE);
+        }
+    } else {
+        if (g_FishingBestCatch[SELF(FishingState)->bounce.half.key] != 0) {
+            Fishing_DrawCatchIcon(SELF(FishingState)->timer * FISHING_CATCH_ICON_STEP + FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, SELF(FishingState)->bounce.half.key);
+        } else {
+            Fishing_DrawCatchIcon(SELF(FishingState)->timer * FISHING_CATCH_ICON_STEP + FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, GAME_NONE);
+        }
+    }
+    Fishing_DrawRank(FISHING_CATCH_RANK_X, FISHING_CATCH_RANK_Y);
+    Fishing_DrawIconRow(8, FISHING_CATCH_ROW_Y, 65535);
+    func_801D7B64();
+    Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
+    mask = 0;
+    if (D_80145E93[0] >= 3) {
+        mask = (1 << SELF(FishingState)->cue_index) & BYTE_MASK;
+    }
+    func_801D7C10(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
+    if (SELF(FishingState)->timer == 4) {
+        SELF(FishingState)->bounce.half.key = SELF(FishingState)->bounce.half.unk_3C;
+        SELF(FishingState)->handler_index++;
+    }
+}
+
+/* Draws one panel row: counts the work timer down, draws the entry for the current key at the
+ * offset set by the direction flag, then the frame, and resets the state to 8 once the timer reaches zero. */
+MATCH void func_801D4E70(void) {
+    FishingState* work;
+    s16           key;
+    s16           key_a;
+    s16           key_b;
+    s32           index;
+    s32           mask;
+    u8            fish;
+
+    SELF(FishingState)->timer--;
+    Fishing_DrawCatchBar(0, FISHING_CATCH_BAR_Y);
+    key   = SELF(FishingState)->bounce.half.key;
+    fish  = g_FishingBestCatch[key];
+    index = key & BYTE_MASK;
+    if (fish == 0) {
+        index = GAME_NONE;
+        fish  = 0;
+    }
+    Fishing_DrawCatchRow(index, fish, 0);
+    work = SELF(FishingState);
+    if (work->counter_08 == 0) {
+        key_a = work->bounce.half.key;
+        if (g_FishingBestCatch[key_a] != 0) {
+            Fishing_DrawCatchIcon((work->timer * FISHING_CATCH_ICON_STEP) + FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, key_a & BYTE_MASK);
+        } else {
+            Fishing_DrawCatchIcon((work->timer * FISHING_CATCH_ICON_STEP) + FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, GAME_NONE);
+        }
+    } else {
+        key_b = work->bounce.half.key;
+        if (g_FishingBestCatch[key_b] != 0) {
+            Fishing_DrawCatchIcon(FISHING_CATCH_ICON_X - (work->timer * FISHING_CATCH_ICON_STEP), FISHING_CATCH_ICON_Y, key_b & BYTE_MASK);
+        } else {
+            Fishing_DrawCatchIcon(FISHING_CATCH_ICON_X - (work->timer * FISHING_CATCH_ICON_STEP), FISHING_CATCH_ICON_Y, GAME_NONE);
+        }
+    }
+    Fishing_DrawRank(FISHING_CATCH_RANK_X, FISHING_CATCH_RANK_Y);
+    Fishing_DrawIconRow(8, FISHING_CATCH_ROW_Y, 65535);
+    func_801D7B64();
+    Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
+    mask = 0;
+    if (D_80145E93[0] >= 3) {
+        mask = (1 << SELF(FishingState)->cue_index) & BYTE_MASK;
+    }
+    func_801D7C10(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
+    if (SELF(FishingState)->timer == 0) {
+        SELF(FishingState)->handler_index = 8;
+    }
+}
+
+/* Draws one row of the rotating status display. */
+MATCH void func_801D5048(void) {
+    s32 mask;
+    u8  height;
+
+    height = MENU_HEADER_HEIGHT;
+    if (SELF(FishingState)->saved_index == 0) {
+        Fishing_DrawWindowFrame(MENU_HEADER_X, (MENU_HEADER_Y - (SELF(FishingState)->timer * FISHING_HEADER_SLIDE_STEP)) & 0xFFFE, MENU_HEADER_WIDTH, height, 0);
+        mask = 0;
+        func_801D7C10(((SELF(FishingState)->timer * FISHING_SHOP_SLIDE_STEP) + FISHING_SHOP_COLUMNS_X) & HALF_MASK, FISHING_SHOP_COLUMNS_Y, 0);
+        goto draw; /* the shared tail draws the row once, from either arm */
+    }
+    Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, height, 0);
+    if (D_80145E93[0] >= 3) {
+        mask = (1 << SELF(FishingState)->cue_index) & BYTE_MASK;
+    } else {
+        mask = 0;
+    }
+    func_801D7C10(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
+draw:
+    SELF(FishingState)->timer++;
+    Fishing_DrawCatchBar((-(SELF(FishingState)->timer * TO_COORD(80)) >> 0x10), FISHING_CATCH_BAR_Y);
+    if (g_FishingBestCatch[SELF(FishingState)->bounce.half.key] != 0) {
+        Fishing_DrawCatchIcon(SELF(FishingState)->timer * FISHING_CATCH_ICON_STEP + FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, SELF(FishingState)->bounce.half.key & BYTE_MASK);
+        Fishing_DrawCatchRow(SELF(FishingState)->bounce.half.key & BYTE_MASK, g_FishingBestCatch[SELF(FishingState)->bounce.half.key], SELF(FishingState)->timer);
+    } else {
+        Fishing_DrawCatchIcon(SELF(FishingState)->timer * FISHING_CATCH_ICON_STEP + FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, GAME_NONE);
+        Fishing_DrawCatchRow(0xFF, 0, SELF(FishingState)->timer);
+    }
+    Fishing_DrawRank(FISHING_CATCH_RANK_X, SELF(FishingState)->timer * FISHING_CATCH_ROW_STEP + FISHING_CATCH_RANK_Y);
+    Fishing_DrawIconRow(8, SELF(FishingState)->timer * FISHING_CATCH_ROW_STEP + FISHING_CATCH_ROW_Y, 65535);
+    if (SELF(FishingState)->timer == 4) {
+        if (SELF(FishingState)->saved_index == 0) {
+            SELF(FishingState)->handler_index = 0;
+        } else if (SELF(FishingState)->cue_index == 0) {
+            SELF(FishingState)->handler_index = 2;
+        } else if (SELF(FishingState)->cue_index == 2) {
+            SELF(FishingState)->handler_index++;
+        }
+    }
+}
+
+/* Draws a fixed frame, passes a bit selected by work byte 6 when
+ * D_80145E93 is at least 3, then resets work fields and increments byte 1. */
+MATCH void func_801D52D4(void) {
+    FishingState* work;
+    FishingState* stepped;
+    u32           mask;
+
+    Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
+
+    mask = 0;
+    if (D_80145E93[0] >= 3) {
+        mask = (1u << SELF(Actor)->unk_06) & BYTE_MASK;
+    }
+    func_801D7C10(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
+
+    SELF(Actor)->direction   = FACING_UP_LEFT;
+    work                     = SELF(FishingState);
+    work->step_index         = 0;
+    stepped                  = SELF(FishingState);
+    work->bounce.unk_3C      = 0;
+    work->bounce_speed       = 0;
+    work->bounce_accel       = 0;
+    stepped->timer           = 4;
+    SELF(Actor)->header.mode = (u8)(SELF(Actor)->header.mode + 1);
+}
+
+/* Arms the panel window and cursor row, counts the panel timer down
+ * and, at zero, claims a free entry row for the selected scene and advances the
+ * work state. */
+/* FAKE: retail reads the distance halfword unsigned (lhu). */
+MATCH void func_801D5398(void) {
+    FishingState* work;
+    s32           index;
+    s32           mask;
+
+    Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
+
+    mask = 0;
+    if (D_80145E93[0] >= 3) {
+        mask = (1 << SELF(FishingState)->cue_index) & BYTE_MASK;
+    }
+    func_801D7C10(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
+
+    work        = SELF(FishingState);
+    work->timer = (u8)(work->timer - 1);
+    func_801D72E4(39, (s16)(SELF(FishingState)->timer * 60 + 64));
+
+    if (SELF(FishingState)->timer == 0) {
+        index                               = Actor_FindFreeSpawned() & BYTE_MASK;
+        g_SpawnedActors[index].header.flags = 1;
+        g_SpawnedActors[index].type         = 0x1A;
+        g_SpawnedActors[index].header.mode  = 0x10;
+        g_SpawnedActors[index].header.step  = (u8) * (u16*)&COORD_INT(SELF(Actor)->pos.z);
+
+        work                = SELF(FishingState);
+        work->handler_index = (u8)(work->handler_index + 1);
+    }
+}
+
+/* Runs the panel helper, derives the option mask from the scratch
+ * record byte at +6 when the progress counter reaches 3, then issues the two
+ * panel draws. */
+MATCH void func_801D54F8(void) {
+    FishingState* record;
+    s32           mask;
+
+    Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
+    mask = 0;
+    if (D_80145E93[0] >= 3u) {
+        record = SELF(FishingState);
+        mask   = BIT(record->cue_index) & BYTE_MASK;
+    }
+    func_801D7C10(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
+    func_801D72E4(39, 64);
+}
+
+/* Advances the scratchpad step byte, draws the AREA030 frame (its
+ * width shrinks by 0x10 per step when the direction byte is clear, otherwise
+ * fixed) and the strip at the step-derived offset, then on step 4 sets the next
+ * work step from the direction byte: 0 with no direction, else 2 for 0 and 6
+ * for 1. */
+MATCH void func_801D5574(void) {
+    s32 offset;
+    s32 y;
+    s32 mask;
+    s32 t;
+
+    SELF(FishingState)->timer += 1;
+    if (SELF(FishingState)->saved_index == 0) {
+        Fishing_DrawWindowFrame(MENU_HEADER_X, (MENU_HEADER_Y - SELF(FishingState)->timer * 16) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
+        y      = FISHING_SHOP_COLUMNS_Y;
+        mask   = 0;
+        t      = SELF(FishingState)->timer * 3;
+        offset = t << 4;
+        offset -= t;
+        offset += FISHING_SHOP_COLUMNS_X;
+        offset &= HALF_MASK;
+    } else {
+        Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
+        mask = 0;
+        if (D_80145E93[0] >= 3) {
+            mask = (1 << SELF(FishingState)->cue_index) & BYTE_MASK;
+        }
+        offset = FISHING_SHOP_COLUMNS_X;
+        y      = FISHING_SHOP_COLUMNS_Y;
+    }
+    func_801D7C10(offset, y, mask);
+    func_801D72E4(39, (SELF(FishingState)->timer * 60 + 64));
+    if (SELF(FishingState)->timer == 4) {
+        if (SELF(FishingState)->saved_index == 0) {
+            SELF(FishingState)->handler_index = 0;
+        } else if (SELF(FishingState)->cue_index == 0) {
+            SELF(FishingState)->handler_index = 2;
+        } else if (SELF(FishingState)->cue_index == 1) {
+            SELF(FishingState)->handler_index = 6;
+        }
+    }
+}
+
+/* When the gate pair is clear, dispatches the scratch record byte
+ * at +2 through the overlay's jump table; otherwise resets the work area. */
+MATCH void func_801D56F4(void) {
+    FishingState* record;
+
+    if ((g_SpawnedActors[6].unk_08 != 0) || (g_SpawnedActors[6].header.mode != 0xE)) {
+        Actor_Clear();
+        return;
+    }
+    record = SELF(FishingState);
+    D_801E1FBC[record->mode_index]();
+}
+
+/* Dispatches the AREA030 scratchpad state byte through the overlay's
+ * jump table. */
+MATCH void func_801D576C(void) {
+    D_801E1FD4[SELF(FishingState)->sub_index]();
+}
+
+/* Claims up to two free AREA030 entry rows for the running scene, then
+ * seeds the scratch record for the later menu phase and steps the work state. */
+MATCH void func_801D57B0(void) {
+    FishingState* work;
+    FishingState* panel;
+    FishingState* other;
+    s32           index;
+
+    index = Actor_FindFreeSpawned() & BYTE_MASK;
+    if (index != GAME_NONE) {
+        g_SpawnedActors[index].header.flags = 1;
+        g_SpawnedActors[index].type         = 0x1A;
+        g_SpawnedActors[index].header.mode  = 0x10;
+        g_SpawnedActors[index].unk_03       = 2;
+    }
+
+    index = Actor_FindFreeSpawned() & BYTE_MASK;
+    if (index != GAME_NONE) {
+        g_SpawnedActors[index].header.flags = 1;
+        g_SpawnedActors[index].type         = 0x1A;
+        g_SpawnedActors[index].header.mode  = 0x10;
+        g_SpawnedActors[index].unk_03       = 4;
+    }
+
+    Area_SceneSelectRecord(0x47);
+    SELF(FishingState)->active_flags = 0x80;
+    SELF(FishingState)->state_29     = 1;
+    SELF(FishingState)->state_2A     = 0;
+
+    panel             = SELF(FishingState);
+    panel->counter_48 = 0;
+    other             = SELF(FishingState);
+    panel->origin_x   = 0x5E;
+    panel->origin_y   = 0xC2;
+    other->timer      = 0;
+
+    SELF(FishingState)->step_index = 0;
+    SELF(FishingState)->tint.r     = 0;
+    SELF(FishingState)->tint.g     = 0;
+    SELF(FishingState)->tint.b     = 0;
+
+    work            = SELF(FishingState);
+    work->sub_index = (work->sub_index + 1);
+}
+
+/* Declared file-locally: this module's shared header omits the callee. */
+
+/* Walks the AREA030 prompt cue table: while a cue is pending it
+ * decrements the countdown and runs the per-frame tail; otherwise it advances
+ * the cue index, arms the cue through the mode helper, latches the new
+ * countdown and bumps the index. */
+MATCH void func_801D5958(void) {
+    FishingState* work;
+    FishingState* next;
+    FishingState* cur;
+    s32           index;
+
+    work = SELF(FishingState);
+    if (work->timer == 0) {
+        index = work->step_index * 2;
+        if (D_801E1FE8[index] == GAME_NONE) {
+            work->step_index = D_801E1FE9[index];
+        }
+
+        next = SELF(FishingState);
+        Script_Select(D_801E1FE8[next->step_index * 2]);
+
+        cur        = SELF(FishingState);
+        cur->timer = D_801E1FE9[cur->step_index * 2];
+
+        cur             = SELF(FishingState);
+        cur->step_index = (cur->step_index + 1);
+    } else {
+        work->timer = (work->timer - 1);
+        Script_AnimStepLoop();
+    }
+    Area_AddActor();
+}
+
+/* Seeds the AREA030 scratch record for the later menu phase, clears
+ * its panel state and bumps scratch state byte `0x03`. */
+MATCH void func_801D5A48(void) {
+    FishingState* record;
+    FishingState* retired;
+    FishingState* tail;
+
+    Area_SceneSelectRecord(0x21);
+    SELF(FishingState)->active_flags = 0x80;
+    SELF(FishingState)->state_29     = 1;
+    SELF(FishingState)->state_2A     = 1;
+
+    record             = SELF(FishingState);
+    record->counter_48 = 0;
+    retired            = SELF(FishingState);
+    record->origin_x   = 0xA2;
+    record->origin_y   = 0xC2;
+    retired->tint.r    = 0;
+
+    SELF(FishingState)->tint.g     = 0;
+    SELF(FishingState)->tint.b     = 0;
+    SELF(FishingState)->timer      = 0;
+    SELF(FishingState)->step_index = 0;
+    SELF(FishingState)->cue_index  = 0;
+
+    tail             = SELF(FishingState);
+    tail->pos_x      = 0;
+    tail->step_delta = 4;
+    tail->cue_index  = 0;
+    Script_Select(0);
+
+    tail            = SELF(FishingState);
+    tail->sub_index = (tail->sub_index + 1);
+}
+
+/* Sequences two argument-free subsystem helpers: calls
+ * Script_AnimStepLoop() then func_8014D4E0(), then returns. A void, argument-free
+ * thunk. */
+
+/* Declared file-locally: this module's shared header omits the callee; its
+ * real signature (sibling modules' area030_04.h) is u8 Script_AnimStepLoop(void). */
+
+MATCH void func_801D5B48(void) {
+    Script_AnimStepLoop();
+    Area_AddActor();
+}
+
+/* Seeds the AREA030 scratch record for the later menu phase, then
+ * arms the 0x0A subsystem step and retires scratch state byte `0x03`. */
+
+/* Declared file-locally: this module's shared header omits the callee. */
+
+MATCH void func_801D5B70(void) {
+    Area_SceneSelectRecord(0x47);
+    SELF(FishingState)->active_flags = 0x80;
+    SELF(FishingState)->state_29     = 1;
+    SELF(FishingState)->state_2A     = 0;
+
+    {
+        FishingState* record;
+        FishingState* retired;
+
+        record             = SELF(FishingState);
+        record->counter_48 = 0;
+        retired            = SELF(FishingState);
+        record->origin_x   = 0xE8;
+        record->origin_y   = 0xC2;
+        retired->timer     = 0;
+    }
+
+    SELF(FishingState)->step_index = 0;
+    SELF(FishingState)->tint.r     = 0;
+    SELF(FishingState)->tint.g     = 0;
+    SELF(FishingState)->tint.b     = 0;
+
+    Script_Select(0xA);
+
+    {
+        FishingState* record;
+
+        record            = SELF(FishingState);
+        record->sub_index = (record->sub_index - 1);
+    }
+}
+
+/* Reads the byte at offset 0x03 of the scratchpad work object
+ * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
+ * handler stored at that index in the D_801E2000 dispatch table. */
+
+MATCH void func_801D5C48(void) {
+    Callback handler = D_801E2000[SELF(Actor)->unk_03];
+    handler();
+}
+
+/* Seeds the AREA030 scratch record for the later menu phase, clears
+ * its panel state and bumps scratch state byte `0x03`. */
+MATCH void func_801D5C8C(void) {
+    FishingState* record;
+    FishingState* retired;
+    FishingState* tail;
+    FishingState* state;
+
+    Area_SceneSelectRecord(0x47);
+    SELF(FishingState)->active_flags = 0x80;
+    SELF(FishingState)->state_29     = 1;
+    SELF(FishingState)->state_2A     = 0;
+
+    record             = SELF(FishingState);
+    record->counter_48 = 0;
+    retired            = SELF(FishingState);
+    record->origin_x   = 0xEC;
+    record->origin_y   = 0xA2;
+    retired->tint.r    = 0;
+
+    SELF(FishingState)->tint.g     = 0;
+    SELF(FishingState)->tint.b     = 0;
+    SELF(FishingState)->timer      = 0;
+    SELF(FishingState)->step_index = 0;
+    SELF(FishingState)->cue_index  = 0;
+
+    tail             = SELF(FishingState);
+    tail->cue_index  = 0;
+    state            = SELF(FishingState);
+    tail->pos_x      = 0;
+    tail->step_delta = 4;
+    state->sub_index = (state->sub_index + 1);
+}
+
+/* Advances the area-030 scrolling banner: steps the 3-byte frame table, bounces the strip between its ends,
+ * and draws the three letter rows plus the page counter. */
+MATCH void func_801D5D88(void) {
+    s32           offset;
+    s32           scroll;
+    s32           previous;
+    FishingState* work;
+
+    u8 mode;
+
+    mode = SELF(FishingState)->timer;
+    if (mode == 0) {
+        offset = SELF(FishingState)->step_index * 3;
+        if (D_801E2008[offset] == GAME_NONE) {
+            SELF(FishingState)->step_index = D_801E2009[offset];
+            SELF(FishingState)->pos_x      = 0;
+            SELF(FishingState)->step_delta = 4;
+            SELF(FishingState)->cue_index  = 0;
+        }
+        Script_Select(D_801E2008[SELF(FishingState)->step_index * 3]);
+        SELF(FishingState)->timer = D_801E2009[SELF(FishingState)->step_index * 3];
+        SELF(FishingState)->step_index += 1;
+    } else {
+        SELF(FishingState)->timer = mode - 1;
+        Script_AnimStepLoop();
+    }
+    Area_AddActor();
+    Fishing_SetDrawMode(0, 1);
+    Fishing_DrawSprite(21, 1, 50, 122);
+    Fishing_DrawSprite(22, 1, 188, 122);
+    Fishing_DrawSprite(16, 1, 54, 128);
+    work     = SELF(FishingState);
+    previous = work->step_index - 1;
+    mode     = D_801E200A[previous * 3];
+    if (mode == 0) {
+        scroll      = work->pos_x + work->step_delta;
+        work->pos_x = scroll;
+        if ((s32)work->step_delta > 0) {
+            if (scroll >= 97) {
+                work->pos_x      = 0x60;
+                work->step_delta = -work->step_delta;
+            }
+        } else if (scroll < 0) {
+            work->pos_x      = 0;
+            work->step_delta = -work->step_delta;
+        }
+    } else if (mode == 0x1 && !(g_FrameCount & 1)) {
+        work->cue_index = work->cue_index + 1;
+    }
+    Fishing_DrawGaugeFill(57, 151, SELF(FishingState)->pos_x, 1);
+    TEXT_Format(g_UITextFormatBuffer, D_801D0C04, SELF(FishingState)->cue_index);
+    UI_TextDrawAscii(172, 148, 0, g_UITextFormatBuffer);
+    Area_AddActor();
+}
+
+/* Reads the byte at offset 0x03 of the scratchpad work object
+ * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
+ * handler stored at that index in the D_801E2014 dispatch table. */
+
+MATCH void func_801D6000(void) {
+    Callback handler = D_801E2014[SELF(Actor)->unk_03];
+    handler();
+}
+
+/* Seeds the AREA030 scratch record for the later menu phase, clears
+ * its panel state and bumps scratch state byte `0x03`. */
+MATCH void func_801D6044(void) {
+    FishingState* record;
+    FishingState* retired;
+    FishingState* tail;
+
+    Area_SceneSelectRecord(0x47);
+    SELF(FishingState)->active_flags = 0x80;
+    SELF(FishingState)->state_29     = 1;
+    SELF(FishingState)->state_2A     = 0;
+
+    record             = SELF(FishingState);
+    record->counter_48 = 0;
+    retired            = SELF(FishingState);
+    record->origin_x   = 0xF0;
+    record->origin_y   = 0xC2;
+    retired->tint.r    = 0;
+
+    SELF(FishingState)->tint.g     = 0;
+    SELF(FishingState)->tint.b     = 0;
+    SELF(FishingState)->timer      = 0;
+    SELF(FishingState)->step_index = 0;
+    SELF(FishingState)->cue_index  = 0;
+
+    tail            = SELF(FishingState);
+    tail->sub_index = (tail->sub_index + 1);
+}
+
+/* Work-row fields behind the area-030 scratchpad pointer. */
+#define BANNER_TIMER (SELF(FishingState)->timer)
+#define BANNER_INDEX (SELF(FishingState)->step_index)
+#define BANNER_FRAME (SELF(FishingState)->cue_index)
+
+/* Advances the area-030 title banner: walks the 3-byte frame table, queues the shop record when the frame
+ * asks for it, clamps the scroll frame, and draws the banner panels. */
+MATCH void func_801D6128(void) {
+    s8            delta;
+    s32           prev;
+    s32           last;
+    FishingState* work;
+    s8            frame;
+    s8            frame_value;
+    s32           entry_offset;
+    s32           entry;
+    u8            count;
+
+    count = BANNER_TIMER;
+    if (count == 0) {
+        entry_offset = BANNER_INDEX * 3;
+        if (D_801E2024[entry_offset] == 0) {
+            BANNER_INDEX = D_801E2025[entry_offset];
+            BANNER_FRAME = 0;
+        }
+        Script_Select(D_801E2024[BANNER_INDEX * 3]);
+        BANNER_TIMER = D_801E2025[BANNER_INDEX * 3];
+        if (D_801E2026[BANNER_INDEX * 3] == 0x50) {
+            entry                               = Actor_FindFreeSpawned() & BYTE_MASK;
+            g_SpawnedActors[entry].header.flags = 1;
+            g_SpawnedActors[entry].type         = 0x1A;
+            g_SpawnedActors[entry].header.mode  = 0x10;
+            g_SpawnedActors[entry].header.step  = 2;
+            g_SpawnedActors[entry].unk_03       = 2;
+            g_SpawnedActors[entry].screen_x     = 0xF0;
+            g_SpawnedActors[entry].screen_y     = 0xA6;
+        }
+        BANNER_INDEX += 1;
+    } else {
+        BANNER_TIMER = count - 1;
+        Script_AnimStepLoop();
+    }
+    Area_AddActor();
+    prev = BANNER_INDEX;
+    prev -= 1;
+    delta = D_801E2026[prev * 3];
+    if (delta != 0x50 && !(g_FrameCount & 0x3)) {
+        BANNER_FRAME += delta;
+        work  = SELF(FishingState);
+        frame = work->cue_index;
+        if (frame >= 0) {
+            if (frame < 25) {
+                frame_value = frame;
+            } else {
+                frame_value = 0x18;
+            }
+        } else {
+            frame_value = 0;
+        }
+        work->cue_index = frame_value;
+    }
+    func_801D1744(236, 112, 1);
+    func_801D1818(236, 128, 1);
+    Fishing_SetDrawMode(0, 1);
+    Fishing_DrawSprite(20, 1, 228, 104);
+    last = BANNER_INDEX;
+    last -= 1;
+    if (D_801E2026[last * 3] != 0) {
+        Fishing_DrawIcon(252, BANNER_FRAME + 112, 1);
+    }
+}
+
+/* Declared file-locally: this module's shared header omits the callee. */
+
+/* Seeds the AREA030 scratch record for the later menu phase, aims the
+ * panel window at the screen centre and bumps scratch state byte `0x03`. */
+MATCH void func_801D6414(void) {
+    FishingState* record;
+    FishingState* center;
+    FishingState* retired;
+    FishingState* tail;
+
+    Area_SceneSelectRecord(0x2B);
+    SELF(FishingState)->active_flags = 0x80;
+    SELF(FishingState)->state_29     = 0;
+    SELF(FishingState)->state_2A     = 0;
+
+    record             = SELF(FishingState);
+    record->counter_48 = 2;
+
+    center          = SELF(FishingState);
+    center->tint.r  = 0;
+    retired         = SELF(FishingState);
+    center->unk_40  = 0x8000;
+    center->unk_44  = 0x8000;
+    retired->tint.g = 0;
+
+    SELF(FishingState)->tint.b = 0;
+
+    tail        = SELF(FishingState);
+    tail->timer = 0x40;
+
+    SELF(FishingState)->cue_index = 0;
+    Script_Select(3);
+
+    tail            = SELF(FishingState);
+    tail->sub_index = (tail->sub_index + 1);
+}
+
+/* Ticks down the work counter at scratch+9 and dispatches on the
+ * new value. */
+MATCH void func_801D64E8(void) {
+    u8 count;
+
+    SELF(Actor)->timer -= 1;
+    count = SELF(Actor)->timer;
+    if (count == 0) {
+        Actor_Clear();
+        return;
+    }
+    if (count & 0x8) {
+        Area_AddActor();
+    }
+}
+
+/* Reads the byte at offset 0x03 of the scratchpad work object
+ * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
+ * handler stored at that index in the D_801E2048 dispatch table. */
+
+MATCH void func_801D6554(void) {
+    Callback handler = D_801E2048[SELF(Actor)->unk_03];
+    handler();
+}
+
+/* Declared file-locally: this module's shared header omits the callee. */
+
+/* Seeds the AREA030 scratch record for the later menu phase, clears
+ * its panel state, bumps scratch state byte `0x03` and arms mode 3. */
+MATCH void func_801D6598(void) {
+    FishingState* record;
+    FishingState* retired;
+    FishingState* tail;
+
+    Area_SceneSelectRecord(0x47);
+    SELF(FishingState)->active_flags = 0x80;
+    SELF(FishingState)->state_29     = 1;
+    SELF(FishingState)->state_2A     = 0;
+
+    record             = SELF(FishingState);
+    record->counter_48 = 0;
+    retired            = SELF(FishingState);
+    record->origin_x   = 0xCA;
+    record->origin_y   = 0xBA;
+    retired->tint.r    = 0;
+
+    SELF(FishingState)->tint.g      = 0;
+    SELF(FishingState)->tint.b      = 0;
+    SELF(FishingState)->timer       = 0;
+    SELF(FishingState)->step_index  = 0;
+    SELF(FishingState)->saved_index = 0;
+
+    tail            = SELF(FishingState);
+    tail->sub_index = (tail->sub_index + 1);
+    Script_Select(3);
+}
+
+/* Draws the area-030 HUD cell grid: steps the page timer, draws each of the 32 cells with its selected color,
+ * and advances the page row when the timer expires. */
+#ifdef NON_MATCHING
+NON_MATCHING void func_801D6684(void) {
+    u8(*cells)[8];
+    u8* cell_ptr;
+    s32 row;
+    s32 col;
+    s32 x;
+    s32 y;
+    s32 y_page;
+    u8  page;
+    u8  cell;
+    u8* text;
+
+    if (SELF(FishingState)->step_index != 0) {
+        func_801D2034(0xD4, 0x8A, 0, (u8)(SELF(FishingState)->saved_index + 1));
+        page = SELF(FishingState)->timer / 12;
+    } else {
+        SELF(FishingState)->timer++;
+        page = SELF(FishingState)->timer / 12;
+        if (D_801E2050[SELF(FishingState)->saved_index][page] == 0xFF) {
+            SELF(FishingState)->step_index = 50;
+        }
+    }
+    row = 0;
+    if (SELF(FishingState)->step_index == 0 && D_801E2050[SELF(FishingState)->saved_index][page] == 1 && (u8)(SELF(FishingState)->timer % 12) < 10) {
+        Script_AnimStepLoop();
+    }
+    cells  = D_801E2050;
+    y      = TO_COORD(158);
+    y_page = TO_COORD(155);
+    do {
+        col      = 0;
+        x        = TO_COORD(132);
+        cell_ptr = *cells;
+    next_cell:
+        cell = *cell_ptr;
+        if (cell != 0xFF) {
+            if (row == SELF(FishingState)->saved_index) {
+                if ((u8)(SELF(FishingState)->timer % 12) < 10 && col == page) {
+                    /* FAKE: the loop weight lifts the glyph table over the cell rows in the allocator (s6 above s7); pure C best 22 rows. */
+                    do {
+                        do {
+                            text = D_801E2070[cell];
+                        } while (0);
+                    } while (0);
+                    UI_TextDraw(x >> 16, y_page >> 16, cell, 1, text);
+                } else {
+                    UI_TextDrawString(x >> 16, y >> 16, (u8)(*cell_ptr * 3), 1, D_801E2070[*cell_ptr]);
+                }
+            } else {
+                UI_TextDrawString(x >> 16, y >> 16, (u8)(7 - cell), 1, D_801E2070[cell]);
+            }
+            x += TO_COORD(12);
+            col++;
+            cell_ptr++;
+            if (col < 8) {
+                goto next_cell;
+            }
+        }
+        y += TO_COORD(13);
+        y_page += TO_COORD(13);
+        row++;
+        cells++;
+    } while (row < 4);
+    Area_AddActor();
+    if (SELF(FishingState)->step_index != 0) {
+        SELF(FishingState)->step_index--;
+        if (SELF(FishingState)->step_index == 0) {
+            SELF(FishingState)->timer = 0;
+            SELF(FishingState)->saved_index++;
+            if (SELF(FishingState)->saved_index >= 4) {
+                SELF(FishingState)->saved_index = 0;
+            }
+        }
+    }
+}
+#else
+INCLUDE_ASM(func_801D6684);
+#endif
+
+/* Reads the byte at offset 0x03 of the scratchpad work object
+ * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
+ * handler stored at that index in the D_801E2074 dispatch table. */
+
+MATCH void func_801D69E8(void) {
+    Callback handler = D_801E2074[SELF(Actor)->unk_03];
+    handler();
+}
+
+/* Seeds the AREA030 scratch record for the later menu phase and bumps
+ * scratch state byte `0x03`. */
+MATCH void func_801D6A2C(void) {
+    Area_SceneSelectRecord(0x47);
+    SELF(FishingState)->active_flags = 0x80;
+    SELF(FishingState)->state_29     = 1;
+    SELF(FishingState)->state_2A     = 0;
+
+    {
+        FishingState* record;
+        FishingState* retired;
+
+        record             = SELF(FishingState);
+        record->counter_48 = 0;
+        retired            = SELF(FishingState);
+        record->origin_x   = 0xF0;
+        record->origin_y   = 0xBA;
+        retired->timer     = 0;
+    }
+
+    SELF(FishingState)->step_index = 0;
+    SELF(FishingState)->cue_index  = 0;
+
+    {
+        FishingState* record;
+        FishingState* retired;
+
+        record            = SELF(FishingState);
+        record->tint.r    = 0;
+        retired           = SELF(FishingState);
+        record->pos_x     = 0x6A;
+        record->cursor_10 = 0x6A;
+        retired->tint.g   = 0;
+    }
+
+    SELF(FishingState)->tint.b = 0;
+    SELF(FishingState)->row_4B = 0xFF;
+
+    {
+        FishingState* record;
+
+        record            = SELF(FishingState);
+        record->sub_index = (record->sub_index + 1);
+    }
+}
+
+/* Refreshes the AREA030 HUD panel state, clamps the two tracked x
+ * positions into their visible ranges, then routes the two marker helpers. */
+MATCH void func_801D6B28(s8 panel_type) {
+    s32 left_x;
+    s32 right_x;
+
+    Area_AddActor();
+    Fishing_SetDrawMode(0, 1);
+    Fishing_DrawSprite(21, 1, 50, 150);
+    Fishing_DrawSprite(22, 1, 188, 150);
+    Fishing_DrawSprite(17, 1, 54, 156);
+
+    {
+        FishingState* work;
+        FishingState* shown;
+        FishingState* pair;
+        s32           value;
+
+        work   = SELF(FishingState);
+        value  = work->pos_x;
+        left_x = (value < 57) ? 57 : ((value >= 122) ? 121 : value);
+
+        shown       = SELF(FishingState);
+        work->pos_x = left_x;
+
+        value   = shown->cursor_10;
+        right_x = (value < 65) ? 65 : ((value >= 149) ? 148 : value);
+
+        pair             = SELF(FishingState);
+        shown->cursor_10 = right_x;
+
+        if ((pair->cursor_10 < pair->pos_x) || (pair->pos_x + 0x20 < pair->cursor_10)) {
+            Fishing_DrawReelCursor(pair->pos_x, 0xB3, 0x20u, ((pair->cue_index & 0x7u) << 1), 1u, 1);
+        } else {
+            Fishing_DrawReelCursor(pair->pos_x, 0xB3, 0x20u, ((pair->cue_index & 0x7u) << 1), 1u, 0);
+        }
+    }
+
+    if ((panel_type & BYTE_MASK) == 0) {
+        Fishing_DrawFishArrow(*(s16*)(SELF_BYTES + 0x10u), 0xB3, 0, 1u);
+    } else {
+        Fishing_DrawFishArrow(*(s16*)(SELF_BYTES + 0x10u), 0xB3, 1, 1u);
+    }
+}
+
+/* Advances the scratchpad step counter and moves the work position
+ *           by the current entry's deltas, then redraws the panel row and
+ *           two counters. */
+MATCH void func_801D6CB0(void) {
+    u8 steps;
+    s8 direction;
+
+    steps = SELF(FishingState)->timer;
+    if (steps == 0) {
+        if (D_801E207C[SELF(FishingState)->step_index].animation_id == -1) {
+            SELF(FishingState)->step_index = D_801E207C[SELF(FishingState)->step_index].next_step;
+        }
+        Script_Request(D_801E207C[SELF(FishingState)->step_index].animation_id & 0x7F);
+        SELF(FishingState)->timer      = D_801E207C[SELF(FishingState)->step_index].next_step;
+        SELF(FishingState)->step_index = SELF(FishingState)->step_index + 1;
+    } else {
+        SELF(FishingState)->timer = steps - 1;
+        if (!(D_801E207C[SELF(FishingState)->step_index - 1].animation_id & 0x80)) {
+            Script_AnimStepLoop();
+        }
+    }
+    SELF(FishingState)->pos_x += D_801E207C[SELF(FishingState)->step_index - 1].delta_x;
+    SELF(FishingState)->cursor_10 += D_801E207C[SELF(FishingState)->step_index - 1].delta_y;
+    SELF(FishingState)->cue_index -= D_801E207C[SELF(FishingState)->step_index - 1].delta_x;
+    direction = 1;
+    if (D_801E207C[SELF(FishingState)->step_index - 1].delta_y < 0) {
+        /* FAKE: keeps GCC from turning the flag into sge (nor/srl); 7 pure-C spellings stayed at 96.24%. */
+        FAKE_BARRIER();
+        direction = 0;
+    }
+    func_801D6B28(direction);
+    Fishing_DrawReelCursor(0xCE, 0x5C, 0x20, 0, 1, 0);
+    Fishing_DrawFishArrow(227, 105, 0, 1);
+}
+
+/* Reads the byte at offset 0x03 of the scratchpad work object
+ * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
+ * handler stored at that index in the D_801E20C4 dispatch table. */
+
+MATCH void func_801D6EC4(void) {
+    Callback handler = D_801E20C4[SELF(Actor)->unk_03];
+    handler();
+}
+
+/* Calls func_801D6A2C then writes 0x37 through the scratch-pad
+ * pointer cell at `0x1F800044` to byte offset `0x0B`. */
+MATCH void func_801D6F08(void) {
+    func_801D6A2C();
+    SELF(Actor)->param.unk_0B = 0x37;
+}
+
+/* Advances the accessory panel's step cursor through the
+ * D_801E20CC entry table, reserves a scenario row for the selected ability,
+ * moves the panel by the step deltas and redraws its counter. */
+MATCH void func_801D6F34(void) {
+    u8 steps;
+    u8 slot;
+    s8 direction;
+
+    steps = SELF(FishingState)->timer;
+    if (steps == 0) {
+        if (D_801E20CC[SELF(FishingState)->step_index].animation_id == -1) {
+            SELF(FishingState)->step_index  = D_801E20CC[SELF(FishingState)->step_index].next_step;
+            SELF(FishingState)->saved_index = 0x37;
+            SELF(FishingState)->pos_x       = 0x6A;
+            SELF(FishingState)->cursor_10   = 0x6A;
+        }
+        Script_Request(D_801E20CC[SELF(FishingState)->step_index].animation_id & 0x7F);
+        if ((D_801E20CC[SELF(FishingState)->step_index].animation_id & 0x7F) == 9) {
+            slot = Actor_FindFreeSpawned();
+            if (slot != GAME_NONE) {
+                g_SpawnedActors[slot].header.flags = 1;
+                g_SpawnedActors[slot].type         = 0x1A;
+                g_SpawnedActors[slot].header.mode  = 0x10;
+                g_SpawnedActors[slot].header.step  = 2;
+                g_SpawnedActors[slot].unk_03       = 2;
+                g_SpawnedActors[slot].screen_x     = 0xF2;
+                g_SpawnedActors[slot].screen_y     = 0x9E;
+            }
+        }
+        SELF(FishingState)->timer      = D_801E20CC[SELF(FishingState)->step_index].next_step;
+        SELF(FishingState)->step_index = SELF(FishingState)->step_index + 1;
+    } else {
+        SELF(FishingState)->timer = steps - 1;
+        if (!(D_801E20CC[SELF(FishingState)->step_index - 1].animation_id & 0x80)) {
+            Script_AnimStepLoop();
+        }
+    }
+    SELF(FishingState)->pos_x += D_801E20CC[SELF(FishingState)->step_index - 1].delta_x;
+    SELF(FishingState)->cursor_10 += D_801E20CC[SELF(FishingState)->step_index - 1].delta_y;
+    SELF(FishingState)->cue_index -= D_801E20CC[SELF(FishingState)->step_index - 1].delta_x;
+    direction = 1;
+    if (D_801E20CC[SELF(FishingState)->step_index - 1].delta_y < 0) {
+        /* FAKE: keeps GCC from turning the flag into sge (nor/srl); 7 pure-C spellings stayed at 96.24%. */
+        FAKE_BARRIER();
+        direction = 0;
+    }
+    func_801D6B28(direction);
+    if (!(g_FrameCount & 0xF)) {
+        if (D_801E20CC[SELF(FishingState)->step_index - 1].delta_y > 0) {
+            SELF(FishingState)->saved_index = SELF(FishingState)->saved_index + 1;
+            if (SELF(FishingState)->saved_index >= 0x3D) {
+                SELF(FishingState)->saved_index = 0x3C;
+            }
+        }
+    }
+    TEXT_Format(g_UITextFormatBuffer, D_801D0C04, SELF(FishingState)->saved_index);
+    if (g_FrameCount & 0x4) {
+        UI_TextDrawAscii(172, 176, UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);
+    } else {
+        UI_TextDrawAscii(172, 176, 0, g_UITextFormatBuffer);
+    }
+}
+
+/* Draws the area-030 party bars: the actor's own bar row, the
+ * member bars and the name text. */
+MATCH void func_801D72E4(s16 panel_x, s16 panel_y) {
+    u16 value;
+    u16 health;
+    u8  bar_index;
+    u8  bar_count;
+    u8  bar_slot;
+    s16 row_y;
+    s32 offset;
+    s32 count;
+    s32 scroll_pos;
+    s32 member;
+    u8* text;
+    /* FAKE: unused frame, 8 bytes. */
+    FAKE_STACK_PADS(u8, 8);
+
+    UI_WindowDraw(panel_x & HALF_MASK, panel_y & HALF_MASK, 242, 159, UI_WINDOW_OPEN_ALL, (s32)g_WindowStyle);
+    if (SELF(FishingState)->counter_08 != 0) {
+        if (SELF(FishingState)->timer == 0) {
+            health = SELF(FishingState)->bounce.half.unk_3C;
+            if (SELF(FishingState)->bounce.half.key != health) {
+                SELF(FishingState)->bounce_accel    = (s32)(health * 9);
+                SELF(FishingState)->bounce.half.key = (s16)SELF(FishingState)->bounce.half.unk_3C;
+            }
+            if ((s8)SELF(FishingState)->counter_08 > 0) {
+                if (--SELF(FishingState)->bounce_speed < 0) {
+                    SELF(FishingState)->bounce_speed = 0x35;
+                }
+            }
+            SELF(FishingState)->timer      = (u8)(SELF(FishingState)->timer + 1);
+            SELF(FishingState)->step_index = (u8)(SELF(FishingState)->step_index + 1);
+        }
+        if (SELF(FishingState)->step_index == 0) {
+            scroll_pos = SELF(FishingState)->bounce_speed;
+            if (scroll_pos == SELF(FishingState)->bounce_accel) {
+                SELF(FishingState)->timer            = 0U;
+                SELF(FishingState)->counter_08       = 0U;
+                member                               = Actor_FindFreeSpawned() & BYTE_MASK;
+                g_SpawnedActors[member].header.flags = 1;
+                g_SpawnedActors[member].type         = 0x1A;
+                g_SpawnedActors[member].header.mode  = 0x10;
+                g_SpawnedActors[member].header.step  = (u8)SELF(FishingState)->bounce.half.key;
+            } else {
+                if ((s8)SELF(FishingState)->counter_08 > 0) {
+                    SELF(FishingState)->bounce_speed = scroll_pos - 1;
+                    if (SELF(FishingState)->bounce_speed < 0) {
+                        SELF(FishingState)->bounce_speed = 0x35;
+                    }
+                }
+                SELF(FishingState)->step_index = (u8)(SELF(FishingState)->step_index + 1);
+            }
+        } else {
+            SELF(FishingState)->step_index = (u8)(SELF(FishingState)->step_index + 1);
+            if (SELF(FishingState)->step_index == 4) {
+                SELF(FishingState)->step_index = 0U;
+                if ((s8)SELF(FishingState)->counter_08 < 0) {
+                    if (++SELF(FishingState)->bounce_speed >= 0x36) {
+                        SELF(FishingState)->bounce_speed = 0;
+                    }
+                }
+            }
+        }
+    }
+    bar_slot = (u8)SELF(FishingState)->step_index;
+    row_y    = panel_y + 25;
+    if (bar_slot != 0) {
+        if (SELF(FishingState)->counter_08 == 1) {
+            offset = bar_slot * 3 + 12;
+            row_y  = panel_y + offset;
+        } else {
+            offset = bar_slot * 3 - 25;
+            row_y  = panel_y - offset;
+        }
+        bar_count = 10;
+    } else {
+        bar_count = 9;
+    }
+    bar_index = (u8)SELF(FishingState)->bounce_speed;
+    if (bar_count != 0) {
+        /* FAKE: the loop weight lifts the row counter over the stepped row y in the allocator (s1 above s2); pure C best 6 rows. */
+        do {
+            count = 0;
+        } while (0);
+        do {
+            value = D_801E2120[bar_index & BYTE_MASK];
+            if (value != 0xFFFF) {
+                UI_TextDraw(panel_x + 6, row_y + count * 13, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, value));
+            }
+            bar_index += 1;
+            if ((u32)(bar_index & BYTE_MASK) >= 0x36U) {
+                bar_index = 0;
+            }
+            count += 1;
+        } while (count < bar_count);
+    }
+    UI_WindowDraw(panel_x & HALF_MASK, (panel_y + 6) & HALF_MASK, 242, 14, 0, CHARACTER_BLOCK->window_style);
+    UI_WindowDraw(panel_x & HALF_MASK, (panel_y + 148) & HALF_MASK, 242, 11, UI_WINDOW_OPEN_BOTTOM_LEFT | UI_WINDOW_OPEN_BOTTOM_RIGHT, CHARACTER_BLOCK->window_style);
+    UI_TextDraw((s16)(panel_x + 61), (s16)(panel_y + 6), 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, D_801E2114[SELF(FishingState)->bounce.half.unk_3C]));
+    func_801D7784(panel_x, panel_y);
+    text = (u8*)g_UITextFormatBuffer;
+    TEXT_Format(text, D_801D0C08, SELF(FishingState)->bounce.half.unk_3C + 1);
+    UI_TextDrawGlyphString((s16)(panel_x + 202), (s16)(panel_y + 146), 0U, text);
+}
+
+/* Draws the 0x17-cell work list at (list_x, list_y) with its 0x78-wide
+ * frames, the 0x17-cell gauge row at list_y + 0x90, and the three-cell tail,
+ * then closes the frame. */
+MATCH void func_801D7784(s16 list_x, s16 list_y) {
+    s32 i;
+    s32 offset;
+    s16 x;
+    s16 y;
+
+    Fishing_SetDrawMode(9, 1);
+    Fishing_DrawSprite(37, 1, list_x, list_y);
+
+    for (i = 0; i < 23; i++) {
+        offset = i * 8 + 32;
+        Fishing_DrawSprite(38, 1, (list_x + offset), list_y);
+    }
+
+    Fishing_DrawSprite(39, 1, (list_x + 216), list_y);
+
+    x = list_x + 240;
+    Fishing_DrawSprite(40, 1, x, list_y);
+
+    y = list_y + 24;
+    Fishing_DrawWindowFill(list_x, y, 120, 0);
+    Fishing_DrawWindowFill(x, y, 120, 1);
+
+    Fishing_DrawSprite(42, 1, list_x, (list_y + 144));
+
+    i      = 0;
+    offset = 8;
+    do {
+        Fishing_DrawSprite(43, 1, (list_x + offset), (list_y + 144));
+        i += 1;
+        offset += 8;
+    } while (i < 23);
+
+    Fishing_DrawSprite(44, 1, (list_x + 192), (list_y + 144));
+
+    i      = 0;
+    offset = 200;
+    do {
+        Fishing_DrawSprite(45, 1, (list_x + offset), (list_y + 144));
+        i += 1;
+        offset += 8;
+    } while (i < 3);
+
+    Fishing_DrawSprite(46, 1, (list_x + 224), (list_y + 144));
+    Fishing_DrawSprite(47, 1, (list_x + 231), (list_y + 144));
+}
+
+/* Draws a 0x28-byte textured quad at (x, y): the graph type selects
+ * the tpage bits and the style-selected texture entry fills the UV and size
+ * fields of the primitive. */
+/* func_801D799C */
+MATCH void Fishing_DrawWindowFill(s16 x, s16 y, u8 height, u8 style) {
+    POLY_FT4* prim;
+    u16       tpage;
+    u16       x1;
+
+    prim = (POLY_FT4*)g_GfxPrimCursor;
+    SetPolyFT4(prim);
+
+    tpage       = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, D_801E218C[style].tpage, 256);
+    prim->tpage = tpage;
+
+    prim->clut = getClut(112, 482);
+    prim->x0   = x;
+    x1         = x + D_801E218C[style].width;
+    prim->x1   = x1;
+    prim->x2   = prim->x0;
+    prim->y0   = y;
+    prim->y1   = y;
+    prim->y2   = prim->y0 + height;
+    prim->y3   = prim->y2;
+    prim->x3   = prim->x1;
+    prim->u0   = D_801E218C[style].u;
+    prim->u1   = prim->u0 + D_801E218C[style].width;
+    prim->u2   = prim->u0;
+    prim->u3   = prim->u1;
+    prim->v0   = D_801E218C[style].v;
+    prim->v1   = prim->v0;
+    prim->v2   = prim->v0 + D_801E218C[style].v_span;
+    prim->v3   = prim->v2;
+    setRGB0(prim, 128, 128, 128);
+    GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
+}
+
+/* Draws the AREA030 counter panel: formats the current sub-state
+ * count into the shared UI character buffer and queues both text rows. */
+MATCH void func_801D7B64(void) {
+    FishingState* record;
+    u8*           buffer;
+
+    Fishing_SetDrawMode(0, 1);
+    Fishing_DrawSprite(18, 1, 240, 66);
+    UI_TextDrawAscii(284, 69, 0, D_801D0C10);
+
+    buffer = g_UITextFormatBuffer;
+    record = SELF(FishingState);
+    TEXT_Format(buffer, D_801D0C04, record->bounce.half.key + 1);
+
+    if (buffer[0] == ' ') {
+        buffer[0] = STRING_SPACE;
+    }
+
+    UI_TextDraw(250, 69, 0, 2, buffer);
+}
+
+/* Draws the three shop columns from x, lit by the bits of flags (all lit when none is set), and their captions. */
+MATCH void func_801D7C10(s32 x, s32 y, s32 flags) {
+    u8  slots[3];
+    s32 mask;
+    s32 i;
+    s32 seven;
+    u8* strip;
+    s16 left;
+    s16 top;
+
+    left = x;
+    top  = y;
+    i    = 0;
+    mask = flags & BYTE_MASK;
+    for (; i < 3; i++) {
+        slots[i] = (mask >> i) & 1;
+        func_801D7D68(left + i * 48, top, slots[i]);
+        slots[i] += (mask == 0);
+    }
+    seven = 7;
+    strip = &D_801E21C0;
+    UI_TextDraw((s16)(left + 6), (s16)(top + 4), (seven - slots[0] * 7) & BYTE_MASK, 4, strip);
+    UI_TextDraw((s16)(left + 54), (s16)(top + 4), (seven - slots[1] * 7) & BYTE_MASK, 4, strip + 4);
+    UI_TextDraw((s16)(left + 102), (s16)(top + 4), (seven - slots[2] * 7) & BYTE_MASK, 4, strip + 8);
+}
+
+/* Draws one status-panel column at (x, y): the panel frame, two
+ * label rows, four row icons and the footer; column_mode (the caller passes one bit of
+ * its mask) selects the second set of sprite ids, 4 apart. */
+MATCH void func_801D7D68(s16 x, s16 y, u8 column_mode) {
+    s32 i;
+
+    UI_WindowDraw((x + 2), (y + 2), 40, 16, 0, g_WindowStyle);
+    Fishing_SetDrawMode(8, 1);
+    Fishing_DrawSprite((u8)(column_mode * 4 + 0x1D), 1, x, y);
+    Fishing_DrawSprite((u8)(column_mode * 4 + 0x1E), 1, x, y + 16);
+    for (i = 0; i < 4; i++) {
+        Fishing_DrawSprite((u8)(column_mode * 4 + 0x1F), 1, x + (i + 1) * 8, y + 16);
+    }
+    Fishing_DrawSprite((u8)(column_mode * 4 + 0x20), 1, x + 40, y + 16);
+}
+
+/* Draws the accessory slot list: two icon rows per accessory with
+ * its quantity, then the footer and the selection cursor clamp. */
+MATCH void func_801D7EB0(s16 x, u16 y) {
+    FishingState* work;
+    u8*           buffer;
+    u8*           slot_list;
+    s32           row;
+    s32           slot;
+    u8            qty;
+    u8*           style;
+
+    style = (u8*)&g_WindowStyle;
+    UI_WindowDraw(x, (y + 1) & HALF_MASK, 139, 158, UI_WINDOW_OPEN_ALL, *style);
+    slot      = 0;
+    row       = 0;
+    buffer    = g_UITextFormatBuffer;
+    slot_list = style + FISHING_ACCESSORY_SLOT_OFFSET;
+    for (; slot < FISHING_ACCESSORY_SLOT_COUNT; slot++, slot_list++) {
+        if (g_Accessories[*slot_list].type != ITEM_TYPE_FISHING_ROD) {
+            continue;
+        }
+        work = SELF(FishingState);
+        if (work->pos_x == row) {
+            work->motion.half.cursor = slot;
+        }
+        if (D_80145E94[0] == 2 && !(((work = SELF(FishingState))->counter_07) & 1) && work->pos_x == row) {
+            UI_TextDraw(x + 5, (s16)(y + 25 + row * FISHING_ACCESSORY_ROW_HEIGHT), UI_TEXT_DIM, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*slot_list]);
+            UI_TextDraw(x + 5, (s16)(y + 23 + row * FISHING_ACCESSORY_ROW_HEIGHT), 0, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*slot_list]);
+            qty = g_InventoryCounts[3][slot];
+            if (qty >= 2) {
+                TEXT_Format(buffer, D_801D0C14, qty);
+                UI_TextDrawGlyphString(x + 104, (s16)(y + 29 + row * FISHING_ACCESSORY_ROW_HEIGHT), UI_TEXT_DIM, buffer);
+                UI_TextDrawGlyphString(x + 104, (s16)(y + 27 + row * FISHING_ACCESSORY_ROW_HEIGHT), 0, buffer);
+            }
+        } else {
+            UI_TextDraw(x + 5, (s16)(y + 25 + row * FISHING_ACCESSORY_ROW_HEIGHT), 0, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*slot_list]);
+            qty = g_InventoryCounts[3][slot];
+            if (qty >= 2) {
+                TEXT_Format(buffer, D_801D0C14, qty);
+                UI_TextDrawGlyphString(x + 104, (s16)(y + 29 + row * FISHING_ACCESSORY_ROW_HEIGHT), 0, buffer);
+            }
+        }
+        row += 1;
+    }
+    work             = SELF(FishingState);
+    work->step_delta = row;
+    if (work->pos_x >= row) {
+        if (row == 0) {
+            work->pos_x = 0;
+        } else {
+            work->pos_x = row - 1;
+        }
+    }
+    func_801D90FC(x, y);
+    func_801D8248(x + 128, y + 28, 114);
+    UI_TextDraw(x + 58, y + 7, 0, 3, D_801E21CC);
+}
+
+/* Draws the AREA030 menu icon: sets the FT4 header, picks the tpage
+ * from the GPU graph type, maps the 0x58/0x9A texture cell over both halves of
+ * the quad, and queues the 0x28-byte primitive. */
+MATCH void func_801D8248(s16 x, s16 y, u8 height) {
+    POLY_FT4* prim;
+    s32       tpage;
+    s16       bottom;
+
+    prim = (POLY_FT4*)g_GfxPrimCursor;
+    SetPolyFT4(prim);
+    tpage       = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256);
+    prim->x0    = x;
+    prim->tpage = tpage;
+    prim->clut  = getClut(112, 482);
+    prim->x1    = x + 8;
+    prim->u0    = 88;
+    prim->u1    = 96;
+    prim->v0    = 154;
+    prim->v1    = 154;
+    prim->y0    = y;
+    PSX_SET_NEUTRAL_RGB(prim);
+    bottom   = prim->y0;
+    prim->y1 = y;
+    prim->x2 = prim->x0;
+    prim->x3 = prim->x1;
+    prim->y2 = bottom + height;
+    prim->y3 = bottom + height;
+    prim->u2 = prim->u0;
+    prim->u3 = prim->u1;
+    prim->v2 = prim->v0 + 4;
+    prim->v3 = prim->v2;
+    GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
+}
+
+/* Draws the area-030 accessory rows: the accessory icons of every
+ * slot with their count text and the frame behind them. */
+/* RESIDUAL: same size as retail; the loop pass moves panel_x + 104 out of the row loop, where
+ * retail rebuilds it at each count text. */
+#ifdef NON_MATCHING
+NON_MATCHING void func_801D8364(s16 panel_x, s16 panel_y) {
+    s16 x;
+    s16 base_y;
+    s16 bar_y;
+    s16 row_offset;
+    s32 shadow_y;
+    s32 slot;
+    s32 row;
+    s32 index;
+    s32 height;
+    u8  offset_y;
+    u8  y_offset;
+    u8  max_count;
+    u8  max_rows;
+    u8  accessory;
+    u8* cursor;
+    u8* text;
+
+    UI_WindowDraw(panel_x, panel_y + 1, 139, 158, UI_WINDOW_OPEN_TOP_LEFT, g_WindowStyle);
+    if (SELF(FishingState)->step_index != 0) {
+        SELF(FishingState)->step_index--;
+        if (SELF(FishingState)->counter_08 != 0) {
+            max_rows = SELF(FishingState)->y_38.slot.low.unk_38;
+        } else {
+            max_rows = SELF(FishingState)->y_38.slot.low.unk_38 - 1;
+        }
+        max_count = 10;
+        if (SELF(FishingState)->counter_08 != 0) {
+            offset_y = 25 - SELF(FishingState)->step_index * 4;
+        } else {
+            offset_y = 25 - (3 - SELF(FishingState)->step_index) * 4;
+        }
+    } else {
+        max_rows  = SELF(FishingState)->y_38.slot.low.unk_38;
+        max_count = 9;
+        offset_y  = 25;
+    }
+    slot       = 0;
+    row        = 0;
+    index      = 0;
+    text       = g_UITextFormatBuffer;
+    cursor     = g_InventoryIds[3];
+    x          = panel_x + 5;
+    row_offset = 0;
+    base_y     = panel_y + offset_y;
+    bar_y      = base_y;
+    shadow_y   = -2;
+    do {
+        accessory = *cursor;
+        if (g_Accessories[accessory].type == ITEM_TYPE_FISHING_LURE) {
+            if (row >= max_rows && index < max_count) {
+                if (*D_80145E94 == 2 && (SELF(FishingState)->counter_07 & 1) && SELF(FishingState)->cursor_10 == index) {
+                    UI_TextDraw(x, bar_y, UI_TEXT_DIM, ITEM_NAME_LENGTH, (u8*)&g_Accessories[accessory]);
+                    UI_TextDraw(x, base_y + shadow_y, 0, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*cursor]);
+                    if (g_InventoryCounts[3][slot] >= 2) {
+                        TEXT_Format(text, D_801D0C14, g_InventoryCounts[3][slot]);
+                        UI_TextDrawGlyphString(panel_x + 104, base_y + (row_offset + 4), UI_TEXT_DIM, text);
+                        UI_TextDrawGlyphString(panel_x + 104, base_y + (row_offset + 2), 0, text);
+                    }
+                } else {
+                    UI_TextDraw(x, bar_y, 0, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*cursor]);
+                    if (g_InventoryCounts[3][slot] >= 2) {
+                        TEXT_Format(text, D_801D0C14, g_InventoryCounts[3][slot]);
+                        UI_TextDrawGlyphString(panel_x + 104, base_y + (row_offset + 4), 0, text);
+                    }
+                }
+                if (SELF(FishingState)->cursor_10 == index) {
+                    SELF(FishingState)->y_38.slot.slot = slot;
+                }
+                bar_y += 13;
+                row_offset += 13;
+                shadow_y += 13;
+                index++;
+            }
+            row++;
+        }
+        slot++;
+        cursor++;
+    } while (slot < 128);
+    SELF(FishingState)->unk_1C = row - 1;
+    if (SELF(FishingState)->cursor_10 >= index) {
+        if (row - 1 != 0 && index != 0) {
+            SELF(FishingState)->cursor_10 = index - 1;
+        } else {
+            SELF(FishingState)->cursor_10 = 0;
+        }
+    }
+    func_801D90FC(panel_x, panel_y);
+    slot  = 0;
+    index = 0;
+    do {
+        if (g_Accessories[g_InventoryIds[3][slot]].type == ITEM_TYPE_FISHING_LURE) {
+            index++;
+        }
+        slot++;
+    } while (slot < 128);
+    if (index < 10) {
+        height   = 114;
+        y_offset = 28;
+    } else {
+        index -= 9;
+        height   = 114 - index * 6;
+        y_offset = SELF(FishingState)->y_38.slot.low.pos_low * 6 + 28;
+        if (SELF(FishingState)->step_index != 0) {
+            if (SELF(FishingState)->counter_08 != 0) {
+                y_offset += SELF(FishingState)->step_index * 2;
+            } else {
+                y_offset -= SELF(FishingState)->step_index * 2;
+            }
+        }
+    }
+    func_801D8248(panel_x + 128, panel_y + y_offset, height & 0xFE);
+    UI_TextDraw(panel_x + 55, panel_y + 7, 0, 4, (u8*)&D_801E21D0);
+}
+#else
+INCLUDE_ASM(func_801D8364);
+#endif
+
+/* Draws the equipment column of the area030 status screen: the two equipment
+ * rows' icons and names and the guide message. */
+MATCH void func_801D88E0(s16 x, s16 y) {
+    s16 x0;
+    s16 y0;
+    u16 guide;
+
+    x0 = x;
+    y0 = y;
+    func_801D8D70(x, y);
+    UI_TextDraw((s16)(x + 51), (s16)(y + 7), 0, 5U, D_801E21D4);
+    if (SELF(Actor)->option_flags & 0x80) {
+        u8* rod;
+
+        rod = &g_FishingEquipment.rod_id;
+        Fishing_ShopDrawItemIcon((s16)(x + 16), (s16)(y + 28), *rod, 3, 0);
+        UI_TextDraw((s16)(x + 28), (s16)(y + 26), 0, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*rod]);
+        Fishing_ShopDrawItemIcon((s16)(x + 16), (s16)(y + 44), g_FishingEquipment.lure_id, 3, 0);
+        UI_TextDraw((s16)(x + 28), (s16)(y + 42), 0, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_FishingEquipment.lure_id]);
+    } else if ((SELF(Actor)->option_flags & 1) == 0) {
+        u8* rod;
+
+        rod = &g_FishingEquipment.rod_id;
+        Fishing_ShopDrawItemIcon((s16)(x + 16), (s16)(y + 28), *rod, 3, 1);
+        UI_TextDraw((s16)(x + 28), (s16)(y + 26), UI_TEXT_DIM, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*rod]);
+        Fishing_ShopDrawItemIcon((s16)(x + 16), (s16)(y + 26), *rod, 3, 0);
+        UI_TextDraw((s16)(x + 28), (s16)(y + 24), SELF(Actor)->option_flags, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*rod]);
+        Fishing_ShopDrawItemIcon((s16)(x + 16), (s16)(y + 44), g_FishingEquipment.lure_id, 3, 0);
+        UI_TextDraw((s16)(x + 28), (s16)(y + 42), 0, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_FishingEquipment.lure_id]);
+    } else {
+        u8* rod;
+
+        rod = &g_FishingEquipment.rod_id;
+        Fishing_ShopDrawItemIcon((s16)(x + 16), (s16)(y + 28), *rod, 3, 0);
+        UI_TextDraw((s16)(x + 28), (s16)(y + 26), 0, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*rod]);
+        Fishing_ShopDrawItemIcon((s16)(x + 16), (s16)(y + 44), g_FishingEquipment.lure_id, 3, 1);
+        UI_TextDraw((s16)(x + 28), (s16)(y + 42), UI_TEXT_DIM, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_FishingEquipment.lure_id]);
+        Fishing_ShopDrawItemIcon((s16)(x + 16), (s16)(y + 42), g_FishingEquipment.lure_id, 3, 0);
+        UI_TextDraw((s16)(x + 28), (s16)(y + 40), SELF(Actor)->option_flags & ACTOR_OPT_KEEP_FACING, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_FishingEquipment.lure_id]);
+    }
+    UI_TextDraw((s16)(x0 + 51), (s16)(y0 + 71), 0, 5U, D_801E21D9);
+    guide = SELF(Actor)->unk_2C;
+    if (guide != 0xFFFF) {
+        UI_TextDraw(25, 154, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, guide));
+    }
+}
+
+/* Each item icon is one cell wide. */
+#define FISHING_ICON_STRIDE     8
+/* The item icons in a section, and the labelled column rows beside them. */
+#define FISHING_ICON_ROW_COUNT  10
+#define FISHING_LABEL_ROW_COUNT 16
+/* The panel frame is this wide, and the labelled column sits this far right. */
+#define FISHING_PANEL_WIDTH     138
+#define FISHING_LABEL_COLUMN_X  136
+
+/* Draws the two-line AREA030 panel: a 0x8A-wide frame per section,
+ * the item icon rows, and the two labelled columns. */
+MATCH void func_801D8D70(s32 x, s32 y) {
+    u16 panel_x;
+    u16 panel_y;
+    u8* palette;
+    s16 label_y;
+    s32 i;
+    s32 offset;
+
+    panel_x = x;
+    panel_y = y;
+    palette = &g_WindowStyle;
+    UI_WindowDraw(panel_x, ((y + 2)), FISHING_PANEL_WIDTH, 58, UI_WINDOW_OPEN_TOP_LEFT, *palette);
+    UI_WindowDraw(panel_x, ((y + 66)), FISHING_PANEL_WIDTH, 92, UI_WINDOW_OPEN_TOP_LEFT, *palette);
+    Fishing_SetDrawMode(9, 1);
+    Fishing_DrawSprite(37, 1, panel_x, panel_y);
+    for (i = 0; i < FISHING_ICON_ROW_COUNT; i++) {
+        offset = (i * FISHING_ICON_STRIDE) + 32;
+        Fishing_DrawSprite(38, 1, (panel_x + offset), panel_y);
+    }
+    Fishing_DrawSprite(39, 1, (panel_x + 112), panel_y);
+    Fishing_DrawSprite(40, 1, panel_x + FISHING_LABEL_COLUMN_X, panel_y);
+    label_y = panel_y + 24;
+    Fishing_DrawWindowFill(panel_x, label_y, 30, 0);
+    Fishing_DrawWindowFill(panel_x + FISHING_LABEL_COLUMN_X, label_y, 30, 1);
+    label_y = panel_y + 54;
+    Fishing_DrawSprite(60, 1, panel_x, label_y);
+    for (i = 0; i < FISHING_LABEL_ROW_COUNT; i++) {
+        offset = (i * FISHING_ICON_STRIDE) + FISHING_ICON_STRIDE;
+        Fishing_DrawSprite(61, 1, (panel_x + offset), label_y);
+    }
+    Fishing_DrawSprite(62, 1, panel_x + FISHING_LABEL_COLUMN_X, (panel_y + 54));
+    Fishing_DrawSprite(37, 1, panel_x, panel_y + 64);
+    for (i = 0; i < FISHING_ICON_ROW_COUNT; i++) {
+        offset = (i * FISHING_ICON_STRIDE) + 32;
+        Fishing_DrawSprite(38, 1, (panel_x + offset), panel_y + 64);
+    }
+    Fishing_DrawSprite(39, 1, (panel_x + 112), panel_y + 64);
+    Fishing_DrawSprite(40, 1, panel_x + FISHING_LABEL_COLUMN_X, panel_y + 64);
+    label_y = panel_y + 88;
+    Fishing_DrawWindowFill(panel_x, label_y, 64, 0);
+    Fishing_DrawWindowFill(panel_x + FISHING_LABEL_COLUMN_X, label_y, 64, 1);
+    label_y = panel_y + 152;
+    Fishing_DrawSprite(60, 1, panel_x, label_y);
+    for (i = 0; i < FISHING_LABEL_ROW_COUNT; i++) {
+        offset = (i * FISHING_ICON_STRIDE) + FISHING_ICON_STRIDE;
+        Fishing_DrawSprite(61, 1, (panel_x + offset), label_y);
+    }
+    Fishing_DrawSprite(62, 1, panel_x + FISHING_LABEL_COLUMN_X, (panel_y + 152));
+}
+
+/* Draws the area status panel and its borders at (x, y + 2). */
+MATCH void func_801D90FC(s32 x, s16 y) {
+    u16 panel_x;
+    s16 sx = x;
+    s16 sy = y;
+    s32 i;
+
+    panel_x = x;
+    UI_WindowDraw(panel_x, (y + 2), 139, 20, 0, g_WindowStyle);
+    Fishing_SetDrawMode(9, 1);
+    Fishing_DrawSprite(63, 1, sx, sy);
+    Fishing_DrawSprite(64, 1, (sx + 8), sy);
+    Fishing_DrawSprite(65, 1, (sx + 16), sy);
+    for (i = 0; i < 8; i++) {
+        Fishing_DrawSprite(38, 1, (sx + 40 + i * 8), sy);
+    }
+    Fishing_DrawSprite(66, 1, (sx + 104), sy);
+    Fishing_DrawSprite(67, 1, (sx + 120), sy);
+    Fishing_DrawSprite(68, 1, (sx + 128), sy);
+    Fishing_DrawWindowFill(sx, (sy + 24), 120, 0);
+    Fishing_DrawSprite(70, 1, (sx + 128), (sy + 24));
+    Fishing_DrawWindowFill((sx + 128), (sy + 40), 104, 4);
+    Fishing_DrawSprite(42, 1, sx, (sy + 144));
+    for (i = 0; i < 15; i++) {
+        Fishing_DrawSprite(43, 1, (sx + 8 + i * 8), (sy + 144));
+    }
+    Fishing_DrawSprite(69, 1, (sx + 128), (sy + 136));
+}
+
+MATCH void func_801D934C(u16 x, u16 y, u16 width, u16 height) {
+    POLY_F4* poly;
+    TILE*    tile;
+    u32      palette_offset;
+    u16      color;
+    s8       style;
+    u8       red;
+    u8       green;
+    u8       blue;
+
+    style          = MEM(s8, &g_WindowStyle);
+    palette_offset = (style << 6) | 0x20;
+    color          = MEM(u16, AREA_PALETTE_ARENA_33A00 + 8u + palette_offset);
+    red            = PSX_COLOR_R(color) << 3;
+    green          = PSX_COLOR_G(color) << 3;
+    blue           = PSX_COLOR_B(color) << 3;
+    Fishing_SetDrawMode(6, 2);
+
+    poly = GFX_CURSOR(POLY_F4);
+    SetPolyF4(poly);
+    poly->x0 = x + 2;
+    poly->x1 = x + width - 2;
+    poly->x2 = x;
+    poly->x3 = x + width;
+    poly->y0 = y;
+    poly->y1 = y;
+    poly->y2 = y + 2;
+    poly->y3 = y + 2;
+    setRGB0(poly, red, green, blue);
+    PSX_SET_SEMI_TRANSPARENT(poly);
+    GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_F4));
+
+    tile = GFX_CURSOR(TILE);
+    SetTile(tile);
+    setXY0(tile, x, y + 2);
+    setWH(tile, width, height - 4);
+    setRGB0(tile, red, green, blue);
+    PSX_SET_SEMI_TRANSPARENT(tile);
+    GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(TILE));
+
+    poly = GFX_CURSOR(POLY_F4);
+    SetPolyF4(poly);
+    poly->x0 = x;
+    poly->x1 = x + width;
+    poly->x2 = x + 2;
+    poly->x3 = x + width - 2;
+    poly->y0 = y + height - 2;
+    poly->y1 = y + height - 2;
+    poly->y2 = y + height;
+    poly->y3 = y + height;
+    setRGB0(poly, red, green, blue);
+    PSX_SET_SEMI_TRANSPARENT(poly);
+    GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_F4));
+}
+
+/* Draws the AREA030 window frame at the given rectangle, then the
+ * inset shadow rectangle two pixels in and five pixels up. */
+/* func_801D9534 */
+MATCH s32 Fishing_DrawWindowFrame(s16 frame_x, u16 frame_y, s16 frame_width, s16 frame_height, u8 frame_mode) {
+    func_801D934C((u16)frame_x, frame_y, (u16)frame_width, (u16)frame_height);
+    func_801D95C4((frame_x + 2), (frame_y + 2), (frame_width - 5), (frame_height - 5), frame_mode);
+}
+
+/* Palette row table: 0x40-byte rows selected by the panel palette byte. */
+
+/* Two semi-transparent outline corners in the palette row colour, the draw modes crossed by the shade flag. */
+MATCH void func_801D95C4(u16 x, u16 y, u16 w, u16 h, u8 shade) {
+    LINE_F3* prim;
+    u32      palette_offset;
+    u16      color;
+    s8       style;
+    u8       red;
+    u8       green;
+    u8       blue;
+
+    style          = MEM(s8, &g_WindowStyle);
+    palette_offset = (style << 6) | 0x20;
+    color          = MEM(u16, AREA_PALETTE_ARENA_33A00 + 8u + palette_offset);
+    red            = PSX_COLOR_R(color) << 3;
+    green          = PSX_COLOR_G(color) << 3;
+    blue           = PSX_COLOR_B(color) << 3;
+
+    if (shade) {
+        Fishing_SetDrawMode(7, 2);
+    } else {
+        Fishing_SetDrawMode(6, 2);
+    }
+    prim = GFX_CURSOR(LINE_F3);
+    SetLineF3(prim);
+    prim->x0 = x;
+    prim->x1 = x + w;
+    prim->x2 = x + w;
+    prim->y0 = y + h;
+    prim->y1 = y + h;
+    prim->y2 = y;
+    setRGB0(prim, red, green, blue);
+    PSX_SET_SEMI_TRANSPARENT(prim);
+    GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(LINE_F3));
+
+    if (shade) {
+        Fishing_SetDrawMode(6, 2);
+    } else {
+        Fishing_SetDrawMode(7, 2);
+    }
+    prim = GFX_CURSOR(LINE_F3);
+    SetLineF3(prim);
+    prim->x0 = x;
+    prim->x1 = x;
+    prim->x2 = x + w;
+    prim->y0 = y + h;
+    prim->y1 = y;
+    prim->y2 = y;
+    setRGB0(prim, red, green, blue);
+    PSX_SET_SEMI_TRANSPARENT(prim);
+    GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(LINE_F3));
+}
+
+/* Draws one character in the fishing interface. */
+MATCH void func_801D9740(u8 color, u8* pixels, u8 mask, s16 value) {
+    POLY_FT4* quad;
+    s16       top;
+
+    quad = GFX_CURSOR(POLY_FT4);
+    SetPolyFT4(quad);
+    switch (*pixels) {
+        case 0x15:
+            pixels++;
+            quad->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 960, 0);
+            setUV0(quad, ((*pixels + 91) % 21) * 12, ((*pixels + 91) / 21) * 12);
+            break;
+        case 0x12:
+        case 0x13:
+            quad->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 960, 256);
+            if (*pixels == 0x12) {
+                pixels++;
+                setUV0(quad, (u8)(*pixels % 21) * 12, (u8)(*pixels / 21) * 12);
+            } else {
+                pixels++;
+                setUV0(quad, ((*pixels + 256) % 21) * 12, ((*pixels + 256) / 21) * 12);
+            }
+            break;
+        default:
+            quad->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 960, 0);
+            setUV0(quad, ((*pixels - 48) % 31) * 8, ((*pixels - 48) / 31) * 12 + 72);
+            break;
+    }
+    if (mask & 0x80) {
+        quad->u0 += 8;
+        quad->u0 -= (mask & 0x7F);
+    }
+    quad->x0 = value;
+    quad->x1 = value + (mask & 0x7F);
+    /* setUVWH would also store u0 and v0, which the original does not. */
+    quad->u1 = quad->u0 + (mask & 0x7F);
+    quad->u2 = quad->u0;
+    quad->u3 = quad->u1;
+    quad->v1 = quad->v0;
+    quad->v2 = quad->v0 + 12;
+    quad->v3 = quad->v2;
+    quad->x2 = quad->x0;
+    quad->x3 = quad->x1;
+    top      = g_SpawnedActors[3].screen_y + 3;
+    PSX_SET_NEUTRAL_RGB(quad);
+    quad->y0   = top;
+    quad->clut = getClut((color & 0xF) * 16, 480);
+    quad->y1   = top;
+    quad->y2   = quad->y0 + 12;
+    quad->y3   = quad->y2;
+    GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
+}
+
+/* Reads the byte at offset 0x02 of the scratchpad work object
+ * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
+ * handler stored at that index in the g_FishingSceneModeRoutines dispatch table. */
+
+/* func_801D9B14 */
+MATCH void Fishing_SceneRun(void) {
+    Callback handler = g_FishingSceneModeRoutines[SELF(Actor)->header.step];
+    handler();
+}
+
+/* Reads the byte at offset 0x03 of the scratchpad work object
+ * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
+ * handler stored at that index in the g_FishingEntryStepRoutines dispatch table. */
+
+/* func_801D9B58 */
+MATCH void Fishing_EntryRun(void) {
+    Callback handler = g_FishingEntryStepRoutines[SELF(Actor)->unk_03];
+    handler();
+}
+
+/* Resets the AREA030 anchor flags, stores the probe height from the
+ * scratch position pair and arms either the long or the short settle step before
+ * stepping the work state. */
+/* func_801D9B9C */
+MATCH void Fishing_EntryBegin(void) {
+    FishingState* work;
+    FishingState* state;
+    u8*           panel;
+    s16           distance;
+    u8            flag;
+
+    D_801E3200               = 0;
+    g_FishingFullNoticeShown = 0;
+    g_FishingNewRecord       = 0;
+
+    work           = SELF(FishingState);
+    work->state_29 = 5;
+
+    state    = SELF(FishingState);
+    distance = Area_HeightSample(state->motion.unk_34, state->y_38.pos_y);
+
+    panel                               = g_Game.current;
+    SELF(FishingState)->bounce.half.key = distance;
+    flag                                = panel[0x79];
+    if (flag == 0) {
+        Script_Begin(0xA, 2);
+    } else {
+        Script_Select(0xB);
+    }
+
+    work            = SELF(FishingState);
+    work->sub_index = (work->sub_index + 1);
+}
+
+/* When halfword `g_UIWindowEffectBusy` is clear, clears byte `D_8014419E`,
+ * increments byte `D_80144199`, then increments byte 0x03 of the scratchpad
+ * work object. */
+/* func_801D9C4C */
+MATCH void Fishing_EntryWait(void) {
+    u8* p;
+
+    if (WINDOW_EFFECT_IDLE()) {
+        D_8014419E = 0;
+        p          = &D_80144199;
+        *p         = (*p + 1);
+        SELF(FishingState)->sub_index += 1;
+    }
+}
+
+/* When byte `D_80144199` equals 4, increments byte `D_8014403D`,
+ * then advances the scratchpad work object: byte 0x02 += 1, byte 0x03 = 0. */
+/* func_801D9C9C */
+MATCH void Fishing_EntryDone(void) {
+    if (g_SpawnedActors[4].header.mode == 4) {
+        g_SpawnedActors[1].header.mode += 1;
+        SELF(FishingState)->mode_index += 1;
+        SELF(FishingState)->sub_index = 0;
+    }
+}
+
+/* Reads the byte at offset 0x03 of the scratchpad work object
+ * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
+ * handler stored at that index in the g_FishingReadyStepRoutines dispatch table. */
+
+/* func_801D9CF4 */
+MATCH void Fishing_ReadyRun(void) {
+    Callback handler = g_FishingReadyStepRoutines[SELF(Actor)->unk_03];
+    handler();
+}
+
+/* Resets the AREA030 panel scratch record and sub-state, starts the
+ * panel cue selected by the loaded-scene flags, and advances the state byte. */
+/* func_801D9D38 */
+MATCH void Fishing_ReadyBegin(void) {
+    u8* record;
+    s32 mode;
+
+    Fishing_SelectGear();
+
+    g_FishingHookedFish      = 0xFF;
+    /* FAKE: typed word stores let the scheduler hoist the later byte store; retail keeps them in order. */
+    *(u32*)(SELF(u8) + 0x0C) = 0;
+    *(u32*)(SELF(u8) + 0x10) = 0;
+    *(u32*)(SELF(u8) + 0x14) = 0;
+    *(u32*)(SELF(u8) + 0x18) = 0;
+    *(u32*)(SELF(u8) + 0x1C) = 0;
+    *(u32*)(SELF(u8) + 0x20) = 0;
+    SELF(Actor)->timer       = 0;
+
+    mode = (g_FishingEquipment.lure_id && g_FishingEquipment.rod_id) ? 0 : 6;
+    func_801DDE94(mode);
+
+    if (g_Game.current->chr.character_id == CHAR_ID_RYU_YOUNG) {
+        Script_Begin(0xA, 2);
+    } else {
+        Script_Select(0xB);
+    }
+
+    record    = SELF(u8);
+    record[3] = (record[3] + 1);
+}
+
+/* Increments scratch byte 0x03 when the shared state byte is 6. */
+/* func_801D9E08 */
+MATCH void Fishing_ReadyWait(void) {
+    u8* scratch;
+
+    if (g_SpawnedActors[3].header.mode == 6) {
+        scratch = (u8*)SP_REF(volatile u8*, 0x44u);
+        scratch[3]++;
+    }
+}
+
+/* Translates the frame's pad state into the panel mode: the 0x10
+ *           case advances the step counter, 0x80/0x4 select the next panel
+ *           step, and 0x40 either arms or clears the fishing prompt depending
+ *           on the lure/rod and the area query. */
+/* func_801D9E40 */
+MATCH void Fishing_ChooseAction(void) {
+    switch (g_PadStates[0].pressed & (PADRup | PADRdown | PADRleft | PADL1)) {
+        case PADRup:
+            g_SpawnedActors[3].header.mode = 7;
+            g_SpawnedActors[1].header.mode = 4;
+            SELF(FishingState)->sub_index++;
+            break;
+        case PADRleft:
+            g_SpawnedActors[3].header.mode = 7;
+            g_SpawnedActors[1].header.mode = 4;
+            SELF(FishingState)->mode_index = 9;
+            SELF(FishingState)->sub_index  = 0;
+            break;
+        case PADRdown:
+            g_SpawnedActors[3].header.mode = 7;
+            if (g_FishingEquipment.lure_id == 0 || g_FishingEquipment.rod_id == 0) {
+                g_SpawnedActors[1].header.mode = 4;
+                SELF(FishingState)->mode_index = 9;
+                SELF(FishingState)->sub_index  = 0;
+                break;
+            }
+            if (Fishing_FishStacksFull() & BYTE_MASK) {
+                if (g_FishingFullNoticeShown == 0) {
+                    g_FishingFullNoticeShown       = 1;
+                    g_SpawnedActors[1].header.mode = 4;
+                    SELF(FishingState)->sub_index  = 7;
+                    break;
+                }
+            } else {
+                g_FishingFullNoticeShown = 0;
+            }
+            SELF(FishingState)->mode_index = 2;
+            /* FAKE: the block steers regalloc */
+            do {
+                SELF(FishingState)->sub_index = 0;
+            } while (0);
+            break;
+        case PADL1:
+            g_SpawnedActors[3].header.mode = 7;
+            g_SpawnedActors[1].header.mode = 4;
+            SELF(FishingState)->mode_index = 0xA;
+            SELF(FishingState)->sub_index  = 0;
+            break;
+    }
+}
+
+/* When the state byte is clear and the flag byte is 1, seeds the
+ * work counter, queues SE 0x102, and bumps the work phase. */
+/* func_801D9FE8 */
+MATCH void Fishing_ReadyPrompt(void) {
+    if (g_SpawnedActors[3].header.mode == 0 && g_SpawnedActors[1].header.mode == 1) {
+        SELF(FishingState)->timer = 4;
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+        SELF(FishingState)->sub_index += 1;
+    }
+    Fishing_DrawDimScreen();
+}
+
+/* Decrements the scratchpad byte at g_Self+0x9 and passes the
+ * 0x50-scaled row it selects to Fishing_DrawPromptBox with 0x56; when that byte reaches
+ * zero it sets the byte at +0x6 to 1 and increments the byte at +0x3; the frame
+ * then redraws through Fishing_DrawDimScreen, Fishing_DrawWindowFrame and func_8014F800 (the
+ * quit prompt message). */
+/* func_801DA058 */
+MATCH void Fishing_QuitSlideIn(void) {
+    SELF(FishingState)->timer = (SELF(FishingState)->timer - 1);
+    Fishing_DrawPromptBox((s16)((SELF(FishingState)->timer * 0x50) + 0x6C), 86);
+    if (SELF(FishingState)->timer == 0) {
+        SELF(FishingState)->cue_index = 1;
+        SELF(FishingState)->sub_index = (SELF(FishingState)->sub_index + 1);
+    }
+    Fishing_DrawDimScreen();
+    Fishing_DrawWindowFrame(MENU_HEADER_X, (MENU_HEADER_Y - (SELF(FishingState)->timer * 8)) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0U);
+    UI_TextDraw(29, 21 - (SELF(FishingState)->timer * 8), 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_QUIT_PROMPT));
+}
+
+/* Declared file-locally: this module's shared header omits the callee. */
+
+/* Draws the AREA030 prompt frame for the caret row, queues the cue the
+ * pad pair selects and advances the panel step, then re-arms the panel window
+ * and the prompt row. */
+/* func_801DA168 */
+MATCH void Fishing_QuitInput(void) {
+    u16*          pad;
+    FishingState* work;
+
+    pad = &g_PadStates[0].pressed;
+    Fishing_DrawPromptBox(108, 86);
+
+    if ((*pad & (PADLup | PADLdown)) != 0) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
+        work            = SELF(FishingState);
+        work->cue_index = (work->cue_index ^ 0x1);
+    }
+
+    if ((*pad & (PADRup | PADRdown)) != 0) {
+        if ((*pad & PADRup) != 0) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+            SELF(FishingState)->cue_index = 1;
+        } else {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
+        }
+        work            = SELF(FishingState);
+        work->sub_index = (work->sub_index + 1);
+    }
+
+    UI_CursorDraw(112, (130 - SELF(FishingState)->cue_index * 16) & 0xFFFE, 0);
+    Fishing_DrawDimScreen();
+    Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
+    UI_TextDraw(29, 21, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_QUIT_PROMPT));
+}
+
+/* Advances the menu row counter, passes the row's 0x50-scaled window
+ * position to the row redraw, and on the last row resets the counter and bumps
+ * the state counter selected by the record flag; the frame then redraws the
+ * panel and the address-based cursor. */
+/* func_801DA2A0 */
+MATCH void Fishing_QuitSlideOut(void) {
+    u8*  work;
+    u8*  byte_counter;
+    u16* word_counter;
+
+    SELF(FishingState)->timer = (SELF(FishingState)->timer + 1);
+    Fishing_DrawPromptBox((s16)(0x6C - (SELF(FishingState)->timer * 0x50)), 86);
+    work = SELF(u8);
+    if (work[9] == 5) {
+        work[9] = 0;
+        work    = SELF(u8);
+        if (work[6] == 0) {
+            word_counter = &g_GameEntrySubstate;
+            *word_counter += 1;
+        } else {
+            byte_counter = &g_SpawnedActors[1].header.mode;
+            *byte_counter += 1;
+            work[3] = 0;
+        }
+    }
+    Fishing_DrawDimScreen();
+    if (SELF(FishingState)->timer != 0) {
+        Fishing_DrawWindowFrame(MENU_HEADER_X, (MENU_HEADER_Y - (SELF(FishingState)->timer * 8)) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
+        UI_TextDraw(29, 21 - (SELF(FishingState)->timer * 8), 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_QUIT_PROMPT));
+    }
+}
+
+/* Decrements the panel animation counter, draws the current
+ * sub-state cell through the later helper, and advances the panel state once
+ * the counter reaches zero. */
+/* func_801DA3F4 */
+MATCH void Fishing_CautionSlideIn(void) {
+    FishingState* record;
+
+    record        = SELF(FishingState);
+    record->timer = (record->timer - 1);
+
+    Fishing_DrawCautionBox((s16)(SELF(FishingState)->timer * 80 + 68), 78);
+
+    record = SELF(FishingState);
+    if (record->timer == 0) {
+        record->cue_index = 1;
+        record            = SELF(FishingState);
+        record->sub_index = (record->sub_index + 1);
+    }
+
+    Fishing_DrawDimScreen();
+}
+
+/* Scans the table range, bumps the work phase when either mask is
+ * set, then calls the shared tail with the second mask. */
+/* func_801DA498 */
+MATCH void Fishing_CautionInput(void) {
+    Fishing_DrawCautionBox(68, 78);
+    if (g_PadStates[0].pressed & (g_InputMasks[FISHING_INPUT_CAST] | g_InputMasks[FISHING_INPUT_CANCEL])) {
+        SELF(FishingState)->sub_index += 1;
+    }
+    Fishing_DrawDimScreen();
+}
+
+/* Increments the panel animation counter, draws the current
+ * sub-state cell through the later helper, and advances the panel state once
+ * the counter reaches four. */
+/* func_801DA508 */
+MATCH void Fishing_CautionSlideOut(void) {
+    FishingState* record;
+
+    record        = SELF(FishingState);
+    record->timer = (record->timer + 1);
+
+    Fishing_DrawCautionBox((s16)(68 - SELF(FishingState)->timer * 80), 78);
+
+    if (SELF(FishingState)->timer == 4) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+        record            = SELF(FishingState);
+        record->cue_index = 1;
+        record            = SELF(FishingState);
+        record->sub_index = 4;
+    }
+
+    Fishing_DrawDimScreen();
+}
+
+/* Reads the byte at offset 0x03 of the scratchpad work object
+ * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
+ * handler stored at that index in the g_FishingCastStepRoutines dispatch table. */
+
+/* func_801DA5B4 */
+MATCH void Fishing_CastRun(void) {
+    Callback handler = g_FishingCastStepRoutines[SELF(Actor)->unk_03];
+    handler();
+}
+
+/* Increments the shared state byte at 0x801440B1, reports it through
+ * func_8014D8D4 with argument 1, and sets byte 0x03 of the local-work block
+ * selected by the non-volatile scratchpad pointer cell at 0x1F800044. */
+
+MATCH void func_801DA5F8(void) {
+    u8* state_byte = &g_SpawnedActors[2].header.mode;
+
+    (*state_byte)++;
+    Script_Request(1);
+    SELF(Actor)->unk_03 = 1;
+}
+
+/* Reacts to the confirm/cancel pad bits for the AREA030 prompt: the
+ * confirm path clears the pending flag, queues SE 0x200, raises both sprite
+ * bytes, retires the panel and steps the work state to 2 with the probe height
+ * reset; the cancel path clears the sub-state. Both paths then run the shared
+ * per-frame tail. */
+/* func_801DA638 */
+MATCH void Fishing_CastInput(void) {
+    FishingState* work;
+    FishingState* tail;
+    FishingState* state;
+    FishingState* next;
+
+    if ((g_PadStates[0].pressed & g_InputMasks[FISHING_INPUT_CAST]) != 0) {
+        g_SpawnedActors[2].counter_18 = 0;
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
+        D_801E31FC = 0xFF;
+        D_801E31F8 = 0xFF;
+        Script_Request(2);
+
+        work             = SELF(FishingState);
+        work->y_38.pos_y = TO_COORD(65);
+        work->timer      = 0;
+
+        tail            = SELF(FishingState);
+        tail->sub_index = 2;
+    } else if ((g_PadStates[0].pressed & g_InputMasks[FISHING_INPUT_CANCEL]) != 0 && g_SpawnedActors[3].header.mode == 0) {
+        state                          = SELF(FishingState);
+        g_SpawnedActors[2].header.mode = 0;
+        state->mode_index              = 1;
+
+        next            = SELF(FishingState);
+        next->sub_index = 0;
+    }
+    Script_AnimStepLoop();
+}
+
+/* When the AREA030 work object's 0x58 halfword is 6, advances the
+ * world phase and resets the work-object bytes for the next state. */
+MATCH void func_801DA714(void) {
+    FishingState* record;
+
+    Script_AnimStepLoop();
+    record = SELF(FishingState);
+    if (record->flags_58 == 6) {
+        g_SpawnedActors[0].header.mode = (g_SpawnedActors[0].header.mode + 1);
+        record->saved_index            = 0;
+        SELF(FishingState)->counter_07 = 0;
+        SELF(FishingState)->sub_index  = 3;
+    }
+}
+
+/* Advances the area's entry state: while the record's state byte is
+ * not 3, the held d-pad direction nudges the record's selection word, and the work area either
+ * latches the pressed 0xA000 direction into its 0x0C word and the record's
+ * speed word, or releases the record once the direction is no longer held and
+ * its 0x34 word leaves the accepted range; it then runs the shared refresh. */
+MATCH void func_801DA78C(void) {
+    SpawnedActor* record;
+    FishingState* work;
+    s32           direction;
+    s32           speed;
+
+    record = g_SpawnedActors;
+    if (g_SpawnedActors[0].header.mode == 3) {
+        SELF(FishingState)->mode_index = 3;
+        SELF(FishingState)->sub_index  = 0;
+    } else {
+        if ((g_SpawnedActors[0].unk_14 == 0) && (g_PadStates[0].pressed & PADRdown) && (g_SpawnedActors[0].selection > 0x110000)) {
+            g_SpawnedActors[0].selection -= 0x4000;
+        }
+        work = SELF(FishingState);
+        if (work->saved_index == 0) {
+            if (work->counter_07 == 0) {
+                direction = g_PadStates[0].held & (PADLright | PADLleft);
+                if (direction != 0) {
+                    work->pos_x = direction;
+                    if (direction == PADLleft) {
+                        record->vx = -0x800;
+                    } else {
+                        record->vx = 0x800;
+                    }
+                    SELF(FishingState)->counter_07 = 1;
+                }
+            } else if (!(g_PadStates[0].held & work->pos_x) || ((record->pos.x.fixed + 0xFFF9FFFF) > 0xEFFFEU)) {
+                record->vx        = 0;
+                work->saved_index = 1;
+            }
+        }
+    }
+    Script_AnimStepLoop();
+}
+
+/* Reads the byte at offset 0x03 of the scratchpad work object
+ * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
+ * handler stored at that index in the D_801E2258 dispatch table. */
+
+MATCH void func_801DA8E8(void) {
+    Callback handler = D_801E2258[SELF(Actor)->unk_03];
+    handler();
+}
+
+/* Advances the AREA030 progress counters and clears the four settle
+ * flags before arming the area load step and stepping the work state. */
+MATCH void func_801DA92C(void) {
+    u8*           counter;
+    u8*           flags;
+    FishingState* state;
+    FishingState* work;
+    FishingState* tail;
+    s32           i;
+
+    i     = 3;
+    flags = &D_801E31E3;
+
+    counter                   = &g_SpawnedActors[1].header.step;
+    g_SpawnedActors[4].unk_06 = 1;
+    (*counter)++;
+    g_SpawnedActors[4].header.mode++;
+    SELF(FishingState)->cue_index = 1;
+
+    do {
+        *flags = 0;
+        i--;
+        flags--;
+    } while (i >= 0);
+
+    state             = SELF(FishingState);
+    state->counter_07 = 0;
+
+    work              = SELF(FishingState);
+    work->saved_index = 0;
+    Script_Request(3);
+
+    tail            = SELF(FishingState);
+    tail->sub_index = (tail->sub_index + 1);
+}
+
+/* Runs the area-030 actor's aim: picks the facing from the target
+ * record, moves the actor's aim box and keeps the follow distance in range. */
+MATCH void func_801DA9DC(void) {
+    s32           chance;
+    s32           capped;
+    Coord*        target;
+    SpawnedActor* actor;
+
+    if ((SELF(FishingState)->cue_index != 0) && (g_SpawnedActors[4].header.mode == 3)) {
+        SELF(FishingState)->cue_index = 0;
+        func_801DDE94(1);
+    }
+    if ((g_PadStates[0].pressed & PADRup) && (g_SpawnedActors[4].header.mode == 0)) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
+        SELF(FishingState)->sub_index++;
+        g_SpawnedActors[2].header.mode = 0;
+        g_SpawnedActors[0].header.mode = 0;
+        g_SpawnedActors[3].header.mode = 7;
+        return;
+    }
+    actor = g_SpawnedActors;
+    if (g_SpawnedActors[0].pos.y.fixed >= FISHING_CATCH_HEIGHT) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
+        g_SpawnedActors[2].header.mode = 0;
+        g_SpawnedActors[0].header.mode = 0;
+        SELF(FishingState)->mode_index = 1;
+        SELF(FishingState)->sub_index  = 0;
+        return;
+    }
+    if (Area_HeightSample(g_SpawnedActors[0].pos.x.fixed, g_SpawnedActors[0].pos.y.fixed) >= COORD_INT(g_SpawnedActors[0].pos.z)) {
+        chance = g_FishingLureRow->unk_11;
+        if ((RANDOM_MASK(0xF) < chance) && !(g_FrameCount & 0xF)) {
+            g_SpawnedActors[0].vx        = 0;
+            g_SpawnedActors[0].selection = 0;
+            g_SpawnedActors[0].unk_14    = 0;
+            if ((s32)g_AreaScrollTargetY < g_SpawnedActors[0].pos.y.fixed) {
+                g_AreaScrollTargetY = g_SpawnedActors[0].pos.y.fixed;
+            }
+            g_AreaCameraSpeed              = 0x10;
+            SELF(FishingState)->mode_index = 5;
+            SELF(FishingState)->sub_index  = 0;
+            return;
+        }
+        COORD_INT(actor->pos.z) = Area_HeightSample(actor->pos.x.fixed, actor->pos.y.fixed);
+    }
+    func_801DDEEC();
+    func_801DE018();
+    D_801E31FC = D_801E31F8;
+    if (actor->link == 0) {
+        if (g_PadStates[0].held & PADLleft) {
+            actor->vx        = -ONE;
+            actor->selection = ONE;
+            actor->unk_14    = g_FishingLureRow->unk_08;
+            D_801E31F8       = 1;
+            Script_Request(6);
+        } else if (g_PadStates[0].held & PADLright) {
+            actor->vx        = ONE;
+            actor->selection = ONE;
+            D_801E31F8       = 1;
+            actor->unk_14    = g_FishingLureRow->unk_08;
+            Script_Request(5);
+        } else if (g_PadStates[0].held & PADRdown) {
+            actor->vx = 0;
+            if (g_ScratchPad.cells.bytes[0] != 0) {
+                actor->selection = 0x2000;
+                D_801E31F8       = 2;
+                actor->unk_14    = g_FishingLureRow->unk_08;
+                Script_Request(4);
+            } else {
+                actor->selection = ONE;
+                D_801E31F8       = 1;
+                actor->unk_14    = g_FishingLureRow->unk_04;
+                Script_Request(3);
+            }
+        } else if (g_ScratchPad.cells.bytes[0] != 0) {
+            actor->vx        = 0;
+            actor->selection = ONE;
+            D_801E31F8       = 2;
+            actor->unk_14    = g_FishingLureRow->unk_08;
+            Script_Request(4);
+        } else {
+            actor->vx        = 0;
+            actor->selection = 0;
+            actor->unk_14    = g_FishingLureRow->unk_00;
+            D_801E31F8       = 0;
+            Script_Request(3);
+        }
+    }
+    func_801DDD4C();
+    g_AreaScrollTargetY = actor->pos.y.fixed;
+    if (actor->selection != 0) {
+        g_AreaCameraSpeed = actor->selection >> 8;
+    } else {
+        g_AreaCameraSpeed = 0x10;
+    }
+    target = &g_AreaScrollTargetCoordY;
+    if (target->fixed >= FISHING_CAMERA_Y_MIN) {
+        if (target->fixed <= FISHING_CAMERA_Y_MAX) {
+            capped = target->fixed;
+        } else {
+            capped = FISHING_CAMERA_Y_MAX;
+        }
+    } else {
+        capped = FISHING_CAMERA_Y_MIN;
+    }
+    target->fixed = capped;
+    if (((actor->pos.x.fixed <= TO_COORD(8)) && (actor->vx < 0)) || ((actor->pos.x.fixed > 0x11FFFF) && (actor->vx > 0))) {
+        actor->vx = 0;
+    }
+    if (actor->selection > 0) {
+        Script_AnimStepLoop();
+    }
+}
+
+/* When flag `g_AreaCameraMoving` is clear, arms the spin state: writes 0x40
+ * to halfword `g_AreaCameraSpeed` and 0x3C0000 to word `g_AreaScrollTargetY`, then increments
+ * byte 0x03 of the scratchpad work object. */
+MATCH void func_801DAE3C(void) {
+    if (g_AreaCameraMoving == 0) {
+        g_AreaCameraSpeed              = 0x40;
+        g_AreaScrollTargetCoordY.fixed = TO_COORD(60);
+        SELF(Actor)->unk_03 += 1;
+    }
+}
+
+/* When flag `g_AreaCameraMoving` and flag `D_80144125` are both clear,
+ * writes 1 to byte 0x02 and 0 to byte 0x03 of the scratchpad work object. */
+MATCH void func_801DAE84(void) {
+    if (g_AreaCameraMoving == 0 && g_SpawnedActors[3].header.mode == 0) {
+        SELF(FishingState)->mode_index = 1;
+        SELF(FishingState)->sub_index  = 0;
+    }
+}
+
+/* Reads the byte at offset 0x03 of the scratchpad work object
+ * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
+ * handler stored at that index in the g_FishingHookedStepRoutines dispatch table. */
+
+/* func_801DAED4 */
+MATCH void Fishing_HookedRun(void) {
+    Callback handler = g_FishingHookedStepRoutines[SELF(Actor)->unk_03];
+    handler();
+}
+
+/* Advances the AREA030 sub-state counter, seeds the battle
+ * parameters from the current slot, and enters the next mode. */
+MATCH void func_801DAF18(void) {
+    u8 counter;
+
+    g_SpawnedActors[4].unk_06      = 2;
+    counter                        = g_SpawnedActors[4].header.mode;
+    g_SpawnedActors[2].header.mode = 0;
+    g_SpawnedActors[4].header.mode = (counter + 1);
+
+    g_AreaScrollTargetCoordY.fixed = *(u32*)(D_801468C0 + g_FishingHookedFish * 152);
+    SND_StartDecrescendo(0, 0, 0x64, 8);
+    g_SpawnedActors[3].header.mode = 7;
+    SELF(FishingState)->sub_index += 1;
+}
+
+/* When the AREA030 state byte is 3, arms the alternate selection cue
+ * and advances the sub-state to 2, then runs the shared world update. */
+MATCH void func_801DAFBC(void) {
+    if (g_SpawnedActors[4].header.mode == 3) {
+        SND_SeqStop(0, 0);
+        SND_BGMPlay(0x29, 0x64, 8);
+        func_801DDE94(2);
+        g_SpawnedActors[5].header.mode += 1;
+        SELF(FishingState)->timer = 0;
+        SELF(FishingState)->sub_index += 1;
+    }
+    Script_AnimStepLoop();
+}
+
+/* Latches the rod row's +0x07 speed while the step timer counts down and its
+ * cursor return speed otherwise. */
+MATCH void func_801DB04C(void) {
+    if (SELF(FishingState)->timer != 0) {
+        D_801E31F8                   = 2;
+        g_SpawnedActors[5].selection = g_FishingRodRow->unk_07;
+    } else {
+        D_801E31F8                   = 1;
+        g_SpawnedActors[5].selection = g_FishingRodRow->cursor_return_speed;
+    }
+}
+
+/* Clears the AREA030 slot's timer word when the current sub-state's
+ * mask bit is set in the world state word, and fills it otherwise. */
+MATCH void func_801DB0AC(void) {
+    if ((g_FrameCount & (3 >> g_FishingRodRow->reel_cursor_size)) == 0) {
+        D_801468A4[g_FishingHookedFish].state = -1;
+    } else {
+        D_801468A4[g_FishingHookedFish].state = 0;
+    }
+}
+
+/* The world state word and the pad word share the PsyQ button bits:
+ * PADLleft|PADLdown is 0xC000, PADLup|PADLright is 0x3000 and PADRdown is
+ * 0x40. */
+
+/* D_80146889 and D_801468A4 are two views of the 0x98-byte world-state row
+ * table at 0x80146888, so both are stepped with the row size. */
+
+/* Updates the world panel's selection state from the pad and the
+ * world state word: it latches the new mode, steps the row timer, refreshes
+ * the slot timer word and counts the state changes. */
+/* func_801DB140 */
+MATCH void Fishing_HookedReel(void) {
+    FishingState* work;
+    u8*           counter;
+
+    D_801E31FC = D_801E31F8;
+    if (g_SpawnedActors[0].pos.y.fixed >= FISHING_CATCH_HEIGHT) {
+        D_80144199                                                      = 1;
+        D_8014419E                                                      = 4;
+        D_8014403D                                                      = 4;
+        D_80144125                                                      = 7;
+        g_SpawnedActors[0].header.mode                                  = 0;
+        D_8014420D                                                      = 0;
+        D_80146889[g_FishingHookedFish * sizeof(FishingSelectionState)] = 6;
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
+        SND_SeqStop(0, 1);
+        SND_BGMPlay(0x2A, 0x64, 8);
+        Script_Request(0xA);
+        SELF(FishingState)->sub_index = 3;
+        return;
+    }
+    if (g_PadStates[0].held & (PADLleft | PADLdown)) {
+        if (g_PadStates[0].pressed & (PADLleft | PADLdown)) {
+            D_801E31F8                = 2;
+            SELF(FishingState)->timer = 8;
+            D_8014421C                = g_FishingRodRow->cursor_left_speed;
+            Script_Request(8);
+            goto counted; /* the pad press counts as one state change */
+        }
+        work = SELF(FishingState);
+        if (work->timer != 0) {
+            work->timer -= 1;
+            Script_AnimStepLoop();
+        counted:
+            D_80144216 += 1;
+        } else {
+            D_8014421C = 0;
+            D_801E31F8 = 0;
+            Script_Request(7);
+        }
+        if (g_PadStates[0].pressed & PADRdown) {
+            D_801468A4[g_FishingHookedFish].state = (s8)(D_801468A4[g_FishingHookedFish].state - (g_FishingRodRow->reel_cursor_size + 2));
+            Script_Request(7);
+            func_801DB04C();
+            goto counted_again;
+        }
+        if (g_PadStates[0].held & PADRdown) {
+            func_801DB0AC();
+            func_801DB04C();
+            Script_AnimStepLoop();
+        counted_again:
+            counter = &D_80144216;
+            *counter += 1;
+        }
+    } else if (g_PadStates[0].held & (PADLup | PADLright)) {
+        s32* word = (s32*)((u8*)D_801468A4 + g_FishingHookedFish * sizeof(FishingSelectionState));
+
+        D_801E31F8 = 0;
+        D_8014421C = g_FishingRodRow->cursor_right_speed;
+        *word      = 0;
+        Script_Request(0);
+        D_80144216 -= 1;
+    } else if (g_PadStates[0].held & PADRdown) {
+        if (g_PadStates[0].pressed & PADRdown) {
+            D_801468A4[g_FishingHookedFish].state = (s8)(D_801468A4[g_FishingHookedFish].state - (g_FishingRodRow->reel_cursor_size + 2));
+        } else {
+            func_801DB0AC();
+        }
+        D_801E31F8 = 1;
+        D_8014421C = g_FishingRodRow->cursor_return_speed;
+        Script_Request(7);
+        Script_AnimStepLoop();
+        D_80144216 += 1;
+    } else {
+        D_801E31F8                            = 0;
+        D_8014421C                            = 0;
+        D_801468A4[g_FishingHookedFish].state = 0;
+        Script_Request(7);
+    }
+    func_801DDD4C();
+}
+
+/* On the final counter state raises the per-slot gauge to its limit
+ * and arms the panel cue, then refreshes the shared panel helper. */
+/* func_801DB554 */
+MATCH void Fishing_CatchRecord(void) {
+    FishingState* record;
+    u8            value;
+    u16           limit;
+
+    if (g_SpawnedActors[4].header.mode == 4) {
+        value = g_Actors[g_FishingHookedFish].unk_06;
+        limit = g_Actors[g_FishingHookedFish].roll_90;
+        if (g_FishingBestCatch[value] < limit) {
+            g_FishingBestCatch[value] = limit;
+            g_FishingNewRecord        = 1;
+        }
+
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+
+        record        = SELF(FishingState);
+        record->timer = 8;
+
+        record            = SELF(FishingState);
+        record->sub_index = (record->sub_index + 1);
+    }
+
+    Script_AnimStepLoop();
+}
+
+/* Decrements the scratchpad panel counter, shifts the panel by the
+ * counter's remaining pixels, and once the counter reaches zero queues cue
+ * 0x20B or 0x20C according to the current slot's stored type, reloads the
+ * counter to 4 and advances the panel state before the world step passes. */
+MATCH void func_801DB620(void) {
+    FishingState* record;
+    u8            slot;
+    u16           cue;
+
+    record        = SELF(FishingState);
+    record->timer = (record->timer - 1);
+    Fishing_DrawCatchBar((-(SELF(FishingState)->timer * TO_COORD(40)) >> 16), FISHING_CATCH_BAR_Y);
+    if (SELF(FishingState)->timer == 0) {
+        slot = g_Actors[g_FishingHookedFish].unk_06;
+        cue  = 0x20B;
+        if (D_801E2AD5[slot * 0x24] >= 2) {
+            cue = 0x20C;
+        }
+        SND_SEPlay(cue);
+        SELF(FishingState)->timer = 4;
+        record                    = SELF(FishingState);
+        record->sub_index         = (record->sub_index + 1);
+    }
+    Script_AnimStepLoop();
+    Fishing_DrawDimScreen();
+}
+
+/* Ticks the panel animation counter down, redraws the two panel
+ * rows, and advances the panel state once the counter reaches zero. */
+MATCH void func_801DB738(void) {
+    FishingState* record;
+
+    record        = SELF(FishingState);
+    record->timer = (record->timer - 1);
+    Fishing_DrawCatchBar(0, FISHING_CATCH_BAR_Y);
+
+    Fishing_DrawCatchIcon((SELF(FishingState)->timer * FISHING_CATCH_ICON_STEP) + FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, g_Actors[g_FishingHookedFish].unk_06);
+
+    record = SELF(FishingState);
+    if (record->timer == 0) {
+        record->timer     = 4;
+        record            = SELF(FishingState);
+        record->sub_index = (record->sub_index + 1);
+    }
+
+    Script_AnimStepLoop();
+    Fishing_DrawDimScreen();
+}
+
+/* Declared file-locally: this module's shared header omits the callees. */
+
+/* Counts the AREA030 prompt timer down while the slot row scrolls,
+ * then steps the work state once the timer expires and runs the shared tails. */
+MATCH void func_801DB808(void) {
+    s32 offset;
+
+    SELF(FishingState)->timer = (SELF(FishingState)->timer - 1);
+
+    Fishing_DrawCatchBar(0, FISHING_CATCH_BAR_Y);
+    Fishing_DrawCatchIcon(FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, g_Actors[g_FishingHookedFish].unk_06);
+
+    offset = g_FishingHookedFish * 0x98;
+    Fishing_DrawCatchRow(g_Actors[g_FishingHookedFish].unk_06, 0, SELF(FishingState)->timer);
+
+    if (SELF(FishingState)->timer == 0) {
+        SELF(FishingState)->sub_index = (SELF(FishingState)->sub_index + 1);
+    }
+    Script_AnimStepLoop();
+    Fishing_DrawDimScreen();
+}
+
+/* Declared file-locally: this module's shared header omits the callee. */
+
+/* Drives the AREA030 prompt row cursor from the pad pair and, when it
+ * reaches the slot's row limit, queues the confirm cue and advances the panel
+ * step. */
+MATCH void func_801DB8F0(void) {
+    s32 offset;
+
+    if ((g_PadStates[0].pressed & PADRdown) != 0) {
+        SELF(FishingState)->timer = g_Actors[g_FishingHookedFish].roll_90;
+    } else {
+        SELF(FishingState)->timer = (SELF(FishingState)->timer + 1);
+    }
+
+    Fishing_DrawCatchBar(0, FISHING_CATCH_BAR_Y);
+    Fishing_DrawCatchIcon(FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, g_Actors[g_FishingHookedFish].unk_06);
+
+    offset = g_FishingHookedFish * 0x98;
+    Fishing_DrawCatchRow(g_Actors[g_FishingHookedFish].unk_06, SELF(FishingState)->timer, 0);
+
+    if (SELF(FishingState)->timer == g_Actors[g_FishingHookedFish].roll_90) {
+        if (g_FishingNewRecord != 0) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 13));
+        }
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+        SELF(FishingState)->timer     = 4;
+        SELF(FishingState)->sub_index = (SELF(FishingState)->sub_index + 1);
+    }
+    Script_AnimStepLoop();
+    Fishing_DrawDimScreen();
+}
+
+/* Declared file-locally: this module's shared header omits the callee. */
+
+/* Scrolls the AREA030 prompt rows down with the timer and advances
+ * the panel step once the timer expires. */
+MATCH void func_801DBA94(void) {
+    FishingState* work;
+    FishingState* state;
+    s32           offset;
+
+    work        = SELF(FishingState);
+    work->timer = (work->timer - 1);
+
+    Fishing_DrawCatchBar(0, FISHING_CATCH_BAR_Y);
+    Fishing_DrawCatchIcon(FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, g_Actors[g_FishingHookedFish].unk_06);
+
+    offset = g_FishingHookedFish * 0x98;
+    Fishing_DrawCatchRow(D_8014688E[offset], D_80146918[offset], 0);
+    Fishing_DrawRank(FISHING_CATCH_RANK_X, SELF(FishingState)->timer * FISHING_CATCH_ROW_STEP + FISHING_CATCH_RANK_Y);
+    func_801E1C7C();
+
+    state = SELF(FishingState);
+    if (state->timer == 0) {
+        state->sub_index = (state->sub_index + 1);
+    }
+    Script_AnimStepLoop();
+    Fishing_DrawDimScreen();
+}
+
+/* Draws the catch page for pond slot g_FishingHookedFish (fish id and
+ * length) and, on a 0x50 pad press, resolves the catch: fish 0x16 sets
+ * message 1, a failed inventory add of item fish + 0x38 sets message 2,
+ * and a successful add jumps the state (unk_03) to 0xD; then queues cue
+ * 0x102 and advances the state. */
+/* func_801DBBAC */
+MATCH void Fishing_CatchPage(void) {
+    u16 fish;
+    s32 offset;
+
+    Fishing_DrawCatchBar(0, FISHING_CATCH_BAR_Y);
+    Fishing_DrawCatchIcon(FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, g_Actors[g_FishingHookedFish].unk_06);
+    offset = g_FishingHookedFish * 0x98;
+    Fishing_DrawCatchRow(g_Actors[g_FishingHookedFish].unk_06, D_80146918[offset], 0);
+    Fishing_DrawRank(FISHING_CATCH_RANK_X, FISHING_CATCH_RANK_Y);
+    func_801E1C7C();
+
+    if (g_PadStates[0].pressed & (PADRup | PADRdown)) {
+        g_FishingNewRecord              = 0;
+        SELF(FishingState)->saved_index = 0;
+        /* pond record +6 (fish id), read through the table base: the
+         * D_8014688E spelling lets gcc hold its address across the calls */
+        /* FAKE: retail reads g_Actors as u8[]. */
+        fish                            = ((u8*)g_Actors)[g_FishingHookedFish * 0x98 + 6];
+        if ((u8)fish == 0x16) {
+            SELF(FishingState)->timer       = 4;
+            SELF(FishingState)->saved_index = 1;
+        } else if (!(Item_Add(ITEM_CATEGORY_ITEM, (fish + ITEM_JELLYFISH) & BYTE_MASK, 1, 0) & BYTE_MASK)) {
+            SELF(FishingState)->timer       = 4;
+            SELF(FishingState)->saved_index = 2;
+        } else {
+            SELF(FishingState)->sub_index = 0xD;
+        }
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+        SELF(FishingState)->sub_index++;
+    }
+    Script_AnimStepLoop();
+    Fishing_DrawDimScreen();
+}
+
+/* Declared file-locally: this module's shared header omits the callee. */
+
+/* Draws the AREA030 prompt rows for the current slot and, at the end
+ * of the fade, retires or advances the sub-state selected by the work byte. */
+MATCH void func_801DBD6C(void) {
+    FishingState* work;
+    s32           offset;
+    u16           cue;
+    u8            state;
+
+    work        = SELF(FishingState);
+    work->timer = (work->timer - 1);
+
+    Fishing_DrawCatchBar(0, FISHING_CATCH_BAR_Y);
+    Fishing_DrawCatchIcon(FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, g_Actors[g_FishingHookedFish].unk_06);
+
+    offset = g_FishingHookedFish * 0x98;
+    Fishing_DrawCatchRow(g_Actors[g_FishingHookedFish].unk_06, D_80146918[offset], 0);
+    Fishing_DrawRank(FISHING_CATCH_RANK_X, FISHING_CATCH_RANK_Y);
+
+    work  = SELF(FishingState);
+    state = work->saved_index;
+    if (state == 1) {
+        cue = 0x43;
+        Fishing_DrawIconRow(8, work->timer * FISHING_CATCH_ROW_STEP + FISHING_CATCH_ROW_Y, cue);
+    } else if (state == 2) {
+        cue = 0x42;
+        Fishing_DrawIconRow(8, work->timer * FISHING_CATCH_ROW_STEP + FISHING_CATCH_ROW_Y, cue);
+    }
+
+    work = SELF(FishingState);
+    if (work->timer == 0) {
+        state = work->saved_index;
+        if (state == 1) {
+            work->cue_index = 0;
+            work            = SELF(FishingState);
+            work->sub_index = 0xC;
+        } else if (state == 2) {
+            work->sub_index = (work->sub_index + 1);
+        }
+    }
+    Script_AnimStepLoop();
+    Fishing_DrawDimScreen();
+}
+
+/* Declared file-locally: this module's shared header omits the callees. */
+
+/* Draws the AREA030 prompt rows for the current slot, arms the cursor
+ * and caption rows, and retires the panel when the confirm bits arrive. */
+MATCH void func_801DBEDC(void) {
+    s32 offset;
+
+    Fishing_DrawCatchBar(0, FISHING_CATCH_BAR_Y);
+    Fishing_DrawCatchIcon(FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, g_Actors[g_FishingHookedFish].unk_06);
+
+    offset = g_FishingHookedFish * 0x98;
+    Fishing_DrawCatchRow(g_Actors[g_FishingHookedFish].unk_06, D_80146918[offset], 0);
+    Fishing_DrawRank(FISHING_CATCH_RANK_X, FISHING_CATCH_RANK_Y);
+    Fishing_DrawIconRow(8, FISHING_CATCH_ROW_Y, 66);
+
+    if ((g_PadStates[0].pressed & (PADRup | PADRdown)) != 0) {
+        SELF(FishingState)->sub_index = 0xE;
+    }
+    Script_AnimStepLoop();
+    Fishing_DrawDimScreen();
+}
+
+/* Declared file-locally: this module's shared header omits the callee. */
+
+/* Draws the AREA030 prompt rows for the current slot, arms the cursor
+ * and caption rows and, on any pad input, retires the caret and advances the
+ * panel step. */
+MATCH void func_801DBFC8(void) {
+    FishingState* work;
+    s32           offset;
+
+    Fishing_DrawCatchBar(0, FISHING_CATCH_BAR_Y);
+    Fishing_DrawCatchIcon(FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, g_Actors[g_FishingHookedFish].unk_06);
+
+    offset = g_FishingHookedFish * 0x98;
+    Fishing_DrawCatchRow(g_Actors[g_FishingHookedFish].unk_06, D_80146918[offset], 0);
+    Fishing_DrawRank(FISHING_CATCH_RANK_X, FISHING_CATCH_RANK_Y);
+    Fishing_DrawIconRow(8, FISHING_CATCH_ROW_Y, 67);
+
+    if (g_PadStates[0].pressed != 0) {
+        SELF(FishingState)->cue_index = 0;
+        work                          = SELF(FishingState);
+        work->sub_index               = (work->sub_index + 1);
+    }
+    Script_AnimStepLoop();
+    Fishing_DrawDimScreen();
+}
+
+/* Declared file-locally: this module's shared header omits the callees. */
+
+/* Draws the AREA030 prompt rows for the current slot, queues the cue
+ * the pad pair selects, toggles the caret and advances the panel step, then
+ * places the caret row and runs the shared per-frame tails. */
+MATCH void func_801DC0CC(void) {
+    FishingState* work;
+    s32           offset;
+    u16           cue;
+
+    Fishing_DrawCatchBar(0, FISHING_CATCH_BAR_Y);
+    Fishing_DrawCatchIcon(FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, g_Actors[g_FishingHookedFish].unk_06);
+
+    offset = g_FishingHookedFish * 0x98;
+    Fishing_DrawCatchRow(g_Actors[g_FishingHookedFish].unk_06, D_80146918[offset], 0);
+    Fishing_DrawRank(FISHING_CATCH_RANK_X, FISHING_CATCH_RANK_Y);
+    Fishing_DrawIconRow(8, FISHING_CATCH_ROW_Y, 68);
+
+    if ((g_PadStates[0].pressed & (PADLup | PADLdown)) != 0) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
+        work            = SELF(FishingState);
+        work->cue_index = (work->cue_index ^ 0x1);
+    } else if ((g_PadStates[0].pressed & PADRdown) != 0) {
+        cue = 0x103;
+        SND_SEPlay(cue);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+        work            = SELF(FishingState);
+        work->sub_index = (work->sub_index + 1);
+    } else if ((g_PadStates[0].pressed & PADRup) != 0) {
+        cue             = 0x106;
+        work            = SELF(FishingState);
+        work->cue_index = 1;
+        SND_SEPlay(cue);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+        work            = SELF(FishingState);
+        work->sub_index = (work->sub_index + 1);
+    }
+    UI_CursorDraw(32, SELF(FishingState)->cue_index * 12 + 182, 0);
+    Script_AnimStepLoop();
+    Fishing_DrawDimScreen();
+}
+
+/* Panel page fields of the scratchpad work record. */
+#define FISHING_PAGE_STEP     (SELF(FishingState)->timer)
+#define FISHING_PAGE_CATEGORY (SELF(FishingState)->saved_index)
+#define FISHING_PAGE_FLAG     (SELF(FishingState)->cue_index)
+#define FISHING_SLOT_HANDLER  (SELF(FishingState)->mode_index)
+#define FISHING_PAGE_HANDLER  (SELF(FishingState)->sub_index)
+
+/* Advances the AREA030 selection page: slides the page counter,
+ * draws the page/selection rows for the current category entry, and on the
+ * fourth step resets the counter, registers the chosen entry with the page
+ * flags, and queues the 0x203 cue before the world step passes. */
+MATCH void func_801DC248(void) {
+    s32 offset;
+    u8* counter;
+
+    FISHING_PAGE_STEP += 1;
+    Fishing_DrawCatchBar((-(FISHING_PAGE_STEP * TO_COORD(80)) >> 16), FISHING_CATCH_BAR_Y);
+    Fishing_DrawCatchIcon((FISHING_PAGE_STEP * FISHING_CATCH_ICON_STEP) + FISHING_CATCH_ICON_X, FISHING_CATCH_ICON_Y, g_Actors[g_FishingHookedFish].unk_06);
+
+    offset = g_FishingHookedFish * 0x98;
+    Fishing_DrawCatchRow(g_Actors[g_FishingHookedFish].unk_06, D_80146918[offset], FISHING_PAGE_STEP);
+    Fishing_DrawRank(FISHING_CATCH_RANK_X, (FISHING_PAGE_STEP * FISHING_CATCH_ROW_STEP) + FISHING_CATCH_RANK_Y);
+
+    if (FISHING_PAGE_CATEGORY == 1) {
+        Fishing_DrawIconRow(8, (FISHING_PAGE_STEP * FISHING_CATCH_ROW_STEP) + FISHING_CATCH_ROW_Y, 68);
+    } else if (FISHING_PAGE_CATEGORY == 2) {
+        Fishing_DrawIconRow(8, (FISHING_PAGE_STEP * FISHING_CATCH_ROW_STEP) + FISHING_CATCH_ROW_Y, 66);
+    }
+
+    if (FISHING_PAGE_STEP == 4) {
+        FISHING_PAGE_STEP = 0;
+        if (FISHING_PAGE_CATEGORY == 1 && FISHING_PAGE_FLAG == 0) {
+            FISHING_SLOT_HANDLER = 0xB;
+            FISHING_PAGE_HANDLER = 0;
+        } else {
+            FISHING_SLOT_HANDLER = 1;
+            counter              = &g_SpawnedActors[1].header.mode;
+            FISHING_PAGE_HANDLER = 0;
+            *counter += 1;
+        }
+        SND_SeqStop(0, 1);
+        SND_BGMPlay(0x28, 0x64, 8);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
+    }
+    Script_AnimStepLoop();
+}
+
+/* Reads the byte at offset 0x03 of the scratchpad work object
+ * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
+ * handler stored at that index in the D_801E22A4 dispatch table. */
+
+MATCH void func_801DC474(void) {
+    Callback handler = D_801E22A4[SELF(Actor)->unk_03];
+    handler();
+}
+
+/* Submits the equipped lure to `Item_Remove` as mode 3; when it
+ * reports failure, clears the lure and its count. Always refreshes the
+ * state through `func_801DDDBC`. */
+MATCH void func_801DC4B8(void) {
+    u8* flags;
+
+    flags = &g_FishingEquipment.lure_id;
+    if (Item_Remove(ITEM_CATEGORY_ACCESSORY, *flags, 1, 0) == 0) {
+        *flags                        = 0;
+        g_FishingEquipment.lure_count = 0;
+    }
+    func_801DDDBC();
+}
+
+/* When the AREA030 state byte is 3, advances the sub-state and bumps
+ * the scratchpad step byte, then runs the shared world update. */
+MATCH void func_801DC514(void) {
+    if (g_SpawnedActors[4].header.mode == 3) {
+        func_801DDE94(3);
+        SELF(FishingState)->sub_index += 1;
+    }
+    Script_AnimStepLoop();
+}
+
+/* Gates the shared state mask 0x50 then refreshes display state. */
+
+MATCH void func_801DC568(void) {
+    func_801DDF7C(0x50);
+    Script_AnimStepLoop();
+}
+
+/* Reads the byte at offset 0x03 of the scratchpad work object
+ * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
+ * handler stored at that index in the D_801E22B0 dispatch table. */
+
+MATCH void func_801DC590(void) {
+    Callback handler = D_801E22B0[SELF(Actor)->unk_03];
+    handler();
+}
+
+MATCH void func_801DC5D4(void) {
+    WorldAdvanceFishingSubState(4);
+}
+
+/* Reads the byte at offset 0x03 of the scratchpad work object
+ * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
+ * handler stored at that index in the D_801E22BC dispatch table. */
+
+MATCH void func_801DC64C(void) {
+    Callback handler = D_801E22BC[SELF(Actor)->unk_03];
+    handler();
+}
+
+MATCH void func_801DC690(void) {
+    WorldAdvanceFishingSubState(5);
+}
+
+/* Reads the byte at offset 0x03 of the scratchpad work object
+ * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
+ * handler stored at that index in the D_801E22C8 dispatch table. */
+
+MATCH void func_801DC708(void) {
+    Callback handler = D_801E22C8[SELF(Actor)->unk_03];
+    handler();
+}
+
+/* Initializes the AREA030 field when the gate halfword is clear:
+ * sets the two world scale words, resets the object records, arms the field
+ * effect, and starts the matching field cue. */
+MATCH void func_801DC74C(void) {
+    if (WINDOW_EFFECT_IDLE()) {
+        SYS_ThreadWait(1);
+        g_AreaCamera.scroll_x.fixed = TO_COORD(15);
+        g_AreaCamera.scroll_y.fixed = TO_COORD(60);
+        Area_InitMapRenderer();
+        func_801E0A30();
+        UI_ModeSet(3);
+        if (g_Game.current->chr.character_id == CHAR_ID_RYU_YOUNG) {
+            Script_Begin(0xA, 2);
+        } else {
+            Script_Select(0xB);
+        }
+        SELF(FishingState)->sub_index = 1;
+    }
+}
+
+/* When halfword `g_UIWindowEffectBusy` is clear, initializes the scratchpad
+ * work object: byte 0x02 = 1, byte 0x03 = 0, byte 0x04 = 0. */
+MATCH void func_801DC7EC(void) {
+    if (WINDOW_EFFECT_IDLE()) {
+        SELF(FishingState)->mode_index = 1;
+        SELF(FishingState)->sub_index  = 0;
+        SELF(FishingState)->flag_04    = 0;
+    }
+}
+
+/* Calls `Fishing_DrawDimScreen`, then calls the handler stored at index
+ * byte 0x03 of the scratchpad work object in the D_801E22D0 dispatch table. */
+MATCH void func_801DC838(void) {
+    Callback handler;
+
+    Fishing_DrawDimScreen();
+    handler = D_801E22D0[SELF(Actor)->unk_03];
+    handler();
+}
+
+/* On the AREA030 entry frame (state byte 0) arms the opening cue,
+ * advances the world selector and clears the work object's step byte. */
+MATCH void func_801DC888(void) {
+    if (g_SpawnedActors[3].header.mode == 0) {
+        SND_StartDecrescendo(0, 0, 0x14, 0x10);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+        g_SpawnedActors[6].header.mode += 1;
+        SELF(FishingState)->cue_index = 0;
+        SELF(FishingState)->sub_index += 1;
+    }
+}
+
+/* Steps the fishing sub-index while slot 6's mode is 3. */
+MATCH void func_801DC904(void) {
+    if (g_SpawnedActors[6].header.mode == 3) {
+        SELF(FishingState)->sub_index++;
+    }
+}
+
+/* A three-row menu: left and right move the row, cancel and confirm set the menu state; at step 2 the row message and cursor. */
+MATCH void func_801DC93C(void) {
+    s32 pad;
+    u8  mode;
+
+    pad = INPUT_REPEATED(g_PadStates[0].pressed, (PADLright | PADLleft));
+    if (pad & PADLleft) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
+        if ((s8)--g_SpawnedActors[6].unk_06 < 0) {
+            g_SpawnedActors[6].unk_06 = 2;
+        }
+    } else if (pad & PADLright) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
+        if (++g_SpawnedActors[6].unk_06 >= 3) {
+            g_SpawnedActors[6].unk_06 = 0;
+        }
+    } else if (g_PadStates[0].pressed & g_InputMasks[FISHING_INPUT_CANCEL]) {
+        SND_SeqFadeIn(0, 0, 0x14, 0x10);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+        mode = g_SpawnedActors[6].header.mode;
+        if (mode == 3 || mode == 4) {
+            g_SpawnedActors[6].header.mode = 5;
+        } else if (mode == 8) {
+            g_SpawnedActors[6].header.mode = 0xB;
+        } else if (mode == 0xE) {
+            g_SpawnedActors[6].header.mode = 0xF;
+        }
+        g_SpawnedActors[6].link = 0;
+        SELF(Actor)->unk_03     = 4;
+    } else if (g_PadStates[0].pressed & g_InputMasks[FISHING_INPUT_CAST]) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
+        if (g_SpawnedActors[6].unk_06 == 0) {
+            if (g_SpawnedActors[6].header.mode == 8) {
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+                g_SpawnedActors[6].header.mode = 0xB;
+            } else if (g_SpawnedActors[6].header.mode == 0xE) {
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+                g_SpawnedActors[6].header.mode = 0xF;
+            }
+        } else if (g_SpawnedActors[6].unk_06 == 1) {
+            if (g_SpawnedActors[6].header.mode == 3 || g_SpawnedActors[6].header.mode == 4) {
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+                g_SpawnedActors[6].header.mode = 5;
+            } else if (g_SpawnedActors[6].header.mode == 0xE) {
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+                g_SpawnedActors[6].header.mode = 0xF;
+            }
+        } else {
+            if (g_SpawnedActors[6].header.mode == 3 || g_SpawnedActors[6].header.mode == 4) {
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+                g_SpawnedActors[6].header.mode = 5;
+            } else if (g_SpawnedActors[6].header.mode == 8) {
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+                g_SpawnedActors[6].header.mode = 0xB;
+            }
+        }
+        SELF(Actor)->unk_03++;
+    }
+    if (SELF(Actor)->unk_03 == 2) {
+        switch (g_SpawnedActors[6].unk_06 & 3) {
+            case 0:
+                UI_TextDraw(29, 20, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_EQUIP_ROD_LURE));
+                break;
+            case 1:
+                UI_TextDraw(29, 20, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MSG_DATA_TITLE));
+                break;
+            case 2:
+                UI_TextDraw(29, 20, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_HOW_TO_FISH));
+                break;
+        }
+        UI_CursorDraw((g_SpawnedActors[6].unk_06 * 48) + 88, 46U, 0);
+    }
+}
+
+/* Dispatches through the AREA030 state handler table selected by
+ * slot 6's state index byte. */
+MATCH void func_801DCC74(void) {
+    D_801E22E4[g_SpawnedActors[6].unk_06]();
+}
+
+/* Reads the byte at offset 0x04 of the scratchpad work object
+ * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
+ * handler stored at that index in the D_801E22F0 dispatch table. */
+
+MATCH void func_801DCCB0(void) {
+    Callback handler = D_801E22F0[SELF(Actor)->unk_04];
+    handler();
+}
+
+/* On the two gate states, clamps the shared selection byte and
+ * repositions the cursor, then queues the panel icon selected by the low bit. */
+MATCH void func_801DCCF4(void) {
+    FishingState* record;
+    s32           value;
+
+    if ((u8)(g_SpawnedActors[6].header.mode - 3) < 2) {
+        value                     = g_SpawnedActors[6].unk_07 & 0x7F;
+        g_SpawnedActors[6].unk_07 = value;
+        UI_CursorDraw(28, ((value << 4) + 88), 0);
+
+        record          = SELF(FishingState);
+        record->flag_04 = (record->flag_04 + 1);
+    }
+
+    if ((g_SpawnedActors[6].unk_07 & 0x1) == 0) {
+        UI_TextDraw(29, 20, 0, TEXT_LENGTH_MAX, (u8*)(MEM(u16, 0x800100A2u) + 0x80010000u));
+    } else {
+        UI_TextDraw(29, 20, 0, TEXT_LENGTH_MAX, (u8*)(MEM(u16, 0x800100A4u) + 0x80010000u));
+    }
+}
+
+/* Reacts to the pad repeat decode: closes or reopens the panel,
+ * advances the panel cursor through the scratchpad work record, and redraws the
+ * two panel lines with the selected record word and fishing-rod/lure id. */
+MATCH void func_801DCDB8(void) {
+    u16* pad_state;
+    u16  pad;
+    s32  input;
+    u16  value;
+
+    pad_state = &g_PadStates[0].pressed;
+    input     = INPUT_REPEATED(*pad_state, (PADLup | PADLdown));
+    pad       = *pad_state;
+
+    if (pad & g_InputMasks[FISHING_INPUT_CANCEL]) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+        D_801442AC = 0xFFFF;
+        g_SpawnedActors[6].unk_07 |= 0x80;
+        SELF(FishingState)->sub_index -= 1;
+        SELF(FishingState)->flag_04 = 0;
+        return;
+    }
+    if (pad & g_InputMasks[FISHING_INPUT_CAST]) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
+        g_SpawnedActors[6].unk_07 |= 2;
+        SELF(FishingState)->flag_04 += 1;
+    } else if (input & (PADLup | PADLdown)) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
+        g_SpawnedActors[6].unk_07 ^= 1;
+        g_SpawnedActors[6].header.mode ^= 7;
+        SELF(FishingState)->flag_04 -= 1;
+    }
+
+    if (!(g_SpawnedActors[6].unk_07 & 0x1)) {
+        UI_TextDraw(29, 20, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_EQUIP_ROD));
+    } else {
+        UI_TextDraw(29, 20, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_EQUIP_LURE));
+    }
+
+    if (!(g_SpawnedActors[6].unk_07 & 0x80)) {
+        if (!(g_SpawnedActors[6].unk_07 & 0x1)) {
+            value = g_FishingEquipment.rod_id;
+            value = (value != 0) ? value + 4 : 0xFFFF;
+        } else {
+            value = g_FishingEquipment.lure_id;
+            value = (value != 0) ? value + 4 : 0xFFFF;
+        }
+        D_801442AC = value;
+    }
+    UI_CursorDraw(28, (g_SpawnedActors[6].unk_07 & 0x1) * 16 + 88, 0);
+}
+
+/* One accessory slot of the slot list: the accessory id the row holds. */
+#define FISHING_ACCESSORY_SLOT(slot) (MEM_PTR(u8, (u8*)&g_WindowStyle + FISHING_ACCESSORY_SLOT_OFFSET)[(slot)])
+
+/* The rod and lure equip panels: the pad repeat walks the cursor row, the page
+ * keys step the lure page, and the pick button swaps the selected accessory with
+ * the equipped one through the item tables. */
+MATCH void func_801DCFD0(void) {
+    u16* pad_state;
+    s32  input;
+    s32  item;
+    s32  count;
+    s32  i;
+    u16  old;
+    u8   saved;
+
+    pad_state = &g_PadStates[0].pressed;
+    input     = INPUT_REPEATED(*pad_state, (PADLup | PADLdown));
+
+    if (*pad_state & g_InputMasks[FISHING_INPUT_CANCEL]) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+        g_SpawnedActors[6].unk_07 &= ~2;
+        SELF(FishingState)->flag_04 -= 1;
+        return;
+    }
+
+    if (!(g_SpawnedActors[6].unk_07 & 1)) {
+        UI_TextDraw(29, 20, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, 83));
+        if (*pad_state & g_InputMasks[FISHING_INPUT_CAST]) {
+            item = FISHING_ACCESSORY_SLOT(g_SpawnedActors[6].pos.x.part.integer);
+            if (g_Accessories[(u8)item].type == ITEM_TYPE_FISHING_ROD) {
+                saved = item;
+                Item_Remove(ITEM_CATEGORY_ACCESSORY, item, 1, 0);
+                if (g_FishingEquipment.rod_id != 0) {
+                    Item_Add(ITEM_CATEGORY_ACCESSORY, g_FishingEquipment.rod_id, 1, 0);
+                }
+                g_FishingEquipment.rod_id = saved;
+            }
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
+            g_SpawnedActors[6].unk_07 &= ~2;
+            SELF(FishingState)->flag_04 -= 1;
+            return;
+        }
+        if (input & PADLup) {
+            if (g_SpawnedActors[6].vx != 0) {
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
+                g_SpawnedActors[6].vx -= 1;
+            }
+        } else if (input & PADLdown) {
+            if (g_SpawnedActors[6].vx < g_SpawnedActors[6].counter_18 - 1) {
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
+                g_SpawnedActors[6].vx += 1;
+            }
+        }
+        item = FISHING_ACCESSORY_SLOT(g_SpawnedActors[6].pos.x.part.integer);
+        if (g_Accessories[(u8)item].type == ITEM_TYPE_FISHING_ROD) {
+            g_SpawnedActors[6].unk_2C = item + 4;
+        } else {
+            g_SpawnedActors[6].unk_2C = 0xFFFF;
+        }
+        UI_CursorDraw(0xA8, (u16)(g_SpawnedActors[6].vx * FISHING_ACCESSORY_ROW_HEIGHT + 0x5A), 0);
+        return;
+    }
+
+    UI_TextDraw(29, 20, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, 84));
+    if (g_SpawnedActors[6].unk_0A == 0) {
+        if (*pad_state & g_InputMasks[FISHING_INPUT_CAST]) {
+            item = FISHING_ACCESSORY_SLOT(g_SpawnedActors[6].pos.y.part.integer);
+            if (g_Accessories[(u8)item].type == ITEM_TYPE_FISHING_LURE) {
+                if (g_FishingEquipment.lure_id != (u8)item) {
+                    saved = item;
+                    Item_Remove(ITEM_CATEGORY_ACCESSORY, item, 1, 0);
+                    if (g_FishingEquipment.lure_id != 0) {
+                        Item_Add(ITEM_CATEGORY_ACCESSORY, g_FishingEquipment.lure_id, 1, 0);
+                    }
+                    g_FishingEquipment.lure_id    = saved;
+                    g_FishingEquipment.lure_count = 1;
+                    for (i = 0, count = 0; i < FISHING_ACCESSORY_SLOT_COUNT; i++) {
+                        if (g_Accessories[FISHING_ACCESSORY_SLOT(i)].type == ITEM_TYPE_FISHING_LURE) {
+                            count++;
+                        }
+                    }
+                    if (g_SpawnedActors[6].counter_1C >= count) {
+                        if (g_SpawnedActors[6].pos.y.part.fraction != 0 && count - 9 < g_SpawnedActors[6].pos.y.part.fraction) {
+                            g_SpawnedActors[6].pos.y.part.fraction -= 1;
+                        }
+                    }
+                }
+            }
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
+            g_SpawnedActors[6].unk_07 &= ~2;
+            SELF(FishingState)->flag_04 -= 1;
+            return;
+        }
+        if (input & PADLup) {
+            if (g_SpawnedActors[6].selection == 0) {
+                if (g_SpawnedActors[6].pos.y.part.fraction != 0) {
+                    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
+                    g_SpawnedActors[6].unk_08 = 4;
+                    g_SpawnedActors[6].unk_0A = 3;
+                    g_SpawnedActors[6].pos.y.part.fraction -= 1;
+                }
+            } else {
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
+                g_SpawnedActors[6].selection -= 1;
+            }
+        } else if (input & PADLdown) {
+            if (g_SpawnedActors[6].selection == 8) {
+                if (g_SpawnedActors[6].pos.y.part.fraction + 8 < g_SpawnedActors[6].counter_1C) {
+                    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
+                    g_SpawnedActors[6].unk_08 = 0;
+                    g_SpawnedActors[6].unk_0A = 3;
+                    g_SpawnedActors[6].pos.y.part.fraction += 1;
+                }
+            } else if (g_SpawnedActors[6].selection < g_SpawnedActors[6].counter_1C) {
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
+                g_SpawnedActors[6].selection += 1;
+            }
+        } else if (*pad_state & PADL1) {
+            old                                    = g_SpawnedActors[6].pos.y.part.fraction;
+            g_SpawnedActors[6].pos.y.part.fraction = old - 9;
+            if ((s16)g_SpawnedActors[6].pos.y.part.fraction >= 0) {
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
+            } else {
+                g_SpawnedActors[6].pos.y.part.fraction = 0;
+                if (old != 0) {
+                    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
+                } else if (g_SpawnedActors[6].selection != 0) {
+                    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
+                    g_SpawnedActors[6].selection = 0;
+                }
+            }
+        } else if (*pad_state & PADR1) {
+            if (g_SpawnedActors[6].counter_1C >= 9) {
+                old                                    = g_SpawnedActors[6].pos.y.part.fraction;
+                g_SpawnedActors[6].pos.y.part.fraction = old + 9;
+                if (g_SpawnedActors[6].pos.y.part.fraction + 8 < g_SpawnedActors[6].counter_1C) {
+                    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
+                } else {
+                    g_SpawnedActors[6].pos.y.part.fraction = g_SpawnedActors[6].counter_1C - 8;
+                    if (g_SpawnedActors[6].pos.y.part.fraction == old) {
+                        if (g_SpawnedActors[6].selection < 8) {
+                            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
+                            g_SpawnedActors[6].selection = 8;
+                        }
+                    } else {
+                        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
+                    }
+                }
+            } else if (g_SpawnedActors[6].selection < g_SpawnedActors[6].counter_1C) {
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
+                g_SpawnedActors[6].selection = g_SpawnedActors[6].counter_1C;
+            }
+        }
+    }
+
+    item = FISHING_ACCESSORY_SLOT(g_SpawnedActors[6].pos.y.part.integer);
+    if (g_Accessories[(u8)item].type == ITEM_TYPE_FISHING_LURE) {
+        g_SpawnedActors[6].unk_2C = item + 4;
+    } else {
+        g_SpawnedActors[6].unk_2C = 0xFFFF;
+    }
+    UI_CursorDraw(0xA8, (u16)(g_SpawnedActors[6].selection * FISHING_ACCESSORY_ROW_HEIGHT + 0x5A), 0);
+}
+
+/* Draws the AREA030 prompt row, then steps the panel cursor from the
+ * pad pair: right/left wrap the entry index and move the caret, confirm queues
+ * the accept cue and steps the panel state back. */
+MATCH void func_801DD664(void) {
+    u8* panel;
+    u16 index;
+
+    UI_TextDraw(29, 20, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MSG_DATA_PAGE_HINT));
+
+    panel = &g_SpawnedActors[6].header.mode;
+    if (*panel != 8) {
+        return;
+    }
+
+    if ((g_PadStates[0].pressed & PADLright) != 0) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+        index                                  = D_801442BE + 1;
+        g_SpawnedActors[6].pos.z.part.fraction = index;
+        if ((index & HALF_MASK) >= 0x17) {
+            g_SpawnedActors[6].pos.z.part.fraction = 0;
+        }
+        g_SpawnedActors[6].unk_08 = 0;
+        *panel                    = (*panel + 1);
+        return;
+    }
+
+    if ((g_PadStates[0].pressed & PADLleft) != 0) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+        index                                  = D_801442BE - 1;
+        g_SpawnedActors[6].pos.z.part.fraction = index;
+        if ((s16)index < 0) {
+            g_SpawnedActors[6].pos.z.part.fraction = 0x16;
+        }
+        g_SpawnedActors[6].unk_08 = 1;
+        *panel                    = (*panel + 1);
+        return;
+    }
+
+    if ((g_PadStates[0].pressed & g_InputMasks[FISHING_INPUT_CANCEL]) != 0) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+        SELF(FishingState)->flag_04   = 0;
+        SELF(FishingState)->sub_index = (SELF(FishingState)->sub_index - 1);
+    }
+}
+
+/* Draws the AREA030 panel row, then moves the panel state when the
+ * prompt page and frame state allow it: the accept cue steps the caret back,
+ * right/left step the selected index with wraparound. */
+MATCH void func_801DD7CC(void) {
+    UI_TextDraw(29, 20, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_HOW_TO_PAGE_HINT));
+    if ((g_SpawnedActors[6].header.mode == 0xE) && (g_SpawnedActors[6].unk_08 == 0)) {
+        if (g_PadStates[0].pressed & g_InputMasks[FISHING_INPUT_CANCEL]) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+            SELF(FishingState)->flag_04   = 0;
+            SELF(FishingState)->sub_index = (SELF(FishingState)->sub_index - 1);
+            return;
+        }
+        if (g_PadStates[0].pressed & PADLdown) {
+            g_SpawnedActors[6].unk_08              = 0xFF;
+            g_SpawnedActors[6].pos.z.part.fraction = g_SpawnedActors[6].pos.z.part.fraction + 1;
+            if ((g_SpawnedActors[6].pos.z.part.fraction & HALF_MASK) >= 6U) {
+                g_SpawnedActors[6].pos.z.part.fraction = 0;
+            }
+        } else if (g_PadStates[0].pressed & PADLup) {
+            g_SpawnedActors[6].unk_08              = 1;
+            g_SpawnedActors[6].pos.z.part.fraction = g_SpawnedActors[6].pos.z.part.fraction - 1;
+            if ((s16)g_SpawnedActors[6].pos.z.part.fraction < 0) {
+                g_SpawnedActors[6].pos.z.part.fraction = 5;
+            }
+        }
+    }
+}
+
+/* When slot 6's mode is clear, increments slot 1's mode,
+ * writes 1 to byte 0x02 and 0 to byte 0x03 of the scratchpad work object. */
+MATCH void func_801DD90C(void) {
+    if (g_SpawnedActors[6].header.mode == 0) {
+        g_SpawnedActors[1].header.mode += 1;
+        SELF(FishingState)->mode_index = 1;
+        SELF(FishingState)->sub_index  = 0;
+    }
+}
+
+/* Reads the byte at offset 0x03 of the scratchpad work object
+ * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
+ * handler stored at that index in the D_801E22FC dispatch table. */
+MATCH void func_801DD95C(void) {
+    Callback handler;
+
+    handler = D_801E22FC[SELF(Actor)->unk_03];
+    handler();
+}
+
+/* Draw the fishing depth gauge. */
+MATCH void func_801DD9A0(void) {
+    SVECTOR  pos;
+    s16      sxy[4];
+    long     depth;
+    long     flag;
+    long*    flag_out;
+    long*    depth_out;
+    long*    sxy_out;
+    s32      y;
+    s32      line_offset;
+    s32      i;
+    s32      gray;
+    LINE_F2* line;
+
+    if (g_AreaCameraMoving == 0) {
+        if (((PADRup & g_PadStates[0].held) || (g_AreaScrollTargetCoordY.fixed == TO_COORD(21))) && (g_SpawnedActors[3].header.mode == 0)) {
+            g_AreaCameraSpeed              = 0x40;
+            g_AreaScrollTargetCoordY.fixed = TO_COORD(60);
+            SELF(FishingState)->sub_index  = 1;
+        } else {
+            g_AreaCameraSpeed = 0x20;
+            g_AreaScrollTargetCoordY.fixed -= COORD_HALF;
+        }
+    }
+    i = 1;
+    if (0x4 & g_FrameCount) {
+        sxy_out     = (long*)sxy;
+        depth_out   = &depth;
+        flag_out    = &flag;
+        gray        = 0x80;
+        line_offset = TO_COORD(10);
+        do {
+            line = (LINE_F2*)g_GfxPrimCursor;
+            i += 1;
+            SetLineF2(line);
+            pos.vx = -0x4000;
+            y      = ((TO_COORD(62) - line_offset) >> 9) - 0x4000;
+            pos.vy = y;
+            pos.vz = 0;
+            RotTransPers(&pos, sxy_out, depth_out, flag_out);
+            setXY0(line, sxy[0], sxy[1]);
+            setVector(&pos, -0x3100, y, 0);
+            RotTransPers(&pos, sxy_out, depth_out, flag_out);
+            line->x1 = sxy[0];
+            line->y1 = sxy[1];
+            setRGB0(line, gray, gray, gray);
+            GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(LINE_F2));
+            line_offset += TO_COORD(10);
+        } while (i < 6);
+    }
+}
+
+/* When flag `g_AreaCameraMoving` is clear, increments counter `D_8014403D`
+ * and arms the scratchpad work object: byte 0x02 = 1, byte 0x03 = 0. */
+MATCH void func_801DDB74(void) {
+    u8* counter;
+
+    if (g_AreaCameraMoving == 0) {
+        counter = &g_SpawnedActors[1].header.mode;
+        *counter += 1;
+        SELF(FishingState)->mode_index = 1;
+        SELF(FishingState)->sub_index  = 0;
+    }
+}
+
+/* Reads the byte at offset 0x03 of the scratchpad work object
+ * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
+ * handler stored at that index in the D_801E2304 dispatch table. */
+MATCH void func_801DDBC8(void) {
+    Callback handler;
+
+    handler = D_801E2304[SELF(Actor)->unk_03];
+    handler();
+}
+
+/* When flag `D_80144125` is clear, calls `UI_ModeSet` with 0 and
+ * increments byte 0x03 of the scratchpad work object. */
+MATCH void func_801DDC0C(void) {
+    if (g_SpawnedActors[3].header.mode == 0) {
+        UI_ModeSet(0);
+        SELF(Actor)->unk_03 += 1;
+    }
+}
+
+/* When the state halfword is clear, clears the four companion
+ * overlay flags and the mode byte, arms the state halfword with 3, then
+ * advances byte 0x03 of the scratchpad work object. */
+MATCH void func_801DDC54(void) {
+    FishingState* spad;
+
+    if (WINDOW_EFFECT_IDLE()) {
+        spad                = SELF(FishingState);
+        s_ShopMode          = 0;
+        D_800F724D          = 0;
+        D_800F724E          = 0;
+        D_800F724F          = 0;
+        g_AreaDrawFlags     = 0;
+        g_GameEntrySubstate = 3;
+        spad->sub_index     = (spad->sub_index + 1u);
+    }
+}
+
+/* Dispatches local-mode 1 update, writes 31 to the AREA030
+ * flag at `0x8014832E`, then increments byte `3` of the buffer referenced by
+ * the scratch-pad pointer cell at `0x1F800044`. */
+MATCH void func_801DDCB8(void) {
+    UI_ModeSet(1);
+    g_AreaDrawFlags     = AREA_DRAW_SORTED_RECORDS | 0x2 | AREA_DRAW_CELL_LAYERS | AREA_DRAW_APPEND_ACTOR_PRIMITIVES | AREA_DRAW_APPEND_AREA_PRIMITIVES;
+    SELF(Actor)->unk_03 = (SELF(Actor)->unk_03 + 1u);
+}
+
+/* When halfword `g_UIWindowEffectBusy` is clear, increments byte `D_8014403D`
+ * and arms the scratchpad work object: byte 0x02 = 1, byte 0x03 = 0. */
+MATCH void func_801DDCF8(void) {
+    u8* counter;
+
+    if (WINDOW_EFFECT_IDLE()) {
+        counter = &g_SpawnedActors[1].header.mode;
+        *counter += 1;
+        SELF(FishingState)->mode_index = 1;
+        SELF(FishingState)->sub_index  = 0;
+    }
+}
+
+/* Queues a mode-specific cue when the current local mode changed. */
+MATCH void func_801DDD4C(void) {
+    if (D_801E31F8 != D_801E31FC) {
+        switch (D_801E31F8) {
+            case 0:
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
+                break;
+            case 1:
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
+                break;
+            case 2:
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
+                break;
+        }
+    }
+}
+
+/* Starts the AREA030 leave transition: selects the destination
+ * palette, sets the state bytes, advances the sub-state and the scratchpad step
+ * byte, then runs the shared world update. */
+MATCH void func_801DDDBC(void) {
+    Script_Request(9);
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
+    g_SpawnedActors[3].header.mode = 7;
+    g_SpawnedActors[4].unk_06      = 3;
+    g_SpawnedActors[4].header.mode += 1;
+    SELF(FishingState)->sub_index += 1;
+    Script_AnimStepLoop();
+}
+
+/* Points the two character record cursors at the selected table rows
+ * (20-byte and 10-byte strides) when their selector bytes are set. */
+/* func_801DDE2C */
+MATCH void Fishing_SelectGear(void) {
+    if (g_FishingEquipment.lure_id != 0) {
+        g_FishingLureRow = (FishingTarget*)(D_801E2720 + g_FishingEquipment.lure_id * sizeof(FishingTarget));
+    }
+    if (g_FishingEquipment.rod_id != 0) {
+        g_FishingRodRow = (FishingRod*)(D_801E2748 + g_FishingEquipment.rod_id * sizeof(FishingRod));
+    }
+}
+
+/* INFERRED: D_8014412A and D_8014412B are spimdisasm-inferred labels for the
+ * bytes stored at 0x8014412A and 0x8014412B, seen only as sb targets here;
+ * promote once a second accessor or a map entry confirms the width and role. */
+
+/* Latches the request byte, and when the area state byte holds 4,
+ * 6, or 0, flags the transition byte and advances the state byte by one. */
+MATCH void func_801DDE94(s8 request) {
+    u8* counter;
+    u8  state;
+    s8  saved;
+
+    saved = request;
+    state = g_SpawnedActors[3].header.mode;
+    if ((state == 4) || (state == 6) || (state == 0)) {
+        counter                   = &g_SpawnedActors[3].header.mode;
+        g_SpawnedActors[3].unk_07 = 1;
+        *counter += 1;
+    }
+    g_SpawnedActors[3].unk_06 = saved;
+}
+
+#define WORLD00_FISHING_DRAW_ENABLE SP_REF(u8, 0u)
+
+/* Holds the AREA030 fade flag: a pad-1 input bit forces the flag on
+ * and refills the fade counter, otherwise a pad-2 bit drains the counter and
+ * keeps the flag on until it reaches zero. */
+MATCH void func_801DDEEC(void) {
+    FishingState* record;
+
+    if (g_PadStates[0].pressed & PADLdown) {
+        record                      = SELF(FishingState);
+        WORLD00_FISHING_DRAW_ENABLE = 1;
+        record->step_index          = 8;
+    } else if (g_PadStates[0].held & PADLdown) {
+        record = SELF(FishingState);
+        if (record->step_index != 0) {
+            record->step_index -= 1;
+            WORLD00_FISHING_DRAW_ENABLE = 1;
+        } else {
+            WORLD00_FISHING_DRAW_ENABLE = 0;
+        }
+    } else {
+        WORLD00_FISHING_DRAW_ENABLE = 0;
+    }
+}
+
+/* Returns 1 and arms the scratchpad work object (byte 0x02 = 8,
+ * byte 0x03 = 0) after entering local mode 2 when mask `request` intersects the
+ * state halfword `g_PadStates[0].pressed`; returns 0 otherwise. */
+MATCH s32 func_801DDF7C(u16 request) {
+    if ((g_PadStates[0].pressed & request) != 0) {
+        UI_ModeSet(2);
+        SELF(FishingState)->mode_index = 8;
+        SELF(FishingState)->sub_index  = 0;
+        return 1;
+    }
+    return 0;
+}
+
+/* Snapshots flag byte `D_801E31F0` into `D_801E31F4`, then sets
+ * `D_801E31F0` from mask 0xE040 on halfword `g_PadStates[0].pressed`: 1 when any masked
+ * bit is set, 0 otherwise. */
+MATCH void func_801DDFD4(void) {
+    D_801E31F4 = D_801E31F0;
+    if ((g_PadStates[0].pressed & (PADRdown | PADLright | PADLdown | PADLleft)) != 0) {
+        D_801E31F0 = 1;
+    } else {
+        D_801E31F0 = 0;
+    }
+}
+
+/* Advances the four AREA030 label slots for one frame.  Each slot
+ * reloads its row byte and the masked byte its row selects in the slot table;
+ * a live row first decrements its dwell counter, then a per-slot mode is chosen
+ * from the refresh flag and that counter.  A retiring slot folds its signed
+ * growth byte plus the character's height into the shared bar value once the
+ * sum reaches the bar limit (also refreshing the bar's clear value), a growing
+ * slot advances its row byte and reloads a 12-frame dwell, and any other slot
+ * clears both of its bytes.
+ *
+ * Row bytes and dwell counters live in the byte planes at 0x801E31E0 and
+ * 0x801E31E4 (four slots each, one byte per slot); the slot table at 0x801E28F4
+ * has 8-byte entries whose leading word points at the row's byte string, and
+ * the signed growth byte shared with that stride lives at 0x801E28F8. */
+MATCH void func_801DE018(void) {
+    s32 i;
+    s32 mode;
+    u8  v;
+    u8  m;
+    s8  grow;
+    s8  limit;
+    s8  span;
+
+    func_801DDFD4();
+    for (i = 0; i < 4; i++) {
+        v    = D_801E31E0[i];
+        m    = (*(u8*)(*(u8**)(D_801E28F4 + i * 8) + v) & 0x7F);
+        mode = 0;
+        if (v != 0) {
+            D_801E31E4[i] = (D_801E31E4[i] - 1);
+        }
+        if (D_801E31F0 == 1) {
+            if (D_801E31E0[i] != 0) {
+                if (D_801E31E4[i] < 4) {
+                    mode = (m == 1) ? 1 : 2;
+                } else {
+                    mode = 2;
+                }
+            } else {
+                mode = 1;
+            }
+        } else if (D_801E31F0 == 0 && D_801E31E4[i] == 0) {
+            mode = 2;
+            if (m == 0) {
+                mode = 1;
+            }
+        }
+        if (mode == 1) {
+            v = D_801E31E0[i];
+            if ((*(u8*)(*(u8**)(D_801E28F4 + i * 8) + v) & 0x80) != 0) {
+                grow  = D_801E28F8[i * 8];
+                limit = g_SpawnedActors[0].unk_07;
+                span  = g_FishingLureRow->unk_0F;
+                if (grow + span >= limit) {
+                    g_SpawnedActors[0].unk_07 = (grow + span);
+                    g_SpawnedActors[0].unk_0A = g_FishingLureRow->unk_10;
+                }
+                D_801E31E0[i] = 0;
+                D_801E31E4[i] = 0;
+            } else {
+                D_801E31E0[i] = (v + 1);
+                D_801E31E4[i] = 0xC;
+            }
+        } else if (mode == 2) {
+            D_801E31E4[i] = 0;
+            D_801E31E0[i] = 0;
+        }
+    }
+}
+
+/* The spawn type and limit byte of each 0x24-byte species row, and the spawn counts. The type byte
+ * is the byte after D_801E2AD5; the header gives it no symbol. */
+#define FISH_TYPES            (D_801E2AD5 + 1)
+#define LIMIT_TABLE           D_801E2AD7
+#define COUNT_TABLE           ((u8*)g_FishingSpawnCounts)
+
+/* The spawn column count, the type row stride and the state row stride. */
+#define FISHING_SPAWN_COLUMNS 0x17
+#define FISHING_TYPE_STRIDE   0x24
+#define FISHING_ROW_STRIDE    0x98
+
+/* Fields of the row published through g_CurrentActor. */
+#define ROW_ROLL              FISHING_ROW->roll_90
+#define ROW_VALUE             FISHING_ROW->ext.fishing.stamina_max
+#define ROW_VALUE2            FISHING_ROW->ext.fishing.stamina
+
+/* Spawns the area-030 state rows for the active spawn columns, rolling and clamping each row's hit value into
+ * the type table words. */
+/* func_801DE1C0 */
+#ifdef NON_MATCHING
+NON_MATCHING void Fishing_SpawnFish(void) {
+    s32    column;
+    s32    row_index;
+    s32    count;
+    s32    row_offset;
+    s32    walk;
+    u32    roll;
+    u32    masked;
+    Actor* fish;
+    Actor* task;
+    u8     limit;
+    u8     type;
+
+    column    = 0;
+    row_index = 0;
+next_column:
+    count = COUNT_TABLE[g_GameEntryFacing * FISHING_SPAWN_COLUMNS + column];
+    if (count > 0) {
+        row_offset = row_index * FISHING_ROW_STRIDE;
+    next_fish:
+        SELF_SET((u8*)g_Actors + row_offset);
+        g_CurrentActor       = (Actor*)((u8*)g_Actors + row_offset);
+        *(u8*)g_CurrentActor = 0x21;
+        SELF(Actor)->unk_05  = row_index;
+        SELF(Actor)->unk_06  = column;
+        FISHING_ROW->roll_90 = RANDOM_MASK(BYTE_MASK);
+        fish                 = FISHING_ROW;
+        task                 = SELF(Actor);
+    retry:
+        roll   = fish->roll_90;
+        limit  = LIMIT_TABLE[task->unk_06 * FISHING_TYPE_STRIDE];
+        masked = roll & 0xFFFF;
+        if (limit < masked) {
+            fish->roll_90 = roll - (limit >> 1);
+            goto retry;
+        }
+        masked        = (masked < (limit >> 1)) ? (limit >> 1) : roll;
+        fish->roll_90 = masked;
+        ROW_VALUE     = FISH_TYPES[SELF(Actor)->unk_06 * FISHING_TYPE_STRIDE] * (ROW_ROLL * 10 / LIMIT_TABLE[SELF(Actor)->unk_06 * FISHING_TYPE_STRIDE]) / 10;
+        ROW_VALUE2    = ROW_VALUE;
+        type          = SELF(Actor)->unk_06;
+        if (type != 0x15 && ROW_ROLL == LIMIT_TABLE[type * FISHING_TYPE_STRIDE]) {
+            limit = LIMIT_TABLE[type * FISHING_TYPE_STRIDE];
+            for (walk = 0; walk <= (u8)(limit / 10); walk++) {
+                if (!RANDOM_MASK(1)) {
+                    break;
+                }
+                ROW_ROLL++;
+            }
+        }
+        SELF(Actor)->header.mode = 0;
+        ACTOR_CLEAR_STEP();
+        row_offset += FISHING_ROW_STRIDE;
+        SELF(Actor)->unk_03 = 0;
+        row_index++;
+        SELF(Actor)->unk_04 = 0;
+        count--;
+        SELF(Actor)->tint.bytes.flags = 0;
+        if (count > 0) {
+            goto next_fish;
+        }
+    }
+    column++;
+    if (column < FISHING_SPAWN_COLUMNS) {
+        goto next_column;
+    }
+}
+#else
+INCLUDE_ASM(Fishing_SpawnFish);
+#endif
+
+/* Walks the 30 state records (stride 0x98) at g_Actors; for every
+ * live record it publishes the record pointer to the scratch work slot
+ * g_Self and to g_CurrentActor, dispatches through the handler table
+ * g_FishingFishStepRoutines with the record's type byte, then rebuilds the record's blend byte
+ * 0x5D from flag 0x20 and the signed halfword 0x3E and copies it to 0x5E and
+ * 0x5F. */
+/* func_801DE4AC */
+MATCH void Fishing_UpdateFish(void) {
+    void (**table)(void);
+    s32 i;
+    s32 off;
+    s32 base;
+
+    i     = 0;
+    table = g_FishingFishStepRoutines;
+    base  = -0x40;
+    off   = 0;
+    for (; i < 30; i++, off += 0x98) {
+        FishingState* record;
+        u8*           cur;
+
+        /* FAKE: retail reads g_Actors as u8[]. */
+        if (((u8*)g_Actors)[off] == 0) {
+            continue;
+        }
+
+        /* FAKE: retail reads g_Actors as u8[]. */
+        cur            = &((u8*)g_Actors)[off];
+        g_Self         = cur;
+        g_CurrentActor = cur;
+        table[cur[1]]();
+
+        record = SELF(FishingState);
+        if ((record->flags & ACTOR_FLAG_SEMI_TRANSPARENT) != 0) {
+            s16 value = record->bounce.half.key;
+
+            if (value > 0) {
+                record->tint.r = base;
+            } else if (value < -0x200) {
+                record->tint.r = 0;
+            } else {
+                record->tint.r = base - value / 8;
+            }
+        } else {
+            record->tint.r = 0;
+        }
+
+        SELF(FishingState)->tint.g = SELF(FishingState)->tint.r;
+        SELF(FishingState)->tint.b = SELF(FishingState)->tint.r;
+    }
+}
+
+/* Picks the spawn row, randomises the work record's facing and position from its cue row and the
+ * play clock, then bumps the step counter. */
+MATCH void Fishing_FishAppear(void) {
+    s16 limit;
+    s32 coord;
+
+    Area_SceneSelectRecord(FISHING_ENTRY(SELF(FishingState)->cue_index)->scene_id);
+    SELF(FishingState)->active_flags = 0;
+    SELF(FishingState)->counter_48   = 2;
+    SELF(FishingState)->state_29     = 5;
+    SELF(FishingState)->timer        = 0;
+    SELF(FishingState)->saved_index  = 0;
+    FISHING_ROW->fish_row            = (u8)RANDOM_MASK(3);
+    if ((u32)FISHING_ROW->fish_row < (u32)D_801E2AD2[SELF(FishingState)->cue_index * sizeof(FishingSceneCue)]) {
+        FISHING_ROW->fish_row = D_801E2AD2[SELF(FishingState)->cue_index * sizeof(FishingSceneCue)];
+    }
+    FISHING_ROW->fish_row &= 3;
+    coord                             = TO_COORD(20);
+    SELF(FishingState)->motion.unk_34 = coord - (RANDOM_MASK(0xF) << 0x10);
+    coord                             = TO_COORD(62);
+    coord -= FISHING_ROW->fish_row * TO_COORD(12);
+    coord -= RANDOM_MASK(0xF) << 0x10;
+    SELF(FishingState)->y_38.pos_y      = coord;
+    coord                               = -(D_801E2AD2[(s16)(SELF(FishingState)->cue_index * sizeof(FishingSceneCue))] << 0x18);
+    SELF(FishingState)->bounce.half.key = (s16)((coord >> 0x10) - (RANDOM_MASK(7) << 5));
+    limit                               = Area_HeightSample(SELF(FishingState)->motion.unk_34, SELF(FishingState)->y_38.pos_y);
+    if (SELF(FishingState)->bounce.half.key == 0) {
+        SELF(FishingState)->bounce.half.key = -0x20;
+    } else if (SELF(FishingState)->bounce.half.key < limit) {
+        SELF(FishingState)->bounce.half.key = limit;
+    }
+    SELF(FishingState)->counter_08   = 4;
+    SELF(FishingState)->bounce_speed = 0;
+    Script_Select(0);
+    SELF(FishingState)->handler_index += 1;
+}
+
+/* The cue the actor plays when it enters its idle roll. */
+#define FISHING_IDLE_CUE 0x16
+
+/* Runs the area-030 actor AI: rolls the idle action, steps the animation, steers the actor toward its target
+ * and fires the attack when aligned. */
+/* func_801DE82C */
+MATCH void Fishing_FishSwim(void) {
+    FishingState* work;
+    u8            roll; /* random bits; only the low seven are tested */
+    s32           delta;
+    s16           turn;
+
+    if (SELF(FishingState)->timer == 0) {
+        if (Fishing_LureInRange() & BYTE_MASK) {
+            SELF(FishingState)->handler_index = 3;
+        } else {
+            roll = rand();
+            if (D_801E3200 == 0) {
+                work = SELF(FishingState);
+                if (work->bounce.half.key == 0 && !(roll & 0x3) && D_80145E92[0] != 4 && work->cue_index != FISHING_IDLE_CUE) {
+                    D_801E3200 = 1;
+                    Area_SceneSelectRecord(*(u16*)(D_801E2ACA + work->cue_index * sizeof(FishingSceneCue)));
+                    if (!(*SELF(u8) & ACTOR_FLAG_OFFSCREEN)) {
+                        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
+                    }
+                    SELF(FishingState)->flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
+                    SELF(FishingState)->state_2A   = 0;
+                    SELF(FishingState)->counter_48 = 0;
+                    Script_Select(0);
+                    SELF(FishingState)->handler_index++;
+                    return;
+                }
+            }
+            if (roll & 0x4) {
+                if (roll & 0x8) {
+                    SELF(FishingState)->counter_08 = (SELF(FishingState)->counter_08 + 1) & 0x7;
+                } else {
+                    SELF(FishingState)->counter_08 = (SELF(FishingState)->counter_08 - 1) & 0x7;
+                }
+            }
+            func_801E03F8();
+            SELF(FishingState)->state_2A = D_801E2330[SELF(FishingState)->counter_08][1];
+            Script_Request(D_801E2330[SELF(FishingState)->counter_08][0]);
+            turn = Area_HeightSample(SELF(FishingState)->motion.unk_34 + SELF(FishingState)->pos_x * 0x10, SELF(FishingState)->y_38.pos_y + SELF(FishingState)->cursor_10 * 0x10);
+            work = SELF(FishingState);
+            if (work->bounce.half.key < turn) {
+                work->bounce_speed = (turn - work->bounce.half.key) / 16;
+            } else {
+                work->bounce_speed = 0;
+                if (roll & 0x10) {
+                    if (roll & 0x20) {
+                        if (work->bounce.half.key != 0 && -(D_801E2AD2[work->cue_index * sizeof(FishingSceneCue)] << 8) >= work->bounce.half.key + 0x20) {
+                            work->bounce_speed = 2;
+                        }
+                    } else {
+                        delta = work->bounce.half.key - 0x20;
+                        if (delta >= turn && delta >= -((D_801E2AD2[work->cue_index * sizeof(FishingSceneCue)] + 1) << 8)) {
+                            work->bounce_speed = -2;
+                        }
+                    }
+                }
+            }
+            if (roll & 0x40) {
+                SELF(FishingState)->pos_x        = 0;
+                SELF(FishingState)->cursor_10    = 0;
+                SELF(FishingState)->bounce_speed = 0;
+            }
+            SELF(FishingState)->timer = 0x10;
+        }
+    }
+    Fishing_MoveFish();
+    Script_AnimStepLoop();
+}
+
+/* Declared file-locally: this module's shared header omits the callee. */
+
+/* When the pending flag is set, clears the anchor flag, starts the
+ * scene selected by the work row, latches the cursor height and direction and
+ * arms the panel step. */
+MATCH void func_801DEBC4(void) {
+    FishingState* work;
+    FishingState* panel;
+    FishingState* state;
+
+    if ((Script_AnimStepLoop() & BYTE_MASK) != 0) {
+        D_801E3200 = 0;
+        Area_SceneSelectRecord(*(u16*)(g_FishingSpecies + SELF(FishingState)->cue_index * 0x24));
+
+        work        = SELF(FishingState);
+        work->flags = (work->flags | ACTOR_FLAG_SEMI_TRANSPARENT);
+
+        panel                          = SELF(FishingState);
+        panel->state_2A                = D_801E2330[panel->counter_08][1];
+        SELF(FishingState)->counter_48 = 2;
+
+        Script_Select(D_801E2330[SELF(FishingState)->counter_08][0]);
+
+        state                             = SELF(FishingState);
+        state->bounce_speed               = -2;
+        state->pos_x                      = 0;
+        state->cursor_10                  = 0;
+        state->timer                      = 0x10;
+        SELF(FishingState)->handler_index = 1;
+    }
+}
+
+/* The fish's reaction to the lure: faces the spawn point, rolls the swim sway,
+ * and either hooks the fish or re-rolls the lure's swim. */
+#ifdef NON_MATCHING
+NON_MATCHING void func_801DECDC(void) {
+    s16 height;
+    s32 dx;
+    s32 dy;
+    s32 roll;
+    s8  size;
+    s32 lure;
+
+    if (SELF(FishingState)->timer == 0) {
+        if (!(Fishing_LureInRange() & BYTE_MASK)) {
+            SELF(FishingState)->handler_index = 1;
+        } else {
+            roll = rand();
+            dx   = g_SpawnedActors[0].pos.x.fixed - SELF(FishingState)->motion.unk_34;
+            dy   = g_SpawnedActors[0].pos.y.fixed - SELF(FishingState)->y_38.pos_y;
+            if (dx < 0 && dy < 0) {
+                SELF(FishingState)->counter_08 = 0;
+            } else if (dx == 0 && dy < 0) {
+                SELF(FishingState)->counter_08 = 1;
+            } else if (dx > 0 && dy < 0) {
+                SELF(FishingState)->counter_08 = 2;
+            } else if (dx > 0 && dy == 0) {
+                SELF(FishingState)->counter_08 = 3;
+            } else if (dx > 0 && dy > 0) {
+                SELF(FishingState)->counter_08 = 4;
+            } else if (dx == 0 && dy > 0) {
+                SELF(FishingState)->counter_08 = 5;
+            } else if (dx < 0 && dy > 0) {
+                SELF(FishingState)->counter_08 = 6;
+            } else if (dx < 0 && dy == 0) {
+                SELF(FishingState)->counter_08 = 7;
+            }
+
+            size = g_SpawnedActors[0].unk_07 - D_801E2ACC[SELF(FishingState)->cue_index][lure = g_FishingLureRow->unk_0E & 0xF];
+            size = (size < -1) ? -1 : (size < 4) ? size : 3;
+
+            switch ((s8)(size + 1)) {
+                case 0:
+                    SELF(FishingState)->counter_08 ^= 4;
+                    if (roll & 0x1) {
+                        if (roll & 0x2) {
+                            SELF(FishingState)->counter_08 = (SELF(FishingState)->counter_08 + 1) & 0x7;
+                        } else {
+                            SELF(FishingState)->counter_08 = (SELF(FishingState)->counter_08 - 1) & 0x7;
+                        }
+                    }
+                    break;
+                case 1:
+                    if (roll & 0xE0) {
+                        if (roll & 0x8) {
+                            SELF(FishingState)->counter_08 = (SELF(FishingState)->counter_08 + (roll & 0x3)) & 0x7;
+                        } else {
+                            SELF(FishingState)->counter_08 = (SELF(FishingState)->counter_08 - (roll & 0x3)) & 0x7;
+                        }
+                    }
+                    break;
+                case 2:
+                    if (!(roll & 0xC0)) {
+                        if (roll & 0x8) {
+                            SELF(FishingState)->counter_08 = (SELF(FishingState)->counter_08 + (roll & 0x3)) & 0x7;
+                        } else {
+                            SELF(FishingState)->counter_08 = (SELF(FishingState)->counter_08 - (roll & 0x3)) & 0x7;
+                        }
+                    }
+                    break;
+                case 3:
+                    if (!(roll & 0xC0)) {
+                        if (roll & 0x8) {
+                            SELF(FishingState)->counter_08 = (SELF(FishingState)->counter_08 + 1) & 0x7;
+                        } else {
+                            SELF(FishingState)->counter_08 = (SELF(FishingState)->counter_08 - 1) & 0x7;
+                        }
+                    }
+                    break;
+                case 4:
+                    break;
+            }
+
+            func_801E03F8();
+            height = Area_HeightSample(SELF(FishingState)->motion.unk_34 + SELF(FishingState)->pos_x * 0x10, SELF(FishingState)->y_38.pos_y + SELF(FishingState)->cursor_10 * 0x10);
+            if (SELF(FishingState)->bounce.half.key < height) {
+                SELF(FishingState)->bounce_speed = (height - SELF(FishingState)->bounce.half.key) / 16;
+            } else {
+                SELF(FishingState)->bounce_speed = 0;
+                if (COORD_INT(g_SpawnedActors[0].pos.z) < SELF(FishingState)->bounce.half.key) {
+                    SELF(FishingState)->bounce_speed = -2;
+                } else if (SELF(FishingState)->bounce.half.key < COORD_INT(g_SpawnedActors[0].pos.z)) {
+                    SELF(FishingState)->bounce_speed = 2;
+                }
+            }
+
+            SELF(FishingState)->state_2A = D_801E2330[SELF(FishingState)->counter_08][1];
+            Script_Request(D_801E2330[SELF(FishingState)->counter_08][0]);
+
+            if ((func_801E0770() & BYTE_MASK) && (D_801E2AD4[SELF(FishingState)->cue_index][0] > (rand() & 0xF) || (g_FishingLureRow->unk_0E & 0x80)) &&
+                (s8)D_801E2ACC[SELF(FishingState)->cue_index][lure = g_FishingLureRow->unk_0E & 0xF] != 9) {
+                g_FishingHookedFish              = SELF(Actor)->unk_05;
+                D_80145E92[0]                    = 4;
+                D_80145E93[0]                    = 0;
+                g_SpawnedActors[0].header.mode   = 5;
+                g_SpawnedActors[0].vx            = 0;
+                g_SpawnedActors[0].selection     = 0;
+                g_SpawnedActors[0].unk_14        = 0;
+                SELF(FishingState)->pos_x        = 0;
+                SELF(FishingState)->cursor_10    = 0;
+                SELF(FishingState)->bounce_speed = 0;
+                SELF(FishingState)->timer        = 0;
+                SELF(FishingState)->step_index   = 0;
+                SELF(FishingState)->saved_index  = 0;
+                SELF(FishingState)->handler_index++;
+                SELF(FishingState)->counter_08 = 1;
+                SELF(FishingState)->state_2A   = D_801E2330[SELF(FishingState)->counter_08][1];
+                Script_Request(D_801E2330[SELF(FishingState)->counter_08][0]);
+                Script_AnimStepLoop();
+                return;
+            }
+
+            SELF(FishingState)->timer = 0x10;
+            if (size == 3 && (rand() & 0x3) == 0) {
+                FishingState* work = SELF(FishingState);
+                work->timer        = 8;
+                work->pos_x        = work->pos_x << 1;
+                work->cursor_10    = work->cursor_10 << 1;
+                work->bounce_speed = work->bounce_speed << 1;
+            }
+        }
+    }
+    Fishing_MoveFish();
+    Script_AnimStepLoop();
+}
+#else
+INCLUDE_ASM(func_801DECDC);
+#endif
+
+/* The hooked fish's fight: reacts to the rod's reel window, rolls the fish's
+ * next jerk and walks the depth-and-direction steps that raise or lower the
+ * lure against it. */
+/* The fish's depth against the reel window, held to -0x30..0x30. */
+static inline u8 Fishing_ClampDepth(s8 depth) {
+    u8 clamped;
+
+    if (depth >= -0x30) {
+        if (depth <= 0x30) {
+            clamped = depth;
+        } else {
+            clamped = 0x30;
+        }
+    } else {
+        clamped = -0x30;
+    }
+    return clamped;
+}
+
+MATCH void func_801DF334(void) {
+    u8            grade;
+    s32           span;
+    s32           value;
+    s32           height;
+    s32           gap;
+    s32           rise;
+    s32           drift;
+    FishingState* work;
+    s32           sway;
+    s32           sway_capped;
+    s32           speed;
+    s32           capped;
+    u8            center;
+    u8            lower;
+    u8            upper;
+    u8*           odds;
+
+    center = g_SpawnedActors[5].screen_y;
+    span   = g_FishingRodRow->reel_cursor_size * 4;
+    lower  = center - span - 0xC;
+    upper  = center + span + 0xC;
+    odds   = &D_801E2AB8[SELF(FishingState)->cue_index * sizeof(FishingSceneCue)];
+    if (SELF(FishingState)->y_38.pos_y <= 0x8000) {
+        g_SpawnedActors[5].selection   = -7;
+        g_SpawnedActors[0].header.mode = 0;
+        D_80145E92[0]                  = 6;
+        D_80145E93[0]                  = 0;
+        SELF(FishingState)->handler_index += 1;
+        return;
+    }
+
+    if (SELF(FishingState)->flag_04 == 3) {
+        if (Script_AnimStepLoop() & BYTE_MASK) {
+            Area_SceneSelectRecord(FISHING_ENTRY(SELF(FishingState)->cue_index)->scene_id);
+            SELF(FishingState)->flags |= 0x20;
+            SELF(FishingState)->state_2A = D_801E2330[SELF(FishingState)->counter_08][1];
+            Script_Select(D_801E2330[SELF(FishingState)->counter_08][0]);
+            SELF(FishingState)->bounce.half.key = -0x20;
+            SELF(FishingState)->flag_04         = 0;
+            SELF(FishingState)->counter_48      = 2;
+            SELF(FishingState)->cursor_10       = 0;
+            g_SpawnedActors[0].header.flags &= ~0x40;
+        }
+        if (SELF(FishingState)->flags_58 >= 0x15) {
+            SELF(FishingState)->step_index += SELF(FishingState)->cursor_10;
+            {
+                FishingState* work = SELF(FishingState);
+                work->step_index   = Fishing_ClampDepth(work->step_index);
+            }
+        }
+        return;
+    }
+
+    if (g_SpawnedActors[4].header.mode == 0) {
+        if ((s8)upper < (s8)SELF(FishingState)->step_index) {
+            SELF(FishingState)->saved_index += 1;
+            if (SELF(FishingState)->saved_index >= g_FishingRodRow->snap_left_tension) {
+                SELF(FishingState)->saved_index = 0;
+                if (g_SpawnedActors[5].selection < 0 && SELF(FishingState)->cursor_10 > 0 && (func_801E02D4(upper, 1) & BYTE_MASK)) {
+                    g_SpawnedActors[5].selection   = -7;
+                    g_SpawnedActors[0].header.mode = 0;
+                    D_80145E92[0]                  = 6;
+                    D_80145E93[0]                  = 0;
+                    SELF(FishingState)->handler_index += 1;
+                    return;
+                }
+            }
+        } else if ((s8)SELF(FishingState)->step_index < (s8)lower) {
+            SELF(FishingState)->saved_index += 1;
+            if (SELF(FishingState)->saved_index >= g_FishingRodRow->snap_right_tension) {
+                SELF(FishingState)->saved_index = 0;
+                if (func_801E02D4(lower, 2) & BYTE_MASK) {
+                    D_80145E92[0]                  = 7;
+                    D_80145E93[0]                  = 0;
+                    g_SpawnedActors[0].header.mode = 0;
+                    SELF(FishingState)->handler_index += 1;
+                    return;
+                }
+            }
+        } else {
+            SELF(FishingState)->saved_index = 0;
+        }
+    }
+
+    if (SELF(FishingState)->timer == 0) {
+        if ((s16)FISHING_ROW->ext.fishing.stamina < ((u16)FISHING_ROW->ext.fishing.stamina_max << 16 >> 18)) {
+            grade = 3;
+        } else if ((s16)FISHING_ROW->ext.fishing.stamina < ((u16)FISHING_ROW->ext.fishing.stamina_max << 16 >> 17)) {
+            grade = 2;
+        } else if ((s16)FISHING_ROW->ext.fishing.stamina < ((u16)FISHING_ROW->ext.fishing.stamina_max << 16 >> 18) * 3) {
+            grade = 1;
+        } else {
+            grade = 0;
+        }
+
+        if (RANDOM_MASK(0xF) < odds[grade << 2] && SELF(FishingState)->bounce.half.key >= -0x3F && (s8)SELF(FishingState)->step_index > 0) {
+            g_SpawnedActors[0].header.flags |= 0x40;
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
+            Area_SceneSelectRecord(FISHING_ENTRY(SELF(FishingState)->cue_index)->hook_scene_id);
+            SELF(FishingState)->flags &= ~0x20;
+            SELF(FishingState)->state_2A        = 0;
+            SELF(FishingState)->counter_48      = 0;
+            SELF(FishingState)->bounce.half.key = 0;
+            Script_Select(0);
+            SELF(FishingState)->cursor_10 = -3;
+            Fishing_FishStaminaAdd(-5);
+            SELF(FishingState)->flag_04 = 3;
+            return;
+        }
+        if (RANDOM_MASK(0xF) < (&odds[grade << 2])[1]) {
+            if ((s16)FISHING_ROW->ext.fishing.stamina > ((u16)FISHING_ROW->ext.fishing.stamina_max << 16 >> 20)) {
+                SELF(FishingState)->cursor_10 = (rand() & (D_801E2AD5[SELF(FishingState)->cue_index * sizeof(FishingSceneCue)] & 0x7)) + 1;
+                if ((s8)SELF(FishingState)->step_index < 0) {
+                    SELF(FishingState)->cursor_10 += RANDOM_MASK(1);
+                }
+                {
+                    FishingState* work = SELF(FishingState);
+                    speed              = work->cursor_10;
+                    capped             = (speed < 0) ? 0 : ((speed > 5) ? 5 : speed);
+                    work->cursor_10    = capped;
+                }
+                if (g_SpawnedActors[5].selection < 0) {
+                    gap = (s8)SELF(FishingState)->step_index - g_SpawnedActors[5].screen_y;
+                    if (gap < -0x30) {
+                        FISHING_ROW->timer_75 = 0xFD;
+                    } else if (gap < -0x18) {
+                        FISHING_ROW->timer_75 = 0xFE;
+                    } else {
+                        FISHING_ROW->timer_75 = 0xFF;
+                    }
+                }
+            } else {
+                SELF(FishingState)->cursor_10 = 0;
+                FISHING_ROW->timer_75         = 0;
+            }
+
+            if (D_801E2AD8[SELF(FishingState)->cue_index * sizeof(FishingSceneCue)] != 0) {
+                if RANDOM_MASK (1) {
+                    if RANDOM_MASK (1) {
+                        SELF(FishingState)->pos_x = 0x1000;
+                    } else {
+                        SELF(FishingState)->pos_x = -0x1000;
+                    }
+                } else {
+                    SELF(FishingState)->pos_x = 0;
+                }
+            } else {
+                SELF(FishingState)->pos_x = 0;
+            }
+            SELF(FishingState)->counter_08 = 1;
+            SELF(FishingState)->flag_04    = 0;
+        } else if (RANDOM_MASK(0xF) < odds[(grade << 2) + 2]) {
+            SELF(FishingState)->pos_x     = 0;
+            SELF(FishingState)->cursor_10 = 0;
+            FISHING_ROW->timer_75         = 1;
+            SELF(FishingState)->flag_04   = 1;
+        } else if (SELF(FishingState)->step_index != 0) {
+            FISHING_ROW->timer_75         = 0;
+            SELF(FishingState)->cursor_10 = -1;
+            SELF(FishingState)->pos_x     = 0;
+            SELF(FishingState)->flag_04   = 2;
+        }
+        SELF(FishingState)->timer = (8 - grade) * (RANDOM_MASK(3) + 1);
+    } else {
+        SELF(FishingState)->timer -= 1;
+        if ((s8)FISHING_ROW->timer_75 > 0) {
+            if ((g_FrameCount & 0xF) == 0 && SELF(FishingState)->cursor_10 >= 0 && (s16)FISHING_ROW->ext.fishing.stamina < ((u16)FISHING_ROW->ext.fishing.stamina_max << 16 >> 17)) {
+                Fishing_FishStaminaAdd(FISHING_ROW->timer_75);
+            }
+        } else if ((g_FrameCount & 1) != 0) {
+            Fishing_FishStaminaAdd(FISHING_ROW->timer_75);
+        }
+        SELF(FishingState)->step_index += SELF(FishingState)->cursor_10 + SELF(FishingState)->unk_1C;
+    }
+
+    {
+        FishingState* work = SELF(FishingState);
+        work->step_index   = Fishing_ClampDepth(work->step_index);
+    }
+
+    if (g_AreaCameraMoving == 0) {
+        g_AreaCameraSpeed = 0;
+    }
+    if (g_SpawnedActors[5].screen_y < (s8)SELF(FishingState)->step_index && SELF(FishingState)->cursor_10 > 0) {
+        SELF(FishingState)->y_38.pos_y = SELF(FishingState)->y_38.pos_y - 0x1000;
+        if (SELF(FishingState)->bounce.half.key < 0) {
+            SELF(FishingState)->bounce.half.key += 8;
+        }
+        height = SELF(FishingState)->y_38.pos_y;
+        if (height > 0x150000) {
+            g_AreaCameraSpeed   = 0x10;
+            g_AreaScrollTargetY = height;
+            if (height > 0x3C0000) {
+                g_AreaScrollTargetY = 0x3C0000;
+            }
+        }
+        if (SELF(FishingState)->pos_x < 0) {
+            if (SELF(FishingState)->motion.unk_34 <= 0x60000) {
+                SELF(FishingState)->pos_x = -SELF(FishingState)->pos_x;
+            }
+        } else if (SELF(FishingState)->pos_x > 0) {
+            if (SELF(FishingState)->motion.unk_34 > 0x13FFFF) {
+                SELF(FishingState)->pos_x = -SELF(FishingState)->pos_x;
+            }
+        } else {
+            SELF(FishingState)->pos_x = 0;
+        }
+        SELF(FishingState)->motion.unk_34 += SELF(FishingState)->pos_x;
+        if (SELF(FishingState)->pos_x < -0x800) {
+            SELF(FishingState)->counter_08 = 0;
+        } else if (SELF(FishingState)->pos_x > 0x800) {
+            SELF(FishingState)->counter_08 = 2;
+        } else {
+            SELF(FishingState)->counter_08 = 1;
+        }
+    } else if ((s8)(work = SELF(FishingState))->step_index < g_SpawnedActors[5].screen_y && g_SpawnedActors[5].selection < 0) {
+        rise  = 0x3E - work->y_38.slot.slot;
+        drift = (0xF0000 - work->motion.unk_34) >> 4;
+        if (rise != 0) {
+            rise        = drift / rise;
+            work->pos_x = rise;
+            rise        = (rise < -0x1000) ? -0x1000 : ((rise > 0x1000) ? 0x1000 : rise);
+            work->pos_x = rise;
+        } else {
+            work->pos_x = 0;
+        }
+        SELF(FishingState)->motion.unk_34 += SELF(FishingState)->pos_x;
+        if (SELF(FishingState)->bounce.half.key < 0) {
+            SELF(FishingState)->bounce.half.key += 8;
+        }
+        value                          = SELF(FishingState)->y_38.pos_y + 0x1000;
+        SELF(FishingState)->y_38.pos_y = value;
+        if (value > 0x150000) {
+            g_AreaScrollTargetCoordY.fixed = value;
+            g_AreaCameraSpeed              = 0x10;
+            if (value > 0x3C0000) {
+                g_AreaScrollTargetCoordY.fixed = 0x3C0000;
+            }
+        }
+        if (SELF(FishingState)->flag_04 == 0) {
+            SELF(FishingState)->counter_08 = 1;
+        } else {
+            SELF(FishingState)->counter_08 = 5;
+        }
+    }
+
+    SELF(FishingState)->state_2A = D_801E2330[SELF(FishingState)->counter_08][1];
+    Script_Request(D_801E2330[SELF(FishingState)->counter_08][0]);
+    Script_AnimStepLoop();
+}
+
+/* Reads the byte at offset 0x02 of the scratchpad work object
+ * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
+ * handler stored at that index in the D_801E2340 dispatch table. */
+MATCH void func_801DFFA8(void) {
+    Callback handler;
+
+    handler = D_801E2340[SELF(Actor)->header.step];
+    handler();
+}
+
+/* Writes the scratchpad work-object fields at 0x0C and 0x10 from the
+ * words at 0x34 and 0x38: each becomes (word & 0xFFFF8000) - word, i.e. the
+ * negated low 15 bits, shifted right 3. Also marks byte 0x09 as 8 and bumps
+ * the work-object step byte 0x02. */
+MATCH void func_801DFFEC(void) {
+    u32* record;
+    u32  x;
+    u32  y;
+
+    record                    = SELF(u32);
+    x                         = record[13];
+    y                         = record[14];
+    SELF(FishingState)->timer = 8;
+    record[3]                 = ((x & 0xFFFF8000u) - x) >> 3;
+    record[4]                 = ((y & 0xFFFF8000u) - y) >> 3;
+    SELF(FishingState)->mode_index += 1;
+}
+
+/* Integrates the AREA030 work record's two velocity pairs into its
+ * position words and counts down the timer byte; when the timer reaches zero it
+ * snaps both positions to the sign bit, clears the velocity words and raises the
+ * work state. */
+MATCH void func_801E0044(void) {
+    FishingState* work;
+    FishingState* checked;
+    u8            timer;
+    u8            state;
+    /* FAKE: retail reuses v0 as the halfword accumulator. */
+    FAKE_REG(u16, value, "v0");
+    FishingState* ended;
+
+    work                = SELF(FishingState);
+    work->motion.unk_34 = work->motion.unk_34 + work->pos_x;
+    timer               = work->timer;
+    work->timer         = timer - 1;
+    checked             = SELF(FishingState);
+    work->y_38.pos_y    = work->y_38.pos_y + work->cursor_10;
+    state               = 1;
+    if (checked->timer == 0) {
+        checked->handler_index = state;
+        ended                  = SELF(FishingState);
+        value                  = checked->motion.half.unk_34;
+        value &= 0x8000;
+        checked->motion.half.unk_34 = value;
+        checked->pos_x              = 0;
+        checked->cursor_10          = 0;
+        value                       = checked->y_38.slot.low.pos_low;
+        value &= 0x8000;
+        checked->y_38.slot.low.pos_low = value;
+        ended->mode_index              = 0;
+    }
+    Script_AnimStepLoop();
+}
+
+/* Reads the byte at offset 0x02 of the scratchpad work object
+ * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
+ * handler stored at that index in the D_801E2348 dispatch table. */
+MATCH void func_801E00E0(void) {
+    Callback handler;
+
+    handler = D_801E2348[SELF(Actor)->header.step];
+    handler();
+}
+
+/* Resets the AREA030 panel scratch state and queues the cue selected
+ * by the current sub-state table entry. */
+MATCH void func_801E0124(void) {
+    FishingState* record;
+
+    SELF(FishingState)->bounce.unk_3C = 0;
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
+
+    Area_SceneSelectRecord(*(u16*)(D_801E2ACA + SELF(FishingState)->cue_index * 36));
+
+    record        = SELF(FishingState);
+    record->flags = (record->flags & ~ACTOR_FLAG_SEMI_TRANSPARENT);
+
+    SELF(FishingState)->state_2A = 0;
+
+    SELF(FishingState)->counter_48 = 0;
+    Script_Select(0);
+
+    record             = SELF(FishingState);
+    record->mode_index = (record->mode_index + 1);
+}
+
+/* Advances the scratchpad step byte when the work object's 0x58
+ * halfword equals the table entry selected by its byte 6; otherwise runs the
+ * shared world update. */
+MATCH void func_801E01DC(void) {
+    FishingState* record;
+
+    record = SELF(FishingState);
+    if (record->flags_58 == D_801E2354[record->cue_index]) {
+        record->mode_index += 1;
+    } else {
+        Script_AnimStepLoop();
+    }
+}
+
+/* Clears the scratch-record flag when the AREA030 state byte is
+ * >= 10. */
+MATCH void func_801E023C(void) {
+    if (D_80145E93[0] >= 10u) {
+        *SP_REF(volatile u8*, 0x44u) = 0u;
+    }
+}
+
+/* Adds the signed delta to the halfword at work+0x8E, then clamps
+ * the result into [0, work+0x8C]. */
+/* func_801E026C */
+MATCH void Fishing_FishStaminaAdd(s8 delta) {
+    Actor* work;
+    s32    value;
+    s16    max;
+    u16    result;
+
+    value                            = FISHING_ROW->ext.fishing.stamina + delta;
+    FISHING_ROW->ext.fishing.stamina = value;
+    work                             = FISHING_ROW;
+    result                           = work->ext.fishing.stamina;
+    if ((s16)value >= 0) {
+        max = work->ext.fishing.stamina_max;
+        if (max < (s16)value) {
+            result = max;
+        }
+    } else {
+        /* FAKE: the block steers regalloc */
+        do {
+            result = 0;
+        } while (0);
+    }
+    work->ext.fishing.stamina = result;
+}
+
+/* Picks a randomised reaction tier from the distance between the
+ * scratch byte at 0x0A and current_byte, scaled by the per-state threshold, and returns
+ * whether the drawn nibble falls below it. */
+MATCH bool func_801E02D4(u8 current_byte, u8 target_byte) {
+    u32 raw;
+    u32 threshold;
+    s32 diff;
+    s32 distance;
+    s32 masked_flag;
+    s32 flag;
+
+    raw      = (g_FishingRodRow->reel_cursor_size * 8 + 0x18) * target_byte;
+    /* FAKE: retail reads the byte at +0x0A signed (lb). */
+    distance = (s8)SELF(Actor)->unk_0A - current_byte;
+    distance = ABS(distance);
+
+    diff      = distance & BYTE_MASK;
+    threshold = raw & BYTE_MASK;
+    if (diff < (threshold >> 2)) {
+        flag = 1;
+    } else if (diff < (threshold >> 1)) {
+        flag = 2;
+    } else if (diff < threshold) {
+        flag = 4;
+    } else if (diff < (s32)(threshold << 2)) {
+        flag = 8;
+    } else {
+        flag = 0xE;
+    }
+
+    masked_flag = flag & BYTE_MASK;
+    return RANDOM_MASK(0xF) < masked_flag;
+}
+
+/* While the scratchpad work-object gate byte is set, decrements it
+ * and integrates the object's three velocity components into its three
+ * position accumulators. */
+/* func_801E0394 */
+MATCH void Fishing_MoveFish(void) {
+    FishingState* work;
+
+    if (SELF(Actor)->timer != 0) {
+        SELF(Actor)->timer = (u8)(SELF(Actor)->timer - 1u);
+        work               = SELF(FishingState);
+        work->motion.unk_34 += work->pos_x;
+        work->y_38.pos_y += work->cursor_10;
+        work->bounce.half.key = (u16)(work->bounce.half.key + work->bounce_speed);
+    }
+}
+
+/* Reflects the work velocity off the play-field bounds. */
+#ifdef NON_MATCHING
+NON_MATCHING void func_801E03F8(void) {
+    s32 row_offset;
+    s32 face_offset;
+    s32 upper_limit;
+    s32 lower_limit;
+    s32 value;
+    s32 index;
+    s32 vx;
+    s32 vy;
+    s32 pos_x;
+    s32 pos_y;
+    u8  direction;
+
+    SELF(FishingState)->pos_x     = g_FacingOffsets[SELF(FishingState)->counter_08].x;
+    SELF(FishingState)->cursor_10 = g_FacingOffsets[SELF(FishingState)->counter_08].y;
+    direction                     = SELF(FishingState)->counter_08;
+    if (direction == 2 || direction == 6) {
+        SELF(FishingState)->pos_x     = SELF(FishingState)->pos_x * 2;
+        SELF(FishingState)->cursor_10 = SELF(FishingState)->cursor_10 * 2;
+    }
+    pos_x = SELF(FishingState)->motion.unk_34;
+    if (pos_x <= TO_COORD(8)) {
+        if (SELF(FishingState)->pos_x < 0) {
+            SELF(FishingState)->pos_x = -SELF(FishingState)->pos_x;
+        }
+    } else if (pos_x > 0x13FFFF && SELF(FishingState)->pos_x > 0) {
+        SELF(FishingState)->pos_x = -SELF(FishingState)->pos_x;
+    }
+    row_offset  = FISHING_ROW->fish_row * TO_COORD(12);
+    face_offset = D_801E2AD3[SELF(FishingState)->cue_index * sizeof(FishingSceneCue)] * TO_COORD(15);
+    upper_limit = TO_COORD(62) - row_offset;
+    upper_limit += face_offset;
+    lower_limit = TO_COORD(50) - face_offset - row_offset;
+    upper_limit = upper_limit >= TO_COORD(26) ? (upper_limit > TO_COORD(62) ? TO_COORD(62) : upper_limit) : TO_COORD(26);
+    lower_limit = lower_limit >= TO_COORD(17) ? (lower_limit > TO_COORD(50) ? TO_COORD(50) : lower_limit) : TO_COORD(17);
+    pos_y       = SELF(FishingState)->y_38.pos_y;
+    if (pos_y >= upper_limit) {
+        if (SELF(FishingState)->cursor_10 > 0) {
+            SELF(FishingState)->cursor_10 = -SELF(FishingState)->cursor_10;
+        }
+    } else if (pos_y <= lower_limit) {
+        if (SELF(FishingState)->cursor_10 < 0) {
+            SELF(FishingState)->cursor_10 = -SELF(FishingState)->cursor_10;
+        }
+    }
+    for (index = 0; index < 8; index++) {
+        vx    = g_FacingOffsets[index].x;
+        value = vx;
+        if (value < 0) {
+            value = -value;
+        }
+        if (value < 0x401) {
+            vx = vx * 2;
+        }
+        vy    = g_FacingOffsets[index].y;
+        value = vy;
+        if (value < 0) {
+            value = -value;
+        }
+        if (value < 0x401) {
+            vy = vy * 2;
+        }
+        if (SELF(FishingState)->pos_x != vx || SELF(FishingState)->cursor_10 != vy) {
+            continue;
+        }
+        break;
+    }
+    SELF(FishingState)->counter_08 = index;
+}
+#else
+INCLUDE_ASM(func_801E03F8);
+#endif
+
+/* Reports whether the first AREA030 entry is available to the work
+ * slot: an entry in state 4 with a blank character index and area state 3
+ * returns true when the work page byte is 0x16 and the target matches the entry
+ * state, otherwise probes Actor_IsInRange at the work position with the entry's
+ * range byte and the entry base; a closed probe steps the work slot and
+ * returns false. */
+/* func_801E0680 */
+MATCH bool Fishing_LureInRange(void) {
+    FishingState*  work;
+    FishingTarget* target;
+    u8             entry_byte;
+    s32            range;
+
+    if (g_SpawnedActors[0].header.mode == 4) {
+        if (g_FishingHookedFish == GAME_NONE && D_80145E92[0] == 3) {
+            if (SELF(FishingState)->cue_index == 0x16 && (g_FishingLureRow->unk_0E & 0xF) == g_SpawnedActors[0].header.mode) {
+                return true;
+            }
+            target     = g_FishingLureRow;
+            entry_byte = g_SpawnedActors[0].unk_07;
+            /* FAKE: keeps the unk_07 byte load ahead of the scratchpad
+             * pointer load (retail +0x8C before +0x90). */
+            FAKE_BARRIER();
+            work  = SELF(FishingState);
+            range = (entry_byte - target->unk_0F + 3) & BYTE_MASK;
+            /* FAKE: Actor_IsInRange reads the slot through the field actor layout. */
+            if (Actor_IsInRange(work->motion.unk_34, work->y_38.pos_y, work->bounce.half.key, range, (Actor*)g_SpawnedActors) & BYTE_MASK) {
+                return true;
+            }
+        }
+    }
+    SELF(FishingState)->handler_index = 1;
+    return false;
+}
+
+/* Reports whether the area030 anchor may settle: graphics mode 4 with
+ * an exhausted sprite bank, no pending flag and area state 3, then the
+ * scratchpad probe record within 0x7FFF of the anchor on x and y and within
+ * 0x400 on z. */
+MATCH s32 func_801E0770(void) {
+    FishingState* work;
+    s32           d;
+    s32           dz;
+    /* FAKE: retail keeps the y anchor in $a0. */
+    FAKE_REG(s32, anchor, "a0");
+    s32 limit;
+    /* FAKE: retail holds the failure status in $v0 across the guard chain. */
+    FAKE_REG(s32, result, "v0");
+
+    result = 0;
+    if (4 != g_SpawnedActors[0].header.mode) {
+        return result;
+    }
+    if (0xFF != g_FishingHookedFish) {
+        return result;
+    }
+    if (0 != g_SpawnedActors[4].header.mode) {
+        return result;
+    }
+    limit = 32767;
+    if (3 != D_80145E92[0]) {
+        return result;
+    }
+    work = SELF(FishingState);
+    d    = -g_SpawnedActors[0].pos.x.fixed + work->motion.unk_34;
+    if (d < 0) {
+        d = -d;
+    }
+    if (d > 0x7FFF) {
+        return result;
+    }
+    d      = work->y_38.pos_y;
+    anchor = g_SpawnedActors[0].pos.y.fixed;
+    d      = d - anchor;
+    d      = ABS(d);
+    if (d > limit) {
+        return result;
+    }
+    dz = work->bounce.half.key;
+    dz = dz - COORD_INT(g_SpawnedActors[0].pos.z);
+    dz = ABS(dz);
+    return dz < 0x400;
+}
+
+/* The saved work word at 0x3C and the scale halfword at 0x3E overlap, so the
+ * scratchpad record takes one view per field. */
+typedef struct AreaWorkSaved {
+    u8  pad_00[0x3C];
+    u32 saved;
+} AreaWorkSaved;
+
+typedef struct AreaWorkScale {
+    u8  pad_00[0x3E];
+    s16 scale;
+    s32 result_40;
+    s32 result_44;
+    u8  pad_48[0x18];
+    s32 distance;
+} AreaWorkScale;
+
+/* Suspends the scratchpad work word across a scene call, then derives
+ * two scale words from the signed distance at 0x60: negative distances use the
+ * distance less twice the 0x3E angle, positive ones the distance itself (and a
+ * reloaded copy), zero distances clear both results. Each quotient keeps only
+ * its high bits. */
+MATCH void func_801E084C(void) {
+    AreaWorkSaved* saved;
+    AreaWorkScale* work;
+    s32            save;
+
+    saved        = SELF(AreaWorkSaved);
+    save         = saved->saved;
+    saved->saved = 0;
+    Area_AddGridActor();
+    work                          = SELF(AreaWorkScale);
+    ((AreaWorkSaved*)work)->saved = save;
+    if (work->distance < 0) {
+        work->result_40 = (0x4650000 / (work->distance - work->scale * 2)) & ~0xFF;
+        work->result_44 = (0x4650000 / (work->distance - work->scale * 2)) & ~0xFF;
+        return;
+    }
+    if (work->distance > 0) {
+        work->result_40 = (0x4650000 / work->distance) & ~0xFF;
+        work->result_44 = (0x4650000 / work->distance) & ~0xFF;
+        return;
+    }
+    work->result_40 = 0;
+    work->result_44 = 0;
+}
+
+/* Walks the 30 AREA030 state records (stride 0x98) and runs the
+ * per-record update for each live one, publishing the active record through the
+ * scratchpad pointer cell. */
+MATCH void func_801E09B4(void) {
+    u8* p;
+    s32 i;
+    s32 offset;
+
+    i      = 0;
+    /* FAKE: retail reads g_Actors as u8[]. */
+    p      = ((u8*)g_Actors);
+    offset = 0;
+    for (; i < 30; i++) {
+        /* FAKE: retail reads g_Actors as u8[]. */
+        if (((u8*)g_Actors)[offset] != 0) {
+            g_Self = p;
+            func_801E084C();
+        }
+        p += 0x98;
+        offset += 0x98;
+    }
+}
+
+/* Resets the seven AREA030 object records, re-arms the object slots
+ * 7..19, and sets the work-object mode byte to 2. */
+MATCH void func_801E0A30(void) {
+    s32 i;
+
+    for (i = 0; i < 7; i++) {
+        g_SpawnedActors[i].header.mode = 0;
+        g_SpawnedActors[i].header.step = 0;
+        g_SpawnedActors[i].unk_03      = 0;
+        g_SpawnedActors[i].unk_04      = 0;
+    }
+    for (i = 7; i < 20; i++) {
+        Actor_Free(i & BYTE_MASK);
+    }
+    g_SpawnedActors[1].header.mode = 2;
+}
+
+/* Maps a 0xFFFF-scaled value onto the 0x24-byte stride entry selected
+ * by the row byte, returning the entry's pair when the value exceeds its limit
+ * and otherwise the limit pair scaled by value * 10 / limit / 10. */
+/* func_801E0ABC */
+MATCH s32 Fishing_CatchScore(u8 row_index, u16 value) {
+    s32 limit;
+    s32 q;
+
+    limit = D_801E2AD7[row_index * 0x24];
+    if (value >= (u32)limit) {
+        return *(u16*)(D_801E2ADA + row_index * 0x24);
+    }
+    q = (value * 10) / limit;
+    return (u16)(*(u16*)(D_801E2ADA + row_index * 0x24) * q / 10);
+}
+
+/* Sums the per-slot results of the slot helper for every set byte of
+ * the 32-entry table and returns the 16-bit total. */
+/* func_801E0B6C */
+MATCH s32 Fishing_TotalScore(void) {
+    s32 i;
+    s32 total;
+
+    total = 0;
+    for (i = 0; i < 32; i++) {
+        if (g_FishingBestCatch[i] != 0) {
+            total += Fishing_CatchScore(i, g_FishingBestCatch[i]);
+        }
+    }
+    return total & HALF_MASK;
+}
+
+/* Runs the AREA030 per-frame update chain. */
+MATCH void func_801E0BD0(void) {
+    func_80199440();
+    Fishing_UpdateFish();
+    Camera_Update();
+    func_801BDAB8();
+    func_801E09B4();
+    Actor_DispatchAll();
+    Area_SceneDraw();
+}
+
+/* Invokes the AREA030 companion dispatch entry. */
+MATCH void func_801E0C20(void) {
+    Fishing_ShopRun();
+}
+
+/* Runs the AREA030 event step sequence: scene update, effect
+ * update, local state update, audio cue flush, and controller poll. */
+
+MATCH void func_801E0C40(void) {
+    Camera_Update();
+    func_801BDAB8();
+    func_801E09B4();
+    Actor_DispatchAll();
+    Area_SceneDraw();
+}
+
+/* Builds the texture-page word for the selected AREA030 graphic and
+ * appends its draw-mode primitive to the current ordering-table stream. */
+/* func_801E0C80 */
+MATCH void Fishing_SetDrawMode(s32 graphic, s32 layer) {
+    s32 tpage;
+
+    tpage = getTPage(D_801E2384[(graphic & BYTE_MASK) << 2], D_801E2388[(graphic & BYTE_MASK) << 2], D_801E238C[(graphic & BYTE_MASK) << 2], D_801E2390[(graphic & BYTE_MASK) << 2]);
+
+    GFX_SET_DRAW_MODE(tpage);
+    GFX_AddPrim((u8)layer, sizeof(DR_MODE));
+}
+
+/* Draws the AREA030 panel sprite selected by icon_index at the position it
+ * is given, sourcing its CLUT, size and texture coordinates from the panel
+ * table, and appends it to the ordering-table layer layer names. */
+/* func_801E0DCC */
+MATCH SPRT* Fishing_DrawSprite(s32 icon_index, s32 layer, s16 sprite_x, s16 sprite_y) {
+    SPRT* sprite;
+
+    sprite = (SPRT*)g_GfxPrimCursor;
+    SetSprt(sprite);
+    setRGB0(sprite, 128, 128, 128);
+    setXY0(sprite, sprite_x, sprite_y);
+    sprite->clut = getClut(D_801E2424[icon_index & BYTE_MASK].clut_x, D_801E2424[icon_index & BYTE_MASK].clut_y);
+    setWH(sprite, D_801E2424[icon_index & BYTE_MASK].width, D_801E2424[icon_index & BYTE_MASK].height);
+    setUV0(sprite, D_801E2424[icon_index & BYTE_MASK].u, D_801E2424[icon_index & BYTE_MASK].v);
+    GFX_AddPrim((u8)layer, sizeof(SPRT));
+    return sprite;
+}
+
+/* Submits the two AREA030 panel updates at the requested vertical
+ * positions after selecting graphics mode 0. */
+/* func_801E0ED0 */
+MATCH void Fishing_DrawCatchBar(s16 panel_x, s16 panel_y) {
+    Fishing_SetDrawMode(0, 1);
+    Fishing_DrawSprite(0, 1, (panel_x + 8), panel_y);
+    Fishing_DrawSprite(1, 1, (panel_x + 264), panel_y);
+}
+
+/* Configures the requested AREA030 sprite and its CLUT entry after
+ * selecting graphics mode 1. */
+/* func_801E0F4C */
+MATCH void Fishing_DrawCatchIcon(s16 sprite_x, s16 sprite_y, u8 icon_index) {
+    u16   clut;
+    u32   sprite_index;
+    SPRT* sprite;
+
+    Fishing_SetDrawMode(1, 1);
+    sprite       = Fishing_DrawSprite(2, 1, sprite_x, sprite_y);
+    sprite_index = icon_index & BYTE_MASK;
+    if (sprite_index != GAME_NONE) {
+        /* FAKE: base-hoist retains CLUT construction register order. */
+        clut = (((icon_index >> 4) + 0x1EB) << 6);
+        clut |= icon_index & 0xF;
+        sprite->clut = clut;
+        setUV0(sprite, ((sprite_index & 0x3) << 6), ((sprite_index >> 2) * 40));
+    }
+}
+
+/* Draws the item name, count and label in one column. */
+/* func_801E1004 */
+MATCH void Fishing_DrawCatchRow(s32 item, s32 count, s32 column) {
+    FishingAnchors anchors;
+    s32            i;
+    u8*            dst;
+    u8*            src;
+
+    anchors = D_801D0C30;
+    Fishing_SetDrawMode(0, 1);
+    for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
+        s32 x;
+        s32 y;
+        if (i == 0) {
+            x = (u8)anchors.anchor[0].x;
+            y = (u8)anchors.anchor[0].y - ((column & BYTE_MASK) * 20);
+        } else if (i == 1) {
+            x = (u8)anchors.anchor[1].x - ((column & BYTE_MASK) * 25);
+            y = (u8)anchors.anchor[1].y;
+        } else {
+            const u8* pair = (const u8*)&anchors + (i << 1);
+            x              = pair[0] + ((column & BYTE_MASK) * 25);
+            y              = pair[1];
+        }
+        Fishing_DrawSprite((i + 3) & BYTE_MASK, 1, x, y);
+    }
+
+    dst = g_UITextFormatBuffer;
+    if ((item & BYTE_MASK) == 0x16) {
+        for (i = 0; i < 12; i++) {
+            *dst++ = D_801E28C4[i];
+        }
+    } else if ((item & BYTE_MASK) == GAME_NONE) {
+        for (i = 0; i < 12; i++) {
+            *dst++ = D_801E28D0[i];
+        }
+    } else {
+        i   = 0;
+        src = (u8*)g_Items + (((item & BYTE_MASK) + ITEM_JELLYFISH) * ITEM_STRIDE);
+        while (i < 12) {
+            *dst = *src;
+            if (*src == 0) {
+                i++;
+                break;
+            }
+            i++;
+            dst++;
+            src++;
+        }
+    }
+    *dst = 0;
+    UI_TextDraw(112, 69 - ((u8)column * 20), 0, 15, g_UITextFormatBuffer);
+
+    if ((item & BYTE_MASK) != GAME_NONE) {
+        TEXT_Format(g_UITextFormatBuffer, g_FishingCatchRowFormat, count & BYTE_MASK);
+        for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
+            if (g_UITextFormatBuffer[i] == ' ') {
+                g_UITextFormatBuffer[i] = STRING_SPACE;
+            }
+        }
+        UI_TextDraw(47 - ((u8)column * 25), 115, 0, 3, g_UITextFormatBuffer);
+        TEXT_Format(g_UITextFormatBuffer, g_FishingCatchRowFormat, Fishing_CatchScore(item & BYTE_MASK, count & BYTE_MASK) & HALF_MASK);
+        for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
+            if (g_UITextFormatBuffer[i] == ' ') {
+                g_UITextFormatBuffer[i] = STRING_SPACE;
+            }
+        }
+        UI_TextDraw(((u8)column * 25) + 239, 115, 0, 3, g_UITextFormatBuffer);
+    }
+}
+
+/* Draws the roster panel and count caption. */
+/* func_801E1320 */
+MATCH void Fishing_DrawRank(s16 x, s16 y) {
+    FishingIcons     icons;
+    FishingThreshold thresholds;
+    u32              value;
+    u32              index;
+    FishingIcon*     record;
+    s32              i;
+
+    icons      = g_FishingRankIcons;
+    thresholds = D_801D0C70;
+
+    Fishing_SetDrawMode(3, 1);
+    Fishing_DrawSprite(6, 1, x, y);
+    Fishing_DrawSprite(7, 1, (x + 88), y);
+
+    value = Fishing_TotalScore();
+    index = 0;
+    while (1) {
+        if ((value & HALF_MASK) < thresholds.thresholds[index]) {
+            break;
+        }
+        index++;
+    }
+
+    record        = &icons.records[index];
+    D_801454EC[0] = index;
+    Fishing_DrawSprite(record->icon, 1, (x + 29), (y + 29));
+    if (record->first != 0) {
+        Fishing_DrawSprite(72, 1, (record->offset + 29 + x), (y + 33));
+        if (record->second != 0) {
+            Fishing_DrawSprite(72, 1, (record->offset + x + 36), (y + 33));
+        }
+    }
+
+    TEXT_Format(g_UITextFormatBuffer, D_801D0C8C, value & HALF_MASK);
+    for (i = 0; i < 5; i++) {
+        if (g_UITextFormatBuffer[i] == ' ') {
+            g_UITextFormatBuffer[i] = STRING_SPACE;
+        }
+    }
+    UI_TextDraw((x + 69), (y + 9), 0, 5, g_UITextFormatBuffer);
+}
+
+/* Draws the AREA030 icon cell at the given position and queues the
+ * sprite selected by the palette index, unless the index is the null value. */
+MATCH void Fishing_DrawIconRow(s16 cell_x, s16 cell_y, u16 icon_index) {
+    Fishing_SetDrawMode(3, 1);
+    Fishing_DrawSprite(12, 1, cell_x, cell_y);
+
+    if (icon_index != 65535) {
+        UI_TextDraw((cell_x + 10), (cell_y + 8), 0, TEXT_LENGTH_MAX, (u8*)(*(u16*)((u8*)MEM_PTR(const volatile u16, 0x80010000u) + icon_index * 2) + 0x80010000u));
+    }
+}
+
+/* Configures the dim semi-transparent AREA030 tile and appends it
+ * after selecting graphics mode 4. */
+/* func_801E16DC */
+MATCH void Fishing_DrawDimScreen(void) {
+    TILE* primitive;
+
+    Fishing_SetDrawMode(4, 2);
+    primitive = (TILE*)g_GfxPrimCursor;
+    SetTile(primitive);
+    primitive->b0 = 32;
+    primitive->g0 = 32;
+    primitive->r0 = 32;
+    setXY0(primitive, 0, 0);
+    setWH(primitive, SCREEN_WIDTH, SCREEN_HEIGHT);
+    SetSemiTrans(primitive, 1);
+    GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(TILE));
+}
+
+/* Draws the AREA030 shop box, its 8/11-cell rows, the two selection strips and the three record words. */
+/* func_801E1758 */
+MATCH void Fishing_DrawPromptBox(s32 x, s32 y) {
+    s16 sx;
+    s16 sy;
+    s32 i;
+
+    sy = y;
+    sx = x;
+    UI_WindowDraw(sx, y + 1, 100, 56, UI_WINDOW_OPEN_TOP_LEFT, g_WindowStyle);
+    Fishing_SetDrawMode(9, 1);
+    Fishing_DrawSprite(37, 1, sx, sy);
+    for (i = 0; i < 8; i++) {
+        Fishing_DrawSprite(38, 1, sx + 32 + i * 8, sy);
+    }
+    Fishing_DrawSprite(39, 1, sx + 72, sy);
+    Fishing_DrawSprite(40, 1, sx + 96, sy);
+    Fishing_DrawWindowFill(sx, sy + 24, 32, 0);
+    Fishing_DrawWindowFill(sx + 96, sy + 24, 32, 1);
+    Fishing_DrawSprite(48, 1, sx, sy + 56);
+    for (i = 0; i < 11; i++) {
+        Fishing_DrawSprite(49, 1, sx + 8 + i * 8, sy + 56);
+    }
+    Fishing_DrawSprite(50, 1, sx + 96, sy + 56);
+    UI_TextDraw(sx + 35, sy + 6, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_FISH));
+    UI_TextDraw(sx + 10, sy + 25, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_RETRY));
+    UI_TextDraw(sx + 10, sy + 41, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_EXIT));
+}
+
+/* Draws the AREA030 selector box. */
+/* func_801E19CC */
+MATCH void Fishing_DrawCautionBox(s32 x, s32 y) {
+    u16 panel_x;
+    s16 sx = x;
+    s16 sy = y;
+    s32 i;
+
+    panel_x = x;
+    UI_WindowDraw(panel_x, ((y + 1)), 179, 66, UI_WINDOW_OPEN_TOP_LEFT, g_WindowStyle);
+    Fishing_SetDrawMode(9, 1);
+    Fishing_DrawSprite(37, 1, sx, sy);
+    for (i = 0; i < 15; i++) {
+        Fishing_DrawSprite(38, 1, (sx + 32 + i * 8), sy);
+    }
+    Fishing_DrawSprite(39, 1, (sx + 152), sy);
+    Fishing_DrawSprite(40, 1, (sx + 176), sy);
+    Fishing_DrawWindowFill(sx, (sy + 24), 40, 0);
+    Fishing_DrawWindowFill((sx + 176), (sy + 24), 40, 1);
+    Fishing_DrawSprite(48, 1, sx, (sy + 64));
+    for (i = 0; i < 21; i++) {
+        Fishing_DrawSprite(49, 1, (sx + 8 + i * 8), (sy + 64));
+    }
+    Fishing_DrawSprite(50, 1, (sx + 176), (sy + 64));
+    UI_TextDraw((sx + 62), (sy + 6), 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_CAUTION));
+    UI_TextDraw((sx + 6), (sy + 25), 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_TOO_MANY_ITEMS));
+}
+
+/* Whether every fish species is held at the stack limit: counts the item slots
+ * of ITEM_JELLYFISH through ITEM_MACKEREL that are full. */
+/* func_801E1C10 */
+MATCH bool Fishing_FishStacksFull(void) {
+    s32 fish;
+    s32 count;
+    s32 i;
+
+    fish  = ITEM_JELLYFISH;
+    count = 0;
+    while (fish <= ITEM_MACKEREL) {
+        for (i = 0; i < INV_SLOTS_PER_CATEGORY; i++) {
+            if (g_InventoryIds[ITEM_CATEGORY_ITEM][i] == fish && g_InventoryCounts[ITEM_CATEGORY_ITEM][i] == ITEM_STACK_MAX) {
+                count++;
+            }
+        }
+        fish++;
+    }
+    return count >= FISHING_FISH_SPECIES;
+}
+
+/* When the mode byte `g_FishingNewRecord` is set and bit 0x8 of the shared
+ * state word `g_FrameCount` is set, selects graphics mode 3/1 and routes the
+ * marker helper `Fishing_DrawSprite` for id 0x47 at (0x1A, 0x5C). */
+MATCH void func_801E1C7C(void) {
+    if (g_FishingNewRecord == 0) {
+        return;
+    }
+    if ((g_FrameCount & 0x8) == 0) {
+        return;
+    }
+    Fishing_SetDrawMode(3, 1);
+    Fishing_DrawSprite(71, 1, 26, 92);
+}

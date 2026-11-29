@@ -1,5 +1,9 @@
-/* area073's code in link order: one translation unit for the whole .text run. */
+/* area073: one source file; the bytes show no boundary inside this image. */
 #include "area073_13.h"
 
 #include "overlays/area/shared/Area_SpawnWeightedActor.h"
-#include "Area_SpawnWeightedActorOp.c"
+
+/* func_801F2D2C */
+MATCH void Area_SpawnWeightedActorOp(void) {
+    Area_SpawnWeightedActor();
+}

@@ -1,9 +1,100 @@
-/* area043's code in link order: one translation unit for the whole .text run. */
+/* area043: one source file; the bytes show no boundary inside this image. */
 #include "area043_13.h"
 
-#include "Area_RunActorStep.c"
-#include "func_801F2C48.c"
-#include "func_801F2D0C.c"
-#include "func_801F2E28.c"
-#include "func_801F2FBC.c"
-#include "func_801F3070.c"
+/* func_801F2C04 */
+MATCH s32 Area_RunActorStep(void) {
+    SYS_DISPATCH_BYTE(D_801F37F8, SELF(Actor)->unk_04);
+}
+
+MATCH void func_801F2C48(void) {
+    Actor* tint;
+
+    g_CurrentActor->unk_93 = GFX_PaletteAllocFade(g_Self, 0, 0, 0, 1);
+    SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
+    /* The ActorTint word: its flags byte and three signed fade steps; unk_48, unk_04 and
+     * unk_7E have no names. */
+    tint                          = SELF(Actor);
+    tint->tint.steps.delta.b      = -0x40;
+    tint->tint.steps.delta.g      = -0x40;
+    tint->tint.steps.delta.r      = -0x40;
+    SELF(Actor)->tint.bytes.flags = 1;
+    SELF(Actor)->unk_48           = 2;
+    SELF(Actor)->unk_04           = 1;
+    g_CurrentActor->unk_7E        = g_CurrentActor->unk_7E - 2;
+}
+
+MATCH void func_801F2D0C(void) {
+    s8     tuneA;
+    s8     tuneB;
+    s8     tuneC;
+    Actor* spad;
+    Actor* spad2;
+
+    spad  = SELF(Actor);
+    tuneA = spad->tint.steps.delta.r;
+    if (tuneA != -0x80) {
+        spad->tint.steps.delta.r = (tuneA - 2);
+    }
+    spad2 = SELF(Actor);
+    tuneB = spad2->tint.steps.delta.g;
+    if (tuneB != -0x80) {
+        spad2->tint.steps.delta.g = (tuneB - 2);
+        spad2                     = SELF(Actor);
+    }
+    tuneC = spad2->tint.steps.delta.b;
+    if (tuneC != -0x80) {
+        spad2->tint.steps.delta.b = (tuneC - 2);
+    }
+    SELF(Actor)->scale.x += 2048;
+    SELF(Actor)->scale.y += 2048;
+    if ((SELF(Actor)->tint.raw & ~0xFF) == 0x80808000) {
+        GFX_PaletteFreeFade(g_CurrentActor->unk_93);
+        SELF(Actor)->header.flags |= 0x40;
+        SELF(Actor)->unk_04 = 0;
+    } else {
+        g_CurrentActor->unk_7E -= 2;
+    }
+}
+
+MATCH void func_801F2E28(void) {
+    u8 slot;
+
+    slot                        = Actor_FindFreeSpawned();
+    g_ScratchPad.cells.bytes[0] = slot;
+    if (slot != GAME_NONE) {
+        g_SpawnedActors[slot].header.flags                       = ACTOR_FLAG_IN_USE;
+        /* Kept: retail re-reads the staged slot byte for every row store, so this index must come
+         * back from the scratchpad instead of from the local. */
+        g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type        = 0x37;
+        g_SpawnedActors[g_ScratchPad.cells.bytes[0]].unk_2C      = 0x64;
+        g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer       = 1;
+        g_SpawnedActors[g_ScratchPad.cells.bytes[0]].unk_06      = 0;
+        g_SpawnedActors[g_ScratchPad.cells.bytes[0]].pos.x.fixed = SELF(Actor)->pos.x.fixed;
+        g_SpawnedActors[g_ScratchPad.cells.bytes[0]].pos.y.fixed = SELF(Actor)->pos.y.fixed;
+        g_SpawnedActors[g_ScratchPad.cells.bytes[0]].pos.z.fixed = SELF(Actor)->pos.z.fixed + TO_COORD(128);
+    }
+}
+
+MATCH void func_801F2FBC(void) {
+    Actor* work;
+
+    func_80196718(g_Self);
+    Area_SceneSelectRecord(0x1BD);
+    Script_Select(0);
+    SELF(Actor)->mirror           = 0;
+    SELF(Actor)->scale.x          = 57344;
+    SELF(Actor)->scale.y          = 57344;
+    g_CurrentActor->unk_93        = func_8019651C(SELF(u8), 0, 0, 0, 1);
+    SELF(Actor)->tint.bytes.flags = 1;
+    work                          = SELF(Actor);
+    work->tint.steps.delta.b      = 0x14;
+    work->tint.steps.delta.g      = 0x14;
+    work->tint.steps.delta.r      = 0x14;
+    SELF(Actor)->unk_2B           = 3;
+}
+
+MATCH void func_801F3070(void) {
+    SYS_SetFlag(g_SceneEventFlags, 127U);
+    Area_CellSetPalette(68, 11);
+    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
+}

@@ -29,9 +29,8 @@ NON_MATCHING u8 Script_OpsRunAppearance(void* sub, s32 target, u8 value) {
     u8* code;
     u8* cmd;
     u8  slot;
-    s32 want;
     s32 cur;
-    s32 val;
+    s8  turn_delta;
     u16 next;
     u8  goal;
     u16 step;
@@ -73,13 +72,13 @@ NON_MATCHING u8 Script_OpsRunAppearance(void* sub, s32 target, u8 value) {
             CUR(sub) += 3;
             break;
         case ACTOR_SCRIPT_APPEARANCE_ADD_SCALE:
-            LOBU(SELF(Actor)->vx) = (code + CUR(sub))[1];
+            SELF(Actor)->unk_48 = (code + CUR(sub))[1];
             SELF(Actor)->scale.x += PACK24(code + CUR(sub), 2);
             SELF(Actor)->scale.y += PACK24(code + CUR(sub), 4);
             CUR(sub) += 5;
             break;
         case ACTOR_SCRIPT_APPEARANCE_SUB_SCALE:
-            LOBU(SELF(Actor)->vx) = (code + CUR(sub))[1];
+            SELF(Actor)->unk_48 = (code + CUR(sub))[1];
             SELF(Actor)->scale.x -= PACK24(code + CUR(sub), 2);
             SELF(Actor)->scale.y -= PACK24(code + CUR(sub), 4);
             CUR(sub) += 5;
@@ -100,7 +99,7 @@ NON_MATCHING u8 Script_OpsRunAppearance(void* sub, s32 target, u8 value) {
             CUR(sub) += 3;
             break;
         case ACTOR_SCRIPT_APPEARANCE_ADD_SCALE_AND_MOVE:
-            LOBU(SELF(Actor)->vx) = 2;
+            SELF(Actor)->unk_48 = 2;
             SELF(Actor)->scale.x += PACK24(code + CUR(sub), 1);
             SELF(Actor)->scale.y += PACK24(code + CUR(sub), 3);
             SELF(Actor)->pos.x.fixed += PACK24(code + CUR(sub), 5);
@@ -115,11 +114,11 @@ NON_MATCHING u8 Script_OpsRunAppearance(void* sub, s32 target, u8 value) {
                 CUR(sub) += 2;
             } else {
                 target = cmd[2];
-                want   = slot + 1;
-                if (!(target & 0x80)) {
-                    want = slot - 1;
+                if (target & 0x80) {
+                    SELF(Actor)->direction = (slot + 1) & 7;
+                } else {
+                    SELF(Actor)->direction = (slot - 1) & 7;
                 }
-                SELF(Actor)->direction = want & 7;
                 if (Actor_GetOwner() != 1) {
                     Script_DispatchSelector(SELF(Actor)->direction);
                 } else {
@@ -138,9 +137,10 @@ NON_MATCHING u8 Script_OpsRunAppearance(void* sub, s32 target, u8 value) {
             g_CurrentActor->unk_94 = (code + CUR(sub))[1];
             CUR(sub) += 1;
             break;
-        case ACTOR_SCRIPT_APPEARANCE_SELECT_SCENE_SCRIPT:
-            cmd = code + CUR(sub);
-            Area_SceneSelectRecord(cmd[2] | (cmd[1] << 8));
+        case ACTOR_SCRIPT_APPEARANCE_SELECT_SCENE_SCRIPT: {
+            const u8* scene = code + CUR(sub);
+            Area_SceneSelectRecord(scene[2] | (scene[1] << 8));
+        }
             Script_Select((code + CUR(sub))[3]);
             FIELD(s8, g_Self, 0x2Au) = (code + CUR(sub))[4] & 1;
             CUR(sub) += 4;
@@ -158,12 +158,13 @@ NON_MATCHING u8 Script_OpsRunAppearance(void* sub, s32 target, u8 value) {
             goal = g_Game.members[0].facing ^ 4;
             step = cur;
             if (step != goal) {
-                val  = goal - cur;
-                goal = step + 1;
-                if ((val << 0x18) <= 0) {
-                    goal = step - 1;
+                s32 direction;
+                turn_delta = goal - cur;
+                direction  = step + 1;
+                if (turn_delta <= 0) {
+                    direction = step - 1;
                 }
-                SELF(Actor)->direction = goal & 7;
+                SELF(Actor)->direction = direction & 7;
                 if (Actor_GetOwner() != 1) {
                     Script_DispatchSelector(SELF(Actor)->direction);
                 } else {
