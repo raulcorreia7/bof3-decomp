@@ -67,5 +67,3 @@ MATCH void func_801EF1A4(void) {
         SELF(PartyMember)->header.step += 1;
     }
 }
-
-/* func_801EF324 */
