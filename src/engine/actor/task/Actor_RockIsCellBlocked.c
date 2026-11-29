@@ -1,7 +1,6 @@
 #include "engine/game/00/game_00.h"
 
-/* callers pass words and the function narrows them on entry; stale_a3 arrives as the packed probe word whose
- * high half takes the tile y. */
+/* Callers pass words and the function narrows them on entry; stale_a3 arrives as the packed probe word whose high half takes the tile y. */
 /* func_8019C4F0 */
 /* Returns whether one map cell stops the rock: off the map, a cliff, a drop or a solid cell code. */
 MATCH s32 Actor_RockIsCellBlocked(s32 raw_x, s32 raw_y, s32 stale_a2, s32 stale_a3) {

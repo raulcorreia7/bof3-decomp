@@ -12,7 +12,7 @@ MATCH bool Actor_RockHit(void) {
     } else {
         other = Game_GetPartySize(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0);
         if (other == slot) {
-            goto fail; /* the other slot is the same slot */
+            goto fail;
         }
         if (other != 0) {
             g_Game.members[other].header.step = 1;

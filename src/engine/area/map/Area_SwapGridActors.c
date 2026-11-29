@@ -1,7 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* swaps two entries of the g_AreaGridActors queue.
- */
+/* Swaps two entries of the g_AreaGridActors queue. */
 MATCH void Area_SwapGridActors(s32 first, s32 second) {
     s32* a;
     s32* b;

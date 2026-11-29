@@ -1,7 +1,6 @@
 #include "engine/game/00/game_00.h"
 
-/* Draws the four edges and the cut corners of the rectangle at (x, y) in the colour row of the window
- * style; the high nibble of the flag byte cuts the corners. */
+/* Draws the four edges and the cut corners of the rectangle at (x, y) in the colour row of the window style; the high nibble of the flag byte cuts the corners. */
 #ifdef NON_MATCHING
 NON_MATCHING void UI_WindowDrawOutline(s32 x, s32 y, s32 width, s32 height, s32 flags) {
     u16 corner[4];

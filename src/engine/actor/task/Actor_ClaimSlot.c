@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* claims the free record slot reported by Actor_FindFreeSpawned and fills its
- * header, the two signed words, the id byte and the two halfword fields.
- */
+/* Claims the free record slot reported by Actor_FindFreeSpawned and fills its header, the two signed words, the id byte and the two halfword fields. */
 /* func_8015CB18 */
 MATCH s32 Actor_ClaimSlot(s32 raw_id, s32 raw_vx, s32 raw_selection, s32 raw_x, s32 raw_y) {
     u16 id        = raw_id;

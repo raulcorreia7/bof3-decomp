@@ -17,7 +17,7 @@ MATCH void Actor_RunRoute(void* entity) {
     savedState = LOHU(rec[0x7E]);
     savedFlag  = rec[0x76];
     if (SELF(Actor)->timer != 0) {
-        goto only_update; /* the pending entity update runs alone */
+        goto only_update;
     }
     mode = rec[0x78];
     rate = g_RouteSpeedScale[mode];

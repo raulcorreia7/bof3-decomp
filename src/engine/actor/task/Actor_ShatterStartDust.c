@@ -17,7 +17,6 @@ loop:
     work        = SELF(Actor);
     *dst        = work->pos.x.fixed;
     *(dst2 - 5) = work->pos.y.fixed;
-    /* Third coord word follows y.fixed with no named field. */
     *(dst2 - 4) = ((s32*)&work->pos.x.fixed)[2];
     count += 1;
     *(dst2 - 2) = RANDOM_MASK(0xFF) - 0x80;

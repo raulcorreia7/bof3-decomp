@@ -27,8 +27,7 @@ MATCH void Actor_SpawnAttached(u8* script) {
 
     SELF(Actor)->header.flags = ACTOR_FLAG_IN_USE;
 
-    /* The outer shadow assignment forms the slot offset before the position
-     * flag test, as retail schedules it. */
+    /* The outer shadow assignment forms the slot offset before the position flag test, as retail schedules it. */
     work                                               = SELF(Actor);
     g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_x = work->pos.x.fixed = (script[7] << 16) | (script[6] != 0 ? 0x8000 : 0);
 

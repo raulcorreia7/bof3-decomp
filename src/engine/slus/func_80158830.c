@@ -1,7 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* One 8-byte move entry. The u16 flags field overlaps the high half of the
- * control word, so the views share a union. */
+/* One 8-byte move entry. */
 typedef union MoveEntry {
     u32 control;
 
@@ -20,8 +19,7 @@ typedef union MoveEntry {
     } bytes;
 } MoveEntry;
 
-/* Draws the record's selected move entry as a display rectangle and queues the primitive.
- */
+/* Draws the record's selected move entry as a display rectangle and queues the primitive. */
 MATCH void func_80158830(void* obj) {
     RECT       rect;
     MoveEntry* entry;

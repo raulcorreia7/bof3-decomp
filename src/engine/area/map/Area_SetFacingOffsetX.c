@@ -12,14 +12,12 @@ MATCH void Area_SetFacingOffsetX(u8 route_index) {
     } else {
         g_AreaCameraSpeed = 8;
     }
-    /* The retail build reloads the step table at each use: a non-const view
-     * keeps the three reads separate. */
+    /* The retail build reloads the step table at each use: a non-const view keeps the three reads separate. */
     step              = g_AreaCameraSpeed * ((u8*)g_RouteSpeedScale)[D_80143FC0];
     scale             = 0x80 / step;
     g_AreaCameraSpeed = step;
     x                 = g_PartyX + g_FacingOffsets[route_index].x * ((u8*)g_RouteSpeedScale)[D_80143FC0] * scale * D_80143FC3;
-    /* FAKE: a const view lets the scheduler hoist the y table load above the x
-     * store; the retail build keeps it after. */
+    /* FAKE: a const view lets the scheduler hoist the y table load above the x store; the retail build keeps it after. */
     do {
         g_PartyX = x;
     } while (0);

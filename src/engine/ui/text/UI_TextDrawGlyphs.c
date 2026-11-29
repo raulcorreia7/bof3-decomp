@@ -1,10 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* draws a text record through the shared sprite cursor: STRING_COLOR selects the next byte as a
- * palette source, STRING_NOCOLOR restores the saved one, STRING_NEWLINE advances a line, STRING_VAR recurses into a
- * 0x20-byte row, STRING_NUM selects a glyph from the 21-column sheet, and ordinary bytes use the 31-column sheet;
- * glyphs are 8 wide with height from D_8017F580. The second argument budgets the bytes consumed.
- */
+/* Draws a text record through the shared sprite cursor: STRING_COLOR selects the next byte as a palette source, STRING_NOCOLOR restores the saved one, STRING_NEWLINE advances a line, STRING_VAR recurses into a 0x20-byte row, STRING_NUM selects a glyph from the 21-column sheet, and ordinary bytes use the 31-column sheet. */
 MATCH u8* UI_TextDrawGlyphs(u8 palette, u8 byte_count, u8* text) {
     u8* str;
     u8  current_palette;

@@ -1,9 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* counts the row bytes of the D_801490B0 stream into the
- * D_801490CF table and lays out the panel box from that count and
- * D_801490C6.
- */
+/* Counts the row bytes of the D_801490B0 stream into the D_801490CF table and lays out the panel box from that count and D_801490C6. */
 /* func_8015A554 */
 #ifdef NON_MATCHING
 NON_MATCHING void UI_MessageLayoutChoicePanel(void) {

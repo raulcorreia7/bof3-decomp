@@ -1,7 +1,6 @@
 #include "engine/game/00/game_00.h"
 
 /* func_80198C38 */
-/* Runs menu frames until the window effect is idle. */
 MATCH void UI_WindowWaitEffect(u8 wait_steps) {
     do {
         SYS_ThreadWait(1);

@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* releases the cell's low-12-bit prim_slot, then the nonzero pad1 and pad2 link
- * slots of its g_AreaCellPrims slot.
- */
+/* Releases the cell's low-12-bit prim_slot, then the nonzero pad1 and pad2 link slots of its g_AreaCellPrims slot. */
 MATCH void Area_CellReleasePrims(AreaCell* entry) {
     u16 id;
     u16 value;

@@ -26,7 +26,7 @@ loop_1: /* scan each 8-byte bounds entry until one contains (x, y) */
         goto block_5;
     }
     return entry;
-block_5: /* advance both the entry pointer and the bounds cursor */
+block_5:
     cursor += 8;
     entry += 8;
     goto loop_1;

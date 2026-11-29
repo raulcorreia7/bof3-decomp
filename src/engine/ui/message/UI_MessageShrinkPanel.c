@@ -1,10 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* advances the panel's two 12.4 axes by half their per-frame steps
- * and, when an axis reaches zero, snaps that axis to the mode-keyed table
- * value; completing both axes steps the panel state, otherwise the box is
- * redrawn through UI_WindowDrawBoxOutline.
- */
+/* Completing both axes steps the panel state, otherwise the box is redrawn through UI_WindowDrawBoxOutline. */
 /* func_80159580 */
 MATCH void UI_MessageShrinkPanel(void) {
     MenuPanelTask* task;

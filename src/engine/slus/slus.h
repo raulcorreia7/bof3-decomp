@@ -2,10 +2,7 @@
 #define SLUS_004_22_H
 #define ENGINE_LOCAL_DECLS
 
-/* The main executable's local declarations: the EMI loader, its CD and SPU
- * state, the window state and the data symbols its units share. The shared
- * subsystem headers own the cross-image names; only this executable includes
- * this file. */
+/* The main executable's local declarations. */
 #include "common/geometry.h"
 #include "game.h"
 #include "sys/cd.h"
@@ -60,16 +57,12 @@
 #define COPY_KERNEL_ENTRY          ((u32) & D_8016432C) /* resume entry of the stream copy kernel */
 #define MAP_ZONE_COUNT             666                  /* records in g_AreaEncounterZones */
 #define MAP_ZONE_LIST_COUNT        200                  /* lists in g_EncounterZones, one per map index */
-/* The tone a record reader looked up last: D_8018B40C is the tone's offset inside
- * the VAB header at `vab_header` (a word of g_SndBankHeaders). */
+/* The tone a record reader looked up last. */
 #define SE_TONE(vab_header)        ((VagAtr*)(D_8018B40C + (vab_header)))
 #define g_SceneRecord              (*(RecordKey*)&g_ScenarioState)
 #define g_CurrentActor             ((u8*)g_CurrentActor)
 
-/* Store the row entry the menu selection picks and latch the delay it selects.
- * Kept: as an inline the row literal folds into `addiu` where retail shifts
- * first (instruction 4 differs in 4 of 4 members); the member also returns from
- * inside. */
+/* Kept: as an inline the row literal folds into `addiu` where retail shifts first (instruction 4 differs in 4 of 4 members); the member also returns from inside. */
 #define SLUS_SELECT_ANSWER_MESSAGE(row, delay0, delay1)                                   \
     do {                                                                                  \
         u16 value;                                                                        \
@@ -88,10 +81,7 @@
         g_ScriptVars[0] = (u8)value;                                                      \
     } while (0)
 
-/* Force the word's top byte to the bundle tag and run its bundle-list entry. A
- * bare statement macro: the member declares `word`. The do/while form moves
- * bytes. Kept: as an inline the bundle tag is an argument and the mask
- * loads into $a1 instead of $v1 (2 of 2 members differ). */
+/* Force the word's top byte to the bundle tag and run its bundle-list entry. */
 #define SLUS_RETAG_BUNDLE_AND_RUN(bundle_tag)                                                         \
     word    = (*record & 0x00FFFFFF) | (bundle_tag);                                                  \
     *record = word;                                                                                   \
@@ -108,7 +98,7 @@
         g_SndSELayer0SPUVoice = (se_records)[g_SndSERecord * 4 + 3]; \
         break;
 
-/* Bank record reader: loads record g_SndSERecord of the bank's record table into layer 0 and fills one more layer on each next voice (wrapping at 24). The head is the one body of banks 0 to 6; the alias switch that follows lets another bank supply the tone and voice. */
+/* Bank record reader: loads record g_SndSERecord of the bank's record table into layer 0 and fills one more layer on each next voice (wrapping at 24). */
 #define SLUS_READ_BANK_SE_HEAD(bank, se_records, tones)                                                                                   \
     s32 record;                                                                                                                           \
     s16 program;                                                                                                                          \
@@ -179,7 +169,6 @@
         }                                                                                                                                 \
     }
 
-/* The record reader of banks 0, 4, 5 and 6, whose alias banks are 1 to 3. */
 #define SLUS_READ_BANK_SE(bank, se_records, tones)                    \
     SLUS_READ_BANK_SE_HEAD(bank, se_records, tones)                   \
     if (g_SndSEAliasBank != 0) {                                      \
@@ -238,11 +227,7 @@ typedef struct PanelSortDepth {
 
 ASSERT_SIZE(PanelSortDepth, 0xC);
 
-/* The SPU voice record the sound units index: _SsReadDeltaValue walks the byte
- * stream through cursor at +0x04 and accumulates at +0x80, _SsVmSetSeqVol sets
- * the rate byte at +0x12 and the volume/pan pair at +0x74/+0x76. Both models
- * end at 0xAC; the fields they cover do not overlap, so one record keeps both
- * spellings and the bytes between them stay unnamed. */
+/* The SPU voice record the sound units index: _SsReadDeltaValue walks the byte stream through cursor at +0x04 and accumulates at +0x80, _SsVmSetSeqVol sets the rate byte at +0x12 and the volume/pan pair at +0x74/+0x76. */
 typedef struct SoundVoice {
     u8  pad_00[4];    /* +0x00 */
     u8* cursor;       /* +0x04 byte stream cursor */
@@ -282,9 +267,7 @@ typedef struct {
 
 ASSERT_SIZE(Rec_8017F5B4, 0x04);
 
-/* Row of the D_8017F960 panel table: tile column offset, tile row offset and
- * the row step multiplied by the panel index; read through the interior symbols
- * D_8017F962 and D_8017F964 by UI_MessageDrawPresetRows and UI_MessageDrawPresetCursor. */
+/* Row of the D_8017F960 panel table. */
 typedef struct {
     s16 col_offset;
     s16 row_offset;
@@ -293,9 +276,7 @@ typedef struct {
 
 ASSERT_SIZE(WindowTextRow, 0x06);
 
-/* The bank records at g_EmiBanks seen from its second symbol, 0x80146780 (EMIBank + 4):
- * EMI_VabLoadHeader and SND_SetBankLayout reach it through this symbol and a typed
- * EMIBank access moves their register allocation. */
+/* The bank records at g_EmiBanks seen from its second symbol, 0x80146780 (EMIBank + 4): EMI_VabLoadHeader and SND_SetBankLayout reach it through this symbol and a typed EMIBank access moves their register allocation. */
 typedef struct EMIAudioLink {
     u32 word;
     u8  unk_04[8];
@@ -306,8 +287,7 @@ typedef struct EMIAudioLink {
 
 ASSERT_SIZE(EMIAudioLink, 0x14);
 
-/* The selected record byte at 0x80146870/0x80146874: the equality and order
- * tests read it unsigned, the getter returns it sign-extended. */
+/* The selected record byte at 0x80146870/0x80146874: the equality and order tests read it unsigned, the getter returns it sign-extended. */
 typedef union RecordKey {
     s8 sbyte; /* 0x00 */
     u8 ubyte; /* 0x00 */
@@ -315,8 +295,7 @@ typedef union RecordKey {
 
 ASSERT_SIZE(RecordKey, 0x1);
 
-/* The six-byte panel row view that starts at row +2: its last halfword is the
- * next row's +0. UI_MessageDrawPresetCursor indexes it by the selection byte. */
+/* The six-byte panel row view that starts at row +2: its last halfword is the next row's +0. */
 typedef struct PanelRowWindow {
     s16 row_offset;
     s16 scale;
@@ -325,8 +304,7 @@ typedef struct PanelRowWindow {
 
 ASSERT_SIZE(PanelRowWindow, 0x6);
 
-/* The loader cursor cell 0x80146844: the header scan walks it by byte, the
- * transfer path indexes it by the 0x10-byte slot. */
+/* The loader cursor cell 0x80146844: the header scan walks it by byte, the transfer path indexes it by the 0x10-byte slot. */
 typedef union OverlaySlotCursor {
     u8*          bytes; /* 0x00 */
     EMITocEntry* slots; /* 0x00 */
@@ -360,8 +338,7 @@ extern u8                 D_800E3800;
 extern u8                    D_80142CC0[];
 /* D_80143740 */
 extern u32                   g_AreaCellPackets[];
-/* SLUS-only state: overlays declare these addresses with their own views, so
- * the registry does not emit them; g_SysThreads stays in sys/sched.h. */
+/* SLUS-only state: overlays declare these addresses with their own views, so the registry does not emit them; g_SysThreads stays in sys/sched.h. */
 extern u_long                D_80143DB8;
 extern struct XF_HDR         g_LogoHeader;
 extern u8                    D_80143F48[];
@@ -376,8 +353,7 @@ extern void*                 g_SysSectorBuffer;
 extern u32                   g_GfxUploadCursor;
 extern u16                   D_80145A54[];
 /* Pad repeat decoder state words; shop also reads them (func_801D5D98). */
-/* Text cursor cells: the draw-text entry seeds them and the line printer
- * computes with them. */
+/* Text cursor cells: the draw-text entry seeds them and the line printer computes with them. */
 extern u16                   D_80145ACA;
 extern u16                   D_80145ACC;
 extern s32                   D_80145DA0;
@@ -422,8 +398,7 @@ extern u32                   g_EmiSlotSectors[];
 extern EMIBank               g_EmiBanks[SND_BANK_COUNT];
 /* D_80146780 */
 extern volatile EMIAudioLink g_EmiBankLinks[];
-/* FAKE: retail stores each bank field through its own symbol, one lui per store, and only SND_SetBankLayout
- * does; the g_EmiBanks, g_SndBankHeaders and g_SndBankSequences views share one lui and give 0x314 bytes, not 0x31C. */
+/* FAKE: retail stores each bank field through its own symbol, one lui per store, and only SND_SetBankLayout does; the g_EmiBanks, g_SndBankHeaders and g_SndBankSequences views share one lui and give 0x314 bytes, not 0x31C. */
 /* D_80146784 */
 extern u8*                   g_EmiBank0SERecords;
 /* D_80146788 */
@@ -575,7 +550,7 @@ extern s32                   D_801481F0;
 extern s32                   D_801481F4;
 extern s32                   D_80148200;
 extern u8                    D_8014820C;
-/* The work-record table: func_8014D4E0 appends g_Self, func_8014BB20 sorts it by the s16 at +0x3E. */
+/* The work-record table: Area_AddActor appends g_Self, Area_DrawActors sorts it by the s16 at +0x3E. */
 extern Actor*                D_80148214[];
 /* D_8014828C */
 extern s32                   g_AreaGridActors[];
@@ -636,9 +611,7 @@ extern const StepRoutines8        g_UIMessageChoiceStateStepRoutines;
 extern const StepRoutines6        g_UIMessageScrollStateStepRoutines;
 /* D_80149AB4 */
 extern const StepRoutines6        g_UIMessageChoiceModeRoutines;
-/* The 16-entry handler table (code addresses 0x80152370..0x801526C8, the step
- * handlers that follow UI_MessageDispatchStep): the shared step byte's indices at and
- * above 0x80 dispatch through it. */
+/* The 16-entry handler table (code addresses 0x80152370..0x801526C8, the step handlers that follow UI_MessageDispatchStep): the shared step byte's indices at and above 0x80 dispatch through it. */
 /* D_80149ACC */
 extern const StepRoutines16       g_UIMessageStepRoutines;
 /* D_80149B30 */
@@ -695,18 +668,7 @@ extern u8                         D_80182175;
 extern u8                         D_80182176;
 extern u8                         D_80182177;
 extern s32                        D_801821D0;
-/* The readers resolve a tone through `g_SndBankHeaders[bank]`: one header pointer
- * per bank, installed by `SND_SetBankLayout` (`0x80161808`). The reader indexes
- * the header at `0x820 + 512*program + 32*tone` and copies the tone's volume,
- * pan, pitch tune and min note into voice state.
- *
- * The shipped tables make the address more than that formula. The program
- * offset table `0x801821E0` holds four halfwords `{0, 512, 1024, 0}`, and the
- * readers index it with the record's program 0-7. Program 3 therefore reads 0,
- * and programs 4-7 read the first tone-table halfwords (0, 32, 64, 96), so the
- * slot is not `512 * program`. The quirk affects 1,248 entries, all bank 6
- * programs 3-7 in the 200 `BIN/BENEMY` banks. It is shipped-engine behavior, not
- * the record's meaning. */
+/* Program 3 therefore reads 0, and programs 4-7 read the first tone-table halfwords (0, 32, 64, 96), so the slot is not `512 * program`. */
 extern u16                        g_VabProgramOffsets[4];
 extern u16                        g_VabToneOffsets[80];
 extern u16                        g_SndVolumeLevels[80];
@@ -732,7 +694,7 @@ extern u32          D_80183A1C[17];
 extern u32          D_80183A60[4];
 extern u16          D_80183A70[];
 extern u32          g_SysStartupReturn; /* start of the BSS stup2 clears */
-/* The four layers of the SE being played, one 0x28-byte block each: the bank readers fill them and SND_SEPlay keys each on with SsUtKeyOnV. The VAB id of every layer is g_SndSEVabId, in block 0. Kept as scalars: an array of records changes SND_SEPlay, SND_SEQueueSelection and SND_SEReadBank0 to 6. */
+/* The four layers of the SE being played, one 0x28-byte block each: the bank readers fill them and SND_SEPlay keys each on with SsUtKeyOnV. The VAB id of every layer is g_SndSEVabId, in block 0. */
 /* D_8018B308 */
 extern s16          g_SndSELayer0Program;
 /* D_8018B30C */
@@ -857,10 +819,7 @@ extern u8*                  g_ItemCategoryIds[];
 extern u8*                  g_ItemCategoryCounts[];
 /* Ability elements and flags share a 16-bit mask in this image. */
 extern u16                  D_801CA71C;
-/* The scratchpad work cell. Not volatile: 37 matched SLUS readers keep the
- * pointer in a register across a block (func_8015AD00 at +0xBC), and a volatile
- * cell adds a reload there. A unit that must reload it after a call assigns it
- * to a local at the call boundary. */
+/* Not volatile: 37 matched SLUS readers keep the pointer in a register across a block (func_8015AD00 at +0xBC), and a volatile cell adds a reload there. */
 extern u8                   D_801EFEFC;
 extern u8                   D_801F016C;
 extern u8                   D_801F0488;
@@ -1145,7 +1104,7 @@ u8*                               func_801642F4(u8* dst, const u8* src, u32 coun
 extern void                       func_80167428(void);
 /* func_8016BA04 */
 void                              SND_QuitSPU(void);
-extern const BundleOpcodeCallback g_BundleRecordOpcodes[]; /* interior of g_BundleOpcodes (index 3); a separate symbol keeps func_801584A4 matching */
+extern const BundleOpcodeCallback g_BundleRecordOpcodes[]; /* interior of g_BundleOpcodes (index 3); a separate symbol keeps Area_BundleRunRecords matching */
 extern u8                         D_8017F90D;
 s32                               func_801A17A0(u8* entry_record);
 void                              func_801D0C04(void);

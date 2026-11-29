@@ -49,7 +49,6 @@ MATCH void Actor_RunWanderHome(Actor* record) {
             spad_e = SELF(Actor);
             if (spad_e->header.mode != ACTOR_MODE_TURN) {
                 spad_e->direction = saved;
-                /* Shared tail: resume the route and run the step. */
                 goto block_14;
             }
         } else {
@@ -57,7 +56,7 @@ MATCH void Actor_RunWanderHome(Actor* record) {
             SELF(Actor)->direction = saved;
         block_14:
             func_801A2AE4(record, saved);
-            goto block_15; /* the two paths share the exit */
+            goto block_15;
         }
     } else {
     block_15:

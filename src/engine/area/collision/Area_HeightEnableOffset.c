@@ -1,7 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* latches the active mode's sub-state flag into g_AreaHeightOffsetEnabled.
- */
+/* Latches the active mode's sub-state flag into g_AreaHeightOffsetEnabled. */
 MATCH void Area_HeightEnableOffset(void) {
     s32 flag;
 

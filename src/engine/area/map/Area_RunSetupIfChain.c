@@ -15,7 +15,6 @@ MATCH u8* Area_RunSetupIfChain(u8* script) {
     for (;;) {
         op = *script;
         if (op == 0xF5) {
-            /* stream terminator: return the cursor after it */
             goto done;
         }
         if (op == 0xF6) {

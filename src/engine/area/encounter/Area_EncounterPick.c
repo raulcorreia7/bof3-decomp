@@ -19,7 +19,7 @@ loop:
         index += 1;
         base += 9;
         if ((index & BYTE_MASK) < 8U) {
-            goto loop; /* try the next weight record */
+            goto loop;
         }
         return 0;
     }

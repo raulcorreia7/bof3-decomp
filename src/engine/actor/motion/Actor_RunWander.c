@@ -1,7 +1,6 @@
 #include "engine/game/00/game_00.h"
 
 /* func_801A0AE4 */
-/* Mode 0: walks in short legs, turning at random, and turns away from a blocked facing. */
 MATCH void Actor_RunWander(Actor* record) {
     u8     result;
     u8     mode;
@@ -49,7 +48,6 @@ MATCH void Actor_RunWander(Actor* record) {
             spad_e = SELF(Actor);
             if (spad_e->header.mode != ACTOR_MODE_TURN) {
                 spad_e->direction = saved;
-                /* Shared tail: resume the route and run the step. */
                 goto block_14;
             }
         } else {
@@ -57,7 +55,6 @@ MATCH void Actor_RunWander(Actor* record) {
             SELF(Actor)->direction = saved;
         block_14:
             func_801A2AE4(record, saved);
-            /* Shared tail: run the route step and finish. */
             goto block_15;
         }
     } else {

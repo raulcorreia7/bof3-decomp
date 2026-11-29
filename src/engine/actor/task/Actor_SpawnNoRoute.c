@@ -1,7 +1,6 @@
 #include "engine/game/00/game_00.h"
 
-/* The scalars D_80146914 and D_80146916 are per-slot columns too,
- * addressed through byte offsets because the headers declare them as scalars. */
+/* The scalars D_80146914 and D_80146916 are per-slot columns too, addressed through byte offsets because the headers declare them as scalars. */
 
 /* func_801A50C0 */
 /* Spawns an actor from a type 1 setup record: Actor_SpawnFromRecord without the route row byte. */

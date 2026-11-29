@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* while bit 2 of g_AreaDrawFlags is set, walks the bundle record list at g_AreaMapBundle.record_list_offset (four-byte
- * units): the opcode (low seven bits of +3) selects the handler in g_BundleRecordOpcodes and the word count at +2 advances; stops
- * at a zero terminator. */
+/* While bit 2 of g_AreaDrawFlags is set, walks the bundle record list at g_AreaMapBundle.record_list_offset (four-byte units): the opcode (low seven bits of +3) selects the handler in g_BundleRecordOpcodes and the word count at +2 advances. */
 MATCH void Area_BundleRunRecords(void) {
     u8* record;
 

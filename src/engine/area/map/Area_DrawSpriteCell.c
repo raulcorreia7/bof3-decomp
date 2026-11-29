@@ -4,10 +4,7 @@
 #define SPAD_CURSOR     ((Actor*)SPAD_CURSOR_REF)
 #define SPAD_CURSOR_REF (scratch_base = (u8*)SP(0u), *((void* volatile*)(scratch_base + 0x44u)))
 
-/* draws one status sprite from the scratch cursor: selects the draw
- * mode by graph type, sets the texture from the cell record, offsets x by mirror,
- * selects the clut by clut and appends the primitive.
- */
+/* Draws one status sprite from the scratch cursor. */
 MATCH void Area_DrawSpriteCell(s32 mirror, SpriteCell* cell, u16 clut) {
     u16         tpage;
     s32         delta;

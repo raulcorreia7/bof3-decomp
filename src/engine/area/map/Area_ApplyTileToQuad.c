@@ -1,7 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* One texture corner of a drawn quad: the u and v to store, or the whole pair to swap. Retail
- * keeps four of them eight bytes apart at sp+0x18, one cell above the array it declares. */
+/* Retail keeps four of them eight bytes apart at sp+0x18, one cell above the array it declares. */
 typedef union AreaTileCorner {
     s32 word;
 
@@ -13,8 +12,7 @@ typedef union AreaTileCorner {
     RECT rect;
 } AreaTileCorner;
 
-/* Each tile table entry is one word: u in its signed top byte, then v, then the width and height
- * (table A) or the far corner (table B). */
+/* Each tile table entry is one word: u in its signed top byte, then v, then the width and height (table A) or the far corner (table B). */
 
 /* func_80155560 */
 MATCH s32 Area_ApplyTileToQuad(u32 part_word, POLY_FT4* prim, s32 mode) {

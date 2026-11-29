@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* Returns code's low six bits plus 0x1E when bit 0x80 is clear; with the bit set it scans the 30 actor
- * records for the key-th row whose mode byte is 10 and returns the key.
- */
+/* Returns code's low six bits plus 0x1E when bit 0x80 is clear; with the bit set it scans the 30 actor records for the key-th row whose mode byte is 10 and returns the key. */
 /* func_8015B4F4 */
 MATCH s8 Script_FindSlot(s32 code) {
     s8  result;

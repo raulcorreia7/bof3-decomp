@@ -1,7 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* decrements g_UIMessageStateTimer and clears g_UIMessageState when it reaches zero.
- */
+/* Decrements g_UIMessageStateTimer and clears g_UIMessageState when it reaches zero. */
 MATCH void UI_MessageTickChoiceTimer(void) {
     u8 value;
 

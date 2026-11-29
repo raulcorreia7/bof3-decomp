@@ -1,9 +1,5 @@
 #include "slus.h"
-/*
- * route, step and lookup tables of the resident executable, read by
- * the emi/etc/game/00 consumers (g_FacingOffsets routes, g_FacingStepOffsets steps, g_CharSlot
- * character slots).
- */
+/* Route, step and lookup tables of the resident executable. */
 
 const Offset2 g_FacingOffsets[8] = {
     {-2048, -2048}, {0, -2048}, {1024, -1024}, {2048, 0}, {2048, 2048}, {0, 2048}, {-1024, 1024}, {-2048, 0},

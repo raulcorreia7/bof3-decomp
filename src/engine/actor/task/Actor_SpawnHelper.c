@@ -1,9 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* claims the record slot returned by Actor_FindFreeSpawned and fills it: flag
- * and type bytes, the caller's byte argument, two sign-extended byte fields and
- * three coordinate fields; a slot index of 0xFF is left untouched.
- */
+/* Claims the record slot returned by Actor_FindFreeSpawned and fills it: flag and type bytes, the caller's byte argument, two sign-extended byte fields and three coordinate fields; a slot index of 0xFF is left untouched. */
 /* func_8015CC00 */
 MATCH s32 Actor_SpawnHelper(u8 id, s32 vx, s32 selection, s32 x, s32 y, s32 z) {
     s32 actor_slot;

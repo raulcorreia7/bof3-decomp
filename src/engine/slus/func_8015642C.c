@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* draws the shadowed sprite pairs of the field object at obj, positioned from the (x, y) map cell: projects a
- * three-vertex rim to cull off-screen objects, then emits two textured quadrangles per part from the
- * D_8017F* tables, the second projection filling the first corners of both. */
+/* Draws the shadowed sprite pairs of the field object at obj, positioned from the (x, y) map cell. */
 #ifdef NON_MATCHING
 NON_MATCHING void func_8015642C(u8* obj, s32 x, s32 y) {
     s32       depth;

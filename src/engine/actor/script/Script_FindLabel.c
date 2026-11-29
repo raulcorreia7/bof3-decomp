@@ -34,7 +34,6 @@ loop:
         offset += s_ActorScriptLengths[opcode & BYTE_MASK];
     }
     if (base[(u16)offset] != 0x0A || base[(u16)offset + 1] != wanted_id) {
-        /* not the wanted id pair yet: keep seeking */
         goto loop;
     }
 done:

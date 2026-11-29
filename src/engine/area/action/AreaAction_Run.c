@@ -1,7 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* The selected entry receives the caller's index (the same word the fallback
- * table at g_AreaActions is indexed by) and the work record's handler index. */
 /* func_801ACE10 */
 MATCH void AreaAction_Run(s32 step_index) {
     volatile Actor*    work;

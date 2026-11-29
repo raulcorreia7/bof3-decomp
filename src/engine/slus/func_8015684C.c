@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* builds the projected quad for one map cell's texture entry, stages
- * the primitive, and appends it to the ordering table.
- */
+/* Builds the projected quad for one map cell's texture entry, stages the primitive, and appends it to the ordering table. */
 MATCH void func_8015684C(u32* record, s32 cell_x, s32 cell_y) {
     AreaCellCorners* cell;
     AreaCellCorners* row;

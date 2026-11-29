@@ -1,7 +1,6 @@
 #include "engine/game/00/game_00.h"
 
-/* The retail code never reads $a0-$a2; the slus caller's arguments are leftover register values kept in its prototype.
-*/
+/* The retail code never reads $a0-$a2; the slus caller's arguments are leftover register values kept in its prototype. */
 /* func_801C24D0 */
 MATCH void Area_RunWalk(void) {
     Area_SetWalkVelocity();

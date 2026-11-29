@@ -1,8 +1,5 @@
 #include "engine/slus/slus.h"
 
-/* Plays the sprite animation once: as Script_AnimStepLoop, but at the end of the stream it sets the delay (+0x4A)
- * to 1 and returns 1 without staging, so the last frame holds.
- */
 /* func_8014DAEC */
 MATCH u8 Script_AnimStepOnce(void) {
     u8  result;

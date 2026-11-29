@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* arms the panel task selected by the panel index and reports
- * 0xFF when it is already armed, otherwise the panel index.
- */
+/* Arms the panel task selected by the panel index and reports 0xFF when it is already armed, otherwise the panel index. */
 MATCH u8 UI_PanelOpenTask(u8 panel_index, u8 panel) {
     u32 index;
 

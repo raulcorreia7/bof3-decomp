@@ -1,9 +1,6 @@
 #include "slus.h"
 
-/*
- * callback table read by func_80155B40, handler table g_BundleOpcodes and
- * the small value tables read by Area_CellDrawSides and UI_MessageShrinkPanel.
- */
+/* Callback table read by Area_CellDrawLayer. */
 
 const CellDrawCallback D_8017F668[77] = {
     (CellDrawCallback)Area_DrawPartQuads,

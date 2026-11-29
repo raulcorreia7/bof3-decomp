@@ -19,9 +19,7 @@ MATCH void Actor_ResetMotion(void) {
     motion->angle.z                = 0;
     motion->angle.y                = 0;
     motion->angle.x                = 0;
-    /* 0x74 is a flag byte and 0x75 a byte timer (Actor.interaction_flags /
-     * timer_75); every access in the module is byte-wide, so both stores are
-     * byte-wide. */
+    /* 0x74 is a flag byte and 0x75 a byte timer (Actor.interaction_flags / timer_75); every access in the module is byte-wide, so both stores are byte-wide. */
     animation->interaction_flags   = 0;
     g_CurrentActor->timer_75       = 0;
     g_CurrentActor->pad_76         = 0;

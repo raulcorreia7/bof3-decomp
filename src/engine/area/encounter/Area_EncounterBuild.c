@@ -2,8 +2,7 @@
 
 MATCH s32 Area_EncounterBuild(u8 work_mode, s32 work_index) {
     s32 result;
-    /* FAKE: both loops' counter; retail keeps it in s2 while the record
-     * pointers take s1/s0 (allocation only, no source shape reached it). */
+    /* FAKE: both loops' counter; retail keeps it in s2 while the record pointers take s1/s0 (allocation only, no source shape reached it). */
     FAKE_REG(u8, i, "s2");
     s32             x;
     s32             y;
@@ -60,10 +59,10 @@ loop_16:
             reach = 0;
         }
         if (!(func_801C7064(x, y, reach, 32) & BYTE_MASK)) {
-            goto block_29; /* the scan found its entry */
+            goto block_29;
         }
         i += 1;
-        goto loop_16; /* keep scanning the remaining entries */
+        goto loop_16;
     }
     entry  = D_801463DC;
     i      = 0;

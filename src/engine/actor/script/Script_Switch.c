@@ -1,9 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* copies the `value`-selected area-script record into `dst` through func_8014D54C and re-arms the staged
- * entry: the staged position at 0x58 is reused two entries back when the staged index (0x4B) already equals `value`,
- * otherwise `value` becomes the index and the position restarts at zero.
- */
+/* Copies the `value`-selected area-script record into `dst` through Script_CopyRecord and re-arms the staged entry: the staged position at 0x58 is reused two entries back when the staged index (0x4B) already equals `value`, otherwise `value` becomes the index and the position restarts at zero. */
 MATCH void Script_Switch(u8 value, u8* dst, s32 size) {
     s32 current;
 

@@ -30,7 +30,6 @@ MATCH void Actor_RunChase(Actor* record) {
                 } else {
                     result = 0xFF;
                 }
-                /* Both result paths converge on the work-field update. */
                 goto block_8;
             }
         } else {
@@ -50,7 +49,6 @@ MATCH void Actor_RunChase(Actor* record) {
                 spad_e = SELF(Actor);
                 if (spad_e->header.mode != ACTOR_MODE_TURN) {
                     spad_e->direction = saved;
-                    /* Shared tail: restore the route and run the step. */
                     goto block_13;
                 }
             } else {
@@ -58,7 +56,6 @@ MATCH void Actor_RunChase(Actor* record) {
                 SELF(Actor)->direction = saved;
             block_13:
                 func_801A2AE4(record, saved);
-                /* Both paths finish through the idle handler. */
                 goto block_14;
             }
         }

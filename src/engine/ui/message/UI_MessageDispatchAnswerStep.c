@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* dispatches the selection byte g_UIMessageWindow.step_id through the handler table at 0x34 of the current g_AreaLoads bank
- * record (ids below 0x80) or UI_MessageDispatchStep, then sets owner mode 3: a pending area request latches mode 1
- * and advances g_UIMessageStep, a cleared one latches 7; clears D_801490B8. */
+/* Dispatches the selection byte g_UIMessageWindow.step_id through the handler table at 0x34 of the current g_AreaLoads bank record (ids below 0x80) or UI_MessageDispatchStep, then sets owner mode 3: a pending area request latches mode 1 and advances g_UIMessageStep, a cleared one latches 7. */
 MATCH void UI_MessageDispatchAnswerStep(void) {
     u8 id;
 

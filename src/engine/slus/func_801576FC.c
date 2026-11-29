@@ -1,7 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* One word of a cell patch list: the list header, a patch head (row, column, selector bits and the patch type
- * in the top byte) or a patch value. */
+/* One word of a cell patch list: the list header, a patch head (row, column, selector bits and the patch type in the top byte) or a patch value. */
 typedef union AreaPatchWord {
     u32 word;
 
@@ -18,8 +17,7 @@ typedef union AreaPatchWord {
     } head;
 } AreaPatchWord;
 
-/* Applies a cell patch list: each patch stores a record word, a cell word or a cell code for (column, row), picked
- * by the list's condition, and the first two types upload the record to the cell's primitive. */
+/* Applies a cell patch list. */
 MATCH void func_801576FC(u8* record) {
     AreaPatchWord* list = (AreaPatchWord*)record;
     AreaPatchWord* entry;

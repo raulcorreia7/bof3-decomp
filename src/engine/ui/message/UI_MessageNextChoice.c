@@ -1,8 +1,5 @@
 #include "engine/slus/slus.h"
 
-/* advances g_UIMessageChoiceStep when the D_801490BA countdown is -2, and steps the
- * countdown down by two otherwise.
- */
 /* func_801519F8 */
 MATCH void UI_MessageNextChoice(void) {
     s8 value;

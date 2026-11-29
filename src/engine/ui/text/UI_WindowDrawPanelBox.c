@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 #include "game/character.h"
 
-/* Draws a window panel: a dark translucent tile, the window texture in the current style over it, a
- * grey outline, and a darker line outside each edge. */
 /* func_80159B9C */
 MATCH void UI_WindowDrawPanelBox(s16 x, s16 y, u8 w, u8 h) {
     s16       right;

@@ -3,8 +3,7 @@
 /* func_8019CCB8 */
 /* Waits for Garr's push; slides one step ahead, or shatters when the way ahead is blocked. */
 MATCH void Actor_BlockWait(void) {
-    /* FAKE: retail frame is 0x28; the 8 bytes below the saved registers are
-     * unexplained by this draft's locals. */
+    /* FAKE: retail frame is 0x28; the 8 bytes below the saved registers are unexplained by this draft's locals. */
     FAKE_STACK_PADS(u8, 8);
     s32 copy_count;
     s32 copy_index;
@@ -41,7 +40,7 @@ MATCH void Actor_BlockWait(void) {
                         copy_dst += 1;
                     } while (copy_index < copy_count);
                 }
-                SELF(Actor)->script = (u8*)BATTLE_SCRIPT_TABLE; /* the same buffer */
+                SELF(Actor)->script = (u8*)BATTLE_SCRIPT_TABLE;
                 Actor_ShatterBuildShards();
                 Actor_ShatterStartDust();
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 14));

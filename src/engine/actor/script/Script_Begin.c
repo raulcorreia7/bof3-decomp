@@ -1,9 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* Selects the stream entry for `selector`: a selector with bit 7 set picks the
- * entry from the current hint's mode row, otherwise it is kept as the entry
- * index; then points unk_50 at that entry's script unless bit 0 of unk_24
- * hands it to func_8014DC08. */
+/* Selects the stream entry for `selector`: a selector with bit 7 set picks the entry from the current hint's mode row, otherwise it is kept as the entry index. */
 MATCH void Script_Begin(s32 script_index, s32 position) {
     u8(*modes)[3];
     u8* table;

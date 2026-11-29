@@ -1,9 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* resolves a palette-tint request word (bits 8-15 the class, bit 0 the polarity): classes FA/FF compare the
- * low byte with a reference byte, FC00 folds in the entry-0 UI state, FB00 tests g_AreaCameraAngle.vz against a
- * 0x801-frame window at 0x200, and the low classes test a bit of the g_SceneFlagRows row the class byte names.
- */
+/* Resolves a palette-tint request word (bits 8-15 the class, bit 0 the polarity): classes FA/FF compare the low byte with a reference byte, FC00 folds in the entry-0 UI state, FB00 tests g_AreaCameraAngle.vz against a 0x801-frame window at 0x200, and the low classes test a bit of the g_SceneFlagRows row the class byte names. */
 MATCH s8 Area_TestCondition(s32 request) {
     s16 tag     = request;
     s32 shifted = request << 16;

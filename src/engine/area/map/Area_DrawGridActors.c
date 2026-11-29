@@ -4,10 +4,7 @@
 #define OBJ(i)     ((u8*)g_AreaGridActors[i])
 #define OBJ_KEY(i) (*(u16*)(OBJ(i) + 0x32))
 
-/* draws every queued grid actor per scene layer: sorts the actor queue by layer key and depth, then for each of the
- * 0x37 scenes merges the actor queue with the packet list g_AreaCellPackets by key and links each actor (sorted by depth
- * through the panel sort rows) or packet into the ordering table.
- */
+/* Draws every queued grid actor per scene layer. */
 /* FAKE: retail reserves four stack words no local explains; the pad restores its 0x58 frame. */
 /* func_8014BC70 */
 #ifdef NON_MATCHING

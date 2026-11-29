@@ -25,7 +25,6 @@ typedef struct TalkMessageRow {
 } TalkMessageRow;
 
 /* func_801A8F94 */
-/* Runs flow opcodes until a movement or wait opcode; returns the facing selection. */
 MATCH u8 Script_OpsRunFlow(ScriptState* state, u8* base, s32 seed) {
     s32       left;
     s32       sel;

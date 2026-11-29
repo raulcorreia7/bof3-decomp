@@ -1,6 +1,5 @@
 #include "engine/slus/slus.h"
 
-/* Draws the grey outline of the box at x, y of width by height. */
 /* func_80159FA0 */
 MATCH void UI_WindowDrawBoxOutline(s32 x, s32 y, u8 width, u8 height) {
     LINE_F4* line;

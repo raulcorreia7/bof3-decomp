@@ -1,7 +1,6 @@
 #include "engine/game/00/game_00.h"
 
 /* func_80198BC4 */
-/* Runs area frames until the window effect is idle. */
 MATCH void Area_WaitWindowEffect(u32 wait_steps) {
     u8 force_update;
 

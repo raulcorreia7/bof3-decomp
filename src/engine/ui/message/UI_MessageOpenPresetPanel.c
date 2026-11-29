@@ -1,9 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* sets the menu panel's position from the D_8017F944/D_8017F946
- * lookup keyed by the g_UIPanelPlacement byte, packs the panel's window fields and
- * advances its state byte.
- */
+/* Sets the menu panel's position from the D_8017F944/D_8017F946 lookup keyed by the g_UIPanelPlacement byte, packs the panel's window fields and advances its state byte. */
 /* func_80159A90 */
 MATCH void UI_MessageOpenPresetPanel(void) {
     /* FAKE: pins panel to v1. */

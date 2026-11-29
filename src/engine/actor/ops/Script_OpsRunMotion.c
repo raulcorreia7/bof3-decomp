@@ -1,11 +1,7 @@
 #include "engine/game/00/game_00.h"
 
-/* Opcodes 0xF0 to 0xFF of the actor script table: the record group that moves
- * the task (or the camera, Actor_GetOwner() == 2) in z, walks it to a cell,
- * waits, and touches the cell palette. Named from the case bodies. */
-/* Opcodes 0xF0 to 0xFF of the actor script table: the record group that moves
- * the task (or the camera, Actor_GetOwner() == 2) in z, walks it to a cell,
- * waits, and touches the cell palette. Named from the case bodies. */
+/* Opcodes 0xF0 to 0xFF of the actor script table. */
+/* Opcodes 0xF0 to 0xFF of the actor script table. */
 typedef enum ActorScriptMotion {
     ACTOR_SCRIPT_MOTION_CLEAR_SCRIPT_ACTIVE = 0xF0, /* clear GAME_FLAG_SCRIPT_ACTIVE */
     ACTOR_SCRIPT_MOTION_SET_SCRIPT_ACTIVE   = 0xF1, /* set GAME_FLAG_SCRIPT_ACTIVE */
@@ -26,7 +22,7 @@ typedef enum ActorScriptMotion {
 } ActorScriptMotion;
 
 /* Entity spawn counter cell in scratchpad (signed 16-bit slot index). */
-/* The entry cell at 0x1F800002 is stored through D_1F800002 and read back signed. */
+/* The entry cell is stored through D_1F800002 and read back signed. */
 /* func_801A9DE8 */
 /* Runs one motion opcode. */
 MATCH u8 Script_OpsRunMotion(ScriptState* state, const u8* table, u8 value) {

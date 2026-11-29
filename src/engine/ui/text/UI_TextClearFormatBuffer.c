@@ -1,7 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* clears the first eight words of the g_UITextFormatBuffer table.
- */
+/* Clears the first eight words of the g_UITextFormatBuffer table. */
 MATCH void UI_TextClearFormatBuffer(void) {
     u32* p;
     u8   index;

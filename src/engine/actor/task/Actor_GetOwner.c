@@ -1,7 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* classifies the active scratchpad work area.
- */
+/* Classifies the active scratchpad work area. */
 MATCH s32 Actor_GetOwner(void) {
     void* work;
 

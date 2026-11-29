@@ -8,10 +8,7 @@
 /* Appends the packet to a list of the cell ordering table. */
 #define LINK_PACKET(row, list, pkt) (setaddr(g_AreaCellPacketLists[row][list].tail, pkt), g_AreaCellPacketLists[row][list].tail = (P_TAG*)(pkt))
 
-/* Draws the visible window of the 0x37 by 0x1C tile ring: each cell is projected through the GTE, culled against the
- * screen box, given a packet pair (plus linked rows at +0x46/+0x4E) and linked into the ordering table by depth.
- * The scratch words behind SCRATCH(s32, 0xC) hold the window half-width.
- */
+/* Draws the visible window of the 0x37 by 0x1C tile ring. */
 /* func_801530D0 */
 #ifdef NON_MATCHING
 NON_MATCHING s32 Area_CellDrawRing(void) {

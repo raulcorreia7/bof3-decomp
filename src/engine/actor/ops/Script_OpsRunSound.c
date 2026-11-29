@@ -13,7 +13,7 @@ typedef enum ActorScriptSound {
     ACTOR_SCRIPT_SOUND_FADE_IN_SEQUENCE  = 0xBA, /* args: [a] [b] [c] [d]; SND_SeqFadeIn */
     ACTOR_SCRIPT_SOUND_START_DECRESCENDO = 0xBB, /* args: [a] [b] [c] [d]; SND_StartDecrescendo */
     ACTOR_SCRIPT_SOUND_QUEUE_SE_VOLUME   = 0xBC, /* args: [se_u16] [a] [b]; SND_SEQueueVolume */
-    ACTOR_SCRIPT_SOUND_PLAY_CUE          = 0xBD, /* args: [cue_u16] [index]; func_8015D820 */
+    ACTOR_SCRIPT_SOUND_PLAY_CUE          = 0xBD, /* args: [cue_u16] [index]; Actor_PlayCueByDistance */
     ACTOR_SCRIPT_SOUND_START_BGM         = 0xBE, /* args: [id]; SND_BGMStart */
 } ActorScriptSound;
 

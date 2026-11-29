@@ -1,9 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* steps the 30 field actor slots: when the selected slot is live it refreshes its state byte and runs the
- * type-10 step, or looks its scene up in the loaded scene table and D_80183A70 and runs the type step only on a
- * listed scene.
- */
+/* Steps the 30 field actor slots: when the selected slot is live it refreshes its state byte and runs the type-10 step, or looks its scene up in the loaded scene table and D_80183A70 and runs the type step only on a listed scene. */
 #define SCENE_SLOTS ((AreaActorDef*)g_SceneActorDefs)
 
 MATCH void func_80167E00(void) {

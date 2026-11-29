@@ -5,7 +5,7 @@
 #include "psx/psyq.h"
 #include "slus/part.h"
 
-/* One status sprite cell: the size index selects a width and height row from D_8017F53C. */
+/* One status sprite cell: the size index selects a width and height row from g_SpriteSizes. */
 typedef struct SpriteCell {
     u8 size; /* 0x00 low nibble indexes D_8017F53C */
     u8 x;    /* 0x01 signed offset; retail reads it as (s8) */
@@ -16,10 +16,7 @@ typedef struct SpriteCell {
 
 ASSERT_SIZE(SpriteCell, 0x5);
 
-/* The 0xC-byte panel sort rows at 0x80147CFC: func_8015AD00 fills one row per
- * quad, Area_DrawGridActors walks the list, and MATH_SwapVectors swaps two rows. The
- * list's second row starts at 0x80147D08 and the depth word at 0x80147D0C, so
- * those addresses are interior views of the same rows. */
+/* The 0xC-byte panel sort rows at 0x80147CFC: func_8015AD00 fills one row per quad, Area_DrawGridActors walks the list, and MATH_SwapVectors swaps two rows. */
 typedef struct PanelSortItem {
     u8* primitive; /* 0x00 */
     u16 z;         /* 0x04 - largest projected z of the quad; `lh` reads */

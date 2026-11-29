@@ -1,10 +1,7 @@
 #include "engine/slus/slus.h"
 #include "common/copy.h"
 
-/* snapshots the 21-entry local-mode callback table at g_UIModeLocals to
- * the stack and dispatches the entry selected by the current game-UI local
- * mode. UI_ModeSet arms this loop through CbRegister.
- */
+/* Snapshots the 21-entry local-mode callback table at g_UIModeLocals to the stack and dispatches the entry selected by the current game-UI local mode. */
 MATCH void UI_ModeDispatchLocal(void) {
     Cpy16*       dst;
     const Cpy16* src;

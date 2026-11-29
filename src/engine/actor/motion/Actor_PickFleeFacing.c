@@ -38,7 +38,7 @@ MATCH u8 Actor_PickFleeFacing(Actor* actor) {
             }
             return SELF(Actor)->direction;
         }
-        goto block_11; /* the two records share the exit */
+        goto block_11;
     }
 block_11:
     Actor_TurnRandom(entity);

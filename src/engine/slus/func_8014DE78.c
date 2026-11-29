@@ -1,7 +1,5 @@
 #include "engine/slus/slus.h"
 
-/* Returns the index of the first active live pond record with fish id 0x0A inside the player's reach, or -1.
- */
 MATCH s8 func_8014DE78(void) {
     Actor* self;
     s32    range;

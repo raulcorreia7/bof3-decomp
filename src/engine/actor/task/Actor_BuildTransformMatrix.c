@@ -1,9 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* builds the projection matrix from the work object: RotTrans maps the vertex (+0x34/+0x38 scaled by 1/512
- * and biased by -0x4000, and the negated half of +0x3E) into the matrix translation, then RotMatrix composes its
- * angle_x/y/z.
- */
+/* Builds the projection matrix from the work object. */
 /* func_8015B410 */
 MATCH void Actor_BuildTransformMatrix(void* matrix) {
     SVECTOR vertex;

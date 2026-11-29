@@ -1,8 +1,5 @@
 #include "slus.h"
-/*
- * Formation offsets, byte records and the {list, count} index into the
- * byte records, read by the emi/etc/game/00 consumers.
- */
+/* Formation offsets, byte records and the {list, count} index into the byte records, read by the emi/etc/game/00 consumers. */
 
 const s32 D_80181CA8[30][2] = {
     {0, 0},               {0, 0},               {0, 0},
@@ -17,8 +14,7 @@ const s32 D_80181CA8[30][2] = {
     {-0x18000, 0},        {0, 0x8000},          {0x10000, -0x10000},
 };
 
-/* Stride 2 at [character_id * 2] in func_801E1BA8, and byte runs at fixed offsets from 0x18 in the same
- * function. needs: type, the run table. */
+/* Stride 2 at [character_id * 2] in func_801E1BA8, and byte runs at fixed offsets from 0x18 in the same function. needs: type, the run table. */
 const u8 s_LoaderRecordBytes[168] = {
     0x03, 0x1E, 0x03, 0x1E, 0x08, 0x32, 0x03, 0x1E, 0x03, 0x32, 0x03, 0x32, 0x03, 0x1E, 0x03, 0x32, 0x03, 0x2C, 0x03,
     0x1E, 0x03, 0x1E, 0x00, 0x00, 0x13, 0x01, 0x03, 0xFF, 0x01, 0x02, 0x13, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01,

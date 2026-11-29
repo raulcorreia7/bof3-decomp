@@ -2,11 +2,7 @@
 #define FAKE_DECL_AREA_SCROLL_TARGET_Y_VOLATILE
 #include "engine/slus/slus.h"
 
-/* initializes the field map renderer: sets the geometry screen, offset and back color, resets the 0x400 double
- * FT4 primitives, seeds the camera position and scroll state from g_AreaScrollTargetX/g_AreaScrollTargetY, clears the
- * 0x38 by 0x1C cell table, fills the identity draw order and builds the first view through Area_BundleApplyObjects,
- * Area_BundleRunOpcodes and Area_CellIndex.
- */
+/* Initializes the field map renderer: sets the geometry screen, offset and back color, resets the 0x400 double FT4 primitives, seeds the camera position and scroll state from g_AreaScrollTargetX/g_AreaScrollTargetY, clears the 0x38 by 0x1C cell table, fills the identity draw order and builds the first view through Area_BundleApplyObjects, Area_BundleRunOpcodes and Area_CellIndex. */
 /* func_80153DE8 */
 MATCH void Area_InitMapRenderer(void) {
     s32       row;

@@ -1,8 +1,7 @@
 #include "engine/slus/slus.h"
 #include "battle/records.h"
 
-/* One word of a rectangle list: the header, whose third byte counts the words, or a rectangle
- * packed as x, y, width and height with a flag in bit 0. */
+/* One word of a rectangle list: the header, whose third byte counts the words, or a rectangle packed as x, y, width and height with a flag in bit 0. */
 typedef union AreaRectWord {
     u32 rect;
 
@@ -13,9 +12,7 @@ typedef union AreaRectWord {
     } header;
 } AreaRectWord;
 
-/* marks the layer and marker bytes of every entry whose rectangle
- * contains one of the three layer points or the base point.
- */
+/* Marks the layer and marker bytes of every entry whose rectangle contains one of the three layer points or the base point. */
 MATCH void func_80158940(void* obj) {
     AreaRectWord* cursor = obj;
     u8*           flag;

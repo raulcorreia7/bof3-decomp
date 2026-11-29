@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* empties the two cell packet lists the buffer index selects in every grid
- * row, then advances to the next row; the buffer's own pair is SYS_PrepareFrame's.
- */
+/* Empties the two cell packet lists the buffer index selects in every grid row, then advances to the next row. */
 MATCH void Area_CellResetPacketLists(void) {
     u8* base;
     u32 level;

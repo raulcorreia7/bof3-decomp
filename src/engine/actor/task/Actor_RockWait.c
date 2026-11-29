@@ -8,7 +8,7 @@ MATCH void Actor_RockWait(void) {
     s32  vy;
     s32  span;
 
-    /* Non-volatile view of the shared state word (see func_80196FFC). */
+    /* Non-volatile view of the shared state word (see Game_LoadCampMenu). */
     state = (u16*)&g_SysThreads[0].tail.game_entry.state;
     if (*state != 1) {
         if (SELF(Actor)->unk_0A != 0) {

@@ -1,10 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* samples the bundle's four-corner cell records and height bytes at the 16.16 point (x, y): the half-cell
- * bits pick the corner formula, g_AreaHeightOffsetEnabled scales the height byte (cleared by the caller), and the result is the
- * larger diagonal sum * 16 or, with both half-cell bits, the largest corner * 32, as s16; outside the grid it returns
- * 0.
- */
+/* Samples the bundle's four-corner cell records and height bytes at the 16.16 point (x, y): the half-cell bits pick the corner formula, g_AreaHeightOffsetEnabled scales the height byte (cleared by the caller), and the result is the larger diagonal sum * 16 or, with both half-cell bits, the largest corner * 32, as s16. */
 /* The height of corner `n` (0-3) of one map cell word: a byte each, read from the whole word. */
 #define AREA_CELL_CORNER(cell, n) ((cell) >> ((n) * 8))
 

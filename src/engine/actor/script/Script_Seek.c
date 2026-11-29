@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* copies entry byte 1 to work offset 0x49, advances the entry base
- * by 2, then derives the paired-table pointer and processes the next entry.
- */
+/* Copies entry byte 1 to work offset 0x49, advances the entry base by 2, then derives the paired-table pointer and processes the next entry. */
 MATCH void Script_Seek(u16 position) {
     Actor* current_work;
     Actor* first_work;
