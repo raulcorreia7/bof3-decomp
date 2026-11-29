@@ -15,14 +15,11 @@ MATCH s32 GFX_FadeUpdateScreen(u16* level, s32 delta, char semi_trans, u32 order
     GFX_ADD_LAYER_DRAW_MODE(order & BYTE_MASK, tpage);
     sprite = (TILE*)g_GfxPrimCursor;
     SetTile(sprite);
-    mask      = semi_trans & BYTE_MASK;
-    shade     = (*level >> 7);
-    sprite->w = SCREEN_WIDTH;
+    mask  = semi_trans & BYTE_MASK;
+    shade = (*level >> 7);
+    setWH(sprite, SCREEN_WIDTH, SCREEN_HEIGHT);
     setXY0(sprite, 0, 0);
-    sprite->h  = SCREEN_HEIGHT;
-    sprite->b0 = shade;
-    sprite->g0 = shade;
-    sprite->r0 = shade;
+    setRGB0(sprite, shade, shade, shade);
     SetSemiTrans(sprite, mask);
     GFX_AddPrim(order & BYTE_MASK, sizeof(TILE));
     sum = *level + delta;

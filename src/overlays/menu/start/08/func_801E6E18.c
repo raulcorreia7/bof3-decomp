@@ -13,9 +13,8 @@ MATCH void func_801E6E18(s16 x, s16 y, s32 row, s32 shade, u8 blend) {
         GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 896, 0) & HALF_MASK);
         sprite = (SPRT*)g_GfxPrimCursor;
         SetSprt(sprite);
-        sprite->v0 = row * 16;
         setXY0(sprite, x, y);
-        sprite->u0 = 0;
+        setUV0(sprite, 0, row * 16);
         setWH(sprite, widths[col], 16);
         setClut(sprite, 0, STAGE_PALETTE_Y + 11);
         setRGB0(sprite, shade * 2, shade * 2, shade * 2);
@@ -25,9 +24,8 @@ MATCH void func_801E6E18(s16 x, s16 y, s32 row, s32 shade, u8 blend) {
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 896, 0) & HALF_MASK);
     sprite = (SPRT*)g_GfxPrimCursor;
     SetSprt(sprite);
-    sprite->v0 = row * 16;
     setXY0(sprite, x, y);
-    sprite->u0 = 0;
+    setUV0(sprite, 0, row * 16);
     setWH(sprite, widths[col], 16);
     setClut(sprite, 32, STAGE_PALETTE_Y + 3);
     setRGB0(sprite, gray, gray, gray);

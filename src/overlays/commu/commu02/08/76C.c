@@ -1415,12 +1415,11 @@ MATCH void func_801D5788(void) {
     GFX_AddPrim(GFX_LAYER_TOP, sizeof(POLY_G4));
     tile = (TILE*)g_GfxPrimCursor;
     SetTile(tile);
-    t        = D_801DB0C4;
-    tile->x0 = 0;
-    tile->w  = d;
+    t = D_801DB0C4;
+    setXY0(tile, 0, t + 0x10);
+    tile->w = d;
     setRGB0(tile, 0, 0, 0);
-    tile->y0 = t + 0x10;
-    tile->h  = 0xE0 - t;
+    tile->h = 0xE0 - t;
     GFX_AddPrim(GFX_LAYER_TOP, sizeof(TILE));
     n          = D_801DB0C4;
     D_801DB0C4 = n + 1;

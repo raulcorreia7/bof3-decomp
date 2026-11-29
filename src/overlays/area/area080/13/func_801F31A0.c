@@ -39,10 +39,8 @@ MATCH void func_801F31A0(AreaRing* ring) {
             poly->x3 = 0;
             poly->x1 = 0;
         }
-        shade    = ring->unk_23;
-        poly->b0 = shade;
-        poly->g0 = shade;
-        poly->r0 = shade;
+        shade = ring->unk_23;
+        setRGB0(poly, shade, shade, shade);
         GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_F4));
         i++;
     } while (i < AREA_RING_POINTS);
@@ -52,10 +50,8 @@ MATCH void func_801F31A0(AreaRing* ring) {
     SetSemiTrans(tile, 1);
     setXY0(tile, 0, 0);
     setWH(tile, 0x140, bottom);
-    shade    = ring->unk_23;
-    tile->b0 = shade;
-    tile->g0 = shade;
-    tile->r0 = shade;
+    shade = ring->unk_23;
+    setRGB0(tile, shade, shade, shade);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 
     tile = (TILE*)g_GfxPrimCursor;
@@ -63,9 +59,7 @@ MATCH void func_801F31A0(AreaRing* ring) {
     SetSemiTrans(tile, 1);
     setXY0(tile, 0, top);
     setWH(tile, 0x140, 0xF0 - top);
-    shade    = ring->unk_23;
-    tile->b0 = shade;
-    tile->g0 = shade;
-    tile->r0 = shade;
+    shade = ring->unk_23;
+    setRGB0(tile, shade, shade, shade);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }
