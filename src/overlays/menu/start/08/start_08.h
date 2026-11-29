@@ -215,15 +215,9 @@ extern u16 D_80145594[];
 
 extern u8              D_80148480;
 extern u8              D_8014849B;
-extern s8              D_801484BD;
-extern s8              D_801484BE;
-extern s8              D_801484BF;
 extern s16             D_801484C0;
 extern s16             D_801484C2;
 extern s16             D_801484CC;
-extern s8              D_801484E1;
-extern s8              D_801484E2;
-extern s8              D_801484E3;
 extern s16             D_801484E4;
 extern s16             D_801484E6;
 extern u8              D_801484EB;
@@ -240,32 +234,19 @@ extern u8              D_8014850F;          /* the panel's group first entry */
 extern u8              D_80148510;          /* the panel's group cursor */
 extern s8              D_80148511;          /* signed scalar view of the panel's drawn cursor */
 extern u8*             D_80148524;
-extern u8              D_80148531;
 extern u8              D_80148532;
 extern u8              D_80148533;
-extern u8              D_80148534;
 extern s8              D_8014854C;
-extern s8              D_8014854D;
-extern s8              D_8014854E;
-extern s8              D_8014854F;
-extern s16             D_80148550;
-extern s16             D_80148552;
-extern u8              D_80148556;
 /* D_80148570: the battle choice panel record, also the skill-order work area. */
 extern u8              g_BattleChoicePanel[];
-extern s8              D_80148571;
-extern s8              D_80148572;
 extern s16             D_80148576;
 extern u8              D_80148594;
-extern s8              D_80148595;
-extern s8              D_80148596;
 extern s16             D_80148598;
 extern s16             D_8014859A;
 extern u16             D_801485BC;
 extern u16             D_801485BE;
 extern MenuPanelTask   g_CursorFramePanel; /* slot 19 of g_UIPanelTasks, the cursor frame */
 extern u8              D_801485DD;
-extern u8              D_801485DE;
 extern u8              D_801485E7;
 extern s16             D_80148628; /* the computed bar length; func_801D8188 stores it with sh at 0x801D81FC */
 extern u16             D_8014862A; /* the second bar length; func_801D8188 stores it with sh at 0x801D8210 */
@@ -494,10 +475,6 @@ extern u8              D_801ED7F4;
 extern u8              D_801ED7F8;
 /* D_801ED860 */
 extern u8              g_MenuStartReturnStep;
-extern u8              D_801ED8BC;
-extern u8              D_801ED8BD;
-extern u8              D_801ED8D4;
-extern u8              D_801ED8D5;
 extern u8              g_MenuCampStep;
 extern u8              D_801ED864;
 extern u8              D_801ED868;
@@ -821,7 +798,6 @@ static inline void MenuAdvancePanelYField6(void) {
 }
 
 s32                    Char_GetExpForLevel(s32 character, s32 level);
-extern s8              D_8014850C;
 extern u8              D_801485B9;
 extern u8              D_801485BA;
 extern s8              D_80148659;
