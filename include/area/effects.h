@@ -79,7 +79,7 @@ ASSERT_OFFSET(SpriteSpark, z_delta, 0x14);
 
 /* The spin-effect work record the overlay's sprite pass draws. */
 typedef struct SpinEffect {
-    Pos3               origin;
+    Vec3S32            origin;
     u8                 unk_0C[4];
     /* 0x10 */ SVECTOR vertex_a;   /* the first rotated vertex offset */
     /* 0x18 */ SVECTOR vertex_b;   /* the second rotated vertex offset */

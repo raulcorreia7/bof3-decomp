@@ -11,6 +11,12 @@ typedef void (*ActorModeCallback)(void* actor);
 /* N step routines a task indexes by its step. A record, not a bare array: the dispatchers copy the
  * whole table to the stack before they index it, and an array gives no assignment that compiles to
  * that copy. */
+typedef struct StepRoutines2 {
+    Callback steps[2];
+} StepRoutines2;
+
+ASSERT_SIZE(StepRoutines2, 0x8);
+
 typedef struct StepRoutines3 {
     Callback steps[3];
 } StepRoutines3;
@@ -70,5 +76,36 @@ typedef struct StepRoutines12 {
 } StepRoutines12;
 
 ASSERT_SIZE(StepRoutines12, 0x30);
+
+typedef struct StepRoutines16 {
+    Callback steps[16];
+} StepRoutines16;
+
+ASSERT_SIZE(StepRoutines16, 0x40);
+
+/* N mode routines a task indexes by its mode; copied to the stack like the step tables. */
+typedef struct ModeRoutines3 {
+    Callback modes[3];
+} ModeRoutines3;
+
+ASSERT_SIZE(ModeRoutines3, 0xc);
+
+typedef struct ModeRoutines4 {
+    Callback modes[4];
+} ModeRoutines4;
+
+ASSERT_SIZE(ModeRoutines4, 0x10);
+
+typedef struct ModeRoutines5 {
+    Callback modes[5];
+} ModeRoutines5;
+
+ASSERT_SIZE(ModeRoutines5, 0x14);
+
+typedef struct ModeRoutines6 {
+    Callback modes[6];
+} ModeRoutines6;
+
+ASSERT_SIZE(ModeRoutines6, 0x18);
 
 #endif

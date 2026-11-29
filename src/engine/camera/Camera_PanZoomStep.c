@@ -15,9 +15,7 @@ MATCH void Camera_PanZoomStep(void) {
     step                = FIELD(volatile s32, work, 0x10u);
     g_AreaCameraOffsetZ = (pos >> 16);
     if (step < 0) {
-        if (g_AreaCameraOffsetZ < work->vx) {
-            g_AreaCameraOffsetZ = work->vx;
-        }
+        CLAMP_MIN(g_AreaCameraOffsetZ, work->vx);
     } else {
         if (g_AreaCameraOffsetZ > work->vx) {
             g_AreaCameraOffsetZ = work->vx;

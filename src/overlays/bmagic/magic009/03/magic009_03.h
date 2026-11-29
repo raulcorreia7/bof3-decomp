@@ -14,7 +14,7 @@ extern StepRoutines4 D_801EEC18;
 extern Callback      D_801EF8A4[];
 /* The per-ticker position offset func_801EF198 adds to the selected actor: x,
  * y and z in 16.16. */
-extern Pos3          D_801EF8B0[];
+extern Vec3S32       D_801EF8B0[];
 
 void func_801EF3B8(void);
 

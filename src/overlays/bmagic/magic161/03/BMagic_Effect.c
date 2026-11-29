@@ -99,7 +99,8 @@ MATCH void func_801EF0E8(void) {
 
 #include "overlays/bmagic/shared/Effect_LowerTickerStepOnReady.h"
 
-MATCH void func_801EF1BC(void) {
+/* func_801EF1BC */
+MATCH void Effect_End(void) {
     Effect_Reset();
 }
 

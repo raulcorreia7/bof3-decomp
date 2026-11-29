@@ -248,7 +248,7 @@ typedef struct Battler {
     /* 0x1C */ s16 hp;      /* 0 on KO */
     /* 0x1E */ s16 unk_1E;
     /* 0x20 */ u8  pad_20[4];
-    /* 0x24 */ Pos2 coord;
+    /* 0x24 */ DVECTOR coord;
 } Battler;
 
 void Fairy_SetJob(u8 fairy_index, u8 job_type);
@@ -261,7 +261,7 @@ typedef struct Battler {
     s16 half_1C;            /* the width and offset, not the role */
     s16 hp2;                /* a guess with a number */
     u8  data[4];
-    Pos2 pos_24;
+    DVECTOR pos_24;
 } Battler;
 
 void Fairy_SetJob(u8 job, u8 idx);   /* the thing acted on last; abbreviated */
@@ -333,13 +333,13 @@ Coord z;                        /* a member named z whose role is a frame counte
 
 Types are PascalCase with no tag. A game concept that shares a layout gets its own typedef of the
 shared type, with its comment, so the meaning stays when the layout is reused. A two-letter acronym in a type name is
-written in capitals (`UIPanelOrigin`), matching its function tag.
+written in capitals (`UIMode`), matching its function tag.
 
 **Do**
 
 ```c
 /* A point on the 320x240 screen, in pixels. */
-typedef Pos2u ScreenPoint;
+typedef Vec2U16 ScreenPoint;
 ```
 
 **Don't**
@@ -348,7 +348,13 @@ typedef Pos2u ScreenPoint;
 typedef struct { u16 x; u16 y; } ScreenPointData;   /* a second layout, a filler word */
 ```
 
-A role that recurs gets one typedef over the shared block (`Pos2`, `Pos3`, `Coord3D`, `SVECTOR`,
+Generic value types are `Vec<n><U|S><bits>` (`Vec2S8`, `Vec2U16`, `Vec3S16`, `Vec3S32`; `RGBU8` for colours):
+`n` members `x`, `y`, `z` of that sign and width, packed. Where the SDK has the exact layout, its type
+stands (`DVECTOR`, `SVECTOR`, `VECTOR`, `CVECTOR`, `RECT`). A 16.16 member is a `Coord`. A role type
+(`Pos2`, `Cell2`, `Offset2`, `Step2`, `WorldPos`, `SpriteScale`, `Angle3`) is a `typedef` of one of these. A loose
+scalar or a private struct of the same shape takes the generic type where the bytes stay the same.
+
+A role that recurs gets one typedef over the shared block (`DVECTOR`, `Vec3S32`, `Coord3D`, `SVECTOR`,
 ...), in the header that owns its domain, and every member, parameter and global of that role uses it
 (`WorldPos`, `SpriteScale`, `CameraAngle`). A one-off keeps the block type and carries the role in its
 member name. Never one typedef per member, never a second layout.

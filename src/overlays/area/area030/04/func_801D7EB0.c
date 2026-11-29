@@ -1,12 +1,5 @@
 #include "area030_04.h"
 
-/* The accessory slot list sits this far past the panel style byte. */
-#define FISHING_ACCESSORY_SLOT_OFFSET 0x87A
-/* The accessory slot list: one byte per slot, naming the accessory type. */
-#define FISHING_ACCESSORY_SLOT_COUNT  128
-/* Each accessory row is one icon cell tall. */
-#define FISHING_ACCESSORY_ROW_HEIGHT  13
-
 /* Draws the accessory slot list: two icon rows per accessory with
  * its quantity, then the footer and the selection cursor clamp. */
 MATCH void func_801D7EB0(s16 x, u16 y) {

@@ -57,5 +57,5 @@ MATCH s32 Area_EncounterCanStart(void) {
     x     = rec->timer;
     dy    = rec->vy * x;
     x     = rec->pos.x.fixed + rec->vx * x;
-    return (AREA_CELL_CODE_S16(x >> 16, (value + dy) >> 16) & BYTE_MASK) == 0;
+    return (AREA_CELL_CODE_S16(FIX_INT(x), (value + dy) >> 16) & BYTE_MASK) == 0;
 }

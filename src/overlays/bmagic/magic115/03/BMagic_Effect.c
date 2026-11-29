@@ -110,8 +110,8 @@ MATCH void func_801EF27C(void) {
     angle                          = (count & 0x3F) << 6;
     angle_cell                     = &g_ScratchPad.cells.words[0];
     *angle_cell                    = angle;
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + ((rsin(angle) * 0xC000) >> 12);
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + ((rcos(*angle_cell) * 0xC000) >> 12);
+    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin(angle), 0xC000);
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(*angle_cell), 0xC000);
     if ((SELF(PartyMember)->unk_09 & 7) == 0) {
         slot                               = Battle_AllocEffect(1, 48) & BYTE_MASK;
         battler                            = g_BattleEffectBattler;
@@ -203,6 +203,6 @@ MATCH void func_801EF7F4(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void Effect_TickDownAndClear2(void) {
+MATCH void Effect_TickDownAndClear_801EF888(void) {
     EFFECT_TICK_DOWN_AND_CLEAR();
 }

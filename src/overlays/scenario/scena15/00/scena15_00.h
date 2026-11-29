@@ -61,28 +61,27 @@ extern Callback D_801FE66C[];
 extern Callback D_801FE678[];
 extern s8       D_801FE6E8[];
 /* D_801FE6EC */
-void            func_801F83AC(Pos2u* out);
+void            func_801F83AC(Vec2U16* out);
 void            func_801F8704(void);
 extern u8       D_80143F1D;
 extern u8       D_80148660;
 extern u8       D_801FE608[];
 extern u8       D_801FE71C[];
 /* The scene band's velocity. */
-extern Pos3     D_801FE738;
+extern Vec3S32  D_801FE738;
 extern u8       D_801FE748;
 extern u8       D_801FE74C;
 void            func_801F8958(void);
 void            func_801F9020(Coord* position, s32* step);
 void            func_801F92F0(Coord* position, s32* step);
 
-extern u8       D_80143F49;
-extern u16      D_80146258;
-extern s16      D_801492DA;
-extern s16      D_801492DC;
-extern Callback jtbl_801F6C6C[6];
-extern u8       D_801FE694[];
-extern u8       D_801FE6C8[];
-extern u8       D_801FE750;
-extern u8       D_801FE754;
+extern u8  D_80143F49;
+extern u16 D_80146258;
+extern s16 D_801492DA;
+extern s16 D_801492DC;
+extern u8  D_801FE694[];
+extern u8  D_801FE6C8[];
+extern u8  D_801FE750;
+extern u8  D_801FE754;
 
 #endif

@@ -38,7 +38,13 @@ from bof3.core.paths import ROOT
 from bof3.link import symbols
 from bof3.link.graph import source_object
 from bof3.resolve import load_target_manifests
-from bof3.status.claims import DRAFT_RE, QUOTE_INCLUDE_RE, source_text
+from bof3.status.claims import (
+    DEFINED_NAME_RE,
+    DRAFT_RE,
+    MARKER_RE,
+    QUOTE_INCLUDE_RE,
+    source_text,
+)
 
 #: The source and split-assembly folders, and the report the status site reads.
 SRC = "src"
@@ -985,6 +991,47 @@ def _unproven(data: dict[str, Any]) -> dict[str, str]:
     return found
 
 
+def _marked_matches(text: str) -> set[str]:
+    """Return the names of the functions a source's `MATCH` markers define."""
+    names = set()
+    for marker in MARKER_RE.finditer(text):
+        if marker.group(1) != "MATCH":
+            continue
+        end = text.find("\n", marker.start())
+        line = text[marker.end() : end if end >= 0 else len(text)]
+        defined = DEFINED_NAME_RE.search(line)
+        if defined:
+            names.add(defined.group(1))
+    return names
+
+
+def disagreements(root: Path, data: dict[str, Any]) -> list[str]:
+    """Return each game unit whose `MATCH` markers and 100% functions differ in count."""
+    found = []
+    for unit in data.get("units", []):
+        meta = unit.get("metadata", {})
+        if "game" not in meta.get("progress_categories", []):
+            continue
+        source = root / SRC / meta["source_path"]
+        marked = _marked_matches(source_text(source)) if source.is_file() else set()
+        scored = {
+            fn["name"]
+            for fn in unit.get("functions", [])
+            if fn.get("fuzzy_match_percent", 0.0) >= 100.0
+        }
+        if len(marked) != len(scored):
+            short = sorted(
+                fn["name"]
+                for fn in unit.get("functions", [])
+                if fn.get("fuzzy_match_percent", 0.0) < 100.0
+            )
+            found.append(
+                f"{unit['name']}: {len(marked)} MATCH in the source, {len(scored)} at 100% "
+                f"in the report; below 100%: {', '.join(short) or 'none'}"
+            )
+    return found
+
+
 def _demote(project_file: Path, names: dict[str, str]) -> None:
     """Mark the named units incomplete in the objdiff project file."""
     project = json.loads(project_file.read_text(encoding="utf-8"))
@@ -1064,6 +1111,15 @@ def report(root: Path | None, build_dir: Path) -> int:
         f"report: {len(images)} images, {sum(image['units'] for image in images)} units, "
         f"{sha} {date}\n"
     )
+    differ = disagreements(base, data)
+    if differ:
+        sys.stderr.write("".join(f"report: {line}\n" for line in differ))
+        sys.stderr.write(
+            f"report: FAILED, {len(differ)} units where the tree's MATCH markers and the "
+            "report disagree; the published count must equal the markers\n"
+        )
+        return 1
+    sys.stdout.write("report: markers and report agree\n")
     return 0
 
 

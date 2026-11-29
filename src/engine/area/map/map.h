@@ -57,6 +57,8 @@ void        Area_CellSetCode(s32 column, s32 row, u8 code);
 /* Area_MoveActorRoute */
 /* func_801ABBA8 */
 void        Area_MoveActorRoute(void* sub, s32 route);
+/* func_801BC3B8 */
+void        Area_StepIdleActorTimer(void);
 /* func_801BC400 */
 void        Area_UpdateIdleActor(void);
 /* func_801C24D0 */
@@ -71,6 +73,8 @@ void        Area_CellLoadRowsPrev(void);
 void        Area_CellLoadRowsNext(void);
 /* func_80153DE8 */
 void        Area_InitMapRenderer(void);
+/* func_80154438 */
+void        Area_BundleApplyObjects(void);
 /* func_80154698 */
 extern void Area_CellRefreshGrid(void);
 /* func_80154FD8 */
@@ -130,10 +134,8 @@ void        Area_SceneDispatch(void);
 void        Area_SceneInit(void);
 /* func_800C3254 (boss055), func_8014CE48 (slus), func_801F3DCC (area198) */
 extern s32  Area_RoundSpriteCoordinate(s32 pair, s32 step);
-/* func_80167800 (slus), func_801BC3B8 (game) */
+/* func_80167800 */
 void        Area_SceneStepTimer(void);
-/* func_80154438 */
-void        Area_BundleApplyObjects(void);
 
 #endif
 

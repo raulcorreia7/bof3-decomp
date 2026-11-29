@@ -63,12 +63,10 @@ MATCH void func_801F39BC(void) {
         quad[1].vx                = x + size + x_high;
         quad[1].vy                = top;
         quad[1].vz                = z;
-        quad[2].vx                = left;
-        quad[2].vy                = y + size + y_high;
-        quad[2].vz                = z;
-        quad[3].vx                = x + size + x_high;
-        quad[3].vz                = z;
-        quad[3].vy                = y + size + y_high;
+        setVector(&quad[2], left, y + size + y_high, z);
+        quad[3].vx = x + size + x_high;
+        quad[3].vz = z;
+        quad[3].vy = y + size + y_high;
         RotTransPers4(&quad[0], &quad[1], &quad[2], &quad[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
         Area_ApplyTileToQuad(layer | AREA167_EFFECT_PART_WORD, prim, 1);
         GFX_AddPrim(GFX_LAYER_FIELD_SCENE, sizeof(POLY_FT4));

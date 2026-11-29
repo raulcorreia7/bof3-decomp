@@ -109,8 +109,6 @@ extern u8       g_MenuListTab1OffSprites[];
 extern u8       g_MenuListTab1OnSprites[];
 /* D_801D8984 */
 extern u8       D_801D8984[];
-/* D_801D8A3C */
-extern u8       D_801D8B84[];
 /* D_801D8E80 */
 extern u8*      g_MenuAbilityListNames[];
 

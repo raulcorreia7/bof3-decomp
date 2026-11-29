@@ -76,7 +76,7 @@ typedef struct AreaShot {
     s16      unk_0A;
     WorldPos pos;
     u8       pad_18[4];
-    Pos3     velocity;
+    Vec3S32  velocity;
     u8       pad_28[4];
 } AreaShot;
 

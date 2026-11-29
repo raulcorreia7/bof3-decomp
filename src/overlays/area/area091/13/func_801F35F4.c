@@ -25,10 +25,10 @@ MATCH void func_801F35F4(void) {
     for (ring = 0; ring < 3; ring++) {
         timer  = SELF(Actor)->timer;
         radius = timer - (ring << 5);
-        radius = radius < 0 ? 0 : radius;
+        radius = MAX(0, radius);
         shade  = 0xC8 - (timer - (ring << 4));
-        shade  = shade > 0xFF ? 0xFF : shade;
-        shade  = shade < 0 ? 0 : shade;
+        shade  = MIN(0xFF, shade);
+        shade  = MAX(0, shade);
         for (i = 0; i < 0x40; i++) {
             line = (LINE_F2*)g_GfxPrimCursor;
             SetLineF2(line);

@@ -149,7 +149,7 @@ enum {
  * is unknown; 0x24, the names pointer, is the last known cell. */
 typedef struct MenuListPanel {
     u8             pad_00[4];
-    Pos2u          pos;      /* 0x04 */
+    Vec2U16        pos;      /* 0x04 */
     u8             type;     /* 0x08 the ability list passes it to func_801AF5B0: 1 outside battle, 2 in battle */
     u8             flags;    /* 0x09 bit 0 and bit 1 pick the cursor; the high nibble counts the frame down */
     MenuListParams source;   /* 0x0A */
@@ -225,13 +225,6 @@ ASSERT_SIZE(MenuPanelRaw, 0x10);
  * (UI_MessageOpenPanel gives them width 0xC8), bank 1 for the narrow ones (width 0x78, panel flags & 2). */
 #define UI_PANEL_ORIGIN_BANKS 2
 #define UI_PANEL_ORIGIN_COUNT 8
-
-typedef struct UIPanelOrigin {
-    u8 x;
-    u8 y;
-} UIPanelOrigin;
-
-ASSERT_SIZE(UIPanelOrigin, 2);
 
 /* One of the 22 panel task records: the panel's position, state, layer and
  * item-table base. The battle overlays read the first 0x0C bytes through

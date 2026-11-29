@@ -130,7 +130,7 @@ s32  Actor_RockIsCellBlocked();
 /* One of the 24 shards of a broken model, at 0x800E4800 + n * 0x38: a centre, a random rotation and four corner offsets that
  * Actor_ShatterWriteShard rotates and writes out as vertices. */
 typedef struct ShatterShard {
-    Pos3s   pos;
+    Vec3S16 pos;
     u8      unk_06[0x0A];
     SVECTOR rotation; /* 0x10 */
     SVECTOR corners[4];

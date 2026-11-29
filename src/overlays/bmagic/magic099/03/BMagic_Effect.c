@@ -240,10 +240,8 @@ MATCH void func_801EF8F0(s16 band_height, s16 radius, s16 jitter_mask) {
         g_ScratchPadVectors[3].vy = g_ScratchPadVectors[0].vy - band_height;
         g_ScratchPadVectors[3].vz = g_ScratchPadVectors[0].vz;
         setVector(&g_ScratchPadVectors[0], 0, FIXED_MUL(rsin(cell[0]), cell[-1]), -(i << 6));
-        g_ScratchPadVectors[1].vx = 0;
-        g_ScratchPadVectors[1].vy = g_ScratchPadVectors[0].vy - band_height;
-        g_ScratchPadVectors[1].vz = -(i << 6);
-        prim                      = (POLY_G4*)g_GfxPrimCursor;
+        setVector(&g_ScratchPadVectors[1], 0, g_ScratchPadVectors[0].vy - band_height, -(i << 6));
+        prim = (POLY_G4*)g_GfxPrimCursor;
         SetPolyG4(prim);
         SetSemiTrans(prim, 1);
         setRGB0(prim, cell[1], cell[1], cell[1]);

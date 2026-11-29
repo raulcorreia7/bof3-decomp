@@ -70,7 +70,7 @@ typedef struct SceneEffect {
     u8             pad_24[0x5];
     s8             ot_index;
     u8             pad_2A[0x4];
-    Pos2u          origin;
+    Vec2U16        origin;
     u8             pad_32[0x2];
     SceneLinePoint pos; /* 0x34 */
     u8             pad_40[0x14];
@@ -120,7 +120,7 @@ typedef struct Scene00Tables {
     u8             pad_6A[2];
     s8             unk_6C[4];       /* 0x06C D_801FC9EC */
     u8             speed[12];       /* 0x070; no static reader */
-    Callback       unk_7C[4];       /* 0x07C func_801F913C, Scene_DispatchActor, Scene_TestStepTrigger, func_801FC8F4 */
+    Callback       unk_7C[4];       /* 0x07C Scene_RunFrame, Scene_DispatchActor, Scene_TestStepTrigger, func_801FC8F4 */
     /* 0x8C */ u32 zero;            /* 0x08C; null terminator */
     Callback       handlers_90[15]; /* 0x090 D_801FCA10; D_801FCA1C at +0x0C */
     u8             table_CC[16];    /* 0x0CC D_801FCA4C */
@@ -214,12 +214,16 @@ void func_801F8AB8(void);
 void func_801F8BCC(void);
 void func_801F8D70(void);
 void func_801F8D90(void);
-void func_801F913C(void);
-void func_801F9178(void);
-void func_801F92DC(void);
+/* func_801F913C */
+void Scene_RunFrame(void);
+/* func_801F9178 */
+void Scene_ModeStart(void);
+/* func_801F92DC */
+void Scene_ModeEnterArea(void);
 void func_801F9644(void);
 void func_801F9868(void);
-void func_801F9B98(void);
+/* func_801F9B98 */
+void Scene_ModeRun(void);
 void func_801F9BE4(void);
 void func_801F9FB8(void);
 void func_801FA27C(void);

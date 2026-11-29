@@ -23,12 +23,12 @@ MATCH void func_801F358C(AreaRippleQuad* quad) {
             prim = (POLY_G4*)g_GfxPrimCursor;
             SetPolyG4(prim);
             SetSemiTrans(prim, 1);
-            setXY2(prim, quad->x + ((ring * rcos(angle)) >> 12), quad->y + ((ring * rsin(angle)) >> 13), quad->x + ((next * rcos(next_angle)) >> 12), quad->y + ((next * rsin(next_angle)) >> 13));
+            setXY2(prim, quad->x + FIXED_MUL(ring, rcos(angle)), quad->y + ((ring * rsin(angle)) >> 13), quad->x + FIXED_MUL(next, rcos(next_angle)), quad->y + ((next * rsin(next_angle)) >> 13));
             angle += 0x100;
-            prim->x2 = quad->x + ((ring * rcos(angle)) >> 12);
+            prim->x2 = quad->x + FIXED_MUL(ring, rcos(angle));
             prim->y2 = quad->y + ((ring * rsin(angle)) >> 13);
             next_angle += 0x100;
-            prim->x3      = quad->x + ((next * rcos(next_angle)) >> 12);
+            prim->x3      = quad->x + FIXED_MUL(next, rcos(next_angle));
             /* A halfword store, not a member: the cell loads stay behind it. */
             LOH(prim->y3) = quad->y + ((next * rsin(next_angle)) >> 13);
             setRGB0(prim, 0, 0, 0);

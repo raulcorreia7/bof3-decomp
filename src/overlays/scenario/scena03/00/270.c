@@ -102,7 +102,7 @@ MATCH void func_801F754C(void) {
 
 #include "shared/Actor_Reveal.h"
 
-MATCH void Actor_FreePaletteFades2(void) {
+MATCH void Scene_FreePaletteFades(void) {
     ACTOR_FREE_PALETTE_FADES();
 }
 
@@ -364,7 +364,8 @@ MATCH void func_801F8370(void) {
     }
 }
 
-MATCH void func_801F842C(void) {
+/* func_801F842C */
+MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
@@ -413,7 +414,8 @@ MATCH void func_801F853C(void) {
     }
 }
 
-MATCH void func_801F85DC(void) {
+/* func_801F85DC */
+MATCH void Scene_ClearActor_801F85DC(void) {
     Actor_Clear();
 }
 
@@ -457,7 +459,8 @@ MATCH void Area_ShrinkDisc(void) {
     }
 }
 
-MATCH void func_801F88DC(void) {
+/* func_801F88DC */
+MATCH void Scene_ClearActor_801F88DC(void) {
     Actor_Clear();
 }
 
@@ -499,7 +502,8 @@ MATCH void func_801F88FC(Scena03Line* line) {
 
 #include "shared/GFX_DrawShadedDisc.h"
 
-MATCH void func_801F8DA8(void) {
+/* func_801F8DA8 */
+MATCH void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(D_801FCFD4, D_80146872);
 }
 
@@ -508,7 +512,8 @@ MATCH void func_801F8DE4(void) {
     D_80144EA0 = 0;
 }
 
-MATCH void func_801F8E00(void) {
+/* func_801F8E00 */
+MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_WYNDIA_LOWER && !SYS_TestFlag(g_SceneFlags, 0x15)) {
         g_AreaDrawFlags = 0x1F;
     }
@@ -601,7 +606,8 @@ MATCH void func_801F8E00(void) {
     g_ScenarioState.mode_02 = 2;
 }
 
-MATCH void func_801F92F4(void) {
+/* func_801F92F4 */
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(D_801FCFE0, g_ScenarioState.state_04);
 }
 

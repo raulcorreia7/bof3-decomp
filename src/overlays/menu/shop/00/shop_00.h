@@ -103,7 +103,6 @@ enum {
     SAVE_WAIT_SCAN      = 25,
 };
 
-extern u8          g_SaveBuffer[];
 extern u8          D_80143BB4;
 extern s16         D_80148340;
 extern u8          D_80148355;

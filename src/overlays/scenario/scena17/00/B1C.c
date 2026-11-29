@@ -690,9 +690,8 @@ MATCH void func_801F9160(s16 x, s16 y) {
     SetSprt(prim);
     PSX_SET_NEUTRAL_RGB(prim);
     prim->clut = getClut(80, 494);
-    prim->v0   = 0x40;
     setXY0(prim, x, y);
-    prim->u0 = 0;
+    setUV0(prim, 0, 0x40);
     setWH(prim, 0x58, 0x12);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 }

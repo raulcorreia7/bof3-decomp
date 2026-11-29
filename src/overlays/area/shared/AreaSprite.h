@@ -5,15 +5,15 @@
 #include "psx/psyq.h"
 
 typedef struct AreaSprite {
-    u8     flags;
-    u8     stage;
-    u8     count;
-    u8     tick;
-    Pos3   origin;
-    u8     unk_10[4];
-    VECTOR normal;
-    u16    half_size;
-    u8     unk_26;
+    u8      flags;
+    u8      stage;
+    u8      count;
+    u8      tick;
+    Vec3S32 origin;
+    u8      unk_10[4];
+    VECTOR  normal;
+    u16     half_size;
+    u8      unk_26;
 } AreaSprite;
 
 ASSERT_OFFSET(AreaSprite, origin, 0x04);

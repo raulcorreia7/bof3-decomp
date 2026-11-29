@@ -1,7 +1,5 @@
 #include "game_00.h"
 
-#define AREA_CELL_BLOCKED(x, y) ((u8 (*)(s32, s32))Area_CellIsBlocked)((x), (y))
-
 #ifdef NON_MATCHING
 NON_MATCHING s32 func_801A1C5C(s32 x, s32 y, s32 route, s32 unused) {
     u8  sum;

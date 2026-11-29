@@ -52,7 +52,7 @@ static inline u8* Area_AdvanceRow(s32 actor_index) {
 }
 
 /* Spawn an actor record at the focus point and copy the work position into it. */
-static inline void World_SpawnActorAtFocus(void) {
+static inline void Area_SpawnActorAtFocus(void) {
     SpawnedActor* slot;
     Actor*        work;
     u8            index;

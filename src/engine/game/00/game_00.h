@@ -313,10 +313,9 @@ extern u8                D_80143FBD;
 extern u8                D_80143FBF;
 extern u8                D_80143FC1;
 extern u8                D_80143FC3;
-extern s8                D_801448E8; /* 0x801448E8 */
-extern s16               D_801448EE; /* 0x801448EE */
-extern s16               D_801448F0; /* 0x801448F0 */
-extern u8                D_80144EE2;
+extern s8                D_801448E8;   /* 0x801448E8 */
+extern s16               D_801448EE;   /* 0x801448EE */
+extern s16               D_801448F0;   /* 0x801448F0 */
 extern u8                D_80144F5E[]; /* 0x80144F5E */
 extern u8                D_80144FC4[]; /* 0x80144FC4; per-slot spawn-gate flag bytes */
 extern u8                D_80145004[]; /* 0x80145004 */
@@ -326,7 +325,6 @@ extern u8                D_80145E9B;
 extern u32               D_80145EDC; /* 0x80145EDC */
 extern u8                D_80145F00; /* 0x80145F00 */
 extern u16               D_80145FB8; /* 0x80145FB8 */
-extern u8                D_80145FD1;
 extern u8                D_80145FDB;
 extern u8                D_8014611B;
 extern s32               D_80146144;
@@ -347,7 +345,6 @@ extern u8                D_80146856;
 extern u8                D_80146893[]; /* 0x80146893 */
 extern u8                D_801468BE[]; /* 0x801468BE */
 extern u8                D_801468C2[]; /* 0x801468C2 */
-extern s32               D_801468C4;
 /* FAKE: column views of g_Actors for the spawn functions (+0x77 unk_77, +0x78 unk_78, +0x8C ext, +0x94 unk_94).
  * The member form shares one slot offset between the stores and shortens each function by 0x34 bytes. */
 extern u8                D_801468FF;
@@ -363,8 +360,8 @@ extern u8                D_8014691C[ENTITY_MAX][ACTOR_SIZE]; /* 0x8014691C */
 /* D_80147A58 */
 extern u16               D_801481D8;
 extern u16               D_801481E0;
-extern Pos3              D_801481E8; /* scene angle, 16.16 fixed point */
-extern Pos3              D_801481F8; /* per-frame step of D_801481E8 */
+extern Vec3S32           D_801481E8; /* scene angle, 16.16 fixed point */
+extern Vec3S32           D_801481F8; /* per-frame step of D_801481E8 */
 extern s16               D_8014820C; /* 0x8014820C */
 extern const BGMTrack    g_BGMTracks[BGM_TRACK_COUNT];
 extern s8                D_80148654;         /* 0x80148654 */
@@ -1250,5 +1247,8 @@ void func_801B690C(void);
 s32 func_801BA278(u8 cell0, u8 cell1, u8 cell2, u8 cell3, u8 cell4);
 
 void func_801BBCCC(s16 from_x, s16 from_y, s16 to_x, s16 to_y);
+
+/* The blocked-cell probe, called through the retail caller's signature. */
+#define AREA_CELL_BLOCKED(x, y) ((u8 (*)(s32, s32))Area_CellIsBlocked)((x), (y))
 
 #endif

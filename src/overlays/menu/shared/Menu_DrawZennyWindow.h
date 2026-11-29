@@ -16,9 +16,9 @@ MATCH void Menu_DrawZennyWindow(s32 panel_x, s32 panel_y, s32 panel_type, s32 ca
     y += 4;
     UI_TextDrawAscii((s16)(panel_x + 20), y, 0, g_UITextFormatBuffer);
     UI_TextDraw(panel_x + 76, y, 0, TEXT_LENGTH_MAX, g_MenuCaptionIcon);
-    UI_SpriteDrawRun((s16)panel_x, (s16)(scaled_y >> 16), g_MenuCaptionLeft, 0);
+    UI_SpriteDrawRun((s16)panel_x, (s16)FIX_INT(scaled_y), g_MenuCaptionLeft, 0);
     for (i = 0; i < 11; i++) {
-        UI_SpriteDrawRun((s16)(base_x + (i * 8)), (s16)(scaled_y >> 16), g_MenuCaptionMiddle, 0);
+        UI_SpriteDrawRun((s16)(base_x + (i * 8)), (s16)FIX_INT(scaled_y), g_MenuCaptionMiddle, 0);
     }
     UI_SpriteDrawRun(base_x, base_y, g_MenuCaptionRight, 0);
 }

@@ -23,22 +23,26 @@ D_801EECC8 = { addr = 0x801EECC8, type = "Magic008StepRoutines", source = "Ten s
 Effect_StartPlaying = { addr = 0x801EEFDC, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic008 (Gambit, Mind Flay, Blind…)." }
 Effect_PlayOnce = { addr = 0x801EF010, type = "func", source = "Plays the effect the target selector chose, raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic008 (Gambit, Mind Flay, Blind…)." }
 BMagic_ChargeEnd = { addr = 0x801EF6AC, type = "func", source = "same body as emi/bmagic/magic015/00@0x801EF150 BMagic_ChargeEnd" }
-Effect_StartPlaying3 = { addr = 0x801EF728, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic008 (Gambit, Mind Flay, Blind…)." }
-Effect_StartPlaying5 = { addr = 0x801EFA40, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic008 (Gambit, Mind Flay, Blind…)." }
-Effect_StartPlaying7 = { addr = 0x801EFCFC, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic008 (Gambit, Mind Flay, Blind…)." }
+Effect_StartPlaying_801EF728 = { addr = 0x801EF728, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic008 (Gambit, Mind Flay, Blind…)." }
+Effect_StartPlaying_801EFA40 = { addr = 0x801EFA40, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic008 (Gambit, Mind Flay, Blind…)." }
+Effect_StartPlaying_801EFCFC = { addr = 0x801EFCFC, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic008 (Gambit, Mind Flay, Blind…)." }
 BMagic_SkillStrikeUpdate = { addr = 0x801EFD30, type = "func", source = "Runs the task's current mode: start the strike, wait for it, then launch the follow-up effect (magic008, the strike of Gambit, Mind Flay, Blind, Devour, Target, Syphon, Feign Swing, Backhand and Risky Blow)." }
 BMagic_SkillStrikeInit = { addr = 0x801EFD90, type = "func", source = "Places the task at the battler, starts the strike effect on a copy of the battler, flags the battler busy and copies the battle overlay palette row from the arena palette." }
 BMagic_SkillStrikeSpawnFollowUp = { addr = 0x801F0018, type = "func", source = "Task step: once the strike effects are done, spawns the follow-up marker at the selected actor and hands the battler over." }
 Effect_StartOnZeroTick = { addr = 0x801F01E4, type = "func", source = "When the effect ticker (byte 0x0B) is zero raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic008 (Gambit, Mind Flay, Blind…)." }
 BMagic_SkillStrikeFollowUp = { addr = 0x801F0230, type = "func", source = "Returns the follow-up effect id of the strike: the Mind Flay id when the action is Mind Flay, else none." }
 BMagic_DispatchEffectMode = { addr = 0x801F0250, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic008." }
+Effect_End = { addr = 0x801F0548, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
 BMagic_SkillStrikeEffectUpdate = { addr = 0x801F0964, type = "func", source = "Runs the strike effect's current step." }
 BMagic_SkillStrikeEffectStart = { addr = 0x801F09D0, type = "func", source = "Loads the strike's duration timer and draws the strike effect's actor." }
 BMagic_SkillStrikeEffectSwing = { addr = 0x801F0A20, type = "func", source = "Plays the strike animation until the timer runs out or the animation ends, then the attack sound." }
 BMagic_SkillStrikeEffectHit = { addr = 0x801F0AC8, type = "func", source = "Once the strike animation ends, marks the target damaged and lowers the battler's ticker." }
 BMagic_SkillStrikeEffectEnd = { addr = 0x801F0B44, type = "func", source = "Draws the growing screen fade for three frames, except for Feign Swing, then ends the effect." }
 Effect_DrawScreenFade = { addr = 0x801F0BBC, type = "func", source = "Draws the two-part screen fade whose shade is the effect timer (byte 0x09) times 16 in magic008 (Gambit, Mind Flay, Blind…)." }
+Effect_End_801F1274 = { addr = 0x801F1274, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
 Effect_SetDuration = { addr = 0x801F133C, type = "func", source = "Reloads the effect timer (byte 0x09) with the value func_800AFF98 returns and advances header.step (byte 0x02) in magic008 (Gambit, Mind Flay, Blind…)." }
+Effect_End_801F16E8 = { addr = 0x801F16E8, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
 Effect_ReloadTimerAndStep2 = { addr = 0x801F17BC, type = "func", source = "Reloads the effect timer (byte 0x09) with the value func_800AFF98 returns and advances header.step (byte 0x02) in magic008 (Gambit, Mind Flay, Blind…)." }
+Effect_End_801F1BCC = { addr = 0x801F1BCC, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
 g_BMagicEffectModeRoutines = { addr = 0x801F1BEC, source = "Handlers of magic008 (Gambit, Mind Flay, Blind…), run by header.mode (byte 0x01)." }
 D_801F1C04 = { addr = 0x801F1C04, type = "Offset2", source = "Velocity pairs func_801F0E54 reads by the effect ticker (byte 0x0B): unk_0C takes x and unk_10 y before func_801DD350 integrates them." }

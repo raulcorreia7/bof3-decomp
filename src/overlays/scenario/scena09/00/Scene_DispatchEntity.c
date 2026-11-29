@@ -119,7 +119,8 @@ MATCH void func_801F76D0(void) {
     } while (i < 32);
 }
 
-MATCH void func_801F78D0(void) {
+/* func_801F78D0 */
+MATCH void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(D_801FE3E0, D_80146872);
 }
 
@@ -128,7 +129,8 @@ MATCH void func_801F790C(void) {
 }
 
 /* starts the scene events of the area and cell the party enters */
-MATCH void func_801F7920(void) {
+/* func_801F7920 */
+MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_WYNDIA_LOWER) {
         if (SYS_TestFlag(g_SceneFlags, 0x2E) && !SYS_TestFlag(g_SceneFlags, 0x2F)) {
             Game_SetScriptActive();
@@ -396,7 +398,8 @@ MATCH void func_801F7920(void) {
     g_ScenarioState.mode_02 = 2;
 }
 
-MATCH void func_801F83D8(void) {
+/* func_801F83D8 */
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(D_801FE3EC, g_ScenarioState.state_04);
 }
 

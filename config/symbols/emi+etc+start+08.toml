@@ -140,7 +140,7 @@ Menu_AbilitiesPanel = { addr = 0x801EA698, type = "func", source = "panel mode 1
 UI_PanelSlideOutOption_801EA6EC = { addr = 0x801EA6EC, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
 Menu_EquipChoicePanel = { addr = 0x801EA7EC, type = "func", source = "Panel mode handler in g_MenuStartPanelModeRoutines: runs the g_MenuStartPanel18StepRoutines handler of the panel state and draws Menu_DrawEquipChoiceWindow." }
 UI_PanelSlideOutOption_801EA8C0 = { addr = 0x801EA8C0, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
-UI_PanelSlideLeft2 = { addr = 0x801EA900, type = "func", source = "Moves the master panel 0x20 pixels left and clamps its x at 0x98; same bytes as UI_PanelSlideLeft at 0x801EA070." }
+UI_PanelSlideLeft_801EA900 = { addr = 0x801EA900, type = "func", source = "Moves the master panel 0x20 pixels left and clamps its x at 0x98; same bytes as UI_PanelSlideLeft at 0x801EA070." }
 UI_PanelSlideOutOption_801EA994 = { addr = 0x801EA994, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
 UI_PanelSlideOutOption_801EAF18 = { addr = 0x801EAF18, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
 g_NewGameCharacters = { addr = 0x801EB514, size = 0x520, source = "The eight base character records a new game starts with (Ryu, Nina, Garr, Teepo, Rei, Momo, Peco and Whelp); Party_InitDefaults copies them into g_Characters." }

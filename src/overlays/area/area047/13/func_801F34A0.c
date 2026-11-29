@@ -59,10 +59,10 @@ MATCH void func_801F34A0(void) {
         }
         shade                     = rsin(angle);
         g_ScratchPadVectors[0].vy = i == 0 ? (s16)i : shade * (i - 1) >> 12;
-        shade                     = rsin(((g_FrameCount - i) * 512) & 0xE00) * i >> 12;
+        shade                     = FIXED_MUL(rsin(((g_FrameCount - i) * 512) & 0xE00), i);
         g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy = shade;
         last                                                  = i + 1;
-        g_ScratchPadVectors[3].vy                             = rsin(((g_FrameCount - last) * 512) & 0xE00) * last >> 12;
+        g_ScratchPadVectors[3].vy                             = FIXED_MUL(rsin(((g_FrameCount - last) * 512) & 0xE00), last);
         g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz = -192;
         g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz = 0;
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&quad->x0, (long*)&quad->x1, (long*)&quad->x2, (long*)&quad->x3,

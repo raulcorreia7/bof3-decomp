@@ -458,7 +458,7 @@ MATCH void func_801FE198(void) {
     Party_MemberJoin(CHAR_ID_GARR);
 }
 
-MATCH void Scene_JoinNina3(void) {
+MATCH void Scene_JoinNina_801FE1D4(void) {
     SCENE_JOIN_NINA();
 }
 

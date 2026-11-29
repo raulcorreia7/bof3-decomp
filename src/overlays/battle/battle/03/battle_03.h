@@ -162,7 +162,6 @@ extern u8              D_80145FB2[];
 extern volatile u32    D_80145FB8[][80];
 extern u8              D_80145FCC[];
 extern u8              D_801462F6[];
-extern u8              D_80146364[];
 extern u16             D_80146388;
 /* The active record's 0x118 result cells. */
 extern volatile u16    D_801463B0;
@@ -369,7 +368,6 @@ extern BattleEventSlot* D_801EB4DC;
 extern BattleRank       D_801EB550[];
 /* D_801EBF20 */
 extern PartyMember      s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT]; /* Alternate local work entries. */
-extern u8               D_801EB6D0[];
 extern u8               D_801EBF04;
 extern BattleEffect* volatile D_801EC2E0;
 extern u8  D_801EC2E4;

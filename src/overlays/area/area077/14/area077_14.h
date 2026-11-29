@@ -29,11 +29,11 @@ extern WorldPos D_80146954;
 /* One of the 64 slots at AREA_WORK, 0x34 bytes each: the trail centre, its two
  * ribbon edges and the rotation angle. */
 typedef struct AreaSlot {
-    Pos3   pos;      /* 0x00 - the trail centre */
-    s32    unk_0C;   /* 0x0C */
-    VECTOR edges[2]; /* 0x10, 0x20 - the ribbon's two edges */
-    u16    angle;    /* 0x30 */
-    u16    pad_32;   /* 0x32 */
+    Vec3S32 pos;      /* 0x00 - the trail centre */
+    s32     unk_0C;   /* 0x0C */
+    VECTOR  edges[2]; /* 0x10, 0x20 - the ribbon's two edges */
+    u16     angle;    /* 0x30 */
+    u16     pad_32;   /* 0x32 */
 } AreaSlot;
 
 ASSERT_SIZE(AreaSlot, 0x34);

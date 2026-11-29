@@ -14,7 +14,8 @@ or once before the `if`, a shared tail hoisted after an if/else or switch or cop
 or case, a local stored once with a constant or copy in its declaration, at the top of its block
 or just above its first use, one local reused for a second such value, an argument group
 `&X[0], &X[1]` or `&r.a, &r.b` through one pointer local and back, a separate local per loop that
-sets it first, `c ? M : 0` for `-(c) & M`. Each variant is compiled with `MATCH_SRC` into a private object, past the object cache, and scored on the
+sets it first, `c ? M : 0` for `-(c) & M`, a call both arms end with moved after the join
+through a local set in each arm (and back). Each variant is compiled with `MATCH_SRC` into a private object, past the object cache, and scored on the
 `tools/match.sh --diff` listing: the two instruction streams are aligned on their opcodes by a
 longest common subsequence (branch targets as labels, call targets by name), and the score is the
 instructions missing plus extra plus the aligned ones whose operands differ; 0 is a byte match.
@@ -730,6 +731,9 @@ def g_operands(f: Function):
         left, right = operand(t, k - 1, False), operand(t, k + 1, True)
         if not left or not right:
             continue
+        left, right = _with_cast(t, left, False), _with_cast(t, right, True)
+        if not right:
+            continue
         if (
             left[0] > 0
             and t[left[0] - 1].text
@@ -754,6 +758,22 @@ def g_operands(f: Function):
                 ),
             ),
         )
+
+
+def _with_cast(t: list[Tok], span, forward: bool):
+    """An operand together with an integer cast in front of it; None for a bare cast."""
+    a, b = span
+    if forward and t[a].text == "(" and b == a + 2 and t[a + 1].text in INTS:
+        rest = operand(t, b + 1, True)
+        return (a, rest[1]) if rest else None
+    if (
+        a >= 3
+        and t[a - 1].text == ")"
+        and t[a - 2].text in INTS
+        and t[a - 3].text == "("
+    ):
+        return (a - 3, b)
+    return span
 
 
 def g_control(f: Function):
@@ -1812,6 +1832,123 @@ def header_variants(source: Path, text: str):
                 yield f"header {h[4]}: {new}", header, changed, users
 
 
+def _fresh(f: Function, stem: str) -> str:
+    used = {x.text for x in f.toks}
+    return next(n for n in (f"{stem}{i}" for i in range(99)) if n not in used)
+
+
+def _call_statement(f: Function, s):
+    """(callee, [(first, last) of each argument]) of a statement that is one call."""
+    t = f.toks
+    if not (
+        t[s[0]].kind == "ident"
+        and t[s[0] + 1].text == "("
+        and t[s[0]].text not in KEYWORDS
+    ):
+        return None
+    close = matching(t, s[0] + 1)
+    if close + 1 != s[1]:
+        return None
+    args, a = [], s[0] + 2
+    while a < close:
+        e = expression_end(t, a, {","})
+        args.append((a, e))
+        a = e + 2
+    return t[s[0]].text, args
+
+
+def g_join_call(f: Function):
+    """Both arms end with the same call that differs in one argument: the argument goes to a
+    local set in each arm and the call moves after the if/else; and back."""
+    t = f.toks
+    for k in range(f.body + 1, f.end):
+        if t[k].text != "if" or t[k - 1].text == "else":
+            continue
+        arms = _arms(f, k)
+        if not arms or not arms[2]:
+            continue
+        c, then, other = arms
+        a = _block_statements(f, then[0] + 1, then[1] - 1)
+        b = _block_statements(f, other[0] + 1, other[1] - 1)
+        if not a or not b:
+            continue
+        ca, cb = _call_statement(f, a[-1]), _call_statement(f, b[-1])
+        if not ca or not cb or ca[0] != cb[0] or len(ca[1]) != len(cb[1]):
+            continue
+        texts_a = [f.span(*x) for x in ca[1]]
+        texts_b = [f.span(*x) for x in cb[1]]
+        differ = [i for i in range(len(texts_a)) if texts_a[i] != texts_b[i]]
+        if len(differ) != 1:
+            continue
+        i = differ[0]
+        va, vb = texts_a[i], texts_b[i]
+        prefix = ""
+        if va.startswith("-") and vb.startswith("-"):
+            prefix, va, vb = "-", va[1:].strip(), vb[1:].strip()
+        name = _fresh(f, "v")
+        call = texts_a[:i] + [prefix + name] + texts_a[i + 1 :]
+        for ty in ("s32", "s16"):
+            yield (
+                f"{ca[0]} after the if/else through {ty} {name}",
+                (
+                    (t[f.body].end, t[f.body].end, f"\n    {ty} {name};"),
+                    (t[a[-1][0]].start, t[a[-1][1]].end, f"{name} = {va};"),
+                    (t[b[-1][0]].start, t[b[-1][1]].end, f"{name} = {vb};"),
+                    (
+                        t[other[1]].end,
+                        t[other[1]].end,
+                        f"\n    {ca[0]}({', '.join(call)});",
+                    ),
+                ),
+            )
+    # back: `x = A;` / `x = B;` ending both arms, then F(.. x ..); x read nowhere else
+    for k in range(f.body + 1, f.end):
+        if t[k].text != "if" or t[k - 1].text == "else":
+            continue
+        arms = _arms(f, k)
+        if not arms or not arms[2]:
+            continue
+        c, then, other = arms
+        a = _block_statements(f, then[0] + 1, then[1] - 1)
+        b = _block_statements(f, other[0] + 1, other[1] - 1)
+        rest = (
+            _block_statements(f, other[1] + 1, f.end - 1)
+            if other[1] + 1 < f.end
+            else []
+        )
+        if not a or not b or not rest:
+            continue
+        name = t[a[-1][0]].text
+        if name not in f.locals or t[b[-1][0]].text != name:
+            continue
+        if t[a[-1][0] + 1].text != "=" or t[b[-1][0] + 1].text != "=":
+            continue
+        nxt = _call_statement(f, rest[0])
+        uses = [u for u in f.uses(name) if u > f.locals[name][1][1]]
+        inside = [u for u in uses if rest[0][0] <= u <= rest[0][1]]
+        if not nxt or len(inside) != 1 or len(uses) != 3:
+            continue
+        u = inside[0]
+        head, tail = (
+            f.text[t[rest[0][0]].start : t[u].start],
+            f.text[t[u].end : t[rest[0][1]].end],
+        )
+
+        def spelled(s):
+            one = operand(t, s[0] + 2, True) == (s[0] + 2, s[1] - 1)
+            value = f.span(s[0] + 2, s[1] - 1)
+            return value if one else f"({value})"
+
+        yield (
+            f"{nxt[0]} in each arm with {name} spelled out",
+            (
+                (t[a[-1][0]].start, t[a[-1][1]].end, head + spelled(a[-1]) + tail),
+                (t[b[-1][0]].start, t[b[-1][1]].end, head + spelled(b[-1]) + tail),
+                (t[rest[0][0]].start, t[rest[0][1]].end, ""),
+            ),
+        )
+
+
 CLASSES = {
     "a-type": g_retype,
     "b-increment": g_increment,
@@ -1831,6 +1968,7 @@ CLASSES = {
     "p-switch-tail": g_switch_tail,
     "s-sched": g_sched,
     "t-alloc": g_alloc,
+    "u-join-call": g_join_call,
 }
 
 

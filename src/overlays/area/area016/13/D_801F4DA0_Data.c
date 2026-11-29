@@ -166,7 +166,7 @@ u8 D_801F50E4[28] = {
 
 /* Step handlers. */
 Callback D_801F5100[5] = {
-    func_801F3060, func_801F30EC, func_801F3224, Area_RequestRestartOnEntryChange, Actor_ZoomOut,
+    func_801F3060, func_801F30EC, Area_WidenActor, Area_RequestRestartOnEntryChange, Actor_ZoomOut,
 };
 
 Callback D_801F5114[2] = {
@@ -215,7 +215,7 @@ Callback D_801F51AC[3] = {
 };
 
 /* Spawn offsets selected by the work byte at +0x08. */
-Pos2u g_FlockVelocity[4] = {
+Vec2U16 g_FlockVelocity[4] = {
     {0, SPAWN_OFFSET_BACK},
     {SPAWN_OFFSET_BACK, 0},
     {0, SPAWN_OFFSET_FORWARD},

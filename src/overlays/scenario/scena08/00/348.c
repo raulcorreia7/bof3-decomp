@@ -568,13 +568,13 @@ MATCH void func_801F85F0(s16 x, s16 y, s16 radius) {
         SetPolyGT4(prim);
         SetSemiTrans(prim, 0);
         a        = angle;
-        prim->x0 = x - ((radius * rcos(a)) >> 12);
+        prim->x0 = x - FIXED_MUL(radius, rcos(a));
         prim->x1 = x;
         b        = (u16)(angle + 128);
-        prim->y0 = prim->y1 = y + ((radius * rsin(a)) >> 12);
-        prim->x2            = x - ((radius * rcos(b)) >> 12);
+        prim->y0 = prim->y1 = y + FIXED_MUL(radius, rsin(a));
+        prim->x2            = x - FIXED_MUL(radius, rcos(b));
         prim->x3            = x;
-        prim->y2 = prim->y3 = y + ((radius * rsin(b)) >> 12);
+        prim->y2 = prim->y3 = y + FIXED_MUL(radius, rsin(b));
         prim->u0            = 63 - ((rcos(a) << 5) >> 12);
         prim->u1            = 63;
         prim->v0 = prim->v1 = 64 + ((rsin(a) << 5) >> 12);
@@ -600,11 +600,11 @@ MATCH void func_801F85F0(s16 x, s16 y, s16 radius) {
         SetPolyGT4(prim);
         SetSemiTrans(prim, 0);
         prim->x0 = x;
-        prim->x1 = x + ((radius * rcos(a)) >> 12);
-        prim->y0 = prim->y1 = y + ((radius * rsin(a)) >> 12);
+        prim->x1 = x + FIXED_MUL(radius, rcos(a));
+        prim->y0 = prim->y1 = y + FIXED_MUL(radius, rsin(a));
         prim->x2            = x;
-        prim->x3            = x + ((radius * rcos(b)) >> 12);
-        prim->y2 = prim->y3 = y + ((radius * rsin(b)) >> 12);
+        prim->x3            = x + FIXED_MUL(radius, rcos(b));
+        prim->y2 = prim->y3 = y + FIXED_MUL(radius, rsin(b));
         count += 1;
         angle += 128;
         prim->u0 = 0;
@@ -734,7 +734,8 @@ MATCH void func_801F9618(void) {
     }
 }
 
-MATCH void func_801F9668(void) {
+/* func_801F9668 */
+MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
@@ -759,10 +760,10 @@ MATCH void func_801F9688(void) {
         SetSemiTrans(prim, 1);
         setXY2(prim, inner.vx, inner.vy, outer.vx, outer.vy);
         angle += 0x100;
-        inner.vx = 160 + ((rcos((u16)angle) * 80) >> 12);
-        inner.vy = 120 + ((rsin((u16)angle) * 60) >> 12);
-        outer.vx = 160 + ((rcos((u16)angle) * 240) >> 12);
-        outer.vy = 120 + ((rsin((u16)angle) * 180) >> 12);
+        inner.vx = 160 + FIXED_MUL(rcos((u16)angle), 80);
+        inner.vy = 120 + FIXED_MUL(rsin((u16)angle), 60);
+        outer.vx = 160 + FIXED_MUL(rcos((u16)angle), 240);
+        outer.vy = 120 + FIXED_MUL(rsin((u16)angle), 180);
         prim->x2 = inner.vx;
         prim->y2 = inner.vy;
         prim->x3 = outer.vx;
@@ -933,7 +934,8 @@ MATCH void func_801F9F4C(void) {
     Scene_AdvanceActorMode();
 }
 
-MATCH void func_801F9F6C(void) {
+/* func_801F9F6C */
+MATCH void Scene_ClearActor_801F9F6C(void) {
     Actor_Clear();
 }
 
@@ -967,8 +969,8 @@ MATCH void func_801F9F8C(WorldPos* pos, s32 unused, s16 jitter, s32 layer) {
         line = (LINE_F2*)g_GfxPrimCursor;
         SetLineF2(line);
         SetSemiTrans(line, 1);
-        line->x0 = jitter + (screen.vx + ((rsin((u16)angle) * 16) >> 12)) - root;
-        line->x1 = root + (jitter + (screen.vx + ((rsin((u16)angle) * 16) >> 12)));
+        line->x0 = jitter + (screen.vx + FIXED_MUL(rsin((u16)angle), 16)) - root;
+        line->x1 = root + (jitter + (screen.vx + FIXED_MUL(rsin((u16)angle), 16)));
         line->y0 = line->y1 = screen.vy + i;
         setRGB0(line, 0, 0, 0);
         {
@@ -1003,11 +1005,13 @@ MATCH void func_801FA19C(WorldPos* pos, s32* vx) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_G2));
 }
 
-MATCH void func_801FA294(void) {
+/* func_801FA294 */
+MATCH void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(D_801FE964, D_80146872);
 }
 
-MATCH void func_801FA2D0(void) {
+/* func_801FA2D0 */
+MATCH void Scene_ModeStart(void) {
     D_80144EC8[0]    = 0;
     g_ScriptVarsWord = 0;
     D_80146872       = 1;
@@ -1029,7 +1033,8 @@ MATCH void func_801FA32C(void) {
 }
 
 /* starts the scene events of the area and cell the party enters */
-MATCH void func_801FA3E4(void) {
+/* func_801FA3E4 */
+MATCH void Scene_ModeEnterArea(void) {
     u8  i;
     u8  slot;
     u8* flags;
@@ -1155,7 +1160,8 @@ MATCH void func_801FA3E4(void) {
     D_80146872 = 2;
 }
 
-MATCH void func_801FAB5C(void) {
+/* func_801FAB5C */
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(D_801FE970, g_ScenarioState.state_04);
 }
 

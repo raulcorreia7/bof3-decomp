@@ -59,11 +59,13 @@ MATCH void func_801F7200(void) {
     }
 }
 
-MATCH void func_801F7288(void) {
+/* func_801F7288 */
+MATCH void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(D_801FAEF0, D_80146872);
 }
 
-MATCH void func_801F72C4(void) {
+/* func_801F72C4 */
+MATCH void Scene_ModeStart(void) {
     g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
     D_80146872      = 1;
 }

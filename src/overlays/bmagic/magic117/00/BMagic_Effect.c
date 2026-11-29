@@ -76,6 +76,6 @@ MATCH void func_801EF20C(void) {
     }
 }
 
-MATCH void Effect_PlayOnce2(void) {
+MATCH void Effect_PlayOnce_801EF344(void) {
     BATTLE_PLAY_ONCE();
 }

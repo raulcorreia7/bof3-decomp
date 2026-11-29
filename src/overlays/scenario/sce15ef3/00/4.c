@@ -30,7 +30,8 @@ MATCH void func_801D0CC4(void) {
     }
 }
 
-MATCH void func_801D0D18(void) {
+/* func_801D0D18 */
+MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
@@ -95,7 +96,8 @@ MATCH void func_801D1028(void) {
     Scene_AdvanceActorMode();
 }
 
-MATCH void func_801D1048(void) {
+/* func_801D1048 */
+MATCH void Scene_ClearActor_801D1048(void) {
     Actor_Clear();
 }
 
@@ -235,7 +237,8 @@ MATCH void func_801D1614(void) {
     }
 }
 
-MATCH void func_801D16BC(void) {
+/* func_801D16BC */
+MATCH void Scene_ClearActor_801D16BC(void) {
     Actor_Clear();
 }
 
@@ -403,7 +406,7 @@ MATCH void func_801D1D20(WorldPos* pos, s32* step, u8 red, u8 green) {
 }
 
 /* Draws one shaded ring of 16 triangles around pos, rotated by angle_b. */
-MATCH void func_801D1FF8(Pos3* pos, s16 radius_a, s16 radius_b, u16 angle_b, u8 shade_a, u8 shade_b) {
+MATCH void func_801D1FF8(Vec3S32* pos, s16 radius_a, s16 radius_b, u16 angle_b, u8 shade_a, u8 shade_b) {
     DVECTOR  screen;
     DVECTOR  size;
     DVECTOR  scale;
@@ -429,13 +432,13 @@ MATCH void func_801D1FF8(Pos3* pos, s16 radius_a, s16 radius_b, u16 angle_b, u8 
         SetPolyG3(prim);
         SetSemiTrans(prim, 1);
         setXY0(prim, screen.vx, screen.vy);
-        rot.vx   = (scale.vx * rcos(angle)) >> 12;
-        rot.vy   = (scale.vy * rsin(angle)) >> 12;
+        rot.vx   = FIXED_MUL(scale.vx, rcos(angle));
+        rot.vy   = FIXED_MUL(scale.vy, rsin(angle));
         prim->x1 = screen.vx + ((rot.vx * rcos(angle_b) - rot.vy * rsin(angle_b)) >> 12);
         prim->y1 = screen.vy + ((rot.vx * rsin(angle_b) + rot.vy * rcos(angle_b)) >> 12);
         angle += ONE / 16;
-        rot.vx   = (scale.vx * rcos(angle)) >> 12;
-        rot.vy   = (scale.vy * rsin(angle)) >> 12;
+        rot.vx   = FIXED_MUL(scale.vx, rcos(angle));
+        rot.vy   = FIXED_MUL(scale.vy, rsin(angle));
         prim->x2 = screen.vx + ((rot.vx * rcos(angle_b) - rot.vy * rsin(angle_b)) >> 12);
         prim->y2 = screen.vy + ((rot.vx * rsin(angle_b) + rot.vy * rcos(angle_b)) >> 12);
         setRGB0(prim, shade_a, shade_a, phase ? shade_a : 0);
@@ -448,10 +451,10 @@ MATCH void func_801D1FF8(Pos3* pos, s16 radius_a, s16 radius_b, u16 angle_b, u8 
 
 /* func_801D230C */
 MATCH void Scene_SetXFixed(void) {
-    Pos3 pos;
-    s16  x;
-    s16  y;
-    u16  angle;
+    Vec3S32 pos;
+    s16     x;
+    s16     y;
+    u16     angle;
 
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 896, 256));
     pos.x = SELF(Actor)->pos.x.fixed;

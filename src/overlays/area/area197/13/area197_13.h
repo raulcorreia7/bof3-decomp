@@ -22,7 +22,7 @@ extern Callback            D_801F4A80[];
 extern s8                  D_801F4A88[];
 s32                        func_801F2FC4(void);
 void                       func_801F30E4(void);
-void                       func_801F3110(u16 start, u16 end, Pos3* from, Pos3* to);
+void                       func_801F3110(u16 start, u16 end, Vec3S32* from, Vec3S32* to);
 s32                        func_801F3368(void);
 
 void func_801F3474(void);

@@ -218,7 +218,7 @@ MATCH void func_801EF85C(void) {
 
     SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
-    g_ScratchPad.cells.halves[0] = ((rsin((SELF(PartyMember)->param.unk_0B & 0x1F) << 7) * 16) >> 12) + 0x100;
+    g_ScratchPad.cells.halves[0] = FIXED_MUL(rsin((SELF(PartyMember)->param.unk_0B & 0x1F) << 7), 16) + 0x100;
     red                          = SELF(PartyMember)->unk_09 * 10;
     core                         = SELF(PartyMember)->unk_09 * 9;
     blue                         = SELF(PartyMember)->unk_09 * 2;
@@ -252,8 +252,8 @@ MATCH void func_801EFAE8(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
-    g_ScratchPad.cells.halves[0] = ((rsin((SELF(PartyMember)->param.unk_0B & 0x1F) << 7) * 16) >> 12) + 0x100;
-    g_ScratchPad.cells.halves[1] = ((rsin((SELF(PartyMember)->param.unk_0B & 0x1F) << 7) * 16) >> 12) + 0x180;
+    g_ScratchPad.cells.halves[0] = FIXED_MUL(rsin((SELF(PartyMember)->param.unk_0B & 0x1F) << 7), 16) + 0x100;
+    g_ScratchPad.cells.halves[1] = FIXED_MUL(rsin((SELF(PartyMember)->param.unk_0B & 0x1F) << 7), 16) + 0x180;
     red                          = SELF(PartyMember)->unk_09 * 10;
     green                        = SELF(PartyMember)->unk_09 * 4;
     blue                         = SELF(PartyMember)->unk_09 * 2;

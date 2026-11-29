@@ -14,6 +14,6 @@ void MATH_SetIdentity(MATRIX* matrix);
 #define OVERLAY_SYS_MATH_H_LOCAL
 
 /* func_8014C47C */
-void MATH_SwapVectors(Pos3* a, Pos3* b);
+void MATH_SwapVectors(Vec3S32* a, Vec3S32* b);
 
 #endif

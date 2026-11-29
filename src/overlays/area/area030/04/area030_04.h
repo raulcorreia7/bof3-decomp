@@ -293,15 +293,8 @@ typedef struct PanelTexture {
 ASSERT_SIZE(PanelTexture, 0xA);
 
 /* One two-byte panel anchor: signed x/y offsets from the column base. */
-typedef struct PanelAnchor {
-    s8 x;
-    s8 y;
-} PanelAnchor;
-
-ASSERT_SIZE(PanelAnchor, 2);
-
 typedef struct FishingAnchors {
-    PanelAnchor anchor[3];
+    Vec2S8 anchor[3];
 } FishingAnchors;
 
 ASSERT_SIZE(FishingAnchors, 6);
@@ -354,13 +347,7 @@ extern u8                    D_8014419E;
 extern u8                    D_8014420D;
 extern u8                    D_80144216;
 extern s32                   D_8014421C;
-/* The bite window's screen centre, a whole and a byte view of the same halfword. */
-extern s16                   D_8014423C;
-/* The rod and lure panel cursor rows, their row counts and the lure page offset. */
-extern s32                   D_8014428C;
 extern u16                   D_801442AC;
-/* The accessory slot the rod and the lure panel select. */
-extern s16                   D_801442B6;
 extern u16                   D_801442BE;
 extern u8                    D_801454EC[];
 extern s32                   D_80145EC4;
@@ -831,5 +818,12 @@ static inline void FishingDrawCue(u8 accessoryCue) {
         func_801D7EB0(FISHING_ITEM_PANEL_X, FISHING_PANEL_CONTENT_Y);
     }
 }
+
+/* The accessory slot list sits this far past the panel style byte. */
+#define FISHING_ACCESSORY_SLOT_OFFSET 0x87A
+/* The accessory slot list: one byte per slot, naming the accessory type. */
+#define FISHING_ACCESSORY_SLOT_COUNT  128
+/* Each accessory row is one icon cell tall. */
+#define FISHING_ACCESSORY_ROW_HEIGHT  13
 
 #endif

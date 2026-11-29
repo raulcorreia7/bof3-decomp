@@ -59,7 +59,7 @@ Callback g_UIPanelStepRoutines[3] = {UI_PanelStepIdle, UI_PanelSlideOutMenu, UI_
 
 Callback g_MenuOptionStepRoutines[3] = {UI_PanelStepIdle, UI_PanelSlideOutOption, UI_PanelSlideLeft};
 
-Callback g_MenuActionStepRoutines[3] = {UI_PanelStepIdle, UI_PanelSlideOutAction, UI_PanelSetPosX};
+Callback g_MenuActionStepRoutines[3] = {UI_PanelStepIdle, UI_PanelSlideOutMenu_801997EC, UI_PanelSetPosX};
 
 Callback g_UIPanelTaskStepRoutines[4] = {UI_PanelStepIdle, UI_PanelSlideOutTask, UI_PanelSlideInTaskTop, UI_PanelSlideInTaskLow};
 
@@ -480,9 +480,9 @@ Callback D_801C8904[2] = {func_801ACC08, func_801ACCD8};
 
 AreaActionCallback g_AreaActions[11] = {
     (AreaActionCallback)AreaAction_RunSteps, (AreaActionCallback)AreaAction_RunReact, (AreaActionCallback)AreaAction_None,
-    (AreaActionCallback)AreaAction_RunAltSteps, (AreaActionCallback)AreaAction_NoneAlt, (AreaActionCallback)AreaAction_RunFadeSteps,
+    (AreaActionCallback)AreaAction_RunAltSteps, (AreaActionCallback)AreaAction_None_801AD69C, (AreaActionCallback)AreaAction_RunFadeSteps,
     (AreaActionCallback)AreaAction_RunAltSteps, (AreaActionCallback)AreaAction_RunSteps, (AreaActionCallback)AreaAction_RunReact,
-    (AreaActionCallback)AreaAction_RunSteps, (AreaActionCallback)AreaAction_NoneAlt};
+    (AreaActionCallback)AreaAction_RunSteps, (AreaActionCallback)AreaAction_None_801AD69C};
 
 u8 g_FindZenny[4] = {0x00, 0x00, 0x01, 0x0A};
 
@@ -2319,7 +2319,7 @@ u8 D_801CD384[128] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00
 Callback g_PartyFollowerModeRoutines[15] = {func_801BBE98, func_801BBFB4, Party_RunMoveStep, func_801BD32C, func_801BD35C, func_801BD38C, func_801BD394, func_801BD5A4,
                            Area_ClimbFollower, (Callback)0,   (Callback)0,   (Callback)0,   (Callback)0,   (Callback)0,   func_801C22D8};
 
-Callback D_801CD440[2] = {func_801BC000, Area_SceneStepTimer};
+Callback D_801CD440[2] = {func_801BC000, Area_StepIdleActorTimer};
 
 Callback g_AreaClimbFollowerStepRoutines[4] = {Area_GrabLadder, Area_ClimbMount, Area_ClimbFollowerLadder, Area_ClimbDismount};
 

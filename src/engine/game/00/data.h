@@ -20,7 +20,7 @@ typedef struct WorldMapDestination {
     u16 area_id;
     u16 map_id;
 
-    Pos2u pos;
+    Vec2U16 pos;
 } WorldMapDestination;
 
 ASSERT_SIZE(WorldMapDestination, 0x8);

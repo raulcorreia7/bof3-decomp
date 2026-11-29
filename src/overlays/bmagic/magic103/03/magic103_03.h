@@ -15,7 +15,7 @@ typedef enum BMagicSimoonEffectMode {
 /* D_801F07A0 */
 extern Callback g_BMagicSimoonDomeStepRoutines[];
 /* D_801F07AC */
-extern Pos3     g_BMagicSimoonGlowOffsets[];
+extern Vec3S32  g_BMagicSimoonGlowOffsets[];
 
 /* D_801F07C4 */
 extern Callback g_BMagicSimoonGlowStepRoutines[];

@@ -6,8 +6,8 @@ MATCH u8 func_801C476C(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cells) {
     s16 y;
     s32 i;
 
-    x        = pos_x >> 16;
-    y        = pos_y >> 16;
+    x        = FIX_INT(pos_x);
+    y        = FIX_INT(pos_y);
     cells[0] = Area_CellGetCode(x, y);
     cells[1] = Area_CellGetCode((s16)(x + 1), y);
     cells[2] = Area_CellGetCode(x, (s16)(y + 1));

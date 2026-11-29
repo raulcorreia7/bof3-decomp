@@ -11,7 +11,7 @@ segments:
       - [0x4, c, func_801F2C04]
       - [0x48, c, func_801F2C48]
       - [0x1A4, c, func_801F2DA4]
-      - [0x254, c, func_801F2E54]
+      - [0x254, c, Area_ClearActor]
       - [0x274, c, func_801F2E74]
       - [0x3C4, c, func_801F2FC4]
       - [0x4E4, c, func_801F30E4]

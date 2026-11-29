@@ -3,9 +3,9 @@
 
 static Scene00Tables D_801FC980_Tables = {
     {
-        func_801F6E04, func_801F6E48, func_801F7264, func_801F72A0, func_801F7350, func_801F7350, func_801F73A8, func_801F7484, (Callback)func_801F74EC,
-        func_801F7670, func_801F78CC, func_801F7A5C, func_801F7B0C, func_801F7B80, func_801F7C34, func_801F7CF0, func_801F7DC8, func_801F7EE0,
-        func_801F8014, func_801F8140, func_801F82B4, func_801F878C, func_801F882C, func_801F8930, func_801F89F0, func_801F8AB8,
+        func_801F6E04, func_801F6E48,    func_801F7264, func_801F72A0, func_801F7350, func_801F7350, func_801F73A8, func_801F7484, (Callback)func_801F74EC,
+        func_801F7670, Scene_ClearActor, func_801F7A5C, func_801F7B0C, func_801F7B80, func_801F7C34, func_801F7CF0, func_801F7DC8, func_801F7EE0,
+        func_801F8014, func_801F8140,    func_801F82B4, func_801F878C, func_801F882C, func_801F8930, func_801F89F0, func_801F8AB8,
     },
     0x0C,
     (s8)0xC8,
@@ -13,16 +13,16 @@ static Scene00Tables D_801FC980_Tables = {
     {-2, -1, -1, 1},
     {1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1},
     {
-        func_801F913C,
+        Scene_RunFrame,
         (Callback)Scene_DispatchActor,
         (Callback)Scene_TestStepTrigger,
         (Callback)func_801FC8F4,
     },
     0,
     {
-        func_801F9178,
-        func_801F92DC,
-        func_801F9B98,
+        Scene_ModeStart,
+        Scene_ModeEnterArea,
+        Scene_ModeRun,
         func_801F9BD4,
         func_801F9BDC,
         func_801F9BE4,
@@ -365,7 +365,8 @@ MATCH void func_801F7670(void) {
     }
 }
 
-MATCH void func_801F78CC(void) {
+/* func_801F78CC */
+MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
@@ -948,11 +949,13 @@ MATCH void func_801F8D90(void) {
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0x11, 0x0C);
 }
 
-MATCH void func_801F913C(void) {
+/* func_801F913C */
+MATCH void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(D_801FCA10, D_80146872);
 }
 
-MATCH void func_801F9178(void) {
+/* func_801F9178 */
+MATCH void Scene_ModeStart(void) {
     volatile u16* state;
     u8(*table)[4];
     u8 i;
@@ -988,7 +991,8 @@ MATCH void func_801F9178(void) {
     D_80146872           = 1;
 }
 
-MATCH void func_801F92DC(void) {
+/* func_801F92DC */
+MATCH void Scene_ModeEnterArea(void) {
     s32  actor_slot;
     s8   next_state;
     u16  selection;
@@ -1194,7 +1198,8 @@ MATCH void func_801F9868(void) {
     }
 }
 
-MATCH void func_801F9B98(void) {
+/* func_801F9B98 */
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(D_801FCA1C, g_ScenarioState.state_04);
 }
 

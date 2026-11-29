@@ -97,7 +97,8 @@ MATCH void func_801F6FF8(void) {
     }
 }
 
-MATCH void func_801F7064(void) {
+/* func_801F7064 */
+MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
@@ -286,7 +287,8 @@ MATCH void func_801F78F4(void) {
     }
 }
 
-MATCH void func_801F7A64(void) {
+/* func_801F7A64 */
+MATCH void Scene_ClearActor_801F7A64(void) {
     Actor_Clear();
 }
 
@@ -474,8 +476,8 @@ MATCH void func_801F8034(s32 x, s32 y, s32 depth, s32 size, u32 tag) {
     s32  count;
     s32  addend;
 
-    index = (x >> 16) - g_AreaTileOriginX;
-    value = (y >> 16) - g_AreaTileOriginY;
+    index = FIX_INT(x) - g_AreaTileOriginX;
+    value = FIX_INT(y) - g_AreaTileOriginY;
     if (x & HALF_MASK) {
         value += 1;
     }
@@ -506,7 +508,8 @@ MATCH void func_801F8034(s32 x, s32 y, s32 depth, s32 size, u32 tag) {
     }
 }
 
-MATCH void func_801F8124(void) {
+/* func_801F8124 */
+MATCH void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(D_801FA204, D_80146872);
 }
 

@@ -87,9 +87,7 @@ MATCH void func_801FB30C(void) {
                 break;
             }
             SYS_SetFlag(g_SceneFlags, 40);
-            g_ScriptVars[1] = 0;
-            g_ScriptVars[2] = 0;
-            g_ScriptVars[3] = 0;
+            SCRIPT_VARS_CLEAR_EXCEPT_CHOICE();
             Game_ClearScriptActive();
             g_ScenarioState.step     = 0;
             g_ScenarioState.state_04 = 0;
@@ -116,9 +114,7 @@ MATCH void func_801FB30C(void) {
                 break;
             }
             SYS_SetFlag(g_SceneFlags, 41);
-            g_ScriptVars[1] = 0;
-            g_ScriptVars[2] = 0;
-            g_ScriptVars[3] = 0;
+            SCRIPT_VARS_CLEAR_EXCEPT_CHOICE();
             Game_ClearScriptActive();
             g_ScenarioState.step     = 0;
             g_ScenarioState.state_04 = 0;

@@ -203,7 +203,7 @@ MATCH void BMagic_SacrificeShadowUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW(g_BMagicSacrificeShadowStepRoutines, BMagic_SacrificeDrawShadow);
 }
 
-MATCH void Effect_CopyBattlerCoords2(void) {
+MATCH void Effect_CopyBattlerCoords_801EFAD8(void) {
     BMAGIC_COPY_BATTLER_COORDS();
 }
 
@@ -237,7 +237,7 @@ MATCH void BMagic_SacrificeDrawShadow(void) {
 
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256));
     if (SELF(PartyMember)->header.step >= 2) {
-        g_ScratchPad.cells.halves[0] = ((SELF(PartyMember)->unk_09 * 4 + 0x210) * rcos(0x800)) >> 12;
+        g_ScratchPad.cells.halves[0] = FIXED_MUL((SELF(PartyMember)->unk_09 * 4 + 0x210), rcos(0x800));
     } else {
         scale                        = rcos(0x800) * 48;
         g_ScratchPad.cells.halves[0] = (scale * SELF(PartyMember)->unk_09) >> 12;
@@ -407,6 +407,6 @@ MATCH void BMagic_SacrificeCloneReturn(void) {
 }
 
 /* func_801F0724 */
-MATCH void BMagic_SacrificeCloneEnd(void) {
+MATCH void Effect_End(void) {
     Effect_Reset();
 }

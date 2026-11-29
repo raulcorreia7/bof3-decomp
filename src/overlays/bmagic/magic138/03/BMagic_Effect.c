@@ -168,7 +168,8 @@ MATCH void func_801EF3A0(void) {
     Script_AnimStepLoop();
 }
 
-MATCH void func_801EF50C(void) {
+/* func_801EF50C */
+MATCH void Effect_End(void) {
     Effect_Reset();
 }
 

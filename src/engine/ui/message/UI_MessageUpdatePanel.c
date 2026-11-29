@@ -5,7 +5,7 @@
  */
 /* func_80158F80 */
 MATCH void UI_MessageUpdatePanel(void) {
-    struct MenuPanelModeRoutines table;
+    struct ModeRoutines3 table;
 
     table = g_UIMessagePanelModeRoutines;
     table.modes[g_UIPanelCurrent->mode]();

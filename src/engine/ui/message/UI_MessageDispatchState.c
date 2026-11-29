@@ -5,7 +5,7 @@
  */
 /* func_801507BC */
 MATCH void UI_MessageDispatchState(void) {
-    MessageStateStepRoutines handlers;
+    StepRoutines8 handlers;
 
     handlers = g_UIMessageStateStepRoutines;
     handlers.steps[g_UIMessageState.state]();

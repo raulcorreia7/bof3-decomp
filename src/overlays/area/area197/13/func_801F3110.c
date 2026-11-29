@@ -1,6 +1,6 @@
 #include "area197_13.h"
 
-MATCH void func_801F3110(u16 start, u16 end, Pos3* from, Pos3* to) {
+MATCH void func_801F3110(u16 start, u16 end, Vec3S32* from, Vec3S32* to) {
     SparkParticle* particle;
     u16            slot;
 

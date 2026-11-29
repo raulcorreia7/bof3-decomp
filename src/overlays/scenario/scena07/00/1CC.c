@@ -128,7 +128,8 @@ MATCH void func_801F7384(void) {
     Scene_AdvanceActorStep();
 }
 
-MATCH void func_801F73A4(void) {
+/* func_801F73A4 */
+MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
@@ -403,7 +404,8 @@ MATCH void func_801F8194(void) {
     Scene_AdvanceActorStep();
 }
 
-MATCH void func_801F81B4(void) {
+/* func_801F81B4 */
+MATCH void Scene_ClearActor_801F81B4(void) {
     Actor_Clear();
 }
 
@@ -459,8 +461,8 @@ MATCH void func_801F8478(FallingSpark* spark) {
     yaw                  = rand() & 0x7FF;
     pitch                = rand() & 0xFFF;
     radius               = ((rand() % 2) << 12) | (rand() & 0xFFF);
-    spark->pos.vx        = SELF(Actor)->pos.x.fixed + ((radius * ((rsin(yaw) * rcos(pitch)) >> 12)) >> 8);
-    spark->pos.vy        = SELF(Actor)->pos.y.fixed + ((radius * ((rsin(yaw) * rsin(pitch)) >> 12)) >> 8);
+    spark->pos.vx        = SELF(Actor)->pos.x.fixed + ((radius * FIXED_MUL(rsin(yaw), rcos(pitch))) >> 8);
+    spark->pos.vy        = SELF(Actor)->pos.y.fixed + ((radius * FIXED_MUL(rsin(yaw), rsin(pitch))) >> 8);
     spark->pos.vz        = SELF(Actor)->pos.z.fixed + radius * rcos(yaw) + TO_COORD(512);
 }
 
@@ -562,8 +564,8 @@ MATCH void func_801F90F4(Scena07BurstBuffer* buffer) {
     VectorNormal(&buffer->unk_514, &buffer->unk_514);
     phase = 0;
     for (i = 0; i < 32; i++) {
-        dir[0] = (rsin(buffer->angle) * rcos(phase)) >> 12;
-        dir[1] = (rsin(buffer->angle) * rsin(phase)) >> 12;
+        dir[0] = FIXED_MUL(rsin(buffer->angle), rcos(phase));
+        dir[1] = FIXED_MUL(rsin(buffer->angle), rsin(phase));
         dir[2] = rcos(buffer->angle);
         light  = buffer->unk_514 * dir[0] + buffer->unk_518 * dir[1] + buffer->unk_51C * dir[2];
         if (light <= 0) {
@@ -609,8 +611,8 @@ MATCH void func_801F9330(Scena07BurstBuffer* buffer) {
     Camera_SetMatrix(&camera);
     phase = 0;
     for (row = 0; row < 32; row++) {
-        dir[0] = (rsin(buffer->angle) * rcos(phase)) >> 12;
-        dir[1] = (rsin(buffer->angle) * rsin(phase)) >> 12;
+        dir[0] = FIXED_MUL(rsin(buffer->angle), rcos(phase));
+        dir[1] = FIXED_MUL(rsin(buffer->angle), rsin(phase));
         dir[2] = rcos(buffer->angle);
         light  = buffer->unk_514 * dir[0] + buffer->unk_518 * dir[1] + buffer->unk_51C * dir[2];
         if (light <= 0) {
@@ -822,8 +824,8 @@ MATCH void func_801F9E10(u8* effect) {
     cell[5]   = 0;
     radius    = ((rand() % 2) << 16) | ((rand() & BYTE_MASK) << 8);
     angle     = rand() & 0xFC0;
-    cell[1]   = SELF(Actor)->pos.x.fixed + ((radius * rcos(angle)) >> 12);
-    cell[2]   = SELF(Actor)->pos.y.fixed + ((radius * rsin(angle)) >> 12);
+    cell[1]   = SELF(Actor)->pos.x.fixed + FIXED_MUL(radius, rcos(angle));
+    cell[2]   = SELF(Actor)->pos.y.fixed + FIXED_MUL(radius, rsin(angle));
     {
         Coord sample_x = {cell[1]};
         Coord sample_y = {cell[2]};
@@ -1005,7 +1007,8 @@ MATCH void func_801FA38C(void) {
     }
 }
 
-MATCH void func_801FA65C(void) {
+/* func_801FA65C */
+MATCH void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(D_801FDE10, D_80146872);
 }
 
@@ -1015,7 +1018,8 @@ MATCH void func_801FA698(void) {
 }
 
 /* Sets up the scena07 areas on entry: scroll, tiles and the scene script each area starts with. */
-MATCH void func_801FA6B4(void) {
+/* func_801FA6B4 */
+MATCH void Scene_ModeEnterArea(void) {
     u8* bgm;
 
     if (LOHU(g_GameAreaId) == AREA_ID_CAMP_BEFORE_ANGEL_TOWER && !SYS_TestFlag(g_SceneFlags, 7)) {
@@ -1085,7 +1089,8 @@ MATCH void func_801FA6B4(void) {
     D_80146872 = 2;
 }
 
-MATCH void func_801FAA2C(void) {
+/* func_801FAA2C */
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(D_801FDE1C, g_ScenarioState.state_04);
 }
 

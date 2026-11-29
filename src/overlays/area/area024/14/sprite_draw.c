@@ -2,7 +2,7 @@
 
 /* Dispatch handlers, indexed by the scratch dispatch byte. */
 static Callback D_801F4200[9] = {
-    func_801F2C58, func_801F2CB0, func_801F2D5C, func_801F2DB4, func_801F2DD8, func_801F31B4, func_801F3250, func_801F32D4, func_801F32F4,
+    func_801F2C58, func_801F2CB0, func_801F2D5C, func_801F2DB4, Area_ClearActor, func_801F31B4, func_801F3250, func_801F32D4, func_801F32F4,
 };
 
 /* Variable-length script records; no reader names a field, so the block stays a byte array. */
@@ -254,7 +254,8 @@ MATCH void func_801F2DB4(void) {
     scratch->header.mode++;
 }
 
-MATCH void func_801F2DD8(void) {
+/* func_801F2DD8 */
+MATCH void Area_ClearActor(void) {
     Actor_Clear();
 }
 

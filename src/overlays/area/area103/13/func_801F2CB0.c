@@ -1,7 +1,7 @@
 #include "area103_13.h"
 
 MATCH void func_801F2CB0(void) {
-    Pos3            pos;
+    Vec3S32         pos;
     MATRIX          matrix;
     AreaSpinEffect* effect;
     u8              i;

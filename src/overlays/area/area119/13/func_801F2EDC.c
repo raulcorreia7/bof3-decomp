@@ -17,7 +17,7 @@ MATCH void func_801F2EDC(void) {
     } else {
         SELF(Actor)->header.step += 1;
         dx = g_Game.members[0].pos.x.fixed - 0x428000;
-        if (ABS(dx) <= 0x8000 && (Area119_Distance(g_Game.members[0].pos.y.fixed, -0x3E0000) <= 0x10000 || Area119_Distance(g_Game.members[0].pos.y.fixed, -0x3F0000) <= 0x10000)) {
+        if (ABS(dx) <= 0x8000 && (Area_DistanceTo(g_Game.members[0].pos.y.fixed, -0x3E0000) <= 0x10000 || Area_DistanceTo(g_Game.members[0].pos.y.fixed, -0x3F0000) <= 0x10000)) {
             span                     = -0x100;
             SELF(Actor)->screen_y    = span;
             SELF(Actor)->header.step = 3;

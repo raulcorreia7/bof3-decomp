@@ -14,9 +14,6 @@ extern u8      D_80142CC0[];
 /* The per-buffer ordering-table heads, one 8-byte entry per slot. */
 extern u32*    D_80143534[][2];
 
-/* The marker screen-y source flag and the y it holds. */
-extern s16 D_80145EC0;
-
 /* The character work record, viewed as bytes here. */
 
 /* The area-flag bit store and the global flag byte. */

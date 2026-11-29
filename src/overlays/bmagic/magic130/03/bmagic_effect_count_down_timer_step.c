@@ -103,7 +103,7 @@ MATCH void func_801EF3DC(void) {
     BMAGIC_STEP_TIMER(timer, 1, 16);
 }
 
-MATCH void Effect_CountDownTimerStep2(void) {
+MATCH void Effect_CountDownTimerStep_801EF42C(void) {
     BMAGIC_COUNT_DOWN_TIMER_STEP();
 }
 

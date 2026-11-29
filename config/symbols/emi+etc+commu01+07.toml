@@ -37,8 +37,8 @@ Fairy_RestoreCursor = { addr = 0x801D47C4, type = "func", source = "Puts back th
 Fairy_MoveJob = { addr = 0x801D482C, type = "func", source = "Moves the job at the cursor to the job type picked as the target and returns whether it went through." }
 Fairy_ShowTypeMessage = { addr = 0x801D49C4, type = "func", source = "Sets the top message from the selected job type: the idle, room or job description." }
 Fairy_ShowTargetMessage = { addr = 0x801D4AAC, type = "func", source = "Sets the top message from the job type the cursor points at as the target of a move." }
-Fairy_AskConfirm = { addr = 0x801D4B58, type = "func", source = "Starts the confirm question: keeps the sub-step and message to return to and shows the question." }
-g_FairyRoomMessages = { addr = 0x801D4BB0, type = "u16", source = "The message each room type shows on top, by room type." }
+Fairy_AskConfirm = { addr = 0x801D4B58, type = "func", size = 0x60, source = "Starts the confirm question: keeps the sub-step and message to return to and shows the question." }
+g_FairyRoomMessages = { addr = 0x801D4BB0, type = "u16", alias = true, source = "The message each room type shows on top, by room type." }
 g_FairyListMessages = { addr = 0x801D4BB8, source = "The message each row of the room type list shows on top." }
 g_Commu01StepRoutines = { addr = 0x801D4BCC, source = "the 3 step handlers of the commu01 scene, called by func_801D0C2C (the overlay entry) and indexed by the commu step byte D_801F294C" }
 g_Commu01Step2StepRoutines = { addr = 0x801D4BD8, source = "3 sub-step handlers of step 2 of the commu01 scene, called by func_801D0E44 (the step 2 handler) and indexed by the commu01 phase byte D_801D4E08" }

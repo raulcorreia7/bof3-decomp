@@ -292,7 +292,7 @@ MATCH void func_801F7AEC(void) {
 }
 
 MATCH void func_801F7D1C(void) {
-    Pos2u pos;
+    Vec2U16 pos;
 
     if (g_GameStateIndex == 3 || g_GameStateIndex == 1) {
         g_Actors[SELF(Actor)->param.actor_slot].active_flags &= 0xF7;
@@ -307,7 +307,7 @@ MATCH void func_801F7D1C(void) {
 }
 
 MATCH void func_801F7E2C(void) {
-    Pos2u pos;
+    Vec2U16 pos;
 
     func_801F83AC(&pos);
     if (SELF(Actor)->tint.steps.delta.r < 0x70) {
@@ -328,7 +328,7 @@ MATCH void func_801F7E2C(void) {
 }
 
 MATCH void func_801F7F5C(void) {
-    Pos2u pos;
+    Vec2U16 pos;
 
     func_801F83AC(&pos);
     if (SELF(Actor)->tint.steps.delta.r != 0) {
@@ -379,7 +379,7 @@ MATCH void func_801F81D8(s16 x, s16 y) {
     SCENA15_SPRITE_END(prim);
 }
 
-MATCH void func_801F83AC(Pos2u* out) {
+MATCH void func_801F83AC(Vec2U16* out) {
     SVECTOR vec;
     long    depth;
     long    flag;
@@ -923,7 +923,8 @@ MATCH void func_801F9A20(WorldPos* pos, s32* vx) {
     }
 }
 
-MATCH void func_801F9CAC(void) {
+/* func_801F9CAC */
+MATCH void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(D_801FE66C, D_80146872);
 }
 
@@ -933,7 +934,8 @@ MATCH void func_801F9CE8(void) {
 
 /* Sets up the scene of the area being entered: camera, draw flags, spawned actors and the
  * event points each cell offers, then moves the scene to its run state. */
-MATCH void func_801F9CFC(void) {
+/* func_801F9CFC */
+MATCH void Scene_ModeEnterArea(void) {
     u8 slot;
 
     if (g_GameAreaId == AREA_ID_DAUNA_MINE_WORKER && SYS_TestFlag(g_SceneFlags, 7) && !SYS_TestFlag(g_SceneFlags, 8)) {
@@ -1119,7 +1121,8 @@ MATCH void func_801FA6BC(u8 point) {
 
 MATCH bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 layer, s32 vx){SCENE_SPAWN_ACTOR(D_801FE748)}
 
-MATCH void func_801FA998(void) {
+/* func_801FA998 */
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(D_801FE678, g_ScenarioState.state_04);
 }
 
