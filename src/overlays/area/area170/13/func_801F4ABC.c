@@ -7,7 +7,7 @@ MATCH void func_801F4ABC(void) {
     if (*mode == 0x33) {
         *mode = 0x25;
     }
-    func_801F3994();
+    Area_HeShellsSetMap();
     if (g_GameLastCellType == 2) {
         if (g_GameCellType == 1) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x0C));

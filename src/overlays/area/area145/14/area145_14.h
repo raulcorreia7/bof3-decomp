@@ -33,7 +33,8 @@ void func_801F3618(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 
 void Area_DrawMatrixLightPillar(s32* pos);
 
 /* Claims an actor slot of type 0x3F, seeds its two points and returns 1 when no slot is free. */
-u8 func_801F5190(s32 x1, s32 y1, s32 x2, s32 y2);
+/* func_801F5190 */
+u8 Area_ColonySpawnTrail(s32 x1, s32 y1, s32 x2, s32 y2);
 
 extern CellBlock D_801F543C[4];
 extern Callback  D_801F544C[];

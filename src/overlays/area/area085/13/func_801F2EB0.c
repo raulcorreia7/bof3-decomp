@@ -2,5 +2,5 @@
 
 MATCH void func_801F2EB0(void) {
     Area_DrawScreenTint();
-    func_801F2FCC();
+    Area_GarrFightRedrawSprites();
 }

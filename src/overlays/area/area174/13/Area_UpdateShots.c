@@ -20,13 +20,13 @@ MATCH u8 Area_UpdateShots(void) {
             shot->pos.x.fixed += shot->velocity.x;
             shot->pos.y.fixed += shot->velocity.y;
             shot->pos.z.fixed += shot->velocity.z;
-            shot->angle = func_801F3320(&work->pos.x.fixed, &work->vel.x);
+            shot->angle = Area_MyriaRoomScreenAngle(&work->pos.x.fixed, &work->vel.x);
             life        = shot->timer - 1;
             shot->timer = life;
             if (life == 0 || shot->pos.x.fixed >= g_PartyActors[0].pos.x.fixed - TO_COORD(1)) {
                 shot->active = 0;
             }
-            func_801F2FEC(&shot->pos.x.fixed, shot->unk_08, shot->unk_0A, shot->angle, 128, 0);
+            Area_MyriaRoomDrawBurst(&shot->pos.x.fixed, shot->unk_08, shot->unk_0A, shot->angle, 128, 0);
         }
         shot++;
         i++;

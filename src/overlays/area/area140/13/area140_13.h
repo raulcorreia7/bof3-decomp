@@ -24,7 +24,8 @@ extern Callback D_801F47DC[];
 extern Callback D_801F4AC4[];
 
 /* The overlay step the timer enters. */
-void func_801F3050(void);
+/* func_801F3050 */
+void Area_BlockRoomDrawGate(void);
 
 /* The four corner offsets (x, y, z) of each quad shape, biased by 0x80 in x and y. */
 extern s8  D_801F4800[][4][3];
@@ -36,9 +37,11 @@ extern u16 D_801F4854[];
 extern u8  D_801F4858[];
 
 /* Draws the six semi-transparent quads of a facing around the task, lowered by height. */
-void func_801F3950(s32 facing, s32 height);
+/* func_801F3950 */
+void Area_BlockRoomDrawLift(s32 facing, s32 height);
 
-s32 func_801F3C44(s32 x, s32 y);
+/* func_801F3C44 */
+s32 Area_BlockRoomMemberNear(s32 x, s32 y);
 
 /* A start cell and the way the actor faces from it. */
 typedef struct AreaStart {
