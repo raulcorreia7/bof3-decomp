@@ -24,7 +24,7 @@ MATCH void func_801EEC5C(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EEFC8(void) {
-    SYS_DISPATCH_BYTE((g_BMagicEffectModes + 1), SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE((g_BMagicEffectModeRoutines + 1), SELF(PartyMember)->header.step);
     func_800AF764();
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrixRolled();

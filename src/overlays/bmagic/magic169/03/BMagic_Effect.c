@@ -5,7 +5,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 MATCH void func_801EEC38(void) {
-    Magic010Steps handlers;
+    StepRoutines4 handlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;
@@ -105,7 +105,7 @@ MATCH void func_801EF070(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EF254(void) {
-    BMagicEffectSteps handlers;
+    StepRoutines6 handlers;
 
     BMAGIC_DISPATCH_STEP_HANDLERS(D_801EEC14, header.step);
 }

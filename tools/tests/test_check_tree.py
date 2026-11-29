@@ -142,6 +142,28 @@ def test_source_rules_on_added_lines(
     assert message in output, output
 
 
+ROW_LAYOUT = (
+    "segments:\n  - type: code\n    start: 0\n    subsegments:\n      - [0x0, c, {}]\n"
+)
+
+
+def test_a_relative_splat_row_fails(tmp_path: Path) -> None:
+    layout = {
+        "config/emi/test/arc/01/splat.yaml": ROW_LAYOUT.format("../sound/SND_Init")
+    }
+    result = run_tree(tmp_path, {}, layout)
+    output = result.stdout + result.stderr
+    assert result.returncode == 1 and "relative splat rows" in output, output
+
+
+def test_a_splat_row_named_from_src_passes(tmp_path: Path) -> None:
+    layout = {
+        "config/emi/test/arc/01/splat.yaml": ROW_LAYOUT.format("engine/sound/SND_Init")
+    }
+    result = run_tree(tmp_path, {}, layout)
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
 def test_ansi_definitions_and_macro_lines_pass(tmp_path: Path) -> None:
     body = (
         "MATCH void f(void)\n{\n}\n"

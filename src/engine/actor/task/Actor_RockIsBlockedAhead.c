@@ -8,7 +8,7 @@ MATCH s32 Actor_RockIsBlockedAhead(void) {
     s32    y;
 
     work = SELF(Actor);
-    x    = work->pos.x.fixed + g_FacingSteps[work->direction].x * 2;
-    y    = work->pos.y.fixed + g_FacingSteps[work->direction].y * 2;
+    x    = work->pos.x.fixed + g_FacingStepOffsets[work->direction].x * 2;
+    y    = work->pos.y.fixed + g_FacingStepOffsets[work->direction].y * 2;
     return Actor_RockIsPointBlocked(x, y) & BYTE_MASK;
 }

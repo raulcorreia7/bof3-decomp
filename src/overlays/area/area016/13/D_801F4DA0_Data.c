@@ -178,7 +178,7 @@ Callback D_801F511C[4] = {
     Actor_SlideScreenLeft,
     Actor_SlideScreenX,
     Area_Update,
-    Area_SlideHudBannerLeft,
+    Area_SlideHUDBannerLeft,
 };
 
 Callback D_801F512C[4] = {
@@ -197,7 +197,7 @@ u8 D_801F513C[88] = {
 };
 
 /* Panel markers selected by the controller bits. */
-// clang-format off
+/* clang-format off */
 WorldMapMarker D_801F5194[6] = {
     {0x0010, 6, 0x00},
     {0x0080, 8, 0x00},
@@ -206,7 +206,7 @@ WorldMapMarker D_801F5194[6] = {
     {0x0008, 14, 0x00},
     {0x0004, 18, 0x00},
 };
-// clang-format on
+/* clang-format on */
 
 Callback D_801F51AC[3] = {
     Actor_SpawnFlock,

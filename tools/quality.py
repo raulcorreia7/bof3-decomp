@@ -30,7 +30,8 @@ its copies count in neither ``pasted`` nor ``twins``.
 The gate sums ``casts``, ``harmful`` and ``pasted`` over the touched files, so a body moved
 between them nets to zero. ``addr`` and ``names`` compare functions, not totals, over the touched
 files: ``names`` fails when a function present before and after (same name) holds more
-placeholder tokens; ``addr`` fails when a body that was named before is now named ``func_<ADDR>``.
+placeholder tokens; ``addr`` fails when a body that was named before is now named ``func_<ADDR>``; an address-named
+function that was already in a touched file under that name only moved.
 A new ``MATCH`` body is exempt from both, since its first name and globals are the lane's start.
 ``notes`` and ``twins`` are trended, not gated (``--gate`` changes the set). A file the change did
 not touch never counts, so old debt never blocks. ``BASE`` is compared at its merge-base with
@@ -364,8 +365,9 @@ def ratchet(
             )
         if "names" in gate and prior is not None and tokens > prior:
             lines.append(f"{name}: names {prior} -> {tokens}")
-    for (path, name), (_, sh, addr) in sorted(after.items()):
-        if "addr" in gate and addr and (path, name) not in before and sh in named:
+    kept = {name for _, name in before}
+    for (_, name), (_, sh, addr) in sorted(after.items()):
+        if "addr" in gate and addr and name not in kept and sh in named:
             lines.append(f"{name}: addr named -> func_<ADDR>")
     return lines
 

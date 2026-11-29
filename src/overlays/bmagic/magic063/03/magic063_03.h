@@ -5,13 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-#define MAGIC063_STEP_COUNT 5
-
-typedef struct Magic063Steps {
-    Callback steps[MAGIC063_STEP_COUNT];
-} Magic063Steps;
-
-extern Magic063Steps D_801EEC04;
+extern StepRoutines5 D_801EEC04;
 extern Callback      D_801F040C[];
 
 extern Callback D_801F0440[];

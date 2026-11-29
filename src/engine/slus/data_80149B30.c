@@ -1,25 +1,25 @@
 #include "slus.h"
 
-const struct MenuPanelModes g_UIMessagePanelModes = {{
+const struct MenuPanelModeRoutines g_UIMessagePanelModeRoutines = {{
     UI_MessageUpdateWindow,
     UI_MessageUpdateChoicePanel,
     UI_MessageUpdatePresetPanel,
 }};
-const struct MenuPanelSteps g_UIMessageWindowSteps = {{
+const struct MenuPanelStepRoutines g_UIMessageWindowStepRoutines = {{
     UI_MessageOpenPanel,
     UI_MessageGrowPanel,
     UI_MessageDrawPanel,
     UI_MessageShrinkPanel,
     UI_PanelClose,
 }};
-const struct MenuPanelSteps g_UIMessageChoiceSteps = {{
+const struct MenuPanelStepRoutines g_UIMessageChoiceStepRoutines = {{
     UI_MessageOpenChoicePanel,
     UI_MessageGrowPanel,
     UI_MessageDrawChoicePanel,
     UI_MessageShrinkPanel,
     UI_MessageReleasePanel,
 }};
-const struct MenuPanelSteps g_UIMessagePresetSteps = {{
+const struct MenuPanelStepRoutines g_UIMessagePresetStepRoutines = {{
     UI_MessageOpenPresetPanel,
     UI_MessageGrowPanel,
     UI_MessageDrawPresetPanel,

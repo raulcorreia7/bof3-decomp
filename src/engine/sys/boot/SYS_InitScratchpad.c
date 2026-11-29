@@ -19,8 +19,8 @@ MATCH void SYS_InitScratchpad(u8* panel) {
     value                     = FIELD(s32, panel, 0x4u);
     index                     = work->direction;
     work->range_54.table      = panel;
-    work->angle_y             = 0;
-    work->angle_x             = 0;
+    work->angle.y             = 0;
+    work->angle.x             = 0;
     work->script              = (u8*)value;
-    work->angle_z             = g_ActorFacingAngles[index];
+    work->angle.z             = g_ActorFacingAngles[index];
 }

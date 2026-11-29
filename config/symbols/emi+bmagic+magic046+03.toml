@@ -16,4 +16,4 @@ Effect_DispatchStep = { addr = 0x801EF1F0, type = "func", source = "Runs the han
 Effect_AddActor = { addr = 0x801EF2A8, type = "func", source = "Adds the effect's actor and advances header.step (byte 0x02) once BATTLE_STATE_EFFECT_PLAYING is set in magic046 (Firebreath)." }
 Effect_End = { addr = 0x801EF304, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
 BMagic_AllocEffect = { addr = 0x801EFED0, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all effect slots are in use in magic046 (Firebreath)." }
-g_BMagicEffectModes = { addr = 0x801EFF34, source = "Handlers of magic046 (Firebreath), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeRoutines = { addr = 0x801EFF34, source = "Handlers of magic046 (Firebreath), run by header.mode (byte 0x01)." }

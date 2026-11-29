@@ -2,14 +2,14 @@
 
 #define BATL_END_PANEL_MODE_COUNT 6
 
-typedef struct BattleEndPanelModes {
+typedef struct BattleEndPanelModeRoutines {
     Callback modes[BATL_END_PANEL_MODE_COUNT];
-} BattleEndPanelModes;
+} BattleEndPanelModeRoutines;
 
-extern BattleEndPanelModes D_801EEC28;
+extern BattleEndPanelModeRoutines D_801EEC28;
 
 MATCH void func_801EFD98(void) {
-    BattleEndPanelModes handlers = D_801EEC28;
+    BattleEndPanelModeRoutines handlers = D_801EEC28;
 
     handlers.modes[g_UIPanelCurrent->mode]();
 }

@@ -16,5 +16,5 @@ BMagic_GloomFlareGrow = { addr = 0x801EEF58, type = "func", source = "Raises the
 BMagic_GloomFlareHold = { addr = 0x801EEFC4, type = "func", source = "Raises the counter by 1; once it is above 32 steps." }
 BMagic_GloomFlareEnd = { addr = 0x801EF014, type = "func", source = "Step 3 of the flare: counts up, lowers the timer by 2 to zero, then lowers the effect count of the active battler and resets the effect." }
 BMagic_GloomDrawFlare = { addr = 0x801EF08C, type = "func", source = "Draws a textured additive square turned on its corner round the effect point, its half-diagonal twice the counter, the top corners shaded by the timer times 8 and the bottom ones by the timer." }
-g_BMagicEffectModes = { addr = 0x801EF420, source = "Handlers of magic159 (Gloom), run by header.mode (byte 0x01)." }
-g_BMagicGloomFlareSteps = { addr = 0x801EF424, source = "The four steps of the flare: wait, grow, hold, end." }
+g_BMagicEffectModeRoutines = { addr = 0x801EF420, source = "Handlers of magic159 (Gloom), run by header.mode (byte 0x01)." }
+g_BMagicGloomFlareStepRoutines = { addr = 0x801EF424, source = "The four steps of the flare: wait, grow, hold, end." }

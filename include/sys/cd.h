@@ -15,8 +15,8 @@
 /* Both callback initialization and cursor wrap use 24 slots (EMI_LdrStreamInitSlot, EMI_LdrServiceStream). */
 #define EMI_CALLBACK_SLOT_COUNT 24
 
-/* The CD loader state CD_Update dispatches on; g_CdStateHandlers holds the handler of each state. */
-typedef enum CdState {
+/* The CD loader state CD_Update dispatches on; g_CDStateHandlers holds the handler of each state. */
+typedef enum CDState {
     CD_STATE_IDLE       = 0, /* CD_Idle */
     CD_STATE_SET_SPEED  = 1, /* CD_SetSpeed */
     CD_STATE_SEEK       = 2, /* CD_Seek */
@@ -26,7 +26,7 @@ typedef enum CdState {
     CD_STATE_PAUSE      = 6, /* CD_Pause */
     CD_STATE_PAUSE_WAIT = 7, /* CD_OnPause */
     CD_STATE_IDLE_END   = 8, /* CD_Idle, the stream's last state */
-} CdState;
+} CDState;
 
 #define CD_STATE_COUNT  9
 
@@ -66,7 +66,7 @@ typedef struct EMIStream {
     /* 0x37 */ u8           pad_37;
     /* 0x38 */ s8           ring_index; /* g_EmiRingIndex */
     /* 0x39 */ s8           ring_slot;
-    /* 0x3A */ s8           cd_state; /* CdState */
+    /* 0x3A */ s8           cd_state; /* CDState */
     /* 0x3B */ s8           unk_3B;   /* D_8014648B: bit flags and the pre-start state */
     /* 0x3C */ s32          cd_sync_status;
     /* 0x40 */ u16          idle_frames;

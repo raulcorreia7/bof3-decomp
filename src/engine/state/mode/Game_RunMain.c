@@ -17,7 +17,7 @@ MATCH void Game_RunMain(void) {
     UI_PanelResetTasks();
 
     while (1) {
-        callbacks = g_GameModes;
+        callbacks = g_GameModeRoutines;
         callbacks[GAME_SEL_STATE->state]();
         Game_UpdateClock();
         SYS_ThreadWait(1u);

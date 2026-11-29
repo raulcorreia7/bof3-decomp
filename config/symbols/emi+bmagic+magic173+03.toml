@@ -28,7 +28,7 @@ BMagic_IntimidateImpactRise = { addr = 0x801F0648, type = "func", source = "Play
 BMagic_IntimidateImpactPlay = { addr = 0x801F06B0, type = "func", source = "Plays the script until it ends and steps." }
 Effect_TickOnTimerZero = { addr = 0x801F0700, type = "func", source = "Counts the counter (byte 0x09) down by 4 per frame; at zero lowers the live-effect count (byte 0x0B) of battler g_BattleEffectBattler and clears the effect in magic173 (Intimidate)." }
 BMagic_IntimidateDrawImpactBurst = { addr = 0x801F075C, type = "func", source = "Draws a fan of 8 triangles of radius 28 to 31 (random) round the screen position, the centre shaded by the counter times 6 and the rim near black." }
-g_BMagicEffectModes = { addr = 0x801F0988, source = "Handlers of magic173 (Intimidate), run by header.mode (byte 0x01)." }
-g_BMagicIntimidateStreakSteps = { addr = 0x801F0990, source = "The steps of a streak by header.step: place, fly, slide, end the trail." }
-g_BMagicIntimidateImpactSteps = { addr = 0x801F09A0, source = "The steps of an impact by header.step: place, rise, play, count the counter down." }
+g_BMagicEffectModeRoutines = { addr = 0x801F0988, source = "Handlers of magic173 (Intimidate), run by header.mode (byte 0x01)." }
+g_BMagicIntimidateStreakStepRoutines = { addr = 0x801F0990, source = "The steps of a streak by header.step: place, fly, slide, end the trail." }
+g_BMagicIntimidateImpactStepRoutines = { addr = 0x801F09A0, source = "The steps of an impact by header.step: place, rise, play, count the counter down." }
 BMagic_Trail = { addr = 0x801F09B0, source = "Trail position buffer for magic173, shifted by BMAGIC_SHIFT_TRAIL." }

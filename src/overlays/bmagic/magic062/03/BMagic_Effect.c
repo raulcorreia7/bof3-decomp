@@ -219,7 +219,7 @@ MATCH void func_801EF934(void) {
 }
 
 MATCH void func_801EFBBC(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModes + 5), 2, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 5), 2, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_CountDownAndStep.h"

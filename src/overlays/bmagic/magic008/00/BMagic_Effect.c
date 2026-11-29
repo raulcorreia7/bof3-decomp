@@ -5,7 +5,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 MATCH void func_801EECF0(void) {
-    Magic008FirstSteps handlers;
+    StepRoutines4 handlers;
 
     handlers = D_801EEC04;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
@@ -47,7 +47,7 @@ MATCH void func_801EEF6C(void) {
 #include "shared/Effect_PlayOnce.h"
 
 MATCH void func_801EF058(void) {
-    Magic008SecondSteps handlers;
+    StepRoutines3 handlers;
 
     handlers = D_801EEC14;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
@@ -92,7 +92,7 @@ MATCH void func_801EF324(void) {
 }
 
 MATCH void func_801EF384(void) {
-    Magic008FirstSteps handlers;
+    StepRoutines4 handlers;
 
     handlers = D_801EEC20;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
@@ -143,7 +143,7 @@ MATCH void Effect_StartPlaying_801EF728(void) {
 }
 
 MATCH void func_801EF75C(void) {
-    Magic008FirstSteps handlers;
+    StepRoutines4 handlers;
 
     handlers = D_801EEC30;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
@@ -182,7 +182,7 @@ MATCH void Effect_StartPlaying_801EFA40(void) {
 }
 
 MATCH void func_801EFA74(void) {
-    Magic008SecondSteps handlers;
+    StepRoutines3 handlers;
 
     handlers = D_801EEC40;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
@@ -221,9 +221,9 @@ MATCH void Effect_StartPlaying_801EFCFC(void) {
 
 /* func_801EFD30 */
 MATCH void BMagic_SkillStrikeUpdate(void) {
-    Magic008SecondSteps handlers;
+    StepRoutines3 handlers;
 
-    handlers = g_BMagicSkillStrikeModes;
+    handlers = g_BMagicSkillStrikeModeRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
 }
 
@@ -312,7 +312,7 @@ MATCH u32 BMagic_SkillStrikeFollowUp(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801F0294(void) {
-    BMagicEffectSteps handlers;
+    StepRoutines6 handlers;
 
     handlers = D_801EEC58;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -385,7 +385,7 @@ MATCH void Effect_End(void) {
 }
 
 MATCH void func_801F0568(void) {
-    Magic008ThirdSteps handlers;
+    StepRoutines5 handlers;
 
     handlers = D_801EEC70;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -478,9 +478,9 @@ MATCH void func_801F08C4(void) {
 
 /* func_801F0964 */
 MATCH void BMagic_SkillStrikeEffectUpdate(void) {
-    Magic008FirstSteps handlers;
+    StepRoutines4 handlers;
 
-    handlers = g_BMagicSkillStrikeSteps;
+    handlers = g_BMagicSkillStrikeStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
 }
 
@@ -534,7 +534,7 @@ MATCH void BMagic_SkillStrikeEffectEnd(void) {
 #include "overlays/bmagic/shared/Effect_DrawScreenFade.h"
 
 MATCH void func_801F0DA8(void) {
-    BMagicEffectSteps handlers;
+    StepRoutines6 handlers;
 
     handlers = D_801EEC94;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -627,7 +627,7 @@ MATCH void Effect_End_801F1274(void) {
 }
 
 MATCH void func_801F1294(void) {
-    Magic008EarlySteps handlers;
+    StepRoutines7 handlers;
 
     handlers = D_801EECAC;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -667,7 +667,7 @@ MATCH void Effect_End_801F16E8(void) {
 }
 
 MATCH void func_801F1708(void) {
-    Magic008Steps handlers;
+    StepRoutines10 handlers;
 
     handlers = D_801EECC8;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

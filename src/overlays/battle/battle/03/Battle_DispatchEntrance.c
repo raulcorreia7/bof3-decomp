@@ -5,7 +5,7 @@
  */
 /* func_801D17C4 */
 MATCH void Battle_DispatchEntrance(void) {
-    BattleEntranceSteps handlers;
+    BattleEntranceStepRoutines handlers;
 
     handlers = g_BattleEntrances;
     handlers.steps[g_Battle.phase.sub_step]();

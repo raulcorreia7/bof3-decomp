@@ -15,9 +15,9 @@ MATCH void Camera_PanAngleStart(void) {
     D_801481E8.x             = start_x << 0x10;
     D_801481E8.y             = start_y << 0x10;
     D_801481E8.z             = start_z << 0x10;
-    D_801481F8.x             = ((work->angle_x - start_x) << 0x10) / work->timer;
-    D_801481F8.y             = ((work->angle_y - start_y) << 0x10) / work->timer;
-    D_801481F8.z             = ((work->angle_z - start_z) << 0x10) / work->timer;
+    D_801481F8.x             = ((work->angle.x - start_x) << 0x10) / work->timer;
+    D_801481F8.y             = ((work->angle.y - start_y) << 0x10) / work->timer;
+    D_801481F8.z             = ((work->angle.z - start_z) << 0x10) / work->timer;
     g_AreaCameraRefreshCount = work->timer;
     g_ScenarioState.flags_01 |= SCENARIO_STATE_CAMERA_MOVING;
     work->header.mode = 1;

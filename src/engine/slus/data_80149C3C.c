@@ -1,6 +1,6 @@
 #include "slus.h"
 
-const Callback g_CdStateHandlers[CD_STATE_COUNT] = {
+const Callback g_CDStateHandlers[CD_STATE_COUNT] = {
     CD_Idle,
     CD_SetSpeed,
     CD_Seek,

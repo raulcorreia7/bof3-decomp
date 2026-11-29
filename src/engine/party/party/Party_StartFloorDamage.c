@@ -18,7 +18,8 @@ MATCH s32 Party_StartFloorDamage(s32 wanted_code, s32 damage_index, s32 find_fac
     if (enabled) {
         for (;;) {
             route  = ((SELF(Actor)->direction ^ 0x4) + i) & 0x7;
-            result = Game_TestPlacement(SELF(Actor)->pos.x.fixed + g_FacingSteps[route].x * 2, SELF(Actor)->pos.y.fixed + g_FacingSteps[route].y * 2, 0, COORD_INT(SELF(Actor)->pos.z)) & BYTE_MASK;
+            result = Game_TestPlacement(SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[route].x * 2, SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[route].y * 2, 0, COORD_INT(SELF(Actor)->pos.z)) &
+                     BYTE_MASK;
             /* FAKE: holds the increment after the probe call. */
             FAKE_BARRIER();
             i++;

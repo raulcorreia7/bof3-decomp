@@ -5,7 +5,7 @@
  * work records, handler table and prototypes. Only this image includes the
  * file. */
 
-#include "common/vector.h"
+#include "common/geometry.h"
 #include "overlays/area/shared/AreaSprite.h"
 #include "overlays/area/worlds/world00.h"
 #include "area/effects.h"

@@ -7,12 +7,12 @@ MATCH void func_801F2E18(void) {
     s32    i;
 
     for (i = 0; (u16)i < 6; i++) {
-        g_LightRows[i].active = 1;
-        g_LightRows[i].timer  = (u16)i * 15;
-        g_LightRows[i].step   = 0;
-        g_LightRows[i].r      = 0xF0;
-        g_LightRows[i].g      = 0xF0;
-        g_LightRows[i].b      = 0xF0;
+        g_LightRows[i].active  = 1;
+        g_LightRows[i].timer   = (u16)i * 15;
+        g_LightRows[i].step    = 0;
+        g_LightRows[i].color.r = 0xF0;
+        g_LightRows[i].color.g = 0xF0;
+        g_LightRows[i].color.b = 0xF0;
         if ((i & 1) == 0) {
             g_LightRows[i].unk_1B = 3;
         } else {

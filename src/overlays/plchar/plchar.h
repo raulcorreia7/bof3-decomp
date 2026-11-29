@@ -89,14 +89,14 @@
 #define CHAR_PROBE_FACING_CLEARANCE(dist, x, y)                                                             \
     {                                                                                                       \
         SELF(Actor)->unk_2B = 1;                                                                            \
-        x                   = SELF(Actor)->pos.x.fixed + g_FacingSteps[FACING_RIGHT].x;                     \
-        y                   = SELF(Actor)->pos.y.fixed + g_FacingSteps[FACING_RIGHT].y;                     \
+        x                   = SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[FACING_RIGHT].x;               \
+        y                   = SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[FACING_RIGHT].y;               \
         dist                = Area_HeightReadStep(x, y, FACING_RIGHT);                                      \
         if (SP_REF(u8, 0x0u) != 0 && dist >= 65 && COORD_INT(SELF(Actor)->pos.z) < Area_HeightRead(x, y)) { \
             SELF(Actor)->unk_2B = 0;                                                                        \
         }                                                                                                   \
-        x    = SELF(Actor)->pos.x.fixed + g_FacingSteps[FACING_DOWN].x;                                     \
-        y    = SELF(Actor)->pos.y.fixed + g_FacingSteps[FACING_DOWN].y;                                     \
+        x    = SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[FACING_DOWN].x;                               \
+        y    = SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[FACING_DOWN].y;                               \
         dist = Area_HeightReadStep(x, y, FACING_DOWN);                                                      \
         if (SP_REF(u8, 0x0u) != 0 && dist >= 65 && COORD_INT(SELF(Actor)->pos.z) < Area_HeightRead(x, y)) { \
             SELF(Actor)->unk_2B = 0;                                                                        \
@@ -189,8 +189,8 @@ s32 PlChar_ProbeCellSpawn(s16 x, s16 y);
 #define PLCHAR_PROBE_FACING_FOLLOWER(index)                                                                                  \
     {                                                                                                                        \
         s32 i;                                                                                                               \
-        s32 x = g_SpawnedActors[index].pos.x.fixed + g_FacingSteps[SELF(Actor)->direction].x * 2;                            \
-        s32 y = g_SpawnedActors[index].pos.y.fixed + g_FacingSteps[SELF(Actor)->direction].y * 2;                            \
+        s32 x = g_SpawnedActors[index].pos.x.fixed + g_FacingStepOffsets[SELF(Actor)->direction].x * 2;                      \
+        s32 y = g_SpawnedActors[index].pos.y.fixed + g_FacingStepOffsets[SELF(Actor)->direction].y * 2;                      \
         for (i = 1; i < g_PartySize; i++) {                                                                                  \
             if (Actor_IsInRange(x, y, COORD_INT(g_SpawnedActors[index].pos.z), 1, (Actor*)&g_Game.members[i]) & BYTE_MASK) { \
                 return 1;                                                                                                    \

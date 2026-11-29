@@ -5,13 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-#define MAGIC105_STEP_COUNT 4
-
-typedef struct Magic105Steps {
-    Callback steps[MAGIC105_STEP_COUNT];
-} Magic105Steps;
-
-extern Magic105Steps D_801EEC04;
+extern StepRoutines4 D_801EEC04;
 /* The x/y speed pairs the step indexes by the work counter. */
 extern s16           D_801F004C[];
 /* The ray colours the work counter picks: red, green and blue per row. */

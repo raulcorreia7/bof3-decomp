@@ -15,4 +15,4 @@ Effect_CountDownAndPickRandom = { addr = 0x801EF124, type = "func", source = "Co
 Effect_ReleaseTarget = { addr = 0x801EF334, type = "func", source = "Releases the battle effect target by freeing its palette fade and notifying the engine when the timer expires, then advances the step." }
 Effect_CountDownByTwoAndFinish = { addr = 0x801EF498, type = "func", source = "Raises the effect ticker (byte 0x0B) and counts the effect counter (byte 0x0A) down by two; at zero lowers the active battler's ticker and clears the effect in magic098 (Lightning)." }
 Effect_SetActorMatrixRolled = { addr = 0x801EF520, type = "func", source = "Sets the actor's GTE matrix like Effect_SetActorMatrix, rolled by 512 (an eighth of a turn) in magic098 (Lightning)." }
-g_BMagicEffectModes = { addr = 0x801F0340, source = "Handlers of magic098 (Lightning), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeRoutines = { addr = 0x801F0340, source = "Handlers of magic098 (Lightning), run by header.mode (byte 0x01)." }

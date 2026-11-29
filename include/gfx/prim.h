@@ -19,6 +19,36 @@ typedef struct UvRect {
 
 ASSERT_SIZE(UvRect, 0x4);
 
+/* One 0x28-byte textured-quad record of a panel's quad table: clut index, four vertices, the face
+ * normal and four packed uv pairs. */
+typedef struct PanelPiece {
+    s16 clut;           /* 0x00 */
+    u16 vertices[4][3]; /* 0x02 */
+    s16 normal[3];      /* 0x1A */
+    u16 uv[4];          /* 0x20 */
+} PanelPiece;
+
+ASSERT_SIZE(PanelPiece, 0x28);
+
+/* One 0x28-byte textured quad, with a halves view over the uv pairs retail stores whole. */
+typedef union PanelQuadPrim {
+    POLY_FT4 ft4;
+
+    struct {
+        u8  pad_00[0x0C];
+        u16 uv0; /* 0x0C */
+        u8  pad_0E[0x06];
+        u16 uv1; /* 0x14 */
+        u8  pad_16[0x06];
+        u16 uv2; /* 0x1C */
+        u8  pad_1E[0x06];
+        u16 uv3; /* 0x24 */
+        u8  pad_26[0x02];
+    } halves;
+} PanelQuadPrim;
+
+ASSERT_SIZE(PanelQuadPrim, 0x28);
+
 /* A screen rectangle: the corner and the size. */
 typedef union RectU16 {
     struct {

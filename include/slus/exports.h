@@ -5,7 +5,7 @@
 
 #include "types.h"
 #include "common/fixed.h"
-#include "common/vector.h"
+#include "common/geometry.h"
 #include "menu/gameui.h"
 #include "menu/panel.h"
 #include "slus/functions.h"
@@ -157,7 +157,6 @@ extern u8                  g_FairyVillagePendingQueueCount;
 /* D_80145E5D */
 extern u8                  g_FairyVillageUpdateCount;
 extern u8                  D_80145E94[];
-extern u8                  D_80145F1E[];
 /* 0x80146xxx-0x80149xxx: UI buffers, area queries and shared tables. */
 extern u16                 D_8014625C;
 extern u8                  D_8014626D;
@@ -187,17 +186,12 @@ extern u8                  D_8014857B;
 extern u8                  D_8014857C;
 extern u8                  D_8014857D;
 extern s16                 D_80148580;
-extern u8                  D_8014859C;
-extern u8                  D_8014859E;
 /* D_8014859F */
 extern u8                  g_BattleListCursor;
-extern u8                  D_801485A0;
 /* D_801485BB */
 extern volatile u8         g_BattlePanelMode;
 /* D_801485C2 */
 extern u8                  g_BattleEquipSlot;
-extern u8                  D_801485C3;
-extern u8                  D_801485C4;
 /* D_801485C8 */
 extern s16                 g_BattleTargetCursorCol;
 extern volatile u8         D_801485DC;

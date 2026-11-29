@@ -15,8 +15,8 @@ MATCH s8 PlChar_FindGarrActorSlot(void) {
     }
 
     direction = SELF(Actor)->direction;
-    pos_x     = SELF(Actor)->pos.x.fixed + g_FacingSteps[direction].x;
-    pos_y     = SELF(Actor)->pos.y.fixed + g_FacingSteps[direction].y;
+    pos_x     = SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[direction].x;
+    pos_y     = SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[direction].y;
 
     for (i = 0; i < ACTOR_SLOT_COUNT; i++) {
         if (g_SpawnedActors[i].header.flags != 0 && g_SpawnedActors[i].type == ACTOR_TYPE_BLOCK) {

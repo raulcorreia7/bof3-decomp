@@ -48,6 +48,8 @@ typedef struct AreaStart {
     u8 param;
 } AreaStart;
 
+ASSERT_SIZE(AreaStart, 0x4);
+
 extern AreaStart D_801F47F4[];
 
 bool func_801F4058(s16 x, s16 y);

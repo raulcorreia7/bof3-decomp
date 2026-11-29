@@ -1,9 +1,9 @@
 #include "engine/slus/slus.h"
 
-/* Runs the choice step that g_UIMessageStep selects from g_UIMessageChoiceStateSteps. */
+/* Runs the choice step that g_UIMessageStep selects from g_UIMessageChoiceStateStepRoutines. */
 MATCH void UI_MessageRunChoice(void) {
-    MessageStateSteps handlers;
+    MessageStateStepRoutines handlers;
 
-    handlers = g_UIMessageChoiceStateSteps;
+    handlers = g_UIMessageChoiceStateStepRoutines;
     handlers.steps[g_UIMessageStep]();
 }

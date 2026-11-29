@@ -11,9 +11,9 @@ MATCH void func_801D0C48(void) {
     Actor* work;
 
     work           = SELF(Actor);
-    work->angle_x  = g_Game.members[0].pos.x.fixed;
-    work->angle_y  = g_Game.members[0].pos.y.fixed;
-    work->angle_z  = g_Game.members[0].pos.z.fixed + TO_COORD(128);
+    work->angle.x  = g_Game.members[0].pos.x.fixed;
+    work->angle.y  = g_Game.members[0].pos.y.fixed;
+    work->angle.z  = g_Game.members[0].pos.z.fixed + TO_COORD(128);
     work->timer    = 8;
     work->screen_x = 0;
     SELF(Actor)->header.mode += 1;
@@ -26,7 +26,7 @@ MATCH void func_801D0CC0(void) {
 
     screen_x              = SELF(Actor)->screen_x + 0x20;
     SELF(Actor)->screen_x = screen_x;
-    GFX_DrawColorFan(&SELF(Actor)->angle_x, (s16)screen_x, 6);
+    GFX_DrawColorFan(&SELF(Actor)->angle.x, (s16)screen_x, 6);
     mode               = SELF(Actor)->timer - 1;
     SELF(Actor)->timer = mode;
     if (!(mode & BYTE_MASK)) {
@@ -38,7 +38,7 @@ MATCH void func_801D0CC0(void) {
 MATCH void func_801D0D54(void) {
     u8 mode;
 
-    GFX_DrawColorFan(&SELF(Actor)->angle_x, (s16)SELF(Actor)->screen_x, 6);
+    GFX_DrawColorFan(&SELF(Actor)->angle.x, (s16)SELF(Actor)->screen_x, 6);
     mode               = SELF(Actor)->timer - 1;
     SELF(Actor)->timer = mode;
     if (!(mode & BYTE_MASK)) {
@@ -52,9 +52,9 @@ MATCH void func_801D0DD8(void) {
     u8          timer;
     u8          i;
 
-    SELF(Actor)->angle_z += TO_COORD(12);
+    SELF(Actor)->angle.z += TO_COORD(12);
     SELF(Actor)->screen_x -= 6;
-    GFX_DrawColorFan(&SELF(Actor)->angle_x, (s16)SELF(Actor)->screen_x, 6);
+    GFX_DrawColorFan(&SELF(Actor)->angle.x, (s16)SELF(Actor)->screen_x, 6);
     timer              = SELF(Actor)->timer - 1;
     SELF(Actor)->timer = timer;
     if ((timer & BYTE_MASK) == 0) {
@@ -62,9 +62,9 @@ MATCH void func_801D0DD8(void) {
         SELF(Actor)->unk_06 = 0;
         SELF(Actor)->header.mode++;
         func_801D199C();
-        SELF(Actor)->pos.x.fixed = SELF(Actor)->angle_x;
-        SELF(Actor)->pos.y.fixed = SELF(Actor)->angle_y;
-        SELF(Actor)->pos.z.fixed = SELF(Actor)->angle_z;
+        SELF(Actor)->pos.x.fixed = SELF(Actor)->angle.x;
+        SELF(Actor)->pos.y.fixed = SELF(Actor)->angle.y;
+        SELF(Actor)->pos.z.fixed = SELF(Actor)->angle.z;
         spin                     = g_WorldSpins;
         i                        = 0;
         do {
@@ -93,17 +93,17 @@ MATCH void func_801D0F10(void) {
     func_801D2088();
     func_801D1A60();
     if (g_ScriptVars[0] == 0x14) {
-        origin_x = SELF(Actor)->angle_x;
-        origin_y = SELF(Actor)->angle_y;
-        origin_z = SELF(Actor)->angle_z;
+        origin_x = SELF(Actor)->angle.x;
+        origin_y = SELF(Actor)->angle.y;
+        origin_z = SELF(Actor)->angle.z;
         mode     = SELF(Actor)->header.mode + 1;
         setVector(SELF(Actor), 0, 0, 0);
         SELF(Actor)->unk_18      = origin_x;
         SELF(Actor)->unk_1C      = origin_y;
         SELF(Actor)->gravity     = origin_z;
-        SELF(Actor)->angle_x     = (0x2F8000 - SELF(Actor)->angle_x) >> 7;
-        SELF(Actor)->angle_y     = (0x278000 - SELF(Actor)->angle_y) >> 7;
-        SELF(Actor)->angle_z     = (TO_COORD(3840) - SELF(Actor)->angle_z) >> 7;
+        SELF(Actor)->angle.x     = (0x2F8000 - SELF(Actor)->angle.x) >> 7;
+        SELF(Actor)->angle.y     = (0x278000 - SELF(Actor)->angle.y) >> 7;
+        SELF(Actor)->angle.z     = (TO_COORD(3840) - SELF(Actor)->angle.z) >> 7;
         SELF(Actor)->header.mode = mode;
     }
 }
@@ -133,9 +133,9 @@ MATCH void func_801D106C(void) {
     func_801D1678(&SELF(Actor)->unk_18, &SELF(Actor)->pos.x, 0x40);
 
     work = SELF(Actor);
-    work->vx += work->angle_x;
-    work->vy += work->angle_y;
-    work->vz += work->angle_z;
+    work->vx += work->angle.x;
+    work->vy += work->angle.y;
+    work->vz += work->angle.z;
     work->unk_18 += work->vx;
     work->unk_1C += work->vy;
     work->gravity += work->vz;
@@ -281,7 +281,7 @@ MATCH void func_801D1678(s32* from, s32* to, u8 intensity) {
     setRGB3(prim, 0, 0, 0);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_G4));
 
-    setVector(&step, SELF(Actor)->angle_x, SELF(Actor)->angle_y, SELF(Actor)->angle_z);
+    setVector(&step, SELF(Actor)->angle.x, SELF(Actor)->angle.y, SELF(Actor)->angle.z);
     phase = g_FrameCount & 0xF;
     setVector(&current, to[0] + step.vx * phase, to[1] + step.vy * phase, to[2] + step.vz * phase);
     while (from[0] < current.vx) {
@@ -292,9 +292,9 @@ MATCH void func_801D1678(s32* from, s32* to, u8 intensity) {
         setXY0(segment, projected.vx, projected.vy);
         setRGB0(segment, intensity, intensity, 0);
         GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, 12);
-        current.vx += SELF(Actor)->angle_x << 4;
-        current.vy += SELF(Actor)->angle_y << 4;
-        current.vz += SELF(Actor)->angle_z << 4;
+        current.vx += SELF(Actor)->angle.x << 4;
+        current.vy += SELF(Actor)->angle.y << 4;
+        current.vz += SELF(Actor)->angle.z << 4;
     }
 }
 

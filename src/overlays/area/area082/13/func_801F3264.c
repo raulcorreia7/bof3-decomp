@@ -10,8 +10,8 @@ MATCH void func_801F3264(void) {
     pos.x = SELF(Actor)->pos.x.fixed;
     pos.y = SELF(Actor)->pos.y.fixed;
     pos.z = SELF(Actor)->pos.z.fixed;
-    x     = SELF(Actor)->angle_x;
-    y     = SELF(Actor)->angle_y;
-    z     = SELF(Actor)->angle_z;
+    x     = SELF(Actor)->angle.x;
+    y     = SELF(Actor)->angle.y;
+    z     = SELF(Actor)->angle.z;
     func_801F2F50(&pos, x, y, z, 0xC0, 0);
 }

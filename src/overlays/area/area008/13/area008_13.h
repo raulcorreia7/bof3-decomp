@@ -10,7 +10,6 @@
 
 /* The world overlay's reading of the shared field work row. */
 
-extern u16         D_80146028;
 extern volatile u8 D_801460E8;
 extern u16         D_80146876[];
 extern char        D_801F2C14[3];
@@ -26,7 +25,7 @@ extern u8          D_801F53F6;
 extern u8          D_801F53F7;
 extern char        WORLD00_AREA008_D_801F2C04[];
 extern char        WORLD00_AREA008_D_801F2C10[];
-extern Callback    g_AreaModes[10];
+extern Callback    g_AreaModeRoutines[10];
 
 void func_801F2D24(void);
 void func_801F2F78(void);

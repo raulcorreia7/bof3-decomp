@@ -7,17 +7,17 @@ __asm__(".include \"include/match/macro.inc\"\n");
 /* The overlay's three entry points. @source: read:Scene_UpdateEffect@0x801D0C10 */
 #define SCENE10_EFFECT_STEP_COUNT 3
 
-typedef struct SceneEffect10Steps {
+typedef struct SceneEffect10StepRoutines {
     Callback steps[SCENE10_EFFECT_STEP_COUNT];
-} SceneEffect10Steps;
+} SceneEffect10StepRoutines;
 
-static SceneEffect10Steps D_801D0C04 = {
+static SceneEffect10StepRoutines D_801D0C04 = {
     {Scene_EffectBegin, Scene_EffectEnd, Scene_UpdateEffectState},
 };
 
 /* func_801D0C10 */
 MATCH void Scene_UpdateEffect(void) { /* func_801D0C10 */
-    SceneEffect10Steps handlers;
+    SceneEffect10StepRoutines handlers;
 
     handlers = D_801D0C04;
     handlers.steps[SELF_BYTES[1]]();

@@ -1,0 +1,184 @@
+/* boss002: one source file; the bytes show no boundary inside this image. */
+#include "boss002_16.h"
+
+MATCH void func_800C1804(void) {
+    SYS_DISPATCH_TASK(D_800C1FBC, 1, g_Self);
+}
+
+MATCH void func_800C1848(void) {
+    Boss_StartEnemyScript(D_800C1F9C, func_800C19C8, D_800C1FAC);
+}
+
+MATCH void func_800C18A0(void) {
+    SYS_DISPATCH_TASK(D_800C1FEC, 2, g_Self);
+}
+
+MATCH void func_800C18E4(void) {
+    Script_Select(6);
+    SELF(Actor)->header.step++;
+}
+
+MATCH void func_800C191C(void) {
+    u8* record;
+    u8* flags;
+    s32 index;
+
+    Script_AnimStepOnce();
+    index  = (u8)func_800AC7D0(0);
+    record = &g_Actors[index].interaction_flags;
+    if (!Actor_Run(record, 0, -0xE, 0x40, -0x400, 0xFF, 0)) {
+        Battle_ClearSlotPending(SELF(Actor)->unk_05);
+        flags = &g_Battle.outcome.result;
+        *flags |= BATTLE_RESULT_VICTORY;
+        func_800ACFF4();
+    }
+}
+
+MATCH void func_800C19C8(s32 mode) {
+    D_800C1FF4[(u8)mode]();
+}
+
+MATCH void func_800C1A00(void) {
+    EnemyBattler* work;
+
+    work = g_BattleCurrentEnemy;
+    if (work->hp == 65535) {
+        g_Battle.action_type = 3;
+        SELF(Actor)->unk_04  = 0;
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_ENEMY, 2));
+    }
+}
+
+MATCH void func_800C1A4C(void) {
+    EnemyBattler* work;
+    u8*           flags;
+    u32           limit;
+    s32           remaining;
+
+    work      = g_BattleCurrentEnemy;
+    remaining = work->hp - work->turn.hp_change;
+    limit     = work->stats.max_hp >> 2;
+    if (!((s32)limit < remaining)) {
+        flags = &g_Battle.boss_flags;
+        *flags |= 1;
+        work->hp = 65535;
+    }
+}
+
+MATCH void func_800C1AA0(void) {
+}
+
+MATCH void func_800C1AA8(void) {
+    SYS_DISPATCH_TASK(D_800C2000, 1, g_Self);
+}
+
+MATCH void func_800C1AEC(void) {
+    Boss_StartEnemyScript(D_800C1F9C, func_800C1C08, D_800C1FAC);
+}
+
+MATCH void func_800C1B44(void) {
+    SYS_DISPATCH_TASK(D_800C2030, 2, g_Self);
+}
+
+MATCH void Boss_EndDefeat(void) {
+    BOSS_FINISH_DEFEAT();
+}
+
+MATCH void func_800C1C08(s32 mode) {
+    D_800C2048[(u8)mode]();
+}
+
+MATCH void func_800C1C40(void) {
+}
+
+MATCH void func_800C1C48(void) {
+}
+
+MATCH void func_800C1C50(void) {
+}
+
+MATCH void func_800C1C58(void) {
+    SYS_DISPATCH_TASK(D_800C2054, 1, g_Self);
+}
+
+MATCH void func_800C1C9C(void) {
+    Boss_StartEnemyScriptAction(D_800C1F9C, func_800C1D00, D_800C1FB4);
+}
+
+MATCH void func_800C1D00(s32 mode) {
+    D_800C2084[(u8)mode]();
+}
+
+MATCH void func_800C1D38(void) {
+}
+
+MATCH void func_800C1D40(void) {
+}
+
+MATCH void func_800C1D48(void) {
+}
+
+#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+
+MATCH u8 Boss_RunBattleEvent(u32 mode) {
+    if ((u8)mode == 0) {
+        if BATTLE_IS_VICTORY () {
+            g_UIPanelMode = 2;
+            UI_MessageStartArea(MSG_BOSS002_025);
+        }
+    }
+    return 0;
+}
+
+MATCH void Boss_ChooseBattleEnding(void) {
+    if (FIELD(u32, &g_Battle.outcome.result, 0x0) & 0x6) {
+        func_800AC934(0);
+        g_ScriptVars[0] = 0x24;
+        g_SndBGMId      = 0x1B;
+        Battle_EndVictory();
+    } else {
+        Battle_EndDefeat();
+    }
+}
+
+MATCH void Boss_EndBattle(void) {
+}
+
+#include "overlays/boss/shared/Boss_InstallBattleHooks2.h"
+
+MATCH u8 Boss_RunBattleEvent2(u32 mode) {
+    return 0;
+}
+
+MATCH void Boss_ChooseBattleEnding2(void) {
+    if (FIELD(u32, &g_Battle.outcome.result, 0x0) & 0x6) {
+        Battle_CopyActorEntry(0, (PartyMember*)g_BattleEnemyBattlers, 0);
+        g_ScriptVars[0] = 0x6D;
+        g_SndBGMId      = 0x18;
+        Battle_EndVictory();
+    } else {
+        Battle_EndDefeat();
+    }
+}
+
+MATCH void Boss_EndBattle2(void) {
+    Battle_ShowActorEntry(0);
+}
+
+#include "overlays/boss/shared/Boss_InstallBattleHooks3.h"
+
+MATCH u8 Boss_RunBattleEvent3(u32 mode) {
+    return 0;
+}
+
+MATCH void Boss_ChooseBattleEnding3(void) {
+    if (g_Battle.outcome.result & BATTLE_RESULT_VICTORY) {
+        g_ScenarioState.step = 5;
+        Battle_EndVictory();
+    } else {
+        Battle_EndDefeat();
+    }
+}
+
+MATCH void Boss_EndBattle3(void) {
+}

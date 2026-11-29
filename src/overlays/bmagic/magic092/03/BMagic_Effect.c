@@ -75,7 +75,7 @@ MATCH void BMagic_FireblastInit(void) {
 
 /* func_801EF044 */
 MATCH void BMagic_FireblastTargetUpdate(void) {
-    BMAGIC_DISPATCH_AND_DRAW(g_BMagicFireblastTargetSteps, BMagic_FireblastDrawShadow);
+    BMAGIC_DISPATCH_AND_DRAW(g_BMagicFireblastTargetStepRoutines, BMagic_FireblastDrawShadow);
 }
 
 /* func_801EF0CC */
@@ -197,12 +197,12 @@ MATCH void BMagic_FireblastDrawShadow(void) {
 
 /* func_801EF7FC */
 MATCH void BMagic_FireblastSlotUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicFireblastSlotModes, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicFireblastSlotModeRoutines, 1, g_Self);
 }
 
 /* func_801EF840 */
 MATCH void BMagic_FireblastFlameUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicFireblastFlameSteps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicFireblastFlameStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         Effect_DrawFlameColumn();
@@ -229,7 +229,7 @@ MATCH void BMagic_FireblastGlowUpdate(void) {
     u16          x;
     u16          y;
 
-    SYS_DISPATCH_BYTE(g_BMagicFireblastGlowSteps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicFireblastGlowStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         work = SELF(PartyMember);

@@ -80,8 +80,16 @@ Every type, struct, member, value and helper reads the way the game's programmer
 
 ## Language and formatting
 
-Plain C89. The one GNU extension is `static inline` where it gives the retail bytes
-([compiler chain](toolchain.md#compiler-chain)); the build's `INCLUDE_ASM` and `__attribute__` layout fixes are tooling, not source style.
+C89 with the GNU extensions the retail bytes need, and no others in `src/` and `include/` outside macros that compile away:
+
+- `static inline`, where the inlined body gives retail's code ([compiler chain](toolchain.md#compiler-chain)).
+- A brace initialiser with run-time values on an automatic record or union (`Coord x = {value};`), where it reproduces retail's frame and store order.
+- `s64` and `u64` (`long long`), where retail's temporary is a 64-bit value (`Battle_HealFullHP`).
+- `__attribute__((packed))` and `aligned(4)` on data tables, where retail's data has no padding or sits on a word boundary.
+- A named variadic macro for the SDK's `sprintf` wrapper (`TEXT_Format`), and a trailing comma after the last enum member, which GCC 2.7.2 accepts.
+
+The build's `INCLUDE_ASM` is tooling, not source style.
+
 A table indexed by an enum lists its rows in enum order with a one-line `/* NAME */` before each,
 never a designated initializer. No mixed declarations and code, no declarations in `for`, no `_Bool`, no anonymous
 unions, no `//` comments.
@@ -219,7 +227,7 @@ when two or more subsystems store the same layout.
 | `ColorRGB8`, `ColorRGB16`, `ColorDelta8` | a colour by channel width; a signed colour shift                  |
 | `Coord`                                  | a 16.16 coordinate                                                |
 
-The shared fundamentals are defined once in `include/common/vector.h` and `include/common/fixed.h`. Local types with a proven
+The shared fundamentals are defined once in `include/common/geometry.h`, `include/common/color.h` and `include/common/fixed.h`. Local types with a proven
 matching layout use the shared type and member names; a recurring role is a typedef over one
 (`WorldPos`, `SpriteScale`, `Angle3`, `FormationPos`, `ScenePathPoint` over `VECTOR`). PsyQ types stay at SDK calls; PsyQ's padded
 `VECTOR`, `SVECTOR`, `DVECTOR`, `CVECTOR` and `RECT` are reused where the pad is real. A record that
@@ -253,18 +261,18 @@ assert macros and `true`/`false`. `include/sys/math.h` owns the fixed-point unit
 `ASSERT_OFFSET(Type, member, offset)` for each proven member. An assert is a compile-time check,
 not a comment.
 
-| Concern                                                                                                                                                                    | Owner                                                                          |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| the umbrella header every unit starts from; no second umbrella and no shared type in `include/psx`                                                                         | `include/common.h`                                                             |
-| widths and assert macros                                                                                                                                                   | `include/types.h`                                                              |
-| packed vectors; fixed-point `Coord`                                                                                                                                        | `include/common/vector.h`, `include/common/fixed.h`                            |
-| generic helpers and masks                                                                                                                                                  | `include/common/util.h`                                                        |
-| the 14 `FAKE_*` helpers, the only matching constraints (one form each; every use carries `/* FAKE: reason. */`; no raw `__asm__`, `register ... asm` or `.word` elsewhere) | `include/match/match.h`                                                        |
-| `ABS`, the vendored PsyQ form                                                                                                                                              | `include/psyq/abs.h`                                                           |
-| PsyQ declarations and records                                                                                                                                              | the PsyQ headers (`include/psyq`); game-only additions in `include/psx/psyq.h` |
-| game records                                                                                                                                                               | `include/<subsystem>/`                                                         |
-| image-local declarations                                                                                                                                                   | the image header ([lowest scope wins](layout.md#lowest-scope-wins))            |
-| declarations shared by one group's images                                                                                                                                  | the group header                                                               |
+| Concern                                                                                                                                                                    | Owner                                                                           |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| the umbrella header every unit starts from; no second umbrella and no shared type in `include/psx`                                                                         | `include/common.h`                                                              |
+| widths and assert macros                                                                                                                                                   | `include/types.h`                                                               |
+| positions, cells, steps; fixed-point `Coord`; colour records                                                                                                               | `include/common/geometry.h`, `include/common/color.h`, `include/common/fixed.h` |
+| generic helpers and masks                                                                                                                                                  | `include/common/util.h`                                                         |
+| the 14 `FAKE_*` helpers, the only matching constraints (one form each; every use carries `/* FAKE: reason. */`; no raw `__asm__`, `register ... asm` or `.word` elsewhere) | `include/match/match.h`                                                         |
+| `ABS`, the vendored PsyQ form                                                                                                                                              | `include/psyq/abs.h`                                                            |
+| PsyQ declarations and records                                                                                                                                              | the PsyQ headers (`include/psyq`); game-only additions in `include/psx/psyq.h`  |
+| game records                                                                                                                                                               | `include/<subsystem>/`                                                          |
+| image-local declarations                                                                                                                                                   | the image header ([lowest scope wins](layout.md#lowest-scope-wins))             |
+| declarations shared by one group's images                                                                                                                                  | the group header                                                                |
 
 ### Values
 
@@ -629,7 +637,7 @@ Battle_AllocEffect();
 | `RANDOM_MASK(mask)`                                  | `rand()` below a power of two                                     |
 | `LOB`, `LOBU`, `LOH`, `LOHU`, `HIH`, `LOW`, `LOWU`   | one byte, half or word of an object, in place (an lvalue)         |
 
-`include/sys/math.h` owns `ONE`; `include/common/vector.h` owns the vector types.
+`include/sys/math.h` owns `ONE`; `include/common/geometry.h` owns the position, offset and coordinate types, and `include/common/color.h` the colour records.
 
 **Do**
 

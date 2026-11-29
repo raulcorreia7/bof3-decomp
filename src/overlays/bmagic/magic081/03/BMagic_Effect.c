@@ -5,7 +5,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 MATCH void BMagic_UpdateRottenBreath(void) {
-    Magic010Steps handlers = D_801EEC04;
+    StepRoutines4 handlers = D_801EEC04;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;
@@ -96,7 +96,7 @@ MATCH void func_801EEF88(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EF058(void) {
-    Magic081Steps handlers;
+    StepRoutines3 handlers;
 
     handlers = D_801EEC14;
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
@@ -156,7 +156,7 @@ MATCH void func_801EF2F0(void) {
 }
 
 MATCH void func_801EF330(void) {
-    Magic081SecondSteps handlers;
+    StepRoutines4 handlers;
 
     handlers = D_801EEC20;
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);

@@ -22,4 +22,4 @@ Effect_StepWhileTickUnderThree = { addr = 0x801EF5D8, type = "func", source = "A
 Effect_TickOnTimerZero = { addr = 0x801EF61C, type = "func", source = "Counts the effect timer (byte 0x09) down by 1 per frame; at zero lowers the ticker (byte 0x0B) of g_BattleEffectBattler and clears the effect in magic062 (Celerity)." }
 Effect_CountDownAndStep = { addr = 0x801EFC00, type = "func", source = "Counts the effect counter (byte 0x0A) down and advances header.step (byte 0x02) at zero in magic062 (Celerity)." }
 Effect_LaunchFromRing = { addr = 0x801EFC4C, type = "func", source = "Counts the effect down, then places it on a ring of 22 units around its battler at the angle stored in the work byte 0x0B and launches it upward (rise 0x40, gravity -4, 12-frame timer) in magic062." }
-g_BMagicEffectModes = { addr = 0x801F0C10, source = "Handlers of magic062 (Celerity), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
+g_BMagicEffectModeRoutines = { addr = 0x801F0C10, source = "Handlers of magic062 (Celerity), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }

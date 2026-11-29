@@ -16,8 +16,8 @@
             if (edge >= target) {                      \
                 edge = y - (radius);                   \
                 if (target >= edge) {                  \
-                    g_SndSeVolumeL = (table);          \
-                    g_SndSeVolumeR = (table);          \
+                    g_SndSEVolumeL = (table);          \
+                    g_SndSEVolumeR = (table);          \
                     SND_SEPlay(marked_id & HALF_MASK); \
                 }                                      \
             }                                          \

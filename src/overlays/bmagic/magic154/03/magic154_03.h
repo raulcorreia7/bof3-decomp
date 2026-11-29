@@ -5,14 +5,8 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern Magic065Steps D_801EEC04;
+extern StepRoutines4 D_801EEC04;
 
-#define MAGIC154_STEP_COUNT 4
-
-typedef struct Magic154Steps {
-    Callback steps[MAGIC154_STEP_COUNT];
-} Magic154Steps;
-
-extern Magic154Steps D_801EEC14;
+extern StepRoutines4 D_801EEC14;
 
 #endif

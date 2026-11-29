@@ -5,7 +5,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 MATCH void func_801EEC14(void) {
-    Magic010Steps handlers = D_801EEC04;
+    StepRoutines4 handlers = D_801EEC04;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;
@@ -249,7 +249,7 @@ MATCH void func_801EFAA8(void) {
 }
 
 MATCH void func_801EFDB4(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModes + 7), 1, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 7), 1, g_Self);
 }
 
 MATCH void func_801EFDF8(void) {

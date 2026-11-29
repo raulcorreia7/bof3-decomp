@@ -22,6 +22,8 @@ typedef union AreaScreenRect {
     } box;
 } AreaScreenRect;
 
+ASSERT_SIZE(AreaScreenRect, 0x8);
+
 #define AREA120_IMAGE_RECT ((AreaScreenRect*)D_801F43B8)
 
 void func_801F35B8(void);

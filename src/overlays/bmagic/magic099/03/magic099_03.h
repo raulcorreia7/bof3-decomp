@@ -18,7 +18,7 @@
 extern s32           D_1F800004;
 extern s32           D_1F800008;
 extern s32           D_1F80000C;
-extern Magic068Steps D_801EEC04;
+extern StepRoutines5 D_801EEC04;
 extern Callback      D_801F09A0[4];
 extern Callback      D_801F09B0[4];
 extern Callback      D_801F09C0[4];

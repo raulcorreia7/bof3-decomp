@@ -16,10 +16,10 @@ segments:
     vram: 0x801F24A4
     align: 4
     subsegments:
-      - [0x38A4, bin, g_BMagicEffectModes]
-      - [0x38B8, bin, g_BMagicAccessionDomeSteps]
+      - [0x38A4, bin, g_BMagicEffectModeRoutines]
+      - [0x38B8, bin, g_BMagicAccessionDomeStepRoutines]
       - [0x38D0, bin, g_BMagicAccessionRayAngles]
-      - [0x38F0, bin, g_BMagicAccessionRaySteps]
-      - [0x38FC, bin, g_BMagicAccessionBandSteps]
-      - [0x390C, bin, g_BMagicAccessionGlowSteps]
+      - [0x38F0, bin, g_BMagicAccessionRayStepRoutines]
+      - [0x38FC, bin, g_BMagicAccessionBandStepRoutines]
+      - [0x390C, bin, g_BMagicAccessionGlowStepRoutines]
   - [0x3918]

@@ -5,23 +5,11 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern BMagicEffectSteps D_801EEC04;
+extern StepRoutines6 D_801EEC04;
 
-#define MAGIC020_SECOND_STEP_COUNT 3
-
-typedef struct Magic020SecondSteps {
-    Callback steps[MAGIC020_SECOND_STEP_COUNT];
-} Magic020SecondSteps;
-
-#define MAGIC020_STEP_COUNT 8
-
-typedef struct Magic020Steps {
-    Callback steps[MAGIC020_STEP_COUNT];
-} Magic020Steps;
-
-extern Magic020Steps       D_801EEC1C;
-extern Magic020SecondSteps D_801EEC3C;
-extern u8                  D_801EFEC4[];
+extern StepRoutines8 D_801EEC1C;
+extern StepRoutines3 D_801EEC3C;
+extern u8            D_801EFEC4[];
 
 /* func_800AFB48 */
 u32  Battle_CopyCellPalette(PartyMember* battler);

@@ -38,7 +38,7 @@ char g_MenuLabelPoison[MASTER_MENU_LABEL_LONG_SIZE] = "Pois";
 char g_MenuLabelConfusion[MASTER_MENU_LABEL_LONG_SIZE] = "Conf";
 
 /* Panel atlas records. */
-// clang-format off
+/* clang-format off */
 MenuPortraitSprite g_MenuPortraitAtlas[MASTER_MENU_ATLAS_COUNT] = {
     {120, 0, 176, 2},
     {40, 48, 240, 2},
@@ -53,7 +53,7 @@ MenuPortraitSprite g_MenuPortraitAtlas[MASTER_MENU_ATLAS_COUNT] = {
     {0, 48, 224, 2},
     {160, 48, 240, 1},
 };
-// clang-format on
+/* clang-format on */
 
 /* Master skill grants: {level threshold, ability id}; MASTER_SKILL_NONE marks an empty slot. */
 MasterSkill g_MenuMasterSkills[MASTER_COUNT][MASTER_SKILL_COUNT] = {
@@ -87,7 +87,7 @@ MasterSkill g_MenuMasterSkills[MASTER_COUNT][MASTER_SKILL_COUNT] = {
 };
 
 /* Master stat bonuses: hp, ap, power, defense, agility, intelligence. */
-// clang-format off
+/* clang-format off */
 MasterStats g_MenuMasterStats[MASTER_COUNT] = {
     /* MASTER_BUNYAN */ {2, -2, 2, 1, 0, -3},
     /* MASTER_MYGAS */ {0, 1, -1, -1, 0, 2},
@@ -107,7 +107,7 @@ MasterStats g_MenuMasterStats[MASTER_COUNT] = {
     /* MASTER_LADON */ {-6, -6, 2, 2, 1, 2},
     /* MASTER_MERYLEEP */ {-1, 0, -1, -1, 2, 0},
 };
-// clang-format on
+/* clang-format on */
 
 u8 D_801D41BA = 0x00;
 u8 D_801D41BB = 0x00;
@@ -118,30 +118,30 @@ s16 g_MenuMasterMessageIds[MASTER_MENU_MESSAGE_ID_COUNT] = {
 };
 
 /* Step and sub-step handlers. */
-Callback g_MasterMenuSteps[MASTER_MENU_STEP_COUNT] = {
+Callback g_MasterMenuStepRoutines[MASTER_MENU_STEP_COUNT] = {
     func_801D2614, func_801D2688, func_801D278C, func_801D2BE8, func_801D32D4, func_801D3924, Menu_ApplyMasterMode,
 };
 
-Callback g_MasterMenuSubSteps[MASTER_MENU_SUBSTEP_COUNT] = {
+Callback g_MasterMenuSubStepRoutines[MASTER_MENU_SUBSTEP_COUNT] = {
     func_801D26C4,
     func_801D2738,
 };
 
-Callback g_MenuMasterStep2Steps[SISYOU_SUB2_HANDLER_COUNT] = {
+Callback g_MenuMasterStep2StepRoutines[SISYOU_SUB2_HANDLER_COUNT] = {
     Master_StartOffer, func_801D282C, func_801D28B0, func_801D29C8, func_801D2A4C, Master_StartFarewell,
 };
 
-Callback g_MenuMasterStep3Steps[SISYOU_SUB3_HANDLER_COUNT] = {
+Callback g_MenuMasterStep3StepRoutines[SISYOU_SUB3_HANDLER_COUNT] = {
     func_801D0C48, func_801D0C88, func_801D2C24, func_801D2C64, func_801D12FC,
     func_801D2CA4, func_801D30C4, func_801D3148, func_801D3258,
 };
 
-Callback g_MenuMasterStep4Steps[SISYOU_SUB4_HANDLER_COUNT] = {
+Callback g_MenuMasterStep4StepRoutines[SISYOU_SUB4_HANDLER_COUNT] = {
     func_801D0C48, func_801D0C88, func_801D3310, func_801D3350, func_801D12FC,
     func_801D3390, func_801D3714, func_801D3798, func_801D38A8,
 };
 
-Callback g_MenuMasterStep5Steps[SISYOU_SUB5_HANDLER_COUNT] = {
+Callback g_MenuMasterStep5StepRoutines[SISYOU_SUB5_HANDLER_COUNT] = {
     func_801D3960,
     func_801D3A24,
     func_801D3E70,

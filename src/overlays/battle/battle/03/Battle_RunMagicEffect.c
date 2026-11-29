@@ -2,8 +2,8 @@
 
 /* func_801E5B8C */
 MATCH void Battle_RunMagicEffect(void) {
-    BattleMagicEffectSteps table;
+    BattleMagicEffectStepRoutines table;
 
-    table = g_BattleMagicEffectSteps;
+    table = g_BattleMagicEffectStepRoutines;
     table.steps[D_801EC2E0->effect_type]();
 }

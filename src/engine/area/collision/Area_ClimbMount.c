@@ -2,5 +2,5 @@
 
 /* func_801B32D0 */
 MATCH void Area_ClimbMount(void) {
-    g_AreaClimbMountSteps[SELF(Actor)->unk_03]();
+    g_AreaClimbMountStepRoutines[SELF(Actor)->unk_03]();
 }

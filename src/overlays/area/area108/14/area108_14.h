@@ -4,7 +4,7 @@
 /* The world02/area108/14 overlay: one file per split function
  * and its data. Only this image includes the file. */
 
-#include "common/vector.h"
+#include "common/geometry.h"
 #include "overlays/area/shared/AreaSprite.h"
 #include "overlays/area/worlds/world02.h"
 #include <rand.h>
@@ -110,6 +110,7 @@ typedef struct SceneSampleSet {
 
 ASSERT_OFFSET(SceneSampleSet, flags, 0x03);
 ASSERT_OFFSET(SceneSampleSet, tracks, 0x04);
+ASSERT_SIZE(SceneSampleSet, 0x8);
 
 extern SceneSampleSet D_801F6298;
 

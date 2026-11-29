@@ -1,0 +1,62 @@
+/* boss017: one source file; the bytes show no boundary inside this image. */
+#include "boss017_16.h"
+
+MATCH void func_800C1804(void) {
+    SYS_DISPATCH_TASK(D_800C1AAC, 1, g_Self);
+}
+
+MATCH void func_800C1848(void) {
+    EnemyBattler* work;
+
+    work = g_BattleCurrentEnemy;
+    /* FAKE: retail reads D_800C1A70 as u8[]. */
+    EnemyBattler_SetScript(work, ((u8*)&D_800C1A70), func_800C1964, D_800C1A94);
+    ACTOR_SET_MODE(2);
+    Script_AnimStepLoop();
+}
+
+MATCH void func_800C18A0(void) {
+    SYS_DISPATCH_TASK(D_800C1ADC, 2, g_Self);
+}
+
+MATCH void Boss_EndDefeat(void) {
+    BOSS_FINISH_DEFEAT();
+}
+
+MATCH void func_800C1964(s32 mode) {
+    D_800C1AF4[(u8)mode]();
+}
+
+MATCH void func_800C199C(void) {
+}
+
+MATCH void func_800C19A4(void) {
+}
+
+MATCH void func_800C19AC(void) {
+}
+
+MATCH void func_800C19B4(void) {
+}
+
+MATCH void func_800C19BC(void) {
+}
+
+#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+
+MATCH u8 Boss_RunBattleEvent(u32 mode) {
+    return 0;
+}
+
+MATCH void Boss_ChooseBattleEnding(void) {
+    if BATTLE_IS_VICTORY () {
+        g_ScriptVars[0] = 0x14;
+        Battle_EndVictory();
+    } else {
+        Battle_EndDefeat();
+    }
+}
+
+MATCH void Boss_EndBattle(void) {
+    Battle_ShowActorEntry(0);
+}

@@ -122,10 +122,10 @@ MATCH void func_801F7C24(void) {
     s32    cos;
 
     setVector(&from, -0x6000, -0x12000, 1 << 24);
-    cos                      = rcos(SELF(Actor)->angle_z);
-    to.vx                    = (from.vx * cos - from.vy * rsin(SELF(Actor)->angle_z)) >> 12;
-    cos                      = rsin(SELF(Actor)->angle_z);
-    to.vy                    = (from.vx * cos + from.vy * rcos(SELF(Actor)->angle_z)) >> 12;
+    cos                      = rcos(SELF(Actor)->angle.z);
+    to.vx                    = (from.vx * cos - from.vy * rsin(SELF(Actor)->angle.z)) >> 12;
+    cos                      = rsin(SELF(Actor)->angle.z);
+    to.vy                    = (from.vx * cos + from.vy * rcos(SELF(Actor)->angle.z)) >> 12;
     to.vz                    = from.vz;
     SELF(Actor)->pos.x.fixed = g_PartyActors[1].pos.x.fixed + to.vx;
     SELF(Actor)->pos.y.fixed = g_PartyActors[1].pos.y.fixed + to.vy;

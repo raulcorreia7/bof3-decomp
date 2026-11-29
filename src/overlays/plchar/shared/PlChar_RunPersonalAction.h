@@ -33,8 +33,8 @@ MATCH void PlChar_RunPersonalAction(void) {
                 SELF(Actor)->unk_06 = slot;
                 SELF(Actor)->unk_03++;
             } else {
-                x   = SELF(Actor)->pos.x.fixed + g_FacingSteps[SELF(Actor)->direction].x * 2;
-                y   = SELF(Actor)->pos.y.fixed + g_FacingSteps[SELF(Actor)->direction].y * 2;
+                x   = SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[SELF(Actor)->direction].x * 2;
+                y   = SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[SELF(Actor)->direction].y * 2;
                 hit = Actor_FindInRange(x, y, 0);
                 if (hit != slot) {
                     g_Actors[hit].interaction_flags |= ACTOR_INTERACTION_PENDING;

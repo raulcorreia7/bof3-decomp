@@ -1,4 +1,4 @@
-"""Read ``git diff`` text: the lines a change adds and the paths it renames. Pure."""
+"""Read ``git diff`` text: the lines a change adds or removes and the paths it renames. Pure."""
 
 from __future__ import annotations
 
@@ -20,6 +20,13 @@ def added_lines(diff: str) -> Iterator[tuple[str, int, str]]:
             line += 1
         elif row.startswith(" "):
             line += 1
+
+
+def removed_lines(diff: str) -> Iterator[str]:
+    """Yield the text of each line a ``-U0`` diff removes."""
+    for row in diff.splitlines():
+        if row.startswith("-") and not row.startswith("---"):
+            yield row[1:]
 
 
 def renames(name_status: str) -> dict[str, str]:
