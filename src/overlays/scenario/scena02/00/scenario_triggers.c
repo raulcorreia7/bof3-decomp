@@ -520,8 +520,8 @@ MATCH void func_801FCD14(s32 variant){ACTOR_SEED_PARTY_SLOT(0, D_801FE26C, 6, va
 MATCH void func_801FCECC(s32 variant){ACTOR_SEED_PARTY_SLOT(0, D_801FE26C, 25, variant + 104)}
 
 /* func_801FD084 */
-MATCH void Scene_Scenario2DispatchActor(void* record) {
-    D_801FE304[((Actor*)record)->callback_index](record, &g_Scenario2Flags);
+MATCH void Scene_Scenario2DispatchActor(Actor* record) {
+    D_801FE304[record->callback_index](record, &g_Scenario2Flags);
 }
 
 MATCH void func_801FD0C4(void) {

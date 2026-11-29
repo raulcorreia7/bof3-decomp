@@ -14,7 +14,7 @@ void Scene_ResetEventState(void);
 /* func_801A7CAC */
 void Scene_UpdateEvent(void);
 /* func_801A86D4 */
-void Scene_DispatchObject(void* record);
+void Scene_DispatchObject(Actor* record);
 /* Scene_SetupParty */
 /* func_801BE1B0 */
 s32  Scene_SetupParty(u32 scene);

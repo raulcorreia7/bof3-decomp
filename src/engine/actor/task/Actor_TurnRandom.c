@@ -2,7 +2,7 @@
 
 /* func_801A2C10 */
 /* Turns the current actor to a random odd facing. */
-MATCH u8 Actor_TurnRandom(void* record) {
+MATCH u8 Actor_TurnRandom(Actor* record) {
     u8  value;
     s16 next;
 
@@ -10,7 +10,7 @@ MATCH u8 Actor_TurnRandom(void* record) {
     next  = (((s32 (*)(s32))rand)(0x80) & 0x7) | 0x1;
     if (value != next) {
         SELF(Actor)->direction = next;
-        FIELD(u8, record, 0x74u) |= 8;
+        record->interaction_flags |= 8;
     }
     return SELF(Actor)->direction;
 }
