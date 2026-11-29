@@ -156,7 +156,7 @@ MATCH void BMagic_PilferCloneRun(void) {
 }
 
 /* func_801EF394 */
-MATCH void BMagic_PilferCloneFinish(void) {
+MATCH void BMagic_PilferCloneMarkDamaged(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Battle_MarkDamaged(g_Battle.target_selector);
         BATTLE_ACTIVE_WORK->param.unk_0B -= 1;

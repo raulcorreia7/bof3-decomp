@@ -242,7 +242,7 @@ MATCH void Effect_End_801EFAD4(void) {
 #include "overlays/bmagic/shared/Effect_StepWhileTickUnderTwo.h"
 
 /* func_801EFBEC */
-MATCH void BMagic_ThundrStrikeFxStart(void) {
+MATCH void BMagic_ThundrStrikePlaceAtActor(void) {
     PartyMember* work;
 
     work                      = SELF(PartyMember);

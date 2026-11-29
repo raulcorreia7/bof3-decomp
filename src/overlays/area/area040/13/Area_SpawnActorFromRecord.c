@@ -1,7 +1,7 @@
 #include "area040_13.h"
 
 /* func_801F2C04 */
-MATCH s32 Area_PlaceObject(void) {
+MATCH s32 Area_SpawnActorFromRecord(void) {
     s16 slot;
 
     slot = SP_REF(s16, 0x0u) = Actor_FindFreeField();

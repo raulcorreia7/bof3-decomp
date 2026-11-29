@@ -11,7 +11,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 MATCH void func_801FD28C(s32 variant){ACTOR_SEED_PARTY_SLOT(0, D_801FE280, 6, variant + 112)}
 
 /* func_801FD444 */
-MATCH void Scene_Scenario1RunObject(void* record) {
+MATCH void Scene_Scenario1RunActorHandler(void* record) {
     D_801FE308[((Actor*)record)->callback_index](record, &D_80144E90);
 }
 

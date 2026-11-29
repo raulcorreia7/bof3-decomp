@@ -340,7 +340,7 @@ MATCH void BMagic_TornadoMoteRise(void) {
 }
 
 /* func_801F00DC */
-MATCH void BMagic_TornadoFxHold(void) {
+MATCH void BMagic_TornadoHold(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(unk_09, 1, 160);

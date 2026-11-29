@@ -14,7 +14,7 @@ MATCH void BMagic_FocusStart(void) {
     u16* src;
 
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
-    SELF(PartyMember)->unk_04       = BMagic_FocusKind();
+    SELF(PartyMember)->unk_04       = BMagic_FocusPickVariant();
     SELF(PartyMember)->param.unk_0B = 0;
     SELF(PartyMember)->header.mode += 1;
     slot = Battle_AllocEffect(1, 59);
@@ -53,7 +53,7 @@ MATCH void BMagic_FocusStart(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EEF3C */
-MATCH s32 BMagic_FocusKind(void) {
+MATCH s32 BMagic_FocusPickVariant(void) {
     switch (g_Battle.action_id) {
         case ABILITY_FOCUS:
         default:

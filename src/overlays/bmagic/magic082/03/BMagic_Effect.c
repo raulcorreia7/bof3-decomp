@@ -17,7 +17,7 @@ MATCH void BMagic_SteroidsStart(void) {
     actor                     = g_Battle.selected_actor;
     SELF(PartyMember)->facing = actor->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &actor->pos);
-    SELF(PartyMember)->unk_04       = BMagic_SteroidsKind();
+    SELF(PartyMember)->unk_04       = BMagic_SteroidsPickVariant();
     SELF(PartyMember)->param.unk_0B = 0;
     SELF(PartyMember)->unk_09       = 16;
     SELF(PartyMember)->header.mode += 1;
@@ -106,7 +106,7 @@ MATCH void BMagic_SteroidsFade(void) {
 #include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
 
 /* func_801EF3A0 */
-MATCH s32 BMagic_SteroidsKind(void) {
+MATCH s32 BMagic_SteroidsPickVariant(void) {
     s32 result;
 
     if (LOBU(g_Battle.action_type) == BATTLE_ACTION_ABILITY) {

@@ -13,7 +13,7 @@ BMagic_DispatchEffectMode = { addr = 0x801EF20C, type = "func", source = "Runs t
 BMagic_PilferCloneTask = { addr = 0x801EF250, type = "func", source = "Pilfer effect routine: clone task. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_SetDuration = { addr = 0x801EF2E0, type = "func", source = "Reloads the effect timer (byte 0x09) with the value func_800AFF98 returns and advances header.step (byte 0x02) in magic065 (Pilfer)." }
 BMagic_PilferCloneRun = { addr = 0x801EF328, type = "func", source = "Pilfer effect routine: clone run. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_PilferCloneFinish = { addr = 0x801EF394, type = "func", source = "Pilfer effect routine: clone finish. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_PilferCloneMarkDamaged = { addr = 0x801EF394, type = "func", source = "Pilfer effect routine: clone finish. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_End = { addr = 0x801EF408, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
 BMagic_SetTextItemName = { addr = 0x801EF428, type = "func", source = "Copies the name of an equipment item into a text variable." }
 g_BMagicEffectModeRoutines = { addr = 0x801EF510, source = "Handlers of magic065 (Pilfer), run by header.mode (byte 0x01)." }
