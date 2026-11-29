@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* closes every non-empty thread: each occupied thread is emptied and its OS
- * thread closed before a boot hand-over.
- */
+/* Closes every non-empty thread. */
 MATCH void SYS_ThreadStopAll(void) {
     Thread*          thread_end;
     volatile Thread* next_thread;

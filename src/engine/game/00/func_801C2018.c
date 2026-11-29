@@ -63,7 +63,6 @@ MATCH void func_801C2018(void) {
             } else {
                 bit_index += 1;
                 if (bit_index < 256) {
-                    /* Retry with the next selector. */
                     goto loop_7;
                 }
             }

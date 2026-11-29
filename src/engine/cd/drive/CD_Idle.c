@@ -1,6 +1,5 @@
 #include "engine/slus/slus.h"
 
-/* returns without observable side effects.
- */
+/* Returns without observable side effects. */
 MATCH void CD_Idle(void) {
 }

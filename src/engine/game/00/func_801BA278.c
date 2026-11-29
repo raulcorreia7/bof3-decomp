@@ -18,11 +18,11 @@ MATCH s32 func_801BA278(u8 cell0, u8 cell1, u8 cell2, u8 cell3, u8 cell4) {
     pos   = cells;
     end   = cells + 5;
 loop:
-    if (*pos == 0) /* a zero cell ends the scan */
+    if (*pos == 0)
         goto done;
     pos++;
     count++;
-    if ((s32)pos < (s32)end) /* still inside the five cells */
+    if ((s32)pos < (s32)end)
         goto loop;
 done:
 

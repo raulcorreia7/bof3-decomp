@@ -27,19 +27,19 @@ MATCH bool Game_BattleLoadPartyScripts(void) {
     slot          = 0;
     initial_count = g_Game.party_size;
     if (initial_count <= 0)
-        goto phase2; /* no active slot to update, stage the idle records */
+        goto phase2;
     count = initial_count;
     scan  = 0;
 scan_loop:
     if ((&D_80145E9B)[scan] != 0)
-        goto found; /* the scan found an active record */
+        goto found;
     slot++;
     scan += BATTLE_PARTY_STRIDE;
     if (slot < count)
-        goto scan_loop; /* the next record is still active */
+        goto scan_loop;
 found:
     if (slot >= g_Game.party_size)
-        goto phase2; /* no live record within the capacity */
+        goto phase2;
     if (g_Game.party_size == 0)
         return 0;
     slot = 0;

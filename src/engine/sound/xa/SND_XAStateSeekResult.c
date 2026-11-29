@@ -1,7 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* steps the pending dispatch timer, else arms the next mode.
- */
+/* Steps the pending dispatch timer, else arms the next mode. */
 
 MATCH void SND_XAStateSeekResult(void) {
     if (g_SndXASyncResult < 0) {

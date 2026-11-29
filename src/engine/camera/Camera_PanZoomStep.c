@@ -10,8 +10,7 @@ MATCH void Camera_PanZoomStep(void) {
     Camera_PanAngleStep();
     work                = SELF(Actor);
     pos                 = (g_AreaCameraOffsetZ << 16) + work->vel.y;
-    /* FAKE: volatile re-read keeps the direction load before the store.
-     */
+    /* FAKE: volatile re-read keeps the direction load before the store. */
     step                = FIELD(volatile s32, work, 0x10u);
     g_AreaCameraOffsetZ = (pos >> 16);
     if (step < 0) {

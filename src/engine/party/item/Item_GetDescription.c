@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* The description message id of a row. The category selects the item, weapon, armor, accessory or vital-item
- * table.
- */
+/* The description message id of a row. */
 MATCH s32 Item_GetDescription(s32 category, s32 item_id) {
     switch (category & BYTE_MASK) {
         case ITEM_CATEGORY_ITEM:

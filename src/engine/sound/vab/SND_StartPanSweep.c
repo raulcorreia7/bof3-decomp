@@ -1,7 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* starts a pan sweep on the voice from its pan to its target pan, then records the target as its pan.
- */
+/* Starts a pan sweep on the voice from its pan to its target pan, then records the target as its pan. */
 MATCH void SND_StartPanSweep(s32 voice) {
     u16 index;
 

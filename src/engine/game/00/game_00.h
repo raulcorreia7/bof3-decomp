@@ -2,9 +2,7 @@
 #define OVERLAY_ETC_GAME_00_H
 #define ENGINE_LOCAL_DECLS
 
-/* The etc/game/00 overlay's local declarations: the frontend state, the resource,
- * area and handler tables, and the prototypes its units share. Only this image
- * includes the file; the data tables are in data.h. */
+/* The etc/game/00 overlay's local declarations. */
 
 #define FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE
 #define FAKE_DECL_GAME_REQUEST_FLAGS_VOLATILE
@@ -53,22 +51,16 @@
 #define ENTITY_MAX             30
 #define GAME_WORK_AREA_PTR     (*(volatile Actor**)&g_CurrentActor)
 
-/* NOTE: retail reads the window style byte at 0x80144952 signed (`lb`) in UI_PanelRunTask and
- * UI_WindowDrawFrame and unsigned (`lbu`) in func_801999F8 and UI_WindowDrawOutline, so exports.h keeps u8 and only
- * the signed readers view it as s8. */
+/* NOTE: retail reads the window style byte at 0x80144952 signed (`lb`) in UI_PanelRunTask and UI_WindowDrawFrame and unsigned (`lbu`) in func_801999F8 and UI_WindowDrawOutline, so exports.h keeps u8 and only the signed readers view it as s8. */
 #define GAME_WINDOW_STYLE      (*(s8*)&g_WindowStyle)
 
-/* FAKE: the game images call Area_CellGetCode as s32(s16, s16) and truncate at the call; the area images pass
- * s32 coordinates untruncated, so one prototype cannot serve both (an s16 prototype changes 11 area images). */
+/* FAKE: the game images call Area_CellGetCode as s32(s16, s16) and truncate at the call; the area images pass s32 coordinates untruncated, so one prototype cannot serve both (an s16 prototype changes 11 area images). */
 #define AREA_CELL_CODE_S16     ((s32 (*)(s16, s16))Area_CellGetCode)
 #define GAME_TILE_RUN(index)   ((TileRuns*)g_AreaLoads[(index)])
 #define g_AreaLoads            ((void**)g_AreaLoads)
 #define g_RouteSpeedScale      ((u8*)g_RouteSpeedScale)
 
-/* Start an EMI stream slot and stage the palette advance. A bare statement
- * macro: the member declares `ent` and `ev`. Kept: tested as an inline, the
- * slot argument and the member's locals change the frame and register use; the
- * do/while form moves bytes. */
+/* Kept: tested as an inline, the slot argument and the member's locals change the frame and register use; the do/while form moves bytes. */
 #define GAME_START_STREAM_AND_STAGE_PALETTE(slot) \
     UI_ModeSet(2u);                               \
     if (WINDOW_EFFECT_BUSY()) {                   \
@@ -91,18 +83,12 @@
     g_GfxPalettePending = 1u;                     \
     *ent                = ev
 
-/* Run the scenario dispatch entry. A bare statement macro: the member declares
- * `saved` and `result`, runs its fallback when `result` is 0 and restores
- * g_Self. Kept: `entry` is a member name of the scenario handler record, so it
- * cannot be an argument without an indirect call; the do/while form moves
- * bytes. */
+/* Kept: `entry` is a member name of the scenario handler record, so it cannot be an argument without an indirect call; the do/while form moves bytes. */
 #define GAME_RUN_SCENARIO_ENTRY(entry)                                                         \
     saved  = g_Self;                                                                           \
     result = g_ScenarioHandlers[(s32)g_ScenarioState.scenario_id]->entry(handler_x, handler_y)
 
-/* Run the gated cell test and arm the work record on a hit. Kept: it returns
- * from the member and takes the flag value after a branch; tested as an inline,
- * the bytes move. */
+/* Kept: it returns from the member and takes the flag value after a branch; tested as an inline, the bytes move. */
 #define GAME_ARM_WORK_ON_CELL_HIT(code, new_step)                                                                                                     \
     if ((g_Game.flags & 0x400) == 0) {                                                                                                                \
         if ((Game_TestMapCells(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->voice_flags.scene_flag, code, 0) & BYTE_MASK) != 0) { \
@@ -115,9 +101,7 @@
     }                                                                                                                                                 \
     return 0;
 
-/* Test the map cells around a 16.16 point for the wanted code. Kept: the two
- * callee names differ per member and the body returns from the member; a callee
- * argument would be an indirect call. */
+/* Kept: the two callee names differ per member and the body returns from the member; a callee argument would be an indirect call. */
 #define GAME_TEST_MAP_CELLS(flagged_test, unflagged_test, pos_x, pos_y, flag, wanted_code, mask_cells) \
     do {                                                                                               \
         u8 value;                                                                                      \
@@ -216,8 +200,7 @@ ASSERT_OFFSET(TileRuns, runs, 0x2C);
 ASSERT_OFFSET(TileRuns, last_run, 0x31);
 ASSERT_SIZE(TileRuns, 0x34);
 
-/* The party leader's field action on an actor: a one-time random zenny find, flagged in the actor so
- * it pays once. The Alt table differs only in the reaction effect its roll starts. */
+/* The party leader's field action on an actor. */
 typedef enum AreaActionStep {
     AREA_ACTION_STEP_ROLL,
     AREA_ACTION_STEP_SMALL_FIND,
@@ -281,8 +264,7 @@ extern u16 D_1F80000E; /* 0x1F80000E */
 extern s8  D_800E4D40; /* 0x800E4D40 */
 extern s16 D_800E4D42; /* 0x800E4D42 */
 extern u8  D_80143BB1;
-/* A unit that must keep the read where it is written (Actor_SpawnFromDefRow) defines
- * FAKE_DECL_GAME_AREA_ID_VOLATILE before its first include. */
+/* A unit that must keep the read where it is written (Actor_SpawnFromDefRow) defines FAKE_DECL_GAME_AREA_ID_VOLATILE before its first include. */
 #ifdef FAKE_DECL_GAME_AREA_ID_VOLATILE
 extern volatile u16 g_GameAreaId;
 #endif
@@ -295,11 +277,7 @@ extern volatile u32      g_GameLastY; /* 0x80143F0C */
 extern s16               D_80143F16;  /* 0x80143F16; signed high halfword of the context bundle */
 extern s16               D_80143F1A;  /* 0x80143F1A */
 extern s16               D_80143F2A;  /* integer half of g_EncounterOriginY */
-/* Scene step byte, countdown halfword and the slot index cached in the
- * scratchpad byte at 0x1F800000. The read-modify-write sites go through a
- * pointer, which is the shape this target's exact siblings use; plain stores
- * keep the scalar spelling.
- */
+/* Scene step byte, countdown halfword and the slot index cached in the scratchpad byte at 0x1F800000. */
 extern u8                D_80143F49;
 extern volatile u8       D_80143F4A;
 extern volatile u8       D_80143F4B; /* 0x80143F4B */
@@ -345,8 +323,7 @@ extern u8                D_80146856;
 extern u8                D_80146893[]; /* 0x80146893 */
 extern u8                D_801468BE[]; /* 0x801468BE */
 extern u8                D_801468C2[]; /* 0x801468C2 */
-/* FAKE: column views of g_Actors for the spawn functions (+0x77 unk_77, +0x78 unk_78, +0x8C ext, +0x94 unk_94).
- * The member form shares one slot offset between the stores and shortens each function by 0x34 bytes. */
+/* FAKE: column views of g_Actors for the spawn functions (+0x77 unk_77, +0x78 unk_78, +0x8C ext, +0x94 unk_94). The member form shares one slot offset between the stores and shortens each function by 0x34 bytes. */
 extern u8                D_801468FF;
 extern u8                D_80146900[ENTITY_MAX][ACTOR_SIZE]; /* 0x80146900 */
 /* FAKE: column views of g_Actors for Actor_SpawnPartyFromRecord and Actor_SpawnFromDefRow, the only forms that match them. */
@@ -397,7 +374,6 @@ extern char              D_80195F90[];
 /* The format that prints an ability row's cost. */
 /* D_80195F98 */
 extern char              g_UIListAbilityRowFormat[]; /* 0x80195F98 */
-/* The format that prints the zenny reward. */
 /* D_80195FBC */
 extern char              g_GameRewardZennyFormat[]; /* 0x80195FBC */
 /* D_80195FEC */
@@ -619,8 +595,7 @@ s32     func_801A1C5C(s32 x, s32 y, s32 route, s32 unused);
 s32     func_801A1ED8(s32 x, s32 y, s32 route, s32 unused);
 s32     func_801A21EC(s32 x, s32 y);
 s32     func_801A223C(s32 x, s32 y);
-/* Kept (): retail callers load $a0 in the jal delay slot (`addiu a0,s0,116`) and the callee never reads it; with (void)
- * that instruction is dropped (Area_SetXFixed) or the frame shrinks by 8 bytes (Actor_RunRoute). */
+/* Kept (): retail callers load $a0 in the jal delay slot (`addiu a0,s0,116`) and the callee never reads it; with (void) that instruction is dropped (Area_SetXFixed) or the frame shrinks by 8 bytes (Actor_RunRoute). */
 void    func_801A27C4(Actor* entity);
 void    func_801A2AE4(Actor* entity, u8 route_flag);
 void    func_801A3080(Actor* actor, u8 facing);
@@ -1136,8 +1111,6 @@ void  func_801F95D4(void);
 void  func_801F986C(void);
 void  func_801F9DBC(void);
 
-/* Run the overlay map-load handshake: wait for the loader, switch the window
- * to mode 3, drain the effect loop and run the world/front update slice. */
 static inline void GameRunMapLoadHandshake(void) {
     SYS_ThreadWait(1U);
     SYS_ThreadWait(1U);
@@ -1159,7 +1132,7 @@ static inline void GameRunMapLoadHandshake(void) {
     Area_RunFrame();
 }
 
-/* Adds step moves to the actor's move counter when bit 0 of g_EncounterSteps changed since the last actor update; with bit 1 set it sets the move timer while the counter is not 0. */
+/* Adds step moves to the actor's move counter when bit 0 of g_EncounterSteps changed since the last actor update. */
 static inline s32 Game_AddStepByFlag(s32 step, Actor* actor, s32 value_b, u8 flag_bits) {
     s32 bit0;
     s32 flags;

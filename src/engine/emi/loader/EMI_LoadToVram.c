@@ -1,9 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* on the first call resets the strip and unpacks its kind, row and entry count from g_EmiLoadArg; every call
- * marks the g_EmiRingSlot entry ready in g_EmiRingStates, writes the slot's dispatch word into the ring entry
- * table at g_EmiStep + 76, advances g_EmiVramStep (wrapping to 0 and advancing g_EmiVramRow at
- * g_EmiVramEntryCount) and counts the step at g_EmiStep. */
+/* On the first call resets the strip and unpacks its kind, row and entry count from g_EmiLoadArg. */
 MATCH void EMI_LoadToVram(void) {
     u32* loader_step;
     u32* dispatches;

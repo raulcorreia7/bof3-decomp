@@ -11,7 +11,6 @@ MATCH void func_8019C794(void) {
     work->pos.y.fixed += work->vel.y;
     if (SELF(Actor)->unk_0A == 0 || AREA_MAP_GRID_ROW(COORD_INT(SELF(Actor)->pos.y))[COORD_INT(SELF(Actor)->pos.x)] == 0) {
         code = 0x4E;
-        /* Both reports share one call block. */
         goto report;
     }
     if (func_8019CAB4() != 0) {

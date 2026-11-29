@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* loads and transfers control to LOGO.EXE, then restores the boot
- * rendering path after the loaded executable returns.
- */
+/* Loads and transfers control to LOGO.EXE, then restores the boot rendering path after the loaded executable returns. */
 MATCH void SYS_StartLogo(void) {
     u_long* ordering_table;
     u_long* text_addr;

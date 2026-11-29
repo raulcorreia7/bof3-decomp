@@ -1,9 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* arms the scratch task for a panel record: marks it in use and ready with its reset flag set and
- * full scale, links the panel as its range record, takes its step list from the panel's +4 word,
- * clears two angle words and seeds the third from g_ActorFacingAngles by the facing direction.
- */
+/* Arms the scratch task for a panel record. */
 /* func_8015AC8C */
 MATCH void SYS_InitScratchpad(u8* panel) {
     Actor* work;

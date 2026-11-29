@@ -1,7 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* Sets SCENARIO_STATE_SCRIPT_ACTIVE and bit 8 of g_Game.flags. Declared int with no value returned: callers
- * keep v0 for the unused result, so their constants after the call land in v1 (scena03 func_801FC6C4). */
+/* Declared int with no value returned: callers keep v0 for the unused result, so their constants after the call land in v1 (scena03 func_801FC6C4). */
 MATCH s32 Game_SetScriptActive(void) {
     u8* p = &g_ScenarioState.flags_01;
     (*p) |= SCENARIO_STATE_SCRIPT_ACTIVE;

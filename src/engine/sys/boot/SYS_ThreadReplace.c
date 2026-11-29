@@ -1,9 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* re-arms the current thread with the entry `entry`: the thread is marked
- * open with that entry point, its OS thread is closed inside the scheduler
- * critical section, and the scheduler is forced to switch away from it.
- */
+/* Re-arms the current thread with the entry `entry`: the thread is marked open with that entry point. */
 MATCH void SYS_ThreadReplace(Callback entry) {
     g_SysCurrentThread->state = SYS_THREAD_OPEN;
     g_SysCurrentThread->entry = entry;

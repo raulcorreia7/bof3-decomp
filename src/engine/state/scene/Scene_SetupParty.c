@@ -4,7 +4,6 @@
 #define SP_SLOTS  ((u8*)&D_1F800004)
 #define SP_TAKEN  ((u8*)&D_1F800008)
 
-/* Apply a scene's party setup: check or reorder the members, then lock the scroll or start its route. */
 MATCH s32 Scene_SetupParty(u32 scene) {
     u8** lists;
     u8*  ids;

@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* copies the base block over the live block, refreshes derived
- * state, then retunes per-slot values against the matching table entry.
- */
+/* Copies the base block over the live block, refreshes derived state, then retunes per-slot values against the matching table entry. */
 MATCH void Char_RebuildStats(Character* record) {
     s32 prod;
     s32 quot;
@@ -11,7 +9,6 @@ MATCH void Char_RebuildStats(Character* record) {
     u8  index;
     u8* entry;
 
-    /* @source: wiki:data/records */
     record->stats = record->base;
 
     Char_ApplyWeapon((u8*)record);

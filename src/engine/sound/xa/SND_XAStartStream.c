@@ -1,9 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* resets the loader request block for the given position, latches
- * the request, runs the entry lookup, converts the target LBA, and installs
- * the CD sync callback.
- */
+/* Resets the loader request block for the given position. */
 MATCH void SND_XAStartStream(s32 key, s32 unused) {
     s16* req;
 

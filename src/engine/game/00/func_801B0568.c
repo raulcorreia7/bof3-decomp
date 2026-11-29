@@ -69,7 +69,7 @@ MATCH void func_801B0568(void) {
             if ((Area_GetActorFacingStepX() << 0x18) != 0) {
                 g_Game.current->u.field.mode.value = 0;
                 Actor_RequestRoute(SELF(Actor)->direction);
-                goto block_35; /* shares the state-1 tail */
+                goto block_35;
             }
             SELF(Actor)->param.unk_0B = 0;
             func_801B0C88();

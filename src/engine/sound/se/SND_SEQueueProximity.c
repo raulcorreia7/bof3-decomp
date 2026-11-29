@@ -1,7 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* One band: the marked_id fires when the work record's x and y both lie within `radius` of the target point
- * (g_AreaTargetCellX, g_AreaTargetCellY); `table` is the marked_id table the band stores. */
+/* One band: the marked_id fires when the work record's x and y both lie within `radius` of the target point (g_AreaTargetCellX, g_AreaTargetCellY). */
 #define SND_PROXIMITY_BAND(radius, table)              \
     work   = g_Self;                                   \
     x      = COORD_INT(work->pos.x);                   \
@@ -24,10 +23,7 @@
         }                                              \
     }
 
-/* raises the proximity marked_id selected by the active work area's
- * distance from the target point, testing the six nested radii from widest to
- * tightest and only the first matching band fires.
- */
+/* Raises the proximity marked_id selected by the active work area's distance from the target point. */
 MATCH void SND_SEQueueProximity(s32 se_id) {
     Actor* work;
     /* FAKE: the axis value stays in a0 across both range tests. */

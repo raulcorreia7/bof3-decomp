@@ -12,8 +12,7 @@ MATCH void SND_XAResolveStream(s32 stream_id) {
     /* FAKE: bound stays in v1. */
     FAKE_REG(s32, bound, "v1");
     s32 second_offset;
-    /* FAKE: address-taken 8-byte local reserves retail's unused frame slot;
-     * the pointer itself is never dereferenced. */
+    /* FAKE: address-taken 8-byte local reserves retail's unused frame slot; the pointer itself is never dereferenced. */
     u8  buffer[8];
     u8* buffer_ptr;
     /* FAKE: extra stays in a1. */

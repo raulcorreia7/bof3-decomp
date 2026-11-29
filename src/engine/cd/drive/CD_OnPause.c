@@ -1,7 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* selects the CD-read dispatch mode from the latched sync status.
- */
+/* Selects the CD-read dispatch mode from the latched sync status. */
 MATCH void CD_OnPause(void) {
     if (g_EmiStream.cd_sync_status < 0) {
         g_EmiStream.cd_state = CD_STATE_PAUSE;

@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* dispatches an SE's bank and record, updates interpolated channel
- * values, and keys the requested SPU voices.
- */
+/* Dispatches an SE's bank and record, updates interpolated channel values, and keys the requested SPU voices. */
 MATCH void SND_SEPlay(u16 se_id) {
     s32 scaled;
     s32 next;
@@ -122,7 +120,7 @@ MATCH void SND_SEPlay(u16 se_id) {
             goto queue_standard23;
         }
         if (g_SndSELastRetrigger > g_SndSERetrigger) {
-            goto queue_array_guard; /* once per active SE */
+            goto queue_array_guard;
         }
         switch (g_SndSELayers) {
             case 3:
@@ -162,7 +160,7 @@ queue_special0:
     if (g_SndSEUseVolume == 0x80) {
         SsUtSetDetVVol(g_SndSELayer0KeyedVoice, g_SndSEVolumeR, g_SndSEVolumeR);
     }
-    goto queue_update; /* shared active-SE update */
+    goto queue_update;
 
 queue_array_guard:
     if (g_SndVoiceStatus[g_SndSELastVoice] != 0) {

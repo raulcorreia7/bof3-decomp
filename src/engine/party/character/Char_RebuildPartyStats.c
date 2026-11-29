@@ -7,8 +7,7 @@ MATCH void Char_RebuildPartyStats(void) {
     s32        dst_off;
     Character* src_base;
     u8*        dst_base;
-    /* FAKE: address-taken 8-byte local reserves retail's unused frame slot;
-     * the pointer itself is never dereferenced. */
+    /* FAKE: address-taken 8-byte local reserves retail's unused frame slot; the pointer itself is never dereferenced. */
     u8         buffer[8];
     u8*        buffer_ptr;
 

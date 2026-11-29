@@ -1,9 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* Once per frame while an archive streams: runs the handler of each sector parked in the ring, marks the
- * archive ready when the ring is empty after the pause, and restarts a read that made no progress for
- * EMI_STREAM_TIMEOUT_FRAMES frames.
- */
+/* Once per frame while an archive streams. */
 MATCH void EMI_UpdateStream(void) {
     EmiRingSteps callbacks;
     volatile u8* head;
@@ -18,8 +15,7 @@ MATCH void EMI_UpdateStream(void) {
         g_EmiStreamState = 0;
         EMI_ArchiveStart();
     }
-    /* FAKE: the scheduler sinks the zeroing past the call; hold it in the
-     * call's delay slot, where retail keeps the move. */
+    /* FAKE: the scheduler sinks the zeroing past the call; hold it in the call's delay slot, where retail keeps the move. */
     do {
         count = 0;
     } while (0);

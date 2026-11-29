@@ -1,10 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* prepares the frontend: clears the game state, reloads the palette stage,
- * publishes the area bank pointers, streams FIRST.EMI and registers the
- * GAME.EMI starter. It resets the graphics and sound pipeline for the overlay
- * start, clearing the work buffer.
- */
+/* Prepares the frontend: clears the game state, reloads the palette stage, publishes the area bank pointers, streams FIRST.EMI and registers the GAME.EMI starter. */
 MATCH void SYS_StartFrontend(void) {
     u16*       dst;
     const u16* src;
@@ -53,8 +49,7 @@ MATCH void SYS_StartFrontend(void) {
     g_AreaDrawMode          = GFX_LAYER_FIELD_SCENE;
     g_Scripts               = AREA_SCRIPT_TABLE;
     g_SceneActorDefs        = MEM_PTR(u8, (SCENE_TABLE_BASE + 4));
-    /* The frame that shows first is cleared first, then the other; each
-     * triple keeps the retail field order. */
+    /* The frame that shows first is cleared first, then the other; each triple keeps the retail field order. */
     g_GfxBuffers[1].draw.b0 = 0;
     g_GfxBuffers[1].draw.g0 = 0;
     g_GfxBuffers[1].draw.r0 = 0;

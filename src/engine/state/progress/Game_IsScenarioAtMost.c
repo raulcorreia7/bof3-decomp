@@ -1,7 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* returns 1 when g_SceneRecord.ubyte is at most the first byte of the record at cursor.
- */
+/* Returns 1 when g_SceneRecord.ubyte is at most the first byte of the record at cursor. */
 MATCH s32 Game_IsScenarioAtMost(u8** cursor) {
     u32 result;
 

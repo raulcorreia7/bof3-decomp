@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* resets EMI transfer counters, converts the current LBA to CdlLOC,
- * and arms the next loader phase.
- */
+/* Resets EMI transfer counters, converts the current LBA to CdlLOC, and arms the next loader phase. */
 MATCH void EMI_ArchiveStart(void) {
     volatile u8* read_progress;
     s8           state;

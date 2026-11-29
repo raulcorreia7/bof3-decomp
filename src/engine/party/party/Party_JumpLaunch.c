@@ -3,7 +3,7 @@
 /* func_801B744C */
 /* Sets the jump velocity and gravity and plays the jump sound. */
 MATCH void Party_JumpLaunch(void) {
-    u8 rate; /* the g_RouteSpeedScale entry func_801BC4D0 calls the rate */
+    u8 rate;
 
     if (Script_AnimStepOnce() & BYTE_MASK) {
         rate                 = g_RouteSpeedScale[g_Game.current->u.field.counter.unsigned_value];

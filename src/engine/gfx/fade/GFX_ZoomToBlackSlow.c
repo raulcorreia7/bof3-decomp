@@ -1,9 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* advances both coordinate words of the shared target and counts its
- * distance cell down while the step reports incomplete; then releases the
- * thread.
- */
+/* Advances both coordinate words of the shared target and counts its distance cell down while the step reports incomplete; then releases the thread. */
 /* func_8014EF80 */
 MATCH void GFX_ZoomToBlackSlow(void) {
     s32  flag;

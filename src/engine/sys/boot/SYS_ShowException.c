@@ -1,9 +1,7 @@
 #include "engine/slus/slus.h"
 #include "common/copy.h"
 
-/* displays the boot exception register dump and loops forever
- * updating the double-buffered debug screen.
- */
+/* Displays the boot exception register dump and loops forever updating the double-buffered debug screen. */
 MATCH void SYS_ShowException(void) {
     u32*         exception_frame;
     Cpy16*       src;

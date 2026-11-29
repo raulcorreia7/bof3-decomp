@@ -1,7 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* returns 1 when the first byte of the record at cursor equals g_ScenarioState.state_04.
- */
+/* Returns 1 when the first byte of the record at cursor equals g_ScenarioState.state_04. */
 /* func_8015B6A8 */
 /* Script condition: the record byte equals the scenario state byte. */
 MATCH s32 Game_IsScenarioStateEqual(u8** cursor) {

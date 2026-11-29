@@ -1,8 +1,5 @@
 #include "engine/slus/slus.h"
 
-/* runs the update script selected by the character's master: each entry is an
- * (opcode, operand) pair applied to one counter slot, MASTER_MOD_END ends it.
- */
 MATCH void Char_ApplyMaster(Character* character) {
     u8* pc;
     u8* val;

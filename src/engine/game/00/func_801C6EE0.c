@@ -22,16 +22,16 @@ MATCH bool func_801C6EE0(s32 entry_count, s32 pos_x, s32 pos_y, s32 reach) {
                 return 0;
             }
             fields += 0xC;
-            goto block_6; /* entry handled, step the counter */
+            goto block_6;
         }
         fields += 0xC;
     block_6:
         index += 1;
         entry++;
         if ((index & BYTE_MASK) >= (u32)(count & BYTE_MASK)) {
-            goto block_7; /* walked every requested entry */
+            goto block_7;
         }
-        goto loop_2; /* next entry */
+        goto loop_2;
     }
 block_7:
     return 1;

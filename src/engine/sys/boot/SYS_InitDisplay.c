@@ -1,8 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* initializes both display/draw environment pairs used by the
- * boot-side double buffer.
- */
+/* Initializes both display/draw environment pairs used by the boot-side double buffer. */
 MATCH void SYS_InitDisplay(void) {
     DRAWENV* draw;
 

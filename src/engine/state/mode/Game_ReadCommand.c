@@ -26,7 +26,7 @@ loop:
         }
         index++;
         if ((index & BYTE_MASK) < 0xCU) {
-            goto loop; /* read the next command */
+            goto loop;
         }
     }
     return count & BYTE_MASK;

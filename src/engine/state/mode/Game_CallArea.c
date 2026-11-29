@@ -14,7 +14,7 @@ loop_1:
         count += 1;
         offset += 8;
         if (count < 28) {
-            goto loop_1; /* try the next dispatch entry */
+            goto loop_1;
         }
     }
     if (count == 28) {

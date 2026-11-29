@@ -1,8 +1,6 @@
 #include "game_00.h"
 
-/* Scratch byte 0: nonzero while the current route probe is active. The retail
- * code materializes this symbol address in each branch, so FAKE_VOLATILE keeps the
- * pointer expression rather than a cached direct access. */
+/* Scratch byte 0: nonzero while the current route probe is active. */
 
 MATCH bool func_801B8D18(void) {
     s16 value;

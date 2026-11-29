@@ -30,7 +30,6 @@ loop_top:
         (Area_CellTestCorners(pos_x, pos_y, SELF(Actor)->voice_flags.scene_flag, 0xD0, 0) & BYTE_MASK) == 0u) {
         count++;
         if (count < 8) {
-            /* Retry the probe from the next direction. */
             goto loop_top;
         }
         found   = 1;

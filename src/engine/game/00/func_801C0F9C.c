@@ -1,7 +1,6 @@
 #include "game_00.h"
 
-/* Slot-selection cursor D_80146262, its capacity g_Game.party_size, the per-slot
- * active bits g_Game.flags and the selection flag D_80146260. */
+/* Slot-selection cursor D_80146262, its capacity g_Game.party_size, the per-slot active bits g_Game.flags and the selection flag D_80146260. */
 
 MATCH s32 func_801C0F9C(u8 source_row) {
     s32 i;
