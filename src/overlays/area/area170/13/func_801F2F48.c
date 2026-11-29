@@ -1,6 +1,6 @@
 #include "area170_13.h"
 
 MATCH void func_801F2F48(void) {
-    func_801F3994();
+    Area_HeShellsSetMap();
     SELF(Actor)->header.mode++;
 }
