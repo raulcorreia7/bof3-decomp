@@ -13,11 +13,12 @@ two targets is two unrelated functions. Progress: [live status](https://raulcorr
 
 ## Requirements
 
-Linux x86_64; on Windows use WSL2. You need `git`, `curl`, `tar`, `unzip`, `7z`, Python 3.12 or
-later, [`uv`](https://docs.astral.sh/uv/), Rust with a C compiler, Meson 1.3 or later, Ninja,
-`clang-format` 23.1.5 and [`dprint`](https://dprint.dev/) 0.64.3. `tools/setup.sh` downloads GCC
-2.7.2 PSX, maspsx, MIPS binutils and PsyQ 3.7 and checks each by SHA-256. Versions and install
-commands: [toolchain: host tools](docs/toolchain.md#host-tools).
+Linux x86_64; on Windows use WSL2. Install `git`, `curl`, `tar`, `unzip`, `7z`, Python 3.12 or
+later, [`uv`](https://docs.astral.sh/uv/), Rust with a C compiler and, for `format`,
+[`dprint`](https://dprint.dev/) 0.64.3. `tools/setup.sh --check` lists what is missing. The script
+downloads GCC 2.7.2 PSX, maspsx, MIPS binutils and PsyQ 3.7 (each checked by SHA-256) and installs
+Meson, Ninja, clang-format and Ruff, pinned by `uv.lock`, into `.venv`
+([host tools](docs/toolchain.md#host-tools)).
 
 The disc is a dump of the US release, serial `SLUS-00422`: a CUE sheet and two BIN tracks in
 `inputs/external/` ([sizes and hashes](inputs/README.md)). Without a disc you can edit code and docs
@@ -26,11 +27,13 @@ and run the disc-free checks ([without a disc](docs/toolchain.md#without-a-disc)
 ## Commands
 
 ```sh
-tools/setup.sh --dev                   # .venv, toolchain and disc extraction; --matching adds the matching tools
-meson setup build/meson                # the build graph; run again after a header or marker change
+tools/setup.sh --dev                   # toolchain, .venv, disc extraction and `meson setup build/meson`; --matching adds the matching tools
+export PATH="$PWD/.venv/bin:$PATH"     # the pinned Meson, Ninja and clang-format
 meson compile -C build/meson           # every image to build/meson/<image>.bin
 meson compile -C build/meson check     # 428 images against the retail SHA-1; pre-push without a disc
 ```
+
+Run `meson setup --reconfigure build/meson` again after a header or marker change.
 
 The repository holds no disc image, executable, audio or other game media and no SDK object. Setup
 keeps everything under `build/`, `inputs/` and `toolchains/`, which Git ignores; never commit or
