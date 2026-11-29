@@ -15,7 +15,7 @@ Callback g_ShopCommandsStepRoutines[SHOP_PANEL2_STATE_COUNT] = {
 
 Callback g_ShopZennyStepRoutines[SHOP_PANEL1_STATE_COUNT] = {
     Menu_IdleStep,
-    func_801E2B14,
+    Shop_ZennyStep1,
     Menu_AdvancePanelY_801E2B54,
 };
 
@@ -24,22 +24,22 @@ u16 D_801E5DD8[2] = { 0x0070, 0x0000 };
 Callback g_ShopEquipStatStepRoutines[SHOP_PANEL5_STATE_COUNT] = {
     Menu_IdleStep,
     Menu_RetreatPanelX_801E2C9C,
-    func_801E2CDC,
-    func_801E2D1C,
-    func_801E2D5C,
+    UI_PanelSlideRight_801E2CDC,
+    Shop_EquipStatStep3,
+    Shop_EquipStatStep4,
 };
 
 Callback g_ShopEquipmentStepRoutines[SHOP_PANEL6_STATE_COUNT] = {
     Menu_IdleStep,
     Menu_RetreatPanelX,
-    func_801E2E70,
+    UI_PanelSlideRight_801E2E70,
 };
 
 Callback g_ShopItemsStepRoutines[SHOP_PANEL7_STATE_COUNT] = {
     Menu_IdleStep,
     UI_PanelSlideOutOption_801E31C4,
-    func_801E3204,
-    func_801E3244,
+    UI_PanelSlideLeft_801E3204,
+    UI_PanelSlideLeft_801E3244,
 };
 
 u8 D_801E5E0C[0x10] = {
@@ -55,7 +55,7 @@ u8 D_801E5E1C[0x10] = {
 Callback g_ShopInventoryStepRoutines[SHOP_PANEL9_STATE_COUNT] = {
     Menu_IdleStep,
     UI_PanelSlideOutOption_801E3774,
-    func_801E37B4,
+    UI_PanelSlideLeft_801E37B4,
 };
 
 u8 D_801E5E38[0x10] = {
@@ -66,23 +66,23 @@ u8 D_801E5E38[0x10] = {
 Callback g_ShopPanel11StepRoutines[SHOP_PANEL11_STATE_COUNT] = {
     Menu_IdleStep,
     UI_PanelSlideOutOption_801E3BF8,
-    func_801E3C38,
-    func_801E3C78,
-    func_801E3CB8,
+    UI_PanelSlideLeft_801E3C38,
+    UI_PanelSlideRight_801E3C78,
+    UI_PanelSlideLeft,
 };
 
 Callback g_ShopPanel12StepRoutines[SHOP_PANEL12_STATE_COUNT] = {
     Menu_IdleStep,
     UI_PanelSlideOutOption_801E3D4C,
-    func_801E3D8C,
-    func_801E3DCC,
-    func_801E3E0C,
+    UI_PanelSlideLeft_801E3D8C,
+    UI_PanelSlideLeft_801E3DCC,
+    UI_PanelSlideRight_801E3E0C,
 };
 
 Callback g_ShopCharacterStepRoutines[SHOP_PANEL13_STATE_COUNT] = {
     Menu_IdleStep,
     Menu_RetreatPanelX_801E3EB4,
-    func_801E3EF4,
+    UI_PanelSlideRight_801E3EF4,
 };
 
 u8 D_801E5E7C[0x24] = {
@@ -127,27 +127,27 @@ static struct {
 
 Callback g_ShopPanel15StepRoutines[SHOP_PANEL15_STATE_COUNT] = {
     Menu_IdleStep,
-    func_801E4278,
-    func_801E42B8,
-    func_801E42F8,
+    Shop_Panel15Step1,
+    UI_PanelSlideRight_801E42B8,
+    UI_PanelSlideLeft_801E42F8,
 };
 
 Callback g_ShopPanel16StepRoutines[SHOP_PANEL16_STATE_COUNT] = {
     Menu_IdleStep,
     UI_PanelSlideOutOption_801E438C,
-    func_801E43CC,
+    UI_PanelSlideLeft_801E43CC,
 };
 
 Callback g_ShopPanel17StepRoutines[SHOP_PANEL17_STATE_COUNT] = {
     Menu_IdleStep,
-    func_801E4460,
-    func_801E44A0,
+    UI_PanelSlideDown_801E4460,
+    Shop_Panel17Step2,
 };
 
 Callback g_ShopPanel18StepRoutines[SHOP_PANEL18_STATE_COUNT] = {
     Menu_IdleStep,
     UI_PanelSlideOutOption_801E4540,
-    func_801E4580,
+    UI_PanelSlideLeft_801E4580,
 };
 
 u32 D_801E5F48[3] = {

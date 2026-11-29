@@ -1,24 +1,24 @@
 #include "shop_00.h"
 
 Callback g_InnStepRoutines[INN_STEP_COUNT] = {
-    func_801D39F8, Menu_RunInnMenu, Menu_RunInnRest, SAVE_DispatchState, func_801D60B0,
+    Menu_InnStep0, Menu_RunInnMenu, Menu_RunInnRest, SAVE_DispatchState, Menu_InnStep4,
 };
 
 Callback g_InnMenuStepRoutines[INN_MENU_STATE_COUNT] = {
-    func_801D3AE4, func_801D3B98, func_801D3C9C, func_801D3D84, func_801D3FD4, func_801D408C,
+    Menu_InnMenuStep0, Menu_InnMenuStep1, Menu_InnMenuStep2, Menu_InnMenuStep3, Menu_InnMenuStep4, Menu_InnMenuStep5,
 };
 
 Callback g_InnRestStepRoutines[INN_REST_STATE_COUNT] = {
-    func_801D41EC, func_801D430C, func_801D43A4, func_801D43F0, func_801D446C, func_801D456C, func_801D4614,
+    Menu_InnRestStep0, Menu_InnRestStep1, Menu_InnRestStep2, Menu_InnRestStep3, Menu_InnRestStep4, Menu_InnRestStep5, Menu_InnRestStep6,
 };
 
 Callback g_SaveStepRoutines[SAVE_STATE_COUNT] = {
-    func_801D46E0, func_801D472C, func_801D47AC, func_801D4970, func_801D4A3C, func_801D4BBC, func_801D4CF0, func_801D4DB4, func_801D4E74, func_801D50C0, func_801D51B8,
-    func_801D5390, func_801D543C, func_801D5790, func_801D5894, func_801D5AD0, func_801D5BB0, func_801D5CB0, func_801D5D98, func_801D5E88, func_801D6018,
+    Menu_SaveStep0,  Menu_SaveStep1,  Menu_SaveStep2,  Menu_SaveStep3,  Menu_SaveStep4,  Menu_SaveStep5,  Menu_SaveStep6,  Menu_SaveStep7,  Menu_SaveStep8,  Menu_SaveStep9,  Menu_SaveStep10,
+    Menu_SaveStep11, Menu_SaveStep12, Menu_SaveStep13, Menu_SaveStep14, Menu_SaveStep15, Menu_SaveStep16, Menu_SaveStep17, Menu_SaveStep18, Menu_SaveStep19, Menu_SaveStep20,
 };
 
 Callback g_ShopStep10StepRoutines[SHOP_STEP10_COUNT] = {
-    func_801D61C0, func_801D62DC, func_801D65A0, func_801D65EC, func_801D6668, func_801D66AC, func_801D66C8,
+    Shop_Step10Step0, Shop_Step10Step1, Shop_Step10Step2, Shop_Step10Step3, Shop_Step10Step4, Shop_Step10Step5, Shop_Step10Step6,
 };
 
 s32 D_801E537C[1] = {0x003D0000};

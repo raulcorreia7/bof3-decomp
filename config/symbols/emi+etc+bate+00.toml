@@ -17,9 +17,12 @@ g_SaveSlotTimeColon = { addr = 0x801D0D90, source = "Colon glyphs between the ho
 g_SaveCardPortLabelFirst = { addr = 0x801D0D94, source = "Label of memory card port 1 in the port tabs." }
 g_SaveCardPortLabelSecond = { addr = 0x801D0D98, source = "Label of memory card port 2 in the port tabs." }
 func_801D0D9C = { addr = 0x801D0D9C, type = "func", source = "Entry of the Bate menu: dispatches on the menu step byte (g_MenuStep.step) through g_MenuBateStepRoutines." }
+Menu_BateStep0 = { addr = 0x801D0DD8, type = "func", source = "Step 0 of g_MenuBateStepRoutines, referenced nowhere else; its role is the index" }
 Menu_ResetPanels = { addr = 0x801D0E04, type = "func", source = "resets menu panel tasks and advances the game entry substate" }
+Menu_RunBateStep2 = { addr = 0x801D0E38, type = "func", source = "step 2 of g_MenuBateStepRoutines: runs the g_MenuBateStep2StepRoutines step the sub-step byte selects" }
 Menu_StartFadeIn = { addr = 0x801D0EB0, type = "func", source = "sets fast fade-in mode and advances the menu step state" }
 Menu_ApplyEquipment = { addr = 0x801D1E8C, type = "func", source = "Applies the equipment menu's trial set to g_Characters[7]: for each slot whose chosen item changed it removes the new item from the inventory, returns the old one and stores the new one, then rebuilds the record's stats." }
+Menu_RunBateStep3 = { addr = 0x801D2070, type = "func", source = "step 3 of g_MenuBateStepRoutines: runs the g_MenuBateStep3StepRoutines step the sub-step byte selects" }
 Menu_StartFadeIn_801D20E8 = { addr = 0x801D20E8, type = "func", source = "same body as emi/etc/bate/00@0x801D0EB0 Menu_StartFadeIn" }
 Menu_DrawCharacterWindow = { addr = 0x801D27C4, type = "func", source = "Draws the window of one party member of the Bate menu from g_Characters: portrait, name, level, poison and confusion labels, HP and AP values and the experience bar." }
 Menu_DrawStatPanel = { addr = 0x801D2C2C, type = "func", source = "Draws the stat panel of party member palette_index at panel_x, panel_y: the power, defense, intelligence and agility labels with their u16 values from the character record, the status text when the status byte is not GAME_NONE, and the panel border sprite runs." }

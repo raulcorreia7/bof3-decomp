@@ -7,20 +7,20 @@ u8 D_801E5BC8[0x24] = {
     0xA9, 0x00, 0x01, 0x00,
 };
 
-Callback g_PartySwapStepRoutines[PARTY_SWAP_STEP_COUNT] = {func_801DE1C4, func_801DE45C, Menu_PickPartyMember, func_801DE850};
+Callback g_PartySwapStepRoutines[PARTY_SWAP_STEP_COUNT] = {Menu_RunPartySwapSub0, Menu_PartySwapStep1, Menu_PickPartyMember, Menu_RunPartySwapSub3};
 
-Callback g_PartySwapSub0StepRoutines[PARTY_SWAP_SUB0_COUNT] = {func_801DE200, Menu_StartFadeIn, func_801DE40C};
+Callback g_PartySwapSub0StepRoutines[PARTY_SWAP_SUB0_COUNT] = {Menu_PartySwapSub0Step0, Menu_StartFadeIn, Menu_PartySwapSub0Step2};
 
-Callback g_PartySwapSub3StepRoutines[PARTY_SWAP_SUB3_COUNT] = {func_801DE88C, func_801DE8E8, func_801DE944, func_801DEE20};
+Callback g_PartySwapSub3StepRoutines[PARTY_SWAP_SUB3_COUNT] = {Menu_PartySwapSub3Step0, Menu_PartySwapSub3Step1, Menu_PartySwapSub3Step2, Menu_PartySwapSub3Step3};
 
-/* Where the party stands on the boat after the Black Ship, one position per party slot; read by func_801DE944. */
+/* Where the party stands on the boat after the Black Ship, one position per party slot; read by Menu_PartySwapSub3Step2. */
 BoatPartyPos g_ShopBoatPartyPositions[PARTY_SLOT_COUNT] = {
     {0x00328000, 0x002C0000, 0x01800000, 0},
     {0x00348000, 0x002B0000, 0x01800000, 0},
     {0x00348000, 0x002D0000, 0x01800000, 0},
 };
 
-/* The step each facing walks, by Facing; read by func_801DE944. */
+/* The step each facing walks, by Facing; read by Menu_PartySwapSub3Step2. */
 Pos2 g_ShopFacingSteps[8] = {
     {1, 1}, {0, 1}, {-1, 1}, {-1, 0}, {-1, -1}, {0, -1}, {1, -1}, {1, 0},
 };
@@ -49,11 +49,11 @@ u8 D_801E5CCC[12] = {0x01, 0x00, 0x29, 0x01, 0x02, 0x2E, 0x00, 0x00, 0xFF, 0x00,
 u8 D_801E5CD8[16] = {0x0A, 0x00, 0x2A, 0x0A, 0x01, 0x2C, 0x0A, 0x02,
                      0x2F, 0x00, 0x00, 0xFF, 0x12, 0x11, 0x07, 0x00};
 
-Callback g_SkillInkStepRoutines[SKILL_INK_STEP_COUNT] = {func_801DF9B4, func_801DF9EC, func_801DFDB8, func_801E092C, func_801E0F28};
+Callback g_SkillInkStepRoutines[SKILL_INK_STEP_COUNT] = {Menu_SkillInkStep0, Menu_SkillInkStep1, Menu_RunSkillInkSub2, Menu_RunSkillInkSub3, Menu_SkillInkStep4};
 
-Callback g_SkillInkSub2StepRoutines[SKILL_INK_SUB2_COUNT] = {func_801DFDF4, func_801E0028, func_801E006C, func_801E032C, func_801E05E0};
+Callback g_SkillInkSub2StepRoutines[SKILL_INK_SUB2_COUNT] = {Menu_SkillInkSub2Step0, Menu_SkillInkSub2Step1, Menu_SkillInkSub2Step2, Menu_SkillInkSub2Step3, Menu_SkillInkSub2Step4};
 
-Callback g_SkillInkSub3StepRoutines[SKILL_INK_SUB3_COUNT] = {func_801E0968, func_801E09F4, func_801E0BAC};
+Callback g_SkillInkSub3StepRoutines[SKILL_INK_SUB3_COUNT] = {Menu_SkillInkSub3Step0, Menu_SkillInkSub3Step1, Menu_SkillInkSub3Step2};
 
 u8 D_801E5D1C[8] = "NOTE";
 u8 D_801E5D24[8] = "SKILL";
@@ -62,10 +62,10 @@ Callback g_AbilityStockCommands[3] = {Menu_PackAbilityStock, Menu_SortAbilitySto
 
 u8 D_801E5D38[4] = "Ink";
 
-Callback g_ShopStep9StepRoutines[SHOP_STEP9_COUNT] = {func_801E2048, func_801E2114, func_801E2590};
+Callback g_ShopStep9StepRoutines[SHOP_STEP9_COUNT] = {Shop_RunStep9Sub0, Shop_RunStep9Sub1, Shop_RunStep9Sub2};
 
-Callback g_ShopStep9Sub0StepRoutines[SHOP_STEP9_SUB0_COUNT] = {func_801E2084, func_801E20CC};
+Callback g_ShopStep9Sub0StepRoutines[SHOP_STEP9_SUB0_COUNT] = {Shop_Step9Sub0Step0, Shop_Step9Sub0Step1};
 
-Callback g_ShopStep9Sub1StepRoutines[SHOP_STEP9_SUB1_COUNT] = {func_801E2150, func_801E2474, func_801E254C};
+Callback g_ShopStep9Sub1StepRoutines[SHOP_STEP9_SUB1_COUNT] = {Shop_Step9Sub1Step0, Shop_Step9Sub1Step1, Shop_Step9Sub1Step2};
 
-Callback g_ShopStep9Sub2StepRoutines[SHOP_STEP9_SUB2_COUNT] = {func_801E25CC, func_801E2610, func_801E262C};
+Callback g_ShopStep9Sub2StepRoutines[SHOP_STEP9_SUB2_COUNT] = {Shop_Step9Sub2Step0, Shop_Step9Sub2Step1, Shop_Step9Sub2Step2};

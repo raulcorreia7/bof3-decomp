@@ -33,7 +33,7 @@
  *
  * Usage:
  *   MATCH void func_800B2218(void) { MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 320); }
- *   MATCH void func_801E3CB8(void) { MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, MENU_PANEL_FLOOR_X); }
+ *   MATCH void UI_PanelSlideLeft(void) { MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, MENU_PANEL_FLOOR_X); }
  */
 #define MENU_ADVANCE_PANEL(member, step, limit) \
     do {                                        \
