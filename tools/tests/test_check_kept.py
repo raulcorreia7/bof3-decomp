@@ -172,3 +172,25 @@ def test_clang_reads_records_typedefs_enums_and_inlines(tmp_path: Path) -> None:
     }
     assert set(found.inlines) == {"Vec_Twice"}
     assert set(found.globals) == {"g_Origin"}
+
+
+def test_a_record_folded_into_a_role_typedef_needs_its_line_unless_every_member_stays() -> (
+    None
+):
+    old = Entities()
+    old.records["Anchor"].append(parse_layouts(LAYOUT)[0]["struct Actor"])
+    old.record_sizes["Anchor"] = 12
+    generic = Entities(typedefs={"Anchor": "Vec12"})
+    raw = LAYOUT.replace("struct Actor", "struct Vec12").replace(
+        "struct Work * work", "u32 work"
+    )
+    generic.records["Vec12"].append(parse_layouts(raw)[0]["struct Vec12"])
+    generic.record_sizes["Vec12"] = 12
+    uses = {"a.h": {"Anchor"}}
+    before, after = snapshot(old, uses), snapshot(generic, uses)
+    assert compare(before, after, set()) == [
+        "member Anchor.work at +0x8: struct Work * became u32"
+    ]
+    assert compare(before, after, set(), folds={"Anchor": "Vec12"}) == []
+    generic.record_sizes["Vec12"] = 16
+    assert compare(before, after, set(), folds={"Anchor": "Vec12"}) != []
