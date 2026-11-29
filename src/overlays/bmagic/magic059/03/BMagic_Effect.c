@@ -34,8 +34,8 @@ NON_MATCHING void BMagic_TornadoStart(void) {
     }
     SELF(PartyMember)->param.unk_0B    = 0;
     slot                               = Battle_AllocEffect(1, 0x40);
-    g_BattleEffects[slot].target.party = g_Self;
     g_BattleEffects[slot].header.mode  = 0;
+    g_BattleEffects[slot].target.party = g_Self;
     SELF(PartyMember)->param.unk_0B++;
 
     i     = 0;
