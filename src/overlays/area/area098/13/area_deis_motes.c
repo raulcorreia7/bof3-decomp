@@ -1,0 +1,155 @@
+/* area098: code that recurs in other area overlays. */
+#include "area098_13.h"
+
+#include "overlays/area/shared/Area_DrawYellowLine.h"
+
+#include "shared/GFX_DrawProjectedDisc.h"
+
+MATCH void func_801F4BC0(FallingSpark* slot) {
+    GFX_DRAW_PROJECTED_DISC(&slot->pos.vx, slot->header.shade, 0x18, 2);
+}
+
+/* func_801F4D44 */
+MATCH void Area_DeisClearMotes(void) {
+    u8* p;
+    u8  i;
+
+    p = MEM_PTR(u8, AREA_WORK);
+    i = 0;
+    do {
+        p[0] = 0;
+        i++;
+        p += 0x1C;
+    } while (i < 16);
+    D_801F6510 = 0;
+    D_801F6514 = 0;
+}
+
+#include "overlays/area/shared/Area_FindFreeWorkRow.h"
+
+/* func_801F4DBC */
+MATCH void Area_DeisInitMote(FallingSpark* slot) {
+    slot->header.active = 1;
+    slot->header.life   = 8;
+    slot->header.type   = 0;
+    slot->header.shade  = 0;
+    slot->speed         = 0;
+    slot->life_reload   = 0x20;
+    slot->pos.vx        = SELF(Actor)->pos.x.fixed + ((RANDOM_MASK(BYTE_MASK)) << 10) - 0x20000;
+    slot->pos.vy        = SELF(Actor)->pos.y.fixed;
+    slot->pos.vz        = SELF(Actor)->pos.z.fixed + ((RANDOM_MOD(0x300)) << 16);
+}
+
+/* func_801F4E7C */
+MATCH s32 Area_DeisStepMotes(void) {
+    u8            i;
+    s32           live;
+    FallingSpark* slot;
+    u8            buffer[32];
+
+    live = 0;
+    GFX_AddDitheredDrawMode(2, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
+    Camera_SetMatrix(buffer);
+    slot = MEM_PTR(FallingSpark, AREA_WORK);
+    for (i = 0; i < 16; i += 1, slot++) {
+        if (slot->header.active != 0) {
+            D_801F5FBC[slot->header.type](slot);
+            live = 1;
+            func_801F4BC0(slot);
+        }
+    }
+    return live;
+}
+
+MATCH void func_801F4F60(Actor* actor) {
+    u8 state;
+
+    actor->unk_03 += 0x10;
+    state              = actor->header.step - 1;
+    actor->header.step = state;
+    if (state == 0) {
+        actor->header.step = actor->unk_04;
+        actor->header.mode++;
+        if (D_801F6510 == 0) {
+            D_801F6510 = 1;
+        }
+    }
+}
+
+/* Step a countdown byte: decrement it, and when it reaches zero reload it and
+ * advance the step byte. */
+MATCH void func_801F4FB8(u8* p) {
+    p[2]--;
+    if (p[2] == 0) {
+        p[2] = 0x10;
+        p[1]++;
+    }
+}
+
+/* func_801F4FEC */
+MATCH void Area_DeisMoteFall(FallingSpark* slot) {
+    u8 life;
+
+    if (D_801F6514 == 0) {
+        D_801F6514 = 1;
+    }
+    life              = slot->header.life - 1;
+    slot->header.life = life;
+    slot->speed += 0x400;
+    slot->pos.vy += slot->speed;
+    slot->header.shade -= 8;
+    if (life == 0) {
+        slot->header.active = 0;
+    }
+}
+
+/* func_801F5050 */
+MATCH void Area_DeisDrawWall(u8 shade) {
+    DVECTOR  screen0;
+    DVECTOR  screen1;
+    s32      point[3];
+    u8       scratch[0x40];
+    POLY_F4* packet;
+    u8       i;
+
+    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK);
+    Camera_SetMatrix(scratch);
+    point[0] = SELF(Actor)->pos.x.fixed - TO_COORD(2);
+    point[1] = SELF(Actor)->pos.y.fixed;
+    point[2] = TO_COORD(512);
+    Camera_ProjectPoint(point, &screen0);
+    point[2] = TO_COORD(1280);
+    Camera_ProjectPoint(point, &screen1);
+    for (i = 0; i < 4;) {
+        point[0] += TO_COORD(1);
+        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK, 0);
+        Area_CellAddPrim(point[0], point[1], 0, sizeof(DR_MODE));
+        packet = (POLY_F4*)g_GfxPrimCursor;
+        SetPolyF4(packet);
+        SetSemiTrans(packet, 1);
+        /* setXY2 written out: the step sits between its first two stores. */
+        packet->x0 = screen0.vx;
+        i++;
+        /* FAKE: holds the counter step in the first corner load delay as retail; best pure C 2 rows. */
+        FAKE_ORDER_FENCE();
+        packet->y0 = screen0.vy;
+        packet->x1 = screen1.vx;
+        packet->y1 = screen1.vy;
+        point[2]   = TO_COORD(512);
+        Camera_ProjectPoint(point, &screen0);
+        point[2] = TO_COORD(1280);
+        Camera_ProjectPoint(point, &screen1);
+        packet->x2 = screen0.vx;
+        packet->y2 = screen0.vy;
+        packet->x3 = screen1.vx;
+        packet->y3 = screen1.vy;
+        setRGB0(packet, shade, shade, shade);
+        Area_CellAddPrim(point[0], point[1], 0, sizeof(POLY_F4));
+    }
+}
+
+#include "shared/Area_ClearWorkColumn.h"
+
+#include "overlays/area/shared/Area_ClaimSpawnSlot.h"
+
+#include "overlays/area/shared/Area_UpdateSpawnSlots.h"
