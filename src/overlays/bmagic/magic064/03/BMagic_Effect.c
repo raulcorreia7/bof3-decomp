@@ -601,13 +601,11 @@ MATCH void func_801F0EEC(u32 sprite, s32 blend, s32 color) {
     SetSprt(prim);
     setRGB0(prim, color, color, color);
     if ((sprite & BYTE_MASK) < 2) {
-        task     = SELF(PartyMember);
-        prim->x0 = task->screen_x.value - 32;
-        prim->y0 = task->screen_y.value - 64;
+        task = SELF(PartyMember);
+        setXY0(prim, task->screen_x.value - 32, task->screen_y.value - 64);
     } else {
-        task     = SELF(PartyMember);
-        prim->x0 = task->screen_x.value - 40;
-        prim->y0 = task->screen_y.value - 64;
+        task = SELF(PartyMember);
+        setXY0(prim, task->screen_x.value - 40, task->screen_y.value - 64);
     }
     setUV0(prim, D_801F13A4[sprite & BYTE_MASK].x, D_801F13A4[sprite & BYTE_MASK].y);
     setWH(prim, 80, 72);

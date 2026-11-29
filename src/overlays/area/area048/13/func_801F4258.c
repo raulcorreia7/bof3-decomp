@@ -55,8 +55,7 @@ MATCH void func_801F4258(s32 mode) {
         prim = (POLY_G3*)g_GfxPrimCursor;
         SetPolyG3(prim);
         SetSemiTrans(prim, 1);
-        prim->x0 = screen_loop[0];
-        prim->y0 = screen_loop[1];
+        setXY0(prim, screen_loop[0], screen_loop[1]);
         prim->x1 = g_ScratchPadVectors[i].vx;
         prim->y1 = g_ScratchPadVectors[i].vy;
         prim->x2 = g_ScratchPadVectors[(i + 1) & 3].vx;

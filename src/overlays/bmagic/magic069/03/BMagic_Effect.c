@@ -409,8 +409,7 @@ MATCH void BMagic_InfluenceDrawCross(void) {
     g_ScratchPad.cells.halves[7] = SELF(PartyMember)->screen_y.value;
     SetLineF2(line);
     SetSemiTrans(line, 1);
-    line->x0 = g_ScratchPad.cells.halves[6] - 4;
-    line->y0 = g_ScratchPad.cells.halves[7];
+    setXY0(line, g_ScratchPad.cells.halves[6] - 4, g_ScratchPad.cells.halves[7]);
     line->x1 = g_ScratchPad.cells.halves[6] + 4;
     line->y1 = g_ScratchPad.cells.halves[7];
     setRGB0(line, *shade, *shade, *shade);
@@ -418,8 +417,7 @@ MATCH void BMagic_InfluenceDrawCross(void) {
     line = (LINE_F2*)g_GfxPrimCursor;
     SetLineF2(line);
     SetSemiTrans(line, 1);
-    line->x0 = g_ScratchPad.cells.halves[6];
-    line->y0 = g_ScratchPad.cells.halves[7] + 4;
+    setXY0(line, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7] + 4);
     line->x1 = g_ScratchPad.cells.halves[6];
     line->y1 = g_ScratchPad.cells.halves[7] - 4;
     setRGB0(line, *shade, *shade, *shade);
