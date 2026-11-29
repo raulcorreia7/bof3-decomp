@@ -13,7 +13,7 @@ segments:
       - [0x2EC, c, func_801F2EEC]
       - [0x460, c, func_801F3060]
       - [0x4EC, c, func_801F30EC]
-      - [0x624, c, func_801F3224]
+      - [0x624, c, Area_WidenActor]
       - [0x6A0, c, Area_RequestRestartOnEntryChange]
       - [0x760, c, Actor_ZoomOut]
       - [0x800, c, Actor_SetScreenOrigin]

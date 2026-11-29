@@ -25,5 +25,7 @@ void func_801F3800(void);
 void func_801F3844(void);
 void func_801F3920(void);
 void func_801F3C18(void);
+/* func_801F2EE4 */
+void Area_ClearActor(void);
 
 #endif

@@ -16,7 +16,7 @@ segments:
       - [0x258, c, func_801F2E58]
       - [0x288, c, func_801F2E88]
       - [0x2CC, c, func_801F2ECC]
-      - [0x310, c, func_801F2F10]
+      - [0x310, c, Area_ClearActor]
       - [0x330, c, func_801F2F30]
       - [0x51C, c, func_801F311C]
       - [0x72C, c, func_801F332C]

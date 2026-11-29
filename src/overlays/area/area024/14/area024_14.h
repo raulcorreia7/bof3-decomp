@@ -26,7 +26,8 @@ void func_801F2C58(void);
 void func_801F2CB0(void);
 void func_801F2D5C(void);
 void func_801F2DB4(void);
-void func_801F2DD8(void);
+/* func_801F2DD8 */
+void Area_ClearActor(void);
 void func_801F2DF8(AreaSprite* sprite);
 void func_801F2FD4(AreaSprite* sprite);
 void func_801F3080(void);

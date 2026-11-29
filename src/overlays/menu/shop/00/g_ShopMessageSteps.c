@@ -68,7 +68,7 @@ Callback g_ShopPanel11Steps[SHOP_PANEL11_STATE_COUNT] = {
     UI_PanelSlideOutOption_801E3BF8,
     func_801E3C38,
     func_801E3C78,
-    func_801E3CB8,
+    UI_PanelSlideOutMenu_801E3CB8,
 };
 
 Callback g_ShopPanel12Steps[SHOP_PANEL12_STATE_COUNT] = {

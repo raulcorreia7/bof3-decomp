@@ -87,7 +87,8 @@ MATCH void func_801EF0F0(void) {
     }
 }
 
-MATCH void func_801EF138(void) {
+/* func_801EF138 */
+MATCH void Effect_End(void) {
     Effect_Reset();
 }
 
@@ -177,7 +178,7 @@ MATCH void func_801EF870(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpByTwoAndStep.h"
 
-MATCH void Effect_TickOnTimerZero2(void) {
+MATCH void Effect_TickOnTimerZero_801EF914(void) {
     PartyMember* work;
 
     BMAGIC_TICK_ON_TIMER_ZERO(2);

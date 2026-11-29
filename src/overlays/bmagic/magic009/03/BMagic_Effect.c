@@ -200,6 +200,7 @@ MATCH void func_801EF814(void) {
     }
 }
 
-MATCH void func_801EF87C(void) {
+/* func_801EF87C */
+MATCH void Effect_End(void) {
     Effect_Reset();
 }

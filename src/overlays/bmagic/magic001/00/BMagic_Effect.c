@@ -260,7 +260,7 @@ MATCH void func_801EFA14(void) {
     BMagic_ClearWorkFlagsAndStep();
 }
 
-MATCH void Effect_StartPlaying6(void) {
+MATCH void Effect_StartPlaying_801EFA84(void) {
     u16* flags;
 
     BATTLE_RAISE_EFFECT_PLAYING();

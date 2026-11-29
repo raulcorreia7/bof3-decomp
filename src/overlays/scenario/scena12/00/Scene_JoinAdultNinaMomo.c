@@ -11,14 +11,14 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/scenario/shared/Scene_JoinMomo.h"
 
-MATCH void Scene_JoinAdultNinaMomo3(void) {
+MATCH void Scene_JoinAdultNinaMomo_801FCEB4(void) {
     SCENE_JOIN_ADULT_NINA_AND_MOMO();
 }
 
 /* func_801FCF00 */
 #include "overlays/scenario/shared/Scene_JoinMomoWithGarr.h"
 
-MATCH void Scene_JoinMomo3(void) {
+MATCH void Scene_JoinMomo_801FCF44(void) {
     SCENE_JOIN_MOMO();
 }
 

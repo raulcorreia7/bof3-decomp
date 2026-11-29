@@ -319,6 +319,7 @@ MATCH void func_801F03EC(void) {
 
 #include "overlays/bmagic/shared/Effect_AddActor.h"
 
-MATCH void func_801F0498(void) {
+/* func_801F0498 */
+MATCH void Effect_End(void) {
     Effect_Reset();
 }

@@ -136,7 +136,7 @@ MATCH void BMagic_ChargeEnd(void) {
     EFFECT_RESTORE_PALETTE_AND_RELEASE_ACTIVE();
 }
 
-MATCH void Effect_StartPlaying3(void) {
+MATCH void Effect_StartPlaying_801EF728(void) {
     u16* flags;
 
     BATTLE_RAISE_EFFECT_PLAYING();
@@ -175,7 +175,7 @@ MATCH void func_801EF9D4(void) {
     MAGIC008_RELEASE_ACTIVE_AT_END();
 }
 
-MATCH void Effect_StartPlaying5(void) {
+MATCH void Effect_StartPlaying_801EFA40(void) {
     u16* flags;
 
     BATTLE_RAISE_EFFECT_PLAYING();
@@ -213,7 +213,7 @@ MATCH void func_801EFC90(void) {
     MAGIC008_RELEASE_ACTIVE_AT_END();
 }
 
-MATCH void Effect_StartPlaying7(void) {
+MATCH void Effect_StartPlaying_801EFCFC(void) {
     u16* flags;
 
     BATTLE_RAISE_EFFECT_PLAYING();
@@ -379,7 +379,8 @@ MATCH void func_801F04DC(void) {
     }
 }
 
-MATCH void func_801F0548(void) {
+/* func_801F0548 */
+MATCH void Effect_End(void) {
     Effect_Reset();
 }
 
@@ -620,7 +621,8 @@ MATCH void func_801F11C4(void) {
     }
 }
 
-MATCH void func_801F1274(void) {
+/* func_801F1274 */
+MATCH void Effect_End_801F1274(void) {
     Effect_Reset();
 }
 
@@ -659,7 +661,8 @@ MATCH void func_801F1474(void) {
     MAGIC008_HIT_OR_ABORT(6);
 }
 
-MATCH void func_801F16E8(void) {
+/* func_801F16E8 */
+MATCH void Effect_End_801F16E8(void) {
     Effect_Reset();
 }
 
@@ -704,6 +707,7 @@ MATCH void func_801F18F4(void) {
     }
 }
 
-MATCH void func_801F1BCC(void) {
+/* func_801F1BCC */
+MATCH void Effect_End_801F1BCC(void) {
     Effect_Reset();
 }

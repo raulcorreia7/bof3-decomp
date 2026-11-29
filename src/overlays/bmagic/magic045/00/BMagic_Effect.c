@@ -217,6 +217,6 @@ MATCH void func_801EF724(void) {
     }
 }
 
-MATCH void Effect_TickDownAndClear3(void) {
+MATCH void Effect_TickDownAndClear_801EF8A4(void) {
     EFFECT_TICK_DOWN_AND_CLEAR();
 }

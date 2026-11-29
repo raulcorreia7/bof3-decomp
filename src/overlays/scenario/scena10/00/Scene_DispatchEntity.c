@@ -117,7 +117,8 @@ MATCH void func_801F73EC(void) {
     }
 }
 
-MATCH void func_801F74F8(void) {
+/* func_801F74F8 */
+MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 

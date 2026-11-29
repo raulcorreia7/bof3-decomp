@@ -373,7 +373,8 @@ MATCH void func_801F001C(void) {
     SELF(PartyMember)->unk_03 = 0;
 }
 
-MATCH void func_801F007C(void) {
+/* func_801F007C */
+MATCH void Effect_End(void) {
     Effect_Reset();
 }
 

@@ -195,6 +195,7 @@ MATCH void Effect_LowerTickerStepOnReady(void) {
     }
 }
 
-MATCH void func_801EF6AC(void) {
+/* func_801EF6AC */
+MATCH void Effect_End(void) {
     Effect_Reset();
 }

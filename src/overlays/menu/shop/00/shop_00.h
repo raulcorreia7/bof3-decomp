@@ -681,7 +681,8 @@ void func_801E3BA4(void);
 void UI_PanelSlideOutOption_801E3BF8(void);
 void func_801E3C38(void);
 void func_801E3C78(void);
-void func_801E3CB8(void);
+/* func_801E3CB8 */
+void UI_PanelSlideOutMenu_801E3CB8(void);
 void func_801E3CF8(void);
 /* func_801E3D4C */
 void UI_PanelSlideOutOption_801E3D4C(void);

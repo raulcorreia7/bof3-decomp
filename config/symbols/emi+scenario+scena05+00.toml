@@ -34,6 +34,8 @@ jtbl_801F7394 = { addr = 0x801F7394, type = "Callback", source = "The switch tab
 jtbl_801F73DC = { addr = 0x801F73DC, type = "Callback", source = "The switch table of func_801FC380: the jump targets of its jr dispatch." }
 Scene_DispatchEntity = { addr = 0x801F73F8, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801F7400 = { addr = 0x801F7400, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
+Scene_ClearActor = { addr = 0x801F74CC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Scene_ClearActor_801F7640 = { addr = 0x801F7640, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_DispatchActor = { addr = 0x801FCA58, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_JoinMomoNinaPeco = { addr = 0x801FD298, type = "func", source = "builds battlers and joins Momo, young Nina and Peco to the party for the scene" }
 Party_JoinNinaYoung = { addr = 0x801FD30C, type = "func", source = "Adds Nina Young to the party." }
@@ -45,7 +47,7 @@ Scene_JoinNinaYoung = { addr = 0x801FD3C8, type = "func", source = "Loads the Ry
 func_801FD404 = { addr = 0x801FD404, type = "func", source = "Loads the RyuYoung, NinaYoung and Peco archives, rebuilds the field battlers and joins Peco. Scene_JoinPeco names the adult-era body shared by scena09, scena11 and scena12, so this body needs a role word the evidence does not give." }
 Party_JoinGarr = { addr = 0x801FD440, type = "func", source = "Adds Garr to the party." }
 Scene_JoinNina = { addr = 0x801FD460, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild and joins character 1 (CHAR_ID_NINA_YOUNG) with Party_MemberJoin, without the palette restage of Scene_JoinAdultNina." }
-Scene_JoinNina2 = { addr = 0x801FD49C, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild and joins character 1 (CHAR_ID_NINA_YOUNG) with Party_MemberJoin, without the palette restage of Scene_JoinAdultNina." }
+Scene_JoinNina_801FD49C = { addr = 0x801FD49C, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild and joins character 1 (CHAR_ID_NINA_YOUNG) with Party_MemberJoin, without the palette restage of Scene_JoinAdultNina." }
 Scene_RemoveMomoNina = { addr = 0x801FD4D8, type = "func", source = "removes Momo and young Nina from the party and reloads palettes (scena05)" }
 Scene_RemoveNina = { addr = 0x801FD508, type = "func", source = "Removes character 1 (CHAR_ID_NINA_YOUNG) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
 Scene_RemoveMomo = { addr = 0x801FD530, type = "func", source = "Removes character 5 (CHAR_ID_MOMO) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }

@@ -15,7 +15,7 @@ segments:
       - [0x220, c, func_801F2E20]
       - [0x394, c, func_801F2F94]
       - [0x420, c, func_801F3020]
-      - [0x558, c, Actor_ZoomIn]
+      - [0x558, c, Area_WidenActor]
       - [0x5D4, c, Area_RequestRestartOnEntryChange]
       - [0x694, c, Actor_ZoomOut]
       - [0x734, c, Actor_SetScreenOrigin]
