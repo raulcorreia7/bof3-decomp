@@ -144,7 +144,9 @@ else
 fi
 
 # Retail payloads from the disc image in inputs/external.
-if [ -n "$payloads" ]; then .venv/bin/python tools/setup.py; else step "retail payloads skipped"; fi
+# A missing disc still leaves the disc-free build graph below.
+failed=
+if [ -n "$payloads" ]; then .venv/bin/python tools/setup.py || failed=1; else step "retail payloads skipped"; fi
 
 # The build graph; --reconfigure also picks up a disc added since the last run.
 if [ -x .venv/bin/meson ]; then
@@ -153,4 +155,5 @@ if [ -x .venv/bin/meson ]; then
 	PATH="$PWD/.venv/bin:$PATH" meson setup --reconfigure build/meson >build/setup.log 2>&1 ||
 		{ echo "setup: meson setup failed; see build/setup.log" >&2; exit 1; }
 fi
+[ -z "$failed" ] || exit 1
 step "done. Put .venv/bin on PATH, then: meson compile -C build/meson check"
