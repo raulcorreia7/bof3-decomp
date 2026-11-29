@@ -8,25 +8,8 @@ segments:
     section_order: [.data, .rodata, .text, .bss]
     subsegments:
       - [0x0, .data, D_801F2C00]
-      - [0x4, .rodata, area_clear_request]
-      - [0x1C, c, Area_FactoryEntranceGateRun]
-      - [0x60, c, Area_FactoryEntranceGateStart]
-      - [0x208, c, Area_FactoryEntranceGateWait]
-      - [0x300, c, Area_FactoryEntranceGateSlideOut]
-      - [0x35C, c, Area_FactoryEntranceGateOpen]
-      - [0x424, c, Area_FactoryEntranceGateRaise]
-      - [0x4AC, c, Area_FactoryEntranceGateClosed]
-      - [0x54C, c, Area_FactoryEntranceDrawGate]
-      - [0x7B4, c, Area_FactoryEntrancePanelRun]
-      - [0x7F8, c, Area_FactoryEntrancePanelStart]
-      - [0x8C8, c, Area_FactoryEntrancePanelShown]
-      - [0x990, c, Area_FactoryEntrancePanelFall]
-      - [0xA4C, c, Area_FactoryEntrancePanelHidden]
-      - [0xACC, c, Area_FactoryEntrancePanelRise]
-      - [0xC84, c, Area_FactoryEntranceDrawPanel]
-      - [0xEF8, c, Area_FactoryEntranceDrawPanelLine]
-      - [0x1170, c, area_801f3d70]
-      - [0x1270, c, area_clear_request]
+      - [0x4, .rodata, area117_13]
+      - [0x1C, c, area117_13]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code

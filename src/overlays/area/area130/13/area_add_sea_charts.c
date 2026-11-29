@@ -1,7 +1,0 @@
-#include "Area_ParchSpawnType4AtMember1.c"
-#include "Area_ParchSpawnType4AtMember2.c"
-#include "Area_ParchSpawnType5AtMember1.c"
-#include "Area_ParchSpawnType5AtMember2.c"
-#include "Area_GiveSeaCharts.c"
-#include "Area_ParchStartEvent3F.c"
-#include "func_801F3CD0.c"
