@@ -1,0 +1,40 @@
+/* plp025: one object of the overlay link; its role is not known yet. */
+#include "plp025_00.h"
+
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+#include "overlays/plchar/shared/Char_RunFacingProbe.h"
+#include "overlays/plchar/shared/PlChar_RunGarrFieldTask.h"
+
+/* Runs one route step script: facing 5 requests script 0x41 and facing 3 requests 0x40,
+ * the reverse of the script ids in CHAR_RUN_STEP_SCRIPT (plchar.h). */
+#include "overlays/plchar/shared/PlChar_AdvanceFacingTurn.h"
+
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+MATCH void func_801CFB30(void) {
+    SYS_DISPATCH_TASK(D_801CFFE0, 2, g_Self);
+}
+
+MATCH void func_801CFB74(void) {
+    CHAR_START_FREE_FACING;
+}
+
+#include "overlays/plchar/shared/PlChar_ClaimLinkSlot.h"
+
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+#include "overlays/plchar/shared/PlChar_PollScriptRequest.h"
+
+MATCH void func_801CFF20(void) {
+    D_801CFFEC[SELF(Actor)->unk_2C]();
+}
+
+MATCH void func_801CFF64(void) {
+    D_801CFFF8[SELF(Actor)->unk_2C]();
+}

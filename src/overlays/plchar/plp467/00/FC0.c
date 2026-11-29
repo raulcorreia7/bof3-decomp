@@ -1,0 +1,10 @@
+/* plp467: one object of the overlay link; its role is not known yet. */
+#include "plp467_00.h"
+#include "engine/game/00/game_00.h"
+
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+#include "overlays/plchar/shared/Char_ProbeFacingBlocked.h"
+CHAR_DEFINE_PROBE_FACING_BLOCKED(func_801CF3C0);

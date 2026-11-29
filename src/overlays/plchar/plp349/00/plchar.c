@@ -1,4 +1,15 @@
-/* plp349's code in link order: one translation unit for the whole .text run. */
+/* plp349: plchar. */
 #include "plp349_00.h"
+#include "engine/game/00/game_00.h"
 
-#include "PlChar_FieldTask.c"
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+MATCH void func_801CE404(void) {
+    D_801CF5EC[SELF(Actor)->header.step]();
+}
+
+MATCH void PlChar_StartTurnTeepo(void) {
+    CHAR_START_TURN(CHARACTER_FACING_BACK, CHARACTER_FACING_AWAY);
+}

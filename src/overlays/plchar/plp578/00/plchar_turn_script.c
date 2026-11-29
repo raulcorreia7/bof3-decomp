@@ -1,3 +1,4 @@
+/* plp578: plchar turn script. */
 #include "plp578_00.h"
 
 #if BOF3_USE_ASM
@@ -9,5 +10,3 @@ MATCH void func_801CE404(void) {
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurnMomo.h"
-
-#include "overlays/plchar/shared/PlChar_RunStepScriptMomo.h"

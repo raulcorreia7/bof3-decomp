@@ -1,3 +1,4 @@
+/* plp257: plchar advance facing turn. */
 #include "plp257_00.h"
 
 #if BOF3_USE_ASM
@@ -7,3 +8,29 @@ __asm__(".include \"include/match/macro.inc\"\n");
 /* Runs one route step script: facing 5 requests script 0x41 and facing 3 requests 0x40,
  * the reverse of the script ids in CHAR_RUN_STEP_SCRIPT (plchar.h). */
 #include "overlays/plchar/shared/PlChar_AdvanceFacingTurn.h"
+
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+MATCH void func_801CEE08(void) {
+    SYS_DISPATCH_TASK(D_801CFEFC, 2, g_Self);
+}
+
+MATCH void func_801CEE4C(void) {
+    CHAR_START_FREE_FACING;
+}
+
+#include "overlays/plchar/shared/PlChar_ClaimLinkSlot.h"
+
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+#include "overlays/plchar/shared/PlChar_PollScriptRequest.h"
+
+MATCH void func_801CF1F8(void) {
+    SYS_DISPATCH_TASK(D_801CFF08, 2, g_Self);
+}
+
+#include "overlays/plchar/shared/PlChar_StartNearestFacingTurn.h"

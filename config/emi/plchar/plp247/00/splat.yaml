@@ -9,7 +9,11 @@ segments:
     subsegments:
       - [0x0, .data, D_801CE400]
       - [0x4, c, plchar_turn_script]
+      - [0x114, c, 114]
       - [0x90C, c, plchar_run_step_script]
+      - [0xB50, c, B50]
+      - [0xFDC, c, FDC]
+      - [0x1264, c, 1264]
       - [0x145C, c, plchar_spawn_actor]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data

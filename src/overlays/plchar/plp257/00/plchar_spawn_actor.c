@@ -1,3 +1,4 @@
+/* plp257: plchar spawn actor. */
 #include "plp257_00.h"
 
 #if BOF3_USE_ASM

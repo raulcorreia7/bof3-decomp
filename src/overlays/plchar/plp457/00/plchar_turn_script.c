@@ -1,3 +1,4 @@
+/* plp457: plchar turn script. */
 #include "plp457_00.h"
 
 #if BOF3_USE_ASM
@@ -9,13 +10,3 @@ MATCH void func_801CE404(void) {
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurn.h"
-
-#include "overlays/plchar/shared/PlChar_RunStepScript.h"
-
-MATCH void func_801CE610(void) {
-    g_Game.current->u.field.mode.value = 0;
-}
-
-MATCH void func_801CE620(void) {
-    SYS_DISPATCH_TASK(D_801CF90C, 2, g_Self);
-}

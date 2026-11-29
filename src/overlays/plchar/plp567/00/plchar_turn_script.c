@@ -1,3 +1,4 @@
+/* plp567: plchar turn script. */
 #include "plp567_00.h"
 #include "engine/game/00/game_00.h"
 
@@ -10,5 +11,3 @@ MATCH void func_801CE404(void) {
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurn.h"
-
-#include "overlays/plchar/shared/PlChar_RunStepScriptMomo.h"

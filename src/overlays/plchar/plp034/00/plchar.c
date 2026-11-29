@@ -1,4 +1,21 @@
-/* plp034's code in link order: one translation unit for the whole .text run. */
+/* plp034: plchar. */
 #include "plp034_00.h"
+#include "engine/game/00/game_00.h"
 
-#include "PlChar_FieldTask.c"
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+MATCH void func_801CE404(void) {
+    D_801D02F4[SELF(Actor)->header.step]();
+}
+
+#include "overlays/plchar/shared/func_801CE448.h"
+
+#include "overlays/plchar/shared/func_801CE628.h"
+
+MATCH void func_801CE72C(void) {
+    SYS_DISPATCH_TASK(D_801D0300, 2, g_Self);
+}
+
+#include "overlays/plchar/shared/func_801CE770.h"
