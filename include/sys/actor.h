@@ -149,13 +149,13 @@ typedef union ActorTint {
     s32 raw;
 
     struct {
-        u8        flags;
-        ColorRGB8 rgb; /* 0x5D */
+        u8    flags;
+        RGBU8 rgb; /* 0x5D */
     } bytes;
 
     struct {
-        s8          flags;
-        ColorDelta8 delta; /* 0x5D */
+        s8    flags;
+        RGBS8 delta; /* 0x5D */
     } steps;
 
     struct {

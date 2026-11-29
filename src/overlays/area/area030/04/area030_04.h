@@ -199,9 +199,7 @@ typedef struct FishingState {
     u16                           flags_58;
     u16                           unk_5A;
     u8                            unk_5C;
-    s8                            tint_5D; /* the first tuning byte; -0x80 is its terminator */
-    s8                            tint_5E; /* the second tuning byte */
-    s8                            tint_5F; /* the third tuning byte */
+    RGBS8                         tint; /* 0x5D: the fade step of each channel; -0x80 ends a channel */
     u32                           unk_60;
     u32                           unk_64;
     u32                           unk_68;
@@ -209,6 +207,7 @@ typedef struct FishingState {
 } FishingState;
 
 ASSERT_OFFSET(FishingState, y_38, 0x38);
+ASSERT_OFFSET(FishingState, tint, 0x5D);
 ASSERT_SIZE(FishingState, 0x70);
 STATIC_ASSERT(FishingState_slot_3A, DECOMP_OFFSETOF(FishingState, y_38.slot.slot) == 0x3A);
 

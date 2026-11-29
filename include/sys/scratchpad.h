@@ -12,11 +12,11 @@
 
 /* The sparkle ray: the screen point it leaves, the sweep angle of its rays and the shade they fade to. */
 typedef struct ScratchPadRay {
-    u16        x; /* 0x00 */
-    u16        y; /* 0x02 */
-    u8         pad_04[2];
-    s16        angle; /* 0x06 */
-    ColorRGB16 shade; /* 0x08 */
+    u16    x; /* 0x00 */
+    u16    y; /* 0x02 */
+    u8     pad_04[2];
+    s16    angle; /* 0x06 */
+    RGBU16 shade; /* 0x08 */
 } ScratchPadRay;
 
 #define SCRATCH_PAD_RAY_SIZE 0x0E

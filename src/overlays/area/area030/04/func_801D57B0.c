@@ -37,9 +37,9 @@ MATCH void func_801D57B0(void) {
     other->timer      = 0;
 
     SELF(FishingState)->step_index = 0;
-    SELF(FishingState)->tint_5D    = 0;
-    SELF(FishingState)->tint_5E    = 0;
-    SELF(FishingState)->tint_5F    = 0;
+    SELF(FishingState)->tint.r     = 0;
+    SELF(FishingState)->tint.g     = 0;
+    SELF(FishingState)->tint.b     = 0;
 
     work            = SELF(FishingState);
     work->sub_index = (work->sub_index + 1);

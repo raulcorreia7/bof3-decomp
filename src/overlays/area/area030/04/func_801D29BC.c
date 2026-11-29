@@ -23,13 +23,13 @@ MATCH void func_801D29BC(void) {
     ((u32*)work)[0x3Cu / 4u]   = 0;
     SELF(FishingState)->unk_5C = 0;
 
-    SELF(FishingState)->tint_5D = -100;
-    SELF(FishingState)->tint_5E = -100;
-    SELF(FishingState)->tint_5F = -100;
-    SELF(FishingState)->unk_60  = 0;
-    SELF(FishingState)->unk_64  = 0;
-    SELF(FishingState)->unk_68  = 0;
-    SELF(FishingState)->unk_6C  = 0;
+    SELF(FishingState)->tint.r = -100;
+    SELF(FishingState)->tint.g = -100;
+    SELF(FishingState)->tint.b = -100;
+    SELF(FishingState)->unk_60 = 0;
+    SELF(FishingState)->unk_64 = 0;
+    SELF(FishingState)->unk_68 = 0;
+    SELF(FishingState)->unk_6C = 0;
 
     func_801D2AE0();
 

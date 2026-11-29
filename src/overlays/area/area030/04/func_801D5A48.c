@@ -17,10 +17,10 @@ MATCH void func_801D5A48(void) {
     retired            = SELF(FishingState);
     record->origin_x   = 0xA2;
     record->origin_y   = 0xC2;
-    retired->tint_5D   = 0;
+    retired->tint.r    = 0;
 
-    SELF(FishingState)->tint_5E    = 0;
-    SELF(FishingState)->tint_5F    = 0;
+    SELF(FishingState)->tint.g     = 0;
+    SELF(FishingState)->tint.b     = 0;
     SELF(FishingState)->timer      = 0;
     SELF(FishingState)->step_index = 0;
     SELF(FishingState)->cue_index  = 0;

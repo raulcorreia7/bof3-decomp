@@ -57,7 +57,7 @@ void                            BMagic_SuperComboDrawButton(s32 button);
 
 /* A palette fade colour per row: the signed red, green and blue steps. */
 /* D_801F0A78 */
-extern ColorDelta8 g_BMagicSuperComboAfterimageTints[];
+extern RGBS8 g_BMagicSuperComboAfterimageTints[];
 
 /* The letter count of each label, which centres it, and its glyph codes, 0 at the end and 0xFF for a space. */
 /* D_801F0A9C */
