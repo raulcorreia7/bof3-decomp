@@ -559,7 +559,7 @@ void        func_801D8DC8(void);
 void        func_801D902C(void);
 void        func_801D90A8(void);
 void        func_801D9110(void);
-extern void Menu_SwapBytes3(u8* first, u8* second);
+extern void Menu_SwapBytes_801D933C(u8* first, u8* second);
 /* func_801D9350 */
 extern void Menu_PackSkills(void);
 /* func_801D970C */
@@ -580,7 +580,7 @@ void        Menu_RunPartyChange(void);
 void        Menu_ClosePartyScreen(void);
 /* func_801DAA68 */
 void        Menu_OpenFormationScreen(void);
-void        Menu_SwapBytes4(u8* first, u8* second);
+void        Menu_SwapBytes_801DAC08(u8* first, u8* second);
 extern void func_801DB510(void);
 void        func_801DB550(void);
 void        func_801DB5AC(void);

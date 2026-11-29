@@ -9,11 +9,18 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleCurrentEnemy = { addr = 0x801EB4E8, alias = true }
 g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true }
 g_BattleEffects = { addr = 0x801EC330, alias = true }
+BMagic_FirebreathBreathTask = { addr = 0x801EEC28, type = "func", source = "Firebreath effect routine: breath task. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EEF10, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic046 (Firebreath)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEF70, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic046." }
 Effect_TickOnZeroTick = { addr = 0x801EF1A0, type = "func", source = "When the effect ticker (byte 0x0B) is zero lowers the ticker of g_BattleEffectBattler and clears the effect in magic046 (Firebreath)." }
 Effect_DispatchStep = { addr = 0x801EF1F0, type = "func", source = "Runs the handler that header.step (byte 0x02) selects from the effect's handler table in magic046 (Firebreath)." }
+BMagic_FirebreathBreathEnemyStart = { addr = 0x801EF250, type = "func", source = "Firebreath effect routine: breath enemy start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_AddActor = { addr = 0x801EF2A8, type = "func", source = "Adds the effect's actor and advances header.step (byte 0x02) once BATTLE_STATE_EFFECT_PLAYING is set in magic046 (Firebreath)." }
 Effect_End = { addr = 0x801EF304, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
+BMagic_FirebreathBreathMoteStart = { addr = 0x801EF3B8, type = "func", source = "Firebreath effect routine: breath mote start. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_FirebreathBreathMoteFlow = { addr = 0x801EF540, type = "func", source = "Firebreath effect routine: breath mote flow. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_FirebreathBreathMoteFade = { addr = 0x801EF660, type = "func", source = "Firebreath effect routine: breath mote fade. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_FirebreathBreathMoteDraw = { addr = 0x801EF7E8, type = "func", source = "Firebreath effect routine: breath mote draw. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_FirebreathBreathMoteDrawFlare = { addr = 0x801EFC48, type = "func", source = "Firebreath effect routine: breath mote draw flare. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_AllocEffect = { addr = 0x801EFED0, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all effect slots are in use in magic046 (Firebreath)." }
 g_BMagicEffectModeRoutines = { addr = 0x801EFF34, source = "Handlers of magic046 (Firebreath), run by header.mode (byte 0x01)." }

@@ -14,7 +14,7 @@ MATCH void func_801EFEF4(void) {
 
     Battle_ProjectRange();
     BMagic_SetXFixed((RANDOM_MASK(3)) | 0x18);
-    BMAGIC_DRAW_IN_ACTOR_MATRIX(func_801F03E0);
+    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_SteroidsSpikeDraw);
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->unk_09 += 1;
     }
@@ -40,7 +40,7 @@ MATCH void func_801EFFE8(void) {
 
     Battle_ProjectRange();
     BMagic_SetXFixed((RANDOM_MASK(3)) | 0x18);
-    BMAGIC_DRAW_IN_ACTOR_MATRIX(func_801F03E0);
+    BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_SteroidsSpikeDraw);
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->unk_09 += 1;
     }

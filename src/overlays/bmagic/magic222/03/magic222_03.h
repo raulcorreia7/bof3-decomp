@@ -15,7 +15,7 @@ extern Callback g_BMagicCombustionShadowStepRoutines[];
 /* D_801F0D8C */
 extern Callback g_BMagicCombustionSparkStepRoutines[];
 /* func_801F0168 */
-void            Effect_SetActorMatrix3(void);
+void            Effect_SetActorMatrix_801F0168(void);
 /* func_801F0218 */
 void            BMagic_CombustionDrawSpark(void);
 

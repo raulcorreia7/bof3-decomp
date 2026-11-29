@@ -6,7 +6,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/func_801EEC28.h"
 
-MATCH void func_801EEC98(void) {
+/* func_801EEC98 */
+MATCH void BMagic_ChlorineStart(void) {
     BattleEffect* slot;
     PartyMember*  work;
     u16*          dst;
@@ -61,7 +62,8 @@ MATCH void func_801EEC98(void) {
     g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
 }
 
-MATCH void func_801EEF08(void) {
+/* func_801EEF08 */
+MATCH void BMagic_ChlorineRelease(void) {
     u32 slot;
     u32 i;
 
@@ -103,11 +105,12 @@ MATCH void func_801EF09C(void) {
 MATCH void func_801EF120(void) {
     SYS_DISPATCH_BYTE(D_801EF8A4, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        func_801EF3B8();
+        BMagic_ChlorineCloudDraw();
     }
 }
 
-MATCH void func_801EF198(void) {
+/* func_801EF198 */
+MATCH void BMagic_ChlorineCloudStart(void) {
     PartyMember* actor;
     PartyMember* work;
     u8           count;
@@ -137,7 +140,8 @@ MATCH void Effect_CountDownTimer(void) {
     BMagic_CountDownEffectTimer(1);
 }
 
-MATCH void func_801EF3B8(void) {
+/* func_801EF3B8 */
+MATCH void BMagic_ChlorineCloudDraw(void) {
     POLY_FT4* prim;
     s32       tpage;
 
@@ -159,7 +163,8 @@ MATCH void func_801EF3B8(void) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_FT4));
 }
 
-MATCH void func_801EF6B0(void) {
+/* func_801EF6B0 */
+MATCH void BMagic_ChlorineCopyTask(void) {
     StepRoutines4 handlers;
 
     handlers = D_801EEC18;
@@ -171,7 +176,8 @@ MATCH void func_801EF6B0(void) {
 
 #include "overlays/bmagic/shared/Effect_SetDuration.h"
 
-MATCH void func_801EF788(void) {
+/* func_801EF788 */
+MATCH void BMagic_ChlorineCopyPlay(void) {
     u8 timer;
     u8 next;
 

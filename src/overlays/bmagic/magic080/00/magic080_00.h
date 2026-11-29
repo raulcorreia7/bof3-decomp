@@ -34,6 +34,7 @@ extern Magic080Cell D_801EF13C[];
 
 void func_801EED94(void);
 
-void func_801EEF5C(void);
+/* func_801EEF5C */
+void BMagic_RecallDrawGlyphs(void);
 
 #endif

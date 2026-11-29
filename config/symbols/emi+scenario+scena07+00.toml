@@ -19,6 +19,7 @@ Scene_RunFrame = { addr = 0x801FA65C, type = "func", source = "Runs the routine 
 Scene_ModeEnterArea = { addr = 0x801FA6B4, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801FAA2C, type = "func", source = "Scenario mode 2: runs the routine of the current scenario progress step." }
 Scene_DispatchActor = { addr = 0x801FD3BC, type = "func", source = "dispatches a scenario actor to its callback handler" }
+Scene_Scenario7TestStepTrigger = { addr = 0x801FD67C, type = "func", source = "Scenario 7's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_DispatchByPosition = { addr = 0x801FDA98, type = "func", source = "dispatches a scene handler by position index" }
 Scene_SetPartyRyuYoungNinaYoungMomo = { addr = 0x801FDB34, type = "func", source = "Streams the EMI family for young Ryu, young Nina and Momo, empties g_Game.party_size and joins the three with Party_MemberJoin." }
 Scene_SetPartyRyuYoungNinaYoungGarr = { addr = 0x801FDB80, type = "func", source = "Streams the EMI family for young Ryu, young Nina and Garr, empties g_Game.party_size and joins the three in that order with Party_MemberJoin." }

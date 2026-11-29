@@ -7,7 +7,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 /* func_801EEFAC */
 #include "overlays/bmagic/shared/Effect_StartOrbit.h"
 
-MATCH void func_801EF16C(void) {
+/* func_801EF16C */
+MATCH void BMagic_DeathSparkConverge(void) {
     s32 threshold;
 
     g_BMagicOrbit->radius -= 2;
@@ -36,7 +37,8 @@ MATCH void func_801EF418(void) {
 /* func_801EF52C */
 #include "overlays/bmagic/shared/Effect_SetOrbitModelMatrix.h"
 
-MATCH void func_801EF5F4(void) {
+/* func_801EF5F4 */
+MATCH void BMagic_DeathDrawSpark(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;
@@ -74,7 +76,8 @@ MATCH void func_801EF5F4(void) {
     }
 }
 
-MATCH u32 func_801EF914(void) {
+/* func_801EF914 */
+MATCH u32 BMagic_DeathSparkAlloc(void) {
     u8 index;
 
     for (index = 0u; index < 96; index++) {

@@ -8,17 +8,25 @@ Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer,
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", size = 0x8C0, source = "Battle enemy battlers, one per enemy slot." }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
+BMagic_ChillTask = { addr = 0x801EEC24, type = "func", source = "Chill effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_ChillStart = { addr = 0x801EEC94, type = "func", source = "Chill effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_CountDownTimerCallSelector = { addr = 0x801EEF3C, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero asks the target selector for targets (Battle_ApplyDamageFlags with 0x20) and advances header.mode (byte 0x01) in magic067 (Chill)." }
+BMagic_ChillWaitChildren = { addr = 0x801EEFA4, type = "func", source = "Chill effect routine: wait children. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_ChillSpawnMarks = { addr = 0x801EF010, type = "func", source = "Chill effect routine: spawn marks. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_StartOnZeroTick = { addr = 0x801EF284, type = "func", source = "When the effect ticker (byte 0x0B) is zero raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic067 (Chill)." }
 BMagic_DispatchEffectMode = { addr = 0x801EF2D0, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic067." }
+BMagic_ChillRayStart = { addr = 0x801EF38C, type = "func", source = "Chill effect routine: ray start. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_ChillRayGrow = { addr = 0x801EF44C, type = "func", source = "Chill effect routine: ray grow. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_Drift = { addr = 0x801EF59C, type = "func", source = "Drifts the effect actor each frame along its phase (header.param.phase) and at effect timer (byte 0x09) value 0x30 lowers the ticker (byte 0x0B) of g_BattleEffectBattler and clears the effect in magic067 (Chill)." }
 Effect_SetFacingMatrix = { addr = 0x801EF688, type = "func", source = "Sets the GTE model matrix from the effect's facing and its position, half its height span deep, viewed through the camera in magic067." }
 Effect_ArmCounterNextStep = { addr = 0x801EFF8C, type = "func", source = "Clears the effect timer (byte 0x09), loads the effect counter (byte 0x0A) with 0x88 and runs the next-step routine in magic067 (Chill)." }
 Effect_CountUpAndStep = { addr = 0x801EFFCC, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 16 in magic067 (Chill)." }
 Effect_CountDownAndStep = { addr = 0x801F001C, type = "func", source = "Counts the effect counter (byte 0x0A) down and advances header.step (byte 0x02) at zero in magic067 (Chill)." }
 Effect_TickOnTimerZero = { addr = 0x801F0068, type = "func", source = "Counts the effect timer (byte 0x09) down by 1 per frame; at zero lowers the ticker (byte 0x0B) of g_BattleEffectBattler and clears the effect in magic067 (Chill)." }
+BMagic_ChillFlashDraw = { addr = 0x801F00C4, type = "func", source = "Chill effect routine: flash draw. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_QueueEntry = { addr = 0x801F02E4, type = "func", source = "Writes a battle queue entry from bytes 0x04 and 0x03 (func_800AEEC8), sets the effect ticker (byte 0x0B) to 1 and advances header.step (byte 0x02) in magic067 (Chill)." }
 Effect_TickOnZeroTick = { addr = 0x801F033C, type = "func", source = "When the effect ticker (byte 0x0B) is zero lowers the ticker of g_BattleEffectBattler and clears the effect in magic067 (Chill)." }
+BMagic_ChillEnemyStart = { addr = 0x801F03EC, type = "func", source = "Chill effect routine: enemy start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_AddActor = { addr = 0x801F043C, type = "func", source = "Adds the effect's actor and advances header.step (byte 0x02) once BATTLE_STATE_EFFECT_PLAYING is set in magic067 (Chill)." }
 Effect_End = { addr = 0x801F0498, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
 g_BMagicEffectModeRoutines = { addr = 0x801F04B8, source = "Handlers of magic067 (Chill), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }

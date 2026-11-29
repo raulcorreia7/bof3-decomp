@@ -4,7 +4,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC28(void) {
+/* func_801EEC28 */
+MATCH void BMagic_FirebreathBreathTask(void) {
     PartyMember* saved_task;
     PartyMember* saved_battler;
     u8           i;
@@ -102,7 +103,8 @@ MATCH void func_801EF090(void) {
 
 #include "overlays/bmagic/shared/Effect_DispatchStep.h"
 
-MATCH void func_801EF250(void) {
+/* func_801EF250 */
+MATCH void BMagic_FirebreathBreathEnemyStart(void) {
     g_Self                           = g_BattleEffectBattler;
     BATTLE_ACTIVE_WORK->param.unk_0B = 0;
     SELF(PartyMember)->unk_09        = 0;
@@ -126,12 +128,13 @@ MATCH void func_801EF324(void) {
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         func_801EFB90();
-        func_801EFC48();
+        BMagic_FirebreathBreathMoteDrawFlare();
         PopMatrix();
     }
 }
 
-MATCH void func_801EF3B8(void) {
+/* func_801EF3B8 */
+MATCH void BMagic_FirebreathBreathMoteStart(void) {
     PartyMember* work;
     PartyMember* actor;
     s32          angle;
@@ -169,7 +172,8 @@ MATCH void func_801EF3B8(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH void func_801EF540(void) {
+/* func_801EF540 */
+MATCH void BMagic_FirebreathBreathMoteFlow(void) {
     s32 angle;
     s32 phase;
     u8  count;
@@ -181,7 +185,7 @@ MATCH void func_801EF540(void) {
     SELF(PartyMember)->pos.x.fixed += FIXED_MUL(rsin(angle), 0x7000);
     SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->unk_0C), 0x7000);
     Battle_ProjectRange();
-    func_801EF7E8();
+    BMagic_FirebreathBreathMoteDraw();
     count                     = SELF(PartyMember)->unk_09 + 1;
     SELF(PartyMember)->unk_09 = count;
     if ((count & BYTE_MASK) == 0x10) {
@@ -189,7 +193,8 @@ MATCH void func_801EF540(void) {
     }
 }
 
-MATCH void func_801EF660(void) {
+/* func_801EF660 */
+MATCH void BMagic_FirebreathBreathMoteFade(void) {
     s32 angle;
     s32 phase;
     u8  timer_next;
@@ -201,7 +206,7 @@ MATCH void func_801EF660(void) {
     SELF(PartyMember)->pos.x.fixed += FIXED_MUL(rsin(angle), 0x7000);
     SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->unk_0C), 0x7000);
     Battle_ProjectRange();
-    func_801EF7E8();
+    BMagic_FirebreathBreathMoteDraw();
     SELF(PartyMember)->unk_09 += 1;
     timer_next               = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer = timer_next;
@@ -217,7 +222,8 @@ MATCH void func_801EF660(void) {
 
 /* Draw the magic046 glow quad around the effect: the radius grows with byte 0x09, the shade with
  * the timer (byte 0x0A). */
-MATCH void func_801EF7E8(void) {
+/* func_801EF7E8 */
+MATCH void BMagic_FirebreathBreathMoteDraw(void) {
     POLY_GT4* prim;
     s32       tpage;
 
@@ -259,7 +265,8 @@ MATCH void func_801EFB90(void) {
     BMAGIC_PROJECT_ACTOR_MATRIX(BATTLE_ACTIVE_WORK);
 }
 
-MATCH void func_801EFC48(void) {
+/* func_801EFC48 */
+MATCH void BMagic_FirebreathBreathMoteDrawFlare(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;

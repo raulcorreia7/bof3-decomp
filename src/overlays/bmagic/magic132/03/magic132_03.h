@@ -9,8 +9,10 @@ extern StepRoutines5 D_801EEC04;
 extern Callback      D_801EFD5C[];
 
 void func_801EF4A4(void);
-void func_801EF5B0(void);
+/* func_801EF5B0 */
+void BMagic_DoomBreathOrbDrawStream(void);
 
-void func_801EF914(void);
+/* func_801EF914 */
+void BMagic_DoomBreathOrbDrawGlow(void);
 
 #endif

@@ -6,7 +6,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/func_801EEC18.h"
 
-MATCH void func_801EEC88(void) {
+/* func_801EEC88 */
+MATCH void BMagic_MyollnirStart(void) {
     PartyMember* actor;
     PartyMember* work;
     u32          slot;
@@ -52,7 +53,8 @@ MATCH void func_801EEE70(void) {
     }
 }
 
-MATCH void func_801EEF98(void) {
+/* func_801EEF98 */
+MATCH void BMagic_MyollnirWaitChildren(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -65,7 +67,8 @@ MATCH void func_801EEF98(void) {
 
 #include "overlays/bmagic/shared/Effect_BrightenPalette.h"
 
-MATCH void func_801EF0EC(void) {
+/* func_801EF0EC */
+MATCH void BMagic_MyollnirEnd(void) {
     if (SELF(PartyMember)->param.unk_0B == 9) {
         GFX_PaletteFreeFadeTarget(g_Battle.selected_actor);
         Battle_FadePoisonedBattler(g_Battle.target_selector);
@@ -80,17 +83,19 @@ MATCH void func_801EF0EC(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrixRolled.h"
 
-MATCH void func_801EF264(void) {
+/* func_801EF264 */
+MATCH void BMagic_MyollnirBoltRun(void) {
     D_801F09A0[SELF(PartyMember)->header.step]();
     Battle_ProjectRange();
     if (SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrixRolled();
-        func_801EF8F0(0x60, 0x20, 7);
+        BMagic_MyollnirDrawBand(0x60, 0x20, 7);
         PopMatrix();
     }
 }
 
-MATCH void func_801EF2EC(void) {
+/* func_801EF2EC */
+MATCH void BMagic_MyollnirBoltStart(void) {
     SELF(PartyMember)->param.unk_0B = RANDOM_MASK(0xF);
     SELF(PartyMember)->unk_09       = 0;
     SELF(PartyMember)->timer        = 0;
@@ -100,7 +105,8 @@ MATCH void func_801EF2EC(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF374(void) {
+/* func_801EF374 */
+MATCH void BMagic_MyollnirGrowHold(void) {
     BattleEffectTimerStep();
 }
 
@@ -123,7 +129,8 @@ MATCH void func_801EF44C(void) {
     }
 }
 
-MATCH void func_801EF4C4(void) {
+/* func_801EF4C4 */
+MATCH void BMagic_MyollnirOrbRun(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -131,13 +138,14 @@ MATCH void func_801EF4C4(void) {
     Battle_ProjectRange();
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrixRolled();
-        func_801EF8F0(0x20, 0x50, 0xF);
-        func_801F070C();
+        BMagic_MyollnirDrawBand(0x20, 0x50, 0xF);
+        BMagic_MyollnirDrawFlash();
         PopMatrix();
     }
 }
 
-MATCH void func_801EF554(void) {
+/* func_801EF554 */
+MATCH void BMagic_MyollnirOrbStart(void) {
     PartyMember* work;
     s32          temp;
     s32          angle;
@@ -170,7 +178,8 @@ MATCH void func_801EF654(void) {
     BattleEffectTimerStep();
 }
 
-MATCH void func_801EF6C4(void) {
+/* func_801EF6C4 */
+MATCH void BMagic_MyollnirOrbCircle(void) {
     MagicOrbitProjectionStep(0x28);
 }
 
@@ -207,7 +216,8 @@ MATCH void func_801EF7D8(void) {
 /* Draws seventeen bands of three projected POLY_G4 quads, each band 0x40 deeper than the last: the
  * quads sway with the effect counter, their radius jitters by jitter_mask and their height by
  * band_height; the shades follow the counter and the first band fades to black. */
-MATCH void func_801EF8F0(s16 band_height, s16 radius, s16 jitter_mask) {
+/* func_801EF8F0 */
+MATCH void BMagic_MyollnirDrawBand(s16 band_height, s16 radius, s16 jitter_mask) {
     POLY_G4* prim;
     long     p;
     long     flag;
@@ -319,18 +329,20 @@ MATCH void func_801EF8F0(s16 band_height, s16 radius, s16 jitter_mask) {
     }
 }
 
-MATCH void func_801F0008(void) {
+/* func_801F0008 */
+MATCH void BMagic_MyollnirRingRun(void) {
     D_801F09C0[SELF(PartyMember)->header.step]();
     Battle_ProjectRange();
     if (SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrixRolled();
         Effect_DrawBolt();
-        func_801F070C();
+        BMagic_MyollnirDrawFlash();
         PopMatrix();
     }
 }
 
-MATCH void func_801F0090(void) {
+/* func_801F0090 */
+MATCH void BMagic_MyollnirRingStart(void) {
     PartyMember* work;
     s32          counter;
     s32          angle;
@@ -359,7 +371,8 @@ MATCH void func_801F0090(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH void func_801F01AC(void) {
+/* func_801F01AC */
+MATCH void BMagic_MyollnirRingGrow(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -372,7 +385,8 @@ MATCH void func_801F01AC(void) {
     }
 }
 
-MATCH void func_801F0200(void) {
+/* func_801F0200 */
+MATCH void BMagic_MyollnirRingCircle(void) {
     MagicOrbitProjectionStep(0x10);
 }
 
@@ -411,7 +425,8 @@ MATCH void func_801F0314(void) {
 
 #include "overlays/bmagic/shared/Effect_DrawBolt.h"
 
-MATCH void func_801F070C(void) {
+/* func_801F070C */
+MATCH void BMagic_MyollnirDrawFlash(void) {
     POLY_G3* primitive;
     s32*     radius;
     s32      angle;

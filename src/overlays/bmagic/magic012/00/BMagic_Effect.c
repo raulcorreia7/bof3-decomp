@@ -4,7 +4,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC04(void) {
+/* func_801EEC04 */
+MATCH void BMagic_BlitzTask(void) {
     BMagic_DispatchTaskPair(func_801EEC5C, func_801EEEAC);
 }
 
@@ -80,11 +81,13 @@ MATCH void func_801EEEAC(void) {
 /* func_801EEFF8 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF03C(void) {
+/* func_801EF03C */
+MATCH void BMagic_BlitzBoltRun(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 2, g_Self);
 }
 
-MATCH void func_801EF080(void) {
+/* func_801EF080 */
+MATCH void BMagic_BlitzBoltStart(void) {
     u8 value;
 
     value                     = SELF(PartyMember)->unk_09 - 1;
@@ -104,7 +107,8 @@ MATCH void func_801EF080(void) {
     }
 }
 
-MATCH void func_801EF188(void) {
+/* func_801EF188 */
+MATCH void BMagic_BlitzBoltSeek(void) {
     PartyMember* target;
     VECTOR       pos;
 
@@ -134,10 +138,11 @@ MATCH void func_801EF188(void) {
         SELF(PartyMember)->header.step += 1;
     }
     Battle_ProjectRange();
-    func_801EF79C(SELF(PartyMember)->param.unk_0B, 0);
+    BMagic_BlitzBoltDraw(SELF(PartyMember)->param.unk_0B, 0);
 }
 
-MATCH void func_801EF3C4(void) {
+/* func_801EF3C4 */
+MATCH void BMagic_BlitzBoltBounce(void) {
     s32          angle;
     s32          dz;
     u8           count;
@@ -157,10 +162,11 @@ MATCH void func_801EF3C4(void) {
         SELF(PartyMember)->header.step++;
     }
     Battle_ProjectRange();
-    func_801EF79C(SELF(PartyMember)->param.unk_0B, 1);
+    BMagic_BlitzBoltDraw(SELF(PartyMember)->param.unk_0B, 1);
 }
 
-MATCH void func_801EF4B8(void) {
+/* func_801EF4B8 */
+MATCH void BMagic_BlitzBoltNext(void) {
     s32 mode;
     u8  ready;
 
@@ -197,7 +203,8 @@ MATCH void func_801EF4B8(void) {
 
 #include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
 
-MATCH void func_801EF6A4(void) {
+/* func_801EF6A4 */
+MATCH void BMagic_BlitzBoltDrift(void) {
     VECTOR pos;
     u8     count;
 
@@ -212,10 +219,11 @@ MATCH void func_801EF6A4(void) {
         SELF(PartyMember)->header.step -= 1;
     }
     func_800AF764();
-    func_801EF79C(SELF(PartyMember)->param.unk_0B, 0);
+    BMagic_BlitzBoltDraw(SELF(PartyMember)->param.unk_0B, 0);
 }
 
-MATCH void func_801EF79C(u8 unused, s32 semi) {
+/* func_801EF79C */
+MATCH void BMagic_BlitzBoltDraw(u8 unused, s32 semi) {
     POLY_FT4* prim;
     s32       tpage;
     u8        trans;

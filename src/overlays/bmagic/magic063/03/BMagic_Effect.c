@@ -4,12 +4,13 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC18(void) {
+/* func_801EEC18 */
+MATCH void BMagic_SuddenDeathTask(void) {
     PartyMember* saved;
     PartyMember* swap;
     s32          count;
 
-    BMagic_DispatchTaskPair(func_801EECF8, Effect_StartOnZeroTick);
+    BMagic_DispatchTaskPair(BMagic_SuddenDeathSpawn, Effect_StartOnZeroTick);
     count = 0;
     do {
         if (D_801F0454[(u8)count << 5] & 0x1) {
@@ -24,7 +25,8 @@ MATCH void func_801EEC18(void) {
     } while ((u8)count < 96);
 }
 
-MATCH void func_801EECF8(void) {
+/* func_801EECF8 */
+MATCH void BMagic_SuddenDeathSpawn(void) {
     u8 slot;
     u8 i;
     u8 battler;
@@ -96,7 +98,7 @@ MATCH void func_801EEFE4(void) {
     SELF(PartyMember)->unk_09       = random + 1;
     SELF(PartyMember)->param.unk_0B = 0;
     SELF(PartyMember)->header.step += 1;
-    claimed = func_801F0354();
+    claimed = BMagic_SuddenDeathMoteAlloc();
     if (claimed != GAME_NONE) {
         offset                                  = claimed << 5;
         claims                                  = SELF(PartyMember);
@@ -140,7 +142,7 @@ MATCH void func_801EF1C8(void) {
     }
     i = 0;
     do {
-        slot = func_801F0354();
+        slot = BMagic_SuddenDeathMoteAlloc();
         if (slot != GAME_NONE) {
             off                                  = slot << 5;
             task                                 = SELF(PartyMember);
@@ -169,7 +171,7 @@ MATCH void func_801EF384(void) {
     SYS_DISPATCH_BYTE(D_801F040C, g_BMagicOrbit->header.step);
     if (g_BMagicOrbit->header.flags != 0 && g_BMagicOrbit->header.step != 0) {
         Effect_SetOrbitModelMatrix();
-        func_801EFA5C();
+        BMagic_SuddenDeathMoteDraw();
         PopMatrix();
     }
 }
@@ -177,7 +179,8 @@ MATCH void func_801EF384(void) {
 /* func_801EF40C */
 #include "overlays/bmagic/shared/Effect_StartOrbit.h"
 
-MATCH void func_801EF5CC(void) {
+/* func_801EF5CC */
+MATCH void BMagic_SuddenDeathBurstClose(void) {
     s32 threshold;
 
     g_BMagicOrbit->radius -= 2;
@@ -208,7 +211,8 @@ MATCH void func_801EF880(void) {
 
 /* Draws the four sparkle wedges round the orbiting effect: each a shaded triangle from
  * the centre to two corners from the wedge tables, lifted by a sine of the effect tick. */
-MATCH void func_801EFA5C(void) {
+/* func_801EFA5C */
+MATCH void BMagic_SuddenDeathMoteDraw(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;
@@ -244,16 +248,18 @@ MATCH void func_801EFA5C(void) {
     }
 }
 
-MATCH void func_801EFD7C(void) {
+/* func_801EFD7C */
+MATCH void BMagic_SuddenDeathOrbitRun(void) {
     SYS_DISPATCH_BYTE(D_801F0440, g_BMagicOrbit->header.step);
     if (g_BMagicOrbit->header.flags != 0 && g_BMagicOrbit->header.step != 0) {
         Effect_SetOrbitModelMatrix();
-        func_801EFA5C();
+        BMagic_SuddenDeathMoteDraw();
         PopMatrix();
     }
 }
 
-MATCH void func_801EFE04(void) {
+/* func_801EFE04 */
+MATCH void BMagic_SuddenDeathOrbitStart(void) {
     g_BMagicOrbit->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + (rsin(0) << 5);
     g_BMagicOrbit->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + (rcos(0) << 5);
     g_BMagicOrbit->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
@@ -268,7 +274,8 @@ MATCH void func_801EFE04(void) {
     g_BMagicOrbit->header.step += 1;
 }
 
-MATCH void func_801EFF18(void) {
+/* func_801EFF18 */
+MATCH void BMagic_SuddenDeathOrbitBrighten(void) {
     g_BMagicOrbit->angle       = (g_BMagicOrbit->angle + 0x20) & ANGLE_MASK;
     g_BMagicOrbit->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + (rsin((s16)g_BMagicOrbit->angle) << 5);
     g_BMagicOrbit->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + (rcos((s16)g_BMagicOrbit->angle) << 5);
@@ -279,7 +286,8 @@ MATCH void func_801EFF18(void) {
     }
 }
 
-MATCH void func_801EFFE8(void) {
+/* func_801EFFE8 */
+MATCH void BMagic_SuddenDeathOrbitCircle(void) {
     g_BMagicOrbit->angle       = (g_BMagicOrbit->angle + 0x20) & ANGLE_MASK;
     g_BMagicOrbit->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + (rsin(g_BMagicOrbit->angle) << 5);
     g_BMagicOrbit->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + (rcos((s16)g_BMagicOrbit->angle) << 5);
@@ -294,7 +302,8 @@ MATCH void func_801EFFE8(void) {
     }
 }
 
-MATCH void func_801F00F0(void) {
+/* func_801F00F0 */
+MATCH void BMagic_SuddenDeathOrbitSpin(void) {
     if (g_BattleEffectBattler->header.step == 3) {
         g_BMagicOrbit->unk_0B += 4;
         g_BMagicOrbit->angle = (g_BMagicOrbit->angle + 0x40) & ANGLE_MASK;
@@ -309,7 +318,8 @@ MATCH void func_801F00F0(void) {
     }
 }
 
-MATCH void func_801F0220(void) {
+/* func_801F0220 */
+MATCH void BMagic_SuddenDeathOrbitFade(void) {
     if (g_BattleEffectBattler->header.step == 3) {
         g_BMagicOrbit->unk_0B += 2;
         g_BMagicOrbit->angle = (g_BMagicOrbit->angle + 0x40) & ANGLE_MASK;
@@ -325,7 +335,8 @@ MATCH void func_801F0220(void) {
     }
 }
 
-MATCH u32 func_801F0354(void) {
+/* func_801F0354 */
+MATCH u32 BMagic_SuddenDeathMoteAlloc(void) {
     u8 index;
 
     for (index = 0u; index < 96; index++) {

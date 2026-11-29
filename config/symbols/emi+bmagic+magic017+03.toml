@@ -12,7 +12,14 @@ g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true }
 g_BattleEffects = { addr = 0x801EC330, alias = true }
 D_801EEC10 = { addr = 0x801EEC10, type = "Magic017StepRoutines", source = "Step handlers of magic017 (Astral Warp, Shadowwalk), run by header.step (byte 0x02) from func_801EF058; the eight Callback slots are copied to a local table first." }
 BMagic_DispatchMode = { addr = 0x801EEC38, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic017 (Astral Warp, Shadowwalk)." }
+BMagic_AstralWarpStart = { addr = 0x801EEC98, type = "func", source = "AstralWarp effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_ReleaseActiveBattlerOnTickerZero = { addr = 0x801EEF68, type = "func", source = "When the effect ticker (byte 0x0B) is zero advances the active battler's script (Battle_SelectActiveBattlerScript), clears its busy flag and advances header.mode (byte 0x01) in magic017 (Astral Warp, Shadowwalk)." }
+BMagic_AstralWarpEnd = { addr = 0x801EEFD8, type = "func", source = "AstralWarp effect routine: end. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DispatchEffectMode = { addr = 0x801EF014, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic017." }
+BMagic_AstralWarpImageRun = { addr = 0x801EF058, type = "func", source = "AstralWarp effect routine: image run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_AstralWarpImageLeap = { addr = 0x801EF300, type = "func", source = "AstralWarp effect routine: image leap. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_AstralWarpImageReturn = { addr = 0x801EF460, type = "func", source = "AstralWarp effect routine: image return. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_AstralWarpImageStrike = { addr = 0x801EF5FC, type = "func", source = "AstralWarp effect routine: image strike. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_AstralWarpImageScript = { addr = 0x801EF694, type = "func", source = "AstralWarp effect routine: image script. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_End = { addr = 0x801EF970, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
 g_BMagicEffectModeRoutines = { addr = 0x801EF990, source = "Handlers of magic017 (Astral Warp, Shadowwalk), run by header.mode (byte 0x01)." }

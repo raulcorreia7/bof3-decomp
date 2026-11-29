@@ -14,7 +14,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EEF34(void) {
-    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801EF788, func_801EF2F0, func_801EF3EC);
+    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801EF788, func_801EF2F0, BMagic_CharmMoteDraw);
 }
 
 /* At the ticker's zero, places the effect half a cell from the battler by the
@@ -47,7 +47,8 @@ MATCH void func_801EEFBC(void) {
     }
 }
 
-MATCH void func_801EF140(void) {
+/* func_801EF140 */
+MATCH void BMagic_CharmMoteToOwner(void) {
     u8 count;
     u8 timer;
 
@@ -92,7 +93,8 @@ MATCH void func_801EF2F0(void) {
     BMAGIC_SETUP_EFFECT_MATRIX();
 }
 
-MATCH void func_801EF3EC(void) {
+/* func_801EF3EC */
+MATCH void BMagic_CharmMoteDraw(void) {
     POLY_F4* prim;
     long     depth;
     long     flag;

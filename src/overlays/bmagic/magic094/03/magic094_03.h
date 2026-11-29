@@ -10,6 +10,7 @@ extern s32 D_1F800000_WORD[];
 
 extern Callback D_801EF988[];
 
-void func_801EED60(void);
+/* func_801EED60 */
+void BMagic_FrostWait(void);
 
 #endif

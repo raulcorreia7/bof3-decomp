@@ -13,7 +13,8 @@ extern Callback D_801EFC40[];
 /* The four facing angle offsets the wind sway adds to the phase. */
 extern s32      D_801EFC50[];
 
-void func_801EF1E8(void);
+/* func_801EF1E8 */
+void BMagic_TempestFlashDraw(void);
 
 extern Callback     D_801EFC44[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
@@ -23,6 +24,7 @@ extern BattleEffect D_801EFC60[];
 #define BMAGIC_EFFECT_SLOT_STEP func_801EF3C0
 extern StepRoutines3 D_801EEC04;
 void                 func_801EF3C0(void);
-void                 func_801EF7A8(void);
+/* func_801EF7A8 */
+void                 BMagic_TempestGustDraw(void);
 
 #endif

@@ -7,7 +7,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 /* Draws seventeen steps of four projected POLY_G4 bands, each step 0x40 deeper than the last: the bands sway with
  * the effect ticker, their radius jitters by jitter_mask and their height by up to three; the shades follow the
  * effect counter and the first step fades to black. */
-MATCH void func_801EF5C4(s16 band_height, u16 radius, u16 jitter_mask) {
+/* func_801EF5C4 */
+MATCH void BMagic_JoltBoltDrawBand(s16 band_height, u16 radius, u16 jitter_mask) {
     POLY_G4* prim;
     long     p;
     long     flag;
@@ -115,7 +116,7 @@ MATCH void func_801EF5C4(s16 band_height, u16 radius, u16 jitter_mask) {
     }
 }
 
-/* Draws the bands of func_801EF5C4 from half the radius, each band band_height high. */
+/* Draws the bands of BMagic_JoltBoltDrawBand from half the radius, each band band_height high. */
 MATCH void func_801EFE04(s16 band_height, s16 radius, u16 jitter_mask) {
     POLY_G4* prim;
     long     p;
@@ -284,7 +285,8 @@ MATCH void Effect_DrawBolt(void) {
 
 #include "overlays/bmagic/shared/BMagic_DrawFlickerRing.h"
 
-MATCH void func_801F083C(void) {
+/* func_801F083C */
+MATCH void BMagic_JoltBoltDrawFlash(void) {
     POLY_G3* prim;
     s32      i;
     s32      tpage;

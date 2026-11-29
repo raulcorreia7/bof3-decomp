@@ -98,7 +98,8 @@ static const Callback D_801F4908[2] = {
     func_801F3920,
 };
 
-MATCH s32 func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH s32 Area_RunMarker(void) {
     SYS_DISPATCH_BYTE(s_MarkerModeRoutines, SELF(Actor)->header.mode);
 }
 

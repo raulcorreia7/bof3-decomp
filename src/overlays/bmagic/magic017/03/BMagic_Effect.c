@@ -8,7 +8,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.h"
 
-MATCH void func_801EEC98(void) {
+/* func_801EEC98 */
+MATCH void BMagic_AstralWarpStart(void) {
     PartyMember* work;
     u32          index;
     u8           i;
@@ -42,7 +43,8 @@ MATCH void func_801EEC98(void) {
 
 #include "overlays/bmagic/shared/Effect_ReleaseActiveBattlerOnTickerZero.h"
 
-MATCH void func_801EEFD8(void) {
+/* func_801EEFD8 */
+MATCH void BMagic_AstralWarpEnd(void) {
     u16* flags;
 
     func_800AFC54();
@@ -53,7 +55,8 @@ MATCH void func_801EEFD8(void) {
 /* func_801EF014 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF058(void) {
+/* func_801EF058 */
+MATCH void BMagic_AstralWarpImageRun(void) {
     StepRoutines10 handlers;
 
     handlers = D_801EEC10;
@@ -103,7 +106,8 @@ MATCH void func_801EF248(void) {
     }
 }
 
-MATCH void func_801EF300(void) {
+/* func_801EF300 */
+MATCH void BMagic_AstralWarpImageLeap(void) {
     u8 count;
 
     count                     = SELF(PartyMember)->unk_09 + 1;
@@ -137,7 +141,8 @@ MATCH void func_801EF300(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF460(void) {
+/* func_801EF460 */
+MATCH void BMagic_AstralWarpImageReturn(void) {
     PartyMember* task;
     u8           timer;
 
@@ -169,7 +174,8 @@ MATCH void func_801EF460(void) {
     }
 }
 
-MATCH void func_801EF5FC(void) {
+/* func_801EF5FC */
+MATCH void BMagic_AstralWarpImageStrike(void) {
     u8 counter;
 
     if (BATTLE_ACTIVE_WORK->param.unk_0B == 1) {
@@ -184,7 +190,8 @@ MATCH void func_801EF5FC(void) {
     }
 }
 
-MATCH void func_801EF694(void) {
+/* func_801EF694 */
+MATCH void BMagic_AstralWarpImageScript(void) {
     if (Script_AnimStepOnce() != 0u) {
         SELF(PartyMember)->unk_09      = 8;
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;

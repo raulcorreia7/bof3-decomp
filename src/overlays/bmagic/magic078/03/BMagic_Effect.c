@@ -4,7 +4,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC04(void) {
+/* func_801EEC04 */
+MATCH void BMagic_LeechPowerTask(void) {
     Callback handlers[2] = {func_801EECFC, Effect_PlayOnIdleTick};
     s32      tpage;
 
@@ -52,7 +53,8 @@ MATCH void func_801EECFC(void) {
 /* func_801EEEE4 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EEF28(void) {
+/* func_801EEF28 */
+MATCH void BMagic_LeechPowerShellTask(void) {
     s32 tpage;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
@@ -70,7 +72,7 @@ MATCH void func_801EEF28(void) {
 
     if (g_BattleEffectBattler->param.unk_0B != 0xFF) {
         func_801EFEB8();
-        func_801EF318();
+        BMagic_LeechPowerShellDraw();
         PopMatrix();
     }
 
@@ -78,7 +80,8 @@ MATCH void func_801EEF28(void) {
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_BATTLE_SCENE, tpage);
 }
 
-MATCH void func_801EF08C(void) {
+/* func_801EF08C */
+MATCH void BMagic_LeechPowerShellGrow(void) {
     u8 count;
 
     count = SELF(PartyMember)->unk_09;
@@ -92,7 +95,8 @@ MATCH void func_801EF08C(void) {
 
 #include "overlays/bmagic/shared/Effect_CountDownAndStep.h"
 
-MATCH void func_801EF12C(void) {
+/* func_801EF12C */
+MATCH void BMagic_LeechPowerShellAim(void) {
     s32 angle;
     s32 target;
     s32 dir;
@@ -124,7 +128,8 @@ MATCH void func_801EF1CC(void) {
     }
 }
 
-MATCH void func_801EF228(void) {
+/* func_801EF228 */
+MATCH void BMagic_LeechPowerShellWaitOrb(void) {
     if (g_BattleEffectBattler->param.unk_0B == 2) {
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.step += 1;
@@ -138,7 +143,8 @@ MATCH void func_801EF278(void) {
     }
 }
 
-MATCH void func_801EF2CC(void) {
+/* func_801EF2CC */
+MATCH void BMagic_LeechPowerShellEnd(void) {
     u8 count;
 
     count                     = SELF(PartyMember)->unk_09 - 1;
@@ -151,7 +157,8 @@ MATCH void func_801EF2CC(void) {
 
 /* Draws the two leech rings and the centre quads and links both primitive runs into the map cell
  * by depth. */
-MATCH void func_801EF318(void) {
+/* func_801EF318 */
+MATCH void BMagic_LeechPowerShellDraw(void) {
     POLY_F4* prim;
     s32      ring;
     u8*      base;
@@ -289,14 +296,15 @@ MATCH void func_801EFEB8(void) {
     Camera_SetModelMatrix(&rot, &matrix);
 }
 
-MATCH void func_801EFF84(void) {
+/* func_801EFF84 */
+MATCH void BMagic_LeechPowerOrbTask(void) {
     s32 tpage;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_BATTLE_SCENE, tpage);
 
     if (SELF(PartyMember)->header.step != 0) {
-        BMAGIC_DRAW_IN_ACTOR_MATRIX(func_801F02FC);
+        BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_LeechPowerOrbDrawRings);
     }
 
     SYS_DISPATCH_BYTE(D_801F08C4, SELF(PartyMember)->header.step);
@@ -346,7 +354,8 @@ MATCH void Effect_PlayCueOnTimeout(void) {
     }
 }
 
-MATCH void func_801F0230(void) {
+/* func_801F0230 */
+MATCH void BMagic_LeechPowerOrbMerge(void) {
     PartyMember* linked;
 
     linked = SELF(PartyMember)->unk_4C;
@@ -358,7 +367,8 @@ MATCH void func_801F0230(void) {
     }
 }
 
-MATCH void func_801F02B4(void) {
+/* func_801F02B4 */
+MATCH void BMagic_LeechPowerOrbEnd(void) {
     u8 timer;
 
     timer                    = SELF(PartyMember)->timer + 1;
@@ -370,7 +380,8 @@ MATCH void func_801F02B4(void) {
 
 /* Draws a sphere of 8 bands of 16 additive flat quads around the actor, radius four times byte 0x09;
  * from step 5 the quads fade with the timer. */
-MATCH void func_801F02FC(void) {
+/* func_801F02FC */
+MATCH void BMagic_LeechPowerOrbDrawRings(void) {
     POLY_F4* prim;
     long     depth;
     long     flag;

@@ -16,8 +16,10 @@ extern Callback D_801F049C[];
 extern Offset2 D_801F04A4[6];
 
 void func_801F0138(void);
-void func_801F01E8(void);
+/* func_801F01E8 */
+void BMagic_RagnarokDrawSpark(void);
 
-void func_801EF148(void);
+/* func_801EF148 */
+void BMagic_RagnarokDrawScreenTint(void);
 
 #endif

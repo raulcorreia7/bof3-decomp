@@ -6,13 +6,14 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/func_801EEC14.h"
 
-MATCH void func_801EEC80(void) {
+/* func_801EEC80 */
+MATCH void BMagic_UtmostAttackStart(void) {
     PartyMember* saved_work;
 
     SELF(PartyMember)->pos.x.fixed = D_801EC2E0->target.party->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = D_801EC2E0->target.party->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = D_801EC2E0->target.party->pos.z.fixed + 0x01000000;
-    func_801EEFF4();
+    BMagic_UtmostAttackClearStreaks();
     saved_work = SELF(PartyMember);
     g_Self     = D_801EC2E0->target.party;
     Script_Select(1U);
@@ -20,7 +21,8 @@ MATCH void func_801EEC80(void) {
     saved_work->header.mode += 1;
 }
 
-MATCH void func_801EED2C(void) {
+/* func_801EED2C */
+MATCH void BMagic_UtmostAttackWaitCaster(void) {
     PartyMember* saved;
 
     saved  = SELF(PartyMember);
@@ -34,11 +36,12 @@ MATCH void func_801EED2C(void) {
     g_Self = saved;
 }
 
-MATCH void func_801EEDB0(void) {
+/* func_801EEDB0 */
+MATCH void BMagic_UtmostAttackStream(void) {
     u8 timer;
 
     func_801EF258();
-    func_801EF118();
+    BMagic_UtmostAttackDrawStreaks();
     timer                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = timer;
     if (timer == 0) {
@@ -51,13 +54,14 @@ MATCH void func_801EEDB0(void) {
 MATCH void func_801EEE34(void) {
     u16* flags;
 
-    if ((func_801EF118() & BYTE_MASK) == 0) {
+    if ((BMagic_UtmostAttackDrawStreaks() & BYTE_MASK) == 0) {
         BATTLE_RAISE_STATE(BATTLE_STATE_EFFECT_PLAYING);
         Effect_Reset();
     }
 }
 
-MATCH void func_801EEE7C(BMagicStreakSegment* segment) {
+/* func_801EEE7C */
+MATCH void BMagic_UtmostAttackDrawStreak(BMagicStreakSegment* segment) {
     POLY_G4* prim;
     /* FAKE: retail reserves 8 bytes below point[] that no statement uses; pure C 60 of 79 instructions. */
     FAKE_STACK_PADS(u8, 8);
@@ -96,7 +100,8 @@ MATCH BMagicStreakSegment* func_801EEFB8(void) {
     return NULL;
 }
 
-MATCH void func_801EEFF4(void) {
+/* func_801EEFF4 */
+MATCH void BMagic_UtmostAttackClearStreaks(void) {
     BMagicStreakSegment* record;
     u8                   index;
 
@@ -109,7 +114,8 @@ MATCH void func_801EEFF4(void) {
     } while (index < 128);
 }
 
-MATCH void func_801EF020(BMagicStreakSegment* record) {
+/* func_801EF020 */
+MATCH void BMagic_UtmostAttackInitStreak(BMagicStreakSegment* record) {
     s32 offset;
 
     record->active = 1;
@@ -127,7 +133,8 @@ MATCH void func_801EF020(BMagicStreakSegment* record) {
     record->tail_color.b = 0;
 }
 
-MATCH u8 func_801EF118(void) {
+/* func_801EF118 */
+MATCH u8 BMagic_UtmostAttackDrawStreaks(void) {
     BMagicStreakSegment* record;
     u8                   i;
     u8                   drawn;
@@ -138,7 +145,7 @@ MATCH u8 func_801EF118(void) {
     func_801AFE18();
     for (record = D_801EF2A8, i = 0; i < 128; record++, i++) {
         if (record->active != 0) {
-            func_801EEE7C(record);
+            BMagic_UtmostAttackDrawStreak(record);
             drawn = 1;
             record->head.vx += record->velocity.vx;
             record->head.vy += record->velocity.vy;
@@ -161,7 +168,7 @@ MATCH void func_801EF258(void) {
     for (i = 0; i < 8; i++) {
         record = func_801EEFB8();
         if (record != NULL) {
-            func_801EF020(record);
+            BMagic_UtmostAttackInitStreak(record);
         }
     }
 }

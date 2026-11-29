@@ -18,11 +18,14 @@ extern BattleEffect D_801F03E4[];
 #define BMAGIC_EFFECT_COUNT 64
 /* func_800AED5C */
 u8   Battle_CanTarget(s32 selector, u32 battler_index);
-void func_801EF79C(void);
+/* func_801EF79C */
+void BMagic_SnapWaveDrawRingA(void);
 void func_801EF648(void);
-void func_801EFAA8(void);
+/* func_801EFAA8 */
+void BMagic_SnapWaveDrawRingB(void);
 void func_801EFDB4(void);
-void func_801F0164(void);
+/* func_801F0164 */
+void BMagic_SnapSparkDraw(void);
 
 /* The wave band scratch: the wave height, the facing angle and the band shade, then the quad corners (g_ScratchPadVectors). */
 #define WAVE_HEIGHT g_ScratchPad.cells.words[0]

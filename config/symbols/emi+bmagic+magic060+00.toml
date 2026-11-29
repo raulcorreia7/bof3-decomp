@@ -9,6 +9,13 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true, source = "The enemy battlers of the battle, indexed by slot minus BATTLE_PARTY_CHARACTERS_COUNT; Battle_DrawEnemyNamePanel draws the name of each one whose unk_7F is 1." }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 jtbl_801EEC1C = { addr = 0x801EEC1C, type = "Callback", source = "The switch table of func_801EFCE8: the jump targets of its jr dispatch." }
+BMagic_IdentifyTask = { addr = 0x801EEC34, type = "func", source = "Identify effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_IdentifyStart = { addr = 0x801EECA4, type = "func", source = "Identify effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_IdentifyWaitOpen = { addr = 0x801EED68, type = "func", source = "Identify effect routine: wait open. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_IdentifyShowTimed = { addr = 0x801EEE00, type = "func", source = "Identify effect routine: show timed. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_IdentifyShowUntilInput = { addr = 0x801EEE84, type = "func", source = "Identify effect routine: show until input. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_IdentifyEnd = { addr = 0x801EEF04, type = "func", source = "Identify effect routine: end. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_IdentifyRoll = { addr = 0x801EEF50, type = "func", source = "Identify effect routine: roll. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_MarkTargetIdentified = { addr = 0x801EF0B8, type = "func", source = "Sets the bit of the targeted enemy type in g_IdentifiedEnemies in magic060 (Identify)." }
 Effect_TargetIsIdentified = { addr = 0x801EF118, type = "func", source = "Returns whether the bit of the targeted enemy type is set in g_IdentifiedEnemies in magic060 (Identify)." }
 Effect_DrawText = { addr = 0x801EF590, type = "func", source = "draws up to 12 eight-by-twelve glyphs of a character name or number from the font page" }

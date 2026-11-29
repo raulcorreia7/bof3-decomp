@@ -22,6 +22,7 @@ static inline PartyMember* Effect_GetTarget(BattleEffect* effect) {
     return *(PartyMember**)&effect->target.party;
 }
 
-void func_801EF6A0(void);
+/* func_801EF6A0 */
+void BMagic_RottenBreathMoteDraw(void);
 
 #endif

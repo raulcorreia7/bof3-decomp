@@ -17,6 +17,8 @@ Scene_RunFrame = { addr = 0x801F78D0, type = "func", source = "Runs the routine 
 Scene_ModeEnterArea = { addr = 0x801F7920, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801F83D8, type = "func", source = "Scenario mode 2: runs the routine of the current scenario progress step." }
 Scene_DispatchActor = { addr = 0x801FC5E4, type = "func", source = "dispatches a scenario actor to its callback handler" }
+Scene_Scenario9TestStepTrigger = { addr = 0x801FC91C, type = "func", source = "Scenario 9's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
+Scene_Scenario9TestCellTrigger = { addr = 0x801FD280, type = "func", source = "Scenario 9's hook that tests the party cell against the scenario cell triggers; the port's routine at the same address is the scenario's CellHook slot." }
 Scene_JoinAdultNinaWithGarr = { addr = 0x801FDCF4, type = "func", source = "loads RyuAdult/NinaAdult/Garr archives, builds field battlers, joins adult Nina and reloads palettes (scena09)" }
 Scene_JoinGarrWithAdultNina = { addr = 0x801FDD38, type = "func", source = "loads RyuAdult/NinaAdult/Garr archives, builds field battlers, joins Garr and reloads palettes (scena09)" }
 Scene_JoinAdultNinaMomo = { addr = 0x801FDD7C, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild, joins character 8 (CHAR_ID_NINA_ADULT) then character 5 (CHAR_ID_MOMO) with Party_MemberJoin and restages every party palette through Party_LoadPalettes." }

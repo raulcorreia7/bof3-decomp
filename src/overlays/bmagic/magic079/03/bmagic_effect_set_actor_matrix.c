@@ -4,7 +4,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEE64(void) {
+/* func_801EEE64 */
+MATCH void BMagic_DrainOrbAPlace(void) {
     SELF(PartyMember)->pos.x.fixed  = g_BattleSelectedActor->pos.x.fixed - 0x4000;
     SELF(PartyMember)->pos.y.fixed  = g_BattleSelectedActor->pos.y.fixed - 0x4000;
     SELF(PartyMember)->pos.z.fixed  = g_BattleSelectedActor->pos.z.fixed + 0x04000000;
@@ -27,7 +28,8 @@ MATCH void func_801EEEE4(void) {
     }
 }
 
-MATCH void func_801EEF34(void) {
+/* func_801EEF34 */
+MATCH void BMagic_DrainOrbARun(void) {
     u8 count;
     u8 value;
 
@@ -43,7 +45,8 @@ MATCH void func_801EEF34(void) {
     }
 }
 
-MATCH void func_801EEFB8(void) {
+/* func_801EEFB8 */
+MATCH void BMagic_DrainOrbASignal(void) {
     u8 count;
     u8 timer_next;
 
@@ -72,7 +75,7 @@ MATCH void func_801EF048(void) {
 }
 
 MATCH void func_801EF0A8(void) {
-    BMAGIC_DISPATCH_AND_DRAW(D_801F02C8, func_801EF458);
+    BMAGIC_DISPATCH_AND_DRAW(D_801F02C8, BMagic_DrainOrbDraw);
 }
 
 MATCH void func_801EF130(void) {
@@ -91,7 +94,8 @@ MATCH void func_801EF130(void) {
     }
 }
 
-MATCH void func_801EF1DC(void) {
+/* func_801EF1DC */
+MATCH void BMagic_DrainOrbBDrop(void) {
     PartyMember* work;
     u8           timer;
 
@@ -105,7 +109,8 @@ MATCH void func_801EF1DC(void) {
     }
 }
 
-MATCH void func_801EF23C(void) {
+/* func_801EF23C */
+MATCH void BMagic_DrainOrbBRun(void) {
     u8 count;
     u8 value;
 
@@ -154,7 +159,8 @@ MATCH void func_801EF348(void) {
 /* Draws the effect's spiral: twenty-four rings of eight quads sweep from the effect's start angle,
  * each ring one shade darker and 0x28 deeper; the step 2 and 3 branches flicker the first ring
  * against the radius tables. */
-MATCH void func_801EF458(void) {
+/* func_801EF458 */
+MATCH void BMagic_DrainOrbDraw(void) {
     POLY_G4* prim;
     SVECTOR  sway;
     SVECTOR  sway2;
@@ -261,10 +267,11 @@ MATCH void func_801EF458(void) {
 }
 
 MATCH void func_801EFBEC(void) {
-    BMAGIC_DISPATCH_AND_DRAW(D_801F035C, func_801F002C);
+    BMAGIC_DISPATCH_AND_DRAW(D_801F035C, BMagic_DrainOrbDrawDisc);
 }
 
-MATCH void func_801EFC74(void) {
+/* func_801EFC74 */
+MATCH void BMagic_DrainOrbCPlace(void) {
     PartyMember* src;
 
     src                            = g_Battle.selected_actor;
@@ -301,7 +308,7 @@ MATCH void func_801EFD84(void) {
 }
 
 MATCH void func_801EFE00(void) {
-    BMAGIC_DISPATCH_AND_DRAW(D_801F036C, func_801F002C);
+    BMAGIC_DISPATCH_AND_DRAW(D_801F036C, BMagic_DrainOrbDrawDisc);
 }
 
 MATCH void func_801EFE88(void) {
@@ -346,7 +353,8 @@ MATCH void func_801EFFB0(void) {
     }
 }
 
-MATCH void func_801F002C(void) {
+/* func_801F002C */
+MATCH void BMagic_DrainOrbDrawDisc(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;

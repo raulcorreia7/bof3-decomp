@@ -6,7 +6,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/func_801EEC24.h"
 
-MATCH void func_801EEC90(void) {
+/* func_801EEC90 */
+MATCH void BMagic_RestTintSet(void) {
     PartyMember** actor;
 
     actor = &g_Battle.selected_actor;
@@ -30,7 +31,8 @@ MATCH void Effect_BrightenPalette(void) {
     }
 }
 
-MATCH void func_801EEE40(void) {
+/* func_801EEE40 */
+MATCH void BMagic_RestDim(void) {
     g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.r--;
     g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.g--;
     g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.b--;
@@ -47,7 +49,8 @@ MATCH void func_801EEE40(void) {
 
 #include "shared/Effect_PlayOnce.h"
 
-MATCH void func_801EF000(void) {
+/* func_801EF000 */
+MATCH void BMagic_RestTaskB(void) {
     StepRoutines4 handlers;
 
     handlers = D_801EEC14;
@@ -65,7 +68,8 @@ MATCH void func_801EF0F8(void) {
     }
 }
 
-MATCH void func_801EF20C(void) {
+/* func_801EF20C */
+MATCH void BMagic_RestLighten(void) {
     g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.r++;
     g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.g++;
     g_PaletteFades[SELF(PartyMember)->param.unk_0B].offset.b++;

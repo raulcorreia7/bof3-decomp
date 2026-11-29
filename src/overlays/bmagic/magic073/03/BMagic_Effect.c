@@ -7,11 +7,12 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC28(void) {
+/* func_801EEC28 */
+MATCH void BMagic_VitalizeTask(void) {
     PartyMember* saved;
     u8           i;
 
-    BMagic_DispatchTaskPair(func_801EED18, func_801EEF50);
+    BMagic_DispatchTaskPair(BMagic_VitalizeSpawn, func_801EEF50);
 
     for (i = 0; i < BMAGIC_EFFECT_COUNT; i++) {
         if (BMAGIC_EFFECT_SLOTS[i].header.flags & BMAGIC_EFFECT_IN_USE) {
@@ -24,7 +25,8 @@ MATCH void func_801EEC28(void) {
     }
 }
 
-MATCH void func_801EED18(void) {
+/* func_801EED18 */
+MATCH void BMagic_VitalizeSpawn(void) {
     u32 slot;
     u8  i;
     u8  battler;
@@ -51,7 +53,8 @@ MATCH void func_801EEFF4(void) {
     BMAGIC_DISPATCH_STEP_HANDLERS(D_801EEC04, header.step);
 }
 
-MATCH void func_801EF06C(void) {
+/* func_801EF06C */
+MATCH void BMagic_VitalizeActorStart(void) {
     PartyMember* battler;
     u8           slot;
     u8           index;

@@ -4,7 +4,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC04(void) {
+/* func_801EEC04 */
+MATCH void BMagic_HypnotizeTask(void) {
     Callback handlers[2] = {func_801EEC5C, func_801EED1C};
     SYS_DISPATCH_TASK(handlers, 1, g_Self);
 }
@@ -26,19 +27,21 @@ MATCH void func_801EEC5C(void) {
 
 #include "overlays/bmagic/shared/Effect_PlayOnIdleTick.h"
 
-MATCH void func_801EED7C(void) {
+/* func_801EED7C */
+MATCH void BMagic_HypnotizeChild(void) {
     SYS_DISPATCH_BYTE(D_801EFC9C, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0) {
         func_801EF5C0();
-        func_801EF6C0();
+        BMagic_HypnotizeDrawQuads();
         PopMatrix();
         func_801EF180();
-        func_801EF2D4();
+        BMagic_HypnotizeDrawRays();
         PopMatrix();
     }
 }
 
-MATCH void func_801EEE0C(void) {
+/* func_801EEE0C */
+MATCH void BMagic_HypnotizeChildInit(void) {
     PartyMember* battler;
     u32          slot;
 
@@ -67,7 +70,8 @@ MATCH void func_801EEE0C(void) {
     SND_SEQueueSelection(0x100);
 }
 
-MATCH void func_801EEF48(void) {
+/* func_801EEF48 */
+MATCH void BMagic_HypnotizeChildFly(void) {
     s32 vec[4];
 
     SELF(PartyMember)->timer += 1;
@@ -81,7 +85,8 @@ MATCH void func_801EEF48(void) {
     }
 }
 
-MATCH void func_801EF020(void) {
+/* func_801EF020 */
+MATCH void BMagic_HypnotizeChildChime(void) {
     u8 temp_v0;
 
     temp_v0                  = SELF(PartyMember)->timer + 1;
@@ -95,7 +100,8 @@ MATCH void func_801EF020(void) {
 
 #include "overlays/bmagic/shared/Effect_AdvanceOnTick.h"
 
-MATCH void func_801EF0E0(void) {
+/* func_801EF0E0 */
+MATCH void BMagic_HypnotizeChildHold(void) {
     u8 timer;
 
     timer                    = SELF(PartyMember)->timer + 1;
@@ -105,7 +111,8 @@ MATCH void func_801EF0E0(void) {
     }
 }
 
-MATCH void func_801EF130(void) {
+/* func_801EF130 */
+MATCH void BMagic_HypnotizeChildEnd(void) {
     u8 timer_next;
 
     timer_next               = SELF(PartyMember)->timer + 1;
@@ -166,7 +173,8 @@ MATCH void func_801EF180(void) {
 
 /* Draws a fan of projected LINE_F2 rays, one per count up to the effect counter 0x09: each ray swings by an
  * thirty-second of a turn more and its x falls with the timer; in mode 5 the rays turn semi-transparent and fade. */
-MATCH void func_801EF2D4(void) {
+/* func_801EF2D4 */
+MATCH void BMagic_HypnotizeDrawRays(void) {
     LINE_F2* prim;
     long     p;
     long     flag;
@@ -227,7 +235,8 @@ MATCH void func_801EF5C0(void) {
 
 /* Draws two semi-transparent diamonds as projected POLY_G4 quads, the second turned an eighth of a turn from the
  * first: the radius grows with the timer in mode 1 up to 0xC0, and the shade fades with the timer in mode 5. */
-MATCH void func_801EF6C0(void) {
+/* func_801EF6C0 */
+MATCH void BMagic_HypnotizeDrawQuads(void) {
     POLY_G4* prim;
     long     p;
     long     flag;

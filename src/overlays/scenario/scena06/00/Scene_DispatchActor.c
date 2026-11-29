@@ -251,7 +251,8 @@ MATCH s8 func_801FD748(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta
     return 0;
 }
 
-MATCH s32 func_801FD800(s32 x, s32 y) {
+/* func_801FD800 */
+MATCH s32 Scene_Scenario6TestStepTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_WYNDIA_CASTLE) {
         if ((x == TO_COORD(49) || x == TO_COORD_HALF(49)) && (u32)(y - TO_COORD(39)) <= TO_COORD_HALF(2)) {
             Game_SetScriptActive();
@@ -331,7 +332,8 @@ MATCH s32 func_801FD800(s32 x, s32 y) {
     return 0;
 }
 
-MATCH s8 func_801FDD14(s32 x, s32 y) {
+/* func_801FDD14 */
+MATCH s8 Scene_Scenario6TestCellTrigger(s32 x, s32 y) {
     SCENE_PROBE_POSITION(D_801FE478, 4, D_801FE48C);
 }
 

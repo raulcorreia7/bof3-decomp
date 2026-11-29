@@ -4,7 +4,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC10(void) {
+/* func_801EEC10 */
+MATCH void BMagic_LavaburstTask(void) {
     StepRoutines3 handlers = D_801EEC04;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
@@ -15,7 +16,8 @@ MATCH void func_801EEC10(void) {
     BMAGIC_RUN_EFFECT_SLOTS(D_801F0578, func_801EFD50);
 }
 
-MATCH void func_801EED18(void) {
+/* func_801EED18 */
+MATCH void BMagic_LavaburstStart(void) {
     PartyMember* owner;
     s32          i;
     u8           slot;

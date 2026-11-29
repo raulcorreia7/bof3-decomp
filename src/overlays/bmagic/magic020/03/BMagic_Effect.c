@@ -9,7 +9,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* Start the magic020 effect: four copies of the caster in mode 1 (arg 4 down to 1), one more
  * in mode 0, then the caster sprite cell, and Battle_PlayActiveBattlerSE(2, 0) for a party caster. */
-MATCH void func_801EECC0(void) {
+/* func_801EECC0 */
+MATCH void BMagic_DisembowelStart(void) {
     u32 index;
     s32 i;
 
@@ -47,7 +48,8 @@ MATCH void func_801EECC0(void) {
     g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
 }
 
-MATCH void func_801EF0F8(void) {
+/* func_801EF0F8 */
+MATCH void BMagic_DisembowelDarken(void) {
     PartyMember* work;
     u32          slot;
     u8           i;
@@ -88,7 +90,8 @@ MATCH void func_801EF234(void) {
     }
 }
 
-MATCH void func_801EF2A8(void) {
+/* func_801EF2A8 */
+MATCH void BMagic_DisembowelEnd(void) {
     if (SELF(PartyMember)->param.unk_0B == 0xFF) {
         func_800AFC54();
         BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
@@ -104,7 +107,8 @@ MATCH void func_801EF2A8(void) {
 /* func_801EF398 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF3DC(void) {
+/* func_801EF3DC */
+MATCH void BMagic_DisembowelLeadRun(void) {
     StepRoutines8 handlers = D_801EEC1C;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -113,7 +117,8 @@ MATCH void func_801EF3DC(void) {
     }
 }
 
-MATCH void func_801EF498(void) {
+/* func_801EF498 */
+MATCH void BMagic_DisembowelLeadStart(void) {
     PartyMember* work;
     s32          z;
 
@@ -128,7 +133,8 @@ MATCH void func_801EF498(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH void func_801EF518(void) {
+/* func_801EF518 */
+MATCH void BMagic_DisembowelLeadApproach(void) {
     PartyMember** selected;
 
     selected = &g_Battle.selected_actor;
@@ -151,7 +157,8 @@ MATCH void func_801EF5A4(void) {
     }
 }
 
-MATCH void func_801EF608(void) {
+/* func_801EF608 */
+MATCH void BMagic_DisembowelLeadWaitSlashes(void) {
     if ((BATTLE_ACTIVE_WORK->param.unk_0B == 0) && (Script_AnimStepOnce() & BYTE_MASK)) {
         SELF(PartyMember)->unk_09 = 0x10;
         SELF(PartyMember)->header.step += 1;
@@ -191,7 +198,8 @@ MATCH void func_801EF720(void) {
     }
 }
 
-MATCH void func_801EF7D0(void) {
+/* func_801EF7D0 */
+MATCH void BMagic_DisembowelLeadBrighten(void) {
     SELF(PartyMember)->unk_5D += 0x10;
     SELF(PartyMember)->unk_5E += 0x10;
     SELF(PartyMember)->unk_5F += 0x10;
@@ -206,7 +214,8 @@ MATCH void Effect_End(void) {
     Effect_Reset();
 }
 
-MATCH void func_801EF894(void) {
+/* func_801EF894 */
+MATCH void BMagic_DisembowelShadowRun(void) {
     StepRoutines3 handlers;
 
     handlers = D_801EEC3C;
@@ -216,7 +225,8 @@ MATCH void func_801EF894(void) {
     }
 }
 
-MATCH void func_801EF928(void) {
+/* func_801EF928 */
+MATCH void BMagic_DisembowelShadowStart(void) {
     PartyMember* work;
     PartyMember* source;
     u8           count;
@@ -238,7 +248,8 @@ MATCH void func_801EF928(void) {
     }
 }
 
-MATCH void func_801EFA70(void) {
+/* func_801EFA70 */
+MATCH void BMagic_DisembowelShadowApproach(void) {
     PartyMember** selected;
 
     selected = &g_Battle.selected_actor;
@@ -255,11 +266,13 @@ MATCH void Effect_End_801EFAD4(void) {
 
 #include "overlays/bmagic/shared/BMagic_RunEffectStep.h"
 
-MATCH void func_801EFAF4(void) {
-    BMAGIC_RUN_EFFECT_STEP(func_801EFBA0, func_801EFD10);
+/* func_801EFAF4 */
+MATCH void BMagic_DisembowelSlashRun(void) {
+    BMAGIC_RUN_EFFECT_STEP(BMagic_DisembowelSlashStart, func_801EFD10);
 }
 
-MATCH void func_801EFBA0(void) {
+/* func_801EFBA0 */
+MATCH void BMagic_DisembowelSlashStart(void) {
     PartyMember* actor;
     PartyMember* work;
     u8           timer;

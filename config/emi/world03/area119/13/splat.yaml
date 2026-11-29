@@ -9,7 +9,7 @@ segments:
     subsegments:
       - [0x0, .data, g_AreaModuleId]
       - [0x4, c, func_801F2C04]
-      - [0x48, c, func_801F2C48]
+      - [0x48, c, Area_PickRandomMode]
       - [0x88, c, func_801F2C88]
       - [0xE0, c, func_801F2CE0]
       - [0x118, c, func_801F2D18]

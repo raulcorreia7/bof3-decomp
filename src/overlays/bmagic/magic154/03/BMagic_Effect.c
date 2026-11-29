@@ -8,7 +8,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.h"
 
-MATCH void func_801EEC90(void) {
+/* func_801EEC90 */
+MATCH void BMagic_MightyChopStart(void) {
     PartyMember* work;
     u32          slot;
     u32          i;
@@ -35,7 +36,8 @@ MATCH void func_801EEC90(void) {
     SELF(PartyMember)->header.mode++;
 }
 
-MATCH void func_801EEE94(void) {
+/* func_801EEE94 */
+MATCH void BMagic_MightyChopThrow(void) {
     u32          i;
     s8           anchor;
     u8           slot;
@@ -66,7 +68,8 @@ MATCH void func_801EEE94(void) {
     }
 }
 
-MATCH void func_801EEFE0(void) {
+/* func_801EEFE0 */
+MATCH void BMagic_MightyChopEnd(void) {
     if (SELF(PartyMember)->unk_09 == 0) {
         Battle_SelectActiveBattlerScript(4, 0);
         BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
@@ -80,7 +83,8 @@ MATCH void func_801EEFE0(void) {
 /* func_801EF0C0 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF104(void) {
+/* func_801EF104 */
+MATCH void BMagic_MightyChopBladeRun(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicEffectModeRoutines + 2, SELF(PartyMember)->header.step);
@@ -90,7 +94,8 @@ MATCH void func_801EF104(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-MATCH void func_801EF1EC(void) {
+/* func_801EF1EC */
+MATCH void BMagic_MightyChopBladeStart(void) {
     u8 timer;
 
     timer                     = SELF(PartyMember)->unk_09 - 1;
@@ -122,7 +127,8 @@ MATCH void func_801EF1EC(void) {
     }
 }
 
-MATCH void func_801EF380(void) {
+/* func_801EF380 */
+MATCH void BMagic_MightyChopBladeGrow(void) {
     PartyMember* work;
     u8           count;
 
@@ -136,7 +142,8 @@ MATCH void func_801EF380(void) {
     }
 }
 
-MATCH void func_801EF3E4(void) {
+/* func_801EF3E4 */
+MATCH void BMagic_MightyChopBladeShrink(void) {
     PartyMember* work = SELF(PartyMember);
     u8           timer;
     work->scale.x -= 0x4000;
@@ -157,7 +164,8 @@ MATCH void func_801EF454(void) {
     }
 }
 
-MATCH void func_801EF4B4(void) {
+/* func_801EF4B4 */
+MATCH void BMagic_MightyChopCopyRun(void) {
     StepRoutines4 handlers = D_801EEC14;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -168,7 +176,8 @@ MATCH void func_801EF4B4(void) {
 
 #include "overlays/bmagic/shared/Effect_SetDuration.h"
 
-MATCH void func_801EF58C(void) {
+/* func_801EF58C */
+MATCH void BMagic_MightyChopCopyPlay(void) {
     u8 timer;
 
     timer                     = SELF(PartyMember)->unk_09 - 1;

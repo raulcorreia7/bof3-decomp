@@ -9,8 +9,10 @@
 extern Callback D_801EFDD0[];
 
 void func_801EF434(void);
-void func_801EF4E8(void);
+/* func_801EF4E8 */
+void BMagic_CycloneFunnelDraw(void);
 void func_801EF8E8(void);
-void func_801EF9D4(void);
+/* func_801EF9D4 */
+void BMagic_CycloneFunnelDrawGround(void);
 
 #endif

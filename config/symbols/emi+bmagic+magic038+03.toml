@@ -8,8 +8,15 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true, source = "The enemy battlers of the battle, indexed by slot minus BATTLE_PARTY_CHARACTERS_COUNT; Battle_DrawEnemyNamePanel draws the name of each one whose unk_7F is 1." }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 BMagic_DispatchMode = { addr = 0x801EEC10, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic038 (War Shout)." }
+BMagic_WarShoutStart = { addr = 0x801EEC70, type = "func", source = "WarShout effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_WarShoutRally = { addr = 0x801EEE14, type = "func", source = "WarShout effect routine: rally. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_StartOnZeroTick = { addr = 0x801EF084, type = "func", source = "When the effect ticker (byte 0x0B) is zero raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic038 (War Shout)." }
 BMagic_DispatchEffectMode = { addr = 0x801EF0D0, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic038." }
+BMagic_WarShoutMoteRun = { addr = 0x801EF114, type = "func", source = "WarShout effect routine: mote run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_WarShoutMoteAppear = { addr = 0x801EF1AC, type = "func", source = "WarShout effect routine: mote appear. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_WarShoutMoteRise = { addr = 0x801EF3BC, type = "func", source = "WarShout effect routine: mote rise. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_WarShoutMoteCircle = { addr = 0x801EF590, type = "func", source = "WarShout effect routine: mote circle. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_WarShoutMoteFade = { addr = 0x801EF710, type = "func", source = "WarShout effect routine: mote fade. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_TickDownAndClear = { addr = 0x801EF884, type = "func", source = "Lowers the active battler's ticker (byte 0x0B) and clears the effect in magic038 (War Shout)." }
 Effect_QueueEntry = { addr = 0x801EF8FC, type = "func", source = "Writes a battle queue entry from bytes 0x04 and 0x03 (func_800AEEC8), sets the effect ticker (byte 0x0B) to 1 and advances header.step (byte 0x02) in magic038 (War Shout)." }
 Effect_TickOnZeroTick = { addr = 0x801EF954, type = "func", source = "When the effect ticker (byte 0x0B) is zero lowers the ticker of g_BattleEffectBattler and clears the effect in magic038 (War Shout)." }

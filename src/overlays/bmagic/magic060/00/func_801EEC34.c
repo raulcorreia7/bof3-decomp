@@ -4,14 +4,16 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC34(void) {
+/* func_801EEC34 */
+MATCH void BMagic_IdentifyTask(void) {
     StepRoutines5 handlers;
 
     handlers = D_801EEC04;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
 }
 
-MATCH void func_801EECA4(void) {
+/* func_801EECA4 */
+MATCH void BMagic_IdentifyStart(void) {
     PartyMember* work;
     PartyMember* work2;
     u32          slot;
@@ -24,12 +26,13 @@ MATCH void func_801EECA4(void) {
     work2                              = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
     g_BattleEffects[slot].target.party = work2;
-    func_801EEF50();
+    BMagic_IdentifyRoll();
     SELF(PartyMember)->param.unk_0B = 0;
     SELF(PartyMember)->header.mode += 1;
 }
 
-MATCH void func_801EED68(void) {
+/* func_801EED68 */
+MATCH void BMagic_IdentifyWaitOpen(void) {
     u32          slot;
     PartyMember* work;
 
@@ -43,7 +46,8 @@ MATCH void func_801EED68(void) {
     }
 }
 
-MATCH void func_801EEE00(void) {
+/* func_801EEE00 */
+MATCH void BMagic_IdentifyShowTimed(void) {
     u8 timer;
 
     if (g_Battle.target_selector < 3U) {
@@ -58,7 +62,8 @@ MATCH void func_801EEE00(void) {
     }
 }
 
-MATCH void func_801EEE84(void) {
+/* func_801EEE84 */
+MATCH void BMagic_IdentifyShowUntilInput(void) {
     if (g_Battle.target_selector < 3) {
         func_801EF174();
     } else {
@@ -70,7 +75,8 @@ MATCH void func_801EEE84(void) {
     }
 }
 
-MATCH void func_801EEF04(void) {
+/* func_801EEF04 */
+MATCH void BMagic_IdentifyEnd(void) {
     u16* flags;
 
     if (SELF(PartyMember)->param.unk_0B == 0x80) {
@@ -79,7 +85,8 @@ MATCH void func_801EEF04(void) {
     }
 }
 
-MATCH void func_801EEF50(void) {
+/* func_801EEF50 */
+MATCH void BMagic_IdentifyRoll(void) {
     s32 value;
     s32 threshold;
     u8  identified;

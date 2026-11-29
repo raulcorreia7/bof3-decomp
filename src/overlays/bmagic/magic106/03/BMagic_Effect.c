@@ -4,12 +4,15 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC04(void) {
+void BMagic_DeathStart(void);
+
+/* func_801EEC04 */
+MATCH void BMagic_DeathTask(void) {
     PartyMember* saved;
     PartyMember* swap;
     s32          count;
 
-    BMagic_DispatchTaskPair(func_801EECE4, Effect_MarkDamagedOnZeroTick);
+    BMagic_DispatchTaskPair(BMagic_DeathStart, Effect_MarkDamagedOnZeroTick);
     count = 0;
     do {
         if (D_801EF9F8[(u8)count << 5] & 0x1) {
@@ -24,7 +27,8 @@ MATCH void func_801EEC04(void) {
     } while ((u8)count < 96);
 }
 
-MATCH void func_801EECE4(void) {
+/* func_801EECE4 */
+MATCH void BMagic_DeathStart(void) {
     PartyMember* work;
     u8           i;
     u32          row;
@@ -44,7 +48,7 @@ MATCH void func_801EECE4(void) {
     SELF(PartyMember)->unk_09 = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 96; i++) {
-        slot                  = func_801EF914();
+        slot                  = BMagic_DeathSparkAlloc();
         row                   = slot << 5;
         D_801EFA14[slot << 3] = SELF(PartyMember);
         D_801EF9F8[row + 1]   = 0;

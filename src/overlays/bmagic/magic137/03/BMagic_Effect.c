@@ -7,7 +7,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
 /* Starts the spell's effects and prepares the palette. */
-MATCH void func_801EEC7C(void) {
+/* func_801EEC7C */
+MATCH void BMagic_CoronaStart(void) {
     u16*             dst;
     u16*             src;
     s32              slot;
@@ -60,7 +61,8 @@ MATCH void func_801EEC7C(void) {
 
 #include "overlays/bmagic/shared/Effect_CountDownTimerCallSelector.h"
 
-MATCH void func_801EEF64(void) {
+/* func_801EEF64 */
+MATCH void BMagic_CoronaEnd(void) {
     if (SELF(PartyMember)->param.phase == 0) {
         Battle_MarkDamaged(g_Battle.target_selector);
         SELF(PartyMember)->unk_09 = 30;
@@ -76,12 +78,13 @@ MATCH void func_801EF018(void) {
     SYS_DISPATCH_BYTE(D_801F0104, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetFacingMatrix();
-        func_801EF4C4();
+        BMagic_CoronaRayDraw();
         PopMatrix();
     }
 }
 
-MATCH void func_801EF090(void) {
+/* func_801EF090 */
+MATCH void BMagic_CoronaRayStart(void) {
     PartyMember* work;
 
     SELF(PartyMember)->unk_0C = -TO_COORD_HALF(2);
@@ -139,7 +142,8 @@ MATCH void func_801EF21C(void) {
 
 #include "overlays/bmagic/shared/Effect_SetFacingMatrix.h"
 
-MATCH void func_801EF4C4(void) {
+/* func_801EF4C4 */
+MATCH void BMagic_CoronaRayDraw(void) {
     POLY_GT4* prim;
     long      depth;
     long      flag;
@@ -210,7 +214,7 @@ MATCH void func_801EF4C4(void) {
 MATCH void func_801EFC58(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 7), 2, g_Self);
     if (SELF(PartyMember)->header.flags != 0) {
-        func_801EFDF8();
+        BMagic_CoronaFlashDraw();
     }
 }
 
@@ -222,7 +226,8 @@ MATCH void func_801EFC58(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
 
-MATCH void func_801EFDF8(void) {
+/* func_801EFDF8 */
+MATCH void BMagic_CoronaFlashDraw(void) {
     POLY_G4* prim;
     s32      tpage;
 
@@ -246,7 +251,8 @@ MATCH void func_801EFDF8(void) {
 
 #include "overlays/bmagic/shared/Effect_DispatchStep.h"
 
-MATCH void func_801F001C(void) {
+/* func_801F001C */
+MATCH void BMagic_CoronaEnemyStart(void) {
     SELF(PartyMember)->param.phase = 0;
     SELF(PartyMember)->unk_09      = 0;
     Script_Select(3);

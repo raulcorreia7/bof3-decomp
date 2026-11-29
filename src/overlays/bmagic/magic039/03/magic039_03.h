@@ -8,7 +8,8 @@
 extern StepRoutines6 D_801EEC10;
 extern StepRoutines3 D_801EEC28;
 
-void func_801EF758(void);
+/* func_801EF758 */
+void BMagic_FocusMoteDraw(void);
 
 /* The red, green and blue of each colour row, indexed by the effect byte 0x04: the disc rows,
  * the box rows and the flame rows. */

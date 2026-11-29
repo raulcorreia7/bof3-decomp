@@ -12,9 +12,13 @@ extern BattleEffect  D_801F0900[];
 #define BMAGIC_EFFECT_SLOTS D_801F0900
 #define BMAGIC_EFFECT_COUNT 64
 void func_800B0118(void);
-void func_801EF0B0(void);
-void func_801EF6E8(void);
-void func_801F03E0(void);
-void func_801F05B4(void);
+/* func_801EF0B0 */
+void BMagic_ThundrBreathDrawOrb(void);
+/* func_801EF6E8 */
+void BMagic_ThundrBreathThunderBoltDraw(void);
+/* func_801F03E0 */
+void BMagic_ThundrBreathThunderSparkDrawFan(void);
+/* func_801F05B4 */
+void BMagic_ThundrBreathThunderSparkDrawRing(void);
 
 #endif

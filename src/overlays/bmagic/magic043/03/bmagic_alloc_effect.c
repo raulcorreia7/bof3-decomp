@@ -4,7 +4,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EF42C(void) {
+/* func_801EF42C */
+MATCH void BMagic_WardOfLightMoteLaunch(void) {
     u8 count;
 
     count                     = SELF(PartyMember)->unk_09 - 1;
@@ -27,7 +28,8 @@ MATCH void func_801EF42C(void) {
     }
 }
 
-MATCH void func_801EF55C(void) {
+/* func_801EF55C */
+MATCH void BMagic_WardOfLightMoteOpen(void) {
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->unk_0C;
     SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->unk_10;
     SELF(PartyMember)->unk_09 += 1;
@@ -37,7 +39,8 @@ MATCH void func_801EF55C(void) {
     }
 }
 
-MATCH void func_801EF5E0(void) {
+/* func_801EF5E0 */
+MATCH void BMagic_WardOfLightMoteFly(void) {
     PartyMember* work;
     u8           count;
 
@@ -62,7 +65,8 @@ MATCH void func_801EF64C(void) {
     }
 }
 
-MATCH void func_801EF72C(void) {
+/* func_801EF72C */
+MATCH void BMagic_WardOfLightMotePushMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
@@ -74,7 +78,8 @@ MATCH void func_801EF72C(void) {
 }
 
 /* Draws the ring of eight shaded quads around the caster; the shades flicker while the action is 0x2B. */
-MATCH void func_801EF7F8(void) {
+/* func_801EF7F8 */
+MATCH void BMagic_WardOfLightMoteDraw(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;

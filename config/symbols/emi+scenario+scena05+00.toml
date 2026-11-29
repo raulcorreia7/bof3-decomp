@@ -39,6 +39,8 @@ Scene_ClearActor_801F7640 = { addr = 0x801F7640, type = "func", source = "same b
 Scene_RunFrame = { addr = 0x801F7A78, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
 Scene_ModeEnterArea = { addr = 0x801F7AC8, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_DispatchActor = { addr = 0x801FCA58, type = "func", source = "dispatches a scenario actor to its callback handler" }
+Scene_Scenario5TestStepTrigger = { addr = 0x801FCD68, type = "func", source = "Scenario 5's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
+Scene_Scenario5TestCellTrigger = { addr = 0x801FD110, type = "func", source = "Scenario 5's hook that tests the party cell against the scenario cell triggers; the port's routine at the same address is the scenario's CellHook slot." }
 Scene_JoinMomoNinaPeco = { addr = 0x801FD298, type = "func", source = "builds battlers and joins Momo, young Nina and Peco to the party for the scene" }
 Party_JoinNinaYoung = { addr = 0x801FD30C, type = "func", source = "Adds Nina Young to the party." }
 Party_JoinMomo = { addr = 0x801FD32C, type = "func", source = "Adds Momo to the party." }

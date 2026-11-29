@@ -8,10 +8,16 @@ Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer,
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEffects = { addr = 0x801EC330, alias = true }
 BMagic_EffectStepRoutines = { addr = 0x801EEC2C, source = "Step handlers of magic169, run by header.step (byte 0x02) through Effect_DrawRings." }
+BMagic_BenedictionTask = { addr = 0x801EEC38, type = "func", source = "Benediction effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_BenedictionSpawn = { addr = 0x801EEEB0, type = "func", source = "Benediction effect routine: spawn. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_StartPlaying = { addr = 0x801EF03C, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic169 (Benediction)." }
+BMagic_BenedictionDrawHalo = { addr = 0x801EF070, type = "func", source = "Benediction effect routine: draw halo. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DispatchEffectMode = { addr = 0x801EF210, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic169." }
+BMagic_BenedictionChildStart = { addr = 0x801EF2CC, type = "func", source = "Benediction effect routine: child start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_NextStepUnderTickLimit = { addr = 0x801EF640, type = "func", source = "While the effect ticker (byte 0x0B) is under 5, reloads the effect timer (byte 0x09) with 8 and advances header.step (byte 0x02) in magic169 (Benediction)." }
+BMagic_BenedictionChildFade = { addr = 0x801EF688, type = "func", source = "Benediction effect routine: child fade. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_DrawRings = { addr = 0x801EF8A4, type = "func", source = "Runs the step handler header.step (byte 0x02) selects, draws the effect's two translucent ring layers and projects the battle range in magic169 (Benediction)." }
+BMagic_BenedictionMoteLaunch = { addr = 0x801EFA18, type = "func", source = "Benediction effect routine: mote launch. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_SpreadAlongAngleAndStep = { addr = 0x801EFBC4, type = "func", source = "Moves the effect outward along the angle in byte 0x0B at 2 per frame, raises it by the Z velocity, and counts byte 0x09 up by 2; at 16 advances the step." }
 Effect_SpreadAlongAngleAndClear = { addr = 0x801EFCF4, type = "func", source = "Moves the effect outward along the angle in byte 0x0B at 1 per frame, raises it by the Z velocity, and every other frame counts down byte 0x09; at zero decrements the battler's byte 0x0B and clears the actor." }
 BMagic_DrawRingTriangles = { addr = 0x801EFE3C, type = "func", source = "draws 8 semi-transparent POLY_G3 triangles in a ring around the effect's screen point with sine and cosine offsets; one body shared with the other bmagic overlays" }

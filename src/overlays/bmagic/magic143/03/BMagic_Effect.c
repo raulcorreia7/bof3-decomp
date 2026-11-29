@@ -4,13 +4,17 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC04(void) {
-    Callback handlers[2] = {func_801EEC5C, func_801EED24};
+void BMagic_ThunderClapStart(void);
+
+/* func_801EEC04 */
+MATCH void BMagic_ThunderClapTask(void) {
+    Callback handlers[2] = {BMagic_ThunderClapStart, func_801EED24};
 
     SYS_DISPATCH_TASK(handlers, 1, g_Self);
 }
 
-MATCH void func_801EEC5C(void) {
+/* func_801EEC5C */
+MATCH void BMagic_ThunderClapStart(void) {
     PartyMember* src;
     u32          slot;
     PartyMember* task;
@@ -33,35 +37,38 @@ MATCH void func_801EEC5C(void) {
 /* func_801EED70 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EEDB4(void) {
+/* func_801EEDB4 */
+MATCH void BMagic_ThunderClapBoltRun(void) {
     SYS_DISPATCH_BYTE((g_BMagicEffectModeRoutines + 1), SELF(PartyMember)->header.step);
     func_800AF764();
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrixRolled();
-        func_801EF23C(48, 16, 0x3);
+        BMagic_ThunderClapBoltDrawBand(48, 16, 0x3);
         SELF(PartyMember)->param.unk_0B += 4;
-        func_801EF23C(32, 80, 0xF);
+        BMagic_ThunderClapBoltDrawBand(32, 80, 0xF);
         SELF(PartyMember)->param.unk_0B += 2;
         Effect_DrawBolt();
         SELF(PartyMember)->param.unk_0B += 4;
-        func_801EF23C(24, BOLT_RADIUS, BOLT_FLICKER_MASK);
+        BMagic_ThunderClapBoltDrawBand(24, BOLT_RADIUS, BOLT_FLICKER_MASK);
         SELF(PartyMember)->param.unk_0B -= 10;
         SELF(PartyMember)->screen_x.value += 16;
-        func_801EFC74();
+        BMagic_ThunderClapBoltDrawFlash();
         SELF(PartyMember)->screen_x.value -= 32;
-        func_801EFC74();
+        BMagic_ThunderClapBoltDrawFlash();
         PopMatrix();
     }
 }
 
-MATCH void func_801EEF10(void) {
+/* func_801EEF10 */
+MATCH void BMagic_ThunderClapBoltStart(void) {
     SELF(PartyMember)->param.unk_0B = RANDOM_MASK(15);
     SELF(PartyMember)->unk_09       = 0;
     SELF(PartyMember)->timer        = 0;
     SELF(PartyMember)->header.step++;
 }
 
-MATCH void func_801EEF78(void) {
+/* func_801EEF78 */
+MATCH void BMagic_ThunderClapBoltRise(void) {
     u8 timer;
 
     SELF(PartyMember)->timer += 4;
@@ -76,7 +83,8 @@ MATCH void func_801EEF78(void) {
     }
 }
 
-MATCH void func_801EF054(void) {
+/* func_801EF054 */
+MATCH void BMagic_ThunderClapBoltFade(void) {
     u8  timer;
     u8* selector;
 
@@ -97,7 +105,8 @@ MATCH void func_801EF054(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrixRolled.h"
 
 /* Draws twenty-three steps of four quads: the ring sways with the effect counter and its radius jitters by jitter_mask. */
-MATCH void func_801EF23C(s16 band_height, s16 radius, s16 jitter_mask) {
+/* func_801EF23C */
+MATCH void BMagic_ThunderClapBoltDrawBand(s16 band_height, s16 radius, s16 jitter_mask) {
     POLY_G4* prim;
     long     p;
     long     flag;
@@ -208,7 +217,8 @@ MATCH void func_801EF23C(s16 band_height, s16 radius, s16 jitter_mask) {
 
 #include "overlays/bmagic/shared/Effect_DrawBolt.h"
 
-MATCH void func_801EFC74(void) {
+/* func_801EFC74 */
+MATCH void BMagic_ThunderClapBoltDrawFlash(void) {
     POLY_G3* prim;
     s32*     radius;
     s32      i;

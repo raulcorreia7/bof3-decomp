@@ -1,7 +1,7 @@
 /* area094's code in link order: one translation unit for the whole .text run. */
 #include "area094_13.h"
 
-#include "func_801F2C04.c"
+#include "Area_AnswerPickMessage.c"
 #include "func_801F2C30.c"
 #include "func_801F2C5C.c"
 #include "func_801F2CB4.c"

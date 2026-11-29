@@ -18,7 +18,7 @@ MATCH void Menu_PackSkills(void) {
             next  = abilities + 1;
             do {
                 if (*abilities == 0 && *next != 0) {
-                    Menu_SwapBytes3(abilities, next);
+                    Menu_SwapBytes_801D933C(abilities, next);
                 }
                 next++;
                 j++;

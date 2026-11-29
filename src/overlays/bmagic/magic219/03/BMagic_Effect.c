@@ -4,7 +4,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC14(void) {
+/* func_801EEC14 */
+MATCH void BMagic_MagmaBreathTask(void) {
     StepRoutines4 handlers = D_801EEC04;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
@@ -43,7 +44,8 @@ MATCH void func_801EED28(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-MATCH void func_801EEE50(void) {
+/* func_801EEE50 */
+MATCH void BMagic_MagmaBreathSpawn(void) {
     u8 i;
     u8 slot;
 
@@ -79,19 +81,21 @@ MATCH void func_801EEF54(void) {
 /* func_801EF024 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF068(void) {
+/* func_801EF068 */
+MATCH void BMagic_MagmaBreathRecordRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(D_801EFA04, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
         Effect_SetActiveActorMatrix();
-        func_801EF71C();
+        BMagic_MagmaBreathRecordDrawGlow();
         PopMatrix();
     }
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-MATCH void func_801EF118(void) {
+/* func_801EF118 */
+MATCH void BMagic_MagmaBreathRecordLaunch(void) {
     PartyMember* cell;
     u8           timer;
 
@@ -135,7 +139,8 @@ MATCH void func_801EF118(void) {
     }
 }
 
-MATCH void func_801EF3CC(void) {
+/* func_801EF3CC */
+MATCH void BMagic_MagmaBreathRecordFly(void) {
     s32 vec[4];
     s32 x;
     s32 y;
@@ -171,7 +176,8 @@ MATCH void func_801EF3CC(void) {
     }
 }
 
-MATCH void func_801EF530(void) {
+/* func_801EF530 */
+MATCH void BMagic_MagmaBreathRecordLand(void) {
     PartyMember* work = SELF(PartyMember);
 
     work->unk_25              = 0x1D;
@@ -206,7 +212,8 @@ MATCH void func_801EF5DC(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActiveActorMatrix.h"
 
-MATCH void func_801EF71C(void) {
+/* func_801EF71C */
+MATCH void BMagic_MagmaBreathRecordDrawGlow(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;

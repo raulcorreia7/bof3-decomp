@@ -14,7 +14,8 @@ MATCH void func_801EEFC4(void) {
 
 /* Aim the holocaust shot: project the target and the casting enemy to the screen and step
  * from the caster towards the target over 16 frames. */
-MATCH void func_801EF058(void) {
+/* func_801EF058 */
+MATCH void BMagic_HolocaustBeamAim(void) {
     u8 count;
 
     count                     = SELF(PartyMember)->unk_09 - 1;

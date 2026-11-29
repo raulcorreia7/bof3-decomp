@@ -15,9 +15,11 @@ extern BattleEffect D_801F054C[];
 #define BMAGIC_EFFECT_START_HANDLER Effect_MarkDamagedOnZeroTick
 #define BMAGIC_EFFECT_SLOT_STEP     func_801EF958
 void func_801EFF50(void);
-void func_801F0014(void);
+/* func_801F0014 */
+void BMagic_SilenceDrawTriangle(void);
 /* The shade step of the square's outline for each value of the frame counter (unk_04). */
 
-void func_801EF580(s32 phase);
+/* func_801EF580 */
+void BMagic_SilenceDrawColumn(s32 phase);
 
 #endif

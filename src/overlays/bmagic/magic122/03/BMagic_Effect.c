@@ -4,12 +4,17 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC04(void) {
-    Callback handlers[2] = {func_801EEC5C, func_801EEDFC};
+void BMagic_FlameBreathBeamDrawTextured(void);
+void BMagic_FlameBreathStart(void);
+
+/* func_801EEC04 */
+MATCH void BMagic_FlameBreathTask(void) {
+    Callback handlers[2] = {BMagic_FlameBreathStart, func_801EEDFC};
     SYS_DISPATCH_TASK(handlers, 1, g_Self);
 }
 
-MATCH void func_801EEC5C(void) {
+/* func_801EEC5C */
+MATCH void BMagic_FlameBreathStart(void) {
     PartyMember* battler;
     PartyMember* task;
     PartyMember* owner;
@@ -67,17 +72,19 @@ MATCH void func_801EEC5C(void) {
 /* func_801EEE5C */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EEEA0(void) {
+/* func_801EEEA0 */
+MATCH void BMagic_FlameBreathBeamRun(void) {
     SYS_DISPATCH_BYTE(D_801F02D0, SELF(PartyMember)->header.step);
     if (g_BattleEffectBattler->param.unk_0B != 0xFF) {
         if (SELF(PartyMember)->header.step != 0) {
-            func_801EFBA8();
-            func_801EF324();
+            BMagic_FlameBreathBeamDrawGlow();
+            BMagic_FlameBreathBeamDrawTextured();
         }
     }
 }
 
-MATCH void func_801EEF2C(void) {
+/* func_801EEF2C */
+MATCH void BMagic_FlameBreathBeamAim(void) {
     PartyMember* battler;
     PartyMember* work;
 
@@ -127,7 +134,8 @@ MATCH void func_801EEF2C(void) {
     }
 }
 
-MATCH void func_801EF158(void) {
+/* func_801EF158 */
+MATCH void BMagic_FlameBreathBeamWiden(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -146,7 +154,8 @@ MATCH void func_801EF158(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpAndFinishAt136.h"
 
-MATCH void func_801EF324(void) {
+/* func_801EF324 */
+MATCH void BMagic_FlameBreathBeamDrawTextured(void) {
     POLY_GT4* prim;
     s32       tpage;
     s32       i;
@@ -230,7 +239,8 @@ MATCH void func_801EF324(void) {
 }
 
 /* Draws the trail: for each step, two Gouraud quads either side of a path that swings on a sine, widening with the step. */
-MATCH void func_801EFBA8(void) {
+/* func_801EFBA8 */
+MATCH void BMagic_FlameBreathBeamDrawGlow(void) {
     POLY_G4* prim;
     s32      iteration;
     s32      inner_angle;
