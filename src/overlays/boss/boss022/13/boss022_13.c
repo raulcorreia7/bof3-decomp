@@ -1,7 +1,8 @@
 /* boss022: one source file; the bytes show no boundary inside this image. */
 #include "boss022_13.h"
 
-MATCH void func_800C1804(void) {
+/* func_800C1804 */
+MATCH void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(D_800C1B2C, 1, g_Self);
 }
 
@@ -9,7 +10,7 @@ MATCH void func_800C1848(void) {
     EnemyBattler* work;
 
     work = g_BattleCurrentEnemy;
-    EnemyBattler_SetScript(work, D_800C1B18, func_800C19B8, D_800C1B24);
+    EnemyBattler_SetScript(work, D_800C1B18, Boss_EnemyScriptMode, D_800C1B24);
     ACTOR_SET_MODE(1);
     Area_SceneSelectRecord(0x153);
     SELF(Actor)->mirror = 0;
@@ -22,7 +23,8 @@ MATCH void Boss_EndEntrance(void) {
     }
 }
 
-MATCH void func_800C18F4(void) {
+/* func_800C18F4 */
+MATCH void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(D_800C1B5C, 2, g_Self);
 }
 
@@ -30,7 +32,8 @@ MATCH void Boss_EndDefeat(void) {
     BOSS_FINISH_DEFEAT();
 }
 
-MATCH void func_800C19B8(s32 mode) {
+/* func_800C19B8 */
+MATCH void Boss_EnemyScriptMode(s32 mode) {
     D_800C1B74[(u8)mode]();
 }
 

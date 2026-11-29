@@ -1,10 +1,12 @@
 #include "boss004_13.h"
 
-MATCH void func_800C1860(void) {
+/* func_800C1860 */
+MATCH void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(D_800C2740, 1, g_Self);
 }
 
-MATCH void func_800C18A4(void) {
+/* func_800C18A4 */
+MATCH void Boss_InitEnemyScript(void) {
     Boss_StartEnemyScript(D_800C2720, func_800C1BBC, D_800C2738);
 }
 
@@ -16,7 +18,8 @@ MATCH void Boss_EndDefeat(void) {
     BOSS_FINISH_DEFEAT();
 }
 
-MATCH void func_800C19C0(void) {
+/* func_800C19C0 */
+MATCH void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(D_800C2788, 2, g_Self);
 }
 

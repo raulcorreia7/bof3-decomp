@@ -1,7 +1,8 @@
 /* boss017: one source file; the bytes show no boundary inside this image. */
 #include "boss017_16.h"
 
-MATCH void func_800C1804(void) {
+/* func_800C1804 */
+MATCH void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(D_800C1AAC, 1, g_Self);
 }
 
@@ -10,12 +11,13 @@ MATCH void func_800C1848(void) {
 
     work = g_BattleCurrentEnemy;
     /* FAKE: retail reads D_800C1A70 as u8[]. */
-    EnemyBattler_SetScript(work, ((u8*)&D_800C1A70), func_800C1964, D_800C1A94);
+    EnemyBattler_SetScript(work, ((u8*)&D_800C1A70), Boss_EnemyScriptMode, D_800C1A94);
     ACTOR_SET_MODE(2);
     Script_AnimStepLoop();
 }
 
-MATCH void func_800C18A0(void) {
+/* func_800C18A0 */
+MATCH void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(D_800C1ADC, 2, g_Self);
 }
 
@@ -23,7 +25,8 @@ MATCH void Boss_EndDefeat(void) {
     BOSS_FINISH_DEFEAT();
 }
 
-MATCH void func_800C1964(s32 mode) {
+/* func_800C1964 */
+MATCH void Boss_EnemyScriptMode(s32 mode) {
     D_800C1AF4[(u8)mode]();
 }
 

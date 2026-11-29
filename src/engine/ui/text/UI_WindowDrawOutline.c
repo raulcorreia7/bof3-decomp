@@ -18,7 +18,6 @@ NON_MATCHING void UI_WindowDrawOutline(s32 x, s32 y, s32 width, s32 height, s32 
     s32 bit;
     s32 index;
 
-    mode_a    = 2;
     left      = x;
     color     = *(u16*)((u8*)D_80033A08 + ((GAME_WINDOW_STYLE << 6) | 0x20));
     r         = PSX_COLOR_R(color) << 3;
@@ -27,10 +26,10 @@ NON_MATCHING void UI_WindowDrawOutline(s32 x, s32 y, s32 width, s32 height, s32 
     mode_flag = flags & 1;
     if (mode_flag == 0) {
         mode_a = 1;
-    }
-    mode_b = 1;
-    if (mode_flag == 0) {
         mode_b = 2;
+    } else {
+        mode_a = 2;
+        mode_b = 1;
     }
     bit = 1;
     i   = 0;

@@ -1,12 +1,14 @@
 /* boss032: one source file; the bytes show no boundary inside this image. */
 #include "boss032_16.h"
 
-MATCH void func_800C1804(void) {
+/* func_800C1804 */
+MATCH void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(D_800C1C40, 1, g_Self);
 }
 
-MATCH void func_800C1848(void) {
-    Boss_StartEnemyScriptAction(D_800C1C2C, func_800C1978, D_800C1C38);
+/* func_800C1848 */
+MATCH void Boss_InitEnemyAction(void) {
+    Boss_StartEnemyScriptAction(D_800C1C2C, Boss_EnemyScriptMode, D_800C1C38);
 }
 
 MATCH void func_800C18AC(void) {
@@ -24,7 +26,8 @@ MATCH void func_800C18F0(void) {
     SELF(PartyMember)->unk_03      = 0;
 }
 
-MATCH void func_800C1978(s32 mode) {
+/* func_800C1978 */
+MATCH void Boss_EnemyScriptMode(s32 mode) {
     D_800C1C88[(u8)mode]();
 }
 

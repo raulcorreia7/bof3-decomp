@@ -12,7 +12,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/plchar/shared/PlChar_ClearSlotRefIfUnused.h"
 
-MATCH s32 func_801CFF4C(s16 x, s16 y) {
+/* func_801CFF4C */
+MATCH s32 PlChar_ProbeCellSpawnLinked(s16 x, s16 y) {
     CHAR_PROBE_CELL_CODE(PlChar_SpawnLinkedActor);
 }
 
@@ -27,7 +28,8 @@ MATCH void func_801D0244(void) {
     SYS_DISPATCH_TASK(D_801D08B0, 3, g_Self);
 }
 
-MATCH void func_801D0288(void) {
+/* func_801D0288 */
+MATCH void PlChar_StartFacingTurn(void) {
     CHAR_START_FACING_TURN(PlChar_ProbeFacingClearance);
 }
 

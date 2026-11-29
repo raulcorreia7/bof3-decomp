@@ -11,7 +11,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801CF488(void) {
+/* func_801CF488 */
+MATCH void PlChar_RunStep5(void) {
     SYS_DISPATCH_TASK(D_801CF708, 2, g_Self);
 }
 

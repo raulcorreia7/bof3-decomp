@@ -12,7 +12,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/plchar/shared/PlChar_ClearSlotRefIfUnused.h"
 
-MATCH s32 func_801CEE44(s16 x, s16 y) {
+/* func_801CEE44 */
+MATCH s32 PlChar_ProbeCellSpawnLinked(s16 x, s16 y) {
     CHAR_PROBE_CELL_CODE(PlChar_SpawnLinkedActor);
 }
 

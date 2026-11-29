@@ -1,16 +1,70 @@
-/* area116's code in link order: one translation unit for the whole .text run. */
+/* area116: one source file; the bytes show no boundary inside this image. */
 #include "area116_13.h"
+#include "area/map.h"
 
-#include "func_801F2C04.c"
-#include "Area_AnswerMasterSubStep3.c"
-#include "Area_AnswerMasterSubStep5.c"
-#include "func_801F2CCC.c"
-#include "func_801F2D10.c"
-#include "Area_EnterWyndiaTeleporter.c"
+/* area116's code in link order: one translation unit for the whole .text run. */
+
+MATCH s32 func_801F2C04(void) {
+    s32  message;
+    u32* zenny;
+
+    if (g_UIMessageChoice != 0) {
+        message = 4;
+    } else {
+        zenny = &g_Zenny;
+        if (*zenny < 10000u) {
+            message = 3;
+        } else {
+            *zenny -= 10000;
+            g_UIMessageRequest = MSG_AREA116_MASTER_ACCEPT_PAYMENT;
+            return;
+        }
+    }
+    g_UIMessageRequest = message;
+    g_MenuMasterStep   = 6;
+}
+
+/* func_801F2C6C */
+MATCH void Area_AnswerMasterSubStep3(void) {
+    WORLD_FINISH_ANSWER_MESSAGE(3);
+}
+
+/* func_801F2C9C */
+MATCH s32 Area_AnswerMasterSubStep5(void) {
+    WORLD_FINISH_ANSWER_MESSAGE(5);
+}
+
+MATCH void func_801F2CCC(void) {
+    WORLD_ARM_ANSWER_MESSAGE(MSG_AREA116_DECLINE_LATER);
+}
+
+MATCH void func_801F2D10(void) {
+    WORLD_ARM_ANSWER_MESSAGE(MSG_AREA116_DECLINE_LATER);
+}
+
+/* func_801F2D54 */
+MATCH void Area_EnterWyndiaTeleporter(void) {
+    Game_RequestAreaChange(AREA_ID_WYNDIA_BASEMENT_TELEPORTER, TO_COORD(70), TO_COORD(52), AREA_ENTRY_MAP_LOADING | FACING_UP);
+}
+
 #include "overlays/area/shared/Actor_RunAreaStep.h"
-#include "Area_TestStepTrigger.c"
-#include "func_801F2E68.c"
-#include "func_801F2EA0.c"
+
+/* func_801F2DB4 */
+MATCH s32 Area_TestStepTrigger(s32 x, s32 y) {
+    return Area_StepIntoTrigger(x, y, 0x33);
+}
+
+MATCH s32 func_801F2E68(void) {
+    Game_SetScriptActive();
+    g_SceneEventState.mode      = SCENE_EVENT_MASTER;
+    g_SceneEventState.selection = 8;
+    return 0;
+}
+
+MATCH void func_801F2EA0(void) {
+    SYS_DISPATCH_BYTE(D_801F34E8, SELF(Actor)->header.mode);
+}
+
 #include "overlays/area/shared/Actor_SnapToGround.h"
 #include "overlays/area/shared/Area_DrawActorLightPillar.h"
 #include "overlays/area/shared/Area_DrawLightPillar.h"

@@ -1,9 +1,44 @@
-/* area113's code in link order: one translation unit for the whole .text run. */
+/* area113: one source file; the bytes show no boundary inside this image. */
 #include "area113_13.h"
 
-#include "func_801F2C04.c"
-#include "Area_AnswerMasterSubStep3.c"
-#include "Area_AnswerMasterSubStep5.c"
-#include "func_801F2CC0.c"
-#include "func_801F2D04.c"
-#include "func_801F2D48.c"
+/* area113's code in link order: one translation unit for the whole .text run. */
+
+MATCH s32 func_801F2C04(void) {
+    u16 request;
+
+    if (MENU_SELECTION_ARMED()) {
+        request = 4;
+    } else if (D_801454EC < 6) {
+        request = 3;
+    } else {
+        request            = 2;
+        g_UIMessageRequest = request;
+        return;
+    }
+    g_UIMessageRequest = request;
+    g_MenuMasterStep   = 6;
+}
+
+/* func_801F2C60 */
+MATCH void Area_AnswerMasterSubStep3(void) {
+    WORLD_FINISH_ANSWER_MESSAGE(3);
+}
+
+/* func_801F2C90 */
+MATCH void Area_AnswerMasterSubStep5(void) {
+    WORLD_FINISH_ANSWER_MESSAGE(5);
+}
+
+MATCH s32 func_801F2CC0(void) {
+    WORLD_ARM_ANSWER_MESSAGE(MSG_AREA113_MASTER_FAREWELL);
+}
+
+MATCH void func_801F2D04(void) {
+    WORLD_ARM_ANSWER_MESSAGE(MSG_AREA113_MASTER_FAREWELL);
+}
+
+MATCH void func_801F2D48(void) {
+    Game_SetScriptActive();
+    g_SceneEventState.mode      = SCENE_EVENT_MASTER;
+    g_SceneEventState.selection = 6;
+}
