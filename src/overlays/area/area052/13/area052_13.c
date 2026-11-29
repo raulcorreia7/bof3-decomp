@@ -247,7 +247,7 @@ MATCH void func_801F3894(void) {
     AREA_STEP_PARTY_TO_BRIDGE(TO_COORD_HALF(102));
 }
 
-MATCH s32 func_801F3980(s32* x, s32* y) {
+MATCH s32 Area_GetCursor(s32* x, s32* y) {
     Actor* actor = SELF(Actor);
     s32    y_half;
 
