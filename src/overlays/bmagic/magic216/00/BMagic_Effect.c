@@ -22,8 +22,7 @@ MATCH void func_801EEC70(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-/* Rolls the steal: the chance is the drop rate entry of the target enemy scaled by
- * the agility lead of the acting battler; a hit adds the item and clears the drop. */
+/* Rolls the steal: the chance is the drop rate entry of the target enemy scaled by the agility lead of the acting battler. */
 /* func_801EECDC */
 MATCH void BMagic_StealRoll(void) {
     s32 value;
@@ -95,7 +94,6 @@ MATCH void BMagic_PilferEndWhenIdle(void) {
     }
 }
 
-/* Sets the battle magic text to the item name. */
 /* func_801EEF98 */
 MATCH void BMagic_SetTextItemName(s32 index, s32 category) {
     switch (category & BYTE_MASK) {

@@ -223,8 +223,7 @@ MATCH void BMagic_NueStompJumpTask(void) {
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
 }
 
-/* Copy the active battler into a new effect as BMagic_NueStompStart does, then take the battler sprite
- * cell and pass it to Battle_SetCellPaletteStp and Battle_ClearCellPaletteEntry. */
+/* Copy the active battler into a new effect as BMagic_NueStompStart does. */
 /* func_801EF78C */
 MATCH void BMagic_NueStompJumpStart(void) {
     BattleEffect* slot;

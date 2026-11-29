@@ -119,8 +119,7 @@ MATCH void BMagic_RagnarokFadeOut(void) {
 
 #include "shared/Effect_StartPlaying.h"
 
-/* Covers the screen with two semi-transparent quads in one flat shade of timer times 15;
- * the shade from byte 0x09 is stored first and overwritten. */
+/* Covers the screen with two semi-transparent quads in one flat shade of timer times 15; the shade from byte 0x09 is stored first and overwritten. */
 /* func_801EF148 */
 MATCH void BMagic_RagnarokDrawScreenTint(void) {
     POLY_G4* prim;

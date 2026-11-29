@@ -226,8 +226,7 @@ MATCH void BMagic_BonebreakMoteDrawFan(void) {
     } while (i < 16);
 }
 
-/* Draw the magic021 ring as sixteen shaded quads between two radii around the effect,
- * tinted on the inner edge by the timer and dark on the outer one. */
+/* Draw the magic021 ring as sixteen shaded quads between two radii around the effect, tinted on the inner edge by the timer and dark on the outer one. */
 /* func_801EFA48 */
 MATCH void BMagic_BonebreakMoteDrawRing(void) {
     POLY_G4* prim;

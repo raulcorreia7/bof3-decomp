@@ -40,8 +40,7 @@ void BMagic_WhelpBreathSetEnemyMatrix(void);
 
 void func_800B0118(void);
 
-/* The z half of an enemy battler row: BMagic_WhelpBreathDrawShade loads it unsigned (lhu),
- * where a part.integer load sign-extends. */
+/* The z half of an enemy battler row. */
 extern u8 D_801EB66E[];
 
 /* func_801EF44C */

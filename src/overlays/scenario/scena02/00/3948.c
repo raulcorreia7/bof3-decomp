@@ -1,0 +1,316 @@
+/* scena02: one object of the overlay link; its role is not known yet. */
+#include "scena02_00.h"
+#include "area/map.h"
+
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+MATCH void func_801FA548(void) {
+    switch (g_ScenarioState.step) {
+        case 0:
+            SND_SeqStop(0, 0);
+            SND_BGMPlay(0x25, 0x64, 8);
+            SCENARIO_MESSAGE_WAIT(MSG_SCENA02_020, 1);
+            break;
+        case 1:
+            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+                break;
+            }
+            Area_ScrollStartRoute(2);
+            g_ScenarioState.step = 2;
+            break;
+        case 2:
+            if (g_ScriptVars[0] == 1) {
+                Scene_SetupParty(5);
+                g_ScenarioState.step = 3;
+            }
+            break;
+        case 3:
+            if (g_ScriptVars[0] == 6) {
+                SND_SeqStop(0, 1);
+                g_ScenarioState.step = 4;
+                D_80146258 |= GAME_FLAG_SCROLL_LOCK;
+            }
+            break;
+        case 4:
+            if (g_ScriptVars[0] == 0xE) {
+                SND_XAStartStream(1, 1);
+                SND_SEPlay(0x203);
+                g_ScriptVars[1]      = 0;
+                g_ScriptVars[3]      = 0;
+                g_ScenarioState.step = 5;
+            }
+            break;
+        case 5:
+            func_801FCBDC(0xA);
+            if (g_ScriptVars[0] == 0x14) {
+                g_AreaCameraRefreshCount = 2;
+                g_AreaCameraOffsetY      = 0;
+                g_ScriptVars[1]          = 0;
+                g_ScriptVars[3]          = 0;
+                g_ScriptVars[0]          = 0x15;
+                g_ScenarioState.step     = 0xF;
+                SND_SEPlay(0x204);
+            }
+            break;
+        case 15:
+            if (g_ScriptVars[0] == 0x19) {
+                SND_SEPlay(0x201);
+                UI_ModeSet(0xF);
+                g_ScenarioState.step = 0x10;
+            }
+            break;
+        case 16:
+            if (g_SysThreads[2].state == 0) {
+                g_ScriptVars[0]      = 0x1A;
+                g_AreaDrawFlags      = 0;
+                g_ScenarioState.step = 0x11;
+            }
+            break;
+        case 17:
+            if (g_ScriptVars[0] == 0x1B) {
+                g_AreaDrawFlags = 0x1F;
+                UI_ModeSet(0x10);
+                g_ScenarioState.step = 0x12;
+                func_801BFE34(0x1C0000, 0x5B0000, 0xC);
+                g_ScriptVars[0] = 0x1C;
+            }
+            break;
+        case 18:
+            if (g_ScriptVars[0] == 0x1D) {
+                Game_BattleStartScripted(0xC);
+                g_ScenarioState.step = 0x13;
+            }
+            break;
+        case 19:
+            if (g_ScriptVars[0] == 0x23) {
+                SND_SeqStop(0, 0);
+                SND_SeqStop(0, 1);
+                Scene_SetupParty(6);
+                g_ScenarioState.step = 0x14;
+            }
+            break;
+        case 20:
+            if (g_ScriptVars[0] == 0x2B) {
+                UI_ModeSet(0xD);
+                g_ScenarioState.step = 0x15;
+            }
+            break;
+        case 21:
+            if (g_SysThreads[2].state == 0) {
+                g_AreaDrawFlags      = 0;
+                g_ScenarioState.step = 0x16;
+            }
+            break;
+        case 22:
+            SCENARIO_MESSAGE_WAIT(MSG_SCENA02_041, 0x17);
+            break;
+        case 23:
+            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+                break;
+            }
+            g_ScenarioState.step = 0x18;
+            SYS_SetFlag(g_SceneFlags, 0x36);
+            Game_RequestAreaChange(0, 0x200000, 0x160000, 0x84);
+            g_GamePrevSelection = 1;
+            break;
+        case 24:
+            Area_ScrollStartRoute(1);
+            g_ScenarioState.step = 0x19;
+            break;
+        case 25:
+            if (g_ScriptVars[0] == 1) {
+                UI_ModeSet(0xD);
+                g_ScenarioState.step = 0x1A;
+            }
+            break;
+        case 26:
+            if (g_SysThreads[2].state == 0) {
+                g_AreaDrawFlags      = 0;
+                g_ScenarioState.step = 0x1B;
+            }
+            break;
+        case 27:
+            SCENARIO_MESSAGE_WAIT(MSG_SCENA02_056, 0x1C);
+            break;
+        case 28:
+            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
+                break;
+            }
+            g_ScriptVars[2] = 6;
+            D_80146871 ^= 1;
+            g_ScenarioState.step = 0x1D;
+            Game_RequestAreaChange(5, 0x530000, 0x230000, 0x87);
+            break;
+        case 29:
+            if (g_ScriptVars[0] == 6) {
+                Char_RebuildPartyStats();
+                D_80146258 ^= GAME_FLAG_SCROLL_LOCK;
+                SCRIPT_VARS_CLEAR_EXCEPT_CHOICE();
+                Game_ClearScriptActive();
+                SCENARIO_RETURN_TO_START();
+            }
+            break;
+    }
+}
+
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+MATCH void func_801FAA68(void) {
+    switch (g_ScenarioState.step) {
+        case 0:
+            g_ScriptVars[0]      = 1;
+            g_ScenarioState.step = 1;
+            break;
+        case 1:
+            if (g_ScriptVars[0] == 2) {
+                SYS_SetFlag(g_SceneFlags, 0x1A);
+                Scene_SetupParty(2);
+                g_ScenarioState.step = 2;
+            }
+            break;
+        case 2:
+            if (g_ScriptVars[0] == 4) {
+                g_ScriptVars[1] = 0;
+                g_ScriptVars[3] = 0;
+                Game_ClearScriptActive();
+                SCENARIO_RETURN_TO_START();
+            }
+            break;
+        case 5:
+            g_ScenarioState.step = 6;
+            g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
+            SND_SeqStop(0, 0);
+            g_ScriptVars[2] = 1;
+            Game_RequestAreaChange(AREA_ID_FARM, TO_COORD(6), TO_COORD(84), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
+            break;
+        case 6:
+            if (g_ScriptVars[0] == 0x11) {
+                SYS_SetFlag(g_SceneFlags, 0x1C);
+                SYS_SetFlag(g_SceneFlags, 0x38);
+                SYS_SetFlag(g_SceneFlags, 0x1B);
+                g_ScenarioState.step = 7;
+                g_ScriptVars[1]      = 0;
+                g_ScriptVars[2]      = 0;
+                g_ScriptVars[3]      = 0;
+                g_GameFlags ^= GAME_FLAG_SCROLL_LOCK;
+                Game_ClearScriptActive();
+            }
+            break;
+        case 7:
+            if (g_GameCellType == 0) {
+                SND_BGMPlay(16, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+                g_ScriptVars[0] = 0;
+                SCENARIO_RETURN_TO_START();
+            }
+            break;
+    }
+}
+
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+MATCH void func_801FAC54(void) {
+    u8 slot;
+
+    switch (g_ScenarioState.step) {
+        case 10:
+            g_ScenarioState.step = 0xB;
+            SYS_SetFlag(g_SceneFlags, 0x1D);
+            Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BALIO_SUNDER, TO_COORD(0x20), TO_COORD(0x11), AREA_ENTRY_MAP_LOADING);
+            break;
+        case 11:
+            UI_ModeSet(5);
+            g_AreaDrawFlags      = 0x1F;
+            g_ScenarioState.step = 0xC;
+            break;
+        case 12:
+            if (WINDOW_EFFECT_BUSY()) {
+                break;
+            }
+            g_ScriptVars[0] = 1;
+            func_801C601C(0);
+            slot                        = Actor_FindFreeSpawned();
+            g_ScratchPad.cells.bytes[0] = slot;
+            if ((slot & BYTE_MASK) != GAME_NONE) {
+                g_SpawnedActors[slot].header.flags                          = 1;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x4D0;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0x2B0;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0xB4;
+                g_ScenarioState.step                                        = 0xD;
+            }
+            break;
+        case 13:
+            if (g_ScriptVars[0] != 2) {
+                break;
+            }
+            slot                        = Actor_FindFreeSpawned();
+            g_ScratchPad.cells.bytes[0] = slot;
+            if ((slot & BYTE_MASK) != GAME_NONE) {
+                g_SpawnedActors[slot].header.flags                          = 1;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x2AA;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0x200;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x40;
+                g_ScenarioState.step                                        = 0xE;
+            }
+            break;
+        case 14:
+            if (g_ScriptVars[0] != 3) {
+                break;
+            }
+            D_80146258 |= 8;
+            Scene_SetupParty(1);
+            g_ScenarioState.step = 0xF;
+            break;
+        case 15:
+            if (g_ScriptVars[0] != 1) {
+                break;
+            }
+            SND_SeqStop(0, 0);
+            SND_BGMPlay(0xD, 0x64, 8);
+            g_ScenarioState.step = 0x10;
+            g_ScriptVars[0]      = 0x1E;
+            Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BALIO_SUNDER, TO_COORD(0x22), TO_COORD(0x11), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+            g_GamePrevSelection = 0xD;
+            break;
+        case 16:
+            if (g_ScriptVars[0] != 0x27) {
+                break;
+            }
+            func_801BFE34(TO_COORD(0x1E), TO_COORD(0x11), 0xD);
+            func_801C7A54(0xD);
+            g_ScenarioState.step = 0x11;
+            break;
+        case 17:
+            if (g_ScriptVars[0] != 0x3C) {
+                break;
+            }
+            SCENARIO_RETURN_TO_START();
+            g_ScriptVars[2] = 0;
+            SYS_SetFlag(g_SceneFlags, 0x1E);
+            Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_BUNYAN, TO_COORD(0x4F), TO_COORD(0x1A), AREA_ENTRY_MAP_LOADING);
+            g_GamePrevSelection = 0xFF;
+            break;
+        case 18:
+        case 19:
+        case 20:
+            break;
+    }
+}
+
+#include "overlays/area/shared/Actor_SeedPartySlot.h"
+
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+MATCH void func_801FB0E8(void) {
+}

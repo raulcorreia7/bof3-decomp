@@ -105,8 +105,7 @@ MATCH void func_801EF158(void) {
     }
 }
 
-/* Draw the magic048 ring as 32 shaded quads standing between two radii round the effect,
- * tinted at the outer edge by the timer; past a radius of 9 the outer edge flickers. */
+/* Draw the magic048 ring as 32 shaded quads standing between two radii round the effect, tinted at the outer edge by the timer. */
 /* func_801EF234 */
 MATCH void BMagic_DreamBreathMoteDraw(void) {
     POLY_G4* prim;

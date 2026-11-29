@@ -68,8 +68,7 @@ MATCH void BMagic_TempestStart(void) {
 
 #include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.h"
 
-/* When the effect ticker is zero, marks the hit applied and the effect playing, tells the battle UI and
- * runs the effect player's follow-up. */
+/* When the effect ticker is zero, marks the hit applied and the effect playing, tells the battle UI and runs the effect player's follow-up. */
 MATCH void func_801EEFB4(void) {
     u16* flags;
 

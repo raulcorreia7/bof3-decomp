@@ -126,8 +126,7 @@ MATCH void BMagic_ShadowBreathDrawShadow(void) {
     }
 }
 
-/* The outer half of the glow ring: 16 additive quads from twice the effect timer (byte 0x0A) out to three
- * times it, plus a random 0 to 3 for flicker, fading out at the outer edge. */
+/* The outer half of the glow ring: 16 additive quads from twice the effect timer (byte 0x0A) out to three times it, plus a random 0 to 3 for flicker, fading out at the outer edge. */
 MATCH void BMagic_DrawGlowRingOuter(void) {
     POLY_G4* prim;
     long     depth;
@@ -526,8 +525,7 @@ MATCH void BMagic_ShadowBreathMoteEnd(void) {
     }
 }
 
-/* The mote's quad: the screen point at unk_0C/unk_0E, half-width unk_05, height unk_05*4, coloured by unk_06*6,
- * blitted from the 0x340/0x100 page. */
+/* The mote's quad: the screen point at unk_0C/unk_0E, half-width unk_05, height unk_05*4, coloured by unk_06*6, blitted from the 0x340/0x100 page. */
 MATCH void BMagic_DrawMote(void) {
     POLY_FT4* prim;
 

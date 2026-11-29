@@ -1,8 +1,6 @@
-/* Clears the effect slot table and spawns one palette fade per selectable battler: the enemy slots when the target
- * selector holds the enemy side, the party slots otherwise, each fade starting 28 frames after the one before. */
+/* Clears the effect slot table and spawns one palette fade per selectable battler: the enemy slots when the target selector holds the enemy side, the party slots otherwise, each fade starting 28 frames after the one before. */
 /* func_801EED18 (magic073, magic074) */
-/* The statements of func_801EED18; each member declares u32 slot and u8 i, battler and count, and passes the handler
- * index of the fades and the value for byte 0x04 of the effect. */
+/* The statements of func_801EED18; each member declares u32 slot and u8 i, battler and count, and passes the handler index of the fades and the value for byte 0x04 of the effect. */
 #define EFFECT_SPAWN_TARGET_FADES(handler, task_04)                                                \
     count = 0;                                                                                     \
     for (i = 0; i < BMAGIC_EFFECT_COUNT; i++) {                                                    \

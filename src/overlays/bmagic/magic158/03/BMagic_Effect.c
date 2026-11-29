@@ -17,8 +17,7 @@ MATCH void func_801EEF34(void) {
     BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801EF788, func_801EF2F0, BMagic_CharmMoteDraw);
 }
 
-/* At the ticker's zero, places the effect half a cell from the battler by the
- * angle byte 0x0B and starts its rise from a random tint row. */
+/* At the ticker's zero, places the effect half a cell from the battler by the angle byte 0x0B and starts its rise from a random tint row. */
 MATCH void func_801EEFBC(void) {
     u8   count;
     s32  phase;

@@ -181,7 +181,6 @@ MATCH void func_801EF654(void) {
     }
 }
 
-/* Draws the magic124 ribbon: timer segments stepping from the effect position along unk_14, each a pair of semi-transparent Gouraud bands swung by a sine of the segment and unk_0B, fading to white at the tail. */
 #define RIBBON_PREV_WIDTH g_ScratchPad.cells.halves[0]
 #define RIBBON_WIDTH      g_ScratchPad.cells.halves[1]
 #define RIBBON_NEXT_ANGLE g_ScratchPad.cells.halves[2]

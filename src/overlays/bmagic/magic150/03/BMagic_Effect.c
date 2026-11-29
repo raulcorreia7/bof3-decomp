@@ -149,8 +149,7 @@ MATCH void BMagic_ProjectSpan(ProjectedSpan* span) {
     Camera_ProjectPoint(&span->pos.vx, &span->screen[2]);
 }
 
-/* Draws the beam segment between two projected spans: two gouraud quads join
- * their left and right cells and a flat line joins their centres. */
+/* Draws the beam segment between two projected spans. */
 /* func_801EF324 */
 MATCH void BMagic_EyeBeamDrawSpiralSegment(Magic150SpanPair* pair) {
     POLY_G4* quad;
@@ -181,8 +180,7 @@ MATCH void BMagic_EyeBeamDrawSpiralSegment(Magic150SpanPair* pair) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F2));
 }
 
-/* Draws the beam along its path: 128 segments, each 1/32 turn further round the path
- * angle and a jittered step further along x. */
+/* Draws the beam along its path. */
 MATCH void func_801EF4E0(void) {
     s32 x;
     s32 step;

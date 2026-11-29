@@ -34,6 +34,7 @@ MATCH void Area_DrawPartQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
             Area_ApplyTileToQuad(parts[n + 4].raw, prim, 1);
             gte_rtpt();
             if (parts[n + 4].raw & 0x4000) {
+                /* Per-arm: keeps the constant's load inside the loop. */
                 mask = 0x40000000;
                 ot   = 4;
                 if (parts[n + 4].raw & mask) {

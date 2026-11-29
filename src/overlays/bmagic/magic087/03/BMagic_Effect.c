@@ -6,10 +6,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.h"
 
-/* Clears the effect slot table and spawns one effect 0x27 at each selectable battler, the enemies
- * (raised by the enemy type's height) when the target selector holds 0x40 and the party otherwise,
- * each starting 8 frames after the one before by slot; then sets STP on colours 1 to 15 of work
- * palette row 26 from arena row 0. */
+/* Clears the effect slot table and spawns one effect 0x27 at each selectable battler, the enemies (raised by the enemy type's height) when the target selector holds 0x40 and the party otherwise, each starting 8 frames after the one before by slot. */
 MATCH void func_801EED04(void) {
     u8 i;
     u8 slot;
@@ -169,9 +166,7 @@ MATCH void BMagic_SilenceChildEnd(void) {
     }
 }
 
-/* Draws a column of up to eight semi-transparent 8 by 8 textured quads rising from the effect's
- * screen point, each edge swayed by a sine of the frame counter plus the row and phase, brightening
- * up the column to row 6 and fading after it; step 3 starts the column higher as unk_09 grows. */
+/* Draws a column of up to eight semi-transparent 8 by 8 textured quads rising from the effect's screen point, each edge swayed by a sine of the frame counter plus the row and phase, brightening up the column to row 6 and fading after it. */
 /* func_801EF580 */
 MATCH void BMagic_SilenceDrawColumn(s32 phase) {
     POLY_GT4* prim;
@@ -371,9 +366,7 @@ MATCH void func_801EFF50(void) {
     Camera_SetModelMatrix(&rot, &matrix);
 }
 
-/* Outlines a square around the effect with two semi-transparent gouraud line triangles (corners at
- * 45, 135, 225 and 315 degrees), its radius 0x80 and growing by 4 per unk_09 from mode 2 on, the
- * shade timer times the frame counter's table step. */
+/* Outlines a square around the effect with two semi-transparent gouraud line triangles (corners at 45, 135, 225 and 315 degrees). */
 /* func_801F0014 */
 MATCH void BMagic_SilenceDrawTriangle(void) {
     LINE_G3* prim;

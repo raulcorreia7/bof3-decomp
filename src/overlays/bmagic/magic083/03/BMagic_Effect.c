@@ -6,7 +6,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.h"
 
-/* Clears the effect slot table, then spawns one effect on each selectable battler of the targeted side at its position, and copies the first 32 colours of palette row 26 back from the arena. */
+/* Clears the effect slot table, then spawns one effect on each selectable battler of the targeted side at its position. */
 /* func_801EED04 */
 MATCH void func_801EED04(void) {
     PartyMember* owner;

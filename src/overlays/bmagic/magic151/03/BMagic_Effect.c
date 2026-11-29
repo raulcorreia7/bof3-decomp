@@ -87,8 +87,7 @@ MATCH void BMagic_AccessionCastWait(void) {
     SELF(PartyMember)->unk_03 += 1;
 }
 
-/* Loads the character archive the active battler's facing selects from the dragon-form row once the sequence has
- * marked the task ready (byte 0x0B is 1), then advances byte 0x03. */
+/* Loads the character archive the active battler's facing selects from the dragon-form row once the sequence has marked the task ready (byte 0x0B is 1), then advances byte 0x03. */
 /* func_801EF070 */
 MATCH void BMagic_AccessionSoloLoad(void) {
     s32 archive_id;
@@ -104,8 +103,7 @@ MATCH void BMagic_AccessionSoloLoad(void) {
     }
 }
 
-/* Installs the active party member as the work record, releases its fades, copies its template byte, loads its
- * action-block palette and status, requests its facing script, then restores the previous record. */
+/* Installs the active party member as the work record, releases its fades, copies its template byte, loads its action-block palette and status, requests its facing script, then restores the previous record. */
 /* func_801EF138 */
 MATCH void BMagic_AccessionSoloShow(void) {
     PartyMember* saved;
@@ -152,8 +150,7 @@ MATCH void BMagic_AccessionMergeUpdate(void) {
     SYS_DISPATCH_TASK(handlers.steps, 3, g_Self);
 }
 
-/* Once the sequence has marked the task ready (byte 0x0B is 1), marks every party member's handler busy and loads the
- * dragon-form archive the battler's facing selects. */
+/* Once the sequence has marked the task ready (byte 0x0B is 1), marks every party member's handler busy and loads the dragon-form archive the battler's facing selects. */
 /* func_801EF388 */
 MATCH void BMagic_AccessionMergeLoad(void) {
     s32 archive_id;
@@ -173,8 +170,7 @@ MATCH void BMagic_AccessionMergeLoad(void) {
     }
 }
 
-/* Sets the battle up for the loaded party: frees each active member's fade palette and resets its battler template,
- * rebuilds member zero at the encounter origin, and opens the member panels. */
+/* Sets the battle up for the loaded party. */
 /* func_801EF484 */
 MATCH void BMagic_AccessionMerge(void) {
     PartyMember* task;
@@ -559,8 +555,7 @@ MATCH void BMagic_AccessionDrawFlare(void) {
     }
 }
 
-/* Runs the ray's step; once it has started sets the actor matrix, advances the ray's angle by 2 and its phase by 1
- * and draws it at its row of g_BMagicAccessionRayAngles. */
+/* Runs the ray's step; once it has started sets the actor matrix. */
 /* func_801F0AC8 */
 MATCH void BMagic_AccessionRayUpdate(void) {
     PartyMember* work;
@@ -663,8 +658,7 @@ MATCH void BMagic_AccessionDrawRay(u8 azimuth, u8 polar) {
     }
 }
 
-/* Runs the step's handler, projects the battle range and, once the effect is live, sets the rolled actor
- * matrix and draws its three bands. */
+/* Runs the step's handler, projects the battle range and, once the effect is live, sets the rolled actor matrix and draws its three bands. */
 /* func_801F10E8 */
 MATCH void BMagic_AccessionBandUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicAccessionBandStepRoutines, SELF(PartyMember)->header.step);
@@ -880,8 +874,6 @@ MATCH void Effect_SetActorMatrix_801F1DC0(void) {
 #define GLOW_RING_OUTER g_ScratchPad.cells.halves[2]
 #define GLOW_RING_SHADE g_ScratchPad.cells.halves[5]
 
-/* The inner half of the glow ring: a ring of 64 additive quads from the effect radius (word 0x14) out
- * to 64 past it, brightest at its outer edge. */
 MATCH void BMagic_DrawGlowRingInner(void) {
     POLY_G4* prim;
     long     depth;

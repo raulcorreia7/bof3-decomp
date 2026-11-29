@@ -1,5 +1,4 @@
-/* Draws a sixteen-part semi-transparent fan of RADIUS around the effect screen point, the centre corner in SHADE grey,
- * between a draw mode on each side. A statement macro: the member declares POLY_G3* poly, s32 tpage and s32 i. */
+/* Draws a sixteen-part semi-transparent fan of RADIUS around the effect screen point, the centre corner in SHADE grey, between a draw mode on each side. */
 /* func_801EF7FC (magic040), func_801EF920 (magic042) */
 #define EFFECT_DRAW_GLOW_FAN(RADIUS, SHADE)                                                                                                                                                      \
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);                                                                                                                                 \

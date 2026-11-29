@@ -17,8 +17,7 @@ s32 func_801F0ADC(s32 x, s32 y);
 
 extern StepRoutines4 D_801EEC04;
 
-/* This effect steps the shared tick counter (unk_09) by one per
- * step and advances the magic step at its limit. */
+/* This effect steps the shared tick counter (unk_09) by one per step and advances the magic step at its limit. */
 #define EFFECT_TICK_INCREMENT 1
 #define EFFECT_TICK_LIMIT     0x10
 
@@ -27,8 +26,7 @@ extern s8 D_801F0C94[8];
 /* Per facing pair (D_801F0CBC >> 1): the divisor of the rise at each step from the target cell. */
 extern u8 D_801F0C9C[2][15];
 
-/* The caster's facing, the flag BMagic_QuakeStart raises for encounters 0x1C, 0x23, 0x2F and 0x34, and the
- * target cell the effect starts from. */
+/* The caster's facing, the flag BMagic_QuakeStart raises for encounters 0x1C, 0x23, 0x2F and 0x34, and the target cell the effect starts from. */
 extern u8  D_801F0CBC;
 extern u8  D_801F0CC0;
 extern s16 D_801F0CC4;
@@ -47,8 +45,7 @@ extern s16 D_801F0F50[8];
 #define MAP_BUNDLE_WIDTH                (AREA_MAP_BUNDLE->width)
 #define MAP_CELL_CORNER(row, col, k)    (((u8*)(MAP_BUNDLE_BASE + AREA_MAP_BUNDLE_SIZE))[((col) + (row) * MAP_BUNDLE_WIDTH) * 4 + (k)])
 
-/* The command byte of a scene part word picks the cell record's callback (D_8017F668[command]).
- * The four parts commands this effect raises run the module's own drawers. */
+/* The command byte of a scene part word picks the cell record's callback (D_8017F668[command]). */
 #define PART_COMMAND(word)              ((u8)((word) >> 24))
 #define PART_COMMAND_SET(word, command) (((word) & 0xFFFFFF) | ((command) << 24))
 

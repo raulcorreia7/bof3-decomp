@@ -1,4 +1,4 @@
-/* Draws the flame column: rows 4 to 31, each four textured quads whose half widths follow a sine of the row; the outer pair fades to black. Every change must verify every member. */
+/* Every change must verify every member. */
 /* func_801EF818 (magic144), func_801EFB04 (magic092) */
 MATCH void Effect_DrawFlameColumn(void) {
     POLY_GT4* prim;

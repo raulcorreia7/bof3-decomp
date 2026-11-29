@@ -17,6 +17,7 @@ MATCH s8 func_801A7AD8(u8* entry, u8 count, u8 x, u8 y) {
                     continue;
                 }
                 if (y == entry[2] + j) {
+                    /* Own branch to the type test: jump2 would merge a continue. */
                     goto found;
                 }
                 continue;

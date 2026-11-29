@@ -202,8 +202,7 @@ MATCH void Effect_CountDownTimer(void) {
     BMagic_CountDownEffectTimer(8);
 }
 
-/* Draw the effect as a shaded box above its screen point, white at the top edge and tinted
- * at the bottom by the colour row the effect picks. */
+/* Draw the effect as a shaded box above its screen point, white at the top edge and tinted at the bottom by the colour row the effect picks. */
 /* func_801EF758 */
 MATCH void BMagic_FocusMoteDraw(void) {
     POLY_G4* prim;
@@ -234,8 +233,7 @@ MATCH void BMagic_FocusMoteDraw(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
-/* Draw the magic039 flame as 64 shaded quads round the effect, each with a random wobble in its
- * height and outer radius, dark at the base and tinted at the top by the colour row it picks. */
+/* Draw the magic039 flame as 64 shaded quads round the effect. */
 /* func_801EFAA4 */
 MATCH void BMagic_FocusAuraDrawRing(void) {
     POLY_G4* prim;
@@ -298,8 +296,7 @@ MATCH void BMagic_FocusAuraDrawRing(void) {
     }
 }
 
-/* Draw the magic039 disc as a fan of sixteen shaded triangles, white at the centre and tinted at
- * the rim by the colour row the effect picks, the tint growing with the effect size up to 16. */
+/* Draw the magic039 disc as a fan of sixteen shaded triangles. */
 /* func_801F0054 */
 MATCH void BMagic_FocusAuraDrawDisc(void) {
     POLY_G3* prim;

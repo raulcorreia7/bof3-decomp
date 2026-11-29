@@ -17,8 +17,7 @@ ASSERT_SIZE(Magic080Cell, 0x04);
 extern Magic080Cell D_801EF124[];
 extern Magic080Cell D_801EF13C[];
 
-/* Draws COUNT 12-pixel sprites in a row from the effect cell, each textured from its CELLS corner on the page at
- * (960, PAGE_Y). A statement macro: the member declares POLY_FT4* prim and s32 i. */
+/* Draws COUNT 12-pixel sprites in a row from the effect cell, each textured from its CELLS corner on the page at (960, PAGE_Y). */
 #define MAGIC080_DRAW_CELLS(COUNT, CELLS, PAGE_Y)                                                                                                                                             \
     for (i = 0; i < COUNT; i++) {                                                                                                                                                             \
         prim = (POLY_FT4*)g_GfxPrimCursor;                                                                                                                                                    \

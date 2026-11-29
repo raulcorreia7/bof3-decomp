@@ -8,10 +8,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/func_801EEC14.h"
 
-/* The effect's start: the caster's facing picks the target cell, every battler,
- * field actor and actor slot stores its height over the ground, the parts of the
- * cells around the target take the 0x28..0x2B commands this overlay draws, and the
- * effect clears its grid and queues the selection sound. */
+/* The effect's start: the caster's facing picks the target cell. */
 /* func_801EEC80 */
 MATCH void BMagic_QuakeStart(void) {
     ScenePart* part;
@@ -112,8 +109,7 @@ MATCH void BMagic_QuakeStart(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-/* Counts this effect's steps; at the tick limit it re-arms the counter, steps
- * the magic, and flips the area camera's vertical offset with the frame parity. */
+/* Counts this effect's steps; at the tick limit it re-arms the counter. */
 /* func_801EF218 */
 MATCH void BMagic_QuakeRumble(void) {
     PartyMember* work;
@@ -130,10 +126,7 @@ MATCH void BMagic_QuakeRumble(void) {
     g_AreaCameraRefreshCount = 2;
 }
 
-/* Rolls a sine wave over the ground: per step of unk_09, the rise of 16 bands is added to the corner heights of the
- * map cells in front of the caster from the target cell (scaled down by D_801F0C9C) and to D_801F0CCC, then every
- * party member or enemy, field actor and type-0x17 actor slot is set back on the ground at its stored height.
- * Shakes the camera, and advances header.mode once D_801F0CCC is all zero and unk_09 has reached 0x5B. */
+/* Rolls a sine wave over the ground. */
 /* func_801EF2B8 */
 MATCH void BMagic_QuakeHeave(void) {
     s32 i;
@@ -263,8 +256,7 @@ MATCH void BMagic_QuakeEnd(void) {
     g_AreaCameraRefreshCount = 2;
 }
 
-/* Draws the textured quads of the five-record parts at parts like the resident Area_DrawPartQuads, but each vertex
- * depth adds func_801F0ADC of its x and y. */
+/* Draws the textured quads of the five-record parts at parts like the resident Area_DrawPartQuads. */
 MATCH void func_801EFEFC(ScenePart* parts, s32 shift_x, s32 shift_y) {
     SVECTOR    verts[4];
     ScenePart* p;
@@ -318,8 +310,7 @@ MATCH void func_801EFEFC(ScenePart* parts, s32 shift_x, s32 shift_y) {
     }
 }
 
-/* Draws one Gouraud-shaded quadrangle per eight-word part in the list at parts, like the resident
- * Area_DrawGouraudQuads, but each vertex's depth adds func_801F0ADC of its x and y. */
+/* Draws one Gouraud-shaded quadrangle per eight-word part in the list at parts. */
 /* func_801F016C */
 MATCH void Effect_DrawShadedQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
     SVECTOR    verts[4];
@@ -369,8 +360,6 @@ MATCH void Effect_DrawShadedQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
     GFX_ADD_LAYER_DRAW_MODE(g_AreaDrawMode, mode);
 }
 
-/* Draws the textured quads in part_list like the resident Area_DrawParts, but the origin depth adds func_801F0ADC of
- * the origin x and y, and every part draws in the area draw mode. */
 /* func_801F0488 */
 MATCH void BMagic_QuakeMapCellDrawSpinQuads(ScenePart* part_list, s32 x, s32 y) {
     SVECTOR   pos;
@@ -439,8 +428,7 @@ MATCH void BMagic_QuakeMapCellDrawSpinQuads(ScenePart* part_list, s32 x, s32 y) 
     }
 }
 
-/* Draws one sprite of a scene record as an FT4 primitive, like the resident Area_SceneDrawSprite, but the sprite stands
- * on the ground: its depth is half the ground height under its origin. */
+/* Draws one sprite of a scene record as an FT4 primitive, like the resident Area_SceneDrawSprite, but the sprite stands on the ground. */
 MATCH void Area_SceneDrawGroundSprite(u8* record, s32 origin_x, s32 origin_y) {
     POLY_FT4* prim;
     u8*       frame;

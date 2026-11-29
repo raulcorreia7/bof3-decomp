@@ -264,7 +264,6 @@ MATCH void BMagic_BoneDanceShakeRun(void) {
     g_AreaCameraOffsetY      = ramp << 1;
 }
 
-/* Shake phase 0: lowers the camera offset to -3, then switches to the rise phase. */
 /* func_801EF7A0 */
 MATCH void BMagic_BoneDanceShakeDown(void) {
     PartyMember* work;

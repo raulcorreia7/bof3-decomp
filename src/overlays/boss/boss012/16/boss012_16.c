@@ -129,7 +129,6 @@ MATCH void func_800C1C08(s32 mode) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 }
 
-/* Draws a textured quad from the screen top down to the task; shade picks the texture row. */
 MATCH void func_800C1CD8(s32 shade) {
     POLY_FT4* poly;
     s32       bottom;

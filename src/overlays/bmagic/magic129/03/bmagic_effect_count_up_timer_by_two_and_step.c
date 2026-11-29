@@ -12,8 +12,6 @@ MATCH void func_801EEFC4(void) {
     }
 }
 
-/* Aim the holocaust shot: project the target and the casting enemy to the screen and step
- * from the caster towards the target over 16 frames. */
 /* func_801EF058 */
 MATCH void BMagic_HolocaustBeamAim(void) {
     u8 count;
@@ -90,9 +88,7 @@ MATCH void func_801EF4F0(void) {
     }
 }
 
-/* Draws the magic129 whip: timer segments from the effect position along (unk_0C, unk_10), each swung sideways by a
- * sine of the segment and of unk_0B, as four semi-transparent Gouraud quads around the segment line (a core band and
- * a widening edge on each side), tinted by unk_5D; the first and last segments fade out. */
+/* Draws the magic129 whip. */
 MATCH void func_801EF54C(void) {
     POLY_G4* prim;
     s32      tpage;
@@ -100,7 +96,7 @@ MATCH void func_801EF54C(void) {
     u8       red;
     u8       green;
     u8       blue;
-    s16      sway; /* the sideways swing, then each edge direction */
+    s16      sway;
     s32      angle;
     s32      power;
     u8       i;

@@ -24,8 +24,7 @@ MATCH void func_801EECFC(void) {
     u8           first;
     u8           slot;
 
-    /* kept: retail rescales the slot index and re-reads g_BattleEffects at every store; a row
-     * pointer changes the bytes. */
+    /* kept: retail rescales the slot index and re-reads g_BattleEffects at every store; a row pointer changes the bytes. */
     actor                               = g_Battle.selected_actor;
     first                               = Battle_AllocEffect(1, 0xD);
     g_BattleEffects[first].target.party = SELF(PartyMember);
@@ -155,8 +154,7 @@ MATCH void BMagic_LeechPowerShellEnd(void) {
     }
 }
 
-/* Draws the two leech rings and the centre quads and links both primitive runs into the map cell
- * by depth. */
+/* Draws the two leech rings and the centre quads and links both primitive runs into the map cell by depth. */
 /* func_801EF318 */
 MATCH void BMagic_LeechPowerShellDraw(void) {
     POLY_F4* prim;
@@ -378,8 +376,7 @@ MATCH void BMagic_LeechPowerOrbEnd(void) {
     }
 }
 
-/* Draws a sphere of 8 bands of 16 additive flat quads around the actor, radius four times byte 0x09;
- * from step 5 the quads fade with the timer. */
+/* Draws a sphere of 8 bands of 16 additive flat quads around the actor, radius four times byte 0x09; from step 5 the quads fade with the timer. */
 /* func_801F02FC */
 MATCH void BMagic_LeechPowerOrbDrawRings(void) {
     POLY_F4* prim;

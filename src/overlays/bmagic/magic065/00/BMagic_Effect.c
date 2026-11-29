@@ -6,8 +6,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/func_801EEC24.h"
 
-/* Sets the steal task up from the effect battler, queues the stolen-item effect, then rolls the
- * steal: the drop rate entry scaled by the agility lead. The result message id lands in unk_0A. */
+/* Sets the steal task up from the effect battler, queues the stolen-item effect, then rolls the steal. */
 /* func_801EEC90 */
 MATCH void BMagic_PilferStart(void) {
     BattleWorkImage* row;

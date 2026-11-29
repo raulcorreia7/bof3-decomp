@@ -95,8 +95,7 @@ void Boss_ChooseBattleEnding3(void);
 /* func_800C1F94 (boss002), func_800C2210 (boss008), func_800C25A4 (boss004), func_800C292C (boss018) */
 void Boss_EndBattle3(void);
 
-/* The ending hooks of both sets send each live party battler into its ending pose: KO'd battlers
- * take the down script, the rest the stand script for their facing. */
+/* The ending hooks of both sets send each live party battler into its ending pose. */
 #define BOSS_SEND_PARTY_TO_ENDING_POSE(n)                                                             \
     if (g_Game.members[n].header.flags & 1) {                                                         \
         Battle_CancelTurn(g_Game.members[n].slot);                                                    \
@@ -108,8 +107,7 @@ void Boss_EndBattle3(void);
         }                                                                                             \
     }
 
-/* Finishes the boss's defeat: adds the battle reward, shows the task again and parks it in mode 3.
- * Boss_EndDefeat (boss001, boss002, boss004, boss017, boss022) and Boss_EndDefeat2 (boss001). */
+/* Finishes the boss's defeat. */
 #define BOSS_FINISH_DEFEAT()                                              \
     do {                                                                  \
         EnemyBattler* work;                                               \

@@ -99,9 +99,7 @@ MATCH void BMagic_SimoonDomeEnd(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
-/* Draws an eight-band textured dome: band 24 down to 17 is a ring of 32 semi-transparent GT4 quads between the
- * radii and heights that rcos and rsin of the band give for the scratch radius word 0, each quad placed in its area
- * cell; v scrolls with timer and the shades fade in by row as unk_09 grows. */
+/* Draws an eight-band textured dome: band 24 down to 17 is a ring of 32 semi-transparent GT4 quads between the radii and heights that rcos and rsin of the band give for the scratch radius word 0, each quad placed in its area cell. */
 /* func_801EF1D8 */
 MATCH void BMagic_SimoonDrawDome(void) {
     POLY_GT4* prim;
@@ -284,8 +282,7 @@ MATCH void BMagic_SimoonGlowEnd(void) {
     }
 }
 
-/* Draw the magic103 tinted glow quad, turning with the effect timer (byte 0x09) around the
- * effect screen point. */
+/* Draw the magic103 tinted glow quad, turning with the effect timer (byte 0x09) around the effect screen point. */
 /* func_801EFE20 */
 MATCH void BMagic_SimoonDrawGlow(void) {
     POLY_GT4* prim;

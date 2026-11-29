@@ -37,6 +37,7 @@ MATCH void Actor_SpawnWithAction(u8* script) {
     SELF(Actor)->direction        = script[0] & 0xF;
     SELF(Actor)->unk_06           = script[0] >> 4;
 
+    /* The headers declare the per-slot columns D_80146914 and D_80146916 as scalars. */
     FIELD(u16, &D_80146914, g_ScratchPad.cells.halves[0] * ACTOR_SIZE) = script[4];
     FIELD(s16, &D_80146916, g_ScratchPad.cells.halves[0] * ACTOR_SIZE) = script[5];
     g_Actors[g_ScratchPad.cells.halves[0]].unk_7C                      = script[0xF] | (script[0xE] << 8);

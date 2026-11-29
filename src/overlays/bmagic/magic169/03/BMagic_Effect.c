@@ -182,8 +182,7 @@ MATCH void func_801EF4FC(void) {
 
 #include "overlays/bmagic/shared/Effect_NextStepUnderTickLimit.h"
 
-/* Darkens the palette fade row the effect timer indexes and, when its wait runs out, frees the battler byte 0x04
- * names and tells the battle UI. */
+/* Darkens the palette fade row the effect timer indexes and, when its wait runs out, frees the battler byte 0x04 names and tells the battle UI. */
 /* func_801EF688 */
 MATCH void BMagic_BenedictionChildFade(void) {
     u8           count;

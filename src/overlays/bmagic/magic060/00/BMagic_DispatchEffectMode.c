@@ -97,8 +97,7 @@ MATCH void func_801F03BC(void) {
     }
 }
 
-/* Draws the turning grey square at the screen centre: four corners a quarter turn apart
- * on a circle that grows with byte 0x09, shaded by a third of it. */
+/* Draws the turning grey square at the screen centre: four corners a quarter turn apart on a circle that grows with byte 0x09, shaded by a third of it. */
 MATCH void func_801F0428(void) {
     POLY_G4* prim;
     u8       shade;

@@ -4,9 +4,6 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-/* Draws seventeen steps of four projected POLY_G4 bands, each step 0x40 deeper than the last: the bands sway with
- * the effect ticker, their radius jitters by jitter_mask and their height by up to three; the shades follow the
- * effect counter and the first step fades to black. */
 /* func_801EF5C4 */
 MATCH void BMagic_JoltBoltDrawBand(s16 band_height, u16 radius, u16 jitter_mask) {
     POLY_G4* prim;
@@ -225,9 +222,6 @@ MATCH void func_801EFE04(s16 band_height, s16 radius, u16 jitter_mask) {
     }
 }
 
-/* Draws the lightning bolt of the effect as LINE_G2 segments: each segment swings by the effect ticker, its length
- * and brightness flicker at random, and it goes into the depth cell of the effect's position. The halfword copy of
- * Effect_DrawBolt.h. */
 MATCH void Effect_DrawBolt(void) {
     LINE_G2* primitive;
     s16*     d;

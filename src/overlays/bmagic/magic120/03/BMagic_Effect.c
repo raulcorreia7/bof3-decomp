@@ -110,8 +110,7 @@ MATCH void BMagic_WhelpBreathStreamUpdate(void) {
     }
 }
 
-/* Stream step 0: after the aim delay, projects the stream from the camera centre to the battler, offset by unk_0C and
- * unk_10 on screen, and aims it along the screen line between the two points the scratchpad keeps. */
+/* Stream step 0: after the aim delay, projects the stream from the camera centre to the battler. */
 /* func_801EF0D8 */
 MATCH void BMagic_WhelpBreathStreamStart(void) {
     u8           timer;
@@ -436,8 +435,7 @@ MATCH void BMagic_WhelpBreathDrawPuffRows(void) {
     }
 }
 
-/* Draws a textured quad for each of the six puffs that has started and has not aged out:
- * the quad widens and rises and its shade fades as the puff's age grows. */
+/* Draws a textured quad for each of the six puffs that has started and has not aged out: the quad widens and rises and its shade fades as the puff's age grows. */
 /* func_801F04B0 */
 MATCH void BMagic_WhelpBreathDrawPuffs(void) {
     POLY_FT4* prim;

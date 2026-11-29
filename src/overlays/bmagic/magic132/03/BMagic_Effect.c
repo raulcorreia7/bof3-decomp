@@ -188,8 +188,7 @@ MATCH void func_801EF4A4(void) {
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 
-/* Draw the magic132 breath as a strip of 63 textured quads whose height follows a sine wave
- * running with the effect ticker, its texture rows cycling with the timer. */
+/* Draw the magic132 breath as a strip of 63 textured quads whose height follows a sine wave running with the effect ticker. */
 /* func_801EF5B0 */
 MATCH void BMagic_DoomBreathOrbDrawStream(void) {
     POLY_FT4* prim;
@@ -232,8 +231,7 @@ MATCH void BMagic_DoomBreathOrbDrawStream(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
 }
 
-/* Draw the two magic132 breath bands as shaded quads along the sine wave of the effect ticker,
- * the first tinted red at its far edge and the second at its near edge, dark at the other. */
+/* Draw the two magic132 breath bands as shaded quads along the sine wave of the effect ticker. */
 /* func_801EF914 */
 MATCH void BMagic_DoomBreathOrbDrawGlow(void) {
     POLY_G4* prim;

@@ -1,4 +1,4 @@
-/* Task mode 0: clears the sparkle pool, copies the facing and position of the selected battler into the task, spawns the sparkles of EFFECT_SPARKLE_TYPE with a longer launch delay for each group of four, and plays the sound. */
+/* Task mode 0: clears the sparkle pool, copies the facing and position of the selected battler into the task. */
 /* func_801EED38 (magic070), func_801EED38 (magic071), func_801EED38 (magic072) */
 MATCH void BMagic_SparkleInit(void) {
     PartyMember* battler;

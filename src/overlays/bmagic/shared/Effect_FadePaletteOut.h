@@ -1,4 +1,4 @@
-/* Darkens the palette fade row indexed by the effect timer (work byte 0x0A) by one on each colour channel; when the effect ticker (work byte 0x09) reaches zero it frees the fade of the selected battler, tells the battle UI and advances the mode. */
+/* Darkens the palette fade row indexed by the effect timer (work byte 0x0A) by one on each colour channel. */
 /* func_801EF1A0 (magic162), func_801EF1A0 (magic168) */
 MATCH void Effect_FadePaletteOut(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r--;

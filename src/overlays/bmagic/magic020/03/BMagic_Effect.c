@@ -7,8 +7,6 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #include "overlays/bmagic/shared/Effect_DispatchMode.h"
 #include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.h"
 
-/* Start the magic020 effect: four copies of the caster in mode 1 (arg 4 down to 1), one more
- * in mode 0, then the caster sprite cell, and Battle_PlayActiveBattlerSE(2, 0) for a party caster. */
 /* func_801EECC0 */
 MATCH void BMagic_DisembowelStart(void) {
     u32 index;
@@ -318,8 +316,7 @@ MATCH void func_801EFD10(void) {
 /* The full-screen tile's colour scratch, read back for the three channels. */
 #define SCREEN_SHADE g_ScratchPad.cells.halves[1]
 
-/* A semi-transparent full-screen tile shaded fifteen times the effect counter, then the draw mode back
- * to plain blending. */
+/* A semi-transparent full-screen tile shaded fifteen times the effect counter, then the draw mode back to plain blending. */
 MATCH void func_801EFD88(void) {
     TILE* tile;
 

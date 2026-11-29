@@ -209,9 +209,7 @@ MATCH void func_801EF974(void) {
     }
 }
 
-/* Draws a ring of 64 semi-transparent Gouraud quads between the radii in scratch words 0 and 1. While the effect is
- * past its first step, the quads away from the two eighths that g_FrameCount picks become a green wall raised by
- * scratch word 3 and a sine wave, each one placed in its area cell. */
+/* Draws a ring of 64 semi-transparent Gouraud quads between the radii in scratch words 0 and 1. */
 MATCH void func_801EF9E0(void) {
     POLY_G4* prim;
     long     depth;

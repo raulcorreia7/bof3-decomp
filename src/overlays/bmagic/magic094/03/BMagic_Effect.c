@@ -116,8 +116,7 @@ MATCH void BMagic_FrostRingFade(void) {
     }
 }
 
-/* Draws the effect's six rings of Gouraud triangles: the scratch words stage each ring's radius,
- * twist and depth, and the eight segments step around the ring in 0x100 units. */
+/* Draws the effect's six rings of Gouraud triangles. */
 MATCH void func_801EF14C(void) {
     POLY_G3* prim;
     long     depth;

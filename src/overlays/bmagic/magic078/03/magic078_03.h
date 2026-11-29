@@ -5,8 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* The ring angles the leech bands step through: the segment azimuths (D_801F089C), the same row
- * one sector on (D_801F08A4) and the two band start angles (D_801F08B8). */
+/* The ring angles the leech bands step through. */
 extern s32 D_801F089C[];
 extern s32 D_801F08A4[];
 extern s32 D_801F08B8[];

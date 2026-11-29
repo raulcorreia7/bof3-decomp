@@ -1,15 +1,13 @@
 #ifndef OVERLAY_BOSS_BOSS018_16_H
 #define OVERLAY_BOSS_BOSS018_16_H
 
-/* The boss/boss018/16 overlay: one file per split function
- * and its data. Only this image includes the file. */
+/* The boss/boss018/16 overlay. */
 
 #include "overlays/boss/boss.h"
 
 #define g_SceneFlags ((void*)g_SceneFlags)
 
-/* The mode handler sets the image installs into the battle hooks; the
- * addresses are in config/symbols/emi+boss+boss018+16.toml. */
+/* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss018+16.toml. */
 
 extern u8       D_800C2C38[];
 extern u8       D_800C2C44[];
@@ -59,10 +57,7 @@ void func_800C29AC(s32 base, s32 pattern);
 void func_800C2A40(void);
 void func_800C2AA4(void);
 
-/* Runs one battle event of the three boss sets: a restart begin raises the result bits the three
- * enemy status words select, and the restart end runs func_800C2AA4. Kept as a statement macro:
- * the inline form picks a different address form for the first result store. Every change must
- * verify Boss_RunBattleEvent, Boss_RunBattleEvent2 and Boss_RunBattleEvent3. */
+/* Kept as a statement macro: the inline form picks a different address form for the first result store. */
 #define BOSS_RUN_BATTLE_EVENT_BODY(mode)                          \
     switch ((mode) & BYTE_MASK) {                                 \
         case BOSS_EVENT_RESTART_BEGIN:                            \

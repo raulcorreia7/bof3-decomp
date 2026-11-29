@@ -27,8 +27,7 @@ ASSERT_OFFSET(Magic109Task, screen_y, 0x30);
 ASSERT_OFFSET(Magic109Task, twist, 0x64);
 ASSERT_SIZE(Magic109Task, 0x68);
 
-/* The swirl grows from its starting radius by BMAGIC_SWIRL_RADIUS_STEP per frame up to BMAGIC_SWIRL_RADIUS_MAX, holds
- * for BMAGIC_SWIRL_HOLD_FRAMES, then shrinks back to the starting radius. */
+/* The swirl grows from its starting radius by BMAGIC_SWIRL_RADIUS_STEP per frame up to BMAGIC_SWIRL_RADIUS_MAX. */
 #define BMAGIC_SWIRL_RADIUS_START 2
 #define BMAGIC_SWIRL_RADIUS_STEP  2
 #define BMAGIC_SWIRL_RADIUS_MAX   0x54

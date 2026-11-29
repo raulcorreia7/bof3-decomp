@@ -195,7 +195,6 @@ MATCH void BMagic_MightyChopCopyPlay(void) {
     }
 }
 
-/* Lowers the effect ticker step once the effect is ready. */
 /* func_801EF648 */
 MATCH void Effect_LowerTickerStepOnReady(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {

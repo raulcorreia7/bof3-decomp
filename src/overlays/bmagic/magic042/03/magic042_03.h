@@ -11,8 +11,6 @@ void BMagic_BurstInit(void);
 /* func_801EF1B0 */
 void BMagic_BurstFlareOffset(void);
 
-/* The steps of the flare effect. */
-
 /* D_801EEC04 */
 extern StepRoutines5 g_BMagicBurstFlareStepRoutines;
 /* D_801EFB74 */

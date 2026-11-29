@@ -171,8 +171,7 @@ MATCH void func_801EF180(void) {
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 
-/* Draws a fan of projected LINE_F2 rays, one per count up to the effect counter 0x09: each ray swings by an
- * thirty-second of a turn more and its x falls with the timer; in mode 5 the rays turn semi-transparent and fade. */
+/* Draws a fan of projected LINE_F2 rays, one per count up to the effect counter 0x09. */
 /* func_801EF2D4 */
 MATCH void BMagic_HypnotizeDrawRays(void) {
     LINE_F2* prim;
@@ -233,8 +232,7 @@ MATCH void func_801EF5C0(void) {
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 
-/* Draws two semi-transparent diamonds as projected POLY_G4 quads, the second turned an eighth of a turn from the
- * first: the radius grows with the timer in mode 1 up to 0xC0, and the shade fades with the timer in mode 5. */
+/* Draws two semi-transparent diamonds as projected POLY_G4 quads. */
 /* func_801EF6C0 */
 MATCH void BMagic_HypnotizeDrawQuads(void) {
     POLY_G4* prim;

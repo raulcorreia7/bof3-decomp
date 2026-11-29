@@ -29,8 +29,7 @@ MATCH void BMagic_RecallStart(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-/* The two handlers read the variant byte already loaded in a0, so the calls pass no argument: a
- * call with an argument adds a zero-extension the retail code folds away. */
+/* The two handlers read the variant byte already loaded in a0, so the calls pass no argument: a call with an argument adds a zero-extension the retail code folds away. */
 /* func_801EECE4 */
 MATCH void BMagic_RecallRun(void) {
     u8 ticks;

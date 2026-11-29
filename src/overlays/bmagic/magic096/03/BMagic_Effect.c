@@ -255,15 +255,12 @@ MATCH void BMagic_BlizzardShardDrawFan(void) {
     }
 }
 
-/* The glow ring scratch: the inner and outer radius and the inner-edge red and green, then the quad corners
- * (g_ScratchPadVectors). */
 #define GLOW_RING_INNER g_ScratchPad.cells.halves[0]
 #define GLOW_RING_OUTER g_ScratchPad.cells.halves[1]
 #define GLOW_RING_RED   g_ScratchPad.cells.halves[6]
 #define GLOW_RING_GREEN g_ScratchPad.cells.halves[7]
 
-/* A ring of 8 additive quads around the effect position, from 16 times the effect timer (byte 0x0A) plus 16
- * out to plus 128, coloured at the inner edge and fading out. */
+/* A ring of 8 additive quads around the effect position, from 16 times the effect timer (byte 0x0A) plus 16 out to plus 128, coloured at the inner edge and fading out. */
 MATCH void BMagic_DrawGlowRing(void) {
     POLY_G4* prim;
     long     depth;

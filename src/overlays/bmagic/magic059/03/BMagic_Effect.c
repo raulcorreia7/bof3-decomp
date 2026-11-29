@@ -199,9 +199,7 @@ MATCH void func_801EF638(void) {
     Camera_SetModelMatrix(&rot, &matrix);
 }
 
-/* Draws fifteen steps of two quads each: an inner, an outer and a trailing far point sweep a ring whose
- * radii grow by thirteen and whose depth falls by 0x40 a step, the far point one step behind; the
- * shades alternate between the effect ticker and the flat white. */
+/* Draws fifteen steps of two quads each. */
 /* func_801EF70C */
 MATCH void BMagic_TornadoFunnelDrawBand(s32 phase, s32 radius) {
     POLY_G4* prim;

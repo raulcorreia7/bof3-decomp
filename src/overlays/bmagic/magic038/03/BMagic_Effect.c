@@ -170,8 +170,7 @@ MATCH void BMagic_WarShoutMoteRise(void) {
     }
 }
 
-/* Circles the effect round the battler on its two counters, bobbing it by a radius of 0x800, and at
- * the 256th step darkens it and advances the step. */
+/* Circles the effect round the battler on its two counters, bobbing it by a radius of 0x800, and at the 256th step darkens it and advances the step. */
 /* func_801EF590 */
 MATCH void BMagic_WarShoutMoteCircle(void) {
     PartyMember* work;

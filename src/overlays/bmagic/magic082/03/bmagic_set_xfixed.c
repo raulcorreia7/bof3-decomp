@@ -68,8 +68,7 @@ MATCH void BMagic_SteroidsSpikeOrbit(void) {
     }
 }
 
-/* Draw the magic082 shell as two fans of four flat triangles, one above and one below the
- * effect, each shaded from its colour table and linked into the map cell by depth. */
+/* Draw the magic082 shell as two fans of four flat triangles. */
 /* func_801F03E0 */
 MATCH void BMagic_SteroidsSpikeDraw(void) {
     POLY_G3* prim;
@@ -149,8 +148,7 @@ MATCH void BMagic_SteroidsSpikeDraw(void) {
     func_800AF0F8(x, y, values, base, 4, sizeof(POLY_G3), 2);
 }
 
-/* Draws a semi-transparent disc of the given radius round the effect's screen point as eight
- * shaded triangles, bright at the centre and dark at the rim. */
+/* Draws a semi-transparent disc of the given radius round the effect's screen point as eight shaded triangles, bright at the centre and dark at the rim. */
 /* Sets the battle magic x position in fixed point. */
 /* func_801F0A84 */
 MATCH void BMagic_SetXFixed(s32 radius) {

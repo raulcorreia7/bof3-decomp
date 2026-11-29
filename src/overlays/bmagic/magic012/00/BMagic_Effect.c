@@ -9,7 +9,7 @@ MATCH void BMagic_BlitzTask(void) {
     BMagic_DispatchTaskPair(func_801EEC5C, func_801EEEAC);
 }
 
-/* Copies the battler's facing and position, spawns a type-0x37 effect at every selectable target of the selected side 8 ticks apart, then copies palette row 26 with the STP bit set. */
+/* Copies the battler's facing and position. */
 MATCH void func_801EEC5C(void) {
     PartyMember* battler;
     PartyMember* work;
