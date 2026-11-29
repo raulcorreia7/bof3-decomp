@@ -10,6 +10,7 @@ segments:
       - [0x0, .data, g_EmiOverlayHeader]
       - [0x4, .data, D_801D0C04]
       - [0x10, c, Fairy_Commu05Scene]
+      - [0x69C, c, fairy_group_lists]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code
