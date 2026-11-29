@@ -24,4 +24,6 @@ typedef struct IntrDispatch {
     s32 (*unk_14)();
 } IntrDispatch;
 
+ASSERT_SIZE(IntrDispatch, 0x18);
+
 #endif

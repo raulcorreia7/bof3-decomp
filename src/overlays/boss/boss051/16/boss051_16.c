@@ -1,0 +1,144 @@
+/* boss051: one source file; the bytes show no boundary inside this image. */
+#include "boss051_16.h"
+
+MATCH void func_800C1814(void) {
+    SYS_DISPATCH_TASK(D_800C1DC4, 1, g_Self);
+}
+
+#include "overlays/boss/shared/Boss_SetEnemyScript.h"
+
+MATCH void func_800C18BC(void) {
+    SYS_DISPATCH_TASK(D_800C1DF4, 2, g_Self);
+}
+
+MATCH void func_800C1900(void) {
+    u8           slot;
+    PartyMember* work;
+
+    SELF(PartyMember)->unk_09          = ENCOUNTER_ENEMIES[g_BattleCurrentEnemy->type].unk_84[2];
+    slot                               = Battle_AllocEffect(3, 7);
+    work                               = SELF(PartyMember);
+    g_BattleEffects[slot].target.party = work;
+    work->header.step++;
+}
+
+MATCH void func_800C1984(void) {
+}
+
+MATCH void func_800C198C(void) {
+    if (g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) {
+        Battle_TriggerCritical();
+        func_801E567C();
+    }
+}
+
+/* func_800C19C4 */
+MATCH void Boss_EnemyScriptMode(s32 mode) {
+    D_800C1DFC[(u8)mode]();
+}
+
+MATCH void func_800C19FC(void) {
+}
+
+MATCH void func_800C1A04(void) {
+}
+
+MATCH void func_800C1A0C(void) {
+}
+
+#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+
+MATCH u8 Boss_RunBattleEvent(u32 mode) {
+    return 0;
+}
+
+MATCH void Boss_ChooseBattleEnding(void) {
+    if BATTLE_IS_VICTORY () {
+        g_ScenarioState.step = 15;
+        Battle_EndVictory();
+    } else {
+        Battle_EndDefeat();
+    }
+}
+
+MATCH void Boss_EndBattle(void) {
+}
+
+MATCH void func_800C1AA8(void) {
+    Callback steps[4];
+
+    memcpy(steps, D_800C1804, sizeof(steps));
+    steps[SELF(PartyMember)->header.mode]();
+}
+
+MATCH void func_800C1B14(void) {
+    PartyMember* saved;
+    PartyMember* battler;
+    PartyMember* work;
+    u8           type;
+
+    SELF(PartyMember)->header.mode += 1;
+    type                      = g_BattleEnemyBattlers[0].type;
+    SELF(PartyMember)->unk_09 = ENCOUNTER_ENEMIES[type].unk_84[2];
+    SELF(PartyMember)->timer  = 45;
+
+    battler = g_BattleEffectBattler;
+    saved   = SELF(PartyMember);
+    SELF_SET(battler);
+    battler->unk_24 |= 0x80;
+
+    work         = SELF(PartyMember);
+    work->unk_29 = 2;
+    work->screen_x.value += 0x30;
+    work->screen_y.value -= 0x10;
+
+    Script_Select(2);
+    SELF_SET(saved);
+}
+
+MATCH void func_800C1BF0(void) {
+    PartyMember* battler;
+    s32          value;
+    u8           value2;
+    u8           value3;
+
+    battler = SELF(PartyMember);
+    g_Self  = g_BattleEffectBattler;
+    Script_AnimStepOnce();
+    g_Self = battler;
+    value2 = battler->unk_09;
+    value  = value2 & BYTE_MASK;
+    if (value != 0xFF) {
+        if (value == 0) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 1));
+            SELF(PartyMember)->unk_09 = 0xFF;
+        } else {
+            battler->unk_09 = value2 - 1;
+        }
+    }
+    value3 = SELF(PartyMember)->timer;
+    if (value3 == 0) {
+        g_BattleEffectBattler->header.mode = 5;
+        g_BattleEffectBattler->header.step = 0;
+        Battle_MarkDamaged(g_Battle.target_selector);
+        SELF(PartyMember)->header.mode += 1;
+        return;
+    }
+    SELF(PartyMember)->timer = value3 - 1;
+}
+
+MATCH void func_800C1CE4(void) {
+    PartyMember* saved;
+
+    saved  = SELF(PartyMember);
+    g_Self = g_BattleEffectBattler;
+    if (Script_AnimStepOnce() & BYTE_MASK) {
+        Script_Select(0);
+        SELF(Actor)->active_flags &= 0x7F;
+        SELF(Actor)->draw_layer = 4;
+        saved->header.mode++;
+    }
+    g_Self = saved;
+}
+
+#include "shared/Effect_StartPlaying.h"

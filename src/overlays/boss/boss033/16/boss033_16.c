@@ -1,0 +1,338 @@
+/* boss033: one source file; the bytes show no boundary inside this image. */
+#include "boss033_16.h"
+
+MATCH void func_800C1804(void) {
+    SYS_DISPATCH_TASK(D_800C275C, 1, g_Self);
+}
+
+MATCH void func_800C1848(void) {
+    Boss_StartEnemyScript(D_800C2744, func_800C1CA4, D_800C2750);
+}
+
+MATCH void func_800C18A0(void) {
+    SYS_DISPATCH_TASK(D_800C278C, 2, g_Self);
+}
+
+MATCH void func_800C18E4(void) {
+    u32    slot;
+    s32    enemy;
+    Cpy16* src;
+    Cpy16* dst;
+    Cpy16* end;
+
+    slot  = Battle_AllocEffect(3, 6);
+    dst   = (Cpy16*)&g_BattleEffects[slot & BYTE_MASK];
+    enemy = g_Battle.active_battler;
+    enemy -= 3;
+    src = (Cpy16*)&g_BattleEnemyBattlers[enemy];
+    end = src + 7;
+    do {
+        *dst = *src;
+        src += 1;
+        dst += 1;
+    } while (src != end);
+    /* FAKE: hold the tail store before the slot offset is recomputed. */
+    COPY_TAIL_WORD(dst, src);
+    g_BattleEffects[slot & BYTE_MASK].unk_06       = 3;
+    g_BattleEffects[slot & BYTE_MASK].effect_type  = 6;
+    g_BattleEffects[slot & BYTE_MASK].header.mode  = 0;
+    g_BattleEffects[slot & BYTE_MASK].header.step  = 0;
+    g_BattleEffects[slot & BYTE_MASK].unk_03       = 0;
+    g_BattleEffects[slot & BYTE_MASK].unk_04       = 0;
+    g_BattleEffects[slot & BYTE_MASK].unk_0B       = slot;
+    g_BattleEffects[slot & BYTE_MASK].target.party = SELF(PartyMember);
+    SELF(PartyMember)->unk_09                      = slot;
+    SELF(PartyMember)->timer                       = 16;
+    SELF(PartyMember)->header.flags |= 0x40;
+    SELF(PartyMember)->header.step++;
+}
+
+MATCH void func_800C1A58(void) {
+    u8 timer;
+
+    timer                    = SELF(PartyMember)->timer - 1;
+    SELF(PartyMember)->timer = timer;
+    if (!(timer & BYTE_MASK)) {
+        Battle_PlayEnemySE(*g_BattleCurrentEnemy->unk_E8);
+        Battle_PlayEnemySE((*g_BattleCurrentEnemy->unk_E8 + 4) & HALF_MASK);
+        SELF(PartyMember)->header.step += 1;
+    }
+}
+
+MATCH void func_800C1AF8(void) {
+    u16* flags;
+
+    if ((SELF(Actor)->header.flags & ACTOR_FLAG_HIDDEN) == 0) {
+        BATTLE_RAISE_STATE(BATTLE_STATE_EFFECT_PLAYING);
+        Battle_TriggerCritical();
+        func_801E567C();
+    }
+}
+
+MATCH void func_800C1B50(void) {
+}
+
+MATCH void func_800C1B58(void) {
+    SYS_DISPATCH_TASK(D_800C2798, 2, g_Self);
+}
+
+MATCH void func_800C1B9C(void) {
+    Script_Select(0);
+    SELF(Actor)->header.step++;
+}
+
+MATCH void func_800C1BD4(void) {
+    u8* record;
+    u8* flags;
+    s32 index;
+
+    Script_AnimStepOnce();
+    index  = (u8)func_800AC7D0(0);
+    record = &g_Actors[index].interaction_flags;
+    if (!Actor_Run(record, 0, -0xE, 0x40, -0x400, 0xFF, 0)) {
+        Battle_ClearSlotPending(SELF(Actor)->unk_05);
+        flags = &g_Battle.outcome.result;
+        *flags |= BATTLE_RESULT_VICTORY;
+        g_Battle.outcome.reward_exp += g_BattleCurrentEnemy->exp;
+        func_800ACFF4();
+    }
+}
+
+MATCH void func_800C1CA4(s32 mode) {
+    D_800C27A0[(u8)mode]();
+}
+
+MATCH void func_800C1CDC(void) {
+    if (g_BattleCurrentEnemy->hp == 65535) {
+        g_Battle.action_type = 3;
+        SELF(Actor)->unk_04  = 0;
+    }
+}
+
+MATCH void func_800C1D14(void) {
+    EnemyBattler* enemy = g_BattleCurrentEnemy;
+    volatile u8*  flag;
+    s32           remaining;
+
+    remaining = enemy->hp - enemy->turn.hp_change;
+    if ((enemy->stats.max_hp >> 2) < remaining) {
+        return;
+    }
+    flag = &g_Battle.boss_flags;
+    *flag |= 0x1;
+    enemy->hp = 65535;
+}
+
+MATCH void func_800C1D68(void) {
+}
+
+#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+
+MATCH u8 Boss_RunBattleEvent(u32 mode) {
+    return 0;
+}
+
+MATCH void Boss_ChooseBattleEnding(void) {
+    if (FIELD(u32, &g_Battle.outcome.result, 0x0) & 0x6) {
+        func_800AC934(0U);
+        g_ScenarioState.step = 8;
+        g_AreaScrollTargetX  = g_Game.members[0].pos.x.fixed;
+        g_AreaScrollTargetY  = g_Game.members[0].pos.y.fixed;
+        Battle_EndVictory();
+        return;
+    }
+    Battle_EndDefeat();
+}
+
+MATCH void Boss_EndBattle(void) {
+}
+
+MATCH void func_800C1E2C(void) {
+    SYS_DISPATCH_TASK(D_800C27AC, 1, g_Self);
+}
+
+MATCH void func_800C1E70(void) {
+    D_800C27B4[SELF(Actor)->header.step]();
+    if (SELF(Actor)->header.flags != 0) {
+        Area_AddGridActor();
+    }
+}
+
+MATCH void func_800C1ED8(void) {
+    Actor* work;
+
+    work          = SELF(Actor);
+    work->gravity = work->pos.z.fixed + 0x4000000;
+    Script_Select(2);
+    SELF(Actor)->param.unk_0B = 0x10;
+    SELF(Actor)->header.step++;
+}
+
+MATCH void func_800C1F38(void) {
+    if (Script_AnimStepOnce() != 0) {
+        Script_Select(3);
+        SELF(Actor)->header.step++;
+    }
+}
+
+MATCH void func_800C1F88(void) {
+    Actor* work;
+    u32    offset;
+    u32    value;
+
+    work = SELF(PartyMember);
+    if (work->pos.z.fixed < work->gravity) {
+        work->pos.z.fixed = work->pos.z.fixed + 0x01000000;
+    } else {
+        if (g_Battle.target_selector >= 3u) {
+            work->pos.x.fixed = g_AreaScrollTargetX + ((s8*)g_BattleScrollDeltas)[g_Battle.scroll_dir * 2];
+            offset            = g_Battle.scroll_dir * 2;
+        } else {
+            work->direction ^= 2u;
+            value             = g_AreaScrollTargetX + ((s8*)g_BattleScrollDeltas)[(g_Battle.scroll_dir ^ 0x2) * 2];
+            work              = SELF(PartyMember);
+            work->pos.x.fixed = value;
+            offset            = (g_Battle.scroll_dir ^ 0x2) * 2;
+        }
+        work->pos.y.fixed = g_AreaScrollTargetY + ((s8*)g_BattleScrollDeltas)[offset + 1];
+        Script_Select(4);
+        SELF(PartyMember)->header.step++;
+    }
+    Script_AnimStepOnce();
+}
+
+/* Copies the battle work record into a queued slot and arms the active actor. */
+MATCH void func_800C20CC(void) {
+    u8*              type;
+    u8*              work;
+    BattleWorkImage* slot;
+    u32              index;
+
+    index = Battle_AllocEffect(3, 6);
+    if ((index & BYTE_MASK) != GAME_NONE) {
+        slot                                            = (BattleWorkImage*)&g_BattleEffects[index & BYTE_MASK];
+        *slot                                           = *SELF(BattleWorkImage);
+        g_BattleEffects[index & BYTE_MASK].unk_06       = 3;
+        g_BattleEffects[index & BYTE_MASK].effect_type  = 6;
+        g_BattleEffects[index & BYTE_MASK].header.mode  = 1;
+        g_BattleEffects[index & BYTE_MASK].header.step  = 0;
+        g_BattleEffects[index & BYTE_MASK].unk_03       = 0;
+        g_BattleEffects[index & BYTE_MASK].unk_04       = 0;
+        g_BattleEffects[index & BYTE_MASK].header.flags = g_BattleEffects[index & BYTE_MASK].header.flags & 0xBF;
+        work                                            = SELF_BYTES;
+        g_BattleEffects[index & BYTE_MASK].target.bytes = work;
+        g_BattleEffects[index & BYTE_MASK].unk_0B       = work[0xB];
+        work                                            = SELF_BYTES;
+        if (work[0xB] != 0) {
+            work[0xB]--;
+        }
+    }
+    type = (u8*)&g_Battle.target_selector;
+    if (*type < 3) {
+        func_800AF2B4(&g_Game.members[*type], 0x50);
+        if (func_800AF5FC(&g_Game.members[*type], 0x10000) != 0) {
+            Script_Select(5);
+            Battle_MarkDamaged(*type);
+            SELF(PartyMember)->header.step++;
+        }
+    } else {
+        func_800AF2B4(&g_BattleEnemies[*type * 0x118], 0x50);
+        if (func_800AF5FC(&g_BattleEnemies[*type * 0x118], 0x10000) != 0) {
+            Script_Select(5);
+            Battle_MarkDamaged(*type);
+            SELF(PartyMember)->header.step++;
+        }
+    }
+    Script_AnimStepOnce();
+}
+
+MATCH void func_800C2310(void) {
+    volatile u8* battler;
+    PartyMember* work;
+    u8           index;
+    s32          delta_x;
+    s32          delta_y;
+    s32          delta_z;
+
+    if ((Script_AnimStepOnce() & BYTE_MASK) != 0) {
+        battler = &g_Battle.active_battler;
+        index   = *battler;
+        work    = SELF(PartyMember);
+        delta_x = g_BattleEnemyBattlers[index - 3].pos.x.fixed - work->pos.x.fixed;
+        if (delta_x < 0) {
+            delta_x += 0xF;
+        }
+        work->unk_0C = delta_x >> 4;
+        delta_y      = g_BattleEnemyBattlers[*battler - 3].pos.y.fixed - work->pos.y.fixed;
+        if (delta_y < 0) {
+            delta_y += 0xF;
+        }
+        work->unk_10 = delta_y >> 4;
+        work->unk_14 = 0x40;
+        work->unk_20 = -8;
+        delta_z      = g_BattleEnemyBattlers[*battler - 3].pos.z.fixed - work->pos.z.fixed;
+        if (delta_z < 0) {
+            delta_z += 0xF;
+        }
+        work->unk_18 = delta_z >> 4;
+        work->header.step++;
+        Script_AnimStepOnce();
+    }
+}
+
+MATCH void func_800C244C(void) {
+    PartyMember* work;
+
+    work = SELF(PartyMember);
+    work->pos.x.fixed += work->unk_0C;
+    work->pos.y.fixed += work->unk_10;
+    COORD_INT(work->pos.z) += work->unk_14;
+    work->pos.z.fixed += work->unk_18;
+    work->unk_14 += work->unk_20;
+    if (work->unk_14 == -0x40) {
+        work->header.step++;
+    }
+    Script_AnimStepOnce();
+}
+
+MATCH void func_800C24DC(void) {
+    PartyMember* saved;
+    s32          index;
+
+    index                                     = g_Battle.active_battler - 3;
+    g_BattleEnemyBattlers[index].header.flags = g_BattleEnemyBattlers[index].header.flags & 0xBF;
+    saved                                     = (SELF(PartyMember));
+    (SELF(PartyMember))                       = g_BattleEffectBattler;
+    Script_Select(0U);
+    (SELF(PartyMember)) = saved;
+    Effect_Reset();
+}
+
+MATCH void func_800C256C(void) {
+    D_800C27D0[SELF(Actor)->header.step]();
+    if (SELF(Actor)->header.flags != 0) {
+        Area_AddGridActor();
+    }
+}
+
+MATCH void func_800C25D4(void) {
+    PartyMember* work;
+
+    work = SELF(PartyMember);
+    work->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
+    work         = SELF(PartyMember);
+    work->unk_5C = 3u;
+    work         = SELF(PartyMember);
+    work->unk_5D = -(work->param.unk_0B * 16);
+    work         = SELF(PartyMember);
+    work->unk_5F = -(work->param.unk_0B * 16);
+    work         = SELF(PartyMember);
+    work->unk_5E = -(work->param.unk_0B * 16);
+    work         = SELF(PartyMember);
+    work->unk_09 = 8u;
+    work         = SELF(PartyMember);
+    work->header.step++;
+    Script_AnimStepOnce();
+}
+
+#include "shared/Effect_ShakeScreen.h"

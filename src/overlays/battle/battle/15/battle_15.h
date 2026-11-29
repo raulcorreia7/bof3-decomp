@@ -44,6 +44,8 @@ typedef union BattleChoicePanel {
     BattleAbilityPanel abilities;
 } BattleChoicePanel;
 
+ASSERT_SIZE(BattleChoicePanel, 0x24);
+
 /* FAKE: the callers pass the counter as volatile and the delta as s32, which the real prototype (u16*, s16) lacks. */
 #define Char_AddStat                   ((s16 (*)(volatile u16*, s32))Char_AddStat)
 
@@ -123,12 +125,16 @@ typedef struct BattleSelectionAction {
     u32      unk_04;
 } BattleSelectionAction;
 
+ASSERT_SIZE(BattleSelectionAction, 0x8);
+
 /* Player flag record of the selection table: stride 0x140, flag word at the
  * record's +0x128 (the table's base symbol D_80145FB8). */
 typedef volatile struct BattleSelectionPlayer {
     volatile u32 flags; /* +0x128 */
     u8           pad_04[0x13C];
 } BattleSelectionPlayer;
+
+ASSERT_SIZE(BattleSelectionPlayer, 0x140);
 
 typedef struct BattleStatDisplayTemplate {
     s16 max_hp;         /* 0x00 */
@@ -159,6 +165,8 @@ typedef struct BattleLocalOffsets {
     s16 values[4][2];
 } BattleLocalOffsets;
 
+ASSERT_SIZE(BattleLocalOffsets, 0x10);
+
 /* Declarations and record types this target owns; the units below carried
  * the same text in their own file-local copies.
  * Evidence: tasks/types-all/decl-census.tsv, tasks/types-all/inventory.tsv. */
@@ -169,15 +177,21 @@ typedef struct BattleSlot {
     u8 gate_03;
 } BattleSlot;
 
+ASSERT_SIZE(BattleSlot, 0x4);
+
 typedef struct BattleTargetSelection {
     u8   sel;
     u8   unk_01[0x0B];
     s16* record;
 } BattleTargetSelection;
 
+ASSERT_SIZE(BattleTargetSelection, 0x10);
+
 typedef struct BattleTaskModeRoutines {
     Callback modes[4];
 } BattleTaskModeRoutines;
+
+ASSERT_SIZE(BattleTaskModeRoutines, 0x10);
 
 /* One battle event packet (0x10 bytes) of the event table at 0x800E407C: the
  * table holds four packets per enemy type record, at the type record's +0x34.
@@ -247,6 +261,8 @@ typedef struct BattleSelectionState {
     volatile u8 selection_index; /* +0xA4 */
 } BattleSelectionState;
 
+ASSERT_SIZE(BattleSelectionState, 0xa5);
+
 /* Shared battle-template stats, one row (stride 0x78) per battler slot. The
  * magic-defense path copies three defense values out of this table. */
 typedef struct BattleTemplateStats {
@@ -254,16 +270,12 @@ typedef struct BattleTemplateStats {
     u8  pad_0C[0x6C];
 } BattleTemplateStats;
 
+ASSERT_SIZE(BattleTemplateStats, 0x78);
+
 /* The same cell read without the reload is g_BattleWorkCell: Battle_CureStatus's
  * save/restore keeps the plain word. A second name is the only form that keeps
  * the retail `lui`/`sw` pairs; the address is an `alias:true` row of the image's table in config/symbols/<image>.toml. */
 extern u32 g_BattleWorkCell;
-
-#define BATTLE_EFFECT_STEP_COUNT 3
-
-typedef struct BattleEffectStepRoutines {
-    Callback steps[BATTLE_EFFECT_STEP_COUNT];
-} BattleEffectStepRoutines;
 
 #define BATTLE_MENU_PANEL_MODE_COUNT 5
 
@@ -271,166 +283,138 @@ typedef struct BattleMenuPanelModeRoutines {
     Callback modes[BATTLE_MENU_PANEL_MODE_COUNT];
 } BattleMenuPanelModeRoutines;
 
-#define BATTLE_MENU_PANEL0_STATE_COUNT 3
+ASSERT_SIZE(BattleMenuPanelModeRoutines, 0x14);
 
-typedef struct BattleMenuPanel0StepRoutines {
-    Callback steps[BATTLE_MENU_PANEL0_STATE_COUNT];
-} BattleMenuPanel0StepRoutines;
-
-#define BATTLE_MENU_PANEL1_STATE_COUNT 3
-
-typedef struct BattleMenuPanel1StepRoutines {
-    Callback steps[BATTLE_MENU_PANEL1_STATE_COUNT];
-} BattleMenuPanel1StepRoutines;
-
-#define BATTLE_MENU_PANEL2_STATE_COUNT 5
-
-typedef struct BattleMenuPanel2StepRoutines {
-    Callback steps[BATTLE_MENU_PANEL2_STATE_COUNT];
-} BattleMenuPanel2StepRoutines;
-
-#define BATTLE_MENU_PANEL3_STATE_COUNT 3
-
-typedef struct BattleMenuPanel3StepRoutines {
-    Callback steps[BATTLE_MENU_PANEL3_STATE_COUNT];
-} BattleMenuPanel3StepRoutines;
-
-#define BATTLE_MENU_PANEL4_STATE_COUNT 3
-
-typedef struct BattleMenuPanel4StepRoutines {
-    Callback steps[BATTLE_MENU_PANEL4_STATE_COUNT];
-} BattleMenuPanel4StepRoutines;
-
-extern BattleEffectStepRoutines     D_80096994;
-extern BattleEffectStepRoutines     D_800969A0;
-extern BattleEffectStepRoutines     D_800969AC;
-extern BattleEffectStepRoutines     D_800969B8;
-extern BattleMenuPanelModeRoutines  D_800969E4;
-extern BattleMenuPanel0StepRoutines D_800969F8;
-extern volatile u8                  D_80096A04[4];
-extern BattleMenuPanel1StepRoutines D_80096A08;
-extern BattleMenuPanel2StepRoutines D_80096A14;
+extern StepRoutines3               D_80096994;
+extern StepRoutines3               D_800969A0;
+extern StepRoutines3               D_800969AC;
+extern StepRoutines3               D_800969B8;
+extern BattleMenuPanelModeRoutines D_800969E4;
+extern StepRoutines3               D_800969F8;
+extern volatile u8                 D_80096A04[4];
+extern StepRoutines3               D_80096A08;
+extern StepRoutines5               D_80096A14;
 /* Main-executable battle state consumed by target-local lifts. */
-extern char                         D_80096A28[];
-extern char                         D_80096A2C[];
-extern BattleMenuPanel3StepRoutines D_80096A34;
-extern BattleMenuPanel4StepRoutines D_80096A40;
-extern char                         D_80096A54[];
-extern Callback                     func_800B43B8[];
-extern Callback                     D_800B43D4[17];
-extern Callback                     g_BattleExamineStepRoutines[4];
-extern Callback                     D_800B4428[12];
-extern Callback                     D_800B4458[5];
-extern Callback                     D_800B446C[4];
-extern Callback                     D_800B447C[4];
-extern Callback                     D_800B448C[5];
-extern Callback                     D_800B44A0[];
-extern u8                           D_800B44B0[];
-extern u8                           D_800B44B8[];
-extern Callback                     D_800B44C8[3];
-extern Callback                     D_800B44D4[4];
-extern Callback                     D_800B44E4[];
+extern char                        D_80096A28[];
+extern char                        D_80096A2C[];
+extern StepRoutines3               D_80096A34;
+extern StepRoutines3               D_80096A40;
+extern char                        D_80096A54[];
+extern Callback                    func_800B43B8[];
+extern Callback                    D_800B43D4[17];
+extern Callback                    g_BattleExamineStepRoutines[4];
+extern Callback                    D_800B4428[12];
+extern Callback                    D_800B4458[5];
+extern Callback                    D_800B446C[4];
+extern Callback                    D_800B447C[4];
+extern Callback                    D_800B448C[5];
+extern Callback                    D_800B44A0[];
+extern u8                          D_800B44B0[];
+extern u8                          D_800B44B8[];
+extern Callback                    D_800B44C8[3];
+extern Callback                    D_800B44D4[4];
+extern Callback                    D_800B44E4[];
 /* D_800B45E0 */
-extern u8                           g_BattleItemEffectIds[96];
+extern u8                          g_BattleItemEffectIds[96];
 /* D_800B4640 */
-extern u8                           g_BattleWeaponEffectIds[92];
+extern u8                          g_BattleWeaponEffectIds[92];
 /* D_800B469C */
-extern u8                           g_BattleArmorEffectIds[72];
+extern u8                          g_BattleArmorEffectIds[72];
 /* D_800B46E4 */
-extern u8                           g_BattleAccessoryEffectIds[40];
-extern u8*                          D_800B470C[4];
+extern u8                          g_BattleAccessoryEffectIds[40];
+extern u8*                         D_800B470C[4];
 /* D_800B471C */
-extern Callback                     g_BattleItemEffects[130];
-extern u8                           g_BattleEscapeThresholds[];
-extern u8                           g_BattleAbilityEffectIds[];
-extern s8                           D_800B4924[];
-extern u16                          D_800B492C[16];
+extern Callback                    g_BattleItemEffects[130];
+extern u8                          g_BattleEscapeThresholds[];
+extern u8                          g_BattleAbilityEffectIds[];
+extern s8                          D_800B4924[];
+extern u16                         D_800B492C[16];
 /* Overlay data and routines the sources use; names are the retail addresses. */
-extern s16                          D_800B494C[8];
-extern s16                          D_800B495C[8];
-extern s16                          D_800B496C[8];
-extern s16                          D_800B497C[8];
-extern s16                          D_800B498C[400];
-extern u8                           D_800B4C90[];
-extern Callback                     D_800B4CAC[7];
-extern Callback                     D_800B4CC8[2];
-extern Callback                     D_800B4CD0[5];
-extern Callback                     D_800B4CE4[7];
-extern Callback                     D_800B4D00[5];
-extern Callback                     D_800B4D14[7];
-extern Callback                     D_800B4D30[];
-extern u8                           D_800B4D7C[18][14];
-extern u8                           D_800B4E78[5][5];
+extern s16                         D_800B494C[8];
+extern s16                         D_800B495C[8];
+extern s16                         D_800B496C[8];
+extern s16                         D_800B497C[8];
+extern s16                         D_800B498C[400];
+extern u8                          D_800B4C90[];
+extern Callback                    D_800B4CAC[7];
+extern Callback                    D_800B4CC8[2];
+extern Callback                    D_800B4CD0[5];
+extern Callback                    D_800B4CE4[7];
+extern Callback                    D_800B4D00[5];
+extern Callback                    D_800B4D14[7];
+extern Callback                    D_800B4D30[];
+extern u8                          D_800B4D7C[18][14];
+extern u8                          D_800B4E78[5][5];
 /* D_800B4E94 */
-extern u8                           s_BattleAffinityLevelBonus[5];
-extern u8                           D_800B4E99[5];
-extern u8                           D_800B4E9E[5];
-extern u8                           D_800B4EE0[21][14];
-extern u8                           D_800B5008[21][8];
-extern u16                          D_800B51E8[4][2];
-extern u8                           D_800B70AC[];
-extern PartyMember                  s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT];
-extern Callback                     D_800B50B0[7];
-extern Callback                     D_800B50CC[2];
-extern Callback                     D_800B50D4[];
-extern u8                           D_800B50DC[];
-extern u8                           D_800B50E4[];
-extern u16                          D_800B50EC[][7];
-extern Callback                     D_800B5108[];
+extern u8                          s_BattleAffinityLevelBonus[5];
+extern u8                          D_800B4E99[5];
+extern u8                          D_800B4E9E[5];
+extern u8                          D_800B4EE0[21][14];
+extern u8                          D_800B5008[21][8];
+extern u16                         D_800B51E8[4][2];
+extern u8                          D_800B70AC[];
+extern PartyMember                 s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT];
+extern Callback                    D_800B50B0[7];
+extern Callback                    D_800B50CC[2];
+extern Callback                    D_800B50D4[];
+extern u8                          D_800B50DC[];
+extern u8                          D_800B50E4[];
+extern u16                         D_800B50EC[][7];
+extern Callback                    D_800B5108[];
 /* D_800B65F8 */
-extern BattleSelection              g_BattleSelections[];
-extern BattleSelectionAction        D_800B65FC[];
-extern u8                           D_800B6BF0[4];
-extern Callback                     D_800B6BF4[];
+extern BattleSelection             g_BattleSelections[];
+extern BattleSelectionAction       D_800B65FC[];
+extern u8                          D_800B6BF0[4];
+extern Callback                    D_800B6BF4[];
 /* D_800B6C04 */
-extern u8                           g_BattlePanelUV[];
+extern u8                          g_BattlePanelUV[];
 /* D_800B6C28 */
-extern u8                           s_BattleCellRowCount[8];
+extern u8                          s_BattleCellRowCount[8];
 /* D_800B6C30 */
-extern u8                           s_BattleCellRowDivisor[8];
+extern u8                          s_BattleCellRowDivisor[8];
 /* D_800B6C38 */
-extern u8                           s_BattleCellRowScale[8];
-extern u8                           D_800B6C40[12];
-extern u8                           D_800B6C4C[28];
-extern u8                           D_800B6C68[12];
-extern u8                           D_800B6C74[28];
-extern BattleLocalOffsets           D_800B6C90[7];
-extern u8                           D_800B6D00[28];
-extern volatile u32                 D_800B6D1C[1];
-extern volatile u16                 D_800B6D20[4];
-extern volatile u16                 D_800B6D28[4];
-extern volatile u16                 D_800B6D30[28];
+extern u8                          s_BattleCellRowScale[8];
+extern u8                          D_800B6C40[12];
+extern u8                          D_800B6C4C[28];
+extern u8                          D_800B6C68[12];
+extern u8                          D_800B6C74[28];
+extern BattleLocalOffsets          D_800B6C90[7];
+extern u8                          D_800B6D00[28];
+extern volatile u32                D_800B6D1C[1];
+extern volatile u16                D_800B6D20[4];
+extern volatile u16                D_800B6D28[4];
+extern volatile u16                D_800B6D30[28];
 /* The two glyph runs UI_SpriteDrawRun stamps at the frame's top-left corner;
  * they lie inside the D_800B6D30 word table, so their length is unproven. */
-extern u8                           D_800B6D44[];
-extern u8                           D_800B6D50[];
+extern u8                          D_800B6D44[];
+extern u8                          D_800B6D50[];
 /* D_800B6D5C */
-extern u8                           s_BattleFrameTitles[2][5];
+extern u8                          s_BattleFrameTitles[2][5];
 /* D_800B6D68 */
-extern u8                           s_BattleAbilityIcon[25];
+extern u8                          s_BattleAbilityIcon[25];
 /* D_800B6D84 */
-extern u8                           s_BattleAbilityLine1Run[12];
+extern u8                          s_BattleAbilityLine1Run[12];
 /* D_800B6D90 */
-extern u8                           s_BattleAbilityLine2Run[12];
+extern u8                          s_BattleAbilityLine2Run[12];
 /* D_800B6D9C */
-extern u8                           s_BattleAbilityLine1FlagRun[12];
+extern u8                          s_BattleAbilityLine1FlagRun[12];
 /* D_800B6DA8 */
-extern u8                           s_BattleAbilityLine2FlagRun[12];
+extern u8                          s_BattleAbilityLine2FlagRun[12];
 /* The panel slots' palette and sprite blocks; func_800B4220 hands their
  * addresses to func_8014F800 and UI_SpriteDrawRun. */
 /* D_800B6DCC */
-extern u8                           s_BattlePanelSelectedMarker[6];
+extern u8                          s_BattlePanelSelectedMarker[6];
 /* D_800B6DD4 */
-extern u8                           s_BattlePanelUnselectedMarker[6];
+extern u8                          s_BattlePanelUnselectedMarker[6];
 /* D_800B6DDC */
-extern u8                           s_BattlePanelValueRun[42];
-extern Callback                     D_800B6E08[6];
-extern Callback                     D_800B6E20[5];
-extern Callback                     D_800B6E34[3];
-extern Callback                     D_800B6E40[4];
-extern Callback                     D_800B6E50[];
-extern char*                        D_800B6EC4[];
-extern char*                        D_800B6ED4;
+extern u8                          s_BattlePanelValueRun[42];
+extern Callback                    D_800B6E08[6];
+extern Callback                    D_800B6E20[5];
+extern Callback                    D_800B6E34[3];
+extern Callback                    D_800B6E40[4];
+extern Callback                    D_800B6E50[];
+extern char*                       D_800B6EC4[];
+extern char*                       D_800B6ED4;
 
 /* The stat labels, slot icons and slot categories inside the panel data block, then the
  * second label block. */
@@ -441,6 +425,8 @@ typedef struct BattlePanelEquipTables {
     u8 pad_26[2];
     u8 rest[0x3C];
 } BattlePanelEquipTables;
+
+ASSERT_SIZE(BattlePanelEquipTables, 0x64);
 
 extern BattlePanelEquipTables            s_BattlePanelEquipTables;
 /* D_800B6F3C */
@@ -456,19 +442,12 @@ extern s8                                D_800B6F61;
 extern s8                                D_800B6F62;
 extern s8                                D_800B6F63;
 extern s8                                D_800B6F64;
-extern s8                                D_800B6F65;
-extern s8                                D_800B6F66;
-extern s8                                D_800B6F67;
-extern s8                                D_800B6F68;
 extern s8                                D_800B6F69;
-extern s8                                D_800B6F6A;
 extern s8                                D_800B6F6B;
 extern s8                                D_800B6F6C;
-extern s8                                D_800B6F6D;
 extern u8                                D_800B7070[][6]; /* Flag bytes read back by the panel: one u8 per table entry. */
 extern u8                                D_800B7088[][2]; /* Flag bytes cleared at a two-byte stride. */
 extern u8                                D_800B70B8[];
-extern u8                                D_800E4050;
 extern u16                               D_800E405E;
 /* Playable-character records are byte-addressed; each typed record is 0xA4 bytes. */
 extern volatile u32                      D_80144F60[];
@@ -492,8 +471,6 @@ extern s8                                D_80145FC0;
 extern s8                                D_80145FC1;
 extern s8                                D_80145FC2;
 extern s8                                D_80145FC3;
-extern u16                               D_801460EA;
-extern u8                                D_801460F2;
 /* FAKE: g_Battle.ui_step as a global of its own; the sites that use it match only with a separate symbol. */
 extern volatile u8                       g_BattleUIStep;
 
@@ -512,7 +489,6 @@ extern u16                       D_801463B4;
 /* D_80148570: g_UIPanelTasks[16] under its own symbol, in the item mode or the ability mode. */
 extern BattleChoicePanel         g_BattleChoicePanel;
 extern u8                        D_80148594;
-extern u8                        D_80148596;
 extern u16                       D_80148598;
 extern u16                       D_8014859A;
 extern volatile u8               D_801485B8;
@@ -520,11 +496,8 @@ extern s8                        D_801485B9;
 extern s8                        D_801485BA;
 extern s16                       D_801485BC;
 extern s16                       D_801485BE;
-extern s8                        D_801485C5;
 extern s16                       D_801485CA;
 extern u8*                       D_801485D8;
-extern volatile u8               D_801485DE;
-extern volatile u8               D_801485DF;
 extern volatile u16              D_801485EC;
 extern s16                       D_801485EE;
 extern volatile s16              D_80148628;
@@ -544,7 +517,6 @@ extern u8                        D_801C90ED[];
 extern u8                        D_801CAF13;
 extern u8                        D_801CD78E[];
 extern u32                       D_801EB082;
-extern u8                        D_801EB3DC[];
 extern BattleStatDisplayTemplate D_801EBEF0;
 /* Battler base halfwords, one u16 per 0x118-byte enemy record. */
 extern u8                        D_801EBEFA; /* Nine-slot affinity mirror in the high battle block. */
@@ -680,13 +652,13 @@ void        func_8009DD50(void);
 /* func_8009DE18 */
 extern void Battle_ApplyHeal(void);
 /* func_8009DE50 */
-void        Battle_Heal20Hp(void);
+void        Battle_Heal20HP(void);
 /* func_8009DE64 */
-void        Battle_Heal40Hp(void);
+void        Battle_Heal40HP(void);
 /* func_8009DE78 */
-void        Battle_Heal100Hp(void);
+void        Battle_Heal100HP(void);
 /* func_8009DE8C */
-void        Battle_HealFullHp(void);
+void        Battle_HealFullHP(void);
 /* func_8009DF70 */
 void        Battle_CureStatusChance(void);
 /* func_8009DFBC */
@@ -698,17 +670,17 @@ void        Battle_CurePetrification(void);
 /* func_8009E04C */
 void        Battle_CureAilments(void);
 /* func_8009E07C */
-void        Battle_ReviveOneHp(void);
+void        Battle_ReviveOneHP(void);
 void        func_8009E184(void);
 void        func_8009E1E0(void);
 /* func_8009E200 */
-void        Battle_Heal20Ap(void);
+void        Battle_Heal20AP(void);
 /* func_8009E224 */
-void        Battle_Heal100Ap(void);
+void        Battle_Heal100AP(void);
 /* func_8009E248 */
-void        Battle_DrainHp(void);
+void        Battle_DrainHP(void);
 /* func_8009E500 */
-extern void Battle_DrainAp(void);
+extern void Battle_DrainAP(void);
 void        func_8009E7C4(void);
 void        func_8009E7E4(void);
 /* func_8009E804 */
@@ -716,9 +688,9 @@ void        Battle_InflictSleep(void);
 /* func_8009E824 */
 void        Battle_InflictConfusion(void);
 /* func_8009E844 */
-void        Battle_ReviveQuarterHp(void);
+void        Battle_ReviveQuarterHP(void);
 /* func_8009E98C */
-void        Battle_ReviveFullHp(void);
+void        Battle_ReviveFullHP(void);
 void        func_8009EA30(void);
 void        func_8009EA8C(void);
 void        func_8009EACC(void);
@@ -772,11 +744,11 @@ void        Battle_CastBarrier(void);
 void        func_8009F6EC(void);
 void        func_8009F758(void);
 /* func_8009F7EC */
-void        Battle_ThirdHpDamage(void);
+void        Battle_ThirdHPDamage(void);
 /* func_8009F814 */
-void        Battle_FullHpDamage(void);
+void        Battle_FullHPDamage(void);
 /* func_8009F83C */
-void        Battle_HalfHpDamage(void);
+void        Battle_HalfHPDamage(void);
 /* func_8009F864 */
 void        Battle_InflictParalysis(void);
 void        func_8009F884(void);
@@ -791,13 +763,13 @@ void        func_8009FAE4(void);
 void        func_8009FB38(void);
 void        func_8009FE10(void);
 /* func_8009FE70 */
-void        Battle_Heal1Hp(void);
+void        Battle_Heal1HP(void);
 /* func_8009FE84 */
-void        Battle_Heal80Hp(void);
+void        Battle_Heal80HP(void);
 /* func_8009FE98 */
-void        Battle_Heal240Hp(void);
+void        Battle_Heal240HP(void);
 /* func_8009FEAC */
-void        Battle_Heal5Ap(void);
+void        Battle_Heal5AP(void);
 void        func_8009FED0(void);
 void        func_8009FEF4(void);
 /* func_8009FF7C */
@@ -805,7 +777,7 @@ void        Battle_CastMyollnir(void);
 /* func_8009FFB4 */
 void        Battle_FullRestore(void);
 /* func_8009FFE4 */
-void        Battle_Heal5Hp(void);
+void        Battle_Heal5HP(void);
 void        func_8009FFF8(void);
 void        func_800A0000(void);
 void        func_800A0188(void);
@@ -871,7 +843,7 @@ u8          func_800A403C(u8 battler_index);
 u8          Battle_InflictStatus(s32 status_mask);
 u8          func_800A4238(s32 input_mask);
 /* func_800A4294 */
-s16         Battle_RollHpDamage(s32 divisor);
+s16         Battle_RollHPDamage(s32 divisor);
 void        func_800A46C4(void);
 /* func_800A4700 */
 void        Battle_LoadDraArchive(void);
@@ -1118,9 +1090,9 @@ static inline s32 BattleCompareStatusByte(s32 battler_index, s32 compare_value, 
 }
 
 /* Run the handler the spad step byte selects out of the caller's table. */
-static inline void Battle_DispatchEffect(BattleEffectStepRoutines* table) {
-    BattleEffectStepRoutines handlers;
-    PartyMember*             work;
+static inline void Battle_DispatchEffect(StepRoutines3* table) {
+    StepRoutines3 handlers;
+    PartyMember*  work;
 
     handlers  = *table;
     work      = SELF(PartyMember);
@@ -1189,10 +1161,10 @@ static inline void BattleSelectionDelta(s32 mode) {
 
     ctx = (BattleTargetSelection*)&g_Battle.target;
     if (ctx->sel < 3u) {
-        value                                                        = Battle_RollHpDamage(mode);
+        value                                                        = Battle_RollHPDamage(mode);
         (*(volatile BattleTurn**)&g_Battle.target_record)->hp_change = (s16)(value - g_Game.members[ctx->sel].chr.stats.defense);
     } else {
-        value                                                        = Battle_RollHpDamage(mode);
+        value                                                        = Battle_RollHPDamage(mode);
         (*(volatile BattleTurn**)&g_Battle.target_record)->hp_change = (s16)(value - ENEMY_COMBATANT(ctx->sel).stats.defense);
     }
 

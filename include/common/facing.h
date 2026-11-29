@@ -1,7 +1,7 @@
 #ifndef COMMON_FACING_H
 #define COMMON_FACING_H
 
-#include "common/vector.h"
+#include "common/geometry.h"
 
 /* The eight-way facing code: a row of g_FacingStepOffsets, the x/y step the facing walks. */
 typedef enum Facing {

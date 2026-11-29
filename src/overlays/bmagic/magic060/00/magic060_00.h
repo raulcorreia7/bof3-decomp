@@ -5,13 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-#define MAGIC060_STEP_COUNT 5
-
-typedef struct Magic060StepRoutines {
-    Callback steps[MAGIC060_STEP_COUNT];
-} Magic060StepRoutines;
-
-extern Magic060StepRoutines D_801EEC04;
+extern StepRoutines5 D_801EEC04;
 
 /* The text rows func_801EF174 stamps beside the character name: WEAK, EXP, a single 0x60 glyph, ITEM,
  * POINT and a bar. D_801F0B8C is the twelve-glyph bar four bytes into D_801F0B88, the one-glyph bar. */

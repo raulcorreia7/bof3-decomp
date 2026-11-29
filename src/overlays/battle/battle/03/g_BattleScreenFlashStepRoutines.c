@@ -7,33 +7,33 @@
 extern void func_801EA254(void), func_801EA530(void);
 
 /* 0x801D0F20 */
-BattleScreenFlashStepRoutines g_BattleScreenFlashStepRoutines = {
+StepRoutines3 g_BattleScreenFlashStepRoutines = {
     (Callback)Battle_StartScreenFlash,
     (Callback)Battle_RaiseScreenFlash,
     (Callback)Battle_LowerScreenFlash,
 };
 
 /* 0x801D0F2C */
-BattleScreenFadeStepRoutines g_BattleScreenFadeStepRoutines = {
+StepRoutines3 g_BattleScreenFadeStepRoutines = {
     (Callback)Battle_StartScreenFade,
     (Callback)Battle_RaiseScreenFade,
     (Callback)Battle_HoldScreenFade,
 };
 
 /* 0x801D0F38 */
-BattleEffect2StepRoutines D_801D0F38 = {
+StepRoutines3 D_801D0F38 = {
     (Callback)func_801E6B28,
     (Callback)func_801E6BC8,
     (Callback)func_801E6C20,
 };
 
 /* 0x801D0F44 */
-BattleAilmentActorStepRoutines g_BattleAilmentActorStepRoutines = {
+StepRoutines5 g_BattleAilmentActorStepRoutines = {
     (Callback)Battle_WaitAilment, (Callback)Battle_StartAilmentActor, (Callback)Battle_RestartAilmentActor, (Callback)Battle_RunAilmentActor, (Callback)Battle_WaitAilmentEffect,
 };
 
 /* 0x801D0F58 */
-BattleEffect4StepRoutines D_801D0F58 = {
+StepRoutines5 D_801D0F58 = {
     (Callback)func_801E7528, (Callback)func_801E7558, (Callback)func_801E75B0, (Callback)func_801E7634, (Callback)func_801E7778,
 };
 
@@ -50,28 +50,28 @@ BattlePanelModeRoutines g_BattlePanelModeRoutines = {
 };
 
 /* 0x801D0FA0 */
-BattlePartyPanelStepRoutines g_BattlePartyPanelStepRoutines = {
+StepRoutines3 g_BattlePartyPanelStepRoutines = {
     (Callback)Battle_SlideInPartyPanel,
     (Callback)Battle_HoldPartyPanel,
     (Callback)func_801EAB64,
 };
 
 /* 0x801D0FAC */
-BattleMenuRowsPanelStepRoutines g_BattleMenuRowsPanelStepRoutines = {
+StepRoutines3 g_BattleMenuRowsPanelStepRoutines = {
     (Callback)Battle_DrawMenuPanels,
     (Callback)Battle_AnimatePanels,
     (Callback)func_801EAB64,
 };
 
 /* 0x801D0FB8 */
-BattlePanel2StepRoutines D_801D0FB8 = {
+StepRoutines3 D_801D0FB8 = {
     (Callback)func_801EAB64,
     (Callback)func_801E949C,
     (Callback)func_801EAB64,
 };
 
 /* 0x801D0FC4 */
-BattlePanel3StepRoutines D_801D0FC4 = {
+StepRoutines3 D_801D0FC4 = {
     (Callback)func_801E9530,
     (Callback)func_801E9538,
     (Callback)func_801EAB64,
@@ -86,7 +86,7 @@ Callback g_BattleEnemyPanelStepRoutines[4] = {
 };
 
 /* 0x801D0FE0 */
-BattleMemberPanelStepRoutines g_BattleMemberPanelStepRoutines = {
+StepRoutines3 g_BattleMemberPanelStepRoutines = {
     (Callback)Battle_SetPanelGauges,
     (Callback)Battle_ShowMemberPanel,
     (Callback)Battle_MovePanel,
@@ -101,14 +101,14 @@ BattlePanelTaskStepRoutines g_BattlePanelTaskForwarders = {
 };
 
 /* 0x801D0FF8 */
-BattleEventPanelStepRoutines g_BattleEventPanelStepRoutines = {
+StepRoutines3 g_BattleEventPanelStepRoutines = {
     (Callback)Battle_SlideInEventPanel,
     (Callback)func_801EA76C,
     (Callback)Battle_SlideOutEventPanel,
 };
 
 /* 0x801D1004 */
-BattleMessagePanelStepRoutines g_BattleMessagePanelStepRoutines = {
+StepRoutines4 g_BattleMessagePanelStepRoutines = {
     (Callback)Battle_WaitMessage,
     (Callback)Battle_SlideInMessagePanel,
     (Callback)Battle_HoldMessagePanel,

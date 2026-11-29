@@ -1,0 +1,73 @@
+/* boss050: one source file; the bytes show no boundary inside this image. */
+#include "boss050_16.h"
+
+MATCH void func_800C1810(void) {
+    SYS_DISPATCH_TASK(D_800C1B4C, 1, g_Self);
+}
+
+MATCH void func_800C1854(void) {
+    Boss_StartEnemyScriptAction(D_800C1B34, func_800C18B8, D_800C1B40);
+}
+
+MATCH void func_800C18B8(s32 mode) {
+    D_800C1B7C[(u8)mode]();
+}
+
+MATCH void func_800C18F0(void) {
+}
+
+MATCH void func_800C18F8(void) {
+}
+
+MATCH void func_800C1900(void) {
+}
+
+#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+
+MATCH u8 Boss_RunBattleEvent(u32 mode) {
+    return 0;
+}
+
+MATCH void Boss_ChooseBattleEnding(void) {
+    if BATTLE_IS_VICTORY () {
+        g_ScenarioState.step = 0x10;
+        Battle_EndVictory();
+        g_SndBGMId = 0x8C;
+    } else {
+        Battle_EndDefeat();
+    }
+}
+
+MATCH void Boss_EndBattle(void) {
+}
+
+MATCH void func_800C19A8(void) {
+    Callback steps[3];
+
+    memcpy(steps, D_800C1804, sizeof(steps));
+    steps[SELF(Actor)->header.mode]();
+}
+
+MATCH void func_800C1A08(void) {
+    PartyMember* saved;
+
+    saved               = (SELF(PartyMember));
+    (SELF(PartyMember)) = D_801EC2E0->target.party;
+    Battle_PlayEnemySE((*g_BattleCurrentEnemy->unk_E8 + 4) & HALF_MASK);
+    Script_Select(2U);
+    (SELF(PartyMember)) = saved;
+    saved->header.mode += 1;
+}
+
+MATCH void func_800C1A84(void) {
+    PartyMember* saved;
+
+    saved = SELF(PartyMember);
+    SELF_SET((D_801EC2E0->target.bytes));
+    if (Script_AnimStepOnce() & BYTE_MASK) {
+        saved->header.mode++;
+    }
+    SELF_SET(saved);
+}
+
+#include "shared/Effect_PlayOnce.h"

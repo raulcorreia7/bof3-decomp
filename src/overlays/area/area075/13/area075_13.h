@@ -25,6 +25,8 @@ typedef struct Area075PoseSequence {
     u8  pad_05[3];
 } Area075PoseSequence;
 
+ASSERT_SIZE(Area075PoseSequence, 0x8);
+
 extern u8                  D_801F2C94[];
 void                       func_801F4034(void);
 void                       func_801F4080(void);

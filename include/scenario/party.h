@@ -1,7 +1,7 @@
 #ifndef SCENARIO_PARTY_H
 #define SCENARIO_PARTY_H
 
-#include "common/vector.h"
+#include "common/geometry.h"
 #include "game/character.h"
 #include "types.h"
 

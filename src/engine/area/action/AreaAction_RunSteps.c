@@ -2,8 +2,8 @@
 
 /* func_801ACEBC */
 MATCH void AreaAction_RunSteps(void) {
-    Actor*                 work;
-    AreaActionStepRoutines table;
+    Actor*        work;
+    StepRoutines5 table;
 
     work  = SELF(Actor);
     table = g_AreaActionStepRoutines;

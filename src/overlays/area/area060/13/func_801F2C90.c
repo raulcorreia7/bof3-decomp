@@ -1,10 +1,15 @@
 #include "area060_13.h"
 
-#ifdef NON_MATCHING
+/* Column `col` of the map bundle's per-cell shade words; index it by a row's first cell. */
+#define CELL_COLUMN(col)       (MEM_PTR(u32, MAP_BUNDLE_BASE + AREA_MAP_BUNDLE_SIZE) + (col))
+/* One cell's shade word: `high` in its two upper bytes and `low` in its two lower ones. */
+#define CELL_SHADES(high, low) (((high) << 24) | ((high) << 16) | ((low) << 8) | (low))
+
 /* The map reveal: the scrolling backdrop, the shade band and the cell rows around the target. */
-NON_MATCHING void func_801F2C90(void) {
+MATCH void func_801F2C90(void) {
     POLY_FT4* poly;
     POLY_G4*  quads;
+    POLY_G4*  quad;
     RECT*     rect;
     u16*      x_stops;
     u16*      x_next;
@@ -13,9 +18,6 @@ NON_MATCHING void func_801F2C90(void) {
     s32       band_offset;
     s32       x;
     s32       col;
-    s32       high;
-    s32       low;
-    s32       fill;
     s32       width;
     s32       y;
 
@@ -30,22 +32,8 @@ NON_MATCHING void func_801F2C90(void) {
     poly = (POLY_FT4*)g_GfxPrimCursor;
     SetPolyFT4(poly);
     SetShadeTex(poly, 1);
-    poly->x0    = 0;
-    poly->y0    = 0x38;
-    poly->x1    = 0x140;
-    poly->y1    = 0x38;
-    poly->x2    = 0;
-    poly->y2    = 0x58;
-    poly->x3    = 0x140;
-    poly->y3    = 0x58;
-    poly->u0    = 0;
-    poly->v0    = 0;
-    poly->u1    = 0xFF;
-    poly->v1    = 0;
-    poly->u2    = 0;
-    poly->v2    = 0x40;
-    poly->u3    = 0xFF;
-    poly->v3    = 0x40;
+    setXY4(poly, 0, 0x38, 0x140, 0x38, 0, 0x58, 0x140, 0x58);
+    setUV4(poly, 0, 0, 0xFF, 0, 0, 0x40, 0xFF, 0x40);
     poly->tpage = (GetGraphType() == 1 || GetGraphType() == 2) ? 0x225 : 0x95;
     poly->clut  = 0x7900;
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_FT4));
@@ -92,58 +80,40 @@ NON_MATCHING void func_801F2C90(void) {
     x_stops     = (u16*)(D_801F3330 + 8);
     band_offset = -((g_AreaScrollTargetX - 0x2D0000) >> 15);
     x_next      = x_stops + 1;
+    quads       = (POLY_G4*)g_GfxPrimCursor;
     for (i = 0; i < 4; i++) {
-        quads = (POLY_G4*)g_GfxPrimCursor;
-        SetPolyG4(quads);
-        SetSemiTrans(quads, 1);
-        quads->x0 = x_stops[i];
-        quads->y0 = 0x40;
-        quads->x1 = x_next[i];
-        quads->y1 = 0x40;
-        quads->x2 = x_stops[i];
-        quads->y2 = D_801F3330[0x14 + i] + band_offset;
-        quads->x3 = x_next[i];
-        quads->y3 = D_801F3330[0x15 + i] + band_offset;
-        quads->r0 = 0xFF;
-        quads->g0 = 0xFF;
-        quads->b0 = 0xFF;
-        quads->r1 = 0xFF;
-        quads->g1 = 0xFF;
-        quads->b1 = 0xFF;
-        quads->r2 = 0;
-        quads->g2 = 0;
-        quads->b2 = 0;
-        quads->r3 = 0;
-        quads->g3 = 0;
-        quads->b3 = 0;
+        quad = &quads[i];
+        SetPolyG4(quad);
+        SetSemiTrans(quad, 1);
+        setXY4(quad, x_stops[i], 0x40, x_next[i], 0x40, x_stops[i], D_801F3330[0x14 + i] + band_offset, x_next[i], D_801F3330[0x15 + i] + band_offset);
+        setRGB0(quad, 0xFF, 0xFF, 0xFF);
+        setRGB1(quad, 0xFF, 0xFF, 0xFF);
+        setRGB2(quad, 0, 0, 0);
+        setRGB3(quad, 0, 0, 0);
         func_801F3288(sizeof(POLY_G4));
     }
 
     SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x2A5 : 0xB5, 0);
     func_801F3288(sizeof(DR_MODE));
 
-    fill = (0x20 << 24) | (0x20 << 16) | (0x20 << 8) | 0x20;
     for (i = 0; i < 10; i++) {
-        y    = g_AreaScrollTargetCoordY.part.integer;
-        high = ((i + 1) / 2) + 0x20;
-        low  = (i / 2) + 0x20;
+        s32 row = i + 4;
+
+        y = g_AreaScrollTargetCoordY.part.integer;
         for (col = 0x2D; col < 0x31; col++) {
-            width                                                                           = ((AreaMapBundle*)MAP_BUNDLE_BASE)->width;
-            (((u32*)(MAP_BUNDLE_BASE + AREA_MAP_BUNDLE_SIZE)) + (y + 3) * width)[col]       = fill;
-            (((u32*)(MAP_BUNDLE_BASE + AREA_MAP_BUNDLE_SIZE)) + (y + (i + 4)) * width)[col] = (high << 24) | (high << 16) | (low << 8) | low;
+            width                               = AREA_MAP_BUNDLE->width;
+            CELL_COLUMN(col)[(y + 3) * width]   = CELL_SHADES(0x20, 0x20);
+            CELL_COLUMN(col)[(y + row) * width] = CELL_SHADES(((i + 1) / 2) + 0x20, (i / 2) + 0x20);
         }
     }
     for (i = 0; i < 14; i++) {
-        y    = g_AreaScrollTargetCoordY.part.integer;
-        high = (i / 2) + 0x20;
-        low  = ((i + 1) / 2) + 0x20;
+        s32 row = i + 4;
+
+        y = g_AreaScrollTargetCoordY.part.integer;
         for (col = 0x2D; col < 0x31; col++) {
-            width                                                                           = ((AreaMapBundle*)MAP_BUNDLE_BASE)->width;
-            (((u32*)(MAP_BUNDLE_BASE + AREA_MAP_BUNDLE_SIZE)) + (y - 3) * width)[col]       = fill;
-            (((u32*)(MAP_BUNDLE_BASE + AREA_MAP_BUNDLE_SIZE)) + (y - (i + 4)) * width)[col] = (high << 24) | (high << 16) | (low << 8) | low;
+            width                               = AREA_MAP_BUNDLE->width;
+            CELL_COLUMN(col)[(y - 3) * width]   = CELL_SHADES(0x20, 0x20);
+            CELL_COLUMN(col)[(y - row) * width] = CELL_SHADES((i / 2) + 0x20, ((i + 1) / 2) + 0x20);
         }
     }
 }
-#else
-INCLUDE_ASM(func_801F2C90);
-#endif

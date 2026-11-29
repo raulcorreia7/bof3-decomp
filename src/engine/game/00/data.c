@@ -297,29 +297,29 @@ Callback D_801C8120[3] = {func_8019B150, func_8019B1E8, Actor_ClearSelf};
 
 /* Rock mode handlers by ActorRockMode, run by Actor_RockRun with header.mode; 6 rows. */
 Callback g_ActorRockModeRoutines[ACTOR_ROCK_MODE_COUNT] = {
-    [ACTOR_ROCK_MODE_START]  = Actor_RockStart,
-    [ACTOR_ROCK_MODE_WAIT]   = Actor_RockWait,
-    [ACTOR_ROCK_MODE_ROLL]   = func_8019B704,
-    [ACTOR_ROCK_MODE_SETTLE] = Actor_RockSettle,
-    [ACTOR_ROCK_MODE_END]    = Actor_RockEnd,
-    [ACTOR_ROCK_MODE_REST]   = Actor_RockRest,
+    /* ACTOR_ROCK_MODE_START */ Actor_RockStart,
+    /* ACTOR_ROCK_MODE_WAIT */ Actor_RockWait,
+    /* ACTOR_ROCK_MODE_ROLL */ func_8019B704,
+    /* ACTOR_ROCK_MODE_SETTLE */ Actor_RockSettle,
+    /* ACTOR_ROCK_MODE_END */ Actor_RockEnd,
+    /* ACTOR_ROCK_MODE_REST */ Actor_RockRest,
 };
 
 Callback D_801C8144[4] = {func_8019C664, func_8019C794, func_8019C910, func_8019C954};
 
 /* Block mode handlers by ActorBlockMode, run by Actor_BlockRun with header.mode. */
 Callback g_ActorBlockModeRoutines[ACTOR_BLOCK_MODE_COUNT] = {
-    [ACTOR_BLOCK_MODE_START]   = Actor_BlockStart,
-    [ACTOR_BLOCK_MODE_WAIT]    = Actor_BlockWait,
-    [ACTOR_BLOCK_MODE_SLIDE]   = Actor_BlockSlide,
-    [ACTOR_BLOCK_MODE_SHATTER] = Actor_BlockShatter,
+    /* ACTOR_BLOCK_MODE_START */ Actor_BlockStart,
+    /* ACTOR_BLOCK_MODE_WAIT */ Actor_BlockWait,
+    /* ACTOR_BLOCK_MODE_SLIDE */ Actor_BlockSlide,
+    /* ACTOR_BLOCK_MODE_SHATTER */ Actor_BlockShatter,
 };
 
 Callback D_801C8164[6] = {func_8019DE10, func_8019E264, func_8019E424, func_8019E780, func_8019E918, func_8019EAD4};
 
 Callback D_801C817C[4] = {func_8019DE54, func_8019DF8C, func_8019DFB4, func_8019E1A0};
 
-u8 s_AreaSeIds[12] = {AREA_ID_MCNEIL_BEFORE_NUE, AREA_ID_CEDAR_WOODS_BUNYAN_BEFORE_NUE, AREA_ID_CEDAR_WOODS_BEFORE_NUE, AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, AREA_ID_FARM_BEFORE_NUE, AREA_ID_MCNEIL_MANOR_AREA_BEFORE_NUE, AREA_ID_YRAAL_ROAD_BEFORE_NUE, AREA_ID_YRAAL_BATTLEFIELD_BEFORE_NUE, AREA_ID_BEFORE_MOUNT_GLAUS_BEFORE_NUE, 0x00, 0x00, 0x00};
+u8 s_AreaSEIds[12] = {AREA_ID_MCNEIL_BEFORE_NUE, AREA_ID_CEDAR_WOODS_BUNYAN_BEFORE_NUE, AREA_ID_CEDAR_WOODS_BEFORE_NUE, AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, AREA_ID_FARM_BEFORE_NUE, AREA_ID_MCNEIL_MANOR_AREA_BEFORE_NUE, AREA_ID_YRAAL_ROAD_BEFORE_NUE, AREA_ID_YRAAL_BATTLEFIELD_BEFORE_NUE, AREA_ID_BEFORE_MOUNT_GLAUS_BEFORE_NUE, 0x00, 0x00, 0x00};
 
 Callback D_801C8198[2] = {func_8019E2A8, func_8019E36C};
 
@@ -358,28 +358,28 @@ u16 D_801C8384[28] = {0x0010, 0x0021, 0x002D, 0x0041, 0x0057, 0x0058, 0x0068, 0x
 
 /* Move pace handlers by ActorPace, called by the Actor_Run handlers with header.step; 7 rows. */
 ActorStepCallback g_ActorPaceStepRoutines[ACTOR_PACE_COUNT] = {
-    [ACTOR_PACE_FREE]             = (ActorStepCallback)Actor_PaceFree,
-    [ACTOR_PACE_FREE_1]           = (ActorStepCallback)Actor_PaceFree,
-    [ACTOR_PACE_FREE_2]           = (ActorStepCallback)Actor_PaceFree,
-    [ACTOR_PACE_FREE_3]           = (ActorStepCallback)Actor_PaceFree,
-    [ACTOR_PACE_PARTY_STEP]       = (ActorStepCallback)Actor_PaceByPartyStep,
-    [ACTOR_PACE_PARTY_STEP_DOUBLE] = (ActorStepCallback)Actor_PaceByPartyStepDouble,
-    [ACTOR_PACE_PARTY_STEP_BIT1]  = (ActorStepCallback)Actor_PaceByPartyStepBit1,
+    /* ACTOR_PACE_FREE */ (ActorStepCallback)Actor_PaceFree,
+    /* ACTOR_PACE_FREE_1 */ (ActorStepCallback)Actor_PaceFree,
+    /* ACTOR_PACE_FREE_2 */ (ActorStepCallback)Actor_PaceFree,
+    /* ACTOR_PACE_FREE_3 */ (ActorStepCallback)Actor_PaceFree,
+    /* ACTOR_PACE_PARTY_STEP */ (ActorStepCallback)Actor_PaceByPartyStep,
+    /* ACTOR_PACE_PARTY_STEP_DOUBLE */ (ActorStepCallback)Actor_PaceByPartyStepDouble,
+    /* ACTOR_PACE_PARTY_STEP_BIT1 */ (ActorStepCallback)Actor_PaceByPartyStepBit1,
 };
 
 /* Field actor mode handlers by ActorMode, run by Actor_RunInteractions with header.mode; 11 rows. */
 ActorModeCallback g_ActorModeRoutines[ACTOR_MODE_COUNT] = {
-    [ACTOR_MODE_WANDER]         = (ActorModeCallback)Actor_RunWander,
-    [ACTOR_MODE_FLEE]           = (ActorModeCallback)Actor_RunFlee,
-    [ACTOR_MODE_CHASE]          = (ActorModeCallback)Actor_RunChase,
-    [ACTOR_MODE_WANDER_HOME]    = (ActorModeCallback)Actor_RunWanderHome,
-    [ACTOR_MODE_ROUTE]          = (ActorModeCallback)Actor_RunRoute,
-    [ACTOR_MODE_ROUTE_WAIT]     = (ActorModeCallback)Actor_RunRouteWait,
-    [ACTOR_MODE_REQUEST_SCRIPT] = (ActorModeCallback)Actor_RunRequestScript,
-    [ACTOR_MODE_ATTACH]         = (ActorModeCallback)Actor_RunAttach,
-    [ACTOR_MODE_FADE_WHITE]     = (ActorModeCallback)Game_FadeDispatchWhite,
-    [ACTOR_MODE_FADE_BLACK]     = (ActorModeCallback)Game_FadeDispatchBlack,
-    [ACTOR_MODE_TURN]           = (ActorModeCallback)Actor_RunTurn,
+    /* ACTOR_MODE_WANDER */ (ActorModeCallback)Actor_RunWander,
+    /* ACTOR_MODE_FLEE */ (ActorModeCallback)Actor_RunFlee,
+    /* ACTOR_MODE_CHASE */ (ActorModeCallback)Actor_RunChase,
+    /* ACTOR_MODE_WANDER_HOME */ (ActorModeCallback)Actor_RunWanderHome,
+    /* ACTOR_MODE_ROUTE */ (ActorModeCallback)Actor_RunRoute,
+    /* ACTOR_MODE_ROUTE_WAIT */ (ActorModeCallback)Actor_RunRouteWait,
+    /* ACTOR_MODE_REQUEST_SCRIPT */ (ActorModeCallback)Actor_RunRequestScript,
+    /* ACTOR_MODE_ATTACH */ (ActorModeCallback)Actor_RunAttach,
+    /* ACTOR_MODE_FADE_WHITE */ (ActorModeCallback)Game_FadeDispatchWhite,
+    /* ACTOR_MODE_FADE_BLACK */ (ActorModeCallback)Game_FadeDispatchBlack,
+    /* ACTOR_MODE_TURN */ (ActorModeCallback)Actor_RunTurn,
 };
 
 u8 s_EntityRouteIndices[8][4] = {{0x03, 0x05, 0x07, 0x01}, {0x05, 0x01, 0x07, 0x03}, {0x07, 0x05, 0x03, 0x01},
@@ -2257,15 +2257,15 @@ u8 s_AreaCellTypes[12] = {0xC0, 0xA0, 0xA1, 0xAE, 0xAF, 0x91, 0x26, 0x27, 0x28, 
 
 /* Mode 2 steps of the leader and follower by PartyMoveStep, run by Party_RunMoveStep; 9 rows. */
 Callback g_PartyMoveStepRoutines[PARTY_MOVE_STEP_COUNT] = {
-    [PARTY_MOVE_STEP_SCRIPT_WALK]    = Party_ScriptWalkRun,
-    [PARTY_MOVE_STEP_ATTACH]         = Party_AttachRun,
-    [PARTY_MOVE_STEP_FADE_IN]        = Party_FadeInRun,
-    [PARTY_MOVE_STEP_JUMP]           = Party_JumpRun,
-    [PARTY_MOVE_STEP_LADDER_TRANSIT] = Party_LadderTransitRun,
-    [PARTY_MOVE_STEP_WALK_TRANSIT]   = Party_WalkTransitRun,
-    [PARTY_MOVE_STEP_CELL_WALK]      = Party_CellWalkRun,
-    [PARTY_MOVE_STEP_FALL_THROUGH]   = Party_FallThroughRun,
-    [PARTY_MOVE_STEP_FLOOR_DAMAGE]   = Party_FloorDamageRun,
+    /* PARTY_MOVE_STEP_SCRIPT_WALK */ Party_ScriptWalkRun,
+    /* PARTY_MOVE_STEP_ATTACH */ Party_AttachRun,
+    /* PARTY_MOVE_STEP_FADE_IN */ Party_FadeInRun,
+    /* PARTY_MOVE_STEP_JUMP */ Party_JumpRun,
+    /* PARTY_MOVE_STEP_LADDER_TRANSIT */ Party_LadderTransitRun,
+    /* PARTY_MOVE_STEP_WALK_TRANSIT */ Party_WalkTransitRun,
+    /* PARTY_MOVE_STEP_CELL_WALK */ Party_CellWalkRun,
+    /* PARTY_MOVE_STEP_FALL_THROUGH */ Party_FallThroughRun,
+    /* PARTY_MOVE_STEP_FLOOR_DAMAGE */ Party_FloorDamageRun,
 };
 
 /* Script walk sub-steps by unk_03, run by Party_ScriptWalkRun; 6 rows. */
@@ -2276,17 +2276,17 @@ Callback g_PartyFadeInStepRoutines[2] = {Party_FadeInStart, Party_FadeInWait};
 
 /* Jump sub-steps by PartyJumpStep, run by Party_JumpRun. */
 Callback g_PartyJumpStepRoutines[PARTY_JUMP_STEP_COUNT] = {
-    [PARTY_JUMP_STEP_START]  = Party_JumpStart,
-    [PARTY_JUMP_STEP_LAUNCH] = Party_JumpLaunch,
-    [PARTY_JUMP_STEP_TRAVEL] = Party_JumpTravel,
-    [PARTY_JUMP_STEP_FALL]   = Party_JumpFall,
-    [PARTY_JUMP_STEP_LAND]   = Party_JumpLand,
+    /* PARTY_JUMP_STEP_START */ Party_JumpStart,
+    /* PARTY_JUMP_STEP_LAUNCH */ Party_JumpLaunch,
+    /* PARTY_JUMP_STEP_TRAVEL */ Party_JumpTravel,
+    /* PARTY_JUMP_STEP_FALL */ Party_JumpFall,
+    /* PARTY_JUMP_STEP_LAND */ Party_JumpLand,
 };
 
 /* Ladder transits by PartyLadderTransit, run by Party_LadderTransitRun. */
 Callback g_PartyLadderTransits[PARTY_LADDER_TRANSIT_COUNT] = {
-    [PARTY_LADDER_TRANSIT_UP]   = Party_LadderUpRun,
-    [PARTY_LADDER_TRANSIT_DOWN] = Party_LadderDownRun,
+    /* PARTY_LADDER_TRANSIT_UP */ Party_LadderUpRun,
+    /* PARTY_LADDER_TRANSIT_DOWN */ Party_LadderDownRun,
 };
 
 /* Up ladder sub-steps by unk_04, run by Party_LadderUpRun; 8 rows. */

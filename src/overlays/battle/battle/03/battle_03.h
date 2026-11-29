@@ -72,6 +72,8 @@ typedef struct DamageSpread {
     u8 percent[8];
 } DamageSpread;
 
+ASSERT_SIZE(DamageSpread, 0x8);
+
 /* The battle sub-step byte 0x801462E2 selects one of these four entrance
  * handlers, copied to the stack from 0x801D0C1C. */
 typedef struct {
@@ -89,6 +91,8 @@ typedef struct DropChances {
     u8 chance[8];
 } DropChances;
 
+ASSERT_SIZE(DropChances, 0x8);
+
 /* The battle panel entries; BattlePanel is in battle/records.h. */
 /* The battle mode byte 0x801462E0 selects one of these six handlers, copied to
  * the stack from 0x801D0C04. */
@@ -101,6 +105,8 @@ typedef struct BattleIconPalette {
     u8 bytes[7];
 } BattleIconPalette;
 
+ASSERT_SIZE(BattleIconPalette, 0x7);
+
 /* 8-byte panel frame record: origin of the frame drawn for one panel id. */
 typedef struct BattlePanelFrame {
     s16 unk_00;
@@ -108,11 +114,15 @@ typedef struct BattlePanelFrame {
     u8  pad_04[4];
 } BattlePanelFrame;
 
+ASSERT_SIZE(BattlePanelFrame, 0x8);
+
 /* Ranked owner entries at 0x801EB550 (value at +0, battler index at +2). */
 typedef struct BattleRank {
     s16 value;
     u16 index;
 } BattleRank;
+
+ASSERT_SIZE(BattleRank, 0x4);
 
 /* The queued slot's effect_type (+0x05) selects one of these 19 handlers in slot mode
  * 0 (`g_BattleEffectModeRoutines` row 0); Battle_RunBattlerEffect copies the table
@@ -143,7 +153,6 @@ extern BattleSelection g_BattleSelections[];
 /* D_80143F00 */
 extern volatile u8     D_80145F18[];
 extern u8              D_80145F20[];
-extern u8              D_80145F22[];
 /* One-field views of the same records: the party records (stride 0x140) and the
  * enemy records (stride 0x118), each anchored at the field the retail symbol
  * names. */
@@ -151,12 +160,8 @@ extern u8              D_80145FB1;
 extern u8              D_80145FB2[];
 /* FAKE: func_801D4B38 and Battle_GetActionLock only match with the flags cell as its own volatile word. */
 extern volatile u32    D_80145FB8[][80];
-extern u8              D_80145FC6;
-extern u8              D_80145FC7;
-extern u8              D_80145FC9;
 extern u8              D_80145FCC[];
 extern u8              D_801462F6[];
-extern u8              D_80146308; /* UI oscillator byte */
 extern u8              D_80146364[];
 extern u16             D_80146388;
 /* The active record's 0x118 result cells. */
@@ -193,93 +198,10 @@ extern s8                         D_801D0C78[];
 extern DamageSpread               g_BattleDamageSpread;
 
 /* D_801D0C84 */
-#define BATTLE_EVENT_STEP_COUNT 5
 
-typedef struct BattleEventStepRoutines {
-    Callback steps[BATTLE_EVENT_STEP_COUNT];
-} BattleEventStepRoutines;
-
-#define BATTLE_DAMAGE_NUMBER_STEP_COUNT 5
-
-typedef struct BattleDamageNumberStepRoutines {
-    Callback steps[BATTLE_DAMAGE_NUMBER_STEP_COUNT];
-} BattleDamageNumberStepRoutines;
-
-#define BATTLE_SCREEN_FLASH_STEP_COUNT 3
-
-typedef struct BattleScreenFlashStepRoutines {
-    Callback steps[BATTLE_SCREEN_FLASH_STEP_COUNT];
-} BattleScreenFlashStepRoutines;
-
-#define BATTLE_SCREEN_FADE_STEP_COUNT 3
-
-typedef struct BattleScreenFadeStepRoutines {
-    Callback steps[BATTLE_SCREEN_FADE_STEP_COUNT];
-} BattleScreenFadeStepRoutines;
-
-#define BATTLE_EFFECT2_STEP_COUNT 3
-
-typedef struct BattleEffect2StepRoutines {
-    Callback steps[BATTLE_EFFECT2_STEP_COUNT];
-} BattleEffect2StepRoutines;
-
-#define BATTLE_AILMENT_ACTOR_STEP_COUNT 5
-
-typedef struct BattleAilmentActorStepRoutines {
-    Callback steps[BATTLE_AILMENT_ACTOR_STEP_COUNT];
-} BattleAilmentActorStepRoutines;
-
-#define BATTLE_EFFECT4_STEP_COUNT 5
-
-typedef struct BattleEffect4StepRoutines {
-    Callback steps[BATTLE_EFFECT4_STEP_COUNT];
-} BattleEffect4StepRoutines;
-
-#define BATTLE_PARTY_PANEL_STATE_COUNT 3
-
-typedef struct BattlePartyPanelStepRoutines {
-    Callback steps[BATTLE_PARTY_PANEL_STATE_COUNT];
-} BattlePartyPanelStepRoutines;
-
-#define BATTLE_MENU_ROWS_PANEL_STATE_COUNT 3
-
-typedef struct BattleMenuRowsPanelStepRoutines {
-    Callback steps[BATTLE_MENU_ROWS_PANEL_STATE_COUNT];
-} BattleMenuRowsPanelStepRoutines;
-
-#define BATTLE_PANEL2_STATE_COUNT 3
-
-typedef struct BattlePanel2StepRoutines {
-    Callback steps[BATTLE_PANEL2_STATE_COUNT];
-} BattlePanel2StepRoutines;
-
-#define BATTLE_PANEL3_STATE_COUNT 3
-
-typedef struct BattlePanel3StepRoutines {
-    Callback steps[BATTLE_PANEL3_STATE_COUNT];
-} BattlePanel3StepRoutines;
-
-#define BATTLE_MEMBER_PANEL_STATE_COUNT 3
-
-typedef struct BattleMemberPanelStepRoutines {
-    Callback steps[BATTLE_MEMBER_PANEL_STATE_COUNT];
-} BattleMemberPanelStepRoutines;
-
-#define BATTLE_EVENT_PANEL_STATE_COUNT 3
-
-typedef struct BattleEventPanelStepRoutines {
-    Callback steps[BATTLE_EVENT_PANEL_STATE_COUNT];
-} BattleEventPanelStepRoutines;
-
-#define BATTLE_MESSAGE_PANEL_STATE_COUNT 4
-
-typedef struct BattleMessagePanelStepRoutines {
-    Callback steps[BATTLE_MESSAGE_PANEL_STATE_COUNT];
-} BattleMessagePanelStepRoutines;
-
-extern BattleEventStepRoutines         g_BattleEvents;
+extern StepRoutines5                   g_BattleEvents;
 /* D_801D0C98 */
-extern u8                              s_BattleSeIds[];
+extern u8                              s_BattleSEIds[];
 extern DropChances                     g_BattleDropChances;
 /* D_801D0CC0 */
 extern BattleEffectModeRoutines        g_BattleEffectModeRoutines;
@@ -290,37 +212,37 @@ extern BattleMagicEffectStepRoutines   g_BattleMagicEffectStepRoutines;
 /* D_801D0ED4 */
 extern BattleBossEffectStepRoutines    g_BattleBossEffectStepRoutines;
 /* D_801D0EF4 */
-extern BattleDamageNumberStepRoutines  g_BattleDamageNumberStepRoutines;
+extern StepRoutines5                   g_BattleDamageNumberStepRoutines;
 /* D_801D0F20 */
-extern BattleScreenFlashStepRoutines   g_BattleScreenFlashStepRoutines;
+extern StepRoutines3                   g_BattleScreenFlashStepRoutines;
 /* D_801D0F2C */
-extern BattleScreenFadeStepRoutines    g_BattleScreenFadeStepRoutines;
-extern BattleEffect2StepRoutines       D_801D0F38;
+extern StepRoutines3                   g_BattleScreenFadeStepRoutines;
+extern StepRoutines3                   D_801D0F38;
 /* D_801D0F44 */
-extern BattleAilmentActorStepRoutines  g_BattleAilmentActorStepRoutines;
-extern BattleEffect4StepRoutines       D_801D0F58;
+extern StepRoutines5                   g_BattleAilmentActorStepRoutines;
+extern StepRoutines5                   D_801D0F58;
 /* D_801D0F6C */
 extern BattleFormChangeStepRoutines    g_BattleFormChangeStepRoutines;
 /* D_801D0F80 */
 extern BattlePanelModeRoutines         g_BattlePanelModeRoutines;
 /* D_801D0FA0 */
-extern BattlePartyPanelStepRoutines    g_BattlePartyPanelStepRoutines;
+extern StepRoutines3                   g_BattlePartyPanelStepRoutines;
 /* D_801D0FAC */
-extern BattleMenuRowsPanelStepRoutines g_BattleMenuRowsPanelStepRoutines;
-extern BattlePanel2StepRoutines        D_801D0FB8;
-extern BattlePanel3StepRoutines        D_801D0FC4;
+extern StepRoutines3                   g_BattleMenuRowsPanelStepRoutines;
+extern StepRoutines3                   D_801D0FB8;
+extern StepRoutines3                   D_801D0FC4;
 /* The panel's four state handlers; Battle_UpdateEnemyPanel copies them to the stack
  * before the indexed call. */
 /* D_801D0FD0 */
 extern Callback                        g_BattleEnemyPanelStepRoutines[4];
 /* D_801D0FE0 */
-extern BattleMemberPanelStepRoutines   g_BattleMemberPanelStepRoutines;
+extern StepRoutines3                   g_BattleMemberPanelStepRoutines;
 /* D_801D0FEC */
 extern BattlePanelTaskStepRoutines     g_BattlePanelTaskForwarders;
 /* D_801D0FF8 */
-extern BattleEventPanelStepRoutines    g_BattleEventPanelStepRoutines;
+extern StepRoutines3                   g_BattleEventPanelStepRoutines;
 /* D_801D1004 */
-extern BattleMessagePanelStepRoutines  g_BattleMessagePanelStepRoutines;
+extern StepRoutines4                   g_BattleMessagePanelStepRoutines;
 /* D_801EABB8 */
 extern Callback                        g_BattleCommandStepRoutines[];
 extern u16                             D_801EABCC[];
@@ -420,7 +342,6 @@ extern u8               s_BattlePartialPartyTargetWeights[3][2];
 /* D_801EB39C */
 extern u8               s_BattleFullPartyTargetWeights[6][3];
 extern Callback         D_801EB3B0[];
-extern s32              D_801EB3DC;
 extern Callback         D_801EB3E4[];
 extern Callback         D_801EB3EC[];
 extern Callback         D_801EB3F4[];
@@ -440,7 +361,6 @@ extern u8               s_BattleBattlerStepIds[];
  * type and step (Battle_StartPoseActor). */
 extern u8               D_801EB4A4[];
 extern u8               D_801EB4B0[];
-extern s32              D_801EB4BF;
 extern u16              D_801EB4C8;
 extern u16              D_801EB4CC;
 extern s32              D_801EB4D0;
@@ -451,7 +371,6 @@ extern BattleRank       D_801EB550[];
 extern PartyMember      s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT]; /* Alternate local work entries. */
 extern u8               D_801EB6D0[];
 extern u8               D_801EBF04;
-extern s32              D_801EBFA0;
 extern BattleEffect* volatile D_801EC2E0;
 extern u8  D_801EC2E4;
 /* kept: the overlays disagree on the sign of the defense word here, and func_801DFCB4's evasion update moves its code through the typed member. */
@@ -794,7 +713,7 @@ void               func_801E25E0(u8 battler);
 void               func_801E2948(s8 enemy_index);
 u8                 Battle_PickEnemyTarget(u8 enemy_index);
 /* func_801E2CA4 */
-u8                 Battle_PickLowestHpTarget(void);
+u8                 Battle_PickLowestHPTarget(void);
 /* bytes, caller passes a byte index, no sign extension */
 u8                 func_801E2D4C(u8 slot_offset);
 u8                 func_801E2D90(u8 slot_offset);

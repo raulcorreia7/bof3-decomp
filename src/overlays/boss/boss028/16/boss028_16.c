@@ -1,0 +1,204 @@
+/* boss028: one source file; the bytes show no boundary inside this image. */
+#include "boss028_16.h"
+
+MATCH void func_800C1804(void) {
+    SYS_DISPATCH_TASK(D_800C2154, 1, g_Self);
+}
+
+MATCH void func_800C1848(void) {
+    Boss_StartEnemyScript(D_800C2140, func_800C1AF0, D_800C214C);
+}
+
+MATCH void func_800C18A0(void) {
+    SYS_DISPATCH_TASK(D_800C2184, 2, g_Self);
+}
+
+#include "game/enemy.h"
+
+MATCH void func_800C18E4(void) {
+    SELF(PartyMember)->unk_09 = ENCOUNTER_ENEMIES[g_BattleCurrentEnemy->type].unk_84[2];
+    Battle_RequestEnemyScript(2);
+    SELF(PartyMember)->header.step++;
+}
+
+MATCH void func_800C1950(void) {
+    u8 timer;
+    u8 index;
+
+    timer                     = SELF(PartyMember)->unk_09 - 1;
+    SELF(PartyMember)->unk_09 = timer;
+    if (!timer) {
+        Battle_PlayEnemySE(*g_BattleCurrentEnemy->unk_E8);
+    }
+    if (func_801E30F8() != 0) {
+        index                               = Battle_AllocEffect(3, 2) & BYTE_MASK;
+        g_BattleEffects[index].header.mode  = 0;
+        g_BattleEffects[index].target.party = SELF(PartyMember);
+        SELF(Actor)->header.step += 1;
+    }
+}
+
+MATCH void func_800C1A08(void) {
+}
+
+MATCH void func_800C1A10(void) {
+    SYS_DISPATCH_TASK(D_800C2190, 2, g_Self);
+}
+
+MATCH void func_800C1A54(void) {
+    u8* value = (u8*)&g_Battle.target_selector;
+
+    Script_Select(2);
+    *value = 0x80;
+    Battle_MarkDamaged(0x80);
+    SELF(Actor)->header.step++;
+}
+
+#include "overlays/boss/shared/Boss_RaiseEffectPlaying.h"
+
+MATCH void func_800C1AF0(s32 mode) {
+    D_800C2198[(u8)mode]();
+}
+
+MATCH void func_800C1B28(void) {
+}
+
+MATCH void func_800C1B30(void) {
+}
+
+MATCH void func_800C1B38(void) {
+}
+
+#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+
+MATCH u8 Boss_RunBattleEvent(u32 mode) {
+    return 0;
+}
+
+MATCH void Boss_ChooseBattleEnding(void) {
+    if BATTLE_IS_VICTORY () {
+        g_ScriptVars[0] = 30;
+        Battle_EndVictory();
+    } else {
+        Battle_EndDefeat();
+    }
+}
+
+MATCH void Boss_EndBattle(void) {
+    func_800AC934(0);
+}
+
+MATCH void func_800C1BEC(void) {
+    SYS_DISPATCH_TASK(D_800C21A4, 1, g_Self);
+}
+
+MATCH void func_800C1C30(void) {
+    D_800C21AC[SELF(Actor)->header.step]();
+    if (SELF(Actor)->header.flags & 0x1) {
+        Area_AddGridActor();
+    }
+}
+
+/* Moves the boss028 party member beside the effect battler and starts its effect. */
+MATCH void func_800C1C9C(void) {
+    PartyMember* party;
+    PartyMember* battler;
+    u32          slot;
+
+    SELF(PartyMember)->unk_24 = 0;
+    SELF(PartyMember)->unk_2A = 0;
+    SELF(PartyMember)->unk_48 = 0;
+    SELF(PartyMember)->unk_29 = 2;
+    Area_SceneSelectRecord(0x15C);
+    Script_Select(4);
+    party                              = SELF(PartyMember);
+    battler                            = g_BattleEffectBattler;
+    COORD_INT(party->pos.x)            = COORD_INT(battler->pos.x) + 7;
+    party->pos.y.fixed                 = battler->pos.y.fixed;
+    COORD_INT(party->pos.z)            = COORD_INT(battler->pos.z) + 0x1000;
+    party->unk_20                      = -0x20;
+    party->unk_14                      = 0;
+    party->unk_09                      = 6;
+    slot                               = Battle_AllocEffect(3, 2) & BYTE_MASK;
+    g_BattleEffects[slot].header.mode  = 1;
+    g_BattleEffects[slot].target.party = SELF(PartyMember);
+    SELF(PartyMember)->header.step += 1;
+}
+
+MATCH void func_800C1D90(void) {
+    COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->unk_14;
+    SELF(PartyMember)->unk_14 += SELF(PartyMember)->unk_20;
+    /* FAKE: the s16 return is read as s32; retail adds 0x200 to the raw register. */
+    if (COORD_INT(SELF(PartyMember)->pos.z) < ((s32 (*)(s32, s32))Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x200) {
+        COORD_INT(SELF(PartyMember)->pos.z) = ((s32 (*)(s32, s32))Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x200;
+        SELF(PartyMember)->unk_14           = 0;
+        SELF(PartyMember)->unk_20           = 0x40;
+        SND_SEQueueSelection(0x600);
+        if (SELF(PartyMember)->unk_09 != 0) {
+            SELF(PartyMember)->unk_09--;
+            SELF(PartyMember)->header.step += 1;
+        } else {
+            SELF(PartyMember)->header.step += 2;
+        }
+    }
+}
+
+MATCH void func_800C1E80(void) {
+    COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->unk_14;
+    SELF(PartyMember)->unk_14 += SELF(PartyMember)->unk_20;
+    /* FAKE: the s16 return is read as s32; retail adds 0x400 to the raw register. */
+    if (COORD_INT(SELF(PartyMember)->pos.z) > ((s32 (*)(s32, s32))Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x400) {
+        COORD_INT(SELF(PartyMember)->pos.z) = ((s32 (*)(s32, s32))Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x400;
+        SELF(PartyMember)->unk_14           = 0;
+        SELF(PartyMember)->unk_20           = -0x40;
+        SELF(PartyMember)->header.step--;
+    }
+}
+
+MATCH void func_800C1F2C(void) {
+    PartyMember* task;
+
+    task = SELF(PartyMember);
+    COORD_INT(task->pos.z) += task->unk_14;
+    task->unk_14 += task->unk_20;
+    /* FAKE: the s16 return is read as s32; retail adds 0x1000 to the raw register. */
+    if (COORD_INT(task->pos.z) > ((s32 (*)(s32, s32))Area_HeightSample)(task->pos.x.fixed, task->pos.y.fixed) + 0x1000) {
+        g_BattleEffectBattler->header.mode = 5;
+        g_BattleEffectBattler->header.step = 0;
+        Effect_Reset();
+    }
+}
+
+MATCH void func_800C1FB8(void) {
+    D_800C21BC[SELF(Actor)->header.step]();
+    if (SELF(Actor)->header.flags & 0x1) {
+        Area_AddGridActor();
+    }
+}
+
+MATCH void func_800C2024(void) {
+    s32 y;
+
+    SELF(PartyMember)->unk_24 = 0;
+    SELF(PartyMember)->unk_2A = 0;
+    SELF(PartyMember)->unk_48 = 0;
+    SELF(PartyMember)->unk_29 = 5;
+    Area_SceneSelectRecord(0x15C);
+    Script_Select(6U);
+    SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed;
+    y                                   = g_BattleEffectBattler->pos.y.fixed;
+    SELF(PartyMember)->pos.y.fixed      = y;
+    COORD_INT(SELF(PartyMember)->pos.z) = Area_HeightSample(SELF(PartyMember)->pos.x.fixed, y);
+    SELF(PartyMember)->header.step += 1;
+}
+
+MATCH void func_800C20C8(void) {
+    if (!ACTOR_IN_USE(*g_BattleEffectBattler)) {
+        SELF(Actor)->header.step++;
+    }
+    Script_AnimStepLoop();
+}
+
+MATCH void func_800C2120(void) {
+    Effect_Reset();
+}

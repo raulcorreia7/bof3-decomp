@@ -2,11 +2,11 @@
 
 /* func_801DE43C */
 MATCH void Battle_UpdateEvents(void) {
-    BattleEventStepRoutines handlers;
-    u8                      group;
-    s8                      event_slot;
-    BattleEventSlot*        slot;
-    ScratchPad*             sp;
+    StepRoutines5    handlers;
+    u8               group;
+    s8               event_slot;
+    BattleEventSlot* slot;
+    ScratchPad*      sp;
 
     handlers                     = g_BattleEvents;
     g_Battle.outcome.event_flags = 0u;

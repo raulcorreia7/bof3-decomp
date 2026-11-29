@@ -65,6 +65,8 @@ typedef struct FishingShopOverlayHeader {
     u8            unk_09[3];
 } FishingShopOverlayHeader;
 
+ASSERT_SIZE(FishingShopOverlayHeader, 0xc);
+
 /* Data, in address order. */
 extern FishingShopOverlayHeader D_800F5000;
 /* The trades of every pond, indexed by the ids of g_FishingShopStock; the area image owns them. */

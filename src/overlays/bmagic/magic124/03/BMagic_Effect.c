@@ -5,11 +5,11 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 MATCH void func_801EEC14(void) {
-    Magic010StepRoutines handlers;
-    PartyMember*         saved_task;
-    PartyMember*         saved_battler;
-    s32                  tpage;
-    u8                   i;
+    StepRoutines4 handlers;
+    PartyMember*  saved_task;
+    PartyMember*  saved_battler;
+    s32           tpage;
+    u8            i;
 
     handlers = D_801EEC04;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
@@ -228,8 +228,7 @@ MATCH void func_801EF6E8(void) {
         prim->y1 = RIBBON_PREV_Y + FIXED_MUL(rcos(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH);
         prim->x3 = RIBBON_NEXT_X + FIXED_MUL(rsin(RIBBON_NEXT_ANGLE), RIBBON_WIDTH);
         prim->y3 = RIBBON_NEXT_Y + FIXED_MUL(rcos(RIBBON_NEXT_ANGLE), RIBBON_WIDTH);
-        prim->x0 = RIBBON_PREV_X;
-        prim->y0 = RIBBON_PREV_Y;
+        setXY0(prim, RIBBON_PREV_X, RIBBON_PREV_Y);
         prim->x2 = RIBBON_NEXT_X;
         prim->y2 = RIBBON_NEXT_Y;
         setRGB0(prim, grey, grey, grey);
@@ -249,8 +248,7 @@ MATCH void func_801EF6E8(void) {
         prim->y1 = RIBBON_PREV_Y + FIXED_MUL(rcos(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH + 8);
         prim->x3 = RIBBON_NEXT_X + FIXED_MUL(rsin(RIBBON_NEXT_ANGLE), RIBBON_WIDTH + 8);
         prim->y3 = RIBBON_NEXT_Y + FIXED_MUL(rcos(RIBBON_NEXT_ANGLE), RIBBON_WIDTH + 8);
-        prim->x0 = RIBBON_PREV_X + FIXED_MUL(rsin(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH);
-        prim->y0 = RIBBON_PREV_Y + FIXED_MUL(rcos(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH);
+        setXY0(prim, RIBBON_PREV_X + FIXED_MUL(rsin(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH), RIBBON_PREV_Y + FIXED_MUL(rcos(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH));
         prim->x2 = RIBBON_NEXT_X + FIXED_MUL(rsin(RIBBON_NEXT_ANGLE), RIBBON_WIDTH);
         prim->y2 = RIBBON_NEXT_Y + FIXED_MUL(rcos(RIBBON_NEXT_ANGLE), RIBBON_WIDTH);
         setRGB0(prim, red, green, grey);
@@ -268,8 +266,7 @@ MATCH void func_801EF6E8(void) {
         SetSemiTrans(prim, 1);
         RIBBON_PREV_ANGLE -= 0x800;
         RIBBON_NEXT_ANGLE -= 0x800;
-        prim->x0 = RIBBON_PREV_X + FIXED_MUL(rsin(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH);
-        prim->y0 = RIBBON_PREV_Y + FIXED_MUL(rcos(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH);
+        setXY0(prim, RIBBON_PREV_X + FIXED_MUL(rsin(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH), RIBBON_PREV_Y + FIXED_MUL(rcos(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH));
         prim->x2 = RIBBON_NEXT_X + FIXED_MUL(rsin(RIBBON_NEXT_ANGLE), RIBBON_WIDTH);
         prim->y2 = RIBBON_NEXT_Y + FIXED_MUL(rcos(RIBBON_NEXT_ANGLE), RIBBON_WIDTH);
         prim->x1 = RIBBON_PREV_X;
@@ -289,8 +286,7 @@ MATCH void func_801EF6E8(void) {
         prim = (POLY_G4*)g_GfxPrimCursor;
         SetPolyG4(prim);
         SetSemiTrans(prim, 1);
-        prim->x0 = RIBBON_PREV_X + FIXED_MUL(rsin(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH + 8);
-        prim->y0 = RIBBON_PREV_Y + FIXED_MUL(rcos(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH + 8);
+        setXY0(prim, RIBBON_PREV_X + FIXED_MUL(rsin(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH + 8), RIBBON_PREV_Y + FIXED_MUL(rcos(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH + 8));
         prim->x2 = RIBBON_NEXT_X + FIXED_MUL(rsin(RIBBON_NEXT_ANGLE), RIBBON_WIDTH + 8);
         prim->y2 = RIBBON_NEXT_Y + FIXED_MUL(rcos(RIBBON_NEXT_ANGLE), RIBBON_WIDTH + 8);
         prim->x1 = RIBBON_PREV_X + FIXED_MUL(rsin(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH);

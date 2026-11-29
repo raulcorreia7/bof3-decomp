@@ -30,8 +30,7 @@ MATCH void func_801F2FB8(AreaSpinEffect* effect) {
         prim = (POLY_G4*)g_GfxPrimCursor;
         SetPolyG4(prim);
         SetSemiTrans(prim, 1);
-        prim->x0 = screen.vx;
-        prim->y0 = screen.vy;
+        setXY0(prim, screen.vx, screen.vy);
         prim->x1 = screen2.vx;
         prim->y1 = screen2.vy;
         if (shade < 0) {

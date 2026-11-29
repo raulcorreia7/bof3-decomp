@@ -11,8 +11,8 @@ extern s32 D_1F800004;
 extern s32 D_1F800008;
 
 /* The spark trail angle word; the trail reads its radius and depth words before it. */
-extern s32                      D_1F80000C;
-extern BMagicEffectStepRoutines D_801EEC04;
-extern Callback                 D_801F08B8[];
+extern s32           D_1F80000C;
+extern StepRoutines6 D_801EEC04;
+extern Callback      D_801F08B8[];
 
 #endif

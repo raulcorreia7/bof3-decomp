@@ -1,0 +1,548 @@
+/* boss055: one source file; the bytes show no boundary inside this image. */
+#include "boss055_16.h"
+
+MATCH void func_800C1864(void) {
+    SYS_DISPATCH_TASK(D_800C356C, 1, g_Self);
+}
+
+MATCH void func_800C18A8(void) {
+    EnemyBattler* enemy;
+
+    enemy           = g_BattleCurrentEnemy;
+    g_Battle.unk_DE = 0;
+    EnemyBattler_SetScript(enemy, D_800C34F0, (EnemyScriptCallback)func_800C22F0, D_800C34FC);
+    enemy->unk_29 = 6;
+    enemy->turn.action_flags.value |= BATTLER_ACTION_OWN_MODE;
+    Battle_RequestEnemyScript(0);
+    func_800C238C(0, 6);
+    func_800C238C(1, 6);
+    func_800C238C(2, 6);
+    func_80196CF0(g_Self, D_800C352C);
+    SELF(PartyMember)->header.mode = 2;
+    Script_AnimStepLoop();
+}
+
+MATCH void func_800C1960(void) {
+    SYS_DISPATCH_TASK(D_800C359C, 2, g_Self);
+}
+
+MATCH void func_800C19A4(void) {
+    SELF(PartyMember)->param.unk_0B = 1;
+    g_Battle.unk_DE                 = 0;
+    Battle_RequestEnemyScript(0);
+    func_801E30F8();
+    SELF(PartyMember)->header.step++;
+}
+
+MATCH void func_800C19FC(void) {
+    SELF(PartyMember)->param.unk_0B = 0;
+    func_801E30F8();
+    SELF(PartyMember)->header.mode++;
+    SELF(PartyMember)->header.step = 0;
+}
+
+MATCH void func_800C1A48(void) {
+    SYS_DISPATCH_TASK(D_800C35A4, 2, g_Self);
+}
+
+MATCH void func_800C1A8C(void) {
+    u8 type;
+
+    func_800C2340(4, 2, 2);
+    type                      = g_BattleCurrentEnemy->type;
+    SELF(PartyMember)->unk_09 = MEM_PTR(u8, 0x800E40CEu)[type * 0x88u];
+    SELF(PartyMember)->header.step += 1;
+}
+
+MATCH void func_800C1B08(void) {
+    u8 timer;
+
+    timer                     = SELF(PartyMember)->unk_09 - 1;
+    SELF(PartyMember)->unk_09 = timer;
+    if (timer == 0) {
+        Battle_PlayEnemySE(*g_BattleCurrentEnemy->unk_E8);
+    }
+    SELF(PartyMember)->param.unk_0B = 0;
+}
+
+MATCH void func_800C1B6C(void) {
+    SYS_DISPATCH_TASK(D_800C35AC, 2, g_Self);
+}
+
+MATCH void func_800C1BB0(void) {
+    Battle_MarkDamaged(g_Battle.target_selector);
+    SELF(PartyMember)->header.step++;
+}
+
+#include "overlays/boss/shared/Boss_RaiseEffectPlaying.h"
+
+MATCH void func_800C1C40(void) {
+    SYS_DISPATCH_TASK(D_800C35B4, 2, g_Self);
+}
+
+MATCH void func_800C1C84(void) {
+    if (g_Battle.action_type != BATTLE_ACTION_ABILITY || (g_Abilities[g_Battle.action_id].targeting_flags & ABILITY_TARGET_FLAG_NO_HIT_REACT)) {
+        func_800C2340(5, 4, 4);
+    }
+    SELF(PartyMember)->header.step = 1;
+}
+
+MATCH void func_800C1CFC(void) {
+    EnemyBattler* work;
+
+    Script_AnimStepOnce();
+    Battle_DefeatEnemy();
+    GFX_PaletteFreeSlotOwner(g_Self);
+    work = g_BattleCurrentEnemy;
+    work->turn.damage_flags.value |= BATTLER_DAMAGE_SKIP_ACTION_STEP;
+    SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
+    ACTOR_SET_MODE(2);
+    SELF(PartyMember)->header.step = 0;
+    SELF(PartyMember)->unk_03      = 0;
+}
+
+MATCH void func_800C1D8C(void) {
+    SYS_DISPATCH_TASK(D_800C35CC, 2, g_Self);
+}
+
+MATCH u8 func_800C1DD0(void) {
+    if (!EMI_IsReady()) {
+        return 4;
+    }
+    if (g_BattleCurrentEnemy->turn.command.type == BATTLE_COMMAND_ABILITY) {
+        if (BATTLE_IS_SCRIPTED()) {
+            if (func_801DDF50((g_BattleCurrentEnemy->unk_F0 + 0x20) & BYTE_MASK, D_801463CD) != 0) {
+                g_Battle.unk_DE = 0;
+            } else {
+                SELF(PartyMember)->unk_09 = 0x1E;
+            }
+        }
+    } else {
+        SELF(PartyMember)->unk_09 = 0;
+    }
+    if (!(D_801CA71C[g_Battle.action_id].mask & 0x800)) {
+        SELF(PartyMember)->unk_09 = ENCOUNTER_ENEMIES[g_BattleCurrentEnemy->type].unk_84[3];
+        switch (g_Battle.action_id) {
+            case ABILITY_SANCTUARY:
+                func_800C2340(5, 4, 7);
+                Battle_RequestEnemyScript(10);
+                break;
+            case ABILITY_HOLOCAUST:
+                func_800C2340(6, 4, 6);
+                Battle_RequestEnemyScript(10);
+                break;
+            case ABILITY_VENOM:
+                func_800C2340(3, 4, 5);
+                Battle_RequestEnemyScript(6);
+                break;
+            default:
+                func_800C2340(3, 4, 3);
+                Battle_RequestEnemyScript(10);
+                break;
+        }
+        SELF(PartyMember)->header.step++;
+    } else {
+        SELF(PartyMember)->header.mode++;
+    }
+    func_801E3160();
+}
+
+MATCH void func_800C1FBC(void) {
+    u8 count;
+
+    SELF(PartyMember)->param.unk_0B = 0;
+    count                           = SELF(PartyMember)->unk_09;
+    if (count == 0) {
+        if ((g_Battle.unk_DE == 3) || (g_Battle.unk_DE == 5)) {
+            SND_SEPlay(0x602U);
+        }
+        SELF(PartyMember)->header.step += 1;
+    } else {
+        SELF(PartyMember)->unk_09 = count - 1;
+    }
+    func_801E3160();
+}
+
+MATCH void func_800C204C(void) {
+    u8 result;
+
+    result = func_801E3160();
+    if (result != 0u) {
+        SELF(EnemyBattler)->header.mode++;
+        SELF(EnemyBattler)->header.step = 0u;
+    }
+}
+
+MATCH void func_800C20A4(void) {
+    D_800C35D8[SELF(PartyMember)->header.step]();
+    if (SELF(PartyMember)->header.mode == 8 && SELF(PartyMember)->header.step < 3) {
+        func_800C227C();
+    }
+}
+
+MATCH void func_800C2120(void) {
+    func_801E3160();
+    SELF(PartyMember)->header.step++;
+}
+
+MATCH void func_800C2158(void) {
+    u16* state;
+
+    func_801E3160();
+    if (g_BattleCurrentEnemy->turn.command.type == BATTLE_COMMAND_ABILITY) {
+        g_BattleCurrentEnemy->ap -= D_801463C8;
+    }
+    state = &g_Battle.flags;
+    *state |= 0x800;
+    g_BattleCurrentEnemy->turn.command.type = 0;
+    SELF(PartyMember)->header.step += 1;
+}
+
+MATCH void func_800C21E4(void) {
+    if ((D_801CA71C[g_Battle.action_id].mask & 0x800) == 0) {
+        func_801E3160();
+    }
+}
+
+MATCH void func_800C2234(void) {
+    SELF(PartyMember)->param.unk_0B = 0;
+}
+
+MATCH void func_800C2244(void) {
+    func_801E567C();
+    ACTOR_SET_MODE(2);
+    SELF(PartyMember)->header.step = 0;
+}
+
+MATCH void func_800C227C(void) {
+    if (g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) {
+        if (LOHU(g_Battle.action_id) == ABILITY_HOLOCAUST) {
+            SELF(PartyMember)->param.unk_0B = 1;
+            g_Battle.unk_DE                 = 8;
+            SELF(PartyMember)->header.step  = 3;
+            return;
+        }
+        func_801E567C();
+    }
+}
+
+MATCH void func_800C22F0(u8 index) {
+    D_800C35EC[index]();
+}
+
+MATCH void func_800C2328(void) {
+}
+
+MATCH void func_800C2330(void) {
+}
+
+MATCH void func_800C2338(void) {
+}
+
+MATCH void func_800C2340(u8 arg0, u8 index, u8 value) {
+    func_800C238C(arg0, index);
+    SELF(PartyMember)->param.unk_0B = 1;
+    g_Battle.unk_DE                 = value;
+}
+
+MATCH void func_800C238C(u8 mode, u8 index) {
+    u32    effect_slot;
+    Cpy16* src;
+    Cpy16* dst;
+    /* FAKE: retail's loop limit uses t1. */
+    FAKE_REG(Cpy16*, end, "t1");
+
+    effect_slot = Battle_AllocEffect(3, 5);
+    dst         = (Cpy16*)&g_BattleEffects[effect_slot & BYTE_MASK];
+    src         = (Cpy16*)g_BattleEnemyBattlers;
+    end         = src + 7;
+    do {
+        *dst = *src;
+        src += 1;
+        dst += 1;
+    } while (src != end);
+    /* FAKE: the final word completes the 0x74-byte record copy. */
+    COPY_TAIL_WORD(dst, src);
+    g_BattleEffects[effect_slot & BYTE_MASK].unk_06       = 3;
+    g_BattleEffects[effect_slot & BYTE_MASK].effect_type  = 5;
+    g_BattleEffects[effect_slot & BYTE_MASK].header.mode  = mode;
+    g_BattleEffects[effect_slot & BYTE_MASK].header.step  = 0;
+    g_BattleEffects[effect_slot & BYTE_MASK].arg.unk_09   = 0;
+    g_BattleEffects[effect_slot & BYTE_MASK].target.enemy = g_BattleEnemyBattlers;
+    g_BattleEffects[effect_slot & BYTE_MASK].unk_29       = index;
+}
+
+#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+
+MATCH u8 Boss_RunBattleEvent(u32 mode) {
+    return 0;
+}
+
+MATCH void Boss_ChooseBattleEnding(void) {
+    if (g_Battle.outcome.result & BATTLE_RESULT_VICTORY) {
+        BOSS_SEND_PARTY_TO_ENDING_POSE(0)
+        BOSS_SEND_PARTY_TO_ENDING_POSE(1)
+        BOSS_SEND_PARTY_TO_ENDING_POSE(2)
+        g_ScenarioState.step = 15;
+        Battle_EndToArea();
+        g_SndBGMId = 0xFF;
+        return;
+    }
+    Battle_EndDefeat();
+}
+
+MATCH void Boss_EndBattle(void) {
+    Battle_ShowActorEntry(0);
+}
+
+MATCH void func_800C26D4(void) {
+    g_BattleCurrentEnemy = g_BattleEnemyBattlers;
+    D_800C35F8[SELF(PartyMember)->header.mode]();
+}
+
+MATCH void func_800C2728(void) {
+    Callback steps[2] = {func_800C2780, func_800C27E8};
+
+    steps[SELF(PartyMember)->header.step]();
+}
+
+MATCH void func_800C2780(void) {
+    Area_SceneSelectRecord(0x30D);
+    SELF(Actor)->unk_48       = 0;
+    SELF(Actor)->active_flags = 0;
+    SELF(Actor)->pos.z.fixed  = 0;
+    func_800C27E8();
+    SELF(PartyMember)->header.step++;
+}
+
+MATCH void func_800C27E8(void) {
+    Boss055ScriptIds scripts;
+
+    scripts = D_800C1804;
+    if (g_BattleEffectBattler->param.unk_0B != 0) {
+        Script_Select(scripts.byte[g_Battle.unk_DE]);
+    }
+    func_801E30F8();
+    Area_AddActor();
+    Boss_CopyEffectTransform();
+}
+
+MATCH void func_800C2888(void) {
+    Callback steps[2] = {func_800C28E0, func_800C2948};
+
+    steps[SELF(PartyMember)->header.step]();
+}
+
+MATCH void func_800C28E0(void) {
+    Area_SceneSelectRecord(0x30C);
+    SELF(Actor)->unk_48       = 0;
+    SELF(Actor)->active_flags = 0;
+    SELF(Actor)->pos.z.fixed  = 0;
+    func_800C2948();
+    SELF(PartyMember)->header.step++;
+}
+
+MATCH void func_800C2948(void) {
+    Boss055ScriptIds scripts;
+
+    scripts = D_800C1810;
+    if (g_BattleEffectBattler->param.unk_0B != 0) {
+        Script_Select(scripts.byte[g_Battle.unk_DE]);
+    }
+    func_801E30F8();
+    Area_AddActor();
+    Boss_CopyEffectTransform();
+}
+
+MATCH void func_800C29E8(void) {
+    Callback steps[2] = {func_800C2A40, func_800C2AA8};
+
+    steps[SELF(PartyMember)->header.step]();
+}
+
+MATCH void func_800C2A40(void) {
+    Area_SceneSelectRecord(0x30C);
+    SELF(Actor)->unk_48       = 0;
+    SELF(Actor)->active_flags = 0;
+    SELF(Actor)->pos.z.fixed  = 0;
+    func_800C2AA8();
+    SELF(PartyMember)->header.step++;
+}
+
+MATCH void func_800C2AA8(void) {
+    Boss055ScriptIds scripts;
+
+    scripts = D_800C181C;
+    if (g_BattleEffectBattler->param.unk_0B != 0) {
+        Script_Select(scripts.byte[g_Battle.unk_DE]);
+    }
+    func_801E30F8();
+    Area_AddActor();
+    Boss_CopyEffectTransform();
+}
+
+MATCH void func_800C2B48(void) {
+    Callback steps[2] = {func_800C2BA0, func_800C2C78};
+
+    steps[SELF(PartyMember)->header.step]();
+}
+
+MATCH void func_800C2BA0(void) {
+    Boss055ScriptIds scripts;
+
+    scripts = D_800C1828;
+    Area_SceneSelectRecord(0x30D);
+    SELF(PartyMember)->unk_48      = 0;
+    SELF(PartyMember)->unk_24      = 0;
+    SELF(PartyMember)->pos.z.fixed = 0;
+    Script_Select(scripts.byte[g_Battle.unk_DE]);
+    Battle_IsEnemyBlockedOnce();
+    Area_AddActor();
+    Boss_CopyEffectTransform();
+    SELF(PartyMember)->header.step++;
+}
+
+MATCH void func_800C2C78(void) {
+    func_801E30F8();
+    if (g_BattleEffectBattler->header.mode == 2) {
+        Effect_Reset();
+    } else {
+        Area_AddActor();
+        Boss_CopyEffectTransform();
+    }
+}
+
+MATCH void func_800C2CD4(void) {
+    Callback steps[2] = {func_800C2D2C, func_800C2E04};
+
+    steps[SELF(PartyMember)->header.step]();
+}
+
+MATCH void func_800C2D2C(void) {
+    Boss055ScriptIds scripts;
+
+    scripts = D_800C1834;
+    Area_SceneSelectRecord(0x318);
+    SELF(PartyMember)->unk_48      = 0;
+    SELF(PartyMember)->unk_24      = 0;
+    SELF(PartyMember)->pos.z.fixed = 0;
+    Script_Select(scripts.byte[g_Battle.unk_DE]);
+    Battle_IsEnemyBlockedOnce();
+    Area_AddActor();
+    Boss_CopyEffectTransform();
+    SELF(PartyMember)->header.step++;
+}
+
+MATCH void func_800C2E04(void) {
+    if (func_801E3160() & BYTE_MASK) {
+        g_BattleEffectBattler->header.mode += 1;
+        g_BattleEffectBattler->header.step = 0;
+        Effect_Reset();
+        return;
+    }
+    Area_AddActor();
+    Boss_CopyEffectTransform();
+}
+
+MATCH void func_800C2E74(void) {
+    Callback steps[2] = {func_800C2ECC, func_800C2FA4};
+
+    steps[SELF(PartyMember)->header.step]();
+}
+
+MATCH void func_800C2ECC(void) {
+    Boss055ScriptIds scripts;
+
+    scripts = D_800C1840;
+    Area_SceneSelectRecord(0x318);
+    SELF(PartyMember)->unk_48      = 0;
+    SELF(PartyMember)->unk_24      = 0;
+    SELF(PartyMember)->pos.z.fixed = 0;
+    Script_Select(scripts.byte[g_Battle.unk_DE]);
+    Battle_IsEnemyBlocked();
+    Area_AddActor();
+    Boss_CopyEffectTransform();
+    SELF(PartyMember)->header.step++;
+}
+
+MATCH void func_800C2FA4(void) {
+    if (g_BattleEffectBattler->header.mode == 2) {
+        Effect_Reset();
+    } else {
+        func_801E30F8();
+        Area_AddActor();
+        Boss_CopyEffectTransform();
+    }
+}
+
+MATCH void func_800C2FFC(void) {
+    Callback steps[3];
+
+    memcpy(steps, D_800C184C, sizeof(steps));
+    steps[SELF(PartyMember)->header.step]();
+}
+
+MATCH void func_800C305C(void) {
+    Boss055ScriptIds scripts;
+
+    scripts = D_800C1858;
+    Area_SceneSelectRecord(0x318);
+    SELF(PartyMember)->unk_48      = 0;
+    SELF(PartyMember)->unk_24      = 0;
+    SELF(PartyMember)->pos.z.fixed = 0;
+    Script_Select(scripts.byte[g_Battle.unk_DE]);
+    Battle_IsEnemyBlocked();
+    Area_AddActor();
+    Boss_CopyEffectTransform();
+    SELF(PartyMember)->header.step++;
+}
+
+MATCH void func_800C3134(void) {
+    Boss055ScriptIds scripts;
+
+    scripts = D_800C1858;
+    if (g_BattleEffectBattler->param.unk_0B != 0) {
+        Script_Select(scripts.byte[g_Battle.unk_DE]);
+        SELF(PartyMember)->header.step++;
+    }
+    func_801E30F8();
+    Area_AddActor();
+    Boss_CopyEffectTransform();
+}
+
+MATCH void func_800C31F0(void) {
+    if (func_801E3160() & BYTE_MASK) {
+        g_BattleEffectBattler->header.step += 1;
+        Effect_Reset();
+        return;
+    }
+    Area_AddActor();
+    Boss_CopyEffectTransform();
+}
+
+#include "shared/Area_RoundSpriteCoordinate.h"
+
+MATCH void func_800C3284(void) {
+    SELF(PartyMember)->header.flags   = g_BattleEffectBattler->header.flags;
+    SELF(PartyMember)->unk_48         = g_BattleEffectBattler->unk_48;
+    SELF(PartyMember)->scale.x        = g_BattleEffectBattler->scale.x;
+    SELF(PartyMember)->scale.y        = g_BattleEffectBattler->scale.y;
+    SELF(PartyMember)->unk_27         = g_BattleEffectBattler->unk_27;
+    SELF(PartyMember)->unk_28         = g_BattleEffectBattler->unk_28;
+    SELF(PartyMember)->unk_2A         = g_BattleEffectBattler->unk_2A;
+    SELF(PartyMember)->screen_x.value = g_BattleEffectBattler->screen_x.value;
+    SELF(PartyMember)->screen_y.value = g_BattleEffectBattler->screen_y.value;
+    SELF(PartyMember)->depth          = g_BattleEffectBattler->depth;
+    SELF(PartyMember)->unk_5C         = g_BattleEffectBattler->unk_5C;
+    SELF(PartyMember)->unk_5D         = g_BattleEffectBattler->unk_5D;
+    SELF(PartyMember)->unk_5E         = g_BattleEffectBattler->unk_5E;
+    SELF(PartyMember)->unk_5F         = g_BattleEffectBattler->unk_5F;
+
+    if (SELF(PartyMember)->unk_48 != 0) {
+        SELF(PartyMember)->screen_x.value += Area_RoundSpriteCoordinate(D_800C34D4[SELF(PartyMember)->header.mode].vx * SELF(PartyMember)->scale.x, SELF(PartyMember)->scale.x);
+        SELF(PartyMember)->screen_y.value += Area_RoundSpriteCoordinate(D_800C34D4[SELF(PartyMember)->header.mode].vy * SELF(PartyMember)->scale.y, SELF(PartyMember)->scale.y);
+    } else {
+        SELF(PartyMember)->screen_x.value += Area_RoundSpriteCoordinate(TO_COORD(D_800C34D4[SELF(PartyMember)->header.mode].vx), TO_COORD(1));
+        SELF(PartyMember)->screen_y.value += Area_RoundSpriteCoordinate(TO_COORD(D_800C34D4[SELF(PartyMember)->header.mode].vy), TO_COORD(1));
+    }
+}

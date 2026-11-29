@@ -1,0 +1,281 @@
+/* boss034: one source file; the bytes show no boundary inside this image. */
+#include "boss034_16.h"
+
+MATCH void func_800C181C(void) {
+    SYS_DISPATCH_TASK(D_800C26CC, 1, g_Self);
+}
+
+MATCH void func_800C1860(void) {
+    Boss_StartEnemyScript(D_800C26B8, func_800C1D60, D_800C26C4);
+}
+
+MATCH void func_800C18B8(void) {
+    SYS_DISPATCH_TASK(D_800C26FC, 2, g_Self);
+}
+
+MATCH void func_800C18FC(void) {
+    SYS_DISPATCH_TASK(D_800C2714, 3, g_Self);
+}
+
+MATCH void func_800C1940(void) {
+    if (Script_AnimStepLoop() != 0) {
+        SELF(PartyMember)->unk_09 = 64;
+        SELF(PartyMember)->timer  = 32;
+        SELF(PartyMember)->unk_03 = 1;
+    }
+}
+
+MATCH void func_800C199C(void) {
+    u8* flags;
+    u8  timer;
+
+    timer = SELF(PartyMember)->unk_09;
+    if (timer == SELF(PartyMember)->timer) {
+        flags = &g_Battle.boss_flags;
+        if (!(*flags & 0x4)) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 1));
+            *flags |= 4;
+        }
+        func_801D9DBC(0, 0, 11, 65535, 1);
+        SELF(PartyMember)->timer = SELF(PartyMember)->timer >> 1;
+    } else {
+        SELF(PartyMember)->unk_09 = timer - 1;
+    }
+    if (SELF(PartyMember)->unk_09 == 0) {
+        SELF(PartyMember)->unk_03 += 1;
+    }
+}
+
+MATCH void func_800C1A78(void) {
+    Script_AnimStepOnce();
+    GFX_ClearRect(832, 256, 192, 256);
+    SELF(PartyMember)->unk_18                = SELF(PartyMember)->screen_x.signed_value;
+    SELF(PartyMember)->unk_1C                = SELF(PartyMember)->screen_y.signed_value;
+    SELF(PartyMember)->unk_0C                = 190;
+    SELF(PartyMember)->unk_10                = 104;
+    SELF(PartyMember)->screen_x.signed_value = 100;
+    SELF(PartyMember)->unk_20                = 0;
+    SELF(PartyMember)->screen_y.signed_value = 80;
+    SELF(PartyMember)->timer                 = 1;
+    SELF(PartyMember)->unk_24 |= 0x88;
+    SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 2));
+    func_800C23D4(SELF(PartyMember)->unk_09);
+    SELF(PartyMember)->unk_03++;
+}
+
+MATCH void func_800C1B40(void) {
+    SELF(PartyMember)->unk_20 += SELF(PartyMember)->timer;
+    if (SELF(PartyMember)->unk_0C > 40) {
+        SELF(PartyMember)->unk_0C--;
+        if (g_FrameCount & 1) {
+            SELF(PartyMember)->unk_1C++;
+        }
+    }
+    if (SELF(PartyMember)->unk_10 > 40) {
+        SELF(PartyMember)->unk_10 -= 1;
+    }
+    func_800C23D4((u16)SELF(PartyMember)->unk_20);
+    if (g_FrameCount & 7) {
+        SELF(PartyMember)->timer++;
+    }
+    if (SELF(PartyMember)->timer >= 64) {
+        SELF(PartyMember)->unk_03++;
+    }
+}
+
+MATCH void func_800C1C44(void) {
+    Area_SceneSelectRecord(0x1C1);
+    SELF(PartyMember)->unk_2A = 1;
+    Script_Select(8U);
+    SELF(PartyMember)->unk_24 &= 0x77;
+    Script_AnimStepLoop();
+    EMI_ArchiveLoad(EMI_SLOT_BATL_RET);
+    SELF(PartyMember)->unk_03 += 1;
+}
+
+MATCH void func_800C1CBC(void) {
+    Script_AnimStepLoop();
+    if (EMI_IsReady() != 0) {
+        Battle_DefeatEnemy();
+        SELF(PartyMember)->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
+        SELF(PartyMember)->header.mode = 6;
+        SELF(PartyMember)->header.step = 4;
+        SELF(PartyMember)->unk_03      = 6;
+    }
+}
+
+MATCH void func_800C1D40(void) {
+    Script_AnimStepLoop();
+}
+
+MATCH void func_800C1D60(s32 mode) {
+    D_800C2730[(u8)mode]();
+}
+
+MATCH void func_800C1D98(void) {
+}
+
+MATCH void func_800C1DA0(void) {
+}
+
+MATCH void func_800C1DA8(void) {
+}
+
+MATCH void func_800C1DB0(void) {
+    SYS_DISPATCH_TASK(D_800C273C, 1, g_Self);
+}
+
+MATCH void func_800C1DF4(void) {
+    Boss_StartEnemyScriptAction(D_800C26B8, func_800C1E58, D_800C26C4);
+}
+
+MATCH void func_800C1E58(s32 mode) {
+    D_800C276C[(u8)mode]();
+}
+
+MATCH void func_800C1E90(void) {
+}
+
+MATCH void func_800C1E98(void) {
+}
+
+MATCH void func_800C1EA0(void) {
+}
+
+MATCH void func_800C1EA8(void) {
+    u8 i;
+
+    for (i = 0; i < 3; i++) {
+        if (g_Game.members[i].unk_13A[2] == D_80181B14) {
+            D_800C2778 = i;
+        }
+    }
+    g_Battle.choose_ending_hook = func_800C20A8;
+    g_Battle.end_hook           = func_800C22D0;
+    g_Battle.boss_event_hook    = func_800C1F30;
+}
+
+MATCH u8 func_800C1F30(u32 mode) {
+    switch (mode & BYTE_MASK) {
+        case BOSS_EVENT_RESTART_BEGIN:
+        case BOSS_EVENT_TURN_END:
+        case BOSS_EVENT_TICK:
+        case BOSS_EVENT_EFFECTS_LOADED:
+            break;
+        case BOSS_EVENT_ACTION_START:
+            if (!(g_Battle.boss_flags & BOSS034_FLAG_WERETIGER_GRANTED) && (g_Battle.boss_flags & BOSS034_FLAG_FIRST_TURN_INSERTED) && (g_Battle.active_battler == D_800C2778)) {
+                g_Battle.action_type     = BATTLE_ACTION_ABILITY;
+                g_Battle.action->type    = BATTLE_ACTION_ABILITY;
+                g_Battle.action->unk_02  = ABILITY_WERETIGER;
+                g_Battle.action_id       = ABILITY_WERETIGER;
+                g_Battle.target_selector = D_800C2778;
+                g_Battle.boss_flags |= BOSS034_FLAG_WERETIGER_GRANTED;
+                Char_AbilityAdd(ABILITY_WERETIGER, CHAR_ID_REI, 0, 0);
+                Char_AbilityAdd(ABILITY_WERETIGER, D_800C2778, 0, 1);
+            }
+            break;
+        case BOSS_EVENT_RESTART_END:
+            if (!(g_Battle.flags & BATTLE_STATE_RELOAD_PARTY) && !(g_Battle.boss_flags & BOSS034_FLAG_FIRST_TURN_INSERTED) && !(g_Game.members[D_800C2778].chr.status & STATUS_LOW_HP)) {
+                g_Battle.boss_flags |= BOSS034_FLAG_FIRST_TURN_INSERTED;
+                Battle_InsertTurnFirst(D_800C2778);
+            }
+            break;
+    }
+    return 0;
+}
+
+MATCH void func_800C20A8(void) {
+    s8* ending;
+
+    if (g_Battle.outcome.result & BATTLE_RESULT_VICTORY) {
+        BOSS_SEND_PARTY_TO_ENDING_POSE(0)
+        BOSS_SEND_PARTY_TO_ENDING_POSE(1)
+        BOSS_SEND_PARTY_TO_ENDING_POSE(2)
+        if (!(g_Battle.boss_flags & BOSS034_FLAG_WERETIGER_GRANTED)) {
+            Char_AbilityAdd(ABILITY_WERETIGER, CHAR_ID_REI, 0, 0);
+            Char_AbilityAdd(ABILITY_WERETIGER, D_800C2778, 0, 1);
+        }
+        g_BattleResult |= BATTLE_RESULT_NO_BGM;
+        Battle_EndVictory();
+        ending = &g_ScenarioState.step;
+        *ending += 1;
+        return;
+    }
+    Battle_EndDefeat();
+}
+
+MATCH void func_800C22D0(void) {
+    Battle_ShowActorEntry(0);
+    SELF_SET(func_800AC754(0));
+    Area_SceneSelectRecord(0x1C1);
+    Script_Select(8);
+    SELF(PartyMember)->unk_2A = 1;
+    SELF(PartyMember)->unk_58 = g_BattleEnemyBattlers[0].unk_58;
+    SELF(PartyMember)->unk_5A = g_BattleEnemyBattlers[0].unk_5A;
+}
+
+#include "overlays/boss/shared/Boss_InstallBattleHooks.h"
+
+MATCH u8 Boss_RunBattleEvent(u32 mode) {
+    return 0;
+}
+
+#include "overlays/boss/shared/Boss_ChooseBattleEnding.h"
+
+MATCH void Boss_EndBattle(void) {
+}
+
+#include "gfx/prim.h"
+
+MATCH void func_800C23D4(s32 angle) {
+    SVECTOR   vec;
+    VECTOR    out;
+    MATRIX    matrix;
+    long      flag;
+    POLY_FT4* poly;
+    s32       lift;
+
+    GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_HALF, 832, 256));
+
+    PushMatrix();
+    lift = 40;
+    setVector(&vec, 0, 0, (u16)angle * 16);
+    RotMatrixYXZ(&vec, &matrix);
+    SetRotMatrix(&matrix);
+
+    setVector(&out, 0, 0, 0);
+    TransMatrix(&matrix, &out);
+    SetTransMatrix(&matrix);
+
+    poly        = (POLY_FT4*)g_GfxPrimCursor;
+    poly->tpage = GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_HALF, 832, 256);
+    setRGB0(poly, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+
+    vec.vx = -(SELF(PartyMember)->unk_0C / 2);
+    vec.vy = -(SELF(PartyMember)->unk_10 / 2);
+    RotTrans(&vec, &out, &flag);
+    setXY0(poly, SELF(PartyMember)->unk_18 + out.vx, SELF(PartyMember)->unk_1C + (out.vy - lift));
+
+    vec.vx = SELF(PartyMember)->unk_0C / 2;
+    vec.vy = -(SELF(PartyMember)->unk_10 / 2);
+    RotTrans(&vec, &out, &flag);
+    poly->x1 = SELF(PartyMember)->unk_18 + out.vx;
+    poly->y1 = SELF(PartyMember)->unk_1C + (out.vy - lift);
+
+    vec.vx = -(SELF(PartyMember)->unk_0C / 2);
+    vec.vy = SELF(PartyMember)->unk_10 / 2;
+    RotTrans(&vec, &out, &flag);
+    poly->x2 = SELF(PartyMember)->unk_18 + out.vx;
+    poly->y2 = SELF(PartyMember)->unk_1C + (out.vy - lift);
+
+    vec.vx = SELF(PartyMember)->unk_0C / 2;
+    vec.vy = SELF(PartyMember)->unk_10 / 2;
+    RotTrans(&vec, &out, &flag);
+    poly->x3 = SELF(PartyMember)->unk_18 + out.vx;
+    poly->y3 = SELF(PartyMember)->unk_1C + (out.vy - lift);
+
+    setUV4(poly, 0, 0, 191, 0, 0, 104, 191, 104);
+    SetPolyFT4(poly);
+    GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
+    PopMatrix();
+}

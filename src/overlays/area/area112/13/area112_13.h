@@ -33,6 +33,8 @@ typedef union AreaMapBundleBytes {
     u8            bytes[AREA_MAP_BUNDLE_SIZE];
 } AreaMapBundleBytes;
 
+ASSERT_SIZE(AreaMapBundleBytes, 0x30);
+
 /* The scene flag id of each cell the step handles, by cell column. */
 extern u8  D_801F420C[];
 /* The ground height of each cell, by cell column. */

@@ -59,7 +59,7 @@ MATCH s32 func_801EEF3C(void) {
 }
 
 MATCH void func_801EEF80(void) {
-    Magic161StepRoutines handlers;
+    StepRoutines5 handlers;
 
     handlers = D_801EEC10;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

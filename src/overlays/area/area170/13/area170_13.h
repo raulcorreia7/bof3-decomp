@@ -14,7 +14,6 @@
 /* The map bundle's height and grid offset, and the cell table after it. */
 extern u8   D_80104001;
 extern u16  D_80104002;
-extern u8   D_8010402C[];
 extern void func_801F3994(void);
 
 /* The scratchpad cell holding this mode's work pointer. */

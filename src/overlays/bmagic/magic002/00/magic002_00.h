@@ -11,6 +11,8 @@ typedef struct BattleEffectWordColumn {
     u8  pad[BATTLE_EFFECT_STRIDE - sizeof(s32)];
 } BattleEffectWordColumn;
 
+ASSERT_SIZE(BattleEffectWordColumn, 0x78);
+
 extern BattleEffectWordColumn D_801EC344[];
 extern BattleEffectWordColumn D_801EC350[];
 
@@ -19,6 +21,8 @@ typedef struct BattleEffectHalfColumn {
     u16 value;
     u8  pad[BATTLE_EFFECT_STRIDE - sizeof(u16)];
 } BattleEffectHalfColumn;
+
+ASSERT_SIZE(BattleEffectHalfColumn, 0x78);
 
 extern BattleEffect* D_801EC2E0;
 

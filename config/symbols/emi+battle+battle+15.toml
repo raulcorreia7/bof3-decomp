@@ -82,24 +82,24 @@ Battle_DealNoDamage = { addr = 0x8009DA94, type = "func", source = "Marks the da
 Battle_ApplyAbilityDamage = { addr = 0x8009DCC8, type = "func", source = "reads the ability row and stores the computed hp_change into g_Battle.target_record" }
 Battle_CurePoison = { addr = 0x8009DD20, type = "func", source = "Cures STATUS_POISONED on the action target and marks the damage applied." }
 Battle_ApplyHeal = { addr = 0x8009DE18, type = "func", source = "Stores Battle_CalcHeal as the action target's hp change. The Heal ability's handler calls it and it is entry 7 of the action handler table." }
-Battle_Heal20Hp = { addr = 0x8009DE50, type = "func", source = "Sets the action target's hp change to -20, a heal of 20." }
-Battle_Heal40Hp = { addr = 0x8009DE64, type = "func", source = "Sets the action target's hp change to -40, a heal of 40." }
-Battle_Heal100Hp = { addr = 0x8009DE78, type = "func", source = "Sets the action target's hp change to -100, a heal of 100." }
-Battle_HealFullHp = { addr = 0x8009DE8C, type = "func", source = "Sets the action target's hp change to its negated max HP." }
+Battle_Heal20HP = { addr = 0x8009DE50, type = "func", source = "Sets the action target's hp change to -20, a heal of 20." }
+Battle_Heal40HP = { addr = 0x8009DE64, type = "func", source = "Sets the action target's hp change to -40, a heal of 40." }
+Battle_Heal100HP = { addr = 0x8009DE78, type = "func", source = "Sets the action target's hp change to -100, a heal of 100." }
+Battle_HealFullHP = { addr = 0x8009DE8C, type = "func", source = "Sets the action target's hp change to its negated max HP." }
 Battle_CureStatusChance = { addr = 0x8009DF70, type = "func", source = "The Croc Tear and Vinegar effect: heals 5 and on a roll under 0x27 cures the blind, confused and sleeping mask; the retail description reads Chance of restoring status." }
 Battle_CurePoison_8009DFBC = { addr = 0x8009DFBC, type = "func", source = "same body as emi/battle/battle/15@0x8009DD20 Battle_CurePoison" }
 Battle_CureBlindness = { addr = 0x8009DFEC, type = "func", source = "Cures STATUS_BLIND on the action target and marks the damage applied." }
 Battle_CurePetrification = { addr = 0x8009E01C, type = "func", source = "THE MOCHI effect: cures status 0x100; the retail description reads Cures petrification." }
 Battle_CureAilments = { addr = 0x8009E04C, type = "func", source = "Cures the ailment status mask on the action target and marks the damage applied." }
-Battle_ReviveOneHp = { addr = 0x8009E07C, type = "func", source = "Revives a KO action target with 1 HP and counts it among the living." }
-Battle_Heal20Ap = { addr = 0x8009E200, type = "func", source = "Sets the action target's ap change to -0x14." }
-Battle_Heal100Ap = { addr = 0x8009E224, type = "func", source = "Sets the action target's ap change to -0x64." }
-Battle_DrainHp = { addr = 0x8009E248, type = "func", source = "Takes a fifth of the target's HP and gives it to the active battler." }
-Battle_DrainAp = { addr = 0x8009E500, type = "func", source = "Takes a fifth of the target's AP and gives it to the active battler." }
+Battle_ReviveOneHP = { addr = 0x8009E07C, type = "func", source = "Revives a KO action target with 1 HP and counts it among the living." }
+Battle_Heal20AP = { addr = 0x8009E200, type = "func", source = "Sets the action target's ap change to -0x14." }
+Battle_Heal100AP = { addr = 0x8009E224, type = "func", source = "Sets the action target's ap change to -0x64." }
+Battle_DrainHP = { addr = 0x8009E248, type = "func", source = "Takes a fifth of the target's HP and gives it to the active battler." }
+Battle_DrainAP = { addr = 0x8009E500, type = "func", source = "Takes a fifth of the target's AP and gives it to the active battler." }
 Battle_InflictSleep = { addr = 0x8009E804, type = "func", source = "Adds STATUS_SLEEPING to the battle action target through Battle_InflictStatus." }
 Battle_InflictConfusion = { addr = 0x8009E824, type = "func", source = "Adds STATUS_CONFUSED to the battle action target through Battle_InflictStatus." }
-Battle_ReviveQuarterHp = { addr = 0x8009E844, type = "func", source = "Revives a KO party target on a random roll with a quarter of its max HP." }
-Battle_ReviveFullHp = { addr = 0x8009E98C, type = "func", source = "Revives a KO party target with a 10000 point heal." }
+Battle_ReviveQuarterHP = { addr = 0x8009E844, type = "func", source = "Revives a KO party target on a random roll with a quarter of its max HP." }
+Battle_ReviveFullHP = { addr = 0x8009E98C, type = "func", source = "Revives a KO party target with a 10000 point heal." }
 Battle_InflictSilence = { addr = 0x8009F258, type = "func", source = "Adds STATUS_SILENCED to the battle action target through Battle_InflictStatus." }
 Battle_CastQuake = { addr = 0x8009F278, type = "func", source = "The Dynamite effect: sets the battle action to the Quake ability and applies its damage; the retail description reads Earthquake attack vs all targets." }
 Battle_CastTyphoon = { addr = 0x8009F2B0, type = "func", source = "The Weather Vane effect: sets the battle action to the Typhoon ability and applies its damage; the retail description reads Wind attack vs all targets." }
@@ -118,19 +118,19 @@ Battle_CastSilence = { addr = 0x8009F5D4, type = "func", source = "The LacquerSt
 Battle_CastJolt = { addr = 0x8009F60C, type = "func", source = "The Thunder Rod use effect: sets the battle action to the Jolt ability and applies its damage; the weapon's description reads Property Electric." }
 Battle_CastSimoon = { addr = 0x8009F67C, type = "func", source = "The Brass Claws use effect: sets the battle action to the Simoon ability and applies its damage." }
 Battle_CastBarrier = { addr = 0x8009F6B4, type = "func", source = "Sets the battle action to the Barrier ability and raises the damage-halved flag through Battle_HalveDamage." }
-Battle_ThirdHpDamage = { addr = 0x8009F7EC, type = "func", source = "Stores Battle_RollHpDamage(3) as the action target's hp change: a third of the attacker's hp, scaled by the random percent and the element resistance." }
-Battle_FullHpDamage = { addr = 0x8009F814, type = "func", source = "Stores Battle_RollHpDamage(1) as the action target's hp change: the attacker's whole hp, scaled by the random percent and the element resistance." }
-Battle_HalfHpDamage = { addr = 0x8009F83C, type = "func", source = "Stores Battle_RollHpDamage(2) as the action target's hp change: half the attacker's hp, scaled by the random percent and the element resistance." }
+Battle_ThirdHPDamage = { addr = 0x8009F7EC, type = "func", source = "Stores Battle_RollHPDamage(3) as the action target's hp change: a third of the attacker's hp, scaled by the random percent and the element resistance." }
+Battle_FullHPDamage = { addr = 0x8009F814, type = "func", source = "Stores Battle_RollHPDamage(1) as the action target's hp change: the attacker's whole hp, scaled by the random percent and the element resistance." }
+Battle_HalfHPDamage = { addr = 0x8009F83C, type = "func", source = "Stores Battle_RollHPDamage(2) as the action target's hp change: half the attacker's hp, scaled by the random percent and the element resistance." }
 Battle_InflictParalysis = { addr = 0x8009F864, type = "func", source = "Adds STATUS_PARALYZED to the battle action target through Battle_InflictStatus." }
 Battle_InflictBlindness = { addr = 0x8009F978, type = "func", source = "Adds STATUS_BLIND to the battle action target through Battle_InflictStatus." }
 Battle_InflictPoison = { addr = 0x8009F998, type = "func", source = "Adds STATUS_POISONED to the battle action target through Battle_InflictStatus." }
-Battle_Heal1Hp = { addr = 0x8009FE70, type = "func", source = "The Jellyfish and Man-o'-War effect: sets the action target's hp change to -1; the retail description reads Restores 1HP." }
-Battle_Heal80Hp = { addr = 0x8009FE84, type = "func", source = "The Bass, Sea Bass and Black Bass effect: sets the action target's hp change to -80; the retail description reads Restores 80HP." }
-Battle_Heal240Hp = { addr = 0x8009FE98, type = "func", source = "The Barandy and Spearfish effect: sets the action target's hp change to -240; the retail description reads Restores 240HP." }
-Battle_Heal5Ap = { addr = 0x8009FEAC, type = "func", source = "The RainbowTrout and Sea Bream effect: sets the action target's ap change to -5; the retail description reads Restores 5AP." }
+Battle_Heal1HP = { addr = 0x8009FE70, type = "func", source = "The Jellyfish and Man-o'-War effect: sets the action target's hp change to -1; the retail description reads Restores 1HP." }
+Battle_Heal80HP = { addr = 0x8009FE84, type = "func", source = "The Bass, Sea Bass and Black Bass effect: sets the action target's hp change to -80; the retail description reads Restores 80HP." }
+Battle_Heal240HP = { addr = 0x8009FE98, type = "func", source = "The Barandy and Spearfish effect: sets the action target's hp change to -240; the retail description reads Restores 240HP." }
+Battle_Heal5AP = { addr = 0x8009FEAC, type = "func", source = "The RainbowTrout and Sea Bream effect: sets the action target's ap change to -5; the retail description reads Restores 5AP." }
 Battle_CastMyollnir = { addr = 0x8009FF7C, type = "func", source = "The Devilfish effect: sets the battle action to the Myollnir ability and applies its damage; the retail description reads Electric attack vs one target." }
 Battle_FullRestore = { addr = 0x8009FFB4, type = "func", source = "The Moon Tears and Whale effect: cures the ailment mask 0xBFC and heals to full; the retail description reads Restores party's HP and status." }
-Battle_Heal5Hp = { addr = 0x8009FFE4, type = "func", source = "The Shaly Seed, Berries and Horseradish effect: sets the action target's hp change to -5; the retail description reads Restores 5HP." }
+Battle_Heal5HP = { addr = 0x8009FFE4, type = "func", source = "The Shaly Seed, Berries and Horseradish effect: sets the action target's hp change to -5; the retail description reads Restores 5HP." }
 Battle_DoubleRewards = { addr = 0x800A07D0, type = "func", source = "The Ivory Dice effect: doubles the target enemy's zenny and exp, each capped at 0xFFFF; the retail description reads Mystery effect if used on enemies." }
 Battle_StopTurns = { addr = 0x800A0920, type = "func", source = "The Hourglass effect: empties the turn order after the user and locks the actions; the retail description reads Stops all but user for 3 turns." }
 Battle_GrantReprisal = { addr = 0x800A1414, type = "func", source = "sets the reprisal damage flag on the active battler" }
@@ -146,7 +146,7 @@ Battle_AddStatClamped = { addr = 0x800A39B4, type = "func", source = "the body s
 Battle_PickAbility = { addr = 0x800A3A10, type = "func", source = "picks an ability for the battler and selection type, using g_Abilities and rand" }
 Battle_MarkDamageApplied = { addr = 0x800A3F28, type = "func", source = "existing bottom-up proposal: ORs BATTLE_STATE_DAMAGE_APPLIED into g_Battle.state and marks the damage row" }
 Battle_InflictStatus = { addr = 0x800A41D8, type = "func", source = "Marks the battle damage applied, then adds the given status mask to the action target through Battle_AddStatus unless the ability picker still holds the action." }
-Battle_RollHpDamage = { addr = 0x800A4294, type = "func", source = "Rolls the damage of the active battler's hp divided by the divisor, scaled by the random percent table D_800B498C and the target's resistance to the action's element; 0 when the target is damage-immune." }
+Battle_RollHPDamage = { addr = 0x800A4294, type = "func", source = "Rolls the damage of the active battler's hp divided by the divisor, scaled by the random percent table D_800B498C and the target's resistance to the action's element; 0 when the target is damage-immune." }
 Battle_LoadDraArchive = { addr = 0x800A4700, type = "func", source = "Loads the BATL_DRA archive when no choice phase is pending and advances ui_state; step 0 of the D_800B4CAC battle UI step table. The archive's job is not proven, so the name keeps the disc label." }
 Battle_EndDraLoad = { addr = 0x800A4744, type = "func", source = "Waits EMI_IsReady for the BATL_DRA stream started by Battle_LoadDraArchive, copies palette rows 0x1A and 0x1B and raises g_GfxPalettePending; step 1 of D_800B4CC8." }
 Battle_OpenMenu = { addr = 0x800A47AC, type = "func", source = "Opens the battle menu." }

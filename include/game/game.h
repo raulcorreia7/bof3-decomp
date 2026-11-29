@@ -219,6 +219,8 @@ typedef struct ActorToss {
     s32 gravity;
 } ActorToss;
 
+ASSERT_SIZE(ActorToss, 0x8);
+
 extern ActorToss s_ActorTossArcs[3];
 extern Callback  D_801C8120[3];
 
@@ -251,7 +253,7 @@ extern Callback           g_ActorBlockModeRoutines[ACTOR_BLOCK_MODE_COUNT];
 extern Callback           D_801C8164[6];
 extern Callback           D_801C817C[4];
 /* D_801C818C */
-extern u8                 s_AreaSeIds[12];
+extern u8                 s_AreaSEIds[12];
 extern Callback           D_801C8198[2];
 extern Callback           D_801C81A0[4];
 extern Callback           D_801C81B0[2];
@@ -265,7 +267,6 @@ extern u16                D_801C8384[28];
 /* D_801C8404 */
 extern u8                 s_EntityRouteIndices[8][4];
 extern u16                g_ActorFacingAngles[8];
-extern u16                D_801C842A[];
 extern Callback           D_801C8434[2];
 extern Callback           D_801C843C[2];
 /* D_801C8444 */
@@ -300,7 +301,6 @@ extern u8                 s_ItemIconIds[12];
 extern u8                 s_RouteStepScratch[32];
 /* D_801CD08C */
 extern s8                 s_EntityPlacementOffsets[32];
-extern s8                 D_801CD08D[];
 /* D_801CD0AC */
 extern Callback           g_PartyLeaderModeRoutines[15];
 extern Callback           D_801CD0E8[3];
@@ -321,7 +321,6 @@ extern Callback           g_PersonalActions[19];
 extern Callback           D_801CD1B0[2];
 /* D_801CD1B8 */
 extern u8                 s_EncounterStepThresholds[16];
-extern u8                 D_801CD1B9[];
 /* D_801CD1C8 */
 extern u8                 s_MenuBattlerTypes[4];
 /* D_801CD1CC */

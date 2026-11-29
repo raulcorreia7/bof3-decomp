@@ -7,7 +7,7 @@
    (magic151), func_801EEC64 (magic001), BMagic_DispatchMode (magic050), BMagic_DispatchMode (magic057), BMagic_DispatchMode (magic064)
 */
 MATCH void BMagic_DispatchMode(void) {
-    MagicModuleStepRoutines handlers;
+    StepRoutines3 handlers;
 
     handlers = D_801EEC00.steps;
     handlers.steps[SELF(PartyMember)->header.mode]();

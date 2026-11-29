@@ -205,7 +205,7 @@ volatile u8 D_801EAF2C[16] = {
 
 /* 0x801EAF3C */
 /* D_801EAF3C */
-volatile u16 g_BattleTurnPriorityMultipliers[6] = {
+u16 g_BattleTurnPriorityMultipliers[6] = {
     0x0064, 0x007D, 0x0096, 0x00C8, 0x00FA, 0x0000,
 };
 
