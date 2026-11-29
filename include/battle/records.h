@@ -995,8 +995,6 @@ extern volatile u32 g_Scripts;
 /* D_80145A00 */
 extern u8           g_GfxTransferCount;
 extern s32          D_80145A04;
-extern u16          D_8014622A;
-extern u8           D_80146232;
 extern s16          D_801462AA;
 /* FAKE: g_Battle.selection as a global of its own; the sites that use it match only with a separate symbol. */
 extern u8           g_BattleSelection;
@@ -1148,16 +1146,8 @@ extern u8            D_801463C8;
  * active row's slot matches it (Battle_DefeatEnemy). */
 extern u8            D_801463CA;
 extern u8            D_801463CD;
-extern u8            D_801463CF;
-extern u8            D_801463D4;
-extern u8            D_801463D5;
-extern u8            D_801463D7;
 extern u8            D_8014845A;
-extern u8            D_80148474;
-extern u8            D_80148498;
 extern u8            D_801484BC;
-extern u8            D_801484E0;
-extern u16           D_801485A4;
 extern s16           D_801485D6;
 extern u16           g_BattleTurnPriorityMultipliers[6];
 /* D_801EAF88 */
