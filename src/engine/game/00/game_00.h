@@ -1248,4 +1248,7 @@ s32 func_801BA278(u8 cell0, u8 cell1, u8 cell2, u8 cell3, u8 cell4);
 
 void func_801BBCCC(s16 from_x, s16 from_y, s16 to_x, s16 to_y);
 
+/* The blocked-cell probe, called through the retail caller's signature. */
+#define AREA_CELL_BLOCKED(x, y) ((u8 (*)(s32, s32))Area_CellIsBlocked)((x), (y))
+
 #endif
