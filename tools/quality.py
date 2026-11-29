@@ -366,7 +366,7 @@ def ratchet(
         if "names" in gate and prior is not None and tokens > prior:
             lines.append(f"{name}: names {prior} -> {tokens}")
     kept = {name for _, name in before}
-    for (path, name), (_, sh, addr) in sorted(after.items()):
+    for (_, name), (_, sh, addr) in sorted(after.items()):
         if "addr" in gate and addr and name not in kept and sh in named:
             lines.append(f"{name}: addr named -> func_<ADDR>")
     return lines
