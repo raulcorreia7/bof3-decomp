@@ -1,5 +1,5 @@
+/* magic009: one source file; the bytes show no boundary inside this image. */
 #include "magic009_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -100,6 +100,7 @@ MATCH void func_801EF09C(void) {
 }
 
 /* func_801EF0DC */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EF120(void) {

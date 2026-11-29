@@ -1,5 +1,5 @@
+/* magic003: one source file; the bytes show no boundary inside this image. */
 #include "magic003_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -362,6 +362,7 @@ MATCH void BMagic_SuperComboAfterimageEnd(void) {
 }
 
 /* func_801EFA9C */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 #include "overlays/bmagic/shared/BMagic_RunEffectStep.h"
@@ -603,7 +604,9 @@ MATCH void BMagic_SuperComboDrawBox(s32 box_index) {
 }
 
 /* func_801F09C4 */
+
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
 
 /* func_801F0A28 */
+
 #include "overlays/bmagic/shared/Actor_Clear.h"

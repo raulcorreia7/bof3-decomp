@@ -1,5 +1,5 @@
+/* magic004: one source file; the bytes show no boundary inside this image. */
 #include "magic004_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -194,9 +194,11 @@ MATCH void func_801EF490(void) {
 }
 
 /* func_801EF6E0 */
+
 #include "overlays/bmagic/shared/Effect_DrawScreenFade.h"
 
 /* func_801EF8CC */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF910 */
@@ -237,6 +239,7 @@ MATCH void Effect_End_801EFAD4(void) {
 }
 
 /* func_801EFAF4 */
+
 #include "overlays/bmagic/shared/BMagic_RunStep.h"
 
 #include "overlays/bmagic/shared/Effect_StepWhileTickUnderTwo.h"
