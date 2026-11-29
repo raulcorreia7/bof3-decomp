@@ -729,8 +729,9 @@ static inline void MenuClearScreenTile(void) {
 
     SetTile(prim);
     SetSemiTrans(prim, 0);
-    setWH(prim, 320, 240);
+    prim->w = 320;
     setXY0(prim, 0, 0);
+    prim->h = 240;
     setRGB0(prim, 0, 0, 0);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }
