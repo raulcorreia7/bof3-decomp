@@ -9,7 +9,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 /* Copies the selected battler's pose into the effect, spawns one battle effect
  * at that position and eight more in a four-column grid, and queues the
  * selection sound. */
-MATCH void func_801EEC94(void) {
+/* func_801EEC94 */
+MATCH void BMagic_LastResortStart(void) {
     PartyMember* battler;
     PartyMember* target;
     u32          first_slot;
@@ -81,8 +82,8 @@ MATCH void func_801EF31C(void) {
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrix();
         D_1F800004 = SELF(PartyMember)->unk_09 * 5;
-        func_801EF4B0();
-        func_801EF708();
+        BMagic_LastResortRingDrawDisc();
+        BMagic_LastResortRingDrawBand();
         PopMatrix();
     }
 }
@@ -93,7 +94,8 @@ MATCH void func_801EF31C(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
 
-MATCH void func_801EF4B0(void) {
+/* func_801EF4B0 */
+MATCH void BMagic_LastResortRingDrawDisc(void) {
     POLY_G3* poly;
     s32      tpage;
     s32      i;
@@ -127,7 +129,8 @@ MATCH void func_801EF4B0(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-MATCH void func_801EF708(void) {
+/* func_801EF708 */
+MATCH void BMagic_LastResortRingDrawBand(void) {
     POLY_G4* poly;
     s32      tpage;
     s32      i;
@@ -168,15 +171,16 @@ MATCH void func_801EF708(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-MATCH void func_801EF9B8(void) {
+/* func_801EF9B8 */
+MATCH void BMagic_LastResortBeamRun(void) {
     SYS_DISPATCH_BYTE(D_801F08C4, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
         if (SELF(PartyMember)->header.step < 3) {
-            func_801EFC44();
+            BMagic_LastResortBeamDrawColumn();
         }
-        func_801F05C8(2);
-        func_801F05C8(3);
+        BMagic_LastResortBeamDrawSparks(2);
+        BMagic_LastResortBeamDrawSparks(3);
         PopMatrix();
     }
 }
@@ -192,7 +196,8 @@ MATCH void func_801EFA70(void) {
     }
 }
 
-MATCH void func_801EFACC(void) {
+/* func_801EFACC */
+MATCH void BMagic_LastResortBeamRise(void) {
     u8 timer;
 
     SELF(PartyMember)->param.unk_0B += 2;
@@ -206,7 +211,8 @@ MATCH void func_801EFACC(void) {
     }
 }
 
-MATCH void func_801EFB5C(void) {
+/* func_801EFB5C */
+MATCH void BMagic_LastResortBeamShrink(void) {
     SELF(PartyMember)->param.unk_0B += 2;
     SELF(PartyMember)->unk_09 += 1;
     SELF(PartyMember)->timer -= 1;
@@ -230,8 +236,9 @@ MATCH void func_801EFBE4(void) {
 
 /* Draws the Last Resort trail: every tick of the effect timer joins the rim point it turns to to the rim point the
  * previous tick left, four semi-transparent Gouraud quads around the join in two area cell packets. */
+/* BMagic_LastResortBeamDrawColumn */
 /* func_801EFC44 */
-MATCH void func_801EFC44(void) {
+MATCH void BMagic_LastResortBeamDrawColumn(void) {
     POLY_G4* poly;
     long     depth;
     long     flag;
@@ -388,7 +395,8 @@ MATCH void func_801EFC44(void) {
     }
 }
 
-MATCH void func_801F05C8(s32 step) {
+/* func_801F05C8 */
+MATCH void BMagic_LastResortBeamDrawSparks(s32 step) {
     TILE_1*      primitive;
     PartyMember* work;
     s32*         angle;

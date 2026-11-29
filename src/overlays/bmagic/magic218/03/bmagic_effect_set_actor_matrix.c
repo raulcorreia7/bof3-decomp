@@ -21,7 +21,8 @@ MATCH void func_801EEEE4(void) {
     }
 }
 
-MATCH void func_801EEF84(void) {
+/* func_801EEF84 */
+MATCH void BMagic_AuraBreathDomeGrow(void) {
     s32 i;
     u8  slot;
 
@@ -52,7 +53,8 @@ MATCH void func_801EEF84(void) {
     }
 }
 
-MATCH void func_801EF0F0(void) {
+/* func_801EF0F0 */
+MATCH void BMagic_AuraBreathDomeFade(void) {
     u8 count;
     u8 timer;
 
@@ -73,7 +75,8 @@ MATCH void func_801EF0F0(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
-MATCH void func_801EF250(void) {
+/* func_801EF250 */
+MATCH void BMagic_AuraBreathDomeDraw(void) {
     POLY_FT4* poly;
     long      depth;
     long      flag;

@@ -24,7 +24,8 @@ MATCH void func_801EEC70(void) {
 
 /* Rolls the steal: the chance is the drop rate entry of the target enemy scaled by
  * the agility lead of the acting battler; a hit adds the item and clears the drop. */
-MATCH void func_801EECDC(void) {
+/* func_801EECDC */
+MATCH void BMagic_StealRoll(void) {
     s32 value;
     s32 active;
     s32 slot;

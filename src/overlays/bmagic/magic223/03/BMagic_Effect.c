@@ -7,7 +7,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #include "overlays/bmagic/shared/Effect_RunSlots.h"
 
 /* Starts the effect at the caster: clears the slots, spawns the driver and 48 particles and builds the two effect palette rows. */
-MATCH void func_801EED18(void) {
+/* func_801EED18 */
+MATCH void BMagic_TempestStart(void) {
     PartyMember* target;
     u32          i;
     u32          slot;
@@ -85,7 +86,7 @@ MATCH void func_801EEFB4(void) {
 MATCH void func_801EF050(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines + 1, 2, g_Self);
     if (SELF(PartyMember)->header.flags != 0) {
-        func_801EF1E8();
+        BMagic_TempestFlashDraw();
     }
 }
 
@@ -97,7 +98,8 @@ MATCH void func_801EF050(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
 
-MATCH void func_801EF1E8(void) {
+/* func_801EF1E8 */
+MATCH void BMagic_TempestFlashDraw(void) {
     POLY_G4* prim;
     s32*     dark;
     s32      tpage;
@@ -129,11 +131,12 @@ MATCH void func_801EF3C0(void) {
 MATCH void func_801EF404(void) {
     SYS_DISPATCH_BYTE(D_801EFC44, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        func_801EF7A8();
+        BMagic_TempestGustDraw();
     }
 }
 
-MATCH void func_801EF47C(void) {
+/* func_801EF47C */
+MATCH void BMagic_TempestGustLaunch(void) {
     s32* angle_cell;
     s32  phase;
 
@@ -190,7 +193,8 @@ MATCH void func_801EF6E0(void) {
     }
 }
 
-MATCH void func_801EF7A8(void) {
+/* func_801EF7A8 */
+MATCH void BMagic_TempestGustDraw(void) {
     POLY_FT4* prim;
     s32       tpage;
 

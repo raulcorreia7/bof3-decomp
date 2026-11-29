@@ -6,7 +6,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-MATCH void func_801EEC84(void) {
+/* func_801EEC84 */
+MATCH void BMagic_TimedBlowStart(void) {
     BattleEffect* slot;
     PartyMember*  work;
     u32           index;
@@ -44,7 +45,8 @@ MATCH void func_801EEC84(void) {
     g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
 }
 
-MATCH void func_801EEE9C(void) {
+/* func_801EEE9C */
+MATCH void BMagic_TimedBlowWait(void) {
     if (SELF(PartyMember)->param.unk_0B == 0) {
         g_BattleEffectBattler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
         Battle_SelectActiveBattlerScript(0x18, 0);
@@ -58,7 +60,8 @@ MATCH s32 func_801EEF3C(void) {
     SYS_DISPATCH_BYTE(g_BMagicEffectModeRoutines, SELF(PartyMember)->header.mode);
 }
 
-MATCH void func_801EEF80(void) {
+/* func_801EEF80 */
+MATCH void BMagic_TimedBlowCopyRun(void) {
     StepRoutines5 handlers;
 
     handlers = D_801EEC10;
@@ -70,7 +73,8 @@ MATCH void func_801EEF80(void) {
 
 #include "overlays/bmagic/shared/Effect_SetDuration.h"
 
-MATCH void func_801EF06C(void) {
+/* func_801EF06C */
+MATCH void BMagic_TimedBlowCopyStrike(void) {
     u8 count;
 
     Script_AnimStepOnce();
@@ -83,7 +87,8 @@ MATCH void func_801EF06C(void) {
     }
 }
 
-MATCH void func_801EF0E8(void) {
+/* func_801EF0E8 */
+MATCH void BMagic_TimedBlowCopyFlash(void) {
     u8 count;
 
     count = SELF(PartyMember)->unk_09;
@@ -93,7 +98,7 @@ MATCH void func_801EF0E8(void) {
     } else {
         SELF(PartyMember)->unk_09 = count + 4;
     }
-    func_801EF1DC();
+    BMagic_TimedBlowDrawFlash();
     Script_AnimStepOnce();
 }
 
@@ -104,7 +109,8 @@ MATCH void Effect_End(void) {
     Effect_Reset();
 }
 
-MATCH void func_801EF1DC(void) {
+/* func_801EF1DC */
+MATCH void BMagic_TimedBlowDrawFlash(void) {
     POLY_G4* prim;
     s32      tpage;
     s32      red;

@@ -7,6 +7,7 @@
 
 extern StepRoutines5 D_801EEC10;
 
-void func_801EF1DC(void);
+/* func_801EF1DC */
+void BMagic_TimedBlowDrawFlash(void);
 
 #endif

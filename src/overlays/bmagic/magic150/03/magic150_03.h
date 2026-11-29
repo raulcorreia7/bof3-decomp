@@ -65,15 +65,19 @@ ASSERT_SIZE(Magic150SpanPair, 0x38);
 /* The beam segment the beam draw walks along its path. */
 extern Magic150SpanPair D_801EFAF8;
 
-void func_801EF254(void);
+/* func_801EF254 */
+void BMagic_EyeBeamDraw(void);
 u8   func_801EF8EC(void);
-void func_801EF324(Magic150SpanPair* pair);
+/* func_801EF324 */
+void BMagic_EyeBeamDrawSpiralSegment(Magic150SpanPair* pair);
 /* func_801EF2C0 */
 void BMagic_ProjectSpan(ProjectedSpan* span);
 
 void func_801AFE18(void);
 void func_801EF040(void);
-void func_801EF6F8(void);
-void func_801EF790(s32 x, s32 y, s16 radius, u8 colour, u8 alpha);
+/* func_801EF6F8 */
+void BMagic_EyeBeamSparksSpawn(void);
+/* func_801EF790 */
+void BMagic_EyeBeamSparkDrawDisc(s32 x, s32 y, s16 radius, u8 colour, u8 alpha);
 
 #endif

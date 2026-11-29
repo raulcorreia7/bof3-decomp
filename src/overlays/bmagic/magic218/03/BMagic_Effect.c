@@ -4,7 +4,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC04(void) {
+/* func_801EEC04 */
+MATCH void BMagic_AuraBreathTask(void) {
     Callback handlers[2] = {func_801EEC5C, func_801EEDB8};
 
     SYS_DISPATCH_TASK(handlers, 1, g_Self);
