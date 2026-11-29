@@ -108,7 +108,7 @@ void func_801F88FC(Scena03Line* line);
 
 void func_801F7FFC(Scena03Quad* quad);
 
-/* The area probes func_801FC704 dispatches to: each tests the entry coordinates against the cells
+/* The area probes Scene_Scenario3TestStepTrigger dispatches to: each tests the entry coordinates against the cells
  * of its area. */
 s32 func_801FC7EC(s32 entry_x, s32 entry_y);
 s32 func_801FC8AC(s32 entry_x, s32 entry_y);

@@ -188,7 +188,8 @@ MATCH void func_801FCD14(s32 variant){ACTOR_SEED_PARTY_SLOT(0, D_801FE26C, 6, va
 /* Give the lead party member a field actor of type 25: claim a free slot and seed its row from the member. */
 MATCH void func_801FCECC(s32 variant){ACTOR_SEED_PARTY_SLOT(0, D_801FE26C, 25, variant + 104)}
 
-MATCH void func_801FD084(void* record) {
+/* func_801FD084 */
+MATCH void Scene_Scenario2DispatchActor(void* record) {
     D_801FE304[((Actor*)record)->callback_index](record, &g_Scenario2Flags);
 }
 
@@ -384,7 +385,8 @@ MATCH void func_801FD6FC(u8 character) {
 }
 
 /* Starts the scene script for the trigger cell at (x, y) in the current area; returns 1 when one starts. */
-MATCH s32 func_801FD780(s32 x, s32 y) {
+/* func_801FD780 */
+MATCH s32 Scene_Scenario2TestStepTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_CEDAR_WOODS_BUNYAN && SYS_TestFlag(g_SceneFlags, 0x1F) && !SYS_TestFlag(g_SceneFlags, 0x20) && (u32)(x - TO_COORD_HALF(85)) <= TO_COORD(1) &&
         (u32)(y - TO_COORD(28)) <= TO_COORD_HALF(1)) {
         Game_SetScriptActive();

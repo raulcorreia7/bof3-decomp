@@ -106,7 +106,8 @@ MATCH void func_801FC8E4(void) {
 }
 
 /* Starts the scene script for the trigger cell at (x, y) in the current area; returns 1 when one starts. */
-MATCH s32 func_801FC91C(s32 x, s32 y) {
+/* func_801FC91C */
+MATCH s32 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
     if (LOHU(g_GameAreaId) == AREA_ID_WYNDIA_LOWER) {
         if (SYS_TestFlag(g_SceneFlags, 0x2E) && !SYS_TestFlag(g_SceneFlags, 0x38) && (u32)(x - TO_COORD(32)) <= TO_COORD_HALF(3) && (u32)(y - TO_COORD(65)) <= COORD_HALF) {
             Game_SetScriptActive();
@@ -293,7 +294,8 @@ MATCH s32 func_801FD278(void) {
     return 0;
 }
 
-MATCH s8 func_801FD280(s32 x, s32 y) {
+/* func_801FD280 */
+MATCH s8 Scene_Scenario9TestCellTrigger(s32 x, s32 y) {
     SCENE_PROBE_POSITION(D_801FE474, 14, D_801FE4BC);
 }
 

@@ -22,6 +22,8 @@ Scene_ModeStart = { addr = 0x801FA2D0, type = "func", source = "Scenario mode 0:
 Scene_ModeEnterArea = { addr = 0x801FA3E4, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801FAB5C, type = "func", source = "Scenario mode 2: runs the routine of the current scenario progress step." }
 Scene_DispatchActor = { addr = 0x801FE018, type = "func", source = "dispatches a scenario actor to its callback handler" }
+Scene_Scenario8TestStepTrigger = { addr = 0x801FE170, type = "func", source = "Scenario 8's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
+Scene_Scenario8TestArriveTrigger = { addr = 0x801FE2A0, type = "func", source = "Scenario 8's hook that tests the party arrival in an area against the scenario triggers; the port's routine at the same address is the scenario's ArriveHook slot." }
 Scene_SetPartyWhelp = { addr = 0x801FE698, type = "func", source = "clears the party, streams archives and joins the Whelp with party palettes for the scene" }
 Scene_SetPartyRyuAdult = { addr = 0x801FE6DC, type = "func", source = "clears the party and joins adult Ryu for the scene" }
 Party_JoinGarr = { addr = 0x801FE740, type = "func", source = "Adds Garr to the party." }

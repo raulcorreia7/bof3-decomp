@@ -24,6 +24,8 @@ jtbl_801F7094 = { addr = 0x801F7094, type = "Callback", source = "The switch tab
 jtbl_801F7114 = { addr = 0x801F7114, type = "Callback", source = "The switch table of func_801FB868: the jump targets of its jr dispatch." }
 jtbl_801F7134 = { addr = 0x801F7134, type = "Callback", source = "The switch table of func_801FBC6C: the jump targets of its jr dispatch." }
 Scene_ModeEnterArea = { addr = 0x801F71FC, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
+Scene_Scenario2DispatchActor = { addr = 0x801FD084, type = "func", source = "Scenario 2's hook that runs the handler of the touched event object; the port's routine at the same address is the scenario's ObjectHook slot." }
+Scene_Scenario2TestStepTrigger = { addr = 0x801FD780, type = "func", source = "Scenario 2's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Party_JoinRei = { addr = 0x801FE178, type = "func", source = "Adds Rei to the party." }
 Scene_RemoveRei = { addr = 0x801FE198, type = "func", source = "Removes character 4 (CHAR_ID_REI) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
 Scene_RemoveReiTeepo = { addr = 0x801FE1C0, type = "func", source = "Removes Rei and Teepo from the party and restages the party palettes." }

@@ -133,7 +133,8 @@ MATCH s32 func_801FC6C4(void) {
     return 0;
 }
 
-MATCH s8 func_801FC704(s32 entry_x, s32 entry_y) {
+/* func_801FC704 */
+MATCH s8 Scene_Scenario3TestStepTrigger(s32 entry_x, s32 entry_y) {
     /* kept: the LOHU halfword compare matches retail; the plain u16 lvalue adds four bytes. */
     switch (LOHU(g_GameAreaId)) {
         case AREA_ID_WYNDIA_LOWER:
@@ -283,7 +284,8 @@ MATCH s8 func_801FCB4C(s32 entry_x, s32 entry_y) {
 
 #include "overlays/scenario/shared/Scene_ShowMessage.h"
 
-MATCH s32 func_801FCCDC(s32 x, s32 y) {
+/* func_801FCCDC */
+MATCH s32 Scene_Scenario3TestArriveTrigger(s32 x, s32 y) {
     if (MEM(u16, GAME_AREA_ID_ADDR) == AREA_ID_MOUNT_BOUMORE_SECOND) {
         return func_801FCD1C(x, y);
     }
@@ -306,7 +308,8 @@ MATCH s8 func_801FCD1C(s32 x, s32 y) {
 }
 
 /* needs: D_801FD030 and D_801FD038 declarations. */
-MATCH s32 func_801FCDB4(s32 entry_x, s32 entry_y) {
+/* func_801FCDB4 */
+MATCH s32 Scene_Scenario3TestCellTrigger(s32 entry_x, s32 entry_y) {
     s8  index;
     s32 result;
 

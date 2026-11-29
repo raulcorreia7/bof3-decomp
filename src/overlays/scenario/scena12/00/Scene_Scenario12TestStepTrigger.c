@@ -6,7 +6,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 /* Starts the scene script for the trigger cell at (x, y) in the current area; returns 1 when one starts. */
-MATCH s32 func_801FC890(s32 x, s32 y) {
+/* func_801FC890 */
+MATCH s32 Scene_Scenario12TestStepTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_BLACK_SHIP_AMMONITE) {
         if (!SYS_TestFlag(g_SceneFlags, 1)) {
             if ((u32)(x - TO_COORD_HALF(31)) <= TO_COORD(1) && (u32)(y - TO_COORD_HALF(36)) <= TO_COORD_HALF(2)) {
