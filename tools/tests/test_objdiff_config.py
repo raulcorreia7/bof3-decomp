@@ -271,7 +271,9 @@ def test_sdk_tail_coverage_keeps_the_adjacent_function(
 def test_a_match_marker_scored_under_100_is_a_disagreement(tmp_path: Path) -> None:
     """The published count is the functions scored at 100%; each MATCH marker must be one."""
     (tmp_path / "src").mkdir()
-    (tmp_path / "src" / "a.c").write_text("MATCH void f(void) {}\nMATCH void g(void) {}\n")
+    (tmp_path / "src" / "a.c").write_text(
+        "MATCH void f(void) {}\nMATCH void g(void) {}\n"
+    )
     unit = {
         "name": "img/a",
         "metadata": {"progress_categories": ["game"], "source_path": "a.c"},
