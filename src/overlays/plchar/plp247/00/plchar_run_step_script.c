@@ -1,3 +1,4 @@
+/* plp247: plchar run step script. */
 #include "plp247_00.h"
 
 #if BOF3_USE_ASM
@@ -15,21 +16,3 @@ MATCH void func_801CEE18(void) {
 }
 
 #include "overlays/plchar/shared/PlChar_StartFacingTurn.h"
-
-#include "overlays/plchar/shared/PlChar_RunStepScriptRyuAdult.h"
-
-MATCH void func_801CF04C(void) {
-    SYS_DISPATCH_TASK(D_801CFB28, 2, g_Self);
-}
-
-#include "overlays/plchar/shared/PlChar_WalkStep.h"
-
-#include "overlays/plchar/shared/Char_RunFacingProbe.h"
-
-MATCH void func_801CF3DC(void) {
-    CHAR_RUN_FACING_PROBE()
-}
-
-#include "overlays/plchar/shared/PlChar_AdvanceScript.h"
-
-#include "overlays/plchar/shared/PlChar_ProbeCellSpawn.h"

@@ -1,3 +1,4 @@
+/* plp012: plchar run step script garr. */
 #include "plp012_00.h"
 
 #if BOF3_USE_ASM

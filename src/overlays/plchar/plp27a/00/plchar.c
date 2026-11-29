@@ -1,4 +1,12 @@
-/* plp27a's code in link order: one translation unit for the whole .text run. */
+/* plp27a: plchar. */
 #include "plp27a_00.h"
 
-#include "PlChar_FieldTask.c"
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+MATCH void func_801CE404(void) {
+    D_801CF900[SELF(Actor)->header.step]();
+}
+
+#include "overlays/plchar/shared/PlChar_StartTurn.h"
