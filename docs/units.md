@@ -184,7 +184,7 @@ per image.
 
 ## Contributor path
 
-After the migration a function lives in the unit of its image: `rg -n 'func_801F2C40|Name' src`
+After the migration a function lives in the unit of its image: `rg -n 'Area_RunMode|Name' src`
 finds it, or the image folder's `splat.yaml` row whose offset precedes it. The tree keeps its depth:
 
 ```text

@@ -38,10 +38,12 @@ MATCH void func_800C19B4(void) {
     }
 }
 
-MATCH void func_800C19D8(void) {
+/* func_800C19D8 */
+MATCH void Boss_DoNothing(void) {
 }
 
-MATCH void func_800C19E0(void) {
+/* func_800C19E0 */
+MATCH void Boss_DoNothing_800C19E0(void) {
 }
 
 MATCH void func_800C19E8(void) {
@@ -81,7 +83,8 @@ MATCH void func_800C1B50(void) {
     }
 }
 
-MATCH void func_800C1B74(void) {
+/* func_800C1B74 */
+MATCH void Boss_DoNothing_800C1B74(void) {
 }
 
 MATCH void func_800C1B7C(void) {
@@ -115,10 +118,12 @@ MATCH void func_800C1CA4(void) {
     }
 }
 
-MATCH void func_800C1CC8(void) {
+/* func_800C1CC8 */
+MATCH void Boss_DoNothing_800C1CC8(void) {
 }
 
-MATCH void func_800C1CD0(void) {
+/* func_800C1CD0 */
+MATCH void Boss_DoNothing_800C1CD0(void) {
 }
 
 MATCH void func_800C1CD8(void) {
@@ -189,10 +194,12 @@ MATCH void func_800C203C(void) {
     work->pos.y.fixed += (g_FrameCount & 0x1) << 9;
 }
 
-MATCH void func_800C2064(void) {
+/* func_800C2064 */
+MATCH void Boss_DoNothing_800C2064(void) {
 }
 
-MATCH void func_800C206C(void) {
+/* func_800C206C */
+MATCH void Boss_DoNothing_800C206C(void) {
 }
 
 MATCH void func_800C2074(s32 mode) {
@@ -212,7 +219,8 @@ MATCH void func_800C20BC(void) {
     }
 }
 
-MATCH void func_800C210C(void) {
+/* func_800C210C */
+MATCH void Boss_DoNothing_800C210C(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"

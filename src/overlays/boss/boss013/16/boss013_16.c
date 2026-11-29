@@ -58,7 +58,8 @@ MATCH void func_800C1A04(void) {
     }
 }
 
-MATCH void func_800C1A2C(void) {
+/* func_800C1A2C */
+MATCH void Boss_DoNothing(void) {
 }
 
 MATCH void func_800C1A34(void) {
@@ -131,7 +132,8 @@ MATCH void func_800C1C4C(void) {
     }
 }
 
-MATCH void func_800C1CBC(void) {
+/* func_800C1CBC */
+MATCH void Boss_DoNothing_800C1CBC(void) {
 }
 
 MATCH void func_800C1CC4(void) {
@@ -209,7 +211,8 @@ MATCH void func_800C1F24(void) {
     *flags |= 0x40;
 }
 
-MATCH void func_800C2004(void) {
+/* func_800C2004 */
+MATCH void Boss_DoNothing_800C2004(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"

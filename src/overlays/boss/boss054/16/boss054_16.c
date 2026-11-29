@@ -13,13 +13,16 @@ MATCH void func_800C18E0(s32 mode) {
     D_800C20C0[(u8)mode]();
 }
 
-MATCH void func_800C1918(void) {
+/* func_800C1918 */
+MATCH void Boss_DoNothing(void) {
 }
 
-MATCH void func_800C1920(void) {
+/* func_800C1920 */
+MATCH void Boss_DoNothing_800C1920(void) {
 }
 
-MATCH void func_800C1928(void) {
+/* func_800C1928 */
+MATCH void Boss_DoNothing_800C1928(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"

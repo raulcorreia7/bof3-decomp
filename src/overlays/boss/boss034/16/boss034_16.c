@@ -115,10 +115,12 @@ MATCH void func_800C1D60(s32 mode) {
 MATCH void func_800C1D98(void) {
 }
 
-MATCH void func_800C1DA0(void) {
+/* func_800C1DA0 */
+MATCH void Boss_DoNothing(void) {
 }
 
-MATCH void func_800C1DA8(void) {
+/* func_800C1DA8 */
+MATCH void Boss_DoNothing_800C1DA8(void) {
 }
 
 MATCH void func_800C1DB0(void) {
@@ -133,13 +135,16 @@ MATCH void func_800C1E58(s32 mode) {
     D_800C276C[(u8)mode]();
 }
 
-MATCH void func_800C1E90(void) {
+/* func_800C1E90 */
+MATCH void Boss_DoNothing_800C1E90(void) {
 }
 
-MATCH void func_800C1E98(void) {
+/* func_800C1E98 */
+MATCH void Boss_DoNothing_800C1E98(void) {
 }
 
-MATCH void func_800C1EA0(void) {
+/* func_800C1EA0 */
+MATCH void Boss_DoNothing_800C1EA0(void) {
 }
 
 MATCH void func_800C1EA8(void) {

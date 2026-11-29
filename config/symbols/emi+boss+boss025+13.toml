@@ -7,6 +7,9 @@ Battle_CopyActorEntry = { addr = 0x800AC870, type = "func", source = "Copies a r
 jtbl_800C1804 = { addr = 0x800C1804, type = "Callback", size = 0x18, source = "The switch table of func_800C2208: 6 jump targets of its jr dispatch." }
 jtbl_800C181C = { addr = 0x800C181C, type = "Callback", size = 0x18, source = "The switch table of Boss_RunBattleEvent2: 6 jump targets of its jr dispatch." }
 jtbl_800C1834 = { addr = 0x800C1834, type = "Callback", size = 0x18, source = "The switch table of Boss_RunBattleEvent: 6 jump targets of its jr dispatch." }
+Boss_DoNothing = { addr = 0x800C1AF8, type = "func", source = "empty body" }
+Boss_DoNothing_800C1D80 = { addr = 0x800C1D80, type = "func", source = "empty body" }
+Boss_DoNothing_800C217C = { addr = 0x800C217C, type = "func", source = "empty body" }
 Boss_InstallBattleHooks2 = { addr = 0x800C2710, type = "func", source = "Installs the boss battle hooks of boss025 (set 2): Boss_ChooseBattleEnding2 into g_BattleChooseEndingHook, Boss_EndBattle2 into g_BattleEndHook and Boss_RunBattleEvent2 into g_BossBattleEventHook." }
 Boss_RunBattleEvent2 = { addr = 0x800C2760, type = "func", source = "Handles the boss battle events of boss025 (set 2): g_BossBattleEventHook calls it with the event mode (0 to 6) from the battle loop and tests its u8 result." }
 Boss_ChooseBattleEnding2 = { addr = 0x800C2984, type = "func", source = "Chooses how the boss battle of boss025 (set 2) ends: the ending hook (g_BattleChooseEndingHook) of this set." }
