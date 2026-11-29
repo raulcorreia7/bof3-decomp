@@ -5,14 +5,8 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-#define MAGIC039_STEP_COUNT 3
-
-typedef struct Magic039StepRoutines {
-    Callback steps[MAGIC039_STEP_COUNT];
-} Magic039StepRoutines;
-
-extern BMagicEffectStepRoutines D_801EEC10;
-extern Magic039StepRoutines     D_801EEC28;
+extern StepRoutines6 D_801EEC10;
+extern StepRoutines3 D_801EEC28;
 
 void func_801EF758(void);
 

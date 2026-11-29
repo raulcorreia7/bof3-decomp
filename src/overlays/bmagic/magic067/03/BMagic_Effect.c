@@ -5,7 +5,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 MATCH void func_801EEC24(void) {
-    Magic067StepRoutines handlers;
+    StepRoutines5 handlers;
 
     handlers = D_801EEC04;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
@@ -304,7 +304,7 @@ MATCH void func_801F02A0(void) {
 #include "overlays/bmagic/shared/Effect_TickOnZeroTick.h"
 
 MATCH void func_801F038C(void) {
-    Magic067SecondStepRoutines handlers;
+    StepRoutines3 handlers;
 
     handlers = D_801EEC18;
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);

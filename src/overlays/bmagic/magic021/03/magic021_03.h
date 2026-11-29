@@ -16,8 +16,8 @@ extern BattleEffect D_801EFE14[];
 #define BMAGIC_EFFECT_COUNT 64
 void func_801EF534(void);
 
-extern MagicModuleStepRoutines D_801EEC04;
+extern StepRoutines3 D_801EEC04;
 
-extern BMagicEffectStepRoutines D_801EEC10;
+extern StepRoutines6 D_801EEC10;
 
 #endif

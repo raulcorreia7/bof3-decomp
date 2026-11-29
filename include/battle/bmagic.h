@@ -2,102 +2,17 @@
 #define BATTLE_BMAGIC_H
 
 #include "battle/handlers.h"
+#include "common/callback.h"
 #include "sys/emi.h"
 #include "types.h"
-
-/* The three state routines of a bmagic module head, run by the effect's mode. */
-#define MAGIC_MODULE_STEP_COUNT 3
-
-typedef struct MagicModuleStepRoutines {
-    Callback steps[MAGIC_MODULE_STEP_COUNT];
-} MagicModuleStepRoutines;
-
-ASSERT_SIZE(MagicModuleStepRoutines, 0xC);
-
-/* The step routines Effect_DispatchStep runs for the work battler. */
-#define EFFECT_DISPATCH_STEP_COUNT 3
-
-typedef struct EffectDispatchStepRoutines {
-    Callback steps[EFFECT_DISPATCH_STEP_COUNT];
-} EffectDispatchStepRoutines;
-
-ASSERT_SIZE(EffectDispatchStepRoutines, 0xC);
-
-/* The mode routines Effect_DrawActor runs before it draws the effect's actor. */
-#define BMAGIC_ACTOR_STEP_COUNT 3
-
-typedef struct BMagicActorStepRoutines {
-    Callback steps[BMAGIC_ACTOR_STEP_COUNT];
-} BMagicActorStepRoutines;
-
-ASSERT_SIZE(BMagicActorStepRoutines, 0xC);
-
-/* The same three step routines as BMagicSparkleStepRoutines; no source uses this record. */
-#define BMAGIC_TASK_STEP_COUNT 3
-
-typedef struct BMagicTaskStepRoutines {
-    Callback steps[BMAGIC_TASK_STEP_COUNT];
-} BMagicTaskStepRoutines;
-
-ASSERT_SIZE(BMagicTaskStepRoutines, 0xC);
-
-/* The step routines of one sparkle of the sparkle pool (launch, grow, fade). */
-#define BMAGIC_SPARKLE_STEP_COUNT 3
-
-typedef struct BMagicSparkleStepRoutines {
-    Callback steps[BMAGIC_SPARKLE_STEP_COUNT];
-} BMagicSparkleStepRoutines;
-
-ASSERT_SIZE(BMagicSparkleStepRoutines, 0xC);
-
-/* One step list per shared dispatcher; the type takes the lowest-numbered spell of the images that include it. */
-#define MAGIC220_STEP_COUNT 3
-
-typedef struct Magic220StepRoutines {
-    Callback steps[MAGIC220_STEP_COUNT];
-} Magic220StepRoutines;
-
-ASSERT_SIZE(Magic220StepRoutines, 0xC);
-
-#define MAGIC010_STEP_COUNT 4
-
-typedef struct Magic010StepRoutines {
-    Callback steps[MAGIC010_STEP_COUNT];
-} Magic010StepRoutines;
-
-ASSERT_SIZE(Magic010StepRoutines, 0x10);
-
-#define MAGIC068_STEP_COUNT 5
-
-typedef struct Magic068StepRoutines {
-    Callback steps[MAGIC068_STEP_COUNT];
-} Magic068StepRoutines;
-
-ASSERT_SIZE(Magic068StepRoutines, 0x14);
-
-#define MAGIC065_STEP_COUNT 4
-
-typedef struct Magic065StepRoutines {
-    Callback steps[MAGIC065_STEP_COUNT];
-} Magic065StepRoutines;
-
-ASSERT_SIZE(Magic065StepRoutines, 0x10);
-
-#define MAGIC004_STEP_COUNT 5
-
-typedef struct Magic004StepRoutines {
-    Callback steps[MAGIC004_STEP_COUNT];
-} Magic004StepRoutines;
-
-ASSERT_SIZE(Magic004StepRoutines, 0x14);
 
 /* A battle-effect module's head. The id word is the value the type-0 EMI
  * loader compares with the archive TOC; the three state callbacks follow and
  * the module entry copies them and indexes them with the shared spad step
  * byte. The rest of the head is per-module data measured from its own bytes. */
 typedef struct MagicModule {
-    EMIModuleId             id;    /* 0x00; 0x144-0x1BF */
-    MagicModuleStepRoutines steps; /* 0x04 */
+    EMIModuleId   id;    /* 0x00; 0x144-0x1BF */
+    StepRoutines3 steps; /* 0x04 */
 } MagicModule;
 
 ASSERT_SIZE(MagicModule, 0x10);

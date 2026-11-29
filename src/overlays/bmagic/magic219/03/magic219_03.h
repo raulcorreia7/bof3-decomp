@@ -18,13 +18,7 @@ extern BattleEffect D_801EFA14[];
 #define BMAGIC_EFFECT_COUNT 32
 u32 func_800AF720(s32 start, s32 end, s32 value);
 
-#define MAGIC219_STEP_COUNT 4
-
-typedef struct Magic219StepRoutines {
-    Callback steps[MAGIC219_STEP_COUNT];
-} Magic219StepRoutines;
-
-extern Magic219StepRoutines D_801EEC04;
-extern u8                   D_801EF9E8[];
+extern StepRoutines4 D_801EEC04;
+extern u8            D_801EF9E8[];
 
 #endif

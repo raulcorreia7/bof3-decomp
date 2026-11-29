@@ -5,8 +5,8 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern BMagicEffectStepRoutines D_801EEC04;
-extern BMagicEffect*            D_801F21F0;
+extern StepRoutines6 D_801EEC04;
+extern BMagicEffect* D_801F21F0;
 
 void func_801EED18(void);
 void func_801EEF50(void);
@@ -18,13 +18,7 @@ extern BMagicEffect D_801F0670[];
 #define BMAGIC_EFFECT_SLOTS D_801F0670
 #define BMAGIC_EFFECT_COUNT 160
 
-#define MAGIC073_STEP_COUNT 3
-
-typedef struct Magic073StepRoutines {
-    Callback steps[MAGIC073_STEP_COUNT];
-} Magic073StepRoutines;
-
-extern Magic073StepRoutines D_801EEC1C;
+extern StepRoutines3 D_801EEC1C;
 
 /* The sparkle record being updated, its launch offset row and the shortest rise per type. */
 #define EFFECT_SPARKLE_TASK    D_801F21F0

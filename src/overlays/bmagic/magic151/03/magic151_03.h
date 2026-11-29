@@ -19,11 +19,6 @@ typedef enum BMagicAccessionEffectMode {
 } BMagicAccessionEffectMode;
 
 /* The steps of a stage of the transformation. */
-#define BMAGIC_ACCESSION_STAGE_STEP_COUNT 5
-
-typedef struct BMagicAccessionStageStepRoutines {
-    Callback steps[BMAGIC_ACCESSION_STAGE_STEP_COUNT];
-} BMagicAccessionStageStepRoutines;
 
 /* The palette row the battle load copies. */
 extern BattlePanel D_80148332[];
@@ -42,23 +37,23 @@ void               BMagic_AccessionSoloUpdate(void);
 void               BMagic_AccessionMergeUpdate(void);
 
 /* D_801EEC10 */
-extern BMagicAccessionStageStepRoutines g_BMagicAccessionSoloStepRoutines;
+extern StepRoutines5 g_BMagicAccessionSoloStepRoutines;
 /* D_801EEC24 */
-extern BMagicAccessionStageStepRoutines g_BMagicAccessionMergeStepRoutines;
+extern StepRoutines5 g_BMagicAccessionMergeStepRoutines;
 
 /* D_801EEC38 */
-extern BMagicEffectStepRoutines g_BMagicAccessionSequenceStepRoutines;
-void                            func_800A68A4(void);
-void                            func_801DE190(u8 slot);
-void                            func_801DE1B0(u8 slot);
+extern StepRoutines6 g_BMagicAccessionSequenceStepRoutines;
+void                 func_800A68A4(void);
+void                 func_801DE190(u8 slot);
+void                 func_801DE1B0(u8 slot);
 /* func_801F026C */
-void                            BMagic_AccessionDrawDome(void);
+void                 BMagic_AccessionDrawDome(void);
 /* func_801F0648 */
-void                            BMagic_AccessionDrawFlare(void);
+void                 BMagic_AccessionDrawFlare(void);
 /* func_801F0D0C */
-void                            BMagic_AccessionDrawRay(u8 azimuth, u8 polar);
+void                 BMagic_AccessionDrawRay(u8 azimuth, u8 polar);
 /* func_801F14D0 */
-void                            BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask);
+void                 BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask);
 
 /* D_801F24B8 */
 extern Callback g_BMagicAccessionDomeStepRoutines[];

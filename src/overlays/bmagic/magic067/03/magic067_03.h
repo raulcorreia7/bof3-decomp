@@ -5,22 +5,10 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-#define MAGIC067_STEP_COUNT 5
-
-typedef struct Magic067StepRoutines {
-    Callback steps[MAGIC067_STEP_COUNT];
-} Magic067StepRoutines;
-
-#define MAGIC067_SECOND_STEP_COUNT 3
-
-typedef struct Magic067SecondStepRoutines {
-    Callback steps[MAGIC067_SECOND_STEP_COUNT];
-} Magic067SecondStepRoutines;
-
-extern Magic067StepRoutines       D_801EEC04;
-extern Magic067SecondStepRoutines D_801EEC18;
-extern Callback                   D_801F04C8[];
-extern Callback                   D_801F04D8[];
+extern StepRoutines5 D_801EEC04;
+extern StepRoutines3 D_801EEC18;
+extern Callback      D_801F04C8[];
+extern Callback      D_801F04D8[];
 
 /* func_801EF688 */
 void Effect_SetFacingMatrix(void);

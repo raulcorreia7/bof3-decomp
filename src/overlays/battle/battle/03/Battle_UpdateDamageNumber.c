@@ -2,9 +2,9 @@
 
 /* func_801E5CA4 */
 MATCH void Battle_UpdateDamageNumber(void) {
-    BattleDamageNumberStepRoutines handlers;
-    BattleEffect*                  slot;
-    BattleEffect*                  work;
+    StepRoutines5 handlers;
+    BattleEffect* slot;
+    BattleEffect* work;
 
     handlers = g_BattleDamageNumberStepRoutines;
     handlers.steps[D_801EC2E0->header.mode]();

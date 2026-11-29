@@ -328,21 +328,8 @@ static inline void BMagic_AdvanceEffectStep(u8 limit) {
         }                                               \
     } while (0)
 
-typedef struct BMagicEffectStepRoutines {
-    Callback steps[6];
-} BMagicEffectStepRoutines;
-
-ASSERT_OFFSET(BMagicEffectStepRoutines, steps, 0x00);
-ASSERT_SIZE(BMagicEffectStepRoutines, 0x18);
-
-/* The step handlers Effect_DrawRings runs, indexed by header.step (byte 0x02). */
-typedef struct BMagicStepRoutines {
-    Callback steps[3];
-} BMagicStepRoutines;
-
-ASSERT_SIZE(BMagicStepRoutines, 0xC);
-
-extern BMagicStepRoutines BMagic_EffectStepRoutines;
+/* The step routines Effect_DrawRings runs, indexed by header.step (byte 0x02). */
+extern StepRoutines3 BMagic_EffectStepRoutines;
 
 /* The effect work record D_801F17B4 points to: func_801F006C clears bytes 0-4,
  * func_801EF33C dispatches on mode. magic070-072 keep a pool of them, one
