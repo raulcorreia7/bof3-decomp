@@ -13,7 +13,7 @@ MATCH void BMagic_SnapTask(void) {
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 
-    BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, func_801EFDB4);
+    BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_DispatchEffectModeAt7);
 }
 
 /* func_801EED28 */
@@ -257,7 +257,8 @@ MATCH void BMagic_SnapWaveDrawRingB(void) {
     MAGIC013_DRAW_WAVE_BAND(80);
 }
 
-MATCH void func_801EFDB4(void) {
+/* func_801EFDB4 */
+MATCH void BMagic_DispatchEffectModeAt7(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 7), 1, g_Self);
 }
 

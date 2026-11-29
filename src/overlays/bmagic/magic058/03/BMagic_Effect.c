@@ -13,7 +13,7 @@ MATCH void BMagic_SanctuaryTask(void) {
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 
-    BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, func_801EF36C);
+    BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_DispatchEffectModeAt1);
 }
 
 MATCH void func_801EED30(void) {
@@ -129,7 +129,8 @@ MATCH void func_801EF080(void) {
 
 #include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
 
-MATCH void func_801EF36C(void) {
+/* func_801EF36C */
+MATCH void BMagic_DispatchEffectModeAt1(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 1, g_Self);
 }
 

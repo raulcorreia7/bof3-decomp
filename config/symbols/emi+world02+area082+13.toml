@@ -1,7 +1,45 @@
 ["emi/world02/area082/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_AngelTowerRingRun = { addr = 0x801F2C04, type = "func", source = "Dispatches the ring effect's mode routines, then draws it; port routine at the same address as evidence" }
+Area_AngelTowerRingStart = { addr = 0x801F2C6C, type = "func", source = "Sets the ring's timer and two radii; port routine as evidence" }
+Area_AngelTowerRingGrow = { addr = 0x801F2C9C, type = "func", source = "Widens both radii until the timer ends; port routine as evidence" }
+Area_AngelTowerRingWait = { addr = 0x801F2CF0, type = "func", source = "Counts a timer down, then moves to the next mode" }
+Area_AngelTowerRingRise = { addr = 0x801F2D30, type = "func", source = "Raises the ring while the radii change; port routine as evidence" }
+Area_AngelTowerRingShrink = { addr = 0x801F2D90, type = "func", source = "Narrows the radii until the timer ends; port routine as evidence" }
+Area_AngelTowerRingAim = { addr = 0x801F2DE4, type = "func", source = "Projects the ring to the screen and starts its fall; port routine as evidence" }
+Area_AngelTowerRingFall = { addr = 0x801F2EC8, type = "func", source = "Accelerates the ring downward; port routine as evidence" }
+Area_AngelTowerRingDraw = { addr = 0x801F3264, type = "func", source = "Draws the ring as a gradient fan; port routine as evidence" }
+Area_AngelTowerSparkRun = { addr = 0x801F3304, type = "func", source = "Dispatches the spark effect's mode routines, then draws it; port routine as evidence" }
+Area_AngelTowerSparkStart = { addr = 0x801F336C, type = "func", source = "Sets the band's start radius and timer; port routine as evidence" }
+Area_AngelTowerSparkRise = { addr = 0x801F3398, type = "func", source = "Lifts the band until the timer ends; port routine as evidence" }
+Area_AngelTowerSparkEmit = { addr = 0x801F3408, type = "func", source = "Adds a spark every other frame until the script variable reaches 0x29; port routine as evidence" }
+Area_AngelTowerSparkSettle = { addr = 0x801F3470, type = "func", source = "Steps the sparks until none are left; port routine as evidence" }
+Area_AngelTowerSparkShrink = { addr = 0x801F34B8, type = "func", source = "Narrows the band until the timer ends; port routine as evidence" }
+Area_AngelTowerSparkDraw = { addr = 0x801F3500, type = "func", source = "Draws the band as gradient quads; port routine as evidence" }
 Area_DrawSparkCell = { addr = 0x801F387C, type = "func", source = "Draws one spark as a shaded 1x1 cell at its screen position and adds it to the area cell list at its world position." }
 Area_ClearWorkColumn = { addr = 0x801F3910, type = "func", source = "Zeroes byte 0 of each of the 0x80 work rows, 0x14 bytes apart." }
 Area_AddSpark = { addr = 0x801F393C, type = "func", source = "Adds one falling spark to the first free row of the 128-spark work table: marks it active, sets its fall speed and places it around the work position at a random angle and radius." }
 Area_StepSparks = { addr = 0x801F3AAC, type = "func", source = "Steps every live spark: drops it by its fall speed, draws it and frees it below the work floor; one body shared by scena01 and area082." }
+Area_AngelTowerSpinRun = { addr = 0x801F3B5C, type = "func", source = "Dispatches the spin effect's steps; port routine as evidence" }
+Area_AngelTowerSpinStart = { addr = 0x801F3BA0, type = "func", source = "Waits for script variable 5, then places the effect; port routine as evidence" }
+Area_AngelTowerSpinTrailsIn = { addr = 0x801F3E08, type = "func", source = "Draws the trails closing in; port routine as evidence" }
+Area_AngelTowerSpinTrailsOut = { addr = 0x801F4008, type = "func", source = "Draws the four corner trails going out; port routine as evidence" }
+Area_AngelTowerSpinTurn = { addr = 0x801F4190, type = "func", source = "Turns the image by its speed; port routine as evidence" }
+Area_AngelTowerSpinFade = { addr = 0x801F4334, type = "func", source = "Turns the image while it fades; port routine as evidence" }
+Area_AngelTowerSpinDrawImage = { addr = 0x801F4430, type = "func", source = "Draws the spinning image as textured quads" }
+Area_AngelTowerDrawTrail = { addr = 0x801F46C8, type = "func", source = "Draws one trail as gradient quads; port routine as evidence" }
+Area_AngelTowerSkyRun = { addr = 0x801F49D4, type = "func", source = "Dispatches the sky effect's steps; port routine as evidence" }
+Area_AngelTowerSkyStart = { addr = 0x801F4A18, type = "func", source = "Places the sky effect and takes the next step" }
+Area_AngelTowerSkyWaitDim = { addr = 0x801F4A90, type = "func", source = "Waits for script variable 0x26, then dims the palette; port routine as evidence" }
+Area_AngelTowerSkyUndim = { addr = 0x801F4AFC, type = "func", source = "Restores the palette's shade; port routine as evidence" }
+Area_AngelTowerSkyWarm = { addr = 0x801F4B3C, type = "func", source = "Draws the warming sky gradient from the timer; port routine as evidence" }
+Area_AngelTowerSkyWaitSound = { addr = 0x801F4D6C, type = "func", source = "Waits for script variable 0x32, then plays a sound; port routine as evidence" }
+Area_AngelTowerSkyDim = { addr = 0x801F4DC8, type = "func", source = "Draws the sky gradient with a shade that falls with the timer; port routine as evidence" }
+Area_AngelTowerSkyTrail = { addr = 0x801F4F88, type = "func", source = "Draws the sky and the closing trail; port routine as evidence" }
+Area_AngelTowerSkyFlash = { addr = 0x801F50C4, type = "func", source = "Draws a white sky and plays two sounds; port routine as evidence" }
+Area_AngelTowerSkySpin = { addr = 0x801F5124, type = "func", source = "Holds the sky while the image turns; port routine as evidence" }
+Area_AngelTowerSkySpinFade = { addr = 0x801F51BC, type = "func", source = "Holds the sky while the image turns and fades; port routine as evidence" }
+Area_AngelTowerSkyWhiteOut = { addr = 0x801F52D8, type = "func", source = "Draws an opaque white full-screen quad and plays a sound; port routine as evidence" }
+Area_AngelTowerShadePalette = { addr = 0x801F5388, type = "func", source = "Scales the 16-bit palette work area by a shade factor" }
 Area_DrawGradient = { addr = 0x801F5428, type = "func", source = "Draws a full-screen two-tone colour gradient quad." }
+Area_ShowEntryDenied = { addr = 0x801F56EC, type = "func", source = "Shows the holy-ground or permit message of the entry check" }

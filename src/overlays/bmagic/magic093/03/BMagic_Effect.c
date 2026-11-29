@@ -128,7 +128,8 @@ MATCH void func_801EF3A4(void) {
     Effect_Reset();
 }
 
-MATCH void func_801EF3D8(void) {
+/* func_801EF3D8 */
+MATCH void BMagic_DispatchEffectModeAt4(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 4), 1, g_Self);
 }
 

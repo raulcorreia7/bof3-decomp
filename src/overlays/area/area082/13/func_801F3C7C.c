@@ -7,5 +7,5 @@ MATCH void func_801F3C7C(void) {
         SELF(Actor)->param.unk_0B = 1;
         SELF(Actor)->header.step += 1;
     }
-    func_801F4430();
+    Area_AngelTowerSpinDrawImage();
 }

@@ -13,7 +13,7 @@ MATCH void func_801EEC28(void) {
     handlers = D_801EEC04;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
 
-    BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, func_801EF8A8);
+    BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_DispatchEffectModeAt6);
 }
 
 MATCH void func_801EED48(void) {
@@ -180,7 +180,8 @@ MATCH void func_801EF698(void) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 1, sizeof(POLY_FT4));
 }
 
-MATCH void func_801EF8A8(void) {
+/* func_801EF8A8 */
+MATCH void BMagic_DispatchEffectModeAt6(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 6), 1, g_Self);
 }
 

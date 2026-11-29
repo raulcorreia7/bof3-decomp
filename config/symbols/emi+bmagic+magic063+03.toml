@@ -12,6 +12,7 @@ BMagic_SuddenDeathSpawn = { addr = 0x801EECF8, type = "func", source = "SuddenDe
 Effect_StartOnZeroTick = { addr = 0x801EEEE4, type = "func", source = "When the effect ticker (byte 0x0B) is zero raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic063 (SuddenDeath)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEF30, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic063." }
 Effect_EndOnZeroTick = { addr = 0x801EF2E4, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the targets of the side mask in byte 0x04, lowers the active battler's ticker and clears the effect in magic063 (SuddenDeath)." }
+BMagic_DispatchEffectModeAt1 = { addr = 0x801EF340, type = "func", source = "Runs the handler that byte 0x01 of g_BMagicOrbit selects from g_BMagicEffectModeRoutines, starting at entry 1." }
 Effect_StartOrbit = { addr = 0x801EF40C, type = "func", source = "Starts the next cycle of the orbiting effect of magic063: picks its angle, radius and random timers." }
 BMagic_SuddenDeathBurstClose = { addr = 0x801EF5CC, type = "func", source = "SuddenDeath effect routine: burst close. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_StepOrbit = { addr = 0x801EF704, type = "func", source = "Turns the orbiting effect of magic063 one step around its battler and ages its timers." }

@@ -10,7 +10,8 @@ extern u8  D_801EC2E4;
 extern s16 g_ScratchPadHalves;
 
 extern StepRoutines3 D_801EEC04;
-void                 func_801EF36C(void);
+/* func_801EF36C */
+void                 BMagic_DispatchEffectModeAt1(void);
 extern StepRoutines3 D_801EEC10;
 extern StepRoutines3 D_801EEC1C;
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
