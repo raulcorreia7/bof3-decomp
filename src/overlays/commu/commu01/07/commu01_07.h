@@ -40,14 +40,12 @@ ASSERT_SIZE(CommuSelectionPair, 0x2);
 
 /* A piece of the fairy screens: the texture position and size, then the palette column and row. */
 typedef struct FairyPiece {
-    u8 u;
-    u8 v;
-    u8 w;
-    u8 h;
-    u8 clut_x;
-    u8 clut_y;
+    UvRect uv;
+    u8     clut_x;
+    u8     clut_y;
 } FairyPiece;
 
+ASSERT_OFFSET(FairyPiece, clut_x, 0x4);
 ASSERT_SIZE(FairyPiece, 0x6);
 
 /* The caption rows of g_FairyMenuText the room type list takes before the option lists. */

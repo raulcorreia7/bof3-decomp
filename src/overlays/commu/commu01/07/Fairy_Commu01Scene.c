@@ -1053,8 +1053,8 @@ MATCH void Fairy_DrawPiece(s16 x, s16 y, u8 piece) {
     sprite = GFX_CURSOR(SPRT);
     SetSprt(sprite);
     setXY0(sprite, x, y);
-    setUV0(sprite, g_FairyPieces[piece].u, g_FairyPieces[piece].v);
-    setWH(sprite, g_FairyPieces[piece].w, g_FairyPieces[piece].h);
+    setUV0(sprite, g_FairyPieces[piece].uv.u, g_FairyPieces[piece].uv.v);
+    setWH(sprite, g_FairyPieces[piece].uv.w, g_FairyPieces[piece].uv.h);
     sprite->clut = getClut(g_FairyPieces[piece].clut_x, g_FairyPieces[piece].clut_y + 0x1E0);
     setRGB0(sprite, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
