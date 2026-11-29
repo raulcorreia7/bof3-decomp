@@ -11,7 +11,7 @@ MATCH void Area_BlackShipBranchOnOccupied(void) {
         s32 off = i * 2;
         x       = (D_801F6B2C[off] << 16) | 0x8000;
         y       = (D_801F6B2D[off] << 16) | 0x8000;
-        if (SELF(Actor)->pos.x.fixed == x && SELF(Actor)->pos.y.fixed == y && Area_BlackShipFindObjectAtCell(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) != none) {
+        if (SELF(Actor)->pos.x.fixed == x && SELF(Actor)->pos.y.fixed == y && Area_BlackShipFindActorAtCell(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) != none) {
             break;
         }
     }

@@ -58,7 +58,7 @@ segments:
       - [0x1148, c, Area_ClearActor_801F3D48]
       - [0x1168, c, Area_ClearActor_801F3D68]
       - [0x1188, c, func_801F3D88]
-      - [0x120C, c, Area_RunModeRoutine]
+      - [0x120C, c, Area_DispatchMode]
       - [0x1250, c, func_801F3E50]
       - [0x128C, c, func_801F3E8C]
       - [0x1378, c, func_801F3F78]

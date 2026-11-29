@@ -108,7 +108,7 @@ void            Area_BlackShipGateDraw(void);
 s32             Area_BlackShipStepTrigger(s32 x, s32 y);
 s32             func_801F5BCC(s16 height);
 /* func_801F5C60 */
-u8              Area_BlackShipFindObjectAtCell(s32 x, s32 y);
+u8              Area_BlackShipFindActorAtCell(s32 x, s32 y);
 u8              func_801F5D1C(void);
 /* The overlay's companion steps the wrappers enter. */
 /* func_801F5D98 */

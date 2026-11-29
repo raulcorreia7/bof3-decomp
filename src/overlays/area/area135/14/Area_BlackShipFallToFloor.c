@@ -33,7 +33,7 @@ MATCH void Area_BlackShipFallToFloor(void) {
         y &= 65535;
         y |= (hi + 1) << 16;
     } while (row < 2);
-    selection                   = Area_BlackShipFindObjectAtCell(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
+    selection                   = Area_BlackShipFindActorAtCell(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     g_SceneEventState.selection = selection;
     if (selection != 0xFF) {
         func_801F5BCC(Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) + 0x280);

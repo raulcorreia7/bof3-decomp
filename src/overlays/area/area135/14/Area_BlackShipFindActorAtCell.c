@@ -1,7 +1,7 @@
 #include "area135_14.h"
 
 /* func_801F5C60 */
-MATCH u8 Area_BlackShipFindObjectAtCell(s32 x, s32 y) {
+MATCH u8 Area_BlackShipFindActorAtCell(s32 x, s32 y) {
     u8 i;
 
     for (i = 0; i < 0x1E; i++) {

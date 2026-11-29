@@ -6,7 +6,7 @@ Area_DoNothing_801F3D38 = { addr = 0x801F3D38, type = "func", source = "Area bod
 Area_DoNothing_801F3D40 = { addr = 0x801F3D40, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ClearActor_801F3D48 = { addr = 0x801F3D48, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_ClearActor_801F3D68 = { addr = 0x801F3D68, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
-Area_RunModeRoutine = { addr = 0x801F3E0C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_DispatchMode = { addr = 0x801F3E0C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ClearActor_801F41B0 = { addr = 0x801F41B0, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_ClearActor_801F453C = { addr = 0x801F453C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_ClearActor_801F46AC = { addr = 0x801F46AC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }

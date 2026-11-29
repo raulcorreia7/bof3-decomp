@@ -1,9 +1,3 @@
 #include "area008_13.h"
 
-/* func_801F461C */
-MATCH void Area_ClearCellCodes(void) {
-    Area_CellSetCode(85, 28, 0);
-    Area_CellSetCode(85, 29, 0);
-    Area_CellSetCode(84, 28, 0);
-    Area_CellSetCode(84, 29, 0);
-}
+#include "overlays/area/shared/Area_ClearCellCodes.h"

@@ -49,7 +49,7 @@ Area_BlackShipSpawnAtLeader = { addr = 0x801F50B0, type = "func", source = "blac
 Area_BlackShipCellTrigger = { addr = 0x801F5130, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipStepTrigger = { addr = 0x801F5208, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipInit = { addr = 0x801F5A44, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
-Area_BlackShipFindObjectAtCell = { addr = 0x801F5C60, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipFindActorAtCell = { addr = 0x801F5C60, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipBlockCells = { addr = 0x801F5D98, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipFreeCells = { addr = 0x801F5F28, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipOpenMessage = { addr = 0x801F61A8, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }

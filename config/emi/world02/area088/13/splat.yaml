@@ -52,7 +52,7 @@ segments:
       - [0x211C, c, Actor_SpawnFlock]
       - [0x2258, c, Actor_StartFlying]
       - [0x2488, c, Actor_Fly]
-      - [0x252C, c, Area_RunModeRoutine]
+      - [0x252C, c, Area_DispatchMode]
       - [0x2570, c, func_801F5170]
       - [0x26A0, c, Area_StepStreamSetDrawMode]
       - [0x26C8, c, WorldMap_UpdateClouds]
