@@ -11,9 +11,7 @@ MATCH void func_801F4DF0(s32 x, s32 y, s16 radius, u16 angle) {
         angle += ANGLE_45 / 2;
         prim->x2 = x + FIXED_MUL(radius, rcos(angle));
         prim->y2 = y + FIXED_MUL(radius, rsin(angle));
-        prim->r0 = D_801F6138[SELF(Actor)->unk_06][0];
-        prim->g0 = D_801F6138[SELF(Actor)->unk_06][1];
-        prim->b0 = D_801F6138[SELF(Actor)->unk_06][2];
+        setRGB0(prim, D_801F6138[SELF(Actor)->unk_06][0], D_801F6138[SELF(Actor)->unk_06][1], D_801F6138[SELF(Actor)->unk_06][2]);
         setRGB1(prim, 0, 0, 0);
         setRGB2(prim, 0, 0, 0);
         {

@@ -43,7 +43,7 @@ from pathlib import Path
 from bof3.adapters.config import SPLIT, read_symbols
 from bof3.adapters.git import changed_files, git, ls_files, ok
 from bof3.diff import added_lines as added_diff_lines
-from bof3.diff import renames
+from bof3.diff import removed_lines, renames
 from bof3.resolve.layout import target_of
 
 BASELINE = Path("config/address_names.txt")
@@ -430,10 +430,16 @@ def base_text(ref: str, path: str) -> str:
 
 
 def added_lines(ref: str):
-    """Yield (path, line, text) for each line a change adds under include/ or src/."""
-    yield from added_diff_lines(
-        git("diff", "-U0", f"{ref}...HEAD", "--", *ROOTS, check=False)
-    )
+    """Yield (path, line, text) for each line a change adds under include/ or src/.
+
+    A line the change also removes elsewhere moved with its function (a file folded into
+    another), so it is not new.
+    """
+    diff = git("diff", "-U0", f"{ref}...HEAD", "--", *ROOTS, check=False)
+    moved = {text.strip() for text in removed_lines(diff)}
+    for path, line, text in added_diff_lines(diff):
+        if text.strip() not in moved:
+            yield path, line, text
 
 
 def offenders(text: str) -> set[str]:
@@ -558,6 +564,11 @@ def _report_new_offsets(ref: str) -> bool:
         grown[path] = {
             name: after.get(name, 0) - before.get(name, 0)
             for name in set(after) | set(before)
+        }
+    for path in changed_files("--diff-filter=D", f"{ref}...HEAD", "--", *ROOTS):
+        texts[path] = ""
+        grown[path] = {
+            name: -count for name, count in macro_counts(base_text(ref, path)).items()
         }
     # An access a file lost to a sibling of its folder moved with its code: it is not new.
     freed: dict[tuple[str, str], int] = {}

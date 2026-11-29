@@ -11,8 +11,6 @@ extern u8 D_80144908[];
 
 extern u8 D_80144F5F;
 
-extern u8 D_80146134;
-
 /* kept: written as g_ScenarioState.flags_01, func_801F8850 changes size and the image symbols move. */
 extern u8 D_80146871;
 extern u8 D_80148660;

@@ -110,6 +110,7 @@ typedef struct SceneSampleSet {
 
 ASSERT_OFFSET(SceneSampleSet, flags, 0x03);
 ASSERT_OFFSET(SceneSampleSet, tracks, 0x04);
+ASSERT_SIZE(SceneSampleSet, 0x8);
 
 extern SceneSampleSet D_801F6298;
 

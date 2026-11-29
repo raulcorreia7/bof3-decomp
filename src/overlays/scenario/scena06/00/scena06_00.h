@@ -8,23 +8,8 @@
 #include "overlays/scenario/scenario.h"
 #include "sys/exe.h"
 
-extern u8  D_80144DF5;
-extern u16 D_80144DF8;
-extern u16 D_80144E00;
-
 void func_801FD29C(void);
 
-extern u16 D_80144E04;
-
-extern u16 D_80144E06;
-extern u16 D_80144E08;
-extern u16 D_80144E0A;
-extern u16 D_80144E20;
-extern u16 D_80144E24;
-
-extern u16                   D_80144E26;
-extern u16                   D_80144E28;
-extern u16                   D_80144E2A;
 extern u16                   D_80146258;
 extern s8                    D_8014865F;
 extern u8                    D_80148660;

@@ -49,6 +49,8 @@ typedef struct Area199TrailCell {
     u8 flag;
 } Area199TrailCell;
 
+ASSERT_SIZE(Area199TrailCell, 0x3);
+
 extern Area199TrailCell g_Area199TrailCells[32][2]; /* D_801F54D0 */
 extern s8               D_801F54D2;
 extern s8               D_801F54D5;

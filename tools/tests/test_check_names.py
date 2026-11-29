@@ -248,6 +248,31 @@ def test_offset_macro_moved_to_a_sibling_file_is_not_new(
     assert check_names.main(["--diff", "HEAD~1"]) == 0, capsys.readouterr().err
 
 
+def test_files_folded_into_one_unit_add_no_new_names_or_offsets(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    def git(*args: str) -> None:
+        subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True)
+
+    git("init", "-q")
+    git("config", "user.email", "t@t")
+    git("config", "user.name", "t")
+    (tmp_path / "src").mkdir()
+    first = "MATCH void f(s32 arg0) { SP_REF(u8, 0x0u) = arg0; }\n"
+    second = "MATCH void g(s32 arg0) { SP_REF(u8, 0x4u) = arg0; }\n"
+    (tmp_path / "src/f.c").write_text(first)
+    (tmp_path / "src/g.c").write_text(second)
+    git("add", ".")
+    git("commit", "-qm", "base")
+    git("rm", "-q", "src/f.c", "src/g.c")
+    (tmp_path / "src").mkdir(exist_ok=True)
+    (tmp_path / "src/unit.c").write_text(first + "\n" + second)
+    git("add", ".")
+    git("commit", "-qm", "fold")
+    monkeypatch.chdir(tmp_path)
+    assert check_names.main(["--diff", "HEAD~1"]) == 0, capsys.readouterr().err
+
+
 NAMING = """\
 Engine modules (`src/engine/<module>`):
 

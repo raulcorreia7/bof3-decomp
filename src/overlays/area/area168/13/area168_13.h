@@ -35,6 +35,8 @@ typedef struct LineEndpoints {
     s32 to;
 } LineEndpoints;
 
+ASSERT_SIZE(LineEndpoints, 0x8);
+
 /* The line endpoint table the mode walks. */
 extern LineEndpoints D_801F4B44[];
 

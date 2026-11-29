@@ -687,8 +687,7 @@ MATCH void Fairy_DrawChannelBar(s16 x, s16 y, s16 width, u8 channel, u8 blink) {
 
     poly = (POLY_G4*)g_GfxPrimCursor;
     SetPolyG4(poly);
-    poly->x0 = x;
-    poly->y0 = middle;
+    setXY0(poly, x, middle);
     poly->x1 = x + width;
     poly->y1 = middle;
     poly->x2 = poly->x0;

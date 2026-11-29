@@ -8,6 +8,8 @@ typedef struct WorldCloudTexture {
     u8 cell_size[4];
 } WorldCloudTexture;
 
+ASSERT_SIZE(WorldCloudTexture, 0xc);
+
 /* The layer is skipped when the target cell is this many cells or more away on both axes. */
 #define WORLDMAP_CLOUD_DRAW_RANGE 26
 

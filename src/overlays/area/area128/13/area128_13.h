@@ -23,6 +23,8 @@ typedef struct AreaGlowReach {
     s16 z;
 } AreaGlowReach;
 
+ASSERT_SIZE(AreaGlowReach, 0x4);
+
 extern AreaGlowPoint D_801F32E0[];
 extern AreaGlowReach D_801F3328[];
 /* The glow quads func_801F2C04 draws. */
