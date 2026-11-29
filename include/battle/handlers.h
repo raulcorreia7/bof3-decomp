@@ -22,7 +22,8 @@ typedef u8 (*BossEventCallback)(u32 event);
 
 /* func_800AC844 */
 void        Battle_ShowActorEntry(u8 entry_id);
-void        func_800AC934(u8 entry_id);
+/* func_800AC934 */
+void        Battle_ClearActorEntry(u8 entry_id);
 s32         func_800ACFF4(void);
 /* func_801DDED8 */
 void        Battle_EndVictory(void);
@@ -37,9 +38,11 @@ u8          func_801E30F8(void);
 u8          func_801E3160(void);
 /* func_801E54EC */
 void        Battle_DefeatEnemy(void);
-void        func_801E567C(void);
+/* func_801E567C */
+void        Battle_ResetEnemyTurn(void);
 /* func_801E5704 */
 void        Battle_TriggerCritical(void);
+/* Battle_DrawBlackScreen */
 /* func_801EF318 */
-extern void func_801EF318(void);
+extern void Battle_DrawBlackScreen(void);
 #endif

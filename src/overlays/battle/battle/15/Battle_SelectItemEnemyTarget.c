@@ -17,7 +17,7 @@ MATCH void Battle_SelectItemEnemyTarget(void) {
     trigger = INPUT_REPEATED(held, INPUT_DIRECTIONAL);
     if ((trigger & (PADLup | PADLdown)) != 0) {
         if ((Item_GetFlags(g_UIPanelTasks[16].unk_0A, g_ItemCategoryIds[g_UIPanelTasks[16].unk_0A][g_UIPanelTasks[16].unk_0C]) & ITEM_USABLE_MENU) != 0u) {
-            if (func_8009AF7C() != 0u) {
+            if (Battle_ReturnTrue() != 0u) {
                 g_BattleActorTurn->command.target = 0u;
             } else {
                 g_BattleActorTurn->command.target = Battle_TargetNext(0);
@@ -30,11 +30,11 @@ MATCH void Battle_SelectItemEnemyTarget(void) {
         }
     }
     if ((trigger & PADLright) != 0) {
-        g_BattleActorTurn->command.target = Battle_TargetNext(func_801DD7D8(g_Battle.enemy_count + 2, 3, ACTOR_TARGET_STEP(+1)) & BYTE_MASK);
+        g_BattleActorTurn->command.target = Battle_TargetNext(Battle_WrapTargetIndex(g_Battle.enemy_count + 2, 3, ACTOR_TARGET_STEP(+1)) & BYTE_MASK);
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
     if ((trigger & PADLleft) != 0) {
-        g_BattleActorTurn->command.target = Battle_TargetPrev(func_801DD7D8(g_Battle.enemy_count + 2, 3, ACTOR_TARGET_STEP(-1)) & BYTE_MASK);
+        g_BattleActorTurn->command.target = Battle_TargetPrev(Battle_WrapTargetIndex(g_Battle.enemy_count + 2, 3, ACTOR_TARGET_STEP(-1)) & BYTE_MASK);
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
 }

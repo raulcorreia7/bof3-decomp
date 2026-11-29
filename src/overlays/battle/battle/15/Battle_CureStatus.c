@@ -67,7 +67,7 @@ MATCH u16 Battle_CureStatus(u8 battler_index, u16 status_mask) {
         saved_work                               = g_BattleWorkCell;
         g_Game.members[battler_index].chr.status = status;
         g_BattleWorkCell                         = battler;
-        func_801DDAB4(g_Game.members[battler_index].chr.status);
+        Battle_StartStatusFade(g_Game.members[battler_index].chr.status);
     } else {
         volatile u8* battler;
         battler = (u8*)(&((volatile EnemyBattler*)g_BattleEnemies)[battler_index]);
@@ -75,7 +75,7 @@ MATCH u16 Battle_CureStatus(u8 battler_index, u16 status_mask) {
         saved_work                            = g_BattleWorkCell;
         ENEMY_COMBATANT(battler_index).status = status;
         g_BattleWorkCell                      = battler;
-        func_801DDAB4(ENEMY_COMBATANT(battler_index).status);
+        Battle_StartStatusFade(ENEMY_COMBATANT(battler_index).status);
     }
 
     g_BattleWorkCell = saved_work;

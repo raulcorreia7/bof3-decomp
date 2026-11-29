@@ -89,6 +89,6 @@ MATCH void func_801DF3F8(void) {
         actor->pos.y.fixed = y_pos;
     }
     if (!(g_Game.current->u.turn.damage_flags.value & BATTLER_DAMAGE_SKIP_ACTION_STEP)) {
-        func_801DEDE4();
+        Battle_StepActorAnim();
     }
 }

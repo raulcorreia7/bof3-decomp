@@ -51,7 +51,7 @@ MATCH void Battle_Reset(void) {
     g_Battle.dragon_form          = 0;
     g_AreaCameraHeightDelta       = 0;
     func_800ABBA4();
-    func_801E5A38();
+    Battle_ClearEffectSlots();
     func_801DDB7C();
     for (slot = 0; slot < 3; slot++) {
         if (ACTOR_IN_USE(g_Game.members[slot])) {

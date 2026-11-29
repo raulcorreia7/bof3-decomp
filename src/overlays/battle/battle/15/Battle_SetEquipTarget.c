@@ -11,7 +11,7 @@ MATCH void Battle_SetEquipTarget(void) {
         g_BattleActorTurn->command.target = Battle_TargetNext(3);
         g_Battle.ui_mode                  = 1;
     } else {
-        if (func_8009AF7C() != 0u) {
+        if (Battle_ReturnTrue() != 0u) {
             g_BattleActorTurn->command.target = 0u;
         } else {
             g_BattleActorTurn->command.target = Battle_TargetNext(0);

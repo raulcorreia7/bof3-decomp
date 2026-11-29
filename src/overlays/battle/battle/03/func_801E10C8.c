@@ -42,6 +42,6 @@ MATCH void func_801E10C8(void) {
             Battle_QueueEvent(2, 0, 0, 45, UI_MessageGetText(cue));
         }
         SELF(PartyMember)->unk_03 = 2;
-        func_801DEDE4();
+        Battle_StepActorAnim();
     }
 }

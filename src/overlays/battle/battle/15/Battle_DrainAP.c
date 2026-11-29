@@ -30,7 +30,7 @@ MATCH void Battle_DrainAP(void) {
             }
             gained = Char_AddPoints(&ENEMY_COMBATANT(g_Battle.active_battler).ap, ENEMY_COMBATANT(g_Battle.active_battler).stats.max_ap, g_Battle.target_record->ap_change);
         }
-        func_800AAEBC(-gained, g_BattleActiveBattler_nv);
+        Battle_QueueActionEffect(-gained, g_BattleActiveBattler_nv);
         g_Battle.action->unk_08 = 0;
         return;
     }

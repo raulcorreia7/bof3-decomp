@@ -147,7 +147,7 @@ ASSERT_OFFSET(BattleSelectionType, mask, 0x00);
 ASSERT_SIZE(BattleSelectionType, 0x14);
 
 /* The word at +0x60 of a queued slot. battle/battle/15 stores the action's target
- * index there (func_800AAEBC) and battle/battle/03 reads the low halfword of it to
+ * index there (Battle_QueueActionEffect) and battle/battle/03 reads the low halfword of it to
  * draw the capture count (Battle_UpdateDamageNumber loads it with `lhu` and hands it to
  * func_801D9684), so the cell carries both widths. */
 typedef union BattleTargetIndex {
@@ -353,7 +353,7 @@ ASSERT_OFFSET(BattlePanel, battler, 0x08);
 ASSERT_SIZE(BattlePanel, 0x24);
 
 /* The byte view of a battle panel task's +0x12 and +0x14 cells. battle/battle/15
- * reads those cells as bytes (Battle_DrawCommandList, func_800B0F9C) and as
+ * reads those cells as bytes (Battle_DrawCommandList, Battle_DrawGeneList) and as
  * halfwords, so the cells keep two views. This view starts at the panel
  * task's base, so a unit that holds the panel pointer reads the bytes
  * through it. */
@@ -1069,7 +1069,7 @@ typedef struct BattleState {
     /* 0xCC */ BossEventCallback boss_event_hook;
     /* 0xD0 */ u8                unk_D0[2];
     /* 0xD2 */ u16               level;       /* the victory level-up panel: the level of the cursor character */
-    /* 0xD4 */ u16               level_shown; /* that level plus func_801EF928(column, 0), the number the panel prints */
+    /* 0xD4 */ u16               level_shown; /* that level plus Battle_GetLevelUpGain(column, 0), the number the panel prints */
     /* 0xD6 */ u8                unk_D6[8];
     /* 0xDE */ u16               unk_DE; /* boss055 reads the script index here; boss001 counts frames in it */
     /* 0xE0 */ u16               action_id;

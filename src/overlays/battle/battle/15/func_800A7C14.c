@@ -23,19 +23,19 @@ MATCH void func_800A7C14(u8 slot) {
     battler->hp           = max_hp;
 
     D_801EBEF0.power     = battler->base.power;
-    battler->stats.power = battler->base.power = func_801DE0AC(battler->base.power, D_800B4EE0[slot][1] * 10);
+    battler->stats.power = battler->base.power = Battle_ScaleStat(battler->base.power, D_800B4EE0[slot][1] * 10);
     D_801EBEF0.power                           = battler->stats.power - D_801EBEF0.power;
 
     D_801EBEF0.defense     = battler->base.defense;
-    battler->stats.defense = battler->base.defense = func_801DE0AC(battler->base.defense, D_800B4EE0[slot][2] * 10);
+    battler->stats.defense = battler->base.defense = Battle_ScaleStat(battler->base.defense, D_800B4EE0[slot][2] * 10);
     D_801EBEF0.defense                             = battler->stats.defense - D_801EBEF0.defense;
 
     D_801EBEF0.agility     = battler->base.agility;
-    battler->stats.agility = battler->base.agility = func_801DE0AC(battler->base.agility, D_800B4EE0[slot][3] * 10);
+    battler->stats.agility = battler->base.agility = Battle_ScaleStat(battler->base.agility, D_800B4EE0[slot][3] * 10);
     D_801EBEF0.agility                             = battler->stats.agility - D_801EBEF0.agility;
 
     D_801EBEF0.intelligence     = battler->base.intelligence;
-    battler->stats.intelligence = battler->base.intelligence = func_801DE0AC(battler->base.intelligence, D_800B4EE0[slot][4] * 10);
+    battler->stats.intelligence = battler->base.intelligence = Battle_ScaleStat(battler->base.intelligence, D_800B4EE0[slot][4] * 10);
     D_801EBEF0.intelligence                                  = battler->stats.intelligence - D_801EBEF0.intelligence;
 
     D_801EBEF0.resistances[0] = battler->stats.resistances[0] = battler->base.resistances[0] = D_800B4EE0[slot][5];

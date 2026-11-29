@@ -66,5 +66,5 @@ MATCH void func_801E0788(void) {
             SELF(PartyMember)->unk_03      = 0;
         }
     }
-    func_801DEDE4();
+    Battle_StepActorAnim();
 }

@@ -28,18 +28,18 @@ MATCH void func_8009A254(void) {
         }
     }
     if (input & PADLright) {
-        if (func_8009AF7C() & BYTE_MASK) {
-            g_BattleActorTurn->command.target = func_801DD7D8(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(+1));
+        if (Battle_ReturnTrue() & BYTE_MASK) {
+            g_BattleActorTurn->command.target = Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(+1));
         } else {
-            g_BattleActorTurn->command.target = Battle_TargetNext(func_801DD7D8(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(+1)) & BYTE_MASK);
+            g_BattleActorTurn->command.target = Battle_TargetNext(Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(+1)) & BYTE_MASK);
         }
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
     if (input & PADLleft) {
-        if (func_8009AF7C() & BYTE_MASK) {
-            g_BattleActorTurn->command.target = func_801DD7D8(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(-1));
+        if (Battle_ReturnTrue() & BYTE_MASK) {
+            g_BattleActorTurn->command.target = Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(-1));
         } else {
-            g_BattleActorTurn->command.target = Battle_TargetPrev(func_801DD7D8(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(-1)) & BYTE_MASK);
+            g_BattleActorTurn->command.target = Battle_TargetPrev(Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(-1)) & BYTE_MASK);
         }
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }

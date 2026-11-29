@@ -86,5 +86,5 @@ MATCH void Battle_AddStatus(u8 battler_index, u16 status_mask) {
         merged                       = ENEMY_COMBATANT(slot).status | g_Battle.pending_status;
         ENEMY_COMBATANT(slot).status = merged;
     }
-    func_801DDAB4(merged);
+    Battle_StartStatusFade(merged);
 }

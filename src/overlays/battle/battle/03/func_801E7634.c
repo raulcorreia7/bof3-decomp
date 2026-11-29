@@ -16,7 +16,7 @@ MATCH void func_801E7634(void) {
         Script_Select((g_BattleEffectBattler->facing + 4) & BYTE_MASK);
         GFX_PaletteFreeFadeTarget(&g_Game.members[SELF(PartyMember)->slot]);
         GFX_PaletteLoad((SELF(PartyMember)->slot << 6) + BATTLE_ACTION_BLOCK_TABLE, 0);
-        func_801DDAB4(g_Game.members[SELF(PartyMember)->slot].chr.status);
+        Battle_StartStatusFade(g_Game.members[SELF(PartyMember)->slot].chr.status);
         GFX_PaletteUploadRows();
         g_Game.current->u.turn.action_flags.value &= ~BATTLER_ACTION_DRAGON_FORM_QUEUED;
         func_801E0B64();

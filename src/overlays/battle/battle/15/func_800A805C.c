@@ -1,7 +1,7 @@
 #include "battle_15.h"
 
 /* sig-kept: the retail caller tests the result as a byte. */
-#define func_800A82A0 ((u8 (*)(u8))func_800A82A0)
+#define Battle_HasGene ((u8 (*)(u8))Battle_HasGene)
 
 /* picks the battle formation: collects the flag byte of each live,
  * non-active party slot, then accepts one of the six directional pairs,
@@ -31,7 +31,7 @@ MATCH u8 func_800A805C(void) {
             case 1:
             case 8:
                 if (slots[1] == 2 || slots[1] == 6) {
-                    if (func_800A82A0(7) != 0) {
+                    if (Battle_HasGene(7) != 0) {
                         D_800B6F5C = 1;
                         return 0xC;
                     }
@@ -45,7 +45,7 @@ MATCH u8 func_800A805C(void) {
                 break;
             case 4:
                 if (slots[1] == 5 || slots[1] == 8 || slots[1] == 1) {
-                    if (func_800A82A0(5) != 0) {
+                    if (Battle_HasGene(5) != 0) {
                         D_800B6F5C = 1;
                         return 0x12;
                     }
@@ -54,7 +54,7 @@ MATCH u8 func_800A805C(void) {
                 break;
             case 5:
                 if (slots[1] == 8 || slots[1] == 1 || slots[1] == 6) {
-                    if (func_800A82A0(0xD) != 0) {
+                    if (Battle_HasGene(0xD) != 0) {
                         D_800B6F5C = 1;
                         return 0x14;
                     }
@@ -63,7 +63,7 @@ MATCH u8 func_800A805C(void) {
                 break;
             case 6:
                 if (slots[1] == 2 || slots[1] == 4) {
-                    if (func_800A82A0(3) != 0) {
+                    if (Battle_HasGene(3) != 0) {
                         D_800B6F5C = 1;
                         return 0xE;
                     }

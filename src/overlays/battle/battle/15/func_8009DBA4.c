@@ -18,6 +18,6 @@ MATCH void func_8009DBA4(void) {
     }
     value = g_Battle.target_record->hp_change;
     if ((value < base) && (value != 0)) {
-        func_800A4238(4);
+        Battle_TryAddStatus(4);
     }
 }

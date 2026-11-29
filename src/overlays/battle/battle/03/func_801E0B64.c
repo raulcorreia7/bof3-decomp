@@ -45,7 +45,7 @@ MATCH void func_801E0B64(void) {
         } while (index < *band_count);
     }
 
-    func_800A4458();
+    Battle_ResetPartyStats();
 
     index = 0;
     if (g_BattlePartyCount != 0) {

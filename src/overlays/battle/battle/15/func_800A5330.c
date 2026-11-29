@@ -28,12 +28,12 @@ MATCH void func_800A5330(void) {
     if (row != GAME_NONE) {
         col = g_Battle.cursor.gene.column;
         if (D_800B7070[row][col] != 0) {
-            func_801DE60C(0, 1, 1, 0, GAME_NONE, UI_MessageGetText((u16)(col + (row * GENE_GRID_COLUMNS + GENE_NAME_TEXT))));
+            Battle_SetSlotEvent(0, 1, 1, 0, GAME_NONE, UI_MessageGetText((u16)(col + (row * GENE_GRID_COLUMNS + GENE_NAME_TEXT))));
         } else {
-            func_801DE60C(0, 1, 1, 0, GAME_NONE, UI_MessageGetText(BLANK_TEXT));
+            Battle_SetSlotEvent(0, 1, 1, 0, GAME_NONE, UI_MessageGetText(BLANK_TEXT));
         }
     } else {
-        func_801DE60C(0, 1, 1, 0, GAME_NONE, UI_MessageGetText(BLANK_TEXT));
+        Battle_SetSlotEvent(0, 1, 1, 0, GAME_NONE, UI_MessageGetText(BLANK_TEXT));
     }
 
     if (g_PadStates[0].pressed & g_InputMasks[BATTLE_INPUT_CANCEL]) {

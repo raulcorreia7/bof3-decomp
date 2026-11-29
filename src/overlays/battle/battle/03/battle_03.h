@@ -136,7 +136,7 @@ typedef struct {
     Callback modes[5];
 } BattleFormChangeStepRoutines;
 
-/* The panel task forwarder func_801EA1E0 calls the routine its selector names
+/* The panel task forwarder Battle_DispatchPanelTaskStep calls the routine its selector names
  * with the caller's seven words. */
 typedef struct {
     BattlePanelTaskCallback steps[3];
@@ -546,7 +546,8 @@ extern void        func_801D74D4(void);
 void               Battle_DrawPartyPanel(s16 x, s16 y);
 /* func_801D7A40 */
 void               Battle_DrawPanels(s16 x, s16 y);
-void               func_801D7D10(u8 clut_index, u16 x, u16 y, u16 width, u8 height, u8 shade);
+/* func_801D7D10 */
+void               Battle_DrawIcon(u8 clut_index, u16 x, u16 y, u16 width, u8 height, u8 shade);
 void               func_801D7EB0(s32 x, s32 y);
 void               func_801D8450(u32 panel_index);
 /* func_801D8690 */
@@ -558,7 +559,8 @@ void               Battle_OpenPartyPanel(u8 index);
 void               func_801D9388(u8 index);
 void               func_801D93E4(u8 mode);
 void               func_801D9428(u8 index);
-void               func_801D94D4(s32 x, u32 y, s32 clut_index, s32 text_value);
+/* func_801D94D4 */
+void               Battle_DrawSmallNumber(s32 x, u32 y, s32 clut_index, s32 text_value);
 /* func_801D9684 */
 void               Battle_DrawNumber(s16 x, s16 y, u8 palette, u16 value);
 void               func_801D9804(s32 x, s32 y, s32 clut_index, s32 glyph_index);
@@ -570,12 +572,14 @@ void               Battle_DrawWindowTile(s16 x, s16 y, u8 template_index, u8 sha
 bool               Battle_EndRound(void);
 s32                Battle_StepBattlers(void);
 void               func_801EA59C(u8* counter, s16* budget_max, u32 unused_a, u32 unused_b, s16* share, u8* budget, s16* step, u8* clear_flag);
-void               func_801D9DBC(s16 x, s16 y, u8 template_index, u16 packed_color, u8 semi_trans);
+/* func_801D9DBC */
+void               Battle_DrawTile(s16 x, s16 y, u8 template_index, u16 packed_color, u8 semi_trans);
 void               func_801D9E9C(s32 x, s32 y, s32 width, s32 second_width, u8 second);
 void               func_801DA078(s32 x, s32 y, s32 u_index);
 /* func_801DA408 */
 void               Battle_DrawLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
-void               func_801DA4B4(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
+/* func_801DA4B4 */
+void               Battle_DrawBlendedLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
 void               Battle_DrawPanelLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
 u8                 func_801DA69C(u32 enemy_index);
 void               func_801DA7D4(void);
@@ -586,7 +590,8 @@ u8                 func_801DB3E4(u32 battler_index, u32 average_threshold, u32 m
 u32                func_801DB434(u8 compare_value, u32 side);
 void               func_801DB494(void);
 u8                 func_801DB844(u32 battler_index);
-u8                 func_801DB9E4(u32 battler_index);
+/* func_801DB9E4 */
+u8                 Battle_CanBattlerAct(u32 battler_index);
 PartyMember*       func_801DBB20(u8 selector);
 /* func_801DBB78 */
 u32                Battle_ApplyDamage(u8 attacker_slot, u8 target_slot);
@@ -614,7 +619,8 @@ u8                 func_801DDE7C(u32 counter_index, u32 packed_value);
 void               func_801DE1D4(void);
 /* func_801DE43C */
 void               Battle_UpdateEvents(void);
-void               func_801DE60C(u32 slot, u8 event_type, u8 event_value, u8 group, u8 timer, u8* payload);
+/* func_801DE60C */
+void               Battle_SetSlotEvent(u32 slot, u8 event_type, u8 event_value, u8 group, u8 timer, u8* payload);
 void               func_801DE690(void);
 extern void        func_801DE698(void);
 extern void        func_801DE754(void);
@@ -629,12 +635,14 @@ void               Battle_SetTextEnemyName(u32 enemy_index);
 /* func_801DEA64 */
 void               Battle_ShowMessage(s32 message_slot);
 void               func_801DEAE0(void);
-void               func_801DEBC4(u32 script_index, u32 event_index);
+/* func_801DEBC4 */
+void               Battle_QueueScriptMessage(u32 script_index, u32 event_index);
 /* func_801DECE0 */
 void               Battle_UpdateParty(void);
 /* func_801DED54 */
 void               Battle_UpdatePartyActors(void);
-u8                 func_801DEDE4(void);
+/* func_801DEDE4 */
+u8                 Battle_StepActorAnim(void);
 u8                 Battle_IsPartyMemberBlocked(void);
 u8                 Battle_IsEnemyBlocked(void);
 u8                 Battle_IsEnemyBlockedOnce(void);
@@ -893,7 +901,8 @@ extern void        Battle_MovePanel(void);
 void               Battle_LightPanel(void);
 /* func_801EA1A4 */
 void               Battle_DimPanel(void);
-void               func_801EA1E0(s32 panel_arg0, s32 panel_arg1, s32 panel_arg2, s32 panel_arg3, s32 panel_arg4, s32 panel_arg5, s32 panel_arg6, u8* selector);
+/* func_801EA1E0 */
+void               Battle_DispatchPanelTaskStep(s32 panel_arg0, s32 panel_arg1, s32 panel_arg2, s32 panel_arg3, s32 panel_arg4, s32 panel_arg5, s32 panel_arg6, u8* selector);
 /* func_801EA650 */
 void               Battle_UpdateEventPanel(void);
 /* func_801EA728 */
@@ -1034,8 +1043,8 @@ static inline void BattleDrawPanelFrame(s32 x, s32 y, s32 type, s32 glyph0, s32 
     Battle_DrawPanelShape((s16)x, (s16)(y + 0x11), glyph1, 1);
     Battle_DrawPanelLine((s16)(x + 2), (s16)(y + 2), (s16)(x + width), (s16)(y + 2), r, g, b);
     Battle_DrawPanelLine((s16)(x + 2), (s16)(y + 3), (s16)(x + 2), (s16)(y + 0x10), r, g, b);
-    func_801DA4B4((s16)(x + width), (s16)(y + 2), (s16)(x + width), (s16)(y + 0x10), r, g, b);
-    func_801DA4B4((s16)(x + 2), (s16)(y + 0x10), (s16)(x + width), (s16)(y + 0x10), r, g, b);
+    Battle_DrawBlendedLine((s16)(x + width), (s16)(y + 2), (s16)(x + width), (s16)(y + 0x10), r, g, b);
+    Battle_DrawBlendedLine((s16)(x + 2), (s16)(y + 0x10), (s16)(x + width), (s16)(y + 0x10), r, g, b);
 }
 
 #endif

@@ -12,14 +12,14 @@ MATCH void Battle_RescaleStats(u8 slot) {
     } else {
         slot -= BATTLE_PARTY_CHARACTERS_COUNT;
 
-        g_BattleEnemyBattlers[slot].stats.power           = func_801DE0AC(g_BattleEnemyBattlers[slot].base.power, (g_BattleEnemyBattlers[slot].stat_multipliers[0] * 2) + 100);
-        g_BattleEnemyBattlers[slot].stats.defense         = func_801DE0AC(g_BattleEnemyBattlers[slot].base.defense, (g_BattleEnemyBattlers[slot].stat_multipliers[1] * 2) + 100);
-        g_BattleEnemyBattlers[slot].stats.agility         = func_801DE0AC(g_BattleEnemyBattlers[slot].base.agility, (g_BattleEnemyBattlers[slot].stat_multipliers[2] * 2) + 100);
-        g_BattleEnemyBattlers[slot].stats.intelligence    = func_801DE0AC(g_BattleEnemyBattlers[slot].base.intelligence, (g_BattleEnemyBattlers[slot].stat_multipliers[3] * 2) + 100);
-        g_BattleEnemyBattlers[slot].stats.reprisal_chance = func_801DE144(g_BattleEnemyBattlers[slot].base.reprisal_chance, (g_BattleEnemyBattlers[slot].stat_multipliers[4] * 2) + 100);
-        g_BattleEnemyBattlers[slot].stats.critical_chance = func_801DE144(g_BattleEnemyBattlers[slot].base.critical_chance, (g_BattleEnemyBattlers[slot].stat_multipliers[5] * 2) + 100);
-        g_BattleEnemyBattlers[slot].stats.evasion         = func_801DE144(g_BattleEnemyBattlers[slot].base.evasion, (g_BattleEnemyBattlers[slot].stat_multipliers[6] * 2) + 100);
-        g_BattleEnemyBattlers[slot].stats.accuracy        = func_801DE144(g_BattleEnemyBattlers[slot].base.accuracy, (g_BattleEnemyBattlers[slot].stat_multipliers[7] * 2) + 100);
+        g_BattleEnemyBattlers[slot].stats.power           = Battle_ScaleStat(g_BattleEnemyBattlers[slot].base.power, (g_BattleEnemyBattlers[slot].stat_multipliers[0] * 2) + 100);
+        g_BattleEnemyBattlers[slot].stats.defense         = Battle_ScaleStat(g_BattleEnemyBattlers[slot].base.defense, (g_BattleEnemyBattlers[slot].stat_multipliers[1] * 2) + 100);
+        g_BattleEnemyBattlers[slot].stats.agility         = Battle_ScaleStat(g_BattleEnemyBattlers[slot].base.agility, (g_BattleEnemyBattlers[slot].stat_multipliers[2] * 2) + 100);
+        g_BattleEnemyBattlers[slot].stats.intelligence    = Battle_ScaleStat(g_BattleEnemyBattlers[slot].base.intelligence, (g_BattleEnemyBattlers[slot].stat_multipliers[3] * 2) + 100);
+        g_BattleEnemyBattlers[slot].stats.reprisal_chance = Battle_ScaleRate(g_BattleEnemyBattlers[slot].base.reprisal_chance, (g_BattleEnemyBattlers[slot].stat_multipliers[4] * 2) + 100);
+        g_BattleEnemyBattlers[slot].stats.critical_chance = Battle_ScaleRate(g_BattleEnemyBattlers[slot].base.critical_chance, (g_BattleEnemyBattlers[slot].stat_multipliers[5] * 2) + 100);
+        g_BattleEnemyBattlers[slot].stats.evasion         = Battle_ScaleRate(g_BattleEnemyBattlers[slot].base.evasion, (g_BattleEnemyBattlers[slot].stat_multipliers[6] * 2) + 100);
+        g_BattleEnemyBattlers[slot].stats.accuracy        = Battle_ScaleRate(g_BattleEnemyBattlers[slot].base.accuracy, (g_BattleEnemyBattlers[slot].stat_multipliers[7] * 2) + 100);
 
         g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_FIRE]     = g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_FIRE];
         g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_FROST]    = g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_FROST];
@@ -42,8 +42,8 @@ MATCH void Battle_RescaleStats(u8 slot) {
             g_BattleEnemyBattlers[slot].stats.defense = 0;
             g_BattleEnemyBattlers[slot].stats.power   = total + bonus;
         }
-        g_BattleEnemyBattlers[slot].stats.power   = func_801DE0AC(g_BattleEnemyBattlers[slot].stats.power, 100);
-        g_BattleEnemyBattlers[slot].stats.defense = func_801DE0AC(g_BattleEnemyBattlers[slot].stats.defense, 100);
+        g_BattleEnemyBattlers[slot].stats.power   = Battle_ScaleStat(g_BattleEnemyBattlers[slot].stats.power, 100);
+        g_BattleEnemyBattlers[slot].stats.defense = Battle_ScaleStat(g_BattleEnemyBattlers[slot].stats.defense, 100);
     }
 
     if (g_BattleEnemyBattlers[slot].turn.action_flags.value & BATTLER_ACTION_HOLY_RESIST_ZERO) {

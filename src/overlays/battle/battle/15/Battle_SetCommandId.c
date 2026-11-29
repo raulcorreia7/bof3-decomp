@@ -9,7 +9,7 @@ MATCH void Battle_SetCommandId(void) {
         g_BattleActorTurn->command.target = Battle_TargetNext(3);
         g_Battle.ui_mode                  = 1u;
     } else {
-        if (func_80097EB8() != 0u) {
+        if (Battle_ReturnTrue_80097EB8() != 0u) {
             g_BattleActorTurn->command.target = 0u;
         } else {
             g_BattleActorTurn->command.target = Battle_TargetNext(0);

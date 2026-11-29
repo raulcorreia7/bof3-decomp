@@ -1,7 +1,7 @@
 #include "battle_03.h"
 
 MATCH void func_801E15CC(void) {
-    func_801DEDE4();
+    Battle_StepActorAnim();
     if (HAS_STATUS(*g_Game.current, STATUS_KO)) {
         SELF(PartyMember)->header.mode = 6;
         SELF(PartyMember)->header.step = 4;

@@ -29,6 +29,6 @@ MATCH void func_801F039C(s16 x, s16 y, s16 width, s16 height) {
     func_801DA5A8(x + 2, y + 2, x + width - 3, y + 2, r, g, b);
     height++;
     func_801DA5A8(x + 2, y + 3, x + 2, y + height, r, g, b);
-    func_801DA4B4(x + width - 3, y + 2, x + width - 3, y + height, r, g, b);
-    func_801DA4B4(x + 2, y + height, x + width - 3, y + height, r, g, b);
+    Battle_DrawBlendedLine(x + width - 3, y + 2, x + width - 3, y + height, r, g, b);
+    Battle_DrawBlendedLine(x + 2, y + height, x + width - 3, y + height, r, g, b);
 }

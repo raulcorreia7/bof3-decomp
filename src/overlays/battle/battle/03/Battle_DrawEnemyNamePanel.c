@@ -20,7 +20,7 @@ MATCH void Battle_DrawEnemyNamePanel(s32 x, s32 y, s32 slot) {
     g       = PSX_COLOR_G(color) << 3;
     b       = PSX_COLOR_B(color) << 3;
     Battle_DrawWindowTile(x, new_var, 8, 1);
-    func_801D9DBC((x + 6), ((new_var = y) + 0xB), 9, 0, 0);
+    Battle_DrawTile((x + 6), ((new_var = y) + 0xB), 9, 0, 0);
     Battle_DrawPanelShape(x, y, 2, 1);
     Battle_DrawPanelShape(x, (y + 0x13), 3, 1);
     panel_x = x;
@@ -28,7 +28,7 @@ MATCH void Battle_DrawEnemyNamePanel(s32 x, s32 y, s32 slot) {
     if (g_BattleEnemyBattlers[index].unk_7F == 1) {
         func_801D9E9C((s16)(x + 6), (s16)(y + 0xA), (u16)FIELD(u8, (u8*)g_UIPanelCurrent, 0xBu), (u16)g_UIPanelCurrent->flags, 1);
     } else {
-        func_801D94D4((s16)(x + 0x24), (s16)(y + 0xC), 0, 0xFFFF);
+        Battle_DrawSmallNumber((s16)(x + 0x24), (s16)(y + 0xC), 0, 0xFFFF);
     }
     if (func_801DA69C(index) != 0) {
         UI_TextDrawString((panel_x + 4), (panel_y + 3), 0, ENEMY_NAME_LENGTH, (const u8*)g_BattleEnemyBattlers[index].name);
@@ -36,6 +36,6 @@ MATCH void Battle_DrawEnemyNamePanel(s32 x, s32 y, s32 slot) {
     Battle_DrawPanelLine((panel_x + 2), (panel_y + 2), (panel_x + 0x49), (panel_y + 2), r, g, b);
     Battle_DrawPanelLine((panel_x + 2), (panel_y + 3), (panel_x + 2), (panel_y + 0x12), r, g, b);
     new_var = (panel_y + 2);
-    func_801DA4B4((panel_x + 0x49), new_var, (panel_x + 0x49), (panel_y + 0x12), r, g, b);
-    func_801DA4B4((panel_x + 2), (panel_y + 0x12), (panel_x + 0x49), (panel_y + 0x12), r, g, b);
+    Battle_DrawBlendedLine((panel_x + 0x49), new_var, (panel_x + 0x49), (panel_y + 0x12), r, g, b);
+    Battle_DrawBlendedLine((panel_x + 2), (panel_y + 0x12), (panel_x + 0x49), (panel_y + 0x12), r, g, b);
 }

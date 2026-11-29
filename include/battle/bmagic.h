@@ -47,7 +47,8 @@ void func_801EEEBC(void);
 void func_801EEEC0(void);
 void func_801EEED0(void);
 void func_801EEED4(void);
-void func_801EEEE0(void);
+/* func_801EEEE0 */
+void Battle_AdvanceUIModeOnPress(void);
 void func_801EEEE4(void);
 void func_801EEF08(void);
 void func_801EEF30(void);
@@ -77,7 +78,8 @@ void func_801EF010(void);
 void func_801EF014(void);
 void func_801EF02C(void);
 void func_801EF04C(void);
-void func_801EF054(void);
+/* func_801EF054 */
+void Battle_NextLevelUpMember(void);
 void func_801EF064(void);
 void func_801EF080(void);
 void func_801EF09C(void);

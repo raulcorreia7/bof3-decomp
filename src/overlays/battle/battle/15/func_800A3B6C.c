@@ -1,6 +1,6 @@
 #include "battle_15.h"
 
-s16 func_800A2D70(u8 battler_index, u16 element_mask);
+s16 Battle_GetElementResistance(u8 battler_index, u16 element_mask);
 
 MATCH u8 func_800A3B6C(u8 battler_index, u8 selection_type, u16 input_mask) {
     s32 rate;
@@ -17,7 +17,7 @@ MATCH u8 func_800A3B6C(u8 battler_index, u8 selection_type, u16 input_mask) {
     rate = *(u16*)&D_801EC2F2;
     rate = BATTLE_HIT_RATE_BASE - (rate / 5);
     CLAMP_MIN(rate, BATTLE_HIT_RATE_MIN);
-    temp = func_800A2D70((selection_type & BYTE_MASK), (input_mask & ELEM_ALL));
+    temp = Battle_GetElementResistance((selection_type & BYTE_MASK), (input_mask & ELEM_ALL));
     if (temp == -1) {
         ret = 0;
     } else {
