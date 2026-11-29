@@ -112,9 +112,11 @@ void func_801F7FFC(Scena03Quad* quad);
  * of its area. */
 s32 func_801FC7EC(s32 entry_x, s32 entry_y);
 s32 func_801FC8AC(s32 entry_x, s32 entry_y);
-s8  func_801FC944(s32 entry_x, s32 entry_y);
+/* func_801FC944 */
+s8  Scene_WyndiaLowerBeginAtStep5(s32 entry_x, s32 entry_y);
 s8  func_801FC9DC(s32 entry_x, s32 entry_y);
-s8  func_801FCAB8(s32 entry_x, s32 entry_y);
+/* func_801FCAB8 */
+s8  Scene_GenmelPart1BeginAtStep16(s32 entry_x, s32 entry_y);
 s8  func_801FCB4C(s32 entry_x, s32 entry_y);
 
 #endif

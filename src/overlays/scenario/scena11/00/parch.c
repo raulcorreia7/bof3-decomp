@@ -6,7 +6,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F8B84(void) {
+/* func_801F8B84 */
+MATCH void Scene_ParchPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_GameStateIndex == 2) {
@@ -231,5 +232,6 @@ MATCH void func_801F8B84(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F917C(void) {
+/* func_801F917C */
+MATCH void Scene_ModeIdle_801F917C(void) {
 }

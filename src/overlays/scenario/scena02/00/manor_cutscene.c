@@ -6,7 +6,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F9EA4(void) {
+/* func_801F9EA4 */
+MATCH void Scene_ManorCutsceneRun(void) {
     switch (g_ScenarioState.step) {
         case 0: {
             u8* vars;

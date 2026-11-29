@@ -6,7 +6,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F7C38(void) {
+/* func_801F7C38 */
+MATCH void Scene_ManorCourtyardPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScenarioState.step = 1;
@@ -132,14 +133,16 @@ MATCH void func_801F7C38(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F8068(void) {
+/* func_801F8068 */
+MATCH void Scene_ModeIdle_801F8068(void) {
 }
 
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F8070(void) {
+/* func_801F8070 */
+MATCH void Scene_ManorCourtyardPart3Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScenarioState.step = 1;
@@ -199,7 +202,8 @@ MATCH void func_801F8070(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F8264(void) {
+/* func_801F8264 */
+MATCH void Scene_ManorCourtyardPart4Run(void) {
     u8* state;
 
     state = &g_ScenarioState.step;

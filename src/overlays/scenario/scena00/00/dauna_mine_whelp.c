@@ -2,7 +2,8 @@
 #include "scena00_00.h"
 #include "area/map.h"
 
-MATCH void func_801FA7D8(void) {
+/* func_801FA7D8 */
+MATCH void Scene_DaunaMineWhelpPart1Run(void) {
     u32  bit;
     u8   id;
     u8   value;
@@ -270,7 +271,8 @@ MATCH void func_801FA7D8(void) {
     }
 }
 
-MATCH void func_801FAF6C(void) {
+/* func_801FAF6C */
+MATCH void Scene_DaunaMineWhelpPart2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScenarioState.step = D_801FCA5C[g_GameCellType];

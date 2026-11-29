@@ -449,7 +449,8 @@ MATCH void func_801FC410(void) {
 
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
-MATCH void func_801FC4AC(void* entity, void* bits) {
+/* func_801FC4AC */
+MATCH void Scene_WyndiaLowerBegin(void* entity, void* bits) {
     Game_SetScriptActive();
     SYS_SetFlag(bits, 20U);
     g_ScenarioState.state_04 = 4;
@@ -497,7 +498,8 @@ MATCH void func_801FC5FC(void) {
 MATCH void func_801FC688(void) {
 }
 
-MATCH s32 func_801FC690(void) {
+/* func_801FC690 */
+MATCH s32 Scene_GenmelPart2Begin(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 6;
     g_ScenarioState.step     = 0;
@@ -517,11 +519,11 @@ MATCH s8 Scene_Scenario3TestStepTrigger(s32 entry_x, s32 entry_y) {
     /* kept: the LOHU halfword compare matches retail; the plain u16 lvalue adds four bytes. */
     switch (LOHU(g_GameAreaId)) {
         case AREA_ID_WYNDIA_LOWER:
-            return func_801FC944(entry_x, entry_y);
+            return Scene_WyndiaLowerBeginAtStep5(entry_x, entry_y);
         case AREA_ID_WYNDIA_CASTLE_BASEMENT:
             return func_801FC8AC(entry_x, entry_y);
         case AREA_ID_GENMEL:
-            return func_801FCAB8(entry_x, entry_y);
+            return Scene_GenmelPart1BeginAtStep16(entry_x, entry_y);
         case AREA_ID_MOUNT_MYRNEG:
             return func_801FC7EC(entry_x, entry_y);
         case AREA_ID_EYGNOCK_ROAD:
@@ -570,7 +572,8 @@ MATCH s32 func_801FC8AC(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-MATCH s8 func_801FC944(s32 entry_x, s32 entry_y) {
+/* func_801FC944 */
+MATCH s8 Scene_WyndiaLowerBeginAtStep5(s32 entry_x, s32 entry_y) {
     if (SYS_TestFlag(g_SceneFlags, 21) == 0) {
         if (entry_y == TO_COORD(65) + COORD_HALF) {
             if (((entry_x >> 0x10) - 32) < 4U) {
@@ -617,7 +620,8 @@ MATCH s8 func_801FC9DC(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-MATCH s8 func_801FCAB8(s32 entry_x, s32 entry_y) {
+/* func_801FCAB8 */
+MATCH s8 Scene_GenmelPart1BeginAtStep16(s32 entry_x, s32 entry_y) {
     if (SYS_TestFlag(g_SceneFlags, 26) != 0) {
         if ((entry_x >> 0x10) == 21) {
             if (((entry_y >> 0x10) - 52) < 2U) {

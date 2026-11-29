@@ -14,6 +14,7 @@ func_801F6F70 = { addr = 0x801F6F70, alias = true, source = "Scene_DispatchEntit
 Scene_ClearActor = { addr = 0x801F74F8, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_RunFrame = { addr = 0x801F7F50, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
 Scene_ModeEnterArea = { addr = 0x801F7FA0, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
+Scene_ModeIdle = { addr = 0x801F86D0, type = "func", source = "scene mode 0 of the state_04 table, in the scena10_00 unit" }
 Scene_DispatchActor = { addr = 0x801FD464, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_Scenario10TestStepTrigger = { addr = 0x801FDB14, type = "func", source = "Scenario 10's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_Scenario10TestArriveTrigger = { addr = 0x801FE00C, type = "func", source = "Scenario 10's hook that tests the party arrival in an area against the scenario triggers; the port's routine at the same address is the scenario's ArriveHook slot." }

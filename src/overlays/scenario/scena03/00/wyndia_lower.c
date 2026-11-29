@@ -6,7 +6,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FA0A4(void) {
+/* func_801FA0A4 */
+MATCH void Scene_WyndiaLowerRun(void) {
     u16 timer;
 
     switch (g_ScenarioState.step) {

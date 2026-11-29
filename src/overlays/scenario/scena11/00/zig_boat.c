@@ -6,7 +6,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F778C(void) {
+/* func_801F778C */
+MATCH void Scene_ZigBoatPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_GameFlags |= 8;
@@ -180,7 +181,8 @@ MATCH void func_801F778C(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F7BFC(void) {
+/* func_801F7BFC */
+MATCH void Scene_ZigBoatPart2Run(void) {
     u8* state;
     s32 next;
 

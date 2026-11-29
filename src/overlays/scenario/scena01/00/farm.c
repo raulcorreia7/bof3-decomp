@@ -7,7 +7,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FC488(void) {
+/* func_801FC488 */
+MATCH void Scene_FarmPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScenarioState.step = 3;
@@ -69,7 +70,8 @@ MATCH void func_801FC488(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FC6B4(void) {
+/* func_801FC6B4 */
+MATCH void Scene_FarmPart2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -127,7 +129,8 @@ MATCH void func_801FC6B4(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FC890(void) {
+/* func_801FC890 */
+MATCH void Scene_ModeIdle_801FC890(void) {
 }
 
 #include "shared/etc.h"
@@ -138,7 +141,8 @@ MATCH void func_801FC890(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FC898(void) {
+/* func_801FC898 */
+MATCH void Scene_FarmPart4Run(void) {
     switch (g_ScenarioState.step) {
         case 0: {
             u8* vars;
@@ -262,7 +266,8 @@ MATCH void func_801FC898(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FCC24(void) {
+/* func_801FCC24 */
+MATCH void Scene_FarmPart5Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             SND_SeqStop(0, 0);
@@ -284,10 +289,12 @@ MATCH void func_801FCC24(void) {
     }
 }
 
-MATCH void func_801FCCF4(void) {
+/* func_801FCCF4 */
+MATCH void Scene_ModeIdle_801FCCF4(void) {
 }
 
-MATCH void func_801FCCFC(void) {
+/* func_801FCCFC */
+MATCH void Scene_FarmPart7Run(void) {
     u8* state;
 
     state = &g_ScenarioState.step;
@@ -308,7 +315,8 @@ MATCH void func_801FCCFC(void) {
     }
 }
 
-MATCH void func_801FCD9C(void) {
+/* func_801FCD9C */
+MATCH void Scene_FarmPart8Run(void) {
     u8* state;
 
     state = &g_ScenarioState.step;
@@ -327,7 +335,8 @@ MATCH void func_801FCD9C(void) {
     }
 }
 
-MATCH void func_801FCE30(void) {
+/* func_801FCE30 */
+MATCH void Scene_FarmPart9Run(void) {
     u8* state;
 
     state = &g_ScenarioState.step;

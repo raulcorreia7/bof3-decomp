@@ -436,7 +436,8 @@ MATCH void func_801F886C(void) {
     SYS_DISPATCH_BYTE(D_801FD1C4, g_ScenarioState.state_04);
 }
 
-MATCH void func_801F88A8(void) {
+/* func_801F88A8 */
+MATCH void Scene_ModeIdle(void) {
 }
 
 MATCH void func_801F88B0(void) {
@@ -483,7 +484,8 @@ MATCH void func_801F894C(void) {
     }
 }
 
-MATCH void func_801F89FC(void) {
+/* func_801F89FC */
+MATCH void Scene_ModeIdle_801F89FC(void) {
 }
 
 #if BOF3_USE_ASM

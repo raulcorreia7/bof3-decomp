@@ -10,7 +10,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FA844(void) {
+/* func_801FA844 */
+MATCH void Scene_CedarWoodsHousePart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScenarioState.step = 1;
@@ -311,7 +312,8 @@ MATCH void func_801FA844(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FB218(void) {
+/* func_801FB218 */
+MATCH void Scene_CedarWoodsHousePart2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScriptVars[0] = 0xA;
@@ -423,7 +425,8 @@ MATCH void func_801FB218(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FB5BC(void) {
+/* func_801FB5BC */
+MATCH void Scene_CedarWoodsHousePart3Run(void) {
     u8  slot;
     u8  v;
     u8* step;
@@ -549,7 +552,8 @@ MATCH void func_801FB5BC(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FBB1C(void) {
+/* func_801FBB1C */
+MATCH void Scene_CedarWoodsHousePart4Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {

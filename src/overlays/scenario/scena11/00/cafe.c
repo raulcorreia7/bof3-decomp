@@ -6,7 +6,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F83C8(void) {
+/* func_801F83C8 */
+MATCH void Scene_CafeRun(void) {
     u8           index;
     PartyMember* work;
 

@@ -61,5 +61,6 @@ MATCH void func_801F96E0(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F989C(void) {
+/* func_801F989C */
+MATCH void Scene_ModeIdle_801F989C(void) {
 }

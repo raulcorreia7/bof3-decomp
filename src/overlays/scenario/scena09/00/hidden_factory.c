@@ -6,7 +6,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F9498(void) {
+/* func_801F9498 */
+MATCH void Scene_HiddenFactoryPart1Run(void) {
     u8* game_state_index;
     u8* script_vars;
 
@@ -363,7 +364,8 @@ MATCH void func_801F9498(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FA08C(void) {
+/* func_801FA08C */
+MATCH void Scene_HiddenFactoryPart2Run(void) {
     u8* step = &g_ScenarioState.step;
 
     switch (*step) {
@@ -403,7 +405,8 @@ MATCH void func_801FA08C(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FA1F0(void) {
+/* func_801FA1F0 */
+MATCH void Scene_HiddenFactoryPart3Run(void) {
     Actor* work;
     u8     i;
     s32    x;

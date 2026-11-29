@@ -625,7 +625,8 @@ MATCH void func_801F863C(void) {
     SYS_DISPATCH_BYTE(D_801FA210, g_ScenarioState.state_04);
 }
 
-MATCH void func_801F8678(void) {
+/* func_801F8678 */
+MATCH void Scene_ModeIdle(void) {
 }
 
 /* Runs one step of the scena04 scenario script, picked by g_ScenarioState.step. */

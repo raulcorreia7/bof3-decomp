@@ -6,7 +6,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F7F08(void) {
+/* func_801F7F08 */
+MATCH void Scene_IngredientHuntRun(void) {
     u8  index;
     u8* name;
     u32 roll;
