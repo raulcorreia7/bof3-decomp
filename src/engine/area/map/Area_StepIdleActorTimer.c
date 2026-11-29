@@ -1,5 +1,7 @@
 #include "engine/game/00/game_00.h"
 
+#define AREA_SCENE_TIMER_EXPIRED Area_UpdateIdleActor
+
 /* func_801BC3B8 */
 /* Tick the scene timer and run Area_UpdateIdleActor when it expires, else the motion update. */
 MATCH void Area_StepIdleActorTimer(void) {
@@ -9,7 +11,7 @@ MATCH void Area_StepIdleActorTimer(void) {
     work  = SELF(Actor);
     timer = work->timer;
     if (timer == 0) {
-        Area_UpdateIdleActor();
+        AREA_SCENE_TIMER_EXPIRED();
         return;
     }
     work->timer = timer - 1;
