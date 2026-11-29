@@ -303,9 +303,7 @@ MATCH void func_801F74EC(void) {
     }
 }
 
-/* Draws the scenario line forward from the active point to the actor point in 0x8000 steps, then back
- * from the far corner to the actor point.
- */
+/* Draws the scenario line forward from the active point to the actor point in 0x8000 steps, then back from the far corner to the actor point. */
 MATCH void func_801F7670(void) {
     FAKE_STACK_PADS(u8, 8);
     SceneEffect*   work;
@@ -371,9 +369,7 @@ MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
-/* Draws the scenario line between two transformed points with the given color and appends one
- * LINE_F2 primitive.
- */
+/* Draws the scenario line between two transformed points with the given color and appends one LINE_F2 primitive. */
 MATCH void func_801F78EC(volatile SceneLinePoint to, volatile SceneLinePoint from, RGBU8 color) {
     LINE_F2* prim;
     SVECTOR  vec;
@@ -663,11 +659,9 @@ MATCH void func_801F8360(void) {
     } while (i < 24);
 }
 
-/* The current scenario work object. The cell is a volatile pointer so every
- * read of it stays its own load, as in the shipped image. */
+/* The cell is a volatile pointer so every read of it stays its own load, as in the shipped image. */
 
-/* Scene_DrawTriangle saves the active effect's rotation across a triangle draw;
- * Actor_BuildTransformMatrix passes the three angles to RotMatrix. */
+/* Scene_DrawTriangle saves the active effect's rotation across a triangle draw; Actor_BuildTransformMatrix passes the three angles to RotMatrix. */
 typedef struct SceneRotation {
     Angle3 angle;
     s32    unk_0C; /* 0x0C */

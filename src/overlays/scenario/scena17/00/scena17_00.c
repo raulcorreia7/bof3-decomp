@@ -173,8 +173,7 @@ MATCH void func_801F7C6C(void) {
     }
 }
 
-/* The script counter is read and written through one materialized address (a0), so the increment
- * store lands in the jump's delay slot; a direct g_ScenarioState.state_04 += 1 reloads the address per access. */
+/* The script counter is read and written through one materialized address (a0), so the increment store lands in the jump's delay slot; a direct g_ScenarioState.state_04 += 1 reloads the address per access. */
 MATCH void func_801F7D08(void) {
     s32 height;
     s8* step;

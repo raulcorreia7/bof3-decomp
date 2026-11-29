@@ -6,7 +6,6 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 #include "overlays/scenario/shared/Scene_AppendTrailDots.h"
 
-/* Draws a fan of colored triangles. */
 /* func_801D147C */
 MATCH void GFX_DrawColorFan(s32* pos, s16 origin, s32 flags) {
     DVECTOR  screen;
@@ -449,8 +448,7 @@ MATCH void Scene_Scenario15RingGrow(void) {
     }
 }
 
-/* Runs the actor's speed up over 20 steps, then reverses the accumulated speed
- * and hands over to the next mode. */
+/* Runs the actor's speed up over 20 steps, then reverses the accumulated speed and hands over to the next mode. */
 /* func_801D2C94 */
 MATCH void Scene_Scenario15RingRewind(void) {
     Actor* work;

@@ -1,8 +1,7 @@
 #ifndef OVERLAY_SCENARIO_SCENA04_00_H
 #define OVERLAY_SCENARIO_SCENA04_00_H
 
-/* The scenario/scena04/00 overlay's local declarations. Only this image
- * includes the file. */
+/* The scenario/scena04/00 overlay's local declarations. */
 
 #include "overlays/scenario/scenario.h"
 
@@ -23,16 +22,14 @@ ASSERT_OFFSET(SceneParticle, velocity, 0x10);
 ASSERT_OFFSET(SceneParticle, life, 0x25);
 ASSERT_SIZE(SceneParticle, 0x28);
 
-/* One 0x18-byte cross-section of the vertical box the scene's step draws: its corner point, a
- * spare word, then the two half extents the four corners add to the point's y and z. */
+/* One 0x18-byte cross-section of the vertical box the scene's step draws: its corner point, a spare word, then the two half extents the four corners add to the point's y and z. */
 typedef struct SceneBoxEdge {
     VECTOR pos;    /* 0x00 */
     s32    half_y; /* 0x10 */
     s32    half_z; /* 0x14 */
 } SceneBoxEdge;
 
-/* The box func_801F7084 stamps the eight corners of: one cross-section at the actor's velocity
- * words and one at the actor's words from 0x24. */
+/* The box func_801F7084 stamps the eight corners of: one cross-section at the actor's velocity words and one at the actor's words from 0x24. */
 typedef struct SceneBox {
     SceneBoxEdge near; /* 0x00 */
     SceneBoxEdge far;  /* 0x18 */
@@ -60,14 +57,10 @@ ASSERT_SIZE(ScenePath, 0x90);
 ASSERT_OFFSET(ScenePath, points, 0x10);
 extern s8 D_80144EA8;
 
-/* The eight 16-byte path points the scene's quad draws from: func_801F7084 stamps the box's eight
- * corners into D_801FA240 and func_801F732C draws them. */
+/* The eight 16-byte path points the scene's quad draws from: func_801F7084 stamps the box's eight corners into D_801FA240 and func_801F732C draws them. */
 extern ScenePathPoint D_801FA240[];
 
-/* The five 0x20-byte segment keys func_801F75BC draws: a start and an end 16.16 point with a spare
- * word after each. func_801F747C seeds the start x through the D_801FA2C0 pointer and every other
- * word through its own absolute name; retail does the same, so a record view would not reproduce
- * the bytes (needs: scena04 owner). */
+/* The five 0x20-byte segment keys func_801F75BC draws: a start and an end 16.16 point with a spare word after each. func_801F747C seeds the start x through the D_801FA2C0 pointer and every other word through its own absolute name; retail does the same, so a record view would not reproduce the bytes (needs: scena04 owner). */
 extern s32 D_801FA2C0[];
 extern s32 D_801FA2C4;
 extern s32 D_801FA2C8;
@@ -100,13 +93,11 @@ extern u8  D_80144F5B;
 extern u8  D_80144F5C;
 extern u8  D_80144F5E;
 extern u8  D_80144F5F;
-/* kept: the four script-variable bytes as one word; the byte view makes a store reload the area id, and the
- * g_ScriptVarsWord global of game/script.h shifts the image. */
+/* kept: the four script-variable bytes as one word; the byte view makes a store reload the area id, and the g_ScriptVarsWord global of game/script.h shifts the image. */
 #define g_ScriptVarsWord (*(s32*)&g_ScriptVars)
 
 extern u8  D_80143F1D;
-/* The spawned-actor row fields func_801F817C stamps: the flag byte, the type byte, the camera
- * angle and the layer, one record each 0x74 bytes apart. */
+/* The spawned-actor row fields func_801F817C stamps: the flag byte, the type byte, the camera angle and the layer, one record each 0x74 bytes apart. */
 extern u8  D_80143FC8[];
 extern u8  D_80143FCD[];
 extern u8  D_80143FD1[];
@@ -144,8 +135,7 @@ extern u8       g_ScenePositions;
 /* D_801FA230 */
 extern Callback g_ScenePositionDispatch[];
 
-/* The eight 16-byte path points the scene's quad draws from; func_801F7084 stamps the box's
- * eight corners into D_801FA240 and func_801F732C draws them. */
+/* The eight 16-byte path points the scene's quad draws from; func_801F7084 stamps the box's eight corners into D_801FA240 and func_801F732C draws them. */
 extern ScenePathPoint D_801FA240[];
 
 void func_801F7EC0();

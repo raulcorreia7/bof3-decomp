@@ -854,8 +854,7 @@ MATCH void func_801FB374(void) {
 
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
-/* Starts the area message `message`: the area overlay's own lookup (func_801F326C
- * for the second desert camp, func_801F37AC otherwise) maps it to a message index. */
+/* Starts the area message `message`: the area overlay's own lookup (func_801F326C for the second desert camp, func_801F37AC otherwise) maps it to a message index. */
 #define SCENA14_START_AREA_MESSAGE(message)                 \
     if (LOHU(g_GameAreaId) == AREA_ID_DESERT_CAMP_SECOND) { \
         UI_MessageStartArea(func_801F326C(message));        \

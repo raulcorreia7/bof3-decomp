@@ -167,8 +167,7 @@ MATCH void func_801FB924(void) {
     }
 }
 
-/* Current selection id: the index into the world-entry pointer table
- * g_AreaLoads. */
+/* Current selection id. */
 
 /* Scratchpad camera pointer cell, re-read on every use. */
 
@@ -335,8 +334,7 @@ MATCH void Scene_DispatchActor(void* entity) {
 MATCH void func_801FC810(void) {
 }
 
-/* Step trigger: entry_08 of the scenario, called by Area_IsStepBlocked with its handler_x (x >> 16 is compared with the
- * column). A hit starts a scripted scene and returns 1; a nonzero result blocks the step. */
+/* Step trigger: entry_08 of the scenario, called by Area_IsStepBlocked with its handler_x (x >> 16 is compared with the column). */
 MATCH s32 Scene_TestStepTrigger(s32 x) { /* func_801FC818 */
     if ((g_GameAreaId == AREA_ID_DAUNA_MINE_WORKER) && ((x >> 16) == 43) && (SYS_TestFlag(g_SceneFlags, 6) != 0)) {
         g_ScenarioState.state_04 = 7;

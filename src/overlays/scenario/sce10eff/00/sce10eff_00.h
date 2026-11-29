@@ -5,17 +5,13 @@
 #include "overlays/scenario/scenario.h"
 #include "menu/gameui.h"
 
-/* rsin/rcos take 4096 (ONE) units per turn: the orbit counter wraps every 128
- * steps of 32 units. */
+/* rsin/rcos take 4096 (ONE) units per turn. */
 #define SCE10EFF_ORBIT_STEPS          128
 #define SCE10EFF_ORBIT_STEP_SHIFT     5
 #define SCN_EFFECT_STATE_STEP_COUNT   15
 #define SCE10EFF_ORBIT_ANGLE(counter) (((counter) & (SCE10EFF_ORBIT_STEPS - 1)) << SCE10EFF_ORBIT_STEP_SHIFT)
 
-/* Project the orbit step into the scratchpad pair and advance the position. A
- * bare statement macro: the member declares `work`, `counter`, `angle`,
- * `angle_cell` and `velocity`. Kept: as an inline the frame shrinks 4 bytes
- * (ra at 16(sp), retail 20(sp)); the do/while form moves bytes. */
+/* Project the orbit step into the scratchpad pair and advance the position. Kept: as an inline the frame shrinks 4 bytes (ra at 16(sp), retail 20(sp)); the do/while form moves bytes. */
 #define SCENE_PROJECT_ORBIT_STEP(depth)                                              \
     SELF(SceneBandEffect)->ticker++;                                                 \
                                                                                      \
@@ -38,8 +34,7 @@
         SELF(SceneBandEffect)->step_index++;                                         \
     }
 
-/* Projected scenario bands: func_801D0FAC draws at the source origin;
- * func_801D12A8 places orbiting copies, and Scene_DrawBands draws the bands. */
+/* Projected scenario bands. */
 typedef struct SceneBandEffect {
     u8             pad_00[0x01];
     /* 0x01 */ u8  unk_01;     /* bumped once per record batch */

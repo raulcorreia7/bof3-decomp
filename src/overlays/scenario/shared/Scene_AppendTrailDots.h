@@ -1,9 +1,7 @@
 #ifndef SHARED_SCENE_APPEND_TRAIL_DOTS_H
 #define SHARED_SCENE_APPEND_TRAIL_DOTS_H
 
-/* Appends the frame's capture pixels to the dot trail: projects the capture once, then adds one
- * dot per lit palette pixel of the capture row the timer picks. A statement macro: the
- * declarations must start the function body. */
+/* Appends the frame's capture pixels to the dot trail. A statement macro: the declarations must start the function body. */
 /* func_801D2474 (sce15ef1), func_801D30AC (sce15ef1) */
 #define SCENE_APPEND_TRAIL_DOTS()                                                                                                               \
     s32       pos[3];                                                                                                                           \

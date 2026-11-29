@@ -1,6 +1,4 @@
-/* Claims a free actor slot, keeps it in the image's slot byte and seeds its type, camera angles, spawn x and layer;
- * returns whether a slot was free. A statement macro: the slot byte differs per image. Every change must verify every
- * member. */
+/* Claims a free actor slot, keeps it in the image's slot byte and seeds its type, camera angles, spawn x and layer; returns whether a slot was free. Every change must verify every member. */
 /* Scene_SpawnActor (scena14, scena15) */
 #define SCENE_SPAWN_ACTOR(slot_byte)                             \
     {                                                            \

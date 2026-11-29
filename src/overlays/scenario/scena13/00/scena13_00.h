@@ -1,8 +1,7 @@
 #ifndef OVERLAY_SCENARIO_SCENA13_00_H
 #define OVERLAY_SCENARIO_SCENA13_00_H
 
-/* The scenario/scena13/00 overlay's local declarations. Only this image
- * includes the file. */
+/* The scenario/scena13/00 overlay's local declarations. */
 
 #define FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE
 #include "overlays/scenario/scenario.h"
