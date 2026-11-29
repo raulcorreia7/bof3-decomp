@@ -1,0 +1,626 @@
+/* area173: one source file; the bytes show no boundary inside this image. */
+#include "area173_14.h"
+
+MATCH void func_801F2C48(void) {
+    SYS_DISPATCH_BYTE(D_801F4ED4, SELF(Actor)->header.step);
+}
+
+/* func_801F2C8C */
+MATCH void Area_MyriaStationTilesStart(void) {
+    SELF(Actor)->timer = 0;
+    if (SYS_TestFlag(g_SceneEventFlags, 128)) {
+        SELF(Actor)->header.step = 5;
+    } else {
+        SELF(Actor)->header.step++;
+    }
+}
+
+/* func_801F2CF0 */
+MATCH void Area_MyriaStationTilesWait(void) {
+    if (g_AreaSceneMode == 2) {
+        SELF(Actor)->header.step++;
+    }
+}
+
+/* func_801F2D28 */
+MATCH void Area_MyriaStationTilesStep(void) {
+    u8 mode;
+
+    mode = SELF(Actor)->timer;
+    Area_MyriaStationSetTileCodes(mode >> 3, (mode >> 2) & 0x1);
+    SELF(Actor)->timer += 1;
+    if (SELF(Actor)->timer >= 208U) {
+        SELF(Actor)->header.step += 1;
+    }
+}
+
+/* func_801F2DAC */
+MATCH void Area_MyriaStationTilesSet(void) {
+    u32* entry;
+    s32  id;
+    s32  i;
+    u32  value;
+
+    SYS_SetFlag(g_SceneEventFlags, 0x80);
+    SELF(Actor)->timer = 0;
+    Area_MyriaStationCopyRect(0xC0, 0);
+    for (i = 0; i < 2; i++) {
+        entry  = &AREA_MAP_TILES[AREA_MAP_GRID_ROW(0x61)[i + 0x11]];
+        value  = *entry;
+        *entry = (value & ~0xFFu) | (i + 0xE6);
+        id     = Area_CellGetId(i + 0x11, 0x61);
+        if (id != 0) {
+            Area_ApplyTileToQuad(*entry, &g_AreaCellPrims[id][0], 2);
+        }
+    }
+    SELF(Actor)->header.step++;
+}
+
+MATCH void func_801F2EF0(void){AREA_CYCLE_FRAME(0x18, 0xC0)}
+
+MATCH void func_801F2FA8(void){AREA_CYCLE_FRAME(0x1C, 0)}
+/* func_801F3060 */
+#ifdef NON_MATCHING
+NON_MATCHING void Area_MyriaStationSetTileCodes(s32 index, s32 flag) {
+    AreaMapBundle* map;
+    u8             first_codes[2][3];
+    u8             codes[2][3];
+    u32*           entry;
+    s32            row;
+    s32            id;
+    s32            i;
+
+    row = index + 0x47;
+    memcpy(first_codes, D_801F2C04, sizeof(first_codes));
+    memcpy(codes, D_801F2C04 + 8, sizeof(codes));
+    entry = (u32*)(D_80104002 * 4 + (((((AreaMapBundle*)MAP_BUNDLE_BASE)->width * D_80104001 + 1) / 2) * 4 + (u32)((AreaMapBundle*)MAP_BUNDLE_BASE)) +
+                   *(u16*)(13 * 2 + (row * ((AreaMapBundle*)MAP_BUNDLE_BASE)->width * 2 + D_80104002 * 4) + (u32)((AreaMapBundle*)MAP_BUNDLE_BASE)) * 4);
+    entry[1] &= ~0xFFu;
+    entry[1] |= first_codes[flag][index % 3];
+    id = Area_CellGetId(13, row);
+    if (id != 0) {
+        Area_ApplyTileToQuad(entry[1], &g_AreaCellPrims[g_AreaCellPrims[id][1].pad1 & AREA_CELL_PRIM_MASK][0], 2);
+    }
+
+    map = (AreaMapBundle*)MAP_BUNDLE_BASE;
+    for (i = 0; i < 8; i++) {
+        entry = (u32*)(D_80104002 * 4 + (((map->width * D_80104001 + 1) / 2) * 4 + (u32)map) + *(u16*)((i + 14) * 2 + (row * map->width * 2 + D_80104002 * 4) + (u32)map) * 4);
+        entry[0] &= ~0xFFu;
+        entry[0] |= codes[flag][index % 3] | (i + 3);
+        id = Area_CellGetId(i + 14, row);
+        if (id != 0) {
+            Area_ApplyTileToQuad(entry[0], &g_AreaCellPrims[id][0], 2);
+        }
+    }
+}
+#else
+INCLUDE_ASM(Area_MyriaStationSetTileCodes);
+#endif
+
+/* func_801F3324 */
+MATCH void Area_MyriaStationCopyRect(s32 source_y, s32 dest_y) {
+    RECT rect;
+    setRECT(&rect, 576, source_y + 256, 88, 48);
+    SetDrawMove((DR_MOVE*)g_GfxPrimCursor, &rect, 576, dest_y + 256);
+    GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MOVE));
+}
+
+/* func_801F3380 */
+MATCH void Area_MyriaStationDoorRun(void) {
+    SYS_DISPATCH_BYTE(D_801F4ED4 + 0x20, SELF(Actor)->header.step);
+}
+
+/* func_801F33C4 */
+MATCH void Area_MyriaStationDoorStart(void) {
+    if (SYS_TestFlag(g_SceneEventFlags, 129)) {
+        SELF(Actor)->header.step = 6;
+    } else {
+        g_AreaSceneMode = 3;
+        SELF(Actor)->header.step++;
+    }
+}
+
+/* func_801F3424 */
+MATCH void Area_MyriaStationDoorWait(void) {
+    Actor* work;
+
+    if (g_AreaSceneMode == 2) {
+        SP_REF(s16, 0x38u) = 0;
+        SP_REF(s16, 0x3Au) = 0;
+        Area_MyriaStationDoorDrawPart(0);
+        Area_MyriaStationDoorDrawPart(1);
+        Area_MyriaStationDoorDrawPart(2);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x05));
+        work = SELF(Actor);
+        work->header.step++;
+    }
+}
+
+/* func_801F3498 */
+MATCH void Area_MyriaStationDoorSlideOut(void) {
+    AREA_SWEEP_STEP(9);
+}
+
+/* func_801F3570 */
+MATCH void Area_MyriaStationDoorHold(void) {
+    s16* slot;
+
+    slot       = &D_1F800038;
+    *slot      = -0x40;
+    D_1F80003A = 0;
+    Area_MyriaStationDoorDrawPart(0);
+    *slot = 64;
+    Area_MyriaStationDoorDrawPart(1);
+    *slot = 0;
+    Area_MyriaStationDoorDrawPart(2);
+    SELF(Actor)->timer++;
+    if (SELF(Actor)->timer >= 31) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
+        SELF(Actor)->timer = 8;
+        SELF(Actor)->header.step++;
+    }
+}
+
+/* func_801F363C */
+MATCH void Area_MyriaStationDoorSlideWide(void) {
+    AREA_SWEEP_STEP(49);
+}
+
+/* func_801F3714 */
+MATCH void Area_MyriaStationDoorLift(void) {
+    s16* slot;
+
+    slot       = &D_1F800038;
+    *slot      = -0x180;
+    D_1F80003A = 0;
+    Area_MyriaStationDoorDrawPart(0);
+    *slot = 384;
+    Area_MyriaStationDoorDrawPart(1);
+    *slot      = 0;
+    D_1F80003A = SELF(Actor)->timer << 3;
+    Area_MyriaStationDoorDrawPart(2);
+    SELF(Actor)->timer++;
+    if (SELF(Actor)->timer >= 49) {
+        SYS_SetFlag(g_SceneEventFlags, 129);
+        Area_CellSetPalette(48, 113);
+        Actor_Clear();
+    }
+}
+
+/* func_801F37EC */
+MATCH void Area_MyriaStationDoorReopen(void) {
+    s16* slot;
+
+    if (g_AreaSceneMode == 2) {
+        SYS_ClearFlag(g_SceneEventFlags, 129);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
+        slot       = &D_1F800038;
+        *slot      = -0x180;
+        D_1F80003A = 0;
+        Area_MyriaStationDoorDrawPart(0);
+        *slot = 384;
+        Area_MyriaStationDoorDrawPart(1);
+        *slot      = 0;
+        D_1F80003A = 0x180;
+        Area_MyriaStationDoorDrawPart(2);
+        SELF(Actor)->timer = 96;
+        SELF(Actor)->header.step++;
+    }
+}
+
+/* func_801F38AC */
+MATCH void Area_MyriaStationDoorClose(void) {
+    s16* slot;
+    u8   x;
+    u8   mode;
+
+    slot       = &D_1F800038;
+    x          = SELF(Actor)->timer;
+    D_1F80003A = 0;
+    *slot      = -(x * 4);
+    Area_MyriaStationDoorDrawPart(0);
+    *slot = SELF(Actor)->timer * 4;
+    Area_MyriaStationDoorDrawPart(1);
+    *slot      = 0;
+    D_1F80003A = 0x180;
+    Area_MyriaStationDoorDrawPart(2);
+    mode = SELF(Actor)->timer;
+    if (mode != 0) {
+        SELF(Actor)->timer = mode - 1;
+    }
+}
+
+/* Draws one sweep frame: each cell row builds an FT4 quad from the four vertex cells around its
+ * cell pair, projects the quad and stages the cell origin for the sprite pass. */
+/* func_801F3954 */
+MATCH void Area_MyriaStationDoorDrawPart(s32 frame) {
+    POLY_FT4* prim;
+    u16*      slot;
+    s32       part;
+    s32       i;
+    long      depth;
+    long      flag;
+
+    part = D_801F52E8[frame][0];
+    if (part >= D_801F52E9[frame][0]) {
+        return;
+    }
+    slot = D_1F800034_U16;
+    while (part < D_801F52E9[frame][0]) {
+        prim = (POLY_FT4*)g_GfxPrimCursor;
+        SetPolyFT4(prim);
+        SetShadeTex(prim, 0);
+        slot[0] = (D_801F4F14[part].x << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
+        slot[1] = (D_801F4F14[part].y << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
+        for (i = 0; i < 4; i++) {
+            g_ScratchPadVectors[i].vx = (slot[0] + D_801F4F14[part].cells[i][0] * 64) + slot[2];
+            g_ScratchPadVectors[i].vy = slot[1] + D_801F4F14[part].cells[i][1] * 64;
+            g_ScratchPadVectors[i].vz = slot[3] + 0x180 - D_801F4F14[part].cells[i][2] * 64;
+        }
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &depth, &flag);
+        Area_ApplyTileToQuad(D_801F4F14[part].cell, prim, 1);
+        Area_CellAddPrim((D_801F4F14[part].x << 16) + (D_1F800038 << 9), D_801F4F14[part].y << 16, 0, sizeof(POLY_FT4));
+        part++;
+    }
+}
+
+/* func_801F3B94 */
+MATCH void Area_MyriaStationPanelRun(void) {
+    SYS_DISPATCH_BYTE(D_801F4ED4 + 0x41C, SELF(Actor)->header.step);
+}
+
+/* func_801F3BD8 */
+MATCH void Area_MyriaStationPanelPlace(void) {
+    s32 index;
+
+    index                         = COORD_INT(SELF(Actor)->pos.x);
+    SELF(Actor)->param.unk_0B     = index;
+    COORD_INT(SELF(Actor)->pos.x) = D_801F5304[index].x;
+    COORD_INT(SELF(Actor)->pos.y) = D_801F5304[index].y;
+    SELF(Actor)->direction        = D_801F5308[index];
+    SYS_SetFlag(g_SceneEventFlags, SELF(Actor)->direction);
+    SELF(Actor)->screen_y = 0;
+    SELF(Actor)->header.step++;
+    Area_MyriaStationPanelDraw(0, 1);
+    Area_MyriaStationPanelDraw(1, 1);
+}
+
+/* func_801F3C9C */
+MATCH void Area_MyriaStationPanelWaitNear(void) {
+    s32 trigger;
+
+    trigger = 0;
+    if (g_AreaSceneMode == 1) {
+        trigger         = 1;
+        g_AreaSceneMode = 0;
+    }
+    if (abs(g_Game.members[0].pos.y.fixed - (TO_COORD(COORD_INT(SELF(Actor)->pos.y) + 1) | COORD_HALF)) <= COORD_HALF &&
+        abs(g_Game.members[0].pos.x.fixed - TO_COORD(COORD_INT(SELF(Actor)->pos.x) + 1)) <= TO_COORD(2)) {
+        trigger = 1;
+    }
+    if (trigger == 0) {
+        return;
+    }
+    SYS_ClearFlag(g_SceneEventFlags, SELF(Actor)->direction);
+    if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
+    }
+    SELF(Actor)->header.step++;
+    Area_MyriaStationPanelDraw(0, 1);
+    Area_MyriaStationPanelDraw(1, 1);
+}
+
+/* func_801F3DC0 */
+MATCH void Area_MyriaStationPanelOpen(void) {
+    Actor* work;
+    u16    screen_y;
+
+    work           = SELF(Actor);
+    screen_y       = work->screen_y + 0x10;
+    work->screen_y = screen_y;
+    if ((s16)screen_y >= 0xC0) {
+        SELF(Actor)->header.step += 1;
+    }
+    Area_MyriaStationPanelDraw(0, SELF(Actor)->screen_y >= 0x80 ? -2 : -1);
+    Area_MyriaStationPanelDraw(1, 1);
+}
+
+MATCH void func_801F3E4C(void) {
+    Actor* work;
+
+    if (g_AreaSceneMode == 1) {
+        g_AreaSceneMode = 0;
+        SELF(Actor)->header.step++;
+    }
+    work = SELF(Actor);
+    if (abs(g_Game.members[0].pos.y.fixed - ((s32)COORD_INT(work->pos.y) << 16)) > TO_COORD(4) || abs(g_Game.members[0].pos.x.fixed - (((s32)COORD_INT(work->pos.x) + 1) << 16)) > TO_COORD(3)) {
+        work->header.step++;
+    }
+}
+
+/* func_801F3F08 */
+MATCH void Area_MyriaStationPanelClose(void) {
+    Actor* scratch;
+    s32    delta;
+
+    scratch = SELF(Actor);
+    scratch->screen_y -= 0x10;
+    if (scratch->screen_y <= 0) {
+        SYS_SetFlag(g_SceneEventFlags, scratch->direction);
+        if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
+        }
+        scratch              = SELF(Actor);
+        scratch->header.step = 1;
+    }
+    if (SELF(Actor)->screen_y >= 0x80) {
+        delta = -2;
+    } else {
+        delta = -1;
+    }
+    Area_MyriaStationPanelDraw(0, delta);
+    Area_MyriaStationPanelDraw(1, 1);
+}
+
+/* Draws the three runs of the mode's board: a draw-mode packet and a projected quad per run. */
+/* func_801F3FBC */
+MATCH void Area_MyriaStationPanelDraw(s32 mode, s32 value) {
+    POLY_FT4* prim;
+    s32       tpage;
+    s32       i;
+    s32       j;
+    s8        factor;
+    long      p;
+    long      flag;
+
+    factor        = D_801F530C[mode];
+    D_1F800034[0] = (((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80) << 7) - 0x40) + mode * 0xC0 - SELF(Actor)->screen_y * factor;
+    D_1F800034[1] = ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7) - 0x40;
+
+    i = 0;
+    do {
+        tpage = getTPage(1, 0, 320, 256);
+        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, tpage, 0);
+        Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (s8)value, sizeof(DR_MODE));
+        prim = (POLY_FT4*)g_GfxPrimCursor;
+        SetPolyFT4(prim);
+        SetShadeTex(prim, 0);
+        for (j = 0; j < 4; j++) {
+            g_ScratchPadVectors[j].vx = D_1F800034[0] + D_801F5310[i][j].x;
+            g_ScratchPadVectors[j].vy = D_1F800034[1] + D_801F5310[i][j].y;
+            g_ScratchPadVectors[j].vz = D_801F5310[i][j].z;
+        }
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
+                      &flag);
+        Area_ApplyTileToQuad(D_801F5358[SELF(Actor)->param.unk_0B][mode][i], prim, 1);
+        i++;
+        Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (s8)value, sizeof(POLY_FT4));
+    } while (i < 3);
+}
+
+/* func_801F4254 */
+MATCH void Area_MyriaStationGateRun(void) {
+    SYS_DISPATCH_BYTE(D_801F4ED4 + 0x4B4, SELF(Actor)->header.step);
+}
+
+MATCH void func_801F4298(void) {
+    Actor* work;
+
+    COORD_INT(SELF(Actor)->pos.z) = -128;
+    SELF(Actor)->screen_y         = 0;
+    SELF(Actor)->header.step++;
+    work = SELF(Actor);
+    if (abs(g_Game.members[0].pos.y.fixed - (TO_COORD(COORD_INT(work->pos.y) + 1) | COORD_HALF)) > COORD_HALF) {
+        goto call;
+    }
+    if (abs(g_Game.members[0].pos.x.fixed - TO_COORD(COORD_INT(work->pos.x))) > TO_COORD(1) && abs(g_Game.members[0].pos.x.fixed - TO_COORD(COORD_INT(work->pos.x) + 1)) > TO_COORD(1)) {
+        goto call;
+    }
+    work->screen_y    = 192;
+    work->header.step = 3;
+call:
+    Area_Update();
+}
+
+/* func_801F4374 */
+MATCH void Area_MyriaStationGateWaitNear(void) {
+    if (abs(g_Game.members[0].pos.y.fixed - ((((s32)COORD_INT(SELF(Actor)->pos.y) + 1) << 16) | COORD_HALF)) <= COORD_HALF) {
+        if (abs(g_Game.members[0].pos.x.fixed - ((s32)COORD_INT(SELF(Actor)->pos.x) << 16)) <= TO_COORD(1) ||
+            abs(g_Game.members[0].pos.x.fixed - (((s32)COORD_INT(SELF(Actor)->pos.x) + 1) << 16)) <= TO_COORD(1)) {
+            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
+            }
+            SELF(Actor)->header.step++;
+        }
+    }
+    Area_Update();
+}
+
+#include "overlays/area/shared/Actor_SlideScreenX.h"
+
+MATCH void func_801F44B4(void) {
+    Actor* work;
+
+    work = SELF(Actor);
+    if (abs(g_Game.members[0].pos.y.fixed - ((((s32)COORD_INT(work->pos.y) + 1) << 16) | 0x8000)) > TO_COORD(2)) {
+        goto advance;
+    }
+    if (abs(g_Game.members[0].pos.x.fixed - ((s32)COORD_INT(work->pos.x) << 16)) <= TO_COORD(2)) {
+        goto call;
+    }
+    if (abs(g_Game.members[0].pos.x.fixed - (((s32)COORD_INT(work->pos.x) + 1) << 16)) <= TO_COORD(2)) {
+        goto call;
+    }
+advance:
+    work->header.step++;
+call:
+    Area_Update();
+}
+
+#include "overlays/area/shared/Actor_SlideScreenDown16.h"
+
+MATCH void Area_Update(void) {
+    POLY_FT4* prim;
+    long      depth;
+    long      flag;
+    s32       i;
+    s32       y;
+    s32       x;
+    s32       y1;
+    s32       x1;
+    s8        bias;
+
+    g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy = ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7) | 0x40;
+    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_FIELD_SCENE, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256));
+
+    for (i = 0; i < 2; i++) {
+        prim = (POLY_FT4*)g_GfxPrimCursor;
+        SetPolyFT4(prim);
+        SetShadeTex(prim, 0);
+        bias = FAKE_VOLATILE(u8, D_801F4ED4[AREA_ROW_SCALE_OFFSET + i]); /* FAKE: retail loads the scale unsigned and sign-extends it apart; the volatile read keeps the two steps. */
+        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[2].vx = ((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x7F) << 7) + (s16)(SELF(Actor)->screen_y * bias + 0x40);
+        bias = FAKE_VOLATILE(u8, D_801F4ED4[AREA_ROW_SCALE_OFFSET + i]); /* FAKE: retail loads the scale unsigned and sign-extends it apart; the volatile read keeps the two steps. */
+        g_ScratchPadVectors[1].vx = g_ScratchPadVectors[3].vx = ((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80) << 7) + (s16)(SELF(Actor)->screen_y * bias - 0x40);
+        x                                                     = (g_ScratchPadVectors[0].vx + 0x4000) << 9;
+        y                                                     = (g_ScratchPadVectors[0].vy + 0x4000) << 9;
+        g_ScratchPadVectors[0].vz                             = -Area_HeightSample(x, y) / 2;
+        g_ScratchPadVectors[2].vz                             = -Area_HeightSample(x, y) / 2 + 0x180;
+        x1                                                    = (g_ScratchPadVectors[1].vx + 0x4000) << 9;
+        y1                                                    = (g_ScratchPadVectors[1].vy + 0x4000) << 9;
+        g_ScratchPadVectors[1].vz                             = -Area_HeightSample(x1, y1) / 2;
+        g_ScratchPadVectors[3].vz                             = -Area_HeightSample(x1, y1) / 2 + 0x180;
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &depth, &flag);
+        Area_ApplyTileToQuad((0x179 << 16) | (0x11D - i), prim, 1);
+        GFX_AddPrim(GFX_LAYER_FIELD_SCENE, sizeof(POLY_FT4));
+    }
+}
+
+/* func_801F48B0 */
+MATCH void Area_SetSceneMode1(void) {
+    g_AreaSceneMode = 1;
+}
+
+MATCH void UI_MessageShowParty(void) {
+    u8 i;
+    u8 j;
+
+    WORLD_SHOW_PARTY_MESSAGE(0, i, j);
+}
+
+/* func_801F4988 */
+MATCH void Area_MyriaStationShowPartyMessage(void) {
+    u8 i;
+    u8 j;
+
+    WORLD_SHOW_PARTY_MESSAGE(1, i, j);
+}
+
+MATCH void func_801F4A4C(void) {
+    Actor*       work;
+    PartyMember* current;
+
+    work              = SELF(Actor);
+    current           = g_Game.current;
+    work->pos.x.fixed = TO_COORD(22) + COORD_HALF;
+    work->pos.z.fixed = TO_COORD(1280);
+    if (current->chr.character_id == CHAR_ID_GARR) {
+        work->pos.y.fixed = TO_COORD(122) + COORD_HALF;
+    } else {
+        work->pos.y.fixed = TO_COORD(122);
+    }
+    SELF(Actor)->direction = FACING_UP;
+}
+
+/* func_801F4A9C */
+MATCH void Area_SkipIfGarr(void) {
+    if (g_Game.current->chr.character_id == CHAR_ID_GARR) {
+        g_ScriptState->cursor += 1;
+    }
+}
+
+MATCH void func_801F4ADC(void) {
+    s32 actor_index;
+
+    actor_index = Actor_FindFreeSpawned() & BYTE_MASK;
+    if (actor_index != GAME_NONE) {
+        g_SpawnedActors[actor_index].header.flags = ACTOR_FLAG_IN_USE;
+        g_SpawnedActors[actor_index].type         = 0x9D;
+        g_SpawnedActors[actor_index].screen_x     = 0xC;
+        g_SpawnedActors[actor_index].unk_06       = 0;
+        g_SpawnedActors[actor_index].screen_y     = 0xA5;
+        g_SpawnedActors[actor_index].link         = g_CurrentActor - g_Actors;
+    }
+}
+
+MATCH void func_801F4BB0(void) {
+    s32 actor_index;
+
+    actor_index = Actor_FindFreeSpawned() & BYTE_MASK;
+    if (actor_index != GAME_NONE) {
+        g_SpawnedActors[actor_index].header.flags = ACTOR_FLAG_IN_USE;
+        g_SpawnedActors[actor_index].type         = 0x9D;
+        g_SpawnedActors[actor_index].screen_x     = 0xC;
+        g_SpawnedActors[actor_index].unk_06       = 1;
+        g_SpawnedActors[actor_index].screen_y     = 0xA5;
+        g_SpawnedActors[actor_index].link         = g_CurrentActor - g_Actors;
+    }
+}
+
+MATCH void func_801F4C84(void) {
+    switch (g_SceneEventState.step) {
+        case 0:
+            Scene_SetupParty(0);
+            g_SceneEventState.step = 1;
+            break;
+        case 1:
+            if (g_ScriptVars[3] == 0x18) {
+                if (g_GameCellType == 2) {
+                    Game_RequestAreaChange(AREA_ID_LOOP_ELEVATOR, TO_COORD(4) + COORD_HALF, TO_COORD(10), AREA_ENTRY_MAP_LOADING);
+                } else {
+                    Game_RequestAreaChange(AREA_ID_LOOP_ELEVATOR, TO_COORD(4) + COORD_HALF, TO_COORD(100), AREA_ENTRY_MAP_LOADING);
+                }
+                SYS_SetFlag(g_SceneEventFlags, 0x58);
+                g_SceneEventState.mode = 0;
+                g_SceneEventState.step = 0;
+            }
+            break;
+        case 10:
+            if (g_ScriptVars[3] == 0x20) {
+                g_AreaSceneMode        = 1;
+                D_801448EE             = 0x1E;
+                g_SceneEventState.step = 0xB;
+            }
+            break;
+        case 11:
+            if (--LOHU(D_801448EE) == 0) {
+                g_ScriptVars[3]        = 0x24;
+                g_SceneEventState.step = 0xC;
+            }
+            break;
+        case 12:
+            if (g_ScriptVars[3] == 0) {
+                SYS_ClearFlag(g_SceneEventFlags, 0x58);
+                g_SceneEventState.mode = 0;
+                g_SceneEventState.step = 0;
+            }
+            break;
+    }
+}
+
+MATCH s32 func_801F4DF8(s32 entry_x, s32 entry_y) {
+    if ((g_GameCellType == 1 && entry_y == TO_COORD(70) && FIX_INT(entry_x) >= 17 && FIX_INT(entry_x) <= 19) ||
+        (g_GameCellType == 2 && entry_y == TO_COORD(96) && FIX_INT(entry_x) >= 48 && FIX_INT(entry_x) <= 50)) {
+        Scene_StartEvent(0x26, 0);
+        return 1;
+    }
+    return 0;
+}
+
+MATCH void func_801F4E90(void) {
+    if (SYS_TestFlag(g_SceneEventFlags, 88) != 0) {
+        g_SceneEventState.mode = 0x26;
+        g_SceneEventState.step = 0xA;
+    }
+}
