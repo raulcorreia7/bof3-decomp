@@ -72,10 +72,10 @@ SAVE_DrawPortTabs = { addr = 0x801DDFB0, type = "func", source = "Draws the memo
 Menu_RunPartySwap = { addr = 0x801DE188, type = "func", source = "Party swap screen: runs g_PartySwapStepRoutines by sub step." }
 Menu_StartFadeIn = { addr = 0x801DE3C8, type = "func", source = "Starts the fast UI fade in once the window effect is idle and advances the shop step state; Menu_StartFadeIn does the same in the Bate menu." }
 Menu_PickPartyMember = { addr = 0x801DE4C8, type = "func", source = "Cursor step of the party member swap: draws the pick prompt, moves the two-list cursor and records the chosen member." }
-Menu_SwapBytes5 = { addr = 0x801DF464, type = "func", source = "Swaps the two bytes that two pointers address; same bytes as Menu_SwapBytes at 0x801D7E08." }
+Menu_SwapBytes_801DF464 = { addr = 0x801DF464, type = "func", source = "Swaps the two bytes that two pointers address; same bytes as Menu_SwapBytes at 0x801D7E08." }
 Menu_RunSkillInk = { addr = 0x801DF978, type = "func", source = "Skill ink screen: runs g_SkillInkStepRoutines by sub step; spends a Skill Ink item to teach a character an ability." }
 Menu_RunAbilityStockSort = { addr = 0x801E1B80, type = "func", source = "runs the stock command the cursor row selects through g_AbilityStockCommands" }
-Menu_SwapBytes6 = { addr = 0x801E1BB8, type = "func", source = "Swaps the two bytes that two pointers address; same bytes as Menu_SwapBytes at 0x801D7E08." }
+Menu_SwapBytes_801E1BB8 = { addr = 0x801E1BB8, type = "func", source = "Swaps the two bytes that two pointers address; same bytes as Menu_SwapBytes at 0x801D7E08." }
 Menu_PackAbilityStock = { addr = 0x801E1BCC, type = "func", source = "moves the empty slots of the 128-entry ability stock to its end" }
 Menu_SortAbilityStockByCostDescending = { addr = 0x801E1C88, type = "func", source = "packs the ability stock, then orders it by the ability cost, highest first" }
 Menu_SortAbilityStockByCostAscending = { addr = 0x801E1D84, type = "func", source = "packs the ability stock, then orders it by the ability cost, lowest first" }

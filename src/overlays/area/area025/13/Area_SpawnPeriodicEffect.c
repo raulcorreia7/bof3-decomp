@@ -1,7 +1,8 @@
 #include "area025_13.h"
 #include "game/spawn.h"
 
-MATCH void func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH void Area_SpawnPeriodicEffect(void) {
     u8 actor_slot;
 
     if (g_FrameCount & 0x3) {

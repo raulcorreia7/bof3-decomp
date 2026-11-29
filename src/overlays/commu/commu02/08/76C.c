@@ -2148,7 +2148,7 @@ MATCH void Fairy_StartEndMessage(void) {
 }
 
 /* func_801D7E30 */
-MATCH void Fairy_EndCommuSceneEvent3(void) {
+MATCH void Fairy_EndCommuScene_801D7E30(void) {
     COMMU_ADVANCE_STEP();
 }
 

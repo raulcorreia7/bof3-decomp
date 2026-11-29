@@ -1,6 +1,7 @@
 #include "area074_13.h"
 
-MATCH s32 func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH s32 Area_AnswerMasterApprentice(void) {
     s8  sel;
     s32 request;
 

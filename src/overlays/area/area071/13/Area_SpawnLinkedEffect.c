@@ -1,6 +1,7 @@
 #include "area071_13.h"
 
-MATCH void func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH void Area_SpawnLinkedEffect(void) {
     u8 actor_slot;
 
     actor_slot                  = Actor_FindFreeSpawned();

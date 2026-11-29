@@ -1,5 +1,6 @@
 ["emi/world00/area032/13"]
 GFX_AddPrim = { addr = 0x8014E5A0, type = "func", source = "Appends the current primitive to one ordering-table head and advances the shared primitive cursor while the requested byte count fits the active buffer." }
+Area_RunMarker = { addr = 0x801F2C04, type = "func", source = "Dispatches the actor's mode through the marker mode table; the port's area 32 runs effect kind 4E." }
 Actor_TrackFocus = { addr = 0x801F2C48, type = "func", source = "Projects the party focus with RotTransPers into the ordering-table screen buffer, stores the result in the work record and advances the handler index." }
 Area_ShrinkDisc = { addr = 0x801F2E64, type = "func", source = "Step 3 of the s_MarkerModeRoutines table in marker_work.c, after the grow step func_801F2D18 and the hold step func_801F2DAC: draws the shaded disc at the task's screen position with the timer as radius, counts the radius down and advances the mode when it goes negative." }
 Area_ClearActor = { addr = 0x801F2EE4, type = "func", source = "Last used step of the s_MarkerModeRoutines table in marker_work.c: calls Actor_Clear to remove the running actor; the same body as Area_ClearActor in scena15 and many other images." }

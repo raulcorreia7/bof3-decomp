@@ -247,7 +247,7 @@ MATCH void BMagic_DrawDarkRing(void) {
 
 /* func_801EFDEC */
 MATCH void BMagic_CombustionSparkUpdate(void) {
-    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(g_BMagicCombustionSparkStepRoutines, Effect_SetActorMatrix3, BMagic_CombustionDrawSpark);
+    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(g_BMagicCombustionSparkStepRoutines, Effect_SetActorMatrix_801F0168, BMagic_CombustionDrawSpark);
 }
 
 /* func_801EFE74 */
@@ -309,7 +309,7 @@ MATCH void BMagic_CombustionSparkEnd(void) {
     }
 }
 
-MATCH void Effect_SetActorMatrix3(void) {
+MATCH void Effect_SetActorMatrix_801F0168(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;

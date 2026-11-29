@@ -66,7 +66,7 @@ extern Callback g_BMagicAccessionRayStepRoutines[];
 extern Callback g_BMagicAccessionBandStepRoutines[];
 /* D_801F250C */
 extern Callback g_BMagicAccessionGlowStepRoutines[];
-void            Effect_SetActorMatrix5(void);
+void            Effect_SetActorMatrix_801F1DC0(void);
 void            BMagic_DrawGlowRingInner(void);
 void            BMagic_DrawGlowRingOuter(void);
 

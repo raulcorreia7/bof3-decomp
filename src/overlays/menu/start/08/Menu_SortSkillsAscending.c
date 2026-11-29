@@ -21,7 +21,7 @@ MATCH void Menu_SortSkillsAscending(void) {
             if (cur != 0) {
                 nxt = *(abilities + 1);
                 if ((nxt != 0) && (g_Abilities[cur].cost > g_Abilities[nxt].cost)) {
-                    Menu_SwapBytes3(abilities, abilities + 1);
+                    Menu_SwapBytes_801D933C(abilities, abilities + 1);
                 }
             }
             abilities++;

@@ -37,7 +37,7 @@ void BMagic_KaiserBreathDrawFlash(void);
 /* func_801F06B4 */
 void BMagic_KaiserBreathDrawRings(void);
 /* func_801F0D44 */
-void BMagic_KaiserBreathBeamSetMatrix(void);
+void Effect_SetActorMatrix_801F0D44(void);
 /* func_801F0DF4 */
 void BMagic_KaiserBreathDrawBeam(void);
 /* func_801F10F4 */

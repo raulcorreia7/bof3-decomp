@@ -1,6 +1,7 @@
 #include "area081_13.h"
 
-MATCH void func_801F2C94(void) {
+/* func_801F2C94 */
+MATCH void Area_SpawnEffectAtActor(void) {
     SpawnedActor* slot;
     u8            index;
 

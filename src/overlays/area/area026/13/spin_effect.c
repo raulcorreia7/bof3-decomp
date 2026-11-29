@@ -7,13 +7,15 @@ static const s32      D_801F340C[4];
 static u16            D_801F4CDC[2];
 static u8             D_801F4CE0[4];
 
-MATCH s32 func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH s32 Area_RunSpinEffect(void) {
     SYS_DISPATCH_BYTE(s_SpinEffectModeRoutines, SELF(Actor)->header.mode);
 }
 
 /* `work2` re-reads the slot so each site emits its own address load;
  * both pointers denote the same object. */
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_StartSpinEffect(void) {
     Actor* work;
     Actor* work2;
     s32    v0;
@@ -35,7 +37,8 @@ MATCH void func_801F2C48(void) {
 
 /* `work2`/`work3` re-read the slot so each site emits its own address
  * load; all pointers denote the same object. */
-MATCH void func_801F2C94(void) {
+/* func_801F2C94 */
+MATCH void Area_TurnSpinEffect(void) {
     Actor* work;
     Actor* work2;
     Actor* work3;
@@ -237,8 +240,8 @@ MATCH void func_801F3360(void) {
 
 /* Dispatch handlers, indexed by work byte +0x01. */
 static const Callback s_SpinEffectModeRoutines[4] = {
-    func_801F2C48,
-    func_801F2C94,
+    Area_StartSpinEffect,
+    Area_TurnSpinEffect,
     Area_ClearActor,
     Area_ClearActor_801F2D3C,
 };
