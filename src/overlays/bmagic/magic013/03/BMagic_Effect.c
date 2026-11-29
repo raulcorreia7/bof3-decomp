@@ -87,13 +87,13 @@ MATCH void BMagic_SnapWaveStart(void) {
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     SELF(PartyMember)->unk_0C = 0x20000;
     SELF(PartyMember)->unk_10 = 0;
-    Effect_RotatePosition(g_Self);
+    Effect_RotatePosition(SELF(PartyMember));
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->unk_0C;
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->unk_10;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + TO_COORD(256);
     SELF(PartyMember)->unk_0C      = -0x6000;
     SELF(PartyMember)->unk_10      = 0;
-    Effect_RotatePosition(g_Self);
+    Effect_RotatePosition(SELF(PartyMember));
     SELF(PartyMember)->unk_04       = 0;
     SELF(PartyMember)->param.unk_0B = 0;
     SELF(PartyMember)->unk_09       = 16;
@@ -129,7 +129,7 @@ MATCH void BMagic_SnapWaveBurst(void) {
         }
         SELF(PartyMember)->unk_0C = 0x3000;
         SELF(PartyMember)->unk_10 = 0;
-        Effect_RotatePosition(g_Self);
+        Effect_RotatePosition(SELF(PartyMember));
         SND_SEQueueSelection(0x100);
         SELF(PartyMember)->header.step += 1;
     }
@@ -154,7 +154,7 @@ MATCH void BMagic_SnapWaveSwing(void) {
         } else {
             SELF(PartyMember)->unk_0C = -0x6000;
             SELF(PartyMember)->unk_10 = 0;
-            Effect_RotatePosition(g_Self);
+            Effect_RotatePosition(SELF(PartyMember));
             SELF(PartyMember)->header.step -= 1;
         }
     }

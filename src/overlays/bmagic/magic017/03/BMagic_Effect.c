@@ -90,7 +90,7 @@ MATCH void func_801EF11C(void) {
         SELF(PartyMember)->unk_0C = 0;
         SELF(PartyMember)->unk_10 = ONE;
     }
-    Effect_RotatePosition(g_Self);
+    Effect_RotatePosition(SELF(PartyMember));
     SELF(PartyMember)->unk_09 = 16;
     SELF(PartyMember)->header.step += 1;
 }
@@ -122,7 +122,7 @@ MATCH void BMagic_AstralWarpImageLeap(void) {
         SELF(PartyMember)->unk_0C = -0x20000;
         SELF(PartyMember)->unk_10 = 0x10000;
     }
-    Effect_RotatePosition(g_Self);
+    Effect_RotatePosition(SELF(PartyMember));
     SELF(PartyMember)->pos.x.fixed = g_Battle.selected_actor->pos.x.fixed + SELF(PartyMember)->unk_0C;
     SELF(PartyMember)->pos.y.fixed = g_Battle.selected_actor->pos.y.fixed + SELF(PartyMember)->unk_10;
     SELF(PartyMember)->pos.z.fixed = g_Battle.selected_actor->pos.z.fixed;
@@ -133,7 +133,7 @@ MATCH void BMagic_AstralWarpImageLeap(void) {
         SELF(PartyMember)->unk_0C = 0;
         SELF(PartyMember)->unk_10 = -0x1000;
     }
-    Effect_RotatePosition(g_Self);
+    Effect_RotatePosition(SELF(PartyMember));
     if (SELF(PartyMember)->param.unk_0B == 0) {
         SND_SEQueueSelection(0x101);
     }

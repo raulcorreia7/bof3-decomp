@@ -74,7 +74,7 @@ extern void func_801D8270(s32 x, s32 y);
 void        func_801D9484(void);
 void        func_801DAAE4(void);
 /* func_801DD350 */
-void        Effect_RotatePosition(void* work);
+void        Effect_RotatePosition(PartyMember* work);
 /* func_801DD59C */
 s32         Battle_GivePartyExp(s32 amount);
 /* func_801DD7AC */

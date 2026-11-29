@@ -12,7 +12,7 @@ MATCH void Effect_Drift(void) {
     }
     SELF(PartyMember)->unk_0C = 0x2000;
     SELF(PartyMember)->unk_10 = 0;
-    Effect_RotatePosition(g_Self);
+    Effect_RotatePosition(SELF(PartyMember));
     work         = SELF(PartyMember);
     timer        = work->unk_09 - 2;
     work->unk_09 = timer;

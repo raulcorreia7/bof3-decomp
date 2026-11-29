@@ -1,7 +1,7 @@
 #include "battle_15.h"
 
 /* func_8009CCBC */
-MATCH void Battle_ScaleEnemyStat(void* battler, s32 rate_type, s32 rate_percent) {
+MATCH void Battle_ScaleEnemyStat(EnemyBattler* battler, s32 rate_type, s32 rate_percent) {
     EnemyBattler* enemy;
     u32           cap;
     u32           value;
@@ -9,7 +9,7 @@ MATCH void Battle_ScaleEnemyStat(void* battler, s32 rate_type, s32 rate_percent)
     u8            type;
     s32           scale;
 
-    enemy   = (EnemyBattler*)battler;
+    enemy   = battler;
     type    = rate_type & BYTE_MASK;
     percent = rate_percent & BYTE_MASK;
     switch (type) {

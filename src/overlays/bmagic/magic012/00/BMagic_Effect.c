@@ -96,7 +96,7 @@ MATCH void BMagic_BlitzBoltStart(void) {
         SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
         SELF(PartyMember)->unk_0C = 0x20000;
         SELF(PartyMember)->unk_10 = 0;
-        Effect_RotatePosition(g_Self);
+        Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->unk_0C;
         SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->unk_10;
         COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(g_BattleEffectBattler->pos.z) + 0x100;
@@ -190,7 +190,7 @@ MATCH void BMagic_BlitzBoltNext(void) {
         SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
         SELF(PartyMember)->unk_0C = 0x10000;
         SELF(PartyMember)->unk_10 = 0;
-        Effect_RotatePosition(g_Self);
+        Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->unk_0C;
         SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->unk_10;
         COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(g_BattleEffectBattler->pos.z) + 0x100;

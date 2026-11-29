@@ -92,7 +92,7 @@ MATCH void func_801EEEFC(void) {
                 break;
         }
     }
-    Effect_RotatePosition(g_Self);
+    Effect_RotatePosition(SELF(PartyMember));
     record                    = g_BattleEffectBattler;
     work                      = SELF(PartyMember);
     work->pos.x.fixed         = record->pos.x.fixed + work->unk_0C;

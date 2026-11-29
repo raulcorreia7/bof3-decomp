@@ -91,4 +91,7 @@ extern u8  D_80146871;
     g_ScenarioState.step     = 0;    \
     g_ScenarioState.state_04 = 0x1A
 
+void func_801FBF24(void);
+void func_801FD6FC(u8 character);
+
 #endif

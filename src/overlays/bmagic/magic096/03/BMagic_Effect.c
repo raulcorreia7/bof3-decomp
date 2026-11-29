@@ -76,7 +76,7 @@ MATCH void func_801EEFB8(void) {
         SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
         SELF(PartyMember)->unk_0C = D_801F0408[SELF(PartyMember)->unk_04].x;
         SELF(PartyMember)->unk_10 = D_801F0408[SELF(PartyMember)->unk_04].y;
-        Effect_RotatePosition(g_Self);
+        Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->unk_0C;
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->unk_10;
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;

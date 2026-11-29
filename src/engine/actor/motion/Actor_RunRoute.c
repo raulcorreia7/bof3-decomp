@@ -26,7 +26,7 @@ MATCH void Actor_RunRoute(void* entity) {
             sub = rec + 0x74;
         } while (0); /* FAKE: the block holds the pointer setup. */
         if (mode != 0) {
-            sel = Script_Run(sub, (*(s32**)((u8*)g_AreaLoads[g_GameAreaId] + 0x10))[rec[0x77]]);
+            sel = Script_Run((ScriptState*)sub, (*(s32**)((u8*)g_AreaLoads[g_GameAreaId] + 0x10))[rec[0x77]]);
             if (rec[0x75] != 0) {
                 Actor_StartRouteWait(sub);
             }
