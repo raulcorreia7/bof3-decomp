@@ -59,8 +59,8 @@ The glosses are in [naming: disc words](naming.md#disc-words).
 Id to path: `emi/<family>/<archive>/<slot>` lives in `src/<root>/<archive>/<slot>`, where `<root>` is
 `overlays/<family>` unless the `source_folder` table in `tools/bof3/resolve/ids.py` names another;
 `exe/slus_004_22` is `src/engine/slus` and `exe/logo` is `src/logo`.
-An engine image takes its files from several folders: a `c` row names a file outside the image folder
-by its path from that folder (`[0xC6D00, c, ../sound/SND_Init]`; `../../sound/SND_Init` in `game/00`).
+An engine image takes its files from several folders: a `c` or `.rodata` row names a file outside the image folder
+by its path from `src/` (`[0xC6D00, c, engine/sound/SND_Init]`), the same in `game/00`; a name without a folder sits in the image folder. `check-tree` rejects a `../` row.
 A system folder holds the files of both engine images, and the row says which image links a file.
 A named file lives in the module folder of its name prefix: `sys` (boot, flags, math), `input/pad`, `cd`
 (drive, `lz77`), `emi/loader`, `gfx` (palette, fade, prim), `sound` (seq, vab, xa, se), `sdk` (PsyQ

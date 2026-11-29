@@ -13,6 +13,7 @@ from bof3.adapters.config import image_layout, symbol_edits, symbols_text
 from bof3.errors import RenameError
 from bof3.link import symbols
 from bof3.resolve.ids import source_folder
+from bof3.resolve.layout import source_stem
 from bof3.source import ctext, symtab
 from bof3.status import claims
 from bof3.symbols import parse
@@ -99,14 +100,8 @@ def layout_rows(ctx: Context, image: str, name: str) -> list[RowRef]:
             boundary.virtual_start,
             boundary.kind,
             name,
-            Path(
-                os.path.normpath(
-                    ctx.root
-                    / "src"
-                    / source_folder(image)
-                    / f"{boundary.folder}{name}.c"
-                )
-            ),
+            ctx.root
+            / f"{source_stem('src/' + source_folder(image), boundary.folder + name)}.c",
         )
         for boundary in layout.boundaries
         if boundary.name == name and boundary.kind in ROW_KINDS
