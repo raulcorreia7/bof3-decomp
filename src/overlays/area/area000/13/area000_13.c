@@ -1,0 +1,40 @@
+/* area000: one source file; the bytes show no boundary inside this image. */
+#include "area000_13.h"
+
+MATCH s32 func_801F2C04(void) {
+    s8  sel;
+    s32 value;
+
+    MESSAGE_REQUEST_CLEAR();
+    sel = g_UIMessageChoice;
+    switch (sel) {
+        case 0:
+            value = 0x14;
+            break;
+        case 1:
+            value = 0x19;
+            break;
+        default:
+            return;
+    }
+    g_ScriptVars[0] = value;
+    g_ScriptVars[3] = value;
+}
+
+/* func_801F2C4C */
+MATCH void UI_MessageAnswerSelectValue(void) {
+    WorldMap_SelectAnswerValue(0xFFFFu, 20, 25);
+}
+
+MATCH void func_801F2C8C(void) {
+    SELF(Actor)->direction = g_CurrentActor->unk_79;
+    Script_DispatchSelector(SELF(Actor)->direction);
+}
+
+MATCH void func_801F2CD8(void) {
+    s32 value;
+
+    Area_MoveActorRoute((void*)g_ScriptState, SELF(Actor)->direction);
+    value                   = 2;
+    ((u8*)g_ScriptState)[7] = value;
+}

@@ -1,0 +1,32 @@
+/* area010: one source file; the bytes show no boundary inside this image. */
+#include "area010_13.h"
+
+MATCH s32 func_801F2C04(void) {
+    WorldMap_SelectAnswerValue(0xFFFF, 0x64, 0x65);
+}
+
+MATCH void func_801F2C44(void) {
+    WorldMap_SelectAnswerValue(0xFFFF, 0xC8, 0xC9);
+}
+
+MATCH void func_801F2C84(void) {
+    g_UIMessageRequest = D_801F362C[g_UIMessageChoice];
+}
+
+MATCH void func_801F2CB0(void) {
+    g_UIMessageRequest = D_801F3634[g_UIMessageChoice];
+}
+
+MATCH void func_801F2CDC(void) {
+    SpawnedActor* slot;
+    s32           index;
+
+    index = Actor_FindFreeSpawned();
+    if (index != GAME_NONE) {
+        slot               = &g_SpawnedActors[index];
+        slot->header.flags = 1;
+        slot->type         = 0x1C;
+        slot->pos.x.fixed  = SELF(Actor)->pos.x.fixed;
+        slot->pos.y.fixed  = SELF(Actor)->pos.y.fixed;
+    }
+}

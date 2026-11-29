@@ -1,4 +1,12 @@
+/* area001: one source file; the bytes show no boundary inside this image. */
 #include "area001_13.h"
+
+#include "overlays/area/shared/UI_MessageClear.h"
+#include "overlays/area/shared/UI_MessageClearRequest.h"
+
+MATCH void func_801F2C88(void) {
+    g_ScriptVars[3] = g_CurrentActor - g_Actors;
+}
 
 MATCH void func_801F2CD4(void) {
     u8 actor_slot;
