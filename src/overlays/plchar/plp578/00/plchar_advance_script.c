@@ -1,0 +1,14 @@
+/* plp578: advance script. */
+#include "plp578_00.h"
+
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+#include "overlays/plchar/shared/Char_RunFacingProbe.h"
+
+MATCH void func_801CEFC4(void) {
+    CHAR_RUN_FACING_PROBE()
+}
+
+#include "overlays/plchar/shared/PlChar_AdvanceScript.h"
