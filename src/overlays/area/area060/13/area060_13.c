@@ -1,4 +1,15 @@
+/* area060: one source file; the bytes show no boundary inside this image. */
 #include "area060_13.h"
+
+MATCH s32 func_801F2C04(void) {
+    SYS_DISPATCH_BYTE(D_801F3330, SELF(Actor)->header.step);
+}
+
+MATCH void func_801F2C48(void) {
+    g_AreaCameraAngle.vx = -0x340;
+    SetGeomOffset(0xA0, 0x90);
+    SELF(Actor)->header.step += 1;
+}
 
 /* Column `col` of the map bundle's per-cell shade words; index it by a row's first cell. */
 #define CELL_COLUMN(col)       (MEM_PTR(u32, MAP_BUNDLE_BASE + AREA_MAP_BUNDLE_SIZE) + (col))
@@ -116,4 +127,19 @@ MATCH void func_801F2C90(void) {
             CELL_COLUMN(col)[(y - row) * width] = CELL_SHADES((i / 2) + 0x20, ((i + 1) / 2) + 0x20);
         }
     }
+}
+
+MATCH void func_801F3288(u8 size) {
+    u8* prim;
+
+    prim = g_GfxPrimCursor;
+    if ((u8*)(g_GfxBufferIndex * 0x9000 + PRIM_ARENA_BASE) > (prim + size)) {
+        g_GfxPrimCursor = prim + size;
+        setaddr(D_80142F94[g_GfxBufferIndex + 4][0], prim);
+        D_80142F94[g_GfxBufferIndex + 4][0] = (u32*)prim;
+    }
+}
+
+MATCH void func_801F3310(void) {
+    g_GameFlags |= 0x2000;
 }
