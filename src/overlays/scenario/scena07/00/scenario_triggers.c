@@ -615,7 +615,8 @@ MATCH s8 Scene_Scenario7TestStepTrigger(s32 x, s32 y) {
     return 0;
 }
 
-MATCH s32 func_801FD960(s32 x, s32 y) {
+/* func_801FD960 */
+MATCH s32 Scene_Battle30Part1Begin(s32 x, s32 y) {
     s32 value;
 
     if (g_GameAreaId == AREA_ID_MOUNT_ZUBLO_GISSHAN) {

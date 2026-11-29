@@ -1,15 +1,18 @@
 /* boss054: one source file; the bytes show no boundary inside this image. */
 #include "boss054_16.h"
 
-MATCH void func_800C1838(void) {
+/* func_800C1838 */
+MATCH void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(D_800C2090, 1, g_Self);
 }
 
-MATCH void func_800C187C(void) {
-    Boss_StartEnemyScriptAction(D_800C2078, func_800C18E0, D_800C2084);
+/* func_800C187C */
+MATCH void Boss_InitEnemyAction(void) {
+    Boss_StartEnemyScriptAction(D_800C2078, Boss_EnemyScriptMode, D_800C2084);
 }
 
-MATCH void func_800C18E0(s32 mode) {
+/* func_800C18E0 */
+MATCH void Boss_EnemyScriptMode(s32 mode) {
     D_800C20C0[(u8)mode]();
 }
 

@@ -413,7 +413,8 @@ MATCH void func_801F83EC(void) {
     SYS_DISPATCH_BYTE(D_801FD5E8, g_ScenarioState.state_04);
 }
 
-MATCH void func_801F8428(void) {
+/* func_801F8428 */
+MATCH void Scene_ModeIdle(void) {
 }
 
 MATCH void func_801F8430(void) {
@@ -447,8 +448,10 @@ MATCH void func_801F8430(void) {
     }
 }
 
-MATCH void func_801F8554(void) {
+/* func_801F8554 */
+MATCH void Scene_ModeIdle_801F8554(void) {
 }
 
-MATCH void func_801F855C(void) {
+/* func_801F855C */
+MATCH void Scene_ModeIdle_801F855C(void) {
 }

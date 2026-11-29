@@ -37,7 +37,7 @@ segments:
       - [0x16C4, c, func_801F42C4]
       - [0x17B8, c, func_801F43B8]
       - [0x1834, c, Actor_PlaceAtFocus]
-      - [0x186C, c, func_801F446C]
+      - [0x186C, c, Area_SetSceneMode1]
       - [0x1880, c, Area_MyriaWorkersSetSceneMode16]
       - [0x1894, c, func_801F4494]
       - [0x1CB4, c, func_801F48B4]

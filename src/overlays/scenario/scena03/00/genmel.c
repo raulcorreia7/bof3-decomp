@@ -6,7 +6,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FA34C(void) {
+/* func_801FA34C */
+MATCH void Scene_GenmelPart1Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {
@@ -199,7 +200,8 @@ MATCH void func_801FA34C(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FABA8(void) {
+/* func_801FABA8 */
+MATCH void Scene_GenmelPart2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {

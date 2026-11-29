@@ -518,7 +518,8 @@ MATCH void func_801F8AA0(void) {
     SYS_DISPATCH_BYTE(D_801FE2A8, g_ScenarioState.state_04);
 }
 
-MATCH void func_801F8ADC(void) {
+/* func_801F8ADC */
+MATCH void Scene_ModeIdle(void) {
 }
 
 MATCH void func_801F8AE4(void) {
@@ -821,5 +822,6 @@ MATCH void func_801F8F34(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F986C(void) {
+/* func_801F986C */
+MATCH void Scene_ModeIdle_801F986C(void) {
 }

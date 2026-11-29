@@ -391,6 +391,7 @@ NON_MATCHING void func_80117E78(s32 brightness, s32 unused) {
             sum = row + col;
             if (sum & 1) {
                 setVector(corner, ((col - 0x80) << 7) + 0x40, ((row - 0x80) << 7) + 0x40, -0x340);
+                corner = g_ScratchPadVectors;
                 RotTransPers(corner, (long*)D_1F800034_U16, &depth, &flag);
                 half = 3 - ((g_FrameCount / 3 + sum) & 7);
                 if (half < 0) {
@@ -407,7 +408,10 @@ NON_MATCHING void func_80117E78(s32 brightness, s32 unused) {
                 primitive->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
                 primitive->clut  = getClut(80, STAGE_PALETTE_Y + 3);
                 setRGB0(primitive, brightness / 2, brightness, brightness / 2);
-                Area_CellAddPrim(col << 16, row << 16, 1, sizeof(POLY_FT4));
+                {
+                    Coord tile_x = {TO_COORD(col)};
+                    Area_CellAddPrim(tile_x.fixed, TO_COORD(row), 1, sizeof(POLY_FT4));
+                }
             }
         }
     }

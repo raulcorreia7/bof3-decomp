@@ -9,7 +9,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/plchar/shared/PlChar_RunStepScriptTeepo.h"
 
-MATCH void func_801CF338(void) {
+/* func_801CF338 */
+MATCH void PlChar_RunStep4(void) {
     SYS_DISPATCH_TASK(D_801D0318, 2, g_Self);
 }
 

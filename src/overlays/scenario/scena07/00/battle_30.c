@@ -7,7 +7,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FB914(void) {
+/* func_801FB914 */
+MATCH void Scene_Battle30Part1Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {
@@ -164,7 +165,8 @@ MATCH void func_801FC094(void) {
     }
 }
 
-MATCH void func_801FC1C4(void) {
+/* func_801FC1C4 */
+MATCH void Scene_Battle30Part2Run(void) {
     u8* step;
 
     step = &g_ScenarioState.step;

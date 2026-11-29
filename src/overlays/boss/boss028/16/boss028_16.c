@@ -1,15 +1,18 @@
 /* boss028: one source file; the bytes show no boundary inside this image. */
 #include "boss028_16.h"
 
-MATCH void func_800C1804(void) {
+/* func_800C1804 */
+MATCH void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(D_800C2154, 1, g_Self);
 }
 
-MATCH void func_800C1848(void) {
+/* func_800C1848 */
+MATCH void Boss_InitEnemyScript(void) {
     Boss_StartEnemyScript(D_800C2140, func_800C1AF0, D_800C214C);
 }
 
-MATCH void func_800C18A0(void) {
+/* func_800C18A0 */
+MATCH void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(D_800C2184, 2, g_Self);
 }
 
@@ -41,7 +44,8 @@ MATCH void func_800C1950(void) {
 MATCH void func_800C1A08(void) {
 }
 
-MATCH void func_800C1A10(void) {
+/* func_800C1A10 */
+MATCH void Boss_RunStep2(void) {
     SYS_DISPATCH_TASK(D_800C2190, 2, g_Self);
 }
 
@@ -88,7 +92,8 @@ MATCH void Boss_EndBattle(void) {
     func_800AC934(0);
 }
 
-MATCH void func_800C1BEC(void) {
+/* func_800C1BEC */
+MATCH void Boss_RunMode2(void) {
     SYS_DISPATCH_TASK(D_800C21A4, 1, g_Self);
 }
 

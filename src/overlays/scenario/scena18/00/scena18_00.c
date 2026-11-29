@@ -25,7 +25,8 @@ MATCH void func_801F6C68(void) {
     SYS_DISPATCH_BYTE(D_801F6D78, g_ScenarioState.state_04);
 }
 
-MATCH void func_801F6CA4(void) {
+/* func_801F6CA4 */
+MATCH void Scene_ModeIdle(void) {
 }
 
 #include "overlays/scenario/shared/Scene_DispatchActor.h"

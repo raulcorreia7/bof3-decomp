@@ -1,6 +1,27 @@
 ["emi/world04/area189/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_CellSetTexture = { addr = 0x801F3378, type = "func", source = "Sets a cell primitive's clut, texture page, corner UVs and shade from the packed cell texture word." }
+Area_DesertMapSkyRun = { addr = 0x801F343C, type = "func", source = "Dispatches the sky effect's steps" }
+Area_DesertMapSkyStep = { addr = 0x801F34EC, type = "func", source = "Follows the camera, then draws the sky" }
+Area_DesertMapSkyFollow = { addr = 0x801F3514, type = "func", source = "Moves the sky sprite with the camera; port routine as evidence" }
+Area_DesertMapSkyDraw = { addr = 0x801F3800, type = "func", source = "Draws the sky's layers; port routine as evidence" }
+Area_DesertMapSkyDrawGlow = { addr = 0x801F4150, type = "func", source = "Draws three glow quads at three brightness levels; port routine as evidence" }
+Area_DesertMapSkyDrawStars = { addr = 0x801F43E8, type = "func", source = "Draws up to six stars as 1 by 1 tiles; port routine as evidence" }
+Area_DesertMapSkyDrawTwinkle = { addr = 0x801F4B64, type = "func", source = "Draws four tiles around a star; port routine as evidence" }
+Area_StartEvent32 = { addr = 0x801F4C70, type = "func", source = "Clears the message request, then starts scene event 0x32 at step 0 once the menu selection is idle." }
+Area_StartEvent32Step1 = { addr = 0x801F4CC0, type = "func", source = "Clears the message request, then starts scene event 0x32 at step 1 once the menu selection is idle." }
+Area_DesertMapLeaderRun = { addr = 0x801F4D9C, type = "func", source = "Dispatches the leader's steps; port routine as evidence" }
+Area_DesertMapLeaderStart = { addr = 0x801F4DE0, type = "func", source = "Sets the map camera and the leader's start; port routine as evidence" }
+Area_DesertMapLeaderProject = { addr = 0x801F5038, type = "func", source = "Projects the leader to the map screen; port routine as evidence" }
+Area_DesertMapLeaderControl = { addr = 0x801F518C, type = "func", source = "Reads the pad, starts a move or opens a menu; port routine as evidence" }
+Area_DesertMapLeaderTurn = { addr = 0x801F5440, type = "func", source = "Turns the camera angle by the leader's turn byte; port routine as evidence" }
+Area_DesertMapStartMove = { addr = 0x801F54B0, type = "func", source = "Sets the move timer and velocity from the leader's direction" }
+Area_DesertMapStepMove = { addr = 0x801F559C, type = "func", source = "Moves the leader by its velocity for one frame; port routine as evidence" }
+Area_DesertMapStepArrive = { addr = 0x801F5600, type = "func", source = "Ends a move, counts a step and the desert clock; port routine as evidence" }
+Area_DesertMapLeaderHalt = { addr = 0x801F5D20, type = "func", source = "Stops the leader and clears its script record; port routine as evidence" }
+Area_DesertMapExitButton = { addr = 0x801F5D6C, type = "func", source = "Leaves the map on the start button; port routine as evidence" }
+Area_DesertMapMenuButton = { addr = 0x801F5EA8, type = "func", source = "Opens the menu on the menu button; port routine as evidence" }
 Actor_ClearVelocity = { addr = 0x801F5F20, type = "func", source = "Zeroes the velocity members of the current g_Self (+0x0C, +0x10 and vz) that Actor_ApplyVelocity integrates into x and y." }
 Actor_ClearVelocity_801F5F20 = { addr = 0x801F5F20, type = "func", source = "Link-only name for the area189 copy of Actor_ClearVelocity; the engine copy at 0x801C5798 is visible to the area189 link too, so a draft cannot resolve the bare name.", alias = true }
+Area_DesertMapReadDirection = { addr = 0x801F5F3C, type = "func", source = "Returns the held direction and sets the script record; port routine as evidence" }
 Char_AddFatigue = { addr = 0x801F6024, type = "func", source = "Adds 1 to the fatigue of each of the seven g_Characters while it is below 9 and rebuilds that character's stats with Char_RebuildStats." }

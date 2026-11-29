@@ -176,7 +176,8 @@ MATCH void func_801FCAA0(void) {
     }
 }
 
-MATCH void func_801FCB1C(void) {
+/* func_801FCB1C */
+MATCH void Scene_ContestOuterPart5Begin(void) {
     SYS_SetFlag(g_SceneFlags, 11);
     Game_SetScriptActive();
     g_ScriptVars[0]          = 0;
@@ -198,21 +199,24 @@ MATCH void func_801FCBD4(void) {
     SCENE_ENTER_STATE_13();
 }
 
-MATCH void func_801FCC28(void) {
+/* func_801FCC28 */
+MATCH void Scene_ContestFirstFightBegin(void) {
     Game_SetScriptActive();
     SCRIPT_VARS_CLEAR_EXCEPT_CHOICE();
     g_ScenarioState.step     = 0;
     g_ScenarioState.state_04 = 16;
 }
 
-MATCH void func_801FCC74(void) {
+/* func_801FCC74 */
+MATCH void Scene_EmitaiFightBegin(void) {
     Game_SetScriptActive();
     SCRIPT_VARS_CLEAR_EXCEPT_CHOICE();
     g_ScenarioState.step     = 0;
     g_ScenarioState.state_04 = 17;
 }
 
-MATCH void func_801FCCC0(void) {
+/* func_801FCCC0 */
+MATCH void Scene_GarrFightPart1Begin(void) {
     Game_SetScriptActive();
     SCRIPT_VARS_CLEAR_EXCEPT_CHOICE();
     g_ScenarioState.step     = 0;

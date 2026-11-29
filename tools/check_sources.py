@@ -11,10 +11,10 @@ from __future__ import annotations
 
 import os
 import re
-import subprocess
 import sys
 from pathlib import Path
 
+from bof3.adapters.git import ls_files
 from bof3.core.io import repo_layout
 from bof3.resolve.layout import read_splat, source_stem
 
@@ -120,8 +120,7 @@ def orphans(
 
 
 def tracked_sources() -> list[str]:
-    out = subprocess.check_output(["git", "ls-files", "src"], text=True)
-    return [name for name in out.split("\n") if name.endswith(".c")]
+    return [name for name in ls_files("src") if name.endswith(".c")]
 
 
 def main() -> int:

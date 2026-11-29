@@ -423,7 +423,8 @@ MATCH void func_801F8694(void) {
     SYS_DISPATCH_BYTE(D_801FE900, g_ScenarioState.state_04);
 }
 
-MATCH void func_801F86D0(void) {
+/* func_801F86D0 */
+MATCH void Scene_ModeIdle(void) {
 }
 
 /* Runs one step of a scena10 scene script, picked by g_ScenarioState.step: spawns its actors, greys the palette and moves the camera. */

@@ -285,5 +285,6 @@ MATCH void func_801F7A9C(void) {
     }
 }
 
-MATCH void func_801F7C30(void) {
+/* func_801F7C30 */
+MATCH void Scene_ModeIdle(void) {
 }

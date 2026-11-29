@@ -8,7 +8,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F9800(void) {
+/* func_801F9800 */
+MATCH void Scene_Battle10Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {

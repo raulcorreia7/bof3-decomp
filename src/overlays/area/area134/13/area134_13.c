@@ -1,0 +1,906 @@
+/* area134: the overlay's own code, ahead of the first recurring or proven edge. */
+#include "area134_13.h"
+#include "Area_StepSceneModes.h"
+#include <rand.h>
+
+/* Dispatch the scratchpad state byte through the overlay's handler table. */
+MATCH s32 func_801F2C04(void) {
+    SYS_DISPATCH_BYTE(D_801F5744, SELF(Actor)->header.mode);
+}
+
+MATCH void func_801F2C48(void) {
+    Area_EnterMode1();
+}
+
+MATCH void func_801F2C78(void) {
+    Actor* work;
+
+    AREA_STEP_SCENE_MODES(work);
+}
+
+MATCH void func_801F2D94(void) {
+    u8* work;
+
+    work    = Area_AdvanceRow(0);
+    work[1] = 3;
+    g_Self  = work;
+}
+
+MATCH void func_801F2DE8(void) {
+    Actor* work;
+
+    AREA_SET_MODE_OR_END(g_Actors, FIELD(s32, D_801468BC, 0x0), 4);
+}
+
+MATCH void func_801F2E68(void) {
+    u8* work;
+
+    work    = Area_AdvanceRow(0);
+    work[1] = 5;
+    g_Self  = work;
+}
+
+MATCH void func_801F2EBC(void) {
+    Actor* work;
+
+    AREA_SET_MODE_OR_END(g_Actors, FIELD(s32, D_801468BC, 0x0), 6);
+}
+
+MATCH void func_801F2F3C(void) {
+    u8* work;
+
+    work    = Area_AdvanceRow(0);
+    work[1] = 7;
+    g_Self  = work;
+}
+
+MATCH void func_801F2F90(void) {
+    Actor* work;
+
+    AREA_SET_MODE_OR_END(g_Actors, FIELD(s32, D_801468BC, 0x0), 8);
+}
+
+MATCH void func_801F3010(void) {
+    u8* work;
+
+    work    = Area_AdvanceRow(0);
+    work[1] = 9;
+    g_Self  = work;
+}
+
+MATCH void func_801F3064(void) {
+    Actor* work;
+
+    AREA_SET_MODE_OR_END(g_Actors, FIELD(s32, D_801468BC, 0x0), 0xA);
+}
+
+MATCH void func_801F30E4(void) {
+    u8* work;
+
+    work    = Area_AdvanceRow(0);
+    work[1] = 0xB;
+    g_Self  = work;
+}
+
+MATCH void func_801F3138(void) {
+    Actor* work;
+
+    AREA_SET_MODE_OR_END(g_Actors, FIELD(s32, D_801468BC, 0x0), 0xC);
+}
+
+MATCH void func_801F31B8(void) {
+    u8* work;
+    u8* flag;
+
+    work    = SELF(u8);
+    flag    = &g_ScriptVars[1];
+    work[1] = 0;
+    if (*flag == GAME_NONE || g_ScriptVars[2] == 0x80) {
+        *flag = 0;
+    }
+}
+
+MATCH void func_801F31FC(void) {
+    Actor* actor;
+    u8*    work;
+    s32    i;
+
+    i    = 0;
+    work = SELF(u8);
+    SELF_SET(&g_Actors[0]);
+    actor = &g_Actors[0];
+    do {
+        actor->pos.y.fixed += 0x4000;
+        i++;
+    } while ((u8)i < 2);
+    work[1] = 0xE;
+    g_Self  = work;
+    work[9] = 8;
+}
+
+MATCH void func_801F3254(void) {
+    u8* work;
+    u8  timer;
+
+    AREA_TICK_MODE_CHANGE(0xF);
+}
+
+MATCH void func_801F328C(void) {
+    Actor* actor;
+    u8*    work;
+    s32    i;
+
+    i    = 0;
+    work = SELF(u8);
+    SELF_SET(&g_Actors[0]);
+    actor = &g_Actors[0];
+    do {
+        actor->pos.y.fixed += -0x4000;
+        i++;
+    } while ((u8)i < 4);
+    work[1] = 0x10;
+    g_Self  = work;
+    work[9] = 8;
+}
+
+MATCH void func_801F32E4(void) {
+    u8* work;
+    u8  timer;
+
+    AREA_TICK_MODE_CHANGE(0x11);
+}
+
+MATCH void func_801F331C(void) {
+    Actor* actor;
+    u8*    work;
+    s32    i;
+
+    i    = 0;
+    work = SELF(u8);
+    SELF_SET(&g_Actors[0]);
+    actor = &g_Actors[0];
+    do {
+        actor->pos.y.fixed += 0x4000;
+        i++;
+    } while ((u8)i < 2);
+    work[1] = 0x12;
+    g_Self  = work;
+}
+
+MATCH void func_801F3370(void) {
+    u8* work;
+    u8  step;
+
+    work    = SELF(u8);
+    step    = work[2];
+    work[2] = step + 1;
+    if (step >= 15) {
+        SELF(Actor)->header.mode = 0xD;
+    } else {
+        SELF(Actor)->header.mode = 0x14;
+    }
+}
+
+/* func_801F33B8 */
+MATCH void Area_DoNothing(void) {
+}
+
+/* FAKE: pin the scratchpad base to v0 for the mode branch. */
+MATCH void func_801F33C0(void) {
+    FAKE_REG(Actor*, work, "v0");
+
+    if (g_ScriptVars[1] == GAME_NONE || g_ScriptVars[2] == 0x80) {
+        work              = SELF(Actor);
+        work->header.mode = 0x17;
+    } else {
+        g_ScriptVars[1] = 0;
+        ACTOR_SET_MODE(0);
+    }
+    SELF(Actor)->header.step = 0;
+}
+
+/* func_801F3420 */
+MATCH void Area_ClearActor(void) {
+    Actor_Clear();
+}
+
+MATCH void func_801F3440(void) {
+    Actor* actor;
+    u8     step;
+
+    actor       = SELF(Actor);
+    g_GameState = &g_Game.members[2];
+    SELF_SET(&g_Game.members[2].header.flags);
+    if (g_Game.members[2].pos.x.fixed > 0x33FFFF) {
+        g_ScriptVars[1] = 0xFF;
+        step            = 0x14;
+    } else {
+        g_ScriptVars[1] = 0xFE;
+        step            = 0x1E;
+    }
+    g_ScriptVars[2]      = 0;
+    g_ScriptVars[3]      = 0;
+    g_ScenarioState.step = step;
+    SELF_SET(actor);
+    func_80196070();
+}
+
+MATCH void func_801F34DC(void) {
+    u8     scene_step = 0x1E;
+    Actor* work;
+    s32    edge;
+
+    work              = SELF(Actor);
+    edge              = g_Actors->pos.x.fixed;
+    g_Self            = g_Actors;
+    g_GameState       = g_Game.members;
+    work->pos.x.fixed = g_Game.members[0].pos.x.fixed - edge;
+    g_Self            = work;
+    do {
+        *(void**)&g_Self = g_Game.members;
+        g_Self           = work;
+    } while (0);
+    g_ScenarioState.step = scene_step;
+    Actor_Clear();
+}
+
+/* Dispatch the scratchpad state byte through the overlay's handler table. */
+MATCH void func_801F3560(void) {
+    SYS_DISPATCH_BYTE(D_801F57A4, SELF(Actor)->header.mode);
+}
+
+MATCH void func_801F35A4(void) {
+    Area_EnterMode1();
+}
+
+MATCH void func_801F35D4(void) {
+    Actor* work;
+
+    AREA_STEP_SCENE_MODES(work);
+}
+
+MATCH void func_801F36F0(void) {
+    u8* work;
+
+    work    = Area_AdvanceRow(1);
+    work[1] = 3;
+    g_Self  = work;
+}
+
+MATCH void func_801F3744(void) {
+    Actor* work;
+
+    AREA_SET_MODE_OR_END(&D_80146920, D_80146954, 4);
+}
+
+MATCH void func_801F37C4(void) {
+    u8* work;
+
+    work    = Area_AdvanceRow(1);
+    work[1] = 5;
+    g_Self  = work;
+}
+
+MATCH void func_801F3818(void) {
+    Actor* work;
+
+    AREA_SET_MODE_OR_END(&D_80146920, D_80146954, 6);
+}
+
+MATCH void func_801F3898(void) {
+    u8* work;
+
+    work    = Area_AdvanceRow(1);
+    work[1] = 7;
+    g_Self  = work;
+}
+
+MATCH void func_801F38EC(void) {
+    Actor* work;
+
+    AREA_SET_MODE_OR_END(&D_80146920, D_80146954, 8);
+}
+
+MATCH void func_801F396C(void) {
+    u8* work;
+
+    work    = Area_AdvanceRow(1);
+    work[1] = 9;
+    g_Self  = work;
+}
+
+MATCH void func_801F39C0(void) {
+    Actor* work;
+
+    AREA_SET_MODE_OR_END(&D_80146920, D_80146954, 0xA);
+}
+
+MATCH void func_801F3A40(void) {
+    u8* work;
+
+    work    = Area_AdvanceRow(1);
+    work[1] = 0xB;
+    g_Self  = work;
+}
+
+MATCH void func_801F3A94(void) {
+    Actor* work;
+
+    AREA_SET_MODE_OR_END(&D_80146920, D_80146954, 0xC);
+}
+
+MATCH void func_801F3B14(void) {
+    SELF(Actor)->header.mode = 0;
+}
+
+MATCH void func_801F3B24(void) {
+    Actor* actor;
+    u8*    work;
+    s32    i;
+
+    i    = 0;
+    work = SELF(u8);
+    SELF_SET(&g_Actors[1]);
+    actor = &g_Actors[1];
+    do {
+        actor->pos.y.fixed += 0x4000;
+        i++;
+    } while ((u8)i < 2);
+    work[1] = 0xE;
+    g_Self  = work;
+    work[9] = 8;
+}
+
+MATCH void func_801F3B7C(void) {
+    u8* work;
+    u8  timer;
+
+    AREA_TICK_MODE_CHANGE(0xF);
+}
+
+MATCH void func_801F3BB4(void) {
+    Actor* actor;
+    u8*    work;
+    s32    i;
+
+    i    = 0;
+    work = SELF(u8);
+    SELF_SET(&g_Actors[1]);
+    actor = &g_Actors[1];
+    do {
+        actor->pos.y.fixed += -0x4000;
+        i++;
+    } while ((u8)i < 4);
+    work[1] = 0x10;
+    g_Self  = work;
+    work[9] = 8;
+}
+
+MATCH void func_801F3C0C(void) {
+    u8* work;
+    u8  timer;
+
+    AREA_TICK_MODE_CHANGE(0x11);
+}
+
+MATCH void func_801F3C44(void) {
+    Actor* actor;
+    u8*    work;
+    s32    i;
+
+    i    = 0;
+    work = SELF(u8);
+    SELF_SET(&g_Actors[1]);
+    actor = &g_Actors[1];
+    do {
+        actor->pos.y.fixed += 0x4000;
+        i++;
+    } while ((u8)i < 2);
+    work[1] = 0x12;
+    g_Self  = work;
+}
+
+MATCH void func_801F3C98(void) {
+    u8 step;
+
+    step                     = SELF(Actor)->header.step;
+    SELF(Actor)->header.step = step + 1;
+    if (step >= 0xF) {
+        SELF(Actor)->header.mode = 0xD;
+    } else {
+        if (g_ScriptVars[1] == GAME_NONE || g_ScriptVars[2] == 0x80) {
+            /* FAKE: pin the scratchpad base to v0 for the mode store. */
+            FAKE_REG(Actor*, work, "v0");
+            work              = SELF(Actor);
+            work->header.mode = 0x17;
+        } else {
+            g_ScriptVars[1] = 0;
+            ACTOR_SET_MODE(0);
+        }
+        SELF(Actor)->header.step = 0;
+    }
+}
+
+/* func_801F3D38 */
+MATCH void Area_DoNothing_801F3D38(void) {
+}
+
+/* func_801F3D40 */
+MATCH void Area_DoNothing_801F3D40(void) {
+}
+
+/* func_801F3D48 */
+MATCH void Area_ClearActor_801F3D48(void) {
+    Actor_Clear();
+}
+
+/* func_801F3D68 */
+MATCH void Area_ClearActor_801F3D68(void) {
+    Actor_Clear();
+}
+
+MATCH void func_801F3D88(void) {
+    Actor* work;
+    void*  address;
+    s32*   edge_address;
+    s32    edge;
+
+    work                 = SELF(Actor);
+    address              = D_801468BC;
+    edge_address         = address;
+    edge                 = edge_address[0];
+    g_Self               = g_Actors;
+    address              = g_Game.members;
+    g_GameState          = g_Game.members;
+    work->pos.x.fixed    = g_Game.members[0].pos.x.fixed - edge;
+    g_Self               = work;
+    *(void**)&g_Self     = address;
+    g_Self               = work;
+    g_ScenarioState.step = 0x1E;
+    Actor_Clear();
+}
+
+/* Dispatch the scratchpad state byte through the overlay's handler table. */
+/* func_801F3E0C */
+MATCH void Area_DispatchMode(void) {
+    SYS_DISPATCH_BYTE(D_801F5804, SELF(Actor)->header.mode);
+}
+
+MATCH void func_801F3E50(void) {
+    if (g_PadStates[0].held == (PADLup | PADLright) || g_PadStates[0].held == (PADLright | PADLdown) || g_PadStates[0].held == PADLright) {
+        SELF(Actor)->header.mode = 1;
+    }
+}
+
+MATCH void func_801F3E8C(void) {
+    Actor* actor;
+    u8*    state;
+
+    state = &g_ScriptVars[1];
+    if (*state == 0xFE) {
+        func_80196070();
+    }
+    actor          = SELF(Actor);
+    g_Game.current = (PartyMember*)&D_80146110;
+    SELF_SET(&D_80146110);
+    if (g_Game.members[2].pos.x.fixed > 0x33FFFF) {
+        *state               = 0xFF;
+        g_ScriptVars[2]      = 0;
+        g_ScriptVars[3]      = 0;
+        g_ScenarioState.step = 0x14;
+        SELF_SET(actor);
+        func_80196070();
+    } else {
+        SELF_SET(actor);
+        *state                   = D_801F5724[RANDOM_MASK(0xF)];
+        SELF(Actor)->header.mode = 2;
+    }
+}
+
+MATCH void func_801F3F78(void) {
+    u8*    state;
+    Actor* actor;
+    u8*    p;
+    u8     val;
+
+    state = &g_ScriptVars[1];
+    if (*state == 0xFE) {
+        func_80196070();
+    }
+    actor          = SELF(Actor);
+    g_Game.current = (PartyMember*)&D_80146110;
+    SELF_SET(&D_80146110);
+    if (g_Game.members[2].pos.x.fixed > 0x33FFFF) {
+        *state               = 0xFF;
+        g_ScriptVars[2]      = 0;
+        g_ScriptVars[3]      = 0;
+        g_ScenarioState.step = 0x14;
+        SELF_SET(actor);
+        Actor_Clear();
+        return;
+    }
+    SELF_SET(actor);
+    if (*state == 0) {
+        SELF(Actor)->timer       = D_801F5724[0x10 + (RANDOM_MASK(0xF))];
+        SELF(Actor)->header.mode = 3;
+        return;
+    }
+    if (g_PadStates[0].held == (PADLup | PADLright) || g_PadStates[0].held == (PADLright | PADLdown) || g_PadStates[0].held == PADLright) {
+        p   = &g_ScriptVars[2];
+        val = *p;
+        *p  = val + 1;
+        if (val < 0x10) {
+            return;
+        }
+        *p = 0x80;
+        Actor_Clear();
+    }
+}
+
+MATCH void func_801F40C8(void) {
+    Actor* actor;
+    u8*    state;
+
+    state = &g_ScriptVars[1];
+    if (*state == 0xFE) {
+        func_80196070();
+    }
+    actor          = SELF(Actor);
+    g_Game.current = (PartyMember*)&D_80146110;
+    SELF_SET(&D_80146110);
+    if (g_Game.members[2].pos.x.fixed > 0x33FFFF) {
+        *state               = 0xFF;
+        g_ScriptVars[2]      = 0;
+        g_ScriptVars[3]      = 0;
+        g_ScenarioState.step = 0x14;
+        SELF_SET(actor);
+        func_80196070();
+    } else {
+        SELF_SET(actor);
+        if (SELF(Actor)->timer-- == 0) {
+            g_ScenarioState.timer_06 = 0;
+            SELF(Actor)->header.mode = 1;
+        }
+    }
+}
+
+/* func_801F41B0 */
+MATCH void Area_ClearActor_801F41B0(void) {
+    Actor_Clear();
+}
+
+/* Dispatch the scratchpad state byte through the overlay's handler table. */
+MATCH void func_801F41D0(void) {
+    SYS_DISPATCH_BYTE(D_801F581C, SELF(Actor)->header.mode);
+}
+
+MATCH void func_801F4214(void) {
+    s32 count;
+
+    if (D_801F5818 == 0) {
+        Area_ClearWorkColumn();
+    }
+    SELF(Actor)->timer  = 128;
+    count               = D_801F5818 + 1;
+    D_801F5818          = count;
+    SELF(Actor)->unk_06 = count;
+    SELF(Actor)->header.mode += 1;
+}
+
+MATCH void func_801F4288(void) {
+    u8 timer;
+
+    if (!(SELF(Actor)->timer & 0x3)) {
+        func_801F48B0();
+    }
+    ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
+    if (!(timer & BYTE_MASK)) {
+        SELF(Actor)->header.mode += 1;
+    }
+    func_801F49A0();
+}
+
+MATCH void func_801F4310(void) {
+    if (!(func_801F49A0() & BYTE_MASK)) {
+        Actor_Clear();
+    }
+}
+
+/* Dispatch the scratchpad state byte through the overlay's handler table. */
+MATCH void func_801F4344(void) {
+    SYS_DISPATCH_BYTE(D_801F5828, SELF(Actor)->header.mode);
+}
+
+MATCH void func_801F4388(void) {
+    Actor* work;
+    Actor* work2;
+    s32    x;
+    s32    y;
+    s32    z;
+
+    Area_ClearWorkColumn();
+    work                   = SELF(Actor);
+    x                      = work->pos.x.fixed;
+    y                      = work->pos.y.fixed;
+    z                      = work->pos.z.fixed;
+    work->timer            = 64;
+    work2                  = SELF(Actor);
+    /* FAKE: indexed stores across gravity and active_flags preserve the coordinate load order. */
+    MEM_PTR(s16, work)[16] = 0;
+    MEM_PTR(s32, work)[9]  = 0x1000000;
+    work->vel.x            = x;
+    work->vel.y            = y;
+    work->vel.z            = z;
+    work->unk_1C           = z;
+    work2->header.mode++;
+    SND_SEPlay(0x208);
+}
+
+MATCH void func_801F4400(void) {
+    Actor* work;
+    s32    limit;
+    u8     timer;
+
+    work = SELF(Actor);
+    work->unk_1C += 0x1000000;
+    limit = work->vel.z + 0x8000000;
+    if (limit < work->unk_1C) {
+        work->unk_1C = limit;
+    }
+    FIELD(u16, g_Self, 0x20u) -= 0x200;
+    func_801F4B6C();
+    ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
+    if (timer == 0) {
+        SELF(Actor)->timer = 16;
+        SELF(Actor)->header.mode++;
+    }
+}
+
+MATCH void func_801F44C0(void) {
+    if (--SELF(Actor)->timer == 0) {
+        Actor_Clear();
+    } else {
+        /* FAKE: gravity is s32 but asm accesses offset 0x20 as u16; active_flags is u8 but asm accesses 0x24 as s32 */
+        FIELD(u16, g_Self, 0x20) -= 0x200;
+        FIELD(s32, g_Self, 0x24) -= 0x100000;
+        func_801F4B6C();
+    }
+}
+
+/* func_801F453C */
+MATCH void Area_ClearActor_801F453C(void) {
+    Actor_Clear();
+}
+
+/* Dispatch the scratchpad state byte through the overlay's handler table. */
+MATCH void func_801F455C(void) {
+    SYS_DISPATCH_BYTE(D_801F5838, SELF(Actor)->header.mode);
+}
+
+MATCH void func_801F45A0(void) {
+    Actor* work;
+    s32    sample_y;
+
+    work        = SELF(Actor);
+    work->vel.x = work->pos.x.fixed + TO_COORD(-1);
+    sample_y    = work->pos.y.fixed + TO_COORD(-1);
+    work->vel.y = sample_y;
+    {
+        Coord x = {work->vel.x};
+        Coord y = {sample_y};
+
+        work->vel.z = Area_HeightSample(x.fixed, y.fixed) << 0x10;
+    }
+    work->unk_1C       = 0;
+    SELF(Actor)->timer = 10;
+    SELF(Actor)->header.mode += 1;
+}
+
+MATCH void func_801F4624(void) {
+    Actor* work;
+    Actor* work2;
+    Actor* work3;
+    u8     count;
+
+    work = SELF(Actor);
+    func_801F4E64(&work->vel.x, work->unk_1C);
+    work2 = SELF(Actor);
+    work->unk_1C += 0x1199;
+    count        = (work2->timer - 1);
+    work2->timer = count;
+    if (count == 0) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 15));
+        work3 = SELF(Actor);
+        work3->header.mode++;
+    }
+}
+
+/* func_801F46AC */
+MATCH void Area_ClearActor_801F46AC(void) {
+    Actor_Clear();
+}
+
+/* func_801F46CC */
+MATCH void Area_ClearActor_801F46CC(void) {
+    Actor_Clear();
+}
+
+MATCH void func_801F46EC(AreaQuadSprite* sprite) {
+    DVECTOR   screen;
+    u16       size[2];
+    s32*      object;
+    POLY_FT4* primitive;
+    u8        shade;
+
+    object    = &sprite->origin.x;
+    primitive = (POLY_FT4*)g_GfxPrimCursor;
+
+    SetPolyFT4(primitive);
+    PSX_SET_SEMI_TRANSPARENT(primitive);
+
+    Camera_ProjectPoint(object, &screen);
+    size[0] = sprite->half_size;
+    size[1] = sprite->half_size;
+    Game_ProjectWorldPoint(object, size, size);
+
+    setXY4(primitive, screen.vx - ((s16)size[0] >> 1), screen.vy - ((s16)size[1] >> 1), (screen.vx - ((s16)size[0] >> 1)) + size[0], screen.vy - ((s16)size[1] >> 1), screen.vx - ((s16)size[0] >> 1),
+           (screen.vy - ((s16)size[1] >> 1)) + size[1], (screen.vx - ((s16)size[0] >> 1)) + size[0], (screen.vy - ((s16)size[1] >> 1)) + size[1]);
+    setUV4(primitive, 224u, 48u, 255u, 48u, 224u, 79u, 255u, 79u);
+    setClut(primitive, 160, STAGE_PALETTE_Y + 3);
+    primitive->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
+    shade            = sprite->shade;
+    primitive->b0    = shade;
+    primitive->g0    = shade;
+    primitive->r0    = shade;
+
+    GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
+}
+
+MATCH void func_801F48B0(void) {
+    AreaQuadSprite* record;
+
+    record = (AreaQuadSprite*)func_801F4938();
+    if (record == NULL) {
+        return;
+    }
+    record->unk_00[0] = SELF(Actor)->unk_06;
+    record->unk_00[1] = 0;
+    record->unk_00[2] = 0;
+    record->shade     = 0x80;
+    record->half_size = 0x80;
+    record->origin.x  = SELF(Actor)->pos.x.fixed;
+    record->origin.y  = SELF(Actor)->pos.y.fixed;
+    record->unk_10    = 0;
+    record->unk_18    = 0x1800;
+    record->unk_1C    = 0;
+    record->unk_20    = 0;
+}
+
+MATCH u8* func_801F4938(void) {
+    u8* p;
+    u8  i;
+
+    p = MEM_PTR(u8, AREA_WORK);
+    for (i = 0; i < 32; i++) {
+        if (p[0] == 0) {
+            return p;
+        }
+        p += 0x28;
+    }
+    return NULL;
+}
+
+#include "shared/Area_ClearWorkColumn.h"
+
+/* Steps the quad sprites whose owner byte is the acting row: grow, fade, shrink, then free. */
+MATCH s32 func_801F49A0(void) {
+    MATRIX          matrix;
+    AreaQuadSprite* work;
+    u8              found;
+    u8              i;
+
+    Camera_SetMatrix(&matrix);
+    found = 0;
+    work  = (AreaQuadSprite*)AREA_WORK;
+    i     = 0;
+    do {
+        if (work->unk_00[0] != SELF(Actor)->unk_06) {
+            goto next;
+        }
+        found = 1;
+        switch (work->unk_00[1]) {
+            case 0:
+                work->half_size += 4;
+                if ((work->unk_00[2] += 1) == 8) {
+                    work->unk_00[1] += 1;
+                }
+                break;
+            case 1:
+                work->shade -= 8;
+                if ((work->unk_00[2] += 1) == 16) {
+                    work->unk_00[1] += 1;
+                }
+                break;
+            case 2:
+                work->half_size -= 16;
+                if ((work->unk_00[2] += 1) == 24) {
+                    work->unk_00[1] += 1;
+                }
+                break;
+            case 3:
+                work->half_size -= 16;
+                if ((work->unk_00[2] += 1) == 32) {
+                    work->unk_00[0] = 0;
+                }
+                break;
+        }
+        work->origin.x += work->unk_18;
+        work->half_size += 8;
+        work->origin.y += work->unk_1C;
+        {
+            Coord sample_x = {work->origin.x};
+            Coord sample_y = {work->origin.y};
+
+            work->unk_10 = Area_HeightSample(sample_x.fixed, sample_y.fixed) << 16;
+        }
+        func_801F46EC(work);
+    next:
+        work++;
+        i++;
+    } while ((i & BYTE_MASK) < 32);
+    return found;
+}
+
+#include "overlays/area/shared/Area_DrawRingColumn.h"
+
+MATCH void func_801F4B6C(void) {
+    AREA_DRAW_RING_COLUMN(192);
+}
+
+MATCH void func_801F4E64(s32* center, s32 radius) {
+    u8  scratch[32];
+    s32 i;
+    s32 index;
+
+    Camera_SetMatrix(scratch);
+    i = 0;
+    do {
+        index = i & BYTE_MASK;
+        func_801F4F0C(center, radius, (index << 10), D_801F5848[index], D_801F5858[index]);
+        i += 1;
+    } while (((i & BYTE_MASK)) < 4u);
+}
+
+MATCH void func_801F4F0C(s32* center, s32 radius, u16 angle, s32 offset_x, s32 offset_y) {
+    s32      point[3];
+    DVECTOR  screen0;
+    DVECTOR  screen1;
+    POLY_F3* packet;
+    s32      i;
+    u8       scratch[32]; /* FAKE: unreferenced local pads frame to 0x80. */
+
+    Camera_ProjectPoint(center, &screen0);
+    point[0] = center[0] + FIXED_MUL(radius, rcos(angle));
+    point[1] = center[1] + FIXED_MUL(radius, rsin(angle));
+    point[2] = center[2];
+    Camera_ProjectPoint(point, &screen1);
+
+    i = 0;
+    do {
+        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 896, 256) & HALF_MASK, 0);
+        Area_CellAddPrim(center[0] + offset_x, center[1] + offset_y, 0, 0x18);
+        packet = (POLY_F3*)g_GfxPrimCursor;
+        SetPolyF3(packet);
+        PSX_SET_SEMI_TRANSPARENT(packet);
+        setXY2(packet, (u16)screen0.vx, (u16)screen0.vy, (u16)screen1.vx, (u16)screen1.vy);
+        angle += 0x100;
+        point[0] = center[0] + FIXED_MUL(radius, rcos(angle));
+        point[1] = center[1] + FIXED_MUL(radius, rsin(angle));
+        i += 1;
+        Camera_ProjectPoint(point, &screen1);
+        packet->x2 = (u16)screen1.vx;
+        packet->y2 = (u16)screen1.vy;
+        PSX_SET_NEUTRAL_RGB(packet);
+        Area_CellAddPrim(center[0] + offset_x, center[1] + offset_y, 0, 0x18);
+    } while (((i & BYTE_MASK)) < 4u);
+}

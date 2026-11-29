@@ -6,7 +6,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FA548(void) {
+/* func_801FA548 */
+MATCH void Scene_BalioSunderPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             SND_SeqStop(0, 0);
@@ -159,7 +160,8 @@ MATCH void func_801FA548(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FAA68(void) {
+/* func_801FAA68 */
+MATCH void Scene_BalioSunderPart2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScriptVars[0]      = 1;
@@ -214,7 +216,8 @@ MATCH void func_801FAA68(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FAC54(void) {
+/* func_801FAC54 */
+MATCH void Scene_BalioSunderPart3Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {
@@ -312,5 +315,6 @@ MATCH void func_801FAC54(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FB0E8(void) {
+/* func_801FB0E8 */
+MATCH void Scene_ModeIdle_801FB0E8(void) {
 }

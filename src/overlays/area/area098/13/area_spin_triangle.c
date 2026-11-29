@@ -1,0 +1,133 @@
+/* area098: code that recurs in other area overlays. */
+#include "area098_13.h"
+#include "menu/save_data.h"
+#include "area/map.h"
+
+#include "shared/Area_DrawSpinTriangle.h"
+
+MATCH void Area_DrawSpinTriangle(const SpinEffect* spin) {
+    Area_DrawSpinTriangleOn(spin, 2);
+}
+
+#include "shared/Area_InitSpin.h"
+
+#include "overlays/area/shared/Area_DrawSlotRecords.h"
+
+/* func_801F5940 */
+MATCH void Area_DeisBurstDrawShards(void) {
+    AREA_DRAW_SLOT_RECORDS(func_801F5580);
+}
+
+MATCH void func_801F59F4(void) {
+    MESSAGE_REQUEST_CLEAR();
+    SYS_SetFlag(D_8014554C, 9);
+    if (MENU_SELECTION_IDLE()) {
+        g_ScriptVars[1] = 0;
+    } else {
+        SYS_SetFlag(g_SceneFlags, 26);
+        g_ScriptVars[1] = 1;
+    }
+}
+
+/* func_801F5A68 */
+MATCH void Area_AnswerMasterSubStep3(void) {
+    WORLD_FINISH_ANSWER_MESSAGE(3);
+}
+
+/* func_801F5A98 */
+MATCH void Area_AnswerMasterSubStep5(void) {
+    WORLD_FINISH_ANSWER_MESSAGE(5);
+}
+
+/* func_801F5AC8 */
+MATCH void Area_AnswerDeisComeBackSometime(void) {
+    WORLD_ARM_ANSWER_MESSAGE(MSG_AREA098_COME_BACK_SOMETIME);
+}
+
+MATCH void func_801F5B0C(void) {
+    WORLD_ARM_ANSWER_MESSAGE(MSG_AREA098_COME_BACK_SOMETIME);
+}
+
+/* func_801F5B50 */
+MATCH void Area_StartEvent2D(void) {
+    MESSAGE_REQUEST_CLEAR();
+    if (MENU_SELECTION_IDLE()) {
+        Scene_StartEvent(0x2D, 0);
+    }
+}
+
+/* func_801F5BA0 */
+MATCH void Area_DeisSpawnType37(void) {
+    SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
+    if (SELF(Actor)->param.actor_slot == GAME_NONE) {
+        return;
+    }
+    g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = 1;
+    g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 0x37;
+    g_SpawnedActors[SELF(Actor)->param.actor_slot].pos.x.fixed  = SELF(Actor)->pos.x.fixed;
+    g_SpawnedActors[SELF(Actor)->param.actor_slot].pos.y.fixed  = SELF(Actor)->pos.y.fixed;
+    g_SpawnedActors[SELF(Actor)->param.actor_slot].pos.z.fixed  = SELF(Actor)->pos.z.fixed;
+    g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_2C       = 0x11D;
+    g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_06       = 0;
+    g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_07       = 0;
+    g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_29       = 2;
+    g_SpawnedActors[SELF(Actor)->param.actor_slot].layer        = 1;
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
+}
+
+/* func_801F5DD0 */
+MATCH void Area_DeisInitCells(void) {
+    u8 i;
+
+    for (i = 0; i < 4; i++) {
+        Area_CellSetCode(i + 4, 5, 0x50);
+    }
+}
+
+MATCH void func_801F5E1C(void) {
+    s8* flag;
+
+    flag = &g_SceneEventState.step;
+    if (*flag == 0 && g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+        g_SaveData.return_point.x       = g_Game.members[0].pos.x.fixed;
+        g_SaveData.return_point.y       = g_Game.members[0].pos.y.fixed;
+        g_SaveData.return_point.area_id = g_GameAreaId;
+        Game_RequestAreaChange(AREA_ID_DEIS_ROOM, TO_COORD(56), TO_COORD(44), FACING_UP);
+        Game_ClearScriptActive();
+        g_SceneEventState.mode = SCENE_EVENT_NONE;
+        *flag                  = 0;
+    }
+}
+
+MATCH s32 func_801F5EBC(void) {
+    /* FAKE: the product needs the retail temporary registers. */
+    FAKE_REG(s32, step, "v1");
+    FAKE_REG(s32, part, "a0");
+    s32    request;
+    Actor* record1;
+    Actor* record2;
+    /* FAKE: pin carries the record row in a1 so the difference recycles
+     * into it (subu a1,a1,v1). */
+    FAKE_REG(Actor*, record, "a1");
+    /* FAKE: pin carries the g_Actors row in v1; unpinned the address
+     * materialization sinks and the schedule breaks. */
+    FAKE_REG(s32, base, "v1");
+
+    Game_SetScriptActive();
+    record1              = g_ScriptWorkRecord;
+    request              = 4;
+    record1->header.mode = request;
+    record2              = g_ScriptWorkRecord;
+    base                 = (s32)g_Actors;
+    record2->unk_77      = 0;
+    /* FAKE: use keeps the g_Actors row materialized before the unk_77
+     * store. */
+    FAKE_USE(base);
+    record         = g_ScriptWorkRecord;
+    record->unk_7E = 0;
+    AREA_WRITE_SCRIPT_RECORD_INDEX(record, base, part, step);
+    step                        = 9;
+    g_SceneEventState.mode      = request;
+    g_SceneEventState.selection = step;
+    return 0;
+}

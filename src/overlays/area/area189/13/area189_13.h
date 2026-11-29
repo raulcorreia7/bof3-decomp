@@ -43,7 +43,7 @@ extern Callback D_801F6238[];
 /* The x of the five edges between the four marker quads, and the bottom y at each edge. */
 extern u16      D_801F6240[];
 extern u8       D_801F624C[];
-/* The palette tint triple per phase that func_801F3800 applies past phase 0x390. */
+/* The palette tint triple per phase that Area_DesertMapSkyDraw applies past phase 0x390. */
 extern s8       D_801F6254[][3];
 extern s8       D_801F6284[];
 extern s8       D_801F6285[];
@@ -52,7 +52,7 @@ extern u8       D_801F62F0[];
 extern Offset2  D_801F6308[];
 
 /* The per-facing entry seeds: the area id and the entry tile's x and y high
- * halves, one byte each, plus the four facing jitters func_801F5D6C adds. */
+ * halves, one byte each, plus the four facing jitters Area_DesertMapExitButton adds. */
 extern u8 D_801F6388[];
 extern u8 D_801F6389[];
 extern u8 D_801F638A[];
@@ -60,22 +60,34 @@ extern u8 D_801F638A[];
 /* The image's step passes. */
 void func_801F2DE0(void);
 void Area_CellSetTexture(s32 texture, POLY_FT4* prim);
-void func_801F3514(void);
-void func_801F3800(void);
-void func_801F4150(s32 shade, s32 x);
-void func_801F43E8(s32 scale);
+/* func_801F3514 */
+void Area_DesertMapSkyFollow(void);
+/* func_801F3800 */
+void Area_DesertMapSkyDraw(void);
+/* func_801F4150 */
+void Area_DesertMapSkyDrawGlow(s32 shade, s32 x);
+/* func_801F43E8 */
+void Area_DesertMapSkyDrawStars(s32 scale);
 void func_801F497C(u8 size);
 s16  func_801F4A04(s32 x, s32 y);
-void func_801F4B64(TILE_1* source);
-void func_801F518C(void);
-void func_801F54B0(void);
-void func_801F559C(void);
-/* func_801F5F20 */
-void func_801F5600(void);
-void func_801F5D20(void);
-u8   func_801F5D6C(void);
-bool func_801F5EA8(void);
-s32  func_801F5F3C(void);
+/* func_801F4B64 */
+void Area_DesertMapSkyDrawTwinkle(TILE_1* source);
+/* func_801F518C */
+void Area_DesertMapLeaderControl(void);
+/* func_801F54B0 */
+void Area_DesertMapStartMove(void);
+/* func_801F559C */
+void Area_DesertMapStepMove(void);
+/* func_801F5600 */
+void Area_DesertMapStepArrive(void);
+/* func_801F5D20 */
+void Area_DesertMapLeaderHalt(void);
+/* func_801F5D6C */
+u8   Area_DesertMapExitButton(void);
+/* func_801F5EA8 */
+bool Area_DesertMapMenuButton(void);
+/* func_801F5F3C */
+s32  Area_DesertMapReadDirection(void);
 void Char_AddFatigue(void);
 void func_801F6088(void);
 

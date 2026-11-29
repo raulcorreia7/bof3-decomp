@@ -10,6 +10,7 @@ extern u16      D_800C19B4[];
 extern Callback D_800C19BC[];
 extern Callback D_800C19EC[];
 
-void func_800C18A0(s32 mode);
+/* func_800C18A0 */
+void Boss_EnemyScriptMode(s32 mode);
 
 #endif

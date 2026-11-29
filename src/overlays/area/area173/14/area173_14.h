@@ -53,7 +53,7 @@ extern AreaPart D_801F4F14[];
 extern u8 D_801F52E8[][2];
 extern u8 D_801F52E9[][2];
 
-/* The two boards func_801F3FBC draws: the scroll factor of each mode, the
+/* The two boards Area_MyriaStationPanelDraw draws: the scroll factor of each mode, the
  * four corner vertex offsets of each of the three runs, and the texture word
  * of each part. */
 extern u8      D_801F530C[];
@@ -71,21 +71,25 @@ extern PartyMemberMessages g_PartyMemberMessages[2];
 
 /* The mode byte the request handler writes. */
 
-void func_801F3954(s32 frame);
-void func_801F3FBC(s32 mode, s32 value);
+/* func_801F3060 */
+void Area_MyriaStationSetTileCodes(s32 index, s32 flag);
+/* func_801F3324 */
+void Area_MyriaStationCopyRect(s32 source_y, s32 dest_y);
 
-void func_801F3060(s32 index, s32 flag);
-void func_801F3324(s32 source_y, s32 dest_y);
+/* func_801F3954 */
+void Area_MyriaStationDoorDrawPart(s32 frame);
+/* func_801F3FBC */
+void Area_MyriaStationPanelDraw(s32 mode, s32 value);
 
 /* Steps the cycling frame timer and copies the frame row at table offset to dest_y every sixth tick. */
-#define AREA_CYCLE_FRAME(offset, dest_y)                                         \
-    SELF(Actor)->timer++;                                                        \
-    if (SELF(Actor)->timer % 6 == 0) {                                           \
-        SELF(Actor)->timer = (SELF(Actor)->timer < 24) ? SELF(Actor)->timer : 0; \
-        func_801F3324(D_801F4ED4[(offset) + SELF(Actor)->timer / 6], dest_y);    \
+#define AREA_CYCLE_FRAME(offset, dest_y)                                                  \
+    SELF(Actor)->timer++;                                                                 \
+    if (SELF(Actor)->timer % 6 == 0) {                                                    \
+        SELF(Actor)->timer = (SELF(Actor)->timer < 24) ? SELF(Actor)->timer : 0;          \
+        Area_MyriaStationCopyRect(D_801F4ED4[(offset) + SELF(Actor)->timer / 6], dest_y); \
     }
 
-/* Sweeps the three func_801F3954 frames by the step timer and moves to the next step after limit ticks. */
+/* Sweeps the three Area_MyriaStationDoorDrawPart frames by the step timer and moves to the next step after limit ticks. */
 #define AREA_SWEEP_STEP(limit)           \
     s16* slot;                           \
     u8   x;                              \
@@ -94,11 +98,11 @@ void func_801F3324(s32 source_y, s32 dest_y);
     x          = SELF(Actor)->timer;     \
     D_1F80003A = 0;                      \
     *slot      = -(x * 8);               \
-    func_801F3954(0);                    \
+    Area_MyriaStationDoorDrawPart(0);    \
     *slot = SELF(Actor)->timer * 8;      \
-    func_801F3954(1);                    \
+    Area_MyriaStationDoorDrawPart(1);    \
     *slot = 0;                           \
-    func_801F3954(2);                    \
+    Area_MyriaStationDoorDrawPart(2);    \
     SELF(Actor)->timer += 1;             \
     if (SELF(Actor)->timer >= (limit)) { \
         SELF(Actor)->timer = 0;          \

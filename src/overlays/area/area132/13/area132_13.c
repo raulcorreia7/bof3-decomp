@@ -1,0 +1,388 @@
+/* area132: one source file; the bytes show no boundary inside this image. */
+#include "area132_13.h"
+
+MATCH s32 func_801F2C04(void) {
+    SYS_DISPATCH_BYTE(D_801F3DD8, SELF(Actor)->header.mode);
+}
+
+MATCH void func_801F2C48(void) {
+    SELF(Actor)->timer       = 0;
+    SELF(Actor)->header.mode = 1;
+}
+
+MATCH void func_801F2C6C(void) {
+    u8 actor_slot;
+
+    actor_slot                  = Actor_FindFreeSpawned();
+    g_ScratchPad.cells.bytes[0] = actor_slot;
+    if (actor_slot == GAME_NONE) {
+        return;
+    }
+    g_SpawnedActors[actor_slot].header.flags                    = ACTOR_FLAG_IN_USE;
+    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
+    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -902;
+    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
+    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 226;
+    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x1E;
+}
+
+/* func_801F2DA8 */
+MATCH void Area_DoNothing(void) {
+}
+
+MATCH void func_801F2DB0(void) {
+    SYS_DISPATCH_BYTE(D_801F3DE4, SELF(Actor)->header.mode);
+}
+
+MATCH void func_801F2DF4(void) {
+    SYS_DISPATCH_BYTE(D_801F3DEC, SELF(Actor)->header.step);
+}
+
+MATCH void func_801F2E38(void) {
+    func_801F385C();
+    SELF(Actor)->timer = 64;
+    SELF(Actor)->header.step += 1;
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
+}
+
+MATCH void func_801F2E88(void) {
+    u8* result;
+    u8  count;
+
+    if (!(SELF(Actor)->timer & 0x3)) {
+        result = func_801F3800();
+        if (result != 0) {
+            func_801F37A4(result);
+        }
+    }
+    func_801F38B0();
+    ACTOR_COUNT_DOWN(SELF(Actor), count, timer);
+    if (count == 0) {
+        SELF(Actor)->header.step += 1;
+    }
+}
+
+MATCH void func_801F2F20(void) {
+    if (!(func_801F38B0() & BYTE_MASK)) {
+        Actor_Clear();
+    }
+}
+
+MATCH void func_801F2F54(void) {
+    SYS_DISPATCH_BYTE(D_801F3DF8, SELF(Actor)->header.step);
+}
+
+MATCH void func_801F2F98(void) {
+    u8  i;
+    u8* effect;
+
+    i = 0;
+    if (SELF(Actor)->param.unk_0B != 0) {
+        func_801F385C();
+    }
+    do {
+        effect = func_801F3800();
+        if (effect != NULL) {
+            func_801F37A4(effect);
+            FIELD(u16, effect, 0x14u) = 0x80;
+            FIELD(u8, effect, 0x17u)  = i;
+        }
+        i++;
+    } while (i < 0x10);
+    SND_SEPlay(0x206);
+    SELF(Actor)->header.step++;
+}
+
+MATCH void func_801F3048(void) {
+    if (!(func_801F38B0() & BYTE_MASK)) {
+        Actor_Clear();
+    }
+}
+
+MATCH void func_801F307C(void) {
+    SYS_DISPATCH_BYTE(D_801F3E00, SELF(Actor)->header.mode);
+}
+
+MATCH void func_801F30C0(void) {
+    Actor* work = SELF(Actor);
+    Actor* work2;
+    s32    x = work->pos.x.fixed;
+    s32    y = work->pos.y.fixed;
+    s32    z = work->pos.z.fixed;
+
+    work->timer            = 64;
+    work2                  = SELF(Actor);
+    /* FAKE: indexed stores across gravity and active_flags preserve the coordinate load order. */
+    MEM_PTR(s16, work)[16] = 0;
+    MEM_PTR(s32, work)[9]  = 0x1000000;
+    work->vel.x            = x;
+    work->vel.y            = y;
+    work->vel.z            = z;
+    work->unk_1C           = z;
+    work2->header.mode++;
+    SND_SEPlay(0x207);
+}
+
+MATCH void func_801F312C(void) {
+    Actor* work;
+    s32    limit;
+    u8     timer;
+
+    work = SELF(Actor);
+    work->unk_1C += 0x1000000;
+    limit = work->vel.z + 0x8000000;
+    if (limit < work->unk_1C) {
+        work->unk_1C = limit;
+    }
+    FIELD(u16, g_Self, 0x20u) -= 0x200;
+    func_801F3268();
+    ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
+    if (timer == 0) {
+        SELF(Actor)->timer = 16;
+        SELF(Actor)->header.mode++;
+    }
+}
+
+MATCH void func_801F31EC(void) {
+    if (--SELF(Actor)->timer == 0) {
+        func_80196070();
+    } else {
+        /* FAKE: gravity is s32 but asm accesses offset 0x20 as u16; active_flags is u8 but asm accesses 0x24 as s32 */
+        FIELD(u16, g_Self, 0x20) -= 0x200;
+        FIELD(s32, g_Self, 0x24) -= 0x100000;
+        func_801F3268();
+    }
+}
+
+#include "overlays/area/shared/Area_DrawRingColumn.h"
+
+MATCH void func_801F3268(void) {
+    AREA_DRAW_RING_COLUMN(128);
+}
+
+/* Draws the spawn slot's glow as a textured quad; its corner shades come from the slot's colour and shade flags. */
+/* func_801F3560 */
+MATCH void func_801F3560(AreaSpawnSlot* slot) {
+    DVECTOR   screen;
+    u16       size[2];
+    s32*      object;
+    POLY_FT4* primitive;
+    u8        flags;
+    u8        red;
+    u8        green;
+    u8        blue;
+
+    GFX_SET_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y));
+    {
+        Coord cell_x = {slot->pos.x.fixed};
+        Coord cell_y = {slot->pos.y.fixed};
+
+        Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 3, sizeof(DR_MODE));
+    }
+
+    primitive = (POLY_FT4*)g_GfxPrimCursor;
+    SetPolyFT4(primitive);
+    SetSemiTrans(primitive, 1);
+
+    object = &slot->pos.x.fixed;
+    Camera_ProjectPoint(object, &screen);
+    size[0] = slot->radius;
+    size[1] = slot->radius;
+    Game_ProjectWorldPoint(object, size, size);
+
+    setXYWH(primitive, screen.vx - ((s16)size[0] >> 1), screen.vy - ((s16)size[1] >> 1), size[0], size[1]);
+    setUV4(primitive, 224, 48, 255, 48, 224, 79, 255, 79);
+    primitive->clut  = GetClut(160, STAGE_PALETTE_Y + 3);
+    primitive->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 704, 256);
+    flags            = slot->core_shade;
+    red              = 0;
+    if ((flags & 4) != 0) {
+        red = slot->unk_03;
+    }
+    green = 0;
+    if ((flags & 2) != 0) {
+        green = slot->unk_03;
+    }
+    blue = 0;
+    if ((flags & 1) != 0) {
+        blue = slot->unk_03;
+    }
+    setRGB0(primitive, red, green, blue);
+    {
+        Coord cell_x = {slot->pos.x.fixed};
+        Coord cell_y = {slot->pos.y.fixed};
+
+        Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 3, sizeof(POLY_FT4));
+    }
+}
+
+MATCH void func_801F37A4(u8* effect) {
+    Actor* work = SELF(Actor);
+
+    /* FAKE: the effect record has no proven type yet. */
+    FIELD(s32, effect, 0x04) = work->pos.x.fixed;
+    FIELD(s32, effect, 0x08) = work->pos.y.fixed;
+    FIELD(s32, effect, 0x0C) = work->pos.z.fixed;
+    effect[0]                = 1;
+    FIELD(u16, effect, 0x14) = 128;
+    effect[3]                = 64;
+    effect[0x16]             = 7;
+    effect[1]                = 0;
+    effect[2]                = 32;
+}
+
+MATCH u8* func_801F3800(void) {
+    u8 i;
+
+    D_801F4A88 = MEM_PTR(u8, AREA_WORK);
+    i          = 0u;
+    do {
+        if (D_801F4A88[0] != 0u) {
+            D_801F4A88 += 0x18;
+            i += 1u;
+        } else {
+            return D_801F4A88;
+        }
+    } while (i < 32u);
+    return 0;
+}
+
+MATCH void func_801F385C(void) {
+    u8 i;
+
+    D_801F4A88 = MEM_PTR(u8, AREA_WORK);
+    i          = 0u;
+    do {
+        D_801F4A88[0] = 0u;
+        D_801F4A88 += 0x18;
+        i += 1u;
+    } while (i < 32u);
+}
+
+MATCH u8 func_801F38B0(void) {
+    u8 scratch[32];
+    u8 result;
+    u8 index;
+
+    Camera_SetMatrix(scratch);
+    result     = 0;
+    D_801F4A88 = MEM_PTR(u8, AREA_WORK);
+    index      = 0;
+    do {
+        if (D_801F4A88[0] != 0u) {
+            if (SELF(Actor)->header.mode == 0) {
+                ((AreaSpawnSlot*)D_801F4A88)->pos.x.fixed += 8192;
+                ((AreaSpawnSlot*)D_801F4A88)->radius += 8;
+                D_801F4A88[3] -= 2;
+            } else {
+                ((AreaSpawnSlot*)D_801F4A88)->pos.x.fixed += 8192;
+                ((AreaSpawnSlot*)D_801F4A88)->pos.x.fixed += rcos(D_801F4A88[0x17] << 8);
+                ((AreaSpawnSlot*)D_801F4A88)->pos.z.fixed += rsin(D_801F4A88[0x17] << 8) << 8;
+                D_801F4A88[3] -= 2;
+            }
+            if (--D_801F4A88[2] == 0) {
+                D_801F4A88[0] = 0;
+            }
+            func_801F3560((AreaSpawnSlot*)D_801F4A88);
+            result = 1;
+        }
+        index += 1;
+        D_801F4A88 += 0x18;
+    } while (index < 32u);
+    return result;
+}
+
+MATCH void func_801F3A24(void) {
+    Script_Select((SELF(Actor)->direction & 0x4) ? 0x40 : 0x41);
+}
+
+MATCH void func_801F3A64(void) {
+    SpawnedActor* actor;
+    s32           slot;
+
+    slot = Actor_FindFreeSpawned() & BYTE_MASK;
+    if (slot != GAME_NONE) {
+        actor               = &g_SpawnedActors[slot];
+        actor->header.flags = 1;
+        actor->type         = 0x73;
+        actor->pos.x.fixed  = TO_COORD(42);
+        actor->header.mode  = 0;
+        actor->pos.y.fixed  = TO_COORD(29);
+        actor->pos.z.fixed  = Area_HeightSample(actor->pos.x.fixed, TO_COORD(29)) << 0x10;
+    }
+}
+
+MATCH void func_801F3AEC(void) {
+    SpawnedActor* actor;
+    s32           slot;
+
+    slot = Actor_FindFreeSpawned() & BYTE_MASK;
+    if (slot != GAME_NONE) {
+        actor               = &g_SpawnedActors[slot];
+        actor->header.flags = ACTOR_FLAG_IN_USE;
+        actor->pos.x.fixed  = TO_COORD(46);
+        actor->type         = 0x73;
+        actor->header.mode  = 1;
+        actor->link         = 1;
+        actor->pos.y.fixed  = TO_COORD(28);
+        actor->pos.z.fixed  = (Area_HeightSample(actor->pos.x.fixed, actor->pos.y.fixed) << 16) + TO_COORD(512);
+        actor->pos.x.fixed -= 0x8000;
+    }
+
+    slot = Actor_FindFreeSpawned() & BYTE_MASK;
+    if (slot != GAME_NONE) {
+        actor               = &g_SpawnedActors[slot];
+        actor->header.flags = ACTOR_FLAG_IN_USE;
+        actor->pos.x.fixed  = TO_COORD(47);
+        actor->type         = 0x73;
+        actor->header.mode  = 1;
+        actor->link         = 0;
+        actor->pos.y.fixed  = TO_COORD(28);
+        actor->pos.z.fixed  = (Area_HeightSample(actor->pos.x.fixed, actor->pos.y.fixed) << 16) + TO_COORD(512);
+        actor->pos.x.fixed -= 0x8000;
+    }
+}
+
+MATCH void func_801F3C1C(void) {
+    s32           actor_slot;
+    SpawnedActor* slot;
+
+    actor_slot = Actor_FindFreeSpawned() & BYTE_MASK;
+    if (actor_slot == GAME_NONE) {
+        return;
+    }
+    slot               = &g_SpawnedActors[actor_slot];
+    slot->header.flags = 1;
+    slot->type         = 0x74;
+    slot->pos.x.fixed  = TO_COORD(43);
+    slot->pos.y.fixed  = TO_COORD(40);
+    slot->pos.z.fixed  = Area_HeightSample(slot->pos.x.fixed, TO_COORD(40)) << 16;
+}
+
+/* func_801F3CA0 */
+MATCH void Area_JunkBoatDisableSceneMode(void) {
+    g_AreaSceneMode = 0;
+}
+
+/* Draws the area's full-screen blue-green tint quad while the scene draws cell layers. */
+/* func_801F3CB0 */
+MATCH void func_801F3CB0(void) {
+    POLY_G4* prim;
+    s32      tpage;
+
+    if (g_AreaSceneMode == 0) {
+        Actor_Clear();
+    }
+    if ((g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) == 0) {
+        return;
+    }
+    tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
+    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_BACKDROP, tpage);
+    prim = (POLY_G4*)g_GfxPrimCursor;
+    SetPolyG4(prim);
+    SetSemiTrans(prim, 0);
+    setXY4(prim, 0, 0, SCREEN_WIDTH, 0, 0, 200, SCREEN_WIDTH, 200);
+    setRGB0(prim, prim->r1 = 0, prim->g1 = 200, prim->b1 = 255);
+    setRGB2(prim, prim->r3 = 0, prim->g3 = 0, prim->b3 = 32);
+    GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_G4));
+}

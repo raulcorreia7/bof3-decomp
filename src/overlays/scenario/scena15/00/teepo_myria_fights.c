@@ -5,7 +5,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FC1D8(void) {
+/* func_801FC1D8 */
+MATCH void Scene_TeepoMyriaFightsRun(void) {
     u8* state;
     u8* mode;
     u8  slot;

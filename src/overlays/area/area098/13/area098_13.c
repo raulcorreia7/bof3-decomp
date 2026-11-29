@@ -1,0 +1,636 @@
+/* area098: the overlay's own code, ahead of the first recurring or proven edge. */
+#include "area098_13.h"
+
+/* func_801F2C04 */
+MATCH s32 Area_DeisDissolveRun(void) {
+    SYS_DISPATCH_BYTE(D_801F5F68, SELF(Actor)->header.mode);
+}
+
+/* Spawns the capture probe actor from the party member the task points at. */
+MATCH void func_801F2C48(void) {
+    u8            slot;
+    u8            option_flags;
+    SpawnedActor* spawned_actor;
+    Actor*        actor;
+    Actor*        parent;
+    SpawnedActor* src;
+
+    slot = Actor_FindFreeSpawned();
+    if (slot != GAME_NONE) {
+        D_801F6520    = g_Game.members[SELF(Actor)->option_flags].character_index != 0;
+        spawned_actor = &g_SpawnedActors[slot];
+        GFX_ClearRect(0x340, 0x100, 0x80, 0x100);
+        option_flags        = SELF(Actor)->option_flags;
+        src                 = (SpawnedActor*)&g_Game.members[option_flags];
+        *spawned_actor      = *src;
+        actor               = (Actor*)spawned_actor;
+        actor->header.flags = 1;
+        actor->header.mode  = 2;
+        actor->header.step  = 0;
+        actor->unk_05       = ACTOR_TYPE_FACING_PROBE;
+        actor->pos.x.fixed  = g_Game.members[SELF(Actor)->option_flags].pos.x.fixed;
+        actor->pos.y.fixed  = g_Game.members[SELF(Actor)->option_flags].pos.y.fixed;
+        actor->pos.z.fixed  = g_Game.members[SELF(Actor)->option_flags].pos.z.fixed;
+        actor->screen_x     = D_801F5F58[D_801F6520].x;
+        actor->screen_y     = D_801F5F58[D_801F6520].y;
+        actor->sheet_page   = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 0x340, 0x100);
+        actor->sheet_row    = 0x80;
+        actor->active_flags |= 0x88;
+        parent = SELF(Actor);
+        g_Self = actor;
+        Script_Select(actor->direction);
+        Area_AddGridActor();
+        Actor_Clear();
+        g_Self        = parent;
+        parent->timer = 2;
+    }
+    SELF(Actor)->header.mode += 1;
+}
+
+/* func_801F2E98 */
+MATCH void Area_DeisDissolveCopyImage(void) {
+    Actor* actor = SELF(Actor);
+    RECT   rect;
+
+    actor->timer--;
+    if (actor->timer == 0) {
+        setRECT(&rect, 832, 256, D_801F5F58[D_801F6520].w, D_801F5F58[D_801F6520].h);
+        StoreImage(&rect, (u32*)AREA_WORK);
+        SELF(Actor)->header.mode++;
+    }
+}
+
+/* func_801F2F38 */
+MATCH void Area_DeisDissolveScatter(void) {
+    s32       point[3];
+    DVECTOR   screen;
+    u8        scratch[32];
+    u16*      pixels;
+    TrailDot* dot;
+    u8        row;
+    u8        col;
+
+    Camera_SetMatrix(scratch);
+    point[0] = g_Game.members[SELF(Actor)->option_flags].pos.x.fixed;
+    point[1] = g_Game.members[SELF(Actor)->option_flags].pos.y.fixed;
+    point[2] = g_Game.members[SELF(Actor)->option_flags].pos.z.fixed;
+    Camera_ProjectPoint(point, &screen);
+    D_801F651C = 0;
+    pixels     = MEM_PTR(u16, AREA_WORK);
+    dot        = AREA_TRAIL_DOTS;
+    for (row = 0; row < D_801F5F58[D_801F6520].h; row++) {
+        for (col = 0; col < D_801F5F58[D_801F6520].w; col++) {
+            if (*pixels != 0) {
+                dot->color = *pixels;
+                dot->x     = (screen.vx - D_801F5F58[D_801F6520].x) + col;
+                dot->y     = (screen.vy - D_801F5F58[D_801F6520].y) + row;
+                D_801F651C++;
+                dot++;
+            }
+            pixels++;
+        }
+    }
+    SELF(Actor)->header.mode++;
+}
+
+/* func_801F3124 */
+MATCH void Area_DeisDissolveShuffle(void) {
+    u8        order[16];
+    TrailDot* dot;
+    u16       i;
+    u16       j;
+    u8        a;
+    u8        b;
+    u8        tmp;
+
+    for (i = 0; i < 16; i++) {
+        order[i] = i & 1;
+    }
+
+    dot = AREA_TRAIL_DOTS;
+    j   = 0;
+    for (i = 0; i < D_801F651C; i++) {
+        if ((i & 0xF) == 0) {
+            j = 0;
+            do {
+                a = RANDOM_MASK(0xF);
+                j++;
+                b        = RANDOM_MASK(0xF);
+                tmp      = order[b];
+                order[b] = order[a];
+                order[a] = tmp;
+            } while (j < 16);
+            j = 0;
+        }
+        dot->active = order[j++];
+        dot->dx     = RANDOM_MASK(0x1F) - 16;
+        dot->dy     = RANDOM_MASK(0x1F) - 16;
+        if (SELF(Actor)->unk_06 == 0) {
+            dot->life = (rand() & 0x1E) + 10;
+            dot->x -= dot->dx * dot->life;
+            dot->y -= dot->dy * dot->life;
+        } else {
+            dot->life = 40 - (rand() & 0x1E);
+        }
+        dot++;
+    }
+
+    SELF(Actor)->timer = 80;
+    SELF(Actor)->header.mode++;
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
+}
+
+/* func_801F331C */
+MATCH void Area_DeisDissolveTwinkle(void) {
+    TrailDot* dot;
+    TILE_1*   tile;
+    u16       i;
+    u8        timer;
+
+    dot = AREA_TRAIL_DOTS;
+    for (i = 0; i < D_801F651C; dot++, i++) {
+        if (dot->active != 0) {
+            if (SELF(Actor)->unk_06 == 0) {
+                if (dot->life != 0) {
+                    dot->x += dot->dx;
+                    dot->y += dot->dy;
+                    dot->life--;
+                }
+            } else if (dot->life != 0) {
+                dot->life--;
+            } else {
+                dot->x += dot->dx;
+                dot->y += dot->dy;
+            }
+            tile = (TILE_1*)g_GfxPrimCursor;
+            SetTile1(tile);
+            setXY0(tile, dot->x, dot->y);
+            setRGB0(tile, (dot->color & 0x1F) << 3, (dot->color & 0x3E0) >> 2, (dot->color & 0x7C00) >> 7);
+            GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(TILE_1));
+        }
+        dot->active ^= 1;
+    }
+    ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
+    if (timer == 0) {
+        Actor_Clear();
+    }
+}
+
+/* Dispatch the scratchpad state byte through the overlay's handler table. */
+/* func_801F34FC */
+MATCH void Area_DeisRayRun(void) {
+    SYS_DISPATCH_BYTE(D_801F5F7C, SELF(Actor)->header.mode);
+}
+
+/* func_801F3540 */
+MATCH void Area_DeisRayStart(void) {
+    Area_DeisClearRays();
+    SELF(Actor)->timer  = 255;
+    SELF(Actor)->unk_0A = 0;
+    SELF(Actor)->unk_06 = 16;
+    SELF(Actor)->header.mode++;
+    SND_SEPlay(516);
+}
+
+MATCH void func_801F35B0(void) {
+    Actor* task;
+    s32    count;
+
+    count = SELF(Actor)->unk_0A;
+    if (count == SELF(Actor)->unk_06) {
+        Area_DeisSpawnRay(count);
+        if (SELF(Actor)->unk_06 != 0) {
+            SELF(Actor)->unk_06 -= 2;
+        }
+        SELF(Actor)->unk_0A = 0;
+    } else {
+        SELF(Actor)->unk_0A = count + 1;
+    }
+    Area_DeisDrawRays();
+    if (g_GameStateIndex != GAME_REQUEST_MESSAGE && g_UIMessageRequest == 0x12 && g_ScenarioState.step == 0xC) {
+        task         = SELF(Actor);
+        task->timer  = 0;
+        task->vel.x  = 40960;
+        task->vel.y  = 45056;
+        task->unk_18 = 0;
+        task->unk_1C = 0;
+        SELF(Actor)->header.mode += 1;
+    }
+}
+
+/* func_801F36A0 */
+MATCH void Area_DeisRayBlast(void) {
+    Actor* work;
+
+    if (SELF(Actor)->timer == 20) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x05));
+    }
+    if (SELF(Actor)->timer < 21U) {
+        SELF(Actor)->timer += 1;
+    }
+    Area_DeisDrawRing(&SELF(Actor)->pos, SELF(Actor)->vel.x, SELF(Actor)->vel.y);
+    work = SELF(Actor);
+    work->unk_18 += 128;
+    work->unk_1C += 140;
+    work->vel.x -= work->unk_18;
+    work->vel.y -= work->unk_1C;
+    if (work->vel.x < 0) {
+        work->vel.x = 0;
+    }
+    if (SELF(Actor)->vel.y < 0) {
+        SELF(Actor)->vel.y = 0;
+    }
+    if (Area_DeisDrawRays() == 0) {
+        if ((SELF(Actor)->vel.x == 0) && (SELF(Actor)->vel.y == 0)) {
+            Actor_Clear();
+        }
+    }
+}
+
+/* Dispatch the scratchpad state byte through the overlay's handler table. */
+/* func_801F37D0 */
+MATCH void Area_DeisBurstRun(void) {
+    SYS_DISPATCH_BYTE(D_801F5F88, SELF(Actor)->header.mode);
+}
+
+/* func_801F3814 */
+MATCH void Area_DeisBurstStart(void) {
+    Actor*    work;
+    WorldPos* pos;
+    s32       z;
+
+    work           = SELF(Actor);
+    pos            = &g_Game.members[0].pos;
+    work->angle.x  = pos->x.fixed;
+    work->angle.y  = pos->y.fixed;
+    z              = pos->z.fixed + 0x800000;
+    work->timer    = 8;
+    work->screen_x = 0;
+    work->angle.z  = z;
+    SELF(Actor)->header.mode++;
+}
+
+/* func_801F3878 */
+MATCH void Area_DeisBurstGrow(void) {
+    u16 scroll;
+    u8  remaining;
+
+    scroll                = SELF(Actor)->screen_x + 0x20;
+    SELF(Actor)->screen_x = scroll;
+    GFX_DrawColorFan(&SELF(Actor)->angle.x, (s16)scroll, 6);
+    ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
+    if (!(remaining & BYTE_MASK)) {
+        SELF(Actor)->timer = 128;
+        SELF(Actor)->header.mode += 1;
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x09));
+    }
+}
+
+MATCH void func_801F3910(void) {
+    u8 remaining;
+
+    GFX_DrawColorFan(&SELF(Actor)->angle.x, (s16)SELF(Actor)->screen_x, 6);
+    ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
+    if (!(remaining & BYTE_MASK)) {
+        SELF(Actor)->timer = 32;
+        SELF(Actor)->header.mode += 1;
+    }
+}
+
+/* func_801F3994 */
+MATCH void Area_DeisBurstRise(void) {
+    SpinEffect* spin;
+    u8          timer;
+    u8          i;
+
+    SELF(Actor)->angle.z += 0xC0000;
+    SELF(Actor)->screen_x -= 6;
+    GFX_DrawColorFan(&SELF(Actor)->angle.x, (s16)SELF(Actor)->screen_x, 6);
+    ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
+    if ((timer & BYTE_MASK) == 0) {
+        SELF(Actor)->timer  = 0x20;
+        SELF(Actor)->unk_06 = 0;
+        SELF(Actor)->header.mode += 1;
+        Area_ClearWorkColumn();
+        SELF(Actor)->pos.x.fixed = SELF(Actor)->angle.x;
+        SELF(Actor)->pos.y.fixed = SELF(Actor)->angle.y;
+        SELF(Actor)->pos.z.fixed = SELF(Actor)->angle.z;
+        spin                     = MEM_PTR(SpinEffect, AREA_WORK + 0xC0);
+        i                        = 0;
+        do {
+            Area_InitSpin(spin);
+            i += 1;
+            spin += 1;
+        } while ((i & BYTE_MASK) < 0x10U);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x7));
+    }
+}
+
+#include "overlays/area/shared/Area_UpdateSpawn.h"
+
+#include "overlays/area/shared/Area_SpawnSlotStep.h"
+
+/* func_801F3B5C */
+MATCH void Area_DeisBurstLaunch(void) {
+    AREA_SPAWN_SLOT_STEP(Area_DeisBurstDrawShards);
+}
+
+/* func_801F3BD4 */
+MATCH void Area_DeisBurstFly(void) {
+    Actor* task;
+    u8     frame;
+    u8     remaining;
+
+    frame               = SELF(Actor)->unk_06;
+    SELF(Actor)->unk_06 = frame + 1;
+    if (!(frame & 3)) {
+        Area_ClaimSpawnSlot();
+    }
+    Area_UpdateSpawnSlots();
+    Area_DeisBurstDrawShards();
+    Area_DrawYellowLine(&SELF(Actor)->unk_18, &SELF(Actor)->pos.x, 0x40);
+    task = SELF(Actor);
+    task->vel.x -= 0x800;
+    task->vel.y -= 0x200;
+    task->unk_18 += task->vel.x;
+    task->unk_03 -= 4;
+    task->unk_1C += task->vel.y;
+    ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
+    if (!(remaining & 0xFF)) {
+        SELF(Actor)->timer = 128;
+        SELF(Actor)->header.mode += 1;
+    }
+}
+
+/* func_801F3CDC */
+MATCH void Area_DeisBurstFlyWait(void) {
+    u8 value;
+
+    value               = SELF(Actor)->unk_06;
+    SELF(Actor)->unk_06 = value + 1;
+    if (!(value & 0x3)) {
+        Area_ClaimSpawnSlot();
+    }
+    Area_UpdateSpawnSlots();
+    Area_DeisBurstDrawShards();
+    Area_DrawYellowLine(&SELF(Actor)->unk_18, &SELF(Actor)->pos.x, 0x40);
+    if (*g_ScriptVars == 0x18) {
+        SELF(Actor)->unk_03 = 0x80;
+        SELF(Actor)->timer  = 8;
+        SELF(Actor)->header.mode += 1;
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x08));
+    }
+}
+
+/* func_801F3D98 */
+MATCH void Area_DeisBurstFade(void) {
+    u8 remaining;
+
+    SELF(Actor)->screen_x -= 0x10;
+    SELF(Actor)->unk_03 -= 8;
+    Area_UpdateSpawnSlots();
+    Area_DrawYellowLine(&SELF(Actor)->unk_18, &SELF(Actor)->pos.x, SELF(Actor)->unk_03);
+    ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
+    if (!(remaining & BYTE_MASK)) {
+        Actor_Clear();
+    }
+}
+
+/* Dispatch the scratchpad state byte through the overlay's handler table. */
+/* func_801F3E20 */
+MATCH void Area_DeisMoteRun(void) {
+    SYS_DISPATCH_BYTE(D_801F5FAC, SELF(Actor)->header.mode);
+}
+
+/* func_801F3E64 */
+MATCH void Area_DeisMoteStart(void) {
+    Actor* work;
+
+    Area_DeisClearMotes();
+    work           = SELF(Actor);
+    work->screen_x = 64;
+    work->screen_y = 0;
+    work->header.mode++;
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));
+}
+
+/* func_801F3EB0 */
+MATCH void Area_DeisMoteRise(void) {
+    u8* effect;
+    s16 timer;
+
+    SELF(Actor)->screen_y = SELF(Actor)->screen_y + 1;
+    if ((SELF(Actor)->screen_x & 0x3) == 0) {
+        effect = Area_FindFreeWorkRow();
+        if (effect != NULL) {
+            Area_DeisInitMote(effect);
+        }
+    }
+    Area_DeisStepMotes();
+    timer                 = SELF(Actor)->screen_x - 1;
+    SELF(Actor)->screen_x = timer;
+    if (timer == 0) {
+        SELF(Actor)->timer = 0;
+        SELF(Actor)->header.mode++;
+    }
+}
+
+/* func_801F3F50 */
+MATCH void Area_DeisMoteWall(void) {
+    u16 level;
+    s32 fade;
+
+    if (SELF(Actor)->screen_y == 90) {
+        SND_SEPlay(0x201);
+    }
+    level                 = SELF(Actor)->screen_y;
+    SELF(Actor)->screen_y = level + 1;
+    if ((s16)(level + 1) >= 91) {
+        fade = (level - 89) * 4;
+        if ((s16)fade >= 256) {
+            fade = 255;
+        }
+        Area_DeisDrawWall(fade & BYTE_MASK);
+    }
+    if ((Area_DeisStepMotes() & BYTE_MASK) == 0) {
+        SELF(Actor)->screen_x = 90;
+        SELF(Actor)->header.mode++;
+    }
+}
+
+/* func_801F400C */
+MATCH void Area_DeisMoteWallFade(void) {
+    u16 level;
+    s32 fade;
+
+    level                 = SELF(Actor)->screen_y;
+    SELF(Actor)->screen_y = level + 1;
+    if ((s16)(level + 1) >= 0x5B) {
+        fade = (level - 0x59) * 4;
+        if ((s16)fade >= 0x100) {
+            fade = 0xFF;
+        }
+        Area_DeisDrawWall(fade);
+    }
+    SELF(Actor)->screen_x -= 1;
+    if ((s16)SELF(Actor)->screen_x == 0) {
+        Actor_Clear();
+    }
+}
+
+/* func_801F40A4 */
+MATCH void Area_DeisClearRays(void) {
+    u8* p;
+    u8  i;
+
+    p = MEM_PTR(u8, AREA_WORK);
+    i = 0;
+    do {
+        p[0] = 0;
+        i++;
+        p += 0x38;
+    } while (i < 24);
+}
+
+/* func_801F40D0 */
+MATCH void Area_DeisSpawnRay(s32 unused) {
+    AreaStreakSlot* slot;
+    s32             speed;
+    u16             angle;
+    u8              i;
+    u8              shade;
+
+    slot = MEM_PTR(AreaStreakSlot, AREA_WORK);
+    i    = 0;
+    do {
+        if (slot->active == 0) {
+            slot->active     = 1;
+            slot->type       = 0;
+            slot->life       = 8;
+            angle            = RANDOM_MASK(0xFFF);
+            speed            = (RANDOM_MASK(0xFFF) << 5) + 0x10000;
+            shade            = speed / 0x300;
+            slot->tail_shade = shade;
+            slot->head_shade = shade;
+            slot->tail.vx    = SELF(Actor)->pos.x.fixed + FIXED_MUL(speed, rcos(angle));
+            slot->head.vx    = slot->tail.vx;
+            slot->tail.vy    = SELF(Actor)->pos.y.fixed + FIXED_MUL(speed, rsin(angle));
+            slot->head.vy    = slot->tail.vy;
+            slot->tail.vz    = SELF(Actor)->pos.z.fixed;
+            slot->head.vz    = slot->tail.vz;
+            slot->vel[0]     = (-rcos(angle)) << 1;
+            slot->vel[1]     = (-rsin(angle)) << 1;
+            slot->vel[2]     = 0;
+            return;
+        }
+        i++;
+        slot++;
+    } while ((u8)i < 0x18);
+}
+
+/* func_801F4220 */
+MATCH void Area_DeisDrawRay(AreaStreakSlot* slot) {
+    LINE_G2* prim;
+    DVECTOR  xy;
+
+    prim = (LINE_G2*)g_GfxPrimCursor;
+    SetLineG2(prim);
+    SetSemiTrans(prim, 1);
+    Camera_ProjectPoint(&slot->head.vx, &xy);
+    setXY0(prim, xy.vx, xy.vy);
+    Camera_ProjectPoint(&slot->tail.vx, &xy);
+    prim->x1 = xy.vx;
+    prim->y1 = xy.vy;
+    setRGB0(prim, slot->head_shade, slot->head_shade >> 1, 0);
+    setRGB1(prim, slot->tail_shade, slot->tail_shade >> 1, 0);
+    GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(LINE_G2));
+}
+
+/* func_801F42E8 */
+MATCH u8 Area_DeisDrawRays(void) {
+    MATRIX          matrix;
+    AreaStreakSlot* slot;
+    u8              i;
+    u8              drawn;
+
+    Camera_SetMatrix(&matrix);
+    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256));
+    drawn = 0;
+    slot  = MEM_PTR(AreaStreakSlot, AREA_WORK);
+    for (i = 0; i < 24; slot++, i++) {
+        if (slot->active != 0) {
+            drawn = 1;
+            Area_DeisDrawRay(slot);
+            switch (slot->type) {
+                case 0:
+                    slot->head.vx += slot->vel[0];
+                    slot->head.vy += slot->vel[1];
+                    slot->head.vz += slot->vel[2];
+                    slot->head_shade -= 10;
+                    if (--slot->life == 0) {
+                        slot->life = 8;
+                        slot->type++;
+                    }
+                    break;
+                case 1:
+                    slot->tail.vx += slot->vel[0];
+                    slot->tail.vy += slot->vel[1];
+                    slot->tail.vz += slot->vel[2];
+                    slot->tail_shade -= 10;
+                    if (--slot->life == 0) {
+                        slot->active = 0;
+                    }
+                    break;
+            }
+        }
+    }
+    return drawn;
+}
+
+/* Draws the ring of light around pos: 32 gradient quads on the second ordering
+ * layer, the inner edge at orange_radius and the outer at black_radius. */
+/* func_801F4490 */
+MATCH void Area_DeisDrawRing(WorldPos* pos, s32 orange_radius, s32 black_radius) {
+    /* kept: sce15ef1 func_801D36BC has the same body over an s32[3]; this entry point passes a WorldPos. */
+    VECTOR   vertex;
+    DVECTOR  inner;
+    DVECTOR  outer;
+    MATRIX   camera;
+    POLY_G4* prim;
+    u16      tpage;
+    s32      turn;
+    u16      angle;
+    u8       i;
+
+    tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x2C0, 0x100);
+    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, tpage);
+    Camera_SetMatrix(&camera);
+    setVector(&vertex, pos->x.fixed + (orange_radius << 4), pos->y.fixed, pos->z.fixed);
+    Camera_ProjectPoint(&vertex.vx, &inner);
+    vertex.vx = pos->x.fixed + (black_radius << 4);
+    Camera_ProjectPoint(&vertex.vx, &outer);
+    turn = 0;
+    i    = 0;
+    do {
+        prim = GFX_BeginPolyG4(1);
+        setXY2(prim, inner.vx, inner.vy, outer.vx, outer.vy);
+        turn += 0x80;
+        angle     = turn;
+        vertex.vx = pos->x.fixed + ((orange_radius * rcos(angle)) >> 8);
+        vertex.vy = pos->y.fixed + ((orange_radius * rsin(angle)) >> 8);
+        Camera_ProjectPoint(&vertex.vx, &inner);
+        vertex.vx = pos->x.fixed + ((black_radius * rcos(angle)) >> 8);
+        vertex.vy = pos->y.fixed + ((black_radius * rsin(angle)) >> 8);
+        Camera_ProjectPoint(&vertex.vx, &outer);
+        prim->x2 = inner.vx;
+        prim->y2 = inner.vy;
+        prim->x3 = outer.vx;
+        prim->y3 = outer.vy;
+        setRGB0(prim, 0xFF, 0x7F, 0);
+        setRGB1(prim, 0, 0, 0);
+        setRGB2(prim, 0xFF, 0x7F, 0);
+        setRGB3(prim, 0, 0, 0);
+        GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_G4));
+        i++;
+    } while (i < 32);
+}

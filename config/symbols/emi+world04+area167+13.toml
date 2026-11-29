@@ -16,4 +16,5 @@ Area_MyriaWorkersSetSceneMode2 = { addr = 0x801F3F14, type = "func", source = "a
 Area_EndCutscene = { addr = 0x801F3F28, type = "func", source = "Clears scene event flag 0x46 (g_SceneEventFlags) and returns g_AreaSceneMode to 0." }
 Area_MyriaWorkersSkipScriptUnlessFlag75 = { addr = 0x801F40F4, type = "func", source = "area167 routine; role read from the body, the PC port routine at the same address agrees" }
 Actor_PlaceAtFocus = { addr = 0x801F4434, type = "func", source = "Copies D_80147A8C, g_AreaFocusY and D_80147A94 into the actor position at bytes 0x34, 0x38 and 0x3C." }
+Area_SetSceneMode1 = { addr = 0x801F446C, type = "func", source = "Sets g_AreaSceneMode to 1." }
 Area_MyriaWorkersSetSceneMode16 = { addr = 0x801F4480, type = "func", source = "area167 routine; role read from the body, the PC port routine at the same address agrees" }

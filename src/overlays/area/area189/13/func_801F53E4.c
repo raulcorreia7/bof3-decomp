@@ -6,9 +6,9 @@ MATCH void func_801F53E4(void) {
     g_Game.current->u.field.mode.unsigned_value = 1;
     work                                        = SELF(Actor);
     if (work->timer == 0) {
-        func_801F5600();
+        Area_DesertMapStepArrive();
     } else {
         work->timer = work->timer - 1;
-        func_801F559C();
+        Area_DesertMapStepMove();
     }
 }

@@ -1,6 +1,11 @@
 ["emi/boss/boss013/16"]
 Battle_ShowActorEntry = { addr = 0x800AC844, type = "func", source = "Clears the hidden flag of the actor entry entry_id, which draws the battler again.", alias = true }
 jtbl_800C1804 = { addr = 0x800C1804, type = "Callback", size = 0x18, source = "The switch table of func_800C2138: 6 jump targets of its jr dispatch." }
+Boss_RunMode = { addr = 0x800C181C, type = "func", source = "body runs the table the task mode byte selects" }
+Boss_EnemyScriptMode = { addr = 0x800C1B14, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
+Boss_RunMode2 = { addr = 0x800C1CC4, type = "func", source = "body runs the table the task mode byte selects" }
+Boss_RunStep = { addr = 0x800C1D58, type = "func", source = "body runs the table the task step byte selects" }
+Boss_EnemyScriptMode2 = { addr = 0x800C1E58, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_InstallBattleHooks = { addr = 0x800C200C, type = "func", source = "Installs the boss battle hooks of boss013: Boss_ChooseBattleEnding into g_BattleChooseEndingHook, Boss_EndBattle into g_BattleEndHook and Boss_RunBattleEvent into g_BossBattleEventHook." }
 Boss_RunBattleEvent = { addr = 0x800C2044, type = "func", source = "Handles the boss battle events of boss013: ignores every event mode and returns 0." }
 Boss_ChooseBattleEnding = { addr = 0x800C204C, type = "func", source = "Chooses how the boss battle of boss013 ends (g_BattleChooseEndingHook). On victory sets script variable 0 to 0x32, runs Battle_EndVictory; otherwise sets script variable 0 to 0x32, runs Battle_EndToArea, sets g_Game.battle_order to 3." }

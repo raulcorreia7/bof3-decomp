@@ -8,7 +8,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/plchar/shared/PlChar_RunStepScript.h"
 
-MATCH void func_801CEE30(void) {
+/* func_801CEE30 */
+MATCH void PlChar_RunStep4(void) {
     SYS_DISPATCH_TASK(D_801CF920, 2, g_Self);
 }
 

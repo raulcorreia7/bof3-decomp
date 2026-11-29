@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-import subprocess
 from pathlib import Path
+
+from bof3.adapters.git import ls_files
 
 #: Files the tools read: tracked C and headers under ``src/`` and ``include/``.
 SOURCE_DIRS = ("src", "include")
@@ -11,14 +12,7 @@ SOURCE_DIRS = ("src", "include")
 
 def tracked(root: Path, *paths: str) -> list[str]:
     """Return the tracked files under ``paths`` (default: the C sources), repo-relative."""
-    out = subprocess.run(
-        ["git", "ls-files", "-z", "--", *(paths or SOURCE_DIRS)],
-        cwd=root,
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout
-    return [name for name in out.split("\0") if name]
+    return ls_files(*(paths or SOURCE_DIRS), root=root)
 
 
 def tracked_c(root: Path) -> list[str]:

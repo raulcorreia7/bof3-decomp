@@ -6,7 +6,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801CE404(void) {
+/* func_801CE404 */
+MATCH void PlChar_RunStep(void) {
     D_801D078C[SELF(Actor)->header.step]();
 }
 

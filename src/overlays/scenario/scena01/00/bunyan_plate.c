@@ -9,7 +9,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F9874(void) {
+/* func_801F9874 */
+MATCH void Scene_BunyanPlateRun(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_Game.members[0].chr.character_id != CHAR_ID_REI) {

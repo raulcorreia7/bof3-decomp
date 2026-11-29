@@ -1,22 +1,235 @@
-/* area094's code in link order: one translation unit for the whole .text run. */
+/* area094: one source file; the bytes show no boundary inside this image. */
 #include "area094_13.h"
 
-#include "Area_AnswerPickMessage.c"
-#include "Area_AnswerRhapalaPickMessage.c"
-#include "func_801F2C5C.c"
-#include "func_801F2CB4.c"
-#include "func_801F2DC4.c"
-#include "func_801F2ED0.c"
-#include "func_801F2F50.c"
-#include "func_801F2FD0.c"
-#include "func_801F3050.c"
-#include "Area_RhapalaClearCells.c"
-#include "func_801F3118.c"
-#include "func_801F3198.c"
-#include "Area_SaveLeaderFacing.c"
-#include "func_801F3230.c"
-#include "func_801F32B0.c"
-#include "func_801F3330.c"
-#include "Area_RhapalaGiveGuildBadge.c"
-#include "func_801F33E0.c"
-#include "func_801F3460.c"
+/* area094's code in link order: one translation unit for the whole .text run. */
+
+/* func_801F2C04 */
+MATCH s32 Area_AnswerPickMessage(void) {
+    g_UIMessageRequest = D_801F533C[g_UIMessageChoice];
+}
+
+/* func_801F2C30 */
+MATCH void Area_AnswerRhapalaPickMessage(void) {
+    g_UIMessageRequest = D_801F5348[g_UIMessageChoice];
+}
+
+MATCH void func_801F2C5C(void) {
+    g_UIMessageRequest = D_801F5354[g_UIMessageChoice];
+    if (g_UIMessageChoice != 0) {
+        if (g_UIMessageChoice == 1) {
+            SYS_SetFlag(g_SceneFlags, 21);
+        }
+    }
+}
+
+MATCH void func_801F2CB4(void) {
+    u8 value;
+
+    g_UIMessageRequest = D_801F5358[g_UIMessageChoice];
+    switch (g_UIMessageChoice) {
+        case 0:
+            break;
+
+        case 1:
+            if (!SYS_TestFlag(g_SceneFlags, 22)) {
+                SYS_SetFlag(g_SceneFlags, 22);
+                Game_SetScriptActive();
+                SCRIPT_VARS_CLEAR_ALL();
+                g_ScenarioState.step = 0;
+                value                = 7;
+                goto value_store;
+            }
+            if (!SYS_TestFlag(g_SceneFlags, 26)) {
+                Game_SetScriptActive();
+                value = 0x19;
+            } else {
+                Game_SetScriptActive();
+                value = 0x32;
+            }
+            g_ScenarioState.step = value;
+            value                = 7;
+            SCRIPT_VARS_CLEAR_ALL();
+        value_store:
+            g_ScenarioState.state_04 = value;
+            break;
+    }
+}
+
+MATCH void func_801F2DC4(void) {
+    u8 state;
+
+    g_UIMessageRequest = D_801F535C[g_UIMessageChoice];
+    switch (g_UIMessageChoice) {
+        case 0:
+        default:
+            return;
+
+        case 1:
+            Game_SetScriptActive();
+            g_ScenarioState.step = 0x32;
+            state                = 7;
+            break;
+
+        case 2:
+            if (SYS_TestFlag(g_SceneFlags, 32)) {
+                Game_SetScriptActive();
+                g_ScenarioState.step = 2;
+                state                = 9;
+                break;
+            }
+            Game_SetScriptActive();
+            SCRIPT_VARS_CLEAR_ALL();
+            g_ScenarioState.step = 0;
+            state                = 9;
+            goto state_store;
+    }
+    SCRIPT_VARS_CLEAR_ALL();
+state_store:
+    g_ScenarioState.state_04 = state;
+}
+
+MATCH void func_801F2ED0(void) {
+    Area_ProbeParty(0, D_801F3504, 2);
+}
+
+MATCH void func_801F2F50(void) {
+    Area_ProbeParty(1, D_801F3504, 3);
+}
+
+MATCH void func_801F2FD0(void) {
+    Area_ProbeParty(2, D_801F3504, 3);
+}
+
+MATCH void func_801F3050(void) {
+    u8  index;
+    s16 y;
+    s16 x;
+    u8  selection;
+    s32 result;
+    u8* work;
+
+    SELF_SET((u8*)g_Game.members);
+    index     = g_PartyFieldOrder[0];
+    y         = g_Game.members[0].screen_y.signed_value;
+    x         = g_Game.members[0].screen_x.signed_value;
+    selection = (D_801F3504 + 8)[index];
+    result    = Actor_ClaimSlot(4, 0, selection, x, y);
+    if ((u8)result != GAME_NONE) {
+        work      = SELF(u8);
+        work[0xB] = result;
+    }
+}
+
+/* func_801F30D0 */
+MATCH void Area_RhapalaClearCells(void) {
+    Area_CellSetCode(82, 50, 0);
+    Area_CellSetCode(82, 51, 0);
+    Area_CellSetCode(82, 52, 0);
+}
+
+MATCH s32 func_801F3118(void) {
+    u8  index;
+    s16 y;
+    s16 x;
+    u8  selection;
+    s32 result;
+    u8* work;
+
+    SELF_SET((u8*)&g_Game.members[1]);
+    index     = g_PartyFieldOrder[1];
+    y         = g_Game.members[1].screen_y.signed_value;
+    x         = g_Game.members[1].screen_x.signed_value;
+    selection = (D_801F3504 + 16)[index];
+    result    = Actor_ClaimSlot(1, 0, selection, x, y);
+    if ((u8)result != GAME_NONE) {
+        work      = SELF(u8);
+        work[0xB] = result;
+    }
+}
+
+MATCH void func_801F3198(void) {
+    u8  index;
+    s16 y;
+    s16 x;
+    u8  selection;
+    s32 result;
+    u8* work;
+
+    SELF_SET((u8*)&g_Game.members[2]);
+    index     = g_PartyFieldOrder[2];
+    y         = g_Game.members[2].screen_y.signed_value;
+    x         = g_Game.members[2].screen_x.signed_value;
+    selection = (D_801F3504 + 16)[index];
+    result    = Actor_ClaimSlot(1, 0, selection, x, y);
+    if ((u8)result != GAME_NONE) {
+        work      = SELF(u8);
+        work[0xB] = result;
+    }
+}
+
+/* func_801F3218 */
+MATCH void Area_SaveLeaderFacing(void) {
+    g_ScriptVars[1] = g_Game.members[0].facing;
+}
+
+MATCH void func_801F3230(void) {
+    Area_ProbeParty(0, D_801F5364, 3);
+}
+
+MATCH void func_801F32B0(void) {
+    u8  index;
+    s16 y;
+    s16 x;
+    u8  selection;
+    s32 result;
+    u8* work;
+
+    SELF_SET((u8*)&g_Game.members[1]);
+    index     = g_PartyFieldOrder[1];
+    y         = g_Game.members[1].screen_y.signed_value;
+    x         = g_Game.members[1].screen_x.signed_value;
+    selection = (D_801F3504 + 8)[index];
+    result    = Actor_ClaimSlot(4, 0, selection, x, y);
+    if ((u8)result != GAME_NONE) {
+        work      = SELF(u8);
+        work[0xB] = result;
+    }
+}
+
+MATCH void func_801F3330(void) {
+    u8  index;
+    s16 y;
+    s16 x;
+    u8  selection;
+    s32 result;
+    u8* work;
+
+    SELF_SET((u8*)&g_Game.members[2]);
+    index     = g_PartyFieldOrder[2];
+    y         = g_Game.members[2].screen_y.signed_value;
+    x         = g_Game.members[2].screen_x.signed_value;
+    selection = (D_801F3504 + 8)[index];
+    result    = Actor_ClaimSlot(4, 0, selection, x, y);
+    if ((u8)result != GAME_NONE) {
+        work      = SELF(u8);
+        work[0xB] = result;
+    }
+}
+
+/* func_801F33B0 */
+MATCH void Area_RhapalaGiveGuildBadge(void) {
+    Item_VitalAdd(VITAL_ITEM_GUILD_BADGE);
+    SYS_SetFlag(g_SceneFlags, 30);
+}
+
+MATCH void func_801F33E0(void) {
+    Area_ProbeParty(0, D_801F536C, 4);
+}
+
+MATCH void func_801F3460(void) {
+    if (g_GameLastAreaId == 0x79) {
+        SYS_SetFlag(g_SceneEventFlags, 66);
+        SYS_ClearFlag(g_SceneEventFlags, 67);
+        Area_RunBundleObjects();
+    }
+}

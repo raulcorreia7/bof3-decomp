@@ -1,0 +1,141 @@
+/* area092: one source file; the bytes show no boundary inside this image. */
+#include "area092_13.h"
+
+MATCH void func_801F2C1C(void) {
+    s8 choice = g_UIMessageChoice;
+
+    g_UIMessageRequest = D_801F41B0[choice];
+    switch (choice) {
+        case 2:
+            Game_SetScriptActive();
+            g_ScenarioState.step = 10;
+            break;
+        case 3:
+            Game_SetScriptActive();
+            g_ScenarioState.step = 30;
+            break;
+        case 4:
+            Game_SetScriptActive();
+            g_ScenarioState.step = 20;
+            break;
+        case 0:
+        case 1:
+        case 5:
+        default:
+            return;
+    }
+    g_ScriptVars[0]          = 0;
+    g_ScriptVars[1]          = 0;
+    g_ScriptVars[2]          = 0;
+    g_ScriptVars[3]          = 0;
+    g_ScenarioState.state_04 = 8;
+}
+
+MATCH void func_801F2CD8(void) {
+    s8 choice;
+
+    choice             = g_UIMessageChoice;
+    g_UIMessageRequest = D_801F41BC[choice];
+    if (choice == 0) {
+        Game_SetScriptActive();
+        g_ScriptVars[0]          = 0;
+        g_ScriptVars[1]          = 0;
+        g_ScriptVars[2]          = 0;
+        g_ScriptVars[3]          = 0;
+        g_ScenarioState.step     = 0;
+        g_ScenarioState.state_04 = 8;
+    }
+}
+
+MATCH void func_801F2D54(void) {
+    s8 choice;
+
+    choice             = g_UIMessageChoice;
+    g_UIMessageRequest = D_801F41C0[choice];
+    if (choice == 0) {
+        Game_SetScriptActive();
+        g_ScenarioState.step     = 0x28;
+        g_ScriptVars[0]          = 0;
+        g_ScriptVars[1]          = 0;
+        g_ScriptVars[2]          = 0;
+        g_ScriptVars[3]          = 0;
+        g_ScenarioState.state_04 = 8;
+    }
+}
+
+MATCH void func_801F2DD4(void) {
+    s8 choice;
+    u8 event;
+
+    choice             = g_UIMessageChoice;
+    g_UIMessageRequest = D_801F41C4[choice];
+    switch (choice) {
+        case 0:
+            Game_SetScriptActive();
+            event = 60;
+            break;
+        case 1:
+            if (SYS_TestFlag(g_SceneFlags, 27) == 0) {
+                Game_SetScriptActive();
+                event = 18;
+            } else {
+                Game_SetScriptActive();
+                event = 35;
+            }
+            break;
+        default:
+            return;
+    }
+    g_ScenarioState.step     = event;
+    g_ScriptVars[0]          = 0;
+    g_ScriptVars[1]          = 0;
+    g_ScriptVars[2]          = 0;
+    g_ScriptVars[3]          = 0;
+    g_ScenarioState.state_04 = 7;
+}
+
+#include "overlays/area/shared/Actor_SeedPartySlot.h"
+
+/* Give the first party member a field actor: claim a free slot and seed its row from the member. */
+/* func_801F2E9C */
+MATCH void Area_BeydSpawnType4AtMember0(void){ACTOR_SEED_PARTY_SLOT(0, D_801F41C8, 6, 4)}
+#include "overlays/area/shared/Actor_SeedPartySlot.h"
+
+/* Give the first party member a field actor: claim a free slot and seed its row from the member. */
+/* func_801F304C */
+MATCH void Area_BeydSpawnType3AtMember0(void){ACTOR_SEED_PARTY_SLOT(0, D_801F3A88, 6, 3)}
+
+#include "overlays/area/shared/Actor_SeedPartySlot.h"
+
+/* Give the second party member a field actor: claim a free slot and seed its row from the member. */
+/* func_801F31FC */
+MATCH void Area_BeydSpawnType3AtMember1(void){ACTOR_SEED_PARTY_SLOT(1, D_801F3A88, 6, 3)}
+
+#include "overlays/area/shared/Actor_SeedPartySlot.h"
+
+/* Give the third party member a field actor: claim a free slot and seed its row from the member. */
+/* func_801F33AC */
+MATCH void Area_BeydSpawnType3AtMember2(void){ACTOR_SEED_PARTY_SLOT(2, D_801F3A88, 6, 3)}
+
+#include "overlays/area/shared/Actor_SeedPartySlot.h"
+
+/* Give the first party member a field actor: claim a free slot and seed its row from the member. */
+/* func_801F355C */
+MATCH void Area_BeydSpawnType1AtMember0(void){ACTOR_SEED_PARTY_SLOT(0, D_801F3A90, 6, 1)}
+
+#include "overlays/area/shared/Actor_SeedPartySlot.h"
+
+/* Give the second party member a field actor: claim a free slot and seed its row from the member. */
+/* func_801F3708 */
+MATCH void Area_BeydSpawnType1AtMember1(void){ACTOR_SEED_PARTY_SLOT(1, D_801F3A90, 6, 1)}
+
+#include "overlays/area/shared/Actor_SeedPartySlot.h"
+
+/* Give the third party member a field actor: claim a free slot and seed its row from the member. */
+/* func_801F38B4 */
+MATCH void Area_BeydSpawnType1AtMember2(void){ACTOR_SEED_PARTY_SLOT(2, D_801F3A90, 6, 1)}
+
+/* func_801F3A60 */
+MATCH void Area_BeydPlayBgm3D(void) {
+    SND_BGMPlay(0x3D, 0x64, 8);
+}
