@@ -89,12 +89,12 @@ MATCH void Scene_Mode8Run(void) {
         case 1:
             if (!WINDOW_EFFECT_BUSY()) {
                 UI_MessageStartArea(0x27);
-                g_GameStateIndex     = 2;
+                g_GameStateIndex     = GAME_REQUEST_MESSAGE;
                 g_ScenarioState.step = 2;
             }
             break;
         case 2:
-            if (g_GameStateIndex != 2) {
+            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 SND_BGMStart(0xC, BGM_CUE_LEVEL_DEFAULT, 0x20);
                 UI_ModeSet(UI_MODE_FADE_IN);
@@ -135,7 +135,7 @@ MATCH void Scene_Mode8Run(void) {
             }
             break;
         case 7:
-            if (g_GameStateIndex != 2) {
+            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 SYS_SetFlag(g_SceneFlags, 0xC);
                 Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_AFTER_BALIO_SUNDER, D_801FEA74, D_801FEA78, D_801FEA70);
                 g_GameEntryMode      = GAME_NONE;
@@ -278,7 +278,7 @@ MATCH void Scene_Mode8Run(void) {
             }
             break;
         case 26:
-            if (g_UIMessageRequest == 0xE && g_GameStateIndex == 2) {
+            if (g_UIMessageRequest == 0xE && g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 D_801FEA70 = g_ScriptWorkRecord - g_Actors;
                 D_801FEA74 = g_ScriptWorkRecord->pos.x.fixed;
                 D_801FEA78 = g_ScriptWorkRecord->pos.y.fixed;
@@ -591,7 +591,7 @@ MATCH void Scene_Mode11Run(void) {
             break;
         }
         case 9:
-            if (g_GameStateIndex != 0) {
+            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
                 break;
             }
             Scene_SetupParty(2);
@@ -677,7 +677,7 @@ MATCH void Scene_Mode11Run(void) {
             break;
         }
         case 20:
-            if (g_GameStateIndex != 0) {
+            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
                 break;
             }
             SND_BGMStart(100, BGM_CUE_LEVEL_DEFAULT, 0x20);

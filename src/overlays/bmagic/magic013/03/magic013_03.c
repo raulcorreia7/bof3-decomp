@@ -3,7 +3,7 @@
 
 /* func_801EEC14 */
 MATCH void BMagic_SnapTask(void) {
-    StepRoutines4 handlers = g_BMagicSnapStepRoutines;
+    StepHandlers4 handlers = g_BMagicSnapStepRoutines;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;

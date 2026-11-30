@@ -1,7 +1,7 @@
 /* Runs the effect step the task mode selects, then runs every effect slot in use with g_BattleEffectBattler set to the battler of that slot. */
 /* func_801EEC10 (magic220), func_801EEC10 (magic223), func_801EEC10 (magic226) */
 MATCH void func_801EEC10(void) {
-    StepRoutines3 handlers = D_801EEC04;
+    StepHandlers3 handlers = D_801EEC04;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;

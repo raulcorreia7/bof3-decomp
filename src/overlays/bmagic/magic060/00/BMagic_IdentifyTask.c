@@ -2,7 +2,7 @@
 
 /* func_801EEC34 */
 MATCH void BMagic_IdentifyTask(void) {
-    StepRoutines5 handlers;
+    StepHandlers5 handlers;
 
     handlers = g_BMagicIdentifyStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);

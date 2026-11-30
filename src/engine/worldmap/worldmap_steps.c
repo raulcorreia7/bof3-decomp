@@ -58,7 +58,7 @@ MATCH void WorldMap_DrawClouds(void) {
 }
 
 MATCH void Actor_ScreenSpriteRun(void) {
-    g_ActorScreenSpriteModeRoutines[SELF(Actor)->header.mode]();
+    g_ActorScreenSpriteModeHandlers[SELF(Actor)->header.mode]();
 }
 
 /* The retail leaves the work pointer in $a1 at this call. */
@@ -116,7 +116,7 @@ MATCH void Actor_ScreenSpriteStart(void) {
 }
 
 MATCH void Actor_ScreenSpriteTypeRun(void) {
-    g_ActorScreenSpriteTypeRoutines[SELF(Actor)->unk_06]();
+    g_ActorScreenSpriteTypeHandlers[SELF(Actor)->unk_06]();
 }
 
 MATCH void Actor_ScreenSpriteBlink(void) {
@@ -195,13 +195,13 @@ MATCH void Actor_ScreenSpriteEnd(void) {
 }
 
 MATCH void Actor_ScreenSpriteDriftRun(void) {
-    g_ActorScreenSpriteDriftModeRoutines[SELF(Actor)->header.mode]();
+    g_ActorScreenSpriteDriftModeHandlers[SELF(Actor)->header.mode]();
 }
 
 MATCH void Actor_ScreenSpriteDriftTypeRun(void) {
     Actor* work;
 
-    g_ActorScreenSpriteDriftTypeRoutines[SELF(Actor)->unk_06]();
+    g_ActorScreenSpriteDriftTypeHandlers[SELF(Actor)->unk_06]();
 
     work = SELF(Actor);
     work->screen_x += work->vel.x;

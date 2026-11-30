@@ -8,7 +8,7 @@
 
 extern s32           D_1F80000C;
 /* D_801EEC04: the task's routines by header.mode */
-extern ModeRoutines4 g_BMagicTemptationModeRoutines;
+extern ModeHandlers4 g_BMagicTemptationModeRoutines;
 /* The scratchpad base as words: BMagic_TemptationDrawGlow stages its two radii and its shade there. */
 extern s32           D_1F800000_WORD[];
 /* D_801F038C */

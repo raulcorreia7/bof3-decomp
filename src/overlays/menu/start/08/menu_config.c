@@ -92,7 +92,7 @@ MATCH void Menu_ConfigChooseHeader(void) {
         s8* mode = (s8*)&D_80148655;
 
         if (*mode == 0) {
-            if (g_GameEntryState != 2) {
+            if (g_GameEntryState != GAME_MODE_FIELD) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
             }
@@ -119,7 +119,7 @@ MATCH void Menu_ConfigChooseHeader(void) {
         g_InputMasks[INPUT_SLOT_CHANGE] = PADL1;
         return;
     }
-    if (g_GameEntryState == 2) {
+    if (g_GameEntryState == GAME_MODE_FIELD) {
         if (g_PadStates[0].pressed & PADstart) {
             goto advance;
         }
@@ -128,7 +128,7 @@ MATCH void Menu_ConfigChooseHeader(void) {
     }
     return;
 advance:
-    if (g_GameEntryState != 2) {
+    if (g_GameEntryState != GAME_MODE_FIELD) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     }
@@ -373,7 +373,7 @@ MATCH void Menu_ConfigSlideOut(void) {
     u8  value;
 
     Menu_DrawClutStrip(g_WindowClut);
-    if (g_GameEntryState == 2) {
+    if (g_GameEntryState == GAME_MODE_FIELD) {
         Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
         Menu_DrawConfigWindow(0x1C, 0x40);
         func_801E2668(0, 0x70, 0x26);

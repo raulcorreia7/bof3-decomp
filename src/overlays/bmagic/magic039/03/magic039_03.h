@@ -6,9 +6,9 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* D_801EEC10 */
-extern StepRoutines6 g_BMagicFocusAuraStepRoutines;
+extern StepHandlers6 g_BMagicFocusAuraStepRoutines;
 /* D_801EEC28 */
-extern StepRoutines3 g_BMagicFocusMoteStepRoutines;
+extern StepHandlers3 g_BMagicFocusMoteStepRoutines;
 
 /* func_801EF758 */
 void BMagic_FocusMoteDraw(void);

@@ -5,7 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern StepRoutines4 D_801EEC04;
+extern StepHandlers4 D_801EEC04;
 /* The x/y speed pairs the step indexes by the work counter. */
 extern s16           D_801F004C[];
 /* The ray colours the work counter picks: red, green and blue per row. */

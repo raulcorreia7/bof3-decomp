@@ -42,7 +42,7 @@ MATCH u32 Actor_RunInteractions(void) {
             } else if (g_Actors[i].roll_90 >= 0x1F && SELF(Actor)->timer == 0) {
                 func_801A27C4(&g_Actors[i]);
             } else {
-                g_ActorModeRoutines[SELF(Actor)->header.mode](&g_Actors[i]);
+                g_ActorModeHandlers[SELF(Actor)->header.mode](&g_Actors[i]);
             }
             if (SELF(Actor)->unk_06 == 0xA) {
                 continue;

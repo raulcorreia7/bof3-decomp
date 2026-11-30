@@ -1,7 +1,7 @@
 /* The module entry: runs the task step that header.mode selects from g_BMagicSparkleModeRoutines. */
 /* func_801EEC28 (magic070), func_801EEC28 (magic071), func_801EEC28 (magic072) */
 MATCH void BMagic_SparkleUpdate(void) {
-    StepRoutines6 handlers;
+    StepHandlers6 handlers;
     PartyMember*  active;
     u8            i;
 

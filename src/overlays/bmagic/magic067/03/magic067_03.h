@@ -6,8 +6,8 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* D_801EEC04 */
-extern StepRoutines5 g_BMagicChillStepRoutines;
-extern StepRoutines3 D_801EEC18;
+extern StepHandlers5 g_BMagicChillStepRoutines;
+extern StepHandlers3 D_801EEC18;
 extern Callback      D_801F04C8[];
 extern Callback      D_801F04D8[];
 extern MagicModule   g_BMagicModule;

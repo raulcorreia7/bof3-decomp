@@ -12,7 +12,7 @@ MATCH void Party_RunLeader(void) {
         D_80146256 = countdown - 1;
     }
     func_801BDBC4();
-    g_PartyLeaderModeRoutines[SELF(Actor)->header.mode]();
+    g_PartyLeaderModeHandlers[SELF(Actor)->header.mode]();
 }
 
 MATCH void func_801B016C(void) {

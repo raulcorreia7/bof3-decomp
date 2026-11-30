@@ -23,14 +23,14 @@ MATCH void Scene_WyndiaLowerRun(void) {
         case 2:
             if (g_SysThreads[2].state == 0) {
                 UI_MessageStartArea(MSG_SCENA03_032);
-                g_GameStateIndex     = 2;
+                g_GameStateIndex     = GAME_REQUEST_MESSAGE;
                 g_AreaDrawFlags      = 0;
                 g_ScenarioState.step = 3;
             }
             break;
 
         case 3:
-            if (g_GameStateIndex != 2) {
+            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_RequestAreaChange(AREA_ID_WYNDIA_LOWER, TO_COORD(45), TO_COORD(40), AREA_ENTRY_MAP_LOADING | FACING_UP);
                 g_GameEntryMode      = GAME_NONE;
                 g_ScenarioState.step = 4;
@@ -46,7 +46,7 @@ MATCH void Scene_WyndiaLowerRun(void) {
             break;
 
         case 5:
-            if (g_GameStateIndex == 2 && g_UIMessageRequest == 0x33) {
+            if (g_GameStateIndex == GAME_REQUEST_MESSAGE && g_UIMessageRequest == 0x33) {
                 g_ScenarioState.step = 10;
             }
             break;
@@ -84,7 +84,7 @@ MATCH void Scene_WyndiaLowerRun(void) {
             break;
 
         case 10:
-            if (g_GameStateIndex != 2) {
+            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 g_ScenarioState.step = 5;
                 D_80146258 &= ~0x100;
             }

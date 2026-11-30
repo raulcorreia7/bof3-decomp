@@ -174,7 +174,7 @@ MATCH void Scene_YggdrasilMasterPart2Run(void) {
             }
             break;
         case 12:
-            if (g_GameStateIndex == 0) {
+            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 g_ScenarioState.step = 0xD;
                 Game_RequestAreaChange(AREA_ID_YGGDRASIL_MASTER, 0x160000, 0x130000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                 SND_BGMPlay(0x79, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);

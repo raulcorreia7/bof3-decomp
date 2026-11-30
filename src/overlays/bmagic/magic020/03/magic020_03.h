@@ -5,12 +5,12 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern StepRoutines6 D_801EEC04;
+extern StepHandlers6 D_801EEC04;
 
 /* D_801EEC1C */
-extern StepRoutines8 g_BMagicDisembowelLeadStepRoutines;
+extern StepHandlers8 g_BMagicDisembowelLeadStepRoutines;
 /* D_801EEC3C */
-extern StepRoutines3 g_BMagicDisembowelShadowStepRoutines;
+extern StepHandlers3 g_BMagicDisembowelShadowStepRoutines;
 extern u8            D_801EFEC4[];
 extern MagicModule   g_BMagicModule;
 

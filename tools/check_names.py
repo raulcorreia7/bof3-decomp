@@ -76,9 +76,9 @@ WORD = re.compile(r"[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+|[0-9]+")
 REJECTED = {
     "array": "name a table for the plural of what its index selects",
     "table": "name a table for the plural of what its index selects",
-    "handler": "name the action; Callback is the void (*)(void) type, Func a table element",
     "proc": "name the action",
-    "routine": "name the action",
+    "routine": "name the action; a table of functions is Handlers",
+    "routines": "Handlers",
     "fn": "name the action",
     "cb": "name the action",
     "data": "the game noun",

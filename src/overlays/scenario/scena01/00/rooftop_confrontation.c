@@ -103,7 +103,7 @@ MATCH void Scene_RooftopConfrontationRun(void) {
             if (timer == 0) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
                 UI_MessageStartArea(MSG_SCENA01_019);
-                g_GameStateIndex     = 2;
+                g_GameStateIndex     = GAME_REQUEST_MESSAGE;
                 g_ScenarioState.step = 17;
             }
             break;

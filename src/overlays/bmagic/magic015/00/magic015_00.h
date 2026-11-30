@@ -15,15 +15,15 @@ typedef enum BMagicChargeEffectMode {
 #define BMAGIC_FLYING_KICK_EFFECT_IMAGE 3
 
 /* D_801EEC04 */
-extern StepRoutines4 g_BMagicChargeTaskModeRoutines;
+extern StepHandlers4 g_BMagicChargeTaskModeRoutines;
 /* D_801EEC14 */
-extern StepRoutines4 g_BMagicRestTaskBStepRoutines;
+extern StepHandlers4 g_BMagicRestTaskBStepRoutines;
 /* D_801EEC24 */
-extern StepRoutines4 g_BMagicFlyingKickTaskModeRoutines;
+extern StepHandlers4 g_BMagicFlyingKickTaskModeRoutines;
 /* D_801EEC34 */
-extern StepRoutines8 g_BMagicChargeLeadStepRoutines;
+extern StepHandlers8 g_BMagicChargeLeadStepRoutines;
 /* D_801EEC54 */
-extern StepRoutines5 g_BMagicChargeTrailStepRoutines;
+extern StepHandlers5 g_BMagicChargeTrailStepRoutines;
 extern Callback      D_801EEC68[];
 /* Per-strength tint steps of the magic015 landing effect: the red step, then the green and blue step. */
 extern u8            D_801F1640[][2];

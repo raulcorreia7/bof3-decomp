@@ -43,7 +43,7 @@ MATCH s32 Area_RequestRestartOnEntryChange(void) {
     u8     step;
 
     Actor_SetScreenOrigin();
-    if (g_GameEntryState != 1) {
+    if (g_GameEntryState != GAME_MODE_AREA_LOAD) {
         scratch = SELF(Actor);
         step    = scratch->param.unk_0B;
         if (step == scratch->option_flags && g_GameStateIndex != GAME_REQUEST_AREA_CHANGE) {

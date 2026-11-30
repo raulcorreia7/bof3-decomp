@@ -43,7 +43,7 @@ MATCH void Scene_BeydTrainingRun(void) {
             }
             break;
         case 5:
-            if (g_GameStateIndex == 0) {
+            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 g_ScenarioState.step = 6;
             }
             break;
@@ -131,7 +131,7 @@ MATCH void Scene_BeydTrainingRun(void) {
             }
             break;
         case 30:
-            if (g_GameStateIndex == 0) {
+            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 g_ScenarioState.step = 0x1F;
             }
             break;
@@ -210,7 +210,7 @@ MATCH void Scene_BeydTrainingRun(void) {
             g_ScenarioState.step = 0x3D;
             break;
         case 61:
-            if (g_GameStateIndex == 0) {
+            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 g_ScenarioState.step = 0x3E;
             }
             break;

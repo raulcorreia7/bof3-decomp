@@ -3,7 +3,7 @@
 
 /* func_801EEC18 */
 MATCH void BMagic_WardOfLightTask(void) {
-    StepRoutines5 handlers;
+    StepHandlers5 handlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;

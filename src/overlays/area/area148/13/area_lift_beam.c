@@ -286,7 +286,7 @@ MATCH void Area_LiftBeamStart(void) {
 MATCH void Area_LiftBeamSweep(void) {
     Actor* actor;
 
-    if (g_GameStateIndex != 0) {
+    if (g_GameStateIndex != GAME_REQUEST_IDLE) {
         Area_LiftDrawBeam(&SELF(Actor)->pos, &SELF(Actor)->unk_18);
         return;
     }

@@ -16,13 +16,13 @@ MATCH void Actor_RunWander(Actor* record) {
 
     spad_a = SELF(Actor);
     saved  = spad_a->direction;
-    g_ActorPaceStepRoutines[spad_a->header.step](record, 0, 1);
+    g_ActorPaceStepHandlers[spad_a->header.step](record, 0, 1);
     spad_b = SELF(Actor);
     if (spad_b->timer == 0) {
         mode  = record->unk_78;
         param = g_RouteSpeedScale[mode];
         if (record->unk_7B == 0) {
-            if ((mode != 0) && (g_ActorPaceStepRoutines[spad_b->header.step](record, param, 2) & BYTE_MASK)) {
+            if ((mode != 0) && (g_ActorPaceStepHandlers[spad_b->header.step](record, param, 2) & BYTE_MASK)) {
                 Actor_TurnRandom(record);
                 if (SELF(Actor)->timer != 0) {
                     timer = RANDOM_MASK(3) + 3;
@@ -30,7 +30,7 @@ MATCH void Actor_RunWander(Actor* record) {
                 }
             }
         } else {
-            g_ActorPaceStepRoutines[spad_b->header.step](record, param, 2);
+            g_ActorPaceStepHandlers[spad_b->header.step](record, param, 2);
             timer = record->unk_7B - 1;
         block_7:
             record->unk_7B = timer;
@@ -74,7 +74,7 @@ MATCH void Actor_RunFlee(Actor* entity) {
     u8     param;
 
     saved = SELF(Actor)->direction;
-    g_ActorPaceStepRoutines[SELF(Actor)->header.step](entity, 0, 1);
+    g_ActorPaceStepHandlers[SELF(Actor)->header.step](entity, 0, 1);
     if (SELF(Actor)->timer != 0) {
         Area_SetXFixed(entity);
         return;
@@ -85,7 +85,7 @@ MATCH void Actor_RunFlee(Actor* entity) {
         if (mode == 0) {
             return;
         }
-        if (g_ActorPaceStepRoutines[SELF(Actor)->header.step](entity, param, 2) != 0) {
+        if (g_ActorPaceStepHandlers[SELF(Actor)->header.step](entity, param, 2) != 0) {
             value = ((s32 (*)(Actor*))Actor_PickFleeFacing)(entity);
             if (SELF(Actor)->timer != 0) {
                 entity->unk_7B = (RANDOM_MASK(3) + 3);
@@ -94,7 +94,7 @@ MATCH void Actor_RunFlee(Actor* entity) {
             value = 0xFF;
         }
     } else {
-        g_ActorPaceStepRoutines[SELF(Actor)->header.step](entity, param, 2);
+        g_ActorPaceStepHandlers[SELF(Actor)->header.step](entity, param, 2);
         value = ((s32 (*)(Actor*, s32))Actor_PickFacingByLeaderDistance)(entity, 1);
         entity->unk_7B -= 1;
     }
@@ -134,14 +134,14 @@ MATCH void Actor_RunChase(Actor* record) {
 
     spad_a = SELF(Actor);
     saved  = spad_a->direction;
-    g_ActorPaceStepRoutines[spad_a->header.step](record, 0, 1);
+    g_ActorPaceStepHandlers[spad_a->header.step](record, 0, 1);
     spad_b = SELF(Actor);
     if (spad_b->timer == 0) {
         mode  = record->unk_78;
         param = g_RouteSpeedScale[mode];
         if (record->unk_7B == 0) {
             if (mode != 0) {
-                if (g_ActorPaceStepRoutines[spad_b->header.step](record, param, 2) & BYTE_MASK) {
+                if (g_ActorPaceStepHandlers[spad_b->header.step](record, param, 2) & BYTE_MASK) {
                     result = Actor_PickChaseFacing(record);
                     if (SELF(Actor)->timer != 0) {
                         record->unk_7B = RANDOM_MASK(3) + 3;
@@ -152,7 +152,7 @@ MATCH void Actor_RunChase(Actor* record) {
                 goto block_8;
             }
         } else {
-            g_ActorPaceStepRoutines[spad_b->header.step](record, param, 2);
+            g_ActorPaceStepHandlers[spad_b->header.step](record, param, 2);
             result = Actor_PickFacingByLeaderDistance(record, 0U);
             record->unk_7B -= 1;
         block_8:
@@ -200,13 +200,13 @@ MATCH void Actor_RunWanderHome(Actor* record) {
 
     spad_a = SELF(Actor);
     saved  = spad_a->direction;
-    g_ActorPaceStepRoutines[spad_a->header.step](record, 0, 1);
+    g_ActorPaceStepHandlers[spad_a->header.step](record, 0, 1);
     spad_b = SELF(Actor);
     if (spad_b->timer == 0) {
         mode  = record->unk_78;
         param = g_RouteSpeedScale[mode];
         if (record->unk_7B == 0) {
-            if ((mode != 0) && (g_ActorPaceStepRoutines[spad_b->header.step](record, param, 2) & BYTE_MASK)) {
+            if ((mode != 0) && (g_ActorPaceStepHandlers[spad_b->header.step](record, param, 2) & BYTE_MASK)) {
                 Actor_TurnRandom(record);
                 if (SELF(Actor)->timer != 0) {
                     timer = RANDOM_MASK(3) + 3;
@@ -214,7 +214,7 @@ MATCH void Actor_RunWanderHome(Actor* record) {
                 }
             }
         } else {
-            g_ActorPaceStepRoutines[spad_b->header.step](record, param, 2);
+            g_ActorPaceStepHandlers[spad_b->header.step](record, param, 2);
             timer = record->unk_7B - 1;
         block_7:
             record->unk_7B = timer;

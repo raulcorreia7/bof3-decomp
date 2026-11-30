@@ -283,11 +283,11 @@ MATCH void Scene_Mode6Run(void) {
             }
             g_AreaDrawFlags = 0;
             UI_MessageStartArea(0xA);
-            g_GameStateIndex     = 2;
+            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
             g_ScenarioState.step = 0x20;
             break;
         case 32:
-            if (g_GameStateIndex == 2) {
+            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.step = 0x21;
@@ -312,11 +312,11 @@ MATCH void Scene_Mode6Run(void) {
             }
             g_AreaDrawFlags = 0;
             UI_MessageStartArea(0x6B);
-            g_GameStateIndex     = 2;
+            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
             g_ScenarioState.step = 0x24;
             break;
         case 36:
-            if (g_GameStateIndex == 2) {
+            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.step = 0x25;
@@ -341,11 +341,11 @@ MATCH void Scene_Mode6Run(void) {
             }
             g_AreaDrawFlags = 0;
             UI_MessageStartArea(0xC);
-            g_GameStateIndex     = 2;
+            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
             g_ScenarioState.step = 0x28;
             break;
         case 40:
-            if (g_GameStateIndex == 2) {
+            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.step = 0x29;
@@ -379,11 +379,11 @@ MATCH void Scene_Mode6Run(void) {
             }
             g_AreaDrawFlags = 0;
             UI_MessageStartArea(0xC);
-            g_GameStateIndex     = 2;
+            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
             g_ScenarioState.step = 0x2D;
             break;
         case 45:
-            if (g_GameStateIndex == 2) {
+            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.step = 0x2E;

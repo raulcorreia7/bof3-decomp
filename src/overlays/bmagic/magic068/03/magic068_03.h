@@ -6,7 +6,7 @@
 #include "overlays/bmagic/bmagic.h"
 
 extern u8            D_801EC2E4;
-extern StepRoutines5 D_801EEC04;
+extern StepHandlers5 D_801EEC04;
 /* The Foretell score bonus, indexed by the standing party count less the standing enemy count. */
 extern s8            D_801EFC9F[];
 extern u16           D_801EFCA4[][3];

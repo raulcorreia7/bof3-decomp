@@ -128,7 +128,7 @@ MATCH void BMagic_PilferEndWhenIdle(void) {
 
 /* func_801EF250 */
 MATCH void BMagic_PilferCloneTask(void) {
-    StepRoutines4 handlers;
+    StepHandlers4 handlers;
 
     handlers = g_BMagicPilferCloneStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

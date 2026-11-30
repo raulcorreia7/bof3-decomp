@@ -163,7 +163,7 @@ MATCH void BMagic_ChlorineCloudDraw(void) {
 
 /* func_801EF6B0 */
 MATCH void BMagic_ChlorineCopyTask(void) {
-    StepRoutines4 handlers;
+    StepHandlers4 handlers;
 
     handlers = g_BMagicChlorineCopyStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

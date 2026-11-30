@@ -22,11 +22,11 @@ MATCH void func_801FA7DC(void) {
             break;
         case 5:
             UI_MessageStartArea(MSG_SCENA12_011);
-            g_GameStateIndex     = 2;
+            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
             g_ScenarioState.step = 6;
             return;
         case 6:
-            if (g_GameStateIndex == 2) {
+            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 return;
             }
             Game_ClearScriptActive();
@@ -108,7 +108,7 @@ MATCH void func_801FA7DC(void) {
             return;
         case 18:
             UI_MessageStartArea(MSG_SCENA12_023);
-            g_GameStateIndex     = 2;
+            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
             g_ScenarioState.step = 0x13;
             return;
         case 19: {
@@ -121,7 +121,7 @@ MATCH void func_801FA7DC(void) {
             return;
         }
         case 20:
-            if (g_GameStateIndex != 0) {
+            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
                 return;
             }
             g_ScenarioState.step = 0x1D;
@@ -204,7 +204,7 @@ MATCH void func_801FA7DC(void) {
 MATCH void func_801FAE04(void) {
     switch (g_ScenarioState.step) {
         case 0:
-            if (g_GameStateIndex == 2) {
+            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
             switch (g_GameCellType) {
@@ -215,7 +215,7 @@ MATCH void func_801FAE04(void) {
                         case CHAR_ID_PECO:
                         case CHAR_ID_RYU_ADULT:
                             UI_MessageStartArea(0x19);
-                            g_GameStateIndex     = 2;
+                            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
                             g_ScenarioState.step = 1;
                             break;
                         case CHAR_ID_TEEPO:
@@ -223,7 +223,7 @@ MATCH void func_801FAE04(void) {
                         case CHAR_ID_MOMO:
                         case CHAR_ID_NINA_ADULT:
                             UI_MessageStartArea(0x1A);
-                            g_GameStateIndex     = 2;
+                            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
                             g_ScenarioState.step = 0xA;
                             break;
                     }
@@ -235,7 +235,7 @@ MATCH void func_801FAE04(void) {
                         case CHAR_ID_PECO:
                         case CHAR_ID_RYU_ADULT:
                             UI_MessageStartArea(0x18);
-                            g_GameStateIndex     = 2;
+                            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
                             g_ScenarioState.step = 0xA;
                             break;
                         case CHAR_ID_TEEPO:
@@ -243,7 +243,7 @@ MATCH void func_801FAE04(void) {
                         case CHAR_ID_MOMO:
                         case CHAR_ID_NINA_ADULT:
                             UI_MessageStartArea(0x19);
-                            g_GameStateIndex     = 2;
+                            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
                             g_ScenarioState.step = 1;
                             break;
                     }
@@ -251,7 +251,7 @@ MATCH void func_801FAE04(void) {
             }
             break;
         case 1:
-            if (g_GameStateIndex == 2) {
+            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
             if (g_ScriptVars[0] == 0xA) {
@@ -297,7 +297,7 @@ MATCH void func_801FAE04(void) {
             g_ScenarioState.state_04 = 0;
             break;
         case 10:
-            if (g_GameStateIndex == 2) {
+            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
             Game_ClearScriptActive();
@@ -306,7 +306,7 @@ MATCH void func_801FAE04(void) {
             g_ScenarioState.state_04 = 0;
             break;
         case 20:
-            if (g_GameStateIndex != 0) {
+            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
                 break;
             }
             g_AreaDrawFlags = 0;
@@ -464,7 +464,7 @@ MATCH void func_801FAE04(void) {
             break;
         }
         case 31:
-            if (g_GameStateIndex != 0) {
+            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
                 break;
             }
             g_ScriptVars[0]      = 2;
@@ -582,11 +582,11 @@ MATCH void func_801FB864(void) {
                     UI_MessageStartArea(2);
                 }
             }
-            g_GameStateIndex     = 2;
+            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
             g_ScenarioState.step = 0xF;
             break;
         case 15:
-            if (g_GameStateIndex == 0) {
+            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 g_ScriptVars[0]      = 0xA;
                 g_ScenarioState.step = 0x10;
             }
@@ -733,11 +733,11 @@ MATCH void func_801FB864(void) {
             break;
         case 46:
             UI_MessageStartArea(0xB);
-            g_GameStateIndex     = 2;
+            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
             g_ScenarioState.step = 0x2F;
             break;
         case 47:
-            if (g_GameStateIndex == 0) {
+            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 D_80146866               = 0;
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.state_04 = 0;

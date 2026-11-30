@@ -3,7 +3,7 @@
 
 /* func_801EECF0 */
 MATCH void BMagic_SkillStrikeGrowUpdate(void) {
-    StepRoutines4 handlers;
+    StepHandlers4 handlers;
 
     handlers = D_801EEC04;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
@@ -48,7 +48,7 @@ MATCH void func_801EEF6C(void) {
 
 /* func_801EF058 */
 MATCH void BMagic_SkillStrikeGlowUpdate(void) {
-    StepRoutines3 handlers;
+    StepHandlers3 handlers;
 
     handlers = D_801EEC14;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
@@ -96,7 +96,7 @@ MATCH void BMagic_SkillStrikeGlowEnd(void) {
 
 /* func_801EF384 */
 MATCH void BMagic_SkillStrikeDashUpdate(void) {
-    StepRoutines4 handlers;
+    StepHandlers4 handlers;
 
     handlers = D_801EEC20;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
@@ -149,7 +149,7 @@ MATCH void Effect_StartPlaying_801EF728(void) {
 
 /* func_801EF75C */
 MATCH void func_801EF75C(void) {
-    StepRoutines4 handlers;
+    StepHandlers4 handlers;
 
     handlers = D_801EEC30;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
@@ -191,7 +191,7 @@ MATCH void Effect_StartPlaying_801EFA40(void) {
 
 /* func_801EFA74 */
 MATCH void BMagic_SkillStrikeThreeBlowsUpdate(void) {
-    StepRoutines3 handlers;
+    StepHandlers3 handlers;
 
     handlers = g_BMagicSkillStrikeThreeBlowsStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
@@ -232,7 +232,7 @@ MATCH void Effect_StartPlaying_801EFCFC(void) {
 
 /* func_801EFD30 */
 MATCH void BMagic_SkillStrikeUpdate(void) {
-    StepRoutines3 handlers;
+    StepHandlers3 handlers;
 
     handlers = g_BMagicSkillStrikeModeRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
@@ -325,7 +325,7 @@ MATCH u32 BMagic_SkillStrikeFollowUp(void) {
 
 /* func_801F0294 */
 MATCH void BMagic_SkillStrikeGrowRun(void) {
-    StepRoutines6 handlers;
+    StepHandlers6 handlers;
 
     handlers = D_801EEC58;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -404,7 +404,7 @@ MATCH void Effect_End(void) {
 
 /* func_801F0568 */
 MATCH void BMagic_SkillStrikeGlowRun(void) {
-    StepRoutines5 handlers;
+    StepHandlers5 handlers;
 
     handlers = D_801EEC70;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -496,7 +496,7 @@ MATCH void BMagic_SkillStrikeGlowDim(void) {
 
 /* func_801F0964 */
 MATCH void BMagic_SkillStrikeEffectUpdate(void) {
-    StepRoutines4 handlers;
+    StepHandlers4 handlers;
 
     handlers = g_BMagicSkillStrikeStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
@@ -553,7 +553,7 @@ MATCH void BMagic_SkillStrikeEffectEnd(void) {
 
 /* func_801F0DA8 */
 MATCH void BMagic_SkillStrikeDashRun(void) {
-    StepRoutines6 handlers;
+    StepHandlers6 handlers;
 
     handlers = D_801EEC94;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -652,7 +652,7 @@ MATCH void Effect_End_801F1274(void) {
 
 /* func_801F1294 */
 MATCH void BMagic_SkillStrikeTwoBlowsRun(void) {
-    StepRoutines7 handlers;
+    StepHandlers7 handlers;
 
     handlers = g_BMagicSkillStrikeTwoBlowsStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -696,7 +696,7 @@ MATCH void Effect_End_801F16E8(void) {
 
 /* func_801F1708 */
 MATCH void BMagic_SkillStrikeThreeBlowsRun(void) {
-    StepRoutines10 handlers;
+    StepHandlers10 handlers;
 
     handlers = D_801EECC8;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

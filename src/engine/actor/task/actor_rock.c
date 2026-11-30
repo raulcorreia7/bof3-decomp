@@ -4,7 +4,7 @@
 /* func_8019B364 */
 /* Runs the mode of the current type 0x17 rock actor. */
 MATCH void Actor_RockRun(void) {
-    g_ActorRockModeRoutines[SELF(Actor)->header.mode]();
+    g_ActorRockModeHandlers[SELF(Actor)->header.mode]();
 }
 
 /* func_8019B3A8 */

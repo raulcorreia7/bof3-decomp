@@ -176,7 +176,7 @@ BattleBossEffectStepRoutines g_BattleBossEffectStepRoutines = {
 };
 
 /* 0x801D0EF4 */
-StepRoutines5 g_BattleDamageNumberStepRoutines = {
+StepHandlers5 g_BattleDamageNumberStepRoutines = {
     (Callback)Battle_StartDamageNumber, (Callback)Battle_HoldDamageNumber, (Callback)Battle_RiseDamageNumber, (Callback)Battle_BounceDamageNumber, (Callback)Battle_EndDamageNumber,
 };
 

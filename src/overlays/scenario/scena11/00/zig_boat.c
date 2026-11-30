@@ -154,11 +154,11 @@ MATCH void Scene_ZigBoatPart1Run(void) {
         }
         case 0x32:
             UI_MessageStartArea(MSG_SCENA11_006);
-            g_GameStateIndex     = 2;
+            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
             g_ScenarioState.step = 0x33;
             break;
         case 0x33:
-            if (g_GameStateIndex == 2) {
+            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
             Game_ClearScriptActive();
@@ -167,7 +167,7 @@ MATCH void Scene_ZigBoatPart1Run(void) {
             break;
         case 0x3C:
             UI_MessageStartArea(MSG_SCENA11_007);
-            g_GameStateIndex     = 2;
+            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
             g_ScenarioState.step = 0x33;
             break;
     }

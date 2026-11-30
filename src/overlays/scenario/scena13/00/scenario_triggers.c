@@ -265,16 +265,16 @@ MATCH void func_801FB1B4(void) {
             break;
         case 4:
             UI_MessageStartArea(MSG_SCENA13_001);
-            g_GameStateIndex     = 2;
+            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
             g_ScenarioState.step = 6;
             break;
         case 5:
             UI_MessageStartArea(MSG_SCENA13_078);
-            g_GameStateIndex     = 2;
+            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
             g_ScenarioState.step = 6;
             break;
         case 6:
-            if (g_GameStateIndex != 2) {
+            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;
@@ -288,13 +288,13 @@ MATCH void func_801FB1B4(void) {
             }
             break;
         case 10:
-            if (g_GameStateIndex != 2) {
+            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_RequestAreaChange(AREA_ID_KOMBINAT_WORLD_MAP, 0x360000, 0x1D0000, FACING_RIGHT);
                 g_ScenarioState.step = 0xB;
             }
             break;
         case 11:
-            if (g_GameStateIndex == 0) {
+            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 SYS_SetFlag(g_SceneFlags, 0x1E);
                 Game_ClearScriptActive();
                 g_ScenarioState.state_04 = 0;

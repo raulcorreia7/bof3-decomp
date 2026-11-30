@@ -101,7 +101,7 @@ typedef struct WorldMapRegion {
     u8             pad_19[3];
 } WorldMapRegion;
 
-/* g_WorldMapRegions[11] spans 0x134 bytes up to g_ActorScreenSpriteModeRoutines. */
+/* g_WorldMapRegions[11] spans 0x134 bytes up to g_ActorScreenSpriteModeHandlers. */
 ASSERT_SIZE(WorldMapRegion, 0x1C);
 
 typedef u8 (*ActorStepCallback)(void* entity, u8 param, s32 phase);
@@ -111,9 +111,9 @@ typedef void (*AreaActionCallback)(s32 character_id, s32 index);
 extern Step2                s_BattleScrollCellSteps[4];
 extern WorldMapRegion       g_WorldMapRegions[WORLD_MAP_REGION_COUNT];
 /* D_801C83BC */
-extern ActorStepCallback    g_ActorPaceStepRoutines[ACTOR_PACE_COUNT];
+extern ActorStepCallback    g_ActorPaceStepHandlers[ACTOR_PACE_COUNT];
 /* D_801C83D8 */
-extern ActorModeCallback    g_ActorModeRoutines[ACTOR_MODE_COUNT];
+extern ActorModeCallback    g_ActorModeHandlers[ACTOR_MODE_COUNT];
 extern ScenarioHandlers*    g_ScenarioHandlers[20];
 extern AreaHooks            g_AreaHooks;
 /* D_801C890C */

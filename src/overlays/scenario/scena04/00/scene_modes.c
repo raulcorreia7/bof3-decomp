@@ -911,13 +911,13 @@ MATCH void Scene_Mode1Run(void) {
             }
             D_8014865C           = -2;
             D_80148698           = 1;
-            g_GameEntryState     = 7;
+            g_GameEntryState     = GAME_MODE_SHOP;
             g_MenuStep.step      = 0;
             D_80148699           = 0;
             g_ScenarioState.step = 0x1D;
             break;
         case 29:
-            if (g_GameEntryState != 2) {
+            if (g_GameEntryState != GAME_MODE_FIELD) {
                 break;
             }
         case 30:

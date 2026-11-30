@@ -104,11 +104,11 @@ MATCH void Scene_Mode3Run(void) {
             g_AreaDrawFlags = 0;
             SND_BGMPause(0x6C);
             UI_MessageStartArea(MSG_SCENA08_018);
-            g_GameStateIndex     = 2;
+            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
             g_ScenarioState.step = 11;
             break;
         case 11:
-            if (g_GameStateIndex == 2) {
+            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;

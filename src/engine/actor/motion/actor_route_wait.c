@@ -27,7 +27,7 @@ MATCH void Actor_StartRouteWait(void* unused) {
 MATCH void Actor_RunMode(s32 mode_index) {
     ActorModeCallback* slot;
 
-    slot = &g_ActorModeRoutines[mode_index & BYTE_MASK];
+    slot = &g_ActorModeHandlers[mode_index & BYTE_MASK];
     (*slot)(g_CurrentActor);
 }
 

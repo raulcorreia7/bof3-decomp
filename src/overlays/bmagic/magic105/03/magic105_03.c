@@ -68,7 +68,7 @@ MATCH void BMagic_KyrieStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EEFBC(void) {
-    StepRoutines4 handlers;
+    StepHandlers4 handlers;
 
     handlers = D_801EEC04;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

@@ -3,7 +3,7 @@
 
 /* func_801EEC10 */
 MATCH void BMagic_LavaburstTask(void) {
-    StepRoutines3 handlers = g_BMagicLavaburstStepRoutines;
+    StepHandlers3 handlers = g_BMagicLavaburstStepRoutines;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;

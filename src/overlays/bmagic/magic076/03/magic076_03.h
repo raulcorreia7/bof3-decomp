@@ -6,8 +6,8 @@
 #include "overlays/bmagic/bmagic.h"
 
 extern s16           D_1F800004;
-extern StepRoutines6 D_801EEC04;
-extern StepRoutines3 D_801EEC1C;
+extern StepHandlers6 D_801EEC04;
+extern StepHandlers3 D_801EEC1C;
 /* The number of effects each type spawns. */
 extern u8            D_801F049C[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */

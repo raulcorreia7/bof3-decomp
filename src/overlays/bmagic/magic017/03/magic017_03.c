@@ -55,7 +55,7 @@ MATCH void BMagic_AstralWarpEnd(void) {
 
 /* func_801EF058 */
 MATCH void BMagic_AstralWarpImageRun(void) {
-    StepRoutines10 handlers;
+    StepHandlers10 handlers;
 
     handlers = D_801EEC10;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

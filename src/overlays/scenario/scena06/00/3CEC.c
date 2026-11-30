@@ -150,7 +150,7 @@ MATCH void func_801FAB08(void) {
                 g_ScenarioState.step = 13;
             }
         case 13:
-            if (g_GameStateIndex == 0) {
+            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 g_ScriptVars[0]      = 0x28;
                 g_ScenarioState.step = 14;
             }

@@ -409,7 +409,7 @@ MATCH void func_801F84B8(void) {
             }
             break;
         case 3:
-            if (g_GameStateIndex == 0) {
+            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 g_ScriptVars[0] = 0;
                 SYS_SetFlag(g_SceneFlags, 0);
                 func_8019FA28(0x7E, 0x4E0000, 0x2C8000, 1);
@@ -419,7 +419,7 @@ MATCH void func_801F84B8(void) {
             }
             break;
         case 4:
-            if (g_GameStateIndex == 0) {
+            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.step = 5;
