@@ -9,7 +9,7 @@ MATCH static void Area_RaiseHUDBanner(void) {
     s16    origin_y;
 
     actor           = SELF(Actor);
-    origin_y       = actor->screen_y - 0xA;
+    origin_y        = actor->screen_y - 0xA;
     actor->screen_y = origin_y;
     if (origin_y < 201) {
         actor->work[0]++;

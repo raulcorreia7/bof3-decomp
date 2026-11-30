@@ -165,7 +165,7 @@ MATCH static void func_801F3278(void) {
 
     /* FAKE: retail splits the last re-read across the copy so the row stays
      * in one register. */
-    actor    = SELF(Actor);
+    actor   = SELF(Actor);
     scratch = actor;
     if (scratch->unk_0A == 0) {
         actor->work[1] = 0;
@@ -202,7 +202,7 @@ MATCH static void func_801F3320(void) {
 
     /* FAKE: retail splits the last re-read across the copy so the row stays
      * in one register. */
-    actor    = SELF(Actor);
+    actor   = SELF(Actor);
     scratch = actor;
     if (scratch->unk_0A == 0) {
         actor->work[1] = 0;

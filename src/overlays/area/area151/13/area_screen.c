@@ -27,9 +27,9 @@ MATCH static void Area_WidenActor(void) {
     Actor_SetScreenOrigin();
 
     work        = SELF(Actor);
-    timer          = work->timer;
+    timer       = work->timer;
     work->timer = timer - 1;
-    scratch2       = SELF(Actor);
+    scratch2    = SELF(Actor);
     work->scale.x += 0x2000;
 
     if (scratch2->timer == 0) {
@@ -49,7 +49,7 @@ MATCH static s32 Area_RequestRestartOnEntryChange(void) {
     Actor_SetScreenOrigin();
     if (g_GameEntryState != GAME_MODE_AREA_LOAD) {
         work = SELF(Actor);
-        step    = work->param.unk_0B;
+        step = work->param.unk_0B;
         if (step == work->option_flags && g_GameStateIndex != GAME_REQUEST_AREA_CHANGE) {
             if (step != 1) {
                 goto tail;
@@ -110,7 +110,7 @@ MATCH static void Area_SlideHUDBannerLeft(void) {
     }
 
     if (D_801454F2 != 2) {
-        mode                 = 1;
+        mode              = 1;
         work              = SELF(Actor);
         work->header.step = mode;
     }

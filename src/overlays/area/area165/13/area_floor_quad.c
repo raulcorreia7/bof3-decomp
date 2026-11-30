@@ -18,8 +18,8 @@ MATCH static void func_801F345C(void) {
     s32    next_y;
     u8     state;
 
-    work                 = SELF(Actor);
-    work->direction      = COORD_INT(work->pos.y) == 0;
+    work                    = SELF(Actor);
+    work->direction         = COORD_INT(work->pos.y) == 0;
     index                   = COORD_INT(work->pos.x) * 2;
     check                   = SELF(Actor);
     next_x                  = D_801F35C0[index];

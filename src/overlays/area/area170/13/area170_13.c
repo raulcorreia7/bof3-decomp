@@ -46,7 +46,7 @@ MATCH static void Area_HeShellsDialInput(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
         actor                      = SELF(Actor);
         D_801F5990[actor->work[3]] = MEM_PTR(u8, actor->unk_4C)[0];
-        D_801448EE                = 1;
+        D_801448EE                 = 1;
         SELF(Actor)->header.mode += 1;
     } else if ((g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));

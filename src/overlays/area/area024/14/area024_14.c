@@ -274,7 +274,7 @@ MATCH static void Area_DebrisBurst(void) {
 MATCH static void Area_DebrisHideLeader(void) {
     Actor* work;
 
-    work                       = SELF(Actor);
+    work                          = SELF(Actor);
     g_PartyActors[0].header.flags = 0;
     work->header.mode++;
 }

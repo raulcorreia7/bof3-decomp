@@ -540,12 +540,12 @@ MATCH static void func_801F440C(void) {
     SELF(Actor)->tint.steps.delta.r = -0x80;
     SELF(Actor)->tint.steps.delta.g = -0x80;
     SELF(Actor)->tint.steps.delta.b = -0x80;
-    actor                            = SELF(Actor);
-    actor->work[1]                   = 1;
-    actor->vel.x                     = 0;
-    actor->vel.y                     = 0;
-    actor->vel.z                     = 0;
-    actor->gravity                   = -8;
+    actor                           = SELF(Actor);
+    actor->work[1]                  = 1;
+    actor->vel.x                    = 0;
+    actor->vel.y                    = 0;
+    actor->vel.z                    = 0;
+    actor->gravity                  = -8;
     g_ScriptState->cursor -= 2;
 }
 

@@ -54,16 +54,16 @@ MATCH static void func_801F2D7C(void) {
 
     do {
         work              = SELF(Actor);
-        g_AreaSceneMode      = 0;
+        g_AreaSceneMode   = 0;
         work->pos.x.fixed = 0x54;
         work->pos.y.fixed = 0;
         work->pos.z.fixed = 0;
-        D_801F54D0[0]        = 0x7E;
-        D_801F54D0[1]        = 0x14;
-        D_801F54D0[2]        = 1;
-        D_801F54D0[3]        = 0x54;
-        D_801F54D0[4]        = 0x13;
-        D_801F54D0[5]        = 0;
+        D_801F54D0[0]     = 0x7E;
+        D_801F54D0[1]     = 0x14;
+        D_801F54D0[2]     = 1;
+        D_801F54D0[3]     = 0x54;
+        D_801F54D0[4]     = 0x13;
+        D_801F54D0[5]     = 0;
     } while (0);
 }
 

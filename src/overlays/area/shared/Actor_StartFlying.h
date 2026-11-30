@@ -18,7 +18,7 @@ MATCH void Actor_StartFlying(void) {
 
     if (actor->work[3] != 0) {
         COORD_INT(actor->pos.x) -= (s32)(g_FlockVelocity[actor->direction].x << 16) >> 29;
-        value                     = COORD_INT(actor->pos.y) - ((s32)(g_FlockVelocity[actor->direction].y << 16) >> 29);
+        value                   = COORD_INT(actor->pos.y) - ((s32)(g_FlockVelocity[actor->direction].y << 16) >> 29);
         COORD_INT(actor->pos.y) = value;
         if (actor->work[3] == 1) {
             if (actor->vel.x == 0) {
@@ -37,7 +37,7 @@ MATCH void Actor_StartFlying(void) {
 
     actor = SELF(Actor);
     COORD_INT(actor->pos.x) -= (s32)(g_FlockVelocity[actor->direction].x << 16) >> 25;
-    y                         = COORD_INT(actor->pos.y) - ((s32)(g_FlockVelocity[actor->direction].y << 16) >> 25);
+    y                       = COORD_INT(actor->pos.y) - ((s32)(g_FlockVelocity[actor->direction].y << 16) >> 25);
     actor->param.unk_0B     = 0;
     COORD_INT(actor->pos.y) = y;
     SELF(Actor)->header.mode++;
