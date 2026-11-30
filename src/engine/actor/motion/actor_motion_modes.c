@@ -334,7 +334,8 @@ only_update:
     Area_SetXFixed((Actor*)rec);
 }
 
-MATCH s32 func_801A17A0(u8* entry_record) {
+/* func_801A17A0 */
+MATCH s32 Actor_StartMessage(u8* entry_record) {
     u16    flags;
     u8*    entry;
     s32*   list;

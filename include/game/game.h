@@ -287,8 +287,10 @@ extern SceneActorCallback g_SceneObjects[66];
 extern u8                 s_TalkMessageIds[36];
 /* D_801C87FC */
 extern u8                 s_ActorScriptLengths[256];
-extern Callback           D_801C88FC[2];
-extern Callback           D_801C8904[2];
+/* D_801C88FC */
+extern Callback           g_ScriptTintLightenStepRoutines[2];
+/* D_801C8904 */
+extern Callback           g_ScriptTintDarkenStepRoutines[2];
 /* D_801C8938 */
 extern u8                 g_FindZenny[4];
 extern u8                 D_801CA624[232];

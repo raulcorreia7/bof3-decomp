@@ -33,7 +33,7 @@ MATCH u8 Script_OpsRunStage(ScriptState* state, ScriptStream table, u8 value) {
             state->flags |= ACTOR_INTERACTION_FADE_BLACK;
             break;
         case ACTOR_SCRIPT_STAGE_SET_TARGET_POS: {
-            func_801ABF30(buf, SCRIPT_ARG8(table, state, 1), SCRIPT_ARG8(table, state, 2));
+            Area_GetActorSelectorPos(buf, SCRIPT_ARG8(table, state, 1), SCRIPT_ARG8(table, state, 2));
             SELF(Actor)->pos.x.fixed = buf[0];
             SELF(Actor)->pos.y.fixed = buf[1];
             SELF(Actor)->pos.z       = buf[2];
@@ -85,10 +85,10 @@ MATCH u8 Script_OpsRunStage(ScriptState* state, ScriptStream table, u8 value) {
             state->cursor = 0xFFFF;
             break;
         case ACTOR_SCRIPT_STAGE_TINT_DARK:
-            func_801ACBC4();
+            Script_TintDarkenDispatch();
             break;
         case ACTOR_SCRIPT_STAGE_TINT_LIGHT:
-            func_801AC9D0();
+            Script_TintLightenDispatch();
             break;
         case ACTOR_SCRIPT_STAGE_START_XA:
             SND_XAStartStream(SCRIPT_ARG16(table, state, 1), 1);

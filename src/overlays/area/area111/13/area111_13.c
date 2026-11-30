@@ -244,7 +244,7 @@ MATCH void func_801F35F4(void) {
     if (actor_index != 0xFF) {
         slot   = (u8)(g_GameState - g_Game.members + 1);
         cursor = g_ScriptState->cursor;
-        func_801AC768(g_ScriptState, 7, actor_index, slot, 16);
+        Area_SetActorMode(g_ScriptState, 7, actor_index, slot, 16);
         g_ScriptState->cursor  = cursor;
         cell                   = g_PartyActors[actor_index].direction & 7;
         SELF(Actor)->direction = cell;
@@ -326,7 +326,7 @@ MATCH void func_801F39E0(void) {
     }
     cursor = g_ScriptState->cursor;
     party  = (g_GameState - g_Game.members) + 1;
-    func_801AC768(g_ScriptState, 7, selection, party, 0xC);
+    Area_SetActorMode(g_ScriptState, 7, selection, party, 0xC);
     g_ScriptState->cursor              = cursor;
     g_PartyActors[selection].direction = SELF(Actor)->direction & 7;
     g_ScriptState->cursor -= 6;

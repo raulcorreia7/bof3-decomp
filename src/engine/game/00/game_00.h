@@ -580,7 +580,8 @@ void    func_8019FF88(s32 entry_mode, s32 entry_index, s32 entry_flags);
 void    func_801A02E8(void);
 u8      func_801A0348(s16 map_x, s16 map_y);
 void    func_801A0380(s16 x, s16 y, u16 type);
-s32     func_801A17A0(u8* entry_record);
+/* func_801A17A0 */
+s32     Actor_StartMessage(u8* entry_record);
 s32     func_801A1BC0(Actor* record);
 s32     func_801A1C5C(s32 x, s32 y, s32 route, s32 unused);
 s32     func_801A1ED8(s32 x, s32 y, s32 route, s32 unused);
@@ -598,17 +599,27 @@ s8      func_801A8728(s32 entry_x, s32 entry_y);
 bool    func_801A8A98(s32 candidate_x, s32 candidate_y);
 s8      func_801A8B84(s32 handler_x, s32 handler_y);
 void    func_801ABEE0(void);
-VECTOR* func_801ABF30(VECTOR* out, s32 sel, s32 selector_type);
+/* func_801ABF30 */
+VECTOR* Area_GetActorSelectorPos(VECTOR* out, s32 sel, s32 selector_type);
 void    func_801AC0A0(s8 tuning_delta);
-bool    func_801AC33C(s32 ease_in, s32 distance);
-u8      func_801ABD68(s32 pos_x, s32 pos_y, s32 step_count, ScriptState* deltas);
-void    func_801AC768(ScriptState* cursor_state, s32 mode_byte, s32 value_18, s32 value_1C, s32 extra_value);
-void    func_801AC9D0(void);
-void    func_801ACA14(void);
-void    func_801ACAC0(void);
-void    func_801ACBC4(void);
-void    func_801ACC08(void);
-void    func_801ACCD8(void);
+/* func_801AC33C */
+bool    Area_StepActorWalk(s32 ease_in, s32 distance);
+/* func_801ABD68 */
+u8      Area_StartActorWalkTo(s32 pos_x, s32 pos_y, s32 step_count, ScriptState* deltas);
+/* func_801AC768 */
+void    Area_SetActorMode(ScriptState* cursor_state, s32 mode_byte, s32 value_18, s32 value_1C, s32 extra_value);
+/* func_801AC9D0 */
+void    Script_TintLightenDispatch(void);
+/* func_801ACA14 */
+void    Script_TintLightenStart(void);
+/* func_801ACAC0 */
+void    Script_TintLightenStep(void);
+/* func_801ACBC4 */
+void    Script_TintDarkenDispatch(void);
+/* func_801ACC08 */
+void    Script_TintDarkenStart(void);
+/* func_801ACCD8 */
+void    Script_TintDarkenStep(void);
 s8      func_801ADC98(void);
 /* func_801AF270 */
 /* func_801AF494 */

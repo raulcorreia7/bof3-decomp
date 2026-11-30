@@ -1,0 +1,125 @@
+/* The palette fades that actor script stages 0x87 and 0x88 run. */
+#include "engine/game/00/game_00.h"
+
+/* func_801AC9D0 */
+MATCH void Script_TintLightenDispatch(void) {
+    Callback handler = g_ScriptTintLightenStepRoutines[SELF(Actor)->unk_04];
+    handler();
+}
+
+/* func_801ACA14 */
+MATCH void Script_TintLightenStart(void) {
+    Actor* flags_set;
+    Actor* tint;
+    Actor* work;
+
+    g_CurrentActor->unk_93 = GFX_PaletteAllocFade(SELF(Actor), 0U, 0U, 0U, 1);
+    flags_set              = SELF(Actor);
+    flags_set->header.flags |= 0x20;
+    tint                          = SELF(Actor);
+    tint->tint.steps.delta.b      = -0x40;
+    tint->tint.steps.delta.g      = -0x40;
+    tint->tint.steps.delta.r      = -0x40;
+    SELF(Actor)->tint.steps.flags = 1;
+    work                          = SELF(Actor);
+    g_CurrentActor->unk_7E        = (g_CurrentActor->unk_7E - 1);
+    work->unk_04                  = 1;
+}
+
+/* func_801ACAC0 */
+MATCH void Script_TintLightenStep(void) {
+    Actor* work_5D;
+    Actor* work_5E;
+    Actor* work_flags;
+    s8     tint_5D;
+    s8     tint_5E;
+    s8     tint_5F;
+
+    work_5D = SELF(Actor);
+    tint_5D = work_5D->tint.steps.delta.r;
+    if (tint_5D != -0x80) {
+        work_5D->tint.steps.delta.r = (tint_5D - 4);
+    }
+    work_5E = SELF(Actor);
+    tint_5E = work_5E->tint.steps.delta.g;
+    if (tint_5E != -0x80) {
+        work_5E->tint.steps.delta.g = (tint_5E - 4);
+    }
+    tint_5F = SELF(Actor)->tint.steps.delta.b;
+    if (tint_5F != -0x80) {
+        SELF(Actor)->tint.steps.delta.b = (tint_5F - 4);
+    }
+    if ((SELF(Actor)->tint.raw & ~0xFF) == 0x80808000) {
+        GFX_PaletteFreeFade(g_CurrentActor->unk_93);
+        work_flags               = SELF(Actor);
+        work_flags->header.flags = (work_flags->header.flags | 0x40);
+        SELF(Actor)->unk_04      = 0;
+        return;
+    }
+    g_CurrentActor->unk_7E = (g_CurrentActor->unk_7E - 1);
+}
+
+/* func_801ACBC4 */
+MATCH void Script_TintDarkenDispatch(void) {
+    Callback handler = g_ScriptTintDarkenStepRoutines[SELF(Actor)->unk_04];
+    handler();
+}
+
+/* func_801ACC08 */
+MATCH void Script_TintDarkenStart(void) {
+    Actor* flags_set;
+    Actor* flags_clear;
+    Actor* tint;
+
+    g_CurrentActor->unk_93 = GFX_PaletteAllocFade(SELF(Actor), 0U, 0U, 0U, 1);
+    flags_set              = SELF(Actor);
+    flags_set->header.flags |= 0x20;
+    flags_clear = SELF(Actor);
+    flags_clear->header.flags &= 0xBF;
+    SELF(Actor)->tint.steps.flags = 1;
+    tint                          = SELF(Actor);
+    tint->tint.steps.delta.b      = -0x80;
+    tint->tint.steps.delta.g      = -0x80;
+    tint->tint.steps.delta.r      = -0x80;
+    SELF(Actor)->unk_04           = 1;
+    g_CurrentActor->unk_7E        = (g_CurrentActor->unk_7E - 1);
+}
+
+/* func_801ACCD8 */
+MATCH void Script_TintDarkenStep(void) {
+    s8     tuneA;
+    s8     tuneB;
+    s8     tuneC;
+    Actor* spad;
+    Actor* spad2;
+    Actor* spad3;
+    Actor* spad4;
+
+    spad  = SELF(Actor);
+    tuneA = spad->tint.steps.delta.r;
+    if (tuneA < -0x40) {
+        spad->tint.steps.delta.r = (tuneA + 4);
+    }
+    spad2 = SELF(Actor);
+    tuneB = spad2->tint.steps.delta.g;
+    if (tuneB < -0x40) {
+        spad2->tint.steps.delta.g = (tuneB + 4);
+    }
+    tuneC = SELF(Actor)->tint.steps.delta.b;
+    if (tuneC < -0x40) {
+        SELF(Actor)->tint.steps.delta.b = (tuneC + 4);
+    }
+    if ((SELF(Actor)->tint.raw & ~0xFF) == 0xC0C0C000) {
+        GFX_PaletteFreeFade(g_CurrentActor->unk_93);
+        spad3                         = SELF(Actor);
+        spad3->header.flags           = (spad3->header.flags & 0xDF);
+        SELF(Actor)->tint.bytes.flags = 0;
+        spad4                         = SELF(Actor);
+        spad4->tint.steps.delta.b     = 0;
+        spad4->tint.steps.delta.g     = 0;
+        spad4->tint.steps.delta.r     = 0;
+        SELF(Actor)->unk_04           = 0;
+        return;
+    }
+    g_CurrentActor->unk_7E = (g_CurrentActor->unk_7E - 1);
+}

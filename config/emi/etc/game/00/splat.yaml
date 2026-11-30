@@ -277,6 +277,7 @@ segments:
       - [0x16224, c, engine/actor/ops/Script_OpsRunFace]
       - [0x163A8, c, engine/area/map/area_move_route]
       - [0x170F0, c, engine/actor/script/script_labels]
+      - [0x171D0, c, engine/actor/script/script_tint]
       - [0x17610, c, engine/area/action/area_action_steps]
       - [0x1772C, c, engine/area/action/AreaAction_RollStep]
       - [0x178EC, c, engine/area/action/area_action_steps_2]
