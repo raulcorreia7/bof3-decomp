@@ -7,6 +7,7 @@ jtbl_801F6D3C = { addr = 0x801F6D3C, type = "Callback", source = "The switch tab
 jtbl_801F6DA4 = { addr = 0x801F6DA4, type = "Callback", source = "The switch table of func_801F9320: the jump targets of its jr dispatch." }
 jtbl_801F6E2C = { addr = 0x801F6E2C, type = "Callback", source = "The switch table of func_801F9834: the jump targets of its jr dispatch." }
 jtbl_801F6F54 = { addr = 0x801F6F54, type = "Callback", source = "The switch table of func_801FA9C8: the jump targets of its jr dispatch." }
+Scene_SelectFrameHandler1 = { addr = 0x801F7014, type = "func", source = "Sets the scene frame handler index D_80146872 to 1." }
 Scene_ModeEnterArea = { addr = 0x801F7028, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_SpawnActor = { addr = 0x801F7A18, type = "func", source = "Claims a free actor slot and seeds its type, camera angles, scene step and layer; returns whether a slot was free; one role shared by scena14 and scena15." }
 Scene_ModeRun = { addr = 0x801F7B5C, type = "func", source = "Scenario mode 2: runs the routine of the current scenario progress step." }

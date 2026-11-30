@@ -25,8 +25,8 @@ static bool Fishing_FishStacksFull(void);
 static void Fishing_DrawDimScreen(void);
 static void Fishing_DrawPromptBox(s32 x, s32 y);
 static void Fishing_DrawCautionBox(s32 x, s32 y);
-static void func_801DDEEC(void);
-static void func_801DE018(void);
+static void Fishing_UpdateDownFlash(void);
+static void Fishing_StepLabelSlots(void);
 static void Fishing_ReelPlaySE(void);
 static void Fishing_DrawNewRecord(void);
 static s32  Fishing_EndOnButton(u16 request);
@@ -43,7 +43,8 @@ MATCH void Area_DoNothing(void) {
 
 /* Dispatches the AREA030 scratchpad work byte 0x01 through the
  * overlay's handler table. */
-MATCH void func_801D0C98(void) {
+/* func_801D0C98 */
+MATCH void Fishing_RunHudStep(void) {
     g_FishingHudStepHandlers[SELF(FishingState)->handler_index]();
 }
 
@@ -139,7 +140,8 @@ MATCH void Fishing_RunSubStep(void) {
  * are cleared. It then publishes the palette serial and either selects the
  * late stage (g_AreaTargetCellY >= 0x39) or seeds the panel bytes before stepping the
  * scratchpad state byte 0x03. */
-MATCH void func_801D0F5C(void) {
+/* func_801D0F5C */
+MATCH void Fishing_LoadAreaClut(void) {
     u8* selected;
     u8* dest;
     u32 palette;
@@ -231,14 +233,15 @@ MATCH void Fishing_CopyPlayerAnim(void) {
 /* Dispatches the AREA030 scratchpad mode byte through the overlay's
  * jump table. */
 /* func_801D12C8 */
-MATCH void Fishing_RunSubStep_801D12C8(void) {
-    D_801E1D00[SELF(FishingState)->sub_index]();
+MATCH void Fishing_RunHudInitStep(void) {
+    g_FishingHudInitStepHandlers[SELF(FishingState)->sub_index]();
 }
 
 /* Fills area palette entries 1-30 from the selected CLUT block,
  * marks them opaque, resets palette state, initializes scratchpad values,
  * and advances the work state before calling func_8014D4E0. */
-MATCH void func_801D130C(void) {
+/* func_801D130C */
+MATCH void Fishing_InitHudClut(void) {
     s32           i;
     u8*           selected;
     u16*          dest;
@@ -302,7 +305,8 @@ MATCH void Fishing_HudTintDarken(void) {
 /* Selects the AREA030 scratch mode bytes from the world state:
  * mode 1 clears the flag, otherwise a low world halfword sets it; either
  * way the follow byte is cleared. */
-MATCH void func_801D1538(void) {
+/* func_801D1538 */
+MATCH void Fishing_SelectHudMode(void) {
     FishingState* spike;
 
     if (D_80145E92[0] == 1) {
@@ -328,7 +332,7 @@ MATCH void func_801D1538(void) {
  * when the count has reached 50 in graphics mode 4. */
 /* func_801D159C */
 MATCH static void Fishing_DrawHUD(s16 panel_x, s16 panel_y) {
-    s8 value;
+    s8 remaining;
 
     Fishing_SetDrawMode(5, 3);
     Fishing_DrawSprite(13, 3, (panel_x + 24), (panel_y + 8));
@@ -337,16 +341,16 @@ MATCH static void Fishing_DrawHUD(s16 panel_x, s16 panel_y) {
     Fishing_DrawSprite(15, 3, (panel_x + 256), panel_y);
 
     if (g_SpawnedActors[0].header.mode == 0) {
-        value = 0;
+        remaining = 0;
     } else {
         /* FAKE: retail reads the low byte of the y integer half (lbu). */
-        value = 62 - *(u8*)&COORD_INT(g_SpawnedActors[0].pos.y);
+        remaining = 62 - *(u8*)&COORD_INT(g_SpawnedActors[0].pos.y);
     }
 
-    CLAMP_MIN(value, 0);
-    TEXT_Format(g_UITextFormatBuffer, D_801D0C04, value);
+    CLAMP_MIN(remaining, 0);
+    TEXT_Format(g_UITextFormatBuffer, D_801D0C04, remaining);
 
-    if (value >= 0x32 && D_80145E92[0] == 0x4 && (g_FrameCount & 4) != 0) {
+    if (remaining >= 0x32 && D_80145E92[0] == 0x4 && (g_FrameCount & 4) != 0) {
         UI_TextDrawAscii((panel_x + 240), (panel_y + 26), UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);
     } else {
         UI_TextDrawAscii((panel_x + 240), (panel_y + 26), UI_TEXT_NORMAL, g_UITextFormatBuffer);
@@ -471,14 +475,14 @@ MATCH static void Fishing_CastGaugeRun(void) {
 /* func_801D1B54 */
 MATCH void Fishing_CastGaugeInit(void) {
     FishingState* record;
-    u8            value;
+    u8            cast_speed;
 
     record                = SELF(FishingState);
-    value                 = g_FishingRodRow->cast_power_speed;
+    cast_speed            = g_FishingRodRow->cast_power_speed;
     record->pos_x         = 0;
     record->cursor_10     = 0;
     record->unk_1C        = 0;
-    record->step_delta    = value;
+    record->step_delta    = cast_speed;
     record->handler_index = (record->handler_index + 1);
 }
 
@@ -645,7 +649,7 @@ MATCH static void Fishing_LureRun(void) {
 MATCH void Fishing_LureCast(void) {
     FishingState* work;
     s32           distance;
-    s32           value;
+    s32           cursor_y;
     s32           index;
 
     work                                = SELF(FishingState);
@@ -659,14 +663,14 @@ MATCH void Fishing_LureCast(void) {
     if (SELF(FishingState)->cue_index >= 4) {
         SELF(FishingState)->cue_index = 3;
     }
-    value                         = SELF(FishingState)->y_38.pos_y - (SELF(FishingState)->cursor_10 << 15);
-    SELF(FishingState)->cursor_10 = value;
-    if (value >= FISHING_CAMERA_Y_MAX) {
+    cursor_y                      = SELF(FishingState)->y_38.pos_y - (SELF(FishingState)->cursor_10 << 15);
+    SELF(FishingState)->cursor_10 = cursor_y;
+    if (cursor_y >= FISHING_CAMERA_Y_MAX) {
         g_AreaScrollTargetCoordY.fixed = FISHING_CAMERA_Y_MAX;
-    } else if (value < FISHING_CAMERA_Y_MIN) {
+    } else if (cursor_y < FISHING_CAMERA_Y_MIN) {
         g_AreaScrollTargetCoordY.fixed = FISHING_CAMERA_Y_MIN;
     } else {
-        g_AreaScrollTargetCoordY.fixed = value;
+        g_AreaScrollTargetCoordY.fixed = cursor_y;
     }
 
     g_AreaCameraSpeed                = 0;
@@ -1634,7 +1638,8 @@ MATCH static void Fishing_CatchPageRun(void) {
 /* Resets the AREA030 scratchpad record for the next state: clears the
  * state, clip, and draw fields, primes the colour step and depth slots, marks
  * the record busy and advances the state byte. */
-MATCH void func_801D42E4(void) {
+/* func_801D42E4 */
+MATCH void Fishing_InitCursor(void) {
     FishingState* work;
     FishingState* advanced;
 
@@ -1663,7 +1668,8 @@ MATCH void func_801D42E4(void) {
  * when bit 0 of unk_07 is set. It then draws the panel frame and rows at the
  * row offset, the selection mask (1 << unk_06) appearing only in mode 0x0B
  * once D_80145E93 is at least 3. */
-MATCH void func_801D4378(void) {
+/* func_801D4378 */
+MATCH void Fishing_StepPanelBack(void) {
     s32 mask;
 
     SELF(FishingState)->timer--;
@@ -2128,7 +2134,8 @@ MATCH void func_801D5574(void) {
 
 /* When the gate pair is clear, dispatches the scratch record byte
  * at +2 through the overlay's jump table; otherwise resets the work area. */
-MATCH void func_801D56F4(void) {
+/* func_801D56F4 */
+MATCH void Fishing_RunSubStepByMode(void) {
     FishingState* record;
 
     if ((g_SpawnedActors[6].unk_08 != 0) || (g_SpawnedActors[6].header.mode != 0xE)) {
@@ -2136,7 +2143,7 @@ MATCH void func_801D56F4(void) {
         return;
     }
     record = SELF(FishingState);
-    D_801E1FBC[record->mode_index]();
+    g_FishingModeStepHandlers[record->mode_index]();
 }
 
 /* Dispatches the AREA030 scratchpad state byte through the overlay's
@@ -2267,7 +2274,8 @@ MATCH void func_801D5A48(void) {
 /* Declared file-locally: this module's shared header omits the callee; its
  * real signature (sibling modules' area030_04.h) is u8 Script_AnimStepLoop(void). */
 
-MATCH void func_801D5B48(void) {
+/* func_801D5B48 */
+MATCH void Fishing_StepAnimationAndDraw(void) {
     Script_AnimStepLoop();
     Area_AddActor();
 }
@@ -2358,7 +2366,8 @@ MATCH void func_801D5C8C(void) {
 
 /* Advances the area-030 scrolling banner: steps the 3-byte frame table, bounces the strip between its ends,
  * and draws the three letter rows plus the page counter. */
-MATCH void func_801D5D88(void) {
+/* func_801D5D88 */
+MATCH void Fishing_ScrollBanner(void) {
     s32           offset;
     s32           scroll;
     s32           previous;
@@ -2459,7 +2468,8 @@ MATCH void func_801D6044(void) {
 
 /* Advances the area-030 title banner: walks the 3-byte frame table, queues the shop record when the frame
  * asks for it, clamps the scroll frame, and draws the banner panels. */
-MATCH void func_801D6128(void) {
+/* func_801D6128 */
+MATCH void Fishing_ScrollTitleBanner(void) {
     s8            delta;
     s32           prev;
     s32           last;
@@ -2563,7 +2573,8 @@ MATCH void func_801D6414(void) {
 
 /* Ticks down the work counter at scratch+9 and dispatches on the
  * new value. */
-MATCH void func_801D64E8(void) {
+/* func_801D64E8 */
+MATCH void Fishing_BlinkUntilTimeout(void) {
     u8 count;
 
     SELF(Actor)->timer -= 1;
@@ -2763,7 +2774,8 @@ MATCH void func_801D6A2C(void) {
 
 /* Refreshes the AREA030 HUD panel state, clamps the two tracked x
  * positions into their visible ranges, then routes the two marker helpers. */
-MATCH static void func_801D6B28(s8 panel_type) {
+/* func_801D6B28 */
+MATCH static void Fishing_ClampHudMarkers(s8 panel_type) {
     s32 left_x;
     s32 right_x;
 
@@ -2836,7 +2848,7 @@ MATCH void func_801D6CB0(void) {
         FAKE_BARRIER();
         direction = 0;
     }
-    func_801D6B28(direction);
+    Fishing_ClampHudMarkers(direction);
     Fishing_DrawReelCursor(0xCE, 0x5C, 0x20, 0, 1, 0);
     Fishing_DrawFishArrow(227, 105, 0, 1);
 }
@@ -2906,7 +2918,7 @@ MATCH void func_801D6F34(void) {
         FAKE_BARRIER();
         direction = 0;
     }
-    func_801D6B28(direction);
+    Fishing_ClampHudMarkers(direction);
     if (!(g_FrameCount & 0xF)) {
         if (D_801E20CC[SELF(FishingState)->step_index - 1].delta_y > 0) {
             SELF(FishingState)->saved_index = SELF(FishingState)->saved_index + 1;
@@ -4264,8 +4276,8 @@ MATCH void Fishing_WaitInput(void) {
         }
         COORD_INT(actor->pos.z) = Area_HeightSample(actor->pos.x.fixed, actor->pos.y.fixed);
     }
-    func_801DDEEC();
-    func_801DE018();
+    Fishing_UpdateDownFlash();
+    Fishing_StepLabelSlots();
     D_801E31FC = D_801E31F8;
     if (actor->link == 0) {
         if (g_PadStates[0].held & PADLleft) {
@@ -4412,7 +4424,8 @@ MATCH static void Fishing_ReelSetSpeed(void) {
 
 /* Clears the AREA030 slot's timer word when the current sub-state's
  * mask bit is set in the world state word, and fills it otherwise. */
-MATCH static void func_801DB0AC(void) {
+/* func_801DB0AC */
+MATCH static void Fishing_FlashHookedFish(void) {
     if ((g_FrameCount & (3 >> g_FishingRodRow->reel_cursor_size)) == 0) {
         D_801468A4[g_FishingHookedFish].state = -1;
     } else {
@@ -4477,7 +4490,7 @@ MATCH void Fishing_HookedReel(void) {
             goto counted_again;
         }
         if (g_PadStates[0].held & PADRdown) {
-            func_801DB0AC();
+            Fishing_FlashHookedFish();
             Fishing_ReelSetSpeed();
             Script_AnimStepLoop();
         counted_again:
@@ -4496,7 +4509,7 @@ MATCH void Fishing_HookedReel(void) {
         if (g_PadStates[0].pressed & PADRdown) {
             D_801468A4[g_FishingHookedFish].state = (s8)(D_801468A4[g_FishingHookedFish].state - (g_FishingRodRow->reel_cursor_size + 2));
         } else {
-            func_801DB0AC();
+            Fishing_FlashHookedFish();
         }
         D_801E31F8 = 1;
         D_8014421C = g_FishingRodRow->cursor_return_speed;
@@ -4904,13 +4917,13 @@ MATCH void Fishing_CatchSlideOut(void) {
 
 /* Reads the byte at offset 0x03 of the scratchpad work object
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
- * handler stored at that index in the D_801E22A4 dispatch table. */
+ * handler stored at that index in the g_FishingFailStepHandlers dispatch table. */
 
-/* Fishing_RunSubStep_801DC474 */
-/* Fishing_RunSubStep_801DC474 */
+/* Fishing_RunFailStep */
+/* Fishing_RunFailStep */
 /* func_801DC474 */
-MATCH void Fishing_RunSubStep_801DC474(void) {
-    Callback handler = D_801E22A4[SELF(Actor)->work[0]];
+MATCH void Fishing_RunFailStep(void) {
+    Callback handler = g_FishingFailStepHandlers[SELF(Actor)->work[0]];
     handler();
 }
 
@@ -4995,7 +5008,8 @@ MATCH void Fishing_RunSubStep_801DC708(void) {
 /* Initializes the AREA030 field when the gate halfword is clear:
  * sets the two world scale words, resets the object records, arms the field
  * effect, and starts the matching field cue. */
-MATCH void func_801DC74C(void) {
+/* func_801DC74C */
+MATCH void Fishing_EntryStart(void) {
     if (WINDOW_EFFECT_IDLE()) {
         SYS_ThreadWait(1);
         g_AreaCamera.scroll_x.fixed = TO_COORD(15);
@@ -5014,7 +5028,8 @@ MATCH void func_801DC74C(void) {
 
 /* When halfword `g_UIWindowEffectBusy` is clear, initializes the scratchpad
  * work object: byte 0x02 = 1, byte 0x03 = 0, byte 0x04 = 0. */
-MATCH void func_801DC7EC(void) {
+/* func_801DC7EC */
+MATCH void Fishing_EntryEnd(void) {
     if (WINDOW_EFFECT_IDLE()) {
         SELF(FishingState)->mode_index = 1;
         SELF(FishingState)->sub_index  = 0;
@@ -5542,7 +5557,8 @@ MATCH void func_801DD9A0(void) {
 
 /* When flag `g_AreaCameraMoving` is clear, increments counter `D_8014403D`
  * and arms the scratchpad work object: byte 0x02 = 1, byte 0x03 = 0. */
-MATCH void func_801DDB74(void) {
+/* func_801DDB74 */
+MATCH void Fishing_ResumeWhenCameraStops(void) {
     u8* counter;
 
     if (g_AreaCameraMoving == 0) {
@@ -5555,20 +5571,21 @@ MATCH void func_801DDB74(void) {
 
 /* Reads the byte at offset 0x03 of the scratchpad work object
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
- * handler stored at that index in the D_801E2304 dispatch table. */
-/* Fishing_RunSubStep_801DDBC8 */
-/* Fishing_RunSubStep_801DDBC8 */
+ * handler stored at that index in the g_FishingExitStepHandlers dispatch table. */
+/* Fishing_RunExitStep */
+/* Fishing_RunExitStep */
 /* func_801DDBC8 */
-MATCH void Fishing_RunSubStep_801DDBC8(void) {
+MATCH void Fishing_RunExitStep(void) {
     Callback handler;
 
-    handler = D_801E2304[SELF(Actor)->work[0]];
+    handler = g_FishingExitStepHandlers[SELF(Actor)->work[0]];
     handler();
 }
 
 /* When flag `D_80144125` is clear, calls `UI_ModeSet` with 0 and
  * increments byte 0x03 of the scratchpad work object. */
-MATCH void func_801DDC0C(void) {
+/* func_801DDC0C */
+MATCH void Fishing_StartFadeOut(void) {
     if (g_SpawnedActors[3].header.mode == 0) {
         UI_ModeSet(UI_MODE_FADE_OUT);
         SELF(Actor)->work[0] += 1;
@@ -5578,7 +5595,8 @@ MATCH void func_801DDC0C(void) {
 /* When the state halfword is clear, clears the four companion
  * overlay flags and the mode byte, arms the state halfword with 3, then
  * advances byte 0x03 of the scratchpad work object. */
-MATCH void func_801DDC54(void) {
+/* func_801DDC54 */
+MATCH void Fishing_ExitToEntry(void) {
     FishingState* spad;
 
     if (WINDOW_EFFECT_IDLE()) {
@@ -5596,7 +5614,8 @@ MATCH void func_801DDC54(void) {
 /* Dispatches local-mode 1 update, writes 31 to the AREA030
  * flag at `0x8014832E`, then increments byte `3` of the buffer referenced by
  * the scratch-pad pointer cell at `0x1F800044`. */
-MATCH void func_801DDCB8(void) {
+/* func_801DDCB8 */
+MATCH void Fishing_FadeInScene(void) {
     UI_ModeSet(UI_MODE_FADE_IN);
     g_AreaDrawFlags      = AREA_DRAW_SORTED_RECORDS | 0x2 | AREA_DRAW_CELL_LAYERS | AREA_DRAW_APPEND_ACTOR_PRIMITIVES | AREA_DRAW_APPEND_AREA_PRIMITIVES;
     SELF(Actor)->work[0] = (SELF(Actor)->work[0] + 1u);
@@ -5604,7 +5623,8 @@ MATCH void func_801DDCB8(void) {
 
 /* When halfword `g_UIWindowEffectBusy` is clear, increments byte `D_8014403D`
  * and arms the scratchpad work object: byte 0x02 = 1, byte 0x03 = 0. */
-MATCH void func_801DDCF8(void) {
+/* func_801DDCF8 */
+MATCH void Fishing_ResumeWhenWindowIdle(void) {
     u8* counter;
 
     if (WINDOW_EFFECT_IDLE()) {
@@ -5686,7 +5706,8 @@ MATCH void Fishing_BannerRequest(s8 request) {
 /* Holds the AREA030 fade flag: a pad-1 input bit forces the flag on
  * and refills the fade counter, otherwise a pad-2 bit drains the counter and
  * keeps the flag on until it reaches zero. */
-MATCH static void func_801DDEEC(void) {
+/* func_801DDEEC */
+MATCH static void Fishing_UpdateDownFlash(void) {
     FishingState* record;
 
     if (g_PadStates[0].pressed & PADLdown) {
@@ -5723,7 +5744,8 @@ MATCH static s32 Fishing_EndOnButton(u16 request) {
 /* Snapshots flag byte `D_801E31F0` into `D_801E31F4`, then sets
  * `D_801E31F0` from mask 0xE040 on halfword `g_PadStates[0].pressed`: 1 when any masked
  * bit is set, 0 otherwise. */
-MATCH static void func_801DDFD4(void) {
+/* func_801DDFD4 */
+MATCH static void Fishing_UpdateButtonFlag(void) {
     D_801E31F4 = D_801E31F0;
     if ((g_PadStates[0].pressed & (PADRdown | PADLright | PADLdown | PADLleft)) != 0) {
         D_801E31F0 = 1;
@@ -5745,7 +5767,8 @@ MATCH static void func_801DDFD4(void) {
  * 0x801E31E4 (four slots each, one byte per slot); the slot table at 0x801E28F4
  * has 8-byte entries whose leading word points at the row's byte string, and
  * the signed growth byte shared with that stride lives at 0x801E28F8. */
-MATCH static void func_801DE018(void) {
+/* func_801DE018 */
+MATCH static void Fishing_StepLabelSlots(void) {
     s32 i;
     s32 mode;
     u8  v;
@@ -5754,7 +5777,7 @@ MATCH static void func_801DE018(void) {
     s8  limit;
     s8  span;
 
-    func_801DDFD4();
+    Fishing_UpdateButtonFlag();
     for (i = 0; i < 4; i++) {
         v    = D_801E31E0[i];
         m    = (*(u8*)(*(u8**)(D_801E28F4 + i * 8) + v) & 0x7F);
@@ -6185,7 +6208,7 @@ NON_MATCHING void func_801DECDC(void) {
             SELF(FishingState)->state_2A = D_801E2330[SELF(FishingState)->counter_08][1];
             Script_Request(D_801E2330[SELF(FishingState)->counter_08][0]);
 
-            if ((func_801E0770() & BYTE_MASK) && (D_801E2AD4[SELF(FishingState)->cue_index][0] > (rand() & 0xF) || (g_FishingLureRow->unk_0E & 0x80)) &&
+            if ((Fishing_CheckAnchorSettle() & BYTE_MASK) && (D_801E2AD4[SELF(FishingState)->cue_index][0] > (rand() & 0xF) || (g_FishingLureRow->unk_0E & 0x80)) &&
                 (s8)D_801E2ACC[SELF(FishingState)->cue_index][lure = g_FishingLureRow->unk_0E & 0xF] != 9) {
                 g_FishingHookedFish              = SELF(Actor)->work[2];
                 D_80145E92[0]                    = 4;
@@ -6499,14 +6522,14 @@ MATCH void Fishing_FishFight(void) {
 
 /* Reads the byte at offset 0x02 of the scratchpad work object
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
- * handler stored at that index in the D_801E2340 dispatch table. */
-/* Fishing_RunStep */
-/* Fishing_RunStep */
+ * handler stored at that index in the g_FishingCellSnapStepHandlers dispatch table. */
+/* Fishing_RunCellSnapStep */
+/* Fishing_RunCellSnapStep */
 /* func_801DFFA8 */
-MATCH void Fishing_RunStep(void) {
+MATCH void Fishing_RunCellSnapStep(void) {
     Callback handler;
 
-    handler = D_801E2340[SELF(Actor)->header.step];
+    handler = g_FishingCellSnapStepHandlers[SELF(Actor)->header.step];
     handler();
 }
 
@@ -6514,7 +6537,8 @@ MATCH void Fishing_RunStep(void) {
  * words at 0x34 and 0x38: each becomes (word & 0xFFFF8000) - word, i.e. the
  * negated low 15 bits, shifted right 3. Also marks byte 0x09 as 8 and bumps
  * the work-object step byte 0x02. */
-MATCH void func_801DFFEC(void) {
+/* func_801DFFEC */
+MATCH void Fishing_StartCellSnap(void) {
     u32* record;
     u32  x;
     u32  y;
@@ -6532,7 +6556,8 @@ MATCH void func_801DFFEC(void) {
  * position words and counts down the timer byte; when the timer reaches zero it
  * snaps both positions to the sign bit, clears the velocity words and raises the
  * work state. */
-MATCH void func_801E0044(void) {
+/* func_801E0044 */
+MATCH void Fishing_StepCellSnap(void) {
     FishingState* work;
     FishingState* checked;
     u8            timer;
@@ -6566,20 +6591,21 @@ MATCH void func_801E0044(void) {
 
 /* Reads the byte at offset 0x02 of the scratchpad work object
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
- * handler stored at that index in the D_801E2348 dispatch table. */
-/* Fishing_RunStep_801E00E0 */
-/* Fishing_RunStep_801E00E0 */
+ * handler stored at that index in the g_FishingCueStepHandlers dispatch table. */
+/* Fishing_RunCueStep */
+/* Fishing_RunCueStep */
 /* func_801E00E0 */
-MATCH void Fishing_RunStep_801E00E0(void) {
+MATCH void Fishing_RunCueStep(void) {
     Callback handler;
 
-    handler = D_801E2348[SELF(Actor)->header.step];
+    handler = g_FishingCueStepHandlers[SELF(Actor)->header.step];
     handler();
 }
 
 /* Resets the AREA030 panel scratch state and queues the cue selected
  * by the current sub-state table entry. */
-MATCH void func_801E0124(void) {
+/* func_801E0124 */
+MATCH void Fishing_StartCueScene(void) {
     FishingState* record;
 
     SELF(FishingState)->bounce.unk_3C = 0;
@@ -6602,7 +6628,8 @@ MATCH void func_801E0124(void) {
 /* Advances the scratchpad step byte when the work object's 0x58
  * halfword equals the table entry selected by its byte 6; otherwise runs the
  * shared world update. */
-MATCH void func_801E01DC(void) {
+/* func_801E01DC */
+MATCH void Fishing_WaitCueFlags(void) {
     FishingState* record;
 
     record = SELF(FishingState);
@@ -6814,7 +6841,8 @@ MATCH static bool Fishing_LureInRange(void) {
  * an exhausted sprite bank, no pending flag and area state 3, then the
  * scratchpad probe record within 0x7FFF of the anchor on x and y and within
  * 0x400 on z. */
-MATCH static s32 func_801E0770(void) {
+/* func_801E0770 */
+MATCH static s32 Fishing_CheckAnchorSettle(void) {
     FishingState* work;
     s32           d;
     s32           dz;

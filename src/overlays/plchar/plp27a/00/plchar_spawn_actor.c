@@ -8,7 +8,8 @@
 
 #include "overlays/plchar/shared/PlChar_CheckFacingCell.h"
 
-MATCH static void func_801CF858(void) {
+/* func_801CF858 */
+MATCH static void PlChar_ClearFieldMode(void) {
     g_Game.current->u.field.mode.value = 0;
 }
 

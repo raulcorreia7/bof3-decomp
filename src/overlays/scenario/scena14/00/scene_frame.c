@@ -10,7 +10,8 @@ MATCH static void func_801F6FE0(void) {
     SYS_DISPATCH_INDEX(D_801FC418, index);
 }
 
-MATCH static void func_801F7014(void) {
+/* func_801F7014 */
+MATCH static void Scene_SelectFrameHandler1(void) {
     D_80146872 = 1;
 }
 

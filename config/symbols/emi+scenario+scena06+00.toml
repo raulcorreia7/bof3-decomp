@@ -55,6 +55,7 @@ Scene_BeydBattlesPart3Begin = { addr = 0x801FD11C, type = "func", source = "trig
 Scene_Battle28Part1BeginAtStep10 = { addr = 0x801FD170, type = "func", source = "trigger that sets the scene mode to 14 at step 10" }
 Scene_RhapalaCheckpointPart1Begin = { addr = 0x801FD1C8, type = "func", source = "trigger that sets the scene mode to 16 at step 0" }
 Scene_RhapalaCheckpointPart1BeginAtStep20 = { addr = 0x801FD234, type = "func", source = "trigger that sets the scene mode to 16 at step 20" }
+Scene_CheckNever = { addr = 0x801FD294, type = "func", source = "Returns 0; a placeholder verdict in the scene tables." }
 Scene_Scenario6TestStepTrigger = { addr = 0x801FD800, type = "func", source = "Scenario 6's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_Scenario6TestCellTrigger = { addr = 0x801FDD14, type = "func", source = "Scenario 6's hook that tests the party cell against the scenario cell triggers; the port's routine at the same address is the scenario's CellHook slot." }
 Scene_ModeIdle_801FDE2C = { addr = 0x801FDE2C, type = "func", source = "An empty routine; its callers dispatch to it through a table." }

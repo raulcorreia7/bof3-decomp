@@ -176,7 +176,8 @@ MATCH static void Scene_RhapalaCheckpointPart1BeginAtStep20(void) {
     g_ScenarioState.state_04 = 0x10;
 }
 
-MATCH static s32 func_801FD294(void) {
+/* func_801FD294 */
+MATCH static s32 Scene_CheckNever(void) {
     return 0;
 }
 

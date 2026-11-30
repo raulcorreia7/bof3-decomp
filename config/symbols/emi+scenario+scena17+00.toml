@@ -1,16 +1,25 @@
 ["emi/scenario/scena17/00"]
 g_SceneOverlayHeader = { addr = 0x801F6C00, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
 g_CreditsText = { addr = 0x801F6C04, source = "Start of the scena17 strings: the staff credits text lines that begin with Presented by." }
+Scene_EndingRunStart = { addr = 0x801F771C, type = "func", source = "Dispatches the ending start handlers by index." }
 Scene_EnterSaveArea = { addr = 0x801F7750, type = "func", source = "resets the palette, enables area drawing and requests the end-game save area, then advances the scene mode" }
+Scene_EndingSaveSnapshot = { addr = 0x801F77B4, type = "func", source = "Draws the end-game save area and copies the frame to VRAM x 0x2C0." }
+Scene_EndingRunStage = { addr = 0x801F789C, type = "func", source = "Dispatches D_801F9748 by the stage byte D_80146873." }
 Scene_ModeIdle_801F78D8 = { addr = 0x801F78D8, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Scene_EndingRunPartOne = { addr = 0x801F78E0, type = "func", source = "Dispatches D_801F9758 by the scenario state and draws the top bar." }
+Scene_EndingWaitThenPlayBgm = { addr = 0x801F7A08, type = "func", source = "Counts the step timer down and starts BGM 0x96 at zero." }
+Scene_EndingRunPartTwo = { addr = 0x801F8088, type = "func", source = "Dispatches D_801F9798 by the scenario state and draws the top bar." }
 Scene_StartEndingXA = { addr = 0x801F80CC, type = "func", source = "starts XA stream 8, resets the stream counters and advances the scene step" }
 Scene_WaitEndingXA = { addr = 0x801F8110, type = "func", source = "waits for the ending XA stream and scene ready state, then starts the long fade out and advances the scene step" }
 Scene_EndingRollRun = { addr = 0x801F8170, type = "func", source = "advances the stage when the thread is idle, else calls Scene_UpdateEndingRoll" }
 Scene_ModeRun = { addr = 0x801F81BC, type = "func", source = "dispatches the state_04 table" }
+Scene_EndingStopBgm = { addr = 0x801F8710, type = "func", source = "Stops the current BGM sequence once the system thread is idle." }
 Scene_EndingStartFrontend = { addr = 0x801F87D0, type = "func", source = "when no message is pending, advances the state or replaces the thread with SYS_StartFrontend" }
 Scene_EndingOpenSaveMenu = { addr = 0x801F8844, type = "func", source = "clears the stage and state and replaces the thread with Scene_RunSaveMenu" }
 Scene_DispatchActor = { addr = 0x801F887C, type = "func", source = "dispatches a scenario actor to its callback handler" }
+Scene_CheckNever = { addr = 0x801F88BC, type = "func", source = "Returns 0; a placeholder verdict in the scene tables." }
 Scene_Scenario17TestArriveTrigger = { addr = 0x801F88C4, type = "func", source = "member of g_ScenarioNNHandlers (step_test or cell_test), returns 0" }
+Scene_EndingDrawSnapshot = { addr = 0x801F88CC, type = "func", source = "Draws the saved frame at VRAM x 704 as 256 and 64 wide sprites tinted by color." }
 Scene_EndingDrawTopBar = { addr = 0x801F8EF0, type = "func", source = "draws one black TILE primitive 320 wide and 30 high at the screen origin" }
 Scene_DrawEndingRollLine = { addr = 0x801F91F0, type = "func", source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: draws one text line from glyph codes" }
 Scene_UpdateEndingRoll = { addr = 0x801F938C, type = "func", source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: draws 16 lines, scrolls one pixel, true at the end" }
@@ -22,6 +31,10 @@ Scene_Scenario17TestStepTrigger = { addr = 0x801F96CC, type = "func", source = "
 Scene_SetPartyRyuYoungTeepoRei = { addr = 0x801F96D4, type = "func", source = "Streams the EMI family for young Ryu, Teepo and Rei, empties g_Game.party_size and joins the three with Party_MemberJoin." }
 Scene_ModeIdle_801F9720 = { addr = 0x801F9720, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 g_Scenario17Handlers = { addr = 0x801F9728, source = "The ScenarioHandlers record of scenario 17: g_ScenarioHandlers[17] points at it." }
+g_SceneEndingStartHandlers = { addr = 0x801F973C, source = "Indexed by the start dispatcher." }
+g_SceneEndingStageHandlers = { addr = 0x801F9748, source = "Indexed by D_80146873." }
+g_SceneEndingPartOneHandlers = { addr = 0x801F9758, source = "Indexed by the scenario state byte." }
+g_SceneEndingPartTwoHandlers = { addr = 0x801F9798, source = "Indexed by the scenario state byte." }
 g_SceneStateHandlers = { addr = 0x801F97A4, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801F97D8, source = "scenario actor dispatch table" }
 g_EndingGlyphWidth = { addr = 0x801F97DC, source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: advance width per glyph" }

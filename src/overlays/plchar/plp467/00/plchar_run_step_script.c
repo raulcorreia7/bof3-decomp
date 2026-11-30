@@ -4,7 +4,8 @@
 
 #include "overlays/plchar/shared/PlChar_RunStepScript.h"
 
-MATCH static void func_801CE610(void) {
+/* func_801CE610 */
+MATCH static void PlChar_ClearFieldMode(void) {
     g_Game.current->u.field.mode.value = 0;
 }
 

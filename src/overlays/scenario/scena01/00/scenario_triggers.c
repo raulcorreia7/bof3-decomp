@@ -325,7 +325,8 @@ MATCH static void Scene_CedarWoodsHousePart3BeginAtStep15(void) {
     g_ScenarioState.state_04 = 0xB;
 }
 
-MATCH static s32 func_801FDA64(void) {
+/* func_801FDA64 */
+MATCH static s32 Scene_CheckNever(void) {
     return 0;
 }
 

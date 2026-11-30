@@ -6,17 +6,18 @@
 #include "shared/etc.h"
 
 static void Scene_EndingDrawTopBar(void);
-static void func_801F88CC(s32 semi, s32 color);
+static void Scene_EndingDrawSnapshot(s32 semi, s32 color);
 static bool Scene_UpdateEndingRoll(void);
 static void func_801F8B10(s32 scale, s32 shade);
 static void func_801F8FAC(s32 x, s32 y, s32 color, u8 semi_trans);
 static void Scene_RunSaveMenu(void);
 
-MATCH static void func_801F771C(void) {
+/* func_801F771C */
+MATCH static void Scene_EndingRunStart(void) {
     /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
     u32 index;
 
-    SYS_DISPATCH_INDEX(D_801F973C, index);
+    SYS_DISPATCH_INDEX(g_SceneEndingStartHandlers, index);
 }
 
 /* func_801F7750 */
@@ -29,7 +30,8 @@ MATCH static void Scene_EnterSaveArea(void) {
     D_80146872           = 1;
 }
 
-MATCH static void func_801F77B4(void) {
+/* func_801F77B4 */
+MATCH static void Scene_EndingSaveSnapshot(void) {
     RECT rect;
 
     if (g_GameAreaId == AREA_ID_END_GAME_SAVE) {
@@ -51,16 +53,18 @@ MATCH static void func_801F77B4(void) {
     g_ScenarioState.unk_03  = 1;
 }
 
-MATCH static void func_801F789C(void) {
-    SYS_DISPATCH_BYTE(D_801F9748, D_80146873);
+/* func_801F789C */
+MATCH static void Scene_EndingRunStage(void) {
+    SYS_DISPATCH_BYTE(g_SceneEndingStageHandlers, D_80146873);
 }
 
 /* func_801F78D8 */
 MATCH static void Scene_ModeIdle_801F78D8(void) {
 }
 
-MATCH static void func_801F78E0(void) {
-    SYS_DISPATCH_BYTE(D_801F9758, (s8)g_ScenarioState.state_04);
+/* func_801F78E0 */
+MATCH static void Scene_EndingRunPartOne(void) {
+    SYS_DISPATCH_BYTE(g_SceneEndingPartOneHandlers, (s8)g_ScenarioState.state_04);
     Scene_EndingDrawTopBar();
 }
 
@@ -74,7 +78,7 @@ MATCH static void func_801F7924(void) {
         g_AreaSceneMode = 4;
         SND_BGMRequest(0x96);
         UI_ModeSet(UI_MODE_FADE_IN);
-        func_801F88CC(0, 0x80);
+        Scene_EndingDrawSnapshot(0, 0x80);
         step = &g_ScenarioState.state_04;
         *step += 1;
     }
@@ -85,10 +89,11 @@ MATCH static void func_801F79AC(void) {
         g_ScenarioState.step = 0x5A;
         g_ScenarioState.state_04 += 1;
     }
-    func_801F88CC(0, 0x80);
+    Scene_EndingDrawSnapshot(0, 0x80);
 }
 
-MATCH static void func_801F7A08(void) {
+/* func_801F7A08 */
+MATCH static void Scene_EndingWaitThenPlayBgm(void) {
     u8* timer;
 
     timer = &g_ScenarioState.step;
@@ -98,7 +103,7 @@ MATCH static void func_801F7A08(void) {
         *timer = 30;
         g_ScenarioState.state_04 += 1;
     }
-    func_801F88CC(0, 0x80);
+    Scene_EndingDrawSnapshot(0, 0x80);
 }
 
 MATCH void func_801F7A84(void) {
@@ -117,7 +122,7 @@ MATCH void func_801F7A84(void) {
         g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
         g_ScenarioState.state_04 = g_ScenarioState.state_04 + 1;
     }
-    func_801F88CC(0, 0x80);
+    Scene_EndingDrawSnapshot(0, 0x80);
 }
 
 MATCH static void func_801F7B20(void) {
@@ -125,7 +130,7 @@ MATCH static void func_801F7B20(void) {
 
     timer = &g_ScenarioState.step;
     *timer -= 1;
-    func_801F88CC(1, *timer);
+    Scene_EndingDrawSnapshot(1, *timer);
     if (*timer == 0) {
         g_ScenarioState.state_04 += 1;
     }
@@ -282,8 +287,9 @@ MATCH static void func_801F7FF0(void) {
     }
 }
 
-MATCH static void func_801F8088(void) {
-    SYS_DISPATCH_BYTE(D_801F9798, (s8)g_ScenarioState.state_04);
+/* func_801F8088 */
+MATCH static void Scene_EndingRunPartTwo(void) {
+    SYS_DISPATCH_BYTE(g_SceneEndingPartTwoHandlers, (s8)g_ScenarioState.state_04);
     Scene_EndingDrawTopBar();
 }
 
@@ -484,7 +490,8 @@ MATCH static void func_801F8664(void) {
     func_801F8FAC(0xE0, 0xBE, 0x80, 1);
 }
 
-MATCH static void func_801F8710(void) {
+/* func_801F8710 */
+MATCH static void Scene_EndingStopBgm(void) {
     s8* state;
     u8* bgm;
 
@@ -523,7 +530,8 @@ MATCH static void Scene_EndingOpenSaveMenu(void) {
 
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
-MATCH static s32 func_801F88BC(void) {
+/* func_801F88BC */
+MATCH static s32 Scene_CheckNever(void) {
     return 0;
 }
 
@@ -532,8 +540,9 @@ MATCH static s32 Scene_Scenario17TestArriveTrigger(void) {
     return 0;
 }
 
+/* Scene_EndingDrawSnapshot */
 /* func_801F88CC */
-MATCH static void func_801F88CC(s32 semi, s32 color) {
+MATCH static void Scene_EndingDrawSnapshot(s32 semi, s32 color) {
     SPRT* sprite;
     TILE* tile;
     s32   tpage;

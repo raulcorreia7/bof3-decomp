@@ -8,10 +8,14 @@
 void            Shop_DispatchStep(void);
 extern u8       D_80143BB4;
 extern s8       D_80146873;
-extern Callback D_801F973C[];
-extern Callback D_801F9748[];
-extern Callback D_801F9758[];
-extern Callback D_801F9798[];
+/* D_801F973C */
+extern Callback g_SceneEndingStartHandlers[];
+/* D_801F9748 */
+extern Callback g_SceneEndingStageHandlers[];
+/* D_801F9758 */
+extern Callback g_SceneEndingPartOneHandlers[];
+/* D_801F9798 */
+extern Callback g_SceneEndingPartTwoHandlers[];
 
 /* D_801F97D8 */
 /* D_801F9DBC */

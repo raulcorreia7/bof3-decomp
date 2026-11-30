@@ -50,6 +50,7 @@ Scene_RunActorMode_801F95D4 = { addr = 0x801F95D4, type = "func", source = "disp
 Scene_ClearActor = { addr = 0x801F9668, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_RunActorMode_801F986C = { addr = 0x801F986C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_RunActorMode_801F9DBC = { addr = 0x801F9DBC, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_StepAdvanceActorMode = { addr = 0x801F9F2C, type = "func", source = "Calls Scene_AdvanceActorMode." }
 Scene_ClearActor_801F9F6C = { addr = 0x801F9F6C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_RunFrame = { addr = 0x801FA294, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
 Scene_ModeStart = { addr = 0x801FA2D0, type = "func", source = "Scenario mode 0: sets up the first frame and moves the mode byte on to 1." }

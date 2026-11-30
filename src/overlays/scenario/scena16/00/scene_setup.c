@@ -691,7 +691,8 @@ MATCH static void func_801F8358(void* record) {
     D_801F8538.event.events[callback_index](record, g_SceneFlags);
 }
 
-MATCH static s32 func_801F8398(void) {
+/* func_801F8398 */
+MATCH static s32 Scene_CheckNever(void) {
     return 0;
 }
 
@@ -739,7 +740,7 @@ static ScenarioCallbacks D_801F8538 = {{
     func_801F7230,
     func_801F7790,
     func_801F7CC4,
-    (Callback)func_801F8398,
+    (Callback)Scene_CheckNever,
     Scene_ClearParty,
     Scene_ModeIdle_801F8530,
 }};

@@ -4,12 +4,12 @@
 static void Battle_SetGeneCount(void);
 static bool func_800A4FD8(void);
 static bool func_800A5D00(void);
-static u8   func_800A6C2C(void);
-static void func_800A7C14(u8 slot);
-static void func_800A6E14(u8 value);
-static u8   func_800A6D84(void);
-static bool func_800A6CF8(u8 selection_id, u8 column_index);
-static u8   func_800A805C(void);
+static u8   Battle_PickGeneFormRow(void);
+static void Battle_ApplyFormStats(u8 slot);
+static void Battle_RebuildFormAffinities(u8 value);
+static u8   Battle_PickFusionFormation(void);
+static bool Battle_CheckGeneSlotFree(u8 selection_id, u8 column_index);
+static u8   Battle_PickFormation(void);
 static s32  Battle_AppendComboIds(u8 combination, u8 count);
 static bool Battle_HasGene(u8 selection_id);
 
@@ -1130,9 +1130,9 @@ MATCH void func_800A68A4(void) {
     D_800B6F58                                               = 0;
     D_800B6F5C                                               = 0;
     g_Game.members[index].u.turn.action_flags.volatile_value = flags | BATTLER_ACTION_DRAGON_FORM;
-    slot                                                     = func_800A6C2C();
+    slot                                                     = Battle_PickGeneFormRow();
     if (slot != GAME_NONE) {
-        func_800A7C14(slot);
+        Battle_ApplyFormStats(slot);
         D_800B6F58 = slot + 4;
         if ((u8)(slot + 4) == DRAGON_FORM_BERSERK_KAISER) {
             g_Game.members[*battler].u.turn.action_flags.value |= BATTLER_ACTION_DRAGON_FORM_BERSERK;
@@ -1144,7 +1144,7 @@ MATCH void func_800A68A4(void) {
             g_Game.members[*battler].u.turn.action_flags.value |= BATTLER_ACTION_DRAGON_FORM_CONTROLLED;
         }
     } else {
-        func_800A6E14(0xFF);
+        Battle_RebuildFormAffinities(0xFF);
     }
     i = 5;
     for (; i != 0; i--) {
@@ -1166,27 +1166,28 @@ MATCH void func_800A68A4(void) {
 }
 
 /* picks the dragon form row whose three gene slots are all free:
- * func_800A6CF8 reports a slot as free while its gene is the 0xFF wildcard or
+ * Battle_CheckGeneSlotFree reports a slot as free while its gene is the 0xFF wildcard or
  * already one of the party's, and the first row that passes every slot copies
  * D_800B4D4C's companion gene into BATTLE_DRAGON_COMPANION and returns the row.
- * Row 6 asks func_800A6D84 for the battle formation first and returns its
+ * Row 6 asks Battle_PickFusionFormation for the battle formation first and returns its
  * pick when it has one; 0xFF means no row qualified.
  */
-MATCH static u8 func_800A6C2C(void) {
+/* func_800A6C2C */
+MATCH static u8 Battle_PickGeneFormRow(void) {
     u8 row;
     u8 slot;
     u8 pick;
 
     for (row = 0; row < COMBATANT_COUNT; row++) {
         if (row == 6) {
-            pick = func_800A6D84() & BYTE_MASK;
+            pick = Battle_PickFusionFormation() & BYTE_MASK;
             if (pick != 0) {
                 return pick;
             }
             row++;
         }
         for (slot = 0; slot < BATTLE_PARTY_CHARACTERS_COUNT; slot++) {
-            if ((func_800A6CF8(row, slot) & BYTE_MASK) == 0) {
+            if ((Battle_CheckGeneSlotFree(row, slot) & BYTE_MASK) == 0) {
                 break;
             }
         }
@@ -1198,7 +1199,8 @@ MATCH static u8 func_800A6C2C(void) {
     return 0xFF;
 }
 
-MATCH static bool func_800A6CF8(u8 selection_id, u8 column_index) {
+/* func_800A6CF8 */
+MATCH static bool Battle_CheckGeneSlotFree(u8 selection_id, u8 column_index) {
     u8 value;
     u8 count;
     u8 index;
@@ -1220,12 +1222,13 @@ MATCH static bool func_800A6CF8(u8 selection_id, u8 column_index) {
     return 0;
 }
 
-MATCH static u8 func_800A6D84(void) {
+/* func_800A6D84 */
+MATCH static u8 Battle_PickFusionFormation(void) {
     u8 index;
 
     for (index = 0; index < g_Battle.gene_count; index++) {
         if ((g_Battle.genes[index] == GENE_FUSION) && (g_Battle.living_party_count == 3)) {
-            return func_800A805C();
+            return Battle_PickFormation();
         }
     }
     return 0;
@@ -1233,10 +1236,11 @@ MATCH static u8 func_800A6D84(void) {
 
 s8   func_800A7648(s8 index);
 void func_800A7694(s8 affinity_0, s8 affinity_1, s8 affinity_2, s8 affinity_3, s8 affinity_4);
-void func_800A78B8(void);
+void Battle_BuildGeneActionList(void);
 
 /* Rebuilds the dragon-form affinities from the queued genes and rescales the active member's stats. */
-MATCH static void func_800A6E14(u8 value) {
+/* func_800A6E14 */
+MATCH static void Battle_RebuildFormAffinities(u8 value) {
     Character* chr;
     Character* character;
     s16        percent;
@@ -1374,7 +1378,7 @@ MATCH static void func_800A6E14(u8 value) {
         D_800B6F5C = 6;
     }
     func_800A7694(D_800B6F60[0], D_800B6F60[1], D_800B6F60[2], D_800B6F60[3], D_800B6F60[4]);
-    func_800A78B8();
+    Battle_BuildGeneActionList();
 }
 
 MATCH static s8 func_800A7648(s8 index) {
@@ -1504,7 +1508,8 @@ MATCH static void func_800A7694(s8 affinity_0, s8 affinity_1, s8 affinity_2, s8 
 
 /* Builds the active battler's queued action list: copies up to three gene bytes, appends the combo ids
  * enabled by the gene flags, then terminates with 0xD9 and clears the rest. */
-MATCH static void func_800A78B8(void) {
+/* func_800A78B8 */
+MATCH static void Battle_BuildGeneActionList(void) {
     u8* dest;
     u8  count;
     u8  i;
@@ -1598,7 +1603,8 @@ MATCH static s32 Battle_AppendComboIds(u8 combination, u8 count) {
 }
 
 /* Rebuilds the stat display template from a dragon-form row and applies it to the active member's live record. */
-MATCH static void func_800A7C14(u8 slot) {
+/* func_800A7C14 */
+MATCH static void Battle_ApplyFormStats(u8 slot) {
     Character* battler;
     Character* character;
     u8         ability;
@@ -1668,7 +1674,8 @@ MATCH static void func_800A7C14(u8 slot) {
  * non-active party slot, then accepts one of the six directional pairs,
  * retrying once with the pair swapped.
  */
-MATCH static u8 func_800A805C(void) {
+/* func_800A805C */
+MATCH static u8 Battle_PickFormation(void) {
     u8 slots[PARTY_SLOT_COUNT];
     u8 count; /* collected flag count; the swap below reuses its storage */
     u8 slot;

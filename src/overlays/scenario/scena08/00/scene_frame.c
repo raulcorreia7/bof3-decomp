@@ -977,7 +977,8 @@ MATCH static void func_801F9EC4(void) {
     }
 }
 
-MATCH static void func_801F9F2C(void) {
+/* func_801F9F2C */
+MATCH static void Scene_StepAdvanceActorMode(void) {
     Scene_AdvanceActorMode();
 }
 

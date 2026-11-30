@@ -719,7 +719,8 @@ MATCH static void Scene_Mode27BeginAtStep5(void) {
     g_ScenarioState.state_04 = 0x1B;
 }
 
-MATCH static s32 func_801FD6F4(void) {
+/* func_801FD6F4 */
+MATCH static s32 Scene_CheckNever(void) {
     return 0;
 }
 

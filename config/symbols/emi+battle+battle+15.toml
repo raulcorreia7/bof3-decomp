@@ -272,7 +272,14 @@ Battle_GeneEditConfirmPrompt = { addr = 0x800A632C, type = "func", source = "tog
 Battle_GeneEditCopyRow = { addr = 0x800A6488, type = "func", source = "copies the picked left row into the right list slot" }
 Battle_GeneEditLeftListPick = { addr = 0x800A65BC, type = "func", source = "picks a left list row with message 0x60" }
 Battle_GeneEditClose = { addr = 0x800A6870, type = "func", source = "sets panel mode 4 and returns the ui to step 3" }
+Battle_PickGeneFormRow = { addr = 0x800A6C2C, type = "func", source = "Picks the dragon form row whose three gene slots are all free." }
+Battle_CheckGeneSlotFree = { addr = 0x800A6CF8, type = "func", source = "Reports a slot as free while its gene is the 0xFF wildcard or already queued." }
+Battle_PickFusionFormation = { addr = 0x800A6D84, type = "func", source = "When a fusion gene is queued with three living members, returns the formation pick." }
+Battle_RebuildFormAffinities = { addr = 0x800A6E14, type = "func", source = "Rebuilds the dragon-form affinities from the queued genes and rescales the active member's stats." }
+Battle_BuildGeneActionList = { addr = 0x800A78B8, type = "func", source = "Builds the active battler's queued action list from the gene bytes and combo ids." }
 Battle_AppendComboIds = { addr = 0x800A7B40, type = "func", source = "appends the combo ids of one gene combination to the active battler's queued action list, skipping duplicates, and returns the new count" }
+Battle_ApplyFormStats = { addr = 0x800A7C14, type = "func", source = "Rebuilds the stat template from a dragon-form row and applies it to the active member." }
+Battle_PickFormation = { addr = 0x800A805C, type = "func", source = "Picks the battle formation from the live non-active party slots." }
 Battle_HasGene = { addr = 0x800A82A0, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_SetGeneCount = { addr = 0x800A82F8, type = "func", source = "the body stores into g_Battle.gene_count" }
 Battle_ChoicePanelOpen = { addr = 0x800A8360, type = "func", source = "sets the choice panel task and its cursor frame task up on first entry" }

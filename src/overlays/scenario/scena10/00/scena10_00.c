@@ -294,7 +294,8 @@ MATCH static void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
 }
 
-MATCH static void func_801F7F8C(void) {
+/* func_801F7F8C */
+MATCH static void Scene_SelectFrameHandler1(void) {
     D_80146872 = 1;
 }
 

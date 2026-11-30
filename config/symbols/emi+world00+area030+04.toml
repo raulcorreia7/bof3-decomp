@@ -9,15 +9,19 @@ jtbl_801D0C1C = { addr = 0x801D0C1C, type = "Callback", source = "The switch tab
 g_FishingCatchRowFormat = { addr = 0x801D0C38, source = "The %3d format Fishing_DrawCatchRow prints the count and score with." }
 g_FishingRankIcons = { addr = 0x801D0C3C, source = "13 rank rows (Novice through THE FISH) that Fishing_DrawRank indexes by rank: icon id, x offset and the two plus-mark flags" }
 Area_DoNothing = { addr = 0x801D0C90, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Fishing_RunHudStep = { addr = 0x801D0C98, type = "func", source = "Dispatches g_FishingHudStepHandlers by the work handler index." }
 Fishing_HudInit = { addr = 0x801D0CDC, type = "func", source = "step 0 of the HUD; seeds the saved bytes, origin and tint" }
 Fishing_HudSlideIn = { addr = 0x801D0DDC, type = "func", source = "step 2; cursor_10 falls by 8 to 174 while Fishing_DrawHUD draws it" }
 Fishing_HudRunMode = { addr = 0x801D0E40, type = "func", source = "step 3; runs g_FishingHudModeHandlers then draws the HUD" }
 Fishing_HudSlideOut = { addr = 0x801D0E9C, type = "func", source = "step 4; cursor_10 rises by 8 to 241 then returns to step 1" }
 Fishing_RunSubStep = { addr = 0x801D0F18, type = "func", source = "dispatch table indexed by the actor sub_index" }
+Fishing_LoadAreaClut = { addr = 0x801D0F5C, type = "func", source = "Fills the 32-entry CLUT working copy from the selected palette block." }
 Fishing_HudTintBrighten = { addr = 0x801D10AC, type = "func", source = "adds 0x10 to the tint each frame until the HUD reaches full colour" }
 Fishing_CopyPlayerAnim = { addr = 0x801D11C0, type = "func", source = "copies the mirror, script record and facing bytes of party member 0" }
-Fishing_RunSubStep_801D12C8 = { addr = 0x801D12C8, type = "func", source = "dispatch table indexed by the actor sub_index" }
+Fishing_RunHudInitStep = { addr = 0x801D12C8, type = "func", source = "dispatch table indexed by the actor sub_index" }
+Fishing_InitHudClut = { addr = 0x801D130C, type = "func", source = "Fills palette entries 1-30, resets palette state and advances the work state." }
 Fishing_HudTintDarken = { addr = 0x801D1434, type = "func", source = "subtracts 0x10 from the tint each frame" }
+Fishing_SelectHudMode = { addr = 0x801D1538, type = "func", source = "Picks HUD mode 0 or 1 from D_80145E92 and the scroll position." }
 Fishing_DrawHUD = { addr = 0x801D159C, type = "func", source = "draws the fishing HUD: the cast and line panel with the lure's distance from the shore in two digits (flashing at 50 or more while reeling) and the depth gauge" }
 Fishing_DrawGaugeGradient = { addr = 0x801D1744, type = "func", source = "POLY_G4 gradient strip used by the depth gauge and the banner" }
 Fishing_DrawGaugeMarker = { addr = 0x801D1818, type = "func", source = "animated 16x16 marker sprite, 4 frames by g_FrameCount" }
@@ -62,6 +66,8 @@ Fishing_PromptGrowGlyphs = { addr = 0x801D3C74, type = "func", source = "step 10
 Fishing_PromptScrollGlyphs = { addr = 0x801D3F40, type = "func", source = "step 11; scrolls the glyph row and refills the text pointer" }
 Fishing_PromptShrinkGlyphs = { addr = 0x801D41E4, type = "func", source = "step 12; shrinks the glyph quad then clears the actor" }
 Fishing_CatchPageRun = { addr = 0x801D42A0, type = "func", source = "runs the Data page actor: g_FishingStepHandlers[handler_index_01]" }
+Fishing_InitCursor = { addr = 0x801D42E4, type = "func", source = "Sets the cursor actor direction, timer and option flags and advances the handler index." }
+Fishing_StepPanelBack = { addr = 0x801D4378, type = "func", source = "Steps the panel back one cursor row and draws the frame and rows." }
 Fishing_ShopPageSlideIn = { addr = 0x801D4680, type = "func", source = "slides the shop panels in with the timer and picks the next step by cue_index" }
 Fishing_CatchPageNext = { addr = 0x801D4884, type = "func", source = "Data page step: finds the next recorded fish in g_FishingBestCatch (key_3E) and starts the page slide" }
 Fishing_CatchPageSlideIn = { addr = 0x801D4984, type = "func", source = "timer counts down moving the catch rows in" }
@@ -71,11 +77,17 @@ Fishing_CatchPageIconIn = { addr = 0x801D4E70, type = "func", source = "slides t
 Fishing_CatchPageSlideOut = { addr = 0x801D5048, type = "func", source = "timer counts up moving the catch rows out" }
 Fishing_RecordInit = { addr = 0x801D52D4, type = "func", source = "draws the header and tabs and resets the bounce" }
 Fishing_RecordShow = { addr = 0x801D54F8, type = "func", source = "draws the record window at rest" }
+Fishing_RunSubStepByMode = { addr = 0x801D56F4, type = "func", source = "Clears the actor or runs D_801E1FBC by the mode index." }
 Fishing_RunSubStep_801D576C = { addr = 0x801D576C, type = "func", source = "dispatch table indexed by the actor sub_index" }
+Fishing_StepAnimationAndDraw = { addr = 0x801D5B48, type = "func", source = "Calls Script_AnimStepLoop then Area_AddActor." }
 Fishing_RunSubStep_801D5C48 = { addr = 0x801D5C48, type = "func", source = "dispatch table indexed by the actor unk_03" }
+Fishing_ScrollBanner = { addr = 0x801D5D88, type = "func", source = "Steps the 3-byte frame table and draws the three letter rows and page counter." }
 Fishing_RunSubStep_801D6000 = { addr = 0x801D6000, type = "func", source = "dispatch table indexed by the actor unk_03" }
+Fishing_ScrollTitleBanner = { addr = 0x801D6128, type = "func", source = "Walks the 3-byte frame table and draws the title banner panels." }
+Fishing_BlinkUntilTimeout = { addr = 0x801D64E8, type = "func", source = "Counts the timer down, draws every 8 frames and clears the actor at zero." }
 Fishing_RunSubStep_801D6554 = { addr = 0x801D6554, type = "func", source = "dispatch table indexed by the actor unk_03" }
 Fishing_RunSubStep_801D69E8 = { addr = 0x801D69E8, type = "func", source = "dispatch table indexed by the actor unk_03" }
+Fishing_ClampHudMarkers = { addr = 0x801D6B28, type = "func", source = "Clamps the two tracked x positions and draws the HUD marker sprites." }
 Fishing_RunSubStep_801D6EC4 = { addr = 0x801D6EC4, type = "func", source = "dispatch table indexed by the actor unk_03" }
 Fishing_DrawRecordWindow = { addr = 0x801D72E4, type = "func", source = "draws the 242 by 159 data window and its list rows" }
 Fishing_DrawRecordHeader = { addr = 0x801D7784, type = "func", source = "draws the header sprite row of the data window" }
@@ -122,6 +134,7 @@ Fishing_HookedRun = { addr = 0x801DAED4, type = "func", source = "scene mode 4: 
 Fishing_HookedStart = { addr = 0x801DAF18, type = "func", source = "step 0 of the hooked fish; targets the camera at the fish and fades the music" }
 Fishing_HookedWaitBanner = { addr = 0x801DAFBC, type = "func", source = "step 1; plays the catch music once the banner is up" }
 Fishing_ReelSetSpeed = { addr = 0x801DB04C, type = "func", source = "sets the reel state and cursor speed from the button" }
+Fishing_FlashHookedFish = { addr = 0x801DB0AC, type = "func", source = "Sets the hooked fish state to -1 or 0 by frame count and reel size." }
 Fishing_HookedReel = { addr = 0x801DB140, type = "func", source = "hooked step 2: reads the pad while a fish is on the line: Left and Down pull to the left, Up and Right to the right, Circle-down pulls hard, by the rod's cursor speeds, and ends the fight at the shore (lure y above 0x3E8000)" }
 Fishing_CatchRecord = { addr = 0x801DB554, type = "func", source = "hooked step 3: raises the species' g_FishingBestCatch length to the catch's roll_90 when longer and sets g_FishingNewRecord" }
 Fishing_CatchBarSlideIn = { addr = 0x801DB620, type = "func", source = "step 4; slides the catch bar in and plays the SE of the fish rank" }
@@ -134,13 +147,15 @@ Fishing_CatchWaitConfirm = { addr = 0x801DBEDC, type = "func", source = "step 11
 Fishing_CatchWaitAnyButton = { addr = 0x801DBFC8, type = "func", source = "step 12; waits for any button" }
 Fishing_CatchChoose = { addr = 0x801DC0CC, type = "func", source = "step 13; up and down toggle the choice, the button confirms" }
 Fishing_CatchSlideOut = { addr = 0x801DC248, type = "func", source = "step 14; slides the catch panels out" }
-Fishing_RunSubStep_801DC474 = { addr = 0x801DC474, type = "func", source = "dispatch table indexed by the actor unk_03" }
+Fishing_RunFailStep = { addr = 0x801DC474, type = "func", source = "dispatch table indexed by the actor unk_03" }
 Fishing_LureConsume = { addr = 0x801DC4B8, type = "func", source = "removes one lure from the inventory and clears the equipment when none is left" }
 Fishing_FailWaitBanner = { addr = 0x801DC514, type = "func", source = "waits for banner mode 3 then requests banner type 3" }
 Fishing_EndWait = { addr = 0x801DC568, type = "func", source = "waits for the confirm button while the animation loops" }
 Fishing_RunSubStep_801DC590 = { addr = 0x801DC590, type = "func", source = "dispatch table indexed by the actor unk_03" }
 Fishing_RunSubStep_801DC64C = { addr = 0x801DC64C, type = "func", source = "dispatch table indexed by the actor unk_03" }
 Fishing_RunSubStep_801DC708 = { addr = 0x801DC708, type = "func", source = "dispatch table indexed by the actor unk_03" }
+Fishing_EntryStart = { addr = 0x801DC74C, type = "func", source = "Once the window is idle, sets the scroll, resets actors, fades in and starts the script." }
+Fishing_EntryEnd = { addr = 0x801DC7EC, type = "func", source = "Once the window is idle, sets mode 1 and clears the sub index and flag." }
 Fishing_MenuRun = { addr = 0x801DC838, type = "func", source = "scene mode 9; dims the screen and runs g_FishingMenuStepHandlers" }
 Fishing_MenuOpen = { addr = 0x801DC888, type = "func", source = "step 0; fades the music and raises the menu banner" }
 Fishing_MenuWaitOpen = { addr = 0x801DC904, type = "func", source = "step 1; waits for the banner" }
@@ -154,25 +169,38 @@ Fishing_MenuRecordPage = { addr = 0x801DD664, type = "func", source = "tab 1; th
 Fishing_MenuHowToPage = { addr = 0x801DD7CC, type = "func", source = "tab 2; the how-to pages with the hint text" }
 Fishing_MenuClose = { addr = 0x801DD90C, type = "func", source = "step 4; returns to the ready mode when the banner is gone" }
 Fishing_RunSubStep_801DD95C = { addr = 0x801DD95C, type = "func", source = "dispatch table indexed by the actor unk_03" }
-Fishing_RunSubStep_801DDBC8 = { addr = 0x801DDBC8, type = "func", source = "dispatch table indexed by the actor unk_03" }
+Fishing_ResumeWhenCameraStops = { addr = 0x801DDB74, type = "func", source = "Steps actor 1 mode once the area camera stops." }
+Fishing_RunExitStep = { addr = 0x801DDBC8, type = "func", source = "dispatch table indexed by the actor unk_03" }
+Fishing_StartFadeOut = { addr = 0x801DDC0C, type = "func", source = "Sets the fade-out UI mode once actor 3 is idle." }
+Fishing_ExitToEntry = { addr = 0x801DDC54, type = "func", source = "Clears the shop mode and draw flags and sets game entry substate 3." }
+Fishing_FadeInScene = { addr = 0x801DDCB8, type = "func", source = "Sets the fade-in UI mode and the area draw flags." }
+Fishing_ResumeWhenWindowIdle = { addr = 0x801DDCF8, type = "func", source = "Steps actor 1 mode once the window effect is idle." }
 Fishing_ReelPlaySE = { addr = 0x801DDD4C, type = "func", source = "plays the area SE of the reel state when it changes" }
 Fishing_FailStart = { addr = 0x801DDDBC, type = "func", source = "starts script 9, plays area SE 4 and raises the banner" }
 Fishing_SelectGear = { addr = 0x801DDE2C, type = "func", source = "points g_FishingLureRow and g_FishingRodRow at the rows of the equipped lure (g_FishingLure) and rod (g_FishingRod) when each is set" }
 Fishing_BannerRequest = { addr = 0x801DDE94, type = "func", source = "sets the banner type and advances the banner actor when idle" }
+Fishing_UpdateDownFlash = { addr = 0x801DDEEC, type = "func", source = "Sets the draw-enable flag from the d-pad down press and hold." }
 Fishing_EndOnButton = { addr = 0x801DDF7C, type = "func", source = "switches to UI mode 2 and mode 8 when the button is pressed" }
+Fishing_UpdateButtonFlag = { addr = 0x801DDFD4, type = "func", source = "Snapshots the flag byte and sets it when a face or d-pad button is pressed." }
+Fishing_StepLabelSlots = { addr = 0x801DE018, type = "func", source = "Advances the four label slots for one frame." }
 Fishing_SpawnFish = { addr = 0x801DE1C0, type = "func", source = "fills the pond's fish rows: per species the g_FishingSpawnCounts count, rolls each fish's length (roll_90) up to the species maximum and sets stamina and stamina_max from the species stamina scaled by length" }
 Fishing_UpdateFish = { addr = 0x801DE4AC, type = "func", source = "runs g_FishingFishStepHandlers[mode] for each of the 30 live pond fish rows, then sets the fish's blend bytes (0x5D..0x5F) from its depth" }
 Fishing_FishAppear = { addr = 0x801DE5EC, type = "func", source = "fish mode 0: opens the species scene, picks a random facing and position in the pond and a depth, then steps the fish to swim" }
 Fishing_FishSwim = { addr = 0x801DE82C, type = "func", source = "fish mode 1: every 16 frames rolls the fish's heading (counter_08) and depth step, keeps it above the pond floor, and sends it to mode 3 when Fishing_LureInRange is true" }
 Fishing_FishTurn = { addr = 0x801DEBC4, type = "func", source = "fish step 2; finishes the turn animation and picks the heading record" }
 Fishing_FishFight = { addr = 0x801DF334, type = "func", source = "fish step 4; the reel cursor fight against the fish" }
-Fishing_RunStep = { addr = 0x801DFFA8, type = "func", source = "dispatch table indexed by the actor header.step" }
-Fishing_RunStep_801E00E0 = { addr = 0x801E00E0, type = "func", source = "dispatch table indexed by the actor header.step" }
+Fishing_RunCellSnapStep = { addr = 0x801DFFA8, type = "func", source = "dispatch table indexed by the actor header.step" }
+Fishing_StartCellSnap = { addr = 0x801DFFEC, type = "func", source = "Sets the snap velocities toward the 0x8000 grid and the timer to 8." }
+Fishing_StepCellSnap = { addr = 0x801E0044, type = "func", source = "Integrates the velocity pairs and snaps the positions when the timer ends." }
+Fishing_RunCueStep = { addr = 0x801E00E0, type = "func", source = "dispatch table indexed by the actor header.step" }
+Fishing_StartCueScene = { addr = 0x801E0124, type = "func", source = "Plays the cue sound, selects the cue scene record and advances the mode." }
+Fishing_WaitCueFlags = { addr = 0x801E01DC, type = "func", source = "Advances the mode when the flags match the cue table, else steps the animation." }
 Fishing_FishStaminaAdd = { addr = 0x801E026C, type = "func", source = "adds delta to the fish row's ext.fishing.stamina, clamped to 0 and stamina_max" }
 Fishing_CursorDistanceFlag = { addr = 0x801E02D4, type = "func", source = "buckets the reel cursor distance into flags 1, 2 and 4" }
 Fishing_MoveFish = { addr = 0x801E0394, type = "func", source = "While the fish timer (byte 0x09) runs, counts it down and adds the fish velocity to its three position fields. Called by Fishing_FishSwim." }
 Fishing_FishStepHeading = { addr = 0x801E03F8, type = "func", source = "moves the fish along the facing offset of its heading" }
 Fishing_LureInRange = { addr = 0x801E0680, type = "func", source = "true when the lure (actor slot 0) is in mode 4 with no fish hooked and the fish at the work position is within the lure row's reach; otherwise puts the fish back to its swim step" }
+Fishing_CheckAnchorSettle = { addr = 0x801E0770, type = "func", source = "Reports whether the anchor may settle by graphics mode, area state and probe distance." }
 Fishing_ActorDrawScaled = { addr = 0x801E084C, type = "func", source = "draws one actor scaled by its distance" }
 Fishing_DrawActors = { addr = 0x801E09B4, type = "func", source = "runs Fishing_ActorDrawScaled for the 30 pond actors" }
 Fishing_ActorsReset = { addr = 0x801E0A30, type = "func", source = "clears the first 7 spawned actors and frees 7 to 19" }
@@ -196,6 +224,7 @@ Fishing_DrawNewRecord = { addr = 0x801E1C7C, type = "func", source = "blinks the
 g_FishingHudStepHandlers = { addr = 0x801E1CD4, source = "steps of the HUD" }
 g_FishingHudModeHandlers = { addr = 0x801E1CE8, source = "modes run by step 3 of the HUD" }
 g_FishingSubStepHandlers = { addr = 0x801E1CF8, source = "table Fishing_RunSubStep dispatches by FishingState.sub_index" }
+g_FishingHudInitStepHandlers = { addr = 0x801E1D00, source = "Indexed by the sub index in the HUD init dispatcher." }
 g_FishingCastGaugeStepHandlers = { addr = 0x801E1D10, source = "cast power gauge steps: idle, start, sweep, label" }
 g_FishingLureStepHandlers = { addr = 0x801E1D20, source = "lure actor steps: idle, cast, fly, settle, float, hooked" }
 g_FishingLureCastSteps = { addr = 0x801E1D38, source = "Four cue rows of lure step and limit read by Fishing_LureCast." }
@@ -206,16 +235,21 @@ g_FishingPopupStepHandlers = { addr = 0x801E1D8C, source = "steps of the popup" 
 g_FishingPromptSets = { addr = 0x801E1F20, source = "prompt ids of each prompt set (cue_index_06): up to three prompts, 0xFF ends the list, the last byte says whether a follow-up bar is spawned" }
 g_FishingPromptStepHandlers = { addr = 0x801E1F44, source = "prompt bar steps: idle, init, slide in, first prompt, show, hold, wait, slide out, ready, scroll text, expand, button, close" }
 g_FishingStepHandlers = { addr = 0x801E1F78, source = "Data page steps: idle, init and the fish page, rank and cursor steps" }
+g_FishingModeStepHandlers = { addr = 0x801E1FBC, source = "Indexed by the mode index in Fishing_RunSubStepByMode." }
 g_FishingSceneModeHandlers = { addr = 0x801E21E0, source = "fishing scene modes: entry, ready, cast, 3, hooked, 5 to 8, gear menu, 10 and 11" }
 g_FishingEntryStepHandlers = { addr = 0x801E2210, source = "entry steps: settle the lure at the pond edge, wait for the window effect, wait for the fade" }
 g_FishingReadyStepHandlers = { addr = 0x801E221C, source = "ready steps: init, wait, choose action and the prompt and panel steps" }
 g_FishingCastStepHandlers = { addr = 0x801E2248, source = "cast steps: start, input, wait for the throw animation, steer the lure" }
 g_FishingWaitStepHandlers = { addr = 0x801E2258, source = "steps of the wait for a bite" }
 g_FishingHookedStepHandlers = { addr = 0x801E2268, source = "hooked steps: start, bite, reel, record, results and the catch page" }
+g_FishingFailStepHandlers = { addr = 0x801E22A4, source = "Indexed by the work byte in Fishing_RunFailStep." }
 g_FishingMenuStepHandlers = { addr = 0x801E22D0, source = "steps of the fishing menu" }
 g_FishingMenuTabHandlers = { addr = 0x801E22E4, source = "the equip, data and how-to tabs" }
 g_FishingMenuEquipStepHandlers = { addr = 0x801E22F0, source = "steps of the equip tab" }
+g_FishingExitStepHandlers = { addr = 0x801E2304, source = "Indexed by the work byte in Fishing_RunExitStep." }
 g_FishingFishStepHandlers = { addr = 0x801E2314, source = "handlers of a pond fish row by its mode byte (0x01): appear, swim, and the later modes" }
+g_FishingCellSnapStepHandlers = { addr = 0x801E2340, source = "Indexed by the actor step in Fishing_RunCellSnapStep." }
+g_FishingCueStepHandlers = { addr = 0x801E2348, source = "Indexed by the actor step in Fishing_RunCueStep." }
 g_FishingSpecies = { addr = 0x801E2AC8, source = "fish species rows of 0x24 bytes indexed by fish id: scene id (+0), stamina (+0x0E), maximum length (+0x0F) and maximum score (+0x12); the item id of a catch is the fish id plus 0x38" }
 g_FishingSpawnCounts = { addr = 0x801E2DF4, source = "how many fish of each species Fishing_SpawnFish puts in a pond: 0x17 bytes per pond, indexed by g_GameEntryFacing" }
 g_FishingShopStock = { addr = 0x801E3134, source = "The trade ids each pond offers: ten per g_GameEntryFacing, GAME_NONE after the last; the shop overlay 05 reads them." }

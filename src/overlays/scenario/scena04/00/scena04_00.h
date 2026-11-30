@@ -30,7 +30,7 @@ ASSERT_OFFSET(SceneBoxEdge, half_y, 0x10);
 ASSERT_OFFSET(SceneBoxEdge, half_z, 0x14);
 ASSERT_SIZE(SceneBoxEdge, 0x18);
 
-/* The box func_801F7084 stamps the eight corners of: one cross-section at the actor's velocity words and one at the actor's words from 0x24. */
+/* The box Scene_BoxFillVertices stamps the eight corners of: one cross-section at the actor's velocity words and one at the actor's words from 0x24. */
 typedef struct SceneBox {
     SceneBoxEdge near; /* 0x00 */
     SceneBoxEdge far;  /* 0x18 */
@@ -66,10 +66,10 @@ ASSERT_OFFSET(SceneParticlePathWork, path, 0x1400);
 #define SCENE_PARTICLE_PATH_WORK AREA_WORK_AS(SceneParticlePathWork)
 extern s8 D_80144EA8;
 
-/* The eight 16-byte path points the scene's quad draws from: func_801F7084 stamps the box's eight corners into D_801FA240 and func_801F732C draws them. */
+/* The eight 16-byte path points the scene's quad draws from: Scene_BoxFillVertices stamps the box's eight corners into D_801FA240 and Scene_BoxDrawQuad draws them. */
 extern ScenePathPoint D_801FA240[];
 
-/* The five 0x20-byte segment keys func_801F75BC draws: a start and an end 16.16 point with a spare word after each. func_801F747C seeds the start x through the D_801FA2C0 pointer and every other word through its own absolute name; retail does the same, so a record view would not reproduce the bytes (needs: scena04 owner). */
+/* The five 0x20-byte segment keys Scene_BoxDrawLines draws: a start and an end 16.16 point with a spare word after each. func_801F747C seeds the start x through the D_801FA2C0 pointer and every other word through its own absolute name; retail does the same, so a record view would not reproduce the bytes (needs: scena04 owner). */
 extern s32 D_801FA2C0[];
 extern s32 D_801FA2C4;
 extern s32 D_801FA2C8;
@@ -106,7 +106,7 @@ extern u8  D_80144F5F;
 #define g_ScriptVarsWord (*(s32*)&g_ScriptVars)
 
 extern u8  D_80143F1D;
-/* The spawned-actor row fields func_801F817C stamps: the flag byte, the type byte, the camera angle and the layer, one record each 0x74 bytes apart. */
+/* The spawned-actor row fields Scene_MomoTowerHandOver stamps: the flag byte, the type byte, the camera angle and the layer, one record each 0x74 bytes apart. */
 extern u8  D_80143FC8[];
 extern u8  D_80143FCD[];
 extern u8  D_80143FD1[];
@@ -126,7 +126,8 @@ extern s16 D_801492DC;
 extern s32      D_801FA1A4[];
 extern s32      D_801FA1C4[];
 void            func_80196070(void);
-void            func_801F75BC(u8 weight, u8 shade);
+/* func_801F75BC */
+void            Scene_BoxDrawLines(u8 weight, u8 shade);
 extern Callback D_801FA1E4[];
 
 extern s8       D_801FA21C[];
@@ -137,9 +138,10 @@ extern u8       g_ScenePositions;
 /* D_801FA230 */
 extern Callback g_ScenePositionDispatch[];
 
-/* The eight 16-byte path points the scene's quad draws from; func_801F7084 stamps the box's eight corners into D_801FA240 and func_801F732C draws them. */
+/* The eight 16-byte path points the scene's quad draws from; Scene_BoxFillVertices stamps the box's eight corners into D_801FA240 and Scene_BoxDrawQuad draws them. */
 extern ScenePathPoint D_801FA240[];
 
-void func_801F7CF0(SceneParticle* particle);
+/* func_801F7CF0 */
+void Scene_ParticleDraw(SceneParticle* particle);
 
 #endif

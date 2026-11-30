@@ -25,6 +25,7 @@ Menu_DrawHeaderBar = { addr = 0x801F765C, type = "func", source = "Draws the hea
 Scene_RunActorMode = { addr = 0x801F7BA8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_ClearActor = { addr = 0x801F7E14, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_RunFrame = { addr = 0x801F7F28, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
+Scene_SelectFrameHandler1 = { addr = 0x801F7F64, type = "func", source = "Sets the scene frame handler index D_80146872 to 1." }
 Scene_ModeRun = { addr = 0x801F886C, type = "func", source = "dispatches the state_04 table" }
 Scene_ModeIdle = { addr = 0x801F88A8, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
 Scene_ModeIdle_801F89FC = { addr = 0x801F89FC, type = "func", source = "scene mode 3 of the state_04 table, in the scene_modes unit" }

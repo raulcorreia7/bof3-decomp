@@ -39,6 +39,7 @@ Scene_ClearActor = { addr = 0x801F74CC, type = "func", source = "same body as em
 Scene_RunActorMode = { addr = 0x801F74EC, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_ClearActor_801F7640 = { addr = 0x801F7640, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_RunFrame = { addr = 0x801F7A78, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
+Scene_SelectFrameHandler1 = { addr = 0x801F7AB4, type = "func", source = "Sets the scene frame handler index D_80146872 to 1." }
 Scene_ModeEnterArea = { addr = 0x801F7AC8, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801F83EC, type = "func", source = "dispatches the state_04 table" }
 Scene_ModeIdle = { addr = 0x801F8428, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
@@ -66,6 +67,7 @@ Scene_Mode12Begin = { addr = 0x801FCB80, type = "func", source = "trigger that s
 Scene_ContestFirstFightBegin = { addr = 0x801FCC28, type = "func", source = "trigger that sets the scene mode to 16 at step 0" }
 Scene_EmitaiFightBegin = { addr = 0x801FCC74, type = "func", source = "trigger that sets the scene mode to 17 at step 0" }
 Scene_GarrFightPart1Begin = { addr = 0x801FCCC0, type = "func", source = "trigger that sets the scene mode to 18 at step 0" }
+Scene_CheckNever = { addr = 0x801FCD60, type = "func", source = "Returns 0; a placeholder verdict in the scene tables." }
 Scene_Scenario5TestStepTrigger = { addr = 0x801FCD68, type = "func", source = "Scenario 5's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_Scenario5TestCellTrigger = { addr = 0x801FD110, type = "func", source = "Scenario 5's hook that tests the party cell against the scenario cell triggers; the port's routine at the same address is the scenario's CellHook slot." }
 Scene_JoinMomoNinaPeco = { addr = 0x801FD298, type = "func", source = "builds battlers and joins Momo, young Nina and Peco to the party for the scene" }

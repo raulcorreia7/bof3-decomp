@@ -471,7 +471,8 @@ MATCH static s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
     return 0;
 }
 
-MATCH static s32 func_801FD278(void) {
+/* func_801FD278 */
+MATCH static s32 Scene_CheckNever(void) {
     return 0;
 }
 

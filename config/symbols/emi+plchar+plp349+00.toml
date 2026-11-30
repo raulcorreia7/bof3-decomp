@@ -17,6 +17,7 @@ PlChar_ClearPanelModeIfUnused = { addr = 0x801CF0EC, type = "func", source = "Cl
 PlChar_RunReiRouteMode = { addr = 0x801CF328, type = "func", source = "Runs the step table, selected by header.step, of the mode that moves Rei along its route: the turn toward the route facing, then the route script." }
 PlChar_StartTurn = { addr = 0x801CF36C, type = "func", source = "Starts the character turn: picks the farther of this image's two turn facings from direction, stores it in byte 0x03 and its Actor_GetTurnStep sign in param.turn_step, sets timer to 2 and advances header.step." }
 PlChar_RunStepScript = { addr = 0x801CF438, type = "func", source = "Runs one step of the character route script with this image's turn facings: selects the turn script of direction, or counts the step timer down and runs the next script." }
+PlChar_ClearFieldMode = { addr = 0x801CF534, type = "func", source = "Clears the field mode value of the current character." }
 PlChar_RunCharacterRouteMode = { addr = 0x801CF564, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunTeepoRouteMode, PlChar_RunReiRouteMode, func_801CF544" }
 PlChar_RunCharacterMode = { addr = 0x801CF5A8, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunPersonalActionMode, func_801CF534, func_801CF554" }
 g_PlCharTeepoRouteModeHandlers = { addr = 0x801CF5EC, source = "table PlChar_RunTeepoRouteMode dispatches by its mode, step or sub-step index" }

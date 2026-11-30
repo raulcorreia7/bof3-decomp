@@ -259,7 +259,8 @@ MATCH static s32 func_801F9D88(void* entity, void* flags) {
     return 0;
 }
 
-MATCH static s32 func_801F9DAC(void) {
+/* func_801F9DAC */
+MATCH static s32 Scene_CheckNever(void) {
     return 0;
 }
 

@@ -63,6 +63,7 @@ Scene_CedarWoodsHousePart1BeginAtStep40 = { addr = 0x801FD948, type = "func", so
 Scene_FarmPart4Begin = { addr = 0x801FD9A0, type = "func", source = "trigger that sets the scene mode to 17 at step 0" }
 Scene_FarmPart4BeginAtStep5 = { addr = 0x801FD9E4, type = "func", source = "trigger that sets the scene mode to 17 at step 5" }
 Scene_CedarWoodsHousePart3BeginAtStep15 = { addr = 0x801FDA2C, type = "func", source = "trigger that sets the scene mode to 11 at step 15" }
+Scene_CheckNever = { addr = 0x801FDA64, type = "func", source = "Returns 0; a placeholder verdict in the scene tables." }
 Scene_StartPositionEvent = { addr = 0x801FDA6C, type = "func", size = 0x5D0, source = "checks the player's position for scene triggers and starts the matching scene script" }
 Scene_Scenario1TestCellTrigger = { addr = 0x801FE03C, type = "func", source = "Scenario 1's hook that tests the party cell against the scenario cell triggers; the port's routine at the same address is the scenario's CellHook slot." }
 Scene_BunyanPlateBegin = { addr = 0x801FE0A4, type = "func", source = "trigger that sets the scene mode to 5 at step 0" }

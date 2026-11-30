@@ -5,11 +5,11 @@
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
 static void           func_801F747C(void);
-static void           func_801F7084(SceneBox* box);
-static void           func_801F732C(u8 v0, u8 v1, u8 v2, u8 v3, s32 shade0, s32 shade1);
-static void           func_801F7FCC(void);
-static SceneParticle* func_801F7FF8(void);
-static void           func_801F7EC0();
+static void           Scene_BoxFillVertices(SceneBox* box);
+static void           Scene_BoxDrawQuad(u8 v0, u8 v1, u8 v2, u8 v3, s32 shade0, s32 shade1);
+static void           Scene_ParticlesClear(void);
+static SceneParticle* Scene_ParticleFindFree(void);
+static void           Scene_ParticlesDrawAll();
 
 MATCH static void func_801F6D44(void) {
     SceneBox* box;
@@ -43,8 +43,8 @@ MATCH static void func_801F6DD4(void) {
     box->far.pos.vx += COORD_ONE;
     work->pos.x.fixed += 0x2000;
     work->pos.y.fixed += 0x220000;
-    func_801F75BC(fraction, 0xFF);
-    func_801F7084(box);
+    Scene_BoxDrawLines(fraction, 0xFF);
+    Scene_BoxFillVertices(box);
     if (--SELF(Actor)->timer == 0) {
         SELF(Actor)->timer = 0x40;
         SELF(Actor)->header.mode++;
@@ -57,8 +57,8 @@ MATCH void func_801F6EA4(void) {
     u8     mode;
 
     work = SELF(Actor);
-    func_801F7084((SceneBox*)&work->vel.x);
-    func_801F75BC(0x10, 0xFF);
+    Scene_BoxFillVertices((SceneBox*)&work->vel.x);
+    Scene_BoxDrawLines(0x10, 0xFF);
     actor        = SELF(Actor);
     mode         = actor->timer - 1;
     actor->timer = mode;
@@ -78,9 +78,9 @@ MATCH static void func_801F6F2C(void) {
     work              = SELF(Actor);
     work->unk_1C      = work->unk_1C + 0x4000;
     work->pos.x.fixed = work->pos.x.fixed + TO_COORD(1);
-    func_801F7084(&work->vel.x);
+    Scene_BoxFillVertices(&work->vel.x);
     level = SELF(Actor)->timer;
-    func_801F75BC(0x10, (level == 8) ? 0xFF : level << 5);
+    Scene_BoxDrawLines(0x10, (level == 8) ? 0xFF : level << 5);
     actor        = SELF(Actor);
     mode         = actor->timer - 1;
     actor->timer = mode;
@@ -93,7 +93,7 @@ MATCH static void func_801F6F2C(void) {
 MATCH static void func_801F6FF8(void) {
     Actor* work;
 
-    func_801F7084((SceneBox*)&SELF(Actor)->vel.x);
+    Scene_BoxFillVertices((SceneBox*)&SELF(Actor)->vel.x);
     work = SELF(Actor);
     work->timer--;
     if (work->timer == 0) {
@@ -107,7 +107,8 @@ MATCH static void Scene_ClearActor(void) {
 }
 
 /* Fill the eight vertex records of the box: each cross-section's corner point and its two half extents. */
-MATCH static void func_801F7084(SceneBox* box) {
+/* func_801F7084 */
+MATCH static void Scene_BoxFillVertices(SceneBox* box) {
     ScenePathPoint* vertex;
     s32*            scratch;
     u16             tpage;
@@ -132,15 +133,16 @@ MATCH static void func_801F7084(SceneBox* box) {
     vertex++;
     setVector(vertex, box->far.pos.vx, box->far.pos.vy - box->far.half_y, box->far.pos.vz);
     Camera_SetMatrix(scratch);
-    func_801F732C(0, 1, 2, 3, 1, 1);
-    func_801F732C(0, 1, 4, 5, 1, 0);
-    func_801F732C(2, 0, 6, 4, 1, 0);
-    func_801F732C(1, 3, 5, 7, 1, 0);
-    func_801F732C(2, 3, 6, 7, 1, 0);
+    Scene_BoxDrawQuad(0, 1, 2, 3, 1, 1);
+    Scene_BoxDrawQuad(0, 1, 4, 5, 1, 0);
+    Scene_BoxDrawQuad(2, 0, 6, 4, 1, 0);
+    Scene_BoxDrawQuad(1, 3, 5, 7, 1, 0);
+    Scene_BoxDrawQuad(2, 3, 6, 7, 1, 0);
 }
 
 /* Draws a Gouraud quad through four path points, two corners per shade, flickering with the frame parity. */
-MATCH static void func_801F732C(u8 v0, u8 v1, u8 v2, u8 v3, s32 shade0, s32 shade1) {
+/* func_801F732C */
+MATCH static void Scene_BoxDrawQuad(u8 v0, u8 v1, u8 v2, u8 v3, s32 shade0, s32 shade1) {
     POLY_G4* prim;
     u8       color0;
     u8       color1;
@@ -201,7 +203,8 @@ MATCH static void func_801F747C(void) {
 
 #define KEY_WORD(off, n) (*(s32*)((u8*)D_801FA2C0 + (off) + (n) * 4))
 
-MATCH void func_801F75BC(u8 weight, u8 shade) {
+/* func_801F75BC */
+MATCH void Scene_BoxDrawLines(u8 weight, u8 shade) {
     LINE_G2* line;
     s32      point[3];
     u8       i;
@@ -254,13 +257,14 @@ MATCH static void func_801F77EC(void) {
         }
         i++;
     } while (i < ARRAY_COUNT(work->points));
-    func_801F7FCC();
+    Scene_ParticlesClear();
     SELF(Actor)->vel.x = 512;
     SELF(Actor)->header.mode++;
 }
 
 /* Every 16 ticks, spawn a particle from the path origin toward each path point; then follow the focus and leave on the last tick. */
-MATCH static void func_801F78F4(void) {
+/* func_801F78F4 */
+MATCH static void Scene_PathSpawnParticles(void) {
     /* FAKE: retail reserves 16 bytes of unused stack. */
     FAKE_STACK_PADS(u8, 16);
     ScenePath*     work;
@@ -271,7 +275,7 @@ MATCH static void func_801F78F4(void) {
     if ((SELF(Actor)->vel.x & 0xF) == 0) {
         i = 0;
         do {
-            particle = func_801F7FF8();
+            particle = Scene_ParticleFindFree();
             if (particle != NULL) {
                 *(ScenePathPoint*)particle = *(ScenePathPoint*)work;
                 particle->velocity.vx      = (work->points[i].vx - work->focus.vx) >> 4;
@@ -286,7 +290,7 @@ MATCH static void func_801F78F4(void) {
         } while (i < 8);
     }
     setVector(&work->focus, g_PartyActors[0].pos.x.fixed, g_AreaFocus.y.fixed, g_PartyActors[0].pos.z.fixed >> 8);
-    func_801F7EC0();
+    Scene_ParticlesDrawAll();
     if (--SELF(Actor)->vel.x == 0) {
         SELF(Actor)->header.mode++;
     }
@@ -305,7 +309,7 @@ MATCH static void Scene_RunActorMode_801F7A84(void) {
 MATCH static void func_801F7AC8(void) {
     Actor* work;
 
-    func_801F7FCC();
+    Scene_ParticlesClear();
     work = SELF(Actor);
     work->header.mode += 1;
 }
@@ -318,7 +322,7 @@ MATCH static void func_801F7B00(void) {
     s32            height;
 
     if ((g_FrameCount & 0x7) == 0) {
-        particle = func_801F7FF8();
+        particle = Scene_ParticleFindFree();
         shade    = 0x80;
         if (particle != NULL) {
             particle->pos.vx      = D_80146954;
@@ -333,7 +337,7 @@ MATCH static void func_801F7B00(void) {
             particle->pos.vz      = height >> 8;
         }
     }
-    func_801F7EC0(shade, particle);
+    Scene_ParticlesDrawAll(shade, particle);
     if (g_ScriptVarsReq.byte == 3) {
         Scene_AdvanceActorMode();
     }
@@ -348,7 +352,7 @@ MATCH static void func_801F7BC0(void) {
     i    = 0;
     spot = &D_80146954;
     for (; i < 16; i++) {
-        particle = func_801F7FF8();
+        particle = Scene_ParticleFindFree();
         if (particle != NULL) {
             particle->pos.vx      = spot[0];
             angle                 = i << 8;
@@ -362,12 +366,12 @@ MATCH static void func_801F7BC0(void) {
             particle->life        = 0x40;
         }
     }
-    func_801F7EC0();
+    Scene_ParticlesDrawAll();
     SELF(Actor)->vel.x = 0x40;
 }
 
 MATCH static void func_801F7CA8(void) {
-    func_801F7EC0();
+    Scene_ParticlesDrawAll();
     SELF(Actor)->vel.x = SELF(Actor)->vel.x - 1;
     if (SELF(Actor)->vel.x == 0) {
         func_80196070();
@@ -375,7 +379,8 @@ MATCH static void func_801F7CA8(void) {
 }
 
 /* Draw one particle as a semi-transparent billboard quad at its projected position, shaded by its brightness. */
-MATCH void func_801F7CF0(SceneParticle* particle) {
+/* func_801F7CF0 */
+MATCH void Scene_ParticleDraw(SceneParticle* particle) {
     POLY_FT4* prim;
     DVECTOR   screen;
     DVECTOR   scale;
@@ -412,7 +417,8 @@ MATCH void func_801F7CF0(SceneParticle* particle) {
     }
 }
 
-MATCH static void func_801F7EC0() {
+/* func_801F7EC0 */
+MATCH static void Scene_ParticlesDrawAll() {
     u8             camera[32];
     SceneParticle* particle;
     u8             i;
@@ -422,7 +428,7 @@ MATCH static void func_801F7EC0() {
     particle = SCENE_PARTICLE_PATH_WORK->particles;
     for (i = 0; i < 128; particle++, i++) {
         if (particle->life != 0) {
-            func_801F7CF0(particle);
+            Scene_ParticleDraw(particle);
             particle->pos.vx += particle->velocity.vx;
             particle->pos.vy += particle->velocity.vy;
             particle->pos.vz += particle->velocity.vz;
@@ -439,7 +445,8 @@ MATCH static void func_801F7EC0() {
     }
 }
 
-MATCH static void func_801F7FCC(void) {
+/* func_801F7FCC */
+MATCH static void Scene_ParticlesClear(void) {
     s32            index;
     SceneParticle* cell;
 
@@ -452,7 +459,8 @@ MATCH static void func_801F7FCC(void) {
     } while ((index & BYTE_MASK) < 0x80U);
 }
 
-MATCH static SceneParticle* func_801F7FF8(void) {
+/* func_801F7FF8 */
+MATCH static SceneParticle* Scene_ParticleFindFree(void) {
     SceneParticle* p;
     u8             i;
 
@@ -524,7 +532,8 @@ MATCH static void func_801F8160(void) {
 }
 
 /* Momo Tower First Floor: run the scene hand-over for area 0x28, then the area 0x2A, 0x30, 0x36 and 0x41 tail. */
-MATCH static void func_801F817C(void) {
+/* func_801F817C */
+MATCH static void Scene_MomoTowerHandOver(void) {
     u8  index;
     u8* slot;
     u8* pad_flag;

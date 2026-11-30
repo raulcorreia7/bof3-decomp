@@ -15,6 +15,7 @@ Scene_DispatchEntity = { addr = 0x801F735C, type = "func", source = "dispatches 
 func_801F7364 = { addr = 0x801F7364, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_ClearWorkRows = { addr = 0x801F7574, type = "func", source = "clears 32 work rows at 0x800E5000 plus the task slot offset, zeroing each row header" }
 Scene_RunFrame = { addr = 0x801F78D0, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
+Scene_SelectFrameHandler1 = { addr = 0x801F790C, type = "func", source = "Sets the scene frame handler index D_80146872 to 1." }
 Scene_ModeEnterArea = { addr = 0x801F7920, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801F83D8, type = "func", source = "Scenario mode 2: runs the routine of the current scenario progress step." }
 Scene_ModeIdle = { addr = 0x801F8414, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
@@ -49,6 +50,7 @@ Scene_WyndiaCastleBasementPart2Begin = { addr = 0x801FC878, type = "func", sourc
 Scene_WyndiaCastleBasementPart2BeginAtStep20 = { addr = 0x801FC8AC, type = "func", source = "trigger that sets the scene mode to 15 at step 20" }
 Scene_WyndiaCastleBasementPart2BeginAtStep40 = { addr = 0x801FC8E4, type = "func", source = "trigger that sets the scene mode to 15 at step 40" }
 Scene_Scenario9TestStepTrigger = { addr = 0x801FC91C, type = "func", source = "Scenario 9's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
+Scene_CheckNever = { addr = 0x801FD278, type = "func", source = "Returns 0; a placeholder verdict in the scene tables." }
 Scene_Scenario9TestCellTrigger = { addr = 0x801FD280, type = "func", source = "Scenario 9's hook that tests the party cell against the scenario cell triggers; the port's routine at the same address is the scenario's CellHook slot." }
 Scene_HiddenFactoryPart3BeginAtStep6 = { addr = 0x801FDBA8, type = "func", source = "trigger that sets the scene mode to 8 at step 6" }
 Scene_MomoTowerPart1BeginAtStep20 = { addr = 0x801FDC1C, type = "func", source = "trigger that sets the scene mode to 9 at step 20" }

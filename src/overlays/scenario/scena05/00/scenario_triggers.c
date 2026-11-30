@@ -222,7 +222,8 @@ MATCH static void func_801FCD0C(void) {
     SCENE_ENTER_STATE_13();
 }
 
-MATCH static s32 func_801FCD60(void) {
+/* func_801FCD60 */
+MATCH static s32 Scene_CheckNever(void) {
     return 0;
 }
 

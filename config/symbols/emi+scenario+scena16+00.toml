@@ -6,6 +6,7 @@ jtbl_801F6C5C = { addr = 0x801F6C5C, type = "Callback", size = 0x34, source = "T
 Scene_RunFrame = { addr = 0x801F6C90, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
 Scene_ModeStart = { addr = 0x801F6CCC, type = "func", source = "Scenario mode 0: sets up the first frame and moves the mode byte on to 1." }
 Scene_ModeIdle_801F7180 = { addr = 0x801F7180, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Scene_CheckNever = { addr = 0x801F8398, type = "func", source = "Returns 0; a placeholder verdict in the scene tables." }
 GFX_PaletteCopyCapped = { addr = 0x801F83B0, type = "func", source = "Copies 16 colours from 0x80033800, replaces each 5-bit component above the argument limit with the argument, stores them at 0x80037800 with bit 15 set on non-zero colours and raises g_GfxPalettePending." }
 Scene_RestorePalette = { addr = 0x801F845C, type = "func", source = "same body as emi/scenario/scena13/00@0x801FB164 Scene_RestorePalette" }
 Scene_ClearParty = { addr = 0x801F84AC, type = "func", source = "Resets the party to Whelp: streams the Whelp EMI family, sets the field and battle orders to 0xFF and g_Game.party_size to 0, sets the low three bits of the menu flags and joins CHAR_ID_WHELP with Party_MemberJoin." }

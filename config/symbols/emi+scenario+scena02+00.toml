@@ -87,6 +87,7 @@ Scene_Mode25BeginAtStep10 = { addr = 0x801FD5FC, type = "func", source = "trigge
 Scene_SetFlag49 = { addr = 0x801FD65C, type = "func", source = "sets Flag 49" }
 Scene_Mode26BeginAtStep25 = { addr = 0x801FD684, type = "func", source = "trigger that sets the scene mode to 26 at step 25" }
 Scene_Mode27BeginAtStep5 = { addr = 0x801FD6BC, type = "func", source = "trigger that sets the scene mode to 27 at step 5" }
+Scene_CheckNever = { addr = 0x801FD6F4, type = "func", source = "Returns 0; a placeholder verdict in the scene tables." }
 Scene_Scenario2TestStepTrigger = { addr = 0x801FD780, type = "func", source = "Scenario 2's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Party_JoinRei = { addr = 0x801FE178, type = "func", source = "Adds Rei to the party." }
 Scene_RemoveRei = { addr = 0x801FE198, type = "func", source = "Removes character 4 (CHAR_ID_REI) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }

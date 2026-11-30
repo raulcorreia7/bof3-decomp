@@ -693,7 +693,8 @@ MATCH static s8 Scene_Scenario11TestArriveTrigger(s32 y) {
     return 0;
 }
 
-MATCH static s32 func_801FAB64(void) {
+/* func_801FAB64 */
+MATCH static s32 Scene_CheckNever(void) {
     return 0;
 }
 

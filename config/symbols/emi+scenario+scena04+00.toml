@@ -5,15 +5,25 @@ jtbl_801F6C84 = { addr = 0x801F6C84, type = "Callback", source = "The switch tab
 Scene_DispatchEntity = { addr = 0x801F6D00, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801F6D08 = { addr = 0x801F6D08, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_ClearActor = { addr = 0x801F7064, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Scene_BoxFillVertices = { addr = 0x801F7084, type = "func", source = "Fills the eight vertex records of the box from each cross-section corner and half extents." }
+Scene_BoxDrawQuad = { addr = 0x801F732C, type = "func", source = "Draws a Gouraud quad through four path points, flickering with the frame parity." }
+Scene_BoxDrawLines = { addr = 0x801F75BC, type = "func", source = "Draws LINE_G2 edges between the box path points with a flicker tint." }
 Scene_RunActorMode = { addr = 0x801F77A8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_PathSpawnParticles = { addr = 0x801F78F4, type = "func", source = "Every 16 ticks spawns a particle from the path origin toward each path point." }
 Scene_ClearActor_801F7A64 = { addr = 0x801F7A64, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_RunActorMode_801F7A84 = { addr = 0x801F7A84, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_ParticleDraw = { addr = 0x801F7CF0, type = "func", source = "Draws one particle as a semi-transparent billboard quad shaded by its brightness." }
+Scene_ParticlesDrawAll = { addr = 0x801F7EC0, type = "func", source = "Sets the camera matrix and walks the particle array." }
+Scene_ParticlesClear = { addr = 0x801F7FCC, type = "func", source = "Clears the life of every particle." }
+Scene_ParticleFindFree = { addr = 0x801F7FF8, type = "func", source = "Returns the first of the 128 particles whose life is 0." }
 Scene_RunFrame = { addr = 0x801F8124, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
+Scene_MomoTowerHandOver = { addr = 0x801F817C, type = "func", source = "Runs the scene hand-over for the Momo Tower first floor area and the following areas." }
 Scene_ModeRun = { addr = 0x801F863C, type = "func", source = "dispatches the state_04 table" }
 Scene_ModeIdle = { addr = 0x801F8678, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
 Scene_Mode1Run = { addr = 0x801F8680, type = "func", source = "port run 1 of the state table" }
 Scene_Mode2Run = { addr = 0x801F8F98, type = "func", source = "port run 2 of the state table" }
 Scene_DispatchActor = { addr = 0x801F9D48, type = "func", source = "dispatches a scenario actor to its callback handler" }
+Scene_CheckNever = { addr = 0x801F9DAC, type = "func", source = "Returns 0; a placeholder verdict in the scene tables." }
 Scene_Scenario4TestStepTrigger = { addr = 0x801F9DB4, type = "func", source = "Scenario 4's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_ShowMessage = { addr = 0x801F9FD0, type = "func", source = "Starts the area message of the given index, switches the game state to 2 and sets the script-active flag." }
 Scene_DispatchByPosition = { addr = 0x801FA010, type = "func", source = "dispatches a scene handler by position index" }

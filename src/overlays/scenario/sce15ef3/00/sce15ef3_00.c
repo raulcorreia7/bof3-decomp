@@ -106,7 +106,8 @@ MATCH static void Scene_Scenario15PillarRise(void) {
     }
 }
 
-MATCH static void func_801D1008(void) {
+/* func_801D1008 */
+MATCH static void Scene_StepAdvanceActorMode(void) {
     Scene_AdvanceActorMode();
 }
 

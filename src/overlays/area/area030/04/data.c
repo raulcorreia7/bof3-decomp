@@ -24,7 +24,7 @@ typedef struct {
 
 ASSERT_SIZE(FishingMessage, 0xC);
 
-/* One 8-byte lure label slot: the frame string func_801DE018 steps and the
+/* One 8-byte lure label slot: the frame string Fishing_StepLabelSlots steps and the
  * signed growth byte it folds into the bar. */
 typedef struct {
     u8* frames;
@@ -72,16 +72,16 @@ Callback g_FishingHudModeHandlers[4] = {
     (Callback)Area_DoNothing,
     (Callback)Fishing_RunSubStep,
     (Callback)Fishing_CopyPlayerAnim,
-    (Callback)Fishing_RunSubStep_801D12C8,
+    (Callback)Fishing_RunHudInitStep,
 };
 Callback g_FishingSubStepHandlers[2] = {
-    (Callback)func_801D0F5C,
+    (Callback)Fishing_LoadAreaClut,
     (Callback)Fishing_HudTintBrighten,
 };
-Callback D_801E1D00[3] = {
-    (Callback)func_801D130C,
+Callback g_FishingHudInitStepHandlers[3] = {
+    (Callback)Fishing_InitHudClut,
     (Callback)Fishing_HudTintDarken,
-    (Callback)func_801D1538,
+    (Callback)Fishing_SelectHudMode,
 };
 u8 D_801E1D0C[4] = {
     0xC0,
@@ -164,32 +164,32 @@ Callback g_FishingPromptStepHandlers[13] = {
     (Callback)Fishing_PromptGrowGlyphs, (Callback)Fishing_PromptScrollGlyphs, (Callback)Fishing_PromptShrinkGlyphs,
 };
 Callback g_FishingStepHandlers[17] = {
-    (Callback)Area_DoNothing,        (Callback)func_801D42E4, (Callback)func_801D4378, (Callback)func_801D4570, (Callback)func_801D45F8, (Callback)Fishing_ShopPageSlideIn,
+    (Callback)Area_DoNothing,        (Callback)Fishing_InitCursor, (Callback)Fishing_StepPanelBack, (Callback)func_801D4570, (Callback)func_801D45F8, (Callback)Fishing_ShopPageSlideIn,
     (Callback)Fishing_CatchPageNext, (Callback)Fishing_CatchPageSlideIn, (Callback)Fishing_CatchPageShow, (Callback)Fishing_CatchPageIconOut, (Callback)Fishing_CatchPageIconIn, (Callback)Fishing_CatchPageSlideOut,
-    (Callback)Fishing_RecordInit,         (Callback)func_801D5398, (Callback)Fishing_RecordShow, (Callback)func_801D5574, (Callback)func_801D56F4,
+    (Callback)Fishing_RecordInit,         (Callback)func_801D5398, (Callback)Fishing_RecordShow, (Callback)func_801D5574, (Callback)Fishing_RunSubStepByMode,
 };
-Callback D_801E1FBC[6] = {
+Callback g_FishingModeStepHandlers[6] = {
     (Callback)Fishing_RunSubStep_801D576C, (Callback)Fishing_RunSubStep_801D5C48, (Callback)Fishing_RunSubStep_801D6000,
     (Callback)Fishing_RunSubStep_801D6554, (Callback)Fishing_RunSubStep_801D69E8, (Callback)Fishing_RunSubStep_801D6EC4,
 };
 Callback D_801E1FD4[5] = {
-    (Callback)func_801D57B0, (Callback)func_801D5958, (Callback)func_801D5A48, (Callback)func_801D5B48, (Callback)func_801D5B70,
+    (Callback)func_801D57B0, (Callback)func_801D5958, (Callback)func_801D5A48, (Callback)Fishing_StepAnimationAndDraw, (Callback)func_801D5B70,
 };
 /* Step rows: a sound byte, a state byte, the handler table and two more
  * byte columns, all read with the same row index. */
 static struct FishingStepRows sStepRows = {
     {0x01},
     {0x10, 0x02, 0x14, 0x03, 0x1E, 0x04, 0x10, 0x03, 0x10, 0x04, 0x10, 0x03, 0x10, 0x05, 0x1E, 0x03, 0x10, 0x06, 0x1E, 0xFF, 0x02, 0x00, 0x00},
-    {(Callback)func_801D5C8C, (Callback)func_801D5D88},
+    {(Callback)func_801D5C8C, (Callback)Fishing_ScrollBanner},
     {0x01},
     {0x3C},
     {0x00, 0x02, 0x1E, 0x01, 0x03, 0x3C, 0x02, 0xFF, 0x00, 0x00},
 };
 Callback D_801E2014[4] = {
     (Callback)func_801D6044,
-    (Callback)func_801D6128,
+    (Callback)Fishing_ScrollTitleBanner,
     (Callback)func_801D6414,
-    (Callback)func_801D64E8,
+    (Callback)Fishing_BlinkUntilTimeout,
 };
 static struct FishingBannerRows sBannerRows = {
     {1},
@@ -248,13 +248,13 @@ Callback g_FishingSceneModeHandlers[12] = {
     (Callback)Fishing_CastRun,
     (Callback)Fishing_WaitRun,
     (Callback)Fishing_HookedRun,
-    (Callback)Fishing_RunSubStep_801DC474,
+    (Callback)Fishing_RunFailStep,
     (Callback)Fishing_RunSubStep_801DC590,
     (Callback)Fishing_RunSubStep_801DC64C,
     (Callback)Fishing_RunSubStep_801DC708,
     (Callback)Fishing_MenuRun,
     (Callback)Fishing_RunSubStep_801DD95C,
-    (Callback)Fishing_RunSubStep_801DDBC8,
+    (Callback)Fishing_RunExitStep,
 };
 Callback g_FishingEntryStepHandlers[3] = {
     (Callback)Fishing_EntryBegin,
@@ -283,7 +283,7 @@ Callback g_FishingHookedStepHandlers[15] = {
     (Callback)Fishing_CatchRankSlideIn,   (Callback)Fishing_CatchPage,        (Callback)func_801DBD6C,           (Callback)Fishing_CatchWaitConfirm,
     (Callback)Fishing_CatchWaitAnyButton, (Callback)Fishing_CatchChoose,      (Callback)Fishing_CatchSlideOut,
 };
-Callback D_801E22A4[3] = {
+Callback g_FishingFailStepHandlers[3] = {
     (Callback)Fishing_LureConsume,
     (Callback)Fishing_FailWaitBanner,
     (Callback)Fishing_EndWait,
@@ -299,8 +299,8 @@ Callback D_801E22BC[3] = {
     (Callback)Fishing_EndWait,
 };
 Callback D_801E22C8[2] = {
-    (Callback)func_801DC74C,
-    (Callback)func_801DC7EC,
+    (Callback)Fishing_EntryStart,
+    (Callback)Fishing_EntryEnd,
 };
 Callback g_FishingMenuStepHandlers[5] = {
     (Callback)Fishing_MenuOpen, (Callback)Fishing_MenuWaitOpen, (Callback)Fishing_MenuTabSelect, (Callback)Fishing_MenuTabRun, (Callback)Fishing_MenuClose,
@@ -317,28 +317,28 @@ Callback g_FishingMenuEquipStepHandlers[3] = {
 };
 Callback D_801E22FC[2] = {
     (Callback)func_801DD9A0,
-    (Callback)func_801DDB74,
+    (Callback)Fishing_ResumeWhenCameraStops,
 };
-Callback D_801E2304[4] = {
-    (Callback)func_801DDC0C,
-    (Callback)func_801DDC54,
-    (Callback)func_801DDCB8,
-    (Callback)func_801DDCF8,
+Callback g_FishingExitStepHandlers[4] = {
+    (Callback)Fishing_StartFadeOut,
+    (Callback)Fishing_ExitToEntry,
+    (Callback)Fishing_FadeInScene,
+    (Callback)Fishing_ResumeWhenWindowIdle,
 };
 void (*g_FishingFishStepHandlers[7])(void) = {
     (void (*)(void))Fishing_FishAppear, (void (*)(void))Fishing_FishSwim, (void (*)(void))Fishing_FishTurn,         (void (*)(void))func_801DECDC,
-    (void (*)(void))Fishing_FishFight,  (void (*)(void))Fishing_RunStep,  (void (*)(void))Fishing_RunStep_801E00E0,
+    (void (*)(void))Fishing_FishFight,  (void (*)(void))Fishing_RunCellSnapStep,  (void (*)(void))Fishing_RunCueStep,
 };
 static struct FishingPanelRows sPanelRows = {
     {{0x04, 0x00}, {0x03, 0x00}, {0x02, 0x00}, {0x01, 0x00}, {0x00, 0x00}, {0x01, 0x01}, {0x02, 0x01}, {0x03, 0x01}},
 };
-Callback D_801E2340[2] = {
-    (Callback)func_801DFFEC,
-    (Callback)func_801E0044,
+Callback g_FishingCellSnapStepHandlers[2] = {
+    (Callback)Fishing_StartCellSnap,
+    (Callback)Fishing_StepCellSnap,
 };
-Callback D_801E2348[3] = {
-    (Callback)func_801E0124,
-    (Callback)func_801E01DC,
+Callback g_FishingCueStepHandlers[3] = {
+    (Callback)Fishing_StartCueScene,
+    (Callback)Fishing_WaitCueFlags,
     (Callback)func_801E023C,
 };
 u16 D_801E2354[24] = {

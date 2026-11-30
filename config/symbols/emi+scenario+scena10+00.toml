@@ -27,6 +27,7 @@ Scene_PartsBoardDrawCorner = { addr = 0x801F79E8, type = "func", source = "16x16
 Scene_PartsBoardDrawCounts = { addr = 0x801F7AD4, type = "func", source = "counts of items 0x4E..0x55 in the board window" }
 Scene_PartsBoardDrawWindow = { addr = 0x801F7DDC, type = "func", source = "draws the list window with text and cursor" }
 Scene_RunFrame = { addr = 0x801F7F50, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
+Scene_SelectFrameHandler1 = { addr = 0x801F7F8C, type = "func", source = "Sets the scene frame handler index D_80146872 to 1." }
 Scene_ModeEnterArea = { addr = 0x801F7FA0, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeEnterAreaSetup = { addr = 0x801F8550, type = "func", source = "sets the party, scroll target and camera of the entered area" }
 Scene_ModeRun = { addr = 0x801F8694, type = "func", source = "dispatches the state_04 table" }
