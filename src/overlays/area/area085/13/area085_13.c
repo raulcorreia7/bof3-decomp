@@ -223,7 +223,7 @@ MATCH static void func_801F37C0(void) {
 
 MATCH static void func_801F38D0(void) {
     SELF(Actor)->work[3]             = 7;
-    FIELD(s8, g_CurrentActor, 0x92u) = 0;
+    ((Actor*)g_CurrentActor)->fish_row = 0;
 }
 
 MATCH static void func_801F38F0(void) {

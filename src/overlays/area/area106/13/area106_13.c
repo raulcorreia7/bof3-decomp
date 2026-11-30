@@ -252,7 +252,7 @@ MATCH static void func_801F33D4(s32 size) {
 }
 
 MATCH static void func_801F38E8(void) {
-    FIELD(u8, g_CurrentActor, 0x74u) &= 0xFEu;
+    ((Actor*)g_CurrentActor)->interaction_flags &= 0xFEu;
 
     if (g_CharSlot[g_Game.members[0].chr.character_id] == 0) {
         g_AreaSceneMode           = 1;

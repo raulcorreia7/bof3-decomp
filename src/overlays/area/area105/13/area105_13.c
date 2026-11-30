@@ -11,7 +11,7 @@ MATCH static s32 Area_RunStep(void) {
 MATCH void func_801F2C48(void) {
     if (SCENARIO_PROGRESS == 0x20C) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
-        FIELD(u8, g_Self, 0x2u)++;
+        SELF(Actor)->header.step++;
     }
 }
 
@@ -26,7 +26,7 @@ MATCH void func_801F2CDC(void) {
     if (g_AreaSceneMode == 2) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
-        FIELD(u8, g_Self, 0x2u)++;
+        SELF(Actor)->header.step++;
     }
     func_801F2D9C(0);
 }
