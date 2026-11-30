@@ -16,7 +16,8 @@ extern u16                D_801F4E90[5][16];
 extern FishingLocationRow D_801F4F30[2];
 extern u8                 D_801F4F3C[]; /* the "Manillo" text at +0x10 */
 extern Callback           D_801F4F48[];
-extern Callback           D_801F4F5C[];
+/* D_801F4F5C */
+extern Callback           g_AreaModeRoutines[];
 /* D_801F4F74 */
 extern Callback           g_AreaSubStepRoutines[];
 extern u8                 D_801F4F84[]; /* one four-byte sprite cell per id: w, h, u0, v0 */

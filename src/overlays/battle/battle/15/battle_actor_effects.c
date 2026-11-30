@@ -247,7 +247,7 @@ MATCH void func_800A8D3C(void) {
 
 /* func_800A8D80 */
 MATCH void Battle_UpdateAfterimage(void) {
-    D_800B50D4[SELF(PartyMember)->header.mode]();
+    g_BattleUpdateAfterimageRoutines[SELF(PartyMember)->header.mode]();
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();
     }

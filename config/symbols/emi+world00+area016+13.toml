@@ -24,5 +24,10 @@ Actor_StartFlying = { addr = 0x801F42F8, type = "func", source = "Gives each flo
 Actor_Fly = { addr = 0x801F4528, type = "func", source = "Flies the flock member by its velocity each frame and runs the area projection; frees it once header.flags bit 0x80 is set after it was seen clear (it has left the screen)." }
 Area_RunMode2 = { addr = 0x801F45CC, type = "func", source = "body runs the table the task mode or step selects" }
 Area_StepStreamSetDrawMode = { addr = 0x801F4740, source = "Calls Script_AnimStepLoop, which counts the work record's delay byte down and advances its stream at zero, then Area_SetDrawMode, which stages g_AreaDrawMode into the work record." }
+g_AreaCellCodeStepRoutines = { addr = 0x801F5100, source = "table Area_StepByCellCode dispatches by the cell code" }
+g_AreaStepRoutines = { addr = 0x801F511C, source = "table Area_RunStep dispatches by header.step" }
+g_AreaSubStepRoutines = { addr = 0x801F512C, source = "table Area_RunSubStep dispatches by unk_03" }
+g_AreaModeRoutines = { addr = 0x801F51AC, source = "table Area_RunMode dispatches by header.mode" }
 g_FlockVelocity = { addr = 0x801F51B8, source = "Velocity per facing of the world map flock (x, y), read by Actor_StartFlying." }
 g_FlockScript = { addr = 0x801F51C8, source = "Script and script slot per facing of the world map flock, two bytes each; read by Actor_StartFlying." }
+g_AreaMode2Routines = { addr = 0x801F51D0, source = "table Area_RunMode2 dispatches by header.mode" }

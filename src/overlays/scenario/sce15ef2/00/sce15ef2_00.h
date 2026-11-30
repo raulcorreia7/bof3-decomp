@@ -9,9 +9,12 @@
 
 extern u32      D_801D0C00;
 extern Callback D_801D1B1C[];
-extern Callback D_801D1B2C[];
-extern Callback D_801D1B38[];
-extern Callback D_801D1B48[];
+/* D_801D1B2C */
+extern Callback g_SceneScenario15ScanRoutines[];
+/* D_801D1B38 */
+extern Callback g_SceneScenario15EllipseRoutines[];
+/* D_801D1B48 */
+extern Callback g_SceneScenario15RedGradientRoutines[];
 
 /* func_801D15DC */
 void Scene_ClaimScanBar(void);

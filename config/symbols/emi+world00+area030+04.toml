@@ -182,6 +182,7 @@ Fishing_FishStacksFull = { addr = 0x801E1C10, type = "func", source = "reports w
 Fishing_DrawNewRecord = { addr = 0x801E1C7C, type = "func", source = "blinks the new record sprite every 8 frames" }
 g_FishingHudStepRoutines = { addr = 0x801E1CD4, source = "steps of the HUD" }
 g_FishingHudModeRoutines = { addr = 0x801E1CE8, source = "modes run by step 3 of the HUD" }
+g_FishingSubStepRoutines = { addr = 0x801E1CF8, source = "table Fishing_RunSubStep dispatches by FishingState.sub_index" }
 g_FishingCastGaugeStepRoutines = { addr = 0x801E1D10, source = "cast power gauge steps: idle, start, sweep, label" }
 g_FishingLureStepRoutines = { addr = 0x801E1D20, source = "lure actor steps: idle, cast, fly, settle, float, hooked" }
 g_FishingLureCastSteps = { addr = 0x801E1D38, source = "Four cue rows of lure step and limit read by Fishing_LureCast." }

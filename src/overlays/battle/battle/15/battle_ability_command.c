@@ -6,12 +6,12 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_80096F00 */
 MATCH void Battle_RunAbilityCommand(void) {
-    D_800B43D4[g_Battle.ui_step]();
+    g_BattleAbilityCommandStepRoutines[g_Battle.ui_step]();
 }
 
 /* func_80096F3C */
 MATCH void Battle_RunAbilityCommandMode(void) {
-    D_800B43D4[g_Battle.ui_mode + 6u]();
+    g_BattleAbilityCommandStepRoutines[g_Battle.ui_mode + 6u]();
 }
 
 /* func_80096F78 */
@@ -247,7 +247,7 @@ MATCH void Battle_RunAbilityCommandSubstate(void) {
 
     substate_base = (u8*)(u8*)(PARTY_STATE_PTR);
     substate      = substate_base[0x62E4];
-    D_800B43D4[substate + 8u]();
+    g_BattleAbilityCommandStepRoutines[substate + 8u]();
 }
 
 /* func_80097778 */

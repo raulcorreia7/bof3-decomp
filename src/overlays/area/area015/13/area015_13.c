@@ -28,7 +28,7 @@ MATCH void Area_EnableAllDrawFlags(void) {
 
 /* func_801F2D78 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(D_801F40F0, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->unk_04);
 }
 
 #include "common/util.h"

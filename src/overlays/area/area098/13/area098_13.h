@@ -23,10 +23,14 @@
 #define AREA_SPIN_SCALE_BASE 3
 #define AREA_SPIN_FADE       0x20
 
-extern Callback D_801F5F68[];
-extern Callback D_801F5F7C[];
-extern Callback D_801F5F88[];
-extern Callback D_801F5FAC[];
+/* D_801F5F68 */
+extern Callback g_AreaDeisDissolveRoutines[];
+/* D_801F5F7C */
+extern Callback g_AreaDeisRayRoutines[];
+/* D_801F5F88 */
+extern Callback g_AreaDeisBurstRoutines[];
+/* D_801F5FAC */
+extern Callback g_AreaDeisMoteRoutines[];
 extern void (*D_801F5FBC[])(void* slot);
 
 /* One of the slots at AREA_WORK, 0x38 bytes each: a streak drawn between two points. */

@@ -373,7 +373,8 @@ extern u8                    D_801D0C8C[];
 extern Callback              g_FishingHudStepRoutines[];
 /* D_801E1CE8 */
 extern Callback              g_FishingHudModeRoutines[];
-extern Callback              D_801E1CF8[];
+/* D_801E1CF8 */
+extern Callback              g_FishingSubStepRoutines[];
 extern Callback              D_801E1D00[];
 extern u8                    D_801E1D0C[];
 /* D_801E1D10 */

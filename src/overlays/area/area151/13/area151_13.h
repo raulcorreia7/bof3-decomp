@@ -27,7 +27,8 @@ extern u8       D_801F5420[];
 /* The request selector and the area request slot. */
 extern Callback D_801F542C[];
 /* The state handler tables the dispatchers index. */
-extern Callback D_801F5440[];
+/* D_801F5440 */
+extern Callback g_AreaModeRoutines[];
 /* D_801F5448 */
 extern Callback g_AreaStepRoutines[];
 /* D_801F5458 */

@@ -16,7 +16,8 @@ extern char        D_801F2C14[3];
 extern u8          D_801F4674[12];
 extern u8          D_801F4680[8];
 extern Callback    D_801F46B0[15];
-extern Callback    D_801F46EC[3];
+/* D_801F46EC */
+extern Callback    g_AreaMode2Routines[3];
 extern u8          D_801F46F8[3320];
 extern u16         D_801F53F0[2];
 extern volatile u8 D_801F53F4;

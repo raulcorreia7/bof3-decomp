@@ -10,7 +10,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801F71B8 */
 MATCH void Scene_RunActorStep(void) {
-    SYS_DISPATCH_TASK(D_801FD184, 2, g_Self);
+    SYS_DISPATCH_TASK(g_SceneActorStepRoutines, 2, g_Self);
 }
 
 MATCH void func_801F71FC(void) {
@@ -171,7 +171,7 @@ MATCH void func_801F7E34(s32* pos_a, s32* pos_b, u8 shade) {
 
 /* func_801F7F28 */
 MATCH void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(D_801FD1B8, D_80146872);
+    SYS_DISPATCH_BYTE(g_SceneFrameRoutines, D_80146872);
 }
 
 MATCH void func_801F7F64(void) {

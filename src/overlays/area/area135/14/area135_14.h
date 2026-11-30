@@ -35,7 +35,8 @@ extern char D_801F2C04[];
 
 /* The state handler tables the dispatchers index. */
 extern u8       D_801F61F8[];
-extern Callback D_801F6200[];
+/* D_801F6200 */
+extern Callback g_AreaBlackShipMarkersRoutines[];
 
 /* The panel box words UI_WindowDrawPanelBox draws: x, y, width and height. */
 extern u16 D_801F6210;
@@ -55,12 +56,14 @@ void Area_BlackShipMarkersDrawCross(s32 x, s32 y, s32 z, s32 semitrans);
 /* Whether a party member stands at the cell. */
 bool func_801F60E0(void);
 
-extern Callback D_801F6218[];
+/* D_801F6218 */
+extern Callback g_AreaBlackShipPanelRoutines[];
 
 extern RECT D_801F6230[];
 extern u8   D_801F6248[][4];
 
-extern Callback D_801F6258[];
+/* D_801F6258 */
+extern Callback g_AreaBlackShipGateRoutines[];
 extern u8       D_801F626C[];
 /* The part words the box run's floor and wall quads are queued with: the tag in the high half and
  * the first tile of each face in the low. */
@@ -94,8 +97,10 @@ ASSERT_SIZE(Area135CameraPan, 0x7);
 
 extern Area135CameraPan D_801F6ABC[];
 
-extern Callback D_801F6B34[];
-extern Callback D_801F6B40[];
+/* D_801F6B34 */
+extern Callback g_AreaBlackShipQueueRoutines[];
+/* D_801F6B40 */
+extern Callback g_AreaBlackShipWalkRoutines[];
 /* Sets a texture window rectangle and adds it to the area cell. */
 void            func_801F3004(s32 x, s32 y, s32 width, s32 height);
 /* func_801F37C4 */
@@ -118,8 +123,10 @@ void            Area_BlackShipFreeCells(void);
 s32             func_801F603C(s32 x, s32 y);
 
 extern u8       D_801F6B3C[];
-extern Callback D_801F6B48[];
-extern Callback D_801F6B6C[];
+/* D_801F6B48 */
+extern Callback g_AreaBlackShipLiftRoutines[];
+/* D_801F6B6C */
+extern Callback g_AreaBlackShipSpawnRoutines[];
 extern u8       D_801F6B74[][13];
 
 /* func_80159B9C */

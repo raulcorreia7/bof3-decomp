@@ -9,7 +9,7 @@
 extern u8             D_80146871;
 extern EncounterZone* g_EncounterZones[]; /* the exe declares the lists const; these writers patch a rate */
 /* Step tables the step bytes select. */
-extern void (*D_801F40F0[])(void);
+extern void (*g_AreaSubStepRoutines[])(void);
 
 extern u8 D_801F40F8[];
 extern u8 D_801F40F9[];

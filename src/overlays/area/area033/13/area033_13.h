@@ -22,7 +22,7 @@ extern u8          D_801F4CC8[];
 extern WorldMapMessageRow D_801F4EA4[WORLD_MAP_MESSAGE_ROWS];
 /* The work-step handler table indexed by the record's step byte. */
 /* Step tables the step bytes select. */
-extern void (*D_801F4F78[])(void);
+extern void (*g_AreaModeRoutines[])(void);
 extern void (*g_AreaStepRoutines[])(void);
 extern void (*g_AreaSubStepRoutines[])(void);
 /* The map arrow sprite's width, height, u and v per sprite id. */
@@ -34,7 +34,7 @@ extern void (*D_801F5010[])(void);
 /* D_801F501C */
 /* The script id and tile-mode byte tables indexed by twice the spawn row. */
 /* D_801F502C */
-extern void (*D_801F5034[])(void);
+extern void (*g_AreaMode2Routines[])(void);
 #define AREA_HUD_MASK_TABLE D_801F4FF8
 
 /* func_801F33FC */

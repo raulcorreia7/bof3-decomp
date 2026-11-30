@@ -240,7 +240,7 @@ MATCH void Menu_StartStep0(void) {
 
 /* func_801D1B24 */
 MATCH void Menu_StartStep1(void) {
-    SYS_DISPATCH_BYTE(D_801EC380, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE(g_MenuStartStep1Routines, g_MenuStep.sub_step);
 }
 
 /* func_801D1B60 */

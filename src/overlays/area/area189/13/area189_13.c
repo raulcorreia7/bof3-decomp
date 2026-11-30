@@ -184,7 +184,7 @@ MATCH void Area_CellSetTexture(s32 texture, POLY_FT4* prim) {
 
 /* func_801F343C */
 MATCH void Area_DesertMapSkyRun(void) {
-    SYS_DISPATCH_BYTE(D_801F6238, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaDesertMapSkyRoutines, SELF(Actor)->header.step);
 }
 
 MATCH void func_801F3480(void) {
@@ -652,7 +652,7 @@ MATCH void func_801F4D14(void) {
 
 /* func_801F4D9C */
 MATCH void Area_DesertMapLeaderRun(void) {
-    SYS_DISPATCH_BYTE(D_801F62F4, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaDesertMapLeaderRoutines, SELF(Actor)->header.step);
 }
 
 /* Start the Desert of Death walk: camera, leader height and the encounter pace from the party equipment. */

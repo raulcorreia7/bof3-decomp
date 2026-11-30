@@ -48,7 +48,8 @@ MATCH void Battle_UpdateMenuRowsPanel(void) {
     handlers.steps[BATTLE_PANEL_TASK->state]();
 }
 
-MATCH void func_801E925C(void) {
+/* func_801E925C */
+MATCH void Battle_PanelAdvanceState(void) {
     g_UIPanelCurrent->state += 1;
 }
 
@@ -137,13 +138,14 @@ MATCH void func_801E94D0(void) {
 MATCH void Battle_DoNothing_801E9530(void) {
 }
 
-MATCH void func_801E9538(void) {
+/* func_801E9538 */
+MATCH void Battle_DrawEventPanelMessage(void) {
     u8 index;
     u8 count;
 
     index = BATTLE_PANEL_TASK->selection.slot;
     count = Battle_CountMessageChars(g_BattleEventSlots[index].payload);
-    func_801D8270(g_UIPanelCurrent->pos.vx - 0x10, g_UIPanelCurrent->pos.vy);
+    Battle_DrawEventPanelFrame(g_UIPanelCurrent->pos.vx - 0x10, g_UIPanelCurrent->pos.vy);
     index = BATTLE_PANEL_TASK->selection.slot;
     UI_TextDraw((g_UIPanelCurrent->pos.vx - count * 4 + 38), (g_UIPanelCurrent->pos.vy + 3), g_BattleEventSlots[index].text_style, 18u, g_BattleEventSlots[index].payload);
 }
@@ -535,7 +537,7 @@ MATCH void Battle_UpdateEventPanel(void) {
 
     handlers = g_BattleEventPanelStepRoutines;
     handlers.steps[g_UIPanelCurrent->state]();
-    func_801D7EB0(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy);
+    Battle_DrawMessagePanelFrame(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy);
     index = BATTLE_PANEL_TASK->selection.slot;
     UI_TextDraw((g_UIPanelCurrent->pos.vx + 4), (g_UIPanelCurrent->pos.vy + 3), g_BattleEventSlots[index].text_style, TEXT_LENGTH_MAX, g_BattleEventSlots[index].payload);
 }
@@ -636,13 +638,13 @@ MATCH void Battle_SlideOutMessagePanel(void) {
     } else {
         g_UIPanelCurrent->pos.vy = y - 8;
     }
-    func_801D7EB0(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy);
+    Battle_DrawMessagePanelFrame(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy);
     UI_TextDraw((g_UIPanelCurrent->pos.vx + 4), (g_UIPanelCurrent->pos.vy + 3), 0, TEXT_LENGTH_MAX, g_BattleMessages[((D_801EBF04 - 1) & 0xF)].text);
 }
 
 /* func_801EAAB8 */
 MATCH void Battle_DrawMessagePanel(void) {
-    func_801D7EB0(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy);
+    Battle_DrawMessagePanelFrame(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy);
     UI_TextDraw((g_UIPanelCurrent->pos.vx + 4u), (g_UIPanelCurrent->pos.vy + 3u), 0, TEXT_LENGTH_MAX, g_BattleMessages[D_801EBF04].text);
 }
 

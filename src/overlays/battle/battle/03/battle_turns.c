@@ -6,7 +6,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801D2740 */
 MATCH void Battle_UpdateTurnSetup(void) {
-    D_801EAC04[g_Battle.phase.step]();
+    g_BattleTurnSetupStepRoutines[g_Battle.phase.step]();
 }
 
 /* func_801D277C */
@@ -96,7 +96,7 @@ MATCH void Battle_TurnSetupStep2(void) {
 
 /* func_801D2AA8 */
 MATCH void Battle_UpdateTurns(void) {
-    D_801EAC10[g_Battle.phase.step]();
+    g_BattleTurnsStepRoutines[g_Battle.phase.step]();
     if ((g_PadStates[0].held & g_InputMasks[BATTLE_INPUT_CANCEL]) != 0u) {
         g_Battle.flags &= ~BATTLE_STATE_COMMAND_ARMED;
     }
@@ -104,7 +104,7 @@ MATCH void Battle_UpdateTurns(void) {
 
 /* func_801D2B1C */
 MATCH void Battle_RunTurnsStep0(void) {
-    D_801EAC24[g_Battle.phase.sub_step]();
+    g_BattleTurnsStep0SubStepRoutines[g_Battle.phase.sub_step]();
 }
 
 /* The panel row of the acting battler (at g_Battle.active_battler) and of its target (at
@@ -219,7 +219,7 @@ MATCH void Battle_TurnsStep0Sub1(void) {
 
 /* func_801D3014 */
 MATCH void Battle_RunTurnsStep1(void) {
-    D_801EAC2C[g_Battle.phase.sub_step]();
+    g_BattleTurnsStep1SubStepRoutines[g_Battle.phase.sub_step]();
 }
 
 /* func_801D3050 */
@@ -227,7 +227,7 @@ MATCH void Battle_TurnsStep1Sub0(void) {
     volatile u8* battler;
     u8           i;
 
-    func_801D4850();
+    Battle_ResetFocusCounter();
     if (g_Battle.phase.sub_step == 2 && !BATTLER_IS_PLAYER(g_Battle.active_battler)) {
         for (i = 0; i < 32; i++) {
             g_TextVariables[0][i] = 0;
@@ -260,12 +260,12 @@ MATCH void Battle_TurnsStep1Sub1(void) {
 
 /* func_801D31C0 */
 MATCH void Battle_RunTurnsStep1Sub3(void) {
-    D_801EAC44[g_Battle.ui_step]();
+    g_BattleTurnsStep1Sub3StepRoutines[g_Battle.ui_step]();
 }
 
 /* func_801D31FC */
 MATCH void Battle_TurnsStep1Sub3Ui0(void) {
-    func_801D4850();
+    Battle_ResetFocusCounter();
     Battle_QueueEvent(1, 0, 0, 30, D_801EB082);
     g_BattleMessageState = 1;
     Battle_SetSlotPending(g_Battle.active_battler);
@@ -285,5 +285,5 @@ MATCH void Battle_TurnsStep1Sub3Ui1(void) {
 
 /* func_801D32C8 */
 MATCH void Battle_RunTurnsStep1Sub4(void) {
-    D_801EAC4C[g_Battle.ui_step]();
+    g_BattleTurnsStep1Sub4StepRoutines[g_Battle.ui_step]();
 }

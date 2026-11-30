@@ -690,7 +690,7 @@ MATCH s8 func_801FCD1C(s32 x, s32 y) {
     return 0;
 }
 
-/* needs: D_801FD030 and D_801FD038 declarations. */
+/* needs: D_801FD030 and g_SceneScenario3TestCellTriggerRoutines declarations. */
 /* func_801FCDB4 */
 MATCH s8 Scene_Scenario3TestCellTrigger(s32 entry_x, s32 entry_y) {
     s8  index;
@@ -698,7 +698,7 @@ MATCH s8 Scene_Scenario3TestCellTrigger(s32 entry_x, s32 entry_y) {
 
     index = func_801A7AD8(&D_801FD030, 1, entry_x, entry_y);
     if (index >= 0) {
-        SYS_DISPATCH_BYTE(D_801FD038, index);
+        SYS_DISPATCH_BYTE(g_SceneScenario3TestCellTriggerRoutines, index);
         result = 1;
     } else {
         result = -1;

@@ -115,6 +115,7 @@ Battle_TurnsStep3Sub0 = { addr = 0x801D4028, type = "func", source = "slot 0 of 
 Battle_TurnsStep3Sub1 = { addr = 0x801D409C, type = "func", source = "slot 1 of the step 3 sub-step table" }
 Battle_TurnsStep3Sub2 = { addr = 0x801D42B4, type = "func", source = "slot 2 of the step 3 sub-step table" }
 Battle_TurnsStep4 = { addr = 0x801D43EC, type = "func", source = "table of Battle_UpdateTurns, slot 4" }
+Battle_ResetFocusCounter = { addr = 0x801D4850, type = "func", source = "clears the active party battler's focus counter and action flag unless the action is Focus; callers Battle_TurnsStep1Sub0 and Battle_TurnsStep4" }
 Battle_UpdateRoundEnd = { addr = 0x801D4AC0, type = "func", source = "Battle mode 4: runs the g_BattleStep handler that closes a round; the last one enters mode 5 once g_BattleResult is set and otherwise returns to mode 1." }
 Battle_RunRoundEndStep0 = { addr = 0x801D4AFC, type = "func", source = "dispatches the sub-step table by phase.sub_step; slot 0 of Battle_UpdateRoundEnd" }
 Battle_RoundEndStep0Sub0 = { addr = 0x801D4B38, type = "func", source = "slot 0 of the round-end step 0 sub-step table" }
@@ -150,6 +151,8 @@ Battle_ResultStep4Sub3 = { addr = 0x801D74D4, type = "func", source = "slot 3 of
 Battle_DrawPartyPanel = { addr = 0x801D750C, type = "func", source = "Draws the party panel, one cell per party member." }
 Battle_DrawPanels = { addr = 0x801D7A40, type = "func", source = "Draws the queued battle panels and the two entrance origins around (x, y)." }
 Battle_DrawIcon = { addr = 0x801D7D10, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_DrawMessagePanelFrame = { addr = 0x801D7EB0, type = "func", source = "BattleDrawPanelFrame of the message panel size; called by Battle_DrawMessagePanel, Battle_SlideOutMessagePanel and Battle_UpdateEventPanel" }
+Battle_DrawEventPanelFrame = { addr = 0x801D8270, type = "func", source = "BattleDrawPanelFrame of the event panel size; called by the event panel text draw" }
 Battle_DrawEnemyPanel = { addr = 0x801D8690, type = "func", source = "battle/03: draws the enemy selection panel placed by Battle_PlaceEnemyPanel (frame via Battle_DrawWindowTile and Battle_DrawPanelShape, name via UI_TextDrawString, border via Battle_DrawPanelLine and Battle_DrawLine)" }
 Battle_DrawEnemyNamePanel = { addr = 0x801D8AE4, type = "func", source = "Draws the 0x4B-pixel name panel of enemy slot minus 3 at (x, y) in the window style colour, with the enemy name text when func_801DA69C allows it and an icon in place when its unk_7F is 1." }
 Battle_OpenPartyPanel = { addr = 0x801D9304, type = "func", source = "Opens panel task 1 for the party list: sizes it from the party count through D_801EAF27 and places it at x 0xF0. Called by Battle_OpenPanels." }
@@ -368,20 +371,24 @@ Battle_UpdateFormChange = { addr = 0x801E7818, type = "func", source = "Runs the
 Battle_StartFormChange = { addr = 0x801E7888, type = "func", source = "Form change step 0: flags the battler as changing form." }
 Battle_WaitFormChange = { addr = 0x801E78F0, type = "func", source = "Form change step 1: waits for the form change to be ready." }
 Battle_StartCharacterLoad = { addr = 0x801E7948, type = "func", source = "Starts the EMI load of the party sprite archive of g_EmiLoadedCharacterIndex (front or back by the facing of g_BattleEffectBattler; the BPLD and BPLU archives, or the 513 to 520 variants of the reload) and advances the mode." }
+Battle_IsDragonFormQueued = { addr = 0x801E7B34, type = "func", source = "true when a party battler has the dragon-form-queued action flag; caller Battle_StartCharacterLoad" }
 Battle_RebuildFormBattler = { addr = 0x801E7BA0, type = "func", source = "Form change step 3: when the archive is loaded, rebuilds the party battler from its template." }
 Battle_EndFormChange = { addr = 0x801E8558, type = "func", source = "Form change step 4: fades the battler in, then clears its form change and dragon form flags." }
 Battle_UpdateFormRestore = { addr = 0x801E862C, type = "func", source = "Runs the form restore effect step." }
 Battle_StartFormRestore = { addr = 0x801E8684, type = "func", source = "Form restore step 0: rebuilds the party battler from its template in place." }
 Battle_EndFormRestore = { addr = 0x801E8D04, type = "func", source = "Form restore step 1: fades the battler in, then clears its form change and dragon form flags." }
+Battle_PlaceAilmentActor = { addr = 0x801E8DD8, type = "func", source = "positions the ailment actor at the party panel offsets by character and facing; called by Battle_StartAilmentActor and Battle_RunAilmentActor" }
 Battle_NextAilment = { addr = 0x801E8FA8, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_UpdatePanel = { addr = 0x801E9074, type = "func", source = "Runs the current battle panel task: its mode selects the update routine." }
 Battle_UpdatePartyPanel = { addr = 0x801E90FC, type = "func", source = "Party panel mode: runs the panel state step." }
 Battle_SlideInPartyPanel = { addr = 0x801E915C, type = "func", source = "Party panel state 0: slides the panel up to y 200, then draws it." }
 Battle_HoldPartyPanel = { addr = 0x801E91CC, type = "func", source = "Party panel state 1: draws the panel in place." }
 Battle_UpdateMenuRowsPanel = { addr = 0x801E91FC, type = "func", source = "Menu rows panel mode: runs the panel state step." }
+Battle_PanelAdvanceState = { addr = 0x801E925C, type = "func", source = "increments the current panel task state" }
 Battle_DrawMenuPanels = { addr = 0x801E927C, type = "func", source = "Draws the five battle menu panels at the panel position and ages their widths." }
 Battle_AnimatePanels = { addr = 0x801E9390, type = "func", source = "Menu panel state 1: grows the selected panel width, shrinks the others, draws the panels." }
 Battle_DoNothing_801E9530 = { addr = 0x801E9530, type = "func", source = "empty" }
+Battle_DrawEventPanelMessage = { addr = 0x801E9538, type = "func", source = "draws the event slot payload text over its panel frame using the character count" }
 Battle_UpdateEnemyPanel = { addr = 0x801E960C, type = "func", source = "Updates the battle menu panel." }
 Battle_StartEnemyPanel = { addr = 0x801E97A8, type = "func", source = "Enemy panel state 0: sets the gauge from the selected enemy's HP." }
 Battle_ShowEnemyPanel = { addr = 0x801E9910, type = "func", source = "Enemy panel state 1: draws the enemy name panel and lights it when targeted." }
@@ -409,8 +416,25 @@ Battle_CountMessageChars = { addr = 0x801EAB6C, type = "func", source = "Counts 
 g_BattleCommandStepRoutines = { addr = 0x801EABB8, source = "The command mode's five steps." }
 g_BattleCommandPanelStepRoutines = { addr = 0x801EABD8, source = "The command panel's three steps." }
 g_BattleRunCommandStepRoutines = { addr = 0x801EABE4, source = "The command handlers, eight per sub-step." }
+g_BattleTurnSetupStepRoutines = { addr = 0x801EAC04, source = "table Battle_UpdateTurnSetup dispatches by g_Battle.phase.step" }
+g_BattleTurnsStepRoutines = { addr = 0x801EAC10, source = "table Battle_UpdateTurns dispatches by g_Battle.phase.step" }
+g_BattleTurnsStep0SubStepRoutines = { addr = 0x801EAC24, source = "table Battle_RunTurnsStep0 dispatches by g_Battle.phase.sub_step" }
+g_BattleTurnsStep1SubStepRoutines = { addr = 0x801EAC2C, source = "table Battle_RunTurnsStep1 dispatches by g_Battle.phase.sub_step" }
+g_BattleTurnsStep1Sub3StepRoutines = { addr = 0x801EAC44, source = "table Battle_RunTurnsStep1Sub3 dispatches by g_Battle.ui_step" }
+g_BattleTurnsStep1Sub4StepRoutines = { addr = 0x801EAC4C, source = "table Battle_RunTurnsStep1Sub4 dispatches by g_Battle.ui_step" }
 g_BattleRecallAbilities = { addr = 0x801EAC58, source = "Abilities that Recall can cast." }
 g_BattleMagicShuffleAbilities = { addr = 0x801EAC78, source = "Abilities that MagicShuffle and Trump can cast." }
+g_BattleTurnsStep1Sub5StepRoutines = { addr = 0x801EAC98, source = "table Battle_RunTurnsStep1Sub5 dispatches by g_Battle.ui_step" }
+g_BattleTurnsStep2SubStepRoutines = { addr = 0x801EACA4, source = "table Battle_RunTurnsStep2 dispatches by g_Battle.phase.sub_step" }
+g_BattleTurnsStep3SubStepRoutines = { addr = 0x801EACB0, source = "table Battle_RunTurnsStep3 dispatches by g_Battle.phase.sub_step" }
+g_BattleRoundEndStepRoutines = { addr = 0x801EACBC, source = "table Battle_UpdateRoundEnd dispatches by g_Battle.phase.step" }
+g_BattleRoundEndStep0SubStepRoutines = { addr = 0x801EACC8, source = "table Battle_RunRoundEndStep0 dispatches by g_Battle.phase.sub_step" }
+g_BattleResultStepRoutines = { addr = 0x801EACD4, source = "table Battle_UpdateResult dispatches by g_Battle.phase.step" }
+g_BattleResultStep0SubStepRoutines = { addr = 0x801EACE8, source = "table Battle_RunResultStep0 dispatches by g_Battle.phase.sub_step" }
+g_BattleResultStep1SubStepRoutines = { addr = 0x801EACF4, source = "table Battle_RunResultStep1 dispatches by g_Battle.phase.sub_step" }
+g_BattleResultStep2SubStepRoutines = { addr = 0x801EAD00, source = "table Battle_RunResultStep2 dispatches by g_Battle.phase.sub_step" }
+g_BattleResultStep3SubStepRoutines = { addr = 0x801EAD0C, source = "table Battle_RunResultStep3 dispatches by g_Battle.phase.sub_step" }
+g_BattleResultStep4SubStepRoutines = { addr = 0x801EAD20, source = "table Battle_RunResultStep4 dispatches by g_Battle.phase.sub_step" }
 s_BattlePanelOffsets = { addr = 0x801EAE94, source = "Battle panel positions." }
 g_BattleTurnPriorityMultipliers = { addr = 0x801EAF3C, source = "Turn priority multipliers." }
 g_BattleLevelThresholds = { addr = 0x801EAF88, source = "Battler level thresholds." }
@@ -422,12 +446,41 @@ g_BattlePanelOffsets = { addr = 0x801EB0B0, source = "Battle panel positions." }
 D_801EB0B1 = { addr = 0x801EB0B1, alias = true, source = "Position offsets by party character (8 bytes each) and facing (2 bytes each) that func_801D3624 adds to the target position." }
 s_BattlePanelYOffsets = { addr = 0x801EB108, source = "Battle panel vertical positions." }
 g_BattlePartyModeRoutines = { addr = 0x801EB120, source = "party mode handlers, indexed by the party actor's mode and run by Battle_DispatchPartyMode" }
+g_BattlePartyMode3StepRoutines = { addr = 0x801EB154, source = "step table indexed by header.step in mode 3 of g_BattlePartyModeRoutines" }
+g_BattlePartyCharacterStepRoutines = { addr = 0x801EB15C, source = "handler per character id, read by Battle_PartyRunCharacterStep" }
+g_BattlePartyDragonFormCharacterRoutines = { addr = 0x801EB188, source = "handler Battle_PartyRunCharacterStep picks instead of the character one when a dragon form is queued" }
 s_BattleCharacterSprites = { addr = 0x801EB18C, source = "Battle sprite step ids per party character." }
 g_BattleTaskStepRoutines = { addr = 0x801EB1B4, source = "Battle task state handlers." }
+g_BattlePartyMode6StepRoutines = { addr = 0x801EB1BC, source = "step table indexed by header.step in Battle_PartyRunMode6" }
+g_BattlePartyMode6Step1PhaseRoutines = { addr = 0x801EB1D4, source = "phase table indexed by unk_03 in Battle_PartyRunMode6Step1" }
+g_BattlePartyMode6Step3PhaseRoutines = { addr = 0x801EB1E0, source = "phase table indexed by unk_03 in Battle_PartyRunMode6Step3" }
+g_BattlePartyMode6Step4PhaseRoutines = { addr = 0x801EB1F4, source = "phase table indexed by unk_03 in Battle_PartyRunMode6Step4" }
+g_BattlePartyMode6Step4PhaseSubRoutines = { addr = 0x801EB210, source = "sub-phase table indexed by unk_04 in Battle_PartyRunMode6Step4Phase" }
+g_BattlePartyMode6Step5PhaseRoutines = { addr = 0x801EB218, source = "phase table indexed by unk_03 in Battle_PartyRunMode6Step5" }
+g_BattlePartyMode7StepRoutines = { addr = 0x801EB224, source = "step table indexed by header.step in Battle_PartyRunMode7" }
 g_BattleCharacterStepIds = { addr = 0x801EB230, source = "Step id of each character (0x28 entries) that func_801E16B4 stores in the task byte 0x09 by character_id." }
+g_BattlePartyMode8StepRoutines = { addr = 0x801EB258, source = "step table indexed by header.step in Battle_PartyRunMode8" }
+g_BattlePartyMode10StepRoutines = { addr = 0x801EB26C, source = "step table indexed by header.step in Battle_PartyRunMode10" }
+g_BattlePartyMode12StepRoutines = { addr = 0x801EB274, source = "step table indexed by header.step in Battle_PartyRunMode12" }
+g_BattlePartyDragonFormStepRoutines = { addr = 0x801EB27C, source = "step table indexed by header.step in Battle_PartyRunDragonFormStep" }
+g_BattleUpdateEnemiesRoutines = { addr = 0x801EB294, source = "table Battle_UpdateEnemies dispatches by its mode, step or sub-step index" }
 g_BattleEnemies = { addr = 0x801EB2E8, alias = true, source = "The enemy battlers." }
 s_BattlePartialPartyTargetWeights = { addr = 0x801EB394, source = "Target weights for a party with two active members." }
 s_BattleFullPartyTargetWeights = { addr = 0x801EB39C, source = "Target weights for a party with three active members." }
+g_BattleEnemyModeRoutines = { addr = 0x801EB3B0, source = "mode table indexed by header.mode in Battle_DispatchEnemyMode" }
+g_BattleEnemyMode1StepRoutines = { addr = 0x801EB3E4, source = "step table indexed by header.step in Battle_EnemyRunMode1" }
+g_BattleEnemyMode1Step0PhaseRoutines = { addr = 0x801EB3EC, source = "phase table indexed by unk_03 in Battle_EnemyRunMode1Step0" }
+g_BattleEnemyMode1Step1PhaseRoutines = { addr = 0x801EB3F4, source = "phase table indexed by unk_03 in Battle_EnemyRunMode1Step1" }
+g_BattleEnemyMode3StepRoutines = { addr = 0x801EB3FC, source = "step table indexed by header.step in mode 3 of g_BattleEnemyModeRoutines" }
+g_BattleEnemyMode5StepRoutines = { addr = 0x801EB404, source = "step table indexed by header.step in Battle_EnemyRunMode5" }
+g_BattleEnemyMode6StepRoutines = { addr = 0x801EB40C, source = "step table indexed by header.step in Battle_EnemyRunMode6" }
+g_BattleEnemyMode6Step1PhaseRoutines = { addr = 0x801EB424, source = "phase table indexed by unk_03 in Battle_EnemyRunMode6Step1" }
+g_BattleEnemyMode6Step3PhaseRoutines = { addr = 0x801EB430, source = "phase table indexed by unk_03 in Battle_EnemyRunMode6Step3" }
+g_BattleEnemyMode6Step4PhaseRoutines = { addr = 0x801EB444, source = "phase table indexed by unk_03 in Battle_EnemyRunMode6Step4" }
+g_BattleEnemyMode6Step5PhaseRoutines = { addr = 0x801EB454, source = "phase table indexed by unk_03 in Battle_EnemyRunMode6Step5" }
+g_BattleEnemyMode7StepRoutines = { addr = 0x801EB460, source = "step table indexed by header.step in Battle_EnemyRunMode7" }
+g_BattleEnemyMode8StepRoutines = { addr = 0x801EB46C, source = "step table indexed by header.step in Battle_EnemyRunMode8" }
+g_BattleEnemyEscapeStepRoutines = { addr = 0x801EB478, source = "step table indexed by header.step in Battle_EnemyRunEscapeStep" }
 s_BattleBattlerStepIds = { addr = 0x801EB494, source = "Step ids of the battlers." }
 g_BattleActorTurn = { addr = 0x801EB4D8, source = "the acting party battler's BattleTurn, set with g_BattleMessageSlot in Battle_NextCommandMember (emi/battle/battle/03 owns the cell); the target pickers write command.target, command.type and command.id, Battle_StartDefend sets the defending damage flag" }
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }

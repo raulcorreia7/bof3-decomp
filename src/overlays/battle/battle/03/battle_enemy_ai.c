@@ -17,7 +17,7 @@ MATCH void Battle_UpdateEnemies(void) {
                 }
                 D_801EB298[g_BattleCurrentEnemy->unk_F0]();
             } else {
-                D_801EB294[enemy->unk_F0]();
+                g_BattleUpdateEnemiesRoutines[enemy->unk_F0]();
             }
         }
     }
@@ -413,7 +413,7 @@ MATCH u8 Battle_IsEnemyBlockedOnce(void) {
 
 /* func_801E31C8 */
 MATCH void Battle_DispatchEnemyMode(void) {
-    D_801EB3B0[SELF(PartyMember)->header.mode]();
+    g_BattleEnemyModeRoutines[SELF(PartyMember)->header.mode]();
 }
 
 /* func_801E320C */
@@ -429,12 +429,12 @@ MATCH void Battle_EnemyModeInit(void) {
 
 /* func_801E32AC */
 MATCH void Battle_EnemyRunMode1(void) {
-    D_801EB3E4[SELF(PartyMember)->header.step]();
+    g_BattleEnemyMode1StepRoutines[SELF(PartyMember)->header.step]();
 }
 
 /* func_801E32F0 */
 MATCH void Battle_EnemyRunMode1Step0(void) {
-    D_801EB3EC[SELF(PartyMember)->unk_03]();
+    g_BattleEnemyMode1Step0PhaseRoutines[SELF(PartyMember)->unk_03]();
 }
 
 /* clears local work flag 0x40, selects enemy mode 0, then resets the
@@ -480,7 +480,7 @@ MATCH void Battle_EnemyGrowIn(void) {
 
 /* func_801E3438 */
 MATCH void Battle_EnemyRunMode1Step1(void) {
-    D_801EB3F4[SELF(PartyMember)->unk_03]();
+    g_BattleEnemyMode1Step1PhaseRoutines[SELF(PartyMember)->unk_03]();
 }
 
 /* func_801E347C */
@@ -559,14 +559,14 @@ MATCH void Battle_EnemyRequestStance(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-/* runs the work area's step handler (D_801EB3FC[unk_02]); while bit 0x20 of the enemy's reach is set it
+/* runs the work area's step handler (g_BattleEnemyMode3StepRoutines[unk_02]); while bit 0x20 of the enemy's reach is set it
  * steps the active queued slot's signed level (flipping at 12 and -12) and sets the area's unk_34 or unk_38 from the
  * slot word plus level << 9; calls Battle_IsEnemyBlocked unless bit 0x1000 of unk_100 is set.
  */
 MATCH void func_801E3638(void) {
     PartyMember* work;
 
-    D_801EB3FC[SELF(PartyMember)->header.step]();
+    g_BattleEnemyMode3StepRoutines[SELF(PartyMember)->header.step]();
     if (g_BattleCurrentEnemy->status & STATUS_CONFUSED) {
         if (g_BattleCurrentEnemy->turn.damage_flags.value & BATTLER_DAMAGE_UNK_11) {
             if (++g_BattleEffects[SELF(PartyMember)->slot].arg.sway >= 12) {
@@ -638,7 +638,7 @@ MATCH void Battle_EnemyModeStartAction(void) {
 
 /* func_801E3A00 */
 MATCH void Battle_EnemyRunMode5(void) {
-    D_801EB404[SELF(PartyMember)->header.step]();
+    g_BattleEnemyMode5StepRoutines[SELF(PartyMember)->header.step]();
 }
 
 /* func_801E3A44 */
@@ -672,7 +672,7 @@ MATCH void Battle_EnemyEndStrike(void) {
 
 /* func_801E3B68 */
 MATCH void Battle_EnemyRunMode6(void) {
-    D_801EB40C[SELF(PartyMember)->header.step]();
+    g_BattleEnemyMode6StepRoutines[SELF(PartyMember)->header.step]();
 }
 
 /* func_801E3BAC */
@@ -683,7 +683,7 @@ MATCH void Battle_EnemyEnterStep1(void) {
 
 /* func_801E3BD0 */
 MATCH void Battle_EnemyRunMode6Step1(void) {
-    D_801EB424[SELF(PartyMember)->unk_03]();
+    g_BattleEnemyMode6Step1PhaseRoutines[SELF(PartyMember)->unk_03]();
 }
 
 /* FAKE: a second symbol forces the separate %hi/%lo load retail has. */
@@ -864,7 +864,7 @@ MATCH u8 func_801E4368(void) {
 
 /* func_801E4490 */
 MATCH void Battle_EnemyRunMode6Step3(void) {
-    D_801EB430[SELF(PartyMember)->unk_03]();
+    g_BattleEnemyMode6Step3PhaseRoutines[SELF(PartyMember)->unk_03]();
 }
 
 /* clears the current enemy's deferred halfword, resets the local work point pair, runs the mirror helper,
@@ -925,7 +925,7 @@ MATCH void func_801E46EC(void) {
 
 /* func_801E4760 */
 MATCH void Battle_EnemyRunMode6Step4(void) {
-    D_801EB444[SELF(PartyMember)->unk_03]();
+    g_BattleEnemyMode6Step4PhaseRoutines[SELF(PartyMember)->unk_03]();
 }
 
 /* func_801E47A4 */
@@ -998,7 +998,7 @@ MATCH void Battle_EnemyShrinkDefeat(void) {
 
 /* func_801E4928 */
 MATCH void Battle_EnemyRunMode6Step5(void) {
-    D_801EB454[SELF(PartyMember)->unk_03]();
+    g_BattleEnemyMode6Step5PhaseRoutines[SELF(PartyMember)->unk_03]();
 }
 
 /* func_801E496C */
@@ -1043,7 +1043,7 @@ MATCH void Battle_EnemyEndHpChange(void) {
 
 /* func_801E4AE8 */
 MATCH void Battle_EnemyRunMode7(void) {
-    D_801EB460[SELF(PartyMember)->header.step]();
+    g_BattleEnemyMode7StepRoutines[SELF(PartyMember)->header.step]();
 }
 
 /* func_801E4B2C */
@@ -1107,7 +1107,7 @@ MATCH void Battle_EnemyAdvanceMode(void) {
 
 /* func_801E4D8C */
 MATCH void Battle_EnemyRunMode8(void) {
-    D_801EB46C[SELF(PartyMember)->header.step]();
+    g_BattleEnemyMode8StepRoutines[SELF(PartyMember)->header.step]();
     Battle_EnemyResetWhenEffectPlaying();
 }
 
@@ -1162,7 +1162,7 @@ MATCH void Battle_EnemyResetWhenEffectPlaying(void) {
 
 /* func_801E4F64 */
 MATCH void Battle_EnemyRunEscapeStep(void) {
-    D_801EB478[SELF(PartyMember)->header.step]();
+    g_BattleEnemyEscapeStepRoutines[SELF(PartyMember)->header.step]();
 }
 
 /* func_801E4FA8 */

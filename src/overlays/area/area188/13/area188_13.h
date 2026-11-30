@@ -33,9 +33,12 @@ extern u8 D_801F4DF0[];
 
 /* The scratchpad work row the state dispatchers read. */
 /* The per-state handler tables the dispatchers index. */
-extern Callback D_801F4DF4[];
-extern Callback D_801F4DFC[];
-extern Callback D_801F4E04[];
+/* D_801F4DF4 */
+extern Callback g_AreaBlackShipPulseRoutines[];
+/* D_801F4DFC */
+extern Callback g_AreaBlackShipPulseReleaseRoutines[];
+/* D_801F4E04 */
+extern Callback g_AreaBlackShipLaunchRoutines[];
 /* The fade ramp index and the fade colour it selects. */
 extern u8       D_801F689C;
 extern u8       D_801F68A0;
