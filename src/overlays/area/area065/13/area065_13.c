@@ -185,7 +185,7 @@ MATCH static void Area_HudBoxSlideIn(void) {
         actor->work[0]++;
     }
 
-    if (D_801454F2 != 0 && SELF(Actor)->param.unk_0B != 0) {
+    if (D_801454F2 != 0 && SELF(Actor)->param.value != 0) {
         goto force; /* skips the 0x100 test: force state byte 0x03 */
     }
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
@@ -205,15 +205,15 @@ MATCH static void Area_HudBoxHold(void) {
     Actor* work;
 
     work = SELF(Actor);
-    if (work->param.unk_0B == 0) {
+    if (work->param.value == 0) {
         work->timer++;
         work = SELF(Actor);
         if (work->timer >= 90) {
-            work->param.unk_0B++;
+            work->param.value++;
         }
     }
 
-    if (D_801454F2 != 0 && SELF(Actor)->param.unk_0B != 0) {
+    if (D_801454F2 != 0 && SELF(Actor)->param.value != 0) {
         goto bump; /* skips the 0x100 test: advance state byte 0x03 */
     }
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {

@@ -191,8 +191,8 @@ MATCH static void func_801F32B8(void) {
     selection = D_801F4CE0[index];
     result    = Actor_ClaimSlot(1, 0, selection, x, y);
     if ((u8)result != GAME_NONE) {
-        work               = SELF(Actor);
-        work->param.unk_0B = result;
+        work              = SELF(Actor);
+        work->param.value = result;
     }
 }
 

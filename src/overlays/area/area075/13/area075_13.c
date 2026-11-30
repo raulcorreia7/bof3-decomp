@@ -13,11 +13,11 @@ MATCH static void Area_RunMode(void) {
 }
 
 MATCH s32 func_801F2CE4(void) {
-    D_801F58CE[SELF(Actor)->param.unk_0B] = SELF(SpawnedActor) - g_SpawnedActors;
-    SELF(Actor)->counter                  = 0x80;
-    SELF(Actor)->vel.x                    = 0;
-    SELF(Actor)->work[3]                  = 0x1E;
-    SELF(Actor)->tint.steps.delta.r       = -0x80;
+    D_801F58CE[SELF(Actor)->param.value] = SELF(SpawnedActor) - g_SpawnedActors;
+    SELF(Actor)->counter                 = 0x80;
+    SELF(Actor)->vel.x                   = 0;
+    SELF(Actor)->work[3]                 = 0x1E;
+    SELF(Actor)->tint.steps.delta.r      = -0x80;
     SELF(Actor)->header.mode += 1;
 }
 
@@ -153,11 +153,11 @@ MATCH static void Area_SpawnFiveActors(void) {
         slot = g_ScratchPad.cells.halves[0] = Actor_FindFreeField();
         if (slot != 0xFF) {
             Actor_SpawnFromRecord(D_801F57B0[i]);
-            work               = SELF(Actor);
-            work->pos.x.fixed  = actor->pos.x.fixed + TO_COORD(3);
-            work->pos.y.fixed  = actor->pos.y.fixed;
-            work->pos.z.fixed  = actor->pos.z.fixed;
-            work->param.unk_0B = i;
+            work              = SELF(Actor);
+            work->pos.x.fixed = actor->pos.x.fixed + TO_COORD(3);
+            work->pos.y.fixed = actor->pos.y.fixed;
+            work->pos.z.fixed = actor->pos.z.fixed;
+            work->param.value = i;
         }
     }
     SELF_SET(actor);
@@ -170,7 +170,7 @@ MATCH static void Area_RunSubStep(void) {
 }
 
 MATCH static void func_801F3414(void) {
-    SELF(Actor)->vel.z    = D_801F5810[SELF(Actor)->param.unk_0B];
+    SELF(Actor)->vel.z    = D_801F5810[SELF(Actor)->param.value];
     SELF(Actor)->rotation = 3;
     SELF(Actor)->work[1]  = 1;
     g_ScriptState->cursor -= 2;

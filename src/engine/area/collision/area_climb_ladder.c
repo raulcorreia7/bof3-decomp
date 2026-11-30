@@ -179,7 +179,7 @@ MATCH void Area_SearchGive(void) {
             }
         }
         actor_slot = g_Game.current->status.field.slot;
-        if (!(g_Actors[actor_slot].param.unk_0B & 0x1)) {
+        if (!(g_Actors[actor_slot].param.value & 0x1)) {
             saved_work = SELF(Actor);
             SELF_SET(&g_Actors[actor_slot]);
             Script_Select(1U);

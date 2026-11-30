@@ -132,7 +132,7 @@ MATCH static void Area_GarrFightBlinkStart(void) {
 
     g_Actors[SELF(Actor)->work[1]].header.flags = 1;
     work                                        = g_Self;
-    if (work->param.unk_0B != 0) {
+    if (work->param.value != 0) {
         selector = g_Game.members[0].unk_4B;
     } else {
         selector = g_Actors[2].script_record;
@@ -145,10 +145,10 @@ MATCH static void Area_GarrFightBlinkStart(void) {
 
     scratch  = (s16*)&g_ScratchPad;
     *scratch = work->work[0];
-    Actor_SpawnFromRecord(D_801F3D4C + work->param.unk_0B * 17);
+    Actor_SpawnFromRecord(D_801F3D4C + work->param.value * 17);
     Script_Begin(D_801F3D70[index].script_index, D_801F3D70[index].position);
     *scratch = work->work[1];
-    Actor_SpawnFromRecord(D_801F3D4C + work->param.unk_0B * 17);
+    Actor_SpawnFromRecord(D_801F3D4C + work->param.value * 17);
     Script_Begin(D_801F3D70[index].script_index, D_801F3D70[index].position);
     SELF_SET(work);
 
@@ -173,7 +173,7 @@ MATCH static void Area_GarrFightBlinkStep(void) {
 
     if (SELF(Actor)->timer != 0) {
         battler = &D_801469B8;
-        if (SELF(Actor)->param.unk_0B != 0) {
+        if (SELF(Actor)->param.value != 0) {
             battler = g_Game.members;
         }
         battler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
@@ -181,7 +181,7 @@ MATCH static void Area_GarrFightBlinkStep(void) {
         return;
     }
     battler2 = &D_801469B8;
-    if (SELF(Actor)->param.unk_0B != 0) {
+    if (SELF(Actor)->param.value != 0) {
         battler2 = g_Game.members;
     }
     battler2->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;

@@ -142,10 +142,10 @@ MATCH static void Area_FactoryEntrancePanelRun(void) {
 
 /* func_801F33F8 */
 MATCH static void Area_FactoryEntrancePanelStart(void) {
-    SELF(Actor)->param.unk_0B = COORD_INT(SELF(Actor)->pos.x);
-    SELF(Actor)->pos.x.fixed  = D_801F4658[SELF(Actor)->param.unk_0B * 2] << 16;
-    SELF(Actor)->pos.y.fixed  = D_801F4659[SELF(Actor)->param.unk_0B * 2] << 16;
-    if (SYS_TestFlag(D_80144ED0, D_801F463C[SELF(Actor)->param.unk_0B])) {
+    SELF(Actor)->param.value = COORD_INT(SELF(Actor)->pos.x);
+    SELF(Actor)->pos.x.fixed = D_801F4658[SELF(Actor)->param.value * 2] << 16;
+    SELF(Actor)->pos.y.fixed = D_801F4659[SELF(Actor)->param.value * 2] << 16;
+    if (SYS_TestFlag(D_80144ED0, D_801F463C[SELF(Actor)->param.value])) {
         SELF(Actor)->header.step++;
         Area_FactoryEntrancePanelShown();
     } else {
@@ -159,11 +159,11 @@ MATCH static void Area_FactoryEntrancePanelShown(void) {
     u8* flags;
 
     flags = D_80144ED0;
-    if (!SYS_TestFlag(flags, D_801F463C[SELF(Actor)->param.unk_0B])) {
+    if (!SYS_TestFlag(flags, D_801F463C[SELF(Actor)->param.value])) {
         SELF(Actor)->timer = 9;
         SELF(Actor)->header.step++;
     }
-    Area_FactoryEntranceDrawPanel(SELF(Actor)->param.unk_0B + SYS_TestFlag(flags, D_801F4640[SELF(Actor)->param.unk_0B]) * 4 + 1, 0x40);
+    Area_FactoryEntranceDrawPanel(SELF(Actor)->param.value + SYS_TestFlag(flags, D_801F4640[SELF(Actor)->param.value]) * 4 + 1, 0x40);
     Area_FactoryEntranceDrawPanelLine();
 }
 
@@ -174,13 +174,13 @@ MATCH static void Area_FactoryEntrancePanelFall(void) {
         SELF(Actor)->header.step++;
     }
     Area_FactoryEntranceDrawPanel(0, 0x40);
-    Area_FactoryEntranceDrawPanel(SELF(Actor)->param.unk_0B + SYS_TestFlag(D_80144ED0, D_801F4640[SELF(Actor)->param.unk_0B]) * 4 + 1, SELF(Actor)->timer << 3);
+    Area_FactoryEntranceDrawPanel(SELF(Actor)->param.value + SYS_TestFlag(D_80144ED0, D_801F4640[SELF(Actor)->param.value]) * 4 + 1, SELF(Actor)->timer << 3);
     Area_FactoryEntranceDrawPanelLine();
 }
 
 /* func_801F364C */
 MATCH static void Area_FactoryEntrancePanelHidden(void) {
-    if (SYS_TestFlag(D_80144ED0, D_801F463C[SELF(Actor)->param.unk_0B])) {
+    if (SYS_TestFlag(D_80144ED0, D_801F463C[SELF(Actor)->param.value])) {
         SELF(Actor)->timer = 9;
         SELF(Actor)->header.step++;
     }

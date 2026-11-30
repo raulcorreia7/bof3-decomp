@@ -347,12 +347,12 @@ MATCH static void Area_ZubloSceneRun(void) {
 MATCH static void Area_ZubloSceneStart(void) {
     Actor* work = SELF(Actor);
 
-    work->timer               = 0;
-    work->pos.x.fixed         = TO_COORD(87);
-    work->pos.y.fixed         = TO_COORD(20);
-    COORD_INT(work->pos.z)    = -0x100;
-    work->unk_32              = 0;
-    SELF(Actor)->param.unk_0B = 0;
+    work->timer              = 0;
+    work->pos.x.fixed        = TO_COORD(87);
+    work->pos.y.fixed        = TO_COORD(20);
+    COORD_INT(work->pos.z)   = -0x100;
+    work->unk_32             = 0;
+    SELF(Actor)->param.value = 0;
     SELF(Actor)->header.step++;
 }
 
@@ -493,7 +493,7 @@ MATCH static void Area_ZubloBeatStart(void) {
     COORD_INT(SELF(Actor)->pos.z) = -0x100;
     SELF(Actor)->unk_32           = 0x80;
     SELF(Actor)->timer            = 0;
-    SELF(Actor)->param.unk_0B     = 1;
+    SELF(Actor)->param.value      = 1;
     Area_CellSetPalette(85, 25);
     SELF(Actor)->header.step += 1;
 }
@@ -701,7 +701,7 @@ MATCH void Area_ZubloSceneCopyFrame(s32 frame) {
 
     index = frame * 2;
     setRECT(&rect, D_801F5A14[index] + 576, D_801F5A15[index] + 256, 32, 64);
-    SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, SELF(Actor)->param.unk_0B * 48 + 576, 256);
+    SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, SELF(Actor)->param.value * 48 + 576, 256);
     GFX_AddPrim(GFX_LAYER_FIELD_SCENE, 24);
 }
 

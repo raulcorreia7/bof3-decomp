@@ -198,7 +198,7 @@ typedef union ActorTail {
 ASSERT_SIZE(ActorTail, 0x04);
 
 typedef union ActorRole {
-    u8 unk_0B;
+    u8 value;
     u8 cloud_layer;     /* the world-map cloud layer; two less is its texture row */
     u8 actor_slot;      /* the g_SpawnedActors row a helper actor was spawned in */
     u8 party_index;     /* the party row the actor follows */

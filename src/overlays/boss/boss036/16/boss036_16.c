@@ -185,8 +185,8 @@ MATCH static void Boss_RunModeEnemy3(void) {
 #include "overlays/boss/shared/Boss_RunSubStep.h"
 
 MATCH static void func_800C1F44(void) {
-    SELF(Actor)->param.unk_0B = 0;
-    SELF(Actor)->timer        = 0;
+    SELF(Actor)->param.value = 0;
+    SELF(Actor)->timer       = 0;
     Script_Select(1);
     Script_AnimStepLoop();
     Area_AddActor();

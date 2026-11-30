@@ -147,10 +147,10 @@ MATCH static void func_801F3640(void) {
 
     if (SYS_TestFlag(g_SceneEventFlags, 17)) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x02));
-        actor               = SELF(Actor);
-        actor->param.unk_0B = 0x80;
-        actor->pos.z.fixed  = -0x180;
-        SELF(Actor)->timer  = 0;
+        actor              = SELF(Actor);
+        actor->param.value = 0x80;
+        actor->pos.z.fixed = -0x180;
+        SELF(Actor)->timer = 0;
         SELF(Actor)->header.step += 1;
         func_801F37A8(-0x180, 0x800000);
     }
@@ -170,9 +170,9 @@ MATCH static void func_801F36BC(void) {
 MATCH static void func_801F3720(void) {
     Actor* work;
 
-    func_801F37A8(SELF(Actor)->pos.z.fixed, (SELF(Actor)->param.unk_0B & 0xF8) << 0x10);
+    func_801F37A8(SELF(Actor)->pos.z.fixed, (SELF(Actor)->param.value & 0xF8) << 0x10);
     work = SELF(Actor);
-    work->param.unk_0B -= 4;
+    work->param.value -= 4;
     work->pos.z.fixed += 4;
     if (SELF(Actor)->pos.z.fixed >= -0x7F) {
         g_SceneEventState.step = 4;

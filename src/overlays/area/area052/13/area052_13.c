@@ -43,7 +43,7 @@ MATCH void Area_EffectBurstRun(void) {
         SELF(Actor)->work[3] += 1;
     }
     Area_UpdateEffectRows();
-    if (SELF(Actor)->work[3] == SELF(Actor)->param.unk_0B) {
+    if (SELF(Actor)->work[3] == SELF(Actor)->param.value) {
         SELF(Actor)->header.mode += 1;
     }
 }

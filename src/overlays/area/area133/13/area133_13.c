@@ -42,7 +42,7 @@ MATCH static void func_801F2CEC(void) {
     selection = D_801F2DD4[index];
     result    = Actor_ClaimSlot(3, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        SELF(Actor)->param.unk_0B = result;
+        SELF(Actor)->param.value = result;
     }
 }
 

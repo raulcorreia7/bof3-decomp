@@ -366,8 +366,8 @@ MATCH void func_801BD394(void) {
         Script_Request(SELF(Actor)->direction);
         SELF(Actor)->timer = 0;
         Party_BattlersClearState(SELF(Actor)->work[2]);
-        SELF(Actor)->header.mode  = 1;
-        SELF(Actor)->param.unk_0B = 0;
+        SELF(Actor)->header.mode = 1;
+        SELF(Actor)->param.value = 0;
         Party_FollowerWalk();
     }
 }
@@ -386,8 +386,8 @@ MATCH void func_801BD5A4(void) {
             }
             break;
         case 1:
-            SELF(Actor)->param.unk_0B = Actor_FindFreeSpawned();
-            if (SELF(Actor)->param.unk_0B != GAME_NONE) {
+            SELF(Actor)->param.value = Actor_FindFreeSpawned();
+            if (SELF(Actor)->param.value != GAME_NONE) {
                 g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = 1;
                 g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 6;
                 g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_06       = 1;

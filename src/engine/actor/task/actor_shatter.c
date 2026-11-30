@@ -256,7 +256,7 @@ MATCH void Actor_DebrisBurstStart(void) {
         }
     }
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 12));
-    if (SELF(Actor)->param.unk_0B != 0) {
+    if (SELF(Actor)->param.value != 0) {
         g_AreaCameraRefreshCount = 3;
         g_AreaCameraOffsetZ      = (g_AreaCameraOffsetZ - 0x80);
         SELF(Actor)->header.step = (SELF(Actor)->header.step + 1);

@@ -280,7 +280,7 @@ MATCH static void Area_MyriaStationPanelPlace(void) {
     s32 index;
 
     index                         = COORD_INT(SELF(Actor)->pos.x);
-    SELF(Actor)->param.unk_0B     = index;
+    SELF(Actor)->param.value      = index;
     COORD_INT(SELF(Actor)->pos.x) = D_801F5304[index].x;
     COORD_INT(SELF(Actor)->pos.y) = D_801F5304[index].y;
     SELF(Actor)->direction        = D_801F5308[index];
@@ -398,7 +398,7 @@ MATCH static void Area_MyriaStationPanelDraw(s32 mode, s32 value) {
         }
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
                       &flag);
-        Area_ApplyTileToQuad(D_801F5358[SELF(Actor)->param.unk_0B][mode][i], prim, 1);
+        Area_ApplyTileToQuad(D_801F5358[SELF(Actor)->param.value][mode][i], prim, 1);
         i++;
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (s8)value, sizeof(POLY_FT4));
     } while (i < 3);

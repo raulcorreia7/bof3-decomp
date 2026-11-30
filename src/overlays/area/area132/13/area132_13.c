@@ -87,7 +87,7 @@ MATCH static void func_801F2F98(void) {
     u8* effect;
 
     i = 0;
-    if (SELF(Actor)->param.unk_0B != 0) {
+    if (SELF(Actor)->param.value != 0) {
         Area_ClearEffectRows();
     }
     do {

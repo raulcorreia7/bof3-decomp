@@ -347,7 +347,7 @@ MATCH static void Area_AngelTowerSpinStart(void) {
     task->unk_32       = 0;
     task->vel.y        = 0;
     task->vel.x        = 0;
-    task->param.unk_0B = 2;
+    task->param.value  = 2;
     SELF(Actor)->timer = 0;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
     SELF(Actor)->header.step++;
@@ -357,8 +357,8 @@ MATCH static void Area_AngelTowerSpinStart(void) {
 MATCH static void func_801F3C7C(void) {
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 17U) {
-        SELF(Actor)->timer        = 0;
-        SELF(Actor)->param.unk_0B = 1;
+        SELF(Actor)->timer       = 0;
+        SELF(Actor)->param.value = 1;
         SELF(Actor)->header.step += 1;
     }
     Area_AngelTowerSpinDrawImage();
@@ -367,8 +367,8 @@ MATCH static void func_801F3C7C(void) {
 MATCH static void func_801F3D04(void) {
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 17U) {
-        SELF(Actor)->timer        = 0;
-        SELF(Actor)->param.unk_0B = 2;
+        SELF(Actor)->timer       = 0;
+        SELF(Actor)->param.value = 2;
         SELF(Actor)->header.step += 1;
     }
     Area_AngelTowerSpinDrawImage();
@@ -480,7 +480,7 @@ MATCH static void Area_AngelTowerSpinTurn(void) {
     work->unk_32 = (work->unk_32 - work->vel.z / 10000) & 0xFFD;
     work->vel.z  = value;
     if ((work->screen_x & 0x800) != (work->unk_32 & 0x800)) {
-        work->param.unk_0B = ((s16)work->unk_32 >> 11) + 1;
+        work->param.value = ((s16)work->unk_32 >> 11) + 1;
     }
     band           = SELF(Actor);
     band->screen_x = band->unk_32;
@@ -563,10 +563,10 @@ MATCH static void Area_AngelTowerSpinDrawImage(void) {
     SetRotMatrix(&matrix);
     SetTransMatrix(&matrix);
 
-    if (SELF(Actor)->param.unk_0B != 0) {
+    if (SELF(Actor)->param.value != 0) {
         tile = (1U << 28) | (3U << 24) | (1U << 15) | (TPAGE_ABR_ADD << 12) | 0x0F;
-        SND_SEPlay(SELF(Actor)->param.unk_0B + 0x201);
-        SELF(Actor)->param.unk_0B = 0;
+        SND_SEPlay(SELF(Actor)->param.value + 0x201);
+        SELF(Actor)->param.value = 0;
     } else {
         tile = (1U << 28) | (3U << 24) | (1U << 15) | (TPAGE_ABR_ADD << 12) | (1U << 11) | 0x0C;
     }

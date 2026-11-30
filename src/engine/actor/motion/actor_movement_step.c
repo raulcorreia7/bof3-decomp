@@ -20,9 +20,9 @@ MATCH s8 Actor_MovementInit(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_
         span = absX;
     }
     if (span != 0) {
-        SELF(Actor)->param.unk_0B = span - 1;
+        SELF(Actor)->param.value = span - 1;
     } else {
-        SELF(Actor)->param.unk_0B = 0;
+        SELF(Actor)->param.value = 0;
     }
     SELF(Actor)->counter = 16 / size;
     SELF(Actor)->vel.z   = vz_start << 8;
@@ -78,9 +78,9 @@ MATCH s8 Actor_MovementStep(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_
         Script_Request(landing_script);
     }
     if (SELF(Actor)->counter == 0) {
-        if (SELF(Actor)->param.unk_0B != 0) {
+        if (SELF(Actor)->param.value != 0) {
             SELF(Actor)->counter = 0x10 / g_RouteSpeedScale[FIELD(u8, (void*)entry, 0x4u)];
-            SELF(Actor)->param.unk_0B -= 1;
+            SELF(Actor)->param.value -= 1;
         } else {
             Actor_ApplyVelocity();
             SELF(Actor)->work[1] = 3;

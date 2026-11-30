@@ -170,7 +170,7 @@ MATCH static void Area_MainHallCondLiftPlace(void) {
     quad                          = entry * 4;
     SELF(Actor)->gravity          = AREA168_ENTRY_TABLE(s32, 0x3C, quad);
     SELF(Actor)->screen_y         = 0;
-    SELF(Actor)->param.unk_0B     = AREA168_ENTRY_TABLE(s32, 0x9C, quad);
+    SELF(Actor)->param.value      = AREA168_ENTRY_TABLE(s32, 0x9C, quad);
 
     code = &AREA168_ENTRY_TABLE(s32, 0xB0, quad);
     func_801A4BC0(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), *code);
@@ -183,7 +183,7 @@ MATCH static void Area_MainHallCondLiftPlace(void) {
 MATCH static void Area_MainHallCondLiftWait(void) {
     u8* state;
 
-    if (g_AreaSceneMode & SELF(Actor)->param.unk_0B) {
+    if (g_AreaSceneMode & SELF(Actor)->param.value) {
         state = &g_GameStateIndex;
         if (*state != 2) {
             func_801A4BC0(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), 0xA1);

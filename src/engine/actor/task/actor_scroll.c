@@ -21,9 +21,9 @@ MATCH s8 Actor_StepScroll(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_de
         } while (0);
     }
     if (SELF(Actor)->counter == 0) {
-        if (SELF(Actor)->param.unk_0B != 0) {
-            SELF(Actor)->counter      = 0x10 / (s32)g_RouteSpeedScale[((u8*)entry)[4]];
-            SELF(Actor)->param.unk_0B = SELF(Actor)->param.unk_0B - 1;
+        if (SELF(Actor)->param.value != 0) {
+            SELF(Actor)->counter     = 0x10 / (s32)g_RouteSpeedScale[((u8*)entry)[4]];
+            SELF(Actor)->param.value = SELF(Actor)->param.value - 1;
         } else {
             if (limit >= COORD_INT(SELF(Actor)->pos.z)) {
                 /* FAKE: byte-view stores keep the g_AreaScrollTargetY load after the 0x34 store. */
