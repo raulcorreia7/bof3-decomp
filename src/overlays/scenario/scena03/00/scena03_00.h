@@ -19,14 +19,8 @@ ASSERT_OFFSET(Scena03Line, start_scale, 0x06);
 ASSERT_OFFSET(Scena03Line, color, 0x0A);
 ASSERT_SIZE(Scena03Line, 0x0E);
 
-/* The head of the task row this scene reads as its line record. */
-typedef struct Scena03Work {
-    u8          pad_00[0x0C];
-    Scena03Line line; /* +0x0C */
-} Scena03Work;
-
-ASSERT_OFFSET(Scena03Work, line, 0x0C);
-ASSERT_SIZE(Scena03Work, 0x1A);
+/* The ray actor keeps its line record over its velocity, at +0x0C of the task row. */
+#define SCENE_RAY_LINE ((Scena03Line*)&SELF(Actor)->vel)
 
 typedef struct Scena03Quad {
     Vec3S32 pos;        /* +0x00 centre */

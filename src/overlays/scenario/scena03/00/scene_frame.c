@@ -290,43 +290,43 @@ MATCH static void Scene_RunActorMode_801F844C(void) {
 
 /* func_801F8490 */
 MATCH static void Scene_RayStart(void) {
-    Scena03Work* work;
+    Scena03Line* line;
 
-    work                   = SELF(Scena03Work);
-    work->line.radius      = 0x600;
-    work->line.start_scale = 0x100;
-    work->line.end_scale   = 0x100;
-    work->line.yaw         = RANDOM_MASK(0x700);
-    work->line.pitch       = RANDOM_MASK(0xF00);
-    work->line.color.b     = 255;
-    work->line.color.g     = 255;
-    work->line.color.r     = 255;
+    line              = SCENE_RAY_LINE;
+    line->radius      = 0x600;
+    line->start_scale = 0x100;
+    line->end_scale   = 0x100;
+    line->yaw         = RANDOM_MASK(0x700);
+    line->pitch       = RANDOM_MASK(0xF00);
+    line->color.b     = 255;
+    line->color.g     = 255;
+    line->color.r     = 255;
     if RANDOM_MASK (1) {
-        work->line.color.r = 0;
+        line->color.r = 0;
     }
     if RANDOM_MASK (1) {
-        work->line.color.b = 0;
+        line->color.b = 0;
     }
     SELF(Actor)->header.mode++;
 }
 
 /* func_801F853C */
 MATCH static void Scene_RayDraw(void) {
-    Scena03Work* work;
+    Scena03Line* line;
     s16          value;
 
-    work = SELF(Scena03Work);
-    Scene_RayDrawLine(&work->line);
-    value                  = work->line.start_scale - 0x10;
-    work->line.start_scale = value;
+    line = SCENE_RAY_LINE;
+    Scene_RayDrawLine(line);
+    value             = line->start_scale - 0x10;
+    line->start_scale = value;
     if (value < 0) {
-        work->line.start_scale = 0;
+        line->start_scale = 0;
     }
-    if (work->line.start_scale < 0x80) {
-        work->line.end_scale -= 0x10;
+    if (line->start_scale < 0x80) {
+        line->end_scale -= 0x10;
     }
-    if (work->line.end_scale < 0) {
-        work->line.start_scale = 0;
+    if (line->end_scale < 0) {
+        line->start_scale = 0;
         SELF(Actor)->header.mode += 1;
     }
 }
