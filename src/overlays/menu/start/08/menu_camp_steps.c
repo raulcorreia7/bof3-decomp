@@ -2,7 +2,7 @@
 #include "start_08.h"
 
 /* func_801E3E88 */
-MATCH void Menu_RunCampStep(void) {
+MATCH static void Menu_RunCampStep(void) {
     g_MenuCampStepRoutines[g_GameEntrySubstate]();
 }
 

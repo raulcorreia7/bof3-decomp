@@ -2,7 +2,7 @@
 #include "shisu_00.h"
 
 /* Draws one party member's status window from g_Characters. */
-MATCH void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s32 shaded, s32 unused) {
+MATCH static void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s32 shaded, s32 unused) {
     Character* records;
     Character* stats;
     u32        clut;
@@ -88,7 +88,10 @@ MATCH void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s32 shad
 
 #include "overlays/menu/shared/Menu_DrawEquipmentPanel.h"
 
-MATCH void func_801D4158(s16 x, s16 y, u8 index, u8 flag) {
+static s32  Char_GetExpForLevel(s32 character, s32 level);
+static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
+
+MATCH static void func_801D4158(s16 x, s16 y, u8 index, u8 flag) {
     Character* character;
     s16        label_x;
     s32        text_x;
@@ -132,7 +135,7 @@ MATCH void func_801D4158(s16 x, s16 y, u8 index, u8 flag) {
 #include "overlays/menu/shared/Menu_DrawIcon.h"
 
 /* func_801D5620 */
-MATCH void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color) {
+MATCH static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color) {
     MenuDrawPanelIcon(x, y, u, v, clut, color);
 }
 
@@ -171,7 +174,7 @@ const u8   D_801D0D48[4]                = {0, 0, 0, 0};
 
 #include "overlays/menu/shared/Menu_DrawInventoryWindow.h"
 
-MATCH void func_801D835C(MenuChoicePanel* panel) {
+MATCH static void func_801D835C(MenuChoicePanel* panel) {
     Ability* ability;
     u8*      list;
     s32      level;

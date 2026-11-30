@@ -1,7 +1,7 @@
 /* The master's stock list: the panel reset, the stock rows and the pick of an entry. */
 #include "sisyou_00.h"
 
-MATCH void Menu_ResetMasterPanel(void) {
+MATCH static void Menu_ResetMasterPanel(void) {
     g_MenuMasterStep         = MASTER_STEP_START;
     g_MenuMasterSubStep      = 0;
     g_MenuMasterPanelLock    = 0;

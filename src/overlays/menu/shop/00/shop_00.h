@@ -411,7 +411,6 @@ void Menu_DrawFormationPreview(u16 x, u16 y, u8 index, u8 blink, s32 angle);
 /* func_801AF494 */
 /* func_801AF930; sig-kept: the retail callers narrow x and y to s16 and pass the ability record. */
 void UI_ListDrawAbilityRow(s16 x, s16 y, u8 shade, u8 element, volatile Ability* ability, u8 cost, u8 flags);
-void Menu_DispatchScreen(void);
 /* func_801D0EDC */
 void Menu_SelectScreen(void);
 /* func_801D1000 */
@@ -466,12 +465,8 @@ void Shop_SellOnlySlideIn(void);
 void Shop_RunSellOnlySell(void);
 /* func_801D352C */
 void Shop_SellOnlyClose(void);
-void func_801D3560(u16* result_code);
 s32  Shop_ApplyPercent(s32 value, s32 percent);
 u32  Shop_GetSellPrice(ItemCategory category, s32 item_id, s32 antique_shop);
-void func_801D3710(void);
-/* func_801D3828 */
-void Shop_Equip(u8 character_id, u8 slot, u8 item_id);
 /* func_801D39BC */
 void Menu_RunInn(void);
 /* func_801D39F8 */
@@ -567,15 +562,12 @@ void Shop_CampRestWaitFade(void);
 void Shop_CampRestDone(void);
 /* func_801D66C8 */
 void Shop_CampRestWaitMessage(void);
-s32  func_801D66F8(u8* cursor_byte, s32 palette_index);
 void func_801D68D0(s32 reset_slots);
 void SAVE_BuildSlotImage(void);
 void func_801D6CE4(u8 slot_index, u8* source_record);
 void func_801D6D6C(s32 strip_x, s32 strip_y);
 void func_801D6E94(void);
 void func_801D6F00(void);
-/* func_801D7080 */
-void SAVE_FormatSlot(void);
 /* Menu_ClearSaveSlots */
 void Menu_ClearSaveSlots(void);
 /* func_801D7344 */
@@ -596,27 +588,18 @@ void Menu_InoculationDoneMessage(void);
 void Menu_InoculationQuitMessage(void);
 /* func_801D7D48 */
 void Menu_InoculationRefuseMessage(void);
-void Menu_SwapBytes(u8* first, u8* second);
-/* func_801D7E1C */
-void Menu_DrawInoculationWindow(u8 slot, s32 x, s32 y, s32 style, u8 cursor);
-void func_801D8050(s32 panel_x);
-u8   func_801D81B4(u8* cursor_byte, s32 palette_index);
 void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s32 shaded, s32 unused);
 void Menu_DrawStatPanel(u16 panel_x, u16 panel_y, u8 palette_index);
 void Menu_DrawEquipmentPanel(s16 x, s16 y, u8 record_index);
-void func_801D8C58(s16 x, s16 y, u8 index, u8 flag);
 void Menu_DrawPortrait(s32 sprite_x, s32 sprite_y, s32 atlas_index, s32 shade_mode);
 void Menu_DrawCharacterPortrait(u16 sprite_x, u16 sprite_y, u8 atlas_index, u8 shade_mode);
-void Menu_DrawTintedLine(s16 line_x0, s16 line_y0, s16 line_x1, s16 line_y1, u8 color_r, u8 color_g, u8 color_b, u8 tpage);
 void Menu_DrawIcon(u16 sprite_x, u16 sprite_y, u8 icon_column, u8 shade_mode);
 /* func_801DA120 */
 void Menu_DrawPanelIcon(u16 icon_x, u16 icon_y, s32 icon_u, s32 icon_v, u16 icon_clut, u8 icon_shade);
 void Menu_DrawPlayTimeWindow(u16 panel_x, u16 panel_y);
 void Menu_DrawCommandRow(s16 x, s16 y, u8 row, u8 selected, s32 unused);
 u16  Item_GetPrice(ItemCategory category, s32 item_id);
-s32  Char_GetExpForLevel(s32 character, s32 level);
 void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
-void Menu_DrawRowIcons(u8* entry, s32 palette_index);
 void Menu_DrawEquipStatWindow(u16 x, u16 y, u8 character_index, u8 item_type, u8 item_id);
 void Menu_DrawWindowFrame(s16 x, s16 y, u8 width, u8 height);
 /* func_801DC6FC */
@@ -646,12 +629,7 @@ void Menu_PartySwapReplaceWait(void);
 void Menu_PartySwapReplaceChoose(void);
 /* func_801DEE20 */
 void Menu_PartySwapReplaceEnd(void);
-void func_801DEE64(void);
 void func_801DF00C(s32 panel_x, s32 panel_y);
-void Menu_SwapBytes_801DF464(u8* first, u8* second);
-s32  func_801DF478(void);
-void func_801DF6A8(void);
-void func_801DF90C(void);
 /* func_801DF978 */
 void Menu_RunSkillInk(void);
 /* func_801DF9B4 */
@@ -680,14 +658,12 @@ void Menu_SkillInkSub3Step1(void);
 void Menu_SkillInkSub3Step2(void);
 /* func_801E0F28 */
 void Menu_SkillInkWaitClose(void);
-void func_801E0F78(void);
 /* func_801E112C */
 void Shop_DrawAbilityStock(MenuPanelTask* task);
 /* func_801E1710 */
 void Shop_DrawSkillList(MenuPanelTask* task);
 /* func_801E1B80 */
 void Menu_RunAbilityStockSort(s32 cursor_row);
-void Menu_SwapBytes_801E1BB8(u8* first, u8* second);
 /* func_801E1BCC */
 void Menu_PackAbilityStock(void);
 /* func_801E1C88 */
@@ -720,9 +696,6 @@ void Shop_Step9Sub2Step0(void);
 void Shop_Step9Sub2Step1(void);
 /* func_801E262C */
 void Shop_Step9Sub2Step2(void);
-void func_801E2650(void);
-void func_801E2724(void);
-void func_801E27BC(void);
 void Menu_IdleStep(void);
 /* func_801E2808 */
 void Menu_MessagePanel(void);
@@ -762,14 +735,12 @@ void Menu_RetreatPanelX(void);
 void UI_PanelSlideRight_801E2E70(void);
 /* func_801E2EB0 */
 void Menu_ItemsPanel(void);
-void Shop_DrawItems(MenuListPanel* panel);
 /* func_801E31C4 */
 void UI_PanelSlideOutOption_801E31C4(void);
 /* func_801E3204 */
 void UI_PanelSlideLeft_801E3204(void);
 /* func_801E3244 */
 void UI_PanelSlideLeft_801E3244(void);
-void func_801E3284(MenuPanelTask* task);
 /* func_801E36F8 */
 void Shop_PanelMode8(void);
 /* func_801E3720 */
@@ -778,7 +749,6 @@ void Menu_InventoryPanel(void);
 void UI_PanelSlideOutOption_801E3774(void);
 /* func_801E37B4 */
 void UI_PanelSlideLeft_801E37B4(void);
-void func_801E37F4(MenuPanelTask* task);
 /* func_801E3B7C */
 void Shop_PanelMode10(void);
 /* func_801E3BA4 */
@@ -809,7 +779,6 @@ void Menu_RetreatPanelX_801E3EB4(void);
 void UI_PanelSlideRight_801E3EF4(void);
 /* func_801E3F34 */
 void Shop_PanelMode14(void);
-void func_801E3F5C(MenuPanelTask* panel);
 /* func_801E4224 */
 void Shop_PanelMode15(void);
 /* func_801E4278 */
@@ -836,13 +805,6 @@ void Shop_SkillInkCountPanel(void);
 void UI_PanelSlideOutOption_801E4540(void);
 /* func_801E4580 */
 void UI_PanelSlideLeft_801E4580(void);
-void func_801E45C0(MenuPanelTask* task);
-s32  func_801E4C2C(s32 item_class);
-bool Party_HasSkill(s32 item_id);
-/* func_801E4DF4 */
-void Menu_DrawCuePanel(MenuPanelTask* panel_task);
-void func_801E4E9C(MenuPanelTask* panel_task);
-void func_801E4FC8(s32 sprite_x, s32 sprite_y, u8 atlas_index, s32 shade_mode);
 /* Returns the save probe's signed byte result; its caller tests it against -1. */
 s8   SAVE_AccessFile(u8 port, char* name, s32 mode, s32 size, s32 offset);
 u32  func_801EF200(void);

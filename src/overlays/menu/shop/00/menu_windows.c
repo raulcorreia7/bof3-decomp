@@ -89,7 +89,10 @@ MATCH void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s32 shad
 
 #include "overlays/menu/shared/Menu_DrawExperienceWindow.h"
 
-MATCH void func_801D8C58(s16 x, s16 y, u8 index, u8 flag){MENU_DRAW_EXPERIENCE_WINDOW(D_801E5844, D_801E5848, D_801E5680)}
+MATCH static void func_801D8C58(s16 x, s16 y, u8 index, u8 flag) {
+    MENU_DRAW_EXPERIENCE_WINDOW(D_801E5844, D_801E5848, D_801E5680)
+}
+
 #include "overlays/menu/shared/Menu_DrawCursorFrame.h"
 
 /* Shop-panel atlas records: u, v, clut x, clut y (4-byte stride). */
@@ -99,6 +102,8 @@ MATCH void func_801D8C58(s16 x, s16 y, u8 index, u8 flag){MENU_DRAW_EXPERIENCE_W
 #include "shared/Menu_DrawCharacterPortrait.h"
 
 #include "overlays/menu/shared/Menu_DrawTintedLine.h"
+
+static s32 Char_GetExpForLevel(s32 character, s32 level);
 
 #include "overlays/menu/shared/Menu_DrawItemRow.h"
 

@@ -2,7 +2,7 @@
 
 /* The bate overlay entry: the shared menu step byte selects the handler. */
 /* func_801D0D9C */
-MATCH void Menu_RunBateStep(void) {
+MATCH static void Menu_RunBateStep(void) {
     SYS_DISPATCH_BYTE(g_MenuBateStepRoutines, g_MenuStep.step);
 }
 
@@ -28,12 +28,12 @@ MATCH void Menu_RunBateStep2(void) {
 }
 
 /* func_801D0E74 */
-MATCH void Menu_RunBateStep2Sub0(void) {
+MATCH static void Menu_RunBateStep2Sub0(void) {
     SYS_DISPATCH_BYTE(g_MenuBateStep2Sub0StepRoutines, g_MenuStep.state);
 }
 
 /* func_801D0EB0 */
-MATCH void Menu_StartFadeIn(void) {
+MATCH static void Menu_StartFadeIn(void) {
     u8* count;
 
     UI_ModeSet(UI_MODE_FAST_FADE_IN);
@@ -41,7 +41,7 @@ MATCH void Menu_StartFadeIn(void) {
     *count += 1;
 }
 
-MATCH void func_801D0EE4(void) {
+MATCH static void func_801D0EE4(void) {
     u8* base = &g_WindowClut;
     Menu_DrawClutStrip(*base);
     if (g_SysThreads[2].state != 0) {
@@ -54,7 +54,7 @@ MATCH void func_801D0EE4(void) {
     strncpy((char*)(base + 0x491), (char*)D_801D86F8, 5);
 }
 
-MATCH void func_801D0F70(void) {
+MATCH static void func_801D0F70(void) {
     u8* timer;
 
     Menu_DrawClutStrip(g_WindowClut);
@@ -70,12 +70,12 @@ MATCH void func_801D0F70(void) {
 }
 
 /* func_801D0FF8 */
-MATCH void Menu_RunBateStep2Sub1(void) {
+MATCH static void Menu_RunBateStep2Sub1(void) {
     SYS_DISPATCH_BYTE(g_MenuBateStep2Sub1StepRoutines, g_MenuStep.state);
     Menu_DrawClutStrip(g_WindowClut);
 }
 
-MATCH void func_801D1044(void) {
+MATCH static void func_801D1044(void) {
     s32 pressed;
     u8* item;
     u8* step;

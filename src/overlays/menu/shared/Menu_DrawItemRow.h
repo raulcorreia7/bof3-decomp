@@ -1,6 +1,6 @@
 /* Draw one party row: the stat values, the icons and the experience to the next level. */
 /* func_801D37AC (bate), func_801D4754 (shisu), func_801D9254 (shop), func_801DC74C (start) */
-MATCH void Menu_DrawItemRow(s32 x0, s32 y0, s32 item, s32 selection) {
+MATCH static void Menu_DrawItemRow(s32 x0, s32 y0, s32 item, s32 selection) {
     Stats* stats;
     s32    row_off;
     u8     count;

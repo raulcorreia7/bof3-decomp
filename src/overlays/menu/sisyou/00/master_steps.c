@@ -3,7 +3,7 @@
 
 /* Sisyou step table: the seven step handlers Master_Start, Master_RunGreeting, Master_RunOffer, Master_RunEnroll, Master_RunQuit, Master_RunLesson and Menu_ApplyMasterMode, indexed by the step byte g_MenuMasterStep. */
 
-MATCH void Menu_UpdateMaster(void) {
+MATCH static void Menu_UpdateMaster(void) {
     SYS_DISPATCH_BYTE(g_MasterMenuStepRoutines, g_MenuMasterStep);
 }
 
@@ -337,7 +337,7 @@ MATCH void Master_LessonStart(void) {
     g_MenuMasterSubStep++;
 }
 
-MATCH void func_801D39CC(u32 entry) {
+MATCH static void func_801D39CC(u32 entry) {
     s32 i;
     u8* name;
 

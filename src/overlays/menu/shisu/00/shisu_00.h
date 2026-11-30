@@ -117,19 +117,13 @@ extern s32* D_801F501C;
 extern const char g_MenuInventoryCountFormat[];
 
 void        Menu_DrawFormationPreview(u16 x, u16 y, u8 index, u8 blink, s32 angle);
-void        Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
 /* func_801AF930 */
 void        UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u8 cost, u8 flags);
-/* func_801AF494 */
-extern void func_801D1D1C(void);
-extern void func_801D1E34(void);
 extern void func_801D2978(void);
-extern void func_801D2ADC(void);
 /* func_801D2C0C */
 extern void Shisu_RunBase(void);
 /* func_801D2DA8 */
 extern void Shisu_RunTopping(void);
-void        func_801D4158(s16 x, s16 y, u8 index, u8 flag);
 extern void Menu_DrawIcon(u16 sprite_x, u16 sprite_y, u8 icon_column, u8 shade_mode);
 extern void Menu_DrawCommandRow(s16 x, s16 y, u8 row, u8 selected, s32 unused);
 void        Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
@@ -149,7 +143,6 @@ static inline void Menu_SlidePanelUp(void) {
 }
 
 void func_801D3320(MenuPanelTask* task);
-s32  Char_GetExpForLevel(s32 character, s32 level);
 
 /* The item stacks the screen counts and consumes: held[] and used[] follow the same four items. */
 typedef struct ShisuIngredients {
@@ -170,11 +163,7 @@ extern u8               D_80144FF9;
 extern s16              D_80148364;
 extern u8               D_8014839C;
 /* Shisu_CountIngredients */
-extern void             Shisu_CountIngredients(void);
-extern s32              func_801D1E60(void);
-extern u8               func_801D1EE8(void);
 extern void             func_801D2308(void* record);
-extern void             func_801D27BC(void);
 /* D_801DA028 */
 extern ShisuIngredients g_ShisuIngredients;
 extern s32              D_801DA034;

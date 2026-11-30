@@ -2,7 +2,7 @@
 #include "shop_00.h"
 #include "area/map.h"
 
-MATCH s32 func_801D66F8(u8* cursor_byte, s32 palette_index) {
+MATCH static s32 func_801D66F8(u8* cursor_byte, s32 palette_index) {
     u8* counter;
     u8  count;
 
@@ -10,6 +10,8 @@ MATCH s32 func_801D66F8(u8* cursor_byte, s32 palette_index) {
 }
 
 #include "overlays/menu/shared/SAVE_DrawSlots.h"
+
+static void SAVE_FormatSlot(void);
 
 MATCH void func_801D68D0(s32 reset_slots) {
     s32        index;
@@ -208,7 +210,7 @@ MATCH void func_801D6F00(void) {
 }
 
 /* func_801D7080 */
-MATCH void SAVE_FormatSlot(void) {
+MATCH static void SAVE_FormatSlot(void) {
     u8 i;
 
     for (i = 0; i < 64; i++) {

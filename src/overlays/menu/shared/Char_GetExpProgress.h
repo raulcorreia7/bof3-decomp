@@ -1,6 +1,6 @@
 /* Interpolate the exp between two adjacent row sums. */
 /* func_801D504C (bate), func_801D5FF4 (shisu), func_801DAAF4 (shop), func_801DDFEC (start) */
-MATCH u32 Char_GetExpProgress(u32 character, u32 level, u32 exp) {
+MATCH static u32 Char_GetExpProgress(u32 character, u32 level, u32 exp) {
     u32 first;
     u32 second;
     u32 result;

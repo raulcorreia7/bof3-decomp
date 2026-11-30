@@ -1,6 +1,13 @@
 /* The memory card access routines of the save overlay. */
 #include "start_09.h"
 
+static void SAVE_PollCard(void);
+static void SAVE_PollSoftwareEvents(void);
+static void SAVE_PollCardLoad(void);
+static s32  SAVE_OpenFile(u8 port, char* name, s32 mode);
+static s32  SAVE_TransferFile(s32 fd, s32 mode, s32 size, s32 offset);
+static void func_801EF148(void);
+
 /* Card-name strings and patterns used by the save-card directory scan. */
 static const CardNames s_CardNames = {
     0x00000141, "bu00:", "bu10:", "BASLUS", "bu00:*", "bu10:*", "*",
@@ -122,7 +129,7 @@ MATCH s32 func_801EEEC8(void) {
 
 /* Tests hardware-card events in order and returns the first active event. */
 /* func_801EEF40 */
-MATCH s32 SAVE_TestHardwareEvents(void) { /* func_801EEF40 */
+MATCH static s32 SAVE_TestHardwareEvents(void) { /* func_801EEF40 */
     for (;;) {
         if (TestEvent(g_SysCardHardwareIoEvent) != 0) {
             return CARD_EVENT_OK;
@@ -138,7 +145,7 @@ MATCH s32 SAVE_TestHardwareEvents(void) { /* func_801EEF40 */
 
 /* Polls the four software-card event descriptors. */
 /* func_801EEFA0 */
-MATCH void SAVE_PollSoftwareEvents(void) { /* func_801EEFA0 */
+MATCH static void SAVE_PollSoftwareEvents(void) { /* func_801EEFA0 */
     TestEvent(g_SysCardSoftwareIoEvent);
     TestEvent(g_SysCardSoftwareTimeoutEvent);
     TestEvent(g_SysCardSoftwareNewEvent);
@@ -147,7 +154,7 @@ MATCH void SAVE_PollSoftwareEvents(void) { /* func_801EEFA0 */
 
 /* Polls the three hardware-card event descriptors. */
 /* func_801EEFF8 */
-MATCH void SAVE_PollHardwareEvents(void) { /* func_801EEFF8 */
+MATCH static void SAVE_PollHardwareEvents(void) { /* func_801EEFF8 */
     TestEvent(g_SysCardHardwareIoEvent);
     TestEvent(g_SysCardHardwareTimeoutEvent);
     TestEvent(g_SysCardHardwareErrorEvent);
@@ -155,7 +162,7 @@ MATCH void SAVE_PollHardwareEvents(void) { /* func_801EEFF8 */
 
 /* Polls card info for up to 60 frames and stores its event result. */
 /* func_801EF040 */
-MATCH void SAVE_PollCard(void) { /* func_801EF040 */
+MATCH static void SAVE_PollCard(void) { /* func_801EF040 */
     s32 count;
     s32 status;
 
@@ -174,7 +181,7 @@ MATCH void SAVE_PollCard(void) { /* func_801EF040 */
 
 /* Retries card load for up to 60 frames and stores its event result. */
 /* func_801EF0B4 */
-MATCH void SAVE_PollCardLoad(void) { /* func_801EF0B4 */
+MATCH static void SAVE_PollCardLoad(void) { /* func_801EF0B4 */
     s32 count;
     s32 status;
 
@@ -193,7 +200,7 @@ MATCH void SAVE_PollCardLoad(void) { /* func_801EF0B4 */
 }
 
 /* Retries card clear for up to 60 frames and stores its event handle. */
-MATCH void func_801EF148(void) {
+MATCH static void func_801EF148(void) {
     s32 count;
     s32 status;
 
@@ -213,7 +220,7 @@ MATCH void func_801EF148(void) {
 
 /* Clears the selected card and records its event result. */
 /* func_801EF1C0 */
-MATCH void SAVE_ClearCard(void) { /* func_801EF1C0 */
+MATCH static void SAVE_ClearCard(void) { /* func_801EF1C0 */
     s32 result;
 
     if (_card_clear((*(s32*)&g_SaveCardPort) << 4) != 0) {
@@ -226,7 +233,7 @@ MATCH void SAVE_ClearCard(void) { /* func_801EF1C0 */
 
 /* Formats the save-module name for the selected card port. */
 /* func_801EF200 */
-MATCH s32 SAVE_FormatCard(void) { /* func_801EF200 */
+MATCH static s32 SAVE_FormatCard(void) { /* func_801EF200 */
     char name[16];
 
     if (g_SaveCardPort == 0) {
@@ -244,7 +251,7 @@ MATCH s32 SAVE_FormatCard(void) { /* func_801EF200 */
 /* Builds the card file header for the selected save type: title and icon frames. */
 
 /* func_801EF27C */
-MATCH void SAVE_BuildFileHeader(s8 block_entry, s8 type, char* title) { /* func_801EF27C */
+MATCH static void SAVE_BuildFileHeader(s8 block_entry, s8 type, char* title) { /* func_801EF27C */
     u8 i;
 
     g_SaveHeader.magic[0]    = 'S';
@@ -277,7 +284,7 @@ MATCH void SAVE_BuildFileHeader(s8 block_entry, s8 type, char* title) { /* func_
 
 /* Opens a card file with up to 120 retries; on failure, reports directory capacity. */
 /* func_801EF96C */
-MATCH s32 SAVE_OpenFile(u8 port, char* name, s32 mode) { /* func_801EF96C */
+MATCH static s32 SAVE_OpenFile(u8 port, char* name, s32 mode) { /* func_801EF96C */
     char path[32];
     s32  total;
     s32  retries;
@@ -328,7 +335,7 @@ MATCH s32 SAVE_OpenFile(u8 port, char* name, s32 mode) { /* func_801EF96C */
 
 /* Reads or writes a card file, retrying failed transfers for up to 60 frames. */
 /* func_801EFB44 */
-MATCH s32 SAVE_TransferFile(s32 fd, s32 mode, s32 size, s32 offset) { /* func_801EFB44 */
+MATCH static s32 SAVE_TransferFile(s32 fd, s32 mode, s32 size, s32 offset) { /* func_801EFB44 */
     /* FAKE: pin the countdown to $s1. */
     FAKE_REG(s32, count, "s1");
     /* FAKE: pin the constant one to $s6. */

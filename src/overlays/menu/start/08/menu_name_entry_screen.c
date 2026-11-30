@@ -4,7 +4,7 @@
 /* Start-overlay state bytes and the prompt bank this unit walks. */
 
 /* func_801E6388 */
-MATCH void Menu_DrawCampMember(s32 overlay_x, s32 overlay_y) {
+MATCH static void Menu_DrawCampMember(s32 overlay_x, s32 overlay_y) {
     s32 base_x = overlay_x;
     s32 base_y = overlay_y;
 
@@ -18,7 +18,7 @@ MATCH void Menu_DrawCampMember(s32 overlay_x, s32 overlay_y) {
 }
 
 /* Character grid of the name entry window. */
-MATCH void Menu_DrawNameEntryGrid(u8 page, s16 grid_x, s32 grid_y) {
+MATCH static void Menu_DrawNameEntryGrid(u8 page, s16 grid_x, s32 grid_y) {
     NameEntryLabels labels;
     u16             base_y;
     s16             x;
@@ -131,7 +131,7 @@ MATCH void Menu_DrawNameEntryGrid(u8 page, s16 grid_x, s32 grid_y) {
 #define CONTROLS_SPRITE_SHADE     0x80
 
 /* func_801E6784 */
-MATCH s32 Menu_DrawNameEntryControls(u8 page, s32 x, s32 y) {
+MATCH static s32 Menu_DrawNameEntryControls(u8 page, s32 x, s32 y) {
     SPRT*   sprite;
     UvRect* rect;
     u16     left;
@@ -192,6 +192,8 @@ MATCH s32 Menu_DrawNameEntryControls(u8 page, s32 x, s32 y) {
 
 #include "overlays/menu/shared/SAVE_DrawSlots.h"
 
+static void func_801E6E18(s16 x, s16 y, s32 row, s32 shade, u8 blend);
+
 /* Prompt row/column state bytes and the prompt draw helper. */
 
 MATCH void func_801E6D88(s32 prompt_x) {
@@ -205,7 +207,7 @@ MATCH void func_801E6D88(s32 prompt_x) {
 }
 
 /* Draws one 16-row sprite at (x, y), first as an additive-blend halo when blend is set, then the plain sprite. */
-MATCH void func_801E6E18(s16 x, s16 y, s32 row, s32 shade, u8 blend) {
+MATCH static void func_801E6E18(s16 x, s16 y, s32 row, s32 shade, u8 blend) {
     SPRT* sprite;
     u8    widths[2] = {0x80, 0x90};
     u8    gray;
