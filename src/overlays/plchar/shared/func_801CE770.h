@@ -6,9 +6,9 @@ MATCH static void func_801CE770(void) {
 
     if ((SELF(Actor)->direction & 1) == 0) {
         SELF(Actor)->direction = (SELF(Actor)->direction - 1) & 7;
-        if ((u8)PlChar_ProbeFacingCell() == 0) {
+        if ((u8)PlChar_CheckFacingCell() == 0) {
             SELF(Actor)->direction = (SELF(Actor)->direction + 2) & 7;
-            if ((u8)PlChar_ProbeFacingCell() == 0) {
+            if ((u8)PlChar_CheckFacingCell() == 0) {
                 SELF(Actor)->direction = (SELF(Actor)->direction - 2) & 7;
             }
         }

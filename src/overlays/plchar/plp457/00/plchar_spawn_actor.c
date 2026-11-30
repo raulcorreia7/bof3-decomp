@@ -3,7 +3,7 @@
 
 #include "overlays/plchar/shared/PlChar_SpawnActor.h"
 
-#include "overlays/plchar/shared/PlChar_ProbeFacingCell.h"
+#include "overlays/plchar/shared/PlChar_CheckFacingCell.h"
 
 /* func_801CF878 */
 MATCH static void PlChar_RunCharacterRouteMode(void) {

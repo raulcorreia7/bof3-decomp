@@ -27,7 +27,7 @@ MATCH static void PlChar_RunGarrFieldTask(void) {
 /* func_801CF738 */
 #include "overlays/plchar/shared/PlChar_FollowerInReach.h"
 
-#include "overlays/plchar/shared/PlChar_ProbeFacingFollower.h"
+#include "overlays/plchar/shared/PlChar_CheckFacingFollower.h"
 
 /* func_801CF924 */
 MATCH static void PlChar_RunMomoRouteMode(void) {
