@@ -1,0 +1,211 @@
+/* The area cell get, upload, bundle objects and primitive slots. */
+#include "engine/slus/slus.h"
+
+/* Maps panel coordinates px/py into the map bundle (x = g_AreaTileOriginX + px/2 + py, y = g_AreaTileOriginY + px/2 - py) and, strictly inside the bundle's size, reads the 16-bit cell and reports a non-zero one through out, else zeroes out. */
+MATCH void Area_CellGet(s32 px, s32 py, AreaCell* out) {
+    AreaMapBundle* bundle;
+    s32            width;
+    s32            x;
+    s32            y;
+    u16            value;
+
+    x = g_AreaMap.tile_origin_x + (px + 1) / 2 + py;
+    y = g_AreaMap.tile_origin_y + px / 2 - py;
+
+    if (x > 0) {
+        bundle = AREA_MAP_BUNDLE;
+        width  = bundle->width;
+        if (x < width - 1) {
+            if (y > 0) {
+                if (y < g_AreaMapBundle.height - 1) {
+                    value = *(AREA_MAP_GRID + x + y * width);
+                    if (value != 0) {
+                        out->tile_x = x;
+                        out->tile_y = y;
+                        return;
+                    }
+                }
+            }
+        }
+    }
+    out->tile_x = 0;
+    out->tile_y = 0;
+}
+
+/* Resolves the bundle cell at (column, row) and uploads its word list plus the pad2 and pad1 linked rows to the g_AreaCellPrims row context for display buffer slot. */
+MATCH s32 Area_CellUpload(s32 column, s32 row, POLY_FT4* context, s32 slot) {
+    u8* entry;
+    s32 value;
+    s32 result;
+    s32 cell;
+    s32 size;
+    u16 id;
+
+    cell = AREA_MAP_GRID_ROW(row)[column];
+    if (cell == 0) {
+        return 0;
+    }
+    entry  = (u8*)&AREA_MAP_TILES[cell];
+    value  = *(u32*)entry;
+    result = ((value & 0x40000000) >> 15) | (value & 0x4000);
+    Area_ApplyTileToQuad(value, &context[slot], 1);
+    entry += 4;
+    id = context[1].pad2;
+    if (id != 0) {
+        value = *(u32*)entry;
+        Area_ApplyTileToQuad(value, &g_AreaCellPrims[id][slot], 1);
+        result |= (*(s32*)entry & 0x40000000) >> 18;
+        entry += 4;
+    }
+    size = context[1].pad1;
+    if (size != 0) {
+        value = *(u32*)entry;
+        if (value != 0) {
+            Area_ApplyTileToQuad(value, &g_AreaCellPrims[size][slot], 1);
+            result |= (*(s32*)entry & 0x40000000) >> 17;
+        } else {
+            Area_CellFreePrimSlot(size);
+            context[1].pad1 = 0;
+        }
+    }
+    return result;
+}
+
+/* Walks the bundle record list g_AreaMapBundle.object_list_28: a header of 0x8001 marks a palette entry whose low flag bit is cleared, and its twelve-byte entries each write their payload word into the map row that the halfword table and the entry's row and bits 14-19 select. */
+/* func_80154438 */
+MATCH void Area_BundleApplyObjects(void) {
+    /* FAKE: unused frame, 16 bytes. */
+    FAKE_STACK_PADS(u8, 16);
+    u32* record;
+    u32* entry;
+    s32  entry_index;
+    s32  row_product;
+    s32  lookup_product;
+    u32  header;
+    u32  clean_header;
+    u32  value;
+    u32  payload;
+    u32  table_offset;
+    u32  row_offset;
+    u32  sum;
+    u32  shifted;
+    u32  half;
+    u32  base_offset;
+    u32  lookup;
+    u32  destination;
+    u16  table;
+    u16  map_value;
+    u8   width;
+    u8   stride;
+    u32  entry_row;
+
+    record = AREA_MAP_SECTION(g_AreaMapBundle.object_list_28);
+    if (*record != 0) {
+        do {
+            header = *record;
+            if ((header & HALF_MASK) == 0x8001) {
+                clean_header = header & ~1u;
+                *record      = clean_header;
+                if (MEM(u8, (u32)record + 7u) < 2) {
+                    entry_index = 0;
+                    if ((s32)(clean_header >> 16) > 0) {
+                        do {
+                            entry                 = record + entry_index;
+                            value                 = entry[1];
+                            entry_row             = MEM(u8, (u32)entry + 5u);
+                            table                 = *MEM_PTR(u16, &AREA_MAP_BUNDLE->grid_offset);
+                            width                 = *MEM_PTR(u8, &AREA_MAP_BUNDLE->width);
+                            stride                = *MEM_PTR(u8, &AREA_MAP_BUNDLE->height);
+                            row_product           = width * stride;
+                            lookup_product        = (value & BYTE_MASK) * width;
+                            table_offset          = table << 2;
+                            row_offset            = entry_row << 1;
+                            sum                   = table_offset + row_offset;
+                            shifted               = (value >> 14) & 0x3C;
+                            half                  = (row_product + 1) >> 1;
+                            base_offset           = MAP_BUNDLE_BASE + (half << 2);
+                            lookup                = (lookup_product << 1) + sum + MAP_BUNDLE_BASE;
+                            map_value             = MEM(u16, lookup);
+                            destination           = table_offset + base_offset + (map_value << 2) + shifted;
+                            payload               = entry[2];
+                            MEM(u32, destination) = payload;
+                        } while ((entry_index += 3) < MEM(u16, (u32)record + 2u));
+                    }
+                }
+            }
+            /* FAKE: the empty loops lift the record pointer over the entry pointer in the allocator; pure C best 6 rows. */
+            do {
+                do {
+                    do {
+                        do {
+                            record += MEM(u16, (u32)record + 2u) + 1;
+                        } while (0);
+                    } while (0);
+                } while (0);
+            } while (0);
+        } while (*record != 0);
+    }
+}
+
+/* Pops the primitive-ring slot at the free ring index g_AreaCellPrimFreeIndex and advances it, returning 0 when the ring is empty. */
+MATCH u16 Area_CellAllocPrimSlot(void) {
+    u16 index;
+    u16 prim_slot;
+
+    index = g_AreaCellPrimFreeIndex;
+    if ((index & HALF_MASK) == 0) {
+        return 0;
+    }
+    prim_slot               = g_AreaCellPrimFreeSlots[index];
+    g_AreaCellPrimFreeIndex = (index + 1) & 0x3FF;
+    return prim_slot;
+}
+
+/* Releases the cell's low-12-bit prim_slot, then the nonzero pad1 and pad2 link slots of its g_AreaCellPrims slot. */
+MATCH void Area_CellReleasePrims(AreaCell* entry) {
+    u16 id;
+    u16 value;
+
+    id = entry->prim_slot & AREA_CELL_PRIM_MASK;
+    if (id != 0) {
+        Area_CellFreePrimSlot(id);
+        entry->prim_slot = 0;
+        value            = g_AreaCellPrims[id][1].pad1;
+        if (value != 0) {
+            Area_CellFreePrimSlot(value);
+            g_AreaCellPrims[id][1].pad1 = 0;
+        }
+        value = g_AreaCellPrims[id][1].pad2;
+        if (value != 0) {
+            Area_CellFreePrimSlot(value);
+            g_AreaCellPrims[id][1].pad2 = 0;
+        }
+    }
+}
+
+/* Pushes a primitive-ring slot back onto the free ring at index (g_AreaCellPrimFreeIndex - 1) & 0x3FF. */
+MATCH void Area_CellFreePrimSlot(u16 prim_slot) {
+    u16 index;
+
+    index                          = (g_AreaCellPrimFreeIndex - 1) & 0x3FF;
+    g_AreaCellPrimFreeIndex        = index;
+    g_AreaCellPrimFreeSlots[index] = prim_slot;
+}
+
+/* Walks the 0x38 x 0x1C cell grid, advancing the row and column cursors from g_AreaGridRowCursor/g_AreaGridColCursor with wraparound at 0x37/0x1B and passing each rotated cell of g_AreaCells to func_801541C0. */
+MATCH void Area_CellRefreshGrid(void) {
+    s32 row;
+    s32 col;
+    s32 grid_row;
+    s32 rotCol;
+
+    grid_row = g_AreaMap.grid_row;
+    for (row = 0; row < AREA_CELL_GRID_ROWS; row++) {
+        grid_row = (grid_row == AREA_CELL_GRID_ROWS - 1) ? 0 : grid_row + 1;
+        for (col = 0, rotCol = g_AreaMap.grid_column; col < AREA_CELL_GRID_COLS; col++) {
+            rotCol = (rotCol == AREA_CELL_GRID_COLS - 1) ? 0 : rotCol + 1;
+            Area_CellGet(row, col, &g_AreaCells[grid_row][rotCol]);
+        }
+    }
+    Area_CellIndex();
+}
