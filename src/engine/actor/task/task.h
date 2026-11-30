@@ -2,6 +2,7 @@
 #define OVERLAY_ACTOR_TASK_H
 
 #include "types.h"
+#include "sys/actor.h"
 /* func_8014DC08 */
 extern void Actor_SelectSprite(u32 record_index);
 /* func_8015A944 */

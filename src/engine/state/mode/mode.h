@@ -2,6 +2,7 @@
 #define OVERLAY_STATE_MODE_H
 
 #include "types.h"
+#include "sys/actor.h"
 /* func_8015C058 */
 void Game_ClearScriptActive(void);
 

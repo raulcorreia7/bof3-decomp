@@ -2,6 +2,7 @@
 #define OVERLAY_STATE_SCENE_H
 
 #include "types.h"
+#include "sys/actor.h"
 
 /* func_801A7704 */
 void Scene_Start(u8 scenario_index);
