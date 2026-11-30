@@ -2,10 +2,6 @@
 #include "plp467_00.h"
 #include "engine/game/00/game_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 #include "overlays/plchar/shared/PlChar_RunStepScript.h"
 
 MATCH void func_801CE610(void) {
@@ -16,9 +12,5 @@ MATCH void func_801CE610(void) {
 MATCH void PlChar_RunPecoRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharPecoRouteModeRoutines, 2, g_Self);
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 #include "overlays/plchar/shared/PlChar_StartTurnPeco.h"

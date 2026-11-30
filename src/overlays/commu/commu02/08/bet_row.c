@@ -2,10 +2,6 @@
 #include "game/spawn.h"
 #include "menu/save_data.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* The bet row: the three digit cells, the row cursor, and the confirm and cancel steps.
  * The split row starts after the bin that holds the function's head. */
 /* func_801D0F88 */

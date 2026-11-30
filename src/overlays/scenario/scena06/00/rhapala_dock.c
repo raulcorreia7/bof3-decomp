@@ -1,10 +1,6 @@
 /* scena06: rhapala dock. */
 #include "scena06_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F7C6C */
 MATCH void Scene_RhapalaDockPart1Run(void) {
     u8 slot;
@@ -122,10 +118,6 @@ MATCH void Scene_RhapalaDockPart1Run(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F8188 */
 MATCH void Scene_RhapalaDockPart2Run(void) {
     u8  slot;
@@ -135,7 +127,7 @@ MATCH void Scene_RhapalaDockPart2Run(void) {
         case 0:
             g_ScenarioState.step = 1;
             Game_RequestAreaChange(AREA_ID_WYNDIA_HONEY_BALCONY, TO_COORD(113) + COORD_HALF, TO_COORD(9), AREA_ENTRY_MAP_LOADING);
-            g_GamePrevSelection = 0xFF;
+            g_GamePrevSelection = GAME_NONE;
             break;
         case 1:
             if (WINDOW_EFFECT_BUSY()) {
@@ -289,10 +281,6 @@ MATCH void Scene_RhapalaDockPart2Run(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F8B50 */
 MATCH void Scene_RhapalaDockPart3Run(void) {
     switch (g_ScenarioState.step) {
@@ -321,7 +309,7 @@ MATCH void Scene_RhapalaDockPart3Run(void) {
             break;
         case 4:
             if (g_ScriptVars[0] == 0xA) {
-                UI_ModeSet(0xD);
+                UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                 g_ScenarioState.step = 5;
             }
             break;
@@ -392,10 +380,6 @@ MATCH void Scene_RhapalaDockPart3Run(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F8F18 */
 MATCH void Scene_RhapalaDockPart4Run(void) {
     switch (g_ScenarioState.step) {
@@ -440,10 +424,6 @@ MATCH void Scene_RhapalaDockPart4Run(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F90C0 */
 MATCH void Scene_RhapalaDockPart5Run(void) {
     u8 count;
@@ -470,7 +450,7 @@ MATCH void Scene_RhapalaDockPart5Run(void) {
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            UI_ModeSet(5);
+            UI_ModeSet(UI_MODE_SLOW_FADE_IN);
             g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 4;
             break;

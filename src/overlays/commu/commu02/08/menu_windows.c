@@ -2,10 +2,6 @@
 #include "overlays/commu/shared/Commu_CursorTriangle.h"
 #include "common/util.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 #include "shared/Menu_DrawPortrait.h"
 
 /* func_801D90D8 */

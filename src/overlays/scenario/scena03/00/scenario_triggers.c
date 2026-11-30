@@ -28,9 +28,9 @@ MATCH void func_801FB268(void) {
             }
             break;
         case 2:
-            Game_RequestAreaChange(0x63, 0x68000, 0x230000, 1);
-            g_GameRequestType    = 0xFF;
-            g_GameEntryMode      = 0xFF;
+            Game_RequestAreaChange(AREA_ID_MOUNT_BOUMORE_FIRST, 0x68000, 0x230000, 1);
+            g_GameRequestType    = GAME_NONE;
+            g_GameEntryMode      = GAME_NONE;
             g_ScenarioState.step = 3;
             break;
         case 3:
@@ -39,7 +39,7 @@ MATCH void func_801FB268(void) {
             break;
         case 4:
             if (g_ScriptVars[0] == 7) {
-                Game_RequestAreaChange(0x63, 0x230000, 0x510000, 0x85);
+                Game_RequestAreaChange(AREA_ID_MOUNT_BOUMORE_FIRST, 0x230000, 0x510000, 0x85);
                 g_ScenarioState.step = 5;
             }
             break;
@@ -134,10 +134,6 @@ MATCH void func_801FB268(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FB8A4(void) {
     u8 slot;
@@ -345,7 +341,7 @@ MATCH void func_801FB8A4(void) {
                 g_ScenarioState.timer_06--;
             } else {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-                UI_ModeSet(1);
+                UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScriptVars[0]++;
                 SND_BGMPlay(0x49, 100, 8);
                 g_ScenarioState.step = 19;
@@ -379,10 +375,6 @@ MATCH void func_801FB8A4(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH s32 func_801FC1D0(s32 member_index) {
     s32    actor_index;

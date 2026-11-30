@@ -2,10 +2,6 @@
 #include "scena14_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801F9320(void) {
     u16*          timer;
     u8            slot;
@@ -158,10 +154,6 @@ MATCH void func_801F9320(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* Spawns an actor of type 0x94 into the free g_SpawnedActors slot D_801FC4C0. */
 #define SCENE_SPAWN_SLOT_ACTOR()                         \
     D_801FC4C0 = Actor_FindFreeSpawned();                \
@@ -298,7 +290,7 @@ MATCH void func_801F9834(void) {
                 break;
             }
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_ScenarioState.step = 0x10;
             break;
         case 16:
@@ -318,7 +310,7 @@ MATCH void func_801F9834(void) {
             if (g_ScriptVars[0] != 0) {
                 break;
             }
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             SND_StartDecrescendo(g_BGMTracks[g_SndBGMId].sep_slot, g_BGMTracks[g_SndBGMId].sequence, 0x64, 0x20);
             g_ScenarioState.step = 0x13;
             break;
@@ -352,7 +344,7 @@ MATCH void func_801F9834(void) {
             }
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             func_801F7960();
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_ScenarioState.step++;
             break;
         case 23:
@@ -375,7 +367,7 @@ MATCH void func_801F9834(void) {
             if (--g_ScenarioState.timer_06 != 0) {
                 break;
             }
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step++;
             break;
         case 25:
@@ -581,10 +573,6 @@ MATCH void func_801F9834(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH u16 func_801FA904(u8* tags, u16* messages) {
     u8 i;
     u8 j;
@@ -602,10 +590,6 @@ MATCH u16 func_801FA904(u8* tags, u16* messages) {
     }
     return MESSAGE_NONE;
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* Spawns the actor of `actor_type` on the ground at (TO_COORD_HALF(28), TO_COORD_HALF(38)). */
 #define SCENE_SPAWN_ON_GROUND(actor_type)                                                                       \
@@ -724,7 +708,7 @@ MATCH void func_801FA9C8(void) {
             break;
         case 15:
             Game_RequestAreaChange(AREA_ID_EDEN_TEEPO_FIGHT, TO_COORD_HALF(32), TO_COORD_HALF(38), 0x89);
-            g_GamePrevSelection  = 0xFF;
+            g_GamePrevSelection  = GAME_NONE;
             g_ScenarioState.step = 16;
             break;
         case 16:
@@ -799,7 +783,7 @@ MATCH void func_801FA9C8(void) {
                 g_Game.members[g_ScratchPad.cells.bytes[0]].chr = g_Characters[g_CharSlot[g_PartyFieldOrder[g_ScratchPad.cells.bytes[0]]]];
             }
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_ScenarioState.timer_06 = 0x40;
             g_ScenarioState.step     = 24;
             SCENE_SPAWN_ON_GROUND(0x98);
@@ -844,10 +828,6 @@ MATCH void func_801FA9C8(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801FB374 */
 MATCH void Scene_ModeIdle_801FB374(void) {
@@ -918,14 +898,14 @@ MATCH s8 Scene_Scenario14TestStepTrigger(s32 x, s32 y) {
     u8  origin_hit;
     s32 cell_code;
 
-    if (g_GameAreaId == 0x94 && g_GameCellType == 4 && !SYS_TestFlag(g_SceneFlags, 0x10) && x == 0x738000 && (u32)(FIX_INT(y) - 0x36) < 2) {
+    if (g_GameAreaId == AREA_ID_CAER_XHAN_LIFT_AREA && g_GameCellType == 4 && !SYS_TestFlag(g_SceneFlags, 0x10) && x == 0x738000 && (u32)(FIX_INT(y) - 0x36) < 2) {
         Game_SetScriptActive();
         g_ScenarioState.state_04 = 4;
         g_ScenarioState.step     = 0;
         return 1;
     }
 
-    if (g_GameAreaId == 0xBF && SYS_TestFlag(g_SceneFlags, 5)) {
+    if (g_GameAreaId == AREA_ID_DESERT_CAMP_FIRST && SYS_TestFlag(g_SceneFlags, 5)) {
         map_x      = FIX_INT(x);
         map_y      = FIX_INT(y);
         cell_count = origin_hit = (u8)Area_CellGetCode(map_x, map_y) == 0xA6;

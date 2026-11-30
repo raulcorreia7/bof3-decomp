@@ -1,10 +1,6 @@
 /* sce15ef1: orb effect. */
 #include "sce15ef1_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
 #include "overlays/scenario/shared/Scene_AppendTrailDots.h"

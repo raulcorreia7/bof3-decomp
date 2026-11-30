@@ -1,8 +1,5 @@
 /* magic063: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic063_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801EEC18 */
 MATCH void BMagic_SuddenDeathTask(void) {

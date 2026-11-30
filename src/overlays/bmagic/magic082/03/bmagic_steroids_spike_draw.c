@@ -1,8 +1,5 @@
 /* magic082: code that recurs in other battle magic overlays. */
 #include "magic082_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* Draw the magic082 shell as two fans of four flat triangles. */
 /* func_801F03E0 */

@@ -5,10 +5,6 @@
 #include "overlays/area/shared/Area_DrawDimQuad.h"
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
 /* func_801F9AA0 */
 MATCH void Scene_BunyanBeforeNuePart1Run(void) {
@@ -61,7 +57,7 @@ MATCH void Scene_BunyanBeforeNuePart1Run(void) {
         case 12:
             if (g_ScriptVars[0] == 0x1A) {
                 g_ScenarioState.step = 0xF;
-                UI_ModeSet(4);
+                UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
             }
             break;
         case 15:
@@ -72,7 +68,7 @@ MATCH void Scene_BunyanBeforeNuePart1Run(void) {
                 g_Characters[g_CharSlot[CHAR_ID_REI]].party_flags &= ~PARTY_FLAG_JOINED;
                 func_801C1E3C(0);
                 SYS_SetFlag(g_SceneFlags, 5);
-                Game_RequestAreaChange(8, TO_COORD(0x32), TO_COORD(0x12), 0x84);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_BUNYAN_BEFORE_NUE, TO_COORD(0x32), TO_COORD(0x12), 0x84);
             }
             break;
         case 16:
@@ -185,10 +181,6 @@ MATCH void Scene_BunyanBeforeNuePart1Run(void) {
 
 #include "overlays/area/shared/Area_DrawDimQuad.h"
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801FA244 */
 MATCH void Scene_ModeIdle_801FA244(void) {

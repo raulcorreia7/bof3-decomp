@@ -1,8 +1,5 @@
 /* magic062: code that recurs in other battle magic overlays. */
 #include "magic062_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 #include "menu/clock.h"
 
 MATCH void func_801EFF68(void) {

@@ -1,8 +1,5 @@
 /* magic008: one source file; the bytes show no boundary inside this image. */
 #include "magic008_00.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801EECF0 */
 MATCH void BMagic_SkillStrikeGrowUpdate(void) {

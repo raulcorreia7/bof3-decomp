@@ -1,8 +1,5 @@
 /* The start menu steps: new game defaults, the first steps and the command step 6. */
 #include "start_08.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 #include "menu/save_data.h"
 #include "area/map.h"
 

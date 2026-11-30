@@ -2,10 +2,6 @@
 #include "scena11_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F778C */
 MATCH void Scene_ZigBoatPart1Run(void) {
     switch (g_ScenarioState.step) {
@@ -28,7 +24,7 @@ MATCH void Scene_ZigBoatPart1Run(void) {
             if (g_ScriptVars[0] != 1) {
                 break;
             }
-            UI_ModeSet(0xD);
+            UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             g_ScenarioState.step = 2;
             break;
         case 2:
@@ -47,8 +43,8 @@ MATCH void Scene_ZigBoatPart1Run(void) {
             *progress            = 0;
             g_ScriptVars[2]      = 2;
             g_ScenarioState.step = 4;
-            Game_RequestAreaChange(0x83, 0x50000, 0x5D0000, 0x83);
-            g_GameEntryMode = 0xFF;
+            Game_RequestAreaChange(AREA_ID_ZIG_BOAT, 0x50000, 0x5D0000, 0x83);
+            g_GameEntryMode = GAME_NONE;
             break;
         }
         case 4: {
@@ -62,7 +58,7 @@ MATCH void Scene_ZigBoatPart1Run(void) {
             g_ScriptVars[2]          = 0;
             g_AreaCameraOffsetY      = 0;
             g_ScenarioState.step     = 5;
-            Game_RequestAreaChange(0x9C, 0x190000, 0x190000, 0x80);
+            Game_RequestAreaChange(AREA_ID_UNUSED_156, 0x190000, 0x190000, 0x80);
             g_GamePrevSelection = 0x92;
             break;
         }
@@ -84,7 +80,7 @@ MATCH void Scene_ZigBoatPart1Run(void) {
             *progress            = 0;
             g_ScenarioState.step = 9;
             SYS_SetFlag(g_SceneFlags, 1);
-            Game_RequestAreaChange(0x83, 0x50000, 0x5D0000, 0x84);
+            Game_RequestAreaChange(AREA_ID_ZIG_BOAT, 0x50000, 0x5D0000, 0x84);
             break;
         }
         case 9: {
@@ -96,7 +92,7 @@ MATCH void Scene_ZigBoatPart1Run(void) {
             *progress            = 0;
             g_ScriptVars[2]      = 1;
             g_ScenarioState.step = 0xA;
-            Game_RequestAreaChange(0x83, 0x200000, 0x2F0000, 0x85);
+            Game_RequestAreaChange(AREA_ID_ZIG_BOAT, 0x200000, 0x2F0000, 0x85);
             break;
         }
         case 10:
@@ -115,7 +111,7 @@ MATCH void Scene_ZigBoatPart1Run(void) {
             if (g_ScriptVars[0] != 2) {
                 break;
             }
-            UI_ModeSet(0xD);
+            UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             g_ScenarioState.step = 0xD;
             break;
         case 13:
@@ -135,7 +131,7 @@ MATCH void Scene_ZigBoatPart1Run(void) {
             *progress            = 0;
             g_ScenarioState.step = 0xF;
             SYS_SetFlag(g_SceneFlags, 2);
-            Game_RequestAreaChange(0x83, 0x70000, 0x5C0000, 0x86);
+            Game_RequestAreaChange(AREA_ID_ZIG_BOAT, 0x70000, 0x5C0000, 0x86);
             break;
         }
         case 15: {
@@ -176,10 +172,6 @@ MATCH void Scene_ZigBoatPart1Run(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801F7BFC */
 MATCH void Scene_ZigBoatPart2Run(void) {

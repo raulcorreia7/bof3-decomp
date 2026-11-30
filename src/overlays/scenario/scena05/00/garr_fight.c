@@ -4,10 +4,6 @@
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FBDBC */
 MATCH void Scene_GarrFightPart1Run(void) {
     switch (g_ScenarioState.step) {
@@ -34,7 +30,7 @@ MATCH void Scene_GarrFightPart1Run(void) {
             g_ScriptVars[0]      = 0;
             g_ScenarioState.step = 3;
             SYS_SetFlag(g_SceneFlags, 0x2D);
-            Game_RequestAreaChange(0x50, TO_COORD(32), TO_COORD(10), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_DOWN_LEFT);
+            Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(32), TO_COORD(10), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_DOWN_LEFT);
             g_GamePrevSelection = 0x4F;
             break;
         case 3:
@@ -47,12 +43,12 @@ MATCH void Scene_GarrFightPart1Run(void) {
             SND_SEPlay(0x208);
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 1:
-                    Game_RequestAreaChange(0x50, TO_COORD(129), TO_COORD(7), 0x85);
-                    g_GamePrevSelection = 0xFF;
+                    Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(129), TO_COORD(7), 0x85);
+                    g_GamePrevSelection = GAME_NONE;
                     break;
                 case 2:
-                    Game_RequestAreaChange(0x50, TO_COORD(129), TO_COORD(7), 0x84);
-                    g_GamePrevSelection = 0xFF;
+                    Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(129), TO_COORD(7), 0x84);
+                    g_GamePrevSelection = GAME_NONE;
                     break;
             }
             break;
@@ -60,7 +56,7 @@ MATCH void Scene_GarrFightPart1Run(void) {
             if (g_ScriptVars[0] != 2) {
                 break;
             }
-            UI_ModeSet(0xD);
+            UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             g_ScenarioState.step = 5;
             break;
         case 5:
@@ -82,8 +78,8 @@ MATCH void Scene_GarrFightPart1Run(void) {
             }
             g_ScriptVars[2]      = 1;
             g_ScenarioState.step = 7;
-            Game_RequestAreaChange(0x50, TO_COORD(198), TO_COORD(15) + COORD_HALF, 0x82);
-            g_GamePrevSelection = 0xFF;
+            Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(198), TO_COORD(15) + COORD_HALF, 0x82);
+            g_GamePrevSelection = GAME_NONE;
             break;
         case 7:
             g_AreaDrawFlags      = 0x1F;
@@ -126,7 +122,7 @@ MATCH void Scene_GarrFightPart1Run(void) {
             }
             g_ScenarioState.step = 13;
             SYS_SetFlag(g_SceneFlags, 0x2F);
-            UI_ModeSet(0xD);
+            UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             break;
         case 13:
             if (g_SysThreads[2].state != 0) {
@@ -141,13 +137,13 @@ MATCH void Scene_GarrFightPart1Run(void) {
                     g_ScenarioState.step = 15;
                     Scene_RunScenario(1);
                     Scene_RunScenario(2);
-                    Game_RequestAreaChange(0x50, TO_COORD(129), TO_COORD(11), 0x81);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(129), TO_COORD(11), 0x81);
                     break;
                 case 2:
                     g_ScenarioState.step = 15;
                     Scene_RunScenario(1);
                     Scene_RunScenario(3);
-                    Game_RequestAreaChange(0x50, TO_COORD(129), TO_COORD(11), 0x80);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(129), TO_COORD(11), 0x80);
                     break;
             }
             break;
@@ -169,10 +165,6 @@ MATCH void Scene_GarrFightPart1Run(void) {
 }
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801FC2F0 */
 MATCH void Scene_GarrFightPart2Run(void) {

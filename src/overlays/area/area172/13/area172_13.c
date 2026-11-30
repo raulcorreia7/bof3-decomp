@@ -173,7 +173,7 @@ MATCH void Area_TeepoRingBurst(void) {
         spin++;
     }
     if (--SELF(Actor)->timer == 0) {
-        UI_ModeSet(8);
+        UI_ModeSet(UI_MODE_WHITE_OUT);
         SELF(Actor)->header.mode++;
     }
 }
@@ -189,7 +189,7 @@ MATCH void Area_TeepoRingFade(void) {
     Area_TeepoDrawDebris();
     Area_UpdateSpawnSlots();
     if (g_SysThreads[2].state == 0) {
-        UI_ModeSet(9);
+        UI_ModeSet(UI_MODE_WHITE_IN);
         g_AreaDrawFlags = 0;
         SELF(Actor)->header.mode++;
     }

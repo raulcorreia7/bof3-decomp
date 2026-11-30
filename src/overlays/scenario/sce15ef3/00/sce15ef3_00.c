@@ -1,10 +1,6 @@
 /* sce15ef3: one source file; the bytes show no boundary inside this image. */
 #include "sce15ef3_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
 /* func_801D0C48 */

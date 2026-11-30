@@ -1,8 +1,5 @@
 /* magic069: one source file; the bytes show no boundary inside this image. */
 #include "magic069_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* The module entry: runs the init, then Effect_MarkDamagedOnZeroTick. */
 /* func_801EEC04 */

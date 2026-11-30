@@ -2,10 +2,6 @@
 #include "scena11_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F7F08 */
 MATCH void Scene_IngredientHuntRun(void) {
     u8  index;
@@ -110,10 +106,6 @@ MATCH void Scene_IngredientHuntRun(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801F82D8(s32 slot) {
     Actor* work;

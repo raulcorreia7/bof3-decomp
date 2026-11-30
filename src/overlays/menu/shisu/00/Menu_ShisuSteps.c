@@ -1,9 +1,5 @@
 #include "shisu_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* The shisu overlay entry: the shared menu step byte selects the handler. */
 /* func_801D0D80 */
 MATCH void Menu_RunShisuStep(void) {
@@ -63,7 +59,7 @@ MATCH void Menu_RunShisuStep3(void) {
 
 MATCH void func_801D0F60(void) {
     Menu_DrawClutStrip(g_WindowClut);
-    UI_ModeSet(2U);
+    UI_ModeSet(UI_MODE_FAST_FADE_OUT);
     func_801D1E34();
     {
         u8* step = &g_MenuStep.sub_step;

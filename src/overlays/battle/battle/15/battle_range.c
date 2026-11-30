@@ -1,8 +1,5 @@
 /* The target range: who can be targeted, the range steps, the palette copies and the camera. */
 #include "battle_15.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 #ifdef NON_MATCHING
 NON_MATCHING u8 Battle_CanTarget(s32 selector, u32 battler_index) {

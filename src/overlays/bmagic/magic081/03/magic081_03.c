@@ -1,8 +1,5 @@
 /* magic081: one source file; the bytes show no boundary inside this image. */
 #include "magic081_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void BMagic_UpdateRottenBreath(void) {
     StepRoutines4 handlers = g_BMagicRottenBreathStepRoutines;

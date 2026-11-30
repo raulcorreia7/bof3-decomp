@@ -4,10 +4,6 @@
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F82F4 */
 MATCH void Scene_ManorAreaPart1Run(void) {
     switch (g_ScenarioState.step) {
@@ -28,7 +24,7 @@ MATCH void Scene_ManorAreaPart1Run(void) {
         case 2:
             g_ScriptVars[0]      = 0;
             g_ScenarioState.step = 3;
-            Game_RequestAreaChange(0xF, 0x110000, 0x3E0000, 0x88);
+            Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_AREA, 0x110000, 0x3E0000, 0x88);
             g_GamePrevSelection = 0x11;
             g_GameFlags |= 0x80;
             break;
@@ -61,10 +57,6 @@ MATCH void Scene_ManorAreaPart1Run(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801F8538 */
 MATCH void Scene_ManorAreaPart2Run(void) {
