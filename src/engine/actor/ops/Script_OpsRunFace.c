@@ -42,7 +42,7 @@ MATCH u8 Script_OpsRunFace(ScriptState* sub, ScriptStream target, u8 value) {
             result = SELF(Actor)->direction & 0x7;
             break;
     }
-    sub->flags |= 0x40;
+    sub->flags |= ACTOR_INTERACTION_SCRIPT_RUNNING;
     SELF(Actor)->option_flags |= ACTOR_OPT_ROUTE_LOCKED;
     Script_Select(result);
     return SELF(Actor)->direction;

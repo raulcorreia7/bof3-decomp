@@ -40,7 +40,7 @@ MATCH u8 Script_OpsRunControl(ScriptState* sub, ScriptStream target, u8 value) {
             Actor_StartMessage((u8*)state);
             state->flags  = ((state->flags & ~ACTOR_INTERACTION_SCRIPT_REQUEST) | ACTOR_INTERACTION_SCRIPT_PENDING);
             state->cursor = (state->cursor + 2);
-            return 0xFFU;
+            return ACTOR_SCRIPT_NO_FACING;
         case ACTOR_SCRIPT_CONTROL_START_FACING_PARTY:
             state->direction = SELF(Actor)->direction;
             state->flags     = (state->flags | ACTOR_INTERACTION_MOVING);
@@ -86,14 +86,14 @@ MATCH u8 Script_OpsRunControl(ScriptState* sub, ScriptStream target, u8 value) {
             state->cursor  = next_cursor_e7;
             Actor_RunMode(*(target_bytes + (next_cursor_e7 & HALF_MASK)));
             state->steps = 0;
-            return 0xFFU;
+            return ACTOR_SCRIPT_NO_FACING;
         case ACTOR_SCRIPT_CONTROL_RUN_ACTOR:
             target_entry_e9 = target_bytes + state->cursor;
             if ((Actor_Run(state, (s8)SCRIPT_ARG8(target_bytes, state, 1), (s8)SCRIPT_ARG8(target_bytes, state, 2), SCRIPT_ARG16(target_bytes, state, 3),
                            (s32)(s16)(target_entry_e9[6] | (target_entry_e9[5] << 8)), SCRIPT_ARG8(target_bytes, state, 7), SCRIPT_ARG8(target_bytes, state, 8))
                  << 0x18) != 0) {
                 state->cursor = (state->cursor - 1);
-                result        = 0xFF;
+                result        = ACTOR_SCRIPT_NO_FACING;
                 if (Actor_GetOwner() == 2) {
                     return SELF(Actor)->direction;
                 }
@@ -133,7 +133,7 @@ MATCH u8 Script_OpsRunControl(ScriptState* sub, ScriptStream target, u8 value) {
             spad_work_e4               = SELF(Actor);
             SP_REF(u8, 0x3)            = 0xFF;
             spad_work_e4->option_flags = (spad_work_e4->option_flags & ~(ACTOR_OPT_ROUTE_LOCKED | ACTOR_OPT_WAIT_STREAM));
-            state->flags               = (state->flags & 0xBF);
+            state->flags               = (state->flags & ~ACTOR_INTERACTION_SCRIPT_RUNNING);
             goto block_29;
         case ACTOR_SCRIPT_CONTROL_SET_TINT:
             spad_work_ea = SELF(Actor);
