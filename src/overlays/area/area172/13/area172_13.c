@@ -7,20 +7,20 @@ MATCH s32 Area_TeepoFlashRun(void) {
 }
 
 MATCH void func_801F2C48(void) {
-    u8* first;
-    u8* second;
-    u8* third;
+    u8*    first;
+    Actor* second;
+    Actor* third;
 
     first       = SELF(u8);
     first[0x5F] = 0;
     first[0x5E] = 0;
     first[0x5D] = 0;
 
-    second    = SELF(u8);
-    second[9] = 0x5A;
+    second        = SELF(Actor);
+    second->timer = 0x5A;
 
-    third    = SELF(u8);
-    third[1] = 1;
+    third              = SELF(Actor);
+    third->header.mode = 1;
 }
 
 MATCH void func_801F2C84(void) {

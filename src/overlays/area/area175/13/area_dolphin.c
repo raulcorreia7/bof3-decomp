@@ -258,13 +258,13 @@ MATCH void Area_RunSubStep(void) {
 
 MATCH void func_801F4248(void) {
     void** scratchpad;
-    void*  work;
+    Actor* work;
 
-    scratchpad            = SP_PTR(void*, 0u);
-    work                  = scratchpad[0x44u / sizeof(void*)];
-    FIELD(u8, work, 0xAu) = 0x20;
-    work                  = g_Self;
-    FIELD(u8, work, 0x4u) = 1;
+    scratchpad   = SP_PTR(void*, 0u);
+    work         = scratchpad[0x44u / sizeof(void*)];
+    work->unk_0A = 0x20;
+    work         = g_Self;
+    work->unk_04 = 1;
 }
 
 MATCH void func_801F426C(void) {

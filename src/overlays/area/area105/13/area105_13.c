@@ -128,8 +128,8 @@ MATCH s32 func_801F3210(s32 x, s32 y) {
 
     if (g_ScenarioState.scenario_id < 0xA) {
         if (g_GameCellType == 0) {
-            facing        = g_Game.members[0].facing;
-            SP_REF(u8, 0) = g_Game.members[0].facing;
+            facing                      = g_Game.members[0].facing;
+            g_ScratchPad.cells.bytes[0] = g_Game.members[0].facing;
             if (facing >= 2U) {
                 if (facing != FACING_UP_RIGHT) {
                     if (FIX_INT(y) >= 30) {

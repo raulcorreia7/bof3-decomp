@@ -90,12 +90,12 @@ MATCH void func_801F3138(void) {
 }
 
 MATCH void func_801F31B8(void) {
-    u8* work;
-    u8* flag;
+    Actor* work;
+    u8*    flag;
 
-    work    = SELF(u8);
-    flag    = &g_ScriptVars[1];
-    work[1] = 0;
+    work              = SELF(Actor);
+    flag              = &g_ScriptVars[1];
+    work->header.mode = 0;
     if (*flag == GAME_NONE || g_ScriptVars[2] == 0x80) {
         *flag = 0;
     }
@@ -169,12 +169,12 @@ MATCH void func_801F331C(void) {
 }
 
 MATCH void func_801F3370(void) {
-    u8* work;
-    u8  step;
+    Actor* work;
+    u8     step;
 
-    work    = SELF(u8);
-    step    = work[2];
-    work[2] = step + 1;
+    work              = SELF(Actor);
+    step              = work->header.step;
+    work->header.step = step + 1;
     if (step >= 15) {
         SELF(Actor)->header.mode = 0xD;
     } else {

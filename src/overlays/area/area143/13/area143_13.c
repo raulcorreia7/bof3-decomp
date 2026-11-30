@@ -10,16 +10,16 @@ MATCH s32 Area_RunMode(void) {
 }
 
 MATCH void func_801F2C48(void) {
-    u8* work;
+    Actor* work;
 
-    work                   = SELF(u8);
-    FIELD(s32, work, 0x34) = g_Game.members[0].pos.x.fixed;
-    FIELD(s32, work, 0x38) = g_Game.members[0].pos.y.fixed;
-    FIELD(s32, work, 0x3C) = g_Game.members[0].pos.z.fixed;
+    work              = SELF(Actor);
+    work->pos.x.fixed = g_Game.members[0].pos.x.fixed;
+    work->pos.y.fixed = g_Game.members[0].pos.y.fixed;
+    work->pos.z.fixed = g_Game.members[0].pos.z.fixed;
     func_801F2D3C();
     func_801F2FE0();
-    work = SELF(u8);
-    work[1]++;
+    work = SELF(Actor);
+    work->header.mode++;
 }
 
 MATCH void func_801F2CB4(void) {

@@ -47,7 +47,7 @@ MATCH void Area_HeShellsDialInput(void) {
         SELF(Actor)->header.mode += 2;
     }
 
-    func_801F31DC(LOH(SELF(Actor)->screen_x), LOH(SELF(Actor)->screen_y));
+    func_801F31DC(LOH(SELF(Actor)->screen_x), SELF(Actor)->screen_y);
 }
 
 MATCH void func_801F2F48(void) {

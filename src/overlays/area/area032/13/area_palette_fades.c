@@ -57,12 +57,12 @@ MATCH void func_801F378C(void) {
 
     if ((func_801C29A0(8) & BYTE_MASK) == 0) {
         counter                         = (g_Game.current->u.field.unk_122 - 2);
-        slot                            = SP_REF(Actor*, 0x44);
+        slot                            = SELF(Actor);
         g_Game.current->u.field.unk_122 = counter;
         slot->pos.x.fixed += slot->vel.x;
         return;
     }
-    SP_REF(Actor*, 0x44)->unk_04 = 0;
+    SELF(Actor)->unk_04 = 0;
 }
 
 /* func_801F3800 */

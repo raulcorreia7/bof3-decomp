@@ -67,8 +67,8 @@ MATCH void Area_ZubloSpiralFade(void) {
     effect = (AreaSpinEffect*)AREA_WORK;
     for (i = 0; i < 3; i++) {
         Area_ZubloDrawSpiral(effect);
-        FIELD(u16, effect, 0x10) += 0x40;
-        FIELD(u16, effect, 0x14) -= 8;
+        effect->angle += 0x40;
+        effect->unk_14 -= 8;
         effect++;
     }
     ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);

@@ -848,8 +848,8 @@ MATCH void Area_BlackShipSpawnSearchSpot(void) {
     s16    slot;
 
     g_ScriptState->cursor -= 2;
-    slot             = Actor_FindFreeField();
-    SP_REF(s16, 0x0) = slot;
+    slot                         = Actor_FindFreeField();
+    g_ScratchPad.cells.halves[0] = slot;
     if (slot == GAME_NONE) {
         return;
     }
@@ -887,12 +887,12 @@ MATCH void func_801F5020(void) {
 
 /* func_801F50B0 */
 MATCH void Area_BlackShipSpawnAtLeader(void) {
-    u8* work;
-    u8  index;
-    s16 y;
-    s16 x;
-    u8  selection;
-    s32 result;
+    Actor* work;
+    u8     index;
+    s16    y;
+    s16    x;
+    u8     selection;
+    s32    result;
 
     SELF_SET((u8*)g_Game.members);
     index     = g_PartyFieldOrder[1];
@@ -901,8 +901,8 @@ MATCH void Area_BlackShipSpawnAtLeader(void) {
     selection = D_801F626C[index];
     result    = Actor_ClaimSlot(1, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work      = SELF(u8);
-        work[0xB] = result;
+        work               = SELF(Actor);
+        work->param.unk_0B = result;
     }
 }
 

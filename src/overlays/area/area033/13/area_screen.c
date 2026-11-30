@@ -16,22 +16,22 @@ MATCH void func_801F3020(void) {
 
 /* func_801F3158 */
 MATCH void Area_WidenActor(void) {
-    u8* work;
-    u8* work2;
-    u8  timer;
+    u8*    work;
+    Actor* work2;
+    u8     timer;
 
     Actor_SetScreenOrigin();
 
     work    = SELF(u8);
     timer   = work[9];
     work[9] = timer - 1;
-    work2   = SELF(u8);
+    work2   = SELF(Actor);
     *(s32*)(work + 0x40) += 0x2000;
 
-    if (work2[9] == 0) {
-        work2[0x48] = 0;
-        work        = SELF(u8);
-        work[1]     = 3;
+    if (work2->timer == 0) {
+        work2->unk_48 = 0;
+        work          = SELF(u8);
+        work[1]       = 3;
     }
 
     Area_AddActor();
@@ -94,14 +94,14 @@ MATCH void func_801F3684(void) {
 }
 
 MATCH void func_801F375C(void) {
-    u8* scratch;
+    Actor* scratch;
 
-    scratch = SELF(u8);
-    if (scratch[0x0B] == 0) {
-        scratch[9]++;
-        scratch = SELF(u8);
-        if (scratch[9] >= 0x5A) {
-            scratch[0x0B]++;
+    scratch = SELF(Actor);
+    if (scratch->param.unk_0B == 0) {
+        scratch->timer++;
+        scratch = SELF(Actor);
+        if (scratch->timer >= 0x5A) {
+            scratch->param.unk_0B++;
         }
     }
 

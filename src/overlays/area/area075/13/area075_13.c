@@ -141,7 +141,7 @@ MATCH void func_801F32FC(void) {
     actor = SELF(Actor);
     saved = g_CurrentActor;
     for (i = 0; i < 5; i++) {
-        slot = SP_REF(s16, 0x0u) = Actor_FindFreeField();
+        slot = g_ScratchPad.cells.halves[0] = Actor_FindFreeField();
         if (slot != 0xFF) {
             Actor_SpawnFromRecord(D_801F57B0[i]);
             work               = SELF(Actor);

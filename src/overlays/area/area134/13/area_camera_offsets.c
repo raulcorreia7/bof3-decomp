@@ -2,12 +2,12 @@
 #include "area134_13.h"
 
 MATCH void func_801F5114(void) {
-    u8* work;
-    u8  index;
-    s16 y;
-    s16 x;
-    u8  selection;
-    s32 result;
+    Actor* work;
+    u8     index;
+    s16    y;
+    s16    x;
+    u8     selection;
+    s32    result;
 
     SELF_SET((u8*)g_Game.members);
     index     = g_PartyFieldOrder[0];
@@ -16,8 +16,8 @@ MATCH void func_801F5114(void) {
     selection = D_801F5724[0x150u + index];
     result    = Actor_ClaimSlot(4, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work      = SELF(u8);
-        work[0xB] = result;
+        work               = SELF(Actor);
+        work->param.unk_0B = result;
     }
 }
 
@@ -34,12 +34,12 @@ MATCH void Area_SubCameraOffsetX2(void) {
 #include "overlays/area/shared/Area_ResetCameraOffsetX.h"
 
 MATCH void func_801F5200(void) {
-    u8* work;
-    u8  index;
-    s16 y;
-    s16 x;
-    u8  selection;
-    s32 result;
+    Actor* work;
+    u8     index;
+    s16    y;
+    s16    x;
+    u8     selection;
+    s32    result;
 
     SELF_SET((u8*)g_Game.members);
     index     = g_PartyFieldOrder[0];
@@ -48,8 +48,8 @@ MATCH void func_801F5200(void) {
     selection = D_801F5724[0x144u + index];
     result    = Actor_ClaimSlot(1, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work      = SELF(u8);
-        work[0xB] = result;
+        work               = SELF(Actor);
+        work->param.unk_0B = result;
     }
 }
 

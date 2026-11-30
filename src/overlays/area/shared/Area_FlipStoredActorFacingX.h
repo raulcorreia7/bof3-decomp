@@ -3,7 +3,7 @@
 MATCH void Area_FlipStoredActorFacingX(void) {
     Actor* actor;
 
-    actor = SP_REF(Actor*, 0x44);
+    actor = SELF(Actor);
     if (actor->direction == FACING_LEFT) {
         actor->direction = FACING_RIGHT;
     } else {

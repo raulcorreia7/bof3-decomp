@@ -22,17 +22,17 @@ MATCH void Area_RunMode_801F40AC(void) {
 /* Moves the actor along its flight path. */
 /* func_801F445C */
 MATCH void Actor_Fly(void) {
-    u8* scratch;
-    u8* work;
+    Actor* scratch;
+    u8*    work;
 
-    scratch = SELF(u8);
-    if (scratch[0x0B] != 0) {
-        if ((scratch[0] & ACTOR_FLAG_OFFSCREEN) != 0) {
+    scratch = SELF(Actor);
+    if (scratch->param.unk_0B != 0) {
+        if ((scratch->header.flags & ACTOR_FLAG_OFFSCREEN) != 0) {
             Actor_Clear();
             return;
         }
-    } else if ((scratch[0] & ACTOR_FLAG_OFFSCREEN) == 0) {
-        scratch[0x0B] = 1;
+    } else if ((scratch->header.flags & ACTOR_FLAG_OFFSCREEN) == 0) {
+        scratch->param.unk_0B = 1;
     }
 
     work = SELF(u8);
@@ -48,9 +48,9 @@ MATCH void Area_RunMode2(void) {
 }
 
 MATCH void func_801F4544(void) {
-    u8* scratch;
-    s32 row_offset;
-    s32 map_offset;
+    Actor* scratch;
+    s32    row_offset;
+    s32    map_offset;
 
     if (g_Characters[0].character_id == 9 || (g_ScenarioState.flags_01 & 0x1) != 0) {
         Actor_Clear();
@@ -64,8 +64,8 @@ MATCH void func_801F4544(void) {
     SELF(Actor)->mirror       = 0;
     ACTOR_CLEAR_TINT();
 
-    scratch                                                  = SELF(u8);
-    row_offset                                               = scratch[0x0B] * 4;
+    scratch                                                  = SELF(Actor);
+    row_offset                                               = scratch->param.unk_0B * 4;
     map_offset                                               = D_801F4CC8[1 + row_offset] * g_AreaMapBundle.width;
     *(g_AreaCellCodes + map_offset + D_801F4CC8[row_offset]) = 0xA0;
     Script_Select(0);

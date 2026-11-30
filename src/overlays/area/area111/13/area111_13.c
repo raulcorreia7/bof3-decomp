@@ -393,7 +393,7 @@ MATCH void func_801F3D3C(void) {
     target_y.part.integer += D_80181B00[facing][1] << 1;
     dx = target_x.fixed - SELF(Actor)->pos.x.fixed;
     dy = target_y.fixed - SELF(Actor)->pos.y.fixed;
-    dz = Area_HeightSample(target_x.fixed, target_y.fixed) - LOHU(SELF(Actor)->pos.z.part.integer);
+    dz = Area_HeightSample(target_x.fixed, target_y.fixed) - SELF(Actor)->pos.z.part.integer;
     if (g_ScriptState->move_mode != 0) {
         frames             = 32;
         SELF(Actor)->timer = 32;
