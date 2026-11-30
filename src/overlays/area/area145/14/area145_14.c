@@ -38,7 +38,10 @@ MATCH void func_801F2E2C(void) {
     }
 }
 
-MATCH void func_801F2E58(void) {
+/* Area_PlaySEOnAreaChange */
+/* Area_PlaySEOnAreaChange */
+/* func_801F2E58 */
+MATCH void Area_PlaySEOnAreaChange(void) {
     if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
     }
@@ -50,7 +53,10 @@ MATCH void Area_RunMode_801F2E88(void) {
     SYS_DISPATCH_BYTE(D_801F5454, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F2ECC(void) {
+/* Area_BeamBarrierStart */
+/* Area_BeamBarrierStart */
+/* func_801F2ECC */
+MATCH void Area_BeamBarrierStart(void) {
     u8* work;
 
     work = SELF(u8);
@@ -160,16 +166,19 @@ MATCH void func_801F332C(s32* first, s32* second) {
     Game_ProjectWorldPoint(first, size, scale);
     angle1  = angle + ANGLE_90;
     radius1 = scale[0] + (g_FrameCount & 1);
-    func_801F34C8(screen[0].vx, screen[0].vy, radius1, angle1);
+    Area_BeamBarrierDrawEnd(screen[0].vx, screen[0].vy, radius1, angle1);
     Game_ProjectWorldPoint(second, size, scale);
     radius2 = scale[0] + (g_FrameCount & 1);
     angle2  = angle + ANGLE_270;
-    func_801F34C8(screen[1].vx, screen[1].vy, radius2, angle2);
-    func_801F3618(screen[0].vx, screen[0].vy, radius1, angle1, screen[1].vx, screen[1].vy, radius2, angle2);
+    Area_BeamBarrierDrawEnd(screen[1].vx, screen[1].vy, radius2, angle2);
+    Area_BeamBarrierDrawSides(screen[0].vx, screen[0].vy, radius1, angle1, screen[1].vx, screen[1].vy, radius2, angle2);
 }
 
 /* Draws a semi-transparent fan of eight Gouraud triangles from (x, y) around the radius, one per 0x100 of the angle. */
-MATCH void func_801F34C8(s16 x, s16 y, s16 radius, u16 angle) {
+/* Area_BeamBarrierDrawEnd */
+/* Area_BeamBarrierDrawEnd */
+/* func_801F34C8 */
+MATCH void Area_BeamBarrierDrawEnd(s16 x, s16 y, s16 radius, u16 angle) {
     POLY_G3* packet;
     u8       i;
 
@@ -188,7 +197,10 @@ MATCH void func_801F34C8(s16 x, s16 y, s16 radius, u16 angle) {
     } while (i < 8);
 }
 
-MATCH void func_801F3618(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
+/* Area_BeamBarrierDrawSides */
+/* Area_BeamBarrierDrawSides */
+/* func_801F3618 */
+MATCH void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
     POLY_G4* poly;
 
     poly = (POLY_G4*)g_GfxPrimCursor;
@@ -381,7 +393,10 @@ MATCH void Area_ColonyStartEvent2CSelection15(void) {
     g_SceneEventState.selection = 0xF;
 }
 
-MATCH s32 func_801F43DC(s32 entry_x, s32 entry_y) {
+/* Area_TestStepTrigger */
+/* Area_TestStepTrigger */
+/* func_801F43DC */
+MATCH s32 Area_TestStepTrigger(s32 entry_x, s32 entry_y) {
     if ((g_GameCellType == 0) && (entry_y == TO_COORD(9) + COORD_HALF) && (((entry_x >> 0x10) - 27) < 2U) && (((u16)g_Game.members[0].pos.x.part.integer - 0x1B) < 2U)) {
         Scene_StartEvent(0x14, 0x19);
         return 1;
@@ -400,7 +415,10 @@ MATCH s32 func_801F43DC(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-MATCH u8 func_801F4504(u8 x, u8 y) {
+/* Area_TestCellFacing */
+/* Area_TestCellFacing */
+/* func_801F4504 */
+MATCH u8 Area_TestCellFacing(u8 x, u8 y) {
     s32 i;
 
     for (i = 0; i < 7; i++) {

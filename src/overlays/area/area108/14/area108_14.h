@@ -89,7 +89,8 @@ s32 Area_ZombieDragonDrawShards(void);
 void Area_ZombieDragonStepPieces(void);
 void func_801F4160(s32 step, s32 shade);
 
-u8   func_801F4F60(s32 x, s32 y);
+/* func_801F4F60 */
+u8   Area_TestCellFacing(s32 x, s32 y);
 void func_801F55F0(u8 raise);
 
 extern AreaPosEntry D_801F637C[];

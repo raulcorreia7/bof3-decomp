@@ -1,7 +1,36 @@
 ["emi/world01/area048/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_BeamBarrierStart = { addr = 0x801F2C48, type = "func", source = "picks one beam or two by scene flag 13" }
+Area_BeamBarrierOneBeam = { addr = 0x801F2CA4, type = "func", source = "one beam row; turns the party member in its cells" }
+Area_BeamBarrierTwoBeams = { addr = 0x801F2D64, type = "func", source = "two beam rows" }
 Area_ClearActor = { addr = 0x801F2EA0, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Area_BeamBarrierTurnParty = { addr = 0x801F2EC0, type = "func", source = "probes ten cells and turns the member standing in one" }
+Area_BeamBarrierDrawBeam = { addr = 0x801F302C, type = "func", source = "line, end fans and side quad" }
+Area_BeamBarrierDrawEnd = { addr = 0x801F3274, type = "func", source = "triangle fan at a beam end" }
+Area_BeamBarrierDrawSides = { addr = 0x801F3434, type = "func", source = "two quads along the beam" }
 Area_RunStep = { addr = 0x801F37B0, type = "func", source = "body runs the table the task mode or step selects" }
+Area_DoorPairShut = { addr = 0x801F37F4, type = "func", source = "both leaves closed until the scene mode starts" }
+Area_DoorPairSwing = { addr = 0x801F3874, type = "func", source = "leaves swing by timer" }
+Area_DoorPairHold = { addr = 0x801F3944, type = "func", source = "leaves held 5 frames" }
+Area_DoorPairSlide = { addr = 0x801F39E0, type = "func", source = "leaves slide apart" }
+Area_DoorPairOpen = { addr = 0x801F3AA4, type = "func", source = "leaves at the open positions" }
+Area_DoorPairDrawLeaf = { addr = 0x801F3AE4, type = "func", source = "draws one door leaf at an angle and position" }
 Area_RunStep_801F3D60 = { addr = 0x801F3D60, type = "func", source = "dispatch table indexed by the actor header.step" }
+Area_LightColumnStart = { addr = 0x801F3DA4, type = "func", source = "picks the first frame and step by column and flag 13" }
+Area_LightColumnWaitLit = { addr = 0x801F3E38, type = "func", source = "waits for flag 13 or the lamp count, plays the SE" }
+Area_LightColumnLightUp = { addr = 0x801F3EE4, type = "func", source = "plays the light-up frames and draws the glow" }
+Area_LightColumnLit = { addr = 0x801F3F98, type = "func", source = "holds lit, goes dim when the condition ends, flickers at random" }
+Area_LightColumnDimOut = { addr = 0x801F40B4, type = "func", source = "plays the dim frames" }
+Area_LightColumnFlicker = { addr = 0x801F4148, type = "func", source = "plays the flicker frames and draws the glow" }
+Area_LightColumnCopyFrame = { addr = 0x801F41F0, type = "func", source = "copies one frame strip into the column image" }
+Area_LightColumnDrawGlow = { addr = 0x801F4258, type = "func", source = "draws the glow fan of a column" }
+Area_ToggleLightFlag = { addr = 0x801F4804, type = "func", source = "toggles scene flag 13 for the leader in slot 1" }
+Area_LightCountBump = { addr = 0x801F4864, type = "func", source = "adds one to the lamp count up to 8" }
+Area_StartMoveDown = { addr = 0x801F48DC, type = "func", source = "starts the scripted move facing down" }
+Area_StartMoveUp = { addr = 0x801F49C8, type = "func", source = "starts the scripted move facing up" }
+Area_PoseByLightCount = { addr = 0x801F4AB4, type = "func", source = "sets the actor pose from the lamp count" }
+Area_LightCountReset = { addr = 0x801F4B40, type = "func", source = "zeroes the lamp count" }
+Area_TestArriveTrigger = { addr = 0x801F4C28, type = "func", source = "sets scene event mode 3 on three arrival cells" }
+Area_PlayCellTypeSound = { addr = 0x801F4D2C, type = "func", source = "plays SE 12 on cell type 5" }
 g_AreaModeRoutines = { addr = 0x801F4D68, source = "table of Area_RunMode" }

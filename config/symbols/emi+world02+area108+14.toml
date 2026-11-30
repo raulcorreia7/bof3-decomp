@@ -38,6 +38,7 @@ Area_RunSubStep = { addr = 0x801F4B14, type = "func", source = "dispatch table i
 Area_ReserveActorSlot = { addr = 0x801F4D60, type = "func", source = "finds a free actor slot or backs up the script" }
 Area_PauseBGM = { addr = 0x801F4EBC, type = "func", source = "pauses the BGM" }
 Area_ResumeBGM = { addr = 0x801F4EE4, type = "func", source = "resumes the BGM" }
+Area_TestCellFacing = { addr = 0x801F4F60, type = "func", source = "finds the cell and facing entry" }
 Area_DoNothing = { addr = 0x801F56E0, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 g_AreaZombieDragonShardsModeRoutines = { addr = 0x801F56E8, source = "routine table dispatched by Area_ZombieDragonShardsRun (Mode byte)" }
 g_AreaZombieDragonDiscModeRoutines = { addr = 0x801F56FC, source = "routine table dispatched by Area_ZombieDragonDiscRun (Mode byte)" }

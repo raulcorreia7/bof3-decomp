@@ -1,7 +1,8 @@
 /* area049: one source file; the bytes show no boundary inside this image. */
 #include "area049_14.h"
 
-MATCH s32 func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH s32 Area_AnswerPickMessageFlag59(void) {
     s8 sel;
 
     sel                = g_UIMessageChoice;
@@ -16,23 +17,26 @@ MATCH void UI_MessageAnswerSet(void) {
     g_UIMessageRequest = g_AreaAnswerMessages[g_UIMessageChoice];
 }
 
-MATCH void func_801F2C80(void) {
+/* func_801F2C80 */
+MATCH void Area_MoveEventFlag2To3(void) {
     SYS_ClearFlag(g_SceneEventFlags, 2U);
     SYS_SetFlag(g_SceneEventFlags, 3U);
 }
 
-void func_801F2C80(void); /* extern */
+void Area_MoveEventFlag2To3(void); /* extern */
 
-MATCH s32 func_801F2CC0(s32 entry_x) {
+/* func_801F2CC0 */
+MATCH s32 Area_TestEntryTrigger(s32 entry_x) {
     if ((entry_x == TO_COORD(77) + COORD_HALF) && (g_GameCellType == 0)) {
-        func_801F2C80();
+        Area_MoveEventFlag2To3();
     }
     return 0;
 }
 
 #include "overlays/area/shared/Area_FindTriggerBox.h"
 
-MATCH s32 func_801F2D00(u8 member) {
+/* func_801F2D00 */
+MATCH s32 Area_TestTriggerBoxes(u8 member) {
     AREA_FIND_TRIGGER_BOX_WHILE(member, D_801F5C08, 7);
 }
 
@@ -46,7 +50,7 @@ MATCH void func_801F2DCC(void) {
     u16          one;
 
     if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE && g_GameAreaId != g_GameEntryAreaId) {
-        func_801F2C80();
+        Area_MoveEventFlag2To3();
         return;
     }
 
@@ -60,7 +64,7 @@ MATCH void func_801F2DCC(void) {
             record      = &g_Game.members[index];
             g_GameState = record;
             SELF_SET(record);
-            if (SYS_TestFlag(&g_Scenario2Flags[0x38], 0x25) != 0 || SYS_TestFlag(&g_Scenario2Flags[0x18], 0x3A) != 0 || (bounds = func_801F2D00((u8)index)) == 0xFF) {
+            if (SYS_TestFlag(&g_Scenario2Flags[0x38], 0x25) != 0 || SYS_TestFlag(&g_Scenario2Flags[0x18], 0x3A) != 0 || (bounds = Area_TestTriggerBoxes((u8)index)) == 0xFF) {
                 if (((saved->param.unk_0B >> index) & 1) != 0) {
                     /* FAKE: the loop weight lifts the mask 1 over the flag table base in the allocator (s3 above s4); pure C best 10 rows. */
                     do {
@@ -152,7 +156,8 @@ MATCH s32 func_801F3194(s32 x, s32 y) {
     return 1;
 }
 
-MATCH void func_801F3288(void) {
+/* func_801F3288 */
+MATCH void Area_SetSceneFlag63(void) {
     SYS_SetFlag(g_SceneFlags, 63U);
 }
 
@@ -221,7 +226,8 @@ MATCH void Area_ClearCellCodes_801F35D4(void) {
     Area_CellSetCode(12, 85, 0);
 }
 
-MATCH void func_801F360C(void) {
+/* func_801F360C */
+MATCH void Area_SpawnSparksForMomo(void) {
     SpawnedActor* actor_slot;
     s32           actor_index;
 
@@ -266,7 +272,8 @@ MATCH void Area_ProbePartySlot2Type3(void) {
     Area_ProbeParty(2, D_801F398C, 3);
 }
 
-MATCH void func_801F37EC(void) {
+/* func_801F37EC */
+MATCH void Area_ClearCellCodeBlock(void) {
     Area_CellSetCode(77, 34, 0);
     Area_CellSetCode(77, 35, 0);
     Area_CellSetCode(77, 36, 0);

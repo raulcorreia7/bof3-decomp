@@ -70,9 +70,11 @@ static inline void Area_SpawnActorAtFocus(void) {
     }
 }
 
-void func_801F4E64(s32* center, s32 radius);
+/* func_801F4E64 */
+void Area_ZubloRingDraw(s32* center, s32 radius);
 
-void func_801F4F0C(s32* center, s32 radius, u16 angle, s32 offset_x, s32 offset_y);
+/* func_801F4F0C */
+void Area_ZubloRingDrawSegment(s32* center, s32 radius, u16 angle, s32 offset_x, s32 offset_y);
 
 /* The party position x the area compares its work position against. */
 extern s32   D_80145EC4;
@@ -85,7 +87,8 @@ extern s32   D_80146954;
 
 /* func_801F48B0 */
 void Area_QuadSpriteStart(void);
-void func_801F4B6C(void);
+/* func_801F4B6C */
+void Area_ZubloRingDrawColumn(void);
 
 /* Returns the area task to the first step of mode 1. */
 static inline void Area_EnterMode1(void) {

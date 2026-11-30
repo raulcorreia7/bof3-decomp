@@ -410,10 +410,10 @@ MATCH void func_801F3F60(void) {
 /* func_801F4030 */
 MATCH void Area_ZubloSceneCount(void) {
     if (SELF(Actor)->timer % 5 == 0) {
-        func_801F4E70(SELF(Actor)->timer / 5 + 4);
+        Area_ZubloSceneCopyFrame(SELF(Actor)->timer / 5 + 4);
     }
     SELF(Actor)->timer++;
-    func_801F49A0(1);
+    Area_ZubloSceneDrawPatch(1);
     if (SELF(Actor)->timer / 5 == 3) {
         g_AreaSceneMode    = 0;
         SELF(Actor)->timer = 1;
@@ -438,10 +438,10 @@ MATCH void Area_ZubloSceneWaitBattle(void) {
     }
     ticks = SELF(Actor)->timer;
     if ((u8)(ticks % 5) == 0) {
-        func_801F4E70((u8)(ticks / 5) + 7);
+        Area_ZubloSceneCopyFrame((u8)(ticks / 5) + 7);
     }
     SELF(Actor)->timer++;
-    func_801F49A0(1);
+    Area_ZubloSceneDrawPatch(1);
 }
 
 /* func_801F41EC */
@@ -458,10 +458,10 @@ MATCH void Area_ZubloSceneSettle(void) {
         SELF(Actor)->header.step += 1;
     }
     if (!((SELF(Actor)->timer % 5) & BYTE_MASK)) {
-        func_801F4E70(((SELF(Actor)->timer / 5) & BYTE_MASK) + 7);
+        Area_ZubloSceneCopyFrame(((SELF(Actor)->timer / 5) & BYTE_MASK) + 7);
     }
     SELF(Actor)->timer += 1;
-    func_801F49A0(1);
+    Area_ZubloSceneDrawPatch(1);
 }
 
 /* func_801F42E0 */
@@ -473,14 +473,15 @@ MATCH void Area_ZubloSceneEnd(void) {
         Actor_Clear();
     } else {
         if (frame % 5 == 0) {
-            func_801F4E70(7 - stage);
+            Area_ZubloSceneCopyFrame(7 - stage);
         }
         SELF(Actor)->timer++;
-        func_801F49A0(1);
+        Area_ZubloSceneDrawPatch(1);
     }
 }
 
-MATCH void func_801F4374(void) {
+/* func_801F4374 */
+MATCH void Area_ZubloBeatStart(void) {
     SELF(Actor)->pos.x.fixed      = TO_COORD(67);
     SELF(Actor)->pos.y.fixed      = TO_COORD(26);
     COORD_INT(SELF(Actor)->pos.z) = -0x100;
@@ -491,25 +492,27 @@ MATCH void func_801F4374(void) {
     SELF(Actor)->header.step += 1;
 }
 
-MATCH void func_801F43EC(void) {
+/* func_801F43EC */
+MATCH void Area_ZubloBeatWaitCue(void) {
     s32 beat;
 
     if (*g_ScriptVars == 0xF && (g_FrameCount / 5) % 4 == 3) {
-        func_801F4E70(4);
+        Area_ZubloSceneCopyFrame(4);
         Area_CellSetPalette(67, 26);
         SELF(Actor)->header.step++;
         return;
     }
     beat = g_FrameCount / 5;
     if (g_FrameCount == beat * 5) {
-        func_801F4E70(beat & 0x3);
+        Area_ZubloSceneCopyFrame(beat & 0x3);
     }
-    func_801F49A0(2);
+    Area_ZubloSceneDrawPatch(2);
 }
 
-MATCH void func_801F44B0(void) {
+/* func_801F44B0 */
+MATCH void Area_ZubloBeatCount(void) {
     if (SELF(Actor)->timer % 5 == 0) {
-        func_801F4E70(SELF(Actor)->timer / 5 + 4);
+        Area_ZubloSceneCopyFrame(SELF(Actor)->timer / 5 + 4);
     }
     SELF(Actor)->timer++;
     if (SELF(Actor)->timer / 5 == 3) {
@@ -518,7 +521,8 @@ MATCH void func_801F44B0(void) {
     }
 }
 
-MATCH void func_801F457C(void) {
+/* func_801F457C */
+MATCH void Area_ZubloBeatWaitBattle(void) {
     u32* state;
     u8   ticks;
 
@@ -532,12 +536,13 @@ MATCH void func_801F457C(void) {
     }
     ticks = SELF(Actor)->timer;
     if ((u8)(ticks % 5) == 0) {
-        func_801F4E70((u8)(ticks / 5) + 7);
+        Area_ZubloSceneCopyFrame((u8)(ticks / 5) + 7);
     }
     SELF(Actor)->timer++;
 }
 
-MATCH void func_801F465C(void) {
+/* func_801F465C */
+MATCH void Area_ZubloBeatSettle(void) {
     s16 count;
 
     if (SELF(Actor)->timer == 15) {
@@ -550,13 +555,16 @@ MATCH void func_801F465C(void) {
         SELF(Actor)->header.step += 1;
     }
     if (!((SELF(Actor)->timer % 5) & BYTE_MASK)) {
-        func_801F4E70(((SELF(Actor)->timer / 5) & BYTE_MASK) + 7);
+        Area_ZubloSceneCopyFrame(((SELF(Actor)->timer / 5) & BYTE_MASK) + 7);
     }
     SELF(Actor)->timer += 1;
     Area_CellSetPalette(66, (s16)(((s16)SELF(Actor)->unk_32 / 6) + 0x18));
 }
 
-MATCH void func_801F478C(void) {
+/* Area_ZubloSceneClose */
+/* Area_ZubloSceneClose */
+/* func_801F478C */
+MATCH void Area_ZubloSceneClose(void) {
     s32 beat;
 
     beat = SELF(Actor)->timer / 5;
@@ -566,13 +574,16 @@ MATCH void func_801F478C(void) {
         return;
     }
     if (SELF(Actor)->timer % 5 == 0) {
-        func_801F4E70(7 - beat);
+        Area_ZubloSceneCopyFrame(7 - beat);
     }
     SELF(Actor)->timer++;
 }
 
+/* Area_ZubloSceneScrollTexture */
+/* Area_ZubloSceneScrollTexture */
+/* Area_ZubloSceneScrollTexture */
 /* func_801F482C */
-MATCH void func_801F482C(void) {
+MATCH void Area_ZubloSceneScrollTexture(void) {
     RECT rect;
     s32  x;
     s32  y;
@@ -598,7 +609,10 @@ MATCH void func_801F482C(void) {
 }
 
 /* Draws sixteen textured cells around the actor, with corner heights sampled from the ground. */
-MATCH void func_801F49A0(s32 phase) {
+/* Area_ZubloSceneDrawPatch */
+/* Area_ZubloSceneDrawPatch */
+/* func_801F49A0 */
+MATCH void Area_ZubloSceneDrawPatch(s32 phase) {
     POLY_FT4*        prim;
     s16              x;
     s16              y;
@@ -672,7 +686,10 @@ MATCH void func_801F49A0(s32 phase) {
     }
 }
 
-MATCH void func_801F4E70(s32 frame) {
+/* Area_ZubloSceneCopyFrame */
+/* Area_ZubloSceneCopyFrame */
+/* func_801F4E70 */
+MATCH void Area_ZubloSceneCopyFrame(s32 frame) {
     RECT rect;
     s32  idx;
 
@@ -687,22 +704,28 @@ MATCH void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(g_AreaStepRoutines, SELF(Actor)->header.step);
 }
 
-MATCH void func_801F4F44(void) {
-    func_801F5174(SELF(Actor)->timer, 0x80);
-    func_801F53F0(SELF(Actor)->timer);
+/* Area_ColumnGrow */
+/* Area_ColumnGrow */
+/* func_801F4F44 */
+MATCH void Area_ColumnGrow(void) {
+    Area_ColumnDraw(SELF(Actor)->timer, 0x80);
+    Area_ColumnDrawRing(SELF(Actor)->timer);
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 8U) {
         SELF(Actor)->header.step += 1;
     }
 }
 
-MATCH void func_801F4FD4(void) {
+/* Area_ColumnHold */
+/* Area_ColumnHold */
+/* func_801F4FD4 */
+MATCH void Area_ColumnHold(void) {
     u8 value;
 
-    func_801F5174(7, 0x80);
+    Area_ColumnDraw(7, 0x80);
     value = SELF(Actor)->timer;
     if (value < 0x10U) {
-        func_801F53F0(value);
+        Area_ColumnDrawRing(value);
     }
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 32U) {
@@ -711,7 +734,10 @@ MATCH void func_801F4FD4(void) {
     }
 }
 
-MATCH void func_801F507C(void) {
+/* Area_ColumnShrink */
+/* Area_ColumnShrink */
+/* func_801F507C */
+MATCH void Area_ColumnShrink(void) {
     s32 delta;
     s32 steps;
 
@@ -720,7 +746,7 @@ MATCH void func_801F507C(void) {
     if (delta < 0) {
         steps = delta + 3;
     }
-    func_801F5174(steps >> 2, delta * 4);
+    Area_ColumnDraw(steps >> 2, delta * 4);
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 25U) {
         SELF(Actor)->timer = 0;
@@ -728,7 +754,10 @@ MATCH void func_801F507C(void) {
     }
 }
 
-MATCH void func_801F511C(void) {
+/* Area_ColumnWaitEnd */
+/* Area_ColumnWaitEnd */
+/* func_801F511C */
+MATCH void Area_ColumnWaitEnd(void) {
     Actor* work = SELF(Actor);
 
     work->timer++;
@@ -738,7 +767,10 @@ MATCH void func_801F511C(void) {
 }
 
 /* Draws eight stacked quads under the actor, each wider and fainter than the last, shifted by the frame phase. */
-MATCH void func_801F5174(s32 steps, s32 radius) {
+/* Area_ColumnDraw */
+/* Area_ColumnDraw */
+/* func_801F5174 */
+MATCH void Area_ColumnDraw(s32 steps, s32 radius) {
     POLY_FT4* prim;
     SVECTOR*  corners;
     long      depth;
@@ -790,7 +822,10 @@ MATCH void func_801F5174(s32 steps, s32 radius) {
 }
 
 /* Draws a ring of 64 flickering one-pixel tiles of the given radius around the actor's projected position. */
-MATCH void func_801F53F0(s32 radius) {
+/* Area_ColumnDrawRing */
+/* Area_ColumnDrawRing */
+/* func_801F53F0 */
+MATCH void Area_ColumnDrawRing(s32 radius) {
     TILE_1* tile;
     s32     x;
     s32     y;
@@ -829,7 +864,10 @@ MATCH void func_801F53F0(s32 radius) {
     }
 }
 
-MATCH void func_801F560C(void) {
+/* Area_StartTaggedMemberMessage */
+/* Area_StartTaggedMemberMessage */
+/* func_801F560C */
+MATCH void Area_StartTaggedMemberMessage(void) {
     g_ScriptState->message_id = Area_FindTaggedPartySlot() + 2;
     Actor_StartMessage(g_ScriptState);
     g_ScriptState->flags &= 0xEF;
@@ -862,7 +900,10 @@ MATCH void Area_SkipScriptUnlessRyuYoung(void) {
     }
 }
 
-MATCH void func_801F5778(void) {
+/* Area_CountYoungRyuLeader */
+/* Area_CountYoungRyuLeader */
+/* func_801F5778 */
+MATCH void Area_CountYoungRyuLeader(void) {
     if (g_Game.current->chr.character_id == CHAR_ID_RYU_YOUNG) {
         u8* script_vars = &g_ScriptVars[0];
 
@@ -885,7 +926,10 @@ MATCH void Actor_SetGroundHeight(void) {
     COORD_INT(SELF(Actor)->pos.z) = value;
 }
 
-MATCH void func_801F5834(void) {
+/* Area_SpawnType4DAtActor */
+/* Area_SpawnType4DAtActor */
+/* func_801F5834 */
+MATCH void Area_SpawnType4DAtActor(void) {
     s32 slot = Actor_FindFreeSpawned() & BYTE_MASK;
 
     if (slot != GAME_NONE) {

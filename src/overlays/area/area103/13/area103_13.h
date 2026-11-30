@@ -20,13 +20,22 @@ typedef struct LightPillarQuad {
 
 ASSERT_SIZE(LightPillarQuad, 8);
 
-/* The sixteen quad records func_801F49A0 draws around the actor. */
+/* The sixteen quad records Area_ZubloSceneDrawPatch draws around the actor. */
 extern LightPillarQuad D_801F5994[];
 
 u8   Area_FindTaggedPartySlot(void);
-void func_801F482C(void);
-void func_801F49A0(s32 phase);
-void func_801F4E70(s32 frame);
+/* Area_ZubloSceneScrollTexture */
+/* Area_ZubloSceneScrollTexture */
+/* func_801F482C */
+void Area_ZubloSceneScrollTexture(void);
+/* Area_ZubloSceneDrawPatch */
+/* Area_ZubloSceneDrawPatch */
+/* func_801F49A0 */
+void Area_ZubloSceneDrawPatch(s32 phase);
+/* Area_ZubloSceneCopyFrame */
+/* Area_ZubloSceneCopyFrame */
+/* func_801F4E70 */
+void Area_ZubloSceneCopyFrame(s32 frame);
 /* The word the effect start stores over the actor's active_flags byte and the three bytes after it. */
 #define AREA_EFFECT_ACTIVE_WORD 16777216
 
@@ -68,11 +77,11 @@ static inline void Area_StepSceneFrame(void) {
     s32 beat = g_FrameCount / 5;
 
     if (g_FrameCount == beat * 5) {
-        func_801F4E70(beat & 3);
+        Area_ZubloSceneCopyFrame(beat & 3);
     }
-    func_801F49A0(0);
-    func_801F49A0(1);
-    func_801F482C();
+    Area_ZubloSceneDrawPatch(0);
+    Area_ZubloSceneDrawPatch(1);
+    Area_ZubloSceneScrollTexture();
 }
 
 /* func_801F349C */
@@ -80,7 +89,13 @@ void Area_ZubloInitSpirals(void);
 
 /* func_801F352C */
 void Area_ZubloDrawGlow(s32* pos, s16 radius, u8 center_shade, u8 rim_shade);
-void func_801F5174(s32 steps, s32 radius);
-void func_801F53F0(s32 radius);
+/* Area_ColumnDraw */
+/* Area_ColumnDraw */
+/* func_801F5174 */
+void Area_ColumnDraw(s32 steps, s32 radius);
+/* Area_ColumnDrawRing */
+/* Area_ColumnDrawRing */
+/* func_801F53F0 */
+void Area_ColumnDrawRing(s32 radius);
 
 #endif

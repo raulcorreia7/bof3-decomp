@@ -84,13 +84,14 @@ MATCH void Area_RunStepGauge(void) {
 
 /* func_801F4608 */
 MATCH void Area_TidalCavesWalkLeaderByPad(s32 input) {
-    AREA_WALK_BY_PAD(func_801F4D24, Area_TestViewInput, func_801F4BB0);
+    AREA_WALK_BY_PAD(Area_ProbeStep, Area_TestViewInput, Area_InteractStep);
 }
 
 #include "overlays/area/shared/Actor_FacingToward.h"
 
 /* The probe loop matches area121 func_801F5028 but keeps a separate body: the functions have different names, addresses and parameter forms. */
-MATCH u8 func_801F4AE4(s32 x, s32 y, s32 dir) {
+/* func_801F4AE4 */
+MATCH u8 Area_TurnToFreeFacing(s32 x, s32 y, s32 dir) {
     s32 tries;
 
     if ((u8)dir != 0xFF) {
@@ -112,14 +113,16 @@ MATCH u8 func_801F4AE4(s32 x, s32 y, s32 dir) {
 
 #include "overlays/area/shared/Area_SteelBeachInteractStep.h"
 
-MATCH void func_801F4BB0(void) {
-    AREA_STEEL_BEACH_INTERACT_STEP(func_801F4AE4);
+/* func_801F4BB0 */
+MATCH void Area_InteractStep(void) {
+    AREA_STEEL_BEACH_INTERACT_STEP(Area_TurnToFreeFacing);
 }
 
 #include "overlays/area/shared/Area_SteelBeachProbeStep.h"
 
-MATCH bool func_801F4D24(void) {
-    AREA_STEEL_BEACH_PROBE_STEP(func_801F4AE4);
+/* func_801F4D24 */
+MATCH bool Area_ProbeStep(void) {
+    AREA_STEEL_BEACH_PROBE_STEP(Area_TurnToFreeFacing);
 }
 
 MATCH void func_801F4DE0(void) {
@@ -173,7 +176,8 @@ MATCH void Area_RunMode_801F53D4(void) {
 /* kept: area121/14 func_801F595C holds the same torch gauge body; the two
  * images keep their own copy. */
 /* Appends one textured torch gauge bar to the primitive cursor. */
-MATCH void func_801F5418(s32 width, s32 palette) {
+/* func_801F5418 */
+MATCH void Area_TorchGaugeDrawBar(s32 width, s32 palette) {
     POLY_FT4*       prim;
     TorchGaugeCells cells;
 
@@ -202,7 +206,8 @@ MATCH void func_801F5418(s32 width, s32 palette) {
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, 0x28);
 }
 
-MATCH void func_801F555C(s16 x, s16 y, u8 row) {
+/* func_801F555C */
+MATCH void Area_TorchGaugeDrawSprite(s16 x, s16 y, u8 row) {
     SPRT* sprite;
 
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 768, 256));
@@ -218,8 +223,9 @@ MATCH void func_801F555C(s16 x, s16 y, u8 row) {
 
 #include "overlays/area/shared/Area_UpdateTorchGauge.h"
 
-MATCH void func_801F564C(void) {
-    AREA_UPDATE_TORCH_GAUGE(!(g_ScenarioState.flags_01 & SCENARIO_STATE_SCRIPT_ACTIVE), (g_Game.members[0].timer == 0), func_801F555C, func_801F5418);
+/* func_801F564C */
+MATCH void Area_TorchGaugeUpdate(void) {
+    AREA_UPDATE_TORCH_GAUGE(!(g_ScenarioState.flags_01 & SCENARIO_STATE_SCRIPT_ACTIVE), (g_Game.members[0].timer == 0), Area_TorchGaugeDrawSprite, Area_TorchGaugeDrawBar);
 }
 
 /* func_801F5738 */
@@ -228,7 +234,7 @@ MATCH void Area_FollowLeaderDraw(void) {
     SELF(Actor)->pos.y.fixed      = g_Game.members[0].pos.y.fixed;
     COORD_INT(SELF(Actor)->pos.z) = COORD_INT(g_Game.members[0].pos.z);
     Actor_ProjectForDraw();
-    func_801F564C();
+    Area_TorchGaugeUpdate();
 }
 
 #include "overlays/area/shared/Area_SpawnSpinEffect.h"

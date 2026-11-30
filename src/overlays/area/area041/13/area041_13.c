@@ -6,7 +6,10 @@ MATCH s32 Area_RunStep_801F2C04(void) {
     SYS_DISPATCH_BYTE(D_801F42DC, SELF(Actor)->header.step);
 }
 
-MATCH void func_801F2C48(void) {
+/* Area_SlideStart */
+/* Area_SlideStart */
+/* func_801F2C48 */
+MATCH void Area_SlideStart(void) {
     u8 idx;
 
     SELF(Actor)->param.unk_0B = SELF(Actor)->pos.x.part.integer;
@@ -22,20 +25,26 @@ MATCH void func_801F2C48(void) {
     }
     SELF(Actor)->pos.x.fixed = -0x2B80;
     SELF(Actor)->pos.y.fixed = (SELF(Actor)->pos.y.fixed << 7) - 0x4040;
-    func_801F2EFC();
-    func_801F3064();
+    Area_SlideDraw();
+    Area_SlideDrawTop();
 }
 
-MATCH void func_801F2DA8(void) {
+/* Area_SlideWait */
+/* Area_SlideWait */
+/* func_801F2DA8 */
+MATCH void Area_SlideWait(void) {
     if (SYS_TestFlag(g_SceneFlagRows[D_801F42CC[SELF(Actor)->param.unk_0B]], D_801F42D0[SELF(Actor)->param.unk_0B])) {
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step++;
     }
-    func_801F2EFC();
-    func_801F3064();
+    Area_SlideDraw();
+    Area_SlideDrawTop();
 }
 
-MATCH void func_801F2E3C(void) {
+/* Area_SlideDown */
+/* Area_SlideDown */
+/* func_801F2E3C */
+MATCH void Area_SlideDown(void) {
     SELF(Actor)->timer++;
     SELF(Actor)->pos.y.fixed += 8;
     if (SELF(Actor)->timer >= 32) {
@@ -43,11 +52,14 @@ MATCH void func_801F2E3C(void) {
         Area_CellSetCode(41, D_801F42C8[SELF(Actor)->param.unk_0B], 0);
         Area_CellSetCode(41, D_801F42C8[SELF(Actor)->param.unk_0B] + 1, 0);
     }
-    func_801F2EFC();
+    Area_SlideDraw();
 }
 
 /* Draw the actor's two-row sprite quad and queue each row's cell. */
-MATCH void func_801F2EFC(void) {
+/* Area_SlideDraw */
+/* Area_SlideDraw */
+/* func_801F2EFC */
+MATCH void Area_SlideDraw(void) {
     POLY_FT4* prim;
     SVECTOR*  quad;
     s32       i;
@@ -74,7 +86,10 @@ MATCH void func_801F2EFC(void) {
 }
 
 /* Draw the actor's sprite quad from its four projected corners and queue its cell. */
-MATCH void func_801F3064(void) {
+/* Area_SlideDrawTop */
+/* Area_SlideDrawTop */
+/* func_801F3064 */
+MATCH void Area_SlideDrawTop(void) {
     POLY_FT4* prim;
     SVECTOR*  quad;
     SVECTOR*  corner1;
@@ -108,7 +123,10 @@ MATCH void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(g_AreaStepRoutines, SELF(Actor)->header.step);
 }
 
-MATCH void func_801F31F0(void) {
+/* Area_ToppleStart */
+/* Area_ToppleStart */
+/* func_801F31F0 */
+MATCH void Area_ToppleStart(void) {
     if (SYS_TestFlag(D_80144EA0, 6)) {
         SELF(Actor)->header.step = 6;
         SELF(Actor)->pos.x.fixed = -0x2940;
@@ -118,20 +136,26 @@ MATCH void func_801F31F0(void) {
     }
     SELF(Actor)->pos.y.fixed      = -0x31C0;
     COORD_INT(SELF(Actor)->pos.z) = -0x80;
-    func_801F2EFC();
-    func_801F3064();
+    Area_SlideDraw();
+    Area_SlideDrawTop();
 }
 
-MATCH void func_801F3290(void) {
+/* Area_ToppleWait */
+/* Area_ToppleWait */
+/* func_801F3290 */
+MATCH void Area_ToppleWait(void) {
     if (SYS_TestFlag(D_80144EA0, 5)) {
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step += 1;
     }
-    func_801F2EFC();
-    func_801F3064();
+    Area_SlideDraw();
+    Area_SlideDrawTop();
 }
 
-MATCH void func_801F32FC(void) {
+/* Area_ToppleShake */
+/* Area_ToppleShake */
+/* func_801F32FC */
+MATCH void Area_ToppleShake(void) {
     SELF(Actor)->timer += 1;
     SELF(Actor)->pos.x.fixed = ((SELF(Actor)->timer & 0x1) * 8) - 0x2B80;
     if (SELF(Actor)->timer >= 8U) {
@@ -139,11 +163,14 @@ MATCH void func_801F32FC(void) {
         SELF(Actor)->pos.x.fixed = -0x2B80;
         SELF(Actor)->header.step += 1;
     }
-    func_801F2EFC();
-    func_801F3064();
+    Area_SlideDraw();
+    Area_SlideDrawTop();
 }
 
-MATCH void func_801F338C(void) {
+/* Area_ToppleWaitPush */
+/* Area_ToppleWaitPush */
+/* func_801F338C */
+MATCH void Area_ToppleWaitPush(void) {
     if (SYS_TestFlag(D_80144EA0, 6)) {
         Actor* a = SELF(Actor);
         s32    x = a->pos.x.fixed;
@@ -152,12 +179,15 @@ MATCH void func_801F338C(void) {
         a->pos.x.fixed = x + 0x40;
         SELF(Actor)->header.step++;
     }
-    func_801F2EFC();
-    func_801F3064();
+    Area_SlideDraw();
+    Area_SlideDrawTop();
 }
 
-MATCH s32 func_801F3400(void) {
-    func_801F387C(D_801F4308[SELF(Actor)->timer] << 4);
+/* Area_ToppleFall */
+/* Area_ToppleFall */
+/* func_801F3400 */
+MATCH s32 Area_ToppleFall(void) {
+    Area_ToppleDrawTilted(D_801F4308[SELF(Actor)->timer] << 4);
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 41U) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x05));
@@ -167,7 +197,10 @@ MATCH s32 func_801F3400(void) {
     }
 }
 
-MATCH void func_801F34AC(void) {
+/* Area_ToppleCrash */
+/* Area_ToppleCrash */
+/* func_801F34AC */
+MATCH void Area_ToppleCrash(void) {
     POLY_FT4* prim;
     SVECTOR*  quad;
     u16*      sxy;
@@ -176,9 +209,9 @@ MATCH void func_801F34AC(void) {
     s32       i;
 
     if (D_801F4334[SELF(Actor)->timer] != 0) {
-        func_801F387C(D_801F4334[SELF(Actor)->timer] << 4);
+        Area_ToppleDrawTilted(D_801F4334[SELF(Actor)->timer] << 4);
     } else {
-        func_801F3704();
+        Area_ToppleDrawFallen();
     }
 
     quad = g_ScratchPadVectors;
@@ -205,7 +238,10 @@ MATCH void func_801F34AC(void) {
 }
 
 /* Draw the six-row sprite quad from the row table's cell pairs and sprite words. */
-MATCH void func_801F3704(void) {
+/* Area_ToppleDrawFallen */
+/* Area_ToppleDrawFallen */
+/* func_801F3704 */
+MATCH void Area_ToppleDrawFallen(void) {
     POLY_FT4* prim;
     SVECTOR*  quad;
     u8*       cell_y;
@@ -238,7 +274,10 @@ MATCH void func_801F3704(void) {
     }
 }
 
-MATCH void func_801F387C(s32 angle) {
+/* Area_ToppleDrawTilted */
+/* Area_ToppleDrawTilted */
+/* func_801F387C */
+MATCH void Area_ToppleDrawTilted(s32 angle) {
     SVECTOR   pos;
     SVECTOR   rot;
     MATRIX    matrix;
@@ -322,7 +361,10 @@ MATCH void func_801F3B48(void) {
     }
 }
 
-MATCH void func_801F3BCC(void) {
+/* Area_AnswerTradeItems */
+/* Area_AnswerTradeItems */
+/* func_801F3BCC */
+MATCH void Area_AnswerTradeItems(void) {
     u16 value;
 
     if (g_UIMessageChoice == 0) {
@@ -374,16 +416,22 @@ MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->unk_04);
 }
 
-MATCH void func_801F3E80(void) {
+/* Area_TintStart */
+/* Area_TintStart */
+/* func_801F3E80 */
+MATCH void Area_TintStart(void) {
     SELF(Actor)->vel.x = 16384;
-    func_801F4118();
+    Area_TintUp();
     SELF(Actor)->unk_0A = 7;
     SELF(Actor)->unk_04 = 1;
     g_Game.current->u.field.unk_122 -= 2;
 }
 
-MATCH void func_801F3EE4(void) {
-    func_801F4118();
+/* Area_TintRise */
+/* Area_TintRise */
+/* func_801F3EE4 */
+MATCH void Area_TintRise(void) {
+    Area_TintUp();
     SELF(Actor)->unk_0A -= 1;
     if (SELF(Actor)->unk_0A == 0) {
         SELF(Actor)->unk_0A = 8;
@@ -407,7 +455,10 @@ MATCH s32 func_801F3F68(void) {
     g_Game.current->u.field.unk_122 -= 2;
 }
 
-MATCH void func_801F3FDC(void) {
+/* Area_TintDown */
+/* Area_TintDown */
+/* func_801F3FDC */
+MATCH void Area_TintDown(void) {
     PartyMember* cur;
 
     cur = g_Game.current;
@@ -423,7 +474,10 @@ MATCH void func_801F3FDC(void) {
     }
 }
 
-MATCH void func_801F4118(void) {
+/* Area_TintUp */
+/* Area_TintUp */
+/* func_801F4118 */
+MATCH void Area_TintUp(void) {
     PartyMember* cur;
 
     cur = g_Game.current;
@@ -452,7 +506,10 @@ MATCH s32 Area_StartMasterEvent(void) {
     return 0;
 }
 
-MATCH void func_801F4288(u8* actor) {
+/* Area_SetTriggerFlag */
+/* Area_SetTriggerFlag */
+/* func_801F4288 */
+MATCH void Area_SetTriggerFlag(u8* actor) {
     SYS_SetFlag(g_SceneEventFlags, D_801F5651[actor[0x7A]]);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));
 }

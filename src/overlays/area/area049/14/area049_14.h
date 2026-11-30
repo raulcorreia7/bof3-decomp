@@ -42,7 +42,9 @@ extern u8 D_801F5CDF[];
 s32 func_8019601C();
 
 /* The area-change flag handover; the trigger box containing a party member, or 0xFF. */
-void func_801F2C80(void);
-s32  func_801F2D00(u8 member);
+/* func_801F2C80 */
+void Area_MoveEventFlag2To3(void);
+/* func_801F2D00 */
+s32  Area_TestTriggerBoxes(u8 member);
 
 #endif
