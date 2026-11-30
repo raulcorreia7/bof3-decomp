@@ -14,7 +14,8 @@ extern Callback D_801FAEC0[];
 
 extern u8       D_801FAECC[];
 extern Callback D_801FAEF0[];
-extern Callback D_801FAEFC[];
+/* D_801FAEFC */
+extern Callback g_SceneStateRoutines[];
 extern u16      g_AreaCameraOffsetZHalf;
 
 extern Vec3S32 D_801481E8;

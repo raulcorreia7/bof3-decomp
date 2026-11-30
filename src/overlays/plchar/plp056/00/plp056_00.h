@@ -23,10 +23,14 @@ extern Callback D_801D0870[];
 extern Callback D_801D087C[];
 extern Callback D_801D0888[];
 extern Callback D_801D0894[];
-extern Callback D_801D089C[];
-extern Callback D_801D08B0[];
-extern Callback D_801D08BC[];
-extern Callback D_801D08C8[];
+/* D_801D089C */
+extern Callback g_PlCharPersonalActionSubModeRoutines[];
+/* D_801D08B0 */
+extern Callback g_PlCharFacingTurnSubModeRoutines[];
+/* D_801D08BC */
+extern Callback g_PlCharRouteModeRoutines[];
+/* D_801D08C8 */
+extern Callback g_PlCharCharacterModeRoutines[];
 
 /* func_801CFF4C */
 s32  PlChar_ProbeCellSpawnLinked(s16 x, s16 y);

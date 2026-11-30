@@ -33,4 +33,6 @@ Party_KeepOnlyRyuAdult = { addr = 0x801FE63C, type = "func", source = "Removes e
 Scene_StashPartyExceptRyuAdult = { addr = 0x801FE6F4, type = "func", source = "Copies the character ids of the party into D_80144908, removes every listed member except adult Ryu (7) and runs Party_LoadPalettes." }
 g_ItemWindowBoxes = { addr = 0x801FE7CC, source = "The window rectangles of the scena10 item scene: outlines, name rows and panels, read by the draw and grow handlers." }
 g_SceneEntityDispatch = { addr = 0x801FE80C, source = "scenario entity dispatch table" }
+g_SceneActorModeRoutines = { addr = 0x801FE820, source = "table of Scene_RunActorMode" }
+g_SceneStateRoutines = { addr = 0x801FE900, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801FE97C, source = "scenario actor dispatch table" }

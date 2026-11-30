@@ -70,4 +70,5 @@ Scene_RemovePecoGarr = { addr = 0x801FE334, type = "func", source = "removes Pec
 Scene_RemoveMomo = { addr = 0x801FE364, type = "func", source = "Removes character 5 (CHAR_ID_MOMO) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
 Scene_RemoveMomoPeco = { addr = 0x801FE38C, type = "func", source = "removes Momo and Peco from the party and reloads palettes (scena06)" }
 g_PartySlotSelection = { addr = 0x801FE3BC, source = "Start of the scena06 data blob: the selection byte per character that seeds each party actor in the checkpoint and battle scenes; handler tables follow." }
+g_SceneStateRoutines = { addr = 0x801FE3E4, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801FE42C, source = "scenario actor dispatch table" }

@@ -43,11 +43,13 @@ ASSERT_SIZE(SceneTriggerRow, 6);
 extern u8 D_8014554F[];
 
 /* D_801FE80C */
-extern Callback        D_801FE820[];
+/* D_801FE820 */
+extern Callback        g_SceneActorModeRoutines[];
 extern SceneTriggerRow D_801FE894[16];
 extern Callback        D_801FE8F4[];
 
-extern Callback D_801FE900[];
+/* D_801FE900 */
+extern Callback g_SceneStateRoutines[];
 extern u8       D_801FE938[];
 
 extern s8  D_801FE94C[4];

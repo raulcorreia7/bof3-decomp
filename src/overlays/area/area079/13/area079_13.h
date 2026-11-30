@@ -7,7 +7,8 @@
 #include "overlays/area/worlds/world02.h"
 
 extern u16      D_801F4C70[];
-extern Callback D_801F4C7C[];
+/* D_801F4C7C */
+extern Callback g_AreaSubStepRoutines[];
 extern s8       D_801F4C84[];
 
 #endif

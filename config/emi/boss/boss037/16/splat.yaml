@@ -22,6 +22,6 @@ segments:
     subsegments:
       - [0x190, bin, D_800C1990]
       - [0x19C, bin, D_800C199C]
-      - [0x1A4, bin, D_800C19A4]
+      - [0x1A4, bin, g_BossModeRoutines]
       - [0x1D4, bin, D_800C19D4]
   - [0x1E0]

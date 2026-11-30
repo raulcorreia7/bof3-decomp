@@ -43,4 +43,5 @@ Party_ResetToRyuYoung = { addr = 0x801FCE6C, type = "func", source = "Loads the 
 Party_JoinNinaYoung = { addr = 0x801FCEDC, type = "func", source = "Adds Nina Young to the party." }
 Scene_RemoveNina = { addr = 0x801FCEFC, type = "func", source = "Removes character 1 (CHAR_ID_NINA_YOUNG) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
 g_SceneEntityDispatch = { addr = 0x801FCF24, source = "scenario entity dispatch table" }
+g_SceneStateRoutines = { addr = 0x801FCFE0, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801FD00C, source = "scenario actor dispatch table" }

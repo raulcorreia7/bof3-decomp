@@ -58,7 +58,8 @@ void            func_801F97CC(WorldPos* pos, s32* arg);
 void            func_801F9A20(WorldPos* pos, s32* vx);
 extern Callback D_801FE5CC[];
 extern Callback D_801FE66C[];
-extern Callback D_801FE678[];
+/* D_801FE678 */
+extern Callback g_SceneStateRoutines[];
 extern s8       D_801FE6E8[];
 /* D_801FE6EC */
 void            func_801F83AC(Vec2U16* out);

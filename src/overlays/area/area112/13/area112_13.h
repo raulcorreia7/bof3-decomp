@@ -21,7 +21,8 @@ extern s8                  D_801F4258[][4][3];
 extern AreaQuadPart        D_801F4294[];
 /* D_801F48FC */
 extern PartyMemberMessages g_PartyMemberMessages[1];
-extern u8                  D_801F493C[];
+/* D_801F493C */
+extern u8                  g_AreaModeRoutines[];
 
 void func_801F2EA8(void);
 void func_801F3274(void);

@@ -19,7 +19,8 @@ void            func_80117B60(s32 scale);
 extern Callback D_8011818C[];
 extern Callback D_80118194[];
 extern Callback D_8011819C[];
-extern Callback D_801181AC[];
+/* D_801181AC */
+extern Callback g_AreaStepRoutines[];
 extern Callback D_801181B4[];
 
 /* The fixed x/y pair and the flag bit a scene spawns its helper actors with,

@@ -126,7 +126,8 @@ void            func_801F75BC(u8 weight, u8 shade);
 extern Callback D_801FA1E4[];
 
 extern Callback D_801FA204[];
-extern Callback D_801FA210[];
+/* D_801FA210 */
+extern Callback g_SceneStateRoutines[];
 extern s8       D_801FA21C[];
 extern s8       D_801FA220[];
 /* D_801FA224 */

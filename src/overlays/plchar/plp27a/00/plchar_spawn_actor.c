@@ -21,10 +21,10 @@ MATCH void func_801CF868(void) {
 
 /* func_801CF878 */
 MATCH void PlChar_RunCharacterRouteMode(void) {
-    D_801CF92C[SELF(Actor)->unk_2C]();
+    g_PlCharRouteModeRoutines[SELF(Actor)->unk_2C]();
 }
 
 /* func_801CF8BC */
 MATCH void PlChar_RunCharacterMode(void) {
-    D_801CF938[SELF(Actor)->unk_2C]();
+    g_PlCharCharacterModeRoutines[SELF(Actor)->unk_2C]();
 }

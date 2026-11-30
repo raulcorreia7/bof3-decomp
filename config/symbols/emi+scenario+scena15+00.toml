@@ -34,4 +34,5 @@ Party_JoinReiGarr = { addr = 0x801FE49C, type = "func", source = "Joins Rei and 
 Scene_SetPartyRyuAdultNinaAdultGarr = { addr = 0x801FE4CC, type = "func", source = "Streams the EMI family for adult Ryu, adult Nina and Garr, empties g_Game.party_size, joins the three in that order with Party_MemberJoin and restages the party palettes." }
 Scene_SetPartyRyuAdultNinaAdultRei = { addr = 0x801FE520, type = "func", source = "Streams the EMI family for adult Ryu, adult Nina and Rei, empties g_Game.party_size, joins the three with Party_MemberJoin and restages the party palettes." }
 g_SceneEntityDispatch = { addr = 0x801FE57C, source = "scenario entity dispatch table" }
+g_SceneStateRoutines = { addr = 0x801FE678, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801FE6EC, source = "scenario actor dispatch table" }

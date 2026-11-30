@@ -294,7 +294,7 @@ MATCH void func_801F304C(AreaTrail* trail) {
 
 /* func_801F3120 */
 MATCH void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(D_801F3ABC, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaStepRoutines, SELF(Actor)->header.step);
 }
 
 MATCH void func_801F3164(void) {

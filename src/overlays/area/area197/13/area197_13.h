@@ -17,7 +17,8 @@ extern Callback D_801F4368[];
 /* The area-flag bit store. */
 /* D_801F4A2C */
 extern PartyMemberMessages g_PartyMemberMessages[7];
-extern Callback            D_801F4A80[];
+/* D_801F4A80 */
+extern Callback            g_AreaSubStepRoutines[];
 /* The two-byte step table the falling path indexes. */
 extern s8                  D_801F4A88[];
 /* func_801F2FC4 */

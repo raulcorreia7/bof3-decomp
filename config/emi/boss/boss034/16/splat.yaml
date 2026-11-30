@@ -23,10 +23,10 @@ segments:
     subsegments:
       - [0xEB8, bin, D_800C26B8]
       - [0xEC4, bin, D_800C26C4]
-      - [0xECC, bin, D_800C26CC]
-      - [0xEFC, bin, D_800C26FC]
+      - [0xECC, bin, g_BossModeRoutines]
+      - [0xEFC, bin, g_BossStepRoutines]
       - [0xF14, bin, D_800C2714]
-      - [0xF30, bin, D_800C2730]
+      - [0xF30, bin, g_BossEnemyScriptRoutines]
       - [0xF3C, bin, D_800C273C]
       - [0xF6C, bin, D_800C276C]
       - [0xF78, bin, D_800C2778]

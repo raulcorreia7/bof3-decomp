@@ -11,10 +11,10 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801D05A8 */
 MATCH void PlChar_RunCharacterRouteMode(void) {
-    D_801D0690[SELF(Actor)->unk_2C]();
+    g_PlCharRouteModeRoutines[SELF(Actor)->unk_2C]();
 }
 
 /* func_801D05EC */
 MATCH void PlChar_RunCharacterMode(void) {
-    D_801D069C[SELF(Actor)->unk_2C]();
+    g_PlCharCharacterModeRoutines[SELF(Actor)->unk_2C]();
 }

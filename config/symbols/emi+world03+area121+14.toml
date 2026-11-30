@@ -47,5 +47,7 @@ Area_SpawnSpinEffect = { addr = 0x801F5CD0, type = "func", source = "Starts the 
 Area_EndTurn = { addr = 0x801F5E2C, type = "func", source = "Stores direction into the last-heading byte D_80145E98 unless a turn to it or to its opposite is refused, then runs the image's step." }
 Area_StartTurn = { addr = 0x801F5ECC, type = "func", source = "Begins one turning step: when direction is within two steps of the stored direction D_80145E98, moves direction one step toward it, sets the turn velocity at +0x14 to -0x40 or +0x40, the 8-frame timer at +0x09 and state_01 to 2, stores the new direction in D_80145E98, runs Area_UpdateTurn once and returns 1, else returns 0; Area_EndTurn calls it for the direction and for its opposite (direction ^ 4)." }
 Area_UpdateTurn = { addr = 0x801F5FF8, type = "func", source = "Runs one frame of a turning step: adds the velocity at +0x14 to the angle at +0x6C (masked to 0xFFF), counts the timer at +0x09 down and, at zero, sets state_01 to 1 and calls Area_EndTurn, else calls the image's per-frame sync; Area_StartTurn calls it." }
+g_AreaStepRoutines = { addr = 0x801F67E0, source = "table of Area_RunStep" }
+g_AreaSubStepRoutines = { addr = 0x801F67F0, source = "table of Area_RunSubStep" }
 g_FlockVelocity = { addr = 0x801F687C, source = "Velocity per facing of the world map flock (x, y), read by Actor_StartFlying." }
 g_FlockScript = { addr = 0x801F688C, source = "Script and script slot per facing of the world map flock, two bytes each; read by Actor_StartFlying." }

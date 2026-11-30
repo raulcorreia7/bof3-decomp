@@ -36,3 +36,7 @@ PlChar_SpawnActor = { addr = 0x801D04EC, type = "func", source = "Claims a free 
 PlChar_ProbeFacingCell = { addr = 0x801D05D0, type = "func", source = "Returns 1 when the cell two facing steps ahead of the character holds a record (Actor_FindInRange) or has map cell code 0xF2, also testing the next cell when the x or y fraction is nonzero." }
 PlChar_RunCharacterRouteMode = { addr = 0x801D0704, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunMomoRouteMode, PlChar_RunPecoRouteMode, PlChar_RunRyuAdultRouteMode" }
 PlChar_RunCharacterMode = { addr = 0x801D0748, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunLinkSlotMode, PlChar_RunPersonalActionMode, PlChar_RunWalkProbeMode" }
+g_PlCharPersonalActionSubModeRoutines = { addr = 0x801D07B8, source = "table of PlChar_RunPersonalActionSubMode" }
+g_PlCharFacingTurnSubModeRoutines = { addr = 0x801D07CC, source = "table of PlChar_RunFacingTurnSubMode" }
+g_PlCharRouteModeRoutines = { addr = 0x801D07F0, source = "table of PlChar_RunCharacterRouteMode" }
+g_PlCharCharacterModeRoutines = { addr = 0x801D07FC, source = "table of PlChar_RunCharacterMode" }

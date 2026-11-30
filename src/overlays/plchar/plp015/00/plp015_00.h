@@ -23,7 +23,9 @@ extern Callback D_801CFB9C[];
 extern Callback D_801CFBA8[];
 extern Callback D_801CFBB0[];
 extern Callback D_801CFBBC[];
-extern Callback D_801CFBC8[];
-extern Callback D_801CFBD4[];
+/* D_801CFBC8 */
+extern Callback g_PlCharRouteModeRoutines[];
+/* D_801CFBD4 */
+extern Callback g_PlCharCharacterModeRoutines[];
 
 #endif

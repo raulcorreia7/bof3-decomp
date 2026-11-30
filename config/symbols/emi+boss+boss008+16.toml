@@ -41,5 +41,8 @@ Boss_InstallBattleHooksSet4 = { addr = 0x800C2280, type = "func", source = "Inst
 Boss_RunBattleEventSet4 = { addr = 0x800C22B8, type = "func", source = "Handles the boss battle events of boss008 (set 4): ignores every event mode and returns 0." }
 Boss_ChooseBattleEndingSet4 = { addr = 0x800C22C0, type = "func", source = "Chooses how the boss battle of boss008 (set 4) ends (g_BattleChooseEndingHook). On victory sets script variable 0 to 0x44, runs Battle_EndVictory; otherwise runs Battle_EndDefeat." }
 Boss_EndBattleSet4 = { addr = 0x800C230C, type = "func", source = "Ends the boss battle of boss008, set 4 (g_BattleEndHook): runs Battle_ShowActorEntry(3), takes the actor func_800AC754(3) returns, finds scene record 0x83, plays script 0 and copies the halfwords at bytes 0x58 and 0x5A of the first enemy battler into it." }
+g_BossModeRoutines = { addr = 0x800C2660, source = "table of Boss_RunMode" }
+g_BossStepRoutines = { addr = 0x800C2690, source = "table of Boss_RunStep" }
+g_BossEnemyScriptRoutines = { addr = 0x800C26C0, source = "table of Boss_EnemyScriptMode" }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory.", alias = true }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory.", alias = true }

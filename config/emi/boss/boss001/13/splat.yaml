@@ -27,7 +27,7 @@ segments:
       - [0x9A0, bin, D_800C21A0]
       - [0x9AC, bin, D_800C21AC]
       - [0x9B4, bin, D_800C21B4]
-      - [0x9BC, bin, D_800C21BC]
+      - [0x9BC, bin, g_BossModeRoutines]
       - [0x9EC, bin, D_800C21EC]
       - [0xA04, bin, D_800C2204]
       - [0xA10, bin, D_800C2210]

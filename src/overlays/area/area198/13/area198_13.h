@@ -57,7 +57,8 @@ extern u8 D_801F43C0[];
 
 /* The scene seeds, one per scene index. */
 extern AreaSceneSeed D_801F43D8[];
-extern Callback      D_801F43EC[];
+/* D_801F43EC */
+extern Callback      g_AreaModeRoutines[];
 
 /* The state update's fallback handler. */
 /* The image's setup pass. */

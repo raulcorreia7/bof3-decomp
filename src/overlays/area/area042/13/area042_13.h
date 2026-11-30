@@ -14,9 +14,11 @@ extern u8 D_801F2C04[];
 extern u8 D_801F52C4[];
 extern u8 D_801F52C5[];
 extern u8 D_801F52C6[];
-extern u8 D_801F52D0[];
+/* D_801F52D0 */
+extern u8 g_AreaModeRoutines[];
 extern u8 D_801F52E0[];
-extern u8 D_801F52E8[];
+/* D_801F52E8 */
+extern u8 g_AreaStepRoutines[];
 
 /* The cell each of the payload's eighteen quads is drawn at. */
 extern AreaQuadCell D_801F52F4[];

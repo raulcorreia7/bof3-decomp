@@ -9,3 +9,4 @@ Area_AnswerSelectMessage_801F316C = { addr = 0x801F316C, type = "func", source =
 Area_RunSubStep = { addr = 0x801F3284, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_DoNothing = { addr = 0x801F3464, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_PressSwitch = { addr = 0x801F346C, type = "func", source = "sets a switch flag; sets the completion flag when the four are set" }
+g_AreaSubStepRoutines = { addr = 0x801F3898, source = "table of Area_RunSubStep" }

@@ -17,6 +17,8 @@ Boss_ChooseBattleEnding = { addr = 0x800C24E0, type = "func", source = "Chooses 
 Boss_EndBattle = { addr = 0x800C26B4, type = "func", source = "Ends the boss battle of boss055 (g_BattleEndHook): runs Battle_ShowActorEntry(0)." }
 Area_RoundSpriteCoordinate = { addr = 0x800C3254, type = "func", source = "Rounds a 16.16 sprite cell coordinate up to the next whole unit when its fraction is nonzero and step is not negative, and returns the whole part." }
 Boss_CopyEffectTransform = { addr = 0x800C3284, type = "func", source = "copies the g_BattleEffectBattler transform, scale and flags into the task and rounds the sprite coordinates" }
+g_BossModeRoutines = { addr = 0x800C356C, source = "table of Boss_RunMode" }
+g_BossStepRoutines = { addr = 0x800C359C, source = "table of Boss_RunStep" }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory.", alias = true }
 Battle_EndToArea = { addr = 0x801DDF28, type = "func", source = "Ends the battle without a result panel: sets the battle phase to the result mode at step 3, which reloads the party sprites and the area audio and hands the scene back to its script.", alias = true }
 Battle_PlayVoiceLine = { addr = 0x801DDF50, type = "func", source = "battle routine; role read from the body and its callers" }

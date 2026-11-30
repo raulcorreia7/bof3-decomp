@@ -25,7 +25,8 @@ extern s8 D_801F42E8[][2];
 
 /* The state handler tables the dispatchers index. */
 extern Callback D_801F4308[];
-extern Callback D_801F4314[];
+/* D_801F4314 */
+extern Callback g_AreaStepRoutines[];
 
 /* The texture-coordinate base pair the beam's ring band picks by its flag. */
 extern u8                  D_801F4320[][2];

@@ -622,7 +622,7 @@ MATCH void func_801F817C(void) {
 
 /* func_801F863C */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(D_801FA210, g_ScenarioState.state_04);
+    SYS_DISPATCH_BYTE(g_SceneStateRoutines, g_ScenarioState.state_04);
 }
 
 /* func_801F8678 */

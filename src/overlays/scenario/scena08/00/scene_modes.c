@@ -209,7 +209,7 @@ MATCH void Scene_RunActorMode_801F7928(void) {
 
 /* func_801F796C */
 MATCH void Scene_RunActorStep(void) {
-    SYS_DISPATCH_TASK(D_801FE8D8, 2, g_Self);
+    SYS_DISPATCH_TASK(g_SceneActorStepRoutines, 2, g_Self);
 }
 
 MATCH void func_801F79B0(void) {
@@ -1178,7 +1178,7 @@ MATCH void Scene_ModeEnterArea(void) {
 
 /* func_801FAB5C */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(D_801FE970, g_ScenarioState.state_04);
+    SYS_DISPATCH_BYTE(g_SceneStateRoutines, g_ScenarioState.state_04);
 }
 
 /* func_801FAB98 */

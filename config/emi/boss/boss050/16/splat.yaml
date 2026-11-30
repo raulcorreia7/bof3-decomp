@@ -22,6 +22,6 @@ segments:
     subsegments:
       - [0x334, bin, D_800C1B34]
       - [0x340, bin, D_800C1B40]
-      - [0x34C, bin, D_800C1B4C]
-      - [0x37C, bin, D_800C1B7C]
+      - [0x34C, bin, g_BossModeRoutines]
+      - [0x37C, bin, g_BossEnemyScriptRoutines]
   - [0x388]

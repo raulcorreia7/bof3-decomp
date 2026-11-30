@@ -71,4 +71,5 @@ Scene_RemoveMomo = { addr = 0x801FE30C, type = "func", source = "Removes charact
 Scene_RemovePeco = { addr = 0x801FE334, type = "func", source = "Removes character 6 (CHAR_ID_PECO) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
 Scene_RemoveRyuAdult = { addr = 0x801FE35C, type = "func", source = "removes adult Ryu from the party and restages the party palettes" }
 g_SceneEntityDispatch = { addr = 0x801FE384, source = "scenario entity dispatch table" }
+g_SceneStateRoutines = { addr = 0x801FE3EC, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801FE434, source = "scenario actor dispatch table" }

@@ -4,3 +4,4 @@ Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table inde
 Area_ClearActor = { addr = 0x801F2EA0, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_RunStep = { addr = 0x801F37B0, type = "func", source = "body runs the table the task mode or step selects" }
 Area_RunStep_801F3D60 = { addr = 0x801F3D60, type = "func", source = "dispatch table indexed by the actor header.step" }
+g_AreaModeRoutines = { addr = 0x801F4D68, source = "table of Area_RunMode" }

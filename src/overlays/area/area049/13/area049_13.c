@@ -286,7 +286,7 @@ MATCH u8 func_80117900(void) {
 
 /* func_80117A30 */
 MATCH void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(D_801181AC, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaStepRoutines, SELF(Actor)->header.step);
 }
 
 MATCH void func_80117A74(void) {

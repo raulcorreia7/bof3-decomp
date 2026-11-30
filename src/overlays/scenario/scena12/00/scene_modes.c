@@ -107,7 +107,7 @@ MATCH void func_801F75EC(void) {
 
 /* func_801F7BA8 */
 MATCH void Scene_RunActorMode(void) {
-    SYS_DISPATCH_TASK(D_801FD198, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneActorModeRoutines, 1, g_Self);
 }
 
 MATCH void func_801F7BEC(void) {
@@ -437,7 +437,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801F886C */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(D_801FD1C4, g_ScenarioState.state_04);
+    SYS_DISPATCH_BYTE(g_SceneStateRoutines, g_ScenarioState.state_04);
 }
 
 /* func_801F88A8 */

@@ -371,7 +371,7 @@ MATCH s32 Area_AnswerComeAgain_801F3D78(void) {
 
 /* func_801F3E3C */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(D_801F567C, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->unk_04);
 }
 
 MATCH void func_801F3E80(void) {

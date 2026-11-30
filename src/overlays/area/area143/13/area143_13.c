@@ -145,7 +145,7 @@ MATCH void func_801F2FE0(void){AREA_SEED_SPARK_EMITTERS(D_801F42E8)}
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F31EC */
 MATCH void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(D_801F4314, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaStepRoutines, SELF(Actor)->header.step);
 }
 
 MATCH void func_801F3230(void) {

@@ -322,7 +322,7 @@ MATCH void Scene_EndingRollRun(void) {
 
 /* func_801F81BC */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(D_801F97A4, g_ScenarioState.state_04);
+    SYS_DISPATCH_BYTE(g_SceneStateRoutines, g_ScenarioState.state_04);
 }
 
 MATCH void func_801F81F8(void) {

@@ -12,7 +12,8 @@
 extern u8                  D_801F5434[];
 extern Callback            D_801F5454[];
 extern Callback            D_801F545C[];
-extern Callback            D_801F5C94[];
+/* D_801F5C94 */
+extern Callback            g_AreaSubStepRoutines[];
 /* D_801F5C9C */
 extern PartyMemberMessages g_PartyMemberMessages[3];
 

@@ -32,10 +32,10 @@ MATCH void PlChar_RunGarrFieldTask(void) {
 
 /* func_801CFCF8 */
 MATCH void PlChar_RunCharacterRouteMode(void) {
-    D_801CFDC0[SELF(Actor)->unk_2C]();
+    g_PlCharRouteModeRoutines[SELF(Actor)->unk_2C]();
 }
 
 /* func_801CFD3C */
 MATCH void PlChar_RunCharacterMode(void) {
-    D_801CFDCC[SELF(Actor)->unk_2C]();
+    g_PlCharCharacterModeRoutines[SELF(Actor)->unk_2C]();
 }

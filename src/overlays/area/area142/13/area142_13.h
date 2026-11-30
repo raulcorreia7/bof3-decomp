@@ -13,7 +13,8 @@ extern u8       D_801F3554[];
 /* The tile ring's two phase signs, read by their own address after the payload's first records. */
 extern s8       D_801F355C[];
 /* The state handler tables the dispatchers index. */
-extern Callback D_801F3B7C[];
+/* D_801F3B7C */
+extern Callback g_AreaSubStepRoutines[];
 
 /* The step the dispatcher enters with the work timer. */
 void func_801F2CB0(s32 timer);

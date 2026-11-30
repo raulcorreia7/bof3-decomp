@@ -59,8 +59,10 @@ ASSERT_SIZE(AreaPosEntry, 0x04);
 extern u8       D_801F56E8[];
 extern Callback D_801F56F4[];
 extern u8       D_801F56FC[];
-extern u8       D_801F5718[];
-extern u8       D_801F63C4[];
+/* D_801F5718 */
+extern u8       g_AreaStepRoutines[];
+/* D_801F63C4 */
+extern u8       g_AreaSubStepRoutines[];
 extern u8*      D_801F63EC;
 
 /* func_801F2D40 */

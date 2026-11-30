@@ -27,10 +27,10 @@ MATCH void PlChar_StartSpawnedActorTurn(void) {
 
 /* func_801CF650 */
 MATCH void PlChar_RunCharacterRouteMode(void) {
-    D_801CF710[SELF(Actor)->unk_2C]();
+    g_PlCharRouteModeRoutines[SELF(Actor)->unk_2C]();
 }
 
 /* func_801CF694 */
 MATCH void PlChar_RunCharacterMode(void) {
-    D_801CF71C[SELF(Actor)->unk_2C]();
+    g_PlCharCharacterModeRoutines[SELF(Actor)->unk_2C]();
 }

@@ -16,7 +16,8 @@ extern u8 D_80148660;
 
 extern u32      D_801F6C00;
 extern Callback D_801FC418[];
-extern Callback D_801FC424[];
+/* D_801FC424 */
+extern Callback g_SceneStateRoutines[];
 
 extern s8  D_801FC44C[];
 extern u8  D_801FC450[];
