@@ -10,13 +10,7 @@
 extern u8       D_800C2720[];
 extern u8       D_800C272C;
 extern u16      D_800C2738[];
-/* D_800C2740 */
-extern Callback g_BossModeHandlers[];
 extern Callback D_800C2770[];
-/* D_800C2788 */
-extern Callback g_BossStepHandlers[];
-/* D_800C2794 */
-extern Callback g_BossEnemyScriptModeHandlers[];
 extern u16      g_BossEnemyActions[];
 extern u8       g_BossEnemyScript[];
 

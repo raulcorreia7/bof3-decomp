@@ -20,10 +20,6 @@ extern Boss054ModeHandlers D_800C1804;
 extern StepHandlers3 D_800C182C;
 extern u8            D_800C2078[];
 extern u16           D_800C2084[];
-/* D_800C2090 */
-extern Callback      g_BossModeHandlers[];
-/* D_800C20C0 */
-extern Callback      g_BossEnemyScriptModeHandlers[];
 
 extern BattleEffect* D_801EC2E0;
 extern u8            g_BossEnemyScript[];

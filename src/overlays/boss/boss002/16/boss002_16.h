@@ -5,25 +5,9 @@
 
 #include "overlays/boss/boss.h"
 
-extern u8       D_800C1F9C[];
-extern u16      D_800C1FAC[];
-extern u16      D_800C1FB4[];
-/* D_800C1FBC */
-extern Callback g_BossModeHandlers[];
-/* D_800C1FEC */
-extern Callback g_BossStepHandlers[];
-/* D_800C1FF4 */
-extern Callback g_BossEnemyScriptModeHandlers[];
-/* D_800C2000 */
-extern Callback g_BossModeEnemy2Handlers[];
-/* D_800C2030 */
-extern Callback g_BossEnemy2StepHandlers[];
-/* D_800C2048 */
-extern Callback g_BossEnemyScriptEnemy2ModeHandlers[];
-/* D_800C2054 */
-extern Callback g_BossEnemy3ModeHandlers[];
-/* D_800C2084 */
-extern Callback g_BossEnemyScriptEnemy3ModeHandlers[];
+extern u8  D_800C1F9C[];
+extern u16 D_800C1FAC[];
+extern u16 D_800C1FB4[];
 /* D_801EB630 */
 
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss002+16.toml. */

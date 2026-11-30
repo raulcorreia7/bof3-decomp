@@ -6,12 +6,8 @@
 #include "overlays/boss/boss.h"
 
 /* D_800C19A8 */
-extern u8       g_BossEnemyScript[];
+extern u8  g_BossEnemyScript[];
 /* D_800C19B4 */
-extern u16      g_BossEnemyActions[];
-/* D_800C19BC */
-extern Callback g_BossModeHandlers[];
-/* D_800C19EC */
-extern Callback g_BossEnemyScriptModeHandlers[];
+extern u16 g_BossEnemyActions[];
 
 #endif

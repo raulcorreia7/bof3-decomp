@@ -10,14 +10,8 @@
 #define g_CurrentActor ((void*)g_CurrentActor)
 
 /* D_800C1C2C */
-extern u8       g_BossEnemyScript[];
+extern u8  g_BossEnemyScript[];
 /* D_800C1C38 */
-extern u16      g_BossEnemyActions[];
-/* D_800C1C40 */
-extern Callback g_BossModeHandlers[];
-/* D_800C1C70 */
-extern Callback g_BossStepHandlers[];
-/* D_800C1C88 */
-extern Callback g_BossEnemyScriptModeHandlers[];
+extern u16 g_BossEnemyActions[];
 
 #endif

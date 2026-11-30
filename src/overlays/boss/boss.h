@@ -108,4 +108,14 @@ void func_800C18C4(s32);
 void func_800C1A80(s32);
 void func_800C1C88(s32);
 
+extern Callback g_BossStepHandlers[];
+extern Callback g_BossStep2Handlers[];
+extern Callback g_BossEnemyScriptModeHandlers[];
+extern Callback g_BossModeHandlers[];
+extern Callback g_BossModeEnemy2Handlers[];
+extern Callback g_BossEnemy2StepHandlers[];
+extern Callback g_BossEnemyScriptEnemy2ModeHandlers[];
+extern Callback g_BossEnemy3ModeHandlers[];
+extern Callback g_BossEnemyScriptEnemy3ModeHandlers[];
+
 #endif

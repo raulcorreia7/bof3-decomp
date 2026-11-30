@@ -20,18 +20,12 @@ extern u16      D_800C2C8C[];
 extern u16      D_800C2C94[];
 extern u16      D_800C2C9C;
 extern u16      D_800C2CA4;
-/* D_800C2CAC */
-extern Callback g_BossModeHandlers[];
-/* D_800C2CDC */
-extern Callback g_BossEnemyScriptModeHandlers[];
 extern Callback D_800C2CE8[];
 extern Callback D_800C2D18[];
 extern Callback D_800C2D24[];
 extern Callback D_800C2D54[];
 extern Callback D_800C2D60[];
 extern Callback D_800C2D94[];
-/* D_800C2DAC */
-extern Callback g_BossStepHandlers[];
 extern Callback D_800C2DB8[];
 
 /* The stamped block's corner: one map cell per pattern. */
