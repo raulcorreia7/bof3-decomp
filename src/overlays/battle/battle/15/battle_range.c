@@ -119,12 +119,12 @@ MATCH void func_800AF014(void) {
     prim->g0 = 32;
     prim->b3 = 32;
     prim->b0 = 32;
-    prim->r2 = 128;
-    prim->r1 = 128;
-    prim->g2 = 128;
-    prim->g1 = 128;
-    prim->b2 = 128;
-    prim->b1 = 128;
+    prim->r2 = GFX_COLOR_NEUTRAL;
+    prim->r1 = GFX_COLOR_NEUTRAL;
+    prim->g2 = GFX_COLOR_NEUTRAL;
+    prim->g1 = GFX_COLOR_NEUTRAL;
+    prim->b2 = GFX_COLOR_NEUTRAL;
+    prim->b1 = GFX_COLOR_NEUTRAL;
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_G4));
 }
 

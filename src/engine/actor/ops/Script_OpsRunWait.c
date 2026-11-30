@@ -28,8 +28,8 @@ MATCH u8 Script_OpsRunWait(ScriptState* state, ScriptStream base, u8 value) {
             state->cursor += 4;
             break;
         case ACTOR_SCRIPT_WAIT_TOGGLE_ROUTE_STEP:
-            SELF(Actor)->option_flags ^= 0x40;
-            if (SELF(Actor)->option_flags & 0x40)
+            SELF(Actor)->option_flags ^= ACTOR_OPT_ROUTE_STEP;
+            if (SELF(Actor)->option_flags & ACTOR_OPT_ROUTE_STEP)
                 SELF(Actor)->unk_48 = 0;
             else
                 SELF(Actor)->unk_48 = 1;
@@ -52,7 +52,7 @@ MATCH u8 Script_OpsRunWait(ScriptState* state, ScriptStream base, u8 value) {
                 SELF(Actor)->angle.y = (s16)SCRIPT_ARG16(base, state, 3);
                 SELF(Actor)->angle.x = (s16)SCRIPT_ARG16(base, state, 1);
             }
-            state->flags |= 8;
+            state->flags |= ACTOR_INTERACTION_MOVING;
             state->cursor += 7;
             break;
         case ACTOR_SCRIPT_WAIT_WAIT_PARTY_SLOT_MOVE:
@@ -76,7 +76,7 @@ MATCH u8 Script_OpsRunWait(ScriptState* state, ScriptStream base, u8 value) {
             break;
         case ACTOR_SCRIPT_WAIT_UNLOCK_SCROLL:
             g_GameFlags &= ~GAME_FLAG_SCROLL_LOCK;
-            state->flags |= 8;
+            state->flags |= ACTOR_INTERACTION_MOVING;
             break;
         case ACTOR_SCRIPT_WAIT_WAIT_MESSAGE:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE)

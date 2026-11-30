@@ -325,7 +325,7 @@ MATCH void Area_ZubloDrawRing(void) {
         prim->x3 = b.vx;
         prim->y3 = b.vy;
         setUV4(prim, 0x7F, 0xBF, 0x7F, 0xA0, 0x60, 0xBF, 0x60, 0xA0);
-        setRGB0(prim, 128, 128, 128);
+        setRGB0(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
         prim->tpage = GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
         prim->clut  = GetClut(0, 487);
         GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));

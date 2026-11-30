@@ -132,7 +132,7 @@ void        Menu_DrawClutStrip(u8 clut_index);
 void        func_801D3310(void);
 void        Master_PickQuitter(void);
 void        func_801E1680(void);
-void        Menu_RunCampSubStep(void);
+void        Menu_RunConfigStep(void);
 s32         SAVE_ScanDirectory(char* prefix, u8 length);
 void        func_801F03D0(void);
 /* func_801F16BC */

@@ -308,7 +308,7 @@ MATCH void Scene_Scenario15SparkDraw(SpriteSpark* spark) {
     SetSemiTrans(dot, 1);
     setXY0(dot, xy.vx, xy.vy);
     if (spark->blink != 0) {
-        setRGB0(dot, 128, 128, 128);
+        setRGB0(dot, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
     } else {
         setRGB0(dot, 128, 0, 0);
     }

@@ -153,6 +153,13 @@ typedef enum ActorScriptMotion {
     ACTOR_SCRIPT_MOTION_WAIT                = 0xFF, /* hold the cursor at this record */
 } ActorScriptMotion;
 
+/* The page of a sound effect id: the page opcodes 0xB1 to 0xB3 add it to the id. */
+#define SCRIPT_SE_PAGE(page)         ((page) << 8)
+
+/* The flags operand of the run script opcodes 0x0E and 0x0F. */
+#define ACTOR_SCRIPT_RUN_STEP_MOVE   0x1 /* the actor moves in steps */
+#define ACTOR_SCRIPT_RUN_BEGIN       0x2 /* start the script at a route row: one more operand follows */
+
 /* The operand at offset N after the opcode of the script at STATE->cursor in the stream BASE; a 16-bit operand is big-endian. */
 #define SCRIPT_ARG8(base, state, n)  ((base + (state)->cursor)[n])
 #define SCRIPT_ARG16(base, state, n) (SCRIPT_ARG8(base, state, n) << 8 | SCRIPT_ARG8(base, state, (n) + 1))

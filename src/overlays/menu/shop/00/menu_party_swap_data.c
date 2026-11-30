@@ -6,20 +6,20 @@ u8 D_801E5BC8[0x24] = {
     0x9D, 0x00, 0x75, 0x00, 0x01, 0x00, 0x11, 0x00, 0xAA, 0x00, 0x00, 0x00, 0x9D, 0x00, 0xA9, 0x00, 0x01, 0x00,
 };
 
-Callback g_PartySwapStepRoutines[PARTY_SWAP_STEP_COUNT] = {Menu_RunPartySwapSub0, Menu_PartySwapStep1, Menu_PickPartyMember, Menu_RunPartySwapSub3};
+Callback g_PartySwapStepRoutines[PARTY_SWAP_STEP_COUNT] = {Menu_RunPartySwapOpen, Menu_PartySwapSlideIn, Menu_PickPartyMember, Menu_RunPartySwapReplace};
 
-Callback g_PartySwapSub0StepRoutines[PARTY_SWAP_SUB0_COUNT] = {Menu_PartySwapSub0Step0, Menu_StartFadeIn, Menu_PartySwapSub0Step2};
+Callback g_PartySwapOpenStepRoutines[PARTY_SWAP_SUB0_COUNT] = {Menu_PartySwapOpenInit, Menu_StartFadeIn, Menu_PartySwapOpenWait};
 
-Callback g_PartySwapSub3StepRoutines[PARTY_SWAP_SUB3_COUNT] = {Menu_PartySwapSub3Step0, Menu_PartySwapSub3Step1, Menu_PartySwapSub3Step2, Menu_PartySwapSub3Step3};
+Callback g_PartySwapReplaceStepRoutines[PARTY_SWAP_SUB3_COUNT] = {Menu_PartySwapReplaceOpen, Menu_PartySwapReplaceWait, Menu_PartySwapReplaceChoose, Menu_PartySwapReplaceEnd};
 
-/* Where the party stands on the boat after the Black Ship, one position per party slot; read by Menu_PartySwapSub3Step2. */
+/* Where the party stands on the boat after the Black Ship, one position per party slot; read by Menu_PartySwapReplaceChoose. */
 BoatPartyPos g_ShopBoatPartyPositions[PARTY_SLOT_COUNT] = {
     {0x00328000, 0x002C0000, 0x01800000, 0},
     {0x00348000, 0x002B0000, 0x01800000, 0},
     {0x00348000, 0x002D0000, 0x01800000, 0},
 };
 
-/* The step each facing walks, by Facing; read by Menu_PartySwapSub3Step2. */
+/* The step each facing walks, by Facing; read by Menu_PartySwapReplaceChoose. */
 Pos2 g_ShopFacingSteps[8] = {
     {1, 1}, {0, 1}, {-1, 1}, {-1, 0}, {-1, -1}, {0, -1}, {1, -1}, {1, 0},
 };
@@ -46,7 +46,7 @@ u8 D_801E5CCC[12] = {0x01, 0x00, 0x29, 0x01, 0x02, 0x2E, 0x00, 0x00, 0xFF, 0x00,
 
 u8 D_801E5CD8[16] = {0x0A, 0x00, 0x2A, 0x0A, 0x01, 0x2C, 0x0A, 0x02, 0x2F, 0x00, 0x00, 0xFF, 0x12, 0x11, 0x07, 0x00};
 
-Callback g_SkillInkStepRoutines[SKILL_INK_STEP_COUNT] = {Menu_SkillInkStep0, Menu_SkillInkStep1, Menu_RunSkillInkSub2, Menu_RunSkillInkSub3, Menu_SkillInkStep4};
+Callback g_SkillInkStepRoutines[SKILL_INK_STEP_COUNT] = {Menu_SkillInkOpen, Menu_SkillInkChooseCommand, Menu_RunSkillInkSub2, Menu_RunSkillInkSub3, Menu_SkillInkWaitClose};
 
 Callback g_SkillInkSub2StepRoutines[SKILL_INK_SUB2_COUNT] = {Menu_SkillInkSub2Step0, Menu_SkillInkSub2Step1, Menu_SkillInkSub2Step2, Menu_SkillInkSub2Step3, Menu_SkillInkSub2Step4};
 

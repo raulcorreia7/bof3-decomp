@@ -30,42 +30,42 @@ g_SaveFileNameFormat = { addr = 0x801D0EC8, source = "Format of the card file na
 jtbl_801D0EE0 = { addr = 0x801D0EE0, type = "Callback", source = "The switch table of func_801E5C68: the jump targets of its jr dispatch." }
 Party_InitDefaults = { addr = 0x801D15C0, type = "func", source = "Sets the default party: copies g_NewGameCharacters into g_Characters and sets the willpower of each character." }
 Menu_DispatchStep = { addr = 0x801D1740, type = "func", source = "Entry of the start menu: dispatches on the menu step byte g_MenuStep.step through the D_801EC35C handlers." }
-Menu_StartStep0 = { addr = 0x801D177C, type = "func", source = "Step 0 of g_MenuStartStepRoutines, referenced nowhere else; its role is the index" }
-Menu_StartStep1 = { addr = 0x801D1B24, type = "func", source = "Step 1 of g_MenuStartStepRoutines, referenced nowhere else; its role is the index" }
+Menu_StartInit = { addr = 0x801D177C, type = "func", source = "Step 0 of g_MenuStartStepRoutines, referenced nowhere else; its role is the index" }
+Menu_RunStartMain = { addr = 0x801D1B24, type = "func", source = "Step 1 of g_MenuStartStepRoutines, referenced nowhere else; its role is the index" }
 Menu_StartChooseCampIcon = { addr = 0x801D1B60, type = "func", source = "left/right picks the camp icon, gates the return point entry" }
 Menu_StartEnterCommand = { addr = 0x801D1F38, type = "func", source = "when the timer runs out, jumps to step = chosen icon + 2" }
 Menu_StartOpenCharacterPanels = { addr = 0x801D1FDC, type = "func", source = "creates one character panel per field member" }
-Menu_RunStartStep6 = { addr = 0x801D2410, type = "func", source = "step 6 of g_MenuStartStepRoutines: runs the g_MenuStartStep6StepRoutines step the sub-step byte selects" }
-Menu_StartStep6Step0 = { addr = 0x801D244C, type = "func", source = "Step 0 of g_MenuStartStep6StepRoutines, referenced nowhere else; its role is the index" }
-Menu_StartStep6Step1 = { addr = 0x801D24AC, type = "func", source = "Step 1 of g_MenuStartStep6StepRoutines, referenced nowhere else; its role is the index" }
-Menu_StartStep6Step2 = { addr = 0x801D2564, type = "func", source = "Step 2 of g_MenuStartStep6StepRoutines, referenced nowhere else; its role is the index" }
-Menu_StartStep6Step3 = { addr = 0x801D27CC, type = "func", source = "Step 3 of g_MenuStartStep6StepRoutines, referenced nowhere else; its role is the index" }
-Menu_StartStep6Step4 = { addr = 0x801D28C8, type = "func", source = "Step 4 of g_MenuStartStep6StepRoutines, referenced nowhere else; its role is the index" }
+Menu_RunStats = { addr = 0x801D2410, type = "func", source = "step 6 of g_MenuStartStepRoutines: runs the g_MenuStatsStepRoutines step the sub-step byte selects" }
+Menu_StatsOpen = { addr = 0x801D244C, type = "func", source = "Step 0 of g_MenuStatsStepRoutines, referenced nowhere else; its role is the index" }
+Menu_StatsOpenWait = { addr = 0x801D24AC, type = "func", source = "Step 1 of g_MenuStatsStepRoutines, referenced nowhere else; its role is the index" }
+Menu_StatsChooseMember = { addr = 0x801D2564, type = "func", source = "Step 2 of g_MenuStatsStepRoutines, referenced nowhere else; its role is the index" }
+Menu_StatsShowMember = { addr = 0x801D27CC, type = "func", source = "Step 3 of g_MenuStatsStepRoutines, referenced nowhere else; its role is the index" }
+Menu_StatsClose = { addr = 0x801D28C8, type = "func", source = "Step 4 of g_MenuStatsStepRoutines, referenced nowhere else; its role is the index" }
 Menu_StartOpenStatsPanels = { addr = 0x801D29A4, type = "func", source = "creates one stats panel per field member" }
 Menu_StartOpenEquipmentPanel = { addr = 0x801D2AC8, type = "func", source = "sets the member panel states and creates the equipment panel" }
 Menu_StartCardsHighlight = { addr = 0x801D2C7C, type = "func", source = "sets the panel states of the field party cards by the selected one" }
-Menu_RunStartStep2 = { addr = 0x801D2DAC, type = "func", source = "step 2 of g_MenuStartStepRoutines: runs the g_MenuStartStep2StepRoutines step the sub-step byte selects" }
-Menu_StartStep2Step0 = { addr = 0x801D2DE8, type = "func", source = "Step 0 of g_MenuStartStep2StepRoutines, referenced nowhere else; its role is the index" }
-Menu_StartStep2Step1 = { addr = 0x801D2E48, type = "func", source = "Step 1 of g_MenuStartStep2StepRoutines, referenced nowhere else; its role is the index" }
-Menu_StartStep2Step2 = { addr = 0x801D2EAC, type = "func", source = "Step 2 of g_MenuStartStep2StepRoutines, referenced nowhere else; its role is the index" }
-Menu_StartStep2Step3 = { addr = 0x801D3174, type = "func", source = "Step 3 of g_MenuStartStep2StepRoutines, referenced nowhere else; its role is the index" }
-Menu_StartStep2Step4 = { addr = 0x801D3768, type = "func", source = "Step 4 of g_MenuStartStep2StepRoutines, referenced nowhere else; its role is the index" }
-Menu_StartStep2Step5 = { addr = 0x801D3848, type = "func", source = "Step 5 of g_MenuStartStep2StepRoutines, referenced nowhere else; its role is the index" }
-Menu_StartStep2Step6 = { addr = 0x801D40D8, type = "func", source = "Step 6 of g_MenuStartStep2StepRoutines, referenced nowhere else; its role is the index" }
-Menu_StartStep2Step7 = { addr = 0x801D42F0, type = "func", source = "Step 7 of g_MenuStartStep2StepRoutines, referenced nowhere else; its role is the index" }
-Menu_StartStep2Step8 = { addr = 0x801D455C, type = "func", source = "Step 8 of g_MenuStartStep2StepRoutines, referenced nowhere else; its role is the index" }
-Menu_StartStep2Step9 = { addr = 0x801D4564, type = "func", source = "Step 9 of g_MenuStartStep2StepRoutines, referenced nowhere else; its role is the index" }
-Menu_StartStep2Step10 = { addr = 0x801D485C, type = "func", source = "Step 10 of g_MenuStartStep2StepRoutines, referenced nowhere else; its role is the index" }
+Menu_RunItems = { addr = 0x801D2DAC, type = "func", source = "step 2 of g_MenuStartStepRoutines: runs the g_MenuItemsStepRoutines step the sub-step byte selects" }
+Menu_ItemsOpen = { addr = 0x801D2DE8, type = "func", source = "Step 0 of g_MenuItemsStepRoutines, referenced nowhere else; its role is the index" }
+Menu_ItemsOpenWait = { addr = 0x801D2E48, type = "func", source = "Step 1 of g_MenuItemsStepRoutines, referenced nowhere else; its role is the index" }
+Menu_ItemsChooseCommand = { addr = 0x801D2EAC, type = "func", source = "Step 2 of g_MenuItemsStepRoutines, referenced nowhere else; its role is the index" }
+Menu_ItemsChooseItem = { addr = 0x801D3174, type = "func", source = "Step 3 of g_MenuItemsStepRoutines, referenced nowhere else; its role is the index" }
+Menu_ItemsClose = { addr = 0x801D3768, type = "func", source = "Step 4 of g_MenuItemsStepRoutines, referenced nowhere else; its role is the index" }
+Menu_RunItemsSort = { addr = 0x801D3848, type = "func", source = "Step 5 of g_MenuItemsStepRoutines, referenced nowhere else; its role is the index" }
+Menu_ItemsConfirmDiscard = { addr = 0x801D40D8, type = "func", source = "Step 6 of g_MenuItemsStepRoutines, referenced nowhere else; its role is the index" }
+Menu_ItemsChooseTarget = { addr = 0x801D42F0, type = "func", source = "Step 7 of g_MenuItemsStepRoutines, referenced nowhere else; its role is the index" }
+Menu_ItemsIdle = { addr = 0x801D455C, type = "func", source = "Step 8 of g_MenuItemsStepRoutines, referenced nowhere else; its role is the index" }
+Menu_ItemsBrowseVital = { addr = 0x801D4564, type = "func", source = "Step 9 of g_MenuItemsStepRoutines, referenced nowhere else; its role is the index" }
+Menu_ItemsWaitUse = { addr = 0x801D485C, type = "func", source = "Step 10 of g_MenuItemsStepRoutines, referenced nowhere else; its role is the index" }
 Menu_RunStartSortStep = { addr = 0x801D49F8, type = "func", source = "dispatches D_801EC400 by step index; caller func_801D3A98 is the sort screen" }
 Menu_SwapBytes = { addr = 0x801D4A30, type = "func", source = "Swaps the two bytes that two pointers address; the start callers pass entries of g_ItemCategoryIds and g_ItemCategoryCounts, adjacent rows or mirrored pairs." }
-Menu_StartSortStep0 = { addr = 0x801D4A44, type = "func", source = "slot 0 of D_801EC400, the start menu sort step table" }
-Menu_StartSortStep1 = { addr = 0x801D4B44, type = "func", source = "slot 1 of D_801EC400, the start menu sort step table" }
-Menu_StartSortStep2 = { addr = 0x801D4C68, type = "func", source = "slot 2 of D_801EC400, the start menu sort step table" }
-Menu_StartSortStep3 = { addr = 0x801D4D8C, type = "func", source = "slot 3 of D_801EC400, the start menu sort step table" }
-Menu_StartSortStep4 = { addr = 0x801D4EA4, type = "func", source = "slot 4 of D_801EC400, the start menu sort step table" }
-Menu_StartSortStep5 = { addr = 0x801D4FCC, type = "func", source = "slot 5 of D_801EC400, the start menu sort step table" }
-Menu_StartSortStep6 = { addr = 0x801D5114, type = "func", source = "slot 6 of D_801EC400, the start menu sort step table" }
-Menu_StartStep4 = { addr = 0x801D52AC, type = "func", source = "Step 4 of g_MenuStartStepRoutines, referenced nowhere else; its role is the index" }
+Menu_ItemSortPack = { addr = 0x801D4A44, type = "func", source = "slot 0 of D_801EC400, the start menu sort step table" }
+Menu_ItemSortAllTargetsFirst = { addr = 0x801D4B44, type = "func", source = "slot 1 of D_801EC400, the start menu sort step table" }
+Menu_ItemSortSelectableFirst = { addr = 0x801D4C68, type = "func", source = "slot 2 of D_801EC400, the start menu sort step table" }
+Menu_ItemSortWeaponsByPower = { addr = 0x801D4D8C, type = "func", source = "slot 3 of D_801EC400, the start menu sort step table" }
+Menu_ItemSortArmorsByPower = { addr = 0x801D4EA4, type = "func", source = "slot 4 of D_801EC400, the start menu sort step table" }
+Menu_ItemSortAccessoriesByIcon = { addr = 0x801D4FCC, type = "func", source = "slot 5 of D_801EC400, the start menu sort step table" }
+Menu_ItemSortEquippableFirst = { addr = 0x801D5114, type = "func", source = "slot 6 of D_801EC400, the start menu sort step table" }
+Menu_RunEquip = { addr = 0x801D52AC, type = "func", source = "Step 4 of g_MenuStartStepRoutines, referenced nowhere else; its role is the index" }
 Menu_StartChooseMember = { addr = 0x801D55B0, type = "func", source = "up/down moves the party-member cursor, opens the command" }
 Menu_SwapBytes_801D6668 = { addr = 0x801D6668, type = "func", source = "Swaps the two bytes that two pointers address; the start callers pass entries of g_ItemCategoryIds and g_ItemCategoryCounts, adjacent rows or mirrored pairs. Same bytes as Menu_SwapBytes at 0x801D4A30." }
 Menu_PreviewStrongestEquipment = { addr = 0x801D67D8, type = "func", source = "Fills g_EquipPreview for the party member at the slot: the weapon, shield, helmet and armor of most power in the inventory that the member can equip (a tie keeps the lower id), then the member's two accessories." }
@@ -73,15 +73,15 @@ Menu_PreviewLightestEquipment = { addr = 0x801D6AC4, type = "func", source = "pi
 Menu_EquipApplyPreview = { addr = 0x801D6E6C, type = "func", source = "swaps g_EquipPreview into the record and the inventory" }
 Menu_EquipLoadPreview = { addr = 0x801D6FBC, type = "func", source = "loads the record equipment into g_EquipPreview, sets the equipability flag" }
 Menu_EquipClearSelectedSlot = { addr = 0x801D70EC, type = "func", source = "reloads the preview and clears the selected slot" }
-Menu_StartStep3 = { addr = 0x801D7204, type = "func", source = "Step 3 of g_MenuStartStepRoutines, referenced nowhere else; its role is the index" }
+Menu_RunSkills = { addr = 0x801D7204, type = "func", source = "Step 3 of g_MenuStartStepRoutines, referenced nowhere else; its role is the index" }
 Menu_StartCursorReset = { addr = 0x801D7240, type = "func", source = "clears the window palette strip, plays SE 2 and re-latches the cursor" }
 Menu_ReorderSkills = { addr = 0x801D8908, type = "func", source = "moves the skill list cursor and swaps two picked skills in a character's ability list (SkillOrder work area)" }
 Menu_RunStartSkillsListStep = { addr = 0x801D8C8C, type = "func", source = "dispatches D_801EC4B0 by g_MenuStep.state" }
-Menu_StartSkillsListStep0 = { addr = 0x801D8CC8, type = "func", source = "slot 0 of D_801EC4B0, the skills list step table" }
-Menu_StartSkillsListStep1 = { addr = 0x801D8D64, type = "func", source = "slot 1 of D_801EC4B0, the skills list step table" }
-Menu_StartSkillsListStep2 = { addr = 0x801D8DC8, type = "func", source = "slot 2 of D_801EC4B0, the skills list step table" }
-Menu_StartSkillsListStep3 = { addr = 0x801D902C, type = "func", source = "slot 3 of D_801EC4B0, the skills list step table" }
-Menu_StartSkillsListStep4 = { addr = 0x801D90A8, type = "func", source = "slot 4 of D_801EC4B0, the skills list step table" }
+Menu_SkillsListOpen = { addr = 0x801D8CC8, type = "func", source = "slot 0 of D_801EC4B0, the skills list step table" }
+Menu_SkillsListSlideIn = { addr = 0x801D8D64, type = "func", source = "slot 1 of D_801EC4B0, the skills list step table" }
+Menu_SkillsListChoose = { addr = 0x801D8DC8, type = "func", source = "slot 2 of D_801EC4B0, the skills list step table" }
+Menu_SkillsListSlideOut = { addr = 0x801D902C, type = "func", source = "slot 3 of D_801EC4B0, the skills list step table" }
+Menu_SkillsListClose = { addr = 0x801D90A8, type = "func", source = "slot 4 of D_801EC4B0, the skills list step table" }
 Menu_SwapBytes_801D933C = { addr = 0x801D933C, type = "func", source = "Swaps the two bytes that two pointers address; the start callers pass entries of g_ItemCategoryIds and g_ItemCategoryCounts, adjacent rows or mirrored pairs. Same bytes as Menu_SwapBytes at 0x801D4A30." }
 Menu_PackSkills = { addr = 0x801D9350, type = "func", source = "moves the empty slots of the ability list to the end" }
 Menu_SortSkillsDescending = { addr = 0x801D942C, type = "func", source = "packs, then bubble-sorts the ability list in descending order of the ability row's byte 0" }
@@ -90,9 +90,9 @@ Menu_RunPartyScreen = { addr = 0x801D970C, type = "func", source = "runs g_MenuP
 Menu_OpenPartyScreen = { addr = 0x801D9748, type = "func", source = "opens the party screen: description bar, two command cursor frames, the Formation/Party command row (g_MenuStartStepRoutines step 5)" }
 Menu_ChoosePartyCommand = { addr = 0x801D98BC, type = "func", source = "left/right toggles the party screen command, confirm opens formation or the party change (world map only), cancel backs out" }
 Menu_RunFormation = { addr = 0x801D9AF0, type = "func", source = "runs the formation steps (open, move and swap, close) by state" }
-Menu_FormationStep0 = { addr = 0x801D9B2C, type = "func", source = "Step 0 of g_MenuFormationStepRoutines, referenced nowhere else; its role is the index" }
+Menu_FormationOpen = { addr = 0x801D9B2C, type = "func", source = "Step 0 of g_MenuFormationStepRoutines, referenced nowhere else; its role is the index" }
 Menu_UpdateFormation = { addr = 0x801D9BDC, type = "func", source = "moves the formation cursor, picks and swaps two members (Menu_SwapBytes4 on g_PartyBattleOrder), confirms g_PartyFormation" }
-Menu_FormationStep2 = { addr = 0x801DA27C, type = "func", source = "Step 2 of g_MenuFormationStepRoutines, referenced nowhere else; its role is the index" }
+Menu_FormationClose = { addr = 0x801DA27C, type = "func", source = "Step 2 of g_MenuFormationStepRoutines, referenced nowhere else; its role is the index" }
 Menu_RunPartyChange = { addr = 0x801DA320, type = "func", source = "runs the party change steps by state: func_801DA35C, Menu_UpdatePartyChange, func_801DA8E0" }
 Menu_UpdatePartyChange = { addr = 0x801DA474, type = "func", source = "moves the cursor between the field party and the reserve list and picks two members to swap" }
 Menu_ClosePartyScreen = { addr = 0x801DA984, type = "func", source = "waits, hides the party panels and returns to the command menu (step 1)" }
@@ -106,7 +106,7 @@ Menu_DoNothing = { addr = 0x801DB58C, type = "func", source = "empty body" }
 Menu_DoNothing_801DB594 = { addr = 0x801DB594, type = "func", source = "empty body" }
 Menu_DoNothing_801DB59C = { addr = 0x801DB59C, type = "func", source = "empty body" }
 Menu_DoNothing_801DB5A4 = { addr = 0x801DB5A4, type = "func", source = "empty body" }
-Menu_StartStep7 = { addr = 0x801DB5AC, type = "func", source = "Step 7 of g_MenuStartStepRoutines, referenced nowhere else; its role is the index" }
+Menu_RunConfig = { addr = 0x801DB5AC, type = "func", source = "Step 7 of g_MenuStartStepRoutines, referenced nowhere else; its role is the index" }
 Menu_DrawCharacterWindow = { addr = 0x801DB764, type = "func", source = "Draws the window of one party member of the Bate menu from g_Characters: portrait, name, level, poison and confusion labels, HP and AP values and the experience bar." }
 Menu_DrawStatPanel = { addr = 0x801DBBCC, type = "func", source = "Draws the stat panel of party member palette_index at panel_x, panel_y: the power, defense, intelligence and agility labels with their u16 values from the character record, the status text when the status byte is not GAME_NONE, and the panel border sprite runs." }
 Menu_DrawEquipmentPanel = { addr = 0x801DBF04, type = "func", source = "Draws the equipment panel of character record_index: the filled panel, the EQUIP caption, the emblem and six rows with the weapon, shield, helmet, armor and two accessories, each with its row icon." }
@@ -140,15 +140,15 @@ Menu_DrawPanelFrame = { addr = 0x801E0848, type = "func", source = "Draws the 8-
 Menu_DrawEquipChoiceWindow = { addr = 0x801E0A70, type = "func", source = "Draws the equip list: gathers the inventory rows of the equipment slot's category (unk_09) that the party member can equip, armor only of the slot's type, into g_MenuEquipChoiceIds and g_MenuEquipChoiceCounts, then draws them with the category title, the choice count and the scroll bar." }
 SAVE_DrawSlot = { addr = 0x801E11A8, type = "func", source = "Draws one row of the save file list: its window, icons, name and the values formatted through g_MenuZennyFormat." }
 Menu_DrawCardPanel = { addr = 0x801E14A8, type = "func", source = "draws the memory card panel with its port rows and cursor" }
-Menu_RunCampSubStep = { addr = 0x801E1680, type = "func", source = "dispatches g_MenuCampSubStepRoutines by g_MenuStep.state" }
-Menu_CampSubStep0 = { addr = 0x801E16BC, type = "func", source = "Step 0 of g_MenuCampSubStepRoutines, referenced nowhere else; its role is the index" }
+Menu_RunConfigStep = { addr = 0x801E1680, type = "func", source = "dispatches g_MenuConfigStepRoutines by g_MenuStep.state" }
+Menu_ConfigOpen = { addr = 0x801E16BC, type = "func", source = "Step 0 of g_MenuConfigStepRoutines, referenced nowhere else; its role is the index" }
 Menu_ConfigFadeIn = { addr = 0x801E16F8, type = "func", source = "UI fade in and advances" }
 Menu_ConfigShow = { addr = 0x801E1734, type = "func", source = "draws the config window until the window effect is idle" }
 Menu_ConfigSlideIn = { addr = 0x801E17D0, type = "func", source = "slides the config window in over 5 frames" }
-Menu_CampSubStep1 = { addr = 0x801E18D0, type = "func", source = "Step 1 of g_MenuCampSubStepRoutines, referenced nowhere else; its role is the index" }
-Menu_CampSubStep2 = { addr = 0x801E1C20, type = "func", source = "Step 2 of g_MenuCampSubStepRoutines, referenced nowhere else; its role is the index" }
-Menu_CampSubStep3 = { addr = 0x801E206C, type = "func", source = "Step 3 of g_MenuCampSubStepRoutines, referenced nowhere else; its role is the index" }
-Menu_CampSubStep4 = { addr = 0x801E2408, type = "func", source = "Step 4 of g_MenuCampSubStepRoutines, referenced nowhere else; its role is the index" }
+Menu_ConfigChooseHeader = { addr = 0x801E18D0, type = "func", source = "Step 1 of g_MenuConfigStepRoutines, referenced nowhere else; its role is the index" }
+Menu_ConfigChooseOption = { addr = 0x801E1C20, type = "func", source = "Step 2 of g_MenuConfigStepRoutines, referenced nowhere else; its role is the index" }
+Menu_ConfigChooseButtons = { addr = 0x801E206C, type = "func", source = "Step 3 of g_MenuConfigStepRoutines, referenced nowhere else; its role is the index" }
+Menu_ConfigClose = { addr = 0x801E2408, type = "func", source = "Step 4 of g_MenuConfigStepRoutines, referenced nowhere else; its role is the index" }
 Menu_ConfigSlideOut = { addr = 0x801E2444, type = "func", source = "slides the config window out, or fades out on entry state 2" }
 Menu_StartNewGame = { addr = 0x801E2584, type = "func", source = "Starts a new game: clears g_GameAreaId, calls Scene_Start(0) and replaces the callback with Game_RunMain." }
 Menu_DrawConfigWindow = { addr = 0x801E26A8, type = "func", source = "draws the window frame and the six Menu_DrawConfigRow rows" }
@@ -160,21 +160,21 @@ Menu_DrawButtonCaption = { addr = 0x801E30FC, type = "func", source = "draws the
 Menu_DrawGlyphAt = { addr = 0x801E33E8, type = "func", source = "Draws the glyph of one text code as a POLY_FT4 from the 21-per-row glyph atlas and returns the cursor past the code; bytes 0x12 and 0x13 select the second atlas page, 0x15 adds 0x64 and codes from 0x5B add 0x23." }
 Menu_SetGlyphPage = { addr = 0x801E3E34, type = "func", source = "Selects the texture page at VRAM x 960 and the given y for the glyph draw. Called by Menu_DrawGlyphAt." }
 Menu_RunCampStep = { addr = 0x801E3E88, type = "func", source = "dispatches g_MenuCampStepRoutines by g_GameEntrySubstate" }
-Menu_CampStep0 = { addr = 0x801E3EC4, type = "func", source = "Step 0 of g_MenuCampStepRoutines, referenced nowhere else; its role is the index" }
-Menu_CampStep1 = { addr = 0x801E4024, type = "func", source = "Step 1 of g_MenuCampStepRoutines, referenced nowhere else; its role is the index" }
-Menu_CampStep1Sub0 = { addr = 0x801E4060, type = "func", source = "slot 0 of D_801ED11C, dispatched by Menu_CampStep1" }
-Menu_CampStep1Sub1 = { addr = 0x801E40A0, type = "func", source = "slot 1 of D_801ED11C, dispatched by Menu_CampStep1" }
-Menu_CampStep1Sub2 = { addr = 0x801E411C, type = "func", source = "slot 2 of D_801ED11C, dispatched by Menu_CampStep1" }
-Menu_CampStep1Sub3 = { addr = 0x801E4288, type = "func", source = "slot 3 of D_801ED11C, dispatched by Menu_CampStep1" }
-Menu_CampStep1Sub4 = { addr = 0x801E4318, type = "func", source = "slot 4 of D_801ED11C, dispatched by Menu_CampStep1" }
-Menu_CampStep1Sub5 = { addr = 0x801E441C, type = "func", source = "slot 5 of D_801ED11C, dispatched by Menu_CampStep1" }
-Menu_CampStep1Sub6 = { addr = 0x801E45CC, type = "func", source = "slot 6 of D_801ED11C, dispatched by Menu_CampStep1" }
+Menu_CampInit = { addr = 0x801E3EC4, type = "func", source = "Step 0 of g_MenuCampStepRoutines, referenced nowhere else; its role is the index" }
+Menu_RunCampChoice = { addr = 0x801E4024, type = "func", source = "Step 1 of g_MenuCampStepRoutines, referenced nowhere else; its role is the index" }
+Menu_CampChoiceBegin = { addr = 0x801E4060, type = "func", source = "slot 0 of D_801ED11C, dispatched by Menu_RunCampChoice" }
+Menu_CampChoiceDelay = { addr = 0x801E40A0, type = "func", source = "slot 1 of D_801ED11C, dispatched by Menu_RunCampChoice" }
+Menu_CampChoiceScanCards = { addr = 0x801E411C, type = "func", source = "slot 2 of D_801ED11C, dispatched by Menu_RunCampChoice" }
+Menu_CampChoiceSetupSlide = { addr = 0x801E4288, type = "func", source = "slot 3 of D_801ED11C, dispatched by Menu_RunCampChoice" }
+Menu_CampChoiceSlideIn = { addr = 0x801E4318, type = "func", source = "slot 4 of D_801ED11C, dispatched by Menu_RunCampChoice" }
+Menu_CampChoicePick = { addr = 0x801E441C, type = "func", source = "slot 5 of D_801ED11C, dispatched by Menu_RunCampChoice" }
+Menu_CampChoiceEnd = { addr = 0x801E45CC, type = "func", source = "slot 6 of D_801ED11C, dispatched by Menu_RunCampChoice" }
 Menu_UpdateCamp = { addr = 0x801E462C, type = "func", source = "Slot 2 of g_MenuCampStepRoutines, before Menu_ExitCamp: runs the D_801ED138[g_MenuCampStep] handler and draws the area scene through Area_SceneDraw." }
-Menu_CampStep2Sub0 = { addr = 0x801E4670, type = "func", source = "slot 0 of D_801ED138, dispatched by Menu_UpdateCamp (camp step 2)" }
-Menu_CampStep2Sub1 = { addr = 0x801E46F8, type = "func", source = "slot 1 of D_801ED138, dispatched by Menu_UpdateCamp (camp step 2)" }
-Menu_CampStep2Sub2 = { addr = 0x801E4744, type = "func", source = "slot 2 of D_801ED138, dispatched by Menu_UpdateCamp (camp step 2)" }
-Menu_CampStep2Sub3 = { addr = 0x801E4E8C, type = "func", source = "slot 3 of D_801ED138, dispatched by Menu_UpdateCamp (camp step 2)" }
-Menu_CampStep3 = { addr = 0x801E4ED4, type = "func", source = "Step 3 of g_MenuCampStepRoutines, referenced nowhere else; its role is the index" }
+Menu_NameEntryInit = { addr = 0x801E4670, type = "func", source = "slot 0 of D_801ED138, dispatched by Menu_UpdateCamp (camp step 2)" }
+Menu_NameEntryFadeIn = { addr = 0x801E46F8, type = "func", source = "slot 1 of D_801ED138, dispatched by Menu_UpdateCamp (camp step 2)" }
+Menu_NameEntryPick = { addr = 0x801E4744, type = "func", source = "slot 2 of D_801ED138, dispatched by Menu_UpdateCamp (camp step 2)" }
+Menu_NameEntryEnd = { addr = 0x801E4E8C, type = "func", source = "slot 3 of D_801ED138, dispatched by Menu_UpdateCamp (camp step 2)" }
+Menu_RunLoadGame = { addr = 0x801E4ED4, type = "func", source = "Step 3 of g_MenuCampStepRoutines, referenced nowhere else; its role is the index" }
 Menu_LoadGameFadeIn = { addr = 0x801E4F10, type = "func", source = "fades in the load screen, first step of the load table" }
 Menu_LoadGameHeaderIn = { addr = 0x801E4F50, type = "func", source = "slides the header bar in until the window effect is idle" }
 Menu_LoadGameShowChecking = { addr = 0x801E4FFC, type = "func", source = "queues the card-check message and jumps to the message step" }
@@ -253,17 +253,17 @@ UI_PanelSlideLeft_801E8EE8 = { addr = 0x801E8EE8, type = "func", source = "the s
 UI_PanelSlideLeft_801E8F28 = { addr = 0x801E8F28, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 UI_PanelSlideRight_801E8F68 = { addr = 0x801E8F68, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 UI_PanelSlideUp_801E8FA8 = { addr = 0x801E8FA8, type = "func", source = "the step that slides a menu panel up by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
-Menu_StartCharacterStep6 = { addr = 0x801E8FE8, type = "func", source = "Step 6 of g_MenuStartCharacterStepRoutines, referenced nowhere else; its role is the index" }
-Menu_StartCharacterStep7 = { addr = 0x801E9040, type = "func", source = "Step 7 of g_MenuStartCharacterStepRoutines, referenced nowhere else; its role is the index" }
-Menu_StartCharacterStep8 = { addr = 0x801E9080, type = "func", source = "Step 8 of g_MenuStartCharacterStepRoutines, referenced nowhere else; its role is the index" }
+Menu_CharacterPanelAdvanceY = { addr = 0x801E8FE8, type = "func", source = "Step 6 of g_MenuStartCharacterStepRoutines, referenced nowhere else; its role is the index" }
+Menu_CharacterPanelSlideOut = { addr = 0x801E9040, type = "func", source = "Step 7 of g_MenuStartCharacterStepRoutines, referenced nowhere else; its role is the index" }
+Menu_CharacterPanelClamp = { addr = 0x801E9080, type = "func", source = "Step 8 of g_MenuStartCharacterStepRoutines, referenced nowhere else; its role is the index" }
 UI_PanelSlideOutOption_801E90C0 = { addr = 0x801E90C0, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
 UI_PanelSlideLeft_801E9100 = { addr = 0x801E9100, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Menu_ZennyPanel = { addr = 0x801E9140, type = "func", source = "panel mode 1 of the start menu: the zenny window" }
 UI_PanelSlideOutOption_801E91A4 = { addr = 0x801E91A4, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
 UI_PanelSlideLeft_801E91E4 = { addr = 0x801E91E4, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Menu_PlayTimePanel = { addr = 0x801E9224, type = "func", source = "panel mode 2 of the start menu: the play time window" }
-Menu_StartPlayTimeStep1 = { addr = 0x801E9284, type = "func", source = "Step 1 of g_MenuStartPlayTimeStepRoutines, referenced nowhere else; its role is the index" }
-Menu_StartPlayTimeStep2 = { addr = 0x801E92C4, type = "func", source = "Step 2 of g_MenuStartPlayTimeStepRoutines, referenced nowhere else; its role is the index" }
+Menu_PlayTimePanelSlideOut = { addr = 0x801E9284, type = "func", source = "Step 1 of g_MenuStartPlayTimeStepRoutines, referenced nowhere else; its role is the index" }
+Menu_PlayTimePanelClamp = { addr = 0x801E92C4, type = "func", source = "Step 2 of g_MenuStartPlayTimeStepRoutines, referenced nowhere else; its role is the index" }
 Menu_CampIconsPanel = { addr = 0x801E9304, type = "func", source = "panel mode 3 of the start menu: the row of seven camp menu icons, the selected one grown" }
 Menu_DrawCampIcons = { addr = 0x801E9350, type = "func", source = "Draws the seven camp icons, the selected one enlarged." }
 UI_PanelSlideOutTask_801E94D4 = { addr = 0x801E94D4, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }
@@ -273,29 +273,29 @@ UI_PanelSlideOutTask_801E964C = { addr = 0x801E964C, type = "func", source = "sa
 UI_PanelSlideInTaskTop_801E968C = { addr = 0x801E968C, type = "func", source = "same body as emi/etc/game/00@0x80199978 UI_PanelSlideInTaskTop" }
 Menu_StatsPanel = { addr = 0x801E96CC, type = "func", source = "panel mode 5 of the start menu: the character stat panel" }
 UI_PanelSlideOutOption_801E9748 = { addr = 0x801E9748, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
-Menu_StartStatsStep2 = { addr = 0x801E9788, type = "func", source = "Step 2 of g_MenuStartStatsStepRoutines, referenced nowhere else; its role is the index" }
+Menu_StatsPanelSlideToCard = { addr = 0x801E9788, type = "func", source = "Step 2 of g_MenuStartStatsStepRoutines, referenced nowhere else; its role is the index" }
 UI_PanelSlideUp_801E97E0 = { addr = 0x801E97E0, type = "func", source = "the step that slides a menu panel up by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
-Menu_StartStatsStep4 = { addr = 0x801E9820, type = "func", source = "Step 4 of g_MenuStartStatsStepRoutines, referenced nowhere else; its role is the index" }
+Menu_StatsPanelAdvanceY = { addr = 0x801E9820, type = "func", source = "Step 4 of g_MenuStartStatsStepRoutines, referenced nowhere else; its role is the index" }
 UI_PanelSlideLeft_801E9878 = { addr = 0x801E9878, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 UI_PanelSlideRight_801E98B8 = { addr = 0x801E98B8, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Menu_EquipmentPanel = { addr = 0x801E98F8, type = "func", source = "panel mode 6 of the start menu: the equipment window" }
 UI_PanelSlideOutOption_801E9974 = { addr = 0x801E9974, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
 UI_PanelSlideLeft_801E99B4 = { addr = 0x801E99B4, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
-Menu_StartPanelMode7 = { addr = 0x801E99F4, type = "func", source = "Mode 7 of g_MenuStartPanelModeRoutines, referenced nowhere else; its role is the index" }
+Menu_ExperiencePanel = { addr = 0x801E99F4, type = "func", source = "Mode 7 of g_MenuStartPanelModeRoutines, referenced nowhere else; its role is the index" }
 UI_PanelSlideLeft_801E9A70 = { addr = 0x801E9A70, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 UI_PanelSlideRight_801E9AB0 = { addr = 0x801E9AB0, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
-Menu_StartPanelMode8 = { addr = 0x801E9AF0, type = "func", source = "Mode 8 of g_MenuStartPanelModeRoutines, referenced nowhere else; its role is the index" }
-Menu_StartPanel8Step1 = { addr = 0x801E9B6C, type = "func", source = "Step 1 of g_MenuStartPanel8StepRoutines, referenced nowhere else; its role is the index" }
+Menu_ExperienceNextPanel = { addr = 0x801E9AF0, type = "func", source = "Mode 8 of g_MenuStartPanelModeRoutines, referenced nowhere else; its role is the index" }
+Menu_ExperienceNextPanelSlideOut = { addr = 0x801E9B6C, type = "func", source = "Step 1 of g_MenuExperienceNextStepRoutines, referenced nowhere else; its role is the index" }
 UI_PanelSlideRight_801E9BAC = { addr = 0x801E9BAC, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Menu_MessagePanel = { addr = 0x801E9BEC, type = "func", source = "panel mode 9 of the start menu: the full-width header bar with a message" }
 UI_PanelSlideOutTask_801E9D18 = { addr = 0x801E9D18, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }
 UI_PanelSlideInTaskTop_801E9D58 = { addr = 0x801E9D58, type = "func", source = "same body as emi/etc/game/00@0x80199978 UI_PanelSlideInTaskTop" }
 Menu_CursorFramePanel = { addr = 0x801E9D98, type = "func", source = "panel mode 10 of the start menu: the frame drawn around the selected entry" }
-Menu_StartPanelMode11 = { addr = 0x801E9DF4, type = "func", source = "Mode 11 of g_MenuStartPanelModeRoutines, referenced nowhere else; its role is the index" }
-Menu_StartPanel11Step1 = { addr = 0x801E9EAC, type = "func", source = "Step 1 of g_MenuStartPanel11StepRoutines, referenced nowhere else; its role is the index" }
-Menu_StartPanel11Step2 = { addr = 0x801E9F04, type = "func", source = "Step 2 of g_MenuStartPanel11StepRoutines, referenced nowhere else; its role is the index" }
+Menu_FormationPanel = { addr = 0x801E9DF4, type = "func", source = "Mode 11 of g_MenuStartPanelModeRoutines, referenced nowhere else; its role is the index" }
+Menu_FormationPanelSlideOut = { addr = 0x801E9EAC, type = "func", source = "Step 1 of g_MenuFormationPanelStepRoutines, referenced nowhere else; its role is the index" }
+Menu_FormationPanelSlideIn = { addr = 0x801E9F04, type = "func", source = "Step 2 of g_MenuFormationPanelStepRoutines, referenced nowhere else; its role is the index" }
 Menu_InventoryPanel = { addr = 0x801E9F5C, type = "func", source = "panel mode 12 of the start menu: the inventory window" }
-Menu_StartInventoryStep1 = { addr = 0x801E9FB0, type = "func", source = "Step 1 of g_MenuStartInventoryStepRoutines, referenced nowhere else; its role is the index" }
+Menu_InventoryPanelSlideOut = { addr = 0x801E9FB0, type = "func", source = "Step 1 of g_MenuStartInventoryStepRoutines, referenced nowhere else; its role is the index" }
 UI_PanelSlideRight_801E9FF0 = { addr = 0x801E9FF0, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 UI_PanelSlideOutOption_801EA030 = { addr = 0x801EA030, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
 UI_PanelSlideLeft = { addr = 0x801EA070, type = "func", source = "Moves the master panel 0x20 pixels left and clamps its x at 0x98." }
@@ -303,7 +303,7 @@ Menu_CommandsPanel = { addr = 0x801EA0B0, type = "func", source = "panel mode 13
 UI_PanelSlideOutTask_801EA118 = { addr = 0x801EA118, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }
 Menu_AdvancePanelY = { addr = 0x801EA158, type = "func", source = "same body as emi/etc/shisu/00@0x801D320C Menu_AdvancePanelY" }
 UI_CursorDrawPanel = { addr = 0x801EA198, type = "func", source = "Draws the menu panel cursor at the x and y of the current task root through UI_CursorDraw." }
-Menu_StartPanelMode15 = { addr = 0x801EA1C8, type = "func", source = "Mode 15 of g_MenuStartPanelModeRoutines, referenced nowhere else; its role is the index" }
+Menu_SortPanel = { addr = 0x801EA1C8, type = "func", source = "Mode 15 of g_MenuStartPanelModeRoutines, referenced nowhere else; its role is the index" }
 Menu_EquipComparePanel = { addr = 0x801EA50C, type = "func", source = "panel mode 16 of the start menu: the equipment compare window" }
 UI_PanelSlideOutOption_801EA598 = { addr = 0x801EA598, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
 UI_PanelSlideLeft_801EA5D8 = { addr = 0x801EA5D8, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
@@ -314,15 +314,15 @@ UI_PanelSlideOutOption_801EA6EC = { addr = 0x801EA6EC, type = "func", source = "
 UI_PanelSlideLeft_801EA72C = { addr = 0x801EA72C, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 UI_PanelSlideRight_801EA76C = { addr = 0x801EA76C, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 UI_PanelSlideLeft_801EA7AC = { addr = 0x801EA7AC, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
-Menu_EquipChoicePanel = { addr = 0x801EA7EC, type = "func", source = "Panel mode handler in g_MenuStartPanelModeRoutines: runs the g_MenuStartPanel18StepRoutines handler of the panel state and draws Menu_DrawEquipChoiceWindow." }
-Menu_StartPanel18Step1 = { addr = 0x801EA840, type = "func", source = "Step 1 of g_MenuStartPanel18StepRoutines, referenced nowhere else; its role is the index" }
+Menu_EquipChoicePanel = { addr = 0x801EA7EC, type = "func", source = "Panel mode handler in g_MenuStartPanelModeRoutines: runs the g_MenuEquipChoiceStepRoutines handler of the panel state and draws Menu_DrawEquipChoiceWindow." }
+Menu_EquipChoicePanelSlideOut = { addr = 0x801EA840, type = "func", source = "Step 1 of g_MenuEquipChoiceStepRoutines, referenced nowhere else; its role is the index" }
 UI_PanelSlideRight_801EA880 = { addr = 0x801EA880, type = "func", source = "the step that slides a menu panel right by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 UI_PanelSlideOutOption_801EA8C0 = { addr = 0x801EA8C0, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
 UI_PanelSlideLeft_801EA900 = { addr = 0x801EA900, type = "func", source = "Moves the master panel 0x20 pixels left and clamps its x at 0x98; same bytes as UI_PanelSlideLeft at 0x801EA070." }
-Menu_StartPanelMode19 = { addr = 0x801EA940, type = "func", source = "Mode 19 of g_MenuStartPanelModeRoutines, referenced nowhere else; its role is the index" }
+Menu_PartyListPanel = { addr = 0x801EA940, type = "func", source = "Mode 19 of g_MenuStartPanelModeRoutines, referenced nowhere else; its role is the index" }
 UI_PanelSlideOutOption_801EA994 = { addr = 0x801EA994, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
 UI_PanelSlideLeft_801EA9D4 = { addr = 0x801EA9D4, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
-Menu_StartPanelMode20 = { addr = 0x801EAEC4, type = "func", source = "Mode 20 of g_MenuStartPanelModeRoutines, referenced nowhere else; its role is the index" }
+Menu_GenePanel = { addr = 0x801EAEC4, type = "func", source = "Mode 20 of g_MenuStartPanelModeRoutines, referenced nowhere else; its role is the index" }
 UI_PanelSlideOutOption_801EAF18 = { addr = 0x801EAF18, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
 UI_PanelSlideLeft_801EAF58 = { addr = 0x801EAF58, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
 Menu_DrawGenePanel = { addr = 0x801EAF98, type = "func", source = "lists found_genes bits with a scroll list" }
@@ -330,20 +330,20 @@ g_NewGameCharacters = { addr = 0x801EB514, size = 0x520, source = "The eight bas
 g_NewGameWillpowerCurves = { addr = 0x801EBA34, size = 0x10, source = "Per starting character, the level divisor and base of its starting willpower: Party_InitDefaults computes level * 16 / divisor + base." }
 s_CampMenuPanelIds = { addr = 0x801EC354, source = "Panel ids of the seven start menu panel slots that func_801E9350 draws." }
 g_MenuStartStepRoutines = { addr = 0x801EC35C, source = "the 9 step handlers of the start menu, called by Menu_DispatchStep and indexed by the menu step byte g_MenuStep.step" }
-g_MenuStartStep1Routines = { addr = 0x801EC380, source = "table Menu_StartStep1 dispatches by its mode, step or sub-step index" }
-g_MenuStartStep6StepRoutines = { addr = 0x801EC394, source = "5 sub-step handlers of step 6 of the start menu, called by func_801D2410 (the step 6 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
-g_MenuStartStep2StepRoutines = { addr = 0x801EC3A8, source = "11 sub-step handlers of step 2 of the start menu, called by func_801D2DAC (the step 2 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
-g_MenuStartStep2Step5Routines = { addr = 0x801EC3D4, source = "table Menu_StartStep2Step5 dispatches by its mode, step or sub-step index" }
-g_MenuStartSortStepRoutines = { addr = 0x801EC400, source = "table Menu_RunStartSortStep dispatches by the step index" }
-g_MenuStartStep4Routines = { addr = 0x801EC41C, source = "table Menu_StartStep4 dispatches by its mode, step or sub-step index" }
+g_MenuStartMainStepRoutines = { addr = 0x801EC380, source = "table Menu_RunStartMain dispatches by its mode, step or sub-step index" }
+g_MenuStatsStepRoutines = { addr = 0x801EC394, source = "5 sub-step handlers of step 6 of the start menu, called by func_801D2410 (the step 6 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
+g_MenuItemsStepRoutines = { addr = 0x801EC3A8, source = "11 sub-step handlers of step 2 of the start menu, called by func_801D2DAC (the step 2 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
+g_MenuItemsSortStepRoutines = { addr = 0x801EC3D4, source = "table Menu_RunItemsSort dispatches by its mode, step or sub-step index" }
+g_MenuItemSortStepRoutines = { addr = 0x801EC400, source = "table Menu_RunStartSortStep dispatches by the step index" }
+g_MenuEquipStepRoutines = { addr = 0x801EC41C, source = "table Menu_RunEquip dispatches by its mode, step or sub-step index" }
 s_EquipSlotCategories = { addr = 0x801EC458, source = "The category codes passed to Item_Remove and Item_Add for the six equipment slots." }
-g_MenuStartStep3Routines = { addr = 0x801EC460, source = "table Menu_StartStep3 dispatches by its mode, step or sub-step index" }
-g_MenuStartSkillsListStepRoutines = { addr = 0x801EC4B0, source = "table Menu_RunStartSkillsListStep dispatches by g_MenuStep.state" }
+g_MenuSkillsStepRoutines = { addr = 0x801EC460, source = "table Menu_RunSkills dispatches by its mode, step or sub-step index" }
+g_MenuSkillsListStepRoutines = { addr = 0x801EC4B0, source = "table Menu_RunStartSkillsListStep dispatches by g_MenuStep.state" }
 g_MenuPartyStepRoutines = { addr = 0x801EC518, source = "6 sub-step handlers of step 5 of the start menu, called by Menu_RunPartyScreen (the step 5 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_MenuFormationStepRoutines = { addr = 0x801EC530, source = "3 handlers of sub-step 2 of step 5 of the start menu, called by Menu_RunFormation (the sub-step 2 handler of step 5) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_MenuPartyChangeRoutines = { addr = 0x801EC53C, source = "table Menu_RunPartyChange dispatches by its mode, step or sub-step index" }
 g_MenuStartStep8Routines = { addr = 0x801EC578, source = "table Menu_StartStep8 dispatches by its mode, step or sub-step index" }
-g_MenuStartStep7Routines = { addr = 0x801EC58C, source = "table Menu_StartStep7 dispatches by its mode, step or sub-step index" }
+g_MenuConfigScreenStepRoutines = { addr = 0x801EC58C, source = "table Menu_RunConfig dispatches by its mode, step or sub-step index" }
 g_MenuStatFrameLeft = { addr = 0x801EC628, source = "Sprite run of the left end of the stat panel border, drawn by Menu_DrawStatPanel." }
 g_MenuStatFrameMiddle = { addr = 0x801EC654, source = "Sprite run repeated 16 times along the stat panel border, drawn by Menu_DrawStatPanel." }
 g_MenuStatFrameRight = { addr = 0x801EC660, source = "Sprite run of the right end of the stat panel border, drawn by Menu_DrawStatPanel." }
@@ -386,12 +386,12 @@ g_MenuClutStripEntries = { addr = 0x801ECBEC, source = "Cell ids that Menu_DrawC
 g_MenuClutStripPalettes = { addr = 0x801ECC38, source = "Start of the run in g_MenuClutStripEntries for each of the four strip palettes." }
 g_MenuInventoryTitles = { addr = 0x801ECC64, source = "the inventory panel's category titles, ITEM, WEAPON, ARMOR, OPTION and VITAL, by ItemCategory" }
 g_MenuEquipTitles = { addr = 0x801ECCD0, source = "the equip list's category titles, ITEM, WEAPON, ARMOR, OPTION and VITAL, by ItemCategory" }
-g_MenuCampSubStep0Routines = { addr = 0x801ECCF8, source = "table Menu_CampSubStep0 dispatches by its mode, step or sub-step index" }
-g_MenuCampSubStep4Routines = { addr = 0x801ECD1C, source = "table Menu_CampSubStep4 dispatches by its mode, step or sub-step index" }
+g_MenuConfigOpenStepRoutines = { addr = 0x801ECCF8, source = "table Menu_ConfigOpen dispatches by its mode, step or sub-step index" }
+g_MenuConfigCloseStepRoutines = { addr = 0x801ECD1C, source = "table Menu_ConfigClose dispatches by its mode, step or sub-step index" }
 g_NameEntryControlsFrame = { addr = 0x801ED05C, source = "the sprite layout of the name entry control window's frame, drawn by func_801AF390" }
 s_CampMenuState = { addr = 0x801ED100, source = "State bytes of the start menu overlay, kept by func_801E4670, func_801E4744 and func_801E6388." }
-g_MenuCampStep1Routines = { addr = 0x801ED11C, source = "table Menu_CampStep1 dispatches by g_MenuCampStep" }
-g_MenuCampStep3Routines = { addr = 0x801ED148, source = "table Menu_CampStep3 dispatches by its mode, step or sub-step index" }
+g_MenuCampChoiceStepRoutines = { addr = 0x801ED11C, source = "table Menu_RunCampChoice dispatches by g_MenuCampStep" }
+g_MenuLoadGameStepRoutines = { addr = 0x801ED148, source = "table Menu_RunLoadGame dispatches by its mode, step or sub-step index" }
 g_NameEntryCommandLabels = { addr = 0x801ED1B8, source = "the name entry screen's four command labels, OK, Del, Next and Back, that its control window draws" }
 g_NameEntryGridDot = { addr = 0x801ED1D4, source = "the dot string the name entry control window repeats in its 5x3 grid beside the command labels" }
 s_PanelIconSelectors = { addr = 0x801ED1D8, source = "func_801E7210 reads the three selector bytes per panel slot from this table" }
@@ -405,18 +405,18 @@ g_MenuStartCampIconsStepRoutines = { addr = 0x801ED3C8, source = "the state hand
 g_MenuStartTitleStepRoutines = { addr = 0x801ED3D4, source = "the state handlers of panel mode 4, indexed by the panel task state" }
 g_MenuStartStatsStepRoutines = { addr = 0x801ED3E0, source = "the state handlers of panel mode 5, indexed by the panel task state" }
 g_MenuStartEquipmentStepRoutines = { addr = 0x801ED3FC, source = "the state handlers of panel mode 6, indexed by the panel task state" }
-g_MenuStartPanel7StepRoutines = { addr = 0x801ED408, source = "the state handlers of panel mode 7, indexed by the panel task state" }
-g_MenuStartPanel8StepRoutines = { addr = 0x801ED414, source = "the state handlers of panel mode 8, indexed by the panel task state" }
+g_MenuExperienceStepRoutines = { addr = 0x801ED408, source = "the state handlers of panel mode 7, indexed by the panel task state" }
+g_MenuExperienceNextStepRoutines = { addr = 0x801ED414, source = "the state handlers of panel mode 8, indexed by the panel task state" }
 g_MenuStartMessageStepRoutines = { addr = 0x801ED420, source = "the state handlers of panel mode 9, indexed by the panel task state" }
 g_MenuStartCursorFrames = { addr = 0x801ED42C, size = 0x10, source = "The width and height of the frame the cursor-frame panel draws, indexed by the panel's frame type" }
-g_MenuStartPanel11StepRoutines = { addr = 0x801ED43C, source = "the state handlers of panel mode 11, indexed by the panel task state" }
+g_MenuFormationPanelStepRoutines = { addr = 0x801ED43C, source = "the state handlers of panel mode 11, indexed by the panel task state" }
 g_MenuStartInventoryStepRoutines = { addr = 0x801ED448, source = "the state handlers of panel mode 12, indexed by the panel task state" }
 g_MenuStartCommandsStepRoutines = { addr = 0x801ED45C, source = "the state handlers of panel mode 13, indexed by the panel task state" }
 g_MenuStartEquipCompareStepRoutines = { addr = 0x801ED58C, source = "the state handlers of panel mode 16, indexed by the panel task state" }
 g_MenuStartAbilitiesStepRoutines = { addr = 0x801ED5A0, source = "the state handlers of panel mode 17, indexed by the panel task state" }
-g_MenuStartPanel18StepRoutines = { addr = 0x801ED5B4, source = "the state handlers of panel mode 18, indexed by the panel task state" }
-g_MenuStartPanel19StepRoutines = { addr = 0x801ED5C8, source = "the state handlers of panel mode 19, indexed by the panel task state" }
-g_MenuStartPanel20StepRoutines = { addr = 0x801ED5E4, source = "the state handlers of panel mode 20, indexed by the panel task state" }
+g_MenuEquipChoiceStepRoutines = { addr = 0x801ED5B4, source = "the state handlers of panel mode 18, indexed by the panel task state" }
+g_MenuPartyListStepRoutines = { addr = 0x801ED5C8, source = "the state handlers of panel mode 19, indexed by the panel task state" }
+g_MenuGeneStepRoutines = { addr = 0x801ED5E4, source = "the state handlers of panel mode 20, indexed by the panel task state" }
 s_PartyCharacterIds = { addr = 0x801ED610, source = "The three party character ids that func_801D177C and func_801D21F4 keep." }
 g_EquipPreview = { addr = 0x801ED63C, source = "Six equipment ids of the character being tried on: func_801D6FBC copies them here and replaces the slot being tried, func_801D6E6C commits them." }
 g_FormationCursorColumn = { addr = 0x801ED668, source = "formation cursor column: 0 is the member column, 1+ the formation cells (Menu_UpdateFormation)" }

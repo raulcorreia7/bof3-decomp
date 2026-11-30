@@ -20,13 +20,13 @@ loop:
     record = base + (u16)offset;
     opcode = record[0];
     if ((opcode & BYTE_MASK) == ACTOR_SCRIPT_MOTION_SET_ACTOR_MODE) {
-        if (record[1] == 7) {
+        if (record[1] == ACTOR_MODE_ATTACH) {
             offset += 5;
         } else {
             offset += 2;
         }
     } else if ((opcode - ACTOR_SCRIPT_FLOW_RUN_SCRIPT) < 2U) {
-        if (record[3] & 0x2) {
+        if (record[3] & ACTOR_SCRIPT_RUN_BEGIN) {
             offset += 5;
         } else {
             offset += 4;

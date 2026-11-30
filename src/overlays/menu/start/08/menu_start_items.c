@@ -19,12 +19,12 @@ MATCH void func_801D2D74(void) {
 }
 
 /* func_801D2DAC */
-MATCH void Menu_RunStartStep2(void) {
-    SYS_DISPATCH_BYTE(g_MenuStartStep2StepRoutines, g_MenuStep.sub_step);
+MATCH void Menu_RunItems(void) {
+    SYS_DISPATCH_BYTE(g_MenuItemsStepRoutines, g_MenuStep.sub_step);
 }
 
 /* func_801D2DE8 */
-MATCH void Menu_StartStep2Step0(void) {
+MATCH void Menu_ItemsOpen(void) {
     Menu_DrawClutStrip(g_WindowClut);
     func_801D4884();
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
@@ -34,7 +34,7 @@ MATCH void Menu_StartStep2Step0(void) {
 }
 
 /* func_801D2E48 */
-MATCH void Menu_StartStep2Step1(void) {
+MATCH void Menu_ItemsOpenWait(void) {
     u8* timer;
     u8  count;
 
@@ -49,7 +49,7 @@ MATCH void Menu_StartStep2Step1(void) {
 
 /* Runs the four-row choice menu. */
 /* func_801D2EAC */
-MATCH void Menu_StartStep2Step2(void) {
+MATCH void Menu_ItemsChooseCommand(void) {
     s32 pad;
     u8  cursor;
 
@@ -130,7 +130,7 @@ MATCH void Menu_StartStep2Step2(void) {
 }
 
 /* func_801D3174 */
-MATCH void Menu_StartStep2Step3(void) {
+MATCH void Menu_ItemsChooseItem(void) {
     EXTERN_PARTY_CURSOR_U8;
     u8* base;
     u8  mode;
@@ -292,7 +292,7 @@ MATCH void Menu_StartStep2Step3(void) {
 }
 
 /* func_801D3768 */
-MATCH void Menu_StartStep2Step4(void) {
+MATCH void Menu_ItemsClose(void) {
     u8* counter;
     u8  count;
     u8  value;
@@ -320,8 +320,8 @@ MATCH void Menu_StartStep2Step4(void) {
 }
 
 /* func_801D3848 */
-MATCH void Menu_StartStep2Step5(void) {
-    SYS_DISPATCH_BYTE(g_MenuStartStep2Step5Routines, g_MenuStep.state);
+MATCH void Menu_RunItemsSort(void) {
+    SYS_DISPATCH_BYTE(g_MenuItemsSortStepRoutines, g_MenuStep.state);
 }
 
 MATCH void func_801D3884(void) {
@@ -523,7 +523,7 @@ MATCH void func_801D3D00(void) {
 }
 
 /* func_801D40D8 */
-MATCH void Menu_StartStep2Step6(void) {
+MATCH void Menu_ItemsConfirmDiscard(void) {
     s32  sel;
     u16  pressed;
     u8*  step;
@@ -571,7 +571,7 @@ MATCH void Menu_StartStep2Step6(void) {
 }
 
 /* func_801D42F0 */
-MATCH void Menu_StartStep2Step7(void) {
+MATCH void Menu_ItemsChooseTarget(void) {
     EXTERN_PARTY_CURSOR_S8;
     u8* items;
     u8* counts;
@@ -634,11 +634,11 @@ MATCH void Menu_StartStep2Step7(void) {
 }
 
 /* func_801D455C */
-MATCH void Menu_StartStep2Step8(void) {
+MATCH void Menu_ItemsIdle(void) {
 }
 
 /* func_801D4564 */
-MATCH void Menu_StartStep2Step9(void) {
+MATCH void Menu_ItemsBrowseVital(void) {
     MenuChoicePanel* panel;
     u8*              state_counter;
     u8               cursor;
@@ -715,7 +715,7 @@ MATCH void Menu_StartStep2Step9(void) {
 }
 
 /* func_801D485C */
-MATCH void Menu_StartStep2Step10(void) {
+MATCH void Menu_ItemsWaitUse(void) {
     Menu_DrawClutStrip(g_WindowClut);
 }
 
@@ -777,13 +777,13 @@ MATCH void func_801D4884(void) {
 
 /* func_801D49F8 */
 MATCH void Menu_RunStartSortStep(s32 step_index) {
-    g_MenuStartSortStepRoutines[step_index & BYTE_MASK]();
+    g_MenuItemSortStepRoutines[step_index & BYTE_MASK]();
 }
 
 #include "overlays/menu/shared/Menu_SwapBytes.h"
 
 /* func_801D4A44 */
-MATCH void Menu_StartSortStep0(void) {
+MATCH void Menu_ItemSortPack(void) {
     u8* row;
     u8* pair;
     u8  i;
@@ -804,7 +804,7 @@ MATCH void Menu_StartSortStep0(void) {
 }
 
 /* func_801D4B44 */
-MATCH void Menu_StartSortStep1(void) {
+MATCH void Menu_ItemSortAllTargetsFirst(void) {
     s32 n;
     u8  j;
     u8  i;
@@ -814,7 +814,7 @@ MATCH void Menu_StartSortStep1(void) {
     u8  c0;
     u8  c1;
 
-    Menu_StartSortStep0();
+    Menu_ItemSortPack();
     i = 0;
     do {
         row    = g_InventoryIds[0];
@@ -843,7 +843,7 @@ MATCH void Menu_StartSortStep1(void) {
 }
 
 /* func_801D4C68 */
-MATCH void Menu_StartSortStep2(void) {
+MATCH void Menu_ItemSortSelectableFirst(void) {
     u8* a;
     u8* b;
     u8* c;
@@ -854,7 +854,7 @@ MATCH void Menu_StartSortStep2(void) {
     u8  x;
     u8  y;
 
-    Menu_StartSortStep0();
+    Menu_ItemSortPack();
     for (i = 0; (i & BYTE_MASK) < INV_SLOTS_PER_CATEGORY - 1; i++) {
         a = g_InventoryIds[0];
         c = a + 0x200;
@@ -886,7 +886,7 @@ MATCH void Menu_StartSortStep2(void) {
 }
 
 /* func_801D4D8C */
-MATCH void Menu_StartSortStep3(void) {
+MATCH void Menu_ItemSortWeaponsByPower(void) {
     s32 ring;
     s32 inner;
     s32 limit;
@@ -897,7 +897,7 @@ MATCH void Menu_StartSortStep3(void) {
     u8  left_id;
     u8  right_id;
 
-    Menu_StartSortStep0();
+    Menu_ItemSortPack();
     for (ring = 0; (u32)(ring & BYTE_MASK) < INV_SLOTS_PER_CATEGORY - 1; ring += 1) {
         left  = g_InventoryIds[1];
         out   = g_InventoryIds[1] + 0x200;
@@ -929,7 +929,7 @@ MATCH void Menu_StartSortStep3(void) {
 /* Armor id list; the quantity list g_InventoryCounts[2] (0x8014534C) sits 0x200 bytes on, and retail reaches it from this single base, so it stays an offset. */
 
 /* func_801D4EA4 */
-MATCH void Menu_StartSortStep4(void) {
+MATCH void Menu_ItemSortArmorsByPower(void) {
     u8* ids;
     u8* qtys;
     u8  i;
@@ -937,7 +937,7 @@ MATCH void Menu_StartSortStep4(void) {
     u8  cur;
     u8  nxt;
 
-    Menu_StartSortStep0();
+    Menu_ItemSortPack();
     for (i = 0; i < INV_SLOTS_PER_CATEGORY - 1; i++) {
         ids  = g_InventoryIds[2];
         qtys = ids + 0x200;
@@ -958,14 +958,14 @@ MATCH void Menu_StartSortStep4(void) {
 
 /* Bubble-sorts the group's id row by rank; the mirror row swaps in step. */
 /* func_801D4FCC */
-MATCH void Menu_StartSortStep5(void) {
+MATCH void Menu_ItemSortAccessoriesByIcon(void) {
     u8* ids;
     u8* mirror;
     u8  i;
     u8  j;
     u32 group;
 
-    Menu_StartSortStep0();
+    Menu_ItemSortPack();
     group = g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.group;
     for (i = 0; i < INV_SLOTS_PER_CATEGORY - 1; i++) {
         ids    = g_ItemCategoryIds[group];
@@ -983,7 +983,7 @@ MATCH void Menu_StartSortStep5(void) {
 
 /* Bubble-sorts the panel group's entries so items usable by the acting party member come first. */
 /* func_801D5114 */
-MATCH void Menu_StartSortStep6(void) {
+MATCH void Menu_ItemSortEquippableFirst(void) {
     EXTERN_PARTY_CURSOR_S8;
     u8  type;
     u8  mask;
@@ -992,7 +992,7 @@ MATCH void Menu_StartSortStep6(void) {
     u8* left;
     u8* right;
 
-    Menu_StartSortStep0();
+    Menu_ItemSortPack();
     type = D_80148504.group;
     mask = 1 << g_CharSlot[g_PartyFieldOrder[D_80148656]];
     for (i = 0; i < INV_SLOTS_PER_CATEGORY - 1; i++) {
@@ -1016,8 +1016,8 @@ MATCH void func_801D528C(void) {
 }
 
 /* func_801D52AC */
-MATCH void Menu_StartStep4(void) {
-    SYS_DISPATCH_BYTE(g_MenuStartStep4Routines, g_MenuStep.sub_step);
+MATCH void Menu_RunEquip(void) {
+    SYS_DISPATCH_BYTE(g_MenuEquipStepRoutines, g_MenuStep.sub_step);
 }
 
 MATCH void func_801D52E8(void) {
@@ -1750,6 +1750,6 @@ MATCH void func_801D71EC(void) {
 }
 
 /* func_801D7204 */
-MATCH void Menu_StartStep3(void) {
-    SYS_DISPATCH_BYTE(g_MenuStartStep3Routines, g_MenuStep.sub_step);
+MATCH void Menu_RunSkills(void) {
+    SYS_DISPATCH_BYTE(g_MenuSkillsStepRoutines, g_MenuStep.sub_step);
 }

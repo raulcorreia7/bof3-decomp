@@ -50,7 +50,7 @@ MATCH void Menu_ZennyPanel(void) {
 }
 
 /* func_801E2B14 */
-MATCH void Shop_ZennyStep1(void) {
+MATCH void Shop_ZennyPanelSlideOut(void) {
     MenuPanelTask* task_root;
     u16            next_val;
     s16            clamped;
@@ -103,7 +103,7 @@ MATCH void UI_PanelSlideRight_801E2CDC(void) {
 }
 
 /* func_801E2D1C */
-MATCH void Shop_EquipStatStep3(void) {
+MATCH void Shop_EquipStatPanelSlideUp(void) {
     MenuPanelTask* task_root;
     u16            next_val;
 
@@ -117,7 +117,7 @@ MATCH void Shop_EquipStatStep3(void) {
 }
 
 /* func_801E2D5C */
-MATCH void Shop_EquipStatStep4(void) {
+MATCH void Shop_EquipStatPanelSlideToMember(void) {
     MenuPanelTask* panel;
     u8*            bytes;
     u16            next;
@@ -416,8 +416,8 @@ MATCH void Shop_PanelMode10(void) {
 }
 
 /* func_801E3BA4 */
-MATCH void Shop_PanelMode11(void) {
-    g_ShopPanel11StepRoutines[g_UIPanelCurrent->state]();
+MATCH void Shop_AbilityStockPanel(void) {
+    g_ShopAbilityStockStepRoutines[g_UIPanelCurrent->state]();
     Shop_DrawAbilityStock(g_UIPanelCurrent);
 }
 
@@ -442,8 +442,8 @@ MATCH void UI_PanelSlideLeft(void) {
 }
 
 /* func_801E3CF8 */
-MATCH void Shop_PanelMode12(void) {
-    g_ShopPanel12StepRoutines[g_UIPanelCurrent->state]();
+MATCH void Shop_SkillListPanel(void) {
+    g_ShopSkillListStepRoutines[g_UIPanelCurrent->state]();
     Shop_DrawSkillList(g_UIPanelCurrent);
 }
 
@@ -559,8 +559,8 @@ MATCH void UI_PanelSlideLeft_801E42F8(void) {
 }
 
 /* func_801E4338 */
-MATCH void Shop_PanelMode16(void) {
-    g_ShopPanel16StepRoutines[g_UIPanelCurrent->state]();
+MATCH void Shop_CuePanel(void) {
+    g_ShopCueStepRoutines[g_UIPanelCurrent->state]();
     Menu_DrawCuePanel(g_UIPanelCurrent);
 }
 
@@ -600,8 +600,8 @@ MATCH void Shop_Panel17Step2(void) {
 }
 
 /* func_801E44E0 */
-MATCH void Shop_PanelMode18(void) {
-    g_ShopPanel18StepRoutines[g_UIPanelCurrent->state]();
+MATCH void Shop_SkillInkCountPanel(void) {
+    g_ShopSkillInkCountStepRoutines[g_UIPanelCurrent->state]();
     Shop_DrawSkillInkCount(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy);
 }
 

@@ -662,11 +662,11 @@ MATCH void func_801D8BA0(void) {
 
 /* func_801D8C8C */
 MATCH void Menu_RunStartSkillsListStep(void) {
-    SYS_DISPATCH_BYTE(g_MenuStartSkillsListStepRoutines, g_MenuStep.state);
+    SYS_DISPATCH_BYTE(g_MenuSkillsListStepRoutines, g_MenuStep.state);
 }
 
 /* func_801D8CC8 */
-MATCH void Menu_StartSkillsListStep0(void) {
+MATCH void Menu_SkillsListOpen(void) {
     u8* counter;
 
     Menu_DrawClutStrip(g_WindowClut);
@@ -683,7 +683,7 @@ MATCH void Menu_StartSkillsListStep0(void) {
 }
 
 /* func_801D8D64 */
-MATCH void Menu_StartSkillsListStep1(void) {
+MATCH void Menu_SkillsListSlideIn(void) {
     /* Pointer form: retail keeps one base register across the count load and the store, which a symbol access would re-materialize. */
     u8* timer = &D_80148654;
     u8  count;
@@ -709,7 +709,7 @@ MATCH void Menu_StartSkillsListStep1(void) {
 #define START_LIST_DESCRIPTION_ID 0x4183
 
 /* func_801D8DC8 */
-MATCH void Menu_StartSkillsListStep2(void) {
+MATCH void Menu_SkillsListChoose(void) {
     MenuPanelTask* panel;
     s32            buttons;
     u8             old;
@@ -780,7 +780,7 @@ MATCH void Menu_StartSkillsListStep2(void) {
 }
 
 /* func_801D902C */
-MATCH void Menu_StartSkillsListStep3(void) {
+MATCH void Menu_SkillsListSlideOut(void) {
     u8* timer;
 
     Menu_DrawClutStrip(g_WindowClut);
@@ -794,7 +794,7 @@ MATCH void Menu_StartSkillsListStep3(void) {
 }
 
 /* func_801D90A8 */
-MATCH void Menu_StartSkillsListStep4(void) {
+MATCH void Menu_SkillsListClose(void) {
     /* Pointer form: retail keeps one base register across the count load and the store, which a symbol access would re-materialize. */
     u8* timer = &D_80148654;
     u8  count;

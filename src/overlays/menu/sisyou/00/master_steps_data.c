@@ -104,30 +104,30 @@ s16 g_MenuMasterMessageIds[MASTER_MENU_MESSAGE_ID_COUNT] = {
 
 /* Step and sub-step handlers. */
 Callback g_MasterMenuStepRoutines[MASTER_MENU_STEP_COUNT] = {
-    Master_MenuStep0, Master_RunMenuSub, Master_RunStep2, Master_RunStep3, Master_RunStep4, Master_RunStep5, Menu_ApplyMasterMode,
+    Master_Start, Master_RunGreeting, Master_RunOffer, Master_RunEnroll, Master_RunQuit, Master_RunLesson, Menu_ApplyMasterMode,
 };
 
-Callback g_MasterMenuSubStepRoutines[MASTER_MENU_SUBSTEP_COUNT] = {
-    Master_MenuSubStep0,
-    Master_MenuSubStep1,
+Callback g_MasterGreetingStepRoutines[MASTER_MENU_SUBSTEP_COUNT] = {
+    Master_GreetingStart,
+    Master_GreetingEnd,
 };
 
-Callback g_MenuMasterStep2StepRoutines[SISYOU_SUB2_HANDLER_COUNT] = {
-    Master_StartOffer, Master_Step2Step1, Master_Step2Step2, Master_Step2Step3, Master_Step2Step4, Master_StartFarewell,
+Callback g_MasterOfferStepRoutines[SISYOU_SUB2_HANDLER_COUNT] = {
+    Master_StartOffer, Master_WaitOfferReply, Master_TestAllEnrolled, Master_WaitAllEnrolledReply, Master_TestPupils, Master_StartFarewell,
 };
 
-Callback g_MenuMasterStep3StepRoutines[SISYOU_SUB3_HANDLER_COUNT] = {
-    Master_Step3Step0, Master_Step3Step1, Master_Step3Step2, Master_Step3Step3, func_801D12FC, Master_Step3Step5, Master_Step3Step6, Master_Step3Step7, Master_Step3Step8,
+Callback g_MasterEnrollStepRoutines[SISYOU_SUB3_HANDLER_COUNT] = {
+    Master_PartyListOpen, Master_PartyListSlideIn, Master_PickApprentice, Master_ConfirmEnroll, func_801D12FC, Master_Enroll, Master_WaitEnrollReply, Master_NextEnroll, Master_WaitEnrollMessage,
 };
 
-Callback g_MenuMasterStep4StepRoutines[SISYOU_SUB4_HANDLER_COUNT] = {
-    Master_Step3Step0, Master_Step3Step1, Master_PickQuitter, Master_Step4Step3, func_801D12FC, Master_Step4Step5, Master_Step4Step6, Master_Step4Step7, Master_Step4Step8,
+Callback g_MasterQuitStepRoutines[SISYOU_SUB4_HANDLER_COUNT] = {
+    Master_PartyListOpen, Master_PartyListSlideIn, Master_PickQuitter, Master_ConfirmQuit, func_801D12FC, Master_Quit, Master_WaitQuitReply, Master_NextQuit, Master_WaitQuitMessage,
 };
 
-Callback g_MenuMasterStep5StepRoutines[SISYOU_SUB5_HANDLER_COUNT] = {
-    Master_Step5Step0,
-    Master_Step5Step1,
-    Master_Step5Step2,
+Callback g_MasterLessonStepRoutines[SISYOU_SUB5_HANDLER_COUNT] = {
+    Master_LessonStart,
+    Master_LessonGrant,
+    Master_LessonNext,
 };
 
 u8 g_MenuMasterActorModes[MASTER_ACTOR_MODE_COUNT] = {

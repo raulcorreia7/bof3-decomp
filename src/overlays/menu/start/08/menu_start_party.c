@@ -116,7 +116,7 @@ MATCH void Menu_RunFormation(void) {
 }
 
 /* func_801D9B2C */
-MATCH void Menu_FormationStep0(void) {
+MATCH void Menu_FormationOpen(void) {
     u8* timer;
     u8  i;
 
@@ -285,7 +285,7 @@ MATCH void Menu_UpdateFormation(void) {
 }
 
 /* func_801DA27C */
-MATCH void Menu_FormationStep2(void) {
+MATCH void Menu_FormationClose(void) {
     u8* timer;
     u8  i;
 
@@ -784,8 +784,8 @@ MATCH void Menu_DoNothing_801DB5A4(void) {
 }
 
 /* func_801DB5AC */
-MATCH void Menu_StartStep7(void) {
-    SYS_DISPATCH_BYTE(g_MenuStartStep7Routines, g_MenuStep.sub_step);
+MATCH void Menu_RunConfig(void) {
+    SYS_DISPATCH_BYTE(g_MenuConfigScreenStepRoutines, g_MenuStep.sub_step);
 }
 
 MATCH void func_801DB5E8(void) {
@@ -804,7 +804,7 @@ MATCH void func_801DB5E8(void) {
 }
 
 MATCH void func_801DB65C(void) {
-    Menu_RunCampSubStep();
+    Menu_RunConfigStep();
 }
 
 MATCH void func_801DB67C(void) {

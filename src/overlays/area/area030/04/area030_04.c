@@ -369,7 +369,7 @@ MATCH void Fishing_DrawIcon(s16 sprite_x, s16 sprite_y, u8 icon_index) {
 
     primitive = (SPRT_8*)g_GfxPrimCursor;
     SetSprt8(primitive);
-    setRGB0(primitive, 128, 128, 128);
+    setRGB0(primitive, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
     primitive->clut = getClut(0, 489);
     setXY0(primitive, sprite_x, sprite_y);
     setUV0(primitive, 184, 72);
@@ -937,7 +937,7 @@ MATCH void Fishing_DrawFishArrow(s16 x, s16 y, s8 flip, u8 ot_index) {
     primitive->clut  = getClut(0, 489);
     setXY0(primitive, (x - 8), y);
     primitive->x1 = (x + 8);
-    setRGB0(primitive, 128, 128, 128);
+    setRGB0(primitive, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
     primitive->y1 = y;
     primitive->x2 = primitive->x0;
     primitive->x3 = primitive->x1;
@@ -1042,7 +1042,7 @@ MATCH void Fishing_ReelGaugeUpdate(void) {
     prim->x1 = 185;
     prim->y0 = 201;
     prim->y1 = 213;
-    setRGB0(prim, 128, 128, 128);
+    setRGB0(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(LINE_F2));
 
     size     = g_FishingRodRow->reel_cursor_size;
@@ -3068,7 +3068,7 @@ MATCH void Fishing_DrawWindowFill(s16 x, s16 y, u8 height, u8 style) {
     prim->v1   = prim->v0;
     prim->v2   = prim->v0 + D_801E218C[style].v_span;
     prim->v3   = prim->v2;
-    setRGB0(prim, 128, 128, 128);
+    setRGB0(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
 }
 
@@ -6986,7 +6986,7 @@ MATCH SPRT* Fishing_DrawSprite(s32 icon_index, s32 layer, s16 sprite_x, s16 spri
 
     sprite = (SPRT*)g_GfxPrimCursor;
     SetSprt(sprite);
-    setRGB0(sprite, 128, 128, 128);
+    setRGB0(sprite, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
     setXY0(sprite, sprite_x, sprite_y);
     sprite->clut = getClut(D_801E2424[icon_index & BYTE_MASK].clut_x, D_801E2424[icon_index & BYTE_MASK].clut_y);
     setWH(sprite, D_801E2424[icon_index & BYTE_MASK].width, D_801E2424[icon_index & BYTE_MASK].height);

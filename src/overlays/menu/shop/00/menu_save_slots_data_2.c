@@ -31,7 +31,8 @@ const char* D_801E5434[10] = {
 };
 
 Callback g_InoculationStepRoutines[INOCULATION_STEP_COUNT] = {
-    Menu_InoculationStep0, Menu_InoculationStep1, Menu_InoculationStep2, Menu_InoculationStep3, Menu_InoculationStep4, Menu_InoculationStep5, Menu_InoculationStep6, Menu_InoculationStep7,
+    Menu_InoculationSlideIn,  Menu_InoculationChooseMember, Menu_InoculationChooseType,  Menu_InoculationConfirm,
+    Menu_InoculationSlideOut, Menu_InoculationDoneMessage,  Menu_InoculationQuitMessage, Menu_InoculationRefuseMessage,
 };
 
 u8 D_801E547C[0x90] = {
