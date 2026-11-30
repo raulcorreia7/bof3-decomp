@@ -1,6 +1,6 @@
 /* Draws one save slot: the window, the party icons, the name, the level, the play time and the experience line; a NULL slot draws only the window. */
 /* func_801D8208 (bate), func_801D91B0 (shisu) */
-MATCH void SAVE_DrawSlotRow(u8 index, s32 left, s32 top, SaveSlotRow* slot) {
+MATCH static void SAVE_DrawSlotRow(u8 index, s32 left, s32 top, SaveSlotRow* slot) {
     s16 x;
     s16 y;
     s16 label_x;

@@ -337,7 +337,7 @@ MATCH void Master_LessonStart(void) {
     g_MenuMasterSubStep++;
 }
 
-MATCH void func_801D39CC(u32 entry) {
+MATCH static void func_801D39CC(u32 entry) {
     s32 i;
     u8* name;
 

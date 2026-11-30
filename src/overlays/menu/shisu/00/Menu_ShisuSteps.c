@@ -1,12 +1,19 @@
 #include "shisu_00.h"
 
+static void Shisu_CountIngredients(void);
+static s32  func_801D1E60(void);
+static void func_801D27BC(void);
+static void func_801D1D1C(void);
+static void func_801D1E34(void);
+static u8   func_801D1EE8(void);
+
 /* The shisu overlay entry: the shared menu step byte selects the handler. */
 /* func_801D0D80 */
 MATCH void Menu_RunShisuStep(void) {
     SYS_DISPATCH_BYTE(g_ShisuStepHandlers, g_MenuStep.step);
 }
 
-MATCH void func_801D0DBC(void) {
+MATCH static void func_801D0DBC(void) {
     Shisu_CountIngredients();
     g_ShisuIngredients.command      = 0;
     g_ShisuIngredients.cursor       = 0;
@@ -32,7 +39,7 @@ MATCH void Menu_RunShisuStep1(void) {
     SYS_DISPATCH_BYTE(g_ShisuStep1StepHandlers, g_MenuStep.sub_step);
 }
 
-MATCH void func_801D0E88(void) {
+MATCH static void func_801D0E88(void) {
     u8* counter;
 
     UI_ModeSet(UI_MODE_FAST_FADE_IN);
@@ -41,7 +48,7 @@ MATCH void func_801D0E88(void) {
     *counter += 1;
 }
 
-MATCH void func_801D0EC4(void) {
+MATCH static void func_801D0EC4(void) {
     Menu_DrawClutStrip(g_WindowClut);
     if (g_SysThreads[2].state == 0) {
         u8* step = &g_MenuStep.step;
@@ -57,7 +64,7 @@ MATCH void Menu_RunShisuStep3(void) {
     SYS_DISPATCH_BYTE(g_ShisuStep3StepHandlers, g_MenuStep.sub_step);
 }
 
-MATCH void func_801D0F60(void) {
+MATCH static void func_801D0F60(void) {
     Menu_DrawClutStrip(g_WindowClut);
     UI_ModeSet(UI_MODE_FAST_FADE_OUT);
     func_801D1E34();
@@ -68,7 +75,7 @@ MATCH void func_801D0F60(void) {
     }
 }
 
-MATCH void func_801D0FAC(void) {
+MATCH static void func_801D0FAC(void) {
     if (g_SysThreads[2].state == 0) {
         u8* step = &g_MenuStep.step;
 
@@ -82,7 +89,7 @@ MATCH void func_801D0FAC(void) {
     Menu_DrawClutStrip(g_WindowClut);
 }
 
-MATCH void func_801D1018(void) {
+MATCH static void func_801D1018(void) {
     if (g_ShisuIngredients.rounds != 0) {
         Item_Remove(ITEM_CATEGORY_ITEM, ITEM_MACKEREL, g_ShisuIngredients.used[0], 0);
         Item_Remove(ITEM_CATEGORY_ITEM, ITEM_SHALY_SEED, g_ShisuIngredients.used[1], 0);
@@ -120,13 +127,13 @@ MATCH void func_801D1018(void) {
 }
 
 /* func_801D11A4 */
-MATCH void Menu_RunShisuStep2(void) {
+MATCH static void Menu_RunShisuStep2(void) {
     Menu_DrawClutStrip(g_WindowClut);
     g_ShisuStep2StepHandlers[g_MenuStep.sub_step]();
 }
 
 /* Reads the command row input: left and right flip mix or leave, up and down open the ingredient list. */
-MATCH void func_801D11F4(void) {
+MATCH static void func_801D11F4(void) {
     u16* input;
     u8*  step;
     u8   cur;
@@ -189,7 +196,7 @@ MATCH void func_801D11F4(void) {
     Shisu_RunTopping();
 }
 
-MATCH void func_801D14C0(void) {
+MATCH static void func_801D14C0(void) {
     volatile u16* input;
     s32           buttons;
     u8            cursor;
@@ -302,7 +309,7 @@ MATCH void func_801D14C0(void) {
 }
 
 /* func_801D1898 */
-MATCH void Menu_RunShisuStep2Sub2(void) {
+MATCH static void Menu_RunShisuStep2Sub2(void) {
     Callback handler;
 
     handler = g_ShisuStep2Sub2StepHandlers[g_MenuStep.state];
@@ -312,7 +319,7 @@ MATCH void Menu_RunShisuStep2Sub2(void) {
 }
 
 /* func_801D18E4 */
-MATCH void Menu_SetState(void) {
+MATCH static void Menu_SetState(void) {
     u8* count;
     u8  value;
 
@@ -323,7 +330,7 @@ MATCH void Menu_SetState(void) {
     *count                 = value + 1;
 }
 
-MATCH void func_801D1910(void) {
+MATCH static void func_801D1910(void) {
     if ((D_801DA0C6 != 0) && (D_801DA04E != 0)) {
         D_801DA0C0.header.mode = 3;
         D_801DA048.header.mode = 3;
@@ -336,7 +343,7 @@ MATCH void func_801D1910(void) {
 }
 
 /* Copies the equipped item's status values onto the equip list's title row. */
-MATCH void func_801D1964(void) {
+MATCH static void func_801D1964(void) {
     if ((D_801DA0C6 != 0) && (D_801DA04E != 0)) {
         D_801DA0C0.header.mode = 4;
         D_801DA048.header.mode = 4;
@@ -352,7 +359,7 @@ MATCH void func_801D1964(void) {
 }
 
 /* Fades the six tint channels up to the fade level. */
-MATCH void func_801D1A20(void) {
+MATCH static void func_801D1A20(void) {
     u8  base2;
     u8  base1;
     u8  base0;
@@ -395,7 +402,7 @@ MATCH void func_801D1A20(void) {
 }
 
 /* Fades the topping and base tints down to their own colours, 8 levels a frame, then opens the next round. */
-MATCH void func_801D1B58(void) {
+MATCH static void func_801D1B58(void) {
     u8* fade;
     u8  level;
 
@@ -424,7 +431,7 @@ MATCH void func_801D1B58(void) {
 }
 
 /* func_801D1CA4 */
-MATCH void Shisu_CountIngredients(void) {
+MATCH static void Shisu_CountIngredients(void) {
     g_ShisuIngredients.held[0] = Item_Count(ITEM_CATEGORY_ITEM, ITEM_MACKEREL, 0);
     g_ShisuIngredients.held[1] = Item_Count(ITEM_CATEGORY_ITEM, ITEM_SHALY_SEED, 0);
     g_ShisuIngredients.held[2] = Item_Count(ITEM_CATEGORY_ITEM, ITEM_VINEGAR, 0);
@@ -432,7 +439,7 @@ MATCH void Shisu_CountIngredients(void) {
 }
 
 /* Places the four shisu panels and points the ingredient list at the item counts. */
-MATCH void func_801D1D1C(void) {
+MATCH static void func_801D1D1C(void) {
     g_UIPanelTasks[0].active               = 0;
     g_UIPanelTasks[0].panel                = 1;
     g_UIPanelTasks[0].mode                 = 0;
@@ -463,14 +470,14 @@ MATCH void func_801D1D1C(void) {
     g_UIPanelTasks[3].item_table           = (s32)&g_ShisuIngredients;
 }
 
-MATCH void func_801D1E34(void) {
+MATCH static void func_801D1E34(void) {
     FIELD(u8, g_UIPanelTasks, 0x0) = 0;
     g_UIPanelTasks[1].state        = 1;
     g_UIPanelTasks[2].state        = 1;
     g_UIPanelTasks[3].state        = 1;
 }
 
-MATCH s32 func_801D1E60(void) {
+MATCH static s32 func_801D1E60(void) {
     u32 value = D_80144FF9;
 
     if (value < 0x26) {
@@ -498,7 +505,7 @@ MATCH s32 func_801D1E60(void) {
 }
 
 /* Scores the mix: four ratios clamped at 0, then their weighted total in D_801DA044. */
-MATCH u8 func_801D1EE8(void) {
+MATCH static u8 func_801D1EE8(void) {
     s32  denominator;
     s32  numerator;
     s32* score;
@@ -670,7 +677,7 @@ INCLUDE_ASM(func_801D2308);
 #endif
 
 /* Sets the base and topping models at the scroll target, full size, unturned and neutral-tinted. */
-MATCH void func_801D27BC(void) {
+MATCH static void func_801D27BC(void) {
     s32*  scroll_x;
     s32*  scroll_y;
     s32** record_cell;

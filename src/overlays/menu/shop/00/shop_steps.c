@@ -1,6 +1,10 @@
 /* The shop screen steps: buying, selling, price percent and equipping a bought item. */
 #include "shop_00.h"
 
+static void func_801D3710(void);
+static void func_801D3560(u16* result_code);
+static void Shop_Equip(u8 character_id, u8 slot, u8 item_id);
+
 /* Step table dispatched by the shop state counter. */
 
 MATCH void Menu_DispatchScreen(void) {
@@ -980,7 +984,7 @@ MATCH void Shop_SellOnlyClose(void) {
 
 /* Stock list (stride 0x140 per entry) and item-name table (stride 0xA4). */
 
-MATCH void func_801D3560(u16* result_code) {
+MATCH static void func_801D3560(u16* result_code) {
     u8         i;
     u8         item;
     Character* entry;
@@ -1032,7 +1036,7 @@ MATCH u32 Shop_GetSellPrice(ItemCategory category, s32 item_id, s32 antique_shop
 
 /* File-local declarations: shop panel configuration bytes and halfwords. */
 
-MATCH void func_801D3710(void) {
+MATCH static void func_801D3710(void) {
     u8* panel;
     s32 offset;
 
@@ -1080,7 +1084,7 @@ MATCH void func_801D3710(void) {
     character->equip.equip_slot = item_id
 
 /* func_801D3828 */
-MATCH void Shop_Equip(u8 character_id, u8 slot, u8 item_id) {
+MATCH static void Shop_Equip(u8 character_id, u8 slot, u8 item_id) {
     Character* character;
 
     character = &g_Characters[character_id];

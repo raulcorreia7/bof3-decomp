@@ -520,10 +520,6 @@ bool        func_801B6470();
 void        Menu_StartInit(void);
 /* func_801D1B24 */
 void        Menu_RunStartMain(void);
-/* func_801D1FDC */
-extern void Menu_StartOpenCharacterPanels(void);
-s32         func_801D2190(void);
-void        func_801D21F4(void);
 /* func_801D2410 */
 void        Menu_RunStats(void);
 /* func_801D244C */
@@ -536,8 +532,6 @@ void        Menu_StatsChooseMember(void);
 void        Menu_StatsShowMember(void);
 /* func_801D28C8 */
 void        Menu_StatsClose(void);
-/* func_801D2AC8 */
-extern void Menu_StartOpenEquipmentPanel(void);
 /* func_801D2DAC */
 void        Menu_RunItems(void);
 /* func_801D2DE8 */
@@ -562,7 +556,6 @@ void        Menu_ItemsIdle(void);
 void        Menu_ItemsBrowseVital(void);
 /* func_801D485C */
 void        Menu_ItemsWaitUse(void);
-extern void Menu_SwapBytes(u8* first, u8* second);
 /* Menu_ItemSortPack */
 void        Menu_ItemSortPack(void);
 /* Menu_ItemSortAllTargetsFirst */
@@ -577,17 +570,8 @@ void        Menu_ItemSortArmorsByPower(void);
 void        Menu_ItemSortAccessoriesByIcon(void);
 /* Menu_ItemSortEquippableFirst */
 void        Menu_ItemSortEquippableFirst(void);
-extern void func_801D528C(void);
 /* func_801D52AC */
 void        Menu_RunEquip(void);
-/* func_801D6AC4 */
-void        Menu_PreviewLightestEquipment(u8 character);
-/* func_801D6E6C */
-void        Menu_EquipApplyPreview(void);
-/* func_801D6FBC */
-void        Menu_EquipLoadPreview(void);
-/* func_801D70EC */
-bool        Menu_EquipClearSelectedSlot(void);
 /* func_801D7204 */
 void        Menu_RunSkills(void);
 /* Menu_SkillsListOpen */
@@ -601,9 +585,6 @@ void        Menu_SkillsListSlideOut(void);
 /* Menu_SkillsListClose */
 void        Menu_SkillsListClose(void);
 void        func_801D9110(void);
-extern void Menu_SwapBytes_801D933C(u8* first, u8* second);
-/* func_801D9350 */
-extern void Menu_PackSkills(void);
 /* func_801D970C */
 void        Menu_RunPartyScreen(void);
 /* func_801D9748 */
@@ -624,8 +605,6 @@ void        Menu_RunPartyChange(void);
 void        Menu_ClosePartyScreen(void);
 /* func_801DAA68 */
 void        Menu_OpenFormationScreen(void);
-void        Menu_SwapBytes_801DAC08(u8* first, u8* second);
-extern void func_801DB510(void);
 /* func_801DB550 */
 void        Menu_StartStep8(void);
 /* func_801DB5AC */
@@ -661,7 +640,6 @@ void        Menu_ConfigClose(void);
 extern void func_801E2668(s32 icon_type, s32 icon_x, s32 icon_y);
 /* Menu_DrawConfigWindow */
 extern void Menu_DrawConfigWindow(s32 x, s32 y);
-void        Menu_DrawConfigRow(s32 x, s32 y, s32 option_index, s32 select_step);
 u8*         Menu_DrawGlyphAt(s16 x, s16 y, u8 color, u8* cursor, u8 glyph_left, u8 glyph_right);
 /* func_801E3EC4 */
 void        Menu_CampInit(void);
@@ -693,44 +671,8 @@ void        Menu_NameEntryPick(void);
 void        Menu_NameEntryEnd(void);
 /* func_801E4ED4 */
 void        Menu_RunLoadGame(void);
-/* func_801E4F10 */
-void        Menu_LoadGameFadeIn(void);
-/* func_801E4F50 */
-void        Menu_LoadGameHeaderIn(void);
-/* func_801E4FFC */
-void        Menu_LoadGameShowChecking(void);
-/* func_801E5078 */
-void        Menu_LoadGameScanCards(void);
-/* func_801E524C */
-void        Menu_LoadGameCardPanelIn(void);
-/* func_801E5320 */
-void        Menu_LoadGameChooseCard(void);
-/* func_801E54A4 */
-void        Menu_LoadGameReadDirectory(void);
-/* func_801E55B8 */
-void        Menu_LoadGameCardPanelOut(void);
-/* func_801E5674 */
-void        Menu_LoadGameSlotsIn(void);
-/* func_801E5738 */
-void        Menu_LoadGameChooseSlot(void);
-void        SAVE_RunLoadVerify(void);
-/* func_801E5BCC */
-void        Menu_LoadGameSlotsOut(void);
-/* func_801E5C68 */
-void        Menu_LoadGameReportStatus(void);
-/* func_801E5E30 */
-void        Menu_LoadGameShowMessage(void);
-/* func_801E5F34 */
-void        Menu_LoadGameFadeOut(void);
-void        SAVE_RunLoadRestore(void);
 void        Menu_ExitCamp(void);
 /* Menu_DrawCampMember */
-extern void Menu_DrawCampMember(s32 overlay_x, s32 overlay_y);
-extern void Menu_DrawNameEntryGrid(u8 page, s16 grid_x, s32 grid_y);
-/* func_801E6784 */
-extern s32  Menu_DrawNameEntryControls(u8 page, s32 x, s32 y);
-/* func_801E715C */
-extern u8   Menu_RollSum(s32 range_low, s32 range_high, s32 draw_count);
 extern void func_801E7210(u32 panel_index);
 /* func_801E7D20 */
 s32         Menu_Ability_Use(s32 character_index, s32 target_index, s32 ability_id, s32 use_battle_record);
@@ -740,8 +682,6 @@ s32         Menu_Item_Use(u8 save_slot, u8 item_id, u8 record_value);
 void        Menu_PanelIdle(void);
 /* func_801E8D60 */
 void        Menu_CharacterPanel(void);
-/* func_801E8DB4 */
-extern void Menu_DrawCharacterPanel(MenuPanelTask* task);
 /* func_801E8EA8 */
 void        UI_PanelSlideRight_801E8EA8(void);
 /* func_801E8EE8 */
@@ -883,7 +823,6 @@ void        Menu_PartyListPanel(void);
 void        UI_PanelSlideOutOption_801EA994(void);
 /* func_801EA9D4 */
 void        UI_PanelSlideLeft_801EA9D4(void);
-extern void func_801EAA14(MenuPanelTask* task);
 /* func_801EAEC4 */
 void        Menu_GenePanel(void);
 /* func_801EAF98 */
@@ -951,34 +890,19 @@ extern char            D_801D0F18[];
 extern char            D_801D0F1C[];
 extern char            D_801D0F24[];
 void                   Party_InitDefaults(void);
-/* func_801D29A4 */
-void                   Menu_StartOpenStatsPanels(void);
 /* func_801D2C7C */
 extern void            Menu_StartCardsHighlight(void);
 void                   func_801D2D74(void);
-void                   func_801D4884(void);
-void                   func_801D667C(void);
-void                   Menu_PreviewStrongestEquipment(u8 character);
-void                   func_801D71EC(void);
-void                   func_801D9664(void);
-void                   func_801D96D4(void);
 void                   Menu_DrawPlayTimeWindow(u16 panel_x, u16 panel_y);
-/* func_801DAE14 */
-void                   Menu_OpenPartyChange(u16 buttons);
 void                   Menu_DrawPanelIcon(u16 icon_x, u16 icon_y, s32 icon_u, s32 icon_v, u16 icon_clut, u8 icon_shade);
 void                   Menu_DrawEquipCompareWindow(u8 index, s32 x, s32 y, u8* patch, u8 hide_changes, MenuPanelTask* task);
-/* func_801E30FC */
-extern void            Menu_DrawButtonCaption(u16 caption_x, u16 caption_y, s32 flags);
 void                   func_801E6D88(s32 prompt_x);
-void                   func_801E6E18(s16 x, s16 y, s32 row, s32 shade, u8 blend);
 /* func_801E7000 */
 void                   Menu_DrawNameEntryScreen(void);
 /* Menu_ScanSaveCards */
 extern s32             Menu_ScanSaveCards(void);
 /* Menu_ClearSaveSlots */
 extern void            Menu_ClearSaveSlots(void);
-/* func_801E9350 */
-void                   Menu_DrawCampIcons(void);
 /* func_801EAF18 */
 void                   UI_PanelSlideOutOption_801EAF18(void);
 /* func_801EAF58 */
@@ -1032,7 +956,6 @@ extern s8              g_FormationPickRow;
 extern u8              D_801ED69C;
 extern u8              D_801ED7FC;
 extern u8              D_801ED878[];
-void                   func_801EA1F0(MenuPanelTask* task);
 
 static inline Character* Menu_PickPartyRecord(s32 character_index, s32 record_index) {
     if ((record_index & BYTE_MASK) == 0) {
@@ -1047,25 +970,13 @@ void Menu_DrawCharacterPortrait(u16 sprite_x, u16 sprite_y, u8 atlas_index, u8 s
 /* func_801AF930 */
 void UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u8 cost, u8 flags);
 
-/* Menu_RunStartSortStep */
-void Menu_RunStartSortStep(s32 step_index);
-
-void func_801D9304(s32 step_index);
 /* No prototype: the retail callers pass a byte the callee ignores. */
-/* func_801DAC1C */
-void Menu_OpenFormation();
 void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
-/* func_801DB04C */
-u8   Menu_SwapPartyMembers(void);
-/* Menu_DrawConfigLabels */
-void Menu_DrawConfigLabels(u16 x, s32 y, s32 group, s32 selected, s32 mode);
 /* func_801E2D84 */
 void Menu_DrawButtonConfigWindow(s16 x, s32 y);
 /* func_801E2E90 */
 void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index);
 
-/* func_801E3E34 */
-void Menu_SetGlyphPage(u16 line_index);
 void Menu_DrawPortrait(s32 sprite_x, s32 sprite_y, s32 atlas_index, s32 shade_mode);
 void Menu_DrawIcon(u16 sprite_x, u16 sprite_y, u8 icon_column, u8 shade_mode);
 

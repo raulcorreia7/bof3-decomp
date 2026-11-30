@@ -1,7 +1,7 @@
 /* The shisu base and topping steps and the panel tasks of the shisu menu. */
 #include "shisu_00.h"
 
-MATCH void func_801D2ADC(void) {
+MATCH static void func_801D2ADC(void) {
     u8  saved[3];
     s8  shade;
     u8* green;
@@ -42,11 +42,11 @@ MATCH void Shisu_RunBase(void) {
 }
 
 /* func_801D2C48 */
-MATCH void Menu_DoNothing(void) {
+MATCH static void Menu_DoNothing(void) {
 }
 
 /* func_801D2C50 */
-MATCH void Shisu_TurnBaseRight(void) {
+MATCH static void Shisu_TurnBaseRight(void) {
     s32* value;
 
     value = &g_ShisuBaseAngle;
@@ -54,7 +54,7 @@ MATCH void Shisu_TurnBaseRight(void) {
     func_801D2978();
 }
 
-MATCH void func_801D2C84(void) {
+MATCH static void func_801D2C84(void) {
     s32* value = &g_ShisuBaseAngle;
 
     if ((*value & 0xFFF) != 0) {
@@ -67,7 +67,7 @@ MATCH void func_801D2C84(void) {
 }
 
 /* func_801D2CE4 */
-MATCH void Shisu_DropBase(void) {
+MATCH static void Shisu_DropBase(void) {
     s32* p;
     s32  h;
 
@@ -83,7 +83,7 @@ MATCH void Shisu_DropBase(void) {
     func_801D2978();
 }
 
-MATCH void func_801D2D88(void) {
+MATCH static void func_801D2D88(void) {
     func_801D2978();
 }
 
@@ -93,11 +93,11 @@ MATCH void Shisu_RunTopping(void) {
 }
 
 /* func_801D2DE4 */
-MATCH void Menu_DoNothing_801D2DE4(void) {
+MATCH static void Menu_DoNothing_801D2DE4(void) {
 }
 
 /* func_801D2DEC */
-MATCH void Shisu_TurnToppingLeft(void) {
+MATCH static void Shisu_TurnToppingLeft(void) {
     s32* value;
 
     value = &g_ShisuToppingAngle;
@@ -105,7 +105,7 @@ MATCH void Shisu_TurnToppingLeft(void) {
     func_801D2ADC();
 }
 
-MATCH void func_801D2E20(void) {
+MATCH static void func_801D2E20(void) {
     s32* value = &g_ShisuToppingAngle;
 
     if ((*value & 0xFFF) != 0) {
@@ -117,7 +117,7 @@ MATCH void func_801D2E20(void) {
     func_801D2ADC();
 }
 
-MATCH void func_801D2E80(void) {
+MATCH static void func_801D2E80(void) {
     s32* follow;
     s32  target;
     s32  delta;
@@ -135,12 +135,12 @@ MATCH void func_801D2E80(void) {
     func_801D2ADC();
 }
 
-MATCH void func_801D2F48(void) {
+MATCH static void func_801D2F48(void) {
     func_801D2ADC();
 }
 
 /* func_801D2F68 */
-MATCH void Shisu_TurnToppingRight(void) {
+MATCH static void Shisu_TurnToppingRight(void) {
     s32* value;
 
     value = &g_ShisuToppingAngle;
@@ -154,7 +154,7 @@ MATCH void Menu_RunShisuTask(void) {
 }
 
 /* func_801D2FE0 */
-MATCH void Menu_DoNothing_801D2FE0(void) {
+MATCH static void Menu_DoNothing_801D2FE0(void) {
 }
 
 MATCH void UI_CursorDrawPanel(void) {
@@ -162,7 +162,7 @@ MATCH void UI_CursorDrawPanel(void) {
 }
 
 /* func_801D3018 */
-MATCH void Menu_RunShisuTask1(void) {
+MATCH static void Menu_RunShisuTask1(void) {
     s16 id;
 
     g_ShisuTask1StepHandlers[g_UIPanelCurrent->state]();
@@ -174,12 +174,12 @@ MATCH void Menu_RunShisuTask1(void) {
 }
 
 /* func_801D30E4 */
-MATCH void UI_PanelSlideOutTask_801D30E4(void) {
+MATCH static void UI_PanelSlideOutTask_801D30E4(void) {
     Menu_SlidePanelUp();
 }
 
 /* func_801D3124 */
-MATCH void UI_PanelSlideInTaskTop_801D3124(void) {
+MATCH static void UI_PanelSlideInTaskTop_801D3124(void) {
     u16 next_pos;
 
     next_pos                 = g_UIPanelCurrent->pos.vy + 0x10;
@@ -197,12 +197,12 @@ MATCH void Shisu_UpdateCommandPanel(void) {
 }
 
 /* func_801D31CC */
-MATCH void UI_PanelSlideOutTask_801D31CC(void) {
+MATCH static void UI_PanelSlideOutTask_801D31CC(void) {
     Menu_SlidePanelUp();
 }
 
 /* func_801D320C */
-MATCH void Menu_AdvancePanelY(void) {
+MATCH static void Menu_AdvancePanelY(void) {
     u16 next_pos;
 
     next_pos                 = g_UIPanelCurrent->pos.vy + 0x10;
@@ -219,7 +219,7 @@ MATCH void Menu_RunShisuTask3(void) {
     func_801D3320(g_UIPanelCurrent);
 }
 
-MATCH void func_801D32A0(void) {
+MATCH static void func_801D32A0(void) {
     u16 x;
 
     x                        = g_UIPanelCurrent->pos.vx - 0x20;
@@ -231,7 +231,7 @@ MATCH void func_801D32A0(void) {
 }
 
 /* func_801D32E0 */
-MATCH void UI_PanelSetPosX_801D32E0(void) {
+MATCH static void UI_PanelSetPosX_801D32E0(void) {
     u16 next_pos;
 
     next_pos                 = g_UIPanelCurrent->pos.vx + 0x20;
@@ -242,7 +242,7 @@ MATCH void UI_PanelSetPosX_801D32E0(void) {
     }
 }
 
-MATCH void func_801D3320(MenuPanelTask* task) {
+MATCH static void func_801D3320(MenuPanelTask* task) {
     u8 i;
 
     UI_WindowDraw((u16)(task->pos.vx + 3), (u16)(task->pos.vy + 3), 0x95, 0xA0, 0, g_WindowStyle);

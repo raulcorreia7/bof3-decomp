@@ -1,6 +1,9 @@
 /* The shop step 9 screens. */
 #include "shop_00.h"
 
+static void func_801E2650(void);
+static void func_801E2724(void);
+
 /* func_801E200C */
 MATCH void Shop_RunStep9(void) {
     SYS_DISPATCH_BYTE(g_ShopStep9StepHandlers, g_MenuStep.sub_step);
@@ -186,7 +189,7 @@ MATCH void Shop_Step9Sub2Step2(void) {
     g_MenuStep.state    = 0;
 }
 
-MATCH void func_801E2650(void) {
+MATCH static void func_801E2650(void) {
     u8* panel;
     s32 offset;
 
@@ -219,7 +222,7 @@ MATCH void func_801E2650(void) {
 
 /* File-local declarations: shop panel slot flags, type/count/source bytes and frame halfwords are not declared by this target's shop_00.h. */
 
-MATCH void func_801E2724(void) {
+MATCH static void func_801E2724(void) {
     u8* flags = D_80148378;
 
     g_UIPanelTasks[2].panel     = 7;
@@ -240,6 +243,6 @@ MATCH void func_801E2724(void) {
 
 /* File-local declaration: the panel dispatch table selected by panel-task byte 2 is owned by this translation unit. */
 
-MATCH void func_801E27BC(void) {
+MATCH static void func_801E27BC(void) {
     g_ShopPanelModeHandlers[g_UIPanelCurrent->mode]();
 }

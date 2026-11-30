@@ -4,6 +4,11 @@
 
 #include "overlays/menu/shared/SAVE_DrawPortTabs.h"
 
+static void func_801DF6A8(void);
+static void func_801DEE64(void);
+static s32  func_801DF478(void);
+static void func_801DF90C(void);
+
 /* func_801DE188 */
 MATCH void Menu_RunPartySwap(void) {
     SYS_DISPATCH_BYTE(g_PartySwapStepHandlers, g_MenuStep.sub_step);
@@ -391,7 +396,7 @@ MATCH void Menu_PartySwapReplaceEnd(void) {
     }
 }
 
-MATCH void func_801DEE64(void) {
+MATCH static void func_801DEE64(void) {
     u8  count;
     u8  slot;
     u8  id;
@@ -485,11 +490,11 @@ NON_MATCHING void func_801DF00C(s32 x, s32 y) {
 INCLUDE_ASM(func_801DF00C);
 #endif
 
-MATCH void Menu_SwapBytes_801DF464(u8* first, u8* second) {
+MATCH static void Menu_SwapBytes_801DF464(u8* first, u8* second) {
     Menu_SwapEntries(first, second);
 }
 
-MATCH s32 func_801DF478(void) {
+MATCH static s32 func_801DF478(void) {
     u8  field_id;
     u8  standby_id;
     u8  slot;
@@ -535,7 +540,7 @@ MATCH s32 func_801DF478(void) {
     return 0xFF;
 }
 
-MATCH void func_801DF6A8(void) {
+MATCH static void func_801DF6A8(void) {
     u8* cell;
     u8  count;
     u8  record;
@@ -579,6 +584,6 @@ MATCH void func_801DF6A8(void) {
     Menu_DrawCursorFrame(MEM(u16, cell), MEM(u16, cell + 2), x, y, 1, 6);
 }
 
-MATCH void func_801DF90C(void) {
+MATCH static void func_801DF90C(void) {
     MenuClearScreenTile();
 }

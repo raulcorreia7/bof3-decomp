@@ -1,6 +1,15 @@
 /* The shop panel modes: message, commands, zenny, equipment stat, items and cue panels. */
 #include "shop_00.h"
 
+static void Shop_DrawItems(MenuListPanel* panel);
+static void func_801E3F5C(MenuPanelTask* panel);
+static void func_801E45C0(MenuPanelTask* task);
+static void Menu_DrawCuePanel(MenuPanelTask* panel_task);
+static void func_801E4E9C(MenuPanelTask* panel_task);
+static s32  func_801E4C2C(s32 item_class);
+static bool Party_HasSkill(s32 item_id);
+static void func_801E4FC8(s32 sprite_x, s32 sprite_y, u8 atlas_index, s32 shade_mode);
+
 MATCH void Menu_IdleStep(void) {
 }
 
@@ -172,7 +181,7 @@ MATCH void Menu_ItemsPanel(void) {
 #define SHOP_ITEM_ICON_ENABLED       0
 #define SHOP_ITEM_ICON_DIMMED        1
 
-MATCH void Shop_DrawItems(MenuListPanel* panel) {
+MATCH static void Shop_DrawItems(MenuListPanel* panel) {
     u8* names;
     u8* entry;
     s32 y;
@@ -270,7 +279,7 @@ MATCH void UI_PanelSlideLeft_801E3244(void) {
 #define ITEM_COUNT_MODE_HELD         0
 #define ITEM_COUNT_MODE_EQUIPPED     1
 
-MATCH void func_801E3284(MenuPanelTask* task) {
+MATCH static void func_801E3284(MenuPanelTask* task) {
     u8* entry;
     u8* icon;
     u8  group;
@@ -366,7 +375,7 @@ MATCH void UI_PanelSlideLeft_801E37B4(void) {
 
 /* The shared panel task names the shop fields only by offset. */
 
-MATCH void func_801E37F4(MenuPanelTask* task) {
+MATCH static void func_801E37F4(MenuPanelTask* task) {
     char* buffer;
     u8*   record;
     u32   price;
@@ -490,7 +499,7 @@ MATCH void Shop_PanelMode14(void) {
     func_801E3F5C(g_UIPanelCurrent);
 }
 
-MATCH void func_801E3F5C(MenuPanelTask* panel) {
+MATCH static void func_801E3F5C(MenuPanelTask* panel) {
     u32 color;
     u8  i;
     u8* count;
@@ -615,7 +624,7 @@ MATCH void UI_PanelSlideLeft_801E4580(void) {
     MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, 210);
 }
 
-MATCH void func_801E45C0(MenuPanelTask* task) {
+MATCH static void func_801E45C0(MenuPanelTask* task) {
     u8  entries[17];
     u8  row_offset;
     u8  count;
@@ -711,7 +720,7 @@ MATCH void func_801E45C0(MenuPanelTask* task) {
     UI_ListDrawScrollbar(entries, task->v.rows.first, ((u16)task->pos.vx + 0x68), ((u16)task->pos.vy + 0x18), 9, 0x11, 0x74);
 }
 
-MATCH s32 func_801E4C2C(s32 item_class) {
+MATCH static s32 func_801E4C2C(s32 item_class) {
     u8* entry;
     u8  value;
     s32 enabled;
@@ -758,7 +767,7 @@ fail:
 
 /* File-local declarations. */
 
-MATCH bool Party_HasSkill(s32 item_id) {
+MATCH static bool Party_HasSkill(s32 item_id) {
     u8* abilities;
     u8  i;
     u8  j;
@@ -783,7 +792,7 @@ MATCH bool Party_HasSkill(s32 item_id) {
 }
 
 /* func_801E4DF4 */
-MATCH void Menu_DrawCuePanel(MenuPanelTask* panel_task) {
+MATCH static void Menu_DrawCuePanel(MenuPanelTask* panel_task) {
     u8* bytes;
 
     bytes = (u8*)panel_task;
@@ -792,7 +801,7 @@ MATCH void Menu_DrawCuePanel(MenuPanelTask* panel_task) {
     WinDrawCueText((panel_task->pos.vx + 14), (panel_task->pos.vy + 4), bytes[0xA] | 0x100);
 }
 
-MATCH void func_801E4E9C(MenuPanelTask* panel_task) {
+MATCH static void func_801E4E9C(MenuPanelTask* panel_task) {
     s16          col;
     s32          row;
     s32          i;
@@ -825,7 +834,7 @@ MATCH void func_801E4E9C(MenuPanelTask* panel_task) {
 
 /* Shop sprite atlas records: u, v, clut x, clut y (4-byte stride). */
 
-MATCH void func_801E4FC8(s32 sprite_x, s32 sprite_y, u8 atlas_index, s32 shade_mode) {
+MATCH static void func_801E4FC8(s32 sprite_x, s32 sprite_y, u8 atlas_index, s32 shade_mode) {
     SPRT*               sprt;
     MenuPortraitSprite* entry;
     s32                 shade;

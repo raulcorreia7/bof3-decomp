@@ -2,6 +2,8 @@
 #include "shop_00.h"
 #include "area/map.h"
 
+static void func_801E0F78(void);
+
 /* func_801DF978 */
 MATCH void Menu_RunSkillInk(void) {
     SYS_DISPATCH_BYTE(g_SkillInkStepHandlers, g_MenuStep.sub_step);
@@ -633,7 +635,7 @@ MATCH void Menu_SkillInkWaitClose(void) {
     MenuTickCountdown();
 }
 
-MATCH void func_801E0F78(void) {
+MATCH static void func_801E0F78(void) {
     u8 count;
 
     D_801E6258 = 0;

@@ -1,6 +1,11 @@
 /* The start menu panels: character, zenny, play time, icons, title, stats, equipment and message. */
 #include "start_08.h"
 
+static void Menu_DrawCharacterPanel(MenuPanelTask* task);
+static void Menu_DrawCampIcons(void);
+static void func_801EA1F0(MenuPanelTask* task);
+static void func_801EAA14(MenuPanelTask* task);
+
 /* func_801E8D14 */
 MATCH void Menu_RunStartPanel(void) {
     g_MenuStartPanelModeHandlers[g_UIPanelCurrent->mode]();
@@ -17,7 +22,7 @@ MATCH void Menu_CharacterPanel(void) {
 }
 
 /* func_801E8DB4 */
-MATCH void Menu_DrawCharacterPanel(MenuPanelTask* task) {
+MATCH static void Menu_DrawCharacterPanel(MenuPanelTask* task) {
     u8* table;
     u8* order;
 
@@ -170,7 +175,7 @@ MATCH void Menu_CampIconsPanel(void) {
 }
 
 /* func_801E9350 */
-MATCH void Menu_DrawCampIcons(void) {
+MATCH static void Menu_DrawCampIcons(void) {
     s32 i;
     u16 grow;
     u16 cur;
@@ -499,7 +504,7 @@ MATCH void Menu_SortPanel(void) {
     func_801EA1F0(g_UIPanelCurrent);
 }
 
-MATCH void func_801EA1F0(MenuPanelTask* task) {
+MATCH static void func_801EA1F0(MenuPanelTask* task) {
     u8  group_index;
     s16 row;
     u8  i;
@@ -618,7 +623,7 @@ MATCH void UI_PanelSlideOutOption_801EA8C0(void) {
 
 #include "shared/UI_PanelSlideLeft.h"
 
-MATCH void UI_PanelSlideLeft_801EA900(void) {
+MATCH static void UI_PanelSlideLeft_801EA900(void) {
     MENU_SLIDE_PANEL_LEFT();
 }
 
@@ -641,7 +646,7 @@ MATCH void UI_PanelSlideLeft_801EA9D4(void) {
 }
 
 /* Draws the party summary rows of the character panel. */
-MATCH void func_801EAA14(MenuPanelTask* task) {
+MATCH static void func_801EAA14(MenuPanelTask* task) {
     Character* character;
     u8*        item;
     u8         count;

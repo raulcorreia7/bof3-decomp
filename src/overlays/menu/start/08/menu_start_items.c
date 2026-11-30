@@ -2,6 +2,18 @@
 #include "start_08.h"
 #include "menu/inventory.h"
 
+static void func_801D4884(void);
+static void func_801D528C(void);
+static void Menu_RunStartSortStep(s32 step_index);
+static void Menu_SwapBytes(u8* first, u8* second);
+static void func_801D667C(void);
+static void Menu_PreviewStrongestEquipment(u8 character);
+static void Menu_PreviewLightestEquipment(u8 character);
+static void Menu_EquipApplyPreview(void);
+static void Menu_EquipLoadPreview(void);
+static void func_801D71EC(void);
+static bool Menu_EquipClearSelectedSlot(void);
+
 /* gcc 2.7.2 needs the declaration form to emit the direct symbol store this function matched with. */
 extern volatile u8 D_80148594; /* local: volatile access; the shared copy is plain */
 
@@ -320,7 +332,7 @@ MATCH void Menu_RunItemsSort(void) {
     SYS_DISPATCH_BYTE(g_MenuItemsSortStepHandlers, g_MenuStep.state);
 }
 
-MATCH void func_801D3884(void) {
+MATCH static void func_801D3884(void) {
     s32 trigger;
     s8  step_down;
     u8  step_up;
@@ -378,7 +390,7 @@ MATCH void func_801D3884(void) {
     }
 }
 
-MATCH void func_801D3A98(void) {
+MATCH static void func_801D3A98(void) {
     MenuPanelTask* task;
     s32            input;
     u8             entry;
@@ -427,7 +439,7 @@ MATCH void func_801D3A98(void) {
     }
 }
 
-MATCH void func_801D3D00(void) {
+MATCH static void func_801D3D00(void) {
     MenuChoicePanel* panel;
     u8*              state_counter;
     u8               cursor;
@@ -715,7 +727,7 @@ MATCH void Menu_ItemsWaitUse(void) {
     Menu_DrawClutStrip(g_WindowClut);
 }
 
-MATCH void func_801D4884(void) {
+MATCH static void func_801D4884(void) {
     u8* ptr = &D_801484BC;
     u8  value;
 
@@ -1005,7 +1017,7 @@ MATCH void Menu_ItemSortEquippableFirst(void) {
     }
 }
 
-MATCH void func_801D528C(void) {
+MATCH static void func_801D528C(void) {
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].active = 0;
     D_80148504.active                                = 0;
     g_UIPanelTasks[14].active                        = 0;
@@ -1016,7 +1028,7 @@ MATCH void Menu_RunEquip(void) {
     SYS_DISPATCH_BYTE(g_MenuEquipStepHandlers, g_MenuStep.sub_step);
 }
 
-MATCH void func_801D52E8(void) {
+MATCH static void func_801D52E8(void) {
     Menu_DrawClutStrip(g_WindowClut);
     func_801D667C();
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
@@ -1025,14 +1037,14 @@ MATCH void func_801D52E8(void) {
     D_80148651 += 1;
 }
 
-MATCH void func_801D5348(void) {
+MATCH static void func_801D5348(void) {
     u8* timer;
     u8  count;
 
     ETC_TICK_SCENE_TIMER();
 }
 
-MATCH void func_801D53AC(void) {
+MATCH static void func_801D53AC(void) {
     s32 pressed;
     u8  old;
 
@@ -1085,7 +1097,7 @@ MATCH void func_801D53AC(void) {
 
 /* Moves the start menu's party-member cursor and opens the chosen command for that member. */
 /* func_801D55B0 */
-MATCH void Menu_StartChooseMember(void) {
+MATCH static void Menu_StartChooseMember(void) {
     MenuPanelTask* task;
     u8*            sel;
     MenuPanelTask* frame;
@@ -1173,14 +1185,14 @@ MATCH void Menu_StartChooseMember(void) {
     }
 }
 
-MATCH void func_801D59C4(void) {
+MATCH static void func_801D59C4(void) {
     u8* timer;
     u8  count;
 
     ETC_TICK_SCENE_TIMER();
 }
 
-MATCH void func_801D5A28(void) {
+MATCH static void func_801D5A28(void) {
     s32            buttons;
     u8             count;
     u8             group_index;
@@ -1301,7 +1313,7 @@ MATCH void func_801D5A28(void) {
 }
 
 /* Runs the skill-order type list: scrolls panel 14 by the pad, stores the pick in the order tables, and confirms or cancels. */
-MATCH void func_801D5E90(void) {
+MATCH static void func_801D5E90(void) {
     MenuPanelTask* panel;
     MenuPanelTask* frame;
     s32            buttons;
@@ -1392,7 +1404,7 @@ MATCH void func_801D5E90(void) {
     }
 }
 
-MATCH void func_801D62AC(void) {
+MATCH static void func_801D62AC(void) {
     EXTERN_PARTY_CURSOR_U8;
     s32 i;
     s32 off;
@@ -1424,7 +1436,7 @@ MATCH void func_801D62AC(void) {
     }
 }
 
-MATCH void func_801D639C(void) {
+MATCH static void func_801D639C(void) {
     s32 input;
     s32 slot_flag;
     s32 group_index;
@@ -1508,11 +1520,11 @@ MATCH void func_801D639C(void) {
     }
 }
 
-MATCH void Menu_SwapBytes_801D6668(u8* first, u8* second) {
+MATCH static void Menu_SwapBytes_801D6668(u8* first, u8* second) {
     Menu_SwapEntries(first, second);
 }
 
-MATCH void func_801D667C(void) {
+MATCH static void func_801D667C(void) {
     MenuPanelTask* panel;
 
     panel         = &g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION];
@@ -1558,7 +1570,7 @@ MATCH void func_801D667C(void) {
 }
 
 /* func_801D67D8 */
-MATCH void Menu_PreviewStrongestEquipment(u8 character) {
+MATCH static void Menu_PreviewStrongestEquipment(u8 character) {
     Character* record;
     u8*        slots[EQUIP_SLOT_ARMOR + 1];
     Armor*     armor;
@@ -1607,7 +1619,7 @@ MATCH void Menu_PreviewStrongestEquipment(u8 character) {
 
 /* Picks the lightest item of each equipment slot, breaking ties by the higher power and then the lower id. */
 /* func_801D6AC4 */
-MATCH void Menu_PreviewLightestEquipment(u8 character) {
+MATCH static void Menu_PreviewLightestEquipment(u8 character) {
     Character* record;
     u8*        slots[EQUIP_SLOT_ARMOR + 1];
     Armor*     armor;
@@ -1666,7 +1678,7 @@ MATCH void Menu_PreviewLightestEquipment(u8 character) {
 }
 
 /* func_801D6E6C */
-MATCH void Menu_EquipApplyPreview(void) {
+MATCH static void Menu_EquipApplyPreview(void) {
     u8*        ptrs[6];
     Character* record;
     s32        i;
@@ -1695,7 +1707,7 @@ MATCH void Menu_EquipApplyPreview(void) {
 }
 
 /* func_801D6FBC */
-MATCH void Menu_EquipLoadPreview(void) {
+MATCH static void Menu_EquipLoadPreview(void) {
     s32 record;
     s32 record_index;
     u8  index;
@@ -1721,7 +1733,7 @@ MATCH void Menu_EquipLoadPreview(void) {
 }
 
 /* func_801D70EC */
-MATCH bool Menu_EquipClearSelectedSlot(void) {
+MATCH static bool Menu_EquipClearSelectedSlot(void) {
     s32 record;
 
     record                                 = g_CharSlot[g_PartyFieldOrder[g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.cursor]];
@@ -1740,7 +1752,7 @@ MATCH bool Menu_EquipClearSelectedSlot(void) {
     return 0;
 }
 
-MATCH void func_801D71EC(void) {
+MATCH static void func_801D71EC(void) {
     D_80148504.active         = 0;
     g_UIPanelTasks[14].active = 0;
 }
