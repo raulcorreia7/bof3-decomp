@@ -224,6 +224,22 @@ unit:
   (`Actor_PlayCueByDistance`, `CD_OnSync`), so a fold puts functions with another module's tag in the
   module's folder and the `check-names` folder tag rejects it.
 
+## Data storage form
+
+A table takes the storage form the compiled bytes show, decided per case and proven by the image
+bytes. Text is written as text (string literals, `\xNN` only for glyph codes) in every form.
+
+| Retail shows                                                      | Source form                                                                   |
+| ----------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| a constant object copied to the stack, then only the copy is read | a local array or struct with an initialiser in its one reader                 |
+| bytes read in place from read-only data                           | a string literal at the use, or a `const` table (`static const` for one unit) |
+| bytes read in place from writable data                            | a file-scope initialised array or global (`static` for one unit)              |
+| bytes written before they are read, in zero-filled memory         | an uninitialised global or `static`                                           |
+| several units read the same bytes                                 | one global declared in the owning header                                      |
+
+`Menu_DrawButtonCaption` (`menu_config_window.c`) is the first form: its `captions[8][3]` is
+copied to the stack and read only there.
+
 ## Splitting a unit
 
 A unit splits where the retail layout shows an object boundary, never where the names differ:

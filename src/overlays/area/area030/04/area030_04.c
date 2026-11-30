@@ -651,7 +651,7 @@ MATCH void Fishing_LureCast(void) {
     SELF(FishingState)->state_2A    = 0;
     SELF(FishingState)->counter_48  = 1;
 
-    Area_SceneSelectRecord(g_FishingLureRow->unk_0C);
+    Area_SceneSelectRecord(g_FishingLureRow->scene_record_id);
     Script_Select(1);
     index = Actor_FindFreeSpawned() & BYTE_MASK;
     if (index != GAME_NONE) {
@@ -755,7 +755,7 @@ MATCH void Fishing_LureFloat(void) {
     if (SELF(FishingState)->step_index != 0) {
         SELF(FishingState)->step_index -= 1;
         if (SELF(FishingState)->step_index == 0 && (s8)g_FishingLureRow->unk_0F < SELF(FishingState)->counter_07) {
-            SELF(FishingState)->step_index = g_FishingLureRow->unk_10;
+            SELF(FishingState)->step_index = g_FishingLureRow->step_index;
             SELF(FishingState)->counter_07 -= 1;
         }
     }
@@ -4204,7 +4204,7 @@ MATCH void Fishing_WaitInput(void) {
         return;
     }
     if (Area_HeightSample(g_SpawnedActors[0].pos.x.fixed, g_SpawnedActors[0].pos.y.fixed) >= COORD_INT(g_SpawnedActors[0].pos.z)) {
-        chance = g_FishingLureRow->unk_11;
+        chance = g_FishingLureRow->chance;
         if ((RANDOM_MASK(0xF) < chance) && !(g_FrameCount & 0xF)) {
             g_SpawnedActors[0].vx        = 0;
             g_SpawnedActors[0].selection = 0;
@@ -5741,7 +5741,7 @@ MATCH void func_801DE018(void) {
                 span  = g_FishingLureRow->unk_0F;
                 if (grow + span >= limit) {
                     g_SpawnedActors[0].unk_07 = (grow + span);
-                    g_SpawnedActors[0].unk_0A = g_FishingLureRow->unk_10;
+                    g_SpawnedActors[0].unk_0A = g_FishingLureRow->step_index;
                 }
                 D_801E31E0[i] = 0;
                 D_801E31E4[i] = 0;

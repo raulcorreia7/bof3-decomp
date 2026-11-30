@@ -113,12 +113,6 @@ MATCH void func_801F3108(void) {
     g_ScriptState->cursor = (g_ScriptState->cursor - 2);
 }
 
-/* The area scroll target as the one record retail reads it as: each read stays behind the store before it. */
-typedef struct {
-    s32 x;
-    s32 y;
-} AreaScrollTarget;
-
 /* Every fourth frame, two spawned actors of type 0x37 one unit either side of the scroll target. */
 MATCH void func_801F3140(s8 span) {
     u8  slot;
