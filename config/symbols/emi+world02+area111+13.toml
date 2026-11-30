@@ -20,5 +20,8 @@ Area_RelayPlatformWaitMemberBit = { addr = 0x801F3790, type = "func", source = "
 Area_RelayPlatformPlaceMember = { addr = 0x801F3808, type = "func", source = "places the member key in the platform grid at its cell" }
 Area_RelayPlatformAttachAhead = { addr = 0x801F39E0, type = "func", source = "attaches the platform ahead of the party actor" }
 Area_RelayPlatformSlideAhead = { addr = 0x801F3BC0, type = "func", source = "slides the platform ahead of the running actor" }
+Area_RelayPlatformArriveHook = { addr = 0x801F4140, type = "func", source = "starts the platform events on arrival" }
+Area_RelayPlatformArmEvent = { addr = 0x801F4510, type = "func", source = "arms the event from the grid nibble at the leader cell" }
+Area_RelayPlatformInit = { addr = 0x801F46A8, type = "func", source = "marks the grid cells on entry by cell type" }
 g_AreaModeHandlers = { addr = 0x801F4890, source = "routine table dispatched by Area_RunMode (Mode byte)" }
 g_AreaRelayPlatformSlideStepHandlers = { addr = 0x801F489C, source = "routine table dispatched by Area_RelayPlatformSlideRun (Step byte)" }

@@ -7,7 +7,13 @@ Area_AnswerPickMessageScript = { addr = 0x801F2CF0, type = "func", source = "cho
 Area_AnswerPickMessageScript_801F2D2C = { addr = 0x801F2D2C, type = "func", source = "choice selects the message and script variable" }
 Actor_WalkWhileWithinLimit = { addr = 0x801F2D68, type = "func", source = "While the actor y plus the y step of its facing is at most the scene limit table entry for g_SceneEventSelection << 16, sets script unk_07 to 1, starts the script walk toward facing 5 with Area_MoveActorRoute and backs the script cursor up by 2." }
 Area_BoostCounterSetCellCode51 = { addr = 0x801F2E08, type = "func", source = "area136 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_SpawnMember1Effect2 = { addr = 0x801F2E50, type = "func", source = "spawns effect 2 at party member 1" }
+Area_SpawnMember2Effect2 = { addr = 0x801F2ED0, type = "func", source = "spawns effect 2 at party member 2" }
+Area_SpawnMember1Effect1 = { addr = 0x801F2F50, type = "func", source = "spawns effect 1 at party member 1" }
 Area_BoostCounterSetCellCode10 = { addr = 0x801F2FD0, type = "func", source = "area136 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_SpawnMember1Effect3 = { addr = 0x801F3048, type = "func", source = "spawns effect 3 at party member 1" }
+Area_SpawnLeaderEffect1 = { addr = 0x801F30C8, type = "func", source = "spawns effect 1 at the leader" }
 Area_SubCameraOffsetY2 = { addr = 0x801F3148, source = "Subtracts 2 from g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_AddCameraOffsetY2 = { addr = 0x801F3170, source = "Adds 2 to g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
+Area_BoostCounterEvent = { addr = 0x801F3198, type = "func", source = "event tail with the boost counter steps" }
 g_AreaAnswerScriptMessages = { addr = 0x801F43F8, source = "message id chosen by the answer in Area_AnswerPickMessageScript" }

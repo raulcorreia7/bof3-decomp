@@ -7,6 +7,10 @@ Area_ClearActor = { addr = 0x801F2E10, type = "func", source = "same body as emi
 Area_DrawSpinTriangle = { addr = 0x801F2E30, type = "func", source = "Draws one spin-effect triangle: a gradient POLY_G3 from the record origin and its two rotated vertex offsets, shaded by the record fade; the sibling of Area_InitSpin." }
 Area_InitSpin = { addr = 0x801F30D0, type = "func", source = "Starts one spin-effect record: copies the actor position to the origin, rotates two opposite unit vertices by a random rotation and picks the scale; the retail sprite pass reads these fields." }
 Area_RunMode_801F31E8 = { addr = 0x801F31E8, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_ParchRingStart = { addr = 0x801F322C, type = "func", source = "starts the ring from the record 2 value" }
+Area_ParchRingGrow = { addr = 0x801F3284, type = "func", source = "grows the ring radii and draws it" }
+Area_ParchRingEnd = { addr = 0x801F33CC, type = "func", source = "copies the ring value back to record 2 and clears the actor" }
+Area_ParchRingDraw = { addr = 0x801F3400, type = "func", source = "draws 32 triangles round a centre with two radii" }
 Area_ParchSpawnType4AtMember0 = { addr = 0x801F363C, type = "func", source = "area130 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_ParchSpawnType3AtMember0 = { addr = 0x801F36BC, type = "func", source = "area130 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_StopSequence = { addr = 0x801F373C, type = "func", source = "stops the sequence" }
@@ -24,3 +28,4 @@ Area_ParchSpawnType5AtMember1 = { addr = 0x801F3B7C, type = "func", source = "ar
 Area_ParchSpawnType5AtMember2 = { addr = 0x801F3BFC, type = "func", source = "area130 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_GiveSeaCharts = { addr = 0x801F3C7C, type = "func", source = "Gives the player the Sea Charts." }
 Area_ParchStartEvent3F = { addr = 0x801F3C9C, type = "func", source = "area130 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_ParchGiveItemEvent = { addr = 0x801F3CD0, type = "func", source = "event tail that gives the item" }

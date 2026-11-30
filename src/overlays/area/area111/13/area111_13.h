@@ -12,7 +12,7 @@ extern s8 D_80181B00[][2];
 extern u8 g_AreaModeHandlers[];
 /* D_801F489C */
 extern u8 g_AreaRelayPlatformSlideStepHandlers[];
-/* One byte per cell of the 7x7 cell grid, read by func_801F46A8. */
+/* One byte per cell of the 7x7 cell grid, read by Area_RelayPlatformInit. */
 extern u8 D_801F5BC8[7][7];
 extern u8 D_801F5BFC[][4];
 /* The cell grid's nibble table: four bytes per row, one nibble per cell. */

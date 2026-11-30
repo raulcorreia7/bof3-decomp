@@ -28,6 +28,7 @@ extern u16 D_801469EA;
 extern u8  D_801F3ED8[];
 extern u16 D_801F5058[];
 
-void func_801F3400(s16 x, s16 y, s16 z, s16 w);
+/* func_801F3400 */
+void Area_ParchRingDraw(s16 x, s16 y, s16 z, s16 w);
 
 #endif
