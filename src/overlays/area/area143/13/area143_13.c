@@ -47,12 +47,12 @@ MATCH static void Area_SparksEnd(void) {
 /* func_801F2D3C */
 MATCH static void Area_SparksInit(void) {
     s32 index;
-    s8* row;
-    s8* tail;
+    u8* row;
+    u8* tail;
 
-    row   = (s8*)AREA_WORK_SPRITE_SPARKS;
+    row   = &AREA_WORK_SPRITE_SPARKS->active;
     index = 0;
-    tail  = (s8*)AREA_WORK_SPRITE_SPARKS + 2;
+    tail  = &AREA_WORK_SPRITE_SPARKS->life;
     do {
         *row     = 0;
         tail[-1] = 0;
