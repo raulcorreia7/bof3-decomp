@@ -1,5 +1,5 @@
+/* magic169: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic169_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -105,6 +105,7 @@ MATCH void BMagic_BenedictionDrawHalo(void) {
 }
 
 /* func_801EF210 */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EF254(void) {
@@ -249,17 +250,13 @@ MATCH void BMagic_BenedictionMoteLaunch(void) {
 }
 
 /* func_801EFBC4 */
+
 #include "overlays/bmagic/shared/Effect_SpreadAlongAngleAndStep.h"
 
 /* func_801EFCF4 */
+
 #include "overlays/bmagic/shared/Effect_SpreadAlongAngleAndClear.h"
 
 #include "overlays/bmagic/shared/BMagic_DrawRingTriangles.h"
 
 #include "overlays/bmagic/shared/BMagic_DrawRingQuads.h"
-
-/* func_801F0368 */
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"
-
-/* func_801F03CC */
-#include "overlays/bmagic/shared/Actor_Clear.h"

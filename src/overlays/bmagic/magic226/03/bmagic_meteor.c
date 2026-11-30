@@ -1,200 +1,11 @@
+/* magic226: code that recurs in other battle magic overlays. */
 #include "magic226_03.h"
-#include "sys/scene.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-#include "overlays/bmagic/shared/Effect_RunSlots.h"
-
-/* func_801EED18 */
-MATCH void BMagic_MeteorStrikeInit(void) {
-    u16* dst;
-    u16* src;
-    u32  slot;
-    s32  i;
-
-    BMAGIC_CLEAR_EFFECTS(i);
-    Battle_CenterCamera();
-    Battle_ProjectRange();
-    if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
-        if (g_Battle.active_battler >= BATTLE_PARTY_CHARACTERS_COUNT) {
-            SELF(PartyMember)->facing = g_BattleActiveActor->facing;
-        } else {
-            SELF(PartyMember)->facing = g_BattleActiveActor->facing ^ 2;
-        }
-    } else if (g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) {
-        SELF(PartyMember)->facing = g_BattleActiveActor->facing;
-    } else {
-        SELF(PartyMember)->facing = g_BattleActiveActor->facing ^ 2;
-    }
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 0x10;
-    SELF(PartyMember)->header.mode += 1;
-    slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_METEOR_STRIKE) & BYTE_MASK;
-    g_BattleEffects[slot].target.party = SELF(PartyMember);
-    g_BattleEffects[slot].header.mode  = 0;
-    SELF(PartyMember)->param.unk_0B += 1;
-    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-    BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
-    for (; i < AREA_PALETTE_COLORS; i++) {
-        *dst++ = *src++ | PSX_COLOR_STP_BIT;
-    }
-    i   = 0;
-    dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
-    src = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
-    for (; i < 16; i++) {
-        *dst++ = *src++ | PSX_COLOR_STP_BIT;
-    }
-    g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0] = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0];
-    g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors[0]   = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors[0];
-    g_GfxPalettePending                                          = 1;
-}
-
-#include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.h"
-
-#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
-
-/* func_801EF004 */
-#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
-
-/* func_801EF048 */
-MATCH void BMagic_MeteorStrikeUpdate(void) {
-    g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicMeteorStrikeStepRoutines, SELF(PartyMember)->header.step);
-    if ((SELF(PartyMember)->header.flags & BMAGIC_EFFECT_IN_USE) != 0 && SELF(PartyMember)->header.step != 0) {
-        Battle_ProjectRange();
-        Area_AddGridActor();
-        Effect_SetActiveActorMatrix();
-        Effect_DrawShadedDisc();
-        BMagic_DrawDarkRing();
-        PopMatrix();
-    }
-    g_Scripts = AREA_SCRIPT_TABLE;
-}
-
-/* func_801EF10C */
-MATCH void BMagic_MeteorStrikeStart(void) {
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->unk_0C      = 0x20000;
-    SELF(PartyMember)->unk_10      = 0;
-    SELF(PartyMember)->unk_14      = TO_COORD(2304);
-    Effect_RotatePosition(SELF(PartyMember));
-    SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->unk_0C;
-    SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->unk_10;
-    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + SELF(PartyMember)->unk_14;
-    SELF(PartyMember)->unk_0C      = -0x1000;
-    SELF(PartyMember)->unk_10      = 0;
-    SELF(PartyMember)->unk_20      = 0x300000;
-    Effect_RotatePosition(SELF(PartyMember));
-    SELF(PartyMember)->unk_25       = 0x1D;
-    SELF(PartyMember)->unk_26       = 0;
-    SELF(PartyMember)->unk_27       = 0x1A;
-    SELF(PartyMember)->unk_28       = 1;
-    SELF(PartyMember)->scale.x      = 0x10000;
-    SELF(PartyMember)->scale.y      = 0x10000;
-    SELF(PartyMember)->unk_48       = 0;
-    SELF(PartyMember)->unk_5D       = 0;
-    SELF(PartyMember)->unk_5E       = 0;
-    SELF(PartyMember)->unk_5F       = 0;
-    SELF(PartyMember)->unk_5C       = 0;
-    SELF(PartyMember)->unk_2A       = 0;
-    SELF(PartyMember)->unk_29       = 4;
-    SELF(PartyMember)->unk_2C.value = 0;
-    SELF(PartyMember)->unk_2B       = 0;
-    SELF(PartyMember)->unk_24       = 0;
-    Script_Select(0);
-    SELF(PartyMember)->unk_04       = 0;
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 32;
-    SELF(PartyMember)->timer        = 16;
-    SELF(PartyMember)->header.step += 1;
-}
-
-/* func_801EF310 */
-MATCH void BMagic_MeteorStrikeFall(void) {
-    PartyMember* work;
-    PartyMember* owner;
-    PartyMember* battler;
-    u8           count;
-    u8           i;
-    u32          index;
-    u8           shade;
-    u8           slot;
-
-    work = SELF(PartyMember);
-    work->pos.x.fixed += work->unk_0C;
-    work->pos.y.fixed += work->unk_10;
-    work->unk_14 -= work->unk_20;
-    work->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + work->unk_14;
-    work->param.unk_0B += 6;
-    if ((g_FrameCount & 3) == 0) {
-        slot = BMagic_AllocEffect();
-        if (slot != GAME_NONE) {
-            owner                                  = SELF(PartyMember);
-            BMAGIC_EFFECT_SLOTS[slot].header.mode  = BMAGIC_METEOR_STRIKE_SLOT_RING;
-            BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = 1;
-            BMAGIC_EFFECT_SLOTS[slot].target.party = owner;
-            SELF(PartyMember)->unk_04 += 1;
-        }
-    }
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
-    if ((count & BYTE_MASK) != 0) {
-        return;
-    }
-    i = 0;
-    do {
-        slot = BMagic_AllocEffect();
-        if (slot != GAME_NONE) {
-            battler                                = g_BattleEffectBattler;
-            BMAGIC_EFFECT_SLOTS[slot].header.mode  = BMAGIC_METEOR_STRIKE_SLOT_FRAGMENT;
-            BMAGIC_EFFECT_SLOTS[slot].target.party = battler;
-            index                                  = i;
-            shade                                  = g_BMagicMeteorStrikeFragmentTints[index >> 3];
-            BMAGIC_EFFECT_SLOTS[slot].unk_0B       = index & 7;
-            BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = (index >> 3) * 3 + 1;
-            BMAGIC_EFFECT_SLOTS[slot].unk_5D       = shade;
-            BMAGIC_EFFECT_SLOTS[slot].unk_0A       = D_801F0C5C[index >> 3];
-            g_BattleEffectBattler->param.unk_0B += 1;
-        }
-        i++;
-    } while (i < 0x20);
-    g_AreaCameraAngle.vx += 0x14;
-    SND_SEQueueSelection(0x101);
-    SELF(PartyMember)->unk_09 = 8;
-    SELF(PartyMember)->header.step += 1;
-}
-
-/* func_801EF540 */
-MATCH void Effect_SwingCameraAngle(void) {
-    BMAGIC_SWING_CAMERA(60);
-}
-
-#include "overlays/bmagic/shared/Effect_StartTint.h"
-
-/* func_801EF698 */
-MATCH void BMagic_MeteorStrikeEnd(void) {
-    u8 timer_next;
-
-    timer_next = SELF(PartyMember)->timer;
-    if (timer_next != 0) {
-        SELF(PartyMember)->timer = timer_next - 2;
-    }
-    SELF(PartyMember)->unk_5D -= 8;
-    SELF(PartyMember)->unk_5E -= 8;
-    SELF(PartyMember)->unk_5F -= 8;
-    if ((s8)SELF(PartyMember)->unk_5D == -0x80) {
-        g_BattleEffectBattler->param.unk_0B -= 1;
-        Effect_Reset();
-    }
-}
-
-#include "overlays/bmagic/shared/Effect_SetActiveActorMatrix.h"
-
 /* func_801EF814 */
+
 #include "overlays/bmagic/shared/Effect_DrawShadedDisc.h"
 
 #include "overlays/bmagic/shared/BMagic_DrawDarkRing.h"
@@ -421,7 +232,9 @@ MATCH void BMagic_MeteorStrikeDrawRing(void) {
 }
 
 /* func_801F0B8C */
+
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
 
 /* func_801F0BF0 */
+
 #include "overlays/bmagic/shared/Actor_Clear.h"

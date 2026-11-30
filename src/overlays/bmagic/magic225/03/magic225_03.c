@@ -1,5 +1,5 @@
+/* magic225: one source file; the bytes show no boundary inside this image. */
 #include "magic225_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -158,6 +158,7 @@ MATCH void BMagic_TemptationSpawnTargetEffects(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EF2D8 */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF31C */
@@ -381,7 +382,9 @@ MATCH void BMagic_TemptationActorEnd(void) {
 }
 
 /* func_801F02D4 */
+
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
 
 /* func_801F0338 */
+
 #include "overlays/bmagic/shared/Actor_Clear.h"

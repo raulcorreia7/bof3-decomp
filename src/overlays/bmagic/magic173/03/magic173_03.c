@@ -1,5 +1,5 @@
+/* magic173: one source file; the bytes show no boundary inside this image. */
 #include "magic173_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -45,6 +45,7 @@ MATCH void BMagic_IntimidateInit(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EEDF0 */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEE34 */
@@ -186,6 +187,7 @@ MATCH void BMagic_IntimidateStreakSlide(void) {
 }
 
 /* func_801EF484 */
+
 #include "overlays/bmagic/shared/Effect_EndTrail.h"
 
 /* func_801EF4EC */
@@ -336,9 +338,11 @@ MATCH void BMagic_IntimidateDrawStreakWide(void) {
 }
 
 /* func_801F02B0 */
+
 #include "overlays/bmagic/shared/Effect_RecordTrail.h"
 
 /* func_801F03A0 */
+
 #include "overlays/bmagic/shared/Effect_ClearTrail.h"
 
 /* func_801F0488 */

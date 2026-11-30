@@ -1,5 +1,5 @@
+/* magic213: one source file; the bytes show no boundary inside this image. */
 #include "magic213_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -54,6 +54,7 @@ MATCH void func_801EED04(void) {
 #include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
 
 /* func_801EEFC0 */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EF004(void) {
@@ -177,7 +178,9 @@ MATCH void func_801EF7A0(void) {
 }
 
 /* func_801EF7EC */
+
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
 
 /* func_801EF850 */
+
 #include "overlays/bmagic/shared/Actor_Clear.h"

@@ -1,5 +1,5 @@
+/* magic223: one source file; the bytes show no boundary inside this image. */
 #include "magic223_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -80,6 +80,7 @@ MATCH void func_801EEFB4(void) {
 }
 
 /* func_801EF00C */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EF050(void) {
@@ -225,7 +226,9 @@ MATCH void BMagic_TempestGustDraw(void) {
 }
 
 /* func_801EFB78 */
+
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
 
 /* func_801EFBDC */
+
 #include "overlays/bmagic/shared/Actor_Clear.h"

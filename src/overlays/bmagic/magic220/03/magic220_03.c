@@ -1,5 +1,5 @@
+/* magic220: one source file; the bytes show no boundary inside this image. */
 #include "magic220_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -42,6 +42,7 @@ MATCH void func_801EED18(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EEF78 */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEFBC */
@@ -342,7 +343,9 @@ MATCH void BMagic_GeoBreathRecordDraw(void) {
 }
 
 /* func_801F0628 */
+
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
 
 /* func_801F068C */
+
 #include "overlays/bmagic/shared/Actor_Clear.h"

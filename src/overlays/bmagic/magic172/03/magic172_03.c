@@ -1,5 +1,5 @@
+/* magic172: one source file; the bytes show no boundary inside this image. */
 #include "magic172_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -48,6 +48,7 @@ MATCH void BMagic_MagicBallInit(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EEE38 */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEE7C */
