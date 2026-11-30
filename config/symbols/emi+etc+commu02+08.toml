@@ -22,7 +22,7 @@ FairyCasino_HighLowSlideCardRow = { addr = 0x801D1D68, type = "func", source = "
 FairyCasino_HighLowRevealCard = { addr = 0x801D1E98, type = "func", source = "Compares the card with the one before it against the guess; wrong guess ends the round." }
 FairyCasino_HighLowWaitReveal = { addr = 0x801D1FE4, type = "func", source = "Holds the revealed row for the count, then plays the confirm cue." }
 FairyCasino_HighLowShowResult = { addr = 0x801D2078, type = "func", source = "Starts HIGH_LOW_WON (payout scaled by D_801DAC34) or HIGH_LOW_LOST." }
-FairyCasino_HighLowCheckPayout = { addr = 0x801D21FC, type = "func", source = "Starts CANNOT_PAY_BET at 10000 or more, else HIGH_LOW_START." }
+FairyCasino_HighLowStartRound = { addr = 0x801D21FC, type = "func", source = "Starts CANNOT_PAY_BET at 10000 or more, else HIGH_LOW_START." }
 FairyCasino_HighLowPay = { addr = 0x801D22A4, type = "func", source = "Adds the won value to the zenny and asks ASK_PLAY_AGAIN_HIGH_LOW." }
 FairyCasino_HighLowRestartBet = { addr = 0x801D2320, type = "func", source = "Slides the windows back and asks ASK_HOW_MUCH_BET again." }
 FairyCasino_HighLowSlideOutWindows = { addr = 0x801D24A8, type = "func", source = "Slides the zenny and value windows up and out, then sets step 2." }

@@ -1,4 +1,4 @@
-#include "game_00.h"
+#include "engine/game/00/game_00.h"
 
 /* Per-slot column views over the 0x98-byte work records: the trailing padding carries the record stride so each column keeps its own field base. */
 /* Column bases: +0x2E, +0x30 and +0x29 of every work record. */

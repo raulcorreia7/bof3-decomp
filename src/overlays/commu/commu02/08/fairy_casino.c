@@ -354,7 +354,7 @@ MATCH void FairyCasino_HighLowShowResult(void) {
 }
 
 /* func_801D21FC */
-MATCH void FairyCasino_HighLowCheckPayout(void) {
+MATCH void FairyCasino_HighLowStartRound(void) {
     u8* state = &g_GameStateIndex;
 
     if (*state != GAME_REQUEST_MESSAGE) {
