@@ -175,19 +175,12 @@ ASSERT_SIZE(SaveHeader, SAVE_HEADER_SIZE);
 
 /* Retail-address data symbols, in address order. */
 /* D_8018E990 */
-extern SaveFile        g_SaveCardDirectory[];
-extern const CardNames D_801EEC00;
-extern s32             D_801EEC04;
-extern s32             D_801EEC0C;
-extern char            D_801EEC14[];
-extern s32             D_801EEC1C;
-extern s32             D_801EEC24;
-extern char            D_801EEC2C[];
+extern SaveFile g_SaveCardDirectory[];
 /* The asset span asset_save_icons holds three TimIcon records at 0x801EFE54, 0x801EFF14 and 0x801EFFD4. */
-extern u8              D_801EFE68[]; /* icon 0 clut.data */
-extern u8              D_801EFE94[]; /* icon 0 image.data */
-extern u8              D_801EFF54[]; /* icon 1 image.data */
-extern u8              D_801F0014[]; /* icon 2 image.data */
+extern u8       D_801EFE68[]; /* icon 0 clut.data */
+extern u8       D_801EFE94[]; /* icon 0 image.data */
+extern u8       D_801EFF54[]; /* icon 1 image.data */
+extern u8       D_801F0014[]; /* icon 2 image.data */
 
 /* SDK and cross-unit functions used by this image. */
 extern s32  func_801EEEC8(void);
