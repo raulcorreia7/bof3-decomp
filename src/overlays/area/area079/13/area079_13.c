@@ -94,8 +94,8 @@ MATCH static void Area_RunSubStep(void) {
 }
 
 MATCH static void func_801F2E68(void) {
-    FIELD(u8, g_Self, 0x0Au) = 0x40;
-    FIELD(u8, g_Self, 0x04u) = 1;
+    SELF(Actor)->unk_0A  = 0x40;
+    SELF(Actor)->work[1] = 1;
     g_Game.current->u.field.unk_122 -= 2;
 }
 

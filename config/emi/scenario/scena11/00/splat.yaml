@@ -8,7 +8,7 @@ segments:
     section_order: [.data, .rodata, .text, .bss]
     subsegments:
       - [0x0, .data, overlay_header]
-      - [0x4, .rodata, scene_modes]
+      - [0x4, .rodata, scene_frame]
       - [0x60, .rodata, scene_modes_fill]
       - [0x64, .rodata, zig_boat]
       - [0x158, .rodata, zig_boat_fill]
@@ -22,7 +22,7 @@ segments:
       - [0x3E8, .rodata, parch_fill]
       - [0x3EC, .rodata, scenario_triggers]
       - [0x4B4, .rodata, scenario_triggers_fill]
-      - [0x4BC, c, scene_modes]
+      - [0x4BC, c, scene_frame]
       - [0xB8C, c, zig_boat]
       - [0x10C8, c, shisu_ingredients]
       - [0x1308, c, ingredient_hunt]

@@ -18,6 +18,6 @@ segments:
     subsegments:
       - [0x18, c, master_stock]
       - [0x844, c, master_windows]
-      - [0x19D8, c, master_steps]
-      - [0x3358, .data, master_steps_data]
+      - [0x19D8, c, master]
+      - [0x3358, .data, master_data]
   - [0x368B]

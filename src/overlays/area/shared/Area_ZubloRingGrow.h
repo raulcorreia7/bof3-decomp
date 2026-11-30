@@ -11,7 +11,7 @@ MATCH static void Area_ZubloRingGrow(void) {
     if (limit < work->unk_1C) {
         work->unk_1C = limit;
     }
-    FIELD(u16, g_Self, 0x20u) -= 0x200;
+    LOHU(SELF(Actor)->gravity) -= 0x200;
     Area_ZubloRingDrawColumn();
     ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
     if (timer == 0) {

@@ -221,7 +221,7 @@ MATCH void Actor_RunAttach(void* work_index) {
     s32    delta[3];
     u8     index;
 
-    index = Script_FindSlot(FIELD(u8, g_Self, 0x18));
+    index = Script_FindSlot(LOBU(SELF(Actor)->unk_18));
     work  = SELF(Actor);
     if (work->timer == 0) {
         work->active_flags |= 0x20;
@@ -234,7 +234,7 @@ MATCH void Actor_RunAttach(void* work_index) {
             work->angle.y = g_Actors[index].angle.y;
             work->angle.z = g_Actors[index].angle.z;
         }
-        func_801AC1DC(delta, FIELD(u8, g_Self, 0x1Cu));
+        func_801AC1DC(delta, LOBU(SELF(Actor)->unk_1C));
         work = SELF(Actor);
         work->pos.x.fixed += delta[0];
         work->pos.y.fixed += delta[1];

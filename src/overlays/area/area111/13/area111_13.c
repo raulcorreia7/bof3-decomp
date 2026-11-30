@@ -129,8 +129,8 @@ MATCH static void Area_RelayPlatformSlideWaitFlag(void) {
 
 /* func_801F31F0 */
 MATCH static void Area_RelayPlatformSlideMove(void) {
-    FIELD(s16, g_Self, 0x30u) += 4;
-    if (FIELD(s16, g_Self, 0x30u) >= 0x100) {
+    SELF(Actor)->screen_y += 4;
+    if (SELF(Actor)->screen_y >= 0x100) {
         Actor_Clear();
     }
     Area_RelayPlatformDrawSlide();

@@ -127,7 +127,7 @@ MATCH static void func_801AC0A0(s8 tuning_delta) {
 
     arg  = tuning_delta;
     step = arg;
-    Area_GetActorSelectorPos((VECTOR*)buf, FIELD(u8, g_Self, 0x18u), FIELD(u8, g_Self, 0x1Cu));
+    Area_GetActorSelectorPos((VECTOR*)buf, LOBU(SELF(Actor)->unk_18), LOBU(SELF(Actor)->unk_1C));
     next = step;
     if (arg == 0) {
         next = 1;

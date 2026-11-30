@@ -70,6 +70,6 @@ segments:
       - [0x157C0, c, battle_screen_effects]
       - [0x16084, c, battle_ailments]
       - [0x16C18, c, battle_form_change]
-      - [0x18474, c, battle_panel_tasks]
+      - [0x18474, c, battle_panel_update]
       - [0x19FB8, .data, g_BattleCommandStepHandlers]
   - [0x1CDD0]
