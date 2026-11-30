@@ -120,10 +120,10 @@ MATCH void Battle_StartBattlerGhosts(void) {
             SELF_SET((EnemyBattler*)g_BattleEnemies + index);
         }
         (&g_BattleEffects[(u8)slot])->effect_type = 7;
-        (&g_BattleEffects[(u8)slot])->unk_06      = 0;
+        (&g_BattleEffects[(u8)slot])->slot_mode   = 0;
         (&g_BattleEffects[(u8)slot])->header.mode = 0;
         (&g_BattleEffects[(u8)slot])->header.step = 0;
-        (&g_BattleEffects[(u8)slot])->unk_29      = 3;
+        (&g_BattleEffects[(u8)slot])->action_step = 3;
         (&g_BattleEffects[(u8)slot])->unk_5C      = 0;
         (&g_BattleEffects[(u8)slot])->unk_5D      = 0;
         (&g_BattleEffects[(u8)slot])->unk_5F      = 0;

@@ -24,7 +24,7 @@ MATCH static void BMagic_PilferStart(void) {
     D_801EC330[slot & BYTE_MASK].target.party        = SELF(PartyMember);
     row                                              = (BattleWorkImage*)&g_Game.members[g_Battle.active_battler];
     *(BattleWorkImage*)&D_801EC330[slot & BYTE_MASK] = *row;
-    D_801EC330[slot & BYTE_MASK].unk_06              = 1;
+    D_801EC330[slot & BYTE_MASK].slot_mode           = 1;
     D_801EC330[slot & BYTE_MASK].header.mode         = 0;
     D_801EC330[slot & BYTE_MASK].header.step         = 0;
     D_801EC330[slot & BYTE_MASK].effect_type         = 69;

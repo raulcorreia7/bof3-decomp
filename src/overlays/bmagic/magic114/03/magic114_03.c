@@ -89,7 +89,7 @@ MATCH static void BMagic_FireWhipLaunch(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x01));
     slot                               = Battle_AllocEffect(1, 7) & BYTE_MASK;
     g_BattleEffects[slot].header.mode  = 0;
-    g_BattleEffects[slot].unk_08       = g_BattleEffectBattler->facing;
+    g_BattleEffects[slot].facing       = g_BattleEffectBattler->facing;
     g_BattleEffects[slot].target.party = g_BattleEffectBattler;
 }
 

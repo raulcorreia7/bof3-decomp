@@ -23,7 +23,7 @@ MATCH static void BMagic_MyollnirStart(void) {
     for (i = 0; i < 4; i++) {
         slot                               = Battle_AllocEffect(1, 12) & BYTE_MASK;
         work                               = SELF(PartyMember);
-        g_BattleEffects[slot].unk_03       = i;
+        g_BattleEffects[slot].sub.work     = i;
         g_BattleEffects[slot].header.mode  = 1;
         g_BattleEffects[slot].unk_0B       = i * 4;
         g_BattleEffects[slot].target.party = work;
@@ -31,7 +31,7 @@ MATCH static void BMagic_MyollnirStart(void) {
     for (i = 0; i < 4; i++) {
         slot                               = Battle_AllocEffect(1, 12) & BYTE_MASK;
         g_BattleEffects[slot].target.party = SELF(PartyMember);
-        g_BattleEffects[slot].unk_03       = i;
+        g_BattleEffects[slot].sub.work     = i;
         g_BattleEffects[slot].header.mode  = 2;
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));

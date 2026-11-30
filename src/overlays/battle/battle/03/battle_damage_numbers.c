@@ -12,26 +12,26 @@ MATCH void Battle_UpdateDamageNumber(void) {
     handlers = g_BattleDamageNumberStepHandlers;
     handlers.steps[D_801EC2E0->header.mode]();
     if (ACTOR_IN_USE(*SELF(PartyMember))) {
-        switch (D_801EC2E0->unk_07) {
+        switch (D_801EC2E0->detail.label) {
             case 0:
                 slot = D_801EC2E0;
                 if (slot->header.mode < 3U) {
-                    Battle_DrawRollingDigits(slot->unk_27);
+                    Battle_DrawRollingDigits(slot->palette);
                 } else {
-                    Battle_DrawNumber((COORD_INT(slot->pos.x) - 0xC), COORD_INT(slot->pos.y), slot->unk_27, slot->target_index.capture_count);
+                    Battle_DrawNumber((COORD_INT(slot->pos.x) - 0xC), COORD_INT(slot->pos.y), slot->palette, slot->target_index.capture_count);
                 }
                 break;
             case 1:
                 work = D_801EC2E0;
-                Battle_DrawDamageLabel(COORD_INT(work->pos.x), COORD_INT(work->pos.y), work->unk_27, 2);
+                Battle_DrawDamageLabel(COORD_INT(work->pos.x), COORD_INT(work->pos.y), work->palette, 2);
                 break;
             case 2:
                 work = D_801EC2E0;
-                Battle_DrawDamageLabel(COORD_INT(work->pos.x), COORD_INT(work->pos.y), work->unk_27, 1);
+                Battle_DrawDamageLabel(COORD_INT(work->pos.x), COORD_INT(work->pos.y), work->palette, 1);
                 break;
             case 3:
                 work = D_801EC2E0;
-                Battle_DrawDamageLabel(COORD_INT(work->pos.x), COORD_INT(work->pos.y), work->unk_27, 0);
+                Battle_DrawDamageLabel(COORD_INT(work->pos.x), COORD_INT(work->pos.y), work->palette, 0);
                 break;
             case 4:
                 break;

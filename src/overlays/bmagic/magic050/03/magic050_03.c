@@ -27,7 +27,7 @@ MATCH static void BMagic_PollenStart(void) {
         g_BattleEffects[slot].unk_0B       = i;
         g_BattleEffects[slot].target.party = work;
         g_BattleEffects[slot].arg.unk_09   = D_801EFA90[i] + 1;
-        g_BattleEffects[slot].unk_08       = SELF(PartyMember)->facing;
+        g_BattleEffects[slot].facing       = SELF(PartyMember)->facing;
         g_BattleEffects[slot].pos.x.fixed  = SELF(PartyMember)->pos.x.fixed;
         g_BattleEffects[slot].pos.y.fixed  = SELF(PartyMember)->pos.y.fixed;
         g_BattleEffects[slot].pos.z.fixed  = SELF(PartyMember)->pos.z.fixed;

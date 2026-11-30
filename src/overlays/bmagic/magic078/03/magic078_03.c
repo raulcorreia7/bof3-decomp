@@ -39,7 +39,7 @@ MATCH static void func_801EECFC(void) {
     g_BattleEffects[first].pos.z.fixed  = battler->pos.z.fixed + TO_COORD(512);
     slot                                = Battle_AllocEffect(1, 0xD);
     g_BattleEffects[slot].target.effect = &g_BattleEffects[first];
-    g_BattleEffects[slot].unk_4C        = SELF(PartyMember);
+    g_BattleEffects[slot].linked        = SELF(PartyMember);
     g_BattleEffects[slot].header.mode   = 1;
     g_BattleEffects[slot].arg.unk_09    = 0;
     g_BattleEffects[slot].pos.x.fixed   = actor->pos.x.fixed;

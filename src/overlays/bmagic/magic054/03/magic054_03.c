@@ -40,7 +40,7 @@ MATCH static void BMagic_HowlingStart(void) {
             slot                                       = (BattleWorkImage*)&D_801EC330[index & BYTE_MASK];
             *slot                                      = *image;
             work                                       = SELF(PartyMember);
-            D_801EC330[index & BYTE_MASK].unk_06       = 1;
+            D_801EC330[index & BYTE_MASK].slot_mode    = 1;
             D_801EC330[index & BYTE_MASK].header.mode  = 0;
             D_801EC330[index & BYTE_MASK].header.step  = 0;
             D_801EC330[index & BYTE_MASK].effect_type  = 0x2C;
@@ -69,7 +69,7 @@ MATCH static void BMagic_HowlingStart(void) {
             slot                                       = (BattleWorkImage*)&D_801EC330[index & BYTE_MASK];
             *slot                                      = *image;
             work                                       = SELF(PartyMember);
-            D_801EC330[index & BYTE_MASK].unk_06       = 1;
+            D_801EC330[index & BYTE_MASK].slot_mode    = 1;
             D_801EC330[index & BYTE_MASK].header.mode  = 0;
             D_801EC330[index & BYTE_MASK].header.step  = 0;
             D_801EC330[index & BYTE_MASK].effect_type  = 0x2C;

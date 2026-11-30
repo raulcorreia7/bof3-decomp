@@ -21,7 +21,7 @@ MATCH void Battle_UpdateEffects(void) {
             D_801EC2E0 = effect;
             SELF_SET(effect);
             g_BattleEffectBattler = target;
-            funcs[effect->unk_06]();
+            funcs[effect->slot_mode]();
         }
         effect++;
         i += 1;
@@ -37,7 +37,7 @@ MATCH u32 Battle_AllocEffect(u32 mode, u32 effect_type) {
     for (index = 0u; index < BATTLE_EFFECT_COUNT; index++) {
         if ((g_BattleEffects[index].header.flags & 0x1u) == 0u) {
             g_BattleEffects[index].header.flags |= 1u;
-            g_BattleEffects[index].unk_06      = mode;
+            g_BattleEffects[index].slot_mode   = mode;
             g_BattleEffects[index].effect_type = effect_type;
             return index;
         }
@@ -74,11 +74,11 @@ MATCH void Battle_ClearEffectSlots(void) {
         index += 1u;
         g_BattleEffects[n].header.flags = 0u;
         g_BattleEffects[n].effect_type  = 0u;
-        g_BattleEffects[n].unk_06       = 0u;
+        g_BattleEffects[n].slot_mode    = 0u;
         g_BattleEffects[n].header.mode  = 0u;
         g_BattleEffects[n].header.step  = 0u;
-        g_BattleEffects[n].unk_03       = 0u;
-        g_BattleEffects[n].unk_04       = 0u;
+        g_BattleEffects[n].sub.work     = 0u;
+        g_BattleEffects[n].pick.work    = 0u;
         g_BattleEffects[n].unk_48       = 0u;
         g_BattleEffects[n].unk_5D       = 0u;
         g_BattleEffects[n].unk_5E       = 0u;

@@ -93,7 +93,7 @@ MATCH static void BMagic_TemptationSpawnTargetEffects(void) {
                             slot = Battle_AllocEffect(1, 2);
                             if (slot != 0xFF) {
                                 g_BattleEffects[slot].target.party = SELF(PartyMember);
-                                g_BattleEffects[slot].unk_04       = j + 4;
+                                g_BattleEffects[slot].pick.work    = j + 4;
                                 g_BattleEffects[slot].arg.unk_09   = (j & BYTE_MASK) * 5 + 1;
                                 g_BattleEffects[slot].unk_0B       = battler;
                                 g_BattleEffects[slot].unk_0A       = (j & BYTE_MASK) * 12;
@@ -103,7 +103,7 @@ MATCH static void BMagic_TemptationSpawnTargetEffects(void) {
                             slot = Battle_AllocEffect(1, 2);
                             if (slot != 0xFF) {
                                 g_BattleEffects[slot].target.party = SELF(PartyMember);
-                                g_BattleEffects[slot].unk_04       = 8;
+                                g_BattleEffects[slot].pick.work    = 8;
                                 g_BattleEffects[slot].arg.unk_09   = (j & BYTE_MASK) * 5 + 1;
                                 g_BattleEffects[slot].unk_0B       = battler;
                                 g_BattleEffects[slot].unk_0A       = (j & BYTE_MASK) * 12;
@@ -125,7 +125,7 @@ MATCH static void BMagic_TemptationSpawnTargetEffects(void) {
                             slot = Battle_AllocEffect(1, 2);
                             if (slot != 0xFF) {
                                 g_BattleEffects[slot].target.party = SELF(PartyMember);
-                                g_BattleEffects[slot].unk_04       = j + 4;
+                                g_BattleEffects[slot].pick.work    = j + 4;
                                 g_BattleEffects[slot].arg.unk_09   = (j & BYTE_MASK) * 5 + 1;
                                 g_BattleEffects[slot].unk_0B       = i;
                                 g_BattleEffects[slot].unk_0A       = (j & BYTE_MASK) * 12;
@@ -135,7 +135,7 @@ MATCH static void BMagic_TemptationSpawnTargetEffects(void) {
                             slot = Battle_AllocEffect(1, 2);
                             if (slot != 0xFF) {
                                 g_BattleEffects[slot].target.party = SELF(PartyMember);
-                                g_BattleEffects[slot].unk_04       = 8;
+                                g_BattleEffects[slot].pick.work    = 8;
                                 g_BattleEffects[slot].arg.unk_09   = (j & BYTE_MASK) * 5 + 1;
                                 g_BattleEffects[slot].unk_0B       = i;
                                 g_BattleEffects[slot].unk_0A       = (j & BYTE_MASK) * 12;

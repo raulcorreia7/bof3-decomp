@@ -46,7 +46,7 @@ MATCH static void BMagic_ThundrBreathStart(void) {
         slot                                   = BMagic_AllocEffect() & BYTE_MASK;
         task                                   = SELF(PartyMember);
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
-        BMAGIC_EFFECT_SLOTS[slot].unk_04       = i;
+        BMAGIC_EFFECT_SLOTS[slot].pick.work    = i;
         BMAGIC_EFFECT_SLOTS[slot].unk_0B       = 0;
         BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = i * 4 + 1;
         BMAGIC_EFFECT_SLOTS[slot].target.party = task;

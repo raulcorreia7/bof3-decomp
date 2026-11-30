@@ -23,7 +23,7 @@ MATCH static void func_801EED04(void) {
                 slot                               = Battle_AllocEffect(1, 107) & BYTE_MASK;
                 work                               = SELF(PartyMember);
                 g_BattleEffects[slot].header.mode  = 0;
-                g_BattleEffects[slot].unk_04       = index;
+                g_BattleEffects[slot].pick.battler = index;
                 g_BattleEffects[slot].target.party = work;
                 g_BattleEffects[slot].arg.unk_09   = SELF(PartyMember)->param.tick * 16 + 1;
                 SELF(PartyMember)->param.tick += 1;
@@ -35,7 +35,7 @@ MATCH static void func_801EED04(void) {
                 slot                               = Battle_AllocEffect(1, 107) & BYTE_MASK;
                 work                               = SELF(PartyMember);
                 g_BattleEffects[slot].header.mode  = 0;
-                g_BattleEffects[slot].unk_04       = i;
+                g_BattleEffects[slot].pick.battler = i;
                 g_BattleEffects[slot].target.party = work;
                 g_BattleEffects[slot].arg.unk_09   = SELF(PartyMember)->param.tick * 16 + 1;
                 SELF(PartyMember)->param.tick += 1;

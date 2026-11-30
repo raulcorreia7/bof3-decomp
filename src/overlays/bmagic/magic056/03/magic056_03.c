@@ -36,7 +36,7 @@ MATCH static void BMagic_SacrificeInit(void) {
     }
     work                                = SELF(PartyMember);
     g_BattleEffects[index].header.mode  = BMAGIC_SACRIFICE_EFFECT_CLONE;
-    g_BattleEffects[index].unk_06       = 1;
+    g_BattleEffects[index].slot_mode    = 1;
     g_BattleEffects[index].header.step  = 0;
     g_BattleEffects[index].effect_type  = BMAGIC_EFFECT_SACRIFICE;
     g_BattleEffects[index].target.party = work;

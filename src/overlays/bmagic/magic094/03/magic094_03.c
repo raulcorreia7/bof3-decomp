@@ -21,7 +21,7 @@ MATCH static void func_801EEC5C(void) {
     SELF(PartyMember)->screen_y.value         = actor->screen_y.value - 16;
     effect_slot                               = Battle_AllocEffect(1, 21) & BYTE_MASK;
     g_BattleEffects[effect_slot].target.party = SELF(PartyMember);
-    g_BattleEffects[effect_slot].unk_08       = actor->facing;
+    g_BattleEffects[effect_slot].facing       = actor->facing;
     g_BattleEffects[effect_slot].pos.x.fixed  = actor->pos.x.fixed;
     g_BattleEffects[effect_slot].pos.y.fixed  = actor->pos.y.fixed;
     g_BattleEffects[effect_slot].pos.z.fixed  = actor->pos.z.fixed;

@@ -54,7 +54,7 @@ MATCH static void BMagic_BenedictionSpawn(void) {
                     slot                               = Battle_AllocEffect(1, 8) & BYTE_MASK;
                     work                               = SELF(PartyMember);
                     g_BattleEffects[slot].header.mode  = 0;
-                    g_BattleEffects[slot].unk_04       = i;
+                    g_BattleEffects[slot].pick.battler = i;
                     g_BattleEffects[slot].arg.unk_09   = row * 0x28 + 1;
                     g_BattleEffects[slot].target.party = work;
                     SELF(PartyMember)->param.tick += 1;

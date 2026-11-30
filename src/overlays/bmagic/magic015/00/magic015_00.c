@@ -30,7 +30,7 @@ MATCH static void BMagic_ChargeInit(void) {
         g_BattleEffects[index & BYTE_MASK].effect_type  = BMAGIC_EFFECT_CHARGE_FLYING_KICK;
         g_BattleEffects[index & BYTE_MASK].header.mode  = BMAGIC_CHARGE_EFFECT_TRAIL;
         g_BattleEffects[index & BYTE_MASK].header.step  = 0;
-        g_BattleEffects[index & BYTE_MASK].unk_06       = 1;
+        g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;
         g_BattleEffects[index & BYTE_MASK].arg.unk_09   = (i ^ 3) + 1;
         g_BattleEffects[index & BYTE_MASK].unk_0B       = i ^ 3;
         g_BattleEffects[index & BYTE_MASK].target.party = work;
@@ -39,7 +39,7 @@ MATCH static void BMagic_ChargeInit(void) {
     index = Battle_AllocEffect(1, BMAGIC_EFFECT_CHARGE_FLYING_KICK);
     Effect_CopyActiveBattlerToSlot(index);
     owner                                           = SELF(PartyMember);
-    g_BattleEffects[index & BYTE_MASK].unk_06       = 1;
+    g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;
     g_BattleEffects[index & BYTE_MASK].header.mode  = BMAGIC_CHARGE_EFFECT_LEAD;
     g_BattleEffects[index & BYTE_MASK].header.step  = 0;
     g_BattleEffects[index & BYTE_MASK].effect_type  = BMAGIC_EFFECT_CHARGE_FLYING_KICK;
@@ -89,7 +89,7 @@ MATCH static void func_801EF2B4(void) {
         Effect_CopyActiveBattlerToSlot(index);
         work                                            = SELF(PartyMember);
         g_BattleEffects[index & BYTE_MASK].header.mode  = 2;
-        g_BattleEffects[index & BYTE_MASK].unk_06       = 1;
+        g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;
         g_BattleEffects[index & BYTE_MASK].effect_type  = BMAGIC_EFFECT_CHARGE_FLYING_KICK;
         g_BattleEffects[index & BYTE_MASK].header.step  = 0;
         g_BattleEffects[index & BYTE_MASK].unk_0B       = i;
@@ -135,7 +135,7 @@ MATCH static void BMagic_FlyingKickInit(void) {
     Effect_CopyActiveBattlerToSlot(index);
     work                                            = SELF(PartyMember);
     g_BattleEffects[index & BYTE_MASK].header.mode  = BMAGIC_FLYING_KICK_EFFECT_IMAGE;
-    g_BattleEffects[index & BYTE_MASK].unk_06       = 1;
+    g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;
     g_BattleEffects[index & BYTE_MASK].header.step  = 0;
     g_BattleEffects[index & BYTE_MASK].effect_type  = BMAGIC_EFFECT_CHARGE_FLYING_KICK;
     g_BattleEffects[index & BYTE_MASK].arg.unk_09   = 0;

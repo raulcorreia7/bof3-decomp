@@ -60,8 +60,8 @@ MATCH static void BMagic_WarShoutRally(void) {
                     slot                               = Battle_AllocEffect(1, 89);
                     work                               = SELF(PartyMember);
                     g_BattleEffects[slot].header.mode  = 1;
-                    g_BattleEffects[slot].unk_03       = i;
-                    g_BattleEffects[slot].unk_04       = 2;
+                    g_BattleEffects[slot].sub.work     = i;
+                    g_BattleEffects[slot].pick.work    = 2;
                     g_BattleEffects[slot].target.party = work;
                     g_BattleEffects[slot].pos.x        = g_BattleEnemyBattlers[i].pos.x;
                     g_BattleEffects[slot].pos.y        = g_BattleEnemyBattlers[i].pos.y;
@@ -75,8 +75,8 @@ MATCH static void BMagic_WarShoutRally(void) {
                     slot                               = Battle_AllocEffect(1, 89);
                     work                               = SELF(PartyMember);
                     g_BattleEffects[slot].header.mode  = 1;
-                    g_BattleEffects[slot].unk_04       = 2;
-                    g_BattleEffects[slot].unk_03       = i;
+                    g_BattleEffects[slot].pick.work    = 2;
+                    g_BattleEffects[slot].sub.work     = i;
                     g_BattleEffects[slot].target.party = work;
                     g_BattleEffects[slot].pos.x        = g_Game.members[i].pos.x;
                     g_BattleEffects[slot].pos.y        = g_Game.members[i].pos.y;

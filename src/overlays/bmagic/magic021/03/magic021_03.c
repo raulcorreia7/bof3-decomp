@@ -45,7 +45,7 @@ MATCH static void func_801EED30(void) {
         *(BattleWorkImage*)slot = *image;
     }
     work                                = SELF(PartyMember);
-    g_BattleEffects[index].unk_06       = 1;
+    g_BattleEffects[index].slot_mode    = 1;
     g_BattleEffects[index].header.mode  = 0;
     g_BattleEffects[index].header.step  = 0;
     g_BattleEffects[index].effect_type  = 9;

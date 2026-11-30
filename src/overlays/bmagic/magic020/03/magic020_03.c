@@ -27,14 +27,14 @@ MATCH static void BMagic_DisembowelStart(void) {
         g_BattleEffects[index & BYTE_MASK].header.mode  = 1;
         g_BattleEffects[index & BYTE_MASK].effect_type  = 46;
         g_BattleEffects[index & BYTE_MASK].header.step  = 0;
-        g_BattleEffects[index & BYTE_MASK].unk_06       = 1;
+        g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;
         g_BattleEffects[index & BYTE_MASK].arg.unk_09   = (i ^ 3) + 1;
         g_BattleEffects[index & BYTE_MASK].unk_0B       = i ^ 3;
     }
     index = Battle_AllocEffect(1, 46);
     Effect_CopyActiveBattlerToSlot(index);
     g_BattleEffects[index & BYTE_MASK].target.party = SELF(PartyMember);
-    g_BattleEffects[index & BYTE_MASK].unk_06       = 1;
+    g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;
     g_BattleEffects[index & BYTE_MASK].header.mode  = 0;
     g_BattleEffects[index & BYTE_MASK].header.step  = 0;
     g_BattleEffects[index & BYTE_MASK].effect_type  = 46;

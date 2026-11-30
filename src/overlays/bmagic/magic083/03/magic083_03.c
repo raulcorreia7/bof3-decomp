@@ -29,9 +29,9 @@ MATCH static void func_801EED04(void) {
                 slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_SHIELD) & BYTE_MASK;
                 owner                              = SELF(PartyMember);
                 g_BattleEffects[slot].header.mode  = 0;
-                g_BattleEffects[slot].unk_03       = i;
+                g_BattleEffects[slot].sub.battler  = i;
                 g_BattleEffects[slot].target.party = owner;
-                g_BattleEffects[slot].unk_04       = SELF(PartyMember)->pick.variant;
+                g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant;
                 g_BattleEffects[slot].unk_0B       = count;
                 g_BattleEffects[slot].arg.unk_09   = (count * 16) + 1;
                 g_BattleEffects[slot].pos.x.fixed  = g_BattleEnemyBattlers[i].pos.x.fixed;
@@ -47,9 +47,9 @@ MATCH static void func_801EED04(void) {
                 slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_SHIELD) & BYTE_MASK;
                 owner                              = SELF(PartyMember);
                 g_BattleEffects[slot].header.mode  = 0;
-                g_BattleEffects[slot].unk_03       = i;
+                g_BattleEffects[slot].sub.battler  = i;
                 g_BattleEffects[slot].target.party = owner;
-                g_BattleEffects[slot].unk_04       = SELF(PartyMember)->pick.variant;
+                g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant;
                 g_BattleEffects[slot].unk_0B       = count;
                 g_BattleEffects[slot].arg.unk_09   = (count * 16) + 1;
                 g_BattleEffects[slot].pos.x.fixed  = g_Game.members[i].pos.x.fixed;
@@ -135,9 +135,9 @@ MATCH static void BMagic_ShieldBattlerGlow(void) {
                 owner                                  = SELF(PartyMember);
                 BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
                 BMAGIC_EFFECT_SLOTS[slot].header.step  = 0;
-                BMAGIC_EFFECT_SLOTS[slot].unk_03       = base + (i << 4);
+                BMAGIC_EFFECT_SLOTS[slot].sub.battler  = base + (i << 4);
                 BMAGIC_EFFECT_SLOTS[slot].target.party = owner;
-                BMAGIC_EFFECT_SLOTS[slot].unk_04       = SELF(PartyMember)->pick.variant;
+                BMAGIC_EFFECT_SLOTS[slot].pick.variant = SELF(PartyMember)->pick.variant;
                 BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i * 10;
                 BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = i * 8 + 1;
                 BMAGIC_EFFECT_SLOTS[slot].unk_0A       = 1;

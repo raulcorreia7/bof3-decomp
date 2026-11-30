@@ -24,7 +24,7 @@ MATCH static void BMagic_BlizzardStart(void) {
         slot                               = Battle_AllocEffect(1, 76) & BYTE_MASK;
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].arg.unk_09   = D_801F0498[i] + 1;
-        g_BattleEffects[slot].unk_04       = i;
+        g_BattleEffects[slot].pick.variant = i;
         SELF(PartyMember)->param.tick += 1;
     }
     BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);

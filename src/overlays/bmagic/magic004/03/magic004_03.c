@@ -33,7 +33,7 @@ MATCH static void BMagic_ThundrStrikeStart(void) {
     owner                              = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].header.step  = 0;
-    g_BattleEffects[slot].unk_06       = 1;
+    g_BattleEffects[slot].slot_mode    = 1;
     g_BattleEffects[slot].effect_type  = 70;
     g_BattleEffects[slot].target.party = owner;
     SELF(PartyMember)->param.tick++;
@@ -41,8 +41,8 @@ MATCH static void BMagic_ThundrStrikeStart(void) {
     parent                             = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
     g_BattleEffects[slot].target.party = parent;
-    g_BattleEffects[slot].unk_03       = SELF(PartyMember)->sub.step;
-    g_BattleEffects[slot].unk_04       = SELF(PartyMember)->pick.variant;
+    g_BattleEffects[slot].sub.step     = SELF(PartyMember)->sub.step;
+    g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant;
     SELF(PartyMember)->param.tick++;
     g_BattleEffectBattler->header.flags |= ACTOR_FLAG_HIDDEN;
     g_Battle.flags |= BATTLE_STATE_DAMAGE_APPLIED;

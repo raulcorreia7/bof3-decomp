@@ -913,8 +913,8 @@ MATCH void Battle_EnemyRecoilApply(void) {
         } else {
             slot                               = Battle_AllocEffect(0, 1) & BYTE_MASK;
             g_BattleEffects[slot].target.party = SELF(PartyMember);
-            g_BattleEffects[slot].unk_07       = 3;
-            g_BattleEffects[slot].unk_27       = 0;
+            g_BattleEffects[slot].detail.label = 3;
+            g_BattleEffects[slot].palette      = 0;
         }
         SELF(PartyMember)->sub.step = SELF(PartyMember)->sub.step + 1;
     }

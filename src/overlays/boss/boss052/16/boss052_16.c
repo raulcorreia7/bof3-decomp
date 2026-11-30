@@ -69,10 +69,10 @@ MATCH static void func_800C19CC(void) {
     *slot                                                = *row;
     g_BattleEffects[effect_slot & BYTE_MASK].header.mode = 0;
     g_BattleEffects[effect_slot & BYTE_MASK].header.step = 0;
-    g_BattleEffects[effect_slot & BYTE_MASK].unk_06      = 3;
+    g_BattleEffects[effect_slot & BYTE_MASK].slot_mode   = 3;
     g_BattleEffects[effect_slot & BYTE_MASK].effect_type = 4;
     g_BattleEffects[effect_slot & BYTE_MASK].arg.unk_09  = 0;
-    g_BattleEffects[effect_slot & BYTE_MASK].unk_29      = 3;
+    g_BattleEffects[effect_slot & BYTE_MASK].action_step = 3;
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"

@@ -18,7 +18,7 @@
                 slot                               = Battle_AllocEffect(1, (handler)) & BYTE_MASK; \
                 g_BattleEffects[slot].target.party = g_Self;                                       \
                 g_BattleEffects[slot].header.mode  = 0;                                            \
-                g_BattleEffects[slot].unk_04       = battler;                                      \
+                g_BattleEffects[slot].pick.battler = battler;                                      \
                 g_BattleEffects[slot].arg.unk_09   = count * 28 + 1;                               \
                 count++;                                                                           \
                 SELF(PartyMember)->param.tick += 1;                                                \
@@ -30,7 +30,7 @@
                 slot                               = Battle_AllocEffect(1, (handler)) & BYTE_MASK; \
                 g_BattleEffects[slot].target.party = g_Self;                                       \
                 g_BattleEffects[slot].header.mode  = 0;                                            \
-                g_BattleEffects[slot].unk_04       = i;                                            \
+                g_BattleEffects[slot].pick.battler = i;                                            \
                 g_BattleEffects[slot].arg.unk_09   = count * 28 + 1;                               \
                 count++;                                                                           \
                 SELF(PartyMember)->param.tick += 1;                                                \

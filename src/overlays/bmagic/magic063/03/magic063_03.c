@@ -45,7 +45,7 @@ MATCH static void BMagic_SuddenDeathSpawn(void) {
             slot                               = Battle_AllocEffect(1, 104);
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             g_BattleEffects[slot].header.mode  = 0;
-            g_BattleEffects[slot].unk_04       = battler;
+            g_BattleEffects[slot].pick.work    = battler;
             SELF(PartyMember)->param.tick += 1;
         }
     }
@@ -55,7 +55,7 @@ MATCH static void BMagic_SuddenDeathSpawn(void) {
             slot                               = Battle_AllocEffect(1, 104);
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             g_BattleEffects[slot].header.mode  = 0;
-            g_BattleEffects[slot].unk_04       = i;
+            g_BattleEffects[slot].pick.work    = i;
             SELF(PartyMember)->param.tick += 1;
         }
     }

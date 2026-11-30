@@ -52,7 +52,7 @@ MATCH static void BMagic_KyrieStart(void) {
         slot                               = Battle_AllocEffect(1, 51);
         owner                              = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
-        g_BattleEffects[slot].unk_04       = i;
+        g_BattleEffects[slot].pick.variant = i;
         g_BattleEffects[slot].target.party = owner;
         SELF(PartyMember)->param.tick++;
     }

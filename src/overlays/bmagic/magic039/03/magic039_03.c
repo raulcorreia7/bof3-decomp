@@ -21,7 +21,7 @@ MATCH static void BMagic_FocusStart(void) {
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
         g_BattleEffects[slot].target.party = work;
-        g_BattleEffects[slot].unk_04       = SELF(PartyMember)->pick.variant - 2;
+        g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant - 2;
     }
     SELF(PartyMember)->param.tick += 1;
     for (i = 0; i < 8; i++) {
@@ -31,7 +31,7 @@ MATCH static void BMagic_FocusStart(void) {
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 1;
         g_BattleEffects[slot].target.party = work;
-        g_BattleEffects[slot].unk_04       = SELF(PartyMember)->pick.variant - 2;
+        g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant - 2;
         g_BattleEffects[slot].unk_0B       = i;
         g_BattleEffects[slot].arg.unk_09   = D_801F041C[i] + 9;
         SELF(PartyMember)->param.tick += 1;

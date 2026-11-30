@@ -33,8 +33,8 @@ MATCH static void func_801EEC5C(void) {
             if (!(Battle_SlotIsBlocked(side) & BYTE_MASK)) {
                 slot                               = Battle_AllocEffect(1, 55);
                 g_BattleEffects[slot].target.party = SELF(PartyMember);
-                g_BattleEffects[slot].unk_03       = side;
-                g_BattleEffects[slot].unk_04       = i;
+                g_BattleEffects[slot].sub.battler  = side;
+                g_BattleEffects[slot].pick.battler = i;
                 g_BattleEffects[slot].arg.unk_09   = delay;
                 SELF(PartyMember)->param.tick++;
                 delay += 8;
@@ -45,8 +45,8 @@ MATCH static void func_801EEC5C(void) {
             if (!(Battle_SlotIsBlocked((u8)i) & BYTE_MASK)) {
                 slot                               = Battle_AllocEffect(1, 55);
                 g_BattleEffects[slot].target.party = SELF(PartyMember);
-                g_BattleEffects[slot].unk_03       = i;
-                g_BattleEffects[slot].unk_04       = i;
+                g_BattleEffects[slot].sub.battler  = i;
+                g_BattleEffects[slot].pick.battler = i;
                 g_BattleEffects[slot].arg.unk_09   = delay;
                 SELF(PartyMember)->param.tick++;
                 delay += 8;

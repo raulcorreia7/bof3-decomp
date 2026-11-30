@@ -31,7 +31,7 @@ MATCH static void BMagic_NueStompStart(void) {
         *(BattleWorkImage*)slot = *image;
     }
     work                                            = SELF(PartyMember);
-    g_BattleEffects[index & BYTE_MASK].unk_06       = 1;
+    g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;
     g_BattleEffects[index & BYTE_MASK].header.mode  = 0;
     g_BattleEffects[index & BYTE_MASK].header.step  = 0;
     g_BattleEffects[index & BYTE_MASK].effect_type  = 73;
@@ -254,7 +254,7 @@ MATCH static void BMagic_NueStompJumpStart(void) {
         *(BattleWorkImage*)slot = *image;
     }
     work                                            = SELF(PartyMember);
-    g_BattleEffects[index & BYTE_MASK].unk_06       = 1;
+    g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;
     g_BattleEffects[index & BYTE_MASK].header.mode  = 0;
     g_BattleEffects[index & BYTE_MASK].header.step  = 0;
     g_BattleEffects[index & BYTE_MASK].effect_type  = 79;

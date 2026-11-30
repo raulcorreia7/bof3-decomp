@@ -29,32 +29,32 @@ MATCH void Battle_QueueAction(s16 amount, u8 battler_index) {
 
     if (amount < 0) {
         g_BattleEffects[action_slot].target_index.target_index = ABS(amount);
-        g_BattleEffects[action_slot].unk_27                    = 6u;
+        g_BattleEffects[action_slot].palette                   = 6u;
     } else {
         g_BattleEffects[action_slot].target_index.target_index = amount;
-        g_BattleEffects[action_slot].unk_27                    = 0u;
+        g_BattleEffects[action_slot].palette                   = 0u;
     }
 
     if (!(target_flags & BATTLE_HIT_HP)) {
-        g_BattleEffects[action_slot].unk_07 = 4u;
+        g_BattleEffects[action_slot].detail.label = 4u;
         return;
     }
     if (!(target_flags & BATTLE_HIT_HP_LANDED)) {
         if (target_flags & BATTLE_HIT_HP_MAX) {
-            g_BattleEffects[action_slot].unk_27 = 6u;
-            g_BattleEffects[action_slot].unk_07 = 2u;
+            g_BattleEffects[action_slot].palette      = 6u;
+            g_BattleEffects[action_slot].detail.label = 2u;
             return;
         }
     }
     if (amount != 0) {
-        g_BattleEffects[action_slot].unk_07 = 0u;
+        g_BattleEffects[action_slot].detail.label = 0u;
         return;
     }
     if (!(target_flags & BATTLE_HIT_HP_LANDED)) {
-        g_BattleEffects[action_slot].unk_07 = 3u;
+        g_BattleEffects[action_slot].detail.label = 3u;
         return;
     }
-    g_BattleEffects[action_slot].unk_07 = 0u;
+    g_BattleEffects[action_slot].detail.label = 0u;
 }
 
 /* allocates a queued battle-action slot, binds it to a battler,
@@ -80,24 +80,24 @@ MATCH void Battle_QueueActionEffect(s16 target_index, u8 battler_index) {
 
     if (target_index < 0) {
         g_BattleEffects[action_slot].target_index.target_index = ABS(target_index);
-        g_BattleEffects[action_slot].unk_27                    = 1u;
+        g_BattleEffects[action_slot].palette                   = 1u;
     } else {
         g_BattleEffects[action_slot].target_index.target_index = target_index;
-        g_BattleEffects[action_slot].unk_27                    = 2u;
+        g_BattleEffects[action_slot].palette                   = 2u;
     }
 
     if (!(target_flags & BATTLE_HIT_AP)) {
-        g_BattleEffects[action_slot].unk_07 = 4u;
+        g_BattleEffects[action_slot].detail.label = 4u;
         return;
     }
     if (target_flags & BATTLE_HIT_AP_LANDED) {
-        g_BattleEffects[action_slot].unk_07 = 0u;
+        g_BattleEffects[action_slot].detail.label = 0u;
     } else if (target_flags & BATTLE_HIT_AP_MAX) {
-        g_BattleEffects[action_slot].unk_27 = 1u;
-        g_BattleEffects[action_slot].unk_07 = 2u;
+        g_BattleEffects[action_slot].palette      = 1u;
+        g_BattleEffects[action_slot].detail.label = 2u;
         return;
     } else {
-        g_BattleEffects[action_slot].unk_07 = 0u;
+        g_BattleEffects[action_slot].detail.label = 0u;
     }
 }
 
@@ -328,15 +328,15 @@ MATCH void func_800AB910(void) {
     target                             = g_Battle.active_battler;
     if ((u32)target < 3) {
         if (((BattleTurn*)D_80146390)->damage_flags.value & 2) {
-            g_BattleEffects[slot].unk_07 = 7;
+            g_BattleEffects[slot].detail.sound = 7;
         } else {
-            g_BattleEffects[slot].unk_07 = g_Weapons[g_Game.members[target].chr.equip.weapon].sound;
+            g_BattleEffects[slot].detail.sound = g_Weapons[g_Game.members[target].chr.equip.weapon].sound;
         }
     } else {
         if (((BattleTurn*)D_80146390)->damage_flags.value & 2) {
-            g_BattleEffects[slot].unk_07 = 7;
+            g_BattleEffects[slot].detail.sound = 7;
         } else {
-            g_BattleEffects[slot].unk_07 = ENEMY_COMBATANT(target).unk_F1;
+            g_BattleEffects[slot].detail.sound = ENEMY_COMBATANT(target).unk_F1;
         }
     }
     work = SELF(PartyMember);
@@ -346,12 +346,12 @@ MATCH void func_800AB910(void) {
         panel_index                    = work->facing * 2 + current->chr.character_id * 8;
         g_BattleEffects[slot].screen_y = work->screen_y.value + (s8)g_BattlePanelOffsets[panel_index + 1];
         g_BattleEffects[slot].depth    = work->depth;
-        g_BattleEffects[slot].unk_08   = g_Game.members[work->slot].facing;
+        g_BattleEffects[slot].facing   = g_Game.members[work->slot].facing;
     } else {
         g_BattleEffects[slot].screen_x = work->screen_x.value + g_BattleCurrentEnemy->panel_offset_x;
         g_BattleEffects[slot].screen_y = work->screen_y.value + g_BattleCurrentEnemy->panel_offset_y;
         g_BattleEffects[slot].depth    = work->depth;
-        g_BattleEffects[slot].unk_08   = ENEMY_COMBATANT(work->slot).unk_08;
+        g_BattleEffects[slot].facing   = ENEMY_COMBATANT(work->slot).unk_08;
     }
 }
 
