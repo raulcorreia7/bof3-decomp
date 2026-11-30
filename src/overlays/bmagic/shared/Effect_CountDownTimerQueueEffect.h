@@ -3,9 +3,9 @@
 MATCH static void Effect_CountDownTimerQueueEffect(void) {
     PartyMember* work;
 
-    work         = SELF(PartyMember);
-    work->unk_09 = work->unk_09 - 1;
-    if (work->unk_09 == 0) {
+    work            = SELF(PartyMember);
+    work->arg.count = work->arg.count - 1;
+    if (work->arg.count == 0) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
         SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
     }

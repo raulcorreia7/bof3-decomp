@@ -3,7 +3,7 @@
 #include "area099_13.h"
 
 /* func_801F2E9C */
-MATCH void Area_HopStart(void) {
+MATCH static void Area_HopStart(void) {
     Actor* work;
 
     SELF(Actor)->timer        = 0;

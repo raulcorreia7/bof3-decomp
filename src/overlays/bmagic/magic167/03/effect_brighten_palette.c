@@ -29,7 +29,7 @@ MATCH static void func_801EF31C(void) {
     SYS_DISPATCH_BYTE(D_801F08B8, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrix();
-        D_1F800004 = SELF(PartyMember)->unk_09 * 5;
+        D_1F800004 = SELF(PartyMember)->arg.count * 5;
         BMagic_LastResortRingDrawDisc();
         BMagic_LastResortRingDrawBand();
         PopMatrix();
@@ -136,8 +136,8 @@ MATCH static void BMagic_LastResortBeamRun(void) {
 MATCH static void func_801EFA70(void) {
     u8 timer;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         SELF(PartyMember)->timer       = 1;
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
@@ -149,12 +149,12 @@ MATCH static void BMagic_LastResortBeamRise(void) {
     u8 timer;
 
     SELF(PartyMember)->param.tick += 2;
-    SELF(PartyMember)->unk_09 += 1;
+    SELF(PartyMember)->arg.count += 1;
     timer = SELF(PartyMember)->timer;
     if (timer < 16U) {
         SELF(PartyMember)->timer = timer + 1;
     }
-    if (SELF(PartyMember)->unk_09 == 0x18) {
+    if (SELF(PartyMember)->arg.count == 0x18) {
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -162,9 +162,9 @@ MATCH static void BMagic_LastResortBeamRise(void) {
 /* func_801EFB5C */
 MATCH static void BMagic_LastResortBeamShrink(void) {
     SELF(PartyMember)->param.tick += 2;
-    SELF(PartyMember)->unk_09 += 1;
+    SELF(PartyMember)->arg.count += 1;
     SELF(PartyMember)->timer -= 1;
-    if (SELF(PartyMember)->unk_09 == 0x28) {
+    if (SELF(PartyMember)->arg.count == 0x28) {
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -198,8 +198,8 @@ MATCH static void BMagic_LastResortBeamDrawColumn(void) {
     s32      y;
 
     g_ScratchPad.cells.words[3] = (SELF(PartyMember)->param.tick & 0x1F) << 7;
-    g_ScratchPad.cells.words[0] = 0xC0 - SELF(PartyMember)->unk_09 * 2;
-    g_ScratchPad.cells.words[2] = -(SELF(PartyMember)->unk_09 * 12);
+    g_ScratchPad.cells.words[0] = 0xC0 - SELF(PartyMember)->arg.count * 2;
+    g_ScratchPad.cells.words[2] = -(SELF(PartyMember)->arg.count * 12);
     span                        = SELF(PartyMember)->timer * 2;
     rim.vx                      = FIXED_MUL(rsin(g_ScratchPad.cells.words[3]), g_ScratchPad.cells.words[0]);
     rim.vy                      = FIXED_MUL(rcos(g_ScratchPad.cells.words[3]), g_ScratchPad.cells.words[0]);
@@ -207,8 +207,8 @@ MATCH static void BMagic_LastResortBeamDrawColumn(void) {
     join                        = span;
     for (i = 1; i < SELF(PartyMember)->timer; i++) {
         g_ScratchPad.cells.words[3] = ((SELF(PartyMember)->param.tick - i) & 0x1F) << 7;
-        g_ScratchPad.cells.words[0] = 0xC0 - (SELF(PartyMember)->unk_09 - i) * 2;
-        g_ScratchPad.cells.words[2] = -((SELF(PartyMember)->unk_09 - i) * 12);
+        g_ScratchPad.cells.words[0] = 0xC0 - (SELF(PartyMember)->arg.count - i) * 2;
+        g_ScratchPad.cells.words[2] = -((SELF(PartyMember)->arg.count - i) * 12);
         span                        = SELF(PartyMember)->timer * 3 - i / 2;
 
         /* The join face: this tick's rim against the rim point the previous tick left. */
@@ -235,7 +235,7 @@ MATCH static void BMagic_LastResortBeamDrawColumn(void) {
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
                       &depth, &flag);
         if (SELF(PartyMember)->header.step == 2) {
-            shade                       = i - (24 - SELF(PartyMember)->unk_09);
+            shade                       = i - (24 - SELF(PartyMember)->arg.count);
             g_ScratchPad.cells.words[1] = shade;
             if (shade >= 17) {
                 shade                       = 15;
@@ -340,7 +340,7 @@ MATCH static void BMagic_LastResortBeamDrawColumn(void) {
 
 /* func_801F05C8 */
 MATCH static void BMagic_LastResortBeamDrawSparks(s32 step) {
-    TILE_1*      primitive;
+    TILE_1*      prim;
     PartyMember* work;
     s32*         angle;
     s32*         shade;
@@ -359,7 +359,7 @@ MATCH static void BMagic_LastResortBeamDrawSparks(s32 step) {
     i     = 1;
     angle = &D_1F80000C;
     for (; i < 24; i += step) {
-        if (i >= SELF(PartyMember)->unk_09) {
+        if (i >= SELF(PartyMember)->arg.count) {
             break;
         }
         if (SELF(PartyMember)->header.step == 3) {
@@ -379,8 +379,8 @@ MATCH static void BMagic_LastResortBeamDrawSparks(s32 step) {
         work                      = SELF(PartyMember);
         turn                      = ((work->param.tick - i) & 0x1F) << 7;
         angle[0]                  = turn;
-        angle[-3]                 = 0xC0 - (work->unk_09 - i) * 2;
-        angle[-1]                 = -((work->unk_09 - i) * 12);
+        angle[-3]                 = 0xC0 - (work->arg.count - i) * 2;
+        angle[-1]                 = -((work->arg.count - i) * 12);
         g_ScratchPadVectors[0].vx = FIXED_MUL(rsin(turn), angle[-3]);
         g_ScratchPadVectors[0].vy = FIXED_MUL(rcos(angle[0]), angle[-3]);
         g_ScratchPadVectors[0].vz = angle[-1] + height + 8;
@@ -392,12 +392,12 @@ MATCH static void BMagic_LastResortBeamDrawSparks(s32 step) {
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
         Area_CellAddPrim(x, y, 0, sizeof(DR_MODE));
-        primitive = GFX_CURSOR(TILE_1);
-        SetTile1(primitive);
-        PSX_SET_SEMI_TRANSPARENT(primitive);
-        RotTransPers(g_ScratchPadVectors, (long*)&primitive->x0, &p, &flag);
+        prim = GFX_CURSOR(TILE_1);
+        SetTile1(prim);
+        PSX_SET_SEMI_TRANSPARENT(prim);
+        RotTransPers(g_ScratchPadVectors, (long*)&prim->x0, &p, &flag);
         shade = &D_1F800004;
-        setRGB0(primitive, *shade, *shade, *shade);
+        setRGB0(prim, *shade, *shade, *shade);
         /* Retail advances the cell by 0x24 bytes here, more than the tile takes. */
         Area_CellAddPrim(x, y, 0, 0x24);
     }

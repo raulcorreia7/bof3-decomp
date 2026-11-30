@@ -535,26 +535,12 @@ void func_801D130C(void);
 /* func_801D1434 */
 void Fishing_HudTintDarken(void);
 void func_801D1538(void);
-/* func_801D159C */
-void Fishing_DrawHUD(s16 panel_x, s16 panel_y);
-/* func_801D1744 */
-void Fishing_DrawGaugeGradient(s16 panel_x, s16 panel_y, u8 column_shade);
-/* func_801D1818 */
-void Fishing_DrawGaugeMarker(s16 sprite_x, s16 sprite_y, u8 icon_index);
-/* func_801D18CC */
-void Fishing_DrawIcon(s16 sprite_x, s16 sprite_y, u8 icon_index);
-/* func_801D195C */
-void Fishing_DrawDepthGauge(s16 panel_x, s16 panel_y);
 /* func_801D1B54 */
 void Fishing_CastGaugeInit(void);
-/* func_801D1B88 */
-void Fishing_DrawGaugeFill(s16 quad_x, s16 quad_y, s16 quad_width, u8 corner_shade);
 /* func_801D1CF0 */
 void Fishing_CastGaugeSweep(void);
 /* func_801D1F38 */
 void Fishing_CastGaugeShowGear(void);
-/* func_801D2034 */
-void Fishing_DrawIconStrip(s16 strip_x, s16 strip_y, u8 icon_mode, s32 icon_count);
 /* func_801D210C */
 void Fishing_LureCast(void);
 /* func_801D23F4 */
@@ -569,14 +555,10 @@ void Fishing_LureHooked(void);
 void Fishing_ActorInit(void);
 /* func_801D2AE0 */
 void Fishing_ActorFollow(void);
-/* func_801D2C34 */
-void Fishing_DrawFishArrow(s16 x, s16 y, s8 flip, u8 ot_index);
 /* func_801D2D74 */
 void Fishing_ReelGaugeInit(void);
 /* func_801D2DC4 */
 void Fishing_ReelGaugeUpdate(void);
-/* func_801D3244 */
-void Fishing_DrawReelCursor(s16 panel_x, s16 panel_y, u8 panel_width, s8 u_offset, u8 ot_layer, s8 is_enabled);
 /* func_801D339C */
 void Fishing_PopupInit(void);
 /* func_801D34A0 */
@@ -666,7 +648,6 @@ void func_801D6684(void);
 /* func_801D69E8 */
 void Fishing_RunSubStep_801D69E8(void);
 void func_801D6A2C(void);
-void func_801D6B28(s8 panel_type);
 void func_801D6CB0(void);
 /* Fishing_RunSubStep_801D6EC4 */
 /* Fishing_RunSubStep_801D6EC4 */
@@ -674,38 +655,18 @@ void func_801D6CB0(void);
 void Fishing_RunSubStep_801D6EC4(void);
 void func_801D6F08(void);
 void func_801D6F34(void);
-/* func_801D72E4 */
-void Fishing_DrawRecordWindow(s16 panel_x, s16 panel_y);
-/* func_801D7784 */
-void Fishing_DrawRecordHeader(s16 list_x, s16 list_y);
 /* func_801D799C */
 void Fishing_DrawWindowFill(s16 x, s16 y, u8 height, u8 style);
-/* func_801D7B64 */
-void Fishing_DrawPageNumber(void);
 /* func_801D7C10 */
 void Fishing_DrawTabs(s32 x, s32 y, s32 flags);
-/* func_801D7D68 */
-void Fishing_DrawTab(s16 x, s16 y, u8 column_mode);
 /* func_801D7EB0 */
 void Fishing_ShopDrawRodList(s16 x, u16 y);
-/* func_801D8248 */
-void Fishing_ShopDrawMarker(s16 x, s16 y, u8 height);
 /* func_801D8364 */
 void Fishing_ShopDrawLureList(s16 panel_x, s16 panel_y);
 /* func_801D88E0 */
 void Fishing_ShopDrawEquipment(s16 x, s16 y);
-/* func_801D8D70 */
-void Fishing_ShopDrawPanelFrame(s32 x, s32 y);
-/* func_801D90FC */
-void Fishing_ShopDrawListHeader(s32 x, s16 y);
-/* func_801D934C */
-void Fishing_DrawWindowBody(u16 x, u16 y, u16 width, u16 height);
 /* func_801D9534 */
 s32  Fishing_DrawWindowFrame(s16 frame_x, u16 frame_y, s16 frame_width, s16 frame_height, u8 frame_mode);
-/* func_801D95C4 */
-void Fishing_DrawWindowOutline(u16 x, u16 y, u16 w, u16 h, u8 shade);
-/* func_801D9740 */
-void Fishing_DrawGlyph(u8 color, u8* pixels, u8 mask, s16 value);
 /* func_801D9B58 */
 void Fishing_EntryRun(void);
 /* func_801D9B9C */
@@ -763,9 +724,6 @@ void Fishing_HookedRun(void);
 void Fishing_HookedStart(void);
 /* func_801DAFBC */
 void Fishing_HookedWaitBanner(void);
-/* func_801DB04C */
-void Fishing_ReelSetSpeed(void);
-void func_801DB0AC(void);
 /* func_801DB140 */
 void Fishing_HookedReel(void);
 /* func_801DB554 */
@@ -857,21 +815,10 @@ void func_801DDC0C(void);
 void func_801DDC54(void);
 void func_801DDCB8(void);
 void func_801DDCF8(void);
-/* func_801DDD4C */
-void Fishing_ReelPlaySE(void);
 /* func_801DDDBC */
 void Fishing_FailStart(void);
-/* func_801DDE2C */
-void Fishing_SelectGear(void);
 /* func_801DDE94 */
 void Fishing_BannerRequest(s8 request);
-void func_801DDEEC(void);
-/* func_801DDF7C */
-s32  Fishing_EndOnButton(u16 request);
-void func_801DDFD4(void);
-void func_801DE018(void);
-/* func_801DE4AC */
-void Fishing_UpdateFish(void);
 /* func_801DE5EC */
 void Fishing_FishAppear(void);
 /* func_801DE82C */
@@ -894,45 +841,8 @@ void Fishing_RunStep_801E00E0(void);
 void func_801E0124(void);
 void func_801E01DC(void);
 void func_801E023C(void);
-/* func_801E026C */
-void Fishing_FishStaminaAdd(s8 delta);
-/* func_801E02D4 */
-bool Fishing_CursorDistanceFlag(u8 current_byte, u8 target_byte);
-/* func_801E0394 */
-void Fishing_MoveFish(void);
 /* func_801E03F8 */
 void Fishing_FishStepHeading(void);
-/* func_801E0680 */
-bool Fishing_LureInRange(void);
-/* func_801E084C */
-void Fishing_ActorDrawScaled(void);
-/* func_801E09B4 */
-void Fishing_DrawActors(void);
-/* func_801E0A30 */
-void Fishing_ActorsReset(void);
-/* func_801E0ABC */
-s32  Fishing_CatchScore(u8 row_index, u16 value);
-/* func_801E0B6C */
-s32  Fishing_TotalScore(void);
-/* func_801E0ED0 */
-void Fishing_DrawCatchBar(s16 panel_x, s16 panel_y);
-/* func_801E0F4C */
-void Fishing_DrawCatchIcon(s16 sprite_x, s16 sprite_y, u8 icon_index);
-/* func_801E1004 */
-void Fishing_DrawCatchRow(s32 item, s32 count, s32 column);
-/* func_801E1320 */
-void Fishing_DrawRank(s16 x, s16 y);
-void Fishing_DrawIconRow(s16 cell_x, s16 cell_y, u16 icon_index);
-/* func_801E16DC */
-void Fishing_DrawDimScreen(void);
-/* func_801E1758 */
-void Fishing_DrawPromptBox(s32 x, s32 y);
-/* func_801E19CC */
-void Fishing_DrawCautionBox(s32 x, s32 y);
-/* func_801E1C10 */
-bool Fishing_FishStacksFull(void);
-/* func_801E1C7C */
-void Fishing_DrawNewRecord(void);
 
 /* When the AREA030 state byte is 3, arm the selection cue and advance the
  * sub-state, then run the shared world update. */

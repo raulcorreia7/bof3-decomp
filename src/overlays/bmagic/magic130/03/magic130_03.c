@@ -8,13 +8,13 @@ MATCH static void BMagic_VenomStart(void) {
     PartyMember* work;
     u32          slot;
     s32          i;
-    u16*         dst;
+    u16*         dest;
     u16*         src;
 
     Battle_CenterCamera();
     SELF(PartyMember)->facing     = g_BattleEffectBattler->facing;
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 30;
+    SELF(PartyMember)->arg.count  = 30;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, 102) & BYTE_MASK;
     work                               = SELF(PartyMember);
@@ -29,9 +29,9 @@ MATCH static void BMagic_VenomStart(void) {
         g_BattleEffects[slot].target.party = work;
         SELF(PartyMember)->param.tick += 1;
     }
-    BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
+    BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     for (; i < AREA_PALETTE_COLORS; i++) {
-        *dst++ = *src++ | PSX_COLOR_STP_BIT;
+        *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0] = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0];
     g_GfxPalettePending                                          = 1;
@@ -93,8 +93,8 @@ MATCH static void BMagic_VenomSpriteStart(void) {
     SELF(PartyMember)->unk_2C.value = 0;
     SELF(PartyMember)->unk_2B       = flag;
     Script_Select(0);
-    SELF(PartyMember)->unk_09 = 0x3C;
-    SELF(PartyMember)->timer  = 0xFF;
+    SELF(PartyMember)->arg.count = 0x3C;
+    SELF(PartyMember)->timer     = 0xFF;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -139,7 +139,7 @@ MATCH static void BMagic_VenomRingStart(void) {
     task->screen_x.value     = task->param.tick * 26 + 0x98;
     value                    = D_801EFA6C[task->param.tick];
     task->work[2]            = 0x20;
-    task->unk_09             = 0x3C;
+    task->arg.count          = 0x3C;
     task->screen_y.value     = value + 0x50;
     SELF(PartyMember)->timer = 0;
     SELF(PartyMember)->header.step += 1;

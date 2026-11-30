@@ -37,12 +37,12 @@ MATCH static void BMagic_DeathStart(void) {
         D_801EF9F8[(i << 5) + 1] = 0;
         D_801EF9F8[(i << 5) + 2] = 0;
     }
-    work                      = SELF(PartyMember);
-    work->pos.x.fixed         = g_Battle.selected_actor->pos.x.fixed;
-    work->pos.y.fixed         = g_Battle.selected_actor->pos.y.fixed;
-    work->pos.z.fixed         = g_Battle.selected_actor->pos.z.fixed + TO_COORD(256);
-    work->param.tick          = 0;
-    SELF(PartyMember)->unk_09 = 0;
+    work                         = SELF(PartyMember);
+    work->pos.x.fixed            = g_Battle.selected_actor->pos.x.fixed;
+    work->pos.y.fixed            = g_Battle.selected_actor->pos.y.fixed;
+    work->pos.z.fixed            = g_Battle.selected_actor->pos.z.fixed + TO_COORD(256);
+    work->param.tick             = 0;
+    SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 96; i++) {
         slot                  = BMagic_DeathSparkAlloc();

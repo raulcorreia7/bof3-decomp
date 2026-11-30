@@ -1,5 +1,9 @@
 #include "area032_13.h"
 
+static void Area_ClearActor(void);
+static void Area_ShrinkDisc(void);
+static void func_801F2DAC(void);
+
 /* The loader-verified payload id. */
 u32 D_801F2C00 = 84;
 
@@ -89,7 +93,7 @@ static const u8 D_801F3F8C[2420] = {
 };
 
 /* func_801F2C04 */
-MATCH s32 Area_RunMarker(void) {
+MATCH static s32 Area_RunMarker(void) {
     SYS_DISPATCH_BYTE(s_MarkerModeHandlers, SELF(Actor)->header.mode);
 }
 
@@ -104,7 +108,7 @@ MATCH void func_801F2D18(void) {
     }
 }
 
-MATCH void func_801F2DAC(void) {
+MATCH static void func_801F2DAC(void) {
     u8 count;
 
     GFX_DrawShadedDisc(SELF(Actor)->screen_x, SELF(Actor)->screen_y, (SELF(Actor)->timer & 0x1) | 0x3C, 0x80, 0);
@@ -120,7 +124,7 @@ MATCH void func_801F2DAC(void) {
 }
 
 /* func_801F2E64 */
-MATCH void Area_ShrinkDisc(void) {
+MATCH static void Area_ShrinkDisc(void) {
     GFX_DrawShadedDisc(SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->timer, 0x80, 0);
     SELF(Actor)->timer -= 1;
     if ((s8)SELF(Actor)->timer < 0) {
@@ -129,14 +133,14 @@ MATCH void Area_ShrinkDisc(void) {
 }
 
 /* func_801F2EE4 */
-MATCH void Area_ClearActor(void) {
+MATCH static void Area_ClearActor(void) {
     Actor_Clear();
 }
 
 #include "shared/GFX_DrawShadedDisc.h"
 
 /* func_801F30A8 */
-MATCH void Area_RunMode(void) {
+MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 

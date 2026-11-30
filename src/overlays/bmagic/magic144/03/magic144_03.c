@@ -21,14 +21,14 @@ MATCH static void BMagic_WallOfFireInit(void) {
     u32          i;
     u32          slot;
     u16*         src;
-    u16*         dst;
+    u16*         dest;
 
     SELF(PartyMember)->param.tick = 0;
     BMAGIC_CLEAR_EFFECTS(i);
     actor                              = g_Battle.selected_actor;
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_WALL_OF_FIRE) & BYTE_MASK;
     i                                  = 1;
-    dst                                = BATTLE_EFFECT_PALETTE_COLORS;
+    dest                               = BATTLE_EFFECT_PALETTE_COLORS;
     src                                = BATTLE_PALETTE_SOURCE_COLORS;
     task                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = BMAGIC_WALL_OF_FIRE_EFFECT_TARGET;
@@ -38,7 +38,7 @@ MATCH static void BMagic_WallOfFireInit(void) {
     g_BattleEffects[slot].pos.z.fixed  = actor->pos.z.fixed;
     SELF(PartyMember)->param.tick      = 1;
     for (; i < 16; i++) {
-        *dst++ = *src++ | PSX_COLOR_STP_BIT;
+        *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0] = 0;
     g_GfxPalettePending                                          = 1;
@@ -62,7 +62,7 @@ MATCH static void BMagic_WallOfFireTargetSpawn(void) {
     u8           i;
     u8           slot;
 
-    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->param.tick = 0;
     for (i = 0; i < 3; i++) {
         slot = BMagic_AllocEffect();
@@ -84,8 +84,8 @@ MATCH static void BMagic_WallOfFireTargetSpawn(void) {
 MATCH static void BMagic_WallOfFireTargetHit(void) {
     u8            timer;
     PartyMember** actor;
-    timer                     = SELF(PartyMember)->unk_09 + 2;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count + 2;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 16) {
         actor = &g_Battle.selected_actor;
         GFX_PaletteFreeFadeTarget(*actor);
@@ -101,9 +101,9 @@ MATCH static void BMagic_WallOfFireTargetHit(void) {
 MATCH static void BMagic_WallOfFireTargetEnd(void) {
     u8 count;
 
-    count = SELF(PartyMember)->unk_09;
+    count = SELF(PartyMember)->arg.count;
     if (count != 0) {
-        SELF(PartyMember)->unk_09 = count - 1;
+        SELF(PartyMember)->arg.count = count - 1;
     }
     if (SELF(PartyMember)->param.tick == 0x80) {
         GFX_PaletteFreeFadeTarget(g_Battle.selected_actor);

@@ -49,7 +49,7 @@ MATCH void func_801F2C14(void) {
     g_AreaCameraRefreshCount           = 2;
 }
 
-MATCH void func_801F2E8C(void) {
+MATCH static void func_801F2E8C(void) {
     g_SceneEventState.mode = 0x28;
     g_GameFlags |= (GAME_FLAG_MENU_LOCK | GAME_FLAG_SCRIPT_ACTIVE);
     if (!Item_VitalHas(VITAL_ITEM_SEA_CHARTS)) {
@@ -69,9 +69,9 @@ MATCH void func_801F2FB0(void) {
     s32    scaled;
     Actor* scratch;
 
-    scaled = g_Game.members[0].work[0] * g_Game.members[0].unk_09;
+    scaled = g_Game.members[0].work[0] * g_Game.members[0].arg.count;
     x      = FIX_INT(g_Game.members[0].pos.x.fixed + scaled);
-    y      = FIX_INT(g_Game.members[0].pos.y.fixed + g_Game.members[0].work[1] * g_Game.members[0].unk_09);
+    y      = FIX_INT(g_Game.members[0].pos.y.fixed + g_Game.members[0].work[1] * g_Game.members[0].arg.count);
 
     scratch        = SELF(Actor);
     scratch->vel.x = x;

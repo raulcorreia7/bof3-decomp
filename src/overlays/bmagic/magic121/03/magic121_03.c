@@ -17,7 +17,7 @@ MATCH static void func_801EEC5C(void) {
     PartyMember* battler;
     u32          slot;
     u32          i;
-    u16*         dst;
+    u16*         dest;
     u16*         src;
 
     SELF(PartyMember)->facing          = g_BattleEffectBattler->facing;
@@ -31,20 +31,20 @@ MATCH static void func_801EEC5C(void) {
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].arg.unk_09   = 4;
     /* Copies the first three colour rows of arena palette 26 into the work copy, STP set on rows 0 and 2. */
-    dst                                = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    dest                               = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
     src                                = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
     for (i = 1; i < 16; i++) {
-        dst[i] = src[i] | PSX_COLOR_STP_BIT;
+        dest[i] = src[i] | PSX_COLOR_STP_BIT;
     }
-    dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
-    src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    src  = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
     for (i = 1; i < 16; i++) {
-        dst[i + 16] = src[i + 16];
+        dest[i + 16] = src[i + 16];
     }
-    dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
-    src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    src  = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
     for (i = 1; i < 16; i++) {
-        dst[i + 32] = src[i + 32] | PSX_COLOR_STP_BIT;
+        dest[i + 32] = src[i + 32] | PSX_COLOR_STP_BIT;
     }
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0]  = 0;
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[16] = 0;
@@ -52,7 +52,7 @@ MATCH static void func_801EEC5C(void) {
     g_GfxPalettePending                                           = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -88,8 +88,8 @@ MATCH static void BMagic_DragonBreathBeamAim(void) {
     PartyMember* effect;
     u8           timer;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
         SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
         Battle_CenterCamera();
@@ -112,10 +112,10 @@ MATCH static void BMagic_DragonBreathBeamAim(void) {
         SELF(PartyMember)->unk_5E     = RANDOM_MASK(3);
         SELF(PartyMember)->unk_5F     = RANDOM_MASK(3);
         effect                        = SELF(PartyMember);
-        effect->unk_04                = 0;
+        effect->pick.work             = 0;
         effect->work[0]               = 0;
         SELF(PartyMember)->param.tick = 0;
-        SELF(PartyMember)->unk_09     = 16;
+        SELF(PartyMember)->arg.count  = 16;
         SELF(PartyMember)->timer      = 0;
         SELF(PartyMember)->header.step += 1;
     }
@@ -155,8 +155,8 @@ MATCH static void BMagic_DragonBreathBeamHold(void) {
 MATCH static void func_801EF35C(void) {
     u8 timer;
 
-    timer                     = SELF(PartyMember)->unk_04 - 2;
-    SELF(PartyMember)->unk_04 = timer;
+    timer                        = SELF(PartyMember)->pick.work - 2;
+    SELF(PartyMember)->pick.work = timer;
     if (timer == 0) {
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }
@@ -171,8 +171,8 @@ MATCH static void BMagic_DragonBreathBeamEnd(void) {
     if (ticks != 0) {
         SELF(PartyMember)->param.tick = ticks - 1;
     }
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         g_BattleEffectBattler->param.tick = 0xFF;
         Effect_Reset();
@@ -204,7 +204,7 @@ MATCH static void BMagic_DrawDragonBreath(void) {
         if (i < 4) {
             g_ScratchPad.cells.halves[1] = SELF(PartyMember)->param.tick * i;
         }
-        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_09 * 15;
+        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->arg.count * 15;
         prev_jitter                  = jitter;
         jitter                       = RANDOM_MASK(3);
         prim                         = GFX_CURSOR(POLY_G4);

@@ -1,17 +1,19 @@
 /* area100: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area100_13.h"
 
+static void Area_DrawMatrixLightPillar(s32* pos);
+
 /* func_801F2C30 */
-MATCH void Area_DispatchMode(void) {
+MATCH static void Area_DispatchMode(void) {
     SYS_DISPATCH_BYTE(D_801F407C, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C74 */
-MATCH void Area_DoNothing(void) {
+MATCH static void Area_DoNothing(void) {
 }
 
 /* func_801F2C7C */
-MATCH void Area_DispatchMode_801F2C7C(void) {
+MATCH static void Area_DispatchMode_801F2C7C(void) {
     SYS_DISPATCH_BYTE(D_801F407C, SELF(Actor)->header.mode);
 }
 
@@ -26,7 +28,7 @@ MATCH s32 func_801F2CC0(void) {
 }
 
 /* func_801F2D18 */
-MATCH void Area_DrawActorLightPillar_801F2D18(void) {
+MATCH static void Area_DrawActorLightPillar_801F2D18(void) {
     s32    pos[3];
     Actor* work = SELF(Actor);
 
@@ -39,11 +41,11 @@ MATCH void Area_DrawActorLightPillar_801F2D18(void) {
 #include "overlays/area/shared/Area_DrawMatrixLightPillar.h"
 
 /* func_801F3070 */
-MATCH void Area_RunMode(void) {
+MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F30B4(void) {
+MATCH static void func_801F30B4(void) {
     Actor* work;
     s32    value;
 
@@ -55,7 +57,7 @@ MATCH void func_801F30B4(void) {
     work->header.mode++;
 }
 
-MATCH void func_801F3108(void) {
+MATCH static void func_801F3108(void) {
     Actor*  actor = SELF(Actor);
     Vec3S32 pos;
 
@@ -70,7 +72,7 @@ MATCH void func_801F3108(void) {
     }
 }
 
-MATCH void func_801F31A0(void) {
+MATCH static void func_801F31A0(void) {
     Vec3S32 pos;
     Actor*  work = SELF(Actor);
 
@@ -157,7 +159,7 @@ MATCH void func_801F34FC(void) {
 #include "overlays/area/shared/Actor_RunAreaStep.h"
 
 /* func_801F3608 */
-MATCH void Area_WyndiaBasementSetEventFlag69(void) {
+MATCH static void Area_WyndiaBasementSetEventFlag69(void) {
     SYS_SetFlag(g_SceneEventFlags, 69);
 }
 
@@ -167,7 +169,7 @@ MATCH void Area_WyndiaBasementSetEventFlag69(void) {
 
 #include "overlays/area/shared/Area_ResetCameraOffsetY.h"
 
-MATCH void func_801F369C(void) {
+MATCH static void func_801F369C(void) {
     SpawnedActor* actor;
     s32           slot;
 
@@ -183,7 +185,7 @@ MATCH void func_801F369C(void) {
     }
 }
 
-MATCH void func_801F3724(void) {
+MATCH static void func_801F3724(void) {
     SpawnedActor* actor;
     s32           slot;
 

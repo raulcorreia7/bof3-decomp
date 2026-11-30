@@ -3,8 +3,8 @@
 MATCH static void Effect_CountUpAndStepAt32(void) {
     u8 timer;
 
-    timer                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 32) {
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }

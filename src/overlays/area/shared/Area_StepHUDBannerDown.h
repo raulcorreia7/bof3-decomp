@@ -5,7 +5,7 @@
  */
 /* func_801F392C (area115), func_801F3940 (area121), func_801F448C
  * (area088), func_801F37EC (area152), func_801F395C (area087) */
-MATCH void Area_StepHUDBannerDown(void) {
+MATCH static void Area_StepHUDBannerDown(void) {
     Actor* work;
     s16    origin_y;
 

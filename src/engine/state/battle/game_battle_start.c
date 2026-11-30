@@ -1,6 +1,11 @@
 /* The battle start from the field: encounter turns, party scripts, placement and walk in. */
 #include "engine/game/00/game_00.h"
 
+static void func_801C0758(s32 x, s32 y, u8 type);
+static s32  func_801C090C(s32 anchor_x, s32 anchor_y, s32 anchor_index);
+static s32  func_801C0F9C(u8 source_row);
+static s32  func_801C0E48(void);
+
 /* func_801BEDD0 */
 MATCH void Game_BattleQueueEncounterTurns(void) {
     s32 index;
@@ -132,7 +137,7 @@ MATCH bool Game_BattleWalkMembersIn(void) {
     s32          j;
     u8           order;
     s32          clut_offset;
-    u16*         dst;
+    u16*         dest;
     u16*         src;
     Actor*       actor;
     u16          color;
@@ -169,11 +174,11 @@ MATCH bool Game_BattleWalkMembersIn(void) {
                 actor = SELF(Actor);
                 for (j = 0; j < 32; j++) {
                     clut_offset    = actor->work[2] << 6;
-                    dst            = (u16*)(GAME_PALETTE_MIRROR + clut_offset);
+                    dest           = (u16*)(GAME_PALETTE_MIRROR + clut_offset);
                     src            = (u16*)(GAME_PALETTE_STAGE + clut_offset);
                     palette_offset = j << 1;
                     color          = MEM(u16, (u32)src + palette_offset + 0xC0);
-                    palette_offset += (s32)dst;
+                    palette_offset += (s32)dest;
                     MEM(u16, palette_offset) = color;
                 }
                 g_GfxPalettePending = 1;
@@ -306,7 +311,7 @@ MATCH void Game_BattleScrollToLeader(void) {
     s32 tmp;
     s32 index;
     s32 src;
-    s32 dst;
+    s32 dest;
     /* FAKE: dx pinned to a0, retail's register for the x delta; pure-C best 81.82%. */
     FAKE_REG(s32, dx, "a0");
     s32  dy;
@@ -324,27 +329,27 @@ MATCH void Game_BattleScrollToLeader(void) {
     if (limit > 0) {
         count = limit;
         src   = 0;
-        dst   = 0;
+        dest  = 0;
         do {
             index++;
-            tmp                                                  = *(s32*)((u8*)g_AreaEncounterPlacement.party + src);
-            *((s32*)((u8*)&g_Game.members[0].pos.x.fixed + dst)) = tmp;
-            tmp                                                  = *(s32*)((u8*)&g_AreaEncounterPlacement.party[0].y + src);
-            *((s32*)((u8*)&g_Game.members[0].pos.y.fixed + dst)) = tmp;
+            tmp                                                   = *(s32*)((u8*)g_AreaEncounterPlacement.party + src);
+            *((s32*)((u8*)&g_Game.members[0].pos.x.fixed + dest)) = tmp;
+            tmp                                                   = *(s32*)((u8*)&g_AreaEncounterPlacement.party[0].y + src);
+            *((s32*)((u8*)&g_Game.members[0].pos.y.fixed + dest)) = tmp;
             src += 2 * sizeof(s32);
-            dst += BATTLE_PARTY_STRIDE;
+            dest += BATTLE_PARTY_STRIDE;
         } while (index < count);
     }
     index = 0;
     limit = g_Game.party_size;
     if (limit > 0) {
-        key = g_PartyFieldOrder[0];
-        src = limit;
-        dst = 0;
+        key  = g_PartyFieldOrder[0];
+        src  = limit;
+        dest = 0;
     loop:
-        if (key != FIELD(u8, &g_Game.members[0].chr.character_id, dst)) {
+        if (key != FIELD(u8, &g_Game.members[0].chr.character_id, dest)) {
             index++;
-            dst += BATTLE_PARTY_STRIDE;
+            dest += BATTLE_PARTY_STRIDE;
             if (index < src) {
                 goto loop;
             }
@@ -459,8 +464,8 @@ MATCH void Game_BattlePlaceFieldMembers(void) {
             SELF(Actor)->direction    = s_RouteIndexByMode[g_Battle.scroll_dir];
             SELF(PartyMember)->unk_29 = 6;
             if (i != 0) {
-                SELF(PartyMember)->unk_07 = 0;
-                SELF(PartyMember)->pad_06 = SELF(PartyMember)->slot - 1;
+                SELF(PartyMember)->fade.work = 0;
+                SELF(PartyMember)->pad_06    = SELF(PartyMember)->slot - 1;
             }
             Party_SetFieldFlagsByStatus();
             Script_Select(SELF(Actor)->direction);
@@ -524,7 +529,7 @@ MATCH void func_801BFF9C(u32 work_type, u32 work_index, u32 work_mode) {
     FAKE_REG(u8*, work, "s1"); /* FAKE: work pointer stays in s1. */
     u8* base;
     u8* order;
-    u8* dst;
+    u8* dest;
     FAKE_REG(u8*, feed, "t1"); /* FAKE: record base reloads into t1. */
     u8* mask;
     FAKE_REG(u32, addr, "v0"); /* FAKE: work base staged in v0. */
@@ -612,11 +617,11 @@ MATCH void func_801BFF9C(u32 work_type, u32 work_index, u32 work_mode) {
                     SELF(Actor)->pos.z.fixed                  = 0;
                     type                                      = g_CharSlot[*order];
                     feed                                      = D_80145F04;
-                    dst                                       = feed + off;
+                    dest                                      = feed + off;
                     koff                                      = (type & BYTE_MASK) * PARTY_RECORD_STRIDE;
                     rec                                       = (Character*)(koff + (u32)base);
                     (&g_Game.members[0].character_index)[off] = type;
-                    *(Character*)dst                          = *rec;
+                    *(Character*)dest                         = *rec;
                     if (!(SELF(Actor)->active_flags & 0x1)) {
                         Party_MemberLoadSprite(*order, i & BYTE_MASK);
                         FAKE_BARRIER(); /* FAKE: keeps order++ past the call. */
@@ -691,7 +696,7 @@ MATCH void func_801C05AC(void) {
     g_AreaWalkFlags &= 0xBFFF;
 }
 
-MATCH void func_801C0758(s32 x, s32 y, u8 type) {
+MATCH static void func_801C0758(s32 x, s32 y, u8 type) {
     s32  count;
     s32  index;
     s32  tab;
@@ -737,7 +742,7 @@ MATCH void func_801C0758(s32 x, s32 y, u8 type) {
     }
 }
 
-MATCH s32 func_801C090C(s32 anchor_x, s32 anchor_y, s32 anchor_index) {
+MATCH static s32 func_801C090C(s32 anchor_x, s32 anchor_y, s32 anchor_index) {
     u8   count;
     s32  x;
     s32  y;
@@ -809,8 +814,8 @@ MATCH void func_801C0AB4(void) {
                         g_Game.members[index].header.flags &= 0xBF;
                         g_Game.members[index].header.mode = 2;
                         g_Game.members[index].header.step = 2;
-                        g_Game.members[index].unk_03      = 0;
-                        g_Game.members[index].unk_04      = 0;
+                        g_Game.members[index].sub.step    = 0;
+                        g_Game.members[index].pick.work   = 0;
                         g_Game.members[index].status.field.flags.unsigned_value &= 0xFD;
                         g_AreaWalkFlags &= ~(BIT(*count));
                     }
@@ -864,7 +869,7 @@ MATCH void func_801C0D54(void) {
     }
 }
 
-MATCH s32 func_801C0E48(void) {
+MATCH static s32 func_801C0E48(void) {
     u8  result;
     u8* record;
     u8  count;
@@ -915,7 +920,7 @@ MATCH s32 func_801C0E48(void) {
 
 /* Slot-selection cursor D_80146262, its capacity g_Game.party_size, the per-slot active bits g_Game.flags and the selection flag D_80146260. */
 
-MATCH s32 func_801C0F9C(u8 source_row) {
+MATCH static s32 func_801C0F9C(u8 source_row) {
     s32 i;
     s32 prev;
 
@@ -965,8 +970,8 @@ scan_slot:
             g_Game.members[*cursor].header.flags &= ~ACTOR_FLAG_HIDDEN;
             g_Game.members[*cursor].header.mode = D_801CD4AC[source_row].unk_00;
             g_Game.members[*cursor].header.step = D_801CD4AC[source_row].unk_01;
-            g_Game.members[*cursor].unk_03      = D_801CD4AC[source_row].unk_02;
-            g_Game.members[*cursor].unk_04      = D_801CD4AC[source_row].unk_03;
+            g_Game.members[*cursor].sub.step    = D_801CD4AC[source_row].unk_02;
+            g_Game.members[*cursor].pick.work   = D_801CD4AC[source_row].unk_03;
             g_Game.members[*cursor].status.field.flags.unsigned_value &= 0xFD;
         }
         (*cursor)++;

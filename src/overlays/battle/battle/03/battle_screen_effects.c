@@ -94,12 +94,12 @@ MATCH static void Battle_StartPoseActor(void) {
     SELF(PartyMember)->unk_25 = 0x1D;
     SELF(PartyMember)->unk_26 = 0;
     SELF(PartyMember)->unk_24 = 0x84;
-    SELF(PartyMember)->unk_27 = D_801EB4A4[SELF(PartyMember)->unk_07] + 0xB0;
+    SELF(PartyMember)->unk_27 = D_801EB4A4[SELF(PartyMember)->fade.index] + 0xB0;
     SELF(PartyMember)->unk_28 = 0;
     work                      = SELF(PartyMember);
     work->unk_2B              = 0;
     work->unk_2C.value        = 0;
-    if (SELF(PartyMember)->unk_07 != 6) {
+    if (SELF(PartyMember)->fade.index != 6) {
         if ((u32)(SELF(PartyMember)->facing - 1) < 2) {
             SELF(PartyMember)->unk_2A = 1;
         } else {
@@ -111,7 +111,7 @@ MATCH static void Battle_StartPoseActor(void) {
         SELF(PartyMember)->unk_2A = 0;
     }
     SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
-    table                          = D_801EB4B0 + (SELF(PartyMember)->unk_07 << 1);
+    table                          = D_801EB4B0 + (SELF(PartyMember)->fade.index << 1);
     Script_Select(table[SELF(PartyMember)->facing >> 1]);
     Area_AddActor();
 }
@@ -137,8 +137,8 @@ MATCH void Battle_UpdateScreenFade(void) {
 MATCH void Battle_StartScreenFade(void) {
     PartyMember* work;
 
-    SELF(PartyMember)->unk_09 = 0;
-    work                      = SELF(PartyMember);
+    SELF(PartyMember)->arg.count = 0;
+    work                         = SELF(PartyMember);
     work->header.mode++;
 }
 
@@ -147,13 +147,13 @@ MATCH void Battle_RaiseScreenFade(void) {
     u8 value;
     u8 next;
 
-    value                       = SELF(PartyMember)->unk_09;
+    value                       = SELF(PartyMember)->arg.count;
     D_1F800002                  = value;
     D_1F800001                  = value;
     g_ScratchPad.cells.bytes[0] = value;
     Battle_DrawFadeTile(0, 0, 11);
-    next                      = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = next;
+    next                         = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = next;
     if (next == 0xFFu) {
         SELF(PartyMember)->header.mode += 1;
     }
@@ -167,7 +167,7 @@ MATCH void Battle_HoldScreenFade(void) {
     ScratchPad* sp;
 
     work               = SELF(PartyMember);
-    value              = work->unk_09;
+    value              = work->arg.count;
     sp                 = SPAD(0u);
     sp->cells.bytes[2] = value;
     sp->cells.bytes[1] = value;
@@ -207,7 +207,7 @@ MATCH void func_801E6B28(void) {
 MATCH void Battle_ScreenFlashWaitAnim(void) {
     if (Script_AnimStepLoop() != 0u) {
         SELF(PartyMember)->header.mode++;
-        SELF(PartyMember)->unk_09 = 0x10;
+        SELF(PartyMember)->arg.count = 0x10;
     }
 }
 
@@ -218,8 +218,8 @@ MATCH void Battle_ScreenFlashCountdown(void) {
     u16           half;
 
     Script_AnimStepOnce();
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (count == 0u) {
         gate        = &g_Battle.flags;
         half        = (*gate | 0x20u);

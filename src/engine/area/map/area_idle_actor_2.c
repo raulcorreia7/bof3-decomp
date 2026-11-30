@@ -1,6 +1,8 @@
 /* The idle actor timer and update. */
 #include "engine/game/00/game_00.h"
 
+static void func_801BD290(s32 pos_x, s32 pos_y, s8* direction_out);
+
 MATCH u8 func_801BC760(void) {
     PartyMember* member;
     PartyMember* state;
@@ -21,8 +23,8 @@ MATCH u8 func_801BC760(void) {
     u8           count;
 
     dir    = SELF(Actor)->direction;
-    lead_x = g_Game.members[0].pos.x.fixed + g_Game.members[0].work[0] * g_Game.members[0].unk_09;
-    lead_y = g_Game.members[0].pos.y.fixed + g_Game.members[0].work[1] * g_Game.members[0].unk_09;
+    lead_x = g_Game.members[0].pos.x.fixed + g_Game.members[0].work[0] * g_Game.members[0].arg.count;
+    lead_y = g_Game.members[0].pos.y.fixed + g_Game.members[0].work[1] * g_Game.members[0].arg.count;
     if (g_Game.members[SELF(Actor)->work[2] ^ 3].u.field.mode.unsigned_value != 9) {
         if (SELF(Actor)->work[2] == 2) {
             if (g_Game.members[1].pad_06 != 0) {
@@ -33,8 +35,8 @@ MATCH u8 func_801BC760(void) {
         } else if (g_PartySize < 3) {
             SELF(Actor)->work[3] = 0;
         } else {
-            tgt_x = g_Game.members[2].pos.x.fixed + g_Game.members[2].work[0] * g_Game.members[2].unk_09;
-            tgt_y = g_Game.members[2].pos.y.fixed + g_Game.members[2].work[1] * g_Game.members[2].unk_09;
+            tgt_x = g_Game.members[2].pos.x.fixed + g_Game.members[2].work[0] * g_Game.members[2].arg.count;
+            tgt_y = g_Game.members[2].pos.y.fixed + g_Game.members[2].work[1] * g_Game.members[2].arg.count;
             dx    = abs(SELF(Actor)->pos.x.fixed - lead_x) + abs(SELF(Actor)->pos.y.fixed - lead_y);
             dy    = abs(tgt_x - lead_x) + abs(tgt_y - lead_y);
             if (dy < dx) {
@@ -45,8 +47,8 @@ MATCH u8 func_801BC760(void) {
         }
     }
     member = &g_Game.members[SELF(Actor)->work[3]];
-    tgt_x  = member->pos.x.fixed + member->work[0] * member->unk_09;
-    tgt_y  = member->pos.y.fixed + member->work[1] * member->unk_09;
+    tgt_x  = member->pos.x.fixed + member->work[0] * member->arg.count;
+    tgt_y  = member->pos.y.fixed + member->work[1] * member->arg.count;
     span   = TO_COORD(1) + COORD_HALF;
     near_x = tgt_x - g_FacingStepOffsets[member->facing].x * 2;
     near_y = tgt_y - g_FacingStepOffsets[member->facing].y * 2;
@@ -92,8 +94,8 @@ MATCH u8 func_801BC760(void) {
         if (SELF(Actor)->header.flags & ACTOR_FLAG_OFFSCREEN) {
             saved       = g_GameState;
             g_GameState = g_Game.members;
-            cell_x      = (g_Game.members[0].pos.x.fixed + g_Game.members[0].work[0] * g_Game.members[0].unk_09) & ~0x7FFF;
-            cell_y      = (g_Game.members[0].pos.y.fixed + g_Game.members[0].work[1] * g_Game.members[0].unk_09) & ~0x7FFF;
+            cell_x      = (g_Game.members[0].pos.x.fixed + g_Game.members[0].work[0] * g_Game.members[0].arg.count) & ~0x7FFF;
+            cell_y      = (g_Game.members[0].pos.y.fixed + g_Game.members[0].work[1] * g_Game.members[0].arg.count) & ~0x7FFF;
             if (!(Game_TestPlacement(cell_x, cell_y, SELF(Actor)->voice_flags.scene_flag, Area_HeightRead(cell_x, cell_y)) & BYTE_MASK)) {
                 g_GameState              = saved;
                 SELF(Actor)->pos.x.fixed = cell_x;
@@ -267,7 +269,7 @@ found:
 INCLUDE_ASM(func_801BCD60);
 #endif
 
-MATCH void func_801BD290(s32 pos_x, s32 pos_y, s8* direction_out) {
+MATCH static void func_801BD290(s32 pos_x, s32 pos_y, s8* direction_out) {
     Actor* work;
     s32    dx;
     s32    dy;

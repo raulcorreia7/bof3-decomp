@@ -4,7 +4,7 @@
 #include "shared/Area_DrawHUDBanner.h"
 
 /* func_801F4038 */
-MATCH void Area_RunMode_801F4038(void) {
+MATCH static void Area_RunMode_801F4038(void) {
     SYS_DISPATCH_BYTE(D_801F4C48 + 0x1BC, SELF(Actor)->header.mode);
 }
 
@@ -36,14 +36,14 @@ MATCH void Actor_Fly(void) {
 }
 
 /* func_801F448C */
-MATCH void Area_RunMode_801F448C(void) {
+MATCH static void Area_RunMode_801F448C(void) {
     SYS_DISPATCH_BYTE(D_801F4C48 + 0x1E0, SELF(Actor)->header.mode);
 }
 
 /* Each access reloads the work cell: the stores go through its pointer, which
  * the compiler must assume may alias the cell. */
 
-MATCH void func_801F44D0(void) {
+MATCH static void func_801F44D0(void) {
     s32 row_offset;
     s32 map_offset;
 

@@ -23,8 +23,5 @@ extern u8 D_801F36F8[];
 extern u8 D_801F3834;
 
 void func_801F31B0(s32 slot);
-s32  func_801F33B0(void);
-
-void func_801F3268(u8 count);
 
 #endif

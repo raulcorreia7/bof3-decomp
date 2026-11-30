@@ -6,7 +6,7 @@
 #endif
 /* The statements of Effect_SetDuration; each member has no locals. */
 #define BMAGIC_RELOAD_TIMER_AND_STEP()                                  \
-    SELF(PartyMember)->unk_09      = EFFECT_TIMER_RELOAD();             \
+    SELF(PartyMember)->arg.count   = EFFECT_TIMER_RELOAD();             \
     SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1
 
 MATCH static void Effect_SetDuration(void) {

@@ -1,6 +1,10 @@
 /* area028: one source file; the bytes show no boundary inside this image. */
 #include "area028_13.h"
 
+static void Area_ClearActor(void);
+static void Area_ClearRingSlots(void);
+static void func_801F318C(s16 radius);
+
 /* Dispatch handlers, indexed by work byte +0x01. */
 static Callback s_PositionRingModeHandlers[3] = {
     func_801F2C48,
@@ -91,7 +95,7 @@ static u8 D_801F34B4[2380] = {
 static AreaSlotWork* D_801F3E00 = 0;
 
 /* func_801F2C04 */
-MATCH s32 Area_RunMode(void) {
+MATCH static s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(s_PositionRingModeHandlers, SELF(Actor)->header.mode);
 }
 
@@ -123,7 +127,7 @@ MATCH void func_801F2C80(void) {
 }
 
 /* func_801F2D1C */
-MATCH void Area_ClearActor(void) {
+MATCH static void Area_ClearActor(void) {
     Actor_Clear();
 }
 
@@ -131,7 +135,7 @@ MATCH void Area_ClearActor(void) {
 #define WORLD_RING_BASE                    0x800E0000u
 #define WORLD_RING_HALFWORD(index, offset) (*(u16*)((((u32)(index) << 2) + WORLD_RING_BASE) + (offset)))
 
-MATCH void func_801F2D3C(void) {
+MATCH static void func_801F2D3C(void) {
     u8            i;
     u8            next;
     AreaSlotWork* work;
@@ -181,7 +185,7 @@ MATCH void func_801F2D3C(void) {
 #undef WORLD_RING_BASE
 
 /* func_801F2F5C */
-MATCH void Area_ClearRingSlots(void) {
+MATCH static void Area_ClearRingSlots(void) {
     u8 i;
 
     D_801F3E00 = MEM_PTR(AreaSlotWork, AREA_WORK);
@@ -194,7 +198,7 @@ MATCH void Area_ClearRingSlots(void) {
 }
 
 /* func_801F2FB0 */
-MATCH void Area_InitRingSlot(void* slot) {
+MATCH static void Area_InitRingSlot(void* slot) {
     AreaSlotWork* work;
 
     work            = slot;
@@ -205,7 +209,7 @@ MATCH void Area_InitRingSlot(void* slot) {
 }
 
 /* func_801F3004 */
-MATCH AreaSlotWork* Area_FindFreeRingSlot(void) {
+MATCH static AreaSlotWork* Area_FindFreeRingSlot(void) {
     u8 i;
 
     D_801F3E00 = MEM_PTR(AreaSlotWork, AREA_WORK);
@@ -257,12 +261,12 @@ MATCH void func_801F3060(void) {
     }
 }
 
-MATCH void func_801F318C(s16 radius) {
+MATCH static void func_801F318C(s16 radius) {
     DVECTOR  center;
     DVECTOR  point;
     s32      pos[4];
     u8       scratch[32];
-    POLY_G3* primitive;
+    POLY_G3* prim;
     DVECTOR* ring;
     s32      angle = 65408;
     s8       i     = 0;
@@ -283,8 +287,8 @@ MATCH void func_801F318C(s16 radius) {
     Camera_ProjectPoint(pos, &point);
 
     do {
-        primitive = GFX_BeginPolyG3(1);
-        setXY2(primitive, (u16)center.vx, (u16)center.vy, (u16)point.vx, (u16)point.vy);
+        prim = GFX_BeginPolyG3(1);
+        setXY2(prim, (u16)center.vx, (u16)center.vy, (u16)point.vx, (u16)point.vy);
 
         angle += 128;
         pos[0] = SELF(Actor)->pos.x.fixed + ((radius * rcos((u16)angle)) >> 4);
@@ -292,13 +296,13 @@ MATCH void func_801F318C(s16 radius) {
         pos[2] = SELF(Actor)->pos.z.fixed;
         Camera_ProjectPoint(pos, &point);
 
-        primitive->x2 = (u16)point.vx;
-        primitive->y2 = (u16)point.vy;
-        ring[i + 1]   = point;
+        prim->x2    = (u16)point.vx;
+        prim->y2    = (u16)point.vy;
+        ring[i + 1] = point;
 
-        setRGB0(primitive, 255u, 255u, 255u);
-        setRGB1(primitive, 0u, 0u, 0u);
-        setRGB2(primitive, 0u, 0u, 0u);
+        setRGB0(prim, 255u, 255u, 255u);
+        setRGB1(prim, 0u, 0u, 0u);
+        setRGB2(prim, 0u, 0u, 0u);
 
         GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_G3));
         i += 1;
@@ -306,17 +310,17 @@ MATCH void func_801F318C(s16 radius) {
 }
 
 /* func_801F3414 */
-MATCH void Area_DoNothing(void) {
+MATCH static void Area_DoNothing(void) {
 }
 
 /* func_801F341C */
-MATCH void Area_DoNothing_801F341C(void) {
+MATCH static void Area_DoNothing_801F341C(void) {
 }
 
 /* Original sets no mode argument (etc/game/00 revision ignores it); declared
  * arg-less to match. Table is the etc/game/00 SpawnedActor table. */
 
-MATCH void func_801F3424(void) {
+MATCH static void func_801F3424(void) {
     s32           actor_slot;
     SpawnedActor* slot;
 

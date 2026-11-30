@@ -3,7 +3,7 @@
 #include "menu/save_data.h"
 
 /* func_801F2C38 */
-MATCH void func_801F2C38(void) {
+MATCH static void func_801F2C38(void) {
     g_UIMessageRequest = D_801F3804[g_UIMessageChoice];
     if (g_UIMessageChoice == 0) {
         if (Item_Add(ITEM_CATEGORY_ITEM, ITEM_WATER_JUG, 16 - (u16)Item_Count(ITEM_CATEGORY_ITEM, ITEM_WATER_JUG, 0), 0) != 0) {
@@ -13,12 +13,12 @@ MATCH void func_801F2C38(void) {
 }
 
 /* func_801F2CB0 */
-MATCH void UI_MessageAnswerSet(void) {
+MATCH static void UI_MessageAnswerSet(void) {
     g_UIMessageRequest = g_AreaAnswerMessages[g_UIMessageChoice];
 }
 
 /* func_801F2CDC */
-MATCH void Area_AnswerPickStep(void) {
+MATCH static void Area_AnswerPickStep(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_ARMED()) {
         g_SceneEventState.step = 0xE;
@@ -90,7 +90,7 @@ MATCH void func_801F2D0C(void) {
 }
 
 /* func_801F2F58 */
-MATCH u8 Area_TestEventTrigger(s32 x, s32 y) {
+MATCH static u8 Area_TestEventTrigger(s32 x, s32 y) {
     if ((u32)(FIX_INT(x) - 23) < 6 && (u32)(FIX_INT(y) - 51) < 6) {
         Scene_StartEvent(0x3A, 0xA);
         return 1;

@@ -74,13 +74,6 @@ extern PartyMemberMessages g_PartyMemberMessages[2];
 
 /* func_801F3060 */
 void Area_MyriaStationSetTileCodes(s32 index, s32 flag);
-/* func_801F3324 */
-void Area_MyriaStationCopyRect(s32 source_y, s32 dest_y);
-
-/* func_801F3954 */
-void Area_MyriaStationDoorDrawPart(s32 frame);
-/* func_801F3FBC */
-void Area_MyriaStationPanelDraw(s32 mode, s32 value);
 
 /* Steps the cycling frame timer and copies the frame row at table offset to dest_y every sixth tick. */
 #define AREA_CYCLE_FRAME(offset, dest_y)                                                  \

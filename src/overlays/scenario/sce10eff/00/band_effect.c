@@ -267,7 +267,7 @@ MATCH void Scene_BandPart1OrbitFade(void) {
 MATCH static void Scene_DrawBands(s16 band_height, s16 radius, s16 jitter_mask) {
     long     depth;
     long     flag;
-    POLY_G4* primitive;
+    POLY_G4* prim;
     s32*     radius_cell;
     s32*     cell;
     s32      tpage;
@@ -298,82 +298,82 @@ MATCH static void Scene_DrawBands(s16 band_height, s16 radius, s16 jitter_mask) 
         g_ScratchPadVectors[3].vz = g_ScratchPadVectors[0].vz;
         g_ScratchPadVectors[0].vx = 0;
         g_ScratchPadVectors[0].vy = FIXED_MUL(rsin(cell[0]), cell[-1]);
-        primitive                 = GFX_CURSOR(POLY_G4);
+        prim                      = GFX_CURSOR(POLY_G4);
         g_ScratchPadVectors[1].vx = 0;
         g_ScratchPadVectors[0].vz = -(i * 64);
         g_ScratchPadVectors[1].vz = -(i * 64);
         g_ScratchPadVectors[1].vy = g_ScratchPadVectors[0].vy - band_height;
-        SetPolyG4(primitive);
-        PSX_SET_SEMI_TRANSPARENT(primitive);
-        setRGB0(primitive, cell[1], cell[1], cell[1]);
-        setRGB1(primitive, shade, cell[1], 1);
+        SetPolyG4(prim);
+        PSX_SET_SEMI_TRANSPARENT(prim);
+        setRGB0(prim, cell[1], cell[1], cell[1]);
+        setRGB1(prim, shade, cell[1], 1);
         if (i == 1) {
-            setRGB2(primitive, i, i, i);
-            setRGB3(primitive, i, i, i);
+            setRGB2(prim, i, i, i);
+            setRGB3(prim, i, i, i);
         } else {
-            setRGB2(primitive, cell[1], cell[1], cell[1]);
-            setRGB3(primitive, shade, cell[1], 1);
+            setRGB2(prim, cell[1], cell[1], cell[1]);
+            setRGB3(prim, shade, cell[1], 1);
         }
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&primitive->x0, (long*)&primitive->x1, (long*)&primitive->x2,
-                      (long*)&primitive->x3, &depth, &flag);
-        if (primitive->y2 > 0) {
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &depth, &flag);
+        if (prim->y2 > 0) {
             GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_G4));
-            primitive = GFX_CURSOR(POLY_G4);
+            prim = GFX_CURSOR(POLY_G4);
             g_ScratchPadVectors[0].vy -= band_height;
             g_ScratchPadVectors[1].vy -= band_height;
             g_ScratchPadVectors[2].vy -= band_height;
             g_ScratchPadVectors[3].vy -= band_height;
-            SetPolyG4(primitive);
-            PSX_SET_SEMI_TRANSPARENT(primitive);
-            setRGB0(primitive, shade, g_ScratchPad.cells.words[2], 1);
-            setRGB1(primitive, 1, 1, 1);
+            SetPolyG4(prim);
+            PSX_SET_SEMI_TRANSPARENT(prim);
+            setRGB0(prim, shade, g_ScratchPad.cells.words[2], 1);
+            setRGB1(prim, 1, 1, 1);
             if (i == 1) {
-                setRGB2(primitive, 1, 1, 1);
-                setRGB3(primitive, 1, 1, 1);
+                setRGB2(prim, 1, 1, 1);
+                setRGB3(prim, 1, 1, 1);
             } else {
-                setRGB2(primitive, shade, g_ScratchPad.cells.words[2], 1);
-                setRGB3(primitive, 1, 1, 1);
+                setRGB2(prim, shade, g_ScratchPad.cells.words[2], 1);
+                setRGB3(prim, 1, 1, 1);
             }
-            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&primitive->x0, (long*)&primitive->x1, (long*)&primitive->x2,
-                          (long*)&primitive->x3, &depth, &flag);
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                          &depth, &flag);
             GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_G4));
-            primitive = GFX_CURSOR(POLY_G4);
+            prim = GFX_CURSOR(POLY_G4);
             g_ScratchPadVectors[0].vy += band_height * 2;
             g_ScratchPadVectors[1].vy += band_height * 2;
             g_ScratchPadVectors[2].vy += band_height * 2;
             g_ScratchPadVectors[3].vy += band_height * 2;
-            SetPolyG4(primitive);
-            PSX_SET_SEMI_TRANSPARENT(primitive);
-            setRGB0(primitive, shade, g_ScratchPad.cells.words[2], 1);
-            setRGB1(primitive, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2]);
+            SetPolyG4(prim);
+            PSX_SET_SEMI_TRANSPARENT(prim);
+            setRGB0(prim, shade, g_ScratchPad.cells.words[2], 1);
+            setRGB1(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2]);
             if (i == 1) {
-                setRGB2(primitive, 1, 1, 1);
-                setRGB3(primitive, 1, 1, 1);
+                setRGB2(prim, 1, 1, 1);
+                setRGB3(prim, 1, 1, 1);
             } else {
-                setRGB2(primitive, shade, g_ScratchPad.cells.words[2], 1);
-                setRGB3(primitive, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2]);
+                setRGB2(prim, shade, g_ScratchPad.cells.words[2], 1);
+                setRGB3(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2]);
             }
-            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&primitive->x0, (long*)&primitive->x1, (long*)&primitive->x2,
-                          (long*)&primitive->x3, &depth, &flag);
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                          &depth, &flag);
             GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_G4));
-            primitive = GFX_CURSOR(POLY_G4);
+            prim = GFX_CURSOR(POLY_G4);
             g_ScratchPadVectors[0].vy += band_height;
             g_ScratchPadVectors[1].vy += band_height;
             g_ScratchPadVectors[2].vy += band_height;
             g_ScratchPadVectors[3].vy += band_height;
-            SetPolyG4(primitive);
-            PSX_SET_SEMI_TRANSPARENT(primitive);
-            setRGB0(primitive, 1, 1, 1);
-            setRGB1(primitive, shade, g_ScratchPad.cells.words[2], 1);
+            SetPolyG4(prim);
+            PSX_SET_SEMI_TRANSPARENT(prim);
+            setRGB0(prim, 1, 1, 1);
+            setRGB1(prim, shade, g_ScratchPad.cells.words[2], 1);
             if (i == 1) {
-                setRGB2(primitive, 1, 1, 1);
-                setRGB3(primitive, 1, 1, 1);
+                setRGB2(prim, 1, 1, 1);
+                setRGB3(prim, 1, 1, 1);
             } else {
-                setRGB2(primitive, 1, 1, 1);
-                setRGB3(primitive, shade, g_ScratchPad.cells.words[2], 1);
+                setRGB2(prim, 1, 1, 1);
+                setRGB3(prim, shade, g_ScratchPad.cells.words[2], 1);
             }
-            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&primitive->x0, (long*)&primitive->x1, (long*)&primitive->x2,
-                          (long*)&primitive->x3, &depth, &flag);
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                          &depth, &flag);
             GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_G4));
             g_ScratchPadVectors[0].vy -= band_height * 2;
         }

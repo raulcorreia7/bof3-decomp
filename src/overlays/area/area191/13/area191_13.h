@@ -43,12 +43,6 @@ extern u8* D_801F43D8[];
 /* The draw pass this image's entry runs. */
 
 /* Starts scene event 0x35 when the actor stands on an 0xA6 cell. */
-/* func_801F3658 */
-u8   Area_DesertCampFirstStartEntryEvent35(s32 x, s32 y);
 /* The camp message the selection row picks. */
-/* func_801F3924 */
-u16  Area_SelectIndexedEntry(s32 base, s32 character_id, s32 row, s32 mode);
-void func_801F39AC(void);
-void func_801F3AB0(void);
 
 #endif

@@ -2,6 +2,8 @@
 #include "engine/game/00/game_00.h"
 #include "common/copy.h"
 
+static void func_8019FF88(s32 entry_mode, s32 entry_index, s32 entry_flags);
+
 MATCH void Game_RequestAreaChange(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing) {
     g_GameEntryAreaId = area_id;
     g_GameEntryPosX   = entry_x;
@@ -116,7 +118,7 @@ end:
     g_AreaWalkFlags &= 0xEE7Fu;
 }
 
-MATCH void func_8019FF88(s32 entry_mode, s32 entry_index, s32 entry_flags) {
+MATCH static void func_8019FF88(s32 entry_mode, s32 entry_index, s32 entry_flags) {
     s32 i;
 
     if (entry_mode & BYTE_MASK) {

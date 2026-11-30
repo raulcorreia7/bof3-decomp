@@ -5,10 +5,10 @@ MATCH static void Effect_ReplacePaletteFade(void) {
     PartyMember* actor;
 
     actor = g_Battle.selected_actor;
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         GFX_PaletteFreeFadeTarget(actor);
-        SELF(PartyMember)->timer  = GFX_PaletteAllocFade((u8*)actor, 0, 0, 0, 1);
-        SELF(PartyMember)->unk_09 = 8;
+        SELF(PartyMember)->timer     = GFX_PaletteAllocFade((u8*)actor, 0, 0, 0, 1);
+        SELF(PartyMember)->arg.count = 8;
         SELF(PartyMember)->header.mode++;
     }
 }

@@ -48,6 +48,9 @@ extern s8       D_801F6254[][3];
 extern s8       D_801F6284[];
 extern s8       D_801F6285[];
 extern u8       D_801F62F0[];
+
+/* D_801F62F4 */
+extern Callback g_AreaDesertMapLeaderHandlers[];
 /* The eight-direction unit step table: the x and y words of the entry, 1/16 of a tile per unit. */
 extern Offset2  D_801F6308[];
 
@@ -56,42 +59,5 @@ extern Offset2  D_801F6308[];
 extern u8 D_801F6388[];
 extern u8 D_801F6389[];
 extern u8 D_801F638A[];
-
-/* The image's step passes. */
-void func_801F2DE0(void);
-void Area_CellSetTexture(s32 texture, POLY_FT4* prim);
-/* func_801F3514 */
-void Area_DesertMapSkyFollow(void);
-/* func_801F3800 */
-void Area_DesertMapSkyDraw(void);
-/* func_801F4150 */
-void Area_DesertMapSkyDrawGlow(s32 shade, s32 x);
-/* func_801F43E8 */
-void Area_DesertMapSkyDrawStars(s32 scale);
-void func_801F497C(u8 size);
-s16  func_801F4A04(s32 x, s32 y);
-/* func_801F4B64 */
-void Area_DesertMapSkyDrawTwinkle(TILE_1* source);
-/* func_801F518C */
-void Area_DesertMapLeaderControl(void);
-/* func_801F54B0 */
-void Area_DesertMapStartMove(void);
-/* func_801F559C */
-void Area_DesertMapStepMove(void);
-/* func_801F5600 */
-void Area_DesertMapStepArrive(void);
-/* func_801F5D20 */
-void Area_DesertMapLeaderHalt(void);
-/* func_801F5D6C */
-u8   Area_DesertMapExitButton(void);
-/* func_801F5EA8 */
-bool Area_DesertMapMenuButton(void);
-/* func_801F5F3C */
-s32  Area_DesertMapReadDirection(void);
-void Char_AddFatigue(void);
-void func_801F6088(void);
-
-/* D_801F62F4 */
-extern Callback g_AreaDesertMapLeaderHandlers[];
 
 #endif

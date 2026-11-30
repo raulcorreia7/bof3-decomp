@@ -16,7 +16,7 @@ MATCH s32 Actor_GetOwner(void) {
 }
 
 /* Writes the two record fields selected by slot and sets the mode flag. */
-MATCH void func_8015C1A8(s32 slot, u8 field_1c, u8 field_18) {
+MATCH static void func_8015C1A8(s32 slot, u8 field_1c, u8 field_18) {
     u32 index;
     u16 flags;
 
@@ -36,7 +36,7 @@ MATCH void func_8015C214(s32 slot, u8 value) {
     index                             = slot & BYTE_MASK;
     g_Game.members[index].header.mode = 2;
     g_Game.members[index].header.step = PARTY_MOVE_STEP_FLOOR_DAMAGE;
-    g_Game.members[index].unk_03      = 0;
+    g_Game.members[index].sub.step    = 0;
     g_Game.members[index].param.work  = value;
 }
 

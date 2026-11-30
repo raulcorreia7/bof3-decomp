@@ -2,7 +2,7 @@
 #include "area074_13.h"
 
 /* func_801F2C04 */
-MATCH s32 Area_AnswerMasterApprentice(void) {
+MATCH static s32 Area_AnswerMasterApprentice(void) {
     s8  sel;
     s32 request;
 
@@ -21,26 +21,26 @@ MATCH s32 Area_AnswerMasterApprentice(void) {
 }
 
 /* func_801F2C60 */
-MATCH void Area_AnswerMasterSubStep3(void) {
+MATCH static void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
 /* func_801F2C90 */
-MATCH void Area_AnswerMasterSubStep5(void) {
+MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }
 
 /* func_801F2CC0 */
-MATCH s32 Area_AnswerMasterFarewell(void) {
+MATCH static s32 Area_AnswerMasterFarewell(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA074_MASTER_FAREWELL);
 }
 
 /* func_801F2D04 */
-MATCH void Area_AnswerMasterFarewell_801F2D04(void) {
+MATCH static void Area_AnswerMasterFarewell_801F2D04(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA074_MASTER_FAREWELL);
 }
 
-MATCH void func_801F2D48(void) {
+MATCH static void func_801F2D48(void) {
     u8 dir;
 
     g_CurrentActor->interaction_flags &= 0xFE;
@@ -72,12 +72,12 @@ MATCH void func_801F2D48(void) {
     SND_PLAY_SE_ID(g_Game.members[0].unk_2C.value + 0x100);
 }
 
-MATCH void func_801F2E74(void) {
+MATCH static void func_801F2E74(void) {
     g_CurrentActor->interaction_flags = (u8)(g_CurrentActor->interaction_flags & 0xFE);
 }
 
 /* func_801F2E94 */
-MATCH s32 Area_StartMasterEvent(void) {
+MATCH static s32 Area_StartMasterEvent(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = 4;
     g_SceneEventState.selection = 7;

@@ -3,8 +3,8 @@
 MATCH static void Effect_CountUpWorkByteAndStep(void) {
     u8 timer;
 
-    timer                     = SELF(PartyMember)->unk_04 + 2;
-    SELF(PartyMember)->unk_04 = timer;
+    timer                        = SELF(PartyMember)->pick.work + 2;
+    SELF(PartyMember)->pick.work = timer;
     if (timer == 16) {
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }

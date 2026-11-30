@@ -11,10 +11,10 @@ void BMagic_OvumChildRun(void);
 MATCH static void BMagic_OvumStart(void) {
     PartyMember* work;
 
-    SELF(PartyMember)->unk_09 = 8;
-    SELF(PartyMember)->timer  = 4;
-    work                      = SELF(PartyMember);
-    work->header.mode         = work->header.mode + 1;
+    SELF(PartyMember)->arg.count = 8;
+    SELF(PartyMember)->timer     = 4;
+    work                         = SELF(PartyMember);
+    work->header.mode            = work->header.mode + 1;
 }
 
 /* func_801EECBC */
@@ -37,8 +37,8 @@ MATCH static void BMagic_OvumSpawn(void) {
     g_BattleEffects[index].screen_x   = x;
     g_BattleEffects[index].screen_y   = g_Battle.selected_actor->screen_y.value - RANDOM_MASK(0x1F);
     g_BattleEffects[index].depth      = g_Battle.selected_actor->depth;
-    g_BattleEffects[index].arg.unk_09 = SELF(PartyMember)->unk_09;
-    if (SELF(PartyMember)->unk_09-- != 0) {
+    g_BattleEffects[index].arg.unk_09 = SELF(PartyMember)->arg.count;
+    if (SELF(PartyMember)->arg.count-- != 0) {
         SELF(PartyMember)->timer = 8;
     } else {
         SELF(PartyMember)->timer = 0x2D;
@@ -90,7 +90,7 @@ MATCH static void BMagic_OvumChildStart(void) {
     work->unk_2B              = 0;
     work->unk_2C.value        = 0;
     SELF(PartyMember)->unk_2A = 0;
-    timer                     = SELF(PartyMember)->unk_09;
+    timer                     = SELF(PartyMember)->arg.count;
     if (timer != 0) {
         cue = 0x100;
         if (timer & 0x1) {

@@ -603,7 +603,7 @@ MATCH void Battle_CastInfluence(void) {
 /* func_8009FB38 */
 MATCH void Battle_CastWeretiger(void) {
     Character* chr;
-    u8*        dst;
+    u8*        dest;
     u8*        count;
     u8         battler;
     u8         index;
@@ -611,8 +611,8 @@ MATCH void Battle_CastWeretiger(void) {
     Battle_MarkDamageApplied();
     battler = g_Battle.target;
     if (battler < 3) {
-        dst = (u8*)&g_Characters[g_Game.members[battler].character_index];
-        Char_RebuildStats((Character*)dst);
+        dest = (u8*)&g_Characters[g_Game.members[battler].character_index];
+        Char_RebuildStats((Character*)dest);
         index = 0;
         if (g_Battle.party_count != 0) {
             u8* rows;
@@ -621,16 +621,16 @@ MATCH void Battle_CastWeretiger(void) {
             do {
                 s32 offset;
 
-                offset    = index * BATTLE_PARTY_STRIDE;
-                chr       = &g_Characters[g_Game.members[index].character_index];
-                dst       = (u8*)(offset + (u32)rows);
-                dst[0x0E] = chr->equip.weapon;
-                dst[0x0F] = chr->equip.shield;
-                dst[0x10] = chr->equip.helmet;
-                dst[0x11] = chr->equip.armor;
-                dst[0x12] = chr->equip.accessories[0];
-                dst[0x13] = chr->equip.accessories[1];
-                memcpy(dst + 0x3C, &chr->stats, sizeof(Stats));
+                offset     = index * BATTLE_PARTY_STRIDE;
+                chr        = &g_Characters[g_Game.members[index].character_index];
+                dest       = (u8*)(offset + (u32)rows);
+                dest[0x0E] = chr->equip.weapon;
+                dest[0x0F] = chr->equip.shield;
+                dest[0x10] = chr->equip.helmet;
+                dest[0x11] = chr->equip.armor;
+                dest[0x12] = chr->equip.accessories[0];
+                dest[0x13] = chr->equip.accessories[1];
+                memcpy(dest + 0x3C, &chr->stats, sizeof(Stats));
                 index++;
             } while (index < g_Battle.party_count);
         }

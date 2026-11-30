@@ -14,7 +14,7 @@ MATCH static void BMagic_AstralWarpStart(void) {
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(0xC, 0);
     for (i = 0; i < 6; i++) {
@@ -68,8 +68,8 @@ MATCH static void func_801EF11C(void) {
     s8 tint;
     u8 count;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (count != 0) {
         return;
     }
@@ -89,7 +89,7 @@ MATCH static void func_801EF11C(void) {
         SELF(PartyMember)->work[1] = ONE;
     }
     Effect_RotatePosition(SELF(PartyMember));
-    SELF(PartyMember)->unk_09 = 16;
+    SELF(PartyMember)->arg.count = 16;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -99,7 +99,7 @@ MATCH static void func_801EF248(void) {
     SELF(PartyMember)->unk_5D -= 4;
     SELF(PartyMember)->unk_5E -= 4;
     SELF(PartyMember)->unk_5F -= 4;
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -108,8 +108,8 @@ MATCH static void func_801EF248(void) {
 MATCH static void BMagic_AstralWarpImageLeap(void) {
     u8 count;
 
-    count                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) != 0x10) {
         return;
     }
@@ -135,7 +135,7 @@ MATCH static void BMagic_AstralWarpImageLeap(void) {
     if (SELF(PartyMember)->param.tick == 0) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
-    SELF(PartyMember)->unk_09 = 0x10;
+    SELF(PartyMember)->arg.count = 0x10;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -150,8 +150,8 @@ MATCH static void BMagic_AstralWarpImageReturn(void) {
     task->pos.y.fixed += task->work[1];
     SELF(PartyMember)->unk_5E += 4;
     SELF(PartyMember)->unk_5F += 4;
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                       = SELF(PartyMember)->arg.work - 1;
+    SELF(PartyMember)->arg.work = timer;
     if (timer == 0) {
         if (SELF(PartyMember)->param.tick == 0) {
             SELF(PartyMember)->header.flags &= 0xDF;
@@ -163,7 +163,7 @@ MATCH static void BMagic_AstralWarpImageReturn(void) {
             if (g_Battle.active_battler >= 3) {
                 func_801E257C(g_Battle.active_battler, 2);
             }
-            SELF(PartyMember)->unk_09 = func_800AFF98();
+            SELF(PartyMember)->arg.work = func_800AFF98();
             SELF(PartyMember)->header.step += 1;
             return;
         }
@@ -178,8 +178,8 @@ MATCH static void BMagic_AstralWarpImageStrike(void) {
 
     if (BATTLE_ACTIVE_WORK->param.tick == 1) {
         Script_AnimStepOnce();
-        counter                   = SELF(PartyMember)->unk_09 - 1;
-        SELF(PartyMember)->unk_09 = counter;
+        counter                      = SELF(PartyMember)->arg.count - 1;
+        SELF(PartyMember)->arg.count = counter;
         if (!(counter & BYTE_MASK)) {
             Battle_MarkDamaged(g_Battle.target_selector);
             Battle_PlayActiveBattlerSE(2, 4);
@@ -191,7 +191,7 @@ MATCH static void BMagic_AstralWarpImageStrike(void) {
 /* func_801EF694 */
 MATCH static void BMagic_AstralWarpImageScript(void) {
     if (Script_AnimStepOnce() != 0u) {
-        SELF(PartyMember)->unk_09      = 8;
+        SELF(PartyMember)->arg.count   = 8;
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }
 }
@@ -200,20 +200,20 @@ MATCH static void func_801EF6EC(void) {
     s8 tone;
     u8 timer;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
         if (g_Battle.active_battler >= 3U) {
             func_801E257C(g_Battle.active_battler, 0);
         }
         SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-        SELF(PartyMember)->unk_5C = 1;
-        SELF(PartyMember)->unk_2B = 1;
-        tone                      = -0x40;
-        SELF(PartyMember)->unk_5D = tone;
-        SELF(PartyMember)->unk_5E = tone;
-        SELF(PartyMember)->unk_5F = tone;
-        SELF(PartyMember)->unk_09 = 8;
+        SELF(PartyMember)->unk_5C    = 1;
+        SELF(PartyMember)->unk_2B    = 1;
+        tone                         = -0x40;
+        SELF(PartyMember)->unk_5D    = tone;
+        SELF(PartyMember)->unk_5E    = tone;
+        SELF(PartyMember)->unk_5F    = tone;
+        SELF(PartyMember)->arg.count = 8;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -224,13 +224,13 @@ MATCH static void func_801EF7E0(void) {
     SELF(PartyMember)->unk_5D -= 8;
     SELF(PartyMember)->unk_5E -= 8;
     SELF(PartyMember)->unk_5F -= 8;
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
-        SELF(PartyMember)->unk_09      = 8;
+        SELF(PartyMember)->arg.count   = 8;
         SELF(PartyMember)->header.step++;
     }
 }
@@ -241,8 +241,8 @@ MATCH static void func_801EF8B4(void) {
     SELF(PartyMember)->unk_5D += 8;
     SELF(PartyMember)->unk_5E += 8;
     SELF(PartyMember)->unk_5F += 8;
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         g_BattleEffectBattler->param.tick -= 1;
         SELF(PartyMember)->header.step += 1;

@@ -18,7 +18,7 @@ MATCH static void BMagic_SuddenDeathBurstClose(void) {
     if (g_BMagicOrbit->radius <= threshold) {
         g_BMagicOrbit->header.step++;
         if (g_BMagicOrbit->unk_04 == 0) {
-            Battle_ApplyDamageFlags(g_BattleEffectBattler->unk_04, 0x10);
+            Battle_ApplyDamageFlags(g_BattleEffectBattler->pick.battler, 0x10);
         }
     }
 }

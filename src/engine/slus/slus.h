@@ -206,7 +206,7 @@ ASSERT_SIZE(MenuState, 0x10);
 
 /* The spill offsets and the 0x40 extent are retail reads: the decoder stores s0-s7 with `sw s0..s7, 0x20..0x3C($t0)` on the context base. */
 typedef struct EMIDecodeContext {
-    u8* dst;        /* 0x00 decompressed output cursor */
+    u8* dest;       /* 0x00 decompressed output cursor */
     u32 unk_04;     /* 0x04 not referenced by the decoder */
     u8* src;        /* 0x08 input cursor; match source while state is 12 */
     u32 unk_0C;     /* 0x0C cleared by the initialiser, never read */
@@ -659,7 +659,6 @@ extern const EncounterZone        g_AreaEncounterZones[MAP_ZONE_COUNT];
 extern const EncounterZone* const g_EncounterZones[MAP_ZONE_LIST_COUNT];
 /* D_80181484 */
 extern const SceneFlagPair        g_SceneFlagPairs[SCENE_FLAG_COUNT];
-extern const ScriptEntry          D_80181BDC[40];
 extern const ScriptEntry* const   D_80181C7C[11];
 extern const BGMTrack             g_BGMTracks[BGM_TRACK_COUNT];
 extern u8                         D_80182174;
@@ -685,10 +684,6 @@ extern u32                        g_SndXAStreamSlots[SND_XA_STREAM_COUNT];
 extern u32                        g_SndXACues[SND_XA_STREAM_COUNT];
 extern u32                        g_EmiEntryTypes[11];
 extern void (*g_SndXAStates[SND_XA_STATE_COUNT])(void);
-extern u16          g_SndXACueStream2[22];
-extern u16          g_SndXACueStream1[896];
-extern u16          g_SndXACueStream0[20];
-extern u32          D_801839EC[12];
 extern u32          D_80183A1C[17];
 extern u32          D_80183A60[4];
 extern u16          D_80183A70[];
@@ -1099,7 +1094,7 @@ s8                                func_8015AD00(PanelSortItem* sort_list);
 void                              func_8015B2AC(s16* out, s32* in);
 s32                               func_8015B83C(u8** cursor);
 void                              func_80163698(void);
-u8*                               func_801642F4(u8* dst, const u8* src, u32 count);
+u8*                               func_801642F4(u8* dest, const u8* src, u32 count);
 extern void                       func_80167428(void);
 /* func_8016BA04 */
 void                              SND_QuitSPU(void);

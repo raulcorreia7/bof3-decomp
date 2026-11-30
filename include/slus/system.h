@@ -18,7 +18,7 @@ void       SYS_StartFrontend(void);
 /* func_8014EC64 */
 void       SYS_EnterFrontend(void);
 /* func_801501E4 */
-void       SYS_CopyString(u8* dst, u8* src, s32 limit);
+void       SYS_CopyString(u8* dest, u8* src, s32 limit);
 /* func_8015AC8C */
 void       SYS_InitScratchpad(u8* panel);
 

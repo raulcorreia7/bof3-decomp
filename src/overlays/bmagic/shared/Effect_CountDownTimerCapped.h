@@ -8,9 +8,9 @@ MATCH static void Effect_CountDownTimerCapped(void) {
     u8           count;
 
     first = SELF(PartyMember);
-    timer = first->unk_09;
+    timer = first->arg.count;
     if (timer != 0x2E) {
-        first->unk_09 = timer + 1;
+        first->arg.count = timer + 1;
     }
     work        = SELF(PartyMember);
     count       = work->timer - 1;

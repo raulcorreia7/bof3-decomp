@@ -1,8 +1,14 @@
 /* area103: one source file; the bytes show no boundary inside this image. */
 #include "area103_13.h"
 
+static void Area_ZubloDrawGlow(s32* pos, s16 radius, u8 center_shade, u8 rim_shade);
+static void Area_ZubloDrawSpiral(AreaSpinEffect* effect);
+static void Area_ColumnDraw(s32 steps, s32 radius);
+static void Area_ColumnDrawRing(s32 radius);
+static u8   Area_FindTaggedPartySlot(void);
+
 /* func_801F2C04 */
-MATCH s32 Area_ZubloSpiralRun(void) {
+MATCH static s32 Area_ZubloSpiralRun(void) {
     SYS_DISPATCH_BYTE(D_801F5934, SELF(Actor)->header.mode);
 }
 
@@ -16,7 +22,7 @@ MATCH void func_801F2C48(void) {
 }
 
 /* func_801F2CB0 */
-MATCH void Area_ZubloSpiralRise(void) {
+MATCH static void Area_ZubloSpiralRise(void) {
     Vec3S32         pos;
     MATRIX          matrix;
     AreaSpinEffect* effect;
@@ -49,7 +55,7 @@ MATCH void Area_ZubloSpiralRise(void) {
 }
 
 /* func_801F2E5C */
-MATCH void Area_ZubloSpiralFade(void) {
+MATCH static void Area_ZubloSpiralFade(void) {
     Vec3S32 pos;
     /* FAKE: unused frame, 8 bytes between pos and matrix. */
     FAKE_STACK_PADS(s32, 2);
@@ -78,14 +84,14 @@ MATCH void Area_ZubloSpiralFade(void) {
 }
 
 /* func_801F2F98 */
-MATCH void Area_ClearActor(void) {
+MATCH static void Area_ClearActor(void) {
     Actor_Clear();
 }
 
 /* Draws the ribbon trail of one spin row: thirty-two quads from the projected centre point, each
  * edge turned from the segment direction by the accumulated length. */
 /* func_801F2FB8 */
-MATCH void Area_ZubloDrawSpiral(AreaSpinEffect* effect) {
+MATCH static void Area_ZubloDrawSpiral(AreaSpinEffect* effect) {
     VECTOR   point;
     VECTOR   from;
     VECTOR   edge;
@@ -163,7 +169,7 @@ MATCH void Area_ZubloDrawSpiral(AreaSpinEffect* effect) {
 }
 
 /* func_801F349C */
-MATCH void Area_ZubloInitSpirals(void) {
+MATCH static void Area_ZubloInitSpirals(void) {
     AreaSpinEffect* effect = (AreaSpinEffect*)AREA_WORK;
     u8              i;
     /* FAKE: retail reserves 0x10 frame bytes nothing in the body uses. */
@@ -183,7 +189,7 @@ MATCH void Area_ZubloInitSpirals(void) {
 /* Draw a shaded disc at a world position after setting the camera matrix: the projected centre and
  * radius scale a 32-segment fan. */
 /* func_801F352C */
-MATCH void Area_ZubloDrawGlow(s32* pos, s16 radius, u8 center_shade, u8 rim_shade) {
+MATCH static void Area_ZubloDrawGlow(s32* pos, s16 radius, u8 center_shade, u8 rim_shade) {
     DVECTOR  screen;
     Pos2     size;
     Vec2U16  projected;
@@ -219,12 +225,12 @@ MATCH void Area_ZubloDrawGlow(s32* pos, s16 radius, u8 center_shade, u8 rim_shad
 }
 
 /* func_801F36D4 */
-MATCH void Area_ZubloRingRun(void) {
+MATCH static void Area_ZubloRingRun(void) {
     SYS_DISPATCH_BYTE(g_AreaZubloRingModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F3718 */
-MATCH void Area_ZubloRingStart(void) {
+MATCH static void Area_ZubloRingStart(void) {
     Actor* work = SELF(Actor);
     Actor* work2;
     s32    x = work->pos.x.fixed;
@@ -245,7 +251,7 @@ MATCH void Area_ZubloRingStart(void) {
 }
 
 /* func_801F37A0 */
-MATCH void Area_ZubloRingGrow(void) {
+MATCH static void Area_ZubloRingGrow(void) {
     s32 limit;
 
     SELF(Actor)->unk_1C += 0x1000000;
@@ -263,7 +269,7 @@ MATCH void Area_ZubloRingGrow(void) {
 }
 
 /* func_801F3860 */
-MATCH void Area_ZubloRingFade(void) {
+MATCH static void Area_ZubloRingFade(void) {
     if (--SELF(Actor)->timer == 0) {
         func_80196070();
     } else {
@@ -277,7 +283,7 @@ MATCH void Area_ZubloRingFade(void) {
 #include "overlays/area/shared/Area_DrawRingColumn.h"
 
 /* func_801F38DC */
-MATCH void Area_ZubloDrawRing(void) {
+MATCH static void Area_ZubloDrawRing(void) {
     VECTOR    org;
     s32       pt[4];
     DVECTOR   a;
@@ -333,12 +339,12 @@ MATCH void Area_ZubloDrawRing(void) {
 }
 
 /* func_801F3BD0 */
-MATCH void Area_ZubloSceneRun(void) {
+MATCH static void Area_ZubloSceneRun(void) {
     SYS_DISPATCH_BYTE(g_AreaZubloSceneStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F3C14 */
-MATCH void Area_ZubloSceneStart(void) {
+MATCH static void Area_ZubloSceneStart(void) {
     Actor* work = SELF(Actor);
 
     work->timer               = 0;
@@ -351,7 +357,7 @@ MATCH void Area_ZubloSceneStart(void) {
 }
 
 /* func_801F3C6C */
-MATCH void Area_ZubloSceneWaitCue(void) {
+MATCH static void Area_ZubloSceneWaitCue(void) {
     s32 slot;
 
     if (*g_ScriptVars == 0xC) {
@@ -366,7 +372,7 @@ MATCH void Area_ZubloSceneWaitCue(void) {
     Area_StepSceneFrame();
 }
 
-MATCH void func_801F3D68(void) {
+MATCH static void func_801F3D68(void) {
     s16 timer;
 
     timer = SELF(Actor)->unk_32;
@@ -379,7 +385,7 @@ MATCH void func_801F3D68(void) {
     Area_StepSceneFrame();
 }
 
-MATCH void func_801F3E10(void) {
+MATCH static void func_801F3E10(void) {
     if (COORD_INT(SELF(Actor)->pos.y) < 25) {
         SELF(Actor)->pos.y.fixed += 0x1000;
     } else {
@@ -388,7 +394,7 @@ MATCH void func_801F3E10(void) {
     Area_StepSceneFrame();
 }
 
-MATCH void func_801F3EB4(void) {
+MATCH static void func_801F3EB4(void) {
     if (COORD_INT(SELF(Actor)->pos.y) < 28) {
         SELF(Actor)->pos.x.fixed -= 0x800;
         SELF(Actor)->pos.y.fixed += 0x800;
@@ -398,7 +404,7 @@ MATCH void func_801F3EB4(void) {
     Area_StepSceneFrame();
 }
 
-MATCH void func_801F3F60(void) {
+MATCH static void func_801F3F60(void) {
     if (COORD_INT(SELF(Actor)->pos.x) >= 79) {
         SELF(Actor)->pos.x.fixed -= 0x1000;
     } else if (((g_FrameCount / 5) & 0x3) == 3) {
@@ -408,7 +414,7 @@ MATCH void func_801F3F60(void) {
 }
 
 /* func_801F4030 */
-MATCH void Area_ZubloSceneCount(void) {
+MATCH static void Area_ZubloSceneCount(void) {
     if (SELF(Actor)->timer % 5 == 0) {
         Area_ZubloSceneCopyFrame(SELF(Actor)->timer / 5 + 4);
     }
@@ -424,7 +430,7 @@ MATCH void Area_ZubloSceneCount(void) {
 /* Steps the entry overlay: the entry gate advances once, the timer wraps at 15
  * frames, every fifth frame moves the beat, and the overlay steps. */
 /* func_801F4108 */
-MATCH void Area_ZubloSceneWaitBattle(void) {
+MATCH static void Area_ZubloSceneWaitBattle(void) {
     u32* state;
     u8   ticks;
 
@@ -445,7 +451,7 @@ MATCH void Area_ZubloSceneWaitBattle(void) {
 }
 
 /* func_801F41EC */
-MATCH void Area_ZubloSceneSettle(void) {
+MATCH static void Area_ZubloSceneSettle(void) {
     s16 remaining;
 
     if (SELF(Actor)->timer == 15) {
@@ -465,7 +471,7 @@ MATCH void Area_ZubloSceneSettle(void) {
 }
 
 /* func_801F42E0 */
-MATCH void Area_ZubloSceneEnd(void) {
+MATCH static void Area_ZubloSceneEnd(void) {
     u8 frame = SELF(Actor)->timer;
     u8 stage = frame / 5;
 
@@ -481,7 +487,7 @@ MATCH void Area_ZubloSceneEnd(void) {
 }
 
 /* func_801F4374 */
-MATCH void Area_ZubloBeatStart(void) {
+MATCH static void Area_ZubloBeatStart(void) {
     SELF(Actor)->pos.x.fixed      = TO_COORD(67);
     SELF(Actor)->pos.y.fixed      = TO_COORD(26);
     COORD_INT(SELF(Actor)->pos.z) = -0x100;
@@ -493,7 +499,7 @@ MATCH void Area_ZubloBeatStart(void) {
 }
 
 /* func_801F43EC */
-MATCH void Area_ZubloBeatWaitCue(void) {
+MATCH static void Area_ZubloBeatWaitCue(void) {
     s32 beat;
 
     if (*g_ScriptVars == 0xF && (g_FrameCount / 5) % 4 == 3) {
@@ -510,7 +516,7 @@ MATCH void Area_ZubloBeatWaitCue(void) {
 }
 
 /* func_801F44B0 */
-MATCH void Area_ZubloBeatCount(void) {
+MATCH static void Area_ZubloBeatCount(void) {
     if (SELF(Actor)->timer % 5 == 0) {
         Area_ZubloSceneCopyFrame(SELF(Actor)->timer / 5 + 4);
     }
@@ -522,7 +528,7 @@ MATCH void Area_ZubloBeatCount(void) {
 }
 
 /* func_801F457C */
-MATCH void Area_ZubloBeatWaitBattle(void) {
+MATCH static void Area_ZubloBeatWaitBattle(void) {
     u32* state;
     u8   ticks;
 
@@ -542,7 +548,7 @@ MATCH void Area_ZubloBeatWaitBattle(void) {
 }
 
 /* func_801F465C */
-MATCH void Area_ZubloBeatSettle(void) {
+MATCH static void Area_ZubloBeatSettle(void) {
     s16 count;
 
     if (SELF(Actor)->timer == 15) {
@@ -564,7 +570,7 @@ MATCH void Area_ZubloBeatSettle(void) {
 /* Area_ZubloSceneClose */
 /* Area_ZubloSceneClose */
 /* func_801F478C */
-MATCH void Area_ZubloSceneClose(void) {
+MATCH static void Area_ZubloSceneClose(void) {
     s32 beat;
 
     beat = SELF(Actor)->timer / 5;
@@ -700,14 +706,14 @@ MATCH void Area_ZubloSceneCopyFrame(s32 frame) {
 }
 
 /* func_801F4F00 */
-MATCH void Area_RunStep(void) {
+MATCH static void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
 /* Area_ColumnGrow */
 /* Area_ColumnGrow */
 /* func_801F4F44 */
-MATCH void Area_ColumnGrow(void) {
+MATCH static void Area_ColumnGrow(void) {
     Area_ColumnDraw(SELF(Actor)->timer, 0x80);
     Area_ColumnDrawRing(SELF(Actor)->timer);
     SELF(Actor)->timer += 1;
@@ -719,7 +725,7 @@ MATCH void Area_ColumnGrow(void) {
 /* Area_ColumnHold */
 /* Area_ColumnHold */
 /* func_801F4FD4 */
-MATCH void Area_ColumnHold(void) {
+MATCH static void Area_ColumnHold(void) {
     u8 value;
 
     Area_ColumnDraw(7, 0x80);
@@ -737,7 +743,7 @@ MATCH void Area_ColumnHold(void) {
 /* Area_ColumnShrink */
 /* Area_ColumnShrink */
 /* func_801F507C */
-MATCH void Area_ColumnShrink(void) {
+MATCH static void Area_ColumnShrink(void) {
     s32 delta;
     s32 steps;
 
@@ -757,7 +763,7 @@ MATCH void Area_ColumnShrink(void) {
 /* Area_ColumnWaitEnd */
 /* Area_ColumnWaitEnd */
 /* func_801F511C */
-MATCH void Area_ColumnWaitEnd(void) {
+MATCH static void Area_ColumnWaitEnd(void) {
     Actor* work = SELF(Actor);
 
     work->timer++;
@@ -770,7 +776,7 @@ MATCH void Area_ColumnWaitEnd(void) {
 /* Area_ColumnDraw */
 /* Area_ColumnDraw */
 /* func_801F5174 */
-MATCH void Area_ColumnDraw(s32 steps, s32 radius) {
+MATCH static void Area_ColumnDraw(s32 steps, s32 radius) {
     POLY_FT4* prim;
     SVECTOR*  corners;
     long      depth;
@@ -825,7 +831,7 @@ MATCH void Area_ColumnDraw(s32 steps, s32 radius) {
 /* Area_ColumnDrawRing */
 /* Area_ColumnDrawRing */
 /* func_801F53F0 */
-MATCH void Area_ColumnDrawRing(s32 radius) {
+MATCH static void Area_ColumnDrawRing(s32 radius) {
     TILE_1* tile;
     s32     x;
     s32     y;
@@ -867,7 +873,7 @@ MATCH void Area_ColumnDrawRing(s32 radius) {
 /* Area_StartTaggedMemberMessage */
 /* Area_StartTaggedMemberMessage */
 /* func_801F560C */
-MATCH void Area_StartTaggedMemberMessage(void) {
+MATCH static void Area_StartTaggedMemberMessage(void) {
     g_ScriptState->message_id = Area_FindTaggedPartySlot() + 2;
     Actor_StartMessage(g_ScriptState);
     g_ScriptState->flags &= 0xEF;
@@ -879,7 +885,7 @@ MATCH void Area_StartTaggedMemberMessage(void) {
 }
 
 /* func_801F56B0 */
-MATCH u8 Area_FindTaggedPartySlot(void) {
+MATCH static u8 Area_FindTaggedPartySlot(void) {
     u8 slot;
     u8 member;
 
@@ -894,7 +900,7 @@ MATCH u8 Area_FindTaggedPartySlot(void) {
 }
 
 /* func_801F5738 */
-MATCH void Area_SkipScriptUnlessRyuYoung(void) {
+MATCH static void Area_SkipScriptUnlessRyuYoung(void) {
     if (g_Game.current->chr.character_id != CHAR_ID_RYU_YOUNG) {
         g_ScriptState->cursor += 0x17;
     }
@@ -903,7 +909,7 @@ MATCH void Area_SkipScriptUnlessRyuYoung(void) {
 /* Area_CountYoungRyuLeader */
 /* Area_CountYoungRyuLeader */
 /* func_801F5778 */
-MATCH void Area_CountYoungRyuLeader(void) {
+MATCH static void Area_CountYoungRyuLeader(void) {
     if (g_Game.current->chr.character_id == CHAR_ID_RYU_YOUNG) {
         u8* script_vars = &g_ScriptVars[0];
 
@@ -912,7 +918,7 @@ MATCH void Area_CountYoungRyuLeader(void) {
 }
 
 /* func_801F57B4 */
-MATCH void Area_ZubloShakeCameraHeight(void) {
+MATCH static void Area_ZubloShakeCameraHeight(void) {
     s32 offset = D_801F5D68[g_FrameCount & 0x3];
 
     g_AreaCameraRefreshCount = 2;
@@ -920,7 +926,7 @@ MATCH void Area_ZubloShakeCameraHeight(void) {
 }
 
 /* func_801F57FC */
-MATCH void Actor_SetGroundHeight(void) {
+MATCH static void Actor_SetGroundHeight(void) {
     s32 value = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
 
     COORD_INT(SELF(Actor)->pos.z) = value;
@@ -929,7 +935,7 @@ MATCH void Actor_SetGroundHeight(void) {
 /* Area_SpawnType4DAtActor */
 /* Area_SpawnType4DAtActor */
 /* func_801F5834 */
-MATCH void Area_SpawnType4DAtActor(void) {
+MATCH static void Area_SpawnType4DAtActor(void) {
     s32 slot = Actor_FindFreeSpawned() & BYTE_MASK;
 
     if (slot != GAME_NONE) {
@@ -944,7 +950,7 @@ MATCH void Area_SpawnType4DAtActor(void) {
 }
 
 /* func_801F58F4 */
-MATCH void Area_ZubloStartEvent2CSelection8(void) {
+MATCH static void Area_ZubloStartEvent2CSelection8(void) {
     Scene_StartEvent(0x2C, 0);
     g_SceneEventState.selection = 8;
 }

@@ -47,18 +47,6 @@ extern s8                  g_PartyTrailOffset[32][2];
 /* The setup step the selector enters. */
 void func_801F37B8(s32 mode, s32 value);
 
-/* func_801F4544 */
-void Area_HeightSampleForward(void);
-void func_801F45C8(void);
-/* func_801F4614 */
-void Area_LiftBeamTurnMembers(void);
-/* func_801F4798 */
-void Area_LiftDrawBeam(void* first, void* second);
-/* func_801F4A50 */
-void Area_LiftDrawBeamBand(s16 x0, s16 y0, s16 radius0, u16 angle0, s16 x1, s16 y1, s16 radius1, u16 angle1);
-/* The ring the line's far end joins and the quad between its ends. */
-void func_801F4DF0(s32 x, s32 y, s16 radius, u16 angle);
-
 extern SceneTrigger D_801F615C[];
 
 #endif

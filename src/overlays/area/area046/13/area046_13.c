@@ -55,12 +55,12 @@ MATCH s32 func_801F2CE4(s32 entry_x, s32 entry_y) {
 }
 
 /* func_801F2D88 */
-MATCH void Area_StartScrollRoute0(void) {
+MATCH static void Area_StartScrollRoute0(void) {
     Area_ScrollStartRoute(0);
 }
 
 /* func_801F2DA8 */
-MATCH s32 Area_PressSwitch(void) {
+MATCH static s32 Area_PressSwitch(void) {
     s32 bit;
 
     SYS_SetFlag(g_SceneEventFlags, 112);

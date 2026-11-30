@@ -229,21 +229,21 @@ MATCH static void Scene_ArmDraw(s32* vertices) {
 
 /* func_801F8200 */
 MATCH static void Scene_ArmDrawTriangle(s32* vertices, s32 v0, s32 v1, s32 v2) {
-    POLY_G3* primitive;
+    POLY_G3* prim;
     s32*     point_0;
     s32*     point_1;
     s32*     point_2;
 
-    point_0   = (s32*)((u8*)vertices + (((u8)v0 << 4) + 0xC));
-    point_1   = (s32*)((u8*)vertices + (((u8)v1 << 4) + 0xC));
-    point_2   = (s32*)((u8*)vertices + (((u8)v2 << 4) + 0xC));
-    primitive = GFX_BeginPolyG3(1);
-    Camera_ProjectPoint(point_0, (DVECTOR*)&primitive->x0);
-    Camera_ProjectPoint(point_1, (DVECTOR*)&primitive->x1);
-    Camera_ProjectPoint(point_2, (DVECTOR*)&primitive->x2);
-    setRGB0(primitive, 0x40, 0x40, 0x40);
-    setRGB1(primitive, 0, 0, 0);
-    setRGB2(primitive, 0x80, 0x80, 0x80);
+    point_0 = (s32*)((u8*)vertices + (((u8)v0 << 4) + 0xC));
+    point_1 = (s32*)((u8*)vertices + (((u8)v1 << 4) + 0xC));
+    point_2 = (s32*)((u8*)vertices + (((u8)v2 << 4) + 0xC));
+    prim    = GFX_BeginPolyG3(1);
+    Camera_ProjectPoint(point_0, (DVECTOR*)&prim->x0);
+    Camera_ProjectPoint(point_1, (DVECTOR*)&prim->x1);
+    Camera_ProjectPoint(point_2, (DVECTOR*)&prim->x2);
+    setRGB0(prim, 0x40, 0x40, 0x40);
+    setRGB1(prim, 0, 0, 0);
+    setRGB2(prim, 0x80, 0x80, 0x80);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G3));
 }
 
@@ -389,7 +389,7 @@ MATCH static void Scene_RayDrawLine(Scena03Line* line) {
     VECTOR   rot;
     VECTOR   prev;
     MATRIX   camera;
-    LINE_G2* primitive;
+    LINE_G2* prim;
     s16      scale;
     s8       i;
 
@@ -398,19 +398,19 @@ MATCH static void Scene_RayDrawLine(Scena03Line* line) {
     setVector(&rot, (rsin(line->yaw) * rcos(line->pitch)) >> 8, (rsin(line->yaw) * rsin(line->pitch)) >> 8, rcos(line->yaw) << 4);
     Camera_SetMatrix(&camera);
     do {
-        primitive = GFX_CURSOR(LINE_G2);
-        SetLineG2(primitive);
-        PSX_SET_SEMI_TRANSPARENT(primitive);
+        prim = GFX_CURSOR(LINE_G2);
+        SetLineG2(prim);
+        PSX_SET_SEMI_TRANSPARENT(prim);
 
         scale = (line->radius * line->start_scale) >> 8;
         setVector(&point, g_Game.members[0].pos.x.fixed + ((scale * rot.vx) >> 8), g_Game.members[0].pos.y.fixed + ((scale * rot.vy) >> 8), g_Game.members[0].pos.z.fixed + (scale * rot.vz));
-        Camera_ProjectPoint(&point.vx, (DVECTOR*)&primitive->x0);
-        setRGB0(primitive, (line->start_scale * line->color.r) >> 8, (line->start_scale * line->color.g) >> 8, (line->start_scale * line->color.b) >> 8);
+        Camera_ProjectPoint(&point.vx, (DVECTOR*)&prim->x0);
+        setRGB0(prim, (line->start_scale * line->color.r) >> 8, (line->start_scale * line->color.g) >> 8, (line->start_scale * line->color.b) >> 8);
 
         scale = (line->radius * line->end_scale) >> 8;
         setVector(&point, g_Game.members[0].pos.x.fixed + ((scale * rot.vx) >> 8), g_Game.members[0].pos.y.fixed + ((scale * rot.vy) >> 8), g_Game.members[0].pos.z.fixed + (scale * rot.vz));
-        Camera_ProjectPoint(&point.vx, (DVECTOR*)&primitive->x1);
-        setRGB1(primitive, (line->end_scale * line->color.r) >> 8, (line->end_scale * line->color.g) >> 8, (line->end_scale * line->color.b) >> 8);
+        Camera_ProjectPoint(&point.vx, (DVECTOR*)&prim->x1);
+        setRGB1(prim, (line->end_scale * line->color.r) >> 8, (line->end_scale * line->color.g) >> 8, (line->end_scale * line->color.b) >> 8);
         GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_G2));
 
         i++;

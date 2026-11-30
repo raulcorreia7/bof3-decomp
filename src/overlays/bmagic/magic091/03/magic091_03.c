@@ -13,7 +13,7 @@ MATCH static void BMagic_RingStart(void) {
     PartyMember* task;
     PartyMember* work;
     u16*         src;
-    u16*         dst;
+    u16*         dest;
 
     actor                     = g_Battle.selected_actor;
     SELF(PartyMember)->facing = actor->facing;
@@ -28,18 +28,18 @@ MATCH static void BMagic_RingStart(void) {
         SELF(PartyMember)->param.tick += 1;
         delay += BMAGIC_RING_STAGGER;
     }
-    i   = 1;
-    dst = BATTLE_EFFECT_PALETTE_COLORS;
-    src = BATTLE_PALETTE_SOURCE_COLORS;
+    i    = 1;
+    dest = BATTLE_EFFECT_PALETTE_COLORS;
+    src  = BATTLE_PALETTE_SOURCE_COLORS;
     for (; i < 16; i++) {
-        *dst++ = *src++ | PSX_COLOR_STP_BIT;
+        *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
     g_BattleEffectPalette[0] = 0;
     g_GfxPalettePending      = 1;
     Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-    SELF(PartyMember)->unk_09 = 1;
-    SELF(PartyMember)->timer  = 1;
+    SELF(PartyMember)->arg.count = 1;
+    SELF(PartyMember)->timer     = 1;
     SELF(PartyMember)->header.mode += 1;
 }
 

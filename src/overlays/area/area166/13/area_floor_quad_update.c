@@ -9,11 +9,11 @@ MATCH void Area_Update(void) {
 }
 
 /* func_801F3418 */
-MATCH void Area_RunStep_801F3418(void) {
+MATCH static void Area_RunStep_801F3418(void) {
     SYS_DISPATCH_BYTE(D_801F3718 + 0x20, SELF(Actor)->header.step);
 }
 
-MATCH void func_801F345C(void) {
+MATCH static void func_801F345C(void) {
     Actor* scratch;
     Actor* work;
     s32    index;
@@ -45,7 +45,7 @@ reset:
 
 #include "overlays/area/shared/Actor_AdvanceTimer.h"
 
-MATCH void func_801F35B8(void) {
+MATCH static void func_801F35B8(void) {
     u16 screen_y;
 
     screen_y              = SELF(Actor)->screen_y + 16;
@@ -61,7 +61,7 @@ MATCH void func_801F35B8(void) {
 
 #include "overlays/area/shared/UI_MessageClearRequest.h"
 
-MATCH void func_801F3674(void) {
+MATCH static void func_801F3674(void) {
     Actor* record;
 
     MESSAGE_REQUEST_CLEAR();

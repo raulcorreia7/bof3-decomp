@@ -52,22 +52,22 @@ MATCH void Battle_RunEffectMode(void) {
 MATCH static void Battle_StartScreenFade_800AE390(void) {
     PartyMember* work;
 
-    SELF(PartyMember)->unk_09 = 0;
-    work                      = SELF(PartyMember);
-    work->header.mode         = (work->header.mode + 1);
+    SELF(PartyMember)->arg.count = 0;
+    work                         = SELF(PartyMember);
+    work->header.mode            = (work->header.mode + 1);
 }
 
 MATCH static void func_800AE3C0(void) {
     PartyMember* work;
     s8           counter;
 
-    work         = SELF(PartyMember);
-    counter      = work->unk_09 - 1;
-    work->unk_09 = counter;
+    work            = SELF(PartyMember);
+    counter         = work->arg.count - 1;
+    work->arg.count = counter;
     if (counter == -6) {
         SELF(PartyMember)->header.mode++;
     }
-    Area_PaletteUpdateTint((s8)SELF(PartyMember)->unk_09);
+    Area_PaletteUpdateTint((s8)SELF(PartyMember)->arg.count);
 }
 
 /* @increments byte at offset 1 of the scratchpad pointer if g_Battle.flags has bit
@@ -86,12 +86,12 @@ MATCH static void func_800AE474(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    work->unk_09++;
-    if (work->unk_09 == 0) {
+    work->arg.count++;
+    if (work->arg.count == 0) {
         Effect_Reset();
     }
     /* Reload: work does not survive the cue call. */
-    Area_PaletteUpdateTint((s8)SELF(PartyMember)->unk_09);
+    Area_PaletteUpdateTint((s8)SELF(PartyMember)->arg.count);
 }
 
 MATCH void func_800AE4D0(void) {
@@ -111,8 +111,8 @@ MATCH static void func_800AE574(void) {
     u16          base;
 
     first = SELF(PartyMember);
-    first->unk_09--;
-    if (first->unk_09 != 0) {
+    first->arg.count--;
+    if (first->arg.count != 0) {
         return;
     }
 
@@ -195,9 +195,9 @@ MATCH static void func_800AE728(void) {
     PartyMember* work;
     u8           next;
 
-    work         = SELF(PartyMember);
-    next         = work->unk_09 + 1;
-    work->unk_09 = next;
+    work            = SELF(PartyMember);
+    next            = work->arg.count + 1;
+    work->arg.count = next;
     if (next == 0x1C) {
         g_BattleEffectBattler->param.tick--;
         Effect_Reset();
@@ -216,9 +216,9 @@ MATCH static void func_800AE82C(void) {
     u8           count;
     s32          value;
 
-    work         = SELF(PartyMember);
-    count        = work->unk_09 - 1;
-    work->unk_09 = count;
+    work            = SELF(PartyMember);
+    count           = work->arg.count - 1;
+    work->arg.count = count;
     if (count == 0) {
         member = SELF(PartyMember);
         slot   = member->param.tick;
@@ -233,9 +233,9 @@ MATCH static void func_800AE82C(void) {
         }
         member->pos.z.fixed = value;
         Battle_ProjectRange();
-        task          = SELF(PartyMember);
-        task->work[1] = -0xE;
-        task->unk_09  = 0;
+        task            = SELF(PartyMember);
+        task->work[1]   = -0xE;
+        task->arg.count = 0;
         task->screen_x.value -= 0x18;
         task->screen_y.value -= task->timer;
         SELF(PartyMember)->timer = 1;
@@ -271,7 +271,7 @@ ASSERT_OFFSET(BattlePanelGeometry, origin, 0x2E);
 
 /* Draws the two panel quads at the active battle-work origin, one normal and one dark. */
 MATCH void func_800AE9C4(u8 texture_index) {
-    POLY_FT4*            primitive;
+    POLY_FT4*            prim;
     u32                  tex_offset;
     s32                  mode;
     BattlePanelGeometry* panel;
@@ -280,33 +280,33 @@ MATCH void func_800AE9C4(u8 texture_index) {
 
     mode = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
     GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT_FRONT, mode);
-    primitive = (POLY_FT4*)g_GfxPrimCursor;
-    SetPolyFT4(primitive);
+    prim = (POLY_FT4*)g_GfxPrimCursor;
+    SetPolyFT4(prim);
     panel = SELF(BattlePanelGeometry);
-    setXY4(primitive, panel->origin.x + 1, panel->origin.y + 1, panel->origin.x + 49, panel->origin.y + 1, panel->origin.x + 1, panel->origin.y + (panel->height + 1), panel->origin.x + 0x31,
+    setXY4(prim, panel->origin.x + 1, panel->origin.y + 1, panel->origin.x + 49, panel->origin.y + 1, panel->origin.x + 1, panel->origin.y + (panel->height + 1), panel->origin.x + 0x31,
            panel->origin.y + (panel->height + 1));
-    primitive->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, BATTLE_PANEL_TPAGE_X, BATTLE_PANEL_TPAGE_Y);
-    setClut(primitive, BATTLE_PANEL_CLUT_X, BATTLE_PANEL_CLUT_Y);
+    prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, BATTLE_PANEL_TPAGE_X, BATTLE_PANEL_TPAGE_Y);
+    setClut(prim, BATTLE_PANEL_CLUT_X, BATTLE_PANEL_CLUT_Y);
     /* The texture entry is read through the table symbol at every use: the retail
      * code materializes the table address again for each access. */
     tex_offset = texture_index * BATTLE_PANEL_TEX_STRIDE;
-    setUV4(primitive, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x + BATTLE_PANEL_WIDTH,
+    setUV4(prim, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x + BATTLE_PANEL_WIDTH,
            ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x, SELF(BattlePanelGeometry)->height + ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y,
            ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x + BATTLE_PANEL_WIDTH, SELF(BattlePanelGeometry)->height + ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y);
-    setRGB0(primitive, 1, 1, 1);
+    setRGB0(prim, 1, 1, 1);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_FT4));
-    primitive = GFX_CURSOR(POLY_FT4);
-    SetPolyFT4(primitive);
+    prim = GFX_CURSOR(POLY_FT4);
+    SetPolyFT4(prim);
     panel2 = SELF(BattlePanelGeometry);
-    setXY4(primitive, panel2->origin.x, panel2->origin.y, panel2->origin.x + BATTLE_PANEL_WIDTH, panel2->origin.y, panel2->origin.x, panel2->origin.y + panel2->height,
+    setXY4(prim, panel2->origin.x, panel2->origin.y, panel2->origin.x + BATTLE_PANEL_WIDTH, panel2->origin.y, panel2->origin.x, panel2->origin.y + panel2->height,
            panel2->origin.x + BATTLE_PANEL_WIDTH, panel2->origin.y + panel2->height);
-    primitive->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, BATTLE_PANEL_TPAGE_X, BATTLE_PANEL_TPAGE_Y);
-    setClut(primitive, BATTLE_PANEL_CLUT_X, BATTLE_PANEL_CLUT_Y);
+    prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, BATTLE_PANEL_TPAGE_X, BATTLE_PANEL_TPAGE_Y);
+    setClut(prim, BATTLE_PANEL_CLUT_X, BATTLE_PANEL_CLUT_Y);
     /* The second texture block reads the work record again for its last row, the
      * way the retail code reloads the scratchpad work pointer there. */
-    setUV4(primitive, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x + BATTLE_PANEL_WIDTH,
+    setUV4(prim, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x + BATTLE_PANEL_WIDTH,
            ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x, SELF(BattlePanelGeometry)->height + ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y,
            ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x + BATTLE_PANEL_WIDTH, SELF(BattlePanelGeometry)->height + ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y);
-    setRGB0(primitive, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    setRGB0(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_FT4));
 }

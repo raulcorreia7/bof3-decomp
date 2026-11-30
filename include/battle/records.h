@@ -584,17 +584,52 @@ typedef struct FieldEntry {
 
 ASSERT_SIZE(FieldEntry, 0x08);
 
+/* The byte at +0x03 of a battle task: the sub-step it counts through, or the battler it acts on. */
+typedef union PartyMemberSub {
+    u8 step;
+    u8 battler;
+    u8 work; /* neither: the routine's own use */
+} PartyMemberSub;
+
+ASSERT_SIZE(PartyMemberSub, 1);
+
+/* The byte at +0x04: the variant a spawner picked (an index into the effect's draw tables), or the battler it acts on. */
+typedef union PartyMemberPick {
+    u8 variant;
+    u8 battler;
+    u8 work; /* neither: the routine's own use */
+} PartyMemberPick;
+
+ASSERT_SIZE(PartyMemberPick, 1);
+
+/* The byte at +0x07: the palette fade slot the task allocated, or an index into the effect's tables. */
+typedef union PartyMemberFade {
+    u8 slot;
+    u8 index;
+    u8 work; /* neither: the routine's own use */
+} PartyMemberFade;
+
+ASSERT_SIZE(PartyMemberFade, 1);
+
+/* The byte at +0x09: the effect's count, counted up or down and scaled into colors; a few routines keep a row, a sprite or a tint in it. */
+typedef union PartyMemberArg {
+    u8 count;
+    u8 work;
+} PartyMemberArg;
+
+ASSERT_SIZE(PartyMemberArg, 1);
+
 /* One party member's live work record: the task header, a copy of the member's Character and the state the field and the battle keep in it. */
 typedef struct PartyMember {
     TaskHeader          header; /* 0x00 */
-    u8                  unk_03;
-    u8                  unk_04;
-    u8                  slot; /* +0x05 battler slot; func_801DC044 passes it to Battle_CureStatus */
+    PartyMemberSub      sub;    /* +0x03 */
+    PartyMemberPick     pick;   /* +0x04 */
+    u8                  slot;   /* +0x05 battler slot; func_801DC044 passes it to Battle_CureStatus */
     u8                  pad_06;
-    u8                  unk_07;
+    PartyMemberFade     fade;   /* +0x07 */
     u8                  facing; /* +0x08 the direction the battler faces */
-    u8                  unk_09;
-    u8                  timer; /* +0x0A frame counter */
+    PartyMemberArg      arg;    /* +0x09 */
+    u8                  timer;  /* +0x0A frame counter */
     BattlerParam        param;
     s32                 work[6]; /* +0x0C the cells of the routine that owns the task; each routine uses them for its own purpose */
     u8                  unk_24;
@@ -662,7 +697,7 @@ ASSERT_SIZE(PartyMember, 0x140);
 #define PARTY_MEMBER_WORD_08(battler) (*(u32*)&(battler)->facing)
 
 ASSERT_OFFSET(PartyMember, facing, 0x08);
-ASSERT_OFFSET(PartyMember, unk_09, 0x09);
+ASSERT_OFFSET(PartyMember, arg, 0x09);
 ASSERT_OFFSET(PartyMember, timer, 0x0A);
 ASSERT_OFFSET(PartyMember, param, 0x0B);
 ASSERT_OFFSET(PartyMember, work, 0x0C);

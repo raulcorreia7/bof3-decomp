@@ -6,16 +6,16 @@ MATCH static void Effect_Drift(void) {
     u8           ticks;
 
     ticks                          = SELF(PartyMember)->param.phase + 1;
-    SELF(PartyMember)->param.phase = ticks + (SELF(PartyMember)->unk_09 >> 6);
+    SELF(PartyMember)->param.phase = ticks + (SELF(PartyMember)->arg.count >> 6);
     if (g_FrameCount & 1) {
         SELF(PartyMember)->timer -= 1;
     }
     SELF(PartyMember)->work[0] = 0x2000;
     SELF(PartyMember)->work[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));
-    work         = SELF(PartyMember);
-    timer        = work->unk_09 - 2;
-    work->unk_09 = timer;
+    work            = SELF(PartyMember);
+    timer           = work->arg.count - 2;
+    work->arg.count = timer;
     work->pos.x.fixed += work->work[0];
     work->pos.y.fixed += work->work[1];
     if (timer == 48) {

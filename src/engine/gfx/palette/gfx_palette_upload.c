@@ -12,7 +12,7 @@ MATCH void GFX_PaletteUpload(void) {
     }
 }
 
-/* Clears the four 0x200-byte rows 0x1C..0x1F of the 0x80033800 palette work area, then copies all 0x20 rows of that area into the palette destination at g_GraphicsPaletteDst. */
+/* Clears the four 0x200-byte rows 0x1C..0x1F of the 0x80033800 palette work area, then copies all 0x20 rows of that area into the palette destination at g_GraphicsPaletteDest. */
 MATCH void GFX_PaletteReset(void) {
     u16  row;
     u16  column;
@@ -28,27 +28,27 @@ MATCH void GFX_PaletteReset(void) {
     }
 
     for (row = 0; row < AREA_PALETTE_ROWS; row++) {
-        memcpy((u8*)g_GraphicsPaletteDst + row * AREA_PALETTE_ROW, (u8*)MEM_PTR(const u16, AREA_PALETTE_ARENA) + row * AREA_PALETTE_ROW, AREA_PALETTE_ROW);
+        memcpy((u8*)g_GraphicsPaletteDest + row * AREA_PALETTE_ROW, (u8*)MEM_PTR(const u16, AREA_PALETTE_ARENA) + row * AREA_PALETTE_ROW, AREA_PALETTE_ROW);
     }
 }
 
 /* Copies 0x100 halfwords from the 0x80033800 bank into the 0x80037800 bank for the 0x200-stride slot selected by slot, then marks the copy complete. */
 MATCH void GFX_PaletteCopy(s32 slot) {
     u32        count;
-    u16*       dst;
+    u16*       dest;
     const u16* src;
-    u16*       base_dst;
+    u16*       base_dest;
     const u16* base_src;
     u32        offset;
 
-    count    = 0u;
-    base_dst = MEM_PTR(u16, AREA_PALETTE_WORK);
-    base_src = MEM_PTR(const u16, 0x80033800u);
-    offset   = (slot & BYTE_MASK) * 0x100u;
-    dst      = base_dst + offset;
-    src      = base_src + offset;
+    count     = 0u;
+    base_dest = MEM_PTR(u16, AREA_PALETTE_WORK);
+    base_src  = MEM_PTR(const u16, 0x80033800u);
+    offset    = (slot & BYTE_MASK) * 0x100u;
+    dest      = base_dest + offset;
+    src       = base_src + offset;
     do {
-        *dst++ = *src++;
+        *dest++ = *src++;
         count++;
     } while (count < 256u);
     g_GfxPalettePending = 1u;

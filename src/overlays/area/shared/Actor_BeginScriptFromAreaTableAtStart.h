@@ -2,7 +2,7 @@
  * otherwise rewinds the cursor to repeat the command.
  */
 /* func_801F41A8, func_801F2F04 */
-MATCH void Actor_BeginScriptFromAreaTableAtStart(void) {
+MATCH static void Actor_BeginScriptFromAreaTableAtStart(void) {
     u8* bank;
     u8* table;
     u8* row;

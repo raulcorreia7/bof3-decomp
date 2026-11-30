@@ -32,7 +32,4 @@ extern s16 D_801F5388[];
 /* Fairy_InitVillage in the commu overlay at the same address. */
 void func_801EECA4(void);
 
-/* func_801F36DC */
-void Area_DolphinDrawDisc(s16 x, s16 y, s16 radius);
-
 #endif

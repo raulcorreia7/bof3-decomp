@@ -3,7 +3,7 @@
 #include "menu/save_data.h"
 
 /* func_801F2C70 */
-MATCH void UI_MessageAnswerSet(void) {
+MATCH static void UI_MessageAnswerSet(void) {
     g_UIMessageRequest = g_AreaAnswerMessages[g_UIMessageChoice];
 }
 
@@ -17,7 +17,7 @@ MATCH s32 func_801F2C9C(void) {
 }
 
 /* func_801F2CFC */
-MATCH void Area_RefillWaterJugs(void) {
+MATCH static void Area_RefillWaterJugs(void) {
     g_UIMessageRequest = D_801F3A10[g_UIMessageChoice];
     if (g_UIMessageChoice == 1) {
         Item_Add(ITEM_CATEGORY_ITEM, ITEM_WATER_JUG, 16 - (u16)Item_Count(ITEM_CATEGORY_ITEM, ITEM_WATER_JUG, 0), 0);
@@ -26,7 +26,7 @@ MATCH void Area_RefillWaterJugs(void) {
 }
 
 /* func_801F2D70 */
-MATCH void Area_AnswerPickRecordPair_801F2D70(void) {
+MATCH static void Area_AnswerPickRecordPair_801F2D70(void) {
     Actor* record;
 
     record = g_ScriptWorkRecord;
@@ -38,7 +38,7 @@ MATCH void Area_AnswerPickRecordPair_801F2D70(void) {
     record->unk_1C = D_801F3A19[g_UIMessageChoice * 2];
 }
 
-MATCH void func_801F2DC8(void) {
+MATCH static void func_801F2DC8(void) {
     struct SelectionPair {
         u16 first;
         u16 second;
@@ -58,7 +58,7 @@ MATCH void func_801F2DC8(void) {
     g_SceneEventState.step = table.pair[selection].second;
 }
 
-MATCH void func_801F2E38(void) {
+MATCH static void func_801F2E38(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     if (g_Game.members[0].chr.character_id == CHAR_ID_RYU_ADULT) {
         Game_SetScriptActive();
@@ -150,7 +150,7 @@ MATCH bool func_801F315C(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-MATCH void func_801F31C0(void) {
+MATCH static void func_801F31C0(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 138)) {
         g_SceneEventState.mode = 0x39;
         g_AreaDrawFlags        = 0;

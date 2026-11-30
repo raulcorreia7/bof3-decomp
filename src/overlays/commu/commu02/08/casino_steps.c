@@ -15,14 +15,14 @@ MATCH static void FairyCasino_HighLowRunStart(void) {
 MATCH static void FairyCasino_StartBgm(void) {
     u8* cues;
     u8* sequences;
-    u8* dst;
+    u8* dest;
     s32 i;
     u8  space = STRING_SPACE;
 
-    i   = 9;
-    dst = &g_Commu02Scratch.bytes[9];
+    i    = 9;
+    dest = &g_Commu02Scratch.bytes[9];
     while (i >= 0) {
-        *dst-- = space;
+        *dest-- = space;
         i--;
     }
     g_Commu02SavedBgm = g_SndBGMId;

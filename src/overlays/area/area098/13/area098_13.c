@@ -1,8 +1,13 @@
 /* area098: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area098_13.h"
 
+static void Area_DeisClearRays(void);
+static void Area_DeisSpawnRay(s32 unused);
+static u8   Area_DeisDrawRays(void);
+static void Area_DeisDrawRing(WorldPos* pos, s32 orange_radius, s32 black_radius);
+
 /* func_801F2C04 */
-MATCH s32 Area_DeisDissolveRun(void) {
+MATCH static s32 Area_DeisDissolveRun(void) {
     SYS_DISPATCH_BYTE(g_AreaDeisDissolveHandlers, SELF(Actor)->header.mode);
 }
 
@@ -48,7 +53,7 @@ MATCH void func_801F2C48(void) {
 }
 
 /* func_801F2E98 */
-MATCH void Area_DeisDissolveCopyImage(void) {
+MATCH static void Area_DeisDissolveCopyImage(void) {
     Actor* actor = SELF(Actor);
     RECT   rect;
 
@@ -61,7 +66,7 @@ MATCH void Area_DeisDissolveCopyImage(void) {
 }
 
 /* func_801F2F38 */
-MATCH void Area_DeisDissolveScatter(void) {
+MATCH static void Area_DeisDissolveScatter(void) {
     s32       point[3];
     DVECTOR   screen;
     u8        scratch[32];
@@ -94,7 +99,7 @@ MATCH void Area_DeisDissolveScatter(void) {
 }
 
 /* func_801F3124 */
-MATCH void Area_DeisDissolveShuffle(void) {
+MATCH static void Area_DeisDissolveShuffle(void) {
     u8        order[16];
     TrailDot* dot;
     u16       i;
@@ -141,7 +146,7 @@ MATCH void Area_DeisDissolveShuffle(void) {
 }
 
 /* func_801F331C */
-MATCH void Area_DeisDissolveTwinkle(void) {
+MATCH static void Area_DeisDissolveTwinkle(void) {
     TrailDot* dot;
     TILE_1*   tile;
     u16       i;
@@ -178,12 +183,12 @@ MATCH void Area_DeisDissolveTwinkle(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F34FC */
-MATCH void Area_DeisRayRun(void) {
+MATCH static void Area_DeisRayRun(void) {
     SYS_DISPATCH_BYTE(g_AreaDeisRayHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F3540 */
-MATCH void Area_DeisRayStart(void) {
+MATCH static void Area_DeisRayStart(void) {
     Area_DeisClearRays();
     SELF(Actor)->timer   = 255;
     SELF(Actor)->unk_0A  = 0;
@@ -192,7 +197,7 @@ MATCH void Area_DeisRayStart(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
 }
 
-MATCH void func_801F35B0(void) {
+MATCH static void func_801F35B0(void) {
     Actor* task;
     s32    count;
 
@@ -219,7 +224,7 @@ MATCH void func_801F35B0(void) {
 }
 
 /* func_801F36A0 */
-MATCH void Area_DeisRayBlast(void) {
+MATCH static void Area_DeisRayBlast(void) {
     Actor* work;
 
     if (SELF(Actor)->timer == 20) {
@@ -249,12 +254,12 @@ MATCH void Area_DeisRayBlast(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F37D0 */
-MATCH void Area_DeisBurstRun(void) {
+MATCH static void Area_DeisBurstRun(void) {
     SYS_DISPATCH_BYTE(g_AreaDeisBurstHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F3814 */
-MATCH void Area_DeisBurstStart(void) {
+MATCH static void Area_DeisBurstStart(void) {
     Actor*    work;
     WorldPos* pos;
     s32       z;
@@ -271,7 +276,7 @@ MATCH void Area_DeisBurstStart(void) {
 }
 
 /* func_801F3878 */
-MATCH void Area_DeisBurstGrow(void) {
+MATCH static void Area_DeisBurstGrow(void) {
     u16 scroll;
     u8  remaining;
 
@@ -286,7 +291,7 @@ MATCH void Area_DeisBurstGrow(void) {
     }
 }
 
-MATCH void func_801F3910(void) {
+MATCH static void func_801F3910(void) {
     u8 remaining;
 
     GFX_DrawColorFan(&SELF(Actor)->angle.x, (s16)SELF(Actor)->screen_x, 6);
@@ -298,7 +303,7 @@ MATCH void func_801F3910(void) {
 }
 
 /* func_801F3994 */
-MATCH void Area_DeisBurstRise(void) {
+MATCH static void Area_DeisBurstRise(void) {
     SpinEffect* spin;
     u8          timer;
     u8          i;
@@ -331,12 +336,12 @@ MATCH void Area_DeisBurstRise(void) {
 #include "overlays/area/shared/Area_SpawnSlotStep.h"
 
 /* func_801F3B5C */
-MATCH void Area_DeisBurstLaunch(void) {
+MATCH static void Area_DeisBurstLaunch(void) {
     AREA_SPAWN_SLOT_STEP(Area_DeisBurstDrawShards);
 }
 
 /* func_801F3BD4 */
-MATCH void Area_DeisBurstFly(void) {
+MATCH static void Area_DeisBurstFly(void) {
     Actor* task;
     u8     frame;
     u8     remaining;
@@ -363,7 +368,7 @@ MATCH void Area_DeisBurstFly(void) {
 }
 
 /* func_801F3CDC */
-MATCH void Area_DeisBurstFlyWait(void) {
+MATCH static void Area_DeisBurstFlyWait(void) {
     u8 value;
 
     value                = SELF(Actor)->work[3];
@@ -383,7 +388,7 @@ MATCH void Area_DeisBurstFlyWait(void) {
 }
 
 /* func_801F3D98 */
-MATCH void Area_DeisBurstFade(void) {
+MATCH static void Area_DeisBurstFade(void) {
     u8 remaining;
 
     SELF(Actor)->screen_x -= 0x10;
@@ -398,12 +403,12 @@ MATCH void Area_DeisBurstFade(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3E20 */
-MATCH void Area_DeisMoteRun(void) {
+MATCH static void Area_DeisMoteRun(void) {
     SYS_DISPATCH_BYTE(g_AreaDeisMoteHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F3E64 */
-MATCH void Area_DeisMoteStart(void) {
+MATCH static void Area_DeisMoteStart(void) {
     Actor* work;
 
     Area_DeisClearMotes();
@@ -415,7 +420,7 @@ MATCH void Area_DeisMoteStart(void) {
 }
 
 /* func_801F3EB0 */
-MATCH void Area_DeisMoteRise(void) {
+MATCH static void Area_DeisMoteRise(void) {
     u8* effect;
     s16 timer;
 
@@ -436,7 +441,7 @@ MATCH void Area_DeisMoteRise(void) {
 }
 
 /* func_801F3F50 */
-MATCH void Area_DeisMoteWall(void) {
+MATCH static void Area_DeisMoteWall(void) {
     u16 level;
     s32 fade;
 
@@ -459,7 +464,7 @@ MATCH void Area_DeisMoteWall(void) {
 }
 
 /* func_801F400C */
-MATCH void Area_DeisMoteWallFade(void) {
+MATCH static void Area_DeisMoteWallFade(void) {
     u16 level;
     s32 fade;
 
@@ -479,7 +484,7 @@ MATCH void Area_DeisMoteWallFade(void) {
 }
 
 /* func_801F40A4 */
-MATCH void Area_DeisClearRays(void) {
+MATCH static void Area_DeisClearRays(void) {
     u8* p;
     u8  i;
 
@@ -493,7 +498,7 @@ MATCH void Area_DeisClearRays(void) {
 }
 
 /* func_801F40D0 */
-MATCH void Area_DeisSpawnRay(s32 unused) {
+MATCH static void Area_DeisSpawnRay(s32 unused) {
     AreaStreakSlot* slot;
     s32             speed;
     u16             angle;
@@ -529,7 +534,7 @@ MATCH void Area_DeisSpawnRay(s32 unused) {
 }
 
 /* func_801F4220 */
-MATCH void Area_DeisDrawRay(AreaStreakSlot* slot) {
+MATCH static void Area_DeisDrawRay(AreaStreakSlot* slot) {
     LINE_G2* prim;
     DVECTOR  xy;
 
@@ -547,7 +552,7 @@ MATCH void Area_DeisDrawRay(AreaStreakSlot* slot) {
 }
 
 /* func_801F42E8 */
-MATCH u8 Area_DeisDrawRays(void) {
+MATCH static u8 Area_DeisDrawRays(void) {
     MATRIX          matrix;
     AreaStreakSlot* slot;
     u8              i;
@@ -590,7 +595,7 @@ MATCH u8 Area_DeisDrawRays(void) {
 /* Draws the ring of light around pos: 32 gradient quads on the second ordering
  * layer, the inner edge at orange_radius and the outer at black_radius. */
 /* func_801F4490 */
-MATCH void Area_DeisDrawRing(WorldPos* pos, s32 orange_radius, s32 black_radius) {
+MATCH static void Area_DeisDrawRing(WorldPos* pos, s32 orange_radius, s32 black_radius) {
     /* kept: sce15ef1 func_801D36BC has the same body over an s32[3]; this entry point passes a WorldPos. */
     VECTOR   vertex;
     DVECTOR  inner;

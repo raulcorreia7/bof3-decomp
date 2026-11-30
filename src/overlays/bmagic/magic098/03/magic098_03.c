@@ -57,17 +57,17 @@ MATCH static void BMagic_LightningBoltRise(void) {
     SELF(PartyMember)->param.tick += 1;
     if (SELF(PartyMember)->timer == 16) {
         if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
-            battler = (PartyMember*)&g_BattleEnemyBattlers[SELF(PartyMember)->unk_03];
+            battler = (PartyMember*)&g_BattleEnemyBattlers[SELF(PartyMember)->sub.battler];
             GFX_PaletteFreeFadeTarget(battler);
             GFX_PaletteAllocFade(battler, -8, -8, -8, 1);
-            func_800A9610((u8)(SELF(PartyMember)->unk_03 + 3), 0x10);
+            func_800A9610((u8)(SELF(PartyMember)->sub.battler + 3), 0x10);
         } else {
-            battler = &g_Game.members[SELF(PartyMember)->unk_03];
+            battler = &g_Game.members[SELF(PartyMember)->sub.battler];
             GFX_PaletteFreeFadeTarget(battler);
             GFX_PaletteAllocFade(battler, -8, -8, -8, 1);
-            func_800A9610(SELF(PartyMember)->unk_03, 0x10);
+            func_800A9610(SELF(PartyMember)->sub.battler, 0x10);
         }
-        SELF(PartyMember)->unk_09 = 8;
+        SELF(PartyMember)->arg.count = 8;
         SELF(PartyMember)->header.step += 1;
     }
 }

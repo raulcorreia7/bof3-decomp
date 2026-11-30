@@ -36,7 +36,7 @@ MATCH static void BMagic_LavaburstStart(void) {
         }
     }
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 16;
+    SELF(PartyMember)->arg.count  = 16;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 8; i++) {
         slot                               = Battle_AllocEffect(1, 94);
@@ -93,8 +93,8 @@ MATCH static void BMagic_LavaburstChildLaunch(void) {
     s16*         angle;
     u8           count;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         angle                          = &g_ScratchPad.cells.halves[2];
         *angle                         = SELF(PartyMember)->param.tick << 9;
@@ -133,7 +133,7 @@ MATCH static void BMagic_LavaburstChildLaunch(void) {
         SELF(PartyMember)->unk_24 = 0;
         Script_Select(0);
         SELF(PartyMember)->param.tick = 0;
-        SELF(PartyMember)->unk_09     = 16;
+        SELF(PartyMember)->arg.count  = 16;
         SELF(PartyMember)->timer      = 16;
         SELF(PartyMember)->header.step += 1;
     }
@@ -153,15 +153,15 @@ MATCH static void BMagic_LavaburstChildRise(void) {
     work->work[2] -= work->work[5];
     work->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + work->work[2];
     work->param.tick += 8;
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
-        if (SELF(PartyMember)->unk_04 & 1) {
+        if (SELF(PartyMember)->pick.work & 1) {
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x01));
         } else {
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
         }
-        SELF(PartyMember)->unk_04 = 0;
+        SELF(PartyMember)->pick.work = 0;
         for (i = 0; i < 8; i++) {
             slot = BMagic_AllocEffect();
             if (slot != GAME_NONE) {
@@ -169,12 +169,12 @@ MATCH static void BMagic_LavaburstChildRise(void) {
                 BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
                 BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;
                 BMAGIC_EFFECT_SLOTS[slot].target.party = owner;
-                SELF(PartyMember)->unk_04++;
+                SELF(PartyMember)->pick.work++;
             }
         }
         Script_Select(1);
         g_AreaCameraAngle.vx += 0x14;
-        SELF(PartyMember)->unk_09 = 4;
+        SELF(PartyMember)->arg.count = 4;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -185,16 +185,16 @@ MATCH static void func_801EF5C0(void) {
     u8   timer;
 
     Script_AnimStepOnce();
-    if (SELF(PartyMember)->unk_09 & 0x1) {
+    if (SELF(PartyMember)->arg.count & 0x1) {
         state = &g_AreaCameraAngle.vx;
         angle = *state + 0x14;
     } else {
         state = &g_AreaCameraAngle.vx;
         angle = *state - 0x14;
     }
-    *state                    = angle;
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    *state                       = angle;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
         g_AreaCameraAngle.vx = -0x2AAU;
         SELF(PartyMember)->header.step += 1;
@@ -216,7 +216,7 @@ MATCH static void func_801EF674(void) {
 MATCH static void func_801EF6D8(void) {
     PartyMember* work;
 
-    if (SELF(PartyMember)->unk_04 == 0) {
+    if (SELF(PartyMember)->pick.work == 0) {
         work             = (PartyMember*)g_BattleEffectBattler;
         work->param.tick = work->param.tick - 1;
         Effect_Reset();

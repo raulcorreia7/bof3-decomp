@@ -2,7 +2,7 @@
 #include "area175_13.h"
 
 /* func_801F2C18 */
-MATCH void Area_RunMode(void) {
+MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F45EC, SELF(Actor)->header.mode);
 }
 
@@ -24,12 +24,12 @@ MATCH void func_801F2C5C(void) {
 #include "overlays/area/shared/Area_UpdateSpin.h"
 
 /* func_801F2E0C */
-MATCH void Area_ClearActor(void) {
+MATCH static void Area_ClearActor(void) {
     Actor_Clear();
 }
 
 #include "shared/Area_DrawSpinTriangle.h"
 
-MATCH void Area_DrawSpinTriangle(const SpinEffect* spin) {
+MATCH static void Area_DrawSpinTriangle(const SpinEffect* spin) {
     Area_DrawSpinTriangleOn(spin, 1);
 }

@@ -81,13 +81,13 @@ MATCH static void func_801EF104(void) {
     u8           timer;
 
     Script_AnimStepOnce();
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer != 0) {
         return;
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->param.tick = 0;
     for (i = 0; i < 12; i++) {
         slot                                   = BMagic_AllocEffect() & BYTE_MASK;
@@ -107,9 +107,9 @@ MATCH static void func_801EF208(void) {
 }
 
 MATCH static void func_801EF260(void) {
-    if ((u8)SELF(PartyMember)->unk_09 < 0xCU) {
+    if ((u8)SELF(PartyMember)->arg.count < 0xCU) {
         Effect_DrawScreenFade();
-        SELF(PartyMember)->unk_09 += 4;
+        SELF(PartyMember)->arg.count += 4;
         return;
     }
     SELF(PartyMember)->header.step += 1;
@@ -153,8 +153,8 @@ MATCH static void BMagic_BonebreakMoteLaunch(void) {
     u16          phase;
     u8           count;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         offset                 = RANDOM_MASK(0x7);
         actor                  = g_BattleSelectedActor;
@@ -169,8 +169,8 @@ MATCH static void BMagic_BonebreakMoteLaunch(void) {
         SELF(PartyMember)->pos.x.fixed += (rsin(phase << 9) * *radius_cell) >> 3;
         FAKE_BARRIER(); /* FAKE: keeps the angle load after the x update, as retail does. */
         SELF(PartyMember)->pos.y.fixed += (rcos(D_1F800004) * *radius_cell) >> 3;
-        SELF(PartyMember)->unk_09 = 0;
-        SELF(PartyMember)->timer  = 16;
+        SELF(PartyMember)->arg.count = 0;
+        SELF(PartyMember)->timer     = 16;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -207,7 +207,7 @@ MATCH static void BMagic_BonebreakMoteDrawFan(void) {
     green                        = SELF(PartyMember)->timer * 11;
     green_edge                   = SELF(PartyMember)->timer * 8;
     blue                         = SELF(PartyMember)->timer * 4;
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 2;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 2;
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value;
     i                            = 0;
@@ -246,8 +246,8 @@ MATCH static void BMagic_BonebreakMoteDrawRing(void) {
     red                          = SELF(PartyMember)->timer * 12;
     green                        = SELF(PartyMember)->timer * 6;
     blue                         = SELF(PartyMember)->timer * 4;
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 2;
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_09 * 3;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 2;
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->arg.count * 3;
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value;
     do {

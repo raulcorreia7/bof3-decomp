@@ -3,8 +3,13 @@
 
 #include "overlays/area/shared/AreaSprite.h"
 
+static void Area_SparkScatter(void);
+static u8   Area_SparksDraw(void);
+static u8   Area_ShardsDraw(void);
+static void Area_DimPalette(s32 scale);
+
 /* func_8011700C */
-MATCH void Area_SparkRunMode(void) {
+MATCH static void Area_SparkRunMode(void) {
     /* Retail reads the handler record from the entry $v0; the uninitialised local reads it. */
     u8* entity;
 
@@ -12,7 +17,7 @@ MATCH void Area_SparkRunMode(void) {
 }
 
 /* func_80117048 */
-MATCH void Area_SparkStart(void) {
+MATCH static void Area_SparkStart(void) {
     SELF(Actor)->pos.x.fixed = TO_COORD(11) + COORD_HALF;
     SELF(Actor)->pos.y.fixed = TO_COORD(84) + COORD_HALF;
     SELF(Actor)->pos.z.fixed = TO_COORD(256);
@@ -21,43 +26,43 @@ MATCH void Area_SparkStart(void) {
 }
 
 /* func_801170A4 */
-MATCH void Area_SparkRun(void) {
+MATCH static void Area_SparkRun(void) {
     if (!(Area_SparksDraw() & BYTE_MASK)) {
         Actor_Clear();
     }
 }
 
 /* func_801170D8 */
-MATCH void Area_SparkDraw(AreaSprite* sprite) {
+MATCH static void Area_SparkDraw(AreaSprite* sprite) {
     DVECTOR   screen;
     u16       size[2];
     s32*      object;
-    POLY_FT4* primitive;
+    POLY_FT4* prim;
     u8        flags;
     u8        red;
     u8        green;
     u8        blue;
 
-    object    = (s32*)&sprite->origin;
-    primitive = GFX_CURSOR(POLY_FT4);
+    object = (s32*)&sprite->origin;
+    prim   = GFX_CURSOR(POLY_FT4);
 
-    SetPolyFT4(primitive);
-    PSX_SET_SEMI_TRANSPARENT(primitive);
+    SetPolyFT4(prim);
+    PSX_SET_SEMI_TRANSPARENT(prim);
 
     Camera_ProjectPoint(object, &screen);
     size[0] = sprite->half_size;
     size[1] = sprite->half_size;
     Game_ProjectWorldPoint(object, size, size);
 
-    setXY4(primitive, screen.vx - ((s16)size[0] >> 1), screen.vy - ((s16)size[1] >> 1), (screen.vx - ((s16)size[0] >> 1)) + size[0], screen.vy - ((s16)size[1] >> 1), screen.vx - ((s16)size[0] >> 1),
+    setXY4(prim, screen.vx - ((s16)size[0] >> 1), screen.vy - ((s16)size[1] >> 1), (screen.vx - ((s16)size[0] >> 1)) + size[0], screen.vy - ((s16)size[1] >> 1), screen.vx - ((s16)size[0] >> 1),
            (screen.vy - ((s16)size[1] >> 1)) + size[1], (screen.vx - ((s16)size[0] >> 1)) + size[0], (screen.vy - ((s16)size[1] >> 1)) + size[1]);
     /* The tile rectangle and texture page have no owner names; every matched sibling spells
      * these values raw. The palette row is the stage palette plus three rows. */
-    setUV4(primitive, 224, 48, 255, 48, 224, 79, 255, 79);
-    setClut(primitive, 80, STAGE_PALETTE_Y + 3);
-    primitive->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
-    flags            = sprite->unk_26;
-    red              = 0;
+    setUV4(prim, 224, 48, 255, 48, 224, 79, 255, 79);
+    setClut(prim, 80, STAGE_PALETTE_Y + 3);
+    prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
+    flags       = sprite->unk_26;
+    red         = 0;
     if (flags & 4) {
         red = sprite->tick;
     }
@@ -69,12 +74,12 @@ MATCH void Area_SparkDraw(AreaSprite* sprite) {
     if (flags & 1) {
         blue = sprite->tick;
     }
-    setRGB0(primitive, red, green, blue);
+    setRGB0(prim, red, green, blue);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_FT4));
 }
 
 /* func_801172D0 */
-MATCH void Area_SparkScatter(void) {
+MATCH static void Area_SparkScatter(void) {
     Actor*      actor;
     AreaSprite* work;
     u8          i;
@@ -105,7 +110,7 @@ MATCH void Area_SparkScatter(void) {
 }
 
 /* func_80117410 */
-MATCH u8 Area_SparksDraw(void) {
+MATCH static u8 Area_SparksDraw(void) {
     u8  scratch[32];
     u8  i;
     s32 result;
@@ -132,7 +137,7 @@ MATCH u8 Area_SparksDraw(void) {
 }
 
 /* func_80117514 */
-MATCH void Area_SparkFly(void) {
+MATCH static void Area_SparkFly(void) {
     AreaSprite* work = D_801181DC;
     u8          count;
 
@@ -148,7 +153,7 @@ MATCH void Area_SparkFly(void) {
 }
 
 /* func_8011759C */
-MATCH void Area_SparkDrift(void) {
+MATCH static void Area_SparkDrift(void) {
     AreaSprite* work = D_801181DC;
     u8          count;
 
@@ -162,13 +167,13 @@ MATCH void Area_SparkDrift(void) {
 }
 
 /* func_80117610 */
-MATCH void Area_ShardsRun(void) {
+MATCH static void Area_ShardsRun(void) {
     SYS_DISPATCH_TASK(D_8011819C, 1, g_Self);
     Area_ShardsDraw();
 }
 
 /* func_8011765C */
-MATCH void Area_ShardsStart(void) {
+MATCH static void Area_ShardsStart(void) {
     g_GameFlags |= GAME_FLAG_MENU_LOCK;
     Area_SparkScatter();
     SELF(Actor)->timer = 180;
@@ -176,7 +181,7 @@ MATCH void Area_ShardsStart(void) {
 }
 
 /* func_801176B8 */
-MATCH void Area_ShardsEmit(void) {
+MATCH static void Area_ShardsEmit(void) {
     u8     timer;
     Actor* task;
 
@@ -198,7 +203,7 @@ MATCH void Area_ShardsEmit(void) {
 }
 
 /* func_80117768 */
-MATCH void Area_ShardsEmitSlower(void) {
+MATCH static void Area_ShardsEmitSlower(void) {
     u8 timer;
 
     if (!(g_FrameCount & 3)) {
@@ -217,7 +222,7 @@ MATCH void Area_ShardsEmitSlower(void) {
 }
 
 /* func_80117818 */
-MATCH void Area_ShardsFade(void) {
+MATCH static void Area_ShardsFade(void) {
     if (Area_ShardsDraw() == 0) {
         func_80196070();
         D_80146258 &= ~0x40;
@@ -225,7 +230,7 @@ MATCH void Area_ShardsFade(void) {
 }
 
 /* func_80117864 */
-MATCH void Area_ShardInit(void* shard) {
+MATCH static void Area_ShardInit(void* shard) {
     struct {
         u8  unk_00;
         u8  unk_01;
@@ -260,7 +265,7 @@ MATCH void Area_ShardInit(void* shard) {
 #include "overlays/area/shared/Area_FindFreeWorkRow.h"
 
 /* func_80117900 */
-MATCH u8 Area_ShardsDraw(void) {
+MATCH static u8 Area_ShardsDraw(void) {
     u8          scratch[32];
     u8          i;
     u8          count;
@@ -296,12 +301,12 @@ MATCH u8 Area_ShardsDraw(void) {
 }
 
 /* func_80117A30 */
-MATCH void Area_RunStep(void) {
+MATCH static void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_80117A74 */
-MATCH void Area_DimPaletteStart(void) {
+MATCH static void Area_DimPaletteStart(void) {
     if (SYS_TestFlag(D_80144ED0, 62) != 0) {
         Area_DimPalette(0x40);
         func_80196070();
@@ -310,7 +315,7 @@ MATCH void Area_DimPaletteStart(void) {
 }
 
 /* func_80117ACC */
-MATCH void Area_DimPaletteFade(void) {
+MATCH static void Area_DimPaletteFade(void) {
     if (SYS_TestFlag(D_80144ED0, 62) != 0) {
         SELF(Actor)->timer++;
         Area_DimPalette(0x80 - (SELF(Actor)->timer >> 1));
@@ -321,40 +326,40 @@ MATCH void Area_DimPaletteFade(void) {
 }
 
 /* func_80117B60 */
-MATCH void Area_DimPalette(s32 scale) {
+MATCH static void Area_DimPalette(s32 scale) {
     u32  color;
     s32  red;
     s32  green;
     s32  blue;
-    u16* dst;
+    u16* dest;
     s32  i;
 
-    i   = 0;
-    dst = MEM_PTR(u16, AREA_PALETTE_WORK + 0x740u);
+    i    = 0;
+    dest = MEM_PTR(u16, AREA_PALETTE_WORK + 0x740u);
     do {
-        color = dst[-0x2000];
+        color = dest[-0x2000];
         red   = ((s32)(PSX_COLOR_R(color)) * scale) / 0x80;
         green = (color & 0xFFFF) >> 5 & 0x1F;
         blue  = ((s32)((color & 0xFFFF) >> 10 & 0x1F) * scale) / 0x80;
-        *dst  = (u16)((color & PSX_COLOR_STP_BIT) | (blue << 10) | (green << 5) | red);
-        dst++;
+        *dest = (u16)((color & PSX_COLOR_STP_BIT) | (blue << 10) | (green << 5) | red);
+        dest++;
         i++;
     } while (i < 0x10);
     g_GfxPalettePending = 1;
 }
 
 /* func_80117BF4 */
-MATCH void Area_RunStep2(void) {
+MATCH static void Area_RunStep2(void) {
     SYS_DISPATCH_BYTE(g_AreaStep2Handlers, SELF(Actor)->header.step);
 }
 
 /* func_80117C38 */
-MATCH void Area_AdvanceActorStepOp(void) {
+MATCH static void Area_AdvanceActorStepOp(void) {
     Scene_AdvanceActorStep();
 }
 
 /* func_80117C58 */
-MATCH void Area_SpawnShardsOnFlag(void) {
+MATCH static void Area_SpawnShardsOnFlag(void) {
     u32 slot;
 
     if (SYS_TestFlag(D_80144ED0, D_801181D0[COORD_INT(SELF(Actor)->pos.x)]) != 0) {
@@ -380,7 +385,7 @@ MATCH void Area_SpawnShardsOnFlag(void) {
 }
 
 /* func_80117DF0 */
-MATCH void Area_GlowFadeOut(void) {
+MATCH static void Area_GlowFadeOut(void) {
     if (!(g_FrameCount & 0x1)) {
         SELF(Actor)->timer += 1;
     }
@@ -393,7 +398,7 @@ MATCH void Area_GlowFadeOut(void) {
 /* func_80117E78 */
 #ifdef NON_MATCHING
 NON_MATCHING void Area_GlowDraw(s32 brightness, s32 unused) {
-    POLY_FT4* primitive;
+    POLY_FT4* prim;
     SVECTOR*  corner;
     s32       row;
     s32       col;
@@ -417,16 +422,16 @@ NON_MATCHING void Area_GlowDraw(s32 brightness, s32 unused) {
                     half = -half;
                 }
                 half += 24;
-                primitive = (POLY_FT4*)g_GfxPrimCursor;
-                SetPolyFT4(primitive);
-                SetShadeTex(primitive, 0);
-                setXY4(primitive, D_1F800034_U16[0] - half, D_1F800034_U16[1] - half, D_1F800034_U16[0] + half, D_1F800034_U16[1] - half, D_1F800034_U16[0] - half, D_1F800034_U16[1] + half,
+                prim = (POLY_FT4*)g_GfxPrimCursor;
+                SetPolyFT4(prim);
+                SetShadeTex(prim, 0);
+                setXY4(prim, D_1F800034_U16[0] - half, D_1F800034_U16[1] - half, D_1F800034_U16[0] + half, D_1F800034_U16[1] - half, D_1F800034_U16[0] - half, D_1F800034_U16[1] + half,
                        D_1F800034_U16[0] + half, D_1F800034_U16[1] + half);
-                SetSemiTrans(primitive, 1);
-                setUV4(primitive, 224, 48, 255, 48, 224, 79, 255, 79);
-                primitive->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
-                primitive->clut  = getClut(80, STAGE_PALETTE_Y + 3);
-                setRGB0(primitive, brightness / 2, brightness, brightness / 2);
+                SetSemiTrans(prim, 1);
+                setUV4(prim, 224, 48, 255, 48, 224, 79, 255, 79);
+                prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
+                prim->clut  = getClut(80, STAGE_PALETTE_Y + 3);
+                setRGB0(prim, brightness / 2, brightness, brightness / 2);
                 {
                     Coord tile_x = {TO_COORD(col)};
                     Area_CellAddPrim(tile_x.fixed, TO_COORD(row), 1, sizeof(POLY_FT4));

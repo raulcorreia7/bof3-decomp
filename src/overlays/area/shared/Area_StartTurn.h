@@ -1,7 +1,7 @@
 /* Starts turning the task's facing one step toward the target, the short way round. Returns 0 when they are more
  * than two steps apart or already equal. */
 /* func_801F5988 (area104), func_801F5ECC (area121). Every change must verify every member. */
-MATCH u8 Area_StartTurn(s32 direction, s32 previous) {
+MATCH static u8 Area_StartTurn(s32 direction, s32 previous) {
     u8 current;
     u8 target;
 

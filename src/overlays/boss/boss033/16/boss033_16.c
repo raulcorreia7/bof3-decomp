@@ -25,22 +25,22 @@ MATCH static void func_800C18E4(void) {
     u32    slot;
     s32    enemy;
     Cpy16* src;
-    Cpy16* dst;
+    Cpy16* dest;
     Cpy16* end;
 
     slot  = Battle_AllocEffect(3, 6);
-    dst   = (Cpy16*)&g_BattleEffects[slot & BYTE_MASK];
+    dest  = (Cpy16*)&g_BattleEffects[slot & BYTE_MASK];
     enemy = g_Battle.active_battler;
     enemy -= 3;
     src = (Cpy16*)&g_BattleEnemyBattlers[enemy];
     end = src + 7;
     do {
-        *dst = *src;
+        *dest = *src;
         src += 1;
-        dst += 1;
+        dest += 1;
     } while (src != end);
     /* FAKE: hold the tail store before the slot offset is recomputed. */
-    COPY_TAIL_WORD(dst, src);
+    COPY_TAIL_WORD(dest, src);
     g_BattleEffects[slot & BYTE_MASK].unk_06       = 3;
     g_BattleEffects[slot & BYTE_MASK].effect_type  = 6;
     g_BattleEffects[slot & BYTE_MASK].header.mode  = 0;
@@ -49,7 +49,7 @@ MATCH static void func_800C18E4(void) {
     g_BattleEffects[slot & BYTE_MASK].unk_04       = 0;
     g_BattleEffects[slot & BYTE_MASK].unk_0B       = slot;
     g_BattleEffects[slot & BYTE_MASK].target.party = SELF(PartyMember);
-    SELF(PartyMember)->unk_09                      = slot;
+    SELF(PartyMember)->arg.count                   = slot;
     SELF(PartyMember)->timer                       = 16;
     SELF(PartyMember)->header.flags |= 0x40;
     SELF(PartyMember)->header.step++;
@@ -333,17 +333,17 @@ MATCH static void func_800C25D4(void) {
 
     work = SELF(PartyMember);
     work->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-    work         = SELF(PartyMember);
-    work->unk_5C = 3u;
-    work         = SELF(PartyMember);
-    work->unk_5D = -(work->param.tick * 16);
-    work         = SELF(PartyMember);
-    work->unk_5F = -(work->param.tick * 16);
-    work         = SELF(PartyMember);
-    work->unk_5E = -(work->param.tick * 16);
-    work         = SELF(PartyMember);
-    work->unk_09 = 8u;
-    work         = SELF(PartyMember);
+    work            = SELF(PartyMember);
+    work->unk_5C    = 3u;
+    work            = SELF(PartyMember);
+    work->unk_5D    = -(work->param.tick * 16);
+    work            = SELF(PartyMember);
+    work->unk_5F    = -(work->param.tick * 16);
+    work            = SELF(PartyMember);
+    work->unk_5E    = -(work->param.tick * 16);
+    work            = SELF(PartyMember);
+    work->arg.count = 8u;
+    work            = SELF(PartyMember);
     work->header.step++;
     Script_AnimStepOnce();
 }

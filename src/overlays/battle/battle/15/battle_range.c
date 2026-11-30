@@ -341,20 +341,20 @@ MATCH u32 func_800AF720(u32 start, u32 end, u32 value) {
 MATCH void Battle_ProjectRange(void) {
     s16          vec[3];
     long         flags[2];
-    TILE_1*      primitive;
+    TILE_1*      prim;
     BattleRange* work;
     BattleRange* store;
 
-    work      = SELF(BattleRange);
-    vec[0]    = ((s32)work->range_x >> 9) - 0x4000;
-    primitive = GFX_CURSOR(TILE_1);
-    vec[1]    = ((s32)work->range_y >> 9) - 0x4000;
-    vec[2]    = -((s16)work->unk3E / 2);
-    SetTile1(primitive);
-    RotTransPers((SVECTOR*)vec, (long*)&primitive->x0, &flags[0], &flags[1]);
+    work   = SELF(BattleRange);
+    vec[0] = ((s32)work->range_x >> 9) - 0x4000;
+    prim   = GFX_CURSOR(TILE_1);
+    vec[1] = ((s32)work->range_y >> 9) - 0x4000;
+    vec[2] = -((s16)work->unk3E / 2);
+    SetTile1(prim);
+    RotTransPers((SVECTOR*)vec, (long*)&prim->x0, &flags[0], &flags[1]);
     store         = SELF(BattleRange);
-    store->unk_2E = primitive->x0;
-    store->unk_30 = primitive->y0;
+    store->unk_2E = prim->x0;
+    store->unk_30 = prim->y0;
 }
 
 /* func_800AF814 */
@@ -404,7 +404,7 @@ MATCH void Battle_SetCellPaletteStp(PaletteOwner* record) {
         base = quotient + 0x10;
     }
     for (i = 1; i < (s_BattleCellRowCount[record->palette_type] << 4); i++) {
-        clut = (u32)g_GraphicsPaletteDst + ((base & BYTE_MASK) << 9);
+        clut = (u32)g_GraphicsPaletteDest + ((base & BYTE_MASK) << 9);
         *(u16*)(clut + ((product & BYTE_MASK) + i) * 2) |= PSX_COLOR_STP_BIT;
     }
     g_GfxPalettePending = 1;
@@ -433,7 +433,7 @@ MATCH static void Battle_ClearCellPaletteStp(PaletteOwner* record) {
         base = quotient + 0x10;
     }
     for (i = 1; i < (s_BattleCellRowCount[record->palette_type] << 4); i++) {
-        clut = (u32)g_GraphicsPaletteDst + ((base & BYTE_MASK) << 9);
+        clut = (u32)g_GraphicsPaletteDest + ((base & BYTE_MASK) << 9);
         *(u16*)(clut + ((product & BYTE_MASK) + i) * 2) &= 0x7FFF;
     }
     g_GfxPalettePending = 1;
@@ -467,7 +467,7 @@ MATCH void Battle_ClearCellPaletteEntry(u8* record) {
     if (flags & 0x4) {
         row = quotient + 0x10;
     }
-    clut                               = g_GraphicsPaletteDst + ((row & BYTE_MASK) << 8);
+    clut                               = g_GraphicsPaletteDest + ((row & BYTE_MASK) << 8);
     clut[(product & BYTE_MASK) + 0x1F] = 0;
     g_GfxPalettePending                = 1;
 }
@@ -495,7 +495,7 @@ MATCH u32 Battle_CopyCellPalette(PaletteOwner* record) {
         base = quotient + 0x10;
     }
     for (i = 0; i < (s_BattleCellRowCount[record->palette_type] << 4); i++) {
-        clut                        = (u32)g_GraphicsPaletteDst + ((base & BYTE_MASK) << 9);
+        clut                        = (u32)g_GraphicsPaletteDest + ((base & BYTE_MASK) << 9);
         *(u16*)(0x80037C00 + i * 2) = *(u16*)(clut + ((product & BYTE_MASK) + i) * 2);
     }
     g_GfxPalettePending = 1;
@@ -505,14 +505,14 @@ MATCH u32 Battle_CopyCellPalette(PaletteOwner* record) {
 /* func_800AFC54 */
 MATCH static void Battle_CopyPalette(void) {
     u32        i;
-    u16*       dst;
+    u16*       dest;
     const u16* src;
 
-    i   = 0u;
-    dst = MEM_PTR(u16, 0x80037C00u);
-    src = MEM_PTR(const u16, 0x80033C00u);
+    i    = 0u;
+    dest = MEM_PTR(u16, 0x80037C00u);
+    src  = MEM_PTR(const u16, 0x80033C00u);
     do {
-        *dst++ = *src++;
+        *dest++ = *src++;
         i++;
     } while (i < 256u);
     g_GfxPalettePending = 1u;

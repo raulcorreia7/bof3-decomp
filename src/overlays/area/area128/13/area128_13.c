@@ -35,7 +35,7 @@ MATCH void func_801F2C04(void) {
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_BATTLE_SCENE, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x225 : 0x95);
 }
 
-MATCH void func_801F2F84(void) {
+MATCH static void func_801F2F84(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 0) {
         g_ScriptWorkRecord->unk_7E = 11;
@@ -47,7 +47,7 @@ MATCH void func_801F2F84(void) {
 }
 
 /* func_801F2FD8 */
-MATCH void Area_AnswerStartNow(void) {
+MATCH static void Area_AnswerStartNow(void) {
     if (g_UIMessageChoice == 0) {
         Scene_StartEvent(0x38, 0xA);
         g_UIMessageRequest = MSG_AREA128_START_NOW;
@@ -73,7 +73,7 @@ MATCH void func_801F3030(void) {
 }
 
 /* func_801F307C */
-MATCH void Area_SkipIfGarr(void) {
+MATCH static void Area_SkipIfGarr(void) {
     if (g_Game.current->chr.character_id == CHAR_ID_GARR) {
         g_ScriptState->cursor = (g_ScriptState->cursor + 1);
     }
@@ -105,7 +105,7 @@ MATCH void func_801F30BC(void) {
     }
 }
 
-MATCH void func_801F3184(void* entity) {
+MATCH static void func_801F3184(void* entity) {
     Actor* actor;
 
     actor = entity;
@@ -115,7 +115,7 @@ MATCH void func_801F3184(void* entity) {
     actor->unk_7E = actor->unk_7E + 1;
 }
 
-MATCH void func_801F31D0(void) {
+MATCH static void func_801F31D0(void) {
     if (g_GameLastAreaId == AREA_ID_STEEL_BEACH_MAP) {
         SYS_SetFlag(g_SceneEventFlags, 67);
         SYS_ClearFlag(g_SceneEventFlags, 66);

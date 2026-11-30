@@ -62,10 +62,10 @@ ASSERT_SIZE(PaletteFade, 0x0C);
  * columns, the cells to copy and the frames to hold. A step whose first byte is
  * GAME_NONE ends the list; its second byte is the step count back to the loop. */
 typedef struct PaletteAnimationStep {
-    u8 dst_column; /* 0x00 */
-    u8 src_column; /* 0x01 */
-    u8 count;      /* 0x02 */
-    u8 frames;     /* 0x03 */
+    u8 dest_column; /* 0x00 */
+    u8 src_column;  /* 0x01 */
+    u8 count;       /* 0x02 */
+    u8 frames;      /* 0x03 */
 } PaletteAnimationStep;
 
 ASSERT_SIZE(PaletteAnimationStep, 0x04);
@@ -195,7 +195,6 @@ extern Callback g_MenuOptionStepHandlers[3];
 extern Callback g_MenuActionStepHandlers[3];
 /* D_801C7C24 */
 extern Callback g_UIPanelTaskStepHandlers[4];
-extern char     g_ItemCategoryLabels[5][8];
 extern u8*      g_ItemCategoryLabelPointers[5];
 /* D_801C7C70 */
 extern Callback g_ActorTypes[187];

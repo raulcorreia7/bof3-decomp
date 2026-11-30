@@ -3,7 +3,7 @@ MATCH static void Effect_FadePoisonedBattlerPalette(void) {
     u8           unk04;
     PartyMember* battler;
 
-    unk04 = SELF(PartyMember)->unk_04;
+    unk04 = SELF(PartyMember)->pick.work;
     if (unk04 < 3) {
         battler = &g_Game.members[unk04];
     } else {
@@ -12,9 +12,9 @@ MATCH static void Effect_FadePoisonedBattlerPalette(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b--;
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         func_80196718(battler);
-        Battle_FadePoisonedBattler(SELF(PartyMember)->unk_04);
+        Battle_FadePoisonedBattler(SELF(PartyMember)->pick.work);
         SELF(PartyMember)->header.step++;
     }
 }

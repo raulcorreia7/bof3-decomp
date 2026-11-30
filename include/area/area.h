@@ -80,7 +80,7 @@
 #define AREA_PALETTE_ARENA_35800                         \
     0x80035800u /* +0x2000, 1024-3584 B, no literal    \
                                         * reader: reached through the base */
-/* The working copy of the palette banks (g_GraphicsPaletteDst): palette animations and fades write it, and the pending
+/* The working copy of the palette banks (g_GraphicsPaletteDest): palette animations and fades write it, and the pending
  * flag g_GfxPalettePending asks the next frame to upload it. */
 #define AREA_PALETTE_WORK                0x80037800u
 /* The script tables g_Scripts alternates between: the field's, the battle's and the battle magic's. */
@@ -565,7 +565,6 @@ void Fishing_ShowLocation(void);
 void func_801F2C3C(void);
 
 /* The area functions the resident tables and the area images call. */
-void func_801F3224(void);
 void func_801F32C0(void);
 void func_801F341C(void);
 void func_801F34A0();
@@ -585,7 +584,6 @@ void func_801F52F8(void);
 void Actor_NextStep(void);
 void func_801F3608(void);
 void func_801F37B4(void);
-void func_801F3DCC(void);
 void Actor_Fly(void);
 void func_801F45E4(void);
 void Area_DrawScreenTint(void);

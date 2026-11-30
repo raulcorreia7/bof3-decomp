@@ -58,7 +58,7 @@ MATCH static void Scene_BandPart2OrbitFade(void) {
 
 /* func_801D218C */
 MATCH void Scene_DrawBandLines(void) {
-    LINE_G2* primitive;
+    LINE_G2* prim;
     s32*     d;
     s32*     cell;
     s16*     vec;
@@ -81,10 +81,10 @@ MATCH void Scene_DrawBandLines(void) {
         cell = d + 1;
         do {
             GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT_FRONT, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256));
-            primitive = (LINE_G2*)g_GfxPrimCursor;
-            SetLineG2(primitive);
-            PSX_SET_SEMI_TRANSPARENT(primitive);
-            RotTransPers((SVECTOR*)g_ScratchPadVectors, (long*)&primitive->x0, &p, &flag);
+            prim = (LINE_G2*)g_GfxPrimCursor;
+            SetLineG2(prim);
+            PSX_SET_SEMI_TRANSPARENT(prim);
+            RotTransPers((SVECTOR*)g_ScratchPadVectors, (long*)&prim->x0, &p, &flag);
             if RANDOM_MASK (1) {
                 g_ScratchPad.cells.words[0] = RANDOM_MASK(0x3F) + 0x80;
             } else {
@@ -95,10 +95,10 @@ MATCH void Scene_DrawBandLines(void) {
             cell[0] = page;
             vec[1]  = FIXED_MUL(rsin(page), cell[-1]);
             vec[2]  = -(i << 6);
-            RotTransPers((SVECTOR*)vec, (long*)&primitive->x1, &p, &flag);
-            setRGB0(primitive, cell[1], cell[1], 32);
+            RotTransPers((SVECTOR*)vec, (long*)&prim->x1, &p, &flag);
+            setRGB0(prim, cell[1], cell[1], 32);
             cell[1] = (rand() + 0x40) & 0x3F;
-            setRGB1(primitive, cell[1], cell[1], 0x20);
+            setRGB1(prim, cell[1], cell[1], 0x20);
             GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(LINE_G2));
             i++;
         } while (i < cell[2]);
@@ -107,7 +107,7 @@ MATCH void Scene_DrawBandLines(void) {
 
 /* func_801D240C */
 MATCH void Scene_DrawBandGlow(void) {
-    POLY_G3* primitive;
+    POLY_G3* prim;
     s32*     angle_ptr;
     s32      angle;
     s32      i;
@@ -120,19 +120,19 @@ MATCH void Scene_DrawBandGlow(void) {
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MODE));
 
     do {
-        primitive = GFX_BeginPolyG3(1);
+        prim = GFX_BeginPolyG3(1);
 
-        setXY0(primitive, SELF(SceneBandEffect)->origin.x, SELF(SceneBandEffect)->origin.y);
-        angle         = i << 9;
-        primitive->x1 = SELF(SceneBandEffect)->origin.x + FIXED_MUL(rsin(angle), *angle_ptr);
-        primitive->y1 = SELF(SceneBandEffect)->origin.y + FIXED_MUL(rcos(angle), *angle_ptr);
+        setXY0(prim, SELF(SceneBandEffect)->origin.x, SELF(SceneBandEffect)->origin.y);
+        angle    = i << 9;
+        prim->x1 = SELF(SceneBandEffect)->origin.x + FIXED_MUL(rsin(angle), *angle_ptr);
+        prim->y1 = SELF(SceneBandEffect)->origin.y + FIXED_MUL(rcos(angle), *angle_ptr);
         i++;
-        angle         = i << 9;
-        primitive->x2 = SELF(SceneBandEffect)->origin.x + FIXED_MUL(rsin(angle), *angle_ptr);
-        primitive->y2 = SELF(SceneBandEffect)->origin.y + FIXED_MUL(rcos(angle), *angle_ptr);
-        setRGB0(primitive, SELF(SceneBandEffect)->band * 8, SELF(SceneBandEffect)->band * 8, SELF(SceneBandEffect)->band * 6);
-        setRGB1(primitive, 1, 1, 1);
-        setRGB2(primitive, 1, 1, 1);
+        angle    = i << 9;
+        prim->x2 = SELF(SceneBandEffect)->origin.x + FIXED_MUL(rsin(angle), *angle_ptr);
+        prim->y2 = SELF(SceneBandEffect)->origin.y + FIXED_MUL(rcos(angle), *angle_ptr);
+        setRGB0(prim, SELF(SceneBandEffect)->band * 8, SELF(SceneBandEffect)->band * 8, SELF(SceneBandEffect)->band * 6);
+        setRGB1(prim, 1, 1, 1);
+        setRGB2(prim, 1, 1, 1);
         GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_G3));
     } while (i < 8);
 }
@@ -140,14 +140,14 @@ MATCH void Scene_DrawBandGlow(void) {
 /* func_801D2658 */
 MATCH void Scene_BandProjectOrigin(void) {
     s16     vec[3];
-    TILE_1* primitive;
+    TILE_1* prim;
 
-    vec[0]    = (SELF(SceneBandEffect)->proj.x >> 9) - 0x4000;
-    primitive = GFX_CURSOR(TILE_1);
-    vec[1]    = (SELF(SceneBandEffect)->proj.y >> 9) - 0x4000;
-    vec[2]    = -(SELF(SceneBandEffect)->proj_z / 2);
-    SetTile1(primitive);
-    RotTransPers((SVECTOR*)vec, (long*)&primitive->x0, (long*)vec, (long*)&vec[2]);
-    SELF(SceneBandEffect)->origin.x = primitive->x0;
-    SELF(SceneBandEffect)->origin.y = primitive->y0;
+    vec[0] = (SELF(SceneBandEffect)->proj.x >> 9) - 0x4000;
+    prim   = GFX_CURSOR(TILE_1);
+    vec[1] = (SELF(SceneBandEffect)->proj.y >> 9) - 0x4000;
+    vec[2] = -(SELF(SceneBandEffect)->proj_z / 2);
+    SetTile1(prim);
+    RotTransPers((SVECTOR*)vec, (long*)&prim->x0, (long*)vec, (long*)&vec[2]);
+    SELF(SceneBandEffect)->origin.x = prim->x0;
+    SELF(SceneBandEffect)->origin.y = prim->y0;
 }

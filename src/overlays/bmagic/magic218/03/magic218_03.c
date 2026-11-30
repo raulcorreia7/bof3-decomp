@@ -15,7 +15,7 @@ MATCH static void func_801EEC5C(void) {
     PartyMember* task;
     PartyMember* target;
     u16*         src;
-    u16*         dst;
+    u16*         dest;
     u16          i;
     u32          slot;
 
@@ -33,7 +33,7 @@ MATCH static void func_801EEC5C(void) {
     g_BattleEffects[slot].arg.unk_09   = 1;
     g_BattleEffects[slot].target.party = target;
     SELF(PartyMember)->param.tick += 1;
-    BMAGIC_BRIGHTEN_PALETTE_ROW(dst, src, i);
+    BMAGIC_BRIGHTEN_PALETTE_ROW(dest, src, i);
     g_GfxPalettePending = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
 }
@@ -51,17 +51,17 @@ MATCH static void BMagic_AuraBreathDomeRun(void) {
 
 MATCH void func_801EEEE4(void) {
     PartyMember* src;
-    PartyMember* dst;
+    PartyMember* dest;
 
-    if (--SELF(PartyMember)->unk_09 == 0) {
-        src                       = BATTLE_ACTIVE_WORK;
-        dst                       = SELF(PartyMember);
-        dst->pos.x.fixed          = src->pos.x.fixed;
-        dst->pos.y.fixed          = src->pos.y.fixed;
-        dst->pos.z                = src->pos.z;
-        dst->unk_5D               = 0x10;
-        SELF(PartyMember)->unk_09 = 0x10;
-        SELF(PartyMember)->timer  = 4;
+    if (--SELF(PartyMember)->arg.count == 0) {
+        src                          = BATTLE_ACTIVE_WORK;
+        dest                         = SELF(PartyMember);
+        dest->pos.x.fixed            = src->pos.x.fixed;
+        dest->pos.y.fixed            = src->pos.y.fixed;
+        dest->pos.z                  = src->pos.z;
+        dest->unk_5D                 = 0x10;
+        SELF(PartyMember)->arg.count = 0x10;
+        SELF(PartyMember)->timer     = 4;
         SELF(PartyMember)->header.step++;
     }
 }
@@ -71,8 +71,8 @@ MATCH static void BMagic_AuraBreathDomeGrowHit(void) {
     s32 i;
     u8  slot;
 
-    SELF(PartyMember)->unk_09 += 2;
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 << 4;
+    SELF(PartyMember)->arg.count += 2;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count << 4;
     i                            = 0;
     do {
         if (D_801EF790[i & BYTE_MASK] == 0) {
@@ -93,7 +93,7 @@ MATCH static void BMagic_AuraBreathDomeGrowHit(void) {
             SELF(PartyMember)->timer += 1;
         }
     }
-    if (SELF(PartyMember)->unk_09 == 96) {
+    if (SELF(PartyMember)->arg.count == 96) {
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -109,7 +109,7 @@ MATCH static void BMagic_AuraBreathDomeFade(void) {
             SELF(PartyMember)->timer = timer + 1;
         }
     }
-    SELF(PartyMember)->unk_09 += 1;
+    SELF(PartyMember)->arg.count += 1;
     count                     = SELF(PartyMember)->unk_5D - 1;
     SELF(PartyMember)->unk_5D = count;
     if ((count << 24) == 0) {
@@ -136,7 +136,7 @@ MATCH static void BMagic_AuraBreathDomeDraw(void) {
     g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->unk_5D * 8;
     g_ScratchPad.cells.halves[6] = (s8)SELF(PartyMember)->unk_5D * 8;
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->timer * 16;
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_09 * 16;
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->arg.count * 16;
     g_ScratchPadVectors[1].vz    = -FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);
     for (ring = 1; ring < 9; ring++) {
         g_ScratchPad.cells.halves[2] = g_ScratchPad.cells.halves[1];

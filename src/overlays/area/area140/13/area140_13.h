@@ -22,28 +22,21 @@ ASSERT_SIZE(Area140InputSnapshot, 0x02);
 extern u8       D_801F47C4[];
 /* D_801F47DC */
 extern Callback g_AreaBlockRoomLiftHandlers[];
+
+/* The overlay step the timer enters. */
+
+/* The four corner offsets (x, y, z) of each quad shape, biased by 0x80 in x and y. */
+extern s8       D_801F4800[][4][3];
+/* The six quads of each facing: cell x and y step, shape and tile column. */
+extern u8       D_801F4824[][6][4];
+/* The base height of each facing's quads. */
+extern u16      D_801F4854[];
+/* The tile row of each quad shape. */
+extern u8       D_801F4858[];
 /* D_801F4AC4 */
 extern Callback g_AreaBlockRoomCountdownHandlers[];
 
-/* The overlay step the timer enters. */
-/* func_801F3050 */
-void Area_BlockRoomDrawGate(void);
-
-/* The four corner offsets (x, y, z) of each quad shape, biased by 0x80 in x and y. */
-extern s8  D_801F4800[][4][3];
-/* The six quads of each facing: cell x and y step, shape and tile column. */
-extern u8  D_801F4824[][6][4];
-/* The base height of each facing's quads. */
-extern u16 D_801F4854[];
-/* The tile row of each quad shape. */
-extern u8  D_801F4858[];
-
 /* Draws the six semi-transparent quads of a facing around the task, lowered by height. */
-/* func_801F3950 */
-void Area_BlockRoomDrawLift(s32 facing, s32 height);
-
-/* func_801F3C44 */
-s32 Area_BlockRoomMemberNear(s32 x, s32 y);
 
 /* A start cell and the way the actor faces from it. */
 typedef struct AreaStart {
@@ -56,8 +49,6 @@ typedef struct AreaStart {
 ASSERT_SIZE(AreaStart, 0x4);
 
 extern AreaStart D_801F47F4[];
-
-bool func_801F4058(s16 x, s16 y);
 
 u8 func_801F4380(s32 x, s32 y);
 

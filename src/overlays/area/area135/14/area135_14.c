@@ -1,13 +1,27 @@
 /* area135: one source file; the bytes show no boundary inside this image. */
 #include "area135_14.h"
 
+static void func_801F3004(s32 x, s32 y, s32 width, s32 height);
+static void Area_BlackShipMarkersPlace(s32 value);
+static void Area_BlackShipMarkersDrawCross(s32 x, s32 y, s32 z, s32 semitrans);
+static void Area_BlackShipPanelMessage(void);
+static void Area_BlackShipPanelDrawPiece(s32 texture, s32 cell);
+static void Area_BlackShipGateDraw(void);
+static u8   Area_BlackShipFindActorAtCell(s32 x, s32 y);
+static s32  func_801F5BCC(s16 height);
+static void Area_BlackShipBlockCells(void);
+static void Area_BlackShipFreeCells(void);
+static u8   Area_BlackShipFindFreeRow(void);
+static s32  func_801F603C(s32 x, s32 y);
+static bool Area_BlackShipTestPartyInZone(void);
+
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C8C */
-MATCH void Area_RunMode(void) {
+MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F61F8, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F2CD0(void) {
+MATCH static void func_801F2CD0(void) {
     Actor* actor;
     s32    value;
 
@@ -99,7 +113,7 @@ NON_MATCHING void func_801F2D20(void) {
 INCLUDE_ASM(func_801F2D20);
 #endif
 
-MATCH void func_801F3004(s32 x, s32 y, s32 width, s32 height) {
+MATCH static void func_801F3004(s32 x, s32 y, s32 width, s32 height) {
     s16*   rect;
     s16*   next;
     Actor* work;
@@ -118,7 +132,7 @@ MATCH void func_801F3004(s32 x, s32 y, s32 width, s32 height) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3064 */
-MATCH void Area_BlackShipMarkersRun(void) {
+MATCH static void Area_BlackShipMarkersRun(void) {
     SYS_DISPATCH_BYTE(g_AreaBlackShipMarkersHandlers, SELF(Actor)->header.mode);
 }
 
@@ -129,21 +143,21 @@ MATCH void func_801F30A8(void) {
 }
 
 /* func_801F30E4 */
-MATCH void Area_BlackShipMarkersWait(void) {
+MATCH static void Area_BlackShipMarkersWait(void) {
     if (g_ScriptVars[3] == 0xA) {
         SELF(Actor)->header.mode = 2;
     }
 }
 
 /* func_801F3110 */
-MATCH void Area_BlackShipMarkersStart(void) {
+MATCH static void Area_BlackShipMarkersStart(void) {
     SELF(Actor)->header.mode = 3;
 }
 
 /* Draws the tint curtain at the task: a line cross every 256 units from the task z down to its
  * vz, the frame cycle offsetting them. The tint red steps 42 a line, wraps to -128 and ends at -1. */
 /* func_801F3124 */
-MATCH void Area_BlackShipMarkersDraw(void) {
+MATCH static void Area_BlackShipMarkersDraw(void) {
     u16 tpage;
     s32 height;
     s32 jitter;
@@ -170,7 +184,7 @@ MATCH void Area_BlackShipMarkersDraw(void) {
 }
 
 /* func_801F32A0 */
-MATCH void Area_BlackShipMarkersPlace(s32 value) {
+MATCH static void Area_BlackShipMarkersPlace(s32 value) {
     Actor* work;
     s32    x;
     /* FAKE: pin the focus z copy to a2. */
@@ -187,7 +201,7 @@ MATCH void Area_BlackShipMarkersPlace(s32 value) {
 }
 
 /* func_801F3308 */
-MATCH void Area_BlackShipMarkersDrawCross(s32 x, s32 y, s32 z, s32 semitrans) {
+MATCH static void Area_BlackShipMarkersDrawCross(s32 x, s32 y, s32 z, s32 semitrans) {
     LINE_F2* p;
     s32      pos[3];
 
@@ -222,19 +236,19 @@ MATCH void Area_BlackShipMarkersDrawCross(s32 x, s32 y, s32 z, s32 semitrans) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F344C */
-MATCH void Area_BlackShipPanelRun(void) {
+MATCH static void Area_BlackShipPanelRun(void) {
     SYS_DISPATCH_BYTE(g_AreaBlackShipPanelHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F3490 */
-MATCH void Area_BlackShipPanelStart(void) {
+MATCH static void Area_BlackShipPanelStart(void) {
     MESSAGE_REQUEST_CLEAR();
     SELF(Actor)->timer       = 0;
     SELF(Actor)->header.mode = 1;
 }
 
 /* func_801F34BC */
-MATCH void Area_BlackShipPanelOpen(void) {
+MATCH static void Area_BlackShipPanelOpen(void) {
     /* FAKE: unused frame, 8 bytes. */
     FAKE_STACK_PADS(u8, 8);
     s32 sample_w;
@@ -258,7 +272,7 @@ MATCH void Area_BlackShipPanelOpen(void) {
 }
 
 /* func_801F358C */
-MATCH void Area_DrawBlackShipPanel(void) {
+MATCH static void Area_DrawBlackShipPanel(void) {
     if (SELF(Actor)->work[3] != 0) {
         UI_WindowDrawPanelBox(D_801F6210, D_801F6212, D_801F6214, D_801F6216);
         Area_BlackShipPanelMessage();
@@ -268,7 +282,7 @@ MATCH void Area_DrawBlackShipPanel(void) {
 }
 
 /* func_801F3604 */
-MATCH void Area_DrawBlackShipPanel_801F3604(void) {
+MATCH static void Area_DrawBlackShipPanel_801F3604(void) {
     if (SELF(Actor)->work[3] != 0) {
         UI_WindowDrawPanelBox(D_801F6210, D_801F6212, D_801F6214, D_801F6216);
         Area_BlackShipPanelMessage();
@@ -277,7 +291,7 @@ MATCH void Area_DrawBlackShipPanel_801F3604(void) {
     Area_BlackShipPanelDrawPiece(2, 2);
 }
 
-MATCH void func_801F367C(void) {
+MATCH static void func_801F367C(void) {
     if (SELF(Actor)->work[3] != 0) {
         UI_WindowDrawPanelBox(D_801F6210, D_801F6212, D_801F6214, D_801F6216);
         Area_BlackShipPanelMessage();
@@ -288,7 +302,7 @@ MATCH void func_801F367C(void) {
 }
 
 /* func_801F3700 */
-MATCH void Area_BlackShipPanelClose(void) {
+MATCH static void Area_BlackShipPanelClose(void) {
     /* FAKE: unused frame, 8 bytes. */
     FAKE_STACK_PADS(u8, 8);
     s32 sample_w;
@@ -316,7 +330,7 @@ MATCH void Area_BlackShipPanelClose(void) {
 
 /* The message state byte and timer sit before the request halfword. */
 /* func_801F37C4 */
-MATCH void Area_BlackShipPanelMessage(void) {
+MATCH static void Area_BlackShipPanelMessage(void) {
     u8* message;
 
     message = (u8*)&g_UIMessageRequest;
@@ -335,7 +349,7 @@ MATCH void Area_BlackShipPanelMessage(void) {
 
 /* Draws one sprite cell: texture picks its texture cell, cell its screen rectangle. */
 /* func_801F3830 */
-MATCH void Area_BlackShipPanelDrawPiece(s32 texture, s32 cell) {
+MATCH static void Area_BlackShipPanelDrawPiece(s32 texture, s32 cell) {
     POLY_FT4* prim;
 
     prim = GFX_CURSOR(POLY_FT4);
@@ -351,12 +365,12 @@ MATCH void Area_BlackShipPanelDrawPiece(s32 texture, s32 cell) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3A78 */
-MATCH void Area_BlackShipGateRun(void) {
+MATCH static void Area_BlackShipGateRun(void) {
     SYS_DISPATCH_BYTE(g_AreaBlackShipGateHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F3ABC */
-MATCH void Area_BlackShipGateStart(void) {
+MATCH static void Area_BlackShipGateStart(void) {
     if (SYS_TestFlag(&g_SceneEventFlags, 42)) {
         SELF(Actor)->pos.z.fixed = -0x180;
         SELF(Actor)->header.step = 3;
@@ -368,7 +382,7 @@ MATCH void Area_BlackShipGateStart(void) {
 }
 
 /* func_801F3B28 */
-MATCH void Area_BlackShipGateWaitOpen(void) {
+MATCH static void Area_BlackShipGateWaitOpen(void) {
     g_AreaSceneMode = 1;
     if (SYS_TestFlag(g_SceneEventFlags, 42) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
@@ -377,7 +391,7 @@ MATCH void Area_BlackShipGateWaitOpen(void) {
 }
 
 /* func_801F3B88 */
-MATCH void Area_BlackShipGateLower(void) {
+MATCH static void Area_BlackShipGateLower(void) {
     Actor* work;
     s32    value;
 
@@ -393,7 +407,7 @@ MATCH void Area_BlackShipGateLower(void) {
 }
 
 /* func_801F3BF4 */
-MATCH void Area_BlackShipGateWaitClose(void) {
+MATCH static void Area_BlackShipGateWaitClose(void) {
     g_AreaSceneMode = 2;
     if (SYS_TestFlag(g_SceneEventFlags, 42) == 0) {
         Area_CellSetPalette(39, 47);
@@ -403,7 +417,7 @@ MATCH void Area_BlackShipGateWaitClose(void) {
 }
 
 /* func_801F3C5C */
-MATCH void Area_BlackShipGateRaise(void) {
+MATCH static void Area_BlackShipGateRaise(void) {
     Actor* work;
     s32    value;
 
@@ -420,7 +434,7 @@ MATCH void Area_BlackShipGateRaise(void) {
 
 /* Draws the four floor cells of the strip and the wall face under each. */
 /* func_801F3CA8 */
-MATCH void Area_BlackShipGateDraw(void) {
+MATCH static void Area_BlackShipGateDraw(void) {
     POLY_FT4* prim;
     long      depth;
     long      flag;
@@ -457,7 +471,7 @@ MATCH void Area_BlackShipGateDraw(void) {
 }
 
 /* func_801F3ED8 */
-MATCH void Area_StartEvent12(void) {
+MATCH static void Area_StartEvent12(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(0x12, 0);
@@ -465,14 +479,14 @@ MATCH void Area_StartEvent12(void) {
 }
 
 /* func_801F3F28 */
-MATCH void Area_ShowPlatformActivated(void) {
+MATCH static void Area_ShowPlatformActivated(void) {
     g_UIMessageRequest          = MSG_AREA135_PLATFORM_ACTIVATED;
     g_SceneEventState.selection = g_UIMessageChoice + 1;
     sprintf(g_TextVariables, D_801F2C04, g_SceneEventState.selection & BYTE_MASK);
     g_PartyActors[3].unk_77 = g_UIMessageChoice + 4;
 }
 
-MATCH void func_801F3F90(void) {
+MATCH static void func_801F3F90(void) {
     u8 answer;
 
     if (g_UIMessageChoice != 0) {
@@ -498,7 +512,7 @@ MATCH void func_801F3F90(void) {
     g_UIMessageRequest = MESSAGE_NONE;
 }
 
-MATCH void func_801F409C(void) {
+MATCH static void func_801F409C(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         SYS_SetFlag(g_SceneEventFlags, 55);
@@ -508,13 +522,13 @@ MATCH void func_801F409C(void) {
 }
 
 /* func_801F40F8 */
-MATCH void Area_BlackShipResetSelection(void) {
+MATCH static void Area_BlackShipResetSelection(void) {
     SYS_ClearFlag(g_SceneEventFlags, 12);
     g_SceneEventState.selection = 0;
 }
 
 /* func_801F4128 */
-MATCH void Area_BlackShipRiseInZone(void) {
+MATCH static void Area_BlackShipRiseInZone(void) {
     Actor* work;
     u16*   span;
 
@@ -527,7 +541,7 @@ MATCH void Area_BlackShipRiseInZone(void) {
 }
 
 /* func_801F4178 */
-MATCH void Area_BlackShipRiseOutsideZone(void) {
+MATCH static void Area_BlackShipRiseOutsideZone(void) {
     Actor* work;
     u16*   span;
 
@@ -540,7 +554,7 @@ MATCH void Area_BlackShipRiseOutsideZone(void) {
 }
 
 /* func_801F41C8 */
-MATCH void Area_BlackShipTakeExit(void) {
+MATCH static void Area_BlackShipTakeExit(void) {
     s32 index;
     u8  entry_x;
     u8  entry_y;
@@ -561,7 +575,7 @@ MATCH void Area_BlackShipTakeExit(void) {
 }
 
 /* func_801F4270 */
-MATCH void Area_BlackShipRouteFromMarker(void) {
+MATCH static void Area_BlackShipRouteFromMarker(void) {
     Actor* work;
     u8     index;
     s32    x;
@@ -594,7 +608,7 @@ MATCH void Area_BlackShipRouteFromMarker(void) {
 }
 
 /* func_801F4464 */
-MATCH void Area_BlackShipFollowMarker(void) {
+MATCH static void Area_BlackShipFollowMarker(void) {
     if (g_Self != &D_80143F48) {
         SELF(Actor)->pos.x.fixed = g_PartyActors[3].pos.x.fixed;
         SELF(Actor)->pos.y.fixed = g_PartyActors[3].pos.y.fixed;
@@ -607,7 +621,7 @@ MATCH void Area_BlackShipFollowMarker(void) {
 }
 
 /* func_801F44E0 */
-MATCH void Area_BlackShipFaceLeader(void) {
+MATCH static void Area_BlackShipFaceLeader(void) {
     u8 slot = g_GameState - g_Game.members;
 
     if (slot != 0) {
@@ -617,7 +631,7 @@ MATCH void Area_BlackShipFaceLeader(void) {
 }
 
 /* func_801F456C */
-MATCH void Area_BlackShipHeldMoveUp(void) {
+MATCH static void Area_BlackShipHeldMoveUp(void) {
     if (COORD_INT(SELF(Actor)->pos.y) >= 7 && (g_PadStates[0].held & PADRdown)) {
         SELF(Actor)->direction = FACING_UP;
         g_ScriptState->steps   = 2;
@@ -628,7 +642,7 @@ MATCH void Area_BlackShipHeldMoveUp(void) {
 }
 
 /* func_801F460C */
-MATCH void Area_BlackShipHeldMoveLeft(void) {
+MATCH static void Area_BlackShipHeldMoveLeft(void) {
     if (COORD_INT(SELF(Actor)->pos.x) >= 6 && (g_PadStates[0].held & PADRdown)) {
         SELF(Actor)->direction = FACING_LEFT;
         g_ScriptState->steps   = 2;
@@ -639,7 +653,7 @@ MATCH void Area_BlackShipHeldMoveLeft(void) {
 }
 
 /* func_801F46AC */
-MATCH void Area_BlackShipFallToFloor(void) {
+MATCH static void Area_BlackShipFallToFloor(void) {
     s16 height;
     s16 highest;
     s32 x;
@@ -679,22 +693,22 @@ MATCH void Area_BlackShipFallToFloor(void) {
 }
 
 /* func_801F4828 */
-MATCH void Area_BlackShipFallDeep(void) {
+MATCH static void Area_BlackShipFallDeep(void) {
     func_801F5BCC(0x780);
 }
 
 /* func_801F4848 */
-MATCH void Area_BlackShipBlockCellsOp(void) {
+MATCH static void Area_BlackShipBlockCellsOp(void) {
     Area_BlackShipBlockCells();
 }
 
 /* func_801F4868 */
-MATCH void Area_BlackShipFreeCellsOp(void) {
+MATCH static void Area_BlackShipFreeCellsOp(void) {
     Area_BlackShipFreeCells();
 }
 
 /* func_801F4888 */
-MATCH void Area_BlackShipFreeCellsOnLeave(void) {
+MATCH static void Area_BlackShipFreeCellsOnLeave(void) {
     if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
         Area_BlackShipFreeCells();
     } else {
@@ -703,7 +717,7 @@ MATCH void Area_BlackShipFreeCellsOnLeave(void) {
 }
 
 /* func_801F48DC */
-MATCH void Area_BlackShipBranchOnOccupied(void) {
+MATCH static void Area_BlackShipBranchOnOccupied(void) {
     u8  i;
     u8  none = 0xFF;
     s32 x;
@@ -722,13 +736,13 @@ MATCH void Area_BlackShipBranchOnOccupied(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F49A8 */
-MATCH void Area_BlackShipQueueRun(void) {
+MATCH static void Area_BlackShipQueueRun(void) {
     SYS_DISPATCH_BYTE(g_AreaBlackShipQueueHandlers, SELF(Actor)->work[1]);
 }
 
 /* Steps the actor up or down toward the row from Area_BlackShipFindFreeRow and repeats the script step until it arrives. */
 /* func_801F49EC */
-MATCH void Area_BlackShipQueueMoveY(void) {
+MATCH static void Area_BlackShipQueueMoveY(void) {
     Actor* work;
     u8     count;
     s32    delta;
@@ -757,7 +771,7 @@ MATCH void Area_BlackShipQueueMoveY(void) {
 }
 
 /* func_801F4B0C */
-MATCH void Area_BlackShipQueueMoveX(void) {
+MATCH static void Area_BlackShipQueueMoveX(void) {
     u8 target;
 
     target = Area_BlackShipFindFreeRow();
@@ -774,11 +788,11 @@ MATCH void Area_BlackShipQueueMoveX(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F4BD4 */
-MATCH void Area_BlackShipWalkRun(void) {
+MATCH static void Area_BlackShipWalkRun(void) {
     SYS_DISPATCH_BYTE(g_AreaBlackShipWalkHandlers, SELF(Actor)->work[1]);
 }
 
-MATCH void func_801F4C18(void) {
+MATCH static void func_801F4C18(void) {
     Actor* work;
 
     SELF(Actor)->direction = FACING_LEFT;
@@ -794,7 +808,7 @@ MATCH void func_801F4C18(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH void func_801F4D0C(void) {
+MATCH static void func_801F4D0C(void) {
     SELF(Actor)->direction = FACING_DOWN;
     g_ScriptState->steps   = (TO_COORD(20) + COORD_HALF - SELF(Actor)->pos.y.fixed) >> 0xF;
     Area_MoveActorRoute(g_ScriptState, SELF(Actor)->direction);
@@ -804,26 +818,26 @@ MATCH void func_801F4D0C(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F4D88 */
-MATCH void Area_BlackShipLiftRun(void) {
+MATCH static void Area_BlackShipLiftRun(void) {
     SYS_DISPATCH_BYTE(g_AreaBlackShipLiftHandlers, SELF(Actor)->work[1]);
 }
 
 /* func_801F4DCC */
-MATCH void Area_BlackShipLiftRise(void) {
+MATCH static void Area_BlackShipLiftRise(void) {
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraHeight += 4;
     SELF(Actor)->work[1]++;
     g_ScriptState->cursor = (g_ScriptState->cursor - 2);
 }
 
-MATCH void func_801F4E24(void) {
+MATCH static void func_801F4E24(void) {
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraHeight -= 4;
     SELF(Actor)->work[1]++;
     g_ScriptState->cursor = (g_ScriptState->cursor - 2);
 }
 
-MATCH void func_801F4E7C(void) {
+MATCH static void func_801F4E7C(void) {
     Actor* work;
 
     work = SELF(Actor);
@@ -835,12 +849,12 @@ MATCH void func_801F4E7C(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F4ED4 */
-MATCH void Area_BlackShipSpawnRun(void) {
+MATCH static void Area_BlackShipSpawnRun(void) {
     SYS_DISPATCH_BYTE(g_AreaBlackShipSpawnHandlers, SELF(Actor)->work[1]);
 }
 
 /* func_801F4F18 */
-MATCH void Area_BlackShipSpawnSearchSpot(void) {
+MATCH static void Area_BlackShipSpawnSearchSpot(void) {
     Actor* work;
     Actor* next;
     s16    slot;
@@ -865,7 +879,7 @@ MATCH void Area_BlackShipSpawnSearchSpot(void) {
     SELF(Actor)->work[1]++;
 }
 
-MATCH void func_801F5020(void) {
+MATCH static void func_801F5020(void) {
     Actor* work;
     u8     count;
 
@@ -884,7 +898,7 @@ MATCH void func_801F5020(void) {
 }
 
 /* func_801F50B0 */
-MATCH void Area_BlackShipSpawnAtLeader(void) {
+MATCH static void Area_BlackShipSpawnAtLeader(void) {
     Actor* work;
     u8     index;
     s16    y;
@@ -905,12 +919,12 @@ MATCH void Area_BlackShipSpawnAtLeader(void) {
 }
 
 /* func_801F5130 */
-MATCH u8 Area_BlackShipCellTrigger(u8 x, u8 y) {
+MATCH static u8 Area_BlackShipCellTrigger(u8 x, u8 y) {
     AREA_START_SCENE_TRIGGER(D_801F6BA8, 2, 0x12);
 }
 
 /* func_801F5208 */
-MATCH s32 Area_BlackShipStepTrigger(s32 x, s32 y) {
+MATCH static s32 Area_BlackShipStepTrigger(s32 x, s32 y) {
     u8 state;
 
     state = g_GameCellType;
@@ -1115,7 +1129,7 @@ MATCH void func_801F529C(void) {
 }
 
 /* func_801F5A44 */
-MATCH void Area_BlackShipInit(void) {
+MATCH static void Area_BlackShipInit(void) {
     if (g_GameCellType == 4) {
         if (g_GameLastCellType == 1) {
             Actor_SpawnPartyFromDefRow(D_801F6BB0);
@@ -1141,7 +1155,7 @@ MATCH void Area_BlackShipInit(void) {
 
 /* Sets the work record's vertical speed for a move to height and returns it;
  * the step count scales with the distance. */
-MATCH s32 func_801F5BCC(s16 height) {
+MATCH static s32 func_801F5BCC(s16 height) {
     s16 dy;
     s32 step;
 
@@ -1155,7 +1169,7 @@ MATCH s32 func_801F5BCC(s16 height) {
 }
 
 /* func_801F5C60 */
-MATCH u8 Area_BlackShipFindActorAtCell(s32 x, s32 y) {
+MATCH static u8 Area_BlackShipFindActorAtCell(s32 x, s32 y) {
     u8 i;
 
     for (i = 0; i < 0x1E; i++) {
@@ -1167,7 +1181,7 @@ MATCH u8 Area_BlackShipFindActorAtCell(s32 x, s32 y) {
 }
 
 /* func_801F5D1C */
-MATCH u8 Area_BlackShipFindFreeRow(void) {
+MATCH static u8 Area_BlackShipFindFreeRow(void) {
     u8 i;
 
     for (i = 0; i < 4; i++) {
@@ -1180,7 +1194,7 @@ MATCH u8 Area_BlackShipFindFreeRow(void) {
 
 /* Saves the cell codes of the two-by-two block under the actor in its gravity word, a byte per cell, and blocks the four cells. */
 /* func_801F5D98 */
-MATCH void Area_BlackShipBlockCells(void) {
+MATCH static void Area_BlackShipBlockCells(void) {
     s32 column;
     s32 row;
     s32 cell;
@@ -1208,7 +1222,7 @@ MATCH void Area_BlackShipBlockCells(void) {
 
 /* Clears the height and stamps the cell codes of the two-by-two block of cells under the actor, one code byte of its gravity word per cell. */
 /* func_801F5F28 */
-MATCH void Area_BlackShipFreeCells(void) {
+MATCH static void Area_BlackShipFreeCells(void) {
     s32 x;
     s32 y;
     u8  i;
@@ -1224,7 +1238,7 @@ MATCH void Area_BlackShipFreeCells(void) {
 }
 
 /* Actor_IsInRange without the height test, on the party row's record and the task's reach. */
-MATCH s32 func_801F603C(s32 x, s32 y) {
+MATCH static s32 func_801F603C(s32 x, s32 y) {
     u8  timer;
     s32 step_x;
     s32 step_y;
@@ -1247,7 +1261,7 @@ MATCH s32 func_801F603C(s32 x, s32 y) {
 }
 
 /* func_801F60E0 */
-MATCH bool Area_BlackShipTestPartyInZone(void) {
+MATCH static bool Area_BlackShipTestPartyInZone(void) {
     u8 i;
 
     for (i = 0; i < g_Game.party_size; i++) {
@@ -1258,7 +1272,7 @@ MATCH bool Area_BlackShipTestPartyInZone(void) {
     return 0;
 }
 
-MATCH void func_801F6168(s32 value) {
+MATCH static void func_801F6168(s32 value) {
     u16 seed;
 
     seed = value;
@@ -1271,7 +1285,7 @@ MATCH void func_801F6168(s32 value) {
 }
 
 /* func_801F61A8 */
-MATCH void Area_BlackShipOpenMessage(s32 message) {
+MATCH static void Area_BlackShipOpenMessage(s32 message) {
     UI_MessageStartArea(message & BYTE_MASK);
     g_UIPanelCurrent = g_UIPanelTasks;
     UI_PanelClear();

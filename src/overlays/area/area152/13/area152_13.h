@@ -38,12 +38,6 @@ extern WorldMapMessageRow D_801F4CF8[WORLD_MAP_MESSAGE_ROWS];
 extern WorldMapMarker D_801F4DEC[6];
 #define AREA_HUD_MASK_TABLE D_801F4DEC
 
-/* func_801F338C */
-void Area_RunStep(void);
-
-/* func_801F3550 */
-void Area_RunSubStep(void);
-
 #include "overlays/area/shared/world_cloud.h"
 
 #endif

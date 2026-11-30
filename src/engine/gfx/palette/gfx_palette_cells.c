@@ -142,7 +142,7 @@ MATCH void GFX_PaletteUploadRows(void) {
     }
     color_index = 1u;
     if (color_index < (s_PaletteFadeColorCounts[table_index] << 4)) {
-        colors    = g_GraphicsPaletteDst + (start & BYTE_MASK) * 256u;
+        colors    = g_GraphicsPaletteDest + (start & BYTE_MASK) * 256u;
         cell_base = product & BYTE_MASK;
         loop_work = work;
         do {
@@ -197,7 +197,7 @@ MATCH void GFX_PaletteStepAnimation(u8 palette_slot) {
         entry               = slot->current_entry;
         next                = entry + 1;
         slot->current_entry = next;
-        if (entry[1].dst_column == GAME_NONE) {
+        if (entry[1].dest_column == GAME_NONE) {
             slot->current_entry = next - entry[1].src_column;
         }
         slot->unk_01 = slot->current_entry->frames;
@@ -222,7 +222,7 @@ MATCH void GFX_PaletteCopyAnimationColors(GraphicsPaletteAnimation* slot) {
     u32 remainder;
     u32 flags;
     u32 product;
-    u32 dst;
+    u32 dest;
     u32 start;
     u32 src;
     u32 i;
@@ -238,7 +238,7 @@ MATCH void GFX_PaletteCopyAnimationColors(GraphicsPaletteAnimation* slot) {
     stride    = s_PaletteSlotStrides[index];
     product   = stride * remainder;
     entry     = slot_copy->current_entry;
-    dst       = entry->dst_column + product;
+    dest      = entry->dest_column + product;
     src       = entry->src_column + product;
     if ((flags & 0x4u) != 0u) {
         start = quotient + 0x10u;
@@ -247,9 +247,9 @@ MATCH void GFX_PaletteCopyAnimationColors(GraphicsPaletteAnimation* slot) {
     }
     i = 0u;
     if (entry->count != 0u) {
-        base = g_GraphicsPaletteDst + ((start & BYTE_MASK) << 8);
+        base = g_GraphicsPaletteDest + ((start & BYTE_MASK) << 8);
         do {
-            base[(dst & BYTE_MASK) + (i & BYTE_MASK)] = base[(src & BYTE_MASK) + (i & BYTE_MASK)];
+            base[(dest & BYTE_MASK) + (i & BYTE_MASK)] = base[(src & BYTE_MASK) + (i & BYTE_MASK)];
             i++;
         } while ((i & BYTE_MASK) < slot_copy->current_entry->count);
     }

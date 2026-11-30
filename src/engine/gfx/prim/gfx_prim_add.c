@@ -9,16 +9,16 @@ MATCH void GFX_ClearRect(s16 x, s16 y, s16 width, s16 height) {
     ClearImage(&rect, 0, 0, 0);
 }
 
-/* Appends the current primitive to one OT head and advances the shared primitive cursor when the requested byte count still fits in the active buffer. */
-MATCH void GFX_AddPrim(u32 ot_index, u32 primitive_size) {
-    u8* primitive;
+/* Appends the current prim to one OT head and advances the shared prim cursor when the requested byte count still fits in the active buffer. */
+MATCH void GFX_AddPrim(u32 ot_index, u32 prim_size) {
+    u8* prim;
     u8  size;
 
-    primitive = g_GfxPrimCursor;
-    size      = primitive_size;
-    if ((u8*)(g_GfxBufferIndex * 0x9000 + PRIM_ARENA_BASE) > (primitive + size)) {
+    prim = g_GfxPrimCursor;
+    size = prim_size;
+    if ((u8*)(g_GfxBufferIndex * 0x9000 + PRIM_ARENA_BASE) > (prim + size)) {
         ot_index &= BYTE_MASK;
-        CatPrim(g_GfxOtHeads[ot_index], primitive);
+        CatPrim(g_GfxOtHeads[ot_index], prim);
         g_GfxOtHeads[ot_index] = GFX_CURSOR(u32);
         g_GfxPrimCursor += size;
     }

@@ -6,7 +6,7 @@ MATCH void GFX_DrawColorFan(s32* pos, s16 origin, s32 flags) {
     DVECTOR  size;
     DVECTOR  scale;
     MATRIX   camera;
-    POLY_G3* primitive;
+    POLY_G3* prim;
     s32      angle;
     s32      i;
 
@@ -21,16 +21,16 @@ MATCH void GFX_DrawColorFan(s32* pos, s16 origin, s32 flags) {
     angle    = 0;
     i        = 0;
     do {
-        primitive = GFX_BeginPolyG3(1);
-        setXY2(primitive, screen.vx, screen.vy, point.vx, point.vy);
+        prim = GFX_BeginPolyG3(1);
+        setXY2(prim, screen.vx, screen.vy, point.vx, point.vy);
         angle += 128;
-        point.vx      = screen.vx + FIXED_MUL((s16)scale.vx, rcos((u16)angle));
-        point.vy      = screen.vy + FIXED_MUL((s16)scale.vx, rsin((u16)angle));
-        primitive->x2 = point.vx;
-        primitive->y2 = point.vy;
-        setRGB0(primitive, (flags & 4) << 5, (flags & 2) << 6, (flags & 1) << 7);
-        setRGB1(primitive, 0, 0, 0);
-        setRGB2(primitive, 0, 0, 0);
+        point.vx = screen.vx + FIXED_MUL((s16)scale.vx, rcos((u16)angle));
+        point.vy = screen.vy + FIXED_MUL((s16)scale.vx, rsin((u16)angle));
+        prim->x2 = point.vx;
+        prim->y2 = point.vy;
+        setRGB0(prim, (flags & 4) << 5, (flags & 2) << 6, (flags & 1) << 7);
+        setRGB1(prim, 0, 0, 0);
+        setRGB2(prim, 0, 0, 0);
         GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_G3));
         i += 1;
     } while ((i & BYTE_MASK) < 32U);

@@ -20,7 +20,7 @@ MATCH static void BMagic_HowlingStart(void) {
     if (g_Battle.encounter == 0x37) {
         func_800A9610(g_Battle.target_selector, 0x10);
         SELF(PartyMember)->header.mode = 3;
-        SELF(PartyMember)->unk_09      = 0x1E;
+        SELF(PartyMember)->arg.count   = 0x1E;
         return;
     }
     SELF(PartyMember)->param.tick = 0;
@@ -132,7 +132,7 @@ MATCH static void BMagic_HowlingChildOut(void) {
     SELF(PartyMember)->scale.x += SELF(PartyMember)->work[0];
     SELF(PartyMember)->scale.y += SELF(PartyMember)->work[1];
     if (SELF(PartyMember)->work[0] == 0) {
-        SELF(PartyMember)->unk_09 = 0x10;
+        SELF(PartyMember)->arg.count = 0x10;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -142,8 +142,8 @@ MATCH static void BMagic_HowlingChildHold(void) {
     u8 timer;
 
     Script_AnimStepLoop();
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
         SELF(PartyMember)->work[3] = 0x60;
         SELF(PartyMember)->work[4] = -0x80;

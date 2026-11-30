@@ -14,7 +14,7 @@ MATCH static void BMagic_CombustionSparkPlace(void) {
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + (rsin(*angle) * SELF(PartyMember)->work[0]);
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + (rcos(*angle) * SELF(PartyMember)->work[0]);
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
-    SELF(PartyMember)->unk_09      = 8;
+    SELF(PartyMember)->arg.count   = 8;
     SELF(PartyMember)->timer       = 16;
     SELF(PartyMember)->header.step += 1;
 }
@@ -34,7 +34,7 @@ MATCH static void func_801EFF24(void) {
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + velocity;
     velocity                       = rcos(*angle_cell) * SELF(PartyMember)->work[0];
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + velocity;
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -53,7 +53,7 @@ MATCH void func_801F0018(void) {
     count                          = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer       = count;
     if (count == 0) {
-        g_BattleEffectBattler->unk_04 -= 1;
+        g_BattleEffectBattler->pick.work -= 1;
         Actor_Clear();
     }
 }

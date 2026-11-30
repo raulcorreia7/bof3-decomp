@@ -1,8 +1,10 @@
 /* area013: one source file; the bytes show no boundary inside this image. */
 #include "area013_13.h"
 
+static u8 D_801F2E3C[5388];
+
 /* func_801F2C04 */
-MATCH s32 Area_AnswerPickMessageScript(void) {
+MATCH static s32 Area_AnswerPickMessageScript(void) {
     s8 state;
 
     state              = g_UIMessageChoice;
@@ -20,7 +22,7 @@ MATCH s32 Area_AnswerPickMessageScript(void) {
 }
 
 /* func_801F2C54 */
-MATCH void Area_ClearCellCodes(void) {
+MATCH static void Area_ClearCellCodes(void) {
     Area_CellSetCode(57, 3, 0);
     Area_CellSetCode(58, 3, 0);
     Area_CellSetCode(57, 2, 0);
@@ -28,13 +30,13 @@ MATCH void Area_ClearCellCodes(void) {
 }
 
 /* func_801F2CAC */
-MATCH void Area_SkipScriptUnlessNina(void) {
+MATCH static void Area_SkipScriptUnlessNina(void) {
     if (g_Game.current->chr.character_id != CHAR_ID_NINA_ADULT) {
         g_ScriptState->cursor = (g_ScriptState->cursor + 0xC);
     }
 }
 
-MATCH void func_801F2CEC(void) {
+MATCH static void func_801F2CEC(void) {
     Actor* work = SELF(Actor);
     s32    diff = TO_COORD(28) + COORD_HALF - work->pos.x.fixed;
 
@@ -45,7 +47,7 @@ MATCH void func_801F2CEC(void) {
     }
 }
 
-MATCH void func_801F2D88(void) {
+MATCH static void func_801F2D88(void) {
     Actor* work = SELF(Actor);
 
     work->direction      = FACING_UP;
@@ -56,7 +58,7 @@ MATCH void func_801F2D88(void) {
 }
 
 /* func_801F2E18 */
-MATCH void Area_RotateActorDirection(void) {
+MATCH static void Area_RotateActorDirection(void) {
     Actor* actor;
 
     actor            = SELF(Actor);
@@ -64,7 +66,7 @@ MATCH void Area_RotateActorDirection(void) {
 }
 
 /* Payload data after the last function. */
-u8 D_801F2E3C[5388] = {
+static u8 D_801F2E3C[5388] = {
     0x1C, 0x02, 0x0F, 0x00, 0x80, 0x19, 0x00, 0x51, 0x00, 0x02, 0x01, 0x00, 0x39, 0x02, 0x0F, 0x00, 0x80, 0x36, 0x00, 0x51, 0x00, 0x02, 0x01, 0x00, 0x40, 0x1E, 0x0D, 0x00, 0x00, 0x08, 0x00, 0x56,
     0x00, 0x02, 0x01, 0x00, 0x07, 0x57, 0x0D, 0x00, 0x80, 0x40, 0x00, 0x1F, 0x00, 0x03, 0x05, 0x00, 0x01, 0x1F, 0x00, 0x00, 0x00, 0x26, 0x80, 0x18, 0x01, 0x02, 0x07, 0x00, 0x4D, 0x22, 0x10, 0x00,
     0x00, 0x33, 0x00, 0x1E, 0x01, 0x02, 0x04, 0x00, 0x4B, 0x20, 0x81, 0x01, 0x28, 0x80, 0x01, 0x00, 0xF4, 0x00, 0xF6, 0x01, 0xF1, 0x02, 0x3A, 0x10, 0x00, 0x8C, 0x00, 0x03, 0x03, 0x00, 0x1D, 0x00,

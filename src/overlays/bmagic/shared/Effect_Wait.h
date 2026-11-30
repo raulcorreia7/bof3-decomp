@@ -6,8 +6,8 @@ MATCH static void Effect_Wait(void) {
     work = SELF(PartyMember);
     work->param.tick++;
     work = SELF(PartyMember);
-    work->unk_09--;
-    if (work->unk_09 == 0) {
+    work->arg.count--;
+    if (work->arg.count == 0) {
         work = SELF(PartyMember);
         work->header.step++;
     }

@@ -22,7 +22,7 @@ MATCH static void func_801EEC78(void) {
 }
 
 MATCH void func_801EEDE4(void) {
-    if (D_801EC2E0->target.party->unk_09 >= 0x28) {
+    if (D_801EC2E0->target.party->arg.count >= 0x28) {
         SELF(PartyMember)->header.mode++;
     }
 }
@@ -43,11 +43,11 @@ MATCH void func_801EEEBC(void) {
     work->work[2] += 0x100;
     work->work[3] += 4;
     work->work[0] += work->work[4];
-    work->unk_09++;
+    work->arg.count++;
     work->work[1] += work->work[5];
     draw = SELF(PartyMember);
     func_801EF1FC(draw->work[0] >> 16, draw->work[1] >> 16, (draw->work[3] << 15) >> 16, draw->work[2], draw->unk_60, draw->unk_58);
-    if (SELF(PartyMember)->unk_09 >= 0xB) {
+    if (SELF(PartyMember)->arg.count >= 0xB) {
         SELF(PartyMember)->header.mode++;
     }
 }
@@ -58,12 +58,12 @@ MATCH void func_801EEF84(void) {
 
     work = SELF(PartyMember);
     work->unk_60 += 4;
-    work->unk_09++;
+    work->arg.count++;
     work->unk_58 -= 8;
     work->work[2] += 0x20;
     draw = SELF(PartyMember);
     func_801EF1FC(draw->work[0] >> 16, draw->work[1] >> 16, (draw->work[3] << 15) >> 16, draw->work[2], draw->unk_60, draw->unk_58);
-    if (SELF(PartyMember)->unk_09 >= 0x29) {
+    if (SELF(PartyMember)->arg.count >= 0x29) {
         Effect_Reset();
     }
 }

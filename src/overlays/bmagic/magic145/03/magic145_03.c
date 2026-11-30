@@ -7,7 +7,7 @@ MATCH static void func_801EEC70(void) {
     u8           i;
     u8           slot;
     PartyMember* work;
-    u16*         dst;
+    u16*         dest;
     u16*         src;
 
     SELF(PartyMember)->param.tick = 0;
@@ -22,11 +22,11 @@ MATCH static void func_801EEC70(void) {
         SELF(PartyMember)->param.tick += 1;
     }
     /* Copies colours 1 to 15 of CLUT 1 of arena palette row 26 into the work copy with STP set, then clears colour 0. */
-    i   = 1;
-    dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
-    src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    i    = 1;
+    dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    src  = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
     for (; i < 16; i++) {
-        dst[i + 32] = src[i + 32] | PSX_COLOR_STP_BIT;
+        dest[i + 32] = src[i + 32] | PSX_COLOR_STP_BIT;
     }
     *MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW) + AREA_PALETTE_UNIT) = 0;
     g_GfxPalettePending                                                                   = 1;
@@ -54,8 +54,8 @@ MATCH static void func_801EEEE8(void) {
     PartyMember* work;
     u8           count;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         actor                     = g_Battle.selected_actor;
         SELF(PartyMember)->facing = actor->facing;
@@ -67,8 +67,8 @@ MATCH static void func_801EEEE8(void) {
         SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed + SELF(PartyMember)->work[1];
         SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed + D_801EF424[SELF(PartyMember)->param.tick].z;
         Battle_ProjectRange();
-        SELF(PartyMember)->unk_09 = 0;
-        SELF(PartyMember)->timer  = 0;
+        SELF(PartyMember)->arg.count = 0;
+        SELF(PartyMember)->timer     = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }

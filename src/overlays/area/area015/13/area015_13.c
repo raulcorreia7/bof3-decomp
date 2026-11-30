@@ -2,7 +2,7 @@
 #include "area015_13.h"
 
 /* func_801F2C04 */
-MATCH void Area_SetEncounterRatesByFlag(void) {
+MATCH static void Area_SetEncounterRatesByFlag(void) {
     if (D_80146871 & 0x1) {
         g_EncounterZones[g_GameAreaId][1].rate = 2;
         g_EncounterZones[g_GameAreaId][2].rate = 2;
@@ -13,12 +13,12 @@ MATCH void Area_SetEncounterRatesByFlag(void) {
 }
 
 /* func_801F2CB8 */
-MATCH void UI_MessageAnswerSelectValue(void) {
+MATCH static void UI_MessageAnswerSelectValue(void) {
     WorldMap_SelectAnswerValue(0xFFFFu, 100, 101);
 }
 
 /* func_801F2CF8 */
-MATCH void Area_EnableAllDrawFlags(void) {
+MATCH static void Area_EnableAllDrawFlags(void) {
     g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
 }
 
@@ -27,14 +27,14 @@ MATCH void Area_EnableAllDrawFlags(void) {
 #include "overlays/area/shared/Area_ResetCameraOffsetY.h"
 
 /* func_801F2D78 */
-MATCH void Area_RunSubStep(void) {
+MATCH static void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
 }
 
 #include "common/util.h"
 #include "menu/gameui.h"
 
-MATCH void func_801F2DBC(void) {
+MATCH static void func_801F2DBC(void) {
     s32 index;
 
     index               = (g_FrameCount & 0x2) >> 1;
@@ -46,7 +46,7 @@ MATCH void func_801F2DBC(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH void func_801F2E60(void) {
+MATCH static void func_801F2E60(void) {
     if (SELF(Actor)->unk_0A-- == 0) {
         SELF(Actor)->work[1] = 0;
     }
@@ -59,14 +59,14 @@ MATCH void func_801F2E60(void) {
 }
 
 /* func_801F2EE8 */
-MATCH void Area_RunSubStep_801F2EE8(void) {
+MATCH static void Area_RunSubStep_801F2EE8(void) {
     SYS_DISPATCH_BYTE(D_801F40FC, SELF(Actor)->work[1]);
 }
 
 #include "common/util.h"
 #include "menu/gameui.h"
 
-MATCH void func_801F2F2C(void) {
+MATCH static void func_801F2F2C(void) {
     s32 index;
 
     index               = (g_FrameCount & 0x2) >> 1;

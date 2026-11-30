@@ -66,7 +66,7 @@ MATCH static void Boss_StartDeath(void) {
     SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
     SELF(PartyMember)->header.mode = 3;
     SELF(PartyMember)->header.step = 0;
-    SELF(PartyMember)->unk_03      = 0;
+    SELF(PartyMember)->sub.step    = 0;
     if (g_Battle.encounter == 0x19) {
         g_UIPanelMode = 2;
         UI_MessageStartArea(MSG_BOSS025_032);
@@ -151,7 +151,7 @@ MATCH static void Boss_StartDeathEnemy2(void) {
     SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
     SELF(PartyMember)->header.mode = 3;
     SELF(PartyMember)->header.step = 0;
-    SELF(PartyMember)->unk_03      = 0;
+    SELF(PartyMember)->sub.step    = 0;
 }
 
 /* func_800C1D2C */
@@ -213,8 +213,8 @@ MATCH static void func_800C1F0C(void) {
     u8 count;
 
     func_801E30F8();
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         Battle_PlayEnemySE(*g_BattleCurrentEnemy->unk_E8);
         SELF(PartyMember)->header.step += 1;
@@ -248,7 +248,7 @@ MATCH static void Boss_StartDeathEnemy3(void) {
     SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
     SELF(PartyMember)->header.mode = 3;
     SELF(PartyMember)->header.step = 0;
-    SELF(PartyMember)->unk_03      = 0;
+    SELF(PartyMember)->sub.step    = 0;
 }
 
 /* func_800C20F0 */

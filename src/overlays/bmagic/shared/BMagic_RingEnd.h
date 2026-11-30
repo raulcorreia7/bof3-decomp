@@ -2,8 +2,8 @@
 /* func_801EEEA8 (magic055), func_801EEEA8 (magic091) */
 MATCH static void BMagic_RingEnd(void) {
     if (SELF(PartyMember)->param.tick < 4u) {
-        if (SELF(PartyMember)->unk_09 != 0) {
-            SELF(PartyMember)->unk_09--;
+        if (SELF(PartyMember)->arg.count != 0) {
+            SELF(PartyMember)->arg.count--;
         }
     }
     if (SELF(PartyMember)->param.tick < 3u) {

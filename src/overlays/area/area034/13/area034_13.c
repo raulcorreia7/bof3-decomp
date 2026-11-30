@@ -29,13 +29,13 @@ resume:
 }
 
 /* func_801F2CDC */
-MATCH void Area_SkipScriptUnlessRyu(void) {
+MATCH static void Area_SkipScriptUnlessRyu(void) {
     if (g_Game.current->chr.character_id != CHAR_ID_RYU_ADULT) {
         g_ScriptState->cursor = (g_ScriptState->cursor + 0x15);
     }
 }
 
-MATCH void func_801F2D1C(void) {
+MATCH static void func_801F2D1C(void) {
     SpawnedActor* slot;
     u8            index;
 
@@ -53,7 +53,7 @@ MATCH void func_801F2D1C(void) {
 }
 
 /* func_801F2DC4 */
-MATCH s32 Area_PressSwitch(void) {
+MATCH static s32 Area_PressSwitch(void) {
     s32 bit;
 
     SYS_SetFlag(g_SceneEventFlags, 109);
