@@ -60,9 +60,9 @@ segments:
     subsegments:
       - [0x300, .data, menu_save_load_data_2]
       - [0x32C, c, menu_start_steps]
-      - [0x207C, c, func_801D2C7C]
+      - [0x207C, c, menu_start_party_cards]
       - [0x2174, c, menu_start_items]
-      - [0x6640, c, func_801D7240]
+      - [0x6640, c, menu_start_cursor_reset]
       - [0x66B0, c, menu_start_skills]
       - [0x8B0C, c, menu_start_party]
       - [0xAB64, c, menu_windows]
