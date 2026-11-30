@@ -24,7 +24,7 @@ MATCH static void BMagic_NotingInit(void) {
         i = 0;
         WorldPos_Copy(&SELF(PartyMember)->pos, &g_Battle.selected_actor->pos);
         dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
-        src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+        src  = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
         for (; i < 16; i++) {
             dest[i] = src[i] | PSX_COLOR_STP_BIT;
         }

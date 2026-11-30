@@ -31,18 +31,18 @@ MATCH static void func_801EEC5C(void) {
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].arg.unk_09   = 4;
     /* Copies the first three colour rows of arena palette 26 into the work copy, STP set on rows 0 and 2. */
-    dest                                = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    dest                               = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
     src                                = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
     for (i = 1; i < 16; i++) {
         dest[i] = src[i] | PSX_COLOR_STP_BIT;
     }
     dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
-    src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    src  = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
     for (i = 1; i < 16; i++) {
         dest[i + 16] = src[i + 16];
     }
     dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
-    src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    src  = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
     for (i = 1; i < 16; i++) {
         dest[i + 32] = src[i + 32] | PSX_COLOR_STP_BIT;
     }

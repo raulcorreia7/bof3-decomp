@@ -77,9 +77,9 @@ NON_MATCHING void BMagic_TornadoStart(void) {
         SELF(PartyMember)->param.tick++;
     }
 
-    i           = 0;
+    i            = 0;
     palette_dest = GAME_PALETTE_MIRROR_U16 + 0xB00;
-    palette_src = (u16*)GAME_PALETTE_STAGE + 0xB00;
+    palette_src  = (u16*)GAME_PALETTE_STAGE + 0xB00;
     for (; i < 16; i++) {
         *palette_dest++ = *palette_src++ | 0x8000;
     }

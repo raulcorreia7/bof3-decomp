@@ -54,7 +54,7 @@ MATCH void Fishing_ShowLocation(void) {
                 }
                 count = 1;
                 slot  = 0;
-                dest   = (u8*)g_TextVariables;
+                dest  = (u8*)g_TextVariables;
                 from  = D_801F50E5 + index * 5;
             next:
                 id = *from;

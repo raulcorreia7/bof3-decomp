@@ -98,7 +98,7 @@ MATCH void func_801999F8(MenuPanelTask* task) {
     value = UI_ScrollList(&task->v.items.first, &row, &count, (u8*)&task->u.list.scroll) & BYTE_MASK;
     y     = task->pos.vy + (s8)row;
     src   = g_ItemCategoryIds[task->v.items.group] + value;
-    dest   = g_ItemCategoryCounts[task->v.items.group] + value;
+    dest  = g_ItemCategoryCounts[task->v.items.group] + value;
     for (i = 0; i < count + 9; i++) {
         byte = *src;
         if (byte != 0) {

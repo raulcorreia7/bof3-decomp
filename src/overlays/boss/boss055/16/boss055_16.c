@@ -287,7 +287,7 @@ MATCH static void Boss_SpawnEnemyEffect(u8 mode, u8 index) {
     FAKE_REG(Cpy16*, end, "t1");
 
     effect_slot = Battle_AllocEffect(3, 5);
-    dest         = (Cpy16*)&g_BattleEffects[effect_slot & BYTE_MASK];
+    dest        = (Cpy16*)&g_BattleEffects[effect_slot & BYTE_MASK];
     src         = (Cpy16*)g_BattleEnemyBattlers;
     end         = src + 7;
     do {

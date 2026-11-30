@@ -52,9 +52,9 @@ MATCH static void func_801EED18(void) {
             }
         }
     }
-    i   = 1;
+    i    = 1;
     dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
-    src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    src  = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
     for (; i < 16; i++) {
         dest[i + 32] = src[i + 32] | PSX_COLOR_STP_BIT;
     }

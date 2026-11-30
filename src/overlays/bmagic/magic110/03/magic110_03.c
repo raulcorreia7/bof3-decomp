@@ -32,12 +32,12 @@ MATCH static void BMagic_RagnarokStart(void) {
     SELF(PartyMember)->param.tick += 1;
     /* Copies arena palette rows 26 and 2 into the work copy with STP set, then restores the color 0 of each. */
     dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
-    src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    src  = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
     for (i = 0; i < AREA_PALETTE_COLORS; i++) {
         dest[i] = src[i] | PSX_COLOR_STP_BIT;
     }
     dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
-    src = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+    src  = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
     for (i = 0; i < 16; i++) {
         dest[i] = src[i] | PSX_COLOR_STP_BIT;
     }

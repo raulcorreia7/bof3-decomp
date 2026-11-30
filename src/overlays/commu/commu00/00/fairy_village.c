@@ -648,12 +648,12 @@ MATCH static void Fairy_JoinVillage(void) {
     one       = 1;
     count_ptr = &g_BattleCount;
     /* The job names sit at save offset 0xF10; a g_SaveData member changes the code size. */
-    dest       = (u8*)count_ptr + 0x7BC;
+    dest      = (u8*)count_ptr + 0x7BC;
     src       = g_Fairies[0];
     for (;;) {
         if (g_FairyJobs[index].active == 0) {
-            dest_offset                         = index * 5;
-            dest                                = (u8*)(dest_offset + (u32)dest);
+            dest_offset                        = index * 5;
+            dest                               = (u8*)(dest_offset + (u32)dest);
             src_offset                         = index * 9;
             copy_src                           = (u8*)(src_offset + (u32)src);
             g_FairyJobs[index].active          = one;

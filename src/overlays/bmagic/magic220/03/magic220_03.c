@@ -23,9 +23,9 @@ MATCH static void func_801EED18(void) {
     g_BattleEffects[slot].header.mode  = 0;
     SELF(PartyMember)->param.tick += 1;
     BMAGIC_BRIGHTEN_PALETTE_ROW(dest, src, i);
-    i   = 0;
+    i    = 0;
     dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
-    src = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+    src  = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
     for (; i < 16; i++) {
         *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }

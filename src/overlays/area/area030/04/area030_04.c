@@ -117,7 +117,7 @@ MATCH void func_801D0F5C(void) {
     i        = 1;
     selected = &g_Game.members[0].unk_27;
     palette  = AREA_PALETTE_WORK;
-    dest      = MEM_PTR(u8, 0x80039602u);
+    dest     = MEM_PTR(u8, 0x80039602u);
     do {
         entry  = *selected;
         offset = i * 2;
@@ -217,7 +217,7 @@ MATCH void func_801D130C(void) {
     i        = 1;
     selected = &g_Game.members[0].unk_27;
     palette  = AREA_PALETTE_WORK;
-    dest      = MEM_PTR(u16, 0x80039602u);
+    dest     = MEM_PTR(u16, 0x80039602u);
     do {
         entry  = *selected;
         offset = i * 2;

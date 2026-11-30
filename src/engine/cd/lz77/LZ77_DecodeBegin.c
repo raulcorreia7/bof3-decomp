@@ -7,7 +7,7 @@ HAND_ASM void LZ77_DecodeBegin(u8* dest) {
     EMIDecodeContext* ctx;
 
     ctx             = D_800327A0;
-    ctx->dest        = dest;
+    ctx->dest       = dest;
     ctx->src        = (u8*)(SCRATCH_PAD + 6);
     ctx->limit      = (u8*)(SCRATCH_PAD + SCRATCH_PAD_SIZE);
     ctx->copy_entry = (u8*)COPY_KERNEL_ENTRY;

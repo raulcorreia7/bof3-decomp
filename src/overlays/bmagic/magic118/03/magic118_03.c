@@ -39,9 +39,9 @@ MATCH static void BMagic_SpawnBurnFlames(void) {
         g_BattleEffects[slot].target.party = work;
         SELF(PartyMember)->param.tick++;
     }
-    i   = 1;
+    i    = 1;
     dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
-    src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    src  = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
     for (; i < 16; i++) {
         dest[i]      = src[i] | PSX_COLOR_STP_BIT;
         dest[i + 16] = src[i + 16] | PSX_COLOR_STP_BIT;
@@ -89,14 +89,14 @@ MATCH static void BMagic_BurnFlameStart(void) {
 
     if (--SELF(PartyMember)->unk_09 == 0) {
         src                           = BATTLE_ACTIVE_WORK;
-        dest                           = SELF(PartyMember);
-        dest->pos.x.fixed              = src->pos.x.fixed;
-        dest->pos.y.fixed              = src->pos.y.fixed;
+        dest                          = SELF(PartyMember);
+        dest->pos.x.fixed             = src->pos.x.fixed;
+        dest->pos.y.fixed             = src->pos.y.fixed;
         z                             = src->pos.z.fixed;
-        dest->work[5]                  = 8;
-        dest->timer                    = 2;
-        dest->pos.z.fixed              = z;
-        dest->work[2]                  = 0;
+        dest->work[5]                 = 8;
+        dest->timer                   = 2;
+        dest->pos.z.fixed             = z;
+        dest->work[2]                 = 0;
         SELF(PartyMember)->param.tick = 0x10;
         SELF(PartyMember)->unk_09     = 0x20;
         SELF(PartyMember)->header.mode++;

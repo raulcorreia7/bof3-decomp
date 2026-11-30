@@ -35,9 +35,9 @@ MATCH static void BMagic_WarShoutStart(void) {
         dest[i]      = src[i];
         dest[i + 16] = src[i + 16];
     }
-    i       = 0;
+    i        = 0;
     row_dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
-    row_src = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+    row_src  = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
     for (; i < 16; i++) {
         row_dest[i] = row_src[i] | PSX_COLOR_STP_BIT;
     }

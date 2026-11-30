@@ -301,7 +301,7 @@ MATCH void SYS_ShowException(void) {
 
     exception_frame = **(u32***)0x108;
     src             = (Cpy16*)exception_frame;
-    dest             = (Cpy16*)saved_context;
+    dest            = (Cpy16*)saved_context;
     end             = (Cpy16*)(exception_frame + 48);
     do {
         *dest++ = *src++;

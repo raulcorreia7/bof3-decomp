@@ -13,7 +13,7 @@ MATCH void func_80164EF8(s32 index, u8* patch, u8* flags, u16* values) {
     s32* end;
     u8   i;
 
-    dest    = (s32*)&copy;
+    dest   = (s32*)&copy;
     record = (s32*)(&g_Characters[index & BYTE_MASK]);
     src    = record;
     end    = record + 0x28;
@@ -30,7 +30,7 @@ MATCH void func_80164EF8(s32 index, u8* patch, u8* flags, u16* values) {
         src += 4;
         dest += 4;
     } while (src != end);
-    *dest                      = *src;
+    *dest                     = *src;
     copy.equip.weapon         = patch[0];
     copy.equip.shield         = patch[1];
     copy.equip.helmet         = patch[2];

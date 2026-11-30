@@ -31,8 +31,8 @@ MATCH static void func_801EEC5C(void) {
         g_BattleEffects[slot].target.party = work;
         SELF(PartyMember)->param.tick += 1;
     }
-    i   = 1;
-    src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    i    = 1;
+    src  = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
     dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
     for (; i < 16; i++) {
         dest[i + AREA_PALETTE_UNIT / sizeof(u16)] = src[i + AREA_PALETTE_UNIT / sizeof(u16)] | PSX_COLOR_STP_BIT;

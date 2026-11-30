@@ -24,7 +24,7 @@ HAND_ASM s32 LZ77_DecodeStep(void) {
     u32               len;
 
     ctx   = D_800327A0;
-    dest   = ctx->dest;
+    dest  = ctx->dest;
     src   = ctx->src;
     limit = ctx->limit;
 
@@ -36,8 +36,8 @@ HAND_ASM s32 LZ77_DecodeStep(void) {
         case LZ77_DECODER_LITERAL_TAIL:
             /* Retail copies the remainder from the refilled window without re-checking the limit. */
             /* The remainder of a literal run: the original copies it straight from the refilled window without re-checking the limit. */
-            src = (u8*)SCRATCH_PAD;
-            len = ctx->pending;
+            src  = (u8*)SCRATCH_PAD;
+            len  = ctx->pending;
             dest = func_801642F4(dest, src, len);
             src += len;
             ctx->state = LZ77_DECODER_MAIN;
@@ -64,7 +64,7 @@ main_loop:
         len = 0x20 - (ctrl & LZ77_CONTROL_LITERAL_LENGTH_MASK);
         if (len == 16) {
             if (src == limit) {
-                ctx->dest   = dest;
+                ctx->dest  = dest;
                 ctx->state = LZ77_DECODER_LITERAL_LENGTH;
                 return 0;
             }
@@ -75,7 +75,7 @@ main_loop:
 
     if (src == limit) {
         ctx->pending = ctrl;
-        ctx->dest     = dest;
+        ctx->dest    = dest;
         ctx->state   = LZ77_DECODER_MATCH_OFFSET;
         return 0;
     }
@@ -86,7 +86,7 @@ match_offset:
     if (len == 15) {
         if (src == limit) {
             ctx->src   = match;
-            ctx->dest   = dest;
+            ctx->dest  = dest;
             ctx->state = LZ77_DECODER_MATCH_LENGTH;
             return 0;
         }
@@ -104,7 +104,7 @@ literal_run:
         if (src != limit) {
             dest = func_801642F4(dest, src, len);
         }
-        ctx->dest   = dest;
+        ctx->dest  = dest;
         ctx->state = LZ77_DECODER_LITERAL_TAIL;
         return 0;
     }
@@ -116,7 +116,7 @@ window_check:
     if (src != limit) {
         goto main_loop;
     }
-    ctx->dest   = dest;
+    ctx->dest  = dest;
     ctx->state = LZ77_DECODER_MAIN;
     ctx->src   = (u8*)SCRATCH_PAD;
     return 0;

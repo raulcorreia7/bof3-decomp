@@ -844,15 +844,15 @@ MATCH void Battle_RebuildPartyStats(void) {
             s32 offset;
 
             offset      = index * BATTLE_PARTY_STRIDE;
-            dest         = (u8*)g_Game.members[0].chr.name + offset;
+            dest        = (u8*)g_Game.members[0].chr.name + offset;
             field_index = D_80145FCC[offset];
             src         = (u8*)&g_Characters[field_index];
-            dest[0x0E]   = src[0x0E];
-            dest[0x0F]   = src[0x0F];
-            dest[0x10]   = src[0x10];
-            dest[0x11]   = src[0x11];
-            dest[0x12]   = src[0x12];
-            dest[0x13]   = src[0x13];
+            dest[0x0E]  = src[0x0E];
+            dest[0x0F]  = src[0x0F];
+            dest[0x10]  = src[0x10];
+            dest[0x11]  = src[0x11];
+            dest[0x12]  = src[0x12];
+            dest[0x13]  = src[0x13];
             memcpy(dest + 0x3C, src + 0x1C, 0x20);
             index++;
         } while (index < *count);
@@ -1374,7 +1374,7 @@ MATCH void Battle_PartyStartFormEffect(void) {
     volatile PartyMember* work;
 
     effect_slot = Battle_AllocEffect(0, 15);
-    dest         = (Cpy16*)&g_BattleEffects[effect_slot & BYTE_MASK];
+    dest        = (Cpy16*)&g_BattleEffects[effect_slot & BYTE_MASK];
     src         = (Cpy16*)&BATTLE_ACTIVE_PARTY;
     end         = src + 7;
     do {

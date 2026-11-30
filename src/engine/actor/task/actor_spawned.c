@@ -79,18 +79,18 @@ MATCH void Actor_PaletteFadesApply(void) {
     for (i = 0; i < PALETTE_FADE_COUNT; i++) {
         fade = &g_PaletteFades[i];
         if (fade->flags & PALETTE_FADE_ACTIVE) {
-            divisor  = s_PaletteFadeDivisors[fade->table_index];
-            src_bank = fade->saved_byte / divisor;
-            src_cell = fade->saved_byte % divisor;
+            divisor   = s_PaletteFadeDivisors[fade->table_index];
+            src_bank  = fade->saved_byte / divisor;
+            src_cell  = fade->saved_byte % divisor;
             dest_bank = fade->cell_index / divisor;
             dest_cell = fade->cell_index % divisor;
-            scale    = s_PaletteFadeScales[fade->table_index];
-            src_cell = scale * src_cell;
+            scale     = s_PaletteFadeScales[fade->table_index];
+            src_cell  = scale * src_cell;
             dest_cell = scale * dest_cell;
-            count    = s_PaletteFadeCounts[fade->table_index] << 4;
+            count     = s_PaletteFadeCounts[fade->table_index] << 4;
             for (j = 0; j < count; j++) {
                 src  = g_GraphicsPaletteDest + src_bank * 256;
-                dest  = MEM_PTR(u16, AREA_PALETTE_WORK) + dest_bank * 256;
+                dest = MEM_PTR(u16, AREA_PALETTE_WORK) + dest_bank * 256;
                 high = 1;
                 if (!(fade->flags & 2)) {
                     high = src[src_cell + j] >> 15;

@@ -118,7 +118,7 @@ MATCH void SAVE_BuildSlotImage(void) {
     summary->exp          = leader->exp;
     summary->event_flag   = SYS_TestFlag(g_SaveData.scene_event_flags, 0x92U);
     sum                   = 0;
-    dest                   = MEM_PTR(u8, SAVE_IMAGE_ADDR);
+    dest                  = MEM_PTR(u8, SAVE_IMAGE_ADDR);
     src                   = (u8*)&g_SaveData;
     D_80145025            = (u8)g_Game.flags;
     for (i = 0; i < SAVE_BLOCK_SIZE; i++) {

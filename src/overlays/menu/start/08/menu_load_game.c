@@ -286,7 +286,7 @@ MATCH static void SAVE_RunLoadVerify(void) {
             D_800C1A70 = 0;
             sum        = 0;
             src        = MEM_PTR(u8, SAVE_IMAGE_ADDR);
-            dest        = &D_801448D8;
+            dest       = &D_801448D8;
             for (i = 0; i < SAVE_CHECKSUM_LENGTH; i++) {
                 *dest = *src;
                 sum += *src++;
@@ -441,7 +441,7 @@ MATCH static void SAVE_RunLoadRestore(void) {
             u8* src;
             s8* dest;
 
-            src = (u8*)&g_SaveData;
+            src  = (u8*)&g_SaveData;
             dest = &g_ScenarioState;
             memcpy(dest, src, 0x10);
             g_SceneFlags = (u32*)g_SaveData.scene_flag_rows[*dest];

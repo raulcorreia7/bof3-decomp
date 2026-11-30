@@ -34,21 +34,21 @@ MATCH static void BMagic_FlameBreathStart(void) {
     g_BattleEffects[slot].arg.unk_09   = 4;
     g_BattleEffects[slot].target.party = owner;
     i                                  = 1;
-    dest                                = &g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[1];
+    dest                               = &g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[1];
     src                                = &g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[1];
     for (; i < 16; i++) {
         *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
-    i    = 1;
-    src2 = &g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[1];
+    i     = 1;
+    src2  = &g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[1];
     dest2 = &g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[1];
     for (; i < 16; i++) {
         dest2[16] = src2[16];
         dest2++;
         src2++;
     }
-    i    = 1;
-    src3 = &g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[1];
+    i     = 1;
+    src3  = &g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[1];
     dest3 = &g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[1];
     for (; i < 16; i++) {
         dest3[32] = src3[32] | PSX_COLOR_STP_BIT;

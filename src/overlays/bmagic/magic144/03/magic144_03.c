@@ -28,7 +28,7 @@ MATCH static void BMagic_WallOfFireInit(void) {
     actor                              = g_Battle.selected_actor;
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_WALL_OF_FIRE) & BYTE_MASK;
     i                                  = 1;
-    dest                                = BATTLE_EFFECT_PALETTE_COLORS;
+    dest                               = BATTLE_EFFECT_PALETTE_COLORS;
     src                                = BATTLE_PALETTE_SOURCE_COLORS;
     task                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = BMAGIC_WALL_OF_FIRE_EFFECT_TARGET;

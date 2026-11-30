@@ -29,7 +29,7 @@ MATCH void func_801F2C38(void) {
                 blank = 0x5C;
                 slot  = 0;
                 from  = 0;
-                dest   = (u8*)g_TextVariables;
+                dest  = (u8*)g_TextVariables;
                 while (slot < 0xA0) {
                     id = D_801F5419[from];
                     if ((id & BYTE_MASK) == GAME_NONE) {

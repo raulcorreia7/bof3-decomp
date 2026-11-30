@@ -28,9 +28,9 @@ MATCH static void BMagic_RingStart(void) {
         SELF(PartyMember)->param.tick += 1;
         delay += BMAGIC_RING_STAGGER;
     }
-    i   = 1;
+    i    = 1;
     dest = BATTLE_EFFECT_PALETTE_COLORS;
-    src = BATTLE_PALETTE_SOURCE_COLORS;
+    src  = BATTLE_PALETTE_SOURCE_COLORS;
     for (; i < 16; i++) {
         *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }

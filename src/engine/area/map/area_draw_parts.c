@@ -144,7 +144,7 @@ MATCH void func_801576FC(u8* record) {
         row    = word & 0xFF;
         switch (word >> 24) {
             case 0:
-                dest   = &AREA_MAP_TILES[*(AREA_MAP_GRID + column + row * AREA_MAP_BUNDLE->width)];
+                dest  = &AREA_MAP_TILES[*(AREA_MAP_GRID + column + row * AREA_MAP_BUNDLE->width)];
                 slot  = dest + ((word >> 16) & 0xF);
                 *slot = entry[cond + 1].word;
                 i++;
@@ -345,9 +345,9 @@ MATCH void Area_PaletteCycle(void) {
             do {
                 entry = *src++;
             } while ((s32)(entry >> 24) < select);
-            i   = 0;
+            i    = 0;
             dest = (u32*)((u8*)g_GraphicsPaletteDest + (((entry >> 4) & BYTE_MASK) << 9) + ((entry & 0xF) << 5));
-            src = (u32*)((u8*)g_GraphicsPaletteDest + (((entry >> 16) & BYTE_MASK) << 9) + ((entry >> 7) & 0x1E0));
+            src  = (u32*)((u8*)g_GraphicsPaletteDest + (((entry >> 16) & BYTE_MASK) << 9) + ((entry >> 7) & 0x1E0));
             do {
                 *dest++ = *src++;
                 i++;
@@ -407,7 +407,7 @@ MATCH void Area_PaletteApplyTint(s32 column_mask, s32 row_mask, s32 red, s32 gre
     u16  cell;
 
     plane = 3;
-    dest   = (u16*)(AREA_PALETTE_UPLOAD_ROW(3));
+    dest  = (u16*)(AREA_PALETTE_UPLOAD_ROW(3));
     src   = (u16*)AREA_PALETTE_ARENA_33E00;
     for (; plane < 15; plane++) {
         if (row_mask & 0x1) {
@@ -484,7 +484,7 @@ MATCH void Area_CellWriteRecord(u8* cell) {
     u32* src;
     u32* dest;
 
-    src = (u32*)(cell + 4);
+    src  = (u32*)(cell + 4);
     dest = &AREA_MAP_TILES[*(AREA_MAP_GRID + cell[1] + cell[0] * AREA_MAP_BUNDLE->width)];
     if (D_8014933C == 0) {
         src = (u32*)(cell + 8);
@@ -527,7 +527,7 @@ MATCH void Area_AnimateClut(u8* palette_list) {
             entry = *(u32*)ptr;
             if (id == (entry >> 24)) {
                 count = 0;
-                dest   = (s32*)((((entry >> 4) & BYTE_MASK) << 9) + (((entry & 0xF) << 5) + base));
+                dest  = (s32*)((((entry >> 4) & BYTE_MASK) << 9) + (((entry & 0xF) << 5) + base));
                 src   = (s32*)((((entry >> 16) & BYTE_MASK) << 9) + (((entry >> 7) & 0x1E0) + base));
                 do {
                     *dest = *src;

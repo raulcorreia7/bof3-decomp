@@ -101,18 +101,18 @@ MATCH void Party_FlashDamage(s32 color_index) {
     u32             addr_dest;
     u8              sel;
 
-    seed     = g_PartyDamageColors;
-    index    = 1;
-    work     = SELF(Actor);
+    seed      = g_PartyDamageColors;
+    index     = 1;
+    work      = SELF(Actor);
     /* CLUT block base as a literal keeps the lui+ori codegen. */
     base_dest = AREA_PALETTE_WORK;
     do {
         off = index << 1;
         sel = work->clut_select;
         index += 1;
-        page                            = (sel >> 3) << 9;
+        page                             = (sel >> 3) << 9;
         addr_dest                        = page + base_dest;
-        row                             = (sel & 0x7) << 6;
+        row                              = (sel & 0x7) << 6;
         *(u16*)(off + (row + addr_dest)) = seed.colors[color_index & BYTE_MASK];
     } while (index < 32);
     g_GfxPalettePending = 1;
@@ -137,17 +137,17 @@ MATCH void func_801C3154(void) {
     u8              sel;
 
     if ((g_Game.current->status.field.flags.unsigned_value & 0x8) != 0) {
-        index    = 1;
-        work     = SELF(Actor);
+        index     = 1;
+        work      = SELF(Actor);
         base_dest = AREA_PALETTE_WORK;
-        base_src = CLUT_BLOCK_SRC;
+        base_src  = CLUT_BLOCK_SRC;
         do {
             off = index << 1;
             sel = work->clut_select;
             index += 1;
-            page                            = (sel >> 3) << 9;
+            page                             = (sel >> 3) << 9;
             addr_dest                        = page + base_dest;
-            row                             = (sel & 0x7) << 6;
+            row                              = (sel & 0x7) << 6;
             *(u16*)(off + (row + addr_dest)) = *(const u16*)(off + (row + (page + base_src)));
         } while (index < 32);
         g_GfxPalettePending = 1;

@@ -19,7 +19,7 @@ MATCH static void FairyCasino_StartBgm(void) {
     s32 i;
     u8  space = STRING_SPACE;
 
-    i   = 9;
+    i    = 9;
     dest = &g_Commu02Scratch.bytes[9];
     while (i >= 0) {
         *dest-- = space;

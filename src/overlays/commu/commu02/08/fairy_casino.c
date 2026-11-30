@@ -1021,13 +1021,13 @@ MATCH static void FairyCasino_NumbersNextGuess(void) {
         g_Commu02Selection += 1;
         if ((s8)g_Commu02Selection < 8) {
             dest_base = &g_Commu02Scratch.bytes[3];
-            src_base = dest_base - 5;
-            i        = 0;
+            src_base  = dest_base - 5;
+            i         = 0;
             do {
-                offset   = (s8)g_Commu02Selection * 5;
+                offset    = (s8)g_Commu02Selection * 5;
                 dest_item = (u8*)(offset + (s32)dest_base + i);
-                src_item = (u8*)(offset + (s32)src_base + i);
-                value    = *src_item;
+                src_item  = (u8*)(offset + (s32)src_base + i);
+                value     = *src_item;
                 i++;
                 *dest_item = value;
             } while (i < 3);
@@ -1804,7 +1804,7 @@ MATCH static void Fairy_NameFairyEntrySlideIn(void) {
     Fairy_DrawNameGrid(g_NameEntryPage, 0x18, g_Commu02Tick * 30 + 0x67, g_NameEntryColumn, g_NameEntryRow);
     g_Commu02Tick -= 1;
     if (g_Commu02Tick == 0) {
-        tbl = D_801457E8;
+        tbl  = D_801457E8;
         dest = g_Commu02Scratch.bytes;
         for (i = 0; i < 5; i++, dest++) {
             letter = tbl[Fairy_FindActiveJob(g_Commu02Selection) & BYTE_MASK][i];
@@ -2132,7 +2132,7 @@ MATCH static void Fairy_NameMemberEntrySlideIn(void) {
     Fairy_DrawNameGrid(g_NameEntryPage, 0x18, g_Commu02Tick * 30 + 0x67, g_NameEntryColumn, g_NameEntryRow);
     if (g_Commu02Tick == 0) {
         chars = g_Characters;
-        dest   = g_Commu02Scratch.bytes;
+        dest  = g_Commu02Scratch.bytes;
         for (i = 0; i < 5; i++, dest++) {
             letter = chars[Party_GetJoinedCharacter(g_Commu02Selection) & BYTE_MASK].name[i];
             if (letter == 0) {
@@ -2454,7 +2454,7 @@ MATCH static void Fairy_GenerateName(void) {
 
     count = 0;
     i     = 5;
-    dest   = &g_Commu02Scratch.bytes[i];
+    dest  = &g_Commu02Scratch.bytes[i];
     do {
         *dest = 0;
         i -= 1;

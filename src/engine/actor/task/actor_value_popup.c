@@ -120,7 +120,7 @@ MATCH void Actor_ShatterStart(void) {
     s32 index;
     s32 limit;
 
-    dest   = MEM_PTR(u8, BATTLE_SCRIPT_TABLE);
+    dest  = MEM_PTR(u8, BATTLE_SCRIPT_TABLE);
     limit = *SELF(Actor)->range_54.table * 0x28;
     index = 0;
     if (limit > 0) {

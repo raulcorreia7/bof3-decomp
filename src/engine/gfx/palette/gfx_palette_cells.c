@@ -238,7 +238,7 @@ MATCH void GFX_PaletteCopyAnimationColors(GraphicsPaletteAnimation* slot) {
     stride    = s_PaletteSlotStrides[index];
     product   = stride * remainder;
     entry     = slot_copy->current_entry;
-    dest       = entry->dest_column + product;
+    dest      = entry->dest_column + product;
     src       = entry->src_column + product;
     if ((flags & 0x4u) != 0u) {
         start = quotient + 0x10u;

@@ -1510,7 +1510,7 @@ MATCH static void func_800A78B8(void) {
     u8  i;
     u8  value;
 
-    dest   = &g_Game.members[0].chr.name[g_Battle.active_battler * BATTLE_PARTY_STRIDE];
+    dest  = &g_Game.members[0].chr.name[g_Battle.active_battler * BATTLE_PARTY_STRIDE];
     count = 0;
     for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
         value = D_800B4EA4[D_800B6F58][i];

@@ -170,13 +170,13 @@ MATCH void Area_WallTrailStart(void) {
     s16  angle;
 
     dest = MEM_PTR(s32, AREA_WORK);
-    i   = 0;
+    i    = 0;
     do {
         dest[0]          = TO_COORD(2);
         dest[1]          = TO_COORD(12);
         dest[2]          = TO_COORD(11);
         dest[4]          = TO_COORD(2);
-        angle           = (((i & BYTE_MASK) << 12) / 3);
+        angle            = (((i & BYTE_MASK) << 12) / 3);
         ((s16*)dest)[10] = angle;
         func_801F304C((AreaTrail*)dest);
         dest += 0x26;

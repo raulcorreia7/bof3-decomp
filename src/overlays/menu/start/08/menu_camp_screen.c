@@ -29,11 +29,11 @@ MATCH void func_801E7210(u32 panel_index) {
     u8  c;
 
     panel_index &= BYTE_MASK;
-    src    = &s_PanelIconSelectors[panel_index * 3];
+    src     = &s_PanelIconSelectors[panel_index * 3];
     dest    = &D_8014866C[panel_index * 5];
-    a      = src[0];
-    b      = src[1];
-    c      = src[2];
+    a       = src[0];
+    b       = src[1];
+    c       = src[2];
     dest[0] = s_PanelIconValues[Menu_RollSum(a, b, c) & BYTE_MASK];
     dest[1] = s_PanelIconValues[Menu_RollSum(a, b, c) & BYTE_MASK];
     dest[2] = s_PanelIconValues[Menu_RollSum(a, b, c) & BYTE_MASK];

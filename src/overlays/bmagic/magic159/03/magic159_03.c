@@ -61,11 +61,11 @@ MATCH static void BMagic_GloomFlareWait(void) {
 
     if (--SELF(PartyMember)->unk_09 == 0) {
         src                      = g_BattleEffectBattler;
-        dest                      = SELF(PartyMember);
-        dest->pos.x.fixed         = src->pos.x.fixed;
-        dest->pos.y.fixed         = src->pos.y.fixed;
-        dest->pos.z               = src->pos.z;
-        dest->unk_09              = 0x10;
+        dest                     = SELF(PartyMember);
+        dest->pos.x.fixed        = src->pos.x.fixed;
+        dest->pos.y.fixed        = src->pos.y.fixed;
+        dest->pos.z              = src->pos.z;
+        dest->unk_09             = 0x10;
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.step++;
     }

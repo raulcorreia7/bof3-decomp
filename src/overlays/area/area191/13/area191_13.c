@@ -422,7 +422,7 @@ MATCH void func_801F3AB0(void) {
     /* kept: the byte loads unsigned; the signed `> 0` test becomes `blez`. */
     count = 0;
     if ((s16)g_Game.party_size > 0) {
-        src_base = g_Characters;
+        src_base  = g_Characters;
         dest_base = D_80145F04;
         dest_off  = 0;
         do {

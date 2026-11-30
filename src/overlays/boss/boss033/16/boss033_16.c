@@ -29,7 +29,7 @@ MATCH static void func_800C18E4(void) {
     Cpy16* end;
 
     slot  = Battle_AllocEffect(3, 6);
-    dest   = (Cpy16*)&g_BattleEffects[slot & BYTE_MASK];
+    dest  = (Cpy16*)&g_BattleEffects[slot & BYTE_MASK];
     enemy = g_Battle.active_battler;
     enemy -= 3;
     src = (Cpy16*)&g_BattleEnemyBattlers[enemy];

@@ -267,14 +267,14 @@ static inline void BMagic_AdvanceEffectStep(u8 limit) {
 
 /* A statement macro: the member declares its pointers and index, and the setup order is retail's. */
 #define BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i)                       \
-    (i)   = 0;                                                         \
+    (i)    = 0;                                                         \
     (dest) = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors; \
-    (src) = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors
+    (src)  = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors
 
 /* Set the top bit of every halfword of that row in the working palette. */
 #define BMAGIC_BRIGHTEN_PALETTE_ROW(dest, src, i) \
     BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);    \
-    for (; (i) < AREA_PALETTE_COLORS; (i)++) {   \
+    for (; (i) < AREA_PALETTE_COLORS; (i)++) {    \
         (dest)[i] = (src)[i] | PSX_COLOR_STP_BIT; \
     }
 

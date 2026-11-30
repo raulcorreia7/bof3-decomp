@@ -38,9 +38,9 @@ MATCH static void BMagic_ChillStart(void) {
     g_BattleEffects[slot].target.party = work;
     SELF(PartyMember)->param.tick += 1;
 
-    i   = 0;
+    i    = 0;
     dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
-    src = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+    src  = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
     for (; i < AREA_PALETTE_COLORS; i++) {
         dest[i] = src[i] | PSX_COLOR_STP_BIT;
     }

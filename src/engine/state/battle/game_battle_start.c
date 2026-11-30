@@ -169,7 +169,7 @@ MATCH bool Game_BattleWalkMembersIn(void) {
                 actor = SELF(Actor);
                 for (j = 0; j < 32; j++) {
                     clut_offset    = actor->work[2] << 6;
-                    dest            = (u16*)(GAME_PALETTE_MIRROR + clut_offset);
+                    dest           = (u16*)(GAME_PALETTE_MIRROR + clut_offset);
                     src            = (u16*)(GAME_PALETTE_STAGE + clut_offset);
                     palette_offset = j << 1;
                     color          = MEM(u16, (u32)src + palette_offset + 0xC0);
@@ -324,12 +324,12 @@ MATCH void Game_BattleScrollToLeader(void) {
     if (limit > 0) {
         count = limit;
         src   = 0;
-        dest   = 0;
+        dest  = 0;
         do {
             index++;
-            tmp                                                  = *(s32*)((u8*)g_AreaEncounterPlacement.party + src);
+            tmp                                                   = *(s32*)((u8*)g_AreaEncounterPlacement.party + src);
             *((s32*)((u8*)&g_Game.members[0].pos.x.fixed + dest)) = tmp;
-            tmp                                                  = *(s32*)((u8*)&g_AreaEncounterPlacement.party[0].y + src);
+            tmp                                                   = *(s32*)((u8*)&g_AreaEncounterPlacement.party[0].y + src);
             *((s32*)((u8*)&g_Game.members[0].pos.y.fixed + dest)) = tmp;
             src += 2 * sizeof(s32);
             dest += BATTLE_PARTY_STRIDE;
@@ -338,8 +338,8 @@ MATCH void Game_BattleScrollToLeader(void) {
     index = 0;
     limit = g_Game.party_size;
     if (limit > 0) {
-        key = g_PartyFieldOrder[0];
-        src = limit;
+        key  = g_PartyFieldOrder[0];
+        src  = limit;
         dest = 0;
     loop:
         if (key != FIELD(u8, &g_Game.members[0].chr.character_id, dest)) {
@@ -612,11 +612,11 @@ MATCH void func_801BFF9C(u32 work_type, u32 work_index, u32 work_mode) {
                     SELF(Actor)->pos.z.fixed                  = 0;
                     type                                      = g_CharSlot[*order];
                     feed                                      = D_80145F04;
-                    dest                                       = feed + off;
+                    dest                                      = feed + off;
                     koff                                      = (type & BYTE_MASK) * PARTY_RECORD_STRIDE;
                     rec                                       = (Character*)(koff + (u32)base);
                     (&g_Game.members[0].character_index)[off] = type;
-                    *(Character*)dest                          = *rec;
+                    *(Character*)dest                         = *rec;
                     if (!(SELF(Actor)->active_flags & 0x1)) {
                         Party_MemberLoadSprite(*order, i & BYTE_MASK);
                         FAKE_BARRIER(); /* FAKE: keeps order++ past the call. */

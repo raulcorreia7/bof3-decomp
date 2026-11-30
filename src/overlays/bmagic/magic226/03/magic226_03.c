@@ -37,9 +37,9 @@ MATCH static void BMagic_MeteorStrikeInit(void) {
     for (; i < AREA_PALETTE_COLORS; i++) {
         *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
-    i   = 0;
+    i    = 0;
     dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
-    src = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+    src  = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
     for (; i < 16; i++) {
         *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }

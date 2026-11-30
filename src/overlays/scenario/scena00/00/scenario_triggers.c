@@ -272,12 +272,12 @@ MATCH static void func_801FC3A0(void) {
     u8*          dest_base;
     s8           i;
 
-    src_base = g_PartyActors[2].script;
+    src_base  = g_PartyActors[2].script;
     dest_base = g_PartyActors[0].script;
-    i        = 0;
+    i         = 0;
     if ((*g_PartyActors[2].range_54.table) > 0) {
         do {
-            rec = (SceneSample*)(i * sizeof(SceneSample) + ((s32)src_base));
+            rec  = (SceneSample*)(i * sizeof(SceneSample) + ((s32)src_base));
             dest = (SceneLife*)(i * sizeof(SceneLife) + ((s32)dest_base));
 
             g_SceneEffect.accum[i].cell[0] += g_SceneEffect.delta[i].cell[0];

@@ -17,13 +17,13 @@ MATCH void Actor_ShatterBuildShards(void) {
     s16* dest_next;
     s16* out;
 
-    dest  = MEM_PTR(u16, AREA_WORK);
+    dest = MEM_PTR(u16, AREA_WORK);
     row  = 0;
     base = (u16*)SELF(Actor)->script;
     aux  = MEM_PTR(u16, 0x800E4814u);
     src  = (s16*)(base + 12);
     do {
-        *dest    = ((src[-11] + src[-8] + src[-5] + src[-2]) >> 2);
+        *dest   = ((src[-11] + src[-8] + src[-5] + src[-2]) >> 2);
         aux[-9] = ((src[-10] + src[-7] + src[-4] + src[-1]) >> 2);
         current = base + 1;
         count   = 0;
@@ -40,9 +40,9 @@ MATCH void Actor_ShatterBuildShards(void) {
         } while ((count & BYTE_MASK) < 4u);
         src += 20;
         base += 20;
-        args[0]  = (s16)*dest;
+        args[0]   = (s16)*dest;
         dest_next = (s16*)(dest + 4);
-        args[1]  = (s16)aux[-9];
+        args[1]   = (s16)aux[-9];
         dest += 28;
         args[2] = (s16)aux[-8];
         /* retail passes the count as a third word, which libgte.h's two-argument prototype lacks */
@@ -72,7 +72,7 @@ MATCH void Actor_ShatterSpinShards(void) {
     u16           a;
     u16           b;
 
-    dest   = MEM_PTR(u16, AREA_WORK);
+    dest  = MEM_PTR(u16, AREA_WORK);
     count = 0;
     work  = MEM_PTR(u16, 0x800E4804u);
     src   = (s16*)SELF(Actor)->script;
@@ -80,7 +80,7 @@ MATCH void Actor_ShatterSpinShards(void) {
         a                      = work[4];
         b                      = work[2];
         work[4]                = (a + 2);
-        dest[0]                 = (dest[0] + b);
+        dest[0]                = (dest[0] + b);
         t0                     = work[-1];
         tmp                    = work[3];
         t1                     = work[0];
@@ -138,13 +138,13 @@ MATCH void Actor_ShatterStartDust(void) {
     s32    count;
     s32*   dest2;
 
-    dest        = MEM_PTR(s32, 0x800E4D44u);
+    dest       = MEM_PTR(s32, 0x800E4D44u);
     count      = 0;
-    dest2       = MEM_PTR(s32, 0x800E4D5Cu);
+    dest2      = MEM_PTR(s32, 0x800E4D5Cu);
     D_800E4D40 = 0x40;
     D_800E4D42 = 0;
 loop:
-    work        = SELF(Actor);
+    work         = SELF(Actor);
     *dest        = work->pos.x.fixed;
     *(dest2 - 5) = work->pos.y.fixed;
     /* The third coord word follows y.fixed with no named field. */

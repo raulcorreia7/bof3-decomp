@@ -14,7 +14,7 @@ MATCH void GFX_PaletteLoad(u8* dest, s32 field) {
     src    = table + *(u32*)(table + (field & BYTE_MASK) * 4);
     second = dest + 0x4000;
     for (index = 0; index < 32; index++) {
-        value      = *(u16*)src;
+        value       = *(u16*)src;
         *(u16*)dest = value;
         src += 2;
         dest += 2;

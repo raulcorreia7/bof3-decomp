@@ -9,8 +9,8 @@ MATCH void CD_Update(void) {
     Callback     callbacks[CD_STATE_COUNT];
 
     dest = (Cpy16*)callbacks;
-    src = (const Cpy16*)g_CDStateHandlers;
-    end = src + 2;
+    src  = (const Cpy16*)g_CDStateHandlers;
+    end  = src + 2;
     do {
         *dest = *src;
         src++;

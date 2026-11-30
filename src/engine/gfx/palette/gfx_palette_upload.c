@@ -41,12 +41,12 @@ MATCH void GFX_PaletteCopy(s32 slot) {
     const u16* base_src;
     u32        offset;
 
-    count    = 0u;
+    count     = 0u;
     base_dest = MEM_PTR(u16, AREA_PALETTE_WORK);
-    base_src = MEM_PTR(const u16, 0x80033800u);
-    offset   = (slot & BYTE_MASK) * 0x100u;
+    base_src  = MEM_PTR(const u16, 0x80033800u);
+    offset    = (slot & BYTE_MASK) * 0x100u;
     dest      = base_dest + offset;
-    src      = base_src + offset;
+    src       = base_src + offset;
     do {
         *dest++ = *src++;
         count++;

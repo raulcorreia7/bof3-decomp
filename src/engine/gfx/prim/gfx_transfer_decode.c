@@ -42,10 +42,10 @@ MATCH void GFX_ExpandRgb555(u32* pixels, RECT rect) {
     s32 remaining;
 
     count     = rect.w * rect.h * 2;
-    dest       = (u8*)g_GfxUploadCursor;
+    dest      = (u8*)g_GfxUploadCursor;
     remaining = count;
     while (remaining > 0) {
-        color  = *pixels++;
+        color   = *pixels++;
         dest[0] = PSX_COLOR_R(color);
         color >>= 5;
         dest[1] = PSX_COLOR_R(color);
@@ -89,7 +89,7 @@ MATCH void GFX_DecodeLzss(u32* packed, RECT rect) {
 
     written = 0;
     src     = (u8*)(packed + 1);
-    dest     = (u8*)g_GfxUploadCursor;
+    dest    = (u8*)g_GfxUploadCursor;
     ring    = SP_PTR(u8, 0);
     count   = rect.w * rect.h * 2;
     for (i = LZSS_RING_START - 1; i >= 0; i--) {
@@ -109,7 +109,7 @@ MATCH void GFX_DecodeLzss(u32* packed, RECT rect) {
             do {
                 c = *src++;
                 written++;
-                *dest++    = c;
+                *dest++   = c;
                 ring[r++] = c;
                 r &= LZSS_RING_MASK;
             } while (0);
@@ -121,7 +121,7 @@ MATCH void GFX_DecodeLzss(u32* packed, RECT rect) {
             for (k = 0; k <= len; k++) {
                 written++;
                 c         = ring[(i + k) & LZSS_RING_MASK];
-                *dest++    = c;
+                *dest++   = c;
                 ring[r++] = c;
                 r &= LZSS_RING_MASK;
             }

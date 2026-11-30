@@ -146,12 +146,12 @@ MATCH void Area_ZombieDragonSplitModel(void) {
     AreaTransform*    state;
     const AreaVertex* in;
 
-    dest   = (AreaVertex*)AREA108_VERTEX_DEST;
+    dest  = (AreaVertex*)AREA108_VERTEX_DEST;
     state = AREA108_STATE_BASE;
     count = 0;
     in    = (const AreaVertex*)g_PartyActors[1].script;
     do {
-        *dest          = *in;
+        *dest         = *in;
         state->base_x = ((dest->points[0].x + dest->points[1].x + dest->points[2].x + dest->points[3].x) >> 2);
         state->base_y = ((dest->points[0].y + dest->points[1].y + dest->points[2].y + dest->points[3].y) >> 2);
         state->base_z = ((dest->points[0].z + dest->points[1].z + dest->points[2].z + dest->points[3].z) >> 2);
@@ -200,7 +200,7 @@ MATCH void Area_ZombieDragonStepPieces(void) {
     volatile u16*  work;
 
     src   = g_PartyActors[1].script;
-    dest   = AREA108_VERTEX_DEST;
+    dest  = AREA108_VERTEX_DEST;
     state = AREA108_STATE_BASE;
     count = 0;
     work  = AREA108_STATE_OFFSET;

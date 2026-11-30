@@ -391,12 +391,12 @@ MATCH void func_801F3314(void) {
     u16*              state;
     const AreaVertex* in;
 
-    dest   = (AreaVertex*)WORLD00_AREA024_VERTEX_DEST;
+    dest  = (AreaVertex*)WORLD00_AREA024_VERTEX_DEST;
     state = (u16*)WORLD00_AREA024_STATE_BASE;
     count = 0;
     in    = (const AreaVertex*)g_PartyActors[0].script;
     do {
-        *dest     = *in;
+        *dest    = *in;
         state[0] = ((dest->points[0].x + dest->points[1].x + dest->points[2].x + dest->points[3].x) >> 2);
         state[1] = ((dest->points[0].y + dest->points[1].y + dest->points[2].y + dest->points[3].y) >> 2);
         state[2] = ((dest->points[0].z + dest->points[1].z + dest->points[2].z + dest->points[3].z) >> 2);
@@ -404,12 +404,12 @@ MATCH void func_801F3314(void) {
         args[1]  = (s16)state[1];
         args[2]  = (s16)state[2];
         VectorNormalS((VECTOR*)args, (SVECTOR*)(state + 4));
-        state[8]         = 0;
-        state[9]         = 0;
-        state[10]        = 0;
-        state[4]         = ((s32)(state[4] << 16) >> 24);
-        state[5]         = ((state[5] << 16) >> 24);
-        state[6]         = ((state[6] << 16) >> 24);
+        state[8]          = 0;
+        state[9]          = 0;
+        state[10]         = 0;
+        state[4]          = ((s32)(state[4] << 16) >> 24);
+        state[5]          = ((state[5] << 16) >> 24);
+        state[6]          = ((state[6] << 16) >> 24);
         dest->points[0].x = (dest->points[0].x - state[0]);
         dest->points[0].y = (dest->points[0].y - state[1]);
         dest->points[0].z = (dest->points[0].z - state[2]);
@@ -442,7 +442,7 @@ MATCH void func_801F362C(void) {
     u16           t2;
 
     src   = g_PartyActors[0].script;
-    dest   = (u8*)WORLD00_AREA024_VERTEX_DEST;
+    dest  = (u8*)WORLD00_AREA024_VERTEX_DEST;
     state = (u16*)WORLD00_AREA024_STATE_BASE;
     count = 0;
     work  = (u16*)(WORLD00_AREA024_STATE_OFFSET);
@@ -480,7 +480,7 @@ MATCH void func_801F3708(void* vertices, const void* rotated, s16* transform) {
     SVECTOR*       v;
 
     src   = (AreaVertex*)vertices;
-    dest   = (AreaVertex*)rotated;
+    dest  = (AreaVertex*)rotated;
     state = (AreaTransform*)transform;
 
     setVector(&state->rotation, RANDOM_MASK(0xFC0), RANDOM_MASK(0xFC0), RANDOM_MASK(0xFC0));

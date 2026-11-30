@@ -52,7 +52,7 @@ MATCH void func_801F2C6C(void) {
                 }
                 count = 1;
                 slot  = 0;
-                dest   = (u8*)g_TextVariables;
+                dest  = (u8*)g_TextVariables;
                 from  = D_801F5719 + index * 5;
             next:
                 id = *from;

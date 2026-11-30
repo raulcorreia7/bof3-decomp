@@ -262,7 +262,7 @@ MATCH static void Battle_CopyTextPadded(u8* out, u8* text, s32 width, s32 max_ch
     u8* src;
     u8  ch;
 
-    dest        = out;
+    dest       = out;
     src        = text;
     used       = 0;
     max_len    = max_chars & BYTE_MASK;

@@ -563,7 +563,7 @@ MATCH static void Battle_ApplyEquipment(void) {
     Battle_ApplyFormationStats();
     {
         u8* dest_base = D_80145F20;
-        u8* src_base = dest_base + 0x20;
+        u8* src_base  = dest_base + 0x20;
 
         i = 0;
         do {
@@ -661,7 +661,7 @@ MATCH static bool Battle_Unequip(void) {
     Battle_ApplyFormationStats();
     {
         u8* dest_base = D_80145F20;
-        u8* src_base = dest_base + 0x20;
+        u8* src_base  = dest_base + 0x20;
 
         i = 0;
         do {

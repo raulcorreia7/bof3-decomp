@@ -55,11 +55,11 @@ MATCH void func_801EEEE4(void) {
 
     if (--SELF(PartyMember)->unk_09 == 0) {
         src                       = BATTLE_ACTIVE_WORK;
-        dest                       = SELF(PartyMember);
-        dest->pos.x.fixed          = src->pos.x.fixed;
-        dest->pos.y.fixed          = src->pos.y.fixed;
-        dest->pos.z                = src->pos.z;
-        dest->unk_5D               = 0x10;
+        dest                      = SELF(PartyMember);
+        dest->pos.x.fixed         = src->pos.x.fixed;
+        dest->pos.y.fixed         = src->pos.y.fixed;
+        dest->pos.z               = src->pos.z;
+        dest->unk_5D              = 0x10;
         SELF(PartyMember)->unk_09 = 0x10;
         SELF(PartyMember)->timer  = 4;
         SELF(PartyMember)->header.step++;

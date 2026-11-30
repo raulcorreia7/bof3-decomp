@@ -33,11 +33,11 @@ MATCH static void BMagic_TemptationInit(void) {
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].target.party = work;
     SELF(PartyMember)->param.tick += 1;
-    i       = 0;
+    i        = 0;
     row_dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
-    row_src = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+    row_src  = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
     dest     = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
-    src     = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    src      = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
     for (; i < AREA_PALETTE_COLORS; i++) {
         row_dest[i] = row_src[i];
         dest[i]     = src[i];

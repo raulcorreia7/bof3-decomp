@@ -28,7 +28,7 @@ MATCH static void BMagic_SimoonInit(void) {
     SELF(PartyMember)->param.tick += 1;
     /* Copies the first two colour rows of arena palette 26 into the work copy with STP set, then clears colour 0 of each. */
     dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
-    src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    src  = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
     for (i = 1; i < 16; i++) {
         dest[i]      = src[i] | PSX_COLOR_STP_BIT;
         dest[i + 16] = src[i + 16] | PSX_COLOR_STP_BIT;

@@ -125,7 +125,7 @@ MATCH static void func_801EF0E0(void) {
     Cpy16* end;
 
     effect_slot = Battle_AllocEffect(1, 58);
-    dest         = (Cpy16*)&g_BattleEffects[effect_slot & BYTE_MASK];
+    dest        = (Cpy16*)&g_BattleEffects[effect_slot & BYTE_MASK];
     src         = (Cpy16*)&BATTLE_ACTIVE_PARTY;
     end         = src + 7;
     do {

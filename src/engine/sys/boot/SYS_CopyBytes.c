@@ -8,7 +8,7 @@ MATCH void SYS_CopyBytes(u8* dest_base, u8* src_base, s32 count) {
     s32 left;
     u8  value;
 
-    dest  = dest_base;
+    dest = dest_base;
     src  = src_base;
     left = count - 1;
     do {

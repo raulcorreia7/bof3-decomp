@@ -14,10 +14,10 @@ MATCH static void GFX_PaletteCopyCapped(u32 intensity) {
     u32                 value;
 
     intensity &= BYTE_MASK;
-    limit      = intensity & HALF_MASK;
+    limit       = intensity & HALF_MASK;
     dest_offset = 0u;
-    src        = (const u16*)MEM_PTR(const volatile u16, 0x80033800u);
-    src_end    = MEM_PTR(const volatile u16, 0x80033800u) + 0x10;
+    src         = (const u16*)MEM_PTR(const volatile u16, 0x80033800u);
+    src_end     = MEM_PTR(const volatile u16, 0x80033800u) + 0x10;
     do {
         packed          = 0u;
         component_index = 0;

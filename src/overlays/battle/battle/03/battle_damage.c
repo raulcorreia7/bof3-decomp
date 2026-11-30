@@ -430,7 +430,7 @@ MATCH static void func_801DCFD0(void) {
         do {
             party_slot    = index & BYTE_MASK;
             member_offset = party_slot * BATTLE_PARTY_STRIDE;
-            dest           = (Cpy16*)(&g_Characters[g_Game.members[party_slot].character_index]);
+            dest          = (Cpy16*)(&g_Characters[g_Game.members[party_slot].character_index]);
             src           = (Cpy16*)(D_80145F04 + member_offset);
             end           = (Cpy16*)(((u8*)src) + 0xA0u);
             do {
@@ -463,7 +463,7 @@ MATCH void func_801DD08C(void) {
         work_offset    = index * 0x140u;
         template_index = g_Game.members[index].character_index;
         src            = (Cpy16*)(&g_Characters[template_index]);
-        dest            = (Cpy16*)(g_Game.members[0].chr.name + work_offset);
+        dest           = (Cpy16*)(g_Game.members[0].chr.name + work_offset);
         end            = src + 10;
         do {
             *dest = *src;

@@ -27,11 +27,11 @@ MATCH static void func_801EED28(void) {
     Battle_CenterCamera();
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.mode += 1;
-    i       = 0;
+    i        = 0;
     row_dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
-    row_src = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+    row_src  = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
     dest     = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
-    src     = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    src      = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
     for (; i < AREA_PALETTE_COLORS; i++) {
         row_dest[i] = row_src[i] | PSX_COLOR_STP_BIT;
         dest[i]     = src[i] | PSX_COLOR_STP_BIT;

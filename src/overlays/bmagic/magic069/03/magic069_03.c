@@ -95,12 +95,12 @@ MATCH static void BMagic_InfluenceRightRingStart(void) {
     PartyMember* dest;
 
     if (--SELF(PartyMember)->unk_09 == 0) {
-        dest                      = SELF(PartyMember);
+        dest                     = SELF(PartyMember);
         src                      = g_BattleEffectBattler;
-        dest->work[0]             = 0xB;
-        dest->screen_x.value      = src->screen_x.value + 0x37;
-        dest->screen_y.value      = src->screen_y.value - 0x10;
-        dest->unk_09              = 0;
+        dest->work[0]            = 0xB;
+        dest->screen_x.value     = src->screen_x.value + 0x37;
+        dest->screen_y.value     = src->screen_y.value - 0x10;
+        dest->unk_09             = 0;
         SELF(PartyMember)->timer = 32;
         SELF(PartyMember)->header.step++;
     }
@@ -199,12 +199,12 @@ MATCH static void BMagic_InfluenceLeftRingStart(void) {
     PartyMember* dest;
 
     if (--SELF(PartyMember)->unk_09 == 0) {
-        dest                      = SELF(PartyMember);
+        dest                     = SELF(PartyMember);
         src                      = g_BattleEffectBattler;
-        dest->work[0]             = 0xB;
-        dest->screen_x.value      = src->screen_x.value - 0x37;
-        dest->screen_y.value      = src->screen_y.value - 0x10;
-        dest->unk_09              = 0;
+        dest->work[0]            = 0xB;
+        dest->screen_x.value     = src->screen_x.value - 0x37;
+        dest->screen_y.value     = src->screen_y.value - 0x10;
+        dest->unk_09             = 0;
         SELF(PartyMember)->timer = 32;
         SELF(PartyMember)->header.step++;
     }
