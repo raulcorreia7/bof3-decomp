@@ -1,5 +1,5 @@
+/* magic120: one source file; the bytes show no boundary inside this image. */
 #include "magic120_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -97,6 +97,7 @@ MATCH void BMagic_WhelpBreathWaitGrown(void) {
 #include "overlays/bmagic/shared/Effect_PlayOnIdleTick.h"
 
 /* func_801EF010 */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* Runs the stream step that header.step selects and draws the stream once it has started, until the task's byte 0x0B is 0xFF. */

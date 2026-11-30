@@ -1,153 +1,8 @@
+/* magic114: a second object, set off by its own .rodata. */
 #include "magic114_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
-
-/* func_801EEC44 */
-MATCH void BMagic_FireWhipTask(void) {
-    Callback handlers[7];
-    s32      tpage;
-
-    __builtin_memcpy(handlers, D_801EEC04, sizeof(handlers));
-    tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-    GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
-    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.mode != 0) {
-        BMagic_FireWhipDrawRing();
-    }
-    SYS_DISPATCH_BYTE(handlers, SELF(PartyMember)->header.mode);
-    tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-    GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
-}
-
-MATCH void func_801EEDA0(void) {
-    PartyMember* work;
-    PartyMember* battler;
-    u16*         dst;
-    u16*         src;
-    u16*         row_dst;
-    u16*         row_src;
-    u32          i;
-
-    i       = 0;
-    dst     = g_AreaPaletteCopy->rows[26].colors;
-    src     = g_AreaPaletteArena->rows[26].colors;
-    row_dst = g_AreaPaletteCopy->rows[2].colors;
-    row_src = g_AreaPaletteArena->rows[2].colors;
-    for (; i < AREA_PALETTE_COLORS; i++) {
-        *row_dst = *row_src++ | PSX_COLOR_STP_BIT;
-        *dst     = *src++;
-        row_dst += 1;
-        dst += 1;
-    }
-    g_GfxPalettePending = 1;
-    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-    SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
-    work                      = SELF(PartyMember);
-    battler                   = g_BattleEffectBattler;
-    work->pos.x.fixed         = battler->pos.x.fixed;
-    work->pos.y.fixed         = battler->pos.y.fixed;
-    work->pos.z.fixed         = battler->pos.z.fixed;
-    work->timer               = 0;
-    SELF(PartyMember)->header.mode += 1;
-}
-
-MATCH void func_801EEE84(void) {
-    u8 count;
-
-    count                    = SELF(PartyMember)->timer + 1;
-    SELF(PartyMember)->timer = count;
-    if ((count & BYTE_MASK) >= 0x21U) {
-        SELF(PartyMember)->header.mode += 1;
-        SELF(PartyMember)->unk_09 = 0;
-    }
-}
-
-MATCH void func_801EEEE4(void) {
-    u8 count;
-
-    count                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = count;
-    if ((count & BYTE_MASK) >= 0x21U) {
-        SELF(PartyMember)->header.mode += 1;
-        SELF(PartyMember)->unk_09 = 0;
-    }
-}
-
-/* func_801EEF44 */
-MATCH void BMagic_FireWhipLaunch(void) {
-    u8  count;
-    u32 slot;
-
-    count                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = count;
-    if ((count & BYTE_MASK) < 0x20U) {
-        return;
-    }
-    SELF(PartyMember)->header.mode += 1;
-    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x01));
-    slot                               = Battle_AllocEffect(1, 7) & BYTE_MASK;
-    g_BattleEffects[slot].header.mode  = 0;
-    g_BattleEffects[slot].unk_08       = g_BattleEffectBattler->facing;
-    g_BattleEffects[slot].target.party = g_BattleEffectBattler;
-}
-
-MATCH void func_801EEFFC(void) {
-    u8 count;
-
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
-    if (!(count & BYTE_MASK)) {
-        SELF(PartyMember)->header.mode += 1;
-        return;
-    }
-    BMagic_FireWhipDrawRays();
-}
-
-MATCH void func_801EF060(void) {
-    u8 count;
-
-    count                    = SELF(PartyMember)->timer - 1;
-    SELF(PartyMember)->timer = count;
-    if (!(count & BYTE_MASK)) {
-        SELF(PartyMember)->header.mode += 1;
-        SELF(PartyMember)->unk_09 = 0x40;
-    }
-}
-
-#include "overlays/bmagic/shared/Effect_CountDownAndMarkDamaged.h"
-
-/* func_801EF128 */
-MATCH void BMagic_FireWhipDrawRing(void) {
-    s32 values[8];
-    s32 pos_x;
-    s32 pos_y;
-    u8* prim;
-    u32 i;
-    u32 row;
-
-    func_801EF6A8();
-    prim = g_GfxPrimCursor;
-    i    = 0;
-    do {
-        row                       = i & 3;
-        SELF(PartyMember)->unk_0C = D_801F11F4[row][0] * SELF(PartyMember)->timer;
-        SELF(PartyMember)->unk_10 = D_801F11F4[row][1] * SELF(PartyMember)->timer;
-        Effect_RotatePosition(SELF(PartyMember));
-        SELF(PartyMember)->pos.x.fixed = SELF(PartyMember)->unk_0C;
-        SELF(PartyMember)->pos.y.fixed = SELF(PartyMember)->unk_10;
-        SELF(PartyMember)->unk_0C      = D_801F11F4[row + 1][0] * SELF(PartyMember)->timer;
-        SELF(PartyMember)->unk_10      = D_801F11F4[row + 1][1] * SELF(PartyMember)->timer;
-        Effect_RotatePosition(SELF(PartyMember));
-        SELF(PartyMember)->param.unk_0B = i;
-        BMagic_FireWhipDrawTriangle(values);
-        i++;
-    } while (i < 8);
-    pos_x = g_BattleEffectBattler->pos.x.fixed;
-    pos_y = g_BattleEffectBattler->pos.y.fixed;
-    func_800AF0F8(pos_x, pos_y, values, prim, 8, 0x1C, 2);
-    PopMatrix();
-}
 
 /* One segment of the fan. */
 /* func_801EF280 */
@@ -252,6 +107,7 @@ MATCH void func_801EF6A8(void) {
 }
 
 /* func_801EF774 */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EF7B8(void) {

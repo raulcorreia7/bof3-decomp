@@ -1,5 +1,5 @@
+/* magic104: one source file; the bytes show no boundary inside this image. */
 #include "magic104_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -90,6 +90,7 @@ MATCH void BMagic_SiroccoEnd(void) {
 }
 
 /* func_801EF09C */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF0E0 */

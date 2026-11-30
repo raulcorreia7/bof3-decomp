@@ -1,10 +1,11 @@
+/* magic106: code that recurs in other battle magic overlays. */
 #include "magic106_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 /* func_801EEFAC */
+
 #include "overlays/bmagic/shared/Effect_StartOrbit.h"
 
 /* func_801EF16C */
@@ -28,6 +29,7 @@ MATCH void BMagic_DeathSparkConverge(void) {
 }
 
 /* func_801EF29C */
+
 #include "overlays/bmagic/shared/Effect_StepOrbit.h"
 
 MATCH void func_801EF418(void) {
@@ -35,6 +37,7 @@ MATCH void func_801EF418(void) {
 }
 
 /* func_801EF52C */
+
 #include "overlays/bmagic/shared/Effect_SetOrbitModelMatrix.h"
 
 /* func_801EF5F4 */

@@ -1,5 +1,5 @@
+/* magic099: one source file; the bytes show no boundary inside this image. */
 #include "magic099_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -79,6 +79,7 @@ MATCH void BMagic_MyollnirEnd(void) {
 }
 
 /* func_801EF16C */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrixRolled.h"

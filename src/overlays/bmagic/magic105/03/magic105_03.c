@@ -1,5 +1,5 @@
+/* magic105: one source file; the bytes show no boundary inside this image. */
 #include "magic105_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -67,6 +67,7 @@ MATCH void BMagic_KyrieStart(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EEF78 */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EEFBC(void) {
@@ -263,6 +264,7 @@ MATCH void BMagic_KyrieMoteDrift(void) {
 }
 
 /* func_801EFC8C */
+
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
 
 MATCH void func_801EFCF0(void) {

@@ -1,5 +1,5 @@
+/* magic103: one source file; the bytes show no boundary inside this image. */
 #include "magic103_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -48,6 +48,7 @@ MATCH void BMagic_SimoonInit(void) {
 #include "shared/Effect_StartPlaying.h"
 
 /* func_801EEEC8 */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEF0C */
