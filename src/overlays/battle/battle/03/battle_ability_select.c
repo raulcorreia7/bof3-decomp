@@ -1,0 +1,306 @@
+/* The ability and target selection of the command phase. */
+#include "battle_03.h"
+
+/* resolves the selected ability action, draws its panel and either
+ * starts the confirm step or queues the failure cues.
+ */
+/* func_801D3304 */
+MATCH void Battle_SelectAbility(void) {
+    u16 ap;
+    u16 status;
+    u16 action;
+
+    {
+        u16* battle_half;
+
+        battle_half  = (u16*)&g_Battle.action_id;
+        *battle_half = g_Battle.action->unk_02;
+        if (func_800A9A84() & BYTE_MASK) {
+            Battle_CancelTurn(g_Battle.active_battler);
+            BATTLE_ACTIVE_PARTY.header.mode = 2;
+            BATTLE_ACTIVE_PARTY.header.step = 0;
+            g_Battle.phase.mode             = BATTLE_MODE_TURNS;
+            g_Battle.phase.step             = 0;
+            g_Battle.phase.sub_step         = 0;
+            return;
+        }
+        if (*battle_half != 0x97) {
+            /* a plain store: the volatile one blocks the func_801501E4 delay-slot fill */
+            *(u8*)&g_BattleMessageState = 1;
+            SYS_CopyString((u8*)&D_80149298, (u8*)&g_Abilities[*battle_half], 12);
+            Battle_QueueEvent(1, 1, 0, 60, (u8*)&D_80149298);
+        }
+    }
+    if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
+        ap     = BATTLE_ACTIVE_PARTY.chr.ap;
+        status = BATTLE_ACTIVE_PARTY.chr.status;
+    } else {
+        ap     = ENEMY_COMBATANT(g_Battle.active_battler).ap;
+        status = ENEMY_COMBATANT(g_Battle.active_battler).status;
+    }
+    if ((status & STATUS_SILENCED) != 0 && (D_801CA71C[*(u16*)&g_Battle.action_id].mask & 0x400)) {
+        Battle_OpenPanel();
+        Battle_QueueEvent(2, 0, 0, 45, UI_MessageGetText(0x37));
+        g_Battle.phase.step     = 0;
+        g_Battle.phase.sub_step = 0;
+        return;
+    }
+    action = g_Battle.action_id;
+    if (action != 0x97) {
+        if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
+            g_Battle.unk_E8 = Char_AbilityGetCost(BATTLE_ACTIVE_PARTY.slot, action & BYTE_MASK, 1);
+        } else {
+            g_Battle.unk_E8 = Char_AbilityGetCost(ENEMY_COMBATANT(g_Battle.active_battler).slot, action & BYTE_MASK, 1);
+        }
+    } else {
+        g_Battle.unk_E8 = D_801463B8[0];
+    }
+    if (ap < g_Battle.unk_E8) {
+        Battle_OpenPanel();
+        Battle_QueueEvent(2, 0, 0, 45, UI_MessageGetText(0x36));
+        g_Battle.phase.step     = 0;
+        g_Battle.phase.sub_step = 0;
+        return;
+    }
+    g_Battle.selection = 0;
+    if (!(func_800AA368() & BYTE_MASK)) {
+        g_Battle.flags |= 0x20;
+    }
+    g_Battle.ui_step += 1;
+}
+
+/* Non-volatile view of the battle mode word (0x801463C0): ram.h declares it
+ * volatile, and a volatile 16-bit load cannot be narrowed to the byte the
+ * slot-selection call takes. */
+
+/* starts a battle: clears the 0x20 setup flag, records the battle
+ * mode, resolves the battler record of the random type (party records for types
+ * 0-2, enemy records for 3+) and copies its position words into the 0x80146386
+ * pair.
+ */
+MATCH void func_801D3624(void) {
+    u16* setup_flags;
+    /* FAKE: allocator tie, record pointer in a1. */
+    FAKE_REG(PartyMember*, work, "a1");
+    u32 enemy_offset;
+    u8  type_index;
+    u16 mode;
+    s32 type;
+
+    setup_flags = &g_Battle.flags;
+    if ((*setup_flags & 0x20) == 0) {
+        return;
+    }
+
+    *setup_flags &= ~0x20;
+    g_BattleActiveActor->header.mode = 7;
+    g_BattleActiveActor->header.step = 0;
+    Battle_SetSlotPending(g_Battle.active_battler);
+    mode               = g_Battle.action_id;
+    g_Battle.unk_EA[3] = mode;
+    if ((u16)(mode - 0x24) < 2 || mode == 0x8C) {
+        type                     = Battle_PickTarget();
+        type_index               = type;
+        g_Battle.target_selector = type;
+        if (type_index < 3) {
+            work                    = &g_Game.members[type_index];
+            g_Battle.selected_actor = work;
+            /* Retail builds this pointer as base + 0x118 + row * 0x140. */
+            D_80146390              = &g_Game.members[type_index].u.turn.command;
+            D_80146386              = work->screen_x.value + g_BattlePanelOffsets[g_Game.members[type_index].chr.character_id * 8 + work->facing * 2];
+            D_80146388              = work->screen_y.value + D_801EB0B1[g_Game.members[type_index].chr.character_id * 8 + work->facing * 2];
+        } else {
+            enemy_offset            = type_index * 0x118;
+            work                    = (PartyMember*)(g_BattleEnemies + enemy_offset);
+            D_80146390              = g_BattleEnemies + 0xF4 + enemy_offset;
+            g_Battle.selected_actor = work;
+            D_80146386              = work->screen_x.value + ENEMY_COMBATANT(type_index).panel_offset_x;
+            D_80146388              = work->screen_y.value + ENEMY_COMBATANT(type_index).panel_offset_y;
+        }
+        D_8014638A = work->depth;
+    }
+    Battle_LoadSelectionEffect((*(u8*)&g_Battle.action_id));
+    g_Battle.ui_step += 1;
+}
+
+/* func_801D3844 */
+MATCH u8 Battle_PickTarget(void) {
+    u16* state;
+    u8   type;
+    u8   targeting_flags;
+    u16  selected_type;
+
+    state = (u16*)&g_Battle.action_id;
+
+    if (*state == ABILITY_RECALL) {
+        type = g_BattleRecallAbilities[RANDOM_MASK(0x1Fu)];
+    } else {
+        type = 0u;
+    }
+
+    if ((*state == ABILITY_MAGIC_SHUFFLE) || (*state == ABILITY_TRUMP)) {
+        type = g_BattleMagicShuffleAbilities[RANDOM_MASK(0x1Fu)];
+    }
+
+    targeting_flags                                   = g_Abilities[type].targeting_flags;
+    selected_type                                     = type;
+    g_Battle.action_id                                = selected_type;
+    *(u16*)(((*(volatile u8**)&g_Battle.action) + 2)) = selected_type;
+
+    if (targeting_flags & ABILITY_TARGET_FLAG_ALL) {
+        if (targeting_flags & ABILITY_TARGET_FLAG_BOTH_SIDES) {
+            if (!(targeting_flags & ABILITY_TARGET_FLAG_SELECT)) {
+                return 0xC0u;
+            }
+        }
+
+        if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
+            if (targeting_flags & ABILITY_TARGET_FLAG_OPPONENT) {
+                return 0x40u;
+            }
+            return 0x80u;
+        }
+
+        if (targeting_flags & ABILITY_TARGET_FLAG_OPPONENT) {
+            return 0x80u;
+        }
+        return 0x40u;
+    }
+
+    if (!(targeting_flags & ABILITY_TARGET_FLAG_SELECT)) {
+        return g_Battle.active_battler;
+    }
+
+    if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
+        if (targeting_flags & ABILITY_TARGET_FLAG_OPPONENT) {
+            return Battle_PickRandomEnemySlot();
+        }
+    } else if (!(targeting_flags & ABILITY_TARGET_FLAG_OPPONENT)) {
+        return Battle_PickRandomEnemySlot();
+    }
+
+    return func_800A94A8();
+}
+
+/* once the overlay loader is ready, starts the selection sound from the pending slot's type byte and the
+ * panel record, arms the panel state bytes and clears the scene stage counter.
+ */
+MATCH void func_801D39BC(void) {
+    if (EMI_IsReady() != 0) {
+        func_800AE108(g_Battle.action->unk_02, g_BattleActiveActor);
+        g_Battle.phase.mode     = BATTLE_MODE_TURNS;
+        g_Battle.phase.step     = 2;
+        g_Battle.phase.sub_step = 0;
+        g_Battle.ui_step        = 0;
+    }
+}
+
+MATCH void func_801D3A28(void) {
+    D_801EAC98[g_Battle.ui_step]();
+}
+
+/* arms the queued selection from the pending slot: when already resolved it seeds the active battler's work
+ * record and advances the panel state, otherwise it resolves the selection resource and queues the 30-frame event.
+ */
+MATCH void func_801D3A64(void) {
+    u16 packed;
+
+    g_Battle.action_id = g_Battle.action->unk_02;
+    if ((func_800A9B44() & BYTE_MASK) != 0) {
+        Battle_GetTurnCursor(g_Battle.active_battler);
+        Battle_CancelTurn(g_Battle.active_battler);
+        BATTLE_ACTIVE_PARTY.header.mode = 2;
+        BATTLE_ACTIVE_PARTY.header.step = 0;
+        g_Battle.phase.mode             = BATTLE_MODE_TURNS;
+        g_Battle.phase.step             = 0;
+        g_Battle.phase.sub_step         = 0;
+        return;
+    }
+    packed = g_Battle.action->unk_02;
+    SYS_CopyString((u8*)&D_80149298, Item_GetRecord(packed >> 8, packed & BYTE_MASK), 12);
+    Battle_QueueEvent(1, 1, 0, 30, (u8*)&D_80149298);
+    g_Battle.selection   = 0;
+    g_BattleMessageState = 1;
+    g_Battle.ui_step += 1;
+}
+
+MATCH void func_801D3BB4(void) {
+    g_BattleActiveActor->header.mode = 0xC;
+    Battle_SetSlotPending(g_Battle.active_battler);
+    func_800AE2D4(g_Battle.action->unk_02);
+    g_Battle.ui_step += 1;
+}
+
+/* once the overlay loader is ready, starts the selection sound from the pending slot's 16-bit value and the
+ * panel record, arms the panel state bytes and clears the scene stage counter.
+ */
+MATCH void func_801D3C1C(void) {
+    if (EMI_IsReady() != 0) {
+        Battle_AllocActionEffect(g_Battle.action->unk_02, g_BattleActiveActor);
+        g_Battle.phase.mode     = BATTLE_MODE_TURNS;
+        g_Battle.phase.step     = 2;
+        g_Battle.phase.sub_step = 0;
+        g_Battle.ui_step        = 0;
+    }
+}
+
+MATCH void func_801D3C88(void) {
+    D_801EACA4[g_Battle.phase.sub_step]();
+}
+
+/* resets the action step of every queued battler and every overlay
+ * slot that is still claimed, then arms the escape timer while nothing else
+ * holds the phase.
+ */
+MATCH void func_801D3CC4(void) {
+    u8 i;
+
+    for (i = 0; (i & BYTE_MASK) < BATTLE_PARTY_CHARACTERS_COUNT; i += 1) {
+        if (((g_Game.members[i].u.turn.damage_flags.value & BATTLER_DAMAGE_TAKEN) != 0) && (g_Game.members[i].header.mode != 6)) {
+            g_Game.members[i].header.mode = 6;
+            g_Game.members[i].header.step = 0;
+            g_Game.members[i].unk_03      = 0;
+            g_Game.members[i].unk_04      = 0;
+            Battle_SetSlotPending(i);
+        }
+    }
+    for (i = 3; (i & BYTE_MASK) < COMBATANT_COUNT; i += 1) {
+        if (((ENEMY_COMBATANT(i).turn.damage_flags.value & BATTLER_DAMAGE_TAKEN) != 0) && (ENEMY_COMBATANT(i).header.mode != 6)) {
+            ENEMY_COMBATANT(i).header.mode = 6;
+            ENEMY_COMBATANT(i).header.step = 0;
+            ENEMY_COMBATANT(i).unk_03      = 0;
+            ENEMY_COMBATANT(i).unk_04      = 0;
+            Battle_SetSlotPending(i);
+        }
+    }
+    if (((func_800A99AC() & BYTE_MASK) == 0) && (D_801463C2 == 0) && ((g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) != 0)) {
+        g_Battle.phase.sub_step += 1;
+    }
+}
+
+MATCH void func_801D3E80(void) {
+    s32 voice;
+    u16 selection;
+    u32 entry_index;
+    u8* counter;
+
+    for (voice = 16; (voice & BYTE_MASK) < 24u; voice++) {
+        SsUtKeyOffV(voice & BYTE_MASK);
+    }
+
+    if (LOBU(g_Battle.action_type) == BATTLE_ACTION_ABILITY) {
+        entry_index = g_BattleActionSelection[LOHU(g_Battle.action_id)];
+        /* mode 4 shares the stream-entry test below */
+        goto check_entry;
+    }
+    if (LOBU(g_Battle.action_type) == BATTLE_ACTION_ITEM) {
+        selection   = g_Battle.action->unk_02;
+        entry_index = D_800B6AB0[selection >> 8][selection & BYTE_MASK];
+    check_entry:
+        if (g_BattleSelections[entry_index].id != 0xFFFFu) {
+            EMI_ArchiveLoad(EMI_SLOT_BATL_RET);
+        }
+    }
+    counter = &g_Battle.phase.sub_step;
+    *counter += 1u;
+}
