@@ -36,7 +36,7 @@ MATCH void func_801F77B4(void) {
         g_AreaCameraAngle.vz = 0x12C;
         Area_ScrollAdvance(0x300);
         Camera_Update();
-        func_801A0514();
+        Area_QueueActors();
         Area_SceneDraw();
         setRECT(&rect, 0, g_GfxBufferIndex * SCREEN_HEIGHT, SCREEN_WIDTH, SCREEN_HEIGHT);
         SetDrawMove((DR_MOVE*)g_GfxPrimCursor, &rect, 0x2C0, 0);

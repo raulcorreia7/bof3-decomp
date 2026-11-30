@@ -238,17 +238,17 @@ MATCH void Actor_ShatterRunDust(void) {
     }
 }
 
-MATCH void func_8019DDCC(void) {
-    D_801C8164[SELF(Actor)->header.mode]();
+MATCH void Actor_DebrisRun(void) {
+    g_ActorDebrisModeRoutines[SELF(Actor)->header.mode]();
 }
 
-MATCH void func_8019DE10(void) {
-    D_801C817C[SELF(Actor)->header.step]();
+MATCH void Actor_DebrisBurstRun(void) {
+    g_ActorDebrisBurstStepRoutines[SELF(Actor)->header.step]();
 }
 
 /* K&R call keeps a0 undisturbed; the callee ignores its mode argument. */
 
-MATCH void func_8019DE54(void) {
+MATCH void Actor_DebrisBurstStart(void) {
     s32    i;
     u8     index;
     Actor* work;
@@ -276,12 +276,12 @@ MATCH void func_8019DE54(void) {
     Actor_Clear();
 }
 
-MATCH void func_8019DF8C(void) {
+MATCH void Actor_DebrisBurstEnd(void) {
     g_AreaCameraOffsetZ = 0;
     Actor_Clear();
 }
 
-MATCH void func_8019DFB4(void) {
+MATCH void Actor_DebrisPieceStart(void) {
     s32    jitter;
     s32    step_x;
     s32    step_y;
@@ -354,7 +354,7 @@ loop_1:
     work_g->header.step = (u8)(work_g->header.step + 1);
 }
 
-MATCH void func_8019E1A0(void) {
+MATCH void Actor_DebrisPieceFly(void) {
     u8     sceneTimer;
     u8     stepTimer;
     Actor* work;
@@ -383,11 +383,11 @@ MATCH void func_8019E1A0(void) {
     }
 }
 
-MATCH void func_8019E264(void) {
-    D_801C8198[SELF(Actor)->header.step]();
+MATCH void Actor_DebrisHopRun(void) {
+    g_ActorDebrisHopStepRoutines[SELF(Actor)->header.step]();
 }
 
-MATCH void func_8019E2A8(void) {
+MATCH void Actor_DebrisHopStart(void) {
     Actor* work;
     Actor* state;
     Actor* other;
@@ -411,7 +411,7 @@ MATCH void func_8019E2A8(void) {
     flags->header.step = (flags->header.step + 1);
 }
 
-MATCH void func_8019E36C(void) {
+MATCH void Actor_DebrisHopFall(void) {
     s32 add;
     s16 dist;
     s16 limit;
@@ -431,17 +431,17 @@ MATCH void func_8019E36C(void) {
     }
 }
 
-MATCH void func_8019E424(void) {
-    D_801C81A0[SELF(Actor)->header.step]();
+MATCH void Actor_DebrisRainRun(void) {
+    g_ActorDebrisRainStepRoutines[SELF(Actor)->header.step]();
 }
 
-MATCH void func_8019E468(void) {
+MATCH void Actor_DebrisRainStart(void) {
     SELF(Actor)->timer  = 0;
     SELF(Actor)->unk_0A = 5;
     SELF(Actor)->header.step++;
 }
 
-MATCH void func_8019E4A8(void) {
+MATCH void Actor_DebrisRainSpawn(void) {
     Actor* work;
     u8     index;
 
@@ -467,7 +467,7 @@ MATCH void func_8019E4A8(void) {
     }
 }
 
-MATCH void func_8019E5D4(void) {
+MATCH void Actor_DebrisRainPieceStart(void) {
     s32 value;
     u8  sel;
 
@@ -506,7 +506,7 @@ MATCH void func_8019E5D4(void) {
     SELF(Actor)->header.step++;
 }
 
-MATCH void func_8019E6F8(void) {
+MATCH void Actor_DebrisRainPieceFall(void) {
     Actor* work;
     s32    value;
 
@@ -522,11 +522,11 @@ MATCH void func_8019E6F8(void) {
     Area_SetDrawMode();
 }
 
-MATCH void func_8019E780(void) {
-    D_801C81B0[SELF(Actor)->header.step]();
+MATCH void Actor_DebrisFallRun(void) {
+    g_ActorDebrisFallStepRoutines[SELF(Actor)->header.step]();
 }
 
-MATCH void func_8019E7C4(void) {
+MATCH void Actor_DebrisFallStart(void) {
     Actor* work;
     Actor* other;
 
@@ -550,7 +550,7 @@ MATCH void func_8019E7C4(void) {
     SELF(Actor)->header.step = (SELF(Actor)->header.step + 1);
 }
 
-MATCH void func_8019E884(void) {
+MATCH void Actor_DebrisFallDrop(void) {
     Actor* work;
     s32    add;
     s16    dist;
@@ -568,12 +568,12 @@ MATCH void func_8019E884(void) {
     Area_SetDrawMode();
 }
 
-MATCH void func_8019E918(void) {
-    Callback handler = D_801C81B8[SELF(Actor)->header.step];
+MATCH void Actor_DebrisDriftRun(void) {
+    Callback handler = g_ActorDebrisDriftStepRoutines[SELF(Actor)->header.step];
     handler();
 }
 
-MATCH void func_8019E95C(void) {
+MATCH void Actor_DebrisDriftStart(void) {
     Actor* work;
     Actor* other;
 
@@ -600,7 +600,7 @@ MATCH void func_8019E95C(void) {
     SELF(Actor)->header.step = (SELF(Actor)->header.step + 1);
 }
 
-MATCH void func_8019EA60(void) {
+MATCH void Actor_DebrisDriftMove(void) {
     SELF(Actor)->pos.x.fixed += SELF(Actor)->vel.x;
     SELF(Actor)->pos.y.fixed += SELF(Actor)->vel.y;
     COORD_INT(SELF(Actor)->pos.z) += SELF(Actor)->vel.z;
@@ -611,6 +611,6 @@ MATCH void func_8019EA60(void) {
     Area_SetDrawMode();
 }
 
-MATCH void func_8019EAD4(void) {
+MATCH void Actor_DebrisEnd(void) {
     Actor_Clear();
 }

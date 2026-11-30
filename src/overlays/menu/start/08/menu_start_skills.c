@@ -244,7 +244,7 @@ MATCH void func_801D78FC(void) {
             return;
         }
         if (D_801ED648 == 0) {
-            if (func_801AF5B0(panel->v.abilities.type, panel->v.abilities.member, ability_id) == 0) {
+            if (Char_CanUseAbility(panel->v.abilities.type, panel->v.abilities.member, ability_id) == 0) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
                 return;
             }
@@ -279,7 +279,7 @@ MATCH void func_801D78FC(void) {
             D_80148658[0]             = 0;
             D_8014857D                = D_8014857C;
             D_80148651++;
-        } else if (func_801AF5B0(panel->v.abilities.type, panel->v.abilities.member, ability_id) != 0) {
+        } else if (Char_CanUseAbility(panel->v.abilities.type, panel->v.abilities.member, ability_id) != 0) {
             D_8014865B = 0;
             D_8014857D = D_8014857C;
             D_80148651 += 2;

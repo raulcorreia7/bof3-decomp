@@ -489,7 +489,7 @@ MATCH void func_801D835C(MenuChoicePanel* panel) {
     y    = panel->pos.vy;
     do {
         if (*list != 0) {
-            locked = (u8)func_801AF5B0(panel->type, D_80148656, *list) == 0;
+            locked = (u8)Char_CanUseAbility(panel->type, D_80148656, *list) == 0;
             shade  = locked ? UI_TEXT_DIM : UI_TEXT_NORMAL;
             if (n == panel->drawn_cursor) {
                 shade = UI_TEXT_HIGHLIGHT;

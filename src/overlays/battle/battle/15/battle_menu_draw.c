@@ -899,7 +899,7 @@ MATCH void func_800B2C90(MenuPanelTask* task) {
     if ((count + 7) != 0) {
         do {
             if (*types != 0) {
-                has_icon = (func_801AF5B0(task->v.abilities.type, D_80148656, *types) & BYTE_MASK) == 0;
+                has_icon = (Char_CanUseAbility(task->v.abilities.type, D_80148656, *types) & BYTE_MASK) == 0;
                 icon     = has_icon ? 7 : 0;
                 if (index == task->flags) {
                     icon = 2;

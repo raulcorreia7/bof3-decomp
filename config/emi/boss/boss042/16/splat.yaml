@@ -20,5 +20,6 @@ segments:
     vram: 0x800C1990
     align: 4
     subsegments:
-      - [0x190, bin, func_800C1990]
+      - [0x190, bin, boss042_16_data]
+      - [0x1A4, bin, g_BossModeRoutines]
   - [0x1E0]

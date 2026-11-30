@@ -1008,7 +1008,7 @@ extern u8                   D_801F6AD0;
 extern const MenuPanelFuncs g_UIPanels;
 
 /* Retail function prototypes (one declaration each). */
-s8                                func_8014DE78(void);
+s8                                Area_FindOverlappingActor(void);
 /* func_8014FB80 */
 extern void                       UI_TextQueueGlyph(s16 x, s16 y, u16 clut, u8 shade);
 /* func_80150E48 */

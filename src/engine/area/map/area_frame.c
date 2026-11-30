@@ -9,7 +9,7 @@ MATCH void Area_RunFrame(void) {
     Camera_Update();
     Area_UpdateParty();
     func_801BDAB8();
-    func_801A0514();
+    Area_QueueActors();
     Actor_DispatchAll();
     GFX_PaletteUpdateAnimations();
     func_8019625C();
@@ -26,7 +26,7 @@ MATCH void func_80199230(void) {
     Camera_Update();
     Area_UpdateParty();
     func_801BDAB8();
-    func_801A0514();
+    Area_QueueActors();
     Actor_DispatchAll();
     GFX_PaletteUpdateAnimations();
     func_8019625C();
@@ -37,7 +37,7 @@ MATCH void Area_RunLoadingFrame(void) {
     Camera_Update();
     Area_UpdateParty();
     func_801BDAB8();
-    func_801A0514();
+    Area_QueueActors();
     Actor_DispatchAll();
     func_8019625C();
     Area_SceneDraw();

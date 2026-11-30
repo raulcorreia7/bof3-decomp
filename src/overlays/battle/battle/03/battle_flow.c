@@ -17,9 +17,9 @@ MATCH void Battle_Update(void) {
     Battle_UpdatePartyActors();
     Battle_UpdateEnemyActors();
     if (BATTLE_IS_SCRIPTED()) {
-        func_801A0514();
+        Area_QueueActors();
     } else {
-        func_801A061C();
+        Area_QueueBattleActors();
     }
     Area_UpdateParty();
     Actor_DispatchAll();
