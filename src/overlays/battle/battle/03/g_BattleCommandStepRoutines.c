@@ -339,7 +339,7 @@ Callback g_BattlePartyRecoilPhaseRoutines[5] = {
 
 /* 0x801EB1F4 */
 Callback g_BattlePartyKnockoutStepRoutines[7] = {
-    (Callback)Battle_PartyKnockoutStart,      (Callback)Battle_PartySurviveWithOneHp,  (Callback)Battle_PartyEnterMode3,        (Callback)Battle_PartyKnockoutBreakGear,
+    (Callback)Battle_PartyKnockoutStart,    (Callback)Battle_PartySurviveWithOneHp,  (Callback)Battle_PartyEnterMode3,        (Callback)Battle_PartyKnockoutBreakGear,
     (Callback)Battle_PartyRunKnockoutPhase, (Callback)Battle_PartyKnockoutBreakGear, (Callback)Battle_PartyKnockoutBreakGear,
 };
 
@@ -473,8 +473,8 @@ Callback g_BattleEnemyStrikeStepRoutines[2] = {
 
 /* 0x801EB40C */
 Callback g_BattleEnemyHitStepRoutines[6] = {
-    (Callback)Battle_EnemyEnterStep1,    (Callback)Battle_EnemyRunDamage, (Callback)Battle_EnemyEnterStep1,
-    (Callback)Battle_EnemyRunRecoil, (Callback)Battle_EnemyRunDefeat,     (Callback)Battle_EnemyRunHpChange,
+    (Callback)Battle_EnemyEnterStep1, (Callback)Battle_EnemyRunDamage, (Callback)Battle_EnemyEnterStep1,
+    (Callback)Battle_EnemyRunRecoil,  (Callback)Battle_EnemyRunDefeat, (Callback)Battle_EnemyRunHpChange,
 };
 
 /* 0x801EB424 */
