@@ -14,13 +14,13 @@ extern u8  D_801F4D5E[];
 extern u8  g_AreaModeHandlers[];
 extern u8  D_801F4D78[];
 extern u8  D_801F4D79[];
+extern u8  D_801F4D80[];
 /* The vertex triplets the curtain projects: x, y and z bytes, four per quad. */
 extern s8  D_801F4D94[][4][3];
 /* The quad table the curtain walks: eight entries per variant, a word each. */
 extern u32 D_801F4DF4[][2];
-extern s8  D_801F4E34[][2][2];
 
-extern u8 D_801F4D80[];
+extern s8 D_801F4E34[][2][2];
 
 extern u8 D_801F4E54[];
 extern u8 D_801F4E6C[];

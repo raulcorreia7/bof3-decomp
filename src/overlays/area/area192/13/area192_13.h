@@ -34,6 +34,5 @@ extern u8* D_801F3A08[];
 /* The published field work row and the state byte the reset writes. */
 
 /* The cell lookup the selection pass runs. */
-/* The selection pass this image's update entry runs. */
 
 #endif

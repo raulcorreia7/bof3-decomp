@@ -10,6 +10,4 @@
 
 /* The scene bytes and route fields the state passes write. */
 
-/* The image's state pass. */
-
 #endif

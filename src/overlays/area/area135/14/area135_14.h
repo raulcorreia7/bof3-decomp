@@ -43,9 +43,6 @@ extern u16 D_801F6210;
 extern u16 D_801F6212;
 extern u16 D_801F6214;
 extern u16 D_801F6216;
-extern u8  D_801F69AF;
-/* D_801F6BC0 */
-extern u8  g_SceneActorSlot;
 
 /* Places the task at the area focus point and reads the height there. */
 /* Draws the cross of lines at a world point, tinted by the task red. */
@@ -53,13 +50,15 @@ extern u8  g_SceneActorSlot;
 
 /* D_801F6218 */
 extern Callback g_AreaBlackShipPanelHandlers[];
-
-extern RECT D_801F6230[];
-extern u8   D_801F6248[][4];
+extern RECT     D_801F6230[];
+extern u8       D_801F6248[][4];
 
 /* D_801F6258 */
 extern Callback g_AreaBlackShipGateHandlers[];
 extern u8       D_801F626C[];
+extern u8       D_801F69AF;
+/* D_801F6BC0 */
+extern u8       g_SceneActorSlot;
 /* The part words the box run's floor and wall quads are queued with: the tag in the high half and
  * the first tile of each face in the low. */
 #define AREA135_FLOOR_PART_WORD ((0x2350u << 16) | 0x0125u)
@@ -94,12 +93,11 @@ extern Area135CameraPan D_801F6ABC[];
 
 /* D_801F6B34 */
 extern Callback g_AreaBlackShipQueueHandlers[];
-/* D_801F6B40 */
-extern Callback g_AreaBlackShipWalkHandlers[];
-/* Sets a texture window rectangle and adds it to the area cell. */
+extern u8       D_801F6B3C[];
 /* The overlay's companion steps the wrappers enter. */
 
-extern u8       D_801F6B3C[];
+/* D_801F6B40 */
+extern Callback g_AreaBlackShipWalkHandlers[];
 /* D_801F6B48 */
 extern Callback g_AreaBlackShipLiftHandlers[];
 /* D_801F6B6C */

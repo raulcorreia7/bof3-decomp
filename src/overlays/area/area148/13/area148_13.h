@@ -47,8 +47,6 @@ extern s8                  g_PartyTrailOffset[32][2];
 /* The setup step the selector enters. */
 void func_801F37B8(s32 mode, s32 value);
 
-/* The ring the line's far end joins and the quad between its ends. */
-
 extern SceneTrigger D_801F615C[];
 
 #endif

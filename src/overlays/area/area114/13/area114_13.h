@@ -8,6 +8,4 @@
 
 extern u8 D_801454EC;
 
-/* Returns the script step the intro hands to the scene event. */
-
 #endif

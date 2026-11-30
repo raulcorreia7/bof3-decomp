@@ -22,6 +22,5 @@ extern Callback g_AreaSubStepHandlers[];
 /* The intro-controller state byte the request steps advance. */
 
 /* The overlay's companion step the wrapper enters. */
-/* The sprite-span step the handler enters. */
 
 #endif

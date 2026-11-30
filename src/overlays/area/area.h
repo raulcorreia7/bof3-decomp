@@ -310,6 +310,4 @@ void Area_ClaimSpawnSlot(void);
 s32  Area_UpdateSpawnSlots(void);
 void Area_DrawSpawnSlot(AreaSpawnSlot* slot);
 
-/* func_801F4A34 (area104/14), func_801F4F78 (area121/14) */
-
 #endif

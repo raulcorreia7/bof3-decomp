@@ -43,7 +43,6 @@ extern Callback            D_801F5308[];
 /* The overlay's gate the request wrapper tests. */
 /* The focus-point projection and the frame step the handlers enter. */
 s32 Area_StepSparkEmitters(void);
-/* The draw step that reads the three-word work position. */
 
 #include "area/effects.h"
 

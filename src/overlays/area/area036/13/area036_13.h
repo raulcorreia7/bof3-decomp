@@ -10,7 +10,6 @@
 extern void (*g_AreaModeHandlers[])(void);
 
 /* The scratchpad work object's loader hook. */
-/* Drains the copied position against the image's wall list. */
 
 /* The first row of the trigger band in the shared Area_TestStepTrigger body. */
 
