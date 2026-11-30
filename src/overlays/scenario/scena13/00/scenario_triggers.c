@@ -1,7 +1,9 @@
 /* scena13: scenario triggers. */
 #include "scena13_00.h"
 
-MATCH void func_801FA844(void) {
+static void GFX_PaletteCopyCapped(u32);
+
+MATCH static void func_801FA844(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {
@@ -204,7 +206,7 @@ MATCH void func_801FA844(void) {
 }
 
 /* Draws the area message and fades the palette in over its first 0x20 frames and out over its last 0x20. */
-MATCH void func_801FAFA0(s32 message, u8 frames) {
+MATCH static void func_801FAFA0(s32 message, u8 frames) {
     u16  elapsed;
     u16  limit;
     s32  total;
@@ -236,7 +238,7 @@ MATCH void func_801FAFA0(s32 message, u8 frames) {
 #include "overlays/scenario/shared/GFX_PaletteCopyCapped.h"
 
 /* func_801FB164 */
-MATCH void Scene_RestorePalette(void) {
+MATCH static void Scene_RestorePalette(void) {
     s32 i;
 
     i = 0;
@@ -247,7 +249,7 @@ MATCH void Scene_RestorePalette(void) {
     g_GfxPalettePending = (g_GfxPalettePending + 1u);
 }
 
-MATCH void func_801FB1B4(void) {
+MATCH static void func_801FB1B4(void) {
     u8* progress;
 
     switch (g_ScenarioState.step) {
@@ -307,32 +309,32 @@ MATCH void func_801FB1B4(void) {
 
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
-MATCH void func_801FB390(Actor* entity) {
+MATCH static void func_801FB390(Actor* entity) {
     entity->unk_7E = (entity->unk_7E + 1);
 }
 
 /* func_801FB3A4 */
-MATCH void Scene_Mode3BeginAtStep5(void) {
+MATCH static void Scene_Mode3BeginAtStep5(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 3;
     g_ScenarioState.step     = 5;
 }
 
 /* func_801FB3DC */
-MATCH void Scene_Mode6BeginAtStep25(void) {
+MATCH static void Scene_Mode6BeginAtStep25(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 6;
     g_ScenarioState.step     = 0x19;
 }
 
-MATCH void func_801FB414(void) {
+MATCH static void func_801FB414(void) {
     SYS_SetFlag(g_SceneFlags, 28);
     Scene_StartEvent(44, 0);
     g_SceneEventState.selection = 17;
 }
 
 /* func_801FB464 */
-MATCH s8 Scene_Scenario13TestStepTrigger(s32 x, s32 y) {
+MATCH static s8 Scene_Scenario13TestStepTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_STEEL_BEACH_FREIGHTER && g_GameCellType == 1 && SYS_TestFlag(g_SceneFlags, 14) == 0 && x == TO_COORD(66) + COORD_HALF && (u32)(FIX_INT(y) - 58) < 2U) {
         Game_SetScriptActive();
         g_ScenarioState.state_04 = 4;
@@ -428,7 +430,7 @@ MATCH s8 Scene_Scenario13TestStepTrigger(s32 x, s32 y) {
 }
 
 /* func_801FBA34 */
-MATCH s8 Scene_Scenario13TestArriveTrigger(s32 x, s32 y) {
+MATCH static s8 Scene_Scenario13TestArriveTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_DRAGNIER_SURFACE && g_GameCellType == 0 && SYS_TestFlag(g_SceneFlags, 0x1C) != 0 && SYS_TestFlag(g_SceneFlags, 0x1D) == 0 && FIX_INT(x) == 0x2E &&
         (u32)(FIX_INT(y) - 0x1F) < 4U) {
         Game_SetScriptActive();
@@ -456,7 +458,7 @@ MATCH s8 Scene_Scenario13TestArriveTrigger(s32 x, s32 y) {
     return 0;
 }
 
-MATCH void Scene_JoinPartyRyuAdultPecoMomo(void) {
+MATCH static void Scene_JoinPartyRyuAdultPecoMomo(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_MOMO, CHAR_ID_PECO, 0);
     g_Game.party_size = 0;
     Party_MemberJoin(CHAR_ID_RYU_ADULT);
@@ -465,7 +467,7 @@ MATCH void Scene_JoinPartyRyuAdultPecoMomo(void) {
 }
 
 /* func_801FBBC4 */
-MATCH void Party_SaveAndReplaceWithRyuReiNina(void) {
+MATCH static void Party_SaveAndReplaceWithRyuReiNina(void) {
     u8 slot;
 
     for (slot = 0; slot < 3; slot++) {
@@ -482,14 +484,14 @@ MATCH void Party_SaveAndReplaceWithRyuReiNina(void) {
 }
 
 /* func_801FBC88 */
-MATCH void Scene_LoadPartyRyuAdult(void) {
+MATCH static void Scene_LoadPartyRyuAdult(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_MOMO, CHAR_ID_NINA_ADULT, 0U);
     g_Game.party_size = 0;
     Party_MemberJoin(CHAR_ID_RYU_ADULT);
 }
 
 /* func_801FBCC4 */
-MATCH void Party_RestoreSavedParty(void) {
+MATCH static void Party_RestoreSavedParty(void) {
     u8 ids[3];
     u8 slot;
 
@@ -506,12 +508,12 @@ MATCH void Party_RestoreSavedParty(void) {
     }
 }
 
-MATCH void Scene_SetPartyRyuAdultMomoNinaAdult(void) {
+MATCH static void Scene_SetPartyRyuAdultMomoNinaAdult(void) {
     SCENE_SET_PARTY(CHAR_ID_RYU_ADULT, CHAR_ID_MOMO, CHAR_ID_NINA_ADULT);
 }
 
 /* func_801FBDD8 */
-MATCH void Party_ReplaceWithRyuReiGarr(void) {
+MATCH static void Party_ReplaceWithRyuReiGarr(void) {
     u8 ids[3];
     u8 slot;
 
@@ -528,17 +530,17 @@ MATCH void Party_ReplaceWithRyuReiGarr(void) {
 }
 
 /* func_801FBE98 */
-MATCH void Scene_JoinRei(void) {
+MATCH static void Scene_JoinRei(void) {
     Party_MemberJoin(CHAR_ID_REI);
     Party_LoadPalettes();
 }
 
 /* func_801FBEC0 */
-MATCH void Scene_JoinGarr(void) {
+MATCH static void Scene_JoinGarr(void) {
     Party_MemberJoin(CHAR_ID_GARR);
     Party_LoadPalettes();
 }
 
 /* func_801FBEE8 */
-MATCH void Scene_ModeIdle_801FBEE8(void) {
+MATCH static void Scene_ModeIdle_801FBEE8(void) {
 }

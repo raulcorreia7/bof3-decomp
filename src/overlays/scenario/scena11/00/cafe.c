@@ -3,7 +3,7 @@
 #include "area/map.h"
 
 /* func_801F83C8 */
-MATCH void Scene_CafeRun(void) {
+MATCH static void Scene_CafeRun(void) {
     u8           index;
     PartyMember* work;
 

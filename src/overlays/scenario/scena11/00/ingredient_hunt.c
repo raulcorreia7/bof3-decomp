@@ -3,7 +3,7 @@
 #include "area/map.h"
 
 /* func_801F7F08 */
-MATCH void Scene_IngredientHuntRun(void) {
+MATCH static void Scene_IngredientHuntRun(void) {
     u8  index;
     u8* name;
     u32 roll;
@@ -107,7 +107,7 @@ MATCH void Scene_IngredientHuntRun(void) {
     }
 }
 
-MATCH void func_801F82D8(s32 slot) {
+MATCH static void func_801F82D8(s32 slot) {
     Actor* work;
     Actor* other;
 

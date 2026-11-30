@@ -3,8 +3,13 @@
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
+static void Scene_Scenario15FanDrawTrail(s32* from, s32* to, u8 level);
+static void Scene_Scenario15FanDrawPanels(s32 value);
+static void Scene_Scenario15FanDrawBeams(s16 amount);
+static void Scene_Scenario15FanDrawBeamSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2);
+
 /* func_801D0C48 */
-MATCH void Scene_Scenario15FanStart(void) {
+MATCH static void Scene_Scenario15FanStart(void) {
     SELF(Actor)->pos.x.fixed      = TO_COORD(48) + COORD_HALF;
     SELF(Actor)->pos.y.fixed      = TO_COORD(116);
     SELF(Actor)->pos.z.fixed      = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, TO_COORD(116)));
@@ -18,7 +23,7 @@ MATCH void Scene_Scenario15FanStart(void) {
 }
 
 /* func_801D0CEC */
-MATCH void Scene_Scenario15FanGrow(void) {
+MATCH static void Scene_Scenario15FanGrow(void) {
     Actor* work = SELF(Actor);
 
     work->tint.bytes.rgb.r += 8;
@@ -34,7 +39,7 @@ MATCH void Scene_Scenario15FanGrow(void) {
 }
 
 /* func_801D0DB0 */
-MATCH void Scene_Scenario15FanHold(void) {
+MATCH static void Scene_Scenario15FanHold(void) {
     Scene_Scenario15FanDrawTrail(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, SELF(Actor)->tint.bytes.rgb.r);
     GFX_DrawColorFan(&SELF(Actor)->pos.x.fixed, SELF(Actor)->screen_x, 2);
 
@@ -46,7 +51,7 @@ MATCH void Scene_Scenario15FanHold(void) {
 }
 
 /* func_801D0E5C */
-MATCH void Scene_Scenario15FanPanelsIn(void) {
+MATCH static void Scene_Scenario15FanPanelsIn(void) {
     SELF(Actor)->tint.bytes.rgb.g += 0x40;
     if ((s8)SELF(Actor)->tint.bytes.rgb.g != 0) {
         Scene_Scenario15FanDrawPanels((u8)SELF(Actor)->tint.bytes.rgb.g);
@@ -62,7 +67,7 @@ MATCH void Scene_Scenario15FanPanelsIn(void) {
 }
 
 /* func_801D0F44 */
-MATCH void Scene_Scenario15FanPanelsOut(void) {
+MATCH static void Scene_Scenario15FanPanelsOut(void) {
     SELF(Actor)->tint.bytes.rgb.g -= 0x40;
     Scene_Scenario15FanDrawPanels(SELF(Actor)->tint.bytes.rgb.g);
     Scene_Scenario15FanDrawTrail(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, SELF(Actor)->tint.bytes.rgb.r);
@@ -76,7 +81,7 @@ MATCH void Scene_Scenario15FanPanelsOut(void) {
 }
 
 /* func_801D101C */
-MATCH void Scene_Scenario15FanBeams(void) {
+MATCH static void Scene_Scenario15FanBeams(void) {
     Scene_Scenario15FanDrawTrail(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, SELF(Actor)->tint.bytes.rgb.r);
     GFX_DrawColorFan(&SELF(Actor)->pos.x.fixed, SELF(Actor)->screen_x, 2);
     Scene_Scenario15FanDrawBeams(64);
@@ -89,7 +94,7 @@ MATCH void Scene_Scenario15FanBeams(void) {
 }
 
 /* func_801D10C4 */
-MATCH void Scene_Scenario15FanShrink(void) {
+MATCH static void Scene_Scenario15FanShrink(void) {
     if ((s16)SELF(Actor)->screen_x > 0) {
         SELF(Actor)->screen_x -= 0x10;
     }
@@ -108,7 +113,7 @@ MATCH void Scene_Scenario15FanShrink(void) {
 }
 
 /* func_801D11B4 */
-MATCH void Scene_Scenario15FanFade(void) {
+MATCH static void Scene_Scenario15FanFade(void) {
     Scene_Scenario15FanDrawBeams(SELF(Actor)->screen_x -= 4);
 
     if (TIMER_EXPIRED(SELF(Actor)->timer)) {
@@ -117,7 +122,7 @@ MATCH void Scene_Scenario15FanFade(void) {
 }
 
 /* func_801D1220 */
-MATCH void Scene_Scenario15FanDrawPanels(s32 value) {
+MATCH static void Scene_Scenario15FanDrawPanels(s32 value) {
     s32      front[3];
     s32      back[3];
     POLY_F4* prim;
@@ -162,7 +167,7 @@ MATCH void Scene_Scenario15FanDrawPanels(s32 value) {
 
 /* Draw a red line between two points with a fan at each end. */
 /* func_801D1370 */
-MATCH void Scene_Scenario15FanDrawBeam(s32* first, s32* second, s16 width) {
+MATCH static void Scene_Scenario15FanDrawBeam(s32* first, s32* second, s16 width) {
     LINE_F2* line;
     u16      size[2];
     u16      scale[2];
@@ -196,7 +201,7 @@ MATCH void Scene_Scenario15FanDrawBeam(s32* first, s32* second, s16 width) {
 }
 
 /* func_801D1540 */
-MATCH void Scene_Scenario15FanDrawBeamEnd(s32 x, s32 y, s16 radius, u16 angle) {
+MATCH static void Scene_Scenario15FanDrawBeamEnd(s32 x, s32 y, s16 radius, u16 angle) {
     POLY_G3* prim;
     u8       i;
 
@@ -216,7 +221,7 @@ MATCH void Scene_Scenario15FanDrawBeamEnd(s32 x, s32 y, s16 radius, u16 angle) {
 }
 
 /* func_801D1690 */
-MATCH void Scene_Scenario15FanDrawBeamSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
+MATCH static void Scene_Scenario15FanDrawBeamSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
     POLY_G4* poly;
     poly = GFX_CURSOR(POLY_G4);
     SetPolyG4(poly);
@@ -239,7 +244,7 @@ MATCH void Scene_Scenario15FanDrawBeamSides(s16 x1, s16 y1, s16 radius1, u16 ang
 }
 
 /* func_801D1914 */
-MATCH void Scene_Scenario15FanDrawBeams(s16 amount) {
+MATCH static void Scene_Scenario15FanDrawBeams(s16 amount) {
     VECTOR start;
     VECTOR end;
 
@@ -265,7 +270,7 @@ MATCH void Scene_Scenario15FanDrawBeams(s16 amount) {
 
 /* Two tinted slivers between the work position and its target, then eight stepped segments along the span. */
 /* func_801D1C1C */
-MATCH void Scene_Scenario15FanDrawTrail(s32* from, s32* to, u8 level) {
+MATCH static void Scene_Scenario15FanDrawTrail(s32* from, s32* to, u8 level) {
     POLY_G4* prim;
     TILE_1*  segment;
     Vec3S32  current;

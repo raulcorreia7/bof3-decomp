@@ -119,9 +119,6 @@ extern Callback g_SceneActorModeRoutines[];
 extern s32      D_801FA1A4[];
 extern s32      D_801FA1C4[];
 void            func_80196070(void);
-void            func_801F7084(SceneBox* box);
-void            func_801F732C(u8 v0, u8 v1, u8 v2, u8 v3, s32 shade0, s32 shade1);
-void            func_801F747C(void);
 void            func_801F75BC(u8 weight, u8 shade);
 extern Callback D_801FA1E4[];
 
@@ -140,14 +137,6 @@ extern Callback g_ScenePositionDispatch[];
 /* The eight 16-byte path points the scene's quad draws from; func_801F7084 stamps the box's eight corners into D_801FA240 and func_801F732C draws them. */
 extern ScenePathPoint D_801FA240[];
 
-void func_801F7EC0();
-
 void func_801F7CF0(SceneParticle* particle);
-
-void func_801F7FCC(void);
-
-SceneParticle* func_801F7FF8(void);
-
-s8 func_801F9DF4(s32 x, s32 y);
 
 #endif

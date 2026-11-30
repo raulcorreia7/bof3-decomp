@@ -1,6 +1,6 @@
 /* Draws one scan bar as two semi-transparent gradient quads across the screen above and below its line. */
 /* Scene_DrawScanBar (sce15ef2, sce15ef3) */
-MATCH void Scene_DrawScanBar(ScanBar* bar) {
+MATCH static void Scene_DrawScanBar(ScanBar* bar) {
     POLY_G4* poly;
     u8       parity;
     /* FAKE: the retail frame holds 0x10 bytes no statement explains. */

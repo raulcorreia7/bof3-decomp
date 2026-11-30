@@ -2,6 +2,10 @@
 #include "scena00_00.h"
 #include "area/map.h"
 
+static void func_801FBE88(void);
+static void Scene_ClearParty(void);
+static void Scene_ModeIdle_801FC810(void);
+
 /* Advances the scena00 transition sequence, handling input, camera state and audio cues. */
 MATCH void func_801FB924(void) {
     u16* counter;
@@ -171,7 +175,7 @@ MATCH void func_801FB924(void) {
 
 /* Scratchpad camera pointer cell, re-read on every use. */
 
-MATCH void func_801FBE88(void) {
+MATCH static void func_801FBE88(void) {
     u16* pad;
 
     pad           = &g_PadStates[0].pressed;
@@ -197,7 +201,7 @@ MATCH void func_801FBE88(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
 }
 
-MATCH void func_801FC01C(void) {
+MATCH static void func_801FC01C(void) {
     SceneSample* rec;
     u8*          base;
     s8           i;
@@ -261,7 +265,7 @@ typedef struct SceneLife {
     u8  unk_1A[0x0E];
 } SceneLife;
 
-MATCH void func_801FC3A0(void) {
+MATCH static void func_801FC3A0(void) {
     SceneSample* rec;
     SceneLife*   dst;
     u8*          src_base;
@@ -332,7 +336,7 @@ MATCH void Scene_DispatchActor(Actor* entity) {
 }
 
 /* func_801FC810 */
-MATCH void Scene_ModeIdle_801FC810(void) {
+MATCH static void Scene_ModeIdle_801FC810(void) {
 }
 
 /* Step trigger: entry_08 of the scenario, called by Area_IsStepBlocked with its handler_x (x >> 16 is compared with the column). */

@@ -3,7 +3,7 @@
 #include "area/map.h"
 
 /* func_801FB8A0 */
-MATCH void Scene_DaunaMineWorkerPart1Run(void) {
+MATCH static void Scene_DaunaMineWorkerPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScriptVars[0] = 0x0A;
@@ -51,7 +51,7 @@ MATCH void Scene_DaunaMineWorkerPart1Run(void) {
 }
 
 /* func_801FBA70 */
-MATCH void Scene_DaunaMineWorkerPart2Run(void) {
+MATCH static void Scene_DaunaMineWorkerPart2Run(void) {
     u8            index;
     SpawnedActor* actor;
 

@@ -3,7 +3,7 @@
 #include "area/map.h"
 
 /* func_801FA548 */
-MATCH void Scene_BalioSunderPart1Run(void) {
+MATCH static void Scene_BalioSunderPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             SND_SeqStop(0, 0);
@@ -153,7 +153,7 @@ MATCH void Scene_BalioSunderPart1Run(void) {
 }
 
 /* func_801FAA68 */
-MATCH void Scene_BalioSunderPart2Run(void) {
+MATCH static void Scene_BalioSunderPart2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScriptVars[0]      = 1;
@@ -205,7 +205,7 @@ MATCH void Scene_BalioSunderPart2Run(void) {
 }
 
 /* func_801FAC54 */
-MATCH void Scene_BalioSunderPart3Run(void) {
+MATCH static void Scene_BalioSunderPart3Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {
@@ -300,5 +300,5 @@ MATCH void Scene_BalioSunderPart3Run(void) {
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801FB0E8 */
-MATCH void Scene_ModeIdle_801FB0E8(void) {
+MATCH static void Scene_ModeIdle_801FB0E8(void) {
 }

@@ -3,7 +3,7 @@
 #include "area/map.h"
 
 /* func_801F7C38 */
-MATCH void Scene_ManorCourtyardPart1Run(void) {
+MATCH static void Scene_ManorCourtyardPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScenarioState.step = 1;
@@ -126,11 +126,11 @@ MATCH void Scene_ManorCourtyardPart1Run(void) {
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801F8068 */
-MATCH void Scene_ModeIdle_801F8068(void) {
+MATCH static void Scene_ModeIdle_801F8068(void) {
 }
 
 /* func_801F8070 */
-MATCH void Scene_ManorCourtyardPart3Run(void) {
+MATCH static void Scene_ManorCourtyardPart3Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScenarioState.step = 1;
@@ -187,7 +187,7 @@ MATCH void Scene_ManorCourtyardPart3Run(void) {
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801F8264 */
-MATCH void Scene_ManorCourtyardPart4Run(void) {
+MATCH static void Scene_ManorCourtyardPart4Run(void) {
     u8* state;
 
     state = &g_ScenarioState.step;

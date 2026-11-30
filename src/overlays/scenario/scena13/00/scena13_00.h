@@ -21,10 +21,6 @@ extern Callback g_SceneFrameRoutines[];
 /* D_801FBF54 */
 extern Callback g_SceneStateRoutines[];
 
-void func_801F70DC(void);
-void func_801F7568(void);
-void func_801F9E70(u16 phase);
-
 extern u8 D_801460FB;
 
 extern u8                 D_8014623B;

@@ -4,7 +4,7 @@
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-MATCH void func_801FC380(void) {
+MATCH static void func_801FC380(void) {
     switch (g_ScenarioState.step) {
         case 0:
             func_801FC8A0(0x91);
@@ -85,7 +85,7 @@ MATCH void func_801FC380(void) {
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-MATCH void func_801FC6A8(void) {
+MATCH static void func_801FC6A8(void) {
     u8* state;
     u8  next;
 
@@ -114,7 +114,7 @@ MATCH void func_801FC6A8(void) {
     }
 }
 
-MATCH void func_801FC778(void) {
+MATCH static void func_801FC778(void) {
     u8* state;
 
     state = &g_ScenarioState.step;
@@ -149,15 +149,15 @@ MATCH void func_801FC808(void) {
 }
 
 /* Give the lead party member a field actor of type 6: claim a free slot and seed its row from the member. */
-MATCH void func_801FC8A0(s32 variant){ACTOR_SEED_PARTY_SLOT(0, D_801FD5C0, 6, variant + 112)}
+MATCH static void func_801FC8A0(s32 variant){ACTOR_SEED_PARTY_SLOT(0, D_801FD5C0, 6, variant + 112)}
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
 /* func_801FCA98 */
-MATCH void Scene_ModeIdle_801FCA98(void) {
+MATCH static void Scene_ModeIdle_801FCA98(void) {
 }
 
 /* func_801FCAA0 */
-MATCH void Scene_Mode21Begin(void) {
+MATCH static void Scene_Mode21Begin(void) {
     if (SYS_TestFlag(g_SceneFlags, 2) == 0) {
         SYS_SetFlag(g_SceneFlags, 2U);
         Game_SetScriptActive();
@@ -171,7 +171,7 @@ MATCH void Scene_Mode21Begin(void) {
 }
 
 /* func_801FCB1C */
-MATCH void Scene_ContestOuterPart5Begin(void) {
+MATCH static void Scene_ContestOuterPart5Begin(void) {
     SYS_SetFlag(g_SceneFlags, 11);
     Game_SetScriptActive();
     g_ScriptVars[0]          = 0;
@@ -183,19 +183,19 @@ MATCH void Scene_ContestOuterPart5Begin(void) {
 }
 
 /* func_801FCB80 */
-MATCH void Scene_Mode12Begin(void) {
+MATCH static void Scene_Mode12Begin(void) {
     Game_SetScriptActive();
     SCRIPT_VARS_CLEAR_ALL();
     g_ScenarioState.step     = 0;
     g_ScenarioState.state_04 = 12;
 }
 
-MATCH void func_801FCBD4(void) {
+MATCH static void func_801FCBD4(void) {
     SCENE_ENTER_STATE_13();
 }
 
 /* func_801FCC28 */
-MATCH void Scene_ContestFirstFightBegin(void) {
+MATCH static void Scene_ContestFirstFightBegin(void) {
     Game_SetScriptActive();
     SCRIPT_VARS_CLEAR_EXCEPT_CHOICE();
     g_ScenarioState.step     = 0;
@@ -203,7 +203,7 @@ MATCH void Scene_ContestFirstFightBegin(void) {
 }
 
 /* func_801FCC74 */
-MATCH void Scene_EmitaiFightBegin(void) {
+MATCH static void Scene_EmitaiFightBegin(void) {
     Game_SetScriptActive();
     SCRIPT_VARS_CLEAR_EXCEPT_CHOICE();
     g_ScenarioState.step     = 0;
@@ -211,18 +211,18 @@ MATCH void Scene_EmitaiFightBegin(void) {
 }
 
 /* func_801FCCC0 */
-MATCH void Scene_GarrFightPart1Begin(void) {
+MATCH static void Scene_GarrFightPart1Begin(void) {
     Game_SetScriptActive();
     SCRIPT_VARS_CLEAR_EXCEPT_CHOICE();
     g_ScenarioState.step     = 0;
     g_ScenarioState.state_04 = 18;
 }
 
-MATCH void func_801FCD0C(void) {
+MATCH static void func_801FCD0C(void) {
     SCENE_ENTER_STATE_13();
 }
 
-MATCH s32 func_801FCD60(void) {
+MATCH static s32 func_801FCD60(void) {
     return 0;
 }
 
@@ -237,7 +237,7 @@ MATCH s32 func_801FCD60(void) {
     g_ScenarioState.state_04 = state
 
 /* func_801FCD68 */
-MATCH s8 Scene_Scenario5TestStepTrigger(s32 x, s32 y) {
+MATCH static s8 Scene_Scenario5TestStepTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_PLANT) {
         if (SYS_TestFlag(g_SceneFlags, 9) && SYS_TestFlag(g_SceneFlags, 11) == 0 && (x == TO_COORD(77) || x == TO_COORD_HALF(77)) && (u32)(y - TO_COORD(33)) <= TO_COORD_HALF(4)) {
             SCENE_ENTER_STATE(7);
@@ -290,20 +290,20 @@ MATCH s8 Scene_Scenario5TestStepTrigger(s32 x, s32 y) {
 }
 
 /* func_801FD110 */
-MATCH s8 Scene_Scenario5TestCellTrigger(s32 x, s32 y) {
+MATCH static s8 Scene_Scenario5TestCellTrigger(s32 x, s32 y) {
     SCENE_PROBE_POSITION(D_801FD668, 2, D_801FD674);
 }
 
-MATCH s32 func_801FD178(void) {
+MATCH static s32 func_801FD178(void) {
     SCENA05_START_SCENE(0x26, 1);
 }
 
-MATCH s32 func_801FD208(void) {
+MATCH static s32 func_801FD208(void) {
     SCENA05_START_SCENE(0x25, 0x19);
 }
 
 /* func_801FD298 */
-MATCH void Scene_JoinMomoNinaPeco(void) {
+MATCH static void Scene_JoinMomoNinaPeco(void) {
     g_Characters[g_CharSlot[6]].party_flags |= PARTY_FLAG_JOINED;
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_MOMO);
@@ -312,59 +312,59 @@ MATCH void Scene_JoinMomoNinaPeco(void) {
 }
 
 /* func_801FD30C */
-MATCH void Party_JoinNinaYoung(void) {
+MATCH static void Party_JoinNinaYoung(void) {
     Party_MemberJoin(CHAR_ID_NINA_YOUNG);
 }
 
 /* func_801FD32C */
-MATCH void Party_JoinMomo(void) {
+MATCH static void Party_JoinMomo(void) {
     Party_MemberJoin(CHAR_ID_MOMO);
 }
 
 /* func_801FD34C */
-MATCH void Party_JoinPeco(void) {
+MATCH static void Party_JoinPeco(void) {
     Party_MemberJoin(CHAR_ID_PECO);
 }
 
 /* func_801FD36C */
-MATCH void Party_JoinRyuYoung(void) {
+MATCH static void Party_JoinRyuYoung(void) {
     Party_MemberJoin(CHAR_ID_RYU_YOUNG);
 }
 
 /* func_801FD38C */
-MATCH void Party_LoadAndJoinMomo(void) {
+MATCH static void Party_LoadAndJoinMomo(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, 0U);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_MOMO);
 }
 
 /* func_801FD3C8 */
-MATCH void Scene_JoinNinaYoung(void) {
+MATCH static void Scene_JoinNinaYoung(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, 0U);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_NINA_YOUNG);
 }
 
 /* func_801FD404 */
-MATCH void Party_LoadAndJoinPeco(void) {
+MATCH static void Party_LoadAndJoinPeco(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_PECO, 0U);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_PECO);
 }
 
 /* func_801FD440 */
-MATCH void Party_JoinGarr(void) {
+MATCH static void Party_JoinGarr(void) {
     Party_MemberJoin(CHAR_ID_GARR);
 }
 
 #include "overlays/scenario/shared/Scene_JoinNina.h"
 
-MATCH void Scene_JoinNina_801FD49C(void) {
+MATCH static void Scene_JoinNina_801FD49C(void) {
     SCENE_JOIN_NINA();
 }
 
 /* func_801FD4D8 */
-MATCH void Scene_RemoveMomoNina(void) {
+MATCH static void Scene_RemoveMomoNina(void) {
     Party_MemberRemove(CHAR_ID_MOMO);
     Party_MemberRemove(CHAR_ID_NINA_YOUNG);
     Party_LoadPalettes();
@@ -377,7 +377,7 @@ MATCH void Scene_RemoveMomoNina(void) {
 #include "overlays/scenario/shared/Scene_RemovePeco.h"
 
 /* func_801FD580 */
-MATCH void Scene_RemoveRyuYoung(void) {
+MATCH static void Scene_RemoveRyuYoung(void) {
     Party_MemberRemove(CHAR_ID_RYU_YOUNG);
     Party_LoadPalettes();
 }

@@ -3,7 +3,7 @@
 #include "area/map.h"
 
 /* func_801FA1F0 */
-MATCH void Scene_ManorRoofRun(void) {
+MATCH static void Scene_ManorRoofRun(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScriptVars[2]      = 1;

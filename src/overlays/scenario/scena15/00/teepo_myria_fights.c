@@ -2,7 +2,7 @@
 #include "scena15_00.h"
 
 /* func_801FC1D8 */
-MATCH void Scene_TeepoMyriaFightsRun(void) {
+MATCH static void Scene_TeepoMyriaFightsRun(void) {
     u8* state;
     u8* mode;
     u8  slot;
@@ -232,7 +232,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
     }
 }
 
-MATCH void func_801FCA3C(u32 mode) {
+MATCH static void func_801FCA3C(u32 mode) {
     u8  row;
     u16 col;
     u32 row_base;

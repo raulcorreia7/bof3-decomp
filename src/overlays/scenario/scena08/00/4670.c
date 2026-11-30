@@ -8,7 +8,7 @@
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
 /* func_801FB270 */
-MATCH void Scene_Mode3Run(void) {
+MATCH static void Scene_Mode3Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             *(u32*)g_ScriptVars = 0;

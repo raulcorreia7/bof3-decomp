@@ -1,6 +1,6 @@
 /* Clears every scan bar. */
 /* func_801D15B0 (sce15ef2), func_801D25C0 (sce15ef3) */
-MATCH void Scene_ClearScanBars(void) {
+MATCH static void Scene_ClearScanBars(void) {
     s32      index;
     ScanBar* bar;
 

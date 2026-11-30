@@ -3,7 +3,7 @@
 #include "area/map.h"
 
 /* func_801F778C */
-MATCH void Scene_ZigBoatPart1Run(void) {
+MATCH static void Scene_ZigBoatPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_GameFlags |= 8;
@@ -174,7 +174,7 @@ MATCH void Scene_ZigBoatPart1Run(void) {
 }
 
 /* func_801F7BFC */
-MATCH void Scene_ZigBoatPart2Run(void) {
+MATCH static void Scene_ZigBoatPart2Run(void) {
     u8* state;
     s32 next;
 

@@ -1,7 +1,9 @@
 /* scena13: one object of the overlay link; its role is not known yet. */
 #include "scena13_00.h"
 
-MATCH void func_801F9570(void) {
+static void func_801F9E70(u16 phase);
+
+MATCH static void func_801F9570(void) {
     u8* state;
 
     switch (g_ScenarioState.step) {
@@ -121,7 +123,7 @@ MATCH void func_801F9570(void) {
     }
 }
 
-MATCH void func_801F9A44(void) {
+MATCH static void func_801F9A44(void) {
     u8   index;
     u32  angle;
     u32* angle_cell;
@@ -258,7 +260,7 @@ MATCH void func_801F9A44(void) {
     }
 }
 
-MATCH void func_801F9E70(u16 phase) {
+MATCH static void func_801F9E70(u16 phase) {
     s16 volume;
     s32 wave;
 
