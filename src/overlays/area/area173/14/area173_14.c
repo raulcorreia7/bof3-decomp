@@ -102,7 +102,7 @@ INCLUDE_ASM(Area_MyriaStationSetTileCodes);
 MATCH void Area_MyriaStationCopyRect(s32 source_y, s32 dest_y) {
     RECT rect;
     setRECT(&rect, 576, source_y + 256, 88, 48);
-    SetDrawMove((DR_MOVE*)g_GfxPrimCursor, &rect, 576, dest_y + 256);
+    SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, 576, dest_y + 256);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MOVE));
 }
 
@@ -248,7 +248,7 @@ MATCH void Area_MyriaStationDoorDrawPart(s32 frame) {
     }
     slot = D_1F800034_U16;
     while (part < D_801F52E9[frame][0]) {
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         slot[0] = (D_801F4F14[part].x << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
@@ -382,9 +382,9 @@ MATCH void Area_MyriaStationPanelDraw(s32 mode, s32 value) {
     i = 0;
     do {
         tpage = getTPage(1, 0, 320, 256);
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, tpage, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, tpage, 0);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (s8)value, sizeof(DR_MODE));
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         for (j = 0; j < 4; j++) {
@@ -476,7 +476,7 @@ MATCH void Area_Update(void) {
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_FIELD_SCENE, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256));
 
     for (i = 0; i < 2; i++) {
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         bias                      = D_801F4ED4[AREA_ROW_SCALE_OFFSET + i];

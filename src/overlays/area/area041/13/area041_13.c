@@ -12,7 +12,7 @@ MATCH s32 Area_RunStep_801F2C04(void) {
 MATCH void Area_SlideStart(void) {
     u8 idx;
 
-    SELF(Actor)->param.unk_0B = SELF(Actor)->pos.x.part.integer;
+    SELF(Actor)->param.unk_0B = COORD_INT(SELF(Actor)->pos.x);
     idx                       = SELF(Actor)->param.unk_0B;
     if (SYS_TestFlag(g_SceneFlagRows[D_801F42CC[idx]], D_801F42D0[idx])) {
         SELF(Actor)->header.step = 3;
@@ -69,7 +69,7 @@ MATCH void Area_SlideDraw(void) {
     i    = 0;
     quad = g_ScratchPadVectors;
     do {
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         quad[0].vx = quad[1].vx = quad[2].vx = quad[3].vx = SELF(Actor)->pos.x.fixed;
@@ -98,7 +98,7 @@ MATCH void Area_SlideDrawTop(void) {
     long      depth;
     long      flag;
 
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
 
@@ -217,7 +217,7 @@ MATCH void Area_ToppleCrash(void) {
     quad = g_ScratchPadVectors;
     sxy  = (u16*)D_1F800034;
     for (i = 0; i < 0xE; i += 2) {
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         setVector(quad, SELF(Actor)->pos.x.fixed + D_801F4344[i] * 0x80 + (s8)D_801F4354[i] * SELF(Actor)->timer * 8,
@@ -257,7 +257,7 @@ MATCH void Area_ToppleDrawFallen(void) {
     cell_y = D_801F4364 + 1;
     cell_x = cell_y - 1;
     for (; i < 6; i++) {
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         quad[0].vx = quad[1].vx = (*cell_x << 7) - (AREA_CELL_ORIGIN - AREA_CELL_HALF);
@@ -299,7 +299,7 @@ MATCH void Area_ToppleDrawTilted(s32 angle) {
     SetTransMatrix(&matrix);
 
     for (i = 0; i < 2; i++) {
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = 0;

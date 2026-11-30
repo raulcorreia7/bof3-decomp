@@ -81,11 +81,11 @@ MATCH void func_801EF030(s32 x, s32 y, u16 radius, s32 phase) {
     tpage = GetTPage(0x3C0, 0x100, 0, 0);
     GFX_ADD_DRAW_MODE(tpage);
     for (i = 0; i < 2; i++) {
-        prim = (POLY_F3*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_F3);
         SetPolyF3(prim);
         setXY3(prim, points[i].vx, points[i].vy, points[i + 2].vx, points[i + 2].vy, points[i + 4].vx, points[i + 4].vy);
         setRGB0(prim, 0xFF, 0xFF, 0);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_F3));
     }
 }
@@ -201,7 +201,7 @@ MATCH void func_801EF1FC(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2) {
             centre.vy = (centre.vy * x2) >> 8;
             centre.vz = (centre.vz * x2) >> 8;
 
-            prim = (POLY_G4*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(POLY_G4);
             SetPolyG4(prim);
             setXY4(prim, x0 + centre.vx + quad_x[0], y0 + centre.vy + quad_y[0], x0 + centre.vx + quad_x[1], y0 + centre.vy + quad_y[1], x0 + centre.vx + quad_x[2], y0 + centre.vy + quad_y[2],
                    x0 + centre.vx + quad_x[3], y0 + centre.vy + quad_y[3]);
@@ -213,10 +213,10 @@ MATCH void func_801EF1FC(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2) {
             prim->b2            = 0;
             prim->r3 = prim->g3 = ring_light[j + 1];
             prim->b3            = 0;
-            SetSemiTrans(prim, 1);
+            PSX_SET_SEMI_TRANSPARENT(prim);
             GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G4));
 
-            prim = (POLY_G4*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(POLY_G4);
             SetPolyG4(prim);
             setXY4(prim, x0 + centre.vx + quad_x[0], y0 - centre.vy - quad_y[0], x0 + centre.vx + quad_x[1], y0 - centre.vy - quad_y[1], x0 + centre.vx + quad_x[2], y0 - centre.vy - quad_y[2],
                    x0 + centre.vx + quad_x[3], y0 - centre.vy - quad_y[3]);
@@ -228,7 +228,7 @@ MATCH void func_801EF1FC(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2) {
             prim->b2            = 0;
             prim->r3 = prim->g3 = ring_mirror[j + 1];
             prim->b3            = 0;
-            SetSemiTrans(prim, 1);
+            PSX_SET_SEMI_TRANSPARENT(prim);
             GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G4));
         }
     }

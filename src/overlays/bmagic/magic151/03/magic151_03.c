@@ -190,17 +190,17 @@ MATCH void BMagic_AccessionMerge(void) {
         }
     }
     func_801DE1B0(g_Battle.active_battler);
-    g_Game.members[0]                    = g_Game.members[g_Battle.active_battler];
-    g_Game.members[0].slot               = 0;
-    g_Game.members[0].pos.x.fixed        = g_EncounterOriginX;
-    g_Game.members[0].pos.y.fixed        = g_EncounterOriginY;
-    g_Game.members[0].pos.z.part.integer = Area_HeightSample(g_EncounterOriginX, g_EncounterOriginY);
-    D_801EC364                           = g_EncounterOriginX;
-    D_801EC368                           = g_EncounterOriginY;
-    D_801EC36C                           = TO_COORD(Area_HeightSample(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed));
-    g_Game.members[1].header.flags       = 0;
-    g_Game.members[2].header.flags       = 0;
-    g_Battle.active_battler              = 0;
+    g_Game.members[0]                  = g_Game.members[g_Battle.active_battler];
+    g_Game.members[0].slot             = 0;
+    g_Game.members[0].pos.x.fixed      = g_EncounterOriginX;
+    g_Game.members[0].pos.y.fixed      = g_EncounterOriginY;
+    COORD_INT(g_Game.members[0].pos.z) = Area_HeightSample(g_EncounterOriginX, g_EncounterOriginY);
+    D_801EC364                         = g_EncounterOriginX;
+    D_801EC368                         = g_EncounterOriginY;
+    D_801EC36C                         = TO_COORD(Area_HeightSample(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed));
+    g_Game.members[1].header.flags     = 0;
+    g_Game.members[2].header.flags     = 0;
+    g_Battle.active_battler            = 0;
     g_Battle.flags |= BATTLE_STATE_RELOAD_PARTY;
     g_Battle.unk_EF             = g_Battle.party_count;
     g_Battle.party_count        = 1;
@@ -485,11 +485,11 @@ MATCH void BMagic_AccessionDrawDome(void) {
             x                            = (g_ScratchPadVectors[3].vx << 9) + SELF(PartyMember)->pos.x.fixed;
             y                            = (g_ScratchPadVectors[3].vy << 9) + SELF(PartyMember)->pos.y.fixed;
             tpage                        = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
-            SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+            SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
             Area_CellAddPrim(x, y, 1, sizeof(DR_MODE));
-            prim = (POLY_F4*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(POLY_F4);
             SetPolyF4(prim);
-            SetSemiTrans(prim, 1);
+            PSX_SET_SEMI_TRANSPARENT(prim);
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                           &depth, &flag);
             setRGB0(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5]);
@@ -538,11 +538,11 @@ MATCH void BMagic_AccessionDrawFlare(void) {
         x                            = (g_ScratchPadVectors[3].vx << 9) + SELF(PartyMember)->pos.x.fixed;
         y                            = (g_ScratchPadVectors[3].vy << 9) + SELF(PartyMember)->pos.y.fixed;
         tpage                        = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
         Area_CellAddPrim(x, y, 1, sizeof(DR_MODE));
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         setRGB0(prim, 1, 1, 1);
@@ -646,7 +646,7 @@ MATCH void BMagic_AccessionDrawRay(u8 azimuth, u8 polar) {
         tpage                     = getTPage(TPAGE_DEPTH_4BIT, SELF(PartyMember)->param.tick, 320, 256);
         SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
         Area_CellAddPrim(x, y, 2, sizeof(DR_MODE));
-        prim = (LINE_F2*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(LINE_F2);
         SetLineF2(prim);
         SetSemiTrans(prim, SELF(PartyMember)->param.tick);
         RotTransPers(&g_ScratchPadVectors[0], (long*)&prim->x0, &depth, &flag);

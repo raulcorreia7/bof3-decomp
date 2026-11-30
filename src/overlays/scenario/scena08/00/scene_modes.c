@@ -43,20 +43,23 @@ MATCH void Scene_RunActorMode(void) {
     SYS_DISPATCH_TASK(g_SceneActorModeRoutines, 1, g_Self);
 }
 
-MATCH void func_801F70C0(void) {
+/* func_801F70C0 */
+MATCH void Scene_SparkleStart(void) {
     u8 i;
 
     SCENA08_SPARKLE_START(i, EMI_SE_ID(SND_BANK_AREA, 0x08));
 }
 
-MATCH void func_801F7164(void) {
+/* func_801F7164 */
+MATCH void Scene_SparkleGrow(void) {
     u16 count;
     u16 timer;
 
     SCENA08_SPARKLE_STEP(count, timer, 0x96);
 }
 
-MATCH void func_801F7200(void) {
+/* func_801F7200 */
+MATCH void Scene_SparkleWait(void) {
     func_801F8534();
     SELF(Actor)->script_pc += RANDOM_MASK(BYTE_MASK);
     if (g_ScriptVars[0] == 0xB) {
@@ -65,7 +68,8 @@ MATCH void func_801F7200(void) {
     }
 }
 
-MATCH void func_801F7268(void) {
+/* func_801F7268 */
+MATCH void Scene_SparkleShrink(void) {
     u16 timer;
 
     func_801F8534();
@@ -84,7 +88,8 @@ MATCH void func_801F7268(void) {
     }
 }
 
-MATCH void func_801F7320(void) {
+/* func_801F7320 */
+MATCH void Scene_SparkleRingTighten(void) {
     u16 count;
     u16 timer;
 
@@ -101,26 +106,30 @@ MATCH void func_801F7320(void) {
     }
 }
 
-MATCH void func_801F73D4(void) {
+/* func_801F73D4 */
+MATCH void Scene_SparkleRingGrow(void) {
     Actor* work;
 
     SCENA08_SCREEN_EFFECT_STEP(work, 0x10);
 }
 
-MATCH void func_801F743C(void) {
+/* func_801F743C */
+MATCH void Scene_SmallSparkleStart(void) {
     u8 i;
 
     SCENA08_SPARKLE_START(i, EMI_SE_ID(SND_BANK_AREA, 0x02));
 }
 
-MATCH void func_801F74E0(void) {
+/* func_801F74E0 */
+MATCH void Scene_SmallSparkleGrow(void) {
     u16 count;
     u16 timer;
 
     SCENA08_SPARKLE_STEP(count, timer, 0x2D);
 }
 
-MATCH void func_801F757C(void) {
+/* func_801F757C */
+MATCH void Scene_SmallSparkleWait(void) {
     func_801F8534();
     SELF(Actor)->script_pc += RANDOM_MASK(BYTE_MASK);
     if (g_ScriptVars[0] == 0xB) {
@@ -130,7 +139,8 @@ MATCH void func_801F757C(void) {
 }
 
 /* Draws the sprite at its projected position, advances the animation, and ends the effect when its frame timer runs out. */
-MATCH void func_801F75E4(void) {
+/* func_801F75E4 */
+MATCH void Scene_SmallSparkleRingTighten(void) {
     u16 count;
     u16 timer;
 
@@ -169,7 +179,8 @@ MATCH void func_801F7688(void) {
     func_801F85F0((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, (s16)SELF(Actor)->unk_32);
 }
 
-MATCH void func_801F774C(void) {
+/* func_801F774C */
+MATCH void Scene_SparkleRingShrink(void) {
     Actor* work;
 
     SCENA08_SCREEN_EFFECT_STEP(work, -0x10);
@@ -182,9 +193,9 @@ MATCH void func_801F77B4(Scena08Billboard* sprite) {
     DVECTOR   scale;
     VECTOR    pos;
 
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     screen.vx = sprite->size >> 6;
     pos       = sprite->pos;
     pos.vz <<= 8;
@@ -447,7 +458,7 @@ MATCH void func_801F8108(s32 x, s32 y) {
     rect.y  = y + frame_y;
     rect.w  = width;
     rect.h  = height;
-    SetDrawMove((DR_MOVE*)g_GfxPrimCursor, &rect, 832, 256);
+    SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, 832, 256);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MOVE));
 
     rect.x  = x;
@@ -455,7 +466,7 @@ MATCH void func_801F8108(s32 x, s32 y) {
     rect.y  = y + frame_y;
     rect.w  = width;
     rect.h  = height;
-    SetDrawMove((DR_MOVE*)g_GfxPrimCursor, &rect, 832, 384);
+    SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, 832, 384);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MOVE));
 }
 
@@ -576,7 +587,7 @@ MATCH void func_801F85F0(s16 x, s16 y, s16 radius) {
     count = 0;
     angle = 0xFC00;
     do {
-        prim = (POLY_GT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_GT4);
         SetPolyGT4(prim);
         SetSemiTrans(prim, 0);
         a        = angle;
@@ -608,7 +619,7 @@ MATCH void func_801F85F0(s16 x, s16 y, s16 radius) {
         setTPage(prim, TPAGE_DEPTH_15BIT, TPAGE_ABR_HALF, 0x340, 0x100);
         GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_GT4));
 
-        prim = (POLY_GT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_GT4);
         SetPolyGT4(prim);
         SetSemiTrans(prim, 0);
         prim->x0 = x;
@@ -774,9 +785,9 @@ MATCH void func_801F9688(void) {
     angle    = 0;
     i        = 0;
     do {
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY2(prim, inner.vx, inner.vy, outer.vx, outer.vy);
         angle += 0x100;
         inner.vx = SCREEN_HALF_WIDTH + FIXED_MUL(rcos((u16)angle), 80);
@@ -978,7 +989,7 @@ MATCH void func_801F9F8C(WorldPos* pos, s32 unused, s16 jitter, s32 layer) {
     s32      depth;
     s32      root;
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 0x3C0, 0x100) & 0xFFFF, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 0x3C0, 0x100) & 0xFFFF, 0);
     {
         Coord cell_x = {pos->x.fixed};
         Coord cell_y = {pos->y.fixed};
@@ -993,9 +1004,9 @@ MATCH void func_801F9F8C(WorldPos* pos, s32 unused, s16 jitter, s32 layer) {
     depth = layer;
     for (i = -scale.vx; i <= scale.vx; i++) {
         root = SquareRoot0((scale.vx * scale.vx) - (i * i));
-        line = (LINE_F2*)g_GfxPrimCursor;
+        line = GFX_CURSOR(LINE_F2);
         SetLineF2(line);
-        SetSemiTrans(line, 1);
+        PSX_SET_SEMI_TRANSPARENT(line);
         line->x0 = jitter + (screen.vx + FIXED_MUL(rsin((u16)angle), 16)) - root;
         line->x1 = root + (jitter + (screen.vx + FIXED_MUL(rsin((u16)angle), 16)));
         line->y0 = line->y1 = screen.vy + i;
@@ -1018,9 +1029,9 @@ MATCH void func_801FA19C(WorldPos* pos, s32* vx) {
 
     GFX_SET_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 960, 256));
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
-    prim = (LINE_G2*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(LINE_G2);
     SetLineG2(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     Camera_SetMatrix(&camera);
     Camera_ProjectPoint(&pos->x.fixed, &xy);
     setXY0(prim, xy.vx, xy.vy);
@@ -1043,7 +1054,7 @@ MATCH void Scene_ModeStart(void) {
     g_ScriptVarsWord = 0;
     D_80146872       = 1;
     Party_RebuildAllStats();
-    func_801FE12C();
+    Scene_ReplacePassportWithOldPassport();
     SYS_SetFlag(&D_80144EC8[0x60], 67);
 }
 
@@ -1197,7 +1208,8 @@ MATCH void Scene_ModeRun(void) {
 MATCH void Scene_ModeIdle(void) {
 }
 
-MATCH void func_801FABA0(void) {
+/* func_801FABA0 */
+MATCH void Scene_Mode1Run(void) {
     SpawnedActor* actor;
     SpawnedActor* spawned;
     u8*           character;
@@ -1341,7 +1353,8 @@ MATCH void func_801FABA0(void) {
     }
 }
 
-MATCH void func_801FB168(void) {
+/* func_801FB168 */
+MATCH void Scene_Mode2Run(void) {
     u8* step;
 
     step = &g_ScenarioState.step;

@@ -74,25 +74,25 @@ MATCH void BMagic_RemedyOrbitRun(void) {
 
 /* func_801EF130 */
 MATCH void BMagic_RemedyOrbitStart(void) {
-    SELF(PartyMember)->pos.x.fixed        = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed        = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.part.integer = g_BattleEffectBattler->pos.z.part.integer + 0x2C0;
-    SELF(PartyMember)->unk_25             = 0x1D;
-    SELF(PartyMember)->unk_26             = 0;
-    SELF(PartyMember)->scale.x            = 0x10000;
-    SELF(PartyMember)->scale.y            = 0x10000;
-    SELF(PartyMember)->unk_48             = 1;
-    SELF(PartyMember)->unk_27             = 0xA0;
-    SELF(PartyMember)->unk_28             = 0;
-    SELF(PartyMember)->unk_24             = 4;
-    SELF(PartyMember)->unk_5D             = 0;
-    SELF(PartyMember)->unk_5E             = 0;
-    SELF(PartyMember)->unk_5F             = 0;
-    SELF(PartyMember)->unk_5C             = 0;
-    SELF(PartyMember)->unk_2A             = 0;
-    SELF(PartyMember)->unk_29             = 4;
-    SELF(PartyMember)->unk_2C.value       = 0;
-    SELF(PartyMember)->unk_2B             = 0;
+    SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed;
+    COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(g_BattleEffectBattler->pos.z) + 0x2C0;
+    SELF(PartyMember)->unk_25           = 0x1D;
+    SELF(PartyMember)->unk_26           = 0;
+    SELF(PartyMember)->scale.x          = 0x10000;
+    SELF(PartyMember)->scale.y          = 0x10000;
+    SELF(PartyMember)->unk_48           = 1;
+    SELF(PartyMember)->unk_27           = 0xA0;
+    SELF(PartyMember)->unk_28           = 0;
+    SELF(PartyMember)->unk_24           = 4;
+    SELF(PartyMember)->unk_5D           = 0;
+    SELF(PartyMember)->unk_5E           = 0;
+    SELF(PartyMember)->unk_5F           = 0;
+    SELF(PartyMember)->unk_5C           = 0;
+    SELF(PartyMember)->unk_2A           = 0;
+    SELF(PartyMember)->unk_29           = 4;
+    SELF(PartyMember)->unk_2C.value     = 0;
+    SELF(PartyMember)->unk_2B           = 0;
     Script_Select(0U);
     SELF(PartyMember)->unk_09 = 0xFF;
     SELF(PartyMember)->header.step += 1;

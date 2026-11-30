@@ -35,7 +35,7 @@ MATCH void func_801F77B4(void) {
         Area_QueueActors();
         Area_SceneDraw();
         setRECT(&rect, 0, g_GfxBufferIndex * SCREEN_HEIGHT, SCREEN_WIDTH, SCREEN_HEIGHT);
-        SetDrawMove((DR_MOVE*)g_GfxPrimCursor, &rect, 0x2C0, 0);
+        SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, 0x2C0, 0);
         GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(DR_MOVE));
     }
     g_AreaDrawFlags = 0;
@@ -535,7 +535,7 @@ MATCH void func_801F88CC(s32 semi, s32 color) {
     if ((u8)semi != 0) {
         tpage = getTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_SUB, 704, 0);
         GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, tpage);
-        tile = (TILE*)g_GfxPrimCursor;
+        tile = GFX_CURSOR(TILE);
         setlen(tile, 3);
         setcode(tile, 0x60);
         PSX_SET_SEMI_TRANSPARENT(tile);
@@ -548,7 +548,7 @@ MATCH void func_801F88CC(s32 semi, s32 color) {
     }
     tpage = getTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_ADD, 704, 0);
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, tpage);
-    sprite = (SPRT*)g_GfxPrimCursor;
+    sprite = GFX_CURSOR(SPRT);
     setSprt(sprite);
     SetSemiTrans(sprite, (u8)semi);
     sprite->w = 0x100;
@@ -559,7 +559,7 @@ MATCH void func_801F88CC(s32 semi, s32 color) {
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(SPRT));
     tpage = getTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y);
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, tpage);
-    sprite = (SPRT*)g_GfxPrimCursor;
+    sprite = GFX_CURSOR(SPRT);
     setSprt(sprite);
     SetSemiTrans(sprite, (u8)semi);
     setXY0(sprite, 0x100, 0);
@@ -607,7 +607,7 @@ MATCH void func_801F8B10(s32 scale, s32 shade) {
         setVector(&g_ScratchPadVectors[1], (s16)FIXED_MUL(radius, rcos(a)), (s16)FIXED_MUL(radius, rsin(a)), 0);
         b = (i + 1) << 7;
         setVector(&g_ScratchPadVectors[2], (s16)FIXED_MUL(radius, rcos(b)), (s16)FIXED_MUL(radius, rsin(b)), 0);
-        tri = (POLY_G3*)g_GfxPrimCursor;
+        tri = GFX_CURSOR(POLY_G3);
         setPolyG3(tri);
         PSX_SET_SEMI_TRANSPARENT(tri);
         RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&tri->x0, (long*)&tri->x1, (long*)&tri->x2, &p, &sxy);
@@ -618,7 +618,7 @@ MATCH void func_801F8B10(s32 scale, s32 shade) {
         setVector(&g_ScratchPadVectors[0], 0, 0, 0);
         setVector(&g_ScratchPadVectors[1], (s16)((u32)(rcos(a) * 25) >> 6), (s16)((u32)(rsin(a) * 25) >> 6), 0);
         setVector(&g_ScratchPadVectors[2], (s16)((u32)(rcos(b) * 25) >> 6), (s16)((u32)(rsin(b) * 25) >> 6), 0);
-        quad = (POLY_F4*)g_GfxPrimCursor;
+        quad = GFX_CURSOR(POLY_F4);
         setPolyF4(quad);
         PSX_SET_SEMI_TRANSPARENT(quad);
         RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&quad->x0, (long*)&quad->x2, (long*)&quad->x3, &p, &sxy);
@@ -640,14 +640,14 @@ MATCH void Scene_EndingDrawTopBar(void) {
 
     width  = 320;
     height = 30;
-    prim   = (TILE*)g_GfxPrimCursor;
+    prim   = GFX_CURSOR(TILE);
     setTile(prim);
     setRGB0(prim, 0, 0, 0);
     setXY0(prim, 0, 0);
     setWH(prim, width, height);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 
-    prim = (TILE*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(TILE);
     setTile(prim);
     setRGB0(prim, 0, 0, 0);
     setXY0(prim, 0, 0xD2);
@@ -664,7 +664,7 @@ MATCH void func_801F8FAC(s32 x, s32 y, s32 color, u8 semi_trans) {
     }
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 832, 256);
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, tpage);
-    sprite = (SPRT*)g_GfxPrimCursor;
+    sprite = GFX_CURSOR(SPRT);
     setSprt(sprite);
     SetSemiTrans(sprite, semi_trans);
     setWH(sprite, 64, 32);
@@ -678,7 +678,7 @@ MATCH void func_801F8FAC(s32 x, s32 y, s32 color, u8 semi_trans) {
 MATCH void func_801F90BC(s16 x, s16 y, u8 clut, u8 uv) {
     SPRT_16* prim;
 
-    prim = (SPRT_16*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(SPRT_16);
     SetSprt16(prim);
     PSX_SET_NEUTRAL_RGB(prim);
     setXY0(prim, x, y);
@@ -690,7 +690,7 @@ MATCH void func_801F90BC(s16 x, s16 y, u8 clut, u8 uv) {
 MATCH void func_801F9160(s16 x, s16 y) {
     SPRT* prim;
 
-    prim = (SPRT*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(SPRT);
     SetSprt(prim);
     PSX_SET_NEUTRAL_RGB(prim);
     prim->clut = getClut(80, 494);

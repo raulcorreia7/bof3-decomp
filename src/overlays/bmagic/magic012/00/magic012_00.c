@@ -155,7 +155,7 @@ MATCH void BMagic_BlitzBoltBounce(void) {
     task->unk_09 = count;
     dz           = task->unk_14 + task->unk_20;
     task->unk_14 = dz;
-    task->pos.z.part.integer += dz;
+    COORD_INT(task->pos.z) += dz;
     if (count == 0) {
         SELF(PartyMember)->header.step++;
     }
@@ -228,11 +228,11 @@ MATCH void BMagic_BlitzBoltDraw(u8 unused, s32 semi) {
 
     trans = semi;
     tpage = getTPage(TPAGE_DEPTH_4BIT, semi, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     g_ScratchPad.cells.words[0] = 36;
     g_ScratchPad.cells.words[1] = SELF(PartyMember)->unk_09 << 3;
-    prim                        = (POLY_FT4*)g_GfxPrimCursor;
+    prim                        = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetSemiTrans(prim, trans);
     g_ScratchPad.cells.words[2] = ((SELF(PartyMember)->timer + 13) & 0xF) << 8;

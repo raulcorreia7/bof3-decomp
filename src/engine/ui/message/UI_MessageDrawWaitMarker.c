@@ -6,7 +6,7 @@ MATCH void UI_MessageDrawWaitMarker(s16 x, s16 y) {
 
     if (g_FrameCount & 0x20) {
         GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK);
-        prim = (SPRT*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(SPRT);
         SetSprt(prim);
         setClut(prim, 192, STAGE_PALETTE_Y);
         setRGB0(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);

@@ -172,9 +172,9 @@ MATCH void func_801F3560(AreaSpawnSlot* slot) {
         Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 3, sizeof(DR_MODE));
     }
 
-    primitive = (POLY_FT4*)g_GfxPrimCursor;
+    primitive = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(primitive);
-    SetSemiTrans(primitive, 1);
+    PSX_SET_SEMI_TRANSPARENT(primitive);
 
     object = &slot->pos.x.fixed;
     Camera_ProjectPoint(object, &screen);
@@ -377,7 +377,7 @@ MATCH void Area_ColonyDrawGradient(void) {
     }
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_BACKDROP, tpage);
-    prim = (POLY_G4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
     SetSemiTrans(prim, 0);
     setXY4(prim, 0, 0, SCREEN_WIDTH, 0, 0, 200, SCREEN_WIDTH, 200);

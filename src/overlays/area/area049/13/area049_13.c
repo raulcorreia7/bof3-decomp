@@ -39,10 +39,10 @@ MATCH void Area_SparkDraw(AreaSprite* sprite) {
     u8        blue;
 
     object    = (s32*)&sprite->origin;
-    primitive = (POLY_FT4*)g_GfxPrimCursor;
+    primitive = GFX_CURSOR(POLY_FT4);
 
     SetPolyFT4(primitive);
-    SetSemiTrans(primitive, 1);
+    PSX_SET_SEMI_TRANSPARENT(primitive);
 
     Camera_ProjectPoint(object, &screen);
     size[0] = sprite->half_size;

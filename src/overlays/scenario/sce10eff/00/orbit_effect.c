@@ -111,7 +111,7 @@ MATCH void Scene_DrawBandGlow(void) {
 
     g_ScratchPad.cells.words[0] = RANDOM_MASK(7) + SELF(SceneBandEffect)->band * 3;
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), 0);
     i         = 0;
     angle_ptr = &g_ScratchPad.cells.words[0];
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MODE));
@@ -140,7 +140,7 @@ MATCH void Scene_BandProjectOrigin(void) {
     TILE_1* primitive;
 
     vec[0]    = (SELF(SceneBandEffect)->proj.x >> 9) - 0x4000;
-    primitive = (TILE_1*)g_GfxPrimCursor;
+    primitive = GFX_CURSOR(TILE_1);
     vec[1]    = (SELF(SceneBandEffect)->proj.y >> 9) - 0x4000;
     vec[2]    = -(SELF(SceneBandEffect)->proj_z / 2);
     SetTile1(primitive);

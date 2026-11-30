@@ -122,7 +122,7 @@ MATCH void Area_BeamBarrierDrawBeam(s32* first, s32* second, Actor* task) {
 
     GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
     Camera_SetMatrix(&camera);
-    line = (LINE_F2*)g_GfxPrimCursor;
+    line = GFX_CURSOR(LINE_F2);
     SetLineF2(line);
     SetSemiTrans(line, 0);
     Camera_ProjectPoint(first, (DVECTOR*)&line->x0);
@@ -156,9 +156,9 @@ MATCH void Area_BeamBarrierDrawEnd(s32 x, s32 y, s16 radius, u16 angle) {
 MATCH void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
     POLY_G4* prim;
 
-    prim = (POLY_G4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     setXY4(prim, x1, y1, x2, y2, x1 + FIXED_MUL(radius1, rcos(angle1)), y1 + FIXED_MUL(radius1, rsin(angle1)), x2 + FIXED_MUL(radius2, rcos(angle2 + ANGLE_180)),
            y2 + FIXED_MUL(radius2, rsin(angle2 + ANGLE_180)));
     setRGB0(prim, D_801F4D5C[SELF(Actor)->unk_06 * 3], D_801F4D5D[SELF(Actor)->unk_06 * 3], D_801F4D5E[SELF(Actor)->unk_06 * 3]);
@@ -255,7 +255,7 @@ MATCH void Area_DoorPairDrawLeaf(u16 angle, s32 pos, s32 variant) {
     RotTransMatrix(&trans, matrix, &flag);
     Camera_SetModelMatrix(&rot, &matrix);
     for (i = 0; i < 8; i++) {
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         if (D_801F4DF4[i][variant & 1] != 0) {
@@ -360,7 +360,7 @@ MATCH void Area_LightColumnCopyFrame(s32 page, s32 column) {
     rect.x += base;
     rect.y = 352;
     setWH(&rect, 8, 0x78);
-    SetDrawMove((DR_MOVE*)g_GfxPrimCursor, &rect, base, 0x160);
+    SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, base, 0x160);
     GFX_AddPrim(GFX_LAYER_FIELD_SCENE, sizeof(DR_MOVE));
 }
 
@@ -396,7 +396,7 @@ MATCH void Area_LightColumnDrawGlow(s32 mode) {
     if (depth == 0) {
         return;
     }
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), 0);
     Area_CellAddPrim(cell_x, cell_y, 1, sizeof(DR_MODE));
     screen                    = D_1F800034;
     g_ScratchPadVectors[2].vx = screen[0];
@@ -417,9 +417,9 @@ MATCH void Area_LightColumnDrawGlow(s32 mode) {
     g_ScratchPadVectors[0].vy = screen[1] - offset;
     screen_loop               = screen;
     for (i = 0; i < 4; i++) {
-        prim = (POLY_G3*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, screen_loop[0], screen_loop[1]);
         prim->x1 = g_ScratchPadVectors[i].vx;
         prim->y1 = g_ScratchPadVectors[i].vy;
@@ -441,7 +441,7 @@ MATCH void Area_LightColumnDrawGlow(s32 mode) {
         prim->r1 = 0;
         Area_CellAddPrim(cell_x, cell_y, 1, sizeof(POLY_G3));
     }
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), 0);
     Area_CellAddPrim(cell_x, cell_y, 1, sizeof(DR_MODE));
 }
 

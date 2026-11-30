@@ -225,11 +225,11 @@ MATCH void BMagic_FirebreathBreathMoteDraw(void) {
     s32       tpage;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
-    prim = (POLY_GT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_GT4);
     SetPolyGT4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     if (SELF(PartyMember)->unk_09 < 8) {
         g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->unk_09 + 1) * 6;
     } else {

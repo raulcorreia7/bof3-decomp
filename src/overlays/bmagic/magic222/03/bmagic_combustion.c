@@ -77,11 +77,11 @@ MATCH void BMagic_CombustionDrawSpark(void) {
     s32       tpage;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     g_ScratchPad.cells.halves[0] = 0x100;
     D_1F80000A                   = SELF(PartyMember)->timer << 3;
     setVector(&g_ScratchPadVectors[0], FIXED_MUL(rcos(ANGLE_45), g_ScratchPad.cells.halves[0]), FIXED_MUL(rsin(ANGLE_45), g_ScratchPad.cells.halves[0]), 0);
@@ -187,9 +187,9 @@ MATCH void BMagic_CombustionDrawWave(void) {
     x                            = work->screen_x.value - 0x100;
     y                            = work->screen_y.value;
     for (i = 0; (u32)(i & BYTE_MASK) < 32; i++) {
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, x, y + FIXED_MUL(rsin((i & BYTE_MASK) << 6), g_ScratchPad.cells.halves[0]));
         prim->x2 = x;
         prim->y2 = y;
@@ -203,9 +203,9 @@ MATCH void BMagic_CombustionDrawWave(void) {
         setRGB3(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5]);
         GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_G4));
 
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, x, y + FIXED_MUL(rsin((i & BYTE_MASK) << 6), g_ScratchPad.cells.halves[1]));
         prim->x2 = x;
         prim->y2 = y + FIXED_MUL(rsin((i & BYTE_MASK) << 6), g_ScratchPad.cells.halves[0]);
@@ -219,9 +219,9 @@ MATCH void BMagic_CombustionDrawWave(void) {
         setRGB3(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7]);
         GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_G4));
 
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, x, y - FIXED_MUL(rsin((i & BYTE_MASK) << 6), g_ScratchPad.cells.halves[0]));
         prim->x2 = x;
         prim->y2 = y;
@@ -235,9 +235,9 @@ MATCH void BMagic_CombustionDrawWave(void) {
         setRGB3(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5]);
         GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_G4));
 
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, x, y - FIXED_MUL(rsin((i & BYTE_MASK) << 6), g_ScratchPad.cells.halves[1]));
         prim->x2 = x;
         prim->y2 = y - FIXED_MUL(rsin((i & BYTE_MASK) << 6), g_ScratchPad.cells.halves[0]);

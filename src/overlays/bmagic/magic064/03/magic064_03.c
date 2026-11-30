@@ -59,14 +59,14 @@ MATCH void BMagic_WeretigerFocusActor(void) {
         return;
     }
 
-    scroll_x                              = &g_AreaScrollTargetX;
-    scroll_y                              = &g_AreaScrollTargetY;
-    SELF(PartyMember)->pos.x.fixed        = *scroll_x;
-    SELF(PartyMember)->pos.y.fixed        = *scroll_y;
-    SELF(PartyMember)->pos.z.part.integer = g_AreaCameraHeight;
-    *scroll_x                             = g_Game.members[g_Battle.active_battler].pos.x.fixed;
-    *scroll_y                             = g_Game.members[g_Battle.active_battler].pos.y.fixed;
-    g_AreaCameraHeight                    = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
+    scroll_x                            = &g_AreaScrollTargetX;
+    scroll_y                            = &g_AreaScrollTargetY;
+    SELF(PartyMember)->pos.x.fixed      = *scroll_x;
+    SELF(PartyMember)->pos.y.fixed      = *scroll_y;
+    COORD_INT(SELF(PartyMember)->pos.z) = g_AreaCameraHeight;
+    *scroll_x                           = g_Game.members[g_Battle.active_battler].pos.x.fixed;
+    *scroll_y                           = g_Game.members[g_Battle.active_battler].pos.y.fixed;
+    g_AreaCameraHeight                  = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
     func_801F103C();
     index                               = Battle_AllocEffect(1, 0x3A) & BYTE_MASK;
     target                              = SELF(PartyMember);
@@ -514,22 +514,21 @@ MATCH void func_801F05A4(void) {
     D_801F28B4->outer.fixed += D_801F28B4->outer_speed;
     D_801F28B4->inner_speed = D_801F28B4->inner_speed * 5 / 4;
     D_801F28B4->outer_speed = D_801F28B4->outer_speed * 5 / 4;
+    BMagic_WeretigerStreakDrawLine(D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle), COORD_INT(D_801F28B4->inner)), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle), COORD_INT(D_801F28B4->inner)),
+                                   D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle), COORD_INT(D_801F28B4->outer)), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle), COORD_INT(D_801F28B4->outer)));
     BMagic_WeretigerStreakDrawLine(
-        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle), D_801F28B4->inner.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle), D_801F28B4->inner.part.integer),
-        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle), D_801F28B4->outer.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle), D_801F28B4->outer.part.integer));
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 1), COORD_INT(D_801F28B4->inner)), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 1), COORD_INT(D_801F28B4->inner)),
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 1), COORD_INT(D_801F28B4->outer)), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 1), COORD_INT(D_801F28B4->outer)));
     BMagic_WeretigerStreakDrawLine(
-        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 1), D_801F28B4->inner.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 1), D_801F28B4->inner.part.integer),
-        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 1), D_801F28B4->outer.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 1), D_801F28B4->outer.part.integer));
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 2), COORD_INT(D_801F28B4->inner)), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 2), COORD_INT(D_801F28B4->inner)),
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 2), COORD_INT(D_801F28B4->outer)), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 2), COORD_INT(D_801F28B4->outer)));
     BMagic_WeretigerStreakDrawLine(
-        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 2), D_801F28B4->inner.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 2), D_801F28B4->inner.part.integer),
-        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 2), D_801F28B4->outer.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 2), D_801F28B4->outer.part.integer));
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 3), COORD_INT(D_801F28B4->inner)), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 3), COORD_INT(D_801F28B4->inner)),
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 3), COORD_INT(D_801F28B4->outer)), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 3), COORD_INT(D_801F28B4->outer)));
     BMagic_WeretigerStreakDrawLine(
-        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 3), D_801F28B4->inner.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 3), D_801F28B4->inner.part.integer),
-        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 3), D_801F28B4->outer.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 3), D_801F28B4->outer.part.integer));
-    BMagic_WeretigerStreakDrawLine(
-        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 4), D_801F28B4->inner.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 4), D_801F28B4->inner.part.integer),
-        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 4), D_801F28B4->outer.part.integer), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 4), D_801F28B4->outer.part.integer));
-    if (D_801F28B4->outer.part.integer > 0x1C0) {
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 4), COORD_INT(D_801F28B4->inner)), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 4), COORD_INT(D_801F28B4->inner)),
+        D_801F28B4->x + FIXED_MUL(rcos(D_801F28B4->angle + 4), COORD_INT(D_801F28B4->outer)), D_801F28B4->y + FIXED_MUL(rsin(D_801F28B4->angle + 4), COORD_INT(D_801F28B4->outer)));
+    if (COORD_INT(D_801F28B4->outer) > 0x1C0) {
         D_801F28B4->active = 0;
         D_801F28B4->mode   = 0;
     }
@@ -539,12 +538,12 @@ MATCH void func_801F05A4(void) {
 MATCH void BMagic_WeretigerStreakDrawLine(s16 x0, s16 y0, s16 x1, s16 y1) {
     LINE_G2* primitive;
 
-    primitive = (LINE_G2*)g_GfxPrimCursor;
+    primitive = GFX_CURSOR(LINE_G2);
     SetLineG2(primitive);
     setRGB0(primitive, 240, 20, 120);
     setRGB1(primitive, 0, 0, 0);
     setXY2(primitive, x0, y0, x1, y1);
-    SetSemiTrans(primitive, 1);
+    PSX_SET_SEMI_TRANSPARENT(primitive);
     GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(LINE_G2));
 }
 
@@ -630,7 +629,7 @@ MATCH void BMagic_WeretigerDrawSprite(u32 sprite, s32 blend, s32 color) {
     tpage = GetTPage(TPAGE_DEPTH_15BIT, blend & BYTE_MASK, 832, 256);
     GFX_SET_DRAW_MODE(tpage);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(DR_MODE));
-    prim = (SPRT*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(SPRT);
     SetSprt(prim);
     setRGB0(prim, color, color, color);
     if ((sprite & BYTE_MASK) < 2) {
@@ -642,7 +641,7 @@ MATCH void BMagic_WeretigerDrawSprite(u32 sprite, s32 blend, s32 color) {
     }
     setUV0(prim, D_801F13A4[sprite & BYTE_MASK].x, D_801F13A4[sprite & BYTE_MASK].y);
     setWH(prim, 80, 72);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(SPRT));
 }
 

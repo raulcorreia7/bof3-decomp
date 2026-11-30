@@ -202,7 +202,7 @@ MATCH void Area_MyriaRoomRunFade(void) {
 MATCH void Area_MyriaRoomFadeTintUp(void) {
     Actor* work;
 
-    SELF(Actor)->pos.z.part.integer += 8;
+    COORD_INT(SELF(Actor)->pos.z) += 8;
     if (g_PaletteFades[g_CurrentActor->unk_93].offset.r < 30) {
         g_PaletteFades[g_CurrentActor->unk_93].offset.r += 2;
         g_PaletteFades[g_CurrentActor->unk_93].offset.g += 2;
@@ -222,7 +222,7 @@ MATCH void func_801F4C68(void) {
     s8     shade;
 
     work = SELF(Actor);
-    work->pos.z.part.integer += 8;
+    COORD_INT(work->pos.z) += 8;
     shade = work->tint.steps.delta.r;
     if (shade != -0x80) {
         work->tint.steps.delta.r = shade - 4;

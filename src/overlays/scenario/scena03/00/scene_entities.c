@@ -72,7 +72,7 @@ MATCH void func_801F73BC(void) {
     DR_MOVE* prim;
 
     if (SELF(Actor)->timer == 0) {
-        prim = (DR_MOVE*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(DR_MOVE);
         setRECT(&rect, *(&D_801FCF40 + SELF(Actor)->header.mode * 2) / 4 + 0x2C0, *(&D_801FCF42 + SELF(Actor)->header.mode * 2) + 0x100, 0x10, 0x28);
         SetDrawMove(prim, &rect, D_801FCF40 / 4 + 0x2C0, D_801FCF42 + 0x100);
         SELF(Actor)->header.mode++;

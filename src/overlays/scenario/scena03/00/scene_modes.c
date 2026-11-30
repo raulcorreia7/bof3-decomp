@@ -383,9 +383,9 @@ MATCH void func_801F88FC(Scena03Line* line) {
     setVector(&rot, (rsin(line->yaw) * rcos(line->pitch)) >> 8, (rsin(line->yaw) * rsin(line->pitch)) >> 8, rcos(line->yaw) << 4);
     Camera_SetMatrix(&camera);
     do {
-        primitive = (LINE_G2*)g_GfxPrimCursor;
+        primitive = GFX_CURSOR(LINE_G2);
         SetLineG2(primitive);
-        SetSemiTrans(primitive, 1);
+        PSX_SET_SEMI_TRANSPARENT(primitive);
 
         scale = (line->radius * line->start_scale) >> 8;
         setVector(&point, g_Game.members[0].pos.x.fixed + ((scale * rot.vx) >> 8), g_Game.members[0].pos.y.fixed + ((scale * rot.vy) >> 8), g_Game.members[0].pos.z.fixed + (scale * rot.vz));
@@ -520,7 +520,8 @@ MATCH void Scene_ModeRun(void) {
 MATCH void Scene_ModeIdle(void) {
 }
 
-MATCH void func_801F9338(void) {
+/* func_801F9338 */
+MATCH void Scene_Mode1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             Scene_SetupParty(0);
@@ -628,7 +629,8 @@ MATCH void func_801F9338(void) {
     }
 }
 
-MATCH void func_801F97F8(void) {
+/* func_801F97F8 */
+MATCH void Scene_Mode2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             Scene_SetupParty(1);
@@ -645,7 +647,8 @@ MATCH void func_801F97F8(void) {
     }
 }
 
-MATCH void func_801F9880(void) {
+/* func_801F9880 */
+MATCH void Scene_Mode3Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {

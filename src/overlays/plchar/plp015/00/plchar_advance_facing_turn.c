@@ -5,12 +5,12 @@
 #include "overlays/plchar/shared/PlChar_AdvanceFacingTurn.h"
 
 /* func_801CF70C */
-MATCH void PlChar_RunLinkSlotMode(void) {
+MATCH static void PlChar_RunLinkSlotMode(void) {
     SYS_DISPATCH_TASK(g_PlCharLinkSlotModeRoutines, 2, g_Self);
 }
 
 /* func_801CF750 */
-MATCH void PlChar_StartFreeFacing(void) {
+MATCH static void PlChar_StartFreeFacing(void) {
     CHAR_START_FREE_FACING;
 }
 
@@ -19,11 +19,11 @@ MATCH void PlChar_StartFreeFacing(void) {
 #include "overlays/plchar/shared/PlChar_PollScriptRequest.h"
 
 /* func_801CFAFC */
-MATCH void PlChar_RunCharacterRouteMode(void) {
+MATCH static void PlChar_RunCharacterRouteMode(void) {
     g_PlCharRouteModeRoutines[SELF(Actor)->unk_2C]();
 }
 
 /* func_801CFB40 */
-MATCH void PlChar_RunCharacterMode(void) {
+MATCH static void PlChar_RunCharacterMode(void) {
     g_PlCharCharacterModeRoutines[SELF(Actor)->unk_2C]();
 }

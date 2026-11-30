@@ -113,7 +113,8 @@ MATCH static void func_800C1C84(void) {
     SELF(PartyMember)->header.step = 1;
 }
 
-MATCH static void func_800C1CFC(void) {
+/* func_800C1CFC */
+MATCH static void Boss_StartDeath(void) {
     EnemyBattler* work;
 
     Script_AnimStepOnce();

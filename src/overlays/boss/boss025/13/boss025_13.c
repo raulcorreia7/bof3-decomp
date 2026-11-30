@@ -1,7 +1,7 @@
 /* boss025: one source file; the bytes show no boundary inside this image. */
 #include "boss025_13.h"
 
-static void func_800C1A68(u8 index);
+static void Boss_EnemyScriptMode(u8 index);
 static void Boss_EnemyScriptModeEnemy2(s32 mode);
 static void Boss_EnemyScriptModeEnemy3(s32 mode);
 static void func_800C2634(void);
@@ -19,13 +19,14 @@ MATCH static void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
 }
 
-MATCH static void func_800C1894(void) {
+/* func_800C1894 */
+MATCH static void Boss_InitEnemyScript(void) {
     EnemyBattler* enemy;
     u16           v;
 
     enemy         = g_BattleCurrentEnemy;
     enemy->script = D_800C3174;
-    enemy->unk_E4 = func_800C1A68;
+    enemy->unk_E4 = Boss_EnemyScriptMode;
     enemy->unk_E8 = D_800C318C;
 
     SELF(PartyMember)->header.mode = 2;
@@ -56,7 +57,8 @@ MATCH static void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(g_BossStepRoutines, 2, g_Self);
 }
 
-MATCH static void func_800C19C0(void) {
+/* func_800C19C0 */
+MATCH static void Boss_StartDeath(void) {
     Script_Request(0xFU);
     SELF(PartyMember)->unk_2A = 0;
     Script_AnimStepOnce();
@@ -71,7 +73,8 @@ MATCH static void func_800C19C0(void) {
     }
 }
 
-MATCH static void func_800C1A68(u8 index) {
+/* func_800C1A68 */
+MATCH static void Boss_EnemyScriptMode(u8 index) {
     D_800C31E4[index]();
 }
 
@@ -103,7 +106,8 @@ MATCH static void Boss_RunModeEnemy2(void) {
     SYS_DISPATCH_TASK(g_BossModeEnemy2Routines, 1, g_Self);
 }
 
-MATCH static void func_800C1BB0(void) {
+/* func_800C1BB0 */
+MATCH static void Boss_InitEnemyScriptEnemy2(void) {
     EnemyBattler* enemy;
     u16           v;
 
@@ -138,7 +142,8 @@ MATCH static void Boss_RunStepEnemy2(void) {
     SYS_DISPATCH_TASK(g_BossEnemy2StepRoutines, 2, g_Self);
 }
 
-MATCH static void func_800C1CB0(void) {
+/* func_800C1CB0 */
+MATCH static void Boss_StartDeathEnemy2(void) {
     Script_Request(0xF);
     SELF(PartyMember)->unk_2A = 0;
     Script_AnimStepOnce();
@@ -172,7 +177,8 @@ MATCH static void Boss_RunModeEnemy3(void) {
     SYS_DISPATCH_TASK(g_BossEnemy3ModeRoutines, 1, g_Self);
 }
 
-MATCH static void func_800C1DCC(void) {
+/* func_800C1DCC */
+MATCH static void Boss_InitEnemyScriptEnemy3(void) {
     EnemyBattler* work;
 
     work                           = g_BattleCurrentEnemy;
@@ -233,7 +239,8 @@ MATCH static void Boss_RunStep4(void) {
     SYS_DISPATCH_TASK(D_800C327C, 2, g_Self);
 }
 
-MATCH static void func_800C2074(void) {
+/* func_800C2074 */
+MATCH static void Boss_StartDeathEnemy3(void) {
     Script_Request(0xD);
     SELF(PartyMember)->unk_2A = 0;
     Script_AnimStepOnce();

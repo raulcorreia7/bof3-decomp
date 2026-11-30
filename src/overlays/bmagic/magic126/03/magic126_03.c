@@ -112,9 +112,9 @@ MATCH void BMagic_ShadowBreathDrawShadow(void) {
     g_ScratchPadVectors[1].vz = 0;
     g_ScratchPadVectors[0].vz = 0;
     for (i = 1; i <= 32; i++) {
-        prim = (POLY_G3*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         GFX_STEP_TRIANGLE_FAN(i << 8, GLOW_RING_INNER);
         RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         setRGB0(prim, GLOW_RING_RED, GLOW_RING_GREEN, GLOW_RING_BLUE);
@@ -259,11 +259,11 @@ MATCH void BMagic_ShadowBreathDrawPillar(void) {
     g_ScratchPad.cells.halves[6] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[7] = SELF(PartyMember)->screen_y.value;
     tpage                        = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
-    prim = (POLY_GT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_GT4);
     SetPolyGT4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     setXY4(prim, g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[0], -(g_ScratchPad.cells.halves[1] + 16) + g_ScratchPad.cells.halves[7],
            g_ScratchPad.cells.halves[6] + g_ScratchPad.cells.halves[0], -(g_ScratchPad.cells.halves[1] + 16) + g_ScratchPad.cells.halves[7],
            g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[7] - 16, g_ScratchPad.cells.halves[6] + g_ScratchPad.cells.halves[0],
@@ -273,9 +273,9 @@ MATCH void BMagic_ShadowBreathDrawPillar(void) {
     setUV4(prim, 8, 8, 87, 8, 8, g_ScratchPad.cells.halves[1] + 8, 87, g_ScratchPad.cells.halves[1] + 8);
     GFX_SET_RGB_ALL(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2]);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_GT4));
-    prim = (POLY_GT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_GT4);
     SetPolyGT4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     setXY4(prim, g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[7] - 16, g_ScratchPad.cells.halves[6] + g_ScratchPad.cells.halves[0],
            g_ScratchPad.cells.halves[7] - 16, g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[6] + g_ScratchPad.cells.halves[0],
            g_ScratchPad.cells.halves[7]);
@@ -404,9 +404,9 @@ MATCH void BMagic_ShadowBreathDrawOrb(void) {
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->unk_09;
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->unk_09 * g_BMagicShadowBreathOrbTints[SELF(PartyMember)->param.tick].b;
     for (i = 0; i < 16; i++) {
-        prim = (POLY_G3*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY2(prim, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
                g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
         g_ScratchPad.cells.halves[2] = (i + 1) << 8;
@@ -532,11 +532,11 @@ MATCH void BMagic_DrawMote(void) {
     g_ScratchPad.cells.halves[2] = MAGIC126_MOTE->unk_06 * 6;
     g_ScratchPad.cells.halves[6] = MAGIC126_MOTE->unk_0C;
     g_ScratchPad.cells.halves[7] = MAGIC126_MOTE->unk_0E;
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), 0);
     Area_CellAddPrim(MAGIC126_MOTE->unk_10, MAGIC126_MOTE->unk_14, 2, sizeof(DR_MODE));
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     setXY4(prim, g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[6] + g_ScratchPad.cells.halves[0],
            g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[7],
            g_ScratchPad.cells.halves[6] + g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[7]);
@@ -567,7 +567,7 @@ MATCH void BMagic_ShadowBreathMoteProject(void) {
 
     work      = g_BMagicShadowBreathMote;
     vec[0]    = (work->unk_10 >> 9) - AREA_CELL_ORIGIN;
-    primitive = (TILE_1*)g_GfxPrimCursor;
+    primitive = GFX_CURSOR(TILE_1);
     vec[1]    = (work->unk_14 >> 9) - AREA_CELL_ORIGIN;
     vec[2]    = -((s16)(*(u16*)((u8*)work + 0x1A)) / 2);
     SetTile1(primitive);

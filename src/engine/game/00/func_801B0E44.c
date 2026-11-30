@@ -51,7 +51,7 @@ MATCH u8 func_801B0E44(void) {
             if (g_ScratchPad.cells.bytes[0] != 0) {
                 if ((s16)height >= 0x41) {
                     if (!(Area_RequestLinkAtCell(g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[3]) & BYTE_MASK) && (g_Self == (void*)g_Game.members)) {
-                        if (Area_CellSetPalette(g_Game.members[0].pos.x.part.integer, g_Game.members[0].pos.y.part.integer) & BYTE_MASK) {
+                        if (Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y)) & BYTE_MASK) {
                             SND_SEPlay(D_801CD0F4[g_ScratchPad.cells.bytes[1]]);
                             Script_Request((SELF(Actor)->direction >> 1) + 0x10);
                         } else {

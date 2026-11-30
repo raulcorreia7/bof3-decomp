@@ -294,7 +294,7 @@ MATCH void func_800AE9C4(u8 texture_index) {
            ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x + BATTLE_PANEL_WIDTH, SELF(BattlePanelGeometry)->height + ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y);
     setRGB0(primitive, 1, 1, 1);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_FT4));
-    primitive = (POLY_FT4*)g_GfxPrimCursor;
+    primitive = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(primitive);
     panel2 = SELF(BattlePanelGeometry);
     setXY4(primitive, panel2->origin.x, panel2->origin.y, panel2->origin.x + BATTLE_PANEL_WIDTH, panel2->origin.y, panel2->origin.x, panel2->origin.y + panel2->height,

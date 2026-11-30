@@ -152,11 +152,11 @@ MATCH void func_801F9F18(void) {
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 func_801C1DF0(7);
                 func_801BE1B0(7);
-                g_Game.members[2].pos.x.fixed        = g_ScriptWorkRecord->pos.x.fixed;
-                g_Game.members[2].pos.y.fixed        = g_ScriptWorkRecord->pos.y.fixed;
-                g_Game.members[2].pos.z.part.integer = Area_HeightSample(g_Game.members[2].pos.x.fixed, g_Game.members[2].pos.y.fixed);
-                g_ScriptWorkRecord->header.flags     = 0;
-                g_ScenarioState.step                 = 26;
+                g_Game.members[2].pos.x.fixed      = g_ScriptWorkRecord->pos.x.fixed;
+                g_Game.members[2].pos.y.fixed      = g_ScriptWorkRecord->pos.y.fixed;
+                COORD_INT(g_Game.members[2].pos.z) = Area_HeightSample(g_Game.members[2].pos.x.fixed, g_Game.members[2].pos.y.fixed);
+                g_ScriptWorkRecord->header.flags   = 0;
+                g_ScenarioState.step               = 26;
             }
             break;
         case 26:

@@ -13,6 +13,7 @@ BMagic_DrainOrbATask = { addr = 0x801EEDDC, type = "func", source = "Drain effec
 BMagic_DrainOrbAPlace = { addr = 0x801EEE64, type = "func", source = "Drain effect routine: orb a place. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DrainOrbARun = { addr = 0x801EEF34, type = "func", source = "Drain effect routine: orb a run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DrainOrbASignal = { addr = 0x801EEFB8, type = "func", source = "Drain effect routine: orb a signal. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_DrainOrbRun = { addr = 0x801EF0A8, type = "func", source = "dispatches the steps then draws with BMagic_DrainOrbDraw" }
 BMagic_DrainOrbBDrop = { addr = 0x801EF1DC, type = "func", source = "Drain effect routine: orb b drop. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DrainOrbBRun = { addr = 0x801EF23C, type = "func", source = "Drain effect routine: orb b run. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_SetActorMatrix = { addr = 0x801EF3A8, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic079 (Drain)." }

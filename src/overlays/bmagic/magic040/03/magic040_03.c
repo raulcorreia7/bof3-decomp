@@ -170,9 +170,9 @@ MATCH void BMagic_EnlightenRaysDrawLines(u8 start, u16 radius) {
     tpage                        = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
     for (i = start; i < start + 32; i += 8) {
-        line = (LINE_G2*)g_GfxPrimCursor;
+        line = GFX_CURSOR(LINE_G2);
         SetLineG2(line);
-        SetSemiTrans(line, 1);
+        PSX_SET_SEMI_TRANSPARENT(line);
         g_ScratchPad.cells.halves[4] = (i & 0x1F) << 7;
         setXY2(line, g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[0] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), radius),
                g_ScratchPad.cells.halves[1] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), radius));
@@ -208,9 +208,9 @@ MATCH void BMagic_DrawShrinkingRing(void) {
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->timer;
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->unk_09;
     for (i = 0; i < 32; i++) {
-        line = (LINE_F2*)g_GfxPrimCursor;
+        line = GFX_CURSOR(LINE_F2);
         SetLineF2(line);
-        SetSemiTrans(line, 1);
+        PSX_SET_SEMI_TRANSPARENT(line);
         g_ScratchPad.cells.halves[4] = i << 7;
         setXY0(line, g_ScratchPad.cells.halves[0] + FIXED_MUL(rsin((s16)(i << 7)), g_ScratchPad.cells.halves[2]),
                g_ScratchPad.cells.halves[1] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[2]));

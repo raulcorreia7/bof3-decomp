@@ -682,7 +682,7 @@ MATCH static void Fairy_DrawChannelBar(s16 x, s16 y, s16 width, u8 channel, u8 b
         scale = 0x80;
     }
 
-    poly = (POLY_G4*)g_GfxPrimCursor;
+    poly = GFX_CURSOR(POLY_G4);
     SetPolyG4(poly);
     poly->x0 = x;
     poly->x1 = x + width;
@@ -700,7 +700,7 @@ MATCH static void Fairy_DrawChannelBar(s16 x, s16 y, s16 width, u8 channel, u8 b
     setRGB1(poly, poly->r0, poly->g0, poly->b0);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G4));
 
-    poly = (POLY_G4*)g_GfxPrimCursor;
+    poly = GFX_CURSOR(POLY_G4);
     SetPolyG4(poly);
     setXY0(poly, x, middle);
     poly->x1 = x + width;
@@ -755,7 +755,7 @@ MATCH static void Fairy_DrawOverview(void) {
             shade = ((g_FrameCount & 8) ? (g_FrameCount & 6) : (~g_FrameCount & 6)) << 5 | 0x3F;
             tile  = GFX_CURSOR(TILE);
             SetTile(tile);
-            SetSemiTrans(tile, 1);
+            PSX_SET_SEMI_TRANSPARENT(tile);
             entry_row = g_FairyConfirmChoice;
             setXY0(tile, (entry_row << 5) + 0xF4, 0x16);
             setWH(tile, 0x19 - entry_row * 8, 0x0C);
@@ -845,7 +845,7 @@ MATCH static void Fairy_DrawCellFrame(s32 cell, s32 selected) {
         shade = 0xFF;
     }
 
-    prim = (LINE_F3*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(LINE_F3);
     SetLineF3(prim);
     if (cell_index != 0 && cell_index < COMMU_CELL_FRAME_COUNT && D_801F286D[g_GameAreaId] < cell_index) {
         prim->x0 = g_FairyCellFrames[cell_index].points[1][0];
@@ -860,7 +860,7 @@ MATCH static void Fairy_DrawCellFrame(s32 cell, s32 selected) {
     setRGB0(prim, shade, shade, 0);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F3));
 
-    prim = (LINE_F3*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(LINE_F3);
     SetLineF3(prim);
     if (cell_index != 0 && cell_index < COMMU_CELL_FRAME_COUNT && D_801F286D[g_GameAreaId] < cell_index) {
         prim->y0 = g_FairyCellFrames[cell_index].points[0][1];

@@ -506,7 +506,7 @@ MATCH void Battle_DrawCommandList(void) {
         }
     }
     if ((g_Battle.ui_step != 6) || (g_Battle.ui_mode != 5)) {
-        UI_CursorDraw((g_UIPanelCurrent->pos.vx + 7) & HALF_MASK, ((u16)g_UIPanelCurrent->pos.vy + 0x20 + *(s16*)&g_UIPanelCurrent->u.battle.cursor * 32) & HALF_MASK, 0);
+        UI_CursorDraw((g_UIPanelCurrent->pos.vx + 7) & HALF_MASK, ((u16)g_UIPanelCurrent->pos.vy + 0x20 + LOH(g_UIPanelCurrent->u.battle.cursor) * 32) & HALF_MASK, 0);
     }
 }
 
@@ -552,7 +552,7 @@ MATCH void Battle_DrawAbilityIcon(s16 x, s16 y, u8 ability_type) {
     SPRT* sprt;
 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 832, 256) & HALF_MASK);
-    sprt = (SPRT*)g_GfxPrimCursor;
+    sprt = GFX_CURSOR(SPRT);
     setClut(sprt, s_BattleAbilityIcon[ability_type] * 16, STAGE_PALETTE_Y + 26);
     setRGB0(sprt, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
     setXY0(sprt, x, y);
@@ -596,13 +596,13 @@ MATCH void Battle_DrawSelectionFrame(s16 x, s16 y, s32 width, s16 height, u8 col
         }
     }
 
-    line3 = (LINE_F3*)g_GfxPrimCursor;
+    line3 = GFX_CURSOR(LINE_F3);
     SetLineF3(line3);
     setXY3(line3, x, y, x, y, x, y + height - 1);
     setRGB0(line3, rgb[2], rgb[1], rgb[0]);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F3));
 
-    line4 = (LINE_F4*)g_GfxPrimCursor;
+    line4 = GFX_CURSOR(LINE_F4);
     SetLineF4(line4);
     setXY0(line4, x, y);
     line4->x3 = x;

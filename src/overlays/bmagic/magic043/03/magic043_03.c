@@ -217,7 +217,7 @@ MATCH void BMagic_WardOfLightMoteDraw(void) {
     long     flag;
     s32      i;
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(DR_MODE));
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 8;
     g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_09 * 12;
@@ -239,9 +239,9 @@ MATCH void BMagic_WardOfLightMoteDraw(void) {
     g_ScratchPadVectors[3].vz = 0;
     g_ScratchPadVectors[2].vz = 0;
     for (i = 1; i <= 8; i++) {
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPadVectors[1].vx = g_ScratchPadVectors[0].vx;
         g_ScratchPadVectors[1].vy = g_ScratchPadVectors[0].vy;
         g_ScratchPadVectors[0].vx = FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[1]);

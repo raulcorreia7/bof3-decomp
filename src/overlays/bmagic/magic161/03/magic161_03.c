@@ -115,20 +115,20 @@ MATCH void BMagic_TimedBlowDrawFlash(void) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI, tpage);
-    prim  = (POLY_G4*)g_GfxPrimCursor;
+    prim  = GFX_CURSOR(POLY_G4);
     red   = SELF(PartyMember)->unk_09 * 12;
     shade = SELF(PartyMember)->unk_09 * 6;
     SetPolyG4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     setXYWH(prim, 0, 0, 319, 120);
     setRGB0(prim, 0xC0, 0x60, 0x60);
     setRGB1(prim, 0xC0, 0x60, 0x60);
     setRGB2(prim, red, shade, shade);
     setRGB3(prim, red, shade, shade);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G4));
-    prim = (POLY_G4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     setXYWH(prim, 0, 0x78, 319, 239);
     setRGB0(prim, red, shade, shade);
     setRGB1(prim, red, shade, shade);

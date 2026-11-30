@@ -9,6 +9,7 @@ Boss_RunStep2 = { addr = 0x800C1A48, type = "func", source = "body runs the tabl
 Boss_RunStep3 = { addr = 0x800C1B6C, type = "func", source = "body runs the table the task step byte selects" }
 Boss_RaiseEffectPlaying = { addr = 0x800C1BF0, type = "func", source = "raises BATTLE_STATE_EFFECT_PLAYING and runs Battle_TriggerCritical and func_801E567C when func_801E30F8 is ready in boss055" }
 Boss_RunStep4 = { addr = 0x800C1C40, type = "func", source = "body runs the table the task step byte selects" }
+Boss_StartDeath = { addr = 0x800C1CFC, type = "func", source = "requests the defeat script, plays the defeat step, unhides the enemy" }
 Boss_RunStep5 = { addr = 0x800C1D8C, type = "func", source = "body runs the table the task step byte selects" }
 Boss_EnemyScriptMode = { addr = 0x800C22F0, type = "func", source = "handler passed to EnemyBattler_SetScript that dispatches D_800C35EC by mode; same shape as the other bosses' Boss_EnemyScriptMode" }
 Boss_DoNothing = { addr = 0x800C2328, type = "func", source = "empty body" }

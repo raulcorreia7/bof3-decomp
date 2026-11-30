@@ -4,7 +4,7 @@
 #include "overlays/plchar/shared/PlChar_RunStepScriptNinaAdult.h"
 
 /* func_801CF868 */
-MATCH void PlChar_RunSpawnedActorTurnMode(void) {
+MATCH static void PlChar_RunSpawnedActorTurnMode(void) {
     SYS_DISPATCH_TASK(g_PlCharSpawnedActorTurnModeRoutines, 2, g_Self);
 }
 
@@ -14,11 +14,11 @@ MATCH void PlChar_RunSpawnedActorTurnMode(void) {
 #include "overlays/plchar/shared/PlChar_ClearModeIfSlotFree.h"
 
 /* func_801CFA30 */
-MATCH void PlChar_RunCharacterRouteMode(void) {
+MATCH static void PlChar_RunCharacterRouteMode(void) {
     g_PlCharRouteModeRoutines[SELF(Actor)->unk_2C]();
 }
 
 /* func_801CFA74 */
-MATCH void PlChar_RunCharacterMode(void) {
+MATCH static void PlChar_RunCharacterMode(void) {
     g_PlCharCharacterModeRoutines[SELF(Actor)->unk_2C]();
 }

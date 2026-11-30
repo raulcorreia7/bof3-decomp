@@ -361,9 +361,9 @@ MATCH void func_801F37D4(void) {
             if (id == 0) {
                 continue;
             }
-            prim = (POLY_F4*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(POLY_F4);
             SetPolyF4(prim);
-            SetSemiTrans(prim, 1);
+            PSX_SET_SEMI_TRANSPARENT(prim);
             prim->x0 = g_AreaCellPrims[id][(g_GfxBufferIndex) ? (0) : (1)].x0, prim->y0 = g_AreaCellPrims[id][(g_GfxBufferIndex) ? (0) : (1)].y0,
             prim->x1 = g_AreaCellPrims[id][(g_GfxBufferIndex) ? (0) : (1)].x1, prim->y1 = g_AreaCellPrims[id][(g_GfxBufferIndex) ? (0) : (1)].y1,
             prim->x2 = g_AreaCellPrims[id][(g_GfxBufferIndex) ? (0) : (1)].x2, prim->y2 = g_AreaCellPrims[id][(g_GfxBufferIndex) ? (0) : (1)].y2,

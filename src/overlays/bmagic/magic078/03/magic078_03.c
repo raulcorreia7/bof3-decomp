@@ -170,7 +170,7 @@ MATCH void BMagic_LeechPowerShellDraw(void) {
     s32      y;
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
 
     base                        = g_GfxPrimCursor;
@@ -187,9 +187,9 @@ MATCH void BMagic_LeechPowerShellDraw(void) {
         g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(0x180), FIXED_MUL(rsin(D_801F08B8[ring + 1]), g_ScratchPad.cells.words[0]));
         g_ScratchPadVectors[3].vz = FIXED_MUL(rsin(0x180), FIXED_MUL(rsin(D_801F08B8[ring + 1]), g_ScratchPad.cells.words[0]));
         for (seg = 1; seg < 7; seg++) {
-            prim = (POLY_F4*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(POLY_F4);
             SetPolyF4(prim);
-            SetSemiTrans(prim, 1);
+            PSX_SET_SEMI_TRANSPARENT(prim);
 
             g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
             g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;
@@ -224,9 +224,9 @@ MATCH void BMagic_LeechPowerShellDraw(void) {
 
     for (ring = 0; ring < 4; ring += 2) {
         for (seg = 0; seg < 6; seg += 3) {
-            prim = (POLY_F4*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(POLY_F4);
             SetPolyF4(prim);
-            SetSemiTrans(prim, 1);
+            PSX_SET_SEMI_TRANSPARENT(prim);
 
             g_ScratchPadVectors[0].vx = FIXED_MUL(rcos(D_801F08B8[ring]), g_ScratchPad.cells.words[1]);
             g_ScratchPadVectors[0].vy = FIXED_MUL(rcos(D_801F089C[seg]), FIXED_MUL(rsin(D_801F08B8[ring]), g_ScratchPad.cells.words[0]));
@@ -411,9 +411,9 @@ MATCH void BMagic_LeechPowerOrbDrawRings(void) {
             x     = (g_ScratchPadVectors[3].vx << 9) + SELF(PartyMember)->pos.x.fixed;
             y     = (g_ScratchPadVectors[3].vy << 9) + SELF(PartyMember)->pos.y.fixed;
             tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
-            SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+            SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
             Area_CellAddPrim(x, y, 2, sizeof(DR_MODE));
-            prim = (POLY_F4*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(POLY_F4);
             SetPolyF4(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,

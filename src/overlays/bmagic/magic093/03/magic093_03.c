@@ -220,7 +220,7 @@ MATCH void BMagic_InfernoFlameColumnDrawDisc(void) {
     s32      green;
     s32      blue;
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     g_ScratchPad.cells.halves[0] = FIXED_MUL(rsin((SELF(PartyMember)->param.tick & 0x1F) << 7), 16) + 0x100;
     red                          = SELF(PartyMember)->unk_09 * 10;
@@ -231,9 +231,9 @@ MATCH void BMagic_InfernoFlameColumnDrawDisc(void) {
     g_ScratchPadVectors[1].vz = 0;
     g_ScratchPadVectors[0].vz = 0;
     for (i = 1; i <= 16; i++) {
-        prim = (POLY_G3*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         GFX_STEP_TRIANGLE_FAN(i << 8, g_ScratchPad.cells.halves[0]);
         RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         setRGB0(prim, red, core, blue);
@@ -255,7 +255,7 @@ MATCH void BMagic_InfernoFlameColumnDrawBand(void) {
     u8       blue;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     g_ScratchPad.cells.halves[0] = FIXED_MUL(rsin((SELF(PartyMember)->param.tick & 0x1F) << 7), 16) + 0x100;
     g_ScratchPad.cells.halves[1] = FIXED_MUL(rsin((SELF(PartyMember)->param.tick & 0x1F) << 7), 16) + 0x180;
@@ -268,9 +268,9 @@ MATCH void BMagic_InfernoFlameColumnDrawBand(void) {
     g_ScratchPadVectors[3].vy    = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz = g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz = 0;
     for (i = 1; i <= 16; i++) {
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
         g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;
         g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(i << 8), g_ScratchPad.cells.halves[1]);
@@ -389,12 +389,12 @@ MATCH void BMagic_InfernoFlameSparkDraw(void) {
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->screen_y.value;
     tpage                        = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(DR_MODE));
 
-    prim = (POLY_GT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_GT4);
     SetPolyGT4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     setXY4(prim, g_ScratchPad.cells.halves[3] - g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[3] + g_ScratchPad.cells.halves[7],
            g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[3] - g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[4],
            g_ScratchPad.cells.halves[3] + g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[4]);
@@ -404,9 +404,9 @@ MATCH void BMagic_InfernoFlameSparkDraw(void) {
     setUVWH(prim, 0x40, 0x40, 128, 191);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(POLY_GT4));
 
-    prim = (POLY_GT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_GT4);
     SetPolyGT4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     setXY4(prim, g_ScratchPad.cells.halves[3] - g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6] - 16,
            g_ScratchPad.cells.halves[3] + g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6] - 16, g_ScratchPad.cells.halves[3] - g_ScratchPad.cells.halves[7],
            g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[3] + g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6]);

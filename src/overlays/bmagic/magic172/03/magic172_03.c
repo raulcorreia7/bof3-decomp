@@ -251,9 +251,9 @@ MATCH void BMagic_MagicBallDrawDisc(void) {
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->unk_09 * 2;
     g_ScratchPad.cells.halves[6] = SELF(PartyMember)->unk_09 * 14;
     for (i = 0; i < 16; i++) {
-        prim = (POLY_G3*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY2(prim, x, y, x + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]), y + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
         g_ScratchPad.cells.halves[2] = (i + 1) << 8;
         prim->x2                     = x + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
@@ -284,9 +284,9 @@ MATCH void BMagic_MagicBallDrawRing(void) {
     x                            = SELF(PartyMember)->screen_x.value;
     y                            = SELF(PartyMember)->screen_y.value;
     for (i = 0; i < 16; i++) {
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, x + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]), y + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
         prim->x2                     = x + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
         prim->y2                     = y + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
@@ -322,9 +322,9 @@ MATCH void BMagic_MagicBallDrawWaveInner(void) {
     x                            = SELF(PartyMember)->screen_x.value;
     y                            = SELF(PartyMember)->screen_y.value;
     for (i = 0; i < 16; i++) {
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, x + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]), y + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
         prim->x2                     = x + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
         prim->y2                     = y + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
@@ -360,9 +360,9 @@ MATCH void BMagic_MagicBallDrawWaveOuter(void) {
     x                            = SELF(PartyMember)->screen_x.value;
     y                            = SELF(PartyMember)->screen_y.value;
     for (i = 0; i < 16; i++) {
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, x + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]), y + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
         prim->x2                     = x + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
         prim->y2                     = y + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
@@ -422,9 +422,9 @@ MATCH void BMagic_MagicBallDrawTrail(void) {
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->unk_09;
     g_ScratchPad.cells.halves[6] = SELF(PartyMember)->unk_09 * g_BMagicMagicBallTrailTints[SELF(PartyMember)->param.tick].b;
     for (i = 0; i < 16; i++) {
-        prim = (POLY_G3*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY2(prim, x, y, x + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]), y + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
         g_ScratchPad.cells.halves[2] = (i + 1) << 8;
         prim->x2                     = x + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);

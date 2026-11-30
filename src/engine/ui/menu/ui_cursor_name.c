@@ -11,7 +11,7 @@ MATCH void UI_CursorDrawName(s32 line_x, s32 line_y, s32 line_length, s32 line_m
     u8       color;
     LINE_F2* line;
 
-    line = (LINE_F2*)g_GfxPrimCursor;
+    line = GFX_CURSOR(LINE_F2);
     x    = line_x;
     y    = line_y;
     /* FAKE: the block holds this run in place; without it the match is 97.44%. */
@@ -54,7 +54,7 @@ MATCH void UI_CursorDrawBox(s16 quad_x, s16 quad_y, s32 quad_width, s32 quad_hei
         shade = 0xFF;
     }
     GFX_AddDrawMode(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
-    prim = (POLY_F4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_F4);
     SetPolyF4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
     setRGB0(prim, shade, shade, 0);

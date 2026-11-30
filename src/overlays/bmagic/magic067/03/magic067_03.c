@@ -218,9 +218,9 @@ MATCH void func_801EF79C(void) {
     setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(0x280), g_ScratchPad.cells.halves[2]), FIXED_MUL(rcos(0x280), g_ScratchPad.cells.halves[2]),
               FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]));
     for (i = 1; i < g_ScratchPad.cells.halves[0]; i++) {
-        prim = (POLY_GT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_GT4);
         SetPolyGT4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPad.cells.halves[2] = (i << 5) + 512;
         g_ScratchPad.cells.halves[4] = ((SELF(PartyMember)->param.tick + i) & 0x3F) << 6;
         g_ScratchPadVectors[2].vx    = g_ScratchPadVectors[0].vx;
@@ -284,9 +284,9 @@ MATCH void BMagic_ChillFlashDraw(void) {
     POLY_G4* prim;
 
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_FOREGROUND, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
-    prim = (POLY_G4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     if (g_BattleEffectBattler->facing & 1) {
         setXYWH(prim, 0, 0, 319, 239);
     } else {

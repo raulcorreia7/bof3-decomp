@@ -10,7 +10,7 @@ MATCH void BMagic_FireWhipDrawTriangle(s32* values) {
     u32      frame;
     u32      phase;
 
-    prim = (POLY_G3*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_G3);
     SetPolyG3(prim);
 
     setVector(&g_ScratchPadVectors[0], SELF(PartyMember)->pos.x.fixed >> 9, SELF(PartyMember)->pos.y.fixed >> 9, 0);
@@ -117,14 +117,14 @@ MATCH void func_801EF7FC(void) {
     PartyMember* work;
 
     func_800AFD9C();
-    SELF(PartyMember)->unk_14 = SELF(PartyMember)->pos.z.part.integer;
+    SELF(PartyMember)->unk_14 = COORD_INT(SELF(PartyMember)->pos.z);
     SELF(PartyMember)->unk_0C = D_801F11F4[2][0] * 32;
     SELF(PartyMember)->unk_10 = D_801F11F4[2][1] * 32;
     Effect_RotatePosition(SELF(PartyMember));
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->unk_0C;
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->unk_10;
     work                           = SELF(PartyMember);
-    work->pos.z.part.integer       = g_BattleEffectBattler->pos.z.part.integer + 0x200;
+    COORD_INT(work->pos.z)         = COORD_INT(g_BattleEffectBattler->pos.z) + 0x200;
     work->timer                    = 0;
     work->unk_09                   = 0;
     SELF(PartyMember)->header.step += 1;
@@ -178,9 +178,9 @@ MATCH void BMagic_FireWhipDrawTrail(void) {
     x     = g_AreaScrollTargetX + SELF(PartyMember)->unk_0C;
     y     = g_AreaScrollTargetY + SELF(PartyMember)->unk_10;
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
     Area_CellAddPrim(x, y, 0, sizeof(DR_MODE));
-    prim = (POLY_G4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
     SELF(PartyMember)->unk_0C = 0;
@@ -303,7 +303,7 @@ MATCH void BMagic_FireWhipDrawBeamOver(void) {
     y = SELF(PartyMember)->pos.y.fixed + SELF(PartyMember)->unk_10;
     setVector(&g_ScratchPadVectors[3], (x >> 9) - AREA_CELL_ORIGIN, (y >> 9) - AREA_CELL_ORIGIN, -COORD_INT(SELF(PartyMember)->pos.z) / 2);
     for (i = 1; i < SELF(PartyMember)->unk_14 && i < 56; i++) {
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPadVectors[0].vx = g_ScratchPadVectors[2].vx;
@@ -386,7 +386,7 @@ MATCH void BMagic_FireWhipDrawBeamBehind(s32 semi) {
         if (i >= 56) {
             break;
         }
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetSemiTrans(prim, trans);
         g_ScratchPadVectors[0].vx = g_ScratchPadVectors[2].vx;
@@ -467,7 +467,7 @@ MATCH void BMagic_FireWhipDrawBeamGlow(void) {
         if (i >= 56) {
             break;
         }
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
@@ -601,9 +601,9 @@ MATCH void BMagic_FireWhipDrawRays(void) {
         shade  = 0x80 - radius * 16;
         do {
             tpage = (GetGraphType() == 1 || GetGraphType() == 2) ? 0x2A5 : 0xB5;
-            SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+            SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
             Area_CellAddPrim(x, y, z, sizeof(DR_MODE));
-            prim = (LINE_F2*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(LINE_F2);
             SetLineF2(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
             g_ScratchPadVectors[0].vx = FIXED_MUL(rcos(i << 6) << 4, radius);

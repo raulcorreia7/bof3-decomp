@@ -81,7 +81,7 @@ MATCH void func_801B60DC(s32 actor_index) {
         g_GameFlags |= GAME_FLAG_SCRIPT_ACTIVE;
         return;
     }
-    if ((*(u8*)&g_GameRequestFlags & (AREA_LOAD_FLAG_NO_ACTOR_SCRIPT | AREA_LOAD_FLAG_WORLD_MAP)) != 1) {
+    if ((LOBU(g_GameRequestFlags) & (AREA_LOAD_FLAG_NO_ACTOR_SCRIPT | AREA_LOAD_FLAG_WORLD_MAP)) != 1) {
         if (!(g_GameRequestFlags & AREA_LOAD_FLAG_NO_ACTOR_SCRIPT)) {
             if (s_RouteSlotAlternates[g_Game.current->chr.character_id] != 0) {
                 Script_Request((SELF(Actor)->direction >> 1) + 0x34);
@@ -166,7 +166,7 @@ MATCH bool func_801B6470(void) {
 
     if ((g_Game.flags & 0x4000) == 0 && (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) != 0xC) {
         if (LOHU(g_GameAreaId) != AREA_ID_DESERT_OF_DEATH_MAP) {
-            if ((func_801B6610(g_Game.members[0].pos.x.part.integer, g_Game.members[0].pos.y.part.integer) & BYTE_MASK) != 0) {
+            if ((func_801B6610(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y)) & BYTE_MASK) != 0) {
                 return 0;
             }
             if ((g_Game.walk_flags & AREA_WALK_TRANSITION) != 0) {

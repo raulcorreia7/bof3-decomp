@@ -258,7 +258,7 @@ MATCH void Area_WallTrailDraw(const void* trail) {
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 896, 256));
     i = 0u;
     do {
-        primitive = (LINE_G2*)g_GfxPrimCursor;
+        primitive = GFX_CURSOR(LINE_G2);
         SetLineG2(primitive);
         PSX_SET_SEMI_TRANSPARENT(primitive);
         index = i & BYTE_MASK;
@@ -361,7 +361,7 @@ MATCH void func_801F33A8(void) {
 
     u = TO_COORD(70) + COORD_HALF;
     v = TO_COORD(71) + COORD_HALF;
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), 0);
     Area_CellAddPrim(u, v, -1, sizeof(DR_MODE));
     point[0] = ((u >> 9) - 0x4000);
     point[1] = ((v >> 9) - 0x4000);
@@ -388,7 +388,7 @@ MATCH POLY_FT4* func_801F3480(const Vec3S16* point, s32 angle, u32 texture) {
     RotTransMatrix((SVECTOR*)point, matrix, &flag);
     Camera_SetModelMatrix(&rotation, &matrix);
 
-    primitive = (POLY_FT4*)g_GfxPrimCursor;
+    primitive = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(primitive);
     SetShadeTex(primitive, 0);
 

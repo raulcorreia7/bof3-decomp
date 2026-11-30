@@ -6,14 +6,14 @@ MATCH void Area_SceneReset(void) {
     Actor*       work;
     PartyMember* mode_work;
 
-    work                               = SELF(Actor);
-    mode_work                          = g_Game.current;
-    g_AreaCameraSpeed                  = 0;
-    g_AreaCameraHeightDelta            = 0;
-    work->vel.x                        = 0;
-    work->vel.y                        = 0;
-    work->vel.z                        = 0;
-    *(u8*)&mode_work->u.turn.hp_change = 3; /* FAKE: retail stores the byte. */
+    work                              = SELF(Actor);
+    mode_work                         = g_Game.current;
+    g_AreaCameraSpeed                 = 0;
+    g_AreaCameraHeightDelta           = 0;
+    work->vel.x                       = 0;
+    work->vel.y                       = 0;
+    work->vel.z                       = 0;
+    LOBU(mode_work->u.turn.hp_change) = 3; /* FAKE: retail stores the byte. */
     if (g_Game.input & INPUT_DIRECTIONAL) {
         func_80167428();
     } else {
@@ -47,7 +47,7 @@ MATCH void func_80167910(void) {
     SELF(Actor)->unk_60   = RotTransPers(&pos, (long*)&sxy, &p, &flag);
     SELF(Actor)->screen_x = sxy.vx;
     SELF(Actor)->screen_y = sxy.vy;
-    poly                  = (POLY_FT4*)g_GfxPrimCursor;
+    poly                  = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(poly);
     sy       = SELF(Actor)->screen_x;
     poly->x0 = sy - 6;
@@ -84,7 +84,7 @@ MATCH void func_80167910(void) {
     RotTransMatrix(&rot, mtx, &flag);
     Camera_SetModelMatrix(&axis, &mtx);
     mode = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 896, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, mode, NULL);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, mode, NULL);
     if (!(SELF(Actor)->param.unk_0B & 0x1)) {
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
     } else {
@@ -106,7 +106,7 @@ MATCH void func_80167910(void) {
         g_ScratchPadVectors[2].vx = (s16)FIXED_MUL(radius, rcos(angle + 128));
         g_ScratchPadVectors[2].vy = (s16)FIXED_MUL(radius, rsin(angle + 128));
         g_ScratchPadVectors[2].vz = 0;
-        prim                      = (POLY_G3*)g_GfxPrimCursor;
+        prim                      = GFX_CURSOR(POLY_G3);
         setPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &p, &sxy2);

@@ -494,7 +494,7 @@ MATCH void BMagic_SuperComboDrawLabel(s32 label_index) {
     for (i = 0; g_BMagicSuperComboLabels[(u8)label_index][i] != 0; i++) {
         glyph = g_BMagicSuperComboLabels[(u8)label_index][i] - 0x3F;
         if (g_BMagicSuperComboLabels[(u8)label_index][i] != 0xFF) {
-            prim = (POLY_FT4*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(POLY_FT4);
             SetPolyFT4(prim);
             setXYWH(prim, x, y, 12, 12);
             prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y);
@@ -521,7 +521,7 @@ MATCH void BMagic_SuperComboDrawButton(s32 button) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     x    = SELF(PartyMember)->screen_x.value;
     y    = SELF(PartyMember)->screen_y.value;
     SetPolyFT4(prim);
@@ -549,7 +549,7 @@ MATCH void BMagic_SuperComboDrawHitCount(s32 hits) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
     tens = (u8)hits / 10;
     ones = (u8)hits % 10;
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     x    = SELF(PartyMember)->screen_x.value;
     y    = SELF(PartyMember)->screen_y.value;
     left = x - 66;
@@ -563,7 +563,7 @@ MATCH void BMagic_SuperComboDrawHitCount(s32 hits) {
     GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_FT4));
     left = x - 78;
     if (tens != 0) {
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         setXY4(prim, left, y, x - 66, y, left, y + 12, x - 66, y + 12);
         prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y);
@@ -582,16 +582,16 @@ MATCH void BMagic_SuperComboDrawBox(s32 box_index) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
-    tile = (TILE*)g_GfxPrimCursor;
+    tile = GFX_CURSOR(TILE);
     SetTile(tile);
-    SetSemiTrans(tile, 1);
+    PSX_SET_SEMI_TRANSPARENT(tile);
     setXY0(tile, SELF(PartyMember)->screen_x.value - (g_BMagicSuperComboBoxes[(u8)box_index].box.x + 4), SELF(PartyMember)->screen_y.value - (g_BMagicSuperComboBoxes[(u8)box_index].box.y + 4));
     setWH(tile, g_BMagicSuperComboBoxes[(u8)box_index].box.w + 8, g_BMagicSuperComboBoxes[(u8)box_index].box.h + 8);
     setRGB0(tile, 0x20, 0x20, 0x20);
     GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(TILE));
-    tile = (TILE*)g_GfxPrimCursor;
+    tile = GFX_CURSOR(TILE);
     SetTile(tile);
-    SetSemiTrans(tile, 1);
+    PSX_SET_SEMI_TRANSPARENT(tile);
     setXY0(tile, SELF(PartyMember)->screen_x.value - (g_BMagicSuperComboBoxes[(u8)box_index].box.x + 6), SELF(PartyMember)->screen_y.value - (g_BMagicSuperComboBoxes[(u8)box_index].box.y + 6));
     setWH(tile, g_BMagicSuperComboBoxes[(u8)box_index].box.w + 12, g_BMagicSuperComboBoxes[(u8)box_index].box.h + 12);
     setRGB0(tile, 0x20, 0x20, 0x20);

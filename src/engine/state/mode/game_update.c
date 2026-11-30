@@ -92,7 +92,7 @@ MATCH void Game_NewGame(void) {
     g_Game.walk_flags        = world_flags | (0x4000u | AREA_WALK_ENTRY_PENDING);
     Game_RequestAreaChange(area_id, entry_x, entry_y, entry_facing);
 
-    if (*(u32*)&g_PlayClock != 0u) {
+    if (LOWU(g_PlayClock) != 0u) {
         g_GamePrevSelection = g_SndBGMId;
     }
 
@@ -128,7 +128,7 @@ MATCH void Game_UpdateAreaLoad(void) {
         UI_ModeSet(ui_mode);
         Area_WaitWindowEffect(1u);
         if (LOBU(g_GameRequestFlags) & 0x1u) {
-            Area_RequestLinkAtCell(g_AreaCamera.scroll_x.part.integer, g_AreaCamera.scroll_y.part.integer);
+            Area_RequestLinkAtCell(COORD_INT(g_AreaCamera.scroll_x), COORD_INT(g_AreaCamera.scroll_y));
         }
     } else if (ui_mode == 0xFEu) {
         g_AreaDrawFlags = 0u;

@@ -90,7 +90,8 @@ void Trail_Update(Trail* trail);
 void Trail_Draw(Trail* trail);
 /* func_801FA32C */
 void Party_RebuildAllStats(void);
-void func_801FE12C(void);
+/* func_801FE12C */
+void Scene_ReplacePassportWithOldPassport(void);
 
 void func_801FA19C(WorldPos* pos, s32* vx);
 

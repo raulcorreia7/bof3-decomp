@@ -331,7 +331,7 @@ MATCH static void func_800C236C(u8 phase) {
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT, GetTPage(0, 0, 0x3C0, 0));
     i = 0;
     do {
-        prim = (POLY_G3*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
         setRGB0(prim, 0xFF, 0xFF, 0xFF);
         setRGB1(prim, D_800C2640[g_BattleCurrentEnemy->unk_F0 - 8].r, D_800C2640[g_BattleCurrentEnemy->unk_F0 - 8].g, D_800C2640[g_BattleCurrentEnemy->unk_F0 - 8].b);

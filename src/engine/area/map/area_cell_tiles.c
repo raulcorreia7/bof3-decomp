@@ -512,7 +512,7 @@ MATCH void Area_DrawPartQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
         gte_ldv0(&verts[0]);
         gte_rtps();
         p    = &parts[n];
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         gte_stsxy2(&prim->x0);
         if ((u16)(prim->x0 + 0x63) < 0x207U && (u16)(prim->y0 + 0x95) < 0x1C1U) {
             SetPolyFT4(prim);
@@ -563,7 +563,7 @@ MATCH void Area_DrawQuad(ScenePart* parts, s32 origin_x, s32 origin_y) {
             setVector(&verts[0], origin_x + rec[0].vertex.x * 2, origin_y + rec[0].vertex.y * 2, rec[0].raw);
             gte_ldv0(&verts[0]);
             gte_rtps();
-            prim = (POLY_FT4*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(POLY_FT4);
             gte_stsxy(&prim->x0);
             if (((u16)(prim->x0 + 0x3B) < 0x1B7) && ((u16)(prim->y0 + 0x95) < 0x1C1)) {
                 SetPolyFT4(prim);
@@ -685,7 +685,7 @@ MATCH void func_8015684C(u32* record, s32 cell_x, s32 cell_y) {
     cell    = (AreaCellCorners*)(cell_x * 4 + (u32)row);
     x       = (cell_x - 128) << 7;
     v[0].vx = v[2].vx = x - AREA_CELL_HALF;
-    prim              = (POLY_FT4*)g_GfxPrimCursor;
+    prim              = GFX_CURSOR(POLY_FT4);
     y                 = (cell_y - 128) << 7;
     y_edge            = y - AREA_CELL_HALF;
     v[0].vy = v[2].vy = y | AREA_CELL_HALF;
@@ -781,7 +781,7 @@ MATCH void Area_DrawPartAnimation(ScenePart* parts, s32 origin_x, s32 origin_y) 
     n        = 1;
     if (parts->head.count != 1) {
         do {
-            prim = (POLY_FT4*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(POLY_FT4);
             SetPolyFT4(prim);
             SetShadeTex(prim, 0);
             for (i = 0; i < 4; i++) {
@@ -849,7 +849,7 @@ MATCH void Area_CellDrawQuad(s32 mask, s32 index) {
         if (!(mask & bit)) {
             continue;
         }
-        primitive = (POLY_F4*)g_GfxPrimCursor;
+        primitive = GFX_CURSOR(POLY_F4);
         SetPolyF4(primitive);
         switch (bit) {
             case 1:
@@ -862,12 +862,12 @@ MATCH void Area_CellDrawQuad(s32 mask, s32 index) {
                 record = &g_AreaCellPrims[g_AreaCellPrims[index][1].pad1][g_GfxBufferIndex];
                 break;
         }
-        *(u32*)&primitive->x0 = *(u32*)&record->x0;
-        *(u32*)&primitive->x1 = *(u32*)&record->x1;
-        *(u32*)&primitive->x2 = *(u32*)&record->x2;
-        *(u32*)&primitive->x3 = *(u32*)&record->x3;
+        LOWU(primitive->x0) = LOWU(record->x0);
+        LOWU(primitive->x1) = LOWU(record->x1);
+        LOWU(primitive->x2) = LOWU(record->x2);
+        LOWU(primitive->x3) = LOWU(record->x3);
         /* FAKE: the constant address form keeps the retail base materialization (the symbol form changes it). */
-        color                 = AREA_MAP_BUNDLE->color + (mask >> 3);
+        color               = AREA_MAP_BUNDLE->color + (mask >> 3);
         setRGB0(primitive, ((*color & 0x1F) * 8), ((*color >> 2) & 0xF8), ((*color >> 7) & 0xF8));
         GFX_AddPrim(g_AreaDrawMode, sizeof(POLY_F4));
     }
@@ -897,7 +897,7 @@ MATCH void Area_DrawGouraudQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
         do {
             mode = getTPage(TPAGE_DEPTH_8BIT, rec[4].color.tpage, 320, 256);
             GFX_ADD_DITHERED_DRAW_MODE(g_AreaDrawMode, mode);
-            prim = (POLY_G4*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(POLY_G4);
             SetPolyG4(prim);
             for (i = 0; i < 4; i++, rec++, n++) {
                 setVector(&v[i], shift_x + parts[n].vertex.x * 2, shift_y + parts[n].vertex.y * 2, parts[n].raw);

@@ -60,10 +60,10 @@ MATCH void Area_MainHallDrawBeamSegment(s32* first, s32* second) {
     u16      radius1;
     u16      radius2;
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
     Area_CellAddPrim(SELF(Actor)->vel.x, SELF(Actor)->vel.y, 1, sizeof(DR_MODE));
     Camera_SetMatrix(&camera);
-    line = (LINE_F2*)g_GfxPrimCursor;
+    line = GFX_CURSOR(LINE_F2);
     SetLineF2(line);
     SetSemiTrans(line, 0);
     Camera_ProjectPoint(first, (DVECTOR*)&line->x0);
@@ -85,9 +85,9 @@ MATCH void Area_MainHallDrawBeamSegment(s32* first, s32* second) {
 MATCH void Area_MainHallDrawBeamRibbon(s16 x0, s16 y0, s16 radius0, u16 angle0, s16 x1, s16 y1, s16 radius1, u16 angle1) {
     POLY_G4* prim;
 
-    prim = (POLY_G4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     setXY4(prim, x0, y0, x1, y1, x0 + FIXED_MUL(radius0, rcos(angle0)), y0 + FIXED_MUL(radius0, rsin(angle0)), x1 + FIXED_MUL(radius1, rcos(angle1 + ANGLE_180)),
            y1 + FIXED_MUL(radius1, rsin(angle1 + ANGLE_180)));
     setRGB0(prim, D_801F4B2C[SELF(Actor)->unk_06 * 3], D_801F4B2D[SELF(Actor)->unk_06 * 3], D_801F4B2E[SELF(Actor)->unk_06 * 3]);
@@ -120,17 +120,17 @@ MATCH void Area_MainHallCellLiftPlace(void) {
     s32    pair;
     s16    screen_y;
     s32    height;
-    work                            = SELF(Actor);
-    entry                           = work->pos.x.part.integer;
-    pair                            = entry * 2;
-    work->direction                 = work->pos.y.part.integer == 0;
-    cell                            = SELF(Actor);
-    cell->pos.x.part.integer        = AREA168_ENTRY_TABLE(u8, 0x50, pair);
-    cell->pos.y.part.integer        = AREA168_ENTRY_TABLE(u8, 0x51, pair);
-    height                          = Area_HeightSample(cell->pos.x.fixed, cell->pos.y.fixed);
-    SELF(Actor)->pos.z.part.integer = -height / 2 - AREA168_ENTRY_TABLE(u16, 0x30, pair);
-    SELF(Actor)->gravity            = AREA168_ENTRY_TABLE(s32, 0x3C, entry * 4);
-    SELF(Actor)->screen_y           = 0;
+    work                          = SELF(Actor);
+    entry                         = COORD_INT(work->pos.x);
+    pair                          = entry * 2;
+    work->direction               = COORD_INT(work->pos.y) == 0;
+    cell                          = SELF(Actor);
+    COORD_INT(cell->pos.x)        = AREA168_ENTRY_TABLE(u8, 0x50, pair);
+    COORD_INT(cell->pos.y)        = AREA168_ENTRY_TABLE(u8, 0x51, pair);
+    height                        = Area_HeightSample(cell->pos.x.fixed, cell->pos.y.fixed);
+    COORD_INT(SELF(Actor)->pos.z) = -height / 2 - AREA168_ENTRY_TABLE(u16, 0x30, pair);
+    SELF(Actor)->gravity          = AREA168_ENTRY_TABLE(s32, 0x3C, entry * 4);
+    SELF(Actor)->screen_y         = 0;
     SELF(Actor)->header.step += 1;
     AREA_ENTRY_CELL_AWAY_STEP(0x80, 1)
     Area_Update();

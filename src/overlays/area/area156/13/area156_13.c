@@ -22,8 +22,8 @@ MATCH void WorldMap_WaveCells(void) {
     g_AreaCameraOffsetZ = 0x5DC;
     angle_1             = 0x180;
     angle_0             = 0;
-    cell_x              = g_AreaCamera.scroll_x.part.integer - 20;
-    cell_y              = g_AreaCamera.scroll_y.part.integer - 20;
+    cell_x              = COORD_INT(g_AreaCamera.scroll_x) - 20;
+    cell_y              = COORD_INT(g_AreaCamera.scroll_y) - 20;
     for (offset_x = 0; offset_x < 35; offset_x++) {
         delta_0 = (rsin(((g_FrameCount << 7) + angle_0) & ANGLE_MASK) >> 10) - (rsin((((g_FrameCount - 1) << 7) + angle_0) & ANGLE_MASK) >> 10);
         delta_1 = (rsin(((g_FrameCount << 7) + angle_1) & ANGLE_MASK) >> 10) - (rsin((((g_FrameCount - 1) << 7) + angle_1) & ANGLE_MASK) >> 10);
@@ -41,7 +41,7 @@ MATCH void WorldMap_WaveCells(void) {
         angle_0 += 0x180;
     }
 
-    g_AreaFocus.z.part.integer = Area_HeightSample(g_PartyActors[0].pos.x.fixed, g_AreaFocus.y.fixed);
-    g_PartyActors[0].vel.z     = 0;
-    g_AreaCameraRefreshCount   = 2;
+    COORD_INT(g_AreaFocus.z) = Area_HeightSample(g_PartyActors[0].pos.x.fixed, g_AreaFocus.y.fixed);
+    g_PartyActors[0].vel.z   = 0;
+    g_AreaCameraRefreshCount = 2;
 }

@@ -104,7 +104,7 @@ MATCH void func_801F3004(s32 x, s32 y, s32 width, s32 height) {
     s16*   next;
     Actor* work;
 
-    rect            = (s16*)g_GfxPrimCursor;
+    rect            = GFX_CURSOR(s16);
     rect[0]         = x;
     rect[1]         = y;
     next            = rect + 4;
@@ -191,7 +191,7 @@ MATCH void Area_BlackShipMarkersDrawCross(s32 x, s32 y, s32 z, s32 semitrans) {
     LINE_F2* p;
     s32      pos[3];
 
-    p = (LINE_F2*)g_GfxPrimCursor;
+    p = GFX_CURSOR(LINE_F2);
     SetLineF2(p);
     pos[0] = x + 0x4000;
     pos[1] = y;
@@ -205,7 +205,7 @@ MATCH void Area_BlackShipMarkersDrawCross(s32 x, s32 y, s32 z, s32 semitrans) {
     SetSemiTrans(p, semitrans & BYTE_MASK);
     GFX_AddPrim(GFX_LAYER_EFFECT, 0x10);
 
-    p = (LINE_F2*)g_GfxPrimCursor;
+    p = GFX_CURSOR(LINE_F2);
     SetLineF2(p);
     pos[0] = x;
     pos[1] = y + 0x4000;
@@ -338,7 +338,7 @@ MATCH void Area_BlackShipPanelMessage(void) {
 MATCH void Area_BlackShipPanelDrawPiece(s32 texture, s32 cell) {
     POLY_FT4* prim;
 
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     setXY4(prim, D_801F6230[(u8)cell].x, D_801F6230[(u8)cell].y, D_801F6230[(u8)cell].x + D_801F6230[(u8)cell].w, D_801F6230[(u8)cell].y, D_801F6230[(u8)cell].x,
            D_801F6230[(u8)cell].y + D_801F6230[(u8)cell].h, D_801F6230[(u8)cell].x + D_801F6230[(u8)cell].w, D_801F6230[(u8)cell].y + D_801F6230[(u8)cell].h);
@@ -431,7 +431,7 @@ MATCH void Area_BlackShipGateDraw(void) {
     for (i = 0; i < 4; i++) {
         y_top    = i * 0x100 - 0x2740;
         y_bottom = i * 0x100 - 0x2840;
-        prim     = (POLY_FT4*)g_GfxPrimCursor;
+        prim     = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = -0x2940;
@@ -444,7 +444,7 @@ MATCH void Area_BlackShipGateDraw(void) {
         Area_ApplyTileToQuad(AREA135_FLOOR_PART_WORD, prim, 1);
         Area_CellAddPrim(TO_COORD(44), TO_COORD(48 + i * 2), 0, sizeof(POLY_FT4));
 
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = -0x2A40;
@@ -519,10 +519,10 @@ MATCH void Area_BlackShipRiseInZone(void) {
     u16*   span;
 
     if (g_GameCellType == 4) {
-        work                     = SELF(Actor);
-        span                     = (u16*)g_ScriptState;
-        work->pos.z.part.integer = (work->pos.z.part.integer + work->vel.z);
-        FIELD(u16, span, 0xA)    = (FIELD(u16, span, 0xA) - 2);
+        work                   = SELF(Actor);
+        span                   = (u16*)g_ScriptState;
+        COORD_INT(work->pos.z) = (COORD_INT(work->pos.z) + work->vel.z);
+        FIELD(u16, span, 0xA)  = (FIELD(u16, span, 0xA) - 2);
     }
 }
 
@@ -532,10 +532,10 @@ MATCH void Area_BlackShipRiseOutsideZone(void) {
     u16*   span;
 
     if (g_GameCellType != 4) {
-        work                     = SELF(Actor);
-        span                     = (u16*)g_ScriptState;
-        work->pos.z.part.integer = (work->pos.z.part.integer + work->vel.z);
-        FIELD(u16, span, 0xA)    = (FIELD(u16, span, 0xA) - 2);
+        work                   = SELF(Actor);
+        span                   = (u16*)g_ScriptState;
+        COORD_INT(work->pos.z) = (COORD_INT(work->pos.z) + work->vel.z);
+        FIELD(u16, span, 0xA)  = (FIELD(u16, span, 0xA) - 2);
     }
 }
 
@@ -1145,7 +1145,7 @@ MATCH s32 func_801F5BCC(s16 height) {
     s16 dy;
     s32 step;
 
-    dy                 = height - SELF(Actor)->pos.z.part.integer;
+    dy                 = height - COORD_INT(SELF(Actor)->pos.z);
     step               = dy / 0x80;
     SELF(Actor)->timer = ABS(step) * 0x10;
     SELF(Actor)->vel.y = 0;
@@ -1251,7 +1251,7 @@ MATCH bool Area_BlackShipTestPartyInZone(void) {
     u8 i;
 
     for (i = 0; i < g_Game.party_size; i++) {
-        if ((u16)(g_Game.members[i].pos.x.part.integer - 0x2C) < 2 && (u16)(g_Game.members[i].pos.y.part.integer - 0x30) < 8) {
+        if ((u16)(COORD_INT(g_Game.members[i].pos.x) - 0x2C) < 2 && (u16)(COORD_INT(g_Game.members[i].pos.y) - 0x30) < 8) {
             return 1;
         }
     }

@@ -14,6 +14,17 @@ Scene_BillboardEmitterInit = { addr = 0x801F6F8C, type = "func", source = "clear
 Scene_BillboardEmitterRun = { addr = 0x801F6FC4, type = "func", source = "every 4th frame spawns a billboard while vel.x turns, until the timer ends" }
 Scene_BillboardEmitterEnd = { addr = 0x801F7048, type = "func", source = "clears the actor once the billboards are gone" }
 Scene_RunActorMode = { addr = 0x801F707C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_SparkleStart = { addr = 0x801F70C0, type = "func", source = "seeds the sparkle counters, stirs the seed, plays cue 8" }
+Scene_SparkleGrow = { addr = 0x801F7164, type = "func", source = "sparkle step until reset 0x96 then next mode" }
+Scene_SparkleWait = { addr = 0x801F7200, type = "func", source = "waits for script var 0xB then sets frame count" }
+Scene_SparkleShrink = { addr = 0x801F7268, type = "func", source = "decrements radius counter, plays sound at frame 2" }
+Scene_SparkleRingTighten = { addr = 0x801F7320, type = "func", source = "draws the ring while the radius counter falls every 4th frame" }
+Scene_SparkleRingGrow = { addr = 0x801F73D4, type = "func", source = "ring radius +0x10 per frame" }
+Scene_SmallSparkleStart = { addr = 0x801F743C, type = "func", source = "as the sparkle start with cue 2" }
+Scene_SmallSparkleGrow = { addr = 0x801F74E0, type = "func", source = "as the sparkle grow with reset 0x2D" }
+Scene_SmallSparkleWait = { addr = 0x801F757C, type = "func", source = "same body as the sparkle wait" }
+Scene_SmallSparkleRingTighten = { addr = 0x801F75E4, type = "func", source = "ring draw step of the small sparkle" }
+Scene_SparkleRingShrink = { addr = 0x801F774C, type = "func", source = "ring radius -0x10 per frame" }
 Scene_RunActorMode_801F7928 = { addr = 0x801F7928, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_RunActorStep = { addr = 0x801F796C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_SparkEmitterInit = { addr = 0x801F79B0, type = "func", source = "clears the pool and starts the 64 frame countdown" }
@@ -46,11 +57,24 @@ Party_RebuildAllStats = { addr = 0x801FA32C, type = "func", source = "Flags ever
 Scene_ModeEnterArea = { addr = 0x801FA3E4, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801FAB5C, type = "func", source = "Scenario mode 2: runs the routine of the current scenario progress step." }
 Scene_ModeIdle = { addr = 0x801FAB98, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
+Scene_Mode1Run = { addr = 0x801FABA0, type = "func", source = "state 1 steps 0..12: timed music, spawn actors on script var progress" }
+Scene_Mode2Run = { addr = 0x801FB168, type = "func", source = "state 2 steps 0..2 on a wait chain" }
+Scene_Mode3Run = { addr = 0x801FB270, type = "func", source = "state 3 steps 0..0x12" }
 Scene_DaunaMineWorkerPart1Run = { addr = 0x801FB8A0, type = "func", source = "scene mode 4 of the state_04 table, in the dauna_mine_worker unit" }
 Scene_DaunaMineWorkerPart2Run = { addr = 0x801FBA70, type = "func", source = "scene mode 5 of the state_04 table, in the dauna_mine_worker unit" }
+Scene_Mode6Run = { addr = 0x801FBCA4, type = "func", source = "state 6 steps 0..8: music decrescendo then effects" }
+Scene_Mode7Run = { addr = 0x801FC21C, type = "func", source = "state 7 steps 0,1,10..15 between mode 6 and 8, set by the trigger at state 7" }
+Scene_Mode8Run = { addr = 0x801FC45C, type = "func", source = "state 8 steps 0..0x1B: area change then scene" }
+Scene_SpawnTwoPartyActors = { addr = 0x801FD07C, type = "func", source = "claims two field actors, spawns the party record into each with its script" }
+Scene_Mode9Run = { addr = 0x801FD1A4, type = "func", source = "state 9 steps 0..7" }
+Scene_Mode10Run = { addr = 0x801FD400, type = "func", source = "state 10 steps 0, 0xA..0xC" }
+Scene_Mode11Run = { addr = 0x801FD704, type = "func", source = "state 11 steps 0..0x15 and 0x64" }
+Scene_SetUpRei = { addr = 0x801FDF84, type = "func", source = "Rei gains 10000 exp, levels, gear and full HP" }
 Scene_DispatchActor = { addr = 0x801FE018, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_Mode7Begin = { addr = 0x801FE058, type = "func", source = "trigger that sets the scene mode to 7 at step 0" }
 Scene_Mode7BeginAtStep10 = { addr = 0x801FE0A0, type = "func", source = "trigger that sets the scene mode to 7 at step 10" }
+Scene_Mode10Begin = { addr = 0x801FE0E0, type = "func", source = "clears var 0, sets script active, state 10 step 0, flag 19" }
+Scene_ReplacePassportWithOldPassport = { addr = 0x801FE12C, type = "func", source = "vital item 4 becomes 14 in the list" }
 Scene_Scenario8TestStepTrigger = { addr = 0x801FE170, type = "func", source = "Scenario 8's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_Scenario8TestArriveTrigger = { addr = 0x801FE2A0, type = "func", source = "Scenario 8's hook that tests the party arrival in an area against the scenario triggers; the port's routine at the same address is the scenario's ArriveHook slot." }
 Scene_SetPartyWhelp = { addr = 0x801FE698, type = "func", source = "clears the party, streams archives and joins the Whelp with party palettes for the scene" }

@@ -134,9 +134,9 @@ MATCH void func_801F31A0(AreaRing* ring) {
             bottom = ring->screen[i].vy;
         }
 
-        poly = (POLY_F4*)g_GfxPrimCursor;
+        poly = GFX_CURSOR(POLY_F4);
         SetPolyF4(poly);
-        SetSemiTrans(poly, 1);
+        PSX_SET_SEMI_TRANSPARENT(poly);
         poly->x0 = ring->screen[i].vx;
         poly->y0 = poly->y1 = ring->screen[i].vy;
         poly->x2            = ring->screen[j].vx;
@@ -156,9 +156,9 @@ MATCH void func_801F31A0(AreaRing* ring) {
         i++;
     } while (i < AREA_RING_POINTS);
 
-    tile = (TILE*)g_GfxPrimCursor;
+    tile = GFX_CURSOR(TILE);
     SetTile(tile);
-    SetSemiTrans(tile, 1);
+    PSX_SET_SEMI_TRANSPARENT(tile);
     setXY0(tile, 0, 0);
     setWH(tile, 0x140, bottom);
     shade    = ring->unk_23;
@@ -167,9 +167,9 @@ MATCH void func_801F31A0(AreaRing* ring) {
     tile->r0 = shade;
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 
-    tile = (TILE*)g_GfxPrimCursor;
+    tile = GFX_CURSOR(TILE);
     SetTile(tile);
-    SetSemiTrans(tile, 1);
+    PSX_SET_SEMI_TRANSPARENT(tile);
     setXY0(tile, 0, top);
     setWH(tile, 0x140, 0xF0 - top);
     shade    = ring->unk_23;
@@ -189,9 +189,9 @@ MATCH void func_801F33DC(AreaRing* ring) {
     for (i = 0; i < AREA_RING_POINTS; i++) {
         j = (i + 1) & (AREA_RING_POINTS - 1);
         if (MATH_TriangleWinding((Pos2*)&ring->screen_base, (Pos2*)&ring->screen[i], (Pos2*)&ring->screen[j]) > 0) {
-            poly = (POLY_F3*)g_GfxPrimCursor;
+            poly = GFX_CURSOR(POLY_F3);
             SetPolyF3(poly);
-            SetSemiTrans(poly, 1);
+            PSX_SET_SEMI_TRANSPARENT(poly);
             setXY3(poly, ring->screen_base.vx, ring->screen_base.vy, ring->screen[i].vx, ring->screen[i].vy, ring->screen[j].vx, ring->screen[j].vy);
             shade    = ring->unk_22;
             poly->b0 = shade;
@@ -227,17 +227,17 @@ MATCH void Area_DrawSpark(AreaSparkSlot* spark) {
     delta.g >>= 2;
     delta.b >>= 2;
 
-    line = (LINE_F2*)g_GfxPrimCursor;
+    line = GFX_CURSOR(LINE_F2);
     SetLineF2(line);
-    SetSemiTrans(line, 1);
+    PSX_SET_SEMI_TRANSPARENT(line);
     setXY2(line, spark->origin_trail[0].vx, spark->origin_trail[0].vy, spark->pos_trail[0].vx, spark->pos_trail[0].vy);
     setRGB0(line, color.r, color.g, color.b);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F2));
 
     for (i = 0; i < 3; i++) {
-        poly = (POLY_G4*)g_GfxPrimCursor;
+        poly = GFX_CURSOR(POLY_G4);
         SetPolyG4(poly);
-        SetSemiTrans(poly, 1);
+        PSX_SET_SEMI_TRANSPARENT(poly);
         setXY2(poly, spark->origin_trail[i].vx, spark->origin_trail[i].vy, spark->pos_trail[i].vx, spark->pos_trail[i].vy);
         setRGB0(poly, color.r, color.g, color.b);
         setRGB1(poly, color.r, color.g, color.b);

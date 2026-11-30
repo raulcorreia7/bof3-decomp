@@ -169,7 +169,7 @@ MATCH u8* GFX_BuildGlyphPrimitive(s32 x, s32 y, s32 glyph, s32 palette, u8 flags
     SPRT* sprite;
     u32   geom;
 
-    primitive = (u8*)g_GfxPrimCursor;
+    primitive = GFX_CURSOR(u8);
     sprite    = (SPRT*)primitive;
     SetSprt(sprite);
     SetSemiTrans(primitive, flags);

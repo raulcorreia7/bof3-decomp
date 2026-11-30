@@ -277,7 +277,7 @@ MATCH void Scene_DrawBands(s16 band_height, s16 radius, s16 jitter_mask) {
     g_ScratchPadVectors[0].vy   = FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), *radius_cell);
     g_ScratchPadVectors[0].vz   = 0;
     tpage                       = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MODE));
     for (i = 1; i < 18; i++) {
         cell     = &g_ScratchPad.cells.words[1];
@@ -293,13 +293,13 @@ MATCH void Scene_DrawBands(s16 band_height, s16 radius, s16 jitter_mask) {
         g_ScratchPadVectors[3].vz = g_ScratchPadVectors[0].vz;
         g_ScratchPadVectors[0].vx = 0;
         g_ScratchPadVectors[0].vy = FIXED_MUL(rsin(cell[0]), cell[-1]);
-        primitive                 = (POLY_G4*)g_GfxPrimCursor;
+        primitive                 = GFX_CURSOR(POLY_G4);
         g_ScratchPadVectors[1].vx = 0;
         g_ScratchPadVectors[0].vz = -(i * 64);
         g_ScratchPadVectors[1].vz = -(i * 64);
         g_ScratchPadVectors[1].vy = g_ScratchPadVectors[0].vy - band_height;
         SetPolyG4(primitive);
-        SetSemiTrans(primitive, 1);
+        PSX_SET_SEMI_TRANSPARENT(primitive);
         setRGB0(primitive, cell[1], cell[1], cell[1]);
         setRGB1(primitive, shade, cell[1], 1);
         if (i == 1) {
@@ -313,13 +313,13 @@ MATCH void Scene_DrawBands(s16 band_height, s16 radius, s16 jitter_mask) {
                       (long*)&primitive->x3, &depth, &flag);
         if (primitive->y2 > 0) {
             GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_G4));
-            primitive = (POLY_G4*)g_GfxPrimCursor;
+            primitive = GFX_CURSOR(POLY_G4);
             g_ScratchPadVectors[0].vy -= band_height;
             g_ScratchPadVectors[1].vy -= band_height;
             g_ScratchPadVectors[2].vy -= band_height;
             g_ScratchPadVectors[3].vy -= band_height;
             SetPolyG4(primitive);
-            SetSemiTrans(primitive, 1);
+            PSX_SET_SEMI_TRANSPARENT(primitive);
             setRGB0(primitive, shade, g_ScratchPad.cells.words[2], 1);
             setRGB1(primitive, 1, 1, 1);
             if (i == 1) {
@@ -332,13 +332,13 @@ MATCH void Scene_DrawBands(s16 band_height, s16 radius, s16 jitter_mask) {
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&primitive->x0, (long*)&primitive->x1, (long*)&primitive->x2,
                           (long*)&primitive->x3, &depth, &flag);
             GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_G4));
-            primitive = (POLY_G4*)g_GfxPrimCursor;
+            primitive = GFX_CURSOR(POLY_G4);
             g_ScratchPadVectors[0].vy += band_height * 2;
             g_ScratchPadVectors[1].vy += band_height * 2;
             g_ScratchPadVectors[2].vy += band_height * 2;
             g_ScratchPadVectors[3].vy += band_height * 2;
             SetPolyG4(primitive);
-            SetSemiTrans(primitive, 1);
+            PSX_SET_SEMI_TRANSPARENT(primitive);
             setRGB0(primitive, shade, g_ScratchPad.cells.words[2], 1);
             setRGB1(primitive, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2]);
             if (i == 1) {
@@ -351,13 +351,13 @@ MATCH void Scene_DrawBands(s16 band_height, s16 radius, s16 jitter_mask) {
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&primitive->x0, (long*)&primitive->x1, (long*)&primitive->x2,
                           (long*)&primitive->x3, &depth, &flag);
             GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_G4));
-            primitive = (POLY_G4*)g_GfxPrimCursor;
+            primitive = GFX_CURSOR(POLY_G4);
             g_ScratchPadVectors[0].vy += band_height;
             g_ScratchPadVectors[1].vy += band_height;
             g_ScratchPadVectors[2].vy += band_height;
             g_ScratchPadVectors[3].vy += band_height;
             SetPolyG4(primitive);
-            SetSemiTrans(primitive, 1);
+            PSX_SET_SEMI_TRANSPARENT(primitive);
             setRGB0(primitive, 1, 1, 1);
             setRGB1(primitive, shade, g_ScratchPad.cells.words[2], 1);
             if (i == 1) {

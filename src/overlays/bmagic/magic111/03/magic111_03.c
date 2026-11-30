@@ -126,9 +126,9 @@ MATCH void func_801EF330(void) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
-    prim = (POLY_G4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     setXYWH(prim, 0, 0, 319, 239);
     g_ScratchPadHalves[0] = (SELF(PartyMember)->unk_0C & 0x3F) << 6;
     D_1F800002            = (SELF(PartyMember)->unk_10 & 0x3F) << 6;

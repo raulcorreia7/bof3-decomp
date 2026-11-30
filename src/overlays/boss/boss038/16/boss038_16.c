@@ -17,7 +17,8 @@ static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
 
-MATCH static void func_800C1848(void) {
+/* func_800C1848 */
+MATCH static void Boss_InitEnemyScript(void) {
     g_BattleCurrentEnemy->script = g_BossEnemyScript;
     g_BattleCurrentEnemy->unk_E4 = func_800C18EC;
     g_BattleCurrentEnemy->unk_E8 = g_BossEnemyActions;

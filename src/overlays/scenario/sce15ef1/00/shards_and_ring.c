@@ -49,9 +49,9 @@ MATCH void Scene_Scenario15OrbDrawTrail(s32* from, s32* to, u8 intensity) {
     DVECTOR  projected;
     s32      phase;
 
-    prim = (POLY_G4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     Camera_ProjectPoint(from, &projected);
     setXY2(prim, projected.vx + 1, projected.vy - 1, projected.vx, projected.vy);
     Camera_ProjectPoint(to, &projected);
@@ -65,9 +65,9 @@ MATCH void Scene_Scenario15OrbDrawTrail(s32* from, s32* to, u8 intensity) {
     setRGB3(prim, intensity, intensity, 0);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_G4));
 
-    prim = (POLY_G4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     Camera_ProjectPoint(from, &projected);
     setXY2(prim, projected.vx, projected.vy, projected.vx - 1, projected.vy + 1);
     Camera_ProjectPoint(to, &projected);
@@ -86,9 +86,9 @@ MATCH void Scene_Scenario15OrbDrawTrail(s32* from, s32* to, u8 intensity) {
     setVector(&current, to[0] + step.vx * phase, to[1] + step.vy * phase, to[2] + step.vz * phase);
     while (from[0] < current.vx) {
         Camera_ProjectPoint(&current.vx, &projected);
-        segment = (TILE*)g_GfxPrimCursor;
+        segment = GFX_CURSOR(TILE);
         SetTile1(segment);
-        SetSemiTrans(segment, 1);
+        PSX_SET_SEMI_TRANSPARENT(segment);
         setXY0(segment, projected.vx, projected.vy);
         setRGB0(segment, intensity, intensity, 0);
         GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, 12);
@@ -166,10 +166,10 @@ MATCH void Scene_Scenario15OrbDrawShard(const SpinEffect* spin) {
     s16         shade;
 
     work      = (SpinEffect*)spin;
-    primitive = (POLY_G3*)g_GfxPrimCursor;
+    primitive = GFX_CURSOR(POLY_G3);
 
     SetPolyG3(primitive);
-    SetSemiTrans(primitive, 1);
+    PSX_SET_SEMI_TRANSPARENT(primitive);
     Camera_ProjectPoint(&work->origin.x, POLY_XY(primitive, 0));
 
     point[0] = ((rcos(work->spin_angle) * work->vertex_a.vx - rsin(work->spin_angle) * work->vertex_a.vy) >> 8) * work->scale;
@@ -397,7 +397,7 @@ MATCH void Scene_Scenario15DissolveStepDots(void) {
                 dot->x += dot->dx;
                 dot->y += dot->dy;
             }
-            tile = (TILE_1*)g_GfxPrimCursor;
+            tile = GFX_CURSOR(TILE_1);
             SetTile1(tile);
             setXY0(tile, dot->x, dot->y);
             setRGB0(tile, PSX_COLOR_R(dot->color) << 3, (dot->color & 0x3E0) >> 2, (dot->color & 0x7C00) >> 7);
@@ -637,7 +637,7 @@ MATCH void Scene_Scenario15ReformGatherDots(void) {
                 dot->y -= dot->dy;
                 dot->life--;
             }
-            tile = (TILE_1*)g_GfxPrimCursor;
+            tile = GFX_CURSOR(TILE_1);
             SetTile1(tile);
             setXY0(tile, dot->x, dot->y);
             setRGB0(tile, PSX_COLOR_R(dot->color) << 3, (dot->color & 0x3E0) >> 2, (dot->color & 0x7C00) >> 7);

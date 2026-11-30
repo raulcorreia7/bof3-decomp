@@ -8,7 +8,7 @@
 #include "overlays/plchar/shared/PlChar_ProbeFacingCell.h"
 
 /* func_801CF12C */
-MATCH void PlChar_RunNinaRouteMode(void) {
+MATCH static void PlChar_RunNinaRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharNinaRouteModeRoutines, 2, g_Self);
 }
 
@@ -17,21 +17,21 @@ MATCH void PlChar_RunNinaRouteMode(void) {
 #include "overlays/plchar/shared/PlChar_RunStepScript.h"
 
 /* func_801CF338 */
-MATCH void PlChar_RunSpawnedActorTurnMode(void) {
+MATCH static void PlChar_RunSpawnedActorTurnMode(void) {
     SYS_DISPATCH_TASK(g_PlCharSpawnedActorTurnModeRoutines, 2, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_ClaimHelperSlotStep.h"
 
 /* func_801CF37C */
-MATCH void PlChar_StartSpawnedActorTurn(void) {
+MATCH static void PlChar_StartSpawnedActorTurn(void) {
     PlChar_ClaimHelperSlotStep();
 }
 
 #include "overlays/plchar/shared/PlChar_ClearModeIfSlotFree.h"
 
 /* func_801CF500 */
-MATCH void PlChar_RunMomoRouteMode(void) {
+MATCH static void PlChar_RunMomoRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharMomoRouteModeRoutines, 2, g_Self);
 }
 

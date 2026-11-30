@@ -27,13 +27,13 @@ MATCH void BMagic_RottenBreathStart(void) {
         BMAGIC_EFFECT_SLOTS[index].header.step  = 0;
     }
 
-    actor                    = g_BattleEffectBattler;
-    work                     = SELF(PartyMember);
-    work->pos.x.fixed        = actor->pos.x.fixed;
-    work->pos.y.fixed        = actor->pos.y.fixed;
-    pose                     = actor->pos.z.part.integer;
-    g_GfxPalettePending      = 1;
-    work->pos.z.part.integer = pose;
+    actor                  = g_BattleEffectBattler;
+    work                   = SELF(PartyMember);
+    work->pos.x.fixed      = actor->pos.x.fixed;
+    work->pos.y.fixed      = actor->pos.y.fixed;
+    pose                   = COORD_INT(actor->pos.z);
+    g_GfxPalettePending    = 1;
+    COORD_INT(work->pos.z) = pose;
 
     for (index = 0; index < 16; index++) {
         MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW))[index] = MEM_PTR(u16, AREA_PALETTE_ARENA_ROW(AREA_PALETTE_BATL_OVR_ROW))[index] | PSX_COLOR_STP_BIT;
@@ -233,9 +233,9 @@ MATCH void BMagic_RottenBreathMoteDraw(void) {
     s32       tpage;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
-    prim = (POLY_GT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_GT4);
     SetPolyGT4(prim);
     if (SELF(PartyMember)->unk_09 < 8) {
         g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->unk_09 + 1) * 8;
@@ -254,7 +254,7 @@ MATCH void BMagic_RottenBreathMoteDraw(void) {
     prim->clut  = GetClut(0, 506);
     setUVWH(prim, 1, 1, 30, 30);
     GFX_SET_RGB_ALL(prim, *shade, *shade, *shade);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_GT4));
 }
 

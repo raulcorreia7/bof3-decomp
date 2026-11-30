@@ -90,12 +90,12 @@ MATCH void Area_FactoryPulsePulse(void) {
         }
     }
     GFX_AddDitheredDrawMode(GFX_LAYER_FIELD_SCENE, GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_SUB, 320, 320) & HALF_MASK);
-    prim = (POLY_G4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
     setRGB0(prim, prim->r1 = D_801F59EC, prim->g1 = 0, prim->b1 = D_801F59EC);
     setRGB2(prim, prim->r3 = D_801F59EC, prim->g3 = 0, prim->b3 = D_801F59EC);
     setXY4(prim, 0, 0, SCREEN_WIDTH, 0, 0, 320, SCREEN_WIDTH, 320);
-    SetSemiTrans((POLY_G4*)g_GfxPrimCursor, 1);
+    SetSemiTrans(GFX_CURSOR(POLY_G4), 1);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_G4));
 }
 
@@ -118,21 +118,21 @@ MATCH void Area_FactoryGateStart(void) {
     s16    screen_y;
     s32    height;
 
-    work                            = SELF(Actor);
-    work->unk_0A                    = work->pos.y.part.integer + 1;
-    cell                            = SELF(Actor);
-    entry                           = work->pos.x.part.integer;
-    cell->param.unk_0B              = D_801F5138[cell->pos.y.part.integer];
-    pair                            = entry * 2;
-    gate                            = SELF(Actor);
-    gate->pos.x.part.integer        = D_801F515C[pair];
-    gate->pos.y.part.integer        = D_801F515D[pair];
-    gate->direction                 = entry == 0;
-    height                          = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
-    SELF(Actor)->pos.z.part.integer = -height / 2 - D_801F513C[entry];
-    SELF(Actor)->unk_32             = D_801F513C[entry];
-    SELF(Actor)->screen_x           = D_801F514C[entry];
-    SELF(Actor)->screen_y           = 0;
+    work                          = SELF(Actor);
+    work->unk_0A                  = COORD_INT(work->pos.y) + 1;
+    cell                          = SELF(Actor);
+    entry                         = COORD_INT(work->pos.x);
+    cell->param.unk_0B            = D_801F5138[COORD_INT(cell->pos.y)];
+    pair                          = entry * 2;
+    gate                          = SELF(Actor);
+    COORD_INT(gate->pos.x)        = D_801F515C[pair];
+    COORD_INT(gate->pos.y)        = D_801F515D[pair];
+    gate->direction               = entry == 0;
+    height                        = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
+    COORD_INT(SELF(Actor)->pos.z) = -height / 2 - D_801F513C[entry];
+    SELF(Actor)->unk_32           = D_801F513C[entry];
+    SELF(Actor)->screen_x         = D_801F514C[entry];
+    SELF(Actor)->screen_y         = 0;
     if (!SYS_TestFlag(D_80144ED0, SELF(Actor)->param.unk_0B)) {
         (g_AreaCellCodes + COORD_INT(SELF(Actor)->pos.y) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)]                                                                         = 0x52;
         (g_AreaCellCodes + (COORD_INT(SELF(Actor)->pos.y) + (SELF(Actor)->direction == FACING_UP_LEFT)) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x) + SELF(Actor)->direction] = 0x52;
@@ -273,7 +273,7 @@ MATCH void Area_FactoryDrawGate(s32 sample_height) {
         return;
     }
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_FIELD_SCENE, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256));
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
     if (SELF(Actor)->direction != 0) {
@@ -317,20 +317,20 @@ MATCH void Area_FactoryMirrorGateStart(void) {
     s32 z;
     s16 screen_y;
 
-    entry                           = COORD_INT(SELF(Actor)->pos.x);
-    SELF(Actor)->unk_0A             = 8 - entry;
-    SELF(Actor)->param.unk_0B       = D_801F5138[COORD_INT(SELF(Actor)->pos.y)];
-    pair                            = entry * 2;
-    SELF(Actor)->pos.x.part.integer = D_801F515C[pair];
-    SELF(Actor)->pos.y.part.integer = D_801F515D[pair];
-    SELF(Actor)->direction          = entry == 0;
+    entry                         = COORD_INT(SELF(Actor)->pos.x);
+    SELF(Actor)->unk_0A           = 8 - entry;
+    SELF(Actor)->param.unk_0B     = D_801F5138[COORD_INT(SELF(Actor)->pos.y)];
+    pair                          = entry * 2;
+    COORD_INT(SELF(Actor)->pos.x) = D_801F515C[pair];
+    COORD_INT(SELF(Actor)->pos.y) = D_801F515D[pair];
+    SELF(Actor)->direction        = entry == 0;
 
-    height                          = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
-    z                               = -height / 2;
-    SELF(Actor)->pos.z.part.integer = z - D_801F513C[entry];
-    SELF(Actor)->unk_32             = D_801F513C[entry];
-    SELF(Actor)->screen_x           = D_801F514C[entry];
-    SELF(Actor)->screen_y           = 0;
+    height                        = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
+    z                             = -height / 2;
+    COORD_INT(SELF(Actor)->pos.z) = z - D_801F513C[entry];
+    SELF(Actor)->unk_32           = D_801F513C[entry];
+    SELF(Actor)->screen_x         = D_801F514C[entry];
+    SELF(Actor)->screen_y         = 0;
 
     (g_AreaCellCodes + COORD_INT(SELF(Actor)->pos.y) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)]       = 0x52;
     (g_AreaCellCodes + (COORD_INT(SELF(Actor)->pos.y) + 1) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)] = 0x52;
@@ -459,13 +459,13 @@ MATCH void Area_FactoryDrawWall(s32 tile, s32 height) {
     vectors[1].vy = vectors[3].vy = ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7) - height + 8;
     x                             = (vectors[0].vx + 0x4000) << 9;
     y                             = (vectors[0].vy + 0x4000) << 9;
-    vectors[0].vz                 = -Area_HeightSample(x, y) / 2 - SELF(Actor)->pos.z.part.integer - height + 8;
-    vectors[2].vz                 = -Area_HeightSample(x, y) / 2 - SELF(Actor)->pos.z.part.integer + height;
+    vectors[0].vz                 = -Area_HeightSample(x, y) / 2 - COORD_INT(SELF(Actor)->pos.z) - height + 8;
+    vectors[2].vz                 = -Area_HeightSample(x, y) / 2 - COORD_INT(SELF(Actor)->pos.z) + height;
     x1                            = (vectors[1].vx + 0x4000) << 9;
     y1                            = (vectors[1].vy + 0x4000) << 9;
-    vectors[1].vz                 = -Area_HeightSample(x1, y1) / 2 - SELF(Actor)->pos.z.part.integer - height + 8;
-    vectors[3].vz                 = -Area_HeightSample(x1, y1) / 2 - SELF(Actor)->pos.z.part.integer + height;
-    prim                          = (POLY_FT4*)g_GfxPrimCursor;
+    vectors[1].vz                 = -Area_HeightSample(x1, y1) / 2 - COORD_INT(SELF(Actor)->pos.z) - height + 8;
+    vectors[3].vz                 = -Area_HeightSample(x1, y1) / 2 - COORD_INT(SELF(Actor)->pos.z) + height;
+    prim                          = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
     RotTransPers4(&vectors[0], &vectors[1], &vectors[2], &vectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
@@ -485,24 +485,24 @@ MATCH void Area_FactoryDrawWallLine(void) {
     s32      tpage;
 
     tpage = getTPage(1, 0, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
-    prim = (LINE_F2*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(LINE_F2);
     SetLineF2(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     shade    = (g_FrameCount & 1) << 7;
     prim->b0 = shade;
     prim->g0 = shade;
     prim->r0 = shade;
     g_ScratchPadVectors[0].vz =
-        -Area_HeightSample((g_ScratchPadVectors[0].vx + 0x4000) << 9, (g_ScratchPadVectors[0].vy + 0x4000) << 9) / 2 - SELF(Actor)->pos.z.part.integer - 60 + (g_FrameCount % 48) * 2;
+        -Area_HeightSample((g_ScratchPadVectors[0].vx + 0x4000) << 9, (g_ScratchPadVectors[0].vy + 0x4000) << 9) / 2 - COORD_INT(SELF(Actor)->pos.z) - 60 + (g_FrameCount % 48) * 2;
     g_ScratchPadVectors[1].vz =
-        -Area_HeightSample((g_ScratchPadVectors[1].vx + 0x4000) << 9, (g_ScratchPadVectors[1].vy + 0x4000) << 9) / 2 - SELF(Actor)->pos.z.part.integer - 60 + (g_FrameCount % 48) * 2;
+        -Area_HeightSample((g_ScratchPadVectors[1].vx + 0x4000) << 9, (g_ScratchPadVectors[1].vy + 0x4000) << 9) / 2 - COORD_INT(SELF(Actor)->pos.z) - 60 + (g_FrameCount % 48) * 2;
     RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)D_1F800034, &depth, &flag);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(LINE_F2));
 
     tpage = getTPage(1, 0, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, tpage, 0);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
 }
 

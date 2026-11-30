@@ -157,8 +157,8 @@ MATCH void func_801F32D4(void) {
         g_AreaTileOriginX -= 20;
         party_x = &g_PartyPos.x.fixed;
         *party_x -= TO_COORD(20);
-        height                    = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
-        g_PartyPos.z.part.integer = height;
+        height                  = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
+        COORD_INT(g_PartyPos.z) = height;
         Area_ScrollAdvance(height);
         Area_CellRefreshGrid();
         /* The live type 0x37 actors move with the camera and stay on the ground. */
@@ -170,7 +170,7 @@ MATCH void func_801F32D4(void) {
         }
         focus_x = &g_PartyActors[0].pos.x.fixed;
         *focus_x -= TO_COORD(20);
-        g_AreaFocus.z.part.integer = Area_HeightSample(*focus_x, g_AreaFocus.y.fixed);
+        COORD_INT(g_AreaFocus.z) = Area_HeightSample(*focus_x, g_AreaFocus.y.fixed);
     }
 }
 
@@ -193,13 +193,13 @@ MATCH void Area_SceneRunEvent(void) {
                 *scroll += TO_COORD(20);
                 g_AreaTileOriginX += 20;
                 *party += TO_COORD(20);
-                height                    = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
-                g_PartyPos.z.part.integer = height;
+                height                  = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
+                COORD_INT(g_PartyPos.z) = height;
                 Area_ScrollAdvance(height);
                 Area_CellRefreshGrid();
                 focus = &g_PartyActors[0].pos.x.fixed;
                 *focus += TO_COORD(20);
-                g_AreaFocus.z.part.integer = Area_HeightSample(*focus, g_AreaFocus.y.fixed);
+                COORD_INT(g_AreaFocus.z) = Area_HeightSample(*focus, g_AreaFocus.y.fixed);
             }
             if (TIMER_EXPIRED(D_801448EE_U16)) {
                 *step = 2;
@@ -223,13 +223,13 @@ MATCH void Area_SceneRunEvent(void) {
                 *scroll -= TO_COORD(20);
                 g_AreaTileOriginX -= 20;
                 *party -= TO_COORD(20);
-                height                    = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
-                g_PartyPos.z.part.integer = height;
+                height                  = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
+                COORD_INT(g_PartyPos.z) = height;
                 Area_ScrollAdvance(height);
                 Area_CellRefreshGrid();
                 focus = &g_PartyActors[0].pos.x.fixed;
                 *focus -= TO_COORD(20);
-                g_AreaFocus.z.part.integer = Area_HeightSample(*focus, g_AreaFocus.y.fixed);
+                COORD_INT(g_AreaFocus.z) = Area_HeightSample(*focus, g_AreaFocus.y.fixed);
             }
             if (TIMER_EXPIRED(D_801448EE_U16)) {
                 *step = 12;
@@ -253,11 +253,11 @@ MATCH void func_801F36CC(void) {
         y = g_AreaFocus.y.fixed;
         /* FAKE: keeps the focus x load after the integer-half store; pure C differs in 11 rows. */
         FAKE_BARRIER();
-        x                          = g_PartyActors[0].pos.x.fixed;
-        g_PartyActors[0].unk_77    = 1;
-        g_PartyActors[0].unk_7E    = 0;
-        g_AreaFocus.z.part.integer = Area_HeightSample(x, y);
-        g_AreaSceneMode            = 1;
+        x                        = g_PartyActors[0].pos.x.fixed;
+        g_PartyActors[0].unk_77  = 1;
+        g_PartyActors[0].unk_7E  = 0;
+        COORD_INT(g_AreaFocus.z) = Area_HeightSample(x, y);
+        g_AreaSceneMode          = 1;
         if (SYS_TestFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 0x11) != 0) {
             g_SceneEventMode = 0x21;
             g_SceneEventStep = 0;

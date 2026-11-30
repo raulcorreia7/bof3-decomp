@@ -107,7 +107,7 @@ MATCH void func_801F6E48(void) {
     SetTexWindow((DR_TWIN*)(prim + 8), (RECT*)prim);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0x11, 0x0C);
 
-    poly = (POLY_FT4*)g_GfxPrimCursor;
+    poly = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(poly);
 
     func_801AC1DC(origin, work_cell->channel_1C);
@@ -165,7 +165,7 @@ MATCH void func_801F7134(s32 chapter_id) {
     GFX_SET_DRAW_MODE(tpage);
     GFX_AddPrim(SELF(Actor)->draw_layer, sizeof(DR_MODE));
 
-    prim = (SPRT*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(SPRT);
     SetSprt(prim);
     setXY0(prim, 32, 32);
     setUV0(prim, 0, 32);
@@ -256,12 +256,12 @@ MATCH void Scene_RunActorStep_801F7440(void) {
 MATCH void func_801F7484(void) {
     s16 distance;
 
-    SELF(SceneEffect)->pos.x              = TO_COORD(11);
-    SELF(SceneEffect)->pos.y              = TO_COORD(15) + COORD_HALF;
-    distance                              = Area_HeightSample(SELF(SceneEffect)->pos.x, TO_COORD(15) + COORD_HALF);
-    SELF(SceneEffect)->pos.z.part.integer = distance;
-    SELF(SceneEffect)->ot_index           = 5;
-    SELF(SceneEffect)->step               = 1;
+    SELF(SceneEffect)->pos.x            = TO_COORD(11);
+    SELF(SceneEffect)->pos.y            = TO_COORD(15) + COORD_HALF;
+    distance                            = Area_HeightSample(SELF(SceneEffect)->pos.x, TO_COORD(15) + COORD_HALF);
+    COORD_INT(SELF(SceneEffect)->pos.z) = distance;
+    SELF(SceneEffect)->ot_index         = 5;
+    SELF(SceneEffect)->step             = 1;
 }
 
 /* Draws the forward scenario line from the active work point toward the actor point in 0x8000 steps. */
@@ -295,7 +295,7 @@ MATCH void func_801F74EC(void) {
             next.z = actor_point.z;
             stop   = 0;
         } else {
-            next.z.part.integer = Area_HeightSample(point.x, next.y);
+            COORD_INT(next.z) = Area_HeightSample(point.x, next.y);
         }
         func_801F78EC(next, point, color);
         point = next;
@@ -335,19 +335,19 @@ MATCH void func_801F7670(void) {
             next.z = actor_point.z;
             stop   = 0;
         } else {
-            next.z.part.integer = Area_HeightSample(point.x, next.y);
+            COORD_INT(next.z) = Area_HeightSample(point.x, next.y);
         }
         func_801F78EC(next, point, color);
         point = next;
     } while (stop);
 
-    point.x              = TO_COORD(11);
-    point.y              = TO_COORD(19) + COORD_HALF;
-    point.z.part.integer = Area_HeightSample(TO_COORD(11), TO_COORD(19) + COORD_HALF);
-    color.r              = 0x30;
-    color.g              = 0x30;
-    color.b              = 0x30;
-    stop                 = 1;
+    point.x            = TO_COORD(11);
+    point.y            = TO_COORD(19) + COORD_HALF;
+    COORD_INT(point.z) = Area_HeightSample(TO_COORD(11), TO_COORD(19) + COORD_HALF);
+    color.r            = 0x30;
+    color.g            = 0x30;
+    color.b            = 0x30;
+    stop               = 1;
     do {
         next.x = point.x;
         next.y = point.y - COORD_HALF;
@@ -356,7 +356,7 @@ MATCH void func_801F7670(void) {
             next.z = actor_point.z;
             stop   = 0;
         } else {
-            next.z.part.integer = Area_HeightSample(point.x, next.y);
+            COORD_INT(next.z) = Area_HeightSample(point.x, next.y);
         }
         func_801F78EC(point, next, color);
         point = next;
@@ -380,7 +380,7 @@ MATCH void func_801F78EC(volatile SceneLinePoint to, volatile SceneLinePoint fro
     long     flag;
     Coord*   point_z;
 
-    prim = (LINE_F2*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(LINE_F2);
     SetLineF2(prim);
 
     vec.vx  = ((from.x >> 9) - 0x4000);
@@ -413,29 +413,29 @@ MATCH void func_801F7A5C(void) {
     SceneEffect* work_tail;
     SceneEffect* work_state;
 
-    work_pos                     = SELF(SceneEffect);
-    work_pos->pos.x              = TO_COORD(99) + COORD_HALF;
-    work_pos->pos.y              = TO_COORD(13);
-    work_pos->pos.z.part.integer = 0x300;
-    work_pos->counter_09         = 0x78;
-    work_tail                    = SELF(SceneEffect);
-    work_pos->angle.x            = 0;
-    work_pos->angle.y            = 0;
-    work_pos->angle.z            = 0;
-    *(s8*)&work_tail->color.b    = -1;
-    *(s8*)&work_tail->color.g    = -1;
-    *(s8*)&work_tail->color.r    = -1;
-    work_state                   = SELF(SceneEffect);
-    work_state->counter_0C       = 1;
-    work_state->counter_10       = 0;
-    work_state->channel_20       = 0;
-    work_state->channel_1C       = 0;
-    work_state->channel_18       = 0;
-    work_state->channel_0A       = 0;
-    work_state->channel_0B       = 0;
-    work_state->channel_08       = 0;
-    work_state->channel_07       = 0;
-    work_state->channel_06       = 0;
+    work_pos                   = SELF(SceneEffect);
+    work_pos->pos.x            = TO_COORD(99) + COORD_HALF;
+    work_pos->pos.y            = TO_COORD(13);
+    COORD_INT(work_pos->pos.z) = 0x300;
+    work_pos->counter_09       = 0x78;
+    work_tail                  = SELF(SceneEffect);
+    work_pos->angle.x          = 0;
+    work_pos->angle.y          = 0;
+    work_pos->angle.z          = 0;
+    LOB(work_tail->color.b)    = -1;
+    LOB(work_tail->color.g)    = -1;
+    LOB(work_tail->color.r)    = -1;
+    work_state                 = SELF(SceneEffect);
+    work_state->counter_0C     = 1;
+    work_state->counter_10     = 0;
+    work_state->channel_20     = 0;
+    work_state->channel_1C     = 0;
+    work_state->channel_18     = 0;
+    work_state->channel_0A     = 0;
+    work_state->channel_0B     = 0;
+    work_state->channel_08     = 0;
+    work_state->channel_07     = 0;
+    work_state->channel_06     = 0;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 14));
     SELF(SceneEffect)->step = 1;
 }
@@ -641,7 +641,7 @@ MATCH void func_801F8360(void) {
 
     i = 0;
     do {
-        prim = (POLY_G3*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
         PushMatrix();
         Actor_BuildTransformMatrix(&matrix);
@@ -655,7 +655,7 @@ MATCH void func_801F8360(void) {
         setRGB0(prim, SELF(Actor)->tint.bytes.rgb.r, SELF(Actor)->tint.bytes.rgb.g, SELF(Actor)->tint.bytes.rgb.b);
         setRGB1(prim, shade, shade, shade);
         setRGB2(prim, shade, shade, shade);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         GFX_AddPrim(SELF(Actor)->draw_layer, sizeof(POLY_G3));
         PopMatrix();
         i = i + 1;
@@ -695,7 +695,7 @@ MATCH void Scene_DrawTriangle(s32 size, s32 angle_x, s32 angle_y, s32 angle_z) {
     v2x = (u32)(size * rcos(SCN_TRI_APEX_ANGLE)) >> 8;
     v2y = (u32)(size * rsin(SCN_TRI_APEX_ANGLE)) >> 8;
 
-    prim = (POLY_G3*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_G3);
 
     setVector(&v[0], 0, 0, 0);
     setVector(&v[1], size << 4, 0, 0);
@@ -709,7 +709,7 @@ MATCH void Scene_DrawTriangle(s32 size, s32 angle_x, s32 angle_y, s32 angle_z) {
     setRGB0(prim, SCN_TRI_SHADE_V0, SCN_TRI_SHADE_V0, SCN_TRI_SHADE_V0);
     setRGB1(prim, SCN_TRI_SHADE_V1, SCN_TRI_SHADE_V1, SCN_TRI_SHADE_V1);
     setRGB2(prim, SCN_TRI_SHADE_V2, SCN_TRI_SHADE_V2, SCN_TRI_SHADE_V2);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     GFX_AddPrim(SELF(Actor)->draw_layer, sizeof(POLY_G3));
     PopMatrix();
 
@@ -732,9 +732,9 @@ MATCH void func_801F878C(void) {
     work->counter_09              = 0;
     SELF(SceneEffect)->channel_06 = 0x20;
     tail                          = SELF(SceneEffect);
-    *(s8*)&tail->color.b          = -0x80;
-    *(s8*)&tail->color.g          = -0x80;
-    *(s8*)&tail->color.r          = -0x80;
+    LOB(tail->color.b)            = -0x80;
+    LOB(tail->color.g)            = -0x80;
+    LOB(tail->color.r)            = -0x80;
     func_801F8BCC();
     late       = SELF(SceneEffect);
     late->step = late->channel_07;
@@ -748,7 +748,7 @@ MATCH void func_801F882C(void) {
     work = SELF(SceneEffect);
     work->origin.x -= 4;
     work->origin.y += D_801FC9EC[work->counter_09 >> 2];
-    shade = *(s8*)&work->color.r;
+    shade = LOB(work->color.r);
 
     if (shade != 0) {
         work->color.r = shade - 2;
@@ -775,7 +775,7 @@ MATCH void func_801F8930(void) {
 
     work = SELF(SceneEffect);
     work->origin.y -= 2;
-    shade = *(s8*)&work->color.r;
+    shade = LOB(work->color.r);
 
     if (shade != 0) {
         work->color.r = shade - 4;
@@ -806,11 +806,11 @@ MATCH void func_801F89F0(void) {
     setup_work->angle.y = g_PartyActors[0].angle.y;
     setup_work->angle.z = g_PartyActors[0].angle.z;
     func_801AC1DC(deltas, FIELD(u8, setup_work, 0x1Cu));
-    update_work                     = SELF(SceneEffect);
-    update_work->pos.x              = (update_work->pos.x + deltas[0]);
-    update_work->pos.y              = (update_work->pos.y + deltas[1]);
-    update_work->pos.z.part.integer = (update_work->pos.z.part.integer + deltas[2]);
-    update_work->step               = (update_work->step + 1);
+    update_work                   = SELF(SceneEffect);
+    update_work->pos.x            = (update_work->pos.x + deltas[0]);
+    update_work->pos.y            = (update_work->pos.y + deltas[1]);
+    COORD_INT(update_work->pos.z) = (COORD_INT(update_work->pos.z) + deltas[2]);
+    update_work->step             = (update_work->step + 1);
 }
 
 MATCH void func_801F8AB8(void) {
@@ -823,7 +823,7 @@ MATCH void func_801F8AB8(void) {
 
     screen = (DVECTOR*)D_1F800034;
     work   = SELF(SceneEffect);
-    work->pos.z.part.integer += 0x20;
+    COORD_INT(work->pos.z) += 0x20;
     point[0] = work->pos.x;
     point[1] = work->pos.y;
     point[2] = work->pos.z.fixed;
@@ -832,7 +832,7 @@ MATCH void func_801F8AB8(void) {
     current           = SELF(SceneEffect);
     current->origin.x = (u16)screen->vx;
     current->origin.y = (u16)screen->vy;
-    shade             = *(s8*)&current->color.r;
+    shade             = LOB(current->color.r);
 
     if (shade != 0) {
         current->color.r = shade - 4;
@@ -854,7 +854,7 @@ MATCH void func_801F8BCC(void) {
     POLY_FT4* prim;
     u8        half;
 
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     half = SELF(SceneEffect)->channel_06 >> 1;
     SetPolyFT4(prim);
     setXYWH(prim, SELF(SceneEffect)->origin.x - half, SELF(SceneEffect)->origin.y - half, SELF(SceneEffect)->channel_06, SELF(SceneEffect)->channel_06);
@@ -863,7 +863,7 @@ MATCH void func_801F8BCC(void) {
     setClut(prim, 160, STAGE_PALETTE_Y + 3);
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
     SetShadeTex(prim, 0);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     if (g_AreaDrawFlags != 0) {
         GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_FT4));
     }
@@ -901,7 +901,7 @@ MATCH void func_801F8D90(void) {
     SetTexWindow((DR_TWIN*)(prim + 8), (RECT*)prim);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0x11, 0x0C);
 
-    poly = (POLY_FT4*)g_GfxPrimCursor;
+    poly = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(poly);
 
     func_801AC1DC(origin, work[0x10]);

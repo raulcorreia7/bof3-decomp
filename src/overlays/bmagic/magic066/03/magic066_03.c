@@ -152,7 +152,7 @@ MATCH void BMagic_TsunamiWaveDraw(void) {
     g_ScratchPad.cells.halves[3] = angle << 7;
     g_ScratchPadVectors[0].vz    = FIXED_MUL(rsin(angle << 7), g_ScratchPad.cells.halves[0]);
     for (i = 1; i < 128; i++) {
-        poly = (POLY_FT4*)g_GfxPrimCursor;
+        poly = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(poly);
         PSX_SET_SEMI_TRANSPARENT(poly);
         g_ScratchPadVectors[2].vx    = 0;
@@ -334,7 +334,7 @@ MATCH void BMagic_TsunamiRingDrawQuads(void) {
 
     for (i = 0; i < 4; i++) {
         if (i * 3 < SELF(PartyMember)->unk_09 && D_801F00B0[i] < 16) {
-            poly = (POLY_FT4*)g_GfxPrimCursor;
+            poly = GFX_CURSOR(POLY_FT4);
             SetPolyFT4(poly);
             PSX_SET_SEMI_TRANSPARENT(poly);
             g_ScratchPad.cells.halves[0] = D_801F00B0[i] * 4 + 50;

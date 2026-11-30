@@ -245,9 +245,9 @@ MATCH void Scene_Scenario15EllipseDraw(s16 half_width, s16 half_height, u8 shade
     next[1] = FIXED_MUL(half_height, rsin(phase)) + 0xF0 + parity;
     i       = 0;
     do {
-        prim = (POLY_G3*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, 0xA0, 0xF0);
         phase += 0x40;
         prim->x1 = next[0];

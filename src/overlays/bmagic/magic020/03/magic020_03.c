@@ -320,9 +320,9 @@ MATCH void func_801EFD88(void) {
     TILE* tile;
 
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_FOREGROUND, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
-    tile = (TILE*)g_GfxPrimCursor;
+    tile = GFX_CURSOR(TILE);
     SetTile(tile);
-    SetSemiTrans(tile, 1);
+    PSX_SET_SEMI_TRANSPARENT(tile);
     tile->w      = SCREEN_WIDTH;
     tile->y0     = 0;
     tile->x0     = 0;

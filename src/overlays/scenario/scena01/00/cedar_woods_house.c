@@ -27,20 +27,20 @@ MATCH void Scene_CedarWoodsHousePart1Run(void) {
             }
             break;
         case 3:
-            if (g_Game.members[0].pos.y.part.integer == 0xD) {
-                if (g_Game.members[0].pos.x.part.integer == 0x5B) {
+            if (COORD_INT(g_Game.members[0].pos.y) == 0xD) {
+                if (COORD_INT(g_Game.members[0].pos.x) == 0x5B) {
                     g_ScenarioState.step = 4;
                     g_GameFlags |= 0x100;
                 }
-                if (g_Game.members[0].pos.x.part.integer == 0x5C) {
+                if (COORD_INT(g_Game.members[0].pos.x) == 0x5C) {
                     g_ScenarioState.step = 4;
                     g_GameFlags |= 0x100;
                 }
-                if (g_Game.members[0].pos.x.part.integer == 0x5D) {
+                if (COORD_INT(g_Game.members[0].pos.x) == 0x5D) {
                     g_ScenarioState.step = 4;
                     g_GameFlags |= 0x100;
                 }
-                if (g_Game.members[0].pos.x.part.integer == 0x5E) {
+                if (COORD_INT(g_Game.members[0].pos.x) == 0x5E) {
                     g_ScenarioState.step = 4;
                     g_GameFlags |= 0x100;
                 }
@@ -76,7 +76,7 @@ MATCH void Scene_CedarWoodsHousePart1Run(void) {
             }
             break;
         case 9:
-            if (g_Game.members[0].pos.x.part.integer == 0x41 && g_Game.members[0].pos.y.part.integer == 9) {
+            if (COORD_INT(g_Game.members[0].pos.x) == 0x41 && COORD_INT(g_Game.members[0].pos.y) == 9) {
                 g_ScenarioState.step = 0xB;
             }
             break;
@@ -185,18 +185,18 @@ MATCH void Scene_CedarWoodsHousePart1Run(void) {
             }
             break;
         case 26:
-            if (g_Game.members[0].pos.y.part.integer < 0x2B) {
-                if (g_Game.members[0].pos.x.part.integer == 0x3D) {
+            if (COORD_INT(g_Game.members[0].pos.y) < 0x2B) {
+                if (COORD_INT(g_Game.members[0].pos.x) == 0x3D) {
                     g_ScenarioState.step = 0x1E;
                     SND_SEQueueVolume(0x1206, 0x50, 0x50);
                     Game_SetScriptActive();
                 }
-                if (g_Game.members[0].pos.x.part.integer == 0x3E) {
+                if (COORD_INT(g_Game.members[0].pos.x) == 0x3E) {
                     g_ScenarioState.step = 0x1E;
                     SND_SEQueueVolume(0x1206, 0x50, 0x50);
                     Game_SetScriptActive();
                 }
-                if (g_Game.members[0].pos.x.part.integer == 0x3F) {
+                if (COORD_INT(g_Game.members[0].pos.x) == 0x3F) {
                     g_ScenarioState.step = 0x1E;
                     SND_SEQueueVolume(0x1206, 0x50, 0x50);
                     Game_SetScriptActive();

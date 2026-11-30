@@ -239,7 +239,7 @@ MATCH static void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text) {
     c     = *text;
     while (c != 0) {
         if (c != ' ') {
-            poly = (POLY_FT4*)g_GfxPrimCursor;
+            poly = GFX_CURSOR(POLY_FT4);
             SetPolyFT4(poly);
             poly->x0 = x + 4;
             poly->x1 = x + 0xC;

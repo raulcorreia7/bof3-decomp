@@ -161,7 +161,7 @@ MATCH void func_801F3388(void) {
     work = SELF(Actor);
     work->pos.x.fixed += D_801F43B0[work->unk_0A & 0xF] << 11;
     work->pos.y.fixed -= D_801F43B0[work->unk_0A & 0xF] << 11;
-    work->pos.z.part.integer += D_801F43B0[work->unk_0A & 0xF] * 16;
+    COORD_INT(work->pos.z) += D_801F43B0[work->unk_0A & 0xF] * 16;
     work->unk_0A -= 1;
     g_ScriptState->cursor -= 2;
 
@@ -245,12 +245,12 @@ MATCH void func_801F36B4(void) {
     slot = g_ScratchPad.cells.halves[0] = Actor_FindFreeField();
     if (slot != GAME_NONE) {
         Actor_SpawnFromRecord(D_801F43C0);
-        SELF(Actor)->vel.z              = 8;
-        SELF(Actor)->vel.y              = 0;
-        SELF(Actor)->vel.x              = 0;
-        SELF(Actor)->timer              = 0x10;
-        SELF(Actor)->pos.z.part.integer = (RANDOM_MOD(30) - 6) << 5;
-        SELF(Actor)->unk_2B             = 1;
+        SELF(Actor)->vel.z            = 8;
+        SELF(Actor)->vel.y            = 0;
+        SELF(Actor)->vel.x            = 0;
+        SELF(Actor)->timer            = 0x10;
+        COORD_INT(SELF(Actor)->pos.z) = (RANDOM_MOD(30) - 6) << 5;
+        SELF(Actor)->unk_2B           = 1;
         do {
             x = RANDOM_MOD(14) + 0x10;
             y = RANDOM_MOD(25) + 0xB;

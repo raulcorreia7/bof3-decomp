@@ -66,7 +66,7 @@ MATCH void Area_RingGrowDraw(void* position, s32 radius1, s32 radius2) {
 
     for (i = 0; i < 32; i++) {
         last = point;
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100), 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100), 0);
         {
             Coord x = {last.vx};
             Coord y = {last.vy};
@@ -146,10 +146,10 @@ MATCH void Area_RelayPlatformDrawSlide(void) {
     long      depth;
     long      flag;
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), 0);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0, sizeof(DR_MODE));
 
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
 
@@ -197,8 +197,8 @@ MATCH void Area_RelayPlatformMarkCell(void) {
     u8  value;
 
     offset = 0;
-    x      = (SELF(Actor)->pos.x.part.integer - 11) >> 1;
-    y      = (SELF(Actor)->pos.y.part.integer - 177) >> 1;
+    x      = (COORD_INT(SELF(Actor)->pos.x) - 11) >> 1;
+    y      = (COORD_INT(SELF(Actor)->pos.y) - 177) >> 1;
     func_801F4604(x, y, 0x10);
     facing = SELF(Actor)->direction & 7;
     for (;;) {
@@ -238,8 +238,8 @@ MATCH void Area_RelayPlatformAttachAtLeader(void) {
     u8  slot;
     u16 cursor;
 
-    col = (g_Game.members[0].pos.x.part.integer - 11) / 2;
-    row = (g_Game.members[0].pos.y.part.integer - 177) / 2;
+    col = (COORD_INT(g_Game.members[0].pos.x) - 11) / 2;
+    row = (COORD_INT(g_Game.members[0].pos.y) - 177) / 2;
     if ((col & 1) != 0) {
         cell = D_801F5C18[row][col / 2] & 0xF;
     } else {
@@ -284,8 +284,8 @@ MATCH void Area_RelayPlatformPlaceMember(void) {
     u8  col;
 
     index = (g_CurrentActor - g_PartyActors) + 1;
-    x     = (SELF(Actor)->pos.x.part.integer - 11) / 2;
-    y     = (SELF(Actor)->pos.y.part.integer - 177) / 2;
+    x     = (COORD_INT(SELF(Actor)->pos.x) - 11) / 2;
+    y     = (COORD_INT(SELF(Actor)->pos.y) - 177) / 2;
     func_801F4604(x, y, 0);
     for (row = 0; row < 7; row++) {
         for (col = 0; col < 7; col++) {
@@ -313,8 +313,8 @@ MATCH void Area_RelayPlatformAttachAhead(void) {
     u8  party;
     u16 cursor;
 
-    y      = (g_PartyActors[LOBU(SELF(Actor)->unk_18)].pos.y.part.integer - 177) / 2;
-    x      = (g_PartyActors[LOBU(SELF(Actor)->unk_18)].pos.x.part.integer - 11) / 2;
+    y      = (COORD_INT(g_PartyActors[LOBU(SELF(Actor)->unk_18)].pos.y) - 177) / 2;
+    x      = (COORD_INT(g_PartyActors[LOBU(SELF(Actor)->unk_18)].pos.x) - 11) / 2;
     facing = SELF(Actor)->direction & 7;
     x += D_80181B00[facing][0];
     y += D_80181B00[facing][1];
@@ -358,8 +358,8 @@ MATCH void Area_RelayPlatformSlideAhead(void) {
     s32 facing;
 
     offset = 0;
-    x      = (u32)(SELF(Actor)->pos.x.part.integer - 11) >> 1;
-    y      = (u32)(SELF(Actor)->pos.y.part.integer - 177) >> 1;
+    x      = (u32)(COORD_INT(SELF(Actor)->pos.x) - 11) >> 1;
+    y      = (u32)(COORD_INT(SELF(Actor)->pos.y) - 177) >> 1;
     facing = SELF(Actor)->direction & 7;
     for (;;) {
         if ((u8)(x += D_80181B00[facing][0]) >= 7) {
@@ -399,11 +399,11 @@ MATCH void func_801F3D3C(void) {
     target_y.fixed = g_PartyActors[SELF(Actor)->unk_18].pos.y.fixed;
     facing         = SELF(Actor)->direction & 7;
     /* The facing step bytes count half cells. */
-    target_x.part.integer += D_80181B00[facing][0] << 1;
-    target_y.part.integer += D_80181B00[facing][1] << 1;
+    COORD_INT(target_x) += D_80181B00[facing][0] << 1;
+    COORD_INT(target_y) += D_80181B00[facing][1] << 1;
     dx = target_x.fixed - SELF(Actor)->pos.x.fixed;
     dy = target_y.fixed - SELF(Actor)->pos.y.fixed;
-    dz = Area_HeightSample(target_x.fixed, target_y.fixed) - SELF(Actor)->pos.z.part.integer;
+    dz = Area_HeightSample(target_x.fixed, target_y.fixed) - COORD_INT(SELF(Actor)->pos.z);
     if (g_ScriptState->move_mode != 0) {
         frames             = 32;
         SELF(Actor)->timer = 32;
@@ -543,8 +543,8 @@ MATCH void func_801F4510(s32 direction) {
     u8 column;
     u8 selection;
 
-    row    = (g_Game.members[0].pos.y.part.integer - 177) / 2;
-    column = (g_Game.members[0].pos.x.part.integer - 11) / 2;
+    row    = (COORD_INT(g_Game.members[0].pos.y) - 177) / 2;
+    column = (COORD_INT(g_Game.members[0].pos.x) - 11) / 2;
 
     if ((column & 1) != 0) {
         selection = D_801F5C18[row][column >> 1] & 0xF;

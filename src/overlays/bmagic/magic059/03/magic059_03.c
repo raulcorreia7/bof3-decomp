@@ -214,7 +214,7 @@ MATCH void BMagic_TornadoFunnelDrawBand(s32 phase, s32 radius) {
     s16      x;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
 
     shade                        = &g_ScratchPad.cells.halves[6];
@@ -263,9 +263,9 @@ MATCH void BMagic_TornadoFunnelDrawBand(s32 phase, s32 radius) {
         g_ScratchPadVectors[3].vx = outer.vx = FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[1]);
         g_ScratchPadVectors[3].vy = outer.vy = wave + FIXED_MUL(rcos(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[1]);
         g_ScratchPadVectors[3].vz = outer.vz = g_ScratchPad.cells.halves[4];
-        prim                                 = (POLY_G4*)g_GfxPrimCursor;
+        prim                                 = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
                       &flag);
         setRGB0(prim, 1, 1, 1);
@@ -280,9 +280,9 @@ MATCH void BMagic_TornadoFunnelDrawBand(s32 phase, s32 radius) {
         g_ScratchPadVectors[3].vx = far.vx = FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[2]);
         g_ScratchPadVectors[3].vy = far.vy = wave + FIXED_MUL(rcos(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[2]);
         g_ScratchPadVectors[3].vz = far.vz = g_ScratchPad.cells.halves[5];
-        prim                               = (POLY_G4*)g_GfxPrimCursor;
+        prim                               = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
                       &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[6]);
@@ -363,9 +363,9 @@ MATCH void func_801F012C(void) {
 MATCH void BMagic_TornadoMoteDraw(void) {
     POLY_FT4* prim;
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
     g_ScratchPad.cells.halves[0] = 32;
@@ -400,17 +400,17 @@ MATCH void func_801F0544(void) {
     if (g_Battle.active_battler < 3) {
         for (i = 0; i < 8; i++) {
             if (!Battle_SlotIsBlocked((u8)(i + 3))) {
-                sum += g_BattleEnemyBattlers[i].pos.z.part.integer;
+                sum += COORD_INT(g_BattleEnemyBattlers[i].pos.z);
                 count++;
             }
         }
     } else {
         for (i = 0; i < 3; i++) {
             if (!Battle_SlotIsBlocked((u8)i)) {
-                sum += g_Game.members[i].pos.z.part.integer;
+                sum += COORD_INT(g_Game.members[i].pos.z);
                 count++;
             }
         }
     }
-    SELF(PartyMember)->pos.z.part.integer = sum / count;
+    COORD_INT(SELF(PartyMember)->pos.z) = sum / count;
 }

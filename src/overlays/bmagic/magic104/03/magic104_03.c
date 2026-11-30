@@ -197,11 +197,11 @@ MATCH void BMagic_SiroccoDrawFunnel(void) {
             x                         = (g_ScratchPadVectors[3].vx << 9) + SELF(PartyMember)->pos.x.fixed;
             y                         = (g_ScratchPadVectors[3].vy << 9) + SELF(PartyMember)->pos.y.fixed;
             tpage                     = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
-            SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+            SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
             Area_CellAddPrim(x, y, 0, sizeof(DR_MODE));
-            prim = (POLY_G4*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(POLY_G4);
             SetPolyG4(prim);
-            SetSemiTrans(prim, 1);
+            PSX_SET_SEMI_TRANSPARENT(prim);
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                           &depth, &flag);
             switch (SELF(PartyMember)->header.step) {
@@ -278,11 +278,11 @@ MATCH void BMagic_SiroccoDrawDisc(void) {
         x                         = (g_ScratchPadVectors[2].vx >> 9) + SELF(PartyMember)->pos.x.fixed;
         y                         = (g_ScratchPadVectors[2].vy >> 9) + SELF(PartyMember)->pos.y.fixed;
         tpage                     = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
         Area_CellAddPrim(x, y, 2, sizeof(DR_MODE));
-        prim = (POLY_G3*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         if (SELF(PartyMember)->header.step == 3) {
             g_ScratchPad.cells.halves[3] = 65 - SELF(PartyMember)->timer * 8;
             setRGB0(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], 1);
@@ -318,9 +318,9 @@ MATCH void BMagic_SiroccoDrawRing(void) {
     tpage                        = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
     for (i = 1; i <= 32; i++) {
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
         g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;
         g_ScratchPadVectors[0].vz = 0;
@@ -422,11 +422,11 @@ MATCH void BMagic_SiroccoDrawSphere(void) {
             x     = (g_ScratchPadVectors[3].vx << 9) + SELF(PartyMember)->pos.x.fixed;
             y     = (g_ScratchPadVectors[3].vy << 9) + SELF(PartyMember)->pos.y.fixed;
             tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
-            SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+            SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
             Area_CellAddPrim(x, y, 0, sizeof(DR_MODE));
-            prim = (POLY_G4*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(POLY_G4);
             SetPolyG4(prim);
-            SetSemiTrans(prim, 1);
+            PSX_SET_SEMI_TRANSPARENT(prim);
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                           &depth, &flag);
             setRGB0(prim, SELF(PartyMember)->unk_09 * 24 + 1, SELF(PartyMember)->unk_09 * 24 + 1, SELF(PartyMember)->unk_09 * 16 + 1);

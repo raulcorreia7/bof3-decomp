@@ -3,12 +3,12 @@
 
 #include "overlays/plchar/shared/PlChar_RunStepScript.h"
 
-MATCH void func_801CEE08(void) {
+MATCH static void func_801CEE08(void) {
     g_Game.current->u.field.mode.value = 0;
 }
 
 /* func_801CEE18 */
-MATCH void PlChar_RunRyuAdultRouteMode(void) {
+MATCH static void PlChar_RunRyuAdultRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharRyuAdultRouteModeRoutines, 2, g_Self);
 }
 

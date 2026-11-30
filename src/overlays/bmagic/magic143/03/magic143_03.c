@@ -118,7 +118,7 @@ MATCH void BMagic_ThunderClapBoltDrawBand(s16 band_height, s16 radius, s16 jitte
     g_ScratchPadVectors[0].vy   = FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]);
     g_ScratchPadVectors[0].vz   = 0;
     tpage                       = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     for (i = 1; i < 24; i++) {
         g_ScratchPad.cells.words[1] = ((SELF(PartyMember)->param.tick + i) & 0xF) << 8;
@@ -137,9 +137,9 @@ MATCH void BMagic_ThunderClapBoltDrawBand(s16 band_height, s16 radius, s16 jitte
         g_ScratchPadVectors[1].vx = 0;
         g_ScratchPadVectors[1].vy = g_ScratchPadVectors[0].vy - band_height;
         g_ScratchPadVectors[1].vz = -(i * 48);
-        prim                      = (POLY_G4*)g_GfxPrimCursor;
+        prim                      = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setRGB0(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2]);
         setRGB1(prim, 1, 1, g_ScratchPad.cells.words[3]);
         if (i == 1) {
@@ -152,13 +152,13 @@ MATCH void BMagic_ThunderClapBoltDrawBand(s16 band_height, s16 radius, s16 jitte
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
                       &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         g_ScratchPadVectors[0].vy -= band_height;
         g_ScratchPadVectors[1].vy -= band_height;
         g_ScratchPadVectors[2].vy -= band_height;
         g_ScratchPadVectors[3].vy -= band_height;
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setRGB0(prim, 1, 1, g_ScratchPad.cells.words[3]);
         setRGB1(prim, 1, 1, 1);
         if (i == 1) {
@@ -171,13 +171,13 @@ MATCH void BMagic_ThunderClapBoltDrawBand(s16 band_height, s16 radius, s16 jitte
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
                       &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         g_ScratchPadVectors[0].vy += band_height * 2;
         g_ScratchPadVectors[1].vy += band_height * 2;
         g_ScratchPadVectors[2].vy += band_height * 2;
         g_ScratchPadVectors[3].vy += band_height * 2;
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setRGB0(prim, 1, 1, g_ScratchPad.cells.words[3]);
         setRGB1(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2]);
         if (i == 1) {
@@ -190,13 +190,13 @@ MATCH void BMagic_ThunderClapBoltDrawBand(s16 band_height, s16 radius, s16 jitte
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
                       &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         g_ScratchPadVectors[0].vy += band_height;
         g_ScratchPadVectors[1].vy += band_height;
         g_ScratchPadVectors[2].vy += band_height;
         g_ScratchPadVectors[3].vy += band_height;
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setRGB0(prim, 1, 1, 1);
         setRGB1(prim, 1, 1, g_ScratchPad.cells.words[3]);
         if (i == 1) {
@@ -222,14 +222,14 @@ MATCH void BMagic_ThunderClapBoltDrawFlash(void) {
     s32      i;
 
     g_ScratchPad.cells.words[0] = RANDOM_MASK(7) + SELF(PartyMember)->timer * 4;
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     i      = 0;
     radius = &g_ScratchPad.cells.words[0];
     for (; i < 8; i++) {
-        prim = (POLY_G3*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY3(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), *radius),
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), *radius), SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), *radius),
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 9), *radius));

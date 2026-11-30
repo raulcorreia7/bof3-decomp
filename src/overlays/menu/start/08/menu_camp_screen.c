@@ -105,7 +105,7 @@ MATCH void Menu_DrawIconSprite(s32 x, s32 y, s32 icon, s32 palette) {
     SPRT* sprite;
     u32   geom;
 
-    sprite = (SPRT*)g_GfxPrimCursor;
+    sprite = GFX_CURSOR(SPRT);
     SetSprt(sprite);
     setRGB0(sprite, 32, 32, 32);
     geom = (u8)icon * START08_ICON_STRIDE;
@@ -134,7 +134,7 @@ MATCH void func_801E7720(s16 tile_x, s8 tile_type) {
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_SUB, 704, 256);
     GFX_AddDrawMode(tpage);
-    tile = (TILE*)g_GfxPrimCursor;
+    tile = GFX_CURSOR(TILE);
     SetTile(tile);
     PSX_SET_SEMI_TRANSPARENT(tile);
     setXY0(tile, 0, tile_x);

@@ -6,7 +6,7 @@
 #include "overlays/plchar/shared/PlChar_ProbeFacingClearance.h"
 
 /* func_801CF4AC */
-MATCH void PlChar_RunRyuAdultRouteMode(void) {
+MATCH static void PlChar_RunRyuAdultRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharRyuAdultRouteModeRoutines, 2, g_Self);
 }
 

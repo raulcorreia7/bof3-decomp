@@ -11,6 +11,10 @@
 /* FAKE: the callers pass and read the cost as s32, the width the real prototype (u8) lacks. */
 #define Char_AbilityGetCost           ((s32 (*)(s32, s32, s32))Char_AbilityGetCost)
 
+/* The start-menu units read the party cursor at both widths, so each function declares the one it needs. */
+#define EXTERN_PARTY_CURSOR_S8        extern s8 D_80148656
+#define EXTERN_PARTY_CURSOR_U8        extern u8 D_80148656
+
 /* The save-image buffer the card writer clears and then checksums. */
 #define SAVE_IMAGE_ADDR               0x800C1A00u
 

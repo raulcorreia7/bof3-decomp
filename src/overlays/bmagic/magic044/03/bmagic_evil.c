@@ -73,12 +73,12 @@ MATCH void BMagic_EvilEyeSparkFade(void) {
 MATCH void BMagic_EvilEyeSparkDraw(void) {
     POLY_FT4* prim;
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256), 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
-    prim        = (POLY_FT4*)g_GfxPrimCursor;
+    prim        = GFX_CURSOR(POLY_FT4);
     QUAD_RADIUS = SELF(PartyMember)->unk_09 * 2;
     SetPolyFT4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     setXY4(prim, SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(ANGLE_45), QUAD_RADIUS), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(ANGLE_45), QUAD_RADIUS),
            SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(1536), QUAD_RADIUS), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(1536), QUAD_RADIUS),
            SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(3584), QUAD_RADIUS), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(3584), QUAD_RADIUS),

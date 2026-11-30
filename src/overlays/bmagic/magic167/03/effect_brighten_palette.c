@@ -63,9 +63,9 @@ MATCH void BMagic_LastResortRingDrawDisc(void) {
         setVector(&g_ScratchPadVectors[2], (rsin(i << 8) * 3U) >> 6, (rcos(i << 8) * 3U) >> 6, 0);
         g_ScratchPadVectors[1].vz = 0;
         g_ScratchPadVectors[0].vz = 0;
-        poly                      = (POLY_G3*)g_GfxPrimCursor;
+        poly                      = GFX_CURSOR(POLY_G3);
         SetPolyG3(poly);
-        SetSemiTrans(poly, 1);
+        PSX_SET_SEMI_TRANSPARENT(poly);
         RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, &depth, &flag);
         shade = &D_1F800004;
         setRGB0(poly, *shade, *shade, *shade);
@@ -103,9 +103,9 @@ MATCH void BMagic_LastResortRingDrawBand(void) {
         g_ScratchPadVectors[2].vz = 0;
         g_ScratchPadVectors[1].vz = 0;
         g_ScratchPadVectors[0].vz = 0;
-        poly                      = (POLY_G4*)g_GfxPrimCursor;
+        poly                      = GFX_CURSOR(POLY_G4);
         SetPolyG4(poly);
-        SetSemiTrans(poly, 1);
+        PSX_SET_SEMI_TRANSPARENT(poly);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
                       &depth, &flag);
         shade = &D_1F800004;
@@ -227,11 +227,11 @@ MATCH void BMagic_LastResortBeamDrawColumn(void) {
         x                         = (g_ScratchPadVectors[3].vx << 9) + SELF(PartyMember)->pos.x.fixed;
         y                         = (g_ScratchPadVectors[3].vy << 9) + SELF(PartyMember)->pos.y.fixed;
         tpage                     = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
         Area_CellAddPrim(x, y, 0, sizeof(DR_MODE));
-        poly = (POLY_G4*)g_GfxPrimCursor;
+        poly = GFX_CURSOR(POLY_G4);
         SetPolyG4(poly);
-        SetSemiTrans(poly, 1);
+        PSX_SET_SEMI_TRANSPARENT(poly);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
                       &depth, &flag);
         if (SELF(PartyMember)->header.step == 2) {
@@ -269,9 +269,9 @@ MATCH void BMagic_LastResortBeamDrawColumn(void) {
         g_ScratchPadVectors[2].vx = g_ScratchPadVectors[0].vx;
         g_ScratchPadVectors[2].vy = g_ScratchPadVectors[0].vy;
         g_ScratchPadVectors[2].vz = g_ScratchPad.cells.words[2];
-        poly                      = (POLY_G4*)g_GfxPrimCursor;
+        poly                      = GFX_CURSOR(POLY_G4);
         SetPolyG4(poly);
-        SetSemiTrans(poly, 1);
+        PSX_SET_SEMI_TRANSPARENT(poly);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
                       &depth, &flag);
         setRGB0(poly, shade, g_ScratchPad.cells.words[1], g_ScratchPad.cells.words[1]);
@@ -292,9 +292,9 @@ MATCH void BMagic_LastResortBeamDrawColumn(void) {
         g_ScratchPadVectors[2].vx = g_ScratchPadVectors[0].vx;
         g_ScratchPadVectors[2].vy = g_ScratchPadVectors[0].vy;
         g_ScratchPadVectors[2].vz = g_ScratchPad.cells.words[2] + span / 2;
-        poly                      = (POLY_G4*)g_GfxPrimCursor;
+        poly                      = GFX_CURSOR(POLY_G4);
         SetPolyG4(poly);
-        SetSemiTrans(poly, 1);
+        PSX_SET_SEMI_TRANSPARENT(poly);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
                       &depth, &flag);
         setRGB0(poly, shade, shade, shade);
@@ -319,11 +319,11 @@ MATCH void BMagic_LastResortBeamDrawColumn(void) {
         rim.vy = g_ScratchPadVectors[0].vy;
         rim.vz = g_ScratchPad.cells.words[2];
         tpage  = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
         Area_CellAddPrim(x, y, 0, sizeof(DR_MODE));
-        poly = (POLY_G4*)g_GfxPrimCursor;
+        poly = GFX_CURSOR(POLY_G4);
         SetPolyG4(poly);
-        SetSemiTrans(poly, 1);
+        PSX_SET_SEMI_TRANSPARENT(poly);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
                       &depth, &flag);
         if (i == 1) {
@@ -390,11 +390,11 @@ MATCH void BMagic_LastResortBeamDrawSparks(s32 step) {
         x     = (g_ScratchPadVectors[0].vx << 9) + SELF(PartyMember)->pos.x.fixed;
         y     = (g_ScratchPadVectors[0].vy << 9) + SELF(PartyMember)->pos.y.fixed;
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
         Area_CellAddPrim(x, y, 0, sizeof(DR_MODE));
-        primitive = (TILE_1*)g_GfxPrimCursor;
+        primitive = GFX_CURSOR(TILE_1);
         SetTile1(primitive);
-        SetSemiTrans(primitive, 1);
+        PSX_SET_SEMI_TRANSPARENT(primitive);
         RotTransPers(g_ScratchPadVectors, (long*)&primitive->x0, &p, &flag);
         shade = &D_1F800004;
         setRGB0(primitive, *shade, *shade, *shade);

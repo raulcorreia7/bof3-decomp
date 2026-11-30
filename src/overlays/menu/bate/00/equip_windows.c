@@ -469,17 +469,17 @@ MATCH void func_801D259C(void) {
 MATCH void func_801D26E0(s16 x, s16 y) {
     LINE_F2* line;
 
-    line = (LINE_F2*)g_GfxPrimCursor;
+    line = GFX_CURSOR(LINE_F2);
     SetLineF2(line);
-    SetSemiTrans(line, 1);
+    PSX_SET_SEMI_TRANSPARENT(line);
     setXY2(line, x + 5, y, x + 5, y + 0xA);
     line->b0 = 0x80;
     line->g0 = 0x80;
     line->r0 = 0x80;
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F2));
-    line = (LINE_F2*)g_GfxPrimCursor;
+    line = GFX_CURSOR(LINE_F2);
     SetLineF2(line);
-    SetSemiTrans(line, 1);
+    PSX_SET_SEMI_TRANSPARENT(line);
     setXY2(line, x, y + 5, x + 0xA, y + 5);
     line->b0 = 0x80;
     line->g0 = 0x80;

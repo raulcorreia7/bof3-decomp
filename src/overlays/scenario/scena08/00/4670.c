@@ -7,7 +7,8 @@
 #include "psx/mem.h"
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
-MATCH void func_801FB270(void) {
+/* func_801FB270 */
+MATCH void Scene_Mode3Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             *(u32*)g_ScriptVars = 0;
@@ -21,9 +22,9 @@ MATCH void func_801FB270(void) {
             if (g_AreaCameraMoving != 0) {
                 break;
             }
-            g_PartyPos.x.fixed        = g_AreaScrollTargetX;
-            g_PartyPos.y.fixed        = g_AreaScrollTargetY;
-            g_PartyPos.z.part.integer = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
+            g_PartyPos.x.fixed      = g_AreaScrollTargetX;
+            g_PartyPos.y.fixed      = g_AreaScrollTargetY;
+            COORD_INT(g_PartyPos.z) = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
             Area_ScrollAdvance(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY));
             g_ScriptVars[0]      = 1;
             g_ScenarioState.step = 2;

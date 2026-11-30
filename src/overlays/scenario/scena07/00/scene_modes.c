@@ -550,9 +550,9 @@ MATCH void Scene_DrawScreenDarken(u8 shade) {
     TILE* tile;
 
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y));
-    tile = (TILE*)g_GfxPrimCursor;
+    tile = GFX_CURSOR(TILE);
     SetTile(tile);
-    SetSemiTrans(tile, 1);
+    PSX_SET_SEMI_TRANSPARENT(tile);
     setXY0(tile, 0, 0);
     setWH(tile, SCREEN_WIDTH, SCREEN_HEIGHT);
     setRGB0(tile, shade, shade, shade);
@@ -701,7 +701,7 @@ MATCH void func_801F97E0(Scena07Burst* burst) {
     for (i = 0; i < 32; i++) {
         angle += 0x80;
         setVector(&point, burst->pos.vx + (rcos((u16)angle) << 5), burst->pos.vy + (rsin((u16)angle) << 5), burst->pos.vz);
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
         Area_CellAddPrim(point.vx, point.vy, 0, sizeof(DR_MODE));
         prim = GFX_BeginPolyG4(1);
         setXY2(prim, low.vx, low.vy, high.vx, high.vy);
@@ -735,9 +735,9 @@ MATCH s32 func_801F9A80(SceneEffectRow* effect) {
     DVECTOR  screen;
     s32      landed;
 
-    poly = (POLY_F4*)g_GfxPrimCursor;
+    poly = GFX_CURSOR(POLY_F4);
     SetPolyF4(poly);
-    SetSemiTrans(poly, 1);
+    PSX_SET_SEMI_TRANSPARENT(poly);
     point[0] = effect->x;
     point[1] = effect->y;
     point[2] = effect->unk_C + (effect->unk_14 << 8);
@@ -781,9 +781,9 @@ MATCH void func_801F9BDC(SceneEffectRow* effect) {
     pos[2] = TO_COORD(Area_HeightSample(effect->x, effect->y));
     Camera_ProjectPoint(pos, &edge);
     do {
-        prim = (POLY_G3*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, center.vx, center.vy);
         angle += 256;
         prim->x1 = edge.vx;
@@ -1013,9 +1013,9 @@ MATCH void func_801FA38C(void) {
     shade  = MEM_PTR(u8, AREA_WORK + 0x37F4);
     screen = MEM_PTR(DVECTOR, AREA_WORK + 0x206C);
     for (i = 0; i < 512; i++) {
-        poly = (POLY_G4*)g_GfxPrimCursor;
+        poly = GFX_CURSOR(POLY_G4);
         SetPolyG4(poly);
-        SetSemiTrans(poly, 1);
+        PSX_SET_SEMI_TRANSPARENT(poly);
         setXY4(poly, screen[quad[0]].vx, screen[quad[0]].vy, screen[quad[1]].vx, screen[quad[1]].vy, screen[quad[2]].vx, screen[quad[2]].vy, screen[quad[3]].vx, screen[quad[3]].vy);
         tone     = shade[quad[0]];
         poly->r0 = poly->g0 = poly->b0 = tone;
@@ -1048,7 +1048,7 @@ MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_CAMP_BEFORE_ANGEL_TOWER && !SYS_TestFlag(g_SceneFlags, 7)) {
         func_801C1DF0(1);
         func_801BE1B0(2);
-        g_PartyPos.z.part.integer = 0xD80;
+        COORD_INT(g_PartyPos.z) = 0xD80;
         Area_ScrollAdvance(0xD80);
     }
     if (g_GameAreaId == AREA_ID_URKAN_TAPA) {
@@ -1121,7 +1121,8 @@ MATCH void Scene_ModeRun(void) {
 MATCH void Scene_ModeIdle(void) {
 }
 
-MATCH void func_801FAA70(void) {
+/* func_801FAA70 */
+MATCH void Scene_Mode1Run(void) {
     u8* step = &g_ScenarioState.step;
 
     switch (*step) {
@@ -1159,7 +1160,8 @@ MATCH void func_801FAA70(void) {
     }
 }
 
-MATCH void func_801FABD8(void) {
+/* func_801FABD8 */
+MATCH void Scene_Mode2Run(void) {
     u16 flags;
 
     switch (g_ScenarioState.step) {

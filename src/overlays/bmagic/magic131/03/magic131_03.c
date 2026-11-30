@@ -610,9 +610,9 @@ MATCH void BMagic_KaiserBreathDrawRings(void) {
             g_ScratchPadVectors[2].vy    = g_ScratchPadVectors[3].vy;
             g_ScratchPadVectors[3].vx    = FIXED_MUL(rsin(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[2]);
             g_ScratchPadVectors[3].vy    = FIXED_MUL(rcos(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[2]);
-            poly                         = (POLY_FT4*)g_GfxPrimCursor;
+            poly                         = GFX_CURSOR(POLY_FT4);
             SetPolyFT4(poly);
-            SetSemiTrans(poly, 1);
+            PSX_SET_SEMI_TRANSPARENT(poly);
             poly->tpage = GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 0x340, 0x100);
             poly->clut  = GetClut(0, 0x1FA);
             setUV4(poly, ((i & 1) + (ring - 1) / 4 * 2) << 6, g_BMagicRingUvRows[0xB + ring], (((i & 1) + (ring - 1) / 4 * 2) << 6) + 0x3F, g_BMagicRingUvRows[0xB + ring],
@@ -720,7 +720,7 @@ MATCH void BMagic_KaiserBreathDrawBeam(void) {
         g_ScratchPadVectors[3].vx = g_ScratchPadVectors[1].vx;
         g_ScratchPadVectors[3].vy = g_ScratchPadVectors[1].vy;
         g_ScratchPadVectors[3].vz = 0;
-        prim                      = (POLY_FT4*)g_GfxPrimCursor;
+        prim                      = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetSemiTrans(prim, SELF(PartyMember)->param.tick);
         prim->tpage = GetTPage(TPAGE_DEPTH_8BIT, SELF(PartyMember)->param.tick, 832, 256);
@@ -852,9 +852,9 @@ MATCH void BMagic_KaiserBreathDrawGlow(void) {
     g_ScratchPad.cells.halves[6] = g_BMagicKaiserBreathParticle->unk_20;
     g_ScratchPad.cells.halves[7] = g_BMagicKaiserBreathParticle->unk_22;
     for (i = 0; i < 8; i++) {
-        prim = (POLY_G3*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7]);
         g_ScratchPad.cells.halves[3] = (i << 9) & ANGLE_MASK;
         prim->x1                     = g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[0]);
@@ -899,7 +899,7 @@ MATCH void BMagic_KaiserBreathProjectParticle(void) {
 
     work      = g_BMagicKaiserBreathParticle;
     vec[0]    = (work->pos.x.fixed >> 9) - AREA_CELL_ORIGIN;
-    primitive = (TILE_1*)g_GfxPrimCursor;
+    primitive = GFX_CURSOR(TILE_1);
     vec[1]    = (work->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
     vec[2]    = -(COORD_INT(work->pos.z) / 2);
     SetTile1(primitive);

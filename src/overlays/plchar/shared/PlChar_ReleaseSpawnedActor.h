@@ -1,5 +1,5 @@
 /* Counts the character's spawn down and releases its actor slot; every change must verify every plchar image that includes it. */
-MATCH void PlChar_ReleaseSpawnedActor(void) {
+MATCH static void PlChar_ReleaseSpawnedActor(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Script_Request(SELF(Actor)->direction);
         SELF(Actor)->unk_03 = FACING_UP_RIGHT;

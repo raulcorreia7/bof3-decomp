@@ -26,7 +26,7 @@ MATCH void BMagic_SwirlStart(void) {
     rect.x                     = work->screen_x.value - work->radius;
     rect.y                     = work->screen_y.value - work->radius + g_GfxBufferIndex * SCREEN_HEIGHT;
     rect.h = rect.w = work->radius * 2;
-    SetDrawMove((DR_MOVE*)g_GfxPrimCursor, &rect, BMAGIC_SWIRL_TEXTURE_X, BMAGIC_SWIRL_TEXTURE_Y);
+    SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, BMAGIC_SWIRL_TEXTURE_X, BMAGIC_SWIRL_TEXTURE_Y);
     GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(DR_MOVE));
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
         SELF(Magic109Task)->screen_x.value = g_BMagicSwirlStartPoints[g_Battle.scroll_dir].x;
@@ -130,7 +130,7 @@ MATCH void BMagic_SwirlDraw(s32 twist) {
     move.x = SELF(Magic109Task)->screen_x.value - SELF(Magic109Task)->radius;
     move.y = SELF(Magic109Task)->screen_y.value - SELF(Magic109Task)->radius + g_GfxBufferIndex * SCREEN_HEIGHT;
     move.h = move.w = SELF(Magic109Task)->radius * 2;
-    SetDrawMove((DR_MOVE*)g_GfxPrimCursor, &move, BMAGIC_SWIRL_TEXTURE_X, BMAGIC_SWIRL_TEXTURE_Y);
+    SetDrawMove(GFX_CURSOR(DR_MOVE), &move, BMAGIC_SWIRL_TEXTURE_X, BMAGIC_SWIRL_TEXTURE_Y);
     GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(DR_MOVE));
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_HALF, BMAGIC_SWIRL_TEXTURE_X, BMAGIC_SWIRL_TEXTURE_Y));
     for (ring = 0; ring < BMAGIC_SWIRL_SEGMENTS; ring++) {
@@ -146,7 +146,7 @@ MATCH void BMagic_SwirlDraw(s32 twist) {
         outer = g_BMagicSwirlOuter;
         inner = g_BMagicSwirlInner;
         for (segment = 0; segment < BMAGIC_SWIRL_SEGMENTS; segment++) {
-            shadow = (POLY_F4*)g_GfxPrimCursor;
+            shadow = GFX_CURSOR(POLY_F4);
             SetPolyF4(shadow);
             setRGB0(shadow, 0, 0, 0);
             quad = (POLY_GT4*)(g_GfxPrimCursor + sizeof(POLY_F4));

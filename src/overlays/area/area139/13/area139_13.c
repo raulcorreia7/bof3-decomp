@@ -28,22 +28,22 @@ MATCH void func_801F2C48(void) {
 MATCH void func_801F2CE0(void) {
     u8 i;
 
-    SELF(Actor)->unk_06             = 0;
-    SELF(Actor)->vel.x              = TO_COORD(92);
-    SELF(Actor)->unk_18             = TO_COORD(92);
-    SELF(Actor)->vel.y              = TO_COORD_HALF(9);
-    SELF(Actor)->pos.z.part.integer = Area_HeightSample(SELF(Actor)->vel.x, (SELF(Actor)->unk_1C + SELF(Actor)->vel.y) / 2);
+    SELF(Actor)->unk_06           = 0;
+    SELF(Actor)->vel.x            = TO_COORD(92);
+    SELF(Actor)->unk_18           = TO_COORD(92);
+    SELF(Actor)->vel.y            = TO_COORD_HALF(9);
+    COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(SELF(Actor)->vel.x, (SELF(Actor)->unk_1C + SELF(Actor)->vel.y) / 2);
     func_801F308C(0);
 
     for (i = 0; i < 2; i++) {
         SELF(Actor)->unk_1C      = SELF(Actor)->vel.y + TO_COORD(2);
         SELF(Actor)->pos.x.fixed = SELF(Actor)->vel.x;
-        SELF(Actor)->gravity     = TO_COORD(SELF(Actor)->pos.z.part.integer + 256);
+        SELF(Actor)->gravity     = TO_COORD(COORD_INT(SELF(Actor)->pos.z) + 256);
         SELF(Actor)->vel.z       = SELF(Actor)->gravity;
         SELF(Actor)->pos.y.fixed = (SELF(Actor)->vel.y + SELF(Actor)->unk_1C) / 2;
         func_801F3288(&SELF(Actor)->vel.x, &SELF(Actor)->unk_18);
 
-        SELF(Actor)->gravity = TO_COORD(SELF(Actor)->pos.z.part.integer + 512);
+        SELF(Actor)->gravity = TO_COORD(COORD_INT(SELF(Actor)->pos.z) + 512);
         SELF(Actor)->vel.z   = SELF(Actor)->gravity;
         func_801F3288(&SELF(Actor)->vel.x, &SELF(Actor)->unk_18);
         func_801F3A7C(&SELF(Actor)->vel.x, &SELF(Actor)->unk_18);
@@ -62,22 +62,22 @@ MATCH void func_801F2CE0(void) {
 MATCH void func_801F2E68(void) {
     u8 i;
 
-    SELF(Actor)->unk_06             = 0;
-    SELF(Actor)->vel.x              = TO_COORD_HALF(61);
-    SELF(Actor)->unk_1C             = TO_COORD(68);
-    SELF(Actor)->vel.y              = TO_COORD(68);
-    SELF(Actor)->pos.z.part.integer = Area_HeightSample((SELF(Actor)->vel.x + SELF(Actor)->unk_18) / 2, SELF(Actor)->vel.y);
+    SELF(Actor)->unk_06           = 0;
+    SELF(Actor)->vel.x            = TO_COORD_HALF(61);
+    SELF(Actor)->unk_1C           = TO_COORD(68);
+    SELF(Actor)->vel.y            = TO_COORD(68);
+    COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample((SELF(Actor)->vel.x + SELF(Actor)->unk_18) / 2, SELF(Actor)->vel.y);
     func_801F308C(1);
 
     for (i = 0; i < 2; i++) {
         SELF(Actor)->unk_18      = SELF(Actor)->vel.x + TO_COORD(2);
         SELF(Actor)->pos.x.fixed = (SELF(Actor)->vel.x + SELF(Actor)->unk_18) / 2;
         SELF(Actor)->pos.y.fixed = SELF(Actor)->vel.y;
-        SELF(Actor)->gravity     = TO_COORD(SELF(Actor)->pos.z.part.integer + 256);
+        SELF(Actor)->gravity     = TO_COORD(COORD_INT(SELF(Actor)->pos.z) + 256);
         SELF(Actor)->vel.z       = SELF(Actor)->gravity;
         func_801F3288(&SELF(Actor)->vel.x, &SELF(Actor)->unk_18);
 
-        SELF(Actor)->gravity = TO_COORD(SELF(Actor)->pos.z.part.integer + 512);
+        SELF(Actor)->gravity = TO_COORD(COORD_INT(SELF(Actor)->pos.z) + 512);
         SELF(Actor)->vel.z   = SELF(Actor)->gravity;
         func_801F3288(&SELF(Actor)->vel.x, &SELF(Actor)->unk_18);
         func_801F3A7C(&SELF(Actor)->vel.x, &SELF(Actor)->unk_18);
@@ -155,10 +155,10 @@ MATCH void func_801F3288(s32* first, s32* second) {
     u16      radius1;
     u16      radius2;
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
     Camera_SetMatrix(&camera);
-    line = (LINE_F2*)g_GfxPrimCursor;
+    line = GFX_CURSOR(LINE_F2);
     SetLineF2(line);
     SetSemiTrans(line, 0);
     Camera_ProjectPoint(first, (DVECTOR*)&line->x0);
@@ -173,7 +173,7 @@ MATCH void func_801F3288(s32* first, s32* second) {
     Game_ProjectWorldPoint(second, size, scale);
     radius2 = scale[0] + (g_FrameCount & 1);
     func_801F36DC(line->x0, line->y0, radius1, angle + ANGLE_90, line->x1, line->y1, radius2, angle + ANGLE_270);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
 }
 
@@ -200,9 +200,9 @@ MATCH void func_801F3504(s32 x, s32 y, s16 radius, u16 angle) {
 MATCH void func_801F36DC(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
     POLY_G4* poly;
 
-    poly = (POLY_G4*)g_GfxPrimCursor;
+    poly = GFX_CURSOR(POLY_G4);
     SetPolyG4(poly);
-    SetSemiTrans(poly, 1);
+    PSX_SET_SEMI_TRANSPARENT(poly);
     setXY4(poly, x1, y1, x2, y2, x1 + FIXED_MUL(radius1, rcos(angle1)), y1 + FIXED_MUL(radius1, rsin(angle1)), x2 + FIXED_MUL(radius2, rcos(angle2 + ANGLE_180)),
            y2 + FIXED_MUL(radius2, rsin(angle2 + ANGLE_180)));
     setRGB0(poly, D_801F442C[SELF(Actor)->unk_06 * 3], D_801F442D[SELF(Actor)->unk_06 * 3], D_801F442E[SELF(Actor)->unk_06 * 3]);
@@ -241,16 +241,16 @@ MATCH void func_801F3AD0(void) {
     s32    pair;
     s16    screen_y;
 
-    work                     = SELF(Actor);
-    entry                    = work->pos.x.part.integer;
-    pair                     = entry * 2;
-    work->direction          = work->pos.y.part.integer == 0;
-    cell                     = SELF(Actor);
-    cell->pos.x.part.integer = AREA_PAYLOAD_FIELD(D_801F442C, u8, 0x38, pair);
-    cell->pos.y.part.integer = AREA_PAYLOAD_FIELD(D_801F442C, u8, 0x39, pair);
-    cell->pos.z.part.integer = AREA_PAYLOAD_FIELD(D_801F442C, u16, 0x30, pair);
-    cell->screen_x           = AREA_PAYLOAD_FIELD(D_801F442C, u16, 0x34, pair);
-    cell->screen_y           = 0;
+    work                   = SELF(Actor);
+    entry                  = COORD_INT(work->pos.x);
+    pair                   = entry * 2;
+    work->direction        = COORD_INT(work->pos.y) == 0;
+    cell                   = SELF(Actor);
+    COORD_INT(cell->pos.x) = AREA_PAYLOAD_FIELD(D_801F442C, u8, 0x38, pair);
+    COORD_INT(cell->pos.y) = AREA_PAYLOAD_FIELD(D_801F442C, u8, 0x39, pair);
+    COORD_INT(cell->pos.z) = AREA_PAYLOAD_FIELD(D_801F442C, u16, 0x30, pair);
+    cell->screen_x         = AREA_PAYLOAD_FIELD(D_801F442C, u16, 0x34, pair);
+    cell->screen_y         = 0;
     cell->header.step += 1;
     AREA_ENTRY_CELL_AWAY_STEP(-0x100, 1)
     Area_Update();

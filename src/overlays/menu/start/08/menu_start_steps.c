@@ -3,10 +3,6 @@
 #include "menu/save_data.h"
 #include "area/map.h"
 
-/* The unit reads these globals at both widths, so each function declares the one it needs. */
-#define EXTERN_PARTY_CURSOR_S8 extern s8 D_80148656
-#define EXTERN_PARTY_CURSOR_U8 extern u8 D_80148656
-
 /* Seeds the save image from one starting point of the D_801EBA44 table. */
 #ifdef NON_MATCHING
 NON_MATCHING void func_801D0F2C(u8 start) {
@@ -418,7 +414,7 @@ MATCH s32 func_801D2190(void) {
     u8 value;
     u8 code;
 
-    value = Area_CellGetCode(g_Game.members[0].pos.x.part.integer, g_Game.members[0].pos.y.part.integer);
+    value = Area_CellGetCode(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
     code  = value & 0xF0;
     /* Code 0xA0 and code 0xAF are walkable. */
     if ((u8)(code + 0x60) >= 2U && code != 0xAF && code != 0x91) {

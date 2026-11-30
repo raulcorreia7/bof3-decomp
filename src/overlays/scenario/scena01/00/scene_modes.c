@@ -15,9 +15,9 @@ MATCH void func_801F729C(void) {
     POLY_G4* prim;
 
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_SUB, 0x140, 0) & 0xFFFF);
-    prim = (POLY_G4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     setXY4(prim, 0, 0, SCREEN_WIDTH, 0, 0, 100, SCREEN_WIDTH, 100);
     prim->r1 = 0xC8;
     prim->r0 = 0xC8;
@@ -136,7 +136,7 @@ MATCH void func_801F7678(s32 shade_arg) {
         point[2] = SELF(Actor)->pos.z.fixed + TO_COORD(SELF(Actor)->screen_y);
         Camera_ProjectPoint(point, &outer);
 
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
         Area_CellAddPrim(point[0], point[1], 0, sizeof(DR_MODE));
         prim = GFX_BeginPolyG4(1);
         setXY4(prim, last_inner.vx, last_inner.vy, last_outer.vx, last_outer.vy, inner.vx, inner.vy, outer.vx, outer.vy);
@@ -154,7 +154,7 @@ MATCH void func_801F7678(s32 shade_arg) {
         setRGB2(prim, color, color, color);
         setRGB3(prim, color, color, color);
         Area_CellAddPrim(point[0], point[1], 0, sizeof(POLY_G4));
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
         Area_CellAddPrim(point[0], point[1], 0, sizeof(DR_MODE));
     }
 }
@@ -202,7 +202,7 @@ MATCH void func_801F7DCC(s32 red, s32 green, s32 blue) {
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_BACKDROP, tpage);
-    prim = (POLY_G4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
     setXY4(prim, 0, 0, SCREEN_WIDTH - 1, 0, 0, SCREEN_HEIGHT - 1, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1);
     setRGB0(prim, prim->r1 = red, prim->g1 = green, prim->b1 = blue);
@@ -217,9 +217,9 @@ MATCH void func_801F7EDC(void) {
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_SET_DRAW_MODE(tpage);
     GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(DR_MODE));
-    prim = (POLY_F4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_F4);
     SetPolyF4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     setXYWH(prim, 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
     setRGB0(prim, (s16)SELF(Actor)->screen_x / 8, 0, 0);
     GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_F4));

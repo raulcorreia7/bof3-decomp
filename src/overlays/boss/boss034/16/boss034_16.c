@@ -270,7 +270,7 @@ MATCH static void func_800C23D4(s32 angle) {
     TransMatrix(&matrix, &out);
     SetTransMatrix(&matrix);
 
-    poly        = (POLY_FT4*)g_GfxPrimCursor;
+    poly        = GFX_CURSOR(POLY_FT4);
     poly->tpage = GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_HALF, 832, 256);
     setRGB0(poly, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
 

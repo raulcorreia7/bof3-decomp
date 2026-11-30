@@ -128,13 +128,13 @@ MATCH void BMagic_RagnarokDrawScreenTint(void) {
     *shade = SELF(PartyMember)->unk_09 * 15;
     *shade = SELF(PartyMember)->timer * 15;
     SetPolyG4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     setXYWH(prim, 0, 0, 319, 120);
     GFX_SET_RGB_ALL(prim, *shade, *shade, *shade);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G4));
     prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     setXYWH(prim, 0, 0x78, 319, 239);
     GFX_SET_RGB_ALL(prim, *shade, *shade, *shade);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G4));
@@ -358,9 +358,9 @@ MATCH void BMagic_RagnarokDrawSpark(void) {
     long      depth;
     long      flag;
 
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 3;
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->timer * 2;
     setVector(&g_ScratchPadVectors[0], FIXED_MUL(rcos(ANGLE_45), g_ScratchPad.cells.halves[0]), FIXED_MUL(rsin(ANGLE_45), g_ScratchPad.cells.halves[0]), 0);

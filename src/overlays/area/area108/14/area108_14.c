@@ -44,10 +44,10 @@ MATCH void Area_ZombieDragonDrawShard(void* sprite) {
 
     work      = sprite;
     object    = &work->origin.x;
-    primitive = (POLY_FT4*)g_GfxPrimCursor;
+    primitive = GFX_CURSOR(POLY_FT4);
 
     SetPolyFT4(primitive);
-    SetSemiTrans(primitive, 1);
+    PSX_SET_SEMI_TRANSPARENT(primitive);
 
     Camera_ProjectPoint(object, &screen);
     size[0] = work->half_size;
@@ -481,7 +481,7 @@ MATCH void func_801F4160(s32 step, s32 shade) {
     long      flag;
     s32       size;
 
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
     size                      = step * 4;
@@ -591,7 +591,7 @@ MATCH void func_801F4414(void) {
         case 0:
             mask = 0;
             for (i = 1; i < g_Game.party_size; i++) {
-                if (g_Game.members[i].pos.x.part.integer >= 0x28 && (u16)(g_Game.members[i].pos.y.part.integer - 0x53) < 2) {
+                if (COORD_INT(g_Game.members[i].pos.x) >= 0x28 && (u16)(COORD_INT(g_Game.members[i].pos.y) - 0x53) < 2) {
                     mask |= 1 << (i - 1);
                 }
             }
@@ -610,7 +610,7 @@ MATCH void func_801F4414(void) {
         case 1:
             mask = 0;
             for (i = 1; i < g_Game.party_size; i++) {
-                if (g_Game.members[i].pos.x.part.integer < 0x39 && (u16)(g_Game.members[i].pos.y.part.integer - 0x53) < 2) {
+                if (COORD_INT(g_Game.members[i].pos.x) < 0x39 && (u16)(COORD_INT(g_Game.members[i].pos.y) - 0x53) < 2) {
                     mask |= 1 << (i - 1);
                 }
             }
@@ -621,7 +621,7 @@ MATCH void func_801F4414(void) {
         case 2:
             mask = 0;
             for (i = 1; i < g_Game.party_size; i++) {
-                if (g_Game.members[i].pos.y.part.integer >= 0x3B && (u16)(g_Game.members[i].pos.x.part.integer - 0x33) < 2) {
+                if (COORD_INT(g_Game.members[i].pos.y) >= 0x3B && (u16)(COORD_INT(g_Game.members[i].pos.x) - 0x33) < 2) {
                     mask |= 1 << (i - 1);
                 }
             }
@@ -633,7 +633,7 @@ MATCH void func_801F4414(void) {
         case 3:
             mask = 0;
             for (i = 1; i < g_Game.party_size; i++) {
-                if (g_Game.members[i].pos.x.part.integer >= 0x22 && (u16)(g_Game.members[i].pos.y.part.integer - 0x41) < 2) {
+                if (COORD_INT(g_Game.members[i].pos.x) >= 0x22 && (u16)(COORD_INT(g_Game.members[i].pos.y) - 0x41) < 2) {
                     mask |= 1 << (i - 1);
                 }
             }
@@ -644,7 +644,7 @@ MATCH void func_801F4414(void) {
         case 4:
             mask = 0;
             for (i = 1; i < g_Game.party_size; i++) {
-                if (g_Game.members[i].pos.y.part.integer < 0x41 && (u16)(g_Game.members[i].pos.x.part.integer - 0x1C) < 2) {
+                if (COORD_INT(g_Game.members[i].pos.y) < 0x41 && (u16)(COORD_INT(g_Game.members[i].pos.x) - 0x1C) < 2) {
                     mask |= 1 << (i - 1);
                 }
             }
@@ -839,12 +839,12 @@ MATCH u8 Area_TestCellFacing(s32 x, s32 y) {
     actor_slot = Actor_FindFreeSpawned();
     if (actor_slot != GAME_NONE) {
         SYS_SetFlag(g_SceneEventFlags, 0x1C);
-        g_SpawnedActors[actor_slot].type               = 0x18;
-        g_SpawnedActors[actor_slot].link               = 0x1B;
-        g_SpawnedActors[actor_slot].header.mode        = 0;
-        g_SpawnedActors[actor_slot].header.flags       = 1;
-        g_SpawnedActors[actor_slot].pos.x.part.integer = D_801F63CC[i].x;
-        g_SpawnedActors[actor_slot].pos.y.part.integer = D_801F63CC[i].y;
+        g_SpawnedActors[actor_slot].type             = 0x18;
+        g_SpawnedActors[actor_slot].link             = 0x1B;
+        g_SpawnedActors[actor_slot].header.mode      = 0;
+        g_SpawnedActors[actor_slot].header.flags     = 1;
+        COORD_INT(g_SpawnedActors[actor_slot].pos.x) = D_801F63CC[i].x;
+        COORD_INT(g_SpawnedActors[actor_slot].pos.y) = D_801F63CC[i].y;
     }
     return 1;
 }

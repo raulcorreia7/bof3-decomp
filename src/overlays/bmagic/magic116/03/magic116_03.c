@@ -64,9 +64,9 @@ MATCH void BMagic_UtmostAttackDrawStreak(BMagicStreakSegment* segment) {
     FAKE_STACK_PADS(u8, 8);
     s32 point[3];
 
-    prim = (POLY_G4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     point[0] = segment->head.vx + 0x1000;
     point[1] = segment->head.vy;
     point[2] = segment->head.vz;

@@ -9,7 +9,7 @@ MATCH void func_801F6FAC(void) {
     Area_SceneSelectRecord(0x1EA);
     work                      = SELF(Actor);
     work->unk_48              = 0;
-    work->pos.z.part.integer  = 0x64;
+    COORD_INT(work->pos.z)    = 0x64;
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->mirror       = 0;
     SELF(Actor)->timer        = 0;
@@ -43,7 +43,7 @@ MATCH void func_801F7068(void) {
             height = g_ItemWindowBoxes[i].box.h;
             count++;
         }
-        if ((SELF(Actor)->option_flags & (1 << i)) == 0) {
+        if ((SELF(Actor)->option_flags & BIT(i)) == 0) {
             UI_WindowDrawBoxOutline(g_ItemWindowBoxes[i].signed_box.x, g_ItemWindowBoxes[i].signed_box.y, (u8)width, (u8)height);
         }
         i++;
@@ -186,7 +186,7 @@ MATCH void func_801F781C(u16 x, u16 y, u16 width, u16 height) {
     u8        count;
     u8        glyph;
 
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 704, 256);
     setClut(prim, 64, 483);
@@ -213,7 +213,7 @@ MATCH void func_801F781C(u16 x, u16 y, u16 width, u16 height) {
 MATCH void func_801F79E8(u16 x, u16 y) {
     POLY_FT4* prim;
 
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 704, 256);
     setClut(prim, 48, 483);
@@ -256,7 +256,7 @@ MATCH void func_801F7C34(void) {
 
     rect = &g_ItemWindowBoxes[6];
     func_801AE3F0((u16)rect->box.x, (u16)rect->box.y, rect->box.w, rect->box.h, 0, g_WindowStyle);
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 704, 256);
     setClut(prim, 32, 483);
@@ -1396,7 +1396,7 @@ MATCH void func_801FA98C(void) {
             g_AreaScrollTargetY = 0x80000;
             g_PartyY            = 0x80000;
             Area_InitMapRenderer();
-            g_PartyPos.z.part.integer = -0x560;
+            COORD_INT(g_PartyPos.z) = -0x560;
             Area_ScrollAdvance(-0x560);
             g_ScenarioState.step = 0xC;
             break;
@@ -1433,7 +1433,7 @@ MATCH void func_801FA98C(void) {
                 g_SpawnedActors[D_801FE9D8].type         = 0x18;
                 g_SpawnedActors[D_801FE9D8].header.mode  = 0x63;
             }
-            g_PartyPos.z.part.integer = -0x9C0;
+            COORD_INT(g_PartyPos.z) = -0x9C0;
             Area_ScrollAdvance(-0x9C0);
             g_ScenarioState.step = 0xF;
             break;
@@ -1536,9 +1536,9 @@ MATCH void func_801FA98C(void) {
             g_AreaScrollTargetY = 0x2E0000;
             g_PartyY            = 0x2E0000;
             Area_InitMapRenderer();
-            g_PartyPos.z.part.integer = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
-            g_ScenarioState.timer_06  = 4;
-            g_ScenarioState.step      = 0x18;
+            COORD_INT(g_PartyPos.z)  = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
+            g_ScenarioState.timer_06 = 4;
+            g_ScenarioState.step     = 0x18;
             break;
         case 24:
             if (--g_ScenarioState.timer_06 != 0) {
@@ -1559,9 +1559,9 @@ MATCH void func_801FA98C(void) {
             g_AreaScrollTargetY = 0x460000;
             g_PartyY            = 0x460000;
             Area_InitMapRenderer();
-            g_PartyPos.z.part.integer = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
-            g_ScenarioState.timer_06  = 4;
-            g_ScenarioState.step      = 0x1A;
+            COORD_INT(g_PartyPos.z)  = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
+            g_ScenarioState.timer_06 = 4;
+            g_ScenarioState.step     = 0x1A;
             break;
         case 26:
             if (--g_ScenarioState.timer_06 != 0) {
@@ -1582,9 +1582,9 @@ MATCH void func_801FA98C(void) {
             g_AreaScrollTargetY = 0x2E0000;
             g_PartyY            = 0x2E0000;
             Area_InitMapRenderer();
-            g_PartyPos.z.part.integer = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
-            g_ScenarioState.timer_06  = 4;
-            g_ScenarioState.step      = 0x1C;
+            COORD_INT(g_PartyPos.z)  = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
+            g_ScenarioState.timer_06 = 4;
+            g_ScenarioState.step     = 0x1C;
             break;
         case 28:
             if (--g_ScenarioState.timer_06 != 0) {
@@ -1629,9 +1629,9 @@ MATCH void func_801FA98C(void) {
             g_AreaScrollTargetY = 0x460000;
             g_PartyY            = 0x460000;
             Area_InitMapRenderer();
-            g_PartyPos.z.part.integer = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
-            g_ScenarioState.timer_06  = 4;
-            g_ScenarioState.step      = 0x20;
+            COORD_INT(g_PartyPos.z)  = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
+            g_ScenarioState.timer_06 = 4;
+            g_ScenarioState.step     = 0x20;
             break;
         case 32:
             if (--g_ScenarioState.timer_06 != 0) {
@@ -1652,7 +1652,7 @@ MATCH void func_801FA98C(void) {
             g_AreaScrollTargetY = 0x110000;
             g_PartyY            = 0x110000;
             Area_InitMapRenderer();
-            g_PartyPos.z.part.integer = 0x320;
+            COORD_INT(g_PartyPos.z) = 0x320;
             Area_ScrollAdvance(0x320);
             g_AreaCameraAngle.vx     = -0x32E;
             g_AreaCameraAngle.vz     = 0x74;

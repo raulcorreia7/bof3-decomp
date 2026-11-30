@@ -153,9 +153,9 @@ MATCH void func_801F7E34(s32* pos_a, s32* pos_b, u8 shade) {
 
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
     Camera_SetMatrix(&matrix);
-    prim = (LINE_F2*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(LINE_F2);
     SetLineF2(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     Camera_ProjectPoint(pos_a, &xy);
     setXY0(prim, (u16)xy.vx, (u16)xy.vy);
     Camera_ProjectPoint(pos_b, &xy);

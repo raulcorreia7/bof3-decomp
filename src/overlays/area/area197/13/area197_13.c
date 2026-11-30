@@ -77,16 +77,16 @@ MATCH void Area_ChimeraDrawChip(SparkParticle* spark) {
     /* FAKE: retail reserves 16 more frame bytes than the two cell positions take; no statement uses them. */
     FAKE_STACK_PADS(u8, 16);
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK, 0);
     {
         Coord cell_x = {spark->pos.vx};
         Coord cell_y = {spark->pos.vy};
 
         Area_CellAddPrim(cell_x.fixed, cell_y.fixed, -2, sizeof(DR_MODE));
     }
-    poly = (POLY_F3*)g_GfxPrimCursor;
+    poly = GFX_CURSOR(POLY_F3);
     SetPolyF3(poly);
-    SetSemiTrans(poly, 1);
+    PSX_SET_SEMI_TRANSPARENT(poly);
     Camera_ProjectPoint(&spark->pos.vx, POLY_XY(poly, 0));
     poly->x1 = poly->x0 + D_801F4328[spark->frame].dx1;
     poly->y1 = poly->y0 + D_801F4328[spark->frame].dy1;
@@ -177,7 +177,7 @@ MATCH void Area_ChimeraDrawDot(Actor* actor) {
     /* FAKE: retail reserves 16 more frame bytes than the two cell positions take; no statement uses them. */
     FAKE_STACK_PADS(u8, 16);
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
     {
         Coord cell_x = {actor->vel.z};
         Coord cell_y = {actor->unk_18};
@@ -185,9 +185,9 @@ MATCH void Area_ChimeraDrawDot(Actor* actor) {
         Area_CellAddPrim(cell_x.fixed, cell_y.fixed, -2, sizeof(DR_MODE));
     }
 
-    tile = (TILE_1*)g_GfxPrimCursor;
+    tile = GFX_CURSOR(TILE_1);
     SetTile1(tile);
-    SetSemiTrans(tile, 1);
+    PSX_SET_SEMI_TRANSPARENT(tile);
     Camera_ProjectPoint(&actor->vel.z, (DVECTOR*)&tile->x0);
     setRGB0(tile, 0, actor->unk_03, actor->unk_03);
     {
@@ -320,12 +320,12 @@ MATCH void Area_ChimeraDrawFloor(s32 shade, s32 rise) {
             SPAD(0u)->vectors[0].vy = ((row - 0x80) << 7) - rise * 2;
             SPAD(0u)->vectors[0].vz = ((row - 0x80) << 4) + 0x90;
             RotTransPers(g_ScratchPadVectors, (long*)D_1F800034, &depth, &flag);
-            prim = (POLY_FT4*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(POLY_FT4);
             size = abs(3 - ((g_FrameCount / 3 + (row + col)) & 7)) + 0x18;
             SetPolyFT4(prim);
             SetShadeTex(prim, 0);
             setXYWH(prim, D_1F800034[0] - size, D_1F800034[1] - size, size * 2, size * 2);
-            SetSemiTrans(prim, 1);
+            PSX_SET_SEMI_TRANSPARENT(prim);
             u = 0xE0;
             setUVWH(prim, u, 0x30, 0x1F, 0x1F);
             cell_x      = TO_COORD(col);

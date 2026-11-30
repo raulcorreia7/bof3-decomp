@@ -276,7 +276,7 @@ MATCH void Area_DebrisDrawShard(AreaSprite* sprite) {
 
     work      = sprite;
     object    = &sprite->origin.x;
-    primitive = (POLY_FT4*)g_GfxPrimCursor;
+    primitive = GFX_CURSOR(POLY_FT4);
 
     SetPolyFT4(primitive);
     PSX_SET_SEMI_TRANSPARENT(primitive);
@@ -528,7 +528,7 @@ MATCH void Area_DebrisDrawPiece(const SpinEffect* spin) {
     s16         tmp;
     s16         shade;
     work      = (SpinEffect*)spin;
-    primitive = (POLY_G3*)g_GfxPrimCursor;
+    primitive = GFX_CURSOR(POLY_G3);
 
     SetPolyG3(primitive);
     PSX_SET_SEMI_TRANSPARENT(primitive);
@@ -680,7 +680,7 @@ MATCH s32 Area_DebrisDrawModel(u8 shade) {
     src = (u16*)WORLD00_AREA024_PTR_7AA8;
     i   = 0;
     while (i < count) {
-        prim = (LINE_F4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(LINE_F4);
         src++;
         SetLineF4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);

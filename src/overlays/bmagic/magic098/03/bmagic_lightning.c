@@ -21,7 +21,7 @@ MATCH void BMagic_LightningBoltDrawBand(s16 band_height, u16 radius, u16 jitter_
     g_ScratchPadVectors[0].vy    = FIXED_MUL(rsin(g_ScratchPad.cells.halves[1]), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[0].vz    = 0;
     tpage                        = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     for (i = 1; i < 18; i++) {
         g_ScratchPad.cells.halves[1] = ((SELF(PartyMember)->param.tick + i) & 0x1F) << 7;
@@ -42,9 +42,9 @@ MATCH void BMagic_LightningBoltDrawBand(s16 band_height, u16 radius, u16 jitter_
         g_ScratchPadVectors[1].vx = 0;
         g_ScratchPadVectors[1].vy = g_ScratchPadVectors[0].vy - g_ScratchPad.cells.halves[6] * 2;
         g_ScratchPadVectors[1].vz = -(i << 6);
-        prim                      = (POLY_G4*)g_GfxPrimCursor;
+        prim                      = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setRGB0(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2]);
         setRGB1(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[2]);
         setRGB2(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2]);
@@ -56,13 +56,13 @@ MATCH void BMagic_LightningBoltDrawBand(s16 band_height, u16 radius, u16 jitter_
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
                       &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         g_ScratchPadVectors[0].vy -= g_ScratchPad.cells.halves[6] * 2;
         g_ScratchPadVectors[1].vy -= g_ScratchPad.cells.halves[6];
         g_ScratchPadVectors[2].vy -= g_ScratchPad.cells.halves[5] * 2;
         g_ScratchPadVectors[3].vy -= g_ScratchPad.cells.halves[5];
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setRGB0(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[2]);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[2]);
@@ -74,13 +74,13 @@ MATCH void BMagic_LightningBoltDrawBand(s16 band_height, u16 radius, u16 jitter_
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
                       &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         g_ScratchPadVectors[0].vy += g_ScratchPad.cells.halves[6] * 4;
         g_ScratchPadVectors[1].vy += g_ScratchPad.cells.halves[6] * 3;
         g_ScratchPadVectors[2].vy += g_ScratchPad.cells.halves[5] * 4;
         g_ScratchPadVectors[3].vy += g_ScratchPad.cells.halves[5] * 3;
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setRGB0(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[2]);
         setRGB1(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2]);
         setRGB2(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[2]);
@@ -92,13 +92,13 @@ MATCH void BMagic_LightningBoltDrawBand(s16 band_height, u16 radius, u16 jitter_
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
                       &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         g_ScratchPadVectors[0].vy += g_ScratchPad.cells.halves[6];
         g_ScratchPadVectors[1].vy += g_ScratchPad.cells.halves[6] * 2;
         g_ScratchPadVectors[2].vy += g_ScratchPad.cells.halves[5];
         g_ScratchPadVectors[3].vy += g_ScratchPad.cells.halves[5] * 2;
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setRGB0(prim, 1, 1, 1);
         setRGB1(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[2]);
         setRGB2(prim, 1, 1, 1);
@@ -128,7 +128,7 @@ MATCH void BMagic_LightningBoltDrawArcs(void) {
     s32      i;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     d                         = g_ScratchPadHalves;
     vec                       = g_ScratchPadVectorHalves;
@@ -143,9 +143,9 @@ MATCH void BMagic_LightningBoltDrawArcs(void) {
     if (i < D_1F800008) {
         cell = d + 1;
         do {
-            primitive = (LINE_G2*)g_GfxPrimCursor;
+            primitive = GFX_CURSOR(LINE_G2);
             SetLineG2(primitive);
-            SetSemiTrans(primitive, 1);
+            PSX_SET_SEMI_TRANSPARENT(primitive);
             RotTransPers(g_ScratchPadVectors, (long*)&primitive->x0, &p, &flag);
             if RANDOM_MASK (1) {
                 g_ScratchPadHalves[0] = RANDOM_MASK(0x1F) + 0xA0;

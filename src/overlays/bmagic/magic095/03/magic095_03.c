@@ -172,11 +172,11 @@ MATCH void BMagic_IceblastDrawSpires(void) {
             x     = (g_ScratchPadVectors[0].vx << 9) + SELF(PartyMember)->pos.x.fixed;
             y     = (g_ScratchPadVectors[0].vy << 9) + SELF(PartyMember)->pos.y.fixed;
             tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-            SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+            SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
             Area_CellAddPrim(x, y, 0, sizeof(DR_MODE));
             prim = GFX_CURSOR(LINE_G4);
             SetLineG4(prim);
-            SetSemiTrans(prim, 1);
+            PSX_SET_SEMI_TRANSPARENT(prim);
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                           &depth, &flag);
             fade = SELF(PartyMember)->unk_09 - row * 7;
@@ -251,11 +251,11 @@ MATCH void BMagic_IceblastDrawSpiresInner(void) {
             x     = (g_ScratchPadVectors[0].vx << 9) + SELF(PartyMember)->pos.x.fixed;
             y     = (g_ScratchPadVectors[0].vy << 9) + SELF(PartyMember)->pos.y.fixed;
             tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-            SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+            SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
             Area_CellAddPrim(x, y, 0, sizeof(DR_MODE));
             prim = GFX_CURSOR(POLY_G4);
             SetPolyG4(prim);
-            SetSemiTrans(prim, 1);
+            PSX_SET_SEMI_TRANSPARENT(prim);
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                           &depth, &flag);
             fade = SELF(PartyMember)->unk_09 - row * 8;
@@ -306,7 +306,7 @@ MATCH void BMagic_IceblastDrawDisc(void) {
         g_ScratchPadVectors[2].vx = FIXED_MUL(rsin(i << 8), g_ScratchPad.cells.words[0]);
         g_ScratchPadVectors[2].vy = FIXED_MUL(rcos(i << 8), g_ScratchPad.cells.words[0]);
         g_ScratchPadVectors[2].vz = 0;
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), 0);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
         prim                        = GFX_BeginPolyG3(1);
         g_ScratchPad.cells.words[2] = SELF(PartyMember)->timer * 8;
@@ -381,11 +381,11 @@ MATCH void BMagic_IceblastIceShardDraw(void) {
         x     = (center.vx << 9) + SELF(PartyMember)->pos.x.fixed;
         y     = (center.vy << 9) + SELF(PartyMember)->pos.y.fixed;
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
         Area_CellAddPrim(x, y, 0, sizeof(DR_MODE));
         prim = GFX_CURSOR(POLY_F3);
         SetPolyF3(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPad.cells.words[0] = 0x21 - SELF(PartyMember)->unk_09;
         g_ScratchPadVectors[0].vx   = center.vx + FIXED_MUL(rsin(((SELF(PartyMember)->unk_09 + 0x10) & 0x3F) << 6), g_ScratchPad.cells.words[0]);
         g_ScratchPadVectors[0].vy   = center.vy + FIXED_MUL(rcos(((SELF(PartyMember)->unk_09 + 0x10) & 0x3F) << 6), g_ScratchPad.cells.words[0]);

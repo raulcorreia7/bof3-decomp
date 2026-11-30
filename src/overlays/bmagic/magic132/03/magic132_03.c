@@ -206,9 +206,9 @@ MATCH void BMagic_DoomBreathOrbDrawStream(void) {
     }
     setVector(&g_ScratchPadVectors[2], 0, 0, FIXED_MUL(rsin(g_ScratchPad.cells.halves[1]), g_ScratchPad.cells.halves[0]));
     for (i = 1; i < 64; i++) {
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPadVectors[0].vx = 0;
         g_ScratchPadVectors[0].vy = g_ScratchPadVectors[2].vy;
         g_ScratchPadVectors[0].vz = g_ScratchPadVectors[2].vz;
@@ -253,9 +253,9 @@ MATCH void BMagic_DoomBreathOrbDrawGlow(void) {
     g_ScratchPad.cells.halves[1] = phase << 7;
     g_ScratchPadVectors[2].vz    = FIXED_MUL(rsin(g_ScratchPad.cells.halves[1]), g_ScratchPad.cells.halves[0]);
     for (i = 1; i < 3; i++) {
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPadVectors[0].vx    = 0;
         g_ScratchPadVectors[0].vy    = g_ScratchPadVectors[2].vy;
         g_ScratchPadVectors[0].vz    = g_ScratchPadVectors[2].vz;

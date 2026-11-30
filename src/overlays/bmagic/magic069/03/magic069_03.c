@@ -312,7 +312,7 @@ MATCH void BMagic_InfluenceDrawMark(void) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     setXY4(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, SELF(PartyMember)->screen_x.value + 48, SELF(PartyMember)->screen_y.value, SELF(PartyMember)->screen_x.value,
            SELF(PartyMember)->screen_y.value + SELF(PartyMember)->timer, SELF(PartyMember)->screen_x.value + 48, SELF(PartyMember)->screen_y.value + SELF(PartyMember)->timer);
@@ -343,9 +343,9 @@ MATCH void BMagic_InfluenceDrawFans(void) {
         g_ScratchPad.cells.halves[6] = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 10), g_ScratchPad.cells.halves[0]);
         g_ScratchPad.cells.halves[7] = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 10), g_ScratchPad.cells.halves[0]);
         for (j = 0; j < 3; j++) {
-            prim = (POLY_G3*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(POLY_G3);
             SetPolyG3(prim);
-            SetSemiTrans(prim, 1);
+            PSX_SET_SEMI_TRANSPARENT(prim);
             setXY0(prim, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7]);
             g_ScratchPad.cells.halves[2] = ((g_BMagicInfluenceFanPhases[j] + i * 16) & 0x3F) << 6;
             prim->x1                     = g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
@@ -378,9 +378,9 @@ MATCH void BMagic_InfluenceDrawRing(void) {
     }
     for (segment = 0, i = 0; i < 64; i++, segment++) {
         if ((segment & 0xC) == 4 || (segment & 0xC) == 8) {
-            prim = (LINE_F2*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(LINE_F2);
             SetLineF2(prim);
-            SetSemiTrans(prim, 1);
+            PSX_SET_SEMI_TRANSPARENT(prim);
             g_ScratchPad.cells.halves[2] = i << 6;
             setXY0(prim, g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
                    g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
@@ -400,20 +400,20 @@ MATCH void BMagic_InfluenceDrawCross(void) {
     s16*     shade;
 
     shade                        = &g_ScratchPad.cells.halves[3];
-    line                         = (LINE_F2*)g_GfxPrimCursor;
+    line                         = GFX_CURSOR(LINE_F2);
     *shade                       = 0x80;
     g_ScratchPad.cells.halves[6] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[7] = SELF(PartyMember)->screen_y.value;
     SetLineF2(line);
-    SetSemiTrans(line, 1);
+    PSX_SET_SEMI_TRANSPARENT(line);
     setXY0(line, g_ScratchPad.cells.halves[6] - 4, g_ScratchPad.cells.halves[7]);
     line->x1 = g_ScratchPad.cells.halves[6] + 4;
     line->y1 = g_ScratchPad.cells.halves[7];
     setRGB0(line, *shade, *shade, *shade);
     GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(LINE_F2));
-    line = (LINE_F2*)g_GfxPrimCursor;
+    line = GFX_CURSOR(LINE_F2);
     SetLineF2(line);
-    SetSemiTrans(line, 1);
+    PSX_SET_SEMI_TRANSPARENT(line);
     setXY0(line, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7] + 4);
     line->x1 = g_ScratchPad.cells.halves[6];
     line->y1 = g_ScratchPad.cells.halves[7] - 4;

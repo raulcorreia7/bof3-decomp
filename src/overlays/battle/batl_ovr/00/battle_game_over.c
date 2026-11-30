@@ -162,7 +162,7 @@ MATCH void func_801EF180(s32 shade) {
 
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 832, 256));
 
-    sprt       = (SPRT*)g_GfxPrimCursor;
+    sprt       = GFX_CURSOR(SPRT);
     sprt->clut = GetClut(0, 0x1FA);
     sprt->x0   = 16;
     sprt->v0   = 96;
@@ -174,7 +174,7 @@ MATCH void func_801EF180(s32 shade) {
     SetSprt(sprt);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(SPRT));
 
-    sprt       = (SPRT*)g_GfxPrimCursor;
+    sprt       = GFX_CURSOR(SPRT);
     sprt->clut = GetClut(0, 0x1FA);
     setRGB0(sprt, shade, shade, shade);
     setXY0(sprt, x, y);
@@ -183,7 +183,7 @@ MATCH void func_801EF180(s32 shade) {
     SetSprt(sprt);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(SPRT));
 
-    sprt       = (SPRT*)g_GfxPrimCursor;
+    sprt       = GFX_CURSOR(SPRT);
     sprt->clut = GetClut(0, 0x1FA);
     setRGB0(sprt, shade, shade, shade);
     setXY0(sprt, x, 156);
@@ -198,7 +198,7 @@ MATCH void Battle_DrawBlackScreen(void) {
     TILE* tile;
 
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
-    tile = (TILE*)g_GfxPrimCursor;
+    tile = GFX_CURSOR(TILE);
     SetTile(tile);
     setXY0(tile, 0, 0);
     setWH(tile, SCREEN_WIDTH, SCREEN_HEIGHT);
@@ -211,7 +211,7 @@ MATCH void func_801EF3B4(s32 shade) {
 
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 0x340, 0x100));
 
-    sprt       = (SPRT*)g_GfxPrimCursor;
+    sprt       = GFX_CURSOR(SPRT);
     sprt->clut = GetClut(0, 0x1FA);
     setXY0(sprt, 0x4C, 0x30);
     sprt->w = 0xA8;
@@ -228,7 +228,7 @@ MATCH void func_801EF47C(s32 x) {
 
     GFX_ADD_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
 
-    tile = (TILE*)g_GfxPrimCursor;
+    tile = GFX_CURSOR(TILE);
     SetTile(tile);
     setXY0(tile, x + 32, 48);
     setWH(tile, 168, 24);
@@ -237,13 +237,13 @@ MATCH void func_801EF47C(s32 x) {
 
     GFX_ADD_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y));
 
-    poly = (POLY_G4*)g_GfxPrimCursor;
+    poly = GFX_CURSOR(POLY_G4);
     SetPolyG4(poly);
     setRGB0(poly, 0, 0, 0);
     setRGB1(poly, 0xFF, 0xFF, 0xFF);
     setRGB2(poly, 0, 0, 0);
     setRGB3(poly, 0xFF, 0xFF, 0xFF);
     setXY4(poly, x, 48, x + 34, 48, x, 72, x + 34, 72);
-    SetSemiTrans(poly, 1);
+    PSX_SET_SEMI_TRANSPARENT(poly);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G4));
 }

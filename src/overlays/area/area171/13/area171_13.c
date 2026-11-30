@@ -17,19 +17,19 @@ MATCH void Area_StartEntryCell(void) {
     s32    height;
     s32    z;
 
-    work                     = SELF(Actor);
-    entry                    = COORD_INT(work->pos.x);
-    pair                     = entry * 2;
-    work->pos.x.part.integer = AREA_PAYLOAD_FIELD(D_801F3F5C, u8, 0x20, pair);
-    work->pos.y.part.integer = AREA_PAYLOAD_FIELD(D_801F3F5C, u8, 0x21, pair);
-    height                   = Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed);
+    work                   = SELF(Actor);
+    entry                  = COORD_INT(work->pos.x);
+    pair                   = entry * 2;
+    COORD_INT(work->pos.x) = AREA_PAYLOAD_FIELD(D_801F3F5C, u8, 0x20, pair);
+    COORD_INT(work->pos.y) = AREA_PAYLOAD_FIELD(D_801F3F5C, u8, 0x21, pair);
+    height                 = Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed);
 
-    z                        = -height / 2;
-    point                    = (u16*)&D_801F3F5C[0x14 + pair];
-    cell                     = SELF(Actor);
-    cell->pos.z.part.integer = z - *point;
-    cell->unk_32             = *point;
-    cell->vel.x              = (s32)(AREA_PAYLOAD_FIELD(D_801F3F5C, u8, 0x1C, entry) << 24);
+    z                      = -height / 2;
+    point                  = (u16*)&D_801F3F5C[0x14 + pair];
+    cell                   = SELF(Actor);
+    COORD_INT(cell->pos.z) = z - *point;
+    cell->unk_32           = *point;
+    cell->vel.x            = (s32)(AREA_PAYLOAD_FIELD(D_801F3F5C, u8, 0x1C, entry) << 24);
     cell->header.step += 1;
     cell->screen_y = 0;
 
@@ -117,7 +117,7 @@ MATCH void func_801F3070(s32 sample_ground) {
     s32       tpage;
     s32       row_offset;
 
-    x                         = ((SELF(Actor)->pos.x.part.integer - 0x80) << 7) + 0x40;
+    x                         = ((COORD_INT(SELF(Actor)->pos.x) - 0x80) << 7) + 0x40;
     g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = x;
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
@@ -129,12 +129,12 @@ MATCH void func_801F3070(s32 sample_ground) {
         SetShadeTex(prim, 0);
         /* FAKE: keeps the step load unsigned until the multiply (26 rows with plain C). */
         row_offset                = (u16)SELF(Actor)->screen_y * (s8)FAKE_VOLATILE(u8, D_801F3F84[i]) + 0x40;
-        y                         = ((SELF(Actor)->pos.y.part.integer - 0x7F) << 7) + row_offset;
+        y                         = ((COORD_INT(SELF(Actor)->pos.y) - 0x7F) << 7) + row_offset;
         g_ScratchPadVectors[0].vy = g_ScratchPadVectors[2].vy = y;
 
         /* FAKE: keeps the second step load unsigned until the multiply (26 rows with plain C). */
         row_offset                = (u16)SELF(Actor)->screen_y * (s8)FAKE_VOLATILE(u8, D_801F3F84[i]) - 0x40;
-        far_y                     = ((SELF(Actor)->pos.y.part.integer - 0x80) << 7) + row_offset;
+        far_y                     = ((COORD_INT(SELF(Actor)->pos.y) - 0x80) << 7) + row_offset;
         g_ScratchPadVectors[1].vy = g_ScratchPadVectors[3].vy = far_y;
 
         if (sample_ground != 0) {
@@ -145,14 +145,14 @@ MATCH void func_801F3070(s32 sample_ground) {
             y >>= 16;
             y += 0x4000;
             y <<= 9;
-            g_ScratchPadVectors[0].vz = -Area_HeightSample(x, y) / 2 - SELF(Actor)->pos.z.part.integer - 0x180;
-            g_ScratchPadVectors[2].vz = -Area_HeightSample(x, y) / 2 - SELF(Actor)->pos.z.part.integer;
+            g_ScratchPadVectors[0].vz = -Area_HeightSample(x, y) / 2 - COORD_INT(SELF(Actor)->pos.z) - 0x180;
+            g_ScratchPadVectors[2].vz = -Area_HeightSample(x, y) / 2 - COORD_INT(SELF(Actor)->pos.z);
             y                         = g_ScratchPadVectors[1].vx;
             y += 0x4000;
             y <<= 9;
             far_row                   = g_ScratchPadVectors[1].vy;
-            g_ScratchPadVectors[1].vz = -Area_HeightSample(y, (far_row + 0x4000) << 9) / 2 - SELF(Actor)->pos.z.part.integer - 0x180;
-            g_ScratchPadVectors[3].vz = -Area_HeightSample(y, (far_row + 0x4000) << 9) / 2 - SELF(Actor)->pos.z.part.integer;
+            g_ScratchPadVectors[1].vz = -Area_HeightSample(y, (far_row + 0x4000) << 9) / 2 - COORD_INT(SELF(Actor)->pos.z) - 0x180;
+            g_ScratchPadVectors[3].vz = -Area_HeightSample(y, (far_row + 0x4000) << 9) / 2 - COORD_INT(SELF(Actor)->pos.z);
         } else {
             g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz = SELF(Actor)->unk_32 - 0x180;
             g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz = SELF(Actor)->unk_32;
@@ -173,9 +173,9 @@ MATCH void func_801F33D8(void) {
 
     mode = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT, mode);
-    prim = (POLY_F4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_F4);
     SetPolyF4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     setXY4(prim, 0, 0, SCREEN_WIDTH, 0, 0, SCREEN_HEIGHT, SCREEN_WIDTH, SCREEN_HEIGHT);
     setRGB0(prim, 0, 0x30, D_801F3F88[SELF(Actor)->header.step] * 8);
     GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_F4));

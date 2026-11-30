@@ -46,7 +46,7 @@ MATCH void BMagic_DeathDrawSpark(void) {
     s32      tpage;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
     Area_CellAddPrim(g_BMagicOrbit->pos.x.fixed, g_BMagicOrbit->pos.y.fixed, 2, sizeof(DR_MODE));
     g_ScratchPad.cells.halves[5] = g_BMagicOrbit->timer_05 * g_BMagicOrbit->unk_09;
     g_ScratchPad.cells.halves[6] = g_BMagicOrbit->timer_06 * g_BMagicOrbit->unk_09;
@@ -61,7 +61,7 @@ MATCH void BMagic_DeathDrawSpark(void) {
         g_ScratchPad.cells.halves[2] = D_801EF9E4[i];
         g_ScratchPad.cells.halves[3] = D_801EF9EC[i];
         g_ScratchPad.cells.halves[4] = ((g_BMagicOrbit->unk_0B + D_801EF9F4[i]) & 0xF) << 8;
-        prim                         = (POLY_G3*)g_GfxPrimCursor;
+        prim                         = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);

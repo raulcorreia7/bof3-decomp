@@ -345,7 +345,7 @@ MATCH void Fishing_ShopDrawBackdrop(void) {
     ((RECT*)cursor)->h = 32;
     ((RECT*)cursor)->w = 32;
     tpage              = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, tpage, (RECT*)cursor);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, tpage, (RECT*)cursor);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_MODE));
     for (i = 0; i < 2; i++) {
         s32 quad_tpage;
@@ -374,7 +374,7 @@ MATCH void Fishing_ShopDrawBackdrop(void) {
     ((RECT*)cursor)->h = 256;
     ((RECT*)cursor)->w = 256;
     tpage              = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, tpage, (RECT*)cursor);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, tpage, (RECT*)cursor);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_MODE));
 }
 

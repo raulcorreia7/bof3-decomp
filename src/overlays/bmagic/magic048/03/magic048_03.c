@@ -113,7 +113,7 @@ MATCH void BMagic_DreamBreathMoteDraw(void) {
     s32      tpage;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_09 * 4;
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->unk_09 * 6;
@@ -128,9 +128,9 @@ MATCH void BMagic_DreamBreathMoteDraw(void) {
     g_ScratchPadVectors[2].vx = 0;
     setVector(&g_ScratchPadVectors[3], 0, FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[1]), FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[1]));
     for (i = 1; i <= 32; i++) {
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;
         g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz;
         g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(i << 7), g_ScratchPad.cells.halves[2]);

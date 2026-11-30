@@ -101,7 +101,7 @@ MATCH void func_801EF698(void) {
     s16       half_w;
     s16       height;
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 1, sizeof(DR_MODE));
     if (SELF(PartyMember)->unk_04 != 0) {
         height = 0x60;
@@ -110,12 +110,12 @@ MATCH void func_801EF698(void) {
         height = 0x40;
         half_w = 0x18;
     }
-    prim                         = (POLY_FT4*)g_GfxPrimCursor;
+    prim                         = GFX_CURSOR(POLY_FT4);
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_09 << 3;
     x                            = SELF(PartyMember)->screen_x.value;
     y                            = SELF(PartyMember)->screen_y.value;
     SetPolyFT4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     setXY4(prim, x - half_w, y - height, x + half_w, y - height, x - half_w, y, x + half_w, y);
     prim->tpage = GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 0x340, 0x100);
     prim->clut  = GetClut(0, 0x1FA);

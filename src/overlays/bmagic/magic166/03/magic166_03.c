@@ -93,7 +93,7 @@ MATCH void func_801EF380(void) {
     s32      tpage;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 2;
     g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_09 * 4;
@@ -101,9 +101,9 @@ MATCH void func_801EF380(void) {
     g_ScratchPad.cells.halves[4] = (s8)SELF(PartyMember)->unk_5E * SELF(PartyMember)->timer;
     g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->unk_5F * SELF(PartyMember)->timer;
     for (i = 0; i < 10; i += 2) {
-        prim = (POLY_F4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_F4);
         SetPolyF4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPadVectors[0].vx = FIXED_MUL(rsin((i + 1) * 409), g_ScratchPad.cells.halves[1]);
         g_ScratchPadVectors[0].vy = FIXED_MUL(rcos((i + 1) * 409), g_ScratchPad.cells.halves[1]);
         g_ScratchPadVectors[0].vz = 0;

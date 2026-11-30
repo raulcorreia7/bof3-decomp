@@ -78,9 +78,9 @@ MATCH void BMagic_ThundrBreathDrawOrb(void) {
     blue = red = green = SELF(PartyMember)->timer * 15;
     radius             = RANDOM_MASK(3) | 0x20;
     do {
-        poly = (POLY_G3*)g_GfxPrimCursor;
+        poly = GFX_CURSOR(POLY_G3);
         SetPolyG3(poly);
-        SetSemiTrans(poly, 1);
+        PSX_SET_SEMI_TRANSPARENT(poly);
         setXY3(poly, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), radius),
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), radius), SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), radius),
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 9), radius));
@@ -224,9 +224,9 @@ MATCH void BMagic_ThundrBreathThunderBoltDraw(void) {
         RIBBON_NEXT_Y     = g_ScratchPadVectors[0].vy + FIXED_MUL(rcos(angle), sway);
         RIBBON_PREV_ANGLE = RIBBON_NEXT_ANGLE + ANGLE_90;
         RIBBON_NEXT_ANGLE = ratan2(RIBBON_PREV_X - RIBBON_NEXT_X, RIBBON_PREV_Y - RIBBON_NEXT_Y);
-        prim              = (POLY_G4*)g_GfxPrimCursor;
+        prim              = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         RIBBON_PREV_ANGLE += ANGLE_90;
         RIBBON_NEXT_ANGLE += ANGLE_90;
         prim->x1 = RIBBON_PREV_X + FIXED_MUL(rsin(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH);
@@ -246,9 +246,9 @@ MATCH void BMagic_ThundrBreathThunderBoltDraw(void) {
         }
         GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_G4));
 
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         prim->x1 = RIBBON_PREV_X + FIXED_MUL(rsin(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH + 8);
         prim->y1 = RIBBON_PREV_Y + FIXED_MUL(rcos(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH + 8);
         prim->x3 = RIBBON_NEXT_X + FIXED_MUL(rsin(RIBBON_NEXT_ANGLE), RIBBON_WIDTH + 8);
@@ -266,9 +266,9 @@ MATCH void BMagic_ThundrBreathThunderBoltDraw(void) {
         }
         GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_G4));
 
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         RIBBON_PREV_ANGLE -= ANGLE_180;
         RIBBON_NEXT_ANGLE -= ANGLE_180;
         setXY0(prim, RIBBON_PREV_X + FIXED_MUL(rsin(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH), RIBBON_PREV_Y + FIXED_MUL(rcos(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH));
@@ -288,9 +288,9 @@ MATCH void BMagic_ThundrBreathThunderBoltDraw(void) {
         }
         GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_G4));
 
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, RIBBON_PREV_X + FIXED_MUL(rsin(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH + 8), RIBBON_PREV_Y + FIXED_MUL(rcos(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH + 8));
         prim->x2 = RIBBON_NEXT_X + FIXED_MUL(rsin(RIBBON_NEXT_ANGLE), RIBBON_WIDTH + 8);
         prim->y2 = RIBBON_NEXT_Y + FIXED_MUL(rcos(RIBBON_NEXT_ANGLE), RIBBON_WIDTH + 8);
@@ -374,9 +374,9 @@ MATCH void BMagic_ThundrBreathThunderSparkDrawFan(void) {
     radius = SELF(PartyMember)->timer * 2;
     blue   = SELF(PartyMember)->unk_09 * (s8)SELF(PartyMember)->unk_5F;
     do {
-        poly = (POLY_G3*)g_GfxPrimCursor;
+        poly = GFX_CURSOR(POLY_G3);
         SetPolyG3(poly);
-        SetSemiTrans(poly, 1);
+        PSX_SET_SEMI_TRANSPARENT(poly);
         setXY3(poly, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), radius),
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), radius), SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), radius),
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 9), radius));
@@ -405,9 +405,9 @@ MATCH void BMagic_ThundrBreathThunderSparkDrawRing(void) {
     inner = SELF(PartyMember)->timer * 2;
     blue  = SELF(PartyMember)->unk_09 * (s8)SELF(PartyMember)->unk_5F;
     do {
-        poly = (POLY_G4*)g_GfxPrimCursor;
+        poly = GFX_CURSOR(POLY_G4);
         SetPolyG4(poly);
-        SetSemiTrans(poly, 1);
+        PSX_SET_SEMI_TRANSPARENT(poly);
         setXY4(poly, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), outer), SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), outer),
                SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), outer), SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 9), outer),
                SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), inner), SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), inner),

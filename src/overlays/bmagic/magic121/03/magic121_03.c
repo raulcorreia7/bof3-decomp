@@ -202,11 +202,11 @@ MATCH void BMagic_DrawDragonBreath(void) {
         g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_09 * 15;
         prev_jitter                  = jitter;
         jitter                       = RANDOM_MASK(3);
-        prim                         = (POLY_G4*)g_GfxPrimCursor;
+        prim                         = GFX_CURSOR(POLY_G4);
         g_ScratchPad.cells.halves[0] += prev_jitter;
         g_ScratchPad.cells.halves[1] += jitter;
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         /* Lit lip: the near side swings off both spine points at heading + 0x400. */
         g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->unk_14 + ANGLE_90) & ANGLE_MASK;
         prim->x1                     = g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
@@ -223,9 +223,9 @@ MATCH void BMagic_DrawDragonBreath(void) {
         setRGB3(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3] / 4, g_ScratchPad.cells.halves[3] / 4);
         GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_G4));
         /* Far lip: the same pair of widths swung the other way, heading - 0x400. */
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->unk_14 - ANGLE_90) & ANGLE_MASK;
         prim->x0                     = g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         prim->y0                     = g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
@@ -241,9 +241,9 @@ MATCH void BMagic_DrawDragonBreath(void) {
         setRGB2(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3] / 4, g_ScratchPad.cells.halves[3] / 4);
         GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_G4));
         /* Skirt: a ring four units thicker than the rib, white on its wide face. */
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->unk_14 + ANGLE_90) & ANGLE_MASK;
         g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->param.tick + 4) * 4;
         if (i - 1 < 4) {
@@ -277,9 +277,9 @@ MATCH void BMagic_DrawDragonBreath(void) {
         setRGB3(prim, 1, 1, 1);
         GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_G4));
         /* Far skirt: the wide ring on the far side, heading - 0x400, mirrored across the rib. */
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->unk_14 - ANGLE_90) & ANGLE_MASK;
         g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->param.tick + 4) * 4;
         if (i - 1 < 4) {

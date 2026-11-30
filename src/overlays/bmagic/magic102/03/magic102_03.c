@@ -273,7 +273,7 @@ MATCH void func_801EFEFC(ScenePart* parts, s32 shift_x, s32 shift_y) {
         gte_ldv0(&verts[0]);
         gte_rtps();
         p    = &parts[n];
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         gte_stsxy2(&prim->x0);
         if ((u16)(prim->x0 + 0x63) < 0x207U && (u16)(prim->y0 + 0x95) < 0x1C1U) {
             SetPolyFT4(prim);
@@ -331,7 +331,7 @@ MATCH void Effect_DrawShadedQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
             mode = getTPage(TPAGE_DEPTH_8BIT, rec[4].color.tpage, 320, 256);
             /* Written out: GFX_AddDitheredDrawMode moves the g_AreaDrawMode load. */
             GFX_ADD_DITHERED_DRAW_MODE(g_AreaDrawMode, mode);
-            prim = (POLY_G4*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(POLY_G4);
             SetPolyG4(prim);
             for (i = 0; i < 4; i++, rec++, n++) {
                 verts[i].vx = shift_x + parts[n].vertex.x * 2;
@@ -387,7 +387,7 @@ MATCH void BMagic_QuakeMapCellDrawSpinQuads(ScenePart* part_list, s32 x, s32 y) 
                   (rot.vz + (((part_list[part_word_offset].raw) & 0x3FF) * 4)) & ANGLE_MASK);
         RotTransMatrix(&pos, matrix, &flag);
         Camera_SetModelMatrix(&part_rotation, &matrix);
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         part_words = ((u32*)part_list) + part_word_offset;
@@ -459,7 +459,7 @@ MATCH void Area_SceneDrawGroundSprite(u8* record, s32 origin_x, s32 origin_y) {
         }
         i++;
     }
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     n    = (u32)(record[9] + 5) >> 2;
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);

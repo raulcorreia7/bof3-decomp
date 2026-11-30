@@ -821,7 +821,7 @@ MATCH void Shop_SellChooseCount(void) {
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        (*(s8*)&D_80148652)--;
+        (LOB(D_80148652))--;
     }
 }
 
@@ -911,14 +911,14 @@ MATCH void Shop_SellOnlyOpen(void) {
     g_UIPanelTasks[0].state = 2;
     *p                      = 1;
     p += 0x24;
-    D_80148334           = 0x14;
+    D_80148334        = 0x14;
     /* FAKE: retail reads D_80148336 as s16. */
-    (*(s16*)&D_80148336) = -0x14;
-    D_80148340           = 0;
-    D_80148355           = 7;
-    D_80148356           = 1;
-    D_80148357           = 2;
-    *p                   = 1;
+    (LOH(D_80148336)) = -0x14;
+    D_80148340        = 0;
+    D_80148355        = 7;
+    D_80148356        = 1;
+    D_80148357        = 2;
+    *p                = 1;
     p += 0x2D0;
     D_80148358 = 0x68;
     D_8014835A = -0x14;
@@ -1042,14 +1042,14 @@ MATCH void func_801D3710(void) {
     panel[3] = 2;
     panel[0] = 1;
     panel += 0x24;
-    D_80148334           = 0x14;
+    D_80148334        = 0x14;
     /* FAKE: retail reads D_80148336 as s16. */
-    (*(s16*)&D_80148336) = -0x14;
-    D_80148340           = 0;
-    panel[1]             = 7;
-    panel[2]             = 1;
-    panel[3]             = 2;
-    panel[0]             = 1;
+    (LOH(D_80148336)) = -0x14;
+    D_80148340        = 0;
+    panel[1]          = 7;
+    panel[2]          = 1;
+    panel[3]          = 2;
+    panel[0]          = 1;
     panel += 0x24;
     D_80148358     = 0xC6;
     D_8014835A     = -0x14;

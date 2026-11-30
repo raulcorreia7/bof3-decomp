@@ -45,7 +45,7 @@ MATCH void func_801F2E64(s32 phase, s32 semi_trans) {
     s32       origin;
     s32       height;
 
-    rect            = (s16*)g_GfxPrimCursor;
+    rect            = GFX_CURSOR(s16);
     rect[0]         = 0xD0;
     rect[1]         = 0x40;
     next            = rect + 4;
@@ -58,7 +58,7 @@ MATCH void func_801F2E64(s32 phase, s32 semi_trans) {
     origin = (u16)phase << 15;
     height = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed - origin, SELF(Actor)->pos.y.fixed));
 
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
 
     corner[0] = SELF(Actor)->pos.x.fixed - origin;
@@ -90,7 +90,7 @@ MATCH void func_801F2E64(s32 phase, s32 semi_trans) {
     SetShadeTex(prim, 0);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(POLY_FT4));
 
-    rect            = (s16*)g_GfxPrimCursor;
+    rect            = GFX_CURSOR(s16);
     next            = rect + 4;
     g_GfxPrimCursor = (u8*)next;
     rect[0]         = 0;

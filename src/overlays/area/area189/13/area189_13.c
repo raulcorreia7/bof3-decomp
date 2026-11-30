@@ -242,7 +242,7 @@ MATCH void Area_DesertMapSkyFollow(void) {
     *out                      = 0x3200;
     vertex->vx                = (s16)(((((g_AreaScrollTargetX - 1) & 0xFFFFFF) + 1) >> 9) - 0x4000);
     g_ScratchPadVectors[0].vy = (s16)(((((g_AreaScrollTargetY - 1) & 0xFFFFFF) + 1) >> 9) - 0x4000);
-    g_ScratchPadVectors[0].vz = (s16)(-g_Game.members[0].pos.z.part.integer / 2);
+    g_ScratchPadVectors[0].vz = (s16)(-COORD_INT(g_Game.members[0].pos.z) / 2);
     RotTransPers(vertex, (long*)screen, &depth, &flag);
 
     SELF(Actor)->screen_x = 0xA0;
@@ -262,9 +262,9 @@ MATCH void Area_DesertMapSkyFollow(void) {
     if (g_AreaSceneMode == 2) {
         tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
         GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT, tpage);
-        tile = (TILE*)g_GfxPrimCursor;
+        tile = GFX_CURSOR(TILE);
         SetTile(tile);
-        SetSemiTrans(tile, 1);
+        PSX_SET_SEMI_TRANSPARENT(tile);
         setXY0(tile, 0, 0);
         setWH(tile, SCREEN_WIDTH, SCREEN_HEIGHT);
         setRGB0(tile, 0xFF, 0, 0);
@@ -327,7 +327,7 @@ MATCH void Area_DesertMapSkyDraw(void) {
 
     tile = GFX_CURSOR(TILE);
     SetTile(tile);
-    SetSemiTrans(tile, 1);
+    PSX_SET_SEMI_TRANSPARENT(tile);
     setXY0(tile, 0, 0x32);
     tile->w = 0x140;
     tile->h = 0x28;
@@ -360,7 +360,7 @@ MATCH void Area_DesertMapSkyDraw(void) {
             prim = GFX_CURSOR(POLY_FT4);
             SetPolyFT4(prim);
             SetShadeTex(prim, 0);
-            SetSemiTrans(prim, 1);
+            PSX_SET_SEMI_TRANSPARENT(prim);
             setXYWH(prim, (((g_AreaCameraAngle.vz * 5) >> 4) & 0xFF) + (i - 1) * 0x100, 0, 0x100, 0x5A);
             setRGB0(prim, g_ScratchPadVectors[j].vx, g_ScratchPadVectors[j].vy, g_ScratchPadVectors[j].vz);
             prim->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 448, 256);
@@ -382,7 +382,7 @@ MATCH void Area_DesertMapSkyDraw(void) {
         for (i = 0; i < 4; i++) {
             quad = &first[i];
             SetPolyG4(quad);
-            SetSemiTrans(quad, 1);
+            PSX_SET_SEMI_TRANSPARENT(quad);
             setXY4(quad, D_801F6240[i], 0x5A, D_801F6240[i + 1], 0x5A, D_801F6240[i], D_801F624C[i], D_801F6240[i + 1], D_801F624C[i + 1]);
             setRGB0(quad, g_ScratchPadVectors[j].vx, g_ScratchPadVectors[j].vy, g_ScratchPadVectors[j].vz);
             setRGB1(quad, g_ScratchPadVectors[j].vx, g_ScratchPadVectors[j].vy, g_ScratchPadVectors[j].vz);
@@ -419,10 +419,10 @@ MATCH void Area_DesertMapSkyDrawGlow(s32 shade, s32 x) {
     POLY_FT4* prim;
     s32       i;
 
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     setXYWH(prim, x, 0x48, 0x4E, 0x1E);
     setRGB0(prim, shade, shade, shade);
     prim->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_SUB, 448, 256);
@@ -431,10 +431,10 @@ MATCH void Area_DesertMapSkyDrawGlow(s32 shade, s32 x) {
     func_801F497C(sizeof(POLY_FT4));
 
     for (i = 0; i < 2; i++) {
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXYWH(prim, x, 0x48, 0x4E, 0x1E);
         setRGB0(prim, g_ScratchPadVectors[i].vx * shade / 0x80, g_ScratchPadVectors[i].vy * shade / 0x80, g_ScratchPadVectors[i].vz * shade / 0x80);
         prim->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 448, 256);
@@ -459,11 +459,11 @@ MATCH void Area_DesertMapSkyDrawStars(s32 scale) {
     s32     step;
     s32     i;
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), 0);
     func_801F497C(sizeof(TILE_1));
-    tile = (TILE_1*)g_GfxPrimCursor;
+    tile = GFX_CURSOR(TILE_1);
     SetTile1(tile);
-    SetSemiTrans(tile, 1);
+    PSX_SET_SEMI_TRANSPARENT(tile);
     tile->x0 = (((g_AreaCameraAngle.vz + ANGLE_45) & 0xFFFu) * 5) >> 4;
     tile->y0 = 0x2D;
     tile->r0 = ((scale << 8) - scale) / 128;
@@ -473,12 +473,12 @@ MATCH void Area_DesertMapSkyDrawStars(s32 scale) {
     Area_DesertMapSkyDrawTwinkle(tile);
 
     cell_y   = g_AreaTargetCellY;
-    tile     = (TILE_1*)g_GfxPrimCursor;
+    tile     = GFX_CURSOR(TILE_1);
     y        = cell_y / 85 - 1;
     tile->y0 = y;
     if ((u16)y < 0x5A) {
         SetTile1(tile);
-        SetSemiTrans(tile, 1);
+        PSX_SET_SEMI_TRANSPARENT(tile);
         tile->x0 = (((g_AreaCameraAngle.vz + ANGLE_90) & 0xFFFu) * 5) >> 4;
         tile->r0 = ((scale << 8) - scale) / 128;
         tile->g0 = (RANDOM_MASK(0x7F)) * scale / 128;
@@ -490,7 +490,7 @@ MATCH void Area_DesertMapSkyDrawStars(s32 scale) {
     dy = 0x1400;
     dy -= g_AreaTargetCellY;
     dy   = abs(dy);
-    tile = (TILE_1*)g_GfxPrimCursor;
+    tile = GFX_CURSOR(TILE_1);
     y    = dy * dy / 98304;
     if ((g_AreaTargetCellX >> 8) >= 0xF) {
         y = (g_AreaTargetCellX - 0xF00) / 25 + (s16)(y + 8);
@@ -500,7 +500,7 @@ MATCH void Area_DesertMapSkyDrawStars(s32 scale) {
     tile->y0 = y;
     if ((u16)y < 0x5A) {
         SetTile1(tile);
-        SetSemiTrans(tile, 1);
+        PSX_SET_SEMI_TRANSPARENT(tile);
         tile->x0 = (((g_AreaCameraAngle.vz - ANGLE_45) * 5) >> 4) + (g_AreaTargetCellY - 0x1480) / 17;
         tile->r0 = ((rand() + 0x80) & 0xFF) * scale / 128;
         tile->g0 = ((rand() + 0x80) & 0xFF) * scale / 128;
@@ -522,11 +522,11 @@ MATCH void Area_DesertMapSkyDrawStars(s32 scale) {
     CLAMP_MIN(cy, 0xF00);
     cy = cy > 0x1800 ? 0x1800 : cy;
     for (i = 0, step = 0, tile_y = dx; i < 3; i++) {
-        tile     = (TILE_1*)g_GfxPrimCursor;
+        tile     = GFX_CURSOR(TILE_1);
         tile->y0 = tile_y;
         if ((s16)tile_y < 0x5A) {
             SetTile1(tile);
-            SetSemiTrans(tile, 1);
+            PSX_SET_SEMI_TRANSPARENT(tile);
             angle    = g_AreaCameraAngle.vz + ratan2(cy - 0x1380, x - 0x1480) + 0x633;
             tile->x0 = ((angle & ANGLE_MASK) * 5 >> 4) - step;
             tile->r0 = (RANDOM_MASK(0x7F)) * scale / 128;
@@ -568,9 +568,9 @@ MATCH s16 func_801F4A04(s32 x, s32 y) {
     Coord y_pos;
 
     x_pos.fixed = x + COORD_HALF;
-    cell_x      = x_pos.part.integer;
+    cell_x      = COORD_INT(x_pos);
     y_pos.fixed = y + COORD_HALF;
-    cell_y      = y_pos.part.integer;
+    cell_y      = COORD_INT(y_pos);
     block       = D_801F6138[(cell_y & 0xF0) | ((cell_x & 0xF0) >> 4)];
     row         = cell_y & 0xF;
     col         = cell_x & 0xF;
@@ -582,10 +582,10 @@ MATCH s16 func_801F4A04(s32 x, s32 y) {
     c2 = (s8)(packed >> 16);
     c3 = (s8)(packed >> 24);
 
-    if (x_pos.part.fraction + y_pos.part.fraction <= COORD_ONE) {
-        height = c0 + (c1 - c0) * x_pos.part.fraction / COORD_ONE + (c2 - c0) * y_pos.part.fraction / COORD_ONE;
+    if (COORD_FRAC(x_pos) + COORD_FRAC(y_pos) <= COORD_ONE) {
+        height = c0 + (c1 - c0) * COORD_FRAC(x_pos) / COORD_ONE + (c2 - c0) * COORD_FRAC(y_pos) / COORD_ONE;
     } else {
-        height = c3 - (c3 - c2) * (COORD_ONE - x_pos.part.fraction) / COORD_ONE - (c3 - c1) * (COORD_ONE - y_pos.part.fraction) / COORD_ONE;
+        height = c3 - (c3 - c2) * (COORD_ONE - COORD_FRAC(x_pos)) / COORD_ONE - (c3 - c1) * (COORD_ONE - COORD_FRAC(y_pos)) / COORD_ONE;
     }
     return height << 5;
 }
@@ -596,9 +596,9 @@ MATCH void Area_DesertMapSkyDrawTwinkle(TILE_1* source) {
     s32     i;
 
     for (i = 0; i < 8; i += 2) {
-        tile = (TILE_1*)g_GfxPrimCursor;
+        tile = GFX_CURSOR(TILE_1);
         SetTile1(tile);
-        SetSemiTrans(tile, 1);
+        PSX_SET_SEMI_TRANSPARENT(tile);
         setXY0(tile, source->x0 + D_801F6284[i], source->y0 + D_801F6285[i]);
         setRGB0(tile, source->r0 >> 2, source->g0 >> 2, source->b0 >> 2);
         func_801F497C(sizeof(TILE_1));
@@ -901,42 +901,42 @@ MATCH void Area_DesertMapStepArrive(void) {
         }
     }
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-        if (SYS_TestFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 4) == 0 && (u32)((SELF(Actor)->pos.x.part.integer >> 8) - 0x16) < 2 && (SELF(Actor)->pos.y.part.integer >> 8) < 0x11) {
+        if (SYS_TestFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 4) == 0 && (u32)((COORD_INT(SELF(Actor)->pos.x) >> 8) - 0x16) < 2 && (COORD_INT(SELF(Actor)->pos.y) >> 8) < 0x11) {
             func_801F8850();
         } else if (func_801A79A4(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) == 0) {
-            if ((SELF(Actor)->pos.x.part.integer >> 8) < 10) {
-                SELF(Actor)->pos.x.part.integer += 0x100;
+            if ((COORD_INT(SELF(Actor)->pos.x) >> 8) < 10) {
+                COORD_INT(SELF(Actor)->pos.x) += 0x100;
             }
-            if ((SELF(Actor)->pos.y.part.integer >> 8) < 14) {
-                SELF(Actor)->pos.y.part.integer += 0x100;
+            if ((COORD_INT(SELF(Actor)->pos.y) >> 8) < 14) {
+                COORD_INT(SELF(Actor)->pos.y) += 0x100;
             }
-            if ((SELF(Actor)->pos.x.part.integer >> 8) >= 31) {
-                SELF(Actor)->pos.x.part.integer -= 0x100;
+            if ((COORD_INT(SELF(Actor)->pos.x) >> 8) >= 31) {
+                COORD_INT(SELF(Actor)->pos.x) -= 0x100;
             }
-            if ((SELF(Actor)->pos.y.part.integer >> 8) >= 25) {
-                SELF(Actor)->pos.y.part.integer -= 0x100;
+            if ((COORD_INT(SELF(Actor)->pos.y) >> 8) >= 25) {
+                COORD_INT(SELF(Actor)->pos.y) -= 0x100;
             }
             g_AreaScrollTargetCoordX.fixed = SELF(Actor)->pos.x.fixed;
             g_AreaCameraRefreshCount       = 2;
             g_AreaScrollTargetCoordY.fixed = SELF(Actor)->pos.y.fixed;
             if ((g_Game.flags & 0x20) == 0 && (u16)g_EncounterSteps >= D_80145FB8) {
                 g_EncounterSteps = 0;
-                if ((SELF(Actor)->pos.x.part.integer >> 8) == 0x0B && (SELF(Actor)->pos.y.part.integer >> 8) == 0x0F) {
+                if ((COORD_INT(SELF(Actor)->pos.x) >> 8) == 0x0B && (COORD_INT(SELF(Actor)->pos.y) >> 8) == 0x0F) {
                     SYS_SetFlag(g_SceneEventFlags, 0x75);
                 }
-                if ((SELF(Actor)->pos.x.part.integer >> 8) == 0x15 && (SELF(Actor)->pos.y.part.integer >> 8) == 0x11) {
+                if ((COORD_INT(SELF(Actor)->pos.x) >> 8) == 0x15 && (COORD_INT(SELF(Actor)->pos.y) >> 8) == 0x11) {
                     SYS_SetFlag(g_SceneEventFlags, 0x76);
                 }
-                if ((SELF(Actor)->pos.x.part.integer >> 8) == 0x0C && (SELF(Actor)->pos.y.part.integer >> 8) == 0x14) {
+                if ((COORD_INT(SELF(Actor)->pos.x) >> 8) == 0x0C && (COORD_INT(SELF(Actor)->pos.y) >> 8) == 0x14) {
                     SYS_SetFlag(g_SceneEventFlags, 0x8B);
                 }
-                if ((SELF(Actor)->pos.x.part.integer >> 8) == 0x10 && (SELF(Actor)->pos.y.part.integer >> 8) == 0x11) {
+                if ((COORD_INT(SELF(Actor)->pos.x) >> 8) == 0x10 && (COORD_INT(SELF(Actor)->pos.y) >> 8) == 0x11) {
                     SYS_SetFlag(g_SceneEventFlags, 0x8C);
                 }
-                if ((SELF(Actor)->pos.x.part.integer >> 8) == 0x1D && (SELF(Actor)->pos.y.part.integer >> 8) == 0x17) {
+                if ((COORD_INT(SELF(Actor)->pos.x) >> 8) == 0x1D && (COORD_INT(SELF(Actor)->pos.y) >> 8) == 0x17) {
                     SYS_SetFlag(g_SceneEventFlags, 0x8D);
                 }
-                if ((SELF(Actor)->pos.x.part.integer >> 8) == 0x14 && (SELF(Actor)->pos.y.part.integer >> 8) == 0x14) {
+                if ((COORD_INT(SELF(Actor)->pos.x) >> 8) == 0x14 && (COORD_INT(SELF(Actor)->pos.y) >> 8) == 0x14) {
                     SYS_SetFlag(g_SceneEventFlags, 0x8E);
                 }
                 g_GameEntryAreaId              = AREA_ID_DESERT_BATTLEFIELD;

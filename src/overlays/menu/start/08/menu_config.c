@@ -70,7 +70,7 @@ MATCH void Menu_ConfigChooseHeader(void) {
     if (pressed & (PADLright | PADLleft)) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
         /* Retail reads this byte signed for the toggle test. */
-        if (*(s8*)&D_80148655 == 0) {
+        if (LOB(D_80148655) == 0) {
             D_80148655 = 1;
         } else {
             D_80148655 = 0;

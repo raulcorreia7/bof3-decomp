@@ -103,9 +103,9 @@ MATCH void BMagic_TempestFlashDraw(void) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
-    prim = (POLY_G4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     if (g_BattleEffectBattler->facing & 1) {
         setXYWH(prim, 0, 0, 319, 239);
     } else {
@@ -198,10 +198,10 @@ MATCH void BMagic_TempestGustDraw(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
     g_ScratchPad.cells.words[0] = 0x4A;
-    prim                        = (POLY_FT4*)g_GfxPrimCursor;
+    prim                        = GFX_CURSOR(POLY_FT4);
     g_ScratchPad.cells.words[2] = SELF(PartyMember)->timer * 8;
     SetPolyFT4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     g_ScratchPad.cells.words[1] = SELF(PartyMember)->unk_14 + 0xF78;
     setXY0(prim, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]),
            SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]));

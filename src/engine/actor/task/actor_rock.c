@@ -556,11 +556,11 @@ MATCH s32 Actor_RockIsCellBlocked(s32 raw_x, s32 raw_y, s32 stale_a2, s32 stale_
     }
     stale_a3 &= HALF_MASK;
     stale_a3 |= (u16)y << 16;
-    org.part.fraction = 0;
-    org.part.integer  = x;
-    dist              = Area_HeightSample(org.fixed, stale_a3 & 0xFFFF0000);
-    tile              = Area_CellGetCode(ix, iy);
-    counter           = COORD_INT(SELF(Actor)->pos.z);
+    COORD_FRAC(org) = 0;
+    COORD_INT(org)  = x;
+    dist            = Area_HeightSample(org.fixed, stale_a3 & 0xFFFF0000);
+    tile            = Area_CellGetCode(ix, iy);
+    counter         = COORD_INT(SELF(Actor)->pos.z);
     if (counter - dist < 257 && (tile & 0xF0) == 0xF0) {
         return 1;
     }

@@ -248,7 +248,7 @@ MATCH void BMagic_TyphoonSpiralDraw(void) {
     s32      tpage;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_10 + FIXED_MUL(rsin(0), SELF(PartyMember)->unk_14);
     g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_10;
@@ -273,9 +273,9 @@ MATCH void BMagic_TyphoonSpiralDraw(void) {
         g_ScratchPadVectors[3].vx    = FIXED_MUL(rsin(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[1]);
         g_ScratchPadVectors[3].vy    = FIXED_MUL(rcos(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[1]);
         g_ScratchPadVectors[3].vz    = 0;
-        prim                         = (POLY_G4*)g_GfxPrimCursor;
+        prim                         = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         if (i < 8) {
             g_ScratchPad.cells.halves[4] = SELF(PartyMember)->timer * i;
             g_ScratchPad.cells.halves[5] = SELF(PartyMember)->timer;

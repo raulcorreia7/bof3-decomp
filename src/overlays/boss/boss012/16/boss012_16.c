@@ -128,7 +128,7 @@ MATCH static void func_800C1C08(s32 mode) {
 
     GFX_ADD_DRAW_MODE(GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_HALF, 0x340, 0x100));
 
-    sprt = (SPRT*)g_GfxPrimCursor;
+    sprt = GFX_CURSOR(SPRT);
     setRGB0(sprt, 0x80, 0x80, 0x80);
     task     = SELF(PartyMember);
     sprt->x0 = task->unk_18 - 0x28;
@@ -149,7 +149,7 @@ MATCH void func_800C1CD8(s32 shade) {
 
     GFX_ADD_DRAW_MODE(GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_HALF, 0x340, 0x100));
 
-    poly        = (POLY_FT4*)g_GfxPrimCursor;
+    poly        = GFX_CURSOR(POLY_FT4);
     poly->tpage = GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_HALF, 0x340, 0x100);
     setRGB0(poly, 0x80, 0x80, 0x80);
     task = SELF(PartyMember);

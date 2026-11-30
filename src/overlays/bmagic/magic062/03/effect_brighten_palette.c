@@ -112,12 +112,12 @@ MATCH void func_801EF678(void) {
     g_ScratchPadVectors[2].vy    = FIXED_MUL(rcos(0), 128U);
     for (i = 1; i <= 16; i++) {
         GFX_STEP_TRIANGLE_FAN(i << 8, 128U);
-        prim                      = (POLY_G3*)g_GfxPrimCursor;
+        prim                      = GFX_CURSOR(POLY_G3);
         g_ScratchPadVectors[2].vz = 0;
         g_ScratchPadVectors[1].vz = 0;
         g_ScratchPadVectors[0].vz = 0;
         SetPolyG3(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         setRGB1(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
@@ -150,13 +150,13 @@ MATCH void func_801EF934(void) {
         g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(i << 8), 128U);
         g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(i << 8), 256U);
         g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(i << 8), 256U);
-        prim                      = (POLY_G4*)g_GfxPrimCursor;
+        prim                      = GFX_CURSOR(POLY_G4);
         g_ScratchPadVectors[3].vz = 0;
         g_ScratchPadVectors[2].vz = 0;
         g_ScratchPadVectors[1].vz = 0;
         g_ScratchPadVectors[0].vz = 0;
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
@@ -195,7 +195,7 @@ MATCH void func_801EFD80(void) {
     vel          = task->unk_14 + task->unk_20;
     task->timer  = timer;
     task->unk_14 = vel;
-    task->pos.z.part.integer += vel;
+    COORD_INT(task->pos.z) += vel;
     if ((timer & BYTE_MASK) == 0) {
         reset         = SELF(PartyMember);
         reset->unk_14 = -0x10;
@@ -221,7 +221,7 @@ MATCH void func_801EFE74(void) {
     vel          = task->unk_14 + task->unk_20;
     task->timer  = timer;
     task->unk_14 = vel;
-    task->pos.z.part.integer += vel;
+    COORD_INT(task->pos.z) += vel;
     if ((timer & BYTE_MASK) == 0) {
         SELF(PartyMember)->timer = 28 - SELF(PartyMember)->param.tick;
         SELF(PartyMember)->header.step += 1;

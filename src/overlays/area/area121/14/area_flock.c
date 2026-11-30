@@ -29,9 +29,6 @@ MATCH void func_801F4624(void) {
 
 #include "overlays/area/shared/world_cloud.h"
 
-#define WORLD_CLOUD_BRIGHT_PART_WORD ((0xBB28u << 16) | 0xA100u)
-#define WORLD_CLOUD_DIM_PART_WORD    ((0xBB50u << 16) | 0x9100u)
-
 MATCH void func_801F477C(void) {
     POLY_FT4* prim;
     SVECTOR*  quad;
@@ -60,12 +57,12 @@ MATCH void func_801F477C(void) {
         COORD_INT(SELF(Actor)->pos.y) = -8;
     }
 
-    if (abs(g_AreaCamera.scroll_x.part.integer - COORD_INT(SELF(Actor)->pos.x)) >= WORLDMAP_CLOUD_DRAW_RANGE &&
-        abs(g_AreaCamera.scroll_y.part.integer - COORD_INT(SELF(Actor)->pos.y)) >= WORLDMAP_CLOUD_DRAW_RANGE) {
+    if (abs(COORD_INT(g_AreaCamera.scroll_x) - COORD_INT(SELF(Actor)->pos.x)) >= WORLDMAP_CLOUD_DRAW_RANGE &&
+        abs(COORD_INT(g_AreaCamera.scroll_y) - COORD_INT(SELF(Actor)->pos.y)) >= WORLDMAP_CLOUD_DRAW_RANGE) {
         return;
     }
 
-    prim   = (POLY_FT4*)g_GfxPrimCursor;
+    prim   = GFX_CURSOR(POLY_FT4);
     x_high = (SELF(Actor)->pos.x.fixed >> 9) - (AREA_CELL_ORIGIN - AREA_CELL_HALF);
     y_high = (SELF(Actor)->pos.y.fixed >> 9) - (AREA_CELL_ORIGIN - AREA_CELL_HALF);
     SetPolyFT4(prim);
@@ -84,7 +81,7 @@ MATCH void func_801F477C(void) {
     Area_ApplyTileToQuad(width | WORLD_CLOUD_BRIGHT_PART_WORD, prim, 1);
     GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(POLY_FT4));
 
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
     size = base_size + abs(0xF - (g_FrameCount & 0x1F));

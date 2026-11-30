@@ -138,9 +138,9 @@ MATCH void BMagic_BurstDrawRays(u8 start, u16 radius) {
     tpage                        = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
     for (i = start; i < start + 32; i += 16) {
-        line = (LINE_G2*)g_GfxPrimCursor;
+        line = GFX_CURSOR(LINE_G2);
         SetLineG2(line);
-        SetSemiTrans(line, 1);
+        PSX_SET_SEMI_TRANSPARENT(line);
         g_ScratchPad.cells.halves[4] = (i & 0x1F) << 7;
         setXY2(line, g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[0] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), radius),
                g_ScratchPad.cells.halves[1] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), radius));
@@ -148,18 +148,18 @@ MATCH void BMagic_BurstDrawRays(u8 start, u16 radius) {
         setRGB1(line, 1, 1, 1);
         GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(LINE_G2));
         g_ScratchPad.cells.halves[2] = radius / 3 * 2;
-        line                         = (LINE_G2*)g_GfxPrimCursor;
+        line                         = GFX_CURSOR(LINE_G2);
         SetLineG2(line);
-        SetSemiTrans(line, 1);
+        PSX_SET_SEMI_TRANSPARENT(line);
         g_ScratchPad.cells.halves[4] = (i & 0x1F) << 7;
         setXY2(line, g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1] - 1, g_ScratchPad.cells.halves[0] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[2]),
                g_ScratchPad.cells.halves[1] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[2]) - 1);
         setRGB0(line, 0x80, 0x80, 0x80);
         setRGB1(line, 1, 1, 1);
         GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(LINE_G2));
-        line = (LINE_G2*)g_GfxPrimCursor;
+        line = GFX_CURSOR(LINE_G2);
         SetLineG2(line);
-        SetSemiTrans(line, 1);
+        PSX_SET_SEMI_TRANSPARENT(line);
         g_ScratchPad.cells.halves[4] = (i & 0x1F) << 7;
         setXY2(line, g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1] + 1, g_ScratchPad.cells.halves[0] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[2]),
                g_ScratchPad.cells.halves[1] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[2]) + 1);
@@ -182,9 +182,9 @@ MATCH void BMagic_BurstDrawSpokes(u8 start, u16 radius) {
     tpage                        = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
     for (i = start; i < start + 128; i += 32) {
-        line = (LINE_G2*)g_GfxPrimCursor;
+        line = GFX_CURSOR(LINE_G2);
         SetLineG2(line);
-        SetSemiTrans(line, 1);
+        PSX_SET_SEMI_TRANSPARENT(line);
         g_ScratchPad.cells.halves[4] = (i & 0x7F) << 5;
         setXY2(line, g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[0] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), radius),
                g_ScratchPad.cells.halves[1] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), radius));

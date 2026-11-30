@@ -270,7 +270,7 @@ MATCH void BMagic_TemptationDrawFlash(void) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, SELF(PartyMember)->param.tick, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE((u8)SELF(PartyMember)->unk_29, tpage);
-    prim = (POLY_F4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_F4);
     SetPolyF4(prim);
     SetSemiTrans(prim, SELF(PartyMember)->param.tick);
     shade  = &D_1F80000C;

@@ -129,11 +129,11 @@ MATCH void func_801EF2F4(s32 radius) {
     radius += g_FrameCount & 1;
     for (i = 0; i < 16; i++) {
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(DR_MODE));
-        prim = (POLY_G3*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY3(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 8), radius),
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 8), radius), SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 8), radius),
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 8), radius));
@@ -153,11 +153,11 @@ MATCH void func_801EF500(s32 outer, s32 inner) {
     inner += g_FrameCount & 1;
     for (i = 0; i < 16; i++) {
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(DR_MODE));
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY4(prim, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 8), outer), SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 8), outer),
                SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 8), outer), SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 8), outer),
                SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 8), inner), SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 8), inner),

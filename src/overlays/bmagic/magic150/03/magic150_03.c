@@ -97,9 +97,9 @@ MATCH void func_801EF040(void) {
 
     angle = 0;
     for (i = 0; i < 16; i++) {
-        prim = (POLY_F4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_F4);
         SetPolyF4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         pos[0] = D_801EFA9C.origin.vx;
         pos[1] = D_801EFA9C.origin.vy + ((D_801EFA9C.radius * rcos(angle)) >> 4);
         pos[2] = D_801EFA9C.origin.vz + ((D_801EFA9C.radius * rsin(angle)) << 4);
@@ -171,7 +171,7 @@ MATCH void BMagic_EyeBeamDrawSpiralSegment(Magic150SpanPair* pair) {
 
     line = GFX_CURSOR(LINE_F2);
     SetLineF2(line);
-    SetSemiTrans(line, 1);
+    PSX_SET_SEMI_TRANSPARENT(line);
     setXY2(line, pair->previous.screen[1].vx, pair->previous.screen[1].vy, pair->current.screen[1].vx, pair->current.screen[1].vy);
     setRGB0(line, 32, 32, 0);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F2));

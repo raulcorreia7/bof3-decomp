@@ -234,12 +234,12 @@ MATCH void BMagic_ChargeLeadReturn(void) {
 
     SELF(PartyMember)->pos.x.fixed += FIXED_MUL(rsin(SELF(PartyMember)->unk_0C), 0x2000);
     SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->unk_0C), 0x2000);
-    work                     = SELF(PartyMember);
-    dz                       = work->unk_14 + work->unk_20;
-    timer                    = work->unk_09 - 1;
-    work->unk_09             = timer;
-    work->unk_14             = dz;
-    work->pos.z.part.integer = (u16)work->pos.z.part.integer + dz;
+    work                   = SELF(PartyMember);
+    dz                     = work->unk_14 + work->unk_20;
+    timer                  = work->unk_09 - 1;
+    work->unk_09           = timer;
+    work->unk_14           = dz;
+    COORD_INT(work->pos.z) = (u16)COORD_INT(work->pos.z) + dz;
     if (timer == 0) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -263,8 +263,8 @@ MATCH void BMagic_ChargeLeadStretch(void) {
     timer = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->scale.x -= 0x2000;
     SELF(PartyMember)->scale.y += 0x3000;
-    SELF(PartyMember)->pos.z.part.integer = (u16)SELF(PartyMember)->pos.z.part.integer + 0x20;
-    SELF(PartyMember)->unk_09             = timer;
+    COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT(SELF(PartyMember)->pos.z) + 0x20;
+    SELF(PartyMember)->unk_09           = timer;
     if (timer == 0) {
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
@@ -361,9 +361,9 @@ MATCH void BMagic_ChargeTrailReturn(void) {
     SELF(PartyMember)->pos.x.fixed += FIXED_MUL(rsin(SELF(PartyMember)->unk_0C), 0x2000);
     SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->unk_0C), 0x2000);
     SELF(PartyMember)->unk_14 += SELF(PartyMember)->unk_20;
-    SELF(PartyMember)->pos.z.part.integer = (u16)SELF(PartyMember)->pos.z.part.integer + SELF(PartyMember)->unk_14;
-    timer                                 = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09             = timer;
+    COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT(SELF(PartyMember)->pos.z) + SELF(PartyMember)->unk_14;
+    timer                               = SELF(PartyMember)->unk_09 - 1;
+    SELF(PartyMember)->unk_09           = timer;
     if (timer == 0) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -428,18 +428,18 @@ MATCH void func_801F0570(void) {
 
     selected = &g_Battle.selected_actor;
     func_800AF4A0((BattleRange*)*selected, 0x1800, 0);
-    work                     = SELF(PartyMember);
-    timer                    = work->unk_09 - 1;
-    dz                       = work->unk_14 + work->unk_20;
-    work->unk_14             = dz;
-    work->pos.z.part.integer = (u16)work->pos.z.part.integer + dz;
-    work->scale.x            = work->scale.x - 0x800;
-    work->scale.y            = work->scale.y + 0x1000;
-    work->unk_09             = timer;
+    work                   = SELF(PartyMember);
+    timer                  = work->unk_09 - 1;
+    dz                     = work->unk_14 + work->unk_20;
+    work->unk_14           = dz;
+    COORD_INT(work->pos.z) = (u16)COORD_INT(work->pos.z) + dz;
+    work->scale.x          = work->scale.x - 0x800;
+    work->scale.y          = work->scale.y + 0x1000;
+    work->unk_09           = timer;
     if (timer == 0) {
-        SELF(PartyMember)->pos.x.fixed        = (*selected)->pos.x.fixed;
-        SELF(PartyMember)->pos.y.fixed        = (*selected)->pos.y.fixed;
-        SELF(PartyMember)->pos.z.part.integer = (u16)(*selected)->pos.z.part.integer + 0xC00;
+        SELF(PartyMember)->pos.x.fixed      = (*selected)->pos.x.fixed;
+        SELF(PartyMember)->pos.y.fixed      = (*selected)->pos.y.fixed;
+        COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT((*selected)->pos.z) + 0xC00;
         func_800AF4A0((BattleRange*)g_BattleEffectBattler, 0x20000, 0);
         SELF(PartyMember)->header.step += 1;
     }
@@ -479,10 +479,10 @@ MATCH void func_801F0770(void) {
     u8           countdown;
 
     func_800AF4A0((BattleRange*)g_Battle.selected_actor, 0x2000, 0);
-    work                     = SELF(PartyMember);
-    countdown                = work->unk_09 + 1;
-    work->unk_09             = countdown;
-    work->pos.z.part.integer = (u16)work->pos.z.part.integer - 0xC0;
+    work                   = SELF(PartyMember);
+    countdown              = work->unk_09 + 1;
+    work->unk_09           = countdown;
+    COORD_INT(work->pos.z) = (u16)COORD_INT(work->pos.z) - 0xC0;
     if (countdown == 0x14) {
         member          = SELF(PartyMember);
         member->unk_48  = 0;
@@ -523,9 +523,9 @@ MATCH void func_801F0864(void) {
     }
     Script_AnimStepOnce();
     func_800AF4A0(g_BattleActiveActor, 0x2000, 0);
-    speed                                 = SELF(PartyMember)->unk_14 + SELF(PartyMember)->unk_20;
-    SELF(PartyMember)->unk_14             = speed;
-    SELF(PartyMember)->pos.z.part.integer = (u16)SELF(PartyMember)->pos.z.part.integer + speed;
+    speed                               = SELF(PartyMember)->unk_14 + SELF(PartyMember)->unk_20;
+    SELF(PartyMember)->unk_14           = speed;
+    COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT(SELF(PartyMember)->pos.z) + speed;
     if ((SELF(PartyMember)->unk_14 < 0) && (SELF(PartyMember)->pos.z.fixed < g_Battle.selected_actor->pos.z.fixed)) {
         if (SELF(PartyMember)->param.tick != 0) {
             g_BattleEffectBattler->param.tick--;
@@ -593,7 +593,7 @@ MATCH void BMagic_FlyingKickImageRise(void) {
     dz   = work->unk_14 + work->unk_20;
     work->unk_09 -= 1;
     work->unk_14             = dz;
-    work->pos.z.part.integer = (u16)work->pos.z.part.integer + dz;
+    COORD_INT(work->pos.z)   = (u16)COORD_INT(work->pos.z) + dz;
     timer                    = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer = timer;
     if (timer == 0) {
@@ -631,9 +631,9 @@ MATCH void BMagic_FlyingKickImageFall(void) {
 
     Script_AnimStepOnce();
     func_800AF4A0(g_BattleActiveActor, 0x2000, 0);
-    speed                                 = SELF(PartyMember)->unk_14 + SELF(PartyMember)->unk_20;
-    SELF(PartyMember)->unk_14             = speed;
-    SELF(PartyMember)->pos.z.part.integer = (u16)SELF(PartyMember)->pos.z.part.integer + speed;
+    speed                               = SELF(PartyMember)->unk_14 + SELF(PartyMember)->unk_20;
+    SELF(PartyMember)->unk_14           = speed;
+    COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT(SELF(PartyMember)->pos.z) + speed;
     if (SELF(PartyMember)->unk_14 < 0) {
         timer = SELF(PartyMember)->unk_09;
         if (timer < 20) {

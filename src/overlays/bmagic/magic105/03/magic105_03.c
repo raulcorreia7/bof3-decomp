@@ -182,9 +182,9 @@ MATCH void BMagic_KyrieDrawOrb(void) {
         x     = (g_ScratchPadVectors[0].vx << 9) + SELF(PartyMember)->pos.x.fixed;
         y     = (g_ScratchPadVectors[0].vy << 9) + SELF(PartyMember)->pos.y.fixed;
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
         Area_CellAddPrim(x, y, 2, sizeof(DR_MODE));
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         setRGB0(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[4]);
@@ -295,7 +295,7 @@ MATCH void func_801EFCF0(void) {
     for (; count != 0; count--) {
         tpage = getTPage(SELF(PartyMember)->unk_28 != 0, SELF(PartyMember)->unk_5C, 832, 256);
         GFX_ADD_LAYER_DRAW_MODE((u8)SELF(PartyMember)->unk_29, tpage);
-        prim = (SPRT*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(SPRT);
         SetSprt(prim);
         setWH(prim, D_801F0080[cell[0] & 0xF][0], D_801F0080[cell[0] & 0xF][1]);
         setUV0(prim, cell[3], SELF(PartyMember)->unk_26 + cell[4]);

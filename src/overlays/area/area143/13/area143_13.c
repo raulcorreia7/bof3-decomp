@@ -66,7 +66,7 @@ MATCH void Area_SparkDraw(SpriteSpark* spark) {
     TILE*   tile;
 
     if (spark->blink != 0) {
-        tile1 = (TILE_1*)g_GfxPrimCursor;
+        tile1 = GFX_CURSOR(TILE_1);
         SetTile1(tile1);
         Camera_ProjectPoint(&spark->pos.vx, (DVECTOR*)&tile1->x0);
         tile1->b0 = 0;
@@ -79,7 +79,7 @@ MATCH void Area_SparkDraw(SpriteSpark* spark) {
             Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 0, sizeof(TILE_1));
         }
 
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 0x3C0, 0), 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 0x3C0, 0), 0);
         {
             Coord cell_x = {spark->pos.vx};
             Coord cell_y = {spark->pos.vy};
@@ -87,9 +87,9 @@ MATCH void Area_SparkDraw(SpriteSpark* spark) {
             Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 0, sizeof(DR_MODE));
         }
 
-        tile = (TILE*)g_GfxPrimCursor;
+        tile = GFX_CURSOR(TILE);
         SetTile(tile);
-        SetSemiTrans(tile, 1);
+        PSX_SET_SEMI_TRANSPARENT(tile);
         Camera_ProjectPoint(&spark->pos.vx, (DVECTOR*)&tile->x0);
         setWH(tile, 3, 3);
         tile->b0 = 8;
@@ -312,7 +312,7 @@ MATCH void func_801F3584(s32 height, s32 y, s32 flag) {
     g_ScratchPad.unk_38    = -0x3C0;
 
     for (i = 0; i < 0x20; i++) {
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
 

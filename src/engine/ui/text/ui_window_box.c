@@ -16,7 +16,7 @@ MATCH void UI_WindowDrawPanelBox(s16 x, s16 y, u8 w, u8 h) {
     RECT*     rect;
 
     GFX_AddDrawMode(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
-    tile = (TILE*)g_GfxPrimCursor;
+    tile = GFX_CURSOR(TILE);
     SetTile(tile);
     width  = w;
     tile_w = (s16)width + 1;
@@ -25,36 +25,36 @@ MATCH void UI_WindowDrawPanelBox(s16 x, s16 y, u8 w, u8 h) {
     tile_h = (s16)height + 1;
     setWH(tile, tile_w, tile_h);
     setRGB0(tile, 0, 0, 0);
-    SetSemiTrans(tile, 1);
+    PSX_SET_SEMI_TRANSPARENT(tile);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 
-    rect = (RECT*)g_GfxPrimCursor;
+    rect = GFX_CURSOR(RECT);
     g_GfxPrimCursor += 8;
     rect->y = 240;
     rect->x = 0;
     rect->w = rect->h = 16;
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y), rect);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y), rect);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
 
-    poly = (POLY_GT4*)g_GfxPrimCursor;
+    poly = GFX_CURSOR(POLY_GT4);
     SetPolyGT4(poly);
     poly->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y);
     poly->clut  = GetClut(((s8)CHARACTER_BLOCK->window_style << 5) | 0x10, STAGE_PALETTE_Y + 1);
     GFX_SET_RGB_ALL(poly, 255, 255, 255);
     setXY4(poly, x, y, x + tile_w, y, x, y + tile_h, x + tile_w, y + tile_h);
     setUV4(poly, 0, 0, w, 0, 0, h, w, h);
-    SetSemiTrans(poly, 1);
+    PSX_SET_SEMI_TRANSPARENT(poly);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_GT4));
 
-    rect = (RECT*)g_GfxPrimCursor;
+    rect = GFX_CURSOR(RECT);
     g_GfxPrimCursor += 8;
     rect->y = 0;
     rect->x = 0;
     rect->w = rect->h = 256;
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 0), rect);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 0), rect);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
 
-    line = (LINE_F4*)g_GfxPrimCursor;
+    line = GFX_CURSOR(LINE_F4);
     SetLineF4(line);
     setRGB0(line, 200, 200, 200);
     right  = x + width;
@@ -77,7 +77,7 @@ MATCH void UI_WindowDrawBoxOutline(s32 x, s32 y, u8 width, u8 height) {
     s32      x1;
     s32      y1;
 
-    line = (LINE_F4*)g_GfxPrimCursor;
+    line = GFX_CURSOR(LINE_F4);
     SetLineF4(line);
     x0 = x - 1;
     y0 = y - 1;

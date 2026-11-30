@@ -153,7 +153,7 @@ MATCH void func_801F31DC(s32 depth, s32 height) {
     y_base = -0x2DC0;
     z_base = -0x3F8;
     for (i = 1; i < 3; i++) {
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         for (j = 0; j < 4; j++) {
@@ -189,9 +189,9 @@ MATCH void func_801F33D4(s32 size) {
         shade  = 0xC8 - (size * 5 - layer * 16);
         shade  = (shade >= 0x100) ? 0xFF : shade;
         shade  = (shade < 0) ? 0 : shade;
-        prim   = (LINE_F2*)g_GfxPrimCursor;
+        prim   = GFX_CURSOR(LINE_F2);
         SetLineF2(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setRGB0(prim, shade / 2, shade / 2, shade);
         g_ScratchPadVectors[0].vx = -0x37C0;
         g_ScratchPadVectors[0].vy = ((radius << 12) >> 10) - 0x2CC0;
@@ -204,9 +204,9 @@ MATCH void func_801F33D4(s32 size) {
         D_1F800034_S16 = -0x3640;
         D_1F800036_S16 = -0x2CC0;
         for (i = 0; i < 16; i++) {
-            prim = (LINE_F2*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(LINE_F2);
             SetLineF2(prim);
-            SetSemiTrans(prim, 1);
+            PSX_SET_SEMI_TRANSPARENT(prim);
             setRGB0(prim, rim, rim, rim);
             g_ScratchPadVectors[0].vx = (u16)D_1F800034_S16 + ((rsin(i * 64) * radius) >> 10);
             g_ScratchPadVectors[0].vy = (u16)D_1F800036_S16 + ((rcos(i * 64) * radius) >> 10);
@@ -217,9 +217,9 @@ MATCH void func_801F33D4(s32 size) {
             GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(LINE_F2));
         }
 
-        prim = (LINE_F2*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(LINE_F2);
         SetLineF2(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setRGB0(prim, shade / 2, shade / 2, shade);
         g_ScratchPadVectors[0].vx = ((radius << 12) >> 10) - 0x3640;
         D_1F800016                = -0x2DC0;
@@ -232,9 +232,9 @@ MATCH void func_801F33D4(s32 size) {
         D_1F800034_S16 = -0x3640;
         D_1F800036_S16 = -0x2DC0;
         for (i = 16; i < 32; i++) {
-            prim = (LINE_F2*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(LINE_F2);
             SetLineF2(prim);
-            SetSemiTrans(prim, 1);
+            PSX_SET_SEMI_TRANSPARENT(prim);
             setRGB0(prim, fade, fade, fade);
             g_ScratchPadVectors[0].vx = (u16)D_1F800034_S16 + ((rsin(i * 64) * radius) >> 10);
             g_ScratchPadVectors[0].vy = (u16)D_1F800036_S16 + ((rcos(i * 64) * radius) >> 10);

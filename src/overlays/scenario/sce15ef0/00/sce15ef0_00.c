@@ -134,7 +134,7 @@ MATCH void Scene_Scenario15FanDrawPanels(s32 value) {
     i                  = 0;
     do {
         tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y);
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
         {
             Coord cell_x = {front[0]};
             Coord cell_y = {front[1]};
@@ -144,11 +144,11 @@ MATCH void Scene_Scenario15FanDrawPanels(s32 value) {
         i++;
         /* FAKE: the copy in its own block fixes the cursor pointer's allocation; retail keeps the load and the draw setup apart. */
         do {
-            new_var = (POLY_F4*)g_GfxPrimCursor;
+            new_var = GFX_CURSOR(POLY_F4);
             prim    = new_var;
         } while (0);
         SetPolyF4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         Camera_ProjectPoint(front, (DVECTOR*)&prim->x0);
         Camera_ProjectPoint(back, (DVECTOR*)&prim->x1);
         front[0] += TO_COORD(1);
@@ -175,7 +175,7 @@ MATCH void Scene_Scenario15FanDrawBeam(s32* first, s32* second, s16 width) {
 
     GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
     Camera_SetMatrix(&camera);
-    line = (LINE_F2*)g_GfxPrimCursor;
+    line = GFX_CURSOR(LINE_F2);
     SetLineF2(line);
     SetSemiTrans(line, 0);
     Camera_ProjectPoint(first, (DVECTOR*)&line->x0);
@@ -218,9 +218,9 @@ MATCH void Scene_Scenario15FanDrawBeamEnd(s32 x, s32 y, s16 radius, u16 angle) {
 /* func_801D1690 */
 MATCH void Scene_Scenario15FanDrawBeamSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
     POLY_G4* poly;
-    poly = (POLY_G4*)g_GfxPrimCursor;
+    poly = GFX_CURSOR(POLY_G4);
     SetPolyG4(poly);
-    SetSemiTrans(poly, 1);
+    PSX_SET_SEMI_TRANSPARENT(poly);
     setXY4(poly, x1, y1, x2, y2, x1 + FIXED_MUL(radius1, rcos(angle1)), y1 + FIXED_MUL(radius1, rsin(angle1)), x2 + FIXED_MUL(radius2, rcos(angle2 + ANGLE_180)),
            y2 + FIXED_MUL(radius2, rsin(angle2 + ANGLE_180)));
     setRGB0(poly, 64, 0, 0);
@@ -278,9 +278,9 @@ MATCH void Scene_Scenario15FanDrawTrail(s32* from, s32* to, u8 level) {
     tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, tpage);
 
-    prim = (POLY_G4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     Camera_ProjectPoint(from, &projected);
     setXY2(prim, projected.vx + 1, projected.vy + 2, projected.vx, projected.vy);
     Camera_ProjectPoint(to, &projected);
@@ -294,9 +294,9 @@ MATCH void Scene_Scenario15FanDrawTrail(s32* from, s32* to, u8 level) {
     setRGB3(prim, level, level, 0);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_G4));
 
-    prim = (POLY_G4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     Camera_ProjectPoint(from, &projected);
     setXY2(prim, projected.vx, projected.vy, projected.vx + 1, projected.vy + 2);
     Camera_ProjectPoint(to, &projected);
@@ -322,9 +322,9 @@ MATCH void Scene_Scenario15FanDrawTrail(s32* from, s32* to, u8 level) {
             break;
         }
         Camera_ProjectPoint(&current.x, &projected);
-        segment = (TILE_1*)g_GfxPrimCursor;
+        segment = GFX_CURSOR(TILE_1);
         SetTile1(segment);
-        SetSemiTrans(segment, 1);
+        PSX_SET_SEMI_TRANSPARENT(segment);
         setXY0(segment, projected.vx, projected.vy - 1);
         setRGB0(segment, 0, level, 0);
         GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(TILE_1));

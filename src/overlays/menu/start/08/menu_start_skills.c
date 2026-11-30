@@ -1,10 +1,6 @@
 /* The skill screen of the start menu: the order list, the pack and the sort by cost. */
 #include "start_08.h"
 
-/* The unit reads these globals at both widths, so each function declares the one it needs. */
-#define EXTERN_PARTY_CURSOR_S8 extern s8 D_80148656
-#define EXTERN_PARTY_CURSOR_U8 extern u8 D_80148656
-
 MATCH void func_801D72B0(void) {
     u8* timer;
     u8  count;

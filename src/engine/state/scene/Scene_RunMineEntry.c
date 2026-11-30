@@ -24,7 +24,7 @@ MATCH void Scene_RunMineEntry(void) {
             }
             break;
         case 3:
-            if (--(*(u16*)&D_801448EE) == 0) {
+            if (--(LOHU(D_801448EE)) == 0) {
                 switch (g_SceneEventState.selection) {
                     case 0:
                     case 4:

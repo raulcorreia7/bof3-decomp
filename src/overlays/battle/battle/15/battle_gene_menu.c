@@ -304,7 +304,7 @@ MATCH void Battle_GeneLeftListPick(void) {
             cursor_words[1] = 3;
         }
     }
-    if (*(s16*)&g_BattleTargetCursorCol + D_801485CA != cursor_total) {
+    if (LOH(g_BattleTargetCursorCol) + D_801485CA != cursor_total) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
 }
@@ -661,7 +661,7 @@ MATCH void Battle_GeneRightListPick(void) {
     s32  input;
     u8*  cue_counter;
 
-    if (*(s16*)&g_UIPanelTasks[19].pos.vx != 0x5B) {
+    if (LOH(g_UIPanelTasks[19].pos.vx) != 0x5B) {
         return;
     }
 
@@ -725,7 +725,7 @@ MATCH void Battle_GeneRightListPick(void) {
             cursor->page = CURSOR_PAGE_MAX;
         }
     }
-    if (*(s16*)&D_801485EC + D_801485EE != cursor_sum) {
+    if (LOH(D_801485EC) + D_801485EE != cursor_sum) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
 }
@@ -741,7 +741,7 @@ MATCH bool func_800A5D00(void) {
 
     /* battle_15.h types the pair as volatile u16; the signed non-volatile view is
      * required (a volatile 16-bit load is not emitted as lh). */
-    entry_index = *(s16*)&g_UIPanelTasks[19].u.battle.cursor + *(s16*)&g_UIPanelTasks[19].u.battle.row_base;
+    entry_index = LOH(g_UIPanelTasks[19].u.battle.cursor) + LOH(g_UIPanelTasks[19].u.battle.row_base);
     if (D_80145518[entry_index].gate_03 == GAME_NONE) {
         return 0;
     }
@@ -797,7 +797,7 @@ MATCH void Battle_GeneRightListApply(void) {
     g_Battle.gene_count = 0;
     i                   = 0;
     do {
-        entry_index = *(s16*)&g_UIPanelTasks[19].u.battle.cursor + FIELD(s16, (&g_UIPanelTasks[19].u.battle.cursor), 0x2u);
+        entry_index = LOH(g_UIPanelTasks[19].u.battle.cursor) + FIELD(s16, (&g_UIPanelTasks[19].u.battle.cursor), 0x2u);
         entry       = (u8*)&D_80145518[entry_index];
         value       = entry[i & BYTE_MASK];
         if (value != GAME_NONE) {
@@ -888,7 +888,7 @@ MATCH void func_800A60DC(void) {
         return;
     }
     if (pad & g_InputMasks[BATTLE_INPUT_CONFIRM]) {
-        if ((&D_8014551B)[(*(s16*)&D_801485EC + D_801485EE) * 4] == GAME_NONE) {
+        if ((&D_8014551B)[(LOH(D_801485EC) + D_801485EE) * 4] == GAME_NONE) {
             state = 4;
         } else {
             D_801463B4 = 0;
@@ -941,7 +941,7 @@ MATCH void func_800A60DC(void) {
         }
     }
 
-    if (*(s16*)&D_801485EC + D_801485EE != cursor_total) {
+    if (LOH(D_801485EC) + D_801485EE != cursor_total) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
 }
@@ -990,11 +990,11 @@ MATCH void func_800A632C(void) {
 MATCH void func_800A6488(void) {
     u8* counter = (u8*)&g_Battle.ui_mode;
 
-    D_80145518[*(s16*)&D_801485EC + D_801485EE].slot_00 = g_BattleTargetRows[g_BattleTargetCursorCol + D_801485CA].slot_00;
-    D_80145518[*(s16*)&D_801485EC + D_801485EE].slot_01 = g_BattleTargetRows[g_BattleTargetCursorCol + D_801485CA].slot_01;
-    D_80145518[*(s16*)&D_801485EC + D_801485EE].slot_02 = g_BattleTargetRows[g_BattleTargetCursorCol + D_801485CA].slot_02;
-    D_80145518[*(s16*)&D_801485EC + D_801485EE].gate_03 = g_BattleTargetRows[g_BattleTargetCursorCol + D_801485CA].gate_03;
-    *counter                                            = *counter + 1;
+    D_80145518[LOH(D_801485EC) + D_801485EE].slot_00 = g_BattleTargetRows[g_BattleTargetCursorCol + D_801485CA].slot_00;
+    D_80145518[LOH(D_801485EC) + D_801485EE].slot_01 = g_BattleTargetRows[g_BattleTargetCursorCol + D_801485CA].slot_01;
+    D_80145518[LOH(D_801485EC) + D_801485EE].slot_02 = g_BattleTargetRows[g_BattleTargetCursorCol + D_801485CA].slot_02;
+    D_80145518[LOH(D_801485EC) + D_801485EE].gate_03 = g_BattleTargetRows[g_BattleTargetCursorCol + D_801485CA].gate_03;
+    *counter                                         = *counter + 1;
 }
 
 MATCH void func_800A65BC(void) {
@@ -1079,7 +1079,7 @@ MATCH void func_800A65BC(void) {
         }
     }
 
-    if (*(s16*)&g_BattleTargetCursorCol + D_801485CA != cursor_total) {
+    if (LOH(g_BattleTargetCursorCol) + D_801485CA != cursor_total) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
 }

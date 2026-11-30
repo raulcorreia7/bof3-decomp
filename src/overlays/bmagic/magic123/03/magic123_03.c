@@ -172,9 +172,9 @@ MATCH void BMagic_FrostBreathMoteDrawHex(void) {
 
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->timer;
     for (i = 0; i < 6; i++) {
-        prim = (POLY_G3*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[4]);
         phase                        = (D_801EFD6C[i] + SELF(PartyMember)->unk_09) & 0x3F;
         g_ScratchPad.cells.halves[2] = phase << 6;
@@ -203,7 +203,7 @@ MATCH void BMagic_FrostBreathMoteDrawRing(void) {
     for (i = 0; i < 6; i++) {
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         phase                        = (D_801EFD6C[i] + SELF(PartyMember)->unk_09) & 0x3F;
         g_ScratchPad.cells.halves[2] = phase << 6;
         setXY0(prim, g_ScratchPad.cells.halves[3] + FIXED_MUL(rsin(phase << 6), g_ScratchPad.cells.halves[7]),
@@ -248,7 +248,7 @@ draw:
 
     prim = GFX_CURSOR(POLY_G3);
     SetPolyG3(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
 
     k         = i * 2;
     angle     = (k + SELF(PartyMember)->unk_09) & 0xF;

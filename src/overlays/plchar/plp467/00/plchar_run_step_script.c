@@ -4,12 +4,12 @@
 
 #include "overlays/plchar/shared/PlChar_RunStepScript.h"
 
-MATCH void func_801CE610(void) {
+MATCH static void func_801CE610(void) {
     g_Game.current->u.field.mode.value = 0;
 }
 
 /* func_801CE620 */
-MATCH void PlChar_RunPecoRouteMode(void) {
+MATCH static void PlChar_RunPecoRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharPecoRouteModeRoutines, 2, g_Self);
 }
 

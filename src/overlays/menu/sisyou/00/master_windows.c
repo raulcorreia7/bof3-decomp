@@ -123,7 +123,7 @@ MATCH void Menu_DrawExperienceLine(u16 x, u16 y, u8 char_id, u8 level, u32 exp) 
     s32      level_exp;
     s32      next_exp;
 
-    line = (LINE_F2*)g_GfxPrimCursor;
+    line = GFX_CURSOR(LINE_F2);
     SetLineF2(line);
     SetSemiTrans(line, 0);
     x0 = x;
@@ -168,7 +168,7 @@ MATCH void Menu_DrawSelectionBox(s32 x, s32 y, s32 width, s32 height, u8 color, 
         bit <<= 1;
     }
 
-    line3 = (LINE_F3*)g_GfxPrimCursor;
+    line3 = GFX_CURSOR(LINE_F3);
     SetLineF3(line3);
     x_corner = x + 4;
     y_bottom = y + height - 1;
@@ -177,7 +177,7 @@ MATCH void Menu_DrawSelectionBox(s32 x, s32 y, s32 width, s32 height, u8 color, 
     setRGB0(line3, rgb[2], rgb[1], rgb[0]);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F3));
 
-    line4 = (LINE_F4*)g_GfxPrimCursor;
+    line4 = GFX_CURSOR(LINE_F4);
     SetLineF4(line4);
     /* DIAG(1): the original stores the quad corners x0,y0,x3,y3,y1,y2,x2,x1; the scheduler preserves statement order here, so spell that order. */
     setXY0(line4, x_corner, y);
@@ -211,7 +211,7 @@ MATCH void Menu_DrawPortrait(u16 x, u16 y, u8 sprite_id, u8 shade) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 896, 256);
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, tpage);
 
-    sprt = (SPRT*)g_GfxPrimCursor;
+    sprt = GFX_CURSOR(SPRT);
     SetSprt(sprt);
 
     shade_value = shade & BYTE_MASK;

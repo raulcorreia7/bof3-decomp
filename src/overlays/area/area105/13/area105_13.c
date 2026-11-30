@@ -49,21 +49,21 @@ MATCH void func_801F2D9C(s32 phase) {
     s32       y;
     SVECTOR*  corner;
 
-    tw = (RECT*)g_GfxPrimCursor;
+    tw = GFX_CURSOR(RECT);
     g_GfxPrimCursor += sizeof(RECT);
     tw->x = 0x60;
     tw->y = 0x10;
     tw->h = 0x10;
     tw->w = 0x10;
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 704, 256), tw);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 704, 256), tw);
     GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(DR_MODE));
 
     corner = g_ScratchPadVectors;
     for (i = 0; i < 3; i++) {
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         prim->tpage  = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_QUARTER, 704, 256);
         prim->clut   = getClut(96, 483);
         corner[0].vx = corner[2].vx = x = (phase * 4 + ((g_Area105CellRows[i].x - 0x80) << 7)) - 0x40;
@@ -88,13 +88,13 @@ MATCH void func_801F2D9C(s32 phase) {
         GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(POLY_FT4));
     }
 
-    tw = (RECT*)g_GfxPrimCursor;
+    tw = GFX_CURSOR(RECT);
     g_GfxPrimCursor += sizeof(RECT);
     tw->x = 0;
     tw->y = 0;
     tw->h = 0x100;
     tw->w = 0x100;
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 704, 256), tw);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 704, 256), tw);
     GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(DR_MODE));
 }
 

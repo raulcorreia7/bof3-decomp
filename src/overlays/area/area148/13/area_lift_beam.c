@@ -377,7 +377,7 @@ MATCH void Area_LiftDrawBeam(void* first, void* second) {
     u16      radius2;
 
     if (g_AreaDrawFlags != 0 && SYS_TestFlag(g_SceneEventFlags, 0x6A) != 0) {
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
         {
             Coord cell_x = {SELF(Actor)->unk_18};
             Coord cell_y = {SELF(Actor)->unk_1C};
@@ -385,7 +385,7 @@ MATCH void Area_LiftDrawBeam(void* first, void* second) {
             Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 0, sizeof(DR_MODE));
         }
         ((void (*)(void))Camera_SetMatrix)();
-        line = (LINE_F2*)g_GfxPrimCursor;
+        line = GFX_CURSOR(LINE_F2);
         SetLineF2(line);
         SetSemiTrans(line, 0);
         Camera_ProjectPoint(first, (DVECTOR*)&line->x0);
@@ -406,7 +406,7 @@ MATCH void Area_LiftDrawBeam(void* first, void* second) {
         radius2 = scale[0] + (g_FrameCount & 1);
         func_801F4DF0(line->x1, line->y1, radius2, angle + ANGLE_270);
         Area_LiftDrawBeamBand(line->x0, line->y0, radius1, angle + ANGLE_90, line->x1, line->y1, radius2, angle + ANGLE_270);
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
         {
             Coord cell_x = {SELF(Actor)->unk_18};
             Coord cell_y = {SELF(Actor)->unk_1C};
@@ -420,9 +420,9 @@ MATCH void Area_LiftDrawBeam(void* first, void* second) {
 MATCH void Area_LiftDrawBeamBand(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
     POLY_G4* poly;
 
-    poly = (POLY_G4*)g_GfxPrimCursor;
+    poly = GFX_CURSOR(POLY_G4);
     SetPolyG4(poly);
-    SetSemiTrans(poly, 1);
+    PSX_SET_SEMI_TRANSPARENT(poly);
     setXY4(poly, x1, y1, x2, y2, x1 + FIXED_MUL(radius1, rcos(angle1)), y1 + FIXED_MUL(radius1, rsin(angle1)), x2 + FIXED_MUL(radius2, rcos(angle2 + ANGLE_180)),
            y2 + FIXED_MUL(radius2, rsin(angle2 + ANGLE_180)));
     setRGB0(poly, D_801F6138[SELF(Actor)->unk_06][0], D_801F6138[SELF(Actor)->unk_06][1], D_801F6138[SELF(Actor)->unk_06][2]);

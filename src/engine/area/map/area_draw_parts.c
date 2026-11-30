@@ -35,7 +35,7 @@ MATCH void Area_DrawParts(ScenePart* part_list, s32 x, s32 y) {
                   (rot.vz + (((part_list[part_word_offset].raw) & 0x3FF) * 4)) & ANGLE_MASK);
         RotTransMatrix(&pos, matrix, &flag);
         Camera_SetModelMatrix(&part_rotation, &matrix);
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         part_words = ((u32*)part_list) + part_word_offset;
@@ -218,7 +218,7 @@ MATCH void Area_SceneDrawSprite(u8* record, s32 origin_x, s32 origin_y) {
         }
         i++;
     }
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     n    = (u32)(record[9] + 5) >> 2;
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
@@ -269,7 +269,7 @@ MATCH void Area_CellDrawSides(u8* record, s32 cell_x, s32 cell_y) {
     cell_y            = ((cell_y - 128) << 7) - 64;
     v[0].vy = v[2].vy = cell_y;
     while (count > 0) {
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         v[1].vx = v[3].vx = (side & 1) ? cell_x : cell_x + 128;
@@ -631,7 +631,7 @@ MATCH void func_80158830(void* obj) {
         rect.x = entry->bytes.x;
         setRECT(&rect, x_part + (rect.x >> 1), entry->bytes.y + 256, entry->bytes.w, entry->bytes.h + 1);
         control = entry->control;
-        SetDrawMove((DR_MOVE*)g_GfxPrimCursor, &rect, (((entry->control >> 0xD) & 0x780) + SCREEN_WIDTH) + ((control >> 9) & 0x7F), (entry->control & BYTE_MASK) | 0x100);
+        SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, (((entry->control >> 0xD) & 0x780) + SCREEN_WIDTH) + ((control >> 9) & 0x7F), (entry->control & BYTE_MASK) | 0x100);
         GFX_AddPrim(GFX_LAYER_FIELD_SCENE, sizeof(DR_MOVE));
     }
 }

@@ -21,7 +21,8 @@ MATCH static void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(g_BossStepRoutines, 2, g_Self);
 }
 
-MATCH void func_800C18F0(void) {
+/* func_800C18F0 */
+MATCH void Boss_StartDeath(void) {
     Script_Request(0);
     Script_AnimStepOnce();
     Battle_DefeatEnemy();

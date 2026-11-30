@@ -21,7 +21,8 @@ MATCH static void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(g_BossStepRoutines, 2, g_Self);
 }
 
-MATCH static void func_800C18E4(void) {
+/* func_800C18E4 */
+MATCH static void Boss_StartDeath(void) {
     EnemyBattler* work;
 
     Script_Request(1);

@@ -167,11 +167,11 @@ MATCH void func_801F924C(void) {
         g_AreaTileOriginX += 20;
         *scroll += TO_COORD(20);
         *party += TO_COORD(20);
-        height                    = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
-        g_PartyPos.z.part.integer = height;
+        height                  = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
+        COORD_INT(g_PartyPos.z) = height;
         Area_ScrollAdvance(height);
         Area_CellRefreshGrid();
         *focus += TO_COORD(20);
-        g_AreaFocus.z.part.integer = Area_HeightSample(*focus, g_AreaFocus.y.fixed);
+        COORD_INT(g_AreaFocus.z) = Area_HeightSample(*focus, g_AreaFocus.y.fixed);
     }
 }

@@ -120,9 +120,9 @@ MATCH void func_801F7660(s32 x, s32 y, s32 z, u16 angle) {
     next_radial = 0x100;
     segment     = 0;
     do {
-        primitive = (POLY_G4*)g_GfxPrimCursor;
+        primitive = GFX_CURSOR(POLY_G4);
         SetPolyG4(primitive);
-        SetSemiTrans(primitive, 1);
+        PSX_SET_SEMI_TRANSPARENT(primitive);
 
         point[0] = x + (FIXED_MUL(rsin(outer_angle), Scene_RingRadius(rcos(radial))) * 16);
         point[1] = y + (FIXED_MUL(rsin(outer_angle), Scene_RingRadius(rsin(radial))) * 16);

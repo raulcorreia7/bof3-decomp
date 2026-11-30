@@ -110,9 +110,9 @@ MATCH void Area_ZubloDrawSpiral(AreaSpinEffect* effect) {
     screen2 = screen;
     length  = 0;
     for (i = 0; i < 0x20; i++) {
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, screen.vx, screen.vy);
         prim->x1 = screen2.vx;
         prim->y1 = screen2.vy;
@@ -302,7 +302,7 @@ MATCH void Area_ZubloDrawRing(void) {
     }
     Camera_ProjectPoint(pt, &b);
     while (org.vz < SELF(Actor)->unk_1C + TO_COORD(256)) {
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetSemiTrans(prim, 0);
         setXY2(prim, a.vx, a.vy, b.vx, b.vy);
@@ -592,19 +592,19 @@ MATCH void Area_ZubloSceneScrollTexture(void) {
     y = (SELF(Actor)->pos.y.fixed >> 12) & 0x1F;
 
     setRECT(&rect, 368, 416, x, y);
-    SetDrawMove((DR_MOVE*)g_GfxPrimCursor, &rect, 624 - x, 288 - y);
+    SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, 624 - x, 288 - y);
     GFX_AddPrim(GFX_LAYER_FIELD_SCENE, sizeof(DR_MOVE));
 
     setRECT(&rect, x + 368, 416, 16 - x, y);
-    SetDrawMove((DR_MOVE*)g_GfxPrimCursor, &rect, 608, 288 - y);
+    SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, 608, 288 - y);
     GFX_AddPrim(GFX_LAYER_FIELD_SCENE, sizeof(DR_MOVE));
 
     setRECT(&rect, 368, y + 416, x, 32 - y);
-    SetDrawMove((DR_MOVE*)g_GfxPrimCursor, &rect, 624 - rect.w, 256);
+    SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, 624 - rect.w, 256);
     GFX_AddPrim(GFX_LAYER_FIELD_SCENE, sizeof(DR_MOVE));
 
     setRECT(&rect, x + 368, y + 416, 16 - x, 32 - y);
-    SetDrawMove((DR_MOVE*)g_GfxPrimCursor, &rect, 608, 256);
+    SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, 608, 256);
     GFX_AddPrim(GFX_LAYER_FIELD_SCENE, sizeof(DR_MOVE));
 }
 
@@ -638,7 +638,7 @@ MATCH void Area_ZubloSceneDrawPatch(s32 phase) {
         cell_x = i & 3;
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (s8)(cell_y + cell_x - 1), 0xC);
 
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
 
@@ -695,7 +695,7 @@ MATCH void Area_ZubloSceneCopyFrame(s32 frame) {
 
     idx = frame * 2;
     setRECT(&rect, D_801F5A14[idx] + 576, D_801F5A15[idx] + 256, 32, 64);
-    SetDrawMove((DR_MOVE*)g_GfxPrimCursor, &rect, SELF(Actor)->param.unk_0B * 48 + 576, 256);
+    SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, SELF(Actor)->param.unk_0B * 48 + 576, 256);
     GFX_AddPrim(GFX_LAYER_FIELD_SCENE, 24);
 }
 
@@ -786,8 +786,8 @@ MATCH void Area_ColumnDraw(s32 steps, s32 radius) {
     s32       z;
     s32       height;
 
-    x       = (SELF(Actor)->pos.x.part.integer - 0x80) << 7;
-    y       = (SELF(Actor)->pos.y.part.integer - 0x80) << 7;
+    x       = (COORD_INT(SELF(Actor)->pos.x) - 0x80) << 7;
+    y       = (COORD_INT(SELF(Actor)->pos.y) - 0x80) << 7;
     height  = (s16)Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) / 2;
     height  = -height;
     i       = 0;
@@ -797,7 +797,7 @@ MATCH void Area_ColumnDraw(s32 steps, s32 radius) {
     z       = (s16)height - span;
     for (; i < 8; i++) {
         offset = i * steps;
-        prim   = (POLY_FT4*)g_GfxPrimCursor;
+        prim   = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         size                   = span / 4 + 8 + offset * 2;
@@ -838,22 +838,22 @@ MATCH void Area_ColumnDrawRing(s32 radius) {
     long    depth;
     long    flag;
 
-    x = (SELF(Actor)->pos.x.part.integer - 0x80) << 7;
-    y = (SELF(Actor)->pos.y.part.integer - 0x80) << 7;
+    x = (COORD_INT(SELF(Actor)->pos.x) - 0x80) << 7;
+    y = (COORD_INT(SELF(Actor)->pos.y) - 0x80) << 7;
     z = (s16)Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) / 2;
     z = -z;
     setVector(&g_ScratchPadVectors[0], x, y, z);
     RotTransPers(g_ScratchPadVectors, (long*)D_1F800034_U16, &depth, &flag);
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, tpage, 0);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
 
     radius <<= 2;
     for (i = 0; i < 64; i++) {
-        tile = (TILE_1*)g_GfxPrimCursor;
+        tile = GFX_CURSOR(TILE_1);
         SetTile1(tile);
-        SetSemiTrans(tile, 1);
+        PSX_SET_SEMI_TRANSPARENT(tile);
         tile->x0  = D_1F800034_U16[0] + ((rsin(i << 7) * radius) >> 14);
         offset    = ((rcos(i << 7) * radius) >> 15) + 8;
         tile->y0  = D_1F800034_U16[1] + offset;

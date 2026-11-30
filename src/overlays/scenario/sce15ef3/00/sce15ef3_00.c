@@ -299,9 +299,9 @@ MATCH void Scene_Scenario15SparkDraw(SpriteSpark* spark) {
         Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 0, sizeof(DR_MODE));
     }
     Camera_ProjectPoint(&spark->pos.vx, &xy);
-    dot = (TILE_1*)g_GfxPrimCursor;
+    dot = GFX_CURSOR(TILE_1);
     SetTile1(dot);
-    SetSemiTrans(dot, 1);
+    PSX_SET_SEMI_TRANSPARENT(dot);
     setXY0(dot, xy.vx, xy.vy);
     if (spark->blink != 0) {
         setRGB0(dot, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
@@ -314,9 +314,9 @@ MATCH void Scene_Scenario15SparkDraw(SpriteSpark* spark) {
 
         Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 0, sizeof(TILE_1));
     }
-    box = (TILE*)g_GfxPrimCursor;
+    box = GFX_CURSOR(TILE);
     SetTile(box);
-    SetSemiTrans(box, 1);
+    PSX_SET_SEMI_TRANSPARENT(box);
     setXY0(box, xy.vx - 1, xy.vy - 1);
     setWH(box, 3, 3);
     if (spark->blink != 0) {
@@ -401,9 +401,9 @@ MATCH void Scene_Scenario15PillarDraw(WorldPos* pos, s32* step, u8 red, u8 green
 
     i = 0;
     do {
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY2(prim, screen[0].vx, screen[0].vy, screen[1].vx, screen[1].vy);
 
         angle += 128;
@@ -454,9 +454,9 @@ MATCH void Scene_Scenario15BeamDrawRingFan(Vec3S32* pos, s16 radius_a, s16 radiu
     angle = 0;
     i     = 0;
     do {
-        prim = (POLY_G3*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, screen.vx, screen.vy);
         rot.vx   = FIXED_MUL(scale.vx, rcos(angle));
         rot.vy   = FIXED_MUL(scale.vy, rsin(angle));
@@ -496,9 +496,9 @@ MATCH void Scene_Scenario15BeamDrawRing(void) {
 MATCH void Scene_DrawRedFade(u8 red) {
     TILE* prim;
 
-    prim = (TILE*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(TILE);
     SetTile(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     prim->w = SCREEN_WIDTH;
     setXY0(prim, 0, 0);
     prim->h = SCREEN_HEIGHT;

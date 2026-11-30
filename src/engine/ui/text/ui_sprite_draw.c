@@ -14,7 +14,7 @@ MATCH void UI_SpriteDraw(s16 x, s16 y, u8 sprite_id, u8 flags) {
     SPRT*   sprt;
 
     rect = UI_SpriteGetRect(sprite_id, flags & 0x1);
-    sprt = (SPRT*)g_GfxPrimCursor;
+    sprt = GFX_CURSOR(SPRT);
 
     SetSprt(sprt);
     SetSemiTrans(sprt, 0);

@@ -183,11 +183,11 @@ MATCH void BMagic_WhelpBreathDrawStream(void) {
         g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] + FIXED_MUL(rsin(((i + SELF(PartyMember)->unk_09) << 6) & 0xFC0), 352)) & ANGLE_MASK;
         g_ScratchPad.cells.halves[4] += FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), 16);
         g_ScratchPad.cells.halves[5] += FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), 16);
-        prim  = (POLY_GT4*)g_GfxPrimCursor;
+        prim  = GFX_CURSOR(POLY_GT4);
         inner = ((i - 1 - SELF(PartyMember)->unk_09) & 0x3F) << 6;
         outer = ((i - SELF(PartyMember)->unk_09) & 0x3F) << 6;
         SetPolyGT4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] + ANGLE_90) & ANGLE_MASK;
         prev                         = i - 1;
         swing                        = rsin(inner) * 2;
@@ -216,9 +216,9 @@ MATCH void BMagic_WhelpBreathDrawStream(void) {
         setRGB1(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         setRGB3(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_GT4));
-        prim = (POLY_GT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_GT4);
         SetPolyGT4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] - ANGLE_90) & ANGLE_MASK;
         swing                        = rsin(inner) * 2;
         swing                        = FIXED_MUL(swing, prev) + 4;
@@ -444,9 +444,9 @@ MATCH void BMagic_WhelpBreathDrawPuffs(void) {
 
     for (i = 0; i < 6; i++) {
         if (i * 3 < SELF(PartyMember)->unk_09 && g_BMagicWhelpBreathPuffAges[i] < 16) {
-            prim = (POLY_FT4*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(POLY_FT4);
             SetPolyFT4(prim);
-            SetSemiTrans(prim, 1);
+            PSX_SET_SEMI_TRANSPARENT(prim);
             g_ScratchPad.cells.halves[0] = g_BMagicWhelpBreathPuffAges[i] * 4 + 50;
             z                            = g_BMagicWhelpBreathPuffAges[i] * 15;
             g_ScratchPadVectors[0].vx    = FIXED_MUL(rcos(512), g_ScratchPad.cells.halves[0]);

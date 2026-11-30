@@ -199,8 +199,8 @@ MATCH static void func_800C1F28(void) {
     } else {
         func_800C29AC(0, 2);
     }
-    D_801EB66E                           = Area_HeightSample(D_801EB664, D_801EB668);
-    g_Game.members[0].pos.z.part.integer = Area_HeightSample(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed);
+    D_801EB66E                         = Area_HeightSample(D_801EB664, D_801EB668);
+    COORD_INT(g_Game.members[0].pos.z) = Area_HeightSample(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed);
     SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
     ACTOR_SET_MODE(3);
     SELF(PartyMember)->header.step = 0;
@@ -497,8 +497,8 @@ MATCH static void func_800C2AA4(void) {
             func_800C29AC(0, 0);
         }
     }
-    D_801EB66E                           = Area_HeightSample(D_801EB664, D_801EB668);
-    g_Game.members[0].pos.z.part.integer = Area_HeightSample(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed);
+    D_801EB66E                         = Area_HeightSample(D_801EB664, D_801EB668);
+    COORD_INT(g_Game.members[0].pos.z) = Area_HeightSample(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed);
     if (g_Game.members[0].u.turn.action_flags.value & 2) {
         D_801EBF5C = g_Game.members[0].pos.z.fixed;
     }

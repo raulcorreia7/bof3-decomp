@@ -139,7 +139,7 @@ MATCH void func_801F31DC(s32 x, s32 y) {
 MATCH void Area_HeShellsFillQuad(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2, s16 x3, s16 y3, u8 r, u8 g, u8 b, u8 semi_trans) {
     POLY_F4* prim;
 
-    prim = (POLY_F4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_F4);
     SetPolyF4(prim);
     SetSemiTrans(prim, semi_trans);
     setXY4(prim, x0, y0, x1, y1, x2, y2, x3, y3);
@@ -151,7 +151,7 @@ MATCH void Area_HeShellsFillQuad(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2,
 MATCH void Area_HeShellsFillTriangle(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2, u8 r, u8 g, u8 b, u8 semi_trans) {
     POLY_F3* prim;
 
-    prim = (POLY_F3*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_F3);
     SetPolyF3(prim);
     SetSemiTrans(prim, semi_trans);
     setXY2(prim, x0, y0, x1, y1);
@@ -165,7 +165,7 @@ MATCH void Area_HeShellsFillTriangle(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16
 MATCH void Area_HeShellsDrawLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b, u8 semi_trans) {
     LINE_F2* line;
 
-    line = (LINE_F2*)g_GfxPrimCursor;
+    line = GFX_CURSOR(LINE_F2);
     SetLineF2(line);
     SetSemiTrans(line, semi_trans);
     setXY2(line, x0, y0, x1, y1);
@@ -248,16 +248,16 @@ MATCH void Area_HeShellsLiftStart(void) {
     s32    pair;
     s16    screen_y;
     s32    height;
-    work                            = SELF(Actor);
-    entry                           = work->pos.x.part.integer;
-    pair                            = entry * 2;
-    work->direction                 = work->pos.y.part.integer == 0;
-    cell                            = SELF(Actor);
-    cell->pos.x.part.integer        = AREA_PAYLOAD_FIELD(D_801F57BC, u8, 0xF0, pair);
-    cell->pos.y.part.integer        = AREA_PAYLOAD_FIELD(D_801F57BC, u8, 0xF1, pair);
-    height                          = Area_HeightSample(cell->pos.x.fixed, cell->pos.y.fixed);
-    SELF(Actor)->pos.z.part.integer = -height / 2 - AREA_PAYLOAD_FIELD(D_801F57BC, u16, 0xE4, pair);
-    SELF(Actor)->screen_y           = 0;
+    work                          = SELF(Actor);
+    entry                         = COORD_INT(work->pos.x);
+    pair                          = entry * 2;
+    work->direction               = COORD_INT(work->pos.y) == 0;
+    cell                          = SELF(Actor);
+    COORD_INT(cell->pos.x)        = AREA_PAYLOAD_FIELD(D_801F57BC, u8, 0xF0, pair);
+    COORD_INT(cell->pos.y)        = AREA_PAYLOAD_FIELD(D_801F57BC, u8, 0xF1, pair);
+    height                        = Area_HeightSample(cell->pos.x.fixed, cell->pos.y.fixed);
+    COORD_INT(SELF(Actor)->pos.z) = -height / 2 - AREA_PAYLOAD_FIELD(D_801F57BC, u16, 0xE4, pair);
+    SELF(Actor)->screen_y         = 0;
     SELF(Actor)->header.step += 1;
     AREA_ENTRY_CELL_AWAY_STEP(192, 1)
     Area_Update();

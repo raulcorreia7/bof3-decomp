@@ -123,8 +123,8 @@ MATCH s32 func_801B95E0(void) {
     if (COORD_FRAC(SELF(Actor)->pos.x) != 0 && COORD_FRAC(SELF(Actor)->pos.y) != 0) {
         return 1;
     }
-    x     = SELF(Actor)->pos.x.part.integer + (s8)D_80181B00[WDIR][0];
-    y_arg = y = SELF(Actor)->pos.y.part.integer + (s8)D_80181B00[WDIR][1];
+    x     = COORD_INT(SELF(Actor)->pos.x) + (s8)D_80181B00[WDIR][0];
+    y_arg = y = COORD_INT(SELF(Actor)->pos.y) + (s8)D_80181B00[WDIR][1];
     Area_WalkProbeCells(x, y_arg);
 
     if (!(WDIR & AREA_LOAD_FLAG_WORLD_MAP)) {
@@ -174,7 +174,7 @@ MATCH s32 func_801B95E0(void) {
                             return 1;
                         }
                         if (!(WDIR & AREA_LOAD_FLAG_WORLD_MAP)) {
-                            height = Area_HeightReadStep(x << 0x10, (((s16)SELF(Actor)->pos.y.part.integer + y) << 0x10) >> 1, 1);
+                            height = Area_HeightReadStep(x << 0x10, (((s16)COORD_INT(SELF(Actor)->pos.y) + y) << 0x10) >> 1, 1);
                             if (PAD_FLAG != 0 && height >= 0x41) {
                                 Actor_SnapFacing(2, 4, 3);
                                 return 1;
@@ -275,7 +275,7 @@ MATCH s32 func_801B95E0(void) {
         if ((PAD_A & 0xF0) == 0xA0) {
             return func_801BB7B0(8) & BYTE_MASK;
         }
-        height = Area_HeightReadStep(((((s16)SELF(Actor)->pos.x.part.integer * 2) + 1) << 0x10) >> 1, y_arg << 0x10, 1);
+        height = Area_HeightReadStep(((((s16)COORD_INT(SELF(Actor)->pos.x) * 2) + 1) << 0x10) >> 1, y_arg << 0x10, 1);
         if (PAD_FLAG != 0 && height >= 0x41) {
             WDIR = 7;
             return 1;
@@ -317,7 +317,7 @@ diag_south:
     if ((PAD_A & 0xF0) == 0xA0) {
         return func_801BB7B0(8) & BYTE_MASK;
     }
-    height = Area_HeightReadStep(x << 0x10, ((((s16)SELF(Actor)->pos.y.part.integer * 2) + 1) << 0x10) >> 1, 1);
+    height = Area_HeightReadStep(x << 0x10, ((((s16)COORD_INT(SELF(Actor)->pos.y) * 2) + 1) << 0x10) >> 1, 1);
     if (PAD_FLAG != 0 && height >= 0x41) {
         WDIR = 1;
         return 1;

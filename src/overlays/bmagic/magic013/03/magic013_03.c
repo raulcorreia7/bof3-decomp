@@ -329,9 +329,9 @@ MATCH void BMagic_SnapSparkDraw(void) {
     long     depth;
     long     flag;
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), NULL);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
-    prim = (POLY_F3*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_F3);
     SetPolyF3(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
     setVector(&g_ScratchPadVectors[0], (u32)rsin(0) >> 8, (u32)rcos(0) >> 8, 0);

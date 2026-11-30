@@ -76,7 +76,7 @@ MATCH void Area_BeamBarrierDrawLine(s32* first, s32* second) {
 
     GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
     Camera_SetMatrix(&camera);
-    line = (LINE_F2*)g_GfxPrimCursor;
+    line = GFX_CURSOR(LINE_F2);
     SetLineF2(line);
     SetSemiTrans(line, 0);
     Camera_ProjectPoint(first, (DVECTOR*)&line->x0);
@@ -110,9 +110,9 @@ MATCH void Area_BeamBarrierDrawEnd(s32 x, s32 y, s16 radius, u16 angle) {
 MATCH void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
     POLY_G4* prim;
 
-    prim = (POLY_G4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     setXY4(prim, x1, y1, x2, y2, x1 + FIXED_MUL(radius1, rcos(angle1)), y1 + FIXED_MUL(radius1, rsin(angle1)), x2 + FIXED_MUL(radius2, rcos(angle2 + ANGLE_180)),
            y2 + FIXED_MUL(radius2, rsin(angle2 + ANGLE_180)));
     setRGB0(prim, D_801F52C4[3 * SELF(Actor)->unk_06], D_801F52C5[3 * SELF(Actor)->unk_06], D_801F52C6[3 * SELF(Actor)->unk_06]);
@@ -276,7 +276,7 @@ MATCH void Area_LightColumnCopyFrame(s32 column) {
     RECT rect;
 
     setRECT(&rect, (column * 8) + 0x1C8, 352, 8, 0x78);
-    SetDrawMove((DR_MOVE*)g_GfxPrimCursor, &rect, D_801F5358[COORD_INT(SELF(Actor)->pos.x)] + 0x1C0, 0x160);
+    SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, D_801F5358[COORD_INT(SELF(Actor)->pos.x)] + 0x1C0, 0x160);
     GFX_AddPrim(GFX_LAYER_FIELD_SCENE, 0x18);
 }
 

@@ -5,7 +5,8 @@
 #include "engine/sound/sound.h"
 
 /* Advances the scene through its messages and actor effects. */
-MATCH void func_801FC2D0(void) {
+/* func_801FC2D0 */
+MATCH void Scene_Mode6Run(void) {
     SpawnedActor* func_801FD610(u8 mode);
     u8            slot;
 
@@ -383,7 +384,7 @@ MATCH void func_801FD000(void) {
         if (g_ScratchPad.cells.halves[0] != GAME_NONE) {
             idx = i;
             Actor_SpawnFromRecord(&D_801FDE8C[idx * 17]);
-            SELF(Actor)->pos.z.part.integer = 0xA00;
+            COORD_INT(SELF(Actor)->pos.z) = 0xA00;
             if (D_801FDF7C[idx] != 0) {
                 g_CurrentActor->timer_75 = D_801FDF7C[idx];
                 SELF(Actor)->unk_03      = SELF(Actor)->header.mode;
@@ -472,7 +473,8 @@ MATCH void func_801FD0DC(void) {
     }
 }
 
-MATCH void func_801FD35C(void) {
+/* func_801FD35C */
+MATCH void Scene_Mode8Run(void) {
     u8* timer;
 
     timer = &g_ScenarioState.step;
@@ -504,7 +506,8 @@ MATCH void func_801FD4C4(Actor* actor) {
     SCENE_START_ACTOR(actor, 9, 0x1D);
 }
 
-MATCH void func_801FD524(void) {
+/* func_801FD524 */
+MATCH void Scene_Mode7BeginAtStepByFlag34(void) {
     Game_SetScriptActive();
     g_ScriptVars[0] = 0;
     g_ScriptVars[1] = 0;
@@ -518,7 +521,8 @@ MATCH void func_801FD524(void) {
     g_ScenarioState.state_04 = 7;
 }
 
-MATCH void func_801FD5A0(void) {
+/* func_801FD5A0 */
+MATCH void Scene_Mode7BeginAtStepByFlag35(void) {
     Game_SetScriptActive();
     g_ScriptVars[0] = 0;
     g_ScriptVars[1] = 0;

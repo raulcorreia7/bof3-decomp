@@ -185,7 +185,7 @@ MATCH void Battle_DrawResultWindow(s16 x, s16 y, s16 width, s16 height) {
     s32   b;
 
     GFX_ADD_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
-    tile = (TILE*)g_GfxPrimCursor;
+    tile = GFX_CURSOR(TILE);
     SetTile(tile);
     setXY0(tile, x, y + 2);
     setWH(tile, width, height);

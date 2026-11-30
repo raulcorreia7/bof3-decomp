@@ -17,19 +17,19 @@ MATCH void Area_MyriaWorkersCueLiftStart(void) {
     s32    z;
 
     work            = SELF(Actor);
-    entry           = work->pos.x.part.integer;
+    entry           = COORD_INT(work->pos.x);
     pair            = entry * 2;
-    work->direction = work->pos.y.part.integer == 0;
+    work->direction = COORD_INT(work->pos.y) == 0;
 
-    cell                      = SELF(Actor);
-    cell->pos.x.part.integer  = AREA167_ENTRY_TABLE(u8, 0x18, pair);
-    cell->pos.y.part.integer  = AREA167_ENTRY_TABLE(u8, 0x19, pair);
-    z                         = -Area_HeightSample(cell->pos.x.fixed, cell->pos.y.fixed) / 2 - AREA167_ENTRY_TABLE(u16, 0x00, pair);
-    quad                      = entry * 4;
-    actor                     = SELF(Actor);
-    actor->pos.z.part.integer = z;
-    actor->gravity            = AREA167_ENTRY_TABLE(s32, 0x08, quad);
-    actor->screen_y           = 0;
+    cell                    = SELF(Actor);
+    COORD_INT(cell->pos.x)  = AREA167_ENTRY_TABLE(u8, 0x18, pair);
+    COORD_INT(cell->pos.y)  = AREA167_ENTRY_TABLE(u8, 0x19, pair);
+    z                       = -Area_HeightSample(cell->pos.x.fixed, cell->pos.y.fixed) / 2 - AREA167_ENTRY_TABLE(u16, 0x00, pair);
+    quad                    = entry * 4;
+    actor                   = SELF(Actor);
+    COORD_INT(actor->pos.z) = z;
+    actor->gravity          = AREA167_ENTRY_TABLE(s32, 0x08, quad);
+    actor->screen_y         = 0;
 
     actor->header.step += 1;
     Area_Update();
@@ -150,7 +150,7 @@ MATCH void func_801F39BC(void) {
     top    = y - size;
     left   = x - size;
     do {
-        prim = (POLY_FT4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         row++;
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);

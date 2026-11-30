@@ -4,9 +4,9 @@
 MATCH void UI_CursorDraw(u16 x, u16 y, s32 unused) {
     SPRT* sprite;
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y), (RECT*)0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y), (RECT*)0);
     GFX_AddPrim(GFX_LAYER_TOP, sizeof(DR_MODE));
-    sprite = (SPRT*)g_GfxPrimCursor;
+    sprite = GFX_CURSOR(SPRT);
     SetSprt(sprite);
     setXY0(sprite, x - 22, y + 2);
     setUV0(sprite, 204, 156);

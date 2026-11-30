@@ -90,7 +90,7 @@ MATCH void BMagic_NueStompChildLeap(void) {
 /* func_801EF1CC */
 MATCH void BMagic_NueStompChildRise(void) {
     SELF(PartyMember)->unk_14 += SELF(PartyMember)->unk_20;
-    SELF(PartyMember)->pos.z.part.integer += SELF(PartyMember)->unk_14;
+    COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->unk_14;
     if (SELF(PartyMember)->unk_14 == 0) {
         SELF(PartyMember)->pos.x.fixed = g_Battle.selected_actor->pos.x.fixed;
         SELF(PartyMember)->pos.y.fixed = g_Battle.selected_actor->pos.y.fixed;
@@ -311,7 +311,7 @@ MATCH void BMagic_NueStompJumpChildBegin(void) {
 /* func_801EFC54 */
 MATCH void BMagic_NueStompJumpChildRise(void) {
     SELF(PartyMember)->unk_14 += SELF(PartyMember)->unk_20;
-    SELF(PartyMember)->pos.z.part.integer += SELF(PartyMember)->unk_14;
+    COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->unk_14;
     if (SELF(PartyMember)->timer != 0) {
         SELF(PartyMember)->timer -= 1;
     }

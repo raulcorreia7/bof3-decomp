@@ -208,9 +208,9 @@ MATCH void BMagic_EvilEyeBeamDrawThin(void) {
         g_ScratchPad.cells.halves[7] = g_ScratchPad.cells.halves[5];
         g_ScratchPad.cells.halves[4] = BMagic_Trail[SELF(PartyMember)->unk_04][k].vx;
         g_ScratchPad.cells.halves[5] = BMagic_Trail[SELF(PartyMember)->unk_04][k].vy;
-        prim                         = (POLY_G4*)g_GfxPrimCursor;
+        prim                         = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] + ANGLE_90) & ANGLE_MASK;
         setXY0(prim, g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
                g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
@@ -263,9 +263,9 @@ MATCH void BMagic_EvilEyeBeamDrawWide(void) {
         g_ScratchPad.cells.halves[7] = g_ScratchPad.cells.halves[5];
         g_ScratchPad.cells.halves[4] = BMagic_Trail[SELF(PartyMember)->unk_04][k].vx;
         g_ScratchPad.cells.halves[5] = BMagic_Trail[SELF(PartyMember)->unk_04][k].vy;
-        prim                         = (POLY_G4*)g_GfxPrimCursor;
+        prim                         = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] + ANGLE_90) & ANGLE_MASK;
         setXY0(prim, g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
                g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
@@ -301,9 +301,9 @@ MATCH void BMagic_EvilEyeBeamDrawWide(void) {
         g_ScratchPad.cells.halves[7] = g_ScratchPad.cells.halves[5];
         g_ScratchPad.cells.halves[4] = BMagic_Trail[SELF(PartyMember)->unk_04][k].vx;
         g_ScratchPad.cells.halves[5] = BMagic_Trail[SELF(PartyMember)->unk_04][k].vy;
-        prim                         = (POLY_G4*)g_GfxPrimCursor;
+        prim                         = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] - ANGLE_90) & ANGLE_MASK;
         setXY0(prim, g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
                g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));

@@ -122,11 +122,11 @@ MATCH void Area_DeisDrawWall(u8 shade) {
     Camera_ProjectPoint(point, &screen1);
     for (i = 0; i < 4;) {
         point[0] += TO_COORD(1);
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK, 0);
         Area_CellAddPrim(point[0], point[1], 0, sizeof(DR_MODE));
-        packet = (POLY_F4*)g_GfxPrimCursor;
+        packet = GFX_CURSOR(POLY_F4);
         SetPolyF4(packet);
-        SetSemiTrans(packet, 1);
+        PSX_SET_SEMI_TRANSPARENT(packet);
         /* setXY2 written out: the step sits between its first two stores. */
         packet->x0 = screen0.vx;
         i++;

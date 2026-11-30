@@ -4,9 +4,6 @@
 
 #include "overlays/area/shared/world_cloud.h"
 
-#define WORLD_CLOUD_BRIGHT_PART_WORD ((0xBB28u << 16) | 0xA100u)
-#define WORLD_CLOUD_DIM_PART_WORD    ((0xBB50u << 16) | 0x9100u)
-
 MATCH void func_801F4238(void) {
     POLY_FT4* prim;
     SVECTOR*  quad;
@@ -35,12 +32,12 @@ MATCH void func_801F4238(void) {
         COORD_INT(SELF(Actor)->pos.y) = -8;
     }
 
-    if (abs(g_AreaCamera.scroll_x.part.integer - COORD_INT(SELF(Actor)->pos.x)) >= WORLDMAP_CLOUD_DRAW_RANGE &&
-        abs(g_AreaCamera.scroll_y.part.integer - COORD_INT(SELF(Actor)->pos.y)) >= WORLDMAP_CLOUD_DRAW_RANGE) {
+    if (abs(COORD_INT(g_AreaCamera.scroll_x) - COORD_INT(SELF(Actor)->pos.x)) >= WORLDMAP_CLOUD_DRAW_RANGE &&
+        abs(COORD_INT(g_AreaCamera.scroll_y) - COORD_INT(SELF(Actor)->pos.y)) >= WORLDMAP_CLOUD_DRAW_RANGE) {
         return;
     }
 
-    prim   = (POLY_FT4*)g_GfxPrimCursor;
+    prim   = GFX_CURSOR(POLY_FT4);
     x_high = (SELF(Actor)->pos.x.fixed >> 9) - (AREA_CELL_ORIGIN - AREA_CELL_HALF);
     y_high = (SELF(Actor)->pos.y.fixed >> 9) - (AREA_CELL_ORIGIN - AREA_CELL_HALF);
     SetPolyFT4(prim);
@@ -59,7 +56,7 @@ MATCH void func_801F4238(void) {
     Area_ApplyTileToQuad(width | WORLD_CLOUD_BRIGHT_PART_WORD, prim, 1);
     GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(POLY_FT4));
 
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
     size = base_size + abs(0xF - (g_FrameCount & 0x1F));
@@ -271,11 +268,11 @@ MATCH void func_801F5E4C(void) {
                 actor_index = Actor_FindFreeSpawned();
                 if (actor_index != (s8)GAME_NONE) {
                     g_SpawnedActors[actor_index].header.flags++;
-                    g_SpawnedActors[actor_index].type               = 0x6A;
-                    g_SpawnedActors[actor_index].layer              = 0x19;
-                    g_SpawnedActors[actor_index].unk_0A             = 0;
-                    g_SpawnedActors[actor_index].pos.x.part.integer = g_Game.members[0].pos.x.part.integer;
-                    g_SpawnedActors[actor_index].pos.y.part.integer = g_Game.members[0].pos.y.part.integer;
+                    g_SpawnedActors[actor_index].type             = 0x6A;
+                    g_SpawnedActors[actor_index].layer            = 0x19;
+                    g_SpawnedActors[actor_index].unk_0A           = 0;
+                    COORD_INT(g_SpawnedActors[actor_index].pos.x) = COORD_INT(g_Game.members[0].pos.x);
+                    COORD_INT(g_SpawnedActors[actor_index].pos.y) = COORD_INT(g_Game.members[0].pos.y);
                 }
                 SND_SeqStop(g_BGMTracks[g_SndBGMId].sep_slot, g_BGMTracks[g_SndBGMId].sequence);
                 SND_BGMPlay(0x94, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
@@ -342,8 +339,8 @@ MATCH void func_801F6368(void) {
     s32      shade;
     s32      tpage;
 
-    x        = g_Game.members[0].pos.x.part.integer - 0x25;
-    y        = g_Game.members[0].pos.y.part.integer - 0x2D;
+    x        = COORD_INT(g_Game.members[0].pos.x) - 0x25;
+    y        = COORD_INT(g_Game.members[0].pos.y) - 0x2D;
     centre_x = FIXED_MUL((x - y), rcos(ANGLE_45)) + 0xFA;
     centre_y = FIXED_MUL((x + y), rcos(ANGLE_45)) + 0xAF;
 
@@ -354,9 +351,9 @@ MATCH void func_801F6368(void) {
     shade  = ~(radius * 0x1E);
     i      = 0;
 loop:
-    prim = (POLY_F3*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_F3);
     setPolyF3(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     angle = i * 0xAA;
     setXY2(prim, centre_x, centre_y, centre_x + FIXED_MUL(radius, rcos(angle)), centre_y + FIXED_MUL(radius, rsin(angle)));
     i++;
@@ -439,9 +436,9 @@ MATCH void func_801F6774(void) {
     u32       layer;
     u32       size;
 
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     setPolyFT4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     tpage       = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 896, 256);
     layer       = GFX_LAYER_EFFECT_FRONT;
     size        = sizeof(*prim);
@@ -460,9 +457,9 @@ MATCH void func_801F6774(void) {
     GFX_AddPrim(layer, size);
 
     for (i = 0; i < 4; i++) {
-        triangle = (POLY_F3*)g_GfxPrimCursor;
+        triangle = GFX_CURSOR(POLY_F3);
         setPolyF3(triangle);
-        SetSemiTrans(triangle, 1);
+        PSX_SET_SEMI_TRANSPARENT(triangle);
         triangle->x0 = D_801F6B2C[i][0];
         triangle->x1 = D_801F6B2C[i][1];
         triangle->x2 = D_801F6B2C[i][2];

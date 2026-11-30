@@ -2,10 +2,6 @@
 #include "start_08.h"
 #include "menu/inventory.h"
 
-/* The unit reads these globals at both widths, so each function declares the one it needs. */
-#define EXTERN_PARTY_CURSOR_S8 extern s8 D_80148656
-#define EXTERN_PARTY_CURSOR_U8 extern u8 D_80148656
-
 /* gcc 2.7.2 needs the declaration form to emit the direct symbol store this function matched with. */
 extern volatile u8 D_80148594; /* local: volatile access; the shared copy is plain */
 
@@ -628,8 +624,8 @@ MATCH void Menu_ItemsChooseTarget(void) {
     } else {
         return;
     }
-    g_UIPanelTasks[19].active       = 0;
-    *(u8*)&g_UIPanelTasks[13].flags = 0xFF;
+    g_UIPanelTasks[19].active      = 0;
+    LOBU(g_UIPanelTasks[13].flags) = 0xFF;
     D_80148651 -= 4;
 }
 

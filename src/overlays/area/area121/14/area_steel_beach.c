@@ -165,7 +165,7 @@ MATCH void func_801F6390(void) {
     }
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_BACKDROP, tpage);
-    poly = (POLY_G4*)g_GfxPrimCursor;
+    poly = GFX_CURSOR(POLY_G4);
     SetPolyG4(poly);
     SetSemiTrans(poly, 0);
     setXY4(poly, 0, 0, SCREEN_WIDTH, 0, 0, D_801F68B8[g_AreaSceneMode], SCREEN_WIDTH, D_801F68B8[g_AreaSceneMode]);

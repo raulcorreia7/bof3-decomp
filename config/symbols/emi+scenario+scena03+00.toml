@@ -28,19 +28,32 @@ Scene_RunFrame = { addr = 0x801F8DA8, type = "func", source = "Runs the routine 
 Scene_ModeEnterArea = { addr = 0x801F8E00, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801F92F4, type = "func", source = "Scenario mode 2: runs the routine of the current scenario progress step." }
 Scene_ModeIdle = { addr = 0x801F9330, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
+Scene_Mode1Run = { addr = 0x801F9338, type = "func", source = "port run 1 of the state table" }
+Scene_Mode2Run = { addr = 0x801F97F8, type = "func", source = "port run 2 of the state table" }
+Scene_Mode3Run = { addr = 0x801F9880, type = "func", source = "port run 3 of the state table" }
 Scene_WyndiaLowerRun = { addr = 0x801FA0A4, type = "func", source = "scene mode 4 of the state_04 table, in the wyndia_lower unit" }
 Scene_GenmelPart1Run = { addr = 0x801FA34C, type = "func", source = "scene mode 5 of the state_04 table, in the genmel unit" }
 Scene_GenmelPart2Run = { addr = 0x801FABA8, type = "func", source = "scene mode 6 of the state_04 table, in the genmel unit" }
+Scene_Mode7Run = { addr = 0x801FB268, type = "func", source = "port run 7 of the state table" }
+Scene_Mode8Run = { addr = 0x801FB8A4, type = "func", source = "port run 8 of the state table" }
+Scene_SpawnStandInAtMember = { addr = 0x801FC1D0, type = "func", source = "stand-in actor at a party member" }
 Scene_DispatchActor = { addr = 0x801FC46C, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_WyndiaLowerBegin = { addr = 0x801FC4AC, type = "func", source = "trigger that sets the scene mode to 4 at step 0" }
+Scene_SetFlag16ThenContinue = { addr = 0x801FC4F4, type = "func", source = "sets scene flag 16 then continues" }
+Scene_SetFlag17ThenContinue = { addr = 0x801FC520, type = "func", source = "sets scene flag 17 then continues" }
+Scene_SetFlag18ThenContinue = { addr = 0x801FC54C, type = "func", source = "sets scene flag 18 then continues" }
+Scene_SetFlag19ThenContinue = { addr = 0x801FC578, type = "func", source = "sets scene flag 19 then continues" }
+Scene_BeginStep6WhenFourFlagsSet = { addr = 0x801FC5A4, type = "func", source = "all four flag bits set: script active, step 6" }
 Scene_ModeIdle_801FC688 = { addr = 0x801FC688, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_GenmelPart2Begin = { addr = 0x801FC690, type = "func", source = "trigger that sets the scene mode to 6 at step 0" }
+Scene_Mode7Begin = { addr = 0x801FC6C4, type = "func", source = "state 7 step 0 with a 30 frame timer" }
 Scene_Scenario3TestStepTrigger = { addr = 0x801FC704, type = "func", source = "Scenario 3's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_WyndiaLowerBeginAtStep5 = { addr = 0x801FC944, type = "func", source = "trigger that sets the scene mode to 4 at step 5" }
 Scene_GenmelPart1BeginAtStep16 = { addr = 0x801FCAB8, type = "func", source = "trigger that sets the scene mode to 5 at step 16" }
 Scene_ShowMessage = { addr = 0x801FCC9C, type = "func", source = "Starts the area message of the given index, switches the game state to 2 and sets the script-active flag." }
 Scene_Scenario3TestArriveTrigger = { addr = 0x801FCCDC, type = "func", source = "Scenario 3's hook that tests the party arrival in an area against the scenario triggers; the port's routine at the same address is the scenario's ArriveHook slot." }
 Scene_Scenario3TestCellTrigger = { addr = 0x801FCDB4, type = "func", source = "Scenario 3's hook that tests the party cell against the scenario cell triggers; the port's routine at the same address is the scenario's CellHook slot." }
+Scene_Mode7BeginWithMessage = { addr = 0x801FCE18, type = "func", source = "sets state Scene_Mode7Begin" }
 Party_ResetToRyuYoung = { addr = 0x801FCE6C, type = "func", source = "Loads the young Ryu, Nina and Garr archives, clears the field and battle orders and joins young Ryu alone." }
 Party_JoinNinaYoung = { addr = 0x801FCEDC, type = "func", source = "Adds Nina Young to the party." }
 Scene_RemoveNina = { addr = 0x801FCEFC, type = "func", source = "Removes character 1 (CHAR_ID_NINA_YOUNG) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }

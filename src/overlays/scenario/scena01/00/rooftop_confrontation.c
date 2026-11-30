@@ -10,7 +10,7 @@
 MATCH void Scene_RooftopConfrontationRun(void) {
     switch (g_ScenarioState.step) {
         case 0:
-            if (g_Game.members[0].pos.x.part.integer == 0x1B && g_Game.members[0].pos.y.part.integer < 0x24) {
+            if (COORD_INT(g_Game.members[0].pos.x) == 0x1B && COORD_INT(g_Game.members[0].pos.y) < 0x24) {
                 Game_SetScriptActive();
                 g_ScenarioState.timer_06   = 0;
                 g_ScenarioState.step       = 1;
@@ -22,7 +22,7 @@ MATCH void Scene_RooftopConfrontationRun(void) {
                 func_801C601C(0);
                 g_AreaSceneMode = 1;
             }
-            if (g_Game.members[0].pos.x.part.integer == 0x1C && g_Game.members[0].pos.y.part.integer < 0x24) {
+            if (COORD_INT(g_Game.members[0].pos.x) == 0x1C && COORD_INT(g_Game.members[0].pos.y) < 0x24) {
                 Game_SetScriptActive();
                 g_ScenarioState.timer_06   = 0;
                 g_ScenarioState.step       = 1;

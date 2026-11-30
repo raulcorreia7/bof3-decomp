@@ -97,7 +97,7 @@ MATCH void Battle_SelectActiveBattlerScript(s32 step, s32 payload) {
 MATCH void func_800AF014(void) {
     POLY_G4* prim;
 
-    prim = (POLY_G4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
     if (g_BattleEffectBattler->facing & 0x1) {
         setXY4(prim, 0, 0, 319, 0, 0, 239, 319, 239);
@@ -347,7 +347,7 @@ MATCH void Battle_ProjectRange(void) {
 
     work      = SELF(BattleRange);
     vec[0]    = ((s32)work->range_x >> 9) - 0x4000;
-    primitive = (TILE_1*)g_GfxPrimCursor;
+    primitive = GFX_CURSOR(TILE_1);
     vec[1]    = ((s32)work->range_y >> 9) - 0x4000;
     vec[2]    = -((s16)work->unk3E / 2);
     SetTile1(primitive);

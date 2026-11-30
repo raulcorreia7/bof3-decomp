@@ -71,21 +71,21 @@ MATCH void Scene_Battle8Part1Run(void) {
             break;
         case 8:
             if (g_PartyFieldOrder[0] == 0) {
-                if (!SYS_TestFlag(g_SceneFlags, 9) && (u32)((u16)g_Game.members[0].pos.x.part.integer - 4) < 2 && g_Game.members[0].pos.y.part.integer < 5 && g_Game.members[0].unk_4B == 0x42 &&
+                if (!SYS_TestFlag(g_SceneFlags, 9) && (u32)((u16)COORD_INT(g_Game.members[0].pos.x) - 4) < 2 && COORD_INT(g_Game.members[0].pos.y) < 5 && g_Game.members[0].unk_4B == 0x42 &&
                     g_Game.members[0].facing == 1) {
                     Game_SetScriptActive();
                     g_ScriptVars[3] = 1;
                     SYS_SetFlag(g_SceneFlags, 9);
                     g_ScenarioState.step = 9;
                 }
-                if (!SYS_TestFlag(g_SceneFlags, 0xA) && (u32)((u16)g_Game.members[0].pos.x.part.integer - 8) < 2 && g_Game.members[0].pos.y.part.integer < 9 && g_Game.members[0].unk_4B == 0x42 &&
+                if (!SYS_TestFlag(g_SceneFlags, 0xA) && (u32)((u16)COORD_INT(g_Game.members[0].pos.x) - 8) < 2 && COORD_INT(g_Game.members[0].pos.y) < 9 && g_Game.members[0].unk_4B == 0x42 &&
                     g_Game.members[0].facing == 1) {
                     Game_SetScriptActive();
                     g_ScriptVars[3] = 5;
                     SYS_SetFlag(g_SceneFlags, 0xA);
                     g_ScenarioState.step = 10;
                 }
-                if (!SYS_TestFlag(g_SceneFlags, 0xB) && (u32)((u16)g_Game.members[0].pos.x.part.integer - 0xC) < 2 && g_Game.members[0].pos.y.part.integer < 5 && g_Game.members[0].unk_4B == 0x42 &&
+                if (!SYS_TestFlag(g_SceneFlags, 0xB) && (u32)((u16)COORD_INT(g_Game.members[0].pos.x) - 0xC) < 2 && COORD_INT(g_Game.members[0].pos.y) < 5 && g_Game.members[0].unk_4B == 0x42 &&
                     g_Game.members[0].facing == 1) {
                     Game_SetScriptActive();
                     g_ScriptVars[3] = 10;

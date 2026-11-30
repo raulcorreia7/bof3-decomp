@@ -409,15 +409,15 @@ MATCH void Scene_TestPartyNearX_801FC734(u8 actor_id) {
 
 MATCH void func_801FC7E4(void) {
     if ((g_PartyFieldOrder[0] == 0) || (g_PartyFieldOrder[0] == 3)) {
-        if (((u16)(g_Game.members[0].pos.x.part.integer - 0x44) < 2) && (g_Game.members[0].pos.y.part.integer == 0x3F) && (g_Game.members[0].unk_4B == 0x42) && (g_Game.members[0].facing == 1)) {
+        if (((u16)(COORD_INT(g_Game.members[0].pos.x) - 0x44) < 2) && (COORD_INT(g_Game.members[0].pos.y) == 0x3F) && (g_Game.members[0].unk_4B == 0x42) && (g_Game.members[0].facing == 1)) {
             SCENA02_START_SCRIPT_1A();
         }
-        if (g_Game.members[0].pos.x.part.integer == 0x46) {
-            if ((g_Game.members[0].pos.y.part.integer == 0x3E) && (g_Game.members[0].unk_4B == 0x45) && (g_Game.members[0].facing == 7)) {
+        if (COORD_INT(g_Game.members[0].pos.x) == 0x46) {
+            if ((COORD_INT(g_Game.members[0].pos.y) == 0x3E) && (g_Game.members[0].unk_4B == 0x45) && (g_Game.members[0].facing == 7)) {
                 SCENA02_START_SCRIPT_1A();
             }
         }
-        if ((g_Game.members[0].pos.x.part.integer == 0x44) && (g_Game.members[0].pos.y.part.integer == 0x3E) && (g_Game.members[0].unk_4B == 0x43) && (g_Game.members[0].facing == 3)) {
+        if ((COORD_INT(g_Game.members[0].pos.x) == 0x44) && (COORD_INT(g_Game.members[0].pos.y) == 0x3E) && (g_Game.members[0].unk_4B == 0x43) && (g_Game.members[0].facing == 3)) {
             SCENA02_START_SCRIPT_1A();
         }
     }
@@ -425,19 +425,19 @@ MATCH void func_801FC7E4(void) {
 
 MATCH void func_801FC9CC(void) {
     if (g_PartyFieldOrder[0] == 0 || g_PartyFieldOrder[0] == 3) {
-        if ((u32)((u16)g_Game.members[0].pos.x.part.integer - 0x44) < 2 && g_Game.members[0].pos.y.part.integer == 0x3F && g_Game.members[0].unk_4B == 0x42 && g_Game.members[0].facing == 1) {
+        if ((u32)((u16)COORD_INT(g_Game.members[0].pos.x) - 0x44) < 2 && COORD_INT(g_Game.members[0].pos.y) == 0x3F && g_Game.members[0].unk_4B == 0x42 && g_Game.members[0].facing == 1) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x0B));
             g_ScenarioState.step     = 0x1E;
             g_ScenarioState.state_04 = 0x1A;
         }
-        if (g_Game.members[0].pos.x.part.integer == 0x46) {
-            if (g_Game.members[0].pos.y.part.integer == 0x3E && g_Game.members[0].unk_4B == 0x45 && g_Game.members[0].facing == 7) {
+        if (COORD_INT(g_Game.members[0].pos.x) == 0x46) {
+            if (COORD_INT(g_Game.members[0].pos.y) == 0x3E && g_Game.members[0].unk_4B == 0x45 && g_Game.members[0].facing == 7) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x0B));
                 g_ScenarioState.step     = 0x1E;
                 g_ScenarioState.state_04 = 0x1A;
             }
         }
-        if (g_Game.members[0].pos.x.part.integer == 0x44 && g_Game.members[0].pos.y.part.integer == 0x3E && g_Game.members[0].unk_4B == 0x43 && g_Game.members[0].facing == 3) {
+        if (COORD_INT(g_Game.members[0].pos.x) == 0x44 && COORD_INT(g_Game.members[0].pos.y) == 0x3E && g_Game.members[0].unk_4B == 0x43 && g_Game.members[0].facing == 3) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x0B));
             g_ScenarioState.step     = 0x1E;
             g_ScenarioState.state_04 = 0x1A;
@@ -592,7 +592,8 @@ MATCH void Scene_SetFlag14(void) {
     SYS_SetFlag(g_SceneFlags, 0xEU);
 }
 
-MATCH void func_801FD2E0(void) {
+/* func_801FD2E0 */
+MATCH void Scene_Mode7Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[0]          = 1;
     g_ScriptVars[1]          = 0;

@@ -171,9 +171,9 @@ MATCH void BMagic_MindSwordBladeDrawLead(void) {
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[1] = SELF(PartyMember)->screen_y.value;
     for (i = 2; i < 8; i += 2) {
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPad.cells.halves[3] = D_801F0A30[i / 2];
         g_ScratchPad.cells.halves[4] = (((i + 1) << 9) + SELF(PartyMember)->unk_14) & ANGLE_MASK;
         setXY0(prim, g_ScratchPad.cells.halves[0] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]),
@@ -194,9 +194,9 @@ MATCH void BMagic_MindSwordBladeDrawLead(void) {
     }
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
-    prim = (POLY_G4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     g_ScratchPad.cells.halves[3] = 64;
     g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->unk_14 + ANGLE_45) & ANGLE_MASK;
     setXY0(prim, g_ScratchPad.cells.halves[0] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]),
@@ -216,9 +216,9 @@ MATCH void BMagic_MindSwordBladeDrawLead(void) {
     setRGB2(prim, 224, 224, 224);
     setRGB3(prim, 32, 32, 224);
     GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_G4));
-    prim = (POLY_G4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     g_ScratchPad.cells.halves[3] = 64;
     g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->unk_14 + ANGLE_45) & ANGLE_MASK;
     setXY0(prim, g_ScratchPad.cells.halves[0] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]),
@@ -247,11 +247,11 @@ MATCH void BMagic_MindSwordBladeDraw(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
     g_ScratchPad.cells.halves[2] = 8;
-    prim                         = (POLY_G4*)g_GfxPrimCursor;
+    prim                         = GFX_CURSOR(POLY_G4);
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[1] = SELF(PartyMember)->screen_y.value;
     SetPolyG4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     g_ScratchPad.cells.halves[3] = 64;
     g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->unk_14 + ANGLE_45) & ANGLE_MASK;
     setXY0(prim, g_ScratchPad.cells.halves[0] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]),
@@ -271,9 +271,9 @@ MATCH void BMagic_MindSwordBladeDraw(void) {
     setRGB2(prim, 16, 16, 48);
     setRGB3(prim, 16, 16, 48);
     GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_G4));
-    prim = (POLY_G4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     g_ScratchPad.cells.halves[3] = 64;
     g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->unk_14 + ANGLE_45) & ANGLE_MASK;
     setXY0(prim, g_ScratchPad.cells.halves[0] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]),
@@ -359,11 +359,11 @@ MATCH void BMagic_MindSwordSparkDraw(void) {
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[1] = SELF(PartyMember)->screen_y.value;
     tpage                        = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(DR_MODE));
-    prim = (POLY_G4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     setXY4(prim, g_ScratchPad.cells.halves[0] - g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[1] - g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[0] + g_ScratchPad.cells.halves[3],
            g_ScratchPad.cells.halves[1] - g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[0] - g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[1],
            g_ScratchPad.cells.halves[0] + g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[1]);

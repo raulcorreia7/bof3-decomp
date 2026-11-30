@@ -58,7 +58,7 @@ MATCH void Scene_DaunaMineAdultPart1Run(void) {
                 if (TIMER_EXPIRED(*countdown)) {
                     Area_ScrollStartRoute(2);
                     g_PartyPos.z.fixed = TO_COORD(1408);
-                    Area_ScrollAdvance(g_PartyPos.z.part.integer);
+                    Area_ScrollAdvance(COORD_INT(g_PartyPos.z));
                     slot                        = Actor_FindFreeSpawned();
                     g_ScratchPad.cells.bytes[0] = slot;
                     if ((slot & BYTE_MASK) != GAME_NONE) {

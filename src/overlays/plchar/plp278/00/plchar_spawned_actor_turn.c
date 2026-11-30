@@ -4,25 +4,25 @@
 #include "overlays/plchar/shared/PlChar_RunStepScriptNinaAdult.h"
 
 /* func_801CFA64 */
-MATCH void PlChar_RunSpawnedActorTurnMode(void) {
+MATCH static void PlChar_RunSpawnedActorTurnMode(void) {
     SYS_DISPATCH_TASK(g_PlCharSpawnedActorTurnModeRoutines, 2, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_ClaimHelperSlotStep.h"
 
 /* func_801CFAA8 */
-MATCH void PlChar_StartSpawnedActorTurn(void) {
+MATCH static void PlChar_StartSpawnedActorTurn(void) {
     PlChar_ClaimHelperSlotStep();
 }
 
 #include "overlays/plchar/shared/PlChar_ClearModeIfSlotFree.h"
 
 /* func_801CFC2C */
-MATCH void PlChar_RunCharacterRouteMode(void) {
+MATCH static void PlChar_RunCharacterRouteMode(void) {
     g_PlCharRouteModeRoutines[SELF(Actor)->unk_2C]();
 }
 
 /* func_801CFC70 */
-MATCH void PlChar_RunCharacterMode(void) {
+MATCH static void PlChar_RunCharacterMode(void) {
     g_PlCharCharacterModeRoutines[SELF(Actor)->unk_2C]();
 }

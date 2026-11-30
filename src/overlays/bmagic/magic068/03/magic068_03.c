@@ -340,7 +340,7 @@ MATCH void BMagic_ForetellOrbDraw(void) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
-    prim = (POLY_FT4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     setXY4(prim, SELF(PartyMember)->screen_x.value - 12, SELF(PartyMember)->screen_y.value - 12, SELF(PartyMember)->screen_x.value + 12, SELF(PartyMember)->screen_y.value - 12,
            SELF(PartyMember)->screen_x.value - 12, SELF(PartyMember)->screen_y.value + 12, SELF(PartyMember)->screen_x.value + 12, SELF(PartyMember)->screen_y.value + 12);

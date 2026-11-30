@@ -186,9 +186,9 @@ MATCH void Area_RippleDrawRays(AreaRippleQuad* quad) {
     i = 0;
     do {
         angle = quad->height + (i << 9);
-        prim  = (LINE_G2*)g_GfxPrimCursor;
+        prim  = GFX_CURSOR(LINE_G2);
         SetLineG2(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, quad->x, quad->y);
         prim->x1      = quad->x + ((quad->radius * rcos(angle)) >> ((i & 1) + 12));
         LOH(prim->y1) = quad->y + ((quad->radius * rsin(angle)) >> ((i & 1) + 12));
@@ -221,7 +221,7 @@ MATCH void Area_RippleDrawDisc(AreaRippleQuad* quad) {
             half = SquareRoot0(radius2 - i * i);
             tile = GFX_CURSOR(TILE_1);
             SetTile1(tile);
-            SetSemiTrans(tile, 1);
+            PSX_SET_SEMI_TRANSPARENT(tile);
             tile->x0                 = quad->x + half;
             /* kept: the tile's y0 at 0xA; the field store schedules into the cell call's delay slot. */
             *(s16*)&((u8*)tile)[0xA] = quad->y + i;
@@ -250,7 +250,7 @@ MATCH void Area_RippleDrawRings(AreaRippleQuad* quad) {
     u8       i;
     u8       j;
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 0x380, 0x100), NULL);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 0x380, 0x100), NULL);
     Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(DR_MODE));
     i = 0;
     do {
@@ -260,9 +260,9 @@ MATCH void Area_RippleDrawRings(AreaRippleQuad* quad) {
         next_angle = quad->height - (i + 1) * 0x80;
         j          = 0;
         do {
-            prim = (POLY_G4*)g_GfxPrimCursor;
+            prim = GFX_CURSOR(POLY_G4);
             SetPolyG4(prim);
-            SetSemiTrans(prim, 1);
+            PSX_SET_SEMI_TRANSPARENT(prim);
             setXY2(prim, quad->x + FIXED_MUL(ring, rcos(angle)), quad->y + ((ring * rsin(angle)) >> 13), quad->x + FIXED_MUL(next, rcos(next_angle)), quad->y + ((next * rsin(next_angle)) >> 13));
             angle += 0x100;
             prim->x2 = quad->x + FIXED_MUL(ring, rcos(angle));
@@ -280,7 +280,7 @@ MATCH void Area_RippleDrawRings(AreaRippleQuad* quad) {
         } while (j < 16);
         i++;
     } while (i < 8);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100), NULL);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100), NULL);
     Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(DR_MODE));
 }
 
@@ -291,7 +291,7 @@ MATCH void Area_DropDraw(s16* row) {
     s16      top;
     s16      bottom;
 
-    prim = (POLY_F4*)g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_F4);
     SetPolyF4(prim);
     SetSemiTrans(prim, 0);
     top      = (u16)row[1] - (u16)row[2];
@@ -370,14 +370,14 @@ MATCH void Area_RippleDrawCurtain(AreaRippleQuad* quad) {
     u16      angle;
     u8       i;
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100), NULL);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100), NULL);
     Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(DR_MODE));
     shade = quad->angle;
     angle = 0;
     for (i = 0; i < 8; i++) {
-        prim = (POLY_G4*)g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, prim->x1 = quad->x + ((quad->radius * rcos(angle)) >> 12), 0);
         prim->y1 = quad->y + ((quad->radius * rsin(angle)) >> 13);
         color    = shade;
@@ -409,7 +409,7 @@ MATCH void Area_RippleDrawCurtain(AreaRippleQuad* quad) {
         setRGB3(prim, color, color, color);
         Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(POLY_G4));
     }
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100), NULL);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100), NULL);
     Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(DR_MODE));
 }
 

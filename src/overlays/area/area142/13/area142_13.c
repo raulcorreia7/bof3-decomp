@@ -45,7 +45,7 @@ MATCH void func_801F2CB0(s32 timer) {
 
     i = 0;
     do {
-        slice = (SpiralSlice*)g_GfxPrimCursor;
+        slice = GFX_CURSOR(SpiralSlice);
         SetPolyG3(&slice->wedge);
         SetPolyG4(&slice->inner_band);
         SetPolyG4(&slice->outer_band);
@@ -131,7 +131,7 @@ MATCH void func_801F3118(void) {
         return;
     }
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x2A5 : 0xB5, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x2A5 : 0xB5, 0);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
 
     SELF(Actor)->timer += 2;
@@ -139,9 +139,9 @@ MATCH void func_801F3118(void) {
     for (i = 0; i < 16; i++) {
         fade = ~(SELF(Actor)->timer - (i << 4)) & 0xFF;
         for (j = 0; j < 16; j++) {
-            tile = (TILE_1*)g_GfxPrimCursor;
+            tile = GFX_CURSOR(TILE_1);
             SetTile1(tile);
-            SetSemiTrans(tile, 1);
+            PSX_SET_SEMI_TRANSPARENT(tile);
             setRGB0(tile, fade, fade, fade);
 
             g_ScratchPadVectors[0].vx = (SELF(Actor)->pos.x.fixed >> 9) + (s16)((rsin((j << 8) + (u8)(g_FrameCount << 4) * D_801F355C[i & 1]) >> 6) * 3 - 0x4000);
@@ -153,7 +153,7 @@ MATCH void func_801F3118(void) {
         }
     }
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x2A5 : 0xB5, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x2A5 : 0xB5, 0);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
 }
 

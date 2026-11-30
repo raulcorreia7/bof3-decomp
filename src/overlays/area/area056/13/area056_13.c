@@ -8,7 +8,7 @@ MATCH s32 Area_ChoiceSetFlag8(void) {
         D_80145E91[0] = 2;
         D_80145E92[0] = 7;
         D_80145E93[0] = 0;
-        Area_CellSetPalette(g_Game.members[0].pos.x.part.integer, g_Game.members[0].pos.y.part.integer);
+        Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
     }
     if (g_UIMessageChoice == 1) {
         SYS_SetFlag(D_80144EA0, 8);
@@ -27,7 +27,7 @@ MATCH void Area_ChoiceSetFlag9(void) {
         D_80145E91[0] = 2;
         D_80145E92[0] = 7;
         D_80145E93[0] = 0;
-        Area_CellSetPalette(g_Game.members[0].pos.x.part.integer, g_Game.members[0].pos.y.part.integer);
+        Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
     }
     if (g_UIMessageChoice == 1) {
         SYS_SetFlag(D_80144EA0, 9);
@@ -46,7 +46,7 @@ MATCH void Area_ChoiceSetFlag10(void) {
         D_80145E91[0] = 2;
         D_80145E92[0] = 7;
         D_80145E93[0] = 0;
-        Area_CellSetPalette(g_Game.members[0].pos.x.part.integer, g_Game.members[0].pos.y.part.integer);
+        Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
     }
     if (g_UIMessageChoice == 1) {
         SYS_SetFlag(D_80144EA0, 10);
@@ -64,7 +64,7 @@ MATCH void func_801F2DFC(void) {
         D_80145E91[0] = 2;
         D_80145E92[0] = 7;
         D_80145E93[0] = 0;
-        Area_CellSetPalette(g_Game.members[0].pos.x.part.integer, g_Game.members[0].pos.y.part.integer);
+        Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
     }
     if (g_UIMessageChoice == 0) {
         SYS_SetFlag(D_80144EA0, 11);
@@ -83,7 +83,7 @@ MATCH void Area_ChoiceSetFlag12(void) {
         D_80145E91[0] = 2;
         D_80145E92[0] = 7;
         D_80145E93[0] = 0;
-        Area_CellSetPalette(g_Game.members[0].pos.x.part.integer, g_Game.members[0].pos.y.part.integer);
+        Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
     }
     if (g_UIMessageChoice == 1) {
         SYS_SetFlag(D_80144EA0, 12);
@@ -101,7 +101,7 @@ MATCH void func_801F2F50(void) {
         D_80145E91[0] = 2;
         D_80145E92[0] = 7;
         D_80145E93[0] = 0;
-        Area_CellSetPalette(g_Game.members[0].pos.x.part.integer, g_Game.members[0].pos.y.part.integer);
+        Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
     }
     if (g_UIMessageChoice == 0) {
         SYS_SetFlag(D_80144EA0, 13);
@@ -120,7 +120,7 @@ MATCH void Area_ChoiceSetFlag14(void) {
         D_80145E91[0] = 2;
         D_80145E92[0] = 7;
         D_80145E93[0] = 0;
-        Area_CellSetPalette(g_Game.members[0].pos.x.part.integer, g_Game.members[0].pos.y.part.integer);
+        Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
     }
     if (g_UIMessageChoice == 1) {
         SYS_SetFlag(D_80144EA0, 14);
@@ -166,7 +166,7 @@ MATCH void func_801F3194(void) {
         *D_80145E91 = 2;
         *D_80145E92 = 7;
         *D_80145E93 = 0;
-        Area_CellSetPalette(g_Game.members[0].pos.x.part.integer, g_Game.members[0].pos.y.part.integer);
+        Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
     }
 }
 
@@ -189,7 +189,7 @@ MATCH void func_801F3200(void) {
     D_80145E91[0] = 2;
     *type         = 7;
     D_80145E93[0] = 0;
-    Area_CellSetPalette(g_Game.members[0].pos.x.part.integer, g_Game.members[0].pos.y.part.integer);
+    Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
 }
 
 /* func_801F3284 */
