@@ -736,7 +736,7 @@ MATCH void Scene_RunActorMode_801F95D4(void) {
 MATCH void func_801F9618(void) {
     func_801F9688();
     /* kept: the LOHU halfword compare matches retail; the plain u16 lvalue adds four bytes. */
-    if (LOHU(g_GameAreaId) != AREA_ID_DAUNA_MINE_WORKER) {
+    if (g_GameAreaId != AREA_ID_DAUNA_MINE_WORKER) {
         SELF(Actor)->header.mode += 1;
     }
 }
@@ -1055,12 +1055,12 @@ MATCH void Scene_ModeEnterArea(void) {
     u8  slot;
     u8* flags;
 
-    if (LOHU(g_GameAreaId) == 0 && g_GameCellType == 0 && !SYS_TestFlag(g_SceneFlags, 10)) {
+    if (g_GameAreaId == 0 && g_GameCellType == 0 && !SYS_TestFlag(g_SceneFlags, 10)) {
         SYS_SetFlag(g_SceneFlags, 10);
         Scene_RunScenario(3);
         Scene_SetupParty(5);
     }
-    if (LOHU(g_GameAreaId) == 1) {
+    if (g_GameAreaId == 1) {
         if (g_GameCellType == 2 && !SYS_TestFlag(g_SceneFlags, 6)) {
             Game_SetScriptActive();
             Scene_SetupParty(3);
@@ -1074,7 +1074,7 @@ MATCH void Scene_ModeEnterArea(void) {
             g_ScenarioState.step     = 10;
         }
     }
-    if (LOHU(g_GameAreaId) == 2 && SYS_TestFlag(g_SceneFlags, 6) && !SYS_TestFlag(g_SceneFlags, 7)) {
+    if (g_GameAreaId == 2 && SYS_TestFlag(g_SceneFlags, 6) && !SYS_TestFlag(g_SceneFlags, 7)) {
         slot                        = Actor_FindFreeSpawned();
         g_ScratchPad.cells.bytes[0] = slot;
         g_AreaCameraAngle.vx        = -0x23C;
@@ -1087,14 +1087,14 @@ MATCH void Scene_ModeEnterArea(void) {
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0xFF;
         }
     }
-    if (LOHU(g_GameAreaId) == 3) {
+    if (g_GameAreaId == 3) {
         if (!SYS_TestFlag(g_SceneFlags, 14)) {
             Scene_RunScenario(3);
             flags = &g_Game.members[1].header.flags;
             *flags |= 0x40;
         }
     }
-    if (LOHU(g_GameAreaId) == 12 && !SYS_TestFlag(g_SceneFlags, 12) && SYS_TestFlag(g_SceneFlags, 11)) {
+    if (g_GameAreaId == 12 && !SYS_TestFlag(g_SceneFlags, 12) && SYS_TestFlag(g_SceneFlags, 11)) {
         Game_SetScriptActive();
         g_AreaDrawFlags          = 0;
         g_ScenarioState.state_04 = 8;
@@ -1103,7 +1103,7 @@ MATCH void Scene_ModeEnterArea(void) {
         D_801FEA74               = g_Game.members[0].pos.x.fixed;
         D_801FEA78               = g_Game.members[0].pos.y.fixed;
     }
-    if (LOHU(g_GameAreaId) == 15) {
+    if (g_GameAreaId == 15) {
         if (SYS_TestFlag(g_SceneFlags, 14) && !SYS_TestFlag(g_SceneFlags, 15)) {
             Game_SetScriptActive();
             g_ScriptVars[0]          = 0;
@@ -1113,14 +1113,14 @@ MATCH void Scene_ModeEnterArea(void) {
             Scene_SetupParty(10);
         }
     }
-    if (LOHU(g_GameAreaId) == 18 && !SYS_TestFlag(g_SceneFlags, 23)) {
+    if (g_GameAreaId == 18 && !SYS_TestFlag(g_SceneFlags, 23)) {
         i = 0;
         do {
             Area_CellSetCode(i + 26, 24, 16);
             i++;
         } while (i < 11);
     }
-    if (LOHU(g_GameAreaId) == 21 && g_GameCellType == 0) {
+    if (g_GameAreaId == 21 && g_GameCellType == 0) {
         g_ScriptVars[3] = 0;
         if (SYS_TestFlag(g_SceneFlags, 15)) {
             if (!SYS_TestFlag(g_SceneFlags, 17)) {
@@ -1145,7 +1145,7 @@ MATCH void Scene_ModeEnterArea(void) {
             }
         }
     }
-    if (LOHU(g_GameAreaId) == 32) {
+    if (g_GameAreaId == 32) {
         if (g_GameCellType == 5) {
             if (!SYS_TestFlag(g_SceneFlags, 0)) {
                 Game_SetScriptActive();

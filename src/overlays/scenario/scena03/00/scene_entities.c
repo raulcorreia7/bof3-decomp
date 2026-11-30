@@ -9,12 +9,12 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
 MATCH void func_801F6EB4(void) {
-    u8*  work;
-    u8*  data;
-    u8*  cell;
-    u8   cell4;
-    u32  cell3;
-    s16* scratch;
+    u8*    work;
+    u8*    data;
+    Actor* cell;
+    u8     cell4;
+    u32    cell3;
+    s16*   scratch;
 
     SELF(Actor)->unk_03 = Actor_FindFreeField();
     if (SELF(Actor)->unk_03 == GAME_NONE) {
@@ -46,9 +46,9 @@ MATCH void func_801F6EB4(void) {
     g_Actors[work[4]].pos.y.fixed += ONE;
     g_Actors[work[3]].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     g_Actors[SELF(Actor)->unk_04].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-    cell                           = SELF(u8);
-    cell4                          = cell[4];
-    cell3                          = cell[3];
+    cell                           = SELF(Actor);
+    cell4                          = cell->unk_04;
+    cell3                          = cell->unk_03;
     D_801468E4[cell4 * ACTOR_SIZE] = 0;
     D_801468E4[cell3 * ACTOR_SIZE] = 0;
     GFX_PaletteAllocFade(&g_Actors[work[3]], 15, 0, 0, 1);

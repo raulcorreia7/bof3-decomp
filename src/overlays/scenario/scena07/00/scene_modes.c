@@ -17,7 +17,7 @@ MATCH void func_801F6E54(void) {
     void* work;
 
     func_801F8358();
-    work                   = SP_REF(void*, 0x44);
+    work                   = SELF(void);
     FIELD(s32, work, 0xCu) = 0x40;
     FIELD(u8, work, 0x2u)  = (FIELD(u8, work, 0x2u) + 1);
 }
@@ -51,7 +51,7 @@ MATCH void func_801F6F48(void) {
 MATCH void func_801F6F8C(void) {
     void* work;
 
-    work                    = SP_REF(void*, 0x44);
+    work                    = SELF(void);
     FIELD(s32, work, 0x10u) = -8;
     FIELD(u8, work, 0x2u)   = (FIELD(u8, work, 0x2u) + 1);
 }
@@ -1032,13 +1032,13 @@ MATCH void func_801FA698(void) {
 MATCH void Scene_ModeEnterArea(void) {
     u8* bgm;
 
-    if (LOHU(g_GameAreaId) == AREA_ID_CAMP_BEFORE_ANGEL_TOWER && !SYS_TestFlag(g_SceneFlags, 7)) {
+    if (g_GameAreaId == AREA_ID_CAMP_BEFORE_ANGEL_TOWER && !SYS_TestFlag(g_SceneFlags, 7)) {
         func_801C1DF0(1);
         func_801BE1B0(2);
         g_PartyPos.z.part.integer = 0xD80;
         Area_ScrollAdvance(0xD80);
     }
-    if (LOHU(g_GameAreaId) == AREA_ID_URKAN_TAPA) {
+    if (g_GameAreaId == AREA_ID_URKAN_TAPA) {
         if (g_GameCellType == 1 && !SYS_TestFlag(g_SceneFlags, 4)) {
             SYS_SetFlag(g_SceneFlags, 4);
             g_AreaScrollTargetX = 0x5B8000;
@@ -1053,7 +1053,7 @@ MATCH void Scene_ModeEnterArea(void) {
         SYS_ClearFlag(g_SceneFlags, 5);
         SYS_ClearFlag(g_SceneFlags, 6);
     }
-    if (LOHU(g_GameAreaId) == AREA_ID_ANGEL_TOWER_GARR_FIGHT) {
+    if (g_GameAreaId == AREA_ID_ANGEL_TOWER_GARR_FIGHT) {
         if (!SYS_TestFlag(g_SceneFlags, 8)) {
             Game_SetScriptActive();
             g_ScriptVars[0] = 0;
@@ -1073,10 +1073,10 @@ MATCH void Scene_ModeEnterArea(void) {
             func_801A4BC0(0x26, 0x3D, 0x50);
         }
     }
-    if (LOHU(g_GameAreaId) == AREA_ID_TIDAL_CAVES_OUTSIDE) {
+    if (g_GameAreaId == AREA_ID_TIDAL_CAVES_OUTSIDE) {
         SYS_SetFlag(g_SceneEventFlags, 0x4F);
     }
-    if (LOHU(g_GameAreaId) == AREA_ID_FAIRY_VILLAGE_DOLPHIN && g_GameCellType == 1) {
+    if (g_GameAreaId == AREA_ID_FAIRY_VILLAGE_DOLPHIN && g_GameCellType == 1) {
         if (!SYS_TestFlag(g_SceneFlags, 0)) {
             Game_SetScriptActive();
             g_ScriptVars[0] = 0;

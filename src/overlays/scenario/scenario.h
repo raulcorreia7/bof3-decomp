@@ -77,7 +77,7 @@ ASSERT_SIZE(ScanBar, 6);
 static inline void Scene_AdvanceActorStep(void) {
     Actor* actor;
 
-    actor              = SP_REF(Actor*, 0x44);
+    actor              = SELF(Actor);
     actor->header.step = (u8)(actor->header.step + 1);
 }
 
@@ -85,7 +85,7 @@ static inline void Scene_AdvanceActorStep(void) {
 static inline void Scene_AdvanceActorMode(void) {
     Actor* actor;
 
-    actor              = SP_REF(Actor*, 0x44);
+    actor              = SELF(Actor);
     actor->header.mode = (u8)(actor->header.mode + 1);
 }
 
