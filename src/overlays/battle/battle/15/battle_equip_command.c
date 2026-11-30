@@ -1,6 +1,11 @@
 /* The equip command: choosing the slot and the item, the preview and the menu panels. */
 #include "battle_15.h"
 
+static void Battle_InitEquipUsePanel(void);
+static void Battle_InitEquipChangePanel(void);
+static void Battle_PreviewEquipment(void);
+static void Battle_ApplyEquipment(void);
+
 /* func_80099364 */
 MATCH void Battle_ChooseEquipAction(void) {
     u8* option;
@@ -466,7 +471,7 @@ MATCH void func_8009A590(void) {
     D_800B44A0[g_Battle.ui_mode]();
 }
 
-MATCH void func_8009A5CC(void) {
+MATCH static void func_8009A5CC(void) {
     u16 packed;
     u32 flags;
 
@@ -482,7 +487,7 @@ MATCH void func_8009A5CC(void) {
     g_Battle.selection_latch = 1;
 }
 
-MATCH void func_8009A664(void) {
+MATCH static void func_8009A664(void) {
     u16 entry;
 
     entry = g_Game.members[g_BattleMessageSlot[5]].u.turn.command.id;
@@ -502,7 +507,7 @@ MATCH void func_8009A664(void) {
 
 /* Applies the equipment chosen in the item list: moves the six slots through Item_Remove and Item_Add and rebuilds the stats. */
 /* func_8009A744 */
-MATCH void Battle_ApplyEquipment(void) {
+MATCH static void Battle_ApplyEquipment(void) {
     u8* slots[6];
     u8* record;
     u8* cell;
@@ -580,7 +585,7 @@ MATCH void Battle_ApplyEquipment(void) {
 }
 
 /* func_8009AAE8 */
-MATCH void Battle_PreviewEquipment(void) {
+MATCH static void Battle_PreviewEquipment(void) {
     s32 bitIndex;
     s32 record;
     u8  saveBuf;
@@ -608,7 +613,7 @@ MATCH void Battle_PreviewEquipment(void) {
 /* Ends the battle selection: hands the chosen slot to the sound request, clears it, then copies the battler
  * work records and resets the effect slots. */
 /* func_8009AC18 */
-MATCH bool Battle_Unequip(void) {
+MATCH static bool Battle_Unequip(void) {
     u8* slots[6];
     u8* record;
     u8* cell;
@@ -709,7 +714,7 @@ MATCH void Battle_InitItemPanel(void) {
 
 /* Opens the equipment panel (panel task 18) and its list panel (panel task 17), keeping the choice panel's position. */
 /* func_8009B03C */
-MATCH void Battle_InitEquipChangePanel(void) {
+MATCH static void Battle_InitEquipChangePanel(void) {
     MenuPanelTask* panel;
     u8*            slot;
     u16            saved_x;
@@ -749,7 +754,7 @@ MATCH void Battle_InitEquipChangePanel(void) {
 }
 
 /* func_8009B160 */
-MATCH void Battle_InitEquipUsePanel(void) {
+MATCH static void Battle_InitEquipUsePanel(void) {
     u8  one;
     u8  eight;
     u8* slot;

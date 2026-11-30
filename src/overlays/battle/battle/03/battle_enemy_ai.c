@@ -1,6 +1,17 @@
 /* The enemy actors: scripts, target choice and actions. */
 #include "battle_03.h"
 
+static void Battle_ChooseEnemyTarget(s8 enemy_index);
+static u8   Battle_PickEnemyTarget(u8 enemy_index);
+static u8   Battle_PickRandomTarget(u8 excluded_slot);
+static u8   Battle_PickFormationTarget(void);
+static u8   Battle_PickRandomUnlessAlone(u8 slot_offset);
+static u8   Battle_PickWeakestPartySlot(u8 slot_offset);
+static u8   Battle_PickFormationOrRandom(u8 slot_offset);
+static u8   Battle_PickLowestHPTarget(void);
+static u8   Battle_CanEnemyReprisal(void);
+static void Battle_EnemyResetWhenEffectPlaying(void);
+
 /* func_801E2170 */
 MATCH void Battle_UpdateEnemies(void) {
     volatile EnemyBattler* enemy;
@@ -105,7 +116,7 @@ MATCH void Battle_RequestScriptAsEnemyActor(u32 enemy_index, u32 script_index) {
 }
 
 /* func_801E257C */
-MATCH void Battle_RequestScriptForEnemy(u32 enemy_index, u32 script_index) {
+MATCH static void Battle_RequestScriptForEnemy(u32 enemy_index, u32 script_index) {
     volatile EnemyBattler* saved;
 
     saved                = g_BattleCurrentEnemy;
@@ -176,7 +187,7 @@ MATCH void Battle_ChooseEnemyAction(u8 battler) {
 }
 
 /* func_801E2948 */
-MATCH void Battle_ChooseEnemyTarget(s8 enemy_index) {
+MATCH static void Battle_ChooseEnemyTarget(s8 enemy_index) {
     if (!((RANDOM_MASK(7) < 3) || (g_Battle.living_enemy_count == 1u))) {
         g_Battle.target_selector = Battle_PickRandomTarget((enemy_index + 3));
     } else {
@@ -189,7 +200,7 @@ MATCH void Battle_ChooseEnemyTarget(s8 enemy_index) {
 /* picks the auto-target result byte for one enemy slot: dispatches on the global battle mode byte (1 =
  * enemy-state helper, 4 = decide from enemy targeting flags, otherwise read the preset table entry directly).
  */
-MATCH u8 Battle_PickEnemyTarget(u8 enemy_index) {
+MATCH static u8 Battle_PickEnemyTarget(u8 enemy_index) {
     u16 flags;
     u8  targeting_flags;
     u8  index;
@@ -262,7 +273,7 @@ MATCH u8 Battle_PickEnemyTarget(u8 enemy_index) {
 }
 
 /* func_801E2CA4 */
-MATCH u8 Battle_PickLowestHPTarget(void) {
+MATCH static u8 Battle_PickLowestHPTarget(void) {
     u8  result;
     u16 best;
     u8  slot;
@@ -283,7 +294,7 @@ MATCH u8 Battle_PickLowestHPTarget(void) {
     return result;
 }
 
-MATCH u8 Battle_PickFormationOrRandom(u8 slot_offset) {
+MATCH static u8 Battle_PickFormationOrRandom(u8 slot_offset) {
     u8 value;
 
     if (g_Battle.living_enemy_count == 1u) {
@@ -296,7 +307,7 @@ MATCH u8 Battle_PickFormationOrRandom(u8 slot_offset) {
 }
 
 /* func_801E2D90 */
-MATCH u8 Battle_PickWeakestPartySlot(u8 slot_offset) {
+MATCH static u8 Battle_PickWeakestPartySlot(u8 slot_offset) {
     u8  result;
     u16 best;
     u8  slot;
@@ -323,7 +334,7 @@ MATCH u8 Battle_PickWeakestPartySlot(u8 slot_offset) {
 
 /* Picks a random live target slot weighted by the formation table. */
 /* func_801E2E30 */
-MATCH u8 Battle_PickFormationTarget(void) {
+MATCH static u8 Battle_PickFormationTarget(void) {
     u8 total   = 0;
     u8 running = 0;
     u8 index;
@@ -371,7 +382,7 @@ MATCH u8 Battle_PickFormationTarget(void) {
     }
 }
 
-MATCH u8 Battle_PickRandomUnlessAlone(u8 slot_offset) {
+MATCH static u8 Battle_PickRandomUnlessAlone(u8 slot_offset) {
     if (g_Battle.living_enemy_count != 1u) {
         return Battle_PickRandomTarget((slot_offset + 3));
     }
@@ -838,7 +849,7 @@ MATCH void Battle_EnemyDamageEnd(void) {
     SELF(PartyMember)->unk_03 = 0;
 }
 
-MATCH u8 Battle_CanEnemyReprisal(void) {
+MATCH static u8 Battle_CanEnemyReprisal(void) {
     if ((BATTLE_CURRENT_ENEMY_PTR->status & (STATUS_PARALYZED | STATUS_CONFUSED | STATUS_SLEEPING | STATUS_KO)) != 0u) {
         return 0u;
     }
@@ -1152,7 +1163,7 @@ MATCH void func_801E4ECC(void) {
 }
 
 /* func_801E4F34 */
-MATCH void Battle_EnemyResetWhenEffectPlaying(void) {
+MATCH static void Battle_EnemyResetWhenEffectPlaying(void) {
     if ((g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) == 0u) {
         return;
     }

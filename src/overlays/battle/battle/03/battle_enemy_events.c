@@ -16,7 +16,7 @@ MATCH void Battle_PlayEnemySE(u16 se_id) {
  * and the row's item is cleared.
  */
 /* func_801E531C */
-MATCH void Battle_RollEnemyDrops(void) {
+MATCH static void Battle_RollEnemyDrops(void) {
     DropChances chances;
     u8          i;
     u8          j;

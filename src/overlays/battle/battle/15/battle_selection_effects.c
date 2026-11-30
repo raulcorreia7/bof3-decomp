@@ -48,7 +48,7 @@ MATCH void func_800AE34C(void) {
 
 /* Starts the battle screen fade. */
 /* func_800AE390 */
-MATCH void Battle_StartScreenFade_800AE390(void) {
+MATCH static void Battle_StartScreenFade_800AE390(void) {
     PartyMember* work;
 
     SELF(PartyMember)->unk_09 = 0;
@@ -56,7 +56,7 @@ MATCH void Battle_StartScreenFade_800AE390(void) {
     work->header.mode         = (work->header.mode + 1);
 }
 
-MATCH void func_800AE3C0(void) {
+MATCH static void func_800AE3C0(void) {
     PartyMember* work;
     s8           counter;
 
@@ -72,7 +72,7 @@ MATCH void func_800AE3C0(void) {
 /* @increments byte at offset 1 of the scratchpad pointer if g_Battle.flags has bit
  * 2 set. Uses volatile casts for scratchpad access (0x1F80xxxx).
  */
-MATCH void func_800AE438(void) {
+MATCH static void func_800AE438(void) {
     volatile u8* sp_byte;
 
     if (g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) {
@@ -81,7 +81,7 @@ MATCH void func_800AE438(void) {
     }
 }
 
-MATCH void func_800AE474(void) {
+MATCH static void func_800AE474(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -97,7 +97,7 @@ MATCH void func_800AE4D0(void) {
     BattleRunHandlerQuad(3);
 }
 
-MATCH void func_800AE574(void) {
+MATCH static void func_800AE574(void) {
     /* FAKE: retail keeps the projected-frame pointer in v0. */
     FAKE_REG(u8*, third, "v0");
     PartyMember* first;
@@ -141,7 +141,7 @@ MATCH void func_800AE574(void) {
     last->header.mode = (last->header.mode + 1);
 }
 
-MATCH void func_800AE640(void) {
+MATCH static void func_800AE640(void) {
     /* FAKE: Pin the battle work pointer to $a0; clean C left
      * the long-lived pointer in $a1 while $a0 stayed free. */
     FAKE_REG(u8*, work, "a0");
@@ -170,7 +170,7 @@ MATCH void func_800AE640(void) {
     }
 }
 
-MATCH void func_800AE6C8(void) {
+MATCH static void func_800AE6C8(void) {
     s32          value;
     u8           counter;
     u16          total;
@@ -190,7 +190,7 @@ MATCH void func_800AE6C8(void) {
 
 /* EXE-side pointer to the shared battle state record. */
 
-MATCH void func_800AE728(void) {
+MATCH static void func_800AE728(void) {
     PartyMember* work;
     u8           next;
 
@@ -207,7 +207,7 @@ MATCH void func_800AE788(void) {
     BattleRunHandlerQuad(7);
 }
 
-MATCH void func_800AE82C(void) {
+MATCH static void func_800AE82C(void) {
     PartyMember* work;
     PartyMember* member;
     PartyMember* task;

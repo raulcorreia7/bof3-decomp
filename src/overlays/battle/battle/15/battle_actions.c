@@ -1,6 +1,11 @@
 /* The action queue: queueing and committing a command, the random picks and the action sound. */
 #include "battle_15.h"
 
+static u8   Battle_PickRandomPartySlot(u8 excluded_slot);
+static void func_800AB570(s32 battler_index);
+static bool func_800AB470(u8 battler_index);
+static bool func_800AB4BC(s32 type_index);
+
 /* queues one battler action: allocates a queued slot, points it at
  *           the local or enemy work record, stores the signed magnitude and
  *           sets the action state from the target's flag byte.
@@ -203,7 +208,7 @@ after_retarget:
 INCLUDE_ASM(Battle_CommitCommand);
 #endif
 
-MATCH bool func_800AB470(u8 battler_index) {
+MATCH static bool func_800AB470(u8 battler_index) {
     u16 value;
 
     value = g_Game.members[battler_index].u.turn.command.id;
@@ -219,7 +224,7 @@ MATCH bool func_800AB470(u8 battler_index) {
 /* @returns 1 if the value at the type_index row in D_80145FAA equals 0xE or
  * 0x128.
  */
-MATCH bool func_800AB4BC(s32 type_index) {
+MATCH static bool func_800AB4BC(s32 type_index) {
     u16 value;
 
     value = g_Game.members[type_index & BYTE_MASK].u.turn.command.id;
@@ -233,7 +238,7 @@ MATCH bool func_800AB4BC(s32 type_index) {
  * list through Battle_PickRandomPartySlot, otherwise it rolls 3..10 through Battle_TargetNext,
  * then stores the chosen id at g_Battle.target_selector.
  */
-MATCH void func_800AB4F8(s32 excluded_id) {
+MATCH static void func_800AB4F8(s32 excluded_id) {
     u8 result;
 
     if ((RANDOM_MASK(7) >= 4) && (g_Battle.living_party_count != 1)) {
@@ -244,7 +249,7 @@ MATCH void func_800AB4F8(s32 excluded_id) {
     g_Battle.target_selector = result;
 }
 
-MATCH void func_800AB570(s32 battler_index) {
+MATCH static void func_800AB570(s32 battler_index) {
     u8 index;
     u8 value;
     u8 result;
@@ -265,7 +270,7 @@ MATCH void func_800AB570(s32 battler_index) {
 }
 
 /* func_800AB68C */
-MATCH u8 Battle_PickRandomPartySlot(u8 excluded_slot) {
+MATCH static u8 Battle_PickRandomPartySlot(u8 excluded_slot) {
     u8  choices[8];
     u8  count;
     u8  slot;

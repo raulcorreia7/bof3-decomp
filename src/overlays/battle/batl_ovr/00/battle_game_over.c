@@ -1,8 +1,13 @@
 /* The game over screen: the party falls, the screen fades to black and the title returns. */
 #include "batl_ovr_00.h"
 
+static void Battle_DrawBlackScreen(void);
+static void func_801EF180(s32 shade);
+static void func_801EF3B4(s32 shade);
+static void func_801EF47C(s32 x);
+
 /* func_801EEC0C */
-MATCH void Battle_DispatchGameOverStep(void) {
+MATCH static void Battle_DispatchGameOverStep(void) {
     /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
     u32 index;
 
@@ -12,7 +17,7 @@ MATCH void Battle_DispatchGameOverStep(void) {
 /* GFX_PaletteCopy(0x1A) copies palette row 26 (0x80036C00), the BATL_OVR bank, into the
  * working palette and marks it for upload. */
 /* func_801EEC40 */
-MATCH void Battle_StartGameOver(void) {
+MATCH static void Battle_StartGameOver(void) {
     u8* counter = &g_Battle.ui_step;
 
     UI_ModeSet(0x13);
@@ -24,7 +29,7 @@ MATCH void Battle_StartGameOver(void) {
 /* Puts the three party members on the game-over screen: gives each its script, its
  * start position from the table, and marks it drawn, then fades in and advances. */
 /* func_801EEC7C */
-MATCH void Battle_PlaceGameOverParty(void) {
+MATCH static void Battle_PlaceGameOverParty(void) {
     u8* count;
     u8* step;
 
@@ -67,7 +72,7 @@ MATCH void Battle_PlaceGameOverParty(void) {
     *step += 1;
 }
 
-MATCH void func_801EEEB8(void) {
+MATCH static void func_801EEEB8(void) {
     Battle_DrawBlackScreen();
     func_801EF180(0x80);
 
@@ -80,7 +85,7 @@ MATCH void func_801EEEB8(void) {
 /* Grows the defeat bar and, on a held button, greys the battle overlay's palette row and its mirror before the long
  * fade out. */
 /* func_801EEF10 */
-MATCH void Battle_RunDefeatFade(void) {
+MATCH static void Battle_RunDefeatFade(void) {
     u16* fade;
     u8*  step;
     u16  i;
@@ -124,7 +129,7 @@ MATCH void Battle_RunDefeatFade(void) {
 }
 
 /* func_801EF0A8 */
-MATCH void Battle_UpdateGameOver(void) {
+MATCH static void Battle_UpdateGameOver(void) {
     Battle_DrawBlackScreen();
     func_801EF180(0x80);
     func_801EF3B4(0x80);
@@ -151,7 +156,7 @@ MATCH void Battle_UpdateGameOver(void) {
     }
 }
 
-MATCH void func_801EF180(s32 shade) {
+MATCH static void func_801EF180(s32 shade) {
     SPRT* sprt;
     s16   y;
     /* FAKE: keeps the last two sprites' x coordinate in retail register s1. */
@@ -194,7 +199,7 @@ MATCH void func_801EF180(s32 shade) {
 }
 
 /* func_801EF318 */
-MATCH void Battle_DrawBlackScreen(void) {
+MATCH static void Battle_DrawBlackScreen(void) {
     TILE* tile;
 
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
@@ -206,7 +211,7 @@ MATCH void Battle_DrawBlackScreen(void) {
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(TILE));
 }
 
-MATCH void func_801EF3B4(s32 shade) {
+MATCH static void func_801EF3B4(s32 shade) {
     SPRT* sprt;
 
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 0x340, 0x100));
@@ -222,7 +227,7 @@ MATCH void func_801EF3B4(s32 shade) {
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(SPRT));
 }
 
-MATCH void func_801EF47C(s32 x) {
+MATCH static void func_801EF47C(s32 x) {
     TILE*    tile;
     POLY_G4* poly;
 

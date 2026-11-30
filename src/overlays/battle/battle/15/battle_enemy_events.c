@@ -1,6 +1,10 @@
 /* The enemy events: which ones trigger and how they run. */
 #include "battle_15.h"
 
+static u8 Battle_ActionHasElement(u16 required_mask);
+static u8 func_8009C794(s32 skip_slot, s32 enemy_slot);
+static u8 Battle_EnemyEventTriggered(volatile EnemyBattler* enemy, s32 bit_index);
+
 /* Applies the event packet and, for a once-only trigger, marks it triggered. */
 #define BATTLE_TRIGGER_ENEMY_EVENT(condition)                 \
     if (condition) {                                          \
@@ -196,7 +200,7 @@ MATCH void Battle_RunEnemyEvents(void) {
 
 #undef BATTLE_UPDATE_ENEMY_EVENT
 
-MATCH u8 func_8009C794(s32 skip_slot, s32 enemy_slot) {
+MATCH static u8 func_8009C794(s32 skip_slot, s32 enemy_slot) {
     u8* slot;
     u8* battler;
     s32 enemy;
@@ -223,12 +227,12 @@ MATCH u8 func_8009C794(s32 skip_slot, s32 enemy_slot) {
 }
 
 /* func_8009C868 */
-MATCH u8 Battle_EnemyEventTriggered(volatile EnemyBattler* enemy, s32 bit_index) {
+MATCH static u8 Battle_EnemyEventTriggered(volatile EnemyBattler* enemy, s32 bit_index) {
     return ((enemy->triggered_events >> bit_index) & 0x1U);
 }
 
 /* func_8009C87C */
-MATCH void Battle_SetEnemyEventTriggered(EnemyBattler* enemy, s32 bit, u8 set) {
+MATCH static void Battle_SetEnemyEventTriggered(EnemyBattler* enemy, s32 bit, u8 set) {
     u8 mask;
 
     mask = BIT(bit);
@@ -245,7 +249,7 @@ MATCH void Battle_SetEnemyEventTriggered(EnemyBattler* enemy, s32 bit, u8 set) {
  */
 
 /* func_8009C8AC */
-MATCH u8 Battle_ActionHasElement(u16 required_mask) {
+MATCH static u8 Battle_ActionHasElement(u16 required_mask) {
     u32 action_type;
     u32 slot;
 

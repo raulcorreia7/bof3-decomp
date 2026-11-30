@@ -1,6 +1,11 @@
 /* The effect dispatch: the effect steps by type and the tables that route them. */
 #include "battle_15.h"
 
+static void func_800AD4D4(void);
+static void func_800AD5C8(void);
+static void func_800AD8D8(void);
+static void func_800AD930(void);
+
 MATCH void func_800AD26C(void) {
     Battle_DispatchEffect(&D_80096994);
 }
@@ -62,7 +67,7 @@ MATCH void func_800AD434(void) {
     Area_AddActor();
 }
 
-MATCH void func_800AD4D4(void) {
+MATCH static void func_800AD4D4(void) {
     volatile PartyMember* work;
     PartyMember*          ptr;
     u32                   first;
@@ -88,7 +93,7 @@ MATCH void func_800AD4D4(void) {
     }
 }
 
-MATCH void func_800AD5C8(void) {
+MATCH static void func_800AD5C8(void) {
     PartyMember*  work;
     u8            count;
     u8            i;
@@ -172,7 +177,7 @@ MATCH void func_800AD808(void) {
     Area_AddActor();
 }
 
-MATCH void func_800AD8D8(void) {
+MATCH static void func_800AD8D8(void) {
     PartyMember* work;
     u8           flag;
 
@@ -187,7 +192,7 @@ MATCH void func_800AD8D8(void) {
     }
 }
 
-MATCH void func_800AD930(void) {
+MATCH static void func_800AD930(void) {
     PartyMember* work;
     u8           flag;
 

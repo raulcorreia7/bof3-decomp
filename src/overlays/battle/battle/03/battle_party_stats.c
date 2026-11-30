@@ -1,6 +1,8 @@
 /* The party member records of a battle: experience, slots, stats kept for the end. */
 #include "battle_03.h"
 
+static u8 Battle_IsExpRecipient(u8 battler_index);
+
 /* func_801DD59C */
 MATCH s32 Battle_GivePartyExp(s32 exp_gain) {
     u32 i;
@@ -27,7 +29,7 @@ MATCH s32 Battle_GivePartyExp(s32 exp_gain) {
  * `0x400` flag is clear.
  */
 /* func_801DD704 */
-MATCH u8 Battle_IsExpRecipient(u8 battler_index) {
+MATCH static u8 Battle_IsExpRecipient(u8 battler_index) {
     u32 flags;
 
     if (Battle_SlotIsBlocked(battler_index) == 0u) {
@@ -38,7 +40,7 @@ MATCH u8 Battle_IsExpRecipient(u8 battler_index) {
 }
 
 /* func_801DD760 */
-MATCH u8* Battle_GetBattlerRecord(u8 battler_index) {
+MATCH static u8* Battle_GetBattlerRecord(u8 battler_index) {
     if (BATTLER_IS_PLAYER(battler_index)) {
         return (u8*)&g_Game.members[battler_index];
     }

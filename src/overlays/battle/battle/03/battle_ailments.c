@@ -1,6 +1,8 @@
 /* The ailment actors and the battler ghosts. */
 #include "battle_03.h"
 
+static void Battle_CopyBattlerGhost(void);
+
 /* func_801E6C84 */
 MATCH void Battle_UpdateAilmentActor(void) {
     StepHandlers5 handlers;
@@ -169,7 +171,7 @@ MATCH void Battle_UpdateBattlerGhost(void) {
 }
 
 /* func_801E72F4 */
-MATCH void Battle_CopyBattlerGhost(void) {
+MATCH static void Battle_CopyBattlerGhost(void) {
     PartyMember* scratch;
 
     SELF(PartyMember)->header.flags = (g_BattleEffectBattler->header.flags | ACTOR_FLAG_SEMI_TRANSPARENT);

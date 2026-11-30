@@ -1,6 +1,8 @@
 /* The event slots and the messages queued by scripts. */
 #include "battle_03.h"
 
+static u8 Battle_IsEventIdle(s8 event_type);
+
 /* func_801DE43C */
 MATCH void Battle_UpdateEvents(void) {
     StepHandlers5    handlers;
@@ -138,7 +140,7 @@ MATCH void Battle_ClearEventSlots(void) {
  * type. */
 
 /* func_801DE858 */
-MATCH u8 Battle_IsEventIdle(s8 event_type) {
+MATCH static u8 Battle_IsEventIdle(s8 event_type) {
     u8  index;
     u32 offset;
 
@@ -250,7 +252,7 @@ MATCH void Battle_QueueScriptMessage(u32 script_index, u32 event_index) {
     Battle_QueueEvent(2u, 0u, 0u, 45u, UI_MessageGetText(event_id));
 }
 
-MATCH void func_801DEC28(u8* out, u8* text, s32 width, s32 max_chars) {
+MATCH static void func_801DEC28(u8* out, u8* text, s32 width, s32 max_chars) {
     s32 used;
     s32 pad;
     u32 copy_len;

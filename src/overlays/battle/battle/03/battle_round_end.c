@@ -1,6 +1,18 @@
 /* The end of a round: countdowns, status damage, and the messages that report them. */
 #include "battle_03.h"
 
+static void Battle_TickCountdowns(void);
+static u8   Battle_GetActionLock(u8 battler_index);
+static bool Battle_EndRound(void);
+static u8   func_801D54F8(void);
+static u8   Battle_RecoverPartySleep(void);
+static u8   Battle_RecoverEnemySleep(void);
+static u8   Battle_RecoverPartyConfusion(void);
+static u8   Battle_RecoverEnemyConfusion(void);
+static u8   Battle_ApplyPartyPoison(void);
+static u8   Battle_ApplyTurnDamage(void);
+static s32  Battle_StepBattlers(void);
+
 /* func_801D3F6C */
 MATCH void Battle_EndEffectLoad(void) {
     if (EMI_IsReady() != 0) {
@@ -302,7 +314,7 @@ MATCH void Battle_RoundEndStartRound(void) {
  * temporary steers global-alloc so the scaled index keeps a0 and the count keeps v1.
  */
 /* func_801D4D44 */
-MATCH void Battle_TickCountdowns(void) {
+MATCH static void Battle_TickCountdowns(void) {
     u8                     index;
     u32                    clr;
     u32                    enemy_index;
@@ -523,7 +535,7 @@ MATCH void Battle_RoundEndStatuses(void) {
 /* Ends the round for every sprite slot whose 0x4000 flag is set and whose state reached 3: clears the slot
  * flags, arms the 0x11/6/5 action bytes and opens the round-result overlay. */
 /* func_801D527C */
-MATCH bool Battle_EndRound(void) {
+MATCH static bool Battle_EndRound(void) {
     s32 count;
     u8  slot;
 
@@ -568,7 +580,7 @@ MATCH bool Battle_EndRound(void) {
     return false;
 }
 
-MATCH u8 func_801D54F8(void) {
+MATCH static u8 func_801D54F8(void) {
     u8 index;
     u8 count;
     u8 last_index;
@@ -606,7 +618,7 @@ MATCH u8 func_801D54F8(void) {
 }
 
 /* func_801D5658 */
-MATCH u8 Battle_RecoverPartySleep(void) {
+MATCH static u8 Battle_RecoverPartySleep(void) {
     u8 index;
     u8 count;
     u8 last_index;
@@ -645,7 +657,7 @@ MATCH u8 Battle_RecoverPartySleep(void) {
 }
 
 /* func_801D57AC */
-MATCH u8 Battle_RecoverEnemySleep(void) {
+MATCH static u8 Battle_RecoverEnemySleep(void) {
     u8 index;
     u8 count;
     u8 last_index;
@@ -684,7 +696,7 @@ MATCH u8 Battle_RecoverEnemySleep(void) {
 }
 
 /* func_801D590C */
-MATCH u8 Battle_RecoverPartyConfusion(void) {
+MATCH static u8 Battle_RecoverPartyConfusion(void) {
     u8 index;
     u8 count;
     u8 last_index;
@@ -723,7 +735,7 @@ MATCH u8 Battle_RecoverPartyConfusion(void) {
 }
 
 /* func_801D5A60 */
-MATCH u8 Battle_RecoverEnemyConfusion(void) {
+MATCH static u8 Battle_RecoverEnemyConfusion(void) {
     u8 index;
     u8 count;
     u8 last_index;
@@ -765,7 +777,7 @@ MATCH u8 Battle_RecoverEnemyConfusion(void) {
  * the followup state bytes, and queues the common event when needed.
  */
 /* func_801D5BC0 */
-MATCH u8 Battle_ApplyPartyPoison(void) {
+MATCH static u8 Battle_ApplyPartyPoison(void) {
     u8 index;
     u8 count;
 
@@ -814,7 +826,7 @@ MATCH u8 Battle_ApplyPartyPoison(void) {
  * of their max HP. Returns whether D_801463C2 is set.
  */
 /* func_801D5DCC */
-MATCH u8 Battle_ApplyTurnDamage(void) {
+MATCH static u8 Battle_ApplyTurnDamage(void) {
     u8  slot;
     s16 delta;
 
@@ -893,7 +905,7 @@ MATCH u8 Battle_ApplyTurnDamage(void) {
  * the countdown is reduced and its state advanced.
  */
 /* func_801D62D8 */
-MATCH s32 Battle_StepBattlers(void) {
+MATCH static s32 Battle_StepBattlers(void) {
     s32 count;
     u8  index;
     s32 step;
@@ -944,7 +956,7 @@ MATCH s32 Battle_StepBattlers(void) {
 }
 
 /* func_801D64C4 */
-MATCH u8 Battle_GetActionLock(u8 battler_index) {
+MATCH static u8 Battle_GetActionLock(u8 battler_index) {
     u16 flags;
 
     if (BATTLER_IS_PLAYER(battler_index)) {

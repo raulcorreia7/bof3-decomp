@@ -1,8 +1,12 @@
 /* The battle loop: the mode and step dispatch, the reset, the opening panels and the intro. */
 #include "battle_03.h"
 
+static void Battle_DispatchMode(void);
+static void Battle_DispatchEntrance(void);
+static void Battle_Reset(void);
+
 /* func_801D1014 */
-MATCH void Battle_Update(void) {
+MATCH static void Battle_Update(void) {
     s32 status = g_Battle.flags;
 
     if (!(status & BATTLE_STATE_WINDOW_BUSY) && ((g_UIPanelTasks[0].active == 0) || (g_Battle.phase.mode == BATTLE_MODE_RESULT)) &&
@@ -30,7 +34,7 @@ MATCH void Battle_Update(void) {
 }
 
 /* func_801D112C */
-MATCH void Battle_DispatchMode(void) {
+MATCH static void Battle_DispatchMode(void) {
     BattleModeRoutines handlers;
 
     handlers = g_BattleModeRoutines;
@@ -54,7 +58,7 @@ MATCH void Battle_DispatchStep(void) {
  * pointer.
  */
 /* func_801D1228 */
-MATCH void Battle_Reset(void) {
+MATCH static void Battle_Reset(void) {
     u8*  living_count;
     u8*  count_ptr;
     u16* mirror;
@@ -165,7 +169,7 @@ MATCH void Battle_Reset(void) {
  * and dispatches the entry the sub-step byte 0x801462E2 selects.
  */
 /* func_801D17C4 */
-MATCH void Battle_DispatchEntrance(void) {
+MATCH static void Battle_DispatchEntrance(void) {
     BattleEntranceStepRoutines handlers;
 
     handlers = g_BattleEntrances;

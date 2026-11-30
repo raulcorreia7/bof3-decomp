@@ -42,16 +42,11 @@ void        Battle_CopyActorEntry(s32 entry_id, PartyMember* source_record, s32 
 /* func_800ACF80 */
 extern void Battle_ClearEnemyBattlers(void);
 void        func_800AD26C(void);
-void        Battle_UpdateDamageDelay(void);
-/* func_800AEEC8 */
-void        Battle_QueueModeEffect(s32 effect_mode, u8 target_slot);
 /* func_800AEF98 */
 void        Battle_SelectActiveBattlerScript(s32 step, s32 payload);
 void        func_800AF2B4(BattleRange* target, s32 step);
 /* func_800AF5FC */
 s32         Battle_IsInRangeDepth(BattleRange* target, u32 extent);
-/* func_800AF66C */
-u32         Battle_IsInRange(BattleRange* range, u32 extent);
 /* func_800AF764 */
 void        Battle_ProjectRange(void);
 /* func_800AF814 */
@@ -66,7 +61,6 @@ void        Battle_CenterCamera(void);
 u8          func_800AFF98(void);
 void        Battle_PanelSlideOutOption(void);
 void        Battle_PanelSlideOutOption_800B22AC(void);
-u8          Battle_PickRandomTarget(u8 excluded_slot);
 void        Battle_PanelSlideOutMenu(void);
 /* func_800B23F8 */
 void        Menu_SetPosX_800B23F8(void);
@@ -82,8 +76,6 @@ u8          Battle_GetCharacterSlot(s32 selector);
 /* Battle_RequestScriptAsEnemyActor */
 /* func_801E24F8 */
 void        Battle_RequestScriptAsEnemyActor(u32 enemy_index, u32 script_index);
-/* func_801E257C */
-void        Battle_RequestScriptForEnemy(u32 enemy_index, u32 script_index);
 /* func_801E29B4 */
 /* func_800AC218 */
 void        Battle_LoadEnemyBattler(u8 slot, u8 enemy_index);

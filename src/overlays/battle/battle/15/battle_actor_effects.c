@@ -1,9 +1,12 @@
 /* The effects on battle actors: hiding, fading, scrolling to a target and the effect battler. */
 #include "battle_15.h"
 
+static void Battle_EffectActivateMember(void);
+static void Battle_EffectWaitPending(void);
+
 /* Opens the battle choice panel (panel task 16) on its first entry and its cursor frame (panel task 19). */
 /* func_800A8360 */
-MATCH void Battle_ChoicePanelOpen(void) {
+MATCH static void Battle_ChoicePanelOpen(void) {
     MenuChoicePanel* panel;
 
     panel               = &g_BattleChoicePanel.items;
@@ -26,14 +29,14 @@ MATCH void Battle_ChoicePanelOpen(void) {
 }
 
 /* func_800A83F8 */
-MATCH void Battle_UpdateMemberActEffect(void) {
+MATCH static void Battle_UpdateMemberActEffect(void) {
     Callback handlers[2] = {Battle_EffectActivateMember, Battle_EffectWaitPending};
 
     handlers[SELF(Actor)->header.mode]();
 }
 
 /* func_800A8450 */
-MATCH void Battle_EffectActivateMember(void) {
+MATCH static void Battle_EffectActivateMember(void) {
     volatile u8* selection_index;
     u8           value;
 
@@ -47,7 +50,7 @@ MATCH void Battle_EffectActivateMember(void) {
 }
 
 /* func_800A84FC */
-MATCH void Battle_EffectWaitPending(void) {
+MATCH static void Battle_EffectWaitPending(void) {
     if (D_801463C2 == 0) {
         g_BattleState |= BATTLE_STATE_EFFECT_PLAYING;
         Effect_Reset();
@@ -254,7 +257,7 @@ MATCH void Battle_UpdateAfterimage(void) {
 }
 
 /* func_800A8DE8 */
-MATCH void Battle_AfterimageStart(void) {
+MATCH static void Battle_AfterimageStart(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
