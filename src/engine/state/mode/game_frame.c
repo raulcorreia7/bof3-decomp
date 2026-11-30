@@ -25,7 +25,7 @@ MATCH void func_80199398(void) {
     Camera_Update();
     Area_UpdateParty();
     func_801BDAB8();
-    func_801A0514();
+    Area_QueueActors();
     Actor_DispatchAll();
     Area_SceneDraw();
     UI_PanelUpdateTasks();

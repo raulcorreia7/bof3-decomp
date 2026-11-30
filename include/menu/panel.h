@@ -150,7 +150,7 @@ enum {
 typedef struct MenuListPanel {
     u8             pad_00[4];
     Vec2U16        pos;      /* 0x04 */
-    u8             type;     /* 0x08 the ability list passes it to func_801AF5B0: 1 outside battle, 2 in battle */
+    u8             type;     /* 0x08 the ability list passes it to Char_CanUseAbility: 1 outside battle, 2 in battle */
     u8             flags;    /* 0x09 bit 0 and bit 1 pick the cursor; the high nibble counts the frame down */
     MenuListParams source;   /* 0x0A */
     u8             unk_0C;   /* 0x0C a row the drawer draws an icon for */
@@ -244,7 +244,7 @@ typedef struct MenuPanelItems {
 
 /* The ability list: Party_GetAbilities(member, ability_type, ...)[cursor]. */
 typedef struct MenuPanelAbilities {
-    u8 type;         /* the first argument of func_801AF5B0 */
+    u8 type;         /* the first argument of Char_CanUseAbility */
     u8 tabs;         /* bit 0 and 1 pick the cursor tab; the high nibble counts the frame down */
     u8 member;       /* the party member */
     u8 ability_type; /* AbilityType: also the index of the list name */

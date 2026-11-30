@@ -57,14 +57,14 @@ MATCH void WorldMap_DrawClouds(void) {
     g_WorldMapRegions[WorldMap_FindRegion() & BYTE_MASK].clouds();
 }
 
-MATCH void func_8019A3B8(void) {
-    D_801C8090[SELF(Actor)->header.mode]();
+MATCH void Actor_ScreenSpriteRun(void) {
+    g_ActorScreenSpriteModeRoutines[SELF(Actor)->header.mode]();
 }
 
 /* The retail leaves the work pointer in $a1 at this call. */
 
 /* FAKE: retail reads the screen origin as unsigned halfwords (lhu). */
-MATCH void func_8019A3FC(void) {
+MATCH void Actor_ScreenSpriteStart(void) {
     Actor* work;
     Actor* other;
     Actor* ptr;
@@ -110,16 +110,16 @@ MATCH void func_8019A3FC(void) {
         work->timer                   = 16;
     }
 
-    ((void (*)(u8, Actor*))Script_Select)(s_SceneHandlerIds[SELF(Actor)->unk_06], other);
+    ((void (*)(u8, Actor*))Script_Select)(s_ActorScreenSpriteScripts[SELF(Actor)->unk_06], other);
 
     SELF(Actor)->header.mode = 1;
 }
 
-MATCH void func_8019A53C(void) {
-    D_801C80A4[SELF(Actor)->unk_06]();
+MATCH void Actor_ScreenSpriteTypeRun(void) {
+    g_ActorScreenSpriteTypeRoutines[SELF(Actor)->unk_06]();
 }
 
-MATCH void func_8019A580(void) {
+MATCH void Actor_ScreenSpriteBlink(void) {
     Actor* work;
     Actor* next;
 
@@ -141,7 +141,7 @@ MATCH void func_8019A580(void) {
     }
 }
 
-MATCH void func_8019A630(void) {
+MATCH void Actor_ScreenSpritePlayOnce(void) {
     Actor* work;
     Actor* next;
 
@@ -158,7 +158,7 @@ MATCH void func_8019A630(void) {
     Area_AddGridActor();
 }
 
-MATCH void func_8019A6AC(void) {
+MATCH void Actor_ScreenSpriteFade(void) {
     Actor* work;
 
     SELF(Actor)->timer--;
@@ -184,7 +184,7 @@ MATCH void func_8019A6AC(void) {
     }
 }
 
-MATCH void func_8019A7D4(void) {
+MATCH void Actor_ScreenSpriteEnd(void) {
     Actor* work;
 
     work                   = SELF(Actor);
@@ -194,14 +194,14 @@ MATCH void func_8019A7D4(void) {
     Actor_Clear();
 }
 
-MATCH void func_8019A804(void) {
-    D_801C80BC[SELF(Actor)->header.mode]();
+MATCH void Actor_ScreenSpriteDriftRun(void) {
+    g_ActorScreenSpriteDriftModeRoutines[SELF(Actor)->header.mode]();
 }
 
-MATCH void func_8019A848(void) {
+MATCH void Actor_ScreenSpriteDriftTypeRun(void) {
     Actor* work;
 
-    D_801C80C8[SELF(Actor)->unk_06]();
+    g_ActorScreenSpriteDriftTypeRoutines[SELF(Actor)->unk_06]();
 
     work = SELF(Actor);
     work->screen_x += work->vel.x;

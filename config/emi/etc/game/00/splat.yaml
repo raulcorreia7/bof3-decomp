@@ -293,7 +293,7 @@ segments:
       - [0x19A0C, c, engine/state/mode/Game_ReadCommand]
       - [0x19A70, c, engine/ui/text/ui_sprite_draw]
       - [0x19C94, c, engine/party/item/Item_PassesTest]
-      - [0x19DB0, c, engine/party/item/item_test]
+      - [0x19DB0, c, engine/party/character/Char_CanUseAbility]
       - [0x1A000, c, engine/ui/text/ui_list_draw]
       - [0x1A510, c, engine/ui/menu/UI_ScrollList]
       - [0x1A618, c, engine/camera/camera_matrix]
