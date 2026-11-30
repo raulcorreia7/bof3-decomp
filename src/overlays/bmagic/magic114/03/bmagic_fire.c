@@ -153,8 +153,8 @@ MATCH static void BMagic_FireWhipTrailSpawn(void) {
         g_BattleEffects[slot].header.mode      = 1;
         g_BattleEffects[slot].target.party     = g_BattleEffectBattler;
         g_BattleEffects[slot].unk_08           = SELF(PartyMember)->facing;
-        g_BattleEffects[slot].unk_0C           = SELF(PartyMember)->work[0];
-        g_BattleEffects[slot].unk_10           = SELF(PartyMember)->work[1];
+        g_BattleEffects[slot].work[0]          = SELF(PartyMember)->work[0];
+        g_BattleEffects[slot].work[1]          = SELF(PartyMember)->work[1];
         COORD_INT(g_BattleEffects[slot].pos.z) = SELF(PartyMember)->work[2];
         g_BattleEffects[slot].arg.unk_09       = 0x10;
         g_BattleEffects[slot].unk_0B           = 0;

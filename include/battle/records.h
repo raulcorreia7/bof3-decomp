@@ -188,12 +188,7 @@ typedef struct BattleEffect {
     BattleEffectArg     arg;
     u8                  unk_0A;
     u8                  unk_0B;
-    s32                 unk_0C;
-    s32                 unk_10;
-    s32                 unk_14;
-    s32                 unk_18;
-    s32                 unk_1C;
-    s32                 unk_20;
+    s32                 work[6];      /* +0x0C the cells of the routine that owns the effect; each routine uses them for its own purpose */
     u8                  active_flags; /* +0x24 the task's ActorActiveFlags byte; magic064 sets 0x88 on the effects it queues */
     u8                  pad_25[2];
     u8                  unk_27;
@@ -223,8 +218,7 @@ typedef struct BattleEffect {
 
 ASSERT_OFFSET(BattleEffect, unk_07, 0x07);
 ASSERT_OFFSET(BattleEffect, unk_08, 0x08);
-ASSERT_OFFSET(BattleEffect, unk_14, 0x14);
-ASSERT_OFFSET(BattleEffect, unk_20, 0x20);
+ASSERT_OFFSET(BattleEffect, work, 0x0C);
 ASSERT_OFFSET(BattleEffect, active_flags, 0x24);
 ASSERT_OFFSET(BattleEffect, screen_x, 0x2E);
 ASSERT_OFFSET(BattleEffect, screen_y, 0x30);

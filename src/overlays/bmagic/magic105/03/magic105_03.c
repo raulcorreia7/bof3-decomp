@@ -113,7 +113,7 @@ MATCH static void BMagic_KyrieOrbEmit(void) {
             BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
             BMAGIC_EFFECT_SLOTS[slot].header.step  = 0;
             BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = SELF(PartyMember)->arg.count;
-            BMAGIC_EFFECT_SLOTS[slot].unk_10       = SELF(PartyMember)->work[1];
+            BMAGIC_EFFECT_SLOTS[slot].work[1]      = SELF(PartyMember)->work[1];
             SELF(PartyMember)->param.tick += 1;
         }
     }
