@@ -121,6 +121,18 @@ static inline void Scene_TurnBurst(s32 step) {
 /* func_801F81D4 */
 void Scene_SparkDraw(FallingSpark* spark);
 
+/* The position setup func_801F7A30 and func_801F7D6C share. Every change must keep both members matching. */
+static inline void Scene_PlaceAtLead(void) {
+    SELF(Actor)->pos.x.fixed = g_Game.members[0].pos.x.fixed;
+    SELF(Actor)->pos.y.fixed = g_Game.members[0].pos.y.fixed;
+    {
+        Coord sample_x = {SELF(Actor)->pos.x.fixed};
+        Coord sample_y = {SELF(Actor)->pos.y.fixed};
+
+        SELF(Actor)->pos.z.fixed = Area_HeightSample(sample_x.fixed, sample_y.fixed) << 16;
+    }
+}
+
 /* func_801F88B8 */
 void Trail_Update(Trail* trail);
 
