@@ -32,32 +32,32 @@ MATCH void Area_SparkDraw(AreaSprite* sprite) {
     DVECTOR   screen;
     u16       size[2];
     s32*      object;
-    POLY_FT4* primitive;
+    POLY_FT4* prim;
     u8        flags;
     u8        red;
     u8        green;
     u8        blue;
 
-    object    = (s32*)&sprite->origin;
-    primitive = GFX_CURSOR(POLY_FT4);
+    object = (s32*)&sprite->origin;
+    prim   = GFX_CURSOR(POLY_FT4);
 
-    SetPolyFT4(primitive);
-    PSX_SET_SEMI_TRANSPARENT(primitive);
+    SetPolyFT4(prim);
+    PSX_SET_SEMI_TRANSPARENT(prim);
 
     Camera_ProjectPoint(object, &screen);
     size[0] = sprite->half_size;
     size[1] = sprite->half_size;
     Game_ProjectWorldPoint(object, size, size);
 
-    setXY4(primitive, screen.vx - ((s16)size[0] >> 1), screen.vy - ((s16)size[1] >> 1), (screen.vx - ((s16)size[0] >> 1)) + size[0], screen.vy - ((s16)size[1] >> 1), screen.vx - ((s16)size[0] >> 1),
+    setXY4(prim, screen.vx - ((s16)size[0] >> 1), screen.vy - ((s16)size[1] >> 1), (screen.vx - ((s16)size[0] >> 1)) + size[0], screen.vy - ((s16)size[1] >> 1), screen.vx - ((s16)size[0] >> 1),
            (screen.vy - ((s16)size[1] >> 1)) + size[1], (screen.vx - ((s16)size[0] >> 1)) + size[0], (screen.vy - ((s16)size[1] >> 1)) + size[1]);
     /* The tile rectangle and texture page have no owner names; every matched sibling spells
      * these values raw. The palette row is the stage palette plus three rows. */
-    setUV4(primitive, 224, 48, 255, 48, 224, 79, 255, 79);
-    setClut(primitive, 80, STAGE_PALETTE_Y + 3);
-    primitive->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
-    flags            = sprite->unk_26;
-    red              = 0;
+    setUV4(prim, 224, 48, 255, 48, 224, 79, 255, 79);
+    setClut(prim, 80, STAGE_PALETTE_Y + 3);
+    prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
+    flags       = sprite->unk_26;
+    red         = 0;
     if (flags & 4) {
         red = sprite->tick;
     }
@@ -69,7 +69,7 @@ MATCH void Area_SparkDraw(AreaSprite* sprite) {
     if (flags & 1) {
         blue = sprite->tick;
     }
-    setRGB0(primitive, red, green, blue);
+    setRGB0(prim, red, green, blue);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_FT4));
 }
 
@@ -393,7 +393,7 @@ MATCH void Area_GlowFadeOut(void) {
 /* func_80117E78 */
 #ifdef NON_MATCHING
 NON_MATCHING void Area_GlowDraw(s32 brightness, s32 unused) {
-    POLY_FT4* primitive;
+    POLY_FT4* prim;
     SVECTOR*  corner;
     s32       row;
     s32       col;
@@ -417,16 +417,16 @@ NON_MATCHING void Area_GlowDraw(s32 brightness, s32 unused) {
                     half = -half;
                 }
                 half += 24;
-                primitive = (POLY_FT4*)g_GfxPrimCursor;
-                SetPolyFT4(primitive);
-                SetShadeTex(primitive, 0);
-                setXY4(primitive, D_1F800034_U16[0] - half, D_1F800034_U16[1] - half, D_1F800034_U16[0] + half, D_1F800034_U16[1] - half, D_1F800034_U16[0] - half, D_1F800034_U16[1] + half,
+                prim = (POLY_FT4*)g_GfxPrimCursor;
+                SetPolyFT4(prim);
+                SetShadeTex(prim, 0);
+                setXY4(prim, D_1F800034_U16[0] - half, D_1F800034_U16[1] - half, D_1F800034_U16[0] + half, D_1F800034_U16[1] - half, D_1F800034_U16[0] - half, D_1F800034_U16[1] + half,
                        D_1F800034_U16[0] + half, D_1F800034_U16[1] + half);
-                SetSemiTrans(primitive, 1);
-                setUV4(primitive, 224, 48, 255, 48, 224, 79, 255, 79);
-                primitive->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
-                primitive->clut  = getClut(80, STAGE_PALETTE_Y + 3);
-                setRGB0(primitive, brightness / 2, brightness, brightness / 2);
+                SetSemiTrans(prim, 1);
+                setUV4(prim, 224, 48, 255, 48, 224, 79, 255, 79);
+                prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
+                prim->clut  = getClut(80, STAGE_PALETTE_Y + 3);
+                setRGB0(prim, brightness / 2, brightness, brightness / 2);
                 {
                     Coord tile_x = {TO_COORD(col)};
                     Area_CellAddPrim(tile_x.fixed, TO_COORD(row), 1, sizeof(POLY_FT4));

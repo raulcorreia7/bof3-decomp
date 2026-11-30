@@ -300,16 +300,16 @@ MATCH s32 Area_CellGetId(s32 x, s32 y) {
 
 /* Maps the screen cell (column, row) through the cell lookup and returns the pool record for the current display buffer (g_GfxBufferIndex). */
 MATCH POLY_FT4* Area_CellFindQuad(s32 column, s32 row) {
-    POLY_FT4* primitive;
+    POLY_FT4* prim;
     s32       index;
 
     index = Area_CellGetId(column, row);
     if (index == 0) {
-        primitive = 0;
+        prim = 0;
     } else {
-        primitive = &g_AreaCellPrims[index][g_GfxBufferIndex];
+        prim = &g_AreaCellPrims[index][g_GfxBufferIndex];
     }
-    return primitive;
+    return prim;
 }
 
 /* Claims a packet slot for the map cell at the packed (x, y) position: an in-range slot under the buffer's packet limit takes a 0x30-byte record whose tag address becomes the cursor. */
@@ -840,7 +840,7 @@ MATCH void Area_CellDrawAtPoint(u8* unit, s32 x, s32 y) {
 
 /* Copies the four vertex pairs of the g_AreaCellPrims rows that the mask bits select (1, 2, 4: the row, its pad2 and pad1 links) into one flat quad. */
 MATCH void Area_CellDrawQuad(s32 mask, s32 index) {
-    POLY_F4*  primitive;
+    POLY_F4*  prim;
     u16*      color;
     POLY_FT4* record;
     s32       bit;
@@ -849,8 +849,8 @@ MATCH void Area_CellDrawQuad(s32 mask, s32 index) {
         if (!(mask & bit)) {
             continue;
         }
-        primitive = GFX_CURSOR(POLY_F4);
-        SetPolyF4(primitive);
+        prim = GFX_CURSOR(POLY_F4);
+        SetPolyF4(prim);
         switch (bit) {
             case 1:
                 record = &g_AreaCellPrims[index][g_GfxBufferIndex];
@@ -862,13 +862,13 @@ MATCH void Area_CellDrawQuad(s32 mask, s32 index) {
                 record = &g_AreaCellPrims[g_AreaCellPrims[index][1].pad1][g_GfxBufferIndex];
                 break;
         }
-        LOWU(primitive->x0) = LOWU(record->x0);
-        LOWU(primitive->x1) = LOWU(record->x1);
-        LOWU(primitive->x2) = LOWU(record->x2);
-        LOWU(primitive->x3) = LOWU(record->x3);
+        LOWU(prim->x0) = LOWU(record->x0);
+        LOWU(prim->x1) = LOWU(record->x1);
+        LOWU(prim->x2) = LOWU(record->x2);
+        LOWU(prim->x3) = LOWU(record->x3);
         /* FAKE: the constant address form keeps the retail base materialization (the symbol form changes it). */
-        color               = AREA_MAP_BUNDLE->color + (mask >> 3);
-        setRGB0(primitive, ((*color & 0x1F) * 8), ((*color >> 2) & 0xF8), ((*color >> 7) & 0xF8));
+        color          = AREA_MAP_BUNDLE->color + (mask >> 3);
+        setRGB0(prim, ((*color & 0x1F) * 8), ((*color >> 2) & 0xF8), ((*color >> 7) & 0xF8));
         GFX_AddPrim(g_AreaDrawMode, sizeof(POLY_F4));
     }
 }

@@ -635,15 +635,15 @@ MATCH static void FairyCasino_HighLowDecline(void) {
 
 /* func_801D2E60 */
 MATCH void FairyCasino_DrawCellUnderline(s16 x, s16 y) {
-    LINE_F2* primitive;
+    LINE_F2* prim;
 
-    primitive = GFX_CURSOR(LINE_F2);
-    SetLineF2(primitive);
-    primitive->x0 = x;
-    primitive->x1 = x + 8;
-    primitive->y0 = y;
-    primitive->y1 = y;
-    setRGB0(primitive, 0x80, 0x80, 0x80);
+    prim = GFX_CURSOR(LINE_F2);
+    SetLineF2(prim);
+    prim->x0 = x;
+    prim->x1 = x + 8;
+    prim->y0 = y;
+    prim->y1 = y;
+    setRGB0(prim, 0x80, 0x80, 0x80);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F2));
 }
 

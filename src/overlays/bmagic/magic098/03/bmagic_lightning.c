@@ -117,7 +117,7 @@ MATCH void BMagic_LightningBoltDrawBand(s16 band_height, u16 radius, u16 jitter_
 /* Draws the lightning bolt of the effect as LINE_G2 segments under one draw mode chosen by the graph type. */
 /* func_801EFE24 */
 MATCH void BMagic_LightningBoltDrawArcs(void) {
-    LINE_G2* primitive;
+    LINE_G2* prim;
     s16*     d;
     s16*     cell;
     s16*     vec;
@@ -143,10 +143,10 @@ MATCH void BMagic_LightningBoltDrawArcs(void) {
     if (i < D_1F800008) {
         cell = d + 1;
         do {
-            primitive = GFX_CURSOR(LINE_G2);
-            SetLineG2(primitive);
-            PSX_SET_SEMI_TRANSPARENT(primitive);
-            RotTransPers(g_ScratchPadVectors, (long*)&primitive->x0, &p, &flag);
+            prim = GFX_CURSOR(LINE_G2);
+            SetLineG2(prim);
+            PSX_SET_SEMI_TRANSPARENT(prim);
+            RotTransPers(g_ScratchPadVectors, (long*)&prim->x0, &p, &flag);
             if RANDOM_MASK (1) {
                 g_ScratchPadHalves[0] = RANDOM_MASK(0x1F) + 0xA0;
             } else {
@@ -157,10 +157,10 @@ MATCH void BMagic_LightningBoltDrawArcs(void) {
             cell[0] = page << 8;
             vec[1]  = FIXED_MUL(rsin(page << 8), cell[-1]);
             vec[2]  = -(i << 6);
-            RotTransPers((SVECTOR*)vec, (long*)&primitive->x1, &p, &flag);
-            setRGB0(primitive, cell[1], cell[1], 32);
+            RotTransPers((SVECTOR*)vec, (long*)&prim->x1, &p, &flag);
+            setRGB0(prim, cell[1], cell[1], 32);
             cell[1] = (rand() + 0x40) & 0x3F;
-            setRGB1(primitive, cell[1], cell[1], 32);
+            setRGB1(prim, cell[1], cell[1], 32);
             Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(LINE_G2));
             i++;
         } while (i < cell[3]);

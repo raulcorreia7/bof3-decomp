@@ -547,14 +547,14 @@ MATCH static void func_801F05A4(void) {
 
 /* func_801F0B8C */
 MATCH static void BMagic_WeretigerStreakDrawLine(s16 x0, s16 y0, s16 x1, s16 y1) {
-    LINE_G2* primitive;
+    LINE_G2* prim;
 
-    primitive = GFX_CURSOR(LINE_G2);
-    SetLineG2(primitive);
-    setRGB0(primitive, 240, 20, 120);
-    setRGB1(primitive, 0, 0, 0);
-    setXY2(primitive, x0, y0, x1, y1);
-    PSX_SET_SEMI_TRANSPARENT(primitive);
+    prim = GFX_CURSOR(LINE_G2);
+    SetLineG2(prim);
+    setRGB0(prim, 240, 20, 120);
+    setRGB1(prim, 0, 0, 0);
+    setXY2(prim, x0, y0, x1, y1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(LINE_G2));
 }
 

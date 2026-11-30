@@ -158,7 +158,7 @@ MATCH void func_801F3560(AreaSpawnSlot* slot) {
     DVECTOR   screen;
     u16       size[2];
     s32*      object;
-    POLY_FT4* primitive;
+    POLY_FT4* prim;
     u8        flags;
     u8        red;
     u8        green;
@@ -172,9 +172,9 @@ MATCH void func_801F3560(AreaSpawnSlot* slot) {
         Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 3, sizeof(DR_MODE));
     }
 
-    primitive = GFX_CURSOR(POLY_FT4);
-    SetPolyFT4(primitive);
-    PSX_SET_SEMI_TRANSPARENT(primitive);
+    prim = GFX_CURSOR(POLY_FT4);
+    SetPolyFT4(prim);
+    PSX_SET_SEMI_TRANSPARENT(prim);
 
     object = &slot->pos.x.fixed;
     Camera_ProjectPoint(object, &screen);
@@ -182,12 +182,12 @@ MATCH void func_801F3560(AreaSpawnSlot* slot) {
     size[1] = slot->radius;
     Game_ProjectWorldPoint(object, size, size);
 
-    setXYWH(primitive, screen.vx - ((s16)size[0] >> 1), screen.vy - ((s16)size[1] >> 1), size[0], size[1]);
-    setUV4(primitive, 224, 48, 255, 48, 224, 79, 255, 79);
-    primitive->clut  = GetClut(160, STAGE_PALETTE_Y + 3);
-    primitive->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 704, 256);
-    flags            = slot->core_shade;
-    red              = 0;
+    setXYWH(prim, screen.vx - ((s16)size[0] >> 1), screen.vy - ((s16)size[1] >> 1), size[0], size[1]);
+    setUV4(prim, 224, 48, 255, 48, 224, 79, 255, 79);
+    prim->clut  = GetClut(160, STAGE_PALETTE_Y + 3);
+    prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 704, 256);
+    flags       = slot->core_shade;
+    red         = 0;
     if ((flags & 4) != 0) {
         red = slot->unk_03;
     }
@@ -199,7 +199,7 @@ MATCH void func_801F3560(AreaSpawnSlot* slot) {
     if ((flags & 1) != 0) {
         blue = slot->unk_03;
     }
-    setRGB0(primitive, red, green, blue);
+    setRGB0(prim, red, green, blue);
     {
         Coord cell_x = {slot->pos.x.fixed};
         Coord cell_y = {slot->pos.y.fixed};

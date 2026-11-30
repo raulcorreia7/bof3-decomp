@@ -574,15 +574,15 @@ MATCH static void BMagic_ShadowBreathMoteFree(void) {
 MATCH static void BMagic_ShadowBreathMoteProject(void) {
     PartyMember* work;
     s16          vec[3];
-    TILE_1*      primitive;
+    TILE_1*      prim;
 
-    work      = g_BMagicShadowBreathMote;
-    vec[0]    = (work->work[1] >> 9) - AREA_CELL_ORIGIN;
-    primitive = GFX_CURSOR(TILE_1);
-    vec[1]    = (work->work[2] >> 9) - AREA_CELL_ORIGIN;
-    vec[2]    = -((s16)(*(u16*)((u8*)work + 0x1A)) / 2);
-    SetTile1(primitive);
-    RotTransPers((SVECTOR*)vec, (long*)&primitive->x0, (long*)vec, (long*)&vec[2]);
-    ((s16*)&g_BMagicShadowBreathMote->work[0])[0] = primitive->x0;
-    ((s16*)&g_BMagicShadowBreathMote->work[0])[1] = primitive->y0;
+    work   = g_BMagicShadowBreathMote;
+    vec[0] = (work->work[1] >> 9) - AREA_CELL_ORIGIN;
+    prim   = GFX_CURSOR(TILE_1);
+    vec[1] = (work->work[2] >> 9) - AREA_CELL_ORIGIN;
+    vec[2] = -((s16)(*(u16*)((u8*)work + 0x1A)) / 2);
+    SetTile1(prim);
+    RotTransPers((SVECTOR*)vec, (long*)&prim->x0, (long*)vec, (long*)&vec[2]);
+    ((s16*)&g_BMagicShadowBreathMote->work[0])[0] = prim->x0;
+    ((s16*)&g_BMagicShadowBreathMote->work[0])[1] = prim->y0;
 }

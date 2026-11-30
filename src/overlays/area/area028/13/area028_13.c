@@ -262,7 +262,7 @@ MATCH void func_801F318C(s16 radius) {
     DVECTOR  point;
     s32      pos[4];
     u8       scratch[32];
-    POLY_G3* primitive;
+    POLY_G3* prim;
     DVECTOR* ring;
     s32      angle = 65408;
     s8       i     = 0;
@@ -283,8 +283,8 @@ MATCH void func_801F318C(s16 radius) {
     Camera_ProjectPoint(pos, &point);
 
     do {
-        primitive = GFX_BeginPolyG3(1);
-        setXY2(primitive, (u16)center.vx, (u16)center.vy, (u16)point.vx, (u16)point.vy);
+        prim = GFX_BeginPolyG3(1);
+        setXY2(prim, (u16)center.vx, (u16)center.vy, (u16)point.vx, (u16)point.vy);
 
         angle += 128;
         pos[0] = SELF(Actor)->pos.x.fixed + ((radius * rcos((u16)angle)) >> 4);
@@ -292,13 +292,13 @@ MATCH void func_801F318C(s16 radius) {
         pos[2] = SELF(Actor)->pos.z.fixed;
         Camera_ProjectPoint(pos, &point);
 
-        primitive->x2 = (u16)point.vx;
-        primitive->y2 = (u16)point.vy;
-        ring[i + 1]   = point;
+        prim->x2    = (u16)point.vx;
+        prim->y2    = (u16)point.vy;
+        ring[i + 1] = point;
 
-        setRGB0(primitive, 255u, 255u, 255u);
-        setRGB1(primitive, 0u, 0u, 0u);
-        setRGB2(primitive, 0u, 0u, 0u);
+        setRGB0(prim, 255u, 255u, 255u);
+        setRGB1(prim, 0u, 0u, 0u);
+        setRGB2(prim, 0u, 0u, 0u);
 
         GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_G3));
         i += 1;

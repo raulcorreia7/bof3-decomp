@@ -10,7 +10,7 @@ MATCH void GFX_DrawColorFan(s32* pos, s16 origin, s32 flags) {
     DVECTOR  size;
     DVECTOR  scale;
     MATRIX   camera;
-    POLY_G3* primitive;
+    POLY_G3* prim;
     s32      angle;
     s32      i;
 
@@ -25,16 +25,16 @@ MATCH void GFX_DrawColorFan(s32* pos, s16 origin, s32 flags) {
     angle    = 0;
     i        = 0;
     do {
-        primitive = GFX_BeginPolyG3(1);
-        setXY2(primitive, screen.vx, screen.vy, point.vx, point.vy);
+        prim = GFX_BeginPolyG3(1);
+        setXY2(prim, screen.vx, screen.vy, point.vx, point.vy);
         angle += 128;
-        point.vx      = screen.vx + FIXED_MUL((s16)scale.vx, rcos((u16)angle));
-        point.vy      = screen.vy + FIXED_MUL((s16)scale.vx, rsin((u16)angle));
-        primitive->x2 = point.vx;
-        primitive->y2 = point.vy;
-        setRGB0(primitive, (flags & 4) << 5, (flags & 2) << 6, (flags & 1) << 7);
-        setRGB1(primitive, 0, 0, 0);
-        setRGB2(primitive, 0, 0, 0);
+        point.vx = screen.vx + FIXED_MUL((s16)scale.vx, rcos((u16)angle));
+        point.vy = screen.vy + FIXED_MUL((s16)scale.vx, rsin((u16)angle));
+        prim->x2 = point.vx;
+        prim->y2 = point.vy;
+        setRGB0(prim, (flags & 4) << 5, (flags & 2) << 6, (flags & 1) << 7);
+        setRGB1(prim, 0, 0, 0);
+        setRGB2(prim, 0, 0, 0);
         GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_G3));
         i += 1;
     } while ((i & BYTE_MASK) < 32U);
@@ -159,18 +159,18 @@ MATCH s32 Scene_Scenario15OrbDrawSparks(void) {
 /* func_801D1CD4 */
 MATCH static void Scene_Scenario15OrbDrawShard(const SpinEffect* spin) {
     SpinEffect* work;
-    POLY_G3*    primitive;
+    POLY_G3*    prim;
     s32         point[3];
     s16         fade;
     s16         tmp;
     s16         shade;
 
-    work      = (SpinEffect*)spin;
-    primitive = GFX_CURSOR(POLY_G3);
+    work = (SpinEffect*)spin;
+    prim = GFX_CURSOR(POLY_G3);
 
-    SetPolyG3(primitive);
-    PSX_SET_SEMI_TRANSPARENT(primitive);
-    Camera_ProjectPoint(&work->origin.x, POLY_XY(primitive, 0));
+    SetPolyG3(prim);
+    PSX_SET_SEMI_TRANSPARENT(prim);
+    Camera_ProjectPoint(&work->origin.x, POLY_XY(prim, 0));
 
     point[0] = ((rcos(work->spin_angle) * work->vertex_a.vx - rsin(work->spin_angle) * work->vertex_a.vy) >> 8) * work->scale;
     point[1] = ((rsin(work->spin_angle) * work->vertex_a.vx + rcos(work->spin_angle) * work->vertex_a.vy) >> 8) * work->scale;
@@ -178,7 +178,7 @@ MATCH static void Scene_Scenario15OrbDrawShard(const SpinEffect* spin) {
     point[0] += work->origin.x;
     point[1] += work->origin.y;
     point[2] += work->origin.z;
-    Camera_ProjectPoint(point, POLY_XY(primitive, 1));
+    Camera_ProjectPoint(point, POLY_XY(prim, 1));
 
     point[0] = ((rcos(work->spin_angle) * work->vertex_b.vx - rsin(work->spin_angle) * work->vertex_b.vy) >> 8) * work->scale;
     point[1] = ((rsin(work->spin_angle) * work->vertex_b.vx + rcos(work->spin_angle) * work->vertex_b.vy) >> 8) * work->scale;
@@ -186,7 +186,7 @@ MATCH static void Scene_Scenario15OrbDrawShard(const SpinEffect* spin) {
     point[0] += work->origin.x;
     point[1] += work->origin.y;
     point[2] += work->origin.z;
-    Camera_ProjectPoint(point, POLY_XY(primitive, 2));
+    Camera_ProjectPoint(point, POLY_XY(prim, 2));
 
     fade = work->fade;
     tmp  = fade;
@@ -199,9 +199,9 @@ MATCH static void Scene_Scenario15OrbDrawShard(const SpinEffect* spin) {
         }
     }
 
-    setRGB0(primitive, shade, shade, 0);
-    setRGB1(primitive, 0, 0, 0);
-    setRGB2(primitive, 0, 0, 0);
+    setRGB0(prim, shade, shade, 0);
+    setRGB1(prim, 0, 0, 0);
+    setRGB2(prim, 0, 0, 0);
 
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_G3));
 }
