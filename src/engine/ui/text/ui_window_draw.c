@@ -89,7 +89,8 @@ MATCH void UI_WindowDraw(u16 x, u16 y, u16 width, u16 height, s32 frame_flags, u
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
 }
 
-MATCH void func_801AE984(s32 sprite_x, s32 sprite_y, s32 texture_index, s32 dimmed) {
+/* func_801AE984 */
+MATCH void UI_GlyphDraw(s32 sprite_x, s32 sprite_y, s32 texture_index, s32 dimmed) {
     SPRT_8* sprite;
 
     GFX_AddDrawMode(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));

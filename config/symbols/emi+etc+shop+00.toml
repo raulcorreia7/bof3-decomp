@@ -102,7 +102,11 @@ Shop_CampRestWaitFade = { addr = 0x801D6668, type = "func", source = "Step 4 of 
 Shop_CampRestDone = { addr = 0x801D66AC, type = "func", source = "Step 5 of g_ShopCampRestStepHandlers, referenced nowhere else; its role is the index" }
 Shop_CampRestWaitMessage = { addr = 0x801D66C8, type = "func", source = "Step 6 of g_ShopCampRestStepHandlers, referenced nowhere else; its role is the index" }
 SAVE_DrawSlots = { addr = 0x801D67B0, type = "func", source = "Draws the visible rows of the shop stock list from g_SaveSlotFirst for g_SaveSlotCount rows, and the panel header." }
+Shop_RestoreParty = { addr = 0x801D68D0, type = "func", source = "restores HP and AP of the party slots, optionally resetting the slots" }
 SAVE_BuildSlotImage = { addr = 0x801D69E0, type = "func", source = "Builds the save image at D_801448D8: copies g_ScenarioState, the party order and the five-byte name, sums the image and stores the sum in D_800C1A70." }
+Menu_SaveCopySlotRow = { addr = 0x801D6CE4, type = "func", source = "copies the save slot row from the source record" }
+Menu_InnDrawChoiceWindow = { addr = 0x801D6D6C, type = "func", source = "draws the window and frame of the inn choice at the strip position" }
+Shop_ClearScreenTile = { addr = 0x801D6E94, type = "func", source = "clears the screen tile after the inn or camp rest" }
 SAVE_FormatSlot = { addr = 0x801D7080, type = "func", source = "Formats the play time and leader level line of a save slot." }
 Menu_ClearSaveSlots = { addr = 0x801D7208, type = "func", source = "byte twin of the start/08 routine" }
 Menu_RunInoculation = { addr = 0x801D7344, type = "func", source = "Inoculation screen: runs g_InoculationStepHandlers by sub step; the window lists the Character inoculations bits at 10 zenny per level." }
@@ -116,6 +120,8 @@ Menu_InoculationQuitMessage = { addr = 0x801D7CC8, type = "func", source = "Step
 Menu_InoculationRefuseMessage = { addr = 0x801D7D48, type = "func", source = "Step 7 of g_InoculationStepHandlers, referenced nowhere else; its role is the index" }
 Menu_SwapBytes = { addr = 0x801D7E08, type = "func", source = "Swaps the two bytes that two pointers address; the shop callers pass entries of the party order D_80144F5A and of D_801E6244." }
 Menu_DrawInoculationWindow = { addr = 0x801D7E1C, type = "func", source = "Draws the inoculation list of a party member: each inoculation name, highlighted when held, grey when the party cannot pay 10 zenny per level." }
+Menu_InoculationDrawPanel = { addr = 0x801D8050, type = "func", source = "draws the inoculation panel for the member at the position" }
+Menu_InoculationDrawCursor = { addr = 0x801D81B4, type = "func", source = "draws the cursor of the inoculation messages" }
 Menu_DrawCharacterWindow = { addr = 0x801D826C, type = "func", source = "Draws the window of one party member of the Bate menu from g_Characters: portrait, name, level, poison and confusion labels, HP and AP values and the experience bar." }
 Menu_DrawStatPanel = { addr = 0x801D86D4, type = "func", source = "Draws the stat panel of party member palette_index at panel_x, panel_y: the power, defense, intelligence and agility labels with their u16 values from the character record, the status text when the status byte is not GAME_NONE, and the panel border sprite runs." }
 Menu_DrawEquipmentPanel = { addr = 0x801D8A0C, type = "func", source = "Draws the equipment panel of character record_index: the filled panel, the EQUIP caption, the emblem and six rows with the weapon, shield, helmet, armor and two accessories, each with its row icon." }
@@ -161,7 +167,11 @@ Menu_PartySwapReplaceOpen = { addr = 0x801DE88C, type = "func", source = "Step 0
 Menu_PartySwapReplaceWait = { addr = 0x801DE8E8, type = "func", source = "Step 1 of g_PartySwapReplaceStepHandlers, referenced nowhere else; its role is the index" }
 Menu_PartySwapReplaceChoose = { addr = 0x801DE944, type = "func", source = "Step 2 of g_PartySwapReplaceStepHandlers, referenced nowhere else; its role is the index" }
 Menu_PartySwapReplaceEnd = { addr = 0x801DEE20, type = "func", source = "Step 3 of g_PartySwapReplaceStepHandlers, referenced nowhere else; its role is the index" }
+Menu_PartySwapSlideRows = { addr = 0x801DEE64, type = "func", source = "slides the party rows in by their count" }
 Menu_SwapBytes_801DF464 = { addr = 0x801DF464, type = "func", source = "Swaps the two bytes that two pointers address; same bytes as Menu_SwapBytes at 0x801D7E08." }
+Menu_PartySwapApply = { addr = 0x801DF478, type = "func", source = "swaps the picked members in the field order" }
+Menu_PartySwapDrawRows = { addr = 0x801DF6A8, type = "func", source = "draws the party rows at the slot positions" }
+Menu_PartySwapClearScreen = { addr = 0x801DF90C, type = "func", source = "clears the screen tile for the party swap" }
 Menu_RunSkillInk = { addr = 0x801DF978, type = "func", source = "Skill ink screen: runs g_SkillInkStepHandlers by sub step; spends a Skill Ink item to teach a character an ability." }
 Menu_SkillInkOpen = { addr = 0x801DF9B4, type = "func", source = "Step 0 of g_SkillInkStepHandlers, referenced nowhere else; its role is the index" }
 Menu_SkillInkChooseCommand = { addr = 0x801DF9EC, type = "func", source = "Step 1 of g_SkillInkStepHandlers, referenced nowhere else; its role is the index" }
@@ -196,6 +206,7 @@ Shop_RunStep9Sub2 = { addr = 0x801E2590, type = "func", source = "step 2 of g_Sh
 Shop_Step9Sub2Step0 = { addr = 0x801E25CC, type = "func", source = "Step 0 of g_ShopStep9Sub2StepHandlers, referenced nowhere else; its role is the index" }
 Shop_Step9Sub2Step1 = { addr = 0x801E2610, type = "func", source = "Step 1 of g_ShopStep9Sub2StepHandlers, referenced nowhere else; its role is the index" }
 Shop_Step9Sub2Step2 = { addr = 0x801E262C, type = "func", source = "Step 2 of g_ShopStep9Sub2StepHandlers, referenced nowhere else; its role is the index" }
+Shop_RunPanelMode = { addr = 0x801E27BC, type = "func", source = "runs the panel mode routine of the current panel" }
 Menu_IdleStep = { addr = 0x801E2800, type = "func", source = "the empty step-0 handler every shop panel state table starts with" }
 Menu_MessagePanel = { addr = 0x801E2808, type = "func", source = "panel mode 0 of the shop: the full-width header bar with a message" }
 UI_PanelSlideOutTask_801E2948 = { addr = 0x801E2948, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }
@@ -253,8 +264,11 @@ Shop_Panel17Step2 = { addr = 0x801E44A0, type = "func", source = "Step 2 of g_Sh
 Shop_SkillInkCountPanel = { addr = 0x801E44E0, type = "func", source = "Mode 18 of g_ShopPanelModeHandlers, referenced nowhere else; its role is the index" }
 UI_PanelSlideOutOption_801E4540 = { addr = 0x801E4540, type = "func", source = "same body as emi/etc/game/00@0x801996FC UI_PanelSlideOutOption" }
 UI_PanelSlideLeft_801E4580 = { addr = 0x801E4580, type = "func", source = "the step that slides a menu panel left by one step until it reaches its limit; same shape as UI_PanelSlideLeft" }
+Shop_IsTypeEnabled = { addr = 0x801E4C2C, type = "func", source = "tests the party menu flag of the item class" }
 Party_HasSkill = { addr = 0x801E4D4C, type = "func", source = "Returns whether item_id is in the seven character item rows or the 128-entry item list." }
 Menu_DrawCuePanel = { addr = 0x801E4DF4, type = "func", source = "draws the shop cue text panel window and frame" }
+Shop_DrawPortraitPanel = { addr = 0x801E4E9C, type = "func", source = "draws the portrait panel of the shop" }
+Shop_DrawPortraitSprite = { addr = 0x801E4FC8, type = "func", source = "draws one portrait atlas sprite with the shade mode" }
 g_MenuScreenStepHandlers = { addr = 0x801E5144, source = "the 11 step handlers of the shop, called by Shop_DispatchStep and indexed by the menu step byte g_MenuStep.step" }
 g_ShopScreenStepHandlers = { addr = 0x801E5170, source = "5 sub-step handlers of step 2 of the shop, called by func_801D10E4 (the step 2 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_ShopOpenStepHandlers = { addr = 0x801E5184, source = "2 handlers of sub-step 0 of step 2 of the shop, called by func_801D1120 (the sub-step 0 handler of step 2) and indexed by the menu sub-sub-step byte g_MenuStep.state" }

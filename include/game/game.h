@@ -226,7 +226,8 @@ typedef struct ActorToss {
 ASSERT_SIZE(ActorToss, 0x8);
 
 extern ActorToss s_ActorTossArcs[3];
-extern Callback  D_801C8120[3];
+/* D_801C8120 */
+extern Callback  g_ActorAnimOnceModeHandlers[3];
 
 /* D_801C812C */
 /* The modes of a rock actor (ACTOR_TYPE_ROCK), selected by header.mode. */
@@ -241,7 +242,8 @@ typedef enum ActorRockMode {
 } ActorRockMode;
 
 extern Callback g_ActorRockModeHandlers[ACTOR_ROCK_MODE_COUNT];
-extern Callback D_801C8144[4];
+/* D_801C8144 */
+extern Callback g_ActorProjectileModeHandlers[4];
 
 /* D_801C8154 */
 /* The modes of a block actor (ACTOR_TYPE_BLOCK), selected by header.mode. */
@@ -269,7 +271,7 @@ extern Callback           g_ActorDebrisFallStepHandlers[2];
 /* g_ActorDebrisDriftStepHandlers */
 extern Callback           g_ActorDebrisDriftStepHandlers[2];
 /* D_801C81C0 */
-extern Callback           g_ActorFacingProbeModeHandlers[3];
+extern Callback           g_ActorFacingScanModeHandlers[3];
 /* D_801C81CC */
 extern Callback           g_ActorValuePopupModeHandlers[4];
 extern Callback           g_TaskModeHandlers[105];
@@ -319,13 +321,16 @@ extern u8                 s_RouteStepScratch[32];
 extern s8                 s_EntityPlacementOffsets[32];
 /* D_801CD0AC */
 extern Callback           g_PartyLeaderModeHandlers[15];
-extern Callback           D_801CD0E8[3];
+/* D_801CD0E8 */
+extern Callback           g_PartyLeaderStepHandlers[3];
 extern u16                D_801CD0F4[4];
 /* D_801CD0FC */
 extern Callback           g_GameLeaderSwitchStepHandlers[5];
 extern Callback           D_801CD110[2];
-extern Callback           D_801CD118[2];
-extern Callback           D_801CD120[4];
+/* D_801CD118 */
+extern Callback           g_GameBattleGatherStepHandlers[2];
+/* D_801CD120 */
+extern Callback           g_ActorLeaderExamineStepHandlers[4];
 /* D_801CD130 */
 extern Callback           g_AreaClimbStepHandlers[4];
 /* D_801CD140 */
@@ -334,7 +339,8 @@ extern Callback           g_AreaClimbMountStepHandlers[5];
 extern Callback           g_AreaClimbDismountStepHandlers[4];
 /* D_801CD164 */
 extern Callback           g_PersonalActions[19];
-extern Callback           D_801CD1B0[2];
+/* D_801CD1B0 */
+extern Callback           g_AreaSearchStepHandlers[2];
 /* D_801CD1B8 */
 extern u8                 s_EncounterStepThresholds[16];
 /* D_801CD1C8 */
@@ -404,7 +410,8 @@ extern Callback  g_PartyFloorDamageStepHandlers[2];
 extern u8        D_801CD384[128];
 /* D_801CD404 */
 extern Callback  g_PartyFollowerModeHandlers[15];
-extern Callback  D_801CD440[2];
+/* D_801CD440 */
+extern Callback  g_PartyFollowerStepHandlers[2];
 /* D_801CD448 */
 extern Callback  g_AreaClimbFollowerStepHandlers[4];
 /* D_801CD458 */

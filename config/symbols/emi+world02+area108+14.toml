@@ -5,7 +5,9 @@ jtbl_801F2C1C = { addr = 0x801F2C1C, type = "Callback", size = 0x28, source = "T
 Area_ZombieDragonShardsRun = { addr = 0x801F2C44, type = "func", source = "Dispatches the shard effect's mode routines; port routine at the same address as evidence" }
 Area_ZombieDragonShardsStart = { addr = 0x801F2C88, type = "func", source = "Sets up the shards and splits the model; port routine as evidence" }
 Area_ZombieDragonShardsBurst = { addr = 0x801F2CC8, type = "func", source = "Steps the pieces and draws the shards; port routine as evidence" }
+Area_ClearFollowerAndSelf = { addr = 0x801F2D18, type = "func", source = "clears party actor 1 and the running actor" }
 Area_ZombieDragonDrawShard = { addr = 0x801F2D40, type = "func", source = "Draws one shard as a textured quad; port routine as evidence" }
+Area_ZombieDragonShardInit = { addr = 0x801F2F1C, type = "func", source = "seeds a shard sprite at the actor with a random normal" }
 Area_ZombieDragonInitShards = { addr = 0x801F2FC8, type = "func", source = "Initialises the 16 shard records; port routine as evidence" }
 Area_ZombieDragonDrawShards = { addr = 0x801F3034, type = "func", source = "Steps and draws every active shard; port routine as evidence" }
 Area_ZombieDragonShardFly = { addr = 0x801F30FC, type = "func", source = "Moves a shard outward and expands it; port routine as evidence" }
@@ -23,9 +25,13 @@ Area_ZombieDragonDiscEnd = { addr = 0x801F3B18, type = "func", source = "Sets ev
 Area_DrawScreenTint = { addr = 0x801F3BA0, type = "func", source = "Draws a semi-transparent tile over the whole screen in the colour of the task tint." }
 Area_ZombieDragonRefreshSprites = { addr = 0x801F3C84, type = "func", source = "Resets the sprite records of the party and objects; port routine as evidence" }
 GFX_DrawShadedDisc = { addr = 0x801F3D90, type = "func", source = "Fans 32 POLY_G3 around (x, y), each spanning 128 of the 4096-step angle and reaching radius through rcos and rsin; the centre vertex uses center_shade, the rim vertices rim_shade." }
+Area_CellPaletteFlash = { addr = 0x801F3F34, type = "func", source = "sets the cell palette at timer 1 and 5 then ends at 15" }
 Area_RunStep = { addr = 0x801F3FF8, type = "func", source = "dispatch table indexed by the actor header.step" }
 Area_AdvanceActorStepOp = { addr = 0x801F403C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_ExpandQuadRun = { addr = 0x801F405C, type = "func", source = "grows the quad for 108 frames while script var is 0xE" }
 Area_AdvanceActorStepOp_801F4108 = { addr = 0x801F4108, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_DrawExpandQuad = { addr = 0x801F4160, type = "func", source = "draws a screen quad grown by the step" }
+Area_ChoiceSetStoryFlag = { addr = 0x801F4298, type = "func", source = "sets story flag 0x1E or 0x1F by the message answer" }
 UI_MessageClearRequest = { addr = 0x801F4320, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 0 and g_SceneEventSelection to AREA_RESET_VARIANT." }
 UI_MessageClear = { addr = 0x801F4360, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 5 and g_SceneEventSelection to 0xFF." }
 Area_ClearScriptVar1Pair0 = { addr = 0x801F43A4, type = "func", source = "Clears bits 0 and 1 of script variable 1; port routine as evidence" }
@@ -35,10 +41,13 @@ Area_ClearScriptVar1Pair3 = { addr = 0x801F43F8, type = "func", source = "Clears
 Area_PlaceActor = { addr = 0x801F4918, type = "func", source = "AREA_PLACE_ACTOR macro" }
 Area_PlaceActor_801F4998 = { addr = 0x801F4998, type = "func", source = "AREA_PLACE_ACTOR macro" }
 Area_RunSubStep = { addr = 0x801F4B14, type = "func", source = "dispatch table indexed by the actor unk_04" }
+Area_FadeActorInit = { addr = 0x801F4B58, type = "func", source = "allocates a fade palette and starts a black tint fade" }
 Area_ReserveActorSlot = { addr = 0x801F4D60, type = "func", source = "finds a free actor slot or backs up the script" }
 Area_PauseBGM = { addr = 0x801F4EBC, type = "func", source = "pauses the BGM" }
 Area_ResumeBGM = { addr = 0x801F4EE4, type = "func", source = "resumes the BGM" }
+Area_ScriptWaitLowerCells = { addr = 0x801F4F0C, type = "func", source = "lowers the cells once the area change is requested" }
 Area_TestCellFacing = { addr = 0x801F4F60, type = "func", source = "finds the cell and facing entry" }
+Area_SetCellsRaised = { addr = 0x801F55F0, type = "func", source = "raises or lowers the four listed cells by height and code" }
 Area_DoNothing = { addr = 0x801F56E0, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 g_AreaZombieDragonShardsModeHandlers = { addr = 0x801F56E8, source = "routine table dispatched by Area_ZombieDragonShardsRun (Mode byte)" }
 g_AreaZombieDragonDiscModeHandlers = { addr = 0x801F56FC, source = "routine table dispatched by Area_ZombieDragonDiscRun (Mode byte)" }

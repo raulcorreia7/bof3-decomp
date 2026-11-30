@@ -140,7 +140,7 @@ MATCH bool Area_EncounterPlaceParty(void) {
         for (i = 0; i < ARRAY_COUNT(s_EncounterOriginNudges); i++) {
             x = g_EncounterOriginX + s_EncounterOriginNudges[i].x;
             y = g_EncounterOriginY + s_EncounterOriginNudges[i].y;
-            if (((func_801C7518(x, y, 1) & BYTE_MASK) != 0) && ((func_801C7824(D_80143F2A, D_80143F2A, FIX_INT(x), FIX_INT(y)) & BYTE_MASK) != 0)) {
+            if (((func_801C7518(x, y, 1) & BYTE_MASK) != 0) && ((Area_CanWalkBetween(D_80143F2A, D_80143F2A, FIX_INT(x), FIX_INT(y)) & BYTE_MASK) != 0)) {
                 break;
             }
         }
@@ -251,7 +251,7 @@ loop:
         cand_half = D_801CD944[count & BYTE_MASK].key;
         cand_x    = g_AreaEncounterPlacement.party[count & BYTE_MASK].x.fixed;
         cand_y    = g_AreaEncounterPlacement.party[count & BYTE_MASK].y.fixed;
-        if ((func_801C7498(base_x, base_y, cand_x, cand_y, half, cand_half) & BYTE_MASK) == 0) {
+        if ((Area_IsWithinReach(base_x, base_y, cand_x, cand_y, half, cand_half) & BYTE_MASK) == 0) {
             return 0;
         }
     }
@@ -259,8 +259,8 @@ loop:
     if ((count & BYTE_MASK) < 3u) {
         goto loop;
     }
-    return (func_801C7824(COORD_INT(g_AreaEncounterPlacement.origin.x), COORD_INT(g_AreaEncounterPlacement.origin.y), COORD_INT(g_AreaEncounterPlacement.party[entity_index & BYTE_MASK].x),
-                          COORD_INT(g_AreaEncounterPlacement.party[entity_index & BYTE_MASK].y)) &
+    return (Area_CanWalkBetween(COORD_INT(g_AreaEncounterPlacement.origin.x), COORD_INT(g_AreaEncounterPlacement.origin.y), COORD_INT(g_AreaEncounterPlacement.party[entity_index & BYTE_MASK].x),
+                                COORD_INT(g_AreaEncounterPlacement.party[entity_index & BYTE_MASK].y)) &
             BYTE_MASK) != 0;
 }
 
@@ -406,7 +406,7 @@ MATCH bool func_801C6DCC(void) {
                 if (inner >= (Party_CountOrder(PARTY_ORDER_BATTLE) & BYTE_MASK)) {
                     break;
                 }
-                if ((func_801C7824(COORD_INT(g_AreaEncounterPlacement.party[inner].x), COORD_INT(g_AreaEncounterPlacement.party[inner].y), *(s16*)(field - 4), *(s16*)field) & BYTE_MASK) != 0) {
+                if ((Area_CanWalkBetween(COORD_INT(g_AreaEncounterPlacement.party[inner].x), COORD_INT(g_AreaEncounterPlacement.party[inner].y), *(s16*)(field - 4), *(s16*)field) & BYTE_MASK) != 0) {
                     flag = 1;
                     D_801CD8C4 += 1;
                     break;
@@ -440,7 +440,7 @@ MATCH bool func_801C6EE0(s32 entry_count, s32 pos_x, s32 pos_y, s32 reach) {
             u8 slot;
 
             slot = fields[-7];
-            if (!(func_801C7498(pos_x, pos_y, *(s32*)(fields - 4), *(s32*)(fields), probe_reach & BYTE_MASK, ENCOUNTER_ENEMIES[slot].reach) & BYTE_MASK)) {
+            if (!(Area_IsWithinReach(pos_x, pos_y, *(s32*)(fields - 4), *(s32*)(fields), probe_reach & BYTE_MASK, ENCOUNTER_ENEMIES[slot].reach) & BYTE_MASK)) {
                 return 0;
             }
             fields += 0xC;

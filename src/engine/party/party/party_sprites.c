@@ -90,7 +90,7 @@ MATCH void Party_BattlersBuild(u32 order) {
                 GFX_PaletteAllocFade(SELF(void), -4, -8, 0, 0);
             }
         } else {
-            func_801C3204();
+            Party_SetFieldFlagsByStatus();
         }
     }
 }

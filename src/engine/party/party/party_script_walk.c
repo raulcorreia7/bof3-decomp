@@ -68,7 +68,7 @@ MATCH void Party_ScriptWalkRead(void) {
             }
             Script_Request(SELF(Actor)->direction);
             g_Game.current->status.field.flags.unsigned_value &= 0xFB;
-            func_801C3204();
+            Party_SetFieldFlagsByStatus();
             SELF(Actor)->header.mode = 1;
             ACTOR_CLEAR_STEP();
             SELF(Actor)->work[0]      = 0;
@@ -174,7 +174,7 @@ MATCH void Party_ScriptWalkWaitMessage(void) {
 MATCH void Party_ScriptWalkFadeOut(void) {
     u8 flags;
 
-    if ((u8)func_801C29A0(4) == 0)
+    if ((u8)Area_StepFadeOut(4) == 0)
         return;
     flags                         = g_Game.current->u.field.flags;
     g_Game.current->u.field.flags = (flags & 0xFD);
@@ -184,7 +184,7 @@ MATCH void Party_ScriptWalkFadeOut(void) {
 /* func_801B707C */
 /* Fades the actor back in and restores its palette. */
 MATCH void Party_ScriptWalkFadeIn(void) {
-    if (func_801C27E0(4) & BYTE_MASK) {
+    if (Area_StepFadeIn(4) & BYTE_MASK) {
         g_Game.current->u.field.flags &= 0xFB;
         SELF(Actor)->work[0] = 1;
     }
@@ -236,7 +236,7 @@ MATCH void Party_FadeInStart(void) {
 /* func_801B7344 */
 /* Waits for the fade-in to end, then returns the actor to mode 1. */
 MATCH void Party_FadeInWait(void) {
-    if (func_801C27E0(8) & BYTE_MASK) {
+    if (Area_StepFadeIn(8) & BYTE_MASK) {
         g_Game.current->u.field.mode.unsigned_value = 0;
         SELF(Actor)->header.mode                    = 1;
         ACTOR_CLEAR_STEP();

@@ -532,9 +532,9 @@ NON_MATCHING s32 func_801A1C5C(s32 x, s32 y, s32 route, s32 unused) {
             if (!(x & HALF_MASK)) {
                 sum += AREA_CELL_BLOCKED((along - 1) & HALF_MASK, row);
             }
-            sum += func_801A21EC(x, y);
-            sum += func_801A21EC(x + COORD_HALF, y);
-            sum += func_801A21EC(x - COORD_HALF, y);
+            sum += Area_IsStepTooHighAt(x, y);
+            sum += Area_IsStepTooHighAt(x + COORD_HALF, y);
+            sum += Area_IsStepTooHighAt(x - COORD_HALF, y);
             break;
         }
         case FACING_DOWN:
@@ -557,9 +557,9 @@ NON_MATCHING s32 func_801A1C5C(s32 x, s32 y, s32 route, s32 unused) {
                     sum += AREA_CELL_BLOCKED((along - 1) & HALF_MASK, row);
                 }
             }
-            sum += func_801A21EC(x, y);
-            sum += func_801A21EC(x + COORD_HALF, y);
-            sum += func_801A21EC(x - COORD_HALF, y);
+            sum += Area_IsStepTooHighAt(x, y);
+            sum += Area_IsStepTooHighAt(x + COORD_HALF, y);
+            sum += Area_IsStepTooHighAt(x - COORD_HALF, y);
             break;
         case FACING_RIGHT:
             if (x & HALF_MASK) {
@@ -575,9 +575,9 @@ NON_MATCHING s32 func_801A1C5C(s32 x, s32 y, s32 route, s32 unused) {
             if (!(y & HALF_MASK)) {
                 sum += AREA_CELL_BLOCKED(column, (along - 1) & HALF_MASK);
             }
-            sum += func_801A21EC(x, y);
-            sum += func_801A21EC(x, y + COORD_HALF);
-            sum += func_801A21EC(x, y - COORD_HALF);
+            sum += Area_IsStepTooHighAt(x, y);
+            sum += Area_IsStepTooHighAt(x, y + COORD_HALF);
+            sum += Area_IsStepTooHighAt(x, y - COORD_HALF);
             break;
         default:
             sum = 1;
@@ -668,7 +668,7 @@ MATCH s32 func_801A1ED8(s32 x, s32 y, s32 route, s32 unused) {
             sum = 1;
             goto done;
     }
-    sum += func_801A21EC(x, y);
+    sum += Area_IsStepTooHighAt(x, y);
 done:
     return sum != 0;
 }

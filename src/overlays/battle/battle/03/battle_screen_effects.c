@@ -203,14 +203,16 @@ MATCH void func_801E6B28(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-MATCH void func_801E6BC8(void) {
+/* func_801E6BC8 */
+MATCH void Battle_ScreenFlashWaitAnim(void) {
     if (Script_AnimStepLoop() != 0u) {
         SELF(PartyMember)->header.mode++;
         SELF(PartyMember)->unk_09 = 0x10;
     }
 }
 
-MATCH void func_801E6C20(void) {
+/* func_801E6C20 */
+MATCH void Battle_ScreenFlashCountdown(void) {
     volatile u16* gate;
     u8            count;
     u16           half;

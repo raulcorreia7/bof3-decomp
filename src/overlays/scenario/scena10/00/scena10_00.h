@@ -28,7 +28,7 @@ extern u8      D_801FE874[];
 /* The g_SceneFlags bit the scene trigger row flags count from. */
 #define SCENE_TRIGGER_FLAG_BASE 0x20
 
-/* The scene trigger rows func_801FD5C0 and func_801FD734 search by cell. */
+/* The scene trigger rows Scene_PickUpItem and Scene_SelectPickupScript search by cell. */
 typedef struct SceneTriggerRow {
     u8  flag;   /* +0x0 - flag bit index, offset by SCENE_TRIGGER_FLAG_BASE, in g_SceneFlags */
     u8  script; /* +0x1 - Script_Select selector */
@@ -65,7 +65,7 @@ extern u8  D_801FE9D8;
 extern u8  D_801FE9DC;
 /* D_801FE97C */
 
-/* The two end-of-pan actors of func_801FC900: spawn a type 0x13 actor on layer 0x40 with the given x and z scene rotation and the current y. */
+/* The two end-of-pan actors of Scene_Mode12Run: spawn a type 0x13 actor on layer 0x40 with the given x and z scene rotation and the current y. */
 #define SCENA10_SPAWN_ANGLED_ACTOR(angle_x, angle_z)                                  \
     do {                                                                              \
         u8 slot;                                                                      \

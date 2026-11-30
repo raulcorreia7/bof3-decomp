@@ -28,7 +28,8 @@ MATCH void Area_ZombieDragonShardsBurst(void) {
     }
 }
 
-MATCH void func_801F2D18(void) {
+/* func_801F2D18 */
+MATCH void Area_ClearFollowerAndSelf(void) {
     g_PartyActors[1].header.flags = 0;
     Actor_Clear();
 }
@@ -64,7 +65,8 @@ MATCH void Area_ZombieDragonDrawShard(void* sprite) {
     Area_CellAddPrim(work->origin.x, work->origin.y, 2, sizeof(POLY_FT4));
 }
 
-MATCH void func_801F2F1C(AreaSprite* work) {
+/* func_801F2F1C */
+MATCH void Area_ZombieDragonShardInit(AreaSprite* work) {
     volatile Actor* scratch;
 
     scratch        = SELF(Actor);
@@ -88,7 +90,7 @@ MATCH void Area_ZombieDragonInitShards(void) {
     D_801F63EC = MEM_PTR(u8, AREA_WORK);
     i          = 0u;
     do {
-        func_801F2F1C((AreaSprite*)D_801F63EC);
+        Area_ZombieDragonShardInit((AreaSprite*)D_801F63EC);
         D_801F63EC += 0x28;
         i += 1u;
     } while (i < 16u);
@@ -414,7 +416,8 @@ MATCH void Area_ZombieDragonRefreshSprites(void) {
 
 #include "shared/GFX_DrawShadedDisc.h"
 
-MATCH void func_801F3F34(void) {
+/* func_801F3F34 */
+MATCH void Area_CellPaletteFlash(void) {
     Actor* actor;
 
     SELF(Actor)->timer++;
@@ -445,12 +448,13 @@ MATCH void Area_AdvanceActorStepOp(void) {
     actor->header.step++;
 }
 
-MATCH void func_801F405C(void) {
+/* func_801F405C */
+MATCH void Area_ExpandQuadRun(void) {
     u8 value;
 
     if (*g_ScriptVars == 0xE) {
         value = SELF(Actor)->timer;
-        func_801F4160(value, value);
+        Area_DrawExpandQuad(value, value);
         SELF(Actor)->timer += 1;
         if (SELF(Actor)->timer >= 109U) {
             g_AreaSceneMode = 1;
@@ -475,7 +479,8 @@ MATCH void func_801F4128(void) {
     }
 }
 
-MATCH void func_801F4160(s32 step, s32 shade) {
+/* func_801F4160 */
+MATCH void Area_DrawExpandQuad(s32 step, s32 shade) {
     POLY_FT4* prim;
     long      depth;
     long      flag;
@@ -496,7 +501,8 @@ MATCH void func_801F4160(s32 step, s32 shade) {
     GFX_AddPrim(GFX_LAYER_SCENE_BACK, 0x28);
 }
 
-MATCH void func_801F4298(void) {
+/* func_801F4298 */
+MATCH void Area_ChoiceSetStoryFlag(void) {
     u8* flags;
     u8  flag;
 
@@ -599,7 +605,7 @@ MATCH void func_801F4414(void) {
             if (!SYS_TestFlag(g_SceneEventFlags, 0x18)) {
                 g_CurrentActor->unk_77 = 1;
             } else if (!SYS_TestFlag(g_SceneEventFlags, 0x19)) {
-                func_801F55F0(1);
+                Area_SetCellsRaised(1);
                 g_CurrentActor->unk_77 = 2;
             } else if (!SYS_TestFlag(g_SceneEventFlags, 0x1A)) {
                 g_CurrentActor->unk_77 = 3;
@@ -626,7 +632,7 @@ MATCH void func_801F4414(void) {
                 }
             }
             Scene_SetupParty(mask);
-            func_801F55F0(0);
+            Area_SetCellsRaised(0);
             step                   = index + 4;
             g_CurrentActor->unk_77 = step;
             break;
@@ -708,7 +714,8 @@ MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
 }
 
-MATCH void func_801F4B58(void) {
+/* func_801F4B58 */
+MATCH void Area_FadeActorInit(void) {
     Actor* flags_set;
     Actor* flags_clear;
     Actor* tint;
@@ -810,9 +817,10 @@ MATCH void Area_ResumeBGM(void) {
     SND_BGMResume(g_SndBGMId);
 }
 
-MATCH void func_801F4F0C(void) {
+/* func_801F4F0C */
+MATCH void Area_ScriptWaitLowerCells(void) {
     if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
-        func_801F55F0(0);
+        Area_SetCellsRaised(0);
     } else {
         g_ScriptState->cursor -= 2;
     }
@@ -958,7 +966,8 @@ MATCH void func_801F50F0(void) {
     }
 }
 
-MATCH void func_801F55F0(u8 raise) {
+/* func_801F55F0 */
+MATCH void Area_SetCellsRaised(u8 raise) {
     u8  i;
     s16 x;
     s16 y;

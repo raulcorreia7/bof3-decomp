@@ -2,9 +2,9 @@
 #include "shop_00.h"
 #include "area/map.h"
 
-static void func_801D8050(s32 panel_x);
+static void Menu_InoculationDrawPanel(s32 panel_x);
 static void Menu_DrawInoculationWindow(u8 slot, s32 x, s32 y, s32 style, u8 cursor);
-static u8   func_801D81B4(u8* cursor_byte, s32 palette_index);
+static u8   Menu_InoculationDrawCursor(u8* cursor_byte, s32 palette_index);
 
 /* func_801D7344 */
 MATCH void Menu_RunInoculation(void) {
@@ -21,7 +21,7 @@ MATCH void Menu_InoculationSlideIn(void) {
     if (*timer == 6) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     }
-    func_801D8050(1);
+    Menu_InoculationDrawPanel(1);
     Menu_DrawInoculationWindow(D_80148656, (*timer << 5) + 0x98, 63, 0, 0xFF);
     count  = *timer - 1;
     *timer = count;
@@ -44,7 +44,7 @@ MATCH void Menu_InoculationChooseMember(void) {
     s32 input;
 
     count = Party_CountOrder(PARTY_ORDER_FIELD);
-    func_801D8050(0);
+    Menu_InoculationDrawPanel(0);
     WinDrawCueText(28, 21, 0x63);
     cursor = &D_80148656;
     Menu_DrawInoculationWindow(*cursor, 152, 63, 0, 0xFF);
@@ -97,7 +97,7 @@ MATCH void Menu_InoculationChooseType(void) {
     u8* cursor;
     u8  id;
 
-    func_801D8050(0);
+    Menu_InoculationDrawPanel(0);
     cursor = &D_8014865D;
     WinDrawCueText(28, 21, (u16)((s8)*cursor + 0x65));
     Menu_DrawInoculationWindow(D_80148656, 152, 63, 0, 0xFF);
@@ -142,7 +142,7 @@ MATCH void Menu_InoculationConfirm(void) {
     u8*  state;
     u32* turns_left;
 
-    func_801D8050(0);
+    Menu_InoculationDrawPanel(0);
     WinDrawCueText(28, 21, 0x6D);
     state = &D_80148656;
     Menu_DrawInoculationWindow(state[0], 152, 63, 0, D_8014865D);
@@ -168,7 +168,7 @@ MATCH void Menu_InoculationConfirm(void) {
 MATCH void Menu_InoculationSlideOut(void) {
     u8 count;
 
-    func_801D8050(1);
+    Menu_InoculationDrawPanel(1);
     Menu_DrawInoculationWindow(D_80148656, D_80148654 * 0x20 + 0x98, 63, 0, 0xFF);
     count      = D_80148654 + 1;
     D_80148654 = count;
@@ -186,9 +186,9 @@ MATCH void Menu_InoculationDoneMessage(void) {
 
     state = &D_80148656;
     Menu_DrawInoculationWindow(state[0], 152, 63, 0, D_8014865D);
-    func_801D8050(0);
+    Menu_InoculationDrawPanel(0);
     Menu_DrawCursorFrame(17U, (((s8)state[0] * 0x36) + 0x3E) & 0xFFFE, 128, 52, 0U, 6);
-    if (func_801D81B4(state + 5, 15) & BYTE_MASK) {
+    if (Menu_InoculationDrawCursor(state + 5, 15) & BYTE_MASK) {
         g_Characters[g_Game.members[(s8)state[0]].character_index].inoculations = 1 << (s8)D_8014865D;
         Char_RebuildStats(&g_Characters[g_Game.members[(s8)state[0]].character_index]);
         D_80148651 -= 4;
@@ -202,8 +202,8 @@ MATCH void Menu_InoculationQuitMessage(void) {
 
     slot = &D_80148656;
     Menu_DrawInoculationWindow(*slot, 152, 63, 0, 0xFF);
-    func_801D8050(0);
-    if ((func_801D81B4((u8*)(slot + 5), 16) & BYTE_MASK) != 0) {
+    Menu_InoculationDrawPanel(0);
+    if ((Menu_InoculationDrawCursor((u8*)(slot + 5), 16) & BYTE_MASK) != 0) {
         count      = D_80148651;
         D_80148654 = 0;
         D_80148651 = count - 2;
@@ -216,9 +216,9 @@ MATCH void Menu_InoculationRefuseMessage(void) {
 
     slot = &D_80148656;
     Menu_DrawInoculationWindow(*slot, 152, 63, 0, 0xFF);
-    func_801D8050(0);
+    Menu_InoculationDrawPanel(0);
     Menu_DrawCursorFrame(17, (((s8)*slot * 0x36) + 0x3E) & 0xFFFE, 128, 52, 1, 6);
-    if (func_801D81B4(slot + 5, D_8014865F) & BYTE_MASK) {
+    if (Menu_InoculationDrawCursor(slot + 5, D_8014865F) & BYTE_MASK) {
         D_80148651 -= 6;
     }
 }
@@ -271,7 +271,7 @@ MATCH static void Menu_DrawInoculationWindow(u8 slot, s32 x, s32 y, s32 style, u
 
 /* Target-local declarations; the module header is owned elsewhere. */
 
-MATCH static void func_801D8050(s32 panel_x) {
+MATCH static void Menu_InoculationDrawPanel(s32 panel_x) {
     s32 s2;
     s16 s0;
     s32 s1;
@@ -305,7 +305,7 @@ loop:
     Menu_DrawZennyWindow((s2 << 5) + 0xB4, 0x26, 0, g_Zenny);
 }
 
-MATCH static u8 func_801D81B4(u8* cursor_byte, s32 palette_index) {
+MATCH static u8 Menu_InoculationDrawCursor(u8* cursor_byte, s32 palette_index) {
     u8* counter;
     u8  count;
 

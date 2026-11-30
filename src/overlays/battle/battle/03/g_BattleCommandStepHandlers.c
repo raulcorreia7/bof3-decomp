@@ -372,7 +372,7 @@ u8 g_BattleCharacterStepIds[0x28] = {
 
 /* 0x801EB258 */
 Callback g_BattlePartyActionStepHandlers[5] = {
-    (Callback)Battle_PartyWaitAnimNextStep, (Callback)Battle_PartyPayCommandAp, (Callback)Battle_PartyDoNothing_801E1ADC, (Callback)Battle_PartyStepAnim, (Callback)func_801E1B04,
+    (Callback)Battle_PartyWaitAnimNextStep, (Callback)Battle_PartyPayCommandAp, (Callback)Battle_PartyDoNothing_801E1ADC, (Callback)Battle_PartyStepAnim, (Callback)Battle_PartySetBlocked,
 };
 
 /* 0x801EB26C */

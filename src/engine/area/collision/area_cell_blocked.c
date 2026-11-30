@@ -27,7 +27,8 @@ MATCH s32 Area_CellIsBlocked(s16 cell_x, s16 cell_y) {
     }
 }
 
-MATCH s32 func_801A21EC(s32 x, s32 y) {
+/* func_801A21EC */
+MATCH s32 Area_IsStepTooHighAt(s32 x, s32 y) {
     s32 value;
 
     value = Area_HeightGet(x, y, SELF(Actor)->direction & 0x7);
@@ -38,5 +39,5 @@ MATCH s32 func_801A21EC(s32 x, s32 y) {
 }
 
 MATCH s32 func_801A223C(s32 x, s32 y) {
-    return func_801A21EC(x, y) & BYTE_MASK;
+    return Area_IsStepTooHighAt(x, y) & BYTE_MASK;
 }

@@ -239,7 +239,7 @@ MATCH void Party_LadderDownDismount(void) {
 /* func_801B81EC */
 /* Waits for the fade-in to end, then advances the ladder sub-step. */
 MATCH void Party_LadderWaitFadeIn(void) {
-    if (func_801C27E0(8) & BYTE_MASK) {
+    if (Area_StepFadeIn(8) & BYTE_MASK) {
         SELF(Actor)->work[1]++;
     }
 }

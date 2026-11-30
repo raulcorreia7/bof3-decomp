@@ -119,7 +119,7 @@ extern const char g_MenuInventoryCountFormat[];
 void        Menu_DrawFormationPreview(u16 x, u16 y, u8 index, u8 blink, s32 angle);
 /* func_801AF930 */
 void        UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u8 cost, u8 flags);
-extern void func_801D2978(void);
+extern void Shisu_UpdateBaseScale(void);
 /* func_801D2C0C */
 extern void Shisu_RunBase(void);
 /* func_801D2DA8 */
@@ -183,7 +183,7 @@ extern Actor            D_801DA0C0;
 extern u8               D_801DA0C6;
 extern s32              D_801DA0FC;
 extern u32              g_ShisuToppingScale;
-/* kept: func_801D2ADC reads the tint bytes as three globals; one array shares their base register and leaves it eight bytes short. */
+/* kept: Shisu_UpdateToppingScale reads the tint bytes as three globals; one array shares their base register and leaves it eight bytes short. */
 extern s8               g_ShisuTopping[3];
 extern u8               g_ShisuToppingR;
 extern u8               g_ShisuToppingG;

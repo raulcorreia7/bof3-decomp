@@ -846,7 +846,7 @@ MATCH void Battle_RunGeneStep6(void) {
     g_BattleGeneStep6Handlers[g_Battle.ui_mode]();
 }
 
-MATCH static void func_800A602C(void) {
+MATCH static void Battle_GeneEditOpen(void) {
     u8* counter;
     u8  count;
 
@@ -865,7 +865,7 @@ MATCH static void func_800A602C(void) {
 
 /* @increments the global counter at g_Battle.ui_mode if g_UIPanelTasks[19].pos.vx equals 0xA3.
  */
-MATCH static void func_800A60A8(void) {
+MATCH static void Battle_GeneEditWaitSlide(void) {
     s16*         state;
     volatile u8* counter;
 
@@ -958,7 +958,7 @@ MATCH static void func_800A60DC(void) {
     }
 }
 
-MATCH static void func_800A632C(void) {
+MATCH static void Battle_GeneEditConfirmPrompt(void) {
     s32           decoded;
     u16           pad;
     u8*           value;
@@ -999,7 +999,7 @@ MATCH static void func_800A632C(void) {
 /* Four-byte battle slot rows: the gate byte at +0x03 skips the row, the three
  * slot bytes at +0x00..+0x02 index the D_800B4C7C value table. */
 
-MATCH static void func_800A6488(void) {
+MATCH static void Battle_GeneEditCopyRow(void) {
     u8* counter = (u8*)&g_Battle.ui_mode;
 
     D_80145518[LOH(D_801485EC) + D_801485EE].slot_00 = g_BattleTargetRows[g_BattleTargetCursorCol + D_801485CA].slot_00;
@@ -1009,7 +1009,7 @@ MATCH static void func_800A6488(void) {
     *counter                                         = *counter + 1;
 }
 
-MATCH static void func_800A65BC(void) {
+MATCH static void Battle_GeneEditLeftListPick(void) {
     /* FAKE: retail keeps the cursor pair base in a2 for every access; cse folds the +2 word into
      * g_BattleTargetCursorCol+2. */
     FAKE_REG(u16*, cursor_words, "a2");
@@ -1097,7 +1097,7 @@ MATCH static void func_800A65BC(void) {
 }
 
 /* Sets g_BattlePanelMode to 4, g_UIPanelTasks[19].state to 2, g_Battle.ui_step to 3 and g_Battle.ui_mode to 2. */
-MATCH static void func_800A6870(void) {
+MATCH static void Battle_GeneEditClose(void) {
     g_BattlePanelMode        = 4;
     g_UIPanelTasks[19].state = 2;
     g_Battle.ui_step         = 3;

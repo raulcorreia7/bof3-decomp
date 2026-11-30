@@ -93,11 +93,13 @@ MATCH void Actor_ClearSelf(void) {
     Actor_Clear();
 }
 
-MATCH void func_8019B10C(void) {
-    D_801C8120[SELF(Actor)->header.mode]();
+/* func_8019B10C */
+MATCH void Actor_AnimOnceRun(void) {
+    g_ActorAnimOnceModeHandlers[SELF(Actor)->header.mode]();
 }
 
-MATCH void func_8019B150(void) {
+/* func_8019B150 */
+MATCH void Actor_AnimOnceStart(void) {
     Actor* work;
     s32    flag;
 
@@ -115,7 +117,8 @@ MATCH void func_8019B150(void) {
     SELF(Actor)->header.mode = flag;
 }
 
-MATCH void func_8019B1E8(void) {
+/* func_8019B1E8 */
+MATCH void Actor_AnimOncePlay(void) {
     Actor* work;
     s32    count;
     u8     flag;

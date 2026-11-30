@@ -150,7 +150,7 @@ MATCH bool Game_BattleWalkMembersIn(void) {
         g_Game.current = work;
         SELF_SET(work);
         if (SELF(Actor)->param.unk_0B == 0) {
-            if (func_801C29A0(8) & BYTE_MASK) {
+            if (Area_StepFadeOut(8) & BYTE_MASK) {
                 for (order = 0; order < PARTY_SLOT_COUNT; order++) {
                     if (g_PartyBattleOrder[order] == g_Game.current->chr.character_id) {
                         break;
@@ -165,7 +165,7 @@ MATCH bool Game_BattleWalkMembersIn(void) {
                 SELF(Actor)->param.unk_0B     = 1;
             }
         } else if (SELF(Actor)->param.unk_0B == 1) {
-            if (func_801C2894(8) & BYTE_MASK) {
+            if (Area_StepTintUp(8) & BYTE_MASK) {
                 actor = SELF(Actor);
                 for (j = 0; j < 32; j++) {
                     clut_offset    = actor->work[2] << 6;
@@ -462,7 +462,7 @@ MATCH void Game_BattlePlaceFieldMembers(void) {
                 SELF(PartyMember)->unk_07 = 0;
                 SELF(PartyMember)->pad_06 = SELF(PartyMember)->slot - 1;
             }
-            func_801C3204();
+            Party_SetFieldFlagsByStatus();
             Script_Select(SELF(Actor)->direction);
         }
     } else {

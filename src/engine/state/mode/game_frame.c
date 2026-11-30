@@ -10,7 +10,7 @@ MATCH void Game_RunSceneFrame(void) {
     func_801BDAB8();
     func_80167E00();
     Actor_DispatchAll();
-    func_8019625C();
+    Actor_PaletteFadesApply();
     Area_SceneDraw();
 }
 

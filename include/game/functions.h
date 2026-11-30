@@ -48,8 +48,9 @@
 #define UI_SPRITE_ALT_PAGE                  0x01
 #define UI_SPRITE_ALT_CLUT                  0x02
 
+/* Actor_PaletteFadesApply */
 /* func_8019625C */
-void func_8019625C(void);
+void Actor_PaletteFadesApply(void);
 /* func_80199440 */
 void func_80199440(void);
 /* func_8019ABB0 */
@@ -100,8 +101,9 @@ void func_801BFE34(s32 work_type, s32 work_index, s32 work_mode);
 void func_801C1E3C(s32 step_index);
 void func_801C2538(void);
 void func_801C2710(void);
+/* Area_StepFadeOut */
 /* func_801C29A0 */
-bool func_801C29A0(s8 tuning_delta);
+bool Area_StepFadeOut(s8 tuning_delta);
 /* func_801C2BEC */
 void Party_FloorDamageUpdate(void);
 /* func_801C329C */
