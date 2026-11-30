@@ -242,7 +242,7 @@ MATCH void Scene_GenmelPart2Run(void) {
             if (g_ScenarioState.timer_06 != 0) {
                 g_ScenarioState.timer_06--;
             } else {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 g_ScriptVars[0] = 1;
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.step = 7;
@@ -273,7 +273,7 @@ MATCH void Scene_GenmelPart2Run(void) {
             break;
         case 10:
             if ((u8)SND_XAIsIdle() != 0) {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 g_ScenarioState.flags_01 &= 0xFE;
                 Area_BundleRunOpcodes();
                 UI_ModeSet(UI_MODE_FADE_IN);
@@ -324,7 +324,7 @@ MATCH void Scene_GenmelPart2Run(void) {
             g_ScenarioState.step = 18;
             break;
         case 18:
-            g_AreaDrawFlags          = 0x1F;
+            g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.timer_06 = 60;
             g_ScenarioState.step     = 19;
             break;
@@ -353,7 +353,7 @@ MATCH void Scene_GenmelPart2Run(void) {
             if (g_ScenarioState.timer_06 != 0) {
                 g_ScenarioState.timer_06--;
             } else {
-                g_AreaDrawFlags      = 0x1F;
+                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_ScenarioState.step = 22;
                 g_ScriptVars[0]++;
             }
@@ -375,7 +375,7 @@ MATCH void Scene_GenmelPart2Run(void) {
             if (g_ScenarioState.timer_06 != 0) {
                 g_ScenarioState.timer_06--;
             } else {
-                g_AreaDrawFlags      = 0x1F;
+                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_ScenarioState.step = 25;
                 g_ScriptVars[0]++;
             }
@@ -396,7 +396,7 @@ MATCH void Scene_GenmelPart2Run(void) {
             if (g_ScenarioState.timer_06 != 0) {
                 g_ScenarioState.timer_06--;
             } else {
-                g_AreaDrawFlags      = 0x1F;
+                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_ScenarioState.step = 28;
                 g_ScriptVars[0]++;
             }

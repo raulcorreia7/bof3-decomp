@@ -8,12 +8,12 @@ MATCH void Scene_ManorRoofRun(void) {
         case 0:
             g_ScriptVars[2]      = 1;
             g_ScenarioState.step = 1;
-            Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_ROOF, TO_COORD(0x38), TO_COORD(7), 0x80);
+            Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_ROOF, TO_COORD(0x38), TO_COORD(7), AREA_ENTRY_MAP_LOADING);
             break;
         case 1:
             if (g_ScriptVars[0] == 1) {
                 UI_ModeSet(UI_MODE_FADE_IN);
-                g_AreaDrawFlags      = 0x1F;
+                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_ScenarioState.step = 2;
             }
             break;
@@ -27,7 +27,7 @@ MATCH void Scene_ManorRoofRun(void) {
             if (g_ScriptVars[0] == 7) {
                 g_ScriptVars[2]      = 1;
                 g_ScenarioState.step = 7;
-                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_ROOF, TO_COORD(0x37), TO_COORD(9), 0x81);
+                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_ROOF, TO_COORD(0x37), TO_COORD(9), AREA_ENTRY_MAP_LOADING | FACING_UP);
             }
             break;
         case 7:
@@ -49,7 +49,7 @@ MATCH void Scene_ManorRoofRun(void) {
                 Scene_RunScenario(0);
                 g_ScenarioState.step = 0x11;
                 SYS_SetFlag(g_SceneFlags, 1);
-                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_ROOF, TO_COORD(0x28), TO_COORD(7), 0x83);
+                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_ROOF, TO_COORD(0x28), TO_COORD(7), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
             }
             break;
         case 17:
@@ -86,7 +86,7 @@ MATCH void Scene_ManorRoofRun(void) {
                 g_ScriptVars[2]      = 2;
                 g_ScenarioState.step = 0x16;
                 g_GameFlags ^= 8;
-                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_ROOF, TO_COORD(0x27), TO_COORD(9), 0x84);
+                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_ROOF, TO_COORD(0x27), TO_COORD(9), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
             }
             break;
         case 22:

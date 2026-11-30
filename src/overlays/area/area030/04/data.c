@@ -76,11 +76,11 @@ Callback g_FishingHudModeRoutines[4] = {
 };
 Callback g_FishingSubStepRoutines[2] = {
     (Callback)func_801D0F5C,
-    (Callback)func_801D10AC,
+    (Callback)Fishing_HudTintBrighten,
 };
 Callback D_801E1D00[3] = {
     (Callback)func_801D130C,
-    (Callback)func_801D1434,
+    (Callback)Fishing_HudTintDarken,
     (Callback)func_801D1538,
 };
 u8 D_801E1D0C[4] = {
@@ -164,9 +164,9 @@ Callback g_FishingPromptStepRoutines[13] = {
     (Callback)Fishing_PromptGrowGlyphs, (Callback)Fishing_PromptScrollGlyphs, (Callback)Fishing_PromptShrinkGlyphs,
 };
 Callback g_FishingStepRoutines[17] = {
-    (Callback)Area_DoNothing,        (Callback)func_801D42E4, (Callback)func_801D4378, (Callback)func_801D4570, (Callback)func_801D45F8, (Callback)func_801D4680,
-    (Callback)Fishing_CatchPageNext, (Callback)func_801D4984, (Callback)func_801D4B60, (Callback)func_801D4C84, (Callback)func_801D4E70, (Callback)func_801D5048,
-    (Callback)func_801D52D4,         (Callback)func_801D5398, (Callback)func_801D54F8, (Callback)func_801D5574, (Callback)func_801D56F4,
+    (Callback)Area_DoNothing,        (Callback)func_801D42E4, (Callback)func_801D4378, (Callback)func_801D4570, (Callback)func_801D45F8, (Callback)Fishing_ShopPageSlideIn,
+    (Callback)Fishing_CatchPageNext, (Callback)Fishing_CatchPageSlideIn, (Callback)Fishing_CatchPageShow, (Callback)Fishing_CatchPageIconOut, (Callback)Fishing_CatchPageIconIn, (Callback)Fishing_CatchPageSlideOut,
+    (Callback)Fishing_RecordInit,         (Callback)func_801D5398, (Callback)Fishing_RecordShow, (Callback)func_801D5574, (Callback)func_801D56F4,
 };
 Callback D_801E1FBC[6] = {
     (Callback)Fishing_RunSubStep_801D576C, (Callback)Fishing_RunSubStep_801D5C48, (Callback)Fishing_RunSubStep_801D6000,

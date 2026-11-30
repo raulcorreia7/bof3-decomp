@@ -21,7 +21,7 @@ MATCH void Scene_McneilRun(void) {
             u8* step;
 
             step                     = &g_ScriptVars[3];
-            g_AreaDrawFlags          = 0x1F;
+            g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
             g_AreaCameraRefreshCount = 2;
             g_AreaCameraOffsetZ -= 0x80;
             v     = *step + 1;

@@ -131,7 +131,7 @@ MATCH void func_801FC2D0(void) {
             break;
         case 20:
             SYS_SetFlag(g_SceneFlags, 9);
-            Game_RequestAreaChange(AREA_ID_ANGEL_TOWER_GARR_FIGHT, 0x258000, 0x410000, 0x82);
+            Game_RequestAreaChange(AREA_ID_ANGEL_TOWER_GARR_FIGHT, 0x258000, 0x410000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_GameRequestType    = 5;
             g_GameEntryMode      = 4;
             g_ScenarioState.step = 21;
@@ -227,7 +227,7 @@ MATCH void func_801FC2D0(void) {
                 g_AreaScrollTargetX = 0x258000;
                 g_AreaScrollTargetY = 0x410000;
                 Area_InitMapRenderer();
-                g_AreaDrawFlags      = 0x1F;
+                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_ScenarioState.step = 29;
                 g_ScriptVars[0]++;
             }
@@ -242,7 +242,7 @@ MATCH void func_801FC2D0(void) {
             break;
         case 30:
             if (g_GameStateIndex != 2) {
-                g_AreaDrawFlags      = 0x1F;
+                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_ScenarioState.step = 31;
                 g_ScriptVars[0]++;
             }
@@ -353,7 +353,7 @@ MATCH void func_801FC2D0(void) {
                 g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;
                 func_801A78F8();
-                Game_RequestAreaChange(AREA_ID_DAUNA_MINE_GARR, 0x900000, 0x550000, 3);
+                Game_RequestAreaChange(AREA_ID_DAUNA_MINE_GARR, 0x900000, 0x550000, FACING_RIGHT);
                 g_GameEntryMode = 4;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 10));
                 g_GameFlags &= ~0x80;
@@ -632,7 +632,8 @@ MATCH bool Scene_PartyHasGarr(void) {
 
 #include "overlays/scenario/shared/Scene_DispatchByPosition.h"
 
-MATCH void func_801FDAFC(void) {
+/* func_801FDAFC */
+MATCH void Scene_Mode6BeginAtStep10(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 6;
     g_ScenarioState.step     = 0xA;

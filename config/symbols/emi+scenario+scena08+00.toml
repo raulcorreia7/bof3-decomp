@@ -49,6 +49,8 @@ Scene_ModeIdle = { addr = 0x801FAB98, type = "func", source = "scene mode 0 of t
 Scene_DaunaMineWorkerPart1Run = { addr = 0x801FB8A0, type = "func", source = "scene mode 4 of the state_04 table, in the dauna_mine_worker unit" }
 Scene_DaunaMineWorkerPart2Run = { addr = 0x801FBA70, type = "func", source = "scene mode 5 of the state_04 table, in the dauna_mine_worker unit" }
 Scene_DispatchActor = { addr = 0x801FE018, type = "func", source = "dispatches a scenario actor to its callback handler" }
+Scene_Mode7Begin = { addr = 0x801FE058, type = "func", source = "trigger that sets the scene mode to 7 at step 0" }
+Scene_Mode7BeginAtStep10 = { addr = 0x801FE0A0, type = "func", source = "trigger that sets the scene mode to 7 at step 10" }
 Scene_Scenario8TestStepTrigger = { addr = 0x801FE170, type = "func", source = "Scenario 8's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_Scenario8TestArriveTrigger = { addr = 0x801FE2A0, type = "func", source = "Scenario 8's hook that tests the party arrival in an area against the scenario triggers; the port's routine at the same address is the scenario's ArriveHook slot." }
 Scene_SetPartyWhelp = { addr = 0x801FE698, type = "func", source = "clears the party, streams archives and joins the Whelp with party palettes for the scene" }

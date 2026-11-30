@@ -1137,7 +1137,7 @@ MATCH void func_801FAA70(void) {
                 g_AreaScrollTargetX = 0x2D8000;
                 g_AreaScrollTargetY = 0x5D0000;
                 Area_InitMapRenderer();
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 *step           = 2;
             }
             break;

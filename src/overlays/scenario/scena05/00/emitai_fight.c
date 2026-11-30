@@ -59,10 +59,10 @@ MATCH void Scene_EmitaiFightRun(void) {
             SYS_SetFlag(g_SceneFlags, 0x28);
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 1:
-                    Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(53), TO_COORD(7), 0x81);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(53), TO_COORD(7), AREA_ENTRY_MAP_LOADING | FACING_UP);
                     break;
                 case 2:
-                    Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(53), TO_COORD(7), 0x80);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(53), TO_COORD(7), AREA_ENTRY_MAP_LOADING);
                     break;
             }
             break;

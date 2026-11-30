@@ -540,7 +540,7 @@ MATCH void func_801F817C(void) {
             if (SYS_TestFlag(g_SceneFlags, 5) == 0) {
                 switch (g_ScriptVars[1]) {
                     case 0:
-                        g_AreaDrawFlags = 0x1F;
+                        g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                         break;
                     case 1:
                         Area_ScrollStartRoute(1);
@@ -562,7 +562,7 @@ MATCH void func_801F817C(void) {
         if (SYS_TestFlag(g_SceneFlags, 3) != 0) {
             if (SYS_TestFlag(g_SceneFlags, 4) == 0) {
                 Party_BattlersHide();
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             }
         }
     }
@@ -767,7 +767,7 @@ MATCH void func_801F8680(void) {
             }
             g_ScriptVars[0]++;
             SND_BGMPlay(0x3F, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
-            g_AreaDrawFlags          = 0x1F;
+            g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
             g_AreaCameraOffsetZ      = 0;
             g_AreaCameraRefreshCount = 2;
             UI_ModeSet(UI_MODE_FADE_IN);
@@ -799,7 +799,7 @@ MATCH void func_801F8680(void) {
             SND_SeqStop(0, 1);
             SND_BGMPlay(0x30, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_ScriptVars[0]++;
-            g_AreaDrawFlags = 0x1F;
+            g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             UI_ModeSet(UI_MODE_FADE_IN);
             g_ScenarioState.step = 0x11;
             break;

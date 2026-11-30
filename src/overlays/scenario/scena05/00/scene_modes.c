@@ -218,7 +218,7 @@ MATCH void Scene_ModeEnterArea(void) {
                     SYS_ClearFlag(g_SceneEventFlags, 0x26);
                     break;
                 case 5:
-                    g_AreaDrawFlags = 0x1F;
+                    g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                     break;
             }
         }

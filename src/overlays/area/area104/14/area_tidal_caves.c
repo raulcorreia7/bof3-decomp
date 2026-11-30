@@ -340,7 +340,7 @@ MATCH void func_801F60C0(void) {
     } else if (g_GameStateIndex == GAME_REQUEST_IDLE && g_Game.members[0].header.mode == 0xC) {
         if (SELF(Actor)->unk_0A == 0) {
             if (SELF(Actor)->timer == 0) {
-                Game_RequestAreaChange(AREA_ID_STEEL_BEACH_MAP, 0x190000, 0x2D0000, 7);
+                Game_RequestAreaChange(AREA_ID_STEEL_BEACH_MAP, 0x190000, 0x2D0000, FACING_LEFT);
                 g_GameFlags &= ~GAME_FLAG_MENU_LOCK;
                 Actor_Clear();
                 return;
@@ -365,9 +365,9 @@ MATCH void func_801F60C0(void) {
     sprintf(g_UITextFormatBuffer, D_801F2C08, SELF(Actor)->timer, (u8)(SELF(Actor)->unk_0A / 3), digit);
     g_UITextFormatBuffer[2] = 0x8F;
     if (SELF(Actor)->timer < 10 && (g_FrameCount & 4)) {
-        UI_TextDrawAscii(0x8E, 0x30, 2, g_UITextFormatBuffer);
+        UI_TextDrawAscii(0x8E, 0x30, UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);
     } else {
-        UI_TextDrawAscii(0x8E, 0x30, 0, g_UITextFormatBuffer);
+        UI_TextDrawAscii(0x8E, 0x30, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     }
     func_801F6774();
     func_801F6368();

@@ -7,7 +7,7 @@ MATCH void func_801F9184(void) {
         case 0:
             g_ScenarioState.step = 1;
             SYS_SetFlag(g_SceneFlags, 0xE);
-            Game_RequestAreaChange(AREA_ID_LEGENDARY_MARINER_HUT, 0x240000, 0x250000, 0x80);
+            Game_RequestAreaChange(AREA_ID_LEGENDARY_MARINER_HUT, 0x240000, 0x250000, AREA_ENTRY_MAP_LOADING);
             break;
 
         case 1: {
@@ -33,7 +33,7 @@ MATCH void func_801F9184(void) {
         }
 
         case 2:
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 3;
             break;
 
@@ -153,7 +153,7 @@ MATCH void func_801F9184(void) {
             g_ScenarioState.step = 0xD;
             g_ScriptVars[0]      = 0;
             g_ScriptVars[2]      = 1;
-            Game_RequestAreaChange(AREA_ID_LEGENDARY_MARINER_HUT, 0x490000, 0x90000, 0x81);
+            Game_RequestAreaChange(AREA_ID_LEGENDARY_MARINER_HUT, 0x490000, 0x90000, AREA_ENTRY_MAP_LOADING | FACING_UP);
             break;
 
         case 13: {
@@ -166,7 +166,7 @@ MATCH void func_801F9184(void) {
             *progress            = 0;
             g_ScriptVars[2]      = 1;
             g_ScenarioState.step = 0xE;
-            Game_RequestAreaChange(AREA_ID_BOAT_FROM_JUNK_TOWN, 0x530000, 0x1B0000, 0x83);
+            Game_RequestAreaChange(AREA_ID_BOAT_FROM_JUNK_TOWN, 0x530000, 0x1B0000, AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
             break;
         }
 
@@ -234,7 +234,7 @@ MATCH void func_801F9184(void) {
                 break;
             }
             g_ScriptVars[0]      = 1;
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 0x12;
             break;
 
@@ -391,7 +391,7 @@ MATCH void func_801F9184(void) {
             *progress            = 0;
             g_ScenarioState.step = 0x22;
             SYS_SetFlag(g_SceneFlags, 0x10);
-            Game_RequestAreaChange(AREA_ID_ZIG_BOAT, 0x200000, 0x2F0000, 0x87);
+            Game_RequestAreaChange(AREA_ID_ZIG_BOAT, 0x200000, 0x2F0000, AREA_ENTRY_MAP_LOADING | FACING_LEFT);
             break;
         }
 
@@ -508,7 +508,7 @@ MATCH void func_801FA3A4(void) {
                 Scene_RequestChapterAdvance();
                 g_ScriptVars[2] = 2;
                 g_GameFlags ^= 0x16;
-                Game_RequestAreaChange(AREA_ID_STEEL_BEACH_MAP, 0x290000, 0x330000, 7);
+                Game_RequestAreaChange(AREA_ID_STEEL_BEACH_MAP, 0x290000, 0x330000, FACING_LEFT);
             }
             break;
     }
@@ -573,7 +573,8 @@ MATCH void Scene_ParchPart1Begin(void) {
     g_ScenarioState.state_04 = 6;
 }
 
-MATCH void func_801FA7A8(void) {
+/* func_801FA7A8 */
+MATCH void Scene_Mode7Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -582,7 +583,8 @@ MATCH void func_801FA7A8(void) {
     g_ScenarioState.state_04 = 7;
 }
 
-MATCH void func_801FA7F4(void) {
+/* func_801FA7F4 */
+MATCH void Scene_Mode9Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -591,7 +593,8 @@ MATCH void func_801FA7F4(void) {
     g_ScenarioState.state_04 = 9;
 }
 
-MATCH void func_801FA840(void) {
+/* func_801FA840 */
+MATCH void Scene_Mode9BeginAtStep5(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 5;
     g_ScriptVars[1]          = 0;
@@ -600,7 +603,8 @@ MATCH void func_801FA840(void) {
     g_ScenarioState.state_04 = 9;
 }
 
-MATCH void func_801FA890(void) {
+/* func_801FA890 */
+MATCH void Scene_Mode10BeginAtStep20(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 0x14;
     g_ScriptVars[1]          = 0;
@@ -609,7 +613,8 @@ MATCH void func_801FA890(void) {
     g_ScenarioState.state_04 = 0xa;
 }
 
-MATCH void func_801FA8E0(void) {
+/* func_801FA8E0 */
+MATCH void Scene_Mode11BeginAtStep20(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 0x14;
     g_ScriptVars[1]          = 0;
@@ -618,7 +623,8 @@ MATCH void func_801FA8E0(void) {
     g_ScenarioState.state_04 = 0xb;
 }
 
-MATCH void func_801FA930(void) {
+/* func_801FA930 */
+MATCH void Scene_Mode11BeginAtStep2(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 2;
     g_ScriptVars[0]          = 0;
@@ -628,7 +634,8 @@ MATCH void func_801FA930(void) {
     g_ScenarioState.state_04 = 11;
 }
 
-MATCH void func_801FA988(void) {
+/* func_801FA988 */
+MATCH void Scene_Mode14Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -637,7 +644,8 @@ MATCH void func_801FA988(void) {
     g_ScenarioState.state_04 = 14;
 }
 
-MATCH void func_801FA9D4(void) {
+/* func_801FA9D4 */
+MATCH void Scene_Mode14BeginAtStep30(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 0x1e;
     g_ScriptVars[1]          = 0;

@@ -9,12 +9,14 @@ g_BMagicWeretigerChildStepRoutines = { addr = 0x801EEC40, source = "table of BMa
 g_BMagicWeretigerCopyStepRoutines = { addr = 0x801EEC50, type = "Magic064SecondStepRoutines", size = 0xC, source = "table of BMagic_WeretigerCopyRun: the routine its step byte selects" }
 g_BMagicWeretigerImageStepRoutines = { addr = 0x801EEC70, source = "table of BMagic_WeretigerImageRun: the routine its step byte selects" }
 BMagic_DispatchMode = { addr = 0x801EEC7C, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic064 (Weretiger)." }
+BMagic_WeretigerNextMode = { addr = 0x801EECDC, type = "func", source = "mode += 1" }
 BMagic_WeretigerRun = { addr = 0x801EECFC, type = "func", source = "Weretiger effect routine: run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WeretigerPose = { addr = 0x801EED7C, type = "func", source = "Weretiger effect routine: pose. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WeretigerWaitPose = { addr = 0x801EEE1C, type = "func", source = "Weretiger effect routine: wait pose. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WeretigerFocusActor = { addr = 0x801EEEA8, type = "func", source = "Weretiger effect routine: focus actor. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WeretigerBurst = { addr = 0x801EEFF8, type = "func", source = "Weretiger effect routine: burst. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DoNothing = { addr = 0x801EF0D8, type = "func", source = "empty" }
+BMagic_WeretigerFreeFadeTarget = { addr = 0x801EF20C, type = "func", source = "waits then frees the fade palette target" }
 BMagic_DoNothing_801EF29C = { addr = 0x801EF29C, type = "func", source = "empty" }
 BMagic_WeretigerLoadForm = { addr = 0x801EF2A4, type = "func", source = "Weretiger effect routine: load form. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WeretigerFadeIn = { addr = 0x801EF3C8, type = "func", source = "Weretiger effect routine: fade in. Role read from the body, with the port's routine at the same address as evidence." }
@@ -23,6 +25,8 @@ BMagic_WeretigerReturn = { addr = 0x801EF5FC, type = "func", source = "Weretiger
 BMagic_WeretigerEnd = { addr = 0x801EF69C, type = "func", source = "Weretiger effect routine: end. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WeretigerChildTask = { addr = 0x801EF78C, type = "func", source = "Weretiger effect routine: child task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WeretigerCopyRun = { addr = 0x801EF7F8, type = "func", source = "Weretiger effect routine: copy run. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_WeretigerNextStep = { addr = 0x801EF87C, type = "func", source = "step += 1" }
+BMagic_WeretigerCopyDispatch = { addr = 0x801EF89C, type = "func", source = "two-entry table by unk_03" }
 BMagic_WeretigerCopySpawn = { addr = 0x801EF8F4, type = "func", source = "Weretiger effect routine: copy spawn. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_End = { addr = 0x801F007C, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
 BMagic_WeretigerBurstStart = { addr = 0x801F01C4, type = "func", source = "Weretiger effect routine: burst start. Role read from the body, with the port's routine at the same address as evidence." }

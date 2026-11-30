@@ -181,7 +181,8 @@ MATCH void Scene_ContestOuterPart5Begin(void) {
     g_ScenarioState.state_04 = 8;
 }
 
-MATCH void func_801FCB80(void) {
+/* func_801FCB80 */
+MATCH void Scene_Mode12Begin(void) {
     Game_SetScriptActive();
     SCRIPT_VARS_CLEAR_ALL();
     g_ScenarioState.step     = 0;

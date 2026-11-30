@@ -79,7 +79,7 @@ MATCH void func_801FCBAC(void) {
                 g_SpawnedActors[slot].header.flags = 1;
                 g_SpawnedActors[slot].type         = 0xA8;
             }
-            g_AreaDrawFlags = 0x1F;
+            g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             func_801BFE34(TO_COORD(0x17), TO_COORD(0x12), 0x22);
             g_ScenarioState.step = 8;
             break;
@@ -518,7 +518,8 @@ MATCH void Scene_ShowEntityMessage(Actor* entity) {
     g_GameStateIndex = GAME_REQUEST_MESSAGE;
 }
 
-MATCH void func_801FDE2C(void) {
+/* func_801FDE2C */
+MATCH void Scene_Mode3BeginAtStep50(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 3;
     g_ScenarioState.step     = 0x32;

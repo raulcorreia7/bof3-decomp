@@ -61,6 +61,7 @@ Scene_GarrFightPart2Run = { addr = 0x801FC2F0, type = "func", source = "scene mo
 Scene_DispatchActor = { addr = 0x801FCA58, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_ModeIdle_801FCA98 = { addr = 0x801FCA98, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_ContestOuterPart5Begin = { addr = 0x801FCB1C, type = "func", source = "trigger that sets the scene mode to 8 at step 0" }
+Scene_Mode12Begin = { addr = 0x801FCB80, type = "func", source = "trigger that sets the scene mode to 12 at step 0" }
 Scene_ContestFirstFightBegin = { addr = 0x801FCC28, type = "func", source = "trigger that sets the scene mode to 16 at step 0" }
 Scene_EmitaiFightBegin = { addr = 0x801FCC74, type = "func", source = "trigger that sets the scene mode to 17 at step 0" }
 Scene_GarrFightPart1Begin = { addr = 0x801FCCC0, type = "func", source = "trigger that sets the scene mode to 18 at step 0" }

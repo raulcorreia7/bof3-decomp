@@ -570,19 +570,19 @@ MATCH void FairyCasino_DrawColumnPanel(s16 x, s16 y, u8 column, u8 style) {
             left = x;
             FairyCasino_DrawFramePiece(left, y, 0xA);
             text_x = left + 6;
-            UI_TextDraw(column ? text_x + 4 : text_x, y + 3, 0, 4, D_801DAC54[column]);
+            UI_TextDraw(column ? text_x + 4 : text_x, y + 3, UI_TEXT_NORMAL, 4, D_801DAC54[column]);
             break;
         case 1:
             left = x;
             FairyCasino_DrawFramePiece(left, y, 9);
             text_x = left + 6;
-            UI_TextDraw(column ? text_x + 4 : text_x, y + 3, 0, 3, D_801DAC54[column]);
+            UI_TextDraw(column ? text_x + 4 : text_x, y + 3, UI_TEXT_NORMAL, 3, D_801DAC54[column]);
             break;
         case 2:
             left = x;
             FairyCasino_DrawFramePiece(left, y, 0xA);
             text_x = left + 6;
-            UI_TextDraw(column ? text_x + 4 : text_x, y + 3, 7, 3, D_801DAC54[column]);
+            UI_TextDraw(column ? text_x + 4 : text_x, y + 3, UI_TEXT_DIM, 3, D_801DAC54[column]);
             break;
     }
 }
@@ -676,11 +676,11 @@ MATCH void FairyCasino_DrawFrame(s16 x, s16 y) {
 MATCH void FairyCasino_DrawZennyWindow(s32 x, s32 y) {
     UI_WindowDraw(x + 1, y + 1, 0x6A, 0x28, UI_WINDOW_OPEN_TOP_LEFT, g_WindowStyle);
     FairyCasino_DrawFrame(x, y);
-    UI_TextDraw(x + 0x24, y + 7, 0, 4, D_801DACA8);
+    UI_TextDraw(x + 0x24, y + 7, UI_TEXT_NORMAL, 4, D_801DACA8);
     sprintf(g_UITextFormatBuffer, D_801D0C04, g_Zenny);
     y = (s16)(y + 0x18);
-    UI_TextDrawAscii(x + 0x16, y, 0, g_UITextFormatBuffer);
-    UI_TextDraw(x + 0x4E, y, 0, 1, D_801DACAC);
+    UI_TextDrawAscii(x + 0x16, y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
+    UI_TextDraw(x + 0x4E, y, UI_TEXT_NORMAL, 1, D_801DACAC);
 }
 
 /* Draws the fairy casino value window; mode is the digit width the value is aligned to. */
@@ -693,41 +693,41 @@ MATCH void FairyCasino_DrawValueWindow(s32 x, s32 y, u8 mode) {
     y2 = y;
     UI_WindowDraw(x + 1, y + 1, 0x6A, 0x28, UI_WINDOW_OPEN_TOP_LEFT, g_WindowStyle);
     FairyCasino_DrawFrame(x, y);
-    UI_TextDraw(x + 0x2C, y + 7, 0, 3, D_801DACB0);
+    UI_TextDraw(x + 0x2C, y + 7, UI_TEXT_NORMAL, 3, D_801DACB0);
     switch (mode) {
         case 2:
             if (g_CasinoStake < 10) {
                 sprintf(g_UITextFormatBuffer, D_801D0C08, g_CasinoStake);
-                UI_TextDrawAscii(x + 0x3E, y + 0x18, 0, g_UITextFormatBuffer);
+                UI_TextDrawAscii(x + 0x3E, y + 0x18, UI_TEXT_NORMAL, g_UITextFormatBuffer);
             } else {
                 sprintf(g_UITextFormatBuffer, D_801D0C04, g_CasinoStake);
-                UI_TextDrawAscii(x + 0x16, y + 0x18, 0, g_UITextFormatBuffer);
+                UI_TextDrawAscii(x + 0x16, y + 0x18, UI_TEXT_NORMAL, g_UITextFormatBuffer);
             }
             break;
         case 3:
             if (g_CasinoStake < 100) {
                 sprintf(g_UITextFormatBuffer, D_801D0C10, g_CasinoStake);
-                UI_TextDrawAscii(x + 0x36, y + 0x18, 0, g_UITextFormatBuffer);
+                UI_TextDrawAscii(x + 0x36, y + 0x18, UI_TEXT_NORMAL, g_UITextFormatBuffer);
             } else {
                 sprintf(g_UITextFormatBuffer, D_801D0C04, g_CasinoStake);
-                UI_TextDrawAscii(x + 0x16, y + 0x18, 0, g_UITextFormatBuffer);
+                UI_TextDrawAscii(x + 0x16, y + 0x18, UI_TEXT_NORMAL, g_UITextFormatBuffer);
             }
             break;
         case 4:
             if (g_CasinoStake < 1000) {
                 sprintf(g_UITextFormatBuffer, D_801D0C18, g_CasinoStake);
-                UI_TextDrawAscii(x + 0x2E, y + 0x18, 0, g_UITextFormatBuffer);
+                UI_TextDrawAscii(x + 0x2E, y + 0x18, UI_TEXT_NORMAL, g_UITextFormatBuffer);
             } else {
                 sprintf(g_UITextFormatBuffer, D_801D0C04, g_CasinoStake);
-                UI_TextDrawAscii(x + 0x16, y + 0x18, 0, g_UITextFormatBuffer);
+                UI_TextDrawAscii(x + 0x16, y + 0x18, UI_TEXT_NORMAL, g_UITextFormatBuffer);
             }
             break;
         default:
             sprintf(g_UITextFormatBuffer, D_801D0C04, g_CasinoStake);
-            UI_TextDrawAscii(x2 + 0x16, y2 + 0x18, 0, g_UITextFormatBuffer);
+            UI_TextDrawAscii(x2 + 0x16, y2 + 0x18, UI_TEXT_NORMAL, g_UITextFormatBuffer);
             break;
     }
-    UI_TextDraw(x2 + 0x4E, y2 + 0x18, 0, 1, D_801DACB4);
+    UI_TextDraw(x2 + 0x4E, y2 + 0x18, UI_TEXT_NORMAL, 1, D_801DACB4);
 }
 
 /* func_801D3568 */
@@ -1203,29 +1203,29 @@ MATCH void FairyCasino_DrawGuessRecord(s16 x, s16 y, u8 flag) {
             if (flag == 0) {
                 sprintf(g_UITextFormatBuffer, D_801DAD60);
                 ry = (s16)(y + dy);
-                UI_TextDrawAscii(x + 6, ry, 0, g_UITextFormatBuffer);
+                UI_TextDrawAscii(x + 6, ry, UI_TEXT_NORMAL, g_UITextFormatBuffer);
                 sprintf(g_UITextFormatBuffer, D_801DAD64);
                 UI_TextDrawAscii(x + 0x2F, ry, UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);
                 UI_TextDrawAscii(x + 0x43, ry, 1, g_UITextFormatBuffer);
             } else {
                 sprintf(g_UITextFormatBuffer, D_801D0C24, g_Commu02Scratch.bytes[k], g_Commu02Scratch.bytes[k + 1], g_Commu02Scratch.bytes[k + 2]);
                 ry = (s16)(y + dy);
-                UI_TextDrawAscii(x + 6, ry, 0, g_UITextFormatBuffer);
+                UI_TextDrawAscii(x + 6, ry, UI_TEXT_NORMAL, g_UITextFormatBuffer);
                 sprintf(g_UITextFormatBuffer, D_801D0C20, g_Commu02Scratch.bytes[k + 3]);
                 UI_TextDrawAscii(x + 0x2F, ry, UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);
                 sprintf(g_UITextFormatBuffer, D_801D0C20, g_Commu02Scratch.bytes[k + 4]);
                 UI_TextDrawAscii(x + 0x43, ry, 1, g_UITextFormatBuffer);
             }
-            UI_TextDrawGlyphString(x + 0x39, y + gy, 0, D_801D0C2C);
+            UI_TextDrawGlyphString(x + 0x39, y + gy, UI_TEXT_NORMAL, D_801D0C2C);
         } else if (i < sel) {
             sprintf(g_UITextFormatBuffer, D_801D0C24, g_Commu02Scratch.bytes[k], g_Commu02Scratch.bytes[k + 1], g_Commu02Scratch.bytes[k + 2]);
             ry = (s16)(y + dy);
-            UI_TextDrawAscii(x + 6, ry, 0, g_UITextFormatBuffer);
+            UI_TextDrawAscii(x + 6, ry, UI_TEXT_NORMAL, g_UITextFormatBuffer);
             sprintf(g_UITextFormatBuffer, D_801D0C20, g_Commu02Scratch.bytes[k + 3]);
             UI_TextDrawAscii(x + 0x2F, ry, UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);
             sprintf(g_UITextFormatBuffer, D_801D0C20, g_Commu02Scratch.bytes[k + 4]);
             UI_TextDrawAscii(x + 0x43, ry, 1, g_UITextFormatBuffer);
-            UI_TextDrawGlyphString(x + 0x39, y + gy, 0, D_801D0C2C);
+            UI_TextDrawGlyphString(x + 0x39, y + gy, UI_TEXT_NORMAL, D_801D0C2C);
         } else {
             sprintf(g_UITextFormatBuffer, D_801DAD60);
             ry = (s16)(y + dy);
@@ -1576,8 +1576,8 @@ MATCH void Fairy_DrawWordPhrase(void) {
         i++;
     }
     g_UITextFormatBuffer[i] = STRING_END;
-    UI_TextDraw(0x32, 0x1E, 0, TEXT_LENGTH_MAX, g_UITextFormatBuffer);
-    UI_TextDraw(0x32, 0x42, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, 227 + (s8)g_Commu02Selection));
+    UI_TextDraw(0x32, 0x1E, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_UITextFormatBuffer);
+    UI_TextDraw(0x32, 0x42, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, 227 + (s8)g_Commu02Selection));
 }
 
 /* func_801D5D5C */
@@ -2307,7 +2307,7 @@ MATCH void Fairy_DrawHeaderMessage(void) {
     Menu_DrawHeaderBar(MENU_HEADER_X, 0x10, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
     index = g_Commu02HeaderMessage;
     if (index != 0xFFFF) {
-        UI_TextDraw(0x1B, 0x13, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, index));
+        UI_TextDraw(0x1B, 0x13, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, index));
     }
 }
 
@@ -2340,9 +2340,9 @@ MATCH void Fairy_DrawFairyBox(s32 x, s32 y, u8 fairy_id, u8 mode) {
     if (mode == 0) {
         offset = fairy_id * 5;
         names  = style + 0xE96;
-        UI_TextDraw(x + 6, y + 4, 0, 5, &names[offset]);
+        UI_TextDraw(x + 6, y + 4, UI_TEXT_NORMAL, 5, &names[offset]);
     } else {
-        UI_TextDraw(x + 6, y + 4, 0, 5, g_Commu02Scratch.bytes);
+        UI_TextDraw(x + 6, y + 4, UI_TEXT_NORMAL, 5, g_Commu02Scratch.bytes);
     }
     tile = GFX_CURSOR(TILE);
     SetTile(tile);

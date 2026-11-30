@@ -21,7 +21,7 @@ MATCH void Fairy_DrawMemberWindow(s32 x, s32 y, s32 character, s32 frame_mode) {
     } else {
         text = g_Commu02Scratch.bytes;
     }
-    UI_TextDraw((s16)(x + 0x3B), (s16)(y + 0x19), 0, 5, text);
+    UI_TextDraw((s16)(x + 0x3B), (s16)(y + 0x19), UI_TEXT_NORMAL, 5, text);
     func_801AF390((s16)frame_x, (s16)frame_y, g_MenuPortraitAtlas + 0x24, 0);
 }
 
@@ -156,7 +156,7 @@ MATCH void Fairy_DrawNameGrid(s32 raw_page, s32 raw_left, s32 raw_top, s32 raw_c
                         break;
                 }
             } else if (col != 11 || row < 3) {
-                UI_TextDraw(x, y, 0, 1, cell);
+                UI_TextDraw(x, y, UI_TEXT_NORMAL, 1, cell);
             }
             if (col == 4 || col == 9) {
                 x += 28;

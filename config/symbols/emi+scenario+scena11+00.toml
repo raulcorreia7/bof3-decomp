@@ -28,6 +28,14 @@ Scene_ShisuIngredientsBegin = { addr = 0x801FA674, type = "func", source = "trig
 Scene_CafeBegin = { addr = 0x801FA6C0, type = "func", source = "trigger that sets the scene mode to 5 at step 0" }
 Scene_ShisuIngredientsBeginAtStep10 = { addr = 0x801FA70C, type = "func", source = "trigger that sets the scene mode to 3 at step 10" }
 Scene_ParchPart1Begin = { addr = 0x801FA75C, type = "func", source = "trigger that sets the scene mode to 6 at step 0" }
+Scene_Mode7Begin = { addr = 0x801FA7A8, type = "func", source = "trigger that sets the scene mode to 7 at step 0" }
+Scene_Mode9Begin = { addr = 0x801FA7F4, type = "func", source = "trigger that sets the scene mode to 9 at step 0" }
+Scene_Mode9BeginAtStep5 = { addr = 0x801FA840, type = "func", source = "trigger that sets the scene mode to 9 at step 5" }
+Scene_Mode10BeginAtStep20 = { addr = 0x801FA890, type = "func", source = "trigger that sets the scene mode to 10 at step 20" }
+Scene_Mode11BeginAtStep20 = { addr = 0x801FA8E0, type = "func", source = "trigger that sets the scene mode to 11 at step 20" }
+Scene_Mode11BeginAtStep2 = { addr = 0x801FA930, type = "func", source = "trigger that sets the scene mode to 11 at step 2" }
+Scene_Mode14Begin = { addr = 0x801FA988, type = "func", source = "trigger that sets the scene mode to 14 at step 0" }
+Scene_Mode14BeginAtStep30 = { addr = 0x801FA9D4, type = "func", source = "trigger that sets the scene mode to 14 at step 30" }
 Scene_CafeBeginAtStep40 = { addr = 0x801FAA24, type = "func", source = "trigger that sets the scene mode to 5 at step 40" }
 Scene_Scenario11TestArriveTrigger = { addr = 0x801FAA74, type = "func", source = "Scenario 11's hook that tests the party arrival in an area against the scenario triggers; the port's routine at the same address is the scenario's ArriveHook slot." }
 Scene_Scenario11TestCellTrigger = { addr = 0x801FAB6C, type = "func", source = "Scenario 11's hook that tests the party cell against the scenario cell triggers; the port's routine at the same address is the scenario's CellHook slot." }

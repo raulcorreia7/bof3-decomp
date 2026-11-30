@@ -531,7 +531,7 @@ MATCH void func_801F873C(void) {
             break;
         case 11:
             if (g_SysThreads[2].state == 0) {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(0xB);
                 g_GameFlags &= 0xFFF7;
                 Game_ClearScriptActive();

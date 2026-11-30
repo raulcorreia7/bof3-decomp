@@ -50,7 +50,7 @@ MATCH void Scene_BunyanBeforeNuePart1Run(void) {
             break;
         case 11:
             if (g_ScriptVars[0] == 3) {
-                g_AreaDrawFlags      = 0x1F;
+                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_ScenarioState.step = 0xC;
             }
             break;
@@ -68,7 +68,7 @@ MATCH void Scene_BunyanBeforeNuePart1Run(void) {
                 g_Characters[g_CharSlot[CHAR_ID_REI]].party_flags &= ~PARTY_FLAG_JOINED;
                 func_801C1E3C(0);
                 SYS_SetFlag(g_SceneFlags, 5);
-                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_BUNYAN_BEFORE_NUE, TO_COORD(0x32), TO_COORD(0x12), 0x84);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_BUNYAN_BEFORE_NUE, TO_COORD(0x32), TO_COORD(0x12), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
             }
             break;
         case 16:

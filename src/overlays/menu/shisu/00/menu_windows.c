@@ -100,7 +100,7 @@ MATCH void func_801D4158(s16 x, s16 y, u8 index, u8 flag) {
     character = (Character*)CHARACTER_BLOCK->records[index];
     text_x    = x;
     label_x   = text_x + 0x26;
-    UI_TextDraw((flag == 0) ? text_x + 0x2C : label_x, (s16)(y + 7), 0, TEXT_LENGTH_MAX, (flag == 0) ? (u8*)&g_MenuLabelEquip[8] : (u8*)&g_MenuLabelEquip[0xC]);
+    UI_TextDraw((flag == 0) ? text_x + 0x2C : label_x, (s16)(y + 7), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (flag == 0) ? (u8*)&g_MenuLabelEquip[8] : (u8*)&g_MenuLabelEquip[0xC]);
     if (flag == 0) {
         exp_value = character->exp;
     } else {
@@ -111,7 +111,7 @@ MATCH void func_801D4158(s16 x, s16 y, u8 index, u8 flag) {
     } else {
         sprintf(g_UITextFormatBuffer, &g_MenuStatFormat[0x18]);
     }
-    UI_TextDrawAscii((s16)(x + 0x15), (s16)(y + 0x1A), 0, g_UITextFormatBuffer);
+    UI_TextDrawAscii((s16)(x + 0x15), (s16)(y + 0x1A), UI_TEXT_NORMAL, g_UITextFormatBuffer);
     UI_SpriteDrawRun(x, y, &g_MenuInventoryTab1OnSprites[0x24], UI_SPRITE_ALT_PAGE);
 }
 
@@ -211,7 +211,7 @@ MATCH void func_801D835C(MenuChoicePanel* panel) {
         list++;
     } while (n < 10);
     x = (u16)panel->pos.vx + 0x4E;
-    UI_TextDraw((x - strlen(D_801D9EA4[panel->group_first]) * 4), (panel->pos.vy + 7), 0, MENU_LABEL_LENGTH, D_801D9EA4[panel->group_first]);
+    UI_TextDraw((x - strlen(D_801D9EA4[panel->group_first]) * 4), (panel->pos.vy + 7), UI_TEXT_NORMAL, MENU_LABEL_LENGTH, D_801D9EA4[panel->group_first]);
     UI_SpriteDrawRun(panel->pos.vx, panel->pos.vy, (panel->unk_09 & MENU_LIST_FLAG_TAB_2) ? g_MenuListTab2OnSprites : g_MenuListTab2OffSprites, UI_SPRITE_ALT_PAGE);
     UI_SpriteDrawRun(panel->pos.vx, panel->pos.vy, (panel->unk_09 & MENU_LIST_FLAG_TAB_1) ? D_801D999C : D_801D9990, UI_SPRITE_ALT_PAGE);
     flags = panel->unk_09;

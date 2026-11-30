@@ -82,7 +82,7 @@ MATCH void Scene_GarrFightPart1Run(void) {
             g_GamePrevSelection = GAME_NONE;
             break;
         case 7:
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 8;
             break;
         case 8:
@@ -137,18 +137,18 @@ MATCH void Scene_GarrFightPart1Run(void) {
                     g_ScenarioState.step = 15;
                     Scene_RunScenario(1);
                     Scene_RunScenario(2);
-                    Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(129), TO_COORD(11), 0x81);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(129), TO_COORD(11), AREA_ENTRY_MAP_LOADING | FACING_UP);
                     break;
                 case 2:
                     g_ScenarioState.step = 15;
                     Scene_RunScenario(1);
                     Scene_RunScenario(3);
-                    Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(129), TO_COORD(11), 0x80);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(129), TO_COORD(11), AREA_ENTRY_MAP_LOADING);
                     break;
             }
             break;
         case 15:
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 16;
             break;
         case 16:

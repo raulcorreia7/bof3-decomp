@@ -269,7 +269,7 @@ MATCH void func_801F37EC(void) {
             break;
         case 2:
             SYS_SetFlag(g_SceneEventFlags, 0x41);
-            Game_RequestAreaChange(AREA_ID_STEEL_BEACH, 0x170000, 0x190000, 0x82);
+            Game_RequestAreaChange(AREA_ID_STEEL_BEACH, 0x170000, 0x190000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_GamePrevSelection = 0x58;
             /* The area's event flag word sits 0x50 bytes before g_SceneEventFlags. */
             if (SYS_TestFlag(g_SceneEventFlags - 0x50, 1) != 0) {
@@ -423,7 +423,7 @@ MATCH void func_801F37EC(void) {
             break;
         case 34:
             SYS_ClearFlag(g_SceneEventFlags, 0x41);
-            Game_RequestAreaChange(AREA_ID_STEEL_BEACH, 0x198000, 0x1B8000, 0x83);
+            Game_RequestAreaChange(AREA_ID_STEEL_BEACH, 0x198000, 0x1B8000, AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
             g_SceneEventStep = 0x23;
             break;
         case 35:

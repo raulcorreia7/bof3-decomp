@@ -525,13 +525,15 @@ void Fishing_HudSlideOut(void);
 /* func_801D0F18 */
 void Fishing_RunSubStep(void);
 void func_801D0F5C(void);
-void func_801D10AC(void);
+/* func_801D10AC */
+void Fishing_HudTintBrighten(void);
 /* func_801D11C0 */
 void Fishing_CopyPlayerAnim(void);
 /* func_801D12C8 */
 void Fishing_RunSubStep_801D12C8(void);
 void func_801D130C(void);
-void func_801D1434(void);
+/* func_801D1434 */
+void Fishing_HudTintDarken(void);
 void func_801D1538(void);
 /* func_801D159C */
 void Fishing_DrawHUD(s16 panel_x, s16 panel_y);
@@ -611,17 +613,25 @@ void func_801D42E4(void);
 void func_801D4378(void);
 void func_801D4570(void);
 void func_801D45F8(void);
-void func_801D4680(void);
+/* func_801D4680 */
+void Fishing_ShopPageSlideIn(void);
 /* func_801D4884 */
 void Fishing_CatchPageNext(void);
-void func_801D4984(void);
-void func_801D4B60(void);
-void func_801D4C84(void);
-void func_801D4E70(void);
-void func_801D5048(void);
-void func_801D52D4(void);
+/* func_801D4984 */
+void Fishing_CatchPageSlideIn(void);
+/* func_801D4B60 */
+void Fishing_CatchPageShow(void);
+/* func_801D4C84 */
+void Fishing_CatchPageIconOut(void);
+/* func_801D4E70 */
+void Fishing_CatchPageIconIn(void);
+/* func_801D5048 */
+void Fishing_CatchPageSlideOut(void);
+/* func_801D52D4 */
+void Fishing_RecordInit(void);
 void func_801D5398(void);
-void func_801D54F8(void);
+/* func_801D54F8 */
+void Fishing_RecordShow(void);
 void func_801D5574(void);
 void func_801D56F4(void);
 /* func_801D576C */

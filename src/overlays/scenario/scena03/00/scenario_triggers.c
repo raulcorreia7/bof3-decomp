@@ -34,12 +34,12 @@ MATCH void func_801FB268(void) {
             g_ScenarioState.step = 3;
             break;
         case 3:
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 4;
             break;
         case 4:
             if (g_ScriptVars[0] == 7) {
-                Game_RequestAreaChange(AREA_ID_MOUNT_BOUMORE_FIRST, 0x230000, 0x510000, 0x85);
+                Game_RequestAreaChange(AREA_ID_MOUNT_BOUMORE_FIRST, 0x230000, 0x510000, AREA_ENTRY_MAP_LOADING | FACING_DOWN);
                 g_ScenarioState.step = 5;
             }
             break;
@@ -110,7 +110,7 @@ MATCH void func_801FB268(void) {
                 g_ScenarioState.timer_06--;
                 break;
             }
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 0xB;
             g_ScriptVars[0]++;
             break;

@@ -53,7 +53,7 @@ MATCH void UI_PanelRunTask(void) {
     value = g_UIPanelCurrent->u.message.id;
     if (value != 0) {
         color = UI_MessageGetText((u32)(u16)value);
-        UI_TextDraw((s16)(g_UIPanelCurrent->pos.vx + 7), (s16)(g_UIPanelCurrent->pos.vy + 3), 0, TEXT_LENGTH_MAX, color);
+        UI_TextDraw((s16)(g_UIPanelCurrent->pos.vx + 7), (s16)(g_UIPanelCurrent->pos.vy + 3), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, color);
     }
 }
 

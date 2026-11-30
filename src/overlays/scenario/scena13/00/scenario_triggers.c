@@ -218,7 +218,7 @@ MATCH void func_801FAFA0(s32 message, u8 frames) {
     elapsed                      = total - g_ScenarioState.timer_06;
     limit                        = total;
     if (elapsed < limit) {
-        UI_TextDraw(0x50, 0x3C, 0, TEXT_LENGTH_MAX, (MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, (u16)message) + 2));
+        UI_TextDraw(0x50, 0x3C, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, (u16)message) + 2));
         limit   = g_ScratchPad.cells.halves[0];
         elapsed = limit;
         if (elapsed < 0x20) {
@@ -289,7 +289,7 @@ MATCH void func_801FB1B4(void) {
             break;
         case 10:
             if (g_GameStateIndex != 2) {
-                Game_RequestAreaChange(AREA_ID_KOMBINAT_WORLD_MAP, 0x360000, 0x1D0000, 3);
+                Game_RequestAreaChange(AREA_ID_KOMBINAT_WORLD_MAP, 0x360000, 0x1D0000, FACING_RIGHT);
                 g_ScenarioState.step = 0xB;
             }
             break;
@@ -311,13 +311,15 @@ MATCH void func_801FB390(Actor* entity) {
     entity->unk_7E = (entity->unk_7E + 1);
 }
 
-MATCH void func_801FB3A4(void) {
+/* func_801FB3A4 */
+MATCH void Scene_Mode3BeginAtStep5(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 3;
     g_ScenarioState.step     = 5;
 }
 
-MATCH void func_801FB3DC(void) {
+/* func_801FB3DC */
+MATCH void Scene_Mode6BeginAtStep25(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 6;
     g_ScenarioState.step     = 0x19;

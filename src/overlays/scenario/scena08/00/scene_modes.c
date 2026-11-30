@@ -1171,7 +1171,7 @@ MATCH void Scene_ModeEnterArea(void) {
         if (g_GameCellType == 1) {
             if (!SYS_TestFlag(g_SceneFlags, 0)) {
                 Scene_SetupParty(1);
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             } else if (!SYS_TestFlag(g_SceneFlags, 1)) {
                 Scene_RunScenario(1);
                 Scene_SetupParty(2);

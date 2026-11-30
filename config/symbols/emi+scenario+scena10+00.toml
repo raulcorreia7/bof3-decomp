@@ -20,6 +20,9 @@ Scene_ModeEnterArea = { addr = 0x801F7FA0, type = "func", source = "Scenario mod
 Scene_ModeRun = { addr = 0x801F8694, type = "func", source = "dispatches the state_04 table" }
 Scene_ModeIdle = { addr = 0x801F86D0, type = "func", source = "scene mode 0 of the state_04 table, in the scena10_00 unit" }
 Scene_DispatchActor = { addr = 0x801FD464, type = "func", source = "dispatches a scenario actor to its callback handler" }
+Scene_Mode2Begin = { addr = 0x801FD4F4, type = "func", source = "trigger that sets the scene mode to 2 at step 0" }
+Scene_Mode3BeginAtStep10 = { addr = 0x801FD528, type = "func", source = "trigger that sets the scene mode to 3 at step 10" }
+Scene_Mode10BeginAtStep1 = { addr = 0x801FDA9C, type = "func", source = "trigger that sets the scene mode to 10 at step 1" }
 Scene_Scenario10TestStepTrigger = { addr = 0x801FDB14, type = "func", source = "Scenario 10's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_Scenario10TestArriveTrigger = { addr = 0x801FE00C, type = "func", source = "Scenario 10's hook that tests the party arrival in an area against the scenario triggers; the port's routine at the same address is the scenario's ArriveHook slot." }
 Scene_JoinPartyRyuAdultGarrNinaAdult = { addr = 0x801FE314, type = "func", source = "Streams the EMI family for adult Ryu, Garr and adult Nina, empties g_Game.party_size and joins the three in that order with Party_MemberJoin, without the palette restage of Scene_SetPartyRyuAdultGarrNinaAdult." }

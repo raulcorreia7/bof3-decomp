@@ -23,18 +23,18 @@ MATCH void Menu_DrawEquipCompareWindow(u8 index, s32 x, s32 y, u8* patch, u8 hid
     UI_WindowDraw(x + 4, y + 4, MENU_EQUIP_COMPARE_WINDOW_WIDTH, MENU_EQUIP_COMPARE_WINDOW_HEIGHT, 0, CHARACTER_BLOCK->window_style);
     chr   = (Character*)CHARACTER_BLOCK->records[index];
     stats = &chr->stats;
-    UI_TextDraw(x + 32, y + 7, 0, CHARACTER_NAME_LENGTH, chr->name);
+    UI_TextDraw(x + 32, y + 7, UI_TEXT_NORMAL, CHARACTER_NAME_LENGTH, chr->name);
     for (i = 0, label_y = y + 26; i < MENU_EQUIP_COMPARE_STATS; i++) {
-        UI_TextDraw(x + 5, label_y + i * 13, 0, 4, &g_MenuEquipCompareLabels[i * MENU_EQUIP_STAT_LABEL_SIZE]);
+        UI_TextDraw(x + 5, label_y + i * 13, UI_TEXT_NORMAL, 4, &g_MenuEquipCompareLabels[i * MENU_EQUIP_STAT_LABEL_SIZE]);
     }
     TEXT_Format(g_UITextFormatBuffer, g_MenuStatFormat, stats->power);
-    UI_TextDrawGlyphString(left + 49, top + 28, 0, g_UITextFormatBuffer);
+    UI_TextDrawGlyphString(left + 49, top + 28, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     TEXT_Format(g_UITextFormatBuffer, g_MenuStatFormat, stats->defense);
-    UI_TextDrawGlyphString(left + 49, top + 41, 0, g_UITextFormatBuffer);
+    UI_TextDrawGlyphString(left + 49, top + 41, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     TEXT_Format(g_UITextFormatBuffer, g_MenuStatFormat, stats->intelligence);
-    UI_TextDrawGlyphString(left + 49, top + 54, 0, g_UITextFormatBuffer);
+    UI_TextDrawGlyphString(left + 49, top + 54, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     TEXT_Format(g_UITextFormatBuffer, g_MenuStatFormat, stats->agility);
-    UI_TextDrawGlyphString(left + 49, top + 67, 0, g_UITextFormatBuffer);
+    UI_TextDrawGlyphString(left + 49, top + 67, UI_TEXT_NORMAL, g_UITextFormatBuffer);
 
     if (hide_changes == 0) {
         func_80164EF8(index, patch, compare.flags, compare.values);

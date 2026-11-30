@@ -426,13 +426,13 @@ MATCH void Area_TimerDrawTime(void) {
     buf     = (char*)g_UITextFormatBuffer;
     TEXT_Format(buf, WORLD00_AREA008_D_801F2C04, scratch->tint.steps.delta.g, (scratch->tint.steps.delta.r * 100) / 30);
 
-    UI_TextDrawAscii(0x86, 0x3B, 0, buf);
+    UI_TextDrawAscii(0x86, 0x3B, UI_TEXT_NORMAL, buf);
 
     buf[0] = STRING_PERIOD;
     buf[1] = STRING_END;
 
-    UI_TextDraw(151, 53, 0, TEXT_LENGTH_MAX, buf);
-    UI_TextDraw(151, 57, 0, TEXT_LENGTH_MAX, buf);
+    UI_TextDraw(151, 53, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, buf);
+    UI_TextDraw(151, 57, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, buf);
 }
 
 /* func_801F3D18 */
@@ -446,7 +446,7 @@ MATCH void Area_TimerDrawCount(void) {
     value = g_ScriptVars[3];
     fmt   = WORLD00_AREA008_D_801F2C10;
     TEXT_Format(buffer, fmt, value);
-    UI_TextDrawAscii(0xD1, 0xA3, 0, buffer);
+    UI_TextDrawAscii(0xD1, 0xA3, UI_TEXT_NORMAL, buffer);
 }
 
 #include "shared/Menu_DrawHeaderBar.h"

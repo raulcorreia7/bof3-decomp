@@ -169,7 +169,7 @@ MATCH void Menu_RunShisuTask1(void) {
     Menu_DrawHeaderBar((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
     id = g_UIPanelCurrent->u.message.id;
     if (id != 0) {
-        UI_TextDraw((s16)(g_UIPanelCurrent->pos.vx + 7), (s16)(g_UIPanelCurrent->pos.vy + 3), 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, id));
+        UI_TextDraw((s16)(g_UIPanelCurrent->pos.vx + 7), (s16)(g_UIPanelCurrent->pos.vy + 3), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, id));
     }
 }
 
@@ -268,7 +268,7 @@ MATCH void func_801D3320(MenuPanelTask* task) {
         }
         i++;
     } while (i < 4);
-    UI_TextDraw((s16)((u16)task->pos.vx + 0x4E - strlen((char*)D_801D979C) * 4), (s16)(task->pos.vy + 7), 0, MENU_LABEL_LENGTH, D_801D979C);
+    UI_TextDraw((s16)((u16)task->pos.vx + 0x4E - strlen((char*)D_801D979C) * 4), (s16)(task->pos.vy + 7), UI_TEXT_NORMAL, MENU_LABEL_LENGTH, D_801D979C);
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, D_801D9780, UI_SPRITE_ALT_PAGE);
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, D_801D978C, UI_SPRITE_ALT_PAGE);
     i = 0;

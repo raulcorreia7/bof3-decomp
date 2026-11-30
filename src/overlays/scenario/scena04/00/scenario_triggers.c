@@ -221,7 +221,7 @@ MATCH void func_801F8F98(void) {
                 break;
             }
             g_GameFlags &= ~0x80;
-            Game_RequestAreaChange(AREA_ID_ROCKET_LANDING, TO_COORD(14), TO_COORD(16), 0x80);
+            Game_RequestAreaChange(AREA_ID_ROCKET_LANDING, TO_COORD(14), TO_COORD(16), AREA_ENTRY_MAP_LOADING);
             g_GameEntryMode      = 0;
             g_ScenarioState.step = 22;
             break;
@@ -313,7 +313,8 @@ MATCH s8 func_801F9DF4(s32 x, s32 y) {
 
 #include "overlays/scenario/shared/Scene_DispatchByPosition.h"
 
-MATCH void func_801FA074(void) {
+/* func_801FA074 */
+MATCH void Scene_Mode2Begin(void) {
     Game_SetScriptActive();
     g_ScenarioState.timer_06 = 0xA;
     g_ScenarioState.state_04 = 2;

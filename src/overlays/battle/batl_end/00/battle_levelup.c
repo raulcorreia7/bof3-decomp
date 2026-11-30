@@ -109,65 +109,65 @@ MATCH void Battle_DrawLevelUpRows(void) {
     if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 1) != 0) {
         sprintf((char*)g_TextVariables[2], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 1));
         if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 1) == 1) {
-            UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x7C));
+            UI_TextDraw(0x1E, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x7C));
         } else {
-            UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xC));
+            UI_TextDraw(0x1E, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0xC));
         }
         y += 0x10;
     }
     if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 2) != 0) {
         sprintf((char*)g_TextVariables[3], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 2));
         if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 2) == 1) {
-            UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x7D));
+            UI_TextDraw(0x1E, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x7D));
         } else {
-            UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xD));
+            UI_TextDraw(0x1E, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0xD));
         }
         y += 0x10;
     }
     if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 3) != 0) {
         sprintf((char*)g_TextVariables[4], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 3));
         if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 3) == 1) {
-            UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x78));
+            UI_TextDraw(0x1E, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x78));
         } else {
-            UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(8));
+            UI_TextDraw(0x1E, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(8));
         }
         y += 0x10;
     }
     if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 4) != 0) {
         sprintf((char*)g_TextVariables[5], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 4));
         if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 4) == 1) {
-            UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x79));
+            UI_TextDraw(0x1E, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x79));
         } else {
-            UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(9));
+            UI_TextDraw(0x1E, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(9));
         }
         y += 0x10;
     }
     if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 5) != 0) {
         sprintf((char*)g_TextVariables[6], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 5));
         if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 5) == 1) {
-            UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x7A));
+            UI_TextDraw(0x1E, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x7A));
         } else {
-            UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xA));
+            UI_TextDraw(0x1E, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0xA));
         }
         y += 0x10;
     }
     if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 6) != 0) {
         sprintf((char*)g_TextVariables[7], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 6));
         if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 6) == 1) {
-            UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x7B));
+            UI_TextDraw(0x1E, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x7B));
         } else {
-            UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xB));
+            UI_TextDraw(0x1E, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0xB));
         }
         y += 0x10;
     }
     if (g_LevelGrowth[g_UIPanelCurrent->v.result.column][g_UIPanelCurrent->v.result.level].ability != 0) {
         SYS_CopyString(g_TextVariables[8], (u8*)g_Abilities[g_LevelGrowth[g_UIPanelCurrent->v.result.column][g_UIPanelCurrent->v.result.level].ability].name, ABILITY_NAME_LENGTH);
-        UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x12));
+        UI_TextDraw(0x1E, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x12));
         y += 0x10;
     }
     if (g_LevelGrowth[g_UIPanelCurrent->v.result.column][g_UIPanelCurrent->v.result.level].extra_ability != 0) {
         SYS_CopyString(g_TextVariables[9], (u8*)g_Abilities[g_LevelGrowth[g_UIPanelCurrent->v.result.column][g_UIPanelCurrent->v.result.level].extra_ability].name, ABILITY_NAME_LENGTH);
-        UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x13));
+        UI_TextDraw(0x1E, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x13));
     }
 }
 
@@ -248,15 +248,15 @@ MATCH void func_801F07E0(void) {
         buffer = (u8*)g_TextVariables[2];
         do {
             text = g_Game.members[i].chr.name;
-            UI_TextDraw(0x19, y, 0, 5, text);
+            UI_TextDraw(0x19, y, UI_TEXT_NORMAL, 5, text);
             if (g_Game.members[i].chr.level != 0x63) {
                 sprintf((char*)buffer, D_801EEC44, Char_GetExpToNextLevel(i));
-                UI_TextDrawAscii(0x50, y, 0, buffer);
-                UI_TextDraw(0x85, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x15));
+                UI_TextDrawAscii(0x50, y, UI_TEXT_NORMAL, buffer);
+                UI_TextDraw(0x85, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x15));
                 sprintf((char*)buffer, D_801EEC48, g_Game.members[i].chr.level + 1);
-                UI_TextDrawAscii(0x118, y, 0, buffer);
+                UI_TextDrawAscii(0x118, y, UI_TEXT_NORMAL, buffer);
             } else {
-                UI_TextDraw(0x55, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x41));
+                UI_TextDraw(0x55, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x41));
             }
             i++;
             y += 0x10;
@@ -278,8 +278,8 @@ MATCH void func_801F09D4(void) {
 MATCH void Battle_DrawVictoryZenny(void) {
     func_801D8270(0x6E, 0x28);
     TEXT_Format(D_80149118, D_801EEC4C, g_Zenny);
-    UI_TextDrawAscii(126, 42, 0, D_80149118);
-    UI_TextDraw(182, 42, 0, TEXT_LENGTH_MAX, g_BattleZennyUnitText);
+    UI_TextDrawAscii(126, 42, UI_TEXT_NORMAL, D_80149118);
+    UI_TextDraw(182, 42, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_BattleZennyUnitText);
 }
 
 MATCH void func_801F0A74(s16 x, s16 y, u8 clut, u8 category, u8 item, u8 amount, u8 shade) {

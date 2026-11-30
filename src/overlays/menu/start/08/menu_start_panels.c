@@ -215,7 +215,7 @@ MATCH void Menu_TitlePanel(void) {
     resource = UI_MessageGetText((u16)g_UIPanelCurrent->u.message.id);
     label_dx = (Game_ReadCommand(resource) & BYTE_MASK) * 4 - 0x25;
     panel_x  = (s16)(g_UIPanelCurrent->pos.vx - label_dx);
-    UI_TextDraw(panel_x, g_UIPanelCurrent->pos.vy + 3, 0, Game_ReadCommand(resource) & BYTE_MASK, resource);
+    UI_TextDraw(panel_x, g_UIPanelCurrent->pos.vy + 3, UI_TEXT_NORMAL, Game_ReadCommand(resource) & BYTE_MASK, resource);
 }
 
 /* func_801E964C */
@@ -510,7 +510,7 @@ MATCH void func_801EA1F0(MenuPanelTask* task) {
     u8  i;
     u32 color;
     UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 101, (D_801ED560[task->v.addr.unk_0A][0] * 16) + 25, 0, g_WindowStyle);
-    UI_TextDraw((task->pos.vx + 39), (task->pos.vy + 7), 0, TEXT_LENGTH_MAX, (u8*)D_801ED534[0]);
+    UI_TextDraw((task->pos.vx + 39), (task->pos.vy + 7), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)D_801ED534[0]);
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, D_801ED468, UI_SPRITE_ALT_PAGE);
     group_index = task->v.addr.unk_0A;
     i           = 0;
@@ -524,10 +524,10 @@ MATCH void func_801EA1F0(MenuPanelTask* task) {
             } else if (i == task->v.addr.unk_0B) {
                 row = i * 0x10 + 0x1A;
                 UI_TextDraw((task->pos.vx + 7), (task->pos.vy + row), UI_TEXT_DIM, TEXT_LENGTH_MAX, (u8*)color);
-                UI_TextDraw((task->pos.vx + 7), (task->pos.vy + row - 2), 0, TEXT_LENGTH_MAX, (u8*)color);
+                UI_TextDraw((task->pos.vx + 7), (task->pos.vy + row - 2), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)color);
             } else {
                 row = i * 0x10 + 0x1A;
-                UI_TextDraw((task->pos.vx + 7), (task->pos.vy + row), 0, TEXT_LENGTH_MAX, (u8*)color);
+                UI_TextDraw((task->pos.vx + 7), (task->pos.vy + row), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)color);
             }
             UI_SpriteDrawRun(task->pos.vx, (task->pos.vy + (i * 2 + 3) * 8), D_801ED48C, UI_SPRITE_ALT_PAGE);
             UI_SpriteDrawRun(task->pos.vx, (task->pos.vy + (i * 2 + 4) * 8), D_801ED48C, UI_SPRITE_ALT_PAGE);

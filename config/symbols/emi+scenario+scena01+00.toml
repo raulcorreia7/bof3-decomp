@@ -49,6 +49,9 @@ Scene_FarmPart9Run = { addr = 0x801FCE30, type = "func", source = "scene mode 22
 Scene_Scenario1DispatchActor = { addr = 0x801FD444, type = "func", source = "Scenario 1's hook that runs the handler of the touched event object; the port's routine at the same address is the scenario's ObjectHook slot." }
 Scene_ModeIdle_801FD484 = { addr = 0x801FD484, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_FarmPart5Begin = { addr = 0x801FD48C, type = "func", source = "trigger that sets the scene mode to 18 at step 0" }
+Scene_Mode23Begin = { addr = 0x801FD4F0, type = "func", source = "trigger that sets the scene mode to 23 at step 0" }
+Scene_Mode23BeginAtStep5 = { addr = 0x801FD534, type = "func", source = "trigger that sets the scene mode to 23 at step 5" }
+Scene_Mode23BeginAtStep2 = { addr = 0x801FD57C, type = "func", source = "trigger that sets the scene mode to 23 at step 2" }
 Scene_FarmPart4BeginAtStep2 = { addr = 0x801FD5C4, type = "func", source = "trigger that sets the scene mode to 17 at step 2" }
 Scene_McneilTalkAtStep10 = { addr = 0x801FD60C, type = "func", source = "trigger that sets the scene mode to 13 at step 10" }
 Scene_McneilTalkAtStep13 = { addr = 0x801FD6CC, type = "func", source = "trigger that sets the scene mode to 13 at step 13" }

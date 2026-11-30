@@ -56,6 +56,7 @@ Scene_TestPartyBandY = { addr = 0x801FC518, type = "func", source = "SCENA02_TRI
 Scene_TestPartyBandY_801FC5D0 = { addr = 0x801FC5D0, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }
 Scene_TestPartyNearX = { addr = 0x801FC688, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }
 Scene_TestPartyNearX_801FC734 = { addr = 0x801FC734, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }
+Scene_ManorAreaPart2Begin = { addr = 0x801FCB54, type = "func", source = "trigger that sets the scene mode to 7 at step 0" }
 Scene_Scenario2DispatchActor = { addr = 0x801FD084, type = "func", source = "Scenario 2's hook that runs the handler of the touched event object; the port's routine at the same address is the scenario's ObjectHook slot." }
 Scene_ModeIdle_801FD0C4 = { addr = 0x801FD0C4, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_CedarWoodsHouseBeginAtStep7 = { addr = 0x801FD0CC, type = "func", source = "trigger that sets the scene mode to 11 at step 7" }
@@ -71,6 +72,12 @@ Scene_ManorRoofBeginAtStep15 = { addr = 0x801FD450, type = "func", source = "tri
 Scene_BalioSunderPart2Begin = { addr = 0x801FD490, type = "func", source = "trigger that sets the scene mode to 18 at step 0" }
 Scene_ModeIdle_801FD4E4 = { addr = 0x801FD4E4, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_ManorCourtyardPart1BeginAtStep30 = { addr = 0x801FD4EC, type = "func", source = "trigger that sets the scene mode to 2 at step 30" }
+Scene_Mode27BeginAtStep10 = { addr = 0x801FD53C, type = "func", source = "trigger that sets the scene mode to 27 at step 10" }
+Scene_Mode23Begin = { addr = 0x801FD574, type = "func", source = "trigger that sets the scene mode to 23 at step 0" }
+Scene_Mode25Begin = { addr = 0x801FD5A8, type = "func", source = "trigger that sets the scene mode to 25 at step 0" }
+Scene_Mode25BeginAtStep10 = { addr = 0x801FD5FC, type = "func", source = "trigger that sets the scene mode to 25 at step 10" }
+Scene_Mode26BeginAtStep25 = { addr = 0x801FD684, type = "func", source = "trigger that sets the scene mode to 26 at step 25" }
+Scene_Mode27BeginAtStep5 = { addr = 0x801FD6BC, type = "func", source = "trigger that sets the scene mode to 27 at step 5" }
 Scene_Scenario2TestStepTrigger = { addr = 0x801FD780, type = "func", source = "Scenario 2's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Party_JoinRei = { addr = 0x801FE178, type = "func", source = "Adds Rei to the party." }
 Scene_RemoveRei = { addr = 0x801FE198, type = "func", source = "Removes character 4 (CHAR_ID_REI) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }

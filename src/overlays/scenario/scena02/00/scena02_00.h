@@ -14,7 +14,7 @@ extern Callback           D_801FE288[];
 extern Callback           g_SceneStateRoutines[];
 extern SceneActorCallback D_801FE304[66];
 
-/* The party-in-range triggers of scenario_triggers.c: while g_GameCellType is 0, start func_801FCB54 when the party position (g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed) lies inside a window around g_Actors[actor_id]. Each macro is one window shape; the members differ only in the distances. */
+/* The party-in-range triggers of scenario_triggers.c: while g_GameCellType is 0, start Scene_ManorAreaPart2Begin when the party position (g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed) lies inside a window around g_Actors[actor_id]. Each macro is one window shape; the members differ only in the distances. */
 
 /* Within `y_pad` of the actor's y, and from its x to `x_len` past it. */
 #define SCENA02_TRIGGER_NEAR_Y(actor_id, y_pad, x_len)                                                                                                                    \
@@ -22,7 +22,7 @@ extern SceneActorCallback D_801FE304[66];
         if (g_GameCellType == 0) {                                                                                                                                        \
             if (g_Actors[actor_id].pos.y.fixed + (y_pad) >= g_Game.members[0].pos.y.fixed && g_Game.members[0].pos.y.fixed >= g_Actors[actor_id].pos.y.fixed - (y_pad) && \
                 g_Game.members[0].pos.x.fixed >= g_Actors[actor_id].pos.x.fixed && g_Actors[actor_id].pos.x.fixed + (x_len) >= g_Game.members[0].pos.x.fixed) {           \
-                func_801FCB54();                                                                                                                                          \
+                Scene_ManorAreaPart2Begin();                                                                                                                              \
             }                                                                                                                                                             \
         }                                                                                                                                                                 \
     }
@@ -33,7 +33,7 @@ extern SceneActorCallback D_801FE304[66];
         if (g_GameCellType == 0) {                                                                                                                                        \
             if (g_Actors[actor_id].pos.x.fixed + (x_pad) >= g_Game.members[0].pos.x.fixed && g_Game.members[0].pos.x.fixed >= g_Actors[actor_id].pos.x.fixed - (x_pad) && \
                 g_Game.members[0].pos.y.fixed >= g_Actors[actor_id].pos.y.fixed && g_Actors[actor_id].pos.y.fixed + (y_len) >= g_Game.members[0].pos.y.fixed) {           \
-                func_801FCB54();                                                                                                                                          \
+                Scene_ManorAreaPart2Begin();                                                                                                                              \
             }                                                                                                                                                             \
         }                                                                                                                                                                 \
     }
@@ -44,7 +44,7 @@ extern SceneActorCallback D_801FE304[66];
         if (g_GameCellType == 0) {                                                                                                                                            \
             if (g_Actors[actor_id].pos.y.fixed + (y_above) >= g_Game.members[0].pos.y.fixed && g_Game.members[0].pos.y.fixed >= g_Actors[actor_id].pos.y.fixed - (y_below) && \
                 g_Game.members[0].pos.x.fixed >= g_Actors[actor_id].pos.x.fixed && g_Actors[actor_id].pos.x.fixed + (x_len) >= g_Game.members[0].pos.x.fixed) {               \
-                func_801FCB54();                                                                                                                                              \
+                Scene_ManorAreaPart2Begin();                                                                                                                                  \
             }                                                                                                                                                                 \
         }                                                                                                                                                                     \
     }
@@ -55,7 +55,7 @@ extern SceneActorCallback D_801FE304[66];
         if (g_GameCellType == 0) {                                                                                                                                        \
             if (g_Game.members[0].pos.x.fixed >= g_Actors[actor_id].pos.x.fixed - (x_len) && g_Actors[actor_id].pos.x.fixed >= g_Game.members[0].pos.x.fixed &&           \
                 g_Game.members[0].pos.y.fixed >= g_Actors[actor_id].pos.y.fixed - (y_pad) && g_Actors[actor_id].pos.y.fixed + (y_pad) >= g_Game.members[0].pos.y.fixed) { \
-                func_801FCB54();                                                                                                                                          \
+                Scene_ManorAreaPart2Begin();                                                                                                                              \
             }                                                                                                                                                             \
         }                                                                                                                                                                 \
     }
@@ -83,7 +83,8 @@ void Scene_TestPartyNearX(u8 actor_id);
 void Scene_TestPartyNearX_801FC734(u8 actor_id);
 void func_801FC7E4(void);
 void func_801FC9CC(void);
-void func_801FCB54(void);
+/* func_801FCB54 */
+void Scene_ManorAreaPart2Begin(void);
 void func_801FCBDC(s32 delta);
 
 /* D_80146258: the world input/scheduler lock word; retail reads and writes it as a halfword. */
