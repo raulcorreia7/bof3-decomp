@@ -1,7 +1,7 @@
 #include "shop_00.h"
 
 /* clang-format off */
-Callback g_ShopSellOnlySellStepRoutines[SHOP_STEP8_SUB2_COUNT] = {
+Callback g_ShopSellOnlySellStepHandlers[SHOP_STEP8_SUB2_COUNT] = {
     Shop_SellOpen,
     Shop_SellChooseItem,
     Shop_SellChooseCount,

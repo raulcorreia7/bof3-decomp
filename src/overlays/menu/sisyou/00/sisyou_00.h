@@ -117,13 +117,13 @@ extern u8                 D_801D41BB;
 /* D_801D41BC */
 extern s16                g_MenuMasterMessageIds[MASTER_MENU_MESSAGE_ID_COUNT];
 /* D_801D4204 */
-extern Callback           g_MasterOfferStepRoutines[SISYOU_SUB2_HANDLER_COUNT];
+extern Callback           g_MasterOfferStepHandlers[SISYOU_SUB2_HANDLER_COUNT];
 /* D_801D421C */
-extern Callback           g_MasterEnrollStepRoutines[SISYOU_SUB3_HANDLER_COUNT];
+extern Callback           g_MasterEnrollStepHandlers[SISYOU_SUB3_HANDLER_COUNT];
 /* D_801D4240 */
-extern Callback           g_MasterQuitStepRoutines[SISYOU_SUB4_HANDLER_COUNT];
+extern Callback           g_MasterQuitStepHandlers[SISYOU_SUB4_HANDLER_COUNT];
 /* D_801D4264 */
-extern Callback           g_MasterLessonStepRoutines[SISYOU_SUB5_HANDLER_COUNT];
+extern Callback           g_MasterLessonStepHandlers[SISYOU_SUB5_HANDLER_COUNT];
 /* D_801D4270 */
 extern u8                 g_MenuMasterActorModes[MASTER_ACTOR_MODE_COUNT];
 extern u8                 g_MenuMasterBannerLock;
@@ -133,8 +133,8 @@ extern u8                 g_MenuMasterPanelLock;
 extern u8                 D_801D4288;
 extern u8                 g_MenuMasterScrollOffset;
 extern u8                 g_MenuMasterCursor;
-extern Callback           g_MasterMenuStepRoutines[MASTER_MENU_STEP_COUNT];
-extern Callback           g_MasterGreetingStepRoutines[MASTER_MENU_SUBSTEP_COUNT];
+extern Callback           g_MasterMenuStepHandlers[MASTER_MENU_STEP_COUNT];
+extern Callback           g_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT];
 
 /* Functions, in address order. */
 void Menu_ResetMasterPanel(void);

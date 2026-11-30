@@ -3,7 +3,7 @@
 
 /* func_801E3E88 */
 MATCH void Menu_RunCampStep(void) {
-    g_MenuCampStepRoutines[g_GameEntrySubstate]();
+    g_MenuCampStepHandlers[g_GameEntrySubstate]();
 }
 
 /* func_801E3EC4 */
@@ -44,7 +44,7 @@ MATCH void Menu_CampInit(void) {
 
 /* func_801E4024 */
 MATCH void Menu_RunCampChoice(void) {
-    SYS_DISPATCH_BYTE(g_MenuCampChoiceStepRoutines, g_MenuCampStep);
+    SYS_DISPATCH_BYTE(g_MenuCampChoiceStepHandlers, g_MenuCampStep);
 }
 
 void Menu_DrawBackdrop(void);

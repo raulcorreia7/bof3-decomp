@@ -4,7 +4,7 @@
 
 /* func_801DF978 */
 MATCH void Menu_RunSkillInk(void) {
-    SYS_DISPATCH_BYTE(g_SkillInkStepRoutines, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE(g_SkillInkStepHandlers, g_MenuStep.sub_step);
 }
 
 /* File-local declarations: D_801E6260 and func_801E0F78 are not shared with other targets yet, so they stay owned by this translation unit. */
@@ -129,7 +129,7 @@ INCLUDE_ASM(Menu_SkillInkChooseCommand);
 
 /* func_801DFDB8 */
 MATCH void Menu_RunSkillInkSub2(void) {
-    SYS_DISPATCH_BYTE(g_SkillInkSub2StepRoutines, g_MenuStep.state);
+    SYS_DISPATCH_BYTE(g_SkillInkSub2StepHandlers, g_MenuStep.state);
 }
 
 /* func_801DFDF4 */
@@ -446,7 +446,7 @@ MATCH void Menu_SkillInkSub2Step4(void) {
 
 /* func_801E092C */
 MATCH void Menu_RunSkillInkSub3(void) {
-    SYS_DISPATCH_BYTE(g_SkillInkSub3StepRoutines, g_MenuStep.state);
+    SYS_DISPATCH_BYTE(g_SkillInkSub3StepHandlers, g_MenuStep.state);
 }
 
 /* func_801E0968 */

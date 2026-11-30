@@ -103,28 +103,28 @@ s16 g_MenuMasterMessageIds[MASTER_MENU_MESSAGE_ID_COUNT] = {
 };
 
 /* Step and sub-step handlers. */
-Callback g_MasterMenuStepRoutines[MASTER_MENU_STEP_COUNT] = {
+Callback g_MasterMenuStepHandlers[MASTER_MENU_STEP_COUNT] = {
     Master_Start, Master_RunGreeting, Master_RunOffer, Master_RunEnroll, Master_RunQuit, Master_RunLesson, Menu_ApplyMasterMode,
 };
 
-Callback g_MasterGreetingStepRoutines[MASTER_MENU_SUBSTEP_COUNT] = {
+Callback g_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT] = {
     Master_GreetingStart,
     Master_GreetingEnd,
 };
 
-Callback g_MasterOfferStepRoutines[SISYOU_SUB2_HANDLER_COUNT] = {
+Callback g_MasterOfferStepHandlers[SISYOU_SUB2_HANDLER_COUNT] = {
     Master_StartOffer, Master_WaitOfferReply, Master_TestAllEnrolled, Master_WaitAllEnrolledReply, Master_TestPupils, Master_StartFarewell,
 };
 
-Callback g_MasterEnrollStepRoutines[SISYOU_SUB3_HANDLER_COUNT] = {
+Callback g_MasterEnrollStepHandlers[SISYOU_SUB3_HANDLER_COUNT] = {
     Master_PartyListOpen, Master_PartyListSlideIn, Master_PickApprentice, Master_ConfirmEnroll, func_801D12FC, Master_Enroll, Master_WaitEnrollReply, Master_NextEnroll, Master_WaitEnrollMessage,
 };
 
-Callback g_MasterQuitStepRoutines[SISYOU_SUB4_HANDLER_COUNT] = {
+Callback g_MasterQuitStepHandlers[SISYOU_SUB4_HANDLER_COUNT] = {
     Master_PartyListOpen, Master_PartyListSlideIn, Master_PickQuitter, Master_ConfirmQuit, func_801D12FC, Master_Quit, Master_WaitQuitReply, Master_NextQuit, Master_WaitQuitMessage,
 };
 
-Callback g_MasterLessonStepRoutines[SISYOU_SUB5_HANDLER_COUNT] = {
+Callback g_MasterLessonStepHandlers[SISYOU_SUB5_HANDLER_COUNT] = {
     Master_LessonStart,
     Master_LessonGrant,
     Master_LessonNext,

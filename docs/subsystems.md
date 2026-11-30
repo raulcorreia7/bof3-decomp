@@ -48,7 +48,7 @@ Every `src/` directory belongs to one row (the engine rows follow `src/engine/<m
 | Scenario         | `overlays/scenario` (`scena<NN>`, `sce<NN>ef<N>`)                                   | `ScenarioState`, `PartyState`, `SceneRequest`, `SceneEffect`, `OverlayHeader`                              | `scenario/*.h`, `overlays/scenario/scenario.h`, `scena<NN>_<slot>.h`                               | `overlays/scenario/Scene_*.h`                                                        |
 | Title            | `overlays/title` (`game`)                                                           | `InputFlags`, `GameUIBannerState`                                                                          | `game_01.h`, `menu/gameui.h`                                                                       | the executable's helpers                                                             |
 
-The Menu row's `shop` folder keeps the disc name SHOP.EMI, which is not only the shop. Its `g_MenuScreenStepRoutines` run
+The Menu row's `shop` folder keeps the disc name SHOP.EMI, which is not only the shop. Its `g_MenuScreenStepHandlers` run
 the town screens a field actor or `Scene_RunInn` opens: buying and selling (`Shop_`), the inn with its save screen
 (`SAVE_`), inoculations, the party swap and skill ink. Its panels (`Menu_`) are shared with the START, BATE and
 SHISU overlays.
