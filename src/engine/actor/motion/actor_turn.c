@@ -34,26 +34,26 @@ MATCH void Actor_RunTurn(Actor* entity) {
         SELF(Actor)->direction = entity->unk_79;
     }
 
-    if (SELF(Actor)->unk_0A != 0) {
-        SELF(Actor)->unk_0A--;
+    if (SELF(Actor)->work4 != 0) {
+        SELF(Actor)->work4--;
         return;
     }
 
     target  = entity->unk_79;
     current = SELF(Actor)->direction;
     if (target == current) {
-        SELF(Actor)->header.mode = SELF(Actor)->unk_03;
+        SELF(Actor)->header.mode = SELF(Actor)->work0;
         if (!(SELF(Actor)->option_flags & ACTOR_OPT_NO_TARGET)) {
             if ((Actor_IsAheadBlocked(entity) & BYTE_MASK) != 0u) {
                 SELF(Actor)->direction &= 7u;
-                SELF(Actor)->unk_0A = 0u;
+                SELF(Actor)->work4 = 0u;
                 return;
             }
         }
         Area_MoveActorRoute((ScriptState*)((u8*)entity + 0x74), SELF(Actor)->direction);
         SELF(Actor)->direction |= 8u;
         entity->interaction_flags |= ACTOR_INTERACTION_MOVING;
-        SELF(Actor)->unk_0A = SELF(Actor)->timer >> 1;
+        SELF(Actor)->work4 = SELF(Actor)->timer >> 1;
         return;
     }
 
@@ -62,7 +62,7 @@ MATCH void Actor_RunTurn(Actor* entity) {
         sel = 1;
     }
 
-    SELF(Actor)->unk_0A    = 3u;
+    SELF(Actor)->work4     = 3u;
     current                = SELF(Actor)->direction;
     SELF(Actor)->vel.y     = 0;
     SELF(Actor)->vel.x     = 0;

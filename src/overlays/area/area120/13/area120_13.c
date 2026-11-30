@@ -12,7 +12,7 @@ MATCH void Area_GaistSparksStart(void) {
 
     Area_GaistInitSparks();
     actor         = SELF(Actor);
-    actor->unk_06 = 0;
+    actor->work3  = 0;
     actor->unk_32 = 0x78;
     SELF(Actor)->header.mode++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));
@@ -30,7 +30,7 @@ MATCH void Area_GaistSparksGather(void) {
     timer               = SELF(Actor)->unk_32 - 1;
     SELF(Actor)->unk_32 = timer;
     if (timer == 0) {
-        SELF(Actor)->unk_06 = 1;
+        SELF(Actor)->work3  = 1;
         SELF(Actor)->unk_32 = 0x3C;
         SELF(Actor)->header.mode++;
     }
@@ -42,7 +42,7 @@ MATCH void Area_GaistSparksWait(void) {
     if (g_ScriptVars[0] == 0x11) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x03));
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x02));
-        SELF(Actor)->unk_06 = 2;
+        SELF(Actor)->work3 = 2;
         SELF(Actor)->header.mode++;
     }
 }
@@ -304,7 +304,7 @@ MATCH u8 Area_GaistRunSparks(void) {
                     effect->y += effect->speed;
                     if (--effect->timer == 0) {
                         effect->angle = RANDOM_MASK(0x1F) | (effect->side != 0 ? ANGLE_90 : -ANGLE_90);
-                        effect->state += SELF(Actor)->unk_06 + 1;
+                        effect->state += SELF(Actor)->work3 + 1;
                         effect->timer = 0x20;
                     }
                     break;
@@ -320,7 +320,7 @@ MATCH u8 Area_GaistRunSparks(void) {
                     effect->x     = (rcos(effect->angle) << 4) + SELF(Actor)->pos.x.fixed - TO_COORD_HALF(5);
                     effect->z     = (rsin(effect->angle) << 4) + SELF(Actor)->pos.y.fixed;
                     effect->angle = (effect->angle + (effect->side != 0 ? 128 : -128)) & ANGLE_MASK;
-                    if (SELF(Actor)->unk_06 == 2) {
+                    if (SELF(Actor)->work3 == 2) {
                         effect->speed = RANDOM_MASK(0x7F) + 128;
                         effect->timer = 16;
                         effect->state += 1;
@@ -357,7 +357,7 @@ MATCH void Area_GaistPulsePlace(void) {
     SELF(Actor)->pos.y.fixed = TO_COORD(D_801F4405[index * 2]);
     SELF(Actor)->vel.x       = (s32)(D_801EB748 + index * 0x118);
     SELF(Actor)->timer       = 0;
-    SELF(Actor)->unk_0A      = 0;
+    SELF(Actor)->work4       = 0;
     SELF(Actor)->header.step += 1;
     Area_GaistDrawPulse(0x80, 0x40, 1, 0);
 }
@@ -478,10 +478,10 @@ MATCH void Area_GaistDrawPulse(s32 part, s32 span, s32 phase_step, s32 offset) {
     s32       tpage;
     s32       i;
 
-    SELF(Actor)->unk_0A += phase_step;
-    SELF(Actor)->unk_0A = (SELF(Actor)->unk_0A < 12) ? SELF(Actor)->unk_0A : SELF(Actor)->unk_0A - 12;
-    part_words[0]       = SELF(Actor)->unk_0A >> 1;
-    part_words[1]       = (part_words[0] + 2 < 6U) ? part_words[0] + 2 : part_words[0] - 4;
+    SELF(Actor)->work4 += phase_step;
+    SELF(Actor)->work4 = (SELF(Actor)->work4 < 12) ? SELF(Actor)->work4 : SELF(Actor)->work4 - 12;
+    part_words[0]      = SELF(Actor)->work4 >> 1;
+    part_words[1]      = (part_words[0] + 2 < 6U) ? part_words[0] + 2 : part_words[0] - 4;
     for (i = 0; i < 2; i++) {
         part_words[i] = (((u32)part << 16) | AREA_EFFECT_PART_WORD) + part_words[i];
     }

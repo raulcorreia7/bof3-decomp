@@ -10,9 +10,9 @@ MATCH static void PlChar_RunPersonalAction(void) {
     /* FAKE: retail keeps the slot byte in $s0 and its sign-extended index in $s1; pure C swaps the pair (best 10 of 147 rows differ). */
     FAKE_REG(s8, slot, "s0");
 
-    if (SELF(Actor)->unk_0A != 0) {
-        SELF(Actor)->unk_0A--;
-        if (SELF(Actor)->unk_0A == 0) {
+    if (SELF(Actor)->work4 != 0) {
+        SELF(Actor)->work4--;
+        if (SELF(Actor)->work4 == 0) {
             if (CHAR_PERSONAL_ACTION_HAS_CUE) {
                 /* FAKE: retail reads SND_SEPlay as void(s32). */
                 ((void (*)(s32))SND_SEPlay)(SELF(Actor)->unk_2C + 0x100);
@@ -30,8 +30,8 @@ MATCH static void PlChar_RunPersonalAction(void) {
                 if (!CHAR_PERSONAL_ACTION_HAS_CUE) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 11));
                 }
-                SELF(Actor)->unk_06 = slot;
-                SELF(Actor)->unk_03++;
+                SELF(Actor)->work3 = slot;
+                SELF(Actor)->work0++;
             } else {
                 x   = SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[SELF(Actor)->direction].x * 2;
                 y   = SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[SELF(Actor)->direction].y * 2;
@@ -54,7 +54,7 @@ MATCH static void PlChar_RunPersonalAction(void) {
                     }
                 }
             }
-            SELF(Actor)->unk_03++;
+            SELF(Actor)->work0++;
         }
     }
     Script_AnimStepOnce();

@@ -19,15 +19,15 @@ MATCH void Actor_RockStart(void) {
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->mirror       = 0;
     ACTOR_CLEAR_TINT();
-    work                = SELF(Actor);
-    work->option_flags  = 0;
-    work->vel.x         = 0;
-    work->vel.y         = 0;
-    work->vel.z         = 0;
-    work->unk_18        = 0;
-    work->unk_1C        = 0;
-    work->gravity       = 0;
-    SELF(Actor)->unk_0A = 0;
+    work               = SELF(Actor);
+    work->option_flags = 0;
+    work->vel.x        = 0;
+    work->vel.y        = 0;
+    work->vel.z        = 0;
+    work->unk_18       = 0;
+    work->unk_1C       = 0;
+    work->gravity      = 0;
+    SELF(Actor)->work4 = 0;
     Script_Select(0);
     SELF(Actor)->header.mode++;
 }
@@ -43,13 +43,13 @@ MATCH void Actor_RockWait(void) {
     /* Non-volatile view of the shared state word (see Game_LoadCampMenu). */
     state = (u16*)&g_SysThreads[0].tail.game_entry.state;
     if (*state != 1) {
-        if (SELF(Actor)->unk_0A != 0) {
+        if (SELF(Actor)->work4 != 0) {
             if ((Actor_RockIsBlockedAhead() & BYTE_MASK) == 0) {
                 Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), SELF(Actor)->param.unk_0B);
-                SELF(Actor)->unk_0A = (u8)((SELF(Actor)->unk_0A + 1) >> 1);
-                vx                  = g_FacingOffsets[SELF(Actor)->direction].x;
-                span                = (SELF(Actor)->unk_0A - 1) * 0xC00;
-                SELF(Actor)->vel.x  = vx * 4;
+                SELF(Actor)->work4 = (u8)((SELF(Actor)->work4 + 1) >> 1);
+                vx                 = g_FacingOffsets[SELF(Actor)->direction].x;
+                span               = (SELF(Actor)->work4 - 1) * 0xC00;
+                SELF(Actor)->vel.x = vx * 4;
                 if ((vx * 4) > 0) {
                     SELF(Actor)->vel.x = vx * 4 + span;
                 } else if ((vx * 4) < 0) {
@@ -103,7 +103,7 @@ MATCH void func_8019B704(void) {
     s16    temp;
     Actor* self;
 
-    SELF(Actor)->unk_06       = 0;
+    SELF(Actor)->work3        = 0;
     SELF(Actor)->option_flags = 0;
     if (SELF(Actor)->vel.x != 0) {
         s32 sum;
@@ -141,7 +141,7 @@ MATCH void func_8019B704(void) {
         gap               = abs(sum - g_Game.members[0].pos.y.fixed);
     }
     if ((SELF(Actor)->unk_18 == 0) && (SELF(Actor)->unk_1C == 0)) {
-        SELF(Actor)->unk_06       = 1;
+        SELF(Actor)->work3        = 1;
         SELF(Actor)->option_flags = 0;
     }
     SELF(Actor)->vel.z += SELF(Actor)->gravity;
@@ -174,18 +174,18 @@ MATCH void func_8019B704(void) {
     }
     if ((Actor_RockHit() & 0xFF) == 0) {
         if ((Actor_RockIsPointBlocked(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) & 0xFF) != 0) {
-            SELF(Actor)->unk_06       = 1;
+            SELF(Actor)->work3        = 1;
             SELF(Actor)->option_flags = 2;
         } else if ((Actor_RockIsBlockedAhead() & 0xFF) != 0) {
-            SELF(Actor)->unk_06       = 1;
+            SELF(Actor)->work3        = 1;
             SELF(Actor)->option_flags = 1;
         }
-        if (SELF(Actor)->unk_06 != 0) {
+        if (SELF(Actor)->work3 != 0) {
             switch (SELF(Actor)->option_flags) {
                 case 0:
                     if ((COORD_FRAC(SELF(Actor)->pos.x) == 0) && (COORD_FRAC(SELF(Actor)->pos.y) == 0)) {
                         SELF(Actor)->option_flags = 0;
-                        SELF(Actor)->unk_0A       = 0;
+                        SELF(Actor)->work4        = 0;
                         Script_Select(0);
                         SELF(Actor)->header.mode = ACTOR_ROCK_MODE_REST;
                     } else {
@@ -273,7 +273,7 @@ MATCH void Actor_RockSettle(void) {
                     SELF(Actor)->header.mode = ACTOR_ROCK_MODE_END;
                 } else {
                     SELF(Actor)->option_flags = 0;
-                    SELF(Actor)->unk_0A       = 0;
+                    SELF(Actor)->work4        = 0;
                     Actor_RockClaimCell();
                     Script_Select(0);
                     SELF(Actor)->header.mode = ACTOR_ROCK_MODE_REST;
@@ -599,9 +599,9 @@ MATCH void func_8019C664(void) {
     work->vel.x            = (s32)(g_FacingOffsets[work->direction].x * 0x10);
     work->vel.y            = (s32)(g_FacingOffsets[work->direction].y * 0x10);
     if (g_Game.members[0].chr.character_id == CHAR_ID_NINA_YOUNG) {
-        work->unk_0A = 0xA;
+        work->work4 = 0xA;
     } else {
-        work->unk_0A = 0x12;
+        work->work4 = 0x12;
     }
     flags              = SELF(void);
     *(u8*)(flags)      = (u8)(*(u8*)(flags) | ACTOR_FLAG_SKIP_PALETTE_STAGE);
@@ -616,9 +616,9 @@ MATCH void func_8019C794(void) {
 
     work = SELF(Actor);
     work->pos.x.fixed += work->vel.x;
-    work->unk_0A -= 1;
+    work->work4 -= 1;
     work->pos.y.fixed += work->vel.y;
-    if (SELF(Actor)->unk_0A == 0 || AREA_MAP_GRID_ROW(COORD_INT(SELF(Actor)->pos.y))[COORD_INT(SELF(Actor)->pos.x)] == 0) {
+    if (SELF(Actor)->work4 == 0 || AREA_MAP_GRID_ROW(COORD_INT(SELF(Actor)->pos.y))[COORD_INT(SELF(Actor)->pos.x)] == 0) {
         code = 0x4E;
         goto report;
     }
@@ -627,7 +627,7 @@ MATCH void func_8019C794(void) {
     report:
         Script_Select(code);
         SELF(Actor)->header.mode += 1;
-    } else if ((SELF(Actor)->unk_0A & 0x1) == 0) {
+    } else if ((SELF(Actor)->work4 & 0x1) == 0) {
         index = Actor_FindFreeSpawned();
         if (index != GAME_NONE) {
             g_SpawnedActors[index].header.flags = 1;

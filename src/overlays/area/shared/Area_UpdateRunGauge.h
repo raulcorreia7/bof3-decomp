@@ -9,13 +9,13 @@ MATCH void Area_UpdateRunGauge(void) {
     u8     held;
     u8     level;
 
-    timer = SELF(Actor)->unk_0A;
+    timer = SELF(Actor)->work4;
 
     if (timer != 0) {
-        SELF(Actor)->unk_0A = timer - 1;
+        SELF(Actor)->work4 = timer - 1;
     }
 
-    if (SELF(Actor)->unk_0A == 0) {
+    if (SELF(Actor)->work4 == 0) {
         if (g_PadStates[0].held & g_InputMasks[WORLD_INPUT_RUN]) {
             held = SELF(Actor)->param.unk_0B;
             if (held < 0x40U) {
@@ -23,7 +23,7 @@ MATCH void Area_UpdateRunGauge(void) {
             }
 
             if (SELF(Actor)->param.unk_0B == 0x40) {
-                SELF(Actor)->unk_0A = 0x1E;
+                SELF(Actor)->work4 = 0x1E;
             }
         } else {
             level = SELF(Actor)->param.unk_0B;

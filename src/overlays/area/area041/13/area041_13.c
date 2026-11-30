@@ -413,7 +413,7 @@ MATCH s32 Area_AnswerComeAgain_801F3D78(void) {
 
 /* func_801F3E3C */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->work1);
 }
 
 /* Area_TintStart */
@@ -422,8 +422,8 @@ MATCH void Area_RunSubStep(void) {
 MATCH void Area_TintStart(void) {
     SELF(Actor)->vel.x = 16384;
     Area_TintUp();
-    SELF(Actor)->unk_0A = 7;
-    SELF(Actor)->unk_04 = 1;
+    SELF(Actor)->work4 = 7;
+    SELF(Actor)->work1 = 1;
     g_Game.current->u.field.unk_122 -= 2;
 }
 
@@ -432,10 +432,10 @@ MATCH void Area_TintStart(void) {
 /* func_801F3EE4 */
 MATCH void Area_TintRise(void) {
     Area_TintUp();
-    SELF(Actor)->unk_0A -= 1;
-    if (SELF(Actor)->unk_0A == 0) {
-        SELF(Actor)->unk_0A = 8;
-        SELF(Actor)->unk_04 = 2;
+    SELF(Actor)->work4 -= 1;
+    if (SELF(Actor)->work4 == 0) {
+        SELF(Actor)->work4 = 8;
+        SELF(Actor)->work1 = 2;
     }
     g_Game.current->u.field.unk_122 -= 2;
 }
@@ -446,11 +446,11 @@ MATCH s32 func_801F3F68(void) {
 
     actor = SELF(Actor);
     speed = actor->vel.x;
-    actor->unk_0A -= 1;
+    actor->work4 -= 1;
     actor->pos.x.fixed += speed;
-    if (SELF(Actor)->unk_0A == 0) {
-        SELF(Actor)->unk_0A = 8;
-        SELF(Actor)->unk_04 = 3;
+    if (SELF(Actor)->work4 == 0) {
+        SELF(Actor)->work4 = 8;
+        SELF(Actor)->work1 = 3;
     }
     g_Game.current->u.field.unk_122 -= 2;
 }
@@ -466,9 +466,9 @@ MATCH void Area_TintDown(void) {
     g_PaletteFades[cur->palette_fade].offset.r -= 2;
     g_PaletteFades[g_Game.current->palette_fade].offset.g -= 2;
     g_PaletteFades[g_Game.current->palette_fade].offset.b -= 2;
-    SELF(Actor)->unk_0A--;
-    if (SELF(Actor)->unk_0A == 0) {
-        SELF(Actor)->unk_04 = 0;
+    SELF(Actor)->work4--;
+    if (SELF(Actor)->work4 == 0) {
+        SELF(Actor)->work1 = 0;
     } else {
         g_Game.current->u.field.unk_122 -= 2;
     }

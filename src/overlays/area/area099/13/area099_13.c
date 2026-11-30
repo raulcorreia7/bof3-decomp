@@ -31,13 +31,13 @@ MATCH void func_801F2C40(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2D68 */
 MATCH void Area_RiseRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaRiseRoutines, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaRiseRoutines, SELF(Actor)->work1);
 }
 
 /* func_801F2DAC */
 MATCH void Area_RiseStart(void) {
-    SELF(Actor)->unk_0A = 0x48;
-    SELF(Actor)->unk_04 = 1;
+    SELF(Actor)->work4 = 0x48;
+    SELF(Actor)->work1 = 1;
     g_CurrentActor->unk_7E -= 2;
 }
 
@@ -46,17 +46,17 @@ MATCH void Area_RiseStep(void) {
     Actor* work;
 
     work = SELF(Actor);
-    if (work->unk_0A != 0) {
-        work->pos.y.fixed -= D_801F4990[work->unk_0A & 0xF] << 11;
-        work->unk_0A--;
+    if (work->work4 != 0) {
+        work->pos.y.fixed -= D_801F4990[work->work4 & 0xF] << 11;
+        work->work4--;
         g_CurrentActor->unk_7E -= 2;
     } else {
-        work->unk_04 = 0;
+        work->work1 = 0;
     }
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2E58 */
 MATCH void Area_HopRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaHopRoutines, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaHopRoutines, SELF(Actor)->work1);
 }

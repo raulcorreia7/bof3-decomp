@@ -7,8 +7,8 @@ MATCH s32 Area_RunStep(void) {
 }
 
 MATCH void func_801F2C48(void) {
-    SELF(Actor)->timer  = 0;
-    SELF(Actor)->unk_0A = 0;
+    SELF(Actor)->timer = 0;
+    SELF(Actor)->work4 = 0;
     SELF(Actor)->header.step += 1;
     Area_DrawRingCone(0);
     func_801F3850();
@@ -32,8 +32,8 @@ MATCH void func_801F2CF0(void) {
         SELF(Actor)->timer = timer + 1;
     }
     Area_DrawRingCone(32 - SELF(Actor)->timer);
-    SELF(Actor)->unk_0A += 1;
-    SELF(Actor)->unk_0A &= 0x3F;
+    SELF(Actor)->work4 += 1;
+    SELF(Actor)->work4 &= 0x3F;
     func_801F3850();
 }
 
@@ -43,8 +43,8 @@ MATCH void func_801F2DB0(void) {
         SELF(Actor)->header.step += 1;
     }
     Area_DrawRingCone(0);
-    SELF(Actor)->unk_0A = SELF(Actor)->unk_0A + 2;
-    SELF(Actor)->unk_0A = SELF(Actor)->unk_0A & 0x3F;
+    SELF(Actor)->work4 = SELF(Actor)->work4 + 2;
+    SELF(Actor)->work4 = SELF(Actor)->work4 & 0x3F;
     func_801F3850();
 }
 
@@ -91,8 +91,8 @@ MATCH void func_801F2E48(void) {
         actor = timer;
     }
     func_801F3030(actor);
-    SELF(Actor)->unk_0A += 4;
-    SELF(Actor)->unk_0A &= 0x3F;
+    SELF(Actor)->work4 += 4;
+    SELF(Actor)->work4 &= 0x3F;
     func_801F3850();
 
     if (D_801F412C[8] == 0) {
@@ -204,7 +204,7 @@ MATCH void Area_DrawRingCone(s32 tint) {
 MATCH void func_801F3850(void) {
     RECT rect;
 
-    setRECT(&rect, 424, 320 - (SELF(Actor)->unk_0A >> 1), 16, 32);
+    setRECT(&rect, 424, 320 - (SELF(Actor)->work4 >> 1), 16, 32);
     SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, 0x198, 0x120);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MOVE));
 }

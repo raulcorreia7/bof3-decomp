@@ -146,7 +146,7 @@ MATCH void Area_TeepoRingWaitCue(void) {
             value += 0x2C;
         } while ((i & BYTE_MASK) < 0x20U);
         PopMatrix();
-        SELF(Actor)->unk_06           = 0;
+        SELF(Actor)->work3            = 0;
         SELF(Actor)->tint.bytes.rgb.r = 8;
         SELF(Actor)->timer            = 120;
         SELF(Actor)->header.mode += 1;
@@ -158,7 +158,7 @@ MATCH void Area_TeepoRingBurst(void) {
     SpinEffect* spin;
     u8          i;
 
-    if ((SELF(Actor)->unk_06++ & 3) == 0) {
+    if ((SELF(Actor)->work3++ & 3) == 0) {
         Area_ClaimSpawnSlot();
     }
     Area_TeepoDrawRing(&SELF(Actor)->pos.x, (s16)SELF(Actor)->screen_x, 7);
@@ -180,9 +180,9 @@ MATCH void Area_TeepoRingBurst(void) {
 
 /* func_801F32E8 */
 MATCH void Area_TeepoRingFade(void) {
-    u8 phase = SELF(Actor)->unk_06;
+    u8 phase = SELF(Actor)->work3;
 
-    SELF(Actor)->unk_06 = phase + 1;
+    SELF(Actor)->work3 = phase + 1;
     if ((phase & 0x3) == 0) {
         Area_ClaimSpawnSlot();
     }
@@ -519,7 +519,7 @@ MATCH void Area_TeepoFightSkipScriptIfReiPresent(void) {
 
 /* func_801F43C8 */
 MATCH void Area_TeepoFightRunFall(void) {
-    SYS_DISPATCH_BYTE(D_801F507C + 0x16F4, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(D_801F507C + 0x16F4, SELF(Actor)->work1);
 }
 
 MATCH void func_801F440C(void) {
@@ -532,7 +532,7 @@ MATCH void func_801F440C(void) {
     SELF(Actor)->tint.steps.delta.g = -0x80;
     SELF(Actor)->tint.steps.delta.b = -0x80;
     work                            = SELF(Actor);
-    work->unk_04                    = 1;
+    work->work1                     = 1;
     work->vel.x                     = 0;
     work->vel.y                     = 0;
     work->vel.z                     = 0;
@@ -558,7 +558,7 @@ MATCH void Area_TeepoFightFallStep(void) {
         COORD_INT(SELF(Actor)->pos.z) = height;
         SELF(Actor)->vel.z            = 0;
         SELF(Actor)->gravity          = 0;
-        SELF(Actor)->unk_04           = 2;
+        SELF(Actor)->work1            = 2;
         Script_Select(0x39);
         g_ScriptState->wait_timer = 4;
     } else {
@@ -578,7 +578,7 @@ MATCH void Area_TeepoFightFallStep(void) {
 
 /* func_801F471C */
 MATCH void Area_TeepoFightRunSlide(void) {
-    SYS_DISPATCH_BYTE(D_801F507C + 0x16FC, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(D_801F507C + 0x16FC, SELF(Actor)->work1);
 }
 
 MATCH void func_801F4760(void) {
@@ -592,7 +592,7 @@ MATCH void func_801F4760(void) {
     work->tint.steps.delta.g      = -0x80;
     work->tint.steps.delta.r      = -0x80;
     func_801F47F0();
-    SELF(Actor)->unk_04 = 1;
+    SELF(Actor)->work1 = 1;
 }
 
 #include "overlays/area/shared/Area_FadeActorTint.h"
@@ -607,9 +607,9 @@ MATCH void func_801F491C(void) {
 
     if (g_ScriptVars[0] < 7) {
         work = SELF(Actor);
-        work->pos.x.fixed += D_801F6780[work->unk_0A & 0xF] << 11;
-        work->pos.y.fixed -= D_801F6780[work->unk_0A & 0xF] << 11;
-        work->unk_0A--;
+        work->pos.x.fixed += D_801F6780[work->work4 & 0xF] << 11;
+        work->pos.y.fixed -= D_801F6780[work->work4 & 0xF] << 11;
+        work->work4--;
         FIELD(u16, g_GameState, 0x122) -= 2;
     } else {
         other = SELF(Actor);

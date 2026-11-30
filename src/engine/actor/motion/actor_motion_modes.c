@@ -38,12 +38,12 @@ MATCH void Actor_RunWander(Actor* record) {
         result = Actor_FindFreeFacing(record);
         if (((result & BYTE_MASK) != GAME_NONE) && (SELF(Actor)->timer != 0)) {
             spad_c                   = SELF(Actor);
-            spad_c->unk_03           = spad_c->header.mode;
+            spad_c->work0            = spad_c->header.mode;
             SELF(Actor)->header.mode = ACTOR_MODE_TURN;
             record->unk_79           = result;
             SELF(Actor)->direction   = (saved & 0x7);
             spad_d                   = SELF(Actor);
-            spad_d->unk_0A           = 0;
+            spad_d->work4            = 0;
             spad_d->timer            = 0U;
             Actor_RunTurn(record);
             spad_e = SELF(Actor);
@@ -99,12 +99,12 @@ MATCH void Actor_RunFlee(Actor* entity) {
         entity->unk_7B -= 1;
     }
     if (((value & BYTE_MASK) != GAME_NONE) && (SELF(Actor)->timer != 0)) {
-        SELF(Actor)->unk_03      = SELF(Actor)->header.mode;
+        SELF(Actor)->work0       = SELF(Actor)->header.mode;
         SELF(Actor)->header.mode = ACTOR_MODE_TURN;
         entity->unk_79           = (value & 0x7);
         SELF(Actor)->direction   = (saved & 0x7);
         work                     = SELF(Actor);
-        work->unk_0A             = 0;
+        work->work4              = 0;
         work->timer              = 0;
         Actor_RunTurn(entity);
         if (SELF(Actor)->header.mode == ACTOR_MODE_TURN) {
@@ -157,12 +157,12 @@ MATCH void Actor_RunChase(Actor* record) {
             record->unk_7B -= 1;
         block_8:
             if (((result & BYTE_MASK) != GAME_NONE) && (spad_c = SELF(Actor), (spad_c->timer != 0))) {
-                spad_c->unk_03           = spad_c->header.mode;
+                spad_c->work0            = spad_c->header.mode;
                 SELF(Actor)->header.mode = ACTOR_MODE_TURN;
                 record->unk_79           = result & 0x7;
                 SELF(Actor)->direction   = (saved & 0x7);
                 spad_d                   = SELF(Actor);
-                spad_d->unk_0A           = 0;
+                spad_d->work4            = 0;
                 spad_d->timer            = 0U;
                 Actor_RunTurn(record);
                 spad_e = SELF(Actor);
@@ -222,12 +222,12 @@ MATCH void Actor_RunWanderHome(Actor* record) {
         result = Actor_FindFreeFacing(record);
         if (((result & BYTE_MASK) != GAME_NONE) && (SELF(Actor)->timer != 0) && (Actor_IsAheadInHomeBox(record) & BYTE_MASK)) {
             spad_c                   = SELF(Actor);
-            spad_c->unk_03           = spad_c->header.mode;
+            spad_c->work0            = spad_c->header.mode;
             SELF(Actor)->header.mode = ACTOR_MODE_TURN;
             record->unk_79           = result;
             SELF(Actor)->direction   = (saved & 0x7);
             spad_d                   = SELF(Actor);
-            spad_d->unk_0A           = 0;
+            spad_d->work4            = 0;
             spad_d->timer            = 0U;
             Actor_RunTurn(record);
             spad_e = SELF(Actor);
@@ -287,7 +287,7 @@ MATCH void Actor_RunRoute(void* entity) {
             }
             if (rec[0x7B] != 0) {
                 Actor* spad;
-                SELF(Actor)->unk_0A = (0x10 / rate);
+                SELF(Actor)->work4 = (0x10 / rate);
                 rec[0x7B]--;
                 if (((SELF(Actor)->option_flags & ACTOR_OPT_NO_TARGET) == 0) && ((Actor_IsAheadOccupied((Actor*)rec) << 0x18) != 0)) {
                     SELF(Actor)->direction &= 7;
@@ -299,21 +299,21 @@ MATCH void Actor_RunRoute(void* entity) {
                     spad->timer     = 0;
                     return;
                 }
-            } else if ((SELF(Actor)->unk_06 == 0x0A) && ((LOW(rec[0x74]) & 0x88) == 8)) {
-                SELF(Actor)->unk_0A = (0x10 / rate);
-                SELF(s32)[3]        = 0;
-                SELF(s32)[4]        = 0;
-                SELF(s32)[5]        = 0;
+            } else if ((SELF(Actor)->work3 == 0x0A) && ((LOW(rec[0x74]) & 0x88) == 8)) {
+                SELF(Actor)->work4 = (0x10 / rate);
+                SELF(s32)[3]       = 0;
+                SELF(s32)[4]       = 0;
+                SELF(s32)[5]       = 0;
             }
             if ((rec[0x74] & ACTOR_INTERACTION_FADE_WHITE) != 0) {
-                SELF(Actor)->unk_03      = SELF(Actor)->header.mode;
+                SELF(Actor)->work0       = SELF(Actor)->header.mode;
                 SELF(Actor)->header.mode = ACTOR_MODE_FADE_WHITE;
-                SELF(Actor)->unk_04      = 0;
+                SELF(Actor)->work1       = 0;
             }
             if ((rec[0x74] & ACTOR_INTERACTION_FADE_BLACK) != 0) {
-                SELF(Actor)->unk_03      = SELF(Actor)->header.mode;
+                SELF(Actor)->work0       = SELF(Actor)->header.mode;
                 SELF(Actor)->header.mode = ACTOR_MODE_FADE_BLACK;
-                SELF(Actor)->unk_04      = 0;
+                SELF(Actor)->work1       = 0;
             }
         }
     } else {
@@ -323,7 +323,7 @@ MATCH void Actor_RunRoute(void* entity) {
             SELF(Actor)->timer = 0;
             return;
         }
-        SELF(Actor)->unk_0A = (0x10 / rate);
+        SELF(Actor)->work4 = (0x10 / rate);
         rec[0x7B]--;
         Area_MoveActorRoute((ScriptState*)(rec + 0x74), SELF(Actor)->direction & 0x7);
         SELF(Actor)->direction |= 8;
@@ -389,7 +389,7 @@ MATCH void func_801A18C8(Actor* record) {
             Game_ScenarioDispatchRecord(record);
         }
         if (*game_state != state) {
-            if (SELF(Actor)->unk_06 == 5) {
+            if (SELF(Actor)->work3 == 5) {
                 D_8014865C          = ((s32)(-(((s32)work - (s32)g_Actors) * 0xD79435E5)) >> 3);
                 g_MenuStep.step     = 0;
                 g_MenuStep.sub_step = 0;
@@ -413,7 +413,7 @@ MATCH void func_801A18C8(Actor* record) {
 MATCH void Actor_RunRequestScript(u8* record) {
     Actor* work = SELF(Actor);
 
-    if (work->unk_06 != 8) {
+    if (work->work3 != 8) {
         record[0x74] |= ACTOR_INTERACTION_SCRIPT_REQUEST;
     }
 }

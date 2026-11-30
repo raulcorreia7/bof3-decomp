@@ -2,12 +2,12 @@
 MATCH static void PlChar_ReleaseSpawnedActor(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Script_Request(SELF(Actor)->direction);
-        SELF(Actor)->unk_03 = FACING_UP_RIGHT;
+        SELF(Actor)->work0 = FACING_UP_RIGHT;
         return;
     }
-    if (SELF(Actor)->unk_0A != 0) {
-        SELF(Actor)->unk_0A--;
-        if (SELF(Actor)->unk_0A == 0) {
+    if (SELF(Actor)->work4 != 0) {
+        SELF(Actor)->work4--;
+        if (SELF(Actor)->work4 == 0) {
             /* FAKE: retail reads SND_SEPlay as void(s32). */
             ((void (*)(s32))SND_SEPlay)(SELF(Actor)->unk_2C + EMI_SE_ID(SND_BANK_COMMON, 0));
             g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_08 = SELF(Actor)->direction;

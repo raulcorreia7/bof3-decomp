@@ -6,11 +6,11 @@ MATCH void Actor_ResetMotion(void) {
     Actor* motion;
     Actor* animation;
 
-    SELF(Actor)->unk_04            = 0;
-    SELF(Actor)->unk_03            = 0;
+    SELF(Actor)->work1             = 0;
+    SELF(Actor)->work0             = 0;
     SELF(Actor)->active_flags      = 0;
     actor                          = SELF(Actor);
-    actor->unk_0A                  = 0;
+    actor->work4                   = 0;
     actor->timer                   = 0;
     motion                         = SELF(Actor);
     animation                      = g_CurrentActor;

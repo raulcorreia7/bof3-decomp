@@ -8,12 +8,12 @@ MATCH void Area_HopStart(void) {
 
     SELF(Actor)->timer        = 0;
     SELF(Actor)->param.unk_0B = 3;
-    SELF(Actor)->unk_0A       = 16 / g_RouteSpeedScale[3];
+    SELF(Actor)->work4        = 16 / g_RouteSpeedScale[3];
     work                      = SELF(Actor);
-    work->vel.x               = 0x20000 / (work->unk_0A * 4);
-    work->vel.y               = -0x18000 / (work->unk_0A * 4);
+    work->vel.x               = 0x20000 / (work->work4 * 4);
+    work->vel.y               = -0x18000 / (work->work4 * 4);
     work->vel.z               = 0x4200;
-    SELF(Actor)->unk_0A       = 0xE;
-    SELF(Actor)->unk_04       = 1;
+    SELF(Actor)->work4        = 0xE;
+    SELF(Actor)->work1        = 1;
     g_Game.current->u.field.unk_122 -= 2;
 }

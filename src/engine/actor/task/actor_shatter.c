@@ -349,7 +349,7 @@ loop_1:
     Script_Select(active);
     ACTOR_CLEAR_TINT();
     SELF(Actor)->timer  = 16;
-    SELF(Actor)->unk_0A = 8;
+    SELF(Actor)->work4  = 8;
     work_g              = SELF(Actor);
     work_g->header.step = (u8)(work_g->header.step + 1);
 }
@@ -372,9 +372,9 @@ MATCH void Actor_DebrisPieceFly(void) {
         Area_SetDrawMode();
         return;
     }
-    stepTimer = record->unk_0A;
+    stepTimer = record->work4;
     if (stepTimer != 0) {
-        record->unk_0A = (u8)(stepTimer - 1);
+        record->work4 = (u8)(stepTimer - 1);
         if (g_FrameCount & 0x1) {
             Area_SetDrawMode();
         }
@@ -436,8 +436,8 @@ MATCH void Actor_DebrisRainRun(void) {
 }
 
 MATCH void Actor_DebrisRainStart(void) {
-    SELF(Actor)->timer  = 0;
-    SELF(Actor)->unk_0A = 5;
+    SELF(Actor)->timer = 0;
+    SELF(Actor)->work4 = 5;
     SELF(Actor)->header.step++;
 }
 
@@ -460,8 +460,8 @@ MATCH void Actor_DebrisRainSpawn(void) {
             g_SpawnedActors[index].pos.y.fixed  = work->pos.y.fixed;
             g_SpawnedActors[index].pos.z.fixed  = work->pos.z.fixed;
         }
-        SELF(Actor)->unk_0A -= 1;
-        if (SELF(Actor)->unk_0A == 0) {
+        SELF(Actor)->work4 -= 1;
+        if (SELF(Actor)->work4 == 0) {
             Actor_Clear();
         }
     }

@@ -117,19 +117,19 @@ MATCH void func_801F3130(void) {
 
 /* func_801F31A0 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(D_801F41D0 + 0xC, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(D_801F41D0 + 0xC, SELF(Actor)->work1);
 }
 
 MATCH void func_801F31E4(void) {
     SELF(Actor)->unk_48           = 2;
     SELF(Actor)->scale.x          = 65536;
     SELF(Actor)->scale.y          = 65536;
-    SELF(Actor)->unk_0A           = 0xFF;
+    SELF(Actor)->work4            = 0xFF;
     SELF(Actor)->voice_flags.raw  = 1;
     SELF(Actor)->tint.bytes.rgb.r = 0x50;
     SELF(Actor)->tint.bytes.rgb.g = 0x3C;
     SELF(Actor)->tint.bytes.rgb.b = 0;
-    SELF(Actor)->unk_04           = 1;
+    SELF(Actor)->work1            = 1;
     g_ScriptState->cursor -= 2;
 }
 
@@ -144,27 +144,27 @@ MATCH void func_801F3278(void) {
     s32    spin;
 
     scratch              = SELF(Actor);
-    mode                 = scratch->unk_0A - 1;
+    mode                 = scratch->work4 - 1;
     x                    = scratch->pos.x.fixed;
     step                 = scratch->vel.x;
     angle                = scratch->scale.x;
     scratch->pos.x.fixed = x + step;
     spin                 = scratch->scale.y;
     scratch->scale.x     = angle + 0x2000;
-    scratch->unk_0A      = mode;
+    scratch->work4       = mode;
     check                = SELF(Actor);
     scratch->scale.y     = spin + 0x2000;
 
-    if ((check->unk_0A & 0x3) == 0) {
-        check->unk_04 = 2;
+    if ((check->work4 & 0x3) == 0) {
+        check->work1 = 2;
     }
 
     /* FAKE: retail splits the last re-read across the copy so the row stays
      * in one register. */
     work    = SELF(Actor);
     scratch = work;
-    if (scratch->unk_0A == 0) {
-        work->unk_04 = 0;
+    if (scratch->work4 == 0) {
+        work->work1 = 0;
     } else {
         g_ScriptState->cursor -= 2;
     }
@@ -181,27 +181,27 @@ MATCH void func_801F3320(void) {
     s32    spin;
 
     scratch              = SELF(Actor);
-    mode                 = scratch->unk_0A - 1;
+    mode                 = scratch->work4 - 1;
     x                    = scratch->pos.x.fixed;
     step                 = scratch->vel.x;
     angle                = scratch->scale.x;
     scratch->pos.x.fixed = x + step;
     spin                 = scratch->scale.y;
     scratch->scale.x     = angle - 0x2000;
-    scratch->unk_0A      = mode;
+    scratch->work4       = mode;
     check                = SELF(Actor);
     scratch->scale.y     = spin - 0x2000;
 
-    if ((check->unk_0A & 0x3) == 0) {
-        check->unk_04 = 1;
+    if ((check->work4 & 0x3) == 0) {
+        check->work1 = 1;
     }
 
     /* FAKE: retail splits the last re-read across the copy so the row stays
      * in one register. */
     work    = SELF(Actor);
     scratch = work;
-    if (scratch->unk_0A == 0) {
-        work->unk_04 = 0;
+    if (scratch->work4 == 0) {
+        work->work1 = 0;
     } else {
         g_ScriptState->cursor -= 2;
     }

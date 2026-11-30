@@ -119,7 +119,7 @@ MATCH void Area_FactoryGateStart(void) {
     s32    height;
 
     work                          = SELF(Actor);
-    work->unk_0A                  = COORD_INT(work->pos.y) + 1;
+    work->work4                   = COORD_INT(work->pos.y) + 1;
     cell                          = SELF(Actor);
     entry                         = COORD_INT(work->pos.x);
     cell->param.unk_0B            = D_801F5138[COORD_INT(cell->pos.y)];
@@ -149,7 +149,7 @@ MATCH void Area_FactoryGateStart(void) {
 /* func_801F33A4 */
 MATCH void Area_FactoryGateWait(void) {
     if (g_GameCellType == 0) {
-        if (g_AreaSceneMode == SELF(Actor)->unk_0A) {
+        if (g_AreaSceneMode == SELF(Actor)->work4) {
             if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));
             }
@@ -192,7 +192,7 @@ MATCH void Area_FactoryGateLower(void) {
 MATCH void func_801F3590(void) {
     Actor* work;
 
-    if (g_GameCellType == 0 && g_AreaSceneMode == SELF(Actor)->unk_0A) {
+    if (g_GameCellType == 0 && g_AreaSceneMode == SELF(Actor)->work4) {
         return;
     }
     work = SELF(Actor);
@@ -318,7 +318,7 @@ MATCH void Area_FactoryMirrorGateStart(void) {
     s16 screen_y;
 
     entry                         = COORD_INT(SELF(Actor)->pos.x);
-    SELF(Actor)->unk_0A           = 8 - entry;
+    SELF(Actor)->work4            = 8 - entry;
     SELF(Actor)->param.unk_0B     = D_801F5138[COORD_INT(SELF(Actor)->pos.y)];
     pair                          = entry * 2;
     COORD_INT(SELF(Actor)->pos.x) = D_801F515C[pair];
@@ -351,7 +351,7 @@ MATCH void Area_FactoryMirrorGateStart(void) {
 
 /* func_801F3EEC */
 MATCH void Area_FactoryMirrorGateWait(void) {
-    if (g_AreaSceneMode == SELF(Actor)->unk_0A) {
+    if (g_AreaSceneMode == SELF(Actor)->work4) {
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));
         }
@@ -363,7 +363,7 @@ MATCH void Area_FactoryMirrorGateWait(void) {
 }
 
 MATCH void func_801F3FD0(void) {
-    if (g_AreaSceneMode != SELF(Actor)->unk_0A) {
+    if (g_AreaSceneMode != SELF(Actor)->work4) {
         if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD((s32)COORD_INT(SELF(Actor)->pos.x) + 1) | COORD_HALF)) > TO_COORD(2) ||
             (abs(g_Game.members[0].pos.y.fixed - ((s32)COORD_INT(SELF(Actor)->pos.y) << 16)) > TO_COORD(2) &&
              abs(g_Game.members[0].pos.y.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.y) + 1)) > TO_COORD(2))) {

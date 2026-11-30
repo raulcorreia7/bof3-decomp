@@ -3,12 +3,12 @@
 
 /* func_801F2C04 */
 MATCH s32 Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(D_801F4C10, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(D_801F4C10, SELF(Actor)->work1);
 }
 
 MATCH void func_801F2C48(void) {
-    SELF(Actor)->unk_0A = 0x40;
-    SELF(Actor)->unk_04 = 1;
+    SELF(Actor)->work4 = 0x40;
+    SELF(Actor)->work1 = 1;
     g_CurrentActor->unk_7E -= 2;
 }
 
@@ -16,13 +16,13 @@ MATCH void func_801F2C88(void) {
     Actor* work;
 
     work = SELF(Actor);
-    if (work->unk_0A != 0) {
-        work->pos.x.fixed += ((s8*)(D_801F4C10 + 8))[work->unk_0A & 0xF] << 11;
-        work->pos.y.fixed -= ((s8*)(D_801F4C10 + 8))[work->unk_0A & 0xF] << 11;
-        work->unk_0A -= 1;
+    if (work->work4 != 0) {
+        work->pos.x.fixed += ((s8*)(D_801F4C10 + 8))[work->work4 & 0xF] << 11;
+        work->pos.y.fixed -= ((s8*)(D_801F4C10 + 8))[work->work4 & 0xF] << 11;
+        work->work4 -= 1;
         g_CurrentActor->unk_7E -= 2;
     } else {
-        work->unk_04 = 0;
+        work->work1 = 0;
     }
 }
 

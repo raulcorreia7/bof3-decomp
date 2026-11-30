@@ -57,7 +57,7 @@ MATCH void func_801F70DC(void) {
     do {
         actor2 = &g_Actors[i & BYTE_MASK];
         g_Self = actor2;
-        if ((actor2->header.flags & 0x1) && (actor2->unk_06 == 6)) {
+        if ((actor2->header.flags & 0x1) && (actor2->work3 == 6)) {
             actor2->draw_layer = 5;
             Area_AddGridActor();
         }
@@ -148,7 +148,7 @@ MATCH void func_801F7568(void) {
     Actor* actor;
 
     work              = SELF(Actor);
-    actor             = &g_Actors[work->unk_06];
+    actor             = &g_Actors[work->work3];
     g_Self            = actor;
     actor->draw_layer = 2;
     Area_AddGridActor();
@@ -171,23 +171,23 @@ MATCH void func_801F763C(void) {
     u32    cell3;
     s16*   scratch;
 
-    SELF(Actor)->unk_03 = Actor_FindFreeField();
-    if (SELF(Actor)->unk_03 == GAME_NONE) {
+    SELF(Actor)->work0 = Actor_FindFreeField();
+    if (SELF(Actor)->work0 == GAME_NONE) {
         return;
     }
 
-    g_Actors[SELF(Actor)->unk_03].header.flags = 1;
-    SELF(Actor)->unk_04                        = Actor_FindFreeField();
-    if (SELF(Actor)->unk_04 == GAME_NONE) {
-        g_Actors[SELF(Actor)->unk_03].header.flags = 0;
+    g_Actors[SELF(Actor)->work0].header.flags = 1;
+    SELF(Actor)->work1                        = Actor_FindFreeField();
+    if (SELF(Actor)->work1 == GAME_NONE) {
+        g_Actors[SELF(Actor)->work0].header.flags = 0;
         return;
     }
 
-    scratch                                    = (s16*)g_ScratchPad.cells.bytes;
-    data                                       = (u8*)D_801FBF20;
-    g_Actors[SELF(Actor)->unk_04].header.flags = 1;
-    work                                       = SELF(u8);
-    *scratch                                   = work[3];
+    scratch                                   = (s16*)g_ScratchPad.cells.bytes;
+    data                                      = (u8*)D_801FBF20;
+    g_Actors[SELF(Actor)->work1].header.flags = 1;
+    work                                      = SELF(u8);
+    *scratch                                  = work[3];
     Actor_SpawnFromRecord(data);
     *scratch = work[4];
     Actor_SpawnFromRecord(data);
@@ -196,10 +196,10 @@ MATCH void func_801F763C(void) {
     g_Actors[work[3]].pos.y.fixed -= TO_COORD(1);
     g_Actors[work[4]].pos.y.fixed += TO_COORD(1);
     g_Actors[work[3]].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-    g_Actors[SELF(Actor)->unk_04].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
+    g_Actors[SELF(Actor)->work1].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     cell                                      = SELF(Actor);
-    cell4                                     = cell->unk_04;
-    cell3                                     = cell->unk_03;
+    cell4                                     = cell->work1;
+    cell3                                     = cell->work0;
     FIELD(u8, D_801468E4, cell4 * ACTOR_SIZE) = 1;
     FIELD(u8, D_801468E4, cell3 * ACTOR_SIZE) = 1;
     GFX_PaletteAllocFade(&g_Actors[work[3]], 15, 0, 0, 1);
@@ -210,8 +210,8 @@ MATCH void func_801F763C(void) {
 
 MATCH void func_801F7958(void) {
     if (SELF(Actor)->timer != 0) {
-        g_Actors[SELF(Actor)->unk_03].pos.y.fixed += 0x800;
-        g_Actors[SELF(Actor)->unk_04].pos.y.fixed -= 0x800;
+        g_Actors[SELF(Actor)->work0].pos.y.fixed += 0x800;
+        g_Actors[SELF(Actor)->work1].pos.y.fixed -= 0x800;
         SELF(Actor)->timer -= 1;
     } else {
         SELF(Actor)->timer       = 15;
@@ -221,12 +221,12 @@ MATCH void func_801F7958(void) {
 
 MATCH void func_801F7A1C(void) {
     if (SELF(Actor)->timer != 0) {
-        g_Actors[SELF(Actor)->unk_03].tint.bytes.rgb.r += 8;
-        g_Actors[SELF(Actor)->unk_03].tint.bytes.rgb.g += 8;
-        g_Actors[SELF(Actor)->unk_03].tint.bytes.rgb.b += 8;
-        g_Actors[SELF(Actor)->unk_04].tint.bytes.rgb.r += 8;
-        g_Actors[SELF(Actor)->unk_04].tint.bytes.rgb.g += 8;
-        g_Actors[SELF(Actor)->unk_04].tint.bytes.rgb.b += 8;
+        g_Actors[SELF(Actor)->work0].tint.bytes.rgb.r += 8;
+        g_Actors[SELF(Actor)->work0].tint.bytes.rgb.g += 8;
+        g_Actors[SELF(Actor)->work0].tint.bytes.rgb.b += 8;
+        g_Actors[SELF(Actor)->work1].tint.bytes.rgb.r += 8;
+        g_Actors[SELF(Actor)->work1].tint.bytes.rgb.g += 8;
+        g_Actors[SELF(Actor)->work1].tint.bytes.rgb.b += 8;
         SELF(Actor)->timer--;
     } else {
         g_ScriptVars[0]++;
@@ -236,10 +236,10 @@ MATCH void func_801F7A1C(void) {
 
 /* func_801F7C24 */
 MATCH void Scene_ReleaseActors(void) {
-    g_Actors[SELF(Actor)->unk_03].header.flags = 0;
-    g_Actors[SELF(Actor)->unk_04].header.flags = 0;
-    GFX_PaletteFreeFadeTarget(&g_Actors[SELF(Actor)->unk_03]);
-    GFX_PaletteFreeFadeTarget(&g_Actors[SELF(Actor)->unk_04]);
+    g_Actors[SELF(Actor)->work0].header.flags = 0;
+    g_Actors[SELF(Actor)->work1].header.flags = 0;
+    GFX_PaletteFreeFadeTarget(&g_Actors[SELF(Actor)->work0]);
+    GFX_PaletteFreeFadeTarget(&g_Actors[SELF(Actor)->work1]);
     Actor_Clear();
 }
 

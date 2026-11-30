@@ -8,8 +8,8 @@ MATCH s32 Area_ZubloSpiralRun(void) {
 
 MATCH void func_801F2C48(void) {
     Area_ZubloInitSpirals();
-    SELF(Actor)->timer  = 128;
-    SELF(Actor)->unk_0A = 0;
+    SELF(Actor)->timer = 128;
+    SELF(Actor)->work4 = 0;
     SELF(Actor)->header.mode++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 10));
@@ -26,16 +26,16 @@ MATCH void Area_ZubloSpiralRise(void) {
     pos.x = SELF(Actor)->pos.x.fixed;
     pos.y = SELF(Actor)->pos.y.fixed;
     pos.z = SELF(Actor)->pos.z.fixed;
-    Area_ZubloDrawGlow(&pos, SELF(Actor)->unk_0A << 2, 0x80, 0);
+    Area_ZubloDrawGlow(&pos, SELF(Actor)->work4 << 2, 0x80, 0);
     Camera_SetMatrix(&matrix);
     effect = (AreaSpinEffect*)AREA_WORK;
     for (i = 0; i < 3; i++) {
         Area_ZubloDrawSpiral(effect);
         effect->unk_14 += 4;
-        SELF(Actor)->unk_0A++;
-        if (SELF(Actor)->unk_0A > 32) {
-            SELF(Actor)->unk_0A = 32;
-            effect->unk_14      = 0x80;
+        SELF(Actor)->work4++;
+        if (SELF(Actor)->work4 > 32) {
+            SELF(Actor)->work4 = 32;
+            effect->unk_14     = 0x80;
         }
         effect->pos.z -= 0x70000;
         effect->angle += 64;

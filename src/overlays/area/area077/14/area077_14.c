@@ -700,8 +700,8 @@ MATCH void Area_LighthousePaletteIdle(void) {
     Area_PaletteCopyRow(D_801F627D[COORD_INT(SELF(Actor)->pos.x)], 8, D_801F627D[COORD_INT(SELF(Actor)->pos.x)], 0);
     tile = COORD_INT(SELF(Actor)->pos.y);
     if (((FIELD(s32, g_SceneEventFlags, 0x0) >> 4) & ((tile >> 4) & 0xF)) == (tile & 0xF)) {
-        SELF(Actor)->timer  = 0;
-        SELF(Actor)->unk_0A = 0;
+        SELF(Actor)->timer = 0;
+        SELF(Actor)->work4 = 0;
         SELF(Actor)->header.step += 1;
     }
 }
@@ -719,13 +719,13 @@ MATCH void Area_LighthousePaletteFadeIn(void) {
         Area_PaletteCopyRow(row, 8 - count, row, 0);
     }
     SELF(Actor)->timer++;
-    if (SELF(Actor)->unk_0A < 9) {
-        Area_PaletteCopyRow(D_801F6278[COORD_INT(SELF(Actor)->pos.x)], SELF(Actor)->unk_0A + 1, D_801F6278[COORD_INT(SELF(Actor)->pos.x)], 0);
+    if (SELF(Actor)->work4 < 9) {
+        Area_PaletteCopyRow(D_801F6278[COORD_INT(SELF(Actor)->pos.x)], SELF(Actor)->work4 + 1, D_801F6278[COORD_INT(SELF(Actor)->pos.x)], 0);
     }
-    SELF(Actor)->unk_0A++;
+    SELF(Actor)->work4++;
     if (SELF(Actor)->timer >= 31) {
-        SELF(Actor)->timer  = 0;
-        SELF(Actor)->unk_0A = 0;
+        SELF(Actor)->timer = 0;
+        SELF(Actor)->work4 = 0;
         SELF(Actor)->header.step += 1;
     }
 }
@@ -741,8 +741,8 @@ MATCH void Area_LighthousePalettePulse(void) {
     tile = COORD_INT(SELF(Actor)->pos.y);
     if (((LOW(g_SceneEventFlags) >> 4) & ((tile >> 4) & 0xF)) != (tile & 0xF)) {
         if (((SELF(Actor)->timer >> 2) % 6) == 0) {
-            SELF(Actor)->timer  = 0;
-            SELF(Actor)->unk_0A = 0;
+            SELF(Actor)->timer = 0;
+            SELF(Actor)->work4 = 0;
             SELF(Actor)->header.step += 1;
         }
     }
@@ -762,17 +762,17 @@ MATCH void Area_LighthousePaletteFadeOut(void) {
         Area_PaletteCopyRow(row, (u8)(ticks / 5) + 2, row, 0);
     }
     SELF(Actor)->timer++;
-    block = SELF(Actor)->unk_0A;
+    block = SELF(Actor)->work4;
     if ((block & 1) == 0) {
         count = (u8)block;
         if (count < 9) {
             Area_PaletteCopyRow(D_801F6278[COORD_INT(SELF(Actor)->pos.x)], D_801F62A0[count >> 1], D_801F6278[COORD_INT(SELF(Actor)->pos.x)], 0);
         }
     }
-    SELF(Actor)->unk_0A++;
+    SELF(Actor)->work4++;
     if (SELF(Actor)->timer >= 0x1F) {
         SELF(Actor)->timer       = 0;
-        SELF(Actor)->unk_0A      = 0;
+        SELF(Actor)->work4       = 0;
         SELF(Actor)->header.step = 1;
     }
 }

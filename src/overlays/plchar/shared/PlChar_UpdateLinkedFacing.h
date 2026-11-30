@@ -4,13 +4,13 @@ MATCH static void PlChar_UpdateLinkedFacing(void) {
 
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Script_Request(SELF(Actor)->direction);
-        SELF(Actor)->unk_03 = 2;
+        SELF(Actor)->work0 = 2;
         return;
     }
-    timer = SELF(Actor)->unk_0A;
+    timer = SELF(Actor)->work4;
     if (timer != 0) {
-        SELF(Actor)->unk_0A = timer - 1;
-        if (SELF(Actor)->unk_0A == 0) {
+        SELF(Actor)->work4 = timer - 1;
+        if (SELF(Actor)->work4 == 0) {
             g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_08 = SELF(Actor)->direction;
             if (SELF(Actor)->option_flags == 0) {
                 SELF(Actor)->option_flags = ACTOR_OPT_HIDDEN_ON_SPAWN;
