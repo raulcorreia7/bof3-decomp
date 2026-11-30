@@ -23,12 +23,14 @@ MATCH void func_801F4334(void) {
     Area_CellSetCode(50, 22, 0x51);
 }
 
-MATCH void func_801F437C(void) {
+/* func_801F437C */
+MATCH void Area_ShowMasterTestFailed(void) {
     TEXT_Format(g_TextVariables[0], D_801F2C14, g_ScriptVars[3] & 0x7F);
     MESSAGE_START_WAIT(MSG_AREA008_MASTER_TEST_FAILED);
 }
 
-MATCH void func_801F43C8(void) {
+/* func_801F43C8 */
+MATCH void Area_ShowMasterTestPassed(void) {
     TEXT_Format(g_TextVariables[0], D_801F2C14, g_ScriptVars[3] & 0x7F);
     MESSAGE_START_WAIT(MSG_AREA008_MASTER_TEST_PASSED);
     SND_BGMPlay(0xA, 0x64, 8);

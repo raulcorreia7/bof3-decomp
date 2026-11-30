@@ -46,7 +46,8 @@ MATCH void func_801F2F84(void) {
     }
 }
 
-MATCH void func_801F2FD8(void) {
+/* func_801F2FD8 */
+MATCH void Area_AnswerStartNow(void) {
     if (g_UIMessageChoice == 0) {
         Scene_StartEvent(0x38, 0xA);
         g_UIMessageRequest = MSG_AREA128_START_NOW;

@@ -27,11 +27,13 @@ MATCH void Area_AnswerMasterSubStep5(void) {
     WORLD_FINISH_ANSWER_MESSAGE(5);
 }
 
-MATCH s32 func_801F2CC0(void) {
+/* func_801F2CC0 */
+MATCH s32 Area_AnswerComeBackAnytime(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA050_COME_BACK_ANYTIME);
 }
 
-MATCH void func_801F2D04(void) {
+/* func_801F2D04 */
+MATCH void Area_AnswerComeBackAnytime_801F2D04(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA050_COME_BACK_ANYTIME);
 }
 

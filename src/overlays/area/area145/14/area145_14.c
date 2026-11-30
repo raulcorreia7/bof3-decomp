@@ -338,7 +338,8 @@ MATCH void Area_ShowPartyMessage2(void) {
     WORLD_SHOW_PARTY_MESSAGE(2, i, j);
 }
 
-MATCH void func_801F4288(void) {
+/* func_801F4288 */
+MATCH void Area_ShowFoundKeyItem(void) {
     u8* record;
     u8  i;
 

@@ -2555,7 +2555,8 @@ MATCH void Scene_JoinPartyRyuAdultGarrNinaAdult(void) {
     SCENE_SET_PARTY_NO_RESTAGE(CHAR_ID_RYU_ADULT, CHAR_ID_GARR, CHAR_ID_NINA_ADULT);
 }
 
-MATCH void func_801FE360(void) {
+/* func_801FE360 */
+MATCH void Party_LoadAndJoinRyuMomoAdult(void) {
     u8 i;
 
     for (i = 0; i < g_Game.party_size; i++) {
@@ -2577,7 +2578,8 @@ MATCH void Party_JoinMomo(void) {
     Party_MemberJoin(CHAR_ID_MOMO);
 }
 
-MATCH void func_801FE438(void) {
+/* func_801FE438 */
+MATCH void Party_RestoreSavedMembers(void) {
     u8 ids[PARTY_SLOT_COUNT];
     u8 slot;
 
@@ -2594,7 +2596,8 @@ MATCH void func_801FE438(void) {
 
 #include "overlays/scenario/shared/Scene_RebuildRyuGarrParty.h"
 
-MATCH void func_801FE5B0(void) {
+/* func_801FE5B0 */
+MATCH void Party_RemoveMomo(void) {
     g_Characters[g_CharSlot[5]].party_flags &= 254;
     Party_MemberRemove(CHAR_ID_MOMO);
     Party_LoadPalettes();
@@ -2602,7 +2605,8 @@ MATCH void func_801FE5B0(void) {
 
 #include "overlays/scenario/shared/Scene_RemoveMomo.h"
 
-MATCH void func_801FE63C(void) {
+/* func_801FE63C */
+MATCH void Party_KeepOnlyRyuAdult(void) {
     u8 ids[PARTY_SLOT_COUNT];
     u8 slot;
 

@@ -658,7 +658,8 @@ MATCH s8 Scene_Scenario15TestArriveTrigger(s32 x, s32 y) {
     return 0;
 }
 
-MATCH void func_801FE3C8(void) {
+/* func_801FE3C8 */
+MATCH void Party_ReplaceWithRyuReiGarr(void) {
     u8 ids[PARTY_SLOT_COUNT];
     u8 slot;
 
@@ -674,7 +675,8 @@ MATCH void func_801FE3C8(void) {
     Party_LoadPalettes();
 }
 
-MATCH void func_801FE49C(void) {
+/* func_801FE49C */
+MATCH void Party_JoinReiGarr(void) {
     Party_MemberJoin(CHAR_ID_REI);
     Party_MemberJoin(CHAR_ID_GARR);
     Party_LoadPalettes();

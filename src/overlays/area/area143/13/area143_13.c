@@ -351,7 +351,8 @@ MATCH void func_801F3584(s32 height, s32 y, s32 flag) {
     }
 }
 
-MATCH void func_801F3988(void) {
+/* func_801F3988 */
+MATCH void Area_AnswerMasterTeachReady(void) {
     s32 message;
 
     if (g_UIMessageChoice != 0) {
@@ -376,11 +377,13 @@ MATCH void Area_AnswerMasterSubStep5(void) {
     WORLD_FINISH_ANSWER_MESSAGE(5);
 }
 
-MATCH void func_801F3A44(void) {
+/* func_801F3A44 */
+MATCH void Area_AnswerMasterFarewell(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA143_MASTER_FAREWELL);
 }
 
-MATCH void func_801F3A88(void) {
+/* func_801F3A88 */
+MATCH void Area_AnswerMasterFarewell_801F3A88(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA143_MASTER_FAREWELL);
 }
 

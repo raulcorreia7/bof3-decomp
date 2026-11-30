@@ -1,6 +1,7 @@
 #include "area099_13.h"
 
-MATCH void func_801F2DEC(void) {
+/* func_801F2DEC */
+MATCH void Area_RiseStep(void) {
     Actor* work;
 
     work = SELF(Actor);

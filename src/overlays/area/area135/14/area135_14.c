@@ -461,7 +461,8 @@ MATCH void Area_StartEvent12(void) {
     }
 }
 
-MATCH void func_801F3F28(void) {
+/* func_801F3F28 */
+MATCH void Area_ShowPlatformActivated(void) {
     g_UIMessageRequest          = MSG_AREA135_PLATFORM_ACTIVATED;
     g_SceneEventState.selection = g_UIMessageChoice + 1;
     sprintf(g_TextVariables, D_801F2C04, g_SceneEventState.selection & BYTE_MASK);

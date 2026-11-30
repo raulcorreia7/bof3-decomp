@@ -659,11 +659,13 @@ MATCH void Scene_SetPartyRyuYoungNinaYoungGarr(void) {
     SCENE_SET_PARTY_NO_RESTAGE(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_GARR);
 }
 
-MATCH void func_801FDBCC(void) {
+/* func_801FDBCC */
+MATCH void Party_RemoveThirdMember(void) {
     Party_MemberRemove(g_Game.members[2].chr.character_id);
 }
 
-MATCH void func_801FDBF4(void) {
+/* func_801FDBF4 */
+MATCH void Party_RemoveCompanions(void) {
     Party_MemberRemove(CHAR_ID_GARR);
     g_Characters[g_CharSlot[CHAR_ID_NINA_YOUNG]].party_flags &= ~PARTY_FLAG_JOINED;
     g_Characters[g_CharSlot[CHAR_ID_MOMO]].party_flags &= ~PARTY_FLAG_JOINED;

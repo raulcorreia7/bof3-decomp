@@ -16,5 +16,5 @@ segments:
     vram: 0x801D27B0
     align: 4
     subsegments:
-      - [0x1BB0, bin, D_801D27B0]
+      - [0x1BB0, bin, g_SceneSparkEmitterOffsets]
   - [0x1C18]

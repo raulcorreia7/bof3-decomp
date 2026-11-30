@@ -1015,7 +1015,8 @@ MATCH void Scene_JoinMomo_801FCF44(void) {
 
 #include "overlays/scenario/shared/Scene_JoinReiGarr.h"
 
-MATCH void func_801FD064(void) {
+/* func_801FD064 */
+MATCH void Party_JoinGarrMomo(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_MOMO, CHAR_ID_GARR, 0);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_GARR);

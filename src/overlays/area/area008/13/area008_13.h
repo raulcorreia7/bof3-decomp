@@ -56,8 +56,10 @@ void func_801F3D18(void);
 void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
 void func_801F42D4(void);
 void func_801F4334(void);
-void func_801F437C(void);
-void func_801F43C8(void);
+/* func_801F437C */
+void Area_ShowMasterTestFailed(void);
+/* func_801F43C8 */
+void Area_ShowMasterTestPassed(void);
 void func_801F4424(void);
 /* func_801F450C */
 void Area_AddCameraOffsetX20(void);

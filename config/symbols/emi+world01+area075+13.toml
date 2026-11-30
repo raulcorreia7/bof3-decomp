@@ -1,6 +1,8 @@
 ["emi/world01/area075/13"]
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x90, source = "The switch table of func_801F37EC: 36 jump targets of its jr dispatch." }
 Area_RunMode = { addr = 0x801F2CA0, type = "func", source = "body runs the table the task mode or step selects" }
+Area_AnswerForemanStartTest = { addr = 0x801F3740, type = "func", source = "Answer callback: accepting shows MSG_AREA075_FOREMAN_START_TEST and starts the test step, else MSG_AREA075_FOREMAN_ASK_REPEAT." }
+Area_AnswerForemanReady = { addr = 0x801F3790, type = "func", source = "Answer callback: accepting clears the message and starts the test run, else shows MSG_AREA075_FOREMAN_ASK_READY." }
 Area_DoNothing = { addr = 0x801F40C4, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 UI_WindowDrawPanel = { addr = 0x801F4A50, type = "func", source = "Draws a window panel at (x, y) as four textured quads (the left edge, two halves of the middle, the right edge) between two texture-window draw modes, then its frame with UI_WindowDrawFrame; mode selects the bright shade, the additive page and the clut row." }
 Area_DoNothing_801F4FCC = { addr = 0x801F4FCC, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }

@@ -30,11 +30,13 @@ MATCH void Area_AnswerMasterSubStep5(void) {
     WORLD_FINISH_ANSWER_MESSAGE(5);
 }
 
-MATCH s32 func_801F2CC0(void) {
+/* func_801F2CC0 */
+MATCH s32 Area_AnswerMasterFarewell(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA074_MASTER_FAREWELL);
 }
 
-MATCH void func_801F2D04(void) {
+/* func_801F2D04 */
+MATCH void Area_AnswerMasterFarewell_801F2D04(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA074_MASTER_FAREWELL);
 }
 

@@ -42,5 +42,5 @@ segments:
     vram: 0x801FE3BC
     align: 4
     subsegments:
-      - [0x77BC, bin, D_801FE3BC]
+      - [0x77BC, bin, g_PartySlotSelection]
   - [0x78F4]

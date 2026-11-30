@@ -34,11 +34,13 @@ MATCH s32 Area_AnswerMasterSubStep5(void) {
     WORLD_FINISH_ANSWER_MESSAGE(5);
 }
 
-MATCH void func_801F2CCC(void) {
+/* func_801F2CCC */
+MATCH void Area_AnswerDeclineLater(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA116_DECLINE_LATER);
 }
 
-MATCH void func_801F2D10(void) {
+/* func_801F2D10 */
+MATCH void Area_AnswerDeclineLater_801F2D10(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA116_DECLINE_LATER);
 }
 

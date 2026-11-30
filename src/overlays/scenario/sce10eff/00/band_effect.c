@@ -22,7 +22,7 @@ MATCH void Scene_EffectBegin(void) { /* func_801D0C70 */
     u8 i;
     u8 slot;
 
-    D_801D2744 = SELF(SceneBandEffect);
+    g_SceneBandParent = SELF(SceneBandEffect);
 
     slot                               = Actor_FindFreeSpawned();
     g_SpawnedActors[slot].header.flags = 1;
@@ -69,7 +69,7 @@ MATCH void Scene_EffectEnd(void) { /* func_801D0E64 */
 
 /* func_801D0E9C */
 MATCH void Scene_UpdateEffectState(void) { /* func_801D0E9C */
-    D_801D2708[SELF(SceneBandEffect)->state]();
+    g_SceneBandEffectStates[SELF(SceneBandEffect)->state]();
 }
 
 /* func_801D0EE0 */
@@ -95,9 +95,10 @@ MATCH void Scene_EffectSetMatrix(void) { /* func_801D0EE0 */
     Camera_SetModelMatrix(&rotation, &matrix);
 }
 
-MATCH void func_801D0FAC(void) {
-    D_801D2714[SELF(SceneBandEffect)->step_index]();
-    func_801D2658();
+/* func_801D0FAC */
+MATCH void Scene_BandPart0Run(void) {
+    g_SceneBandPart0Steps[SELF(SceneBandEffect)->step_index]();
+    Scene_BandProjectOrigin();
     if (SELF(SceneBandEffect)->step_index != 0) {
         Scene_EffectSetMatrix();
         Scene_DrawBands(0x60, 32, 7);
@@ -105,7 +106,8 @@ MATCH void func_801D0FAC(void) {
     }
 }
 
-MATCH void func_801D1034(void) {
+/* func_801D1034 */
+MATCH void Scene_BandPart0Place(void) {
     SceneBandEffect* source;
     SceneBandEffect* work;
     SceneBandEffect* scratch;
@@ -116,7 +118,7 @@ MATCH void func_801D1034(void) {
     SELF(SceneBandEffect)->timer  = 0;
     SELF(SceneBandEffect)->band   = 0;
 
-    source       = D_801D2744;
+    source       = g_SceneBandParent;
     work         = SELF(SceneBandEffect);
     work->proj.x = source->proj.x;
     coord_y      = source->proj.y;
@@ -128,11 +130,13 @@ MATCH void func_801D1034(void) {
     scratch->proj_z = distance;
 }
 
-MATCH void func_801D10C8(void) {
+/* func_801D10C8 */
+MATCH void Scene_BandPart0Grow(void) {
     Scene_AdvanceBand(18);
 }
 
-MATCH void func_801D1138(void) {
+/* func_801D1138 */
+MATCH void Scene_BandPart0Wait(void) {
     SceneBandEffect* work;
 
     /* A store through the pointer may alias the cell, so each step reloads it. */
@@ -146,7 +150,8 @@ MATCH void func_801D1138(void) {
     }
 }
 
-MATCH void func_801D11A0(void) {
+/* func_801D11A0 */
+MATCH void Scene_BandPart0Fade(void) {
     SceneBandEffect* work;
     u8               count;
 
@@ -157,26 +162,28 @@ MATCH void func_801D11A0(void) {
     count      = work->band - 1;
     work->band = count;
     if (count == 0) {
-        D_801D2744->ticker++;
+        g_SceneBandParent->ticker++;
         Actor_Clear();
     }
 }
 
-MATCH void func_801D1218(void) {
+/* func_801D1218 */
+MATCH void Scene_BandPart1Run(void) {
     SceneBandEffect* work;
 
     work = SELF(SceneBandEffect);
-    D_801D2724[work->step_index]();
-    func_801D2658();
+    g_SceneBandPart1Steps[work->step_index]();
+    Scene_BandProjectOrigin();
     if (SELF(SceneBandEffect)->step_index != 0) {
         Scene_EffectSetMatrix();
         Scene_DrawBands(0x20, 80, 0x1F);
-        func_801D240C();
+        Scene_DrawBandGlow();
         PopMatrix();
     }
 }
 
-MATCH void func_801D12A8(void) {
+/* func_801D12A8 */
+MATCH void Scene_BandPart1Place(void) {
     SceneBandEffect* work;
     SceneBandEffect* scratch;
     SceneBandEffect* source;
@@ -199,21 +206,23 @@ MATCH void func_801D12A8(void) {
 
     velocity     = rcos(angle) * g_ScratchPad.cells.words[0];
     work         = SELF(SceneBandEffect);
-    work->proj.x = D_801D2744->proj.x + velocity;
+    work->proj.x = g_SceneBandParent->proj.x + velocity;
 
     velocity        = rsin(*angle_cell) * g_ScratchPad.cells.words[0];
-    source          = D_801D2744;
+    source          = g_SceneBandParent;
     scratch         = SELF(SceneBandEffect);
     scratch->proj.y = source->proj.y + velocity;
     scratch->proj_z = source->proj_z;
     scratch->step_index++;
 }
 
-MATCH void func_801D13C0(void) {
+/* func_801D13C0 */
+MATCH void Scene_BandPart1Grow(void) {
     Scene_AdvanceBand(16);
 }
 
-MATCH void func_801D1430(void) {
+/* func_801D1430 */
+MATCH void Scene_BandPart1Orbit(void) {
     SceneBandEffect* work;
     s32              counter;
     s32              angle;
@@ -223,7 +232,8 @@ MATCH void func_801D1430(void) {
     SCENE_PROJECT_ORBIT_STEP(0x20);
 }
 
-MATCH void func_801D1544(void) {
+/* func_801D1544 */
+MATCH void Scene_BandPart1OrbitFade(void) {
     SceneBandEffect* work;
     s32              counter;
     s32              angle;
@@ -242,13 +252,13 @@ MATCH void func_801D1544(void) {
 
     velocity     = rcos(angle) * g_ScratchPad.cells.words[0];
     work         = SELF(SceneBandEffect);
-    work->proj.x = D_801D2744->proj.x + velocity;
+    work->proj.x = g_SceneBandParent->proj.x + velocity;
 
     velocity                      = rsin(*angle_cell) * g_ScratchPad.cells.words[0];
-    SELF(SceneBandEffect)->proj.y = D_801D2744->proj.y + velocity;
+    SELF(SceneBandEffect)->proj.y = g_SceneBandParent->proj.y + velocity;
 
     if (TIMER_EXPIRED(SELF(SceneBandEffect)->band)) {
-        D_801D2744->ticker++;
+        g_SceneBandParent->ticker++;
         Actor_Clear();
     }
 }
@@ -369,18 +379,20 @@ MATCH void Scene_DrawBands(s16 band_height, s16 radius, s16 jitter_mask) {
     }
 }
 
-MATCH void func_801D1D58(void) {
-    D_801D2734[SELF(SceneBandEffect)->step_index]();
-    func_801D2658();
+/* func_801D1D58 */
+MATCH void Scene_BandPart2Run(void) {
+    g_SceneBandPart2Steps[SELF(SceneBandEffect)->step_index]();
+    Scene_BandProjectOrigin();
     if (SELF(SceneBandEffect)->step_index != 0) {
         Scene_EffectSetMatrix();
-        func_801D218C();
-        func_801D240C();
+        Scene_DrawBandLines();
+        Scene_DrawBandGlow();
         PopMatrix();
     }
 }
 
-MATCH void func_801D1DE0(void) {
+/* func_801D1DE0 */
+MATCH void Scene_BandPart2Place(void) {
     SceneBandEffect* work;
     s32              counter;
     s32              angle;
@@ -400,16 +412,17 @@ MATCH void func_801D1DE0(void) {
     g_ScratchPad.cells.words[0] = 0x18;
 
     velocity                      = rcos(angle) * g_ScratchPad.cells.words[0];
-    SELF(SceneBandEffect)->proj.x = D_801D2744->proj.x + velocity;
+    SELF(SceneBandEffect)->proj.x = g_SceneBandParent->proj.x + velocity;
 
     velocity                      = rsin(*angle_cell) * g_ScratchPad.cells.words[0];
-    SELF(SceneBandEffect)->proj.y = D_801D2744->proj.y + velocity;
+    SELF(SceneBandEffect)->proj.y = g_SceneBandParent->proj.y + velocity;
 
-    SELF(SceneBandEffect)->proj_z = D_801D2744->proj_z;
+    SELF(SceneBandEffect)->proj_z = g_SceneBandParent->proj_z;
     SELF(SceneBandEffect)->step_index++;
 }
 
-MATCH void func_801D1EFC(void) {
+/* func_801D1EFC */
+MATCH void Scene_BandPart2Grow(void) {
     SceneBandEffect* work;
 
     work = SELF(SceneBandEffect);

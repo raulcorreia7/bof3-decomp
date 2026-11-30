@@ -25,10 +25,10 @@
                                                                                      \
     velocity     = rcos(angle) * g_ScratchPad.cells.words[0];                        \
     work         = g_Self;                                                           \
-    work->proj.x = D_801D2744->proj.x + velocity;                                    \
+    work->proj.x = g_SceneBandParent->proj.x + velocity;                                    \
                                                                                      \
     velocity                      = rsin(*angle_cell) * g_ScratchPad.cells.words[0]; \
-    SELF(SceneBandEffect)->proj.y = D_801D2744->proj.y + velocity;                   \
+    SELF(SceneBandEffect)->proj.y = g_SceneBandParent->proj.y + velocity;                   \
                                                                                      \
     if (TIMER_EXPIRED(SELF(SceneBandEffect)->timer)) {                               \
         SELF(SceneBandEffect)->step_index++;                                         \
@@ -38,8 +38,8 @@
 typedef struct SceneBandEffect {
     u8             pad_00[0x01];
     /* 0x01 */ u8  unk_01;     /* bumped once per record batch */
-    /* 0x02 */ u8  state;      /* indexes the D_801D2708 state table */
-    /* 0x03 */ u8  step_index; /* indexes the D_801D2714 sub-table; bumped once per step */
+    /* 0x02 */ u8  state;      /* indexes the g_SceneBandEffectStates state table */
+    /* 0x03 */ u8  step_index; /* indexes the g_SceneBandPart0Steps sub-table; bumped once per step */
     /* 0x04 */ u8  orbit_seed; /* seeds the orbit counter */
     u8             pad_05[0x03];
     /* 0x08 */ u8  flags;
@@ -67,36 +67,59 @@ ASSERT_SIZE(SceneBandEffect, 0x40);
 extern s32              D_1F800004;
 extern s32              D_1F800008;
 extern s32              D_1F80000C;
-extern Callback         D_801D2708[SCN_EFFECT_STATE_STEP_COUNT];
-extern Callback         D_801D2714[];
-extern Callback         D_801D2724[];
-extern Callback         D_801D2734[];
-extern SceneBandEffect* D_801D2744;
+/* D_801D2708 */
+extern Callback         g_SceneBandEffectStates[SCN_EFFECT_STATE_STEP_COUNT];
+/* D_801D2714 */
+extern Callback         g_SceneBandPart0Steps[];
+/* D_801D2724 */
+extern Callback         g_SceneBandPart1Steps[];
+/* D_801D2734 */
+extern Callback         g_SceneBandPart2Steps[];
+/* D_801D2744 */
+extern SceneBandEffect* g_SceneBandParent;
 
 void Scene_UpdateEffect(void);
 void Scene_EffectBegin(void);
 void Scene_EffectEnd(void);
 void Scene_UpdateEffectState(void);
 void Scene_EffectSetMatrix(void);
-void func_801D0FAC(void);
-void func_801D1034(void);
-void func_801D10C8(void);
-void func_801D1138(void);
-void func_801D11A0(void);
-void func_801D1218(void);
-void func_801D12A8(void);
-void func_801D13C0(void);
-void func_801D1430(void);
-void func_801D1544(void);
+/* func_801D0FAC */
+void Scene_BandPart0Run(void);
+/* func_801D1034 */
+void Scene_BandPart0Place(void);
+/* func_801D10C8 */
+void Scene_BandPart0Grow(void);
+/* func_801D1138 */
+void Scene_BandPart0Wait(void);
+/* func_801D11A0 */
+void Scene_BandPart0Fade(void);
+/* func_801D1218 */
+void Scene_BandPart1Run(void);
+/* func_801D12A8 */
+void Scene_BandPart1Place(void);
+/* func_801D13C0 */
+void Scene_BandPart1Grow(void);
+/* func_801D1430 */
+void Scene_BandPart1Orbit(void);
+/* func_801D1544 */
+void Scene_BandPart1OrbitFade(void);
 void Scene_DrawBands(s16 band_height, s16 radius, s16 jitter_mask);
-void func_801D1D58(void);
-void func_801D1DE0(void);
-void func_801D1EFC(void);
-void func_801D1F50(void);
-void func_801D2064(void);
-void func_801D218C(void);
-void func_801D240C(void);
-void func_801D2658(void);
+/* func_801D1D58 */
+void Scene_BandPart2Run(void);
+/* func_801D1DE0 */
+void Scene_BandPart2Place(void);
+/* func_801D1EFC */
+void Scene_BandPart2Grow(void);
+/* func_801D1F50 */
+void Scene_BandPart2Orbit(void);
+/* func_801D2064 */
+void Scene_BandPart2OrbitFade(void);
+/* func_801D218C */
+void Scene_DrawBandLines(void);
+/* func_801D240C */
+void Scene_DrawBandGlow(void);
+/* func_801D2658 */
+void Scene_BandProjectOrigin(void);
 
 /* Step the scenario band by two and reset the timer at its limit. */
 static inline void Scene_AdvanceBand(u32 band_limit) {

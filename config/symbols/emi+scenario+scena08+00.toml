@@ -19,6 +19,7 @@ Scene_ClearActor = { addr = 0x801F9668, type = "func", source = "same body as em
 Scene_ClearActor_801F9F6C = { addr = 0x801F9F6C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_RunFrame = { addr = 0x801FA294, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
 Scene_ModeStart = { addr = 0x801FA2D0, type = "func", source = "Scenario mode 0: sets up the first frame and moves the mode byte on to 1." }
+Party_RebuildAllStats = { addr = 0x801FA32C, type = "func", source = "Flags every character as joined, rebuilds the party stats, then leaves only the first character joined." }
 Scene_ModeEnterArea = { addr = 0x801FA3E4, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801FAB5C, type = "func", source = "Scenario mode 2: runs the routine of the current scenario progress step." }
 Scene_ModeIdle = { addr = 0x801FAB98, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
@@ -30,7 +31,10 @@ Scene_Scenario8TestArriveTrigger = { addr = 0x801FE2A0, type = "func", source = 
 Scene_SetPartyWhelp = { addr = 0x801FE698, type = "func", source = "clears the party, streams archives and joins the Whelp with party palettes for the scene" }
 Scene_SetPartyRyuAdult = { addr = 0x801FE6DC, type = "func", source = "clears the party and joins adult Ryu for the scene" }
 Party_JoinGarr = { addr = 0x801FE740, type = "func", source = "Adds Garr to the party." }
+Party_LoadAndJoinRyuGarrAdult = { addr = 0x801FE760, type = "func", source = "Loads the adult Ryu, Garr and Rei archives, empties the party and joins adult Ryu and Garr." }
 Scene_SetPartyRyuAdultGarrNinaAdult = { addr = 0x801FE7AC, type = "func", source = "Streams the EMI family for adult Ryu, Garr and adult Nina, empties g_Game.party_size, joins the three with Party_MemberJoin and restages the party palettes." }
+Party_JoinRyuNinaReiAdult = { addr = 0x801FE800, type = "func", source = "Empties the party and joins adult Ryu, adult Nina and Rei." }
+Party_LoadAndJoinRyuNinaReiAdult = { addr = 0x801FE840, type = "func", source = "Loads the adult Ryu, Nina and Rei archives and joins them." }
 Party_RemoveGarr = { addr = 0x801FE874, type = "func", source = "Removes Garr from the party." }
 g_SceneEntityDispatch = { addr = 0x801FE894, source = "scenario entity dispatch table" }
 g_SceneActorDispatch = { addr = 0x801FE9C0, source = "scenario actor dispatch table" }

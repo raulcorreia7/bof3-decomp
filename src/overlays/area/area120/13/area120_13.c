@@ -530,7 +530,8 @@ MATCH void func_801F4320(void) {
     }
 }
 
-MATCH void func_801F4350(void) {
+/* func_801F4350 */
+MATCH void Area_AnswerTakeYourTime(void) {
     u16* count;
 
     if (g_UIMessageChoice == 0) {

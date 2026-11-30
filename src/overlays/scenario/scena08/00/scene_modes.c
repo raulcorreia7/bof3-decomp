@@ -1024,12 +1024,13 @@ MATCH void Scene_ModeStart(void) {
     D_80144EC8[0]    = 0;
     g_ScriptVarsWord = 0;
     D_80146872       = 1;
-    func_801FA32C();
+    Party_RebuildAllStats();
     func_801FE12C();
     SYS_SetFlag(&D_80144EC8[0x60], 67);
 }
 
-MATCH void func_801FA32C(void) {
+/* func_801FA32C */
+MATCH void Party_RebuildAllStats(void) {
     u8 i;
 
     for (i = 0; i < CHAR_INDEX_COUNT; i++) {

@@ -135,7 +135,8 @@ MATCH void func_801F31B0(void) {
     }
 }
 
-MATCH void func_801F3464(void) {
+/* func_801F3464 */
+MATCH void Area_AnswerFollowMe(void) {
     WORLD_ARM_ANSWER_MESSAGE_IDLE(MSG_AREA037_FOLLOW_ME, MSG_AREA037_DECLINED_COME_BACK);
 }
 
@@ -149,51 +150,63 @@ MATCH void Area_AnswerMasterSubStep5(void) {
     WORLD_FINISH_ANSWER_MESSAGE(5);
 }
 
-MATCH void func_801F3508(void) {
+/* func_801F3508 */
+MATCH void Area_AnswerDeclinedComeBack(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_COME_BACK);
 }
 
-MATCH void func_801F354C(void) {
+/* func_801F354C */
+MATCH void Area_AnswerDeclinedComeBack_801F354C(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_COME_BACK);
 }
 
-MATCH void func_801F3590(void) {
+/* func_801F3590 */
+MATCH void Area_AnswerAskSure(void) {
     WORLD_ARM_ANSWER_MESSAGE_IDLE(MSG_AREA037_ASK_SURE, MSG_AREA037_DECLINED_LET_ME_KNOW);
 }
 
-MATCH void func_801F35D4(void) {
+/* func_801F35D4 */
+MATCH void Area_AnswerDeclinedLetMeKnow(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_LET_ME_KNOW);
 }
 
-MATCH void func_801F3618(void) {
+/* func_801F3618 */
+MATCH void Area_AnswerDeclinedLetMeKnow_801F3618(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_LET_ME_KNOW);
 }
 
-MATCH void func_801F365C(void) {
+/* func_801F365C */
+MATCH void Area_AnswerThanksGoodLuck(void) {
     WORLD_ARM_ANSWER_MESSAGE_IDLE(MSG_AREA037_THANKS_GOOD_LUCK, MSG_AREA037_DECLINED_SEE_YOU);
 }
 
-MATCH void func_801F36A0(void) {
+/* func_801F36A0 */
+MATCH void Area_AnswerDeclinedSeeYou(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_SEE_YOU);
 }
 
-MATCH void func_801F36E4(void) {
+/* func_801F36E4 */
+MATCH void Area_AnswerDeclinedSeeYou_801F36E4(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_SEE_YOU);
 }
 
-MATCH void func_801F3728(void) {
+/* func_801F3728 */
+MATCH void Area_AnswerAcceptedGoodLuck(void) {
     WORLD_ARM_ANSWER_MESSAGE_IDLE(MSG_AREA037_ACCEPTED_GOOD_LUCK, MSG_AREA037_DECLINED_SEE_AROUND);
 }
 
-MATCH void func_801F376C(void) {
+/* func_801F376C */
+MATCH void Area_AnswerDeclinedSeeAround(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_SEE_AROUND);
 }
 
-MATCH void func_801F37B0(void) {
+/* func_801F37B0 */
+MATCH void Area_AnswerDeclinedSeeAround_801F37B0(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_SEE_AROUND);
 }
 
-MATCH void func_801F37F4(void) {
+/* func_801F37F4 */
+MATCH void Area_AnswerGameInvitation(void) {
     s8 sel;
 
     sel = g_UIMessageChoice;

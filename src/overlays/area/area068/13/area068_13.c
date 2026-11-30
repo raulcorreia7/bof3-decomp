@@ -411,11 +411,13 @@ MATCH void Area_AnswerMasterSubStep5(void) {
     WORLD_FINISH_ANSWER_MESSAGE(5);
 }
 
-MATCH void func_801F3990(void) {
+/* func_801F3990 */
+MATCH void Area_AnswerMasterFarewell(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA068_MASTER_FAREWELL);
 }
 
-MATCH void func_801F39D4(void) {
+/* func_801F39D4 */
+MATCH void Area_AnswerMasterFarewell_801F39D4(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA068_MASTER_FAREWELL);
 }
 

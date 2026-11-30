@@ -59,3 +59,4 @@ Scene_InitOpeningParty = { addr = 0x801FE10C, type = "func", source = "loads Ryu
 Scene_SetPartyRyuTeepoRei = { addr = 0x801FE1B0, type = "func", source = "sets young Ryu's character id, streams party archives and joins Ryu, Teepo and Rei for the scene setup" }
 Party_JoinRei = { addr = 0x801FE224, type = "func", source = "Adds Rei to the party." }
 Scene_RemoveRei = { addr = 0x801FE244, type = "func", source = "Removes character 4 (CHAR_ID_REI) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
+g_SceneModeTasks = { addr = 0x801FE26C, source = "Start of the scena01 data blob: the task table the mode handler dispatches through; selection and handler tables follow." }

@@ -2,5 +2,18 @@
 g_MenuMasterStep = { addr = 0x801D4285, source = "Current step of the master menu (retail text Master), indexing the step handlers." }
 g_MenuMasterSubStep = { addr = 0x801D4286, source = "Current sub-step of the master menu that the step handlers advance." }
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_AnswerFollowMe = { addr = 0x801F3464, type = "func", source = "Answer callback: with the menu selection idle shows MSG_AREA037_FOLLOW_ME, else MSG_AREA037_DECLINED_COME_BACK." }
 Area_AnswerMasterSubStep3 = { addr = 0x801F34A8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterSubStep5 = { addr = 0x801F34D8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_AnswerDeclinedComeBack = { addr = 0x801F3508, type = "func", source = "Answer callback: when the menu selection is armed shows MSG_AREA037_DECLINED_COME_BACK and arms the master panel step, else clears the request." }
+Area_AnswerDeclinedComeBack_801F354C = { addr = 0x801F354C, type = "func", source = "Second copy of the answer callback for MSG_AREA037_DECLINED_COME_BACK." }
+Area_AnswerAskSure = { addr = 0x801F3590, type = "func", source = "Answer callback: with the menu selection idle shows MSG_AREA037_ASK_SURE, else MSG_AREA037_DECLINED_LET_ME_KNOW." }
+Area_AnswerDeclinedLetMeKnow = { addr = 0x801F35D4, type = "func", source = "Answer callback: when the menu selection is armed shows MSG_AREA037_DECLINED_LET_ME_KNOW and arms the master panel step, else clears the request." }
+Area_AnswerDeclinedLetMeKnow_801F3618 = { addr = 0x801F3618, type = "func", source = "Second copy of the answer callback for MSG_AREA037_DECLINED_LET_ME_KNOW." }
+Area_AnswerThanksGoodLuck = { addr = 0x801F365C, type = "func", source = "Answer callback: with the menu selection idle shows MSG_AREA037_THANKS_GOOD_LUCK, else MSG_AREA037_DECLINED_SEE_YOU." }
+Area_AnswerDeclinedSeeYou = { addr = 0x801F36A0, type = "func", source = "Answer callback: when the menu selection is armed shows MSG_AREA037_DECLINED_SEE_YOU and arms the master panel step, else clears the request." }
+Area_AnswerDeclinedSeeYou_801F36E4 = { addr = 0x801F36E4, type = "func", source = "Second copy of the answer callback for MSG_AREA037_DECLINED_SEE_YOU." }
+Area_AnswerAcceptedGoodLuck = { addr = 0x801F3728, type = "func", source = "Answer callback: with the menu selection idle shows MSG_AREA037_ACCEPTED_GOOD_LUCK, else MSG_AREA037_DECLINED_SEE_AROUND." }
+Area_AnswerDeclinedSeeAround = { addr = 0x801F376C, type = "func", source = "Answer callback: when the menu selection is armed shows MSG_AREA037_DECLINED_SEE_AROUND and arms the master panel step, else clears the request." }
+Area_AnswerDeclinedSeeAround_801F37B0 = { addr = 0x801F37B0, type = "func", source = "Second copy of the answer callback for MSG_AREA037_DECLINED_SEE_AROUND." }
+Area_AnswerGameInvitation = { addr = 0x801F37F4, type = "func", source = "Answer callback: accepting sets up the party and the script variable, declining shows MSG_AREA037_GAME_DECLINED_COME_BACK." }

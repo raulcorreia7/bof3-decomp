@@ -134,7 +134,8 @@ MATCH void Scene_Scenario15OrbSpawnSpark(void) {
     }
 }
 
-MATCH s32 func_801D1A60(void) {
+/* func_801D1A60 */
+MATCH s32 Scene_Scenario15OrbDrawSparks(void) {
     MATRIX         matrix;
     u8             i;
     s32            alive;
@@ -231,7 +232,8 @@ MATCH void Scene_Scenario15OrbDrawShards(void) {
     } while ((i & BYTE_MASK) < 0x20U);
 }
 
-MATCH void func_801D2138(s32* first, s32* second) {
+/* func_801D2138 */
+MATCH void Scene_SwapWords(s32* first, s32* second) {
     s32 folded;
     s32 swapped;
 
@@ -242,12 +244,14 @@ MATCH void func_801D2138(s32* first, s32* second) {
     *first ^= swapped;
 }
 
-MATCH void func_801D2170(void) {
-    SYS_DISPATCH_TASK(D_801D3954, 1, g_Self);
+/* func_801D2170 */
+MATCH void Scene_Scenario15DissolveRun(void) {
+    SYS_DISPATCH_TASK(g_Scenario15DissolveModes, 1, g_Self);
 }
 
 /* Spawn an actor from the current one's record, start its script when it is drawn, and advance the mode. */
-MATCH void func_801D21B4(void) {
+/* func_801D21B4 */
+MATCH void Scene_Scenario15DissolveSpawnCopy(void) {
     u8            slot;
     SpawnedActor* spawned_actor;
     Actor*        actor;
@@ -289,7 +293,8 @@ MATCH void func_801D21B4(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-MATCH void func_801D23A0(void) {
+/* func_801D23A0 */
+MATCH void Scene_Scenario15DissolveCapture(void) {
     u8     mode;
     RECT   rect;
     Actor* actor;
@@ -308,9 +313,11 @@ MATCH void func_801D23A0(void) {
     }
 }
 
-MATCH void func_801D2474(void){SCENE_APPEND_TRAIL_DOTS()}
+/* func_801D2474 */
+MATCH void Scene_Scenario15DissolveSampleDots(void){SCENE_APPEND_TRAIL_DOTS()}
 
-MATCH void func_801D26BC(void) {
+/* func_801D26BC */
+MATCH void Scene_Scenario15DissolveScatterDots(void) {
     u8        order[16];
     u16       i;
     u16       j;
@@ -368,7 +375,8 @@ MATCH void func_801D26BC(void) {
     SND_SEPlay(0x20C);
 }
 
-MATCH void func_801D2934(void) {
+/* func_801D2934 */
+MATCH void Scene_Scenario15DissolveStepDots(void) {
     Actor*    actor;
     TrailDot* dot;
     TILE_1*   tile;
@@ -412,8 +420,9 @@ MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
-MATCH void func_801D2B64(void) {
-    SYS_DISPATCH_TASK(D_801D396C, 1, g_Self);
+/* func_801D2B64 */
+MATCH void Scene_Scenario15RingRun(void) {
+    SYS_DISPATCH_TASK(g_Scenario15RingModes, 1, g_Self);
 }
 
 /* func_801D2BA8 */
@@ -500,12 +509,14 @@ MATCH void Scene_Scenario15RingShrink(void) {
     }
 }
 
-MATCH void func_801D2DEC(void) {
-    SYS_DISPATCH_TASK(D_801D397C, 1, g_Self);
+/* func_801D2DEC */
+MATCH void Scene_Scenario15ReformRun(void) {
+    SYS_DISPATCH_TASK(g_Scenario15ReformModes, 1, g_Self);
 }
 
 /* At script value 0x29 spawn an actor from the current one's record and run its script, then advance the mode. */
-MATCH void func_801D2E30(void) {
+/* func_801D2E30 */
+MATCH void Scene_Scenario15ReformSpawnCopy(void) {
     u8            slot;
     SpawnedActor* spawned_actor;
     Actor*        actor;
@@ -540,7 +551,8 @@ MATCH void func_801D2E30(void) {
     }
 }
 
-MATCH void func_801D2FD8(void) {
+/* func_801D2FD8 */
+MATCH void Scene_Scenario15ReformCapture(void) {
     u8     mode;
     RECT   rect;
     Actor* actor;
@@ -559,9 +571,11 @@ MATCH void func_801D2FD8(void) {
     }
 }
 
-MATCH void func_801D30AC(void){SCENE_APPEND_TRAIL_DOTS()}
+/* func_801D30AC */
+MATCH void Scene_Scenario15ReformSampleDots(void){SCENE_APPEND_TRAIL_DOTS()}
 
-MATCH void func_801D32F4(void) {
+/* func_801D32F4 */
+MATCH void Scene_Scenario15ReformScatterDots(void) {
     u8        order[16];
     u16       i;
     u16       j;
@@ -611,7 +625,8 @@ MATCH void func_801D32F4(void) {
 }
 
 /* Step the dot trail: move and draw each live dot, then advance when the countdown ends. */
-MATCH void func_801D34F0(void) {
+/* func_801D34F0 */
+MATCH void Scene_Scenario15ReformGatherDots(void) {
     TrailDot* dot;
     u16       i;
     TILE_1*   tile;

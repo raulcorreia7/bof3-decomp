@@ -887,7 +887,8 @@ MATCH void Party_JoinGarr(void) {
     Party_MemberJoin(CHAR_ID_GARR);
 }
 
-MATCH void func_801FE760(void) {
+/* func_801FE760 */
+MATCH void Party_LoadAndJoinRyuGarrAdult(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_GARR, CHAR_ID_REI, 0);
     g_Game.party_size = 0;
     Party_MemberJoin(CHAR_ID_RYU_ADULT);
@@ -897,7 +898,8 @@ MATCH void func_801FE760(void) {
 
 #include "overlays/scenario/shared/Scene_SetPartyRyuAdultGarrNinaAdult.h"
 
-MATCH void func_801FE800(void) {
+/* func_801FE800 */
+MATCH void Party_JoinRyuNinaReiAdult(void) {
     g_Game.party_size = 0;
     Party_MemberJoin(CHAR_ID_RYU_ADULT);
     Party_MemberJoin(CHAR_ID_NINA_ADULT);
@@ -905,9 +907,10 @@ MATCH void func_801FE800(void) {
     Party_LoadPalettes();
 }
 
-MATCH void func_801FE840(void) {
+/* func_801FE840 */
+MATCH void Party_LoadAndJoinRyuNinaReiAdult(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_NINA_ADULT, CHAR_ID_REI, 0U);
-    func_801FE800();
+    Party_JoinRyuNinaReiAdult();
 }
 
 /* func_801FE874 */

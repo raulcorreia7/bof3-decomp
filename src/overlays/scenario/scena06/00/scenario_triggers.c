@@ -450,7 +450,8 @@ MATCH s32 func_801FDEA4(void) {
     }
 }
 
-MATCH void func_801FDFFC(void) {
+/* func_801FDFFC */
+MATCH void Party_LoadAndJoinRyuYoungMomo(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, 0U);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_RYU_YOUNG);
@@ -458,21 +459,24 @@ MATCH void func_801FDFFC(void) {
     Party_LoadPalettes();
 }
 
-MATCH void func_801FE048(void) {
+/* func_801FE048 */
+MATCH void Party_LoadAndJoinMomo(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, 0U);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_MOMO);
     Party_LoadPalettes();
 }
 
-MATCH void func_801FE08C(void) {
+/* func_801FE08C */
+MATCH void Party_LoadAndJoinNinaYoung(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, 0U);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_NINA_YOUNG);
     Party_LoadPalettes();
 }
 
-MATCH void func_801FE0D0(void) {
+/* func_801FE0D0 */
+MATCH void Party_LoadAndJoinNinaYoungMomo(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, 0U);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_NINA_YOUNG);
@@ -492,7 +496,8 @@ MATCH void Party_JoinPeco(void) {
 
 #include "overlays/scenario/shared/Scene_JoinNina.h"
 
-MATCH void func_801FE198(void) {
+/* func_801FE198 */
+MATCH void Party_LoadAndJoinGarr(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_GARR, 0U);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_GARR);
@@ -502,7 +507,8 @@ MATCH void Scene_JoinNina_801FE1D4(void) {
     SCENE_JOIN_NINA();
 }
 
-MATCH void func_801FE210(void) {
+/* func_801FE210 */
+MATCH void Party_LoadAndJoinNinaYoungGarr(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_GARR, 0U);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_NINA_YOUNG);

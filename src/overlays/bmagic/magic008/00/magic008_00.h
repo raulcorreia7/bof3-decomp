@@ -41,7 +41,7 @@ void                  Battle_ClearCellPaletteEntry(PartyMember* record);
 extern u16            D_80145A54[];
 
 /* Unless the target check fails, a target still standing makes the caster play its hit script (a party caster also drops its last queued sprite upload) and the effect advances; a failed check marks the battler and jumps to ABORT_STEP. A statement macro. */
-/* func_801F1474, func_801F18F4 */
+/* BMagic_SkillStrikeTwoBlowsHit, BMagic_SkillStrikeThreeBlowsHit */
 #define MAGIC008_HIT_OR_ABORT(ABORT_STEP)                                                                           \
     if (!(Battle_SlotIsBlocked(g_Battle.target_selector) & BYTE_MASK)) {                                            \
         if (g_Battle.target_selector < BATTLE_PARTY_CHARACTERS_COUNT) {                                             \

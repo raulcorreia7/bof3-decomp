@@ -98,7 +98,7 @@ MATCH void Scene_Scenario15OrbSparkle(void) {
         Scene_Scenario15OrbSpawnSpark();
     }
     Scene_Scenario15OrbDrawShards();
-    func_801D1A60();
+    Scene_Scenario15OrbDrawSparks();
     if (g_ScriptVars[0] == 0x14) {
         origin_x                 = SELF(Actor)->angle.x;
         origin_y                 = SELF(Actor)->angle.y;
@@ -123,7 +123,7 @@ MATCH void Scene_Scenario15OrbLaunch(void) {
         Scene_Scenario15OrbSpawnSpark();
     }
     Scene_Scenario15OrbDrawShards();
-    func_801D1A60();
+    Scene_Scenario15OrbDrawSparks();
     SELF(Actor)->timer = 32;
     SELF(Actor)->header.mode += 1;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x09));
@@ -139,7 +139,7 @@ MATCH void Scene_Scenario15OrbFly(void) {
     if ((SELF(Actor)->unk_06++ & 0x3) == 0) {
         Scene_Scenario15OrbSpawnSpark();
     }
-    func_801D1A60();
+    Scene_Scenario15OrbDrawSparks();
     Scene_Scenario15OrbDrawShards();
     Scene_Scenario15OrbDrawTrail(&SELF(Actor)->unk_18, &SELF(Actor)->pos.x, 0x40);
 
@@ -160,9 +160,9 @@ MATCH void Scene_Scenario15OrbFly(void) {
     timer              = SELF(Actor)->timer - 1;
     SELF(Actor)->timer = timer;
     if (timer == 0) {
-        func_801D2138(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->unk_18);
-        func_801D2138(&SELF(Actor)->pos.y.fixed, &SELF(Actor)->unk_1C);
-        func_801D2138(&SELF(Actor)->pos.z.fixed, &SELF(Actor)->gravity);
+        Scene_SwapWords(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->unk_18);
+        Scene_SwapWords(&SELF(Actor)->pos.y.fixed, &SELF(Actor)->unk_1C);
+        Scene_SwapWords(&SELF(Actor)->pos.z.fixed, &SELF(Actor)->gravity);
         spin = &g_WorldSpins[16];
         i    = 16;
         do {
@@ -170,9 +170,9 @@ MATCH void Scene_Scenario15OrbFly(void) {
             i++;
             spin++;
         } while (i < 32);
-        func_801D2138(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->unk_18);
-        func_801D2138(&SELF(Actor)->pos.y.fixed, &SELF(Actor)->unk_1C);
-        func_801D2138(&SELF(Actor)->pos.z.fixed, &SELF(Actor)->gravity);
+        Scene_SwapWords(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->unk_18);
+        Scene_SwapWords(&SELF(Actor)->pos.y.fixed, &SELF(Actor)->unk_1C);
+        Scene_SwapWords(&SELF(Actor)->pos.z.fixed, &SELF(Actor)->gravity);
         SELF(Actor)->timer = 0x80;
         SELF(Actor)->header.mode++;
     }
@@ -182,15 +182,15 @@ MATCH void Scene_Scenario15OrbFly(void) {
 MATCH void Scene_Scenario15OrbFlyWait(void) {
     if ((SELF(Actor)->unk_06++ & 0x3) == 0) {
         Scene_Scenario15OrbSpawnSpark();
-        func_801D2138(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->unk_18);
-        func_801D2138(&SELF(Actor)->pos.y.fixed, &SELF(Actor)->unk_1C);
-        func_801D2138(&SELF(Actor)->pos.z.fixed, &SELF(Actor)->gravity);
+        Scene_SwapWords(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->unk_18);
+        Scene_SwapWords(&SELF(Actor)->pos.y.fixed, &SELF(Actor)->unk_1C);
+        Scene_SwapWords(&SELF(Actor)->pos.z.fixed, &SELF(Actor)->gravity);
         Scene_Scenario15OrbSpawnSpark();
-        func_801D2138(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->unk_18);
-        func_801D2138(&SELF(Actor)->pos.y.fixed, &SELF(Actor)->unk_1C);
-        func_801D2138(&SELF(Actor)->pos.z.fixed, &SELF(Actor)->gravity);
+        Scene_SwapWords(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->unk_18);
+        Scene_SwapWords(&SELF(Actor)->pos.y.fixed, &SELF(Actor)->unk_1C);
+        Scene_SwapWords(&SELF(Actor)->pos.z.fixed, &SELF(Actor)->gravity);
     }
-    func_801D1A60();
+    Scene_Scenario15OrbDrawSparks();
     Scene_Scenario15OrbDrawShards();
     Scene_Scenario15OrbDrawTrail(&SELF(Actor)->unk_18, &SELF(Actor)->pos.x, 0x40);
     if (g_ScriptVars[0] == 0x17) {
@@ -201,12 +201,13 @@ MATCH void Scene_Scenario15OrbFlyWait(void) {
     }
 }
 
-MATCH void func_801D13F4(void) {
+/* func_801D13F4 */
+MATCH void Scene_Scenario15OrbFade(void) {
     u8 remaining;
 
     SELF(Actor)->screen_x -= 0x10;
     SELF(Actor)->unk_03 -= 8;
-    func_801D1A60();
+    Scene_Scenario15OrbDrawSparks();
     Scene_Scenario15OrbDrawTrail(&SELF(Actor)->unk_18, &SELF(Actor)->pos.x, SELF(Actor)->unk_03);
     remaining          = SELF(Actor)->timer - 1;
     SELF(Actor)->timer = remaining;

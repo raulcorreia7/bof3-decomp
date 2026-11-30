@@ -23,8 +23,11 @@ Scene_DispatchActor = { addr = 0x801FB350, type = "func", source = "dispatches a
 Scene_Scenario13TestStepTrigger = { addr = 0x801FB464, type = "func", source = "Scenario 13's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_Scenario13TestArriveTrigger = { addr = 0x801FBA34, type = "func", source = "Scenario 13's hook that tests the party arrival in an area against the scenario triggers; the port's routine at the same address is the scenario's ArriveHook slot." }
 Scene_JoinPartyRyuAdultPecoMomo = { addr = 0x801FBB78, type = "func", source = "Streams the EMI family for adult Ryu, Momo and Peco, empties g_Game.party_size and joins adult Ryu, Peco then Momo with Party_MemberJoin; the join order differs from the stream order." }
+Party_SaveAndReplaceWithRyuReiNina = { addr = 0x801FBBC4, type = "func", source = "Saves the field and battle order, removes the three members, loads the adult Ryu, Rei and Nina archives and joins adult Ryu." }
 Scene_LoadPartyRyuAdult = { addr = 0x801FBC88, type = "func", source = "loads the adult Ryu, Momo and Nina archives, empties the party and joins adult Ryu" }
+Party_RestoreSavedParty = { addr = 0x801FBCC4, type = "func", source = "Loads the archives of the three saved members, joins them and restores the saved field order." }
 Scene_SetPartyRyuAdultMomoNinaAdult = { addr = 0x801FBD84, type = "func", source = "Streams the EMI family for adult Ryu, Momo and adult Nina, empties g_Game.party_size, joins the three in that order with Party_MemberJoin and restages the party palettes." }
+Party_ReplaceWithRyuReiGarr = { addr = 0x801FBDD8, type = "func", source = "Removes the three members, loads the adult Ryu, Rei and Garr archives, empties the party and joins adult Ryu." }
 Scene_JoinRei = { addr = 0x801FBE98, type = "func", source = "joins Rei to the party and restages the party palettes" }
 Scene_JoinGarr = { addr = 0x801FBEC0, type = "func", source = "joins Garr to the party and restages the party palettes" }
 g_SceneEntityDispatch = { addr = 0x801FBEF0, source = "scenario entity dispatch table" }

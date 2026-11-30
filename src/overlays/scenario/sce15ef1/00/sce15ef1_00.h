@@ -13,9 +13,12 @@
 #define AREA_SPIN_FADE       0x40
 
 extern u32      D_801D0C00;
-extern Callback D_801D3954[];
-extern Callback D_801D396C[];
-extern Callback D_801D397C[];
+/* D_801D3954 */
+extern Callback g_Scenario15DissolveModes[];
+/* D_801D396C */
+extern Callback g_Scenario15RingModes[];
+/* D_801D397C */
+extern Callback g_Scenario15ReformModes[];
 
 /* One of the sixteen effect slots at D_801D39A8. */
 #define EFFECT_SLOT_COUNT 16
@@ -42,9 +45,11 @@ void Scene_Scenario15OrbDrawTrail(s32* from, s32* to, u8 intensity);
 /* func_801D36BC */
 void Scene_Scenario15RingDrawRing(s32* pos, s32 vx, s32 vy);
 
-void func_801D2138(s32* first, s32* second);
+/* func_801D2138 */
+void Scene_SwapWords(s32* first, s32* second);
 void Scene_Scenario15OrbSpawnSpark(void);
-s32  func_801D1A60(void);
+/* func_801D1A60 */
+s32  Scene_Scenario15OrbDrawSparks(void);
 void Scene_Scenario15OrbDrawShards(void);
 void Scene_Scenario15OrbClearSparks(void);
 

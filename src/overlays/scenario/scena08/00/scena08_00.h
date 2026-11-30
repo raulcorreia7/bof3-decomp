@@ -71,14 +71,16 @@ extern s32      D_801FEA78;
 /* The party battle order the transition restores when it ends. */
 extern u8       D_801FEA7C[2];
 
-void func_801FE800(void);
+/* func_801FE800 */
+void Party_JoinRyuNinaReiAdult(void);
 
 void func_801F8964(FallingSpark* spark);
 /* func_801F8D98 */
 void Trail_Update(Trail* trail);
 
 void Trail_Draw(Trail* trail);
-void func_801FA32C(void);
+/* func_801FA32C */
+void Party_RebuildAllStats(void);
 void func_801FE12C(void);
 
 void func_801FA19C(WorldPos* pos, s32* vx);

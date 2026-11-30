@@ -36,5 +36,5 @@ segments:
     vram: 0x801FAEC0
     align: 4
     subsegments:
-      - [0x42C0, bin, D_801FAEC0]
+      - [0x42C0, bin, g_SceneEntityKindHandlers]
   - [0x4398]

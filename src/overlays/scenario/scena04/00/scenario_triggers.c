@@ -330,7 +330,8 @@ MATCH void func_801FA074(void) {
     g_ScenarioState.step     = 0;
 }
 
-MATCH void func_801FA0B4(void) {
+/* func_801FA0B4 */
+MATCH void Party_ResetToRyuNinaYoung(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, 0);
     g_PartyFieldOrder     = 255;
     D_80144F5B            = 255;

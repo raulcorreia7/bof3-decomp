@@ -33,6 +33,7 @@ Scene_GenmelPart1BeginAtStep16 = { addr = 0x801FCAB8, type = "func", source = "t
 Scene_ShowMessage = { addr = 0x801FCC9C, type = "func", source = "Starts the area message of the given index, switches the game state to 2 and sets the script-active flag." }
 Scene_Scenario3TestArriveTrigger = { addr = 0x801FCCDC, type = "func", source = "Scenario 3's hook that tests the party arrival in an area against the scenario triggers; the port's routine at the same address is the scenario's ArriveHook slot." }
 Scene_Scenario3TestCellTrigger = { addr = 0x801FCDB4, type = "func", source = "Scenario 3's hook that tests the party cell against the scenario cell triggers; the port's routine at the same address is the scenario's CellHook slot." }
+Party_ResetToRyuYoung = { addr = 0x801FCE6C, type = "func", source = "Loads the young Ryu, Nina and Garr archives, clears the field and battle orders and joins young Ryu alone." }
 Party_JoinNinaYoung = { addr = 0x801FCEDC, type = "func", source = "Adds Nina Young to the party." }
 Scene_RemoveNina = { addr = 0x801FCEFC, type = "func", source = "Removes character 1 (CHAR_ID_NINA_YOUNG) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
 g_SceneEntityDispatch = { addr = 0x801FCF24, source = "scenario entity dispatch table" }

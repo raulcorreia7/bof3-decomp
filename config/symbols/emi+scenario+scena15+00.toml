@@ -24,6 +24,8 @@ Scene_DispatchActor = { addr = 0x801FDD80, type = "func", source = "dispatches a
 Scene_ShowEntityMessage = { addr = 0x801FDDC0, type = "func", source = "starts the entity callback-indexed area message for the current desert camp area and enters the message state" }
 Scene_Scenario15TestStepTrigger = { addr = 0x801FE024, type = "func", source = "Scenario 15's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_Scenario15TestArriveTrigger = { addr = 0x801FE18C, type = "func", source = "Scenario 15's hook that tests the party arrival in an area against the scenario triggers; the port's routine at the same address is the scenario's ArriveHook slot." }
+Party_ReplaceWithRyuReiGarr = { addr = 0x801FE3C8, type = "func", source = "Removes every member, loads the adult Ryu, Rei and Garr archives, empties the party and joins adult Ryu." }
+Party_JoinReiGarr = { addr = 0x801FE49C, type = "func", source = "Joins Rei and Garr and loads the palettes." }
 Scene_SetPartyRyuAdultNinaAdultGarr = { addr = 0x801FE4CC, type = "func", source = "Streams the EMI family for adult Ryu, adult Nina and Garr, empties g_Game.party_size, joins the three in that order with Party_MemberJoin and restages the party palettes." }
 Scene_SetPartyRyuAdultNinaAdultRei = { addr = 0x801FE520, type = "func", source = "Streams the EMI family for adult Ryu, adult Nina and Rei, empties g_Game.party_size, joins the three with Party_MemberJoin and restages the party palettes." }
 g_SceneEntityDispatch = { addr = 0x801FE57C, source = "scenario entity dispatch table" }

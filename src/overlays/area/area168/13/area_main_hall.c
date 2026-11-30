@@ -257,7 +257,8 @@ MATCH void Area_StartEvent3BStepA(void) {
     }
 }
 
-MATCH void func_801F49D4(void) {
+/* func_801F49D4 */
+MATCH void Area_AnswerNavigatorExplain(void) {
     if (g_UIMessageChoice == 0) {
         g_UIMessageRequest = MSG_AREA168_NAVIGATOR_EXPLAIN;
     } else if (g_UIMessageChoice == 1) {

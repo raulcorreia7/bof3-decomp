@@ -219,7 +219,8 @@ MATCH void func_801F36DC(void) {
     }
 }
 
-MATCH void func_801F3740(void) {
+/* func_801F3740 */
+MATCH void Area_AnswerForemanStartTest(void) {
     s8 sel;
 
     sel = g_UIMessageChoice;
@@ -232,7 +233,8 @@ MATCH void func_801F3740(void) {
     }
 }
 
-MATCH void func_801F3790(void) {
+/* func_801F3790 */
+MATCH void Area_AnswerForemanReady(void) {
     s8 sel;
 
     sel = g_UIMessageChoice;

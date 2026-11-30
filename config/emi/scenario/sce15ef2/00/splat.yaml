@@ -16,5 +16,5 @@ segments:
     vram: 0x801D1B1C
     align: 4
     subsegments:
-      - [0xF1C, bin, D_801D1B1C]
+      - [0xF1C, bin, g_SceneEntityDispatch]
   - [0xF54]

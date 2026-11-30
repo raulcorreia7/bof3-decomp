@@ -7,7 +7,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
-MATCH void func_801D0C48(void) {
+/* func_801D0C48 */
+MATCH void Scene_Scenario15FanStart(void) {
     SELF(Actor)->pos.x.fixed      = TO_COORD(48) + COORD_HALF;
     SELF(Actor)->pos.y.fixed      = TO_COORD(116);
     SELF(Actor)->pos.z.fixed      = Area_HeightSample(SELF(Actor)->pos.x.fixed, TO_COORD(116)) << 16;
@@ -70,7 +71,7 @@ MATCH void Scene_Scenario15FanPanelsOut(void) {
     Scene_Scenario15FanDrawPanels(SELF(Actor)->tint.bytes.rgb.g);
     Scene_Scenario15FanDrawTrail(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, SELF(Actor)->tint.bytes.rgb.r);
     GFX_DrawColorFan(&SELF(Actor)->pos.x.fixed, SELF(Actor)->screen_x, 2);
-    func_801D1914(64);
+    Scene_Scenario15FanDrawBeams(64);
 
     if (TIMER_EXPIRED(SELF(Actor)->timer)) {
         SELF(Actor)->timer = 60;
@@ -82,7 +83,7 @@ MATCH void Scene_Scenario15FanPanelsOut(void) {
 MATCH void Scene_Scenario15FanBeams(void) {
     Scene_Scenario15FanDrawTrail(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, SELF(Actor)->tint.bytes.rgb.r);
     GFX_DrawColorFan(&SELF(Actor)->pos.x.fixed, SELF(Actor)->screen_x, 2);
-    func_801D1914(64);
+    Scene_Scenario15FanDrawBeams(64);
 
     if (TIMER_EXPIRED(SELF(Actor)->timer)) {
         SELF(Actor)->timer = 60;
@@ -101,7 +102,7 @@ MATCH void Scene_Scenario15FanShrink(void) {
     }
     Scene_Scenario15FanDrawTrail(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, SELF(Actor)->tint.bytes.rgb.r);
     GFX_DrawColorFan(&SELF(Actor)->pos.x.fixed, SELF(Actor)->screen_x, 2);
-    func_801D1914(64);
+    Scene_Scenario15FanDrawBeams(64);
 
     if (TIMER_EXPIRED(SELF(Actor)->timer)) {
         SELF(Actor)->timer    = 16;
@@ -110,8 +111,9 @@ MATCH void Scene_Scenario15FanShrink(void) {
     }
 }
 
-MATCH void func_801D11B4(void) {
-    func_801D1914(SELF(Actor)->screen_x -= 4);
+/* func_801D11B4 */
+MATCH void Scene_Scenario15FanFade(void) {
+    Scene_Scenario15FanDrawBeams(SELF(Actor)->screen_x -= 4);
 
     if (TIMER_EXPIRED(SELF(Actor)->timer)) {
         Actor_Clear();
@@ -240,7 +242,8 @@ MATCH void Scene_Scenario15FanDrawBeamSides(s16 x1, s16 y1, s16 radius1, u16 ang
     GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_G4));
 }
 
-MATCH void func_801D1914(s16 amount) {
+/* func_801D1914 */
+MATCH void Scene_Scenario15FanDrawBeams(s16 amount) {
     VECTOR start;
     VECTOR end;
 

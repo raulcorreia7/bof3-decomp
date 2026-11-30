@@ -794,7 +794,8 @@ MATCH void Scene_JoinGarrWithAdultNina(void) {
 
 #include "overlays/scenario/shared/Scene_JoinAdultNina.h"
 
-MATCH void func_801FDE50(void) {
+/* func_801FDE50 */
+MATCH void Party_JoinPeco(void) {
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_PECO);
     Party_LoadPalettes();

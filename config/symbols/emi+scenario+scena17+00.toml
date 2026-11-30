@@ -1,4 +1,5 @@
 ["emi/scenario/scena17/00"]
+g_CreditsText = { addr = 0x801F6C04, source = "Start of the scena17 strings: the staff credits text lines that begin with Presented by." }
 Scene_EnterSaveArea = { addr = 0x801F7750, type = "func", source = "resets the palette, enables area drawing and requests the end-game save area, then advances the scene mode" }
 Scene_StartEndingXA = { addr = 0x801F80CC, type = "func", source = "starts XA stream 8, resets the stream counters and advances the scene step" }
 Scene_WaitEndingXA = { addr = 0x801F8110, type = "func", source = "waits for the ending XA stream and scene ready state, then starts the long fade out and advances the scene step" }

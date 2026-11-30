@@ -477,7 +477,8 @@ MATCH void Scene_JoinPartyRyuAdultPecoMomo(void) {
     Party_MemberJoin(CHAR_ID_MOMO);
 }
 
-MATCH void func_801FBBC4(void) {
+/* func_801FBBC4 */
+MATCH void Party_SaveAndReplaceWithRyuReiNina(void) {
     u8 slot;
 
     for (slot = 0; slot < 3; slot++) {
@@ -500,7 +501,8 @@ MATCH void Scene_LoadPartyRyuAdult(void) {
     Party_MemberJoin(CHAR_ID_RYU_ADULT);
 }
 
-MATCH void func_801FBCC4(void) {
+/* func_801FBCC4 */
+MATCH void Party_RestoreSavedParty(void) {
     u8 ids[3];
     u8 slot;
 
@@ -521,7 +523,8 @@ MATCH void Scene_SetPartyRyuAdultMomoNinaAdult(void) {
     SCENE_SET_PARTY(CHAR_ID_RYU_ADULT, CHAR_ID_MOMO, CHAR_ID_NINA_ADULT);
 }
 
-MATCH void func_801FBDD8(void) {
+/* func_801FBDD8 */
+MATCH void Party_ReplaceWithRyuReiGarr(void) {
     u8 ids[3];
     u8 slot;
 

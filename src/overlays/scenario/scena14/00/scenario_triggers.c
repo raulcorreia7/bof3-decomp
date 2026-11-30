@@ -1044,7 +1044,8 @@ MATCH void Scene_SetPartyRyuAdultMomoPeco(void) {
     SCENE_SET_PARTY_NO_RESTAGE(CHAR_ID_RYU_ADULT, CHAR_ID_MOMO, CHAR_ID_PECO);
 }
 
-MATCH void func_801FBE10(void) {
+/* func_801FBE10 */
+MATCH void Party_SaveCompanionAndReplaceWithWhelp(void) {
     u8 ids[3];
     u8 slot;
 
@@ -1063,7 +1064,8 @@ MATCH void func_801FBE10(void) {
     Party_LoadPalettes();
 }
 
-MATCH void func_801FBF18(void) {
+/* func_801FBF18 */
+MATCH void Party_JoinRyuReiNinaAdult(void) {
     g_Characters[g_CharSlot[10]].party_flags &= 0xFE;
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_NINA_ADULT, 0);
     g_Game.party_size = 0;
@@ -1073,7 +1075,8 @@ MATCH void func_801FBF18(void) {
     Party_LoadPalettes();
 }
 
-MATCH void func_801FBFA8(void) {
+/* func_801FBFA8 */
+MATCH void Party_JoinRyuNinaMomoYoung(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, 0);
     g_Game.party_size = 0;
     Party_MemberJoin(CHAR_ID_RYU_YOUNG);
@@ -1091,7 +1094,8 @@ MATCH void Scene_SetPartyRyuAdultGarrPeco(void) {
 
 #include "overlays/scenario/shared/Scene_SetPartyRyuAdultGarrNinaAdult.h"
 
-MATCH void func_801FC0C8(void) {
+/* func_801FC0C8 */
+MATCH void Party_JoinRyuReiSaved(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_REI, *D_80144908, 0U);
     g_Game.party_size = 0;
     Party_MemberJoin(CHAR_ID_RYU_ADULT);
@@ -1100,7 +1104,8 @@ MATCH void func_801FC0C8(void) {
     Party_LoadPalettes();
 }
 
-MATCH void func_801FC130(void) {
+/* func_801FC130 */
+MATCH void Party_SaveAndReplaceWithRyuNinaRei(void) {
     u8 slot;
     /* FAKE: the retail frame holds 8 bytes no statement explains. */
     FAKE_STACK_PADS(u8, 8);
@@ -1117,7 +1122,8 @@ MATCH void func_801FC130(void) {
     Party_LoadPalettes();
 }
 
-MATCH void func_801FC1E8(void) {
+/* func_801FC1E8 */
+MATCH void Party_LoadRyuGarrPecoAdult(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_GARR, CHAR_ID_PECO, 0);
     g_Game.party_size = 0;
     Party_MemberJoin(CHAR_ID_RYU_ADULT);
@@ -1126,7 +1132,8 @@ MATCH void func_801FC1E8(void) {
 
 #include "overlays/scenario/shared/Scene_SetPartyRyuAdultNinaAdultRei.h"
 
-MATCH void func_801FC280(void) {
+/* func_801FC280 */
+MATCH void Party_JoinRyuReiSavedCompanion(void) {
     u8 slot;
     u8 character;
 
@@ -1144,7 +1151,8 @@ MATCH void func_801FC280(void) {
     Party_LoadPalettes();
 }
 
-MATCH void func_801FC328(void) {
+/* func_801FC328 */
+MATCH void Party_KeepOnlyRyuAdult(void) {
     u8 ids[PARTY_SLOT_COUNT];
     u8 slot;
     u8 count;

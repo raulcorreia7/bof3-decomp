@@ -9,20 +9,39 @@ Scene_Scenario15OrbSparkle = { addr = 0x801D0F10, type = "func", source = "Scena
 Scene_Scenario15OrbLaunch = { addr = 0x801D0FEC, type = "func", source = "Scenario 15 orb effect routine: Launch. Role read from the body, with the port's routine at the same address as evidence." }
 Scene_Scenario15OrbFly = { addr = 0x801D106C, type = "func", source = "Scenario 15 orb effect routine: Fly. Role read from the body, with the port's routine at the same address as evidence." }
 Scene_Scenario15OrbFlyWait = { addr = 0x801D12A0, type = "func", source = "Scenario 15 orb effect routine: FlyWait. Role read from the body, with the port's routine at the same address as evidence." }
+Scene_Scenario15OrbFade = { addr = 0x801D13F4, type = "func", source = "Last orb mode: shrinks and dims the orb, draws its trail and clears the actor when the timer expires." }
 GFX_DrawColorFan = { addr = 0x801D147C, type = "func", source = "same body as emi/scenario/sce15ef0/00@0x801D1A20 GFX_DrawColorFan" }
 Scene_Scenario15OrbDrawTrail = { addr = 0x801D1678, type = "func", source = "Scenario 15 orb effect routine: DrawTrail. Role read from the body, with the port's routine at the same address as evidence." }
 Scene_Scenario15OrbClearSparks = { addr = 0x801D199C, type = "func", source = "Scenario 15 orb effect routine: ClearSparks. Role read from the body, with the port's routine at the same address as evidence." }
 Scene_Scenario15OrbSpawnSpark = { addr = 0x801D19C8, type = "func", source = "Scenario 15 orb effect routine: SpawnSpark. Role read from the body, with the port's routine at the same address as evidence." }
+Scene_Scenario15OrbDrawSparks = { addr = 0x801D1A60, type = "func", source = "Shrinks and draws each live spark slot of the orb and returns whether any is still alive." }
 Area_DrawSpawnSlot = { addr = 0x801D1B10, type = "func", source = "Draws one spawn slot as a 32-segment fan of semi-transparent Gouraud triangles around the projected slot position (its +0x14 halfword is the radius, +0x16 the centre shade, +0x17 the rim shade)." }
 Scene_Scenario15OrbDrawShard = { addr = 0x801D1CD4, type = "func", source = "Scenario 15 orb effect routine: DrawShard. Role read from the body, with the port's routine at the same address as evidence." }
 Area_InitSpin = { addr = 0x801D1F68, type = "func", source = "Starts one spin-effect record: copies the actor position to the origin, rotates two opposite unit vertices by a random rotation and picks the scale; the retail sprite pass reads these fields." }
 Scene_Scenario15OrbDrawShards = { addr = 0x801D2088, type = "func", source = "Scenario 15 orb effect routine: DrawShards. Role read from the body, with the port's routine at the same address as evidence." }
+Scene_SwapWords = { addr = 0x801D2138, type = "func", source = "Swaps two words in place with three XORs." }
+Scene_Scenario15DissolveRun = { addr = 0x801D2170, type = "func", source = "Runs the mode table of the dissolve actor (D_801D3954)." }
+Scene_Scenario15DissolveSpawnCopy = { addr = 0x801D21B4, type = "func", source = "Spawns a copy of the recorded actor with its own script in the capture rectangle and advances the mode." }
+Scene_Scenario15DissolveCapture = { addr = 0x801D23A0, type = "func", source = "After the timer, stores the capture rectangle into the work area and resets the dot count." }
+Scene_Scenario15DissolveSampleDots = { addr = 0x801D2474, type = "func", source = "Appends one dot for each non-transparent pixel of the captured image." }
+Scene_Scenario15DissolveScatterDots = { addr = 0x801D26BC, type = "func", source = "Shuffles the dot draw order, gives each dot a random velocity and life, and sets an 80 frame timer." }
+Scene_Scenario15DissolveStepDots = { addr = 0x801D2934, type = "func", source = "Hides the source actor, moves and draws every live dot outward, and advances the mode when the timer ends." }
 Scene_ClearActor = { addr = 0x801D2B44, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Scene_Scenario15RingRun = { addr = 0x801D2B64, type = "func", source = "Runs the mode table of the ring actor (D_801D396C)." }
 Scene_Scenario15RingStart = { addr = 0x801D2BA8, type = "func", source = "Scenario 15 ring effect routine: Start. Role read from the body, with the port's routine at the same address as evidence." }
 Scene_Scenario15RingGrow = { addr = 0x801D2C00, type = "func", source = "Scenario 15 ring effect routine: Grow. Role read from the body, with the port's routine at the same address as evidence." }
 Scene_Scenario15RingRewind = { addr = 0x801D2C94, type = "func", source = "Scenario 15 ring effect routine: Rewind. Role read from the body, with the port's routine at the same address as evidence." }
 Scene_Scenario15RingShrink = { addr = 0x801D2D5C, type = "func", source = "Scenario 15 ring effect routine: Shrink. Role read from the body, with the port's routine at the same address as evidence." }
+Scene_Scenario15ReformRun = { addr = 0x801D2DEC, type = "func", source = "Runs the mode table of the reform actor (D_801D397C)." }
+Scene_Scenario15ReformSpawnCopy = { addr = 0x801D2E30, type = "func", source = "At script value 0x29 spawns a copy of the recorded actor with script 7 in the capture rectangle and advances the mode." }
+Scene_Scenario15ReformCapture = { addr = 0x801D2FD8, type = "func", source = "After the timer, stores the capture rectangle into the work area and resets the dot count." }
+Scene_Scenario15ReformSampleDots = { addr = 0x801D30AC, type = "func", source = "Appends one dot for each non-transparent pixel of the captured image." }
+Scene_Scenario15ReformScatterDots = { addr = 0x801D32F4, type = "func", source = "Shuffles the dot draw order, gives each dot a random velocity and life, and sets an 80 frame timer." }
+Scene_Scenario15ReformGatherDots = { addr = 0x801D34F0, type = "func", source = "Moves every live dot back along its velocity, draws it, and sets script value 43 when the timer ends." }
 Scene_ClearActor_801D369C = { addr = 0x801D369C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_Scenario15RingDrawRing = { addr = 0x801D36BC, type = "func", source = "Scenario 15 ring effect routine: DrawRing. Role read from the body, with the port's routine at the same address as evidence." }
 g_SceneEntityDispatch = { addr = 0x801D3918, source = "scenario entity dispatch table" }
+g_Scenario15DissolveModes = { addr = 0x801D3954, source = "Mode table of the dissolve actor: spawn copy, capture, sample dots, scatter dots, step dots, clear." }
+g_Scenario15RingModes = { addr = 0x801D396C, source = "Mode table of the ring actor: start, grow, rewind, shrink." }
+g_Scenario15ReformModes = { addr = 0x801D397C, source = "Mode table of the reform actor: shared dissolve steps, then spawn copy, capture, sample dots, scatter dots, gather dots, clear." }
 g_WorldSpins = { addr = 0x801D3B28, source = "The 32 spin-effect records the scene sprite pass steps and draws." }

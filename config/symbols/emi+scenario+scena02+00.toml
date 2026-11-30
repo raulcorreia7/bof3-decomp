@@ -61,3 +61,4 @@ Scene_Scenario2TestStepTrigger = { addr = 0x801FD780, type = "func", source = "S
 Party_JoinRei = { addr = 0x801FE178, type = "func", source = "Adds Rei to the party." }
 Scene_RemoveRei = { addr = 0x801FE198, type = "func", source = "Removes character 4 (CHAR_ID_REI) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
 Scene_RemoveReiTeepo = { addr = 0x801FE1C0, type = "func", source = "Removes Rei and Teepo from the party and restages the party palettes." }
+g_PartySlotSelection = { addr = 0x801FE26C, source = "Start of the scena02 data blob: the selection byte per character that seeds each party actor; handler tables follow." }

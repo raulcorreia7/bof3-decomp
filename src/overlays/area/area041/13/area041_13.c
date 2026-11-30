@@ -350,11 +350,13 @@ MATCH void Area_AnswerMasterSubStep5(void) {
     WORLD_FINISH_ANSWER_MESSAGE(5);
 }
 
-MATCH void func_801F3D34(void) {
+/* func_801F3D34 */
+MATCH void Area_AnswerComeAgain(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA041_COME_AGAIN);
 }
 
-MATCH s32 func_801F3D78(void) {
+/* func_801F3D78 */
+MATCH s32 Area_AnswerComeAgain_801F3D78(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA041_COME_AGAIN);
 }
 

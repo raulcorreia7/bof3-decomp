@@ -1,14 +1,15 @@
 #include "sce10eff_00.h"
 
 /* The state table Scene_UpdateEffectState dispatches through; the word after its last entry holds the work pointer Scene_EffectBegin publishes. */
-Callback D_801D2708[15] = {
-    func_801D0FAC, func_801D1218, func_801D1D58, func_801D1034, func_801D10C8, func_801D1138, func_801D11A0, func_801D12A8,
-    func_801D13C0, func_801D1430, func_801D1544, func_801D1DE0, func_801D1EFC, func_801D1F50, func_801D2064,
+Callback g_SceneBandEffectStates[15] = {
+    Scene_BandPart0Run, Scene_BandPart1Run, Scene_BandPart2Run, Scene_BandPart0Place, Scene_BandPart0Grow, Scene_BandPart0Wait, Scene_BandPart0Fade, Scene_BandPart1Place,
+    Scene_BandPart1Grow, Scene_BandPart1Orbit, Scene_BandPart1OrbitFade, Scene_BandPart2Place, Scene_BandPart2Grow, Scene_BandPart2Orbit, Scene_BandPart2OrbitFade,
 };
 
-SceneBandEffect* D_801D2744 = 0;
+SceneBandEffect* g_SceneBandParent = 0;
 
-MATCH void func_801D1F50(void) {
+/* func_801D1F50 */
+MATCH void Scene_BandPart2Orbit(void) {
     SceneBandEffect* work;
     s32              counter;
     s32              angle;
@@ -18,7 +19,8 @@ MATCH void func_801D1F50(void) {
     SCENE_PROJECT_ORBIT_STEP(0x10);
 }
 
-MATCH void func_801D2064(void) {
+/* func_801D2064 */
+MATCH void Scene_BandPart2OrbitFade(void) {
     SceneBandEffect* work;
     SceneBandEffect* scratch;
     s32              counter;
@@ -38,20 +40,21 @@ MATCH void func_801D2064(void) {
 
     velocity     = rcos(angle) * g_ScratchPad.cells.words[0];
     work         = SELF(SceneBandEffect);
-    work->proj.x = D_801D2744->proj.x + velocity;
+    work->proj.x = g_SceneBandParent->proj.x + velocity;
 
     velocity        = rsin(*angle_cell) * g_ScratchPad.cells.words[0];
     scratch         = SELF(SceneBandEffect);
-    scratch->proj.y = D_801D2744->proj.y + velocity;
+    scratch->proj.y = g_SceneBandParent->proj.y + velocity;
     scratch->band -= 2;
 
     if (SELF(SceneBandEffect)->band == 0) {
-        D_801D2744->ticker++;
+        g_SceneBandParent->ticker++;
         Actor_Clear();
     }
 }
 
-MATCH void func_801D218C(void) {
+/* func_801D218C */
+MATCH void Scene_DrawBandLines(void) {
     LINE_G2* primitive;
     s32*     d;
     s32*     cell;
@@ -99,7 +102,8 @@ MATCH void func_801D218C(void) {
     }
 }
 
-MATCH void func_801D240C(void) {
+/* func_801D240C */
+MATCH void Scene_DrawBandGlow(void) {
     POLY_G3* primitive;
     s32*     angle_ptr;
     s32      angle;
@@ -130,7 +134,8 @@ MATCH void func_801D240C(void) {
     } while (i < 8);
 }
 
-MATCH void func_801D2658(void) {
+/* func_801D2658 */
+MATCH void Scene_BandProjectOrigin(void) {
     s16     vec[3];
     TILE_1* primitive;
 

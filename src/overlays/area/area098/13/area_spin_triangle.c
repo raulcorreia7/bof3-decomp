@@ -44,7 +44,8 @@ MATCH void Area_AnswerDeisComeBackSometime(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA098_COME_BACK_SOMETIME);
 }
 
-MATCH void func_801F5B0C(void) {
+/* func_801F5B0C */
+MATCH void Area_AnswerComeBackSometime(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA098_COME_BACK_SOMETIME);
 }
 

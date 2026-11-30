@@ -16,11 +16,13 @@ MATCH void Area_AnswerMasterSubStep5(void) {
     WORLD_FINISH_ANSWER_MESSAGE(5);
 }
 
-MATCH void func_801F2CA8(void) {
+/* func_801F2CA8 */
+MATCH void Area_AnswerMasterComeBackStronger(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA003_MASTER_COME_BACK_STRONGER);
 }
 
-MATCH void func_801F2CEC(void) {
+/* func_801F2CEC */
+MATCH void Area_AnswerMasterComeBackStronger_801F2CEC(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA003_MASTER_COME_BACK_STRONGER);
 }
 

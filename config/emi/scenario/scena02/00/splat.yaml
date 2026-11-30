@@ -54,5 +54,5 @@ segments:
     vram: 0x801FE26C
     align: 4
     subsegments:
-      - [0x766C, bin, D_801FE26C]
+      - [0x766C, bin, g_PartySlotSelection]
   - [0x777C]
