@@ -71,8 +71,8 @@ MATCH void func_800AD4D4(void) {
     u8                    index;
 
     work                 = SELF(PartyMember);
-    first                = work->param.unk_0B;
-    second               = work->param.unk_0B;
+    first                = work->param.tick;
+    second               = work->param.tick;
     remainder            = (u8)first % 6;
     work->screen_x.value = g_UIPanelTasks[21].pos.vx + (remainder * 0x1E + 0x13);
     work->screen_y.value = (second / 3 * 0x10 & 0x1FE0) + (0x30 + g_UIPanelTasks[21].pos.vy);
@@ -80,7 +80,7 @@ MATCH void func_800AD4D4(void) {
     if (g_Battle.gene_count != 0) {
         do {
             ptr = SELF(PartyMember);
-            if (g_Battle.genes[index] == ptr->param.unk_0B) {
+            if (g_Battle.genes[index] == ptr->param.tick) {
                 ptr->header.step += 1;
             }
             index++;
@@ -97,7 +97,7 @@ MATCH void func_800AD5C8(void) {
     i = 0;
     if (g_Battle.gene_count != 0) {
         work  = SELF(PartyMember);
-        count = work->param.unk_0B;
+        count = work->param.tick;
         base  = (u16*)(&g_UIPanelTasks[21].pos.vx);
         do {
             if (g_Battle.genes[i] == count) {

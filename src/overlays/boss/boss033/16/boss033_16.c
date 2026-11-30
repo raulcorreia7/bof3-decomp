@@ -331,11 +331,11 @@ MATCH void func_800C25D4(void) {
     work         = SELF(PartyMember);
     work->unk_5C = 3u;
     work         = SELF(PartyMember);
-    work->unk_5D = -(work->param.unk_0B * 16);
+    work->unk_5D = -(work->param.tick * 16);
     work         = SELF(PartyMember);
-    work->unk_5F = -(work->param.unk_0B * 16);
+    work->unk_5F = -(work->param.tick * 16);
     work         = SELF(PartyMember);
-    work->unk_5E = -(work->param.unk_0B * 16);
+    work->unk_5E = -(work->param.tick * 16);
     work         = SELF(PartyMember);
     work->unk_09 = 8u;
     work         = SELF(PartyMember);

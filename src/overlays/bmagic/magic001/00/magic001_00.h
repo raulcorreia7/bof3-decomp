@@ -21,7 +21,7 @@ extern MagicModule    g_BMagicModule;
 void BMagic_NueStompJumpChildDrawShadow(void);
 
 static inline void BMagic_ClearWorkFlagsAndStep(void) {
-    if (SELF(PartyMember)->param.unk_0B == 0) {
+    if (SELF(PartyMember)->param.tick == 0) {
         func_800AFC54();
         BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
         SELF(PartyMember)->header.mode += 1;

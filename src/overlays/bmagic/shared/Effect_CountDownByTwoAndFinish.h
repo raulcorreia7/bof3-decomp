@@ -3,11 +3,11 @@
 MATCH void Effect_CountDownByTwoAndFinish(void) {
     PartyMember* active;
 
-    SELF(PartyMember)->param.unk_0B = SELF(PartyMember)->param.unk_0B + 1;
-    SELF(PartyMember)->timer        = SELF(PartyMember)->timer - 2;
+    SELF(PartyMember)->param.tick = SELF(PartyMember)->param.tick + 1;
+    SELF(PartyMember)->timer      = SELF(PartyMember)->timer - 2;
     if (SELF(PartyMember)->timer == 0) {
-        active               = BATTLE_ACTIVE_WORK;
-        active->param.unk_0B = active->param.unk_0B - 1;
+        active             = BATTLE_ACTIVE_WORK;
+        active->param.tick = active->param.tick - 1;
         Effect_Reset();
     }
 }

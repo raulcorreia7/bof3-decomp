@@ -13,8 +13,8 @@ MATCH void BMagic_AstralWarpStart(void) {
 
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 0;
+    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->unk_09     = 0;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(0xC, 0);
     for (i = 0; i < 6; i++) {
@@ -28,7 +28,7 @@ MATCH void BMagic_AstralWarpStart(void) {
         g_BattleEffects[index & BYTE_MASK].unk_0B       = i;
         g_BattleEffects[index & BYTE_MASK].arg.unk_09   = (i & 0xFE) + 1;
         g_BattleEffects[index & BYTE_MASK].target.party = work;
-        SELF(PartyMember)->param.unk_0B++;
+        SELF(PartyMember)->param.tick++;
     }
     SELF(PartyMember)->unk_27 = Battle_CopyCellPalette(g_BattleEffectBattler);
     SELF(PartyMember)->unk_28 = g_BattleEffectBattler->unk_28;
@@ -81,7 +81,7 @@ MATCH void func_801EF11C(void) {
     SELF(PartyMember)->unk_5E = tint;
     SELF(PartyMember)->unk_5F = tint;
     SELF(PartyMember)->unk_27 = g_BattleEffectBattler->unk_27;
-    if ((SELF(PartyMember)->param.unk_0B & 1) == 0) {
+    if ((SELF(PartyMember)->param.tick & 1) == 0) {
         SELF(PartyMember)->unk_0C = 0;
         SELF(PartyMember)->unk_10 = -ONE;
     } else {
@@ -113,7 +113,7 @@ MATCH void BMagic_AstralWarpImageLeap(void) {
     if ((count & BYTE_MASK) != 0x10) {
         return;
     }
-    if ((SELF(PartyMember)->param.unk_0B & 1) != 0) {
+    if ((SELF(PartyMember)->param.tick & 1) != 0) {
         SELF(PartyMember)->unk_0C = -0x20000;
         SELF(PartyMember)->unk_10 = -0x10000;
     } else {
@@ -124,7 +124,7 @@ MATCH void BMagic_AstralWarpImageLeap(void) {
     SELF(PartyMember)->pos.x.fixed = g_Battle.selected_actor->pos.x.fixed + SELF(PartyMember)->unk_0C;
     SELF(PartyMember)->pos.y.fixed = g_Battle.selected_actor->pos.y.fixed + SELF(PartyMember)->unk_10;
     SELF(PartyMember)->pos.z.fixed = g_Battle.selected_actor->pos.z.fixed;
-    if ((SELF(PartyMember)->param.unk_0B & 1) != 0) {
+    if ((SELF(PartyMember)->param.tick & 1) != 0) {
         SELF(PartyMember)->unk_0C = 0;
         SELF(PartyMember)->unk_10 = 0x1000;
     } else {
@@ -132,7 +132,7 @@ MATCH void BMagic_AstralWarpImageLeap(void) {
         SELF(PartyMember)->unk_10 = -0x1000;
     }
     Effect_RotatePosition(SELF(PartyMember));
-    if (SELF(PartyMember)->param.unk_0B == 0) {
+    if (SELF(PartyMember)->param.tick == 0) {
         SND_SEQueueSelection(0x101);
     }
     SELF(PartyMember)->unk_09 = 0x10;
@@ -153,7 +153,7 @@ MATCH void BMagic_AstralWarpImageReturn(void) {
     timer                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = timer;
     if (timer == 0) {
-        if (SELF(PartyMember)->param.unk_0B == 0) {
+        if (SELF(PartyMember)->param.tick == 0) {
             SELF(PartyMember)->header.flags &= 0xDF;
             SELF(PartyMember)->unk_5C = 0;
             SELF(PartyMember)->unk_2B = 0;
@@ -167,7 +167,7 @@ MATCH void BMagic_AstralWarpImageReturn(void) {
             SELF(PartyMember)->header.step += 1;
             return;
         }
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         Effect_Reset();
     }
 }
@@ -176,7 +176,7 @@ MATCH void BMagic_AstralWarpImageReturn(void) {
 MATCH void BMagic_AstralWarpImageStrike(void) {
     u8 counter;
 
-    if (BATTLE_ACTIVE_WORK->param.unk_0B == 1) {
+    if (BATTLE_ACTIVE_WORK->param.tick == 1) {
         Script_AnimStepOnce();
         counter                   = SELF(PartyMember)->unk_09 - 1;
         SELF(PartyMember)->unk_09 = counter;
@@ -244,7 +244,7 @@ MATCH void func_801EF8B4(void) {
     count                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = count;
     if (!(count & BYTE_MASK)) {
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         SELF(PartyMember)->header.step += 1;
     }
 }

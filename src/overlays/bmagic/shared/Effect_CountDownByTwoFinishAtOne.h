@@ -6,7 +6,7 @@ MATCH void Effect_CountDownByTwoFinishAtOne(void) {
         SELF(PartyMember)->timer += 1;
     }
     if (SELF(PartyMember)->unk_09 == 1) {
-        BATTLE_ACTIVE_WORK->param.unk_0B -= 1;
+        BATTLE_ACTIVE_WORK->param.tick -= 1;
         SELF(PartyMember)->header.flags = 0;
         SELF(PartyMember)->header.mode  = 0;
         SELF(PartyMember)->header.step  = 0;

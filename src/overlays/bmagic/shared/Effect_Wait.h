@@ -4,7 +4,7 @@ MATCH void Effect_Wait(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    work->param.unk_0B++;
+    work->param.tick++;
     work = SELF(PartyMember);
     work->unk_09--;
     if (work->unk_09 == 0) {

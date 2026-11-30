@@ -31,7 +31,7 @@ static inline void BattleEffectTimerStep(void) {
     PartyMember* work;
 
     /* A store through the pointer may alias the cell, so each step reloads it. */
-    SELF(PartyMember)->param.unk_0B++;
+    SELF(PartyMember)->param.tick++;
     work = SELF(PartyMember);
     if (work->timer < 16) {
         work->timer += 2;
@@ -50,7 +50,7 @@ static inline void MagicOrbitProjectionStep(s32 depth) {
     FAKE_REG(s32*, angle_cell, "s0");
     s32 velocity;
 
-    SELF(PartyMember)->param.unk_0B++;
+    SELF(PartyMember)->param.tick++;
 
     work                        = SELF(PartyMember);
     counter                     = work->unk_0C + 1;

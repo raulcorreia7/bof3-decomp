@@ -28,8 +28,8 @@ MATCH void BMagic_MightyChopStart(void) {
     }
     g_GfxPalettePending = 1;
     g_BattleEffectBattler->header.flags |= 0x40;
-    SELF(PartyMember)->param.unk_0B = 1;
-    SELF(PartyMember)->unk_09       = 1;
+    SELF(PartyMember)->param.tick = 1;
+    SELF(PartyMember)->unk_09     = 1;
     SELF(PartyMember)->header.mode++;
 }
 
@@ -41,7 +41,7 @@ MATCH void BMagic_MightyChopThrow(void) {
     PartyMember* actor;
     PartyMember* work;
 
-    if (SELF(PartyMember)->param.unk_0B == 0) {
+    if (SELF(PartyMember)->param.tick == 0) {
         actor                     = g_Battle.selected_actor;
         SELF(PartyMember)->facing = actor->facing;
         SELF(PartyMember)->unk_0C = 0;
@@ -58,7 +58,7 @@ MATCH void BMagic_MightyChopThrow(void) {
             g_BattleEffects[slot].unk_0B       = i;
             g_BattleEffects[slot].arg.unk_09   = anchor;
             g_BattleEffects[slot].target.party = work;
-            SELF(PartyMember)->param.unk_0B += 1;
+            SELF(PartyMember)->param.tick += 1;
             anchor += 3;
         }
         SELF(PartyMember)->header.mode += 1;
@@ -101,7 +101,7 @@ MATCH void BMagic_MightyChopBladeStart(void) {
     if (!(timer & BYTE_MASK)) {
         SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
         SELF(PartyMember)->unk_0C = 0;
-        SELF(PartyMember)->unk_10 = SELF(PartyMember)->param.unk_0B << 0xF;
+        SELF(PartyMember)->unk_10 = SELF(PartyMember)->param.tick << 0xF;
         Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->unk_0C;
         SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->unk_10;
@@ -149,7 +149,7 @@ MATCH void BMagic_MightyChopBladeShrink(void) {
     work->unk_09 = timer;
     work->scale.y -= 0x8000;
     if (timer == 0) {
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         Effect_Reset();
     }
 }
@@ -157,7 +157,7 @@ MATCH void BMagic_MightyChopBladeShrink(void) {
 MATCH void func_801EF454(void) {
     SELF(PartyMember)->scale.y -= 0x1000;
     if ((s8)SELF(PartyMember)->unk_5F == -0x80) {
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         Effect_Reset();
     }
 }
@@ -183,12 +183,12 @@ MATCH void BMagic_MightyChopCopyPlay(void) {
     if (!(timer & BYTE_MASK)) {
         Script_AnimStepOnce();
         Battle_PlayActiveBattlerSE(2, 4);
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         SELF(PartyMember)->header.step += 1;
     } else if (Script_AnimStepOnce() & BYTE_MASK) {
         Battle_PlayActiveBattlerSE(2, 4);
         SELF(PartyMember)->unk_09 = 0;
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         SELF(PartyMember)->header.step += 1;
     }
 }
