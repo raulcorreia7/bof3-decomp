@@ -5,8 +5,8 @@ MATCH static void Effect_Drift(void) {
     u8           timer;
     u8           ticks;
 
-    ticks                          = SELF(PartyMember)->param.phase + 1;
-    SELF(PartyMember)->param.phase = ticks + (SELF(PartyMember)->arg.count >> 6);
+    ticks                         = SELF(PartyMember)->param.tick + 1;
+    SELF(PartyMember)->param.tick = ticks + (SELF(PartyMember)->arg.count >> 6);
     if (g_FrameCount & 1) {
         SELF(PartyMember)->timer -= 1;
     }

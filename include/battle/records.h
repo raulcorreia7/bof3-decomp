@@ -153,7 +153,6 @@ ASSERT_SIZE(BattleTaskPick, 1);
 typedef union BattlerParam {
     u8 work; /* the byte of a task that is not an effect counter; each routine uses it for its own purpose */
     u8 tick; /* an effect's counter: the effect routines count it up or down and test it against a limit, zero or a flag bit */
-    u8 phase;
 } BattlerParam;
 
 ASSERT_SIZE(BattlerParam, 1);
