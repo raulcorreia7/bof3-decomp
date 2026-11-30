@@ -1,5 +1,5 @@
+/* magic145: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic145_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -42,6 +42,7 @@ MATCH void func_801EEC70(void) {
 #include "shared/Effect_PlayOnce.h"
 
 /* func_801EEE2C */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EEE70(void) {
@@ -81,5 +82,3 @@ MATCH void func_801EEEE8(void) {
 MATCH void Effect_CountDownTimer(void) {
     BMagic_CountDownEffectTimer(1);
 }
-
-#include "overlays/bmagic/shared/Effect_DrawTexturedQuad.h"

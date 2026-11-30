@@ -1,5 +1,5 @@
+/* magic146: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic146_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -70,6 +70,7 @@ MATCH void func_801EED18(void) {
 #include "shared/Effect_PlayOnce.h"
 
 /* func_801EF04C */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EF090(void) {
@@ -163,11 +164,3 @@ MATCH void func_801EF58C(void) {
         Actor_Clear();
     }
 }
-
-#include "overlays/bmagic/shared/Effect_DrawTexturedQuad.h"
-
-/* func_801EF900 */
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"
-
-/* func_801EF964 */
-#include "overlays/bmagic/shared/Actor_Clear.h"

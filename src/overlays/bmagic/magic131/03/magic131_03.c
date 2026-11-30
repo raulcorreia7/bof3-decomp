@@ -1,9 +1,9 @@
+/* magic131: one source file; the bytes show no boundary inside this image. */
 #include "magic131_03.h"
-#include "sys/scratchpad.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
+#include "sys/scratchpad.h"
 
 /* func_801EEC24 */
 MATCH void BMagic_KaiserBreathUpdate(void) {
@@ -220,6 +220,7 @@ MATCH void BMagic_KaiserBreathShowParty(void) {
 #include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
 
 /* func_801EF668 */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* Runs the effect step with g_Scripts on the character sprites, then cycles nine colours of the battle magic palette row every fourth frame. */

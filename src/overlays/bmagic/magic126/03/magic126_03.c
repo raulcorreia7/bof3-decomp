@@ -1,5 +1,5 @@
+/* magic126: one source file; the bytes show no boundary inside this image. */
 #include "magic126_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -58,6 +58,7 @@ MATCH void BMagic_ShadowBreathInit(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EEED0 */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEF14 */
@@ -550,6 +551,7 @@ MATCH void BMagic_DrawMote(void) {
 }
 
 /* func_801F1110 */
+
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
 
 /* func_801F116C */

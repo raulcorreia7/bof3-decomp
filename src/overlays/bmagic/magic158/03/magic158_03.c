@@ -1,5 +1,5 @@
+/* magic158: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic158_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -11,6 +11,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* func_801EEEF0 */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EEF34(void) {
@@ -135,4 +136,3 @@ MATCH void BMagic_CharmMoteDraw(void) {
 }
 
 /* func_801EF708 */
-#include "overlays/bmagic/shared/BMagic_AllocEffect.h"

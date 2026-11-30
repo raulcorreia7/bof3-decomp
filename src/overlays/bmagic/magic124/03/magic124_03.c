@@ -1,5 +1,5 @@
+/* magic124: one source file; the bytes show no boundary inside this image. */
 #include "magic124_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -99,6 +99,7 @@ MATCH void func_801EF268(void) {
 }
 
 /* func_801EF270 */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF2B4 */
@@ -423,7 +424,9 @@ MATCH void BMagic_ThundrBreathThunderSparkDrawRing(void) {
 }
 
 /* func_801F0828 */
+
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
 
 /* func_801F088C */
+
 #include "overlays/bmagic/shared/Actor_Clear.h"

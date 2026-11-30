@@ -1,5 +1,5 @@
+/* magic143: one source file; the bytes show no boundary inside this image. */
 #include "magic143_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -35,6 +35,7 @@ MATCH void BMagic_ThunderClapStart(void) {
 #include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
 
 /* func_801EED70 */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEDB4 */
