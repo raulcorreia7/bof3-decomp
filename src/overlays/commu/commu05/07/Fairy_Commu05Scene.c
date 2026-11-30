@@ -5,11 +5,13 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 /* The overlay entry: the commu state byte selects the step handler. */
-MATCH void func_801D0C10(void) {
+/* func_801D0C10 */
+MATCH void Fairy_RunVillageReport(void) {
     SYS_DISPATCH_BYTE(g_Commu05StepRoutines, D_801F294C);
 }
 
-MATCH void func_801D0C4C(void) {
+/* func_801D0C4C */
+MATCH void Fairy_CountReportPages(void) {
     if (D_80145E44 != 0) {
         D_801D19F0.pages[0] = ((D_80145E44 - 1) / 7) + 1;
     } else {
@@ -29,7 +31,8 @@ MATCH void func_801D0C4C(void) {
     D_801F294C += 1;
 }
 
-MATCH void func_801D0D4C(void) {
+/* func_801D0D4C */
+MATCH void Fairy_BrowseReport(void) {
     u8 page;
     u8 remaining;
     u8 count;
@@ -44,17 +47,17 @@ MATCH void func_801D0D4C(void) {
         remaining -= count;
         page++;
     }
-    func_801D1724(0x20, 0x18);
+    Fairy_DrawReportFrame(0x20, 0x18);
     switch (page) {
         case 0:
-            func_801D1048(0x28, 0x28, remaining);
+            Fairy_DrawDeathPage(0x28, 0x28, remaining);
             break;
         case 1:
-            func_801D129C(0x28, 0x28, remaining);
+            Fairy_DrawBirthPage(0x28, 0x28, remaining);
             break;
         case 2:
         default:
-            func_801D14C8(0x28, 0x28, remaining);
+            Fairy_DrawUpdatePage(0x28, 0x28, remaining);
             break;
     }
     remaining = D_801D19F0.pages[0] + D_801D19F0.pages[1] + D_801D19F0.pages[2];
@@ -77,12 +80,14 @@ MATCH void func_801D0D4C(void) {
     }
 }
 
-MATCH void func_801D0F34(void) {
+/* func_801D0F34 */
+MATCH void Fairy_EndVillageReport(void) {
     /* FAKE: retail reads g_SceneEventState.step as u8[]. */
     ((u8*)&g_SceneEventState.step)[0] += 1;
 }
 
-MATCH void func_801D0F50(s16 x, s16 y, u8 row) {
+/* func_801D0F50 */
+MATCH void Fairy_DrawReportIcon(s16 x, s16 y, u8 row) {
     SPRT* sprite;
     s32   tpage;
 
@@ -98,14 +103,15 @@ MATCH void func_801D0F50(s16 x, s16 y, u8 row) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 }
 
-MATCH void func_801D1048(s16 x, s16 y, u8 group) {
+/* func_801D1048 */
+MATCH void Fairy_DrawDeathPage(s16 x, s16 y, u8 group) {
     s32 i;
     s16 row_y;
     u8* buffer;
 
     UI_TextDraw(x + 0x28, y, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, MSG_AREA175_POPULATION_CHANGE));
     row_y = y + 0x14;
-    func_801D0F50(x + 8, row_y, 1);
+    Fairy_DrawReportIcon(x + 8, row_y, 1);
     UI_TextDraw(x + 0x18, row_y, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, MSG_AREA175_DEATH));
     buffer = g_UITextFormatBuffer;
     TEXT_Format(buffer, D_801D0C0C, D_80145E44);

@@ -1,10 +1,10 @@
 #include "commu05_07.h"
 
-void func_801D0C4C(void);
-void func_801D0D4C(void);
-void func_801D0F34(void);
+void Fairy_CountReportPages(void);
+void Fairy_BrowseReport(void);
+void Fairy_EndVillageReport(void);
 
-Callback    g_Commu05StepRoutines[3] = {func_801D0C4C, func_801D0D4C, func_801D0F34};
+Callback    g_Commu05StepRoutines[3] = {Fairy_CountReportPages, Fairy_BrowseReport, Fairy_EndVillageReport};
 static char s_gap_801D195C[8]        = "faeries";
 static char s_gap_801D1964[8]        = "faery";
 static char s_gap_801D196C[8]        = "faeries";

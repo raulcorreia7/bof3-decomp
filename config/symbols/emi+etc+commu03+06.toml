@@ -1,7 +1,19 @@
 ["emi/etc/commu03/06"]
 g_EmiOverlayHeader = { addr = 0x801D0C00, source = "The overlay's payload prologue: the overlay id word the EMI loader compares with the archive's table of contents." }
-func_801D0C44 = { addr = 0x801D0C44, type = "func", source = "Entry of the commu03 scene: dispatches on the step byte D_801F294C through the D_801D18C8 handlers." }
+Fairy_RunMusicRoom = { addr = 0x801D0C44, type = "func", source = "Overlay entry of the commu03 scene: dispatches g_Commu03StepRoutines on the step byte D_801F294C." }
+Fairy_RunMusicRoomOpen = { addr = 0x801D0C80, type = "func", source = "Step 0 of the music room: dispatches the setup and slide-in sub-steps." }
+Fairy_InitMusicRoom = { addr = 0x801D0CBC, type = "func", source = "Music room sub-step: copies the party names to the text variables and saves the playing BGM." }
+Fairy_SlideInMusicRoom = { addr = 0x801D0D60, type = "func", source = "Music room sub-step: slides the window in." }
+Fairy_RunMusicRoomSelect = { addr = 0x801D0DEC, type = "func", source = "Step 1 of the music room: dispatches the track pick and play sub-steps." }
+Fairy_SelectMusicTrack = { addr = 0x801D0E28, type = "func", source = "Music room sub-step: left and right pick the track; the confirm button starts it, the cancel button leaves." }
+Fairy_PlayMusicTrack = { addr = 0x801D1000, type = "func", source = "Music room sub-step: plays the picked BGM once it is loaded." }
+Fairy_RunMusicRoomClose = { addr = 0x801D1058, type = "func", source = "Step 2 of the music room: dispatches the BGM restore and slide-out sub-steps." }
+Fairy_RestoreMusicRoomBgm = { addr = 0x801D1094, type = "func", source = "Music room sub-step: stops the picked track and requests the saved BGM." }
+Fairy_PlayRestoredBgm = { addr = 0x801D1124, type = "func", source = "Music room sub-step: plays the saved BGM once it is loaded." }
+Fairy_SlideOutMusicRoom = { addr = 0x801D1184, type = "func", source = "Music room sub-step: slides the window out and shows THANKS_COME_BACK." }
 Fairy_EndCommuScene = { addr = 0x801D121C, type = "func", source = "Last slot of g_Commu03Step2StepRoutines; adds 1 to g_SceneEventStep unless g_GameStateIndex is GAME_REQUEST_MESSAGE." }
+Fairy_DrawMusicRoom = { addr = 0x801D1250, type = "func", source = "Draws the music room window: the track title, the volume labels and the left and right volume bars." }
+Fairy_DrawFontText = { addr = 0x801D1714, type = "func", source = "Draws a text string with the font sheet sprites." }
 g_Commu03StepRoutines = { addr = 0x801D18C8, source = "the 3 step handlers of the commu03 scene, called by func_801D0C44 (the overlay entry) and indexed by the commu step byte D_801F294C" }
 g_Commu03Step0StepRoutines = { addr = 0x801D18D4, source = "2 sub-step handlers of step 0 of the commu03 scene, called by func_801D0C80 (the step 0 handler) and indexed by the commu sub-step byte D_801F294D" }
 g_Commu03Step1StepRoutines = { addr = 0x801D18DC, source = "2 sub-step handlers of step 1 of the commu03 scene, called by func_801D0DEC (the step 1 handler) and indexed by the commu sub-step byte D_801F294D" }
