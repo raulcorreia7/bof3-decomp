@@ -616,7 +616,7 @@ NON_MATCHING void Menu_SkillInkStep1(void) {
     u8   v;
 
     selected                        = D_801E6260;
-    g_UIPanelTasks[1].unk_0B        = 0xFF;
+    g_UIPanelTasks[1].v.addr.unk_0B = 0xFF;
     g_UIPanelTasks[0].u.addr.unk_10 = selected + 0x73;
     if (g_UIPanelTasks[1].state == 0) {
         g_UIPanelTasks[21].active = 1;
@@ -648,49 +648,49 @@ NON_MATCHING void Menu_SkillInkStep1(void) {
                 D_8014865B = 1;
             } else {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
-                D_801E625C               = 0;
-                g_UIPanelTasks[2].mode   = 13;
-                g_UIPanelTasks[2].state  = 2;
-                v                        = 7;
-                g_UIPanelTasks[2].active = 1;
-                g_UIPanelTasks[3].unk_0C = 0xFF;
-                g_UIPanelTasks[3].state  = 2;
-                g_UIPanelTasks[2].pos.vy = 116;
-                g_UIPanelTasks[3].active = 1;
-                g_UIPanelTasks[3].unk_0B = 0;
-                g_UIPanelTasks[2].panel  = v;
-                g_UIPanelTasks[3].mode   = 12;
-                g_UIPanelTasks[2].pos.vx = -150;
-                g_UIPanelTasks[3].panel  = v;
-                v                        = D_801E6264[0];
-                g_UIPanelTasks[3].unk_0A = v;
-                g_UIPanelTasks[3].flags  = 0;
-                g_UIPanelTasks[2].unk_0A = v;
-                g_UIPanelTasks[3].pos.vx = 320;
-                g_UIPanelTasks[3].pos.vy = 62;
-                D_80148652               = 1;
+                D_801E625C                        = 0;
+                g_UIPanelTasks[2].mode            = 13;
+                g_UIPanelTasks[2].state           = 2;
+                v                                 = 7;
+                g_UIPanelTasks[2].active          = 1;
+                g_UIPanelTasks[3].v.skills.mark   = 0xFF;
+                g_UIPanelTasks[3].state           = 2;
+                g_UIPanelTasks[2].pos.vy          = 116;
+                g_UIPanelTasks[3].active          = 1;
+                g_UIPanelTasks[3].v.skills.cursor = 0;
+                g_UIPanelTasks[2].panel           = v;
+                g_UIPanelTasks[3].mode            = 12;
+                g_UIPanelTasks[2].pos.vx          = -150;
+                g_UIPanelTasks[3].panel           = v;
+                v                                 = D_801E6264[0];
+                g_UIPanelTasks[3].v.skills.member = v;
+                g_UIPanelTasks[3].flags           = 0;
+                g_UIPanelTasks[2].v.addr.unk_0A   = v;
+                g_UIPanelTasks[3].pos.vx          = 320;
+                g_UIPanelTasks[3].pos.vy          = 62;
+                D_80148652                        = 1;
                 g_MenuStep.sub_step++;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
-                g_UIPanelTasks[1].unk_0B = D_801E6260;
-                D_80148654               = 5;
+                g_UIPanelTasks[1].v.addr.unk_0B = D_801E6260;
+                D_80148654                      = 5;
                 return;
             }
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
-            g_UIPanelTasks[4].panel  = 7;
-            g_UIPanelTasks[4].mode   = 11;
-            g_BattleMessageState     = 3;
-            g_UIPanelTasks[4].active = 1;
-            g_UIPanelTasks[4].unk_0C = 0xFF;
-            g_UIPanelTasks[4].unk_0A = 0;
-            g_UIPanelTasks[4].unk_0B = 0;
-            g_UIPanelTasks[4].flags  = 0;
-            g_UIPanelTasks[4].pos.vx = -170;
-            g_UIPanelTasks[4].pos.vy = 62;
+            g_UIPanelTasks[4].panel           = 7;
+            g_UIPanelTasks[4].mode            = 11;
+            g_BattleMessageState              = 3;
+            g_UIPanelTasks[4].active          = 1;
+            g_UIPanelTasks[4].v.skills.mark   = 0xFF;
+            g_UIPanelTasks[4].v.skills.member = 0;
+            g_UIPanelTasks[4].v.skills.cursor = 0;
+            g_UIPanelTasks[4].flags           = 0;
+            g_UIPanelTasks[4].pos.vx          = -170;
+            g_UIPanelTasks[4].pos.vy          = 62;
             g_MenuStep.sub_step += 2;
         }
-        g_UIPanelTasks[1].unk_0B = D_801E6260;
+        g_UIPanelTasks[1].v.addr.unk_0B = D_801E6260;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
         D_80148654 = 5;
         D_80148652 = 0;
@@ -830,26 +830,26 @@ MATCH void Menu_SkillInkSub2Step2(void) {
             D_801E625C = 0;
         }
     }
-    g_UIPanelTasks[2].unk_0A = D_801E6264[D_801E625C];
-    g_UIPanelTasks[3].unk_0A = D_801E6264[D_801E625C];
+    g_UIPanelTasks[2].v.addr.unk_0A   = D_801E6264[D_801E625C];
+    g_UIPanelTasks[3].v.skills.member = D_801E6264[D_801E625C];
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
-        input                    = 1;
-        g_UIPanelTasks[3].state  = 3;
-        g_UIPanelTasks[4].panel  = 7;
-        g_UIPanelTasks[4].mode   = 0xB;
-        g_BattleMessageState     = 2;
-        ff                       = 0xFF;
-        g_UIPanelTasks[3].unk_0C = ff;
-        g_UIPanelTasks[4].unk_0C = ff;
-        g_UIPanelTasks[2].state  = input;
-        g_UIPanelTasks[4].active = input;
-        g_UIPanelTasks[4].unk_0A = 0;
-        g_UIPanelTasks[4].unk_0B = 0;
-        g_UIPanelTasks[4].pos.vx = BATTLE_PARTY_STRIDE;
-        g_UIPanelTasks[4].pos.vy = 0x3E;
-        g_UIPanelTasks[4].flags  = 0;
+        input                             = 1;
+        g_UIPanelTasks[3].state           = 3;
+        g_UIPanelTasks[4].panel           = 7;
+        g_UIPanelTasks[4].mode            = 0xB;
+        g_BattleMessageState              = 2;
+        ff                                = 0xFF;
+        g_UIPanelTasks[3].v.skills.mark   = ff;
+        g_UIPanelTasks[4].v.skills.mark   = ff;
+        g_UIPanelTasks[2].state           = input;
+        g_UIPanelTasks[4].active          = input;
+        g_UIPanelTasks[4].v.skills.member = 0;
+        g_UIPanelTasks[4].v.skills.cursor = 0;
+        g_UIPanelTasks[4].pos.vx          = BATTLE_PARTY_STRIDE;
+        g_UIPanelTasks[4].pos.vy          = 0x3E;
+        g_UIPanelTasks[4].flags           = 0;
         (*((s8*)(&g_MenuStep.state)))++;
         return;
     }
@@ -872,18 +872,18 @@ MATCH void Menu_SkillInkSub2Step3(void) {
     u8  previous;
     s8  next;
 
-    entry      = (u8*)&g_Characters[g_UIPanelTasks[3].unk_0A] + DECOMP_OFFSETOF(Character, abilities.skill) + g_UIPanelTasks[3].unk_0B;
+    entry      = (u8*)&g_Characters[g_UIPanelTasks[3].v.skills.member] + DECOMP_OFFSETOF(Character, abilities.skill) + g_UIPanelTasks[3].v.skills.cursor;
     D_80148340 = g_Abilities[*entry].description;
     if (g_UIPanelTasks[3].state == 0) {
         g_UIPanelTasks[21].active = 1;
         g_UIPanelTasks[21].pos.vx = g_UIPanelTasks[3].pos.vx + 7;
-        row                       = g_UIPanelTasks[3].unk_0B * 0xD + 0x1A;
+        row                       = g_UIPanelTasks[3].v.skills.cursor * 0xD + 0x1A;
         g_UIPanelTasks[21].pos.vy = g_UIPanelTasks[3].pos.vy + row;
     } else {
         g_UIPanelTasks[21].active = 0;
     }
     input    = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
-    cursor   = &g_UIPanelTasks[3].unk_0B;
+    cursor   = &g_UIPanelTasks[3].v.skills.cursor;
     previous = *cursor;
     if (input & PADLup) {
         next    = previous - 1;
@@ -898,18 +898,18 @@ MATCH void Menu_SkillInkSub2Step3(void) {
             *cursor = 9;
         }
     }
-    index = &g_UIPanelTasks[3].unk_0B;
+    index = &g_UIPanelTasks[3].v.skills.cursor;
     if (previous != *index) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
-    g_UIPanelTasks[3].unk_0C = 0xFF;
-    cell                     = (u8*)&g_Characters[g_UIPanelTasks[3].unk_0A] + DECOMP_OFFSETOF(Character, abilities.skill) + *index;
+    g_UIPanelTasks[3].v.skills.mark = 0xFF;
+    cell                            = (u8*)&g_Characters[g_UIPanelTasks[3].v.skills.member] + DECOMP_OFFSETOF(Character, abilities.skill) + *index;
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         u8* step;
 
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
-        g_UIPanelTasks[3].unk_0C = *index;
-        step                     = &D_80148652;
+        g_UIPanelTasks[3].v.skills.mark = *index;
+        step                            = &D_80148652;
         (*step)++;
         return;
     }
@@ -928,11 +928,11 @@ MATCH void Menu_SkillInkSub2Step3(void) {
 
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        g_UIPanelTasks[2].state  = 2;
-        g_UIPanelTasks[3].state  = 4;
-        g_UIPanelTasks[3].unk_0C = 0xFF;
-        g_BattleMessageState     = 1;
-        step                     = &D_80148652;
+        g_UIPanelTasks[2].state         = 2;
+        g_UIPanelTasks[3].state         = 4;
+        g_UIPanelTasks[3].v.skills.mark = 0xFF;
+        g_BattleMessageState            = 1;
+        step                            = &D_80148652;
         (*step)--;
     }
 }
@@ -1040,15 +1040,15 @@ MATCH void Menu_SkillInkSub3Step0(void) {
 
     delay_ptr = &D_80148654;
     if (TIMER_EXPIRED(*delay_ptr)) {
-        g_UIPanelTasks[5].panel  = 7;
-        g_UIPanelTasks[5].mode   = 0xE;
-        g_UIPanelTasks[5].active = 1;
-        g_UIPanelTasks[5].unk_0B = 0xFF;
-        g_UIPanelTasks[5].pos.vx = 0xC8;
-        g_UIPanelTasks[5].unk_0A = 0;
-        g_UIPanelTasks[5].pos.vy = 0x3F;
-        count                    = D_80148652;
-        D_80148652               = count + 1;
+        g_UIPanelTasks[5].panel         = 7;
+        g_UIPanelTasks[5].mode          = 0xE;
+        g_UIPanelTasks[5].active        = 1;
+        g_UIPanelTasks[5].v.addr.unk_0B = 0xFF;
+        g_UIPanelTasks[5].pos.vx        = 0xC8;
+        g_UIPanelTasks[5].v.addr.unk_0A = 0;
+        g_UIPanelTasks[5].pos.vy        = 0x3F;
+        count                           = D_80148652;
+        D_80148652                      = count + 1;
     }
 }
 
@@ -1064,36 +1064,36 @@ MATCH void Menu_SkillInkSub3Step1(void) {
 
     D_80148340                = 0x18;
     g_UIPanelTasks[21].pos.vx = g_UIPanelTasks[5].pos.vx + 5;
-    sum                       = (g_UIPanelTasks[5].unk_0A << 4) + 0x1A;
+    sum                       = (g_UIPanelTasks[5].v.addr.unk_0A << 4) + 0x1A;
     g_UIPanelTasks[21].pos.vy = g_UIPanelTasks[5].pos.vy + sum;
     buttons                   = INPUT_REPEATED(g_PadStates[0].pressed, (PADLup | PADLdown));
     if (buttons & PADLup) {
         u8 next;
 
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-        next                     = g_UIPanelTasks[5].unk_0A - 1;
-        g_UIPanelTasks[5].unk_0A = next;
+        next                            = g_UIPanelTasks[5].v.addr.unk_0A - 1;
+        g_UIPanelTasks[5].v.addr.unk_0A = next;
         if ((s8)next < 0) {
-            g_UIPanelTasks[5].unk_0A = 2;
+            g_UIPanelTasks[5].v.addr.unk_0A = 2;
         }
     } else if (buttons & PADLdown) {
         u8 next;
 
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-        next                     = g_UIPanelTasks[5].unk_0A + 1;
-        g_UIPanelTasks[5].unk_0A = next;
+        next                            = g_UIPanelTasks[5].v.addr.unk_0A + 1;
+        g_UIPanelTasks[5].v.addr.unk_0A = next;
         if ((next & BYTE_MASK) >= 3U) {
-            g_UIPanelTasks[5].unk_0A = 0;
+            g_UIPanelTasks[5].v.addr.unk_0A = 0;
         }
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
-        raw = g_UIPanelTasks[5].unk_0A & BYTE_MASK;
+        raw = g_UIPanelTasks[5].v.addr.unk_0A & BYTE_MASK;
         if (raw == 0) {
-            flag                     = &g_MenuStep.state;
-            count                    = *flag;
-            g_UIPanelTasks[5].unk_0B = g_UIPanelTasks[5].unk_0A;
-            *flag                    = count + 1;
+            flag                            = &g_MenuStep.state;
+            count                           = *flag;
+            g_UIPanelTasks[5].v.addr.unk_0B = g_UIPanelTasks[5].v.addr.unk_0A;
+            *flag                           = count + 1;
             return;
         }
         Menu_RunAbilityStockSort(raw);
@@ -1227,25 +1227,25 @@ MATCH void func_801E0F78(void) {
         }
     }
 
-    g_UIPanelTasks[0].panel   = 7;
-    g_UIPanelTasks[0].mode    = 0;
-    g_UIPanelTasks[0].state   = 2;
-    g_UIPanelTasks[0].active  = 1;
-    g_UIPanelTasks[0].unk_0A  = 0;
-    g_UIPanelTasks[0].pos.vx  = 0x14;
-    g_UIPanelTasks[0].pos.vy  = -0x14;
-    g_UIPanelTasks[1].panel   = 7;
-    g_UIPanelTasks[1].mode    = 2;
-    g_UIPanelTasks[1].state   = 2;
-    g_UIPanelTasks[1].active  = 1;
-    g_UIPanelTasks[1].unk_0A  = 4;
-    g_UIPanelTasks[1].unk_0B  = 0xFF;
-    g_UIPanelTasks[1].pos.vx  = 0x70;
-    g_UIPanelTasks[1].pos.vy  = -0x14;
-    g_UIPanelTasks[21].panel  = 7;
-    g_UIPanelTasks[21].mode   = 3;
-    g_UIPanelTasks[21].unk_0A = 4;
-    g_UIPanelTasks[21].active = 0;
+    g_UIPanelTasks[0].panel          = 7;
+    g_UIPanelTasks[0].mode           = 0;
+    g_UIPanelTasks[0].state          = 2;
+    g_UIPanelTasks[0].active         = 1;
+    g_UIPanelTasks[0].v.addr.unk_0A  = 0;
+    g_UIPanelTasks[0].pos.vx         = 0x14;
+    g_UIPanelTasks[0].pos.vy         = -0x14;
+    g_UIPanelTasks[1].panel          = 7;
+    g_UIPanelTasks[1].mode           = 2;
+    g_UIPanelTasks[1].state          = 2;
+    g_UIPanelTasks[1].active         = 1;
+    g_UIPanelTasks[1].v.addr.unk_0A  = 4;
+    g_UIPanelTasks[1].v.addr.unk_0B  = 0xFF;
+    g_UIPanelTasks[1].pos.vx         = 0x70;
+    g_UIPanelTasks[1].pos.vy         = -0x14;
+    g_UIPanelTasks[21].panel         = 7;
+    g_UIPanelTasks[21].mode          = 3;
+    g_UIPanelTasks[21].v.addr.unk_0A = 4;
+    g_UIPanelTasks[21].active        = 0;
     if (!(Item_VitalHas(VITAL_ITEM_FOUNTAIN_PEN) & BYTE_MASK)) {
         g_UIPanelTasks[6].panel  = 7;
         g_UIPanelTasks[6].mode   = 0x12;

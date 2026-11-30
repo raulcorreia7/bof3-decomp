@@ -70,11 +70,11 @@ MATCH void UI_PanelResetTasks(void) {
         g_UIPanelTasks[i].layer         = 0;
         g_UIPanelTasks[i].pos.vx        = 0;
         g_UIPanelTasks[i].pos.vy        = 0;
-        g_UIPanelTasks[i].unk_08        = 0;
-        g_UIPanelTasks[i].unk_09        = 0;
-        g_UIPanelTasks[i].unk_0A        = 0;
-        g_UIPanelTasks[i].unk_0B        = 0;
-        g_UIPanelTasks[i].unk_0C        = 0;
+        g_UIPanelTasks[i].v.addr.unk_08 = 0;
+        g_UIPanelTasks[i].v.addr.unk_09 = 0;
+        g_UIPanelTasks[i].v.addr.unk_0A = 0;
+        g_UIPanelTasks[i].v.addr.unk_0B = 0;
+        g_UIPanelTasks[i].v.addr.unk_0C = 0;
         g_UIPanelTasks[i].flags         = 0;
         g_UIPanelTasks[i].unk_0E        = 0;
         g_UIPanelTasks[i].u.addr.unk_10 = 0;
@@ -128,17 +128,17 @@ MATCH void UI_MessageOpenPanel(void) {
     if ((flag_byte & 0x40) != 0) {
         *flags = flag_byte & 0xBF;
         g_UIPanelCurrent->flags |= 2;
-        g_UIPanelCurrent->unk_0A = 0x78;
-        g_UIPanelCurrent->unk_0B = 0x36;
-        task                     = g_UIPanelCurrent;
-        task->pos.vx             = (((u8*)&D_8017F91C)[*flags * 2] + 60) * 16;
-        next_y                   = ((u8*)&D_8017F91D)[*flags * 2] + 0x1B;
+        g_UIPanelCurrent->v.box.w = 0x78;
+        g_UIPanelCurrent->v.box.h = 0x36;
+        task                      = g_UIPanelCurrent;
+        task->pos.vx              = (((u8*)&D_8017F91C)[*flags * 2] + 60) * 16;
+        next_y                    = ((u8*)&D_8017F91D)[*flags * 2] + 0x1B;
     } else {
-        g_UIPanelCurrent->unk_0A = 0xC8;
-        g_UIPanelCurrent->unk_0B = 0x36;
-        task                     = g_UIPanelCurrent;
-        task->pos.vx             = (((u8*)&g_UIPanelOrigins)[*flags * 2] + 100) * 16;
-        next_y                   = ((u8*)&D_8017F90D)[*flags * 2] + 0x1B;
+        g_UIPanelCurrent->v.box.w = 0xC8;
+        g_UIPanelCurrent->v.box.h = 0x36;
+        task                      = g_UIPanelCurrent;
+        task->pos.vx              = (((u8*)&g_UIPanelOrigins)[*flags * 2] + 100) * 16;
+        next_y                    = ((u8*)&D_8017F90D)[*flags * 2] + 0x1B;
     }
     task->pos.vy = next_y * 16;
 
@@ -146,8 +146,8 @@ MATCH void UI_MessageOpenPanel(void) {
     task->u.grow.w = 0;
     task->u.grow.h = 0;
     task->state += 1;
-    task->u.grow.width_delta  = ((task->unk_0A * 0x10) / 5);
-    task->u.grow.height_delta = ((task->unk_0B * 0x10) / 5);
+    task->u.grow.width_delta  = ((task->v.box.w * 0x10) / 5);
+    task->u.grow.height_delta = ((task->v.box.h * 0x10) / 5);
 }
 
 /* Advances the panel's two scroll axes toward the pending values. */
@@ -164,7 +164,7 @@ MATCH void UI_MessageGrowPanel(void) {
     panel->pos.vx -= (s16)panel->u.grow.width_delta / 2;
 
     advanced = 0;
-    if (panel->unk_0A < ((s16)panel->u.grow.w >> 4)) {
+    if (panel->v.box.w < ((s16)panel->u.grow.w >> 4)) {
         switch (panel->mode) {
             case 0:
                 if (panel->flags & 0x2) {
@@ -182,7 +182,7 @@ MATCH void UI_MessageGrowPanel(void) {
                 break;
         }
         advanced++;
-        g_UIPanelCurrent->u.grow.w = (g_UIPanelCurrent->unk_0A * 0x10);
+        g_UIPanelCurrent->u.grow.w = (g_UIPanelCurrent->v.box.w * 0x10);
     }
 
     panel = g_UIPanelCurrent;
@@ -190,7 +190,7 @@ MATCH void UI_MessageGrowPanel(void) {
     panel->u.grow.h = panel->u.grow.h + panel->u.grow.height_delta;
     panel->pos.vy -= (s16)panel->u.grow.height_delta / 2;
 
-    if (panel->unk_0B < ((s16)panel->u.grow.h >> 4)) {
+    if (panel->v.box.h < ((s16)panel->u.grow.h >> 4)) {
         switch (panel->mode) {
             case 0:
                 if (panel->flags & 0x2) {
@@ -208,7 +208,7 @@ MATCH void UI_MessageGrowPanel(void) {
                 break;
         }
         advanced++;
-        g_UIPanelCurrent->u.grow.h = (g_UIPanelCurrent->unk_0B * 0x10);
+        g_UIPanelCurrent->u.grow.h = (g_UIPanelCurrent->v.box.h * 0x10);
     }
 
     if ((g_UIPanelCurrent->flags & 0x1) == 0) {
@@ -247,16 +247,16 @@ MATCH void UI_MessageShrinkPanel(void) {
         switch (task->mode) {
             case 0:
                 if (task->flags & 0x2) {
-                    task->pos.vx = ((g_UIPanelOrigins[1][g_UIPanelPlacement].x + (task->unk_0A >> 1)) << 4);
+                    task->pos.vx = ((g_UIPanelOrigins[1][g_UIPanelPlacement].x + (task->v.box.w >> 1)) << 4);
                 } else {
-                    task->pos.vx = ((g_UIPanelOrigins[0][g_UIPanelPlacement].x + (task->unk_0A >> 1)) << 4);
+                    task->pos.vx = ((g_UIPanelOrigins[0][g_UIPanelPlacement].x + (task->v.box.w >> 1)) << 4);
                 }
                 break;
             case 1:
-                task->pos.vx = ((D_8017F930[g_UIMessageWindow.panel_index * 4] + (task->unk_0A >> 1)) << 4);
+                task->pos.vx = ((D_8017F930[g_UIMessageWindow.panel_index * 4] + (task->v.box.w >> 1)) << 4);
                 break;
             default:
-                g_UIPanelCurrent->pos.vx = ((D_8017F944[g_UIPanelPlacement][0] + (g_UIPanelCurrent->unk_0A >> 1)) << 4);
+                g_UIPanelCurrent->pos.vx = ((D_8017F944[g_UIPanelPlacement][0] + (g_UIPanelCurrent->v.box.w >> 1)) << 4);
                 break;
         }
         count++;
@@ -269,16 +269,16 @@ MATCH void UI_MessageShrinkPanel(void) {
         switch (task->mode) {
             case 0:
                 if (task->flags & 0x2) {
-                    task->pos.vy = ((g_UIPanelOrigins[1][g_UIPanelPlacement].y + (task->unk_0B >> 1)) << 4);
+                    task->pos.vy = ((g_UIPanelOrigins[1][g_UIPanelPlacement].y + (task->v.box.h >> 1)) << 4);
                 } else {
-                    task->pos.vy = ((g_UIPanelOrigins[0][g_UIPanelPlacement].y + (task->unk_0B >> 1)) << 4);
+                    task->pos.vy = ((g_UIPanelOrigins[0][g_UIPanelPlacement].y + (task->v.box.h >> 1)) << 4);
                 }
                 break;
             case 1:
-                task->pos.vy = ((D_8017F930[1 + g_UIMessageWindow.panel_index * 4] + (task->unk_0B >> 1)) << 4);
+                task->pos.vy = ((D_8017F930[1 + g_UIMessageWindow.panel_index * 4] + (task->v.box.h >> 1)) << 4);
                 break;
             default:
-                g_UIPanelCurrent->pos.vy = ((D_8017F944[g_UIPanelPlacement][1] + (g_UIPanelCurrent->unk_0B >> 1)) << 4);
+                g_UIPanelCurrent->pos.vy = ((D_8017F944[g_UIPanelPlacement][1] + (g_UIPanelCurrent->v.box.h >> 1)) << 4);
                 break;
         }
         count++;
@@ -362,11 +362,11 @@ MATCH void UI_MessageOpenPresetPanel(void) {
     panel->u.grow.height_delta = 0x66;
     panel->u.grow.w            = 0;
     panel->u.grow.h            = 0;
-    panel->unk_0A              = 0x47;
+    panel->v.box.w             = 0x47;
     panel->pos.vy              = ((y + 16) << 4);
 
-    panel         = g_UIPanelCurrent;
-    panel->unk_0B = 0x20;
+    panel          = g_UIPanelCurrent;
+    panel->v.box.h = 0x20;
 
     panel = g_UIPanelCurrent;
     panel->state++;

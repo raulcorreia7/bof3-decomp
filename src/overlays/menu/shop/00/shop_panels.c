@@ -6,14 +6,12 @@ MATCH void Menu_IdleStep(void) {
 
 /* File-local declarations: the shared fill-style byte, the panel state handler table and the icon draw helpers owned by this target or the executable. */
 
-#define ICON_CURSOR ((s16)g_UIPanelCurrent->u.message.id)
-
 MATCH void Menu_MessagePanel(void) {
     g_ShopMessageStepRoutines[g_UIPanelCurrent->state]();
     Menu_DrawHeaderBar((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
-    if (ICON_CURSOR != 0) {
-        WinDrawCueText((g_UIPanelCurrent->pos.vx + 7), (g_UIPanelCurrent->pos.vy + 3), (u16)ICON_CURSOR);
-        if (ICON_CURSOR == 0x36 || (u16)(ICON_CURSOR - 0x49) < 2 || ICON_CURSOR == 0x52) {
+    if ((s16)g_UIPanelCurrent->u.message.id != 0) {
+        WinDrawCueText((g_UIPanelCurrent->pos.vx + 7), (g_UIPanelCurrent->pos.vy + 3), (u16)(s16)g_UIPanelCurrent->u.message.id);
+        if ((s16)g_UIPanelCurrent->u.message.id == 0x36 || (u16)((s16)g_UIPanelCurrent->u.message.id - 0x49) < 2 || (s16)g_UIPanelCurrent->u.message.id == 0x52) {
             WinDrawCueText((g_UIPanelCurrent->pos.vx + 7), (g_UIPanelCurrent->pos.vy + 3), 0xF);
         }
     }
@@ -32,7 +30,7 @@ MATCH void UI_PanelSlideInTaskTop_801E2988(void) {
 /* func_801E29C8 */
 MATCH void Menu_CommandsPanel(void) {
     g_ShopCommandsStepRoutines[g_UIPanelCurrent->state]();
-    Menu_DrawCommandRow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->unk_0A, g_UIPanelCurrent->unk_0B, 0);
+    Menu_DrawCommandRow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.commands.row, g_UIPanelCurrent->v.commands.selected, 0);
 }
 
 /* func_801E2A30 */
@@ -90,7 +88,8 @@ MATCH void Menu_CursorFramePanel(void) {
 MATCH void Menu_EquipStatPanel(void) {
     g_ShopEquipStatStepRoutines[g_UIPanelCurrent->state]();
     /* FAKE: retail reads g_CharSlot as u8[]. */
-    Menu_DrawEquipStatWindow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, ((u8*)g_CharSlot)[g_PartyFieldOrder[g_UIPanelCurrent->unk_0A]], g_UIPanelCurrent->unk_0B, g_UIPanelCurrent->unk_0C);
+    Menu_DrawEquipStatWindow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, ((u8*)g_CharSlot)[g_PartyFieldOrder[g_UIPanelCurrent->v.addr.unk_0A]], g_UIPanelCurrent->v.addr.unk_0B,
+                             g_UIPanelCurrent->v.addr.unk_0C);
 }
 
 /* func_801E2C9C */
@@ -136,7 +135,7 @@ MATCH void Shop_EquipStatStep4(void) {
 /* func_801E2DB4 */
 MATCH void Menu_EquipmentPanel(void) {
     g_ShopEquipmentStepRoutines[g_UIPanelCurrent->state]();
-    Menu_DrawEquipmentPanel(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_CharSlot[g_PartyFieldOrder[g_UIPanelCurrent->unk_0A]]);
+    Menu_DrawEquipmentPanel(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_CharSlot[g_PartyFieldOrder[g_UIPanelCurrent->v.member.order]]);
 }
 
 /* func_801E2E30 */
@@ -280,11 +279,11 @@ MATCH void func_801E3284(MenuPanelTask* task) {
     s32 price;
     u8* text;
 
-    entry = (u8*)task->item_table + task->unk_0B * 2;
+    entry = (u8*)task->item_table + task->v.addr.unk_0B * 2;
     group = entry[1];
     key   = entry[2];
 
-    price = Shop_ApplyPercent(Item_GetPrice(group, key) & HALF_MASK, task->unk_0A);
+    price = Shop_ApplyPercent(Item_GetPrice(group, key) & HALF_MASK, task->v.addr.unk_0A);
     icon  = Item_GetRecord(group, key);
 
     UI_WindowDraw((task->pos.vx + SHOP_COUNTS_SHADOW_OFFSET) & HALF_MASK, (task->pos.vy + SHOP_COUNTS_SHADOW_OFFSET) & HALF_MASK, SHOP_COUNTS_WINDOW_WIDTH, SHOP_COUNTS_WINDOW_HEIGHT, 0,
@@ -293,10 +292,10 @@ MATCH void func_801E3284(MenuPanelTask* task) {
     UI_TextDraw((task->pos.vx + SHOP_COUNTS_NAME_X), (task->pos.vy + SHOP_COUNTS_NAME_Y), 0, Game_ReadCommand(icon) & BYTE_MASK, icon);
 
     text = g_UITextFormatBuffer;
-    TEXT_Format(text, D_801D0E90, price * task->unk_0C);
+    TEXT_Format(text, D_801D0E90, price * task->v.addr.unk_0C);
     UI_TextDrawGlyphString((task->pos.vx + SHOP_COUNTS_TOTAL_X), (task->pos.vy + SHOP_COUNTS_TOTAL_Y), 0U, text);
 
-    TEXT_Format(text, D_801D0E98, task->unk_0C);
+    TEXT_Format(text, D_801D0E98, task->v.addr.unk_0C);
     UI_TextDrawGlyphString((task->pos.vx + SHOP_COUNTS_NUMBER_X), (task->pos.vy + SHOP_COUNTS_QUANTITY_Y), 0U, text);
     UI_TextDraw((task->pos.vx + SHOP_COUNTS_NAME_X), (task->pos.vy + SHOP_COUNTS_HELD_LABEL_Y), 0, TEXT_LENGTH_MAX, UI_MessageGetText(SHOP_TEXT_HELD_LABEL));
 
@@ -378,8 +377,8 @@ MATCH void func_801E37F4(MenuPanelTask* task) {
     s16   offset;
 
     discount = task->flags;
-    category = task->unk_0A;
-    item_id  = task->unk_0B;
+    category = task->v.addr.unk_0A;
+    item_id  = task->v.addr.unk_0B;
     price    = Shop_GetSellPrice(category, item_id, discount);
     record   = Item_GetRecord(category, item_id);
     UI_WindowDraw((task->pos.vx + SHOP_DESC_SHADOW_OFFSET) & HALF_MASK, (task->pos.vy + SHOP_DESC_SHADOW_OFFSET) & HALF_MASK, SHOP_DESC_PANEL_WIDTH, SHOP_DESC_PANEL_HEIGHT, 0, g_WindowStyle);
@@ -388,9 +387,9 @@ MATCH void func_801E37F4(MenuPanelTask* task) {
     buffer = (char*)g_UITextFormatBuffer;
     TEXT_Format(buffer, D_801D0E88, price);
     UI_TextDrawGlyphString(task->pos.vx + SHOP_DESC_PRICE_X, task->pos.vy + SHOP_DESC_PRICE_Y, 0, buffer);
-    TEXT_Format(buffer, D_801D0E90, price * task->unk_0C);
+    TEXT_Format(buffer, D_801D0E90, price * task->v.addr.unk_0C);
     UI_TextDrawGlyphString(task->pos.vx + SHOP_DESC_TOTAL_X, task->pos.vy + SHOP_DESC_LINE2_Y, 0, buffer);
-    TEXT_Format(buffer, D_801D0E98, task->unk_0C);
+    TEXT_Format(buffer, D_801D0E98, task->v.addr.unk_0C);
     UI_TextDrawGlyphString(task->pos.vx + SHOP_DESC_QUANTITY_X, task->pos.vy + SHOP_DESC_LINE2_Y, 0, buffer);
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 896, 256) & HALF_MASK);
     for (i = 0; i < SHOP_DESC_BORDER_COLUMNS; i++) {
@@ -473,7 +472,7 @@ MATCH void UI_PanelSlideRight_801E3E0C(void) {
 /* func_801E3E4C */
 MATCH void Menu_CharacterPanel(void) {
     g_ShopCharacterStepRoutines[g_UIPanelCurrent->state]();
-    Menu_DrawCharacterWindow((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->unk_0A, 0, 0);
+    Menu_DrawCharacterWindow((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.member.order, 0, 0);
 }
 
 /* func_801E3EB4 */
@@ -491,12 +490,7 @@ MATCH void Shop_PanelMode14(void) {
     func_801E3F5C(g_UIPanelCurrent);
 }
 
-#define PANEL_X    FIELD(u16, panel, 0x4u)
-#define PANEL_Y    FIELD(u16, panel, 0x6u)
-#define PANEL_SEL  FIELD(u8, panel, 0xAu)
-#define PANEL_PREV FIELD(u8, panel, 0xBu)
-
-MATCH void func_801E3F5C(void* panel) {
+MATCH void func_801E3F5C(MenuPanelTask* panel) {
     u32 color;
     u8  i;
     u8* count;
@@ -504,32 +498,32 @@ MATCH void func_801E3F5C(void* panel) {
 
     count = &D_801E5F0C;
 
-    UI_WindowDraw((PANEL_X + 3), (PANEL_Y + 3), 101, *count * 16 + 25, 0, g_WindowStyle);
-    UI_TextDraw((PANEL_X + 39), (PANEL_Y + 7), 0, TEXT_LENGTH_MAX, (u8*)D_801E5EFC[0]);
-    UI_SpriteDrawRun(PANEL_X, PANEL_Y, D_801E5E7C, UI_SPRITE_ALT_PAGE);
+    UI_WindowDraw(((u16)panel->pos.vx + 3), ((u16)panel->pos.vy + 3), 101, *count * 16 + 25, 0, g_WindowStyle);
+    UI_TextDraw(((u16)panel->pos.vx + 39), ((u16)panel->pos.vy + 7), 0, TEXT_LENGTH_MAX, (u8*)D_801E5EFC[0]);
+    UI_SpriteDrawRun((u16)panel->pos.vx, (u16)panel->pos.vy, D_801E5E7C, UI_SPRITE_ALT_PAGE);
     i = 0;
     if (*count != 0) {
         do {
             color = D_801E5EFC[D_801E5F0D[i]];
-            if (i == PANEL_PREV) {
+            if (i == panel->v.pick.prev) {
                 row = i * 0x10 + 0x1A;
-                UI_TextDraw((PANEL_X + 7), (PANEL_Y + row), UI_TEXT_DIM, TEXT_LENGTH_MAX, (u8*)color);
-                UI_TextDraw((PANEL_X + 7), (PANEL_Y + row - 2), UI_TEXT_HIGHLIGHT, TEXT_LENGTH_MAX, (u8*)color);
-            } else if (i == PANEL_SEL) {
+                UI_TextDraw(((u16)panel->pos.vx + 7), ((u16)panel->pos.vy + row), UI_TEXT_DIM, TEXT_LENGTH_MAX, (u8*)color);
+                UI_TextDraw(((u16)panel->pos.vx + 7), ((u16)panel->pos.vy + row - 2), UI_TEXT_HIGHLIGHT, TEXT_LENGTH_MAX, (u8*)color);
+            } else if (i == panel->v.pick.row) {
                 row = i * 0x10 + 0x1A;
-                UI_TextDraw((PANEL_X + 7), (PANEL_Y + row), UI_TEXT_DIM, TEXT_LENGTH_MAX, (u8*)color);
-                UI_TextDraw((PANEL_X + 7), (PANEL_Y + row - 2), 0, TEXT_LENGTH_MAX, (u8*)color);
+                UI_TextDraw(((u16)panel->pos.vx + 7), ((u16)panel->pos.vy + row), UI_TEXT_DIM, TEXT_LENGTH_MAX, (u8*)color);
+                UI_TextDraw(((u16)panel->pos.vx + 7), ((u16)panel->pos.vy + row - 2), 0, TEXT_LENGTH_MAX, (u8*)color);
             } else {
                 row = i * 0x10 + 0x1A;
-                UI_TextDraw((PANEL_X + 7), (PANEL_Y + row), 0, TEXT_LENGTH_MAX, (u8*)color);
+                UI_TextDraw(((u16)panel->pos.vx + 7), ((u16)panel->pos.vy + row), 0, TEXT_LENGTH_MAX, (u8*)color);
             }
-            UI_SpriteDrawRun(PANEL_X, (PANEL_Y + (i * 2 + 3) * 8), D_801E5EA0, UI_SPRITE_ALT_PAGE);
-            UI_SpriteDrawRun(PANEL_X, (PANEL_Y + (i * 2 + 4) * 8), D_801E5EA0, UI_SPRITE_ALT_PAGE);
+            UI_SpriteDrawRun((u16)panel->pos.vx, ((u16)panel->pos.vy + (i * 2 + 3) * 8), D_801E5EA0, UI_SPRITE_ALT_PAGE);
+            UI_SpriteDrawRun((u16)panel->pos.vx, ((u16)panel->pos.vy + (i * 2 + 4) * 8), D_801E5EA0, UI_SPRITE_ALT_PAGE);
             i++;
         } while (i < D_801E5F0C);
     }
     row = i * 0x10 + 0x18;
-    UI_SpriteDrawRun(PANEL_X, (PANEL_Y + row), D_801E5EAC, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun((u16)panel->pos.vx, ((u16)panel->pos.vy + row), D_801E5EAC, UI_SPRITE_ALT_PAGE);
 }
 
 /* func_801E4224 */
@@ -643,11 +637,11 @@ MATCH void func_801E45C0(MenuPanelTask* task) {
     packed  = 0;
     for (i = 0; i < 0x11; i++) {
         if (((D_8014554F[i >> 3] >> (i & 7)) & 1) != 0) {
-            if (task->unk_0B == packed) {
+            if (task->v.rows.cursor == packed) {
                 first       = packed;
                 task->flags = i;
             }
-            if (task->unk_0C == packed) {
+            if (task->v.rows.mark == packed) {
                 current = packed;
             }
             entries[packed++] = i + 1;
@@ -662,7 +656,7 @@ MATCH void func_801E45C0(MenuPanelTask* task) {
 
     UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 3) & HALF_MASK, 0x71, 0x9A, 0, CHARACTER_BLOCK->window_style);
 
-    start = UI_ScrollList(&task->unk_0A, &row_offset, &count, &task->unk_08);
+    start = UI_ScrollList(&task->v.rows.first, &row_offset, &count, &task->v.rows.scroll);
     row_y = (s8)row_offset + ((u16)task->pos.vy + 0x1A);
     for (i = start; i < start + (count + rows); i++) {
         if (entries[i] != 0) {
@@ -714,7 +708,7 @@ MATCH void func_801E45C0(MenuPanelTask* task) {
     }
     UI_SpriteDraw(((u16)task->pos.vx + 8), (u16)task->pos.vy, 0x32, UI_SPRITE_ALT_PAGE);
     UI_SpriteDraw(((u16)task->pos.vx + 0x68), (u16)task->pos.vy, 0x33, UI_SPRITE_ALT_PAGE);
-    UI_ListDrawScrollbar(entries, task->unk_0A, ((u16)task->pos.vx + 0x68), ((u16)task->pos.vy + 0x18), 9, 0x11, 0x74);
+    UI_ListDrawScrollbar(entries, task->v.rows.first, ((u16)task->pos.vx + 0x68), ((u16)task->pos.vy + 0x18), 9, 0x11, 0x74);
 }
 
 MATCH s32 func_801E4C2C(s32 item_class) {
