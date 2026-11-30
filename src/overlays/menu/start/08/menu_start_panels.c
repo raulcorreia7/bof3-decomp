@@ -808,11 +808,11 @@ NON_MATCHING void Menu_DrawGenePanel(MenuPanelTask* task) {
     style             = &g_WindowStyle;
     UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_TOP_HEIGHT, 0, *FAKE_VOLATILE_PTR(u8, style));
     UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 146) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_BOTTOM_HEIGHT, 0, *FAKE_VOLATILE_PTR(u8, style));
-    title   = (u8*)&D_801ED608;
+    title   = g_MenuGeneTitle;
     title_x = (Game_ReadCommand(title) & BYTE_MASK) * 4 - 78;
     UI_TextDraw(((u16)task->pos.vx - title_x), ((u16)task->pos.vy + 7), 0, MENU_LABEL_LENGTH, title);
-    UI_SpriteDrawRun((u16)task->pos.vx, (u16)task->pos.vy, (u8*)&D_801ED5F0, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDrawRun((u16)task->pos.vx, (u16)task->pos.vy, (u8*)&D_801ED5FC, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun((u16)task->pos.vx, (u16)task->pos.vy, g_MenuGeneBarLeft, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun((u16)task->pos.vx, (u16)task->pos.vy, g_MenuGeneBarRight, UI_SPRITE_ALT_PAGE);
     for (i = 0; i < 0xA; i++) {
         UI_SpriteDraw(((u16)task->pos.vx + (i + 5) * 8), (u16)task->pos.vy, 1, UI_SPRITE_ALT_PAGE);
     }
