@@ -4,6 +4,7 @@
 #include "types.h"
 #include "psx/psyq.h"
 #include "slus/part.h"
+#include "menu/gameui.h"
 
 /* One status sprite cell: the size index selects a width and height row from g_SpriteSizes. */
 typedef struct SpriteCell {
