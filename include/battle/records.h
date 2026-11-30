@@ -980,7 +980,7 @@ typedef struct BattleState {
     /* 0x0B */ u8                unk_0B;
     /* 0x0C */ u8                scroll_dir;
     /* 0x0D */ u8                boss_flags;
-    /* 0x0E */ u8                unk_0E;
+    /* 0x0E */ u8                member_index;
     /* 0x0F */ u8                selection_latch;
     /* 0x10 */ u8                party_count;
     /* 0x11 */ u8                living_party_count;
@@ -990,7 +990,10 @@ typedef struct BattleState {
     /* 0x15 */ u8                unk_15[7];
     /* 0x1C */ u8                panel_widths[7];
     /* 0x23 */ u8                command_count;
-    /* 0x24 */ u8                unk_24[8];
+    /* 0x24 */ u8                blink_down;
+    /* 0x25 */ u8                unk_25[3];
+    /* 0x28 */ u8                blink;
+    /* 0x29 */ u8                unk_29[3];
     /* 0x2C */ u8                turn_order[11];
     /* 0x37 */ u8                unk_37[11];
     /* 0x42 */ u8                turn_cursor;
@@ -1016,17 +1019,20 @@ typedef struct BattleState {
     /* 0xD2 */ u16               level;       /* the victory level-up panel: the level of the cursor character */
     /* 0xD4 */ u16               level_shown; /* that level plus Battle_GetLevelUpGain(column, 0), the number the panel prints */
     /* 0xD6 */ u8                unk_D6[8];
-    /* 0xDE */ u16               unk_DE; /* boss055 reads the script index here; boss001 counts frames in it */
+    /* 0xDE */ u16               work; /* boss055 reads the script index here; boss001 counts frames in it */
     /* 0xE0 */ u16               action_id;
     /* 0xE2 */ u8                unk_E2[2];
     /* 0xE4 */ u8                genes[3];
     /* 0xE7 */ u8                gene_count;
-    /* 0xE8 */ u8                unk_E8;
+    /* 0xE8 */ u8                ap_cost;
     /* 0xE9 */ u8                dragon_form;
-    /* 0xEA */ u8                unk_EA[4];
+    /* 0xEA */ u8                last_battler;
+    /* 0xEB */ u8                last_target;
+    /* 0xEC */ u8                unk_EC;
+    /* 0xED */ u8                last_action;
     /* 0xEE */ u8                action_lock;
-    /* 0xEF */ u8                unk_EF;
-    /* 0xF0 */ u32               unk_F0;
+    /* 0xEF */ u8                saved_party_count;
+    /* 0xF0 */ u32               round;
     /* 0xF4 */ u8                unk_F4[4];
     /* 0xF8 */ u16               pending_status;
     /* 0xFA */ u8                unk_FA[6];

@@ -10,7 +10,7 @@
 
 #include "overlays/battle/battle.h"
 
-/* The ten script ids a phase starts, picked by g_Battle.unk_DE. */
+/* The ten script ids a phase starts, picked by g_Battle.work. */
 typedef union Boss055ScriptIds {
     s8 id[10];
     u8 byte[10];

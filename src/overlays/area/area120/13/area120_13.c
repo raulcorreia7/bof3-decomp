@@ -398,7 +398,7 @@ MATCH static void func_801F3B84(void) {
     }
     arg = 0x80;
     if ((MEM(u32, SELF(Actor)->vel.x) & 0xFFFF00) == 0x10300) {
-        arg = (g_Battle.unk_24[4] * 6 + 0x3F) & 0xF8;
+        arg = (g_Battle.blink * 6 + 0x3F) & 0xF8;
     }
     Area_GaistDrawPulse(arg, 0x40, 1, 0);
 }

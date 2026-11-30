@@ -589,13 +589,13 @@ MATCH void Battle_CastInfluence(void) {
     u8            a;
     u8            b;
 
-    flags              = &g_Battle.flags;
-    value              = *flags;
-    a                  = g_Battle.active_battler;
-    b                  = g_Battle.target_selector;
-    *flags             = value | 0x4000;
-    g_Battle.unk_EA[0] = a;
-    g_Battle.unk_EA[1] = b;
+    flags                 = &g_Battle.flags;
+    value                 = *flags;
+    a                     = g_Battle.active_battler;
+    b                     = g_Battle.target_selector;
+    *flags                = value | 0x4000;
+    g_Battle.last_battler = a;
+    g_Battle.last_target  = b;
     Battle_MarkDamageApplied();
 }
 

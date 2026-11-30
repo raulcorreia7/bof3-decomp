@@ -81,16 +81,16 @@ MATCH void func_801DD800(void) {
     /* FAKE: v0 holds the step result so a0/a1 stay live at the latch compare. */
     FAKE_REG(u8, next, "v0");
 
-    ptr   = &g_Battle.unk_24[4];
+    ptr   = &g_Battle.blink;
     value = *ptr;
     if (value > 0x1Eu) {
-        g_Battle.unk_24[0] = 1;
+        g_Battle.blink_down = 1;
     }
     keep = value;
     if (value == 0) {
-        g_Battle.unk_24[0] = 0;
+        g_Battle.blink_down = 0;
     }
-    if (g_Battle.unk_24[0] == 1) {
+    if (g_Battle.blink_down == 1) {
         next = keep - 2;
     } else {
         next = value + 2;
