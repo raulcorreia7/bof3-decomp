@@ -218,25 +218,25 @@ INCLUDE_ASM(Menu_DrawButtonConfigRow);
 
 /* func_801E30FC */
 MATCH void Menu_DrawButtonCaption(u16 caption_x, u16 caption_y, s32 flags) {
-    char data[8][3] = {"\x80", "\x81", "\x82", "\x83", "L", "R", "1", "2"};
+    char captions[8][3] = {"\x80", "\x81", "\x82", "\x83", "L", "R", "1", "2"};
     /* FAKE: retail keeps the row y in s0. */
     FAKE_REG(u16, y, "s0");
 
     y = caption_y;
     if (flags & 0x20) {
-        UI_TextDraw(caption_x + 6, y + 1, UI_TEXT_HIGHLIGHT, 3, data[0]);
+        UI_TextDraw(caption_x + 6, y + 1, UI_TEXT_HIGHLIGHT, 3, captions[0]);
     } else if (flags & 0x40) {
-        UI_TextDraw(caption_x + 6, y + 1, 1, 3, data[1]);
+        UI_TextDraw(caption_x + 6, y + 1, 1, 3, captions[1]);
     } else if (flags & 0x10) {
-        UI_TextDraw(caption_x + 6, y + 1, 6, 3, data[2]);
+        UI_TextDraw(caption_x + 6, y + 1, 6, 3, captions[2]);
     } else if (flags & 0x80) {
-        UI_TextDraw(caption_x + 6, y + 1, 5, 3, data[3]);
+        UI_TextDraw(caption_x + 6, y + 1, 5, 3, captions[3]);
     } else if (flags & 0x4) {
-        UI_TextDraw(caption_x + 4, y + 1, 0, 3, data[4]);
-        UI_TextDrawString(caption_x + 12, y + 5, 0, 1, data[6]);
+        UI_TextDraw(caption_x + 4, y + 1, 0, 3, captions[4]);
+        UI_TextDrawString(caption_x + 12, y + 5, 0, 1, captions[6]);
     } else if (flags & 0x8) {
-        UI_TextDraw(caption_x + 4, y + 1, 0, 3, data[5]);
-        UI_TextDrawString(caption_x + 12, y + 5, 0, 1, data[6]);
+        UI_TextDraw(caption_x + 4, y + 1, 0, 3, captions[5]);
+        UI_TextDrawString(caption_x + 12, y + 5, 0, 1, captions[6]);
     } else if (flags & 0x100) {
         GFX_AddDrawMode(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
         y = (y + 3) & HALF_MASK;
