@@ -1,5 +1,5 @@
 /* Clear the party state's party order, battle order and party count, set the menu flags' low three bits, then run the effect callback. */
-MATCH void Scene_ClearParty(void) {
+MATCH static void Scene_ClearParty(void) {
     u8 flags;
 
     EMI_PartyLoadArchives(CHAR_ID_WHELP, CHAR_ID_BLANK, CHAR_ID_BLANK, 0);

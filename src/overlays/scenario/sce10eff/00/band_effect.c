@@ -1,12 +1,17 @@
 #include "sce10eff_00.h"
 
+static void Scene_EffectBegin(void);
+static void Scene_EffectEnd(void);
+static void Scene_UpdateEffectState(void);
+static void Scene_DrawBands(s16 band_height, s16 radius, s16 jitter_mask);
+
 /* The overlay's three entry points. @source: read:Scene_UpdateEffect@0x801D0C10 */
 static StepHandlers3 D_801D0C04 = {
     {Scene_EffectBegin, Scene_EffectEnd, Scene_UpdateEffectState},
 };
 
 /* func_801D0C10 */
-MATCH void Scene_UpdateEffect(void) { /* func_801D0C10 */
+MATCH static void Scene_UpdateEffect(void) { /* func_801D0C10 */
     StepHandlers3 handlers;
 
     handlers = D_801D0C04;
@@ -14,7 +19,7 @@ MATCH void Scene_UpdateEffect(void) { /* func_801D0C10 */
 }
 
 /* func_801D0C70 */
-MATCH void Scene_EffectBegin(void) { /* func_801D0C70 */
+MATCH static void Scene_EffectBegin(void) { /* func_801D0C70 */
     u8 i;
     u8 slot;
 
@@ -57,19 +62,19 @@ MATCH void Scene_EffectBegin(void) { /* func_801D0C70 */
 }
 
 /* func_801D0E64 */
-MATCH void Scene_EffectEnd(void) { /* func_801D0E64 */
+MATCH static void Scene_EffectEnd(void) { /* func_801D0E64 */
     if (SELF(SceneBandEffect)->ticker == 9) {
         Actor_Clear();
     }
 }
 
 /* func_801D0E9C */
-MATCH void Scene_UpdateEffectState(void) { /* func_801D0E9C */
+MATCH static void Scene_UpdateEffectState(void) { /* func_801D0E9C */
     g_SceneBandEffectStates[SELF(SceneBandEffect)->state]();
 }
 
 /* func_801D0EE0 */
-MATCH void Scene_EffectSetMatrix(void) { /* func_801D0EE0 */
+MATCH static void Scene_EffectSetMatrix(void) { /* func_801D0EE0 */
     SceneBandEffect* scratch;
     SVECTOR          vertex;
     SVECTOR          rotation;
@@ -259,7 +264,7 @@ MATCH void Scene_BandPart1OrbitFade(void) {
     }
 }
 
-MATCH void Scene_DrawBands(s16 band_height, s16 radius, s16 jitter_mask) {
+MATCH static void Scene_DrawBands(s16 band_height, s16 radius, s16 jitter_mask) {
     long     depth;
     long     flag;
     POLY_G4* primitive;

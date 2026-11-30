@@ -1,5 +1,8 @@
 #include "sce10eff_00.h"
 
+static void Scene_BandPart2Orbit(void);
+static void Scene_BandPart2OrbitFade(void);
+
 /* The state table Scene_UpdateEffectState dispatches through; the word after its last entry holds the work pointer Scene_EffectBegin publishes. */
 Callback g_SceneBandEffectStates[15] = {
     Scene_BandPart0Run,  Scene_BandPart1Run,   Scene_BandPart2Run,       Scene_BandPart0Place, Scene_BandPart0Grow, Scene_BandPart0Wait,  Scene_BandPart0Fade,      Scene_BandPart1Place,
@@ -9,7 +12,7 @@ Callback g_SceneBandEffectStates[15] = {
 SceneBandEffect* g_SceneBandParent = 0;
 
 /* func_801D1F50 */
-MATCH void Scene_BandPart2Orbit(void) {
+MATCH static void Scene_BandPart2Orbit(void) {
     SceneBandEffect* work;
     s32              counter;
     s32              angle;
@@ -20,7 +23,7 @@ MATCH void Scene_BandPart2Orbit(void) {
 }
 
 /* func_801D2064 */
-MATCH void Scene_BandPart2OrbitFade(void) {
+MATCH static void Scene_BandPart2OrbitFade(void) {
     SceneBandEffect* work;
     SceneBandEffect* scratch;
     s32              counter;

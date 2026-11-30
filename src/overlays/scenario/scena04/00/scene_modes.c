@@ -4,7 +4,14 @@
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
-MATCH void func_801F6D44(void) {
+static void           func_801F747C(void);
+static void           func_801F7084(SceneBox* box);
+static void           func_801F732C(u8 v0, u8 v1, u8 v2, u8 v3, s32 shade0, s32 shade1);
+static void           func_801F7FCC(void);
+static SceneParticle* func_801F7FF8(void);
+static void           func_801F7EC0();
+
+MATCH static void func_801F6D44(void) {
     SceneBox* box;
     Actor*    work;
 
@@ -25,7 +32,7 @@ MATCH void func_801F6D44(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-MATCH void func_801F6DD4(void) {
+MATCH static void func_801F6DD4(void) {
     Actor*    work;
     SceneBox* box;
     s32       fraction;
@@ -62,7 +69,7 @@ MATCH void func_801F6EA4(void) {
 }
 
 /* Steps the scene's entrance focus one cell and fades out the shade as the timer runs down. */
-MATCH void func_801F6F2C(void) {
+MATCH static void func_801F6F2C(void) {
     Actor* work;
     Actor* actor;
     u8     mode;
@@ -83,7 +90,7 @@ MATCH void func_801F6F2C(void) {
     }
 }
 
-MATCH void func_801F6FF8(void) {
+MATCH static void func_801F6FF8(void) {
     Actor* work;
 
     func_801F7084((SceneBox*)&SELF(Actor)->vel.x);
@@ -95,12 +102,12 @@ MATCH void func_801F6FF8(void) {
 }
 
 /* func_801F7064 */
-MATCH void Scene_ClearActor(void) {
+MATCH static void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
 /* Fill the eight vertex records of the box: each cross-section's corner point and its two half extents. */
-MATCH void func_801F7084(SceneBox* box) {
+MATCH static void func_801F7084(SceneBox* box) {
     ScenePathPoint* vertex;
     s32*            scratch;
     u16             tpage;
@@ -133,7 +140,7 @@ MATCH void func_801F7084(SceneBox* box) {
 }
 
 /* Draws a Gouraud quad through four path points, two corners per shade, flickering with the frame parity. */
-MATCH void func_801F732C(u8 v0, u8 v1, u8 v2, u8 v3, s32 shade0, s32 shade1) {
+MATCH static void func_801F732C(u8 v0, u8 v1, u8 v2, u8 v3, s32 shade0, s32 shade1) {
     POLY_G4* primitive;
     u8       color0;
     u8       color1;
@@ -152,7 +159,7 @@ MATCH void func_801F732C(u8 v0, u8 v1, u8 v2, u8 v3, s32 shade0, s32 shade1) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G4));
 }
 
-MATCH void func_801F747C(void) {
+MATCH static void func_801F747C(void) {
     s32* key;
 
     key        = D_801FA2C0;
@@ -225,11 +232,11 @@ MATCH void func_801F75BC(u8 weight, u8 shade) {
 }
 
 /* func_801F77A8 */
-MATCH void Scene_RunActorMode(void) {
+MATCH static void Scene_RunActorMode(void) {
     SYS_DISPATCH_TASK(g_SceneActorModeHandlers, 1, g_Self);
 }
 
-MATCH void func_801F77EC(void) {
+MATCH static void func_801F77EC(void) {
     ScenePath* work;
     u8         i;
 
@@ -253,7 +260,7 @@ MATCH void func_801F77EC(void) {
 }
 
 /* Every 16 ticks, spawn a particle from the path origin toward each path point; then follow the focus and leave on the last tick. */
-MATCH void func_801F78F4(void) {
+MATCH static void func_801F78F4(void) {
     /* FAKE: retail reserves 16 bytes of unused stack. */
     FAKE_STACK_PADS(u8, 16);
     ScenePath*     work;
@@ -286,16 +293,16 @@ MATCH void func_801F78F4(void) {
 }
 
 /* func_801F7A64 */
-MATCH void Scene_ClearActor_801F7A64(void) {
+MATCH static void Scene_ClearActor_801F7A64(void) {
     Actor_Clear();
 }
 
 /* func_801F7A84 */
-MATCH void Scene_RunActorMode_801F7A84(void) {
+MATCH static void Scene_RunActorMode_801F7A84(void) {
     SYS_DISPATCH_TASK(D_801FA1E4, 1, g_Self);
 }
 
-MATCH void func_801F7AC8(void) {
+MATCH static void func_801F7AC8(void) {
     Actor* work;
 
     func_801F7FCC();
@@ -303,7 +310,7 @@ MATCH void func_801F7AC8(void) {
     work->header.mode += 1;
 }
 
-MATCH void func_801F7B00(void) {
+MATCH static void func_801F7B00(void) {
     /* FAKE: unused frame, 16 bytes; `particle` and `shade` also stay uninitialized when the frame count skips the spawn, as in retail. */
     FAKE_STACK_PADS(u8, 16);
     SceneParticle* particle;
@@ -332,7 +339,7 @@ MATCH void func_801F7B00(void) {
     }
 }
 
-MATCH void func_801F7BC0(void) {
+MATCH static void func_801F7BC0(void) {
     SceneParticle* particle;
     u8             i;
     s32            angle;
@@ -359,7 +366,7 @@ MATCH void func_801F7BC0(void) {
     SELF(Actor)->vel.x = 0x40;
 }
 
-MATCH void func_801F7CA8(void) {
+MATCH static void func_801F7CA8(void) {
     func_801F7EC0();
     SELF(Actor)->vel.x = SELF(Actor)->vel.x - 1;
     if (SELF(Actor)->vel.x == 0) {
@@ -405,7 +412,7 @@ MATCH void func_801F7CF0(SceneParticle* particle) {
     }
 }
 
-MATCH void func_801F7EC0() {
+MATCH static void func_801F7EC0() {
     u8             camera[32];
     SceneParticle* particle;
     u8             i;
@@ -432,7 +439,7 @@ MATCH void func_801F7EC0() {
     }
 }
 
-MATCH void func_801F7FCC(void) {
+MATCH static void func_801F7FCC(void) {
     s32   index;
     void* cell;
 
@@ -445,7 +452,7 @@ MATCH void func_801F7FCC(void) {
     } while ((index & BYTE_MASK) < 0x80U);
 }
 
-MATCH SceneParticle* func_801F7FF8(void) {
+MATCH static SceneParticle* func_801F7FF8(void) {
     u8* p;
     u8  i;
 
@@ -460,7 +467,7 @@ MATCH SceneParticle* func_801F7FF8(void) {
 }
 
 /* Area_CellAddPrim with the caller's tag stored in the slot and an unmasked size. */
-MATCH void func_801F8034(s32 x, s32 y, s32 depth, s32 size, u32 tag) {
+MATCH static void func_801F8034(s32 x, s32 y, s32 depth, s32 size, u32 tag) {
     u8*  cursor;
     u8*  next;
     u8*  packet;
@@ -507,17 +514,17 @@ MATCH void func_801F8034(s32 x, s32 y, s32 depth, s32 size, u32 tag) {
 }
 
 /* func_801F8124 */
-MATCH void Scene_RunFrame(void) {
+MATCH static void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
 }
 
-MATCH void func_801F8160(void) {
+MATCH static void func_801F8160(void) {
     D_80146872 = 1;
     D_80144EA8 = 0;
 }
 
 /* Momo Tower First Floor: run the scene hand-over for area 0x28, then the area 0x2A, 0x30, 0x36 and 0x41 tail. */
-MATCH void func_801F817C(void) {
+MATCH static void func_801F817C(void) {
     u8  index;
     u8* slot;
     u8* pad_flag;
@@ -617,17 +624,17 @@ MATCH void func_801F817C(void) {
 }
 
 /* func_801F863C */
-MATCH void Scene_ModeRun(void) {
+MATCH static void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
 /* func_801F8678 */
-MATCH void Scene_ModeIdle(void) {
+MATCH static void Scene_ModeIdle(void) {
 }
 
 /* Runs one step of the scena04 scenario script, picked by g_ScenarioState.step. */
 /* func_801F8680 */
-MATCH void Scene_Mode1Run(void) {
+MATCH static void Scene_Mode1Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {

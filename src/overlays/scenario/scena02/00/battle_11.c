@@ -5,7 +5,7 @@
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801F9BD0 */
-MATCH void Scene_Battle11Run(void) {
+MATCH static void Scene_Battle11Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             Scene_SetupParty(g_PartyFieldOrder[0] == 0 ? 8 : 9);

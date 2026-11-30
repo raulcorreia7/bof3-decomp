@@ -2,7 +2,7 @@
 #include "scena13_00.h"
 
 /* Step script: camera-actor cuts, area changes and scene flags 0x11 to 0x16. */
-MATCH void func_801F9F18(void) {
+MATCH static void func_801F9F18(void) {
     switch (g_ScenarioState.step) {
         case 0:
             func_8019FA28(0x8F, 0x3A8000, 0x1F8000, 0x82);

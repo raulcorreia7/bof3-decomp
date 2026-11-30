@@ -112,11 +112,8 @@ ASSERT_SIZE(SceneRequest, 4);
 
 s16  func_801F326C(s32 message);
 s16  func_801F37AC(s32 message);
-void func_801F7484(void);
 void func_801F74EC(void);
 void func_801F7A18(void);
-void Scene_ClearParty(void);
-void Scene_ClearScanBars(void);
 void Area_ClearWorkColumn(void);
 
 /* Scene dispatch table indexed by the mode byte at D_80146872. */
@@ -126,13 +123,9 @@ void          func_801D16DC(void);
 void          func_801F7180();
 void          func_801F78CC();
 FallingSpark* func_801F8394(void);
-s32           func_801F8398();
-s32           func_801F83A0();
 void          func_801F845C();
 void          func_801F8530();
 void          func_801F9BD4();
-void          func_801F9BDC();
-void          GFX_PaletteCopyCapped(u32);
 void          func_801FC810();
 s32           func_801FC8F4();
 

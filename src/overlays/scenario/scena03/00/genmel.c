@@ -3,7 +3,7 @@
 #include "area/map.h"
 
 /* func_801FA34C */
-MATCH void Scene_GenmelPart1Run(void) {
+MATCH static void Scene_GenmelPart1Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {
@@ -193,7 +193,7 @@ MATCH void Scene_GenmelPart1Run(void) {
 }
 
 /* func_801FABA8 */
-MATCH void Scene_GenmelPart2Run(void) {
+MATCH static void Scene_GenmelPart2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {

@@ -4,7 +4,7 @@
 #include "engine/game/00/game_00.h"
 
 /* func_801FB914 */
-MATCH void Scene_Battle30Part1Run(void) {
+MATCH static void Scene_Battle30Part1Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {
@@ -136,7 +136,7 @@ MATCH void Scene_Battle30Part1Run(void) {
     }
 }
 
-MATCH void func_801FC094(void) {
+MATCH static void func_801FC094(void) {
     u8 i;
     u8 slot_index;
 
@@ -158,7 +158,7 @@ MATCH void func_801FC094(void) {
 }
 
 /* func_801FC1C4 */
-MATCH void Scene_Battle30Part2Run(void) {
+MATCH static void Scene_Battle30Part2Run(void) {
     u8* step;
 
     step = &g_ScenarioState.step;

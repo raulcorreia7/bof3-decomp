@@ -4,7 +4,7 @@
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
-MATCH void func_801F6EB4(void) {
+MATCH static void func_801F6EB4(void) {
     u8*    work;
     u8*    data;
     Actor* cell;
@@ -53,7 +53,7 @@ MATCH void func_801F6EB4(void) {
     SELF(Actor)->header.mode = 1;
 }
 
-MATCH void func_801F7260(void) {
+MATCH static void func_801F7260(void) {
     if (SELF(Actor)->timer != 0) {
         g_Game.members->header.flags |= 0x40;
         SELF(Actor)->timer -= 1;
@@ -88,13 +88,13 @@ MATCH void func_801F73BC(void) {
 }
 
 /* func_801F7508 */
-MATCH void Scene_RunActorMode(void) {
+MATCH static void Scene_RunActorMode(void) {
     SYS_DISPATCH_TASK(g_SceneActorModeHandlers, 1, g_Self);
 }
 
 #include "overlays/Actor_StartFadePair.h"
 
-MATCH void func_801F754C(void) {
+MATCH static void func_801F754C(void) {
     ACTOR_START_FADE_PAIR(D_801FCF5C);
 }
 

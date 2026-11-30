@@ -2,6 +2,46 @@
 #include "scena00_00.h"
 #include "area/map.h"
 
+static void func_801F6E04(void);
+static void func_801F6E48(void);
+static void func_801F7264(void);
+static void func_801F72A0(void);
+static void func_801F7350(void);
+static void func_801F73A8(void);
+static void func_801F7484(void);
+static void Scene_ClearActor(void);
+static void func_801F7670(void);
+static void func_801F7A5C(void);
+static void func_801F7B0C(void);
+static void func_801F7B80(void);
+static void func_801F7C34(void);
+static void func_801F7DC8(void);
+static void func_801F7EE0(void);
+static void func_801F8014(void);
+static void func_801F8140(void);
+static void func_801F82B4(void);
+static void func_801F878C(void);
+static void func_801F882C(void);
+static void func_801F8930(void);
+static void func_801F89F0(void);
+static void func_801F8AB8(void);
+static void Scene_RunFrame(void);
+static void Scene_ModeStart(void);
+static void Scene_ModeEnterArea(void);
+static void Scene_ModeRun(void);
+static void Scene_ModeIdle(void);
+static void Scene_ModeIdle_801F9BDC(void);
+static void func_801F9BE4(void);
+static void func_801F9FB8(void);
+static void func_801FA27C(void);
+static void func_801F78EC(volatile SceneLinePoint to, volatile SceneLinePoint from, RGBU8 color);
+static void Scene_DrawTriangle(s32 size, s32 angle_x, s32 angle_y, s32 angle_z);
+static void func_801F8360(void);
+static void func_801F8BCC(void);
+static void func_801F8D90(void);
+static void func_801F9644(void);
+static void func_801F9868(void);
+
 static Scene00Tables D_801FC980_Tables = {
     {
         func_801F6E04, func_801F6E48,    func_801F7264, func_801F72A0, func_801F7350, func_801F7350, func_801F73A8, func_801F7484, (Callback)func_801F74EC,
@@ -60,11 +100,11 @@ static Scene00Tables D_801FC980_Tables = {
 };
 
 /* func_801F6DC0 */
-MATCH void Scene_RunActorMode(void) {
+MATCH static void Scene_RunActorMode(void) {
     g_SceneActorModeHandlers[SELF(Actor)->header.mode]();
 }
 
-MATCH void func_801F6E04(void) {
+MATCH static void func_801F6E04(void) {
     SceneEffect* work;
     u32          value;
     u32          index;
@@ -77,7 +117,7 @@ MATCH void func_801F6E04(void) {
     work->unk_54 = value;
 }
 
-MATCH void func_801F6E48(void) {
+MATCH static void func_801F6E48(void) {
     u8*          work;
     SceneEffect* work_cell;
     Actor*       adopted;
@@ -150,14 +190,14 @@ MATCH void func_801F6E48(void) {
 }
 
 /* func_801F70F0 */
-MATCH void Scene_RunActorStep(void) {
+MATCH static void Scene_RunActorStep(void) {
     SceneEffect* work;
 
     work = SELF(SceneEffect);
     g_SceneActorStepHandlers[work->step]();
 }
 
-MATCH void func_801F7134(s32 chapter_id) {
+MATCH static void func_801F7134(s32 chapter_id) {
     SPRT* prim;
     s32   tpage;
 
@@ -177,7 +217,7 @@ MATCH void func_801F7134(s32 chapter_id) {
     GFX_AddPrim(SELF(Actor)->draw_layer, sizeof(SPRT));
 }
 
-MATCH void func_801F7264(void) {
+MATCH static void func_801F7264(void) {
     u8* first;
     u8* second;
     u8* third;
@@ -194,7 +234,7 @@ MATCH void func_801F7264(void) {
     third[1] = 1;
 }
 
-MATCH void func_801F72A0(void) {
+MATCH static void func_801F72A0(void) {
     SceneEffect* work;
 
     func_801F7134(1);
@@ -211,7 +251,7 @@ MATCH void func_801F72A0(void) {
     }
 }
 
-MATCH void func_801F7350(void) {
+MATCH static void func_801F7350(void) {
     u8* work;
     u8  timer;
 
@@ -226,7 +266,7 @@ MATCH void func_801F7350(void) {
     work[9] = timer ? timer - 1 : 0xFF;
 }
 
-MATCH void func_801F73A8(void) {
+MATCH static void func_801F73A8(void) {
     SceneEffect* work;
 
     func_801F7134(1);
@@ -246,14 +286,14 @@ MATCH void func_801F73A8(void) {
 }
 
 /* func_801F7440 */
-MATCH void Scene_RunActorStep_801F7440(void) {
+MATCH static void Scene_RunActorStep_801F7440(void) {
     SceneEffect* work;
 
     work = SELF(SceneEffect);
     D_801FC99C[work->step]();
 }
 
-MATCH void func_801F7484(void) {
+MATCH static void func_801F7484(void) {
     s16 distance;
 
     SELF(SceneEffect)->pos.x            = TO_COORD(11);
@@ -307,7 +347,7 @@ MATCH void func_801F74EC(void) {
 }
 
 /* Draws the scenario line forward from the active point to the actor point in 0x8000 steps, then back from the far corner to the actor point. */
-MATCH void func_801F7670(void) {
+MATCH static void func_801F7670(void) {
     FAKE_STACK_PADS(u8, 8);
     SceneEffect*   work;
     Actor*         actor;
@@ -368,12 +408,12 @@ MATCH void func_801F7670(void) {
 }
 
 /* func_801F78CC */
-MATCH void Scene_ClearActor(void) {
+MATCH static void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
 /* Draws the scenario line between two transformed points with the given color and appends one LINE_F2 primitive. */
-MATCH void func_801F78EC(volatile SceneLinePoint to, volatile SceneLinePoint from, RGBU8 color) {
+MATCH static void func_801F78EC(volatile SceneLinePoint to, volatile SceneLinePoint from, RGBU8 color) {
     LINE_F2* prim;
     SVECTOR  vec;
     long     p;
@@ -401,14 +441,14 @@ MATCH void func_801F78EC(volatile SceneLinePoint to, volatile SceneLinePoint fro
 }
 
 /* func_801F7A18 */
-MATCH void Scene_RunActorStep_801F7A18(void) {
+MATCH static void Scene_RunActorStep_801F7A18(void) {
     SceneEffect* work;
 
     work = SELF(SceneEffect);
     D_801FC9AC[work->step]();
 }
 
-MATCH void func_801F7A5C(void) {
+MATCH static void func_801F7A5C(void) {
     SceneEffect* work_pos;
     SceneEffect* work_tail;
     SceneEffect* work_state;
@@ -440,7 +480,7 @@ MATCH void func_801F7A5C(void) {
     SELF(SceneEffect)->step = 1;
 }
 
-MATCH void func_801F7B0C(void) {
+MATCH static void func_801F7B0C(void) {
     s32          step;
     SceneEffect* work;
 
@@ -454,7 +494,7 @@ MATCH void func_801F7B0C(void) {
     }
 }
 
-MATCH void func_801F7B80(void) {
+MATCH static void func_801F7B80(void) {
     s32          channel;
     SceneEffect* work;
 
@@ -472,7 +512,7 @@ MATCH void func_801F7B80(void) {
     }
 }
 
-MATCH void func_801F7C34(void) {
+MATCH static void func_801F7C34(void) {
     SceneEffect* work;
 
     Scene_DrawTriangle(SELF(SceneEffect)->channel_18, 0x200, 0, 0);
@@ -501,7 +541,7 @@ MATCH void func_801F7CF0(void) {
     }
 }
 
-MATCH void func_801F7DC8(void) {
+MATCH static void func_801F7DC8(void) {
     SceneEffect* work;
 
     Scene_DrawTriangle(SELF(SceneEffect)->channel_18, 0x200, 0, 0);
@@ -520,7 +560,7 @@ MATCH void func_801F7DC8(void) {
     }
 }
 
-MATCH void func_801F7EE0(void) {
+MATCH static void func_801F7EE0(void) {
     SceneEffect* work;
 
     Scene_DrawTriangle(SELF(SceneEffect)->channel_18, 0x200, 0, 0);
@@ -540,7 +580,7 @@ MATCH void func_801F7EE0(void) {
     }
 }
 
-MATCH void func_801F8014(void) {
+MATCH static void func_801F8014(void) {
     SceneEffect* work;
 
     Scene_DrawTriangle(SELF(SceneEffect)->channel_18, 0x200, 0, 0);
@@ -558,7 +598,7 @@ MATCH void func_801F8014(void) {
     }
 }
 
-MATCH void func_801F8140(void) {
+MATCH static void func_801F8140(void) {
     s32          channel;
     SceneEffect* work;
 
@@ -586,7 +626,7 @@ MATCH void func_801F8140(void) {
     }
 }
 
-MATCH void func_801F82B4(void) {
+MATCH static void func_801F82B4(void) {
     if (SELF(Actor)->timer != 0) {
         func_801F8360();
 
@@ -606,7 +646,7 @@ MATCH void func_801F82B4(void) {
     }
 }
 
-MATCH void func_801F8360(void) {
+MATCH static void func_801F8360(void) {
     MATRIX       matrix;
     SVECTOR      v[6];
     long         depth;
@@ -675,7 +715,7 @@ ASSERT_SIZE(SceneRotation, 0x10);
 ASSERT_OFFSET(SceneRotation, angle, 0x00);
 
 /* func_801F85A8 */
-MATCH void Scene_DrawTriangle(s32 size, s32 angle_x, s32 angle_y, s32 angle_z) {
+MATCH static void Scene_DrawTriangle(s32 size, s32 angle_x, s32 angle_y, s32 angle_z) {
     MATRIX        matrix;
     SVECTOR       v[3];
     SceneRotation saved;
@@ -717,11 +757,11 @@ MATCH void Scene_DrawTriangle(s32 size, s32 angle_x, s32 angle_y, s32 angle_z) {
 }
 
 /* func_801F8748 */
-MATCH void Scene_RunActorMode_801F8748(void) {
+MATCH static void Scene_RunActorMode_801F8748(void) {
     D_801FC9D4[SELF(Actor)->header.mode]();
 }
 
-MATCH void func_801F878C(void) {
+MATCH static void func_801F878C(void) {
     SceneEffect* work;
     SceneEffect* tail;
     SceneEffect* late;
@@ -740,7 +780,7 @@ MATCH void func_801F878C(void) {
     late->step = late->channel_07;
 }
 
-MATCH void func_801F882C(void) {
+MATCH static void func_801F882C(void) {
     SceneEffect* work;
     SceneEffect* tail;
     s8           shade;
@@ -768,7 +808,7 @@ MATCH void func_801F882C(void) {
     }
 }
 
-MATCH void func_801F8930(void) {
+MATCH static void func_801F8930(void) {
     SceneEffect* work;
     SceneEffect* tail;
     s8           shade;
@@ -793,7 +833,7 @@ MATCH void func_801F8930(void) {
     }
 }
 
-MATCH void func_801F89F0(void) {
+MATCH static void func_801F89F0(void) {
     s32          deltas[3];
     SceneEffect* update_work;
     SceneEffect* setup_work;
@@ -813,7 +853,7 @@ MATCH void func_801F89F0(void) {
     update_work->step             = (update_work->step + 1);
 }
 
-MATCH void func_801F8AB8(void) {
+MATCH static void func_801F8AB8(void) {
     DVECTOR*     screen;
     SceneEffect* work;
     SceneEffect* tail;
@@ -850,7 +890,7 @@ MATCH void func_801F8AB8(void) {
     }
 }
 
-MATCH void func_801F8BCC(void) {
+MATCH static void func_801F8BCC(void) {
     POLY_FT4* prim;
     u8        half;
 
@@ -873,7 +913,7 @@ MATCH void func_801F8D70(void) {
     func_801F8D90();
 }
 
-MATCH void func_801F8D90(void) {
+MATCH static void func_801F8D90(void) {
     u8*          work;
     SceneEffect* work_cell;
     Actor*       first;
@@ -955,7 +995,7 @@ MATCH void Scene_RunFrame(void) {
 }
 
 /* func_801F9178 */
-MATCH void Scene_ModeStart(void) {
+MATCH static void Scene_ModeStart(void) {
     volatile u16* state;
     u8(*table)[4];
     u8 i;
@@ -992,7 +1032,7 @@ MATCH void Scene_ModeStart(void) {
 }
 
 /* func_801F92DC */
-MATCH void Scene_ModeEnterArea(void) {
+MATCH static void Scene_ModeEnterArea(void) {
     s32  actor_slot;
     s8   next_state;
     u16  selection;
@@ -1078,7 +1118,7 @@ MATCH void Scene_ModeEnterArea(void) {
     D_80146872 = 2;
 }
 
-MATCH void func_801F9644(void) {
+MATCH static void func_801F9644(void) {
     s16* timer;
     s32  slot;
     u8   id;
@@ -1116,7 +1156,7 @@ MATCH void func_801F9644(void) {
     }
 }
 
-MATCH void func_801F9868(void) {
+MATCH static void func_801F9868(void) {
     s32 slot;
     u8  i;
     u8  free_slot;
@@ -1204,16 +1244,16 @@ MATCH void Scene_ModeRun(void) {
 }
 
 /* func_801F9BD4 */
-MATCH void Scene_ModeIdle(void) {
+MATCH static void Scene_ModeIdle(void) {
 }
 
 /* func_801F9BDC */
-MATCH void Scene_ModeIdle_801F9BDC(void) {
+MATCH static void Scene_ModeIdle_801F9BDC(void) {
 }
 
 /* PsyQ master volume: the left and right channel levels (SPU_VOL_MAIN_L/R). */
 
-MATCH void func_801F9BE4(void) {
+MATCH static void func_801F9BE4(void) {
     u16* counter;
 
     switch (g_ScenarioState.step) {
@@ -1309,7 +1349,7 @@ MATCH void func_801F9BE4(void) {
     }
 }
 
-MATCH void func_801F9FB8(void) {
+MATCH static void func_801F9FB8(void) {
     u8* state;
     u8  id;
 
@@ -1362,7 +1402,7 @@ MATCH void func_801F9FB8(void) {
     }
 }
 
-MATCH void func_801FA27C(void) {
+MATCH static void func_801FA27C(void) {
     u8 id;
 
     switch (g_ScenarioState.step) {

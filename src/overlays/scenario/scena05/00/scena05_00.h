@@ -35,8 +35,6 @@ extern Callback g_SceneStateHandlers[];
 extern u8 D_801FD668;
 extern s8 (*D_801FD674[])(void);
 
-void func_801F7660(s32 x, s32 y, s32 z, u16 angle);
-
 /* Start the scene script at state 13 with its variables and first step cleared. */
 #define SCENE_ENTER_STATE_13()     \
     Game_SetScriptActive();        \

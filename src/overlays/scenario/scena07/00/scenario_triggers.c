@@ -6,7 +6,7 @@
 
 /* Advances the scene through its messages and actor effects. */
 /* func_801FC2D0 */
-MATCH void Scene_Mode6Run(void) {
+MATCH static void Scene_Mode6Run(void) {
     SpawnedActor* func_801FD610(u8 mode);
     u8            slot;
 
@@ -369,13 +369,13 @@ MATCH void Scene_Mode6Run(void) {
     }
 }
 
-MATCH void func_801FCFB4(void) {
+MATCH static void func_801FCFB4(void) {
     u8 cam                   = D_801FDE88[g_FrameCount & 0x3];
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraOffsetY      = g_AreaCameraOffsetY + ((cam << 24) >> 22);
 }
 
-MATCH void func_801FD000(void) {
+MATCH static void func_801FD000(void) {
     u8 i;
     u8 idx;
 
@@ -394,7 +394,7 @@ MATCH void func_801FD000(void) {
     }
 }
 
-MATCH void func_801FD0DC(void) {
+MATCH static void func_801FD0DC(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -474,7 +474,7 @@ MATCH void func_801FD0DC(void) {
 }
 
 /* func_801FD35C */
-MATCH void Scene_Mode8Run(void) {
+MATCH static void Scene_Mode8Run(void) {
     u8* timer;
 
     timer = &g_ScenarioState.step;
@@ -487,27 +487,29 @@ MATCH void Scene_Mode8Run(void) {
 
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
-MATCH void func_801FD3FC(Actor* actor) {
+static bool Scene_PartyHasGarr(void);
+
+MATCH static void func_801FD3FC(Actor* actor) {
     SYS_SetFlag(g_SceneFlags, 10);
     Game_SetScriptActive();
     SCENE_START_ACTOR(actor, 3, 0x5);
 }
 
-MATCH void func_801FD45C(Actor* actor) {
+MATCH static void func_801FD45C(Actor* actor) {
     SYS_SetFlag(g_SceneFlags, 11);
     Item_VitalAdd(VITAL_ITEM_GUILD_LETTER);
     Game_SetScriptActive();
     SCENE_START_ACTOR(actor, 4, 6);
 }
 
-MATCH void func_801FD4C4(Actor* actor) {
+MATCH static void func_801FD4C4(Actor* actor) {
     SYS_SetFlag(g_SceneFlags, 12);
     Game_SetScriptActive();
     SCENE_START_ACTOR(actor, 9, 0x1D);
 }
 
 /* func_801FD524 */
-MATCH void Scene_Mode7BeginAtStepByFlag34(void) {
+MATCH static void Scene_Mode7BeginAtStepByFlag34(void) {
     Game_SetScriptActive();
     g_ScriptVars[0] = 0;
     g_ScriptVars[1] = 0;
@@ -522,7 +524,7 @@ MATCH void Scene_Mode7BeginAtStepByFlag34(void) {
 }
 
 /* func_801FD5A0 */
-MATCH void Scene_Mode7BeginAtStepByFlag35(void) {
+MATCH static void Scene_Mode7BeginAtStepByFlag35(void) {
     Game_SetScriptActive();
     g_ScriptVars[0] = 0;
     g_ScriptVars[1] = 0;
@@ -536,7 +538,7 @@ MATCH void Scene_Mode7BeginAtStepByFlag35(void) {
     g_ScenarioState.state_04 = 7;
 }
 
-MATCH SpawnedActor* func_801FD610(u8 mode) {
+MATCH static SpawnedActor* func_801FD610(u8 mode) {
     SpawnedActor* slot;
     s32           index;
 
@@ -551,7 +553,7 @@ MATCH SpawnedActor* func_801FD610(u8 mode) {
 }
 
 /* func_801FD67C */
-MATCH s8 Scene_Scenario7TestStepTrigger(s32 x, s32 y) {
+MATCH static s8 Scene_Scenario7TestStepTrigger(s32 x, s32 y) {
     if ((g_GameAreaId == AREA_ID_URKAN_TAPA) && (SYS_TestFlag(g_SceneFlags, 4) != 0) && (SYS_TestFlag(g_SceneFlags, 7) == 0) && (x == 0x348000) && ((u32)(FIX_INT(y) - 0x13) < 4U)) {
         Game_SetScriptActive();
         g_ScenarioState.state_04 = 5;
@@ -604,7 +606,7 @@ MATCH s8 Scene_Scenario7TestStepTrigger(s32 x, s32 y) {
 }
 
 /* func_801FD960 */
-MATCH s32 Scene_Battle30Part1Begin(s32 x, s32 y) {
+MATCH static s32 Scene_Battle30Part1Begin(s32 x, s32 y) {
     s32 value;
 
     if (g_GameAreaId == AREA_ID_MOUNT_ZUBLO_GISSHAN) {
@@ -623,7 +625,7 @@ MATCH s32 Scene_Battle30Part1Begin(s32 x, s32 y) {
 }
 
 /* func_801FDA34 */
-MATCH bool Scene_PartyHasGarr(void) {
+MATCH static bool Scene_PartyHasGarr(void) {
     u8 i;
 
     for (i = 0; i < g_Game.party_size; i++) {
@@ -637,7 +639,7 @@ MATCH bool Scene_PartyHasGarr(void) {
 #include "overlays/scenario/shared/Scene_DispatchByPosition.h"
 
 /* func_801FDAFC */
-MATCH void Scene_Mode6BeginAtStep10(void) {
+MATCH static void Scene_Mode6BeginAtStep10(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 6;
     g_ScenarioState.step     = 0xA;
@@ -645,17 +647,17 @@ MATCH void Scene_Mode6BeginAtStep10(void) {
 
 #include "overlays/scenario/shared/Scene_SetPartyRyuYoungNinaYoungMomo.h"
 
-MATCH void Scene_SetPartyRyuYoungNinaYoungGarr(void) {
+MATCH static void Scene_SetPartyRyuYoungNinaYoungGarr(void) {
     SCENE_SET_PARTY_NO_RESTAGE(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_GARR);
 }
 
 /* func_801FDBCC */
-MATCH void Party_RemoveThirdMember(void) {
+MATCH static void Party_RemoveThirdMember(void) {
     Party_MemberRemove(g_Game.members[2].chr.character_id);
 }
 
 /* func_801FDBF4 */
-MATCH void Party_RemoveCompanions(void) {
+MATCH static void Party_RemoveCompanions(void) {
     Party_MemberRemove(CHAR_ID_GARR);
     g_Characters[g_CharSlot[CHAR_ID_NINA_YOUNG]].party_flags &= ~PARTY_FLAG_JOINED;
     g_Characters[g_CharSlot[CHAR_ID_MOMO]].party_flags &= ~PARTY_FLAG_JOINED;
