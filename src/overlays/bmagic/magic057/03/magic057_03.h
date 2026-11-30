@@ -7,7 +7,7 @@
 
 extern BattleEffect* volatile D_801EC2E0;
 
-/* The effects the task spawns: header.mode picks the routine g_BMagicBoneDanceEffectModeRoutines runs. */
+/* The effects the task spawns: header.mode picks the routine g_BMagicBoneDanceEffectModeHandlers runs. */
 typedef enum BMagicBoneDanceEffectMode {
     BMAGIC_BONE_DANCE_EFFECT_BONE,
     BMAGIC_BONE_DANCE_EFFECT_SHAKE,
@@ -20,20 +20,20 @@ typedef enum BMagicBoneDanceEffectMode {
 #define BMAGIC_BONE_DANCE_SHAKE_COUNT  3
 
 /* D_801EEC10 */
-extern StepHandlers4 g_BMagicBoneDanceTaskStepRoutines;
+extern StepHandlers4 g_BMagicBoneDanceTaskStepHandlers;
 /* D_801EEC20 */
-extern StepHandlers3 g_BMagicBoneDanceEffectModeRoutines;
+extern StepHandlers3 g_BMagicBoneDanceEffectModeHandlers;
 /* D_801EEC2C */
-extern StepHandlers3 g_BMagicBoneDanceBoneStepRoutines;
+extern StepHandlers3 g_BMagicBoneDanceBoneStepHandlers;
 /* D_801EEC38 */
-extern StepHandlers3 g_BMagicBoneDanceShakeStepRoutines;
+extern StepHandlers3 g_BMagicBoneDanceShakeStepHandlers;
 /* D_801EEC44 */
-extern StepHandlers3 g_BMagicBoneDanceGroundStepRoutines;
+extern StepHandlers3 g_BMagicBoneDanceGroundStepHandlers;
 
 /* D_801EFADC */
 extern u8          g_BMagicBoneDanceShakeFrames[];
 extern MagicModule g_BMagicModule;
 
-/* The shake phase routines BMagic_BoneDanceShakeRun runs on byte 0x03. */
+/* The shake phase handlers BMagic_BoneDanceShakeRun runs on byte 0x03. */
 
 #endif

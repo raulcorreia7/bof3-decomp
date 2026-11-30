@@ -1,6 +1,8 @@
 /* The escape command: the chance, the scroll out and back, success and failure. */
 #include "battle_15.h"
 
+static u8 Battle_CalcEscapeChance(s32 diff);
+
 /* func_8009B274 */
 MATCH void Battle_RunEscapeCommand(void) {
     g_BattleEscapeCommandStepHandlers[g_Battle.ui_step]();
@@ -203,7 +205,7 @@ MATCH void func_8009B964(void) {
 }
 
 /* func_8009B9A0 */
-MATCH void Battle_SucceedEscape(void) {
+MATCH static void Battle_SucceedEscape(void) {
     s32          count;
     u8           index;
     volatile u8* cell;
@@ -225,7 +227,7 @@ MATCH void Battle_SucceedEscape(void) {
 }
 
 /* func_8009BA7C */
-MATCH void Battle_EndEscape(void) {
+MATCH static void Battle_EndEscape(void) {
     if (g_Battle.outcome.event_flags == 0) {
         g_Battle.phase.mode     = BATTLE_MODE_RESULT;
         g_AreaCameraSpeed       = 0;
@@ -241,7 +243,7 @@ MATCH void Battle_EndEscape(void) {
  * slot has bit 0x2000 set, capped at 0x40.
  */
 /* func_8009BACC */
-MATCH u8 Battle_CalcEscapeChance(s32 diff) {
+MATCH static u8 Battle_CalcEscapeChance(s32 diff) {
     u8 result;
     u8 slot;
 

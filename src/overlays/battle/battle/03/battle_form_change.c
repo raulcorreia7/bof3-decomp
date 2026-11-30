@@ -1,6 +1,10 @@
 /* The form change and form restore of a battler. */
 #include "battle_03.h"
 
+static u8   Battle_IsDragonFormQueued(void);
+static void Battle_EndFormRestore(void);
+static void Battle_StartFormRestore(void);
+
 /* func_801E7818 */
 MATCH void Battle_UpdateFormChange(void) {
     BattleFormChangeStepHandlers table = g_BattleFormChangeStepHandlers;
@@ -79,7 +83,7 @@ MATCH void Battle_StartCharacterLoad(void) {
 }
 
 /* func_801E7B34 */
-MATCH u8 Battle_IsDragonFormQueued(void) {
+MATCH static u8 Battle_IsDragonFormQueued(void) {
     u8 index;
 
     for (index = 0u; index < BATTLE_PARTY_CHARACTERS_COUNT; index++) {
@@ -213,7 +217,7 @@ MATCH void Battle_UpdateFormRestore(void) {
 
 /* Rebuilds the acting party battler from its template in place and shows it again. */
 /* func_801E8684 */
-MATCH void Battle_StartFormRestore(void) {
+MATCH static void Battle_StartFormRestore(void) {
     PartyMember* saved;
     u8*          cells;
     u8           i;
@@ -268,7 +272,7 @@ MATCH void Battle_StartFormRestore(void) {
  * filling only moves for a non-volatile store.
  */
 /* func_801E8D04 */
-MATCH void Battle_EndFormRestore(void) {
+MATCH static void Battle_EndFormRestore(void) {
     u32 value;
 
     BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;

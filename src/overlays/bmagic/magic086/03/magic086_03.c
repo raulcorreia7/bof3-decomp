@@ -300,8 +300,8 @@ MATCH static void func_801F0100(void) {
     count                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = count;
     if (!(count & BYTE_MASK)) {
-        SELF(PartyMember)->unk_14 = 0x20;
-        SELF(PartyMember)->unk_20 = -1;
+        SELF(PartyMember)->work[2] = 0x20;
+        SELF(PartyMember)->work[5] = -1;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -309,10 +309,10 @@ MATCH static void func_801F0100(void) {
 MATCH static void func_801F0154(void) {
     s32 dz;
 
-    dz                                  = SELF(PartyMember)->unk_14 + SELF(PartyMember)->unk_20;
-    SELF(PartyMember)->unk_14           = dz;
+    dz                                  = SELF(PartyMember)->work[2] + SELF(PartyMember)->work[5];
+    SELF(PartyMember)->work[2]          = dz;
     COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(SELF(PartyMember)->pos.z) + dz;
-    if (SELF(PartyMember)->unk_14 < -0x10) {
+    if (SELF(PartyMember)->work[2] < -0x10) {
         Effect_Reset();
     }
 }

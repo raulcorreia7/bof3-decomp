@@ -70,7 +70,7 @@ MATCH static void BMagic_InfluenceInit(void) {
 MATCH static void BMagic_InfluenceRightRingUpdate(void) {
     s32 tpage;
 
-    SYS_DISPATCH_BYTE(g_BMagicInfluenceRightRingStepRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicInfluenceRightRingStepHandlers, SELF(PartyMember)->header.step);
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
     if (SELF(PartyMember)->header.flags & 0x1) {
@@ -97,7 +97,7 @@ MATCH static void BMagic_InfluenceRightRingStart(void) {
     if (--SELF(PartyMember)->unk_09 == 0) {
         dst                      = SELF(PartyMember);
         src                      = g_BattleEffectBattler;
-        dst->unk_0C              = 0xB;
+        dst->work[0]             = 0xB;
         dst->screen_x.value      = src->screen_x.value + 0x37;
         dst->screen_y.value      = src->screen_y.value - 0x10;
         dst->unk_09              = 0;
@@ -111,10 +111,10 @@ MATCH static void BMagic_InfluenceRightRingStart(void) {
 MATCH static void BMagic_InfluenceRightRingApproach(void) {
     s32 step_next;
 
-    step_next                 = SELF(PartyMember)->unk_0C - 1;
-    SELF(PartyMember)->unk_0C = step_next;
+    step_next                  = SELF(PartyMember)->work[0] - 1;
+    SELF(PartyMember)->work[0] = step_next;
     SELF(PartyMember)->screen_x.value -= step_next;
-    if (SELF(PartyMember)->unk_0C == 0) {
+    if (SELF(PartyMember)->work[0] == 0) {
         if (SELF(PartyMember)->param.tick == 0) {
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 3));
             SELF(PartyMember)->header.step += 1;
@@ -183,7 +183,7 @@ MATCH static void BMagic_InfluenceRightRingEnd(void) {
 /* Runs the left ring step that header.step selects and draws its ring and fans. */
 /* func_801EF30C */
 MATCH static void BMagic_InfluenceLeftRingUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicInfluenceLeftRingStepRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicInfluenceLeftRingStepHandlers, SELF(PartyMember)->header.step);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
     if (SELF(PartyMember)->header.flags & 0x1 && SELF(PartyMember)->header.step != 0) {
         BMagic_InfluenceDrawRing();
@@ -201,7 +201,7 @@ MATCH static void BMagic_InfluenceLeftRingStart(void) {
     if (--SELF(PartyMember)->unk_09 == 0) {
         dst                      = SELF(PartyMember);
         src                      = g_BattleEffectBattler;
-        dst->unk_0C              = 0xB;
+        dst->work[0]             = 0xB;
         dst->screen_x.value      = src->screen_x.value - 0x37;
         dst->screen_y.value      = src->screen_y.value - 0x10;
         dst->unk_09              = 0;
@@ -215,19 +215,19 @@ MATCH static void BMagic_InfluenceLeftRingStart(void) {
 MATCH static void BMagic_InfluenceLeftRingApproach(void) {
     s32 count;
 
-    count                     = SELF(PartyMember)->unk_0C - 1;
-    SELF(PartyMember)->unk_0C = count;
+    count                      = SELF(PartyMember)->work[0] - 1;
+    SELF(PartyMember)->work[0] = count;
     SELF(PartyMember)->screen_x.value += count;
-    if (SELF(PartyMember)->unk_0C == 0) {
+    if (SELF(PartyMember)->work[0] == 0) {
         BATTLE_ACTIVE_WORK->param.tick -= 1;
         Effect_Reset();
     }
 }
 
-/* Runs the mark step that header.step selects from g_BMagicInfluenceMarkStepRoutines. */
+/* Runs the mark step that header.step selects from g_BMagicInfluenceMarkStepHandlers. */
 /* func_801EF520 */
 MATCH static void BMagic_InfluenceMarkUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicInfluenceMarkStepRoutines, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicInfluenceMarkStepHandlers, 2, g_Self);
 }
 
 /* Mark step 0: starts a palette fade on the mark's battler and places the mark's quad at its upper left. */

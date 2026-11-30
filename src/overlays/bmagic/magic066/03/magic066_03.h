@@ -6,7 +6,7 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* D_801F006C */
-extern Callback    g_BMagicTsunamiWaveRoutines[];
+extern Callback    g_BMagicTsunamiWaveHandlers[];
 extern Vec3S32     D_801F008C[];
 extern u8          D_801F00B0[];
 extern MagicModule g_BMagicModule;

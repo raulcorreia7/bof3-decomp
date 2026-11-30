@@ -1,6 +1,11 @@
 /* The party member actors: their modes and their actions. */
 #include "battle_03.h"
 
+static void Battle_DispatchPartyMode(void);
+static void Battle_PartyResetToMode2(void);
+static u8   Battle_IsPartyDefeated(void);
+static void Battle_PartyResetWhenEffectPlaying(void);
+
 /* func_801DECE0 */
 MATCH void Battle_UpdateParty(void) {
     PartyMember* battle_work;
@@ -43,7 +48,7 @@ MATCH void Battle_UpdatePartyActors(void) {
  * otherwise delegates to the first EXE-side readiness helper.
  */
 /* func_801DEDE4 */
-MATCH u8 Battle_StepActorAnim(void) {
+MATCH static u8 Battle_StepActorAnim(void) {
     volatile PartyMember* battle_work   = g_Game.current;
     volatile u8*          battle_global = (u8*)(PARTY_STATE_PTR);
 
@@ -62,7 +67,7 @@ MATCH u8 Battle_StepActorAnim(void) {
  * otherwise delegates to the second EXE-side readiness helper.
  */
 /* func_801DEE4C */
-MATCH u8 Battle_IsPartyMemberBlocked(void) {
+MATCH static u8 Battle_IsPartyMemberBlocked(void) {
     volatile PartyMember* battle_work = g_Game.current;
     volatile u8*          global_base = ((volatile u8*)&D_80140000);
 
@@ -78,7 +83,7 @@ MATCH u8 Battle_IsPartyMemberBlocked(void) {
 }
 
 /* func_801DEEB4 */
-MATCH void Battle_DispatchPartyMode(void) {
+MATCH static void Battle_DispatchPartyMode(void) {
     volatile PartyMember* work = SELF(PartyMember);
 
     if (ACTOR_IN_USE(*work)) {
@@ -99,12 +104,12 @@ MATCH void Battle_PartyModeInit(void) {
     work                                = SELF(PartyMember);
     work->unk_29                        = 4;
     out                                 = SELF(PartyMember);
-    work->unk_0C                        = 0;
-    work->unk_10                        = 0;
-    work->unk_14                        = 0;
-    work->unk_18                        = 0;
-    work->unk_1C                        = 0;
-    work->unk_20                        = 0;
+    work->work[0]                       = 0;
+    work->work[1]                       = 0;
+    work->work[2]                       = 0;
+    work->work[3]                       = 0;
+    work->work[4]                       = 0;
+    work->work[5]                       = 0;
     out->facing                         = g_Battle.scroll_dir;
     SELF(PartyMember)->unk_48           = 0;
     tail                                = SELF(PartyMember);
@@ -123,7 +128,7 @@ MATCH void Battle_PartyDoNothing(void) {
 /* stages the battle script record selected by the active battler's status flags and action state
  * into the battle script table, or arms the record already staged.
  */
-MATCH void func_801DEFE4(void) {
+MATCH static void func_801DEFE4(void) {
     PartyMember* work;
     PartyMember* battler;
     u16          flags;
@@ -208,7 +213,7 @@ MATCH void func_801DEFE4(void) {
 }
 
 /* func_801DF34C */
-MATCH void Battle_PartyRequestFacingAnim(void) {
+MATCH static void Battle_PartyRequestFacingAnim(void) {
     volatile PartyMember* work = g_Game.current;
 
     if (HAS_STATUS(*work, 0x0800u)) {
@@ -668,8 +673,8 @@ MATCH void Battle_PartyRecoilStart(void) {
     }
     work                                = SELF(PartyMember);
     *(u16*)(((u32)enemy_work + 0x11Cu)) = 0;
-    work->unk_0C                        = 0;
-    work->unk_10                        = -0x2000;
+    work->work[0]                       = 0;
+    work->work[1]                       = -0x2000;
     Effect_RotatePosition(work);
     SELF(PartyMember)->timer = 4;
     Battle_IsPartyMemberBlocked();
@@ -720,9 +725,9 @@ MATCH void Battle_PartyRecoilApply(void) {
          * test load. */
         countdown         = FAKE_VOLATILE(u8, work->timer);
         position_x        = work->pos.x.fixed;
-        delta_x           = work->unk_0C;
+        delta_x           = work->work[0];
         position_y        = work->pos.y.fixed;
-        delta_y           = work->unk_10;
+        delta_y           = work->work[1];
         countdown         = countdown - 1;
         position_x        = position_x - delta_x;
         position_y        = position_y - delta_y;
@@ -879,7 +884,7 @@ MATCH void Battle_RebuildPartyStats(void) {
  * predicate used by the later queued branch.
  */
 /* func_801E0E0C */
-MATCH u8 Battle_IsPartyDefeated(void) {
+MATCH static u8 Battle_IsPartyDefeated(void) {
     u8 index;
 
     for (index = 0u; index < BATTLE_PARTY_CHARACTERS_COUNT; index += 1u) {
@@ -1265,7 +1270,7 @@ MATCH void func_801E1B04(void) {
 }
 
 /* func_801E1B2C */
-MATCH void Battle_PartyResetWhenEffectPlaying(void) {
+MATCH static void Battle_PartyResetWhenEffectPlaying(void) {
     if ((g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) == 0u) {
         return;
     }
@@ -1340,7 +1345,7 @@ MATCH void Battle_PartyEnterAction(void) {
 }
 
 /* func_801E1DD4 */
-MATCH void Battle_PartyResetToMode2(void) {
+MATCH static void Battle_PartyResetToMode2(void) {
     volatile PartyMember* work;
 
     SELF(PartyMember)->header.mode = 2;

@@ -45,12 +45,12 @@ BMagic_DrawMote = { addr = 0x801F0ED0, type = "func", source = "Draws the mote a
 BMagic_AllocEffect = { addr = 0x801F1110, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 128 slots are in use in magic126 (ShadowBreath)." }
 BMagic_ShadowBreathMoteFree = { addr = 0x801F116C, type = "func", source = "Clears the current mote." }
 BMagic_ShadowBreathMoteProject = { addr = 0x801F11AC, type = "func", source = "Projects the current mote to the screen." }
-g_BMagicEffectModeRoutines = { addr = 0x801F125C, source = "Handlers of magic126 (ShadowBreath), run by header.mode (byte 0x01)." }
-g_BMagicShadowBreathGlowStepRoutines = { addr = 0x801F1268, source = "The step routines of the glow." }
-g_BMagicShadowBreathPillarStepRoutines = { addr = 0x801F1278, source = "The step routines of the pillar." }
-g_BMagicShadowBreathOrbStepRoutines = { addr = 0x801F1288, source = "The step routines of the orb." }
+g_BMagicEffectModeHandlers = { addr = 0x801F125C, source = "Handlers of magic126 (ShadowBreath), run by header.mode (byte 0x01)." }
+g_BMagicShadowBreathGlowStepHandlers = { addr = 0x801F1268, source = "The step routines of the glow." }
+g_BMagicShadowBreathPillarStepHandlers = { addr = 0x801F1278, source = "The step routines of the pillar." }
+g_BMagicShadowBreathOrbStepHandlers = { addr = 0x801F1288, source = "The step routines of the orb." }
 g_BMagicShadowBreathOrbTints = { addr = 0x801F1298, source = "The red and blue weight of each orb's disc, by orb index." }
-g_BMagicShadowBreathMoteModeRoutines = { addr = 0x801F12A8, source = "The handler of the mote mode." }
-g_BMagicShadowBreathMoteStepRoutines = { addr = 0x801F12AC, source = "The step routines of the mote." }
+g_BMagicShadowBreathMoteModeHandlers = { addr = 0x801F12A8, source = "The handler of the mote mode." }
+g_BMagicShadowBreathMoteStepHandlers = { addr = 0x801F12AC, source = "The step routines of the mote." }
 g_BMagicShadowBreathMotes = { addr = 0x801F12BC, source = "The pool of 128 motes." }
 g_BMagicShadowBreathMote = { addr = 0x801F22BC, source = "The mote being stepped." }

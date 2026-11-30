@@ -23,7 +23,7 @@ BMagic_FireWhipDrawRing = { addr = 0x801EF128, type = "func", source = "FireWhip
 BMagic_FireWhipDrawTriangle = { addr = 0x801EF280, type = "func", source = "FireWhip effect routine: draw triangle. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FireWhipSetModelMatrix = { addr = 0x801EF6A8, type = "func", source = "builds the rotation from the timer at the source battler and sets the model matrix" }
 BMagic_DispatchEffectMode = { addr = 0x801EF774, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic114." }
-BMagic_DispatchEffectStepAt3 = { addr = 0x801EF7B8, type = "func", source = "dispatches g_BMagicEffectModeRoutines+3 by header.step" }
+BMagic_DispatchEffectStepAt3 = { addr = 0x801EF7B8, type = "func", source = "dispatches g_BMagicEffectModeHandlers+3 by header.step" }
 BMagic_FireWhipTrailSpawn = { addr = 0x801EF8C0, type = "func", source = "FireWhip effect routine: trail spawn. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FireWhipDrawTrail = { addr = 0x801EFA80, type = "func", source = "FireWhip effect routine: draw trail. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FireWhipBeamTask = { addr = 0x801EFDD8, type = "func", source = "steps the beam routines and draws glow and beams" }
@@ -35,5 +35,5 @@ BMagic_FireWhipDrawBeamGlow = { addr = 0x801F093C, type = "func", source = "Fire
 BMagic_FireWhipRunScript = { addr = 0x801F0D08, type = "func", source = "runs the script step with the battle script table" }
 BMagic_FireWhipAnimStep = { addr = 0x801F0E4C, type = "func", source = "steps the script animation, resets the effect at its end" }
 BMagic_FireWhipDrawRays = { addr = 0x801F0FBC, type = "func", source = "FireWhip effect routine: draw rays. Role read from the body, with the port's routine at the same address as evidence." }
-g_BMagicEffectModeRoutines = { addr = 0x801F121C, source = "Handlers of magic114 (Fire Whip), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
+g_BMagicEffectModeHandlers = { addr = 0x801F121C, source = "Handlers of magic114 (Fire Whip), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
 D_801F1230 = { addr = 0x801F1230, source = "Step handlers of the bmagic/magic114/03 effect, run by header.step from func_801EFDD8." }

@@ -15,4 +15,4 @@ Effect_MarkDamagedOnZeroTick = { addr = 0x801EEE10, type = "func", source = "Whe
 BMagic_DispatchEffectMode = { addr = 0x801EEE70, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic048." }
 BMagic_DreamBreathMoteDraw = { addr = 0x801EF234, type = "func", source = "DreamBreath effect routine: mote draw. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DreamBreathMotePushMatrix = { addr = 0x801EF5C8, type = "func", source = "DreamBreath effect routine: mote push matrix. Role read from the body, with the port's routine at the same address as evidence." }
-g_BMagicEffectModeRoutines = { addr = 0x801EF818, source = "Handlers of magic048 (Dream Breath), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeHandlers = { addr = 0x801EF818, source = "Handlers of magic048 (Dream Breath), run by header.mode (byte 0x01)." }

@@ -21,28 +21,24 @@ typedef enum BossEvent {
 typedef u8 (*BossEventCallback)(u32 event);
 
 /* func_800AC844 */
-void        Battle_ShowActorEntry(u8 entry_id);
-/* func_800AC934 */
-void        Battle_ClearActorEntry(u8 entry_id);
-s32         func_800ACFF4(void);
+void Battle_ShowActorEntry(u8 entry_id);
+s32  func_800ACFF4(void);
 /* func_801DDED8 */
-void        Battle_EndVictory(void);
+void Battle_EndVictory(void);
 /* func_801DDF00 */
-void        Battle_EndDefeat(void);
+void Battle_EndDefeat(void);
 /* func_801DDF28 */
-void        Battle_EndToArea(void);
-void        Battle_ClearSlotPending(u32 slot);
+void Battle_EndToArea(void);
+void Battle_ClearSlotPending(u32 slot);
 /* func_801E2314 */
-void        Battle_RequestEnemyScript(u32 script_index);
-u8          func_801E30F8(void);
-u8          func_801E3160(void);
+void Battle_RequestEnemyScript(u32 script_index);
+u8   func_801E30F8(void);
+u8   func_801E3160(void);
 /* func_801E54EC */
-void        Battle_DefeatEnemy(void);
+void Battle_DefeatEnemy(void);
 /* func_801E567C */
-void        Battle_ResetEnemyTurn(void);
+void Battle_ResetEnemyTurn(void);
 /* func_801E5704 */
-void        Battle_TriggerCritical(void);
+void Battle_TriggerCritical(void);
 /* Battle_DrawBlackScreen */
-/* func_801EF318 */
-extern void Battle_DrawBlackScreen(void);
 #endif

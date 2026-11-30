@@ -29,7 +29,7 @@ BMagic_MagicBallDrawWaveOuter = { addr = 0x801EFFE8, type = "func", source = "Dr
 BMagic_MagicBallDrawBoltWide = { addr = 0x801F02C8, type = "func", source = "Draws one jagged additive line out from the effect point at angle: each segment turns by up to 0x7F and grows by a random share of spread, the shade falls with the length past 12 before step 3, and the line ends once it is shorter than 16 again." }
 BMagic_MagicBallDrawBoltNarrow = { addr = 0x801F05E8, type = "func", source = "Draws one jagged additive line out from the effect point at angle: each segment turns by up to 0x3F and grows by a random share of spread, the shade falls with the length past 8 before step 3, and the line ends once it is shorter than 12 again." }
 BMagic_MagicBallDrawTrail = { addr = 0x801F0908, type = "func", source = "Draws a disc of sixteen additive triangles of radius 24 round the effect point, its centre shaded by the counter and the trail's tint (its row of g_BMagicMagicBallTrailTints), black at the rim." }
-g_BMagicEffectModeRoutines = { addr = 0x801F0B74, source = "Handlers of magic172 (Magic Ball), run by header.mode (byte 0x01)." }
-g_BMagicMagicBallCoreStepRoutines = { addr = 0x801F0B7C, source = "The five steps of the core: place, fly, burst, fade, end." }
-g_BMagicMagicBallTrailStepRoutines = { addr = 0x801F0B90, source = "The three steps of a trail: place, fly, end." }
+g_BMagicEffectModeHandlers = { addr = 0x801F0B74, source = "Handlers of magic172 (Magic Ball), run by header.mode (byte 0x01)." }
+g_BMagicMagicBallCoreStepHandlers = { addr = 0x801F0B7C, source = "The five steps of the core: place, fly, burst, fade, end." }
+g_BMagicMagicBallTrailStepHandlers = { addr = 0x801F0B90, source = "The three steps of a trail: place, fly, end." }
 g_BMagicMagicBallTrailTints = { addr = 0x801F0B9C, source = "The red and blue weights of the centre colour of each of the eight trails, by trail index, fading from the first to the last." }

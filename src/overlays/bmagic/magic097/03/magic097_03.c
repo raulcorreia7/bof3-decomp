@@ -26,7 +26,7 @@ MATCH static void func_801EEC5C(void) {
 
 /* func_801EEFC8 */
 MATCH static void BMagic_JoltBoltRun(void) {
-    SYS_DISPATCH_BYTE((g_BMagicEffectModeRoutines + 1), SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 1), SELF(PartyMember)->header.step);
     func_800AF764();
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrixRolled();

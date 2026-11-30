@@ -7,13 +7,13 @@ MATCH static void Effect_SpreadAlongAngleAndClear(void) {
 
     angle_cell = &D_1F800004;
     phase      = SELF(PartyMember)->param.tick & 0xF;
-    SELF(PartyMember)->unk_0C += 1;
+    SELF(PartyMember)->work[0] += 1;
     *angle_cell                    = phase << 8;
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin(*angle_cell) * SELF(PartyMember)->unk_0C;
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * SELF(PartyMember)->unk_0C;
-    if (SELF(PartyMember)->unk_20 < SELF(PartyMember)->unk_14) {
-        b                         = SELF(PartyMember)->unk_14 - SELF(PartyMember)->unk_20;
-        SELF(PartyMember)->unk_14 = b;
+    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin(*angle_cell) * SELF(PartyMember)->work[0];
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * SELF(PartyMember)->work[0];
+    if (SELF(PartyMember)->work[5] < SELF(PartyMember)->work[2]) {
+        b                          = SELF(PartyMember)->work[2] - SELF(PartyMember)->work[5];
+        SELF(PartyMember)->work[2] = b;
         SELF(PartyMember)->pos.z.fixed += b;
     }
     if (g_FrameCount & 0x1) {

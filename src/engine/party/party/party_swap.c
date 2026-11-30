@@ -45,15 +45,15 @@ MATCH void Party_BattlersSwapRows(s32 slot_a, s32 slot_b, s32 skip_state) {
         g_Game.members[(u8)slot_a].pos.z.fixed                       = g_Game.members[(u8)slot_b].pos.z.fixed;
         g_Game.members[(u8)slot_b].pos.z.fixed                       = val_w;
     }
-    val_w                                            = g_Game.members[(u8)slot_a].unk_0C;
-    g_Game.members[(u8)slot_a].unk_0C                = g_Game.members[(u8)slot_b].unk_0C;
-    g_Game.members[(u8)slot_b].unk_0C                = val_w;
-    val_w                                            = g_Game.members[(u8)slot_a].unk_10;
-    g_Game.members[(u8)slot_a].unk_10                = g_Game.members[(u8)slot_b].unk_10;
-    g_Game.members[(u8)slot_b].unk_10                = val_w;
-    val_w                                            = g_Game.members[(u8)slot_a].unk_14;
-    g_Game.members[(u8)slot_a].unk_14                = g_Game.members[(u8)slot_b].unk_14;
-    g_Game.members[(u8)slot_b].unk_14                = val_w;
+    val_w                                            = g_Game.members[(u8)slot_a].work[0];
+    g_Game.members[(u8)slot_a].work[0]               = g_Game.members[(u8)slot_b].work[0];
+    g_Game.members[(u8)slot_b].work[0]               = val_w;
+    val_w                                            = g_Game.members[(u8)slot_a].work[1];
+    g_Game.members[(u8)slot_a].work[1]               = g_Game.members[(u8)slot_b].work[1];
+    g_Game.members[(u8)slot_b].work[1]               = val_w;
+    val_w                                            = g_Game.members[(u8)slot_a].work[2];
+    g_Game.members[(u8)slot_a].work[2]               = g_Game.members[(u8)slot_b].work[2];
+    g_Game.members[(u8)slot_b].work[2]               = val_w;
     val_b                                            = g_Game.members[(u8)slot_a].u.turn.command.type;
     g_Game.members[(u8)slot_a].u.turn.command.type   = g_Game.members[(u8)slot_b].u.turn.command.type;
     g_Game.members[(u8)slot_b].u.turn.command.type   = val_b;

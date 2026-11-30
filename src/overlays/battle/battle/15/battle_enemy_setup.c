@@ -8,7 +8,7 @@ MATCH void Battle_LoadScriptedEncounter(void) {
 }
 
 /* func_800ABC28 */
-MATCH void Battle_DoNothing_800ABC28(void) {
+MATCH static void Battle_DoNothing_800ABC28(void) {
 }
 
 /* func_800ABC30 */

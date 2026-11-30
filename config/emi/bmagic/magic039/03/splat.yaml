@@ -8,8 +8,8 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x10, bin, g_BMagicFocusAuraStepRoutines]
-      - [0x28, bin, g_BMagicFocusMoteStepRoutines]
+      - [0x10, bin, g_BMagicFocusAuraStepHandlers]
+      - [0x28, bin, g_BMagicFocusMoteStepHandlers]
       - [0x34, c, magic039_03]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
@@ -18,9 +18,9 @@ segments:
     vram: 0x801F0404
     align: 4
     subsegments:
-      - [0x1804, bin, g_BMagicFocusAuraDrawDiscStepRoutines]
-      - [0x180C, bin, g_BMagicFocusMoteDrawStepRoutines]
-      - [0x1814, bin, g_BMagicFocusAuraDrawRingStepRoutines]
+      - [0x1804, bin, g_BMagicFocusAuraDrawDiscStepHandlers]
+      - [0x180C, bin, g_BMagicFocusMoteDrawStepHandlers]
+      - [0x1814, bin, g_BMagicFocusAuraDrawRingStepHandlers]
       - [0x181C, bin, D_801F041C]
-      - [0x1824, bin, g_BMagicEffectModeRoutines]
+      - [0x1824, bin, g_BMagicEffectModeHandlers]
   - [0x182C]

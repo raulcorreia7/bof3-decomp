@@ -11,8 +11,8 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true }
 g_BattleEffects = { addr = 0x801EC330, alias = true }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-g_BMagicSuperComboStrikeStepRoutines = { addr = 0x801EEC04, source = "table of BMagic_SuperComboStrikeUpdate: the routine its step byte selects" }
-g_BMagicSuperComboAfterimageStepRoutines = { addr = 0x801EEC18, source = "table of BMagic_SuperComboAfterimageUpdate: the routine its step byte selects" }
+g_BMagicSuperComboStrikeStepHandlers = { addr = 0x801EEC04, source = "table of BMagic_SuperComboStrikeUpdate: the routine its step byte selects" }
+g_BMagicSuperComboAfterimageStepHandlers = { addr = 0x801EEC18, source = "table of BMagic_SuperComboAfterimageUpdate: the routine its step byte selects" }
 BMagic_SuperComboUpdate = { addr = 0x801EEC28, type = "func", source = "Runs the combo's current mode, then steps every effect slot in use." }
 BMagic_SuperComboInit = { addr = 0x801EED14, type = "func", source = "Clears the effect slots and centers the combo prompts on the screen." }
 BMagic_SuperComboShowReady = { addr = 0x801EEDAC, type = "func", source = "Shows the READY label for 30 frames." }
@@ -55,7 +55,7 @@ g_BMagicSuperComboButtonMasks = { addr = 0x801F0A98, source = "The pad mask of e
 g_BMagicSuperComboLabelLengths = { addr = 0x801F0A9C, source = "The letter count of each label, which centers it." }
 g_BMagicSuperComboLabels = { addr = 0x801F0AA0, source = "The glyph codes of the labels HIT COMBO, READY, GO and MISS, 0 at the end and 0xFF for a space." }
 g_BMagicSuperComboButtonCluts = { addr = 0x801F0AD4, source = "The clut column of each button glyph." }
-g_BMagicSuperComboModeRoutines = { addr = 0x801F0AD8, source = "The mode routines of the combo, run by header.mode." }
-g_BMagicEffectModeRoutines = { addr = 0x801F0B00, source = "Handlers of magic003 (Super Combo), run by header.mode (byte 0x01)." }
+g_BMagicSuperComboModeHandlers = { addr = 0x801F0AD8, source = "The mode routines of the combo, run by header.mode." }
+g_BMagicEffectModeHandlers = { addr = 0x801F0B00, source = "Handlers of magic003 (Super Combo), run by header.mode (byte 0x01)." }
 g_BMagicSuperComboBoxes = { addr = 0x801F0B10, source = "The box each label is drawn in." }
 D_801F0B38 = { addr = 0x801F0B38, source = "Effect slot table of the magic003 effect, scanned by BMagic_AllocEffect and cleared by a loop over its 0x78-byte records." }

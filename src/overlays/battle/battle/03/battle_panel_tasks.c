@@ -1,6 +1,13 @@
 /* The battle panels: party, enemy, member, event and message panels. */
 #include "battle_03.h"
 
+static u8   Battle_CountMessageChars(u8* message);
+static void Battle_DispatchPanelTaskStep(s32 panel_arg0, s32 panel_arg1, s32 panel_arg2, s32 panel_arg3, s32 panel_arg4, s32 panel_arg5, s32 panel_arg6, u8* selector);
+static void Battle_LightPanel(void);
+static void Battle_DimPanel(void);
+static void Battle_DrawMessagePanel(void);
+static u8   Battle_AdvanceMessage(void);
+
 /* func_801E9074 */
 MATCH void Battle_UpdatePanel(void) {
     BattlePanelModeHandlers handlers;
@@ -49,7 +56,7 @@ MATCH void Battle_UpdateMenuRowsPanel(void) {
 }
 
 /* func_801E925C */
-MATCH void Battle_PanelAdvanceState(void) {
+MATCH static void Battle_PanelAdvanceState(void) {
     g_UIPanelCurrent->state += 1;
 }
 
@@ -399,7 +406,7 @@ MATCH void Battle_MovePanel(void) {
 }
 
 /* func_801EA174 */
-MATCH void Battle_LightPanel(void) {
+MATCH static void Battle_LightPanel(void) {
     u8* volatile* root = BATTLE_PANEL_ROOT_BASE;
     u8*           task;
 
@@ -409,7 +416,7 @@ MATCH void Battle_LightPanel(void) {
 }
 
 /* func_801EA1A4 */
-MATCH void Battle_DimPanel(void) {
+MATCH static void Battle_DimPanel(void) {
     u8* volatile* root;
     u8*           task;
     u8*           task2;
@@ -644,13 +651,13 @@ MATCH void Battle_SlideOutMessagePanel(void) {
 }
 
 /* func_801EAAB8 */
-MATCH void Battle_DrawMessagePanel(void) {
+MATCH static void Battle_DrawMessagePanel(void) {
     Battle_DrawMessagePanelFrame(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy);
     UI_TextDraw((g_UIPanelCurrent->pos.vx + 4u), (g_UIPanelCurrent->pos.vy + 3u), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_BattleMessages[D_801EBF04].text);
 }
 
 /* func_801EAB38 */
-MATCH u8 Battle_AdvanceMessage(void) {
+MATCH static u8 Battle_AdvanceMessage(void) {
     u8* const base = ((u8*)&D_801F0000);
     s16       target_offset;
     s16       index_offset;
@@ -671,7 +678,7 @@ MATCH void Battle_DoNothing(void) {
 }
 
 /* func_801EAB6C */
-MATCH u8 Battle_CountMessageChars(u8* message) {
+MATCH static u8 Battle_CountMessageChars(u8* message) {
     u8  count;
     u32 value;
 

@@ -17,14 +17,14 @@ segments:
     vram: 0x801F0C40
     align: 4
     subsegments:
-      - [0x2040, bin, g_BMagicEffectModeRoutines]
-      - [0x2044, bin, g_BMagicMeteorStrikeStepRoutines]
+      - [0x2040, bin, g_BMagicEffectModeHandlers]
+      - [0x2044, bin, g_BMagicMeteorStrikeStepHandlers]
       - [0x2058, bin, g_BMagicMeteorStrikeFragmentTints]
       - [0x205C, bin, D_801F0C5C]
-      - [0x2060, bin, g_BMagicMeteorStrikeSlotModeRoutines]
+      - [0x2060, bin, g_BMagicMeteorStrikeSlotModeHandlers]
       - [0x2068, bin, g_BMagicMeteorStrikeFragmentRiseSpeeds]
-      - [0x2078, bin, g_BMagicMeteorStrikeFragmentStepRoutines]
-      - [0x2084, bin, g_BMagicMeteorStrikeRingStepRoutines]
+      - [0x2078, bin, g_BMagicMeteorStrikeFragmentStepHandlers]
+      - [0x2084, bin, g_BMagicMeteorStrikeRingStepHandlers]
       - [0x2090, bin, D_801F0C92]
       - [0x2098, bin, D_801F0C98]
       - [0x20EC, bin, D_801F0CEC]

@@ -42,8 +42,8 @@ MATCH static void func_801EEFBC(void) {
         SELF(PartyMember)->unk_5D      = D_801EF76C[entry];
         SELF(PartyMember)->unk_5E      = D_801EF76C[entry + 1];
         SELF(PartyMember)->unk_5F      = D_801EF76C[entry + 2];
-        SELF(PartyMember)->unk_14      = 0x80;
-        SELF(PartyMember)->unk_20      = -0x10;
+        SELF(PartyMember)->work[2]     = 0x80;
+        SELF(PartyMember)->work[5]     = -0x10;
         SELF(PartyMember)->unk_09      = 8;
         SELF(PartyMember)->timer       = 2;
         SELF(PartyMember)->header.step += 1;
@@ -78,8 +78,8 @@ MATCH static void func_801EF1C8(void) {
     *angle_cell = phase << 8;
     SELF(PartyMember)->pos.x.fixed += FIXED_MUL(rsin(phase << 8), 0x1000);
     SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(*angle_cell), 0x1000);
-    SELF(PartyMember)->unk_14 += SELF(PartyMember)->unk_20;
-    COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->unk_14;
+    SELF(PartyMember)->work[2] += SELF(PartyMember)->work[5];
+    COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->work[2];
     if (--SELF(PartyMember)->timer == 0) {
         g_BattleEffectBattler->param.tick -= 1;
         SELF(PartyMember)->header.flags = 0;

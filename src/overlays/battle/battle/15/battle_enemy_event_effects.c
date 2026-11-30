@@ -1,6 +1,8 @@
 /* The effects an enemy event applies: the event itself and the stat scaling. */
 #include "battle_15.h"
 
+static void Battle_ScaleEnemyStat(EnemyBattler* battler, s32 rate_type, s32 rate_percent);
+
 /* applies one battle event packet to the current enemy work row,
  * dispatches the per-type record updates, then copies the packet's eight tail
  * bytes.
@@ -83,7 +85,7 @@ MATCH void Battle_ApplyEnemyEvent(EnemyBattler* work_arg, BattleEventPacket* eve
 }
 
 /* func_8009CCBC */
-MATCH void Battle_ScaleEnemyStat(EnemyBattler* battler, s32 rate_type, s32 rate_percent) {
+MATCH static void Battle_ScaleEnemyStat(EnemyBattler* battler, s32 rate_type, s32 rate_percent) {
     EnemyBattler* enemy;
     u32           cap;
     u32           value;

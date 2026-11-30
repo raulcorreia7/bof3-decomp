@@ -8,7 +8,7 @@ MATCH void Battle_StartStatusFade(u32 status) {
     }
 }
 
-MATCH void Battle_SpawnPartyEffect(void) {
+MATCH static void Battle_SpawnPartyEffect(void) {
     PartyMember*          work_a;
     volatile PartyMember* work_b;
     u32                   index;

@@ -1,6 +1,8 @@
 /* The enemy roster: adding, finding and clearing enemies, actor entries and panels. */
 #include "battle_15.h"
 
+static PartyMember* Battle_FindActorEntry(u8 entry_id);
+
 void Battle_AddEnemy(s32 entry_index, s32 enemy_index, s32 entry_value);
 
 MATCH void Battle_LoadEncounterEnemies(void) {
@@ -27,7 +29,7 @@ MATCH void Battle_LoadEncounterEnemies(void) {
 }
 
 /* Copies an encounter entry's work record into an enemy slot, resets the slot's task state and loads the enemy. */
-MATCH void Battle_AddEnemy(s32 encounter_index, s32 enemy_slot, s32 enemy_id) {
+MATCH static void Battle_AddEnemy(s32 encounter_index, s32 enemy_slot, s32 enemy_id) {
     volatile u8*  source;
     EnemyBattler* enemy;
 
@@ -129,7 +131,7 @@ MATCH s32 Battle_FindEnemySlotById(s32 enemy_id) {
 }
 
 /* func_800AC754 */
-MATCH PartyMember* Battle_FindActorEntry(u8 entry_id) {
+MATCH static PartyMember* Battle_FindActorEntry(u8 entry_id) {
     s32 index;
     s32 offset;
 
@@ -186,7 +188,7 @@ MATCH void Battle_CopyActorEntry(s32 entry_id, PartyMember* source_record, s32 m
 }
 
 /* func_800AC934 */
-MATCH void Battle_ClearActorEntry(u8 entry_id) {
+MATCH static void Battle_ClearActorEntry(u8 entry_id) {
     u8* entry = (u8*)Battle_FindActorEntry(entry_id);
     entry[0]  = 0;
     entry[1]  = 0;
@@ -373,7 +375,7 @@ MATCH u32 Battle_IsEnemyDefeated(u32 bit_index) {
 
 /* Sets the bit at bit_index in the D_80144F60 bitmask. */
 /* func_800AD074 */
-MATCH void Battle_SetEnemyDefeated(u32 bit_index) {
+MATCH static void Battle_SetEnemyDefeated(u32 bit_index) {
     u32  word_index;
     u32* bit_words;
 

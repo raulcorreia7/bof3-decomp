@@ -1,6 +1,12 @@
 /* The rescaling of party stats and panels, the learned abilities and the formation stats. */
 #include "battle_15.h"
 
+static void Battle_RescalePanel(Character* rec, s32 slot);
+static bool func_800AA5F4(s32 slot);
+static bool func_800AA7A0(u8 slot);
+static u32  Battle_HasLearnedAbility(u32 bit_index);
+static bool func_800AA8A4(s32 battler_index);
+
 /* Rescales one battler's stats: player slots defer to the player
  * stat routine; enemy slots scale their power, defense, agility and intelligence and their
  * reprisal, critical, evasion and accuracy from the base stats by the stat modifier bytes,
@@ -60,7 +66,7 @@ MATCH void Battle_RescaleStats(u8 slot) {
  * panel bytes and applies the element and status modifiers.
  */
 /* func_800A9FC4 */
-MATCH void Battle_RescalePanel(Character* rec, s32 slot) {
+MATCH static void Battle_RescalePanel(Character* rec, s32 slot) {
     s32 party_slot;
     s32 member_offset;
     s32 member_slot;
@@ -200,7 +206,7 @@ MATCH s32 func_800AA368(void) {
     return 1;
 }
 
-MATCH bool func_800AA5F4(s32 slot) {
+MATCH static bool func_800AA5F4(s32 slot) {
     slot &= BYTE_MASK;
     if (Battle_SlotIsBlocked(slot) & BYTE_MASK) {
         return 0;
@@ -229,7 +235,7 @@ MATCH bool func_800AA5F4(s32 slot) {
  * the slot must be free, its panel flag bit 0 set, its id equal to the active
  * selection, and the sub-check must report 0.
  */
-MATCH bool func_800AA7A0(u8 slot) {
+MATCH static bool func_800AA7A0(u8 slot) {
     s32 random_range;
     u8  sub;
 
@@ -252,7 +258,7 @@ MATCH bool func_800AA7A0(u8 slot) {
 
 /* Whether the party has already learned the ability `bit_index` (its bit in g_LearnedAbilities). */
 /* func_800AA874 */
-MATCH u32 Battle_HasLearnedAbility(u32 bit_index) {
+MATCH static u32 Battle_HasLearnedAbility(u32 bit_index) {
     u32 word;
     u32 bit;
     u32 off;
@@ -264,7 +270,7 @@ MATCH u32 Battle_HasLearnedAbility(u32 bit_index) {
     return ((word & bit) != 0);
 }
 
-MATCH bool func_800AA8A4(s32 battler_index) {
+MATCH static bool func_800AA8A4(s32 battler_index) {
     s32 index;
     u8* row;
 

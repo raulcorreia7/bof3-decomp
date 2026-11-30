@@ -20,10 +20,10 @@ void BMagic_DispatchEffectModeAt6(void);
 void BMagic_LavaburstRecordDraw(void);
 
 /* D_801EEC04 */
-extern StepHandlers3 g_BMagicLavaburstStepRoutines;
+extern StepHandlers3 g_BMagicLavaburstStepHandlers;
 
 /* D_801F0554 */
-extern Callback    g_BMagicLavaburstChildRoutines[];
+extern Callback    g_BMagicLavaburstChildHandlers[];
 extern MagicModule g_BMagicModule;
 
 #endif

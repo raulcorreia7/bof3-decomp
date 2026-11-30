@@ -1,8 +1,12 @@
 /* The battle loop: the mode and step dispatch, the reset, the opening panels and the intro. */
 #include "battle_03.h"
 
+static void Battle_DispatchMode(void);
+static void Battle_DispatchEntrance(void);
+static void Battle_Reset(void);
+
 /* func_801D1014 */
-MATCH void Battle_Update(void) {
+MATCH static void Battle_Update(void) {
     s32 status = g_Battle.flags;
 
     if (!(status & BATTLE_STATE_WINDOW_BUSY) && ((g_UIPanelTasks[0].active == 0) || (g_Battle.phase.mode == BATTLE_MODE_RESULT)) &&
@@ -54,7 +58,7 @@ MATCH void Battle_DispatchStep(void) {
  * pointer.
  */
 /* func_801D1228 */
-MATCH void Battle_Reset(void) {
+MATCH static void Battle_Reset(void) {
     u8*  living_count;
     u8*  count_ptr;
     u16* mirror;

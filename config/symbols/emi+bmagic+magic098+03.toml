@@ -22,4 +22,4 @@ Effect_SetActorMatrixRolled = { addr = 0x801EF520, type = "func", source = "Sets
 BMagic_LightningBoltDrawBand = { addr = 0x801EF5D4, type = "func", source = "Lightning effect routine: bolt draw band. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_LightningBoltDrawArcs = { addr = 0x801EFE24, type = "func", source = "Lightning effect routine: bolt draw arcs. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_LightningBoltDrawFlash = { addr = 0x801F00C4, type = "func", source = "Lightning effect routine: bolt draw flash. Role read from the body, with the port's routine at the same address as evidence." }
-g_BMagicEffectModeRoutines = { addr = 0x801F0340, source = "Handlers of magic098 (Lightning), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeHandlers = { addr = 0x801F0340, source = "Handlers of magic098 (Lightning), run by header.mode (byte 0x01)." }

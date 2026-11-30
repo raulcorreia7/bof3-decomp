@@ -14,8 +14,8 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true, source = "The enemy battlers of the battle, indexed by slot minus BATTLE_PARTY_CHARACTERS_COUNT; Battle_DrawEnemyNamePanel draws the name of each one whose unk_7F is 1." }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-D_801EEC10 = { addr = 0x801EEC10, type = "Magic001StepRoutines", source = "Eleven step handlers of magic001, copied to the stack and run by header.step (byte 0x02) from func_801EF01C." }
-g_BMagicNueStompJumpStepRoutines = { addr = 0x801EEC3C, source = "table of BMagic_NueStompJumpTask: the routine its step byte selects" }
+D_801EEC10 = { addr = 0x801EEC10, type = "Magic001StepHandlers", source = "Eleven step handlers of magic001, copied to the stack and run by header.step (byte 0x02) from func_801EF01C." }
+g_BMagicNueStompJumpStepHandlers = { addr = 0x801EEC3C, source = "table of BMagic_NueStompJumpTask: the routine its step byte selects" }
 BMagic_DispatchMode = { addr = 0x801EEC64, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic001 (Nue Stomp, Jump)." }
 BMagic_NueStompStart = { addr = 0x801EECC4, type = "func", source = "NueStomp effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_NueStompEndWhenChildDone = { addr = 0x801EEF34, type = "func", source = "NueStomp effect routine: end when child done. Role read from the body, with the port's routine at the same address as evidence." }
@@ -34,7 +34,7 @@ BMagic_NueStompJumpTask = { addr = 0x801EF72C, type = "func", source = "NueStomp
 BMagic_NueStompJumpStart = { addr = 0x801EF78C, type = "func", source = "NueStomp effect routine: jump start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_NueStompEndWhenChildDone_801EFA14 = { addr = 0x801EFA14, type = "func", source = "same body as emi/bmagic/magic001/00@0x801EEF34 BMagic_NueStompEndWhenChildDone" }
 Effect_StartPlaying_801EFA84 = { addr = 0x801EFA84, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic001 (Nue Stomp, Jump)." }
-BMagic_DispatchEffectModeAt1 = { addr = 0x801EFAB8, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicEffectModeRoutines, starting at entry 1." }
+BMagic_DispatchEffectModeAt1 = { addr = 0x801EFAB8, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicEffectModeHandlers, starting at entry 1." }
 BMagic_NueStompJumpChildRun = { addr = 0x801EFAFC, type = "func", source = "NueStomp effect routine: jump child run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_NueStompJumpChildBegin = { addr = 0x801EFBEC, type = "func", source = "NueStomp effect routine: jump child begin. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_NueStompJumpChildRise = { addr = 0x801EFC54, type = "func", source = "NueStomp effect routine: jump child rise. Role read from the body, with the port's routine at the same address as evidence." }
@@ -42,4 +42,4 @@ BMagic_NueStompJumpChildHover = { addr = 0x801EFD28, type = "func", source = "Nu
 BMagic_NueStompJumpChildReturn = { addr = 0x801EFE38, type = "func", source = "NueStomp effect routine: jump child return. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_PrimeTintOnScriptReady = { addr = 0x801EFF28, type = "func", source = "Once the script stream reports ready (Script_AnimStepOnce) makes the actor semi-transparent, starts its tint at zero and advances header.step (byte 0x02) in magic001 (Nue Stomp, Jump)." }
 BMagic_NueStompJumpChildDrawShadow = { addr = 0x801F0238, type = "func", source = "NueStomp effect routine: jump child draw shadow. Role read from the body, with the port's routine at the same address as evidence." }
-g_BMagicEffectModeRoutines = { addr = 0x801F04B4, source = "Handlers of magic001 (Nue Stomp, Jump), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeHandlers = { addr = 0x801F04B4, source = "Handlers of magic001 (Nue Stomp, Jump), run by header.mode (byte 0x01)." }

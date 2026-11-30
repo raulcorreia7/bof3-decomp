@@ -7,7 +7,7 @@ MATCH void Battle_RunAttackCommand(void) {
 }
 
 /* func_80096AB0 */
-MATCH void Battle_ShowAttackName(void) {
+MATCH static void Battle_ShowAttackName(void) {
     Battle_SetTextActionName(0, 0);
     g_Battle.ui_step += 1;
 }
@@ -18,7 +18,7 @@ MATCH void Battle_RunAttackCommandMode(void) {
 }
 
 /* func_80096B24 */
-MATCH void Battle_StartAttackTarget(void) {
+MATCH static void Battle_StartAttackTarget(void) {
     u8 value;
 
     g_BattleActorTurn->command.target = Battle_TargetNext(3);
@@ -29,7 +29,7 @@ MATCH void Battle_StartAttackTarget(void) {
 }
 
 /* func_80096B7C */
-MATCH void Battle_SelectAttackEnemyTarget(void) {
+MATCH static void Battle_SelectAttackEnemyTarget(void) {
     u16 held;
     s32 trigger;
 
@@ -60,7 +60,7 @@ MATCH void Battle_SelectAttackEnemyTarget(void) {
 }
 
 /* func_80096CC8 */
-MATCH void Battle_SelectAttackPartyTarget(void) {
+MATCH static void Battle_SelectAttackPartyTarget(void) {
     u16 held;
     s32 trigger;
 
@@ -91,7 +91,7 @@ MATCH void Battle_SelectAttackPartyTarget(void) {
 }
 
 /* func_80096E14 */
-MATCH void Battle_ConfirmAttack(void) {
+MATCH static void Battle_ConfirmAttack(void) {
     u8 counter;
 
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
@@ -108,7 +108,7 @@ MATCH void Battle_ConfirmAttack(void) {
 }
 
 /* func_80096E90 */
-MATCH void Battle_CancelAttack(void) {
+MATCH static void Battle_CancelAttack(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
     g_UIPanelTasks[3].state = 1u;
     g_UIPanelTasks[2].state = 1u;

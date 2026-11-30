@@ -6,7 +6,7 @@ static void Effect_DrawScreenFade(void);
 
 /* func_801EEC28 */
 MATCH void BMagic_BonebreakTask(void) {
-    StepHandlers3 handlers = g_BMagicBonebreakStepRoutines;
+    StepHandlers3 handlers = g_BMagicBonebreakStepHandlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;
@@ -131,12 +131,12 @@ MATCH static void Effect_End(void) {
 
 /* func_801EF534 */
 MATCH static void BMagic_DispatchEffectModeAt1(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 1, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), 1, g_Self);
 }
 
 /* func_801EF578 */
 MATCH static void BMagic_BonebreakMoteRun(void) {
-    SYS_DISPATCH_BYTE(g_BMagicBonebreakMoteRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicBonebreakMoteHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         BMagic_BonebreakMoteDrawFan();

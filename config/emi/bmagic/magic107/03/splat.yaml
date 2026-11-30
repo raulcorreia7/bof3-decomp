@@ -16,5 +16,5 @@ segments:
     vram: 0x801F048C
     align: 4
     subsegments:
-      - [0x188C, bin, g_BMagicSleepChildRoutines]
+      - [0x188C, bin, g_BMagicSleepChildHandlers]
   - [0x189C]

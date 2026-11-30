@@ -25,7 +25,7 @@ segments:
       - [0x20CC, bin, D_801F0CCC]
       - [0x20FC, bin, D_801F0CFC]
       - [0x2108, bin, D_801F0D08]
-      - [0x2114, bin, g_BMagicEffectModeRoutines]
+      - [0x2114, bin, g_BMagicEffectModeHandlers]
       - [0x211C, bin, D_801F0D1C]
       - [0x2128, bin, D_801F0D28]
   - [0x2140]

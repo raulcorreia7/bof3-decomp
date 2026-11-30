@@ -70,7 +70,7 @@ static void BMagic_FocusMoteDraw(void);
 MATCH void BMagic_FocusAuraRun(void) {
     StepHandlers6 handlers;
 
-    handlers = g_BMagicFocusAuraStepRoutines;
+    handlers = g_BMagicFocusAuraStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if ((SELF(PartyMember)->header.flags & 0x1) && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
@@ -161,7 +161,7 @@ MATCH static void BMagic_FocusAuraEnd(void) {
 MATCH void BMagic_FocusMoteRun(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BMagicFocusMoteStepRoutines;
+    handlers = g_BMagicFocusMoteStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (ACTOR_IN_USE(*SELF(PartyMember)) && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();

@@ -16,8 +16,8 @@ segments:
     vram: 0x801F0994
     align: 4
     subsegments:
-      - [0x1D94, bin, g_BMagicEffectModeRoutines]
-      - [0x1DA0, bin, g_BMagicMyollnirBoltRoutines]
-      - [0x1DB0, bin, g_BMagicMyollnirOrbRoutines]
-      - [0x1DC0, bin, g_BMagicMyollnirRingRoutines]
+      - [0x1D94, bin, g_BMagicEffectModeHandlers]
+      - [0x1DA0, bin, g_BMagicMyollnirBoltHandlers]
+      - [0x1DB0, bin, g_BMagicMyollnirOrbHandlers]
+      - [0x1DC0, bin, g_BMagicMyollnirRingHandlers]
   - [0x1DD0]

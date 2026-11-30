@@ -35,9 +35,9 @@ Effect_StepOnTickFlag = { addr = 0x801F03DC, type = "func", source = "Advances h
 Effect_TickCounter = { addr = 0x801F0420, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero lowers the active battler's ticker (byte 0x0B) and clears the effect in magic092 (Fireblast)." }
 BMagic_FireblastDrawGlow = { addr = 0x801F04BC, type = "func", source = "Draws the glow as a fan of eight additive triangles around the effect's screen point, radius 64 to 79 picked once per draw, red at the centre with a fifth of it in green and blue." }
 BMagic_AllocEffect = { addr = 0x801F0758, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all effect slots are in use in magic092 (Fireblast)." }
-g_BMagicEffectModeRoutines = { addr = 0x801F07BC, source = "Handlers of magic092 (Fireblast), run by header.mode (byte 0x01)." }
-g_BMagicFireblastTargetStepRoutines = { addr = 0x801F07C0, source = "The steps of the target effect: spawn, hit, wait for the 0x80 mark, end." }
-g_BMagicFireblastSlotModeRoutines = { addr = 0x801F07D0, source = "The handlers of the effect records, run by header.mode: flame and glow." }
-g_BMagicFireblastFlameStepRoutines = { addr = 0x801F07D8, source = "The steps of the flame: place, grow, hold, fade." }
-g_BMagicFireblastGlowStepRoutines = { addr = 0x801F07E8, source = "The steps of a glow: place, grow, wait for the 0x80 mark, count down." }
+g_BMagicEffectModeHandlers = { addr = 0x801F07BC, source = "Handlers of magic092 (Fireblast), run by header.mode (byte 0x01)." }
+g_BMagicFireblastTargetStepHandlers = { addr = 0x801F07C0, source = "The steps of the target effect: spawn, hit, wait for the 0x80 mark, end." }
+g_BMagicFireblastSlotModeHandlers = { addr = 0x801F07D0, source = "The handlers of the effect records, run by header.mode: flame and glow." }
+g_BMagicFireblastFlameStepHandlers = { addr = 0x801F07D8, source = "The steps of the flame: place, grow, hold, fade." }
+g_BMagicFireblastGlowStepHandlers = { addr = 0x801F07E8, source = "The steps of a glow: place, grow, wait for the 0x80 mark, count down." }
 g_BMagicFireblastEffects = { addr = 0x801F07F8, source = "The effect records of the overlay (BATTLE_EFFECT_COUNT rows) that BMagic_AllocEffect claims and the module entry runs while in use." }

@@ -5,7 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* header.mode of the strike effect: g_BMagicEffectModeRoutines runs BMagic_SkillStrikeEffectUpdate. */
+/* header.mode of the strike effect: g_BMagicEffectModeHandlers runs BMagic_SkillStrikeEffectUpdate. */
 #define BMAGIC_SKILL_STRIKE_EFFECT_STRIKE       2
 
 /* The follow-up effect id of the task: the strike of Mind Flay launches one at the target, the others none. */
@@ -13,24 +13,24 @@
 #define BMAGIC_SKILL_STRIKE_FOLLOW_UP_MIND_FLAY 7
 
 /* D_800B6BF0 */
-extern u8            g_BMagicSkillStrikeSpawnFollowUpStepRoutines[];
+extern u8            g_BMagicSkillStrikeSpawnFollowUpStepHandlers[];
 extern StepHandlers4 D_801EEC04;
 
 extern StepHandlers3 D_801EEC14;
 extern StepHandlers4 D_801EEC20;
 extern StepHandlers4 D_801EEC30;
 /* D_801EEC40 */
-extern StepHandlers3 g_BMagicSkillStrikeThreeBlowsStepRoutines;
+extern StepHandlers3 g_BMagicSkillStrikeThreeBlowsStepHandlers;
 /* D_801EEC4C */
-extern StepHandlers3 g_BMagicSkillStrikeModeRoutines;
+extern StepHandlers3 g_BMagicSkillStrikeModeHandlers;
 extern StepHandlers6 D_801EEC58;
 extern StepHandlers5 D_801EEC70;
 /* D_801EEC84 */
-extern StepHandlers4 g_BMagicSkillStrikeStepRoutines;
+extern StepHandlers4 g_BMagicSkillStrikeStepHandlers;
 
 extern StepHandlers6  D_801EEC94;
 /* D_801EECAC */
-extern StepHandlers7  g_BMagicSkillStrikeTwoBlowsStepRoutines;
+extern StepHandlers7  g_BMagicSkillStrikeTwoBlowsStepHandlers;
 extern StepHandlers10 D_801EECC8;
 extern Offset2        D_801F1C04[];
 /* func_800AED5C */

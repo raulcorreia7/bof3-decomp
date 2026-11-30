@@ -16,6 +16,6 @@ segments:
     vram: 0x801EFD58
     align: 4
     subsegments:
-      - [0x1158, bin, g_BMagicEffectModeRoutines]
-      - [0x115C, bin, g_BMagicDoomBreathOrbRoutines]
+      - [0x1158, bin, g_BMagicEffectModeHandlers]
+      - [0x115C, bin, g_BMagicDoomBreathOrbHandlers]
   - [0x1170]

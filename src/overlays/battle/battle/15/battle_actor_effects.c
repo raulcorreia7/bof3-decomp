@@ -1,9 +1,12 @@
 /* The effects on battle actors: hiding, fading, scrolling to a target and the effect battler. */
 #include "battle_15.h"
 
+static void Battle_EffectActivateMember(void);
+static void Battle_EffectWaitPending(void);
+
 /* Opens the battle choice panel (panel task 16) on its first entry and its cursor frame (panel task 19). */
 /* func_800A8360 */
-MATCH void Battle_ChoicePanelOpen(void) {
+MATCH static void Battle_ChoicePanelOpen(void) {
     MenuChoicePanel* panel;
 
     panel               = &g_BattleChoicePanel.items;
@@ -26,14 +29,14 @@ MATCH void Battle_ChoicePanelOpen(void) {
 }
 
 /* func_800A83F8 */
-MATCH void Battle_UpdateMemberActEffect(void) {
+MATCH static void Battle_UpdateMemberActEffect(void) {
     Callback handlers[2] = {Battle_EffectActivateMember, Battle_EffectWaitPending};
 
     handlers[SELF(Actor)->header.mode]();
 }
 
 /* func_800A8450 */
-MATCH void Battle_EffectActivateMember(void) {
+MATCH static void Battle_EffectActivateMember(void) {
     volatile u8* selection_index;
     u8           value;
 
@@ -47,7 +50,7 @@ MATCH void Battle_EffectActivateMember(void) {
 }
 
 /* func_800A84FC */
-MATCH void Battle_EffectWaitPending(void) {
+MATCH static void Battle_EffectWaitPending(void) {
     if (D_801463C2 == 0) {
         g_BattleState |= BATTLE_STATE_EFFECT_PLAYING;
         Effect_Reset();
@@ -66,8 +69,8 @@ MATCH void Battle_UpdateJumpAttack(void) {
 MATCH void Battle_JumpAttackTakeOff(void) {
     PartyMember* work;
 
-    work         = SELF(PartyMember);
-    work->unk_20 = work->pos.z.fixed + 0x04000000;
+    work          = SELF(PartyMember);
+    work->work[5] = work->pos.z.fixed + 0x04000000;
     Script_Select((work->facing + 0x38) & BYTE_MASK);
     SELF(PartyMember)->param.tick = 0x10;
     SELF(PartyMember)->header.mode++;
@@ -172,19 +175,19 @@ MATCH void Battle_JumpAttackReturnStart(void) {
         if (delta_x < 0) {
             delta_x += 0xF;
         }
-        work->unk_0C = delta_x >> 4;
-        delta_y      = g_Game.members[*battler].pos.y.fixed - work->pos.y.fixed;
+        work->work[0] = delta_x >> 4;
+        delta_y       = g_Game.members[*battler].pos.y.fixed - work->pos.y.fixed;
         if (delta_y < 0) {
             delta_y += 0xF;
         }
-        work->unk_10 = delta_y >> 4;
-        work->unk_14 = 0x40;
-        work->unk_20 = -8;
-        delta_z      = g_Game.members[*battler].pos.z.fixed - work->pos.z.fixed;
+        work->work[1] = delta_y >> 4;
+        work->work[2] = 0x40;
+        work->work[5] = -8;
+        delta_z       = g_Game.members[*battler].pos.z.fixed - work->pos.z.fixed;
         if (delta_z < 0) {
             delta_z += 0xF;
         }
-        work->unk_18 = delta_z >> 4;
+        work->work[3] = delta_z >> 4;
         work->header.mode++;
         func_801DEE4C();
     }
@@ -195,12 +198,12 @@ MATCH void Battle_JumpAttackReturnArc(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    work->pos.x.fixed += work->unk_0C;
-    work->pos.y.fixed += work->unk_10;
-    COORD_INT(work->pos.z) += work->unk_14;
-    work->pos.z.fixed += work->unk_18;
-    work->unk_14 += work->unk_20;
-    if (work->unk_14 == -0x40) {
+    work->pos.x.fixed += work->work[0];
+    work->pos.y.fixed += work->work[1];
+    COORD_INT(work->pos.z) += work->work[2];
+    work->pos.z.fixed += work->work[3];
+    work->work[2] += work->work[5];
+    if (work->work[2] == -0x40) {
         work->header.mode++;
     }
     func_801DEE4C();
@@ -254,7 +257,7 @@ MATCH void Battle_UpdateAfterimage(void) {
 }
 
 /* func_800A8DE8 */
-MATCH void Battle_AfterimageStart(void) {
+MATCH static void Battle_AfterimageStart(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);

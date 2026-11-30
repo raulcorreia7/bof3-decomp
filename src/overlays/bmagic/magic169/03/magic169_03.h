@@ -7,7 +7,7 @@
 
 extern s16           D_1F800004;
 /* D_801EEC04 */
-extern StepHandlers4 g_BMagicBenedictionStepRoutines;
+extern StepHandlers4 g_BMagicBenedictionStepHandlers;
 extern StepHandlers6 D_801EEC14;
 void                 func_800AF764(void);
 extern Callback      D_801F0420[];

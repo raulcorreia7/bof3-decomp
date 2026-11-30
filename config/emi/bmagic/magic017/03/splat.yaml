@@ -17,5 +17,5 @@ segments:
     vram: 0x801EF990
     align: 4
     subsegments:
-      - [0xD90, bin, g_BMagicEffectModeRoutines]
+      - [0xD90, bin, g_BMagicEffectModeHandlers]
   - [0xD94]

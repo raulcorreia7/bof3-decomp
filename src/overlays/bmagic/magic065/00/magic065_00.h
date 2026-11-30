@@ -22,7 +22,7 @@ extern u8            D_801EC2E4;
 extern BattleEffect  D_801EC330[];
 extern StepHandlers4 D_801EEC04;
 /* D_801EEC14 */
-extern StepHandlers4 g_BMagicPilferCloneStepRoutines;
+extern StepHandlers4 g_BMagicPilferCloneStepHandlers;
 /* The drop chance of each rate index. */
 extern s8            D_801EF508[];
 extern MagicModule   g_BMagicModule;

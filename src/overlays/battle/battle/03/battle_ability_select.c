@@ -1,6 +1,8 @@
 /* The ability and target selection of the command phase. */
 #include "battle_03.h"
 
+static u8 Battle_PickTarget(void);
+
 /* resolves the selected ability action, draws its panel and either
  * starts the confirm step or queues the failure cues.
  */
@@ -125,7 +127,7 @@ MATCH void Battle_TurnAbilityLoad(void) {
 }
 
 /* func_801D3844 */
-MATCH u8 Battle_PickTarget(void) {
+MATCH static u8 Battle_PickTarget(void) {
     u16* state;
     u8   type;
     u8   targeting_flags;

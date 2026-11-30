@@ -83,7 +83,7 @@ MATCH static void BMagic_MyollnirEnd(void) {
 
 /* func_801EF264 */
 MATCH static void BMagic_MyollnirBoltRun(void) {
-    g_BMagicMyollnirBoltRoutines[SELF(PartyMember)->header.step]();
+    g_BMagicMyollnirBoltHandlers[SELF(PartyMember)->header.step]();
     Battle_ProjectRange();
     if (SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrixRolled();
@@ -134,7 +134,7 @@ MATCH static void BMagic_MyollnirOrbRun(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    g_BMagicMyollnirOrbRoutines[work->header.step]();
+    g_BMagicMyollnirOrbHandlers[work->header.step]();
     Battle_ProjectRange();
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrixRolled();
@@ -159,7 +159,7 @@ MATCH static void BMagic_MyollnirOrbStart(void) {
     temp                        = work->unk_03 << 5;
     angle_cell                  = &g_ScratchPad.cells.words[1];
     angle                       = (temp & 0x7F) << 5;
-    work->unk_0C                = temp;
+    work->work[0]               = temp;
     *angle_cell                 = angle;
     g_ScratchPad.cells.words[0] = 0x28;
 
@@ -193,8 +193,8 @@ MATCH static void func_801EF7D8(void) {
     SELF(PartyMember)->param.tick++;
 
     work                        = SELF(PartyMember);
-    counter                     = work->unk_0C + 1;
-    work->unk_0C                = counter;
+    counter                     = work->work[0] + 1;
+    work->work[0]               = counter;
     angle                       = (counter & 0x7F) << 5;
     angle_cell                  = &g_ScratchPad.cells.words[1];
     *angle_cell                 = angle;
@@ -329,7 +329,7 @@ MATCH static void BMagic_MyollnirDrawBand(s16 band_height, s16 radius, s16 jitte
 
 /* func_801F0008 */
 MATCH static void BMagic_MyollnirRingRun(void) {
-    g_BMagicMyollnirRingRoutines[SELF(PartyMember)->header.step]();
+    g_BMagicMyollnirRingHandlers[SELF(PartyMember)->header.step]();
     Battle_ProjectRange();
     if (SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrixRolled();
@@ -354,7 +354,7 @@ MATCH static void BMagic_MyollnirRingStart(void) {
     work                        = SELF(PartyMember);
     counter                     = (work->unk_03 << 5) + 0x10;
     angle                       = (counter & 0x7F) << 5;
-    work->unk_0C                = counter;
+    work->work[0]               = counter;
     angle_cell                  = &g_ScratchPad.cells.words[1];
     *angle_cell                 = angle;
     g_ScratchPad.cells.words[0] = 0x18;
@@ -399,8 +399,8 @@ MATCH static void func_801F0314(void) {
     SELF(PartyMember)->param.tick++;
 
     work                        = SELF(PartyMember);
-    counter                     = work->unk_0C + 1;
-    work->unk_0C                = counter;
+    counter                     = work->work[0] + 1;
+    work->work[0]               = counter;
     angle                       = (counter & 0x7F) << 5;
     angle_cell                  = &g_ScratchPad.cells.words[1];
     *angle_cell                 = angle;

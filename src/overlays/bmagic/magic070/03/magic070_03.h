@@ -9,7 +9,7 @@
 #include "overlays/bmagic/shared/sparkle.h"
 
 /* D_801F01B0 */
-extern void (*g_BMagicSparkleRecordModeRoutines[])(void);
+extern void (*g_BMagicSparkleRecordModeHandlers[])(void);
 extern MagicModule g_BMagicModule;
 
 #endif

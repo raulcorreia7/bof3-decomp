@@ -40,7 +40,7 @@ static void BMagic_ThunderClapBoltDrawFlash(void);
 
 /* func_801EEDB4 */
 MATCH static void BMagic_ThunderClapBoltRun(void) {
-    SYS_DISPATCH_BYTE((g_BMagicEffectModeRoutines + 1), SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 1), SELF(PartyMember)->header.step);
     func_800AF764();
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrixRolled();

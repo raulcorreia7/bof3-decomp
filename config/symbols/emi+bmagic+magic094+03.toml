@@ -16,4 +16,4 @@ BMagic_FrostRingHit = { addr = 0x801EEF1C, type = "func", source = "Frost effect
 BMagic_FrostRingGrow = { addr = 0x801EEF7C, type = "func", source = "Frost effect routine: ring grow. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FrostRingSpin = { addr = 0x801EF078, type = "func", source = "Frost effect routine: ring spin. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FrostRingFade = { addr = 0x801EF0FC, type = "func", source = "Frost effect routine: ring fade. Role read from the body, with the port's routine at the same address as evidence." }
-g_BMagicFrostRingTaskRoutines = { addr = 0x801EF988, source = "table BMagic_FrostRingTask dispatches by its mode, step or sub-step index" }
+g_BMagicFrostRingTaskHandlers = { addr = 0x801EF988, source = "table BMagic_FrostRingTask dispatches by its mode, step or sub-step index" }

@@ -5,7 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* The effects the task starts: header.mode picks the routine g_BMagicEffectModeRoutines runs; mode 1 runs the dome too. */
+/* The effects the task starts: header.mode picks the routine g_BMagicEffectModeHandlers runs; mode 1 runs the dome too. */
 typedef enum BMagicSacrificeEffectMode {
     BMAGIC_SACRIFICE_EFFECT_DOME   = 0,
     BMAGIC_SACRIFICE_EFFECT_SHADOW = 2,
@@ -13,14 +13,14 @@ typedef enum BMagicSacrificeEffectMode {
 } BMagicSacrificeEffectMode;
 
 /* D_801EEC10 */
-extern StepHandlers9 g_BMagicSacrificeCloneStepRoutines;
+extern StepHandlers9 g_BMagicSacrificeCloneStepHandlers;
 /* D_801F0754 */
-extern Callback      g_BMagicSacrificeDomeStepRoutines[];
+extern Callback      g_BMagicSacrificeDomeStepHandlers[];
 /* func_800AFB48 */
 u8                   Battle_CopyCellPalette(PartyMember* battler);
 
 /* D_801F0760 */
-extern Callback    g_BMagicSacrificeShadowStepRoutines[];
+extern Callback    g_BMagicSacrificeShadowStepHandlers[];
 extern MagicModule g_BMagicModule;
 
 #endif

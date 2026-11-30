@@ -5,7 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* The effects Charge starts: header.mode picks the routine g_BMagicEffectModeRoutines runs. */
+/* The effects Charge starts: header.mode picks the routine g_BMagicEffectModeHandlers runs. */
 typedef enum BMagicChargeEffectMode {
     BMAGIC_CHARGE_EFFECT_LEAD,
     BMAGIC_CHARGE_EFFECT_TRAIL
@@ -15,15 +15,15 @@ typedef enum BMagicChargeEffectMode {
 #define BMAGIC_FLYING_KICK_EFFECT_IMAGE 3
 
 /* D_801EEC04 */
-extern StepHandlers4 g_BMagicChargeTaskModeRoutines;
+extern StepHandlers4 g_BMagicChargeTaskModeHandlers;
 /* D_801EEC14 */
-extern StepHandlers4 g_BMagicRestTaskBStepRoutines;
+extern StepHandlers4 g_BMagicRestTaskBStepHandlers;
 /* D_801EEC24 */
-extern StepHandlers4 g_BMagicFlyingKickTaskModeRoutines;
+extern StepHandlers4 g_BMagicFlyingKickTaskModeHandlers;
 /* D_801EEC34 */
-extern StepHandlers8 g_BMagicChargeLeadStepRoutines;
+extern StepHandlers8 g_BMagicChargeLeadStepHandlers;
 /* D_801EEC54 */
-extern StepHandlers5 g_BMagicChargeTrailStepRoutines;
+extern StepHandlers5 g_BMagicChargeTrailStepHandlers;
 extern Callback      D_801EEC68[];
 /* Per-strength tint steps of the magic015 landing effect: the red step, then the green and blue step. */
 extern u8            D_801F1640[][2];
@@ -33,7 +33,7 @@ u32                  Battle_CopyCellPalette(PartyMember* record);
 /* func_800AFAB8 */
 void                 Battle_ClearCellPaletteEntry(PartyMember* record);
 /* D_801EEC84 */
-extern Callback      g_BMagicFlyingKickImageStepRoutines[];
+extern Callback      g_BMagicFlyingKickImageStepHandlers[];
 extern MagicModule   g_BMagicModule;
 
 /* Fades the tint down to -0x80, then once the effect battler's param is 1 and the fade is done, moves the effect onto that battler and advances. Needs a local `s8 tint`. */

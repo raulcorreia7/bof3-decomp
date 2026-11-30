@@ -6,7 +6,7 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* D_801EF424 */
-extern Callback    g_BMagicGloomFlareStepRoutines[];
+extern Callback    g_BMagicGloomFlareStepHandlers[];
 extern MagicModule g_BMagicModule;
 
 #endif

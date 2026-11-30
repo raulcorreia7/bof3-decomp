@@ -84,7 +84,7 @@ MATCH void func_801EF02C(void) {
 
 /* func_801EF0C4 */
 MATCH static void func_801EF0C4(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 2, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), 2, g_Self);
 }
 
 MATCH void func_801EF108(void) {
@@ -132,11 +132,11 @@ MATCH static void func_801EF3A4(void) {
 
 /* func_801EF3D8 */
 MATCH static void BMagic_DispatchEffectModeAt4(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 4), 1, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 4), 1, g_Self);
 }
 
 MATCH static void func_801EF41C(void) {
-    SYS_DISPATCH_BYTE((g_BMagicEffectModeRoutines + 6), SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 6), SELF(PartyMember)->header.step);
     SELF(PartyMember)->param.tick += 1;
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
