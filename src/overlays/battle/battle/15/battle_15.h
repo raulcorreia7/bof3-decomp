@@ -1058,14 +1058,18 @@ void        Battle_DrawInventoryPanel(void);
 void        Battle_PanelSlideLeft(void);
 void        func_800B2198(void);
 void        func_800B21D8(void);
-void        func_800B2258(void);
+/* func_800B2258 */
+void        Battle_RunAbilityListPanel(void);
 void        func_800B22EC(void);
-void        func_800B232C(void);
+/* func_800B232C */
+void        Battle_RunEquipComparePanel(void);
 void        func_800B2438(void);
-void        func_800B2478(void);
+/* func_800B2478 */
+void        Battle_RunEquipChoicePanel(void);
 /* func_800B250C */
 void        Battle_PanelSlideOutOption_800B250C(void);
-void        func_800B258C(void);
+/* func_800B258C */
+void        Battle_RunUseEquipPanel(void);
 /* func_800B25C0 */
 void        Menu_DrawInventoryWindow(MenuPanelTask* task);
 void        func_800B2C90(MenuPanelTask* task);

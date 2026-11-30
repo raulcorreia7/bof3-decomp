@@ -1,11 +1,12 @@
 /* The game over screen: the party falls, the screen fades to black and the title returns. */
 #include "batl_ovr_00.h"
 
-MATCH void func_801EEC0C(void) {
+/* func_801EEC0C */
+MATCH void Battle_DispatchGameOverStep(void) {
     /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
     u32 index;
 
-    SYS_DISPATCH_INDEX(D_801EF5F8, index);
+    SYS_DISPATCH_INDEX(g_BattleGameOverStepRoutines, index);
 }
 
 /* GFX_PaletteCopy(0x1A) copies palette row 26 (0x80036C00), the BATL_OVR bank, into the
@@ -36,24 +37,24 @@ MATCH void Battle_PlaceGameOverParty(void) {
         SELF_SET(&g_Game.members[0]);
         Script_Request(g_Game.members[0].facing + 0x1C);
         g_Game.members[0].unk_24 |= 0x80;
-        g_Game.members[0].screen_x.value = D_801EF60C[*count - 1][0][0];
-        g_Game.members[0].screen_y.value = D_801EF60C[*count - 1][0][1];
+        g_Game.members[0].screen_x.value = g_BattleGameOverPartyPositions[*count - 1][0][0];
+        g_Game.members[0].screen_y.value = g_BattleGameOverPartyPositions[*count - 1][0][1];
         g_Game.members[0].unk_29         = 1;
         GFX_PaletteFreeFadeTarget(&g_Game.members[0]);
         if (*count >= 2) {
             SELF_SET(&g_Game.members[1]);
             Script_Request(g_Game.members[1].facing + 0x1C);
             g_Game.members[1].unk_24 |= 0x80;
-            g_Game.members[1].screen_x.value = D_801EF60C[*count - 1][1][0];
-            g_Game.members[1].screen_y.value = D_801EF60C[*count - 1][1][1];
+            g_Game.members[1].screen_x.value = g_BattleGameOverPartyPositions[*count - 1][1][0];
+            g_Game.members[1].screen_y.value = g_BattleGameOverPartyPositions[*count - 1][1][1];
             g_Game.members[1].unk_29         = 1;
             GFX_PaletteFreeFadeTarget(&g_Game.members[1]);
             if (*count == 3) {
                 SELF_SET(&g_Game.members[2]);
                 Script_Request(g_Game.members[2].facing + 0x1C);
                 g_Game.members[2].unk_24 |= 0x80;
-                g_Game.members[2].screen_x.value = D_801EF60C[*count - 1][2][0];
-                g_Game.members[2].screen_y.value = D_801EF60C[*count - 1][2][1];
+                g_Game.members[2].screen_x.value = g_BattleGameOverPartyPositions[*count - 1][2][0];
+                g_Game.members[2].screen_y.value = g_BattleGameOverPartyPositions[*count - 1][2][1];
                 g_Game.members[2].unk_29         = 1;
                 GFX_PaletteFreeFadeTarget(&g_Game.members[2]);
             }

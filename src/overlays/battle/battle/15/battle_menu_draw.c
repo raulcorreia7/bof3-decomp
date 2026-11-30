@@ -592,7 +592,8 @@ MATCH void func_800B1F04(s16 x, s16 y, s32 width, s16 height, u8 color, u8 mask)
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F4));
 }
 
-MATCH void func_800B2088(void) {
+/* func_800B2088 */
+MATCH void Battle_RunPanelMode(void) {
     D_800B6E08[g_UIPanelCurrent->mode]();
 }
 
@@ -650,7 +651,8 @@ MATCH void Battle_PanelSlideOutOption(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 320);
 }
 
-MATCH void func_800B2258(void) {
+/* func_800B2258 */
+MATCH void Battle_RunAbilityListPanel(void) {
     D_800B6E34[g_UIPanelCurrent->state]();
     func_800B2C90(g_UIPanelCurrent);
 }
@@ -675,7 +677,8 @@ MATCH void func_800B22EC(void) {
  * +3, then forwards the task's character/coordinates/state fields to the
  * panel renderer.
  */
-MATCH void func_800B232C(void) {
+/* func_800B232C */
+MATCH void Battle_RunEquipComparePanel(void) {
     D_800B6E40[BATTLE_PANEL_TASK->state]();
     /* FAKE: retail reads g_CharSlot as u8[]. */
     Battle_DrawEquipCompareWindow(((u8*)g_CharSlot)[g_PartyBattleOrder[g_UIPanelCurrent->unk_0C]], (u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, ((s32*)g_UIPanelCurrent)[8],
@@ -705,7 +708,8 @@ MATCH void func_800B2438(void) {
     }
 }
 
-MATCH void func_800B2478(void) {
+/* func_800B2478 */
+MATCH void Battle_RunEquipChoicePanel(void) {
     D_800B6E50[g_UIPanelCurrent->state]();
     Menu_DrawEquipChoiceWindow(g_UIPanelCurrent);
 }
@@ -733,7 +737,8 @@ MATCH void UI_PanelSlideLeft(void) {
     MENU_SLIDE_PANEL_LEFT();
 }
 
-MATCH void func_800B258C(void) {
+/* func_800B258C */
+MATCH void Battle_RunUseEquipPanel(void) {
     MenuPanelTask* task = g_UIPanelCurrent;
     Battle_DrawUseEquipBoxes(task->pos.vx, task->pos.vy, task->unk_0B);
 }

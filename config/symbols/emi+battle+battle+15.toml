@@ -320,16 +320,21 @@ Battle_DrawGeneList = { addr = 0x800B0F9C, type = "func", source = "battle routi
 Battle_DrawCommandList = { addr = 0x800B1728, type = "func", source = "Draws the battle command list." }
 Battle_DrawTitledFrame = { addr = 0x800B1A74, type = "func", source = "Draws a bordered battle panel with a title." }
 Battle_DrawAbilityIcon = { addr = 0x800B1DAC, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_RunPanelMode = { addr = 0x800B2088, type = "func", source = "dispatches the panel mode table D_800B6E08 by the current panel's mode" }
 Battle_DoNothing_800B20CC = { addr = 0x800B20CC, type = "func", source = "empty; byte twin of Battle_DoNothing" }
 UI_CursorDrawPanel = { addr = 0x800B20D4, type = "func", source = "Draws the front-end panel cursor at the task root x and y through UI_CursorDraw." }
 Battle_DrawInventoryPanel = { addr = 0x800B2104, type = "func", source = "runs the panel state handler and draws the inventory window" }
 Battle_PanelSlideLeft = { addr = 0x800B2158, type = "func", source = "pos.vx -= 32 to a stop; byte twin of Menu_StartInventoryStep1" }
 Battle_PanelSlideOutOption = { addr = 0x800B2218, type = "func", source = "MENU_ADVANCE_PANEL toward 320; byte twin of UI_PanelSlideOutOption" }
+Battle_RunAbilityListPanel = { addr = 0x800B2258, type = "func", source = "slot 2 of D_800B6E08; dispatches D_800B6E34 and draws the ability list window" }
 Battle_PanelSlideOutOption_800B22AC = { addr = 0x800B22AC, type = "func", source = "MENU_ADVANCE_PANEL toward 320; byte twin of UI_PanelSlideOutOption" }
+Battle_RunEquipComparePanel = { addr = 0x800B232C, type = "func", source = "slot 3 of D_800B6E08; dispatches D_800B6E40 and draws Battle_DrawEquipCompareWindow" }
 Battle_PanelSlideOutMenu = { addr = 0x800B23B8, type = "func", source = "MENU_RETREAT_PANEL; byte twin of UI_PanelSlideOutMenu" }
 Menu_SetPosX_800B23F8 = { addr = 0x800B23F8, type = "func", source = "same body as emi/etc/shisu/00@0x801D32E0 UI_PanelSetPosX" }
+Battle_RunEquipChoicePanel = { addr = 0x800B2478, type = "func", source = "slot 4 of D_800B6E08; dispatches D_800B6E50 and draws Menu_DrawEquipChoiceWindow" }
 Battle_PanelSlideOutOption_800B250C = { addr = 0x800B250C, type = "func", source = "MENU_ADVANCE_PANEL toward 320; byte twin of UI_PanelSlideOutOption" }
 UI_PanelSlideLeft = { addr = 0x800B254C, type = "func", source = "Slides the menu panel to the left." }
+Battle_RunUseEquipPanel = { addr = 0x800B258C, type = "func", source = "slot 5 of D_800B6E08; draws Battle_DrawUseEquipBoxes" }
 Menu_DrawInventoryWindow = { addr = 0x800B25C0, type = "func", source = "Draws the inventory panel of one item category: the item rows with their counts, dimmed when the party member cannot use them and raised on the cursor rows, the category title, the held count against the capacity, the two tab runs and the scroll bar." }
 Menu_DrawPanelIcon = { addr = 0x800B326C, type = "func", source = "Draws one MenuIconPrim from uv/clut." }
 Battle_DrawEquipCompareWindow = { addr = 0x800B3324, type = "func", source = "battle routine; role read from the body and its callers" }
