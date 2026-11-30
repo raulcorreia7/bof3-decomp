@@ -189,7 +189,7 @@ MATCH void Area_ChimeraDrawDot(Actor* actor) {
     SetTile1(tile);
     PSX_SET_SEMI_TRANSPARENT(tile);
     Camera_ProjectPoint(&actor->vel.z, (DVECTOR*)&tile->x0);
-    setRGB0(tile, 0, actor->work0, actor->work0);
+    setRGB0(tile, 0, actor->work[0], actor->work[0]);
     {
         Coord cell_x = {actor->vel.z};
         Coord cell_y = {actor->unk_18};
@@ -394,23 +394,23 @@ MATCH void Area_ShowPartyMessage6(void) {
 
 /* func_801F3F3C */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->work1);
+    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->work[1]);
 }
 
 MATCH void func_801F3F80(void) {
-    SELF(Actor)->work4 = 4;
-    SELF(Actor)->work1 = 1;
+    SELF(Actor)->unk_0A  = 4;
+    SELF(Actor)->work[1] = 1;
     g_CurrentActor->unk_7E -= 2;
 }
 
 MATCH void func_801F3FC0(void) {
-    if (SELF(Actor)->work4 != 0) {
-        SELF(Actor)->pos.x.fixed += D_801F4A88[SELF(Actor)->work4 & 0xF] << 11;
-        SELF(Actor)->pos.y.fixed -= D_801F4A88[SELF(Actor)->work4 & 0xF] << 11;
-        SELF(Actor)->work4 -= 1;
+    if (SELF(Actor)->unk_0A != 0) {
+        SELF(Actor)->pos.x.fixed += D_801F4A88[SELF(Actor)->unk_0A & 0xF] << 11;
+        SELF(Actor)->pos.y.fixed -= D_801F4A88[SELF(Actor)->unk_0A & 0xF] << 11;
+        SELF(Actor)->unk_0A -= 1;
         g_CurrentActor->unk_7E -= 2;
     } else {
-        SELF(Actor)->work1 = 0;
+        SELF(Actor)->work[1] = 0;
     }
 }
 

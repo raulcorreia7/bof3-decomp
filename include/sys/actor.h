@@ -212,15 +212,12 @@ ASSERT_SIZE(ActorRole, 1);
 
 typedef struct Actor {
     TaskHeader      header; /* 0x00 */
-    /* work0..work4: the scratch of the routine that owns the actor; each routine uses them for its own purpose. */
-    u8              work0;             /* 0x03 */
-    u8              work1;             /* 0x04 */
-    u8              work2;             /* 0x05 */
-    u8              work3;             /* 0x06 */
+    /* The scratch of the routine that owns the actor; each routine uses it for its own purpose. */
+    u8              work[4];           /* 0x03 */
     u8              option_flags;      /* 0x07 - ActorOptionFlags */
     u8              direction;         /* 0x08 - the 1-based direction the actor faces; walk and draw scripts index by it */
     u8              timer;             /* 0x09 - counted up or down by the area step handlers */
-    u8              work4;             /* 0x0A */
+    u8              unk_0A;            /* 0x0A */
     ActorRole       param;             /* 0x0B */
     Vec3S32         vel;               /* 0x0C added to x, y and z each step; z is the signed vertical speed */
     s32             unk_18;            /* 0x18 - commu00 calls it variant_arg_0; the attach step: the party actor to sit on */

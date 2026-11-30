@@ -19,7 +19,7 @@ MATCH void func_8019EB38(void) {
     COORD_INT(work->pos.z) = (s16)((u16)COORD_INT(g_Game.members[0].pos.z) + 0xC0);
     work->vel.x            = g_FacingOffsets[work->direction].x * 0x10;
     step                   = g_FacingOffsets[work->direction].y * 0x10;
-    work->work4            = 0xE;
+    work->unk_0A           = 0xE;
     flags                  = SELF(Actor);
     work->vel.y            = step;
     flags->param.unk_0B    = 0;
@@ -42,7 +42,7 @@ MATCH void func_8019EC20(void) {
             SELF(Actor)->header.mode++;
             return;
         }
-        if (--SELF(Actor)->work4 != 0) {
+        if (--SELF(Actor)->unk_0A != 0) {
             return;
         }
     }

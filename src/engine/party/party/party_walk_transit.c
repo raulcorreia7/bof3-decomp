@@ -5,7 +5,7 @@
 /* Runs the walk transit sub-step the actor's unk_03 selects. */
 MATCH void Party_WalkTransitRun(void) {
     g_Game.current->u.field.mode.unsigned_value = 2;
-    g_PartyWalkTransitStepHandlers[SELF(Actor)->work0]();
+    g_PartyWalkTransitStepHandlers[SELF(Actor)->work[0]]();
 }
 
 /* func_801B828C */
@@ -13,9 +13,9 @@ MATCH void Party_WalkTransitRun(void) {
 MATCH void Party_WalkExitBegin(void) {
     g_AreaWalkFlags |= AREA_WALK_ENTRY_ACTIVE;
     Script_Request((SELF(Actor)->direction + 8));
-    SELF(Actor)->timer = 0;
-    SELF(Actor)->work4 = 0;
-    SELF(Actor)->work0 = (SELF(Actor)->work0 + 1);
+    SELF(Actor)->timer   = 0;
+    SELF(Actor)->unk_0A  = 0;
+    SELF(Actor)->work[0] = (SELF(Actor)->work[0] + 1);
 }
 
 /* func_801B830C */
@@ -24,8 +24,8 @@ MATCH void Party_WalkExit(void) {
     u8 step;
 
     if (SELF(Actor)->timer == 0) {
-        step               = SELF(Actor)->work4 + 1;
-        SELF(Actor)->work4 = step;
+        step                = SELF(Actor)->unk_0A + 1;
+        SELF(Actor)->unk_0A = step;
         if (step == 3) {
             g_GameStateIndex = GAME_REQUEST_AREA_CHANGE;
         }
@@ -42,26 +42,26 @@ MATCH void Party_WalkEnterBegin(void) {
     if (SELF(Actor)->voice_flags.scene_flag != 0) {
         SELF(Actor)->pos.x.fixed -= g_FacingOffsets[SELF(Actor)->direction].x * 0x60;
         SELF(Actor)->pos.y.fixed -= g_FacingOffsets[SELF(Actor)->direction].y * 0x60;
-        SELF(Actor)->work4 = 7;
+        SELF(Actor)->unk_0A = 7;
     } else {
         SELF(Actor)->pos.x.fixed -= g_FacingOffsets[SELF(Actor)->direction].x * 0x40;
         SELF(Actor)->pos.y.fixed -= g_FacingOffsets[SELF(Actor)->direction].y * 0x40;
-        SELF(Actor)->work4 = 5;
+        SELF(Actor)->unk_0A = 5;
     }
     SELF(Actor)->timer                             = 0;
     COORD_INT(SELF(Actor)->pos.z)                  = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     g_Game.current->u.field.counter.unsigned_value = 2;
     Script_Request(SELF(Actor)->direction + 8);
-    if (SELF(Actor)->work2 != 0) {
+    if (SELF(Actor)->work[2] != 0) {
         Actor_SetSemiTransparent();
         SELF(Actor)->tint.steps.delta.r = -0x80;
         SELF(Actor)->tint.steps.delta.g = -0x80;
         SELF(Actor)->tint.steps.delta.b = -0x80;
         SELF(Actor)->tint.bytes.flags   = 1;
         SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
-        SELF(Actor)->work0 = 3;
+        SELF(Actor)->work[0] = 3;
     } else {
-        SELF(Actor)->work0 = 4;
+        SELF(Actor)->work[0] = 4;
     }
 }
 
@@ -69,7 +69,7 @@ MATCH void Party_WalkEnterBegin(void) {
 /* Waits for the fade-in to end, then advances the sub-step. */
 MATCH void Party_WalkEnterFadeWait(void) {
     if (func_801C27E0(8) & BYTE_MASK) {
-        SELF(Actor)->work0 = (SELF(Actor)->work0 + 1);
+        SELF(Actor)->work[0] = (SELF(Actor)->work[0] + 1);
     }
 }
 
@@ -80,10 +80,10 @@ MATCH void Party_WalkEnter(void) {
     u8* record;
 
     if (SELF(Actor)->timer == 0) {
-        delay              = SELF(Actor)->work4 - 1;
-        SELF(Actor)->work4 = delay;
+        delay               = SELF(Actor)->unk_0A - 1;
+        SELF(Actor)->unk_0A = delay;
         if ((delay & BYTE_MASK) == 0) {
-            if (SELF(Actor)->work2 == 0) {
+            if (SELF(Actor)->work[2] == 0) {
                 g_AreaWalkFlags &= ~AREA_WALK_ENTRY_ACTIVE;
             }
             g_Game.current->u.field.counter.value = 3;
@@ -93,9 +93,9 @@ MATCH void Party_WalkEnter(void) {
             record[0x12B]                         = 0;
             SELF(Actor)->header.mode              = 1;
             ACTOR_CLEAR_STEP();
-            SELF(Actor)->work0 = 0;
-            SELF(Actor)->timer = 0;
-            SELF(Actor)->work4 = 0;
+            SELF(Actor)->work[0] = 0;
+            SELF(Actor)->timer   = 0;
+            SELF(Actor)->unk_0A  = 0;
             Script_Request(SELF(Actor)->direction);
             return;
         }

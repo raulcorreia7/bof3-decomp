@@ -56,10 +56,10 @@ MATCH u8 Area_StartActorWalkTo(s32 pos_x, s32 pos_y, s32 step_count, ScriptState
     work2 = SELF(Actor);
     dz    = dist - COORD_INT(work2->pos.z);
     if (deltas->move_mode != 0) {
-        count              = count ? count : 1;
-        work2->timer       = count;
-        SELF(Actor)->work4 = count + 1;
-        work3              = SELF(Actor);
+        count               = count ? count : 1;
+        work2->timer        = count;
+        SELF(Actor)->unk_0A = count + 1;
+        work3               = SELF(Actor);
         work3->header.flags |= ACTOR_FLAG_STEP_MOVE;
         work3->vel.x = dx / count;
         work3->vel.y = dy / count;
@@ -94,7 +94,7 @@ MATCH VECTOR* Area_GetActorSelectorPos(VECTOR* out, s32 sel, s32 selector_type) 
         i     = 0;
         count = 0;
         for (; i < ENTITY_MAX; i++) {
-            if (g_Actors[i].work3 == 0x0A) {
+            if (g_Actors[i].work[3] == 0x0A) {
                 if (count == key) {
                     break;
                 }
@@ -212,7 +212,7 @@ MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
     SELF(Actor)->vel.x += SELF(Actor)->unk_18;
     SELF(Actor)->vel.y += SELF(Actor)->unk_1C;
     delta = SELF(Actor)->vel.y;
-    if (SELF(Actor)->work3 == 0x0A) {
+    if (SELF(Actor)->work[3] == 0x0A) {
         pos_x = SELF(Actor)->pos.x.fixed;
         slot  = (-(((s32)g_CurrentActor - (s32)g_PartyActors) * 0xD79435E5)) >> 3;
         if ((((pos_x ^ (pos_x + SELF(Actor)->vel.x)) & 0x8000) != 0) || ((pos_y = SELF(Actor)->pos.y.fixed, (((pos_y ^ (pos_y + delta)) & 0x8000)) != 0))) {

@@ -233,7 +233,7 @@ MATCH void func_801F400C(void) {
     } else {
         SELF(Actor)->pos.x.fixed = TO_COORD(44);
         SELF(Actor)->pos.y.fixed = TO_COORD(92);
-        SELF(Actor)->work1       = 0;
+        SELF(Actor)->work[1]     = 0;
     }
 }
 
@@ -255,18 +255,18 @@ MATCH void func_801F40AC(void) {
 
 /* func_801F4204 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(D_801F45EC + 0xD84, SELF(Actor)->work1);
+    SYS_DISPATCH_BYTE(D_801F45EC + 0xD84, SELF(Actor)->work[1]);
 }
 
 MATCH void func_801F4248(void) {
     void** scratchpad;
     Actor* work;
 
-    scratchpad  = SP_PTR(void*, 0u);
-    work        = scratchpad[0x44u / sizeof(void*)];
-    work->work4 = 0x20;
-    work        = g_Self;
-    work->work1 = 1;
+    scratchpad    = SP_PTR(void*, 0u);
+    work          = scratchpad[0x44u / sizeof(void*)];
+    work->unk_0A  = 0x20;
+    work          = g_Self;
+    work->work[1] = 1;
 }
 
 MATCH void func_801F426C(void) {
@@ -274,14 +274,14 @@ MATCH void func_801F426C(void) {
     Actor* check;
 
     scratch = SELF(Actor);
-    scratch->work4--;
-    if (scratch->work4 != 0) {
+    scratch->unk_0A--;
+    if (scratch->unk_0A != 0) {
         check = SELF(Actor);
-        check->pos.x.fixed += D_801F5378[check->work4 & 0xF] << 11;
-        check->pos.y.fixed -= D_801F5378[check->work4 & 0xF] << 11;
+        check->pos.x.fixed += D_801F5378[check->unk_0A & 0xF] << 11;
+        check->pos.y.fixed -= D_801F5378[check->unk_0A & 0xF] << 11;
         g_CurrentActor->unk_7E -= 2;
     } else {
-        SELF(Actor)->work1 = 0;
+        SELF(Actor)->work[1] = 0;
     }
 }
 

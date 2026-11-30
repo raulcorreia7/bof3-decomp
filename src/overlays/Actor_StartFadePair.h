@@ -1,43 +1,43 @@
 /* Takes two free actors, passes each to Actor_SpawnFromRecord with DATA, moves them one unit apart diagonally, makes both semi-transparent and starts palette fades (15, 0, 0) on the first and (0, 0, 15) on the second; sets the timer to 4 and mode 1. Returns if no actor is free. */
 /* ACTOR_START_FADE_PAIR (area032 0x801F30EC, scena03 0x801F754C) */
-#define ACTOR_START_FADE_PAIR(DATA)                                           \
-    Actor* work;                                                              \
-    u8*    data;                                                              \
-    Actor* cell;                                                              \
-    u8     cell4;                                                             \
-    u32    cell3;                                                             \
-    s16*   scratch;                                                           \
-    SELF(Actor)->work0 = Actor_FindFreeField();                               \
-    if (SELF(Actor)->work0 == GAME_NONE) {                                    \
-        return;                                                               \
-    }                                                                         \
-    g_Actors[SELF(Actor)->work0].header.flags = 1;                            \
-    SELF(Actor)->work1                        = Actor_FindFreeField();        \
-    if (SELF(Actor)->work1 == GAME_NONE) {                                    \
-        g_Actors[SELF(Actor)->work0].header.flags = 0;                        \
-        return;                                                               \
-    }                                                                         \
-    scratch                                   = g_ScratchPad.cells.halves;    \
-    data                                      = (u8*)DATA;                    \
-    g_Actors[SELF(Actor)->work1].header.flags = 1;                            \
-    work                                      = g_Self;                       \
-    *scratch                                  = work->work0;                  \
-    Actor_SpawnFromRecord(data);                                              \
-    *scratch = work->work1;                                                   \
-    Actor_SpawnFromRecord(data);                                              \
-    SP_REF(Actor*, 0x44) = work;                                              \
-    g_Actors[work->work0].pos.x.fixed -= ONE;                                 \
-    g_Actors[work->work0].pos.y.fixed += ONE;                                 \
-    g_Actors[work->work1].pos.x.fixed += ONE;                                 \
-    g_Actors[work->work1].pos.y.fixed -= ONE;                                 \
-    g_Actors[work->work0].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;        \
-    g_Actors[SELF(Actor)->work1].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT; \
-    cell                                     = g_Self;                        \
-    cell4                                    = cell->work1;                   \
-    cell3                                    = cell->work0;                   \
-    FIELD(u8, D_801468E4, cell4* ACTOR_SIZE) = 0;                             \
-    FIELD(u8, D_801468E4, cell3* ACTOR_SIZE) = 0;                             \
-    GFX_PaletteAllocFade(&g_Actors[work->work0], 15, 0, 0, 1);                \
-    GFX_PaletteAllocFade(&g_Actors[work->work1], 0, 0, 15, 1);                \
-    SELF(Actor)->timer       = 4;                                             \
+#define ACTOR_START_FADE_PAIR(DATA)                                             \
+    Actor* work;                                                                \
+    u8*    data;                                                                \
+    Actor* cell;                                                                \
+    u8     cell4;                                                               \
+    u32    cell3;                                                               \
+    s16*   scratch;                                                             \
+    SELF(Actor)->work[0] = Actor_FindFreeField();                               \
+    if (SELF(Actor)->work[0] == GAME_NONE) {                                    \
+        return;                                                                 \
+    }                                                                           \
+    g_Actors[SELF(Actor)->work[0]].header.flags = 1;                            \
+    SELF(Actor)->work[1]                        = Actor_FindFreeField();        \
+    if (SELF(Actor)->work[1] == GAME_NONE) {                                    \
+        g_Actors[SELF(Actor)->work[0]].header.flags = 0;                        \
+        return;                                                                 \
+    }                                                                           \
+    scratch                                     = g_ScratchPad.cells.halves;    \
+    data                                        = (u8*)DATA;                    \
+    g_Actors[SELF(Actor)->work[1]].header.flags = 1;                            \
+    work                                        = g_Self;                       \
+    *scratch                                    = work->work[0];                \
+    Actor_SpawnFromRecord(data);                                                \
+    *scratch = work->work[1];                                                   \
+    Actor_SpawnFromRecord(data);                                                \
+    SP_REF(Actor*, 0x44) = work;                                                \
+    g_Actors[work->work[0]].pos.x.fixed -= ONE;                                 \
+    g_Actors[work->work[0]].pos.y.fixed += ONE;                                 \
+    g_Actors[work->work[1]].pos.x.fixed += ONE;                                 \
+    g_Actors[work->work[1]].pos.y.fixed -= ONE;                                 \
+    g_Actors[work->work[0]].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;        \
+    g_Actors[SELF(Actor)->work[1]].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT; \
+    cell                                     = g_Self;                          \
+    cell4                                    = cell->work[1];                   \
+    cell3                                    = cell->work[0];                   \
+    FIELD(u8, D_801468E4, cell4* ACTOR_SIZE) = 0;                               \
+    FIELD(u8, D_801468E4, cell3* ACTOR_SIZE) = 0;                               \
+    GFX_PaletteAllocFade(&g_Actors[work->work[0]], 15, 0, 0, 1);                \
+    GFX_PaletteAllocFade(&g_Actors[work->work[1]], 0, 0, 15, 1);                \
+    SELF(Actor)->timer       = 4;                                               \
     SELF(Actor)->header.mode = 1;

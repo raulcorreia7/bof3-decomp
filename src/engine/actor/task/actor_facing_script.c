@@ -36,6 +36,6 @@ MATCH void Actor_SetOptionFlags(u8* script) {
     }
     mode = g_CurrentActor->unk_78;
     if (mode != 0) {
-        SELF(Actor)->work4 = (0x10 / g_RouteSpeedScale[mode]);
+        SELF(Actor)->unk_0A = (0x10 / g_RouteSpeedScale[mode]);
     }
 }

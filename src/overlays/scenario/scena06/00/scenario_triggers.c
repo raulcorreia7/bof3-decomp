@@ -197,7 +197,7 @@ MATCH void func_801FD29C(void) {
 }
 
 MATCH s8 func_801FD34C(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags) {
-    return D_801FE46C[SELF(Actor)->work1](entry, dir_x, dir_y, vz_start, vz_delta, landing_script, flags);
+    return D_801FE46C[SELF(Actor)->work[1]](entry, dir_x, dir_y, vz_start, vz_delta, landing_script, flags);
 }
 
 MATCH s8 func_801FD3BC(Actor* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags) {
@@ -206,7 +206,7 @@ MATCH s8 func_801FD3BC(Actor* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_de
     s32 absY;
     u8  span;
 
-    size = g_RouteSpeedScale[entry->work1];
+    size = g_RouteSpeedScale[entry->work[1]];
     if (size == 0) {
         return 0;
     }
@@ -222,16 +222,16 @@ MATCH s8 func_801FD3BC(Actor* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_de
     } else {
         SELF(Actor)->param.unk_0B = 0;
     }
-    SELF(Actor)->work4 = 16 / size;
-    SELF(Actor)->vel.z = vz_start << 8;
+    SELF(Actor)->unk_0A = 16 / size;
+    SELF(Actor)->vel.z  = vz_start << 8;
     if (span != 0) {
-        SELF(Actor)->vel.x = (dir_x << 15) / (SELF(Actor)->work4 * span);
-        SELF(Actor)->vel.y = (dir_y << 15) / (SELF(Actor)->work4 * span);
+        SELF(Actor)->vel.x = (dir_x << 15) / (SELF(Actor)->unk_0A * span);
+        SELF(Actor)->vel.y = (dir_y << 15) / (SELF(Actor)->unk_0A * span);
     } else {
         SELF(Actor)->vel.y = 0;
         SELF(Actor)->vel.x = 0;
     }
-    SELF(Actor)->work1 = 1;
+    SELF(Actor)->work[1] = 1;
     return 1;
 }
 
@@ -245,13 +245,13 @@ MATCH s8 func_801FD568(Actor* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_de
     work              = SELF(Actor);
     speed             = work->vel.z;
     sum               = work->pos.x.fixed;
-    count             = work->work4 - 1;
+    count             = work->unk_0A - 1;
     work->pos.x.fixed = sum + work->vel.x;
     work->pos.y.fixed += work->vel.y;
     COORD_INT(work->pos.z) += work->vel.z >> 8;
-    work->work4 = count;
-    work->vel.z = speed + vz_delta;
-    height      = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
+    work->unk_0A = count;
+    work->vel.z  = speed + vz_delta;
+    height       = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     if (SELF(Actor)->vel.z < 0 && height > COORD_INT(SELF(Actor)->pos.z) + 576) {
         COORD_INT(SELF(Actor)->pos.z) = height + 576;
     }
@@ -259,13 +259,13 @@ MATCH s8 func_801FD568(Actor* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_de
         SELF(Actor)->mirror = flags != 0;
         Script_Request(landing_script);
     }
-    if (SELF(Actor)->work4 == 0) {
+    if (SELF(Actor)->unk_0A == 0) {
         if (SELF(Actor)->param.unk_0B != 0) {
-            SELF(Actor)->work4 = 0x10 / g_RouteSpeedScale[entry->work1];
+            SELF(Actor)->unk_0A = 0x10 / g_RouteSpeedScale[entry->work[1]];
             SELF(Actor)->param.unk_0B -= 1;
         } else {
             Actor_ApplyVelocity();
-            SELF(Actor)->work1 = 2;
+            SELF(Actor)->work[1] = 2;
         }
     }
     return 1;
@@ -283,7 +283,7 @@ MATCH s8 func_801FD748(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta
         return 1;
     }
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) + 0x240;
-    SELF(Actor)->work1            = 0;
+    SELF(Actor)->work[1]          = 0;
     return 0;
 }
 

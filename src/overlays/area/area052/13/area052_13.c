@@ -18,8 +18,8 @@ MATCH void func_801F2D08(void) {
         }
         slot++;
     }
-    SELF(Actor)->work3 = 0;
-    SELF(Actor)->timer = 0;
+    SELF(Actor)->work[3] = 0;
+    SELF(Actor)->timer   = 0;
     Area_ClearEffectRows();
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
     SELF(Actor)->header.mode++;
@@ -32,10 +32,10 @@ MATCH void func_801F2DCC(void) {
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer == 4) {
         SELF(Actor)->timer = 0;
-        SELF(Actor)->work3 += 1;
+        SELF(Actor)->work[3] += 1;
     }
     Area_UpdateEffectRows();
-    if (SELF(Actor)->work3 == SELF(Actor)->param.unk_0B) {
+    if (SELF(Actor)->work[3] == SELF(Actor)->param.unk_0B) {
         SELF(Actor)->header.mode += 1;
     }
 }

@@ -204,7 +204,7 @@ MATCH void Scene_Scenario15RedFadeRun(void) {
 /* func_801D1420 */
 MATCH void Scene_Scenario15RedFadeStart(void) {
     SELF(Actor)->timer       = 0;
-    SELF(Actor)->work3       = 0x10;
+    SELF(Actor)->work[3]     = 0x10;
     SELF(Actor)->header.mode = SELF(Actor)->header.mode + 1;
 }
 

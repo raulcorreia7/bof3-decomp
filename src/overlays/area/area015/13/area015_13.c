@@ -28,7 +28,7 @@ MATCH void Area_EnableAllDrawFlags(void) {
 
 /* func_801F2D78 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->work1);
+    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->work[1]);
 }
 
 #include "common/util.h"
@@ -37,22 +37,22 @@ MATCH void Area_RunSubStep(void) {
 MATCH void func_801F2DBC(void) {
     s32 idx;
 
-    idx                = (g_FrameCount & 0x2) >> 1;
-    SELF(Actor)->work4 = RANDOM_MASK(7);
-    idx                = idx * 2;
+    idx                 = (g_FrameCount & 0x2) >> 1;
+    SELF(Actor)->unk_0A = RANDOM_MASK(7);
+    idx                 = idx * 2;
     Script_Request(D_801F40F8[idx]);
-    SELF(Actor)->mirror = D_801F40F9[idx];
-    SELF(Actor)->work1  = 1;
+    SELF(Actor)->mirror  = D_801F40F9[idx];
+    SELF(Actor)->work[1] = 1;
     g_ScriptState->cursor -= 2;
 }
 
 MATCH void func_801F2E60(void) {
-    if (SELF(Actor)->work4-- == 0) {
-        SELF(Actor)->work1 = 0;
+    if (SELF(Actor)->unk_0A-- == 0) {
+        SELF(Actor)->work[1] = 0;
     }
     if (g_ScenarioState.timer_06 == 0) {
-        SELF(Actor)->work1 = 0;
-        SELF(Actor)->work4 = 0;
+        SELF(Actor)->work[1] = 0;
+        SELF(Actor)->unk_0A  = 0;
     } else {
         g_ScriptState->cursor -= 2;
     }
@@ -60,7 +60,7 @@ MATCH void func_801F2E60(void) {
 
 /* func_801F2EE8 */
 MATCH void Area_RunSubStep_801F2EE8(void) {
-    SYS_DISPATCH_BYTE(D_801F40FC, SELF(Actor)->work1);
+    SYS_DISPATCH_BYTE(D_801F40FC, SELF(Actor)->work[1]);
 }
 
 #include "common/util.h"
@@ -69,11 +69,11 @@ MATCH void Area_RunSubStep_801F2EE8(void) {
 MATCH void func_801F2F2C(void) {
     s32 idx;
 
-    idx                = (g_FrameCount & 0x2) >> 1;
-    SELF(Actor)->work4 = RANDOM_MASK(7);
-    idx                = idx * 2;
+    idx                 = (g_FrameCount & 0x2) >> 1;
+    SELF(Actor)->unk_0A = RANDOM_MASK(7);
+    idx                 = idx * 2;
     Script_Request(D_801F40F8[idx + 12]);
-    SELF(Actor)->mirror = D_801F40F9[idx + 12];
-    SELF(Actor)->work1  = 1;
+    SELF(Actor)->mirror  = D_801F40F9[idx + 12];
+    SELF(Actor)->work[1] = 1;
     g_ScriptState->cursor -= 2;
 }

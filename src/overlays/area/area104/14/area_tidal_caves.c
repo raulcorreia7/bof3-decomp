@@ -203,7 +203,7 @@ MATCH void func_801F5B24(void) {
     u8     count;
 
     work  = SELF(Actor);
-    count = work->work4;
+    count = work->unk_0A;
     if (count == 0) {
         work->pos.x.fixed = g_Game.members[0].pos.x.fixed;
         work->pos.y.fixed = g_Game.members[0].pos.y.fixed;
@@ -212,7 +212,7 @@ MATCH void func_801F5B24(void) {
         SELF(Actor)->header.mode += 1;
         return;
     }
-    work->work4 = count - 1;
+    work->unk_0A = count - 1;
 }
 
 #include "overlays/area/shared/Area_DrawRisingGroundQuad.h"
@@ -291,7 +291,7 @@ MATCH void func_801F60C0(void) {
         g_GameFlags &= ~GAME_FLAG_MENU_LOCK;
         Actor_Clear();
     } else if (g_GameStateIndex == GAME_REQUEST_IDLE && g_Game.members[0].header.mode == 0xC) {
-        if (SELF(Actor)->work4 == 0) {
+        if (SELF(Actor)->unk_0A == 0) {
             if (SELF(Actor)->timer == 0) {
                 Game_RequestAreaChange(AREA_ID_STEEL_BEACH_MAP, 0x190000, 0x2D0000, FACING_LEFT);
                 g_GameFlags &= ~GAME_FLAG_MENU_LOCK;
@@ -299,9 +299,9 @@ MATCH void func_801F60C0(void) {
                 return;
             }
             SELF(Actor)->timer--;
-            SELF(Actor)->work4 = 0x1D;
+            SELF(Actor)->unk_0A = 0x1D;
         } else {
-            SELF(Actor)->work4--;
+            SELF(Actor)->unk_0A--;
         }
     }
     /* FAKE: the prototype takes u8, which zero-extends; retail calls without it and sign-extends. */
@@ -313,9 +313,9 @@ MATCH void func_801F60C0(void) {
     } else {
         digit = 0;
     }
-    digit += (u8)(SELF(Actor)->work4 % 3) * 3;
+    digit += (u8)(SELF(Actor)->unk_0A % 3) * 3;
     digit = digit < 0 ? 0 : digit < 10 ? digit : 9;
-    sprintf(g_UITextFormatBuffer, D_801F2C08, SELF(Actor)->timer, (u8)(SELF(Actor)->work4 / 3), digit);
+    sprintf(g_UITextFormatBuffer, D_801F2C08, SELF(Actor)->timer, (u8)(SELF(Actor)->unk_0A / 3), digit);
     g_UITextFormatBuffer[2] = 0x8F;
     if (SELF(Actor)->timer < 10 && (g_FrameCount & 4)) {
         UI_TextDrawAscii(0x8E, 0x30, UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);

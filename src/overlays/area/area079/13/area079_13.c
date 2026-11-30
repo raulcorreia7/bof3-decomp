@@ -90,7 +90,7 @@ MATCH void Area_AnswerPickScript_801F2DE4(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2E24 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->work1);
+    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->work[1]);
 }
 
 MATCH void func_801F2E68(void) {
@@ -103,12 +103,12 @@ MATCH void func_801F2EA8(void) {
     Actor* work;
 
     work = g_Self;
-    if (work->work4 != 0) {
-        work->pos.x.fixed += D_801F4C84[work->work4 & 0xF] << 11;
-        work->pos.y.fixed -= D_801F4C84[work->work4 & 0xF] << 11;
-        work->work4 -= 1;
+    if (work->unk_0A != 0) {
+        work->pos.x.fixed += D_801F4C84[work->unk_0A & 0xF] << 11;
+        work->pos.y.fixed -= D_801F4C84[work->unk_0A & 0xF] << 11;
+        work->unk_0A -= 1;
         g_GameState->u.field.unk_122 -= 2;
     } else {
-        work->work1 = 0;
+        work->work[1] = 0;
     }
 }

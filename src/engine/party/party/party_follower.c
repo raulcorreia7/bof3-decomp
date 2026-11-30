@@ -18,7 +18,7 @@ MATCH void func_801BBE98(void) {
     Actor_ClearVelocity();
 
     work                = SELF(Actor);
-    work->work3         = work->work2 - 1;
+    work->work[3]       = work->work[2] - 1;
     work2               = SELF(Actor);
     work->unk_18        = 0;
     work->unk_1C        = 0;

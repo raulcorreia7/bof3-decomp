@@ -13,9 +13,9 @@ MATCH void func_801F6FAC(void) {
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->mirror       = 0;
     SELF(Actor)->timer        = 0;
-    SELF(Actor)->work4        = 0x1E;
+    SELF(Actor)->unk_0A       = 0x1E;
     SELF(Actor)->draw_layer   = 1;
-    Script_Select((u8)(SELF(Actor)->work3 - 0x4E));
+    Script_Select((u8)(SELF(Actor)->work[3] - 0x4E));
     SELF(Actor)->header.mode = 1;
 }
 
@@ -71,14 +71,14 @@ MATCH void func_801F719C(void) {
         Area_AddActor();
     }
     if (((SELF(Actor)->option_flags >> 1) & 1) == 0) {
-        sprintf((char*)g_UITextFormatBuffer, g_FormatString, Item_GetRecord(ITEM_CATEGORY_ITEM, SELF(Actor)->work3));
+        sprintf((char*)g_UITextFormatBuffer, g_FormatString, Item_GetRecord(ITEM_CATEGORY_ITEM, SELF(Actor)->work[3]));
         UI_TextDraw((s16)((u16)g_ItemWindowBoxes[1].signed_box.x + 4), (s16)((u16)g_ItemWindowBoxes[1].signed_box.y + 2), UI_TEXT_NORMAL, 8, g_UITextFormatBuffer);
-        sprintf((char*)g_UITextFormatBuffer, D_801F6C08, (u16)Item_Count(ITEM_CATEGORY_ITEM, SELF(Actor)->work3, 0));
+        sprintf((char*)g_UITextFormatBuffer, D_801F6C08, (u16)Item_Count(ITEM_CATEGORY_ITEM, SELF(Actor)->work[3], 0));
         UI_TextDraw((s16)((u16)g_ItemWindowBoxes[1].signed_box.x + 0x48), (s16)((u16)g_ItemWindowBoxes[1].signed_box.y + 2), UI_TEXT_NORMAL, 2, g_UITextFormatBuffer);
     }
     func_801F781C((u16)g_ItemWindowBoxes[2].signed_box.x + 1, (u16)g_ItemWindowBoxes[2].signed_box.y + 1, 0x80, 0x68);
-    if (SELF(Actor)->work4 != 0) {
-        SELF(Actor)->work4--;
+    if (SELF(Actor)->unk_0A != 0) {
+        SELF(Actor)->unk_0A--;
     } else if (g_PadStates[0].held != 0) {
         SELF(Actor)->header.mode = 3;
     }
@@ -125,7 +125,7 @@ MATCH void Scene_RunActorMode(void) {
 }
 
 MATCH void func_801F755C(void) {
-    SELF(Actor)->work3 = 0x4E;
+    SELF(Actor)->work[3] = 0x4E;
     func_801F6FAC();
     SELF(Actor)->header.step = 0;
 }
@@ -141,22 +141,22 @@ MATCH void func_801F7590(void) {
         }
         SELF(Actor)->header.step &= 7;
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
-        SELF(Actor)->work3 = (SELF(Actor)->header.step & 7) + 0x4E;
-        Script_Select(SELF(Actor)->work3 - 0x4E);
+        SELF(Actor)->work[3] = (SELF(Actor)->header.step & 7) + 0x4E;
+        Script_Select(SELF(Actor)->work[3] - 0x4E);
     }
     if (g_PadStates[0].pressed & PADRleft) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
-        SELF(Actor)->work4       = 20;
+        SELF(Actor)->unk_0A      = 20;
         SELF(Actor)->header.mode = 2;
     } else if (g_PadStates[0].pressed & PADRup) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
         SELF(Actor)->header.mode = 3;
     } else if (g_PadStates[0].pressed & PADRdown) {
-        if (Item_Count(ITEM_CATEGORY_ITEM, SELF(Actor)->work3, 0) & 0xFFFF) {
+        if (Item_Count(ITEM_CATEGORY_ITEM, SELF(Actor)->work[3], 0) & 0xFFFF) {
             if (D_80144908[SELF(Actor)->header.step] < 100) {
                 D_80144908[SELF(Actor)->header.step]++;
             }
-            Item_Remove(ITEM_CATEGORY_ITEM, SELF(Actor)->work3, 1, 0);
+            Item_Remove(ITEM_CATEGORY_ITEM, SELF(Actor)->work[3], 1, 0);
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 10));
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 13));
@@ -170,8 +170,8 @@ MATCH void func_801F7758(void) {
     rect = &g_ItemWindowBoxes[2];
     UI_WindowDrawPanelBox(rect->signed_box.x, rect->signed_box.y, (u8)rect->signed_box.w, (u8)rect->signed_box.h);
     func_801F781C((u16)rect->signed_box.x + 1, (u16)rect->signed_box.y + 1, 128, 104);
-    if (SELF(Actor)->work4 != 0) {
-        SELF(Actor)->work4--;
+    if (SELF(Actor)->unk_0A != 0) {
+        SELF(Actor)->unk_0A--;
     } else if (g_PadStates[0].pressed != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
         SELF(Actor)->header.mode = 1;

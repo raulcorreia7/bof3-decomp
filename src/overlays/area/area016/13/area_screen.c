@@ -35,7 +35,7 @@ MATCH void Area_RunStep(void) {
 
 /* func_801F368C */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->work0);
+    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->work[0]);
 }
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"

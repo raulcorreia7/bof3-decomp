@@ -27,9 +27,9 @@ MATCH void func_801B016C(void) {
     work->unk_18  = 0;
     work->unk_1C  = 0;
     work->gravity = 0;
-    work2->work4  = 0;
+    work2->unk_0A = 0;
 
-    SELF(Actor)->work3        = 0;
+    SELF(Actor)->work[3]      = 0;
     SELF(Actor)->option_flags = 0;
     SELF(Actor)->param.unk_0B = 0;
 
@@ -73,7 +73,7 @@ MATCH void func_801B036C(void) {
             !(Game_RequestPersonalAction() & BYTE_MASK) && !(Game_CameraLookRequest() & BYTE_MASK) && !(Game_SceneCameraRequest() & BYTE_MASK) && (g_Game.input != 0)) {
             Game_GetInput();
             SELF(Actor)->option_flags = 0;
-            SELF(Actor)->work4        = 2;
+            SELF(Actor)->unk_0A       = 2;
             SELF(Actor)->param.unk_0B = 0;
             Actor_RequestRoute(SELF(Actor)->direction);
             SELF(Actor)->header.step = 1;
@@ -98,9 +98,9 @@ MATCH void func_801B0568(void) {
     if (!GAME_SCRIPT_ACTIVE() && !(g_AreaWalkFlags & AREA_WALK_ENTRY_PENDING) && !(func_801B6258() & BYTE_MASK) && !(Game_LeaderSwitchRequest() & BYTE_MASK) &&
         !(Game_MenuRequestField() & BYTE_MASK) && !(Game_RequestPersonalAction() & BYTE_MASK) && !(Game_CameraLookRequest() & BYTE_MASK) && !(Game_SceneCameraRequest() & BYTE_MASK)) {
         tmp9 = SELF(Actor);
-        tmp4 = tmp9->work4;
+        tmp4 = tmp9->unk_0A;
         if (tmp4 != 0) {
-            tmp9->work4 = (tmp4 - 1);
+            tmp9->unk_0A = (tmp4 - 1);
             return;
         }
         if (!(Game_GetInput() & BYTE_MASK)) {
@@ -159,22 +159,22 @@ MATCH void func_801B0568(void) {
             SELF(Actor)->param.unk_0B = 0;
             if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
                 if (g_Game.walk_flags & (AREA_WALK_TRANSITION | 0x2000)) {
-                    tmp5        = SELF(Actor);
-                    tmp1        = tmp5->timer;
-                    tmp2        = tmp5->pos.x.fixed + (tmp5->vel.x * tmp1);
-                    tmp10       = tmp5->pos.y.fixed + (tmp5->vel.y * tmp1);
-                    tmp5->work3 = (tmp5->work3 - 1);
-                    if ((SELF(Actor)->work3 == 0) || (Area_CellGetCode((tmp2 >> 0x10), (tmp10 >> 0x10)) & BYTE_MASK)) {
+                    tmp5          = SELF(Actor);
+                    tmp1          = tmp5->timer;
+                    tmp2          = tmp5->pos.x.fixed + (tmp5->vel.x * tmp1);
+                    tmp10         = tmp5->pos.y.fixed + (tmp5->vel.y * tmp1);
+                    tmp5->work[3] = (tmp5->work[3] - 1);
+                    if ((SELF(Actor)->work[3] == 0) || (Area_CellGetCode((tmp2 >> 0x10), (tmp10 >> 0x10)) & BYTE_MASK)) {
                         g_EncounterSteps = 0;
                         g_AreaWalkFlags &= ~(AREA_WALK_TRANSITION | 0x2000);
                         Area_EncounterRollThreshold(0U);
                     }
                 } else if (Area_EncounterCanStart() & BYTE_MASK) {
                     func_801B6418();
-                    g_GameEntryPosX    = TO_COORD(25);
-                    g_GameEntryPosY    = TO_COORD(25);
-                    g_GameEntryFacing  = 4;
-                    SELF(Actor)->work3 = 4U;
+                    g_GameEntryPosX      = TO_COORD(25);
+                    g_GameEntryPosY      = TO_COORD(25);
+                    g_GameEntryFacing    = 4;
+                    SELF(Actor)->work[3] = 4U;
                     g_Game.walk_flags |= AREA_WALK_TRANSITION;
                 }
             }
@@ -206,9 +206,9 @@ MATCH void func_801B0568(void) {
             tmp7                     = SELF(Actor);
             tmp2                     = tmp7->direction;
             if ((tmp2 == FACING_UP) || (tmp2 == FACING_LEFT)) {
-                tmp7->work0 = PARTY_LADDER_TRANSIT_UP;
+                tmp7->work[0] = PARTY_LADDER_TRANSIT_UP;
             } else {
-                tmp7->work0 = PARTY_LADDER_TRANSIT_DOWN;
+                tmp7->work[0] = PARTY_LADDER_TRANSIT_DOWN;
             }
             g_Game.current->u.field.mode.value                = 3;
             g_Game.current->status.field.flags.unsigned_value = (g_Game.current->status.field.flags.unsigned_value | 0x2);

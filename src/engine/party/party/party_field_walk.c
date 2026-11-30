@@ -4,7 +4,7 @@
 /* func_801B91CC */
 /* Runs the floor damage sub-step the actor's unk_03 selects. */
 MATCH void Party_FloorDamageRun(void) {
-    g_PartyFloorDamageStepHandlers[SELF(Actor)->work0]();
+    g_PartyFloorDamageStepHandlers[SELF(Actor)->work[0]]();
 }
 
 /* func_801B9210 */
@@ -15,7 +15,7 @@ MATCH void Party_FloorDamageStart(void) {
     s32 v;
 
     if (SELF(Actor)->tint.bytes.flags != 0) {
-        GFX_PaletteLoad((GAME_PALETTE_STAGE + (SELF(Actor)->work2 << 6)), 0);
+        GFX_PaletteLoad((GAME_PALETTE_STAGE + (SELF(Actor)->work[2] << 6)), 0);
         SELF(Actor)->header.flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
         SELF(Actor)->tint.bytes.flags = 0;
         ACTOR_CLEAR_TINT();
@@ -25,7 +25,7 @@ MATCH void Party_FloorDamageStart(void) {
         SELF(Actor)->pos.x.fixed      = (SELF(Actor)->pos.x.fixed + 0x4800) & ~0x7FFF;
         SELF(Actor)->pos.y.fixed      = (SELF(Actor)->pos.y.fixed + 0x4800) & ~0x7FFF;
         COORD_INT(SELF(Actor)->pos.z) = Area_HeightReadStep(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->direction);
-        if (SELF(Actor)->work2 == 0) {
+        if (SELF(Actor)->work[2] == 0) {
             v                           = SELF(Actor)->pos.x.fixed;
             g_AreaCamera.scroll_x.fixed = v;
             v                           = SELF(Actor)->pos.y.fixed;
@@ -50,10 +50,10 @@ MATCH void Party_FloorDamageStart(void) {
     }
     Party_FloorDamageApply(SELF(Actor)->param.unk_0B);
     SELF(Actor)->direction = saved;
-    SELF(Actor)->work4     = 8;
+    SELF(Actor)->unk_0A    = 8;
     Script_Request(SELF(Actor)->direction);
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 8));
-    SELF(Actor)->work0++;
+    SELF(Actor)->work[0]++;
 }
 
 /* func_801B9478 */
@@ -72,11 +72,11 @@ MATCH void Party_FloorDamageBlink(void) {
         }
     }
     work      = SELF(Actor);
-    countdown = work->work4;
+    countdown = work->unk_0A;
     if (countdown != 0) {
-        work->work4 = (countdown - 1);
-        flag_work   = SELF(Actor);
-        if (flag_work->work4 & 0x1) {
+        work->unk_0A = (countdown - 1);
+        flag_work    = SELF(Actor);
+        if (flag_work->unk_0A & 0x1) {
             flag_work->header.flags = (flag_work->header.flags & ~ACTOR_FLAG_HIDDEN);
             return;
         }
@@ -86,7 +86,7 @@ MATCH void Party_FloorDamageBlink(void) {
     work->header.flags       = (work->header.flags & ~ACTOR_FLAG_HIDDEN);
     SELF(Actor)->header.mode = 1;
     SELF(Actor)->header.step = 0;
-    SELF(Actor)->work0       = 0;
+    SELF(Actor)->work[0]     = 0;
 }
 
 MATCH s32 func_801B9598(void) {

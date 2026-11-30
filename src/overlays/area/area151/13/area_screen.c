@@ -117,7 +117,7 @@ MATCH void Area_SlideHUDBannerLeft(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F35FC */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->work0);
+    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->work[0]);
 }
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
@@ -129,7 +129,7 @@ MATCH void Area_RaiseHUDBanner(void) {
     scratch = SELF(Actor);
     scratch->screen_y -= 0xA;
     if (scratch->screen_y < 0xC9) {
-        scratch->work0++;
+        scratch->work[0]++;
     }
 
     if (D_801454F2 != 0 && SELF(Actor)->param.unk_0B != 0) {
@@ -142,7 +142,7 @@ MATCH void Area_RaiseHUDBanner(void) {
         goto done;
     }
 force:
-    SELF(Actor)->work0 = 3;
+    SELF(Actor)->work[0] = 3;
 done:
     Area_DrawHUDBanner(92, (SELF(Actor))->screen_y);
 }
@@ -158,11 +158,11 @@ MATCH void Area_StepHUDBannerDown(void) {
     scratch = SELF(Actor);
     scratch->screen_y += 0xA;
     if (scratch->screen_y >= 0xF0) {
-        scratch->work0 = 0;
+        scratch->work[0] = 0;
     }
     if (D_801454F2 == 0 && g_GameStateIndex != GAME_REQUEST_MESSAGE && GAME_SCRIPT_ACTIVE() == 0) {
-        armed              = 1;
-        SELF(Actor)->work0 = armed;
+        armed                = 1;
+        SELF(Actor)->work[0] = armed;
     }
     Area_DrawHUDBanner(92, SELF(Actor)->screen_y);
 }
