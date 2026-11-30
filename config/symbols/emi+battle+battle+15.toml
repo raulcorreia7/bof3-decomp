@@ -490,6 +490,8 @@ D_800B6D00 = { addr = 0x800B6D00, source = "func_800B0118 selects a D_800B6C90 o
 g_BattleChoiceBoxMarker = { addr = 0x800B6D20, source = "sprite run Battle_DrawChoiceBoxes draws on every box that is not fixed" }
 g_BattleChoiceFixedMarker = { addr = 0x800B6D28, source = "sprite run Battle_DrawChoiceBoxes draws on the box the selection has fixed" }
 g_BattleChoiceLabels = { addr = 0x800B6D30, source = "the three choice box labels Data, Pick and Best, three words each; read only by Battle_DrawChoiceBoxes" }
+s_BattleFrameLeftRun = { addr = 0x800B6D44, source = "Sprite run of the left end of the battle list frame header, drawn by Battle_DrawTitledFrame." }
+s_BattleFrameRightRun = { addr = 0x800B6D50, source = "Sprite run of the right end of the battle list frame header." }
 s_BattleFrameTitles = { addr = 0x800B6D5C, source = "Titles of the battle panel frames." }
 s_BattleAbilityIcon = { addr = 0x800B6D68, source = "Ability icon index." }
 s_BattleAbilityLine1Run = { addr = 0x800B6D84, source = "Sprite run for the first line of the ability panel." }
