@@ -1,0 +1,673 @@
+/* The actor motion modes: wander, flee, chase, route and the request script. */
+#include "engine/game/00/game_00.h"
+
+/* func_801A0AE4 */
+MATCH void Actor_RunWander(Actor* record) {
+    u8     result;
+    u8     mode;
+    u8     param;
+    u8     saved;
+    u8     timer;
+    Actor* spad_a;
+    Actor* spad_b;
+    Actor* spad_c;
+    Actor* spad_d;
+    Actor* spad_e;
+
+    spad_a = SELF(Actor);
+    saved  = spad_a->direction;
+    g_ActorPaceStepRoutines[spad_a->header.step](record, 0, 1);
+    spad_b = SELF(Actor);
+    if (spad_b->timer == 0) {
+        mode  = record->unk_78;
+        param = g_RouteSpeedScale[mode];
+        if (record->unk_7B == 0) {
+            if ((mode != 0) && (g_ActorPaceStepRoutines[spad_b->header.step](record, param, 2) & BYTE_MASK)) {
+                Actor_TurnRandom(record);
+                if (SELF(Actor)->timer != 0) {
+                    timer = RANDOM_MASK(3) + 3;
+                    goto block_7;
+                }
+            }
+        } else {
+            g_ActorPaceStepRoutines[spad_b->header.step](record, param, 2);
+            timer = record->unk_7B - 1;
+        block_7:
+            record->unk_7B = timer;
+        }
+        result = Actor_FindFreeFacing(record);
+        if (((result & BYTE_MASK) != GAME_NONE) && (SELF(Actor)->timer != 0)) {
+            spad_c                   = SELF(Actor);
+            spad_c->unk_03           = spad_c->header.mode;
+            SELF(Actor)->header.mode = ACTOR_MODE_TURN;
+            record->unk_79           = result;
+            SELF(Actor)->direction   = (saved & 0x7);
+            spad_d                   = SELF(Actor);
+            spad_d->unk_0A           = 0;
+            spad_d->timer            = 0U;
+            Actor_RunTurn(record);
+            spad_e = SELF(Actor);
+            if (spad_e->header.mode != ACTOR_MODE_TURN) {
+                spad_e->direction = saved;
+                goto block_14;
+            }
+        } else {
+            SELF(Actor)->timer     = 0U;
+            SELF(Actor)->direction = saved;
+        block_14:
+            func_801A2AE4(record, saved);
+            goto block_15;
+        }
+    } else {
+    block_15:
+        Area_SetXFixed(record);
+    }
+}
+
+/* func_801A0CFC */
+/* Mode 1: walks away from the leader once the leader is inside the actor's box. */
+MATCH void Actor_RunFlee(Actor* entity) {
+    s32    value;
+    Actor* work;
+    u8     saved;
+    u8     mode;
+    u8     param;
+
+    saved = SELF(Actor)->direction;
+    g_ActorPaceStepRoutines[SELF(Actor)->header.step](entity, 0, 1);
+    if (SELF(Actor)->timer != 0) {
+        Area_SetXFixed(entity);
+        return;
+    }
+    mode  = entity->unk_78;
+    param = g_RouteSpeedScale[mode];
+    if (entity->unk_7B == 0) {
+        if (mode == 0) {
+            return;
+        }
+        if (g_ActorPaceStepRoutines[SELF(Actor)->header.step](entity, param, 2) != 0) {
+            value = ((s32 (*)(Actor*))Actor_PickFleeFacing)(entity);
+            if (SELF(Actor)->timer != 0) {
+                entity->unk_7B = (RANDOM_MASK(3) + 3);
+            }
+        } else {
+            value = 0xFF;
+        }
+    } else {
+        g_ActorPaceStepRoutines[SELF(Actor)->header.step](entity, param, 2);
+        value = ((s32 (*)(Actor*, s32))Actor_PickFacingByLeaderDistance)(entity, 1);
+        entity->unk_7B -= 1;
+    }
+    if (((value & BYTE_MASK) != GAME_NONE) && (SELF(Actor)->timer != 0)) {
+        SELF(Actor)->unk_03      = SELF(Actor)->header.mode;
+        SELF(Actor)->header.mode = ACTOR_MODE_TURN;
+        entity->unk_79           = (value & 0x7);
+        SELF(Actor)->direction   = (saved & 0x7);
+        work                     = SELF(Actor);
+        work->unk_0A             = 0;
+        work->timer              = 0;
+        Actor_RunTurn(entity);
+        if (SELF(Actor)->header.mode == ACTOR_MODE_TURN) {
+            return;
+        }
+        SELF(Actor)->direction = saved;
+    } else {
+        SELF(Actor)->timer     = 0;
+        SELF(Actor)->direction = saved;
+    }
+    func_801A2AE4(entity, saved);
+    Area_SetXFixed(entity);
+}
+
+/* func_801A0F24 */
+/* Mode 2: walks toward the leader once the leader is inside the actor's box. */
+MATCH void Actor_RunChase(Actor* record) {
+    u8     result;
+    u8     mode;
+    u8     param;
+    u8     saved;
+    Actor* spad_e;
+    Actor* spad_d;
+    Actor* spad_c;
+    Actor* spad_a;
+    Actor* spad_b;
+
+    spad_a = SELF(Actor);
+    saved  = spad_a->direction;
+    g_ActorPaceStepRoutines[spad_a->header.step](record, 0, 1);
+    spad_b = SELF(Actor);
+    if (spad_b->timer == 0) {
+        mode  = record->unk_78;
+        param = g_RouteSpeedScale[mode];
+        if (record->unk_7B == 0) {
+            if (mode != 0) {
+                if (g_ActorPaceStepRoutines[spad_b->header.step](record, param, 2) & BYTE_MASK) {
+                    result = Actor_PickChaseFacing(record);
+                    if (SELF(Actor)->timer != 0) {
+                        record->unk_7B = RANDOM_MASK(3) + 3;
+                    }
+                } else {
+                    result = 0xFF;
+                }
+                goto block_8;
+            }
+        } else {
+            g_ActorPaceStepRoutines[spad_b->header.step](record, param, 2);
+            result = Actor_PickFacingByLeaderDistance(record, 0U);
+            record->unk_7B -= 1;
+        block_8:
+            if (((result & BYTE_MASK) != GAME_NONE) && (spad_c = SELF(Actor), (spad_c->timer != 0))) {
+                spad_c->unk_03           = spad_c->header.mode;
+                SELF(Actor)->header.mode = ACTOR_MODE_TURN;
+                record->unk_79           = result & 0x7;
+                SELF(Actor)->direction   = (saved & 0x7);
+                spad_d                   = SELF(Actor);
+                spad_d->unk_0A           = 0;
+                spad_d->timer            = 0U;
+                Actor_RunTurn(record);
+                spad_e = SELF(Actor);
+                if (spad_e->header.mode != ACTOR_MODE_TURN) {
+                    spad_e->direction = saved;
+                    goto block_13;
+                }
+            } else {
+                SELF(Actor)->timer     = 0U;
+                SELF(Actor)->direction = saved;
+            block_13:
+                func_801A2AE4(record, saved);
+                goto block_14;
+            }
+        }
+    } else {
+    block_14:
+        Area_SetXFixed(record);
+    }
+}
+
+/* func_801A114C */
+/* Mode 3: walks as mode 0 but turns only to facings that stay inside its box around the spawn position. */
+MATCH void Actor_RunWanderHome(Actor* record) {
+    u8     result;
+    u8     mode;
+    u8     param;
+    u8     saved;
+    u8     timer;
+    Actor* spad_e;
+    Actor* spad_d;
+    Actor* spad_c;
+    Actor* spad_a;
+    Actor* spad_b;
+
+    spad_a = SELF(Actor);
+    saved  = spad_a->direction;
+    g_ActorPaceStepRoutines[spad_a->header.step](record, 0, 1);
+    spad_b = SELF(Actor);
+    if (spad_b->timer == 0) {
+        mode  = record->unk_78;
+        param = g_RouteSpeedScale[mode];
+        if (record->unk_7B == 0) {
+            if ((mode != 0) && (g_ActorPaceStepRoutines[spad_b->header.step](record, param, 2) & BYTE_MASK)) {
+                Actor_TurnRandom(record);
+                if (SELF(Actor)->timer != 0) {
+                    timer = RANDOM_MASK(3) + 3;
+                    goto block_7;
+                }
+            }
+        } else {
+            g_ActorPaceStepRoutines[spad_b->header.step](record, param, 2);
+            timer = record->unk_7B - 1;
+        block_7:
+            record->unk_7B = timer;
+        }
+        result = Actor_FindFreeFacing(record);
+        if (((result & BYTE_MASK) != GAME_NONE) && (SELF(Actor)->timer != 0) && (Actor_IsAheadInHomeBox(record) & BYTE_MASK)) {
+            spad_c                   = SELF(Actor);
+            spad_c->unk_03           = spad_c->header.mode;
+            SELF(Actor)->header.mode = ACTOR_MODE_TURN;
+            record->unk_79           = result;
+            SELF(Actor)->direction   = (saved & 0x7);
+            spad_d                   = SELF(Actor);
+            spad_d->unk_0A           = 0;
+            spad_d->timer            = 0U;
+            Actor_RunTurn(record);
+            spad_e = SELF(Actor);
+            if (spad_e->header.mode != ACTOR_MODE_TURN) {
+                spad_e->direction = saved;
+                goto block_14;
+            }
+        } else {
+            SELF(Actor)->timer     = 0U;
+            SELF(Actor)->direction = saved;
+        block_14:
+            func_801A2AE4(record, saved);
+            goto block_15;
+        }
+    } else {
+    block_15:
+        Area_SetXFixed(record);
+    }
+}
+
+/* func_801A1384 */
+/* Mode 4: runs the route script row of the area, starting its moves and fades. */
+MATCH void Actor_RunRoute(void* entity) {
+    u8* rec;
+    u8* sub;
+    u8  sel;
+    u8  rate;
+    u8  savedFlag;
+    u16 savedState;
+    u8  savedRoute;
+    u8  mode;
+
+    rec        = entity;
+    savedRoute = SELF(Actor)->direction;
+    savedState = LOHU(rec[0x7E]);
+    savedFlag  = rec[0x76];
+    if (SELF(Actor)->timer != 0) {
+        goto only_update;
+    }
+    mode = rec[0x78];
+    rate = g_RouteSpeedScale[mode];
+    if (rec[0x7B] == 0) {
+        do {
+            sub = rec + 0x74;
+        } while (0); /* FAKE: the block holds the pointer setup. */
+        if (mode != 0) {
+            sel = Script_Run((ScriptState*)sub, (*(s32**)((u8*)g_AreaLoads[g_GameAreaId] + 0x10))[rec[0x77]]);
+            if (rec[0x75] != 0) {
+                Actor_StartRouteWait(sub);
+            }
+            if (sel == GAME_NONE) {
+                return;
+            }
+            if (SELF(Actor)->direction != sel) {
+                SELF(Actor)->direction = sel;
+                rec[0x74] |= ACTOR_INTERACTION_MOVING;
+            }
+            if (rec[0x7B] != 0) {
+                Actor* spad;
+                SELF(Actor)->unk_0A = (0x10 / rate);
+                rec[0x7B]--;
+                if (((SELF(Actor)->option_flags & ACTOR_OPT_NO_TARGET) == 0) && ((Actor_IsAheadOccupied((Actor*)rec) << 0x18) != 0)) {
+                    SELF(Actor)->direction &= 7;
+                    rec[0x76] = savedFlag;
+                    rec[0x7B] = 0;
+                    rec[0x74] |= ACTOR_INTERACTION_MOVING | ACTOR_INTERACTION_SCRIPT_REQUEST;
+                    spad            = SELF(Actor);
+                    LOHU(rec[0x7E]) = savedState;
+                    spad->timer     = 0;
+                    return;
+                }
+            } else if ((SELF(Actor)->unk_06 == 0x0A) && ((LOW(rec[0x74]) & 0x88) == 8)) {
+                SELF(Actor)->unk_0A = (0x10 / rate);
+                SELF(s32)[3]        = 0;
+                SELF(s32)[4]        = 0;
+                SELF(s32)[5]        = 0;
+            }
+            if ((rec[0x74] & ACTOR_INTERACTION_FADE_WHITE) != 0) {
+                SELF(Actor)->unk_03      = SELF(Actor)->header.mode;
+                SELF(Actor)->header.mode = ACTOR_MODE_FADE_WHITE;
+                SELF(Actor)->unk_04      = 0;
+            }
+            if ((rec[0x74] & ACTOR_INTERACTION_FADE_BLACK) != 0) {
+                SELF(Actor)->unk_03      = SELF(Actor)->header.mode;
+                SELF(Actor)->header.mode = ACTOR_MODE_FADE_BLACK;
+                SELF(Actor)->unk_04      = 0;
+            }
+        }
+    } else {
+        if (((SELF(Actor)->option_flags & ACTOR_OPT_NO_TARGET) == 0) && ((Actor_IsAheadOccupied((Actor*)rec) << 0x18) != 0)) {
+            SELF(Actor)->direction &= 7;
+            rec[0x74]          = rec[0x74] | ACTOR_INTERACTION_MOVING | ACTOR_INTERACTION_SCRIPT_REQUEST;
+            SELF(Actor)->timer = 0;
+            return;
+        }
+        SELF(Actor)->unk_0A = (0x10 / rate);
+        rec[0x7B]--;
+        Area_MoveActorRoute(rec + 0x74, SELF(Actor)->direction & 0x7);
+        SELF(Actor)->direction |= 8;
+        rec[0x74] |= ACTOR_INTERACTION_MOVING;
+    }
+    func_801A2AE4((Actor*)rec, savedRoute);
+only_update:
+    Area_SetXFixed((Actor*)rec);
+}
+
+MATCH s32 func_801A17A0(u8* entry_record) {
+    u16    flags;
+    u8*    entry;
+    s32*   list;
+    u16    mode;
+    s32    result;
+    Actor* work;
+
+    flags = FIELD(u16, entry_record, 0x8u);
+    entry_record[0] &= 0xEF;
+    if (flags == 0xFFFF) {
+        return 0;
+    }
+    if (flags & 0x8000) {
+        entry = g_AreaLoads[g_GameAreaId];
+        list  = FIELD(s32*, entry, 0x4u);
+        Area_RunSetupRecords((u8*)list[flags & 0xFFF]);
+        if (FIELD(u16, entry_record, 0x8u) & 0x8000) {
+            goto stored;
+        }
+    }
+    mode = FIELD(u16, entry_record, 0x8u);
+    if ((mode & 0x2000) == 0) {
+        UI_MessageStartArea((s16)mode);
+    } else {
+        UI_MessageRequest(mode & 0xFFF);
+    }
+    g_GameStateIndex = GAME_REQUEST_MESSAGE;
+stored:
+    work                           = SELF(Actor);
+    FIELD(u16, entry_record, 0x8u) = flags;
+    if (work->option_flags & ACTOR_OPT_NO_SCRIPT_START) {
+        entry_record[0] &= 0xDF;
+        result = 1;
+    } else {
+        result = 1;
+    }
+    g_ScriptWorkRecord = g_CurrentActor;
+    return result;
+}
+
+MATCH void func_801A18C8(Actor* record) {
+    u8*    game_state;
+    Actor* work;
+    s32    state;
+
+    work       = record;
+    game_state = &g_GameStateIndex;
+    state      = GAME_REQUEST_MESSAGE;
+    if (*game_state != state) {
+        if (work->callback_index != GAME_NONE) {
+            Game_ScenarioDispatchRecord(record);
+        }
+        if (*game_state != state) {
+            if (SELF(Actor)->unk_06 == 5) {
+                D_8014865C          = ((s32)(-(((s32)work - (s32)g_Actors) * 0xD79435E5)) >> 3);
+                g_MenuStep.step     = 0;
+                g_MenuStep.sub_step = 0;
+                g_GameEntryState    = GAME_MODE_SHOP;
+                return;
+            }
+            if ((g_ScenarioState.flags_01 & SCENARIO_STATE_SCRIPT_ACTIVE) == 0) {
+                if ((SELF(Actor)->option_flags & ACTOR_OPT_ROUTE_LOCKED) == 0) {
+                    SELF(Actor)->direction = work->unk_79;
+                    work->interaction_flags |= ACTOR_INTERACTION_MOVING;
+                }
+                g_GameFlags &= ~GAME_FLAG_SCRIPT_ACTIVE;
+            }
+            work->interaction_flags &= ~ACTOR_INTERACTION_SCRIPT_PENDING;
+        }
+    }
+}
+
+/* func_801A1A24 */
+/* Mode 6: raises the script request bit every frame unless the live flag is 8. */
+MATCH void Actor_RunRequestScript(u8* record) {
+    Actor* work = SELF(Actor);
+
+    if (work->unk_06 != 8) {
+        record[0x74] |= ACTOR_INTERACTION_SCRIPT_REQUEST;
+    }
+}
+
+/* func_801A1A58 */
+/* Returns whether the cell ahead lies inside the actor's half extents around its spawn position. */
+MATCH bool Actor_IsAheadInHomeBox(Actor* actor) {
+    /* FAKE: entity base in a2. */
+    FAKE_REG(Actor*, entity, "a2");
+    /* FAKE: x delta in v0. */
+    FAKE_REG(s32, dx, "v0");
+    s32 dy_sum;
+    /* FAKE: retail resolves the y delta in v1. */
+    FAKE_REG(s32, dy_delta, "v1");
+    s32 bound_x;
+    s32 bound_y;
+    u8  route;
+
+    entity = actor;
+    route  = entity->direction;
+    /* FAKE: retail loads the route byte before the coordinate loads. */
+    FAKE_BARRIER();
+    dx = entity->pos.x.fixed;
+    dx += g_FacingStepOffsets[(route & 0x7)].x;
+    dy_sum = entity->pos.y.fixed;
+    dy_sum += g_FacingStepOffsets[route & 0x7].y;
+    dx = (dx >> 16) - FIELD(s16, entity, 0x82u);
+    /* FAKE: retail loads the x bound after the delta. */
+    FAKE_BARRIER();
+    bound_x = entity->ext.bounds.half_width;
+    dx      = ABS(dx);
+    /* The comparison result reuses bound_x's register in retail. */
+    bound_x = (bound_x < dx);
+    if (bound_x != 0) {
+        return 0;
+    }
+    dy_delta = (dy_sum >> 16) - FIELD(s16, entity, 0x86u);
+    bound_y  = entity->ext.bounds.half_height;
+    if (dy_delta < 0) {
+        dy_delta = -dy_delta;
+    }
+    return bound_y >= dy_delta;
+}
+
+/* func_801A1AE4 */
+/* Returns whether the area cell test rejects the cells ahead or an actor or party member stands there. */
+MATCH bool Actor_IsAheadBlocked(Actor* arg) {
+    u8  route;
+    s32 pos_x;
+    s32 pos_y;
+    s32 x;
+    s32 y;
+
+    route = arg->direction & 0x7;
+    pos_x = arg->pos.x.fixed + g_FacingStepOffsets[route].x;
+    x     = pos_x;
+    pos_y = arg->pos.y.fixed + g_FacingStepOffsets[route].y;
+    y     = pos_y;
+
+    if ((func_801A1BC0(arg) & BYTE_MASK) != 0u) {
+        return 1;
+    }
+
+    if (Actor_FindInRange(pos_x, pos_y, SELF(Actor)->voice_flags.scene_flag) == -1) {
+        return Game_GetPartySize(x, y, SELF(Actor)->voice_flags.scene_flag) != -1;
+    }
+
+    return 1;
+}
+
+/* Route movement step table in main-exe data: one 8-byte record per route {x step, y step}. */
+
+MATCH s32 func_801A1BC0(Actor* record) {
+    Actor* work;
+    u8     route;
+    s32    xstep;
+    s32    ystep;
+    s32    steps;
+    s32    x;
+    s32    y;
+    s32    result;
+    s32    next_x;
+    s32    next_y;
+
+    work   = SELF(Actor);
+    route  = work->direction & 0x7;
+    xstep  = g_FacingStepOffsets[route].x;
+    ystep  = g_FacingStepOffsets[route].y;
+    next_x = record->pos.x.fixed + xstep * (steps = work->voice_flags.scene_flag + 1);
+    x      = next_x;
+    next_y = record->pos.y.fixed + ystep * steps;
+    y      = next_y;
+
+    if (work->voice_flags.scene_flag == 0u) {
+        result = func_801A1ED8(x, y, route, route);
+    } else {
+        result = func_801A1C5C(x, y, route, route);
+    }
+    return result & BYTE_MASK;
+}
+
+#ifdef NON_MATCHING
+NON_MATCHING s32 func_801A1C5C(s32 x, s32 y, s32 route, s32 unused) {
+    u8  sum;
+    s32 along;
+    s32 column;
+
+    switch (route & BYTE_MASK) {
+        case FACING_UP: {
+            s32 row;
+
+            along = x >> 16;
+            row   = (y >> 16) & HALF_MASK;
+            sum   = AREA_CELL_BLOCKED(along & HALF_MASK, row);
+            sum += AREA_CELL_BLOCKED((along + 1) & HALF_MASK, row);
+            if (!(x & HALF_MASK)) {
+                sum += AREA_CELL_BLOCKED((along - 1) & HALF_MASK, row);
+            }
+            sum += func_801A21EC(x, y);
+            sum += func_801A21EC(x + COORD_HALF, y);
+            sum += func_801A21EC(x - COORD_HALF, y);
+            break;
+        }
+        case FACING_DOWN:
+            if (y & HALF_MASK) {
+                s32 col = x >> 16;
+
+                sum = AREA_CELL_BLOCKED(col & HALF_MASK, ((y >> 16) + 1) & HALF_MASK);
+                sum += AREA_CELL_BLOCKED((col + 1) & HALF_MASK, ((y >> 16) + 1) & HALF_MASK);
+                if (!(x & HALF_MASK)) {
+                    sum += AREA_CELL_BLOCKED((col - 1) & HALF_MASK, ((y >> 16) + 1) & HALF_MASK);
+                }
+            } else {
+                s32 row;
+
+                along = x >> 16;
+                row   = (y >> 16) & HALF_MASK;
+                sum   = AREA_CELL_BLOCKED(along & HALF_MASK, row);
+                sum += AREA_CELL_BLOCKED((along + 1) & HALF_MASK, row);
+                if (!(x & HALF_MASK)) {
+                    sum += AREA_CELL_BLOCKED((along - 1) & HALF_MASK, row);
+                }
+            }
+            sum += func_801A21EC(x, y);
+            sum += func_801A21EC(x + COORD_HALF, y);
+            sum += func_801A21EC(x - COORD_HALF, y);
+            break;
+        case FACING_RIGHT:
+            if (x & HALF_MASK) {
+                column = ((x >> 16) + 1) & HALF_MASK;
+                goto probe_y;
+            }
+        case FACING_LEFT:
+            column = (x >> 16) & HALF_MASK;
+        probe_y:
+            along = y >> 16;
+            sum   = AREA_CELL_BLOCKED(column, along & HALF_MASK);
+            sum += AREA_CELL_BLOCKED(column, (along + 1) & HALF_MASK);
+            if (!(y & HALF_MASK)) {
+                sum += AREA_CELL_BLOCKED(column, (along - 1) & HALF_MASK);
+            }
+            sum += func_801A21EC(x, y);
+            sum += func_801A21EC(x, y + COORD_HALF);
+            sum += func_801A21EC(x, y - COORD_HALF);
+            break;
+        default:
+            sum = 1;
+            break;
+    }
+    return sum != 0;
+}
+#else
+INCLUDE_ASM(func_801A1C5C);
+#endif
+
+/* Accumulates the blocked-cell probes around a 16.16 point for the route's facing. */
+MATCH s32 func_801A1ED8(s32 x, s32 y, s32 route, s32 unused) {
+    u8 sum;
+
+    switch (route & BYTE_MASK) {
+        case FACING_UP: {
+            s32 col = FIX_INT(x);
+            s32 row = FIX_INT(y) & HALF_MASK;
+
+            sum = AREA_CELL_BLOCKED(col & HALF_MASK, row);
+            if (x & HALF_MASK) {
+                sum += AREA_CELL_BLOCKED((col + 1) & HALF_MASK, row);
+                sum += func_801A223C(x & ~HALF_MASK, y);
+                sum += func_801A223C(x + COORD_HALF, y);
+            }
+            break;
+        }
+        case FACING_DOWN:
+            if (y & HALF_MASK) {
+                s32 col = FIX_INT(x);
+                s32 row = (FIX_INT(y) + 1) & HALF_MASK;
+
+                sum = AREA_CELL_BLOCKED(col & HALF_MASK, row);
+                if (x & HALF_MASK) {
+                    sum += AREA_CELL_BLOCKED((col + 1) & HALF_MASK, row);
+                    sum += func_801A223C(x & ~HALF_MASK, y);
+                    sum += func_801A223C(x + COORD_HALF, y);
+                }
+            } else {
+                s32 col = FIX_INT(x);
+                s32 row = FIX_INT(y) & HALF_MASK;
+
+                sum = AREA_CELL_BLOCKED(col & HALF_MASK, row);
+                if (x & HALF_MASK) {
+                    sum += AREA_CELL_BLOCKED((col + 1) & HALF_MASK, row);
+                    sum += func_801A223C(x & ~HALF_MASK, y);
+                    sum += func_801A223C(x + COORD_HALF, y);
+                }
+            }
+            break;
+        case FACING_LEFT: {
+            u16 column = FIX_INT(x);
+            s32 row    = FIX_INT(y);
+
+            sum = AREA_CELL_BLOCKED(column, row & HALF_MASK);
+            if (y & HALF_MASK) {
+                sum += AREA_CELL_BLOCKED(column, (row + 1) & HALF_MASK);
+                sum += func_801A223C(x, y & ~HALF_MASK);
+                sum += func_801A223C(x, y + COORD_HALF);
+            }
+            break;
+        }
+        case FACING_RIGHT:
+            if (x & HALF_MASK) {
+                u16 column = (FIX_INT(x) + 1) & HALF_MASK;
+                s32 row    = FIX_INT(y);
+
+                sum = AREA_CELL_BLOCKED(column, row & HALF_MASK);
+                if (y & HALF_MASK) {
+                    sum += AREA_CELL_BLOCKED(column, (row + 1) & HALF_MASK);
+                    sum += func_801A223C(x, y & ~HALF_MASK);
+                    sum += func_801A223C(x, y + COORD_HALF);
+                }
+            } else {
+                u16 column = FIX_INT(x);
+                s32 row    = FIX_INT(y);
+
+                sum = AREA_CELL_BLOCKED(column, row & HALF_MASK);
+                if (y & HALF_MASK) {
+                    sum += AREA_CELL_BLOCKED(column, (row + 1) & HALF_MASK);
+                    sum += func_801A223C(x, y & ~HALF_MASK);
+                    sum += func_801A223C(x, y + COORD_HALF);
+                }
+            }
+            break;
+        default:
+            sum = 1;
+            goto done;
+    }
+    sum += func_801A21EC(x, y);
+done:
+    return sum != 0;
+}

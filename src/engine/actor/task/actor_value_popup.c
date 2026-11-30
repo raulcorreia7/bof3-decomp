@@ -1,0 +1,199 @@
+/* The value popup digits, the shatter start and run, and the task mode run. */
+#include "engine/game/00/game_00.h"
+
+/* func_8019F2CC */
+MATCH void Actor_ValuePopupRun(void) {
+    D_801C81CC[SELF(Actor)->header.mode]();
+}
+
+MATCH void func_8019F310(void) {
+    u8 alt;
+
+    alt                            = g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP;
+    COORD_FRAC(SELF(Actor)->pos.y) = 0;
+    if (alt) {
+        COORD_INT(SELF(Actor)->pos.y) = -0xA;
+    } else {
+        COORD_INT(SELF(Actor)->pos.y) = -0x14;
+    }
+    SELF(Actor)->vel.y      = 131072;
+    SELF(Actor)->draw_layer = 3;
+    SELF(Actor)->timer      = 6;
+    SELF(Actor)->header.mode++;
+}
+
+MATCH void func_8019F384(void) {
+    s32 offset;
+
+    SELF(Actor)->timer -= 1;
+    offset = SELF(Actor)->param.party_index * BATTLE_PARTY_STRIDE;
+    Actor_DrawValueDigits(*(s16*)(((u8*)&g_Game.members[0].screen_x) + offset), (s16)(*(u16*)(((u8*)&g_Game.members[0].screen_y) + offset) + (u16)COORD_INT(SELF(Actor)->pos.y)), SELF(Actor)->unk_06,
+                          SELF(Actor)->clut_select);
+    if (SELF(Actor)->timer == 0) {
+        SELF(Actor)->header.mode += 1;
+    }
+}
+
+MATCH void func_8019F430(void) {
+    s32    heightOffset;
+    s32    step;
+    Actor* record;
+    Actor* slot;
+    Actor* work;
+
+    record = SELF(Actor);
+    step   = record->vel.y + 0x14000;
+    record->pos.y.fixed += step;
+    record->vel.y = step;
+    if (COORD_INT(record->pos.y) >= 0) {
+        record->timer     = 6;
+        work              = SELF(Actor);
+        record->vel.y     = (s32)-record->vel.y;
+        work->header.mode = (u8)(work->header.mode + 1);
+    }
+    slot         = SELF(Actor);
+    heightOffset = slot->param.party_index * BATTLE_PARTY_STRIDE;
+    Actor_DrawValueDigits(*(s16*)((u8*)((u8*)&g_Game.members[0].screen_x) + heightOffset), (s16)(*(u16*)((u8*)((u8*)&g_Game.members[0].screen_y) + heightOffset) + (u16)COORD_INT(slot->pos.y)),
+                          slot->unk_06, slot->clut_select);
+}
+
+MATCH void func_8019F4F8(void) {
+    u8  timer;
+    s32 step;
+    s32 active;
+    s32 routeOffset;
+
+    timer = SELF(Actor)->timer;
+    if (timer != 0) {
+        timer--;
+        SELF(Actor)->timer = timer;
+        step               = SELF(Actor)->vel.y + 0x14000;
+        active             = (s32)(g_FrameCount & 0x1u);
+        SELF(Actor)->pos.y.fixed += step;
+        SELF(Actor)->vel.y = step;
+        if (active != 0) {
+            routeOffset = (s32)SELF(Actor)->param.party_index * BATTLE_PARTY_STRIDE;
+            Actor_DrawValueDigits(*(s16*)(((u8*)&g_Game.members[0].screen_x) + routeOffset), (s16)(*(u16*)(((u8*)&g_Game.members[0].screen_y) + routeOffset) + (u16)COORD_INT(SELF(Actor)->pos.y)),
+                                  SELF(Actor)->unk_06, SELF(Actor)->clut_select);
+        }
+    } else {
+        Actor_Clear();
+    }
+}
+
+/* Draws the formatted work-record byte as 8x8 digit sprites starting at (x, y). */
+/* func_8019F5B8 */
+MATCH void Actor_DrawValueDigits(s16 x, s16 y, u8 unused, u8 palette) {
+    SPRT* sprt;
+    s32   index;
+    s32   next;
+    u8    ch;
+
+    index = 0;
+    TEXT_Format(g_UITextFormatBuffer, D_80195860, SELF(Actor)->unk_06);
+    GFX_ADD_LAYER_DRAW_MODE(SELF(Actor)->draw_layer, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
+    do {
+        ch = g_UITextFormatBuffer[index & BYTE_MASK];
+        if (ch != ' ') {
+            g_UITextFormatBuffer[index & BYTE_MASK] = ch - '0';
+            sprt                                    = (SPRT*)g_GfxPrimCursor;
+            setClut(sprt, palette * 16, STAGE_PALETTE_Y);
+            setRGB0(sprt, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+            setXY0(sprt, x, y);
+            setUV0(sprt, g_UITextFormatBuffer[index & BYTE_MASK] * 8 - 80, 208);
+            setWH(sprt, 8, 8);
+            SetSprt(sprt);
+            GFX_AddPrim(SELF(Actor)->draw_layer, sizeof(SPRT));
+        }
+        x += 8;
+        next  = index + 1;
+        index = next;
+    } while (g_UITextFormatBuffer[next & BYTE_MASK] != 0);
+}
+
+/* func_8019F75C */
+/* Copies the actor's model, builds its shards and starts the dust with a 16-frame timer. */
+MATCH void Actor_ShatterStart(void) {
+    /* FAKE: unused frame, 8 bytes. */
+    FAKE_STACK_PADS(u8, 8);
+    u8* dst;
+    s32 index;
+    s32 limit;
+
+    dst   = MEM_PTR(u8, BATTLE_SCRIPT_TABLE);
+    limit = *SELF(Actor)->range_54.table * 0x28;
+    index = 0;
+    if (limit > 0) {
+        do {
+            *dst = *SELF(Actor)->script;
+            SELF(Actor)->script += 1;
+            index += 1;
+            dst += 1;
+        } while (index < limit);
+    }
+    SELF(Actor)->script = MEM_PTR(u8, BATTLE_SCRIPT_TABLE);
+    Actor_ShatterBuildShards();
+    Actor_ShatterStartDust();
+    SELF(Actor)->timer = 16;
+}
+
+/* func_8019F818 */
+/* Spins the shards and runs the dust of a broken actor. */
+MATCH void Actor_ShatterRun(Actor* actor) {
+    Actor_ShatterSpinShards();
+    Actor_ShatterRunDust();
+}
+
+/* The battle slot byte views are volatile so the selection loop keeps the per-byte symbol addressing instead of a strength-reduced pointer. */
+
+MATCH void func_8019F840(void) {
+    s32 i;
+    s32 offset;
+    /* FAKE: unused frame, 8 bytes. */
+    FAKE_STACK_PADS(u8, 8);
+
+    if (!(g_Game.walk_flags & AREA_WALK_LEADER_SWITCH_ACTIVE)) {
+        if (LOHU(g_GameAreaId) == AREA_ID_PLANT) {
+            func_801F2DCC();
+        } else if (LOHU(g_GameAreaId) == AREA_ID_HIDDEN_FACTORY_ENTRANCE) {
+            func_801F41D8();
+        } else if (LOHU(g_GameAreaId) == AREA_ID_HIDDEN_FACTORY_ROOMS) {
+            func_801F4CD0();
+        } else if (LOHU(g_GameAreaId) == AREA_ID_MYRIA_STATION_HEAL) {
+            func_801F3628();
+        } else if (LOHU(g_GameAreaId) == AREA_ID_MYRIA_STATION_PLANT_ROOM) {
+            func_801F3868();
+        }
+        if ((s16)g_Game.party_size > 0) {
+            i      = 0;
+            offset = 0;
+            do {
+                if ((SELF(Actor)->param.unk_0B >> i) & 0x1) {
+                    D_80145E91[offset] = 1;
+                    if (i != 0) {
+                        D_80145E92[offset] = 1;
+                    } else {
+                        D_80145E92[offset] = 2;
+                    }
+                    D_80145E93[offset] = 0;
+                    D_80145E94[offset] = 0;
+                }
+                i++;
+                offset = i * BATTLE_PARTY_STRIDE;
+            } while (i < g_PartySize);
+        }
+    }
+}
+
+/* func_8019F98C */
+MATCH void Actor_RunTaskMode(void) {
+    g_TaskModeRoutines[SELF(Actor)->header.mode]();
+}
+
+MATCH void func_8019F9D0(void) {
+    SELF(Actor)->header.mode = SELF(Actor)->param.unk_0B;
+    ACTOR_CLEAR_STEP();
+    SELF(Actor)->unk_03 = 0;
+    SELF(Actor)->unk_04 = 0;
+    SELF(Actor)->timer  = 0;
+}
