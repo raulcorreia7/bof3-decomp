@@ -160,7 +160,8 @@ def test_read_increment_drops_the_copy_local() -> None:
     out = _variants(text, "x-read-increment")
     assert any(
         "cmds" not in v
-        and "    count   = *ids & 0xF;\n    command = *ids++;\n    type    = command & 0xC0;\n" in v
+        and "    count   = *ids & 0xF;\n    command = *ids++;\n    type    = command & 0xC0;\n"
+        in v
         for v in out
     )
 
@@ -182,17 +183,24 @@ def test_record_pointer_retypes_or_drops_a_byte_pointer_into_a_table(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     stabs = sweep_edits._Stabs(
-        ["u8:t2=r2;0;255;", "Rec:t1=s4active:2,0,8;panel:2,8,8;mode:2,16,8;state:2,24,8;;"]
+        [
+            "u8:t2=r2;0;255;",
+            "Rec:t1=s4active:2,0,8;panel:2,8,8;mode:2,16,8;state:2,24,8;;",
+        ]
     )
     source = tmp_path / "unit.c"
     source.write_text("")
     monkeypatch.setattr(sweep_edits, "_unit_stabs", lambda ref, src: stabs)
     monkeypatch.setattr(
-        sweep_edits, "_addresses", lambda target: {"g_Table": 0x80100000, "g_Alias": 0x80100008}
+        sweep_edits,
+        "_addresses",
+        lambda target: {"g_Table": 0x80100000, "g_Alias": 0x80100008},
     )
     types = {"g_Table": ("Rec", True), "g_Alias": ("Rec", False)}
     monkeypatch.setattr(sweep_edits, "global_type", types.get)
-    monkeypatch.setattr(sweep_edits, "_array_len", lambda name: 4 if name == "g_Table" else None)
+    monkeypatch.setattr(
+        sweep_edits, "_array_len", lambda name: 4 if name == "g_Table" else None
+    )
     monkeypatch.setitem(sweep_edits._UNIT, "ref", "t@0x80100000")
     monkeypatch.setitem(sweep_edits._UNIT, "source", source)
     text = (
