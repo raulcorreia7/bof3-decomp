@@ -20,59 +20,59 @@
 #include <abs.h>
 #include <strings.h>
 
-extern s8       D_801448EA[1];
+extern s8            D_801448EA[1];
 /* The game state the overlay tests. */
-extern u32      D_80145034; /* 0x80145034 */
-extern u32      D_80145038;
-extern u8       D_8014554C[]; /* 0x8014554C */
-extern u8       D_8014554F[];
-extern u8       D_801455C3;
-extern u8       D_801455C4;
-extern u8       D_801455C5;
+extern u32           D_80145034; /* 0x80145034 */
+extern u32           D_80145038;
+extern u8            D_8014554C[]; /* 0x8014554C */
+extern u8            D_8014554F[];
+extern u8            D_801455C3;
+extern u8            D_801455C4;
+extern u8            D_801455C5;
 /* The fairy village rooms, eight bytes each. */
-extern const u8 g_FairyRooms[];
-extern s32      D_80145EC4; /* 0x80145EC4 */
-extern u8       D_8014842D;
-extern u8       D_8014842E;
-extern u8       D_8014842F;
-extern u16      D_80148430;
-extern s16      D_80148432;
-extern s16      D_80148454;
-extern s16      D_80148456;
-extern s8       D_80148475;
-extern s8       D_80148476;
-extern s16      D_80148478;
-extern s16      D_8014847A;
-extern s8       D_8014847E;
-extern s8       D_8014847F;
-extern s8       D_80148499;
-extern s8       D_8014849A;
-extern s8       D_80148600;
-extern u8       D_8014860A;
-extern u8       D_8014860B;
-extern u8       D_80148655;
-extern s8       D_8014865B;
-extern u8       D_8014865D;
-extern u8       D_80148661;
-extern u8       D_80148698;
-extern u8       D_8014869C;
-extern u8       D_8014869D;
+extern const u8      g_FairyRooms[];
+extern s32           D_80145EC4; /* 0x80145EC4 */
+extern u8            D_8014842D;
+extern u8            D_8014842E;
+extern u8            D_8014842F;
+extern u16           D_80148430;
+extern s16           D_80148432;
+extern s16           D_80148454;
+extern s16           D_80148456;
+extern s8            D_80148475;
+extern s8            D_80148476;
+extern s16           D_80148478;
+extern s16           D_8014847A;
+extern s8            D_8014847E;
+extern s8            D_8014847F;
+extern s8            D_80148499;
+extern s8            D_8014849A;
+extern s8            D_80148600;
+extern u8            D_8014860A;
+extern u8            D_8014860B;
+extern u8            D_80148655;
+extern s8            D_8014865B;
+extern u8            D_8014865D;
+extern u8            D_80148661;
+extern u8            D_80148698;
+extern u8            D_8014869C;
+extern u8            D_8014869D;
 /* D_801EC628 */
-extern u8       g_MenuStatFrameLeft[44];
+extern SpriteRunPart g_MenuStatFrameLeft[14];
 /* D_801EC654 */
-extern u8       g_MenuStatFrameMiddle[12];
+extern SpriteRunPart g_MenuStatFrameMiddle[3];
 /* D_801EC660 */
-extern u8       g_MenuStatFrameRight[24];
+extern SpriteRunPart g_MenuStatFrameRight[8];
 /* D_801EC678 */
-extern u8       g_MenuCaptionLeft[12];
+extern SpriteRunPart g_MenuCaptionLeft[4];
 /* D_801EC684 */
-extern u8       g_MenuCaptionMiddle[12];
+extern SpriteRunPart g_MenuCaptionMiddle[3];
 /* D_801EC940 */
-extern u8       g_MenuLabelPower[4];
+extern u8            g_MenuLabelPower[4];
 /* D_801EC944 */
-extern u8       g_MenuLabelDefense[4];
+extern u8            g_MenuLabelDefense[4];
 /* D_801EC948 */
-extern u8       g_MenuLabelIntelligence[4];
+extern u8            g_MenuLabelIntelligence[4];
 
 /* D_801E5A24 (shop), D_801ECB40 (start) */
 extern UvRect      g_MenuClutStripCells[];

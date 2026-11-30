@@ -1,6 +1,7 @@
 #ifndef MENU_INVENTORY_H
 #define MENU_INVENTORY_H
 
+#include "gfx/prim.h"
 #include "types.h"
 
 /*
@@ -41,14 +42,14 @@ extern u8 g_MenuEquipChoiceIds[];
 extern u8 g_MenuEquipChoiceCounts[];
 
 /* The inventory and equip panels' sprite and label tables. */
-extern char g_MenuNextExpBlank[];
-extern u8   g_MenuInventoryTab1OffSprites[];
-extern u8   g_MenuInventoryTab1OnSprites[];
-extern u8   g_MenuEquipStatLabels[];
-extern u8   g_MenuEquipCompareLabels[];
-extern u8   g_MenuEquipCompareSprites[];
-extern u8   g_MenuEquipSlotIcons[];
-extern u8   g_MenuEquipStatSprites[];
-extern u8   g_SaveSlotFrameSprites[];
+extern char          g_MenuNextExpBlank[];
+extern SpriteRunPart g_MenuInventoryTab1OffSprites[4];
+extern SpriteRunPart g_MenuInventoryTab1OnSprites[4];
+extern u8            g_MenuEquipStatLabels[];
+extern u8            g_MenuEquipCompareLabels[];
+extern SpriteRunPart g_MenuEquipCompareSprites[14];
+extern u8            g_MenuEquipSlotIcons[];
+extern SpriteRunPart g_MenuEquipStatSprites[30];
+extern SpriteRunPart g_SaveSlotFrameSprites[73];
 
 #endif

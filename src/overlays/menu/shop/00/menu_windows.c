@@ -76,7 +76,7 @@ MATCH void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s32 shad
     clut = (u8)shaded ? 7 : 0;
     TEXT_Format(g_UITextFormatBuffer, g_MenuMaxValueFormat, stats->stats.max_ap);
     UI_TextDrawGlyphString(x + 22, y + 39, clut, g_UITextFormatBuffer);
-    UI_SpriteDrawRun(x, y, D_801E547C, 0);
+    UI_SpriteDrawRun(x, y, g_MenuCharacterFrameSprites, 0);
     Menu_DrawExperienceLine(x + 0x14, y + 0x12, character_index, stats->level, stats->exp);
     /* FAKE: dead stores keep px and py the CSE heads of their x and y copies. */
     px = 0;
@@ -90,7 +90,7 @@ MATCH void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s32 shad
 #include "overlays/menu/shared/Menu_DrawExperienceWindow.h"
 
 MATCH static void func_801D8C58(s16 x, s16 y, u8 index, u8 flag) {
-    MENU_DRAW_EXPERIENCE_WINDOW(D_801E5844, D_801E5848, D_801E5680)
+    MENU_DRAW_EXPERIENCE_WINDOW(D_801E5844, D_801E5848, g_MenuExperienceSprites)
 }
 
 #include "overlays/menu/shared/Menu_DrawCursorFrame.h"
