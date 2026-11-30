@@ -224,6 +224,7 @@ void Scene_ModeRun(void);
 void Scene_ModeIdle(void);
 /* func_801F9BDC */
 void Scene_ModeIdle_801F9BDC(void);
+void Scene_ModeIdle_801FC810(void);
 void func_801F9BE4(void);
 void func_801F9FB8(void);
 void func_801FA27C(void);
