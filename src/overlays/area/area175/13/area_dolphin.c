@@ -80,7 +80,8 @@ MATCH void Area_DolphinDiscStart(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 14));
 }
 
-MATCH void func_801F35B4(void) {
+/* func_801F35B4 */
+MATCH void Area_DolphinDiscGrow(void) {
     Area_DolphinDrawDisc((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->timer);
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 31U) {
@@ -89,7 +90,8 @@ MATCH void func_801F35B4(void) {
     }
 }
 
-MATCH void func_801F3644(void) {
+/* func_801F3644 */
+MATCH void Area_DolphinDiscShrink(void) {
     u8 mode;
 
     Area_DolphinDrawDisc((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->timer);

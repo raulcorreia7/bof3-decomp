@@ -12,6 +12,8 @@ Area_RyuDreamShadeUpStart = { addr = 0x801F387C, type = "func", source = "area14
 UI_MessageClear = { addr = 0x801F3AC0, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 5 and g_SceneEventSelection to 0xFF." }
 Area_StartSceneTrigger = { addr = 0x801F4158, type = "func", source = "AREA_START_SCENE_TRIGGER macro" }
 Area_CellSetRun = { addr = 0x801F4300, type = "func", source = "Writes a horizontal or vertical run of map cells from a cell-run table." }
+Area_SpawnPairAnimated = { addr = 0x801F4400, type = "func", source = "spawns two field actors and starts their script" }
+Area_SpawnOneAnimated = { addr = 0x801F4508, type = "func", source = "spawns one field actor from a record and starts its script" }
 g_AreaRyuDreamTilesRoutines = { addr = 0x801F47E8, source = "table Area_RyuDreamTilesRun dispatches by its mode, step or sub-step index" }
 g_AreaRyuDreamShadeDownRoutines = { addr = 0x801F4DC4, source = "table Area_RyuDreamRunShadeDown dispatches by its mode, step or sub-step index" }
 g_AreaRyuDreamShadeUpRoutines = { addr = 0x801F4DCC, source = "table Area_RyuDreamRunShadeUp dispatches by its mode, step or sub-step index" }

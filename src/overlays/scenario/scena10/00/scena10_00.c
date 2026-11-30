@@ -2356,7 +2356,8 @@ MATCH void func_801FDA0C(Actor* actor) {
     actor->unk_7E += 1;
 }
 
-MATCH void func_801FDA74(void) {
+/* func_801FDA74 */
+MATCH void Scene_SetFlag25(void) {
     SYS_SetFlag(g_SceneFlags, 25U);
 }
 

@@ -17,7 +17,8 @@ MATCH void Area_SkipScriptUnlessGarr(void) {
     }
 }
 
-MATCH void func_801F2CA8(void) {
+/* func_801F2CA8 */
+MATCH void Area_ClearCellCodes(void) {
     Area_CellSetCode(31, 76, 0);
     Area_CellSetCode(32, 76, 0);
     Area_CellSetCode(31, 77, 0);

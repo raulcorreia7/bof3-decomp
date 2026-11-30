@@ -101,7 +101,8 @@ MATCH void Area_RunMode_801F5918(void) {
 }
 
 /* Appends one textured torch gauge bar to the primitive cursor. */
-MATCH void func_801F595C(s32 width, s32 palette) {
+/* func_801F595C */
+MATCH void Area_TorchGaugeDrawBar(s32 width, s32 palette) {
     POLY_FT4*       prim;
     TorchGaugeCells cells;
 
@@ -130,7 +131,8 @@ MATCH void func_801F595C(s32 width, s32 palette) {
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, 0x28);
 }
 
-MATCH void func_801F5AA0(s16 x, s16 y, u8 row) {
+/* func_801F5AA0 */
+MATCH void Area_TorchGaugeDrawSprite(s16 x, s16 y, u8 row) {
     SPRT* sprite;
 
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 768, 256));
@@ -146,8 +148,9 @@ MATCH void func_801F5AA0(s16 x, s16 y, u8 row) {
 
 #include "overlays/area/shared/Area_UpdateTorchGauge.h"
 
-MATCH void func_801F5B90(void) {
-    AREA_UPDATE_TORCH_GAUGE(!(g_ScenarioState.flags_01 & SCENARIO_STATE_SCRIPT_ACTIVE), (g_Game.members[0].timer == 0), func_801F5AA0, func_801F595C);
+/* func_801F5B90 */
+MATCH void Area_TorchGaugeUpdate(void) {
+    AREA_UPDATE_TORCH_GAUGE(!(g_ScenarioState.flags_01 & SCENARIO_STATE_SCRIPT_ACTIVE), (g_Game.members[0].timer == 0), Area_TorchGaugeDrawSprite, Area_TorchGaugeDrawBar);
 }
 
 /* func_801F5C7C */
@@ -156,7 +159,7 @@ MATCH void Area_FollowLeaderDraw_801F5C7C(void) {
     SELF(Actor)->pos.y.fixed      = g_Game.members[0].pos.y.fixed;
     COORD_INT(SELF(Actor)->pos.z) = COORD_INT(g_Game.members[0].pos.z);
     Actor_ProjectForDraw();
-    func_801F5B90();
+    Area_TorchGaugeUpdate();
 }
 
 #include "overlays/area/shared/Area_SpawnSpinEffect.h"
@@ -175,7 +178,7 @@ MATCH void func_801F6068(void) {
         SELF(Actor)->pos.x.fixed = g_Game.members[0].pos.x.fixed;
         SELF(Actor)->pos.y.fixed = g_Game.members[0].pos.y.fixed;
         SELF(Actor)->pos.z.fixed = g_Game.members[0].pos.z.fixed + TO_COORD(128);
-        func_801F60F4(g_Self);
+        Area_DrawRisingGroundQuad(g_Self);
         SELF(Actor)->header.mode += 1;
         return;
     }
@@ -184,7 +187,8 @@ MATCH void func_801F6068(void) {
 
 #include "overlays/area/shared/Area_DrawRisingGroundQuad.h"
 
-MATCH void func_801F60F4(void* actor) {
+/* func_801F60F4 */
+MATCH void Area_DrawRisingGroundQuad(void* actor) {
     AREA_DRAW_RISING_GROUND_QUAD();
 }
 

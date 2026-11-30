@@ -13,7 +13,8 @@ MATCH s32 Area_SpawnActorFromRecord(void) {
     }
 }
 
-MATCH void func_801F2C74(void) {
+/* func_801F2C74 */
+MATCH void Area_NudgeActorX(void) {
     Actor* actor;
 
     if (g_Game.current->chr.character_id == CHAR_ID_GARR) {
@@ -37,7 +38,8 @@ MATCH void func_801F2CB4(void) {
     *flags &= ~SCENARIO_STATE_SCRIPT_ACTIVE;
 }
 
-MATCH void func_801F2D28(void) {
+/* func_801F2D28 */
+MATCH void Area_ChoiceSetGateFlag11(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         SYS_SetFlag(D_80144EA8, 11);
@@ -46,7 +48,8 @@ MATCH void func_801F2D28(void) {
     }
 }
 
-MATCH void func_801F2D7C(void) {
+/* func_801F2D7C */
+MATCH void Area_ChoiceSetGateFlag10(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         SYS_SetFlag(D_80144EA8, 10);
@@ -55,7 +58,8 @@ MATCH void func_801F2D7C(void) {
     }
 }
 
-MATCH void func_801F2DD0(void) {
+/* func_801F2DD0 */
+MATCH void Area_ChoiceSetGateFlag9(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         SYS_SetFlag(D_80144EA8, 9);

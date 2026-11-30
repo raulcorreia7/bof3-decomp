@@ -146,36 +146,44 @@ MATCH void UI_MessageAnswerSelectValue(void) {
     WorldMap_SelectAnswerValue(0xFFFFu, 0x08, 0x0F);
 }
 
-MATCH void func_801F309C(void) {
+/* func_801F309C */
+MATCH void Area_SetFlag41ClearFlag40(void) {
     SYS_SetFlag(g_SceneFlags, 41u);
     SYS_ClearFlag(g_SceneFlags, 40u);
 }
 
-MATCH void func_801F30D4(void) {
+/* func_801F30D4 */
+MATCH void Area_ClearFlag41(void) {
     SYS_ClearFlag(g_SceneFlags, 41u);
 }
 
-MATCH void func_801F30FC(void) {
+/* func_801F30FC */
+MATCH void Area_SetFlag40(void) {
     SYS_SetFlag(g_SceneFlags, 40u);
 }
 
-MATCH void func_801F3124(void) {
+/* func_801F3124 */
+MATCH void Area_ClearFlag40(void) {
     SYS_ClearFlag(g_SceneFlags, 40u);
 }
 
-MATCH void func_801F314C(void) {
+/* func_801F314C */
+MATCH void Area_SetFlag43(void) {
     SYS_SetFlag(g_SceneFlags, 43u);
 }
 
-MATCH void func_801F3174(void) {
+/* func_801F3174 */
+MATCH void Area_ClearFlag43(void) {
     SYS_ClearFlag(g_SceneFlags, 43u);
 }
 
-MATCH void func_801F319C(void) {
+/* func_801F319C */
+MATCH void Area_SetFlag44(void) {
     SYS_SetFlag(g_SceneFlags, 44u);
 }
 
-MATCH void func_801F31C4(void) {
+/* func_801F31C4 */
+MATCH void Area_ClearFlag44(void) {
     SYS_ClearFlag(g_SceneFlags, 44u);
 }
 
@@ -217,7 +225,8 @@ MATCH void func_801F32B8(void) {
     }
 }
 
-MATCH void func_801F3338(void) {
+/* func_801F3338 */
+MATCH void Area_SetFlag46(void) {
     SYS_SetFlag(g_SceneFlags, 46u);
 }
 

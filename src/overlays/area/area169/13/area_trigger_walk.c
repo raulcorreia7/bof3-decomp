@@ -1,7 +1,8 @@
 /* area169: code that recurs in other area overlays. */
 #include "area169_13.h"
 
-MATCH void func_801F3404(void) {
+/* func_801F3404 */
+MATCH void Area_DrawScreenTintQuad(void) {
     POLY_F4* prim;
     s32      mode;
 

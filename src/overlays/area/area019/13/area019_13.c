@@ -32,7 +32,8 @@ MATCH void Area_StartScrollRoute(void) {
     Area_ScrollStartRoute(4);
 }
 
-MATCH void func_801F2CD4(void) {
+/* func_801F2CD4 */
+MATCH void Area_ClearCellCodes(void) {
     Area_CellSetCode(31, 76, 0);
     Area_CellSetCode(32, 76, 0);
     Area_CellSetCode(31, 77, 0);

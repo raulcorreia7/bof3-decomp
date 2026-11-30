@@ -9,34 +9,38 @@ MATCH s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_SparksStart(void) {
     Actor* work;
 
     work              = SELF(Actor);
     work->pos.x.fixed = g_Game.members[0].pos.x.fixed;
     work->pos.y.fixed = g_Game.members[0].pos.y.fixed;
     work->pos.z.fixed = g_Game.members[0].pos.z.fixed;
-    func_801F2D3C();
-    func_801F2FE0();
+    Area_SparksInit();
+    Area_SparkEmittersSeed();
     work = SELF(Actor);
     work->header.mode++;
 }
 
-MATCH void func_801F2CB4(void) {
+/* func_801F2CB4 */
+MATCH void Area_SparksPour(void) {
     if (g_ScriptVars[0] == 0xC) {
         SELF(Actor)->header.mode++;
     }
     Area_StepSparkEmitters();
-    func_801F2EF0();
+    Area_SparksStep();
 }
 
-MATCH void func_801F2D08(void) {
-    if (!(func_801F2EF0() & BYTE_MASK)) {
+/* func_801F2D08 */
+MATCH void Area_SparksEnd(void) {
+    if (!(Area_SparksStep() & BYTE_MASK)) {
         Actor_Clear();
     }
 }
 
-MATCH void func_801F2D3C(void) {
+/* func_801F2D3C */
+MATCH void Area_SparksInit(void) {
     s32 index;
     s8* row;
     s8* tail;
@@ -56,7 +60,8 @@ MATCH void func_801F2D3C(void) {
 
 #include "shared/Area_FindFreeSpriteRow.h"
 
-MATCH void func_801F2DB8(SpriteSpark* spark) {
+/* func_801F2DB8 */
+MATCH void Area_SparkDraw(SpriteSpark* spark) {
     TILE_1* tile1;
     TILE*   tile;
 
@@ -101,7 +106,8 @@ MATCH void func_801F2DB8(SpriteSpark* spark) {
     }
 }
 
-MATCH s32 func_801F2EF0(void) {
+/* func_801F2EF0 */
+MATCH s32 Area_SparksStep(void) {
     SpriteSpark* spark;
     MATRIX       camera;
     s32          active;
@@ -121,7 +127,7 @@ MATCH s32 func_801F2EF0(void) {
             spark->z_delta = step;
             spark->pos.vz += step;
             spark->blink ^= 1;
-            func_801F2DB8(spark);
+            Area_SparkDraw(spark);
             life        = spark->life - 1;
             spark->life = life;
             active      = 1;
@@ -138,7 +144,8 @@ MATCH s32 func_801F2EF0(void) {
 
 #include "shared/Area_SeedSparkEmitters.h"
 
-MATCH void func_801F2FE0(void){AREA_SEED_SPARK_EMITTERS(D_801F42E8)}
+/* func_801F2FE0 */
+MATCH void Area_SparkEmittersSeed(void){AREA_SEED_SPARK_EMITTERS(D_801F42E8)}
 /* func_801F30A0 */
 #include "shared/Area_StepSparkEmitters.h"
 

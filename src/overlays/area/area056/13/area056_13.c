@@ -1,7 +1,8 @@
 /* area056: one source file; the bytes show no boundary inside this image. */
 #include "area056_13.h"
 
-MATCH s32 func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH s32 Area_ChoiceSetFlag8(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         D_80145E91[0] = 2;
@@ -17,9 +18,10 @@ MATCH s32 func_801F2C04(void) {
     }
 }
 
-/* Twin of func_801F2C04 in this image (scene flag 9 instead of 8);
+/* Twin of Area_ChoiceSetFlag8 in this image (scene flag 9 instead of 8);
  * consolidate the bodies in the polish pass. */
-MATCH void func_801F2CAC(void) {
+/* func_801F2CAC */
+MATCH void Area_ChoiceSetFlag9(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         D_80145E91[0] = 2;
@@ -35,9 +37,10 @@ MATCH void func_801F2CAC(void) {
     }
 }
 
-/* Twin of func_801F2C04 in this image (scene flag 10 instead of 8);
+/* Twin of Area_ChoiceSetFlag8 in this image (scene flag 10 instead of 8);
  * consolidate the bodies in the polish pass. */
-MATCH void func_801F2D54(void) {
+/* func_801F2D54 */
+MATCH void Area_ChoiceSetFlag10(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         D_80145E91[0] = 2;
@@ -53,7 +56,7 @@ MATCH void func_801F2D54(void) {
     }
 }
 
-/* The func_801F2C04 request entry with the palette and flag guards
+/* The Area_ChoiceSetFlag8 request entry with the palette and flag guards
  * swapped (scene flag 11). */
 MATCH void func_801F2DFC(void) {
     MESSAGE_REQUEST_CLEAR();
@@ -71,9 +74,10 @@ MATCH void func_801F2DFC(void) {
     }
 }
 
-/* Twin of func_801F2C04 in this image (scene flag 12 instead of 8);
+/* Twin of Area_ChoiceSetFlag8 in this image (scene flag 12 instead of 8);
  * consolidate the bodies in the polish pass. */
-MATCH void func_801F2EA8(void) {
+/* func_801F2EA8 */
+MATCH void Area_ChoiceSetFlag12(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         D_80145E91[0] = 2;
@@ -89,7 +93,7 @@ MATCH void func_801F2EA8(void) {
     }
 }
 
-/* The func_801F2C04 request entry with the palette and flag guards
+/* The Area_ChoiceSetFlag8 request entry with the palette and flag guards
  * swapped (scene flag 13). */
 MATCH void func_801F2F50(void) {
     MESSAGE_REQUEST_CLEAR();
@@ -107,9 +111,10 @@ MATCH void func_801F2F50(void) {
     }
 }
 
-/* Twin of func_801F2C04 in this image (scene flag 14 instead of 8);
+/* Twin of Area_ChoiceSetFlag8 in this image (scene flag 14 instead of 8);
  * consolidate the bodies in the polish pass. */
-MATCH void func_801F2FFC(void) {
+/* func_801F2FFC */
+MATCH void Area_ChoiceSetFlag14(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         D_80145E91[0] = 2;
