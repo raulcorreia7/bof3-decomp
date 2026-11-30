@@ -332,6 +332,15 @@ g_PartySwapOpenStepHandlers = { addr = 0x801E5BFC, source = "3 handlers of sub-s
 g_PartySwapReplaceStepHandlers = { addr = 0x801E5C08, source = "4 handlers of sub-step 3 of step 6 of the shop, called by func_801DE850 (the sub-step 3 handler of step 6) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_ShopBoatPartyPositions = { addr = 0x801E5C18, size = 0x30, source = "Where each of the three party members stands on the boat after the Black Ship: x, y and height, read by the field party setup func_801DE944." }
 g_ShopFacingSteps = { addr = 0x801E5C48, size = 0x20, source = "The x and y step of each of the eight facings, added to the scroll target by func_801DE944." }
+g_ShopLine1Run = { addr = 0x801E5C78, source = "Sprite run of the first line of the shop list panels, drawn with the second page." }
+g_ShopLine2Run = { addr = 0x801E5C84, source = "Sprite run of the second line of the shop list panels." }
+g_ShopLine1FlagRun = { addr = 0x801E5C90, source = "Sprite run of the first line while its flag is set." }
+g_ShopLine2FlagRun = { addr = 0x801E5C9C, source = "Sprite run of the second line while its flag is set." }
+g_ShopLine3Run = { addr = 0x801E5CA8, source = "Sprite run of the third line of the skill list panel while its flag is clear." }
+g_ShopLine3FlagRun = { addr = 0x801E5CB4, source = "Sprite run of the third line of the skill list panel while its flag is set." }
+g_ShopSkillInkCaptionLeft = { addr = 0x801E5CC0, source = "Sprite run of the left end of the skill ink count caption, drawn by Shop_DrawSkillInkCount." }
+g_ShopSkillInkCaptionMiddle = { addr = 0x801E5CCC, source = "Sprite run repeated along the skill ink count caption." }
+g_ShopSkillInkCaptionRight = { addr = 0x801E5CD8, source = "Sprite run of the right end of the skill ink count caption." }
 g_SkillInkStepHandlers = { addr = 0x801E5CE8, source = "5 sub-step handlers of step 7 of the shop, called by func_801DF978 (the step 7 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_SkillInkSub2StepHandlers = { addr = 0x801E5CFC, source = "5 handlers of sub-step 2 of step 7 of the shop, called by func_801DFDB8 (the sub-step 2 handler of step 7) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_SkillInkSub3StepHandlers = { addr = 0x801E5D10, source = "3 handlers of sub-step 3 of step 7 of the shop, called by func_801E092C (the sub-step 3 handler of step 7) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
@@ -351,10 +360,15 @@ g_ShopInventoryStepHandlers = { addr = 0x801E5E2C, source = "the state handlers 
 g_ShopAbilityStockStepHandlers = { addr = 0x801E5E48, source = "the state handlers of panel mode 11, indexed by the panel task state" }
 g_ShopSkillListStepHandlers = { addr = 0x801E5E5C, source = "the state handlers of panel mode 12, indexed by the panel task state" }
 g_ShopCharacterStepHandlers = { addr = 0x801E5E70, source = "the state handlers of panel mode 13, indexed by the panel task state" }
+g_MenuSortWindowHeader = { addr = 0x801E5E7C, source = "Sprite run drawn once at the origin of the sort window." }
+g_MenuSortRowFrame = { addr = 0x801E5EA0, source = "Sprite run drawn at each of the two tile rows of every sort option." }
+g_MenuSortWindowFooter = { addr = 0x801E5EAC, source = "Sprite run drawn below the last sort option." }
 g_ShopPanel15StepHandlers = { addr = 0x801E5F14, source = "the state handlers of panel mode 15, indexed by the panel task state" }
 g_ShopCueStepHandlers = { addr = 0x801E5F24, source = "the state handlers of panel mode 16, indexed by the panel task state" }
 g_ShopPanel17StepHandlers = { addr = 0x801E5F30, source = "the state handlers of panel mode 17, indexed by the panel task state" }
 g_ShopSkillInkCountStepHandlers = { addr = 0x801E5F3C, source = "the state handlers of panel mode 18, indexed by the panel task state" }
+g_ShopMasterLine1Run = { addr = 0x801E5F48, source = "Sprite run of the first line of the master panel." }
+g_ShopMasterLine2Run = { addr = 0x801E5F54, source = "Sprite run of the second line of the master panel." }
 g_ShopPortraitAtlas = { addr = 0x801E600C, size = 0x30, source = "Portrait cells by portrait index, read by func_801E4FC8: u, v and the palette position of each portrait; the same cells as g_MenuPortraitAtlas." }
 g_ShopStockIndex = { addr = 0x801E6044, source = "Index of the selected row of the shop stock at D_8018E7CC (count byte, then category and item pairs); func_801D163C wraps it at the count." }
 g_ShopItemCategory = { addr = 0x801E6048, source = "Item category of the selected shop row, loaded from the stock row by func_801D163C and passed to Item_Add and Item_GetIcon by func_801D1D60." }
