@@ -35,13 +35,13 @@ MATCH void Area_RunSubStep(void) {
 #include "menu/gameui.h"
 
 MATCH void func_801F2DBC(void) {
-    s32 idx;
+    s32 index;
 
-    idx                 = (g_FrameCount & 0x2) >> 1;
+    index                 = (g_FrameCount & 0x2) >> 1;
     SELF(Actor)->unk_0A = RANDOM_MASK(7);
-    idx                 = idx * 2;
-    Script_Request(D_801F40F8[idx]);
-    SELF(Actor)->mirror  = D_801F40F9[idx];
+    index                 = index * 2;
+    Script_Request(D_801F40F8[index]);
+    SELF(Actor)->mirror  = D_801F40F9[index];
     SELF(Actor)->work[1] = 1;
     g_ScriptState->cursor -= 2;
 }
@@ -67,13 +67,13 @@ MATCH void Area_RunSubStep_801F2EE8(void) {
 #include "menu/gameui.h"
 
 MATCH void func_801F2F2C(void) {
-    s32 idx;
+    s32 index;
 
-    idx                 = (g_FrameCount & 0x2) >> 1;
+    index                 = (g_FrameCount & 0x2) >> 1;
     SELF(Actor)->unk_0A = RANDOM_MASK(7);
-    idx                 = idx * 2;
-    Script_Request(D_801F40F8[idx + 12]);
-    SELF(Actor)->mirror  = D_801F40F9[idx + 12];
+    index                 = index * 2;
+    Script_Request(D_801F40F8[index + 12]);
+    SELF(Actor)->mirror  = D_801F40F9[index + 12];
     SELF(Actor)->work[1] = 1;
     g_ScriptState->cursor -= 2;
 }

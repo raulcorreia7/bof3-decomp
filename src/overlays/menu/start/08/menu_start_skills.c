@@ -930,7 +930,7 @@ MATCH static void Menu_SortSkillsDescending(void) {
     u8* work;
     u8  i;
     u8  j;
-    u8  cur;
+    u8  current;
     u8  nxt;
     s32 n;
 
@@ -945,10 +945,10 @@ MATCH static void Menu_SortSkillsDescending(void) {
             n    = 9 - i;
             next = list + 1;
             do {
-                cur = list[0];
-                if (cur != 0) {
+                current = list[0];
+                if (current != 0) {
                     nxt = next[0];
-                    if ((nxt != 0) && (g_Abilities[cur].cost < g_Abilities[nxt].cost)) {
+                    if ((nxt != 0) && (g_Abilities[current].cost < g_Abilities[nxt].cost)) {
                         Menu_SwapBytes_801D933C(list, next);
                     }
                 }
@@ -969,7 +969,7 @@ MATCH static void Menu_SortSkillsAscending(void) {
     u8* abilities;
     u8  i;
     u8  j;
-    u8  cur;
+    u8  current;
     u8  nxt;
 
     Menu_PackSkills();
@@ -977,10 +977,10 @@ MATCH static void Menu_SortSkillsAscending(void) {
     for (i = 0; i < 9; i++) {
         abilities = Party_GetAbilities(work[0xA], work[0xB], 0);
         for (j = 0; j < 9 - i; j++) {
-            cur = *abilities;
-            if (cur != 0) {
+            current = *abilities;
+            if (current != 0) {
                 nxt = *(abilities + 1);
-                if ((nxt != 0) && (g_Abilities[cur].cost > g_Abilities[nxt].cost)) {
+                if ((nxt != 0) && (g_Abilities[current].cost > g_Abilities[nxt].cost)) {
                     Menu_SwapBytes_801D933C(abilities, abilities + 1);
                 }
             }

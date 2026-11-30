@@ -166,17 +166,17 @@ MATCH void Menu_SortAbilityStockByCostDescending(void) {
     u8* abilities;
     u8  i;
     u8  j;
-    u8  cur;
+    u8  current;
     u8  nxt;
 
     Menu_PackAbilityStock();
     for (i = 0; i < ABILITY_STOCK_SLOT_COUNT - 1; i++) {
         abilities = D_8014546C;
         for (j = 0; j < ABILITY_STOCK_SLOT_COUNT - 1 - i; j++) {
-            cur = *abilities;
-            if (cur != 0) {
+            current = *abilities;
+            if (current != 0) {
                 nxt = *(abilities + 1);
-                if ((nxt != 0) && (g_Abilities[cur].cost < g_Abilities[nxt].cost)) {
+                if ((nxt != 0) && (g_Abilities[current].cost < g_Abilities[nxt].cost)) {
                     Menu_SwapBytes_801E1BB8(abilities, abilities + 1);
                 }
             }
@@ -192,14 +192,14 @@ MATCH void Menu_SortAbilityStockByCostAscending(void) {
     u8* abilities;
     u8  i;
     u8  j;
-    u8  cur;
+    u8  current;
 
     Menu_PackAbilityStock();
     for (i = 0; i < ABILITY_STOCK_SLOT_COUNT - 1; i++) {
         abilities = D_8014546C;
         for (j = 0; j < ABILITY_STOCK_SLOT_COUNT - 1 - i; j++) {
-            cur = *abilities;
-            if ((cur != 0) && (*(abilities + 1) != 0) && (g_Abilities[cur].cost > g_Abilities[*(abilities + 1)].cost)) {
+            current = *abilities;
+            if ((current != 0) && (*(abilities + 1) != 0) && (g_Abilities[current].cost > g_Abilities[*(abilities + 1)].cost)) {
                 Menu_SwapBytes_801E1BB8(abilities, abilities + 1);
             }
             abilities++;

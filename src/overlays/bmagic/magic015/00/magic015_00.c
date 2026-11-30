@@ -554,7 +554,7 @@ MATCH static void BMagic_FlyingKickImageRejoin_801F0A94(void) {
 #include "overlays/bmagic/shared/Effect_RampTintAndFinish.h"
 
 MATCH static void func_801F0B8C(void) {
-    EFFECT_RAMP_TINT_AND_FINISH();
+    EFFECT_RAMP_TINT_AND_END();
 }
 
 /* func_801F0C30 */

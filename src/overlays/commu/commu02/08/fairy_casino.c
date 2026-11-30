@@ -289,7 +289,7 @@ MATCH static void FairyCasino_HighLowSlideCardRow(void) {
 
 /* func_801D1E98 */
 MATCH static void FairyCasino_HighLowRevealCard(void) {
-    s32 idx;
+    s32 index;
     u8  old;
     s32 lt;
 
@@ -297,9 +297,9 @@ MATCH static void FairyCasino_HighLowRevealCard(void) {
     FairyCasino_DrawValueWindow(0xA8, 0x10, 0);
     g_Commu02Tick -= 1;
     if (g_Commu02Tick == 0) {
-        idx = (s8)g_HighLowCardIndex;
-        lt  = g_Commu02Scratch.bytes[idx - 1] < g_Commu02Scratch.bytes[idx];
-        if (g_Commu02Scratch.bytes[idx + 9] == (lt ^ 1)) {
+        index = (s8)g_HighLowCardIndex;
+        lt  = g_Commu02Scratch.bytes[index - 1] < g_Commu02Scratch.bytes[index];
+        if (g_Commu02Scratch.bytes[index + 9] == (lt ^ 1)) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
             old                = g_HighLowCardIndex;
             g_HighLowCardIndex = old + 1;
@@ -474,17 +474,17 @@ MATCH static void FairyCasino_RestoreBgm(void) {
 /* func_801D269C */
 MATCH static void FairyCasino_DrawCursorTriangle(s32 x, s32 y) {
     POLY_F3* poly;
-    u8       colour;
+    u8       color;
 
     if ((g_FrameCount & 8) != 0) {
-        colour = ((g_FrameCount & 6) << 5) | 0x3F;
+        color = ((g_FrameCount & 6) << 5) | 0x3F;
     } else {
-        colour = ((~g_FrameCount & 6) << 5) | 0x3F;
+        color = ((~g_FrameCount & 6) << 5) | 0x3F;
     }
     poly = g_GfxPrimCursor;
     SetPolyF3(poly);
     setXY3(poly, x, y, x - 6, y - 6, x + 6, y - 6);
-    setRGB0(poly, 0, colour, 0);
+    setRGB0(poly, 0, color, 0);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_F3));
 }
 
@@ -958,7 +958,7 @@ MATCH static void FairyCasino_NumbersScoreGuess(void) {
     u8  blows;
     s32 i;
     s32 j;
-    s32 idx;
+    s32 index;
     u8* record;
 
     hits  = 0;
@@ -988,8 +988,8 @@ MATCH static void FairyCasino_NumbersScoreGuess(void) {
             g_Commu02ChoiceCursor -= RANDOM_MASK(3);
             g_Commu02ChoiceCursor = (g_Commu02ChoiceCursor < 0) ? 0 : ((g_Commu02ChoiceCursor < 3) ? g_Commu02ChoiceCursor : 2);
         }
-        idx    = ((s8)g_Commu02Selection * 3 + g_Commu02ChoiceCursor) * 2 + g_CasinoPayoutSet * 48;
-        record = Item_GetRecord(D_801DAD00[0][idx + 1], D_801DAD00[0][idx]);
+        index    = ((s8)g_Commu02Selection * 3 + g_Commu02ChoiceCursor) * 2 + g_CasinoPayoutSet * 48;
+        record = Item_GetRecord(D_801DAD00[0][index + 1], D_801DAD00[0][index]);
         for (i = 0; i < 12; i++) {
             g_TextVariables[0][0x20 + i] = record[i];
         }
@@ -1072,12 +1072,12 @@ MATCH static void FairyCasino_NumbersAskPlayAgain(void) {
 /* func_801D437C */
 MATCH static void FairyCasino_NumbersGivePrize(void) {
     u8* state;
-    s32 idx;
+    s32 index;
 
     state = &g_GameStateIndex;
     if (*state != GAME_REQUEST_MESSAGE) {
-        idx = ((s8)g_Commu02Selection * 3 + (s8)g_Commu02ChoiceCursor) * 2 + g_CasinoPayoutSet * 48;
-        if (!(u8)Item_Add(D_801DAD00[0][idx + 1], D_801DAD00[0][idx], 1, 0)) {
+        index = ((s8)g_Commu02Selection * 3 + (s8)g_Commu02ChoiceCursor) * 2 + g_CasinoPayoutSet * 48;
+        if (!(u8)Item_Add(D_801DAD00[0][index + 1], D_801DAD00[0][index], 1, 0)) {
             UI_MessageStartArea(MSG_AREA175_ITEMS_FULL_DISCARD);
             *state = GAME_REQUEST_MESSAGE;
         }
@@ -2439,7 +2439,7 @@ MATCH static void Fairy_DrawCellSprite(s16 x, s16 y, s32 index) {
 /* func_801D88A4 */
 MATCH static void Fairy_DrawCursorTriangle(s32 x, s32 y, s32 bright) {
     POLY_F3* poly;
-    u8       colour;
+    u8       color;
 
     COMMU_DRAW_CURSOR_TRIANGLE(x, y, bright);
 }

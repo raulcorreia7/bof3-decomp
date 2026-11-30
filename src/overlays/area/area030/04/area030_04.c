@@ -2165,7 +2165,7 @@ MATCH void func_801D57B0(void) {
 MATCH void func_801D5958(void) {
     FishingState* work;
     FishingState* next;
-    FishingState* cur;
+    FishingState* current;
     s32           index;
 
     work = SELF(FishingState);
@@ -2178,11 +2178,11 @@ MATCH void func_801D5958(void) {
         next = SELF(FishingState);
         Script_Select(D_801E1FE8[next->step_index * 2]);
 
-        cur        = SELF(FishingState);
-        cur->timer = D_801E1FE9[cur->step_index * 2];
+        current        = SELF(FishingState);
+        current->timer = D_801E1FE9[current->step_index * 2];
 
-        cur             = SELF(FishingState);
-        cur->step_index = (cur->step_index + 1);
+        current             = SELF(FishingState);
+        current->step_index = (current->step_index + 1);
     } else {
         work->timer = (work->timer - 1);
         Script_AnimStepLoop();
@@ -5876,7 +5876,7 @@ MATCH void Fishing_UpdateFish(void) {
     off   = 0;
     for (; i < 30; i++, off += 0x98) {
         FishingState* record;
-        u8*           cur;
+        u8*           current;
 
         /* FAKE: retail reads g_Actors as u8[]. */
         if (((u8*)g_Actors)[off] == 0) {
@@ -5884,10 +5884,10 @@ MATCH void Fishing_UpdateFish(void) {
         }
 
         /* FAKE: retail reads g_Actors as u8[]. */
-        cur            = &((u8*)g_Actors)[off];
-        g_Self         = cur;
-        g_CurrentActor = cur;
-        table[cur[1]]();
+        current            = &((u8*)g_Actors)[off];
+        g_Self         = current;
+        g_CurrentActor = current;
+        table[current[1]]();
 
         record = SELF(FishingState);
         if ((record->flags & ACTOR_FLAG_SEMI_TRANSPARENT) != 0) {

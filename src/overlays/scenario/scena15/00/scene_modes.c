@@ -248,26 +248,26 @@ void func_801F7D1C(void);
 MATCH static void func_801F7AEC(void) {
     TILE* tile;
     u8*   cursor;
-    u32   idx;
+    u32   index;
 
     if (g_GameStateIndex == 3 || g_GameStateIndex == 1) {
         return;
     }
 
-    idx = SELF(Actor)->param.unk_0B;
-    g_Actors[idx].active_flags |= 8;
+    index = SELF(Actor)->param.unk_0B;
+    g_Actors[index].active_flags |= 8;
     {
         Actor* task;
         s32    px;
         s32    pz;
 
         task                   = SELF(Actor);
-        px                     = g_Actors[idx].pos.x.fixed;
-        g_Actors[idx].screen_x = task->screen_x;
-        g_Actors[idx].screen_y = task->screen_y;
+        px                     = g_Actors[index].pos.x.fixed;
+        g_Actors[index].screen_x = task->screen_x;
+        g_Actors[index].screen_y = task->screen_y;
         task->pos.x.fixed      = px;
-        task->pos.y.fixed      = g_Actors[idx].pos.y.fixed;
-        pz                     = g_Actors[idx].pos.z.fixed;
+        task->pos.y.fixed      = g_Actors[index].pos.y.fixed;
+        pz                     = g_Actors[index].pos.z.fixed;
         task->tint.bytes.rgb.b = 0;
         task->tint.bytes.rgb.g = 0;
         task->tint.bytes.rgb.r = 0;

@@ -880,7 +880,7 @@ MATCH static void Fairy_DrawCellFrame(s32 cell, s32 selected) {
 /* func_801D3984 */
 MATCH static void Fairy_DrawCursor(s32 x, s32 y, s32 bright) {
     POLY_F3* poly;
-    u8       colour;
+    u8       color;
 
     COMMU_DRAW_CURSOR_TRIANGLE(x, y, bright);
 }

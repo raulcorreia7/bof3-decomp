@@ -23,7 +23,7 @@ MATCH static void Boss_RunStep(void) {
 }
 
 MATCH static void Boss_EndDefeat2(void) {
-    BOSS_FINISH_DEFEAT();
+    BOSS_END_DEFEAT();
 }
 
 /* func_800C1980 */
@@ -92,7 +92,7 @@ MATCH static void Boss_RunStep2(void) {
 }
 
 MATCH static void Boss_EndDefeat(void) {
-    BOSS_FINISH_DEFEAT();
+    BOSS_END_DEFEAT();
 }
 
 /* func_800C1CA0 */

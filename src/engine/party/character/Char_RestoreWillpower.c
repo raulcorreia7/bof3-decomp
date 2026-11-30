@@ -3,7 +3,7 @@
 /* Advances the record byte toward its limit by delta, clamping upward at the limit, and restoring the limit when delta is empty. */
 MATCH s32 Char_RestoreWillpower(s32 character_index, s32 amount, s32 mode) {
     Character* rec;
-    s32        cur;
+    s32        current;
     s32        limit;
 
     if ((mode & BYTE_MASK) == 0) {
@@ -11,13 +11,13 @@ MATCH s32 Char_RestoreWillpower(s32 character_index, s32 amount, s32 mode) {
     } else {
         rec = &g_Game.members[character_index & BYTE_MASK].chr;
     }
-    cur = rec->willpower;
-    if (cur == rec->stats.willpower) {
+    current = rec->willpower;
+    if (current == rec->stats.willpower) {
         return 0;
     }
-    rec->willpower = (u8)(cur + amount);
+    rec->willpower = (u8)(current + amount);
     limit          = rec->stats.willpower;
-    if (((u32)limit < (u32)((cur + amount) & BYTE_MASK)) || ((amount & BYTE_MASK) == 0)) {
+    if (((u32)limit < (u32)((current + amount) & BYTE_MASK)) || ((amount & BYTE_MASK) == 0)) {
         rec->willpower = limit;
     }
     return 1;

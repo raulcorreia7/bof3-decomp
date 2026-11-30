@@ -50,17 +50,17 @@ MATCH static void func_800C196C(void) {
 }
 
 MATCH static void func_800C19C0(void) {
-    s32 idx;
+    s32 index;
     u32 b0;
     u32 b1;
     u32 b2;
     u32 color;
 
     if (SELF(PartyMember)->unk_09 == SELF(PartyMember)->timer) {
-        idx   = g_BattleCurrentEnemy->unk_F0 - 8;
-        b0    = D_800C2640[idx].r >> 3;
-        b1    = D_800C2640[idx].g >> 3;
-        b2    = D_800C2640[idx].b >> 3;
+        index   = g_BattleCurrentEnemy->unk_F0 - 8;
+        b0    = D_800C2640[index].r >> 3;
+        b1    = D_800C2640[index].g >> 3;
+        b2    = D_800C2640[index].b >> 3;
         color = (b0 << 10) + (b1 << 5);
         func_801D9DBC(0, 0, 11, b2 | color, 1);
         SELF(PartyMember)->timer >>= 1;
@@ -243,7 +243,7 @@ MATCH static void Boss_ChooseBattleEnding(void) {
 
 MATCH static void Boss_EndBattle(void) {
     BOSS008_END_BATTLE_BEGIN(0);
-    BOSS008_END_BATTLE_FINISH();
+    BOSS008_END_BATTLE_END();
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooksSet2.h"
@@ -264,7 +264,7 @@ MATCH static void Boss_ChooseBattleEndingSet2(void) {
 MATCH static void Boss_EndBattleSet2(void) {
     BOSS008_END_BATTLE_BEGIN(1);
     SELF(PartyMember)->unk_2A = 1;
-    BOSS008_END_BATTLE_FINISH();
+    BOSS008_END_BATTLE_END();
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooksSet3.h"
@@ -285,7 +285,7 @@ MATCH static void Boss_ChooseBattleEndingSet3(void) {
 MATCH static void Boss_EndBattleSet3(void) {
     BOSS008_END_BATTLE_BEGIN(2);
     SELF(PartyMember)->unk_2A = 1;
-    BOSS008_END_BATTLE_FINISH();
+    BOSS008_END_BATTLE_END();
 }
 
 /* func_800C2280 */
@@ -310,7 +310,7 @@ MATCH static void Boss_ChooseBattleEndingSet4(void) {
 
 MATCH static void Boss_EndBattleSet4(void) {
     BOSS008_END_BATTLE_BEGIN(3);
-    BOSS008_END_BATTLE_FINISH();
+    BOSS008_END_BATTLE_END();
 }
 
 /* Draws a 64-triangle ring of radius phase around the current enemy, white at its centre and the enemy type's D_800C2640 colour at the rim. */

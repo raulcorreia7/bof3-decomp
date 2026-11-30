@@ -13,7 +13,7 @@ MATCH void Actor_ShatterBuildShards(void) {
     /* FAKE: retail keeps the auxiliary base in s0. */
     FAKE_REG(u16*, aux, "s0");
     s32  row;
-    u16* cur;
+    u16* current;
     s16* dst_next;
     s16* out;
 
@@ -25,18 +25,18 @@ MATCH void Actor_ShatterBuildShards(void) {
     do {
         *dst    = ((src[-11] + src[-8] + src[-5] + src[-2]) >> 2);
         aux[-9] = ((src[-10] + src[-7] + src[-4] + src[-1]) >> 2);
-        cur     = base + 1;
+        current     = base + 1;
         count   = 0;
         aux[-8] = ((src[-9] + src[-6] + src[-3] + src[0]) >> 2);
         do {
             out     = (s16*)(dst + (count & BYTE_MASK) * 4);
-            out[12] = (cur[0] - *dst);
-            cur += 1;
-            out[13] = (cur[0] - aux[-9]);
-            cur += 1;
-            out[14] = (cur[0] - aux[-8]);
+            out[12] = (current[0] - *dst);
+            current += 1;
+            out[13] = (current[0] - aux[-9]);
+            current += 1;
+            out[14] = (current[0] - aux[-8]);
             count += 1;
-            cur += 1;
+            current += 1;
         } while ((count & BYTE_MASK) < 4u);
         src += 20;
         base += 20;

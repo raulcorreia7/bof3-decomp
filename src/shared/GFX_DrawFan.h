@@ -1,6 +1,6 @@
 /* Draws a fan of eight semi-transparent triangles from a point, the centre corner in the given shade. */
 /* GFX_DrawFan (scena07, scena08, area088) */
-MATCH void GFX_DrawFan(Pos2* point, s16 radius, u16 angle, u8 colour) {
+MATCH void GFX_DrawFan(Pos2* point, s16 radius, u16 angle, u8 color) {
     POLY_G3* prim;
     u8       i;
 
@@ -12,9 +12,9 @@ MATCH void GFX_DrawFan(Pos2* point, s16 radius, u16 angle, u8 colour) {
         prim->x2 = point->vx + FIXED_MUL(radius, rcos(angle));
         i += 1;
         prim->y2 = point->vy + FIXED_MUL(radius, rsin(angle));
-        prim->b0 = colour;
-        prim->g0 = colour;
-        prim->r0 = colour;
+        prim->b0 = color;
+        prim->g0 = color;
+        prim->r0 = color;
         prim->b2 = 0;
         prim->g2 = 0;
         prim->r2 = 0;

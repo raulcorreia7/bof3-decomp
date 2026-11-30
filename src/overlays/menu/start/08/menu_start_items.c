@@ -942,7 +942,7 @@ MATCH void Menu_ItemSortArmorsByPower(void) {
     u8* qtys;
     u8  i;
     u8  j;
-    u8  cur;
+    u8  current;
     u8  nxt;
 
     Menu_ItemSortPack();
@@ -950,10 +950,10 @@ MATCH void Menu_ItemSortArmorsByPower(void) {
         ids  = g_InventoryIds[2];
         qtys = ids + 0x200;
         for (j = 0; j < INV_SLOTS_PER_CATEGORY - 1 - i; j++) {
-            cur = *ids;
-            if (cur != 0) {
+            current = *ids;
+            if (current != 0) {
                 nxt = *(ids + 1);
-                if ((nxt != 0) && (g_Armors[cur].power < g_Armors[nxt].power)) {
+                if ((nxt != 0) && (g_Armors[current].power < g_Armors[nxt].power)) {
                     Menu_SwapBytes(ids, ids + 1);
                     Menu_SwapBytes(qtys, qtys + 1);
                 }

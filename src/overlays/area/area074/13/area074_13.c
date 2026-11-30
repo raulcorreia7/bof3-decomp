@@ -22,12 +22,12 @@ MATCH s32 Area_AnswerMasterApprentice(void) {
 
 /* func_801F2C60 */
 MATCH void Area_AnswerMasterSubStep3(void) {
-    WORLD_FINISH_ANSWER_MESSAGE(3);
+    WORLD_END_ANSWER_MESSAGE(3);
 }
 
 /* func_801F2C90 */
 MATCH void Area_AnswerMasterSubStep5(void) {
-    WORLD_FINISH_ANSWER_MESSAGE(5);
+    WORLD_END_ANSWER_MESSAGE(5);
 }
 
 /* func_801F2CC0 */

@@ -26,11 +26,11 @@ MATCH static void func_801D0DBC(void) {
     func_801D27BC();
     {
         u8* step = &g_MenuStep.step;
-        u8  cur  = *step;
+        u8  current  = *step;
 
         g_MenuStep.sub_step = 0;
         g_MenuStep.state    = 0;
-        *step               = cur + 1;
+        *step               = current + 1;
     }
 }
 
@@ -136,7 +136,7 @@ MATCH static void Menu_RunShisuStep2(void) {
 MATCH static void func_801D11F4(void) {
     u16* input;
     u8*  step;
-    u8   cur;
+    u8   current;
     u16  buttons;
 
     input   = &g_PadStates[0].pressed;
@@ -180,10 +180,10 @@ MATCH static void func_801D11F4(void) {
     advance:
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
         step                     = &g_MenuStep.step;
-        cur                      = *step;
+        current                      = *step;
         g_UIPanelTasks[0].active = 0;
         g_MenuStep.sub_step      = 0;
-        *step                    = cur + 1;
+        *step                    = current + 1;
     }
 
     g_UIPanelTasks[0].active = 1;

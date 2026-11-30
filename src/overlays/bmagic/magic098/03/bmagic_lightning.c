@@ -1,7 +1,7 @@
 /* magic098: code that recurs in other battle magic overlays. */
 #include "magic098_03.h"
 
-#include "overlays/bmagic/shared/Effect_CountDownByTwoAndFinish.h"
+#include "overlays/bmagic/shared/Effect_CountDownByTwoAndEnd.h"
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrixRolled.h"
 

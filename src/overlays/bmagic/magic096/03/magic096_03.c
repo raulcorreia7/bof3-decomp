@@ -147,7 +147,7 @@ MATCH static void BMagic_BlizzardShardGrow(void) {
 
 #include "overlays/bmagic/shared/Effect_CountDownTimerStep.h"
 
-#include "overlays/bmagic/shared/Effect_CountDownAndFinish.h"
+#include "overlays/bmagic/shared/Effect_CountDownAndEnd.h"
 
 MATCH static void func_801EF43C(void) {
     SVECTOR pos;

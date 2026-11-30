@@ -101,7 +101,7 @@ MATCH static void BMagic_ThunderClapBoltFade(void) {
     }
 }
 
-#include "overlays/bmagic/shared/Effect_CountDownByTwoAndFinish.h"
+#include "overlays/bmagic/shared/Effect_CountDownByTwoAndEnd.h"
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrixRolled.h"
 

@@ -708,4 +708,4 @@ MATCH static void BMagic_AccessionBandGrow(void) {
 
 #include "overlays/bmagic/shared/Effect_Wait.h"
 
-#include "overlays/bmagic/shared/Effect_CountDownByTwoAndFinish.h"
+#include "overlays/bmagic/shared/Effect_CountDownByTwoAndEnd.h"

@@ -66,7 +66,7 @@ MATCH static void BMagic_FireblastFlameGrow(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpAndMarkBattler.h"
 
-#include "overlays/bmagic/shared/Effect_CountDownByTwoFinishAtOne.h"
+#include "overlays/bmagic/shared/Effect_CountDownByTwoEndAtOne.h"
 
 /* func_801EFB04 */
 

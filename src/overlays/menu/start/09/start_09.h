@@ -15,9 +15,9 @@
 #define CARD_NAME_MAX         8
 #define CARD_NAME_SIZE        0x30
 #define CARD_WILDCARD_MAX     4
-#define CARD_PORT_PREFIX_LEN  6
-#define CARD_GAME_ID_LEN      6
-#define CARD_PORT_PATTERN_LEN 7
+#define CARD_PORT_PREFIX_LENGTH  6
+#define CARD_GAME_ID_LENGTH      6
+#define CARD_PORT_PATTERN_LENGTH 7
 
 /* PSX TIM constants and record dimensions. */
 #define TIM_MAGIC             0x10
