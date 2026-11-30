@@ -159,10 +159,10 @@ MATCH void Menu_PickPartyMember(void) {
 
     func_801DF6A8();
     if (D_801E6254 == GAME_NONE) {
-        UI_TextDraw(26, 20, 0, TEXT_LENGTH_MAX, UI_MessageGetText(MSG_AREA175_PICK_ITEM));
+        UI_TextDraw(26, 20, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(MSG_AREA175_PICK_ITEM));
     } else {
         UI_MessageSetVariable(0, 5, g_Characters[MEM_PTR(u8, g_CharSlot)[D_801E6254]].name);
-        UI_TextDraw(26, 20, 0, TEXT_LENGTH_MAX, UI_MessageGetText(MSG_AREA175_CONFIRM_ITEM));
+        UI_TextDraw(26, 20, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(MSG_AREA175_CONFIRM_ITEM));
     }
     buttons    = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
     count      = Party_CountOrder(PARTY_ORDER_FIELD);
@@ -407,7 +407,7 @@ MATCH void func_801DEE64(void) {
         Menu_DrawCharacterWindow((0x11 - (*counter * 0x28)) & HALF_MASK, (row_y + 0x3E) & 0xFFFE, id, g_Characters[id].party_flags & 0x2, 0);
         TEXT_Format(g_UITextFormatBuffer, D_801D0E60, slot + 1);
         row_y += 0x43;
-        UI_TextDrawGlyphString(26 - (*counter * 40), row_y, 0U, g_UITextFormatBuffer);
+        UI_TextDrawGlyphString(26 - (*counter * 40), row_y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     }
     /* FAKE: second pointer local for the post-loop use, pure-C best 85.85%. */
     counter_end = &D_80148654;

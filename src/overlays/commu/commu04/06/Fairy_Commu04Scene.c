@@ -138,7 +138,7 @@ MATCH void Fairy_PickCopyItem(void) {
         }
         item_entry = g_ItemCategoryIds[g_Commu04ItemPanel.group][g_Commu04ItemPanel.group_cursor];
         if (item_entry != 0) {
-            UI_TextDraw(0x1D, 0x15, 0, 0xFF, UI_MessageGetText(Item_GetDescription(g_Commu04ItemPanel.group, item_entry) & HALF_MASK));
+            UI_TextDraw(0x1D, 0x15, UI_TEXT_NORMAL, 0xFF, UI_MessageGetText(Item_GetDescription(g_Commu04ItemPanel.group, item_entry) & HALF_MASK));
         }
     }
 }

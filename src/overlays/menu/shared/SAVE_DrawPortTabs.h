@@ -17,7 +17,7 @@ MATCH void SAVE_DrawPortTabs(s16 x, s16 y, u32 tab_flags, u8 port, u8 variant) {
     }
     texture = UI_MessageGetText(shade);
     left    = (x + 6);
-    UI_TextDraw((x + 42), (y + 7), 0, TEXT_LENGTH_MAX, texture);
+    UI_TextDraw((x + 42), (y + 7), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, texture);
 
     color = (tab_flags & MENU_LIST_FLAG_TAB_1) ? UI_TEXT_NORMAL : UI_TEXT_DIM;
     UI_TextDraw(left, (y + 25), color, TEXT_LENGTH_MAX, UI_MessageGetText(0x85));

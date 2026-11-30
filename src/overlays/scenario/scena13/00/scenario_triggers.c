@@ -218,7 +218,7 @@ MATCH void func_801FAFA0(s32 message, u8 frames) {
     elapsed                      = total - g_ScenarioState.timer_06;
     limit                        = total;
     if (elapsed < limit) {
-        UI_TextDraw(0x50, 0x3C, 0, TEXT_LENGTH_MAX, (MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, (u16)message) + 2));
+        UI_TextDraw(0x50, 0x3C, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, (u16)message) + 2));
         limit   = g_ScratchPad.cells.halves[0];
         elapsed = limit;
         if (elapsed < 0x20) {

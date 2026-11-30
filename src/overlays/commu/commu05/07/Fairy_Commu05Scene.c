@@ -70,7 +70,7 @@ MATCH void Fairy_BrowseReport(void) {
         }
     }
     TEXT_Format(g_UITextFormatBuffer, D_801D0C04, D_801D19F4 + 1, remaining);
-    UI_TextDrawGlyphString(0xEE, 0x2C, 0, g_UITextFormatBuffer);
+    UI_TextDrawGlyphString(0xEE, 0x2C, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     if (g_PadStates[0].pressed & (g_InputMasks[INPUT_SLOT_CANCEL] | g_InputMasks[INPUT_SLOT_CONFIRM])) {
         D_801F294C += 1;
     }
@@ -105,29 +105,29 @@ MATCH void Fairy_DrawDeathPage(s16 x, s16 y, u8 group) {
     s16 row_y;
     u8* buffer;
 
-    UI_TextDraw(x + 0x28, y, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, MSG_AREA175_POPULATION_CHANGE));
+    UI_TextDraw(x + 0x28, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, MSG_AREA175_POPULATION_CHANGE));
     row_y = y + 0x14;
     Fairy_DrawReportIcon(x + 8, row_y, 1);
-    UI_TextDraw(x + 0x18, row_y, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, MSG_AREA175_DEATH));
+    UI_TextDraw(x + 0x18, row_y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, MSG_AREA175_DEATH));
     buffer = g_UITextFormatBuffer;
     TEXT_Format(buffer, D_801D0C0C, D_80145E44);
-    UI_TextDrawAscii(x + 0x6C, row_y, 0, buffer);
+    UI_TextDrawAscii(x + 0x6C, row_y, UI_TEXT_NORMAL, buffer);
     if (D_80145E44 == 1) {
-        UI_TextDraw(x + 0x84, row_y, 0, 7, D_801D1964);
+        UI_TextDraw(x + 0x84, row_y, UI_TEXT_NORMAL, 7, D_801D1964);
     } else {
-        UI_TextDraw(x + 0x84, row_y, 0, 7, D_801D195C);
+        UI_TextDraw(x + 0x84, row_y, UI_TEXT_NORMAL, 7, D_801D195C);
     }
     for (i = 0; i < 7; i++) {
         if (i + group * 7 >= D_80145E44) {
             break;
         }
         row_y = y + 0x2C + (i * 0x10);
-        UI_TextDraw(x + 0x14, row_y, 0, 5, D_801457E8[D_80145E30[i + group * 7] & 0x7F]);
+        UI_TextDraw(x + 0x14, row_y, UI_TEXT_NORMAL, 5, D_801457E8[D_80145E30[i + group * 7] & 0x7F]);
         /* kept: the shared message macro hoists the table base out of the loop. */
         if (D_80145E30[i + group * 7] & 0x80) {
-            UI_TextDraw(x + 0x48, row_y, 0, TEXT_LENGTH_MAX, (u8*)(MEM(u16, (u32)AREA_MESSAGE_TABLE + MSG_AREA175_CAUSE_EXPEDITION_FAIL * 2) + (u32)AREA_MESSAGE_TABLE));
+            UI_TextDraw(x + 0x48, row_y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)(MEM(u16, (u32)AREA_MESSAGE_TABLE + MSG_AREA175_CAUSE_EXPEDITION_FAIL * 2) + (u32)AREA_MESSAGE_TABLE));
         } else {
-            UI_TextDraw(x + 0x48, row_y, 0, TEXT_LENGTH_MAX, (u8*)(MEM(u16, (u32)AREA_MESSAGE_TABLE + MSG_AREA175_CAUSE_FOOD_SHORTAGE * 2) + (u32)AREA_MESSAGE_TABLE));
+            UI_TextDraw(x + 0x48, row_y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)(MEM(u16, (u32)AREA_MESSAGE_TABLE + MSG_AREA175_CAUSE_FOOD_SHORTAGE * 2) + (u32)AREA_MESSAGE_TABLE));
         }
     }
 }

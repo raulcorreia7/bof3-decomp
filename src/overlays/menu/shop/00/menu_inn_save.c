@@ -684,7 +684,7 @@ MATCH void Menu_SaveReportResult(void) {
         case SAVE_WRITE_STATUS_NO_FILE:
             MENU_DRAW_HEADER();
             panel_timer = 8;
-            UI_TextDraw(28, 22, 0, TEXT_LENGTH_MAX, UI_MessageGetText(GAME_TEXT_NO_SAVE_FILE));
+            UI_TextDraw(28, 22, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(GAME_TEXT_NO_SAVE_FILE));
             SAVE_DrawPortTabs(98, 76, D_801E60F8, g_SaveCardPort, 1);
             g_SaveSlotCount                 = 3;
             D_801E60FC                      = 0xF;
@@ -703,7 +703,7 @@ MATCH void Menu_SaveReportResult(void) {
         case SAVE_WRITE_STATUS_SAVED:
             MENU_DRAW_HEADER();
             panel_timer = 11;
-            UI_TextDraw(28, 22, 0, TEXT_LENGTH_MAX, UI_MessageGetText(GAME_TEXT_SAVE_COMPLETE));
+            UI_TextDraw(28, 22, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(GAME_TEXT_SAVE_COMPLETE));
             SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0U);
             D_801E6080 = 1;
             D_801E6110 = 1;
@@ -711,7 +711,7 @@ MATCH void Menu_SaveReportResult(void) {
         case SAVE_WRITE_STATUS_FORMATTED:
             MENU_DRAW_HEADER();
             panel_timer = 8;
-            UI_TextDraw(28, 22, 0, TEXT_LENGTH_MAX, UI_MessageGetText(GAME_TEXT_INIT_COMPLETE));
+            UI_TextDraw(28, 22, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(GAME_TEXT_INIT_COMPLETE));
             SAVE_DrawPortTabs(98, 76, D_801E60F8, g_SaveCardPort, 1);
             g_SaveSlotCount                 = 3;
             D_801E60FC                      = 0xF;
@@ -724,7 +724,7 @@ MATCH void Menu_SaveReportResult(void) {
         case SAVE_WRITE_STATUS_CREATED:
             MENU_DRAW_HEADER();
             panel_timer = 11;
-            UI_TextDraw(28, 22, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x96));
+            UI_TextDraw(28, 22, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x96));
             SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0U);
             D_801E6080 = 1;
             D_801E6110 = 1;
@@ -732,7 +732,7 @@ MATCH void Menu_SaveReportResult(void) {
         case 11:
             MENU_DRAW_HEADER();
             panel_timer = 8;
-            UI_TextDraw(28, 22, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x8BU));
+            UI_TextDraw(28, 22, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x8BU));
             SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0U);
             break;
         default:
@@ -741,7 +741,7 @@ MATCH void Menu_SaveReportResult(void) {
     }
     if (resource != 0) {
         MENU_DRAW_HEADER();
-        UI_TextDraw(28, 22, 0, TEXT_LENGTH_MAX, UI_MessageGetText(resource + 0x85));
+        UI_TextDraw(28, 22, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(resource + 0x85));
     }
     if ((g_PadStates[0].pressed != 0) || (((g_SaveCardStatus == SAVE_WRITE_STATUS_CREATED) || (g_SaveCardStatus == SAVE_WRITE_STATUS_SAVED)) &&
                                           (timer_p = &D_80148654, next = *timer_p - 1, *timer_p = next, ((next & BYTE_MASK) == 0)))) {

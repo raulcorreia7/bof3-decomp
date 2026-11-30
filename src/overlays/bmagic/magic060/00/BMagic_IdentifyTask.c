@@ -199,7 +199,7 @@ MATCH void func_801EF470(u8 item_id, u8 category, s32 y) {
                 record = (u8*)&g_Accessories[item_id];
                 break;
         }
-        UI_TextDraw(112, (s16)y, 0, Game_ReadCommand(record) & BYTE_MASK, record);
+        UI_TextDraw(112, (s16)y, UI_TEXT_NORMAL, Game_ReadCommand(record) & BYTE_MASK, record);
     } else {
         Effect_DrawText(D_801F0B8C, 112, (s16)y);
     }

@@ -329,9 +329,9 @@ MATCH void SYS_ShowException(void) {
         SYS_PrepareFrame();
 
         for (i = 0; i < 18; i++) {
-            UI_TextDrawGlyphString(x_label, y, 0, (void*)g_ExceptionNames[i]);
+            UI_TextDrawGlyphString(x_label, y, UI_TEXT_NORMAL, (void*)g_ExceptionNames[i]);
             TEXT_Format(g_UITextFormatBuffer, g_ExceptionHexFormat, saved_context[i + 2]);
-            UI_TextDrawGlyphString(x_value, y, 0, (void*)g_UITextFormatBuffer);
+            UI_TextDrawGlyphString(x_value, y, UI_TEXT_NORMAL, (void*)g_UITextFormatBuffer);
             y += 8;
         }
 
@@ -340,13 +340,13 @@ MATCH void SYS_ShowException(void) {
         x_value = 0xC8;
 
         for (i = 18; i < 37; i++) {
-            UI_TextDrawGlyphString(x_label, y, 0, (void*)g_ExceptionNames[i]);
+            UI_TextDrawGlyphString(x_label, y, UI_TEXT_NORMAL, (void*)g_ExceptionNames[i]);
             TEXT_Format(g_UITextFormatBuffer, g_ExceptionHexFormat, saved_context[i + 2]);
-            UI_TextDrawGlyphString(x_value, y, 0, (void*)g_UITextFormatBuffer);
+            UI_TextDrawGlyphString(x_value, y, UI_TEXT_NORMAL, (void*)g_UITextFormatBuffer);
             y += 8;
         }
 
-        UI_TextDrawGlyphString(20, 20, 0, (void*)g_ExceptionTitle);
+        UI_TextDrawGlyphString(20, 20, UI_TEXT_NORMAL, (void*)g_ExceptionTitle);
         UI_TextDrawGlyphString(100, 20, UI_TEXT_HIGHLIGHT, *(void* const*)((u8*)g_ExceptionCauseNames + (exception_code & CAUSE_EXCMASK)));
 
         TEXT_Format(g_UITextFormatBuffer, g_ExceptionHexFormat, exception_pc);

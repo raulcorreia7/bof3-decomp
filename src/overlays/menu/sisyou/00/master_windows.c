@@ -24,24 +24,24 @@ MATCH void Menu_DrawStatPanel(u16 panel_x, u16 panel_y, u8 palette_index) {
     xb     = panel_x + 0xB;
     y8     = panel_y + 8;
     entryp = (Character*)(&g_WindowStyle + 22 + palette_index * PARTY_RECORD_STRIDE);
-    UI_TextDraw(xb, y8, 0, TEXT_LENGTH_MAX, g_MenuLabelPower);
+    UI_TextDraw(xb, y8, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_MenuLabelPower);
     TEXT_Format(g_UITextFormatBuffer, D_801D0C04, entryp->stats.power);
     x30 = panel_x + 0x30;
     y10 = panel_y + 0xA;
-    UI_TextDrawGlyphString(x30, y10, 0, g_UITextFormatBuffer);
+    UI_TextDrawGlyphString(x30, y10, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     y15 = panel_y + 0x15;
-    UI_TextDraw(xb, y15, 0, TEXT_LENGTH_MAX, g_MenuLabelDefense);
+    UI_TextDraw(xb, y15, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_MenuLabelDefense);
     TEXT_Format(g_UITextFormatBuffer, D_801D0C04, entryp->stats.defense);
     y17 = panel_y + 0x17;
-    UI_TextDrawGlyphString(x30, y17, 0, g_UITextFormatBuffer);
+    UI_TextDrawGlyphString(x30, y17, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     x53 = panel_x + 0x53;
-    UI_TextDraw(x53, y8, 0, TEXT_LENGTH_MAX, g_MenuLabelIntelligence);
+    UI_TextDraw(x53, y8, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_MenuLabelIntelligence);
     TEXT_Format(g_UITextFormatBuffer, D_801D0C04, entryp->stats.intelligence);
     x78 = panel_x + 0x78;
-    UI_TextDrawGlyphString(x78, y10, 0, g_UITextFormatBuffer);
-    UI_TextDraw(x53, y15, 0, TEXT_LENGTH_MAX, g_MenuLabelAgility);
+    UI_TextDrawGlyphString(x78, y10, UI_TEXT_NORMAL, g_UITextFormatBuffer);
+    UI_TextDraw(x53, y15, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_MenuLabelAgility);
     TEXT_Format(g_UITextFormatBuffer, D_801D0C04, entryp->stats.agility);
-    UI_TextDrawGlyphString(x78, y17, 0, g_UITextFormatBuffer);
+    UI_TextDrawGlyphString(x78, y17, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     if (entryp->master_id != GAME_NONE) {
         x30 = entryp->master_id + 0x111;
         UI_MessageSetVariable(0, 8, UI_MessageGetText(x30));
@@ -68,9 +68,9 @@ MATCH void Menu_DrawMasterPartyRow(u16 x, u16 y, u8 entry, u8 icon) {
     /* FAKE: the record base is formed straight from the byte symbol; folding the offset through the pointer local places the address pair too early. */
     record = (Character*)(&g_WindowStyle + 0x16) + entry;
     Menu_DrawPortrait((x + 86), (y + 0x2), record->character_id, ((record->status >> 6) & 2));
-    UI_TextDraw((x + 20), (y + 3), 0, CHARACTER_NAME_LENGTH, (u8*)record);
+    UI_TextDraw((x + 20), (y + 3), UI_TEXT_NORMAL, CHARACTER_NAME_LENGTH, (u8*)record);
     TEXT_Format(g_UITextFormatBuffer, D_801D0C04, record->level);
-    UI_TextDrawGlyphString((x + 22), (y + 23), 0, g_UITextFormatBuffer);
+    UI_TextDrawGlyphString((x + 22), (y + 23), UI_TEXT_NORMAL, g_UITextFormatBuffer);
 
     /* Retail reads the status halfword and the next one as a word. */
     if ((LOWU(record->status) & (STATUS_CONFUSED | STATUS_POISONED)) == (STATUS_CONFUSED | STATUS_POISONED)) {
@@ -95,7 +95,7 @@ MATCH void Menu_DrawMasterPartyRow(u16 x, u16 y, u8 entry, u8 icon) {
     text_y = (y + 31);
     UI_TextDrawGlyphString(text_x, text_y, align, g_UITextFormatBuffer);
     TEXT_Format(g_UITextFormatBuffer, g_MenuMaxValueFormat, record->stats.max_hp);
-    UI_TextDrawGlyphString(text_x, text_y, 0, g_UITextFormatBuffer);
+    UI_TextDrawGlyphString(text_x, text_y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
 
     align = ((record->stats.max_ap >> 2) >= record->ap) ? 4 : 0;
     if (record->ap == 0) {
@@ -105,7 +105,7 @@ MATCH void Menu_DrawMasterPartyRow(u16 x, u16 y, u8 entry, u8 icon) {
     text_y = (y + 39);
     UI_TextDrawGlyphString(text_x, text_y, align, g_UITextFormatBuffer);
     TEXT_Format(g_UITextFormatBuffer, g_MenuMaxValueFormat, record->stats.max_ap);
-    UI_TextDrawGlyphString(text_x, text_y, 0, g_UITextFormatBuffer);
+    UI_TextDrawGlyphString(text_x, text_y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
 
     UI_SpriteDrawRun(x, y, D_801D3F58, 0);
     Menu_DrawExperienceLine((x + 20), (y + 18), entry, record->level, record->exp);

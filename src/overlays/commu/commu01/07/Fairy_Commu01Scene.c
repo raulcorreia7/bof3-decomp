@@ -729,7 +729,7 @@ MATCH void Fairy_DrawOverview(void) {
     UI_WindowDraw(0x14, 0x12, 0x118, 0x13, 0xF2, g_WindowStyle);
     UI_WindowDrawOutline(0x16, 0x14, 0x113, 0x0F, 0);
     if (g_FairyMessage != 0xFFFF) {
-        UI_TextDraw(0x1D, 0x15, 0, 0xFF, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, g_FairyMessage));
+        UI_TextDraw(0x1D, 0x15, UI_TEXT_NORMAL, 0xFF, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, g_FairyMessage));
 
         if (g_FairyMessage == 0x3D) {
             GFX_ADD_DRAW_MODE(getTPage(0, 0, 0, 0));
@@ -791,10 +791,10 @@ MATCH void Fairy_DrawOverview(void) {
     Fairy_DrawPiece(0x30, 0x4C, 2);
     buffer = g_UITextFormatBuffer;
     sprintf((char*)buffer, D_801D0C10, D_801455C2);
-    UI_TextDrawAscii(0x50, 0x4C, 0, buffer);
-    UI_TextDraw(0x78, 0x4C, 0, 7, D_801D4C30);
+    UI_TextDrawAscii(0x50, 0x4C, UI_TEXT_NORMAL, buffer);
+    UI_TextDraw(0x78, 0x4C, UI_TEXT_NORMAL, 7, D_801D4C30);
     sprintf((char*)buffer, D_801D0C14, D_801455C4);
-    UI_TextDrawAscii(0xB8, 0x4C, 0, buffer);
+    UI_TextDrawAscii(0xB8, 0x4C, UI_TEXT_NORMAL, buffer);
 }
 
 /* Draws the grid over the body of the overview window. */

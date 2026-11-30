@@ -312,7 +312,7 @@ MATCH void Fishing_DrawHUD(s16 panel_x, s16 panel_y) {
     if (value >= 0x32 && D_80145E92[0] == 0x4 && (g_FrameCount & 4) != 0) {
         UI_TextDrawAscii((panel_x + 240), (panel_y + 26), UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);
     } else {
-        UI_TextDrawAscii((panel_x + 240), (panel_y + 26), 0, g_UITextFormatBuffer);
+        UI_TextDrawAscii((panel_x + 240), (panel_y + 26), UI_TEXT_NORMAL, g_UITextFormatBuffer);
     }
     Fishing_DrawDepthGauge(panel_x, panel_y);
 }
@@ -566,10 +566,10 @@ MATCH void Fishing_CastGaugeShowGear(void) {
 
     if (g_FrameCount & 0x40) {
         label = g_FishingEquipment.rod_id;
-        UI_TextDraw(138, 200, 0, ITEM_NAME_LENGTH, (u8*)((label * ACCESSORY_STRIDE) + (u32)g_Accessories));
+        UI_TextDraw(138, 200, UI_TEXT_NORMAL, ITEM_NAME_LENGTH, (u8*)((label * ACCESSORY_STRIDE) + (u32)g_Accessories));
     } else {
         label = g_FishingEquipment.lure_id;
-        UI_TextDraw(138, 200, 0, ITEM_NAME_LENGTH, (u8*)((label * ACCESSORY_STRIDE) + (u32)g_Accessories));
+        UI_TextDraw(138, 200, UI_TEXT_NORMAL, ITEM_NAME_LENGTH, (u8*)((label * ACCESSORY_STRIDE) + (u32)g_Accessories));
     }
 
     count = (g_SpawnedActors[0].unk_07 - g_FishingLureRow->unk_0F);
@@ -1308,7 +1308,7 @@ MATCH void Fishing_PromptDrawTitle(void) {
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
     record = SELF(u8);
     index  = (record[0x4B] * 3) << 2;
-    UI_TextDraw(29, 20, 0, D_801E1E78[index], (u8*)(*(u32*)((u8*)D_801E1E7C + index)));
+    UI_TextDraw(29, 20, UI_TEXT_NORMAL, D_801E1E78[index], (u8*)(*(u32*)((u8*)D_801E1E7C + index)));
 }
 
 /* Runs the panel helper, then issues the 0x1D text-row draw for the
@@ -1321,7 +1321,7 @@ MATCH void Fishing_PromptHoldTitle(void) {
     Fishing_PromptSlideOut();
     record = SELF(FishingState);
     index  = (record->row_4B * 3) << 2;
-    UI_TextDraw(29, (record->origin_y + 2), 0, D_801E1E78[index], (u8*)(*(u32*)((u8*)D_801E1E7C + index)));
+    UI_TextDraw(29, (record->origin_y + 2), UI_TEXT_NORMAL, D_801E1E78[index], (u8*)(*(u32*)((u8*)D_801E1E7C + index)));
 }
 
 /* Draws the AREA030 panel header row through the shared helper at
@@ -1432,7 +1432,7 @@ MATCH void Fishing_PromptScrollText(void) {
         Fishing_DrawGlyph(0, (u8*)FISHING_CURSOR_ITEM_PTR, (8 - FISHING_CURSOR_TIMER * 2) & 0xFE, FISHING_CURSOR_TIMER * 2 + 0x11D);
     }
     if (FISHING_CURSOR_COUNT != 0) {
-        UI_TextDraw(FISHING_CURSOR_ROW_Y, (D_80144154 + 2), 0, FISHING_CURSOR_COUNT, (u8*)(D_801E1E7C[FISHING_CURSOR_CATEGORY * 3]));
+        UI_TextDraw(FISHING_CURSOR_ROW_Y, (D_80144154 + 2), UI_TEXT_NORMAL, FISHING_CURSOR_COUNT, (u8*)(D_801E1E7C[FISHING_CURSOR_CATEGORY * 3]));
     }
 }
 
@@ -1510,7 +1510,7 @@ MATCH void Fishing_PromptGrowGlyphs(void) {
         }
     }
     draw = SELF(FishingState);
-    UI_TextDraw(draw->origin_x, (D_80144154 + 2), 0, draw->counter_49, draw->item.pointer);
+    UI_TextDraw(draw->origin_x, (D_80144154 + 2), UI_TEXT_NORMAL, draw->counter_49, draw->item.pointer);
 }
 
 /* Advances the area message scroll, draws its text line and icon strip. */
@@ -1545,7 +1545,7 @@ MATCH void Fishing_PromptScrollGlyphs(void) {
     }
     if (SELF(FishingState)->counter_49 != 0) {
         u16* ox = &D_80144154;
-        UI_TextDraw(SELF(FishingState)->origin_x, (*ox + 2), 0, SELF(FishingState)->counter_49, SELF(FishingState)->item.pointer);
+        UI_TextDraw(SELF(FishingState)->origin_x, (*ox + 2), UI_TEXT_NORMAL, SELF(FishingState)->counter_49, SELF(FishingState)->item.pointer);
         id = D_801E1E80[SELF(FishingState)->row_4B * 0xC];
         if (id != GAME_NONE) {
             index = id * 3;
@@ -2362,7 +2362,7 @@ MATCH void func_801D5D88(void) {
     }
     Fishing_DrawGaugeFill(57, 151, SELF(FishingState)->pos_x, 1);
     TEXT_Format(g_UITextFormatBuffer, D_801D0C04, SELF(FishingState)->cue_index);
-    UI_TextDrawAscii(172, 148, 0, g_UITextFormatBuffer);
+    UI_TextDrawAscii(172, 148, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     Area_AddActor();
 }
 
@@ -2874,7 +2874,7 @@ MATCH void func_801D6F34(void) {
     if (g_FrameCount & 0x4) {
         UI_TextDrawAscii(172, 176, UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);
     } else {
-        UI_TextDrawAscii(172, 176, 0, g_UITextFormatBuffer);
+        UI_TextDrawAscii(172, 176, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     }
 }
 
@@ -2966,7 +2966,7 @@ MATCH void Fishing_DrawRecordWindow(s16 panel_x, s16 panel_y) {
         do {
             value = D_801E2120[bar_index & BYTE_MASK];
             if (value != 0xFFFF) {
-                UI_TextDraw(panel_x + 6, row_y + count * 13, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, value));
+                UI_TextDraw(panel_x + 6, row_y + count * 13, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, value));
             }
             bar_index += 1;
             if ((u32)(bar_index & BYTE_MASK) >= 0x36U) {
@@ -2977,11 +2977,11 @@ MATCH void Fishing_DrawRecordWindow(s16 panel_x, s16 panel_y) {
     }
     UI_WindowDraw(panel_x & HALF_MASK, (panel_y + 6) & HALF_MASK, 242, 14, 0, CHARACTER_BLOCK->window_style);
     UI_WindowDraw(panel_x & HALF_MASK, (panel_y + 148) & HALF_MASK, 242, 11, UI_WINDOW_OPEN_BOTTOM_LEFT | UI_WINDOW_OPEN_BOTTOM_RIGHT, CHARACTER_BLOCK->window_style);
-    UI_TextDraw((s16)(panel_x + 61), (s16)(panel_y + 6), 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, D_801E2114[SELF(FishingState)->bounce.half.unk_3C]));
+    UI_TextDraw((s16)(panel_x + 61), (s16)(panel_y + 6), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, D_801E2114[SELF(FishingState)->bounce.half.unk_3C]));
     Fishing_DrawRecordHeader(panel_x, panel_y);
     text = (u8*)g_UITextFormatBuffer;
     TEXT_Format(text, D_801D0C08, SELF(FishingState)->bounce.half.unk_3C + 1);
-    UI_TextDrawGlyphString((s16)(panel_x + 202), (s16)(panel_y + 146), 0U, text);
+    UI_TextDrawGlyphString((s16)(panel_x + 202), (s16)(panel_y + 146), UI_TEXT_NORMAL, text);
 }
 
 /* Draws the 0x17-cell work list at (list_x, list_y) with its 0x78-wide
@@ -3081,7 +3081,7 @@ MATCH void Fishing_DrawPageNumber(void) {
 
     Fishing_SetDrawMode(0, 1);
     Fishing_DrawSprite(18, 1, 240, 66);
-    UI_TextDrawAscii(284, 69, 0, D_801D0C10);
+    UI_TextDrawAscii(284, 69, UI_TEXT_NORMAL, D_801D0C10);
 
     buffer = g_UITextFormatBuffer;
     record = SELF(FishingState);
@@ -3091,7 +3091,7 @@ MATCH void Fishing_DrawPageNumber(void) {
         buffer[0] = STRING_SPACE;
     }
 
-    UI_TextDraw(250, 69, 0, 2, buffer);
+    UI_TextDraw(250, 69, UI_TEXT_NORMAL, 2, buffer);
 }
 
 /* Draws the three shop columns from x, lit by the bits of flags (all lit when none is set), and their captions. */
@@ -3166,19 +3166,19 @@ MATCH void Fishing_ShopDrawRodList(s16 x, u16 y) {
         }
         if (D_80145E94[0] == 2 && !(((work = SELF(FishingState))->counter_07) & 1) && work->pos_x == row) {
             UI_TextDraw(x + 5, (s16)(y + 25 + row * FISHING_ACCESSORY_ROW_HEIGHT), UI_TEXT_DIM, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*slot_list]);
-            UI_TextDraw(x + 5, (s16)(y + 23 + row * FISHING_ACCESSORY_ROW_HEIGHT), 0, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*slot_list]);
+            UI_TextDraw(x + 5, (s16)(y + 23 + row * FISHING_ACCESSORY_ROW_HEIGHT), UI_TEXT_NORMAL, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*slot_list]);
             qty = g_InventoryCounts[3][slot];
             if (qty >= 2) {
                 TEXT_Format(buffer, D_801D0C14, qty);
                 UI_TextDrawGlyphString(x + 104, (s16)(y + 29 + row * FISHING_ACCESSORY_ROW_HEIGHT), UI_TEXT_DIM, buffer);
-                UI_TextDrawGlyphString(x + 104, (s16)(y + 27 + row * FISHING_ACCESSORY_ROW_HEIGHT), 0, buffer);
+                UI_TextDrawGlyphString(x + 104, (s16)(y + 27 + row * FISHING_ACCESSORY_ROW_HEIGHT), UI_TEXT_NORMAL, buffer);
             }
         } else {
-            UI_TextDraw(x + 5, (s16)(y + 25 + row * FISHING_ACCESSORY_ROW_HEIGHT), 0, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*slot_list]);
+            UI_TextDraw(x + 5, (s16)(y + 25 + row * FISHING_ACCESSORY_ROW_HEIGHT), UI_TEXT_NORMAL, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*slot_list]);
             qty = g_InventoryCounts[3][slot];
             if (qty >= 2) {
                 TEXT_Format(buffer, D_801D0C14, qty);
-                UI_TextDrawGlyphString(x + 104, (s16)(y + 29 + row * FISHING_ACCESSORY_ROW_HEIGHT), 0, buffer);
+                UI_TextDrawGlyphString(x + 104, (s16)(y + 29 + row * FISHING_ACCESSORY_ROW_HEIGHT), UI_TEXT_NORMAL, buffer);
             }
         }
         row += 1;
@@ -3194,7 +3194,7 @@ MATCH void Fishing_ShopDrawRodList(s16 x, u16 y) {
     }
     Fishing_ShopDrawListHeader(x, y);
     Fishing_ShopDrawMarker(x + 128, y + 28, 114);
-    UI_TextDraw(x + 58, y + 7, 0, 3, D_801E21CC);
+    UI_TextDraw(x + 58, y + 7, UI_TEXT_NORMAL, 3, D_801E21CC);
 }
 
 /* Draws the AREA030 menu icon: sets the FT4 header, picks the tpage
@@ -3367,15 +3367,15 @@ MATCH void Fishing_ShopDrawEquipment(s16 x, s16 y) {
     x0 = x;
     y0 = y;
     Fishing_ShopDrawPanelFrame(x, y);
-    UI_TextDraw((s16)(x + 51), (s16)(y + 7), 0, 5U, D_801E21D4);
+    UI_TextDraw((s16)(x + 51), (s16)(y + 7), UI_TEXT_NORMAL, 5U, D_801E21D4);
     if (SELF(Actor)->option_flags & 0x80) {
         u8* rod;
 
         rod = &g_FishingEquipment.rod_id;
         Fishing_ShopDrawItemIcon((s16)(x + 16), (s16)(y + 28), *rod, 3, 0);
-        UI_TextDraw((s16)(x + 28), (s16)(y + 26), 0, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*rod]);
+        UI_TextDraw((s16)(x + 28), (s16)(y + 26), UI_TEXT_NORMAL, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*rod]);
         Fishing_ShopDrawItemIcon((s16)(x + 16), (s16)(y + 44), g_FishingEquipment.lure_id, 3, 0);
-        UI_TextDraw((s16)(x + 28), (s16)(y + 42), 0, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_FishingEquipment.lure_id]);
+        UI_TextDraw((s16)(x + 28), (s16)(y + 42), UI_TEXT_NORMAL, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_FishingEquipment.lure_id]);
     } else if ((SELF(Actor)->option_flags & 1) == 0) {
         u8* rod;
 
@@ -3385,22 +3385,22 @@ MATCH void Fishing_ShopDrawEquipment(s16 x, s16 y) {
         Fishing_ShopDrawItemIcon((s16)(x + 16), (s16)(y + 26), *rod, 3, 0);
         UI_TextDraw((s16)(x + 28), (s16)(y + 24), SELF(Actor)->option_flags, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*rod]);
         Fishing_ShopDrawItemIcon((s16)(x + 16), (s16)(y + 44), g_FishingEquipment.lure_id, 3, 0);
-        UI_TextDraw((s16)(x + 28), (s16)(y + 42), 0, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_FishingEquipment.lure_id]);
+        UI_TextDraw((s16)(x + 28), (s16)(y + 42), UI_TEXT_NORMAL, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_FishingEquipment.lure_id]);
     } else {
         u8* rod;
 
         rod = &g_FishingEquipment.rod_id;
         Fishing_ShopDrawItemIcon((s16)(x + 16), (s16)(y + 28), *rod, 3, 0);
-        UI_TextDraw((s16)(x + 28), (s16)(y + 26), 0, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*rod]);
+        UI_TextDraw((s16)(x + 28), (s16)(y + 26), UI_TEXT_NORMAL, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*rod]);
         Fishing_ShopDrawItemIcon((s16)(x + 16), (s16)(y + 44), g_FishingEquipment.lure_id, 3, 1);
         UI_TextDraw((s16)(x + 28), (s16)(y + 42), UI_TEXT_DIM, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_FishingEquipment.lure_id]);
         Fishing_ShopDrawItemIcon((s16)(x + 16), (s16)(y + 42), g_FishingEquipment.lure_id, 3, 0);
         UI_TextDraw((s16)(x + 28), (s16)(y + 40), SELF(Actor)->option_flags & ACTOR_OPT_KEEP_FACING, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_FishingEquipment.lure_id]);
     }
-    UI_TextDraw((s16)(x0 + 51), (s16)(y0 + 71), 0, 5U, D_801E21D9);
+    UI_TextDraw((s16)(x0 + 51), (s16)(y0 + 71), UI_TEXT_NORMAL, 5U, D_801E21D9);
     guide = SELF(Actor)->unk_2C;
     if (guide != 0xFFFF) {
-        UI_TextDraw(25, 154, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, guide));
+        UI_TextDraw(25, 154, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, guide));
     }
 }
 
@@ -3881,7 +3881,7 @@ MATCH void Fishing_QuitSlideIn(void) {
     }
     Fishing_DrawDimScreen();
     Fishing_DrawWindowFrame(MENU_HEADER_X, (MENU_HEADER_Y - (SELF(FishingState)->timer * 8)) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0U);
-    UI_TextDraw(29, 21 - (SELF(FishingState)->timer * 8), 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_QUIT_PROMPT));
+    UI_TextDraw(29, 21 - (SELF(FishingState)->timer * 8), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_QUIT_PROMPT));
 }
 
 /* Declared file-locally: this module's shared header omits the callee. */
@@ -3917,7 +3917,7 @@ MATCH void Fishing_QuitInput(void) {
     UI_CursorDraw(112, (130 - SELF(FishingState)->cue_index * 16) & 0xFFFE, 0);
     Fishing_DrawDimScreen();
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
-    UI_TextDraw(29, 21, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_QUIT_PROMPT));
+    UI_TextDraw(29, 21, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_QUIT_PROMPT));
 }
 
 /* Advances the menu row counter, passes the row's 0x50-scaled window
@@ -3948,7 +3948,7 @@ MATCH void Fishing_QuitSlideOut(void) {
     Fishing_DrawDimScreen();
     if (SELF(FishingState)->timer != 0) {
         Fishing_DrawWindowFrame(MENU_HEADER_X, (MENU_HEADER_Y - (SELF(FishingState)->timer * 8)) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
-        UI_TextDraw(29, 21 - (SELF(FishingState)->timer * 8), 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_QUIT_PROMPT));
+        UI_TextDraw(29, 21 - (SELF(FishingState)->timer * 8), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_QUIT_PROMPT));
     }
 }
 
@@ -5071,13 +5071,13 @@ MATCH void Fishing_MenuTabSelect(void) {
     if (SELF(Actor)->unk_03 == 2) {
         switch (g_SpawnedActors[6].unk_06 & 3) {
             case 0:
-                UI_TextDraw(29, 20, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_EQUIP_ROD_LURE));
+                UI_TextDraw(29, 20, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_EQUIP_ROD_LURE));
                 break;
             case 1:
-                UI_TextDraw(29, 20, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MSG_DATA_TITLE));
+                UI_TextDraw(29, 20, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MSG_DATA_TITLE));
                 break;
             case 2:
-                UI_TextDraw(29, 20, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_HOW_TO_FISH));
+                UI_TextDraw(29, 20, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_HOW_TO_FISH));
                 break;
         }
         UI_CursorDraw((g_SpawnedActors[6].unk_06 * 48) + 88, 46U, 0);
@@ -5120,9 +5120,9 @@ MATCH void Fishing_MenuEquipCategory(void) {
     }
 
     if ((g_SpawnedActors[6].unk_07 & 0x1) == 0) {
-        UI_TextDraw(29, 20, 0, TEXT_LENGTH_MAX, (u8*)(MEM(u16, 0x800100A2u) + 0x80010000u));
+        UI_TextDraw(29, 20, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)(MEM(u16, 0x800100A2u) + 0x80010000u));
     } else {
-        UI_TextDraw(29, 20, 0, TEXT_LENGTH_MAX, (u8*)(MEM(u16, 0x800100A4u) + 0x80010000u));
+        UI_TextDraw(29, 20, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)(MEM(u16, 0x800100A4u) + 0x80010000u));
     }
 }
 
@@ -5160,9 +5160,9 @@ MATCH void Fishing_MenuEquipList(void) {
     }
 
     if (!(g_SpawnedActors[6].unk_07 & 0x1)) {
-        UI_TextDraw(29, 20, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_EQUIP_ROD));
+        UI_TextDraw(29, 20, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_EQUIP_ROD));
     } else {
-        UI_TextDraw(29, 20, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_EQUIP_LURE));
+        UI_TextDraw(29, 20, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_EQUIP_LURE));
     }
 
     if (!(g_SpawnedActors[6].unk_07 & 0x80)) {
@@ -5205,7 +5205,7 @@ MATCH void Fishing_MenuEquipConfirm(void) {
     }
 
     if (!(g_SpawnedActors[6].unk_07 & 1)) {
-        UI_TextDraw(29, 20, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, 83));
+        UI_TextDraw(29, 20, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, 83));
         if (*pad_state & g_InputMasks[FISHING_INPUT_CAST]) {
             item = FISHING_ACCESSORY_SLOT(g_SpawnedActors[6].pos.x.part.integer);
             if (g_Accessories[(u8)item].type == ITEM_TYPE_FISHING_ROD) {
@@ -5242,7 +5242,7 @@ MATCH void Fishing_MenuEquipConfirm(void) {
         return;
     }
 
-    UI_TextDraw(29, 20, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, 84));
+    UI_TextDraw(29, 20, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, 84));
     if (g_SpawnedActors[6].unk_0A == 0) {
         if (*pad_state & g_InputMasks[FISHING_INPUT_CAST]) {
             item = FISHING_ACCESSORY_SLOT(g_SpawnedActors[6].pos.y.part.integer);
@@ -5351,7 +5351,7 @@ MATCH void Fishing_MenuRecordPage(void) {
     u8* panel;
     u16 index;
 
-    UI_TextDraw(29, 20, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MSG_DATA_PAGE_HINT));
+    UI_TextDraw(29, 20, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MSG_DATA_PAGE_HINT));
 
     panel = &g_SpawnedActors[6].header.mode;
     if (*panel != 8) {
@@ -5394,7 +5394,7 @@ MATCH void Fishing_MenuRecordPage(void) {
  * right/left step the selected index with wraparound. */
 /* func_801DD7CC */
 MATCH void Fishing_MenuHowToPage(void) {
-    UI_TextDraw(29, 20, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_HOW_TO_PAGE_HINT));
+    UI_TextDraw(29, 20, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_HOW_TO_PAGE_HINT));
     if ((g_SpawnedActors[6].header.mode == 0xE) && (g_SpawnedActors[6].unk_08 == 0)) {
         if (g_PadStates[0].pressed & g_InputMasks[FISHING_INPUT_CANCEL]) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
@@ -7075,7 +7075,7 @@ MATCH void Fishing_DrawCatchRow(s32 item, s32 count, s32 column) {
         }
     }
     *dst = 0;
-    UI_TextDraw(112, 69 - ((u8)column * 20), 0, 15, g_UITextFormatBuffer);
+    UI_TextDraw(112, 69 - ((u8)column * 20), UI_TEXT_NORMAL, 15, g_UITextFormatBuffer);
 
     if ((item & BYTE_MASK) != GAME_NONE) {
         TEXT_Format(g_UITextFormatBuffer, g_FishingCatchRowFormat, count & BYTE_MASK);
@@ -7084,14 +7084,14 @@ MATCH void Fishing_DrawCatchRow(s32 item, s32 count, s32 column) {
                 g_UITextFormatBuffer[i] = STRING_SPACE;
             }
         }
-        UI_TextDraw(47 - ((u8)column * 25), 115, 0, 3, g_UITextFormatBuffer);
+        UI_TextDraw(47 - ((u8)column * 25), 115, UI_TEXT_NORMAL, 3, g_UITextFormatBuffer);
         TEXT_Format(g_UITextFormatBuffer, g_FishingCatchRowFormat, Fishing_CatchScore(item & BYTE_MASK, count & BYTE_MASK) & HALF_MASK);
         for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
             if (g_UITextFormatBuffer[i] == ' ') {
                 g_UITextFormatBuffer[i] = STRING_SPACE;
             }
         }
-        UI_TextDraw(((u8)column * 25) + 239, 115, 0, 3, g_UITextFormatBuffer);
+        UI_TextDraw(((u8)column * 25) + 239, 115, UI_TEXT_NORMAL, 3, g_UITextFormatBuffer);
     }
 }
 
@@ -7137,7 +7137,7 @@ MATCH void Fishing_DrawRank(s16 x, s16 y) {
             g_UITextFormatBuffer[i] = STRING_SPACE;
         }
     }
-    UI_TextDraw((x + 69), (y + 9), 0, 5, g_UITextFormatBuffer);
+    UI_TextDraw((x + 69), (y + 9), UI_TEXT_NORMAL, 5, g_UITextFormatBuffer);
 }
 
 /* Draws the AREA030 icon cell at the given position and queues the
@@ -7147,7 +7147,7 @@ MATCH void Fishing_DrawIconRow(s16 cell_x, s16 cell_y, u16 icon_index) {
     Fishing_DrawSprite(12, 1, cell_x, cell_y);
 
     if (icon_index != 65535) {
-        UI_TextDraw((cell_x + 10), (cell_y + 8), 0, TEXT_LENGTH_MAX, (u8*)(*(u16*)((u8*)MEM_PTR(const volatile u16, 0x80010000u) + icon_index * 2) + 0x80010000u));
+        UI_TextDraw((cell_x + 10), (cell_y + 8), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)(*(u16*)((u8*)MEM_PTR(const volatile u16, 0x80010000u) + icon_index * 2) + 0x80010000u));
     }
 }
 
@@ -7193,9 +7193,9 @@ MATCH void Fishing_DrawPromptBox(s32 x, s32 y) {
         Fishing_DrawSprite(49, 1, sx + 8 + i * 8, sy + 56);
     }
     Fishing_DrawSprite(50, 1, sx + 96, sy + 56);
-    UI_TextDraw(sx + 35, sy + 6, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_FISH));
-    UI_TextDraw(sx + 10, sy + 25, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_RETRY));
-    UI_TextDraw(sx + 10, sy + 41, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_EXIT));
+    UI_TextDraw(sx + 35, sy + 6, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_FISH));
+    UI_TextDraw(sx + 10, sy + 25, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_RETRY));
+    UI_TextDraw(sx + 10, sy + 41, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_EXIT));
 }
 
 /* Draws the AREA030 selector box. */
@@ -7222,8 +7222,8 @@ MATCH void Fishing_DrawCautionBox(s32 x, s32 y) {
         Fishing_DrawSprite(49, 1, (sx + 8 + i * 8), (sy + 64));
     }
     Fishing_DrawSprite(50, 1, (sx + 176), (sy + 64));
-    UI_TextDraw((sx + 62), (sy + 6), 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_CAUTION));
-    UI_TextDraw((sx + 6), (sy + 25), 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_TOO_MANY_ITEMS));
+    UI_TextDraw((sx + 62), (sy + 6), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_CAUTION));
+    UI_TextDraw((sx + 6), (sy + 25), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_MESSAGE_TOO_MANY_ITEMS));
 }
 
 /* Whether every fish species is held at the stack limit: counts the item slots

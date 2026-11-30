@@ -100,7 +100,7 @@ MATCH void Menu_DrawConfigRow(s32 raw_x, s32 raw_y, s32 raw_option_index, s32 se
     work.fields.chosen      = work.fields.all;
     UI_WindowDraw(x & HALF_MASK, (y - (select_step & BYTE_MASK)) & HALF_MASK, 249, ((select_step & BYTE_MASK) * 2) + 11, 0, CHARACTER_BLOCK->window_style);
     if ((u8)select_step == 3) {
-        UI_TextDraw((s16)(x + 58) - (strlen(work.fields.chosen.text[option_index]) * 4), (s16)(y - 1), 0, TEXT_LENGTH_MAX, work.fields.chosen.text[option_index]);
+        UI_TextDraw((s16)(x + 58) - (strlen(work.fields.chosen.text[option_index]) * 4), (s16)(y - 1), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, work.fields.chosen.text[option_index]);
         if (g_MenuStep.state != 1) {
             UI_CursorDraw((x + 4) & HALF_MASK, y & HALF_MASK, 0);
         }
@@ -229,10 +229,10 @@ MATCH void Menu_DrawButtonCaption(u16 caption_x, u16 caption_y, s32 flags) {
     } else if (flags & 0x80) {
         UI_TextDraw(caption_x + 6, y + 1, 5, 3, captions[3]);
     } else if (flags & 0x4) {
-        UI_TextDraw(caption_x + 4, y + 1, 0, 3, captions[4]);
+        UI_TextDraw(caption_x + 4, y + 1, UI_TEXT_NORMAL, 3, captions[4]);
         UI_TextDrawString(caption_x + 12, y + 5, 0, 1, captions[6]);
     } else if (flags & 0x8) {
-        UI_TextDraw(caption_x + 4, y + 1, 0, 3, captions[5]);
+        UI_TextDraw(caption_x + 4, y + 1, UI_TEXT_NORMAL, 3, captions[5]);
         UI_TextDrawString(caption_x + 12, y + 5, 0, 1, captions[6]);
     } else if (flags & 0x100) {
         GFX_AddDrawMode(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
