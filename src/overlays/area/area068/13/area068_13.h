@@ -85,31 +85,5 @@ extern u16 g_WellSwishButtons;
     } else {                                             \
         SELF(Actor)->header.mode = (idle_mode);          \
     }
-void func_801F2C6C(void);
-void func_801F2CF8(void);
-void func_801F2D88(void);
-void Well_Begin(void);
-void Well_LowerReady(void);
-void Area_DoNothing(void);
-void Well_LowerCount(void);
-void Well_LowerRepeat(void);
-void Area_DoNothing_801F304C(void);
-void Area_DoNothing_801F3054(void);
-void Area_DoNothing_801F305C(void);
-void Area_DoNothing_801F3064(void);
-void Area_DoNothing_801F306C(void);
-void Well_EndLowering(void);
-void Well_ReadSwishInput(void);
-void func_801F32CC(void);
-void Well_StepSwish(void);
-void Area_DoNothing_801F3530(void);
-void Well_BeginRaise(void);
-void Well_RaiseReady(void);
-s32  Well_RaiseCount(void);
-void Well_RaiseRepeat(void);
-void Area_DoNothing_801F375C(void);
-void Well_TestRaiseCount(void);
-void func_801F37BC(void);
-void func_801F37F0(void);
 
 #endif

@@ -87,8 +87,5 @@ void                   func_801A4BC0(s32 x, s32 y, s32 value);
             }                                                                \
         }                                                                    \
     } while (0)
-void func_801F2D08(void);
-void func_801F2DCC(void);
-void func_801F2E94(void);
 
 #endif

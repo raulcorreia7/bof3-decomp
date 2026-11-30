@@ -39,8 +39,5 @@ ASSERT_SIZE(AreaRingEffect, 0x18);
 void func_801F2DB4(s32* pos, s16 radius, u8 center_shade, u8 rim_shade);
 
 extern s16 D_801492DC;
-void       func_801F2C6C(void);
-void       func_801F2CC8(void);
-void       func_801F2D44(void);
 
 #endif

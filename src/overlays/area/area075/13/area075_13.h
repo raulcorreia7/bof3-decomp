@@ -52,8 +52,5 @@ extern u8                  D_801F58D1;
 extern u8 D_801F58D2;
 
 extern u8 D_801F58D3;
-s32       func_801F2CE4(void);
-void      func_801F2D88(void);
-void      func_801F2DD8(void);
 
 #endif

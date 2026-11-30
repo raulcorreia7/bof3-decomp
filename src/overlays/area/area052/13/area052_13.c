@@ -13,7 +13,7 @@ MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F2D08(void) {
+MATCH static void func_801F2D08(void) {
     SpawnedActor* slot;
     u8            i;
 
@@ -47,7 +47,7 @@ MATCH void func_801F2DCC(void) {
     }
 }
 
-MATCH void func_801F2E94(void) {
+MATCH static void func_801F2E94(void) {
     if (!(Area_UpdateEffectRows() & BYTE_MASK)) {
         Actor_Clear();
     }
@@ -576,3 +576,9 @@ MATCH static void Area_BlockShiftXBack(void) {
     Area_MoveActorRoute(g_ScriptState, 7);
     g_ScriptState->steps = 2;
 }
+
+Callback g_AreaModeHandlers[] = {
+    func_801F2D08,
+    func_801F2DCC,
+    func_801F2E94,
+};
