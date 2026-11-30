@@ -23,8 +23,7 @@
  * - `AreaMapBundle` and its cell rows: map bundle.
  * - `AreaActorDef`, `AreaActorDefs`: scene/step table.
  * - `AreaScripts`, `AreaScriptSection`: area script table.
- * - `AreaTrail`, `AreaSlotWork`, `Vec2U16`: neighboring buffers; the
- *   area program owns them.
+ * - `Vec2U16`: a neighboring buffer; the area program owns it.
  *
  * The format sections are in @source: wiki:formats/area.
  */
@@ -426,30 +425,6 @@ typedef struct AreaWorkPointers {
 
 ASSERT_SIZE(AreaWorkPointers, AREA_WORK_POINTERS_SIZE);
 
-/* One AREA024 vertex row: four packed points at +0x02. The program copies
- * 0x28-byte rows (`emi/world00/area024/14@0x801F3314`) and advances both
- * buffers by 0x28 (`@0x801F362C`). */
-typedef struct AreaVertex {
-    u16     unk_00;
-    Vec3S16 points[4]; /* 0x02 */
-    u8      unk_1A[0x0E];
-} AreaVertex;
-
-ASSERT_OFFSET(AreaVertex, points, 0x02);
-ASSERT_SIZE(AreaVertex, WORLD_VERTEX_RECORD_SIZE);
-
-typedef struct AreaTrail {
-    Vec3S32 pos;                     /* 0x00 - the head anchor */
-    s32     unk_0C;                  /* 0x0C */
-    s32     radius;                  /* 0x10 - the ring radius */
-    u16     angle;                   /* 0x14 - the rotation angle */
-    u16     pad_16;                  /* 0x16 */
-    DVECTOR points[WORLD_TRAIL_MAX]; /* 0x18 - the trail points */
-} AreaTrail;
-
-ASSERT_OFFSET(AreaTrail, points, 0x18);
-ASSERT_SIZE(AreaTrail, WORLD_TRAIL_SIZE);
-
 #define AREA_SPAWN_SLOT_COUNT 8
 
 /* One entry of the spawn table: a shrinking glow disc at an actor position. */
@@ -473,47 +448,6 @@ ASSERT_SIZE(AreaSpawnSlot, 0x18);
 
 #define AREA_RING_POINTS     16
 #define AREA_RING_ANGLE_STEP 0x100
-
-/* A ring of glow points around `center`: screen positions of the ring points, projected each frame. */
-typedef struct AreaRing {
-    VECTOR  base;                     /* 0x00 */
-    VECTOR  center;                   /* 0x10 - the ring centre */
-    s16     radius;                   /* 0x20 */
-    u8      unk_22;                   /* 0x22 */
-    u8      unk_23;                   /* 0x23 */
-    DVECTOR screen_base;              /* 0x24 */
-    DVECTOR screen_center;            /* 0x28 */
-    DVECTOR screen[AREA_RING_POINTS]; /* 0x2C - one screen position per ring point */
-} AreaRing;
-
-ASSERT_OFFSET(AreaRing, base, 0x00);
-ASSERT_OFFSET(AreaRing, center, 0x10);
-ASSERT_OFFSET(AreaRing, radius, 0x20);
-ASSERT_OFFSET(AreaRing, screen, 0x2C);
-ASSERT_SIZE(AreaRing, 0x6C);
-
-/* The AREA028 slot row: 0x10 bytes. The program keeps 32 of them at
- * `0x800E4800` (`@0x801F2F5C`, `@0x801F3004`, `@0x801F3060` walk them with
- * that stride) and the ring projection reads the active one. */
-typedef struct AreaSlotWork {
-    u8               unk_00[4];
-    Pos2             offset;
-    s16              scale; /* 0x08 - the projection scale */
-    s16              unk_0A;
-    volatile Vec2U16 screen;
-} AreaSlotWork;
-
-ASSERT_OFFSET(AreaSlotWork, screen, 0x0C);
-ASSERT_SIZE(AreaSlotWork, WORLD_SLOT_WORK_SIZE);
-
-typedef struct PartyMemberMessages {
-    u8  tags[PARTY_MEMBER_MESSAGE_COUNT];     /* 0x00 */
-    s16 messages[PARTY_MEMBER_MESSAGE_COUNT]; /* 0x04 message ids */
-} PartyMemberMessages;
-
-ASSERT_OFFSET(PartyMemberMessages, tags, 0x00);
-ASSERT_OFFSET(PartyMemberMessages, messages, 0x04);
-ASSERT_SIZE(PartyMemberMessages, PARTY_MEMBER_MESSAGE_SIZE);
 
 /* The area view: the camera rotation, its matrix, the scroll target and the camera position. */
 typedef struct AreaCamera {

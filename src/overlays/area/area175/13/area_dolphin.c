@@ -200,7 +200,8 @@ MATCH static void Area_DolphinDrawDisc(s16 x, s16 y, s16 radius) {
 
 #include "overlays/area/shared/FairySinger_AnswerHearSong.h"
 
-MATCH s32 func_801F3F2C(s32 entry_x, s32 entry_y) {
+/* func_801F3F2C */
+MATCH s32 Area_FairyVillageDolphinReturnFromCell(s32 entry_x, s32 entry_y) {
     u8* flag;
 
     if ((u32)(FIX_INT(entry_x) - 65) < 4 && (u32)(FIX_INT(entry_y) - 20) < 4) {
@@ -227,7 +228,8 @@ MATCH static void Area_PinActorToScrollX(void) {
     }
 }
 
-MATCH static void func_801F400C(void) {
+/* func_801F400C */
+MATCH static void Area_FairyVillageDolphinShakeDuringMessage(void) {
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
         SELF(Actor)->pos.x.fixed += D_801F5360[g_FrameCount & 0xF] << 11;
         SELF(Actor)->pos.y.fixed -= D_801F5360[g_FrameCount & 0xF] << 11;

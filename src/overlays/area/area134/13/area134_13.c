@@ -14,7 +14,8 @@ MATCH static s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_BlackShipAmmoniteEnterMode1(void) {
     Area_EnterMode1();
 }
 
@@ -117,7 +118,8 @@ MATCH static void Area_ChaserRestart(void) {
     }
 }
 
-MATCH static void func_801F31FC(void) {
+/* func_801F31FC */
+MATCH static void Area_BlackShipAmmoniteRow0StepDownToMode14(void) {
     Actor* actor;
     u8*    work;
     s32    i;
@@ -143,7 +145,8 @@ MATCH static void Area_Row0HoldThenMode15(void) {
     AREA_TICK_MODE_CHANGE(0xF);
 }
 
-MATCH static void func_801F328C(void) {
+/* func_801F328C */
+MATCH static void Area_BlackShipAmmoniteRow0StepUpToMode16(void) {
     Actor* actor;
     u8*    work;
     s32    i;
@@ -169,7 +172,8 @@ MATCH static void Area_Row0HoldThenMode17(void) {
     AREA_TICK_MODE_CHANGE(0x11);
 }
 
-MATCH static void func_801F331C(void) {
+/* func_801F331C */
+MATCH static void Area_BlackShipAmmoniteRow0StepDownToMode18(void) {
     Actor* actor;
     u8*    work;
     s32    i;
@@ -271,7 +275,8 @@ MATCH static void Area_RunMode_801F3560(void) {
     SYS_DISPATCH_BYTE(D_801F57A4, SELF(Actor)->header.mode);
 }
 
-MATCH static void func_801F35A4(void) {
+/* func_801F35A4 */
+MATCH static void Area_BlackShipAmmoniteRow1EnterMode1(void) {
     Area_EnterMode1();
 }
 
@@ -369,7 +374,8 @@ MATCH static void Area_ClearMode(void) {
     SELF(Actor)->header.mode = 0;
 }
 
-MATCH static void func_801F3B24(void) {
+/* func_801F3B24 */
+MATCH static void Area_BlackShipAmmoniteRow1StepDownToMode14(void) {
     Actor* actor;
     u8*    work;
     s32    i;
@@ -395,7 +401,8 @@ MATCH static void Area_Row1HoldThenMode15(void) {
     AREA_TICK_MODE_CHANGE(0xF);
 }
 
-MATCH static void func_801F3BB4(void) {
+/* func_801F3BB4 */
+MATCH static void Area_BlackShipAmmoniteRow1StepUpToMode16(void) {
     Actor* actor;
     u8*    work;
     s32    i;
@@ -421,7 +428,8 @@ MATCH static void Area_Row1HoldThenMode17(void) {
     AREA_TICK_MODE_CHANGE(0x11);
 }
 
-MATCH static void func_801F3C44(void) {
+/* func_801F3C44 */
+MATCH static void Area_BlackShipAmmoniteRow1StepDownToMode18(void) {
     Actor* actor;
     u8*    work;
     s32    i;
@@ -707,7 +715,8 @@ MATCH static void Area_RunMode_801F455C(void) {
     SYS_DISPATCH_BYTE(D_801F5838, SELF(Actor)->header.mode);
 }
 
-MATCH static void func_801F45A0(void) {
+/* func_801F45A0 */
+MATCH static void Area_BlackShipAmmoniteSeedVelocity(void) {
     Actor* work;
     s32    sample_y;
 

@@ -194,12 +194,12 @@ Actor_DebrisDriftRun = { addr = 0x8019E918, type = "func", source = "Runs the de
 Actor_DebrisDriftStart = { addr = 0x8019E95C, type = "func", source = "Gives the piece its downward drift velocity." }
 Actor_DebrisDriftMove = { addr = 0x8019EA60, type = "func", source = "Moves the piece by its velocity until it leaves the screen." }
 Actor_DebrisEnd = { addr = 0x8019EAD4, type = "func", source = "Clears the actor." }
-Actor_FacingScanRun = { addr = 0x8019EAF4, type = "func", source = "actor type 0x3A (ACTOR_TYPE_FACING_PROBE) handler; it places the actor one facing step ahead of the leader and runs its mode table" }
-Actor_FacingScanStart = { addr = 0x8019EB38, type = "func", source = "starts one step ahead of the leader moving in his facing for 14 frames" }
-Actor_FacingScanMove = { addr = 0x8019EC20, type = "func", source = "advances, on a hit marks the target pending and plays sound 14" }
-Actor_FacingScanHitRun = { addr = 0x8019ED40, type = "func", source = "plays the hit script then frees the actor" }
+Actor_FacingCheckRun = { addr = 0x8019EAF4, type = "func", source = "actor type 0x3A (ACTOR_TYPE_FACING_PROBE) handler; it places the actor one facing step ahead of the leader and runs its mode table" }
+Actor_FacingCheckStart = { addr = 0x8019EB38, type = "func", source = "starts one step ahead of the leader moving in his facing for 14 frames" }
+Actor_FacingCheckMove = { addr = 0x8019EC20, type = "func", source = "advances, on a hit marks the target pending and plays sound 14" }
+Actor_FacingCheckHitRun = { addr = 0x8019ED40, type = "func", source = "plays the hit script then frees the actor" }
 Actor_CopyLeaderSprite = { addr = 0x8019EE10, type = "func", source = "copies the leader's palette, layer and sheet to this actor" }
-Actor_FacingScanTestHit = { addr = 0x8019EEE4, type = "func", source = "true when an actor is in range or the ground height differs enough" }
+Actor_FacingCheckHit = { addr = 0x8019EEE4, type = "func", source = "true when an actor is in range or the ground height differs enough" }
 Actor_ValuePopupRun = { addr = 0x8019F2CC, type = "func", source = "actor type 0x41 handler; its modes draw a bouncing number over the party member at param.party_index through Actor_DrawValueDigits" }
 Actor_ValuePopupStart = { addr = 0x8019F310, type = "func", source = "Places the popup above the party member and sets its drop speed." }
 Actor_ValuePopupHold = { addr = 0x8019F384, type = "func", source = "Draws the value at the party member for six frames." }
@@ -423,7 +423,7 @@ Game_GetInput = { addr = 0x801B59B4, type = "func", source = "the body returns g
 Game_FindRockAhead = { addr = 0x801B5AE4, type = "func", source = "Returns the g_SpawnedActors index of the type 0x17 rock actor on the cell the leader faces, or -1" }
 Actor_RequestRoute = { addr = 0x801B5BDC, type = "func", source = "Requests the actor's script for a route, remapping it to a walking script on the world map." }
 Actor_FindExamineRecord = { addr = 0x801B5C54, type = "func", source = "finds the selection record of the tile run at the leader's facing cell" }
-Game_RewardZenny = { addr = 0x801B5E58, type = "func", source = "Plays common SE 6, formats the zenny amount into message 5, requests the message and adds the amount to the party zenny through Party_AddZenny; called by Actor_FacingScanTestHit, Actor_LeaderExamineChest, Area_SearchGive and PlChar_ProbeCellSpawn." }
+Game_RewardZenny = { addr = 0x801B5E58, type = "func", source = "Plays common SE 6, formats the zenny amount into message 5, requests the message and adds the amount to the party zenny through Party_AddZenny; called by Actor_FacingCheckHit, Actor_LeaderExamineChest, Area_SearchGive and PlChar_ProbeCellSpawn." }
 Game_RequestPersonalAction = { addr = 0x801B5EBC, type = "func", source = "Starts the lead character's personal action when FIELD_INPUT_PERSONAL_ACTION is pressed outside the world map, except for Garr, Rei, Ryu in pajamas and Whelp: sets FIELD_TASK_MODE_PERSONAL_ACTION, whose handler is picked from g_PersonalActions" }
 Game_RequestRockKick = { addr = 0x801B5F68, type = "func", source = "Starts the Teepo or Peco personal action when the leader runs (walk speed index 4) into a rock actor (a type 0x17 actor) on the facing cell: records its actor slot in the work byte +0x0B and sets FIELD_TASK_MODE_PERSONAL_ACTION at step 1 (Teepo Kick, Peco Bump)" }
 Game_RequestGarrPush = { addr = 0x801B6044, type = "func", source = "Starts Garr's personal action when the leader is Garr and has walked 16 frames against an object facing a cardinal direction: counts the frames in the work byte +0x0B, then sets FIELD_TASK_MODE_PERSONAL_ACTION at step 0 (Garr Push)" }
@@ -637,7 +637,7 @@ g_ActorDebrisHopStepHandlers = { addr = 0x801C8198, size = 0x8, source = "The tw
 g_ActorDebrisRainStepHandlers = { addr = 0x801C81A0, size = 0x10, source = "The four rain step handlers Actor_DebrisRainRun runs by header.step." }
 g_ActorDebrisFallStepHandlers = { addr = 0x801C81B0, size = 0x8, source = "The two fall step handlers Actor_DebrisFallRun runs by header.step." }
 g_ActorDebrisDriftStepHandlers = { addr = 0x801C81B8, size = 0x8, source = "The two drift step handlers Actor_DebrisDriftRun runs by header.step." }
-g_ActorFacingScanModeHandlers = { addr = 0x801C81C0, size = 0xC, source = "The three mode handlers Actor_FacingScanStart, Actor_FacingScanMove and Actor_FacingScanHitRun that Actor_FacingScanRun runs by g_Self->header.mode." }
+g_ActorFacingCheckModeHandlers = { addr = 0x801C81C0, size = 0xC, source = "The three mode handlers Actor_FacingCheckStart, Actor_FacingCheckMove and Actor_FacingCheckHitRun that Actor_FacingCheckRun runs by g_Self->header.mode." }
 g_ActorValuePopupModeHandlers = { addr = 0x801C81CC, size = 0x10, source = "The four mode handlers Actor_ValuePopupStart, Actor_ValuePopupHold, Actor_ValuePopupFall and Actor_ValuePopupBounce that Actor_ValuePopupRun runs by g_Self->header.mode." }
 g_TaskModeHandlers = { addr = 0x801C81DC, type = "Callback", size = 0x1A4, source = "callbacks selected by the current task mode" }
 s_EntityModes = { addr = 0x801C8380, size = 0x4, source = "Entity mode byte by scene entry mode, read by func_8019FF88." }

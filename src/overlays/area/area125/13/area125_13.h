@@ -22,6 +22,7 @@ extern u8 D_801F36F0[];
 extern u8 D_801F36F8[];
 extern u8 D_801F3834;
 
-void func_801F31B0(s32 slot);
+/* func_801F31B0 */
+void Area_DesertBattlefieldQuadSpriteSpawn(s32 slot);
 
 #endif

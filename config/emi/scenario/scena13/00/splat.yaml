@@ -12,12 +12,12 @@ segments:
       - [0xB0, .rodata, scene_modes_fill]
       - [0xB4, .rodata, 2970]
       - [0x178, .rodata, scena13_00_fill]
-      - [0x17C, .rodata, 3318]
+      - [0x17C, .rodata, dragnier_surface]
       - [0x1F8, .rodata, scena13_00_fill_2]
       - [0x1FC, .rodata, scenario_triggers]
       - [0x2A4, c, scene_frame]
       - [0x2970, c, 2970]
-      - [0x3318, c, 3318]
+      - [0x3318, c, dragnier_surface]
       - [0x3C44, c, scenario_triggers]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data

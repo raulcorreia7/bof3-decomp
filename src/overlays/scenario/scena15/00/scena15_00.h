@@ -23,8 +23,6 @@ s32  Scene_BandSpawn(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(POLY_GT4))
 
 /* D_801FE57C */
-/* D_801FE590 */
-extern Callback g_SceneActorModeHandlers[];
 extern Callback D_801FE5A0[];
 extern Callback D_801FE5B0[];
 extern Callback D_801FE5C0[];
@@ -57,10 +55,6 @@ extern s16      D_801492DA;
 extern s16      D_801492DC;
 extern Callback D_801FE5CC[];
 extern u8       D_801FE608[];
-/* D_801FE66C */
-extern Callback g_SceneFrameHandlers[];
-/* D_801FE678 */
-extern Callback g_SceneStateHandlers[];
 extern u8       D_801FE694[];
 
 extern u8      D_801FE6C8[];

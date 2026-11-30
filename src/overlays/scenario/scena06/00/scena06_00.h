@@ -17,8 +17,6 @@ extern u8                    D_8018E244;
 /* D_801FE3BC */
 extern u8                    g_PartySlotSelection[];
 extern Callback              D_801FE3D8[];
-/* D_801FE3E4 */
-extern Callback              g_SceneStateHandlers[];
 /* D_801FE42C */
 extern u8                    D_801FE464[8];
 extern ActorMovementCallback D_801FE46C[];

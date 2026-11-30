@@ -163,7 +163,7 @@ typedef enum AreaId {
     AREA_ID_CAMP_MORE                            = 153,
     AREA_ID_CAMP_EVEN_MORE                       = 154,
     AREA_ID_KOMBINAT                             = 155,
-    AREA_ID_UNUSED_156                           = 156,
+    AREA_ID_ZIG_BOAT_ARRIVAL                     = 156,
     AREA_ID_CAER_XHAN_LOCK                       = 157,
     AREA_ID_BOSS_LOOKALIKE_SAMPLE_1              = 158,
     AREA_ID_BOSS_LOOKALIKE_SAMPLE_2              = 159,

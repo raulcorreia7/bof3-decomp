@@ -1,6 +1,7 @@
 ["emi/world03/area134/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_BlackShipAmmoniteEnterMode1 = { addr = 0x801F2C48, type = "func", source = "Calls Area_EnterMode1 for row 0 in area134 (BLACK_SHIP_AMMONITE, ident certain)." }
 Area_Row0AdvanceMode3 = { addr = 0x801F2D94, type = "func", source = "moves chaser row 0 on and sets mode 3" }
 Area_Row0TestCaughtMode4 = { addr = 0x801F2DE8, type = "func", source = "mode 13 once row 0 reaches the leader, else mode 4" }
 Area_Row0AdvanceMode5 = { addr = 0x801F2E68, type = "func", source = "moves chaser row 0 on and sets mode 5" }
@@ -12,13 +13,17 @@ Area_Row0TestCaughtMode10 = { addr = 0x801F3064, type = "func", source = "mode 1
 Area_Row0AdvanceMode11 = { addr = 0x801F30E4, type = "func", source = "moves chaser row 0 on and sets mode 11" }
 Area_Row0TestCaughtMode12 = { addr = 0x801F3138, type = "func", source = "mode 13 once row 0 reaches the leader, else mode 12" }
 Area_ChaserRestart = { addr = 0x801F31B8, type = "func", source = "back to mode 0, clears the script variable on a fail" }
+Area_BlackShipAmmoniteRow0StepDownToMode14 = { addr = 0x801F31FC, type = "func", source = "Moves actors 0 and 1 down two steps and sets work mode 14 (0xE) in area134." }
 Area_Row0HoldThenMode15 = { addr = 0x801F3254, type = "func", source = "counts the timer down then mode 15" }
+Area_BlackShipAmmoniteRow0StepUpToMode16 = { addr = 0x801F328C, type = "func", source = "Moves actor 0 up four steps and sets work mode 16 (0x10) in area134." }
 Area_Row0HoldThenMode17 = { addr = 0x801F32E4, type = "func", source = "counts the timer down then mode 17" }
+Area_BlackShipAmmoniteRow0StepDownToMode18 = { addr = 0x801F331C, type = "func", source = "Moves actor 0 down two steps and sets work mode 18 (0x12) in area134." }
 Area_Row0CountSteps = { addr = 0x801F3370, type = "func", source = "counts steps, mode 13 past 15" }
 Area_DoNothing = { addr = 0x801F33B8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ChaserRetry = { addr = 0x801F33C0, type = "func", source = "mode 23 on a fail, else clears the variable and restarts" }
 Area_ClearActor = { addr = 0x801F3420, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_RunMode_801F3560 = { addr = 0x801F3560, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_BlackShipAmmoniteRow1EnterMode1 = { addr = 0x801F35A4, type = "func", source = "Calls Area_EnterMode1 for row 1 in area134." }
 Area_StepSceneModes_801F35D4 = { addr = 0x801F35D4, type = "func", source = "AREA_STEP_SCENE_MODES macro" }
 Area_Row1AdvanceMode3 = { addr = 0x801F36F0, type = "func", source = "moves chaser row 1 on and sets mode 3" }
 Area_Row1TestCaughtMode4 = { addr = 0x801F3744, type = "func", source = "mode 13 once row 1 reaches the leader, else mode 4" }
@@ -31,8 +36,11 @@ Area_Row1TestCaughtMode10 = { addr = 0x801F39C0, type = "func", source = "mode 1
 Area_Row1AdvanceMode11 = { addr = 0x801F3A40, type = "func", source = "moves chaser row 1 on and sets mode 11" }
 Area_Row1TestCaughtMode12 = { addr = 0x801F3A94, type = "func", source = "mode 13 once row 1 reaches the leader, else mode 12" }
 Area_ClearMode = { addr = 0x801F3B14, type = "func", source = "mode 0" }
+Area_BlackShipAmmoniteRow1StepDownToMode14 = { addr = 0x801F3B24, type = "func", source = "Moves actor 1 down two steps and sets work mode 14 (0xE) in area134." }
 Area_Row1HoldThenMode15 = { addr = 0x801F3B7C, type = "func", source = "counts the timer down then mode 15" }
+Area_BlackShipAmmoniteRow1StepUpToMode16 = { addr = 0x801F3BB4, type = "func", source = "Moves actor 1 up four steps and sets work mode 16 (0x10) in area134." }
 Area_Row1HoldThenMode17 = { addr = 0x801F3C0C, type = "func", source = "counts the timer down then mode 17" }
+Area_BlackShipAmmoniteRow1StepDownToMode18 = { addr = 0x801F3C44, type = "func", source = "Moves actor 1 down two steps and sets work mode 18 (0x12) in area134." }
 Area_Row1CountSteps = { addr = 0x801F3C98, type = "func", source = "counts steps, mode 13 past 15" }
 Area_DoNothing_801F3D38 = { addr = 0x801F3D38, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_DoNothing_801F3D40 = { addr = 0x801F3D40, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
@@ -51,6 +59,7 @@ Area_ZubloRingGrow = { addr = 0x801F4400, type = "func", source = "ring radius g
 Area_ZubloRingFade = { addr = 0x801F44C0, type = "func", source = "counts down then clears the actor, else draws the ring" }
 Area_ClearActor_801F453C = { addr = 0x801F453C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_RunMode_801F455C = { addr = 0x801F455C, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_BlackShipAmmoniteSeedVelocity = { addr = 0x801F45A0, type = "func", source = "Seeds the velocity from the actor position and its height sample, sets a 10 tick timer in area134." }
 Area_TurnSpinEffect = { addr = 0x801F4624, type = "func", source = "byte clone of the named routine" }
 Area_ClearActor_801F46AC = { addr = 0x801F46AC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_ClearActor_801F46CC = { addr = 0x801F46CC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
@@ -74,6 +83,8 @@ Area_SpawnType3AtMember2 = { addr = 0x801F5350, type = "func", source = "spawns 
 Area_ResetCameraOffsetY = { addr = 0x801F53D0, type = "func", source = "Zeroes g_AreaCameraOffsetY, the Y shift of the camera, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_SpawnType1AtMember1 = { addr = 0x801F53EC, type = "func", source = "spawns actor type 1 at member 1" }
 Area_SpawnType1AtMember2 = { addr = 0x801F546C, type = "func", source = "spawns actor type 1 at member 2" }
+Area_BlackShipAmmoniteSpawnActorAtFocus = { addr = 0x801F54EC, type = "func", source = "Calls Area_SpawnActorAtFocus in area134." }
+Area_BlackShipAmmoniteSpawnSecondActorAtFocus = { addr = 0x801F557C, type = "func", source = "Calls Area_SpawnActorAtFocus in area134." }
 Area_SpawnType93AtFocus = { addr = 0x801F560C, type = "func", source = "spawns actor type 0x93" }
 Area_SpawnType99AtFocus = { addr = 0x801F5698, type = "func", source = "spawns actor type 0x99" }
 g_AreaModeHandlers = { addr = 0x801F5744, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }

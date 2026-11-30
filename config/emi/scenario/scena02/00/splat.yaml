@@ -30,7 +30,7 @@ segments:
       - [0x308, .rodata, manor_roof_fill]
       - [0x30C, .rodata, balio_sunder]
       - [0x3D0, .rodata, balio_sunder_fill]
-      - [0x3D4, .rodata, 44F0]
+      - [0x3D4, .rodata, cedar_woods_bunyan]
       - [0x448, .rodata, scena02_00_fill]
       - [0x44C, .rodata, scenario_triggers]
       - [0x59C, .rodata, scenario_triggers_fill]
@@ -45,7 +45,7 @@ segments:
       - [0x32A4, c, manor_cutscene]
       - [0x35F0, c, manor_roof]
       - [0x3948, c, balio_sunder]
-      - [0x44F0, c, 44F0]
+      - [0x44F0, c, cedar_woods_bunyan]
       - [0x4AC4, c, scenario_triggers]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data

@@ -74,8 +74,6 @@ extern u8       g_AreaZombieDragonShardsModeHandlers[];
 extern Callback D_801F56F4[];
 /* D_801F56FC */
 extern u8       g_AreaZombieDragonDiscModeHandlers[];
-/* D_801F5718 */
-extern u8       g_AreaStepHandlers[];
 /* D_801F63C4 */
 extern u8       g_AreaSubStepHandlers[];
 extern Pos2     D_801F63DC[];

@@ -11,11 +11,12 @@ MATCH static void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(g_BossModeHandlers, 1, g_Self);
 }
 
-MATCH static void func_800C1848(void) {
+/* func_800C1848 */
+MATCH static void Boss_GarrInitEnemyScript(void) {
     EnemyBattler* work;
 
     work = g_BattleCurrentEnemy;
-    EnemyBattler_SetScript(work, D_800C1B18, Boss_EnemyScriptMode, D_800C1B24);
+    EnemyBattler_SetScript(work, g_BossGarrEnemyScript, Boss_EnemyScriptMode, g_BossGarrEnemyActions);
     ACTOR_SET_MODE(1);
     Area_SceneSelectRecord(0x153);
     SELF(Actor)->mirror = 0;

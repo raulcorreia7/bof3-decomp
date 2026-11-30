@@ -8,7 +8,4 @@
 
 extern char D_801F2C04[];
 
-/* D_801F33B4 */
-extern u16 g_AreaAnswerMessages[];
-
 #endif

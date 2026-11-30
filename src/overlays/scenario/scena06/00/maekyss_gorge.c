@@ -1,7 +1,8 @@
 /* scena06: one object of the overlay link; its role is not known yet. */
 #include "scena06_00.h"
 
-MATCH static void func_801FA8EC(void) {
+/* func_801FA8EC */
+MATCH static void Scene_MaekyssGorgePart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScenarioState.step = 1;
@@ -72,7 +73,8 @@ MATCH static void func_801FA8EC(void) {
 }
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
-MATCH static void func_801FAB08(void) {
+/* func_801FAB08 */
+MATCH static void Scene_MaekyssGorgePart2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             func_801FCB80(0x91);
@@ -214,7 +216,8 @@ MATCH static void func_801FAB08(void) {
     }
 }
 
-MATCH static void func_801FB014(void) {
+/* func_801FB014 */
+MATCH static void Scene_MaekyssGorgePart3Run(void) {
     SpawnedActor* actor;
     s32           index;
 

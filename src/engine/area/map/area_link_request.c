@@ -1,6 +1,15 @@
 /* The area link request at a cell and the checks that follow it. */
 #include "engine/game/00/game_00.h"
 
+typedef struct {
+    u8                 pad_00[0x20]; /* 0x00-0x1F */
+    GameLocale*        entries;      /* 0x20 */
+    GameLocaleChoice** keys;         /* 0x24 */
+    u8*                counts;       /* 0x28 */
+    u8                 pad_2C[4];    /* 0x2C-0x2F */
+    u8                 outer;        /* 0x30 */
+} GameLocaleBank;
+
 /* Finds the area link at a map cell and makes its destination the pending area change; true when none. */
 /* func_801A0048 */
 MATCH bool Area_RequestLinkAtCell(s32 cell_x, s32 cell_y) {

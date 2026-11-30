@@ -2,7 +2,8 @@
 #include "scena02_00.h"
 #include "area/map.h"
 
-MATCH static void func_801FB0F0(void) {
+/* func_801FB0F0 */
+MATCH static void Scene_CedarWoodsBunyanPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
@@ -59,7 +60,8 @@ MATCH static void func_801FB0F0(void) {
 MATCH static void Scene_ModeIdle_801FB2F8(void) {
 }
 
-MATCH static void func_801FB300(void) {
+/* func_801FB300 */
+MATCH static void Scene_CedarWoodsBunyanPart2Run(void) {
     u8* step = &g_ScenarioState.step;
 
     if (*step == 0) {
@@ -74,7 +76,8 @@ MATCH static void func_801FB300(void) {
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-MATCH static void func_801FB36C(void) {
+/* func_801FB36C */
+MATCH static void Scene_CedarWoodsBunyanPart3Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             SCENARIO_MESSAGE_WAIT(MSG_SCENA02_101, 1);

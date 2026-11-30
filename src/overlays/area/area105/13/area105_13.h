@@ -6,9 +6,6 @@
 
 #include "overlays/area/worlds/world02.h"
 
-/* D_801F3320 */
-extern u8 g_AreaStepHandlers[];
-
 /* A cell row func_801F2D9C draws: its first cell and its size, in cells. */
 typedef struct Area105CellRow {
     u8 x;

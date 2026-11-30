@@ -1,5 +1,14 @@
 #include "engine/slus/slus.h"
 
+/* The message window with the byte ahead of it: UI_TextDrawGlyph reads both through this one block. */
+typedef struct MessageWindowBlock {
+    u8        row_offset_index; /* 0x00 - row of g_TextRowOffsets the glyph height uses */
+    u8        pad_01[3];        /* 0x01-0x03 */
+    MenuState window;           /* 0x04 - g_UIMessageWindow */
+} MessageWindowBlock;
+
+ASSERT_SIZE(MessageWindowBlock, 0x14);
+
 #define WINDOW       ((MessageWindowBlock*)D_801490B8)
 #define GLYPH        ((POLY_FT4*)g_GfxPrimCursor)
 

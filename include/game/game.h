@@ -270,7 +270,7 @@ extern Callback           g_ActorDebrisFallStepHandlers[2];
 /* g_ActorDebrisDriftStepHandlers */
 extern Callback           g_ActorDebrisDriftStepHandlers[2];
 /* D_801C81C0 */
-extern Callback           g_ActorFacingScanModeHandlers[3];
+extern Callback           g_ActorFacingCheckModeHandlers[3];
 /* D_801C81CC */
 extern Callback           g_ActorValuePopupModeHandlers[4];
 extern Callback           g_TaskModeHandlers[105];
