@@ -32,8 +32,6 @@ extern u8               D_800C352C[];
 extern Callback         D_800C35AC[];
 extern Callback         D_800C35B4[];
 extern Callback         D_800C35CC[];
-/* g_BossEffectModeHandlers */
-/* D_800C35F8 */
 extern Callback         g_BossEffectModeHandlers[];
 /* D_801EB630 */
 
@@ -42,8 +40,6 @@ u8 Battle_IsEnemyBlockedOnce(void);
 
 extern Pos2     D_800C34D4[];
 extern Callback D_800C35D8[];
-/* g_BossEffectModeHandlers */
-/* D_800C35F8 */
 extern Callback g_BossEffectModeHandlers[];
 
 #endif
