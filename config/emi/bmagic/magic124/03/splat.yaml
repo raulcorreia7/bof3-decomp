@@ -9,7 +9,7 @@ segments:
     subsegments:
       - [0x0, bin, g_BMagicModule]
       - [0x4, bin, g_BMagicThundrBreathStepHandlers]
-      - [0x14, c, magic124_03]
+      - [0x14, c, thundr_breath]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code
