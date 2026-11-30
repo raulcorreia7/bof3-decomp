@@ -7,8 +7,8 @@ MATCH void Battle_RunGeneStep(void) {
 }
 
 /* func_800A46C4 */
-MATCH void Battle_RunGeneStep0(void) {
-    g_BattleGeneStep0ModeRoutines[g_Battle.ui_mode]();
+MATCH void Battle_RunGeneLoad(void) {
+    g_BattleGeneLoadStepRoutines[g_Battle.ui_mode]();
 }
 
 /* func_800A4700 */
@@ -78,12 +78,12 @@ MATCH void Battle_OpenMenu(void) {
 }
 
 /* func_800A4900 */
-MATCH void Battle_RunGeneStep2(void) {
-    g_BattleGeneStep2ModeRoutines[g_Battle.ui_mode]();
+MATCH void Battle_RunGeneChoice(void) {
+    g_BattleGeneChoiceStepRoutines[g_Battle.ui_mode]();
 }
 
 /* func_800A493C */
-MATCH void Battle_GeneStep2Mode0(void) {
+MATCH void Battle_GeneChoicePick(void) {
     u8*  state     = &g_Battle.selection;
     u16* pad_state = &g_PadStates[0].pressed;
     s32  trigger;
@@ -127,7 +127,7 @@ MATCH void Battle_GeneStep2Mode0(void) {
 /* @initializes several global state variables.
  */
 /* func_800A4AD0 */
-MATCH void Battle_GeneStep2Mode1(void) {
+MATCH void Battle_GeneChoiceEnter(void) {
     u8 value = g_BattleSelection;
 
     g_Battle.ui_mode            = 0;
@@ -138,7 +138,7 @@ MATCH void Battle_GeneStep2Mode1(void) {
 
 /* Sets g_UIPanelTasks[21].state to 2 and increments g_Battle.ui_mode. */
 /* func_800A4B08 */
-MATCH void Battle_GeneStep2Mode2(void) {
+MATCH void Battle_GeneChoiceClose(void) {
     u8* counter;
     u8  value;
 
@@ -179,13 +179,13 @@ MATCH void Battle_EndRe2Load(void) {
 }
 
 /* func_800A4C08 */
-MATCH void Battle_RunGeneStep3(void) {
-    g_BattleGeneStep3ModeRoutines[g_Battle.ui_mode]();
+MATCH void Battle_RunGeneLeftList(void) {
+    g_BattleGeneLeftListStepRoutines[g_Battle.ui_mode]();
 }
 
 /* Sets g_UIPanelTasks[21].state to 2, clears g_UIPanelTasks[21].v.choice.option and increments g_Battle.ui_mode. */
 /* func_800A4C44 */
-MATCH void Battle_GeneStep3Mode0(void) {
+MATCH void Battle_GeneLeftListBegin(void) {
     u8* counter = (u8*)&g_Battle.ui_mode;
     u8  count   = *counter;
 
@@ -195,7 +195,7 @@ MATCH void Battle_GeneStep3Mode0(void) {
 }
 
 /* func_800A4C70 */
-MATCH void Battle_GeneStep3Mode1(void) {
+MATCH void Battle_GeneLeftListOpen(void) {
     u8*          flag;
     /* The state byte is accessed through a volatile view: retail orders the
      * counter load before this RMW and this store before the counter store. */
@@ -221,7 +221,7 @@ MATCH void Battle_GeneStep3Mode1(void) {
 }
 
 /* func_800A4D3C */
-MATCH void Battle_GeneStep3Mode2(void) {
+MATCH void Battle_GeneLeftListPick(void) {
     /* FAKE: retail keeps the cursor pair base in a2 for every access; cse folds the +2 word into
      * g_BattleTargetCursorCol+2. */
     FAKE_REG(u16*, cursor_words, "a2");
@@ -335,7 +335,7 @@ MATCH bool func_800A4FD8(void) {
 }
 
 /* func_800A50B8 */
-MATCH void Battle_GeneStep3Mode3(void) {
+MATCH void Battle_GeneLeftListOpenConfirm(void) {
     u8* counter;
     u8  count;
 
@@ -351,7 +351,7 @@ MATCH void Battle_GeneStep3Mode3(void) {
 }
 
 /* func_800A5120 */
-MATCH void Battle_GeneStep3Mode4(void) {
+MATCH void Battle_GeneLeftListReturn(void) {
     u8* state;
 
     if (!(g_UIPanelTasks[18].active & 0x1)) {
@@ -363,7 +363,7 @@ MATCH void Battle_GeneStep3Mode4(void) {
 }
 
 /* func_800A5164 */
-MATCH void Battle_GeneStep3Mode5(void) {
+MATCH void Battle_GeneLeftListApply(void) {
     s32 i;
     s32 entry_index;
     u8  value;
@@ -391,7 +391,7 @@ MATCH void Battle_GeneStep3Mode5(void) {
 }
 
 /* func_800A5244 */
-MATCH void Battle_GeneStep3Mode6(void) {
+MATCH void Battle_GeneLeftListQuit(void) {
     volatile u8* latch;
 
     latch = &g_UIPanelTasks[18].active;
@@ -408,13 +408,13 @@ MATCH void Battle_GeneStep3Mode6(void) {
 }
 
 /* func_800A52C4 */
-MATCH void Battle_RunGeneStep4(void) {
-    g_BattleGeneStep4ModeRoutines[g_Battle.ui_mode]();
+MATCH void Battle_RunGeneGrid(void) {
+    g_BattleGeneGridStepRoutines[g_Battle.ui_mode]();
 }
 
 /* Sets g_UIPanelTasks[17].state to 2, g_BattleMessageState to 1 and increments g_Battle.ui_mode. */
 /* func_800A5300 */
-MATCH void Battle_GeneStep4Mode0(void) {
+MATCH void Battle_GeneGridBegin(void) {
     u8* counter;
     u8  value;
 
@@ -440,7 +440,7 @@ MATCH void Battle_GeneStep4Mode0(void) {
 /* The Accession gene picker: moves the cursor over the gene grid, adds or removes up to GENE_PICK_MAX genes and
  * confirms when the party member has the AP. */
 /* func_800A5330 */
-MATCH void Battle_GeneStep4Mode1(void) {
+MATCH void Battle_GeneGridPick(void) {
     u8  row;
     u8  col;
     u8  gene_row;
@@ -558,7 +558,7 @@ MATCH void Battle_StartAbilityPose(void) {
 }
 
 /* func_800A5874 */
-MATCH void Battle_GeneStep4Mode3(void) {
+MATCH void Battle_GeneGridQuit(void) {
     u8*          latch;
     volatile u8* counter;
 
@@ -576,7 +576,7 @@ MATCH void Battle_GeneStep4Mode3(void) {
 }
 
 /* func_800A58F4 */
-MATCH void Battle_GeneStep4Mode4(void) {
+MATCH void Battle_GeneGridEnd(void) {
     if (EMI_IsReady() != 0) {
         GFX_PaletteCopy(27);
         g_GfxPalettePending                                    = 1;
@@ -593,13 +593,13 @@ MATCH void Battle_GeneStep4Mode4(void) {
 }
 
 /* func_800A59AC */
-MATCH void Battle_RunGeneStep5(void) {
-    g_BattleGeneStep5ModeRoutines[g_Battle.ui_mode]();
+MATCH void Battle_RunGeneRightList(void) {
+    g_BattleGeneRightListStepRoutines[g_Battle.ui_mode]();
 }
 
 /* Sets g_UIPanelTasks[21].state to 2, g_UIPanelTasks[21].v.choice.option to 1 and increments g_Battle.ui_mode. */
 /* func_800A59E8 */
-MATCH void Battle_GeneStep5Mode0(void) {
+MATCH void Battle_GeneRightListBegin(void) {
     u8* counter = (u8*)&g_Battle.ui_mode;
     u8  value;
 
@@ -610,7 +610,7 @@ MATCH void Battle_GeneStep5Mode0(void) {
 }
 
 /* func_800A5A18 */
-MATCH void Battle_GeneStep5Mode1(void) {
+MATCH void Battle_GeneRightListOpen(void) {
     u8*          flag;
     /* The state byte is accessed through a volatile view: retail orders the
      * counter load before this RMW and this store before the counter store. */
@@ -649,7 +649,7 @@ typedef struct BattleMenuCursor {
 #define CURSOR_TOTAL_MAX 10
 
 /* func_800A5AE4 */
-MATCH void Battle_GeneStep5Mode2(void) {
+MATCH void Battle_GeneRightListPick(void) {
     s16 cursor_index;
     s16 cursor_page;
     u16 cursor_sum;
@@ -758,7 +758,7 @@ MATCH bool func_800A5D00(void) {
 }
 
 /* func_800A5DE0 */
-MATCH void Battle_GeneStep5Mode3(void) {
+MATCH void Battle_GeneRightListOpenConfirm(void) {
     u8* counter;
     u8  count;
 
@@ -775,7 +775,7 @@ MATCH void Battle_GeneStep5Mode3(void) {
 }
 
 /* func_800A5E54 */
-MATCH void Battle_GeneStep5Mode4(void) {
+MATCH void Battle_GeneRightListReturn(void) {
     u8* state;
 
     if (!(g_UIPanelTasks[19].active & 0x1)) {
@@ -787,7 +787,7 @@ MATCH void Battle_GeneStep5Mode4(void) {
 }
 
 /* func_800A5E98 */
-MATCH void Battle_GeneStep5Mode5(void) {
+MATCH void Battle_GeneRightListApply(void) {
     s32 i;
     s32 entry_index;
     u8  value;
@@ -816,7 +816,7 @@ MATCH void Battle_GeneStep5Mode5(void) {
 }
 
 /* func_800A5F80 */
-MATCH void Battle_GeneStep5Mode6(void) {
+MATCH void Battle_GeneRightListQuit(void) {
     if (!(g_UIPanelTasks[18].active & 0x1)) {
         Battle_OpenChoicePanel();
         g_UIPanelTasks[17].active        = 0;

@@ -202,15 +202,15 @@ s16 D_800B498C[400] = {
     0x0209, 0x0209, 0x0209, 0x0209, 0x0209, 0x020A, 0x0209, 0x0244, 0x0244, 0x0244, 0x0245, 0x0245, 0x0000, 0x0246, 0x0246, 0x0247, 0x0246, 0x0247, 0x0247, 0x0000, 0x020B, 0x020B, 0x020B, 0x020B,
     0x020B, 0x020C, 0x020B, 0x024C, 0x024C, 0x024C, 0x024D, 0x024D, 0x0000, 0x024E, 0x024E, 0x024F, 0x024E, 0x024F, 0x024F, 0x0000, 0x0505, 0x0505, 0x0805, 0x0808, 0x0810, 0x0308, 0x0803, 0x0108,
     0x2810, 0x0000, 0x6D67, 0x6F6E, 0x6564, 0x6466, 0x6764, 0x686C, 0x6A69, 0x6C6B, 0x6C6C, 0x6C6C, 0x6C6C, 0x6C6C, 0x006C, 0x0000};
-Callback  g_BattleGeneStepRoutines[7]      = {Battle_RunGeneStep0, Battle_OpenMenu, Battle_RunGeneStep2, Battle_RunGeneStep3, Battle_RunGeneStep4, Battle_RunGeneStep5, Battle_RunGeneStep6};
-Callback  g_BattleGeneStep0ModeRoutines[2] = {Battle_LoadDraArchive, Battle_EndDraLoad};
-Callback  g_BattleGeneStep2ModeRoutines[5] = {Battle_GeneStep2Mode0, Battle_GeneStep2Mode1, Battle_GeneStep2Mode2, Battle_LoadRe2Archive, Battle_EndRe2Load};
-Callback  g_BattleGeneStep3ModeRoutines[7] = {Battle_GeneStep3Mode0, Battle_GeneStep3Mode1, Battle_GeneStep3Mode2, Battle_GeneStep3Mode3,
-                                              Battle_GeneStep3Mode4, Battle_GeneStep3Mode5, Battle_GeneStep3Mode6};
-Callback  g_BattleGeneStep4ModeRoutines[5] = {Battle_GeneStep4Mode0, Battle_GeneStep4Mode1, Battle_StartAbilityPose, Battle_GeneStep4Mode3, Battle_GeneStep4Mode4};
-Callback  g_BattleGeneStep5ModeRoutines[7] = {Battle_GeneStep5Mode0, Battle_GeneStep5Mode1, Battle_GeneStep5Mode2, Battle_GeneStep5Mode3,
-                                              Battle_GeneStep5Mode4, Battle_GeneStep5Mode5, Battle_GeneStep5Mode6};
-static u8 s_gap_800B4D30[76]               = {
+Callback  g_BattleGeneStepRoutines[7]          = {Battle_RunGeneLoad, Battle_OpenMenu, Battle_RunGeneChoice, Battle_RunGeneLeftList, Battle_RunGeneGrid, Battle_RunGeneRightList, Battle_RunGeneStep6};
+Callback  g_BattleGeneLoadStepRoutines[2]      = {Battle_LoadDraArchive, Battle_EndDraLoad};
+Callback  g_BattleGeneChoiceStepRoutines[5]    = {Battle_GeneChoicePick, Battle_GeneChoiceEnter, Battle_GeneChoiceClose, Battle_LoadRe2Archive, Battle_EndRe2Load};
+Callback  g_BattleGeneLeftListStepRoutines[7]  = {Battle_GeneLeftListBegin,  Battle_GeneLeftListOpen,  Battle_GeneLeftListPick, Battle_GeneLeftListOpenConfirm,
+                                                  Battle_GeneLeftListReturn, Battle_GeneLeftListApply, Battle_GeneLeftListQuit};
+Callback  g_BattleGeneGridStepRoutines[5]      = {Battle_GeneGridBegin, Battle_GeneGridPick, Battle_StartAbilityPose, Battle_GeneGridQuit, Battle_GeneGridEnd};
+Callback  g_BattleGeneRightListStepRoutines[7] = {Battle_GeneRightListBegin,  Battle_GeneRightListOpen,  Battle_GeneRightListPick, Battle_GeneRightListOpenConfirm,
+                                                  Battle_GeneRightListReturn, Battle_GeneRightListApply, Battle_GeneRightListQuit};
+static u8 s_gap_800B4D30[76]                   = {
     0x2C, 0x60, 0x0A, 0x80, 0xA8, 0x60, 0x0A, 0x80, 0xDC, 0x60, 0x0A, 0x80, 0x2C, 0x63, 0x0A, 0x80, 0x88, 0x64, 0x0A, 0x80, 0xBC, 0x65, 0x0A, 0x80, 0x70, 0x68,
     0x0A, 0x80, 0x00, 0x07, 0x07, 0x00, 0x00, 0x00, 0x00, 0x00, 0x07, 0x07, 0x00, 0x00, 0x11, 0x0E, 0x04, 0x00, 0x01, 0x02, 0x08, 0x0B, 0x0A, 0x11, 0x0F, 0xFF,
     0x11, 0xFF, 0xFF, 0x0F, 0xFF, 0xFF, 0x10, 0xFF, 0xFF, 0x03, 0x0E, 0xFF, 0x05, 0x0E, 0xFF, 0x08, 0x0D, 0xFF, 0x0C, 0x0D, 0xFF, 0x00, 0x00, 0x00,

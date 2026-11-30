@@ -745,8 +745,8 @@ MATCH void Battle_PartyRecoilWaitAnim(void) {
 }
 
 /* func_801E0744 */
-MATCH void Battle_PartyRunMode6Step4(void) {
-    g_BattlePartyMode6Step4PhaseRoutines[SELF(PartyMember)->unk_03]();
+MATCH void Battle_PartyRunKnockout(void) {
+    g_BattlePartyKnockoutStepRoutines[SELF(PartyMember)->unk_03]();
 }
 
 MATCH void Battle_PartyKnockoutStart(void) {

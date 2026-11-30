@@ -339,15 +339,15 @@ extern u8                    D_800B4C90[];
 /* D_800B4CAC */
 extern Callback              g_BattleGeneStepRoutines[7];
 /* D_800B4CC8 */
-extern Callback              g_BattleGeneStep0ModeRoutines[2];
+extern Callback              g_BattleGeneLoadStepRoutines[2];
 /* D_800B4CD0 */
-extern Callback              g_BattleGeneStep2ModeRoutines[5];
+extern Callback              g_BattleGeneChoiceStepRoutines[5];
 /* D_800B4CE4 */
-extern Callback              g_BattleGeneStep3ModeRoutines[7];
+extern Callback              g_BattleGeneLeftListStepRoutines[7];
 /* D_800B4D00 */
-extern Callback              g_BattleGeneStep4ModeRoutines[5];
+extern Callback              g_BattleGeneGridStepRoutines[5];
 /* D_800B4D14 */
-extern Callback              g_BattleGeneStep5ModeRoutines[7];
+extern Callback              g_BattleGeneRightListStepRoutines[7];
 /* D_800B4D30 */
 extern Callback              g_BattleGeneStep6Routines[];
 extern u8                    D_800B4D7C[18][14];
@@ -924,7 +924,7 @@ u8          Battle_TryAddStatus(s32 status_mask);
 /* func_800A4294 */
 s16         Battle_RollHPDamage(s32 divisor);
 /* func_800A46C4 */
-void        Battle_RunGeneStep0(void);
+void        Battle_RunGeneLoad(void);
 /* func_800A4700 */
 void        Battle_LoadDraArchive(void);
 /* func_800A4744 */
@@ -932,59 +932,59 @@ void        Battle_EndDraLoad(void);
 /* func_800A47AC */
 void        Battle_OpenMenu(void);
 /* func_800A4900 */
-void        Battle_RunGeneStep2(void);
+void        Battle_RunGeneChoice(void);
 /* func_800A493C */
-void        Battle_GeneStep2Mode0(void);
+void        Battle_GeneChoicePick(void);
 /* func_800A4AD0 */
-void        Battle_GeneStep2Mode1(void);
+void        Battle_GeneChoiceEnter(void);
 /* func_800A4B08 */
-void        Battle_GeneStep2Mode2(void);
+void        Battle_GeneChoiceClose(void);
 /* func_800A4B2C */
 void        Battle_LoadRe2Archive(void);
 /* func_800A4BB4 */
 void        Battle_EndRe2Load(void);
 /* func_800A4C08 */
-void        Battle_RunGeneStep3(void);
+void        Battle_RunGeneLeftList(void);
 /* func_800A4C44 */
-void        Battle_GeneStep3Mode0(void);
+void        Battle_GeneLeftListBegin(void);
 /* func_800A4C70 */
-void        Battle_GeneStep3Mode1(void);
+void        Battle_GeneLeftListOpen(void);
 /* func_800A4D3C */
-void        Battle_GeneStep3Mode2(void);
+void        Battle_GeneLeftListPick(void);
 /* func_800A50B8 */
-void        Battle_GeneStep3Mode3(void);
+void        Battle_GeneLeftListOpenConfirm(void);
 /* func_800A5120 */
-void        Battle_GeneStep3Mode4(void);
+void        Battle_GeneLeftListReturn(void);
 /* func_800A5164 */
-void        Battle_GeneStep3Mode5(void);
+void        Battle_GeneLeftListApply(void);
 /* func_800A5244 */
-void        Battle_GeneStep3Mode6(void);
+void        Battle_GeneLeftListQuit(void);
 /* func_800A52C4 */
-void        Battle_RunGeneStep4(void);
+void        Battle_RunGeneGrid(void);
 /* func_800A5300 */
-void        Battle_GeneStep4Mode0(void);
+void        Battle_GeneGridBegin(void);
 /* func_800A5330 */
-void        Battle_GeneStep4Mode1(void);
+void        Battle_GeneGridPick(void);
 /* func_800A5874 */
-void        Battle_GeneStep4Mode3(void);
+void        Battle_GeneGridQuit(void);
 /* func_800A58F4 */
-void        Battle_GeneStep4Mode4(void);
+void        Battle_GeneGridEnd(void);
 /* func_800A59AC */
-void        Battle_RunGeneStep5(void);
+void        Battle_RunGeneRightList(void);
 /* func_800A59E8 */
-void        Battle_GeneStep5Mode0(void);
+void        Battle_GeneRightListBegin(void);
 /* func_800A5A18 */
-void        Battle_GeneStep5Mode1(void);
+void        Battle_GeneRightListOpen(void);
 /* func_800A5AE4 */
-void        Battle_GeneStep5Mode2(void);
+void        Battle_GeneRightListPick(void);
 /* func_800A5DE0 */
-void        Battle_GeneStep5Mode3(void);
+void        Battle_GeneRightListOpenConfirm(void);
 /* func_800A5E54 */
-void        Battle_GeneStep5Mode4(void);
+void        Battle_GeneRightListReturn(void);
 /* func_800A5E98 */
-void        Battle_GeneStep5Mode5(void);
+void        Battle_GeneRightListApply(void);
 /* func_800A5F80 */
-void        Battle_GeneStep5Mode6(void);
+void        Battle_GeneRightListQuit(void);
 /* func_800A5FF0 */
 void        Battle_RunGeneStep6(void);
 bool        func_800A6CF8(u8 selection_id, u8 column_index);
