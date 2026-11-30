@@ -6,7 +6,7 @@
 CHAR_DEFINE_PROBE_FACING_BLOCKED(func_801CF184);
 
 /* func_801CF328 */
-MATCH void PlChar_RunReiRouteMode(void) {
+MATCH static void PlChar_RunReiRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharReiRouteModeRoutines, 2, g_Self);
 }
 

@@ -10,6 +10,8 @@
 
 #include "overlays/plchar/shared/PlChar_ClearSlotRefIfUnused.h"
 
+static void PlChar_SpawnLinkedActor(u8 type, s32 x, s32 y, s32 cell_code);
+
 MATCH s32 func_801CF940(s16 x, s16 y) {
     CHAR_PROBE_CELL_CODE(PlChar_SpawnLinkedActor);
 }
@@ -18,11 +20,11 @@ MATCH s32 func_801CF940(s16 x, s16 y) {
 #include "overlays/plchar/shared/PlChar_SpawnLinkedActor.h"
 
 /* func_801CFC38 */
-MATCH void PlChar_RunFacingTurnSubMode(void) {
+MATCH static void PlChar_RunFacingTurnSubMode(void) {
     SYS_DISPATCH_TASK(g_PlCharFacingTurnSubModeRoutines, 3, g_Self);
 }
 
-MATCH void func_801CFC7C(void) {
+MATCH static void func_801CFC7C(void) {
     /* FAKE: retail reads SND_SEPlay as void(s32). */
     ((void (*)(s32))SND_SEPlay)(SELF(Actor)->unk_2C + 0x100);
     Script_Request((((s32)(SELF(Actor)->direction - 1) / 2) + 0x42) & 0xFF);

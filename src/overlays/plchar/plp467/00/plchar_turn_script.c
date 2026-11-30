@@ -3,7 +3,7 @@
 #include "engine/game/00/game_00.h"
 
 /* func_801CE404 */
-MATCH void PlChar_RunReiRouteMode(void) {
+MATCH static void PlChar_RunReiRouteMode(void) {
     D_801D03AC[SELF(Actor)->header.step]();
 }
 

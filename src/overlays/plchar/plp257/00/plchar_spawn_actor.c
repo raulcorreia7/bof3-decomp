@@ -6,11 +6,11 @@
 #include "overlays/plchar/shared/PlChar_ProbeFacingCell.h"
 
 /* func_801CFE54 */
-MATCH void PlChar_RunCharacterRouteMode(void) {
+MATCH static void PlChar_RunCharacterRouteMode(void) {
     g_PlCharRouteModeRoutines[SELF(Actor)->unk_2C]();
 }
 
 /* func_801CFE98 */
-MATCH void PlChar_RunCharacterMode(void) {
+MATCH static void PlChar_RunCharacterMode(void) {
     g_PlCharCharacterModeRoutines[SELF(Actor)->unk_2C]();
 }

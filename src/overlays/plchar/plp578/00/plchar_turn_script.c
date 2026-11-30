@@ -2,7 +2,7 @@
 #include "plp578_00.h"
 
 /* func_801CE404 */
-MATCH void PlChar_RunMomoRouteMode(void) {
+MATCH static void PlChar_RunMomoRouteMode(void) {
     g_PlCharMomoRouteModeRoutines[SELF(Actor)->header.step]();
 }
 

@@ -9,7 +9,7 @@
 #include "overlays/plchar/shared/PlChar_ProbeFacingCell.h"
 
 /* func_801CF12C */
-MATCH void PlChar_RunTeepoRouteMode(void) {
+MATCH static void PlChar_RunTeepoRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharTeepoRouteModeRoutines, 2, g_Self);
 }
 

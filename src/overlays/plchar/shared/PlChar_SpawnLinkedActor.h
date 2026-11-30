@@ -1,5 +1,5 @@
 /* Spawns and links a field actor; verify changes in plp016, plp026, plp034, plp056, plp267, plp349, plp467, plp567 and plp678. */
-MATCH void PlChar_SpawnLinkedActor(u8 type, s32 x, s32 y, s32 cell_code) {
+MATCH static void PlChar_SpawnLinkedActor(u8 type, s32 x, s32 y, s32 cell_code) {
     u8 slot;
 
     slot = Actor_FindFreeSpawned();

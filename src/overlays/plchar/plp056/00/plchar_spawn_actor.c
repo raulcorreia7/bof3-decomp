@@ -9,7 +9,7 @@
 #include "overlays/plchar/shared/PlChar_ProbeFacingCell.h"
 
 /* func_801CF12C */
-MATCH void PlChar_RunMomoRouteMode(void) {
+MATCH static void PlChar_RunMomoRouteMode(void) {
     SYS_DISPATCH_TASK(g_PlCharMomoRouteModeRoutines, 2, g_Self);
 }
 
