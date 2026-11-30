@@ -258,7 +258,7 @@ MATCH void func_801EF9E0(void) {
             x                         = (g_ScratchPadVectors[3].vx << 9) + SELF(PartyMember)->pos.x.fixed;
             y                         = (g_ScratchPadVectors[3].vy << 9) + SELF(PartyMember)->pos.y.fixed;
             tpage                     = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-            SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+            SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
             Area_CellAddPrim(x, y, 0, sizeof(DR_MODE));
         }
         prim = GFX_CURSOR(POLY_G4);
@@ -324,7 +324,7 @@ MATCH void func_801F01A8(void) {
     g_ScratchPadVectors[1].vz = 24;
     g_ScratchPadVectors[2].vz = 0;
     tpage                     = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     prim = GFX_CURSOR(LINE_G3);
     SetLineG3(prim);

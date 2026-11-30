@@ -359,7 +359,7 @@ MATCH void BMagic_MindSwordSparkDraw(void) {
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[1] = SELF(PartyMember)->screen_y.value;
     tpage                        = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(DR_MODE));
     prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);

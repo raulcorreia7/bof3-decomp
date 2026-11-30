@@ -188,7 +188,7 @@ MATCH void BMagic_BlizzardShardDrawCrystal(void) {
         x                         = (g_ScratchPadVectors[1].vx << 9) + SELF(PartyMember)->pos.x.fixed;
         y                         = (g_ScratchPadVectors[1].vy << 9) + SELF(PartyMember)->pos.y.fixed;
         tpage                     = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
         Area_CellAddPrim(x, y, 0, sizeof(DR_MODE));
         tri = GFX_CURSOR(POLY_FT3);
         SetPolyFT3(tri);
@@ -206,7 +206,7 @@ MATCH void BMagic_BlizzardShardDrawCrystal(void) {
         x     = (g_ScratchPadVectors[2].vx << 9) + SELF(PartyMember)->pos.x.fixed;
         y     = (g_ScratchPadVectors[2].vy << 9) + SELF(PartyMember)->pos.y.fixed;
         tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
         Area_CellAddPrim(x, y, 0, sizeof(DR_MODE));
         quad = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(quad);
@@ -231,7 +231,7 @@ MATCH void BMagic_BlizzardShardDrawFan(void) {
     s32      tpage;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->timer * 16 + 16;
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->timer * 8;
@@ -265,7 +265,7 @@ MATCH void BMagic_DrawGlowRing(void) {
     long     flag;
     s32      i;
 
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     GLOW_RING_INNER           = SELF(PartyMember)->timer * 16 + 16;
     GLOW_RING_OUTER           = SELF(PartyMember)->timer * 16 + 0x80;

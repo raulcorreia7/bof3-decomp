@@ -17,7 +17,7 @@ MATCH s32 Area_AnswerMasterApprentice(void) {
         request = MSG_AREA074_MASTER_FAREWELL;
     }
     g_UIMessageRequest = request;
-    g_MenuMasterStep   = 6;
+    g_MenuMasterStep   = MASTER_STEP_APPLY_MODE;
 }
 
 /* func_801F2C60 */

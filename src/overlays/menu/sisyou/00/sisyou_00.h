@@ -229,7 +229,7 @@ static inline void MasterMenuRunActivePanelMessage(u8* state) {
     }
     UI_MessageStartArea((s16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_FAREWELL));
     *state           = GAME_REQUEST_MESSAGE;
-    g_MenuMasterStep = 6;
+    g_MenuMasterStep = MASTER_STEP_APPLY_MODE;
 }
 
 #endif

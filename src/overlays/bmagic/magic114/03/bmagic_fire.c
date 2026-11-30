@@ -178,7 +178,7 @@ MATCH void BMagic_FireWhipDrawTrail(void) {
     x     = g_AreaScrollTargetX + SELF(PartyMember)->unk_0C;
     y     = g_AreaScrollTargetY + SELF(PartyMember)->unk_10;
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(x, y, 0, sizeof(DR_MODE));
     prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
@@ -601,7 +601,7 @@ MATCH void BMagic_FireWhipDrawRays(void) {
         shade  = 0x80 - radius * 16;
         do {
             tpage = (GetGraphType() == 1 || GetGraphType() == 2) ? 0x2A5 : 0xB5;
-            SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+            SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
             Area_CellAddPrim(x, y, z, sizeof(DR_MODE));
             prim = GFX_CURSOR(LINE_F2);
             SetLineF2(prim);

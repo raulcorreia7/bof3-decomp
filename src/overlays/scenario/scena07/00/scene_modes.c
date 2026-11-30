@@ -701,7 +701,7 @@ MATCH void func_801F97E0(Scena07Burst* burst) {
     for (i = 0; i < 32; i++) {
         angle += 0x80;
         setVector(&point, burst->pos.vx + (rcos((u16)angle) << 5), burst->pos.vy + (rsin((u16)angle) << 5), burst->pos.vz);
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), NULL);
         Area_CellAddPrim(point.vx, point.vy, 0, sizeof(DR_MODE));
         prim = GFX_BeginPolyG4(1);
         setXY2(prim, low.vx, low.vy, high.vx, high.vy);

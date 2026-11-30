@@ -15,12 +15,12 @@ MATCH void Master_Start(void) {
     s32 step;
 
     if (SYS_TestFlag(D_8014554F, g_SceneEventSelection) != 0) {
-        step = 5;
+        step = MASTER_STEP_LESSON;
     } else if (g_SceneEventSelection == MASTER_DEIS) {
         MESSAGE_START_WAIT(MASTER_MESSAGE_DEIS_UNAVAILABLE);
-        step = 6;
+        step = MASTER_STEP_APPLY_MODE;
     } else {
-        step = 1;
+        step = MASTER_STEP_GREETING;
     }
     g_MenuMasterStep = step;
 }
@@ -52,7 +52,7 @@ MATCH void Master_GreetingEnd(void) {
         return;
     }
     SYS_SetFlag(D_8014554F, g_SceneEventState.selection);
-    g_MenuMasterStep    = 3;
+    g_MenuMasterStep    = MASTER_STEP_ENROLL;
     g_MenuMasterSubStep = 0;
 }
 
@@ -94,7 +94,7 @@ MATCH void Master_TestAllEnrolled(void) {
         }
     }
     if (i < g_Game.party_size) {
-        g_MenuMasterStep    = 3;
+        g_MenuMasterStep    = MASTER_STEP_ENROLL;
         g_MenuMasterSubStep = 0;
         return;
     }
@@ -124,7 +124,7 @@ MATCH void Master_TestPupils(void) {
         }
     }
     if (i < g_Game.party_size) {
-        g_MenuMasterStep    = 4;
+        g_MenuMasterStep    = MASTER_STEP_QUIT;
         g_MenuMasterSubStep = 0;
         return;
     }
@@ -141,7 +141,7 @@ MATCH void Master_StartFarewell(void) {
     }
     UI_MessageStartArea((s16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_FAREWELL));
     *state              = GAME_REQUEST_MESSAGE;
-    g_MenuMasterStep    = 6;
+    g_MenuMasterStep    = MASTER_STEP_APPLY_MODE;
     g_MenuMasterSubStep = 0;
 }
 
@@ -173,7 +173,7 @@ MATCH void Master_Enroll(void) {
 
     if (g_MenuMasterBannerLock != 0) {
         MESSAGE_START_WAIT((s16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_FAREWELL));
-        g_MenuMasterStep    = 6;
+        g_MenuMasterStep    = MASTER_STEP_APPLY_MODE;
         g_MenuMasterSubStep = 0;
     } else {
         i = 0;
@@ -262,7 +262,7 @@ MATCH void Master_Quit(void) {
 
     if (g_MenuMasterBannerLock != 0) {
         MESSAGE_START_WAIT((s16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_FAREWELL));
-        g_MenuMasterStep    = 6;
+        g_MenuMasterStep    = MASTER_STEP_APPLY_MODE;
         g_MenuMasterSubStep = 0;
     } else {
         for (i = 0; i < 5; i++) {
@@ -461,7 +461,7 @@ MATCH void Master_LessonNext(void) {
     if ((g_MenuMasterCursor & BYTE_MASK) < g_Game.party_size) {
         g_MenuMasterSubStep = 1;
     } else {
-        g_MenuMasterStep    = 2;
+        g_MenuMasterStep    = MASTER_STEP_OFFER;
         g_MenuMasterSubStep = 1;
     }
 }
@@ -480,6 +480,6 @@ MATCH void Menu_ApplyMasterMode(void) {
     if (value != GAME_NONE) {
         g_Actors[g_ScriptVars[3]].header.mode = value;
     }
-    g_MenuMasterStep = 0;
+    g_MenuMasterStep = MASTER_STEP_START;
     g_SceneEventState.step++;
 }

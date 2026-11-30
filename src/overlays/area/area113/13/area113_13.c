@@ -16,7 +16,7 @@ MATCH s32 func_801F2C04(void) {
         return;
     }
     g_UIMessageRequest = request;
-    g_MenuMasterStep   = 6;
+    g_MenuMasterStep   = MASTER_STEP_APPLY_MODE;
 }
 
 /* func_801F2C60 */

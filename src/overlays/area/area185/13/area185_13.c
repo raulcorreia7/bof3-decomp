@@ -86,7 +86,7 @@ MATCH void func_801F3474(void) {
     D_1F800034[1] = -0x3A00;
 
     mode = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, mode, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, mode, NULL);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
 
     for (i = 0; i < 32; i++) {

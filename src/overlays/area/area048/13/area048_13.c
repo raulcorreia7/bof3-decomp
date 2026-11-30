@@ -396,7 +396,7 @@ MATCH void Area_LightColumnDrawGlow(s32 mode) {
     if (depth == 0) {
         return;
     }
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
     Area_CellAddPrim(cell_x, cell_y, 1, sizeof(DR_MODE));
     screen                    = D_1F800034;
     g_ScratchPadVectors[2].vx = screen[0];
@@ -441,7 +441,7 @@ MATCH void Area_LightColumnDrawGlow(s32 mode) {
         prim->r1 = 0;
         Area_CellAddPrim(cell_x, cell_y, 1, sizeof(POLY_G3));
     }
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
     Area_CellAddPrim(cell_x, cell_y, 1, sizeof(DR_MODE));
 }
 

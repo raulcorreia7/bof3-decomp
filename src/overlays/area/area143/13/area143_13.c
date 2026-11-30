@@ -79,7 +79,7 @@ MATCH void Area_SparkDraw(SpriteSpark* spark) {
             Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 0, sizeof(TILE_1));
         }
 
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 0x3C0, 0), 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 0x3C0, 0), NULL);
         {
             Coord cell_x = {spark->pos.vx};
             Coord cell_y = {spark->pos.vy};
@@ -363,7 +363,7 @@ MATCH void Area_AnswerMasterTeachReady(void) {
         return;
     }
     g_UIMessageRequest = message;
-    g_MenuMasterStep   = 6;
+    g_MenuMasterStep   = MASTER_STEP_APPLY_MODE;
 }
 
 /* func_801F39E4 */

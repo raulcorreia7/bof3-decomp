@@ -183,7 +183,7 @@ MATCH void BMagic_HypnotizeDrawRays(void) {
     setVector(&g_ScratchPadVectors[0], SELF(PartyMember)->timer, FIXED_MUL(rcos(0), g_ScratchPad.cells.words[0]), FIXED_MUL(rsin(0), g_ScratchPad.cells.words[0]));
     for (i = 1; g_ScratchPad.cells.words[0] < SELF(PartyMember)->unk_09; i++) {
         tpage = getTPage(TPAGE_DEPTH_4BIT, semi, 320, 256);
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(DR_MODE));
         prim = GFX_CURSOR(LINE_F2);
         SetLineF2(prim);
@@ -238,7 +238,7 @@ MATCH void BMagic_HypnotizeDrawQuads(void) {
     s32      tpage;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(DR_MODE));
     prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
@@ -268,7 +268,7 @@ MATCH void BMagic_HypnotizeDrawQuads(void) {
     setRGB3(prim, g_ScratchPad.cells.words[1], 1, 1);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(POLY_G4));
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(DR_MODE));
     prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);

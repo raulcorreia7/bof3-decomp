@@ -382,7 +382,7 @@ MATCH void Area_MyriaStationPanelDraw(s32 mode, s32 value) {
     i = 0;
     do {
         tpage = getTPage(1, 0, 320, 256);
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, tpage, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, tpage, NULL);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (s8)value, sizeof(DR_MODE));
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
