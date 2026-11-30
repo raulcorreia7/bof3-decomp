@@ -285,13 +285,13 @@ MATCH static void Scene_RunActorStep_801F79EC(void) {
 }
 
 MATCH static void func_801F7A30(void) {
-    Actor* work;
+    Actor* actor;
 
     Scene_PlaceAtLead();
     Scene_RunActorEvent();
-    work          = SELF(Actor);
-    work->work[3] = 1;
-    work->vel.x   = 40;
+    actor          = SELF(Actor);
+    actor->work[3] = 1;
+    actor->vel.x   = 40;
     SELF(Actor)->header.step += 1;
 }
 
