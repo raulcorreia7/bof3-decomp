@@ -274,7 +274,7 @@ typedef struct Actor {
     u8              fish_row;          /* 0x92 - the pond row a fish swims in, 0-3; the
                                 *        y limits are 62 - fish_row * 12
                                 *        (area030/04 func_801DE5EC, func_801E03F8) */
-    u8              unk_93;            /* 0x93 */
+    u8              fade_slot;         /* 0x93 - the palette fade slot GFX_PaletteAllocFade returned for the actor's script tint and fade ops */
     u8              action_index;      /* 0x94 - bits 0-6: row of the area action table the actor runs, 0x7F none; bit 7: the action ran once */
     u8              unk_95;            /* 0x95 */
     u8              pad_96[0x02];      /* 0x96-0x97 */

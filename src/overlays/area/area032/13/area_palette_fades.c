@@ -82,8 +82,8 @@ MATCH static void func_801F3844(void) {
     s32    value;
     Actor* base;
 
-    g_CurrentActor->unk_93 = GFX_PaletteAllocFade(g_Self, 0, 0, 0, 1);
-    work                   = SELF(Actor);
+    g_CurrentActor->fade_slot = GFX_PaletteAllocFade(g_Self, 0, 0, 0, 1);
+    work                      = SELF(Actor);
     work->header.flags |= 0x20;
     work = SELF(Actor);
     work->header.flags &= 0xBF;
@@ -117,7 +117,7 @@ MATCH static void func_801F3920(void) {
     }
     work = SELF(Actor);
     if ((work->tint.raw & ~0xFF) == 0xC0C0C000) {
-        GFX_PaletteFreeFade(g_CurrentActor->unk_93);
+        GFX_PaletteFreeFade(g_CurrentActor->fade_slot);
         SELF(Actor)->header.flags     = (SELF(Actor)->header.flags & 0xDF);
         SELF(Actor)->tint.bytes.flags = 0;
         slot                          = SELF(Actor);

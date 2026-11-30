@@ -202,10 +202,10 @@ MATCH static void Area_MyriaRoomFadeTintUp(void) {
     Actor* work;
 
     COORD_INT(SELF(Actor)->pos.z) += 8;
-    if (g_PaletteFades[g_CurrentActor->unk_93].offset.r < 30) {
-        g_PaletteFades[g_CurrentActor->unk_93].offset.r += 2;
-        g_PaletteFades[g_CurrentActor->unk_93].offset.g += 2;
-        g_PaletteFades[g_CurrentActor->unk_93].offset.b += 2;
+    if (g_PaletteFades[g_CurrentActor->fade_slot].offset.r < 30) {
+        g_PaletteFades[g_CurrentActor->fade_slot].offset.r += 2;
+        g_PaletteFades[g_CurrentActor->fade_slot].offset.g += 2;
+        g_PaletteFades[g_CurrentActor->fade_slot].offset.b += 2;
     } else {
         SELF(Actor)->header.flags |= 0x20;
         SELF(Actor)->tint.bytes.flags = 1;

@@ -732,8 +732,8 @@ MATCH static void Area_FadeActorInit(void) {
     Actor* flags_clear;
     Actor* tint;
 
-    g_CurrentActor->unk_93 = GFX_PaletteAllocFade(SELF(Actor), 0U, 0U, 0U, 1);
-    flags_set              = SELF(Actor);
+    g_CurrentActor->fade_slot = GFX_PaletteAllocFade(SELF(Actor), 0U, 0U, 0U, 1);
+    flags_set                 = SELF(Actor);
     flags_set->header.flags |= 0x20;
     flags_clear = SELF(Actor);
     flags_clear->header.flags &= ~ACTOR_FLAG_HIDDEN;
@@ -771,7 +771,7 @@ MATCH s32 func_801F4C28(void) {
         spad2->tint.steps.delta.b = (tuneC + 1);
     }
     if ((SELF(Actor)->tint.raw & ~0xFF) == 0xD0D0D000) {
-        GFX_PaletteFreeFade(g_CurrentActor->unk_93);
+        GFX_PaletteFreeFade(g_CurrentActor->fade_slot);
         spad3                         = SELF(Actor);
         spad3->header.flags           = (spad3->header.flags & 0xDF);
         SELF(Actor)->tint.bytes.flags = 0;

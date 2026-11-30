@@ -21,7 +21,7 @@ NON_MATCHING u8 Script_OpsRunAppearance(ScriptState* sub, ScriptStream stream, u
     switch (code[CUR(sub)]) {
         case ACTOR_SCRIPT_APPEARANCE_START_PALETTE_FADE:
             if (Actor_GetOwner() != 1) {
-                g_CurrentActor->unk_93 = GFX_PaletteAllocFade(SELF(void), (code + CUR(sub))[1], (code + CUR(sub))[2], (code + CUR(sub))[3], (code + CUR(sub))[4]);
+                g_CurrentActor->fade_slot = GFX_PaletteAllocFade(SELF(void), (code + CUR(sub))[1], (code + CUR(sub))[2], (code + CUR(sub))[3], (code + CUR(sub))[4]);
             } else {
                 g_Game.current->palette_fade = GFX_PaletteAllocFade(SELF(void), (code + CUR(sub))[1], (code + CUR(sub))[2], (code + CUR(sub))[3], (code + CUR(sub))[4]);
             }
@@ -31,9 +31,9 @@ NON_MATCHING u8 Script_OpsRunAppearance(ScriptState* sub, ScriptStream stream, u
             break;
         case ACTOR_SCRIPT_APPEARANCE_ADD_PALETTE_FADE:
             if (Actor_GetOwner() != 1) {
-                g_PaletteFades[g_CurrentActor->unk_93].offset.r += (code + CUR(sub))[1];
-                g_PaletteFades[g_CurrentActor->unk_93].offset.g += (code + CUR(sub))[2];
-                g_PaletteFades[g_CurrentActor->unk_93].offset.b += (code + CUR(sub))[3];
+                g_PaletteFades[g_CurrentActor->fade_slot].offset.r += (code + CUR(sub))[1];
+                g_PaletteFades[g_CurrentActor->fade_slot].offset.g += (code + CUR(sub))[2];
+                g_PaletteFades[g_CurrentActor->fade_slot].offset.b += (code + CUR(sub))[3];
             } else {
                 g_PaletteFades[g_Game.current->palette_fade].offset.r += (code + CUR(sub))[1];
                 g_PaletteFades[g_Game.current->palette_fade].offset.g += (code + CUR(sub))[2];
@@ -43,9 +43,9 @@ NON_MATCHING u8 Script_OpsRunAppearance(ScriptState* sub, ScriptStream stream, u
             break;
         case ACTOR_SCRIPT_APPEARANCE_SUB_PALETTE_FADE:
             if (Actor_GetOwner() != 1) {
-                g_PaletteFades[g_CurrentActor->unk_93].offset.r -= (code + CUR(sub))[1];
-                g_PaletteFades[g_CurrentActor->unk_93].offset.g -= (code + CUR(sub))[2];
-                g_PaletteFades[g_CurrentActor->unk_93].offset.b -= (code + CUR(sub))[3];
+                g_PaletteFades[g_CurrentActor->fade_slot].offset.r -= (code + CUR(sub))[1];
+                g_PaletteFades[g_CurrentActor->fade_slot].offset.g -= (code + CUR(sub))[2];
+                g_PaletteFades[g_CurrentActor->fade_slot].offset.b -= (code + CUR(sub))[3];
             } else {
                 g_PaletteFades[g_Game.current->palette_fade].offset.r -= (code + CUR(sub))[1];
                 g_PaletteFades[g_Game.current->palette_fade].offset.g -= (code + CUR(sub))[2];
