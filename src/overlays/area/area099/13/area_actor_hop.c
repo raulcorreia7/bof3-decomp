@@ -14,6 +14,6 @@ MATCH void Area_HopStart(void) {
     work->vel.y               = -0x18000 / (work->unk_0A * 4);
     work->vel.z               = 0x4200;
     SELF(Actor)->unk_0A       = 0xE;
-    SELF(Actor)->unk_04       = 1;
+    SELF(Actor)->work[1]      = 1;
     g_Game.current->u.field.unk_122 -= 2;
 }

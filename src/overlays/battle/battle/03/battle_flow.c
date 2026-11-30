@@ -34,10 +34,10 @@ MATCH static void Battle_Update(void) {
 }
 
 /* func_801D112C */
-MATCH static void Battle_DispatchMode(void) {
-    BattleModeRoutines handlers;
+MATCH void Battle_DispatchMode(void) {
+    BattleModeHandlers handlers;
 
-    handlers = g_BattleModeRoutines;
+    handlers = g_BattleModeHandlers;
     if (BATTLE_IS_SCRIPTED()) {
         if (g_Battle.phase.mode != BATTLE_MODE_ENTRANCE) {
             g_Battle.boss_event_hook(BOSS_EVENT_TICK);
@@ -169,8 +169,8 @@ MATCH static void Battle_Reset(void) {
  * and dispatches the entry the sub-step byte 0x801462E2 selects.
  */
 /* func_801D17C4 */
-MATCH static void Battle_DispatchEntrance(void) {
-    BattleEntranceStepRoutines handlers;
+MATCH void Battle_DispatchEntrance(void) {
+    BattleEntranceStepHandlers handlers;
 
     handlers = g_BattleEntrances;
     handlers.steps[g_Battle.phase.sub_step]();

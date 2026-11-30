@@ -7,7 +7,7 @@
 #include "overlays/area/worlds/world03.h"
 
 /* D_801F34E8 */
-extern Callback g_AreaModeRoutines[];
+extern Callback g_AreaModeHandlers[];
 
 void Area_DrawLightPillar(s32* pos);
 

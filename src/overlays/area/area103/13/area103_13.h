@@ -45,13 +45,13 @@ extern u16 D_801EB7CA;
 
 extern u8 D_801F5934[];
 /* D_801F5948 */
-extern u8 g_AreaZubloRingModeRoutines[];
+extern u8 g_AreaZubloRingModeHandlers[];
 /* D_801F5954 */
-extern u8 g_AreaZubloSceneStepRoutines[];
+extern u8 g_AreaZubloSceneStepHandlers[];
 extern u8 D_801F5A14[];
 extern u8 D_801F5A15[];
 /* D_801F5A28 */
-extern u8 g_AreaStepRoutines[];
+extern u8 g_AreaStepHandlers[];
 extern u8 D_801F5D64[];
 extern s8 D_801F5D68[];
 

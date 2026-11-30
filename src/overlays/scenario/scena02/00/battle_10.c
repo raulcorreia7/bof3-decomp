@@ -5,7 +5,7 @@
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801F9800 */
-MATCH void Scene_Battle10Run(void) {
+MATCH static void Scene_Battle10Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {

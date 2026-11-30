@@ -16,11 +16,11 @@ MATCH void Actor_StartFlying(void) {
     scratch->pos.x.fixed = g_Game.members[0].pos.x.fixed;
     scratch->pos.y.fixed = g_Game.members[0].pos.y.fixed;
 
-    if (scratch->unk_06 != 0) {
+    if (scratch->work[3] != 0) {
         COORD_INT(scratch->pos.x) -= (s32)(g_FlockVelocity[scratch->direction].x << 16) >> 29;
         value                     = COORD_INT(scratch->pos.y) - ((s32)(g_FlockVelocity[scratch->direction].y << 16) >> 29);
         COORD_INT(scratch->pos.y) = value;
-        if (scratch->unk_06 == 1) {
+        if (scratch->work[3] == 1) {
             if (scratch->vel.x == 0) {
                 COORD_INT(scratch->pos.x) += 2;
             } else {

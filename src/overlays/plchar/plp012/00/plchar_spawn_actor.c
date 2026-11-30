@@ -9,7 +9,7 @@
 
 /* func_801CF12C */
 MATCH static void PlChar_RunNinaRouteMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharNinaRouteModeRoutines, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharNinaRouteModeHandlers, 2, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurn.h"
@@ -18,7 +18,7 @@ MATCH static void PlChar_RunNinaRouteMode(void) {
 
 /* func_801CF338 */
 MATCH static void PlChar_RunSpawnedActorTurnMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharSpawnedActorTurnModeRoutines, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharSpawnedActorTurnModeHandlers, 2, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_ClaimHelperSlotStep.h"
@@ -32,7 +32,7 @@ MATCH static void PlChar_StartSpawnedActorTurn(void) {
 
 /* func_801CF500 */
 MATCH static void PlChar_RunGarrRouteMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharGarrRouteModeRoutines, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharGarrRouteModeHandlers, 2, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurnGarr.h"

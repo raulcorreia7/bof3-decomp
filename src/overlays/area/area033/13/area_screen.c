@@ -45,7 +45,7 @@ MATCH void Area_WidenActor(void) {
 
 /* func_801F3350 */
 MATCH void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
 #include "overlays/area/shared/Actor_NextStep.h"
@@ -60,7 +60,7 @@ MATCH void Area_RunStepAndSubStep_801F33D4(void) {
 
 /* func_801F33FC */
 MATCH void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaStepRoutines, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
 #include "overlays/area/shared/Actor_SlideScreenLeft.h"
@@ -73,7 +73,7 @@ MATCH void Area_RunStep(void) {
 
 /* func_801F35C0 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->unk_03);
+    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[0]);
 }
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
@@ -84,11 +84,11 @@ MATCH void func_801F3684(void) {
     scratch = SELF(Actor);
     scratch->screen_y -= 0xA;
     if (scratch->screen_y < 0xC9) {
-        scratch->unk_03++;
+        scratch->work[0]++;
     }
 
     if ((D_801454F2 != 0 && SELF(Actor)->param.unk_0B != 0) || g_GameStateIndex == GAME_REQUEST_MESSAGE || (g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) != 0) {
-        SELF(Actor)->unk_03 = 3;
+        SELF(Actor)->work[0] = 3;
     }
     func_801F3FF8(0x5C, SELF(Actor)->screen_y);
 }
@@ -115,7 +115,7 @@ MATCH void func_801F375C(void) {
         goto done;
     }
 bump:
-    SELF(Actor)->unk_03++;
+    SELF(Actor)->work[0]++;
 done:
     func_801F3FF8(0x5C, SELF(Actor)->screen_y);
 }
@@ -127,11 +127,11 @@ MATCH void func_801F385C(void) {
     scratch = SELF(Actor);
     scratch->screen_y += 0xA;
     if (scratch->screen_y >= 0xF0) {
-        scratch->unk_03 = 0;
+        scratch->work[0] = 0;
     }
     if (D_801454F2 == 0 && g_GameStateIndex != GAME_REQUEST_MESSAGE && (g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) == 0) {
-        armed               = 1;
-        SELF(Actor)->unk_03 = armed;
+        armed                = 1;
+        SELF(Actor)->work[0] = armed;
     }
     func_801F3FF8(0x5C, SELF(Actor)->screen_y);
 }

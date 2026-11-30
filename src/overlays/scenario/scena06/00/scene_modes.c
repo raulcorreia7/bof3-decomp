@@ -1,20 +1,20 @@
 /* scena06: scene modes. */
 #include "scena06_00.h"
 
-MATCH void func_801F72A0(void) {
+MATCH static void func_801F72A0(void) {
     /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
     u32 index;
 
     SYS_DISPATCH_INDEX(D_801FE3D8, index);
 }
 
-MATCH void func_801F72D4(void) {
+MATCH static void func_801F72D4(void) {
     func_801FD29C();
     D_80146872 = 1;
 }
 
 /* func_801F7300 */
-MATCH void Scene_ModeEnterArea(void) {
+MATCH static void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_WYNDIA_CASTLE) {
         if (!SYS_TestFlag(g_SceneFlags, 3)) {
             g_ScriptVars[0] = 0;
@@ -176,10 +176,10 @@ MATCH void Scene_ModeEnterArea(void) {
 }
 
 /* func_801F7A00 */
-MATCH void Scene_ModeRun(void) {
+MATCH static void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
 /* func_801F7A3C */
-MATCH void Scene_ModeIdle(void) {
+MATCH static void Scene_ModeIdle(void) {
 }

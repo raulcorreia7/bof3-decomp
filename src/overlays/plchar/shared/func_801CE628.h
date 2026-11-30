@@ -1,10 +1,10 @@
 /* Runs one route step like PlChar_RunStepScript, but on arrival the script byte at +0x04 decides: 0x50 begins script 0x50 with code 2, any other value is selected as the script. */
 MATCH static void func_801CE628(void) {
-    if (SELF(Actor)->direction == SELF(Actor)->unk_03) {
-        if (SELF(Actor)->unk_04 == 0x50) {
+    if (SELF(Actor)->direction == SELF(Actor)->work[0]) {
+        if (SELF(Actor)->work[1] == 0x50) {
             Script_Begin(0x50, 2);
         } else {
-            Script_Select(SELF(Actor)->unk_04);
+            Script_Select(SELF(Actor)->work[1]);
         }
         SELF(Actor)->header.step++;
     } else {

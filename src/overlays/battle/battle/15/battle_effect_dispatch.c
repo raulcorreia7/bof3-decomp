@@ -292,5 +292,5 @@ MATCH void Battle_EndEffect_800ADCA4(void) {
 }
 
 MATCH void func_800ADCC4(void) {
-    Battle_DispatchEffect(&g_BattleCommandGridIconStepRoutines);
+    Battle_DispatchEffect(&g_BattleCommandGridIconStepHandlers);
 }

@@ -3,7 +3,7 @@
 #include "area/map.h"
 
 /* func_801F9EA4 */
-MATCH void Scene_ManorCutsceneRun(void) {
+MATCH static void Scene_ManorCutsceneRun(void) {
     switch (g_ScenarioState.step) {
         case 0: {
             u8* vars;

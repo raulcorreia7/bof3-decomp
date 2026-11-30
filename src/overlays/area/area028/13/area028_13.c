@@ -2,7 +2,7 @@
 #include "area028_13.h"
 
 /* Dispatch handlers, indexed by work byte +0x01. */
-static Callback s_PositionRingModeRoutines[3] = {
+static Callback s_PositionRingModeHandlers[3] = {
     func_801F2C48,
     func_801F2C80,
     Area_ClearActor,
@@ -92,7 +92,7 @@ static AreaSlotWork* D_801F3E00 = 0;
 
 /* func_801F2C04 */
 MATCH s32 Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(s_PositionRingModeRoutines, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(s_PositionRingModeHandlers, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F2C48(void) {

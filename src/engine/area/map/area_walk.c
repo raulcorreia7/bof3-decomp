@@ -5,7 +5,7 @@
 /* func_801C24D0 */
 MATCH void Area_RunWalk(void) {
     Area_SetWalkVelocity();
-    if ((SELF(Actor)->unk_05 == 0) && !((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE))) {
+    if ((SELF(Actor)->work[2] == 0) && !((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE))) {
         Area_ScrollUpdateWalk();
     }
 }
@@ -67,7 +67,7 @@ MATCH void Area_ScrollUpdateWalk(void) {
 
 MATCH bool func_801C27E0(s8 tuning_delta) {
     if (func_801C2894(tuning_delta) & BYTE_MASK) {
-        GFX_PaletteLoad(((SELF(Actor)->unk_05 << 6) + GAME_PALETTE_STAGE), 0);
+        GFX_PaletteLoad(((SELF(Actor)->work[2] << 6) + GAME_PALETTE_STAGE), 0);
         SELF(Actor)->header.flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
         ACTOR_CLEAR_TINT();
         SELF(Actor)->tint.bytes.flags = 0;

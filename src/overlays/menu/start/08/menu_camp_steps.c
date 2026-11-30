@@ -3,7 +3,7 @@
 
 /* func_801E3E88 */
 MATCH void Menu_RunCampStep(void) {
-    g_MenuCampStepRoutines[g_GameEntrySubstate]();
+    g_MenuCampStepHandlers[g_GameEntrySubstate]();
 }
 
 /* func_801E3EC4 */
@@ -31,7 +31,7 @@ MATCH void Menu_CampInit(void) {
     SELF_BYTES[0x24]                 = 0x81;
     SELF_BYTES[6]                    = 4;
     SELF_BYTES[9]                    = 0;
-    Script_Select((SELF(Actor)->unk_06 + 8) & BYTE_MASK);
+    Script_Select((SELF(Actor)->work[3] + 8) & BYTE_MASK);
     D_801ED7EC     = 1;
     *hint          = 0xFF;
     D_801ED864     = 0x80;
@@ -44,7 +44,7 @@ MATCH void Menu_CampInit(void) {
 
 /* func_801E4024 */
 MATCH void Menu_RunCampChoice(void) {
-    SYS_DISPATCH_BYTE(g_MenuCampChoiceStepRoutines, g_MenuCampStep);
+    SYS_DISPATCH_BYTE(g_MenuCampChoiceStepHandlers, g_MenuCampStep);
 }
 
 void Menu_DrawBackdrop(void);

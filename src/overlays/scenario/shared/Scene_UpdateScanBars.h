@@ -1,6 +1,6 @@
 /* Steps each scan bar through its claim, rise and fall states, and returns whether one is live. */
 /* Scene_UpdateScanBars (sce15ef2, sce15ef3) */
-MATCH u8 Scene_UpdateScanBars(s32 y) {
+MATCH static u8 Scene_UpdateScanBars(s32 y) {
     MATRIX   matrix;
     ScanBar* bar;
     u8       live;

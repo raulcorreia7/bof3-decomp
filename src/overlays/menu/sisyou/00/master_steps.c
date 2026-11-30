@@ -4,7 +4,7 @@
 /* Sisyou step table: the seven step handlers Master_Start, Master_RunGreeting, Master_RunOffer, Master_RunEnroll, Master_RunQuit, Master_RunLesson and Menu_ApplyMasterMode, indexed by the step byte g_MenuMasterStep. */
 
 MATCH void Menu_UpdateMaster(void) {
-    SYS_DISPATCH_BYTE(g_MasterMenuStepRoutines, g_MenuMasterStep);
+    SYS_DISPATCH_BYTE(g_MasterMenuStepHandlers, g_MenuMasterStep);
 }
 
 /* Panel-lock flag owned by the main executable. */
@@ -25,11 +25,11 @@ MATCH void Master_Start(void) {
     g_MenuMasterStep = step;
 }
 
-/* Sub-handler table of sisyou step 1 (g_MasterMenuStepRoutines[1] is Master_RunGreeting); the sub-step byte g_MenuMasterSubStep selects the entry. */
+/* Sub-handler table of sisyou step 1 (g_MasterMenuStepHandlers[1] is Master_RunGreeting); the sub-step byte g_MenuMasterSubStep selects the entry. */
 
 /* func_801D2688 */
 MATCH void Master_RunGreeting(void) {
-    SYS_DISPATCH_BYTE(g_MasterGreetingStepRoutines, g_MenuMasterSubStep);
+    SYS_DISPATCH_BYTE(g_MasterGreetingStepHandlers, g_MenuMasterSubStep);
 }
 
 /* Bit-array base owned by the main executable; only its address is taken. */
@@ -56,11 +56,11 @@ MATCH void Master_GreetingEnd(void) {
     g_MenuMasterSubStep = 0;
 }
 
-/* Sub-handler table of sisyou step 2 (g_MasterMenuStepRoutines[2] is Master_RunOffer); the sub-step byte g_MenuMasterSubStep selects the entry. */
+/* Sub-handler table of sisyou step 2 (g_MasterMenuStepHandlers[2] is Master_RunOffer); the sub-step byte g_MenuMasterSubStep selects the entry. */
 
 /* func_801D278C */
 MATCH void Master_RunOffer(void) {
-    SYS_DISPATCH_BYTE(g_MasterOfferStepRoutines, g_MenuMasterSubStep);
+    SYS_DISPATCH_BYTE(g_MasterOfferStepHandlers, g_MenuMasterSubStep);
 }
 
 /* Panel-lock flag owned by the main executable. */
@@ -145,11 +145,11 @@ MATCH void Master_StartFarewell(void) {
     g_MenuMasterSubStep = 0;
 }
 
-/* Sub-handler table of sisyou step 3 (g_MasterMenuStepRoutines[3] is Master_RunEnroll); the sub-step byte g_MenuMasterSubStep selects the entry. */
+/* Sub-handler table of sisyou step 3 (g_MasterMenuStepHandlers[3] is Master_RunEnroll); the sub-step byte g_MenuMasterSubStep selects the entry. */
 
 /* func_801D2BE8 */
 MATCH void Master_RunEnroll(void) {
-    SYS_DISPATCH_BYTE(g_MasterEnrollStepRoutines, g_MenuMasterSubStep);
+    SYS_DISPATCH_BYTE(g_MasterEnrollStepHandlers, g_MenuMasterSubStep);
 }
 
 /* func_801D2C24 */
@@ -235,11 +235,11 @@ MATCH void Master_WaitEnrollMessage(void) {
     MasterMenuRunActivePanelMessage(state);
 }
 
-/* Sub-handler table of sisyou step 4 (g_MasterMenuStepRoutines[4] is Master_RunQuit); the sub-step byte g_MenuMasterSubStep selects the entry. */
+/* Sub-handler table of sisyou step 4 (g_MasterMenuStepHandlers[4] is Master_RunQuit); the sub-step byte g_MenuMasterSubStep selects the entry. */
 
 /* func_801D32D4 */
 MATCH void Master_RunQuit(void) {
-    SYS_DISPATCH_BYTE(g_MasterQuitStepRoutines, g_MenuMasterSubStep);
+    SYS_DISPATCH_BYTE(g_MasterQuitStepHandlers, g_MenuMasterSubStep);
 }
 
 /* func_801D3310 */
@@ -321,11 +321,11 @@ MATCH void Master_WaitQuitMessage(void) {
     MasterMenuRunActivePanelMessage(state);
 }
 
-/* Sub-handler table of sisyou step 5 (g_MasterMenuStepRoutines[5] is Master_RunLesson); the sub-step byte g_MenuMasterSubStep selects the entry. */
+/* Sub-handler table of sisyou step 5 (g_MasterMenuStepHandlers[5] is Master_RunLesson); the sub-step byte g_MenuMasterSubStep selects the entry. */
 
 /* func_801D3924 */
 MATCH void Master_RunLesson(void) {
-    SYS_DISPATCH_BYTE(g_MasterLessonStepRoutines, g_MenuMasterSubStep);
+    SYS_DISPATCH_BYTE(g_MasterLessonStepHandlers, g_MenuMasterSubStep);
 }
 
 /* Panel-lock flag owned by the main executable. */

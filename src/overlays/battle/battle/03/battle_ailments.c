@@ -7,7 +7,7 @@ static void Battle_CopyBattlerGhost(void);
 MATCH void Battle_UpdateAilmentActor(void) {
     StepHandlers5 handlers;
 
-    handlers = g_BattleAilmentActorStepRoutines;
+    handlers = g_BattleAilmentActorStepHandlers;
     if (g_Battle.phase.mode != BATTLE_MODE_RESULT) {
         g_Scripts = BATTLE_SCRIPT_TABLE;
         handlers.steps[SELF(PartyMember)->header.mode]();
@@ -214,7 +214,7 @@ MATCH static void Battle_CopyBattlerGhost(void) {
 MATCH void Battle_DispatchAilmentMode(void) {
     StepHandlers5 handlers;
 
-    handlers = g_BattleAilmentModeStepRoutines;
+    handlers = g_BattleAilmentModeStepHandlers;
     handlers.steps[SELF(PartyMember)->header.mode]();
 }
 

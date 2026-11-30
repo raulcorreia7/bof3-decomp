@@ -220,7 +220,7 @@ MATCH void Area_ZubloDrawGlow(s32* pos, s16 radius, u8 center_shade, u8 rim_shad
 
 /* func_801F36D4 */
 MATCH void Area_ZubloRingRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaZubloRingModeRoutines, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaZubloRingModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F3718 */
@@ -334,7 +334,7 @@ MATCH void Area_ZubloDrawRing(void) {
 
 /* func_801F3BD0 */
 MATCH void Area_ZubloSceneRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaZubloSceneStepRoutines, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaZubloSceneStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F3C14 */
@@ -701,7 +701,7 @@ MATCH void Area_ZubloSceneCopyFrame(s32 frame) {
 
 /* func_801F4F00 */
 MATCH void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaStepRoutines, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
 /* Area_ColumnGrow */

@@ -12,10 +12,10 @@ extern s8       D_80146BF7;
 extern s8       D_80146BF8;
 extern s16      D_80146BFE;
 /* D_801F4FD4 */
-extern u8       g_AreaModeRoutines[];
+extern u8       g_AreaModeHandlers[];
 extern u8       D_801F57B0[][0x11];
 /* D_801F5808 */
-extern u8       g_AreaSubStepRoutines[];
+extern u8       g_AreaSubStepHandlers[];
 extern u8       D_801F5810[];
 extern u8       D_801F5818[];
 extern Callback D_801F5820[];

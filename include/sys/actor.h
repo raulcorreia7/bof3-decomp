@@ -211,18 +211,13 @@ typedef union ActorRole {
 ASSERT_SIZE(ActorRole, 1);
 
 typedef struct Actor {
-    TaskHeader      header;            /* 0x00 */
-    u8              unk_03;            /* 0x03 - the sub-step table row a party move step runs */
-    u8              unk_04;            /* 0x04 - the sub-step table row of a ladder transit */
-    u8              unk_05;            /* 0x05 - region/scene index; commu00 calls it the
-                                *        source row the task came from; the script copy
-                                *        scales its staging offset by it; cleared at scene init */
-    u8              unk_06;            /* 0x06 - commu00 calls it the live flag; 9 gates the draw-mode
-                                *        stamp, 10 calls Actor_ProjectForDraw (func_80167E00) */
+    TaskHeader      header; /* 0x00 */
+    /* The scratch of the routine that owns the actor; each routine uses it for its own purpose. */
+    u8              work[4];           /* 0x03 */
     u8              option_flags;      /* 0x07 - ActorOptionFlags */
     u8              direction;         /* 0x08 - the 1-based direction the actor faces; walk and draw scripts index by it */
     u8              timer;             /* 0x09 - counted up or down by the area step handlers */
-    u8              unk_0A;            /* 0x0A - party move steps count frames or steps left in it */
+    u8              unk_0A;            /* 0x0A */
     ActorRole       param;             /* 0x0B */
     Vec3S32         vel;               /* 0x0C added to x, y and z each step; z is the signed vertical speed */
     s32             unk_18;            /* 0x18 - commu00 calls it variant_arg_0; the attach step: the party actor to sit on */

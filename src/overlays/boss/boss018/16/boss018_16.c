@@ -18,7 +18,7 @@ static void Boss_EndBattleSet3(void);
 
 /* func_800C184C */
 MATCH static void Boss_RunMode(void) {
-    SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BossModeHandlers, 1, g_Self);
 }
 
 MATCH static void func_800C1890(void) {
@@ -46,7 +46,7 @@ MATCH static void Boss_EndEntrance(void) {
 
 /* func_800C197C */
 MATCH static void Boss_EnemyScriptMode(s32 mode) {
-    g_BossEnemyScriptModeRoutines[(u8)mode]();
+    g_BossEnemyScriptModeHandlers[(u8)mode]();
 }
 
 MATCH void func_800C19B4(void) {
@@ -150,7 +150,7 @@ MATCH static void Boss_DoNothing_800C1CD0(void) {
 }
 
 MATCH void func_800C1CD8(void) {
-    if (SELF(Actor)->unk_05 == 4) {
+    if (SELF(Actor)->work[2] == 4) {
         if (SYS_TestFlag(g_SceneFlags, 52)) {
             g_BattleCurrentEnemy->script = D_800C2C68;
         } else {
@@ -209,7 +209,7 @@ MATCH static void func_800C1F28(void) {
 
 /* func_800C1FF8 */
 MATCH static void Boss_RunStep(void) {
-    SYS_DISPATCH_TASK(g_BossStepRoutines, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BossStepHandlers, 2, g_Self);
 }
 
 MATCH static void func_800C203C(void) {

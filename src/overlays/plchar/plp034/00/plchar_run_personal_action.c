@@ -8,12 +8,12 @@
 
 /* func_801CF338 */
 MATCH static void PlChar_RunPersonalActionMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharPersonalActionModeRoutines, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharPersonalActionModeHandlers, 2, g_Self);
 }
 
 /* func_801CF37C */
 MATCH static void PlChar_RunPersonalActionSubMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharPersonalActionSubModeRoutines, 3, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharPersonalActionSubModeHandlers, 3, g_Self);
 }
 
 MATCH static void func_801CF3C0(void) {
@@ -33,9 +33,9 @@ MATCH static void func_801CF3C0(void) {
     ((void (*)(s32))SND_SEPlay)(SELF(Actor)->unk_2C + 0x100);
     Script_Request((((s32)(SELF(Actor)->direction - 1) / 2) + 0x42) & 0xFF);
     SELF(Actor)->param.unk_0B = 0;
-    SELF(Actor)->unk_06       = 0;
+    SELF(Actor)->work[3]      = 0;
     SELF(Actor)->unk_0A       = 8;
-    SELF(Actor)->unk_03       = 1;
+    SELF(Actor)->work[0]      = 1;
 }
 
 #include "overlays/plchar/shared/PlChar_RunPersonalAction.h"

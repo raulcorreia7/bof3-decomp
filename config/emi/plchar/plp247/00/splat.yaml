@@ -22,11 +22,11 @@ segments:
     vram: 0x801CFAFC
     align: 4
     subsegments:
-      - [0x16FC, bin, g_PlCharGarrRouteModeRoutines]
-      - [0x1708, bin, g_PlCharGarrFieldTaskModeRoutines]
-      - [0x1710, bin, g_PlCharReiRouteModeRoutines]
-      - [0x171C, bin, g_PlCharRyuAdultRouteModeRoutines]
-      - [0x1728, bin, g_PlCharWalkProbeModeRoutines]
-      - [0x1734, bin, g_PlCharRouteModeRoutines]
-      - [0x1740, bin, g_PlCharCharacterModeRoutines]
+      - [0x16FC, bin, g_PlCharGarrRouteModeHandlers]
+      - [0x1708, bin, g_PlCharGarrFieldTaskModeHandlers]
+      - [0x1710, bin, g_PlCharReiRouteModeHandlers]
+      - [0x171C, bin, g_PlCharRyuAdultRouteModeHandlers]
+      - [0x1728, bin, g_PlCharWalkProbeModeHandlers]
+      - [0x1734, bin, g_PlCharRouteModeHandlers]
+      - [0x1740, bin, g_PlCharCharacterModeHandlers]
   - [0x174C]

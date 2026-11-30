@@ -3,20 +3,23 @@
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
-MATCH void func_801F73A0(void) {
+static void Scene_ClearWorkRows(void);
+static void func_801F76D0(void);
+
+MATCH static void func_801F73A0(void) {
     Scene_ClearWorkRows();
     func_801F76D0();
     SELF(Actor)->timer = 0xFF;
     SELF(Actor)->header.mode++;
 }
 
-MATCH void func_801F73F0(void) {
+MATCH static void func_801F73F0(void) {
     if (!(func_801F75BC() & BYTE_MASK)) {
         Actor_Clear();
     }
 }
 
-MATCH void func_801F7424(Actor* actor) {
+MATCH static void func_801F7424(Actor* actor) {
     POLY_F3* poly;
     /* FAKE: retail reserves 16 more frame bytes than the two cell positions take; no statement uses them. */
     FAKE_STACK_PADS(u8, 16);
@@ -32,11 +35,11 @@ MATCH void func_801F7424(Actor* actor) {
     SetPolyF3(poly);
     PSX_SET_SEMI_TRANSPARENT(poly);
     Camera_ProjectPoint(&actor->unk_18, POLY_XY(poly, 0));
-    poly->x1 = poly->x0 + D_801FE38C[actor->unk_04].dx1;
-    poly->y1 = poly->y0 + D_801FE38C[actor->unk_04].dy1;
-    poly->x2 = poly->x0 + D_801FE38C[actor->unk_04].dx2;
-    poly->y2 = poly->y0 + D_801FE38C[actor->unk_04].dy2;
-    setRGB0(poly, 0, actor->unk_03, actor->unk_03);
+    poly->x1 = poly->x0 + D_801FE38C[actor->work[1]].dx1;
+    poly->y1 = poly->y0 + D_801FE38C[actor->work[1]].dy1;
+    poly->x2 = poly->x0 + D_801FE38C[actor->work[1]].dx2;
+    poly->y2 = poly->y0 + D_801FE38C[actor->work[1]].dy2;
+    setRGB0(poly, 0, actor->work[0], actor->work[0]);
     {
         Coord cell_x = {actor->unk_18};
         Coord cell_y = {actor->unk_1C};
@@ -46,11 +49,11 @@ MATCH void func_801F7424(Actor* actor) {
 }
 
 /* func_801F7574 */
-MATCH void Scene_ClearWorkRows(void) {
+MATCH static void Scene_ClearWorkRows(void) {
     SparkParticle* particle;
     u8             i;
 
-    particle = (SparkParticle*)(MEM_PTR(u8, AREA_WORK + 0x800) + SELF(Actor)->unk_06 * 0x500);
+    particle = (SparkParticle*)(MEM_PTR(u8, AREA_WORK + 0x800) + SELF(Actor)->work[3] * 0x500);
     for (i = 0; i < SCENE_SPARK_COUNT; i++, particle++) {
         particle->header.active = 0;
     }
@@ -65,7 +68,7 @@ MATCH s32 func_801F75BC(void) {
 
     Camera_SetMatrix(&camera);
     alive    = 0;
-    particle = (SparkParticle*)(MEM_PTR(u8, AREA_WORK + 0x800) + SELF(Actor)->unk_06 * 0x500);
+    particle = (SparkParticle*)(MEM_PTR(u8, AREA_WORK + 0x800) + SELF(Actor)->work[3] * 0x500);
     for (i = 0; i < SCENE_SPARK_COUNT; particle++, i++) {
         if (particle->header.active == 0) {
             continue;
@@ -87,17 +90,17 @@ MATCH s32 func_801F75BC(void) {
     return alive;
 }
 
-MATCH void func_801F76D0(void) {
+MATCH static void func_801F76D0(void) {
     SparkParticle* spark;
     u8             mode;
     u8             i;
 
     FAKE_STACK_PADS(u8, 0x20); /* FAKE: retail reserves 32 unused stack bytes. */
-    mode  = SELF(Actor)->unk_06;
+    mode  = SELF(Actor)->work[3];
     spark = MEM_PTR(SparkParticle, AREA_WORK + 0x800 + mode * 0x500);
     i     = 0;
     do {
-        if (SELF(Actor)->unk_06 == 0) {
+        if (SELF(Actor)->work[3] == 0) {
             setVector(&spark->pos, (RANDOM_MASK(0x1FF) << 8) + 0x120000, (RANDOM_MASK(0x1FF) << 8) + 0x2E8000, TO_COORD(2112) - ((spark->pos.vx - 0x120000) << 7));
             setVector(&spark->velocity, (spark->pos.vx - 0x130000) >> 4, (spark->pos.vy - 0x2F8000) >> 4, (-RANDOM_MASK(0xFF)) << 5);
             spark->velocity.vx -= 0x800;
@@ -117,17 +120,17 @@ MATCH void func_801F76D0(void) {
 }
 
 /* func_801F78D0 */
-MATCH void Scene_RunFrame(void) {
+MATCH static void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
 }
 
-MATCH void func_801F790C(void) {
+MATCH static void func_801F790C(void) {
     D_80146872 = 1;
 }
 
 /* starts the scene events of the area and cell the party enters */
 /* func_801F7920 */
-MATCH void Scene_ModeEnterArea(void) {
+MATCH static void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_WYNDIA_LOWER) {
         if (SYS_TestFlag(g_SceneFlags, 0x2E) && !SYS_TestFlag(g_SceneFlags, 0x2F)) {
             Game_SetScriptActive();
@@ -396,15 +399,15 @@ MATCH void Scene_ModeEnterArea(void) {
 }
 
 /* func_801F83D8 */
-MATCH void Scene_ModeRun(void) {
+MATCH static void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
 /* func_801F8414 */
-MATCH void Scene_ModeIdle(void) {
+MATCH static void Scene_ModeIdle(void) {
 }
 
-MATCH void func_801F841C(void) {
+MATCH static void func_801F841C(void) {
     u8* step = &g_ScenarioState.step;
 
     switch (*step) {

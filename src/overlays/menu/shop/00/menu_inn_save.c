@@ -6,7 +6,7 @@
 
 /* func_801D39BC */
 MATCH void Menu_RunInn(void) {
-    SYS_DISPATCH_BYTE(g_InnStepRoutines, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE(g_InnStepHandlers, g_MenuStep.sub_step);
 }
 
 /* func_801D39F8 */
@@ -35,7 +35,7 @@ MATCH void Menu_InnOpen(void) {
 
 /* func_801D3AA8 */
 MATCH void Menu_RunInnMenu(void) {
-    SYS_DISPATCH_BYTE(g_InnMenuStepRoutines, g_MenuStep.state);
+    SYS_DISPATCH_BYTE(g_InnMenuStepHandlers, g_MenuStep.state);
 }
 
 /* func_801D3AE4 */
@@ -212,7 +212,7 @@ MATCH void Menu_InnMenuChoiceOut(void) {
 
 /* func_801D41B0 */
 MATCH void Menu_RunInnRest(void) {
-    SYS_DISPATCH_BYTE(g_InnRestStepRoutines, g_MenuStep.state);
+    SYS_DISPATCH_BYTE(g_InnRestStepHandlers, g_MenuStep.state);
 }
 
 /* File-local declarations: shared fill-style byte, shop selection byte, the 4-entry result table and helpers owned by this target or the executable overlay. */
@@ -333,7 +333,7 @@ MATCH void Menu_InnRestEnd(void) {
 /* Mode table for the shop's active mode, indexed by the shared shop-state byte g_MenuStep.state. */
 
 MATCH void SAVE_DispatchState(void) {
-    SYS_DISPATCH_BYTE(g_SaveStepRoutines, g_MenuStep.state);
+    SYS_DISPATCH_BYTE(g_SaveStepHandlers, g_MenuStep.state);
 }
 
 /* func_801D46E0 */

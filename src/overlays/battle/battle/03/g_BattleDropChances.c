@@ -13,7 +13,7 @@ DropChances g_BattleDropChances = {
  * selects one of these four effect handlers; Battle_UpdateEffects copies the
  * table and dispatches for every active slot. */
 /* D_801D0CC0 */
-BattleEffectModeRoutines g_BattleEffectModeRoutines = {
+BattleEffectModeHandlers g_BattleEffectModeHandlers = {
     (Callback)Battle_RunBattlerEffect,
     (Callback)Battle_RunMagicEffect,
     (Callback)Battle_RunActionEffect,
@@ -23,7 +23,7 @@ BattleEffectModeRoutines g_BattleEffectModeRoutines = {
 /* 0x801D0CD0: mode 0 handler (Battle_RunBattlerEffect) dispatches the queued
  * slot's effect_type (+0x05) here; 19 handlers, indices 0..0x12. */
 /* D_801D0CD0 */
-BattleBattlerEffectStepRoutines g_BattleBattlerEffectStepRoutines = {
+BattleBattlerEffectStepHandlers g_BattleBattlerEffectStepHandlers = {
     (Callback)Battle_DoNothing_801E5AEC,
     (Callback)Battle_UpdateDamageNumber,
     (Callback)Battle_UpdateScreenFlash,
@@ -48,7 +48,7 @@ BattleBattlerEffectStepRoutines g_BattleBattlerEffectStepRoutines = {
 /* 0x801D0D1C: mode 1 handler (Battle_RunMagicEffect) dispatches the queued
  * slot's effect_type (+0x05) here; 110 handlers; BMagicEffectType names the used indices. */
 /* D_801D0D1C */
-BattleMagicEffectStepRoutines g_BattleMagicEffectStepRoutines = {
+BattleMagicEffectStepHandlers g_BattleMagicEffectStepHandlers = {
     (Callback)Battle_DoNothing_801E5AEC,
     (Callback)func_801EF2CC,
     (Callback)func_800AE788,
@@ -164,7 +164,7 @@ BattleMagicEffectStepRoutines g_BattleMagicEffectStepRoutines = {
 /* 0x801D0ED4: mode 3 handler (Battle_RunBossEffect) dispatches the queued
  * slot's effect_type (+0x05) here; eight handlers. */
 /* D_801D0ED4 */
-BattleBossEffectStepRoutines g_BattleBossEffectStepRoutines = {
+BattleBossEffectStepHandlers g_BattleBossEffectStepHandlers = {
     (Callback)Battle_DoNothing_801E5AEC,
     (Callback)func_801EEE64,
     (Callback)func_800C1BEC,
@@ -176,7 +176,7 @@ BattleBossEffectStepRoutines g_BattleBossEffectStepRoutines = {
 };
 
 /* 0x801D0EF4 */
-StepHandlers5 g_BattleDamageNumberStepRoutines = {
+StepHandlers5 g_BattleDamageNumberStepHandlers = {
     (Callback)Battle_StartDamageNumber, (Callback)Battle_HoldDamageNumber, (Callback)Battle_RiseDamageNumber, (Callback)Battle_BounceDamageNumber, (Callback)Battle_EndDamageNumber,
 };
 

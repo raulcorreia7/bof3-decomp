@@ -41,15 +41,13 @@ extern SpinEffect g_WorldSpins[];
 void GFX_DrawColorFan(s32* pos, s16 origin, s32 flags);
 /* func_801D1678 */
 void Scene_Scenario15OrbDrawTrail(s32* from, s32* to, u8 intensity);
-/* func_801D36BC */
-void Scene_Scenario15RingDrawRing(s32* pos, s32 vx, s32 vy);
 
-/* func_801D2138 */
-void Scene_SwapWords(s32* first, s32* second);
 void Scene_Scenario15OrbSpawnSpark(void);
 /* func_801D1A60 */
 s32  Scene_Scenario15OrbDrawSparks(void);
 void Scene_Scenario15OrbDrawShards(void);
 void Scene_Scenario15OrbClearSparks(void);
+/* func_801D2138 */
+void Scene_SwapWords(s32* first, s32* second);
 
 #endif

@@ -16,20 +16,20 @@
 #define PLCHAR_STEP_TABLE_COUNT 23
 
 /* D_801CFB84 */
-extern Callback g_PlCharRyuRouteModeStepRoutines[];
+extern Callback g_PlCharRyuRouteModeStepHandlers[];
 /* D_801CFB90 */
-extern Callback g_PlCharWalkProbeModeRoutines[];
+extern Callback g_PlCharWalkProbeModeHandlers[];
 /* D_801CFB9C */
-extern Callback g_PlCharNinaRouteModeRoutines[];
+extern Callback g_PlCharNinaRouteModeHandlers[];
 /* D_801CFBA8 */
-extern Callback g_PlCharSpawnedActorTurnModeRoutines[];
+extern Callback g_PlCharSpawnedActorTurnModeHandlers[];
 /* D_801CFBB0 */
-extern Callback g_PlCharMomoRouteModeRoutines[];
+extern Callback g_PlCharMomoRouteModeHandlers[];
 /* D_801CFBBC */
-extern Callback g_PlCharLinkSlotModeRoutines[];
+extern Callback g_PlCharLinkSlotModeHandlers[];
 /* D_801CFBC8 */
-extern Callback g_PlCharRouteModeRoutines[];
+extern Callback g_PlCharRouteModeHandlers[];
 /* D_801CFBD4 */
-extern Callback g_PlCharCharacterModeRoutines[];
+extern Callback g_PlCharCharacterModeHandlers[];
 
 #endif

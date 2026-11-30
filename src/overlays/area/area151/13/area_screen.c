@@ -69,7 +69,7 @@ tail:
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F338C */
 MATCH void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
 #include "overlays/area/shared/Actor_NextStep.h"
@@ -85,7 +85,7 @@ MATCH void Area_RunStepAndSubStep_801F3410(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3438 */
 MATCH void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaStepRoutines, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
 #include "overlays/area/shared/Actor_SlideScreenLeft.h"
@@ -117,7 +117,7 @@ MATCH void Area_SlideHUDBannerLeft(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F35FC */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->unk_03);
+    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[0]);
 }
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
@@ -129,7 +129,7 @@ MATCH void Area_RaiseHUDBanner(void) {
     scratch = SELF(Actor);
     scratch->screen_y -= 0xA;
     if (scratch->screen_y < 0xC9) {
-        scratch->unk_03++;
+        scratch->work[0]++;
     }
 
     if (D_801454F2 != 0 && SELF(Actor)->param.unk_0B != 0) {
@@ -142,7 +142,7 @@ MATCH void Area_RaiseHUDBanner(void) {
         goto done;
     }
 force:
-    SELF(Actor)->unk_03 = 3;
+    SELF(Actor)->work[0] = 3;
 done:
     Area_DrawHUDBanner(92, (SELF(Actor))->screen_y);
 }
@@ -158,11 +158,11 @@ MATCH void Area_StepHUDBannerDown(void) {
     scratch = SELF(Actor);
     scratch->screen_y += 0xA;
     if (scratch->screen_y >= 0xF0) {
-        scratch->unk_03 = 0;
+        scratch->work[0] = 0;
     }
     if (D_801454F2 == 0 && g_GameStateIndex != GAME_REQUEST_MESSAGE && GAME_SCRIPT_ACTIVE() == 0) {
-        armed               = 1;
-        SELF(Actor)->unk_03 = armed;
+        armed                = 1;
+        SELF(Actor)->work[0] = armed;
     }
     Area_DrawHUDBanner(92, SELF(Actor)->screen_y);
 }

@@ -6,7 +6,9 @@
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
-MATCH void func_801F743C(void) {
+static void func_801F7660(s32 x, s32 y, s32 z, u16 angle);
+
+MATCH static void func_801F743C(void) {
     Actor* actor;
 
     actor              = SELF(Actor);
@@ -15,7 +17,7 @@ MATCH void func_801F743C(void) {
 }
 
 /* Hint: a3 is lhu of the low half of vx (0x0C), while 0x0C is also read as a word; the same field needs two widths. */
-MATCH void func_801F745C(void) {
+MATCH static void func_801F745C(void) {
     Actor* work;
 
     work = SELF(Actor);
@@ -27,16 +29,16 @@ MATCH void func_801F745C(void) {
 }
 
 /* func_801F74CC */
-MATCH void Scene_ClearActor(void) {
+MATCH static void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
 /* func_801F74EC */
-MATCH void Scene_RunActorMode(void) {
+MATCH static void Scene_RunActorMode(void) {
     SYS_DISPATCH_TASK(g_SceneActorModeHandlers, 1, g_Self);
 }
 
-MATCH void func_801F7530(void) {
+MATCH static void func_801F7530(void) {
     Actor* actor;
 
     actor              = SELF(Actor);
@@ -44,7 +46,7 @@ MATCH void func_801F7530(void) {
     actor->header.mode = actor->header.mode + 1;
 }
 
-MATCH void func_801F7554(void) {
+MATCH static void func_801F7554(void) {
     SpawnedActor* spawned;
     Actor*        actor;
     u8            slot;
@@ -69,7 +71,7 @@ MATCH void func_801F7554(void) {
 }
 
 /* func_801F7640 */
-MATCH void Scene_ClearActor_801F7640(void) {
+MATCH static void Scene_ClearActor_801F7640(void) {
     Actor_Clear();
 }
 
@@ -79,7 +81,7 @@ static inline s32 Scene_RingRadius(s32 unit) {
 }
 
 /* draws a ring of 16 shaded quads about (x, y, z), its rim and inner edge set by angle */
-MATCH void func_801F7660(s32 x, s32 y, s32 z, u16 angle) {
+MATCH static void func_801F7660(s32 x, s32 y, s32 z, u16 angle) {
     u16      radial;
     u16      next_radial;
     u8       segment;
@@ -155,18 +157,18 @@ MATCH void func_801F7660(s32 x, s32 y, s32 z, u16 angle) {
 }
 
 /* func_801F7A78 */
-MATCH void Scene_RunFrame(void) {
+MATCH static void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
 }
 
-MATCH void func_801F7AB4(void) {
+MATCH static void func_801F7AB4(void) {
     D_80146872 = 1;
 }
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801F7AC8 */
-MATCH void Scene_ModeEnterArea(void) {
+MATCH static void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_WYNDIA_WORLD_MAP) {
         if (SYS_TestFlag(g_SceneFlags, 0x32)) {
             if (!SYS_TestFlag(g_SceneFlags, 0x3E)) {
@@ -399,15 +401,15 @@ MATCH void Scene_ModeEnterArea(void) {
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801F83EC */
-MATCH void Scene_ModeRun(void) {
+MATCH static void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
 /* func_801F8428 */
-MATCH void Scene_ModeIdle(void) {
+MATCH static void Scene_ModeIdle(void) {
 }
 
-MATCH void func_801F8430(void) {
+MATCH static void func_801F8430(void) {
     u8* step;
 
     step = &g_ScenarioState.step;
@@ -439,9 +441,9 @@ MATCH void func_801F8430(void) {
 }
 
 /* func_801F8554 */
-MATCH void Scene_ModeIdle_801F8554(void) {
+MATCH static void Scene_ModeIdle_801F8554(void) {
 }
 
 /* func_801F855C */
-MATCH void Scene_ModeIdle_801F855C(void) {
+MATCH static void Scene_ModeIdle_801F855C(void) {
 }

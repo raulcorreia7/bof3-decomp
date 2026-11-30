@@ -9,12 +9,12 @@ MATCH static void Battle_DispatchVictoryStep(void) {
     /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
     u32 index;
 
-    SYS_DISPATCH_INDEX(g_BattleVictoryStepRoutines, index);
+    SYS_DISPATCH_INDEX(g_BattleVictoryStepHandlers, index);
 }
 
 /* func_801EEC94 */
-MATCH static void Battle_DispatchVictoryExp(void) {
-    g_BattleVictoryExpStepRoutines[g_Battle.ui_mode]();
+MATCH void Battle_DispatchVictoryExp(void) {
+    g_BattleVictoryExpStepHandlers[g_Battle.ui_mode]();
 }
 
 /* func_801EECD0 */
@@ -52,9 +52,9 @@ MATCH static u8 func_801EEDA8(void) {
 MATCH static void Battle_VictoryExpPanel(void) {
     UI_PanelOpenTask(1, 4);
 
-    g_UIPanelTasks[1].mode                 = 4;
-    g_UIPanelTasks[1].state                = 0;
-    PANEL_RESULT_HEIGHT(g_UIPanelTasks[1]) = g_Battle.party_count * 16 + 4;
+    g_UIPanelTasks[1].mode            = 4;
+    g_UIPanelTasks[1].state           = 0;
+    g_UIPanelTasks[1].v.result.height = g_Battle.party_count * 16 + 4;
     if (g_Battle.outcome.reward_exp < 30) {
         D_801463B0 = 1;
     } else {
@@ -104,8 +104,8 @@ MATCH static void Battle_WaitVictoryLoad(void) {
 }
 
 /* func_801EF018 */
-MATCH static void Battle_DispatchVictoryLevelUp(void) {
-    g_BattleVictoryLevelUpStepRoutines[g_Battle.ui_mode]();
+MATCH void Battle_DispatchVictoryLevelUp(void) {
+    g_BattleVictoryLevelUpStepHandlers[g_Battle.ui_mode]();
 }
 
 /* Steps g_Battle.selection over the party members, asking Battle_GetLevelUpGain about each member's id. On
@@ -170,20 +170,20 @@ MATCH static void Battle_OpenLevelUpPanel(void) {
         height += 0x10;
     }
     UI_PanelOpenTask(1, 4);
-    g_UIPanelTasks[1].mode                 = 0;
-    g_UIPanelTasks[1].state                = 0;
-    PANEL_RESULT_HEIGHT(g_UIPanelTasks[1]) = height + 4;
+    g_UIPanelTasks[1].mode            = 0;
+    g_UIPanelTasks[1].state           = 0;
+    g_UIPanelTasks[1].v.result.height = height + 4;
     /* FAKE: retail writes the three fields above before loading the two below. */
     FAKE_BARRIER();
-    step                                   = g_Battle.ui_mode;
-    PANEL_RESULT_COLUMN(g_UIPanelTasks[1]) = g_Battle.cursor.gene.column;
-    PANEL_RESULT_LEVEL(g_UIPanelTasks[1])  = g_Battle.level;
-    g_Battle.ui_mode                       = step - 1;
+    step                              = g_Battle.ui_mode;
+    g_UIPanelTasks[1].v.result.column = g_Battle.cursor.gene.column;
+    g_UIPanelTasks[1].v.result.level  = g_Battle.level;
+    g_Battle.ui_mode                  = step - 1;
 }
 
 /* func_801EF30C */
-MATCH static void Battle_DispatchVictoryRewards(void) {
-    g_BattleVictoryRewardsStepRoutines[g_Battle.ui_mode]();
+MATCH void Battle_DispatchVictoryRewards(void) {
+    g_BattleVictoryRewardsStepHandlers[g_Battle.ui_mode]();
 }
 
 /* Ends the battle on the victory screen: applies each member's level-ups, pays out the reward zenny
@@ -222,10 +222,10 @@ MATCH static void Battle_EndVictoryScreen(void) {
     }
     if (g_Battle.outcome.drop_count != 0) {
         UI_PanelOpenTask(0x15, 4);
-        g_UIPanelTasks[21].mode                 = 1;
-        g_UIPanelTasks[21].pos.vx               = 0x14;
-        g_UIPanelTasks[21].pos.vy               = 0x46;
-        PANEL_RESULT_HEIGHT(g_UIPanelTasks[21]) = ((g_Battle.outcome.drop_count - 1) / 2) * 13 + 18;
+        g_UIPanelTasks[21].mode            = 1;
+        g_UIPanelTasks[21].pos.vx          = 0x14;
+        g_UIPanelTasks[21].pos.vy          = 0x46;
+        g_UIPanelTasks[21].v.result.height = ((g_Battle.outcome.drop_count - 1) / 2) * 13 + 18;
         if (g_Battle.outcome.drop_count >= 2) {
             for (i = 0; i < g_Battle.outcome.drop_count - 1; i++) {
                 for (j = i + 1; j < g_Battle.outcome.drop_count; j++) {

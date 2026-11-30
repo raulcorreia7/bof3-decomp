@@ -34,7 +34,7 @@ MATCH void func_800B0118(void) {
 MATCH static void Battle_RunChoicePanelMode(void) {
     ModeHandlers5 handlers;
 
-    handlers = g_BattleChoicePanelModeRoutines;
+    handlers = g_BattleChoicePanelModeHandlers;
     handlers.modes[g_UIPanelCurrent->mode]();
 }
 
@@ -42,7 +42,7 @@ MATCH static void Battle_RunChoicePanelMode(void) {
 MATCH void Battle_RunApPanelStep(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BattleApPanelStepRoutines;
+    handlers = g_BattleApPanelStepHandlers;
     handlers.steps[g_UIPanelCurrent->state]();
 }
 
@@ -200,7 +200,7 @@ MATCH static void Battle_DrawPanelFrame(s16 x, s16 y, u8 width, u8 height) {
 MATCH void Battle_RunChoiceBoxesStep(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BattleChoiceBoxesStepRoutines;
+    handlers = g_BattleChoiceBoxesStepHandlers;
     handlers.steps[g_UIPanelCurrent->state]();
 }
 
@@ -269,7 +269,7 @@ MATCH static void Battle_DrawChoiceBoxes(s16 base_x, s16 base_y) {
 MATCH void Battle_RunGeneListStep(void) {
     StepHandlers5 handlers;
 
-    handlers = g_BattleGeneListStepRoutines;
+    handlers = g_BattleGeneListStepHandlers;
     handlers.steps[g_UIPanelCurrent->state]();
 }
 
@@ -389,7 +389,7 @@ MATCH static void Battle_DrawGeneList(void) {
 MATCH void Battle_RunCommandListStep(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BattleCommandListStepRoutines;
+    handlers = g_BattleCommandListStepHandlers;
     handlers.steps[g_UIPanelCurrent->state]();
 }
 
@@ -427,7 +427,7 @@ MATCH void Battle_CommandListSlideOut(void) {
 MATCH void Battle_RunCommandGridStep(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BattleCommandGridStepRoutines;
+    handlers = g_BattleCommandGridStepHandlers;
     handlers.steps[g_UIPanelCurrent->state]();
 }
 
@@ -628,8 +628,8 @@ MATCH static void Battle_DrawSelectionFrame(s16 x, s16 y, s32 width, s16 height,
 }
 
 /* func_800B2088 */
-MATCH static void Battle_RunPanelMode(void) {
-    g_BattlePanelModeRoutines[g_UIPanelCurrent->mode]();
+MATCH void Battle_RunPanelMode(void) {
+    g_BattlePanelModeHandlers[g_UIPanelCurrent->mode]();
 }
 
 /* func_800B20CC */
@@ -643,7 +643,7 @@ MATCH void UI_CursorDrawPanel(void) {
 
 /* func_800B2104 */
 MATCH void Battle_DrawInventoryPanel(void) {
-    g_BattleInventoryPanelStepRoutines[g_UIPanelCurrent->state]();
+    g_BattleInventoryPanelStepHandlers[g_UIPanelCurrent->state]();
     Menu_DrawInventoryWindow(g_UIPanelCurrent);
 }
 
@@ -690,7 +690,7 @@ MATCH void Battle_PanelSlideOutOption(void) {
 
 /* func_800B2258 */
 MATCH void Battle_RunAbilityListPanel(void) {
-    g_BattleAbilityListPanelStepRoutines[g_UIPanelCurrent->state]();
+    g_BattleAbilityListPanelStepHandlers[g_UIPanelCurrent->state]();
     func_800B2C90(g_UIPanelCurrent);
 }
 
@@ -717,7 +717,7 @@ MATCH void Battle_AbilityListPanelSlideIn(void) {
  */
 /* func_800B232C */
 MATCH void Battle_RunEquipComparePanel(void) {
-    g_BattleEquipComparePanelStepRoutines[BATTLE_PANEL_TASK->state]();
+    g_BattleEquipComparePanelStepHandlers[BATTLE_PANEL_TASK->state]();
     /* FAKE: retail reads g_CharSlot as u8[]. */
     Battle_DrawEquipCompareWindow(((u8*)g_CharSlot)[g_PartyBattleOrder[g_UIPanelCurrent->v.selection.member]], (u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy,
                                   g_UIPanelCurrent->item_table, BATTLE_PANEL_TASK->cursor, g_UIPanelCurrent);
@@ -749,7 +749,7 @@ MATCH void Battle_EquipComparePanelSlideIn(void) {
 
 /* func_800B2478 */
 MATCH void Battle_RunEquipChoicePanel(void) {
-    g_BattleEquipChoicePanelRoutines[g_UIPanelCurrent->state]();
+    g_BattleEquipChoicePanelHandlers[g_UIPanelCurrent->state]();
     Menu_DrawEquipChoiceWindow(g_UIPanelCurrent);
 }
 
@@ -907,12 +907,12 @@ MATCH static void func_800B2C90(MenuPanelTask* task) {
     UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 153, 130, 0, (s32)g_WindowStyle);
     index     = 0;
     selection = UI_ScrollList(&task->u.battle.cursor, &scroll_y, &count, &task->u.battle.row_base);
-    types     = Party_GetAbilities((u32)PANEL_ABILITY_MEMBER(*task), (u32)PANEL_ABILITY_TYPE(*task), 1U) + (u8)selection;
+    types     = Party_GetAbilities((u32)task->v.abilities.member, (u32)task->v.abilities.ability_type, 1U) + (u8)selection;
     line_y    = task->pos.vy + (s8)scroll_y;
     if ((count + 7) != 0) {
         do {
             if (*types != 0) {
-                has_icon = (Char_CanUseAbility(task->v.items.type, D_80148656, *types) & BYTE_MASK) == 0;
+                has_icon = (Char_CanUseAbility(task->v.abilities.type, D_80148656, *types) & BYTE_MASK) == 0;
                 icon     = has_icon ? 7 : 0;
                 if (index == task->flags) {
                     icon = 2;
@@ -921,7 +921,7 @@ MATCH static void func_800B2C90(MenuPanelTask* task) {
                 ability_id   = (u8)(Char_AbilityGetElement((s32)*types));
                 ability_obj  = &g_Abilities[*types];
                 icon_x       = (s16)task->u.battle.cursor + index;
-                if ((icon_x == task->flags) || (icon_x == task->v.items.cursor)) {
+                if ((icon_x == task->flags) || (icon_x == task->v.abilities.cursor)) {
                     if (icon != 7) {
                         UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(line_y + 0x1A), UI_TEXT_DIM, ability_id & BYTE_MASK, ability_obj, ability_type & BYTE_MASK, 1);
                     }
@@ -939,16 +939,16 @@ MATCH static void func_800B2C90(MenuPanelTask* task) {
     if ((s16)task->u.addr.unk_14 != 0) {
         text_table = D_800B6ED4;
     } else {
-        text_table = D_800B6EC4[PANEL_ABILITY_TYPE(*task)];
+        text_table = D_800B6EC4[task->v.abilities.ability_type];
     }
     UI_TextDraw((s16)((u16)task->pos.vx + 0x4E - strlen(text_table) * 4), (s16)(task->pos.vy + 7), UI_TEXT_NORMAL, MENU_LABEL_LENGTH, text_table);
-    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (PANEL_ABILITY_TABS(*task) & 2) ? &s_BattleAbilityLine1FlagRun : &s_BattleAbilityLine1Run, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (PANEL_ABILITY_TABS(*task) & 1) ? &s_BattleAbilityLine2FlagRun : &s_BattleAbilityLine2Run, UI_SPRITE_ALT_PAGE);
-    flags = PANEL_ABILITY_TABS(*task);
+    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (task->v.abilities.tabs & 2) ? &s_BattleAbilityLine1FlagRun : &s_BattleAbilityLine1Run, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (task->v.abilities.tabs & 1) ? &s_BattleAbilityLine2FlagRun : &s_BattleAbilityLine2Run, UI_SPRITE_ALT_PAGE);
+    flags = task->v.abilities.tabs;
     if (!(flags & 0xF0)) {
-        PANEL_ABILITY_TABS(*task) = 0;
+        task->v.abilities.tabs = 0;
     } else {
-        PANEL_ABILITY_TABS(*task) = flags - 0x10;
+        task->v.abilities.tabs = flags - 0x10;
     }
     index = 0;
     do {
@@ -977,8 +977,8 @@ MATCH static void func_800B2C90(MenuPanelTask* task) {
         UI_SpriteDraw((s16)(task->pos.vx + 8), task->pos.vy, 0x32, UI_SPRITE_ALT_PAGE);
         UI_SpriteDraw((s16)(task->pos.vx + 144), task->pos.vy, 0x33, UI_SPRITE_ALT_PAGE);
     }
-    UI_ListDrawScrollbar(Party_GetAbilities((u32)PANEL_ABILITY_MEMBER(*task), (u32)PANEL_ABILITY_TYPE(*task), 1U), (u8)task->u.battle.cursor, (s16)(task->pos.vx + 0x90), (s16)(task->pos.vy + 0x18), 7,
-                         0xA, 0x5C);
+    UI_ListDrawScrollbar(Party_GetAbilities((u32)task->v.abilities.member, (u32)task->v.abilities.ability_type, 1U), (u8)task->u.battle.cursor, (s16)(task->pos.vx + 0x90), (s16)(task->pos.vy + 0x18),
+                         7, 0xA, 0x5C);
 }
 
 /* func_800B326C */
@@ -1125,29 +1125,29 @@ MATCH static void Menu_DrawEquipChoiceWindow(MenuPanelTask* task) {
     u8   length;
     s32  title_x;
 
-    switch (PANEL_EQUIP_SLOT(*task)) {
+    switch (task->v.equip.slot) {
         case EQUIP_SLOT_WEAPON:
         default:
-            PANEL_EQUIP_CATEGORY(*task) = ITEM_CATEGORY_WEAPON;
+            task->v.equip.category = ITEM_CATEGORY_WEAPON;
             break;
         case EQUIP_SLOT_SHIELD:
         case EQUIP_SLOT_HELMET:
         case EQUIP_SLOT_ARMOR:
-            PANEL_EQUIP_CATEGORY(*task) = ITEM_CATEGORY_ARMOR;
+            task->v.equip.category = ITEM_CATEGORY_ARMOR;
             break;
         case EQUIP_SLOT_ACCESSORY_1:
         case EQUIP_SLOT_ACCESSORY_2:
-            PANEL_EQUIP_CATEGORY(*task) = ITEM_CATEGORY_ACCESSORY;
+            task->v.equip.category = ITEM_CATEGORY_ACCESSORY;
             break;
     }
 
     i       = 0;
     choices = 0;
-    ids     = g_ItemCategoryIds[PANEL_EQUIP_CATEGORY(*task)];
-    counts  = g_ItemCategoryCounts[PANEL_EQUIP_CATEGORY(*task)];
+    ids     = g_ItemCategoryIds[task->v.equip.category];
+    counts  = g_ItemCategoryCounts[task->v.equip.category];
     for (slot = 0; slot < INV_SLOTS_PER_CATEGORY; slot++) {
-        if ((Item_PassesTest(ITEM_TEST_EQUIPPABLE, g_CharSlot[g_PartyBattleOrder[PANEL_EQUIP_MEMBER(*task)]], PANEL_EQUIP_CATEGORY(*task), *ids) & BYTE_MASK) &&
-            (PANEL_EQUIP_CATEGORY(*task) != ITEM_CATEGORY_ARMOR || PANEL_EQUIP_SLOT(*task) - EQUIP_SLOT_SHIELD == (Item_GetIcon(ITEM_CATEGORY_ARMOR, *ids) & BYTE_MASK) - ITEM_TYPE_SHIELD)) {
+        if ((Item_PassesTest(ITEM_TEST_EQUIPPABLE, g_CharSlot[g_PartyBattleOrder[task->v.equip.member]], task->v.equip.category, *ids) & BYTE_MASK) &&
+            (task->v.equip.category != ITEM_CATEGORY_ARMOR || task->v.equip.slot - EQUIP_SLOT_SHIELD == (Item_GetIcon(ITEM_CATEGORY_ARMOR, *ids) & BYTE_MASK) - ITEM_TYPE_SHIELD)) {
             choices++;
             g_MenuEquipChoiceIds[i]    = *ids;
             g_MenuEquipChoiceCounts[i] = *counts;
@@ -1160,20 +1160,20 @@ MATCH static void Menu_DrawEquipChoiceWindow(MenuPanelTask* task) {
         g_MenuEquipChoiceIds[i]    = 0;
         g_MenuEquipChoiceCounts[i] = 0;
     }
-    task->flags = g_MenuEquipChoiceIds[task->v.rows.cursor];
+    task->flags = g_MenuEquipChoiceIds[task->v.equip.cursor];
 
     UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, 153, 130, 0, CHARACTER_BLOCK->window_style);
-    first  = UI_ScrollList(&task->v.rows.first, &scroll_y, &scroll_rows, (u8*)&task->u.addr.unk_10);
+    first  = UI_ScrollList(&task->v.equip.first, &scroll_y, &scroll_rows, (u8*)&task->u.addr.unk_10);
     ids    = &g_MenuEquipChoiceIds[first];
     counts = &g_MenuEquipChoiceCounts[first];
     y      = task->pos.vy + (s8)scroll_y;
     for (i = 0; i < scroll_rows + 7; i++) {
         if (*ids != 0) {
-            if (task->v.rows.first + i == task->v.rows.cursor) {
-                UI_ListDrawItemRow(task->pos.vx + 7, (s16)(y + 26), UI_TEXT_DIM, PANEL_EQUIP_CATEGORY(*task), *ids, *counts, true);
-                UI_ListDrawItemRow(task->pos.vx + 7, (s16)(y + 24), UI_TEXT_NORMAL, PANEL_EQUIP_CATEGORY(*task), *ids, *counts, false);
+            if (task->v.equip.first + i == task->v.equip.cursor) {
+                UI_ListDrawItemRow(task->pos.vx + 7, (s16)(y + 26), UI_TEXT_DIM, task->v.equip.category, *ids, *counts, true);
+                UI_ListDrawItemRow(task->pos.vx + 7, (s16)(y + 24), UI_TEXT_NORMAL, task->v.equip.category, *ids, *counts, false);
             } else {
-                UI_ListDrawItemRow(task->pos.vx + 7, (s16)(y + 26), UI_TEXT_NORMAL, PANEL_EQUIP_CATEGORY(*task), *ids, *counts, false);
+                UI_ListDrawItemRow(task->pos.vx + 7, (s16)(y + 26), UI_TEXT_NORMAL, task->v.equip.category, *ids, *counts, false);
             }
         }
         ids++;
@@ -1183,7 +1183,7 @@ MATCH static void Menu_DrawEquipChoiceWindow(MenuPanelTask* task) {
 
     UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, 153, 20, 0, CHARACTER_BLOCK->window_style);
     UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 122, 153, 8, 0, CHARACTER_BLOCK->window_style);
-    title   = &g_MenuEquipTitles[PANEL_EQUIP_CATEGORY(*task)];
+    title   = &g_MenuEquipTitles[task->v.equip.category];
     length  = Game_ReadCommand(*title);
     title_x = length * 4 - 78;
     UI_TextDraw(task->pos.vx - title_x, task->pos.vy + 7, UI_TEXT_NORMAL, MENU_LABEL_LENGTH, *title);
@@ -1216,7 +1216,7 @@ MATCH static void Menu_DrawEquipChoiceWindow(MenuPanelTask* task) {
     UI_SpriteDraw(task->pos.vx + 8, task->pos.vy, 0x32, UI_SPRITE_ALT_PAGE);
     UI_SpriteDraw(task->pos.vx + 144, task->pos.vy, 0x33, UI_SPRITE_ALT_PAGE);
 
-    UI_ListDrawScrollbar(g_MenuEquipChoiceIds, task->v.rows.first, task->pos.vx + 144, task->pos.vy + 24, 7, INV_SLOTS_PER_CATEGORY, 92);
+    UI_ListDrawScrollbar(g_MenuEquipChoiceIds, task->v.equip.first, task->pos.vx + 144, task->pos.vy + 24, 7, INV_SLOTS_PER_CATEGORY, 92);
 }
 
 /* Sprite and palette blocks for the two panel slots. Not declared by headers;

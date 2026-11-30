@@ -22,7 +22,7 @@ segments:
     subsegments:
       - [0x31C, bin, D_800C1B1C]
       - [0x328, bin, D_800C1B28]
-      - [0x330, bin, g_BossModeRoutines]
+      - [0x330, bin, g_BossModeHandlers]
       - [0x360, bin, D_800C1B60]
       - [0x36C, bin, D_800C1B6C]
       - [0x39C, bin, D_800C1B9C]

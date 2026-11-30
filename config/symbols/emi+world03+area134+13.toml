@@ -76,4 +76,4 @@ Area_SpawnType1AtMember1 = { addr = 0x801F53EC, type = "func", source = "spawns 
 Area_SpawnType1AtMember2 = { addr = 0x801F546C, type = "func", source = "spawns actor type 1 at member 2" }
 Area_SpawnType93AtFocus = { addr = 0x801F560C, type = "func", source = "spawns actor type 0x93" }
 Area_SpawnType99AtFocus = { addr = 0x801F5698, type = "func", source = "spawns actor type 0x99" }
-g_AreaModeRoutines = { addr = 0x801F5744, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }
+g_AreaModeHandlers = { addr = 0x801F5744, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }

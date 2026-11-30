@@ -10,7 +10,7 @@ static void Boss_EndBattle(void);
 
 /* func_800C1804 */
 MATCH static void Boss_RunMode(void) {
-    SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BossModeHandlers, 1, g_Self);
 }
 
 MATCH static void func_800C1848(void) {
@@ -27,7 +27,7 @@ MATCH static void func_800C1848(void) {
 
 /* func_800C18B4 */
 MATCH static void Boss_RunStep(void) {
-    SYS_DISPATCH_TASK(g_BossStepRoutines, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BossStepHandlers, 2, g_Self);
 }
 
 MATCH static void func_800C18F8(void) {
@@ -36,7 +36,7 @@ MATCH static void func_800C18F8(void) {
 
 MATCH void func_800C193C(void) {
     if (Script_AnimStepLoop() != 0) {
-        SELF(Actor)->unk_03 = 1;
+        SELF(Actor)->work[0] = 1;
     }
 }
 
@@ -52,7 +52,7 @@ MATCH static void func_800C1978(s32 mode) {
     SELF(Actor)->gravity  = 0;
     SELF(Actor)->active_flags |= 0x88;
     func_800C1C08(LOHU(SELF(Actor)->gravity));
-    SELF(Actor)->unk_03 = 2;
+    SELF(Actor)->work[0] = 2;
 }
 
 MATCH static void func_800C1A24(void) {
@@ -60,7 +60,7 @@ MATCH static void func_800C1A24(void) {
     func_800C1CD8((u16)SELF(Actor)->gravity);
     SELF(Actor)->gravity += 2;
     if (SELF(Actor)->gravity == 0x56) {
-        SELF(Actor)->unk_03 = 3;
+        SELF(Actor)->work[0] = 3;
     }
 }
 
@@ -74,12 +74,12 @@ MATCH static void func_800C1A90(void) {
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
     ACTOR_SET_MODE(3);
     SELF(Actor)->header.step = 0;
-    SELF(Actor)->unk_03      = 0;
+    SELF(Actor)->work[0]     = 0;
 }
 
 /* func_800C1B18 */
 MATCH static void Boss_EnemyScriptMode(s32 mode) {
-    g_BossEnemyScriptModeRoutines[(u8)mode]();
+    g_BossEnemyScriptModeHandlers[(u8)mode]();
 }
 
 /* func_800C1B50 */

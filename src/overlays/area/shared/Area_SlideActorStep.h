@@ -9,5 +9,5 @@
         work->unk_0A -= 1;                                                   \
         g_GameState->u.field.unk_122 -= 2;                                   \
     } else {                                                                 \
-        work->unk_04 = 0;                                                    \
+        work->work[1] = 0;                                                   \
     }

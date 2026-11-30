@@ -13,6 +13,6 @@ s32 func_8019651C(u8* color_data, s32 palette_base, s32 palette_count, s32 palet
 void func_80196718(void* target);
 
 /* D_801F37F8 */
-extern u8 g_AreaActorStepRoutines[];
+extern u8 g_AreaActorStepHandlers[];
 
 #endif

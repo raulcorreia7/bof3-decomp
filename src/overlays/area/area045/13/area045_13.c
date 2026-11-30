@@ -99,7 +99,7 @@ MATCH void Fishing_ShowLocation(void) {
 /* Area_StepByCellCode */
 /* func_801F2EEC */
 MATCH void Area_StepByCellCode(void) {
-    AREA_STEP_BY_CELL_CODE(g_AreaCellCodeStepRoutines);
+    AREA_STEP_BY_CELL_CODE(g_AreaCellCodeStepHandlers);
 }
 
 #include "overlays/area/shared/func_801F3060.h"
@@ -139,7 +139,7 @@ MATCH void func_801F34C8(void) {
 #include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
 
 MATCH void func_801F368C(void) {
-    SYS_DISPATCH_BYTE(D_801F5364, SELF(Actor)->unk_03);
+    SYS_DISPATCH_BYTE(D_801F5364, SELF(Actor)->work[0]);
 }
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"

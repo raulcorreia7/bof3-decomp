@@ -44,7 +44,7 @@ MATCH void Actor_Fly(void) {
 
 /* func_801F4500 */
 MATCH void Area_RunMode2(void) {
-    SYS_DISPATCH_BYTE(g_AreaMode2Routines, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaMode2Handlers, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F4544(void) {

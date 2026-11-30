@@ -5,7 +5,7 @@ static u8 Battle_CalcEscapeChance(s32 diff);
 
 /* func_8009B274 */
 MATCH void Battle_RunEscapeCommand(void) {
-    g_BattleEscapeCommandStepRoutines[g_Battle.ui_step]();
+    g_BattleEscapeCommandStepHandlers[g_Battle.ui_step]();
 }
 
 /* Non-volatile alias for the battler count at 0x801462F0, read as the player

@@ -7,7 +7,7 @@ static void Battle_StartFormRestore(void);
 
 /* func_801E7818 */
 MATCH void Battle_UpdateFormChange(void) {
-    BattleFormChangeStepRoutines table = g_BattleFormChangeStepRoutines;
+    BattleFormChangeStepHandlers table = g_BattleFormChangeStepHandlers;
 
     table.modes[SELF(PartyMember)->header.mode]();
 }
@@ -118,8 +118,8 @@ MATCH void Battle_RebuildFormBattler(void) {
                 g_Battle.living_party_count++;
             }
         }
-        g_UIPanelTasks[1].v.work[2] = g_Battle.party_count;
-        g_UIPanelTasks[1].pos.vx    = s_BattleBattlerStepIds[g_Battle.party_count + 0x2B];
+        g_UIPanelTasks[1].v.gauge.slot = g_Battle.party_count;
+        g_UIPanelTasks[1].pos.vx       = s_BattleBattlerStepIds[g_Battle.party_count + 0x2B];
         for (i = 1; i < g_Battle.party_count; i++) {
             g_BattleEffects[(u8)Battle_AllocEffect(0, 0x11)].target.party = &g_Game.members[i];
         }

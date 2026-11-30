@@ -1,28 +1,28 @@
 /* scena19: one source file; the bytes show no boundary inside this image. */
 #include "scena19_00.h"
 
-MATCH void func_801F6C0C(void) {
+MATCH static void func_801F6C0C(void) {
     /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
     u32 index;
 
     SYS_DISPATCH_INDEX(D_801F6DD0, index);
 }
 
-MATCH void func_801F6C40(void) {
+MATCH static void func_801F6C40(void) {
     D_80146872 = 1;
 }
 
 /* func_801F6C54 */
-MATCH void Scene_ModeEnterArea(void) {
+MATCH static void Scene_ModeEnterArea(void) {
     D_80146872 = 2;
 }
 
 /* func_801F6C68 */
-MATCH void Scene_ModeRun(void) {
+MATCH static void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
-MATCH void func_801F6CA4(void) {
+MATCH static void func_801F6CA4(void) {
     SpawnedActor* slot;
     s32           index;
 
@@ -39,21 +39,21 @@ MATCH void func_801F6CA4(void) {
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
 /* func_801F6D50 */
-MATCH void Scene_ModeIdle_801F6D50(void) {
+MATCH static void Scene_ModeIdle_801F6D50(void) {
 }
 
 /* func_801F6D58 */
-MATCH s32 Scene_Scenario19TestArriveTrigger(void) {
+MATCH static s32 Scene_Scenario19TestArriveTrigger(void) {
     return 0;
 }
 
 /* func_801F6D60 */
-MATCH s32 Scene_Scenario19TestStepTrigger(void) {
+MATCH static s32 Scene_Scenario19TestStepTrigger(void) {
     return 0;
 }
 
 #include "overlays/scenario/shared/Scene_SetPartyRyuYoungTeepoRei.h"
 
 /* func_801F6DB4 */
-MATCH void Scene_ModeIdle_801F6DB4(void) {
+MATCH static void Scene_ModeIdle_801F6DB4(void) {
 }

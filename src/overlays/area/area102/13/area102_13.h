@@ -8,7 +8,7 @@
 #include "sys/scratchpad.h"
 
 /* D_801F3930 */
-extern u8 g_AreaStepRoutines[];
+extern u8 g_AreaStepHandlers[];
 extern u8 D_801F3944[];
 extern u8 D_801F3948[];
 /* The countdowns the cell byte pair selects. */

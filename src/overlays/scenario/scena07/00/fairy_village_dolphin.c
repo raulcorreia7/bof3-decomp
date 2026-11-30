@@ -3,7 +3,7 @@
 #include "area/map.h"
 
 /* func_801FB6DC */
-MATCH void Scene_FairyVillageDolphinRun(void) {
+MATCH static void Scene_FairyVillageDolphinRun(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_ScriptVars[0] == 3) {

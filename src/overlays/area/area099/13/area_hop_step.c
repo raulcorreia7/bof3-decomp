@@ -33,7 +33,7 @@ MATCH void Area_HopStep(void) {
     }
     task = g_Self;
     if (task->unk_0A == 0) {
-        task->unk_04 = 0;
+        task->work[1] = 0;
     } else {
         g_Game.current->u.field.unk_122 -= 2;
     }

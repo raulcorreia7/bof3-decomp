@@ -5,7 +5,14 @@
 
 #include "shared/etc.h"
 
-MATCH void func_801F771C(void) {
+static void Scene_EndingDrawTopBar(void);
+static void func_801F88CC(s32 semi, s32 color);
+static bool Scene_UpdateEndingRoll(void);
+static void func_801F8B10(s32 scale, s32 shade);
+static void func_801F8FAC(s32 x, s32 y, s32 color, u8 semi_trans);
+static void Scene_RunSaveMenu(void);
+
+MATCH static void func_801F771C(void) {
     /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
     u32 index;
 
@@ -13,7 +20,7 @@ MATCH void func_801F771C(void) {
 }
 
 /* func_801F7750 */
-MATCH void Scene_EnterSaveArea(void) {
+MATCH static void Scene_EnterSaveArea(void) {
     GFX_PaletteReset();
     g_GfxPalettePending = 1;
     g_AreaDrawFlags     = AREA_DRAW_ALL_FLAGS;
@@ -22,7 +29,7 @@ MATCH void Scene_EnterSaveArea(void) {
     D_80146872           = 1;
 }
 
-MATCH void func_801F77B4(void) {
+MATCH static void func_801F77B4(void) {
     RECT rect;
 
     if (g_GameAreaId == AREA_ID_END_GAME_SAVE) {
@@ -44,20 +51,20 @@ MATCH void func_801F77B4(void) {
     g_ScenarioState.unk_03  = 1;
 }
 
-MATCH void func_801F789C(void) {
+MATCH static void func_801F789C(void) {
     SYS_DISPATCH_BYTE(D_801F9748, D_80146873);
 }
 
 /* func_801F78D8 */
-MATCH void Scene_ModeIdle_801F78D8(void) {
+MATCH static void Scene_ModeIdle_801F78D8(void) {
 }
 
-MATCH void func_801F78E0(void) {
+MATCH static void func_801F78E0(void) {
     SYS_DISPATCH_BYTE(D_801F9758, (s8)g_ScenarioState.state_04);
     Scene_EndingDrawTopBar();
 }
 
-MATCH void func_801F7924(void) {
+MATCH static void func_801F7924(void) {
     s8* step;
 
     if (g_SysThreads[2].state == 0) {
@@ -73,7 +80,7 @@ MATCH void func_801F7924(void) {
     }
 }
 
-MATCH void func_801F79AC(void) {
+MATCH static void func_801F79AC(void) {
     if ((g_SysThreads[2].state == 0) && (EMI_IsReady() != 0)) {
         g_ScenarioState.step = 0x5A;
         g_ScenarioState.state_04 += 1;
@@ -81,7 +88,7 @@ MATCH void func_801F79AC(void) {
     func_801F88CC(0, 0x80);
 }
 
-MATCH void func_801F7A08(void) {
+MATCH static void func_801F7A08(void) {
     u8* timer;
 
     timer = &g_ScenarioState.step;
@@ -113,7 +120,7 @@ MATCH void func_801F7A84(void) {
     func_801F88CC(0, 0x80);
 }
 
-MATCH void func_801F7B20(void) {
+MATCH static void func_801F7B20(void) {
     u8* timer;
 
     timer = &g_ScenarioState.step;
@@ -124,7 +131,7 @@ MATCH void func_801F7B20(void) {
     }
 }
 
-MATCH void func_801F7B88(void) {
+MATCH static void func_801F7B88(void) {
     s8* step;
 
     if (!g_AreaCameraMoving) {
@@ -134,7 +141,7 @@ MATCH void func_801F7B88(void) {
     }
 }
 
-MATCH void func_801F7BC0(void) {
+MATCH static void func_801F7BC0(void) {
     s8* step;
 
     g_AreaCameraAngle.vx -= 5;
@@ -146,7 +153,7 @@ MATCH void func_801F7BC0(void) {
     }
 }
 
-MATCH void func_801F7C14(void) {
+MATCH static void func_801F7C14(void) {
     s8* step;
 
     if (g_AreaCameraMoving == 0 && g_ScriptVars[3] == 0x14) {
@@ -157,7 +164,7 @@ MATCH void func_801F7C14(void) {
     }
 }
 
-MATCH void func_801F7C6C(void) {
+MATCH static void func_801F7C6C(void) {
     s8* step;
 
     if (g_AreaCameraMoving == 0) {
@@ -171,7 +178,7 @@ MATCH void func_801F7C6C(void) {
 }
 
 /* The script counter is read and written through one materialized address (a0), so the increment store lands in the jump's delay slot; a direct g_ScenarioState.state_04 += 1 reloads the address per access. */
-MATCH void func_801F7D08(void) {
+MATCH static void func_801F7D08(void) {
     s32 height;
     s8* step;
 
@@ -191,7 +198,7 @@ MATCH void func_801F7D08(void) {
     }
 }
 
-MATCH void func_801F7DF4(void) {
+MATCH static void func_801F7DF4(void) {
     s8* state;
 
     if (g_AreaCameraMoving == 0) {
@@ -207,7 +214,7 @@ MATCH void func_801F7DF4(void) {
     }
 }
 
-MATCH void func_801F7E9C(void) {
+MATCH static void func_801F7E9C(void) {
     s8* step;
 
     if (g_AreaCameraMoving == 0) {
@@ -222,7 +229,7 @@ MATCH void func_801F7E9C(void) {
     }
 }
 
-MATCH void func_801F7F04(void) {
+MATCH static void func_801F7F04(void) {
     s8* step;
 
     if (g_ScriptVars[3] == 0x64) {
@@ -232,7 +239,7 @@ MATCH void func_801F7F04(void) {
     }
 }
 
-MATCH void func_801F7F3C(void) {
+MATCH static void func_801F7F3C(void) {
     s32 height;
 
     height             = g_AreaCameraHeight + 0x10;
@@ -244,7 +251,7 @@ MATCH void func_801F7F3C(void) {
     g_AreaCameraRefreshCount = 2;
 }
 
-MATCH void func_801F7F94(void) {
+MATCH static void func_801F7F94(void) {
     u8* timer;
     u8  count;
 
@@ -257,7 +264,7 @@ MATCH void func_801F7F94(void) {
     }
 }
 
-MATCH void func_801F7FF0(void) {
+MATCH static void func_801F7FF0(void) {
     u8* bgm;
     s8* stage;
     u32 row;
@@ -275,13 +282,13 @@ MATCH void func_801F7FF0(void) {
     }
 }
 
-MATCH void func_801F8088(void) {
+MATCH static void func_801F8088(void) {
     SYS_DISPATCH_BYTE(D_801F9798, (s8)g_ScenarioState.state_04);
     Scene_EndingDrawTopBar();
 }
 
 /* func_801F80CC */
-MATCH void Scene_StartEndingXA(void) {
+MATCH static void Scene_StartEndingXA(void) {
     s8* step;
 
     SND_XAStartStream(8, 1);
@@ -292,7 +299,7 @@ MATCH void Scene_StartEndingXA(void) {
 }
 
 /* func_801F8110 */
-MATCH void Scene_WaitEndingXA(void) {
+MATCH static void Scene_WaitEndingXA(void) {
     u8  ready;
     s8* step;
 
@@ -305,7 +312,7 @@ MATCH void Scene_WaitEndingXA(void) {
 }
 
 /* func_801F8170 */
-MATCH void Scene_EndingRollRun(void) {
+MATCH static void Scene_EndingRollRun(void) {
     s8* stage;
 
     if (g_SysThreads[2].state == 0) {
@@ -318,11 +325,11 @@ MATCH void Scene_EndingRollRun(void) {
 }
 
 /* func_801F81BC */
-MATCH void Scene_ModeRun(void) {
+MATCH static void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
-MATCH void func_801F81F8(void) {
+MATCH static void func_801F81F8(void) {
     /* FAKE: the two words size the frame like retail. */
     s32 unused[2];
     s8* step;
@@ -338,7 +345,7 @@ MATCH void func_801F81F8(void) {
     *step += 1;
 }
 
-MATCH void func_801F8274(void) {
+MATCH static void func_801F8274(void) {
     if (g_SysThreads[2].state == 0) {
         g_ScenarioState.step = 0;
         g_ScenarioState.state_04 += 1;
@@ -346,7 +353,7 @@ MATCH void func_801F8274(void) {
     func_801F8B10(0, 0xFF);
 }
 
-MATCH void func_801F82C0(void) {
+MATCH static void func_801F82C0(void) {
     u8* timer;
     u8  value;
 
@@ -362,7 +369,7 @@ MATCH void func_801F82C0(void) {
     }
 }
 
-MATCH void func_801F833C(void) {
+MATCH static void func_801F833C(void) {
     u8* timer;
 
     timer = &g_ScenarioState.step;
@@ -375,7 +382,7 @@ MATCH void func_801F833C(void) {
     func_801F8B10(0x1F4, 0xFF);
 }
 
-MATCH void func_801F83A8(void) {
+MATCH static void func_801F83A8(void) {
     u8* timer;
     u8  count;
 
@@ -388,7 +395,7 @@ MATCH void func_801F83A8(void) {
     func_801F8B10(0x1F4, 0xFF);
 }
 
-MATCH void func_801F8404(void) {
+MATCH static void func_801F8404(void) {
     u8* timer;
     u8  value;
 
@@ -404,7 +411,7 @@ MATCH void func_801F8404(void) {
     }
 }
 
-MATCH void func_801F8480(void) {
+MATCH static void func_801F8480(void) {
     u8* timer;
     u32 value;
 
@@ -420,7 +427,7 @@ MATCH void func_801F8480(void) {
     }
 }
 
-MATCH void func_801F84F4(void) {
+MATCH static void func_801F84F4(void) {
     u8* timer;
     u8  value;
 
@@ -440,7 +447,7 @@ MATCH void func_801F84F4(void) {
     func_801F8B10(0x4B0, 0x80);
 }
 
-MATCH void func_801F8594(void) {
+MATCH static void func_801F8594(void) {
     u8* timer;
     u8* count;
 
@@ -464,7 +471,7 @@ MATCH void func_801F8594(void) {
     func_801F8FAC(0xE0, 0xBE, 0x80, 1);
 }
 
-MATCH void func_801F8664(void) {
+MATCH static void func_801F8664(void) {
     s8* state;
 
     if ((g_PadStates[0].pressed & PADRdown) || D_801F9DD8 != 0) {
@@ -477,7 +484,7 @@ MATCH void func_801F8664(void) {
     func_801F8FAC(0xE0, 0xBE, 0x80, 1);
 }
 
-MATCH void func_801F8710(void) {
+MATCH static void func_801F8710(void) {
     s8* state;
     u8* bgm;
 
@@ -496,7 +503,7 @@ MATCH void func_801F8710(void) {
 }
 
 /* func_801F87D0 */
-MATCH void Scene_EndingStartFrontend(void) {
+MATCH static void Scene_EndingStartFrontend(void) {
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
         if (g_ScenarioState.step == 0) {
             g_ScenarioState.state_04 += 1;
@@ -508,7 +515,7 @@ MATCH void Scene_EndingStartFrontend(void) {
 }
 
 /* func_801F8844 */
-MATCH void Scene_EndingOpenSaveMenu(void) {
+MATCH static void Scene_EndingOpenSaveMenu(void) {
     D_80146873               = 0;
     g_ScenarioState.state_04 = 0;
     SYS_ThreadReplace(Scene_RunSaveMenu);
@@ -516,17 +523,17 @@ MATCH void Scene_EndingOpenSaveMenu(void) {
 
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
-MATCH s32 func_801F88BC(void) {
+MATCH static s32 func_801F88BC(void) {
     return 0;
 }
 
 /* func_801F88C4 */
-MATCH s32 Scene_Scenario17TestArriveTrigger(void) {
+MATCH static s32 Scene_Scenario17TestArriveTrigger(void) {
     return 0;
 }
 
 /* func_801F88CC */
-MATCH void func_801F88CC(s32 semi, s32 color) {
+MATCH static void func_801F88CC(s32 semi, s32 color) {
     SPRT* sprite;
     TILE* tile;
     s32   tpage;
@@ -569,7 +576,7 @@ MATCH void func_801F88CC(s32 semi, s32 color) {
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(SPRT));
 }
 
-MATCH void func_801F8B10(s32 scale, s32 shade) {
+MATCH static void func_801F8B10(s32 scale, s32 shade) {
     SVECTOR  rot;
     SVECTOR  axis;
     MATRIX   mtx;
@@ -633,7 +640,7 @@ MATCH void func_801F8B10(s32 scale, s32 shade) {
 }
 
 /* func_801F8EF0 */
-MATCH void Scene_EndingDrawTopBar(void) {
+MATCH static void Scene_EndingDrawTopBar(void) {
     TILE* prim;
     s16   width;
     s16   height;
@@ -655,7 +662,7 @@ MATCH void Scene_EndingDrawTopBar(void) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }
 
-MATCH void func_801F8FAC(s32 x, s32 y, s32 color, u8 semi_trans) {
+MATCH static void func_801F8FAC(s32 x, s32 y, s32 color, u8 semi_trans) {
     s32   tpage;
     SPRT* sprite;
 
@@ -675,7 +682,7 @@ MATCH void func_801F8FAC(s32 x, s32 y, s32 color, u8 semi_trans) {
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(SPRT));
 }
 
-MATCH void func_801F90BC(s16 x, s16 y, u8 clut, u8 uv) {
+MATCH static void func_801F90BC(s16 x, s16 y, u8 clut, u8 uv) {
     SPRT_16* prim;
 
     prim = GFX_CURSOR(SPRT_16);
@@ -687,7 +694,7 @@ MATCH void func_801F90BC(s16 x, s16 y, u8 clut, u8 uv) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT_16));
 }
 
-MATCH void func_801F9160(s16 x, s16 y) {
+MATCH static void func_801F9160(s16 x, s16 y) {
     SPRT* prim;
 
     prim = GFX_CURSOR(SPRT);
@@ -701,7 +708,7 @@ MATCH void func_801F9160(s16 x, s16 y) {
 }
 
 /* func_801F91F0 */
-MATCH void Scene_DrawEndingRollLine(s16 x, s16 y, u8* text) {
+MATCH static void Scene_DrawEndingRollLine(s16 x, s16 y, u8* text) {
     u8  color;
     u8  glyph;
     s32 tpage;
@@ -748,7 +755,7 @@ MATCH void Scene_DrawEndingRollLine(s16 x, s16 y, u8* text) {
 }
 
 /* func_801F938C */
-MATCH bool Scene_UpdateEndingRoll(void) {
+MATCH static bool Scene_UpdateEndingRoll(void) {
     s32 i;
     u8* text;
 
@@ -770,7 +777,7 @@ MATCH bool Scene_UpdateEndingRoll(void) {
 }
 
 /* func_801F9490 */
-MATCH void Scene_RunSaveMenu(void) {
+MATCH static void Scene_RunSaveMenu(void) {
     g_GameEntrySubstate = 0;
     SYS_ClearCurrentThread();
     UI_PanelResetTasks();
@@ -781,7 +788,7 @@ MATCH void Scene_RunSaveMenu(void) {
 }
 
 /* func_801F9504 */
-MATCH void Scene_EnterSaveMenu(void) {
+MATCH static void Scene_EnterSaveMenu(void) {
     s32  i;
     u16* substate;
 
@@ -818,13 +825,13 @@ MATCH void Scene_EnterSaveMenu(void) {
 }
 
 /* func_801F9654 */
-MATCH void Scene_UpdateSaveMenu(void) {
+MATCH static void Scene_UpdateSaveMenu(void) {
     UI_PanelUpdateTasks();
     Shop_DispatchStep();
 }
 
 /* func_801F967C */
-MATCH void Scene_ExitToTitle(void) {
+MATCH static void Scene_ExitToTitle(void) {
     g_ScriptVars[0] = 0;
     g_ScriptVars[1] = 0;
     g_ScriptVars[2] = 0;
@@ -834,12 +841,12 @@ MATCH void Scene_ExitToTitle(void) {
 }
 
 /* func_801F96CC */
-MATCH s32 Scene_Scenario17TestStepTrigger(void) {
+MATCH static s32 Scene_Scenario17TestStepTrigger(void) {
     return 0;
 }
 
 #include "overlays/scenario/shared/Scene_SetPartyRyuYoungTeepoRei.h"
 
 /* func_801F9720 */
-MATCH void Scene_ModeIdle_801F9720(void) {
+MATCH static void Scene_ModeIdle_801F9720(void) {
 }

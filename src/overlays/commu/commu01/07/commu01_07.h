@@ -78,13 +78,13 @@ extern u16            g_FairyRoomMessages[];
 /* D_801D4BB8 */
 extern u16            g_FairyListMessages[10];
 /* D_801D4BCC */
-extern Callback       g_Commu01StepRoutines[COMMU01_STEP_COUNT];
+extern Callback       g_Commu01StepHandlers[COMMU01_STEP_COUNT];
 /* D_801D4BD8 */
-extern Callback       g_Commu01Step2StepRoutines[COMMU01_STEP2_COUNT];
+extern Callback       g_Commu01Step2StepHandlers[COMMU01_STEP2_COUNT];
 /* D_801D4BE4 */
-extern Callback       g_Commu01MoveStepRoutines[];
+extern Callback       g_Commu01MoveStepHandlers[];
 /* D_801D4BEC */
-extern Callback       g_Commu01Step2Sub1StepRoutines[COMMU01_STEP2_SUB1_COUNT];
+extern Callback       g_Commu01Step2Sub1StepHandlers[COMMU01_STEP2_SUB1_COUNT];
 /* D_801D4C04 */
 extern u8             g_FairyListOptionTypes[12];
 /* D_801D4C10 */

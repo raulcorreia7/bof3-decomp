@@ -7,7 +7,7 @@
 #include "overlays/area/worlds/world02.h"
 
 /* D_801F58DC */
-extern u8          g_AreaModeRoutines[];
+extern u8          g_AreaModeHandlers[];
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
 extern WorldMapKey D_801F5900[7];
 extern u8          D_801F591C[];
@@ -15,9 +15,9 @@ extern u8          D_801F591D[];
 extern Callback    D_801F61A0[];
 extern Callback    D_801F61B4[];
 /* D_801F61BC */
-extern Callback    g_AreaStepRoutines[];
+extern Callback    g_AreaStepHandlers[];
 /* D_801F61CC */
-extern Callback    g_AreaSubStepRoutines[];
+extern Callback    g_AreaSubStepHandlers[];
 extern u8          D_801F61DC[];
 #define AREA_HUD_SPRITE_CELLS D_801F61DC
 extern Callback D_801F624C[];
@@ -26,7 +26,7 @@ extern Callback D_801F624C[];
 /* The script id and tile-mode byte tables indexed by twice the spawn row. */
 /* D_801F6268 */
 /* D_801F6270 */
-extern Callback g_AreaDispatchModeRoutines[];
+extern Callback g_AreaDispatchModeHandlers[];
 
 /* func_801F402C */
 void Area_RunStep(void);

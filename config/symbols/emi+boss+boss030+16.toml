@@ -17,7 +17,7 @@ Boss_ChooseBattleEnding = { addr = 0x800C1A1C, type = "func", source = "Chooses 
 Boss_EndBattle = { addr = 0x800C1A84, type = "func", source = "Ends the boss battle of boss030 (g_BattleEndHook): runs func_800AC934 for battle slots 0, 1 and 2." }
 g_BossEnemyScript = { addr = 0x800C1AB4, source = "enemy script passed to Boss_StartEnemyScript" }
 g_BossEnemyActions = { addr = 0x800C1ACC, source = "enemy actions passed to Boss_StartEnemyScript" }
-g_BossModeRoutines = { addr = 0x800C1ADC, source = "table of Boss_RunMode" }
-g_BossEnemyScriptModeRoutines = { addr = 0x800C1B0C, source = "table of Boss_EnemyScriptMode" }
+g_BossModeHandlers = { addr = 0x800C1ADC, source = "table of Boss_RunMode" }
+g_BossEnemyScriptModeHandlers = { addr = 0x800C1B0C, source = "table of Boss_EnemyScriptMode" }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory.", alias = true }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory.", alias = true }

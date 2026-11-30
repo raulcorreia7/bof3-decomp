@@ -6,12 +6,12 @@
 
 /* func_801DE188 */
 MATCH void Menu_RunPartySwap(void) {
-    SYS_DISPATCH_BYTE(g_PartySwapStepRoutines, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE(g_PartySwapStepHandlers, g_MenuStep.sub_step);
 }
 
 /* func_801DE1C4 */
 MATCH void Menu_RunPartySwapOpen(void) {
-    SYS_DISPATCH_BYTE(g_PartySwapOpenStepRoutines, g_MenuStep.state);
+    SYS_DISPATCH_BYTE(g_PartySwapOpenStepHandlers, g_MenuStep.state);
 }
 
 /* func_801DE200 */
@@ -249,7 +249,7 @@ MATCH void Menu_PickPartyMember(void) {
 
 /* func_801DE850 */
 MATCH void Menu_RunPartySwapReplace(void) {
-    SYS_DISPATCH_BYTE(g_PartySwapReplaceStepRoutines, g_MenuStep.state);
+    SYS_DISPATCH_BYTE(g_PartySwapReplaceStepHandlers, g_MenuStep.state);
 }
 
 /* func_801DE88C */
@@ -314,8 +314,8 @@ MATCH void Menu_PartySwapReplaceChoose(void) {
                 if (g_SaveData.return_point.pending != 0) {
                     ACTOR_SET_MODE(0);
                     SELF(Actor)->header.step = 0;
-                    SELF(Actor)->unk_03      = 0;
-                    SELF(Actor)->unk_04      = 0;
+                    SELF(Actor)->work[0]     = 0;
+                    SELF(Actor)->work[1]     = 0;
                 }
                 row += BATTLE_PARTY_STRIDE;
                 i++;
@@ -340,8 +340,8 @@ MATCH void Menu_PartySwapReplaceChoose(void) {
         Script_Select(SELF(Actor)->direction);
         ACTOR_SET_MODE(0);
         SELF(Actor)->header.step = 0;
-        SELF(Actor)->unk_03      = 0;
-        SELF(Actor)->unk_04      = 0;
+        SELF(Actor)->work[0]     = 0;
+        SELF(Actor)->work[1]     = 0;
     }
     if (g_GameAreaId == AREA_ID_BOAT_AFTER_BLACK_SHIP) {
         i = 0;

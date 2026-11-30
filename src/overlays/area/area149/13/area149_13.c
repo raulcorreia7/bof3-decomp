@@ -4,7 +4,7 @@
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C04 */
 MATCH s32 Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F2C48(void) {
@@ -68,7 +68,7 @@ MATCH void Area_DrawScreenTint(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2EFC */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
 }
 
 MATCH void func_801F2F40(void) {
@@ -76,7 +76,7 @@ MATCH void func_801F2F40(void) {
         g_PartyActors[0].unk_78 = 1;
         g_ScriptVars[0]         = 10;
         SND_SEPlay(1);
-        SELF(Actor)->unk_04++;
+        SELF(Actor)->work[1]++;
     }
     func_801F3140(-4);
     g_ScriptState->cursor -= 2;
@@ -86,7 +86,7 @@ MATCH void func_801F2FC4(void) {
     if (g_AreaCameraOffsetZ < 0x680) {
         *g_ScriptVars = 0xF;
         SND_SEPlay(0U);
-        SELF(Actor)->unk_04 += 1;
+        SELF(Actor)->work[1] += 1;
     }
     if (g_PartyActors[0].pos.x.fixed < (g_AreaScrollTargetX + TO_COORD(2))) {
         g_PartyActors[0].unk_78 = 3;
@@ -99,7 +99,7 @@ MATCH void func_801F3068(void) {
     if (g_AreaCameraOffsetZ == 0) {
         *g_ScriptVars = 0x14;
         SND_SEPlay(1);
-        SELF(Actor)->unk_04++;
+        SELF(Actor)->work[1]++;
     }
     if (g_PartyActors[0].pos.x.fixed < g_AreaScrollTargetX + TO_COORD(2)) {
         g_PartyActors[0].unk_78 = 3;

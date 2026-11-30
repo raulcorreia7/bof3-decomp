@@ -9,7 +9,7 @@ static void Boss_EndBattle(void);
 
 /* func_800C1820 */
 MATCH static void Boss_RunMode(void) {
-    SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BossModeHandlers, 1, g_Self);
 }
 
 /* func_800C1864 */
@@ -19,7 +19,7 @@ MATCH static void Boss_InitEnemyScript(void) {
 
 /* func_800C18BC */
 MATCH static void Boss_EnemyScriptMode(s32 mode) {
-    g_BossEnemyScriptModeRoutines[(u8)mode]();
+    g_BossEnemyScriptModeHandlers[(u8)mode]();
 }
 
 /* func_800C18F4 */
@@ -37,7 +37,7 @@ MATCH static void Boss_DoNothing_800C1904(void) {
 
 /* func_800C190C */
 MATCH static void Boss_RunModeEnemy2(void) {
-    SYS_DISPATCH_TASK(g_BossModeEnemy2Routines, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BossModeEnemy2Handlers, 1, g_Self);
 }
 
 MATCH void func_800C1950(void) {
@@ -52,7 +52,7 @@ MATCH void func_800C1950(void) {
 
 /* func_800C19B4 */
 MATCH static void Boss_EnemyScriptModeEnemy2(s32 mode) {
-    g_BossEnemyScriptEnemy2ModeRoutines[(u8)mode]();
+    g_BossEnemyScriptEnemy2ModeHandlers[(u8)mode]();
 }
 
 /* func_800C19EC */

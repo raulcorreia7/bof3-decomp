@@ -16,9 +16,9 @@ Boss_EndBattle = { addr = 0x800C1AA0, type = "func", source = "Ends the boss bat
 Effect_StartPlaying = { addr = 0x800C1D7C, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in the boss051 battle." }
 g_BossEnemyScript = { addr = 0x800C1DB0, source = "boss051 enemy script data" }
 g_BossEnemyActions = { addr = 0x800C1DBC, source = "boss051 enemy action table" }
-g_BossModeRoutines = { addr = 0x800C1DC4, source = "table of Boss_RunMode" }
-g_BossStepRoutines = { addr = 0x800C1DF4, source = "table of Boss_RunStep" }
-g_BossEnemyScriptModeRoutines = { addr = 0x800C1DFC, source = "table of Boss_EnemyScriptMode" }
+g_BossModeHandlers = { addr = 0x800C1DC4, source = "table of Boss_RunMode" }
+g_BossStepHandlers = { addr = 0x800C1DF4, source = "table of Boss_RunStep" }
+g_BossEnemyScriptModeHandlers = { addr = 0x800C1DFC, source = "table of Boss_EnemyScriptMode" }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory.", alias = true }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory.", alias = true }
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }

@@ -232,7 +232,7 @@ ASSERT_OFFSET(BattleEffect, depth, 0x32);
 ASSERT_OFFSET(BattleEffect, unk_58, 0x58);
 ASSERT_SIZE(BattleEffect, 0x78);
 
-/* The effect_type of a magic effect (slot mode 1): the index into g_BattleMagicEffectStepRoutines of the routine that runs it. */
+/* The effect_type of a magic effect (slot mode 1): the index into g_BattleMagicEffectStepHandlers of the routine that runs it. */
 typedef enum BMagicEffectType {
     BMAGIC_EFFECT_SUPER_COMBO        = 1,
     BMAGIC_EFFECT_NOTING             = 3,
@@ -936,7 +936,7 @@ ASSERT_OFFSET(BattleOutcome, reward_exp, 0x08);
 ASSERT_OFFSET(BattleOutcome, drops, 0x10);
 ASSERT_SIZE(BattleOutcome, BATTLE_OUTCOME_SIZE);
 
-/* The battle modes, the rows of g_BattleModeRoutines: set-up and entrance once, then rounds of commands, turn order, actions and round end, then the result. */
+/* The battle modes, the rows of g_BattleModeHandlers: set-up and entrance once, then rounds of commands, turn order, actions and round end, then the result. */
 typedef enum BattleMode {
     BATTLE_MODE_ENTRANCE   = 0,
     BATTLE_MODE_COMMANDS   = 1,
@@ -946,7 +946,7 @@ typedef enum BattleMode {
     BATTLE_MODE_RESULT     = 5,
 } BattleMode;
 
-/* The battle's phase tuple at 0x801462E0: the mode selects the g_BattleModeRoutines handler, the step runs inside it and
+/* The battle's phase tuple at 0x801462E0: the mode selects the g_BattleModeHandlers handler, the step runs inside it and
  * the sub-step inside the step. BattleSetEnding writes the three bytes together; the intro and panel code reset
  * step and sub-step together and advance the mode through one base. */
 typedef struct BattlePhase {

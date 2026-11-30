@@ -3,7 +3,7 @@
 #include "area/map.h"
 
 /* func_801F8B84 */
-MATCH void Scene_ParchPart1Run(void) {
+MATCH static void Scene_ParchPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
@@ -225,5 +225,5 @@ MATCH void Scene_ParchPart1Run(void) {
 }
 
 /* func_801F917C */
-MATCH void Scene_ModeIdle_801F917C(void) {
+MATCH static void Scene_ModeIdle_801F917C(void) {
 }

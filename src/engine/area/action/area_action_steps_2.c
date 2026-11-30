@@ -10,7 +10,7 @@ MATCH void AreaAction_FindSmall(void) {
         TEXT_Format(&g_TextVariables[0], D_80195F0C, 2);
         UI_MessageRequest(MSG_SYSTEM_FOUND_ZENNY);
         g_SysThreads[0].tail.game_entry.request = ui_mode;
-        SELF(Actor)->unk_04                     = 4;
+        SELF(Actor)->work[1]                    = 4;
     }
 }
 
@@ -20,7 +20,7 @@ MATCH void AreaAction_FindLarge(void) {
         TEXT_Format(&g_TextVariables[0], D_80195F0C, 5);
         UI_MessageRequest(MSG_SYSTEM_FOUND_ZENNY);
         g_SysThreads[0].tail.game_entry.request = GAME_REQUEST_MESSAGE;
-        SELF(Actor)->unk_04                     = 4;
+        SELF(Actor)->work[1]                    = 4;
     }
 }
 
@@ -39,8 +39,8 @@ MATCH void AreaAction_End(void) {
     area = GAME_WORK_AREA_PTR;
     area->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     g_GameFlags &= ~GAME_FLAG_SCRIPT_ACTIVE;
-    area         = SELF(Actor);
-    area->unk_04 = 0;
+    area          = SELF(Actor);
+    area->work[1] = 0;
 }
 
 /* func_801AD2CC */
@@ -54,7 +54,7 @@ MATCH void AreaAction_WaitMessage(void) {
         }
         g_CurrentActor->interaction_flags = (g_CurrentActor->interaction_flags & ~ACTOR_INTERACTION_PENDING);
         g_GameFlags &= ~GAME_FLAG_SCRIPT_ACTIVE;
-        SELF(Actor)->unk_04 = 0;
+        SELF(Actor)->work[1] = 0;
     }
 }
 
@@ -63,7 +63,7 @@ MATCH void AreaAction_RunReact(void) {
     Actor*   work        = SELF(Actor);
     Callback handlers[2] = {AreaAction_React, AreaAction_End};
 
-    handlers[work->unk_04]();
+    handlers[work->work[1]]();
 }
 
 /* func_801AD3B4 */
@@ -76,7 +76,7 @@ MATCH void AreaAction_React(void) {
     }
     Actor_SpawnSceneActor(choice >= 7 ? 2 : 3);
     g_GameFlags |= GAME_FLAG_SCRIPT_ACTIVE;
-    SELF(Actor)->unk_04 = 1;
+    SELF(Actor)->work[1] = 1;
 }
 
 /* func_801AD44C */
@@ -94,5 +94,5 @@ MATCH void AreaAction_RunAltSteps(void) {
 
     work  = SELF(Actor);
     table = g_AreaActionAltStepHandlers;
-    table.steps[work->unk_04]();
+    table.steps[work->work[1]]();
 }

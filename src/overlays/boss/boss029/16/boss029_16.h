@@ -10,8 +10,8 @@ extern u8       g_BossEnemyScript[];
 /* D_800C19B4 */
 extern u16      g_BossEnemyActions[];
 /* D_800C19BC */
-extern Callback g_BossModeRoutines[];
+extern Callback g_BossModeHandlers[];
 /* D_800C19EC */
-extern Callback g_BossEnemyScriptModeRoutines[];
+extern Callback g_BossEnemyScriptModeHandlers[];
 
 #endif

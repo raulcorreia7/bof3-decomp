@@ -6,4 +6,4 @@ void Menu_ResetPanels(void);
 void Menu_RunBateStep2(void);
 void Menu_RunBateStep3(void);
 
-Callback g_MenuBateStepRoutines[MENU_BATE_STEP_COUNT] = {Menu_BateStep0, Menu_ResetPanels, Menu_RunBateStep2, Menu_RunBateStep3};
+Callback g_MenuBateStepHandlers[MENU_BATE_STEP_COUNT] = {Menu_BateStep0, Menu_ResetPanels, Menu_RunBateStep2, Menu_RunBateStep3};

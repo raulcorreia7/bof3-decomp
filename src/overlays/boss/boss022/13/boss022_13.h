@@ -10,11 +10,11 @@
 extern u8       D_800C1B18[];
 extern u16      D_800C1B24[];
 /* D_800C1B2C */
-extern Callback g_BossModeRoutines[];
+extern Callback g_BossModeHandlers[];
 /* D_800C1B5C */
-extern Callback g_BossStepRoutines[];
+extern Callback g_BossStepHandlers[];
 /* FAKE: g_Game.battle_order as a global of its own; the stores match only through a separate symbol. */
 extern u8       g_BattlePartyOrder;
-extern Callback g_BossEnemyScriptModeRoutines[];
+extern Callback g_BossEnemyScriptModeHandlers[];
 
 #endif

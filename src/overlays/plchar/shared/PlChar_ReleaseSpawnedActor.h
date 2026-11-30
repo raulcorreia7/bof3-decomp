@@ -2,7 +2,7 @@
 MATCH static void PlChar_ReleaseSpawnedActor(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Script_Request(SELF(Actor)->direction);
-        SELF(Actor)->unk_03 = FACING_UP_RIGHT;
+        SELF(Actor)->work[0] = FACING_UP_RIGHT;
         return;
     }
     if (SELF(Actor)->unk_0A != 0) {

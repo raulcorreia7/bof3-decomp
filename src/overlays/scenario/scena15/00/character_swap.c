@@ -3,7 +3,7 @@
 
 /* Step script: the cutscene that swaps the party's loaded character, then the area changes that follow it. */
 /* func_801FB788 */
-MATCH void Scene_CharacterSwapRun(void) {
+MATCH static void Scene_CharacterSwapRun(void) {
     SpawnedActor* actor;
     s32           slot;
 
@@ -232,7 +232,7 @@ MATCH void Scene_CharacterSwapRun(void) {
     }
 }
 
-MATCH void func_801FC100(void) {
+MATCH static void func_801FC100(void) {
     u8 i;
 
     for (i = 0; i < 3; i++) {

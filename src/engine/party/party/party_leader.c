@@ -29,7 +29,7 @@ MATCH void func_801B016C(void) {
     work->gravity = 0;
     work2->unk_0A = 0;
 
-    SELF(Actor)->unk_06       = 0;
+    SELF(Actor)->work[3]      = 0;
     SELF(Actor)->option_flags = 0;
     SELF(Actor)->param.unk_0B = 0;
 
@@ -159,22 +159,22 @@ MATCH void func_801B0568(void) {
             SELF(Actor)->param.unk_0B = 0;
             if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
                 if (g_Game.walk_flags & (AREA_WALK_TRANSITION | 0x2000)) {
-                    tmp5         = SELF(Actor);
-                    tmp1         = tmp5->timer;
-                    tmp2         = tmp5->pos.x.fixed + (tmp5->vel.x * tmp1);
-                    tmp10        = tmp5->pos.y.fixed + (tmp5->vel.y * tmp1);
-                    tmp5->unk_06 = (tmp5->unk_06 - 1);
-                    if ((SELF(Actor)->unk_06 == 0) || (Area_CellGetCode((tmp2 >> 0x10), (tmp10 >> 0x10)) & BYTE_MASK)) {
+                    tmp5          = SELF(Actor);
+                    tmp1          = tmp5->timer;
+                    tmp2          = tmp5->pos.x.fixed + (tmp5->vel.x * tmp1);
+                    tmp10         = tmp5->pos.y.fixed + (tmp5->vel.y * tmp1);
+                    tmp5->work[3] = (tmp5->work[3] - 1);
+                    if ((SELF(Actor)->work[3] == 0) || (Area_CellGetCode((tmp2 >> 0x10), (tmp10 >> 0x10)) & BYTE_MASK)) {
                         g_EncounterSteps = 0;
                         g_AreaWalkFlags &= ~(AREA_WALK_TRANSITION | 0x2000);
                         Area_EncounterRollThreshold(0U);
                     }
                 } else if (Area_EncounterCanStart() & BYTE_MASK) {
                     func_801B6418();
-                    g_GameEntryPosX     = TO_COORD(25);
-                    g_GameEntryPosY     = TO_COORD(25);
-                    g_GameEntryFacing   = 4;
-                    SELF(Actor)->unk_06 = 4U;
+                    g_GameEntryPosX      = TO_COORD(25);
+                    g_GameEntryPosY      = TO_COORD(25);
+                    g_GameEntryFacing    = 4;
+                    SELF(Actor)->work[3] = 4U;
                     g_Game.walk_flags |= AREA_WALK_TRANSITION;
                 }
             }
@@ -206,9 +206,9 @@ MATCH void func_801B0568(void) {
             tmp7                     = SELF(Actor);
             tmp2                     = tmp7->direction;
             if ((tmp2 == FACING_UP) || (tmp2 == FACING_LEFT)) {
-                tmp7->unk_03 = PARTY_LADDER_TRANSIT_UP;
+                tmp7->work[0] = PARTY_LADDER_TRANSIT_UP;
             } else {
-                tmp7->unk_03 = PARTY_LADDER_TRANSIT_DOWN;
+                tmp7->work[0] = PARTY_LADDER_TRANSIT_DOWN;
             }
             g_Game.current->u.field.mode.value                = 3;
             g_Game.current->status.field.flags.unsigned_value = (g_Game.current->status.field.flags.unsigned_value | 0x2);
