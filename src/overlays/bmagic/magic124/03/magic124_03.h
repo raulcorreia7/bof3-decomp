@@ -7,7 +7,9 @@
 
 /* D_801EEC04 */
 extern StepHandlers4 g_BMagicThundrBreathStepHandlers;
-extern Callback      D_801F08F4[];
+/* g_BMagicThundrBreathThunderSparkStepHandlers */
+/* D_801F08F4 */
+extern Callback      g_BMagicThundrBreathThunderSparkStepHandlers[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect  D_801F0900[];
 #define BMAGIC_EFFECT_SLOTS D_801F0900

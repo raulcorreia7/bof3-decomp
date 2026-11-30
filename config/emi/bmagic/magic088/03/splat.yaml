@@ -8,7 +8,7 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x20, c, magic088_03]
+      - [0x20, c, molasses]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code
@@ -18,7 +18,7 @@ segments:
     subsegments:
       - [0x13E0, bin, g_BMagicMolassesDrawWaveStepHandlers]
       - [0x1428, bin, g_BMagicEffectModeHandlers]
-      - [0x1430, bin, D_801F0030]
+      - [0x1430, bin, g_BMagicMolassesFanStepHandlers]
       - [0x143C, bin, D_801F003C]
-      - [0x145C, bin, D_801F005C]
+      - [0x145C, bin, g_BMagicMolassesWaveStepHandlers]
   - [0x146C]

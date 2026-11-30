@@ -23,6 +23,7 @@ BMagic_ChargeEnd = { addr = 0x801EF150, type = "func", source = "Restores the pa
 Effect_StartPlaying = { addr = 0x801EF1CC, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic015 (Flying Kick, Charge)." }
 Effect_PlayOnce = { addr = 0x801EF200, type = "func", source = "Plays the effect the target selector chose, raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic015 (Flying Kick, Charge)." }
 BMagic_RestTaskB = { addr = 0x801EF248, type = "func", source = "same body as emi/bmagic/magic117/00@0x801EF000 BMagic_RestTaskB" }
+BMagic_ChargeCopyBattler = { addr = 0x801EF2B4, type = "func", source = "Copies the effect battler's facing, position, palette and sprite flags into the actor in magic015 (Charge)." }
 BMagic_ChargeEnd_801EF594 = { addr = 0x801EF594, type = "func", source = "same body as emi/bmagic/magic015/00@0x801EF150 BMagic_ChargeEnd" }
 Effect_StartPlaying_801EF610 = { addr = 0x801EF610, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic015 (Flying Kick, Charge)." }
 BMagic_FlyingKickUpdate = { addr = 0x801EF644, type = "func", source = "Runs the task mode of Flying Kick, the callback of g_BattleSelections row 55." }
@@ -45,7 +46,14 @@ BMagic_ChargeTrailWaitAnim = { addr = 0x801F014C, type = "func", source = "Waits
 BMagic_ChargeTrailApproach = { addr = 0x801F0194, type = "func", source = "Closes on the target and, in range, turns back toward the battler." }
 BMagic_ChargeTrailReturn = { addr = 0x801F0248, type = "func", source = "Arcs back toward the battler for a fixed time." }
 Effect_TickDownAndClear = { addr = 0x801F0300, type = "func", source = "Lowers the active battler's ticker (byte 0x0B) and clears the effect in magic015 (Flying Kick, Charge)." }
+BMagic_ChargeImageUpdate = { addr = 0x801F0334, type = "func", source = "Runs the image's step handler from a seven-handler table, adds the grid actor and its shadow in magic015 (Charge)." }
+BMagic_ChargeImageStart = { addr = 0x801F045C, type = "func", source = "After its delay copies the battler's palette, sets the tint, speeds and scale and advances in magic015 (Charge)." }
+BMagic_ChargeImageRise = { addr = 0x801F0570, type = "func", source = "Moves the image toward the active actor while the counter counts down in magic015 (Charge)." }
+BMagic_ChargeImageStrike = { addr = 0x801F0654, type = "func", source = "At count 4 stretches the image and darkens its tint by the image number in magic015 (Charge)." }
+BMagic_ChargeImageFall = { addr = 0x801F0770, type = "func", source = "Moves the image along the active actor's range while the counter counts up in magic015 (Charge)." }
+BMagic_ChargeImageRejoin = { addr = 0x801F0864, type = "func", source = "Fades the tint, steps the script and moves back to the active actor's z, then ends or advances in magic015 (Charge)." }
 BMagic_FlyingKickImageRejoin_801F0A94 = { addr = 0x801F0A94, type = "func", source = "same body as emi/bmagic/magic015/00@0x801F1088 BMagic_FlyingKickImageRejoin" }
+BMagic_ChargeImageFade = { addr = 0x801F0B8C, type = "func", source = "Ramps the tint and ends the effect in magic015 (Charge)." }
 BMagic_FlyingKickImageUpdate = { addr = 0x801F0C30, type = "func", source = "Runs the kicker image's step, adds it to the grid and draws its shadow." }
 BMagic_FlyingKickImageStart = { addr = 0x801F0D48, type = "func", source = "Starts the jump." }
 BMagic_FlyingKickImageRise = { addr = 0x801F0DB4, type = "func", source = "Rises toward the target for a fixed time." }

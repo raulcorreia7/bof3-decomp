@@ -40,7 +40,8 @@ MATCH static void BMagic_MyollnirStart(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-MATCH void func_801EEE70(void) {
+/* func_801EEE70 */
+MATCH void BMagic_MyollnirFadeOut(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b--;
@@ -174,7 +175,8 @@ MATCH static void BMagic_MyollnirOrbStart(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH static void func_801EF654(void) {
+/* func_801EF654 */
+MATCH static void BMagic_MyollnirOrbWait(void) {
     BattleEffectTimerStep();
 }
 

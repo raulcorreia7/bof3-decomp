@@ -188,7 +188,8 @@ MATCH static void BMagic_NueStompChildLand(void) {
     }
 }
 
-MATCH static void func_801EF5CC(void) {
+/* func_801EF5CC */
+MATCH static void BMagic_NueStompChildDim(void) {
     PartyMember* work;
     PartyMember* source;
     s8           count;
@@ -212,7 +213,8 @@ MATCH static void func_801EF5CC(void) {
 static void func_801F014C();
 static void BMagic_NueStompJumpChildDrawShadow(void);
 
-MATCH static void func_801EF688(void) {
+/* func_801EF688 */
+MATCH static void BMagic_NueStompChildFade(void) {
     EFFECT_RAMP_TINT_AND_END();
 }
 
@@ -380,7 +382,8 @@ MATCH static void BMagic_NueStompJumpChildReturn(void) {
 
 #include "overlays/bmagic/shared/Effect_PrimeTintOnScriptReady.h"
 
-MATCH static void func_801EFFCC(void) {
+/* func_801EFFCC */
+MATCH static void BMagic_NueStompJumpChildDim(void) {
     PartyMember* work;
     PartyMember* source;
     s8           count;
@@ -404,7 +407,8 @@ MATCH static void func_801EFFCC(void) {
     }
 }
 
-MATCH static void func_801F00A8(void) {
+/* func_801F00A8 */
+MATCH static void BMagic_NueStompJumpChildFade(void) {
     EFFECT_RAMP_TINT_AND_END();
 }
 

@@ -2,7 +2,8 @@
 
 #ifdef NON_MATCHING
 /* Draws the targeted enemy's resistance bar: one 12x12 textured segment per element. */
-NON_MATCHING void func_801EFCE8(s32 x, s32 y) {
+/* func_801EFCE8 */
+NON_MATCHING void BMagic_IdentifyDrawResistances(s32 x, s32 y) {
     POLY_FT4* prim;
     u16*      uv_left;
     u16*      uv_right;
@@ -62,5 +63,5 @@ NON_MATCHING void func_801EFCE8(s32 x, s32 y) {
     }
 }
 #else
-INCLUDE_ASM(func_801EFCE8);
+INCLUDE_ASM(BMagic_IdentifyDrawResistances);
 #endif

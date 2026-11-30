@@ -17,9 +17,11 @@ extern u8 D_801F0B7C[];
 extern u8 D_801F0B88[];
 extern u8 D_801F0B8C[];
 
-extern Callback D_801F0BBC[];
+/* D_801F0BBC */
+extern Callback g_BMagicIdentifyDimStepHandlers[];
 
-extern Callback D_801F0BCC[];
+/* D_801F0BCC */
+extern Callback g_BMagicIdentifySquareStepHandlers[];
 
 /* Advance the effect mode when the effect battler's parameter is `param_value`. */
 #define MAGIC060_ADVANCE_AT_EFFECT_PARAM(param_value) \

@@ -3,7 +3,8 @@
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-MATCH static void func_801EEC70(void) {
+/* func_801EEC70 */
+MATCH static void BMagic_DreamBreathStart(void) {
     PartyMember* work;
     u32          slot;
     u8           i;
@@ -37,10 +38,11 @@ MATCH static void func_801EEC70(void) {
 
 static void BMagic_DreamBreathMotePushMatrix(void);
 static void BMagic_DreamBreathMoteDraw(void);
-static void func_801EF6A0(void);
+static void BMagic_DreamBreathTargetMeanZ(void);
 
-MATCH static void func_801EEEB4(void) {
-    SYS_DISPATCH_BYTE(D_801EF81C, SELF(PartyMember)->header.step);
+/* func_801EEEB4 */
+MATCH static void BMagic_DreamBreathMoteRun(void) {
+    SYS_DISPATCH_BYTE(g_BMagicDreamBreathMoteStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         BMagic_DreamBreathMotePushMatrix();
         BMagic_DreamBreathMoteDraw();
@@ -56,7 +58,7 @@ MATCH s32 func_801EEF3C(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) == 0) {
-        func_801EF6A0();
+        BMagic_DreamBreathTargetMeanZ();
         SELF(PartyMember)->work[0] = 0x10000;
         SELF(PartyMember)->work[1] = 0;
         Effect_RotatePosition(SELF(PartyMember));
@@ -165,7 +167,8 @@ MATCH static void BMagic_DreamBreathMotePushMatrix(void) {
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 
-MATCH static void func_801EF6A0(void) {
+/* func_801EF6A0 */
+MATCH static void BMagic_DreamBreathTargetMeanZ(void) {
     u8   i;
     s32* sum;
     s32* enemy_sum;

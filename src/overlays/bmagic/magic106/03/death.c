@@ -17,7 +17,7 @@ MATCH static void BMagic_DeathTask(void) {
             swap                  = FIELD(PartyMember*, D_801EFA14, (u8)count << 5);
             g_BMagicOrbit         = D_801EF9F8 + ((u8)count << 5);
             g_BattleEffectBattler = swap;
-            func_801EEEE0();
+            BMagic_DeathRunMode();
             g_BattleEffectBattler = saved;
         }
         count += 1;
@@ -61,14 +61,16 @@ MATCH static void BMagic_DeathStart(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-MATCH static void func_801EEEE0(void) {
+/* func_801EEEE0 */
+MATCH static void BMagic_DeathRunMode(void) {
     BMagicOrbit* work;
 
     work = g_BMagicOrbit;
     D_801EF9C0[work->header.mode]();
 }
 
-MATCH static void func_801EEF24(void) {
+/* func_801EEF24 */
+MATCH static void BMagic_DeathRunStep(void) {
     SYS_DISPATCH_BYTE(D_801EF9C4, g_BMagicOrbit->header.step);
     if (g_BMagicOrbit->header.flags != 0 && g_BMagicOrbit->header.step != 0) {
         Effect_SetOrbitModelMatrix();

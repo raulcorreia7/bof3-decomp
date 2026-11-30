@@ -6,9 +6,13 @@
 #include "overlays/bmagic/bmagic.h"
 #include "battle/bmagic.h"
 
-extern Callback     D_801EF9B8[];
-extern Callback     D_801EF9C0[];
-extern Callback     D_801EF9C4[];
+/* D_801EF9B8 */
+extern Callback     g_BMagicNotingTargetStepHandlers[];
+/* D_801EF9C0 */
+extern Callback     g_BMagicNotingQuadModeHandlers[];
+/* g_BMagicNotingQuadStepHandlers */
+/* D_801EF9C4 */
+extern Callback     g_BMagicNotingQuadStepHandlers[];
 extern Vec3S32      D_801EF9D0[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect D_801EF9F4[];

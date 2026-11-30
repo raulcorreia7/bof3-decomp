@@ -3,7 +3,8 @@
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-MATCH static void func_801EEC70(void) {
+/* func_801EEC70 */
+MATCH static void BMagic_NotingStart(void) {
     u8           i;
     u8           slot;
     PartyMember* work;
@@ -42,14 +43,16 @@ MATCH static void func_801EEC70(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EEE70(void) {
-    SYS_DISPATCH_BYTE(D_801EF418, SELF(PartyMember)->header.step);
+/* func_801EEE70 */
+MATCH void BMagic_NotingQuadRun(void) {
+    SYS_DISPATCH_BYTE(g_BMagicNotingQuadStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_DrawTexturedQuad();
     }
 }
 
-MATCH static void func_801EEEE8(void) {
+/* func_801EEEE8 */
+MATCH static void BMagic_NotingQuadPlace(void) {
     PartyMember* actor;
     PartyMember* member;
     u8           count;

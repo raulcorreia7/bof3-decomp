@@ -16,7 +16,8 @@ MATCH void BMagic_BonebreakTask(void) {
     BMAGIC_RUN_EFFECT_SLOTS(D_801EFE14, BMagic_DispatchEffectModeAt1);
 }
 
-MATCH static void func_801EED30(void) {
+/* func_801EED30 */
+MATCH static void BMagic_BonebreakStart(void) {
     BattleEffect* slot;
     PartyMember*  work;
     u32           index;
@@ -62,7 +63,8 @@ MATCH static void func_801EED30(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH static void func_801EF020(void) {
+/* func_801EF020 */
+MATCH static void BMagic_BonebreakRunStep(void) {
     StepHandlers6 handlers;
 
     handlers = D_801EEC10;
@@ -74,7 +76,8 @@ MATCH static void func_801EF020(void) {
 
 #include "overlays/bmagic/shared/Effect_SetDuration.h"
 
-MATCH static void func_801EF104(void) {
+/* func_801EF104 */
+MATCH static void BMagic_BonebreakSpawn(void) {
     PartyMember* work;
     u32          slot;
     u8           i;
@@ -99,14 +102,16 @@ MATCH static void func_801EF104(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH static void func_801EF208(void) {
+/* func_801EF208 */
+MATCH static void BMagic_BonebreakWaitScript(void) {
     if (Script_AnimStepOnce() != 0u) {
         Battle_MarkDamaged(g_Battle.target_selector);
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }
 }
 
-MATCH static void func_801EF260(void) {
+/* func_801EF260 */
+MATCH static void BMagic_BonebreakFade(void) {
     if ((u8)SELF(PartyMember)->arg.count < 0xCU) {
         Effect_DrawScreenFade();
         SELF(PartyMember)->arg.count += 4;
@@ -115,7 +120,8 @@ MATCH static void func_801EF260(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF2CC(void) {
+/* func_801EF2CC */
+MATCH void BMagic_BonebreakWaitTick(void) {
     if (SELF(PartyMember)->param.tick == 0) {
         g_BattleEffectBattler->param.tick -= 1;
         SELF(PartyMember)->header.step += 1;
@@ -177,7 +183,8 @@ MATCH static void BMagic_BonebreakMoteLaunch(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpByTwoAndStep.h"
 
-MATCH static void func_801EF7A0(void) {
+/* func_801EF7A0 */
+MATCH static void BMagic_BonebreakEffectEnd(void) {
     PartyMember* work;
 
     work        = SELF(PartyMember);

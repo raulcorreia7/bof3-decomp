@@ -19,8 +19,21 @@ BMagic_DispatchEffectMode = { addr = 0x801EF278, type = "func", source = "Runs t
 BMagic_BarrierDiscRun = { addr = 0x801EF2BC, type = "func", source = "dispatches the steps then draws with BMagic_BarrierDiscDraw" }
 BMagic_BarrierDiscGrow = { addr = 0x801EF334, type = "func", source = "Barrier effect routine: disc grow. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_BarrierDiscWait = { addr = 0x801EF3A0, type = "func", source = "Barrier effect routine: disc wait. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_BarrierDiscEnd = { addr = 0x801EF3E0, type = "func", source = "Counts down, then clears the effect in magic086 (Barrier)." }
 BMagic_BarrierDiscDraw = { addr = 0x801EF424, type = "func", source = "Barrier effect routine: disc draw. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_BarrierRingRun = { addr = 0x801EF70C, type = "func", source = "Runs the ring's step handler and draws the ring if the effect is alive in magic086 (Barrier)." }
 Effect_CountUpAndStep = { addr = 0x801EF784, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 16 in magic086 (Barrier)." }
+BMagic_BarrierRingGrow = { addr = 0x801EF7D4, type = "func", source = "Counts up; at 24 sets the effect battler's ticker to 1 and advances in magic086 (Barrier)." }
+BMagic_BarrierRingHold = { addr = 0x801EF850, type = "func", source = "Holds the ring until the step timer ends in magic086 (Barrier)." }
 Effect_CountDownTickerAndStep = { addr = 0x801EF8A0, type = "func", source = "Counts the effect ticker (byte 0x0B) down and advances header.step (byte 0x02) at zero in magic086 (Barrier)." }
+BMagic_BarrierRingShrink = { addr = 0x801EF8EC, type = "func", source = "Counts down; at 16 sets the effect battler's ticker to 2 and advances in magic086 (Barrier)." }
+BMagic_BarrierRingEnd = { addr = 0x801EF974, type = "func", source = "Counts down; at zero sets the effect battler's ticker to 0xFF and clears the effect in magic086 (Barrier)." }
+BMagic_BarrierRingDraw = { addr = 0x801EF9E0, type = "func", source = "Draws a ring of 64 semi-transparent Gouraud quads between the radii in scratch words 0 and 1 in magic086 (Barrier)." }
+BMagic_BarrierSparkRun = { addr = 0x801F0038, type = "func", source = "Runs the spark's step handler and draws it in magic086 (Barrier)." }
 Effect_NextStepOnLastTick = { addr = 0x801F00C0, type = "func", source = "Advances header.step (byte 0x02) when the active battler's ticker (byte 0x0B) is 1 in magic086 (Barrier)." }
+BMagic_BarrierSparkWait = { addr = 0x801F0100, type = "func", source = "Counts down; at zero sets the fall speed and advances in magic086 (Barrier)." }
+BMagic_BarrierSparkFall = { addr = 0x801F0154, type = "func", source = "Moves the spark along z by its speed, clears the effect when it has gone far enough in magic086 (Barrier)." }
+BMagic_BarrierSparkDraw = { addr = 0x801F01A8, type = "func", source = "Draws the spark as one additive Gouraud line in magic086 (Barrier)." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0354, source = "Handlers of magic086 (Barrier), run by header.mode (byte 0x01)." }
+g_BMagicBarrierDiscStepHandlers = { addr = 0x801F0360, source = "Handlers that BMagic_BarrierDiscRun runs by the step byte (header.step) in magic086." }
+g_BMagicBarrierRingStepHandlers = { addr = 0x801F036C, source = "Handlers that BMagic_BarrierRingRun runs by the step byte (header.step) in magic086." }

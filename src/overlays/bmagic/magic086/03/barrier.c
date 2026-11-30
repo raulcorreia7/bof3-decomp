@@ -86,12 +86,12 @@ MATCH static void BMagic_BarrierFade(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 static void BMagic_BarrierDiscDraw(void);
-static void func_801EF9E0(void);
-static void func_801F01A8(void);
+static void BMagic_BarrierRingDraw(void);
+static void BMagic_BarrierSparkDraw(void);
 
 /* func_801EF2BC */
 MATCH static void BMagic_BarrierDiscRun(void) {
-    SYS_DISPATCH_BYTE(D_801F0360, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicBarrierDiscStepHandlers, SELF(PartyMember)->header.step);
     BMAGIC_DRAW_IF_ALIVE(BMagic_BarrierDiscDraw);
 }
 
@@ -116,7 +116,8 @@ MATCH static void BMagic_BarrierDiscWait(void) {
     }
 }
 
-MATCH static void func_801EF3E0(void) {
+/* func_801EF3E0 */
+MATCH static void BMagic_BarrierDiscEnd(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count - 1;
@@ -160,14 +161,16 @@ MATCH static void BMagic_BarrierDiscDraw(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-MATCH static void func_801EF70C(void) {
-    SYS_DISPATCH_BYTE(D_801F036C, SELF(PartyMember)->header.step);
-    BMAGIC_DRAW_IF_ALIVE(func_801EF9E0);
+/* func_801EF70C */
+MATCH static void BMagic_BarrierRingRun(void) {
+    SYS_DISPATCH_BYTE(g_BMagicBarrierRingStepHandlers, SELF(PartyMember)->header.step);
+    BMAGIC_DRAW_IF_ALIVE(BMagic_BarrierRingDraw);
 }
 
 #include "overlays/bmagic/shared/Effect_CountUpAndStep.h"
 
-MATCH static void func_801EF7D4(void) {
+/* func_801EF7D4 */
+MATCH static void BMagic_BarrierRingGrow(void) {
     u8 count;
 
     SELF(PartyMember)->timer += 1;
@@ -179,7 +182,8 @@ MATCH static void func_801EF7D4(void) {
     }
 }
 
-MATCH static void func_801EF850(void) {
+/* func_801EF850 */
+MATCH static void BMagic_BarrierRingHold(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(timer, 1, 22);
@@ -187,7 +191,8 @@ MATCH static void func_801EF850(void) {
 
 #include "overlays/bmagic/shared/Effect_CountDownTickerAndStep.h"
 
-MATCH static void func_801EF8EC(void) {
+/* func_801EF8EC */
+MATCH static void BMagic_BarrierRingShrink(void) {
     SELF(PartyMember)->arg.count -= 1;
     SELF(PartyMember)->timer -= 1;
     if (SELF(PartyMember)->arg.count == 0x10) {
@@ -196,7 +201,8 @@ MATCH static void func_801EF8EC(void) {
     }
 }
 
-MATCH static void func_801EF974(void) {
+/* func_801EF974 */
+MATCH static void BMagic_BarrierRingEnd(void) {
     u8 count;
     u8 timer_next;
 
@@ -213,7 +219,8 @@ MATCH static void func_801EF974(void) {
 }
 
 /* Draws a ring of 64 semi-transparent Gouraud quads between the radii in scratch words 0 and 1. */
-MATCH static void func_801EF9E0(void) {
+/* func_801EF9E0 */
+MATCH static void BMagic_BarrierRingDraw(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;
@@ -288,13 +295,15 @@ MATCH static void func_801EF9E0(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-MATCH static void func_801F0038(void) {
-    BMAGIC_DISPATCH_AND_DRAW(D_801F0384, func_801F01A8);
+/* func_801F0038 */
+MATCH static void BMagic_BarrierSparkRun(void) {
+    BMAGIC_DISPATCH_AND_DRAW(D_801F0384, BMagic_BarrierSparkDraw);
 }
 
 #include "overlays/bmagic/shared/Effect_NextStepOnLastTick.h"
 
-MATCH static void func_801F0100(void) {
+/* func_801F0100 */
+MATCH static void BMagic_BarrierSparkWait(void) {
     u8 count;
 
     count                        = SELF(PartyMember)->arg.count - 1;
@@ -306,7 +315,8 @@ MATCH static void func_801F0100(void) {
     }
 }
 
-MATCH static void func_801F0154(void) {
+/* func_801F0154 */
+MATCH static void BMagic_BarrierSparkFall(void) {
     s32 dz;
 
     dz                                  = SELF(PartyMember)->work[2] + SELF(PartyMember)->work[5];
@@ -317,7 +327,8 @@ MATCH static void func_801F0154(void) {
     }
 }
 
-MATCH static void func_801F01A8(void) {
+/* func_801F01A8 */
+MATCH static void BMagic_BarrierSparkDraw(void) {
     LINE_G3* prim;
     s32      tpage;
     long     depth;

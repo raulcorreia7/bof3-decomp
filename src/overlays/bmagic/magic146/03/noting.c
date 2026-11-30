@@ -1,7 +1,8 @@
 /* magic146: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic146_03.h"
 
-MATCH static void func_801EEC10(void) {
+/* func_801EEC10 */
+MATCH static void BMagic_NotingRun(void) {
     StepHandlers3 handlers = D_801EEC04;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
@@ -9,10 +10,11 @@ MATCH static void func_801EEC10(void) {
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 
-    BMAGIC_RUN_EFFECT_SLOTS(D_801EF9F4, func_801EF2FC);
+    BMAGIC_RUN_EFFECT_SLOTS(D_801EF9F4, BMagic_NotingQuadRun);
 }
 
-MATCH static void func_801EED18(void) {
+/* func_801EED18 */
+MATCH static void BMagic_NotingStart(void) {
     PartyMember* owner;
     u16*         dest;
     u16*         src;
@@ -70,11 +72,13 @@ MATCH static void func_801EED18(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH static void func_801EF090(void) {
-    SYS_DISPATCH_TASK(D_801EF9B8, 2, g_Self);
+/* func_801EF090 */
+MATCH static void BMagic_NotingTargetRun(void) {
+    SYS_DISPATCH_TASK(g_BMagicNotingTargetStepHandlers, 2, g_Self);
 }
 
-MATCH static void func_801EF0D4(void) {
+/* func_801EF0D4 */
+MATCH static void BMagic_NotingTargetStart(void) {
     PartyMember* battler;
     PartyMember* task;
     PartyMember* owner;
@@ -110,18 +114,21 @@ MATCH static void func_801EF0D4(void) {
 
 #include "overlays/bmagic/shared/Effect_EndOnZeroTick.h"
 
-MATCH static void func_801EF2FC(void) {
-    SYS_DISPATCH_TASK(D_801EF9C0, 1, g_Self);
+/* func_801EF2FC */
+MATCH static void BMagic_NotingQuadRun(void) {
+    SYS_DISPATCH_TASK(g_BMagicNotingQuadModeHandlers, 1, g_Self);
 }
 
-MATCH static void func_801EF340(void) {
-    SYS_DISPATCH_BYTE(D_801EF9C4, SELF(PartyMember)->header.step);
+/* func_801EF340 */
+MATCH static void BMagic_NotingQuadDraw(void) {
+    SYS_DISPATCH_BYTE(g_BMagicNotingQuadStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_DrawTexturedQuad();
     }
 }
 
-MATCH static void func_801EF3B8(void) {
+/* func_801EF3B8 */
+MATCH static void BMagic_NotingQuadPlace(void) {
     PartyMember* battler;
     PartyMember* member;
 
@@ -145,7 +152,8 @@ MATCH static void func_801EF3B8(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpTimersByTwoNextStep.h"
 
-MATCH static void func_801EF58C(void) {
+/* func_801EF58C */
+MATCH static void BMagic_NotingQuadEnd(void) {
     PartyMember* work;
     PartyMember* active;
     u8           count;

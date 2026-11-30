@@ -2,7 +2,7 @@
 /* func_801EEC04 (magic083), func_801EEC04 (magic087), func_801EEC04 (magic093), func_801EEC04 (magic158),
    func_801EEC04 (magic213) */
 MATCH void func_801EEC04(void) {
-    Callback     handlers[2] = {func_801EED04, BMAGIC_EFFECT_START_HANDLER};
+    Callback     handlers[2] = {BMAGIC_EFFECT_SETUP_HANDLER, BMAGIC_EFFECT_START_HANDLER};
     PartyMember* saved_task;
     PartyMember* saved_battler;
     u8           i;

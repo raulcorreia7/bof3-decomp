@@ -6,16 +6,21 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 BMagic_LeechPowerTask = { addr = 0x801EEC04, type = "func", source = "LeechPower effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_LeechPowerStart = { addr = 0x801EECFC, type = "func", source = "Mode 0 start of magic078 (Leech Power): spawns the shell effects around the active actor and the target." }
 Effect_PlayOnIdleTick = { addr = 0x801EEE84, type = "func", source = "When the effect ticker (byte 0x0B) is 0xFF marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic078 (Leech Power)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEEE4, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic078." }
 BMagic_LeechPowerShellTask = { addr = 0x801EEF28, type = "func", source = "LeechPower effect routine: shell task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_LeechPowerShellGrow = { addr = 0x801EF08C, type = "func", source = "LeechPower effect routine: shell grow. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_CountDownAndStep = { addr = 0x801EF0E0, type = "func", source = "Counts the effect counter (byte 0x0A) down and advances header.step (byte 0x02) at zero in magic078 (Leech Power)." }
 BMagic_LeechPowerShellAim = { addr = 0x801EF12C, type = "func", source = "LeechPower effect routine: shell aim. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_LeechPowerSignal = { addr = 0x801EF1CC, type = "func", source = "Counts the timer down, then sets the active battler's ticker to 1 and advances in magic078 (Leech Power)." }
 BMagic_LeechPowerShellWaitOrb = { addr = 0x801EF228, type = "func", source = "LeechPower effect routine: shell wait orb. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_LeechPowerRamp = { addr = 0x801EF278, type = "func", source = "Raises the timer by eight a frame until it passes 128, then advances in magic078 (Leech Power)." }
 BMagic_LeechPowerShellEnd = { addr = 0x801EF2CC, type = "func", source = "LeechPower effect routine: shell end. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_LeechPowerShellDraw = { addr = 0x801EF318, type = "func", source = "LeechPower effect routine: shell draw. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_LeechPowerProjectLine = { addr = 0x801EFE14, type = "func", source = "Projects four vertices into one semi-transparent LINE_F4 in magic078 (Leech Power)." }
 BMagic_LeechPowerOrbTask = { addr = 0x801EFF84, type = "func", source = "LeechPower effect routine: orb task. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_LeechPowerWaitOwner = { addr = 0x801F00A0, type = "func", source = "Waits for the owner effect's ticker to be 1, then advances in magic078 (Leech Power)." }
 Effect_ApproachTarget = { addr = 0x801F014C, type = "func", source = "Moves toward the battle effect target and raises z, advancing the step when arrival is reached." }
 BMagic_LeechPowerOrbMerge = { addr = 0x801F0230, type = "func", source = "LeechPower effect routine: orb merge. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_LeechPowerOrbEnd = { addr = 0x801F02B4, type = "func", source = "LeechPower effect routine: orb end. Role read from the body, with the port's routine at the same address as evidence." }

@@ -2,14 +2,15 @@
 #include "magic094_03.h"
 
 static void BMagic_FrostWait(void);
-static void func_801EEC5C(void);
+static void BMagic_FrostStart(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_FrostTask(void) {
-    ACTOR_RUN_MODE_HANDLER(func_801EEC5C, BMagic_FrostWait);
+    ACTOR_RUN_MODE_HANDLER(BMagic_FrostStart, BMagic_FrostWait);
 }
 
-MATCH static void func_801EEC5C(void) {
+/* func_801EEC5C */
+MATCH static void BMagic_FrostStart(void) {
     PartyMember* actor;
     u32          effect_slot;
 
@@ -48,8 +49,8 @@ MATCH static void BMagic_FrostWait(void) {
 MATCH static void BMagic_FrostRingTask(void) {
     SYS_DISPATCH_BYTE(g_BMagicFrostRingTaskHandlers, SELF(PartyMember)->header.mode);
     if (g_BattleEffectBattler->param.tick != 0xFF) {
-        func_801EF654();
-        func_801EF14C();
+        BMagic_FrostRingSetMatrix();
+        BMagic_FrostRingDraw();
         func_801EF710();
         PopMatrix();
     }
@@ -117,7 +118,8 @@ MATCH static void BMagic_FrostRingFade(void) {
 }
 
 /* Draws the effect's six rings of Gouraud triangles. */
-MATCH static void func_801EF14C(void) {
+/* func_801EF14C */
+MATCH static void BMagic_FrostRingDraw(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;
@@ -195,7 +197,8 @@ MATCH static void func_801EF14C(void) {
     }
 }
 
-MATCH static void func_801EF654(void) {
+/* func_801EF654 */
+MATCH static void BMagic_FrostRingSetMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;

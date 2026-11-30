@@ -9,8 +9,12 @@ extern s32 D_1F800004;
 
 extern s32      D_1F800008;
 extern s32      D_1F80000C;
-extern Callback D_801EFC40[];
-extern Callback D_801EFC44[];
+/* g_BMagicTempestGustModeHandlers */
+/* D_801EFC40 */
+extern Callback g_BMagicTempestGustModeHandlers[];
+/* g_BMagicTempestGustStepHandlers */
+/* D_801EFC44 */
+extern Callback g_BMagicTempestGustStepHandlers[];
 
 /* The four facing angle offsets the wind sway adds to the phase. */
 extern s32          D_801EFC50[];
@@ -18,7 +22,7 @@ extern s32          D_801EFC50[];
 extern BattleEffect D_801EFC60[];
 #define BMAGIC_EFFECT_SLOTS     D_801EFC60
 #define BMAGIC_EFFECT_COUNT     64
-#define BMAGIC_EFFECT_SLOT_STEP func_801EF3C0
+#define BMAGIC_EFFECT_SLOT_STEP BMagic_TempestGustRun
 extern StepHandlers3 D_801EEC04;
 
 #endif

@@ -8,6 +8,7 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", size = 0x8C0, source = "Battle enemy battlers, one per enemy slot." }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+BMagic_SilenceStart = { addr = 0x801EED04, type = "func", source = "Clears the effect slots and spawns one effect at each selectable battler in magic087 (Silence)." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EF048, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic087 (Silence)." }
 BMagic_DispatchEffectMode = { addr = 0x801EF0A8, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic087." }
 BMagic_SilenceChildPhase = { addr = 0x801EF0EC, type = "func", source = "Silence effect routine: child phase. Role read from the body, with the port's routine at the same address as evidence." }
@@ -22,6 +23,7 @@ BMagic_SilenceOrbitRun = { addr = 0x801EF99C, type = "func", source = "Silence e
 BMagic_SilenceOrbitStart = { addr = 0x801EFA2C, type = "func", source = "Silence effect routine: orbit start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SilenceOrbitSpin = { addr = 0x801EFAD4, type = "func", source = "Silence effect routine: orbit spin. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SilenceOrbitWait = { addr = 0x801EFCA0, type = "func", source = "Silence effect routine: orbit wait. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_SilenceOrbitEnd = { addr = 0x801EFCE0, type = "func", source = "Counts down, then lowers the active battler's ticker and hides the effect in magic087 (Silence)." }
 BMagic_SilenceTriangleRun = { addr = 0x801EFD7C, type = "func", source = "dispatches the step table then draws with BMagic_SilenceDrawTriangle" }
 BMagic_SilenceRiseStart = { addr = 0x801EFE04, type = "func", source = "Silence effect routine: rise start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SilenceDrawTriangle = { addr = 0x801F0014, type = "func", source = "Silence effect routine: draw triangle. Role read from the body, with the port's routine at the same address as evidence." }

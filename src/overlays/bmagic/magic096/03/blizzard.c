@@ -3,7 +3,7 @@
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-static void func_801F0164(void);
+static void BMagic_BlizzardTargetCenter(void);
 static void BMagic_DrawGlowRing(void);
 
 /* func_801EEC84 */
@@ -13,7 +13,7 @@ MATCH static void BMagic_BlizzardStart(void) {
     u32  i;
     u32  slot;
 
-    func_801F0164();
+    BMagic_BlizzardTargetCenter();
     func_800AF764();
     SELF(PartyMember)->facing     = g_BattleEffectBattler->facing;
     SELF(PartyMember)->param.tick = 0;
@@ -36,7 +36,8 @@ MATCH static void BMagic_BlizzardStart(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-MATCH static void func_801EEDD8(void) {
+/* func_801EEDD8 */
+MATCH static void BMagic_BlizzardHit(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count - 1;
@@ -53,12 +54,13 @@ MATCH static void func_801EEDD8(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EEEE4(void) {
+/* func_801EEEE4 */
+MATCH void BMagic_BlizzardShardRun(void) {
     StepHandlers5 handlers = D_801EEC10;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        func_801EF43C();
+        BMagic_BlizzardShardSetMatrix();
         BMagic_BlizzardShardDrawCrystal();
         PopMatrix();
         Effect_SetActorMatrix();
@@ -68,7 +70,8 @@ MATCH void func_801EEEE4(void) {
     }
 }
 
-MATCH static void func_801EEFB8(void) {
+/* func_801EEFB8 */
+MATCH static void BMagic_BlizzardShardStart(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count - 1;
@@ -149,7 +152,8 @@ MATCH static void BMagic_BlizzardShardGrow(void) {
 
 #include "overlays/bmagic/shared/Effect_CountDownAndEnd.h"
 
-MATCH static void func_801EF43C(void) {
+/* func_801EF43C */
+MATCH static void BMagic_BlizzardShardSetMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
@@ -301,7 +305,8 @@ MATCH static void BMagic_DrawGlowRing(void) {
     }
 }
 
-MATCH static void func_801F0164(void) {
+/* func_801F0164 */
+MATCH static void BMagic_BlizzardTargetCenter(void) {
     u8 i;
 
     MAGIC096_SUM_X = MAGIC096_SUM_Y = MAGIC096_SUM_Z = MAGIC096_SUM_COUNT = 0;

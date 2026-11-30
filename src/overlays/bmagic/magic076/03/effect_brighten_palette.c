@@ -21,7 +21,8 @@ MATCH static void Effect_DarkenPalette(void) {
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
 /* Whether the queued action is an ability other than Raise Dead (the spell or the skill). */
-MATCH u8 func_801EF2E8(void) {
+/* func_801EF2E8 */
+MATCH u8 BMagic_ActionIsNotRaiseDead(void) {
     if (LOBU(g_Battle.action_type) == BATTLE_ACTION_ABILITY) {
         switch (g_Battle.action_id) {
             case ABILITY_RAISE_DEAD:
@@ -40,19 +41,21 @@ MATCH u8 func_801EF2E8(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-static void func_801EF698(void);
+static void BMagic_RevivePillarDraw(void);
 static void BMagic_DrawRingQuads(void);
 static void BMagic_DrawRingTriangles(void);
 
-MATCH static void func_801EF374(void) {
+/* func_801EF374 */
+MATCH static void BMagic_RevivePillarRun(void) {
     SYS_DISPATCH_BYTE(D_801F048C, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
-        func_801EF698();
+        BMagic_RevivePillarDraw();
     }
 }
 
-MATCH static void func_801EF3F4(void) {
+/* func_801EF3F4 */
+MATCH static void BMagic_RevivePillarPlace(void) {
     PartyMember* work;
     u8           timer;
 
@@ -70,7 +73,8 @@ MATCH static void func_801EF3F4(void) {
     }
 }
 
-MATCH static void func_801EF4A8(void) {
+/* func_801EF4A8 */
+MATCH static void BMagic_RevivePillarSpawnSparks(void) {
     PartyMember* battler;
     u8           tick;
     u8           i;
@@ -98,7 +102,8 @@ MATCH static void func_801EF4A8(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
 
-MATCH static void func_801EF698(void) {
+/* func_801EF698 */
+MATCH static void BMagic_RevivePillarDraw(void) {
     POLY_FT4* prim;
     s16       x;
     s16       y;

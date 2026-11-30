@@ -57,7 +57,8 @@ MATCH static void BMagic_ThundrBreathStart(void) {
 
 #include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.h"
 
-MATCH static void func_801EEFF0(void) {
+/* func_801EEFF0 */
+MATCH static void BMagic_ThundrBreathWaitBolts(void) {
     u8 timer_next;
 
     if (SELF(PartyMember)->param.tick < 3U) {
@@ -166,7 +167,8 @@ MATCH static void BMagic_ThundrBreathThunderBoltGrow(void) {
     BMAGIC_STEP_TIMER(timer, 4, 16);
 }
 
-MATCH static void func_801EF5D8(void) {
+/* func_801EF5D8 */
+MATCH static void BMagic_ThundrBreathThunderBoltHold(void) {
     SELF(PartyMember)->timer = 16 + FIXED_MUL(rsin((SELF(PartyMember)->param.tick & 0x3F) << 6), 4);
     SELF(PartyMember)->work[0]++;
     if (SELF(PartyMember)->work[0] == 0x10) {
@@ -174,7 +176,8 @@ MATCH static void func_801EF5D8(void) {
     }
 }
 
-MATCH static void func_801EF654(void) {
+/* func_801EF654 */
+MATCH static void BMagic_ThundrBreathThunderBoltEnd(void) {
     u8 timer;
 
     SELF(PartyMember)->timer     = FIXED_MUL(rsin((SELF(PartyMember)->param.tick & 0x3F) << 6), 4) + 16;
@@ -316,8 +319,9 @@ MATCH static void BMagic_ThundrBreathThunderBoltDraw(void) {
     }
 }
 
-MATCH static void func_801F020C(void) {
-    SYS_DISPATCH_BYTE(D_801F08F4, SELF(PartyMember)->header.step);
+/* func_801F020C */
+MATCH static void BMagic_ThundrBreathThunderSparkRun(void) {
+    SYS_DISPATCH_BYTE(g_BMagicThundrBreathThunderSparkStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_ThundrBreathThunderSparkDrawFan();
         BMagic_ThundrBreathThunderSparkDrawRing();

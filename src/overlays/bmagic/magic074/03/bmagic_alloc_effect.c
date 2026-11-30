@@ -5,7 +5,8 @@
 
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
 
-MATCH void func_801F0440(void) {
+/* func_801F0440 */
+MATCH void BMagic_VigorEffectClear(void) {
     D_801F20DC->header.flags = 0;
     D_801F20DC->header.mode  = 0;
     D_801F20DC->header.step  = 0;

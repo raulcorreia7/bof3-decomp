@@ -5,7 +5,8 @@
 
 static void BMagic_ForetellDrawTiles(void);
 
-MATCH static void func_801EEC88(void) {
+/* func_801EEC88 */
+MATCH static void BMagic_ForetellStart(void) {
     u32          slot;
     PartyMember* task;
 
@@ -208,7 +209,8 @@ MATCH static void BMagic_ForetellRead(void) {
     }
 }
 
-MATCH static void func_801EF44C(void) {
+/* func_801EF44C */
+MATCH static void BMagic_ForetellReadWait(void) {
     u8 timer;
 
     timer                    = SELF(PartyMember)->timer - 1;
@@ -227,7 +229,8 @@ MATCH static void BMagic_ForetellShow(void) {
     }
 }
 
-MATCH static void func_801EF4EC(void) {
+/* func_801EF4EC */
+MATCH static void BMagic_ForetellEnd(void) {
     s8 val;
 
     if (D_801EC2E4 == 0) {
@@ -296,7 +299,8 @@ MATCH static void BMagic_ForetellOrbStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH static void func_801EF884(void) {
+/* func_801EF884 */
+MATCH static void BMagic_ForetellOrbGrow(void) {
     u8 count;
 
     BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_ForetellOrbDraw);
@@ -323,7 +327,8 @@ MATCH static void BMagic_ForetellOrbCount(void) {
     }
 }
 
-MATCH static void func_801EF9D0(void) {
+/* func_801EF9D0 */
+MATCH static void BMagic_ForetellOrbEnd(void) {
     u8 timer;
 
     BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_ForetellOrbDraw);

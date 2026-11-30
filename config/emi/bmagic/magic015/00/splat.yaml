@@ -14,7 +14,7 @@ segments:
       - [0x34, bin, g_BMagicChargeLeadStepHandlers]
       - [0x54, bin, g_BMagicChargeTrailStepHandlers]
       - [0x84, bin, g_BMagicFlyingKickImageStepHandlers]
-      - [0xA0, c, magic015_00]
+      - [0xA0, c, flying_kick]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code

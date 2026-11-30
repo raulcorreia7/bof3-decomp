@@ -2,14 +2,14 @@
 #include "magic078_03.h"
 
 static void Effect_PlayOnIdleTick(void);
-static void func_801EECFC(void);
+static void BMagic_LeechPowerStart(void);
 static void func_801EFEB8(void);
-static void func_801EFE14(LINE_F4* prim, s32* out, SVECTOR v0, SVECTOR v1, SVECTOR v2, SVECTOR v3);
+static void BMagic_LeechPowerProjectLine(LINE_F4* prim, s32* out, SVECTOR v0, SVECTOR v1, SVECTOR v2, SVECTOR v3);
 static void BMagic_LeechPowerOrbDrawRings(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_LeechPowerTask(void) {
-    Callback handlers[2] = {func_801EECFC, Effect_PlayOnIdleTick};
+    Callback handlers[2] = {BMagic_LeechPowerStart, Effect_PlayOnIdleTick};
     s32      tpage;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
@@ -21,7 +21,8 @@ MATCH static void BMagic_LeechPowerTask(void) {
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_BATTLE_SCENE, tpage);
 }
 
-MATCH static void func_801EECFC(void) {
+/* func_801EECFC */
+MATCH static void BMagic_LeechPowerStart(void) {
     PartyMember* actor;
     PartyMember* battler;
     u8           first;
@@ -120,7 +121,8 @@ MATCH static void BMagic_LeechPowerShellAim(void) {
     }
 }
 
-MATCH static void func_801EF1CC(void) {
+/* func_801EF1CC */
+MATCH static void BMagic_LeechPowerSignal(void) {
     u8 count;
 
     count                    = SELF(PartyMember)->timer - 1;
@@ -139,7 +141,8 @@ MATCH static void BMagic_LeechPowerShellWaitOrb(void) {
     }
 }
 
-MATCH void func_801EF278(void) {
+/* func_801EF278 */
+MATCH void BMagic_LeechPowerRamp(void) {
     SELF(PartyMember)->timer += 8;
     if (SELF(PartyMember)->timer >= 129U) {
         SELF(PartyMember)->header.step += 1;
@@ -211,7 +214,7 @@ MATCH static void BMagic_LeechPowerShellDraw(void) {
             g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(D_801F089C[seg]), FIXED_MUL(rsin(D_801F08B8[ring + 1]), g_ScratchPad.cells.words[0]));
             g_ScratchPadVectors[3].vz = FIXED_MUL(rsin(D_801F089C[seg]), FIXED_MUL(rsin(D_801F08B8[ring + 1]), g_ScratchPad.cells.words[0]));
 
-            func_801EFE14(line, &line_values[ring * 6 + (seg - 1)], g_ScratchPadVectors[0], g_ScratchPadVectors[1], g_ScratchPadVectors[3], g_ScratchPadVectors[2]);
+            BMagic_LeechPowerProjectLine(line, &line_values[ring * 6 + (seg - 1)], g_ScratchPadVectors[0], g_ScratchPadVectors[1], g_ScratchPadVectors[3], g_ScratchPadVectors[2]);
             line++;
             values[ring * 6 + seg - 1] = RotAverage4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1,
                                                      (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
@@ -270,7 +273,8 @@ MATCH static void BMagic_LeechPowerShellDraw(void) {
     g_GfxPrimCursor = (u8*)line;
 }
 
-MATCH static void func_801EFE14(LINE_F4* prim, s32* out, SVECTOR v0, SVECTOR v1, SVECTOR v2, SVECTOR v3) {
+/* func_801EFE14 */
+MATCH static void BMagic_LeechPowerProjectLine(LINE_F4* prim, s32* out, SVECTOR v0, SVECTOR v1, SVECTOR v2, SVECTOR v3) {
     long p;
     long flag;
 
@@ -315,7 +319,8 @@ MATCH static void BMagic_LeechPowerOrbTask(void) {
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_BATTLE_SCENE, tpage);
 }
 
-MATCH static void func_801F00A0(void) {
+/* func_801F00A0 */
+MATCH static void BMagic_LeechPowerWaitOwner(void) {
     if (SELF(PartyMember)->unk_4C->param.tick == 1) {
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.step += 1;

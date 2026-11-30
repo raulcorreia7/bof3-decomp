@@ -47,7 +47,8 @@ MATCH static void BMagic_DivineBreathStart(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH static void func_801EEF04(void) {
+/* func_801EEF04 */
+MATCH static void BMagic_DivineBreathBeamRun(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 2), 2, g_Self);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         if ((g_FrameCount & 0x1) == 0) {
@@ -62,7 +63,8 @@ MATCH static void func_801EEF04(void) {
     }
 }
 
-MATCH void func_801EEFF8(void) {
+/* func_801EEFF8 */
+MATCH void BMagic_DivineBreathBeamPlace(void) {
     u8 count;
 
     count                        = SELF(PartyMember)->arg.count - 1;
@@ -302,7 +304,8 @@ MATCH static void BMagic_DivineBreathMoteLaunch(void) {
 }
 
 /* Orbits the effect around its battler, the radius shrinking each frame, and releases the battler once the radius is gone. */
-MATCH static void func_801EFE8C(void) {
+/* func_801EFE8C */
+MATCH static void BMagic_DivineBreathMoteOrbit(void) {
     s32 phase;
 
     SELF(PartyMember)->arg.count += 1;

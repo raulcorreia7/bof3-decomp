@@ -16,6 +16,7 @@ BMagic_WeretigerWaitPose = { addr = 0x801EEE1C, type = "func", source = "Weretig
 BMagic_WeretigerFocusActor = { addr = 0x801EEEA8, type = "func", source = "Weretiger effect routine: focus actor. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WeretigerBurst = { addr = 0x801EEFF8, type = "func", source = "Weretiger effect routine: burst. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DoNothing = { addr = 0x801EF0D8, type = "func", source = "empty" }
+BMagic_WeretigerCopyAlloc = { addr = 0x801EF0E0, type = "func", source = "Allocates one copy effect and copies the active party member's record into it in magic064 (Weretiger)." }
 BMagic_WeretigerFreeFadeTarget = { addr = 0x801EF20C, type = "func", source = "waits then frees the fade palette target" }
 BMagic_DoNothing_801EF29C = { addr = 0x801EF29C, type = "func", source = "empty" }
 BMagic_WeretigerLoadForm = { addr = 0x801EF2A4, type = "func", source = "Weretiger effect routine: load form. Role read from the body, with the port's routine at the same address as evidence." }
@@ -28,20 +29,29 @@ BMagic_WeretigerCopyRun = { addr = 0x801EF7F8, type = "func", source = "Weretige
 BMagic_WeretigerNextStep = { addr = 0x801EF87C, type = "func", source = "step += 1" }
 BMagic_WeretigerCopyDispatch = { addr = 0x801EF89C, type = "func", source = "two-entry table by unk_03" }
 BMagic_WeretigerCopySpawn = { addr = 0x801EF8F4, type = "func", source = "Weretiger effect routine: copy spawn. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_WeretigerCopyAdvance = { addr = 0x801F001C, type = "func", source = "Steps the copy's script and advances the owner and the copy one step in magic064 (Weretiger)." }
 Effect_End = { addr = 0x801F007C, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
+BMagic_WeretigerBurstRun = { addr = 0x801F009C, type = "func", source = "Runs the burst step handler, then draws every live streak under one draw mode in magic064 (Weretiger)." }
 BMagic_WeretigerBurstStart = { addr = 0x801F01C4, type = "func", source = "Weretiger effect routine: burst start. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_WeretigerBurstSpawn = { addr = 0x801F0214, type = "func", source = "Allocates a streak each frame until the counter ends, then advances the step in magic064 (Weretiger)." }
 BMagic_WeretigerBurstGrow = { addr = 0x801F0278, type = "func", source = "Weretiger effect routine: burst grow. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WeretigerBurstWaitOwner = { addr = 0x801F0310, type = "func", source = "Weretiger effect routine: burst wait owner. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WeretigerBurstEnd = { addr = 0x801F0364, type = "func", source = "Weretiger effect routine: burst end. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WeretigerStreakAlloc = { addr = 0x801F03D8, type = "func", source = "Weretiger effect routine: streak alloc. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_WeretigerStreakRun = { addr = 0x801F0448, type = "func", source = "Runs the handler of the current streak's mode in magic064 (Weretiger)." }
 BMagic_WeretigerStreakStart = { addr = 0x801F04A0, type = "func", source = "Weretiger effect routine: streak start. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_WeretigerStreakGrow = { addr = 0x801F05A4, type = "func", source = "Grows the streak's inner and outer radii by a quarter each frame and draws its four lines in magic064 (Weretiger)." }
 BMagic_WeretigerStreakDrawLine = { addr = 0x801F0B8C, type = "func", source = "Weretiger effect routine: streak draw line. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WeretigerImageRun = { addr = 0x801F0C38, type = "func", source = "Weretiger effect routine: image run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WeretigerImagePlay = { addr = 0x801F0CBC, type = "func", source = "Weretiger effect routine: image play. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_WeretigerImageNext = { addr = 0x801F0D14, type = "func", source = "Advances the image effect one step in magic064 (Weretiger)." }
+BMagic_WeretigerImageEnd = { addr = 0x801F0D34, type = "func", source = "Frees the palette fade target of the task and clears the effect in magic064 (Weretiger)." }
 BMagic_DispatchEffectStep = { addr = 0x801F0D64, type = "func", source = "dispatches g_BMagicEffectModeHandlers+0 by header.step" }
 Effect_ClearTimerNextStep = { addr = 0x801F0DA8, type = "func", source = "Clears the effect timer (byte 0x09) and runs the next-step routine in magic064 (Weretiger)." }
 BMagic_WeretigerDimDown = { addr = 0x801F0DD8, type = "func", source = "Weretiger effect routine: dim down. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WeretigerDimWaitOwner = { addr = 0x801F0E50, type = "func", source = "Weretiger effect routine: dim wait owner. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_WeretigerDimUp = { addr = 0x801F0E90, type = "func", source = "Counts the signed counter up to zero, easing the area palette tint, then clears the effect in magic064 (Weretiger)." }
 BMagic_WeretigerDrawSprite = { addr = 0x801F0EEC, type = "func", source = "Weretiger effect routine: draw sprite. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_WeretigerRebuildMap = { addr = 0x801F103C, type = "func", source = "Rebuilds the field map view around the scroll target: clears the cell links, places the camera, streams the cell rows in magic064 (Weretiger)." }
 BMagic_ProjectCell = { addr = 0x801F12B8, type = "func", source = "Projects the map cell a projected point lands on." }
 g_BMagicEffectModeHandlers = { addr = 0x801F1394, source = "Handlers of magic064 (Weretiger), run by header.step (byte 0x02)." }

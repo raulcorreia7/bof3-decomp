@@ -15,7 +15,8 @@ extern BattleEffect  D_801F04A4[];
 #define BMAGIC_EFFECT_SLOTS D_801F04A4
 #define BMAGIC_EFFECT_COUNT 64
 
-u8   func_801EF2E8(void);
+/* func_801EF2E8 */
+u8   BMagic_ActionIsNotRaiseDead(void);
 /* func_801EF8A8 */
 void BMagic_DispatchEffectModeAt6(void);
 

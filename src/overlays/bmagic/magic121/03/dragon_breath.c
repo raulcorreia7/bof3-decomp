@@ -1,18 +1,19 @@
 /* magic121: one source file; the bytes show no boundary inside this image. */
 #include "magic121_03.h"
 
-static void func_801EEC5C(void);
+static void BMagic_DragonBreathStart(void);
 static void func_801F0198(u8 count);
 static void func_801F06E8(u8 count);
 static void BMagic_DrawDragonBreath(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_DragonBreathTask(void) {
-    Callback handlers[2] = {func_801EEC5C, func_801EEE08};
+    Callback handlers[2] = {BMagic_DragonBreathStart, func_801EEE08};
     SYS_DISPATCH_TASK(handlers, 1, g_Self);
 }
 
-MATCH static void func_801EEC5C(void) {
+/* func_801EEC5C */
+MATCH static void BMagic_DragonBreathStart(void) {
     PartyMember* task;
     PartyMember* battler;
     u32          slot;
@@ -152,7 +153,8 @@ MATCH static void BMagic_DragonBreathBeamHold(void) {
     }
 }
 
-MATCH static void func_801EF35C(void) {
+/* func_801EF35C */
+MATCH static void BMagic_DragonBreathBeamWait(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->pick.work - 2;

@@ -41,8 +41,9 @@ MATCH static void BMagic_VigorSpawn(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH static void func_801EEFE0(void) {
+/* func_801EEFE0 */
+MATCH static void BMagic_VigorRunStep(void) {
     StepHandlers6 handlers;
 
-    BMAGIC_DISPATCH_STEP_HANDLERS(D_801EEC04, header.step);
+    BMAGIC_DISPATCH_STEP_HANDLERS(g_BMagicVigorRunStepHandlers, header.step);
 }

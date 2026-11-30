@@ -5,9 +5,10 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern Callback D_801EF418[];
+/* D_801EF418 */
+extern Callback g_BMagicNotingQuadStepHandlers[];
 
-/* The per-ticker position offset func_801EEEE8 adds to the selected actor. */
+/* The per-ticker position offset BMagic_NotingQuadPlace adds to the selected actor. */
 extern Vec3S32 D_801EF424[];
 
 #endif

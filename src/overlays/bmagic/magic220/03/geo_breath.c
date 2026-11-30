@@ -4,7 +4,8 @@
 #include "overlays/bmagic/shared/Effect_RunSlots.h"
 
 /* Mode entry: clears the effect slots, moves the task to the scroll target, spawns effect 0x61 and brightens the palette rows. */
-MATCH static void func_801EED18(void) {
+/* func_801EED18 */
+MATCH static void BMagic_GeoBreathStart(void) {
     u16* dest;
     u16* src;
     u32  slot;
@@ -135,7 +136,8 @@ MATCH static void BMagic_GeoBreathChildBurst(void) {
     }
 }
 
-MATCH static void func_801EF40C(void) {
+/* func_801EF40C */
+MATCH static void BMagic_GeoBreathChildJolt(void) {
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->work[0];
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->work[0];
@@ -196,7 +198,8 @@ MATCH static void BMagic_GeoBreathChildSettle(void) {
 
 #include "overlays/bmagic/shared/Effect_StepWhileTickUnderThree.h"
 
-MATCH void func_801EF8CC(void) {
+/* func_801EF8CC */
+MATCH void BMagic_GeoBreathChildEnd(void) {
     s8 count;
 
     count = SELF(PartyMember)->unk_5D;
@@ -251,8 +254,9 @@ MATCH void BMagic_DrawDarkRing(void) {
     BMAGIC_DRAW_DARK_RING_QUADS(BMAGIC_LAYER_BEHIND_BATTLERS, 5);
 }
 
-MATCH static void func_801EFF60(void) {
-    SYS_DISPATCH_TASK(D_801F0700, 1, g_Self);
+/* func_801EFF60 */
+MATCH static void BMagic_GeoBreathRecordTask(void) {
+    SYS_DISPATCH_TASK(g_BMagicGeoBreathRecordModeHandlers, 1, g_Self);
 }
 
 /* BMagic_GeoBreathRecordRun */
@@ -278,7 +282,8 @@ MATCH static void BMagic_GeoBreathRecordStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH static void func_801F010C(void) {
+/* func_801F010C */
+MATCH static void BMagic_GeoBreathRecordSpiralFast(void) {
     s16* angle_cell;
     s32  phase;
     u8   count;
@@ -295,7 +300,8 @@ MATCH static void func_801F010C(void) {
     }
 }
 
-MATCH static void func_801F01C8(void) {
+/* func_801F01C8 */
+MATCH static void BMagic_GeoBreathRecordSpiralSlow(void) {
     s16* angle_cell;
     s32  phase;
     u8   count;

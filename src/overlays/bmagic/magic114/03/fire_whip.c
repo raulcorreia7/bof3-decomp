@@ -19,7 +19,8 @@ MATCH static void BMagic_FireWhipTask(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-MATCH void func_801EEDA0(void) {
+/* func_801EEDA0 */
+MATCH void BMagic_FireWhipStart(void) {
     PartyMember* work;
     PartyMember* battler;
     u16*         dest;

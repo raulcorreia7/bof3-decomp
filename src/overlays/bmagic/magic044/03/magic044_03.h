@@ -6,8 +6,13 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* BMagic_EvilEyeSparkDraw */
-extern Callback         D_801F0A1C[];
-extern Callback         D_801F0A2C[];
+/* g_BMagicEvilEyeBeamStepHandlers */
+/* g_BMagicEvilEyeBeamStepHandlers */
+/* D_801F0A1C */
+extern Callback         g_BMagicEvilEyeBeamStepHandlers[];
+/* g_BMagicEvilEyeSparkStepHandlers */
+/* D_801F0A2C */
+extern Callback         g_BMagicEvilEyeSparkStepHandlers[];
 /* D_801F0A38 */
 extern BMagicTrailPoint BMagic_Trail[][BMAGIC_TRAIL_LENGTH];
 /* func_801F0390 */

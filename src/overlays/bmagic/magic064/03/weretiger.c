@@ -5,14 +5,14 @@
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-static void func_801F103C(void);
+static void BMagic_WeretigerRebuildMap(void);
 static void BMagic_WeretigerDrawSprite(u32 sprite, s32 blend, s32 color);
 static void BMagic_WeretigerCopySpawn(void);
-static void func_801F001C(void);
-static void func_801F0448(void);
+static void BMagic_WeretigerCopyAdvance(void);
+static void BMagic_WeretigerStreakRun(void);
 static void BMagic_WeretigerStreakAlloc(void);
 static void BMagic_WeretigerStreakStart(void);
-static void func_801F05A4();
+static void BMagic_WeretigerStreakGrow();
 static void BMagic_WeretigerStreakDrawLine(s16 x0, s16 y0, s16 x1, s16 y1);
 static void BMagic_ProjectCell(s32 px, s32 py, AreaCell* out);
 
@@ -78,7 +78,7 @@ MATCH static void BMagic_WeretigerFocusActor(void) {
     *scroll_x                           = g_Game.members[g_Battle.active_battler].pos.x.fixed;
     *scroll_y                           = g_Game.members[g_Battle.active_battler].pos.y.fixed;
     g_AreaCameraHeight                  = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
-    func_801F103C();
+    BMagic_WeretigerRebuildMap();
     index                               = Battle_AllocEffect(1, 0x3A) & BYTE_MASK;
     target                              = SELF(PartyMember);
     g_BattleEffects[index].header.mode  = 3;
@@ -118,7 +118,8 @@ MATCH static void BMagic_WeretigerBurst(void) {
 MATCH static void BMagic_DoNothing(void) {
 }
 
-MATCH static void func_801EF0E0(void) {
+/* func_801EF0E0 */
+MATCH static void BMagic_WeretigerCopyAlloc(void) {
     u32    effect_slot;
     Cpy16* src;
     Cpy16* dest;
@@ -239,7 +240,7 @@ MATCH static void BMagic_WeretigerReturn(void) {
         g_AreaScrollTargetCoordX.fixed = work->pos.x.fixed;
         g_AreaScrollTargetCoordY.fixed = work->pos.y.fixed;
         g_AreaCameraHeight             = COORD_INT(work->pos.z);
-        func_801F103C();
+        BMagic_WeretigerRebuildMap();
         SELF(PartyMember)->arg.count   = 0x40;
         SELF(PartyMember)->timer       = 1;
         SELF(PartyMember)->header.mode = 2;
@@ -295,7 +296,7 @@ MATCH static void BMagic_WeretigerNextStep(void) {
 
 /* func_801EF89C */
 MATCH static void BMagic_WeretigerCopyDispatch(void) {
-    Callback table[2] = {BMagic_WeretigerCopySpawn, func_801F001C};
+    Callback table[2] = {BMagic_WeretigerCopySpawn, BMagic_WeretigerCopyAdvance};
 
     table[SELF(PartyMember)->sub.step]();
 }
@@ -394,7 +395,8 @@ MATCH static void BMagic_WeretigerCopySpawn(void) {
     SELF(PartyMember)->sub.step += 1;
 }
 
-MATCH static void func_801F001C(void) {
+/* func_801F001C */
+MATCH static void BMagic_WeretigerCopyAdvance(void) {
     Script_AnimStepOnce();
     g_BattleEffectBattler->header.step += 1;
     SELF(PartyMember)->header.step += 1;
@@ -407,7 +409,8 @@ MATCH static void Effect_End(void) {
 }
 
 /* Run the magic064 step, then draw every live ring under one draw mode. */
-MATCH static void func_801F009C(void) {
+/* func_801F009C */
+MATCH static void BMagic_WeretigerBurstRun(void) {
     StepHandlers5 handlers;
     s32           tpage;
     u16           i;
@@ -419,7 +422,7 @@ MATCH static void func_801F009C(void) {
     for (i = 0; i < MAGIC064_RING_COUNT; i++) {
         if (D_801F13B4[i].active != 0) {
             D_801F28B4 = &D_801F13B4[i];
-            func_801F0448();
+            BMagic_WeretigerStreakRun();
         }
     }
 }
@@ -432,7 +435,8 @@ MATCH static void BMagic_WeretigerBurstStart(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH static void func_801F0214(void) {
+/* func_801F0214 */
+MATCH static void BMagic_WeretigerBurstSpawn(void) {
     u8 timer;
 
     BMagic_WeretigerStreakAlloc();
@@ -501,8 +505,9 @@ MATCH static void BMagic_WeretigerStreakAlloc(void) {
     } while (i < MAGIC064_RING_COUNT);
 }
 
-MATCH static void func_801F0448(void) {
-    Callback table[2] = {BMagic_WeretigerStreakStart, func_801F05A4};
+/* func_801F0448 */
+MATCH static void BMagic_WeretigerStreakRun(void) {
+    Callback table[2] = {BMagic_WeretigerStreakStart, BMagic_WeretigerStreakGrow};
 
     table[D_801F28B4->mode]();
 }
@@ -520,7 +525,8 @@ MATCH static void BMagic_WeretigerStreakStart(void) {
     D_801F28B4->mode += 1;
 }
 
-MATCH static void func_801F05A4(void) {
+/* func_801F05A4 */
+MATCH static void BMagic_WeretigerStreakGrow(void) {
     D_801F28B4->inner.fixed += D_801F28B4->inner_speed;
     D_801F28B4->outer.fixed += D_801F28B4->outer_speed;
     D_801F28B4->inner_speed = D_801F28B4->inner_speed * 5 / 4;
@@ -577,11 +583,13 @@ MATCH static void BMagic_WeretigerImagePlay(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH static void func_801F0D14(void) {
+/* func_801F0D14 */
+MATCH static void BMagic_WeretigerImageNext(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH static void func_801F0D34(void) {
+/* func_801F0D34 */
+MATCH static void BMagic_WeretigerImageEnd(void) {
     GFX_PaletteFreeFadeTarget(g_Self);
     Effect_Reset();
 }
@@ -619,7 +627,8 @@ MATCH static void BMagic_WeretigerDimWaitOwner(void) {
     }
 }
 
-MATCH static void func_801F0E90(void) {
+/* func_801F0E90 */
+MATCH static void BMagic_WeretigerDimUp(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -657,7 +666,8 @@ MATCH static void BMagic_WeretigerDrawSprite(u32 sprite, s32 blend, s32 color) {
 }
 
 /* Rebuild the field map view around the scroll target: clear the cell links, place the camera, stream the cell rows the remainder has passed and project every cell of the grid. */
-MATCH static void func_801F103C(void) {
+/* func_801F103C */
+MATCH static void BMagic_WeretigerRebuildMap(void) {
     AreaCell* cell;
     u16*      order;
     s32       row;
