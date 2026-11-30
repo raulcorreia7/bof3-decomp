@@ -16,7 +16,7 @@ void        GFX_PaletteFreeSlotOwner(void* owner);
 /* func_8014E528 */
 extern void GFX_PaletteFreeAllSlots(void);
 /* func_80166C48 */
-void        GFX_PaletteLoad(u8* dst, s32 field);
+void        GFX_PaletteLoad(u8* dest, s32 field);
 /* func_8019651C */
 s32         GFX_PaletteAllocFade(void* owner, s32 red, s32 green, s32 blue, s32 fade_flags);
 /* func_80196670 */

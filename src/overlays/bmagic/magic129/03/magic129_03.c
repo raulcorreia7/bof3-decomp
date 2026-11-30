@@ -26,7 +26,7 @@ MATCH static void BMagic_HolocaustStart(void) {
     BMAGIC_CLEAR_EFFECTS(i);
     Battle_CenterCamera();
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 56;
+    SELF(PartyMember)->arg.count  = 56;
     SELF(PartyMember)->header.mode += 1;
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
         SELF(PartyMember)->header.mode = 2;
@@ -67,17 +67,17 @@ MATCH static void func_801EEFC4(void) {
 MATCH static void BMagic_HolocaustBeamAim(void) {
     u8 count;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
-            SELF(PartyMember)->pos.x.fixed = g_BattleEnemyBattlers[SELF(PartyMember)->unk_04].pos.x.fixed;
-            SELF(PartyMember)->pos.y.fixed = g_BattleEnemyBattlers[SELF(PartyMember)->unk_04].pos.y.fixed;
-            SELF(PartyMember)->pos.z.fixed = g_BattleEnemyBattlers[SELF(PartyMember)->unk_04].pos.z.fixed;
+            SELF(PartyMember)->pos.x.fixed = g_BattleEnemyBattlers[SELF(PartyMember)->pick.battler].pos.x.fixed;
+            SELF(PartyMember)->pos.y.fixed = g_BattleEnemyBattlers[SELF(PartyMember)->pick.battler].pos.y.fixed;
+            SELF(PartyMember)->pos.z.fixed = g_BattleEnemyBattlers[SELF(PartyMember)->pick.battler].pos.z.fixed;
         } else {
-            SELF(PartyMember)->pos.x.fixed = g_Game.members[SELF(PartyMember)->unk_04].pos.x.fixed;
-            SELF(PartyMember)->pos.y.fixed = g_Game.members[SELF(PartyMember)->unk_04].pos.y.fixed;
-            SELF(PartyMember)->pos.z.fixed = g_Game.members[SELF(PartyMember)->unk_04].pos.z.fixed;
+            SELF(PartyMember)->pos.x.fixed = g_Game.members[SELF(PartyMember)->pick.battler].pos.x.fixed;
+            SELF(PartyMember)->pos.y.fixed = g_Game.members[SELF(PartyMember)->pick.battler].pos.y.fixed;
+            SELF(PartyMember)->pos.z.fixed = g_Game.members[SELF(PartyMember)->pick.battler].pos.z.fixed;
         }
         SELF(PartyMember)->pos.x.fixed += TO_COORD(1);
         Battle_ProjectRange();
@@ -89,14 +89,14 @@ MATCH static void BMagic_HolocaustBeamAim(void) {
         SELF(PartyMember)->pos.x.fixed -= TO_COORD(1);
         SELF(PartyMember)->pos.z.fixed += TO_COORD(0x360);
         Battle_ProjectRange();
-        D_1F800008[0]              = SELF(PartyMember)->screen_x.value;
-        D_1F800008[1]              = SELF(PartyMember)->screen_y.value;
-        SELF(PartyMember)->work[0] = (D_1F800008[2] - D_1F800008[0]) / 16;
-        SELF(PartyMember)->work[1] = (D_1F800008[3] - D_1F800008[1]) / 16;
-        SELF(PartyMember)->work[2] = ratan2(D_1F800008[2] - D_1F800008[0], D_1F800008[3] - D_1F800008[1]) & ANGLE_MASK;
-        SELF(PartyMember)->unk_5D  = 0x10;
-        SELF(PartyMember)->unk_09  = 0x96;
-        SELF(PartyMember)->timer   = 0;
+        D_1F800008[0]                = SELF(PartyMember)->screen_x.value;
+        D_1F800008[1]                = SELF(PartyMember)->screen_y.value;
+        SELF(PartyMember)->work[0]   = (D_1F800008[2] - D_1F800008[0]) / 16;
+        SELF(PartyMember)->work[1]   = (D_1F800008[3] - D_1F800008[1]) / 16;
+        SELF(PartyMember)->work[2]   = ratan2(D_1F800008[2] - D_1F800008[0], D_1F800008[3] - D_1F800008[1]) & ANGLE_MASK;
+        SELF(PartyMember)->unk_5D    = 0x10;
+        SELF(PartyMember)->arg.count = 0x96;
+        SELF(PartyMember)->timer     = 0;
         SELF(PartyMember)->header.step += 1;
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
@@ -109,7 +109,7 @@ MATCH static void func_801EF3DC(void) {
     u8           slot;
     u8           timer;
 
-    if (SELF(PartyMember)->unk_09 >= 17 && (g_FrameCount & 0x3) == 0) {
+    if (SELF(PartyMember)->arg.count >= 17 && (g_FrameCount & 0x3) == 0) {
         slot                                   = BMagic_AllocEffect();
         battler                                = g_BattleEffectBattler;
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
@@ -118,8 +118,8 @@ MATCH static void func_801EF3DC(void) {
         BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = 1;
         g_BattleEffectBattler->param.tick += 1;
     }
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -307,8 +307,8 @@ MATCH static void func_801F00D4(void) {
     s32 value2;
     u8  value3;
 
-    value3                    = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = value3;
+    value3                       = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = value3;
     if (!(value3 & BYTE_MASK)) {
         SELF(PartyMember)->work[2]     = 0x40000;
         SELF(PartyMember)->work[5]     = 0x20000;
@@ -320,7 +320,7 @@ MATCH static void func_801F00D4(void) {
         SELF(PartyMember)->unk_5D      = RANDOM_MASK(7) + 5;
         SELF(PartyMember)->unk_5E      = RANDOM_MASK(7) + 5;
         SELF(PartyMember)->unk_5F      = RANDOM_MASK(7) + 5;
-        SELF(PartyMember)->unk_09      = 0x10;
+        SELF(PartyMember)->arg.count   = 0x10;
         SELF(PartyMember)->timer       = 16;
         SELF(PartyMember)->header.step += 1;
     }
@@ -328,9 +328,9 @@ MATCH static void func_801F00D4(void) {
 
 MATCH static void func_801F023C(void) {
     PartyMember* work  = SELF(PartyMember);
-    u8           timer = work->unk_09 - 1;
+    u8           timer = work->arg.count - 1;
     s32          value = work->work[2] + work->work[5];
-    work->unk_09       = timer;
+    work->arg.count    = timer;
     work->work[2]      = value;
     work->pos.z.fixed += value;
     if (timer == 0) {

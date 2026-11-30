@@ -28,7 +28,7 @@ void Battle_StepRangeToward(VECTOR pos, s16 step);
     g_ScratchPad.cells.halves[2] = ANGLE;                                                                                                                                               \
     x                            = SELF(PartyMember)->screen_x.value;                                                                                                                   \
     y                            = SELF(PartyMember)->screen_y.value;                                                                                                                   \
-    g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_09 * 6;                                                                                                                       \
+    g_ScratchPad.cells.halves[3] = SELF(PartyMember)->arg.count * 6;                                                                                                                    \
     i                            = 1;                                                                                                                                                   \
     do {                                                                                                                                                                                \
         prim = (LINE_G2*)g_GfxPrimCursor;                                                                                                                                               \

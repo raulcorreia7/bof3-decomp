@@ -514,7 +514,6 @@ void func_80167910(void);
 
 void    func_80167E00(void);
 void    func_801979D4(void);
-void    func_801981B4(void);
 void    func_80198F1C(void);
 void    func_80199230(void);
 void    func_80199398(void);
@@ -591,15 +590,12 @@ void    Actor_ValuePopupFall(void);
 void    Actor_ValuePopupBounce(void);
 void    func_8019F840(void);
 void    Actor_SelectModeFromParam(void);
-void    func_8019FF88(s32 entry_mode, s32 entry_index, s32 entry_flags);
 void    func_801A02E8(void);
 u8      func_801A0348(s16 map_x, s16 map_y);
 void    func_801A0380(s16 x, s16 y, u16 type);
 /* func_801A17A0 */
 s32     Actor_StartMessage(ScriptState* entry_record);
-s32     func_801A1BC0(Actor* record);
 s32     func_801A1C5C(s32 x, s32 y, s32 route, s32 unused);
-s32     func_801A1ED8(s32 x, s32 y, s32 route, s32 unused);
 /* func_801A21EC */
 s32     Area_IsStepTooHighAt(s32 x, s32 y);
 s32     func_801A223C(s32 x, s32 y);
@@ -617,10 +613,8 @@ s8      func_801A8728(s32 entry_x, s32 entry_y);
 /* func_801A8A98 */
 bool    Scene_TestReturnPoint(s32 candidate_x, s32 candidate_y);
 s8      func_801A8B84(s32 handler_x, s32 handler_y);
-void    func_801ABEE0(void);
 /* func_801ABF30 */
 VECTOR* Area_GetActorSelectorPos(VECTOR* out, s32 sel, s32 selector_type);
-void    func_801AC0A0(s8 tuning_delta);
 /* func_801AC33C */
 bool    Area_StepActorWalk(s32 ease_in, s32 distance);
 /* func_801ABD68 */
@@ -639,7 +633,6 @@ void    Script_TintDarkenDispatch(void);
 void    Script_TintDarkenStart(void);
 /* func_801ACCD8 */
 void    Script_TintDarkenStep(void);
-s8      func_801ADC98(void);
 /* func_801AF270 */
 /* func_801AF494 */
 
@@ -649,7 +642,6 @@ void  Party_LeaderStart(void);
 void  Party_LeaderRun(void);
 void  func_801B036C(void);
 void  func_801B0568(void);
-void  func_801B0C88(void);
 void  func_801B0DA0(void);
 void  func_801B13BC(void);
 void  func_801B146C(void);
@@ -684,14 +676,11 @@ void  Area_SearchGive(void);
 void  Area_SearchEnd(void);
 void  func_801B3BFC(void);
 s32   func_801B4150(void);
-s32   func_801B43D0(s32 x, s32 y, s32 dir);
 u8    func_801B4494(u8 wanted_code);
-u8    func_801B44DC(u8 wanted_code);
 u8    func_801B4D7C(u8 wanted_code);
 bool  func_801B544C(void);
 /* func_801B5C54 */
 void* Actor_FindExamineRecord(void);
-void  func_801B60DC(s32 actor_index);
 /* func_801B6258 */
 bool  Game_RequestInteract(void);
 /* func_801B6418 */
@@ -699,23 +688,16 @@ void  Game_SetBattlefieldEntry(void);
 /* No prototype: the retail callers pass leftover register values the callee ignores. */
 bool  func_801B6470();
 bool  func_801B6674(void);
-void  func_801B8A9C(void);
-bool  func_801B8C64(s32 pos_x, s32 pos_y, s16* distance_out, s32 probe_mode);
-bool  func_801B8D18(void);
 /* func_801B9598 */
 s32   Party_GetWalkType(void);
 /* func_801B95E0 */
 s32   Party_GetWalkTypeSingle(void);
-u8    func_801B9F08(u8 arg0, u8 arg1, s8 arg2);
 /* func_801BA678 */
 s32   Party_GetWalkTypeWide(void);
 /* No prototype: the retail caller passes a leftover register value the callee ignores. */
-bool  func_801BB1B8();
 s32   func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1);
-bool  func_801BB6F0(s32 command);
 /* func_801BB760 */
 s32   Party_IsStepTooHighRead(s32 x, s32 y);
-s32   func_801BB7B0(s32 selector);
 bool  func_801BB934(s32 first_index, s32 second_index, s8 route_value, s32 expected_value);
 /* func_801BBE98 */
 void  Party_FollowerStart(void);
@@ -726,7 +708,6 @@ void  Party_FollowerWalk(void);
 s32   func_801BC4D0(void);
 u8    func_801BC760(void);
 void  func_801BCD60(s32 target_x, s32 target_y);
-void  func_801BD290(s32 pos_x, s32 pos_y, s8* direction_out);
 /* func_801BD32C */
 void  Area_WaitLeaderSwitch(void);
 /* func_801BD35C */
@@ -744,19 +725,13 @@ void  Scene_ClearMemberState(GameReset* record);
 void  func_801BEBB0(void);
 void  func_801BFF9C(u32 work_type, u32 work_index, u32 work_mode);
 void  func_801C05AC(void);
-void  func_801C0758(s32 x, s32 y, u8 type);
-s32   func_801C090C(s32 anchor_x, s32 anchor_y, s32 anchor_index);
 void  func_801C0A68(void);
 void  func_801C0AB4(void);
 void  func_801C0CDC(void);
 void  func_801C0D34(void);
 void  func_801C0D54(void);
-s32   func_801C0E48(void);
-s32   func_801C0F9C(u8 source_row);
 /* func_801C16B8 */
 void  func_801C1840(void);
-void  func_801C1E88(s32 key, s32* counter);
-void  func_801C1F4C(s32 key);
 void  func_801C2018(void);
 void  func_801C22D8(void);
 /* func_801C27E0 */
@@ -772,13 +747,6 @@ bool  Party_TestFloorDamageHeavy(s32 mode_byte);
 bool  Party_TestFloorDamageMedium(s32 mode_byte);
 /* func_801C3828 */
 void  Party_RegenHPByEquipment(void);
-u8    func_801C3A18(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cells);
-s32   func_801C3B78(s32 pos_x, s32 pos_y, s32 wanted_code, s32 mask_cells);
-bool  func_801C3E80(s32 pos_x, s32 pos_y, s32 probe_flag);
-s32   func_801C4040(s32 pos_x, s32 pos_y, s16 probe_range);
-s32   func_801C41D0(s32 pos_x, s32 pos_y, s16 probe_range);
-u8    func_801C476C(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cells);
-u8    func_801C48FC(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cells);
 void  func_801C57F4(void);
 void  func_801C5830(void);
 void  func_801C5838(void);
@@ -787,11 +755,6 @@ void  func_801C5BB8(void);
 void  func_801C5C7C(void);
 void  func_801C5CB4(void);
 void  func_801C5D68(void);
-bool  func_801C6658(s32 table_index, s32 table_slot, s32 entry_index, s32 selection);
-s32   func_801C6888(s32 entity_index);
-s32   func_801C69C8(s32 record_index);
-bool  func_801C6DCC(void);
-bool  func_801C6EE0(s32 entry_count, s32 pos_x, s32 pos_y, s32 reach);
 bool  func_801C7064(s32 x, s32 y, s32 reach, s32 height);
 /* func_801C7188 */
 s16   Area_AbsDelta(s16 value);
@@ -1278,13 +1241,7 @@ static inline void AreaAction_Roll(s32 actor_slot) {
 
 s32 func_801B1B2C(s32 x, s32 y, s32 probe_type, s32 flags);
 
-s32 func_801B1C18(s32 x, s32 y, s32 mode);
-
-u8 func_801B4BE4(u8 mode, u8 code);
-
 void func_801B690C(void);
-
-s32 func_801BA278(u8 cell0, u8 cell1, u8 cell2, u8 cell3, u8 cell4);
 
 /* func_801BBCCC */
 void Area_FillWideWalkCells(s16 from_x, s16 from_y, s16 to_x, s16 to_y);

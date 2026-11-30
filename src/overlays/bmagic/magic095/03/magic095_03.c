@@ -50,8 +50,8 @@ MATCH static void BMagic_IceblastStart(void) {
         g_BattleEffects[slot].unk_0A       = 0;
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-    SELF(PartyMember)->unk_09 = 0;
-    SELF(PartyMember)->timer  = 0;
+    SELF(PartyMember)->arg.count = 0;
+    SELF(PartyMember)->timer     = 0;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -87,12 +87,12 @@ MATCH static void BMagic_IceblastRise(void) {
     BMagic_IceblastDrawSpires();
     BMagic_IceblastDrawSpiresInner();
     BMagic_IceblastDrawDisc();
-    counter                   = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = counter;
+    counter                      = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = counter;
     if ((counter & BYTE_MASK) == 0x40) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 2));
-        SELF(PartyMember)->unk_09 = 0x30;
+        SELF(PartyMember)->arg.count = 0x30;
         SELF(PartyMember)->header.mode += 1;
     }
 }
@@ -104,8 +104,8 @@ MATCH static void BMagic_IceblastSink(void) {
     BMagic_IceblastDrawSpires();
     BMagic_IceblastDrawSpiresInner();
     BMagic_IceblastDrawDisc();
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
     }
@@ -184,7 +184,7 @@ MATCH static void BMagic_IceblastDrawSpires(void) {
             PSX_SET_SEMI_TRANSPARENT(prim);
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                           &depth, &flag);
-            fade = SELF(PartyMember)->unk_09 - row * 7;
+            fade = SELF(PartyMember)->arg.count - row * 7;
             if (fade > 0) {
                 g_ScratchPad.cells.words[2] = fade * 6;
                 if (g_ScratchPad.cells.words[2] > 0x30) {
@@ -263,7 +263,7 @@ MATCH static void BMagic_IceblastDrawSpiresInner(void) {
             PSX_SET_SEMI_TRANSPARENT(prim);
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                           &depth, &flag);
-            fade = SELF(PartyMember)->unk_09 - row * 8;
+            fade = SELF(PartyMember)->arg.count - row * 8;
             if (fade > 0) {
                 g_ScratchPad.cells.words[2] = fade;
                 if (fade < 5) {
@@ -333,8 +333,8 @@ MATCH static void func_801F0070(void) {
     u8 counter;
 
     if (BATTLE_ACTIVE_WORK->header.mode == 3) {
-        counter                   = SELF(PartyMember)->unk_09 - 1;
-        SELF(PartyMember)->unk_09 = counter;
+        counter                      = SELF(PartyMember)->arg.count - 1;
+        SELF(PartyMember)->arg.count = counter;
         if (!(counter & BYTE_MASK)) {
             SELF(PartyMember)->header.mode += 1;
         }
@@ -346,8 +346,8 @@ MATCH static void BMagic_IceblastIceShardRun(void) {
     u8 count;
 
     BMagic_IceblastIceShardDraw();
-    count                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) == 0x20) {
         Effect_Reset();
     }
@@ -374,7 +374,7 @@ MATCH static void BMagic_IceblastIceShardDraw(void) {
         if (SELF(PartyMember)->timer != 0) {
             g_ScratchPad.cells.words[0] += SELF(PartyMember)->timer * 4;
         } else {
-            g_ScratchPad.cells.words[0] += SELF(PartyMember)->unk_09 * 4;
+            g_ScratchPad.cells.words[0] += SELF(PartyMember)->arg.count * 4;
         }
         setVector(&center, FIXED_MUL(rsin(i << 7), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(i << 7), g_ScratchPad.cells.words[0]), -(D_801F065C[row * 8 + (i / 8 & 7)] + row * 72));
         if (SELF(PartyMember)->param.tick & 1) {
@@ -391,14 +391,14 @@ MATCH static void BMagic_IceblastIceShardDraw(void) {
         prim = GFX_CURSOR(POLY_F3);
         SetPolyF3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        g_ScratchPad.cells.words[0] = 0x21 - SELF(PartyMember)->unk_09;
-        g_ScratchPadVectors[0].vx   = center.vx + FIXED_MUL(rsin(((SELF(PartyMember)->unk_09 + 0x10) & 0x3F) << 6), g_ScratchPad.cells.words[0]);
-        g_ScratchPadVectors[0].vy   = center.vy + FIXED_MUL(rcos(((SELF(PartyMember)->unk_09 + 0x10) & 0x3F) << 6), g_ScratchPad.cells.words[0]);
-        g_ScratchPadVectors[1].vx   = center.vx + FIXED_MUL(rsin(((SELF(PartyMember)->unk_09 + 0x28) & 0x3F) << 6), g_ScratchPad.cells.words[0]);
-        g_ScratchPadVectors[1].vy   = center.vy + FIXED_MUL(rcos(((SELF(PartyMember)->unk_09 + 0x28) & 0x3F) << 6), g_ScratchPad.cells.words[0]);
-        g_ScratchPadVectors[2].vx   = center.vx + FIXED_MUL(rsin(((SELF(PartyMember)->unk_09 + 0x31) & 0x3F) << 6), g_ScratchPad.cells.words[0]);
-        g_ScratchPadVectors[2].vy   = center.vy + FIXED_MUL(rcos(((SELF(PartyMember)->unk_09 + 0x31) & 0x3F) << 6), g_ScratchPad.cells.words[0]);
-        z                           = center.vz + SELF(PartyMember)->unk_09 * 4;
+        g_ScratchPad.cells.words[0] = 0x21 - SELF(PartyMember)->arg.count;
+        g_ScratchPadVectors[0].vx   = center.vx + FIXED_MUL(rsin(((SELF(PartyMember)->arg.count + 0x10) & 0x3F) << 6), g_ScratchPad.cells.words[0]);
+        g_ScratchPadVectors[0].vy   = center.vy + FIXED_MUL(rcos(((SELF(PartyMember)->arg.count + 0x10) & 0x3F) << 6), g_ScratchPad.cells.words[0]);
+        g_ScratchPadVectors[1].vx   = center.vx + FIXED_MUL(rsin(((SELF(PartyMember)->arg.count + 0x28) & 0x3F) << 6), g_ScratchPad.cells.words[0]);
+        g_ScratchPadVectors[1].vy   = center.vy + FIXED_MUL(rcos(((SELF(PartyMember)->arg.count + 0x28) & 0x3F) << 6), g_ScratchPad.cells.words[0]);
+        g_ScratchPadVectors[2].vx   = center.vx + FIXED_MUL(rsin(((SELF(PartyMember)->arg.count + 0x31) & 0x3F) << 6), g_ScratchPad.cells.words[0]);
+        g_ScratchPadVectors[2].vy   = center.vy + FIXED_MUL(rcos(((SELF(PartyMember)->arg.count + 0x31) & 0x3F) << 6), g_ScratchPad.cells.words[0]);
+        z                           = center.vz + SELF(PartyMember)->arg.count * 4;
         g_ScratchPadVectors[2].vz   = z;
         g_ScratchPadVectors[1].vz   = z;
         g_ScratchPadVectors[0].vz   = z;
@@ -407,7 +407,7 @@ MATCH static void BMagic_IceblastIceShardDraw(void) {
             g_ScratchPadVectors[1].vz = 0;
             g_ScratchPadVectors[0].vz = 0;
             if (SELF(PartyMember)->timer == 0) {
-                SELF(PartyMember)->timer = SELF(PartyMember)->unk_09;
+                SELF(PartyMember)->timer = SELF(PartyMember)->arg.count;
             }
         }
         setRGB0(prim, 0x40, 0x40, RANDOM_MASK(0x7F) + 0x40);

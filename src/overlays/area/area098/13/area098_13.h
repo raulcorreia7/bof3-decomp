@@ -64,22 +64,12 @@ extern u16 D_801F651C;
 #define AREA_SPAWN_SLOT_RADIUS      0x100
 #define AREA_SPAWN_SLOT_CORE_SHADE  0x40
 #define AREA_SPAWN_SLOT_RADIUS_STEP 0x10
-/* func_801F40D0 */
-void      Area_DeisSpawnRay(s32 unused);
-/* func_801F4220 */
-void      Area_DeisDrawRay(AreaStreakSlot* slot);
-/* func_801F42E8 */
-u8        Area_DeisDrawRays(void);
-/* func_801F4490 */
-void      Area_DeisDrawRing(WorldPos* pos, s32 orange_radius, s32 black_radius);
 /* func_801F4D44 */
 void      Area_DeisClearMotes(void);
 /* func_801F5050 */
 void      Area_DeisDrawWall(u8 level);
 extern u8 D_8014554C[];
 
-/* func_801F40A4 */
-void        Area_DeisClearRays(void);
 void        GFX_DrawColorFan(s32* pos, s16 origin, s32 flags);
 /* func_801F48E8 */
 void        Area_DrawYellowLine(s32* from, s32* to, u8 intensity);
@@ -88,8 +78,6 @@ void        func_801F4BC0(FallingSpark* slot);
 void        Area_DeisInitMote(FallingSpark* slot);
 /* func_801F4E7C */
 s32         Area_DeisStepMotes(void);
-/* func_801F4FEC */
-void        Area_DeisMoteFall(FallingSpark* slot);
 void        func_801F5580(s32 spin);
 /* func_801F5940 */
 extern void Area_DeisBurstDrawShards(void);

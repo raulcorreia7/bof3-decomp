@@ -91,7 +91,7 @@ MATCH static void BMagic_SilenceChildSpawn(void) {
         SELF(PartyMember)->param.tick++;
     }
     SELF(PartyMember)->header.step++;
-    if (SELF(PartyMember)->unk_04 == 0) {
+    if (SELF(PartyMember)->pick.variant == 0) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
 }
@@ -99,9 +99,9 @@ MATCH static void BMagic_SilenceChildSpawn(void) {
 /* func_801EF2C0 */
 MATCH static void BMagic_SilenceChildWait(void) {
     if (SELF(PartyMember)->param.tick == 2) {
-        SELF(PartyMember)->unk_04 = 0;
-        SELF(PartyMember)->unk_09 = 8;
-        SELF(PartyMember)->timer  = 16;
+        SELF(PartyMember)->pick.variant = 0;
+        SELF(PartyMember)->arg.count    = 8;
+        SELF(PartyMember)->timer        = 16;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -113,11 +113,11 @@ MATCH static void BMagic_SilenceChildRing(void) {
     u8           slot;
     u8           timer;
 
-    if (SELF(PartyMember)->unk_04 == 0) {
+    if (SELF(PartyMember)->pick.variant == 0) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x01));
     }
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (count == 0) {
         slot                                   = BMagic_AllocEffect();
         work                                   = SELF(PartyMember);
@@ -127,16 +127,16 @@ MATCH static void BMagic_SilenceChildRing(void) {
         work                                   = SELF(PartyMember);
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 3;
         BMAGIC_EFFECT_SLOTS[slot].target.party = work;
-        SELF(PartyMember)->unk_09              = 8;
+        SELF(PartyMember)->arg.count           = 8;
         timer                                  = SELF(PartyMember)->timer - 1;
         SELF(PartyMember)->timer               = timer;
         if (timer == 0) {
             SELF(PartyMember)->param.tick = 0x82;
-            SELF(PartyMember)->unk_09     = 0;
+            SELF(PartyMember)->arg.count  = 0;
             SELF(PartyMember)->header.step += 1;
         }
     }
-    SELF(PartyMember)->unk_04 += 1;
+    SELF(PartyMember)->pick.variant += 1;
     Battle_ProjectRange();
     BMagic_SilenceDrawColumn(0);
     BMagic_SilenceDrawColumn(0xF);
@@ -146,13 +146,13 @@ MATCH static void BMagic_SilenceChildRing(void) {
 MATCH static void BMagic_SilenceChildGrow(void) {
     u8 counter;
 
-    counter                   = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = counter;
+    counter                      = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = counter;
     if ((counter & BYTE_MASK) == 0x10) {
         SELF(PartyMember)->header.step += 1;
         return;
     }
-    SELF(PartyMember)->unk_04 += 1;
+    SELF(PartyMember)->pick.variant += 1;
     Battle_ProjectRange();
     BMagic_SilenceDrawColumn(0);
     BMagic_SilenceDrawColumn(0xF);
@@ -185,20 +185,20 @@ MATCH static void BMagic_SilenceDrawColumn(s32 phase) {
     g_ScratchPad.cells.words[2] = 1;
     start                       = 0;
     count                       = 8;
-    if (SELF(PartyMember)->unk_04 < 16) {
-        count = (SELF(PartyMember)->unk_04 >> 1) + 1;
+    if (SELF(PartyMember)->pick.variant < 16) {
+        count = (SELF(PartyMember)->pick.variant >> 1) + 1;
     }
     if (SELF(PartyMember)->header.step == 3) {
-        start = SELF(PartyMember)->unk_09 >> 1;
+        start = SELF(PartyMember)->arg.count >> 1;
     }
     for (i = start; i < count; i++) {
         prim = GFX_CURSOR(POLY_GT4);
         SetPolyGT4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        g_ScratchPad.cells.words[1] = ((SELF(PartyMember)->unk_04 + i + phase + 1) & 0x1F) << 7;
+        g_ScratchPad.cells.words[1] = ((SELF(PartyMember)->pick.variant + i + phase + 1) & 0x1F) << 7;
         offset                      = FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), 8) + 4;
         setXY2(prim, SELF(PartyMember)->screen_x.value - offset, SELF(PartyMember)->screen_y.value - (i + 1) * 8, prim->x0 + 8, SELF(PartyMember)->screen_y.value - (i + 1) * 8);
-        g_ScratchPad.cells.words[1] = ((SELF(PartyMember)->unk_04 + phase + i) & 0x1F) << 7;
+        g_ScratchPad.cells.words[1] = ((SELF(PartyMember)->pick.variant + phase + i) & 0x1F) << 7;
         offset                      = FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), 8) + 4;
         prim->x2                    = SELF(PartyMember)->screen_x.value - offset;
         prim->y2                    = SELF(PartyMember)->screen_y.value - i * 8;
@@ -215,8 +215,8 @@ MATCH static void BMagic_SilenceDrawColumn(s32 phase) {
         setRGB1(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2]);
         prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x3C0, 0x100);
         prim->clut  = GetClut(0, 0x1FA);
-        setUV4(prim, 0, (i * 8 + SELF(PartyMember)->unk_04 * 2) & 0x1F, 8, (i * 8 + SELF(PartyMember)->unk_04 * 2) & 0x1F, 0, ((i * 8 + SELF(PartyMember)->unk_04 * 2) & 0x1F) + 8, 8,
-               ((i * 8 + SELF(PartyMember)->unk_04 * 2) & 0x1F) + 8);
+        setUV4(prim, 0, (i * 8 + SELF(PartyMember)->pick.variant * 2) & 0x1F, 8, (i * 8 + SELF(PartyMember)->pick.variant * 2) & 0x1F, 0, ((i * 8 + SELF(PartyMember)->pick.variant * 2) & 0x1F) + 8, 8,
+               ((i * 8 + SELF(PartyMember)->pick.variant * 2) & 0x1F) + 8);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_GT4));
     }
 }
@@ -242,17 +242,17 @@ MATCH static void BMagic_SilenceOrbitRun(void) {
 MATCH static void BMagic_SilenceOrbitStart(void) {
     u8 value;
 
-    value                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = value;
+    value                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = value;
     if (!(value & BYTE_MASK)) {
         SELF(PartyMember)->work[0] = 0x100;
         SELF(PartyMember)->work[3] = 4;
         if (SELF(PartyMember)->header.mode != 0) {
             SELF(PartyMember)->param.tick = 0;
-            SELF(PartyMember)->unk_09     = 0;
+            SELF(PartyMember)->arg.count  = 0;
         } else {
             SELF(PartyMember)->param.tick = 8;
-            SELF(PartyMember)->unk_09     = 0x1F;
+            SELF(PartyMember)->arg.count  = 0x1F;
         }
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.step += 1;
@@ -266,7 +266,7 @@ MATCH static void BMagic_SilenceOrbitSpin(void) {
     s32          offset;
 
     SELF(PartyMember)->param.tick += 1;
-    g_ScratchPad.cells.words[1]    = (++SELF(PartyMember)->unk_09 & 0x3F) << 6;
+    g_ScratchPad.cells.words[1]    = (++SELF(PartyMember)->arg.count & 0x3F) << 6;
     g_ScratchPad.cells.words[0]    = SELF(PartyMember)->work[0] -= SELF(PartyMember)->work[3];
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + ((rsin(g_ScratchPad.cells.words[1]) * g_ScratchPad.cells.words[0]) >> 3);
     offset                         = rcos(g_ScratchPad.cells.words[1]) * g_ScratchPad.cells.words[0];
@@ -278,13 +278,13 @@ MATCH static void BMagic_SilenceOrbitSpin(void) {
         work->timer += 1;
     }
     if (SELF(PartyMember)->work[0] == 0) {
-        if (SELF(PartyMember)->unk_04 != 0) {
+        if (SELF(PartyMember)->pick.variant != 0) {
             BATTLE_ACTIVE_WORK->param.tick -= 1;
             SELF(PartyMember)->header.flags = 0;
             SELF(PartyMember)->header.mode  = 0;
             SELF(PartyMember)->header.step  = 0;
-            SELF(PartyMember)->unk_03       = 0;
-            SELF(PartyMember)->unk_04       = 0;
+            SELF(PartyMember)->sub.step     = 0;
+            SELF(PartyMember)->pick.variant = 0;
         } else {
             SELF(PartyMember)->header.step += 1;
         }
@@ -313,8 +313,8 @@ MATCH static void func_801EFCE0(void) {
         SELF(PartyMember)->header.flags = 0;
         SELF(PartyMember)->header.mode  = 0;
         SELF(PartyMember)->header.step  = 0;
-        SELF(PartyMember)->unk_03       = 0;
-        SELF(PartyMember)->unk_04       = 0;
+        SELF(PartyMember)->sub.step     = 0;
+        SELF(PartyMember)->pick.variant = 0;
     }
 }
 
@@ -335,8 +335,8 @@ MATCH static void BMagic_SilenceRiseStart(void) {
     } else {
         SELF(PartyMember)->param.tick = 8;
     }
-    SELF(PartyMember)->unk_09 = 0;
-    SELF(PartyMember)->timer  = 32;
+    SELF(PartyMember)->arg.count = 0;
+    SELF(PartyMember)->timer     = 32;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -344,8 +344,8 @@ MATCH static void func_801EFE90(void) {
     PartyMember* work;
     u8           timer;
 
-    work         = SELF(PartyMember);
-    work->unk_09 = work->unk_09 + 1;
+    work            = SELF(PartyMember);
+    work->arg.count = work->arg.count + 1;
     work->pos.z.fixed -= 0x80000;
     timer                    = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer = timer;
@@ -354,8 +354,8 @@ MATCH static void func_801EFE90(void) {
         SELF(PartyMember)->header.flags = 0;
         SELF(PartyMember)->header.mode  = 0;
         SELF(PartyMember)->header.step  = 0;
-        SELF(PartyMember)->unk_03       = 0;
-        SELF(PartyMember)->unk_04       = 0;
+        SELF(PartyMember)->sub.step     = 0;
+        SELF(PartyMember)->pick.variant = 0;
     }
 }
 
@@ -391,13 +391,13 @@ MATCH static void BMagic_SilenceDrawTriangle(void) {
     if (SELF(PartyMember)->header.mode < 2) {
         g_ScratchPad.cells.words[0] = 0x80;
     } else {
-        g_ScratchPad.cells.words[0] = SELF(PartyMember)->unk_09 * 4 + 0x80;
+        g_ScratchPad.cells.words[0] = SELF(PartyMember)->arg.count * 4 + 0x80;
     }
     setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(ANGLE_45), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(ANGLE_45), g_ScratchPad.cells.words[0]), 0);
     setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(0x600), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(0x600), g_ScratchPad.cells.words[0]), 0);
     setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0xA00), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(0xA00), g_ScratchPad.cells.words[0]), 0);
     RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
-    g_ScratchPad.cells.words[2] = SELF(PartyMember)->timer * D_801F0548[SELF(PartyMember)->unk_04];
+    g_ScratchPad.cells.words[2] = SELF(PartyMember)->timer * D_801F0548[SELF(PartyMember)->pick.variant];
     setRGB0(prim, g_ScratchPad.cells.words[2], 1, g_ScratchPad.cells.words[2]);
     setRGB1(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], 1);
     setRGB2(prim, g_ScratchPad.cells.words[2], 1, g_ScratchPad.cells.words[2]);

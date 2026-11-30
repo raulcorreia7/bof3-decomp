@@ -48,7 +48,7 @@ MATCH static void BMagic_DrainOrbAPlace(void) {
     SELF(PartyMember)->pos.y.fixed = g_BattleSelectedActor->pos.y.fixed - 0x4000;
     SELF(PartyMember)->pos.z.fixed = g_BattleSelectedActor->pos.z.fixed + 0x04000000;
     SELF(PartyMember)->param.tick  = 0x10;
-    SELF(PartyMember)->unk_09      = 0x10;
+    SELF(PartyMember)->arg.count   = 0x10;
     SELF(PartyMember)->timer       = 176;
     SELF(PartyMember)->header.step++;
 }
@@ -59,8 +59,8 @@ MATCH void func_801EEEE4(void) {
 
     COORD_INT(work->pos.z) -= 0x40;
 
-    timer        = work->unk_09 - 1;
-    work->unk_09 = timer;
+    timer           = work->arg.count - 1;
+    work->arg.count = timer;
     if (timer == 0) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -71,14 +71,14 @@ MATCH static void BMagic_DrainOrbARun(void) {
     u8 count;
     u8 value;
 
-    count = SELF(PartyMember)->unk_09;
+    count = SELF(PartyMember)->arg.count;
     if ((count & BYTE_MASK) != 0x20) {
-        SELF(PartyMember)->unk_09 = count + 1;
+        SELF(PartyMember)->arg.count = count + 1;
     }
     value                    = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer = value;
     if ((value & BYTE_MASK) == 0x30) {
-        SELF(PartyMember)->unk_09 = 0;
+        SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -88,9 +88,9 @@ MATCH static void BMagic_DrainOrbASignal(void) {
     u8 count;
     u8 timer_next;
 
-    count = SELF(PartyMember)->unk_09;
+    count = SELF(PartyMember)->arg.count;
     if ((count & BYTE_MASK) != 0x20) {
-        SELF(PartyMember)->unk_09 = count + 1;
+        SELF(PartyMember)->arg.count = count + 1;
     }
     timer_next               = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer = timer_next;
@@ -120,14 +120,14 @@ MATCH static void BMagic_DrainOrbRun(void) {
 MATCH static void func_801EF130(void) {
     u8 timer;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         SELF(PartyMember)->pos.x.fixed = g_BattleActiveActor->pos.x.fixed - 0x4000;
         SELF(PartyMember)->pos.y.fixed = g_BattleActiveActor->pos.y.fixed - 0x4000;
         SELF(PartyMember)->pos.z.fixed = g_BattleActiveActor->pos.z.fixed + 0x04000000;
         SELF(PartyMember)->param.tick  = 0x10;
-        SELF(PartyMember)->unk_09      = 0x10;
+        SELF(PartyMember)->arg.count   = 0x10;
         SELF(PartyMember)->timer       = 0;
         SELF(PartyMember)->header.step += 1;
     }
@@ -139,11 +139,11 @@ MATCH static void BMagic_DrainOrbBDrop(void) {
     u8           timer;
 
     work  = SELF(PartyMember);
-    timer = work->unk_09 - 1;
+    timer = work->arg.count - 1;
     COORD_INT(work->pos.z) -= 64;
-    work->unk_09 = timer;
+    work->arg.count = timer;
     if (timer == 0) {
-        SELF(PartyMember)->unk_09      = 0x20;
+        SELF(PartyMember)->arg.count   = 0x20;
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }
 }
@@ -153,14 +153,14 @@ MATCH static void BMagic_DrainOrbBRun(void) {
     u8 count;
     u8 value;
 
-    count = SELF(PartyMember)->unk_09;
+    count = SELF(PartyMember)->arg.count;
     if (count != 0) {
-        SELF(PartyMember)->unk_09 = count - 1;
+        SELF(PartyMember)->arg.count = count - 1;
     }
     value                    = SELF(PartyMember)->timer + 1;
     SELF(PartyMember)->timer = value;
     if ((value & BYTE_MASK) == 0x80) {
-        SELF(PartyMember)->unk_09 = 0x20;
+        SELF(PartyMember)->arg.count = 0x20;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -169,9 +169,9 @@ MATCH static void func_801EF2BC(void) {
     u8 count;
     u8 timer_next;
 
-    count = SELF(PartyMember)->unk_09;
+    count = SELF(PartyMember)->arg.count;
     if (count != 0) {
-        SELF(PartyMember)->unk_09 = count - 1;
+        SELF(PartyMember)->arg.count = count - 1;
     }
     timer_next               = SELF(PartyMember)->timer + 1;
     SELF(PartyMember)->timer = timer_next;
@@ -221,7 +221,7 @@ MATCH static void BMagic_DrainOrbDraw(void) {
     if (SELF(PartyMember)->header.step >= 2) {
         g_ScratchPad.cells.halves[4] = D_801F02DC[g_ScratchPad.cells.halves[6]];
         g_ScratchPad.cells.halves[0] = *angle + ((rsin(g_ScratchPad.cells.halves[6] << 8) << 2) >> 12);
-        if (SELF(PartyMember)->header.mode != 0 && SELF(PartyMember)->unk_09 != 0) {
+        if (SELF(PartyMember)->header.mode != 0 && SELF(PartyMember)->arg.count != 0) {
             g_ScratchPad.cells.halves[4] = D_801F031C[g_ScratchPad.cells.halves[6]];
             g_ScratchPad.cells.halves[0] = *angle + ((rsin(g_ScratchPad.cells.halves[6] << 8) << 2) >> 12);
         }
@@ -247,7 +247,7 @@ MATCH static void BMagic_DrainOrbDraw(void) {
                     g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[7] + ((rsin(g_ScratchPad.cells.halves[6] << 8) << 2) >> 12);
                 }
                 /* FAKE: a volatile read keeps this arm apart from case 3's equal arm, which cross-jumping merges; best pure C 2 opcode hunks. */
-                hit = SELF(PartyMember)->header.mode != 0 ? ring < FAKE_VOLATILE(u8, SELF(PartyMember)->unk_09) : SELF(PartyMember)->unk_09 < ring;
+                hit = SELF(PartyMember)->header.mode != 0 ? ring < FAKE_VOLATILE(u8, SELF(PartyMember)->arg.count) : SELF(PartyMember)->arg.count < ring;
                 if (hit) {
                     g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[7];
                     g_ScratchPad.cells.halves[4] = D_801F031C[g_ScratchPad.cells.halves[6]];
@@ -260,7 +260,7 @@ MATCH static void BMagic_DrainOrbDraw(void) {
                 } else {
                     g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[7] + ((rsin(g_ScratchPad.cells.halves[6] << 8) << 2) >> 12);
                 }
-                hit = SELF(PartyMember)->header.mode == 0 ? ring < SELF(PartyMember)->unk_09 : SELF(PartyMember)->unk_09 < ring;
+                hit = SELF(PartyMember)->header.mode == 0 ? ring < SELF(PartyMember)->arg.count : SELF(PartyMember)->arg.count < ring;
                 if (hit) {
                     g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[7];
                     g_ScratchPad.cells.halves[4] = D_801F031C[g_ScratchPad.cells.halves[6]];
@@ -318,7 +318,7 @@ MATCH static void BMagic_DrainOrbCPlace(void) {
     SELF(PartyMember)->pos.x.fixed = src->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = src->pos.y.fixed;
     SELF(PartyMember)->pos.z       = src->pos.z;
-    SELF(PartyMember)->unk_09      = 4;
+    SELF(PartyMember)->arg.count   = 4;
     SELF(PartyMember)->timer       = 176;
     SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
 }
@@ -336,11 +336,11 @@ MATCH static void func_801EFD84(void) {
     PartyMember* work;
     PartyMember* active;
 
-    work         = SELF(PartyMember);
-    work->timer  = work->timer - 1;
-    work         = SELF(PartyMember);
-    work->unk_09 = work->unk_09 - 1;
-    if (work->unk_09 == 4) {
+    work            = SELF(PartyMember);
+    work->timer     = work->timer - 1;
+    work            = SELF(PartyMember);
+    work->arg.count = work->arg.count - 1;
+    if (work->arg.count == 4) {
         active             = BATTLE_ACTIVE_WORK;
         active->param.tick = active->param.tick - 1;
         Effect_Reset();
@@ -358,14 +358,14 @@ MATCH static void func_801EFE88(void) {
     PartyMember* src;
     u8           timer;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
         src                            = g_BattleActiveActor;
         SELF(PartyMember)->pos.x.fixed = src->pos.x.fixed;
         SELF(PartyMember)->pos.y.fixed = src->pos.y.fixed;
         SELF(PartyMember)->pos.z       = src->pos.z;
-        SELF(PartyMember)->unk_09      = 4;
+        SELF(PartyMember)->arg.count   = 4;
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }
 }
@@ -385,11 +385,11 @@ MATCH static void func_801EFFB0(void) {
     PartyMember* work;
     PartyMember* active;
 
-    work         = SELF(PartyMember);
-    work->timer  = work->timer + 1;
-    work         = SELF(PartyMember);
-    work->unk_09 = work->unk_09 - 1;
-    if (work->unk_09 == 4) {
+    work            = SELF(PartyMember);
+    work->timer     = work->timer + 1;
+    work            = SELF(PartyMember);
+    work->arg.count = work->arg.count - 1;
+    if (work->arg.count == 4) {
         active             = BATTLE_ACTIVE_WORK;
         active->param.tick = active->param.tick - 1;
         Effect_Reset();
@@ -407,7 +407,7 @@ MATCH static void BMagic_DrainOrbDrawDisc(void) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 << 4;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count << 4;
     g_ScratchPadVectors[2].vx    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[2].vy    = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);
 

@@ -10,7 +10,7 @@ MATCH static void Effect_AppearAtTarget(void) {
     work->pos.x.fixed = actor->pos.x.fixed;
     work->pos.y.fixed = actor->pos.y.fixed;
     z                 = actor->pos.z.fixed;
-    work->unk_09      = 0;
+    work->arg.count   = 0;
     work->pos.z.fixed = z;
     SELF(PartyMember)->header.step += 1;
 }

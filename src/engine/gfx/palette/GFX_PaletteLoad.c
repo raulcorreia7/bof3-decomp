@@ -1,7 +1,7 @@
 #include "engine/slus/slus.h"
 
 /* An actor palette goes to GAME_PALETTE_STAGE + slot * 0x40 (arena row 15), so slot n's CLUT is VRAM (32 n mod 256, 495 + 32 n / 256); the second copy is the working copy. */
-MATCH void GFX_PaletteLoad(u8* dst, s32 field) {
+MATCH void GFX_PaletteLoad(u8* dest, s32 field) {
     u8* record;
     u8* table;
     u8* src;
@@ -12,12 +12,12 @@ MATCH void GFX_PaletteLoad(u8* dst, s32 field) {
     record = (u8*)SELF(Actor)->unk_4C;
     table  = record + *(u32*)(record + 4);
     src    = table + *(u32*)(table + (field & BYTE_MASK) * 4);
-    second = dst + 0x4000;
+    second = dest + 0x4000;
     for (index = 0; index < 32; index++) {
-        value      = *(u16*)src;
-        *(u16*)dst = value;
+        value       = *(u16*)src;
+        *(u16*)dest = value;
         src += 2;
-        dst += 2;
+        dest += 2;
         *(u16*)second = value;
         second += 2;
     }

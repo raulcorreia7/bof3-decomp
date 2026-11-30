@@ -11,7 +11,7 @@ MATCH void func_801F3FF8(s16 x, s16 y) {
 }
 
 /* func_801F40AC */
-MATCH void Area_RunMode_801F40AC(void) {
+MATCH static void Area_RunMode_801F40AC(void) {
     SYS_DISPATCH_BYTE(D_801F5010, SELF(Actor)->header.mode);
 }
 
@@ -43,11 +43,11 @@ MATCH void Actor_Fly(void) {
 }
 
 /* func_801F4500 */
-MATCH void Area_RunMode2(void) {
+MATCH static void Area_RunMode2(void) {
     SYS_DISPATCH_BYTE(g_AreaMode2Handlers, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F4544(void) {
+MATCH static void func_801F4544(void) {
     u8* scratch;
     s32 row_offset;
     s32 map_offset;

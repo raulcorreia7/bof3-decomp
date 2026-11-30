@@ -4,8 +4,8 @@
 MATCH static void Effect_CountUpByTwoAndStep(void) {
     u8 timer;
 
-    timer                     = SELF(PartyMember)->unk_09 + 2;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count + 2;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 16) {
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }

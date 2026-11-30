@@ -419,7 +419,7 @@ MATCH void Battle_SetPoisonDamage(u32 battler_index) {
 
 MATCH static void func_801DCFD0(void) {
     Cpy16* src;
-    Cpy16* dst;
+    Cpy16* dest;
     Cpy16* end;
     u32    index;
     s32    member_offset;
@@ -430,17 +430,17 @@ MATCH static void func_801DCFD0(void) {
         do {
             party_slot    = index & BYTE_MASK;
             member_offset = party_slot * BATTLE_PARTY_STRIDE;
-            dst           = (Cpy16*)(&g_Characters[g_Game.members[party_slot].character_index]);
+            dest          = (Cpy16*)(&g_Characters[g_Game.members[party_slot].character_index]);
             src           = (Cpy16*)(D_80145F04 + member_offset);
             end           = (Cpy16*)(((u8*)src) + 0xA0u);
             do {
-                *dst = *src;
+                *dest = *src;
                 src += 1;
-                dst += 1;
+                dest += 1;
             } while (src != end);
             /* Copy the final word after the 0xA0-byte row sequence. */
             /* FAKE: the block holds this store in place; without it the match is 63.83%. */
-            COPY_TAIL_WORD(dst, src);
+            COPY_TAIL_WORD(dest, src);
             index += 1;
         } while (((index & BYTE_MASK)) < (g_PartySize));
     }
@@ -457,20 +457,20 @@ MATCH void func_801DD08C(void) {
         u32    work_offset;
         u8     template_index;
         Cpy16* src;
-        Cpy16* dst;
+        Cpy16* dest;
         Cpy16* end;
 
         work_offset    = index * 0x140u;
         template_index = g_Game.members[index].character_index;
         src            = (Cpy16*)(&g_Characters[template_index]);
-        dst            = (Cpy16*)(g_Game.members[0].chr.name + work_offset);
+        dest           = (Cpy16*)(g_Game.members[0].chr.name + work_offset);
         end            = src + 10;
         do {
-            *dst = *src;
+            *dest = *src;
             src++;
-            dst++;
+            dest++;
         } while (src != end);
-        *(u32*)dst = *(u32*)src;
+        *(u32*)dest = *(u32*)src;
         /* FAKE: FAKE_BARRIER holds the trailing-word copy before the increment;
          * without it the load-delay nop slot is filled by the increment. */
         FAKE_BARRIER();

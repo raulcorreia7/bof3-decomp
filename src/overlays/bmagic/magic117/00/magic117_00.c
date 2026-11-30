@@ -10,7 +10,7 @@ MATCH static void BMagic_RestTintSet(void) {
     actor = &g_Battle.selected_actor;
     GFX_PaletteFreeFadeTarget(*actor);
     SELF(PartyMember)->param.tick = GFX_PaletteAllocFade(*actor, 0, 0, 0, 1);
-    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->timer      = 2;
     SELF(PartyMember)->header.mode += 1;
 }
@@ -21,7 +21,7 @@ MATCH static void Effect_BrightenPalette(void) {
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.r++;
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.g++;
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.b++;
-    if (++SELF(PartyMember)->unk_09 == 0x10) {
+    if (++SELF(PartyMember)->arg.count == 0x10) {
         SELF(PartyMember)->header.mode++;
     }
 }
@@ -31,7 +31,7 @@ MATCH static void BMagic_RestDim(void) {
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.r--;
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.g--;
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.b--;
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         if (--SELF(PartyMember)->timer != 0) {
             SELF(PartyMember)->header.mode--;
         } else {
@@ -58,7 +58,7 @@ MATCH static void func_801EF0F8(void) {
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.r--;
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.g--;
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.b--;
-    if (++SELF(PartyMember)->unk_09 == 0x10) {
+    if (++SELF(PartyMember)->arg.count == 0x10) {
         SELF(PartyMember)->header.mode++;
     }
 }
@@ -68,7 +68,7 @@ MATCH static void BMagic_RestLighten(void) {
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.r++;
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.g++;
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.b++;
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         GFX_PaletteFreeFadeTarget(g_Battle.selected_actor);
         Battle_FadePoisonedBattler(g_Battle.target_selector);
         SELF(PartyMember)->header.mode++;

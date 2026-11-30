@@ -114,8 +114,8 @@ MATCH void Battle_StartEscapeScroll(void) {
                 g_Game.members[index].header.mode         = 2;
                 state                                     = g_Game.members[index].facing;
                 g_Game.members[index].header.step         = 0;
-                g_Game.members[index].unk_03              = 0;
-                g_Game.members[index].unk_04              = 0;
+                g_Game.members[index].sub.step            = 0;
+                g_Game.members[index].pick.work           = 0;
                 g_Game.members[index].facing              = state ^ 0x2;
             }
             count++;

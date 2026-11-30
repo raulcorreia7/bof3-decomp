@@ -12,7 +12,7 @@ MATCH static void Effect_DarkenPalette(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b--;
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         GFX_PaletteFreeFadeTarget(g_Battle.selected_actor);
         SELF(PartyMember)->header.mode++;
     }
@@ -56,16 +56,16 @@ MATCH static void func_801EF3F4(void) {
     PartyMember* work;
     u8           timer;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
-        SELF(PartyMember)->unk_04 = g_BattleEffectBattler->unk_04;
-        work                      = SELF(PartyMember);
-        work->pos.x.fixed         = g_BattleEffectBattler->pos.x.fixed;
-        work->pos.y.fixed         = g_BattleEffectBattler->pos.y.fixed;
-        work->pos.z.fixed         = g_BattleEffectBattler->pos.z.fixed + 0x00C00000;
-        SELF(PartyMember)->unk_09 = 0;
-        SELF(PartyMember)->timer  = 60;
+        SELF(PartyMember)->pick.variant = g_BattleEffectBattler->pick.variant;
+        work                            = SELF(PartyMember);
+        work->pos.x.fixed               = g_BattleEffectBattler->pos.x.fixed;
+        work->pos.y.fixed               = g_BattleEffectBattler->pos.y.fixed;
+        work->pos.z.fixed               = g_BattleEffectBattler->pos.z.fixed + 0x00C00000;
+        SELF(PartyMember)->arg.count    = 0;
+        SELF(PartyMember)->timer        = 60;
         SELF(PartyMember)->header.step++;
     }
 }
@@ -76,10 +76,10 @@ MATCH static void func_801EF4A8(void) {
     u8           i;
     u8           slot;
 
-    tick                      = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = tick;
+    tick                         = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = tick;
     if (tick == 16) {
-        for (i = 0; i < D_801F049C[SELF(PartyMember)->unk_04]; i++) {
+        for (i = 0; i < D_801F049C[SELF(PartyMember)->pick.variant]; i++) {
             slot = BMagic_AllocEffect();
             if (slot != GAME_NONE) {
                 battler                                = g_BattleEffectBattler;
@@ -107,7 +107,7 @@ MATCH static void func_801EF698(void) {
 
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 1, sizeof(DR_MODE));
-    if (SELF(PartyMember)->unk_04 != 0) {
+    if (SELF(PartyMember)->pick.variant != 0) {
         height = 0x60;
         half_w = 0x38;
     } else {
@@ -115,7 +115,7 @@ MATCH static void func_801EF698(void) {
         half_w = 0x18;
     }
     prim                         = GFX_CURSOR(POLY_FT4);
-    g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_09 << 3;
+    g_ScratchPad.cells.halves[3] = SELF(PartyMember)->arg.count << 3;
     x                            = SELF(PartyMember)->screen_x.value;
     y                            = SELF(PartyMember)->screen_y.value;
     SetPolyFT4(prim);
@@ -123,7 +123,7 @@ MATCH static void func_801EF698(void) {
     setXY4(prim, x - half_w, y - height, x + half_w, y - height, x - half_w, y, x + half_w, y);
     prim->tpage = GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 0x340, 0x100);
     prim->clut  = GetClut(0, 0x1FA);
-    if (SELF(PartyMember)->unk_04 != 0) {
+    if (SELF(PartyMember)->pick.variant != 0) {
         setUVWH(prim, 8, 8, 112, 96);
     } else {
         setUVWH(prim, 0x78, 8, 48, 64);
@@ -145,8 +145,8 @@ MATCH static void func_801EFA60(void) {
     u8   count;
     u8   phase;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         if (SELF(PartyMember)->param.tick == 0) {
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x01));
@@ -164,7 +164,7 @@ MATCH static void func_801EFA60(void) {
         SELF(PartyMember)->unk_5D      = (RANDOM_MASK(7)) + 6;
         SELF(PartyMember)->unk_5E      = (RANDOM_MASK(7)) + 6;
         SELF(PartyMember)->unk_5F      = (RANDOM_MASK(7)) + 6;
-        SELF(PartyMember)->unk_09      = 0;
+        SELF(PartyMember)->arg.count   = 0;
         SELF(PartyMember)->timer       = 16;
         SELF(PartyMember)->header.step += 1;
     }

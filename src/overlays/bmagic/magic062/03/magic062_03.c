@@ -7,7 +7,7 @@
 /* func_801EEC94 */
 MATCH static void BMagic_CelerityStart(void) {
     PartyMember* actor;
-    u16*         dst;
+    u16*         dest;
     u16*         src;
     PartyMember* owner;
     PartyMember* spawner;
@@ -20,7 +20,7 @@ MATCH static void BMagic_CelerityStart(void) {
     SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
     SELF(PartyMember)->param.tick  = 0;
-    SELF(PartyMember)->unk_09      = 16;
+    SELF(PartyMember)->arg.count   = 16;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, 74);
     owner                              = SELF(PartyMember);
@@ -39,13 +39,13 @@ MATCH static void BMagic_CelerityStart(void) {
         g_BattleEffects[slot].unk_04       = i;
         g_BattleEffects[slot].arg.unk_09   = i * 8 + 1;
         g_BattleEffects[slot].target.party = spawner;
-        g_BattleEffects[slot].unk_0A       = SELF(PartyMember)->unk_09;
+        g_BattleEffects[slot].unk_0A       = SELF(PartyMember)->arg.count;
         SELF(PartyMember)->param.tick += 1;
     }
-    BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
+    BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     for (; i < 16; i++) {
-        dst[i]      = src[i];
-        dst[i + 16] = src[i + 16];
+        dest[i]      = src[i];
+        dest[i + 16] = src[i + 16];
     }
     g_GfxPalettePending = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));

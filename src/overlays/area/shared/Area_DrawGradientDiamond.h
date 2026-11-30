@@ -2,7 +2,7 @@
 /* func_801F3ECC (area016), func_801F3E00 (area033), func_801F3ECC (area045), func_801F3F04 (area065), func_801F3F00
    (area087), func_801F4A30 (area088), func_801F3F90 (area104), func_801F3ED0 (area115), func_801F3EE4 (area121),
    func_801F3E3C (area151), func_801F3D90 (area152) */
-MATCH void Area_DrawGradientDiamond(s16 x, s16 y) {
+MATCH static void Area_DrawGradientDiamond(s16 x, s16 y) {
     MATRIX   matrix;
     long     depth;
     long     flag;

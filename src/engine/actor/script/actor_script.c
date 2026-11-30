@@ -5,7 +5,7 @@
 MATCH void Script_CopyRecord(u32 record_index, u8* staging, u32 size) {
     /* FAKE: unused frame, 8 bytes. */
     FAKE_STACK_PADS(u8, 8);
-    u8* dst;
+    u8* dest;
     s32 count;
     s32 copy_size;
     s32 i;
@@ -13,22 +13,22 @@ MATCH void Script_CopyRecord(u32 record_index, u8* staging, u32 size) {
     Actor_SelectSprite(record_index & BYTE_MASK);
     count     = size & HALF_MASK;
     copy_size = count * SELF(Actor)->work[2];
-    dst       = staging + copy_size;
+    dest      = staging + copy_size;
     i         = 0;
     if (count != 0) {
         do {
-            dst[i] = SELF(Actor)->script[i];
+            dest[i] = SELF(Actor)->script[i];
             i++;
         } while (i < count);
     }
-    SELF(Actor)->script = dst;
+    SELF(Actor)->script = dest;
 }
 
-/* Copies the `value`-selected area-script record into `dst` through Script_CopyRecord and re-arms the staged entry: the staged position at 0x58 is reused two entries back when the staged index (0x4B) already equals `value`, otherwise `value` becomes the index and the position restarts at zero. */
-MATCH void Script_Switch(u8 value, u8* dst, s32 size) {
+/* Copies the `value`-selected area-script record into `dest` through Script_CopyRecord and re-arms the staged entry: the staged position at 0x58 is reused two entries back when the staged index (0x4B) already equals `value`, otherwise `value` becomes the index and the position restarts at zero. */
+MATCH void Script_Switch(u8 value, u8* dest, s32 size) {
     s32 current;
 
-    Script_CopyRecord(value, dst, (u16)size);
+    Script_CopyRecord(value, dest, (u16)size);
     if (SELF(Actor)->script_record == value) {
         current = SELF(Actor)->script_pc - 2;
     } else {

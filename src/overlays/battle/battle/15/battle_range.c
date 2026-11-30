@@ -404,7 +404,7 @@ MATCH void Battle_SetCellPaletteStp(PaletteOwner* record) {
         base = quotient + 0x10;
     }
     for (i = 1; i < (s_BattleCellRowCount[record->palette_type] << 4); i++) {
-        clut = (u32)g_GraphicsPaletteDst + ((base & BYTE_MASK) << 9);
+        clut = (u32)g_GraphicsPaletteDest + ((base & BYTE_MASK) << 9);
         *(u16*)(clut + ((product & BYTE_MASK) + i) * 2) |= PSX_COLOR_STP_BIT;
     }
     g_GfxPalettePending = 1;
@@ -433,7 +433,7 @@ MATCH static void Battle_ClearCellPaletteStp(PaletteOwner* record) {
         base = quotient + 0x10;
     }
     for (i = 1; i < (s_BattleCellRowCount[record->palette_type] << 4); i++) {
-        clut = (u32)g_GraphicsPaletteDst + ((base & BYTE_MASK) << 9);
+        clut = (u32)g_GraphicsPaletteDest + ((base & BYTE_MASK) << 9);
         *(u16*)(clut + ((product & BYTE_MASK) + i) * 2) &= 0x7FFF;
     }
     g_GfxPalettePending = 1;
@@ -467,7 +467,7 @@ MATCH void Battle_ClearCellPaletteEntry(u8* record) {
     if (flags & 0x4) {
         row = quotient + 0x10;
     }
-    clut                               = g_GraphicsPaletteDst + ((row & BYTE_MASK) << 8);
+    clut                               = g_GraphicsPaletteDest + ((row & BYTE_MASK) << 8);
     clut[(product & BYTE_MASK) + 0x1F] = 0;
     g_GfxPalettePending                = 1;
 }
@@ -495,7 +495,7 @@ MATCH u32 Battle_CopyCellPalette(PaletteOwner* record) {
         base = quotient + 0x10;
     }
     for (i = 0; i < (s_BattleCellRowCount[record->palette_type] << 4); i++) {
-        clut                        = (u32)g_GraphicsPaletteDst + ((base & BYTE_MASK) << 9);
+        clut                        = (u32)g_GraphicsPaletteDest + ((base & BYTE_MASK) << 9);
         *(u16*)(0x80037C00 + i * 2) = *(u16*)(clut + ((product & BYTE_MASK) + i) * 2);
     }
     g_GfxPalettePending = 1;
@@ -505,14 +505,14 @@ MATCH u32 Battle_CopyCellPalette(PaletteOwner* record) {
 /* func_800AFC54 */
 MATCH static void Battle_CopyPalette(void) {
     u32        i;
-    u16*       dst;
+    u16*       dest;
     const u16* src;
 
-    i   = 0u;
-    dst = MEM_PTR(u16, 0x80037C00u);
-    src = MEM_PTR(const u16, 0x80033C00u);
+    i    = 0u;
+    dest = MEM_PTR(u16, 0x80037C00u);
+    src  = MEM_PTR(const u16, 0x80033C00u);
     do {
-        *dst++ = *src++;
+        *dest++ = *src++;
         i++;
     } while (i < 256u);
     g_GfxPalettePending = 1u;

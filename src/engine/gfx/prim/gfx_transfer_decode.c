@@ -36,28 +36,28 @@ MATCH void GFX_UpdateTransferQueue(void) {
 
 /* Expands packed RGB555 pixel pairs into RGB24 bytes, then uploads the result and advances the shared image cursor past the aligned block. */
 MATCH void GFX_ExpandRgb555(u32* pixels, RECT rect) {
-    u8* dst;
+    u8* dest;
     u32 color;
     s32 count;
     s32 remaining;
 
     count     = rect.w * rect.h * 2;
-    dst       = (u8*)g_GfxUploadCursor;
+    dest      = (u8*)g_GfxUploadCursor;
     remaining = count;
     while (remaining > 0) {
-        color  = *pixels++;
-        dst[0] = PSX_COLOR_R(color);
+        color   = *pixels++;
+        dest[0] = PSX_COLOR_R(color);
         color >>= 5;
-        dst[1] = PSX_COLOR_R(color);
+        dest[1] = PSX_COLOR_R(color);
         color >>= 5;
-        dst[2] = PSX_COLOR_R(color);
+        dest[2] = PSX_COLOR_R(color);
         color >>= 6;
-        dst[3] = PSX_COLOR_R(color);
+        dest[3] = PSX_COLOR_R(color);
         color >>= 5;
-        dst[4] = PSX_COLOR_R(color);
+        dest[4] = PSX_COLOR_R(color);
         color >>= 5;
-        dst[5] = PSX_COLOR_R(color);
-        dst += 6;
+        dest[5] = PSX_COLOR_R(color);
+        dest += 6;
         remaining -= 6;
     }
     LoadImage(&rect, (u_long*)g_GfxUploadCursor);
@@ -76,7 +76,7 @@ MATCH void GFX_ExpandRgb555(u32* pixels, RECT rect) {
 /* Decodes the LZSS stream after the packed record's first word (512-byte scratchpad ring starting at 494, 12-bit positions, 3-18 byte copies) into the shared image cursor, then uploads the result and advances the cursor past the aligned block. */
 MATCH void GFX_DecodeLzss(u32* packed, RECT rect) {
     u8* src;
-    u8* dst;
+    u8* dest;
     u8* ring;
     u32 count;
     u32 written;
@@ -89,7 +89,7 @@ MATCH void GFX_DecodeLzss(u32* packed, RECT rect) {
 
     written = 0;
     src     = (u8*)(packed + 1);
-    dst     = (u8*)g_GfxUploadCursor;
+    dest    = (u8*)g_GfxUploadCursor;
     ring    = SP_PTR(u8, 0);
     count   = rect.w * rect.h * 2;
     for (i = LZSS_RING_START - 1; i >= 0; i--) {
@@ -109,7 +109,7 @@ MATCH void GFX_DecodeLzss(u32* packed, RECT rect) {
             do {
                 c = *src++;
                 written++;
-                *dst++    = c;
+                *dest++   = c;
                 ring[r++] = c;
                 r &= LZSS_RING_MASK;
             } while (0);
@@ -121,7 +121,7 @@ MATCH void GFX_DecodeLzss(u32* packed, RECT rect) {
             for (k = 0; k <= len; k++) {
                 written++;
                 c         = ring[(i + k) & LZSS_RING_MASK];
-                *dst++    = c;
+                *dest++   = c;
                 ring[r++] = c;
                 r &= LZSS_RING_MASK;
             }

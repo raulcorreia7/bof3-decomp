@@ -1,20 +1,27 @@
 /* area170: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area170_13.h"
 
+static void func_801F31DC(s32 x, s32 y);
+static void Area_HeShellsDrawMode(u16 line_index);
+static void Area_HeShellsFillQuad(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2, s16 x3, s16 y3, u8 r, u8 g, u8 b, u8 semi_trans);
+static void Area_HeShellsDrawLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b, u8 semi_trans);
+static void func_801F388C(s32 x, s32 y, s8 type);
+static void Area_HeShellsFillTriangle(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2, u8 r, u8 g, u8 b, u8 semi_trans);
+
 /* func_801F2CF8 */
-MATCH void Area_HeShellsDialRun(void) {
+MATCH static void Area_HeShellsDialRun(void) {
     SYS_DISPATCH_BYTE(D_801F57BC, SELF(Actor)->header.mode);
 }
 
 /* func_801F2D3C */
-MATCH void Area_HeShellsDialStart(void) {
+MATCH static void Area_HeShellsDialStart(void) {
     SELF(Actor)->header.mode++;
     SELF(Actor)->screen_x = 5;
     SELF(Actor)->unk_4C   = (s32)&D_801F5990[SELF(Actor)->work[3]];
 }
 
 /* func_801F2D80 */
-MATCH void Area_HeShellsDialInput(void) {
+MATCH static void Area_HeShellsDialInput(void) {
     Actor* work;
     u8     old;
 
@@ -50,20 +57,20 @@ MATCH void Area_HeShellsDialInput(void) {
     func_801F31DC(LOH(SELF(Actor)->screen_x), SELF(Actor)->screen_y);
 }
 
-MATCH void func_801F2F48(void) {
+MATCH static void func_801F2F48(void) {
     Area_HeShellsSetMap();
     SELF(Actor)->header.mode++;
 }
 
 /* func_801F2F80 */
-MATCH void Area_ClearActor(void) {
+MATCH static void Area_ClearActor(void) {
     Actor_Clear();
 }
 
 /* Draws the glyph panel at (x, y): a 90 by 70 box, ten column and eight row lines, then the
  * 9 by 7 glyph grid that starts at the phase column of the glyph sheet. */
 /* func_801F2FA0 */
-MATCH void Area_HeShellsDrawDial(s16 x, s16 y, s8* glyphs, u8 phase) {
+MATCH static void Area_HeShellsDrawDial(s16 x, s16 y, s8* glyphs, u8 phase) {
     s16 px;
     s16 py;
     u8  column;
@@ -96,7 +103,7 @@ MATCH void Area_HeShellsDrawDial(s16 x, s16 y, s8* glyphs, u8 phase) {
 
 /* Draws the three glyph panels, the arrow between them and, every other frame, the row bars of
  * the panel SELF(Actor)->work[3] selects. */
-MATCH void func_801F31DC(s32 x, s32 y) {
+MATCH static void func_801F31DC(s32 x, s32 y) {
     s32 panel_x;
     s32 offset;
     s16 left;
@@ -136,7 +143,7 @@ MATCH void func_801F31DC(s32 x, s32 y) {
 }
 
 /* func_801F3594 */
-MATCH void Area_HeShellsFillQuad(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2, s16 x3, s16 y3, u8 r, u8 g, u8 b, u8 semi_trans) {
+MATCH static void Area_HeShellsFillQuad(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2, s16 x3, s16 y3, u8 r, u8 g, u8 b, u8 semi_trans) {
     POLY_F4* prim;
 
     prim = GFX_CURSOR(POLY_F4);
@@ -148,7 +155,7 @@ MATCH void Area_HeShellsFillQuad(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2,
 }
 
 /* func_801F3698 */
-MATCH void Area_HeShellsFillTriangle(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2, u8 r, u8 g, u8 b, u8 semi_trans) {
+MATCH static void Area_HeShellsFillTriangle(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2, u8 r, u8 g, u8 b, u8 semi_trans) {
     POLY_F3* prim;
 
     prim = GFX_CURSOR(POLY_F3);
@@ -162,7 +169,7 @@ MATCH void Area_HeShellsFillTriangle(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16
 }
 
 /* func_801F3774 */
-MATCH void Area_HeShellsDrawLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b, u8 semi_trans) {
+MATCH static void Area_HeShellsDrawLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b, u8 semi_trans) {
     LINE_F2* line;
 
     line = GFX_CURSOR(LINE_F2);
@@ -174,11 +181,11 @@ MATCH void Area_HeShellsDrawLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 
 }
 
 /* func_801F3838 */
-MATCH void Area_HeShellsDrawMode(u16 line_index) {
+MATCH static void Area_HeShellsDrawMode(u16 line_index) {
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_4BIT, line_index & BYTE_MASK, 896, 256));
 }
 
-MATCH void func_801F388C(s32 x, s32 y, s8 type) {
+MATCH static void func_801F388C(s32 x, s32 y, s8 type) {
     if (type == 1) {
         Area_HeShellsDrawLine(x + 2, y + 5, x + 8, y + 5, 0xC8, 0, 0, 0);
         Area_HeShellsDrawLine(x + 5, y + 2, x + 5, y + 8, 0xC8, 0, 0, 0);
@@ -233,14 +240,14 @@ MATCH void Area_HeShellsSetMap(void) {
 }
 
 /* func_801F3BE8 */
-MATCH void Area_HeShellsLiftRun(void) {
+MATCH static void Area_HeShellsLiftRun(void) {
     SYS_DISPATCH_BYTE(D_801F57BC + 0xD0, SELF(Actor)->header.step);
 }
 
 #include "overlays/area/shared/func_801F2C48.h"
 
 /* func_801F3C2C */
-MATCH void Area_HeShellsLiftStart(void) {
+MATCH static void Area_HeShellsLiftStart(void) {
     Actor* work;
     Actor* cell;
     Actor* actor;

@@ -1,5 +1,10 @@
 #include "area032_13.h"
 
+static void func_801F3728(void);
+static void func_801F378C(void);
+static void func_801F3844(void);
+static void func_801F3920(void);
+
 /* Handlers selected by work byte +0x04. */
 static const Callback g_AreaSubStepHandlers[2] = {
     func_801F3728,
@@ -12,7 +17,7 @@ static const Callback D_801F4908[2] = {
 
 #include "shared/Actor_FreePaletteFades.h"
 
-MATCH void func_801F363C(void) {
+MATCH static void func_801F363C(void) {
     u8* previous;
 
     MESSAGE_REQUEST_CLEAR();
@@ -27,11 +32,11 @@ MATCH void func_801F363C(void) {
 #include "overlays/area/shared/UI_MessageClear.h"
 
 /* func_801F36E4 */
-MATCH void Area_RunSubStep(void) {
+MATCH static void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
 }
 
-MATCH void func_801F3728(void) {
+MATCH static void func_801F3728(void) {
     u16* counter;
     s32  value;
     u8   flag;
@@ -51,7 +56,7 @@ MATCH void func_801F3728(void) {
     *counter -= 2;
 }
 
-MATCH void func_801F378C(void) {
+MATCH static void func_801F378C(void) {
     Actor* slot;
     u16    counter;
 
@@ -66,11 +71,11 @@ MATCH void func_801F378C(void) {
 }
 
 /* func_801F3800 */
-MATCH void Area_RunSubStep_801F3800(void) {
+MATCH static void Area_RunSubStep_801F3800(void) {
     SYS_DISPATCH_BYTE(D_801F4908, SELF(Actor)->work[1]);
 }
 
-MATCH void func_801F3844(void) {
+MATCH static void func_801F3844(void) {
     /* FAKE: v1 pin keeps slot pointer live; unpinned spills to a1. */
     FAKE_REG(Actor*, work, "v1");
     Actor* slot;
@@ -97,7 +102,7 @@ MATCH void func_801F3844(void) {
     base->unk_7E -= 2;
 }
 
-MATCH void func_801F3920(void) {
+MATCH static void func_801F3920(void) {
     Actor* work;
     Actor* slot;
 
@@ -146,7 +151,7 @@ MATCH void func_801F3A78(void) {
     g_SpawnedActors[SELF(Actor)->param.unk_0B].layer        = 0x78;
 }
 
-MATCH void func_801F3C18(void) {
+MATCH static void func_801F3C18(void) {
     u8 value;
 
     value                     = Actor_FindFreeSpawned();
@@ -171,7 +176,7 @@ MATCH void func_801F3D28(void) {
 
 /* Original passes no mode argument; declared arg-less to match. */
 
-MATCH void func_801F3DCC(void) {
+MATCH static void func_801F3DCC(void) {
     u8 index;
 
     index                     = Actor_FindFreeSpawned();

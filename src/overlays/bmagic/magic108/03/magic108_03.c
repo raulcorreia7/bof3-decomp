@@ -67,7 +67,7 @@ MATCH static void BMagic_HypnotizeChildInit(void) {
     SELF(PartyMember)->pos.y.fixed = battler->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = battler->pos.z.fixed + TO_COORD(192);
     SELF(PartyMember)->param.tick  = 0;
-    SELF(PartyMember)->unk_09      = 0;
+    SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->header.mode += 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
@@ -187,7 +187,7 @@ MATCH static void BMagic_HypnotizeDrawRays(void) {
     semi                        = SELF(PartyMember)->header.mode == 5;
     g_ScratchPad.cells.words[0] = 0;
     setVector(&g_ScratchPadVectors[0], SELF(PartyMember)->timer, FIXED_MUL(rcos(0), g_ScratchPad.cells.words[0]), FIXED_MUL(rsin(0), g_ScratchPad.cells.words[0]));
-    for (i = 1; g_ScratchPad.cells.words[0] < SELF(PartyMember)->unk_09; i++) {
+    for (i = 1; g_ScratchPad.cells.words[0] < SELF(PartyMember)->arg.count; i++) {
         tpage = getTPage(TPAGE_DEPTH_4BIT, semi, 320, 256);
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(DR_MODE));

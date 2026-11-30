@@ -35,7 +35,7 @@ typedef enum ActorScriptGroup {
 /* func_8014D54C */
 void        Script_CopyRecord(u32 record_index, u8* staging, u32 size);
 /* func_8014D5F0 */
-void        Script_Switch(u8 value, u8* dst, s32 size);
+void        Script_Switch(u8 value, u8* dest, s32 size);
 /* func_8014D664 */
 void        Script_Stage(s32 script_index, s32 position, u8* staging, s32 size);
 /* func_8014D6B8 */

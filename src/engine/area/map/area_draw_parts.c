@@ -116,7 +116,7 @@ MATCH void func_801576FC(u8* record) {
     AreaPatchWord* list = (AreaPatchWord*)record;
     AreaPatchWord* entry;
     POLY_FT4*      prim;
-    u32*           dst;
+    u32*           dest;
     u32*           slot;
     u32*           cells;
     u32            word;
@@ -144,8 +144,8 @@ MATCH void func_801576FC(u8* record) {
         row    = word & 0xFF;
         switch (word >> 24) {
             case 0:
-                dst   = &AREA_MAP_TILES[*(AREA_MAP_GRID + column + row * AREA_MAP_BUNDLE->width)];
-                slot  = dst + ((word >> 16) & 0xF);
+                dest  = &AREA_MAP_TILES[*(AREA_MAP_GRID + column + row * AREA_MAP_BUNDLE->width)];
+                slot  = dest + ((word >> 16) & 0xF);
                 *slot = entry[cond + 1].word;
                 i++;
             case 1:
@@ -320,10 +320,10 @@ MATCH void Area_BundleRunOpcodes(void) {
     }
 }
 
-/* Walks the bundle record list from g_AreaMapBundle.record_list_offset: a 0x80 record picks the sub-record that the g_FrameCount serial modulo the low byte selects and copies its eight palette words to g_GraphicsPaletteDst, raising the palette stage serial. */
+/* Walks the bundle record list from g_AreaMapBundle.record_list_offset: a 0x80 record picks the sub-record that the g_FrameCount serial modulo the low byte selects and copies its eight palette words to g_GraphicsPaletteDest, raising the palette stage serial. */
 MATCH void Area_PaletteCycle(void) {
     u32* record;
-    u32* dst;
+    u32* dest;
     u32* src;
     u32  header;
     u32  entry;
@@ -345,11 +345,11 @@ MATCH void Area_PaletteCycle(void) {
             do {
                 entry = *src++;
             } while ((s32)(entry >> 24) < select);
-            i   = 0;
-            dst = (u32*)((u8*)g_GraphicsPaletteDst + (((entry >> 4) & BYTE_MASK) << 9) + ((entry & 0xF) << 5));
-            src = (u32*)((u8*)g_GraphicsPaletteDst + (((entry >> 16) & BYTE_MASK) << 9) + ((entry >> 7) & 0x1E0));
+            i    = 0;
+            dest = (u32*)((u8*)g_GraphicsPaletteDest + (((entry >> 4) & BYTE_MASK) << 9) + ((entry & 0xF) << 5));
+            src  = (u32*)((u8*)g_GraphicsPaletteDest + (((entry >> 16) & BYTE_MASK) << 9) + ((entry >> 7) & 0x1E0));
             do {
-                *dst++ = *src++;
+                *dest++ = *src++;
                 i++;
             } while (i < 8);
             g_GfxPalettePending = 1;
@@ -401,19 +401,19 @@ MATCH void Area_PaletteApplyTint(s32 column_mask, s32 row_mask, s32 red, s32 gre
     s32  g;
     s32  b;
     u16* src;
-    u16* dst;
+    u16* dest;
     u16* s;
     u16* d;
     u16  cell;
 
     plane = 3;
-    dst   = (u16*)(AREA_PALETTE_UPLOAD_ROW(3));
+    dest  = (u16*)(AREA_PALETTE_UPLOAD_ROW(3));
     src   = (u16*)AREA_PALETTE_ARENA_33E00;
     for (; plane < 15; plane++) {
         if (row_mask & 0x1) {
             row = 0;
             s   = src;
-            d   = dst;
+            d   = dest;
             for (; row < 16; row++) {
                 if (plane != 3 || (column_mask & 0x1)) {
                     for (cell_index = 0; cell_index < 16; cell_index++) {
@@ -455,7 +455,7 @@ MATCH void Area_PaletteApplyTint(s32 column_mask, s32 row_mask, s32 red, s32 gre
             }
         }
         row_mask /= 2;
-        dst += 0x100;
+        dest += 0x100;
         src += 0x100;
     }
     g_GfxPalettePending = 1;
@@ -482,14 +482,14 @@ MATCH void func_801583BC(void* obj) {
 MATCH void Area_CellWriteRecord(u8* cell) {
     u32  scratch[2];
     u32* src;
-    u32* dst;
+    u32* dest;
 
-    src = (u32*)(cell + 4);
-    dst = &AREA_MAP_TILES[*(AREA_MAP_GRID + cell[1] + cell[0] * AREA_MAP_BUNDLE->width)];
+    src  = (u32*)(cell + 4);
+    dest = &AREA_MAP_TILES[*(AREA_MAP_GRID + cell[1] + cell[0] * AREA_MAP_BUNDLE->width)];
     if (D_8014933C == 0) {
         src = (u32*)(cell + 8);
     }
-    *dst = *src;
+    *dest = *src;
 }
 
 /* While bit 2 of g_AreaDrawFlags is set, walks the bundle record list at g_AreaMapBundle.record_list_offset (four-byte units): the opcode (low seven bits of +3) selects the handler in g_BundleRecordOpcodes and the word count at +2 advances. */
@@ -509,7 +509,7 @@ MATCH void Area_BundleRunRecords(void) {
 
 /* Searches the palette records for the id g_FrameCount modulo the header word gives, copies the record's 0x20 bytes into the palette bank and raises the palette stage serial; a record id above the wanted id ends the search. */
 MATCH void Area_AnimateClut(u8* palette_list) {
-    s32* dst;
+    s32* dest;
     s32* src;
     s32  count;
     s32  id;
@@ -527,13 +527,13 @@ MATCH void Area_AnimateClut(u8* palette_list) {
             entry = *(u32*)ptr;
             if (id == (entry >> 24)) {
                 count = 0;
-                dst   = (s32*)((((entry >> 4) & BYTE_MASK) << 9) + (((entry & 0xF) << 5) + base));
+                dest  = (s32*)((((entry >> 4) & BYTE_MASK) << 9) + (((entry & 0xF) << 5) + base));
                 src   = (s32*)((((entry >> 16) & BYTE_MASK) << 9) + (((entry >> 7) & 0x1E0) + base));
                 do {
-                    *dst = *src;
+                    *dest = *src;
                     src += 1;
                     count += 1;
-                    dst += 1;
+                    dest += 1;
                 } while (count < 8);
                 g_GfxPalettePending = 1;
                 return;

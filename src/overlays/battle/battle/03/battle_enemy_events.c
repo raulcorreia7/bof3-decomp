@@ -73,7 +73,7 @@ MATCH void Battle_DefeatEnemy(void) {
     Battle_ClearSlotPending(SELF(PartyMember)->slot);
     SELF(PartyMember)->header.mode = 2;
     SELF(PartyMember)->header.step = 0;
-    SELF(PartyMember)->unk_03      = 0;
+    SELF(PartyMember)->sub.step    = 0;
 }
 
 /* func_801E567C */

@@ -1,8 +1,14 @@
 /* area174: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area174_13.h"
 
+static void Area_MyriaRoomClearParticles(void);
+static u8*  Area_MyriaRoomFindParticle(void);
+static void Area_MyriaRoomInitParticle(AreaShot* shot);
+static u8   Area_UpdateShots(void);
+static void Area_MyriaRoomDrawBurst(s32* pos, s16, s16, u16 angle, u8, u8);
+
 /* func_801F2C04 */
-MATCH s32 Area_MyriaRoomParticlesRun(void) {
+MATCH static s32 Area_MyriaRoomParticlesRun(void) {
     SYS_DISPATCH_BYTE(D_801F4FAC, SELF(Actor)->header.mode);
 }
 
@@ -15,7 +21,7 @@ MATCH void func_801F2C48(void) {
 }
 
 /* func_801F2CA8 */
-MATCH void Area_MyriaRoomParticlesEmit(void) {
+MATCH static void Area_MyriaRoomParticlesEmit(void) {
     s32 result;
 
     if (!(SELF(Actor)->timer & 0x7)) {
@@ -34,7 +40,7 @@ MATCH void Area_MyriaRoomParticlesEmit(void) {
 }
 
 /* func_801F2D68 */
-MATCH void Area_MyriaRoomParticlesEmitOn(void) {
+MATCH static void Area_MyriaRoomParticlesEmitOn(void) {
     s32 result;
 
     if (!(SELF(Actor)->timer & 0x7)) {
@@ -52,7 +58,7 @@ MATCH void Area_MyriaRoomParticlesEmitOn(void) {
     }
 }
 
-MATCH void func_801F2E28(void) {
+MATCH static void func_801F2E28(void) {
     if (!(Area_UpdateShots() & BYTE_MASK)) {
         Actor_Clear();
     }
@@ -62,7 +68,7 @@ MATCH void func_801F2E28(void) {
  * +0x03. The counter is 16-bit here, unlike the shared body's u8 member. */
 
 /* func_801F2E5C */
-MATCH void Area_MyriaRoomClearParticles(void) {
+MATCH static void Area_MyriaRoomClearParticles(void) {
     u8* p;
     u16 i;
 
@@ -79,7 +85,7 @@ MATCH void Area_MyriaRoomClearParticles(void) {
  * NULL. The counter is 16-bit here, unlike the shared body's u8 member. */
 
 /* func_801F2E88 */
-MATCH u8* Area_MyriaRoomFindParticle(void) {
+MATCH static u8* Area_MyriaRoomFindParticle(void) {
     u8* p;
     u16 i;
 
@@ -94,7 +100,7 @@ MATCH u8* Area_MyriaRoomFindParticle(void) {
 }
 
 /* func_801F2EC4 */
-MATCH u8 Area_UpdateShots(void) {
+MATCH static u8 Area_UpdateShots(void) {
     MATRIX    camera;
     AreaShot* shot;
     Actor*    work;
@@ -130,7 +136,7 @@ MATCH u8 Area_UpdateShots(void) {
 /* Draws a shot's ground ring: sixteen Gouraud wedges around the projected point, each
  * corner on the ellipse the two radii span, rotated by the given angle. */
 /* func_801F2FEC */
-MATCH void Area_MyriaRoomDrawBurst(s32* pos, s16 radius_x, s16 radius_y, u16 rotation, u8 center_shade, u8 rim_shade) {
+MATCH static void Area_MyriaRoomDrawBurst(s32* pos, s16 radius_x, s16 radius_y, u16 rotation, u8 center_shade, u8 rim_shade) {
     DVECTOR  screen;
     DVECTOR  size;
     DVECTOR  scale;
@@ -186,7 +192,7 @@ MATCH void Area_MyriaRoomDrawBurst(s32* pos, s16 radius_x, s16 radius_y, u16 rot
 }
 
 /* func_801F3320 */
-MATCH u16 Area_MyriaRoomScreenAngle(s32* from, s32* to) {
+MATCH static u16 Area_MyriaRoomScreenAngle(s32* from, s32* to) {
     DVECTOR start;
     DVECTOR end;
 
@@ -196,7 +202,7 @@ MATCH u16 Area_MyriaRoomScreenAngle(s32* from, s32* to) {
 }
 
 /* func_801F3378 */
-MATCH void Area_MyriaRoomInitParticle(AreaShot* shot) {
+MATCH static void Area_MyriaRoomInitParticle(AreaShot* shot) {
     shot->active     = 1;
     shot->unk_04     = 0;
     shot->pos.x      = SELF(Actor)->pos.x;
@@ -212,14 +218,14 @@ MATCH void Area_MyriaRoomInitParticle(AreaShot* shot) {
 }
 
 /* func_801F344C */
-MATCH void Area_MyriaRoomCellLiftRun(void) {
+MATCH static void Area_MyriaRoomCellLiftRun(void) {
     SYS_DISPATCH_BYTE(D_801F4FAC + 0x10, SELF(Actor)->header.step);
 }
 
 #include "overlays/area/shared/func_801F2C48.h"
 
 /* func_801F3490 */
-MATCH void Area_MyriaRoomCellLiftPlace(void) {
+MATCH static void Area_MyriaRoomCellLiftPlace(void) {
     Actor* work;
     Actor* cell;
     Actor* actor;

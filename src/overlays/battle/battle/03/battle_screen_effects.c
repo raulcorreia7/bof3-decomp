@@ -20,8 +20,8 @@ MATCH void Battle_StartScreenFlash(void) {
     slot                 = D_801EC2E0;
     g_BattleMessageState = 1;
     slot->arg.unk_09     = 2;
-    slot->unk_0C         = 0x100;
-    slot->unk_10         = 0;
+    slot->work[0]        = 0x100;
+    slot->work[1]        = 0;
     D_801EC2E0->header.mode++;
 }
 
@@ -30,17 +30,17 @@ MATCH void Battle_RaiseScreenFlash(void) {
     BattleEffect* slot;
     s32           value;
 
-    g_AreaCameraOffsetZ -= D_801EC2E0->unk_0C;
+    g_AreaCameraOffsetZ -= D_801EC2E0->work[0];
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
     if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
-        value = D_801EC2E0->unk_10;
+        value = D_801EC2E0->work[1];
         Battle_DrawTile(0, 0, 11, ((value << 10) + (value << 5) + value) & HALF_MASK, 1);
     } else {
-        Battle_DrawTile(0, 0, 11, (D_801EC2E0->unk_10 << 10) & 0xFC00, 1);
+        Battle_DrawTile(0, 0, 11, (D_801EC2E0->work[1] << 10) & 0xFC00, 1);
     }
     slot                     = D_801EC2E0;
     g_AreaCameraRefreshCount = 2;
-    slot->unk_10 += 8;
+    slot->work[1] += 8;
     if (slot->arg.unk_09 != 0) {
         slot->arg.unk_09 -= 1;
         return;
@@ -55,19 +55,19 @@ MATCH void Battle_LowerScreenFlash(void) {
     s32           value;
     u8            count;
 
-    g_AreaCameraOffsetZ += D_801EC2E0->unk_0C;
+    g_AreaCameraOffsetZ += D_801EC2E0->work[0];
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
     if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
         /* Replicates the slot's +0x10 cell into all three 5-bit color channels. */
-        value = D_801EC2E0->unk_10;
+        value = D_801EC2E0->work[1];
         Battle_DrawTile(0, 0, 11, ((value << 0xA) + (value << 5) + value) & HALF_MASK, 1);
     } else {
         /* Only the red channel of the scaled color is kept. */
-        Battle_DrawTile(0, 0, 11, (D_801EC2E0->unk_10 << 0xA) & 0xFC00, 1);
+        Battle_DrawTile(0, 0, 11, (D_801EC2E0->work[1] << 0xA) & 0xFC00, 1);
     }
     slot                     = D_801EC2E0;
     g_AreaCameraRefreshCount = 2;
-    slot->unk_10 -= 8;
+    slot->work[1] -= 8;
     count = slot->arg.unk_09;
     if (count != 0) {
         slot->arg.unk_09 = count - 1;
@@ -94,12 +94,12 @@ MATCH static void Battle_StartPoseActor(void) {
     SELF(PartyMember)->unk_25 = 0x1D;
     SELF(PartyMember)->unk_26 = 0;
     SELF(PartyMember)->unk_24 = 0x84;
-    SELF(PartyMember)->unk_27 = D_801EB4A4[SELF(PartyMember)->unk_07] + 0xB0;
+    SELF(PartyMember)->unk_27 = D_801EB4A4[SELF(PartyMember)->fade.index] + 0xB0;
     SELF(PartyMember)->unk_28 = 0;
     work                      = SELF(PartyMember);
     work->unk_2B              = 0;
     work->unk_2C.value        = 0;
-    if (SELF(PartyMember)->unk_07 != 6) {
+    if (SELF(PartyMember)->fade.index != 6) {
         if ((u32)(SELF(PartyMember)->facing - 1) < 2) {
             SELF(PartyMember)->unk_2A = 1;
         } else {
@@ -111,7 +111,7 @@ MATCH static void Battle_StartPoseActor(void) {
         SELF(PartyMember)->unk_2A = 0;
     }
     SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
-    table                          = D_801EB4B0 + (SELF(PartyMember)->unk_07 << 1);
+    table                          = D_801EB4B0 + (SELF(PartyMember)->fade.index << 1);
     Script_Select(table[SELF(PartyMember)->facing >> 1]);
     Area_AddActor();
 }
@@ -137,8 +137,8 @@ MATCH void Battle_UpdateScreenFade(void) {
 MATCH void Battle_StartScreenFade(void) {
     PartyMember* work;
 
-    SELF(PartyMember)->unk_09 = 0;
-    work                      = SELF(PartyMember);
+    SELF(PartyMember)->arg.count = 0;
+    work                         = SELF(PartyMember);
     work->header.mode++;
 }
 
@@ -147,13 +147,13 @@ MATCH void Battle_RaiseScreenFade(void) {
     u8 value;
     u8 next;
 
-    value                       = SELF(PartyMember)->unk_09;
+    value                       = SELF(PartyMember)->arg.count;
     D_1F800002                  = value;
     D_1F800001                  = value;
     g_ScratchPad.cells.bytes[0] = value;
     Battle_DrawFadeTile(0, 0, 11);
-    next                      = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = next;
+    next                         = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = next;
     if (next == 0xFFu) {
         SELF(PartyMember)->header.mode += 1;
     }
@@ -167,7 +167,7 @@ MATCH void Battle_HoldScreenFade(void) {
     ScratchPad* sp;
 
     work               = SELF(PartyMember);
-    value              = work->unk_09;
+    value              = work->arg.count;
     sp                 = SPAD(0u);
     sp->cells.bytes[2] = value;
     sp->cells.bytes[1] = value;
@@ -207,7 +207,7 @@ MATCH void func_801E6B28(void) {
 MATCH void Battle_ScreenFlashWaitAnim(void) {
     if (Script_AnimStepLoop() != 0u) {
         SELF(PartyMember)->header.mode++;
-        SELF(PartyMember)->unk_09 = 0x10;
+        SELF(PartyMember)->arg.count = 0x10;
     }
 }
 
@@ -218,8 +218,8 @@ MATCH void Battle_ScreenFlashCountdown(void) {
     u16           half;
 
     Script_AnimStepOnce();
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (count == 0u) {
         gate        = &g_Battle.flags;
         half        = (*gate | 0x20u);

@@ -29,7 +29,7 @@ MATCH void func_800ADD44(void) {
     work->pos.z.fixed         = 0;
     pair                      = &g_UIPanelTasks[19].u.battle.row_base;
     base                      = (u8*)D_80145518;
-    row                       = base + ((*pair + slotp->unk_09) * 4);
+    row                       = base + ((*pair + slotp->arg.count) * 4);
     slot                      = row[slotp->timer];
     if (slot != GAME_NONE) {
         Script_Select(slot);

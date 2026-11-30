@@ -3,11 +3,11 @@
 MATCH static void Effect_CountDownAndPickRandom(void) {
     u8 counter;
 
-    counter                   = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = counter;
+    counter                      = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = counter;
     if (!(counter & BYTE_MASK)) {
         SELF(PartyMember)->param.tick = RANDOM_MASK(0xF);
-        SELF(PartyMember)->unk_09     = 0;
+        SELF(PartyMember)->arg.count  = 0;
         SELF(PartyMember)->timer      = 0;
         SELF(PartyMember)->header.step += 1;
     }

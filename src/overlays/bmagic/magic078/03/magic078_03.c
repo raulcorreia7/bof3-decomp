@@ -87,13 +87,13 @@ MATCH static void BMagic_LeechPowerShellTask(void) {
 MATCH static void BMagic_LeechPowerShellGrow(void) {
     u8 count;
 
-    count = SELF(PartyMember)->unk_09;
+    count = SELF(PartyMember)->arg.count;
     if ((count & BYTE_MASK) == 0xC) {
         SELF(PartyMember)->timer = 15;
         SELF(PartyMember)->header.step += 1;
         return;
     }
-    SELF(PartyMember)->unk_09 = count + 1;
+    SELF(PartyMember)->arg.count = count + 1;
 }
 
 #include "overlays/bmagic/shared/Effect_CountDownAndStep.h"
@@ -150,8 +150,8 @@ MATCH void func_801EF278(void) {
 MATCH static void BMagic_LeechPowerShellEnd(void) {
     u8 count;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         g_BattleEffectBattler->param.tick = 0xFF;
         Effect_Reset();
@@ -182,8 +182,8 @@ MATCH static void BMagic_LeechPowerShellDraw(void) {
     base                        = g_GfxPrimCursor;
     line_base                   = base + 16 * sizeof(POLY_F4);
     line                        = (LINE_F4*)line_base;
-    g_ScratchPad.cells.words[0] = SELF(PartyMember)->unk_09 * 10;
-    g_ScratchPad.cells.words[1] = SELF(PartyMember)->unk_09 * 7;
+    g_ScratchPad.cells.words[0] = SELF(PartyMember)->arg.count * 10;
+    g_ScratchPad.cells.words[1] = SELF(PartyMember)->arg.count * 7;
 
     for (ring = 0; ring < 2; ring++) {
         g_ScratchPadVectors[1].vx = FIXED_MUL(rcos(D_801F08B8[ring]), g_ScratchPad.cells.words[1]);
@@ -326,13 +326,13 @@ MATCH static void func_801F00A0(void) {
 MATCH static void Effect_PlayCueAtTick(void) {
     u8 count;
 
-    count = SELF(PartyMember)->unk_09;
+    count = SELF(PartyMember)->arg.count;
     if ((count & BYTE_MASK) == 8) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         SELF(PartyMember)->header.step += 1;
         return;
     }
-    SELF(PartyMember)->unk_09 = count + 1;
+    SELF(PartyMember)->arg.count = count + 1;
 }
 
 MATCH static void func_801F014C(void) {
@@ -393,7 +393,7 @@ MATCH static void BMagic_LeechPowerOrbDrawRings(void) {
     s32      x;
     s32      y;
 
-    g_ScratchPad.cells.words[0] = SELF(PartyMember)->unk_09 << 2;
+    g_ScratchPad.cells.words[0] = SELF(PartyMember)->arg.count << 2;
     for (ring = 0; ring < 8; ring++) {
         g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(0), FIXED_MUL(rcos((ring + 4) * 0x100), g_ScratchPad.cells.words[0]));
         g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(0), FIXED_MUL(rcos((ring + 4) * 0x100), g_ScratchPad.cells.words[0]));

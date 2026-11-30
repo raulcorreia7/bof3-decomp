@@ -1,15 +1,17 @@
 /* area188: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area188_13.h"
 
+static void GFX_DrawColorFan(void* position, s32 radius, s32 colors);
+
 /* func_801F2C3C */
-MATCH void Area_BlackShipDrawShadeSub(void) {
+MATCH static void Area_BlackShipDrawShadeSub(void) {
     POLY_G4* prim;
 
     AREA_DRAW_DIM_QUAD(2, 0);
 }
 
 /* func_801F2D18 */
-MATCH void Area_BlackShipDrawShadeSubUntilCue(void) {
+MATCH static void Area_BlackShipDrawShadeSubUntilCue(void) {
     POLY_G4* prim;
 
     AREA_DRAW_DIM_QUAD(2, 0);
@@ -20,39 +22,39 @@ MATCH void Area_BlackShipDrawShadeSubUntilCue(void) {
 }
 
 /* func_801F2E10 */
-MATCH void Area_BlackShipDrawShadeHalf(void) {
+MATCH static void Area_BlackShipDrawShadeHalf(void) {
     POLY_G4* prim;
 
     AREA_DRAW_DIM_QUAD(0, 0);
 }
 
 /* func_801F2EEC */
-MATCH void Area_BlackShipPulseRun(void) {
+MATCH static void Area_BlackShipPulseRun(void) {
     SYS_DISPATCH_BYTE(g_AreaBlackShipPulseHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2F30 */
-MATCH void Area_BlackShipPulseStart(void) {
+MATCH static void Area_BlackShipPulseStart(void) {
     AREA_RESET_TASK_TO_MODE1();
 }
 
 /* func_801F2F6C */
-MATCH void Area_BlackShipPulseStep(void) {
+MATCH static void Area_BlackShipPulseStep(void) {
     Area_DrawFadeQuad();
 }
 
 /* func_801F30C8 */
-MATCH void Area_BlackShipPulseReleaseRun(void) {
+MATCH static void Area_BlackShipPulseReleaseRun(void) {
     SYS_DISPATCH_BYTE(g_AreaBlackShipPulseReleaseHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F310C */
-MATCH void Area_BlackShipPulseReleaseStart(void) {
+MATCH static void Area_BlackShipPulseReleaseStart(void) {
     AREA_RESET_TASK_TO_MODE1();
 }
 
 /* func_801F3148 */
-MATCH void Area_BlackShipPulseReleaseStep(void) {
+MATCH static void Area_BlackShipPulseReleaseStep(void) {
     Area_DrawFadeQuad();
     if (g_ScriptVars[0] == 4) {
         Actor_Clear();
@@ -60,12 +62,12 @@ MATCH void Area_BlackShipPulseReleaseStep(void) {
 }
 
 /* func_801F32C0 */
-MATCH void Area_BlackShipLaunchRun(void) {
+MATCH static void Area_BlackShipLaunchRun(void) {
     SYS_DISPATCH_BYTE(g_AreaBlackShipLaunchHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F3304 */
-MATCH void Area_BlackShipLaunchStart(void) {
+MATCH static void Area_BlackShipLaunchStart(void) {
     Actor*    work;
     WorldPos* pos;
     s32       z;
@@ -82,7 +84,7 @@ MATCH void Area_BlackShipLaunchStart(void) {
 }
 
 /* func_801F3368 */
-MATCH void Area_BlackShipLaunchGrow(void) {
+MATCH static void Area_BlackShipLaunchGrow(void) {
     u16 screen_x;
     u8  mode;
 
@@ -98,7 +100,7 @@ MATCH void Area_BlackShipLaunchGrow(void) {
 }
 
 /* func_801F3400 */
-MATCH void Area_BlackShipLaunchHold(void) {
+MATCH static void Area_BlackShipLaunchHold(void) {
     u8 mode;
 
     GFX_DrawColorFan(&SELF(Actor)->angle.x, (s16)SELF(Actor)->screen_x, 6);
@@ -110,7 +112,7 @@ MATCH void Area_BlackShipLaunchHold(void) {
 }
 
 /* func_801F3484 */
-MATCH void Area_BlackShipLaunchRise(void) {
+MATCH static void Area_BlackShipLaunchRise(void) {
     SpinEffect* spin;
     u8          timer;
     u8          i;
@@ -143,12 +145,12 @@ MATCH void Area_BlackShipLaunchRise(void) {
 #include "overlays/area/shared/Area_SpawnSlotStep.h"
 
 /* func_801F364C */
-MATCH void Area_BlackShipLaunchSparks(void) {
+MATCH static void Area_BlackShipLaunchSparks(void) {
     AREA_SPAWN_SLOT_STEP(Area_BlackShipDrawSlots);
 }
 
 /* func_801F36C4 */
-MATCH void Area_BlackShipLaunchFly(void) {
+MATCH static void Area_BlackShipLaunchFly(void) {
     Actor* task;
     u8     frame;
     u8     remaining;
@@ -175,7 +177,7 @@ MATCH void Area_BlackShipLaunchFly(void) {
 }
 
 /* func_801F37CC */
-MATCH void Area_BlackShipLaunchFlyWait(void) {
+MATCH static void Area_BlackShipLaunchFlyWait(void) {
     u8 mode;
     u8 count;
 
@@ -200,7 +202,7 @@ MATCH void Area_BlackShipLaunchFlyWait(void) {
 }
 
 /* func_801F38C0 */
-MATCH void Area_ClearActor(void) {
+MATCH static void Area_ClearActor(void) {
     Actor_Clear();
 }
 
@@ -208,6 +210,6 @@ MATCH void Area_ClearActor(void) {
 
 /* Draws a fan of colored triangles. */
 /* func_801F38E0 */
-MATCH void GFX_DrawColorFan(void* position, s32 radius, s32 colors) {
+MATCH static void GFX_DrawColorFan(void* position, s32 radius, s32 colors) {
     Area_DrawRadialLight(position, radius, colors, 5);
 }

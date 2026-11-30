@@ -4,7 +4,7 @@
 #include "overlays/area/shared/Area_SpawnWeightedActor.h"
 
 /* func_801F2D2C */
-MATCH void Area_SpawnWeightedActorOp(void) {
+MATCH static void Area_SpawnWeightedActorOp(void) {
     Area_SpawnWeightedActor();
 }
 

@@ -2,11 +2,11 @@
 #include "area021_13.h"
 
 /* func_801F2C08 */
-MATCH void Area_DoNothing(void) {
+MATCH static void Area_DoNothing(void) {
 }
 
 /* func_801F2C10 */
-MATCH void Area_AnswerPayZenny(void) {
+MATCH static void Area_AnswerPayZenny(void) {
     s8  sel;
     u16 request;
 
@@ -25,7 +25,7 @@ MATCH void Area_AnswerPayZenny(void) {
 }
 
 /* func_801F2C6C */
-MATCH void UI_MessageAnswerSet(void) {
+MATCH static void UI_MessageAnswerSet(void) {
     g_UIMessageRequest = g_AreaAnswerMessages[g_UIMessageChoice];
 }
 

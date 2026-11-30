@@ -143,8 +143,8 @@ MATCH void Battle_RebuildFormBattler(void) {
     g_Game.members[slot]                                = s_BattleBattlerTemplates[slot];
     g_Game.members[SELF(PartyMember)->slot].header.mode = 6;
     g_Game.members[SELF(PartyMember)->slot].header.step = 4;
-    g_Game.members[SELF(PartyMember)->slot].unk_03      = 4;
-    g_Game.members[SELF(PartyMember)->slot].unk_04      = 1;
+    g_Game.members[SELF(PartyMember)->slot].sub.step    = 4;
+    g_Game.members[SELF(PartyMember)->slot].pick.work   = 1;
     g_Game.members[SELF(PartyMember)->slot].facing      = facing;
     g_Game.members[SELF(PartyMember)->slot].unk_48      = 2;
     g_Game.members[SELF(PartyMember)->slot].scale.x     = 0;
@@ -229,8 +229,8 @@ MATCH static void Battle_StartFormRestore(void) {
     g_Game.members[SELF(PartyMember)->slot]             = s_BattleBattlerTemplates[SELF(PartyMember)->slot];
     g_Game.members[SELF(PartyMember)->slot].header.mode = 6;
     g_Game.members[SELF(PartyMember)->slot].header.step = 4;
-    g_Game.members[SELF(PartyMember)->slot].unk_03      = 4;
-    g_Game.members[SELF(PartyMember)->slot].unk_04      = 1;
+    g_Game.members[SELF(PartyMember)->slot].sub.step    = 4;
+    g_Game.members[SELF(PartyMember)->slot].pick.work   = 1;
     g_Game.members[SELF(PartyMember)->slot].unk_48      = 2;
     g_Game.members[SELF(PartyMember)->slot].scale.x     = 0;
     g_Game.members[SELF(PartyMember)->slot].u.turn.damage_flags.value |= BATTLER_DAMAGE_FORM_EFFECT_PLAYING;
@@ -299,11 +299,11 @@ MATCH void Battle_PlaceAilmentActor(void) {
     s32 battler_slot;
 
     if (slot[5] < 3u) {
-        PartyMember* dst;
+        PartyMember* dest;
 
-        dst                 = SELF(PartyMember);
-        offset_x            = g_BattlePanelOffsets[g_Game.members[slot[5]].chr.character_id * 8u + slot[8] * 2u];
-        dst->screen_x.value = *(u16*)((slot + 0x2Eu)) + offset_x;
+        dest                 = SELF(PartyMember);
+        offset_x             = g_BattlePanelOffsets[g_Game.members[slot[5]].chr.character_id * 8u + slot[8] * 2u];
+        dest->screen_x.value = *(u16*)((slot + 0x2Eu)) + offset_x;
         if (slot[8] < 2u) {
             battler_slot = slot[5];
             offset_y     = s_BattlePanelYOffsets[g_Game.members[battler_slot].chr.character_id * 2u];
@@ -311,7 +311,7 @@ MATCH void Battle_PlaceAilmentActor(void) {
             battler_slot = slot[5];
             offset_y     = D_801EB109[g_Game.members[battler_slot].chr.character_id * 2u];
         }
-        dst->screen_y.value      = *(u16*)((slot + 0x30u)) - offset_y - 8u;
+        dest->screen_y.value     = *(u16*)((slot + 0x30u)) - offset_y - 8u;
         SELF(PartyMember)->depth = g_BattleEffectBattler->depth;
     } else {
         battler_slot = slot[5];

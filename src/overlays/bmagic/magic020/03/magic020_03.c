@@ -17,7 +17,7 @@ MATCH static void BMagic_DisembowelStart(void) {
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(0xC, 2);
     for (i = 0; (u32)(i & BYTE_MASK) < 4; i++) {
@@ -57,8 +57,8 @@ MATCH static void BMagic_DisembowelDarken(void) {
 
     if (SELF(PartyMember)->param.tick == 0xFF) {
         func_801EFD88();
-        count                     = SELF(PartyMember)->unk_09 + 4;
-        SELF(PartyMember)->unk_09 = count;
+        count                        = SELF(PartyMember)->arg.count + 4;
+        SELF(PartyMember)->arg.count = count;
         if (count == 16) {
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
             SELF(PartyMember)->param.tick = 0;
@@ -82,8 +82,8 @@ MATCH static void func_801EF234(void) {
 
     func_801EFD88();
     if (SELF(PartyMember)->param.tick == 0) {
-        timer                     = SELF(PartyMember)->unk_09 - 1;
-        SELF(PartyMember)->unk_09 = timer;
+        timer                        = SELF(PartyMember)->arg.count - 1;
+        SELF(PartyMember)->arg.count = timer;
         if (timer == 0) {
             SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
         }
@@ -129,7 +129,7 @@ MATCH static void BMagic_DisembowelLeadStart(void) {
     work->pos.x.fixed         = g_BattleEffectBattler->pos.x.fixed;
     work->pos.y.fixed         = g_BattleEffectBattler->pos.y.fixed;
     z                         = g_BattleEffectBattler->pos.z.fixed;
-    work->unk_09              = 0x10;
+    work->arg.count           = 0x10;
     work->pos.z.fixed         = z;
     SELF(PartyMember)->header.step++;
 }
@@ -141,7 +141,7 @@ MATCH static void BMagic_DisembowelLeadApproach(void) {
     selected = &g_Battle.selected_actor;
     func_800AF2B4(*selected, 0x60);
     if (func_800AF66C(*selected, 0x20000)) {
-        SELF(PartyMember)->unk_09      = func_800AFF98();
+        SELF(PartyMember)->arg.work    = func_800AFF98();
         BATTLE_ACTIVE_WORK->param.tick = 0xFF;
         SELF(PartyMember)->header.step++;
     }
@@ -151,8 +151,8 @@ MATCH static void func_801EF5A4(void) {
     u8 timer;
 
     Script_AnimStepOnce();
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }
@@ -161,7 +161,7 @@ MATCH static void func_801EF5A4(void) {
 /* func_801EF608 */
 MATCH static void BMagic_DisembowelLeadWaitSlashes(void) {
     if ((BATTLE_ACTIVE_WORK->param.tick == 0) && (Script_AnimStepOnce() & BYTE_MASK)) {
-        SELF(PartyMember)->unk_09 = 0x10;
+        SELF(PartyMember)->arg.count = 0x10;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -169,8 +169,8 @@ MATCH static void BMagic_DisembowelLeadWaitSlashes(void) {
 MATCH static void func_801EF678(void) {
     u8 timer;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
         s8 tone;
 
@@ -232,8 +232,8 @@ MATCH static void BMagic_DisembowelShadowStart(void) {
     PartyMember* source;
     u8           count;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
         SELF(PartyMember)->unk_5C = 1;
@@ -278,8 +278,8 @@ MATCH static void BMagic_DisembowelSlashStart(void) {
     PartyMember* work;
     u8           timer;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
         actor                          = g_BattleSelectedActor;
         SELF(PartyMember)->facing      = actor->facing;
@@ -331,7 +331,7 @@ MATCH static void func_801EFD88(void) {
     tile->y0     = 0;
     tile->x0     = 0;
     tile->h      = SCREEN_HEIGHT;
-    SCREEN_SHADE = SELF(PartyMember)->unk_09 * 15;
+    SCREEN_SHADE = SELF(PartyMember)->arg.count * 15;
     setRGB0(tile, SCREEN_SHADE, SCREEN_SHADE, SCREEN_SHADE);
     GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(TILE));
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_FOREGROUND, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256));

@@ -129,17 +129,14 @@ ASSERT_OFFSET(TorchGaugeCells, rows, 0x00);
 /* D_80143F06 */
 extern u8       g_GameLastCellType;
 extern s16      D_801448EE;
-void            Area_SpawnWeightedActor(void);
 void            func_801F2C18(void);
 void            func_801F2C30(void);
 /* func_801F2C38 */
 void            func_801F2C48(void);
 void            func_801F2C5C(void);
-s32             Area_TestStepTrigger(s32 x, s32 y);
 void            func_801F2C88(void);
 void            func_801F2C8C(void);
 void            func_801F2D18(void);
-void            func_801F2D3C(void);
 /* D_801D4285 */
 extern u8       g_MenuMasterStep;
 void            func_801F2E1C(void);
@@ -152,13 +149,10 @@ void            func_801F314C(void);
 void            func_801F31EC(void);
 void            func_801F3244(void);
 void            func_801F3264(void);
-/* func_801F3400 */
-void            Actor_SetScreenOrigin(void);
 /* func_801F3360 */
 void            Actor_ZoomOut(void);
 /* func_801F33A8 */
 extern u8       D_801F2DD4[];
-void            Area_StartDirectionalScript(Actor* actor);
 void            func_801F34E0(void);
 void            func_801F35FC(void);
 void            func_801F3690(void);
@@ -172,13 +166,10 @@ void            Area_DrawHUDSprite(s32 x, s32 y, u32 sprite_id);
 void            func_801F3A64(void);
 void            func_801F3A78(void);
 void            func_801F3D28(void);
-void            Area_DrawGradientDiamond(s16 x, s16 y);
 void            Area_DrawHUDBanner(s16 x, s16 y);
 void            func_801F4178(void);
 void            func_801F41D8(void);
 void            func_801F455C(void);
-void            Area_AddCameraOffsetY20(void);
-void            Area_SubCameraOffsetY20(void);
 void            func_801F45CC(void);
 void            func_801F4768(void);
 extern u8       D_801F3424[];
@@ -266,35 +257,35 @@ static inline s32 Area_StepIntoTrigger(s32 x, s32 y, s32 first_row) {
 /* Store the step the cell code under the party leader's next position selects, then run it from `steps`.
  * A plain-block statement macro: as an inline the function is longer, and `do { } while (0)` adds an
  * instruction. */
-#define AREA_STEP_BY_CELL_CODE(steps)                                                                           \
-    {                                                                                                           \
-        s32    x;                                                                                               \
-        s32    y;                                                                                               \
-        s32    scaled;                                                                                          \
-        Actor* scratch;                                                                                         \
-                                                                                                                \
-        scaled = g_Game.members[0].work[0] * g_Game.members[0].unk_09;                                          \
-        x      = FIX_INT(g_Game.members[0].pos.x.fixed + scaled);                                               \
-        y      = FIX_INT(g_Game.members[0].pos.y.fixed + g_Game.members[0].work[1] * g_Game.members[0].unk_09); \
-                                                                                                                \
-        scratch        = g_Self;                                                                                \
-        scratch->vel.x = x;                                                                                     \
-        scratch->vel.y = y;                                                                                     \
-                                                                                                                \
-        /* The step stores re-read the work cell: the compiler must assume a call may have changed it. */       \
-        if ((Area_CellGetCode(x, y) & BYTE_MASK) == 0xA1) {                                                     \
-            SELF(Actor)->param.unk_0B = 1;                                                                      \
-        } else if ((Area_CellGetCode(x, y) & BYTE_MASK) == 0xA0) {                                              \
-            SELF(Actor)->param.unk_0B = 2;                                                                      \
-        } else if ((Area_CellGetCode(x, y) & BYTE_MASK) == 0xAE) {                                              \
-            SELF(Actor)->param.unk_0B = 3;                                                                      \
-        } else if (g_Game.walk_flags & AREA_WALK_TRANSITION) {                                                  \
-            SELF(Actor)->param.unk_0B = 4;                                                                      \
-        } else {                                                                                                \
-            SELF(Actor)->param.unk_0B = 0;                                                                      \
-        }                                                                                                       \
-                                                                                                                \
-        steps[SELF(Actor)->header.mode]();                                                                      \
+#define AREA_STEP_BY_CELL_CODE(steps)                                                                              \
+    {                                                                                                              \
+        s32    x;                                                                                                  \
+        s32    y;                                                                                                  \
+        s32    scaled;                                                                                             \
+        Actor* scratch;                                                                                            \
+                                                                                                                   \
+        scaled = g_Game.members[0].work[0] * g_Game.members[0].arg.count;                                          \
+        x      = FIX_INT(g_Game.members[0].pos.x.fixed + scaled);                                                  \
+        y      = FIX_INT(g_Game.members[0].pos.y.fixed + g_Game.members[0].work[1] * g_Game.members[0].arg.count); \
+                                                                                                                   \
+        scratch        = g_Self;                                                                                   \
+        scratch->vel.x = x;                                                                                        \
+        scratch->vel.y = y;                                                                                        \
+                                                                                                                   \
+        /* The step stores re-read the work cell: the compiler must assume a call may have changed it. */          \
+        if ((Area_CellGetCode(x, y) & BYTE_MASK) == 0xA1) {                                                        \
+            SELF(Actor)->param.unk_0B = 1;                                                                         \
+        } else if ((Area_CellGetCode(x, y) & BYTE_MASK) == 0xA0) {                                                 \
+            SELF(Actor)->param.unk_0B = 2;                                                                         \
+        } else if ((Area_CellGetCode(x, y) & BYTE_MASK) == 0xAE) {                                                 \
+            SELF(Actor)->param.unk_0B = 3;                                                                         \
+        } else if (g_Game.walk_flags & AREA_WALK_TRANSITION) {                                                     \
+            SELF(Actor)->param.unk_0B = 4;                                                                         \
+        } else {                                                                                                   \
+            SELF(Actor)->param.unk_0B = 0;                                                                         \
+        }                                                                                                          \
+                                                                                                                   \
+        steps[SELF(Actor)->header.mode]();                                                                         \
     }
 
 /* Write the actor index of `record` (its distance from the actor table `base`) in script variable 3 as its own block; `part` and `step` are the caller's pinned temporaries. */
@@ -312,18 +303,11 @@ static inline s32 Area_StepIntoTrigger(s32 x, s32 y, s32 first_row) {
 
 void Area_DrawHUD(s16 x, s16 y);
 
-void Actor_StopMoving(void);
 void Area_ClearWorkColumn(void);
 u8*  Area_FindFreeWorkRow(void);
 void Area_InitSpin(SpinEffect* spin);
-void Area_UpdateRunGauge(void);
 void Area_ClaimSpawnSlot(void);
 s32  Area_UpdateSpawnSlots(void);
 void Area_DrawSpawnSlot(AreaSpawnSlot* slot);
-void Area_EndTurn(void);
-u8   Area_StartTurn(s32 direction, s32 previous);
-
-/* func_801F4A34 (area104/14), func_801F4F78 (area121/14) */
-s32 Actor_FacingToward(s32 x, s32 y, u8 row);
 
 #endif

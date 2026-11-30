@@ -7,7 +7,7 @@
 MATCH static void BMagic_ChlorineStart(void) {
     BattleEffect* slot;
     PartyMember*  work;
-    u16*          dst;
+    u16*          dest;
     u16*          src;
     u32           index;
     u32           i;
@@ -46,13 +46,13 @@ MATCH static void BMagic_ChlorineStart(void) {
     g_BattleEffects[index & BYTE_MASK].effect_type  = 42;
     g_BattleEffects[index & BYTE_MASK].target.party = work;
     SELF(PartyMember)->param.tick += 1;
-    i   = 1;
-    src = MEM_PTR(u16, AREA_PALETTE_ARENA + 0x3402u);
-    dst = MEM_PTR(u16, AREA_PALETTE_WORK + 0x3402u);
+    i    = 1;
+    src  = MEM_PTR(u16, AREA_PALETTE_ARENA + 0x3402u);
+    dest = MEM_PTR(u16, AREA_PALETTE_WORK + 0x3402u);
     for (; i < 16; i++) {
-        dst[0x20] = src[0x20] | PSX_COLOR_STP_BIT;
+        dest[0x20] = src[0x20] | PSX_COLOR_STP_BIT;
         src++;
-        dst++;
+        dest++;
     }
     *MEM_PTR(u16, AREA_PALETTE_WORK + 0x3440u) = 0;
     g_GfxPalettePending                        = 1;
@@ -78,7 +78,7 @@ MATCH static void BMagic_ChlorineRelease(void) {
         Battle_SelectActiveBattlerScript(4, 0);
         BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-        SELF(PartyMember)->unk_09 = 8;
+        SELF(PartyMember)->arg.count = 8;
         SELF(PartyMember)->header.mode += 1;
     }
 }
@@ -115,8 +115,8 @@ MATCH static void BMagic_ChlorineCloudStart(void) {
     PartyMember* work;
     u8           count;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         actor                     = g_BattleSelectedActor;
         SELF(PartyMember)->facing = actor->facing;
@@ -148,7 +148,7 @@ MATCH static void BMagic_ChlorineCloudDraw(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
-    g_ScratchPad.cells.words[0] = SELF(PartyMember)->unk_09 << 1;
+    g_ScratchPad.cells.words[0] = SELF(PartyMember)->arg.count << 1;
     prim                        = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
@@ -181,16 +181,16 @@ MATCH static void BMagic_ChlorineCopyPlay(void) {
     u8 timer;
     u8 next;
 
-    timer = SELF(PartyMember)->unk_09;
+    timer = SELF(PartyMember)->arg.count;
     if ((timer & BYTE_MASK) != 0xFF) {
-        next                      = timer - 1;
-        SELF(PartyMember)->unk_09 = next;
+        next                         = timer - 1;
+        SELF(PartyMember)->arg.count = next;
         if (!(next & BYTE_MASK)) {
             Battle_PlayActiveBattlerSE(2, 5);
         }
     }
     if (Script_AnimStepOnce() & BYTE_MASK) {
-        SELF(PartyMember)->unk_09 = 8;
+        SELF(PartyMember)->arg.count = 8;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -198,8 +198,8 @@ MATCH static void BMagic_ChlorineCopyPlay(void) {
 MATCH static void func_801EF814(void) {
     u8 count;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         g_BattleEffectBattler->param.tick -= 1;
         SELF(PartyMember)->header.step += 1;

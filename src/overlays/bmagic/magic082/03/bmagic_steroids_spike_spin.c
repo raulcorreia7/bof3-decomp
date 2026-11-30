@@ -22,7 +22,7 @@ MATCH static void BMagic_SteroidsSpikeSpin(void) {
             SELF(PartyMember)->work[0] += 1;
         }
     }
-    SELF(PartyMember)->unk_09 += SELF(PartyMember)->work[0];
+    SELF(PartyMember)->arg.count += SELF(PartyMember)->work[0];
     if (SELF(PartyMember)->work[0] == 4) {
         value3                   = SELF(PartyMember)->timer - 1;
         SELF(PartyMember)->timer = value3;

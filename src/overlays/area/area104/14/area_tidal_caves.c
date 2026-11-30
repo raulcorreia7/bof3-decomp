@@ -4,6 +4,11 @@
 
 #include "overlays/area/shared/world_cloud.h"
 
+static void Area_UpdateRunGauge(void);
+static void Area_TidalCavesWalkLeaderStep(void);
+static u8   Area_StartTurn(s32 direction, s32 previous);
+static s32  func_801F66D0(s16 cell_x, s16 cell_y);
+
 MATCH void func_801F4238(void) {
     POLY_FT4* prim;
     SVECTOR*  quad;
@@ -70,7 +75,7 @@ MATCH void func_801F4238(void) {
 }
 
 /* func_801F45BC */
-MATCH void Area_RunStepGauge(void) {
+MATCH static void Area_RunStepGauge(void) {
     u8* work = SELF(u8);
 
     ((Callback*)D_801F6B10)[FIELD(u8, work, 0x2u)]();
@@ -80,7 +85,7 @@ MATCH void Area_RunStepGauge(void) {
 #include "overlays/area/shared/Area_WalkByPad.h"
 
 /* func_801F4608 */
-MATCH void Area_TidalCavesWalkLeaderByPad(s32 input) {
+MATCH static void Area_TidalCavesWalkLeaderByPad(s32 input) {
     AREA_WALK_BY_PAD(Area_ProbeStep, Area_TestViewInput, Area_InteractStep);
 }
 
@@ -88,7 +93,7 @@ MATCH void Area_TidalCavesWalkLeaderByPad(s32 input) {
 
 /* The probe loop matches area121 func_801F5028 but keeps a separate body: the functions have different names, addresses and parameter forms. */
 /* func_801F4AE4 */
-MATCH u8 Area_TurnToFreeFacing(s32 x, s32 y, s32 dir) {
+MATCH static u8 Area_TurnToFreeFacing(s32 x, s32 y, s32 dir) {
     s32 tries;
 
     if ((u8)dir != 0xFF) {
@@ -111,18 +116,18 @@ MATCH u8 Area_TurnToFreeFacing(s32 x, s32 y, s32 dir) {
 #include "overlays/area/shared/Area_SteelBeachInteractStep.h"
 
 /* func_801F4BB0 */
-MATCH void Area_InteractStep(void) {
+MATCH static void Area_InteractStep(void) {
     AREA_STEEL_BEACH_INTERACT_STEP(Area_TurnToFreeFacing);
 }
 
 #include "overlays/area/shared/Area_SteelBeachProbeStep.h"
 
 /* func_801F4D24 */
-MATCH bool Area_ProbeStep(void) {
+MATCH static bool Area_ProbeStep(void) {
     AREA_STEEL_BEACH_PROBE_STEP(Area_TurnToFreeFacing);
 }
 
-MATCH void func_801F4DE0(void) {
+MATCH static void func_801F4DE0(void) {
     u8 count;
 
     g_Game.current->u.field.mode.unsigned_value = 1;
@@ -138,14 +143,14 @@ MATCH void func_801F4DE0(void) {
 #include "overlays/area/shared/Area_WalkStep.h"
 
 /* func_801F4E3C */
-MATCH void Area_TidalCavesWalkLeaderStep(void) {
+MATCH static void Area_TidalCavesWalkLeaderStep(void) {
     AREA_WALK_STEP(Area_TidalCavesWalkLeaderByPad);
 }
 
 #include "overlays/area/shared/Game_RequestMenuOnInput.h"
 
 /* func_801F50A8 */
-MATCH bool Area_TestViewInput(void) {
+MATCH static bool Area_TestViewInput(void) {
     if ((g_Game.flags & 0x2000) != 0) {
         return 0;
     }
@@ -166,7 +171,7 @@ MATCH bool Area_TestViewInput(void) {
 #include "overlays/area/shared/Area_UpdateRunGauge.h"
 
 /* func_801F53D4 */
-MATCH void Area_RunMode_801F53D4(void) {
+MATCH static void Area_RunMode_801F53D4(void) {
     SYS_DISPATCH_BYTE(D_801F6B18, SELF(Actor)->header.mode);
 }
 
@@ -177,12 +182,12 @@ MATCH void Area_RunMode_801F53D4(void) {
 #include "overlays/area/shared/Area_UpdateTorchGauge.h"
 
 /* func_801F564C */
-MATCH void Area_TorchGaugeUpdate(void) {
+MATCH static void Area_TorchGaugeUpdate(void) {
     AREA_UPDATE_TORCH_GAUGE(!(g_ScenarioState.flags_01 & SCENARIO_STATE_SCRIPT_ACTIVE), (g_Game.members[0].timer == 0), Area_TorchGaugeDrawSprite, Area_TorchGaugeDrawBar);
 }
 
 /* func_801F5738 */
-MATCH void Area_FollowLeaderDraw(void) {
+MATCH static void Area_FollowLeaderDraw(void) {
     SELF(Actor)->pos.x.fixed      = g_Game.members[0].pos.x.fixed;
     SELF(Actor)->pos.y.fixed      = g_Game.members[0].pos.y.fixed;
     COORD_INT(SELF(Actor)->pos.z) = COORD_INT(g_Game.members[0].pos.z);
@@ -198,7 +203,7 @@ MATCH void Area_FollowLeaderDraw(void) {
 
 #include "overlays/area/shared/Area_UpdateTurn.h"
 
-MATCH void func_801F5B24(void) {
+MATCH static void func_801F5B24(void) {
     Actor* work;
     u8     count;
 
@@ -327,7 +332,7 @@ MATCH void func_801F60C0(void) {
 }
 
 /* Draws a pulsing fan of 24 translucent red triangles around the leader's screen position. */
-MATCH void func_801F6368(void) {
+MATCH static void func_801F6368(void) {
     POLY_F3* prim;
     s32      angle;
     s32      i;
@@ -410,7 +415,7 @@ NON_MATCHING void func_801F656C(void) {
 INCLUDE_ASM(func_801F656C);
 #endif
 
-MATCH s32 func_801F66D0(s16 cell_x, s16 cell_y) {
+MATCH static s32 func_801F66D0(s16 cell_x, s16 cell_y) {
     switch (Area_CellGetCode(cell_x, cell_y) & BYTE_MASK) {
         case 0x00:
         case 0xAF:
@@ -428,7 +433,7 @@ MATCH s32 func_801F66D0(s16 cell_x, s16 cell_y) {
     }
 }
 
-MATCH void func_801F6774(void) {
+MATCH static void func_801F6774(void) {
     POLY_FT4* prim;
     POLY_F3*  triangle;
     s32       i;

@@ -43,10 +43,10 @@ MATCH static void func_800C1928(void) {
 }
 
 MATCH static void func_800C196C(void) {
-    SELF(PartyMember)->unk_09 = 0x40;
-    SELF(PartyMember)->timer  = 64;
+    SELF(PartyMember)->arg.count = 0x40;
+    SELF(PartyMember)->timer     = 64;
     SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 1));
-    SELF(PartyMember)->unk_04++;
+    SELF(PartyMember)->pick.work++;
 }
 
 MATCH static void func_800C19C0(void) {
@@ -56,7 +56,7 @@ MATCH static void func_800C19C0(void) {
     u32 b2;
     u32 color;
 
-    if (SELF(PartyMember)->unk_09 == SELF(PartyMember)->timer) {
+    if (SELF(PartyMember)->arg.count == SELF(PartyMember)->timer) {
         index = g_BattleCurrentEnemy->unk_F0 - 8;
         b0    = D_800C2640[index].r >> 3;
         b1    = D_800C2640[index].g >> 3;
@@ -65,10 +65,10 @@ MATCH static void func_800C19C0(void) {
         func_801D9DBC(0, 0, 11, b2 | color, 1);
         SELF(PartyMember)->timer >>= 1;
     } else {
-        SELF(PartyMember)->unk_09 -= 1;
+        SELF(PartyMember)->arg.count -= 1;
     }
-    if (SELF(PartyMember)->unk_09 == 0) {
-        SELF(PartyMember)->unk_04 += 1;
+    if (SELF(PartyMember)->arg.count == 0) {
+        SELF(PartyMember)->pick.work += 1;
     }
 }
 
@@ -76,17 +76,17 @@ MATCH static void func_800C1AB4(void) {
     PartyMember* work;
     PartyMember* spad;
 
-    func_800C236C(SELF(PartyMember)->unk_09);
+    func_800C236C(SELF(PartyMember)->arg.count);
     work = SELF(PartyMember);
-    if (work->unk_09 == 0x30) {
+    if (work->arg.count == 0x30) {
         work->unk_48  = 2;
         spad          = SELF(PartyMember);
         spad->scale.x = COORD_ONE;
         spad->scale.y = COORD_ONE;
         SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 2));
-        SELF(PartyMember)->unk_04++;
+        SELF(PartyMember)->pick.work++;
     } else {
-        work->unk_09 += 4;
+        work->arg.count += 4;
     }
 }
 
@@ -95,8 +95,8 @@ MATCH static void func_800C1B48(void) {
     u32 value2;
     u8  value3;
 
-    func_800C236C(SELF(PartyMember)->unk_09);
-    value3 = SELF(PartyMember)->unk_09;
+    func_800C236C(SELF(PartyMember)->arg.count);
+    value3 = SELF(PartyMember)->arg.count;
     if (value3 == 0) {
         SELF(PartyMember)->unk_48 = 0;
         Area_SceneSelectRecord(0x83);
@@ -105,12 +105,12 @@ MATCH static void func_800C1B48(void) {
         SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
         SELF(PartyMember)->header.mode = 6;
         SELF(PartyMember)->header.step = 4;
-        SELF(PartyMember)->unk_03 += 1;
-        SELF(PartyMember)->unk_04 = 0;
+        SELF(PartyMember)->sub.step += 1;
+        SELF(PartyMember)->pick.work = 0;
         return;
     }
-    SELF(PartyMember)->unk_09 = value3 - 4;
-    value                     = SELF(PartyMember)->scale.x;
+    SELF(PartyMember)->arg.count = value3 - 4;
+    value                        = SELF(PartyMember)->scale.x;
     if ((s32)value > 0) {
         SELF(PartyMember)->scale.x = value - 0x2000;
     } else {

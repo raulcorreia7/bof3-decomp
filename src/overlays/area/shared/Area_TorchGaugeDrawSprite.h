@@ -1,6 +1,6 @@
 /* func_801F555C (area104/14), func_801F5AA0 (area121/14) */
 /* Draws the torch gauge frame sprite for one row. */
-MATCH void Area_TorchGaugeDrawSprite(s16 x, s16 y, u8 row) {
+MATCH static void Area_TorchGaugeDrawSprite(s16 x, s16 y, u8 row) {
     SPRT* sprite;
 
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 768, 256));

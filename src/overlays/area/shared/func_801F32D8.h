@@ -1,4 +1,4 @@
-MATCH void func_801F32D8(void) {
+MATCH static void func_801F32D8(void) {
     if (g_ScenarioState.scenario_id >= 8) {
         Fairy_InitVillage();
     }

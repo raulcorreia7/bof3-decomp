@@ -2,8 +2,15 @@
 #include "area197_13.h"
 #include "area/map.h"
 
+static void Area_ChimeraClearChips(void);
+static void Area_ChimeraClearDots(void);
+static void Area_ChimeraInitChips(u16 start, u16 end, Vec3S32* from, Vec3S32* to);
+static s32  Area_ChimeraMoveChips(void);
+static s32  Area_ChimeraMoveDots(void);
+static void Area_ChimeraDrawFloor(s32 shade, s32 rise);
+
 /* func_801F2C04 */
-MATCH s32 Area_ChimeraShardsRun(void) {
+MATCH static s32 Area_ChimeraShardsRun(void) {
     SYS_DISPATCH_BYTE(g_AreaChimeraShardsModeHandlers, SELF(Actor)->header.mode);
 }
 
@@ -47,7 +54,7 @@ MATCH void func_801F2C48(void) {
 }
 
 /* func_801F2DA4 */
-MATCH void Area_ChimeraShardsFall(void) {
+MATCH static void Area_ChimeraShardsFall(void) {
     MATRIX matrix;
     u8     first;
     u8     second;
@@ -67,12 +74,12 @@ MATCH void Area_ChimeraShardsFall(void) {
 }
 
 /* func_801F2E54 */
-MATCH void Area_ClearActor(void) {
+MATCH static void Area_ClearActor(void) {
     Actor_Clear();
 }
 
 /* func_801F2E74 */
-MATCH void Area_ChimeraDrawChip(SparkParticle* spark) {
+MATCH static void Area_ChimeraDrawChip(SparkParticle* spark) {
     POLY_F3* poly;
     /* FAKE: retail reserves 16 more frame bytes than the two cell positions take; no statement uses them. */
     FAKE_STACK_PADS(u8, 16);
@@ -102,7 +109,7 @@ MATCH void Area_ChimeraDrawChip(SparkParticle* spark) {
 }
 
 /* func_801F2FC4 */
-MATCH s32 Area_ChimeraMoveChips(void) {
+MATCH static s32 Area_ChimeraMoveChips(void) {
     SparkParticle* spark;
     s32            alive;
     u16            i;
@@ -138,7 +145,7 @@ MATCH s32 Area_ChimeraMoveChips(void) {
 }
 
 /* func_801F30E4 */
-MATCH void Area_ChimeraClearChips(void) {
+MATCH static void Area_ChimeraClearChips(void) {
     s32 i;
     s8* p;
 
@@ -152,7 +159,7 @@ MATCH void Area_ChimeraClearChips(void) {
 }
 
 /* func_801F3110 */
-MATCH void Area_ChimeraInitChips(u16 start, u16 end, Vec3S32* from, Vec3S32* to) {
+MATCH static void Area_ChimeraInitChips(u16 start, u16 end, Vec3S32* from, Vec3S32* to) {
     SparkParticle* particle;
     u16            slot;
 
@@ -172,7 +179,7 @@ MATCH void Area_ChimeraInitChips(u16 start, u16 end, Vec3S32* from, Vec3S32* to)
 }
 
 /* func_801F32A4 */
-MATCH void Area_ChimeraDrawDot(Actor* actor) {
+MATCH static void Area_ChimeraDrawDot(Actor* actor) {
     TILE_1* tile;
     /* FAKE: retail reserves 16 more frame bytes than the two cell positions take; no statement uses them. */
     FAKE_STACK_PADS(u8, 16);
@@ -199,7 +206,7 @@ MATCH void Area_ChimeraDrawDot(Actor* actor) {
 }
 
 /* func_801F3368 */
-MATCH s32 Area_ChimeraMoveDots(void) {
+MATCH static s32 Area_ChimeraMoveDots(void) {
     AreaDropParticle* drop;
     s32               alive;
     u16               i;
@@ -234,7 +241,7 @@ MATCH s32 Area_ChimeraMoveDots(void) {
 }
 
 /* func_801F3474 */
-MATCH void Area_ChimeraClearDots(void) {
+MATCH static void Area_ChimeraClearDots(void) {
     s32 i;
     s8* p;
 
@@ -252,7 +259,7 @@ MATCH void Area_ChimeraClearDots(void) {
 #undef Area_ChimeraInitDots
 
 /* func_801F34A0 */
-MATCH void Area_ChimeraInitDots(u16 start, u16 end, Vec3S32* from, Vec3S32* to) {
+MATCH static void Area_ChimeraInitDots(u16 start, u16 end, Vec3S32* from, Vec3S32* to) {
     AreaDropParticle* particle;
     u16               slot;
 
@@ -271,17 +278,17 @@ MATCH void Area_ChimeraInitDots(u16 start, u16 end, Vec3S32* from, Vec3S32* to) 
 }
 
 /* func_801F3628 */
-MATCH void Area_ChimeraFloorRun(void) {
+MATCH static void Area_ChimeraFloorRun(void) {
     SYS_DISPATCH_BYTE(g_AreaChimeraFloorHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F366C */
-MATCH void Area_AdvanceActorStepOp(void) {
+MATCH static void Area_AdvanceActorStepOp(void) {
     SELF(Actor)->header.step += 1;
 }
 
 /* func_801F368C */
-MATCH void Area_ChimeraFloorWait(void) {
+MATCH static void Area_ChimeraFloorWait(void) {
     if (SYS_TestFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 14)) {
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step += 1;
@@ -290,7 +297,7 @@ MATCH void Area_ChimeraFloorWait(void) {
 }
 
 /* func_801F36F0 */
-MATCH void Area_ChimeraFloorFade(void) {
+MATCH static void Area_ChimeraFloorFade(void) {
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 16) {
         Actor_Clear();
@@ -300,7 +307,7 @@ MATCH void Area_ChimeraFloorFade(void) {
 
 /* Draws a pulsing textured square on every other cell of columns 3..13, rows 0x71..0x76. */
 /* func_801F3768 */
-MATCH void Area_ChimeraDrawFloor(s32 shade, s32 rise) {
+MATCH static void Area_ChimeraDrawFloor(s32 shade, s32 rise) {
     POLY_FT4* prim;
     s32       row;
     s32       col;
@@ -338,7 +345,7 @@ MATCH void Area_ChimeraDrawFloor(s32 shade, s32 rise) {
     }
 }
 
-MATCH void UI_MessageShowParty(void) {
+MATCH static void UI_MessageShowParty(void) {
     u8 i;
     u8 j;
 
@@ -346,7 +353,7 @@ MATCH void UI_MessageShowParty(void) {
 }
 
 /* func_801F3AA4 */
-MATCH void Area_ShowPartyMessage1(void) {
+MATCH static void Area_ShowPartyMessage1(void) {
     u8 i;
     u8 j;
 
@@ -354,7 +361,7 @@ MATCH void Area_ShowPartyMessage1(void) {
 }
 
 /* func_801F3B68 */
-MATCH void Area_ShowPartyMessage2(void) {
+MATCH static void Area_ShowPartyMessage2(void) {
     u8 i;
     u8 j;
 
@@ -362,7 +369,7 @@ MATCH void Area_ShowPartyMessage2(void) {
 }
 
 /* func_801F3C2C */
-MATCH void Area_ShowPartyMessage3(void) {
+MATCH static void Area_ShowPartyMessage3(void) {
     u8 i;
     u8 j;
 
@@ -370,14 +377,14 @@ MATCH void Area_ShowPartyMessage3(void) {
 }
 
 /* func_801F3CF0 */
-MATCH u8 Area_ShowPartyMessage4(void) {
+MATCH static u8 Area_ShowPartyMessage4(void) {
     u8 i;
     u8 j;
 
     WORLD_SHOW_PARTY_MESSAGE(4, i, j);
 }
 
-MATCH void func_801F3DB4(void) {
+MATCH static void func_801F3DB4(void) {
     u8 i;
     u8 j;
 
@@ -385,7 +392,7 @@ MATCH void func_801F3DB4(void) {
 }
 
 /* func_801F3E78 */
-MATCH void Area_ShowPartyMessage6(void) {
+MATCH static void Area_ShowPartyMessage6(void) {
     u8 i;
     u8 j;
 
@@ -393,7 +400,7 @@ MATCH void Area_ShowPartyMessage6(void) {
 }
 
 /* func_801F3F3C */
-MATCH void Area_RunSubStep(void) {
+MATCH static void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
 }
 
@@ -403,7 +410,7 @@ MATCH void func_801F3F80(void) {
     g_CurrentActor->unk_7E -= 2;
 }
 
-MATCH void func_801F3FC0(void) {
+MATCH static void func_801F3FC0(void) {
     if (SELF(Actor)->unk_0A != 0) {
         SELF(Actor)->pos.x.fixed += D_801F4A88[SELF(Actor)->unk_0A & 0xF] << 11;
         SELF(Actor)->pos.y.fixed -= D_801F4A88[SELF(Actor)->unk_0A & 0xF] << 11;
@@ -414,7 +421,7 @@ MATCH void func_801F3FC0(void) {
     }
 }
 
-MATCH void func_801F4050(void) {
+MATCH static void func_801F4050(void) {
     s32 actor_index;
 
     actor_index = Actor_FindFreeSpawned() & BYTE_MASK;

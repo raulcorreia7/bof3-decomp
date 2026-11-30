@@ -4,7 +4,7 @@ MATCH static void Effect_CountUpTimersAndStep(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    work->unk_09++;
+    work->arg.count++;
     work = SELF(PartyMember);
     work->timer++;
     if (work->timer == 16) {

@@ -3,14 +3,14 @@
 MATCH static void Effect_TickCounter(void) {
     u8 counter;
 
-    counter                   = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = counter;
+    counter                      = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = counter;
     if (!(counter & BYTE_MASK)) {
         BATTLE_ACTIVE_WORK->param.tick -= 1;
         SELF(PartyMember)->header.flags = 0;
         SELF(PartyMember)->header.mode  = 0;
         SELF(PartyMember)->header.step  = 0;
-        SELF(PartyMember)->unk_03       = 0;
-        SELF(PartyMember)->unk_04       = 0;
+        SELF(PartyMember)->sub.step     = 0;
+        SELF(PartyMember)->pick.work    = 0;
     }
 }

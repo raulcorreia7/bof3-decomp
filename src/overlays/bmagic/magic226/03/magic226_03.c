@@ -6,7 +6,7 @@
 
 /* func_801EED18 */
 MATCH static void BMagic_MeteorStrikeInit(void) {
-    u16* dst;
+    u16* dest;
     u16* src;
     u32  slot;
     s32  i;
@@ -26,22 +26,22 @@ MATCH static void BMagic_MeteorStrikeInit(void) {
         SELF(PartyMember)->facing = g_BattleActiveActor->facing ^ 2;
     }
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 0x10;
+    SELF(PartyMember)->arg.count  = 0x10;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_METEOR_STRIKE) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     SELF(PartyMember)->param.tick += 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-    BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
+    BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);
     for (; i < AREA_PALETTE_COLORS; i++) {
-        *dst++ = *src++ | PSX_COLOR_STP_BIT;
+        *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
-    i   = 0;
-    dst = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
-    src = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+    i    = 0;
+    dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+    src  = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
     for (; i < 16; i++) {
-        *dst++ = *src++ | PSX_COLOR_STP_BIT;
+        *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0] = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0];
     g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors[0]   = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors[0];
@@ -104,9 +104,9 @@ MATCH static void BMagic_MeteorStrikeStart(void) {
     SELF(PartyMember)->unk_2B       = 0;
     SELF(PartyMember)->unk_24       = 0;
     Script_Select(0);
-    SELF(PartyMember)->unk_04     = 0;
+    SELF(PartyMember)->pick.work  = 0;
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 32;
+    SELF(PartyMember)->arg.count  = 32;
     SELF(PartyMember)->timer      = 16;
     SELF(PartyMember)->header.step += 1;
 }
@@ -135,11 +135,11 @@ MATCH static void BMagic_MeteorStrikeFall(void) {
             BMAGIC_EFFECT_SLOTS[slot].header.mode  = BMAGIC_METEOR_STRIKE_SLOT_RING;
             BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = 1;
             BMAGIC_EFFECT_SLOTS[slot].target.party = owner;
-            SELF(PartyMember)->unk_04 += 1;
+            SELF(PartyMember)->pick.work += 1;
         }
     }
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) != 0) {
         return;
     }
@@ -162,7 +162,7 @@ MATCH static void BMagic_MeteorStrikeFall(void) {
     } while (i < 0x20);
     g_AreaCameraAngle.vx += 0x14;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
-    SELF(PartyMember)->unk_09 = 8;
+    SELF(PartyMember)->arg.count = 8;
     SELF(PartyMember)->header.step += 1;
 }
 

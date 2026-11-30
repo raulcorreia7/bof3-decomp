@@ -116,19 +116,19 @@ MATCH void Actor_DrawValueDigits(s16 x, s16 y, u8 unused, u8 palette) {
 MATCH void Actor_ShatterStart(void) {
     /* FAKE: unused frame, 8 bytes. */
     FAKE_STACK_PADS(u8, 8);
-    u8* dst;
+    u8* dest;
     s32 index;
     s32 limit;
 
-    dst   = MEM_PTR(u8, BATTLE_SCRIPT_TABLE);
+    dest  = MEM_PTR(u8, BATTLE_SCRIPT_TABLE);
     limit = *SELF(Actor)->range_54.table * 0x28;
     index = 0;
     if (limit > 0) {
         do {
-            *dst = *SELF(Actor)->script;
+            *dest = *SELF(Actor)->script;
             SELF(Actor)->script += 1;
             index += 1;
-            dst += 1;
+            dest += 1;
         } while (index < limit);
     }
     SELF(Actor)->script = MEM_PTR(u8, BATTLE_SCRIPT_TABLE);

@@ -11,7 +11,7 @@ segments:
     subsegments:
       - [0x0, bin, D_801EEC00]
       - [0xC, .rodata, battle_levelup]
-      - [0x28, .rodata, battle_levelup_data]
+      - [0x40, .rodata, battle_levelup_data]
       - [0x60, c, battle_victory]
       - [0xD28, c, battle_levelup]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.

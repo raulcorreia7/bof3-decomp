@@ -1,12 +1,15 @@
 /* area168: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area168_13.h"
 
+static void Area_MainHallDrawBeamSegment(s32* first, s32* second);
+static void Area_MainHallDrawBeamRibbon(s16 x0, s16 y0, s16 radius0, u16 angle0, s16 x1, s16 y1, s16 radius1, u16 angle1);
+
 MATCH void Fishing_ShowLocation(void) {
     SYS_DISPATCH_BYTE(D_801F4B2C + 0xC, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C7C */
-MATCH void Area_MainHallBeamBlock(void) {
+MATCH static void Area_MainHallBeamBlock(void) {
     u8 i;
 
     for (i = 0; i < 6; i++) {
@@ -16,7 +19,7 @@ MATCH void Area_MainHallBeamBlock(void) {
 }
 
 /* func_801F2CE0 */
-MATCH void Area_MainHallBeamDraw(void) {
+MATCH static void Area_MainHallBeamDraw(void) {
     Actor* actor;
     u8     i;
     s32    z;
@@ -41,7 +44,7 @@ MATCH void Area_MainHallBeamDraw(void) {
 }
 
 /* func_801F2DB4 */
-MATCH void Area_MainHallBeamUnblock(void) {
+MATCH static void Area_MainHallBeamUnblock(void) {
     u8 i;
 
     for (i = 0; i < 6; i++) {
@@ -51,7 +54,7 @@ MATCH void Area_MainHallBeamUnblock(void) {
 }
 
 /* func_801F2E10 */
-MATCH void Area_MainHallDrawBeamSegment(s32* first, s32* second) {
+MATCH static void Area_MainHallDrawBeamSegment(s32* first, s32* second) {
     LINE_F2* line;
     u16      size[2];
     u16      scale[2];
@@ -82,7 +85,7 @@ MATCH void Area_MainHallDrawBeamSegment(s32* first, s32* second) {
 
 /* Draws the two-quad ring segment between two circles in the task colour row. */
 /* func_801F3040 */
-MATCH void Area_MainHallDrawBeamRibbon(s16 x0, s16 y0, s16 radius0, u16 angle0, s16 x1, s16 y1, s16 radius1, u16 angle1) {
+MATCH static void Area_MainHallDrawBeamRibbon(s16 x0, s16 y0, s16 radius0, u16 angle0, s16 x1, s16 y1, s16 radius1, u16 angle1) {
     POLY_G4* prim;
 
     prim = GFX_CURSOR(POLY_G4);
@@ -105,14 +108,14 @@ MATCH void Area_MainHallDrawBeamRibbon(s16 x0, s16 y0, s16 radius0, u16 angle0, 
 }
 
 /* func_801F33E0 */
-MATCH void Area_MainHallCellLiftRun(void) {
+MATCH static void Area_MainHallCellLiftRun(void) {
     SYS_DISPATCH_BYTE(D_801F4B2C + 0x5C, SELF(Actor)->header.step);
 }
 
 #include "overlays/area/shared/func_801F2C48.h"
 
 /* func_801F3424 */
-MATCH void Area_MainHallCellLiftPlace(void) {
+MATCH static void Area_MainHallCellLiftPlace(void) {
     Actor* work;
     Actor* cell;
     Actor* actor;

@@ -6,12 +6,9 @@
 
 #include "overlays/area/worlds/world01.h"
 
-void func_801F37A8(s32 depth, s32 color);
-
 extern u8 D_801F2C04[];
 /* One-byte views of the colour triplets in the payload table: the retail code names the second and
  * third channel by its own address. */
-extern u8 D_801F52C4[];
 extern u8 D_801F52C5[];
 extern u8 D_801F52C6[];
 /* D_801F52D0 */
@@ -52,18 +49,7 @@ extern u8 D_801F56D0[];
 /* The event phase the countdown picks, added to 0x5C to index the spawn-gate flags. */
 extern u8 D_801F56F8;
 
-/* func_801F2DC4 */
-void Area_BeamBarrierTurnParty(void);
-/* func_801F2E78 */
-void Area_BeamBarrierDrawLine(s32* first, s32* second);
 /* func_801F30C0 */
 void Area_BeamBarrierDrawEnd(s32 x, s32 y, s16 radius, u16 angle);
-/* func_801F3280 */
-void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2);
-
-/* func_801F4188 */
-s32  Scene_EventBegin(void);
-/* func_801F4B0C */
-void UI_WindowDrawPanel(s16 x, s16 y, s16 width, s16 height, u8 mode);
 
 #endif

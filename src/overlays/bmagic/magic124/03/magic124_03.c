@@ -39,7 +39,7 @@ MATCH static void BMagic_ThundrBreathStart(void) {
     SELF(PartyMember)->screen_x.value += SELF(PartyMember)->work[0];
     SELF(PartyMember)->screen_y.value += SELF(PartyMember)->work[1];
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 8;
+    SELF(PartyMember)->arg.count  = 8;
     SELF(PartyMember)->timer      = 16;
     SELF(PartyMember)->header.mode++;
     for (i = 0; i < 32; i++) {
@@ -137,7 +137,7 @@ MATCH static void BMagic_ThundrBreathThunderBoltTask(void) {
 MATCH static void BMagic_ThundrBreathThunderBoltAim(void) {
     PartyMember* battler;
 
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         Battle_CenterCamera();
         Battle_ProjectRange();
         battler                      = g_BattleEffectBattler;
@@ -146,14 +146,14 @@ MATCH static void BMagic_ThundrBreathThunderBoltAim(void) {
         g_ScratchPad.cells.halves[4] = SELF(PartyMember)->screen_x.value = battler->screen_x.value;
         g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value = battler->screen_y.value;
         SELF(PartyMember)->work[2] = ratan2(g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]);
-        if (SELF(PartyMember)->unk_04 & 1) {
+        if (SELF(PartyMember)->pick.work & 1) {
             SELF(PartyMember)->work[2] += RANDOM_MASK(7) << 6;
         } else {
             SELF(PartyMember)->work[2] -= RANDOM_MASK(7) << 6;
         }
         SELF(PartyMember)->work[0]    = 0;
         SELF(PartyMember)->param.tick = RANDOM_MASK(0x3F);
-        SELF(PartyMember)->unk_09     = 0x10;
+        SELF(PartyMember)->arg.count  = 0x10;
         SELF(PartyMember)->timer      = 0;
         SELF(PartyMember)->header.step++;
     }
@@ -177,9 +177,9 @@ MATCH static void func_801EF5D8(void) {
 MATCH static void func_801EF654(void) {
     u8 timer;
 
-    SELF(PartyMember)->timer  = FIXED_MUL(rsin((SELF(PartyMember)->param.tick & 0x3F) << 6), 4) + 16;
-    timer                     = SELF(PartyMember)->unk_09 - 2;
-    SELF(PartyMember)->unk_09 = timer;
+    SELF(PartyMember)->timer     = FIXED_MUL(rsin((SELF(PartyMember)->param.tick & 0x3F) << 6), 4) + 16;
+    timer                        = SELF(PartyMember)->arg.count - 2;
+    SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
         g_BattleEffectBattler->param.tick -= 1;
         Actor_Clear();
@@ -206,9 +206,9 @@ MATCH static void BMagic_ThundrBreathThunderBoltDraw(void) {
     s16      angle;
 
     RIBBON_WIDTH              = RANDOM_MASK(1) + 3;
-    red                       = SELF(PartyMember)->unk_09 * 8;
-    green                     = SELF(PartyMember)->unk_09 * 4;
-    grey                      = SELF(PartyMember)->unk_09 * 15;
+    red                       = SELF(PartyMember)->arg.count * 8;
+    green                     = SELF(PartyMember)->arg.count * 4;
+    grey                      = SELF(PartyMember)->arg.count * 15;
     g_ScratchPadVectors[0].vx = RIBBON_PREV_X = SELF(PartyMember)->screen_x.value;
     g_ScratchPadVectors[0].vy = RIBBON_PREV_Y = SELF(PartyMember)->screen_y.value;
     angle                                     = SELF(PartyMember)->work[2] - ANGLE_90;
@@ -326,11 +326,11 @@ MATCH static void func_801F020C(void) {
 
 /* func_801F028C */
 MATCH static void BMagic_ThundrBreathThunderSparkStart(void) {
-    SELF(PartyMember)->unk_5D = 8;
-    SELF(PartyMember)->unk_5E = 6;
-    SELF(PartyMember)->unk_5F = 15;
-    SELF(PartyMember)->unk_09 = 0;
-    SELF(PartyMember)->timer  = 2;
+    SELF(PartyMember)->unk_5D    = 8;
+    SELF(PartyMember)->unk_5E    = 6;
+    SELF(PartyMember)->unk_5F    = 15;
+    SELF(PartyMember)->arg.count = 0;
+    SELF(PartyMember)->timer     = 2;
     SELF(PartyMember)->header.step++;
 }
 
@@ -341,8 +341,8 @@ MATCH static void BMagic_ThundrBreathThunderSparkGrow(void) {
     work = SELF(PartyMember);
     work->timer += 2;
     work = SELF(PartyMember);
-    work->unk_09 += 4;
-    if (work->unk_09 == 16) {
+    work->arg.count += 4;
+    if (work->arg.count == 16) {
         work = SELF(PartyMember);
         work->header.step++;
     }
@@ -354,9 +354,9 @@ MATCH static void func_801F0368(void) {
 
     work = SELF(PartyMember);
     work->timer++;
-    work         = SELF(PartyMember);
-    count        = work->unk_09 - 4;
-    work->unk_09 = count;
+    work            = SELF(PartyMember);
+    count           = work->arg.count - 4;
+    work->arg.count = count;
     if (count == 0) {
         BATTLE_ACTIVE_WORK->param.tick--;
         Actor_Clear();
@@ -373,12 +373,12 @@ MATCH static void BMagic_ThundrBreathThunderSparkDrawFan(void) {
     u8       centre;
     u8       i;
 
-    red    = SELF(PartyMember)->unk_09 * (s8)SELF(PartyMember)->unk_5D;
-    green  = SELF(PartyMember)->unk_09 * (s8)SELF(PartyMember)->unk_5E;
+    red    = SELF(PartyMember)->arg.count * (s8)SELF(PartyMember)->unk_5D;
+    green  = SELF(PartyMember)->arg.count * (s8)SELF(PartyMember)->unk_5E;
     i      = 0;
-    centre = SELF(PartyMember)->unk_09 * 15;
+    centre = SELF(PartyMember)->arg.count * 15;
     radius = SELF(PartyMember)->timer * 2;
-    blue   = SELF(PartyMember)->unk_09 * (s8)SELF(PartyMember)->unk_5F;
+    blue   = SELF(PartyMember)->arg.count * (s8)SELF(PartyMember)->unk_5F;
     do {
         poly = GFX_CURSOR(POLY_G3);
         SetPolyG3(poly);
@@ -404,12 +404,12 @@ MATCH static void BMagic_ThundrBreathThunderSparkDrawRing(void) {
     u8       blue;
     u8       i;
 
-    red   = SELF(PartyMember)->unk_09 * (s8)SELF(PartyMember)->unk_5D;
-    green = SELF(PartyMember)->unk_09 * (s8)SELF(PartyMember)->unk_5E;
+    red   = SELF(PartyMember)->arg.count * (s8)SELF(PartyMember)->unk_5D;
+    green = SELF(PartyMember)->arg.count * (s8)SELF(PartyMember)->unk_5E;
     i     = 0;
     outer = SELF(PartyMember)->timer * 3;
     inner = SELF(PartyMember)->timer * 2;
-    blue  = SELF(PartyMember)->unk_09 * (s8)SELF(PartyMember)->unk_5F;
+    blue  = SELF(PartyMember)->arg.count * (s8)SELF(PartyMember)->unk_5F;
     do {
         poly = GFX_CURSOR(POLY_G4);
         SetPolyG4(poly);

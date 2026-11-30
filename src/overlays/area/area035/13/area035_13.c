@@ -2,21 +2,21 @@
 #include "area035_13.h"
 
 /* func_801F2C04 */
-MATCH void Area_StartChoice1(void) {
+MATCH static void Area_StartChoice1(void) {
     Area_BeginChoiceScript(1);
 }
 
 /* func_801F2C74 */
-MATCH void Area_StartChoice2(void) {
+MATCH static void Area_StartChoice2(void) {
     Area_BeginChoiceScript(2);
 }
 
 /* func_801F2CE4 */
-MATCH void Area_StartChoice3(void) {
+MATCH static void Area_StartChoice3(void) {
     Area_BeginChoiceScript(3);
 }
 
-MATCH void func_801F2D54(void) {
+MATCH static void func_801F2D54(void) {
     FIELD(u8, g_CurrentActor, 0x74u) = (FIELD(u8, g_CurrentActor, 0x74u) & 0xFE);
     *SELF(s8)                        = 0;
 }

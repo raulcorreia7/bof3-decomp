@@ -52,22 +52,22 @@ MATCH void Battle_RunEffectMode(void) {
 MATCH static void Battle_StartScreenFade_800AE390(void) {
     PartyMember* work;
 
-    SELF(PartyMember)->unk_09 = 0;
-    work                      = SELF(PartyMember);
-    work->header.mode         = (work->header.mode + 1);
+    SELF(PartyMember)->arg.count = 0;
+    work                         = SELF(PartyMember);
+    work->header.mode            = (work->header.mode + 1);
 }
 
 MATCH static void func_800AE3C0(void) {
     PartyMember* work;
     s8           counter;
 
-    work         = SELF(PartyMember);
-    counter      = work->unk_09 - 1;
-    work->unk_09 = counter;
+    work            = SELF(PartyMember);
+    counter         = work->arg.count - 1;
+    work->arg.count = counter;
     if (counter == -6) {
         SELF(PartyMember)->header.mode++;
     }
-    Area_PaletteUpdateTint((s8)SELF(PartyMember)->unk_09);
+    Area_PaletteUpdateTint((s8)SELF(PartyMember)->arg.count);
 }
 
 /* @increments byte at offset 1 of the scratchpad pointer if g_Battle.flags has bit
@@ -86,12 +86,12 @@ MATCH static void func_800AE474(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    work->unk_09++;
-    if (work->unk_09 == 0) {
+    work->arg.count++;
+    if (work->arg.count == 0) {
         Effect_Reset();
     }
     /* Reload: work does not survive the cue call. */
-    Area_PaletteUpdateTint((s8)SELF(PartyMember)->unk_09);
+    Area_PaletteUpdateTint((s8)SELF(PartyMember)->arg.count);
 }
 
 MATCH void func_800AE4D0(void) {
@@ -111,8 +111,8 @@ MATCH static void func_800AE574(void) {
     u16          base;
 
     first = SELF(PartyMember);
-    first->unk_09--;
-    if (first->unk_09 != 0) {
+    first->arg.count--;
+    if (first->arg.count != 0) {
         return;
     }
 
@@ -195,9 +195,9 @@ MATCH static void func_800AE728(void) {
     PartyMember* work;
     u8           next;
 
-    work         = SELF(PartyMember);
-    next         = work->unk_09 + 1;
-    work->unk_09 = next;
+    work            = SELF(PartyMember);
+    next            = work->arg.count + 1;
+    work->arg.count = next;
     if (next == 0x1C) {
         g_BattleEffectBattler->param.tick--;
         Effect_Reset();
@@ -216,9 +216,9 @@ MATCH static void func_800AE82C(void) {
     u8           count;
     s32          value;
 
-    work         = SELF(PartyMember);
-    count        = work->unk_09 - 1;
-    work->unk_09 = count;
+    work            = SELF(PartyMember);
+    count           = work->arg.count - 1;
+    work->arg.count = count;
     if (count == 0) {
         member = SELF(PartyMember);
         slot   = member->param.tick;
@@ -233,9 +233,9 @@ MATCH static void func_800AE82C(void) {
         }
         member->pos.z.fixed = value;
         Battle_ProjectRange();
-        task          = SELF(PartyMember);
-        task->work[1] = -0xE;
-        task->unk_09  = 0;
+        task            = SELF(PartyMember);
+        task->work[1]   = -0xE;
+        task->arg.count = 0;
         task->screen_x.value -= 0x18;
         task->screen_y.value -= task->timer;
         SELF(PartyMember)->timer = 1;
