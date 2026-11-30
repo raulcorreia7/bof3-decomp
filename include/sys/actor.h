@@ -213,15 +213,15 @@ ASSERT_SIZE(ActorRole, 1);
 typedef struct Actor {
     TaskHeader      header; /* 0x00 */
     /* The scratch of the routine that owns the actor; each routine uses it for its own purpose. */
-    u8              work[4];           /* 0x03 */
-    u8              option_flags;      /* 0x07 - ActorOptionFlags */
-    u8              direction;         /* 0x08 - the 1-based direction the actor faces; walk and draw scripts index by it */
-    u8              timer;             /* 0x09 - counted up or down by the area step handlers */
-    u8              counter;           /* 0x0A */
-    ActorRole       param;             /* 0x0B */
-    Vec3S32         vel;               /* 0x0C added to x, y and z each step; z is the signed vertical speed */
-    s32             unk_18;            /* 0x18 - commu00 calls it variant_arg_0; the attach step: the party actor to sit on */
-    s32             unk_1C;            /* 0x1C - commu00 calls it variant_arg_1; the attach step: the offset row from the area table */
+    u8              work[4];      /* 0x03 */
+    u8              option_flags; /* 0x07 - ActorOptionFlags */
+    u8              direction;    /* 0x08 - the 1-based direction the actor faces; walk and draw scripts index by it */
+    u8              timer;        /* 0x09 - counted up or down by the area step handlers */
+    u8              counter;      /* 0x0A */
+    ActorRole       param;        /* 0x0B */
+    Vec3S32         vel;          /* 0x0C added to x, y and z each step; z is the signed vertical speed */
+    /* The two free 32-bit cells of the routine that owns the actor; each routine uses them for its own purpose, beside the byte cells work[4] (commu00 calls them variant_arg_0 and variant_arg_1: the attach step's party actor to sit on and offset row). */
+    s32             long_work[2];      /* 0x18 */
     s32             gravity;           /* 0x20 added to vz each step */
     u8              active_flags;      /* 0x24 - ActorActiveFlags; bit 0x40 marks a usable row */
     u8              sheet_page;        /* 0x25 - sprite: texture page of the sheet (Party_MemberLoadSprite) */
@@ -284,7 +284,7 @@ ASSERT_OFFSET(Actor, header, 0x00);
 ASSERT_OFFSET(Actor, direction, 0x08);
 ASSERT_OFFSET(Actor, param, 0x0B);
 ASSERT_OFFSET(Actor, vel, 0x0C);
-ASSERT_OFFSET(Actor, unk_18, 0x18);
+ASSERT_OFFSET(Actor, long_work, 0x18);
 ASSERT_OFFSET(Actor, gravity, 0x20);
 ASSERT_OFFSET(Actor, active_flags, 0x24);
 ASSERT_OFFSET(Actor, pos, 0x34);

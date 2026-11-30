@@ -96,20 +96,20 @@ MATCH static void Scene_Scenario15OrbSparkle(void) {
     Scene_Scenario15OrbDrawShards();
     Scene_Scenario15OrbDrawSparks();
     if (g_ScriptVars[0] == 0x14) {
-        origin_x                 = SELF(Actor)->angle.x;
-        origin_y                 = SELF(Actor)->angle.y;
-        origin_z                 = SELF(Actor)->angle.z;
-        mode                     = SELF(Actor)->header.mode + 1;
-        SELF(Actor)->vel.x       = 0;
-        SELF(Actor)->vel.y       = 0;
-        SELF(Actor)->vel.z       = 0;
-        SELF(Actor)->unk_18      = origin_x;
-        SELF(Actor)->unk_1C      = origin_y;
-        SELF(Actor)->gravity     = origin_z;
-        SELF(Actor)->angle.x     = (0x2F8000 - SELF(Actor)->angle.x) >> 7;
-        SELF(Actor)->angle.y     = (0x278000 - SELF(Actor)->angle.y) >> 7;
-        SELF(Actor)->angle.z     = (TO_COORD(3840) - SELF(Actor)->angle.z) >> 7;
-        SELF(Actor)->header.mode = mode;
+        origin_x                  = SELF(Actor)->angle.x;
+        origin_y                  = SELF(Actor)->angle.y;
+        origin_z                  = SELF(Actor)->angle.z;
+        mode                      = SELF(Actor)->header.mode + 1;
+        SELF(Actor)->vel.x        = 0;
+        SELF(Actor)->vel.y        = 0;
+        SELF(Actor)->vel.z        = 0;
+        SELF(Actor)->long_work[0] = origin_x;
+        SELF(Actor)->long_work[1] = origin_y;
+        SELF(Actor)->gravity      = origin_z;
+        SELF(Actor)->angle.x      = (0x2F8000 - SELF(Actor)->angle.x) >> 7;
+        SELF(Actor)->angle.y      = (0x278000 - SELF(Actor)->angle.y) >> 7;
+        SELF(Actor)->angle.z      = (TO_COORD(3840) - SELF(Actor)->angle.z) >> 7;
+        SELF(Actor)->header.mode  = mode;
     }
 }
 
@@ -137,27 +137,27 @@ MATCH static void Scene_Scenario15OrbFly(void) {
     }
     Scene_Scenario15OrbDrawSparks();
     Scene_Scenario15OrbDrawShards();
-    Scene_Scenario15OrbDrawTrail(&SELF(Actor)->unk_18, &SELF(Actor)->pos.x, 0x40);
+    Scene_Scenario15OrbDrawTrail(&SELF(Actor)->long_work[0], &SELF(Actor)->pos.x, 0x40);
 
     work = SELF(Actor);
     work->vel.x += work->angle.x;
     work->vel.y += work->angle.y;
     work->vel.z += work->angle.z;
-    work->unk_18 += work->vel.x;
-    work->unk_1C += work->vel.y;
+    work->long_work[0] += work->vel.x;
+    work->long_work[1] += work->vel.y;
     work->gravity += work->vel.z;
-    if (work->unk_18 <= 0x2F7FFF) {
-        work->unk_18  = 0x2F8000;
-        work->unk_1C  = 0x278000;
-        work->gravity = TO_COORD(3840);
+    if (work->long_work[0] <= 0x2F7FFF) {
+        work->long_work[0] = 0x2F8000;
+        work->long_work[1] = 0x278000;
+        work->gravity      = TO_COORD(3840);
     }
 
     SELF(Actor)->work[0] -= 4;
     timer              = SELF(Actor)->timer - 1;
     SELF(Actor)->timer = timer;
     if (timer == 0) {
-        Scene_SwapWords(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->unk_18);
-        Scene_SwapWords(&SELF(Actor)->pos.y.fixed, &SELF(Actor)->unk_1C);
+        Scene_SwapWords(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->long_work[0]);
+        Scene_SwapWords(&SELF(Actor)->pos.y.fixed, &SELF(Actor)->long_work[1]);
         Scene_SwapWords(&SELF(Actor)->pos.z.fixed, &SELF(Actor)->gravity);
         spin = &g_WorldSpins[16];
         i    = 16;
@@ -166,8 +166,8 @@ MATCH static void Scene_Scenario15OrbFly(void) {
             i++;
             spin++;
         } while (i < 32);
-        Scene_SwapWords(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->unk_18);
-        Scene_SwapWords(&SELF(Actor)->pos.y.fixed, &SELF(Actor)->unk_1C);
+        Scene_SwapWords(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->long_work[0]);
+        Scene_SwapWords(&SELF(Actor)->pos.y.fixed, &SELF(Actor)->long_work[1]);
         Scene_SwapWords(&SELF(Actor)->pos.z.fixed, &SELF(Actor)->gravity);
         SELF(Actor)->timer = 0x80;
         SELF(Actor)->header.mode++;
@@ -178,17 +178,17 @@ MATCH static void Scene_Scenario15OrbFly(void) {
 MATCH static void Scene_Scenario15OrbFlyWait(void) {
     if ((SELF(Actor)->work[3]++ & 0x3) == 0) {
         Scene_Scenario15OrbSpawnSpark();
-        Scene_SwapWords(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->unk_18);
-        Scene_SwapWords(&SELF(Actor)->pos.y.fixed, &SELF(Actor)->unk_1C);
+        Scene_SwapWords(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->long_work[0]);
+        Scene_SwapWords(&SELF(Actor)->pos.y.fixed, &SELF(Actor)->long_work[1]);
         Scene_SwapWords(&SELF(Actor)->pos.z.fixed, &SELF(Actor)->gravity);
         Scene_Scenario15OrbSpawnSpark();
-        Scene_SwapWords(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->unk_18);
-        Scene_SwapWords(&SELF(Actor)->pos.y.fixed, &SELF(Actor)->unk_1C);
+        Scene_SwapWords(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->long_work[0]);
+        Scene_SwapWords(&SELF(Actor)->pos.y.fixed, &SELF(Actor)->long_work[1]);
         Scene_SwapWords(&SELF(Actor)->pos.z.fixed, &SELF(Actor)->gravity);
     }
     Scene_Scenario15OrbDrawSparks();
     Scene_Scenario15OrbDrawShards();
-    Scene_Scenario15OrbDrawTrail(&SELF(Actor)->unk_18, &SELF(Actor)->pos.x, 0x40);
+    Scene_Scenario15OrbDrawTrail(&SELF(Actor)->long_work[0], &SELF(Actor)->pos.x, 0x40);
     if (g_ScriptVars[0] == 0x17) {
         SELF(Actor)->work[0] = 0x80;
         SELF(Actor)->timer   = 8;
@@ -204,7 +204,7 @@ MATCH static void Scene_Scenario15OrbFade(void) {
     SELF(Actor)->screen_x -= 0x10;
     SELF(Actor)->work[0] -= 8;
     Scene_Scenario15OrbDrawSparks();
-    Scene_Scenario15OrbDrawTrail(&SELF(Actor)->unk_18, &SELF(Actor)->pos.x, SELF(Actor)->work[0]);
+    Scene_Scenario15OrbDrawTrail(&SELF(Actor)->long_work[0], &SELF(Actor)->pos.x, SELF(Actor)->work[0]);
     remaining          = SELF(Actor)->timer - 1;
     SELF(Actor)->timer = remaining;
     if (!(remaining & BYTE_MASK)) {

@@ -24,8 +24,8 @@ MATCH void Actor_RockStart(void) {
     work->vel.x          = 0;
     work->vel.y          = 0;
     work->vel.z          = 0;
-    work->unk_18         = 0;
-    work->unk_1C         = 0;
+    work->long_work[0]   = 0;
+    work->long_work[1]   = 0;
     work->gravity        = 0;
     SELF(Actor)->counter = 0;
     Script_Select(0);
@@ -65,18 +65,18 @@ MATCH void Actor_RockWait(void) {
                 SELF(Actor)->gravity = 0;
                 SELF(Actor)->vel.z   = 0;
                 if (SELF(Actor)->vel.x > 0) {
-                    SELF(Actor)->unk_18 = -0x400;
+                    SELF(Actor)->long_work[0] = -0x400;
                 } else if (SELF(Actor)->vel.x < 0) {
-                    SELF(Actor)->unk_18 = 0x400;
+                    SELF(Actor)->long_work[0] = 0x400;
                 } else {
-                    SELF(Actor)->unk_18 = 0;
+                    SELF(Actor)->long_work[0] = 0;
                 }
                 if (SELF(Actor)->vel.y > 0) {
-                    SELF(Actor)->unk_1C = -0x400;
+                    SELF(Actor)->long_work[1] = -0x400;
                 } else if (SELF(Actor)->vel.y < 0) {
-                    SELF(Actor)->unk_1C = 0x400;
+                    SELF(Actor)->long_work[1] = 0x400;
                 } else {
-                    SELF(Actor)->unk_1C = 0;
+                    SELF(Actor)->long_work[1] = 0;
                 }
                 SELF(Actor)->gravity = 0;
                 Script_Select(1);
@@ -110,12 +110,12 @@ MATCH void Actor_RockRoll(void) {
         s32 sum;
 
         saved              = SELF(Actor)->vel.x;
-        acc                = saved + SELF(Actor)->unk_18;
+        acc                = saved + SELF(Actor)->long_work[0];
         SELF(Actor)->vel.x = acc;
         acc                = ABS(acc);
         if (acc < ONE) {
-            SELF(Actor)->vel.x  = saved;
-            SELF(Actor)->unk_18 = 0;
+            SELF(Actor)->vel.x        = saved;
+            SELF(Actor)->long_work[0] = 0;
         }
         self  = SELF(Actor);
         sum   = self->pos.x.fixed;
@@ -127,12 +127,12 @@ MATCH void Actor_RockRoll(void) {
         s32 sum;
 
         saved              = SELF(Actor)->vel.y;
-        acc                = saved + SELF(Actor)->unk_1C;
+        acc                = saved + SELF(Actor)->long_work[1];
         SELF(Actor)->vel.y = acc;
         acc                = ABS(acc);
         if (acc < ONE) {
-            SELF(Actor)->vel.y  = saved;
-            SELF(Actor)->unk_1C = 0;
+            SELF(Actor)->vel.y        = saved;
+            SELF(Actor)->long_work[1] = 0;
         }
         self  = SELF(Actor);
         sum   = self->pos.y.fixed;
@@ -141,7 +141,7 @@ MATCH void Actor_RockRoll(void) {
         self->pos.y.fixed = sum;
         gap               = abs(sum - g_Game.members[0].pos.y.fixed);
     }
-    if ((SELF(Actor)->unk_18 == 0) && (SELF(Actor)->unk_1C == 0)) {
+    if ((SELF(Actor)->long_work[0] == 0) && (SELF(Actor)->long_work[1] == 0)) {
         SELF(Actor)->work[3]      = 1;
         SELF(Actor)->option_flags = 0;
     }
@@ -216,31 +216,31 @@ MATCH void Actor_RockSettle(void) {
 
     x = SELF(Actor)->pos.x.fixed;
     y = SELF(Actor)->pos.y.fixed;
-    if (SELF(Actor)->unk_18 != 0) {
+    if (SELF(Actor)->long_work[0] != 0) {
         if (SELF(Actor)->vel.x != 0) {
             SELF(Actor)->pos.x.fixed = x + SELF(Actor)->vel.x;
             if (SELF(Actor)->vel.x > 0) {
-                if (SELF(Actor)->unk_18 < SELF(Actor)->pos.x.fixed) {
-                    SELF(Actor)->pos.x.fixed = SELF(Actor)->unk_18;
-                    SELF(Actor)->unk_18      = 0;
+                if (SELF(Actor)->long_work[0] < SELF(Actor)->pos.x.fixed) {
+                    SELF(Actor)->pos.x.fixed  = SELF(Actor)->long_work[0];
+                    SELF(Actor)->long_work[0] = 0;
                 }
             } else {
-                if (SELF(Actor)->pos.x.fixed < SELF(Actor)->unk_18) {
-                    SELF(Actor)->pos.x.fixed = SELF(Actor)->unk_18;
-                    SELF(Actor)->unk_18      = 0;
+                if (SELF(Actor)->pos.x.fixed < SELF(Actor)->long_work[0]) {
+                    SELF(Actor)->pos.x.fixed  = SELF(Actor)->long_work[0];
+                    SELF(Actor)->long_work[0] = 0;
                 }
             }
         } else {
             SELF(Actor)->pos.y.fixed = y + SELF(Actor)->vel.y;
             if (SELF(Actor)->vel.y > 0) {
-                if (SELF(Actor)->unk_18 < SELF(Actor)->pos.y.fixed) {
-                    SELF(Actor)->pos.y.fixed = SELF(Actor)->unk_18;
-                    SELF(Actor)->unk_18      = 0;
+                if (SELF(Actor)->long_work[0] < SELF(Actor)->pos.y.fixed) {
+                    SELF(Actor)->pos.y.fixed  = SELF(Actor)->long_work[0];
+                    SELF(Actor)->long_work[0] = 0;
                 }
             } else {
-                if (SELF(Actor)->pos.y.fixed < SELF(Actor)->unk_18) {
-                    SELF(Actor)->pos.y.fixed = SELF(Actor)->unk_18;
-                    SELF(Actor)->unk_18      = 0;
+                if (SELF(Actor)->pos.y.fixed < SELF(Actor)->long_work[0]) {
+                    SELF(Actor)->pos.y.fixed  = SELF(Actor)->long_work[0];
+                    SELF(Actor)->long_work[0] = 0;
                 }
             }
         }
@@ -260,7 +260,7 @@ MATCH void Actor_RockSettle(void) {
             SELF(Actor)->vel.z            = 0;
             SELF(Actor)->gravity          = 0;
         }
-        if ((SELF(Actor)->unk_18 == 0) && (SELF(Actor)->vel.z == 0)) {
+        if ((SELF(Actor)->long_work[0] == 0) && (SELF(Actor)->vel.z == 0)) {
             limit = SELF(Actor)->vel.x;
             limit = ABS(limit);
             if (limit >= 16385) {
@@ -388,7 +388,7 @@ MATCH void Actor_RockSetTarget(s32 step_byte) {
         vel = work->vel.x;
         if (vel > 0) {
             if ((step_byte & BYTE_MASK) == 0) {
-                work->unk_18 = (work->pos.x.fixed + TO_COORD(1)) & 0xFFFF0000;
+                work->long_work[0] = (work->pos.x.fixed + TO_COORD(1)) & 0xFFFF0000;
                 goto set_state;
             }
         } else if (vel < 0) {
@@ -396,12 +396,12 @@ MATCH void Actor_RockSetTarget(s32 step_byte) {
         } else {
             goto set_state;
         }
-        work->unk_18 = work->pos.x.fixed & 0xFFFF0000;
+        work->long_work[0] = work->pos.x.fixed & 0xFFFF0000;
     } else if (COORD_FRAC(work->pos.y) != 0) {
         vel = work->vel.y;
         if (vel > 0) {
             if ((step_byte & BYTE_MASK) == 0) {
-                work->unk_18 = (work->pos.y.fixed + TO_COORD(1)) & 0xFFFF0000;
+                work->long_work[0] = (work->pos.y.fixed + TO_COORD(1)) & 0xFFFF0000;
                 goto set_state;
             }
         } else if (vel < 0) {
@@ -409,7 +409,7 @@ MATCH void Actor_RockSetTarget(s32 step_byte) {
         } else {
             goto set_state;
         }
-        work->unk_18 = work->pos.y.fixed & 0xFFFF0000;
+        work->long_work[0] = work->pos.y.fixed & 0xFFFF0000;
     } else {
         return;
     }

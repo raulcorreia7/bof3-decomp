@@ -15,18 +15,18 @@ MATCH static void func_801F6D44(void) {
     SceneBox* box;
     Actor*    work;
 
-    work              = SELF(Actor);
-    box               = (SceneBox*)&work->vel.x;
-    work->vel.z       = TO_COORD(256);
-    box->far.pos.vz   = TO_COORD(256);
-    work->vel.x       = 5668864;
-    work->vel.y       = 1212416;
-    work->unk_1C      = 0;
-    work->gravity     = TO_COORD(544);
-    box->far.pos.vx   = 5668864;
-    box->far.pos.vy   = 1212416;
-    work->pos.x.fixed = 0x4000;
-    work->pos.y.fixed = TO_COORD(544);
+    work               = SELF(Actor);
+    box                = (SceneBox*)&work->vel.x;
+    work->vel.z        = TO_COORD(256);
+    box->far.pos.vz    = TO_COORD(256);
+    work->vel.x        = 5668864;
+    work->vel.y        = 1212416;
+    work->long_work[1] = 0;
+    work->gravity      = TO_COORD(544);
+    box->far.pos.vx    = 5668864;
+    box->far.pos.vy    = 1212416;
+    work->pos.x.fixed  = 0x4000;
+    work->pos.y.fixed  = TO_COORD(544);
     func_801F747C();
     SELF(Actor)->timer = 8;
     SELF(Actor)->header.mode += 1;
@@ -75,9 +75,9 @@ MATCH static void func_801F6F2C(void) {
     u8     mode;
     u8     level;
 
-    work              = SELF(Actor);
-    work->unk_1C      = work->unk_1C + 0x4000;
-    work->pos.x.fixed = work->pos.x.fixed + TO_COORD(1);
+    work               = SELF(Actor);
+    work->long_work[1] = work->long_work[1] + 0x4000;
+    work->pos.x.fixed  = work->pos.x.fixed + TO_COORD(1);
     Scene_BoxFillVertices(&work->vel.x);
     level = SELF(Actor)->timer;
     Scene_BoxDrawLines(0x10, (level == 8) ? 0xFF : level << 5);
