@@ -831,7 +831,7 @@ MATCH void func_801F8AB8(void) {
 
     current           = SELF(SceneEffect);
     current->origin.x = (u16)screen->vx;
-    current->origin.y = SP_REF(u16, 0x36u);
+    current->origin.y = (u16)screen->vy;
     shade             = *(s8*)&current->color.r;
 
     if (shade != 0) {
