@@ -49,15 +49,15 @@ MATCH static void Boss_DoNothing_800C19C4(void) {
 
 /* On the task's mode-7 step-1 event, arms the active enemy's next action: copies the enemy's work record into a fresh battle-effect slot and seeds the slot's handler bytes. */
 MATCH static void func_800C19CC(void) {
-    PartyMember*     task;
+    PartyMember*     self;
     BattleWorkImage* slot;
     BattleWorkImage* row;
     u32              effect_slot;
     s32              offset;
     s32              enemy;
 
-    task = SELF(PartyMember);
-    if (task->header.mode != 7 || task->header.step != 1 || task->arg.count != 0) {
+    self = SELF(PartyMember);
+    if (self->header.mode != 7 || self->header.step != 1 || self->arg.count != 0) {
         return;
     }
 
@@ -123,17 +123,17 @@ MATCH static void func_800C1DF8(void) {
 }
 
 MATCH static void func_800C1E7C(void) {
-    Actor* work;
+    Actor* self;
     u8     delay;
 
-    work  = SELF(Actor);
-    delay = work->timer;
+    self  = SELF(Actor);
+    delay = self->timer;
     if (delay != 0xFF) {
         if (delay == 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 3));
             SELF(Actor)->timer = 255;
         } else {
-            work->timer = delay - 1;
+            self->timer = delay - 1;
         }
     }
     Script_AnimStepLoop();

@@ -20,13 +20,13 @@ MATCH static void Boss_RunStep(void) {
 
 MATCH static void func_800C1900(void) {
     u8           slot;
-    PartyMember* work;
+    PartyMember* self;
 
     SELF(PartyMember)->arg.work        = ENCOUNTER_ENEMIES[g_BattleCurrentEnemy->type].unk_84[2];
     slot                               = Battle_AllocEffect(3, 7);
-    work                               = SELF(PartyMember);
-    g_BattleEffects[slot].target.party = work;
-    work->header.step++;
+    self                               = SELF(PartyMember);
+    g_BattleEffects[slot].target.party = self;
+    self->header.step++;
 }
 
 /* Boss_DoNothing_800C1984 */
