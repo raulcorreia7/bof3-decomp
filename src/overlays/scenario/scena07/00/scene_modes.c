@@ -3,7 +3,6 @@
 
 static void          Scene_InitSpark(FallingSpark* spark);
 static void          Scene_SparkDraw(FallingSpark* spark);
-static void          Scene_RunActorEvent(void);
 static FallingSpark* Scene_SparkFindFree(void);
 static u8            Scene_SparksRun(void);
 static void          Scene_EffectRowsClear(void);
@@ -442,7 +441,7 @@ MATCH static void Scene_SparkDraw(FallingSpark* spark) {
 }
 
 /* func_801F8358 */
-MATCH static void Scene_RunActorEvent(void) {
+MATCH void Scene_RunActorEvent(void) {
     FallingSpark* spark;
     u8            i;
 

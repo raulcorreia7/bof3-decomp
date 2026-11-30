@@ -8,6 +8,8 @@
 #include "area/effects.h"
 
 void            func_801F3C3C(s32 value);
+/* func_801F8358 */
+void            Scene_RunActorEvent(void);
 extern u16      D_800E4C1E;
 extern s8       D_80144EC0;
 /* D_801FDD3C */
