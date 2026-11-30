@@ -491,8 +491,8 @@ MATCH void Shop_PanelMode14(void) {
     func_801E3F5C(g_UIPanelCurrent);
 }
 
-#define PANEL_X    (u16)panel->pos.vx
-#define PANEL_Y    (u16)panel->pos.vy
+#define PANEL_X    (u16) panel->pos.vx
+#define PANEL_Y    (u16) panel->pos.vy
 #define PANEL_SEL  panel->unk_0A
 #define PANEL_PREV panel->unk_0B
 
