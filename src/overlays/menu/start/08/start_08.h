@@ -362,7 +362,7 @@ extern u8            g_MenuEquipRowIcons[8]; /* equipment-row sprites. @source: 
 extern u8            g_MenuLabelEquip[8];    /* the equipment panel caption. @source: read:Menu_DrawEquipmentPanel */
 extern u8            g_MenuPortraitAtlas[96];
 extern u8            g_MenuCaptionIcon[4];
-extern s32           D_801ECC98[];
+extern u8*           g_MenuAbilityListNames[];
 /* D_801ECCF8 */
 extern Callback      g_MenuConfigOpenStepHandlers[];
 /* D_801ECD1C */
