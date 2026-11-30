@@ -72,7 +72,7 @@ MATCH static void Area_MyriaRoomClearParticles(void) {
     u8* p;
     u16 i;
 
-    p = MEM_PTR(u8, AREA_WORK);
+    p = (u8*)AREA_SHOTS;
     i = 0;
     do {
         p[3] = 0;
@@ -89,7 +89,7 @@ MATCH static u8* Area_MyriaRoomFindParticle(void) {
     u8* p;
     u16 i;
 
-    p = MEM_PTR(u8, AREA_WORK);
+    p = (u8*)AREA_SHOTS;
     for (i = 0; i < 32; i++) {
         if (p[3] == 0) {
             return p;
@@ -110,7 +110,7 @@ MATCH static u8 Area_UpdateShots(void) {
 
     active = 0;
     Camera_SetMatrix(&camera);
-    shot = MEM_PTR(AreaShot, AREA_WORK);
+    shot = AREA_SHOTS;
     i    = 0;
     do {
         if (shot->active != 0) {
