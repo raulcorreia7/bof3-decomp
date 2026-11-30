@@ -1,6 +1,99 @@
+/* The area cell column and row loads, the ring draw and the packet lists. */
 #include "engine/slus/slus.h"
-
 #include <inline_c.h>
+
+/* Walks one rotated column of the 56 x 28 cell grid (row cursor from g_AreaGridRowCursor wrapping at the last row, column fixed at g_AreaGridColCursor), passing every cell to func_801545B4 and func_801541C0. */
+/* func_80152C9C */
+MATCH void Area_CellLoadColumnPrev(void) {
+    s32       row;
+    s32       index;
+    AreaCell* cell;
+
+    row = g_AreaGridRowCursor;
+    for (index = 0; index < AREA_CELL_GRID_ROWS; index++) {
+        row  = (row == AREA_CELL_GRID_ROWS - 1) ? 0 : row + 1;
+        cell = &g_AreaCells[row][g_AreaGridColCursor];
+        Area_CellReleasePrims(cell);
+        Area_CellGet(index, -1, cell);
+    }
+    g_AreaGridColCursor = (g_AreaGridColCursor != 0) ? g_AreaGridColCursor - 1 : AREA_CELL_GRID_COLS - 1;
+    g_AreaTileOriginX--;
+    g_AreaTileOriginY++;
+}
+
+/* Rebuilds one rotated column of the 56 x 28 cell grid (column cursor from g_AreaMap.grid_column wrapping at the last column, row cursors from g_AreaMap.grid_row wrapping at the last row), passing every cell to func_801545B4 and func_801541C0. */
+/* func_80152D9C */
+MATCH void Area_CellLoadColumnNext(void) {
+    s32       row;
+    s32       rotCol;
+    s32       grid_row;
+    AreaCell* cell;
+
+    rotCol = 0;
+    if (g_AreaMap.grid_column != AREA_CELL_GRID_COLS - 1) {
+        rotCol = g_AreaMap.grid_column + 1;
+    }
+    grid_row = g_AreaMap.grid_row;
+    for (row = 0; row < AREA_CELL_GRID_ROWS; row++) {
+        grid_row = (grid_row == AREA_CELL_GRID_ROWS - 1) ? 0 : grid_row + 1;
+        cell     = &g_AreaCells[grid_row][rotCol];
+        Area_CellReleasePrims(cell);
+        Area_CellGet(row, AREA_CELL_GRID_COLS, cell);
+    }
+    g_AreaMap.grid_column = rotCol;
+    g_AreaMap.tile_origin_x++;
+    g_AreaMap.tile_origin_y--;
+}
+
+/* Walks the grid twice. */
+/* func_80152E94 */
+MATCH void Area_CellLoadRowsPrev(void) {
+    s32       i;
+    s32       rotCol;
+    s32       col;
+    s32       base;
+    AreaCell* cell;
+
+    for (i = 0; i < 2; i++) {
+        rotCol = g_AreaGridColCursor;
+        for (col = 0; col < AREA_CELL_GRID_COLS; col++) {
+            rotCol = (rotCol == AREA_CELL_GRID_COLS - 1) ? 0 : rotCol + 1;
+            cell   = &g_AreaCells[g_AreaGridRowCursor][rotCol];
+            Area_CellReleasePrims(cell);
+            if (i == 0) {
+                base = -2;
+            } else {
+                base = -3;
+            }
+            Area_CellGet(base, col, cell);
+        }
+        g_AreaGridRowCursor = (g_AreaGridRowCursor != 0) ? g_AreaGridRowCursor - 1 : AREA_CELL_GRID_ROWS - 1;
+    }
+    g_AreaTileOriginX--;
+    g_AreaTileOriginY--;
+}
+
+/* Walks two rotated rows of the cell grid. */
+/* func_80152FB0 */
+MATCH void Area_CellLoadRowsNext(void) {
+    s32 row;
+    s32 col;
+    s32 grid_row;
+    s32 rotCol;
+
+    for (row = 0; row < 2; row++) {
+        grid_row = (g_AreaGridRowCursor == AREA_CELL_GRID_ROWS - 1) ? 0 : g_AreaGridRowCursor + 1;
+        rotCol   = g_AreaGridColCursor;
+        for (col = 0; col < AREA_CELL_GRID_COLS; col++) {
+            rotCol = (rotCol == AREA_CELL_GRID_COLS - 1) ? 0 : rotCol + 1;
+            Area_CellReleasePrims(&g_AreaCells[grid_row][rotCol]);
+            Area_CellGet(row + AREA_CELL_GRID_ROWS, col, &g_AreaCells[grid_row][rotCol]);
+        }
+        g_AreaGridRowCursor = grid_row;
+    }
+    g_AreaTileOriginX++;
+    g_AreaTileOriginY++;
+}
 
 #define SCRATCH_AT(type, off)       ((type*)((u8*)&g_ScratchPad + (off)))
 #define SCRATCH(type, off)          (*SCRATCH_AT(type, off))
@@ -250,3 +343,54 @@ NON_MATCHING s32 Area_CellDrawRing(void) {
 #else
 INCLUDE_ASM(Area_CellDrawRing);
 #endif
+
+/* Empties the two cell packet lists the buffer index selects in every grid row, then advances to the next row. */
+MATCH void Area_CellResetPacketLists(void) {
+    u8* base;
+    u32 level;
+    s32 row;
+    s32 row_offset;
+    s32 column;
+    u32 column_offset;
+    u32 address;
+    u32 slot;
+
+    row        = 0;
+    level      = g_GfxBufferIndex & BYTE_MASK;
+    base       = (u8*)&D_80142CC0;
+    row_offset = 0;
+    do {
+        column        = 0;
+        column_offset = level;
+        do {
+            address = column_offset << 3;
+            column++;
+            slot                       = address + row_offset;
+            address                    = address + base;
+            *(u32*)(D_80142CC4 + slot) = row_offset + address;
+            *(u32*)(D_80142CC0 + slot) = 0;
+            column_offset += 2;
+        } while (column < 2);
+        row++;
+        row_offset += 0x30;
+    } while (row < 56);
+}
+
+/* Exchange-sorts the g_AreaCellPackets words by their high halfword, swapping each out-of-order pair through the scratchpad word at +0xC. */
+/* func_80153D34 */
+MATCH void Area_CellSortPackets(void) {
+    s32 i;
+    s32 j;
+    u32 current;
+
+    for (i = 0; i < g_AreaCellPacketCount; i++) {
+        for (j = i + 1; j < g_AreaCellPacketCount; j++) {
+            current = g_AreaCellPackets[i];
+            if ((g_AreaCellPackets[j] >> 16) < (current >> 16)) {
+                g_ScratchPad.cells.words[3] = current;
+                g_AreaCellPackets[i]        = g_AreaCellPackets[j];
+                g_AreaCellPackets[j]        = g_ScratchPad.cells.words[3];
+            }
+        }
+    }
+}
