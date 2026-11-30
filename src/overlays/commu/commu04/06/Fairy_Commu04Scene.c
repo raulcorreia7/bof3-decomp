@@ -1,9 +1,11 @@
 #include "commu04_06.h"
 
+static void Fairy_SetupCopyItemPanel(void);
+
 /* The commu04 overlay entry: the shared commu step byte selects the handler,
  * then the menu panels refresh while the game state is still zero. */
 /* func_801D0C04 */
-MATCH void Fairy_RunCopyShop(void) {
+MATCH static void Fairy_RunCopyShop(void) {
     g_Commu04StepRoutines[D_801F294C]();
     if (g_GameStateIndex == GAME_REQUEST_IDLE) {
         UI_PanelUpdateTasks();
@@ -237,7 +239,7 @@ MATCH void Fairy_AskChooseOtherItem(void) {
 #include "overlays/commu/shared/Fairy_EndCommuScene.h"
 
 /* func_801D16A4 */
-MATCH void Fairy_SetupCopyItemPanel(void) {
+MATCH static void Fairy_SetupCopyItemPanel(void) {
     g_UIPanelTasks[0].panel         = 2;
     g_UIPanelTasks[0].mode          = 0;
     g_UIPanelTasks[0].state         = 2;

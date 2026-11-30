@@ -59,7 +59,7 @@ next:
 }
 
 /* func_801D1670 */
-MATCH void Fairy_DrawReportStrip(s16 x, s16 y, u16 u, u16 v, u8 width) {
+MATCH static void Fairy_DrawReportStrip(s16 x, s16 y, u16 u, u16 v, u8 width) {
     SPRT* sprite;
 
     sprite = GFX_CURSOR(SPRT);
