@@ -341,13 +341,13 @@ extern Callback         g_BattleTaskStepRoutines[];
 /* D_801EB1BC */
 extern Callback         g_BattlePartyHitStepRoutines[];
 /* D_801EB1D4 */
-extern Callback         g_BattlePartyMode6Step1PhaseRoutines[];
+extern Callback         g_BattlePartyDamagePhaseRoutines[];
 /* D_801EB1E0 */
-extern Callback         g_BattlePartyMode6Step3PhaseRoutines[];
+extern Callback         g_BattlePartyRecoilPhaseRoutines[];
 /* D_801EB1F4 */
 extern Callback         g_BattlePartyKnockoutStepRoutines[];
 /* D_801EB210 */
-extern Callback         g_BattlePartyMode6Step4PhaseSubRoutines[];
+extern Callback         g_BattlePartyKnockoutPhaseRoutines[];
 /* D_801EB218 */
 extern Callback         g_BattlePartyHpChangeStepRoutines[];
 /* D_801EB224 */
@@ -388,9 +388,9 @@ extern Callback         g_BattleEnemyStrikeStepRoutines[];
 /* D_801EB40C */
 extern Callback         g_BattleEnemyHitStepRoutines[];
 /* D_801EB424 */
-extern Callback         g_BattleEnemyMode6Step1PhaseRoutines[];
+extern Callback         g_BattleEnemyDamagePhaseRoutines[];
 /* D_801EB430 */
-extern Callback         g_BattleEnemyMode6Step3PhaseRoutines[];
+extern Callback         g_BattleEnemyRecoilPhaseRoutines[];
 /* D_801EB444 */
 extern Callback         g_BattleEnemyDefeatStepRoutines[];
 /* D_801EB454 */
@@ -795,12 +795,12 @@ extern void        Battle_PartyEndStrike(void);
 extern void        Battle_PartyRunHit(void);
 void               func_801DFC20(void);
 /* func_801DFC70 */
-extern void        Battle_PartyRunMode6Step1(void);
+extern void        Battle_PartyRunDamage(void);
 extern void        Battle_PartyDamageStart(void);
 void               Battle_PartyWaitHitAnim(void);
 extern void        Battle_PartyDamageEnd(void);
 /* func_801E046C */
-void               Battle_PartyRunMode6Step3(void);
+void               Battle_PartyRunRecoil(void);
 extern void        Battle_PartyRecoilStart(void);
 extern void        Battle_PartyRecoilSlide(void);
 extern void        Battle_PartyRecoilApply(void);
@@ -818,7 +818,7 @@ extern void        Battle_PartySurviveWithOneHp(void);
 extern void        Battle_PartyEnterMode3(void);
 extern void        Battle_PartyKnockoutBreakGear(void);
 /* func_801E1298 */
-void               Battle_PartyRunMode6Step4Phase(void);
+void               Battle_PartyRunKnockoutPhase(void);
 extern void        Battle_PartyKnockoutFormEnd(void);
 extern void        Battle_PartyKnockoutRelease(void);
 /* func_801E1450 */
