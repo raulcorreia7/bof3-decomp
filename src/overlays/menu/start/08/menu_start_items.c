@@ -249,7 +249,7 @@ MATCH void Menu_StartStep2Step3(void) {
                 if ((Item_PassesTest(base[8], CHAR_ID_RYU_YOUNG, base[0xA], *row) & BYTE_MASK) != 0) {
                     entry = *row;
                     if (g_Items[entry].flags & ITEM_STORY_ITEM) {
-                        result = func_801E8C9C(0, entry, 0) & BYTE_MASK;
+                        result = Menu_Item_Use(0, entry, 0) & BYTE_MASK;
                         if (result == 0 || result == 4) {
                             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
                             if (TIMER_EXPIRED(*pair)) {
@@ -611,7 +611,7 @@ MATCH void Menu_StartStep2Step7(void) {
     }
 
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
-        result = func_801E8C9C(g_CharSlot[g_PartyFieldOrder[*current]], *items, 0) & BYTE_MASK;
+        result = Menu_Item_Use(g_CharSlot[g_PartyFieldOrder[*current]], *items, 0) & BYTE_MASK;
         if ((result == 0) || (result == 4)) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
             *counts -= 1;
@@ -1088,7 +1088,8 @@ MATCH void func_801D53AC(void) {
 }
 
 /* Moves the start menu's party-member cursor and opens the chosen command for that member. */
-MATCH void func_801D55B0(void) {
+/* func_801D55B0 */
+MATCH void Menu_StartChooseMember(void) {
     MenuPanelTask* task;
     u8*            sel;
     MenuPanelTask* frame;
@@ -1125,7 +1126,7 @@ MATCH void func_801D55B0(void) {
         Menu_PreviewStrongestEquipment(task->unk_0C);
     }
     if ((s8)D_801ED620 == 2) {
-        func_801D6AC4(task->unk_0C);
+        Menu_PreviewLightestEquipment(task->unk_0C);
     }
     UI_MessageSetVariable(0, 5, g_Characters[g_CharSlot[g_PartyFieldOrder[g_UIPanelTasks[MENU_START_PANEL_ITEMS].unk_0C]]].name);
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = D_801EC448[(s8)D_801ED620];
@@ -1165,7 +1166,7 @@ MATCH void func_801D55B0(void) {
             g_UIPanelTasks[MENU_START_PANEL_ITEMS].unk_0B        = 0xFF;
             g_MenuStep.sub_step += 5;
         } else {
-            func_801D6E6C();
+            Menu_EquipApplyPreview();
         }
     } else if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
@@ -1325,7 +1326,7 @@ MATCH void func_801D5E90(void) {
     panel                                                     = frame;
     panel -= 7;
     buttons = INPUT_REPEATED(g_PadStates[0].pressed, (INPUT_DIRECTIONAL | PADL1 | PADR1));
-    func_801D6FBC();
+    Menu_EquipLoadPreview();
     old = D_80148533;
     if (buttons & PADLup) {
         if (old != 0) {
@@ -1380,7 +1381,7 @@ MATCH void func_801D5E90(void) {
         if (pad & g_InputMasks[MENU_INPUT_CONFIRM]) {
             if ((*panel).flags != 0) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-                func_801D6E6C();
+                Menu_EquipApplyPreview();
                 g_UIPanelTasks[14].unk_0B = GAME_NONE;
                 g_MenuStep.sub_step -= 1;
             } else {
@@ -1489,14 +1490,14 @@ MATCH void func_801D639C(void) {
             g_UIPanelTasks[MENU_START_PANEL_ITEMS].unk_0A = 5;
         }
     }
-    slot_flag = func_801D70EC() & BYTE_MASK;
+    slot_flag = Menu_EquipClearSelectedSlot() & BYTE_MASK;
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         if (slot_flag != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             Item_Add(group_index, *choice, 1, 0);
             *choice = 0;
             Char_RebuildStats((Character*)record);
-            func_801D6E6C();
+            Menu_EquipApplyPreview();
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
         }
@@ -1609,7 +1610,8 @@ MATCH void Menu_PreviewStrongestEquipment(u8 character) {
 }
 
 /* Picks the lightest item of each equipment slot, breaking ties by the higher power and then the lower id. */
-MATCH void func_801D6AC4(u8 character) {
+/* func_801D6AC4 */
+MATCH void Menu_PreviewLightestEquipment(u8 character) {
     Character* record;
     u8*        slots[EQUIP_SLOT_ARMOR + 1];
     Armor*     armor;
@@ -1667,7 +1669,8 @@ MATCH void func_801D6AC4(u8 character) {
     g_EquipPreview[EQUIP_SLOT_ACCESSORY_2] = record->equip.accessories[1];
 }
 
-MATCH void func_801D6E6C(void) {
+/* func_801D6E6C */
+MATCH void Menu_EquipApplyPreview(void) {
     u8*        ptrs[6];
     Character* record;
     s32        i;
@@ -1695,7 +1698,8 @@ MATCH void func_801D6E6C(void) {
     Char_RebuildStats(record);
 }
 
-MATCH void func_801D6FBC(void) {
+/* func_801D6FBC */
+MATCH void Menu_EquipLoadPreview(void) {
     s32 record;
     s32 record_index;
     u8  index;
@@ -1720,7 +1724,8 @@ MATCH void func_801D6FBC(void) {
     g_EquipPreview[g_UIPanelTasks[MENU_START_PANEL_ITEMS].unk_0A] = index;
 }
 
-MATCH bool func_801D70EC(void) {
+/* func_801D70EC */
+MATCH bool Menu_EquipClearSelectedSlot(void) {
     s32 record;
 
     record                                 = g_CharSlot[g_PartyFieldOrder[g_UIPanelTasks[MENU_START_PANEL_ITEMS].unk_0C]];

@@ -79,7 +79,8 @@ MATCH s32 Item_CureBlind(u8 character_index, u8 record_index) {
     return (Char_ClearStatus(character_index, STATUS_BLIND, record_index) & BYTE_MASK) == 0 ? 3 : 0;
 }
 
-MATCH s32 func_801E8208(u8 character_index, u8 use_battle_copy) {
+/* func_801E8208 */
+MATCH s32 Menu_Item_CurePetrify(u8 character_index, u8 use_battle_copy) {
     return (Char_ClearStatus(character_index, 0x100, use_battle_copy) & BYTE_MASK) == 0 ? 3 : 0;
 }
 
@@ -227,7 +228,8 @@ MATCH s32 Item_AddWillpower(s32 character_index, s32 record_index) {
 
 /* First shop record table; the fade helper lives in the EXE overlay. */
 
-MATCH s32 func_801E87F0(s32 record_index, s32 use_battle_record) {
+/* func_801E87F0 */
+MATCH s32 Menu_Item_AddFatigueFullHp(s32 record_index, s32 use_battle_record) {
     Character* rec;
     u16        cur;
     u16        limit;
@@ -358,13 +360,15 @@ MATCH s32 Menu_Item_SetDesertReserve(void) {
     return 0;
 }
 
-MATCH s32 func_801E8C9C(u8 save_slot, u8 item_id, u8 record_value) {
+/* func_801E8C9C */
+MATCH s32 Menu_Item_Use(u8 save_slot, u8 item_id, u8 record_value) {
     if (g_Items[item_id].flags == 0) {
         return 2;
     }
     return D_801ED24C[g_SaveRecordTypeCommands[item_id]](save_slot, record_value) & BYTE_MASK;
 }
 
-MATCH void func_801E8D14(void) {
+/* func_801E8D14 */
+MATCH void Menu_RunStartPanel(void) {
     g_MenuStartPanelModeRoutines[g_UIPanelCurrent->mode]();
 }

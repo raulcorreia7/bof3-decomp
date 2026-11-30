@@ -15,13 +15,15 @@ MATCH void Menu_CampSubStep0(void) {
     SYS_DISPATCH_BYTE(D_801ECCF8, D_80148653);
 }
 
-MATCH void func_801E16F8(void) {
+/* func_801E16F8 */
+MATCH void Menu_ConfigFadeIn(void) {
     UI_ModeSet(UI_MODE_FADE_IN);
     D_80148655 = 0;
     D_80148653 += 1;
 }
 
-MATCH void func_801E1734(void) {
+/* func_801E1734 */
+MATCH void Menu_ConfigShow(void) {
     Menu_DrawClutStrip(g_WindowClut);
     Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
     Menu_DrawConfigWindow(0x1C, 0x40);
@@ -33,7 +35,8 @@ MATCH void func_801E1734(void) {
     }
 }
 
-MATCH void func_801E17D0(void) {
+/* func_801E17D0 */
+MATCH void Menu_ConfigSlideIn(void) {
     u8 next;
 
     D_80148655 = 0;
@@ -300,7 +303,7 @@ NON_MATCHING void Menu_CampSubStep3(void) {
         cue = 0xCA;
     }
     WinDrawCueText(28, 19, cue);
-    func_801E2D84(0xA8, 0x62);
+    Menu_DrawButtonConfigWindow(0xA8, 0x62);
     UI_CursorDraw(0xB0, (((s8)D_80148655 - 8) * 0x12 + 0x6A) & 0xFFFE, 0);
     buttons = g_PadStates[0].pressed & (PADRup | PADRdown | PADRleft | PADRright | PADL1 | PADR1);
     scan    = buttons;
@@ -367,7 +370,8 @@ MATCH void Menu_CampSubStep4(void) {
     SYS_DISPATCH_BYTE(D_801ECD1C, D_80148653);
 }
 
-MATCH void func_801E2444(void) {
+/* func_801E2444 */
+MATCH void Menu_ConfigSlideOut(void) {
     u8* level;
     u8  value;
 
@@ -535,7 +539,8 @@ MATCH void Menu_DrawConfigLabels(u16 x, s32 y, s32 group, s32 selected, s32 mode
     }
 }
 
-MATCH void func_801E2D84(s16 x, s32 y) {
+/* func_801E2D84 */
+MATCH void Menu_DrawButtonConfigWindow(s16 x, s32 y) {
     u8   data[6];
     u16* flag_table;
     s32  row_y;
@@ -552,8 +557,8 @@ MATCH void func_801E2D84(s16 x, s32 y) {
 
         cell   = i;
         cell_y = (row_y + cell * 0x12) & HALF_MASK;
-        func_801E2E90((u16)(x + 5), cell_y, cell);
-        func_801E30FC((x + 0x44), cell_y, flag_table[data[cell]]);
+        Menu_DrawButtonConfigRow((u16)(x + 5), cell_y, cell);
+        Menu_DrawButtonCaption((x + 0x44), cell_y, flag_table[data[cell]]);
         i += 1;
     } while ((i & BYTE_MASK) < 6U);
 }
@@ -569,8 +574,9 @@ typedef struct MenuPanelTail {
     u8 bytes[7];
 } MenuPanelTail;
 
+/* func_801E2E90 */
 #ifdef NON_MATCHING
-NON_MATCHING void func_801E2E90(s32 x, s32 y, s32 row_index) {
+NON_MATCHING void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index) {
     MenuPanelRows table;
     MenuPanelTail tail;
     u8*           row;
@@ -607,10 +613,11 @@ NON_MATCHING void func_801E2E90(s32 x, s32 y, s32 row_index) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F2));
 }
 #else
-INCLUDE_ASM(func_801E2E90);
+INCLUDE_ASM(Menu_DrawButtonConfigRow);
 #endif
 
-MATCH void func_801E30FC(u16 caption_x, u16 caption_y, s32 flags) {
+/* func_801E30FC */
+MATCH void Menu_DrawButtonCaption(u16 caption_x, u16 caption_y, s32 flags) {
     u8 data[24];
     /* FAKE: retail keeps the row y in s0. */
     FAKE_REG(u16, y, "s0");
@@ -952,14 +959,14 @@ MATCH void Menu_CampStep2Sub0(void) {
     D_801ED7E4      = 0;
     D_801ED7E0      = 0;
     D_801ED7E8      = 2;
-    func_801E7000();
+    Menu_DrawNameEntryScreen();
     UI_ModeSet(UI_MODE_FADE_IN);
     g_MenuCampStep += 1;
 }
 
 /* func_801E46F8 */
 MATCH void Menu_CampStep2Sub1(void) {
-    func_801E7000();
+    Menu_DrawNameEntryScreen();
     if (WINDOW_EFFECT_IDLE()) {
         g_MenuCampStep += 1;
     }
@@ -975,7 +982,7 @@ MATCH void Menu_CampStep2Sub2(void) {
     u16 count;
     s32 input;
 
-    func_801E7000();
+    Menu_DrawNameEntryScreen();
     input = INPUT_REPEATED(g_PadStates[0].pressed, (INPUT_DIRECTIONAL | PADL1 | PADL2 | PADR1 | PADR2));
     cell  = &D_801ECDBC[D_801ED7E8][(s8)D_801ED7E4][(s8)D_801ED7E0];
     if (input & PADLup) {
@@ -1127,7 +1134,7 @@ MATCH void Menu_CampStep2Sub3(void) {
         g_MenuCampStep      = 0;
         g_GameEntrySubstate = 4;
     } else {
-        func_801E7000();
+        Menu_DrawNameEntryScreen();
     }
 }
 
@@ -1136,13 +1143,15 @@ MATCH void Menu_CampStep3(void) {
     SYS_DISPATCH_BYTE(D_801ED148, g_MenuCampStep);
 }
 
-MATCH void func_801E4F10(void) {
+/* func_801E4F10 */
+MATCH void Menu_LoadGameFadeIn(void) {
     UI_ModeSet(UI_MODE_FADE_IN);
     g_MenuStartTimer = 3;
     g_MenuCampStep += 1;
 }
 
-MATCH void func_801E4F50(void) {
+/* func_801E4F50 */
+MATCH void Menu_LoadGameHeaderIn(void) {
     Menu_DrawClutStrip(g_WindowClut);
     Menu_DrawHeaderBar(MENU_HEADER_X, (g_MenuStartTimer * 20 + 0x12) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
     if (g_MenuStartTimer > 0) {
@@ -1153,7 +1162,8 @@ MATCH void func_801E4F50(void) {
     }
 }
 
-MATCH void func_801E4FFC(void) {
+/* func_801E4FFC */
+MATCH void Menu_LoadGameShowChecking(void) {
     Menu_DrawClutStrip(g_WindowClut);
     MENU_DRAW_HEADER();
     g_MenuStartTimer      = 2;
@@ -1164,7 +1174,8 @@ MATCH void func_801E4FFC(void) {
 
 /* start_08.h declares the card-port cell u8; retail stores it with `sw`, and the etc/start/09 view owns the same cell as an s32. */
 
-MATCH void func_801E5078(void) {
+/* func_801E5078 */
+MATCH void Menu_LoadGameScanCards(void) {
     s32 port;
     s32 first_status;
     s32 second_status;
@@ -1207,7 +1218,8 @@ MATCH void func_801E5078(void) {
     g_MenuCampStep += 1;
 }
 
-MATCH void func_801E524C(void) {
+/* func_801E524C */
+MATCH void Menu_LoadGameCardPanelIn(void) {
     s8 count;
 
     if (g_MenuStartTimer == 4) {
@@ -1215,7 +1227,7 @@ MATCH void func_801E524C(void) {
     }
     Menu_DrawClutStrip(g_WindowClut);
     MENU_DRAW_HEADER();
-    func_801E14A8(0x62 - g_MenuStartTimer * 0x30, 0x4C, D_801ED870, g_SaveCardPort, 0);
+    Menu_DrawCardPanel(0x62 - g_MenuStartTimer * 0x30, 0x4C, D_801ED870, g_SaveCardPort, 0);
     count            = g_MenuStartTimer - 1;
     g_MenuStartTimer = count;
     if (count == 0) {
@@ -1223,7 +1235,8 @@ MATCH void func_801E524C(void) {
     }
 }
 
-MATCH void func_801E5320(void) {
+/* func_801E5320 */
+MATCH void Menu_LoadGameChooseCard(void) {
     u32  prev;
     u8   prev_byte;
     u16* pad;
@@ -1232,7 +1245,7 @@ MATCH void func_801E5320(void) {
     Menu_DrawClutStrip(g_WindowClut);
     MENU_DRAW_HEADER();
     WinDrawCueText(28, 21, 0xAA);
-    func_801E14A8(0x62, 0x4C, D_801ED870, g_SaveCardPort, 0);
+    Menu_DrawCardPanel(0x62, 0x4C, D_801ED870, g_SaveCardPort, 0);
     prev      = g_SaveCardPort;
     prev_byte = prev;
     if ((g_PadStates[0].pressed & (PADLup | PADLdown)) != 0) {
@@ -1260,10 +1273,11 @@ MATCH void func_801E5320(void) {
     }
 }
 
-MATCH void func_801E54A4(void) {
+/* func_801E54A4 */
+MATCH void Menu_LoadGameReadDirectory(void) {
     Menu_DrawClutStrip(g_WindowClut);
     MENU_DRAW_HEADER();
-    func_801E14A8(0x62, 0x4C, D_801ED870, g_SaveCardPort, 0);
+    Menu_DrawCardPanel(0x62, 0x4C, D_801ED870, g_SaveCardPort, 0);
     SAVE_AccessFile(0, 0, 0, 0, 0);
     g_SaveSlotFirst = 0;
     if (g_SaveCardStatus == CARD_EVENT_OK) {
@@ -1283,12 +1297,13 @@ queue_cue:
     g_MenuCampStep = 0xD;
 }
 
-MATCH void func_801E55B8(void) {
+/* func_801E55B8 */
+MATCH void Menu_LoadGameCardPanelOut(void) {
     s8 count;
 
     Menu_DrawClutStrip(g_WindowClut);
     MENU_DRAW_HEADER();
-    func_801E14A8(0x62 + g_MenuStartTimer * 0x30, 0x4C, D_801ED870, g_SaveCardPort, 0);
+    Menu_DrawCardPanel(0x62 + g_MenuStartTimer * 0x30, 0x4C, D_801ED870, g_SaveCardPort, 0);
     count            = g_MenuStartTimer + 1;
     g_MenuStartTimer = count;
     if (count == 4) {
@@ -1296,7 +1311,8 @@ MATCH void func_801E55B8(void) {
     }
 }
 
-MATCH void func_801E5674(void) {
+/* func_801E5674 */
+MATCH void Menu_LoadGameSlotsIn(void) {
     s8 count;
 
     if (g_MenuStartTimer == 4) {
@@ -1315,7 +1331,8 @@ MATCH void func_801E5674(void) {
 /* The staged shop record is a 0x1C-byte slot and the byte at +0x15 marks the slot hidden (0xFF); g_SaveSlots[0].bytes.card_index is that byte of the first slot, so the cursor's slot sits one stride per index above it. */
 #define SHOP_SLOT_STRIDE 0x1C
 
-MATCH void func_801E5738(void) {
+/* func_801E5738 */
+MATCH void Menu_LoadGameChooseSlot(void) {
     s32 pressed;
     u8  prev_slot;
     u8  slot;
@@ -1359,7 +1376,8 @@ MATCH void func_801E5738(void) {
     }
 }
 
-MATCH void func_801E590C(void) {
+/* func_801E590C */
+MATCH void Menu_LoadGameConfirm(void) {
     u8 count;
 
     Menu_DrawClutStrip(g_WindowClut);

@@ -51,7 +51,8 @@ MATCH void SAVE_RunLoadVerify(void) {
     g_MenuCampStep = 0xD;
 }
 
-MATCH void func_801E5BCC(void) {
+/* func_801E5BCC */
+MATCH void Menu_LoadGameSlotsOut(void) {
     Menu_DrawClutStrip(g_WindowClut);
     MENU_DRAW_HEADER();
     SAVE_DrawSlots((g_MenuStartTimer * 0x50) + SAVE_SLOTS_X, SAVE_SLOTS_Y, 0);
@@ -61,7 +62,8 @@ MATCH void func_801E5BCC(void) {
     }
 }
 
-MATCH void func_801E5C68(void) {
+/* func_801E5C68 */
+MATCH void Menu_LoadGameReportStatus(void) {
     u8* timer;
     u16 step;
 
@@ -113,14 +115,15 @@ MATCH void func_801E5C68(void) {
     }
 }
 
-MATCH void func_801E5E30(void) {
+/* func_801E5E30 */
+MATCH void Menu_LoadGameShowMessage(void) {
     Menu_DrawClutStrip(g_WindowClut);
     MENU_DRAW_HEADER();
     switch (D_801ED7FC) {
         case 0:
             break;
         case 5:
-            func_801E14A8(0x62, 0x4C, D_801ED870, g_SaveCardPort, 0);
+            Menu_DrawCardPanel(0x62, 0x4C, D_801ED870, g_SaveCardPort, 0);
             break;
         case 10:
             SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0U);
@@ -133,7 +136,8 @@ MATCH void func_801E5E30(void) {
     }
 }
 
-MATCH void func_801E5F34(void) {
+/* func_801E5F34 */
+MATCH void Menu_LoadGameFadeOut(void) {
     Menu_DrawClutStrip(g_WindowClut);
     MENU_DRAW_HEADER();
     SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0);
@@ -463,7 +467,8 @@ MATCH void func_801E6E18(s16 x, s16 y, s32 row, s32 shade, u8 blend) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 }
 
-MATCH void func_801E7000(void) {
+/* func_801E7000 */
+MATCH void Menu_DrawNameEntryScreen(void) {
     s32 resource;
 
     Menu_DrawClutStrip(g_WindowClut);
@@ -487,7 +492,8 @@ MATCH void func_801E7000(void) {
     Script_AnimStepLoop();
 }
 
-MATCH u8 func_801E715C(s32 range_low, s32 range_high, s32 draw_count) {
+/* func_801E715C */
+MATCH u8 Menu_RollSum(s32 range_low, s32 range_high, s32 draw_count) {
     s32 range;
     s32 sum;
     u8  count;
@@ -519,11 +525,11 @@ MATCH void func_801E7210(u32 panel_index) {
     a      = src[0];
     b      = src[1];
     c      = src[2];
-    dst[0] = s_PanelIconValues[func_801E715C(a, b, c) & BYTE_MASK];
-    dst[1] = s_PanelIconValues[func_801E715C(a, b, c) & BYTE_MASK];
-    dst[2] = s_PanelIconValues[func_801E715C(a, b, c) & BYTE_MASK];
-    dst[3] = s_PanelIconValues[func_801E715C(a, b, c) & BYTE_MASK];
-    dst[4] = s_PanelIconValues[func_801E715C(a, b, c) & BYTE_MASK];
+    dst[0] = s_PanelIconValues[Menu_RollSum(a, b, c) & BYTE_MASK];
+    dst[1] = s_PanelIconValues[Menu_RollSum(a, b, c) & BYTE_MASK];
+    dst[2] = s_PanelIconValues[Menu_RollSum(a, b, c) & BYTE_MASK];
+    dst[3] = s_PanelIconValues[Menu_RollSum(a, b, c) & BYTE_MASK];
+    dst[4] = s_PanelIconValues[Menu_RollSum(a, b, c) & BYTE_MASK];
     dst[0] = 0;
     dst[1] = 0;
     dst[2] = 0;
@@ -585,7 +591,8 @@ MATCH s32 Menu_ScanSaveCards(void) {
 /* Icon geometry: five u16 fields per icon, a 10-byte stride. */
 #define START08_ICON_STRIDE 10u
 
-MATCH void func_801E7514(s32 x, s32 y, s32 icon, s32 palette) {
+/* func_801E7514 */
+MATCH void Menu_DrawIconSprite(s32 x, s32 y, s32 icon, s32 palette) {
     SPRT* sprite;
     u32   geom;
 
@@ -600,16 +607,16 @@ MATCH void func_801E7514(s32 x, s32 y, s32 icon, s32 palette) {
     GFX_AddPrim((u8)palette, sizeof(SPRT));
 }
 
-void func_801E7514(s32 x, s32 y, s32 icon, s32 palette); /* extern */
+void Menu_DrawIconSprite(s32 x, s32 y, s32 icon, s32 palette); /* extern */
 
 /* func_801E7608 */
 MATCH void Menu_DrawBackdrop(void) {
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 704, 256));
-    func_801E7514(0x1A, 0x18, 0, 2);
-    func_801E7514(0x10A, 0x88, 1, 2);
+    Menu_DrawIconSprite(0x1A, 0x18, 0, 2);
+    Menu_DrawIconSprite(0x10A, 0x88, 1, 2);
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 576, 256));
-    func_801E7514(-6, 0x1C, 2, 2);
-    func_801E7514(0xDA, 0x1C, 3, 2);
+    Menu_DrawIconSprite(-6, 0x1C, 2, 2);
+    Menu_DrawIconSprite(0xDA, 0x1C, 3, 2);
 }
 
 MATCH void func_801E7720(s16 tile_x, s8 tile_type) {
@@ -663,7 +670,8 @@ MATCH s32 func_801E792C(void) {
     return 3;
 }
 
-MATCH s32 func_801E7934(u8 character_index, u8 target_index, u8 record_index) {
+/* func_801E7934 */
+MATCH s32 Menu_Ability_RestoreHpByInt20(u8 character_index, u8 target_index, u8 record_index) {
     s32 value;
     u16 amount;
     u8  updated;
@@ -679,7 +687,8 @@ MATCH s32 func_801E7934(u8 character_index, u8 target_index, u8 record_index) {
     return result;
 }
 
-MATCH s32 func_801E79A8(s32 character_index, s32 quarter_limit, s32 record_index) {
+/* func_801E79A8 */
+MATCH s32 Menu_Ability_RestoreHpByInt40(s32 character_index, s32 quarter_limit, s32 record_index) {
     s32        result;
     u16        step;
     Character* rec;
@@ -696,7 +705,8 @@ MATCH s32 func_801E79A8(s32 character_index, s32 quarter_limit, s32 record_index
     return result;
 }
 
-MATCH s32 func_801E7A28(s32 caster_index, s32 target_index, s32 use_battle_record) {
+/* func_801E7A28 */
+MATCH s32 Menu_Ability_RestoreHpFull(s32 caster_index, s32 target_index, s32 use_battle_record) {
     s32 result;
 
     if (Char_HPRestore(target_index & BYTE_MASK, 0, use_battle_record & BYTE_MASK) & BYTE_MASK) {
@@ -708,7 +718,8 @@ MATCH s32 func_801E7A28(s32 caster_index, s32 target_index, s32 use_battle_recor
     return result;
 }
 
-MATCH s32 func_801E7A60(s32 character_index, s32 intelligence_step, s32 slot_count) {
+/* func_801E7A60 */
+MATCH s32 Menu_Ability_RestoreHpByInt40Party(s32 character_index, s32 intelligence_step, s32 slot_count) {
     u8  index;
     u8  updated;
     u16 amount;
@@ -727,7 +738,8 @@ MATCH s32 func_801E7A60(s32 character_index, s32 intelligence_step, s32 slot_cou
     return result;
 }
 
-MATCH s32 func_801E7B48(s32 caster_index, s32 target_index, s32 use_battle_record) {
+/* func_801E7B48 */
+MATCH s32 Menu_Ability_RestoreHpByInt120Party(s32 caster_index, s32 target_index, s32 use_battle_record) {
     u32 index;
     u8  count;
     s32 i;
@@ -754,7 +766,8 @@ MATCH s32 func_801E7B48(s32 caster_index, s32 target_index, s32 use_battle_recor
     return result;
 }
 
-MATCH s32 func_801E7C38(s32 caster_index, s32 target_index, s32 use_battle_record) {
+/* func_801E7C38 */
+MATCH s32 Menu_Ability_CurePoison(s32 caster_index, s32 target_index, s32 use_battle_record) {
     s32 result;
 
     if (Char_ClearStatus(target_index & BYTE_MASK, STATUS_POISONED, use_battle_record & BYTE_MASK) & BYTE_MASK) {
@@ -770,7 +783,8 @@ MATCH s32 func_801E7C70(void) {
     return 4;
 }
 
-MATCH s32 func_801E7C78(s32 caster_index, s32 target_index, s32 use_battle_record) {
+/* func_801E7C78 */
+MATCH s32 Menu_Ability_CureConfusionPoison(s32 caster_index, s32 target_index, s32 use_battle_record) {
     s32 result;
 
     if (Char_ClearStatus(target_index & BYTE_MASK, 0xA0U, use_battle_record & BYTE_MASK) & BYTE_MASK) {
@@ -782,7 +796,8 @@ MATCH s32 func_801E7C78(s32 caster_index, s32 target_index, s32 use_battle_recor
     return result;
 }
 
-MATCH s32 func_801E7CB0(s32 caster_index, u8 target_index, u8 use_battle_record) {
+/* func_801E7CB0 */
+MATCH s32 Menu_Ability_RestoreHpFullCureConfusionPoison(s32 caster_index, u8 target_index, u8 use_battle_record) {
     s32 result;
 
     result = Char_HPRestore(target_index, 0, use_battle_record);
@@ -796,7 +811,8 @@ MATCH s32 func_801E7CB0(s32 caster_index, u8 target_index, u8 use_battle_record)
 
 /* The 0xA4-byte rows of g_Characters are Character records (include/game/character.h); the 0x140-byte rows of D_80145F04 carry the same AP halfword at +0x16. */
 
-MATCH s32 func_801E7D20(s32 character_index, s32 target_index, s32 ability_id, s32 use_battle_record) {
+/* func_801E7D20 */
+MATCH s32 Menu_Ability_Use(s32 character_index, s32 target_index, s32 ability_id, s32 use_battle_record) {
     Character* record;
     s32        character;
     u8         ability;
