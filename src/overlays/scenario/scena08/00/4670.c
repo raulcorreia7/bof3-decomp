@@ -48,7 +48,7 @@ MATCH void func_801FB270(void) {
                 actor->type         = 0x51;
                 actor->header.mode  = 0;
                 actor->pos.y.fixed  = TO_COORD_HALF(65);
-                actor->pos.z.fixed  = Area_HeightSample(actor->pos.x.fixed, TO_COORD_HALF(65)) << 16;
+                actor->pos.z.fixed  = TO_COORD(Area_HeightSample(actor->pos.x.fixed, TO_COORD_HALF(65)));
             }
             g_ScenarioState.step = 3;
             break;

@@ -86,44 +86,44 @@ Battle_RunCommand = { addr = 0x801D24D4, type = "func", source = "Command step 4
 Battle_StartDefend = { addr = 0x801D251C, type = "func", source = "Command handler: sets the actor's command to defend." }
 Battle_ArmCommands = { addr = 0x801D25A0, type = "func", source = "Arms the battler commands." }
 Battle_UpdateTurnSetup = { addr = 0x801D2740, type = "func", source = "Battle mode 2: runs the g_BattleStep handler of the turn setup (builds the turn order, announces the enemies, waits for the loader and enters mode 3)." }
-Battle_TurnSetupStep0 = { addr = 0x801D277C, type = "func", source = "table of Battle_UpdateTurnSetup, slot 0 (builds the turn order)" }
-Battle_TurnSetupStep1 = { addr = 0x801D28E8, type = "func", source = "table of Battle_UpdateTurnSetup, slot 1" }
-Battle_TurnSetupStep2 = { addr = 0x801D2A24, type = "func", source = "table of Battle_UpdateTurnSetup, slot 2" }
+Battle_TurnSetupBegin = { addr = 0x801D277C, type = "func", source = "table of Battle_UpdateTurnSetup, slot 0 (builds the turn order)" }
+Battle_TurnSetupEnemyMessages = { addr = 0x801D28E8, type = "func", source = "table of Battle_UpdateTurnSetup, slot 1" }
+Battle_TurnSetupWait = { addr = 0x801D2A24, type = "func", source = "table of Battle_UpdateTurnSetup, slot 2" }
 Battle_UpdateTurns = { addr = 0x801D2AA8, type = "func", source = "Battle mode 3: runs the g_BattleStep handler of the battlers' turns, and clears BATTLE_STATE_COMMAND_ARMED while the cancel button is held." }
-Battle_RunTurnsStep0 = { addr = 0x801D2B1C, type = "func", source = "dispatches the sub-step table by phase.sub_step; slot 0 of Battle_UpdateTurns" }
-Battle_TurnsStep0Sub0 = { addr = 0x801D2B58, type = "func", source = "slot 0 of the step 0 sub-step table; walks the turn order" }
-Battle_TurnsStep0Sub1 = { addr = 0x801D2FC0, type = "func", source = "slot 1 of the step 0 sub-step table; boss action-start hook" }
-Battle_RunTurnsStep1 = { addr = 0x801D3014, type = "func", source = "dispatches the sub-step table by phase.sub_step; slot 1 of Battle_UpdateTurns" }
-Battle_TurnsStep1Sub0 = { addr = 0x801D3050, type = "func", source = "slots 0 and 2 of the step 1 sub-step table" }
-Battle_TurnsStep1Sub1 = { addr = 0x801D3168, type = "func", source = "slot 1 of the step 1 sub-step table; active actor to mode 4" }
-Battle_RunTurnsStep1Sub3 = { addr = 0x801D31C0, type = "func", source = "dispatches the ui_step table; slot 3 of the step 1 sub-steps" }
-Battle_TurnsStep1Sub3Ui0 = { addr = 0x801D31FC, type = "func", source = "slot 0 of the ui_step table of sub-step 3" }
-Battle_TurnsStep1Sub3Ui1 = { addr = 0x801D3280, type = "func", source = "slot 1 of the ui_step table of sub-step 3" }
-Battle_RunTurnsStep1Sub4 = { addr = 0x801D32C8, type = "func", source = "dispatches the ui_step table; slot 4 of the step 1 sub-steps" }
+Battle_RunTurnNext = { addr = 0x801D2B1C, type = "func", source = "dispatches the sub-step table by phase.sub_step; slot 0 of Battle_UpdateTurns" }
+Battle_TurnNextPick = { addr = 0x801D2B58, type = "func", source = "slot 0 of the step 0 sub-step table; walks the turn order" }
+Battle_TurnNextStart = { addr = 0x801D2FC0, type = "func", source = "slot 1 of the step 0 sub-step table; boss action-start hook" }
+Battle_RunTurnAction = { addr = 0x801D3014, type = "func", source = "dispatches the sub-step table by phase.sub_step; slot 1 of Battle_UpdateTurns" }
+Battle_TurnActionPass = { addr = 0x801D3050, type = "func", source = "slots 0 and 2 of the step 1 sub-step table" }
+Battle_TurnActionAttack = { addr = 0x801D3168, type = "func", source = "slot 1 of the step 1 sub-step table; active actor to mode 4" }
+Battle_RunTurnActionEscape = { addr = 0x801D31C0, type = "func", source = "dispatches the ui_step table; slot 3 of the step 1 sub-steps" }
+Battle_TurnEscapeStart = { addr = 0x801D31FC, type = "func", source = "slot 0 of the ui_step table of sub-step 3" }
+Battle_TurnEscapeWait = { addr = 0x801D3280, type = "func", source = "slot 1 of the ui_step table of sub-step 3" }
+Battle_RunTurnActionAbility = { addr = 0x801D32C8, type = "func", source = "dispatches the ui_step table; slot 4 of the step 1 sub-steps" }
 Battle_SelectAbility = { addr = 0x801D3304, type = "func", source = "Selects the battler ability." }
-Battle_TurnsStep1Sub4Ui1 = { addr = 0x801D3624, type = "func", source = "slot 1 of the ui_step table of sub-step 4" }
+Battle_TurnAbilityLoad = { addr = 0x801D3624, type = "func", source = "slot 1 of the ui_step table of sub-step 4" }
 Battle_PickTarget = { addr = 0x801D3844, type = "func", source = "Picks the target of an ability." }
-Battle_TurnsStep1Sub4Ui2 = { addr = 0x801D39BC, type = "func", source = "slot 2 of the ui_step table of sub-step 4" }
-Battle_RunTurnsStep1Sub5 = { addr = 0x801D3A28, type = "func", source = "dispatches the ui_step table; slot 5 of the step 1 sub-steps" }
-Battle_TurnsStep1Sub5Ui0 = { addr = 0x801D3A64, type = "func", source = "slot 0 of the ui_step table of sub-step 5" }
-Battle_TurnsStep1Sub5Ui1 = { addr = 0x801D3BB4, type = "func", source = "slot 1 of the ui_step table of sub-step 5" }
-Battle_TurnsStep1Sub5Ui2 = { addr = 0x801D3C1C, type = "func", source = "slot 2 of the ui_step table of sub-step 5" }
-Battle_RunTurnsStep2 = { addr = 0x801D3C88, type = "func", source = "dispatches the sub-step table by phase.sub_step; slot 2 of Battle_UpdateTurns" }
-Battle_TurnsStep2Sub0 = { addr = 0x801D3CC4, type = "func", source = "slot 0 of the step 2 sub-step table" }
-Battle_TurnsStep2Sub1 = { addr = 0x801D3E80, type = "func", source = "slot 1 of the step 2 sub-step table" }
+Battle_TurnAbilityStart = { addr = 0x801D39BC, type = "func", source = "slot 2 of the ui_step table of sub-step 4" }
+Battle_RunTurnActionItem = { addr = 0x801D3A28, type = "func", source = "dispatches the ui_step table; slot 5 of the step 1 sub-steps" }
+Battle_TurnItemName = { addr = 0x801D3A64, type = "func", source = "slot 0 of the ui_step table of sub-step 5" }
+Battle_TurnItemLoad = { addr = 0x801D3BB4, type = "func", source = "slot 1 of the ui_step table of sub-step 5" }
+Battle_TurnItemStart = { addr = 0x801D3C1C, type = "func", source = "slot 2 of the ui_step table of sub-step 5" }
+Battle_RunTurnEffect = { addr = 0x801D3C88, type = "func", source = "dispatches the sub-step table by phase.sub_step; slot 2 of Battle_UpdateTurns" }
+Battle_TurnEffectPlay = { addr = 0x801D3CC4, type = "func", source = "slot 0 of the step 2 sub-step table" }
+Battle_TurnEffectKeyOff = { addr = 0x801D3E80, type = "func", source = "slot 1 of the step 2 sub-step table" }
 Battle_EndEffectLoad = { addr = 0x801D3F6C, type = "func", source = "Last step of the action effect load: waits EMI_IsReady, raises BOSS_EVENT_EFFECTS_LOADED for scripted battles, clears BATTLE_STATE_EFFECT_LOADING and copies palette row 0x1A; step 2 of D_801EACA4, after the step that streams the effect archive." }
-Battle_RunTurnsStep3 = { addr = 0x801D3FEC, type = "func", source = "dispatches the sub-step table by phase.sub_step; slot 3 of Battle_UpdateTurns" }
-Battle_TurnsStep3Sub0 = { addr = 0x801D4028, type = "func", source = "slot 0 of the step 3 sub-step table" }
-Battle_TurnsStep3Sub1 = { addr = 0x801D409C, type = "func", source = "slot 1 of the step 3 sub-step table" }
-Battle_TurnsStep3Sub2 = { addr = 0x801D42B4, type = "func", source = "slot 2 of the step 3 sub-step table" }
-Battle_TurnsStep4 = { addr = 0x801D43EC, type = "func", source = "table of Battle_UpdateTurns, slot 4" }
-Battle_ResetFocusCounter = { addr = 0x801D4850, type = "func", source = "clears the active party battler's focus counter and action flag unless the action is Focus; callers Battle_TurnsStep1Sub0 and Battle_TurnsStep4" }
+Battle_RunTurnLearn = { addr = 0x801D3FEC, type = "func", source = "dispatches the sub-step table by phase.sub_step; slot 3 of Battle_UpdateTurns" }
+Battle_TurnLearnTest = { addr = 0x801D4028, type = "func", source = "slot 0 of the step 3 sub-step table" }
+Battle_TurnLearnMessage = { addr = 0x801D409C, type = "func", source = "slot 1 of the step 3 sub-step table" }
+Battle_TurnEnemyMessages = { addr = 0x801D42B4, type = "func", source = "slot 2 of the step 3 sub-step table" }
+Battle_TurnEnd = { addr = 0x801D43EC, type = "func", source = "table of Battle_UpdateTurns, slot 4" }
+Battle_ResetFocusCounter = { addr = 0x801D4850, type = "func", source = "clears the active party battler's focus counter and action flag unless the action is Focus; callers Battle_TurnActionPass and Battle_TurnEnd" }
 Battle_UpdateRoundEnd = { addr = 0x801D4AC0, type = "func", source = "Battle mode 4: runs the g_BattleStep handler that closes a round; the last one enters mode 5 once g_BattleResult is set and otherwise returns to mode 1." }
-Battle_RunRoundEndStep0 = { addr = 0x801D4AFC, type = "func", source = "dispatches the sub-step table by phase.sub_step; slot 0 of Battle_UpdateRoundEnd" }
-Battle_RoundEndStep0Sub0 = { addr = 0x801D4B38, type = "func", source = "slot 0 of the round-end step 0 sub-step table" }
+Battle_RunRoundEndBegin = { addr = 0x801D4AFC, type = "func", source = "dispatches the sub-step table by phase.sub_step; slot 0 of Battle_UpdateRoundEnd" }
+Battle_RoundEndStartRound = { addr = 0x801D4B38, type = "func", source = "slot 0 of the round-end step 0 sub-step table" }
 Battle_TickCountdowns = { addr = 0x801D4D44, type = "func", source = "Ticks the battler countdowns." }
-Battle_RoundEndStep0Sub1 = { addr = 0x801D5008, type = "func", source = "slot 1 of the round-end step 0 sub-step table; state + 1" }
-Battle_RoundEndStep1 = { addr = 0x801D5024, type = "func", source = "slot 1 of Battle_UpdateRoundEnd" }
+Battle_RoundEndAdvance = { addr = 0x801D5008, type = "func", source = "slot 1 of the round-end step 0 sub-step table; state + 1" }
+Battle_RoundEndStatuses = { addr = 0x801D5024, type = "func", source = "slot 1 of Battle_UpdateRoundEnd" }
 Battle_EndRound = { addr = 0x801D527C, type = "func", source = "Ends the round for the charging battlers." }
 Battle_RecoverPartySleep = { addr = 0x801D5658, type = "func", source = "party rows with STATUS_SLEEPING that pass Battle_RollStatusRecovery" }
 Battle_RecoverEnemySleep = { addr = 0x801D57AC, type = "func", source = "enemy rows with STATUS_SLEEPING that pass Battle_RollStatusRecovery" }
@@ -135,21 +135,21 @@ Battle_StepBattlers = { addr = 0x801D62D8, type = "func", source = "Steps the lo
 Battle_GetActionLock = { addr = 0x801D64C4, type = "func", source = "the body returns g_Battle.action_lock" }
 Battle_WaitVoiceSlots = { addr = 0x801D656C, type = "func", source = "Waits for the voice slots to clear." }
 Battle_UpdateResult = { addr = 0x801D6774, type = "func", source = "Battle mode 5: runs the g_BattleStep handler of the battle result." }
-Battle_RunResultStep0 = { addr = 0x801D67B0, type = "func", source = "dispatches the sub-step table by phase.sub_step; slot 0 of Battle_UpdateResult" }
-Battle_ResultStep0Sub0 = { addr = 0x801D67EC, type = "func", source = "slot 0 of the result step 0 and step 3 sub-step tables" }
-Battle_ResultStep0Sub1 = { addr = 0x801D6818, type = "func", source = "slot 1 of the result step 0 and step 3 sub-step tables" }
+Battle_RunResultFormEnd = { addr = 0x801D67B0, type = "func", source = "dispatches the sub-step table by phase.sub_step; slot 0 of Battle_UpdateResult" }
+Battle_ResultFormEndBegin = { addr = 0x801D67EC, type = "func", source = "slot 0 of the result step 0 and step 3 sub-step tables" }
+Battle_ResultFormEndSpawn = { addr = 0x801D6818, type = "func", source = "slot 1 of the result step 0 and step 3 sub-step tables" }
 Battle_LoadEndOverlay = { addr = 0x801D6A14, type = "func", source = "Finishes the battle setup pass: returns while a party battler has BATTLER_DAMAGE_FORM_EFFECT_PLAYING, steps g_BattleSubStep back when g_BattleSelection differs from g_BattlePartyCount, otherwise on no defeat revives or cures each party battler, sets g_BattleStep to 2 or 1 by the result flags and starts the EMI_SLOT_BATL_END load." }
-Battle_RunResultStep1 = { addr = 0x801D6C84, type = "func", source = "dispatches the sub-step table by phase.sub_step; slot 1 of Battle_UpdateResult" }
-Battle_ResultStep1Sub0 = { addr = 0x801D6CC0, type = "func", source = "slot 0 of the result step 1 sub-step table" }
-Battle_ResultStep1Sub1 = { addr = 0x801D6D90, type = "func", source = "slot 1 of the result step 1 sub-step table; waits for a button" }
-Battle_RunResultStep2 = { addr = 0x801D6DE4, type = "func", source = "dispatches the sub-step table by phase.sub_step; slot 2 of Battle_UpdateResult" }
-Battle_ResultStep2Sub0 = { addr = 0x801D6E20, type = "func", source = "slot 0 of the result step 2 sub-step table" }
-Battle_ResultStep2Sub1 = { addr = 0x801D6EAC, type = "func", source = "slot 1 of the result step 2 sub-step table; waits for EMI" }
-Battle_RunResultStep3 = { addr = 0x801D6EEC, type = "func", source = "dispatches the sub-step table by phase.sub_step; slot 3 of Battle_UpdateResult" }
+Battle_RunResultVictory = { addr = 0x801D6C84, type = "func", source = "dispatches the sub-step table by phase.sub_step; slot 1 of Battle_UpdateResult" }
+Battle_ResultVictoryStart = { addr = 0x801D6CC0, type = "func", source = "slot 0 of the result step 1 sub-step table" }
+Battle_ResultVictoryWait = { addr = 0x801D6D90, type = "func", source = "slot 1 of the result step 1 sub-step table; waits for a button" }
+Battle_RunResultDefeat = { addr = 0x801D6DE4, type = "func", source = "dispatches the sub-step table by phase.sub_step; slot 2 of Battle_UpdateResult" }
+Battle_ResultDefeatStart = { addr = 0x801D6E20, type = "func", source = "slot 0 of the result step 2 sub-step table" }
+Battle_ResultDefeatWait = { addr = 0x801D6EAC, type = "func", source = "slot 1 of the result step 2 sub-step table; waits for EMI" }
+Battle_RunResultReload = { addr = 0x801D6EEC, type = "func", source = "dispatches the sub-step table by phase.sub_step; slot 3 of Battle_UpdateResult" }
 Battle_WaitAreaReload = { addr = 0x801D716C, type = "func", source = "Step after Battle_ReloadAreaAudio in the g_BattleCommandStepRoutines table: when EMI_IsReady, moves the battle phase to step 4 with sub_step 0." }
-Battle_RunResultStep4 = { addr = 0x801D71A4, type = "func", source = "dispatches the sub-step table by phase.sub_step; slot 4 of Battle_UpdateResult" }
+Battle_RunResultWriteBack = { addr = 0x801D71A4, type = "func", source = "dispatches the sub-step table by phase.sub_step; slot 4 of Battle_UpdateResult" }
 Battle_WriteBackParty = { addr = 0x801D7350, type = "func", source = "Copies the party's battle state back to the field characters." }
-Battle_ResultStep4Sub3 = { addr = 0x801D74D4, type = "func", source = "slot 3 of the result step 4 sub-step table" }
+Battle_ResultWaitWindow = { addr = 0x801D74D4, type = "func", source = "slot 3 of the result step 4 sub-step table" }
 Battle_DrawPartyPanel = { addr = 0x801D750C, type = "func", source = "Draws the party panel, one cell per party member." }
 Battle_DrawPanels = { addr = 0x801D7A40, type = "func", source = "Draws the queued battle panels and the two entrance origins around (x, y)." }
 Battle_DrawIcon = { addr = 0x801D7D10, type = "func", source = "battle routine; role read from the body and its callers" }
@@ -242,7 +242,7 @@ Battle_PartyRunCharacterStep = { addr = 0x801DF8AC, type = "func", source = "mod
 Battle_PartyRunTaskStep = { addr = 0x801DFA1C, type = "func", source = "SYS_DISPATCH_TASK of g_BattleTaskStepRoutines" }
 Battle_PartyPlayStrikeSEAfterAnim = { addr = 0x801DFA60, type = "func", source = "waits for the animation, counts down, rolls death touch and critical, plays strike SE" }
 Battle_PartyEndStrike = { addr = 0x801DFB64, type = "func", source = "after the animation marks the target damaged and triggers the critical" }
-Battle_PartyRunMode6 = { addr = 0x801DFBDC, type = "func", source = "dispatches the mode 6 table by header.step" }
+Battle_PartyRunHit = { addr = 0x801DFBDC, type = "func", source = "dispatches the mode 6 table by header.step" }
 Battle_PartyRunMode6Step1 = { addr = 0x801DFC70, type = "func", source = "dispatches by unk_03 the table of mode 6 step 1" }
 Battle_PartyRunMode6Step3 = { addr = 0x801E046C, type = "func", source = "dispatches by unk_03 the table of mode 6 step 3" }
 Battle_PartyRunMode6Step4 = { addr = 0x801E0744, type = "func", source = "dispatches by unk_03 the table of mode 6 step 4" }
@@ -251,14 +251,14 @@ Battle_IsPartyDefeated = { addr = 0x801E0E0C, type = "func", source = "every mem
 Battle_PartySurviveWithOneHp = { addr = 0x801E0F0C, type = "func", source = "counts down, then sets hp to 1 and clears KO" }
 Battle_PartyEnterMode3 = { addr = 0x801E1050, type = "func", source = "clears the slot pending flag, damage flags, mode 3 step 0" }
 Battle_PartyRunMode6Step4Phase = { addr = 0x801E1298, type = "func", source = "dispatches by unk_04 the table under mode 6 step 4" }
-Battle_PartyRunMode6Step5 = { addr = 0x801E1450, type = "func", source = "dispatches by unk_03 the table of mode 6 step 5" }
+Battle_PartyRunHpChange = { addr = 0x801E1450, type = "func", source = "dispatches by unk_03 the table of mode 6 step 5" }
 Battle_PartyApplyHpChange = { addr = 0x801E1494, type = "func", source = "subtracts hp_change or sets KO" }
 Battle_PartyEndHpChange = { addr = 0x801E15CC, type = "func", source = "anim; KO goes to mode 6 step 4, else clears pending and mode 3" }
-Battle_PartyRunMode7 = { addr = 0x801E1670, type = "func", source = "dispatches the mode 7 table by header.step" }
+Battle_PartyRunCast = { addr = 0x801E1670, type = "func", source = "dispatches the mode 7 table by header.step" }
 Battle_PartyStartCast = { addr = 0x801E16B4, type = "func", source = "EMI ready, ability command: voice line and cast setup" }
 Battle_PartyPlayCastSE = { addr = 0x801E1888, type = "func", source = "countdown then cast sound effects" }
 Battle_PartyAdvanceMode = { addr = 0x801E1938, type = "func", source = "after the animation mode + 1 step 0" }
-Battle_PartyRunMode8 = { addr = 0x801E1990, type = "func", source = "dispatches the mode 8 table by header.step" }
+Battle_PartyRunAction = { addr = 0x801E1990, type = "func", source = "dispatches the mode 8 table by header.step" }
 Battle_PartyWaitAnimNextStep = { addr = 0x801E19DC, type = "func", source = "anim wait then step + 1" }
 Battle_PartyPayCommandAp = { addr = 0x801E1A14, type = "func", source = "an ability command spends unk_E8 AP and the command is cleared" }
 Battle_PartyDoNothing_801E1ADC = { addr = 0x801E1ADC, type = "func", source = "empty; step 2 of the mode 8 routines" }
@@ -267,8 +267,8 @@ Battle_PartyResetWhenEffectPlaying = { addr = 0x801E1B2C, type = "func", source 
 Battle_PartyDoNothing_801E1B5C = { addr = 0x801E1B5C, type = "func", source = "empty; slot 9 of g_BattlePartyModeRoutines" }
 Battle_PartyRunMode10 = { addr = 0x801E1B64, type = "func", source = "dispatches the mode 10 table by header.step" }
 Battle_PartyEnterMode2 = { addr = 0x801E1C58, type = "func", source = "sets mode 2 step 0" }
-Battle_PartyRunMode12 = { addr = 0x801E1CD8, type = "func", source = "dispatches the mode 12 table by header.step" }
-Battle_PartyEnterMode8 = { addr = 0x801E1D88, type = "func", source = "after the animation sets mode 8 step 0" }
+Battle_PartyRunItem = { addr = 0x801E1CD8, type = "func", source = "dispatches the mode 12 table by header.step" }
+Battle_PartyEnterAction = { addr = 0x801E1D88, type = "func", source = "after the animation sets mode 8 step 0" }
 Battle_PartyResetToMode2 = { addr = 0x801E1DD4, type = "func", source = "mode 2 step 0, clears sub steps, pending flag and damage flags" }
 Battle_PartyRunDragonFormStep = { addr = 0x801E1E7C, type = "func", source = "dispatches the dragon-form step table by header.step" }
 Battle_PartyPlayStrikeSE = { addr = 0x801E2024, type = "func", source = "counts down, rolls death touch and critical, plays strike SE" }
@@ -420,23 +420,23 @@ g_BattleCommandPanelStepRoutines = { addr = 0x801EABD8, source = "The command pa
 g_BattleRunCommandStepRoutines = { addr = 0x801EABE4, source = "The command handlers, eight per sub-step." }
 g_BattleTurnSetupStepRoutines = { addr = 0x801EAC04, source = "table Battle_UpdateTurnSetup dispatches by g_Battle.phase.step" }
 g_BattleTurnsStepRoutines = { addr = 0x801EAC10, source = "table Battle_UpdateTurns dispatches by g_Battle.phase.step" }
-g_BattleTurnsStep0SubStepRoutines = { addr = 0x801EAC24, source = "table Battle_RunTurnsStep0 dispatches by g_Battle.phase.sub_step" }
-g_BattleTurnsStep1SubStepRoutines = { addr = 0x801EAC2C, source = "table Battle_RunTurnsStep1 dispatches by g_Battle.phase.sub_step" }
-g_BattleTurnsStep1Sub3StepRoutines = { addr = 0x801EAC44, source = "table Battle_RunTurnsStep1Sub3 dispatches by g_Battle.ui_step" }
-g_BattleTurnsStep1Sub4StepRoutines = { addr = 0x801EAC4C, source = "table Battle_RunTurnsStep1Sub4 dispatches by g_Battle.ui_step" }
+g_BattleTurnNextStepRoutines = { addr = 0x801EAC24, source = "table Battle_RunTurnNext dispatches by g_Battle.phase.sub_step" }
+g_BattleTurnActionStepRoutines = { addr = 0x801EAC2C, source = "table Battle_RunTurnAction dispatches by g_Battle.phase.sub_step" }
+g_BattleTurnEscapeStepRoutines = { addr = 0x801EAC44, source = "table Battle_RunTurnActionEscape dispatches by g_Battle.ui_step" }
+g_BattleTurnAbilityStepRoutines = { addr = 0x801EAC4C, source = "table Battle_RunTurnActionAbility dispatches by g_Battle.ui_step" }
 g_BattleRecallAbilities = { addr = 0x801EAC58, source = "Abilities that Recall can cast." }
 g_BattleMagicShuffleAbilities = { addr = 0x801EAC78, source = "Abilities that MagicShuffle and Trump can cast." }
-g_BattleTurnsStep1Sub5StepRoutines = { addr = 0x801EAC98, source = "table Battle_RunTurnsStep1Sub5 dispatches by g_Battle.ui_step" }
-g_BattleTurnsStep2SubStepRoutines = { addr = 0x801EACA4, source = "table Battle_RunTurnsStep2 dispatches by g_Battle.phase.sub_step" }
-g_BattleTurnsStep3SubStepRoutines = { addr = 0x801EACB0, source = "table Battle_RunTurnsStep3 dispatches by g_Battle.phase.sub_step" }
+g_BattleTurnItemStepRoutines = { addr = 0x801EAC98, source = "table Battle_RunTurnActionItem dispatches by g_Battle.ui_step" }
+g_BattleTurnEffectStepRoutines = { addr = 0x801EACA4, source = "table Battle_RunTurnEffect dispatches by g_Battle.phase.sub_step" }
+g_BattleTurnLearnStepRoutines = { addr = 0x801EACB0, source = "table Battle_RunTurnLearn dispatches by g_Battle.phase.sub_step" }
 g_BattleRoundEndStepRoutines = { addr = 0x801EACBC, source = "table Battle_UpdateRoundEnd dispatches by g_Battle.phase.step" }
-g_BattleRoundEndStep0SubStepRoutines = { addr = 0x801EACC8, source = "table Battle_RunRoundEndStep0 dispatches by g_Battle.phase.sub_step" }
+g_BattleRoundEndBeginStepRoutines = { addr = 0x801EACC8, source = "table Battle_RunRoundEndBegin dispatches by g_Battle.phase.sub_step" }
 g_BattleResultStepRoutines = { addr = 0x801EACD4, source = "table Battle_UpdateResult dispatches by g_Battle.phase.step" }
-g_BattleResultStep0SubStepRoutines = { addr = 0x801EACE8, source = "table Battle_RunResultStep0 dispatches by g_Battle.phase.sub_step" }
-g_BattleResultStep1SubStepRoutines = { addr = 0x801EACF4, source = "table Battle_RunResultStep1 dispatches by g_Battle.phase.sub_step" }
-g_BattleResultStep2SubStepRoutines = { addr = 0x801EAD00, source = "table Battle_RunResultStep2 dispatches by g_Battle.phase.sub_step" }
-g_BattleResultStep3SubStepRoutines = { addr = 0x801EAD0C, source = "table Battle_RunResultStep3 dispatches by g_Battle.phase.sub_step" }
-g_BattleResultStep4SubStepRoutines = { addr = 0x801EAD20, source = "table Battle_RunResultStep4 dispatches by g_Battle.phase.sub_step" }
+g_BattleResultFormEndStepRoutines = { addr = 0x801EACE8, source = "table Battle_RunResultFormEnd dispatches by g_Battle.phase.sub_step" }
+g_BattleResultVictoryStepRoutines = { addr = 0x801EACF4, source = "table Battle_RunResultVictory dispatches by g_Battle.phase.sub_step" }
+g_BattleResultDefeatStepRoutines = { addr = 0x801EAD00, source = "table Battle_RunResultDefeat dispatches by g_Battle.phase.sub_step" }
+g_BattleResultReloadStepRoutines = { addr = 0x801EAD0C, source = "table Battle_RunResultReload dispatches by g_Battle.phase.sub_step" }
+g_BattleResultWriteBackStepRoutines = { addr = 0x801EAD20, source = "table Battle_RunResultWriteBack dispatches by g_Battle.phase.sub_step" }
 s_BattlePanelOffsets = { addr = 0x801EAE94, source = "Battle panel positions." }
 g_BattleTurnPriorityMultipliers = { addr = 0x801EAF3C, source = "Turn priority multipliers." }
 g_BattleLevelThresholds = { addr = 0x801EAF88, source = "Battler level thresholds." }
@@ -453,17 +453,17 @@ g_BattlePartyCharacterStepRoutines = { addr = 0x801EB15C, source = "handler per 
 g_BattlePartyDragonFormCharacterRoutines = { addr = 0x801EB188, source = "handler Battle_PartyRunCharacterStep picks instead of the character one when a dragon form is queued" }
 s_BattleCharacterSprites = { addr = 0x801EB18C, source = "Battle sprite step ids per party character." }
 g_BattleTaskStepRoutines = { addr = 0x801EB1B4, source = "Battle task state handlers." }
-g_BattlePartyMode6StepRoutines = { addr = 0x801EB1BC, source = "step table indexed by header.step in Battle_PartyRunMode6" }
+g_BattlePartyHitStepRoutines = { addr = 0x801EB1BC, source = "step table indexed by header.step in Battle_PartyRunHit" }
 g_BattlePartyMode6Step1PhaseRoutines = { addr = 0x801EB1D4, source = "phase table indexed by unk_03 in Battle_PartyRunMode6Step1" }
 g_BattlePartyMode6Step3PhaseRoutines = { addr = 0x801EB1E0, source = "phase table indexed by unk_03 in Battle_PartyRunMode6Step3" }
 g_BattlePartyMode6Step4PhaseRoutines = { addr = 0x801EB1F4, source = "phase table indexed by unk_03 in Battle_PartyRunMode6Step4" }
 g_BattlePartyMode6Step4PhaseSubRoutines = { addr = 0x801EB210, source = "sub-phase table indexed by unk_04 in Battle_PartyRunMode6Step4Phase" }
-g_BattlePartyMode6Step5PhaseRoutines = { addr = 0x801EB218, source = "phase table indexed by unk_03 in Battle_PartyRunMode6Step5" }
-g_BattlePartyMode7StepRoutines = { addr = 0x801EB224, source = "step table indexed by header.step in Battle_PartyRunMode7" }
+g_BattlePartyHpChangeStepRoutines = { addr = 0x801EB218, source = "phase table indexed by unk_03 in Battle_PartyRunHpChange" }
+g_BattlePartyCastStepRoutines = { addr = 0x801EB224, source = "step table indexed by header.step in Battle_PartyRunCast" }
 g_BattleCharacterStepIds = { addr = 0x801EB230, source = "Step id of each character (0x28 entries) that func_801E16B4 stores in the task byte 0x09 by character_id." }
-g_BattlePartyMode8StepRoutines = { addr = 0x801EB258, source = "step table indexed by header.step in Battle_PartyRunMode8" }
+g_BattlePartyActionStepRoutines = { addr = 0x801EB258, source = "step table indexed by header.step in Battle_PartyRunAction" }
 g_BattlePartyMode10StepRoutines = { addr = 0x801EB26C, source = "step table indexed by header.step in Battle_PartyRunMode10" }
-g_BattlePartyMode12StepRoutines = { addr = 0x801EB274, source = "step table indexed by header.step in Battle_PartyRunMode12" }
+g_BattlePartyItemStepRoutines = { addr = 0x801EB274, source = "step table indexed by header.step in Battle_PartyRunItem" }
 g_BattlePartyDragonFormStepRoutines = { addr = 0x801EB27C, source = "step table indexed by header.step in Battle_PartyRunDragonFormStep" }
 g_BattleUpdateEnemiesRoutines = { addr = 0x801EB294, source = "table Battle_UpdateEnemies dispatches by its mode, step or sub-step index" }
 g_BattleEnemies = { addr = 0x801EB2E8, alias = true, source = "The enemy battlers." }

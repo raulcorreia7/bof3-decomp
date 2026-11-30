@@ -144,7 +144,7 @@ MATCH void func_801F4768(void) {
                    D_801F51D8[width] + col * D_801F51E0[width], D_801F51E0[width] + (u8)(D_801F51DC[width] + row * D_801F51E0[width] - D_801F51E0[width] * COORD_FRAC(SELF(Actor)->pos.y) / 0x10000),
                    D_801F51E0[width] + (D_801F51D8[width] + D_801F51E0[width] * col),
                    D_801F51E0[width] + (u8)(D_801F51DC[width] + row * D_801F51E0[width] - D_801F51E0[width] * COORD_FRAC(SELF(Actor)->pos.y) / 0x10000));
-            Area_CellAddPrim((COORD_INT(SELF(Actor)->pos.x) - (2 - width) + col) << 16, (COORD_INT(SELF(Actor)->pos.y) - (2 - width) + row) << 16, 1, 0x28);
+            Area_CellAddPrim(TO_COORD(COORD_INT(SELF(Actor)->pos.x) - (2 - width) + col), TO_COORD(COORD_INT(SELF(Actor)->pos.y) - (2 - width) + row), 1, 0x28);
         }
     }
 }

@@ -339,8 +339,8 @@ MATCH void BMagic_SkillStrikeGrowRun(void) {
 
 /* func_801F0330 */
 MATCH void BMagic_SkillStrikeGrowStart(void) {
-    SELF(PartyMember)->scale.x = 0x10000;
-    SELF(PartyMember)->scale.y = 0x10000;
+    SELF(PartyMember)->scale.x = COORD_ONE;
+    SELF(PartyMember)->scale.y = COORD_ONE;
     SELF(PartyMember)->unk_48  = 2;
     SELF(PartyMember)->unk_09  = 0x1E;
     SELF(PartyMember)->header.step += 1;
