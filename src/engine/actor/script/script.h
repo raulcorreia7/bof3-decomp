@@ -64,8 +64,8 @@ extern void Script_AnimStageStep(void);
 /* func_8015B870 */
 s32 Script_ReadValue(u32 type);
 /* func_801A8D38 */
-u8  Script_Run(ScriptState* sub, s32 target);
+u8  Script_Run(ScriptState* sub, ScriptStream target);
 /* func_801AC8F0 */
-u16 Script_FindLabel(ScriptState* state, u8 wanted_id, u8* base);
+u16 Script_FindLabel(ScriptState* state, u8 wanted_id, ScriptStream base);
 
 #endif

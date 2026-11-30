@@ -1,7 +1,7 @@
 #include "engine/game/00/game_00.h"
 
 /* func_801A9944 */
-MATCH u8 Script_OpsRunControl(void* sub, s32 target, u8 value) {
+MATCH u8 Script_OpsRunControl(ScriptState* sub, ScriptStream target, u8 value) {
     u8*    target_bytes;
     u16    next_cursor_e7;
     u16    next_cursor_e8;

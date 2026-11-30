@@ -6,7 +6,7 @@
 /* func_801AAB00 */
 /* Runs one appearance opcode. */
 #ifdef NON_MATCHING
-NON_MATCHING u8 Script_OpsRunAppearance(void* sub, s32 target, u8 value) {
+NON_MATCHING u8 Script_OpsRunAppearance(ScriptState* sub, ScriptStream stream, u8 value) {
     u8* code;
     u8* cmd;
     u8  slot;
@@ -15,8 +15,9 @@ NON_MATCHING u8 Script_OpsRunAppearance(void* sub, s32 target, u8 value) {
     u16 next;
     u8  goal;
     u16 step;
+    u8  turn_arg;
 
-    code = (u8*)target;
+    code = stream;
     switch (code[CUR(sub)]) {
         case ACTOR_SCRIPT_APPEARANCE_START_PALETTE_FADE:
             if (Actor_GetOwner() != 1) {
@@ -94,8 +95,8 @@ NON_MATCHING u8 Script_OpsRunAppearance(void* sub, s32 target, u8 value) {
             if (slot == cmd[1]) {
                 CUR(sub) += 2;
             } else {
-                target = cmd[2];
-                if (target & 0x80) {
+                turn_arg = cmd[2];
+                if (turn_arg & 0x80) {
                     SELF(Actor)->direction = (slot + 1) & 7;
                 } else {
                     SELF(Actor)->direction = (slot - 1) & 7;
@@ -105,7 +106,7 @@ NON_MATCHING u8 Script_OpsRunAppearance(void* sub, s32 target, u8 value) {
                 } else {
                     Script_Select(SELF(Actor)->direction);
                 }
-                FIELD(s8, sub, 0x1u) = target & 0xF;
+                FIELD(s8, sub, 0x1u) = turn_arg & 0xF;
                 CUR(sub) -= 1;
             }
             value = SELF(Actor)->direction;

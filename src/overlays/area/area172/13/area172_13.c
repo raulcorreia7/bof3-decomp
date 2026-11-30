@@ -560,7 +560,7 @@ MATCH void Area_TeepoFightFallStep(void) {
         SELF(Actor)->gravity          = 0;
         SELF(Actor)->unk_04           = 2;
         Script_Select(0x39);
-        g_ScriptState->unk_01 = 4;
+        g_ScriptState->wait_timer = 4;
     } else {
         g_ScriptState->cursor -= 2;
     }
