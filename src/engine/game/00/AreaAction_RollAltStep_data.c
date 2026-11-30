@@ -1,0 +1,7 @@
+#include "engine/game/00/game_00.h"
+
+char D_80195F0C[4] = "%d";
+
+StepRoutines5 g_AreaActionAltStepRoutines = {
+    AreaAction_RollAltStep, AreaAction_FindSmall, AreaAction_FindLarge, AreaAction_End, AreaAction_WaitMessage,
+};

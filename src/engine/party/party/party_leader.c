@@ -1,0 +1,314 @@
+/* The party leader run and the leader input routines. */
+#include "engine/game/00/game_00.h"
+
+/* func_801B00F8 */
+/* Runs the leader's frame: the per-frame helper, the countdown byte, then the mode handler. */
+MATCH void Party_RunLeader(void) {
+    u8 countdown;
+
+    func_801C3154();
+    countdown = D_80146256;
+    if (countdown != 0) {
+        D_80146256 = countdown - 1;
+    }
+    func_801BDBC4();
+    g_PartyLeaderModeRoutines[SELF(Actor)->header.mode]();
+}
+
+MATCH void func_801B016C(void) {
+    Actor* work;
+    Actor* work2;
+    Actor* pos;
+
+    Actor_ClearVelocity();
+    work          = SELF(Actor);
+    work->timer   = 0;
+    work2         = SELF(Actor);
+    work->unk_18  = 0;
+    work->unk_1C  = 0;
+    work->gravity = 0;
+    work2->unk_0A = 0;
+
+    SELF(Actor)->unk_06       = 0;
+    SELF(Actor)->option_flags = 0;
+    SELF(Actor)->param.unk_0B = 0;
+
+    pos                                      = SELF(Actor);
+    COORD_INT(SELF(Actor)->pos.z)            = Area_HeightRead(pos->pos.x.fixed, pos->pos.y.fixed);
+    g_Game.current->u.field.counter.value    = 3;
+    g_Game.current->u.field.step.value       = 0;
+    g_Game.current->u.field.mode.value       = 0;
+    g_Game.current->status.field.flags.value = 0;
+    SELF(Actor)->script_record               = 0xFF;
+    if (g_GameRequestFlags & AREA_LOAD_FLAG_NO_ACTOR_SCRIPT) {
+        SELF(Actor)->header.flags |= ACTOR_FLAG_HIDDEN;
+        SELF(Actor)->header.mode = 0xC;
+    } else if (LOHU(g_GameAreaId) == AREA_ID_DESERT_OF_DEATH_MAP) {
+        SELF(Actor)->header.flags |= ACTOR_FLAG_HIDDEN;
+        SELF(Actor)->header.mode = 0xD;
+    } else {
+        Actor_RequestRoute(SELF(Actor)->direction);
+        SELF(Actor)->header.mode = SELF(Actor)->header.mode + 1;
+    }
+    ACTOR_CLEAR_STEP();
+}
+
+MATCH void func_801B0320(void) {
+    Callback handler = D_801CD0E8[SELF(Actor)->header.step];
+    handler();
+    Script_AnimStepLoop();
+}
+
+MATCH void func_801B036C(void) {
+    if (!(g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) && !(g_AreaWalkFlags & AREA_WALK_ENTRY_PENDING) && (g_GameStateIndex != GAME_REQUEST_AREA_CHANGE) && !(func_801C3790(1) & BYTE_MASK) &&
+        !(func_801C37DC(1) & BYTE_MASK)) {
+        if (func_801B544C() & BYTE_MASK) {
+            g_Game.current->u.field.step.value = 0;
+            return;
+        }
+        if ((g_Game.input != 0) && !(g_Characters[g_Game.current->character_index].status & STATUS_CONFUSED)) {
+            g_Game.current->u.field.step.value = 0;
+        }
+        if (!(func_801B6674() & BYTE_MASK) && !(func_801B6258() & BYTE_MASK) && !(Game_LeaderSwitchRequest() & BYTE_MASK) && !(Game_MenuRequestField() & BYTE_MASK) &&
+            !(Game_RequestPersonalAction() & BYTE_MASK) && !(Game_CameraLookRequest() & BYTE_MASK) && !(Game_SceneCameraRequest() & BYTE_MASK) && (g_Game.input != 0)) {
+            Game_GetInput();
+            SELF(Actor)->option_flags = 0;
+            SELF(Actor)->unk_0A       = 2;
+            SELF(Actor)->param.unk_0B = 0;
+            Actor_RequestRoute(SELF(Actor)->direction);
+            SELF(Actor)->header.step = 1;
+        }
+    }
+}
+
+MATCH void func_801B0568(void) {
+    s32    tmp0;
+    s32    val0;
+    s32    tmp1;
+    s32    tmp2;
+    u8     tmp3;
+    s32    tmp10;
+    u8     tmp4;
+    Actor* tmp5;
+    Actor* tmp6;
+    Actor* tmp7;
+    Actor* tmp8;
+    Actor* tmp9;
+
+    if (!GAME_SCRIPT_ACTIVE() && !(g_AreaWalkFlags & AREA_WALK_ENTRY_PENDING) && !(func_801B6258() & BYTE_MASK) && !(Game_LeaderSwitchRequest() & BYTE_MASK) &&
+        !(Game_MenuRequestField() & BYTE_MASK) && !(Game_RequestPersonalAction() & BYTE_MASK) && !(Game_CameraLookRequest() & BYTE_MASK) && !(Game_SceneCameraRequest() & BYTE_MASK)) {
+        tmp9 = SELF(Actor);
+        tmp4 = tmp9->unk_0A;
+        if (tmp4 != 0) {
+            tmp9->unk_0A = (tmp4 - 1);
+            return;
+        }
+        if (!(Game_GetInput() & BYTE_MASK)) {
+            Actor_RequestRoute(SELF(Actor)->direction);
+            g_Game.current->u.field.counter.unsigned_value = 3U;
+            g_Game.current->u.field.mode.value             = 0;
+            Actor_ClearVelocity();
+            SELF(Actor)->option_flags = 0;
+            SELF(Actor)->timer        = 0U;
+            SELF(Actor)->param.unk_0B = 0;
+            g_AreaCameraSpeed         = 0;
+            g_AreaCameraHeightDelta   = 0;
+            SELF(Actor)->header.step  = 0;
+            return;
+        }
+        tmp0 = func_801B0E44() & BYTE_MASK;
+        if (tmp0 == 3) {
+            goto case_3;
+        }
+        if (tmp0 < 4) {
+            if (tmp0 == 1) {
+                goto case_1;
+            }
+            if (tmp0 >= 2) {
+                goto case_2;
+            }
+            if (tmp0 == 0) {
+                goto case_0;
+            }
+            return;
+        }
+        if (tmp0 == 5) {
+            goto case_5;
+        }
+        if (tmp0 < 5) {
+            return;
+        }
+        if (tmp0 == 6) {
+            goto case_6;
+        }
+        if (tmp0 == GAME_NONE) {
+            goto case_255;
+        }
+        return;
+        {
+        case_0:
+            if ((Area_GetActorFacingStepX() << 0x18) != 0) {
+                g_Game.current->u.field.mode.value = 0;
+                Actor_RequestRoute(SELF(Actor)->direction);
+                goto block_35;
+            }
+            SELF(Actor)->param.unk_0B = 0;
+            func_801B0C88();
+            Area_RunWalk();
+            func_801C4C48();
+            SELF(Actor)->param.unk_0B = 0;
+            if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
+                if (g_Game.walk_flags & (AREA_WALK_TRANSITION | 0x2000)) {
+                    tmp5         = SELF(Actor);
+                    tmp1         = tmp5->timer;
+                    tmp2         = tmp5->pos.x.fixed + (tmp5->vel.x * tmp1);
+                    tmp10        = tmp5->pos.y.fixed + (tmp5->vel.y * tmp1);
+                    tmp5->unk_06 = (tmp5->unk_06 - 1);
+                    if ((SELF(Actor)->unk_06 == 0) || (Area_CellGetCode((tmp2 >> 0x10), (tmp10 >> 0x10)) & BYTE_MASK)) {
+                        g_EncounterSteps = 0;
+                        g_AreaWalkFlags &= ~(AREA_WALK_TRANSITION | 0x2000);
+                        Area_EncounterRollThreshold(0U);
+                    }
+                } else if (Area_EncounterCanStart() & BYTE_MASK) {
+                    func_801B6418();
+                    g_GameEntryPosX     = TO_COORD(25);
+                    g_GameEntryPosY     = TO_COORD(25);
+                    g_GameEntryFacing   = 4;
+                    SELF(Actor)->unk_06 = 4U;
+                    g_Game.walk_flags |= AREA_WALK_TRANSITION;
+                }
+            }
+            Actor_RequestRoute((SELF(Actor)->direction + 8) & BYTE_MASK);
+            tmp6        = SELF(Actor);
+            tmp6->timer = (tmp6->timer - 1);
+            Actor_MovementUpdate();
+            g_Game.current->u.field.mode.value = 1;
+            SELF(Actor)->header.step           = 2;
+            return;
+        case_1:
+            if (Game_RequestRockKick(g_Game.current->u.field.counter.unsigned_value) & BYTE_MASK) {
+                return;
+            }
+            g_Game.current->u.field.mode.value             = 0;
+            g_Game.current->u.field.counter.unsigned_value = 3U;
+            SELF(Actor)->timer                             = 0U;
+            Actor_RequestRoute(SELF(Actor)->direction);
+            g_Game.current->u.field.mode.value = 0;
+        block_35:
+            SELF(Actor)->header.step = 1;
+            Game_RequestGarrPush();
+            return;
+        case_2:
+            g_Game.current->u.field.counter.unsigned_value = 3U;
+            Script_Request(SELF(Actor)->direction);
+            SELF(Actor)->header.mode = 2;
+            SELF(Actor)->header.step = PARTY_MOVE_STEP_LADDER_TRANSIT;
+            tmp7                     = SELF(Actor);
+            tmp2                     = tmp7->direction;
+            if ((tmp2 == FACING_UP) || (tmp2 == FACING_LEFT)) {
+                tmp7->unk_03 = PARTY_LADDER_TRANSIT_UP;
+            } else {
+                tmp7->unk_03 = PARTY_LADDER_TRANSIT_DOWN;
+            }
+            g_Game.current->u.field.mode.value                = 3;
+            g_Game.current->status.field.flags.unsigned_value = (g_Game.current->status.field.flags.unsigned_value | 0x2);
+            g_AreaWalkFlags |= 0x80;
+            return;
+        case_3:
+            val0                                           = 2;
+            g_Game.current->u.field.counter.unsigned_value = 2U;
+            Script_Request(SELF(Actor)->direction);
+            SELF(Actor)->header.mode                          = 2;
+            SELF(Actor)->header.step                          = PARTY_MOVE_STEP_WALK_TRANSIT;
+            g_Game.current->u.field.mode.value                = 2;
+            g_Game.current->status.field.flags.unsigned_value = (g_Game.current->status.field.flags.unsigned_value | 0x2);
+            g_Game.walk_flags |= 0x100;
+            return;
+        case_5:
+            val0                                           = 3;
+            g_Game.current->u.field.counter.unsigned_value = 3U;
+            Script_Request(SELF(Actor)->direction);
+            g_Game.current->u.field.mode.value = 4;
+            SELF(Actor)->header.mode           = 2;
+            SELF(Actor)->header.step           = PARTY_MOVE_STEP_JUMP;
+            return;
+        case_6:
+            val0                                           = 3;
+            g_Game.current->u.field.counter.unsigned_value = 3U;
+            Script_Request(SELF(Actor)->direction);
+            g_Game.current->u.field.mode.value = 3;
+            SELF(Actor)->header.mode           = FIELD_TASK_MODE_CLIMB;
+            tmp8                               = SELF(Actor);
+            tmp3                               = tmp8->direction;
+            if ((tmp3 == FACING_UP) || (tmp3 == FACING_LEFT)) {
+                tmp8->header.step = 0;
+                return;
+            }
+            tmp8->header.step = 1;
+            return;
+        case_255:
+            g_Game.current->u.field.mode.value             = 0;
+            g_Game.current->u.field.counter.unsigned_value = 3U;
+            SELF(Actor)->timer                             = 0U;
+            SELF(Actor)->param.unk_0B                      = 0;
+            Actor_RequestRoute(SELF(Actor)->direction);
+            g_Game.current->u.field.mode.value = 0;
+            return;
+        }
+    }
+}
+
+MATCH void func_801B0C88(void) {
+    s32 index;
+    s32 total;
+    u8  sel;
+    s32 flag;
+    /* FAKE: unused frame, 8 bytes. */
+    FAKE_STACK_PADS(u8, 8);
+
+    total = Party_CountOrder(PARTY_ORDER_FIELD);
+    index = 0;
+    if ((total & BYTE_MASK) > 0) {
+        do {
+            sel = g_CharSlot[g_PartyFieldOrder[index]];
+            if (g_Characters[sel].status & STATUS_POISONED) {
+                goto store3;
+            }
+            index++;
+        } while (index < (total & BYTE_MASK));
+    }
+    if (!(g_Game.flags & 0x200)) {
+        flag = g_AutoRun;
+        if (g_Game.input & g_InputMasks[FIELD_INPUT_RUN]) {
+            if ((flag ^ 0x1) == 0) {
+                goto store3;
+            }
+        } else {
+            if (flag == 0) {
+                goto store3;
+            }
+        }
+    check_button:
+        if (!(g_Game.walk_flags & 0x20)) {
+            g_Game.current->u.field.counter.value = 4;
+            return;
+        }
+    store3:
+        g_Game.current->u.field.counter.value = 3;
+    }
+}
+
+MATCH void func_801B0DA0(void) {
+    Actor* work;
+    u8     count;
+
+    g_Game.current->u.field.mode.unsigned_value = 1;
+    work                                        = SELF(Actor);
+    count                                       = work->timer;
+    if (count == 0) {
+        func_801B146C();
+    } else {
+        work->timer = count - 1;
+        Actor_MovementUpdate();
+    }
+}

@@ -1,0 +1,173 @@
+/* The actor turn step and the area scripts that follow it. */
+#include "engine/game/00/game_00.h"
+
+MATCH s32 Actor_GetTurnStep(s32 target_facing) {
+    s32 field;
+    s32 value;
+
+    field = SELF(Actor)->direction;
+    target_facing &= BYTE_MASK;
+    value = field & BYTE_MASK;
+    if ((u32)field < target_facing) {
+        field += 8;
+        value = field & BYTE_MASK;
+    }
+    if ((value >= target_facing + 1) && (target_facing + 4 >= value)) {
+        return -1;
+    }
+    return 1;
+}
+
+MATCH void func_801B2D54(void) {
+    if (Script_AnimStepOnce() & BYTE_MASK) {
+        g_Game.current->u.field.mode.value = 0;
+    }
+}
+
+MATCH void func_801B2D90(void) {
+    Callback handler = D_801CD120[SELF(Actor)->header.step];
+
+    handler();
+    Script_AnimStepLoop();
+}
+
+MATCH void func_801B2DDC(void) {
+    Actor  rec;
+    Actor* state;
+    Actor* work;
+    void*  sel;
+    void*  base;
+    u32*   list;
+    u32    entry;
+    s16    value;
+    u8     type;
+    u16    result;
+
+    sel = func_801B5C54();
+    if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
+        Actor_RequestRoute(SELF(Actor)->direction);
+    } else {
+        work = SELF(Actor);
+        Script_Request(((work->direction >> 1) + 0x10));
+    }
+    value = FIELD(s16, sel, 0x4u);
+    if (((value & 0x8000) != 0) && ((type = FIELD(u8, sel, 0x6u)) != GAME_NONE)) {
+        switch (type) {
+            case 0:
+                UI_MessageRequest(value & 0xFFF);
+                break;
+            case 1:
+                UI_MessageStartArea(value & 0xFFF);
+                break;
+            case 2:
+                rec.callback_index = GAME_NONE;
+                base               = g_AreaLoads[LOHU(g_GameAreaId)];
+                list               = FIELD(u32*, base, 0x4u);
+                entry              = list[FIELD(u16, sel, 0x4u) & 0xFFF];
+                g_CurrentActor     = &rec;
+                Area_RunSetupRecords((u8*)entry);
+                result = rec.unk_7C;
+                if (result != 0xFFFF) {
+                    UI_MessageStartArea(result & 0xFFF);
+                }
+                g_Game.current->u.field.type  = g_CurrentActor->callback_index;
+                state                         = SELF(Actor);
+                g_Game.current->u.field.value = FIELD(u16, sel, 0x4u);
+                state->header.step++;
+        }
+        SELF(Actor)->header.step++;
+    } else {
+        UI_MessageRequest(MSG_SYSTEM_000);
+    }
+    g_GameStateIndex = GAME_REQUEST_MESSAGE;
+    SELF(Actor)->header.step++;
+}
+
+/* Active selector record func_801B5C54 returns; the item key at 0x4 is read as a halfword so its high byte arrives in one load. */
+typedef struct GameSelection {
+    u8 pad_00[4];
+    u8 index; /* bit index into the D_80145004 marks */
+    u8 id;
+    u8 category; /* ITEM_CATEGORY_* of the selected record */
+} GameSelection;
+
+MATCH void func_801B2FC8(void) {
+    GameSelection* sel;
+    u8*            marks;
+    u8*            item;
+    s32            marked;
+    s32            resource;
+    s32            i;
+
+    if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+        sel      = func_801B5C54();
+        marks    = (u8*)&D_80145004;
+        marked   = SYS_TestFlag(marks, sel->index);
+        resource = 1;
+        if (marked == 0) {
+            if (sel->category == GAME_NONE) {
+                D_80145034 += 1;
+                if (sel->index != GAME_NONE) {
+                    SYS_SetFlag(marks, sel->index);
+                }
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+                Game_RewardZenny((FIELD(u16, sel, 0x4u) >> 8) * 0x28);
+                goto state;
+            }
+            item = Item_GetRecord(sel->category, FIELD(u16, sel, 0x4u) >> 8);
+            for (i = 0; i < 12; i++) {
+                g_TextVariables[0][i] = item[i];
+            }
+            D_801490E4[0] = 0;
+            if (Item_Add(sel->category, FIELD(u16, sel, 0x4u) >> 8, 1, 0) & BYTE_MASK) {
+                if (sel->index != GAME_NONE) {
+                    SYS_SetFlag(D_80145004, sel->index);
+                    D_80145034 += 1;
+                }
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+                resource = 2;
+            } else {
+                resource = 3;
+            }
+        }
+        UI_MessageRequest(resource);
+    state:
+        g_GameStateIndex         = GAME_REQUEST_MESSAGE;
+        SELF(Actor)->header.step = 2;
+    }
+}
+
+MATCH void func_801B315C(void) {
+    if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+        if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
+            Actor_RequestRoute(SELF(Actor)->direction);
+        } else {
+            Script_Request(SELF(Actor)->direction);
+        }
+        SELF(Actor)->header.mode = 1;
+        ACTOR_CLEAR_STEP();
+    }
+}
+
+typedef struct {
+    u8  pad_00[0x7A];
+    u8  type;
+    u8  pad_7B;
+    u16 value;
+    u8  pad_7E[0x18]; /* 0x7E-0x95 (frame-size evidence) */
+} ScenarioRecord;
+
+MATCH void func_801B31F0(void) {
+    ScenarioRecord record;
+    u8             type;
+
+    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+        type         = g_Game.current->u.field.type;
+        record.type  = type;
+        record.value = g_Game.current->u.field.value;
+        if (type != GAME_NONE) {
+            Game_ScenarioDispatchRecord(&record);
+        }
+        SELF(Actor)->header.step = 2;
+    }
+}

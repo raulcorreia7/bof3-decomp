@@ -1,0 +1,98 @@
+/* The area action runner: steps, rolls, finds, reactions and waits. */
+#include "engine/game/00/game_00.h"
+
+/* func_801AD0EC */
+MATCH void AreaAction_FindSmall(void) {
+    s32 ui_mode;
+
+    ui_mode = GAME_REQUEST_MESSAGE;
+    if (!ACTOR_IN_USE(g_SpawnedActors[SELF(Actor)->param.actor_slot])) {
+        TEXT_Format(&g_TextVariables[0], D_80195F0C, 2);
+        UI_MessageRequest(MSG_SYSTEM_FOUND_ZENNY);
+        g_SysThreads[0].tail.game_entry.request = ui_mode;
+        SELF(Actor)->unk_04                     = 4;
+    }
+}
+
+/* func_801AD184 */
+MATCH void AreaAction_FindLarge(void) {
+    if (!ACTOR_IN_USE(g_SpawnedActors[SELF(Actor)->param.actor_slot])) {
+        TEXT_Format(&g_TextVariables[0], D_80195F0C, 5);
+        UI_MessageRequest(MSG_SYSTEM_FOUND_ZENNY);
+        g_SysThreads[0].tail.game_entry.request = GAME_REQUEST_MESSAGE;
+        SELF(Actor)->unk_04                     = 4;
+    }
+}
+
+/* func_801AD218 */
+MATCH void AreaAction_End(void) {
+    Actor*          work;
+    volatile Actor* area;
+
+    work = SELF(Actor);
+    if (ACTOR_IN_USE(g_SpawnedActors[work->param.actor_slot])) {
+        return;
+    }
+    if ((work->option_flags & ACTOR_OPT_ROUTE_LOCKED) == 0) {
+        Script_DispatchSelector(work->direction);
+    }
+    area = GAME_WORK_AREA_PTR;
+    area->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
+    g_GameFlags &= ~GAME_FLAG_SCRIPT_ACTIVE;
+    area         = SELF(Actor);
+    area->unk_04 = 0;
+}
+
+/* func_801AD2CC */
+MATCH void AreaAction_WaitMessage(void) {
+    Actor* work;
+
+    if (g_SysThreads[0].tail.game_entry.request != GAME_REQUEST_MESSAGE) {
+        work = SELF(Actor);
+        if (!(work->option_flags & ACTOR_OPT_ROUTE_LOCKED)) {
+            Script_DispatchSelector(work->direction);
+        }
+        g_CurrentActor->interaction_flags = (g_CurrentActor->interaction_flags & ~ACTOR_INTERACTION_PENDING);
+        g_GameFlags &= ~GAME_FLAG_SCRIPT_ACTIVE;
+        SELF(Actor)->unk_04 = 0;
+    }
+}
+
+/* func_801AD35C */
+MATCH void AreaAction_RunReact(void) {
+    Actor*   work        = SELF(Actor);
+    Callback handlers[2] = {AreaAction_React, AreaAction_End};
+
+    handlers[work->unk_04]();
+}
+
+/* func_801AD3B4 */
+MATCH void AreaAction_React(void) {
+    u32 choice;
+
+    choice = RANDOM_MASK(0xF);
+    if ((SELF(Actor)->option_flags & ACTOR_OPT_ROUTE_LOCKED) == 0) {
+        Script_DispatchSelector(((g_Game.members[0].facing ^ 0x4) & 0x7));
+    }
+    Actor_SpawnSceneActor(choice >= 7 ? 2 : 3);
+    g_GameFlags |= GAME_FLAG_SCRIPT_ACTIVE;
+    SELF(Actor)->unk_04 = 1;
+}
+
+/* func_801AD44C */
+MATCH void AreaAction_None(void) {
+    Actor* work;
+
+    work = (Actor*)GAME_WORK_AREA_PTR;
+    work->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
+}
+
+/* func_801AD46C */
+MATCH void AreaAction_RunAltSteps(void) {
+    Actor*        work;
+    StepRoutines5 table;
+
+    work  = SELF(Actor);
+    table = g_AreaActionAltStepRoutines;
+    table.steps[work->unk_04]();
+}
