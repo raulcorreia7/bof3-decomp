@@ -7,3 +7,4 @@ Area_ChoiceSetGateFlag10 = { addr = 0x801F2D7C, type = "func", source = "same wi
 Area_ChoiceSetGateFlag9 = { addr = 0x801F2DD0, type = "func", source = "same with flag 9" }
 UI_MessageClearRequest = { addr = 0x801F3034, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 0 and g_SceneEventSelection to AREA_RESET_SELECTION." }
 UI_MessageClear = { addr = 0x801F3074, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 5 and g_SceneEventSelection to 0xFF." }
+Area_DrawMarkedCellQuads = { addr = 0x801F37D4, type = "func", source = "Draws a flat quad, grey pulsing with the frame, at each 4x4 cell with code 0x50 and a cell id." }

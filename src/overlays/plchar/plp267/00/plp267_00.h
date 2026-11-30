@@ -16,7 +16,7 @@
 #define PLCHAR_STEP_TABLE_COUNT      30
 
 /* The field work row this overlay moves, at scratchpad 0x1F800044. */
-extern Callback D_801D0988[];
+extern Callback g_PlCharGarrRouteModeHandlers[];
 
 extern s32  func_801CF99C(void);
 /* func_801CFB40 */

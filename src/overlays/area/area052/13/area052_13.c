@@ -150,7 +150,8 @@ MATCH static s32 Area_UpdateEffectRows(void) {
 }
 
 /* Saves the cell codes of the two-by-two block under the actor in its two words, a byte per cell, and blocks the four cells. */
-MATCH static void func_801F3280(void) {
+/* func_801F3280 */
+MATCH static void Area_BlockCellsUnderActor(void) {
     s32 column;
     s32 row;
     s32 cell;

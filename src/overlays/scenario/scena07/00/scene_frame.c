@@ -8,7 +8,7 @@ static u8            Scene_SparksRun(void);
 static void          Scene_EffectRowsClear(void);
 static u8*           Scene_EffectRowFindFree(void);
 static u8            Scene_EffectRowsRun(void);
-static void          func_801F97E0(Scena07Burst* burst);
+static void          Scene_DrawBurstColumn(Scena07Burst* burst);
 static void          func_801F90F4(Scena07BurstBuffer* buffer);
 static void          Scene_SparkStart(FallingSpark* spark);
 static void          func_801FA38C(void);
@@ -229,7 +229,7 @@ MATCH static void func_801F76D0(void) {
     if ((SELF(Actor)->vel.x & 0xF) == 0) {
         SELF(Actor)->timer++;
     }
-    func_801F97E0(D_801FDFBC);
+    Scene_DrawBurstColumn(D_801FDFBC);
     if (--SELF(Actor)->vel.x == 0) {
         SELF(Actor)->vel.x = 0x10;
         SELF(Actor)->header.step++;
@@ -238,7 +238,7 @@ MATCH static void func_801F76D0(void) {
 
 MATCH static void func_801F77AC(void) {
     D_801FDFBC->unk_10 += 4;
-    func_801F97E0(D_801FDFBC);
+    Scene_DrawBurstColumn(D_801FDFBC);
     if (--SELF(Actor)->vel.x == 0) {
         SELF(Actor)->header.step += 1;
     }
@@ -246,7 +246,7 @@ MATCH static void func_801F77AC(void) {
 
 MATCH static void func_801F7810(void) {
     D_801FDFBC->pos.vz += 0x1000000;
-    func_801F97E0(D_801FDFBC);
+    Scene_DrawBurstColumn(D_801FDFBC);
     if (D_801FDFBC->pos.vz > 0xFFFFFFF) {
         func_80196070();
     }
@@ -298,7 +298,7 @@ MATCH static void func_801F7A30(void) {
 MATCH static void func_801F7AB0(void) {
     FallingSpark* spark;
 
-    func_801F9330(D_801FDFC0);
+    Scene_DrawBurstRings(D_801FDFC0);
     if (SELF(Actor)->vel.x >= 9) {
         spark = Scene_SparkFindFree();
         if (((SELF(Actor)->vel.x & 3) == 0) && (spark != NULL)) {
@@ -623,7 +623,8 @@ MATCH static void func_801F90F4(Scena07BurstBuffer* buffer) {
 }
 
 /* Shifts the burst rings back one row, relights and reprojects the front ring, and draws the rings as a mesh that fades by row. */
-MATCH void func_801F9330(Scena07BurstBuffer* buffer) {
+/* func_801F9330 */
+MATCH void Scene_DrawBurstRings(Scena07BurstBuffer* buffer) {
     s32      dir[3];
     s32      pos[3];
     MATRIX   camera;
@@ -691,7 +692,8 @@ MATCH void func_801F9330(Scena07BurstBuffer* buffer) {
 }
 
 /* Draws the burst: 32 semi-transparent Gouraud quads between a ring of radius 32 at its position and the ring 0x700 units higher, shaded by its size. */
-MATCH static void func_801F97E0(Scena07Burst* burst) {
+/* func_801F97E0 */
+MATCH static void Scene_DrawBurstColumn(Scena07Burst* burst) {
     DVECTOR  low;
     DVECTOR  high;
     VECTOR   point;
@@ -776,7 +778,8 @@ MATCH static s32 func_801F9A80(SceneEffectRow* effect) {
 }
 
 /* Draw a ring of 16 translucent triangles around the effect, on the ground below it. */
-MATCH static void func_801F9BDC(SceneEffectRow* effect) {
+/* func_801F9BDC */
+MATCH static void Scene_DrawGroundRing(SceneEffectRow* effect) {
     DVECTOR  center;
     DVECTOR  edge;
     s32      pos[3];
@@ -887,7 +890,7 @@ MATCH static u8 Scene_EffectRowsRun(void) {
     for (i = 0; i < 64; effect++, i++) {
         if (effect->active != 0) {
             if (func_801F9A80(effect) & BYTE_MASK) {
-                func_801F9BDC(effect);
+                Scene_DrawGroundRing(effect);
             }
             effect->unk_14 += 0x2000;
             effect->unk_18 += 0x100000;

@@ -41,7 +41,7 @@ MATCH static void Area_StartEntryCell(void) {
         }
     }
 
-    func_801F3070(1);
+    Area_DrawEntryCellQuads(1);
 }
 
 MATCH void func_801F2E1C(void) {
@@ -54,7 +54,7 @@ MATCH void func_801F2E1C(void) {
             SELF(Actor)->header.step++;
         }
     }
-    func_801F3070(1);
+    Area_DrawEntryCellQuads(1);
 }
 
 /* Draft matches; shared slide body needs typed origin and update. */
@@ -66,7 +66,7 @@ MATCH static void func_801F2F00(void) {
     if ((s16)screen_y >= 0xC0) {
         SELF(Actor)->header.step += 1;
     }
-    func_801F3070(0);
+    Area_DrawEntryCellQuads(0);
 }
 
 MATCH static void func_801F2F5C(void) {
@@ -97,11 +97,12 @@ MATCH static void func_801F3000(void) {
         }
         SELF(Actor)->header.step = 1;
     }
-    func_801F3070(0);
+    Area_DrawEntryCellQuads(0);
 }
 
 /* Draws the entry cell's two quads along the floor. */
-MATCH void func_801F3070(s32 sample_ground) {
+/* func_801F3070 */
+MATCH void Area_DrawEntryCellQuads(s32 sample_ground) {
     POLY_FT4* prim;
     long      depth;
     long      flag;

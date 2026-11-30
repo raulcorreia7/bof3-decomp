@@ -130,11 +130,12 @@ extern s32                 D_800E81D8;
 extern s32                 D_800E81DC;
 extern s32                 D_800E81E0;
 extern Scena07BurstBuffer* D_801FDFC0;
-void                       func_801F9330(Scena07BurstBuffer* buffer);
+/* func_801F9330 */
+void                       Scene_DrawBurstRings(Scena07BurstBuffer* buffer);
 
 /* The burst rotation step func_801F7960 and func_801F7C9C share. Every change must keep both members matching. */
 static inline void Scene_TurnBurst(s32 step) {
-    func_801F9330(D_801FDFC0);
+    Scene_DrawBurstRings(D_801FDFC0);
     if (SELF(Actor)->vel.x >= 9) {
         D_801FDFC0->angle += step;
     }

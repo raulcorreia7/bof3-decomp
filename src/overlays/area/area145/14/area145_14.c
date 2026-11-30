@@ -449,7 +449,8 @@ MATCH static u8 Area_TestCellFacing(u8 x, u8 y) {
 
 /* Runs the area 145 opening scene: the two actor spawns, the scroll route and the window that
  * closes it. */
-MATCH void func_801F45EC(void) {
+/* func_801F45EC */
+MATCH void Area_RunOpeningScene(void) {
     u8 slot;
     u8 result;
 
