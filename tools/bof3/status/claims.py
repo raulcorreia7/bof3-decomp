@@ -156,8 +156,9 @@ def function_addresses(text: str, names: Mapping[str, int] = NO_NAMES) -> set[in
     return found
 
 
-MARKED_NAME_RE = re.compile(
-    r"^[ \t]*(?:MATCH|NON_MATCHING)\b[^(]*?\b([A-Za-z_]\w*)\s*\(", re.MULTILINE
+#: A function definition under a status marker: group 1 the marker, group 2 its name.
+MARKED_DEF_RE = re.compile(
+    r"^(MATCH|NON_MATCHING)\b[^;{}()]*?\b([A-Za-z_]\w*)\s*\(", re.MULTILINE
 )
 ASM_DEFINITION_RE = re.compile(
     r"^[ \t]*(?:#\s*else[ \t]*)?(?:MATCH[ \t]+)?INCLUDE_ASM\s*\(\s*"
@@ -174,5 +175,14 @@ def unit_definitions(path: Path) -> set[str]:
     }
 
 
+def marked_names(text: str, *markers: str) -> list[str]:
+    """Names of the functions defined under `markers` (default: both), in source order."""
+    return [
+        m[2]
+        for m in MARKED_DEF_RE.finditer(text)
+        if m[1] in (markers or (MATCH, NON_MATCHING))
+    ]
+
+
 def c_definitions(path: Path) -> set[str]:
-    return {match.group(1) for match in MARKED_NAME_RE.finditer(source_text(path))}
+    return set(marked_names(source_text(path)))

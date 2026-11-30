@@ -1,10 +1,18 @@
 #!/usr/bin/env python3
-"""Fail when a tracked source under src/ is not a row of its image's Splat layout.
+"""Fail on the source-tree rules `check-tree` runs after its diff rules.
 
-The layout rows are the build graph: a source no row names is never compiled. A row's source may
-include function sources (a translation unit); those count as named. When it holds a
-function the image also defines, the build links the copy in the image's unit, and the progress
-report asks for an object that was never made.
+A tracked source under src/ must be a row of its image's Splat layout: the rows are the build graph,
+so a source no row names is never compiled. A row's source may include function sources (a
+translation unit); those count as named. When it holds a function the image also defines, the
+build links the copy in the image's unit, and the progress report asks for an object that was never
+made.
+
+A struct or union member in include/ or src/ must not have an enum type: the retail compiler gives
+an enum the width of an int, so an enum member moves the layout. A member keeps a fixed-width
+integer, and an anonymous enum names its values.
+
+A prototype must be the signature of the function it declares, or carry a `sig-kept: <reason>`
+comment above it.
 """
 
 from __future__ import annotations
@@ -17,6 +25,7 @@ from pathlib import Path
 from bof3.adapters.git import ls_files
 from bof3.core.io import repo_layout
 from bof3.resolve.layout import read_splat, source_stem
+from bof3.source import ctext, decls
 
 
 def layout_names(document: dict) -> set[str]:
@@ -123,21 +132,83 @@ def tracked_sources() -> list[str]:
     return [name for name in ls_files("src") if name.endswith(".c")]
 
 
+COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
+ENUM_DEF = re.compile(
+    r"typedef\s+enum\s*(?:\w+\s*)?\{[^{}]*\}\s*(\w+)\s*;|\benum\s+(\w+)\s*\{"
+)
+AGGREGATE = re.compile(r"\b(?:struct|union)\s*\w*\s*\{")
+
+
+def strip(text):
+    return COMMENT.sub(lambda m: re.sub(r"[^\n]", " ", m.group()), text)
+
+
+def bodies(text):
+    """Yield (offset, body) of every struct or union body, nested ones included in their parent."""
+    for m in AGGREGATE.finditer(text):
+        depth, i = 1, m.end()
+        while i < len(text) and depth:
+            depth += {"{": 1, "}": -1}.get(text[i], 0)
+            i += 1
+        yield m.end(), text[m.end() : i - 1]
+
+
+def find_members(files):
+    """Return (file, line) for each struct or union member with an enum type; files maps path to text."""
+    files = {f: strip(t) for f, t in files.items()}
+    names = {
+        m.group(1) or m.group(2) for t in files.values() for m in ENUM_DEF.finditer(t)
+    }
+    alternatives = "|".join(sorted(names)) or "(?!)"
+    typed = re.compile(
+        r"^\s*(?:const\s+|volatile\s+)*(?:enum\s+\w+|("
+        + alternatives
+        + r"))\s*\**\s*\w+\s*(?:\[[^\]]*\])?\s*(?::\s*\d+\s*)?;",
+        re.M,
+    )
+    found = set()
+    for f, text in files.items():
+        for start, body in bodies(text):
+            for m in typed.finditer(body):
+                skipped = len(m.group()) - len(m.group().lstrip())
+                found.add((f, text.count("\n", 0, start + m.start() + skipped) + 1))
+    return sorted(found)
+
+
+def signature_problems(texts: dict[str, str]) -> list[str]:
+    """Return one line per prototype that is not the signature of the function it declares."""
+    rows = decls.signature_rows(decls.Tree(texts))
+    lines = [f"{r.file}:{r.line}: {r.name}: {r.detail}" for r in rows]
+    if rows:
+        lines.append(
+            "make the prototype the owner's, write `T name();` with the owner's return type, or add"
+            " a `sig-kept: <reason>` comment above it"
+        )
+    return lines
+
+
 def main() -> int:
     if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
         print(__doc__.strip())
         return 0
     root = repo_layout().root
-    bad = orphans(tracked_sources(), images(root))
-    for source, where in bad:
-        print(f"{source}: no row of {where} compiles it")
-    if bad:
-        print(
-            "check-sources: name the source in its image's layout, or delete it",
-            file=sys.stderr,
-        )
-        return 1
-    return 0
+    texts = {name: ctext.read(root, name) for name in ctext.tracked_c(root)}
+    lines = [
+        f"{source}: no row of {where} compiles it"
+        for source, where in orphans(tracked_sources(), images(root))
+    ]
+    if lines:
+        lines.append("name the source in its image's layout, or delete it")
+    members = find_members(
+        {f: t for f, t in texts.items() if not f.startswith("include/psyq/")}
+    )
+    lines += [f"{f}:{line}: struct member has an enum type" for f, line in members]
+    if members:
+        lines.append("use a fixed-width integer and an anonymous enum for the values")
+    lines += signature_problems(texts)
+    for line in lines:
+        print(line, file=sys.stderr)
+    return 1 if lines else 0
 
 
 if __name__ == "__main__":

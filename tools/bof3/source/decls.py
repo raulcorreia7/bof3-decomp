@@ -19,9 +19,12 @@ _MARKERS = re.compile(
     r"\b(static|extern|inline|INLINE|STATIC|MATCH|NON_MATCHING|HAND_ASM|FAKE_MATCH|MATCH_FAKE)\b"
 )
 _HEAD = re.compile(
-    r"(?:^|(?<=[;}]))\s*((?:[\w\s\*]+?)[\s\*])(\w+)\s*"
+    r"\s*((?:[\w\s\*]+?)[\s\*])(\w+)\s*"
     r"\(([^;{}()]*(?:\([^()]*\)[^;{}()]*)*)\)\s*([;{])"
 )
+_BOUNDARY = re.compile(r"[;}]")
+_BRACE = re.compile(r"[{}]")
+_NON_SPACE = re.compile(r"\S")
 _PLACEHOLDER = re.compile(r"^arg\d+$")
 _CALL_CAST = re.compile(
     r"\(\s*\(\s*([^()]*?)\(\s*\*\s*\)\s*\(([^()]*)\)\s*\)\s*(\w+)\s*\)"
@@ -101,22 +104,42 @@ def split_param(param: str) -> tuple[str, str]:
     return (normalize(match.group(1) + match.group(3)), match.group(2))
 
 
+def _heads(top: str) -> list[re.Match[str]]:
+    """Return the declaration heads of ``top``, each tried after a ``;`` or ``}``.
+
+    The head pattern backtracks over the whitespace before it; two characters of it decide a match,
+    so a longer run (an emptied body) is skipped, not retried.
+    """
+    found, end = [], 0
+    for start in [0, *(m.end() for m in _BOUNDARY.finditer(top))]:
+        if start < end:
+            continue
+        text = _NON_SPACE.search(top, start)
+        if text is None:
+            break
+        m = _HEAD.match(top, max(start, text.start() - 2))
+        if m is not None:
+            found.append(m)
+            end = m.end()
+    return found
+
+
 def _top_level(text: str) -> tuple[str, list[tuple[int, int]]]:
     """Return ``text`` with every top-level body emptied (lines kept) and the body spans."""
     spans, depth, start = [], 0, 0
-    for i, ch in enumerate(text):
-        if ch == "{":
+    for m in _BRACE.finditer(text):
+        if m[0] == "{":
             if depth == 0:
-                start = i
+                start = m.start()
             depth += 1
-        elif ch == "}":
+        else:
             depth -= 1
             if depth == 0:
-                spans.append((start, i))
+                spans.append((start, m.start()))
     parts, pos = [], 0
     for a, b in spans:
         parts.append(text[pos : a + 1])
-        parts.append(re.sub(r"[^\n]", "", text[a + 1 : b]))
+        parts.append("\n" * text.count("\n", a + 1, b))
         pos = b
     parts.append(text[pos:])
     return "".join(parts), spans
@@ -158,7 +181,7 @@ class Tree:
         self.stripped[name] = text
         top, spans = _top_level(text)
         newlines = [m.start() for m in re.finditer("\n", text)]
-        for m in _HEAD.finditer(top):
+        for m in _heads(top):
             ret, fname, params, end = m.groups()
             ret = ret.strip()
             if fname in _KEYWORDS or "=" in ret or ret.split()[-1:] == ["return"]:

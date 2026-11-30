@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from bof3.adapters.git import ls_files
@@ -23,31 +24,15 @@ def read(root: Path, name: str) -> str:
     return (root / name).read_text(encoding="utf-8", errors="replace")
 
 
+_MASKED = re.compile(
+    r"/\*.*?(?:\*/|\Z)|//[^\n]*|\"(?:\\.|[^\"\\\n])*\"?|'(?:\\.|[^'\\\n])*'?", re.S
+)
+_NOT_NEWLINE = re.compile(r"[^\n]")
+
+
 def mask(text: str) -> str:
     """Blank comments, strings and character literals; newlines and length stay."""
-    out = list(text)
-    i, n = 0, len(text)
-    while i < n:
-        c = text[i]
-        if c == "/" and text[i + 1 : i + 2] == "*":
-            j = text.find("*/", i + 2)
-            j = n if j < 0 else j + 2
-        elif c == "/" and text[i + 1 : i + 2] == "/":
-            j = text.find("\n", i)
-            j = n if j < 0 else j
-        elif c in "\"'":
-            j = i + 1
-            while j < n and text[j] != c and text[j] != "\n":
-                j += 2 if text[j] == "\\" else 1
-            j += 1
-        else:
-            i += 1
-            continue
-        for k in range(i, min(j, n)):
-            if out[k] != "\n":
-                out[k] = " "
-        i = j
-    return "".join(out)
+    return _MASKED.sub(lambda m: _NOT_NEWLINE.sub(" ", m[0]), text)
 
 
 def split_args(params: str) -> list[str]:

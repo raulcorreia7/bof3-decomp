@@ -52,10 +52,10 @@ def ls_files(*paths: str, root: Path | None = None) -> list[str]:
     return [n for n in git("ls-files", "-z", "--", *paths, root=root).split("\0") if n]
 
 
-def tree_texts(rev: str, *paths: str, root: Path | None = None) -> dict[str, str]:
-    """Each C source and header under ``paths`` at ``rev``, read in one ``git cat-file`` pass."""
-    listed = git("ls-tree", "-r", "--name-only", rev, *paths, root=root).split()
-    names = [n for n in listed if n.endswith((".c", ".h"))]
+def cat_files(
+    rev: str, names: list[str], *, root: Path | None = None
+) -> dict[str, str]:
+    """Each file at ``rev``, read in one ``git cat-file`` pass; a missing file reads as ``""``."""
     blobs = subprocess.run(
         ["git", "cat-file", "--batch"],
         cwd=root, input="".join(f"{rev}:{n}\n" for n in names).encode(),
@@ -64,7 +64,17 @@ def tree_texts(rev: str, *paths: str, root: Path | None = None) -> dict[str, str
     files, pos = {}, 0
     for name in names:
         eol = blobs.index(b"\n", pos)
-        size = int(blobs[pos:eol].split()[-1])
+        head = blobs[pos:eol].split()
+        if head[-1] == b"missing":
+            files[name], pos = "", eol + 1
+            continue
+        size = int(head[-1])
         files[name] = blobs[eol + 1 : eol + 1 + size].decode(errors="ignore")
         pos = eol + 1 + size + 1
     return files
+
+
+def tree_texts(rev: str, *paths: str, root: Path | None = None) -> dict[str, str]:
+    """Each C source and header under ``paths`` at ``rev``."""
+    listed = git("ls-tree", "-r", "--name-only", rev, *paths, root=root).split()
+    return cat_files(rev, [n for n in listed if n.endswith((".c", ".h"))], root=root)
