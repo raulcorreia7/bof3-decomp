@@ -19,7 +19,5 @@ extern MagicModule  g_BMagicModule;
 #define BMAGIC_EFFECT_START_HANDLER Effect_MarkDamagedOnZeroTick
 #define BMAGIC_EFFECT_SLOT_STEP     BMagic_DispatchEffectMode
 void func_801EF2F0(void);
-/* func_801EF3EC */
-void BMagic_CharmMoteDraw(void);
 
 #endif

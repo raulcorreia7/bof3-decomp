@@ -1,5 +1,5 @@
 /* Every change must verify every member: func_801EF3B0 (magic137), func_801EF688 (magic067). */
-MATCH void Effect_SetFacingMatrix(void) {
+MATCH static void Effect_SetFacingMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;

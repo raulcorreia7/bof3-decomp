@@ -3,7 +3,7 @@
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-MATCH void func_801EEC78(void) {
+MATCH static void func_801EEC78(void) {
     u32 index;
 
     index                                            = Battle_AllocEffect(3, 1) & BYTE_MASK;
@@ -28,6 +28,8 @@ MATCH void func_801EEDE4(void) {
 }
 
 #include "shared/Effect_StartPlaying.h"
+
+static void func_801EF1FC(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2);
 
 MATCH void func_801EEE64(void) {
     BMagic_DispatchTaskPair(func_801EEEBC, func_801EEF84);
@@ -66,7 +68,7 @@ MATCH void func_801EEF84(void) {
     }
 }
 
-MATCH void func_801EF030(s32 x, s32 y, u16 radius, s32 phase) {
+MATCH static void func_801EF030(s32 x, s32 y, u16 radius, s32 phase) {
     SVECTOR  points[6];
     POLY_F3* prim;
     s32      angle;
@@ -91,7 +93,7 @@ MATCH void func_801EF030(s32 x, s32 y, u16 radius, s32 phase) {
 }
 
 /* Draws the magic002 effect's shaded sphere: rings of ten points from the south pole to the equator, each ring quad also drawn mirrored below the centre. */
-MATCH void func_801EF1FC(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2) {
+MATCH static void func_801EF1FC(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2) {
     POLY_G4* prim;
     s16      prev_x[12];
     s16      prev_z[12];

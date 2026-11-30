@@ -87,8 +87,6 @@ extern u16            D_80145A54[];
 extern BattleEffectTargetColumn D_801EC3A4[];
 extern MagicModule              g_BMagicModule;
 /* Defined later in this image; the result lands in the effect work +0x04. */
-/* func_801F0230 */
-u32                             BMagic_SkillStrikeFollowUp(void);
 
 /* Advance the effect animation, count the timer down and at zero play the given hit SE, mark the target damaged and step. */
 #define MAGIC008_COUNT_DOWN_MARK_DAMAGED(se_id)                \

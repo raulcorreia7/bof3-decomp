@@ -16,15 +16,11 @@ typedef enum BMagicSacrificeEffectMode {
 extern StepHandlers9 g_BMagicSacrificeCloneStepHandlers;
 /* D_801F0754 */
 extern Callback      g_BMagicSacrificeDomeStepHandlers[];
-/* func_801EF4C0 */
-void                 BMagic_SacrificeDrawDome(void);
 /* func_800AFB48 */
 u8                   Battle_CopyCellPalette(PartyMember* battler);
 
 /* D_801F0760 */
 extern Callback    g_BMagicSacrificeShadowStepHandlers[];
 extern MagicModule g_BMagicModule;
-/* func_801EFC74 */
-void               BMagic_SacrificeDrawShadow(void);
 
 #endif

@@ -4,9 +4,11 @@
 
 #include "overlays/bmagic/shared/func_801EEC14.h"
 
+static s32 func_801F0ADC(s32 x, s32 y);
+
 /* The effect's start: the caster's facing picks the target cell. */
 /* func_801EEC80 */
-MATCH void BMagic_QuakeStart(void) {
+MATCH static void BMagic_QuakeStart(void) {
     ScenePart* part;
     ScenePart* end;
     u16*       run;
@@ -107,7 +109,7 @@ MATCH void BMagic_QuakeStart(void) {
 
 /* Counts this effect's steps; at the tick limit it re-arms the counter. */
 /* func_801EF218 */
-MATCH void BMagic_QuakeRumble(void) {
+MATCH static void BMagic_QuakeRumble(void) {
     PartyMember* work;
     u8           tick;
 
@@ -124,7 +126,7 @@ MATCH void BMagic_QuakeRumble(void) {
 
 /* Rolls a sine wave over the ground. */
 /* func_801EF2B8 */
-MATCH void BMagic_QuakeHeave(void) {
+MATCH static void BMagic_QuakeHeave(void) {
     s32 i;
     s32 j;
     s32 rise;
@@ -210,7 +212,7 @@ MATCH void BMagic_QuakeHeave(void) {
 
 /* The effect's end: the cells around the target get back the commands the start replaced with 0x28..0x2B. */
 /* func_801EFD7C */
-MATCH void BMagic_QuakeEnd(void) {
+MATCH static void BMagic_QuakeEnd(void) {
     ScenePart* part;
     ScenePart* end;
     u16*       run;
@@ -253,7 +255,7 @@ MATCH void BMagic_QuakeEnd(void) {
 }
 
 /* Draws the textured quads of the five-record parts at parts like the resident Area_DrawPartQuads. */
-MATCH void func_801EFEFC(ScenePart* parts, s32 shift_x, s32 shift_y) {
+MATCH static void func_801EFEFC(ScenePart* parts, s32 shift_x, s32 shift_y) {
     SVECTOR    verts[4];
     ScenePart* p;
     POLY_FT4*  prim;
@@ -308,7 +310,7 @@ MATCH void func_801EFEFC(ScenePart* parts, s32 shift_x, s32 shift_y) {
 
 /* Draws one Gouraud-shaded quadrangle per eight-word part in the list at parts. */
 /* func_801F016C */
-MATCH void Effect_DrawShadedQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
+MATCH static void Effect_DrawShadedQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
     SVECTOR    verts[4];
     long       flag;
     long       p;
@@ -357,7 +359,7 @@ MATCH void Effect_DrawShadedQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
 }
 
 /* func_801F0488 */
-MATCH void BMagic_QuakeMapCellDrawSpinQuads(ScenePart* part_list, s32 x, s32 y) {
+MATCH static void BMagic_QuakeMapCellDrawSpinQuads(ScenePart* part_list, s32 x, s32 y) {
     SVECTOR   pos;
     SVECTOR   rot;
     SVECTOR   part_rotation;
@@ -425,7 +427,7 @@ MATCH void BMagic_QuakeMapCellDrawSpinQuads(ScenePart* part_list, s32 x, s32 y) 
 }
 
 /* Draws one sprite of a scene record as an FT4 primitive, like the resident Area_SceneDrawSprite, but the sprite stands on the ground. */
-MATCH void Area_SceneDrawGroundSprite(u8* record, s32 origin_x, s32 origin_y) {
+MATCH static void Area_SceneDrawGroundSprite(u8* record, s32 origin_x, s32 origin_y) {
     POLY_FT4* prim;
     u8*       frame;
     s32       z;
@@ -478,7 +480,7 @@ MATCH void Area_SceneDrawGroundSprite(u8* record, s32 origin_x, s32 origin_y) {
 }
 
 /* The ground height under world point (x, y), read from the D_801F0DCC height grid. */
-MATCH s32 func_801F0ADC(s32 x, s32 y) {
+MATCH static s32 func_801F0ADC(s32 x, s32 y) {
     s32 col;
     s32 row;
     /* FAKE: retail reserves 8 unused frame bytes. */

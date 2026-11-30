@@ -6,7 +6,7 @@
 #include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.h"
 
 /* func_801EEC98 */
-MATCH void BMagic_AstralWarpStart(void) {
+MATCH static void BMagic_AstralWarpStart(void) {
     PartyMember* work;
     u32          index;
     u8           i;
@@ -41,7 +41,7 @@ MATCH void BMagic_AstralWarpStart(void) {
 #include "overlays/bmagic/shared/Effect_ReleaseActiveBattlerOnTickerZero.h"
 
 /* func_801EEFD8 */
-MATCH void BMagic_AstralWarpEnd(void) {
+MATCH static void BMagic_AstralWarpEnd(void) {
     u16* flags;
 
     func_800AFC54();
@@ -64,7 +64,7 @@ MATCH void BMagic_AstralWarpImageRun(void) {
     }
 }
 
-MATCH void func_801EF11C(void) {
+MATCH static void func_801EF11C(void) {
     s8 tint;
     u8 count;
 
@@ -93,7 +93,7 @@ MATCH void func_801EF11C(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF248(void) {
+MATCH static void func_801EF248(void) {
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->unk_0C;
     SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->unk_10;
     SELF(PartyMember)->unk_5D -= 4;
@@ -105,7 +105,7 @@ MATCH void func_801EF248(void) {
 }
 
 /* func_801EF300 */
-MATCH void BMagic_AstralWarpImageLeap(void) {
+MATCH static void BMagic_AstralWarpImageLeap(void) {
     u8 count;
 
     count                     = SELF(PartyMember)->unk_09 + 1;
@@ -140,7 +140,7 @@ MATCH void BMagic_AstralWarpImageLeap(void) {
 }
 
 /* func_801EF460 */
-MATCH void BMagic_AstralWarpImageReturn(void) {
+MATCH static void BMagic_AstralWarpImageReturn(void) {
     PartyMember* task;
     u8           timer;
 
@@ -173,7 +173,7 @@ MATCH void BMagic_AstralWarpImageReturn(void) {
 }
 
 /* func_801EF5FC */
-MATCH void BMagic_AstralWarpImageStrike(void) {
+MATCH static void BMagic_AstralWarpImageStrike(void) {
     u8 counter;
 
     if (BATTLE_ACTIVE_WORK->param.tick == 1) {
@@ -189,14 +189,14 @@ MATCH void BMagic_AstralWarpImageStrike(void) {
 }
 
 /* func_801EF694 */
-MATCH void BMagic_AstralWarpImageScript(void) {
+MATCH static void BMagic_AstralWarpImageScript(void) {
     if (Script_AnimStepOnce() != 0u) {
         SELF(PartyMember)->unk_09      = 8;
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }
 }
 
-MATCH void func_801EF6EC(void) {
+MATCH static void func_801EF6EC(void) {
     s8 tone;
     u8 timer;
 
@@ -218,7 +218,7 @@ MATCH void func_801EF6EC(void) {
     }
 }
 
-MATCH void func_801EF7E0(void) {
+MATCH static void func_801EF7E0(void) {
     u8 timer;
 
     SELF(PartyMember)->unk_5D -= 8;
@@ -235,7 +235,7 @@ MATCH void func_801EF7E0(void) {
     }
 }
 
-MATCH void func_801EF8B4(void) {
+MATCH static void func_801EF8B4(void) {
     u8 count;
 
     SELF(PartyMember)->unk_5D += 8;
@@ -250,6 +250,6 @@ MATCH void func_801EF8B4(void) {
 }
 
 /* func_801EF970 */
-MATCH void Effect_End(void) {
+MATCH static void Effect_End(void) {
     Effect_Reset();
 }

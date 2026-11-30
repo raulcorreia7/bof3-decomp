@@ -32,9 +32,4 @@ extern MagicModule  g_BMagicModule;
         GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_FT4));                                                                                                                               \
     }
 
-void func_801EED94(void);
-
-/* func_801EEF5C */
-void BMagic_RecallDrawGlyphs(void);
-
 #endif

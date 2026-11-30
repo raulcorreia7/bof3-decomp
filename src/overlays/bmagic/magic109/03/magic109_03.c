@@ -3,8 +3,10 @@
 
 #include "overlays/bmagic/shared/func_801EEC14.h"
 
+static void BMagic_SwirlDraw(s32 twist);
+
 /* func_801EEC80 */
-MATCH void BMagic_SwirlStart(void) {
+MATCH static void BMagic_SwirlStart(void) {
     RECT          rect;
     Magic109Task* work;
 
@@ -40,7 +42,7 @@ MATCH void BMagic_SwirlStart(void) {
 }
 
 /* func_801EEEAC */
-MATCH void BMagic_SwirlGrow(void) {
+MATCH static void BMagic_SwirlGrow(void) {
     u8 radius;
 
     radius                     = SELF(Magic109Task)->radius + BMAGIC_SWIRL_RADIUS_STEP;
@@ -53,7 +55,7 @@ MATCH void BMagic_SwirlGrow(void) {
 }
 
 /* func_801EEF30 */
-MATCH void BMagic_SwirlHold(void) {
+MATCH static void BMagic_SwirlHold(void) {
     s32 twist;
     u8  timer;
 
@@ -80,7 +82,7 @@ MATCH void BMagic_SwirlHold(void) {
 }
 
 /* func_801EF008 */
-MATCH void BMagic_SwirlShrink(void) {
+MATCH static void BMagic_SwirlShrink(void) {
     u8  radius;
     s32 twist;
 
@@ -110,7 +112,7 @@ MATCH void BMagic_SwirlShrink(void) {
 
 /* Draws the swirl: a mesh of texture points. */
 /* func_801EF0F8 */
-MATCH void BMagic_SwirlDraw(s32 twist) {
+MATCH static void BMagic_SwirlDraw(s32 twist) {
     RECT      move;
     s32       ring_angle;
     s8        ring;

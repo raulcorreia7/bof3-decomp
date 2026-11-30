@@ -23,9 +23,6 @@ extern MagicModule   g_BMagicModule;
 #define BMAGIC_EFFECT_SLOTS g_BMagicTemptationActors
 #define BMAGIC_EFFECT_COUNT 32
 
-/* func_801EF7D4 */
-void BMagic_TemptationDrawGlow(s32 x, s32 y, s32 radius, s32 color);
-
 /* Mark the target and every unblocked battler on the selected side with MARK. */
 #define BMAGIC_MARK_SELECTED_SIDE(MARK)                                                                 \
     g_BattleActiveActor->unk_29 = (MARK);                                                               \

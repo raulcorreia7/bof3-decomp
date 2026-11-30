@@ -12,6 +12,7 @@ from check_kept import (
     parse_layouts,
     rename_problems,
     run_clang,
+    unused_defines,
 )
 
 LAYOUT = """
@@ -140,6 +141,26 @@ def test_a_dead_typedef_passes_with_removed_and_a_used_one_does_not() -> None:
     assert compare(dead, after, set(), {"PanelView"}) == []
     assert compare(dead, after, set()) == ["typedef PanelView is gone"]
     assert compare(used, after, set(), {"PanelView"}) == ["typedef PanelView is gone"]
+
+
+def test_a_define_with_no_use_passes_with_removed_in_any_number_of_headers() -> None:
+    old = Entities(defines={"PANEL_ITEM": "(x)"})
+    uses = {"a.h": {"PANEL_ITEM"}, "b.h": {"PANEL_ITEM"}, "c.c": set()}
+    after = snapshot(Entities(), {"a.h": set(), "b.h": set(), "c.c": set()})
+    dead = snapshot(old, uses)
+    dead.unused = {"PANEL_ITEM"}
+    used = snapshot(old, uses)
+    assert compare(dead, after, set(), {"PANEL_ITEM"}) == []
+    assert compare(dead, after, set()) == ["#define PANEL_ITEM is gone"]
+    assert compare(used, after, set(), {"PANEL_ITEM"}) == ["#define PANEL_ITEM is gone"]
+
+
+def test_unused_defines_finds_only_names_with_no_use(tmp_path: Path) -> None:
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "a.h").write_text("#define DEAD(x) ((x).a)\n#define LIVE 1\n")
+    (tmp_path / "src" / "b.h").write_text("#define DEAD(x) ((x).b)\n")
+    (tmp_path / "src" / "c.c").write_text("int f(void) { return LIVE; } /* DEAD */\n")
+    assert unused_defines(tmp_path) == {"DEAD"}
 
 
 def test_enumerator_values_never_change() -> None:

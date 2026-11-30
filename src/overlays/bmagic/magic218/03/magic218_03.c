@@ -1,14 +1,17 @@
 /* magic218: one source file; the bytes show no boundary inside this image. */
 #include "magic218_03.h"
 
+static void func_801EEC5C(void);
+static bool func_801EF70C(EnemyBattler* enemy);
+
 /* func_801EEC04 */
-MATCH void BMagic_AuraBreathTask(void) {
+MATCH static void BMagic_AuraBreathTask(void) {
     Callback handlers[2] = {func_801EEC5C, func_801EEDB8};
 
     SYS_DISPATCH_TASK(handlers, 1, g_Self);
 }
 
-MATCH void func_801EEC5C(void) {
+MATCH static void func_801EEC5C(void) {
     PartyMember* task;
     PartyMember* target;
     u16*         src;
@@ -42,7 +45,7 @@ MATCH void func_801EEC5C(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEE5C */
-MATCH void BMagic_AuraBreathDomeRun(void) {
+MATCH static void BMagic_AuraBreathDomeRun(void) {
     BMAGIC_DISPATCH_AND_DRAW(D_801EF774, BMagic_AuraBreathDomeDraw);
 }
 
@@ -64,7 +67,7 @@ MATCH void func_801EEEE4(void) {
 }
 
 /* func_801EEF84 */
-MATCH void BMagic_AuraBreathDomeGrowHit(void) {
+MATCH static void BMagic_AuraBreathDomeGrowHit(void) {
     s32 i;
     u8  slot;
 
@@ -96,7 +99,7 @@ MATCH void BMagic_AuraBreathDomeGrowHit(void) {
 }
 
 /* func_801EF0F0 */
-MATCH void BMagic_AuraBreathDomeFade(void) {
+MATCH static void BMagic_AuraBreathDomeFade(void) {
     u8 count;
     u8 timer;
 
@@ -118,7 +121,7 @@ MATCH void BMagic_AuraBreathDomeFade(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
 /* func_801EF250 */
-MATCH void BMagic_AuraBreathDomeDraw(void) {
+MATCH static void BMagic_AuraBreathDomeDraw(void) {
     POLY_FT4* poly;
     long      depth;
     long      flag;
@@ -178,7 +181,7 @@ MATCH void BMagic_AuraBreathDomeDraw(void) {
     }
 }
 
-MATCH bool func_801EF70C(EnemyBattler* enemy) {
+MATCH static bool func_801EF70C(EnemyBattler* enemy) {
     s32 dx;
     s32 dy;
     s32 horizontal;

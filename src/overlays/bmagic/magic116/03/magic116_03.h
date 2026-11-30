@@ -9,8 +9,6 @@ extern BattleEffect* D_801EC2E0;
 extern StepHandlers4 D_801EEC04;
 
 /* Draws every live streak segment and moves it one frame; returns 1 while any segment is live. */
-/* func_801EF118 */
-u8 BMagic_UtmostAttackDrawStreaks(void);
 
 /* One segment of the streak pool at D_801EF2A8. */
 typedef struct BMagicStreakSegment {
@@ -38,9 +36,6 @@ ASSERT_SIZE(BMagicStreakSegment, 0x3C);
 extern BMagicStreakSegment D_801EF2A8[];
 extern MagicModule         g_BMagicModule;
 
-BMagicStreakSegment* func_801EEFB8(void);
-/* func_801EF020 */
-void                 BMagic_UtmostAttackInitStreak(BMagicStreakSegment* record);
-void                 func_801AFE18(void);
+void func_801AFE18(void);
 
 #endif

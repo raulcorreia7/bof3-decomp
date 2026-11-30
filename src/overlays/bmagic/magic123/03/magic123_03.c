@@ -1,8 +1,14 @@
 /* magic123: one source file; the bytes show no boundary inside this image. */
 #include "magic123_03.h"
 
+static void BMagic_FrostBreathStart(void);
+static void BMagic_DispatchEffectMode(void);
+static void BMagic_FrostBreathMoteDrawHex(void);
+static void BMagic_FrostBreathMoteDrawRing(void);
+static void BMagic_FrostBreathMoteDrawBurst(void);
+
 /* func_801EEC04 */
-MATCH void BMagic_FrostBreathTask(void) {
+MATCH static void BMagic_FrostBreathTask(void) {
     PartyMember* saved_task;
     PartyMember* saved_battler;
     s32          tpage;
@@ -19,7 +25,7 @@ MATCH void BMagic_FrostBreathTask(void) {
 }
 
 /* func_801EEDAC */
-MATCH void BMagic_FrostBreathStart(void) {
+MATCH static void BMagic_FrostBreathStart(void) {
     PartyMember* owner;
     u32          i;
     u8           slot;
@@ -88,7 +94,7 @@ MATCH void func_801EF108(void) {
 }
 
 /* func_801EF14C */
-MATCH void BMagic_FrostBreathMoteLaunch(void) {
+MATCH static void BMagic_FrostBreathMoteLaunch(void) {
     u8 timer;
 
     timer                     = SELF(PartyMember)->unk_09 - 1;
@@ -111,7 +117,7 @@ MATCH void BMagic_FrostBreathMoteLaunch(void) {
 }
 
 /* func_801EF28C */
-MATCH void BMagic_FrostBreathMoteFly(void) {
+MATCH static void BMagic_FrostBreathMoteFly(void) {
     s16* angle;
 
     SELF(PartyMember)->param.tick++;
@@ -143,7 +149,7 @@ MATCH void BMagic_FrostBreathMoteFly(void) {
     }
 }
 
-MATCH void func_801EF4AC(void) {
+MATCH static void func_801EF4AC(void) {
     u8 timer;
 
     SELF(PartyMember)->param.tick += 1;
@@ -159,13 +165,13 @@ MATCH void func_801EF4AC(void) {
 }
 
 /* func_801EF550 */
-MATCH void Effect_ClearEffect(void) {
+MATCH static void Effect_ClearEffect(void) {
     BATTLE_ACTIVE_WORK->param.tick--;
     Actor_Clear();
 }
 
 /* func_801EF584 */
-MATCH void BMagic_FrostBreathMoteDrawHex(void) {
+MATCH static void BMagic_FrostBreathMoteDrawHex(void) {
     POLY_G3* prim;
     s32      i;
     u8       phase;
@@ -193,7 +199,7 @@ MATCH void BMagic_FrostBreathMoteDrawHex(void) {
 
 /* Draws the six-quad ring arc around the effect position, blue at the inner rim and fading outward. */
 /* func_801EF750 */
-MATCH void BMagic_FrostBreathMoteDrawRing(void) {
+MATCH static void BMagic_FrostBreathMoteDrawRing(void) {
     POLY_G4* prim;
     s32      i;
     u16      phase;
@@ -226,7 +232,7 @@ MATCH void BMagic_FrostBreathMoteDrawRing(void) {
 
 /* Draws the eight-spark fan around the task screen position, turned by the step timer. */
 /* func_801EF9E0 */
-MATCH void BMagic_FrostBreathMoteDrawBurst(void) {
+MATCH static void BMagic_FrostBreathMoteDrawBurst(void) {
     POLY_G3* prim;
     s16*     params;
     s32      angle;

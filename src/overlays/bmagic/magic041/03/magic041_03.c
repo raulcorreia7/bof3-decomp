@@ -5,7 +5,7 @@
 
 /* Places the effect on its battler and spawns its eight numbered parts and one mode-1 part, counting each. */
 /* func_801EECB0 */
-MATCH void BMagic_BerserkStart(void) {
+MATCH static void BMagic_BerserkStart(void) {
     PartyMember* battler;
     u8           slot;
     u8           count;
@@ -34,7 +34,7 @@ MATCH void BMagic_BerserkStart(void) {
 }
 
 /* func_801EEE14 */
-MATCH void BMagic_BerserkTint(void) {
+MATCH static void BMagic_BerserkTint(void) {
     u8            timer;
     PartyMember** selected;
 
@@ -49,7 +49,7 @@ MATCH void BMagic_BerserkTint(void) {
 }
 
 /* func_801EEEB4 */
-MATCH void BMagic_BerserkBrighten(void) {
+MATCH static void BMagic_BerserkBrighten(void) {
     u8 timer;
 
     g_PaletteFades[SELF(PartyMember)->unk_09].offset.r += 2;
@@ -65,7 +65,7 @@ MATCH void BMagic_BerserkBrighten(void) {
 #include "overlays/bmagic/shared/Effect_NextStepOnWorkLastTick.h"
 
 /* func_801EEFF8 */
-MATCH void BMagic_BerserkFade(void) {
+MATCH static void BMagic_BerserkFade(void) {
     g_PaletteFades[SELF(PartyMember)->unk_09].offset.r -= 2;
     g_PaletteFades[SELF(PartyMember)->unk_09].offset.g -= 1;
     g_PaletteFades[SELF(PartyMember)->unk_09].offset.b -= 1;
@@ -81,6 +81,8 @@ MATCH void BMagic_BerserkFade(void) {
 /* func_801EF190 */
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+
+static void BMagic_BerserkRingDraw(void);
 
 /* func_801EF1D4 */
 MATCH void BMagic_BerserkRingRun(void) {
@@ -110,13 +112,13 @@ MATCH void func_801EF27C(void) {
 }
 
 /* func_801EF308 */
-MATCH void BMagic_BerserkRingGrow(void) {
+MATCH static void BMagic_BerserkRingGrow(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(timer, 4, 32);
 }
 
-MATCH void func_801EF358(void) {
+MATCH static void func_801EF358(void) {
     PartyMember* work;
     PartyMember* active;
     u8           count;
@@ -144,7 +146,7 @@ MATCH void BMagic_BerserkGlowRun(void) {
     }
 }
 
-MATCH void func_801EF484(void) {
+MATCH static void func_801EF484(void) {
     PartyMember* src;
 
     src                            = (PartyMember*)g_BattleEffectBattler;
@@ -165,7 +167,7 @@ MATCH void func_801EF484(void) {
 
 /* Draws the effect's ring of 64 red quads, each joining the inner ring of jittered radius and height to the outer ring of radius 0x80. */
 /* func_801EF670 */
-MATCH void BMagic_BerserkRingDraw(void) {
+MATCH static void BMagic_BerserkRingDraw(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;
@@ -219,7 +221,7 @@ MATCH void BMagic_BerserkRingDraw(void) {
 }
 
 /* func_801EFAB8 */
-MATCH void BMagic_BerserkGlowDraw(void) {
+MATCH static void BMagic_BerserkGlowDraw(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;

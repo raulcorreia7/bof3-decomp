@@ -25,19 +25,8 @@ extern MagicModule  g_BMagicModule;
 
 void BMagic_TornadoStart(void);
 
-void func_801EF118(void);
-
-void func_801EF638(void);
-
 /* func_801EF70C */
 
-void BMagic_TornadoFunnelDrawBand(s32 phase, s32 radius);
-
-/* func_801EFE48 */
-void BMagic_DispatchEffectModeAt5(void);
-
 /* func_801F01A4 */
-
-void BMagic_TornadoMoteDraw(void);
 
 #endif

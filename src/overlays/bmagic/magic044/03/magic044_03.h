@@ -12,7 +12,5 @@ extern Callback         D_801F0A2C[];
 extern BMagicTrailPoint BMagic_Trail[][BMAGIC_TRAIL_LENGTH];
 extern MagicModule      g_BMagicModule;
 /* func_801F0390 */
-/* func_801F06D8 */
-void                    BMagic_EvilEyeSparkDraw(void);
 
 #endif

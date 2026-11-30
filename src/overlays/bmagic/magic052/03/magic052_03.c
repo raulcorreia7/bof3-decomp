@@ -8,7 +8,7 @@ void BMagic_OvumChildRun(void);
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
 /* func_801EEC7C */
-MATCH void BMagic_OvumStart(void) {
+MATCH static void BMagic_OvumStart(void) {
     PartyMember* work;
 
     SELF(PartyMember)->unk_09 = 8;
@@ -18,7 +18,7 @@ MATCH void BMagic_OvumStart(void) {
 }
 
 /* func_801EECBC */
-MATCH void BMagic_OvumSpawn(void) {
+MATCH static void BMagic_OvumSpawn(void) {
     PartyMember* target;
     u8           index;
     s32          x;
@@ -47,7 +47,7 @@ MATCH void BMagic_OvumSpawn(void) {
 }
 
 /* func_801EEE30 */
-MATCH void BMagic_OvumEnd(void) {
+MATCH static void BMagic_OvumEnd(void) {
     if (SELF(PartyMember)->timer-- == 0) {
         Battle_MarkDamaged(g_Battle.target_selector);
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
@@ -75,7 +75,7 @@ MATCH void BMagic_OvumChildRun(void) {
 }
 
 /* func_801EEF84 */
-MATCH void BMagic_OvumChildStart(void) {
+MATCH static void BMagic_OvumChildStart(void) {
     PartyMember* work;
     s32          cue;
     u8           timer;
@@ -104,7 +104,7 @@ MATCH void BMagic_OvumChildStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF070(void) {
+MATCH static void func_801EF070(void) {
     PartyMember* work;
 
     if (Script_AnimStepLoop() != 0u) {
@@ -116,6 +116,6 @@ MATCH void func_801EF070(void) {
 }
 
 /* func_801EF0C4 */
-MATCH void Effect_End(void) {
+MATCH static void Effect_End(void) {
     Effect_Reset();
 }

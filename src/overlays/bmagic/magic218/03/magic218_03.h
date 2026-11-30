@@ -13,6 +13,5 @@ extern u8          D_801EF780[];
 extern u8          D_801EF788[];
 extern s8          D_801EF790[];
 extern MagicModule g_BMagicModule;
-bool               func_801EF70C(EnemyBattler* enemy);
 
 #endif

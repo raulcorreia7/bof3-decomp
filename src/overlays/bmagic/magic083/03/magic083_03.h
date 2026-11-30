@@ -16,19 +16,12 @@ extern BattleEffect g_BMagicShieldGems[];
 #define BMAGIC_EFFECT_SLOTS         g_BMagicShieldGems
 #define BMAGIC_EFFECT_COUNT         24
 #define BMAGIC_EFFECT_START_HANDLER Effect_StartOnZeroTick
-/* func_801EF0CC */
-s32 BMagic_ShieldVariant(void);
-#define BMAGIC_EFFECT_SLOT_STEP BMagic_ShieldGemDispatch
+#define BMAGIC_EFFECT_SLOT_STEP     BMagic_ShieldGemDispatch
 /* func_801EF844 */
 void BMagic_ShieldDrawDisc(void);
 /* func_801EFB24 */
 void BMagic_ShieldDrawRing(void);
 
-/* func_801F0BA8 */
-void BMagic_SetXFixed(s32 radius);
-
-/* func_801F050C */
-void BMagic_ShieldDrawGem(void);
 void func_800AF0F8(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 count, u8 size, u8 seed);
 
 /* The BMagic_ShieldDrawGem fan shades: per effect variant (byte 0x04), four RGB rows for the upper fan and four for the lower. */

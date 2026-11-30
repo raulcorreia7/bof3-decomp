@@ -5,7 +5,7 @@
 
 /* Sets the steal task up from the effect battler, queues the stolen-item effect, then rolls the steal. */
 /* func_801EEC90 */
-MATCH void BMagic_PilferStart(void) {
+MATCH static void BMagic_PilferStart(void) {
     BattleWorkImage* row;
     s32              value;
     s32              scale;
@@ -81,7 +81,7 @@ MATCH void BMagic_PilferStart(void) {
 }
 
 /* func_801EF08C */
-MATCH void BMagic_PilferWait(void) {
+MATCH static void BMagic_PilferWait(void) {
     u8 counter;
 
     if (SELF(PartyMember)->param.tick == 0) {
@@ -98,7 +98,7 @@ MATCH void BMagic_PilferWait(void) {
 }
 
 /* func_801EF134 */
-MATCH void BMagic_PilferReport(void) {
+MATCH static void BMagic_PilferReport(void) {
     u16 item;
 
     if (D_801EC2E4 == 0) {
@@ -112,7 +112,7 @@ MATCH void BMagic_PilferReport(void) {
 }
 
 /* func_801EF1CC */
-MATCH void BMagic_PilferEndWhenIdle(void) {
+MATCH static void BMagic_PilferEndWhenIdle(void) {
     u16* battle_flags;
 
     if (D_801EC2E4 == 0) {
@@ -140,7 +140,7 @@ MATCH void BMagic_PilferCloneTask(void) {
 #include "overlays/bmagic/shared/Effect_SetDuration.h"
 
 /* func_801EF328 */
-MATCH void BMagic_PilferCloneRun(void) {
+MATCH static void BMagic_PilferCloneRun(void) {
     u8 timer;
 
     Script_AnimStepOnce();
@@ -153,7 +153,7 @@ MATCH void BMagic_PilferCloneRun(void) {
 }
 
 /* func_801EF394 */
-MATCH void BMagic_PilferCloneMarkDamaged(void) {
+MATCH static void BMagic_PilferCloneMarkDamaged(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Battle_MarkDamaged(g_Battle.target_selector);
         BATTLE_ACTIVE_WORK->param.tick -= 1;
@@ -162,7 +162,7 @@ MATCH void BMagic_PilferCloneMarkDamaged(void) {
 }
 
 /* func_801EF408 */
-MATCH void Effect_End(void) {
+MATCH static void Effect_End(void) {
     Effect_Reset();
 }
 

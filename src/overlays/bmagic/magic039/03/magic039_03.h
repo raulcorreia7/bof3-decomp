@@ -10,9 +10,6 @@ extern StepHandlers6 g_BMagicFocusAuraStepHandlers;
 /* D_801EEC28 */
 extern StepHandlers3 g_BMagicFocusMoteStepHandlers;
 
-/* func_801EF758 */
-void BMagic_FocusMoteDraw(void);
-
 /* The red, green and blue of each colour row, indexed by the effect byte 0x04: the disc rows, the box rows and the flame rows. */
 extern u8 D_801F0404[][3];
 extern u8 D_801F040C[][3];

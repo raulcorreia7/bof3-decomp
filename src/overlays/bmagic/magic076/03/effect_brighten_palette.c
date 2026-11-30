@@ -4,11 +4,11 @@
 #include "overlays/bmagic/shared/Effect_BrightenPalette.h"
 
 /* func_801EF11C */
-MATCH void Effect_NextStep(void) {
+MATCH static void Effect_NextStep(void) {
     BMagic_AdvanceEffectStep(1);
 }
 
-MATCH void Effect_DarkenPalette(void) {
+MATCH static void Effect_DarkenPalette(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b--;
@@ -40,7 +40,11 @@ MATCH u8 func_801EF2E8(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF374(void) {
+static void func_801EF698(void);
+static void BMagic_DrawRingQuads(void);
+static void BMagic_DrawRingTriangles(void);
+
+MATCH static void func_801EF374(void) {
     SYS_DISPATCH_BYTE(D_801F048C, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
@@ -48,7 +52,7 @@ MATCH void func_801EF374(void) {
     }
 }
 
-MATCH void func_801EF3F4(void) {
+MATCH static void func_801EF3F4(void) {
     PartyMember* work;
     u8           timer;
 
@@ -66,7 +70,7 @@ MATCH void func_801EF3F4(void) {
     }
 }
 
-MATCH void func_801EF4A8(void) {
+MATCH static void func_801EF4A8(void) {
     PartyMember* battler;
     u8           tick;
     u8           i;
@@ -94,7 +98,7 @@ MATCH void func_801EF4A8(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
 
-MATCH void func_801EF698(void) {
+MATCH static void func_801EF698(void) {
     POLY_FT4* prim;
     s16       x;
     s16       y;
@@ -135,7 +139,7 @@ MATCH void BMagic_DispatchEffectModeAt6(void) {
 
 #include "overlays/bmagic/shared/Effect_DrawRings.h"
 
-MATCH void func_801EFA60(void) {
+MATCH static void func_801EFA60(void) {
     s16* angle;
     s32  speed;
     u8   count;

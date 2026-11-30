@@ -21,6 +21,4 @@ extern u16         g_BMagicThundrStrikeHitStepHandlers[];
 extern u8          g_BMagicThundrStrikePlaceAtActorStepHandlers[];
 extern MagicModule g_BMagicModule;
 
-void func_801EF490(void);
-
 #endif

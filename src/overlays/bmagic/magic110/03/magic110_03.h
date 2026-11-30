@@ -19,12 +19,8 @@ extern MagicModule g_BMagicModule;
 
 /* func_801EF148 */
 
-void BMagic_RagnarokDrawScreenTint(void);
-
 void func_801F0138(void);
 
 /* func_801F01E8 */
-
-void BMagic_RagnarokDrawSpark(void);
 
 #endif

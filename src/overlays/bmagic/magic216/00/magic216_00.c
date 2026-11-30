@@ -3,7 +3,7 @@
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-MATCH void func_801EEC70(void) {
+MATCH static void func_801EEC70(void) {
     PartyMember* work;
     PartyMember* actor;
     s32          z;
@@ -21,7 +21,7 @@ MATCH void func_801EEC70(void) {
 
 /* Rolls the steal: the chance is the drop rate entry of the target enemy scaled by the agility lead of the acting battler. */
 /* func_801EECDC */
-MATCH void BMagic_StealRoll(void) {
+MATCH static void BMagic_StealRoll(void) {
     s32 value;
     s32 active;
     s32 slot;
@@ -82,7 +82,7 @@ MATCH void BMagic_StealRoll(void) {
 }
 
 /* func_801EEF58 */
-MATCH void BMagic_PilferEndWhenIdle(void) {
+MATCH static void BMagic_PilferEndWhenIdle(void) {
     u16* flags;
 
     if (D_801EC2E4 == 0) {
