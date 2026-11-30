@@ -1,6 +1,0 @@
-#include "engine/slus/slus.h"
-
-/* Replays the sound entry selected by cue_id unless cue_id is 0xFF. */
-MATCH void SND_BGMResume(s32 cue_id) {
-    Snd_ToggleSequencePlayer(SsSepReplay, cue_id);
-}
