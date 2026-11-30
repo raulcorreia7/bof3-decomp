@@ -1,5 +1,5 @@
+/* magic059: one source file; the bytes show no boundary inside this image. */
 #include "magic059_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -123,6 +123,7 @@ MATCH void func_801EF118(void) {
 }
 
 /* func_801EF1E0 */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EF224(void) {
@@ -384,9 +385,11 @@ MATCH void BMagic_TornadoMoteDraw(void) {
 }
 
 /* func_801F0490 */
+
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
 
 /* func_801F04F4 */
+
 #include "overlays/bmagic/shared/Actor_Clear.h"
 
 /* Sets the effect height to the mean z of the unblocked battlers on the side opposite the active battler. */
