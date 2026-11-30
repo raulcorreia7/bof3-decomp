@@ -234,10 +234,10 @@ MATCH static void func_800C20CC(void) {
         g_BattleEffects[index & BYTE_MASK].header.flags = g_BattleEffects[index & BYTE_MASK].header.flags & 0xBF;
         work                                            = SELF_BYTES;
         g_BattleEffects[index & BYTE_MASK].target.bytes = work;
-        g_BattleEffects[index & BYTE_MASK].param.tick   = work[0xB];
+        g_BattleEffects[index & BYTE_MASK].param.tick   = ((PartyMember*)work)->param.tick;
         work                                            = SELF_BYTES;
-        if (work[0xB] != 0) {
-            work[0xB]--;
+        if (((PartyMember*)work)->param.tick != 0) {
+            ((PartyMember*)work)->param.tick--;
         }
     }
     type = (u8*)&g_Battle.target_selector;

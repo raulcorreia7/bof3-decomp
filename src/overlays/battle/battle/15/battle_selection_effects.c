@@ -100,7 +100,7 @@ MATCH void func_800AE4D0(void) {
 
 MATCH static void func_800AE574(void) {
     /* FAKE: retail keeps the projected-frame pointer in v0. */
-    FAKE_REG(u8*, third, "v0");
+    FAKE_REG(PartyMember*, third, "v0");
     PartyMember* first;
     PartyMember* second;
     PartyMember* flag;
@@ -121,16 +121,16 @@ MATCH static void func_800AE574(void) {
     WorldPos_Copy(&second->pos, &source->pos);
     Battle_ProjectRange();
 
-    third                   = SELF_BYTES;
-    FIELD(u32, third, 0x10) = -0xE;
+    third          = SELF(PartyMember);
+    third->work[1] = -0xE;
     /* FAKE: holds the work store ahead of the field reloads. */
     FAKE_BARRIER();
-    height = FIELD(u16, third, 0x2E);
-    next   = ((PartyMember*)third)->timer;
+    height = third->screen_x.value;
+    next   = third->timer;
     /* FAKE: holds the drop-byte load ahead of the base-halfword load. */
     FAKE_BARRIER();
-    base     = FIELD(u16, third, 0x30);
-    third[9] = 0;
+    base             = third->screen_y.value;
+    third->arg.count = 0;
     height -= 24;
     FIELD(u16, third, 0x2E) = height;
     flag                    = SELF(PartyMember);
@@ -157,16 +157,16 @@ MATCH static void func_800AE640(void) {
         ((PartyMember*)work)->timer++;
         work = SELF_BYTES;
     }
-    step                 = work[9] + 1;
-    counter              = *(u32*)(work + 0x10) + 2;
-    sum                  = *(u16*)(work + 0x30) + counter;
-    work[9]              = step;
-    *(u32*)(work + 0x10) = counter;
-    *(u16*)(work + 0x30) = sum;
+    step                                 = ((PartyMember*)work)->arg.count + 1;
+    counter                              = ((PartyMember*)work)->work[1] + 2;
+    sum                                  = ((PartyMember*)work)->screen_y.value + counter;
+    ((PartyMember*)work)->arg.count      = step;
+    ((PartyMember*)work)->work[1]        = counter;
+    ((PartyMember*)work)->screen_y.value = sum;
     if (step == 12) {
         tail                              = SELF_BYTES;
         count                             = ((PartyMember*)tail)->header.mode;
-        *(s32*)(tail + 0x10)              = -6;
+        ((PartyMember*)tail)->work[1]     = -6;
         ((PartyMember*)tail)->header.mode = count + 1;
     }
 }
