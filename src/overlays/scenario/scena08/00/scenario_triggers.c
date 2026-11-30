@@ -7,7 +7,8 @@
 #include "engine/area/collision/collision.h"
 #include "engine/sound/sound.h"
 
-MATCH void func_801FC21C(void) {
+/* func_801FC21C */
+MATCH void Scene_Mode7Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_ScenarioState.timer_06-- == 0) {
@@ -71,7 +72,8 @@ MATCH void func_801FC21C(void) {
 }
 
 /* Scene 08 step script: the balcony scene, the party transition and the return to the world map. */
-MATCH void func_801FC45C(void) {
+/* func_801FC45C */
+MATCH void Scene_Mode8Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {
@@ -205,7 +207,7 @@ MATCH void func_801FC45C(void) {
                 D_801FEA7C[0]   = g_PartyBattleOrder[0];
                 D_801FEA7C[1]   = g_PartyBattleOrder[1];
                 func_801C1E3C(0);
-                func_801FD07C();
+                Scene_SpawnTwoPartyActors();
                 g_ScenarioState.step = 15;
             }
             break;
@@ -302,7 +304,8 @@ MATCH void func_801FC45C(void) {
     }
 }
 
-MATCH void func_801FD07C(void) {
+/* func_801FD07C */
+MATCH void Scene_SpawnTwoPartyActors(void) {
     s16* counter;
     s32  first;
     s32  second;
@@ -330,7 +333,8 @@ MATCH void func_801FD07C(void) {
     Script_Begin(0x36, 0);
 }
 
-MATCH void func_801FD1A4(void) {
+/* func_801FD1A4 */
+MATCH void Scene_Mode9Run(void) {
     SpawnedActor* record;
     u8*           progress;
     u8            progress_value;
@@ -414,7 +418,8 @@ MATCH void func_801FD1A4(void) {
     }
 }
 
-MATCH void func_801FD400(void) {
+/* func_801FD400 */
+MATCH void Scene_Mode10Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {
@@ -464,7 +469,8 @@ MATCH void func_801FD400(void) {
 }
 
 /* Step script: the party loads, the Rei collapse cutscene, the scripted battle and the chapter advance. */
-MATCH void func_801FD704(void) {
+/* func_801FD704 */
+MATCH void Scene_Mode11Run(void) {
     u8  slot;
     s32 x;
     s32 y;
@@ -564,7 +570,7 @@ MATCH void func_801FD704(void) {
             if (*state == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            func_801FDF84();
+            Scene_SetUpRei();
             *state = 6;
             g_Characters[slots[CHAR_ID_RYU_ADULT]].party_flags |= 0x02;
             g_Characters[slots[CHAR_ID_REI]].party_flags |= 0x02;
@@ -698,7 +704,8 @@ MATCH void func_801FD704(void) {
     }
 }
 
-MATCH void func_801FDF84(void) {
+/* func_801FDF84 */
+MATCH void Scene_SetUpRei(void) {
     g_Characters[CHAR_INDEX_REI].exp += 10000;
     Char_ApplyLevelUps(CHAR_INDEX_REI);
     g_Characters[CHAR_INDEX_REI].equip.weapon = WEAPON_MOON_SWORD;
@@ -729,7 +736,8 @@ MATCH void Scene_Mode7BeginAtStep10(void) {
     g_ScenarioState.step     = 0xA;
 }
 
-MATCH void func_801FE0E0(void) {
+/* func_801FE0E0 */
+MATCH void Scene_Mode10Begin(void) {
     g_ScriptVars[0] = 0;
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 10;
@@ -737,7 +745,8 @@ MATCH void func_801FE0E0(void) {
     SYS_SetFlag(g_SceneFlags, 19);
 }
 
-MATCH void func_801FE12C(void) {
+/* func_801FE12C */
+MATCH void Scene_ReplacePassportWithOldPassport(void) {
     s32 index;
     u8* item;
 

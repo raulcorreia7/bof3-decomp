@@ -626,7 +626,8 @@ MATCH void Scene_ModeIdle(void) {
 }
 
 /* Runs one step of the scena04 scenario script, picked by g_ScenarioState.step. */
-MATCH void func_801F8680(void) {
+/* func_801F8680 */
+MATCH void Scene_Mode1Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {

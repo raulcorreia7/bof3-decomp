@@ -3,7 +3,8 @@
 #include "area/map.h"
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
-MATCH void func_801FBCA4(void) {
+/* func_801FBCA4 */
+MATCH void Scene_Mode6Run(void) {
     SpawnedActor* actor;
     u8            slot;
 

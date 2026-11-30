@@ -31,11 +31,19 @@ Scene_ModeEnterArea = { addr = 0x801F9CFC, type = "func", source = "Scenario mod
 Scene_SpawnActor = { addr = 0x801FA854, type = "func", source = "Claims a free actor slot and seeds its type, camera angles, scene step and layer; returns whether a slot was free; one role shared by scena14 and scena15." }
 Scene_ModeRun = { addr = 0x801FA998, type = "func", source = "Scenario mode 2: runs the routine of the current scenario progress step." }
 Scene_ModeIdle = { addr = 0x801FA9D4, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
+Scene_Mode2Run = { addr = 0x801FADFC, type = "func", source = "run table entry 2: the event battle" }
 Scene_CharacterSwapRun = { addr = 0x801FB788, type = "func", source = "scene mode 4 of the state_04 table, in the character_swap unit" }
 Scene_TeepoMyriaFightsRun = { addr = 0x801FC1D8, type = "func", source = "scene mode 5 of the state_04 table, in the teepo_myria_fights unit" }
+Scene_Mode6Run = { addr = 0x801FCBAC, type = "func", source = "run table entry 6, 55 steps" }
 Scene_DispatchActor = { addr = 0x801FDD80, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_ShowEntityMessage = { addr = 0x801FDDC0, type = "func", source = "starts the entity callback-indexed area message for the current desert camp area and enters the message state" }
 Scene_Mode3BeginAtStep50 = { addr = 0x801FDE2C, type = "func", source = "trigger that sets the scene mode to 3 at step 50" }
+Scene_SetFlag13AndSetupParty11AndAdvanceActor = { addr = 0x801FDE64, type = "func", source = "script active then SetFlag13; SetupParty11; AdvanceActor" }
+Scene_SetFlag14AndSetupParty12AndAdvanceActor = { addr = 0x801FDEB4, type = "func", source = "script active then SetFlag14; SetupParty12; AdvanceActor" }
+Scene_SetFlag12AndAdvanceActor = { addr = 0x801FDF04, type = "func", source = "script active then SetFlag12; AdvanceActor" }
+Scene_SetFlag16AndSetupParty14AndAdvanceActor = { addr = 0x801FDF4C, type = "func", source = "script active then SetFlag16; SetupParty14; AdvanceActor" }
+Scene_SetFlag15AndSetupParty13AndAdvanceActor = { addr = 0x801FDF9C, type = "func", source = "script active then SetFlag15; SetupParty13; AdvanceActor" }
+Scene_ActivateScriptAndAdvanceActor = { addr = 0x801FDFEC, type = "func", source = "script active then AdvanceActor" }
 Scene_Scenario15TestStepTrigger = { addr = 0x801FE024, type = "func", source = "Scenario 15's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_Scenario15TestArriveTrigger = { addr = 0x801FE18C, type = "func", source = "Scenario 15's hook that tests the party arrival in an area against the scenario triggers; the port's routine at the same address is the scenario's ArriveHook slot." }
 Party_ReplaceWithRyuReiGarr = { addr = 0x801FE3C8, type = "func", source = "Removes every member, loads the adult Ryu, Rei and Garr archives, empties the party and joins adult Ryu." }

@@ -588,7 +588,8 @@ MATCH void func_801FD2B8(void) {
     SYS_SetFlag(g_SceneFlags, 0xEU);
 }
 
-MATCH void func_801FD2E0(void) {
+/* func_801FD2E0 */
+MATCH void Scene_Mode7Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[0]          = 1;
     g_ScriptVars[1]          = 0;

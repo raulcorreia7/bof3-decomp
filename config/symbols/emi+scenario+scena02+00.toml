@@ -64,6 +64,7 @@ Scene_CedarWoodsHouseBeginAtStep2 = { addr = 0x801FD114, type = "func", source =
 Scene_ModeIdle_801FD15C = { addr = 0x801FD15C, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_ManorCourtyardPart3BeginAtStep5 = { addr = 0x801FD164, type = "func", source = "trigger that sets the scene mode to 4 at step 5" }
 Scene_ManorCourtyardPart3BeginAtStep7 = { addr = 0x801FD1DC, type = "func", source = "trigger that sets the scene mode to 4 at step 7" }
+Scene_Mode7Begin = { addr = 0x801FD2E0, type = "func", source = "sets state Scene_Mode7Begin" }
 Scene_CedarWoodsHouseBegin = { addr = 0x801FD330, type = "func", source = "trigger that sets the scene mode to 11 at step 0" }
 Scene_CedarWoodsHouseBeginAtStep5 = { addr = 0x801FD374, type = "func", source = "trigger that sets the scene mode to 11 at step 5" }
 Scene_ManorCourtyardPart1BeginAtStep20 = { addr = 0x801FD3BC, type = "func", source = "trigger that sets the scene mode to 2 at step 20" }

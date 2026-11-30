@@ -7,7 +7,8 @@
 #include "psx/mem.h"
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
-MATCH void func_801FB270(void) {
+/* func_801FB270 */
+MATCH void Scene_Mode3Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             *(u32*)g_ScriptVars = 0;

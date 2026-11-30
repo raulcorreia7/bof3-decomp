@@ -1121,7 +1121,8 @@ MATCH void Scene_ModeRun(void) {
 MATCH void Scene_ModeIdle(void) {
 }
 
-MATCH void func_801FAA70(void) {
+/* func_801FAA70 */
+MATCH void Scene_Mode1Run(void) {
     u8* step = &g_ScenarioState.step;
 
     switch (*step) {
@@ -1159,7 +1160,8 @@ MATCH void func_801FAA70(void) {
     }
 }
 
-MATCH void func_801FABD8(void) {
+/* func_801FABD8 */
+MATCH void Scene_Mode2Run(void) {
     u16 flags;
 
     switch (g_ScenarioState.step) {

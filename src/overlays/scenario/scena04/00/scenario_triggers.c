@@ -15,7 +15,8 @@
     }
 
 /* The scena04 opening: the map flyover, the camera actors and the area change that follows it. */
-MATCH void func_801F8F98(void) {
+/* func_801F8F98 */
+MATCH void Scene_Mode2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_ScenarioState.timer_06 != 0) {
