@@ -102,7 +102,7 @@ MATCH void func_801FC2D0(void) {
                     Coord sample_x = {landed->vx};
                     Coord sample_y = {0x410000};
 
-                    landed->pos.z.fixed = Area_HeightSample(sample_x.fixed, sample_y.fixed) << 16;
+                    landed->pos.z.fixed = TO_COORD(Area_HeightSample(sample_x.fixed, sample_y.fixed));
                 }
                 g_ScenarioState.timer_06 = 8;
                 g_ScenarioState.step     = 16;

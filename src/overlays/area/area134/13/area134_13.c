@@ -856,7 +856,7 @@ MATCH s32 Area_QuadSpritesRun(void) {
             Coord sample_x = {work->origin.x};
             Coord sample_y = {work->origin.y};
 
-            work->unk_10 = Area_HeightSample(sample_x.fixed, sample_y.fixed) << 16;
+            work->unk_10 = TO_COORD(Area_HeightSample(sample_x.fixed, sample_y.fixed));
         }
         Area_QuadSpriteDraw(work);
     next:

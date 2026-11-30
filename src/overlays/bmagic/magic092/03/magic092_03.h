@@ -32,11 +32,12 @@ extern BattleEffect g_BMagicFireblastEffects[];
 #define BMAGIC_EFFECT_SLOTS g_BMagicFireblastEffects
 #define BMAGIC_EFFECT_COUNT BATTLE_EFFECT_COUNT
 /* func_801EF580 */
-void            BMagic_FireblastDrawShadow(void);
+void               BMagic_FireblastDrawShadow(void);
 /* func_801F04BC */
-void            BMagic_FireblastDrawGlow(void);
+void               BMagic_FireblastDrawGlow(void);
 /* D_801F07E8 */
-extern Callback g_BMagicFireblastGlowStepRoutines[];
+extern Callback    g_BMagicFireblastGlowStepRoutines[];
+extern MagicModule g_BMagicModule;
 
 /* The pixels BMagic_FireblastGlowUpdate moves a glow each frame: toward the side param.unk_0B picks, and up. */
 #define BMAGIC_FIREBLAST_GLOW_DRIFT_X 16

@@ -12,5 +12,6 @@ extern StepRoutines3 g_BMagicMainCannonShellStepRoutines;
 
 /* D_801EEC1C */
 extern StepRoutines3 g_BMagicMainCannonBlastStepRoutines;
+extern MagicModule   g_BMagicModule;
 
 #endif

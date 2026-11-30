@@ -226,7 +226,7 @@ MATCH void BMagic_KyrieMoteStart(void) {
     SELF(PartyMember)->pos.x.fixed      = BATTLE_ACTIVE_WORK->pos.x.fixed + ((rsin(SELF(PartyMember)->unk_10) * g_ScratchPad.cells.halves[0]) >> 3);
     SELF(PartyMember)->pos.y.fixed      = BATTLE_ACTIVE_WORK->pos.y.fixed + ((rcos(SELF(PartyMember)->unk_10) * g_ScratchPad.cells.halves[0]) >> 3);
     COORD_INT(SELF(PartyMember)->pos.z) = (COORD_INT(BATTLE_ACTIVE_WORK->pos.z) + *cell) - 0x20;
-    height                              = Area_HeightSample(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) << 16;
+    height                              = TO_COORD(Area_HeightSample(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed));
     work                                = SELF(PartyMember);
     work->unk_25                        = 0x1D;
     work->unk_14                        = height >> 16;

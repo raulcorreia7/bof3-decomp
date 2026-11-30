@@ -21,6 +21,7 @@ void            BMagic_DrainOrbDrawDisc(void);
 
 extern Callback D_801F035C[];
 
-extern Callback D_801F036C[];
+extern Callback    D_801F036C[];
+extern MagicModule g_BMagicModule;
 
 #endif

@@ -11,4 +11,6 @@ void func_801EEEAC(void);
 /* func_801EF79C */
 void BMagic_BlitzBoltDraw(u8 unused, s32 semi);
 
+extern MagicModule g_BMagicModule;
+
 #endif

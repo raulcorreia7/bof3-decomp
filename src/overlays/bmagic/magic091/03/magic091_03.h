@@ -6,6 +6,7 @@
 #include "area/area.h"
 #include "overlays/bmagic/shared/ring.h"
 
-extern u16 g_BattleEffectPalette[];
+extern u16         g_BattleEffectPalette[];
+extern MagicModule g_BMagicModule;
 
 #endif

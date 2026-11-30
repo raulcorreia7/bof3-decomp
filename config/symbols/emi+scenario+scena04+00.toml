@@ -1,4 +1,5 @@
 ["emi/scenario/scena04/00"]
+g_SceneOverlayHeader = { addr = 0x801F6C00, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
 jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", source = "The switch table of func_801F8680: the jump targets of its jr dispatch." }
 jtbl_801F6C84 = { addr = 0x801F6C84, type = "Callback", source = "The switch table of func_801F8F98: the jump targets of its jr dispatch." }
 Scene_DispatchEntity = { addr = 0x801F6D00, type = "func", source = "dispatches a scene entity by its callback index" }

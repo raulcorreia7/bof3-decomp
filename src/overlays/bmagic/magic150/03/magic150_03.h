@@ -61,6 +61,7 @@ ASSERT_OFFSET(Magic150SpanPair, current, 0x1C);
 ASSERT_SIZE(Magic150SpanPair, 0x38);
 /* The beam segment the beam draw walks along its path. */
 extern Magic150SpanPair D_801EFAF8;
+extern MagicModule      g_BMagicModule;
 
 /* func_801EF254 */
 void BMagic_EyeBeamDraw(void);

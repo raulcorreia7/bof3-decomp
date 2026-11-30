@@ -16,9 +16,10 @@ extern u8            D_801EFE34[];
 extern u16           D_801EFE40[];
 
 /* D_801EFE60 */
-extern Callback BMagic_StepRoutines[];
-extern u16      g_BMagicThundrStrikeHitStepRoutines[];
-extern u8       g_BMagicThundrStrikePlaceAtActorStepRoutines[];
+extern Callback    BMagic_StepRoutines[];
+extern u16         g_BMagicThundrStrikeHitStepRoutines[];
+extern u8          g_BMagicThundrStrikePlaceAtActorStepRoutines[];
+extern MagicModule g_BMagicModule;
 
 void func_801EF490(void);
 

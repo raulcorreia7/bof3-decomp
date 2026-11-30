@@ -162,7 +162,7 @@ MATCH s32 Area_EncounterCanStart(void) {
     x     = rec->timer;
     dy    = rec->vel.y * x;
     x     = rec->pos.x.fixed + rec->vel.x * x;
-    return (AREA_CELL_CODE_S16(FIX_INT(x), (value + dy) >> 16) & BYTE_MASK) == 0;
+    return (AREA_CELL_CODE_S16(FIX_INT(x), FIX_INT(value + dy)) & BYTE_MASK) == 0;
 }
 
 MATCH s32 func_801B4150(void) {

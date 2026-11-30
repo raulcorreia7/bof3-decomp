@@ -7,7 +7,6 @@
 
 #define g_ScanBars ((ScanBar*)AREA_WORK)
 
-extern u32      D_801D0C00;
 /* D_801D1B1C */
 extern Callback g_SceneEntityDispatch[];
 /* D_801D1B2C */

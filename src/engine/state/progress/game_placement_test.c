@@ -234,22 +234,22 @@ MATCH s32 func_801C41D0(s32 pos_x, s32 pos_y, s16 probe_range) {
         return 1;
     b.part.integer  = FIX_INT(pos_y);
     a.part.integer  = FIX_INT(pos_x);
-    a.part.fraction = 0x8000;
-    b.part.fraction = 0x8000;
+    a.part.fraction = COORD_HALF;
+    b.part.fraction = COORD_HALF;
     if (BLOCKED(a.fixed, b.fixed, 4))
         return 1;
-    a.part.fraction = 0x8000;
+    a.part.fraction = COORD_HALF;
     b.part.fraction = 0;
     if (BLOCKED(a.fixed, b.fixed, 3))
         return 1;
     a.part.fraction = 0;
-    b.part.fraction = 0x8000;
+    b.part.fraction = COORD_HALF;
     if (BLOCKED(a.fixed, b.fixed, 5))
         return 1;
     if ((FIX_FRAC(pos_x)) == 0) {
         a.part.integer  = FIX_INT(pos_x) - 1;
         b.part.fraction = 0;
-        a.part.fraction = 0x8000;
+        a.part.fraction = COORD_HALF;
         b.part.integer  = FIX_INT(pos_y);
         if (BLOCKED(a.fixed, b.fixed, 7))
             return 1;
@@ -263,7 +263,7 @@ MATCH s32 func_801C41D0(s32 pos_x, s32 pos_y, s16 probe_range) {
         b.part.integer  = FIX_INT(pos_y);
         a.part.fraction = 0;
         a.part.integer  = FIX_INT(pos_x) - 1;
-        b.part.fraction = 0x8000;
+        b.part.fraction = COORD_HALF;
         if (BLOCKED(a.fixed, b.fixed, 1))
             return 1;
         a.part.integer = FIX_INT(pos_x) + 1;
@@ -273,7 +273,7 @@ MATCH s32 func_801C41D0(s32 pos_x, s32 pos_y, s16 probe_range) {
     if ((FIX_FRAC(pos_y)) == 0) {
         b.part.integer  = FIX_INT(pos_y) - 1;
         a.part.fraction = 0;
-        b.part.fraction = 0x8000;
+        b.part.fraction = COORD_HALF;
         a.part.integer  = FIX_INT(pos_x);
         if (BLOCKED(a.fixed, b.fixed, 1))
             return 1;
@@ -286,7 +286,7 @@ MATCH s32 func_801C41D0(s32 pos_x, s32 pos_y, s16 probe_range) {
             return 1;
         a.part.integer  = FIX_INT(pos_x);
         b.part.fraction = 0;
-        a.part.fraction = 0x8000;
+        a.part.fraction = COORD_HALF;
         b.part.integer  = FIX_INT(pos_y) - 1;
         if (BLOCKED(a.fixed, b.fixed, 3))
             return 1;
@@ -299,7 +299,7 @@ MATCH s32 func_801C41D0(s32 pos_x, s32 pos_y, s16 probe_range) {
         a.part.integer  = FIX_INT(pos_x) - 1;
         b.part.fraction = 0;
         b.part.integer  = FIX_INT(pos_y) - 1;
-        if (BLOCKED(a.fixed | 0x8000, b.fixed | 0x8000, 0))
+        if (BLOCKED(a.fixed | COORD_HALF, b.fixed | COORD_HALF, 0))
             return 1;
     }
     dist = Area_HeightRead(pos_x, pos_y) - probe_range;

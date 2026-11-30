@@ -14,7 +14,6 @@ void            Scene_RunActorEvent(void);
 bool            Scene_PartyHasGarr(void);
 extern u16      D_800E4C1E;
 extern s8       D_80144EC0;
-extern u32      D_801F6C00;
 /* D_801FDD3C */
 extern Callback g_SceneActorStepRoutines[];
 extern Callback D_801FDD48[];

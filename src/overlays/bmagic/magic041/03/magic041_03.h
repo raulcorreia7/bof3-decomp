@@ -12,6 +12,7 @@ extern StepRoutines3 g_BMagicBerserkRingStepRoutines;
 
 /* D_801EEC28 */
 extern StepRoutines4 g_BMagicBerserkGlowStepRoutines;
+extern MagicModule   g_BMagicModule;
 
 /* func_801EF670 */
 void BMagic_BerserkRingDraw(void);

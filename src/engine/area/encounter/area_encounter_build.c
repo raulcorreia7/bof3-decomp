@@ -276,7 +276,7 @@ MATCH s32 func_801C69C8(s32 record_index) {
     slot                     = &g_AreaEncounterPlacement.party[index];
     mode                     = D_801CD944[index].key;
     result                   = 0;
-    SELF(Actor)->pos.z.fixed = Area_HeightSample(slot->x.fixed, slot->y.fixed) << 16;
+    SELF(Actor)->pos.z.fixed = TO_COORD(Area_HeightSample(slot->x.fixed, slot->y.fixed));
     if ((func_801C7518(slot->x.fixed, slot->y.fixed, mode) & BYTE_MASK) != 0) {
         result = Actor_FindInRange(slot->x.fixed, slot->y.fixed, mode) == -1;
     }

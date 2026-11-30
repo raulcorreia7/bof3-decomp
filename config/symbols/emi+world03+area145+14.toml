@@ -1,4 +1,5 @@
 ["emi/world03/area145/14"]
+g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x8C, source = "The switch table of func_801F45EC: 35 jump targets of its jr dispatch." }
 Area_RunMode = { addr = 0x801F2C90, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_RunMode_801F2E88 = { addr = 0x801F2E88, type = "func", source = "dispatch table indexed by the actor header.mode" }

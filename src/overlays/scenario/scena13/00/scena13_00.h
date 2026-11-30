@@ -10,7 +10,6 @@
 extern u8       D_80144908[];
 extern u8       D_8014490B[];
 extern u8       D_801468E4[];
-extern u32      D_801F6C00;
 /* D_801FBEF0 */
 extern Callback g_SceneEntityDispatch[];
 /* D_801FBEFC */

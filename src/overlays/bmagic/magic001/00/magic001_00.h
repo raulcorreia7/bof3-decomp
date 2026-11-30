@@ -15,6 +15,7 @@ extern StepRoutines11 D_801EEC10;
 /* D_801EEC3C */
 extern StepRoutines3  g_BMagicNueStompJumpStepRoutines;
 extern Callback       D_801EEC48[];
+extern MagicModule    g_BMagicModule;
 
 /* func_801F0238 */
 void BMagic_NueStompJumpChildDrawShadow(void);

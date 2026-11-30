@@ -7,5 +7,6 @@
 
 /* D_801EEC10 */
 extern StepRoutines3 g_BMagicOvumChildStepRoutines;
+extern MagicModule   g_BMagicModule;
 
 #endif

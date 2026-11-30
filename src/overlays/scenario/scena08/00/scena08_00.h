@@ -17,7 +17,6 @@ extern u8       D_80144EC8[];
 extern u8       D_80145FD0;
 extern u16      D_80146258;
 extern u8       D_80148660;
-extern u32      D_801F6C00;
 /* D_801FE894 */
 /* D_801FE8A0 */
 extern Callback g_SceneActorModeRoutines[];

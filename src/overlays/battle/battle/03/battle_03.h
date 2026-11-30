@@ -157,7 +157,7 @@ extern u8              D_80145F20[];
  * enemy records (stride 0x118), each anchored at the field the retail symbol
  * names. */
 extern u8              D_80145FB2[];
-/* FAKE: Battle_RoundEndStep0Sub0 and Battle_GetActionLock only match with the flags cell as its own volatile word. */
+/* FAKE: Battle_RoundEndStartRound and Battle_GetActionLock only match with the flags cell as its own volatile word. */
 extern volatile u32    D_80145FB8[][80];
 extern u8              D_80145FCC[];
 extern u8              D_801462F6[];
@@ -255,39 +255,39 @@ extern Callback                        g_BattleTurnSetupStepRoutines[];
 /* D_801EAC10 */
 extern Callback                        g_BattleTurnsStepRoutines[];
 /* D_801EAC24 */
-extern Callback                        g_BattleTurnsStep0SubStepRoutines[];
+extern Callback                        g_BattleTurnNextStepRoutines[];
 /* D_801EAC2C */
-extern Callback                        g_BattleTurnsStep1SubStepRoutines[];
+extern Callback                        g_BattleTurnActionStepRoutines[];
 /* D_801EAC44 */
-extern Callback                        g_BattleTurnsStep1Sub3StepRoutines[];
+extern Callback                        g_BattleTurnEscapeStepRoutines[];
 /* D_801EAC4C */
-extern Callback                        g_BattleTurnsStep1Sub4StepRoutines[];
+extern Callback                        g_BattleTurnAbilityStepRoutines[];
 /* D_801EAC58 */
 extern volatile u8                     g_BattleRecallAbilities[];
 /* D_801EAC78 */
 extern volatile u8                     g_BattleMagicShuffleAbilities[];
 /* D_801EAC98 */
-extern Callback                        g_BattleTurnsStep1Sub5StepRoutines[];
+extern Callback                        g_BattleTurnItemStepRoutines[];
 /* D_801EACA4 */
-extern Callback                        g_BattleTurnsStep2SubStepRoutines[];
+extern Callback                        g_BattleTurnEffectStepRoutines[];
 /* D_801EACB0 */
-extern Callback                        g_BattleTurnsStep3SubStepRoutines[];
+extern Callback                        g_BattleTurnLearnStepRoutines[];
 /* D_801EACBC */
 extern Callback                        g_BattleRoundEndStepRoutines[];
 /* D_801EACC8 */
-extern Callback                        g_BattleRoundEndStep0SubStepRoutines[];
+extern Callback                        g_BattleRoundEndBeginStepRoutines[];
 /* D_801EACD4 */
 extern Callback                        g_BattleResultStepRoutines[];
 /* D_801EACE8 */
-extern Callback                        g_BattleResultStep0SubStepRoutines[];
+extern Callback                        g_BattleResultFormEndStepRoutines[];
 /* D_801EACF4 */
-extern Callback                        g_BattleResultStep1SubStepRoutines[];
+extern Callback                        g_BattleResultVictoryStepRoutines[];
 /* D_801EAD00 */
-extern Callback                        g_BattleResultStep2SubStepRoutines[];
+extern Callback                        g_BattleResultDefeatStepRoutines[];
 /* D_801EAD0C */
-extern Callback                        g_BattleResultStep3SubStepRoutines[];
+extern Callback                        g_BattleResultReloadStepRoutines[];
 /* D_801EAD20 */
-extern Callback                        g_BattleResultStep4SubStepRoutines[];
+extern Callback                        g_BattleResultWriteBackStepRoutines[];
 extern s16                             D_801EAD30[]; /* Eight signed vertex offsets per shape, 0x10 bytes a shape. */
 extern u16                             D_801EAE50[];
 extern u16                             D_801EAE52[];
@@ -323,7 +323,7 @@ extern volatile u16                    D_801EB09C[][10]; /* Event-script records
 /* D_801EB108 */
 extern u8                              s_BattlePanelYOffsets[];
 extern s32                             D_801EB08F;
-/* g_BattlePanelOffsets + 1: Battle_TurnsStep1Sub4Ui1 only, the sum changes its bytes */
+/* g_BattlePanelOffsets + 1: Battle_TurnAbilityLoad only, the sum changes its bytes */
 extern s8                              D_801EB0B1[];
 extern u8                              D_801EB109[];
 /* D_801EB120 */
@@ -339,7 +339,7 @@ extern s32              D_801EB198;
 /* D_801EB1B4 */
 extern Callback         g_BattleTaskStepRoutines[];
 /* D_801EB1BC */
-extern Callback         g_BattlePartyMode6StepRoutines[];
+extern Callback         g_BattlePartyHitStepRoutines[];
 /* D_801EB1D4 */
 extern Callback         g_BattlePartyMode6Step1PhaseRoutines[];
 /* D_801EB1E0 */
@@ -349,18 +349,18 @@ extern Callback         g_BattlePartyMode6Step4PhaseRoutines[];
 /* D_801EB210 */
 extern Callback         g_BattlePartyMode6Step4PhaseSubRoutines[];
 /* D_801EB218 */
-extern Callback         g_BattlePartyMode6Step5PhaseRoutines[];
+extern Callback         g_BattlePartyHpChangeStepRoutines[];
 /* D_801EB224 */
-extern Callback         g_BattlePartyMode7StepRoutines[];
+extern Callback         g_BattlePartyCastStepRoutines[];
 /* D_801EB230 */
 extern u8               g_BattleCharacterStepIds[0x28];
 extern u8               D_801EB23C[];
 /* D_801EB258 */
-extern Callback         g_BattlePartyMode8StepRoutines[];
+extern Callback         g_BattlePartyActionStepRoutines[];
 /* D_801EB26C */
 extern Callback         g_BattlePartyMode10StepRoutines[];
 /* D_801EB274 */
-extern Callback         g_BattlePartyMode12StepRoutines[];
+extern Callback         g_BattlePartyItemStepRoutines[];
 /* D_801EB27C */
 extern Callback         g_BattlePartyDragonFormStepRoutines[];
 /* D_801EB294 */
@@ -515,81 +515,81 @@ extern void        Battle_ArmCommands(void);
 /* func_801D2740 */
 extern void        Battle_UpdateTurnSetup(void);
 /* func_801D277C */
-extern void        Battle_TurnSetupStep0(void);
+extern void        Battle_TurnSetupBegin(void);
 /* func_801D28E8 */
-extern void        Battle_TurnSetupStep1(void);
+extern void        Battle_TurnSetupEnemyMessages(void);
 /* func_801D2A24 */
-extern void        Battle_TurnSetupStep2(void);
+extern void        Battle_TurnSetupWait(void);
 /* func_801D2AA8 */
 extern void        Battle_UpdateTurns(void);
 /* func_801D2B1C */
-extern void        Battle_RunTurnsStep0(void);
+extern void        Battle_RunTurnNext(void);
 /* func_801D2B58 */
-extern void        Battle_TurnsStep0Sub0(void);
+extern void        Battle_TurnNextPick(void);
 /* func_801D2FC0 */
-extern void        Battle_TurnsStep0Sub1(void);
+extern void        Battle_TurnNextStart(void);
 /* func_801D3014 */
-extern void        Battle_RunTurnsStep1(void);
+extern void        Battle_RunTurnAction(void);
 /* func_801D3050 */
-extern void        Battle_TurnsStep1Sub0(void);
+extern void        Battle_TurnActionPass(void);
 /* func_801D3168 */
-extern void        Battle_TurnsStep1Sub1(void);
+extern void        Battle_TurnActionAttack(void);
 /* func_801D31C0 */
-extern void        Battle_RunTurnsStep1Sub3(void);
+extern void        Battle_RunTurnActionEscape(void);
 /* func_801D31FC */
-extern void        Battle_TurnsStep1Sub3Ui0(void);
+extern void        Battle_TurnEscapeStart(void);
 /* func_801D3280 */
-extern void        Battle_TurnsStep1Sub3Ui1(void);
+extern void        Battle_TurnEscapeWait(void);
 /* func_801D32C8 */
-extern void        Battle_RunTurnsStep1Sub4(void);
+extern void        Battle_RunTurnActionAbility(void);
 /* func_801D3304 */
 extern void        Battle_SelectAbility(void);
 /* func_801D3624 */
-extern void        Battle_TurnsStep1Sub4Ui1(void);
+extern void        Battle_TurnAbilityLoad(void);
 /* func_801D3844 */
 u8                 Battle_PickTarget(void);
 /* func_801D39BC */
-extern void        Battle_TurnsStep1Sub4Ui2(void);
+extern void        Battle_TurnAbilityStart(void);
 /* func_801D3A28 */
-extern void        Battle_RunTurnsStep1Sub5(void);
+extern void        Battle_RunTurnActionItem(void);
 /* func_801D3A64 */
-extern void        Battle_TurnsStep1Sub5Ui0(void);
+extern void        Battle_TurnItemName(void);
 /* func_801D3BB4 */
-extern void        Battle_TurnsStep1Sub5Ui1(void);
+extern void        Battle_TurnItemLoad(void);
 /* func_801D3C1C */
-extern void        Battle_TurnsStep1Sub5Ui2(void);
+extern void        Battle_TurnItemStart(void);
 /* func_801D3C88 */
-extern void        Battle_RunTurnsStep2(void);
+extern void        Battle_RunTurnEffect(void);
 /* func_801D3CC4 */
-extern void        Battle_TurnsStep2Sub0(void);
+extern void        Battle_TurnEffectPlay(void);
 /* func_801D3E80 */
-extern void        Battle_TurnsStep2Sub1(void);
+extern void        Battle_TurnEffectKeyOff(void);
 /* func_801D3F6C */
 extern void        Battle_EndEffectLoad(void);
 /* func_801D3FEC */
-extern void        Battle_RunTurnsStep3(void);
+extern void        Battle_RunTurnLearn(void);
 /* func_801D4028 */
-extern void        Battle_TurnsStep3Sub0(void);
+extern void        Battle_TurnLearnTest(void);
 /* func_801D409C */
-extern void        Battle_TurnsStep3Sub1(void);
+extern void        Battle_TurnLearnMessage(void);
 /* func_801D42B4 */
-extern void        Battle_TurnsStep3Sub2(void);
+extern void        Battle_TurnEnemyMessages(void);
 /* func_801D43EC */
-extern void        Battle_TurnsStep4(void);
+extern void        Battle_TurnEnd(void);
 /* func_801D4850 */
 void               Battle_ResetFocusCounter(void);
 /* func_801D4AC0 */
 extern void        Battle_UpdateRoundEnd(void);
 /* func_801D4AFC */
-extern void        Battle_RunRoundEndStep0(void);
+extern void        Battle_RunRoundEndBegin(void);
 /* func_801D4B38 */
-extern void        Battle_RoundEndStep0Sub0(void);
+extern void        Battle_RoundEndStartRound(void);
 /* func_801D4D44 */
 void               Battle_TickCountdowns(void);
 /* func_801D5008 */
-extern void        Battle_RoundEndStep0Sub1(void);
+extern void        Battle_RoundEndAdvance(void);
 /* func_801D5024 */
-extern void        Battle_RoundEndStep1(void);
+extern void        Battle_RoundEndStatuses(void);
 u8                 func_801D54F8(void);
 /* func_801D5658 */
 u8                 Battle_RecoverPartySleep(void);
@@ -609,39 +609,39 @@ extern void        Battle_WaitVoiceSlots(void);
 /* func_801D6774 */
 extern void        Battle_UpdateResult(void);
 /* func_801D67B0 */
-extern void        Battle_RunResultStep0(void);
+extern void        Battle_RunResultFormEnd(void);
 /* func_801D67EC */
-extern void        Battle_ResultStep0Sub0(void);
+extern void        Battle_ResultFormEndBegin(void);
 /* func_801D6818 */
-extern void        Battle_ResultStep0Sub1(void);
+extern void        Battle_ResultFormEndSpawn(void);
 /* func_801D6A14 */
 extern void        Battle_LoadEndOverlay(void);
 /* func_801D6C84 */
-extern void        Battle_RunResultStep1(void);
+extern void        Battle_RunResultVictory(void);
 /* func_801D6CC0 */
-extern void        Battle_ResultStep1Sub0(void);
+extern void        Battle_ResultVictoryStart(void);
 /* func_801D6D90 */
-extern void        Battle_ResultStep1Sub1(void);
+extern void        Battle_ResultVictoryWait(void);
 /* func_801D6DE4 */
-extern void        Battle_RunResultStep2(void);
+extern void        Battle_RunResultDefeat(void);
 /* func_801D6E20 */
-extern void        Battle_ResultStep2Sub0(void);
+extern void        Battle_ResultDefeatStart(void);
 /* func_801D6EAC */
-extern void        Battle_ResultStep2Sub1(void);
+extern void        Battle_ResultDefeatWait(void);
 /* func_801D6EEC */
-extern void        Battle_RunResultStep3(void);
+extern void        Battle_RunResultReload(void);
 extern void        Battle_ReloadPartySprites(void);
 extern void        Battle_ReloadAreaAudio(void);
 /* func_801D716C */
 extern void        Battle_WaitAreaReload(void);
 /* func_801D71A4 */
-extern void        Battle_RunResultStep4(void);
+extern void        Battle_RunResultWriteBack(void);
 extern void        Battle_ReloadFieldText(void);
 extern void        Battle_ReloadMusicBank(void);
 /* func_801D7350 */
 extern void        Battle_WriteBackParty(void);
 /* func_801D74D4 */
-extern void        Battle_ResultStep4Sub3(void);
+extern void        Battle_ResultWaitWindow(void);
 void               Battle_DrawPartyPanel(s16 x, s16 y);
 /* func_801D7A40 */
 void               Battle_DrawPanels(s16 x, s16 y);
@@ -792,7 +792,7 @@ extern void        Battle_PartyPlayStrikeSEAfterAnim(void);
 /* func_801DFB64 */
 extern void        Battle_PartyEndStrike(void);
 /* func_801DFBDC */
-extern void        Battle_PartyRunMode6(void);
+extern void        Battle_PartyRunHit(void);
 void               func_801DFC20(void);
 /* func_801DFC70 */
 extern void        Battle_PartyRunMode6Step1(void);
@@ -822,13 +822,13 @@ void               Battle_PartyRunMode6Step4Phase(void);
 extern void        func_801E12DC(void);
 extern void        func_801E13B8(void);
 /* func_801E1450 */
-void               Battle_PartyRunMode6Step5(void);
+void               Battle_PartyRunHpChange(void);
 /* func_801E1494 */
 extern void        Battle_PartyApplyHpChange(void);
 /* func_801E15CC */
 extern void        Battle_PartyEndHpChange(void);
 /* func_801E1670 */
-void               Battle_PartyRunMode7(void);
+void               Battle_PartyRunCast(void);
 /* func_801E16B4 */
 extern void        Battle_PartyStartCast(void);
 /* func_801E1888 */
@@ -836,7 +836,7 @@ extern void        Battle_PartyPlayCastSE(void);
 /* func_801E1938 */
 extern void        Battle_PartyAdvanceMode(void);
 /* func_801E1990 */
-extern void        Battle_PartyRunMode8(void);
+extern void        Battle_PartyRunAction(void);
 /* func_801E19DC */
 extern void        Battle_PartyWaitAnimNextStep(void);
 /* func_801E1A14 */
@@ -857,10 +857,10 @@ extern void        func_801E1BA8(void);
 extern void        Battle_PartyEnterMode2(void);
 extern void        func_801E1C78(void);
 /* func_801E1CD8 */
-void               Battle_PartyRunMode12(void);
+void               Battle_PartyRunItem(void);
 extern void        func_801E1D1C(void);
 /* func_801E1D88 */
-extern void        Battle_PartyEnterMode8(void);
+extern void        Battle_PartyEnterAction(void);
 /* func_801E1DD4 */
 void               Battle_PartyResetToMode2(void);
 /* func_801E1E7C */

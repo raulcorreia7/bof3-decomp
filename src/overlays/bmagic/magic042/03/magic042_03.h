@@ -19,6 +19,7 @@ extern Pos2          g_BMagicBurstCharacterOffsets[][2];
 extern Pos2          g_BMagicBurstFormOffsets[][2];
 /* D_801EFC24 */
 extern u8            g_BMagicBurstFormTypes[];
+extern MagicModule   g_BMagicModule;
 /* func_801EF380 */
 void                 BMagic_BurstDrawRays(u8 start, u16 radius);
 /* func_801EF71C */

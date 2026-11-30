@@ -251,8 +251,8 @@ MATCH void BMagic_ChargeLeadReturn(void) {
 /* func_801EFD7C */
 MATCH void BMagic_ChargeLeadWaitTrail(void) {
     if (g_BattleEffectBattler->param.unk_0B == 1) {
-        SELF(PartyMember)->scale.x = 0x10000;
-        SELF(PartyMember)->scale.y = 0x10000;
+        SELF(PartyMember)->scale.x = COORD_ONE;
+        SELF(PartyMember)->scale.y = COORD_ONE;
         SELF(PartyMember)->unk_48  = 2;
         SELF(PartyMember)->unk_09  = 8;
         SELF(PartyMember)->header.step += 1;
@@ -492,8 +492,8 @@ MATCH void func_801F0770(void) {
         flag            = SELF(PartyMember);
         member->unk_14  = 0x48;
         member->unk_20  = -8;
-        member->scale.x = 0x10000;
-        member->scale.y = 0x10000;
+        member->scale.x = COORD_ONE;
+        member->scale.y = COORD_ONE;
         if (flag->param.unk_0B == 0) {
             Battle_MarkDamaged(g_Battle.target_selector);
             if (g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) {

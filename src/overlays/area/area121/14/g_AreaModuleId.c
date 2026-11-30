@@ -1,0 +1,7 @@
+#include "area121_14.h"
+
+/* Loader-verified payload id: 52 + area. */
+u32 g_AreaModuleId = 173;
+
+/* The torch gauge cells and their alignment bytes. */
+TorchGaugeCells D_801F2C04 = {{{0xB0, 0x98}, {0xE0, 0x90}}};

@@ -19,5 +19,6 @@ void func_801F030C(void);
 extern s16           D_1F800008[];
 /* D_801EEC04 */
 extern StepRoutines3 g_BMagicHolocaustStepRoutines;
+extern MagicModule   g_BMagicModule;
 
 #endif

@@ -1,4 +1,5 @@
 ["emi/world03/area140/13"]
+g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x30, source = "The switch table of func_801F40C0: 12 jump targets of its jr dispatch." }
 Area_BlockRoomGateRun = { addr = 0x801F2C34, type = "func", source = "Dispatches the gate effect's steps; port routine at the same address as evidence" }
 Area_BlockRoomGateStart = { addr = 0x801F2C78, type = "func", source = "Sets the gate's start state from story flag 0x54; port routine as evidence" }

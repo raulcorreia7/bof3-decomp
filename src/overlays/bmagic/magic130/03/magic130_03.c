@@ -83,8 +83,8 @@ MATCH void BMagic_VenomSpriteStart(void) {
 
         task          = SELF(PartyMember);
         task->unk_48  = 0;
-        task->scale.x = 0x10000;
-        task->scale.y = 0x10000;
+        task->scale.x = COORD_ONE;
+        task->scale.y = COORD_ONE;
     }
     SELF(PartyMember)->header.flags |= 0x20;
     SELF(PartyMember)->unk_5C       = flag;
