@@ -14,6 +14,5 @@ extern Callback      g_BMagicChillRayStepHandlers[];
 /* g_BMagicChillFlashStepHandlers */
 /* D_801F04D8 */
 extern Callback      g_BMagicChillFlashStepHandlers[];
-extern MagicModule   g_BMagicModule;
 
 #endif

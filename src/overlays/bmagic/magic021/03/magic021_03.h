@@ -20,6 +20,5 @@ extern BattleEffect D_801EFE14[];
 extern StepHandlers3 g_BMagicBonebreakStepHandlers;
 
 extern StepHandlers6 D_801EEC10;
-extern MagicModule   g_BMagicModule;
 
 #endif

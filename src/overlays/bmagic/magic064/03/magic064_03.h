@@ -64,6 +64,5 @@ extern u8  g_AreaCellPacketCount;
 
 extern Magic064Ring  D_801F13B4[MAGIC064_RING_COUNT];
 extern Magic064Ring* D_801F28B4;
-extern MagicModule   g_BMagicModule;
 
 #endif

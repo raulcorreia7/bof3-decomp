@@ -7,7 +7,6 @@
 
 /* The step handlers the module runner dispatches. */
 /* D_801EFDD0 */
-extern Callback    g_BMagicCycloneFunnelTaskHandlers[];
-extern MagicModule g_BMagicModule;
+extern Callback g_BMagicCycloneFunnelTaskHandlers[];
 
 #endif

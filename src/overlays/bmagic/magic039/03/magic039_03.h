@@ -16,10 +16,9 @@ extern u8 D_801F040C[][3];
 extern u8 D_801F0414[][3];
 
 /* The start phase each of the eight pieces adds to 9, indexed by piece. */
-extern u8          D_801F041C[];
-extern u8          g_BMagicFocusMoteDrawStepHandlers[][3];
-extern u8          g_BMagicFocusAuraDrawRingStepHandlers[][3];
-extern u8          g_BMagicFocusAuraDrawDiscStepHandlers[][3];
-extern MagicModule g_BMagicModule;
+extern u8 D_801F041C[];
+extern u8 g_BMagicFocusMoteDrawStepHandlers[][3];
+extern u8 g_BMagicFocusAuraDrawRingStepHandlers[][3];
+extern u8 g_BMagicFocusAuraDrawDiscStepHandlers[][3];
 
 #endif

@@ -34,7 +34,6 @@ ASSERT_OFFSET(BMagicStreakSegment, tail_color, 0x38);
 ASSERT_SIZE(BMagicStreakSegment, 0x3C);
 
 extern BMagicStreakSegment D_801EF2A8[];
-extern MagicModule         g_BMagicModule;
 
 void func_801AFE18(void);
 

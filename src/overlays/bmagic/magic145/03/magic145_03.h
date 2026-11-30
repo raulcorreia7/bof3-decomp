@@ -9,7 +9,6 @@
 extern Callback g_BMagicNotingQuadStepHandlers[];
 
 /* The per-ticker position offset BMagic_NotingQuadPlace adds to the selected actor. */
-extern Vec3S32     D_801EF424[];
-extern MagicModule g_BMagicModule;
+extern Vec3S32 D_801EF424[];
 
 #endif

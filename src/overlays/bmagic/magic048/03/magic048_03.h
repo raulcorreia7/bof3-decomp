@@ -7,9 +7,8 @@
 
 /* g_BMagicDreamBreathMoteStepHandlers */
 /* D_801EF81C */
-extern Callback    g_BMagicDreamBreathMoteStepHandlers[];
-extern MagicModule g_BMagicModule;
+extern Callback g_BMagicDreamBreathMoteStepHandlers[];
 /* func_800AF3A0 */
-void               Battle_StepRangeToward(VECTOR pos, s16 step);
+void            Battle_StepRangeToward(VECTOR pos, s16 step);
 
 #endif

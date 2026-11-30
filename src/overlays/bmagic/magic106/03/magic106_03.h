@@ -23,6 +23,5 @@ void BMagic_DeathDrawSpark(void);
 
 /* The battler column of the D_801EF9F8 rows, eight words to a row. */
 extern PartyMember* D_801EFA14[];
-extern MagicModule  g_BMagicModule;
 
 #endif

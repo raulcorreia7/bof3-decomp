@@ -24,7 +24,6 @@ extern Callback      g_BMagicMyollnirBoltHandlers[4];
 extern Callback      g_BMagicMyollnirOrbHandlers[4];
 /* D_801F09C0 */
 extern Callback      g_BMagicMyollnirRingHandlers[4];
-extern MagicModule   g_BMagicModule;
 
 /* Advance the effect timer: one step of the counter, reloading the work cell on every store. */
 static inline void BattleEffectTimerStep(void) {

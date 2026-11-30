@@ -8,7 +8,6 @@
 
 extern StepHandlers3 D_801EEC10;
 
-extern Callback    D_801F0104[];
-extern MagicModule g_BMagicModule;
+extern Callback D_801F0104[];
 
 #endif

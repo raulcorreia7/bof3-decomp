@@ -18,15 +18,14 @@ extern Callback g_BMagicCelerityAuraStepHandlers[];
 void            BMagic_CelerityAddStat(s32 stat_index);
 
 /* func_801F026C */
-void               BMagic_SteroidsSpikeDraw(void);
+void      BMagic_SteroidsSpikeDraw(void);
 /* The modifier byte of each action record (0x14-byte stride). */
 /* The disc colours by effect type and ring: red, green and blue. */
-extern u8          D_801F0BA4[][4][3];
-extern u8          D_801F0BD4[][4][3];
+extern u8 D_801F0BA4[][4][3];
+extern u8 D_801F0BD4[][4][3];
 /* The ring shade triple of each effect type. */
-extern u8          D_801F0C04[][3];
-extern MagicModule g_BMagicModule;
-void               func_800AF0F8(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 count, u8 size, u8 seed);
+extern u8 D_801F0C04[][3];
+void      func_800AF0F8(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 count, u8 size, u8 seed);
 
 /* func_801F0910 */
 void BMagic_SteroidsSpikeDrawGlow(s32 shade);

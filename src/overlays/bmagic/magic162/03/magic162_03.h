@@ -12,6 +12,4 @@
 #define BMAGIC_EFFECT_SLOTS g_BMagicSparkles
 #define BMAGIC_EFFECT_COUNT EFFECT_SPARKLE_COUNT
 
-extern MagicModule g_BMagicModule;
-
 #endif

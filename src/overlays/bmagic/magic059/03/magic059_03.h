@@ -18,7 +18,6 @@ extern Callback g_BMagicTornadoMoteTaskHandlers[];
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect D_801F0694[];
-extern MagicModule  g_BMagicModule;
 #define BMAGIC_EFFECT_SLOTS D_801F0694
 #define BMAGIC_EFFECT_COUNT 24
 /* func_801EED0C */

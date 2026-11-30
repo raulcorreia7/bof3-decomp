@@ -16,7 +16,6 @@ extern Callback      g_BMagicBarrierDiscStepHandlers[];
 /* D_801F036C */
 extern Callback g_BMagicBarrierRingStepHandlers[];
 
-extern Callback    D_801F0384[];
-extern MagicModule g_BMagicModule;
+extern Callback D_801F0384[];
 
 #endif

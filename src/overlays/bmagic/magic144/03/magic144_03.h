@@ -33,7 +33,6 @@ extern Callback     g_BMagicWallOfFireGlowStepHandlers[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 /* D_801F050C */
 extern BattleEffect g_BMagicWallOfFireEffects[];
-extern MagicModule  g_BMagicModule;
 #define BMAGIC_EFFECT_SLOTS g_BMagicWallOfFireEffects
 #define BMAGIC_EFFECT_COUNT BATTLE_EFFECT_COUNT
 /* func_801EF294 */

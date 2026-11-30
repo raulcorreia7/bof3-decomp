@@ -5,6 +5,4 @@
 
 #include "overlays/bmagic/shared/ring.h"
 
-extern MagicModule g_BMagicModule;
-
 #endif

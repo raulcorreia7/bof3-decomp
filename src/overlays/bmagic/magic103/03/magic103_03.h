@@ -21,7 +21,6 @@ extern Vec3S32  g_BMagicSimoonGlowOffsets[];
 extern Callback g_BMagicSimoonGlowStepHandlers[];
 
 /* D_801F07D4 */
-extern Callback    g_BMagicSimoonShadowStepHandlers[];
-extern MagicModule g_BMagicModule;
+extern Callback g_BMagicSimoonShadowStepHandlers[];
 
 #endif

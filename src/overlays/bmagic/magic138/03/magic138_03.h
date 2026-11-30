@@ -12,6 +12,5 @@ extern StepHandlers3 g_BMagicMainCannonShellStepHandlers;
 
 /* D_801EEC1C */
 extern StepHandlers3 g_BMagicMainCannonBlastStepHandlers;
-extern MagicModule   g_BMagicModule;
 
 #endif

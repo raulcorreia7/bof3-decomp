@@ -46,16 +46,15 @@ void                 func_801DE1B0(u8 slot);
 void                 BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask);
 
 /* D_801F24B8 */
-extern Callback    g_BMagicAccessionDomeStepHandlers[];
+extern Callback g_BMagicAccessionDomeStepHandlers[];
 /* The azimuth and polar angle of each ray by ray index. */
 /* D_801F24D0 */
-extern u8          g_BMagicAccessionRayAngles[][2];
+extern u8       g_BMagicAccessionRayAngles[][2];
 /* D_801F24F0 */
-extern Callback    g_BMagicAccessionRayStepHandlers[];
+extern Callback g_BMagicAccessionRayStepHandlers[];
 /* D_801F24FC */
-extern Callback    g_BMagicAccessionBandStepHandlers[];
+extern Callback g_BMagicAccessionBandStepHandlers[];
 /* D_801F250C */
-extern Callback    g_BMagicAccessionGlowStepHandlers[];
-extern MagicModule g_BMagicModule;
+extern Callback g_BMagicAccessionGlowStepHandlers[];
 
 #endif

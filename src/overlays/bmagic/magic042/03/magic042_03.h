@@ -13,6 +13,5 @@ extern Pos2          g_BMagicBurstCharacterOffsets[][2];
 extern Pos2          g_BMagicBurstFormOffsets[][2];
 /* D_801EFC24 */
 extern u8            g_BMagicBurstFormTypes[];
-extern MagicModule   g_BMagicModule;
 
 #endif

@@ -16,7 +16,6 @@ ASSERT_SIZE(Magic080Cell, 0x04);
 
 extern Magic080Cell D_801EF124[];
 extern Magic080Cell D_801EF13C[];
-extern MagicModule  g_BMagicModule;
 
 /* Draws COUNT 12-pixel sprites in a row from the effect cell, each textured from its CELLS corner on the page at (960, PAGE_Y). */
 #define MAGIC080_DRAW_CELLS(COUNT, CELLS, PAGE_Y)                                                                                                                                             \

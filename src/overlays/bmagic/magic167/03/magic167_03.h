@@ -16,6 +16,5 @@ extern StepHandlers6 D_801EEC04;
 /* g_BMagicLastResortRingStepHandlers */
 /* D_801F08B8 */
 extern Callback      g_BMagicLastResortRingStepHandlers[];
-extern MagicModule   g_BMagicModule;
 
 #endif

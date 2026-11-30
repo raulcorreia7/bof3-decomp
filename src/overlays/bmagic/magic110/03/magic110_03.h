@@ -14,8 +14,7 @@ extern Callback g_BMagicRagnarokSpriteChildHandlers[];
 extern Callback D_801F049C[];
 
 /* Six points. */
-extern Offset2     D_801F04A4[6];
-extern MagicModule g_BMagicModule;
+extern Offset2 D_801F04A4[6];
 
 /* func_801EF148 */
 

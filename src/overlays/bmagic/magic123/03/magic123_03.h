@@ -10,7 +10,6 @@ extern BattleEffect D_801EFD74[];
 #define BMAGIC_EFFECT_SLOTS D_801EFD74
 #define BMAGIC_EFFECT_COUNT 90
 
-extern u8          D_801EFD6C[];
-extern MagicModule g_BMagicModule;
+extern u8 D_801EFD6C[];
 
 #endif

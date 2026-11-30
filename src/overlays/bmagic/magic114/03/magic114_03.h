@@ -17,7 +17,6 @@ void BMagic_FireWhipDrawTriangle(s32* values);
 /* func_801F0FBC */
 void BMagic_FireWhipDrawRays(void);
 
-extern u16         g_BattleEffectPalette[256];
-extern MagicModule g_BMagicModule;
+extern u16 g_BattleEffectPalette[256];
 
 #endif

@@ -60,18 +60,17 @@ static inline void Effect_CountUpTimer(void) {
 extern StepHandlers8 g_BMagicNotingStepHandlers;
 
 /* D_801F0BA4 */
-extern s32         g_BMagicNotingRingRadii[];
+extern s32      g_BMagicNotingRingRadii[];
 /* D_801F0BAC */
-extern Callback    g_BMagicNotingRingStepHandlers[];
+extern Callback g_BMagicNotingRingStepHandlers[];
 /* D_801F0BB8: the corner angles of the star, in steps of 273 (a fifteenth of a turn). */
-extern s8          g_BMagicNotingStarCorners[];
+extern s8       g_BMagicNotingStarCorners[];
 /* D_801F0BC0 */
-extern Callback    g_BMagicNotingStarStepHandlers[];
+extern Callback g_BMagicNotingStarStepHandlers[];
 /* D_801F0BCC */
-extern Callback    g_BMagicNotingWallStepHandlers[];
+extern Callback g_BMagicNotingWallStepHandlers[];
 /* D_801F0BD8 */
-extern Callback    g_BMagicNotingActorStepHandlers[];
-extern MagicModule g_BMagicModule;
+extern Callback g_BMagicNotingActorStepHandlers[];
 
 /* Advance the effect's step when the effect battler's stage (byte 0x0B) is `param_value`. */
 #define BMAGIC_NOTING_ADVANCE_AT_STAGE(param_value) \

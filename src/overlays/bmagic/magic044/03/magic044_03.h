@@ -15,7 +15,6 @@ extern Callback         g_BMagicEvilEyeBeamStepHandlers[];
 extern Callback         g_BMagicEvilEyeSparkStepHandlers[];
 /* D_801F0A38 */
 extern BMagicTrailPoint BMagic_Trail[][BMAGIC_TRAIL_LENGTH];
-extern MagicModule      g_BMagicModule;
 /* func_801F0390 */
 
 #endif

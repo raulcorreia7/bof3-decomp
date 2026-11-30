@@ -21,7 +21,6 @@ extern BattleEffect  D_801EFEF4[];
 void func_801DE8C0(s32 arg0, s32 arg1, s32 arg2);
 
 /* One claim byte per battler slot: set to -1 once the slot has drawn its effects. */
-extern s8          D_801F0FD4[];
-extern MagicModule g_BMagicModule;
+extern s8 D_801F0FD4[];
 
 #endif

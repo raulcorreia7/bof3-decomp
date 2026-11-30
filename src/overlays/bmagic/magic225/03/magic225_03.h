@@ -19,7 +19,6 @@ extern Callback      g_BMagicTemptationFlashStepHandlers[];
 extern Callback      g_BMagicTemptationActorStepHandlers[];
 /* D_801F03BC: the effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect  g_BMagicTemptationActors[];
-extern MagicModule   g_BMagicModule;
 #define BMAGIC_EFFECT_SLOTS g_BMagicTemptationActors
 #define BMAGIC_EFFECT_COUNT 32
 
