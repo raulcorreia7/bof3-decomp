@@ -1,0 +1,91 @@
+/* The actor movement init and step. */
+#include "engine/slus/slus.h"
+
+/* Seeds the work area from the selected handler entry: the size byte sets the hold counter and the two velocity dividers, and mode 2 instead publishes the direction vector into the movement globals. */
+MATCH s8 Actor_MovementInit(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, s32 flags) {
+    u8  size;
+    s32 absX;
+    s32 absY;
+    u8  span;
+
+    size = g_RouteSpeedScale[((u8*)entry)[4]];
+    if (size == 0) {
+        return 0;
+    }
+    absY               = abs(dir_y);
+    SELF(Actor)->timer = 0;
+    span               = absY;
+    absX               = abs(dir_x);
+    if (absX >= absY) {
+        span = absX;
+    }
+    if (span != 0) {
+        SELF(Actor)->param.unk_0B = span - 1;
+    } else {
+        SELF(Actor)->param.unk_0B = 0;
+    }
+    SELF(Actor)->unk_0A = 16 / size;
+    SELF(Actor)->vel.z  = vz_start << 8;
+
+    if ((u8)(Actor_GetOwner()) != 2) {
+        if (span != 0) {
+            SELF(Actor)->vel.x = (dir_x << 15) / (SELF(Actor)->unk_0A * span);
+            SELF(Actor)->vel.y = (dir_y << 15) / (SELF(Actor)->unk_0A * span);
+        } else {
+            SELF(Actor)->vel.y = 0;
+            SELF(Actor)->vel.x = 0;
+        }
+        SELF(Actor)->unk_04 = 1;
+    } else {
+        g_AreaCameraSpeed           = size * 8;
+        g_AreaCameraHeightDelta     = 0;
+        g_AreaCamera.scroll_x.fixed = g_PartyPos.x.fixed + (dir_x << 15);
+        g_AreaCamera.scroll_y.fixed = g_PartyPos.y.fixed + (dir_y << 15);
+        SELF(Actor)->unk_04         = 2;
+    }
+    return 1;
+}
+
+/* It keeps the larger ground height in the z integer, and when unk_0A runs out it writes 0x10 divided by the byte from g_RouteSpeedScale into unk_0A, or calls Actor_ApplyVelocity and sets unk_04 to 3. */
+MATCH s8 Actor_MovementStep(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags) {
+    Actor* work;
+    s32    speed;
+    s16    height;
+    u8     count;
+    s32    sum;
+
+    work              = SELF(Actor);
+    speed             = work->vel.z;
+    sum               = work->pos.x.fixed;
+    count             = work->unk_0A - 1;
+    work->pos.x.fixed = sum + work->vel.x;
+    work->pos.y.fixed += work->vel.y;
+    COORD_INT(work->pos.z) += work->vel.z >> 8;
+    work->unk_0A = count;
+    work->vel.z  = speed + vz_delta;
+    height       = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
+    if (SELF(Actor)->vel.z < 0 && height > COORD_INT(SELF(Actor)->pos.z)) {
+        COORD_INT(SELF(Actor)->pos.z) = height;
+        if (flags & 0x2) {
+            SELF(Actor)->unk_04 = 0;
+            return 0;
+        }
+    }
+    if (SELF(Actor)->vel.z <= 0 && speed >= 0 && landing_script != GAME_NONE) {
+        if (SELF(Actor)->unk_06 != 6) {
+            SELF(Actor)->mirror = flags & 0x1;
+        }
+        Script_Request(landing_script);
+    }
+    if (SELF(Actor)->unk_0A == 0) {
+        if (SELF(Actor)->param.unk_0B != 0) {
+            SELF(Actor)->unk_0A = 0x10 / g_RouteSpeedScale[FIELD(u8, (void*)entry, 0x4u)];
+            SELF(Actor)->param.unk_0B -= 1;
+        } else {
+            Actor_ApplyVelocity();
+            SELF(Actor)->unk_04 = 3;
+        }
+    }
+    Actor_TurnRampStep((void*)entry);
+    return 1;
+}

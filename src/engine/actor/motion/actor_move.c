@@ -1,0 +1,169 @@
+/* The actor velocity clear and move. */
+#include "engine/game/00/game_00.h"
+
+#include "shared/Actor_ClearVelocity.h"
+
+/* func_801C57B4 */
+MATCH void Actor_Move(void) {
+    SELF(Actor)->pos.x.fixed += SELF(Actor)->vel.x;
+    SELF(Actor)->pos.y.fixed += SELF(Actor)->vel.y;
+    COORD_INT(SELF(Actor)->pos.z) += SELF(Actor)->vel.z;
+}
+
+MATCH void func_801C57F4(void) {
+    SYS_DISPATCH_BYTE(D_801CD568, D_80143F49);
+}
+
+MATCH void func_801C5830(void) {
+}
+
+MATCH void func_801C5838(void) {
+    SYS_DISPATCH_BYTE(D_801CD570, D_80143F4A);
+}
+
+MATCH void func_801C5874(void) {
+    u8*  base;
+    s32* px;
+    s32* py;
+    s32* list;
+    s32  target;
+    u8   sel;
+    s32  dx;
+    s32  dy;
+    s32  range;
+    s32  step;
+
+    base = &D_80143FBD;
+    if (*base != 0) {
+        *base -= 1;
+        return;
+    }
+    list   = FIELD(s32*, g_AreaLoads[g_GameAreaId], 0x1Cu);
+    target = list[D_80143FBF];
+    /* The cells at D_80143FBD are g_Self's interaction_flags and timer. */
+    SELF_SET((Actor*)(base - 0x75));
+    sel        = Script_Run((ScriptState*)(base - 1), target);
+    D_80143F50 = sel;
+    if (base[-1] & 0x8) {
+        base[-1] &= 0xF7;
+        D_80143F49 = 0;
+        D_80143F4A = 0;
+        D_80143F4B = 0;
+        D_80143FC0 = 3;
+        return;
+    }
+    if (sel == GAME_NONE) {
+        if (base[-1] & 0x4) {
+            px    = &g_AreaScrollTargetX;
+            py    = &g_AreaScrollTargetY;
+            dx    = *px - g_PartyX;
+            dy    = *py - g_PartyY;
+            range = ABS(dx);
+            CLAMP_MIN(range, ABS(dy));
+            if (range == 0) {
+                base[-1] &= 0xFB;
+                goto tail;
+            }
+            range *= 2;
+            g_AreaCameraSpeed       = (g_RouteSpeedScale[D_80143FC0] * 8);
+            step                    = (D_80143F84 - (Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY) << 16)) / ((0x80 / g_AreaCameraSpeed) * (range >> 16));
+            g_AreaCameraHeightDelta = 0;
+            D_80143F4A              = 3;
+            g_ScrollHeight          = g_AreaCameraHeight;
+            *px                     = g_PartyX;
+            *py                     = g_PartyY;
+            D_80143F5C              = step;
+            return;
+        }
+        g_AreaScrollTargetX = g_PartyX;
+        g_AreaScrollTargetY = g_PartyY;
+        Area_InitMapRenderer();
+        D_80143F50 = 0;
+    } else {
+        if (base[-1] & 0x20) {
+            D_80143F4A = 2;
+            return;
+        }
+        if (base[-1] & 0x80) {
+            D_80143F4A = 4;
+            return;
+        }
+        if (D_80143FC3 != 0) {
+            D_80143F84 += D_80143F5C;
+            /* FAKE: barrier keeps argument load below the store. */
+            FAKE_BARRIER();
+            Area_ScrollAdvance(g_ScrollHeight);
+            D_80143F4A = 1;
+            return;
+        }
+    }
+tail:
+    D_80143F4A = 0;
+}
+
+MATCH void func_801C5BB8(void) {
+    u8*  flags;
+    s32* value;
+
+    if (g_AreaCameraMoving == 0) {
+        flags = &D_80143FBC;
+        if ((*flags & 0x40) == 0) {
+            Area_ScrollAdvance(Area_HeightSample(g_AreaCamera.scroll_x.fixed, g_AreaCamera.scroll_y.fixed));
+        }
+        D_80143FC3 = 0;
+        D_80143F4A = 0;
+        *flags &= 0xBF;
+        func_801C5874();
+    } else {
+        value = &g_PartyPos.z.fixed;
+        *value += D_80143F5C;
+        Area_ScrollAdvance(COORD_INT(g_PartyPos.z));
+    }
+}
+
+MATCH void func_801C5C7C(void) {
+    u8* flags;
+
+    if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+        flags      = &D_80143FBC;
+        D_80143F4A = 0;
+        *flags &= 0xDF;
+    }
+}
+
+MATCH void func_801C5CB4(void) {
+    u8* addr;
+    u8  val;
+
+    if (g_AreaCameraMoving == 0) {
+        Area_ScrollAdvance(Area_HeightSample(g_AreaCamera.scroll_x.fixed, g_AreaCamera.scroll_y.fixed));
+        addr       = &D_80143FBC;
+        val        = *addr;
+        D_80143F5C = 0;
+        D_80143F50 = 0;
+        D_80143F4A = 0;
+        *addr      = (val & 0xFB);
+        return;
+    }
+    if (D_80143F5C != 0) {
+        D_80143F84 += D_80143F5C;
+        /* Overlap view: upper half of s32 D_80143F84; sibling TU uses both views. */
+        Area_ScrollAdvance(HIH(D_80143F84));
+    }
+}
+
+MATCH void func_801C5D68(void) {
+    s16 value;
+    u8* counter;
+
+    counter = &D_80143F51;
+    if (*counter != 0) {
+        value          = g_ScrollHeight + D_80143F5C;
+        g_ScrollHeight = value;
+        Area_ScrollAdvance(value);
+        (*counter)--;
+        return;
+    }
+    D_80143F4A = 0;
+    D_80143FBC &= 0x7F;
+}

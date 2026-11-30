@@ -1,0 +1,460 @@
+/* The encounter build, pick, roll and placement of party and enemies. */
+#include "engine/game/00/game_00.h"
+
+MATCH s32 Area_EncounterBuild(u8 work_mode, s32 work_index) {
+    s32 result;
+    /* FAKE: both loops' counter; retail keeps it in s2 while the record pointers take s1/s0 (allocation only, no source shape reached it). */
+    FAKE_REG(u8, i, "s2");
+    s32             x;
+    s32             y;
+    s32             reach;
+    u8              type;
+    u8              slot;
+    s32             off;
+    EncounterEnemy* entry;
+    u8*             fields;
+
+    result = 1;
+    SELF_SET(D_801CD8D0);
+    if ((work_mode & BYTE_MASK) >= 4U) {
+        D_801CD8C8 = (D_801CD8C8 + 1) & 0x3;
+    } else {
+        D_801CD8C8 = work_mode;
+    }
+    if ((work_index & BYTE_MASK) == 0) {
+        g_AreaEncounterPlacement.origin.x.fixed = g_AreaCamera.scroll_x.fixed & 0xFFFF8000;
+        g_AreaEncounterPlacement.origin.y.fixed = g_AreaCamera.scroll_y.fixed & 0xFFFF8000;
+    }
+    D_801CD8CC = ((Area_EncounterPick() & BYTE_MASK) * 9) + ENCOUNTER_TABLE_BASE;
+    D_801CD8C0 = Area_EncounterRollEnemies(D_801CD8CC);
+    if (!(D_801CD8C0 & BYTE_MASK)) {
+        return 0;
+    }
+    g_Battle.scroll_dir = D_801CD8C8;
+    if (result & BYTE_MASK) {
+        if (!(Area_EncounterPlaceParty() & BYTE_MASK)) {
+            result = 0;
+        }
+    }
+    if (result & BYTE_MASK) {
+        if ((Area_EncounterPlaceEnemies() << 0x18) == 0) {
+            result = 0;
+        }
+    }
+    if (result & BYTE_MASK) {
+        if (!(func_801C6DCC() & BYTE_MASK)) {
+            result = 0;
+        }
+    }
+    PushMatrix();
+    Camera_SetEncounter(D_801CD8C8);
+    i = 0;
+loop_16:
+    if ((i & BYTE_MASK) < (Party_CountOrder(PARTY_ORDER_BATTLE) & BYTE_MASK)) {
+        type = g_PartyBattleOrder[i & BYTE_MASK];
+        x    = g_AreaEncounterPlacement.party[i & BYTE_MASK].x.fixed;
+        y    = g_AreaEncounterPlacement.party[i & BYTE_MASK].y.fixed;
+        if ((type == 2) || (type == 6)) {
+            reach = 1;
+        } else {
+            reach = 0;
+        }
+        if (!(func_801C7064(x, y, reach, 32) & BYTE_MASK)) {
+            goto block_29;
+        }
+        i += 1;
+        goto loop_16;
+    }
+    entry  = D_801463DC;
+    i      = 0;
+    fields = (u8*)D_801463DC + 8;
+loop_18:
+    slot = fields[-7];
+    off  = slot * ENEMY_STRIDE;
+    if (entry->active != 0) {
+        if (!(func_801C7064(*(s32*)(fields - 4), *(s32*)(fields), ENCOUNTER_ENEMY_AT(off)->reach, ENCOUNTER_ENEMY_AT(off)->height) & BYTE_MASK)) {
+            entry->active = 0;
+            D_801CD8C4 -= 1;
+        }
+        fields += 0xC;
+        goto block_2;
+    }
+    fields += 0xC;
+block_2:
+    i += 1;
+    entry++;
+    if ((u32)(i & BYTE_MASK) < 8U) {
+        goto loop_18;
+    }
+    if (D_801CD8C4 != 0) {
+        PopMatrix();
+        return result;
+    }
+block_29:
+    PopMatrix();
+    return 0;
+}
+
+/* func_801C63B0 */
+MATCH bool Area_EncounterPlaceParty(void) {
+    u8         mode;
+    u8         count;
+    u8         i;
+    u8         j;
+    u8         swapped;
+    PartySlot* slot;
+    u8         a;
+    u8         b;
+    s32        x;
+    s32        y;
+    /* FAKE: retail frame reserves 8 bytes no statement uses. */
+    FAKE_STACK_PADS(u8, 8);
+
+    mode  = g_PartyFormation;
+    count = Party_CountOrder(PARTY_ORDER_BATTLE);
+    slot  = D_801CD944;
+    i     = 0;
+    for (; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
+        s_PartySlotOrder[i] = i;
+        slot->active        = 0;
+        if ((g_CharSlot[g_PartyBattleOrder[i]] == 2) || (g_CharSlot[g_PartyBattleOrder[i]] == 6)) {
+            slot->key = 1;
+        } else {
+            slot->key = 0;
+        }
+        slot++;
+    }
+    swapped = 0;
+    for (i = 0; i < count; i++) {
+        for (j = 0; j < count - i - 1; j++) {
+            a = s_PartySlotOrder[j];
+            b = s_PartySlotOrder[j + 1];
+            if (D_801CD944[a].key < D_801CD944[b].key) {
+                swapped                 = 1;
+                s_PartySlotOrder[j]     = b;
+                s_PartySlotOrder[j + 1] = a;
+            }
+        }
+    }
+    if (swapped) {
+        for (i = 0; i < ARRAY_COUNT(s_EncounterOriginNudges); i++) {
+            x = g_EncounterOriginX + s_EncounterOriginNudges[i].x;
+            y = g_EncounterOriginY + s_EncounterOriginNudges[i].y;
+            if (((func_801C7518(x, y, 1) & BYTE_MASK) != 0) && ((func_801C7824(D_80143F2A, D_80143F2A, FIX_INT(x), FIX_INT(y)) & BYTE_MASK) != 0)) {
+                break;
+            }
+        }
+        g_EncounterOriginX = x;
+        g_EncounterOriginY = y;
+    }
+    for (i = 0; i < count; i++) {
+        if ((func_801C6658(mode, s_PartySlotOrder[i], (u8)(count - 1), D_801CD8C8) & BYTE_MASK) == 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+MATCH bool func_801C6658(s32 table_index, s32 table_slot, s32 entry_index, s32 selection) {
+    u8* entry;
+    s32 arg2b;
+    s32 index;
+    /* FAKE: retail keeps cur_a in s7 while s6 carries sel. */
+    FAKE_REG(s32, cur_a, "s7");
+    s32 cur_b;
+    s32 step_a;
+    s32 step_b;
+    s32 sel;
+    s32 flip;
+    s32 sub;
+    s32 count;
+    s32 new_var;
+    s32 tmp;
+    s32 neg_a;
+    s32 mask_a;
+    s32 neg_b;
+
+    arg2b = entry_index & BYTE_MASK;
+    index = arg2b * arg2b + (table_index & BYTE_MASK);
+    entry = ((table_slot & BYTE_MASK) * 8) + ((u8*)D_80181CA8 + (index * 0x18));
+    cur_a = *(s32*)entry;
+    neg_a = -cur_a;
+    cur_b = *(s32*)(entry + 4);
+    if (neg_a <= 0) {
+        s32 shifted = neg_a >> 0x1F;
+
+        mask_a = -0x8000;
+        step_a = shifted & mask_a;
+    } else {
+        step_a = 0x8000;
+    }
+    neg_b = -(*(s32*)(entry + 4));
+    if (neg_b <= 0) {
+        step_b = (neg_b >> 0x1F) & ~0x7FFF;
+    } else {
+        step_b = 0x8000;
+    }
+    sel = selection;
+    if ((sel & BYTE_MASK) != 2) {
+        s32 two = 2;
+        tmp     = cur_a;
+        do {
+            cur_a  = cur_b;
+            cur_b  = -tmp;
+            tmp    = step_a;
+            step_a = step_b;
+            step_b = -tmp;
+            sel    = (sel + 1) & 0x3;
+            tmp    = cur_a;
+        } while (sel != two);
+    }
+    flip = RANDOM_MASK(1);
+    sel  = 0;
+    sub  = table_slot & BYTE_MASK;
+    do {
+        new_var                                     = g_AreaEncounterPlacement.origin.y.fixed;
+        count                                       = 0;
+        g_AreaEncounterPlacement.party[sub].x.fixed = g_AreaEncounterPlacement.origin.x.fixed + cur_a;
+        g_AreaEncounterPlacement.party[sub].y.fixed = new_var + cur_b;
+        do {
+            if (((func_801C6888(sub) & BYTE_MASK) != 0) && ((func_801C69C8(sub) & BYTE_MASK) != 0)) {
+                D_801CD944[sub].active = 1;
+                return 1;
+            }
+            if ((sel & BYTE_MASK) != flip) {
+                g_AreaEncounterPlacement.party[sub].x.fixed += step_a;
+            } else {
+                g_AreaEncounterPlacement.party[sub].y.fixed += step_b;
+            }
+            count += 1;
+        } while ((count & BYTE_MASK) < 8U);
+        sel += 1;
+    } while ((sel & BYTE_MASK) < 2U);
+    return 0;
+}
+
+MATCH s32 func_801C6888(s32 entity_index) {
+    s32 base_x;
+    s32 base_y;
+    u8  half;
+    s32 count;
+    s32 cand_x;
+    s32 cand_y;
+    u8  cand_half;
+
+    count  = 0;
+    half   = D_801CD944[entity_index & BYTE_MASK].key;
+    base_x = g_AreaEncounterPlacement.party[entity_index & BYTE_MASK].x.fixed;
+    base_y = g_AreaEncounterPlacement.party[entity_index & BYTE_MASK].y.fixed;
+loop:
+    if (((count & BYTE_MASK) != (entity_index & BYTE_MASK)) && (D_801CD944[count & BYTE_MASK].active != 0)) {
+        cand_half = D_801CD944[count & BYTE_MASK].key;
+        cand_x    = g_AreaEncounterPlacement.party[count & BYTE_MASK].x.fixed;
+        cand_y    = g_AreaEncounterPlacement.party[count & BYTE_MASK].y.fixed;
+        if ((func_801C7498(base_x, base_y, cand_x, cand_y, half, cand_half) & BYTE_MASK) == 0) {
+            return 0;
+        }
+    }
+    count += 1;
+    if ((count & BYTE_MASK) < 3u) {
+        goto loop;
+    }
+    return (func_801C7824(COORD_INT(g_AreaEncounterPlacement.origin.x), COORD_INT(g_AreaEncounterPlacement.origin.y), COORD_INT(g_AreaEncounterPlacement.party[entity_index & BYTE_MASK].x),
+                          COORD_INT(g_AreaEncounterPlacement.party[entity_index & BYTE_MASK].y)) &
+            BYTE_MASK) != 0;
+}
+
+MATCH s32 func_801C69C8(s32 record_index) {
+    s32           index;
+    FormationPos* slot;
+    s32           mode;
+    s32           result;
+    /* Retail reserves 0x20 variable bytes and never reads them; the unused array reproduces that frame. */
+    u8            unk_10[0x20];
+
+    index                    = record_index & BYTE_MASK;
+    slot                     = &g_AreaEncounterPlacement.party[index];
+    mode                     = D_801CD944[index].key;
+    result                   = 0;
+    SELF(Actor)->pos.z.fixed = Area_HeightSample(slot->x.fixed, slot->y.fixed) << 16;
+    if ((func_801C7518(slot->x.fixed, slot->y.fixed, mode) & BYTE_MASK) != 0) {
+        result = Actor_FindInRange(slot->x.fixed, slot->y.fixed, mode) == -1;
+    }
+    return result;
+}
+
+/* func_801C6A7C */
+MATCH s32 Area_EncounterPick(void) {
+    s32 sum;
+    u8* base;
+    s32 index;
+    u8  limit;
+    s32 masked;
+
+    limit  = (RANDOM_MASK(0xF)) + 1;
+    sum    = 0;
+    base   = MEM_PTR(u8, 0x800E4000u);
+    index  = 0;
+    masked = limit & BYTE_MASK;
+loop:
+    sum += base[8];
+    if ((sum & BYTE_MASK) < (u32)masked) {
+        index += 1;
+        base += 9;
+        if ((index & BYTE_MASK) < 8U) {
+            goto loop;
+        }
+        return 0;
+    }
+    return (index & BYTE_MASK);
+}
+
+/* func_801C6AEC */
+MATCH s32 Area_EncounterRollEnemies(s32 candidate_id) {
+    s32             slot;
+    s32             index;
+    s32             kept;
+    s32             id_table;
+    EncounterEnemy* entry;
+    u8              id;
+
+    id_table = candidate_id;
+    kept     = 0;
+    entry    = D_801463DC;
+    index    = 0;
+    do {
+        slot      = index & BYTE_MASK;
+        id        = *(u8*)(id_table + slot);
+        entry->id = id;
+        if (id != GAME_NONE) {
+            if ((RANDOM_MASK(0xF) + 1) <= s_EncounterSpawnChances[slot]) {
+                entry->active = 1;
+                kept += 1;
+            } else {
+                entry->active = 0;
+            }
+        } else {
+            entry->active = 0;
+        }
+        index += 1;
+        entry++;
+    } while ((index & BYTE_MASK) < 8U);
+    return kept & BYTE_MASK;
+}
+
+/* func_801C6BB4 */
+MATCH bool Area_EncounterPlaceEnemies(void) {
+    EncounterEnemy* entry;
+    Enemy*          type;
+    s16             index;
+    s16             i;
+    s16             slot;
+    s32             x;
+    s32             y;
+    s32             tmp;
+
+    entry      = D_801463DC;
+    index      = 0;
+    D_801CD8C4 = 0;
+    do {
+        if (entry->active) {
+            i    = D_801CD8C8;
+            slot = D_801CD8C4 + ((D_801CD8C0 * (D_801CD8C0 - 1)) >> 1);
+            y    = s_EncounterEnemyOffsets[slot].y;
+            x    = s_EncounterEnemyOffsets[slot].x + TO_COORD(5);
+            type = ENCOUNTER_ENEMIES + entry->id;
+            while (i != 0) {
+                tmp = x;
+                x   = y;
+                y   = -tmp;
+                i   = (i + 1) & 0x3;
+            }
+            for (i = 0; i < ENTITY_SPAWN_SEARCH_COUNT; i++) {
+                entry->pos.x = g_EncounterOriginX + x + (s_EncounterSpawnOffsets[i].x << 15);
+                entry->pos.y = g_EncounterOriginY + y + (s_EncounterSpawnOffsets[i].y << 15);
+                if ((func_801C7518(entry->pos.x, entry->pos.y, type->reach) & BYTE_MASK) && (func_801C6EE0((u8)index, entry->pos.x, entry->pos.y, type->reach) & BYTE_MASK)) {
+                    D_801CD8C4++;
+                    break;
+                }
+            }
+            if (i == ENTITY_SPAWN_SEARCH_COUNT) {
+                entry->active = 0;
+            }
+        }
+        entry++;
+        index++;
+    } while (index < 8);
+    return D_801CD8C4 != 0;
+}
+
+MATCH bool func_801C6DCC(void) {
+    s16             outer;
+    s16             inner;
+    u8              flag;
+    EncounterEnemy* record;
+    u8*             field;
+
+    record     = D_801463DC;
+    outer      = 0;
+    field      = (u8*)D_801463DC + 0xA;
+    D_801CD8C4 = 0;
+    do {
+        flag = 0;
+        if (record->active != 0) {
+            inner = 0;
+            for (;;) {
+                if (inner >= (Party_CountOrder(PARTY_ORDER_BATTLE) & BYTE_MASK)) {
+                    break;
+                }
+                if ((func_801C7824(COORD_INT(g_AreaEncounterPlacement.party[inner].x), COORD_INT(g_AreaEncounterPlacement.party[inner].y), *(s16*)(field - 4), *(s16*)field) & BYTE_MASK) != 0) {
+                    flag = 1;
+                    D_801CD8C4 += 1;
+                    break;
+                }
+                inner += 1;
+            }
+            record->active = flag;
+        }
+        field += 0xC;
+        outer += 1;
+        record++;
+    } while (outer < 8);
+    return D_801CD8C4 != 0;
+}
+
+MATCH bool func_801C6EE0(s32 entry_count, s32 pos_x, s32 pos_y, s32 reach) {
+    s32             index;
+    s32             count;
+    s32             probe_reach;
+    u8*             fields;
+    EncounterEnemy* entry;
+
+    entry       = D_801463DC;
+    index       = 0;
+    count       = entry_count;
+    probe_reach = reach;
+    if (count & BYTE_MASK) {
+        fields = (u8*)D_801463DC + 8;
+    loop_2:
+        if (entry->active != 0) {
+            u8 slot;
+
+            slot = fields[-7];
+            if (!(func_801C7498(pos_x, pos_y, *(s32*)(fields - 4), *(s32*)(fields), probe_reach & BYTE_MASK, ENCOUNTER_ENEMIES[slot].reach) & BYTE_MASK)) {
+                return 0;
+            }
+            fields += 0xC;
+            goto block_6;
+        }
+        fields += 0xC;
+    block_6:
+        index += 1;
+        entry++;
+        if ((index & BYTE_MASK) >= (u32)(count & BYTE_MASK)) {
+            goto block_7;
+        }
+        goto loop_2;
+    }
+block_7:
+    return 1;
+}
