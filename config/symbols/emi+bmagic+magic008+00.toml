@@ -19,10 +19,10 @@ g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle m
 g_BMagicSkillStrikeThreeBlowsStepHandlers = { addr = 0x801EEC40, source = "table of BMagic_SkillStrikeThreeBlowsUpdate: the routine its step byte selects" }
 g_BMagicSkillStrikeModeHandlers = { addr = 0x801EEC4C, source = "The mode routines of the skill strike task: Init, the wait for the strike effect and the follow-up launch, then the start-on-zero-tick end." }
 D_801EEC58 = { addr = 0x801EEC58, source = "Six step handlers of the magic008 effect, copied to the stack and run by header.step (byte 0x02) from func_801F0294." }
-D_801EEC70 = { addr = 0x801EEC70, type = "Magic008ThirdStepRoutines", source = "Five step handlers of the magic008 effect, copied to the stack and run by header.step (byte 0x02) from func_801F0568." }
+D_801EEC70 = { addr = 0x801EEC70, type = "Magic008ThirdStepHandlers", source = "Five step handlers of the magic008 effect, copied to the stack and run by header.step (byte 0x02) from func_801F0568." }
 g_BMagicSkillStrikeStepHandlers = { addr = 0x801EEC84, source = "The step routines of the strike effect: Start, Swing, Hit, End." }
-g_BMagicSkillStrikeTwoBlowsStepHandlers = { addr = 0x801EECAC, type = "Magic008EarlyStepRoutines", source = "table of BMagic_SkillStrikeTwoBlowsRun: the routine its step byte selects" }
-D_801EECC8 = { addr = 0x801EECC8, type = "Magic008StepRoutines", source = "Ten step handlers of the magic008 effect, copied to the stack and run by header.step (byte 0x02) from func_801F1708." }
+g_BMagicSkillStrikeTwoBlowsStepHandlers = { addr = 0x801EECAC, type = "Magic008EarlyStepHandlers", source = "table of BMagic_SkillStrikeTwoBlowsRun: the routine its step byte selects" }
+D_801EECC8 = { addr = 0x801EECC8, type = "Magic008StepHandlers", source = "Ten step handlers of the magic008 effect, copied to the stack and run by header.step (byte 0x02) from func_801F1708." }
 BMagic_SkillStrikeGrowUpdate = { addr = 0x801EECF0, type = "func", source = "Runs the step routines of the grow variant of the skill strike on the caster." }
 BMagic_SkillStrikeGrowInit = { addr = 0x801EED5C, type = "func", source = "Starts the grow variant of the skill strike: places the caster, selects its battle script and spawns the grow effect." }
 Effect_StartPlaying = { addr = 0x801EEFDC, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic008 (Gambit, Mind Flay, Blind…)." }

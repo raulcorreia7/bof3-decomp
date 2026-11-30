@@ -10,7 +10,7 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", size = 0x8C0, source = "Battle enemy battlers, one per enemy slot." }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-D_801EEC1C = { addr = 0x801EEC1C, type = "Magic074StepRoutines", source = "Step handlers of magic074, run by header.step (byte 0x02) from func_801EF754." }
+D_801EEC1C = { addr = 0x801EEC1C, type = "Magic074StepHandlers", source = "Step handlers of magic074, run by header.step (byte 0x02) from func_801EF754." }
 BMagic_VigorTask = { addr = 0x801EEC28, type = "func", source = "Vigor effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_VigorSpawn = { addr = 0x801EED18, type = "func", source = "Vigor effect routine: spawn. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_StartOnZeroTick = { addr = 0x801EEF50, type = "func", source = "When the effect ticker (byte 0x0B) is zero raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic074 (Vigor)." }

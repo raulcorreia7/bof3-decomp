@@ -10,7 +10,7 @@ g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true, source = "The enemy b
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 g_BMagicBonebreakStepHandlers = { addr = 0x801EEC04, type = "Magic021Steps", source = "table of BMagic_BonebreakTask: the routine its step byte selects" }
-D_801EEC10 = { addr = 0x801EEC10, type = "BMagicEffectStepRoutines", source = "Six step handlers of magic021, run by header.step (byte 0x02) from func_801EF020." }
+D_801EEC10 = { addr = 0x801EEC10, type = "BMagicEffectStepHandlers", source = "Six step handlers of magic021, run by header.step (byte 0x02) from func_801EF020." }
 BMagic_BonebreakTask = { addr = 0x801EEC28, type = "func", source = "Bonebreak effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_ReleaseActiveBattlerOnTickerZero = { addr = 0x801EEF38, type = "func", source = "When the effect ticker (byte 0x0B) is zero advances the active battler's script (Battle_SelectActiveBattlerScript), clears its busy flag and advances header.mode (byte 0x01) in magic021 (Bonebreak)." }
 Effect_StartPlaying = { addr = 0x801EEFA8, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic021 (Bonebreak)." }
