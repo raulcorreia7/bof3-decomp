@@ -317,7 +317,7 @@ MATCH void Battle_PlayActionSound(void) {
 
 /* Queues a battler action record from the local or enemy work entry and copies its target offsets and stage id. */
 MATCH void func_800AB910(void) {
-    PartyMember* self;
+    PartyMember* work;
     PartyMember* current;
     u8           slot;
     u8           target;
@@ -339,19 +339,19 @@ MATCH void func_800AB910(void) {
             g_BattleEffects[slot].detail.sound = ENEMY_COMBATANT(target).unk_F1;
         }
     }
-    self = SELF(PartyMember);
-    if ((u32)self->slot < 3) {
+    work = SELF(PartyMember);
+    if ((u32)work->slot < 3) {
         current                        = g_Game.current;
-        g_BattleEffects[slot].screen_x = self->screen_x.value + (s8)g_BattlePanelOffsets[current->chr.character_id * 8 + self->facing * 2];
-        panel_index                    = self->facing * 2 + current->chr.character_id * 8;
-        g_BattleEffects[slot].screen_y = self->screen_y.value + (s8)g_BattlePanelOffsets[panel_index + 1];
-        g_BattleEffects[slot].depth    = self->depth;
-        g_BattleEffects[slot].facing   = g_Game.members[self->slot].facing;
+        g_BattleEffects[slot].screen_x = work->screen_x.value + (s8)g_BattlePanelOffsets[current->chr.character_id * 8 + work->facing * 2];
+        panel_index                    = work->facing * 2 + current->chr.character_id * 8;
+        g_BattleEffects[slot].screen_y = work->screen_y.value + (s8)g_BattlePanelOffsets[panel_index + 1];
+        g_BattleEffects[slot].depth    = work->depth;
+        g_BattleEffects[slot].facing   = g_Game.members[work->slot].facing;
     } else {
-        g_BattleEffects[slot].screen_x = self->screen_x.value + g_BattleCurrentEnemy->panel_offset_x;
-        g_BattleEffects[slot].screen_y = self->screen_y.value + g_BattleCurrentEnemy->panel_offset_y;
-        g_BattleEffects[slot].depth    = self->depth;
-        g_BattleEffects[slot].facing   = ENEMY_COMBATANT(self->slot).unk_08;
+        g_BattleEffects[slot].screen_x = work->screen_x.value + g_BattleCurrentEnemy->panel_offset_x;
+        g_BattleEffects[slot].screen_y = work->screen_y.value + g_BattleCurrentEnemy->panel_offset_y;
+        g_BattleEffects[slot].depth    = work->depth;
+        g_BattleEffects[slot].facing   = ENEMY_COMBATANT(work->slot).unk_08;
     }
 }
 

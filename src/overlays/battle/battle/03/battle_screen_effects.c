@@ -87,7 +87,7 @@ MATCH void Battle_UpdatePoseActor(void) {
 
 /* func_801E679C */
 MATCH static void Battle_StartPoseActor(void) {
-    PartyMember* self;
+    PartyMember* work;
     u8*          table;
 
     SELF(PartyMember)->unk_29 = 0;
@@ -96,9 +96,9 @@ MATCH static void Battle_StartPoseActor(void) {
     SELF(PartyMember)->unk_24 = 0x84;
     SELF(PartyMember)->unk_27 = D_801EB4A4[SELF(PartyMember)->fade.index] + 0xB0;
     SELF(PartyMember)->unk_28 = 0;
-    self                      = SELF(PartyMember);
-    self->unk_2B              = 0;
-    self->unk_2C.value        = 0;
+    work                      = SELF(PartyMember);
+    work->unk_2B              = 0;
+    work->unk_2C.value        = 0;
     if (SELF(PartyMember)->fade.index != 6) {
         if ((u32)(SELF(PartyMember)->facing - 1) < 2) {
             SELF(PartyMember)->unk_2A = 1;
@@ -135,11 +135,11 @@ MATCH void Battle_UpdateScreenFade(void) {
 
 /* func_801E6990 */
 MATCH void Battle_StartScreenFade(void) {
-    PartyMember* self;
+    PartyMember* work;
 
     SELF(PartyMember)->arg.count = 0;
-    self                         = SELF(PartyMember);
-    self->header.mode++;
+    work                         = SELF(PartyMember);
+    work->header.mode++;
 }
 
 /* func_801E69C0 */
@@ -161,13 +161,13 @@ MATCH void Battle_RaiseScreenFade(void) {
 
 /* func_801E6A54 */
 MATCH void Battle_HoldScreenFade(void) {
-    volatile PartyMember* self;
+    volatile PartyMember* work;
     u8                    value;
 
     ScratchPad* sp;
 
-    self               = SELF(PartyMember);
-    value              = self->arg.count;
+    work               = SELF(PartyMember);
+    value              = work->arg.count;
     sp                 = SPAD(0u);
     sp->cells.bytes[2] = value;
     sp->cells.bytes[1] = value;
