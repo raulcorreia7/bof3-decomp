@@ -25,11 +25,11 @@ extern Callback g_BMagicWallOfFireTargetStepRoutines[];
 /* D_801F04E4 */
 extern Callback g_BMagicWallOfFireSlotModeRoutines[];
 
-/* D_801F04FC */
-extern Callback g_BMagicWallOfFireGlowStepRoutines[];
-
 /* D_801F04EC */
-extern Callback     g_BMagicWallOfFireFlameStepRoutines[];
+extern Callback g_BMagicWallOfFireFlameStepRoutines[];
+
+/* D_801F04FC */
+extern Callback     g_BMagicWallOfFireGlowStepRoutines[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 /* D_801F050C */
 extern BattleEffect g_BMagicWallOfFireEffects[];

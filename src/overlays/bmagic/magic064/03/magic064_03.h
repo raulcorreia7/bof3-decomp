@@ -58,12 +58,12 @@ ASSERT_SIZE(Magic064Ring, 0x1C);
 /* The 0xC0 rings; func_801F009C runs each live one through D_801F28B4. */
 #define MAGIC064_RING_COUNT 0xC0
 
+extern u16 D_80149336;
+/* D_8014933D */
+extern u8  g_AreaCellPacketCount;
+
 extern Magic064Ring  D_801F13B4[MAGIC064_RING_COUNT];
 extern Magic064Ring* D_801F28B4;
-
-extern u16         D_80149336;
-/* D_8014933D */
-extern u8          g_AreaCellPacketCount;
-extern MagicModule g_BMagicModule;
+extern MagicModule   g_BMagicModule;
 
 #endif
