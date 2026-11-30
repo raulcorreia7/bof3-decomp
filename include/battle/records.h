@@ -409,8 +409,8 @@ typedef struct EnemyBattler {
     u8                  triggered_events; /* +0xE1 one bit per event packet already applied */
     s8                  panel_offset_x;   /* +0xE2 added to the panel's screen x, as the party's g_BattlePanelOffsets entry */
     s8                  panel_offset_y;   /* +0xE3 added to the panel's screen y */
-    EnemyScriptCallback unk_E4;
-    u16*                unk_E8;
+    EnemyScriptCallback script_handler;   /* +0xE4 the enemy script routine; mode 0, 1 or 2 selects the phase */
+    u16*                sound_ids;        /* +0xE8 the sound effect ids the script plays, read as Battle_PlayEnemySE(sound_ids[n]) */
     u8*                 script;
     u8                  unk_F0;
     u8                  unk_F1;
@@ -454,15 +454,15 @@ ASSERT_OFFSET(EnemyBattler, hp, 0x94);
 ASSERT_OFFSET(EnemyBattler, stats, 0xA0);
 ASSERT_OFFSET(EnemyBattler, base, 0xC0);
 ASSERT_OFFSET(EnemyBattler, type, 0xE0);
-ASSERT_OFFSET(EnemyBattler, unk_E8, 0xE8);
+ASSERT_OFFSET(EnemyBattler, sound_ids, 0xE8);
 ASSERT_OFFSET(EnemyBattler, turn, 0xF4);
 ASSERT_SIZE(EnemyBattler, 0x118);
 
 /* Point a boss enemy at its script, event handler and step table. */
-static inline void EnemyBattler_SetScript(EnemyBattler* enemy, u8* script, EnemyScriptCallback handler, u16* steps) {
-    enemy->script = script;
-    enemy->unk_E4 = handler;
-    enemy->unk_E8 = steps;
+static inline void EnemyBattler_SetScript(EnemyBattler* enemy, u8* script, EnemyScriptCallback handler, u16* sound_ids) {
+    enemy->script         = script;
+    enemy->script_handler = handler;
+    enemy->sound_ids      = sound_ids;
 }
 
 /* The type walk: `D_8014833A[i]` is the owner table's record `i` seen at +0x07

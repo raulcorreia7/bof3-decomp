@@ -14,7 +14,7 @@ extern u16 D_800C1FB4[];
 
 /* func_800AC7D0 */
 s32 Battle_FindActorByEntry(u8 entry_id);
-/* The enemy-work mode dispatch each installer publishes at unk_E4. */
+/* The enemy-work mode dispatch each installer publishes at script_handler. */
 /* sig-kept: the retail caller tests the result unextended; the engine's s8 return adds an sll/sra. */
 s32 Actor_Run(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 landing_flags);
 

@@ -65,7 +65,7 @@ MATCH static void func_800C1A08(void) {
 
     saved               = (SELF(PartyMember));
     (SELF(PartyMember)) = D_801EC2E0->target.party;
-    Battle_PlayEnemySE((*g_BattleCurrentEnemy->unk_E8 + 4) & HALF_MASK);
+    Battle_PlayEnemySE((*g_BattleCurrentEnemy->sound_ids + 4) & HALF_MASK);
     Script_Select(2U);
     (SELF(PartyMember)) = saved;
     saved->header.mode += 1;

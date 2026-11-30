@@ -19,9 +19,9 @@ static void Boss_EndBattle(void);
 
 /* func_800C1848 */
 MATCH static void Boss_InitEnemyScript(void) {
-    g_BattleCurrentEnemy->script = g_BossEnemyScript;
-    g_BattleCurrentEnemy->unk_E4 = Boss_AmmoniteRunEnemyScriptMode;
-    g_BattleCurrentEnemy->unk_E8 = g_BossEnemyActions;
+    g_BattleCurrentEnemy->script         = g_BossEnemyScript;
+    g_BattleCurrentEnemy->script_handler = Boss_AmmoniteRunEnemyScriptMode;
+    g_BattleCurrentEnemy->sound_ids      = g_BossEnemyActions;
     g_BattleCurrentEnemy->turn.action_flags.value |= BATTLER_ACTION_OWN_MODE;
     SELF(PartyMember)->header.mode = 2;
     Script_AnimStepLoop();

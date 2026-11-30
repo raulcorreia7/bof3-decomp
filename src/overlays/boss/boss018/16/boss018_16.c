@@ -123,10 +123,10 @@ MATCH static void func_800C1BC8(void) {
     } else {
         SYS_SetFlag(g_SceneFlags, 55U);
     }
-    g_BattleCurrentEnemy->script   = &D_800C2C50;
-    g_BattleCurrentEnemy->unk_E4   = Boss_EnemyScriptMode3;
-    g_BattleCurrentEnemy->unk_E8   = &D_800C2C9C;
-    SELF(PartyMember)->header.mode = 2;
+    g_BattleCurrentEnemy->script         = &D_800C2C50;
+    g_BattleCurrentEnemy->script_handler = Boss_EnemyScriptMode3;
+    g_BattleCurrentEnemy->sound_ids      = &D_800C2C9C;
+    SELF(PartyMember)->header.mode       = 2;
     Script_AnimStepLoop();
 }
 
@@ -180,9 +180,9 @@ MATCH void func_800C1DC4(void) {
     } else {
         g_BattleCurrentEnemy->script = D_800C2C5C;
     }
-    g_BattleCurrentEnemy->unk_E4   = Boss_EnemyScriptMode4;
-    g_BattleCurrentEnemy->unk_E8   = &D_800C2CA4;
-    SELF(PartyMember)->header.mode = 2;
+    g_BattleCurrentEnemy->script_handler = Boss_EnemyScriptMode4;
+    g_BattleCurrentEnemy->sound_ids      = &D_800C2CA4;
+    SELF(PartyMember)->header.mode       = 2;
     Script_AnimStepLoop();
 }
 

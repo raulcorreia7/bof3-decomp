@@ -41,7 +41,7 @@ MATCH static void func_800C1980(void) {
     PartyMember* member;
 
     if (--SELF(PartyMember)->arg.count == 0) {
-        Battle_PlayEnemySE(*g_BattleCurrentEnemy->unk_E8);
+        Battle_PlayEnemySE(*g_BattleCurrentEnemy->sound_ids);
     }
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
     if (SELF(PartyMember)->pos.x.fixed == SELF(PartyMember)->work[3]) {

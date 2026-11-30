@@ -16,10 +16,10 @@ MATCH static void Boss_RunMode(void) {
 }
 
 MATCH void func_800C1860(void) {
-    g_BattleCurrentEnemy->script   = &D_800C25D8;
-    g_BattleCurrentEnemy->unk_E4   = func_800C18FC;
-    g_BattleCurrentEnemy->unk_E8   = &D_800C2608;
-    SELF(PartyMember)->header.mode = 2;
+    g_BattleCurrentEnemy->script         = &D_800C25D8;
+    g_BattleCurrentEnemy->script_handler = func_800C18FC;
+    g_BattleCurrentEnemy->sound_ids      = &D_800C2608;
+    SELF(PartyMember)->header.mode       = 2;
     if (g_Battle.encounter == 0xD) {
         g_BattleCurrentEnemy->base.max_hp  = 0xFFFF;
         g_BattleCurrentEnemy->stats.max_hp = 0xFFFF;
@@ -79,10 +79,10 @@ MATCH static void Boss_RunMode_800C1A34(void) {
 }
 
 MATCH static void func_800C1A78(void) {
-    g_BattleCurrentEnemy->script   = &D_800C25E4;
-    g_BattleCurrentEnemy->unk_E4   = Boss_EnemyScriptMode;
-    g_BattleCurrentEnemy->unk_E8   = &D_800C2610;
-    SELF(PartyMember)->header.mode = 2;
+    g_BattleCurrentEnemy->script         = &D_800C25E4;
+    g_BattleCurrentEnemy->script_handler = Boss_EnemyScriptMode;
+    g_BattleCurrentEnemy->sound_ids      = &D_800C2610;
+    SELF(PartyMember)->header.mode       = 2;
     if (g_Battle.encounter == 0xD) {
         g_BattleCurrentEnemy->base.max_hp  = 0xFFFF;
         g_BattleCurrentEnemy->stats.max_hp = 0xFFFF;
@@ -159,8 +159,8 @@ MATCH static void func_800C1D08(void) {
 
     work                           = g_BattleCurrentEnemy;
     work->script                   = D_800C25F0;
-    work->unk_E4                   = Boss_EnemyScriptModeEnemy2;
-    work->unk_E8                   = D_800C2618;
+    work->script_handler           = Boss_EnemyScriptModeEnemy2;
+    work->sound_ids                = D_800C2618;
     SELF(PartyMember)->facing      = FACING_UP;
     SELF(PartyMember)->header.mode = 2;
 }
