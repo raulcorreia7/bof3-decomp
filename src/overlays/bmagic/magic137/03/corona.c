@@ -60,7 +60,7 @@ MATCH static void BMagic_CoronaStart(void) {
 
 /* func_801EEF64 */
 MATCH static void BMagic_CoronaEnd(void) {
-    if (SELF(PartyMember)->param.phase == 0) {
+    if (SELF(PartyMember)->param.tick == 0) {
         Battle_MarkDamaged(g_Battle.target_selector);
         SELF(PartyMember)->arg.count = 30;
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
@@ -107,11 +107,11 @@ MATCH static void BMagic_CoronaRayStart(void) {
 MATCH static void BMagic_ChillRayGrow(void) {
     PartyMember* work = SELF(PartyMember);
     u8           count;
-    u8           phase = work->param.phase;
+    u8           phase = work->param.tick;
     u8           timer;
     phase += 1;
-    timer             = work->arg.count;
-    work->param.phase = phase + (timer >> 6);
+    timer            = work->arg.count;
+    work->param.tick = phase + (timer >> 6);
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->timer += 1;
     }
@@ -125,11 +125,11 @@ MATCH static void BMagic_ChillRayGrow(void) {
 MATCH static void func_801EF21C(void) {
     PartyMember* work = SELF(PartyMember);
     u8           count;
-    u8           phase = work->param.phase;
+    u8           phase = work->param.tick;
     u8           timer;
     phase += 1;
-    timer             = work->arg.count;
-    work->param.phase = phase + (timer >> 6);
+    timer            = work->arg.count;
+    work->param.tick = phase + (timer >> 6);
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->timer -= 1;
     }
@@ -255,8 +255,8 @@ MATCH static void BMagic_CoronaFlashDraw(void) {
 
 /* func_801F001C */
 MATCH static void BMagic_CoronaEnemyStart(void) {
-    SELF(PartyMember)->param.phase = 0;
-    SELF(PartyMember)->arg.count   = 0;
+    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->arg.count  = 0;
     Script_Select(3);
     Script_AnimStepLoop();
     Area_AddActor();

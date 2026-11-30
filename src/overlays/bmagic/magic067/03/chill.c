@@ -75,7 +75,7 @@ MATCH static void BMagic_ChillStart(void) {
 
 /* func_801EEFA4 */
 MATCH static void BMagic_ChillWaitChildren(void) {
-    if (SELF(PartyMember)->param.phase == 0) {
+    if (SELF(PartyMember)->param.tick == 0) {
         Battle_MarkDamaged(g_Battle.target_selector);
         SELF(PartyMember)->arg.count = 0x1E;
         SELF(PartyMember)->header.mode += 1;
@@ -170,9 +170,9 @@ MATCH static void BMagic_ChillRayGrow(void) {
     s32 count;
     u8  count_next;
 
-    count = SELF(PartyMember)->param.phase + 1;
+    count = SELF(PartyMember)->param.tick + 1;
     count += SELF(PartyMember)->arg.count >> 6;
-    SELF(PartyMember)->param.phase = count;
+    SELF(PartyMember)->param.tick = count;
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->timer += 1;
     }
@@ -187,9 +187,9 @@ MATCH static void func_801EF4F4(void) {
     s32 count;
     u8  count_next;
 
-    count = SELF(PartyMember)->param.phase + 1;
+    count = SELF(PartyMember)->param.tick + 1;
     count += SELF(PartyMember)->arg.count >> 6;
-    SELF(PartyMember)->param.phase = count;
+    SELF(PartyMember)->param.tick = count;
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->timer -= 1;
     }
@@ -326,8 +326,8 @@ MATCH static void BMagic_ChillEnemyRun(void) {
 
 /* func_801F03EC */
 MATCH static void BMagic_ChillEnemyStart(void) {
-    SELF(PartyMember)->param.phase = 0;
-    SELF(PartyMember)->arg.count   = 0;
+    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->arg.count  = 0;
     Script_Select(3);
     SELF(PartyMember)->header.step++;
 }
