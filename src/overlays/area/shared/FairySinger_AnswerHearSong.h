@@ -1,7 +1,7 @@
 #include "menu/gameui.h"
 
 /* func_801F3EB4, func_801F3260 */
-MATCH void FairySinger_AnswerHearSong(void) {
+MATCH static void FairySinger_AnswerHearSong(void) {
     if (MENU_SELECTION_IDLE()) {
         MESSAGE_REQUEST_CLEAR();
         D_801F2944 = 0;

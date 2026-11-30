@@ -5,13 +5,13 @@
 /* area146's code in link order: one translation unit for the whole .text run. */
 
 /* func_801F2C04 */
-MATCH s32 Area_EnterRelayPointPortal(void) {
+MATCH static s32 Area_EnterRelayPointPortal(void) {
     Game_RequestAreaChange(AREA_ID_RELAY_POINT_A_PORTAL, TO_COORD(12) + COORD_HALF, TO_COORD(88), AREA_ENTRY_MAP_LOADING | FACING_UP);
 }
 
 #include "overlays/area/shared/Actor_RunAreaStep.h"
 
-MATCH void func_801F2C68(void) {
+MATCH static void func_801F2C68(void) {
     g_Game.current->status.field.flags.unsigned_value &= 0xFE;
     SELF(Actor)->draw_layer = g_AreaDrawMode;
 }
@@ -31,18 +31,20 @@ MATCH s32 func_801F2C9C(s32 x, s32 y) {
 }
 
 /* func_801F2D50 */
-MATCH void Area_ContainerYardStartEvent2CSelection4(void) {
+MATCH static void Area_ContainerYardStartEvent2CSelection4(void) {
     Scene_StartEvent(0x2C, 0);
     g_SceneEventState.selection = 4;
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2D90 */
-MATCH void Area_RunMode(void) {
+MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
 #include "overlays/area/shared/Actor_SnapToGround.h"
+
+static void Area_DrawLightPillar(s32* pos);
 #include "overlays/area/shared/Area_DrawActorLightPillar.h"
 #include "overlays/area/shared/Area_DrawLightPillar.h"
 

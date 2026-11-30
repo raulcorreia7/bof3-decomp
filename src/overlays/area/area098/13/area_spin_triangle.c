@@ -5,7 +5,7 @@
 
 #include "shared/Area_DrawSpinTriangle.h"
 
-MATCH void Area_DrawSpinTriangle(const SpinEffect* spin) {
+MATCH static void Area_DrawSpinTriangle(const SpinEffect* spin) {
     Area_DrawSpinTriangleOn(spin, 2);
 }
 
@@ -18,7 +18,7 @@ MATCH void Area_DeisBurstDrawShards(void) {
     AREA_DRAW_SLOT_RECORDS(func_801F5580);
 }
 
-MATCH void func_801F59F4(void) {
+MATCH static void func_801F59F4(void) {
     MESSAGE_REQUEST_CLEAR();
     SYS_SetFlag(D_8014554C, 9);
     if (MENU_SELECTION_IDLE()) {
@@ -30,27 +30,27 @@ MATCH void func_801F59F4(void) {
 }
 
 /* func_801F5A68 */
-MATCH void Area_AnswerMasterSubStep3(void) {
+MATCH static void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
 /* func_801F5A98 */
-MATCH void Area_AnswerMasterSubStep5(void) {
+MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }
 
 /* func_801F5AC8 */
-MATCH void Area_AnswerDeisComeBackSometime(void) {
+MATCH static void Area_AnswerDeisComeBackSometime(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA098_COME_BACK_SOMETIME);
 }
 
 /* func_801F5B0C */
-MATCH void Area_AnswerComeBackSometime(void) {
+MATCH static void Area_AnswerComeBackSometime(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA098_COME_BACK_SOMETIME);
 }
 
 /* func_801F5B50 */
-MATCH void Area_StartEvent2D(void) {
+MATCH static void Area_StartEvent2D(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(0x2D, 0);
@@ -58,7 +58,7 @@ MATCH void Area_StartEvent2D(void) {
 }
 
 /* func_801F5BA0 */
-MATCH void Area_DeisSpawnType37(void) {
+MATCH static void Area_DeisSpawnType37(void) {
     SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
     if (SELF(Actor)->param.actor_slot == GAME_NONE) {
         return;
@@ -77,7 +77,7 @@ MATCH void Area_DeisSpawnType37(void) {
 }
 
 /* func_801F5DD0 */
-MATCH void Area_DeisInitCells(void) {
+MATCH static void Area_DeisInitCells(void) {
     u8 i;
 
     for (i = 0; i < 4; i++) {
@@ -100,7 +100,7 @@ MATCH void func_801F5E1C(void) {
     }
 }
 
-MATCH s32 func_801F5EBC(void) {
+MATCH static s32 func_801F5EBC(void) {
     /* FAKE: the product needs the retail temporary registers. */
     FAKE_REG(s32, step, "v1");
     FAKE_REG(s32, part, "a0");

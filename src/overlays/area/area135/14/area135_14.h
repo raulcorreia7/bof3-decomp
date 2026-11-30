@@ -48,14 +48,8 @@ extern u8  D_801F69AF;
 extern u8  g_SceneActorSlot;
 
 /* Places the task at the area focus point and reads the height there. */
-/* func_801F32A0 */
-void Area_BlackShipMarkersPlace(s32 value);
 /* Draws the cross of lines at a world point, tinted by the task red. */
-/* func_801F3308 */
-void Area_BlackShipMarkersDrawCross(s32 x, s32 y, s32 z, s32 semitrans);
 /* Whether a party member stands at the cell. */
-/* func_801F60E0 */
-bool Area_BlackShipTestPartyInZone(void);
 
 /* D_801F6218 */
 extern Callback g_AreaBlackShipPanelHandlers[];
@@ -103,26 +97,7 @@ extern Callback g_AreaBlackShipQueueHandlers[];
 /* D_801F6B40 */
 extern Callback g_AreaBlackShipWalkHandlers[];
 /* Sets a texture window rectangle and adds it to the area cell. */
-void            func_801F3004(s32 x, s32 y, s32 width, s32 height);
-/* func_801F37C4 */
-void            Area_BlackShipPanelMessage(void);
-/* func_801F3830 */
-void            Area_BlackShipPanelDrawPiece(s32 texture, s32 cell);
-/* func_801F3CA8 */
-void            Area_BlackShipGateDraw(void);
-/* func_801F5208 */
-s32             Area_BlackShipStepTrigger(s32 x, s32 y);
-s32             func_801F5BCC(s16 height);
-/* func_801F5C60 */
-u8              Area_BlackShipFindActorAtCell(s32 x, s32 y);
-/* func_801F5D1C */
-u8              Area_BlackShipFindFreeRow(void);
 /* The overlay's companion steps the wrappers enter. */
-/* func_801F5D98 */
-void            Area_BlackShipBlockCells(void);
-/* func_801F5F28 */
-void            Area_BlackShipFreeCells(void);
-s32             func_801F603C(s32 x, s32 y);
 
 extern u8       D_801F6B3C[];
 /* D_801F6B48 */

@@ -2,7 +2,7 @@
 #include "area071_13.h"
 
 /* func_801F2C04 */
-MATCH void Area_SpawnLinkedEffect(void) {
+MATCH static void Area_SpawnLinkedEffect(void) {
     u8 actor_slot;
 
     actor_slot                  = Actor_FindFreeSpawned();
@@ -18,7 +18,7 @@ MATCH void Area_SpawnLinkedEffect(void) {
 
 #include "game/spawn.h"
 
-MATCH void func_801F2CF4(void) {
+MATCH static void func_801F2CF4(void) {
     u8 index;
 
     index                       = Actor_FindFreeSpawned();

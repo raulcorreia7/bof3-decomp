@@ -2,12 +2,12 @@
 #include "area117_13.h"
 
 /* func_801F2C1C */
-MATCH void Area_FactoryEntranceGateRun(void) {
+MATCH static void Area_FactoryEntranceGateRun(void) {
     SYS_DISPATCH_BYTE(D_801F4624, SELF(Actor)->header.step);
 }
 
 /* func_801F2C60 */
-MATCH void Area_FactoryEntranceGateStart(void) {
+MATCH static void Area_FactoryEntranceGateStart(void) {
     s16 screen_y;
 
     SELF(Actor)->screen_y = 0;
@@ -31,7 +31,7 @@ MATCH void Area_FactoryEntranceGateStart(void) {
 }
 
 /* func_801F2E08 */
-MATCH void Area_FactoryEntranceGateWait(void) {
+MATCH static void Area_FactoryEntranceGateWait(void) {
     if (g_AreaSceneMode != 0) {
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));
@@ -54,12 +54,12 @@ MATCH void Area_FactoryEntranceGateWait(void) {
 #include "overlays/area/shared/Area_ScreenSlideUpStep.h"
 
 /* func_801F2F00 */
-MATCH void Area_FactoryEntranceGateSlideOut(void) {
+MATCH static void Area_FactoryEntranceGateSlideOut(void) {
     AREA_SCREEN_SLIDE_UP_STEP(Area_FactoryEntranceDrawGate);
 }
 
 /* func_801F2F5C */
-MATCH void Area_FactoryEntranceGateOpen(void) {
+MATCH static void Area_FactoryEntranceGateOpen(void) {
     if (abs(g_Game.members[0].pos.x.fixed - TO_COORD_HALF(2)) > TO_COORD_HALF(1)) {
         goto set;
     }
@@ -80,13 +80,18 @@ done:
 
 #include "overlays/area/shared/Area_ScreenSlideDownStep.h"
 
+static void Area_FactoryEntrancePanelShown(void);
+static void Area_FactoryEntrancePanelHidden(void);
+static void Area_FactoryEntranceDrawPanel(s32 tile, s32 offset);
+static void Area_FactoryEntranceDrawPanelLine(void);
+
 /* func_801F3024 */
-MATCH void Area_FactoryEntranceGateRaise(void) {
+MATCH static void Area_FactoryEntranceGateRaise(void) {
     AREA_SCREEN_SLIDE_DOWN_STEP(Area_FactoryEntranceGateWait, Area_FactoryEntranceDrawGate);
 }
 
 /* func_801F30AC */
-MATCH void Area_FactoryEntranceGateClosed(void) {
+MATCH static void Area_FactoryEntranceGateClosed(void) {
     if (SYS_TestFlag(D_80144ED0, 12) != 0) {
         /* The map bundle's width byte, include/area/area.h. */
         *(g_AreaCellCodes + AREA_MAP_BUNDLE->width * 21 + 1) = 0xA1;
@@ -97,7 +102,7 @@ MATCH void Area_FactoryEntranceGateClosed(void) {
 }
 
 /* func_801F314C */
-MATCH void Area_FactoryEntranceDrawGate(void) {
+MATCH static void Area_FactoryEntranceDrawGate(void) {
     POLY_FT4* prim;
     long      depth;
     long      flag;
@@ -131,12 +136,12 @@ MATCH void Area_FactoryEntranceDrawGate(void) {
 }
 
 /* func_801F33B4 */
-MATCH void Area_FactoryEntrancePanelRun(void) {
+MATCH static void Area_FactoryEntrancePanelRun(void) {
     SYS_DISPATCH_BYTE(D_801F4624 + 0x20, SELF(Actor)->header.step);
 }
 
 /* func_801F33F8 */
-MATCH void Area_FactoryEntrancePanelStart(void) {
+MATCH static void Area_FactoryEntrancePanelStart(void) {
     SELF(Actor)->param.unk_0B = COORD_INT(SELF(Actor)->pos.x);
     SELF(Actor)->pos.x.fixed  = D_801F4658[SELF(Actor)->param.unk_0B * 2] << 16;
     SELF(Actor)->pos.y.fixed  = D_801F4659[SELF(Actor)->param.unk_0B * 2] << 16;
@@ -150,7 +155,7 @@ MATCH void Area_FactoryEntrancePanelStart(void) {
 }
 
 /* func_801F34C8 */
-MATCH void Area_FactoryEntrancePanelShown(void) {
+MATCH static void Area_FactoryEntrancePanelShown(void) {
     u8* flags;
 
     flags = D_80144ED0;
@@ -163,7 +168,7 @@ MATCH void Area_FactoryEntrancePanelShown(void) {
 }
 
 /* func_801F3590 */
-MATCH void Area_FactoryEntrancePanelFall(void) {
+MATCH static void Area_FactoryEntrancePanelFall(void) {
     SELF(Actor)->timer--;
     if (SELF(Actor)->timer == 0) {
         SELF(Actor)->header.step++;
@@ -174,7 +179,7 @@ MATCH void Area_FactoryEntrancePanelFall(void) {
 }
 
 /* func_801F364C */
-MATCH void Area_FactoryEntrancePanelHidden(void) {
+MATCH static void Area_FactoryEntrancePanelHidden(void) {
     if (SYS_TestFlag(D_80144ED0, D_801F463C[SELF(Actor)->param.unk_0B])) {
         SELF(Actor)->timer = 9;
         SELF(Actor)->header.step++;
@@ -185,13 +190,13 @@ MATCH void Area_FactoryEntrancePanelHidden(void) {
 #include "overlays/area/shared/Area_FadingCellStep.h"
 
 /* func_801F36CC */
-MATCH void Area_FactoryEntrancePanelRise(void) {
+MATCH static void Area_FactoryEntrancePanelRise(void) {
     AREA_FADING_CELL_STEP(D_801F4640, Area_FactoryEntranceDrawPanel, Area_FactoryEntranceDrawPanelLine);
 }
 
 /* Lays the textured quad over the neighbouring cells at the actor's position. */
 /* func_801F3884 */
-MATCH void Area_FactoryEntranceDrawPanel(s32 tile, s32 offset) {
+MATCH static void Area_FactoryEntranceDrawPanel(s32 tile, s32 offset) {
     POLY_FT4* prim;
     long      depth;
     long      flag;
@@ -225,7 +230,7 @@ MATCH void Area_FactoryEntranceDrawPanel(s32 tile, s32 offset) {
 
 /* Draws the actor's cell outline with a projected line and resets its draw mode. */
 /* func_801F3AF8 */
-MATCH void Area_FactoryEntranceDrawPanelLine(void) {
+MATCH static void Area_FactoryEntranceDrawPanelLine(void) {
     LINE_F2* prim;
     long     depth;
     long     flag;
@@ -255,33 +260,33 @@ MATCH void Area_FactoryEntranceDrawPanelLine(void) {
 /* Area_ProbePartySlot2Type3 */
 /* Area_ProbePartySlot2Type3 */
 /* func_801F3D70 */
-MATCH void Area_ProbePartySlot2Type3(void) {
+MATCH static void Area_ProbePartySlot2Type3(void) {
     Area_ProbeParty(2, (D_801F4624 + 0x3Cu), 3);
 }
 
 /* Area_ProbePartySlot2Type4 */
 /* Area_ProbePartySlot2Type4 */
 /* func_801F3DF0 */
-MATCH void Area_ProbePartySlot2Type4(void) {
+MATCH static void Area_ProbePartySlot2Type4(void) {
     Area_ProbeParty(2, (D_801F4624 + 0x48u), 4);
 }
 
 /* Area_ProbePartySlot2Type5 */
 /* Area_ProbePartySlot2Type5 */
 /* func_801F3E70 */
-MATCH void Area_ProbePartySlot2Type5(void) {
+MATCH static void Area_ProbePartySlot2Type5(void) {
     Area_ProbeParty(2, (D_801F4624 + 0x48u), 5);
 }
 
 /* Area_ProbePartySlot2Type2 */
 /* Area_ProbePartySlot2Type2 */
 /* func_801F3EF0 */
-MATCH void Area_ProbePartySlot2Type2(void) {
+MATCH static void Area_ProbePartySlot2Type2(void) {
     Area_ProbeParty(2, (D_801F4624 + 0x54u), 2);
 }
 
 /* func_801F3F70 */
-MATCH void Area_HiddenFactoryStartEvent2CSelection5(void) {
+MATCH static void Area_HiddenFactoryStartEvent2CSelection5(void) {
     Scene_StartEvent(0x2C, 0);
     g_SceneEventState.selection = 5;
 }
@@ -289,7 +294,7 @@ MATCH void Area_HiddenFactoryStartEvent2CSelection5(void) {
 #include "overlays/area/shared/UI_MessageClearRequest.h"
 
 /* func_801F3FF0 */
-MATCH void Area_AnswerPickMessageScript(void) {
+MATCH static void Area_AnswerPickMessageScript(void) {
     s8 choice;
 
     choice             = g_UIMessageChoice;
@@ -302,7 +307,7 @@ MATCH void Area_AnswerPickMessageScript(void) {
     }
 }
 
-MATCH void func_801F4048(void) {
+MATCH static void func_801F4048(void) {
     s8 choice = g_UIMessageChoice;
 
     g_UIMessageRequest = D_801F55E4[choice];
@@ -326,7 +331,7 @@ MATCH void func_801F4048(void) {
 
 #include "overlays/area/shared/Area_FindTriggerBox.h"
 
-MATCH u8 func_801F4110(u8 member) {
+MATCH static u8 func_801F4110(u8 member) {
     AREA_FIND_TRIGGER_BOX_DO(member, D_801F558C, 0);
 }
 

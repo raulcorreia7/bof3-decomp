@@ -134,11 +134,11 @@ MATCH void func_801F3D28(void) {
 /* Area_StartSceneTrigger */
 /* Area_StartSceneTrigger */
 /* func_801F4158 */
-MATCH u8 Area_StartSceneTrigger(u8 x, u8 y) {
+MATCH static u8 Area_StartSceneTrigger(u8 x, u8 y) {
     AREA_START_SCENE_TRIGGER(D_801F4DD4, 2, 0x34);
 }
 
-MATCH void func_801F4230(Actor* actor) {
+MATCH static void func_801F4230(Actor* actor) {
     switch (actor->unk_7C) {
         case 0xC000:
             Area_CellSetRun(&D_801F4D94, 0);
@@ -176,7 +176,7 @@ MATCH void Area_CellSetRun(u8* table, u8 arg) {
 }
 
 /* func_801F4400 */
-MATCH void Area_SpawnPairAnimated(void) {
+MATCH static void Area_SpawnPairAnimated(void) {
     s32 first;
     s32 second;
     s32 first_index;
@@ -203,7 +203,7 @@ MATCH void Area_SpawnPairAnimated(void) {
 }
 
 /* func_801F4508 */
-MATCH void Area_SpawnOneAnimated(void) {
+MATCH static void Area_SpawnOneAnimated(void) {
     u8 slot;
 
     slot = Actor_FindFreeField();

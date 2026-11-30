@@ -23,6 +23,5 @@ extern Callback g_AreaSubStepHandlers[];
 
 /* The overlay's companion step the wrapper enters. */
 /* The sprite-span step the handler enters. */
-void func_801F3140(s8 span);
 
 #endif

@@ -11,7 +11,6 @@ extern AreaCellSpan D_801F364C[];
 /* D_801F3658 */
 extern Callback     g_AreaStepHandlers[];
 
-void       func_801F2DE8(void);
 void       func_801F3070(void);
 extern u8  D_801F3664[];
 extern u16 D_801F3668[];
@@ -37,7 +36,5 @@ extern u8 D_801F3CF8[];
 extern u8 D_801F3CF9[];
 extern u8 D_801F3CFA[];
 extern u8 D_801F3CFB[];
-
-s8 Area_FindMemberAt(s32 x, s32 y);
 
 #endif

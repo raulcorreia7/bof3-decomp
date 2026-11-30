@@ -27,23 +27,15 @@ extern PartyMemberMessages g_PartyMemberMessages[3];
 /* The selection-arm and work-reset calls shared with the field. */
 /* The bounds step and the choice query the handlers enter. */
 /* The two-quad join between two segments of the marker line. */
-void func_801F311C(s16 x0, s16 y0, s16 x1, s16 y1);
-void func_801F332C(s32* first, s32* second);
 /* The semi-transparent quad that joins the two marker fans. */
 /* Area_BeamBarrierDrawSides */
 /* Area_BeamBarrierDrawSides */
-/* func_801F3618 */
-void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2);
 /* The draw step that reads the three-word work position. */
-void Area_DrawMatrixLightPillar(s32* pos);
 
 /* Claims an actor slot of type 0x3F, seeds its two points and returns 1 when no slot is free. */
-/* func_801F5190 */
-u8 Area_ColonySpawnTrail(s32 x1, s32 y1, s32 x2, s32 y2);
 
 extern CellBlock D_801F543C[4];
 extern Callback  D_801F544C[];
-void             func_801F2F30(s32* first, s32* second);
 extern u8        D_80144EF0[];
 
 /* The actor row table and the per-actor 16-byte turn records. */
@@ -71,8 +63,5 @@ extern Area145Step D_801F5CEC[];
 extern Area145Step D_801F5CFC[];
 extern Area145Step D_801F5D0C[];
 extern Area145Step D_801F5D1C[];
-
-u8 func_801F4DA4(u32 frame);
-u8 func_801F4EDC(s32 t, u32 stage);
 
 #endif

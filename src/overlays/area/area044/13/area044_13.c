@@ -2,7 +2,7 @@
 #include "area044_13.h"
 
 /* Place the first two work records at the script row's cells; states 0 and 2 clear the vars and flags. */
-MATCH void func_801F2CB0(void) {
+MATCH static void func_801F2CB0(void) {
     u8  mode;
     u8  index;
     u8  row;

@@ -27,8 +27,6 @@ extern WorldMapMarker D_801F4FDC[6];
 extern Callback D_801F4FF4[];
 extern Callback D_801F5018[];
 
-/* func_801F34CC */
-void Area_RunStep(void);
 /* func_801F35BC */
 void Area_Update(void);
 

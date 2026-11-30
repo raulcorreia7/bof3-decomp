@@ -57,18 +57,6 @@ extern s8          D_801F6754[];
         g_ScriptState->cursor -= 2;                                                                             \
     }
 
-/* func_801F2E5C */
-void        Area_MyriaRoomClearParticles(void);
-/* func_801F2E88 */
-u8*         Area_MyriaRoomFindParticle(void);
-extern u8   Area_UpdateShots(void);
-/* func_801F4A5C */
-extern void Area_MyriaRoomSetPose(u8* pairs, s32 facing);
-/* func_801F4B0C */
-extern void Area_MyriaRoomFadeTintUp(void);
-
-extern void func_801F4C68(void);
-
 typedef struct AreaShot {
     u8       pad_00[3];
     u8       active;
@@ -87,10 +75,5 @@ ASSERT_OFFSET(AreaShot, angle, 0x06);
 ASSERT_OFFSET(AreaShot, pos, 0x0C);
 ASSERT_OFFSET(AreaShot, velocity, 0x1C);
 ASSERT_SIZE(AreaShot, 0x2C);
-
-/* func_801F2FEC */
-void Area_MyriaRoomDrawBurst(s32* pos, s16, s16, u16 angle, u8, u8);
-/* func_801F3378 */
-void Area_MyriaRoomInitParticle(AreaShot* shot);
 
 #endif

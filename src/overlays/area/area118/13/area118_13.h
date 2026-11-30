@@ -31,20 +31,7 @@ extern u16 D_801F59E4;
 extern u8  D_801F59E8;
 extern u8  D_801F59EC;
 
-/* func_801F33A4 */
-void Area_FactoryGateWait(void);
-/* func_801F381C */
-void Area_FactoryDrawGate(s32 sample_height);
-/* func_801F4278 */
-void Area_FactoryWallShine(void);
-/* func_801F43FC */
-void Area_FactoryWallWaitSet(void);
-/* func_801F4634 */
-void Area_FactoryDrawWall(s32, s32);
-/* func_801F48E0 */
-void Area_FactoryDrawWallLine(void);
 /* The work bound lookup of the party row's trigger box. */
-u8   func_801F4C08(u8 member);
 void func_801F4CD0(void);
 /* The resident field-step helpers the party sync calls. */
 

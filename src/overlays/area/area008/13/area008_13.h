@@ -79,27 +79,7 @@ void Area_TimerStart(void);
 /* func_801F3AE8 */
 void Area_TimerTick(void);
 void func_801F3BB4(void);
-/* func_801F3C2C */
-void Area_TimerDrawTime(void);
-/* func_801F3D18 */
-void Area_TimerDrawCount(void);
 void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
-/* func_801F42D4 */
-void Area_AnswerPickMessageScript(void);
-/* func_801F4334 */
-void Area_SetCellCodes(void);
-/* func_801F437C */
-void Area_ShowMasterTestFailed(void);
-/* func_801F43C8 */
-void Area_ShowMasterTestPassed(void);
-void func_801F4424(void);
-/* func_801F450C */
-void Area_AddCameraOffsetX20(void);
-void Area_ResetCameraOffsetY(void);
-/* func_801F4600 */
-void Area_Actor6StepLeft(void);
-/* func_801F461C */
-void Area_ClearCellCodes(void);
 
 /* Select the work mode from the area flag bytes: mode 9 when bit 7 is set,
  * else mode 5 when the second byte is 3. */

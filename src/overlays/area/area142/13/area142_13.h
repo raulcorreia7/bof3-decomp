@@ -17,6 +17,5 @@ extern s8       D_801F355C[];
 extern Callback g_AreaSubStepHandlers[];
 
 /* The step the dispatcher enters with the work timer. */
-void func_801F2CB0(s32 timer);
 
 #endif

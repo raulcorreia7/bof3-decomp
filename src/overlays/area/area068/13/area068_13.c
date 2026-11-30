@@ -2,7 +2,7 @@
 #include "area068_13.h"
 
 /* func_801F2C04 */
-MATCH s32 Area_RunMode_801F2C04(void) {
+MATCH static s32 Area_RunMode_801F2C04(void) {
     SYS_DISPATCH_BYTE(D_801F3FF4, SELF(Actor)->header.mode);
 }
 
@@ -49,18 +49,18 @@ MATCH void func_801F2CF8(void) {
     }
 }
 
-MATCH void func_801F2D88(void) {
+MATCH static void func_801F2D88(void) {
     g_ScriptVars[1]          = 0;
     SELF(Actor)->header.mode = 1;
 }
 
 /* func_801F2DA4 */
-MATCH void Area_RunMode(void) {
+MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2DE8 */
-MATCH void Well_Begin(void) {
+MATCH static void Well_Begin(void) {
     u8 pick;
 
     pick                     = RANDOM_MASK(WELL_TIME_LIMIT_MASK);
@@ -75,16 +75,16 @@ MATCH void Well_Begin(void) {
 }
 
 /* func_801F2E68 */
-MATCH void Well_LowerReady(void) {
+MATCH static void Well_LowerReady(void) {
     WELL_TICK_LOWER(WELL_CUE_LOWER_END_READY, WELL_MODE_LOWER_COUNT, WELL_MODE_LOWER_READY);
 }
 
 /* func_801F2F1C */
-MATCH void Area_DoNothing(void) {
+MATCH static void Area_DoNothing(void) {
 }
 
 /* func_801F2F24 */
-MATCH void Well_LowerCount(void) {
+MATCH static void Well_LowerCount(void) {
     Actor* work;
     u8     step;
 
@@ -103,32 +103,32 @@ MATCH void Well_LowerCount(void) {
 }
 
 /* func_801F2F98 */
-MATCH void Well_LowerRepeat(void) {
+MATCH static void Well_LowerRepeat(void) {
     WELL_TICK_LOWER(WELL_CUE_LOWER_END_REPEAT, WELL_MODE_LOWER_READY, WELL_MODE_LOWER_COUNT);
 }
 
 /* func_801F304C */
-MATCH void Area_DoNothing_801F304C(void) {
+MATCH static void Area_DoNothing_801F304C(void) {
 }
 
 /* func_801F3054 */
-MATCH void Area_DoNothing_801F3054(void) {
+MATCH static void Area_DoNothing_801F3054(void) {
 }
 
 /* func_801F305C */
-MATCH void Area_DoNothing_801F305C(void) {
+MATCH static void Area_DoNothing_801F305C(void) {
 }
 
 /* func_801F3064 */
-MATCH void Area_DoNothing_801F3064(void) {
+MATCH static void Area_DoNothing_801F3064(void) {
 }
 
 /* func_801F306C */
-MATCH void Area_DoNothing_801F306C(void) {
+MATCH static void Area_DoNothing_801F306C(void) {
 }
 
 /* func_801F3074 */
-MATCH void Well_EndLowering(void) {
+MATCH static void Well_EndLowering(void) {
     if (g_WellLowerCount == 0) {
         SELF(Actor)->header.mode = WELL_MODE_FAIL;
     } else {
@@ -138,7 +138,7 @@ MATCH void Well_EndLowering(void) {
 }
 
 /* func_801F30B0 */
-MATCH void Well_ReadSwishInput(void) {
+MATCH static void Well_ReadSwishInput(void) {
     Actor* work;
     u16*   input;
 
@@ -187,7 +187,7 @@ MATCH void Well_ReadSwishInput(void) {
     }
 }
 
-MATCH void func_801F32CC(void) {
+MATCH static void func_801F32CC(void) {
     Actor* work;
     u8     value;
 
@@ -200,7 +200,7 @@ MATCH void func_801F32CC(void) {
 }
 
 /* func_801F3304 */
-MATCH void Well_StepSwish(void) {
+MATCH static void Well_StepSwish(void) {
     Actor* work;
 
     if (++g_WellSwishStep >= WELL_SWISH_STEPS) {
@@ -253,11 +253,11 @@ MATCH void Well_StepSwish(void) {
 }
 
 /* func_801F3530 */
-MATCH void Area_DoNothing_801F3530(void) {
+MATCH static void Area_DoNothing_801F3530(void) {
 }
 
 /* func_801F3538 */
-MATCH void Well_BeginRaise(void) {
+MATCH static void Well_BeginRaise(void) {
     if (g_PadStates[0].pressed == PADRdown) {
         g_WellPressCount += 1;
         SELF(Actor)->header.mode = WELL_MODE_RAISE_READY;
@@ -265,7 +265,7 @@ MATCH void Well_BeginRaise(void) {
 }
 
 /* func_801F3578 */
-MATCH void Well_RaiseReady(void) {
+MATCH static void Well_RaiseReady(void) {
     u8* counter;
 
     if (--g_WellRaiseTimer == 0) {
@@ -284,7 +284,7 @@ MATCH void Well_RaiseReady(void) {
 }
 
 /* func_801F3658 */
-MATCH s32 Well_RaiseCount(void) {
+MATCH static s32 Well_RaiseCount(void) {
     Actor* work;
     u8     step;
 
@@ -303,7 +303,7 @@ MATCH s32 Well_RaiseCount(void) {
 }
 
 /* func_801F36CC */
-MATCH void Well_RaiseRepeat(void) {
+MATCH static void Well_RaiseRepeat(void) {
     u8 timer;
 
     timer            = g_WellRaiseTimer - 1;
@@ -321,11 +321,11 @@ MATCH void Well_RaiseRepeat(void) {
 }
 
 /* func_801F375C */
-MATCH void Area_DoNothing_801F375C(void) {
+MATCH static void Area_DoNothing_801F375C(void) {
 }
 
 /* func_801F3764 */
-MATCH void Well_TestRaiseCount(void) {
+MATCH static void Well_TestRaiseCount(void) {
     u16 lower;
     u16 raise;
 
@@ -339,19 +339,19 @@ MATCH void Well_TestRaiseCount(void) {
     }
 }
 
-MATCH void func_801F37BC(void) {
+MATCH static void func_801F37BC(void) {
     g_ScriptVars[0]      = 0;
     g_ScenarioState.step = 0xF;
     Actor_Clear();
 }
 
-MATCH void func_801F37F0(void) {
+MATCH static void func_801F37F0(void) {
     g_ScenarioState.step = 8;
     Actor_Clear();
 }
 
 /* func_801F381C */
-MATCH void Area_AnswerPickMessageScript(void) {
+MATCH static void Area_AnswerPickMessageScript(void) {
     s8 state;
 
     state              = g_UIMessageChoice;
@@ -369,7 +369,7 @@ MATCH void Area_AnswerPickMessageScript(void) {
 }
 
 /* func_801F386C */
-MATCH void Area_AnswerPickMessageScript_801F386C(void) {
+MATCH static void Area_AnswerPickMessageScript_801F386C(void) {
     s32 sel;
     u8  value;
 
@@ -388,7 +388,7 @@ MATCH void Area_AnswerPickMessageScript_801F386C(void) {
     }
 }
 
-MATCH void func_801F38C8(void) {
+MATCH static void func_801F38C8(void) {
     u16 message;
 
     if (g_UIMessageChoice == 0) {
@@ -405,41 +405,41 @@ MATCH void func_801F38C8(void) {
 }
 
 /* func_801F3930 */
-MATCH void Area_AnswerMasterSubStep3(void) {
+MATCH static void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
 /* func_801F3960 */
-MATCH void Area_AnswerMasterSubStep5(void) {
+MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }
 
 /* func_801F3990 */
-MATCH void Area_AnswerMasterFarewell(void) {
+MATCH static void Area_AnswerMasterFarewell(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA068_MASTER_FAREWELL);
 }
 
 /* func_801F39D4 */
-MATCH void Area_AnswerMasterFarewell_801F39D4(void) {
+MATCH static void Area_AnswerMasterFarewell_801F39D4(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA068_MASTER_FAREWELL);
 }
 
 /* Area_ProbePartySlot1Type4 */
 /* Area_ProbePartySlot1Type4 */
 /* func_801F3A18 */
-MATCH void Area_ProbePartySlot1Type4(void) {
+MATCH static void Area_ProbePartySlot1Type4(void) {
     Area_ProbeParty(1, D_801F4060, 4);
 }
 
 /* Area_ProbePartySlot2Type4 */
 /* Area_ProbePartySlot2Type4 */
 /* func_801F3A98 */
-MATCH void Area_ProbePartySlot2Type4(void) {
+MATCH static void Area_ProbePartySlot2Type4(void) {
     Area_ProbeParty(2, D_801F4060, 4);
 }
 
 /* func_801F3B18 */
-MATCH void Area_RunSubStep(void) {
+MATCH static void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F4DCC, SELF(Actor)->work[1]);
 }
 
@@ -451,16 +451,16 @@ MATCH void func_801F3B5C(void) {
 
 #include "overlays/area/shared/Area_SlideActorStep.h"
 
-MATCH void func_801F3B9C(void) {
+MATCH static void func_801F3B9C(void) {
     AREA_SLIDE_ACTOR_STEP(D_801F4DCC);
 }
 
 /* func_801F3C2C */
-MATCH void Area_RunSubStep_801F3C2C(void) {
+MATCH static void Area_RunSubStep_801F3C2C(void) {
     SYS_DISPATCH_BYTE(D_801F4DE4, SELF(Actor)->work[1]);
 }
 
-MATCH void func_801F3C70(void) {
+MATCH static void func_801F3C70(void) {
     SELF(Actor)->unk_0A  = 0x10;
     SELF(Actor)->work[1] = 1;
     g_Game.current->u.field.unk_122 -= 2;
@@ -478,36 +478,36 @@ MATCH void func_801F3CB0(void) {
 /* Area_ProbePartySlot1Type1 */
 /* Area_ProbePartySlot1Type1 */
 /* func_801F3D40 */
-MATCH void Area_ProbePartySlot1Type1(void) {
+MATCH static void Area_ProbePartySlot1Type1(void) {
     Area_ProbeParty(1, D_801F406C, 1);
 }
 
 /* Area_ProbePartySlot2Type1 */
 /* Area_ProbePartySlot2Type1 */
 /* func_801F3DC0 */
-MATCH void Area_ProbePartySlot2Type1(void) {
+MATCH static void Area_ProbePartySlot2Type1(void) {
     Area_ProbeParty(2, D_801F406C, 1);
 }
 
 /* func_801F3E40 */
-MATCH void Area_DoNothing_801F3E40(void) {
+MATCH static void Area_DoNothing_801F3E40(void) {
 }
 
 /* Area_ProbePartySlot1Type3 */
 /* Area_ProbePartySlot1Type3 */
 /* func_801F3E48 */
-MATCH void Area_ProbePartySlot1Type3(void) {
+MATCH static void Area_ProbePartySlot1Type3(void) {
     Area_ProbeParty(1, D_801F406C, 3);
 }
 
 /* Area_ProbePartySlot2Type3 */
 /* Area_ProbePartySlot2Type3 */
 /* func_801F3EC8 */
-MATCH void Area_ProbePartySlot2Type3(void) {
+MATCH static void Area_ProbePartySlot2Type3(void) {
     Area_ProbeParty(2, D_801F406C, 3);
 }
 
-MATCH s32 func_801F3F48(void) {
+MATCH static s32 func_801F3F48(void) {
     /* CLEANUP: the shift-and-subtract run is GCC's exact division of the pointer difference, so
      * the readable form is the actor index g_ScriptWorkRecord - g_Actors (the same as in
      * area059 func_801F2F34). */

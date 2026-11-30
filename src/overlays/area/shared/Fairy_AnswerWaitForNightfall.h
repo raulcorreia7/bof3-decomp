@@ -1,7 +1,7 @@
 #include "menu/gameui.h"
 
 /* func_801F386C, func_801F2C18 */
-MATCH void Fairy_AnswerWaitForNightfall(void) {
+MATCH static void Fairy_AnswerWaitForNightfall(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_ARMED()) {
         g_ScenarioState.step = 2;

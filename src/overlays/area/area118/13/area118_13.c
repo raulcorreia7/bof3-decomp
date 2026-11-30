@@ -2,7 +2,7 @@
 #include "area118_13.h"
 
 /* func_801F2C04 */
-MATCH s32 Area_FactoryClockRun(void) {
+MATCH static s32 Area_FactoryClockRun(void) {
     SYS_DISPATCH_BYTE(D_801F511C + 0x8, SELF(Actor)->header.mode);
 }
 
@@ -13,7 +13,7 @@ MATCH void func_801F2C48(void) {
 
 /* Runs the scene clock while the field is free: a tick every 30 frames (40 in phase 1); 15 ticks step the task. */
 /* func_801F2C6C */
-MATCH void Area_FactoryClockTick(void) {
+MATCH static void Area_FactoryClockTick(void) {
     u16 clock;
     u8  phase;
     u8  frames;
@@ -55,7 +55,7 @@ MATCH void Area_FactoryClockTick(void) {
 }
 
 /* func_801F2D78 */
-MATCH void Area_FactoryClockStop(void) {
+MATCH static void Area_FactoryClockStop(void) {
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE && g_GameEntryState != GAME_MODE_MESSAGE && g_Game.members[0].u.field.mode.unsigned_value != 2 && g_GameStateIndex != GAME_REQUEST_MENU &&
         g_GameEntryState != GAME_MODE_MENU && (g_PadStates[0].pressed & g_InputMasks[FIELD_INPUT_MENU]) == 0) {
         Game_SetScriptActive();
@@ -66,12 +66,12 @@ MATCH void Area_FactoryClockStop(void) {
 }
 
 /* func_801F2E20 */
-MATCH void Area_FactoryPulseRun(void) {
+MATCH static void Area_FactoryPulseRun(void) {
     SYS_DISPATCH_BYTE(D_801F511C + 0x14, SELF(Actor)->header.mode);
 }
 
 /* func_801F2E64 */
-MATCH void Area_FactoryPulseStart(void) {
+MATCH static void Area_FactoryPulseStart(void) {
     SELF(Actor)->timer       = 0;
     SELF(Actor)->header.mode = 1;
     D_801F59EC               = 0xF;
@@ -79,7 +79,7 @@ MATCH void Area_FactoryPulseStart(void) {
 }
 
 /* func_801F2EA0 */
-MATCH void Area_FactoryPulsePulse(void) {
+MATCH static void Area_FactoryPulsePulse(void) {
     POLY_G4* prim;
 
     if (SELF(Actor)->timer++ >= 16) {
@@ -100,15 +100,21 @@ MATCH void Area_FactoryPulsePulse(void) {
 }
 
 /* func_801F3014 */
-MATCH void Area_FactoryGateRun(void) {
+MATCH static void Area_FactoryGateRun(void) {
     SYS_DISPATCH_BYTE(D_801F511C + 0x50, SELF(Actor)->header.step);
 }
 
 #include "overlays/area/shared/func_801F2C48.h"
 
+static void Area_FactoryDrawGate(s32 sample_height);
+static void Area_FactoryWallShine(void);
+static void Area_FactoryWallWaitSet(void);
+static void Area_FactoryDrawWall(s32, s32);
+static void Area_FactoryDrawWallLine(void);
+
 /* Places the gate at its entry cell and height, marks its two cells closed (0x52) or, once its scene flag is set, open (0xA1), and starts the away step when the party stands in it. */
 /* func_801F3058 */
-MATCH void Area_FactoryGateStart(void) {
+MATCH static void Area_FactoryGateStart(void) {
     Actor* work;
     Actor* cell;
     Actor* gate;
@@ -147,7 +153,7 @@ MATCH void Area_FactoryGateStart(void) {
 }
 
 /* func_801F33A4 */
-MATCH void Area_FactoryGateWait(void) {
+MATCH static void Area_FactoryGateWait(void) {
     if (g_GameCellType == 0) {
         if (g_AreaSceneMode == SELF(Actor)->unk_0A) {
             if (g_GameStateIndex == GAME_REQUEST_IDLE) {
@@ -181,7 +187,7 @@ MATCH void Area_FactoryGateWait(void) {
 }
 
 /* func_801F3534 */
-MATCH void Area_FactoryGateLower(void) {
+MATCH static void Area_FactoryGateLower(void) {
     SELF(Actor)->screen_y -= 0x20;
     if (SELF(Actor)->screen_y < -0xFF) {
         SELF(Actor)->header.step++;
@@ -189,7 +195,7 @@ MATCH void Area_FactoryGateLower(void) {
     Area_FactoryDrawGate(0);
 }
 
-MATCH void func_801F3590(void) {
+MATCH static void func_801F3590(void) {
     Actor* work;
 
     if (g_GameCellType == 0 && g_AreaSceneMode == SELF(Actor)->unk_0A) {
@@ -224,7 +230,7 @@ advance:
 }
 
 /* func_801F36B4 */
-MATCH void Area_FactoryGateRaise(void) {
+MATCH static void Area_FactoryGateRaise(void) {
     u16 count;
 
     count                 = SELF(Actor)->screen_y + 0x20;
@@ -243,7 +249,7 @@ MATCH void Area_FactoryGateRaise(void) {
 }
 
 /* func_801F3748 */
-MATCH void Area_FactoryGateClosed(void) {
+MATCH static void Area_FactoryGateClosed(void) {
     if (SYS_TestFlag(D_80144ED0, SELF(Actor)->param.unk_0B)) {
         (g_AreaCellCodes + COORD_INT(SELF(Actor)->pos.y) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)]                                                                         = 0xA1;
         (g_AreaCellCodes + (COORD_INT(SELF(Actor)->pos.y) + (SELF(Actor)->direction == FACING_UP_LEFT)) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x) + SELF(Actor)->direction] = 0xA1;
@@ -260,7 +266,7 @@ MATCH void Area_FactoryGateClosed(void) {
 /* Lay the actor's floor quad on the cell: its long side follows the facing, and
  * the flag picks sampled terrain heights over the actor's cached height. */
 /* func_801F381C */
-MATCH void Area_FactoryDrawGate(s32 sample_height) {
+MATCH static void Area_FactoryDrawGate(s32 sample_height) {
     POLY_FT4* prim;
     long      depth;
     long      flag;
@@ -305,12 +311,12 @@ MATCH void Area_FactoryDrawGate(s32 sample_height) {
 }
 
 /* func_801F3C10 */
-MATCH void Area_FactoryMirrorGateRun(void) {
+MATCH static void Area_FactoryMirrorGateRun(void) {
     SYS_DISPATCH_BYTE(D_801F511C + 0x68, SELF(Actor)->header.step);
 }
 
 /* func_801F3C54 */
-MATCH void Area_FactoryMirrorGateStart(void) {
+MATCH static void Area_FactoryMirrorGateStart(void) {
     s32 entry;
     s32 pair;
     s32 height;
@@ -350,7 +356,7 @@ MATCH void Area_FactoryMirrorGateStart(void) {
 }
 
 /* func_801F3EEC */
-MATCH void Area_FactoryMirrorGateWait(void) {
+MATCH static void Area_FactoryMirrorGateWait(void) {
     if (g_AreaSceneMode == SELF(Actor)->unk_0A) {
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));
@@ -362,7 +368,7 @@ MATCH void Area_FactoryMirrorGateWait(void) {
     Area_FactoryDrawGate(1);
 }
 
-MATCH void func_801F3FD0(void) {
+MATCH static void func_801F3FD0(void) {
     if (g_AreaSceneMode != SELF(Actor)->unk_0A) {
         if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD((s32)COORD_INT(SELF(Actor)->pos.x) + 1) | COORD_HALF)) > TO_COORD(2) ||
             (abs(g_Game.members[0].pos.y.fixed - ((s32)COORD_INT(SELF(Actor)->pos.y) << 16)) > TO_COORD(2) &&
@@ -376,12 +382,12 @@ MATCH void func_801F3FD0(void) {
 }
 
 /* func_801F410C */
-MATCH void Area_FactoryWallRun(void) {
+MATCH static void Area_FactoryWallRun(void) {
     SYS_DISPATCH_BYTE(D_801F511C + 0x80, SELF(Actor)->header.step);
 }
 
 /* func_801F4150 */
-MATCH void Area_FactoryWallStart(void) {
+MATCH static void Area_FactoryWallStart(void) {
     s16 distance;
     s32 y;
 
@@ -402,7 +408,7 @@ MATCH void Area_FactoryWallStart(void) {
 }
 
 /* func_801F4278 */
-MATCH void Area_FactoryWallShine(void) {
+MATCH static void Area_FactoryWallShine(void) {
     u8* flags;
 
     flags = D_80144ED0;
@@ -415,7 +421,7 @@ MATCH void Area_FactoryWallShine(void) {
 }
 
 /* func_801F4340 */
-MATCH void Area_FactoryWallSink(void) {
+MATCH static void Area_FactoryWallSink(void) {
     SELF(Actor)->timer--;
     if (SELF(Actor)->timer == 0) {
         SELF(Actor)->header.step++;
@@ -426,7 +432,7 @@ MATCH void Area_FactoryWallSink(void) {
 }
 
 /* func_801F43FC */
-MATCH void Area_FactoryWallWaitSet(void) {
+MATCH static void Area_FactoryWallWaitSet(void) {
     if (SYS_TestFlag(D_80144ED0, D_801F5198[SELF(Actor)->param.unk_0B])) {
         SELF(Actor)->timer = 9;
         SELF(Actor)->header.step++;
@@ -437,13 +443,13 @@ MATCH void Area_FactoryWallWaitSet(void) {
 #include "overlays/area/shared/Area_FadingCellStep.h"
 
 /* func_801F447C */
-MATCH void Area_FactoryWallFlash(void) {
+MATCH static void Area_FactoryWallFlash(void) {
     AREA_FADING_CELL_STEP(D_801F5138, Area_FactoryDrawWall, Area_FactoryDrawWallLine);
 }
 
 /* Lays the textured quad over the neighbouring cells at the actor's position. */
 /* func_801F4634 */
-MATCH void Area_FactoryDrawWall(s32 tile, s32 height) {
+MATCH static void Area_FactoryDrawWall(s32 tile, s32 height) {
     POLY_FT4* prim;
     long      depth;
     long      flag;
@@ -477,7 +483,7 @@ MATCH void Area_FactoryDrawWall(s32 tile, s32 height) {
  * lifted off the sampled ground and the actor's stage height. */
 /* Area_FactoryDrawWallLine */
 /* func_801F48E0 */
-MATCH void Area_FactoryDrawWallLine(void) {
+MATCH static void Area_FactoryDrawWallLine(void) {
     LINE_F2* prim;
     long     depth;
     long     flag;
@@ -509,6 +515,6 @@ MATCH void Area_FactoryDrawWallLine(void) {
 /* Area_ProbePartySlot0Type1 */
 /* Area_ProbePartySlot0Type1 */
 /* func_801F4B88 */
-MATCH void Area_ProbePartySlot0Type1(void) {
+MATCH static void Area_ProbePartySlot0Type1(void) {
     Area_ProbeParty(0, (D_801F511C + 0x9Cu), 1);
 }

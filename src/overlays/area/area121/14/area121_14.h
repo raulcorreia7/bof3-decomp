@@ -39,22 +39,9 @@ s32 func_801A79A4(s32 handler_x, s32 handler_y);
 
 /* func_801F35D0 */
 void Area_Update(void);
-u8   func_801F5028(s32 x, s32 y, u8 dir);
-/* func_801F5380 */
-void Area_SteelBeachWalkLeaderStep(void);
-/* func_801F595C */
-void Area_TorchGaugeDrawBar(s32 value, s32 flag);
-
-/* func_801F5B90 */
-void Area_TorchGaugeUpdate(void);
-
-/* func_801F5C7C */
-void Area_FollowLeaderDraw_801F5C7C(void);
 
 #define AREA_TURN_SYNC Area_FollowLeaderDraw_801F5C7C
 
-/* func_801F4B4C */
-void Area_SteelBeachWalkLeaderByPad(s32 input);
 /* func_801F60F4 */
 void Area_DrawRisingGroundQuad(void* actor);
 

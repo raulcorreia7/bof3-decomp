@@ -1,6 +1,41 @@
 /* area030: one source file; the bytes show no boundary inside this image. */
 #include "area030_04.h"
 
+static void Fishing_DrawHUD(s16 panel_x, s16 panel_y);
+static void Fishing_DrawDepthGauge(s16 panel_x, s16 panel_y);
+static void Fishing_DrawIconStrip(s16 strip_x, s16 strip_y, u8 icon_mode, s32 icon_count);
+static void Fishing_ActorDrawScaled(void);
+static void Fishing_DrawReelCursor(s16 panel_x, s16 panel_y, u8 panel_width, s8 u_offset, u8 ot_layer, s8 is_enabled);
+static void Fishing_DrawGlyph(u8 color, u8* pixels, u8 mask, s16 value);
+static void Fishing_DrawCatchBar(s16 panel_x, s16 panel_y);
+static void Fishing_DrawCatchIcon(s16 sprite_x, s16 sprite_y, u8 icon_index);
+static void Fishing_DrawCatchRow(s32 item, s32 count, s32 column);
+static void Fishing_DrawRank(s16 x, s16 y);
+static void Fishing_DrawIconRow(s16 cell_x, s16 cell_y, u16 icon_index);
+static void Fishing_DrawPageNumber(void);
+static void Fishing_DrawRecordWindow(s16 panel_x, s16 panel_y);
+static void Fishing_DrawRecordHeader(s16 list_x, s16 list_y);
+static void Fishing_DrawTab(s16 x, s16 y, u8 column_mode);
+static void Fishing_ShopDrawListHeader(s32 x, s16 y);
+static void Fishing_ShopDrawMarker(s16 x, s16 y, u8 height);
+static void Fishing_ShopDrawPanelFrame(s32 x, s32 y);
+static void Fishing_DrawWindowOutline(u16 x, u16 y, u16 w, u16 h, u8 shade);
+static void Fishing_SelectGear(void);
+static bool Fishing_FishStacksFull(void);
+static void Fishing_DrawDimScreen(void);
+static void Fishing_DrawPromptBox(s32 x, s32 y);
+static void Fishing_DrawCautionBox(s32 x, s32 y);
+static void func_801DDEEC(void);
+static void func_801DE018(void);
+static void Fishing_ReelPlaySE(void);
+static void Fishing_DrawNewRecord(void);
+static s32  Fishing_EndOnButton(u16 request);
+static void Fishing_ActorsReset(void);
+static bool Fishing_LureInRange(void);
+static void Fishing_MoveFish(void);
+static bool Fishing_CursorDistanceFlag(u8 current_byte, u8 target_byte);
+static void Fishing_FishStaminaAdd(s8 delta);
+
 /* Returns without observable side effects. */
 /* func_801D0C90 */
 MATCH void Area_DoNothing(void) {
@@ -292,7 +327,7 @@ MATCH void func_801D1538(void) {
  * character buffer, and draws the two-line caption with an extra emphasis row
  * when the count has reached 50 in graphics mode 4. */
 /* func_801D159C */
-MATCH void Fishing_DrawHUD(s16 panel_x, s16 panel_y) {
+MATCH static void Fishing_DrawHUD(s16 panel_x, s16 panel_y) {
     s8 value;
 
     Fishing_SetDrawMode(5, 3);
@@ -323,7 +358,7 @@ MATCH void Fishing_DrawHUD(s16 panel_x, s16 panel_y) {
  * whose right column repeats the left column's edge, then appends the 0x24-byte
  * prim with the caller's semi-transparency mode. */
 /* func_801D1744 */
-MATCH void Fishing_DrawGaugeGradient(s16 panel_x, s16 panel_y, u8 column_shade) {
+MATCH static void Fishing_DrawGaugeGradient(s16 panel_x, s16 panel_y, u8 column_shade) {
     POLY_G4* prim;
 
     prim = GFX_CURSOR(POLY_G4);
@@ -350,7 +385,7 @@ MATCH void Fishing_DrawGaugeGradient(s16 panel_x, s16 panel_y, u8 column_shade) 
  * coordinate comes from the texture table entry selected by the world graphics
  * mode bits. */
 /* func_801D1818 */
-MATCH void Fishing_DrawGaugeMarker(s16 sprite_x, s16 sprite_y, u8 icon_index) {
+MATCH static void Fishing_DrawGaugeMarker(s16 sprite_x, s16 sprite_y, u8 icon_index) {
     SPRT_16* prim;
 
     Fishing_SetDrawMode(0, icon_index);
@@ -366,7 +401,7 @@ MATCH void Fishing_DrawGaugeMarker(s16 sprite_x, s16 sprite_y, u8 icon_index) {
 /* Configures the shared 8x8 sprite prim as the dim AREA030 icon
  * marker and appends it with the caller's semi-transparency mode. */
 /* func_801D18CC */
-MATCH void Fishing_DrawIcon(s16 sprite_x, s16 sprite_y, u8 icon_index) {
+MATCH static void Fishing_DrawIcon(s16 sprite_x, s16 sprite_y, u8 icon_index) {
     SPRT_8* prim;
 
     prim = GFX_CURSOR(SPRT_8);
@@ -385,7 +420,7 @@ MATCH void Fishing_DrawIcon(s16 sprite_x, s16 sprite_y, u8 icon_index) {
  * bar top tracks the world height helper unless the countdown gate is off, and
  * the second icon slides up while the count is still running. */
 /* func_801D195C */
-MATCH void Fishing_DrawDepthGauge(s16 panel_x, s16 panel_y) {
+MATCH static void Fishing_DrawDepthGauge(s16 panel_x, s16 panel_y) {
     POLY_F4* prim;
     s16      x;
     s16      y;
@@ -427,7 +462,7 @@ MATCH void Fishing_DrawDepthGauge(s16 panel_x, s16 panel_y) {
 /* Dispatches the AREA030 scratchpad state byte through the overlay's
  * jump table. */
 /* func_801D1B10 */
-MATCH void Fishing_CastGaugeRun(void) {
+MATCH static void Fishing_CastGaugeRun(void) {
     g_FishingCastGaugeStepHandlers[SELF(FishingState)->handler_index]();
 }
 
@@ -452,7 +487,7 @@ MATCH void Fishing_CastGaugeInit(void) {
  * at the top. */
 
 /* func_801D1B88 */
-MATCH void Fishing_DrawGaugeFill(s16 quad_x, s16 quad_y, s16 quad_width, u8 corner_shade) {
+MATCH static void Fishing_DrawGaugeFill(s16 quad_x, s16 quad_y, s16 quad_width, u8 corner_shade) {
     POLY_G4* prim;
 
     prim = GFX_CURSOR(POLY_G4);
@@ -592,7 +627,7 @@ MATCH void Fishing_CastGaugeShowGear(void) {
 
 /* Queues the two AREA030 icon strip primitives for the selected mode. */
 /* func_801D2034 */
-MATCH void Fishing_DrawIconStrip(s16 strip_x, s16 strip_y, u8 icon_mode, s32 icon_count) {
+MATCH static void Fishing_DrawIconStrip(s16 strip_x, s16 strip_y, u8 icon_mode, s32 icon_count) {
     Fishing_SetDrawMode(0, icon_mode);
     Fishing_DrawSprite(23, icon_mode, strip_x, strip_y);
     Fishing_DrawSprite((u8)(icon_count + 0x17), icon_mode, (strip_x + 40), strip_y);
@@ -601,7 +636,7 @@ MATCH void Fishing_DrawIconStrip(s16 strip_x, s16 strip_y, u8 icon_mode, s32 ico
 /* Dispatches the AREA030 battle-intro scratchpad state byte through
  * the overlay's jump table. */
 /* func_801D20C8 */
-MATCH void Fishing_LureRun(void) {
+MATCH static void Fishing_LureRun(void) {
     g_FishingLureStepHandlers[SELF(FishingState)->handler_index]();
 }
 
@@ -917,7 +952,7 @@ MATCH void Fishing_ActorFollow(void) {
  * non-volatile pointer cell at 0x1F800044, then calls the handler stored at
  * that index in the g_FishingReelGaugeStepHandlers dispatch table. */
 /* func_801D2BF0 */
-MATCH void Fishing_ReelGaugeRun(void) {
+MATCH static void Fishing_ReelGaugeRun(void) {
     Callback handler;
 
     handler = g_FishingReelGaugeStepHandlers[SELF(Actor)->header.mode];
@@ -929,7 +964,7 @@ MATCH void Fishing_ReelGaugeRun(void) {
  */
 
 /* func_801D2C34 */
-MATCH void Fishing_DrawFishArrow(s16 x, s16 y, s8 flip, u8 ot_index) {
+MATCH static void Fishing_DrawFishArrow(s16 x, s16 y, s8 flip, u8 ot_index) {
     POLY_FT4* prim;
 
     prim = GFX_CURSOR(POLY_FT4);
@@ -1082,7 +1117,7 @@ MATCH void Fishing_ReelGaugeUpdate(void) {
  * then, unless the shared state word masks the layer off (bit 8), sets graphic
  * 6 and appends the matching semi-transparent tile primitive to the layer. */
 /* func_801D3244 */
-MATCH void Fishing_DrawReelCursor(s16 panel_x, s16 panel_y, u8 panel_width, s8 u_offset, u8 ot_layer, s8 is_enabled) {
+MATCH static void Fishing_DrawReelCursor(s16 panel_x, s16 panel_y, u8 panel_width, s8 u_offset, u8 ot_layer, s8 is_enabled) {
     TILE* prim;
     SPRT* sprite;
     u8    width;
@@ -1121,7 +1156,7 @@ MATCH void Fishing_DrawReelCursor(s16 panel_x, s16 panel_y, u8 panel_width, s8 u
 /* Dispatches the AREA030 scratchpad state byte through the overlay's
  * jump table. */
 /* func_801D3358 */
-MATCH void Fishing_RunMode(void) {
+MATCH static void Fishing_RunMode(void) {
     g_FishingPopupStepHandlers[SELF(Actor)->header.mode]();
 }
 
@@ -1230,7 +1265,7 @@ MATCH void Fishing_PopupSlideOut(void) {
  * byte is below 4, resets the work area; otherwise dispatches the scratch
  * record byte at +1 through the overlay's jump table. */
 /* func_801D35CC */
-MATCH void Fishing_PromptRun(void) {
+MATCH static void Fishing_PromptRun(void) {
     FishingState* record;
 
     record = SELF(FishingState);
@@ -1592,7 +1627,7 @@ MATCH void Fishing_PromptShrinkGlyphs(void) {
 /* Dispatches the AREA030 scratchpad state byte through the overlay's
  * jump table. */
 /* func_801D42A0 */
-MATCH void Fishing_CatchPageRun(void) {
+MATCH static void Fishing_CatchPageRun(void) {
     g_FishingStepHandlers[SELF(FishingState)->handler_index]();
 }
 
@@ -2728,7 +2763,7 @@ MATCH void func_801D6A2C(void) {
 
 /* Refreshes the AREA030 HUD panel state, clamps the two tracked x
  * positions into their visible ranges, then routes the two marker helpers. */
-MATCH void func_801D6B28(s8 panel_type) {
+MATCH static void func_801D6B28(s8 panel_type) {
     s32 left_x;
     s32 right_x;
 
@@ -2891,7 +2926,7 @@ MATCH void func_801D6F34(void) {
 /* Draws the area-030 party bars: the actor's own bar row, the
  * member bars and the name text. */
 /* func_801D72E4 */
-MATCH void Fishing_DrawRecordWindow(s16 panel_x, s16 panel_y) {
+MATCH static void Fishing_DrawRecordWindow(s16 panel_x, s16 panel_y) {
     u16 value;
     u16 health;
     u8  bar_index;
@@ -2998,7 +3033,7 @@ MATCH void Fishing_DrawRecordWindow(s16 panel_x, s16 panel_y) {
  * frames, the 0x17-cell gauge row at list_y + 0x90, and the three-cell tail,
  * then closes the frame. */
 /* func_801D7784 */
-MATCH void Fishing_DrawRecordHeader(s16 list_x, s16 list_y) {
+MATCH static void Fishing_DrawRecordHeader(s16 list_x, s16 list_y) {
     s32 i;
     s32 offset;
     s16 x;
@@ -3085,7 +3120,7 @@ MATCH void Fishing_DrawWindowFill(s16 x, s16 y, u8 height, u8 style) {
 /* Draws the AREA030 counter panel: formats the current sub-state
  * count into the shared UI character buffer and queues both text rows. */
 /* func_801D7B64 */
-MATCH void Fishing_DrawPageNumber(void) {
+MATCH static void Fishing_DrawPageNumber(void) {
     FishingState* record;
     u8*           buffer;
 
@@ -3135,7 +3170,7 @@ MATCH void Fishing_DrawTabs(s32 x, s32 y, s32 flags) {
  * label rows, four row icons and the footer; column_mode (the caller passes one bit of
  * its mask) selects the second set of sprite ids, 4 apart. */
 /* func_801D7D68 */
-MATCH void Fishing_DrawTab(s16 x, s16 y, u8 column_mode) {
+MATCH static void Fishing_DrawTab(s16 x, s16 y, u8 column_mode) {
     s32 i;
 
     UI_WindowDraw((x + 2), (y + 2), 40, 16, 0, g_WindowStyle);
@@ -3211,7 +3246,7 @@ MATCH void Fishing_ShopDrawRodList(s16 x, u16 y) {
  * from the GPU graph type, maps the 0x58/0x9A texture cell over both halves of
  * the quad, and queues the 0x28-byte primitive. */
 /* func_801D8248 */
-MATCH void Fishing_ShopDrawMarker(s16 x, s16 y, u8 height) {
+MATCH static void Fishing_ShopDrawMarker(s16 x, s16 y, u8 height) {
     POLY_FT4* prim;
     s32       tpage;
     s16       bottom;
@@ -3426,7 +3461,7 @@ MATCH void Fishing_ShopDrawEquipment(s16 x, s16 y) {
 /* Draws the two-line AREA030 panel: a 0x8A-wide frame per section,
  * the item icon rows, and the two labelled columns. */
 /* func_801D8D70 */
-MATCH void Fishing_ShopDrawPanelFrame(s32 x, s32 y) {
+MATCH static void Fishing_ShopDrawPanelFrame(s32 x, s32 y) {
     u16 panel_x;
     u16 panel_y;
     u8* palette;
@@ -3478,7 +3513,7 @@ MATCH void Fishing_ShopDrawPanelFrame(s32 x, s32 y) {
 
 /* Draws the area status panel and its borders at (x, y + 2). */
 /* func_801D90FC */
-MATCH void Fishing_ShopDrawListHeader(s32 x, s16 y) {
+MATCH static void Fishing_ShopDrawListHeader(s32 x, s16 y) {
     u16 panel_x;
     s16 sx = x;
     s16 sy = y;
@@ -3507,7 +3542,7 @@ MATCH void Fishing_ShopDrawListHeader(s32 x, s16 y) {
 }
 
 /* func_801D934C */
-MATCH void Fishing_DrawWindowBody(u16 x, u16 y, u16 width, u16 height) {
+MATCH static void Fishing_DrawWindowBody(u16 x, u16 y, u16 width, u16 height) {
     POLY_F4* poly;
     TILE*    tile;
     u32      palette_offset;
@@ -3574,7 +3609,7 @@ MATCH s32 Fishing_DrawWindowFrame(s16 frame_x, u16 frame_y, s16 frame_width, s16
 
 /* Two semi-transparent outline corners in the palette row colour, the draw modes crossed by the shade flag. */
 /* func_801D95C4 */
-MATCH void Fishing_DrawWindowOutline(u16 x, u16 y, u16 w, u16 h, u8 shade) {
+MATCH static void Fishing_DrawWindowOutline(u16 x, u16 y, u16 w, u16 h, u8 shade) {
     LINE_F3* prim;
     u32      palette_offset;
     u16      color;
@@ -3627,7 +3662,7 @@ MATCH void Fishing_DrawWindowOutline(u16 x, u16 y, u16 w, u16 h, u8 shade) {
 
 /* Draws one character in the fishing interface. */
 /* func_801D9740 */
-MATCH void Fishing_DrawGlyph(u8 color, u8* pixels, u8 mask, s16 value) {
+MATCH static void Fishing_DrawGlyph(u8 color, u8* pixels, u8 mask, s16 value) {
     POLY_FT4* quad;
     s16       top;
 
@@ -3685,7 +3720,7 @@ MATCH void Fishing_DrawGlyph(u8 color, u8* pixels, u8 mask, s16 value) {
  * handler stored at that index in the g_FishingSceneModeHandlers dispatch table. */
 
 /* func_801D9B14 */
-MATCH void Fishing_SceneRun(void) {
+MATCH static void Fishing_SceneRun(void) {
     Callback handler = g_FishingSceneModeHandlers[SELF(Actor)->header.step];
     handler();
 }
@@ -4365,7 +4400,7 @@ MATCH void Fishing_HookedWaitBanner(void) {
 /* Latches the rod row's +0x07 speed while the step timer counts down and its
  * cursor return speed otherwise. */
 /* func_801DB04C */
-MATCH void Fishing_ReelSetSpeed(void) {
+MATCH static void Fishing_ReelSetSpeed(void) {
     if (SELF(FishingState)->timer != 0) {
         D_801E31F8                   = 2;
         g_SpawnedActors[5].selection = g_FishingRodRow->unk_07;
@@ -4377,7 +4412,7 @@ MATCH void Fishing_ReelSetSpeed(void) {
 
 /* Clears the AREA030 slot's timer word when the current sub-state's
  * mask bit is set in the world state word, and fills it otherwise. */
-MATCH void func_801DB0AC(void) {
+MATCH static void func_801DB0AC(void) {
     if ((g_FrameCount & (3 >> g_FishingRodRow->reel_cursor_size)) == 0) {
         D_801468A4[g_FishingHookedFish].state = -1;
     } else {
@@ -5582,7 +5617,7 @@ MATCH void func_801DDCF8(void) {
 
 /* Queues a mode-specific cue when the current local mode changed. */
 /* func_801DDD4C */
-MATCH void Fishing_ReelPlaySE(void) {
+MATCH static void Fishing_ReelPlaySE(void) {
     if (D_801E31F8 != D_801E31FC) {
         switch (D_801E31F8) {
             case 0:
@@ -5615,7 +5650,7 @@ MATCH void Fishing_FailStart(void) {
 /* Points the two character record cursors at the selected table rows
  * (20-byte and 10-byte strides) when their selector bytes are set. */
 /* func_801DDE2C */
-MATCH void Fishing_SelectGear(void) {
+MATCH static void Fishing_SelectGear(void) {
     if (g_FishingEquipment.lure_id != 0) {
         g_FishingLureRow = (FishingTarget*)(D_801E2720 + g_FishingEquipment.lure_id * sizeof(FishingTarget));
     }
@@ -5651,7 +5686,7 @@ MATCH void Fishing_BannerRequest(s8 request) {
 /* Holds the AREA030 fade flag: a pad-1 input bit forces the flag on
  * and refills the fade counter, otherwise a pad-2 bit drains the counter and
  * keeps the flag on until it reaches zero. */
-MATCH void func_801DDEEC(void) {
+MATCH static void func_801DDEEC(void) {
     FishingState* record;
 
     if (g_PadStates[0].pressed & PADLdown) {
@@ -5675,7 +5710,7 @@ MATCH void func_801DDEEC(void) {
  * byte 0x03 = 0) after entering local mode 2 when mask `request` intersects the
  * state halfword `g_PadStates[0].pressed`; returns 0 otherwise. */
 /* func_801DDF7C */
-MATCH s32 Fishing_EndOnButton(u16 request) {
+MATCH static s32 Fishing_EndOnButton(u16 request) {
     if ((g_PadStates[0].pressed & request) != 0) {
         UI_ModeSet(UI_MODE_FAST_FADE_OUT);
         SELF(FishingState)->mode_index = 8;
@@ -5688,7 +5723,7 @@ MATCH s32 Fishing_EndOnButton(u16 request) {
 /* Snapshots flag byte `D_801E31F0` into `D_801E31F4`, then sets
  * `D_801E31F0` from mask 0xE040 on halfword `g_PadStates[0].pressed`: 1 when any masked
  * bit is set, 0 otherwise. */
-MATCH void func_801DDFD4(void) {
+MATCH static void func_801DDFD4(void) {
     D_801E31F4 = D_801E31F0;
     if ((g_PadStates[0].pressed & (PADRdown | PADLright | PADLdown | PADLleft)) != 0) {
         D_801E31F0 = 1;
@@ -5710,7 +5745,7 @@ MATCH void func_801DDFD4(void) {
  * 0x801E31E4 (four slots each, one byte per slot); the slot table at 0x801E28F4
  * has 8-byte entries whose leading word points at the row's byte string, and
  * the signed growth byte shared with that stride lives at 0x801E28F8. */
-MATCH void func_801DE018(void) {
+MATCH static void func_801DE018(void) {
     s32 i;
     s32 mode;
     u8  v;
@@ -5864,7 +5899,7 @@ INCLUDE_ASM(Fishing_SpawnFish);
  * 0x5D from flag 0x20 and the signed halfword 0x3E and copies it to 0x5E and
  * 0x5F. */
 /* func_801DE4AC */
-MATCH void Fishing_UpdateFish(void) {
+MATCH static void Fishing_UpdateFish(void) {
     void (**table)(void);
     s32 i;
     s32 off;
@@ -6589,7 +6624,7 @@ MATCH void func_801E023C(void) {
 /* Adds the signed delta to the halfword at work+0x8E, then clamps
  * the result into [0, work+0x8C]. */
 /* func_801E026C */
-MATCH void Fishing_FishStaminaAdd(s8 delta) {
+MATCH static void Fishing_FishStaminaAdd(s8 delta) {
     Actor* work;
     s32    value;
     s16    max;
@@ -6617,7 +6652,7 @@ MATCH void Fishing_FishStaminaAdd(s8 delta) {
  * scratch byte at 0x0A and current_byte, scaled by the per-state threshold, and returns
  * whether the drawn nibble falls below it. */
 /* func_801E02D4 */
-MATCH bool Fishing_CursorDistanceFlag(u8 current_byte, u8 target_byte) {
+MATCH static bool Fishing_CursorDistanceFlag(u8 current_byte, u8 target_byte) {
     u32 raw;
     u32 threshold;
     s32 diff;
@@ -6652,7 +6687,7 @@ MATCH bool Fishing_CursorDistanceFlag(u8 current_byte, u8 target_byte) {
  * and integrates the object's three velocity components into its three
  * position accumulators. */
 /* func_801E0394 */
-MATCH void Fishing_MoveFish(void) {
+MATCH static void Fishing_MoveFish(void) {
     FishingState* work;
 
     if (SELF(Actor)->timer != 0) {
@@ -6747,7 +6782,7 @@ INCLUDE_ASM(Fishing_FishStepHeading);
  * range byte and the entry base; a closed probe steps the work slot and
  * returns false. */
 /* func_801E0680 */
-MATCH bool Fishing_LureInRange(void) {
+MATCH static bool Fishing_LureInRange(void) {
     FishingState*  work;
     FishingTarget* target;
     u8             entry_byte;
@@ -6779,7 +6814,7 @@ MATCH bool Fishing_LureInRange(void) {
  * an exhausted sprite bank, no pending flag and area state 3, then the
  * scratchpad probe record within 0x7FFF of the anchor on x and y and within
  * 0x400 on z. */
-MATCH s32 func_801E0770(void) {
+MATCH static s32 func_801E0770(void) {
     FishingState* work;
     s32           d;
     s32           dz;
@@ -6846,7 +6881,7 @@ typedef struct AreaWorkScale {
  * reloaded copy), zero distances clear both results. Each quotient keeps only
  * its high bits. */
 /* func_801E084C */
-MATCH void Fishing_ActorDrawScaled(void) {
+MATCH static void Fishing_ActorDrawScaled(void) {
     AreaWorkSaved* saved;
     AreaWorkScale* work;
     s32            save;
@@ -6875,7 +6910,7 @@ MATCH void Fishing_ActorDrawScaled(void) {
  * per-record update for each live one, publishing the active record through the
  * scratchpad pointer cell. */
 /* func_801E09B4 */
-MATCH void Fishing_DrawActors(void) {
+MATCH static void Fishing_DrawActors(void) {
     u8* p;
     s32 i;
     s32 offset;
@@ -6898,7 +6933,7 @@ MATCH void Fishing_DrawActors(void) {
 /* Resets the seven AREA030 object records, re-arms the object slots
  * 7..19, and sets the work-object mode byte to 2. */
 /* func_801E0A30 */
-MATCH void Fishing_ActorsReset(void) {
+MATCH static void Fishing_ActorsReset(void) {
     s32 i;
 
     for (i = 0; i < 7; i++) {
@@ -6917,7 +6952,7 @@ MATCH void Fishing_ActorsReset(void) {
  * by the row byte, returning the entry's pair when the value exceeds its limit
  * and otherwise the limit pair scaled by value * 10 / limit / 10. */
 /* func_801E0ABC */
-MATCH s32 Fishing_CatchScore(u8 row_index, u16 value) {
+MATCH static s32 Fishing_CatchScore(u8 row_index, u16 value) {
     s32 limit;
     s32 q;
 
@@ -6932,7 +6967,7 @@ MATCH s32 Fishing_CatchScore(u8 row_index, u16 value) {
 /* Sums the per-slot results of the slot helper for every set byte of
  * the 32-entry table and returns the 16-bit total. */
 /* func_801E0B6C */
-MATCH s32 Fishing_TotalScore(void) {
+MATCH static s32 Fishing_TotalScore(void) {
     s32 i;
     s32 total;
 
@@ -7008,7 +7043,7 @@ MATCH SPRT* Fishing_DrawSprite(s32 icon_index, s32 layer, s16 sprite_x, s16 spri
 /* Submits the two AREA030 panel updates at the requested vertical
  * positions after selecting graphics mode 0. */
 /* func_801E0ED0 */
-MATCH void Fishing_DrawCatchBar(s16 panel_x, s16 panel_y) {
+MATCH static void Fishing_DrawCatchBar(s16 panel_x, s16 panel_y) {
     Fishing_SetDrawMode(0, 1);
     Fishing_DrawSprite(0, 1, (panel_x + 8), panel_y);
     Fishing_DrawSprite(1, 1, (panel_x + 264), panel_y);
@@ -7017,7 +7052,7 @@ MATCH void Fishing_DrawCatchBar(s16 panel_x, s16 panel_y) {
 /* Configures the requested AREA030 sprite and its CLUT entry after
  * selecting graphics mode 1. */
 /* func_801E0F4C */
-MATCH void Fishing_DrawCatchIcon(s16 sprite_x, s16 sprite_y, u8 icon_index) {
+MATCH static void Fishing_DrawCatchIcon(s16 sprite_x, s16 sprite_y, u8 icon_index) {
     u16   clut;
     u32   sprite_index;
     SPRT* sprite;
@@ -7036,7 +7071,7 @@ MATCH void Fishing_DrawCatchIcon(s16 sprite_x, s16 sprite_y, u8 icon_index) {
 
 /* Draws the item name, count and label in one column. */
 /* func_801E1004 */
-MATCH void Fishing_DrawCatchRow(s32 item, s32 count, s32 column) {
+MATCH static void Fishing_DrawCatchRow(s32 item, s32 count, s32 column) {
     FishingAnchors anchors;
     s32            i;
     u8*            dest;
@@ -7107,7 +7142,7 @@ MATCH void Fishing_DrawCatchRow(s32 item, s32 count, s32 column) {
 
 /* Draws the roster panel and count caption. */
 /* func_801E1320 */
-MATCH void Fishing_DrawRank(s16 x, s16 y) {
+MATCH static void Fishing_DrawRank(s16 x, s16 y) {
     FishingIcons     icons;
     FishingThreshold thresholds;
     u32              value;
@@ -7152,7 +7187,7 @@ MATCH void Fishing_DrawRank(s16 x, s16 y) {
 
 /* Draws the AREA030 icon cell at the given position and queues the
  * sprite selected by the palette index, unless the index is the null value. */
-MATCH void Fishing_DrawIconRow(s16 cell_x, s16 cell_y, u16 icon_index) {
+MATCH static void Fishing_DrawIconRow(s16 cell_x, s16 cell_y, u16 icon_index) {
     Fishing_SetDrawMode(3, 1);
     Fishing_DrawSprite(12, 1, cell_x, cell_y);
 
@@ -7164,7 +7199,7 @@ MATCH void Fishing_DrawIconRow(s16 cell_x, s16 cell_y, u16 icon_index) {
 /* Configures the dim semi-transparent AREA030 tile and appends it
  * after selecting graphics mode 4. */
 /* func_801E16DC */
-MATCH void Fishing_DrawDimScreen(void) {
+MATCH static void Fishing_DrawDimScreen(void) {
     TILE* prim;
 
     Fishing_SetDrawMode(4, 2);
@@ -7181,7 +7216,7 @@ MATCH void Fishing_DrawDimScreen(void) {
 
 /* Draws the AREA030 shop box, its 8/11-cell rows, the two selection strips and the three record words. */
 /* func_801E1758 */
-MATCH void Fishing_DrawPromptBox(s32 x, s32 y) {
+MATCH static void Fishing_DrawPromptBox(s32 x, s32 y) {
     s16 sx;
     s16 sy;
     s32 i;
@@ -7210,7 +7245,7 @@ MATCH void Fishing_DrawPromptBox(s32 x, s32 y) {
 
 /* Draws the AREA030 selector box. */
 /* func_801E19CC */
-MATCH void Fishing_DrawCautionBox(s32 x, s32 y) {
+MATCH static void Fishing_DrawCautionBox(s32 x, s32 y) {
     u16 panel_x;
     s16 sx = x;
     s16 sy = y;
@@ -7239,7 +7274,7 @@ MATCH void Fishing_DrawCautionBox(s32 x, s32 y) {
 /* Whether every fish species is held at the stack limit: counts the item slots
  * of ITEM_JELLYFISH through ITEM_MACKEREL that are full. */
 /* func_801E1C10 */
-MATCH bool Fishing_FishStacksFull(void) {
+MATCH static bool Fishing_FishStacksFull(void) {
     s32 fish;
     s32 count;
     s32 i;
@@ -7261,7 +7296,7 @@ MATCH bool Fishing_FishStacksFull(void) {
  * state word `g_FrameCount` is set, selects graphics mode 3/1 and routes the
  * marker helper `Fishing_DrawSprite` for id 0x47 at (0x1A, 0x5C). */
 /* func_801E1C7C */
-MATCH void Fishing_DrawNewRecord(void) {
+MATCH static void Fishing_DrawNewRecord(void) {
     if (g_FishingNewRecord == 0) {
         return;
     }

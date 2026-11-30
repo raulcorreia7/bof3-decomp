@@ -2,7 +2,7 @@
 #include "area134_13.h"
 
 /* func_801F5114 */
-MATCH void Area_SpawnType4AtLeader(void) {
+MATCH static void Area_SpawnType4AtLeader(void) {
     Actor* work;
     u8     index;
     s16    y;
@@ -22,12 +22,12 @@ MATCH void Area_SpawnType4AtLeader(void) {
     }
 }
 
-MATCH void Area_AddCameraOffsetX2(void) {
+MATCH static void Area_AddCameraOffsetX2(void) {
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraOffsetX      = g_AreaCameraOffsetX + 2;
 }
 
-MATCH void Area_SubCameraOffsetX2(void) {
+MATCH static void Area_SubCameraOffsetX2(void) {
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraOffsetX      = g_AreaCameraOffsetX - 2;
 }
@@ -35,7 +35,7 @@ MATCH void Area_SubCameraOffsetX2(void) {
 #include "overlays/area/shared/Area_ResetCameraOffsetX.h"
 
 /* func_801F5200 */
-MATCH void Area_SpawnType1AtLeader(void) {
+MATCH static void Area_SpawnType1AtLeader(void) {
     Actor* work;
     u8     index;
     s16    y;
@@ -56,7 +56,7 @@ MATCH void Area_SpawnType1AtLeader(void) {
 }
 
 /* func_801F5280 */
-MATCH void Area_AddCameraOffsetY8(void) {
+MATCH static void Area_AddCameraOffsetY8(void) {
     u16 count_;
 
     count_                   = g_AreaCameraOffsetY;
@@ -65,7 +65,7 @@ MATCH void Area_AddCameraOffsetY8(void) {
 }
 
 /* func_801F52A8 */
-MATCH void Area_SubCameraOffsetY8(void) {
+MATCH static void Area_SubCameraOffsetY8(void) {
     u16 count_;
 
     count_                   = g_AreaCameraOffsetY;
@@ -74,7 +74,7 @@ MATCH void Area_SubCameraOffsetY8(void) {
 }
 
 /* func_801F52D0 */
-MATCH void Area_SpawnType3AtMember1(void) {
+MATCH static void Area_SpawnType3AtMember1(void) {
     u8* work;
     u8  index;
     s16 y;
@@ -86,7 +86,7 @@ MATCH void Area_SpawnType3AtMember1(void) {
 }
 
 /* func_801F5350 */
-MATCH void Area_SpawnType3AtMember2(void) {
+MATCH static void Area_SpawnType3AtMember2(void) {
     u8* work;
     u8  index;
     s16 y;
@@ -100,7 +100,7 @@ MATCH void Area_SpawnType3AtMember2(void) {
 #include "overlays/area/shared/Area_ResetCameraOffsetY.h"
 
 /* func_801F53EC */
-MATCH void Area_SpawnType1AtMember1(void) {
+MATCH static void Area_SpawnType1AtMember1(void) {
     u8* work;
     u8  index;
     s16 y;
@@ -112,7 +112,7 @@ MATCH void Area_SpawnType1AtMember1(void) {
 }
 
 /* func_801F546C */
-MATCH void Area_SpawnType1AtMember2(void) {
+MATCH static void Area_SpawnType1AtMember2(void) {
     u8* work;
     u8  index;
     s16 y;
@@ -123,16 +123,16 @@ MATCH void Area_SpawnType1AtMember2(void) {
     AREA_CLAIM_MEMBER_SLOT(2, 1);
 }
 
-MATCH void func_801F54EC(void) {
+MATCH static void func_801F54EC(void) {
     Area_SpawnActorAtFocus();
 }
 
-MATCH void func_801F557C(void) {
+MATCH static void func_801F557C(void) {
     Area_SpawnActorAtFocus();
 }
 
 /* func_801F560C */
-MATCH void Area_SpawnType93AtFocus(void) {
+MATCH static void Area_SpawnType93AtFocus(void) {
     SpawnedActor* slot;
     Actor*        work;
     u8            index;
@@ -148,7 +148,7 @@ MATCH void Area_SpawnType93AtFocus(void) {
 }
 
 /* func_801F5698 */
-MATCH void Area_SpawnType99AtFocus(void) {
+MATCH static void Area_SpawnType99AtFocus(void) {
     SpawnedActor* slot;
     Actor*        work;
     u8            index;

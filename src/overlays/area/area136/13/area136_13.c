@@ -2,7 +2,7 @@
 #include "area136_13.h"
 
 /* func_801F2C3C */
-MATCH void Area_AnswerStartEvent_801F2C3C(void) {
+MATCH static void Area_AnswerStartEvent_801F2C3C(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(0x13, 0);
@@ -11,7 +11,7 @@ MATCH void Area_AnswerStartEvent_801F2C3C(void) {
 }
 
 /* func_801F2C94 */
-MATCH void Area_AnswerStartEvent(void) {
+MATCH static void Area_AnswerStartEvent(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(0x13, 0);
@@ -20,7 +20,7 @@ MATCH void Area_AnswerStartEvent(void) {
 }
 
 /* func_801F2CF0 */
-MATCH void Area_AnswerPickMessageScript(void) {
+MATCH static void Area_AnswerPickMessageScript(void) {
     g_UIMessageRequest = g_AreaAnswerScriptMessages[g_UIMessageChoice];
     if (MENU_SELECTION_IDLE()) {
         g_ScriptVars[0] = 6;
@@ -28,7 +28,7 @@ MATCH void Area_AnswerPickMessageScript(void) {
 }
 
 /* func_801F2D2C */
-MATCH void Area_AnswerPickMessageScript_801F2D2C(void) {
+MATCH static void Area_AnswerPickMessageScript_801F2D2C(void) {
     g_UIMessageRequest = D_801F43FC[g_UIMessageChoice];
     if (MENU_SELECTION_IDLE()) {
         g_ScriptVars[0] = 6;
@@ -38,18 +38,18 @@ MATCH void Area_AnswerPickMessageScript_801F2D2C(void) {
 #include "overlays/area/shared/Actor_WalkWhileWithinLimit.h"
 
 /* func_801F2D68 */
-MATCH void Actor_WalkWhileWithinLimit(void) {
+MATCH static void Actor_WalkWhileWithinLimit(void) {
     Area_WalkWhileWithinLimit(D_801F4400);
 }
 
 /* func_801F2E08 */
-MATCH void Area_BoostCounterSetCellCode51(void) {
+MATCH static void Area_BoostCounterSetCellCode51(void) {
     Area_CellSetCode(9, 89, 0x51);
     Area_CellSetCode(9, 90, 0x51);
     Area_CellSetCode(9, 91, 0x51);
 }
 
-MATCH void func_801F2E50(void) {
+MATCH static void func_801F2E50(void) {
     u8* work;
     u8  index;
     s16 y;
@@ -69,7 +69,7 @@ MATCH void func_801F2E50(void) {
     }
 }
 
-MATCH void func_801F2ED0(void) {
+MATCH static void func_801F2ED0(void) {
     u8* work;
     u8  index;
     s16 y;
@@ -89,7 +89,7 @@ MATCH void func_801F2ED0(void) {
     }
 }
 
-MATCH void func_801F2F50(void) {
+MATCH static void func_801F2F50(void) {
     u8* work;
     u8  index;
     s16 y;
@@ -110,13 +110,13 @@ MATCH void func_801F2F50(void) {
 }
 
 /* func_801F2FD0 */
-MATCH void Area_BoostCounterSetCellCode10(void) {
+MATCH static void Area_BoostCounterSetCellCode10(void) {
     Area_CellSetCode(9, 89, 0x10);
     Area_CellSetCode(9, 90, 0x10);
     Area_CellSetCode(9, 91, 0x10);
 }
 
-MATCH void func_801F3018(void) {
+MATCH static void func_801F3018(void) {
     u8 value;
 
     value = D_801FD288 - 0x62;
@@ -127,7 +127,7 @@ MATCH void func_801F3018(void) {
     }
 }
 
-MATCH void func_801F3048(void) {
+MATCH static void func_801F3048(void) {
     u8* work;
     u8  index;
     s16 y;
@@ -237,7 +237,7 @@ MATCH void func_801F3198(void) {
     }
 }
 
-MATCH void func_801F33BC(void) {
+MATCH static void func_801F33BC(void) {
     if (g_GameLastCellType == 1 && g_GameCellType == 4) {
         g_PartyActors[0].unk_77 = 2;
     }

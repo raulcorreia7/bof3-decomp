@@ -2,12 +2,12 @@
 #include "area167_13.h"
 
 /* func_801F35E0 */
-MATCH void Area_MyriaWorkersCueLiftRun(void) {
+MATCH static void Area_MyriaWorkersCueLiftRun(void) {
     SYS_DISPATCH_BYTE(D_801F4A68 + 0x38, SELF(Actor)->header.step);
 }
 
 /* func_801F3624 */
-MATCH void Area_MyriaWorkersCueLiftStart(void) {
+MATCH static void Area_MyriaWorkersCueLiftStart(void) {
     Actor* work;
     Actor* cell;
     Actor* actor;
@@ -36,7 +36,7 @@ MATCH void Area_MyriaWorkersCueLiftStart(void) {
 }
 
 /* func_801F36FC */
-MATCH void Area_MyriaWorkersCueLiftWaitCue(void) {
+MATCH static void Area_MyriaWorkersCueLiftWaitCue(void) {
     if (g_AreaSceneMode == 0x10) {
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
@@ -47,12 +47,12 @@ MATCH void Area_MyriaWorkersCueLiftWaitCue(void) {
 }
 
 /* func_801F3764 */
-MATCH void Area_MyriaWorkersCueFlagRun(void) {
+MATCH static void Area_MyriaWorkersCueFlagRun(void) {
     SYS_DISPATCH_BYTE(D_801F4A68 + 0x48, SELF(Actor)->header.step);
 }
 
 /* func_801F37A8 */
-MATCH void Area_MyriaWorkersCueFlagWaitCue(void) {
+MATCH static void Area_MyriaWorkersCueFlagWaitCue(void) {
     if (g_AreaSceneMode == 0x20) {
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));
@@ -75,7 +75,7 @@ MATCH void Area_MyriaWorkersCueFlagWaitCue(void) {
     Area_Update();
 }
 
-MATCH void func_801F38F0(void) {
+MATCH static void func_801F38F0(void) {
     Actor* work;
 
     if (g_AreaSceneMode == 0x20) {
@@ -174,7 +174,7 @@ MATCH void func_801F39BC(void) {
     } while (row < 3);
 }
 
-MATCH void func_801F3CE0(void) {
+MATCH static void func_801F3CE0(void) {
     s8 variant;
 
     MESSAGE_REQUEST_CLEAR();
@@ -191,7 +191,7 @@ MATCH void func_801F3CE0(void) {
     }
 }
 
-MATCH void func_801F3D54(void) {
+MATCH static void func_801F3D54(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice != 2) {
         if (g_UIMessageChoice == 0) {
@@ -206,7 +206,7 @@ MATCH void func_801F3D54(void) {
     }
 }
 
-MATCH void func_801F3DD4(void) {
+MATCH static void func_801F3DD4(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice != 2) {
         if (g_UIMessageChoice == 0) {
@@ -222,23 +222,23 @@ MATCH void func_801F3DD4(void) {
 }
 
 /* func_801F3E54 */
-MATCH void Area_AnswerStartScript(void) {
+MATCH static void Area_AnswerStartScript(void) {
     AREA167_START_SCRIPT_ON_IDLE();
 }
 
 /* func_801F3EB4 */
-MATCH void Area_AnswerStartScript_801F3EB4(void) {
+MATCH static void Area_AnswerStartScript_801F3EB4(void) {
     AREA167_START_SCRIPT_ON_IDLE();
 }
 
 /* func_801F3F14 */
-MATCH void Area_MyriaWorkersSetSceneMode2(void) {
+MATCH static void Area_MyriaWorkersSetSceneMode2(void) {
     g_AreaSceneMode = 2;
 }
 
 #include "overlays/area/shared/Area_EndCutscene.h"
 
-MATCH void func_801F3F58(void) {
+MATCH static void func_801F3F58(void) {
     if (g_GameCellType == 2) {
         if (SYS_TestFlag(g_SceneEventFlags, 76)) {
             SYS_ClearFlag(g_SceneEventFlags, 76);
@@ -268,7 +268,7 @@ MATCH void func_801F3F58(void) {
     COORD_INT(SELF(Actor)->pos.z) = 960;
 }
 
-MATCH void func_801F4080(void) {
+MATCH static void func_801F4080(void) {
     Actor* work;
 
     work = SELF(Actor);
@@ -281,7 +281,7 @@ MATCH void func_801F4080(void) {
 }
 
 /* func_801F40F4 */
-MATCH void Area_MyriaWorkersSkipScriptUnlessFlag75(void) {
+MATCH static void Area_MyriaWorkersSkipScriptUnlessFlag75(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 75) == 0) {
         g_ScriptState->cursor += 3;
     }
@@ -327,7 +327,7 @@ MATCH void func_801F4140(void) {
     COORD_INT(SELF(Actor)->pos.z) = 960;
 }
 
-MATCH void func_801F42C4(void) {
+MATCH static void func_801F42C4(void) {
     if (COORD_INT(SELF(Actor)->pos.z) != 960) {
         SELF(Actor)->header.flags &= ~0x40;
         if (g_GameCellType == 1) {
@@ -345,7 +345,7 @@ MATCH void func_801F42C4(void) {
     }
 }
 
-MATCH void func_801F43B8(void) {
+MATCH static void func_801F43B8(void) {
     if ((g_GameCellType == 2) && (g_ScriptVars[2] == 0)) {
         g_ScriptState->cursor += 3;
     }
@@ -357,12 +357,12 @@ MATCH void func_801F43B8(void) {
 #include "overlays/area/shared/Actor_PlaceAtFocus.h"
 
 /* func_801F446C */
-MATCH void Area_SetSceneMode1(void) {
+MATCH static void Area_SetSceneMode1(void) {
     g_AreaSceneMode = 1;
 }
 
 /* func_801F4480 */
-MATCH void Area_MyriaWorkersSetSceneMode16(void) {
+MATCH static void Area_MyriaWorkersSetSceneMode16(void) {
     g_AreaSceneMode = 0x10;
 }
 
@@ -487,7 +487,7 @@ MATCH void func_801F4494(void) {
 }
 
 /* func_801F48B4 */
-MATCH u8 Area_TestEventTrigger(s32 x, s32 y) {
+MATCH static u8 Area_TestEventTrigger(s32 x, s32 y) {
     if (FIX_INT(y) == 102 && (u32)(FIX_INT(x) - 20) < 3) {
         Scene_StartEvent(0x20, 0);
         return 1;
@@ -521,7 +521,7 @@ MATCH s32 func_801F4914(s32 x, s32 y) {
     return 1;
 }
 
-MATCH void func_801F49F0(void) {
+MATCH static void func_801F49F0(void) {
     if ((g_GameCellType == 0) && (SYS_TestFlag(g_SceneEventFlags, 143) != 0) && (SYS_TestFlag(g_SceneEventFlags, 144) == 0)) {
         g_AreaCameraOffsetZ    = 0x980;
         g_SceneEventState.mode = 0x20;

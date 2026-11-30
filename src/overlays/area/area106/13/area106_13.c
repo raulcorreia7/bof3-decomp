@@ -1,13 +1,16 @@
 /* area106: one source file; the bytes show no boundary inside this image. */
 #include "area106_13.h"
 
+static void func_801F2F38(s32 index, s32 height);
+static void func_801F31DC(s32 depth, s32 height);
+
 /* func_801F2C48 */
-MATCH void Area_RunStep(void) {
+MATCH static void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F2C8C */
-MATCH void Area_TidalCavesInnerRingStart(void) {
+MATCH static void Area_TidalCavesInnerRingStart(void) {
     Actor* actor;
 
     actor           = SELF(Actor);
@@ -15,7 +18,7 @@ MATCH void Area_TidalCavesInnerRingStart(void) {
     actor->header.step++;
 }
 
-MATCH void func_801F2CB4(void) {
+MATCH static void func_801F2CB4(void) {
     Actor* work;
 
     if (g_AreaSceneMode == 1) {
@@ -27,7 +30,7 @@ MATCH void func_801F2CB4(void) {
 }
 
 /* func_801F2D0C */
-MATCH void Area_TidalCavesInnerRingTurn(void) {
+MATCH static void Area_TidalCavesInnerRingTurn(void) {
     func_801F2F38(SELF(Actor)->timer >= 12, D_801F3E90[SELF(Actor)->timer] << 4);
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 16U) {
@@ -42,7 +45,7 @@ MATCH void Area_TidalCavesInnerRingTurn(void) {
 }
 
 /* func_801F2DDC */
-MATCH void Area_TidalCavesInnerRingHold(void) {
+MATCH static void Area_TidalCavesInnerRingHold(void) {
     if (SELF(Actor)->timer != 0) {
         func_801F2F38(1, D_801F3E90[SELF(Actor)->timer] << 4);
         SELF(Actor)->timer += 1;
@@ -65,7 +68,7 @@ MATCH void Area_TidalCavesInnerRingHold(void) {
 }
 
 /* Draws four textured quads at the current tilt. */
-MATCH void func_801F2F38(s32 index, s32 height) {
+MATCH static void func_801F2F38(s32 index, s32 height) {
     SVECTOR   pos;
     SVECTOR   rot;
     MATRIX    matrix;
@@ -135,7 +138,7 @@ next_tile:
 }
 
 /* Draws corner rows 1 and 2 of the quad table as back-scene quads, each depth byte scaled by depth. */
-MATCH void func_801F31DC(s32 depth, s32 height) {
+MATCH static void func_801F31DC(s32 depth, s32 height) {
     POLY_FT4* prim;
     s32       i;
     s32       j;
@@ -170,7 +173,7 @@ MATCH void func_801F31DC(s32 depth, s32 height) {
 
 /* Draws one waterfall layer ring: a cap pair, sixteen half-shade segments, a second cap pair and
  * thirty-two further segments, once for each of the three layers. */
-MATCH void func_801F33D4(s32 size) {
+MATCH static void func_801F33D4(s32 size) {
     LINE_F2* prim;
     s32      layer;
     s32      shade;
@@ -248,7 +251,7 @@ MATCH void func_801F33D4(s32 size) {
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_SCENE_BACK, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256));
 }
 
-MATCH void func_801F38E8(void) {
+MATCH static void func_801F38E8(void) {
     FIELD(u8, g_CurrentActor, 0x74u) &= 0xFEu;
 
     if (g_CharSlot[g_Game.members[0].chr.character_id] == 0) {
@@ -257,7 +260,7 @@ MATCH void func_801F38E8(void) {
     }
 }
 
-MATCH void func_801F3940(void) {
+MATCH static void func_801F3940(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 81)) {
         SELF(Actor)->pos.x.fixed = 0x128000;
         SELF(Actor)->pos.y.fixed = 0xB8000;
@@ -282,7 +285,7 @@ MATCH void func_801F3940(void) {
     g_ScriptState->cursor += 4;
 }
 
-MATCH void func_801F3A60(void) {
+MATCH static void func_801F3A60(void) {
     s16 odd;
     s32 row;
 
@@ -404,6 +407,6 @@ MATCH s32 func_801F3CD4(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-MATCH void func_801F3E54(s32 state) {
+MATCH static void func_801F3E54(s32 state) {
     Scene_StartEvent(0x24, state);
 }

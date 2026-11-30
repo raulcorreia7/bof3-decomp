@@ -2,7 +2,7 @@
 #include "area091_13.h"
 
 /* func_801F2C04 */
-MATCH s32 Area_AnswerMasterFlowerJewel(void) {
+MATCH static s32 Area_AnswerMasterFlowerJewel(void) {
     if (MENU_SELECTION_IDLE()) {
         if (Item_Count(ITEM_CATEGORY_ITEM, ITEM_FLOWER_JEWEL, 0) != 0) {
             Item_Remove(ITEM_CATEGORY_ITEM, ITEM_FLOWER_JEWEL, 1, 0);
@@ -17,27 +17,27 @@ MATCH s32 Area_AnswerMasterFlowerJewel(void) {
 }
 
 /* func_801F2C84 */
-MATCH void Area_AnswerMasterSubStep3(void) {
+MATCH static void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
 /* func_801F2CB4 */
-MATCH void Area_AnswerMasterSubStep5(void) {
+MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }
 
 /* func_801F2CE4 */
-MATCH s32 Area_AnswerMasterFarewell(void) {
+MATCH static s32 Area_AnswerMasterFarewell(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA091_MASTER_FAREWELL);
 }
 
 /* func_801F2D28 */
-MATCH void Area_AnswerMasterFarewell_801F2D28(void) {
+MATCH static void Area_AnswerMasterFarewell_801F2D28(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA091_MASTER_FAREWELL);
 }
 
 /* func_801F2D6C */
-MATCH void Area_RunSubStep(void) {
+MATCH static void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
 }
 
@@ -56,7 +56,7 @@ MATCH void func_801F2DB0(void) {
     SELF(Actor)->work[1] += 1;
 }
 
-MATCH void func_801F2E6C(void) {
+MATCH static void func_801F2E6C(void) {
     if (g_Game.members[0].u.field.mode.unsigned_value == 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));
         SELF(Actor)->unk_0A       = 0;
@@ -65,7 +65,7 @@ MATCH void func_801F2E6C(void) {
     }
 }
 
-MATCH void func_801F2ED4(u16 radius, u16 color) {
+MATCH static void func_801F2ED4(u16 radius, u16 color) {
     SVECTOR  pos;
     SVECTOR  rot;
     MATRIX   matrix;
@@ -118,7 +118,7 @@ MATCH void func_801F2ED4(u16 radius, u16 color) {
     PopMatrix();
 }
 
-MATCH void func_801F312C(void) {
+MATCH static void func_801F312C(void) {
     Actor* actor;
     u32    value;
 
@@ -141,7 +141,7 @@ MATCH void func_801F312C(void) {
     func_801F2ED4(SELF(Actor)->unk_0A * 0xA, 0xFF);
 }
 
-MATCH void func_801F3228(void) {
+MATCH static void func_801F3228(void) {
     Actor* task;
     s32    i;
     u8     cell;
@@ -216,7 +216,7 @@ NON_MATCHING void func_801F3318(void) {
 INCLUDE_ASM(func_801F3318);
 #endif
 
-MATCH void func_801F3504(void) {
+MATCH static void func_801F3504(void) {
     SELF(Actor)->unk_0A -= 1;
     if (SELF(Actor)->unk_0A == 0) {
         g_ScriptVars[3]      = 1;
@@ -229,7 +229,7 @@ MATCH void func_801F3504(void) {
 }
 
 /* func_801F35BC */
-MATCH s32 Area_StartMasterEvent(void) {
+MATCH static s32 Area_StartMasterEvent(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = SCENE_EVENT_MASTER;
     g_SceneEventState.selection = 0x10;

@@ -40,8 +40,6 @@ extern Callback D_801F54FC[];
 
 /* The work-mode steps the request wrapper runs. */
 
-/* func_801F3438 */
-void Area_RunStep(void);
 /* The origin pan step the handler enters. */
 /* func_801F3528 */
 void Area_Update(void);

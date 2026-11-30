@@ -2,12 +2,12 @@
 #include "area171_13.h"
 
 /* func_801F2C5C */
-MATCH void Area_RunStep(void) {
+MATCH static void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F3F5C, SELF(Actor)->header.step);
 }
 
 /* func_801F2CA0 */
-MATCH void Area_StartEntryCell(void) {
+MATCH static void Area_StartEntryCell(void) {
     Actor* work;
     Actor* cell;
     Actor* actor;
@@ -58,7 +58,7 @@ MATCH void func_801F2E1C(void) {
 }
 
 /* Draft matches; shared slide body needs typed origin and update. */
-MATCH void func_801F2F00(void) {
+MATCH static void func_801F2F00(void) {
     u16 screen_y;
 
     screen_y              = SELF(Actor)->screen_y + 0x10;
@@ -69,7 +69,7 @@ MATCH void func_801F2F00(void) {
     func_801F3070(0);
 }
 
-MATCH void func_801F2F5C(void) {
+MATCH static void func_801F2F5C(void) {
     Actor* work;
 
     work = SELF(Actor);
@@ -86,7 +86,7 @@ advance:
     work->header.step++;
 }
 
-MATCH void func_801F3000(void) {
+MATCH static void func_801F3000(void) {
     Actor* work;
 
     work = SELF(Actor);
@@ -185,7 +185,7 @@ MATCH void func_801F33D8(void) {
 }
 
 /* func_801F34F8 */
-MATCH void Area_AnswerStartInn(void) {
+MATCH static void Area_AnswerStartInn(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(SCENE_EVENT_INN, 5);
@@ -193,7 +193,7 @@ MATCH void Area_AnswerStartInn(void) {
     }
 }
 
-MATCH void func_801F3558(void) {
+MATCH static void func_801F3558(void) {
     u8* state;
 
     g_CurrentActor->interaction_flags &= 0xFE;
@@ -216,7 +216,7 @@ MATCH void func_801F3558(void) {
     }
 }
 
-MATCH void func_801F3650(void) {
+MATCH static void func_801F3650(void) {
     s32 index;
 
     index = func_8019601C() & 0xFF;
@@ -235,7 +235,7 @@ MATCH void func_801F3650(void) {
 }
 
 /* func_801F3764 */
-MATCH void Area_ClearCellEventFlag(void) {
+MATCH static void Area_ClearCellEventFlag(void) {
     if (g_GameCellType != 3) {
         SYS_ClearFlag(g_SceneEventFlags, 116);
     }
@@ -243,7 +243,7 @@ MATCH void Area_ClearCellEventFlag(void) {
 
 #include "overlays/area/shared/Area_FindTriggerBox.h"
 
-MATCH u8 func_801F379C(u8 member) {
+MATCH static u8 func_801F379C(u8 member) {
     AREA_FIND_TRIGGER_BOX_FOR(member, D_801F4188, 2);
 }
 
@@ -404,7 +404,7 @@ MATCH u8 func_801F3CF0(s32 x, s32 y) {
 }
 
 /* func_801F3EBC */
-MATCH s32 Area_TestCellEventTrigger(void) {
+MATCH static s32 Area_TestCellEventTrigger(void) {
     if (g_GameCellType == 3) {
         if (!SYS_TestFlag(g_SceneEventFlags, 116)) {
             Scene_StartEvent(0x30, 0);
@@ -414,7 +414,7 @@ MATCH s32 Area_TestCellEventTrigger(void) {
     return 0;
 }
 
-MATCH void func_801F3F24(void) {
+MATCH static void func_801F3F24(void) {
     g_AreaSceneMode = 1;
     Area_CellSetPalette(28, 74);
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 9));

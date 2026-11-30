@@ -1,8 +1,11 @@
 /* area196: one source file; the bytes show no boundary inside this image. */
 #include "area196_13.h"
 
+static void Area_DrawRingCone(s32 tint);
+static void func_801F3850(void);
+
 /* func_801F2C04 */
-MATCH s32 Area_RunStep(void) {
+MATCH static s32 Area_RunStep(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
@@ -14,7 +17,7 @@ MATCH void func_801F2C48(void) {
     func_801F3850();
 }
 
-MATCH void func_801F2CA4(void) {
+MATCH static void func_801F2CA4(void) {
     if (g_AreaSceneMode == 1) {
         SELF(Actor)->header.step += 1;
     }
@@ -48,7 +51,7 @@ MATCH void func_801F2DB0(void) {
     func_801F3850();
 }
 
-MATCH void func_801F2E48(void) {
+MATCH static void func_801F2E48(void) {
     u8* shade0;
     u8* shade1;
     u8* shade2;
@@ -101,7 +104,7 @@ MATCH void func_801F2E48(void) {
     }
 }
 
-MATCH void func_801F2FC4(void) {
+MATCH static void func_801F2FC4(void) {
     SELF(Actor)->timer -= 4;
     if (SELF(Actor)->timer == 0) {
         Actor_Clear();
@@ -110,7 +113,7 @@ MATCH void func_801F2FC4(void) {
 }
 
 /* Draws the current actor's spinning cone: sixteen rotated copies of a tapered ring of twisted gouraud quads, each with a back quad, and two depth-scaled sprites per copy. */
-MATCH void Area_DrawRingCone(s32 tint) {
+MATCH static void Area_DrawRingCone(s32 tint) {
     s32       row;
     s32       i;
     s32       size;
@@ -201,7 +204,7 @@ MATCH void Area_DrawRingCone(s32 tint) {
     }
 }
 
-MATCH void func_801F3850(void) {
+MATCH static void func_801F3850(void) {
     RECT rect;
 
     setRECT(&rect, 424, 320 - (SELF(Actor)->unk_0A >> 1), 16, 32);
@@ -299,7 +302,7 @@ MATCH void func_801F38C0(void) {
     }
 }
 
-MATCH void UI_MessageShowParty(void) {
+MATCH static void UI_MessageShowParty(void) {
     u8 i;
     u8 j;
 
@@ -307,7 +310,7 @@ MATCH void UI_MessageShowParty(void) {
 }
 
 /* func_801F4054 */
-MATCH void Area_ShowPartyMessage1(void) {
+MATCH static void Area_ShowPartyMessage1(void) {
     u8 i;
     u8 j;
 
@@ -315,6 +318,6 @@ MATCH void Area_ShowPartyMessage1(void) {
 }
 
 /* func_801F4118 */
-MATCH void Area_SetSceneMode1(void) {
+MATCH static void Area_SetSceneMode1(void) {
     g_AreaSceneMode = 1;
 }

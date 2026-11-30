@@ -13,6 +13,4 @@ extern u8 D_801F2E90[];
 #define g_AreaVariantHeights ((u16*)(D_801F2E90 + 2))
 #define g_AreaVariantModes   (D_801F2E90 + 0xF)
 
-s32 func_801F2D04(void);
-
 #endif

@@ -2,7 +2,7 @@
 #include "area174_13.h"
 
 /* func_801F3C8C */
-MATCH void Area_StartPaletteAnimation(void) {
+MATCH static void Area_StartPaletteAnimation(void) {
     GFX_PaletteFreeSlotOwner(g_Self);
     GFX_PaletteStartAnimation(SELF(u8), (u8*)D_801F66D4);
     SELF(Actor)->mirror = 1;
@@ -11,7 +11,7 @@ MATCH void Area_StartPaletteAnimation(void) {
 
 /* Frees the area palette when the area changes. */
 /* func_801F3CE4 */
-MATCH void Area_PaletteFreeOnChange(void) {
+MATCH static void Area_PaletteFreeOnChange(void) {
     if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
         GFX_PaletteFreeSlotOwner(g_Self);
     } else {
@@ -20,14 +20,14 @@ MATCH void Area_PaletteFreeOnChange(void) {
 }
 
 /* func_801F3D40 */
-MATCH void Area_MyriaRoomWaitWhileAreaChange(void) {
+MATCH static void Area_MyriaRoomWaitWhileAreaChange(void) {
     if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
         g_ScriptState->cursor = (g_ScriptState->cursor - 2u);
     }
 }
 
 /* func_801F3D78 */
-MATCH void Area_MyriaRoomSpawnEffect9DVariant0(void) {
+MATCH static void Area_MyriaRoomSpawnEffect9DVariant0(void) {
     u8  actor_slot;
     s32 link;
 
@@ -45,7 +45,7 @@ MATCH void Area_MyriaRoomSpawnEffect9DVariant0(void) {
 }
 
 /* func_801F3E68 */
-MATCH void Area_MyriaRoomSpawnEffect9DVariant1(void) {
+MATCH static void Area_MyriaRoomSpawnEffect9DVariant1(void) {
     u8  actor_slot;
     s32 link;
 
@@ -61,13 +61,13 @@ MATCH void Area_MyriaRoomSpawnEffect9DVariant1(void) {
     }
 }
 
-MATCH void func_801F3F4C(void) {
+MATCH static void func_801F3F4C(void) {
     g_SpawnedActors[SELF(Actor)->param.actor_slot].header.mode  = 3;
     g_SpawnedActors[SELF(Actor)->param.actor_slot].pad_4B[0x12] = 0x70;
     g_SpawnedActors[SELF(Actor)->param.actor_slot].pad_4B[0x13] = 0x30;
 }
 
-MATCH void func_801F3FFC(void) {
+MATCH static void func_801F3FFC(void) {
     s8     tint_a;
     s8     tint_b;
     s8     tint_c;
@@ -109,16 +109,16 @@ MATCH void func_801F3FFC(void) {
 #include "overlays/area/shared/Actor_BeginScriptFromAreaTableAtStart.h"
 
 /* func_801F4278 */
-MATCH void Area_MyriaRoomSpawnAheadActor0(void) {
+MATCH static void Area_MyriaRoomSpawnAheadActor0(void) {
     AREA_SPAWN_AHEAD_ACTOR(0);
 }
 
 /* func_801F43FC */
-MATCH void Area_MyriaRoomSpawnLinkedActorA1(void) {
+MATCH static void Area_MyriaRoomSpawnLinkedActorA1(void) {
     AREA_SPAWN_LINKED_ACTOR(0xA1);
 }
 
-MATCH void func_801F4594(void) {
+MATCH static void func_801F4594(void) {
     Actor* work;
     Actor* other;
     u8*    record;
@@ -140,14 +140,14 @@ MATCH void func_801F4594(void) {
 }
 
 /* func_801F4688 */
-MATCH void Area_MyriaRoomSpawnAheadActor2(void) {
+MATCH static void Area_MyriaRoomSpawnAheadActor2(void) {
     AREA_SPAWN_AHEAD_ACTOR(2);
 }
 
 #include "overlays/area/shared/Actor_RunScriptRowStep.h"
 
 /* func_801F4810 */
-MATCH void Area_MyriaRoomTurnRightStep(void) {
+MATCH static void Area_MyriaRoomTurnRightStep(void) {
     u8* bank;
     u8* table;
     u8* row;
@@ -157,8 +157,12 @@ MATCH void Area_MyriaRoomTurnRightStep(void) {
 
 #include "overlays/area/shared/Actor_RunScriptRowStep.h"
 
+static void Area_MyriaRoomSetPose(u8* pairs, s32 facing);
+static void Area_MyriaRoomFadeTintUp(void);
+static void func_801F4C68(void);
+
 /* func_801F48EC */
-MATCH void Area_MyriaRoomTurnLeftStep(void) {
+MATCH static void Area_MyriaRoomTurnLeftStep(void) {
     u8* bank;
     u8* table;
     u8* row;
@@ -166,7 +170,7 @@ MATCH void Area_MyriaRoomTurnLeftStep(void) {
     ACTOR_RUN_SCRIPT_ROW_STEP(SELF(Actor)->direction - 1);
 }
 
-MATCH void func_801F49C8(void) {
+MATCH static void func_801F49C8(void) {
     u8* bank;
     u8* table;
     u8* row;
@@ -182,7 +186,7 @@ MATCH void func_801F49C8(void) {
 }
 
 /* func_801F4A5C */
-MATCH void Area_MyriaRoomSetPose(u8* pairs, s32 facing) {
+MATCH static void Area_MyriaRoomSetPose(u8* pairs, s32 facing) {
     u8 offset;
 
     offset                 = facing * 2;
@@ -192,14 +196,14 @@ MATCH void Area_MyriaRoomSetPose(u8* pairs, s32 facing) {
 }
 
 /* func_801F4AB4 */
-MATCH void Area_MyriaRoomRunFade(void) {
+MATCH static void Area_MyriaRoomRunFade(void) {
     Callback table[2] = {Area_MyriaRoomFadeTintUp, func_801F4C68};
 
     table[SELF(Actor)->work[1]]();
 }
 
 /* func_801F4B0C */
-MATCH void Area_MyriaRoomFadeTintUp(void) {
+MATCH static void Area_MyriaRoomFadeTintUp(void) {
     Actor* work;
 
     COORD_INT(SELF(Actor)->pos.z) += 8;
@@ -217,7 +221,7 @@ MATCH void Area_MyriaRoomFadeTintUp(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH void func_801F4C68(void) {
+MATCH static void func_801F4C68(void) {
     Actor* work;
     s8     shade;
 
@@ -236,30 +240,30 @@ MATCH void func_801F4C68(void) {
 }
 
 /* func_801F4D1C */
-MATCH void Area_PaletteFreeOnAreaChange(void) {
+MATCH static void Area_PaletteFreeOnAreaChange(void) {
     if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
         GFX_PaletteFreeSlotOwner(g_Self);
     }
 }
 
-MATCH void func_801F4D54(void) {
+MATCH static void func_801F4D54(void) {
     GFX_PaletteLoad((SELF(Actor)->work[2] << 6) + GAME_PALETTE_STAGE, 1);
 }
 
 /* func_801F4D90 */
-MATCH void Area_MyriaRoomSpawnLinkedActorA3(void) {
+MATCH static void Area_MyriaRoomSpawnLinkedActorA3(void) {
     AREA_SPAWN_LINKED_ACTOR(0xA3);
 }
 
 /* func_801F4F28 */
-MATCH void Scene_WaitEmi(void) {
+MATCH static void Scene_WaitEmi(void) {
     if (!EMI_IsReady()) {
         g_ScriptState->cursor -= 2;
     }
 }
 
 /* func_801F4F6C */
-MATCH void Area_AnswerPickStep(void) {
+MATCH static void Area_AnswerPickStep(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_ARMED()) {
         g_ScenarioState.step = 0x1E;
@@ -269,7 +273,7 @@ MATCH void Area_AnswerPickStep(void) {
 }
 
 /* func_801F4F9C */
-MATCH void Area_DoNothing(void) {
+MATCH static void Area_DoNothing(void) {
 }
 
 MATCH s32 func_801F4FA4(void) {

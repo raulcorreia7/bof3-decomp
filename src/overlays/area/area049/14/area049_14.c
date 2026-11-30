@@ -2,7 +2,7 @@
 #include "area049_14.h"
 
 /* func_801F2C04 */
-MATCH s32 Area_AnswerPickMessageFlag59(void) {
+MATCH static s32 Area_AnswerPickMessageFlag59(void) {
     s8 sel;
 
     sel                = g_UIMessageChoice;
@@ -13,12 +13,12 @@ MATCH s32 Area_AnswerPickMessageFlag59(void) {
 }
 
 /* func_801F2C54 */
-MATCH void UI_MessageAnswerSet(void) {
+MATCH static void UI_MessageAnswerSet(void) {
     g_UIMessageRequest = g_AreaAnswerMessages[g_UIMessageChoice];
 }
 
 /* func_801F2C80 */
-MATCH void Area_MoveEventFlag2To3(void) {
+MATCH static void Area_MoveEventFlag2To3(void) {
     SYS_ClearFlag(g_SceneEventFlags, 2U);
     SYS_SetFlag(g_SceneEventFlags, 3U);
 }
@@ -26,7 +26,7 @@ MATCH void Area_MoveEventFlag2To3(void) {
 void Area_MoveEventFlag2To3(void); /* extern */
 
 /* func_801F2CC0 */
-MATCH s32 Area_TestEntryTrigger(s32 entry_x) {
+MATCH static s32 Area_TestEntryTrigger(s32 entry_x) {
     if ((entry_x == TO_COORD(77) + COORD_HALF) && (g_GameCellType == 0)) {
         Area_MoveEventFlag2To3();
     }
@@ -36,7 +36,7 @@ MATCH s32 Area_TestEntryTrigger(s32 entry_x) {
 #include "overlays/area/shared/Area_FindTriggerBox.h"
 
 /* func_801F2D00 */
-MATCH s32 Area_TestTriggerBoxes(u8 member) {
+MATCH static s32 Area_TestTriggerBoxes(u8 member) {
     AREA_FIND_TRIGGER_BOX_WHILE(member, D_801F5C08, 7);
 }
 
@@ -157,12 +157,12 @@ MATCH s32 func_801F3194(s32 x, s32 y) {
 }
 
 /* func_801F3288 */
-MATCH void Area_SetSceneFlag63(void) {
+MATCH static void Area_SetSceneFlag63(void) {
     SYS_SetFlag(g_SceneFlags, 63U);
 }
 
 /* func_801F32B0 */
-MATCH void Area_ClearCellCodes(void) {
+MATCH static void Area_ClearCellCodes(void) {
     Area_CellSetCode(41, 91, 0);
     Area_CellSetCode(42, 91, 0);
     Area_CellSetCode(43, 91, 0);
@@ -172,7 +172,7 @@ MATCH void Area_ClearCellCodes(void) {
 }
 
 /* func_801F3328 */
-MATCH void Area_SetCellCodes(void) {
+MATCH static void Area_SetCellCodes(void) {
     Area_CellSetCode(41, 91, 192);
     Area_CellSetCode(42, 91, 192);
     Area_CellSetCode(43, 91, 192);
@@ -181,13 +181,13 @@ MATCH void Area_SetCellCodes(void) {
     Area_CellSetCode(43, 92, 161);
 }
 
-MATCH void func_801F33A0(void) {
+MATCH static void func_801F33A0(void) {
     if (g_PartyFieldOrder[1] == 4) {
         g_ScriptVars[1] = 1;
     }
 }
 
-MATCH void func_801F33C4(void) {
+MATCH static void func_801F33C4(void) {
     if (g_PartyFieldOrder[2] == 4) {
         g_ScriptVars[2] = 1;
     }
@@ -202,32 +202,32 @@ MATCH void func_801F33C4(void) {
 /* Area_ProbePartySlot0Type4 */
 /* Area_ProbePartySlot0Type4 */
 /* func_801F3454 */
-MATCH void Area_ProbePartySlot0Type4(void) {
+MATCH static void Area_ProbePartySlot0Type4(void) {
     Area_ProbeParty(0, D_801F398C, 4);
 }
 
 /* Area_ProbePartySlot1Type4 */
 /* Area_ProbePartySlot1Type4 */
 /* func_801F34D4 */
-MATCH void Area_ProbePartySlot1Type4(void) {
+MATCH static void Area_ProbePartySlot1Type4(void) {
     Area_ProbeParty(1, D_801F398C, 4);
 }
 
 /* Area_ProbePartySlot2Type4 */
 /* Area_ProbePartySlot2Type4 */
 /* func_801F3554 */
-MATCH void Area_ProbePartySlot2Type4(void) {
+MATCH static void Area_ProbePartySlot2Type4(void) {
     Area_ProbeParty(2, D_801F398C, 4);
 }
 
 /* func_801F35D4 */
-MATCH void Area_ClearCellCodes_801F35D4(void) {
+MATCH static void Area_ClearCellCodes_801F35D4(void) {
     Area_CellSetCode(11, 85, 0);
     Area_CellSetCode(12, 85, 0);
 }
 
 /* func_801F360C */
-MATCH void Area_SpawnSparksForMomo(void) {
+MATCH static void Area_SpawnSparksForMomo(void) {
     SpawnedActor* actor_slot;
     s32           actor_index;
 
@@ -251,7 +251,7 @@ MATCH void Area_SpawnSparksForMomo(void) {
 }
 
 /* func_801F36F8 */
-MATCH void Area_DoNothing(void) {
+MATCH static void Area_DoNothing(void) {
 }
 
 #include "overlays/area/shared/Area_SubCameraOffsetY4.h"
@@ -261,19 +261,19 @@ MATCH void Area_DoNothing(void) {
 #include "overlays/area/shared/Area_ResetCameraOffsetYStatements.h"
 
 /* func_801F3750 */
-MATCH void Area_ResetCameraOffsetY_801F3750(void) {
+MATCH static void Area_ResetCameraOffsetY_801F3750(void) {
     AREA_RESET_CAMERA_OFFSET_Y();
 }
 
 /* Area_ProbePartySlot2Type3 */
 /* Area_ProbePartySlot2Type3 */
 /* func_801F376C */
-MATCH void Area_ProbePartySlot2Type3(void) {
+MATCH static void Area_ProbePartySlot2Type3(void) {
     Area_ProbeParty(2, D_801F398C, 3);
 }
 
 /* func_801F37EC */
-MATCH void Area_ClearCellCodeBlock(void) {
+MATCH static void Area_ClearCellCodeBlock(void) {
     Area_CellSetCode(77, 34, 0);
     Area_CellSetCode(77, 35, 0);
     Area_CellSetCode(77, 36, 0);
@@ -287,14 +287,14 @@ MATCH void Area_ClearCellCodeBlock(void) {
 /* Area_ConfirmInteract */
 /* Area_ConfirmInteract */
 /* func_801F3884 */
-MATCH void Area_ConfirmInteract(void) {
+MATCH static void Area_ConfirmInteract(void) {
     AREA_INTERACT_CONFIRM(5);
 }
 
 /* Area_ConfirmInteract_801F3908 */
 /* Area_ConfirmInteract_801F3908 */
 /* func_801F3908 */
-MATCH void Area_ConfirmInteract_801F3908(void) {
+MATCH static void Area_ConfirmInteract_801F3908(void) {
     AREA_INTERACT_CONFIRM(6);
 }
 

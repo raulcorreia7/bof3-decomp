@@ -19,7 +19,7 @@ MATCH void func_801F3404(void) {
 }
 
 /* func_801F3524 */
-MATCH void Area_ClearCellEventFlag(void) {
+MATCH static void Area_ClearCellEventFlag(void) {
     if (g_GameCellType != 1) {
         SYS_ClearFlag(g_SceneEventFlags, 116);
     }
@@ -27,7 +27,7 @@ MATCH void Area_ClearCellEventFlag(void) {
 
 #include "overlays/area/shared/Area_FindTriggerBox.h"
 
-MATCH u8 func_801F355C(u8 member) {
+MATCH static u8 func_801F355C(u8 member) {
     AREA_FIND_TRIGGER_BOX_FOR(member, D_801F3B9C, 2);
 }
 
@@ -131,7 +131,7 @@ MATCH void func_801F390C(void) {
 }
 
 /* func_801F3A28 */
-MATCH s32 Area_TestCellEventTrigger(void) {
+MATCH static s32 Area_TestCellEventTrigger(void) {
     if (g_GameCellType == 1) {
         if (!SYS_TestFlag(g_SceneEventFlags, 116)) {
             Scene_StartEvent(0x2F, 0);

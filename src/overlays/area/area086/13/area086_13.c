@@ -1,8 +1,11 @@
 /* area086: one source file; the bytes show no boundary inside this image. */
 #include "area086_13.h"
 
+static void func_801F2DE8(void);
+static s8   Area_FindMemberAt(s32 x, s32 y);
+
 /* func_801F2C04 */
-MATCH s32 Area_RunStep(void) {
+MATCH static s32 Area_RunStep(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
@@ -14,7 +17,7 @@ MATCH void func_801F2C48(void) {
     func_801F3070();
 }
 
-MATCH void func_801F2CAC(void) {
+MATCH static void func_801F2CAC(void) {
     if (SYS_TestFlag(g_SceneEventFlags, COORD_FRAC(SELF(Actor)->pos.x)) != 0) {
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step++;
@@ -24,7 +27,7 @@ MATCH void func_801F2CAC(void) {
     func_801F3070();
 }
 
-MATCH void func_801F2D28(void) {
+MATCH static void func_801F2D28(void) {
     COORD_INT(SELF(Actor)->pos.z) += D_801F3670[COORD_INT(SELF(Actor)->pos.y)];
     SELF(Actor)->timer++;
     if (SELF(Actor)->timer >= 16) {
@@ -38,7 +41,7 @@ MATCH void func_801F2D28(void) {
 }
 
 /* Marks the gate span's cells with byte code 0x21 (0 while pos.z is -0x200), then rewrites each cell's height byte from the ground height and pos.z. */
-MATCH void func_801F2DE8(void) {
+MATCH static void func_801F2DE8(void) {
     AreaMapBundle* map;
     s32            x;
     s32            y;
@@ -142,7 +145,7 @@ MATCH s32 func_801F3350(s32 x, s32 y) {
 
 #include "shared/Area_FindMemberAt.h"
 
-MATCH void func_801F3604(void) {
+MATCH static void func_801F3604(void) {
     if (g_ScenarioState.scenario_id < 13) {
         Area_CellSetCode(11, 9, 0x50);
         Area_CellSetCode(11, 10, 0x50);
