@@ -6,9 +6,9 @@ MATCH void func_801F2C1C(void) {
 
     work               = g_ScriptWorkRecord;
     g_UIMessageRequest = MESSAGE_NONE;
-    work->unk_18       = D_801F3DF0[g_UIMessageChoice].unk_0;
+    work->vars[0]      = D_801F3DF0[g_UIMessageChoice].unk_0;
     FAKE_BARRIER(); /* FAKE: re-reads the choice for the second byte. */
-    work->unk_1C = D_801F3DF0[g_UIMessageChoice].unk_1;
+    work->vars[1] = D_801F3DF0[g_UIMessageChoice].unk_1;
     FAKE_BARRIER(); /* FAKE: re-reads the choice for the dispatch. */
     switch (g_UIMessageChoice) {
         case 0:
@@ -42,7 +42,7 @@ MATCH static void func_801F2CEC(void) {
     selection = D_801F2DD4[index];
     result    = Actor_ClaimSlot(3, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        SELF(Actor)->param.unk_0B = result;
+        SELF(Actor)->param.value = result;
     }
 }
 

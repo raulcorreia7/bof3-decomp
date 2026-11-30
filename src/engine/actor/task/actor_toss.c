@@ -104,7 +104,7 @@ MATCH void Actor_AnimOnceStart(void) {
     s32    flag;
 
     flag = 1;
-    Area_SceneSelectRecord(SELF(Actor)->unk_2C);
+    Area_SceneSelectRecord(SELF(Actor)->script_section);
 
     SELF(Actor)->scale_flag = flag;
 
@@ -146,7 +146,7 @@ MATCH void Actor_LinkedOffsetRun(void) {
     u8     index;
 
     work  = SELF(Actor);
-    index = work->param.unk_0B;
+    index = work->param.value;
     if ((work->header.flags & ACTOR_FLAG_HIDDEN) == 0) {
         g_Actors[index].screen_x += work->screen_x;
         g_Actors[index].screen_y += work->screen_y;

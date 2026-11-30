@@ -122,7 +122,7 @@ ASSERT_SIZE(BattleScrollDelta, 0x02);
 extern BattleScrollDelta g_BattleScrollDeltas[4];
 /* D_800B6510 */
 extern u8                g_BattleActionSelection[232];
-extern u8*               D_800B6AB0[];
+extern u8*               D_800B6AB0[4];
 /* One-field views of the same records: the party records (stride 0x140) and the
  * enemy records (stride 0x118), each anchored at the field the retail symbol
  * names. */

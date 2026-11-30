@@ -4,16 +4,16 @@ MATCH static void PlChar_AdvancePaletteScript(void) {
     u8 state;
 
     done = 0;
-    if (SELF(Actor)->param.unk_0B == 1) {
+    if (SELF(Actor)->param.value == 1) {
         GFX_PaletteLoad((SELF(Actor)->work[2] << 6) + GAME_PALETTE_STAGE, 0);
-        SELF(Actor)->param.unk_0B = 2;
+        SELF(Actor)->param.value = 2;
     }
-    state = SELF(Actor)->param.unk_0B;
+    state = SELF(Actor)->param.value;
     if (state != 0) {
         if (state == 2) {
             if (Script_AnimStepOnce() & 0xFF) {
                 Script_Select(SELF(Actor)->direction);
-                SELF(Actor)->param.unk_0B = 3;
+                SELF(Actor)->param.value = 3;
             }
         } else {
             Script_AnimStepLoop();
@@ -25,7 +25,7 @@ MATCH static void PlChar_AdvancePaletteScript(void) {
         done = 1;
     }
     if (done & 0xFF) {
-        SELF(Actor)->unk_2B                = 0;
+        SELF(Actor)->rotation              = 0;
         g_Game.current->u.field.mode.value = 0;
     }
 }

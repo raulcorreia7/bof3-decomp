@@ -18,7 +18,7 @@ MATCH void Area_TurnSoundEffect(void) {
         SELF(Actor)->direction = (SELF(Actor)->direction - 1) & 0x7;
     }
     /* FAKE: retail reads SND_SEPlay as void(s32). */
-    ((void (*)(s32))SND_SEPlay)(SELF(Actor)->unk_2C + 0x100);
+    ((void (*)(s32))SND_SEPlay)(SELF(Actor)->script_section + 0x100);
     Script_Request(((SELF(Actor)->direction - 1) / 2) + 0x42);
     g_Game.current->u.field.flags |= 0x40;
     slot                          = Actor_FindFreeSpawned();

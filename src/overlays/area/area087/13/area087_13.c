@@ -184,7 +184,7 @@ MATCH static void Area_RaiseHUDBanner(void) {
         SELF(Actor)->work[0]++;
     }
 
-    if ((D_801454F2 != 0 && SELF(Actor)->param.unk_0B != 0) || g_GameStateIndex == GAME_REQUEST_MESSAGE || GAME_SCRIPT_ACTIVE() != 0) {
+    if ((D_801454F2 != 0 && SELF(Actor)->param.value != 0) || g_GameStateIndex == GAME_REQUEST_MESSAGE || GAME_SCRIPT_ACTIVE() != 0) {
         SELF(Actor)->work[0] = 3;
     }
     Area_DrawHUDBanner(92, SELF(Actor)->screen_y);

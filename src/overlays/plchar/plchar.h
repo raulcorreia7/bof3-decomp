@@ -77,25 +77,25 @@
     }                                                                        \
     PREPARE();                                                               \
     Script_Request((((s32)(SELF(Actor)->direction - 1) / 2) + 0x42) & 0xFF); \
-    SELF(Actor)->param.unk_0B = 0;                                           \
-    SELF(Actor)->counter      = 0xB;                                         \
-    SELF(Actor)->work[0]      = 1
+    SELF(Actor)->param.value = 0;                                            \
+    SELF(Actor)->counter     = 0xB;                                          \
+    SELF(Actor)->work[0]     = 1
 
-/* Probes facing clearance for the character's free-direction choice; sets SELF(Actor)->unk_2B to 0 when blocked. */
+/* Probes facing clearance for the character's free-direction choice; sets SELF(Actor)->rotation to 0 when blocked. */
 #define CHAR_PROBE_FACING_CLEARANCE(dist, x, y)                                                                        \
     {                                                                                                                  \
-        SELF(Actor)->unk_2B = 1;                                                                                       \
-        x                   = SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[FACING_RIGHT].x;                          \
-        y                   = SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[FACING_RIGHT].y;                          \
-        dist                = Area_HeightReadStep(x, y, FACING_RIGHT);                                                 \
+        SELF(Actor)->rotation = 1;                                                                                     \
+        x                     = SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[FACING_RIGHT].x;                        \
+        y                     = SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[FACING_RIGHT].y;                        \
+        dist                  = Area_HeightReadStep(x, y, FACING_RIGHT);                                               \
         if (g_ScratchPad.cells.bytes[0] != 0 && dist >= 65 && COORD_INT(SELF(Actor)->pos.z) < Area_HeightRead(x, y)) { \
-            SELF(Actor)->unk_2B = 0;                                                                                   \
+            SELF(Actor)->rotation = 0;                                                                                 \
         }                                                                                                              \
         x    = SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[FACING_DOWN].x;                                          \
         y    = SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[FACING_DOWN].y;                                          \
         dist = Area_HeightReadStep(x, y, FACING_DOWN);                                                                 \
         if (g_ScratchPad.cells.bytes[0] != 0 && dist >= 65 && COORD_INT(SELF(Actor)->pos.z) < Area_HeightRead(x, y)) { \
-            SELF(Actor)->unk_2B = 0;                                                                                   \
+            SELF(Actor)->rotation = 0;                                                                                 \
         }                                                                                                              \
     }
 
@@ -151,14 +151,14 @@ void PlChar_SpawnActor(u8 type, s32 x, s32 y);
             } else {                                                            \
                 UI_MessageRequest(MSG_SYSTEM_FOUND_ITEM_NO_ROOM);               \
             }                                                                   \
-            SELF(Actor)->param.unk_0B = 2;                                      \
+            SELF(Actor)->param.value = 2;                                       \
         } else if (roll >= 12) {                                                \
             CALLEE(2, x, y, cell & BYTE_MASK);                                  \
             Party_FlashDamage(PARTY_DAMAGE_COLOR_RED);                          \
             Char_HPLose(1, g_Game.current->chr.character_id);                   \
             UI_MessageRequest(MSG_SYSTEM_STUNG_BY_CATERPILLAR);                 \
-            g_GameStateIndex          = GAME_REQUEST_MESSAGE;                   \
-            SELF(Actor)->param.unk_0B = 1;                                      \
+            g_GameStateIndex         = GAME_REQUEST_MESSAGE;                    \
+            SELF(Actor)->param.value = 1;                                       \
         }                                                                       \
         g_GameStateIndex = GAME_REQUEST_MESSAGE;                                \
         return 1;                                                               \

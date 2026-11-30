@@ -256,7 +256,7 @@ MATCH static void Area_DesertMapSkyFollow(void) {
     vertex                    = g_ScratchPadVectors;
     screen                    = D_1F800034;
     /* Stored through a pointer: a member store lets the scroll loads move above it. */
-    out                       = &SELF(Actor)->unk_32;
+    out                       = &SELF(Actor)->sort_key;
     *out                      = 0x3200;
     vertex->vx                = (s16)(((((g_AreaScrollTargetX - 1) & 0xFFFFFF) + 1) >> 9) - 0x4000);
     g_ScratchPadVectors[0].vy = (s16)(((((g_AreaScrollTargetY - 1) & 0xFFFFFF) + 1) >> 9) - 0x4000);
@@ -789,7 +789,7 @@ MATCH static void Area_DesertMapLeaderControl(void) {
         case 1:
             g_Game.current->u.field.mode.unsigned_value = 1;
             angle                                       = &D_801492DC;
-            *angle                                      = (*angle + (s8)SELF(Actor)->param.unk_0B) & 0xFFF;
+            *angle                                      = (*angle + (s8)SELF(Actor)->param.value) & 0xFFF;
             SELF(Actor)->header.step                    = 4;
             break;
         case 2:
@@ -834,7 +834,7 @@ MATCH static void Area_DesertMapLeaderTurn(void) {
 
     work   = SELF(Actor);
     angle  = &D_801492DC;
-    *angle = (*angle + (s8)work->param.unk_0B) & ANGLE_MASK;
+    *angle = (*angle + (s8)work->param.value) & ANGLE_MASK;
     if ((((0x12 - work->direction) & 0xF) << 8) == *angle) {
         g_Game.current->u.field.mode.value = 0;
         SELF(Actor)->header.step           = 2;
@@ -1033,11 +1033,11 @@ MATCH static s32 Area_DesertMapReadDirection(void) {
     if (g_PadStates[0].held & PADLright) {
         SELF(Actor)->script_record = 2;
         SELF(Actor)->direction     = SELF(Actor)->direction + 1;
-        SELF(Actor)->param.unk_0B  = 0xF0;
+        SELF(Actor)->param.value   = 0xF0;
     } else if (g_PadStates[0].held & PADLleft) {
         SELF(Actor)->script_record = 3;
         SELF(Actor)->direction     = SELF(Actor)->direction - 1;
-        SELF(Actor)->param.unk_0B  = 0x10;
+        SELF(Actor)->param.value   = 0x10;
     } else {
         return 0;
     }

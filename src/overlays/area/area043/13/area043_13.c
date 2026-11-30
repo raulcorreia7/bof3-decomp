@@ -90,7 +90,7 @@ MATCH static void func_801F2FBC(void) {
     work->tint.steps.delta.b      = 0x14;
     work->tint.steps.delta.g      = 0x14;
     work->tint.steps.delta.r      = 0x14;
-    SELF(Actor)->unk_2B           = 3;
+    SELF(Actor)->rotation         = 3;
 }
 
 MATCH void func_801F3070(void) {

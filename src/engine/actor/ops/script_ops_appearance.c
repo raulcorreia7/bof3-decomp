@@ -112,7 +112,7 @@ NON_MATCHING u8 Script_OpsRunAppearance(ScriptState* sub, ScriptStream stream, u
             value = SELF(Actor)->direction;
             break;
         case ACTOR_SCRIPT_APPEARANCE_SET_UNK_2B:
-            SELF(Actor)->unk_2B = (code + CUR(sub))[1];
+            SELF(Actor)->rotation = (code + CUR(sub))[1];
             CUR(sub) += 1;
             break;
         case ACTOR_SCRIPT_APPEARANCE_SET_UNK_94:

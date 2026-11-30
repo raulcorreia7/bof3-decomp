@@ -1,0 +1,26 @@
+#include "shisu_00.h"
+
+static u8 s_InventoryTitleItem[8]   = "ITEM" T_END;
+static u8 s_InventoryTitleWeapon[8] = "WEAPON" T_END;
+static u8 s_InventoryTitleArmor[8]  = "ARMOR" T_END;
+static u8 s_InventoryTitleOption[8] = "OPTION" T_END;
+static u8 s_InventoryTitleVital[8]  = "VITAL" T_END;
+
+u8* g_MenuInventoryTitles[5] = {s_InventoryTitleItem, s_InventoryTitleWeapon, s_InventoryTitleArmor, s_InventoryTitleOption, s_InventoryTitleVital};
+
+static u8 s_AbilityTitleHeal[8]   = "HEAL" T_END;
+static u8 s_AbilityTitleAssist[8] = "ASSIST" T_END;
+static u8 s_AbilityTitleAttack[8] = "ATTACK" T_END;
+static u8 s_AbilityTitleSkill[8]  = "SKILL" T_END;
+
+u8* g_MenuAbilityListNames[4] = {s_AbilityTitleHeal, s_AbilityTitleAssist, s_AbilityTitleAttack, s_AbilityTitleSkill};
+
+static u8 s_EquipTitleItem[8]   = "ITEM" T_END;
+static u8 s_EquipTitleWeapon[8] = "WEAPON" T_END;
+static u8 s_EquipTitleArmor[8]  = "ARMOR" T_END;
+static u8 s_EquipTitleOption[8] = "OPTION" T_END;
+static u8 s_EquipTitleVital[8]  = "VITAL" T_END;
+
+u8* g_MenuEquipTitles[5] = {s_EquipTitleItem, s_EquipTitleWeapon, s_EquipTitleArmor, s_EquipTitleOption, s_EquipTitleVital};
+
+static u8 s_gap_801D9EF0[8] = {0};

@@ -26,7 +26,7 @@ MATCH void func_801F2CA0(void) {
     COORD_INT(cell->pos.z) = AREA_PAYLOAD_FIELD(D_801F4FC4, u16, 0x14, pair);
     cell->gravity          = AREA_PAYLOAD_FIELD(D_801F4FC4, s32, 0x2C, entry * 4);
     cell->screen_x         = AREA_PAYLOAD_FIELD(D_801F4FC4, u16, 0x20, pair);
-    cell->unk_32           = AREA_PAYLOAD_FIELD(D_801F4FC4, u8, 0x4C, entry);
+    cell->sort_key         = AREA_PAYLOAD_FIELD(D_801F4FC4, u8, 0x4C, entry);
     cell->header.step += 1;
     cell->screen_y = 0;
     AREA_ENTRY_CELL_AWAY_STEP(128, 1)

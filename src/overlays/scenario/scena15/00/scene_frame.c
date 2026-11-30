@@ -255,7 +255,7 @@ MATCH static void func_801F7AEC(void) {
         return;
     }
 
-    index = SELF(Actor)->param.unk_0B;
+    index = SELF(Actor)->param.value;
     g_Actors[index].active_flags |= 8;
     {
         Actor* task;
@@ -545,13 +545,13 @@ MATCH static void func_801F8958(void) {
 
     actor = SELF(Actor);
     for (i = 0; i < ACTOR_COUNT; i++) {
-        if (func_801ACE9C(g_Actors[i].unk_2C) == 0x261) {
+        if (func_801ACE9C(g_Actors[i].script_section) == 0x261) {
             work             = &g_Actors[i];
             g_Self           = work;
             work->draw_layer = 3;
             Area_AddGridActor();
         }
-        if (func_801ACE9C(g_Actors[i].unk_2C) == 0x308 && SYS_TestFlag(g_SceneFlags, 0x11)) {
+        if (func_801ACE9C(g_Actors[i].script_section) == 0x308 && SYS_TestFlag(g_SceneFlags, 0x11)) {
             work             = &g_Actors[i];
             g_Self           = work;
             work->draw_layer = 3;
@@ -573,23 +573,23 @@ MATCH static void Scene_BandStart(void) {
     SELF(Actor)->vel.y = 0;
     SELF(Actor)->vel.z = 0;
     if (!(SELF(Actor)->work[3] & 0x1)) {
-        SELF(Actor)->unk_18 = 0x3000;
-        SELF(Actor)->unk_1C = 0;
+        SELF(Actor)->vars[0] = 0x3000;
+        SELF(Actor)->vars[1] = 0;
     } else {
-        SELF(Actor)->unk_18 = 0;
-        SELF(Actor)->unk_1C = 0x3000;
+        SELF(Actor)->vars[0] = 0;
+        SELF(Actor)->vars[1] = 0x3000;
     }
     SELF(Actor)->gravity = 0x200000;
     if (SELF(Actor)->work[3] & 0x8) {
-        SELF(Actor)->vel.x += SELF(Actor)->unk_18 << 3;
-        SELF(Actor)->vel.y += SELF(Actor)->unk_1C << 3;
+        SELF(Actor)->vel.x += SELF(Actor)->vars[0] << 3;
+        SELF(Actor)->vel.y += SELF(Actor)->vars[1] << 3;
         SELF(Actor)->vel.z += SELF(Actor)->gravity << 3;
         SELF(Actor)->header.mode += 3;
     } else {
         SELF(Actor)->timer       = 8;
         SELF(Actor)->header.mode = SELF(Actor)->header.mode + 1;
     }
-    if (!(SELF(Actor)->param.unk_0B & 0x1)) {
+    if (!(SELF(Actor)->param.value & 0x1)) {
         cue = 0x202;
         if (!(SELF(Actor)->work[3] & 0x4)) {
             cue = 0x207;
@@ -661,7 +661,7 @@ MATCH static void func_801F8EA8(void) {
     Scene_BandDrawFlash(&work->pos.x, &work->vel.x);
     SELF(Actor)->timer       = 8;
     SELF(Actor)->header.mode = SELF(Actor)->header.mode + 1;
-    if (!(SELF(Actor)->param.unk_0B & 0x2)) {
+    if (!(SELF(Actor)->param.value & 0x2)) {
         cue = 0x203;
         if (!(SELF(Actor)->work[3] & 0x4)) {
             cue = 0x208;
