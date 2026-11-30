@@ -13,6 +13,6 @@ segments:
       - [0x2C, bin, g_BMagicBoneDanceBoneStepHandlers]
       - [0x38, bin, g_BMagicBoneDanceShakeStepHandlers]
       - [0x44, bin, g_BMagicBoneDanceGroundStepHandlers]
-      - [0x50, c, magic057_03]
+      - [0x50, c, bone_dance]
   - [0xEDC, bin, g_BMagicBoneDanceShakeFrames]
   - [0xEDF]

@@ -8,8 +8,8 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x10, bin, magic096_03_data]
-      - [0x24, c, magic096_03]
+      - [0x10, bin, blizzard_data]
+      - [0x24, c, blizzard]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code
@@ -17,8 +17,8 @@ segments:
     vram: 0x801F0408
     align: 4
     subsegments:
-      - [0x1808, bin, magic096_03_data_3]
+      - [0x1808, bin, blizzard_data_3]
       - [0x1888, bin, g_BMagicBlizzardShardGrowStepHandlers]
-      - [0x1898, bin, magic096_03_data_2]
+      - [0x1898, bin, blizzard_data_2]
       - [0x18A8, bin, g_BMagicEffectModeHandlers]
   - [0x18AC]
