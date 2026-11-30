@@ -576,11 +576,11 @@ MATCH static void BMagic_ShadowBreathMoteProject(void) {
     s16          vec[3];
     TILE_1*      prim;
 
-    work      = g_BMagicShadowBreathMote;
-    vec[0]    = (work->work[1] >> 9) - AREA_CELL_ORIGIN;
-    prim = GFX_CURSOR(TILE_1);
-    vec[1]    = (work->work[2] >> 9) - AREA_CELL_ORIGIN;
-    vec[2]    = -((s16)(*(u16*)((u8*)work + 0x1A)) / 2);
+    work   = g_BMagicShadowBreathMote;
+    vec[0] = (work->work[1] >> 9) - AREA_CELL_ORIGIN;
+    prim   = GFX_CURSOR(TILE_1);
+    vec[1] = (work->work[2] >> 9) - AREA_CELL_ORIGIN;
+    vec[2] = -((s16)(*(u16*)((u8*)work + 0x1A)) / 2);
     SetTile1(prim);
     RotTransPers((SVECTOR*)vec, (long*)&prim->x0, (long*)vec, (long*)&vec[2]);
     ((s16*)&g_BMagicShadowBreathMote->work[0])[0] = prim->x0;

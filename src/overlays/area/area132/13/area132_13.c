@@ -186,8 +186,8 @@ MATCH void func_801F3560(AreaSpawnSlot* slot) {
     setUV4(prim, 224, 48, 255, 48, 224, 79, 255, 79);
     prim->clut  = GetClut(160, STAGE_PALETTE_Y + 3);
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 704, 256);
-    flags            = slot->core_shade;
-    red              = 0;
+    flags       = slot->core_shade;
+    red         = 0;
     if ((flags & 4) != 0) {
         red = slot->unk_03;
     }

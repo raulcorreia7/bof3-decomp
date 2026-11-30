@@ -345,11 +345,11 @@ MATCH void Battle_ProjectRange(void) {
     BattleRange* work;
     BattleRange* store;
 
-    work      = SELF(BattleRange);
-    vec[0]    = ((s32)work->range_x >> 9) - 0x4000;
-    prim = GFX_CURSOR(TILE_1);
-    vec[1]    = ((s32)work->range_y >> 9) - 0x4000;
-    vec[2]    = -((s16)work->unk3E / 2);
+    work   = SELF(BattleRange);
+    vec[0] = ((s32)work->range_x >> 9) - 0x4000;
+    prim   = GFX_CURSOR(TILE_1);
+    vec[1] = ((s32)work->range_y >> 9) - 0x4000;
+    vec[2] = -((s16)work->unk3E / 2);
     SetTile1(prim);
     RotTransPers((SVECTOR*)vec, (long*)&prim->x0, &flags[0], &flags[1]);
     store         = SELF(BattleRange);

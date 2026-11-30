@@ -441,11 +441,11 @@ MATCH static void BMagic_MyollnirDrawFlash(void) {
         prim = GFX_BeginPolyG3(1);
 
         setXY0(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value);
-        angle         = i << 9;
+        angle    = i << 9;
         prim->x1 = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(angle), *radius);
         prim->y1 = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(angle), *radius);
         i++;
-        angle         = i << 9;
+        angle    = i << 9;
         prim->x2 = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(angle), *radius);
         prim->y2 = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(angle), *radius);
         setRGB0(prim, SELF(PartyMember)->timer * 14, SELF(PartyMember)->timer * 14, SELF(PartyMember)->timer * 12);

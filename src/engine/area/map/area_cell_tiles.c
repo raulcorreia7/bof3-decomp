@@ -867,7 +867,7 @@ MATCH void Area_CellDrawQuad(s32 mask, s32 index) {
         LOWU(prim->x2) = LOWU(record->x2);
         LOWU(prim->x3) = LOWU(record->x3);
         /* FAKE: the constant address form keeps the retail base materialization (the symbol form changes it). */
-        color               = AREA_MAP_BUNDLE->color + (mask >> 3);
+        color          = AREA_MAP_BUNDLE->color + (mask >> 3);
         setRGB0(prim, ((*color & 0x1F) * 8), ((*color >> 2) & 0xF8), ((*color >> 7) & 0xF8));
         GFX_AddPrim(g_AreaDrawMode, sizeof(POLY_F4));
     }

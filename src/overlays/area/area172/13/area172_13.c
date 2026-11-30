@@ -340,11 +340,11 @@ MATCH void Area_DrawSpawnSlot(AreaSpawnSlot* slot) {
         angle += 128;
         prim->x2 = screen.vx + FIXED_MUL(radius, rcos((u16)angle));
         prim->y2 = screen.vy + FIXED_MUL(radius, rsin((u16)angle));
-        core          = slot->core_shade;
+        core     = slot->core_shade;
         prim->b0 = core;
         prim->g0 = core;
         prim->r0 = core;
-        rim           = slot->rim_shade;
+        rim      = slot->rim_shade;
         prim->b2 = rim;
         prim->g2 = rim;
         prim->r2 = rim;
@@ -364,7 +364,7 @@ MATCH void Area_TeepoDrawDebrisPiece(const SpinEffect* spin) {
     s16         tmp;
     s16         shade;
 
-    work      = (SpinEffect*)spin;
+    work = (SpinEffect*)spin;
     prim = GFX_CURSOR(POLY_G3);
 
     SetPolyG3(prim);

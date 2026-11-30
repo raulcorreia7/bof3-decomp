@@ -241,7 +241,7 @@ MATCH static void Battle_DrawTileSprite(s32 origin_x, s32 origin_y, s32 tile_off
     s32       palette_index;
     POLY_FT4* prim;
 
-    prim      = GFX_CURSOR(POLY_FT4);
+    prim           = GFX_CURSOR(POLY_FT4);
     x              = origin_x;
     y              = origin_y;
     palette_offset = tile_offset;

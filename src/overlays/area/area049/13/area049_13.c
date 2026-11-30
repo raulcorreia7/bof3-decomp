@@ -38,8 +38,8 @@ MATCH void Area_SparkDraw(AreaSprite* sprite) {
     u8        green;
     u8        blue;
 
-    object    = (s32*)&sprite->origin;
-    prim = GFX_CURSOR(POLY_FT4);
+    object = (s32*)&sprite->origin;
+    prim   = GFX_CURSOR(POLY_FT4);
 
     SetPolyFT4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
@@ -56,8 +56,8 @@ MATCH void Area_SparkDraw(AreaSprite* sprite) {
     setUV4(prim, 224, 48, 255, 48, 224, 79, 255, 79);
     setClut(prim, 80, STAGE_PALETTE_Y + 3);
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
-    flags            = sprite->unk_26;
-    red              = 0;
+    flags       = sprite->unk_26;
+    red         = 0;
     if (flags & 4) {
         red = sprite->tick;
     }

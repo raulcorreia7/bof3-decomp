@@ -24,11 +24,11 @@ MATCH void Area_DrawSpawnSlot(AreaSpawnSlot* slot) {
         angle += 128;
         prim->x2 = screen.vx + FIXED_MUL(radius, rcos((u16)angle));
         prim->y2 = screen.vy + FIXED_MUL(radius, rsin((u16)angle));
-        core          = slot->core_shade;
+        core     = slot->core_shade;
         prim->b0 = 0;
         prim->g0 = core;
         prim->r0 = core;
-        rim           = slot->rim_shade;
+        rim      = slot->rim_shade;
         prim->b2 = 0;
         prim->b1 = 0;
         prim->g2 = rim;

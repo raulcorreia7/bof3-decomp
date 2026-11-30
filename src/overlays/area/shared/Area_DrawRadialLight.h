@@ -30,8 +30,8 @@ static inline void Area_DrawRadialLight(void* position, s32 radius, s32 colors, 
         prim = GFX_BeginPolyG3(1);
         setXY2(prim, screen.vx, screen.vy, point.vx, point.vy);
         angle += 128;
-        point.vx      = screen.vx + FIXED_MUL((s16)scale.vx, rcos((u16)angle));
-        point.vy      = screen.vy + FIXED_MUL((s16)scale.vx, rsin((u16)angle));
+        point.vx = screen.vx + FIXED_MUL((s16)scale.vx, rcos((u16)angle));
+        point.vy = screen.vy + FIXED_MUL((s16)scale.vx, rsin((u16)angle));
         prim->x2 = point.vx;
         prim->y2 = point.vy;
         setRGB0(prim, (flags & 4) << shift, (flags & 2) << (shift + 1), (flags & 1) << (shift + 2));

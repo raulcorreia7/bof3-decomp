@@ -292,9 +292,9 @@ MATCH void func_801F318C(s16 radius) {
         pos[2] = SELF(Actor)->pos.z.fixed;
         Camera_ProjectPoint(pos, &point);
 
-        prim->x2 = (u16)point.vx;
-        prim->y2 = (u16)point.vy;
-        ring[i + 1]   = point;
+        prim->x2    = (u16)point.vx;
+        prim->y2    = (u16)point.vy;
+        ring[i + 1] = point;
 
         setRGB0(prim, 255u, 255u, 255u);
         setRGB1(prim, 0u, 0u, 0u);

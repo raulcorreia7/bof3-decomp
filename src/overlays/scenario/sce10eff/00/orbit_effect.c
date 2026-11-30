@@ -123,11 +123,11 @@ MATCH void Scene_DrawBandGlow(void) {
         prim = GFX_BeginPolyG3(1);
 
         setXY0(prim, SELF(SceneBandEffect)->origin.x, SELF(SceneBandEffect)->origin.y);
-        angle         = i << 9;
+        angle    = i << 9;
         prim->x1 = SELF(SceneBandEffect)->origin.x + FIXED_MUL(rsin(angle), *angle_ptr);
         prim->y1 = SELF(SceneBandEffect)->origin.y + FIXED_MUL(rcos(angle), *angle_ptr);
         i++;
-        angle         = i << 9;
+        angle    = i << 9;
         prim->x2 = SELF(SceneBandEffect)->origin.x + FIXED_MUL(rsin(angle), *angle_ptr);
         prim->y2 = SELF(SceneBandEffect)->origin.y + FIXED_MUL(rcos(angle), *angle_ptr);
         setRGB0(prim, SELF(SceneBandEffect)->band * 8, SELF(SceneBandEffect)->band * 8, SELF(SceneBandEffect)->band * 6);
@@ -142,10 +142,10 @@ MATCH void Scene_BandProjectOrigin(void) {
     s16     vec[3];
     TILE_1* prim;
 
-    vec[0]    = (SELF(SceneBandEffect)->proj.x >> 9) - 0x4000;
-    prim = GFX_CURSOR(TILE_1);
-    vec[1]    = (SELF(SceneBandEffect)->proj.y >> 9) - 0x4000;
-    vec[2]    = -(SELF(SceneBandEffect)->proj_z / 2);
+    vec[0] = (SELF(SceneBandEffect)->proj.x >> 9) - 0x4000;
+    prim   = GFX_CURSOR(TILE_1);
+    vec[1] = (SELF(SceneBandEffect)->proj.y >> 9) - 0x4000;
+    vec[2] = -(SELF(SceneBandEffect)->proj_z / 2);
     SetTile1(prim);
     RotTransPers((SVECTOR*)vec, (long*)&prim->x0, (long*)vec, (long*)&vec[2]);
     SELF(SceneBandEffect)->origin.x = prim->x0;

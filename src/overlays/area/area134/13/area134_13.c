@@ -759,8 +759,8 @@ MATCH void Area_QuadSpriteDraw(AreaQuadSprite* sprite) {
     POLY_FT4* prim;
     u8        shade;
 
-    object    = &sprite->origin.x;
-    prim = GFX_CURSOR(POLY_FT4);
+    object = &sprite->origin.x;
+    prim   = GFX_CURSOR(POLY_FT4);
 
     SetPolyFT4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
@@ -775,7 +775,7 @@ MATCH void Area_QuadSpriteDraw(AreaQuadSprite* sprite) {
     setUV4(prim, 224u, 48u, 255u, 48u, 224u, 79u, 255u, 79u);
     setClut(prim, 160, STAGE_PALETTE_Y + 3);
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
-    shade            = sprite->shade;
+    shade       = sprite->shade;
     prim->b0    = shade;
     prim->g0    = shade;
     prim->r0    = shade;

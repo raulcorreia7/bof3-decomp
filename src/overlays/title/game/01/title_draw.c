@@ -106,13 +106,13 @@ MATCH static void Title_DrawChoicePanels(u8 selected, u8 alpha) { /* func_801D12
     GFX_SetPrimitiveAlpha(prim, alpha);
 
     if ((g_SysThreads[1].tail.title_screen.popup.request & WIN_POPUP_PENDING_MASK) == WIN_POPUP_PENDING_OPEN) {
-        prim                               = GFX_BuildGlyphPrimitive(48, 184, 7, 2, 0);
+        prim                                    = GFX_BuildGlyphPrimitive(48, 184, 7, 2, 0);
         pulse_counter                           = g_SysThreads[1].tail.title_screen.pulse + 1u;
         g_SysThreads[1].tail.title_screen.pulse = pulse_counter;
         pulse                                   = (pulse_counter & 0x20u) == 0u ? ((pulse_counter & 0x1Fu) << 2) : -128 - ((pulse_counter & 0x1Fu) << 2);
-        prim[4]                            = pulse;
-        prim[5]                            = pulse;
-        prim[6]                            = pulse;
+        prim[4]                                 = pulse;
+        prim[5]                                 = pulse;
+        prim[6]                                 = pulse;
     } else {
         g_SysThreads[1].tail.title_screen.pulse = 0u;
     }
@@ -172,8 +172,8 @@ MATCH static u8* GFX_BuildGlyphPrimitive(s32 x, s32 y, s32 glyph, s32 palette, u
     SPRT* sprite;
     u32   geom;
 
-    prim = GFX_CURSOR(u8);
-    sprite    = (SPRT*)prim;
+    prim   = GFX_CURSOR(u8);
+    sprite = (SPRT*)prim;
     SetSprt(sprite);
     SetSemiTrans(prim, flags);
 

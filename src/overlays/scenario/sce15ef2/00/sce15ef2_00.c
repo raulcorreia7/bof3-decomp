@@ -213,8 +213,8 @@ MATCH static void Scene_Scenario15GlowDraw(WorldPos* pos, s16 y, s32 mode) {
         prim = GFX_BeginPolyG3(0);
         setXY2(prim, screen.vx, screen.vy, point.vx, point.vy);
         angle += 128;
-        point.vx      = screen.vx + FIXED_MUL((s16)scale.vx, rcos((u16)angle));
-        point.vy      = screen.vy + FIXED_MUL((s16)scale.vx, rsin((u16)angle));
+        point.vx = screen.vx + FIXED_MUL((s16)scale.vx, rcos((u16)angle));
+        point.vy = screen.vy + FIXED_MUL((s16)scale.vx, rsin((u16)angle));
         prim->x2 = point.vx;
         prim->y2 = point.vy;
         setRGB0(prim, (mode & 4) << 5, (mode & 2) << 6, (mode & 1) << 7);

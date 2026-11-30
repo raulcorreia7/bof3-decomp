@@ -6,7 +6,7 @@ static inline void Area_DrawSpinTriangleOn(const SpinEffect* spin, u32 order) {
     s16         fade;
     s16         tmp;
     s16         shade;
-    work      = (SpinEffect*)spin;
+    work = (SpinEffect*)spin;
     prim = (POLY_G3*)g_GfxPrimCursor;
 
     SetPolyG3(prim);

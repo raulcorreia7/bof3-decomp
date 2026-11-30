@@ -15,7 +15,7 @@ MATCH void GFX_AddPrim(u32 ot_index, u32 prim_size) {
     u8  size;
 
     prim = g_GfxPrimCursor;
-    size      = prim_size;
+    size = prim_size;
     if ((u8*)(g_GfxBufferIndex * 0x9000 + PRIM_ARENA_BASE) > (prim + size)) {
         ot_index &= BYTE_MASK;
         CatPrim(g_GfxOtHeads[ot_index], prim);

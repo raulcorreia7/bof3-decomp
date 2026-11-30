@@ -234,10 +234,10 @@ MATCH static void Scene_ArmDrawTriangle(s32* vertices, s32 v0, s32 v1, s32 v2) {
     s32*     point_1;
     s32*     point_2;
 
-    point_0   = (s32*)((u8*)vertices + (((u8)v0 << 4) + 0xC));
-    point_1   = (s32*)((u8*)vertices + (((u8)v1 << 4) + 0xC));
-    point_2   = (s32*)((u8*)vertices + (((u8)v2 << 4) + 0xC));
-    prim = GFX_BeginPolyG3(1);
+    point_0 = (s32*)((u8*)vertices + (((u8)v0 << 4) + 0xC));
+    point_1 = (s32*)((u8*)vertices + (((u8)v1 << 4) + 0xC));
+    point_2 = (s32*)((u8*)vertices + (((u8)v2 << 4) + 0xC));
+    prim    = GFX_BeginPolyG3(1);
     Camera_ProjectPoint(point_0, (DVECTOR*)&prim->x0);
     Camera_ProjectPoint(point_1, (DVECTOR*)&prim->x1);
     Camera_ProjectPoint(point_2, (DVECTOR*)&prim->x2);

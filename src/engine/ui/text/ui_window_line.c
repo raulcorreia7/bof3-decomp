@@ -11,12 +11,12 @@ MATCH void UI_WindowDrawLine(s16 start_x, s16 start_y, s16 end_x, s16 end_y, u8 
     s16      x1;
     s16      y1;
 
-    prim = GFX_CURSOR(LINE_F2);
-    color     = gray;
-    x0        = start_x;
-    y0        = start_y;
-    x1        = end_x;
-    y1        = end_y;
+    prim  = GFX_CURSOR(LINE_F2);
+    color = gray;
+    x0    = start_x;
+    y0    = start_y;
+    x1    = end_x;
+    y1    = end_y;
     SetLineF2(prim);
     setRGB0(prim, color, color, color);
     setXY2(prim, x0, y0, x1, y1);
