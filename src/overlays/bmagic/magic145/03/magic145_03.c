@@ -13,7 +13,7 @@ MATCH void func_801EEC70(void) {
     u16*         dst;
     u16*         src;
 
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 3; i++) {
         slot                               = Battle_AllocEffect(1, 108);
@@ -22,7 +22,7 @@ MATCH void func_801EEC70(void) {
         g_BattleEffects[slot].unk_0B       = i;
         g_BattleEffects[slot].arg.unk_09   = i * 4 + 1;
         g_BattleEffects[slot].target.party = work;
-        SELF(PartyMember)->param.unk_0B += 1;
+        SELF(PartyMember)->param.tick += 1;
     }
     /* Copies colours 1 to 15 of CLUT 1 of arena palette row 26 into the work copy with STP set, then clears colour 0. */
     i   = 1;
@@ -63,12 +63,12 @@ MATCH void func_801EEEE8(void) {
         actor                     = g_Battle.selected_actor;
         SELF(PartyMember)->facing = actor->facing;
         work                      = SELF(PartyMember);
-        work->unk_0C              = D_801EF424[work->param.unk_0B].x;
-        work->unk_10              = D_801EF424[work->param.unk_0B].y;
+        work->unk_0C              = D_801EF424[work->param.tick].x;
+        work->unk_10              = D_801EF424[work->param.tick].y;
         Effect_RotatePosition(work);
         SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed + SELF(PartyMember)->unk_0C;
         SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed + SELF(PartyMember)->unk_10;
-        SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed + D_801EF424[SELF(PartyMember)->param.unk_0B].z;
+        SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed + D_801EF424[SELF(PartyMember)->param.tick].z;
         Battle_ProjectRange();
         SELF(PartyMember)->unk_09 = 0;
         SELF(PartyMember)->timer  = 0;

@@ -3,7 +3,7 @@
 MATCH void Effect_ReleaseTarget(void) {
     u8 count;
 
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     count                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = count;
     if (!(count & BYTE_MASK)) {

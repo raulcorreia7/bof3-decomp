@@ -28,7 +28,7 @@ MATCH void BMagic_SleepStart(void) {
     FIELD(s32, D_801EC368, offset)          = g_AreaScrollTargetY;
     FIELD(s32, D_801EC36C, offset)          = work->pos.z.fixed + 0x04000000;
     SND_SEQueueSelection(0x100);
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -52,7 +52,7 @@ MATCH void BMagic_SleepChild(void) {
 }
 
 MATCH void func_801EEE50(void) {
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->unk_09       = 0;
     SELF(PartyMember)->timer        = 0;
     SELF(PartyMember)->header.mode++;
@@ -77,7 +77,7 @@ MATCH void BMagic_SleepChildFade(void) {
     SELF(PartyMember)->timer  = SELF(PartyMember)->timer - 1;
     if (SELF(PartyMember)->timer == 0) {
         active               = BATTLE_ACTIVE_WORK;
-        active->param.unk_0B = 255;
+        active->param.tick = 255;
         Effect_Reset();
     }
 }

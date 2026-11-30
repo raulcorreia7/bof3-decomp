@@ -25,7 +25,7 @@ MATCH void BMagic_FireblastInit(void) {
 
     count = 0;
     BMAGIC_CLEAR_EFFECTS(i);
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->param.tick = 0;
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
         for (i = 0; i < 8; i++) {
             index   = i;
@@ -39,7 +39,7 @@ MATCH void BMagic_FireblastInit(void) {
                 g_BattleEffects[slot].pos.z.fixed  = g_BattleEnemyBattlers[i].pos.z.fixed;
                 g_BattleEffects[slot].arg.unk_09   = count * BMAGIC_FIREBLAST_TARGET_DELAY + 1;
                 count++;
-                SELF(PartyMember)->param.unk_0B += 1;
+                SELF(PartyMember)->param.tick += 1;
             }
         }
     } else {
@@ -53,7 +53,7 @@ MATCH void BMagic_FireblastInit(void) {
                 g_BattleEffects[slot].pos.z.fixed  = g_Game.members[i].pos.z.fixed;
                 g_BattleEffects[slot].arg.unk_09   = count * BMAGIC_FIREBLAST_TARGET_DELAY + 1;
                 count++;
-                SELF(PartyMember)->param.unk_0B += 1;
+                SELF(PartyMember)->param.tick += 1;
             }
         }
     }
@@ -86,7 +86,7 @@ MATCH void BMagic_FireblastTargetSpawn(void) {
     count                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = count;
     if (count == 0) {
-        SELF(PartyMember)->param.unk_0B = 0;
+        SELF(PartyMember)->param.tick = 0;
         for (i = 0; i < 3; i++) {
             slot = BMagic_AllocEffect();
             if (slot != GAME_NONE) {
@@ -96,7 +96,7 @@ MATCH void BMagic_FireblastTargetSpawn(void) {
                 BMAGIC_EFFECT_SLOTS[slot].unk_0B      = i;
                 BMAGIC_EFFECT_SLOTS[slot].header.flags |= BMAGIC_EFFECT_IN_USE | ACTOR_FLAG_HIDDEN;
                 BMAGIC_EFFECT_SLOTS[slot].target.party = work;
-                SELF(PartyMember)->param.unk_0B += 1;
+                SELF(PartyMember)->param.tick += 1;
             }
         }
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
@@ -137,7 +137,7 @@ MATCH void BMagic_FireblastTargetEnd(void) {
     if (count != 0) {
         SELF(PartyMember)->unk_09 = count - 1;
     }
-    if (SELF(PartyMember)->param.unk_0B == 0x80) {
+    if (SELF(PartyMember)->param.tick == 0x80) {
         if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
             GFX_PaletteFreeFadeTarget(&g_BattleEnemyBattlers[SELF(PartyMember)->unk_03]);
             Battle_FadePoisonedBattler((SELF(PartyMember)->unk_03 + BATTLE_PARTY_CHARACTERS_COUNT) & BYTE_MASK);
@@ -147,7 +147,7 @@ MATCH void BMagic_FireblastTargetEnd(void) {
             Battle_FadePoisonedBattler(SELF(PartyMember)->unk_03);
             Battle_MarkDamaged(SELF(PartyMember)->unk_03);
         }
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         Effect_Reset();
     }
 }

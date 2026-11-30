@@ -336,7 +336,7 @@ MATCH u8 Battle_NextAilment(void) {
         mask = ENEMY_COMBATANT(*field).status;
     }
 
-    start_index = SELF(PartyMember)->param.unk_0B;
+    start_index = SELF(PartyMember)->param.tick;
     mask &= 0x58u;
     index = (start_index + 1u) & 0xFu;
     while (index != start_index) {
@@ -346,5 +346,5 @@ MATCH u8 Battle_NextAilment(void) {
         index = (index + 1u) & 0xFu;
     }
 
-    return SELF(PartyMember)->param.unk_0B;
+    return SELF(PartyMember)->param.tick;
 }

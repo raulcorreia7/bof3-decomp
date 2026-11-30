@@ -79,7 +79,7 @@ extern u16            D_80145A54[];
             }                                                                                                       \
         }                                                                                                           \
     } else {                                                                                                        \
-        g_BattleEffectBattler->param.unk_0B = 0xFF;                                                                 \
+        g_BattleEffectBattler->param.tick = 0xFF;                                                                 \
         SELF(PartyMember)->header.step      = (ABORT_STEP);                                                         \
     }
 
@@ -103,7 +103,7 @@ u32                             BMagic_SkillStrikeFollowUp(void);
 
 /* Release the active battler and advance the effect mode once the effect target's byte 0x0B is 0xFF. */
 #define MAGIC008_RELEASE_ACTIVE_AT_END()                                     \
-    if (SELF(PartyMember)->param.unk_0B == 0xFF) {                           \
+    if (SELF(PartyMember)->param.tick == 0xFF) {                           \
         BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY; \
         Battle_SelectActiveBattlerScript(4, 0);                              \
         SELF(PartyMember)->header.mode += 1;                                 \

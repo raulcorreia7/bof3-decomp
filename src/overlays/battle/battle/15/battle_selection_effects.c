@@ -198,7 +198,7 @@ MATCH void func_800AE728(void) {
     next         = work->unk_09 + 1;
     work->unk_09 = next;
     if (next == 0x1C) {
-        g_BattleEffectBattler->param.unk_0B--;
+        g_BattleEffectBattler->param.tick--;
         Effect_Reset();
     }
 }
@@ -220,15 +220,15 @@ MATCH void func_800AE82C(void) {
     work->unk_09 = count;
     if (count == 0) {
         member = SELF(PartyMember);
-        slot   = member->param.unk_0B;
+        slot   = member->param.tick;
         if (slot < BATTLE_PARTY_CHARACTERS_COUNT) {
             member->pos.x.fixed = g_Game.members[slot].pos.x.fixed;
-            member->pos.y.fixed = g_Game.members[member->param.unk_0B].pos.y.fixed;
-            value               = g_Game.members[member->param.unk_0B].pos.z.fixed;
+            member->pos.y.fixed = g_Game.members[member->param.tick].pos.y.fixed;
+            value               = g_Game.members[member->param.tick].pos.z.fixed;
         } else {
-            member->pos.x.fixed = ENEMY_COMBATANT(member->param.unk_0B).pos.x.fixed;
-            member->pos.y.fixed = ENEMY_COMBATANT(member->param.unk_0B).pos.y.fixed;
-            value               = ENEMY_COMBATANT(member->param.unk_0B).pos.z.fixed;
+            member->pos.x.fixed = ENEMY_COMBATANT(member->param.tick).pos.x.fixed;
+            member->pos.y.fixed = ENEMY_COMBATANT(member->param.tick).pos.y.fixed;
+            value               = ENEMY_COMBATANT(member->param.tick).pos.z.fixed;
         }
         member->pos.z.fixed = value;
         Battle_ProjectRange();

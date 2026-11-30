@@ -11,7 +11,7 @@ MATCH void BMagic_CombustionSparkPlace(void) {
     s16* angle = &D_1F800004;
 
     r                              = rand();
-    direction                      = SELF(PartyMember)->param.unk_0B;
+    direction                      = SELF(PartyMember)->param.tick;
     SELF(PartyMember)->unk_0C      = (r & 0x7) + 8;
     *angle                         = direction << 9;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + (rsin(*angle) * SELF(PartyMember)->unk_0C);
@@ -30,7 +30,7 @@ MATCH void func_801EFF24(void) {
 
     task       = SELF(PartyMember);
     angle_cell = &D_1F800004;
-    direction  = task->param.unk_0B;
+    direction  = task->param.tick;
     task->unk_0C += 2;
     *angle_cell                    = direction << 9;
     velocity                       = rsin((s16)(direction << 9)) * SELF(PartyMember)->unk_0C;
@@ -48,7 +48,7 @@ MATCH void func_801F0018(void) {
     u8   count;
 
     angle_cell = &D_1F800004;
-    phase      = SELF(PartyMember)->param.unk_0B;
+    phase      = SELF(PartyMember)->param.tick;
     SELF(PartyMember)->unk_0C += 1;
     *angle_cell                    = phase << 9;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin((s16)(phase << 9)) * SELF(PartyMember)->unk_0C;

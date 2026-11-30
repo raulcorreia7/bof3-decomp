@@ -29,7 +29,7 @@ MATCH void func_801EED48(void) {
     SELF(PartyMember)->pos.x.fixed  = actor->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed  = actor->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed  = actor->pos.z.fixed;
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->unk_09       = 60;
     SELF(PartyMember)->timer        = 0;
     SELF(PartyMember)->header.mode += 1;
@@ -38,7 +38,7 @@ MATCH void func_801EED48(void) {
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].arg.unk_09   = 1;
     g_BattleEffects[slot].target.party = owner;
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
     for (i = 0; i < AREA_PALETTE_COLORS; i++) {
         MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW))[i] = MEM_PTR(u16, AREA_PALETTE_ARENA_ROW(AREA_PALETTE_BATL_OVR_ROW))[i] | PSX_COLOR_STP_BIT;

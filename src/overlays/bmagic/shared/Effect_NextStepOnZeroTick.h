@@ -4,7 +4,7 @@ MATCH void Effect_NextStepOnZeroTick(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    if (work->param.unk_0B == 0) {
+    if (work->param.tick == 0) {
         work->header.mode++;
     }
 }

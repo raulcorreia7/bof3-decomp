@@ -51,7 +51,7 @@ void BMagic_DrawShadow(void);
         SELF(PartyMember)->unk_5E -= 0x10;                                                                                               \
         SELF(PartyMember)->unk_5F -= 0x10;                                                                                               \
     }                                                                                                                                    \
-    if ((g_BattleEffectBattler->param.unk_0B == 1) && ((s8)SELF(PartyMember)->unk_5D == -0x80) && (Script_AnimStepOnce() & BYTE_MASK)) { \
+    if ((g_BattleEffectBattler->param.tick == 1) && ((s8)SELF(PartyMember)->unk_5D == -0x80) && (Script_AnimStepOnce() & BYTE_MASK)) { \
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;                                                             \
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;                                                             \
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;                                                             \

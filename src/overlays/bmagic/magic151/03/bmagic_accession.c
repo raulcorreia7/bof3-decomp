@@ -16,7 +16,7 @@ MATCH void BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask
     s32      i;
 
     g_ScratchPad.cells.halves[0] = radius / 2;
-    g_ScratchPad.cells.halves[7] = (SELF(PartyMember)->param.unk_0B & 0xF) * 256;
+    g_ScratchPad.cells.halves[7] = (SELF(PartyMember)->param.tick & 0xF) * 256;
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->timer * 15;
     g_ScratchPad.cells.halves[6] = SELF(PartyMember)->timer * 13;
     g_ScratchPadVectors[0].vy    = FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[0]);
@@ -25,7 +25,7 @@ MATCH void BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask
     SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     for (i = 1; i < 18; i++) {
-        g_ScratchPad.cells.halves[7] = ((SELF(PartyMember)->param.unk_0B + i) & 0xF) << 8;
+        g_ScratchPad.cells.halves[7] = ((SELF(PartyMember)->param.tick + i) & 0xF) << 8;
         if RANDOM_MASK (1) {
             g_ScratchPad.cells.halves[0] = radius + (jitter_mask & rand());
         } else {

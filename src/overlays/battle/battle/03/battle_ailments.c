@@ -57,11 +57,11 @@ MATCH void Battle_StartAilmentActor(void) {
     s32 index;
     u8  slot;
 
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->param.tick = 0;
     slot                            = Battle_NextAilment();
     index                           = slot & BYTE_MASK;
     if ((index != GAME_NONE) && (s_BattleBattlerStepIds[index] != 0xFF)) {
-        SELF(PartyMember)->param.unk_0B = slot;
+        SELF(PartyMember)->param.tick = slot;
         SELF(PartyMember)->unk_29       = 2;
         SELF(PartyMember)->unk_25       = 5;
         SELF(PartyMember)->unk_26       = 0xF0;
@@ -113,9 +113,9 @@ MATCH void Battle_RunAilmentActor(void) {
         }
         SELF(PartyMember)->unk_27 = 0xFF;
         SELF(PartyMember)->timer  = 60;
-        if (SELF(PartyMember)->param.unk_0B != id) {
+        if (SELF(PartyMember)->param.tick != id) {
             Script_Select(s_BattleBattlerStepIds[id]);
-            SELF(PartyMember)->param.unk_0B = id;
+            SELF(PartyMember)->param.tick = id;
         }
     } else {
         SELF(PartyMember)->timer -= 1;

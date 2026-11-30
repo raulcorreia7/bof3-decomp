@@ -69,7 +69,7 @@ MATCH void Battle_JumpAttackTakeOff(void) {
     work         = SELF(PartyMember);
     work->unk_20 = work->pos.z.fixed + 0x04000000;
     Script_Select((work->facing + 0x38) & BYTE_MASK);
-    SELF(PartyMember)->param.unk_0B = 0x10;
+    SELF(PartyMember)->param.tick = 0x10;
     SELF(PartyMember)->header.mode++;
 }
 
@@ -262,11 +262,11 @@ MATCH void Battle_AfterimageStart(void) {
     work         = SELF(PartyMember);
     work->unk_5C = 3u;
     work         = SELF(PartyMember);
-    work->unk_5D = -(work->param.unk_0B * 16);
+    work->unk_5D = -(work->param.tick * 16);
     work         = SELF(PartyMember);
-    work->unk_5F = -(work->param.unk_0B * 16);
+    work->unk_5F = -(work->param.tick * 16);
     work         = SELF(PartyMember);
-    work->unk_5E = -(work->param.unk_0B * 16);
+    work->unk_5E = -(work->param.tick * 16);
     work         = SELF(PartyMember);
     work->unk_09 = 8u;
     work         = SELF(PartyMember);

@@ -5,7 +5,7 @@ MATCH void Effect_CountUpTimerCallSelector(void) {
     u8           timer;
 
     work               = SELF(PartyMember);
-    work->param.unk_0B = work->param.unk_0B - 1;
+    work->param.tick = work->param.tick - 1;
     work               = SELF(PartyMember);
     timer              = work->unk_09 + 1;
     work->unk_09       = timer;

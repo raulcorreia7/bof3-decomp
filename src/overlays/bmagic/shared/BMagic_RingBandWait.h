@@ -15,7 +15,7 @@ MATCH void BMagic_RingBandWait(void) {
         work->pos.z                     = src->pos.z;
         work->unk_09                    = BMAGIC_RING_BAND_RADIUS;
         SELF(PartyMember)->timer        = 0;
-        SELF(PartyMember)->param.unk_0B = 0;
+        SELF(PartyMember)->param.tick = 0;
         SELF(PartyMember)->header.mode  = SELF(PartyMember)->header.mode + 1;
     }
 }

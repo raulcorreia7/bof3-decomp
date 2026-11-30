@@ -10,7 +10,7 @@
     work->unk_09 = work->unk_09 - (step);                         \
     if (work->unk_09 == 0) {                                      \
         work               = (PartyMember*)g_BattleEffectBattler; \
-        work->param.unk_0B = work->param.unk_0B - 1;              \
+        work->param.tick = work->param.tick - 1;              \
         Effect_Reset();                                           \
     }
 
