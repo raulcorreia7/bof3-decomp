@@ -291,7 +291,7 @@ MATCH static void func_801F3A68(void) {
     SELF(Actor)->pos.y.fixed = g_Actors[SELF(Actor)->option_flags].pos.y.fixed;
     SELF(Actor)->pos.z.fixed = g_Actors[SELF(Actor)->option_flags].pos.z.fixed;
     Area_SceneSelectRecord(D_801F43D8[SELF(Actor)->work[3]].scene_record);
-    SELF(Actor)->unk_48       = 1;
+    SELF(Actor)->scale_flag   = 1;
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->mirror       = 0;
     Script_Select(D_801F43D8[SELF(Actor)->work[3]].script);
@@ -311,7 +311,7 @@ MATCH static void func_801F3B98(void) {
     SELF(Actor)->tint.bytes.rgb.g = actor->tint.bytes.rgb.g;
     SELF(Actor)->tint.bytes.rgb.b = actor->tint.bytes.rgb.b;
     SELF(Actor)->clut_select      = actor->clut_select;
-    SELF(Actor)->unk_48           = actor->unk_48;
+    SELF(Actor)->scale_flag       = actor->scale_flag;
     SELF(Actor)->scale.x          = actor->scale.x;
     SELF(Actor)->scale.y          = actor->scale.y;
     SELF(Actor)->screen_x         = actor->screen_x;
@@ -319,7 +319,7 @@ MATCH static void func_801F3B98(void) {
     SELF(Actor)->sort_key         = actor->sort_key;
     SELF(Actor)->unk_60           = actor->unk_60;
     SELF(Actor)->draw_layer       = 6;
-    if (SELF(Actor)->unk_48 != 0) {
+    if (SELF(Actor)->scale_flag != 0) {
         SELF(Actor)->screen_x += Area_RoundSpriteCoordinate_801F3DCC(D_801F43D4[SELF(Actor)->work[3]].x * SELF(Actor)->scale.x, SELF(Actor)->scale.x);
         SELF(Actor)->screen_y += Area_RoundSpriteCoordinate_801F3DCC(D_801F43D4[SELF(Actor)->work[3]].y * SELF(Actor)->scale.y, SELF(Actor)->scale.y);
     } else {

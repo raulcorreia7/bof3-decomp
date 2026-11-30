@@ -8,15 +8,15 @@
         key = g_GameEntryAreaId;                      \
         for (i = 0;; i++) {                           \
             if (key == (keys)[i].key) {               \
-                full_scale       = 0x10000;           \
-                scratch          = SELF(Actor);       \
-                next_step        = 2;                 \
-                scratch->vars[0] = key;               \
-                scratch->scale.x = 0;                 \
-                scratch->scale.y = full_scale;        \
-                scratch->unk_48  = next_step;         \
-                scratch          = SELF(Actor);       \
-                scratch->timer   = 8;                 \
+                full_scale          = 0x10000;        \
+                scratch             = SELF(Actor);    \
+                next_step           = 2;              \
+                scratch->vars[0]    = key;            \
+                scratch->scale.x    = 0;              \
+                scratch->scale.y    = full_scale;     \
+                scratch->scale_flag = next_step;      \
+                scratch             = SELF(Actor);    \
+                scratch->timer      = 8;              \
                 Script_Select((keys)[i].mode);        \
                 SELF(Actor)->header.mode = next_step; \
                 return;                               \
@@ -34,12 +34,12 @@
     } else {                                          \
         return;                                       \
     }                                                 \
-    full_scale       = 0x10000;                       \
-    scratch->scale.x = 0;                             \
-    scratch->scale.y = full_scale;                    \
-    next_step        = 2;                             \
-    scratch->unk_48  = next_step;                     \
-    scratch          = SELF(Actor);                   \
-    scratch->timer   = 8;                             \
+    full_scale          = 0x10000;                    \
+    scratch->scale.x    = 0;                          \
+    scratch->scale.y    = full_scale;                 \
+    next_step           = 2;                          \
+    scratch->scale_flag = next_step;                  \
+    scratch             = SELF(Actor);                \
+    scratch->timer      = 8;                          \
     Script_Select(state);                             \
     SELF(Actor)->header.mode = next_step;

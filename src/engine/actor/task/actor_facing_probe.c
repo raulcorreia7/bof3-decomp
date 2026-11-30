@@ -89,7 +89,7 @@ MATCH void Actor_CopyLeaderSprite(void) {
     next->sheet_row           = 0;
     ACTOR_CLEAR_TINT();
     SELF(Actor)->tint.bytes.flags = 0;
-    SELF(Actor)->unk_48           = 0;
+    SELF(Actor)->scale_flag       = 0;
 }
 
 /* func_8019EEE4 */

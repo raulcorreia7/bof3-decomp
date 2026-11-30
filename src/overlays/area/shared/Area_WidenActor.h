@@ -18,7 +18,7 @@ MATCH void Area_WidenActor(void) {
     work->scale.x += 8192;
 
     if (reload->timer == 0) {
-        reload->unk_48           = 0;
+        reload->scale_flag       = 0;
         SELF(Actor)->header.mode = 3;
     }
 

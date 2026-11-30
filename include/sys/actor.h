@@ -238,7 +238,7 @@ typedef struct Actor {
     s16             sort_key;          /* 0x32 - signed: every matched user loads it with lh; the draw sort key the sprite draw builds (depth row in the high byte, a position byte below it) */
     WorldPos        pos;               /* 0x34; z integer is ground height */
     SpriteScale     scale;             /* 0x40 16.16; 0x10000 is full size */
-    u8              unk_48;            /* 0x48 - commu00 calls it the reset flag */
+    u8              scale_flag;        /* 0x48 - nonzero draws the sprite scaled: Area_DrawObjectSprite adds draw mode bit 4 and clips by scale; commu00 calls it the reset flag */
     u8              unk_49;            /* 0x49 */
     u8              unk_4A;            /* 0x4A - sprite animation: ticks left in the step; fishing prompt rows hold
                                 *        the prompt column here */

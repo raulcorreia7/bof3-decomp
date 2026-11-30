@@ -15,7 +15,7 @@ MATCH void Actor_RockStart(void) {
     Area_SceneSelectRecord(SELF(Actor)->param.scene_record_id);
     Actor_RockClaimCell();
     SELF(Actor)->draw_layer   = 6;
-    SELF(Actor)->unk_48       = 1;
+    SELF(Actor)->scale_flag   = 1;
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->mirror       = 0;
     ACTOR_CLEAR_TINT();
@@ -291,8 +291,8 @@ MATCH void Actor_RockSettle(void) {
 MATCH void Actor_RockEnd(void) {
     Actor* work;
 
-    SELF(Actor)->unk_48 = 2;
-    work                = SELF(Actor);
+    SELF(Actor)->scale_flag = 2;
+    work                    = SELF(Actor);
     work->scale.x += 0x4000;
     work->scale.y += 0x4000;
     if (work->timer != 0) {
@@ -670,7 +670,7 @@ MATCH void Actor_ProjectileTrailStart(void) {
     SELF(Actor)->unk_4C         = record->unk_4C;
     SELF(Actor)->rotation       = 1;
     SELF(Actor)->draw_layer     = record->draw_layer;
-    SELF(Actor)->unk_48         = 0;
+    SELF(Actor)->scale_flag     = 0;
     {
         Actor* work;
         Actor* next;

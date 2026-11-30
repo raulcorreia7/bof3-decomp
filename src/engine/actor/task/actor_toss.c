@@ -24,7 +24,7 @@ MATCH void Actor_TossStart(void) {
 
     SELF(Actor)->direction = g_Game.members[0].facing & 0x7;
     Area_SceneSelectRecord(0x18);
-    SELF(Actor)->unk_48       = 0;
+    SELF(Actor)->scale_flag   = 0;
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->mirror       = 0;
     Script_Select(8);
@@ -106,7 +106,7 @@ MATCH void Actor_AnimOnceStart(void) {
     flag = 1;
     Area_SceneSelectRecord(SELF(Actor)->script_section);
 
-    SELF(Actor)->unk_48 = flag;
+    SELF(Actor)->scale_flag = flag;
 
     SELF(Actor)->active_flags = 0;
 

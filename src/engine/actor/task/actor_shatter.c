@@ -315,7 +315,7 @@ loop_1:
     work_b->mirror            = 0;
     work_c                    = SELF(Actor);
     work_c->rotation          = (u8)(work_c->rotation + 1);
-    SELF(Actor)->unk_48       = 0;
+    SELF(Actor)->scale_flag   = 0;
     step_x                    = RANDOM_MASK(0x7FFF);
     work_d                    = SELF(Actor);
     work_d->pos.x.fixed += step_x;
@@ -387,7 +387,7 @@ MATCH void Actor_DebrisHopStart(void) {
     SELF(Actor)->mirror             = 0;
     work                            = SELF(Actor);
     work->rotation                  = (work->rotation + 1);
-    SELF(Actor)->unk_48             = 0;
+    SELF(Actor)->scale_flag         = 0;
     state                           = SELF(Actor);
     state->tint.steps.delta.r       = 0;
     other                           = SELF(Actor);
@@ -465,7 +465,7 @@ MATCH void Actor_DebrisRainPieceStart(void) {
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->mirror       = 0;
     SELF(Actor)->rotation++;
-    SELF(Actor)->unk_48 = 0;
+    SELF(Actor)->scale_flag = 0;
 
     value = rand();
     {
@@ -524,7 +524,7 @@ MATCH void Actor_DebrisFallStart(void) {
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->mirror       = 0;
     SELF(Actor)->rotation     = (SELF(Actor)->rotation + 1);
-    SELF(Actor)->unk_48       = 0;
+    SELF(Actor)->scale_flag   = 0;
 
     work                    = SELF(Actor);
     work->tint.bytes.rgb.r  = 0;
@@ -575,7 +575,7 @@ MATCH void Actor_DebrisDriftStart(void) {
     SELF(Actor)->mirror       = 0;
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->rotation     = (SELF(Actor)->rotation + 1);
-    SELF(Actor)->unk_48       = 1;
+    SELF(Actor)->scale_flag   = 1;
 
     work                          = SELF(Actor);
     work->tint.bytes.rgb.r        = 0;

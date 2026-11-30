@@ -23,7 +23,7 @@ MATCH void Area_DrawObjectSprite(void) {
     if (SELF(Actor)->header.flags & ACTOR_FLAG_HIDDEN) {
         return;
     }
-    if (!(SELF(Actor)->active_flags & 0x80) && SELF(Actor)->unk_48 == 1) {
+    if (!(SELF(Actor)->active_flags & 0x80) && SELF(Actor)->scale_flag == 1) {
         if (SELF(Actor)->unk_60 == 0) {
             SELF(Actor)->scale.x = 0;
             SELF(Actor)->scale.y = 0;
@@ -58,13 +58,13 @@ MATCH void Area_DrawObjectSprite(void) {
         if (SELF(Actor)->mirror != 0) {
             mode |= 2;
         }
-        if (SELF(Actor)->unk_48 != 0) {
+        if (SELF(Actor)->scale_flag != 0) {
             mode |= 4;
         }
         if (mode == 0 || mode == 3) {
             Area_DrawSpriteCell(mode, cell, clut);
         } else {
-            if (SELF(Actor)->unk_48 != 0) {
+            if (SELF(Actor)->scale_flag != 0) {
                 clip_x = (u32)(SELF(Actor)->scale.x + 0x1E000) > 0x3C000;
                 clip_y = (u32)(SELF(Actor)->scale.y + 0x1E000) > 0x3C000;
             } else {

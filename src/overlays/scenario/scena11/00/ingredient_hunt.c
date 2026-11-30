@@ -117,7 +117,7 @@ MATCH static void func_801F82D8(s32 slot) {
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->mirror       = 0;
     SELF(Actor)->rotation     = (SELF(Actor)->rotation + 1);
-    SELF(Actor)->unk_48       = 0;
+    SELF(Actor)->scale_flag   = 0;
 
     work                    = SELF(Actor);
     work->tint.bytes.rgb.r  = 0;

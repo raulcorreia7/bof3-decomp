@@ -166,7 +166,7 @@ MATCH bool Game_BattleWalkMembersIn(void) {
                 SELF(Actor)->pos.x            = g_AreaEncounterPlacement.party[order].x;
                 SELF(Actor)->pos.y            = g_AreaEncounterPlacement.party[order].y;
                 COORD_INT(SELF(Actor)->pos.z) = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
-                SELF(Actor)->unk_48           = 0;
+                SELF(Actor)->scale_flag       = 0;
                 SELF(Actor)->param.value      = 1;
             }
         } else if (SELF(Actor)->param.value == 1) {
@@ -510,7 +510,7 @@ MATCH void Game_BattleStartEncounter(s32 origin_x, s32 origin_y, s32 scroll_mode
             type <<= 3;
             *(s32*)((u8*)g_AreaEncounterPlacement.party + type)       = SELF(Actor)->pos.x.fixed;
             *(s32*)((u8*)&g_AreaEncounterPlacement.party[0].y + type) = SELF(Actor)->pos.y.fixed;
-            SELF(Actor)->unk_48                                       = 0;
+            SELF(Actor)->scale_flag                                   = 0;
             SELF(Actor)->direction                                    = s_RouteIndexByMode[g_Battle.scroll_dir];
             Script_Request(SELF(Actor)->direction);
             offset += BATTLE_PARTY_STRIDE;
@@ -564,7 +564,7 @@ MATCH void func_801BFF9C(u32 work_type, u32 work_index, u32 work_mode) {
         g_Game.members[CHAR_INDEX_RYU].character_index = CHAR_INDEX_RYU;
         flags                                          = &D_80145FBC;
         *flags &= 0xFE;
-        SELF(Actor)->unk_48 = 0;
+        SELF(Actor)->scale_flag = 0;
         if (LOBU(g_GameRequestFlags) & 0x1) {
             if (g_Characters[CHAR_INDEX_RYU].character_id == CHAR_ID_RYU_YOUNG) {
                 id = 0x52;
