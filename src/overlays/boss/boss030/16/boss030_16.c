@@ -72,4 +72,4 @@ MATCH void Boss_ChooseBattleEnding(void) {
     }
 }
 
-#include "overlays/boss/shared/Boss_EndBattle2.h"
+#include "overlays/boss/shared/Boss_EndBattleSet2.h"

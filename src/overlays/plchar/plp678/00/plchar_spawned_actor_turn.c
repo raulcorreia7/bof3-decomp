@@ -13,7 +13,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 /* func_801D0314 */
-MATCH void PlChar_RunStep6(void) {
+MATCH void PlChar_RunSpawnedActorTurnMode(void) {
     SYS_DISPATCH_TASK(D_801D05BC, 2, g_Self);
 }
 

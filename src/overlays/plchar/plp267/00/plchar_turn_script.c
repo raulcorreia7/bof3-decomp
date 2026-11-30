@@ -7,7 +7,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 /* func_801CE404 */
-MATCH void PlChar_RunStep(void) {
+MATCH void PlChar_RunGarrRouteMode(void) {
     D_801D0988[SELF(Actor)->header.step]();
 }
 

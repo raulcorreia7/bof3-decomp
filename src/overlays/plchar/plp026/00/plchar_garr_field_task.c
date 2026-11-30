@@ -10,7 +10,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #include "overlays/plchar/shared/PlChar_RunStepScriptGarr.h"
 
 /* func_801CF338 */
-MATCH void PlChar_RunStep4(void) {
+MATCH void PlChar_RunGarrFieldTaskMode(void) {
     SYS_DISPATCH_TASK(D_801D0A78, 2, g_Self);
 }
 
@@ -31,7 +31,7 @@ MATCH void PlChar_RunGarrFieldTask(void) {
 #include "overlays/plchar/shared/PlChar_ProbeFacingFollower.h"
 
 /* func_801CF924 */
-MATCH void PlChar_RunStep5(void) {
+MATCH void PlChar_RunPecoRouteMode(void) {
     SYS_DISPATCH_TASK(D_801D0A80, 2, g_Self);
 }
 

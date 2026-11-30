@@ -10,7 +10,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #include "overlays/plchar/shared/PlChar_ProbeFacingCell.h"
 
 /* func_801CF27C */
-MATCH void PlChar_RunStep4(void) {
+MATCH void PlChar_RunNinaAdultRouteMode(void) {
     SYS_DISPATCH_TASK(D_801CF6FC, 2, g_Self);
 }
 

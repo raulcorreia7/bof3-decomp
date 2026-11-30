@@ -6,7 +6,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 /* func_801CE404 */
-MATCH void PlChar_RunStep(void) {
+MATCH void PlChar_RunRyuRouteMode(void) {
     D_801CFB84[SELF(Actor)->header.step]();
 }
 
@@ -15,7 +15,7 @@ MATCH void PlChar_RunStep(void) {
 #include "overlays/plchar/shared/func_801CE628.h"
 
 /* func_801CE72C */
-MATCH void PlChar_RunStep2(void) {
+MATCH void PlChar_RunWalkProbeMode(void) {
     SYS_DISPATCH_TASK(D_801CFB90, 2, g_Self);
 }
 
