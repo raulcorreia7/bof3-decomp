@@ -6,13 +6,13 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #include "sys/actor.h"
 
 /* func_801E1680 */
-MATCH void Menu_RunCampSubStep(void) {
-    SYS_DISPATCH_BYTE(g_MenuCampSubStepRoutines, g_MenuStep.state);
+MATCH void Menu_RunConfigStep(void) {
+    SYS_DISPATCH_BYTE(g_MenuConfigStepRoutines, g_MenuStep.state);
 }
 
 /* func_801E16BC */
-MATCH void Menu_CampSubStep0(void) {
-    SYS_DISPATCH_BYTE(g_MenuCampSubStep0Routines, D_80148653);
+MATCH void Menu_ConfigOpen(void) {
+    SYS_DISPATCH_BYTE(g_MenuConfigOpenStepRoutines, D_80148653);
 }
 
 /* func_801E16F8 */
@@ -59,7 +59,7 @@ MATCH void Menu_ConfigSlideIn(void) {
 extern void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style); /* local: void read; a sibling copy is s32 */
 
 /* func_801E18D0 */
-MATCH void Menu_CampSubStep1(void) {
+MATCH void Menu_ConfigChooseHeader(void) {
     s32 pressed;
 
     D_80148654 = 0;
@@ -142,7 +142,7 @@ advance:
 
 /* Settings list: draws the selected row, applies the row's toggle, then moves the selection. */
 /* func_801E1C20 */
-MATCH void Menu_CampSubStep2(void) {
+MATCH void Menu_ConfigChooseOption(void) {
     u8*  selection;
     u8*  option;
     u8*  timer;
@@ -278,7 +278,7 @@ MATCH void Menu_CampSubStep2(void) {
 #ifdef NON_MATCHING
 /* Settings screen: draws the option rows and rebinds a pressed button to its input slot. */
 /* func_801E206C */
-NON_MATCHING void Menu_CampSubStep3(void) {
+NON_MATCHING void Menu_ConfigChooseButtons(void) {
     u8* cursor;
     u8* row;
     s32 cue;
@@ -362,12 +362,12 @@ NON_MATCHING void Menu_CampSubStep3(void) {
     }
 }
 #else
-INCLUDE_ASM(Menu_CampSubStep3);
+INCLUDE_ASM(Menu_ConfigChooseButtons);
 #endif
 
 /* func_801E2408 */
-MATCH void Menu_CampSubStep4(void) {
-    SYS_DISPATCH_BYTE(g_MenuCampSubStep4Routines, D_80148653);
+MATCH void Menu_ConfigClose(void) {
+    SYS_DISPATCH_BYTE(g_MenuConfigCloseStepRoutines, D_80148653);
 }
 
 /* func_801E2444 */
@@ -755,7 +755,7 @@ MATCH void Menu_RunCampStep(void) {
 }
 
 /* func_801E3EC4 */
-MATCH void Menu_CampStep0(void) {
+MATCH void Menu_CampInit(void) {
     u8*    hint;
     Actor* work;
     Actor* tail;
@@ -791,14 +791,14 @@ MATCH void Menu_CampStep0(void) {
 }
 
 /* func_801E4024 */
-MATCH void Menu_CampStep1(void) {
-    SYS_DISPATCH_BYTE(g_MenuCampStep1Routines, g_MenuCampStep);
+MATCH void Menu_RunCampChoice(void) {
+    SYS_DISPATCH_BYTE(g_MenuCampChoiceStepRoutines, g_MenuCampStep);
 }
 
 void Menu_DrawBackdrop(void);
 
 /* func_801E4060 */
-MATCH void Menu_CampStep1Sub0(void) {
+MATCH void Menu_CampChoiceBegin(void) {
     Menu_DrawBackdrop();
     D_80148654 = 2;
     g_MenuCampStep += 1;
@@ -807,7 +807,7 @@ MATCH void Menu_CampStep1Sub0(void) {
 void Menu_DrawBackdrop(void);
 
 /* func_801E40A0 */
-MATCH void Menu_CampStep1Sub1(void) {
+MATCH void Menu_CampChoiceDelay(void) {
     u8* timer;
 
     Menu_DrawBackdrop();
@@ -819,7 +819,7 @@ MATCH void Menu_CampStep1Sub1(void) {
 }
 
 /* func_801E411C */
-MATCH void Menu_CampStep1Sub2(void) {
+MATCH void Menu_CampChoiceScanCards(void) {
     u16* flag_word;
     s32  packed;
     u8   next_state;
@@ -852,7 +852,7 @@ MATCH void Menu_CampStep1Sub2(void) {
 void Menu_DrawBackdrop(void);
 
 /* func_801E4288 */
-MATCH void Menu_CampStep1Sub3(void) {
+MATCH void Menu_CampChoiceSetupSlide(void) {
     u8* state;
 
     state      = &D_80148654;
@@ -872,7 +872,7 @@ MATCH void Menu_CampStep1Sub3(void) {
 void Menu_DrawBackdrop(void);
 
 /* func_801E4318 */
-MATCH void Menu_CampStep1Sub4(void) {
+MATCH void Menu_CampChoiceSlideIn(void) {
     u8* step;
 
     Menu_DrawBackdrop();
@@ -898,7 +898,7 @@ MATCH void Menu_CampStep1Sub4(void) {
 void Menu_DrawBackdrop(void);
 
 /* func_801E441C */
-MATCH void Menu_CampStep1Sub5(void) {
+MATCH void Menu_CampChoicePick(void) {
     Menu_DrawBackdrop();
     func_801E6D88(0);
     if (g_UIWindowChannel & FRONTEND_FLAG_CONFIRM) {
@@ -932,7 +932,7 @@ MATCH void Menu_CampStep1Sub5(void) {
 void Menu_DrawBackdrop(void);
 
 /* func_801E45CC */
-MATCH void Menu_CampStep1Sub6(void) {
+MATCH void Menu_CampChoiceEnd(void) {
     if (WINDOW_EFFECT_IDLE()) {
         g_MenuCampStep      = 0;
         g_GameEntrySubstate = D_801ED7EC ? 2 : 3;
@@ -951,7 +951,7 @@ MATCH void Menu_UpdateCamp(void) {
 /* Start-overlay state byte and the prompt/effect hooks this state runs. */
 
 /* func_801E4670 */
-MATCH void Menu_CampStep2Sub0(void) {
+MATCH void Menu_NameEntryInit(void) {
     Party_InitDefaults();
     D_801ED7D8      = s_CampMenuState;
     g_AreaDrawFlags = AREA_DRAW_SORTED_RECORDS;
@@ -965,7 +965,7 @@ MATCH void Menu_CampStep2Sub0(void) {
 }
 
 /* func_801E46F8 */
-MATCH void Menu_CampStep2Sub1(void) {
+MATCH void Menu_NameEntryFadeIn(void) {
     Menu_DrawNameEntryScreen();
     if (WINDOW_EFFECT_IDLE()) {
         g_MenuCampStep += 1;
@@ -973,7 +973,7 @@ MATCH void Menu_CampStep2Sub1(void) {
 }
 
 /* func_801E4744 */
-MATCH void Menu_CampStep2Sub2(void) {
+MATCH void Menu_NameEntryPick(void) {
     u8  cell_index;
     u8  col;
     u8  row;
@@ -1129,7 +1129,7 @@ MATCH void Menu_CampStep2Sub2(void) {
 }
 
 /* func_801E4E8C */
-MATCH void Menu_CampStep2Sub3(void) {
+MATCH void Menu_NameEntryEnd(void) {
     if (WINDOW_EFFECT_IDLE()) {
         g_MenuCampStep      = 0;
         g_GameEntrySubstate = 4;
@@ -1139,8 +1139,8 @@ MATCH void Menu_CampStep2Sub3(void) {
 }
 
 /* func_801E4ED4 */
-MATCH void Menu_CampStep3(void) {
-    SYS_DISPATCH_BYTE(g_MenuCampStep3Routines, g_MenuCampStep);
+MATCH void Menu_RunLoadGame(void) {
+    SYS_DISPATCH_BYTE(g_MenuLoadGameStepRoutines, g_MenuCampStep);
 }
 
 /* func_801E4F10 */

@@ -74,7 +74,7 @@ ASSERT_OFFSET(MenuListPanel, names, 0x20);
 /* SAVE_AccessFile read for its s8 result. */
 typedef s8 (*SaveAccessCallback)(s32, s32, s32, s32, s32);
 
-/* The scratchpad work row behind g_Self while Shop_Step10Step1 fills it from the selection table (three words per row). */
+/* The scratchpad work row behind g_Self while Shop_CampRestRestoreArea fills it from the selection table (three words per row). */
 typedef struct ShopSelection {
     u8  pad_00[0x34];
     s32 unk_34;
@@ -215,19 +215,19 @@ extern char        D_801D0E98[];
 /* D_801E5144 */
 extern Callback    g_MenuScreenStepRoutines[MENU_SCREEN_COUNT];
 /* D_801E5170 */
-extern Callback    g_ShopStep2StepRoutines[SHOP_STEP2_COUNT];
+extern Callback    g_ShopScreenStepRoutines[SHOP_STEP2_COUNT];
 /* D_801E5184 */
-extern Callback    g_ShopStep2Sub0StepRoutines[SHOP_STEP2_SUB0_COUNT];
+extern Callback    g_ShopOpenStepRoutines[SHOP_STEP2_SUB0_COUNT];
 /* D_801E518C */
-extern Callback    g_ShopStep2Sub1StepRoutines[SHOP_STEP2_SUB1_COUNT];
+extern Callback    g_ShopCommandChoiceStepRoutines[SHOP_STEP2_SUB1_COUNT];
 /* D_801E5190 */
-extern Callback    g_ShopStep2Sub2StepRoutines[SHOP_STEP2_SUB2_COUNT];
+extern Callback    g_ShopBuyStepRoutines[SHOP_STEP2_SUB2_COUNT];
 /* D_801E51B0 */
-extern Callback    g_ShopStep2Sub3StepRoutines[SHOP_STEP2_SUB3_COUNT];
+extern Callback    g_ShopSellStepRoutines[SHOP_STEP2_SUB3_COUNT];
 /* D_801E51C4 */
-extern Callback    g_ShopStep8StepRoutines[SHOP_STEP8_COUNT];
+extern Callback    g_ShopSellOnlyStepRoutines[SHOP_STEP8_COUNT];
 /* D_801E51D4 */
-extern Callback    g_ShopStep8Sub2StepRoutines[SHOP_STEP8_SUB2_COUNT];
+extern Callback    g_ShopSellOnlySellStepRoutines[SHOP_STEP8_SUB2_COUNT];
 extern u8          D_801E51E8[0xDC];
 /* D_801E52C4 */
 extern Callback    g_InnStepRoutines[INN_STEP_COUNT];
@@ -238,7 +238,7 @@ extern Callback    g_InnRestStepRoutines[INN_REST_STATE_COUNT];
 /* D_801E530C */
 extern Callback    g_SaveStepRoutines[SAVE_STATE_COUNT];
 /* D_801E5360 */
-extern Callback    g_ShopStep10StepRoutines[SHOP_STEP10_COUNT];
+extern Callback    g_ShopCampRestStepRoutines[SHOP_STEP10_COUNT];
 extern s32         D_801E537C[];
 extern s32         D_801E5380[];
 extern s32         D_801E5384[];
@@ -281,9 +281,9 @@ extern u8          D_801E5BC8[];
 /* D_801E5BEC */
 extern Callback    g_PartySwapStepRoutines[PARTY_SWAP_STEP_COUNT];
 /* D_801E5BFC */
-extern Callback    g_PartySwapSub0StepRoutines[PARTY_SWAP_SUB0_COUNT];
+extern Callback    g_PartySwapOpenStepRoutines[PARTY_SWAP_SUB0_COUNT];
 /* D_801E5C08 */
-extern Callback    g_PartySwapSub3StepRoutines[PARTY_SWAP_SUB3_COUNT];
+extern Callback    g_PartySwapReplaceStepRoutines[PARTY_SWAP_SUB3_COUNT];
 
 typedef VECTOR BoatPartyPos;
 
@@ -337,9 +337,9 @@ extern u8                 D_801E5E1C[];
 extern Callback           g_ShopInventoryStepRoutines[SHOP_PANEL9_STATE_COUNT];
 extern u8                 D_801E5E38[];
 /* D_801E5E48 */
-extern Callback           g_ShopPanel11StepRoutines[SHOP_PANEL11_STATE_COUNT];
+extern Callback           g_ShopAbilityStockStepRoutines[SHOP_PANEL11_STATE_COUNT];
 /* D_801E5E5C */
-extern Callback           g_ShopPanel12StepRoutines[SHOP_PANEL12_STATE_COUNT];
+extern Callback           g_ShopSkillListStepRoutines[SHOP_PANEL12_STATE_COUNT];
 /* D_801E5E70 */
 extern Callback           g_ShopCharacterStepRoutines[SHOP_PANEL13_STATE_COUNT];
 extern u8                 D_801E5E7C[];
@@ -351,11 +351,11 @@ extern u8                 D_801E5F0D[];
 /* D_801E5F14 */
 extern Callback           g_ShopPanel15StepRoutines[SHOP_PANEL15_STATE_COUNT];
 /* D_801E5F24 */
-extern Callback           g_ShopPanel16StepRoutines[SHOP_PANEL16_STATE_COUNT];
+extern Callback           g_ShopCueStepRoutines[SHOP_PANEL16_STATE_COUNT];
 /* D_801E5F30 */
 extern Callback           g_ShopPanel17StepRoutines[SHOP_PANEL17_STATE_COUNT];
 /* D_801E5F3C */
-extern Callback           g_ShopPanel18StepRoutines[SHOP_PANEL18_STATE_COUNT];
+extern Callback           g_ShopSkillInkCountStepRoutines[SHOP_PANEL18_STATE_COUNT];
 extern u32                D_801E5F48[3];
 extern u32                D_801E5F54[3];
 extern char               D_801E5F60[];
@@ -417,55 +417,55 @@ void Menu_SelectScreen(void);
 /* func_801D1000 */
 void Menu_ScreenStep1(void);
 /* func_801D10E4 */
-void Shop_RunStep2(void);
+void Shop_RunScreen(void);
 /* func_801D1120 */
-void Shop_RunStep2Sub0(void);
+void Shop_RunOpen(void);
 /* func_801D115C */
-void Shop_Step2Sub0Step0(void);
+void Shop_OpenSlideIn(void);
 /* func_801D1254 */
-void Shop_Step2Sub0Step1(void);
+void Shop_OpenWait(void);
 /* func_801D12C0 */
-void Shop_RunStep2Sub1(void);
+void Shop_RunCommandChoice(void);
 /* func_801D14B0 */
-void Shop_RunStep2Sub2(void);
+void Shop_RunBuy(void);
 /* func_801D14EC */
-void Shop_Step2Sub2Step0(void);
+void Shop_BuyOpen(void);
 /* func_801D163C */
-void Shop_Step2Sub2Step1(void);
+void Shop_BuyChooseItem(void);
 /* func_801D1A90 */
-void Shop_Step2Sub2Step2(void);
+void Shop_BuyChooseCount(void);
 /* func_801D1D60 */
-void Shop_Step2Sub2Step3(void);
+void Shop_BuyConfirm(void);
 /* func_801D1F74 */
-void Shop_Step2Sub2Step4(void);
+void Shop_BuyAskEquip(void);
 /* func_801D20D0 */
-void Shop_Step2Sub2Step5(void);
+void Shop_BuyChooseMember(void);
 /* func_801D23E4 */
-void Shop_Step2Sub2Step6(void);
+void Shop_BuyEquip(void);
 /* func_801D26A8 */
-void Shop_Step2Sub2Step7(void);
+void Shop_BuyEquipMessage(void);
 /* func_801D27EC */
-void Shop_RunStep2Sub3(void);
+void Shop_RunSell(void);
 /* func_801D2828 */
-void Shop_Step2Sub3Step0(void);
+void Shop_SellOpen(void);
 /* func_801D28D0 */
-void Shop_Step2Sub3Step1(void);
+void Shop_SellChooseItem(void);
 /* func_801D2D64 */
-void Shop_Step2Sub3Step2(void);
+void Shop_SellChooseCount(void);
 /* func_801D3014 */
-void Shop_Step2Sub3Step3(void);
+void Shop_SellConfirm(void);
 /* func_801D3280 */
-void Shop_Step2Sub3Step4(void);
+void Shop_SellEnd(void);
 /* func_801D32C0 */
-void Shop_Step2Step4(void);
+void Shop_WaitClose(void);
 /* func_801D334C */
-void Shop_Step8Step0(void);
+void Shop_SellOnlyOpen(void);
 /* func_801D349C */
-void Shop_Step8Step1(void);
+void Shop_SellOnlySlideIn(void);
 /* func_801D34F0 */
-void Shop_RunStep8Sub2(void);
+void Shop_RunSellOnlySell(void);
 /* func_801D352C */
-void Shop_Step8Step3(void);
+void Shop_SellOnlyClose(void);
 void func_801D3560(u16* result_code);
 s32  Shop_ApplyPercent(s32 value, s32 percent);
 u32  Shop_GetSellPrice(ItemCategory category, s32 item_id, s32 antique_shop);
@@ -475,98 +475,98 @@ void Shop_Equip(u8 character_id, u8 slot, u8 item_id);
 /* func_801D39BC */
 void Menu_RunInn(void);
 /* func_801D39F8 */
-void Menu_InnStep0(void);
+void Menu_InnOpen(void);
 /* func_801D3AA8 */
 void Menu_RunInnMenu(void);
 /* func_801D3AE4 */
-void Menu_InnMenuStep0(void);
+void Menu_InnMenuHeaderIn(void);
 /* func_801D3B98 */
-void Menu_InnMenuStep1(void);
+void Menu_InnMenuAskStay(void);
 /* func_801D3C9C */
-void Menu_InnMenuStep2(void);
+void Menu_InnMenuChoiceIn(void);
 /* func_801D3D84 */
-void Menu_InnMenuStep3(void);
+void Menu_InnMenuChooseStay(void);
 /* func_801D3FD4 */
-void Menu_InnMenuStep4(void);
+void Menu_InnMenuNoMoney(void);
 /* func_801D408C */
-void Menu_InnMenuStep5(void);
+void Menu_InnMenuChoiceOut(void);
 /* func_801D41B0 */
 void Menu_RunInnRest(void);
 /* func_801D41EC */
-void Menu_InnRestStep0(void);
+void Menu_InnRestFadeOut(void);
 /* func_801D430C */
-void Menu_InnRestStep1(void);
+void Menu_InnRestWaitFade(void);
 /* func_801D43A4 */
-void Menu_InnRestStep2(void);
+void Menu_InnRestPlayJingle(void);
 /* func_801D43F0 */
-void Menu_InnRestStep3(void);
+void Menu_InnRestWaitJingle(void);
 /* func_801D446C */
-void Menu_InnRestStep4(void);
+void Menu_InnRestAskSave(void);
 /* func_801D456C */
-void Menu_InnRestStep5(void);
+void Menu_InnRestWaitSaveAnswer(void);
 /* func_801D4614 */
-void Menu_InnRestStep6(void);
+void Menu_InnRestEnd(void);
 void SAVE_DispatchState(void);
 /* func_801D46E0 */
-void Menu_SaveStep0(void);
+void Menu_SaveBegin(void);
 /* func_801D472C */
-void Menu_SaveStep1(void);
+void Menu_SaveWaitProbe(void);
 /* func_801D47AC */
-void Menu_SaveStep2(void);
+void Menu_SaveProbeCards(void);
 /* func_801D4970 */
-void Menu_SaveStep3(void);
+void Menu_SavePortTabsIn(void);
 /* func_801D4A3C */
-void Menu_SaveStep4(void);
+void Menu_SaveChoosePort(void);
 /* func_801D4BBC */
-void Menu_SaveStep5(void);
+void Menu_SaveScanPort(void);
 /* func_801D4CF0 */
-void Menu_SaveStep6(void);
+void Menu_SavePortTabsOut(void);
 /* func_801D4DB4 */
-void Menu_SaveStep7(void);
+void Menu_SaveSlotsIn(void);
 /* func_801D4E74 */
-void Menu_SaveStep8(void);
+void Menu_SaveChooseSlot(void);
 /* func_801D50C0 */
-void Menu_SaveStep9(void);
+void Menu_SaveConfirmOverwrite(void);
 /* func_801D51B8 */
-void Menu_SaveStep10(void);
+void Menu_SaveOverwriteSlot(void);
 /* func_801D5390 */
-void Menu_SaveStep11(void);
+void Menu_SaveSlotsOut(void);
 /* func_801D543C */
-void Menu_SaveStep12(void);
+void Menu_SaveReportResult(void);
 /* func_801D5790 */
-void Menu_SaveStep13(void);
+void Menu_SaveConfirmCreate(void);
 /* func_801D5894 */
-void Menu_SaveStep14(void);
+void Menu_SaveCreateSlot(void);
 /* func_801D5AD0 */
-void Menu_SaveStep15(void);
+void Menu_SaveAskFormat(void);
 /* func_801D5BB0 */
-void Menu_SaveStep16(void);
+void Menu_SaveConfirmFormat(void);
 /* func_801D5CB0 */
-void Menu_SaveStep17(void);
+void Menu_SaveFormatCard(void);
 /* func_801D5D98 */
-void Menu_SaveStep18(void);
+void Menu_SaveAskNext(void);
 /* func_801D5E88 */
-void Menu_SaveStep19(void);
+void Menu_SaveWaitMessage(void);
 /* func_801D6018 */
-void Menu_SaveStep20(void);
+void Menu_SaveWaitAnswer(void);
 /* func_801D60B0 */
-void Menu_InnStep4(void);
+void Menu_InnClose(void);
 /* func_801D6184 */
-void Shop_RunStep10(void);
+void Shop_RunCampRest(void);
 /* func_801D61C0 */
-void Shop_Step10Step0(void);
+void Shop_CampRestPauseMusic(void);
 /* func_801D62DC */
-void Shop_Step10Step1(void);
+void Shop_CampRestRestoreArea(void);
 /* func_801D65A0 */
-void Shop_Step10Step2(void);
+void Shop_CampRestPlayJingle(void);
 /* func_801D65EC */
-void Shop_Step10Step3(void);
+void Shop_CampRestWaitJingle(void);
 /* func_801D6668 */
-void Shop_Step10Step4(void);
+void Shop_CampRestWaitFade(void);
 /* func_801D66AC */
-void Shop_Step10Step5(void);
+void Shop_CampRestDone(void);
 /* func_801D66C8 */
-void Shop_Step10Step6(void);
+void Shop_CampRestWaitMessage(void);
 s32  func_801D66F8(u8* cursor_byte, s32 palette_index);
 void func_801D68D0(s32 reset_slots);
 void SAVE_BuildSlotImage(void);
@@ -581,21 +581,21 @@ void Menu_ClearSaveSlots(void);
 /* func_801D7344 */
 void Menu_RunInoculation(void);
 /* func_801D7380 */
-void Menu_InoculationStep0(void);
+void Menu_InoculationSlideIn(void);
 /* func_801D7444 */
-void Menu_InoculationStep1(void);
+void Menu_InoculationChooseMember(void);
 /* func_801D76B8 */
-void Menu_InoculationStep2(void);
+void Menu_InoculationChooseType(void);
 /* func_801D7960 */
-void Menu_InoculationStep3(void);
+void Menu_InoculationConfirm(void);
 /* func_801D7AE4 */
-void Menu_InoculationStep4(void);
+void Menu_InoculationSlideOut(void);
 /* func_801D7B74 */
-void Menu_InoculationStep5(void);
+void Menu_InoculationDoneMessage(void);
 /* func_801D7CC8 */
-void Menu_InoculationStep6(void);
+void Menu_InoculationQuitMessage(void);
 /* func_801D7D48 */
-void Menu_InoculationStep7(void);
+void Menu_InoculationRefuseMessage(void);
 void Menu_SwapBytes(u8* first, u8* second);
 /* func_801D7E1C */
 void Menu_DrawInoculationWindow(u8 slot, s32 x, s32 y, s32 style, u8 cursor);
@@ -626,26 +626,26 @@ void SAVE_DrawPortTabs(s16 x, s16 y, u32 tab_flags, u8 port, u8 variant);
 /* func_801DE188 */
 void Menu_RunPartySwap(void);
 /* func_801DE1C4 */
-void Menu_RunPartySwapSub0(void);
+void Menu_RunPartySwapOpen(void);
 /* func_801DE200 */
-void Menu_PartySwapSub0Step0(void);
+void Menu_PartySwapOpenInit(void);
 void Menu_StartFadeIn(void);
 /* func_801DE40C */
-void Menu_PartySwapSub0Step2(void);
+void Menu_PartySwapOpenWait(void);
 /* func_801DE45C */
-void Menu_PartySwapStep1(void);
+void Menu_PartySwapSlideIn(void);
 /* func_801DE4C8 */
 void Menu_PickPartyMember(void);
 /* func_801DE850 */
-void Menu_RunPartySwapSub3(void);
+void Menu_RunPartySwapReplace(void);
 /* func_801DE88C */
-void Menu_PartySwapSub3Step0(void);
+void Menu_PartySwapReplaceOpen(void);
 /* func_801DE8E8 */
-void Menu_PartySwapSub3Step1(void);
+void Menu_PartySwapReplaceWait(void);
 /* func_801DE944 */
-void Menu_PartySwapSub3Step2(void);
+void Menu_PartySwapReplaceChoose(void);
 /* func_801DEE20 */
-void Menu_PartySwapSub3Step3(void);
+void Menu_PartySwapReplaceEnd(void);
 void func_801DEE64(void);
 void func_801DF00C(s32 panel_x, s32 panel_y);
 void Menu_SwapBytes_801DF464(u8* first, u8* second);
@@ -655,9 +655,9 @@ void func_801DF90C(void);
 /* func_801DF978 */
 void Menu_RunSkillInk(void);
 /* func_801DF9B4 */
-void Menu_SkillInkStep0(void);
+void Menu_SkillInkOpen(void);
 /* func_801DF9EC */
-void Menu_SkillInkStep1(void);
+void Menu_SkillInkChooseCommand(void);
 /* func_801DFDB8 */
 void Menu_RunSkillInkSub2(void);
 /* func_801DFDF4 */
@@ -679,7 +679,7 @@ void Menu_SkillInkSub3Step1(void);
 /* func_801E0BAC */
 void Menu_SkillInkSub3Step2(void);
 /* func_801E0F28 */
-void Menu_SkillInkStep4(void);
+void Menu_SkillInkWaitClose(void);
 void func_801E0F78(void);
 /* func_801E112C */
 void Shop_DrawAbilityStock(MenuPanelTask* task);
@@ -739,7 +739,7 @@ void Menu_AdvancePanelY(void);
 /* func_801E2AB0 */
 void Menu_ZennyPanel(void);
 /* func_801E2B14 */
-void Shop_ZennyStep1(void);
+void Shop_ZennyPanelSlideOut(void);
 /* func_801E2B54 */
 void Menu_AdvancePanelY_801E2B54(void);
 /* func_801E2BC4 */
@@ -751,9 +751,9 @@ void Menu_RetreatPanelX_801E2C9C(void);
 /* func_801E2CDC */
 void UI_PanelSlideRight_801E2CDC(void);
 /* func_801E2D1C */
-void Shop_EquipStatStep3(void);
+void Shop_EquipStatPanelSlideUp(void);
 /* func_801E2D5C */
-void Shop_EquipStatStep4(void);
+void Shop_EquipStatPanelSlideToMember(void);
 /* func_801E2DB4 */
 void Menu_EquipmentPanel(void);
 /* func_801E2E30 */
@@ -782,7 +782,7 @@ void func_801E37F4(MenuPanelTask* task);
 /* func_801E3B7C */
 void Shop_PanelMode10(void);
 /* func_801E3BA4 */
-void Shop_PanelMode11(void);
+void Shop_AbilityStockPanel(void);
 /* func_801E3BF8 */
 void UI_PanelSlideOutOption_801E3BF8(void);
 /* func_801E3C38 */
@@ -792,7 +792,7 @@ void UI_PanelSlideRight_801E3C78(void);
 /* func_801E3CB8 */
 void UI_PanelSlideLeft(void);
 /* func_801E3CF8 */
-void Shop_PanelMode12(void);
+void Shop_SkillListPanel(void);
 /* func_801E3D4C */
 void UI_PanelSlideOutOption_801E3D4C(void);
 /* func_801E3D8C */
@@ -819,7 +819,7 @@ void UI_PanelSlideRight_801E42B8(void);
 /* func_801E42F8 */
 void UI_PanelSlideLeft_801E42F8(void);
 /* func_801E4338 */
-void Shop_PanelMode16(void);
+void Shop_CuePanel(void);
 /* func_801E438C */
 void UI_PanelSlideOutOption_801E438C(void);
 /* func_801E43CC */
@@ -831,7 +831,7 @@ void UI_PanelSlideDown_801E4460(void);
 /* func_801E44A0 */
 void Shop_Panel17Step2(void);
 /* func_801E44E0 */
-void Shop_PanelMode18(void);
+void Shop_SkillInkCountPanel(void);
 /* func_801E4540 */
 void UI_PanelSlideOutOption_801E4540(void);
 /* func_801E4580 */

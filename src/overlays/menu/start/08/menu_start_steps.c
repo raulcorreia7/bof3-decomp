@@ -161,7 +161,7 @@ MATCH void Menu_DispatchStep(void) {
 }
 
 /* func_801D177C */
-MATCH void Menu_StartStep0(void) {
+MATCH void Menu_StartInit(void) {
     s8         i;
     s8         j;
     Character* chr;
@@ -239,8 +239,8 @@ MATCH void Menu_StartStep0(void) {
 }
 
 /* func_801D1B24 */
-MATCH void Menu_StartStep1(void) {
-    SYS_DISPATCH_BYTE(g_MenuStartStep1Routines, g_MenuStep.sub_step);
+MATCH void Menu_RunStartMain(void) {
+    SYS_DISPATCH_BYTE(g_MenuStartMainStepRoutines, g_MenuStep.sub_step);
 }
 
 /* func_801D1B60 */
@@ -484,12 +484,12 @@ MATCH void func_801D21F4(void) {
 }
 
 /* func_801D2410 */
-MATCH void Menu_RunStartStep6(void) {
-    SYS_DISPATCH_BYTE(g_MenuStartStep6StepRoutines, g_MenuStep.sub_step);
+MATCH void Menu_RunStats(void) {
+    SYS_DISPATCH_BYTE(g_MenuStatsStepRoutines, g_MenuStep.sub_step);
 }
 
 /* func_801D244C */
-MATCH void Menu_StartStep6Step0(void) {
+MATCH void Menu_StatsOpen(void) {
     EXTERN_PARTY_CURSOR_U8;
     Menu_DrawClutStrip(g_WindowClut);
     Menu_StartOpenStatsPanels();
@@ -500,7 +500,7 @@ MATCH void Menu_StartStep6Step0(void) {
 }
 
 /* func_801D24AC */
-MATCH void Menu_StartStep6Step1(void) {
+MATCH void Menu_StatsOpenWait(void) {
     EXTERN_PARTY_CURSOR_S8;
     u8 count;
 
@@ -515,7 +515,7 @@ MATCH void Menu_StartStep6Step1(void) {
 }
 
 /* func_801D2564 */
-MATCH void Menu_StartStep6Step2(void) {
+MATCH void Menu_StatsChooseMember(void) {
     EXTERN_PARTY_CURSOR_S8;
     s32  selection_index;
     u8*  panel_data;
@@ -587,7 +587,7 @@ MATCH void Menu_StartStep6Step2(void) {
 }
 
 /* func_801D27CC */
-MATCH void Menu_StartStep6Step3(void) {
+MATCH void Menu_StatsShowMember(void) {
     EXTERN_PARTY_CURSOR_S8;
     u8* records;
     u8* panel_data;
@@ -610,7 +610,7 @@ MATCH void Menu_StartStep6Step3(void) {
 }
 
 /* func_801D28C8 */
-MATCH void Menu_StartStep6Step4(void) {
+MATCH void Menu_StatsClose(void) {
     u8* counter;
     u8  count;
     s32 i;

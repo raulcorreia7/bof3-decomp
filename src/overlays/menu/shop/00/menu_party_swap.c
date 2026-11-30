@@ -13,12 +13,12 @@ MATCH void Menu_RunPartySwap(void) {
 }
 
 /* func_801DE1C4 */
-MATCH void Menu_RunPartySwapSub0(void) {
-    SYS_DISPATCH_BYTE(g_PartySwapSub0StepRoutines, g_MenuStep.state);
+MATCH void Menu_RunPartySwapOpen(void) {
+    SYS_DISPATCH_BYTE(g_PartySwapOpenStepRoutines, g_MenuStep.state);
 }
 
 /* func_801DE200 */
-MATCH void Menu_PartySwapSub0Step0(void) {
+MATCH void Menu_PartySwapOpenInit(void) {
     /* FAKE: retail reserves 0x18 frame bytes no statement touches (only ra at 0x28 is accessed); no struct, array or argument explains them. */
     FAKE_STACK_PADS(u8, 24);
     s32 party_count;
@@ -123,7 +123,7 @@ MATCH void Menu_StartFadeIn(void) {
 }
 
 /* func_801DE40C */
-MATCH void Menu_PartySwapSub0Step2(void) {
+MATCH void Menu_PartySwapOpenWait(void) {
     u8* counter;
     u8  count;
 
@@ -137,7 +137,7 @@ MATCH void Menu_PartySwapSub0Step2(void) {
 }
 
 /* func_801DE45C */
-MATCH void Menu_PartySwapStep1(void) {
+MATCH void Menu_PartySwapSlideIn(void) {
     u8* timer;
     u8  count;
 
@@ -251,12 +251,12 @@ MATCH void Menu_PickPartyMember(void) {
 }
 
 /* func_801DE850 */
-MATCH void Menu_RunPartySwapSub3(void) {
-    SYS_DISPATCH_BYTE(g_PartySwapSub3StepRoutines, g_MenuStep.state);
+MATCH void Menu_RunPartySwapReplace(void) {
+    SYS_DISPATCH_BYTE(g_PartySwapReplaceStepRoutines, g_MenuStep.state);
 }
 
 /* func_801DE88C */
-MATCH void Menu_PartySwapSub3Step0(void) {
+MATCH void Menu_PartySwapReplaceOpen(void) {
     u8 count;
 
     if (WINDOW_EFFECT_IDLE()) {
@@ -270,7 +270,7 @@ MATCH void Menu_PartySwapSub3Step0(void) {
 }
 
 /* func_801DE8E8 */
-MATCH void Menu_PartySwapSub3Step1(void) {
+MATCH void Menu_PartySwapReplaceWait(void) {
     /* Pointer form: retail keeps one base register across the count load and the store, which a symbol access would re-materialize. */
     volatile u8* timer = &D_80148654;
     u8           count;
@@ -285,7 +285,7 @@ MATCH void Menu_PartySwapSub3Step1(void) {
 
 /* Refreshes the status-panel rows and the field-camera scroll. */
 /* func_801DE944 */
-MATCH void Menu_PartySwapSub3Step2(void) {
+MATCH void Menu_PartySwapReplaceChoose(void) {
     u8*  party;
     u8*  actor;
     u8   mode;
@@ -384,7 +384,7 @@ MATCH void Menu_PartySwapSub3Step2(void) {
 }
 
 /* func_801DEE20 */
-MATCH void Menu_PartySwapSub3Step3(void) {
+MATCH void Menu_PartySwapReplaceEnd(void) {
     if (WINDOW_EFFECT_IDLE()) {
         D_80148654          = 0;
         g_MenuStep.step     = 1;
@@ -594,7 +594,7 @@ MATCH void Menu_RunSkillInk(void) {
 /* File-local declarations: D_801E6260 and func_801E0F78 are not shared with other targets yet, so they stay owned by this translation unit. */
 
 /* func_801DF9B4 */
-MATCH void Menu_SkillInkStep0(void) {
+MATCH void Menu_SkillInkOpen(void) {
     u8* counter;
     u8  count;
 
@@ -607,7 +607,7 @@ MATCH void Menu_SkillInkStep0(void) {
 
 /* func_801DF9EC */
 #ifdef NON_MATCHING
-NON_MATCHING void Menu_SkillInkStep1(void) {
+NON_MATCHING void Menu_SkillInkChooseCommand(void) {
     s32  input;
     s8   selected;
     u8   has_item;
@@ -708,7 +708,7 @@ NON_MATCHING void Menu_SkillInkStep1(void) {
     }
 }
 #else
-INCLUDE_ASM(Menu_SkillInkStep1);
+INCLUDE_ASM(Menu_SkillInkChooseCommand);
 #endif
 
 /* func_801DFDB8 */
@@ -1213,7 +1213,7 @@ INCLUDE_ASM(Menu_SkillInkSub3Step2);
 #endif
 
 /* func_801E0F28 */
-MATCH void Menu_SkillInkStep4(void) {
+MATCH void Menu_SkillInkWaitClose(void) {
     MenuTickCountdown();
 }
 

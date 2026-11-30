@@ -1,33 +1,33 @@
 #include "shop_00.h"
 
 Callback g_MenuScreenStepRoutines[MENU_SCREEN_COUNT] = {
-    Menu_SelectScreen, Menu_ScreenStep1, Shop_RunStep2, Menu_RunInn, Menu_ScreenStep1, Menu_RunInoculation, Menu_RunPartySwap, Menu_RunSkillInk, Master_PickQuitter, Shop_RunStep9, Shop_RunStep10,
+    Menu_SelectScreen, Menu_ScreenStep1, Shop_RunScreen, Menu_RunInn, Menu_ScreenStep1, Menu_RunInoculation, Menu_RunPartySwap, Menu_RunSkillInk, Master_PickQuitter, Shop_RunStep9, Shop_RunCampRest,
 };
 
-Callback g_ShopStep2StepRoutines[SHOP_STEP2_COUNT] = {
-    Shop_RunStep2Sub0, Shop_RunStep2Sub1, Shop_RunStep2Sub2, Shop_RunStep2Sub3, Shop_Step2Step4,
+Callback g_ShopScreenStepRoutines[SHOP_STEP2_COUNT] = {
+    Shop_RunOpen, Shop_RunCommandChoice, Shop_RunBuy, Shop_RunSell, Shop_WaitClose,
 };
 
-Callback g_ShopStep2Sub0StepRoutines[SHOP_STEP2_SUB0_COUNT] = {
-    Shop_Step2Sub0Step0,
-    Shop_Step2Sub0Step1,
+Callback g_ShopOpenStepRoutines[SHOP_STEP2_SUB0_COUNT] = {
+    Shop_OpenSlideIn,
+    Shop_OpenWait,
 };
 
-Callback g_ShopStep2Sub1StepRoutines[SHOP_STEP2_SUB1_COUNT] = {
+Callback g_ShopCommandChoiceStepRoutines[SHOP_STEP2_SUB1_COUNT] = {
     func_801D12FC,
 };
 
-Callback g_ShopStep2Sub2StepRoutines[SHOP_STEP2_SUB2_COUNT] = {
-    Shop_Step2Sub2Step0, Shop_Step2Sub2Step1, Shop_Step2Sub2Step2, Shop_Step2Sub2Step3, Shop_Step2Sub2Step4, Shop_Step2Sub2Step5, Shop_Step2Sub2Step6, Shop_Step2Sub2Step7,
+Callback g_ShopBuyStepRoutines[SHOP_STEP2_SUB2_COUNT] = {
+    Shop_BuyOpen, Shop_BuyChooseItem, Shop_BuyChooseCount, Shop_BuyConfirm, Shop_BuyAskEquip, Shop_BuyChooseMember, Shop_BuyEquip, Shop_BuyEquipMessage,
 };
 
-Callback g_ShopStep2Sub3StepRoutines[SHOP_STEP2_SUB3_COUNT] = {
-    Shop_Step2Sub3Step0, Shop_Step2Sub3Step1, Shop_Step2Sub3Step2, Shop_Step2Sub3Step3, Shop_Step2Sub3Step4,
+Callback g_ShopSellStepRoutines[SHOP_STEP2_SUB3_COUNT] = {
+    Shop_SellOpen, Shop_SellChooseItem, Shop_SellChooseCount, Shop_SellConfirm, Shop_SellEnd,
 };
 
-Callback g_ShopStep8StepRoutines[SHOP_STEP8_COUNT] = {
-    Shop_Step8Step0,
-    Shop_Step8Step1,
-    Shop_RunStep8Sub2,
-    Shop_Step8Step3,
+Callback g_ShopSellOnlyStepRoutines[SHOP_STEP8_COUNT] = {
+    Shop_SellOnlyOpen,
+    Shop_SellOnlySlideIn,
+    Shop_RunSellOnlySell,
+    Shop_SellOnlyClose,
 };

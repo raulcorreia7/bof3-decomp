@@ -3,7 +3,7 @@
 #include "area/map.h"
 
 /* func_801D5E88 */
-MATCH void Menu_SaveStep19(void) {
+MATCH void Menu_SaveWaitMessage(void) {
     volatile u8* p;
     u8           val;
 
@@ -37,7 +37,7 @@ MATCH void Menu_SaveStep19(void) {
 }
 
 /* func_801D6018 */
-MATCH void Menu_SaveStep20(void) {
+MATCH void Menu_SaveWaitAnswer(void) {
     u8 count;
 
     MENU_DRAW_HEADER();
@@ -54,7 +54,7 @@ MATCH void Menu_SaveStep20(void) {
 }
 
 /* func_801D60B0 */
-MATCH void Menu_InnStep4(void) {
+MATCH void Menu_InnClose(void) {
     u8* counter;
     u8  cursor;
     u8  count;
@@ -75,14 +75,14 @@ MATCH void Menu_InnStep4(void) {
 }
 
 /* func_801D6184 */
-MATCH void Shop_RunStep10(void) {
-    SYS_DISPATCH_BYTE(g_ShopStep10StepRoutines, g_MenuStep.sub_step);
+MATCH void Shop_RunCampRest(void) {
+    SYS_DISPATCH_BYTE(g_ShopCampRestStepRoutines, g_MenuStep.sub_step);
 }
 
 /* File-local declarations: frontend flag word, party-size byte, party pointer table, and helpers owned by this target or the executable overlay. */
 
 /* func_801D61C0 */
-MATCH void Shop_Step10Step0(void) {
+MATCH void Shop_CampRestPauseMusic(void) {
     s16 value;
     s16 i;
     s16 next;
@@ -120,7 +120,7 @@ MATCH void Shop_Step10Step0(void) {
 #define SPAD_ROW(type, offset) FIELD(type, g_Self, offset)
 
 /* func_801D62DC */
-MATCH void Shop_Step10Step1(void) {
+MATCH void Shop_CampRestRestoreArea(void) {
     s32 offset;
     s32 base;
     u8  selection;
@@ -180,7 +180,7 @@ MATCH void Shop_Step10Step1(void) {
 }
 
 /* func_801D65A0 */
-MATCH void Shop_Step10Step2(void) {
+MATCH void Shop_CampRestPlayJingle(void) {
     u8 count;
 
     func_801D6E94();
@@ -191,12 +191,12 @@ MATCH void Shop_Step10Step2(void) {
 }
 
 /* func_801D65EC */
-MATCH void Shop_Step10Step3(void) {
+MATCH void Shop_CampRestWaitJingle(void) {
     ETC_ADVANCE_CUE_AFTER_COUNTDOWN(D_80148651);
 }
 
 /* func_801D6668 */
-MATCH void Shop_Step10Step4(void) {
+MATCH void Shop_CampRestWaitFade(void) {
     volatile u8* state;
 
     if (WINDOW_EFFECT_IDLE()) {
@@ -207,13 +207,13 @@ MATCH void Shop_Step10Step4(void) {
 }
 
 /* func_801D66AC */
-MATCH void Shop_Step10Step5(void) {
+MATCH void Shop_CampRestDone(void) {
     g_MenuStep.step     = 1;
     g_MenuStep.sub_step = 0;
 }
 
 /* func_801D66C8 */
-MATCH void Shop_Step10Step6(void) {
+MATCH void Shop_CampRestWaitMessage(void) {
     if (g_UIWindowChannel & FRONTEND_FLAG_CONFIRM) {
         g_MenuStep.step     = 1;
         g_MenuStep.sub_step = 0;
@@ -474,7 +474,7 @@ MATCH void Menu_RunInoculation(void) {
 }
 
 /* func_801D7380 */
-MATCH void Menu_InoculationStep0(void) {
+MATCH void Menu_InoculationSlideIn(void) {
     u8* timer;
     u8  count;
     u8  state;
@@ -499,7 +499,7 @@ MATCH void Menu_InoculationStep0(void) {
 }
 
 /* func_801D7444 */
-MATCH void Menu_InoculationStep1(void) {
+MATCH void Menu_InoculationChooseMember(void) {
     u8* cursor;
     u8  count;
     u8  index;
@@ -554,7 +554,7 @@ MATCH void Menu_InoculationStep1(void) {
 }
 
 /* func_801D76B8 */
-MATCH void Menu_InoculationStep2(void) {
+MATCH void Menu_InoculationChooseType(void) {
     s32 input;
     u8* cursor;
     u8  id;
@@ -600,7 +600,7 @@ MATCH void Menu_InoculationStep2(void) {
 }
 
 /* func_801D7960 */
-MATCH void Menu_InoculationStep3(void) {
+MATCH void Menu_InoculationConfirm(void) {
     u8*  state;
     u32* turns_left;
 
@@ -627,7 +627,7 @@ MATCH void Menu_InoculationStep3(void) {
 }
 
 /* func_801D7AE4 */
-MATCH void Menu_InoculationStep4(void) {
+MATCH void Menu_InoculationSlideOut(void) {
     u8 count;
 
     func_801D8050(1);
@@ -643,7 +643,7 @@ MATCH void Menu_InoculationStep4(void) {
 }
 
 /* func_801D7B74 */
-MATCH void Menu_InoculationStep5(void) {
+MATCH void Menu_InoculationDoneMessage(void) {
     u8* state;
 
     state = &D_80148656;
@@ -658,7 +658,7 @@ MATCH void Menu_InoculationStep5(void) {
 }
 
 /* func_801D7CC8 */
-MATCH void Menu_InoculationStep6(void) {
+MATCH void Menu_InoculationQuitMessage(void) {
     volatile u8* slot;
     u8           count;
 
@@ -673,7 +673,7 @@ MATCH void Menu_InoculationStep6(void) {
 }
 
 /* func_801D7D48 */
-MATCH void Menu_InoculationStep7(void) {
+MATCH void Menu_InoculationRefuseMessage(void) {
     u8* slot;
 
     slot = &D_80148656;

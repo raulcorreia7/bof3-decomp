@@ -377,7 +377,7 @@ Battle_RunPanelMode = { addr = 0x800B2088, type = "func", source = "dispatches t
 Battle_DoNothing_800B20CC = { addr = 0x800B20CC, type = "func", source = "empty; byte twin of Battle_DoNothing" }
 UI_CursorDrawPanel = { addr = 0x800B20D4, type = "func", source = "Draws the front-end panel cursor at the task root x and y through UI_CursorDraw." }
 Battle_DrawInventoryPanel = { addr = 0x800B2104, type = "func", source = "runs the panel state handler and draws the inventory window" }
-Battle_PanelSlideLeft = { addr = 0x800B2158, type = "func", source = "pos.vx -= 32 to a stop; byte twin of Menu_StartInventoryStep1" }
+Battle_PanelSlideLeft = { addr = 0x800B2158, type = "func", source = "pos.vx -= 32 to a stop; byte twin of Menu_InventoryPanelSlideOut" }
 Battle_InventoryPanelSlideRight = { addr = 0x800B2198, type = "func", source = "slot 2 of the inventory panel steps; x rises to 82" }
 Battle_InventoryPanelSlideSettle = { addr = 0x800B21D8, type = "func", source = "slot 3 of the inventory panel steps; x falls to 82" }
 Battle_PanelSlideOutOption = { addr = 0x800B2218, type = "func", source = "MENU_ADVANCE_PANEL toward 320; byte twin of UI_PanelSlideOutOption" }

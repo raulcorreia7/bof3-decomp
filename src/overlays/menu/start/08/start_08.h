@@ -121,7 +121,7 @@ extern u8           g_BattleTargetRows[][4];
 extern u8           D_801454FF;
 extern u8           D_80145518[][4];
 
-/* The start overlay's step counter at 0x80143B92. Menu_CampStep0 takes its address before the increment (lui/addiu of the base, then lhu/shu through it), so that unit needs the one-element table view. */
+/* The start overlay's step counter at 0x80143B92. Menu_CampInit takes its address before the increment (lui/addiu of the base, then lhu/shu through it), so that unit needs the one-element table view. */
 typedef union CampMenuStepCounter {
     u16 value;
     u16 rows[1];
@@ -314,27 +314,27 @@ extern u8             s_CampMenuPanelIds[8];
 /* D_801EC35C */
 extern Callback g_MenuStartStepRoutines[MENU_START_STEP_COUNT];
 /* D_801EC380 */
-extern Callback g_MenuStartStep1Routines[];
+extern Callback g_MenuStartMainStepRoutines[];
 extern u8       D_801EC38C[];
 /* D_801EC394 */
-extern Callback g_MenuStartStep6StepRoutines[MENU_START_STEP6_COUNT];
+extern Callback g_MenuStatsStepRoutines[MENU_START_STEP6_COUNT];
 /* D_801EC3A8 */
-extern Callback g_MenuStartStep2StepRoutines[MENU_START_STEP2_COUNT];
+extern Callback g_MenuItemsStepRoutines[MENU_START_STEP2_COUNT];
 /* D_801EC3D4 */
-extern Callback g_MenuStartStep2Step5Routines[];
+extern Callback g_MenuItemsSortStepRoutines[];
 /* D_801EC400 */
-extern Callback g_MenuStartSortStepRoutines[7];
+extern Callback g_MenuItemSortStepRoutines[7];
 /* D_801EC41C */
-extern Callback g_MenuStartStep4Routines[];
+extern Callback g_MenuEquipStepRoutines[];
 extern u16      D_801EC440[];
 extern u16      D_801EC448[];
 extern u16      D_801EC450[];
 extern u8       s_EquipSlotCategories[8];
 /* D_801EC460 */
-extern Callback g_MenuStartStep3Routines[];
+extern Callback g_MenuSkillsStepRoutines[];
 extern Callback D_801EC498[];
 /* D_801EC4B0 */
-extern Callback g_MenuStartSkillsListStepRoutines[5];
+extern Callback g_MenuSkillsListStepRoutines[5];
 extern Callback D_801EC4C4[];
 /* D_801EC518 */
 extern Callback g_MenuPartyStepRoutines[MENU_PARTY_STEP_COUNT];
@@ -345,7 +345,7 @@ extern Callback g_MenuPartyChangeRoutines[];
 /* D_801EC578 */
 extern Callback g_MenuStartStep8Routines[];
 /* D_801EC58C */
-extern Callback g_MenuStartStep7Routines[];
+extern Callback g_MenuConfigScreenStepRoutines[];
 /* A glyph row is a run of 3-byte records {s8 dx, s8 dy, u8 glyph} in 8-pixel units that UI_SpriteDrawRun draws until glyph 0xFF; g_MenuCaptionRight packs several such runs and the label strings in one row. */
 extern u8       g_MenuCaptionRight[688];
 /* D_801EC754 */
@@ -365,15 +365,15 @@ extern u8       g_MenuPortraitAtlas[96];
 extern u8       g_MenuCaptionIcon[792];
 extern s32      D_801ECC98[];
 /* D_801ECCF8 */
-extern Callback g_MenuCampSubStep0Routines[];
+extern Callback g_MenuConfigOpenStepRoutines[];
 /* D_801ECD1C */
-extern Callback g_MenuCampSubStep4Routines[];
+extern Callback g_MenuConfigCloseStepRoutines[];
 extern u8       s_CampMenuState[8];
 /* D_801ED11C */
-extern Callback g_MenuCampStep1Routines[7];
+extern Callback g_MenuCampChoiceStepRoutines[7];
 extern Callback D_801ED138[4];
 /* D_801ED148 */
-extern Callback g_MenuCampStep3Routines[17];
+extern Callback g_MenuLoadGameStepRoutines[17];
 extern u8       D_801ED18C;
 extern u8       s_PanelIconSelectors[24];
 extern u8       s_PanelIconValues[228];
@@ -397,9 +397,9 @@ extern Callback g_MenuStartStatsStepRoutines[MENU_START_PANEL5_STATE_COUNT];
 /* D_801ED3FC */
 extern Callback g_MenuStartEquipmentStepRoutines[MENU_START_PANEL6_STATE_COUNT];
 /* D_801ED408 */
-extern Callback g_MenuStartPanel7StepRoutines[MENU_START_PANEL7_STATE_COUNT];
+extern Callback g_MenuExperienceStepRoutines[MENU_START_PANEL7_STATE_COUNT];
 /* D_801ED414 */
-extern Callback g_MenuStartPanel8StepRoutines[MENU_START_PANEL8_STATE_COUNT];
+extern Callback g_MenuExperienceNextStepRoutines[MENU_START_PANEL8_STATE_COUNT];
 /* D_801ED420 */
 extern Callback g_MenuStartMessageStepRoutines[MENU_START_PANEL9_STATE_COUNT];
 
@@ -420,7 +420,7 @@ ASSERT_SIZE(PartyChangeCell, 8);
 
 extern CursorFrameSize g_MenuStartCursorFrames[4];
 /* D_801ED43C */
-extern Callback        g_MenuStartPanel11StepRoutines[MENU_START_PANEL11_STATE_COUNT];
+extern Callback        g_MenuFormationPanelStepRoutines[MENU_START_PANEL11_STATE_COUNT];
 /* D_801ED448 */
 extern Callback        g_MenuStartInventoryStepRoutines[MENU_START_PANEL12_STATE_COUNT];
 /* D_801ED45C */
@@ -435,11 +435,11 @@ extern Callback        g_MenuStartEquipCompareStepRoutines[MENU_START_PANEL16_ST
 /* D_801ED5A0 */
 extern Callback        g_MenuStartAbilitiesStepRoutines[MENU_START_PANEL17_STATE_COUNT];
 /* D_801ED5B4 */
-extern Callback        g_MenuStartPanel18StepRoutines[MENU_START_PANEL18_STATE_COUNT];
+extern Callback        g_MenuEquipChoiceStepRoutines[MENU_START_PANEL18_STATE_COUNT];
 /* D_801ED5C8 */
-extern Callback        g_MenuStartPanel19StepRoutines[MENU_START_PANEL19_STATE_COUNT];
+extern Callback        g_MenuPartyListStepRoutines[MENU_START_PANEL19_STATE_COUNT];
 /* D_801ED5E4 */
-extern Callback        g_MenuStartPanel20StepRoutines[MENU_START_PANEL20_STATE_COUNT];
+extern Callback        g_MenuGeneStepRoutines[MENU_START_PANEL20_STATE_COUNT];
 extern u8              s_PartyCharacterIds[3];
 extern u8              D_801ED613[];
 extern s8              D_801ED618;
@@ -482,7 +482,7 @@ extern u8              g_SndMono_nv;
 extern u8              s_SkillOrderCursors[4][4];
 extern u8              s_SkillOrderGroups[4][6];
 extern u8              s_SkillOrderTypes[3][6];
-extern Callback        g_MenuCampSubStepRoutines[5];
+extern Callback        g_MenuConfigStepRoutines[5];
 extern Callback        g_MenuCampStepRoutines[5];
 /* D_801ED05C */
 extern u8              g_NameEntryControlsFrame[];
@@ -500,69 +500,69 @@ extern u8* g_NameEntryGridDot;
 bool        func_801B6470();
 /* The start overlay's handler tables call these functions. */
 /* func_801D177C */
-void        Menu_StartStep0(void);
+void        Menu_StartInit(void);
 /* func_801D1B24 */
-void        Menu_StartStep1(void);
+void        Menu_RunStartMain(void);
 /* func_801D1FDC */
 extern void Menu_StartOpenCharacterPanels(void);
 s32         func_801D2190(void);
 void        func_801D21F4(void);
 /* func_801D2410 */
-void        Menu_RunStartStep6(void);
+void        Menu_RunStats(void);
 /* func_801D244C */
-void        Menu_StartStep6Step0(void);
+void        Menu_StatsOpen(void);
 /* func_801D24AC */
-void        Menu_StartStep6Step1(void);
+void        Menu_StatsOpenWait(void);
 /* func_801D2564 */
-void        Menu_StartStep6Step2(void);
+void        Menu_StatsChooseMember(void);
 /* func_801D27CC */
-void        Menu_StartStep6Step3(void);
+void        Menu_StatsShowMember(void);
 /* func_801D28C8 */
-void        Menu_StartStep6Step4(void);
+void        Menu_StatsClose(void);
 /* func_801D2AC8 */
 extern void Menu_StartOpenEquipmentPanel(void);
 /* func_801D2DAC */
-void        Menu_RunStartStep2(void);
+void        Menu_RunItems(void);
 /* func_801D2DE8 */
-void        Menu_StartStep2Step0(void);
+void        Menu_ItemsOpen(void);
 /* func_801D2E48 */
-void        Menu_StartStep2Step1(void);
+void        Menu_ItemsOpenWait(void);
 /* func_801D2EAC */
-void        Menu_StartStep2Step2(void);
+void        Menu_ItemsChooseCommand(void);
 /* func_801D3174 */
-void        Menu_StartStep2Step3(void);
+void        Menu_ItemsChooseItem(void);
 /* func_801D3768 */
-void        Menu_StartStep2Step4(void);
+void        Menu_ItemsClose(void);
 /* func_801D3848 */
-void        Menu_StartStep2Step5(void);
+void        Menu_RunItemsSort(void);
 /* func_801D40D8 */
-void        Menu_StartStep2Step6(void);
+void        Menu_ItemsConfirmDiscard(void);
 /* func_801D42F0 */
-void        Menu_StartStep2Step7(void);
+void        Menu_ItemsChooseTarget(void);
 /* func_801D455C */
-void        Menu_StartStep2Step8(void);
+void        Menu_ItemsIdle(void);
 /* func_801D4564 */
-void        Menu_StartStep2Step9(void);
+void        Menu_ItemsBrowseVital(void);
 /* func_801D485C */
-void        Menu_StartStep2Step10(void);
+void        Menu_ItemsWaitUse(void);
 extern void Menu_SwapBytes(u8* first, u8* second);
-/* Menu_StartSortStep0 */
-void        Menu_StartSortStep0(void);
-/* Menu_StartSortStep1 */
-void        Menu_StartSortStep1(void);
-/* Menu_StartSortStep2 */
-void        Menu_StartSortStep2(void);
-/* Menu_StartSortStep3 */
-void        Menu_StartSortStep3(void);
-/* Menu_StartSortStep4 */
-void        Menu_StartSortStep4(void);
-/* Menu_StartSortStep5 */
-void        Menu_StartSortStep5(void);
-/* Menu_StartSortStep6 */
-void        Menu_StartSortStep6(void);
+/* Menu_ItemSortPack */
+void        Menu_ItemSortPack(void);
+/* Menu_ItemSortAllTargetsFirst */
+void        Menu_ItemSortAllTargetsFirst(void);
+/* Menu_ItemSortSelectableFirst */
+void        Menu_ItemSortSelectableFirst(void);
+/* Menu_ItemSortWeaponsByPower */
+void        Menu_ItemSortWeaponsByPower(void);
+/* Menu_ItemSortArmorsByPower */
+void        Menu_ItemSortArmorsByPower(void);
+/* Menu_ItemSortAccessoriesByIcon */
+void        Menu_ItemSortAccessoriesByIcon(void);
+/* Menu_ItemSortEquippableFirst */
+void        Menu_ItemSortEquippableFirst(void);
 extern void func_801D528C(void);
 /* func_801D52AC */
-void        Menu_StartStep4(void);
+void        Menu_RunEquip(void);
 /* func_801D6AC4 */
 void        Menu_PreviewLightestEquipment(u8 character);
 /* func_801D6E6C */
@@ -572,17 +572,17 @@ void        Menu_EquipLoadPreview(void);
 /* func_801D70EC */
 bool        Menu_EquipClearSelectedSlot(void);
 /* func_801D7204 */
-void        Menu_StartStep3(void);
-/* Menu_StartSkillsListStep0 */
-void        Menu_StartSkillsListStep0(void);
-/* Menu_StartSkillsListStep1 */
-void        Menu_StartSkillsListStep1(void);
-/* Menu_StartSkillsListStep2 */
-void        Menu_StartSkillsListStep2(void);
-/* Menu_StartSkillsListStep3 */
-void        Menu_StartSkillsListStep3(void);
-/* Menu_StartSkillsListStep4 */
-void        Menu_StartSkillsListStep4(void);
+void        Menu_RunSkills(void);
+/* Menu_SkillsListOpen */
+void        Menu_SkillsListOpen(void);
+/* Menu_SkillsListSlideIn */
+void        Menu_SkillsListSlideIn(void);
+/* Menu_SkillsListChoose */
+void        Menu_SkillsListChoose(void);
+/* Menu_SkillsListSlideOut */
+void        Menu_SkillsListSlideOut(void);
+/* Menu_SkillsListClose */
+void        Menu_SkillsListClose(void);
 void        func_801D9110(void);
 extern void Menu_SwapBytes_801D933C(u8* first, u8* second);
 /* func_801D9350 */
@@ -596,11 +596,11 @@ void        Menu_ChoosePartyCommand(void);
 /* func_801D9AF0 */
 void        Menu_RunFormation(void);
 /* func_801D9B2C */
-void        Menu_FormationStep0(void);
+void        Menu_FormationOpen(void);
 /* func_801D9BDC */
 void        Menu_UpdateFormation(void);
 /* func_801DA27C */
-void        Menu_FormationStep2(void);
+void        Menu_FormationClose(void);
 /* func_801DA320 */
 void        Menu_RunPartyChange(void);
 /* func_801DA984 */
@@ -612,7 +612,7 @@ extern void func_801DB510(void);
 /* func_801DB550 */
 void        Menu_StartStep8(void);
 /* func_801DB5AC */
-void        Menu_StartStep7(void);
+void        Menu_RunConfig(void);
 /* func_801DBF04 */
 extern void Menu_DrawEquipmentPanel(s16 x, s16 y, u8 record_index);
 extern void func_801DC150(s16 x, s16 y, u8 index, u8 flag);
@@ -631,51 +631,51 @@ extern void Menu_DrawEquipChoiceWindow(MenuPanelTask* task);
 /* func_801E14A8 */
 extern void Menu_DrawCardPanel(s32 x, s32 y, u8 flags, u8 row, u8 active);
 /* func_801E16BC */
-void        Menu_CampSubStep0(void);
+void        Menu_ConfigOpen(void);
 void        SAVE_DrawSlot(u8 index, s32 x, s32 y, SaveSlotRow* slot);
 /* func_801E18D0 */
-void        Menu_CampSubStep1(void);
+void        Menu_ConfigChooseHeader(void);
 /* func_801E1C20 */
-void        Menu_CampSubStep2(void);
+void        Menu_ConfigChooseOption(void);
 /* func_801E206C */
-void        Menu_CampSubStep3(void);
+void        Menu_ConfigChooseButtons(void);
 /* func_801E2408 */
-void        Menu_CampSubStep4(void);
+void        Menu_ConfigClose(void);
 extern void func_801E2668(s32 icon_type, s32 icon_x, s32 icon_y);
 /* Menu_DrawConfigWindow */
 extern void Menu_DrawConfigWindow(s32 x, s32 y);
 void        Menu_DrawConfigRow(s32 x, s32 y, s32 option_index, s32 select_step);
 u8*         Menu_DrawGlyphAt(s16 x, s16 y, u8 color, u8* cursor, u8 glyph_left, u8 glyph_right);
 /* func_801E3EC4 */
-void        Menu_CampStep0(void);
+void        Menu_CampInit(void);
 /* func_801E4024 */
-void        Menu_CampStep1(void);
-/* Menu_CampStep1Sub0 */
-void        Menu_CampStep1Sub0(void);
-/* Menu_CampStep1Sub1 */
-void        Menu_CampStep1Sub1(void);
-/* Menu_CampStep1Sub2 */
-void        Menu_CampStep1Sub2(void);
-/* Menu_CampStep1Sub3 */
-void        Menu_CampStep1Sub3(void);
-/* Menu_CampStep1Sub4 */
-void        Menu_CampStep1Sub4(void);
-/* Menu_CampStep1Sub5 */
-void        Menu_CampStep1Sub5(void);
-/* Menu_CampStep1Sub6 */
-void        Menu_CampStep1Sub6(void);
+void        Menu_RunCampChoice(void);
+/* Menu_CampChoiceBegin */
+void        Menu_CampChoiceBegin(void);
+/* Menu_CampChoiceDelay */
+void        Menu_CampChoiceDelay(void);
+/* Menu_CampChoiceScanCards */
+void        Menu_CampChoiceScanCards(void);
+/* Menu_CampChoiceSetupSlide */
+void        Menu_CampChoiceSetupSlide(void);
+/* Menu_CampChoiceSlideIn */
+void        Menu_CampChoiceSlideIn(void);
+/* Menu_CampChoicePick */
+void        Menu_CampChoicePick(void);
+/* Menu_CampChoiceEnd */
+void        Menu_CampChoiceEnd(void);
 /* func_801E462C */
 void        Menu_UpdateCamp(void);
-/* Menu_CampStep2Sub0 */
-void        Menu_CampStep2Sub0(void);
-/* Menu_CampStep2Sub1 */
-void        Menu_CampStep2Sub1(void);
-/* Menu_CampStep2Sub2 */
-void        Menu_CampStep2Sub2(void);
-/* Menu_CampStep2Sub3 */
-void        Menu_CampStep2Sub3(void);
+/* Menu_NameEntryInit */
+void        Menu_NameEntryInit(void);
+/* Menu_NameEntryFadeIn */
+void        Menu_NameEntryFadeIn(void);
+/* Menu_NameEntryPick */
+void        Menu_NameEntryPick(void);
+/* Menu_NameEntryEnd */
+void        Menu_NameEntryEnd(void);
 /* func_801E4ED4 */
-void        Menu_CampStep3(void);
+void        Menu_RunLoadGame(void);
 /* func_801E4F10 */
 void        Menu_LoadGameFadeIn(void);
 /* func_801E4F50 */
@@ -736,11 +736,11 @@ void        UI_PanelSlideRight_801E8F68(void);
 /* func_801E8FA8 */
 void        UI_PanelSlideUp_801E8FA8(void);
 /* func_801E8FE8 */
-void        Menu_StartCharacterStep6(void);
+void        Menu_CharacterPanelAdvanceY(void);
 /* func_801E9040 */
-void        Menu_StartCharacterStep7(void);
+void        Menu_CharacterPanelSlideOut(void);
 /* func_801E9080 */
-void        Menu_StartCharacterStep8(void);
+void        Menu_CharacterPanelClamp(void);
 /* func_801E90C0 */
 void        UI_PanelSlideOutOption_801E90C0(void);
 /* func_801E9100 */
@@ -754,9 +754,9 @@ void        UI_PanelSlideLeft_801E91E4(void);
 /* func_801E9224 */
 void        Menu_PlayTimePanel(void);
 /* func_801E9284 */
-void        Menu_StartPlayTimeStep1(void);
+void        Menu_PlayTimePanelSlideOut(void);
 /* func_801E92C4 */
-void        Menu_StartPlayTimeStep2(void);
+void        Menu_PlayTimePanelClamp(void);
 /* func_801E9304 */
 void        Menu_CampIconsPanel(void);
 /* func_801E94D4 */
@@ -774,11 +774,11 @@ void        Menu_StatsPanel(void);
 /* func_801E9748 */
 void        UI_PanelSlideOutOption_801E9748(void);
 /* func_801E9788 */
-void        Menu_StartStatsStep2(void);
+void        Menu_StatsPanelSlideToCard(void);
 /* func_801E97E0 */
 void        UI_PanelSlideUp_801E97E0(void);
 /* func_801E9820 */
-void        Menu_StartStatsStep4(void);
+void        Menu_StatsPanelAdvanceY(void);
 /* func_801E9878 */
 void        UI_PanelSlideLeft_801E9878(void);
 /* func_801E98B8 */
@@ -790,15 +790,15 @@ void        UI_PanelSlideOutOption_801E9974(void);
 /* func_801E99B4 */
 void        UI_PanelSlideLeft_801E99B4(void);
 /* func_801E99F4 */
-void        Menu_StartPanelMode7(void);
+void        Menu_ExperiencePanel(void);
 /* func_801E9A70 */
 void        UI_PanelSlideLeft_801E9A70(void);
 /* func_801E9AB0 */
 void        UI_PanelSlideRight_801E9AB0(void);
 /* func_801E9AF0 */
-void        Menu_StartPanelMode8(void);
+void        Menu_ExperienceNextPanel(void);
 /* func_801E9B6C */
-void        Menu_StartPanel8Step1(void);
+void        Menu_ExperienceNextPanelSlideOut(void);
 /* func_801E9BAC */
 void        UI_PanelSlideRight_801E9BAC(void);
 /* func_801E9BEC */
@@ -810,15 +810,15 @@ void        UI_PanelSlideInTaskTop_801E9D58(void);
 /* func_801E9D98 */
 void        Menu_CursorFramePanel(void);
 /* func_801E9DF4 */
-void        Menu_StartPanelMode11(void);
+void        Menu_FormationPanel(void);
 /* func_801E9EAC */
-void        Menu_StartPanel11Step1(void);
+void        Menu_FormationPanelSlideOut(void);
 /* func_801E9F04 */
-void        Menu_StartPanel11Step2(void);
+void        Menu_FormationPanelSlideIn(void);
 /* func_801E9F5C */
 void        Menu_InventoryPanel(void);
 /* func_801E9FB0 */
-void        Menu_StartInventoryStep1(void);
+void        Menu_InventoryPanelSlideOut(void);
 /* func_801E9FF0 */
 void        UI_PanelSlideRight_801E9FF0(void);
 /* func_801EA030 */
@@ -830,7 +830,7 @@ void        UI_PanelSlideOutTask_801EA118(void);
 /* func_801EA158 */
 void        Menu_AdvancePanelY(void);
 /* func_801EA1C8 */
-void        Menu_StartPanelMode15(void);
+void        Menu_SortPanel(void);
 /* func_801EA50C */
 void        Menu_EquipComparePanel(void);
 /* func_801EA598 */
@@ -854,21 +854,21 @@ void        UI_PanelSlideLeft_801EA7AC(void);
 /* func_801EA7EC */
 void        Menu_EquipChoicePanel(void);
 /* func_801EA840 */
-void        Menu_StartPanel18Step1(void);
+void        Menu_EquipChoicePanelSlideOut(void);
 /* func_801EA880 */
 void        UI_PanelSlideRight_801EA880(void);
 /* func_801EA8C0 */
 void        UI_PanelSlideOutOption_801EA8C0(void);
 void        func_801EA900(void);
 /* func_801EA940 */
-void        Menu_StartPanelMode19(void);
+void        Menu_PartyListPanel(void);
 /* func_801EA994 */
 void        UI_PanelSlideOutOption_801EA994(void);
 /* func_801EA9D4 */
 void        UI_PanelSlideLeft_801EA9D4(void);
 extern void func_801EAA14(MenuPanelTask* task);
 /* func_801EAEC4 */
-void        Menu_StartPanelMode20(void);
+void        Menu_GenePanel(void);
 /* func_801EAF98 */
 extern void Menu_DrawGenePanel(MenuPanelTask* task);
 extern s8   SAVE_AccessFile(u8 port, char* name, s32 mode, s32 size, s32 offset);
