@@ -200,9 +200,9 @@ MATCH void func_801F7960(void) {
         do {
             cell    = MEM_PTR(u16, (col & 0xFFFF) * 2 + row_base);
             color   = *cell;
-            red     = color & 0x1F;
+            red     = PSX_COLOR_R(color);
             rgb     = color & 0xFFFF;
-            average = (red + ((rgb >> 5) & 0x1F) + ((rgb >> 10) & 0x1F)) / 3;
+            average = (red + PSX_COLOR_G(rgb) + ((rgb >> 10) & 0x1F)) / 3;
             packed  = color & 0x8000;
             packed |= average << 10;
             packed |= average << 5;

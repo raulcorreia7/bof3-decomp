@@ -22,6 +22,8 @@ typedef enum ActorScriptGroup {
     ACTOR_SCRIPT_GROUP_MOTION          = 0xF0, /* Script_OpsRunMotion */
 } ActorScriptGroup;
 
+/* A handler returns this facing when the script keeps the actor's own. */
+#define ACTOR_SCRIPT_NO_FACING       0xFF
 #define ACTOR_SCRIPT_GROUP_MASK      0xF0
 
 /* A cursor or jump target with this bit set names a label id; Script_FindLabel turns it into an offset. */

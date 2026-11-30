@@ -102,7 +102,7 @@ MATCH u8 Script_OpsRunFlow(ScriptState* state, ScriptStream base, s32 seed) {
                         COORD_INT(g_PartyPos.y)  = SCRIPT_ARG8(base, state, 3);
                         COORD_FRAC(g_PartyPos.y) = (SCRIPT_ARG8(base, state, 4) != 0) << 0xF;
                         g_ScrollHeight           = Area_HeightSample(g_PartyPos.x.fixed, g_PartyPos.y.fixed);
-                        sel                      = 0xFF;
+                        sel                      = ACTOR_SCRIPT_NO_FACING;
                     } else {
                         COORD_INT(SELF(Actor)->pos.x)  = SCRIPT_ARG8(base, state, 1);
                         COORD_FRAC(SELF(Actor)->pos.x) = (SCRIPT_ARG8(base, state, 2) != 0) << 0xF;
@@ -118,14 +118,14 @@ MATCH u8 Script_OpsRunFlow(ScriptState* state, ScriptStream base, s32 seed) {
                 case ACTOR_SCRIPT_FLOW_RUN_TALK_SCRIPT:
                     left = ((TalkMessageRow*)s_TalkMessageIds)[base[state->cursor + 1]].ids[g_GameState->chr.character_id];
                 run_script:
-                    state->flags |= 0x40;
+                    state->flags |= ACTOR_INTERACTION_SCRIPT_RUNNING;
                     SELF(Actor)->option_flags |= ACTOR_OPT_ROUTE_LOCKED;
-                    if ((base[state->cursor + 3] & 1) != 0)
+                    if ((base[state->cursor + 3] & ACTOR_SCRIPT_RUN_STEP_MOVE) != 0)
                         SELF(Actor)->header.flags |= ACTOR_FLAG_STEP_MOVE;
                     else
                         SELF(Actor)->header.flags &= ~ACTOR_FLAG_STEP_MOVE;
                     SELF(Actor)->mirror = base[state->cursor + 2];
-                    if ((base[state->cursor + 3] & 2) != 0) {
+                    if ((base[state->cursor + 3] & ACTOR_SCRIPT_RUN_BEGIN) != 0) {
                         Script_Begin((u8)(left & BYTE_MASK), SCRIPT_ARG8(base, state, 4));
                         state->cursor += 1;
                     } else {

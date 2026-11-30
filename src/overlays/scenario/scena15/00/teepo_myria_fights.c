@@ -260,9 +260,9 @@ MATCH void func_801FCA3C(u32 mode) {
             row_base = row * AREA_PALETTE_ROW + palette;
             do {
                 color   = *MEM_PTR(u16, col * 2 + row_base);
-                red     = color & 0x1F;
-                green   = (color >> 5) & 0x1F;
-                blue    = (color >> 10) & 0x1F;
+                red     = PSX_COLOR_R(color);
+                green   = PSX_COLOR_G(color);
+                blue    = PSX_COLOR_B(color);
                 flag    = color & 0x8000;
                 average = (red + green + blue) / 3;
                 if ((u8)mode != 0) {

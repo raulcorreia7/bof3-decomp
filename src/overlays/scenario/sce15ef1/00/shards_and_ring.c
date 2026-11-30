@@ -403,7 +403,7 @@ MATCH void Scene_Scenario15DissolveStepDots(void) {
             tile = (TILE_1*)g_GfxPrimCursor;
             SetTile1(tile);
             setXY0(tile, dot->x, dot->y);
-            setRGB0(tile, (dot->color & 0x1F) << 3, (dot->color & 0x3E0) >> 2, (dot->color & 0x7C00) >> 7);
+            setRGB0(tile, PSX_COLOR_R(dot->color) << 3, (dot->color & 0x3E0) >> 2, (dot->color & 0x7C00) >> 7);
             GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(TILE_1));
         }
         dot->active ^= 1;
@@ -643,7 +643,7 @@ MATCH void Scene_Scenario15ReformGatherDots(void) {
             tile = (TILE_1*)g_GfxPrimCursor;
             SetTile1(tile);
             setXY0(tile, dot->x, dot->y);
-            setRGB0(tile, (dot->color & 0x1F) << 3, (dot->color & 0x3E0) >> 2, (dot->color & 0x7C00) >> 7);
+            setRGB0(tile, PSX_COLOR_R(dot->color) << 3, (dot->color & 0x3E0) >> 2, (dot->color & 0x7C00) >> 7);
             GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(TILE_1));
         }
         dot->active ^= 1;

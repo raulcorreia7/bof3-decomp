@@ -81,7 +81,8 @@ typedef enum ActorActiveFlags {
 /* `interaction_flags` bits. Bit 0 runs the area interaction handler; bits 1 and 2 select
  * the white and black fade handlers; bit 3 marks a path or movement step in
  * progress (set when a move starts, cleared on arrival); bit 4 starts the
- * map/message request; bit 5 dispatches the scenario record. */
+ * map/message request; bit 5 dispatches the scenario record; bit 6 marks an actor
+ * script running, which pauses the animation steps. */
 typedef enum ActorInteractionFlags {
     ACTOR_INTERACTION_PENDING        = 1 << 0,
     ACTOR_INTERACTION_FADE_WHITE     = 1 << 1,
@@ -89,6 +90,7 @@ typedef enum ActorInteractionFlags {
     ACTOR_INTERACTION_MOVING         = 1 << 3,
     ACTOR_INTERACTION_SCRIPT_REQUEST = 1 << 4,
     ACTOR_INTERACTION_SCRIPT_PENDING = 1 << 5,
+    ACTOR_INTERACTION_SCRIPT_RUNNING = 1 << 6,
 } ActorInteractionFlags;
 
 /* `header.mode` of a field actor row, the index of g_ActorModeRoutines. A wander, flee, chase or route mode
@@ -124,13 +126,14 @@ typedef enum ActorPace {
 /* `option_flags`, the spawn record's option byte. Bit 0 hides the row at spawn; bit 1
  * keeps its own route instead of the opposite facing; bit 2 drops the script
  * arm; bit 3 skips re-applying the route; bit 5 skips the animation-stream
- * advance; bit 7 skips the walkability/target test and entity lookup. */
+ * advance; bit 6 is toggled by the route-step script opcode; bit 7 skips the walkability/target test and entity lookup. */
 typedef enum ActorOptionFlags {
     ACTOR_OPT_HIDDEN_ON_SPAWN = 1 << 0,
     ACTOR_OPT_KEEP_FACING     = 1 << 1,
     ACTOR_OPT_NO_SCRIPT_START = 1 << 2,
     ACTOR_OPT_ROUTE_LOCKED    = 1 << 3,
     ACTOR_OPT_WAIT_STREAM     = 1 << 5,
+    ACTOR_OPT_ROUTE_STEP      = 1 << 6,
     ACTOR_OPT_NO_TARGET       = 1 << 7,
 } ActorOptionFlags;
 

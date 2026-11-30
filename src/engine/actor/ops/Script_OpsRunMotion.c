@@ -57,7 +57,7 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value) {
                     Area_SetFacingOffsetX(value);
                     step       = (0x80 / g_AreaCameraSpeed) * D_80143FC3;
                     D_80143F5C = ((SP_REF(s16, 0x2u) - *counter) << 16) / step;
-                    state->flags |= 0x40;
+                    state->flags |= ACTOR_INTERACTION_SCRIPT_RUNNING;
                 }
             }
             state->cursor += 4;
@@ -78,14 +78,14 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value) {
             break;
         }
         case ACTOR_SCRIPT_MOTION_STOP_MOVING:
-            state->flags &= 0x7F;
+            state->flags &= ~GAME_CURSOR_FLAG_MOVING;
             break;
         case ACTOR_SCRIPT_MOTION_WAIT_WALK_ROUTE: {
             Actor* work;
 
             if ((Area_StepActorWalk(*(table + state->cursor + 1), *(table + state->cursor + 2)) << 24) != 0) {
                 state->cursor--;
-                return 0xFF;
+                return ACTOR_SCRIPT_NO_FACING;
             }
             state->cursor += 2;
             work  = SELF(Actor);
@@ -106,7 +106,7 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value) {
                 } else {
                     Area_SetFacingOffsetX(value);
                     g_AreaCameraHeightDelta = 0;
-                    state->flags |= 0x40;
+                    state->flags |= ACTOR_INTERACTION_SCRIPT_RUNNING;
                 }
             }
             work                   = SELF(Actor);
