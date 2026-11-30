@@ -570,18 +570,18 @@ def _report_new_offsets(ref: str) -> bool:
         grown[path] = {
             name: -count for name, count in macro_counts(base_text(ref, path)).items()
         }
-    # An access a file lost to a sibling of its folder moved with its code: it is not new.
+    # An access a file lost to another file of the change moved with its code: it is not new.
     freed: dict[tuple[str, str], int] = {}
-    for path, counts in grown.items():
+    for counts in grown.values():
         for name, delta in counts.items():
             if delta < 0:
-                key = (path.rsplit("/", 1)[0], name)
+                key = ("", name)
                 freed[key] = freed.get(key, 0) - delta
     for path, counts in grown.items():
         after_text = texts[path]
         for name, extra in sorted(counts.items()):
             if extra > 0:
-                key = (path.rsplit("/", 1)[0], name)
+                key = ("", name)
                 used = min(extra, freed.get(key, 0))
                 freed[key] = freed.get(key, 0) - used
                 extra -= used
