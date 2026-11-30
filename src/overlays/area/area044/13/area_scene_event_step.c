@@ -1,3 +1,4 @@
+/* area044: a second object, set off by its own .rodata. */
 #include "area044_13.h"
 #include "menu/save_data.h"
 

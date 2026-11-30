@@ -11,7 +11,7 @@ segments:
       - [0x4, c, area165_13]
       - [0x1B8, c, area_screen_slide]
       - [0x464, c, actor_slide_screen_down]
-      - [0x4D4, c, 4D4]
+      - [0x4D4, c, area_floor_quad]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code

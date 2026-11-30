@@ -1,3 +1,4 @@
+/* area016: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area016_13.h"
 
 /* Declared file-locally: this module's shared header omits the byte; sibling

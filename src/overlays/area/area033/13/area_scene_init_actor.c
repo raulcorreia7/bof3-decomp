@@ -1,3 +1,4 @@
+/* area033: code that recurs in other area overlays. */
 #include "area033_13.h"
 
 /* Each access reloads the work cell through g_Self. */

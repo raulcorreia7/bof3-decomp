@@ -1,3 +1,4 @@
+/* area044: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area044_13.h"
 
 /* Place the first two work records at the script row's cells; states 0 and 2 clear the vars and flags. */
