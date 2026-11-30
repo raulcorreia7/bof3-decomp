@@ -305,7 +305,7 @@ MATCH void Menu_FormationStep2(void) {
 
 /* func_801DA320 */
 MATCH void Menu_RunPartyChange(void) {
-    SYS_DISPATCH_BYTE(D_801EC53C, g_MenuStep.state);
+    SYS_DISPATCH_BYTE(g_MenuPartyChangeRoutines, g_MenuStep.state);
 }
 
 MATCH void func_801DA35C(void) {
@@ -764,7 +764,7 @@ MATCH void func_801DB510(void) {
 
 /* func_801DB550 */
 MATCH void Menu_StartStep8(void) {
-    SYS_DISPATCH_BYTE(D_801EC578, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE(g_MenuStartStep8Routines, g_MenuStep.sub_step);
 }
 
 /* func_801DB58C */
@@ -785,7 +785,7 @@ MATCH void Menu_DoNothing_801DB5A4(void) {
 
 /* func_801DB5AC */
 MATCH void Menu_StartStep7(void) {
-    SYS_DISPATCH_BYTE(D_801EC58C, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE(g_MenuStartStep7Routines, g_MenuStep.sub_step);
 }
 
 MATCH void func_801DB5E8(void) {

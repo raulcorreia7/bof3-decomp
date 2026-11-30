@@ -249,27 +249,44 @@ extern u16                             D_801EABCC[];
 extern Callback                        g_BattleCommandPanelStepRoutines[];
 /* D_801EABE4 */
 extern Callback                        g_BattleRunCommandStepRoutines[];
-extern Callback                        D_801EAC04[];
-extern Callback                        D_801EAC10[];
-extern Callback                        D_801EAC24[];
-extern Callback                        D_801EAC2C[];
-extern Callback                        D_801EAC44[];
-extern Callback                        D_801EAC4C[];
+/* D_801EAC04 */
+extern Callback                        g_BattleTurnSetupStepRoutines[];
+/* D_801EAC10 */
+extern Callback                        g_BattleTurnsStepRoutines[];
+/* D_801EAC24 */
+extern Callback                        g_BattleTurnsStep0SubStepRoutines[];
+/* D_801EAC2C */
+extern Callback                        g_BattleTurnsStep1SubStepRoutines[];
+/* D_801EAC44 */
+extern Callback                        g_BattleTurnsStep1Sub3StepRoutines[];
+/* D_801EAC4C */
+extern Callback                        g_BattleTurnsStep1Sub4StepRoutines[];
 /* D_801EAC58 */
 extern volatile u8                     g_BattleRecallAbilities[];
 /* D_801EAC78 */
 extern volatile u8                     g_BattleMagicShuffleAbilities[];
-extern Callback                        D_801EAC98[];
-extern Callback                        D_801EACA4[];
-extern Callback                        D_801EACB0[];
-extern Callback                        D_801EACBC[];
-extern Callback                        D_801EACC8[];
-extern Callback                        D_801EACD4[];
-extern Callback                        D_801EACE8[];
-extern Callback                        D_801EACF4[];
-extern Callback                        D_801EAD00[];
-extern Callback                        D_801EAD0C[];
-extern Callback                        D_801EAD20[];
+/* D_801EAC98 */
+extern Callback                        g_BattleTurnsStep1Sub5StepRoutines[];
+/* D_801EACA4 */
+extern Callback                        g_BattleTurnsStep2SubStepRoutines[];
+/* D_801EACB0 */
+extern Callback                        g_BattleTurnsStep3SubStepRoutines[];
+/* D_801EACBC */
+extern Callback                        g_BattleRoundEndStepRoutines[];
+/* D_801EACC8 */
+extern Callback                        g_BattleRoundEndStep0SubStepRoutines[];
+/* D_801EACD4 */
+extern Callback                        g_BattleResultStepRoutines[];
+/* D_801EACE8 */
+extern Callback                        g_BattleResultStep0SubStepRoutines[];
+/* D_801EACF4 */
+extern Callback                        g_BattleResultStep1SubStepRoutines[];
+/* D_801EAD00 */
+extern Callback                        g_BattleResultStep2SubStepRoutines[];
+/* D_801EAD0C */
+extern Callback                        g_BattleResultStep3SubStepRoutines[];
+/* D_801EAD20 */
+extern Callback                        g_BattleResultStep4SubStepRoutines[];
 extern s16                             D_801EAD30[]; /* Eight signed vertex offsets per shape, 0x10 bytes a shape. */
 extern u16                             D_801EAE50[];
 extern u16                             D_801EAE52[];
@@ -310,29 +327,43 @@ extern s8                              D_801EB0B1[];
 extern u8                              D_801EB109[];
 /* D_801EB120 */
 extern Callback                        g_BattlePartyModeRoutines[];
-extern void (*D_801EB154[])();
-extern Callback         D_801EB15C[]; /* Local-state dispatch tables in high RAM. */
-extern Callback         D_801EB188[];
+extern void (*g_BattlePartyMode3StepRoutines[])();
+/* D_801EB15C */
+extern Callback         g_BattlePartyCharacterStepRoutines[]; /* Local-state dispatch tables in high RAM. */
+/* D_801EB188 */
+extern Callback         g_BattlePartyDragonFormCharacterRoutines[];
 /* D_801EB18C */
 extern u8               s_BattleCharacterSprites[];
 extern s32              D_801EB198;
 /* D_801EB1B4 */
 extern Callback         g_BattleTaskStepRoutines[];
-extern Callback         D_801EB1BC[];
-extern Callback         D_801EB1D4[];
-extern Callback         D_801EB1E0[];
-extern Callback         D_801EB1F4[];
-extern Callback         D_801EB210[];
-extern Callback         D_801EB218[];
-extern Callback         D_801EB224[];
+/* D_801EB1BC */
+extern Callback         g_BattlePartyMode6StepRoutines[];
+/* D_801EB1D4 */
+extern Callback         g_BattlePartyMode6Step1PhaseRoutines[];
+/* D_801EB1E0 */
+extern Callback         g_BattlePartyMode6Step3PhaseRoutines[];
+/* D_801EB1F4 */
+extern Callback         g_BattlePartyMode6Step4PhaseRoutines[];
+/* D_801EB210 */
+extern Callback         g_BattlePartyMode6Step4PhaseSubRoutines[];
+/* D_801EB218 */
+extern Callback         g_BattlePartyMode6Step5PhaseRoutines[];
+/* D_801EB224 */
+extern Callback         g_BattlePartyMode7StepRoutines[];
 /* D_801EB230 */
 extern u8               g_BattleCharacterStepIds[0x28];
 extern u8               D_801EB23C[];
-extern Callback         D_801EB258[];
-extern Callback         D_801EB26C[];
-extern Callback         D_801EB274[];
-extern Callback         D_801EB27C[];
-extern Callback         D_801EB294[];
+/* D_801EB258 */
+extern Callback         g_BattlePartyMode8StepRoutines[];
+/* D_801EB26C */
+extern Callback         g_BattlePartyMode10StepRoutines[];
+/* D_801EB274 */
+extern Callback         g_BattlePartyMode12StepRoutines[];
+/* D_801EB27C */
+extern Callback         g_BattlePartyDragonFormStepRoutines[];
+/* D_801EB294 */
+extern Callback         g_BattleUpdateEnemiesRoutines[];
 extern Callback         D_801EB298[];
 extern u8               D_801EB35C[];
 /* Party formation weights: one byte per slot in the formation, two slots per
@@ -341,20 +372,34 @@ extern u8               D_801EB35C[];
 extern u8               s_BattlePartialPartyTargetWeights[3][2];
 /* D_801EB39C */
 extern u8               s_BattleFullPartyTargetWeights[6][3];
-extern Callback         D_801EB3B0[];
-extern Callback         D_801EB3E4[];
-extern Callback         D_801EB3EC[];
-extern Callback         D_801EB3F4[];
-extern Callback         D_801EB3FC[];
-extern Callback         D_801EB404[];
-extern Callback         D_801EB40C[];
-extern Callback         D_801EB424[];
-extern Callback         D_801EB430[];
-extern Callback         D_801EB444[];
-extern Callback         D_801EB454[];
-extern Callback         D_801EB460[];
-extern Callback         D_801EB46C[];
-extern Callback         D_801EB478[];
+/* D_801EB3B0 */
+extern Callback         g_BattleEnemyModeRoutines[];
+/* D_801EB3E4 */
+extern Callback         g_BattleEnemyMode1StepRoutines[];
+/* D_801EB3EC */
+extern Callback         g_BattleEnemyMode1Step0PhaseRoutines[];
+/* D_801EB3F4 */
+extern Callback         g_BattleEnemyMode1Step1PhaseRoutines[];
+/* D_801EB3FC */
+extern Callback         g_BattleEnemyMode3StepRoutines[];
+/* D_801EB404 */
+extern Callback         g_BattleEnemyMode5StepRoutines[];
+/* D_801EB40C */
+extern Callback         g_BattleEnemyMode6StepRoutines[];
+/* D_801EB424 */
+extern Callback         g_BattleEnemyMode6Step1PhaseRoutines[];
+/* D_801EB430 */
+extern Callback         g_BattleEnemyMode6Step3PhaseRoutines[];
+/* D_801EB444 */
+extern Callback         g_BattleEnemyMode6Step4PhaseRoutines[];
+/* D_801EB454 */
+extern Callback         g_BattleEnemyMode6Step5PhaseRoutines[];
+/* D_801EB460 */
+extern Callback         g_BattleEnemyMode7StepRoutines[];
+/* D_801EB46C */
+extern Callback         g_BattleEnemyMode8StepRoutines[];
+/* D_801EB478 */
+extern Callback         g_BattleEnemyEscapeStepRoutines[];
 /* D_801EB494 */
 extern u8               s_BattleBattlerStepIds[];
 /* Effect-type tables: the offset the effect starts at, and the cue byte per
@@ -530,7 +575,8 @@ extern void        Battle_TurnsStep3Sub1(void);
 extern void        Battle_TurnsStep3Sub2(void);
 /* func_801D43EC */
 extern void        Battle_TurnsStep4(void);
-void               func_801D4850(void);
+/* func_801D4850 */
+void               Battle_ResetFocusCounter(void);
 /* func_801D4AC0 */
 extern void        Battle_UpdateRoundEnd(void);
 /* func_801D4AFC */
@@ -600,7 +646,8 @@ void               Battle_DrawPartyPanel(s16 x, s16 y);
 void               Battle_DrawPanels(s16 x, s16 y);
 /* func_801D7D10 */
 void               Battle_DrawIcon(u8 clut_index, u16 x, u16 y, u16 width, u8 height, u8 shade);
-void               func_801D7EB0(s32 x, s32 y);
+/* func_801D7EB0 */
+void               Battle_DrawMessagePanelFrame(s32 x, s32 y);
 void               func_801D8450(u32 panel_index);
 /* func_801D8690 */
 void               Battle_DrawEnemyPanel(s16 x, s16 y, s32 slot);
@@ -995,7 +1042,8 @@ extern void        Battle_StartFormChange(void);
 extern void        Battle_WaitFormChange(void);
 /* func_801E7948 */
 extern void        Battle_StartCharacterLoad(void);
-u8                 func_801E7B34(void);
+/* func_801E7B34 */
+u8                 Battle_IsDragonFormQueued(void);
 /* func_801E7BA0 */
 void               Battle_RebuildFormBattler(void);
 /* func_801E8558 */
@@ -1006,7 +1054,8 @@ void               Battle_UpdateFormRestore(void);
 extern void        Battle_StartFormRestore(void);
 /* func_801E8D04 */
 extern void        Battle_EndFormRestore(void);
-void               func_801E8DD8(void);
+/* func_801E8DD8 */
+void               Battle_PlaceAilmentActor(void);
 /* func_801E8FA8 */
 u8                 Battle_NextAilment(void);
 /* func_801E9074 */
@@ -1028,7 +1077,8 @@ void               func_801E949C(void);
 extern void        func_801E94D0(void);
 /* func_801E9530 */
 extern void        Battle_DoNothing_801E9530(void);
-extern void        func_801E9538(void);
+/* func_801E9538 */
+extern void        Battle_DrawEventPanelMessage(void);
 /* func_801E960C */
 extern void        Battle_UpdateEnemyPanel(void);
 /* func_801E97A8 */

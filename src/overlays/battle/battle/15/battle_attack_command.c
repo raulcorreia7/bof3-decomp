@@ -14,7 +14,7 @@ MATCH void Battle_ShowAttackName(void) {
 
 /* func_80096AE8 */
 MATCH void Battle_RunAttackCommandMode(void) {
-    D_800B43D4[g_Battle.ui_mode - 5]();
+    g_BattleAbilityCommandStepRoutines[g_Battle.ui_mode - 5]();
 }
 
 /* func_80096B24 */

@@ -1,7 +1,7 @@
 #include "area032_13.h"
 
 /* Handlers selected by work byte +0x04. */
-static const Callback D_801F4900[2] = {
+static const Callback g_AreaSubStepRoutines[2] = {
     func_801F3728,
     func_801F378C,
 };
@@ -28,7 +28,7 @@ MATCH void func_801F363C(void) {
 
 /* func_801F36E4 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(D_801F4900, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->unk_04);
 }
 
 MATCH void func_801F3728(void) {

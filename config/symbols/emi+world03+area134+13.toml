@@ -29,3 +29,4 @@ Area_AddCameraOffsetX2 = { addr = 0x801F5194, type = "func", source = "Adds 2 to
 Area_SubCameraOffsetX2 = { addr = 0x801F51BC, type = "func", source = "Subtracts 2 from g_AreaCameraOffsetX, the X shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_ResetCameraOffsetX = { addr = 0x801F51E4, type = "func", source = "Zeroes g_AreaCameraOffsetX, the X shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_ResetCameraOffsetY = { addr = 0x801F53D0, type = "func", source = "Zeroes g_AreaCameraOffsetY, the Y shift of the camera, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
+g_AreaModeRoutines = { addr = 0x801F5744, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }

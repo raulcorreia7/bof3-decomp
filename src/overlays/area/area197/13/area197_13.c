@@ -272,7 +272,7 @@ MATCH void Area_ChimeraInitDots(u16 start, u16 end, Vec3S32* from, Vec3S32* to) 
 
 /* func_801F3628 */
 MATCH void Area_ChimeraFloorRun(void) {
-    SYS_DISPATCH_BYTE(D_801F4368, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaChimeraFloorRoutines, SELF(Actor)->header.step);
 }
 
 /* func_801F366C */

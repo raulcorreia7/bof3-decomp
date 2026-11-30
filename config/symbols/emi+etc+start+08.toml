@@ -330,11 +330,20 @@ g_NewGameCharacters = { addr = 0x801EB514, size = 0x520, source = "The eight bas
 g_NewGameWillpowerCurves = { addr = 0x801EBA34, size = 0x10, source = "Per starting character, the level divisor and base of its starting willpower: Party_InitDefaults computes level * 16 / divisor + base." }
 s_CampMenuPanelIds = { addr = 0x801EC354, source = "Panel ids of the seven start menu panel slots that func_801E9350 draws." }
 g_MenuStartStepRoutines = { addr = 0x801EC35C, source = "the 9 step handlers of the start menu, called by Menu_DispatchStep and indexed by the menu step byte g_MenuStep.step" }
+g_MenuStartStep1Routines = { addr = 0x801EC380, source = "table Menu_StartStep1 dispatches by its mode, step or sub-step index" }
 g_MenuStartStep6StepRoutines = { addr = 0x801EC394, source = "5 sub-step handlers of step 6 of the start menu, called by func_801D2410 (the step 6 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_MenuStartStep2StepRoutines = { addr = 0x801EC3A8, source = "11 sub-step handlers of step 2 of the start menu, called by func_801D2DAC (the step 2 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
+g_MenuStartStep2Step5Routines = { addr = 0x801EC3D4, source = "table Menu_StartStep2Step5 dispatches by its mode, step or sub-step index" }
+g_MenuStartSortStepRoutines = { addr = 0x801EC400, source = "table Menu_RunStartSortStep dispatches by the step index" }
+g_MenuStartStep4Routines = { addr = 0x801EC41C, source = "table Menu_StartStep4 dispatches by its mode, step or sub-step index" }
 s_EquipSlotCategories = { addr = 0x801EC458, source = "The category codes passed to Item_Remove and Item_Add for the six equipment slots." }
+g_MenuStartStep3Routines = { addr = 0x801EC460, source = "table Menu_StartStep3 dispatches by its mode, step or sub-step index" }
+g_MenuStartSkillsListStepRoutines = { addr = 0x801EC4B0, source = "table Menu_RunStartSkillsListStep dispatches by g_MenuStep.state" }
 g_MenuPartyStepRoutines = { addr = 0x801EC518, source = "6 sub-step handlers of step 5 of the start menu, called by Menu_RunPartyScreen (the step 5 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_MenuFormationStepRoutines = { addr = 0x801EC530, source = "3 handlers of sub-step 2 of step 5 of the start menu, called by Menu_RunFormation (the sub-step 2 handler of step 5) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
+g_MenuPartyChangeRoutines = { addr = 0x801EC53C, source = "table Menu_RunPartyChange dispatches by its mode, step or sub-step index" }
+g_MenuStartStep8Routines = { addr = 0x801EC578, source = "table Menu_StartStep8 dispatches by its mode, step or sub-step index" }
+g_MenuStartStep7Routines = { addr = 0x801EC58C, source = "table Menu_StartStep7 dispatches by its mode, step or sub-step index" }
 g_MenuStatFrameLeft = { addr = 0x801EC628, source = "Sprite run of the left end of the stat panel border, drawn by Menu_DrawStatPanel." }
 g_MenuStatFrameMiddle = { addr = 0x801EC654, source = "Sprite run repeated 16 times along the stat panel border, drawn by Menu_DrawStatPanel." }
 g_MenuStatFrameRight = { addr = 0x801EC660, source = "Sprite run of the right end of the stat panel border, drawn by Menu_DrawStatPanel." }
@@ -377,8 +386,12 @@ g_MenuClutStripEntries = { addr = 0x801ECBEC, source = "Cell ids that Menu_DrawC
 g_MenuClutStripPalettes = { addr = 0x801ECC38, source = "Start of the run in g_MenuClutStripEntries for each of the four strip palettes." }
 g_MenuInventoryTitles = { addr = 0x801ECC64, source = "the inventory panel's category titles, ITEM, WEAPON, ARMOR, OPTION and VITAL, by ItemCategory" }
 g_MenuEquipTitles = { addr = 0x801ECCD0, source = "the equip list's category titles, ITEM, WEAPON, ARMOR, OPTION and VITAL, by ItemCategory" }
+g_MenuCampSubStep0Routines = { addr = 0x801ECCF8, source = "table Menu_CampSubStep0 dispatches by its mode, step or sub-step index" }
+g_MenuCampSubStep4Routines = { addr = 0x801ECD1C, source = "table Menu_CampSubStep4 dispatches by its mode, step or sub-step index" }
 g_NameEntryControlsFrame = { addr = 0x801ED05C, source = "the sprite layout of the name entry control window's frame, drawn by func_801AF390" }
 s_CampMenuState = { addr = 0x801ED100, source = "State bytes of the start menu overlay, kept by func_801E4670, func_801E4744 and func_801E6388." }
+g_MenuCampStep1Routines = { addr = 0x801ED11C, source = "table Menu_CampStep1 dispatches by g_MenuCampStep" }
+g_MenuCampStep3Routines = { addr = 0x801ED148, source = "table Menu_CampStep3 dispatches by its mode, step or sub-step index" }
 g_NameEntryCommandLabels = { addr = 0x801ED1B8, source = "the name entry screen's four command labels, OK, Del, Next and Back, that its control window draws" }
 g_NameEntryGridDot = { addr = 0x801ED1D4, source = "the dot string the name entry control window repeats in its 5x3 grid beside the command labels" }
 s_PanelIconSelectors = { addr = 0x801ED1D8, source = "func_801E7210 reads the three selector bytes per panel slot from this table" }

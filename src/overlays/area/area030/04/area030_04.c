@@ -95,7 +95,7 @@ MATCH void Fishing_HudSlideOut(void) {
  * overlay's handler table. */
 /* func_801D0F18 */
 MATCH void Fishing_RunSubStep(void) {
-    D_801E1CF8[SELF(FishingState)->sub_index]();
+    g_FishingSubStepRoutines[SELF(FishingState)->sub_index]();
 }
 
 /* Fills the area's 32-entry CLUT working copy from the palette

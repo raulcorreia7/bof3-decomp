@@ -16,7 +16,8 @@ extern u8 D_801F5734[];
 
 /* One ring point: the x and y byte offsets from the effect origin. */
 extern Vec2S8   D_801F5764[];
-extern Callback D_801F576C[];
+/* D_801F576C */
+extern Callback g_AreaAngelTowerSpinRoutines[];
 /* The same ring table's byte base: the spark effect reads its rows as s8 pairs. */
 extern s8       D_801F578A[];
 
@@ -36,7 +37,8 @@ extern u8 D_80145EED[3];
 /* Set while the ramp reaches its end colour. */
 extern u8 D_8014933A;
 
-extern Callback D_801F57D0[];
+/* D_801F57D0 */
+extern Callback g_AreaAngelTowerSkyRoutines[];
 
 /* func_801F393C */
 void Area_AddSpark(void);

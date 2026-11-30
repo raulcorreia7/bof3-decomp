@@ -19,7 +19,8 @@ extern u16      D_80146258;
 extern u8       D_80148660;
 extern u32      D_801F6C00;
 /* D_801FE894 */
-extern Callback D_801FE8A0[];
+/* D_801FE8A0 */
+extern Callback g_SceneActorModeRoutines[];
 extern Callback D_801FE8D0[];
 /* D_801FE8D8 */
 extern Callback g_SceneActorStepRoutines[];
@@ -65,7 +66,8 @@ extern Callback D_801FE908[];
 extern Callback D_801FE910[];
 
 extern Callback D_801FE938[];
-extern Callback D_801FE964[];
+/* D_801FE964 */
+extern Callback g_SceneFrameRoutines[];
 /* D_801FE970 */
 extern Callback g_SceneStateRoutines[];
 extern u8       D_801FE9A0[];

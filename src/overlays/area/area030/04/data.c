@@ -74,7 +74,7 @@ Callback g_FishingHudModeRoutines[4] = {
     (Callback)Fishing_CopyPlayerAnim,
     (Callback)Fishing_RunSubStep_801D12C8,
 };
-Callback D_801E1CF8[2] = {
+Callback g_FishingSubStepRoutines[2] = {
     (Callback)func_801D0F5C,
     (Callback)func_801D10AC,
 };

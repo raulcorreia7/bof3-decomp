@@ -61,7 +61,7 @@ static Scene00Tables D_801FC980_Tables = {
 
 /* func_801F6DC0 */
 MATCH void Scene_RunActorMode(void) {
-    D_801FC980[SELF(Actor)->header.mode]();
+    g_SceneActorModeRoutines[SELF(Actor)->header.mode]();
 }
 
 MATCH void func_801F6E04(void) {
@@ -154,7 +154,7 @@ MATCH void Scene_RunActorStep(void) {
     SceneEffect* work;
 
     work = SELF(SceneEffect);
-    D_801FC988[work->step]();
+    g_SceneActorStepRoutines[work->step]();
 }
 
 MATCH void func_801F7134(s32 chapter_id) {
@@ -951,7 +951,7 @@ MATCH void func_801F8D90(void) {
 
 /* func_801F913C */
 MATCH void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(D_801FCA10, D_80146872);
+    SYS_DISPATCH_BYTE(g_SceneFrameRoutines, D_80146872);
 }
 
 /* func_801F9178 */

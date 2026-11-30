@@ -317,7 +317,7 @@ MATCH void Area_AngelTowerSparkDraw(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3B5C */
 MATCH void Area_AngelTowerSpinRun(void) {
-    SYS_DISPATCH_BYTE(D_801F576C, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaAngelTowerSpinRoutines, SELF(Actor)->header.step);
 }
 
 /* func_801F3BA0 */
@@ -663,7 +663,7 @@ MATCH void Area_AngelTowerDrawTrail(s32 turn, s32 count, s32 angle, s32 height) 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F49D4 */
 MATCH void Area_AngelTowerSkyRun(void) {
-    SYS_DISPATCH_BYTE(D_801F57D0, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaAngelTowerSkyRoutines, SELF(Actor)->header.step);
 }
 
 /* func_801F4A18 */

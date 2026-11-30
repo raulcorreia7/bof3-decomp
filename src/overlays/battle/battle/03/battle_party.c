@@ -243,7 +243,7 @@ MATCH void func_801DF3F8(void) {
     {
         PartyMember* work = SELF(PartyMember);
 
-        D_801EB154[work->header.step]();
+        g_BattlePartyMode3StepRoutines[work->header.step]();
     }
     {
         PartyMember* work = SELF(PartyMember);
@@ -364,9 +364,9 @@ MATCH void Battle_PartyRunCharacterStep(void) {
     Callback     handler;
 
     if ((battle_work->u.turn.action_flags.volatile_value & BATTLER_ACTION_DRAGON_FORM_QUEUED) != 0u) {
-        handler = D_801EB188[0];
+        handler = g_BattlePartyDragonFormCharacterRoutines[0];
     } else {
-        handler = D_801EB15C[battle_work->chr.character_id];
+        handler = g_BattlePartyCharacterStepRoutines[battle_work->chr.character_id];
     }
 
     handler();
@@ -449,7 +449,7 @@ MATCH void Battle_PartyEndStrike(void) {
 
 /* func_801DFBDC */
 MATCH void Battle_PartyRunMode6(void) {
-    D_801EB1BC[SELF(PartyMember)->header.step]();
+    g_BattlePartyMode6StepRoutines[SELF(PartyMember)->header.step]();
 }
 
 MATCH void func_801DFC20(void) {
@@ -466,7 +466,7 @@ MATCH void func_801DFC20(void) {
 
 /* func_801DFC70 */
 MATCH void Battle_PartyRunMode6Step1(void) {
-    D_801EB1D4[SELF(PartyMember)->unk_03]();
+    g_BattlePartyMode6Step1PhaseRoutines[SELF(PartyMember)->unk_03]();
 }
 
 /* FAKE: a second symbol forces the separate %hi/%lo load retail has. */
@@ -653,7 +653,7 @@ MATCH void func_801E020C(void) {
 
 /* func_801E046C */
 MATCH void Battle_PartyRunMode6Step3(void) {
-    (*D_801EB1E0[SELF(PartyMember)->unk_03])();
+    (*g_BattlePartyMode6Step3PhaseRoutines[SELF(PartyMember)->unk_03])();
 }
 
 MATCH void func_801E04B0(void) {
@@ -746,7 +746,7 @@ MATCH void func_801E06EC(void) {
 
 /* func_801E0744 */
 MATCH void Battle_PartyRunMode6Step4(void) {
-    D_801EB1F4[SELF(PartyMember)->unk_03]();
+    g_BattlePartyMode6Step4PhaseRoutines[SELF(PartyMember)->unk_03]();
 }
 
 MATCH void func_801E0788(void) {
@@ -1018,7 +1018,7 @@ MATCH void func_801E10C8(void) {
 
 /* func_801E1298 */
 MATCH void Battle_PartyRunMode6Step4Phase(void) {
-    (*D_801EB210[SELF(PartyMember)->unk_04])();
+    (*g_BattlePartyMode6Step4PhaseSubRoutines[SELF(PartyMember)->unk_04])();
 }
 
 /* when no active local damage row carries the 0x2000 flag, marks the local work word, records the work
@@ -1076,7 +1076,7 @@ MATCH void func_801E13B8(void) {
 
 /* func_801E1450 */
 MATCH void Battle_PartyRunMode6Step5(void) {
-    (*D_801EB218[SELF(PartyMember)->unk_03])();
+    (*g_BattlePartyMode6Step5PhaseRoutines[SELF(PartyMember)->unk_03])();
 }
 
 /* consumes the signed counter at +0x11C against the bar at +0x88: a counter not above the bar re-arms the
@@ -1139,7 +1139,7 @@ MATCH void Battle_PartyEndHpChange(void) {
 
 /* func_801E1670 */
 MATCH void Battle_PartyRunMode7(void) {
-    (*D_801EB224[SELF(PartyMember)->header.step])();
+    (*g_BattlePartyMode7StepRoutines[SELF(PartyMember)->header.step])();
 }
 
 /* func_801E16B4 */
@@ -1212,7 +1212,7 @@ MATCH void Battle_PartyAdvanceMode(void) {
 
 /* func_801E1990 */
 MATCH void Battle_PartyRunMode8(void) {
-    (*D_801EB258[SELF(PartyMember)->header.step])();
+    (*g_BattlePartyMode8StepRoutines[SELF(PartyMember)->header.step])();
     Battle_PartyResetWhenEffectPlaying();
 }
 
@@ -1279,7 +1279,7 @@ MATCH void Battle_PartyDoNothing_801E1B5C(void) {
 
 /* func_801E1B64 */
 MATCH void Battle_PartyRunMode10(void) {
-    (*D_801EB26C[SELF(PartyMember)->header.step])();
+    (*g_BattlePartyMode10StepRoutines[SELF(PartyMember)->header.step])();
 }
 
 MATCH void func_801E1BA8(void) {
@@ -1320,7 +1320,7 @@ MATCH void func_801E1C78(void) {
 
 /* func_801E1CD8 */
 MATCH void Battle_PartyRunMode12(void) {
-    D_801EB274[SELF(PartyMember)->header.step]();
+    g_BattlePartyMode12StepRoutines[SELF(PartyMember)->header.step]();
 }
 
 MATCH void func_801E1D1C(void) {
@@ -1357,7 +1357,7 @@ MATCH void Battle_PartyResetToMode2(void) {
 
 /* func_801E1E7C */
 MATCH void Battle_PartyRunDragonFormStep(void) {
-    D_801EB27C[SELF(PartyMember)->header.step]();
+    g_BattlePartyDragonFormStepRoutines[SELF(PartyMember)->header.step]();
 }
 
 MATCH void func_801E1EC0(void) {

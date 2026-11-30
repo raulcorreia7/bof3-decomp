@@ -331,7 +331,7 @@ MATCH void func_80117B60(s32 scale) {
 
 /* func_80117BF4 */
 MATCH void Area_RunStep2(void) {
-    SYS_DISPATCH_BYTE(D_801181B4, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaStep2Routines, SELF(Actor)->header.step);
 }
 
 /* func_80117C38 */

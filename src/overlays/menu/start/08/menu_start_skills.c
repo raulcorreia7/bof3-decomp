@@ -659,7 +659,7 @@ MATCH void func_801D8BA0(void) {
 
 /* func_801D8C8C */
 MATCH void Menu_RunStartSkillsListStep(void) {
-    SYS_DISPATCH_BYTE(D_801EC4B0, g_MenuStep.state);
+    SYS_DISPATCH_BYTE(g_MenuStartSkillsListStepRoutines, g_MenuStep.state);
 }
 
 /* func_801D8CC8 */

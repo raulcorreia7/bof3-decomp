@@ -160,7 +160,7 @@ MATCH void func_801F7660(s32 x, s32 y, s32 z, u16 angle) {
 
 /* func_801F7A78 */
 MATCH void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(D_801FD5DC, D_80146872);
+    SYS_DISPATCH_BYTE(g_SceneFrameRoutines, D_80146872);
 }
 
 MATCH void func_801F7AB4(void) {

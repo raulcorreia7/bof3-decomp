@@ -12,3 +12,4 @@ UI_MessageClear = { addr = 0x801F36A0, type = "func", source = "Clears the messa
 Area_RunSubStep = { addr = 0x801F36E4, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_RunSubStep_801F3800 = { addr = 0x801F3800, type = "func", source = "dispatch table indexed by the actor unk_04" }
 g_AreaModeRoutines = { addr = 0x801F3F80, source = "table of Area_RunMode" }
+g_AreaSubStepRoutines = { addr = 0x801F4900, source = "table Area_RunSubStep dispatches by unk_04" }

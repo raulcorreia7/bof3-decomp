@@ -51,3 +51,7 @@ Area_AnswerComeBackSometime = { addr = 0x801F5B0C, type = "func", source = "Answ
 Area_StartEvent2D = { addr = 0x801F5B50, type = "func", source = "Clears the message request, then starts scene event 0x2D at step 0 once the menu selection is idle." }
 Area_DeisSpawnType37 = { addr = 0x801F5BA0, type = "func", source = "Claims a spawn slot and sets it to actor type 0x37; port routine as evidence" }
 Area_DeisInitCells = { addr = 0x801F5DD0, type = "func", source = "Sets the four cells of row 5 to code 0x50; port routine as evidence" }
+g_AreaDeisDissolveRoutines = { addr = 0x801F5F68, source = "table Area_DeisDissolveRun dispatches by its mode, step or sub-step index" }
+g_AreaDeisRayRoutines = { addr = 0x801F5F7C, source = "table Area_DeisRayRun dispatches by its mode, step or sub-step index" }
+g_AreaDeisBurstRoutines = { addr = 0x801F5F88, source = "table Area_DeisBurstRun dispatches by its mode, step or sub-step index" }
+g_AreaDeisMoteRoutines = { addr = 0x801F5FAC, source = "table Area_DeisMoteRun dispatches by its mode, step or sub-step index" }
