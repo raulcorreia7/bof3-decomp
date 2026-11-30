@@ -39,9 +39,9 @@ Boss_RunBattleEventSet3 = { addr = 0x800C2714, type = "func", source = "Handles 
 Boss_ChooseBattleEndingSet3 = { addr = 0x800C2820, type = "func", source = "Chooses how the boss battle of boss018 (set 3) ends: the ending hook (g_BattleChooseEndingHook) of this set." }
 Boss_EndBattleSet3 = { addr = 0x800C292C, type = "func", source = "Ends the boss battle of boss018 (set 3) (g_BattleEndHook): when bit 0x4000 of the halfword at D_801EB6B2 is clear, runs Battle_CopyActorEntry and Battle_ShowActorEntry for battle slot 2; always runs both for slots 3 and 4." }
 Boss_SetCharacterId = { addr = 0x800C2A40, type = "func", source = "the body stores into g_Game.members[0].chr.character_id" }
-g_BossModeRoutines = { addr = 0x800C2CAC, source = "table of Boss_RunMode" }
-g_BossEnemyScriptModeRoutines = { addr = 0x800C2CDC, source = "table of Boss_EnemyScriptMode" }
-g_BossStepRoutines = { addr = 0x800C2DAC, source = "table Boss_RunStep dispatches by its mode, step or sub-step index" }
+g_BossModeHandlers = { addr = 0x800C2CAC, source = "table of Boss_RunMode" }
+g_BossEnemyScriptModeHandlers = { addr = 0x800C2CDC, source = "table of Boss_EnemyScriptMode" }
+g_BossStepHandlers = { addr = 0x800C2DAC, source = "table Boss_RunStep dispatches by its mode, step or sub-step index" }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory.", alias = true }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory.", alias = true }
 Battle_EndToArea = { addr = 0x801DDF28, type = "func", source = "Ends the battle without a result panel: sets the battle phase to the result mode at step 3, which reloads the party sprites and the area audio and hands the scene back to its script.", alias = true }

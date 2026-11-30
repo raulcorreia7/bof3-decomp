@@ -6,6 +6,6 @@
 #include "overlays/boss/boss.h"
 
 extern u16      D_800C199C[];
-extern Callback g_BossModeRoutines[];
+extern Callback g_BossModeHandlers[];
 
 #endif

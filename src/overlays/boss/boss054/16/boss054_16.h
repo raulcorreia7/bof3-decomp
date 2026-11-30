@@ -8,22 +8,22 @@
 #include "overlays/battle/battle.h"
 #include "battle/records.h"
 
-typedef struct Boss054ModeRoutines {
+typedef struct Boss054ModeHandlers {
     Callback modes[10];
-} Boss054ModeRoutines;
+} Boss054ModeHandlers;
 
-ASSERT_OFFSET(Boss054ModeRoutines, modes, 0x00);
-ASSERT_SIZE(Boss054ModeRoutines, 0x28);
+ASSERT_OFFSET(Boss054ModeHandlers, modes, 0x00);
+ASSERT_SIZE(Boss054ModeHandlers, 0x28);
 
-extern Boss054ModeRoutines D_800C1804;
+extern Boss054ModeHandlers D_800C1804;
 
 extern StepHandlers3 D_800C182C;
 extern u8            D_800C2078[];
 extern u16           D_800C2084[];
 /* D_800C2090 */
-extern Callback      g_BossModeRoutines[];
+extern Callback      g_BossModeHandlers[];
 /* D_800C20C0 */
-extern Callback      g_BossEnemyScriptModeRoutines[];
+extern Callback      g_BossEnemyScriptModeHandlers[];
 
 extern BattleEffect* D_801EC2E0;
 extern u8            g_BossEnemyScript[];
