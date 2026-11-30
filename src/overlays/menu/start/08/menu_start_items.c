@@ -5,7 +5,8 @@
 /* gcc 2.7.2 needs the declaration form to emit the direct symbol store this function matched with. */
 extern volatile u8 D_80148594; /* local: volatile access; the shared copy is plain */
 
-MATCH void func_801D2D74(void) {
+/* func_801D2D74 */
+MATCH void Menu_StatsClosePanels(void) {
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].active = 0;
     D_80148504.active                                = 0;
     g_UIPanelTasks[14].active                        = 0;
@@ -22,7 +23,7 @@ MATCH void Menu_RunItems(void) {
 /* func_801D2DE8 */
 MATCH void Menu_ItemsOpen(void) {
     Menu_DrawClutStrip(g_WindowClut);
-    func_801D4884();
+    Menu_ItemsOpenPanels();
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     D_801ED618 = 0;
     D_80148654 = 5;
@@ -299,7 +300,7 @@ MATCH void Menu_ItemsClose(void) {
     count    = *counter - 1;
     *counter = count;
     if (count == 0) {
-        func_801D528C();
+        Menu_ItemsClosePanels();
         i     = 0;
         value = 3;
         for (; i < Party_CountOrder(PARTY_ORDER_FIELD); i++) {
@@ -715,7 +716,8 @@ MATCH void Menu_ItemsWaitUse(void) {
     Menu_DrawClutStrip(g_WindowClut);
 }
 
-MATCH void func_801D4884(void) {
+/* func_801D4884 */
+MATCH void Menu_ItemsOpenPanels(void) {
     u8* ptr = &D_801484BC;
     u8  value;
 
@@ -1005,7 +1007,8 @@ MATCH void Menu_ItemSortEquippableFirst(void) {
     }
 }
 
-MATCH void func_801D528C(void) {
+/* func_801D528C */
+MATCH void Menu_ItemsClosePanels(void) {
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].active = 0;
     D_80148504.active                                = 0;
     g_UIPanelTasks[14].active                        = 0;
@@ -1016,23 +1019,26 @@ MATCH void Menu_RunEquip(void) {
     SYS_DISPATCH_BYTE(g_MenuEquipStepHandlers, g_MenuStep.sub_step);
 }
 
-MATCH void func_801D52E8(void) {
+/* func_801D52E8 */
+MATCH void Menu_EquipOpen(void) {
     Menu_DrawClutStrip(g_WindowClut);
-    func_801D667C();
+    Menu_EquipOpenPanels();
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     D_801ED620 = 0;
     D_80148654 = 5;
     D_80148651 += 1;
 }
 
-MATCH void func_801D5348(void) {
+/* func_801D5348 */
+MATCH void Menu_EquipOpenWait(void) {
     u8* timer;
     u8  count;
 
     ETC_TICK_SCENE_TIMER();
 }
 
-MATCH void func_801D53AC(void) {
+/* func_801D53AC */
+MATCH void Menu_EquipChooseCommand(void) {
     s32 pressed;
     u8  old;
 
@@ -1404,7 +1410,7 @@ MATCH void func_801D62AC(void) {
     cell_value = *cell + 1;
     *cell      = cell_value;
     if ((cell_value & BYTE_MASK) == 4) {
-        func_801D71EC();
+        Menu_EquipClosePanels();
         i   = 0;
         off = 0x90;
         while (i < (Party_CountOrder(PARTY_ORDER_FIELD) & BYTE_MASK)) {
@@ -1512,7 +1518,8 @@ MATCH void Menu_SwapBytes_801D6668(u8* first, u8* second) {
     Menu_SwapEntries(first, second);
 }
 
-MATCH void func_801D667C(void) {
+/* func_801D667C */
+MATCH void Menu_EquipOpenPanels(void) {
     MenuPanelTask* panel;
 
     panel         = &g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION];
@@ -1740,7 +1747,8 @@ MATCH bool Menu_EquipClearSelectedSlot(void) {
     return 0;
 }
 
-MATCH void func_801D71EC(void) {
+/* func_801D71EC */
+MATCH void Menu_EquipClosePanels(void) {
     D_80148504.active         = 0;
     g_UIPanelTasks[14].active = 0;
 }

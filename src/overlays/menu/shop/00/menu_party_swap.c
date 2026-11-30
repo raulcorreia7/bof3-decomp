@@ -124,7 +124,7 @@ MATCH void Menu_PartySwapOpenWait(void) {
     u8* counter;
     u8  count;
 
-    func_801DF6A8();
+    Menu_PartySwapDrawRows();
     if (WINDOW_EFFECT_IDLE()) {
         counter          = &g_MenuStep.sub_step;
         count            = *counter;
@@ -139,7 +139,7 @@ MATCH void Menu_PartySwapSlideIn(void) {
     u8  count;
 
     Menu_DrawClutStrip(g_WindowClut);
-    func_801DEE64();
+    Menu_PartySwapSlideRows();
     timer = &D_80148654;
     if (TIMER_EXPIRED(*timer)) {
         count      = D_80148651;
@@ -157,7 +157,7 @@ MATCH void Menu_PickPartyMember(void) {
     u8  count;
     u8  result;
 
-    func_801DF6A8();
+    Menu_PartySwapDrawRows();
     if (D_801E6254 == GAME_NONE) {
         UI_TextDraw(26, 20, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(MSG_AREA175_PICK_ITEM));
     } else {
@@ -224,7 +224,7 @@ MATCH void Menu_PickPartyMember(void) {
             D_8014865D   = chosen_index;
             return;
         }
-        result     = func_801DF478();
+        result     = Menu_PartySwapApply();
         D_801E6254 = result;
         SND_SEPlay(result == GAME_NONE ? EMI_SE_ID(SND_BANK_COMMON, 3) : EMI_SE_ID(SND_BANK_COMMON, 7));
         D_8014865A = 0x7F;
@@ -257,12 +257,12 @@ MATCH void Menu_PartySwapReplaceOpen(void) {
     u8 count;
 
     if (WINDOW_EFFECT_IDLE()) {
-        func_801DF90C();
+        Menu_PartySwapClearScreen();
         count      = D_80148652;
         D_80148654 = 2;
         D_80148652 = count + 1;
     } else {
-        func_801DF6A8();
+        Menu_PartySwapDrawRows();
     }
 }
 
@@ -272,7 +272,7 @@ MATCH void Menu_PartySwapReplaceWait(void) {
     volatile u8* timer = &D_80148654;
     u8           count;
 
-    func_801DF90C();
+    Menu_PartySwapClearScreen();
     count  = *timer - 1;
     *timer = count;
     if (count == 0) {
@@ -296,7 +296,7 @@ MATCH void Menu_PartySwapReplaceChoose(void) {
     /* FAKE: the member reads need no spill slots; retail reserves 8 bytes. */
     FAKE_STACK_PADS(u8, 8);
 
-    func_801DF90C();
+    Menu_PartySwapClearScreen();
     party = g_SaveData.party.order[0];
     actor = &g_Game.members[0].chr.character_id;
     mode  = actor[0];
@@ -391,7 +391,8 @@ MATCH void Menu_PartySwapReplaceEnd(void) {
     }
 }
 
-MATCH void func_801DEE64(void) {
+/* func_801DEE64 */
+MATCH void Menu_PartySwapSlideRows(void) {
     u8  count;
     u8  slot;
     u8  id;
@@ -489,7 +490,8 @@ MATCH void Menu_SwapBytes_801DF464(u8* first, u8* second) {
     Menu_SwapEntries(first, second);
 }
 
-MATCH s32 func_801DF478(void) {
+/* func_801DF478 */
+MATCH s32 Menu_PartySwapApply(void) {
     u8  field_id;
     u8  standby_id;
     u8  slot;
@@ -535,7 +537,8 @@ MATCH s32 func_801DF478(void) {
     return 0xFF;
 }
 
-MATCH void func_801DF6A8(void) {
+/* func_801DF6A8 */
+MATCH void Menu_PartySwapDrawRows(void) {
     u8* cell;
     u8  count;
     u8  record;
@@ -579,6 +582,7 @@ MATCH void func_801DF6A8(void) {
     Menu_DrawCursorFrame(MEM(u16, cell), MEM(u16, cell + 2), x, y, 1, 6);
 }
 
-MATCH void func_801DF90C(void) {
+/* func_801DF90C */
+MATCH void Menu_PartySwapClearScreen(void) {
     MenuClearScreenTile();
 }

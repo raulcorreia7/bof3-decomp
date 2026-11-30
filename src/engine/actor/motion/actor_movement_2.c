@@ -63,11 +63,11 @@ MATCH void func_801B146C(void) {
     }
     level_flag = g_Game.current->u.field.counter.unsigned_value;
     if (!(g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP)) {
-        func_801C3828();
+        Party_RegenHPByEquipment();
     }
     Party_TickConfusion();
     Party_FloorDamageUpdate();
-    if (!(func_801C3790(0) & BYTE_MASK) && !(func_801C37DC(0) & BYTE_MASK) && !(Party_StartCellWalk() & BYTE_MASK)) {
+    if (!(Party_TestFloorDamageHeavy(0) & BYTE_MASK) && !(Party_TestFloorDamageMedium(0) & BYTE_MASK) && !(Party_StartCellWalk() & BYTE_MASK)) {
         if (Party_StartFallThrough() & BYTE_MASK) {
             work_b = SELF(Actor);
             Area_CellSetPalette(COORD_INT(work_b->pos.x), COORD_INT(work_b->pos.y));

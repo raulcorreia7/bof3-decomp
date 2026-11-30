@@ -35,7 +35,7 @@ typedef struct SceneSample {
 
 ASSERT_SIZE(SceneSample, 0x28); /* the same 0x28 row as area108's SceneSampleTrack */
 
-/* Field-space endpoints passed by value to func_801F78EC. */
+/* Field-space endpoints passed by value to Scene_DrawLine. */
 typedef struct SceneLinePoint {
     s32   x;
     s32   y;
@@ -47,7 +47,7 @@ ASSERT_OFFSET(SceneLinePoint, y, 0x04);
 ASSERT_OFFSET(SceneLinePoint, z, 0x08);
 ASSERT_SIZE(SceneLinePoint, 0x0C);
 
-/* Scene effects: func_801F7134 draws the actor-relative sprite; func_801F78EC draws its field-space lines and Scene_DrawTriangle its rotated triangles. */
+/* Scene effects: Scene_ChapterFadeDraw draws the actor-relative sprite; Scene_DrawLine draws its field-space lines and Scene_DrawTriangle its rotated triangles. */
 typedef struct SceneEffect {
     u8             pad_00[0x1];
     /* 0x01 */ u8  step; /* the scenario step byte */
@@ -73,7 +73,7 @@ typedef struct SceneEffect {
     u8             pad_40[0x14];
     u32            unk_54;
     u8             pad_58[0x5];
-    RGBU8          color;     /* +0x5D..0x5F: setRGB0 source, func_801F7134 and func_801F8BCC */
+    RGBU8          color;     /* +0x5D..0x5F: setRGB0 source, Scene_ChapterFadeDraw and func_801F8BCC */
     /* 0x60 */ s32 projected; /* RotTransPers depth result */
     Angle3         angle;
 } SceneEffect;
@@ -91,7 +91,7 @@ ASSERT_OFFSET(SceneEffect, angle, 0x64);
 /* The payload prologue at 0x801F6C00: the type-0 EMI loader compares the
  * first word with the archive TOC's cached first word
  * (@source: wiki:formats/emi); the second word holds the line colour:
- * func_801F7670 reads its first three bytes (D_801F6C04..D_801F6C06). */
+ * Scene_TraceLinesDraw reads its first three bytes (D_801F6C04..D_801F6C06). */
 typedef struct Scene00OverlayHeader {
     OverlayHeader overlay;
     u32           unk_04; /* 0x04; the first three bytes are the line colour (D_801F6C04) */
@@ -101,7 +101,7 @@ ASSERT_OFFSET(Scene00OverlayHeader, overlay, 0x00);
 ASSERT_OFFSET(Scene00OverlayHeader, unk_04, 0x04);
 ASSERT_SIZE(Scene00OverlayHeader, 8);
 
-/* The scenario line colour, copied from D_801F6C04 and passed to func_801F78EC by value. */
+/* The scenario line colour, copied from D_801F6C04 and passed to Scene_DrawLine by value. */
 
 /* The shared table block at 0x801FC980..0x801FCA84, read through several overlapping views: g_SceneActorModeHandlers and its sub-tables at +0x08, +0x1C, +0x2C and +0x54 are state-handler pointer arrays. */
 typedef struct Scene00Tables {
@@ -176,7 +176,8 @@ extern u8                D_801FCA65[];
 extern SceneSampleEffect g_SceneEffect;
 
 void func_80164020();
-void func_801F7CF0(void);
+/* func_801F7CF0 */
+void Scene_BladesGrowFans4(void);
 void func_801F8D70(void);
 /* func_801FA7D8 */
 void Scene_DaunaMineWhelpPart1Run(void);

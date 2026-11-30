@@ -640,7 +640,7 @@ MATCH void Battle_CastDepress(void) {
 MATCH void Battle_CastKyrie(void) {
     u8 battler;
 
-    if (func_800A3C9C(g_Battle.active_battler, g_Battle.target) == 0) {
+    if (Battle_RollKyrieHit(g_Battle.active_battler, g_Battle.target) == 0) {
         battler = LOBU(g_Battle.target);
         if (BATTLER_IS_PLAYER(battler)) {
             g_Battle.target_record->hp_change = g_Game.members[battler].chr.hp;
@@ -801,7 +801,8 @@ MATCH void func_800A250C(void) {
     }
 }
 
-MATCH void func_800A2560(void) {
+/* func_800A2560 */
+MATCH void Battle_LeechPowerDrain(void) {
     g_Battle.action_type = BATTLE_ACTION_ABILITY;
     g_Battle.action_id   = ABILITY_LEECH_POWER;
     Battle_DrainAP();

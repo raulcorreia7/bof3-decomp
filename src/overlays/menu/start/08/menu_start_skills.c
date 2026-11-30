@@ -1,7 +1,8 @@
 /* The skill screen of the start menu: the order list, the pack and the sort by cost. */
 #include "start_08.h"
 
-MATCH void func_801D72B0(void) {
+/* func_801D72B0 */
+MATCH void Menu_SkillsOpenWait(void) {
     u8* timer;
     u8  count;
 
@@ -9,7 +10,8 @@ MATCH void func_801D72B0(void) {
 }
 
 /* Runs the command-row cursor of the start menu. */
-MATCH void func_801D7314(void) {
+/* func_801D7314 */
+MATCH void Menu_SkillsChooseCommand(void) {
     s32 buttons;
     u8  old;
 
@@ -414,7 +416,8 @@ MATCH void func_801D8188(void) {
     }
 }
 
-MATCH void func_801D8354(void) {
+/* func_801D8354 */
+MATCH void Menu_RunSkillsSubStep(void) {
     SYS_DISPATCH_BYTE(D_801EC498, g_MenuStep.state);
 }
 
@@ -633,7 +636,7 @@ MATCH void func_801D8BA0(void) {
     cell_value = *cell - 1;
     *cell      = cell_value;
     if (!(cell_value & BYTE_MASK)) {
-        func_801D96D4();
+        Menu_SkillsClosePanels();
         i   = 0;
         off = 0x90;
         while (i < (Party_CountOrder(PARTY_ORDER_FIELD) & BYTE_MASK)) {
@@ -666,7 +669,7 @@ MATCH void Menu_SkillsListOpen(void) {
     counter = &D_80148654;
     *counter -= 1;
     if (*counter == 0) {
-        func_801D9664();
+        Menu_SkillsListOpenPanel();
         g_BattleListCursor              = D_801ED891;
         g_UIPanelTasks[17].v.rows.first = D_801ED890;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
@@ -984,7 +987,8 @@ MATCH void Menu_SortSkillsAscending(void) {
     }
 }
 
-MATCH void func_801D9664(void) {
+/* func_801D9664 */
+MATCH void Menu_SkillsListOpenPanel(void) {
     g_UIPanelTasks[17].panel         = 6;
     g_UIPanelTasks[17].mode          = 0x14;
     g_UIPanelTasks[17].state         = 2;
@@ -1000,7 +1004,8 @@ MATCH void func_801D9664(void) {
 /* gcc 2.7.2 needs the declaration form to emit the direct symbol store this function matched with. */
 extern volatile u8 D_80148594; /* local: volatile access; the shared copy is plain */
 
-MATCH void func_801D96D4(void) {
+/* func_801D96D4 */
+MATCH void Menu_SkillsClosePanels(void) {
     D_80148504.active         = 0;
     g_UIPanelTasks[14].active = 0;
     D_8014854C                = 0;

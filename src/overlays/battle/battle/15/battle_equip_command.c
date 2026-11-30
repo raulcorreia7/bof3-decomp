@@ -462,11 +462,13 @@ MATCH void Battle_CancelEquipItem(void) {
     g_Battle.ui_mode          = 0;
 }
 
-MATCH void func_8009A590(void) {
+/* func_8009A590 */
+MATCH void Battle_RunEquipCommandMode(void) {
     D_800B44A0[g_Battle.ui_mode]();
 }
 
-MATCH void func_8009A5CC(void) {
+/* func_8009A5CC */
+MATCH void Battle_SetItemCommandTarget(void) {
     u16 packed;
     u32 flags;
 

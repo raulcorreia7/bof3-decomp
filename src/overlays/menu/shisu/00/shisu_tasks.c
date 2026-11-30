@@ -1,7 +1,8 @@
 /* The shisu base and topping steps and the panel tasks of the shisu menu. */
 #include "shisu_00.h"
 
-MATCH void func_801D2ADC(void) {
+/* func_801D2ADC */
+MATCH void Shisu_UpdateToppingScale(void) {
     u8  saved[3];
     s8  shade;
     u8* green;
@@ -51,10 +52,11 @@ MATCH void Shisu_TurnBaseRight(void) {
 
     value = &g_ShisuBaseAngle;
     *value += 0x20;
-    func_801D2978();
+    Shisu_UpdateBaseScale();
 }
 
-MATCH void func_801D2C84(void) {
+/* func_801D2C84 */
+MATCH void Shisu_TurnBaseStep(void) {
     s32* value = &g_ShisuBaseAngle;
 
     if ((*value & 0xFFF) != 0) {
@@ -63,7 +65,7 @@ MATCH void func_801D2C84(void) {
     } else {
         D_801DA04E = 1;
     }
-    func_801D2978();
+    Shisu_UpdateBaseScale();
 }
 
 /* func_801D2CE4 */
@@ -80,11 +82,12 @@ MATCH void Shisu_DropBase(void) {
     } else {
         D_801DA04E = 0;
     }
-    func_801D2978();
+    Shisu_UpdateBaseScale();
 }
 
-MATCH void func_801D2D88(void) {
-    func_801D2978();
+/* func_801D2D88 */
+MATCH void Shisu_BaseHold(void) {
+    Shisu_UpdateBaseScale();
 }
 
 /* func_801D2DA8 */
@@ -102,10 +105,11 @@ MATCH void Shisu_TurnToppingLeft(void) {
 
     value = &g_ShisuToppingAngle;
     *value -= 0x20;
-    func_801D2ADC();
+    Shisu_UpdateToppingScale();
 }
 
-MATCH void func_801D2E20(void) {
+/* func_801D2E20 */
+MATCH void Shisu_TurnToppingStep(void) {
     s32* value = &g_ShisuToppingAngle;
 
     if ((*value & 0xFFF) != 0) {
@@ -114,10 +118,11 @@ MATCH void func_801D2E20(void) {
     } else {
         D_801DA0C6 = 1;
     }
-    func_801D2ADC();
+    Shisu_UpdateToppingScale();
 }
 
-MATCH void func_801D2E80(void) {
+/* func_801D2E80 */
+MATCH void Shisu_ToppingFall(void) {
     s32* follow;
     s32  target;
     s32  delta;
@@ -132,11 +137,12 @@ MATCH void func_801D2E80(void) {
     } else {
         D_801DA0C6 = 0;
     }
-    func_801D2ADC();
+    Shisu_UpdateToppingScale();
 }
 
-MATCH void func_801D2F48(void) {
-    func_801D2ADC();
+/* func_801D2F48 */
+MATCH void Shisu_ToppingHold(void) {
+    Shisu_UpdateToppingScale();
 }
 
 /* func_801D2F68 */
@@ -145,7 +151,7 @@ MATCH void Shisu_TurnToppingRight(void) {
 
     value = &g_ShisuToppingAngle;
     *value += 0x20;
-    func_801D2ADC();
+    Shisu_UpdateToppingScale();
 }
 
 /* func_801D2F9C */

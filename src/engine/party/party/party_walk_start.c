@@ -155,7 +155,8 @@ MATCH void func_801C3154(void) {
     }
 }
 
-MATCH void func_801C3204(void) {
+/* func_801C3204 */
+MATCH void Party_SetFieldFlagsByStatus(void) {
     u8 index;
 
     index = g_Game.current->character_index;
@@ -300,21 +301,24 @@ MATCH s32 Party_StartFloorDamage(s32 wanted_code, s32 damage_index, s32 find_fac
     return 1;
 }
 
-MATCH bool func_801C3790(s32 mode_byte) {
+/* func_801C3790 */
+MATCH bool Party_TestFloorDamageHeavy(s32 mode_byte) {
     if ((g_Game.flags & 0x400) == 0) {
         return (Party_StartFloorDamage(0x89, PARTY_FLOOR_DAMAGE_HP_HEAVY, mode_byte & BYTE_MASK) & BYTE_MASK) != 0;
     }
     return 0;
 }
 
-MATCH bool func_801C37DC(s32 mode_byte) {
+/* func_801C37DC */
+MATCH bool Party_TestFloorDamageMedium(s32 mode_byte) {
     if ((g_Game.flags & 0x400) == 0) {
         return (Party_StartFloorDamage(0x8A, 1, mode_byte & BYTE_MASK) & BYTE_MASK) != 0;
     }
     return 0;
 }
 
-MATCH void func_801C3828(void) {
+/* func_801C3828 */
+MATCH void Party_RegenHPByEquipment(void) {
     if (Char_CountEquipped(g_Game.current->character_index, EQUIP_GROUP_ACCESSORY, 0x16) & BYTE_MASK) {
         Char_HPAdd(1, g_Game.current->chr.character_id);
     }

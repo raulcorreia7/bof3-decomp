@@ -39,7 +39,7 @@ MATCH bool func_801C7064(s32 x, s32 y, s32 reach, s32 height) {
 
         base_x = x + prev;
         base_y = y + step;
-        func_801C71C4(halves, base_x, base_y, Area_HeightSample(base_x, base_y) << 0x10);
+        Area_ProjectPosition(halves, base_x, base_y, Area_HeightSample(base_x, base_y) << 0x10);
         if (halves[0] >= SCREEN_WIDTH) {
             return 0;
         }
@@ -54,17 +54,19 @@ MATCH bool func_801C7064(s32 x, s32 y, s32 reach, s32 height) {
     } while ((count & BYTE_MASK) < 4);
     base_x = x + prev;
     base_y = y + step;
-    func_801C71C4(halves, base_x, base_y, Area_HeightSample(base_x, base_y) << 0x10);
+    Area_ProjectPosition(halves, base_x, base_y, Area_HeightSample(base_x, base_y) << 0x10);
     return ((s16)halves[1] - (height & BYTE_MASK)) >= 8;
 }
 
-MATCH s16 func_801C7188(s16 value) {
+/* func_801C7188 */
+MATCH s16 Area_AbsDelta(s16 value) {
     if (value < 0)
         return -value;
     return value;
 }
 
-MATCH s32 func_801C71AC(s32 delta) {
+/* func_801C71AC */
+MATCH s32 Area_SignOfDelta(s32 delta) {
     s32 v0;
     s32 v1;
 

@@ -1,6 +1,6 @@
 #include "battle_15.h"
 
-StepHandlers3 D_80096994                          = {func_800AD2EC, func_800AD434, Battle_EndEffect};
+StepHandlers3 D_80096994                          = {func_800AD2EC, Battle_GeneIconRun, Battle_EndEffect};
 StepHandlers3 D_800969A0                          = {func_800AD71C, func_800AD808, Battle_EndEffect_800AD9AC};
 StepHandlers3 D_800969AC                          = {func_800ADA4C, func_800ADB74, Battle_EndEffect_800ADCA4};
 StepHandlers3 g_BattleCommandGridIconStepHandlers = {func_800ADD44, Battle_CommandGridIconUpdate, Battle_EndEffect_800ADF9C};

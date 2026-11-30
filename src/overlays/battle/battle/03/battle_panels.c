@@ -142,7 +142,8 @@ MATCH void Battle_DrawMessagePanelFrame(s32 x, s32 y) {
     BattleDrawPanelFrame(x, y, 3, 8, 9, 0x115);
 }
 
-MATCH void func_801D8090(s32 x, s32 y) {
+/* func_801D8090 */
+MATCH void Battle_DrawSmallPanelFrame(s32 x, s32 y) {
     BattleDrawPanelFrame(x, y, 6, 4, 5, 0x45);
 }
 

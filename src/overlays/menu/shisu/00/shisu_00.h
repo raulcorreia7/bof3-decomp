@@ -118,13 +118,17 @@ extern const char g_MenuInventoryCountFormat[];
 
 void        Menu_DrawFormationPreview(u16 x, u16 y, u8 index, u8 blink, s32 angle);
 void        Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
+/* func_801AF494 */
+/* func_801D1D1C */
+extern void Shisu_OpenPanels(void);
 /* func_801AF930 */
 void        UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u8 cost, u8 flags);
-/* func_801AF494 */
-extern void func_801D1D1C(void);
-extern void func_801D1E34(void);
-extern void func_801D2978(void);
-extern void func_801D2ADC(void);
+/* func_801D1E34 */
+extern void Shisu_ClosePanels(void);
+/* func_801D2978 */
+extern void Shisu_UpdateBaseScale(void);
+/* func_801D2ADC */
+extern void Shisu_UpdateToppingScale(void);
 /* func_801D2C0C */
 extern void Shisu_RunBase(void);
 /* func_801D2DA8 */
@@ -171,10 +175,13 @@ extern s16              D_80148364;
 extern u8               D_8014839C;
 /* Shisu_CountIngredients */
 extern void             Shisu_CountIngredients(void);
-extern s32              func_801D1E60(void);
-extern u8               func_801D1EE8(void);
+/* func_801D1E60 */
+extern s32              Shisu_GetToppingSize(void);
+/* func_801D1EE8 */
+extern u8               Shisu_ScoreDish(void);
 extern void             func_801D2308(void* record);
-extern void             func_801D27BC(void);
+/* func_801D27BC */
+extern void             Shisu_InitModels(void);
 /* D_801DA028 */
 extern ShisuIngredients g_ShisuIngredients;
 extern s32              D_801DA034;
@@ -194,7 +201,7 @@ extern Actor            D_801DA0C0;
 extern u8               D_801DA0C6;
 extern s32              D_801DA0FC;
 extern u32              g_ShisuToppingScale;
-/* kept: func_801D2ADC reads the tint bytes as three globals; one array shares their base register and leaves it eight bytes short. */
+/* kept: Shisu_UpdateToppingScale reads the tint bytes as three globals; one array shares their base register and leaves it eight bytes short. */
 extern s8               g_ShisuTopping[3];
 extern u8               g_ShisuToppingR;
 extern u8               g_ShisuToppingG;

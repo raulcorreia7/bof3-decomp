@@ -1,9 +1,10 @@
 /* scena13: one object of the overlay link; its role is not known yet. */
 #include "scena13_00.h"
 
-static void func_801F9E70(u16 phase);
+static void Scene_PulseVoiceVolume(u16 phase);
 
-MATCH static void func_801F9570(void) {
+/* func_801F9570 */
+MATCH static void Scene_Mode4Run(void) {
     u8* state;
 
     switch (g_ScenarioState.step) {
@@ -123,7 +124,8 @@ MATCH static void func_801F9570(void) {
     }
 }
 
-MATCH static void func_801F9A44(void) {
+/* func_801F9A44 */
+MATCH static void Scene_Mode5Run(void) {
     u8   index;
     u32  angle;
     u32* angle_cell;
@@ -138,7 +140,7 @@ MATCH static void func_801F9A44(void) {
             g_ScenarioState.step = 1;
             break;
         case 1:
-            func_801F9E70(D_80147B5C & 0xFFF);
+            Scene_PulseVoiceVolume(D_80147B5C & 0xFFF);
             g_ScenarioState.step = 2;
             break;
         case 2:
@@ -148,11 +150,11 @@ MATCH static void func_801F9A44(void) {
             if (g_PadStates[0].held & PADLright) {
                 angle += 0x10;
                 *angle_cell = angle;
-                func_801F9E70(angle & ANGLE_MASK);
+                Scene_PulseVoiceVolume(angle & ANGLE_MASK);
             } else if (g_PadStates[0].held & PADLleft) {
                 angle -= 0x10;
                 *angle_cell = angle;
-                func_801F9E70(angle & ANGLE_MASK);
+                Scene_PulseVoiceVolume(angle & ANGLE_MASK);
             }
             if (g_PadStates[0].pressed & PADRdown) {
                 g_ScenarioState.step = 3;
@@ -260,7 +262,8 @@ MATCH static void func_801F9A44(void) {
     }
 }
 
-MATCH static void func_801F9E70(u16 phase) {
+/* func_801F9E70 */
+MATCH static void Scene_PulseVoiceVolume(u16 phase) {
     s16 volume;
     s32 wave;
 

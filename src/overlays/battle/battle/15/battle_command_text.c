@@ -10,7 +10,7 @@ Callback g_BattleAbilityCommandStepHandlers[17] = {
     Battle_ResetSelectionLatch,      Battle_SetPhaseStep};
 Callback  g_BattleExamineStepHandlers[4]        = {Battle_StartExamineTarget, Battle_SelectExamineEnemyTarget, Battle_ConfirmExamine, Battle_CancelExamine};
 Callback  g_BattleItemCommandStepHandlers[12]   = {Battle_RunItemCommandMode,         Battle_SelectItem,         Battle_ResetItemSelection, Battle_RouteItemTarget,  Battle_RunItemTargetMode,
-                                                   Battle_RunItemTargetSideMode,      Battle_RunEquipChoiceMode, Battle_RouteEquipItem,     Battle_RunEquipItemMode, func_8009A590,
+                                                   Battle_RunItemTargetSideMode,      Battle_RunEquipChoiceMode, Battle_RouteEquipItem,     Battle_RunEquipItemMode, Battle_RunEquipCommandMode,
                                                    Battle_AddMessageAndStep_800983C4, Battle_StartItemCommand};
 Callback  g_BattleItemTargetModeHandlers[5]     = {Battle_StartItemTarget, Battle_SelectItemEnemyTarget, Battle_SelectItemPartyTarget, Battle_ConfirmItem, Battle_CancelItem};
 Callback  g_BattleItemTargetSideModeHandlers[4] = {Battle_SetItemTargetSide, Battle_ToggleItemTargetSide, Battle_ConfirmItem, Battle_CancelItem};
@@ -172,7 +172,7 @@ Callback  g_BattleItemEffects[130]       = {Battle_DealNoDamage,
                                             Battle_CastDeath,
                                             Battle_CastDragonBreath,
                                             func_800A250C,
-                                            func_800A2560,
+                                            Battle_LeechPowerDrain,
                                             Battle_CastDemonbane,
                                             Battle_CastParalyzer,
                                             func_800A26F0};
