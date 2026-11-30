@@ -434,7 +434,6 @@ void func_801EEEC8(void);
 void func_801EEF38(void);
 void func_801EF240(void);
 void func_801EFA48(void);
-void func_801F0068(void);
 
 void func_801F006C(void);
 
@@ -472,7 +471,6 @@ u32  func_800AF6B8(u32, u32, s32, u32);
 void func_801EED38();
 void func_801EF174();
 void func_801EF250();
-void func_801EF338();
 void func_801F07A8(void);
 void Effect_SetActorMatrixRolled();
 void func_801EF724();
