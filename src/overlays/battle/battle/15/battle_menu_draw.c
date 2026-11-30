@@ -63,7 +63,7 @@ MATCH void Battle_ApPanelSlideIn(void) {
 
     Battle_DrawApPanel();
     panel = BATTLE_PANEL_TASK;
-    if (panel->v.ap.mode == 0) {
+    if (panel->selection.mode == 0) {
         if (panel->x.signed_value < 0x43) {
             panel->x.signed_value = 0x42;
         } else {
@@ -84,7 +84,7 @@ MATCH void Battle_ApPanelSlideOut(void) {
 
     Battle_DrawApPanel();
     panel = BATTLE_PANEL_TASK;
-    if (panel->v.ap.mode == 0) {
+    if (panel->selection.mode == 0) {
         if (panel->x.signed_value < 0x142) {
             panel->x.signed_value += 0x20;
             return;
