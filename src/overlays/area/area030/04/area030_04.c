@@ -3760,7 +3760,7 @@ MATCH void Fishing_ReadyWait(void) {
     u8* scratch;
 
     if (g_SpawnedActors[3].header.mode == 6) {
-        scratch = SELF_BYTES;
+        scratch = SELF(u8);
         scratch[3]++;
     }
 }
@@ -6496,7 +6496,7 @@ MATCH void func_801E01DC(void) {
  * >= 10. */
 MATCH void func_801E023C(void) {
     if (D_80145E93[0] >= 10u) {
-        *SELF_BYTES = 0u;
+        *SELF(u8) = 0u;
     }
 }
 
