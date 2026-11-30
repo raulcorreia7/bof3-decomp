@@ -23,7 +23,7 @@ static void Fairy_DrawRoomIcon(s16 x, s16 y, u8 icon);
 /* The scene entry: the commu step byte selects the step handler. */
 /* func_801D0C2C */
 MATCH static void Fairy_Commu01Run(void) {
-    SYS_DISPATCH_BYTE(g_Commu01StepRoutines, D_801F294C);
+    SYS_DISPATCH_BYTE(g_Commu01StepHandlers, D_801F294C);
 }
 
 /* Puts the cell cursor on the idle fairies and shows the overview message. */
@@ -89,13 +89,13 @@ MATCH static void Fairy_Commu01PickCell(void) {
 /* Runs the handler the saved cursor zone selects. */
 /* func_801D0E44 */
 MATCH static void Fairy_Commu01DispatchMode(void) {
-    SYS_DISPATCH_BYTE(g_Commu01Step2StepRoutines, g_FairySavedCursorZone);
+    SYS_DISPATCH_BYTE(g_Commu01Step2StepHandlers, g_FairySavedCursorZone);
 }
 
 /* Runs the move handler the sub-step selects. */
 /* func_801D0E80 */
 MATCH static void Fairy_Commu01DispatchMove(void) {
-    SYS_DISPATCH_BYTE(g_Commu01MoveStepRoutines, D_801F294D);
+    SYS_DISPATCH_BYTE(g_Commu01MoveStepHandlers, D_801F294D);
 }
 
 /* Moves the cursor among the active jobs of the selected job type and draws the job box. */
@@ -209,7 +209,7 @@ MATCH static void Fairy_Commu01PickTarget(void) {
 /* Runs the room handler the sub-step selects. */
 /* func_801D1328 */
 MATCH static void Fairy_Commu01DispatchRoom(void) {
-    SYS_DISPATCH_BYTE(g_Commu01Step2Sub1StepRoutines, D_801F294D);
+    SYS_DISPATCH_BYTE(g_Commu01Step2Sub1StepHandlers, D_801F294D);
 }
 
 /* Moves the cursor among a room and its jobs; confirming a job starts its move, confirming the room opens its type list. */

@@ -6,7 +6,7 @@ static void Fairy_SetupCopyItemPanel(void);
  * then the menu panels refresh while the game state is still zero. */
 /* func_801D0C04 */
 MATCH static void Fairy_RunCopyShop(void) {
-    g_Commu04StepRoutines[D_801F294C]();
+    g_Commu04StepHandlers[D_801F294C]();
     if (g_GameStateIndex == GAME_REQUEST_IDLE) {
         UI_PanelUpdateTasks();
     }
@@ -14,7 +14,7 @@ MATCH static void Fairy_RunCopyShop(void) {
 
 /* func_801D0C5C */
 MATCH void Fairy_RunCopyShopSteps(void) {
-    SYS_DISPATCH_BYTE(g_Commu04Step0StepRoutines, D_801F294D);
+    SYS_DISPATCH_BYTE(g_Commu04Step0StepHandlers, D_801F294D);
 }
 
 /* func_801D0C98 */
