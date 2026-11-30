@@ -27,4 +27,10 @@ segments:
     align: 4
     subsegments:
       - [0x7114, bin, g_SceneEntityDispatch]
+      - [0x713C, bin, g_SceneActorStepRoutines]
+      - [0x7210, bin, g_SceneFrameRoutines]
+      - [0x721C, bin, g_SceneStateRoutines]
+      - [0x738C, bin, g_SceneActorDispatch]
+      - [0x73A0, bin, g_ScenePositions]
+      - [0x73A8, bin, g_ScenePositionDispatch]
   - [0x73CC]
