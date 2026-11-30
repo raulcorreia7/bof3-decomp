@@ -11,15 +11,4 @@
 /* The tail callback table's entry count in this image. */
 #define PLCHAR_STEP_TABLE_COUNT 21
 
-/* D_801CF918 */
-extern Callback g_PlCharLinkSlotModeHandlers[];
-/* D_801CF924 */
-extern Callback g_PlCharRyuAdultRouteModeHandlers[];
-/* D_801CF930 */
-extern Callback g_PlCharWalkProbeModeHandlers[];
-/* D_801CF93C */
-extern Callback g_PlCharRouteModeHandlers[];
-/* D_801CF948 */
-extern Callback g_PlCharCharacterModeHandlers[];
-
 #endif

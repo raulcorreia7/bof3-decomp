@@ -15,21 +15,4 @@
 /* The tail callback table's entry count in this image. */
 #define PLCHAR_STEP_TABLE_COUNT 22
 
-/* D_801CFD80 */
-extern Callback g_PlCharRyuRouteModeStepHandlers[];
-/* D_801CFD8C */
-extern Callback g_PlCharWalkProbeModeHandlers[];
-/* D_801CFD98 */
-extern Callback g_PlCharNinaRouteModeHandlers[];
-/* D_801CFDA4 */
-extern Callback g_PlCharSpawnedActorTurnModeHandlers[];
-/* D_801CFDAC */
-extern Callback g_PlCharGarrRouteModeHandlers[];
-/* D_801CFDB8 */
-extern Callback g_PlCharGarrFieldTaskModeHandlers[];
-/* D_801CFDC0 */
-extern Callback g_PlCharRouteModeHandlers[];
-/* D_801CFDCC */
-extern Callback g_PlCharCharacterModeHandlers[];
-
 #endif
