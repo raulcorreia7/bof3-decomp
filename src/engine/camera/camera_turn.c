@@ -1,0 +1,124 @@
+/* The camera turns and steps by axis. */
+#include "engine/slus/slus.h"
+
+/* Converts a degree target and a degree-per-frame step to the 4096-unit turn the rotation applier works in and hands them to the approach that owns the g_AreaCameraAngle.vx state cell; the returned status is masked to a byte. */
+MATCH s32 Camera_TurnX(s16 target_degrees, s8 step_degrees) {
+    return Camera_StepX(DEG(target_degrees) & ANGLE_MASK, DEG(step_degrees)) & BYTE_MASK;
+}
+
+/* Otherwise it snaps to target and rebuilds D_801481D8 from D_801481E0 + 0x2AA. The two arms spell the comparison with the masked accumulator on the left. */
+MATCH u8 Camera_StepX(s16 target, s8 step) {
+    s32  value;
+    u16* angle;
+    s32  coord;
+
+    if (step != 0) {
+        angle  = &g_AreaCamera.angle.vx;
+        value  = *angle + step;
+        *angle = value;
+        if (step > 0) {
+            if ((value & ANGLE_MASK) < target) {
+                return 1;
+            }
+        } else {
+            if ((value & ANGLE_MASK) > target) {
+                return 1;
+            }
+        }
+    }
+    g_AreaCamera.angle.vx = target;
+    coord                 = D_801481E0 + 682;
+    D_801481D8.vx         = target + coord;
+    return 0;
+}
+
+/* Converts a degree target and a degree-per-frame step to the 4096-unit turn the rotation applier works in and hands them to the approach that owns the g_AreaCameraAngle.vy state cell; the returned status is masked to a byte. */
+MATCH s32 Camera_TurnY(s16 target_degrees, s8 step_degrees) {
+    return Camera_StepY(DEG(target_degrees) & ANGLE_MASK, DEG(step_degrees)) & BYTE_MASK;
+}
+
+/* Steps the scene angle g_AreaCameraAngle.vy by step and reports 1 once the masked accumulator has passed target; otherwise it snaps to target and rebuilds D_801481DA from D_801481E2. */
+MATCH u8 Camera_StepY(s16 target, s8 step) {
+    s32  value;
+    u16* angle;
+
+    if (step != 0) {
+        angle  = &g_AreaCamera.angle.vy;
+        value  = *angle + step;
+        *angle = value;
+        if (step > 0) {
+            if ((value & ANGLE_MASK) < target) {
+                return 1;
+            }
+        } else {
+            if ((value & ANGLE_MASK) > target) {
+                return 1;
+            }
+        }
+    }
+    g_AreaCamera.angle.vy = target;
+    D_801481DA            = target + D_801481E2;
+    return 0;
+}
+
+/* Converts a degree target and a degree-per-frame step to the 4096-unit turn the rotation applier works in and hands them to the approach that owns the g_AreaCameraAngle.vz state cell; the returned status is masked to a byte. */
+MATCH s32 Camera_TurnZ(s16 target_degrees, s8 step_degrees) {
+    return Camera_StepZ(DEG(target_degrees) & ANGLE_MASK, DEG(step_degrees)) & BYTE_MASK;
+}
+
+/* Advances the 12-bit rotation position g_AreaCameraAngle.vz by the signed step step toward target and reports 1 once it has passed the target; otherwise it snaps to target and rebuilds D_801481DC from D_801481E4 - ANGLE_45. */
+MATCH u8 Camera_StepZ(s16 target, s8 step) {
+    s32  value;
+    u16* angle;
+    s32  coord;
+
+    if (step != 0) {
+        angle  = (u16*)&g_AreaCameraAngle.vz;
+        value  = *angle + step;
+        *angle = value;
+        if (step > 0) {
+            if ((value & ANGLE_MASK) < target) {
+                return 1;
+            }
+        } else {
+            if ((value & ANGLE_MASK) > target) {
+                return 1;
+            }
+        }
+    }
+    g_AreaCameraAngle.vz = target;
+    coord                = D_801481E4 - ANGLE_45;
+    D_801481DC           = target + coord;
+    return 0;
+}
+
+/* Turns the camera towards an angle in degrees, one step a call, the step count scaled by the route speed; true while steps remain. */
+MATCH bool Camera_StepAngle(s16 degrees, s8 duration) {
+    s32* remaining;
+    s32  frames;
+    u8   scale;
+    u8   speed;
+
+    scale     = 4;
+    remaining = &D_801481F4;
+    speed     = g_RouteSpeedScale[D_80143FC0];
+    if (*remaining == 0) {
+        if (speed != 0) {
+            if ((D_80143F50 != 2) && (D_80143F50 != 6)) {
+                scale = 8;
+            }
+            scale *= speed;
+            frames     = duration * (128 / scale);
+            D_801481F0 = g_AreaCamera.angle.vz << 16;
+            D_801481F4 = frames;
+            D_80148200 = ((((degrees << 12) / 360) - (g_AreaCamera.angle.vz & 0x7FF)) << 16) / frames;
+        } else {
+            g_AreaCamera.angle.vz = (degrees << 12) / 360;
+        }
+    } else {
+        *remaining -= 1;
+        D_801481F0 += D_80148200;
+        g_AreaCamera.angle.vz = D_801481F0 >> 16;
+    }
+    return D_801481F4 != 0;
+}
