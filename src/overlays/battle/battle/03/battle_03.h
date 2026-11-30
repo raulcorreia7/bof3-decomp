@@ -93,15 +93,13 @@ typedef struct DropChances {
 
 ASSERT_SIZE(DropChances, 0x8);
 
-/* One corner of a panel shape: the offset from the panel's origin, in pixels. */
-typedef struct BattlePanelCorner {
-    s16 x;
-    s16 y;
-} BattlePanelCorner;
-
-/* The four corners of a panel's quad (Battle_DrawPanelShape); a shape is one piece of the window frame. */
+/* The quad of a window-frame piece (Battle_DrawPanelShape): its four vertices as offsets from the
+ * panel origin, in the order setXY4 takes them. */
 typedef struct BattlePanelShape {
-    BattlePanelCorner corners[4];
+    Pos2 top_left;
+    Pos2 top_right;
+    Pos2 bottom_left;
+    Pos2 bottom_right;
 } BattlePanelShape;
 
 ASSERT_SIZE(BattlePanelShape, 0x10);
