@@ -705,7 +705,7 @@ MATCH void func_801D27BC(void) {
     g_ShisuBase[2]         = -0x80;
     D_801DA048.pos.x.fixed = *scroll_x;
     D_801DA048.pos.y.fixed = *scroll_y;
-    D_801DA048.pos.z.fixed = (Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY) << 16) - SHISU_HEIGHT_BIAS;
+    D_801DA048.pos.z.fixed = TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY)) - SHISU_HEIGHT_BIAS;
 
     D_801DA114             = *record_cell + 2;
     D_801DA110             = D_801DA114[1];
@@ -720,7 +720,7 @@ MATCH void func_801D27BC(void) {
     g_ShisuTopping[2]      = -0x80;
     D_801DA0C0.pos.x.fixed = *scroll_x;
     D_801DA0C0.pos.y.fixed = *scroll_y;
-    D_801DA0C0.pos.z.fixed = (Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY) << 16) + SHISU_HEIGHT_BIAS;
+    D_801DA0C0.pos.z.fixed = TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY)) + SHISU_HEIGHT_BIAS;
 }
 
 /* Draws the base model with its tint shifted by the vinegar used, then restores the tint. */

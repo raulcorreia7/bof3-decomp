@@ -31,7 +31,8 @@ extern StepRoutines3 g_BMagicBoneDanceShakeStepRoutines;
 extern StepRoutines3 g_BMagicBoneDanceGroundStepRoutines;
 
 /* D_801EFADC */
-extern u8 g_BMagicBoneDanceShakeFrames[];
+extern u8          g_BMagicBoneDanceShakeFrames[];
+extern MagicModule g_BMagicModule;
 
 /* The shake phase routines BMagic_BoneDanceShakeRun runs on byte 0x03. */
 /* func_801EF7A0 */

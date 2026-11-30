@@ -364,9 +364,9 @@ MATCH void Area_FactoryMirrorGateWait(void) {
 
 MATCH void func_801F3FD0(void) {
     if (g_AreaSceneMode != SELF(Actor)->unk_0A) {
-        if (abs(g_Game.members[0].pos.x.fixed - ((((s32)COORD_INT(SELF(Actor)->pos.x) + 1) << 16) | 0x8000)) > TO_COORD(2) ||
+        if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD((s32)COORD_INT(SELF(Actor)->pos.x) + 1) | COORD_HALF)) > TO_COORD(2) ||
             (abs(g_Game.members[0].pos.y.fixed - ((s32)COORD_INT(SELF(Actor)->pos.y) << 16)) > TO_COORD(2) &&
-             abs(g_Game.members[0].pos.y.fixed - (((s32)COORD_INT(SELF(Actor)->pos.y) + 1) << 16)) > TO_COORD(2))) {
+             abs(g_Game.members[0].pos.y.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.y) + 1)) > TO_COORD(2))) {
             (g_AreaCellCodes + COORD_INT(SELF(Actor)->pos.y) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)]       = 0x52;
             (g_AreaCellCodes + (COORD_INT(SELF(Actor)->pos.y) + 1) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)] = 0x52;
             SELF(Actor)->header.step                                                                                        = 4;
@@ -454,9 +454,9 @@ MATCH void Area_FactoryDrawWall(s32 tile, s32 height) {
     SVECTOR*  vectors;
 
     vectors       = g_ScratchPadVectors;
-    vectors[0].vx = vectors[1].vx = vectors[2].vx = vectors[3].vx = (((SELF(Actor)->pos.x.fixed >> 16) - 0x80) << 7) + 0x40;
-    vectors[0].vy = vectors[2].vy = (((SELF(Actor)->pos.y.fixed >> 16) - 0x80) << 7) + height - 8;
-    vectors[1].vy = vectors[3].vy = (((SELF(Actor)->pos.y.fixed >> 16) - 0x80) << 7) - height + 8;
+    vectors[0].vx = vectors[1].vx = vectors[2].vx = vectors[3].vx = ((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80) << 7) + 0x40;
+    vectors[0].vy = vectors[2].vy = ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7) + height - 8;
+    vectors[1].vy = vectors[3].vy = ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7) - height + 8;
     x                             = (vectors[0].vx + 0x4000) << 9;
     y                             = (vectors[0].vy + 0x4000) << 9;
     vectors[0].vz                 = -Area_HeightSample(x, y) / 2 - SELF(Actor)->pos.z.part.integer - height + 8;

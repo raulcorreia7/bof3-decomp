@@ -10,6 +10,7 @@ extern StepRoutines5 g_BMagicChillStepRoutines;
 extern StepRoutines3 D_801EEC18;
 extern Callback      D_801F04C8[];
 extern Callback      D_801F04D8[];
+extern MagicModule   g_BMagicModule;
 
 /* func_801EF688 */
 void Effect_SetFacingMatrix(void);

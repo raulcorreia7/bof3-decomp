@@ -1,4 +1,5 @@
 ["emi/scenario/sce15ef2/00"]
+g_SceneOverlayHeader = { addr = 0x801D0C00, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
 Scene_Scenario15GlowRun = { addr = 0x801D0C04, type = "func", source = "Runs the glow disc by mode and draws it at the actor position with the radius in vel.x." }
 func_801D0C0C = { addr = 0x801D0C0C, alias = true, source = "func_801D0C04+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_Scenario15GlowStart = { addr = 0x801D0C70, type = "func", source = "Starts the glow disc: sets the mode timer to 0x10 and clears the radius word." }

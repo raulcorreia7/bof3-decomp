@@ -12,7 +12,6 @@
 #define AREA_SPIN_SCALE_BASE 3
 #define AREA_SPIN_FADE       0x40
 
-extern u32      D_801D0C00;
 /* D_801D3954 */
 extern Callback g_Scenario15DissolveModes[];
 /* D_801D396C */

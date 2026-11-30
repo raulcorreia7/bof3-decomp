@@ -7,7 +7,7 @@ segments:
     align: 4
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
-      - [0x0, bin, D_801EEC00]
+      - [0x0, bin, g_BMagicModule]
       - [0x4, c, magic083_03]
       - [0xC44, c, bmagic_shield]
       - [0x21C0, c, bmagic_alloc_effect]

@@ -448,8 +448,8 @@ MATCH void Battle_PartyEndStrike(void) {
 }
 
 /* func_801DFBDC */
-MATCH void Battle_PartyRunMode6(void) {
-    g_BattlePartyMode6StepRoutines[SELF(PartyMember)->header.step]();
+MATCH void Battle_PartyRunHit(void) {
+    g_BattlePartyHitStepRoutines[SELF(PartyMember)->header.step]();
 }
 
 MATCH void func_801DFC20(void) {
@@ -1075,8 +1075,8 @@ MATCH void func_801E13B8(void) {
 }
 
 /* func_801E1450 */
-MATCH void Battle_PartyRunMode6Step5(void) {
-    (*g_BattlePartyMode6Step5PhaseRoutines[SELF(PartyMember)->unk_03])();
+MATCH void Battle_PartyRunHpChange(void) {
+    (*g_BattlePartyHpChangeStepRoutines[SELF(PartyMember)->unk_03])();
 }
 
 /* consumes the signed counter at +0x11C against the bar at +0x88: a counter not above the bar re-arms the
@@ -1138,8 +1138,8 @@ MATCH void Battle_PartyEndHpChange(void) {
 }
 
 /* func_801E1670 */
-MATCH void Battle_PartyRunMode7(void) {
-    (*g_BattlePartyMode7StepRoutines[SELF(PartyMember)->header.step])();
+MATCH void Battle_PartyRunCast(void) {
+    (*g_BattlePartyCastStepRoutines[SELF(PartyMember)->header.step])();
 }
 
 /* func_801E16B4 */
@@ -1211,8 +1211,8 @@ MATCH void Battle_PartyAdvanceMode(void) {
 }
 
 /* func_801E1990 */
-MATCH void Battle_PartyRunMode8(void) {
-    (*g_BattlePartyMode8StepRoutines[SELF(PartyMember)->header.step])();
+MATCH void Battle_PartyRunAction(void) {
+    (*g_BattlePartyActionStepRoutines[SELF(PartyMember)->header.step])();
     Battle_PartyResetWhenEffectPlaying();
 }
 
@@ -1319,8 +1319,8 @@ MATCH void func_801E1C78(void) {
 }
 
 /* func_801E1CD8 */
-MATCH void Battle_PartyRunMode12(void) {
-    g_BattlePartyMode12StepRoutines[SELF(PartyMember)->header.step]();
+MATCH void Battle_PartyRunItem(void) {
+    g_BattlePartyItemStepRoutines[SELF(PartyMember)->header.step]();
 }
 
 MATCH void func_801E1D1C(void) {
@@ -1332,7 +1332,7 @@ MATCH void func_801E1D1C(void) {
 }
 
 /* func_801E1D88 */
-MATCH void Battle_PartyEnterMode8(void) {
+MATCH void Battle_PartyEnterAction(void) {
     if ((Battle_IsPartyMemberBlocked() & BYTE_MASK) != 0u) {
         SELF(PartyMember)->header.mode = 8u;
         SELF(PartyMember)->header.step = 0u;

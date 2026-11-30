@@ -15,15 +15,15 @@ MATCH void Battle_EndEffectLoad(void) {
 }
 
 /* func_801D3FEC */
-MATCH void Battle_RunTurnsStep3(void) {
-    g_BattleTurnsStep3SubStepRoutines[g_Battle.phase.sub_step]();
+MATCH void Battle_RunTurnLearn(void) {
+    g_BattleTurnLearnStepRoutines[g_Battle.phase.sub_step]();
 }
 
 /* with the setup flag set and no pending slot, asks the selection helper for a state and advances the
  * selection stage to it, clearing the state byte when the helper accepts.
  */
 /* func_801D4028 */
-MATCH void Battle_TurnsStep3Sub0(void) {
+MATCH void Battle_TurnLearnTest(void) {
     u8 next;
 
     if ((g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) != 0) {
@@ -44,7 +44,7 @@ MATCH void Battle_TurnsStep3Sub0(void) {
  * past it advances the phase byte.
  */
 /* func_801D409C */
-MATCH void Battle_TurnsStep3Sub1(void) {
+MATCH void Battle_TurnLearnMessage(void) {
     u8*                     state;
     u8*                     battler;
     const volatile Ability* ability;
@@ -94,7 +94,7 @@ MATCH void Battle_TurnsStep3Sub1(void) {
 }
 
 /* func_801D42B4 */
-MATCH void Battle_TurnsStep3Sub2(void) {
+MATCH void Battle_TurnEnemyMessages(void) {
     u8 i;
 
     if (D_801EC2E4 == 0) {
@@ -118,7 +118,7 @@ MATCH void Battle_TurnsStep3Sub2(void) {
  * battler blocks, copies the actor's stats and queues its message.
  */
 /* func_801D43EC */
-MATCH void Battle_TurnsStep4(void) {
+MATCH void Battle_TurnEnd(void) {
     Cpy16 saved;
     u16*  battle_flags;
     u8    index;
@@ -240,14 +240,14 @@ MATCH void Battle_UpdateRoundEnd(void) {
 }
 
 /* func_801D4AFC */
-MATCH void Battle_RunRoundEndStep0(void) {
-    g_BattleRoundEndStep0SubStepRoutines[g_Battle.phase.sub_step]();
+MATCH void Battle_RunRoundEndBegin(void) {
+    g_BattleRoundEndBeginStepRoutines[g_Battle.phase.sub_step]();
 }
 
 /* Advances battle state, clears the suppression flag on the battler and enemy rows, and updates the scene counter. */
 
 /* func_801D4B38 */
-MATCH void Battle_RoundEndStep0Sub0(void) {
+MATCH void Battle_RoundEndStartRound(void) {
     u8  action;
     u8  i;
     u8  slot;
@@ -390,7 +390,7 @@ MATCH void Battle_TickCountdowns(void) {
 }
 
 /* func_801D5008 */
-MATCH void Battle_RoundEndStep0Sub1(void) {
+MATCH void Battle_RoundEndAdvance(void) {
     u8* state = &g_Battle.phase.sub_step;
     *state    = *state + 1;
 }
@@ -400,7 +400,7 @@ MATCH void Battle_RoundEndStep0Sub1(void) {
 #define Battle_StepBattlers ((u8 (*)(void))Battle_StepBattlers)
 
 /* func_801D5024 */
-MATCH void Battle_RoundEndStep1(void) {
+MATCH void Battle_RoundEndStatuses(void) {
     switch (g_Battle.phase.sub_step) {
         case 0: {
             u8* counter = &g_Battle.phase.sub_step;

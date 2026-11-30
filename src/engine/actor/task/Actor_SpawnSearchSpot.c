@@ -28,11 +28,11 @@ MATCH void Actor_SpawnSearchSpot(const volatile u8* data) {
     SELF(Actor)->header.flags = ACTOR_FLAG_IN_USE;
 
     work                                               = SELF(Actor);
-    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_x = (work->pos.x.fixed = (data[5] << 16) | ((data[4] != 0) ? 0x8000 : 0));
+    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_x = (work->pos.x.fixed = TO_COORD(data[5]) | ((data[4] != 0) ? COORD_HALF : 0));
     /* FAKE: barrier pins the counter re-read before the shadow store. */
     FAKE_BARRIER();
 
-    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = (work->pos.y.fixed = (data[7] << 16) | ((data[6] != 0) ? 0x8000 : 0));
+    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = (work->pos.y.fixed = TO_COORD(data[7]) | ((data[6] != 0) ? COORD_HALF : 0));
 
     g_Actors[g_ScratchPad.cells.halves[0]].unk_88 = 0;
 

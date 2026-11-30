@@ -7,7 +7,7 @@ segments:
     align: 4
     section_order: [.data, .rodata, .text, .bss]
     subsegments:
-      - [0x0, .data, D_801F6C00]
+      - [0x0, .data, g_SceneOverlayHeader]
       - [0x4, .rodata, scene_modes]
       - [0x60, .rodata, D_801F6C60]
       - [0x64, .rodata, yggdrasil_master]

@@ -12,6 +12,7 @@ extern StepRoutines8 g_BMagicDisembowelLeadStepRoutines;
 /* D_801EEC3C */
 extern StepRoutines3 g_BMagicDisembowelShadowStepRoutines;
 extern u8            D_801EFEC4[];
+extern MagicModule   g_BMagicModule;
 
 /* func_800AFB48 */
 u32  Battle_CopyCellPalette(PartyMember* battler);

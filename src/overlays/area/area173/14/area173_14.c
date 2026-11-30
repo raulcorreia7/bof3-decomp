@@ -261,7 +261,7 @@ MATCH void Area_MyriaStationDoorDrawPart(s32 frame) {
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         Area_ApplyTileToQuad(D_801F4F14[part].cell, prim, 1);
-        Area_CellAddPrim((D_801F4F14[part].x << 16) + (D_1F800038 << 9), D_801F4F14[part].y << 16, 0, sizeof(POLY_FT4));
+        Area_CellAddPrim(TO_COORD(D_801F4F14[part].x) + (D_1F800038 << 9), TO_COORD(D_801F4F14[part].y), 0, sizeof(POLY_FT4));
         part++;
     }
 }
@@ -335,7 +335,7 @@ MATCH void func_801F3E4C(void) {
         SELF(Actor)->header.step++;
     }
     work = SELF(Actor);
-    if (abs(g_Game.members[0].pos.y.fixed - ((s32)COORD_INT(work->pos.y) << 16)) > TO_COORD(4) || abs(g_Game.members[0].pos.x.fixed - (((s32)COORD_INT(work->pos.x) + 1) << 16)) > TO_COORD(3)) {
+    if (abs(g_Game.members[0].pos.y.fixed - ((s32)COORD_INT(work->pos.y) << 16)) > TO_COORD(4) || abs(g_Game.members[0].pos.x.fixed - TO_COORD((s32)COORD_INT(work->pos.x) + 1)) > TO_COORD(3)) {
         work->header.step++;
     }
 }
@@ -426,9 +426,9 @@ call:
 
 /* func_801F4374 */
 MATCH void Area_MyriaStationGateWaitNear(void) {
-    if (abs(g_Game.members[0].pos.y.fixed - ((((s32)COORD_INT(SELF(Actor)->pos.y) + 1) << 16) | COORD_HALF)) <= COORD_HALF) {
+    if (abs(g_Game.members[0].pos.y.fixed - (TO_COORD((s32)COORD_INT(SELF(Actor)->pos.y) + 1) | COORD_HALF)) <= COORD_HALF) {
         if (abs(g_Game.members[0].pos.x.fixed - ((s32)COORD_INT(SELF(Actor)->pos.x) << 16)) <= TO_COORD(1) ||
-            abs(g_Game.members[0].pos.x.fixed - (((s32)COORD_INT(SELF(Actor)->pos.x) + 1) << 16)) <= TO_COORD(1)) {
+            abs(g_Game.members[0].pos.x.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.x) + 1)) <= TO_COORD(1)) {
             if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
             }
@@ -444,13 +444,13 @@ MATCH void func_801F44B4(void) {
     Actor* work;
 
     work = SELF(Actor);
-    if (abs(g_Game.members[0].pos.y.fixed - ((((s32)COORD_INT(work->pos.y) + 1) << 16) | 0x8000)) > TO_COORD(2)) {
+    if (abs(g_Game.members[0].pos.y.fixed - (TO_COORD((s32)COORD_INT(work->pos.y) + 1) | COORD_HALF)) > TO_COORD(2)) {
         goto advance;
     }
     if (abs(g_Game.members[0].pos.x.fixed - ((s32)COORD_INT(work->pos.x) << 16)) <= TO_COORD(2)) {
         goto call;
     }
-    if (abs(g_Game.members[0].pos.x.fixed - (((s32)COORD_INT(work->pos.x) + 1) << 16)) <= TO_COORD(2)) {
+    if (abs(g_Game.members[0].pos.x.fixed - TO_COORD((s32)COORD_INT(work->pos.x) + 1)) <= TO_COORD(2)) {
         goto call;
     }
 advance:

@@ -22,5 +22,6 @@ void BMagic_DispatchEffectModeAt1(void);
 extern StepRoutines3 g_BMagicBonebreakStepRoutines;
 
 extern StepRoutines6 D_801EEC10;
+extern MagicModule   g_BMagicModule;
 
 #endif

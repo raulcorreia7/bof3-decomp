@@ -41,6 +41,7 @@ extern BattleEffect D_801F0710[];
         }                                                                                                \
     }
 extern StepRoutines3 D_801EEC04;
+extern MagicModule   g_BMagicModule;
 void                 func_801EFF60(void);
 /* func_801F0334 */
 void                 BMagic_GeoBreathRecordDraw(void);

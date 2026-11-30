@@ -6,7 +6,6 @@
 
 #include "overlays/scenario/scenario.h"
 
-extern u32      D_801F6C00;
 extern Callback D_801F6DD0[];
 /* D_801F6DDC */
 extern Callback g_SceneStateRoutines[];

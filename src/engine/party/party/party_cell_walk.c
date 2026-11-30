@@ -178,7 +178,7 @@ MATCH bool func_801B8D18(void) {
                 return false;
             }
             if (COORD_FRAC(SELF(Actor)->pos.y) != 0) {
-                value = Area_HeightReadStep(x, y + 0x8000, 3);
+                value = Area_HeightReadStep(x, y + COORD_HALF, 3);
                 if (g_ScratchPad.cells.bytes[0] == 0 || value < 0x41) {
                     return false;
                 }
@@ -196,7 +196,7 @@ MATCH bool func_801B8D18(void) {
                 return false;
             }
             if (COORD_FRAC(SELF(Actor)->pos.x) != 0) {
-                value = Area_HeightReadStep(x + 0x8000, y, 5);
+                value = Area_HeightReadStep(x + COORD_HALF, y, 5);
                 if (g_ScratchPad.cells.bytes[0] == 0 || value < 0x41) {
                     return false;
                 }

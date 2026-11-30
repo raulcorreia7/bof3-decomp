@@ -20,8 +20,9 @@ extern u8 D_801F0B8C[];
 extern Callback D_801F0BBC[];
 void            func_801F012C(void);
 
-extern Callback D_801F0BCC[];
-void            func_801EF2DC(void);
+extern Callback    D_801F0BCC[];
+extern MagicModule g_BMagicModule;
+void               func_801EF2DC(void);
 
 void func_801F0428(void);
 void Effect_DrawText(u8* text, s32 x, s32 y);

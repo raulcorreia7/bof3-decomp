@@ -13,6 +13,7 @@ extern StepRoutines4 D_801EEC04;
 extern Callback g_BMagicRemedyOrbitRoutines[];
 
 /* D_801EF8D0 */
-extern Callback g_BMagicRemedyMoteRoutines[];
+extern Callback    g_BMagicRemedyMoteRoutines[];
+extern MagicModule g_BMagicModule;
 
 #endif

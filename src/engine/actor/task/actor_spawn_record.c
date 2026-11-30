@@ -26,9 +26,9 @@ MATCH void Actor_SpawnFromRecord(u8* script) {
 
     /* The outer shadow assignment forms the slot offset before the position flag test, as retail schedules it. */
     work                                               = SELF(Actor);
-    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_x = work->pos.x.fixed = (script[7] << 16) | (script[6] != 0 ? 0x8000 : 0);
+    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_x = work->pos.x.fixed = TO_COORD(script[7]) | (script[6] != 0 ? COORD_HALF : 0);
 
-    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = work->pos.y.fixed = (script[9] << 16) | (script[8] != 0 ? 0x8000 : 0);
+    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = work->pos.y.fixed = TO_COORD(script[9]) | (script[8] != 0 ? COORD_HALF : 0);
 
     g_Actors[g_ScratchPad.cells.halves[0]].unk_88 = 0;
 
@@ -85,9 +85,9 @@ MATCH void Actor_SpawnNoRoute(u8* script) {
     SELF(Actor)->header.flags = ACTOR_FLAG_IN_USE;
 
     work                                               = SELF(Actor);
-    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_x = work->pos.x.fixed = (script[7] << 16) | (script[6] != 0 ? 0x8000 : 0);
+    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_x = work->pos.x.fixed = TO_COORD(script[7]) | (script[6] != 0 ? COORD_HALF : 0);
 
-    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = work->pos.y.fixed = (script[9] << 16) | (script[8] != 0 ? 0x8000 : 0);
+    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = work->pos.y.fixed = TO_COORD(script[9]) | (script[8] != 0 ? COORD_HALF : 0);
 
     g_Actors[g_ScratchPad.cells.halves[0]].unk_88 = 0;
 
@@ -148,8 +148,8 @@ MATCH void Actor_SpawnBlocker(u8* script) {
         Area_SceneSelectRecord(counter_words[1]);
         SELF(Actor)->header.flags                          = ACTOR_FLAG_IN_USE;
         coord_record                                       = SELF(Actor);
-        g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_x = coord_record->pos.x.fixed = (data[0x5] << 0x10) | (data[0x4] != 0 ? 0x8000 : 0);
-        g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = coord_record->pos.y.fixed = (data[0x7] << 0x10) | (data[0x6] != 0 ? 0x8000 : 0);
+        g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_x = coord_record->pos.x.fixed = (data[0x5] << 0x10) | (data[0x4] != 0 ? COORD_HALF : 0);
+        g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = coord_record->pos.y.fixed = (data[0x7] << 0x10) | (data[0x6] != 0 ? COORD_HALF : 0);
         g_Actors[g_ScratchPad.cells.halves[0]].unk_88                                  = 0;
         dist                                                                           = Area_HeightSample(coord_record->pos.x.fixed, coord_record->pos.y.fixed);
         dist_record                                                                    = SELF(Actor);
@@ -219,9 +219,9 @@ MATCH void Actor_SpawnAttached(u8* script) {
 
     /* The outer shadow assignment forms the slot offset before the position flag test, as retail schedules it. */
     work                                               = SELF(Actor);
-    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_x = work->pos.x.fixed = (script[7] << 16) | (script[6] != 0 ? 0x8000 : 0);
+    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_x = work->pos.x.fixed = TO_COORD(script[7]) | (script[6] != 0 ? COORD_HALF : 0);
 
-    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = work->pos.y.fixed = (script[9] << 16) | (script[8] != 0 ? 0x8000 : 0);
+    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = work->pos.y.fixed = TO_COORD(script[9]) | (script[8] != 0 ? COORD_HALF : 0);
 
     g_Actors[g_ScratchPad.cells.halves[0]].unk_88 = 0;
 
@@ -281,9 +281,9 @@ MATCH void Actor_SpawnVoiced(u8* script) {
 
     /* The outer shadow assignment forms the slot offset before the position flag test, as retail schedules it. */
     work                                               = SELF(Actor);
-    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_x = work->pos.x.fixed = (script[7] << 16) | (script[6] != 0 ? 0x8000 : 0);
+    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_x = work->pos.x.fixed = TO_COORD(script[7]) | (script[6] != 0 ? COORD_HALF : 0);
 
-    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = work->pos.y.fixed = (script[9] << 16) | (script[8] != 0 ? 0x8000 : 0);
+    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = work->pos.y.fixed = TO_COORD(script[9]) | (script[8] != 0 ? COORD_HALF : 0);
 
     g_Actors[g_ScratchPad.cells.halves[0]].unk_88 = 0;
 
@@ -342,9 +342,9 @@ MATCH void Actor_SpawnWithAction(u8* script) {
 
     /* The outer shadow assignment forms the slot offset before the position flag test, as retail schedules it. */
     work                                               = SELF(Actor);
-    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_x = work->pos.x.fixed = (script[7] << 16) | (script[6] != 0 ? 0x8000 : 0);
+    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_x = work->pos.x.fixed = TO_COORD(script[7]) | (script[6] != 0 ? COORD_HALF : 0);
 
-    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = work->pos.y.fixed = (script[9] << 16) | (script[8] != 0 ? 0x8000 : 0);
+    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = work->pos.y.fixed = TO_COORD(script[9]) | (script[8] != 0 ? COORD_HALF : 0);
 
     g_Actors[g_ScratchPad.cells.halves[0]].unk_88 = 0;
 
@@ -399,9 +399,9 @@ MATCH void Actor_SpawnBattleEntry(u8* script) {
     SELF(Actor)->header.flags = ACTOR_FLAG_IN_USE;
 
     work                                               = SELF(Actor);
-    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_x = work->pos.x.fixed = (script[6] << 16) | (script[5] != 0 ? 0x8000 : 0);
+    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_x = work->pos.x.fixed = TO_COORD(script[6]) | (script[5] != 0 ? COORD_HALF : 0);
 
-    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = work->pos.y.fixed = (script[8] << 16) | (script[7] != 0 ? 0x8000 : 0);
+    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = work->pos.y.fixed = TO_COORD(script[8]) | (script[7] != 0 ? COORD_HALF : 0);
 
     g_Actors[g_ScratchPad.cells.halves[0]].unk_88 = 0;
 
@@ -454,13 +454,13 @@ MATCH void Actor_SpawnPartyFromRecord(u8* script) {
         slot_off                  = *counter * ACTOR_SIZE;
         work                      = SELF(Actor);
         if (script[4] != 0) {
-            coord_x |= 0x8000;
+            coord_x |= COORD_HALF;
         }
         work->pos.x.fixed             = coord_x;
         g_ActorWalkDestX[*counter][0] = coord_x;
         /* FAKE: barrier pins the x store before the y loads. */
         FAKE_BARRIER();
-        g_ActorWalkDestY[*counter][0] = work->pos.y.fixed = (script[7] << 16) | (script[6] != 0 ? 0x8000 : 0);
+        g_ActorWalkDestY[*counter][0] = work->pos.y.fixed = TO_COORD(script[7]) | (script[6] != 0 ? COORD_HALF : 0);
         /* FAKE: forces the counter re-read before the next shadow store. */
         FAKE_BARRIER();
         D_80146910[*counter][0]  = 0;

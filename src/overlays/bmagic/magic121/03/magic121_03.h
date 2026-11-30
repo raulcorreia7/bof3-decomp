@@ -11,7 +11,8 @@ void func_801F06E8(u8 count);
 void BMagic_DrawDragonBreath(void);
 
 /* The two staged screen points: the target (+0x04) and the start (+0x00). */
-extern s16 D_1F800008[];
+extern s16         D_1F800008[];
+extern MagicModule g_BMagicModule;
 
 /* Draws one flickering bolt of the dragon breath. */
 #define MAGIC121_DRAW_BOLT(COUNT, TURN)                                                                                                         \

@@ -113,7 +113,6 @@ extern s16 D_801492DA;
 
 extern s16 D_801492DC;
 
-extern u32      D_801F6C00;
 /* D_801FA180 */
 /* D_801FA198 */
 extern Callback g_SceneActorModeRoutines[];

@@ -15,6 +15,7 @@ extern StepRoutines3 g_BMagicMindSwordSparkStepRoutines;
 extern StepRoutines4 g_BMagicMindSwordFlashStepRoutines;
 /* The outer radius of each blade BMagic_MindSwordBladeDrawLead draws, indexed by half its angle step. */
 extern s16           D_801F0A30[];
+extern MagicModule   g_BMagicModule;
 
 /* func_801EEC90 */
 void BMagic_MindSwordStart(void);
