@@ -340,7 +340,7 @@ MATCH void Battle_SetPanelGauges(void) {
     slot                = p4->v.gauge.slot;
     p4->u.battle.ap     = g_Game.members[slot].chr.ap;
     p4->u.battle.max_ap = g_Game.members[p4->v.gauge.slot].chr.stats.max_ap;
-    p4->ap_extra_bar          = 0;
+    p4->ap_extra_bar    = 0;
     g_UIPanelCurrent->state += 1;
 }
 

@@ -546,8 +546,8 @@ MATCH void func_801EA1F0(MenuPanelTask* task) {
 MATCH void Menu_EquipComparePanel(void) {
     g_MenuStartEquipCompareStepRoutines[g_UIPanelCurrent->state]();
     /* FAKE: retail reads g_CharSlot as u8[]. */
-    Menu_DrawEquipCompareWindow(((u8*)g_CharSlot)[g_PartyFieldOrder[g_UIPanelCurrent->v.selection.member]], (u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, (u8*)g_UIPanelCurrent->item_table,
-                                g_UIPanelCurrent->flags, g_UIPanelCurrent);
+    Menu_DrawEquipCompareWindow(((u8*)g_CharSlot)[g_PartyFieldOrder[g_UIPanelCurrent->v.selection.member]], (u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy,
+                                (u8*)g_UIPanelCurrent->item_table, g_UIPanelCurrent->flags, g_UIPanelCurrent);
 }
 
 /* func_801EA598 */

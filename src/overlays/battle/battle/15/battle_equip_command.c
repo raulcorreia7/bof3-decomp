@@ -101,16 +101,16 @@ MATCH void Battle_SelectEquipSlot(void) {
     }
     if ((held & g_InputMasks[BATTLE_INPUT_CONFIRM]) != 0u) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
-        cursor_value                        = g_UIPanelTasks[17].v.equip.first;
-        g_UIPanelTasks[17].v.equip.category = 0;
-        g_UIPanelTasks[17].flags            = 0;
-        D_80148654                          = 0;
-        counter                             = (u8*)&g_Battle.ui_mode;
-        counter_value                       = *counter + 1;
-        selection_value                     = g_BattleEquipSlot;
-        g_BattleListCursor                  = cursor_value;
+        cursor_value                            = g_UIPanelTasks[17].v.equip.first;
+        g_UIPanelTasks[17].v.equip.category     = 0;
+        g_UIPanelTasks[17].flags                = 0;
+        D_80148654                              = 0;
+        counter                                 = (u8*)&g_Battle.ui_mode;
+        counter_value                           = *counter + 1;
+        selection_value                         = g_BattleEquipSlot;
+        g_BattleListCursor                      = cursor_value;
         g_UIPanelTasks[18].v.selection.selected = selection_value;
-        *counter                            = counter_value;
+        *counter                                = counter_value;
         return;
     }
     if ((trigger & PADLup) != 0) {
@@ -207,9 +207,9 @@ MATCH void Battle_SelectEquipChoice(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             Battle_ApplyEquipment();
         equip_exit:
-            g_UIPanelTasks[17].v.equip.cursor   = 0xFF;
+            g_UIPanelTasks[17].v.equip.cursor       = 0xFF;
             g_UIPanelTasks[18].v.selection.selected = 0xFF;
-            g_UIPanelTasks[18].flags            = 1;
+            g_UIPanelTasks[18].flags                = 1;
             g_Battle.ui_mode -= 1;
             return;
         }
@@ -715,19 +715,19 @@ MATCH void Battle_InitEquipChangePanel(void) {
     u16            saved_x;
     u16            saved_y;
 
-    panel                   = &g_UIPanelTasks[18];
-    panel->active           = 1;
-    slot                    = g_BattleMessageSlot;
-    panel->panel            = 8;
-    panel->mode             = 3;
-    panel->state            = 2;
+    panel                       = &g_UIPanelTasks[18];
+    panel->active               = 1;
+    slot                        = g_BattleMessageSlot;
+    panel->panel                = 8;
+    panel->mode                 = 3;
+    panel->state                = 2;
     panel->v.selection.cursor   = 0;
     panel->v.selection.selected = 0xFF;
     panel->v.selection.member   = slot[5];
-    D_801485D8              = &s_BattleEquipment[0];
-    panel->pos.vx           = -0xAA;
-    panel->flags            = 1;
-    panel->pos.vy           = 0x3F;
+    D_801485D8                  = &s_BattleEquipment[0];
+    panel->pos.vx               = -0xAA;
+    panel->flags                = 1;
+    panel->pos.vy               = 0x3F;
     panel--;
     panel->active                    = 1;
     saved_x                          = g_UIPanelTasks[16].pos.vx;
@@ -735,12 +735,12 @@ MATCH void Battle_InitEquipChangePanel(void) {
     saved_y                          = g_UIPanelTasks[16].pos.vy;
     panel->mode                      = 4;
     panel->panel                     = 8;
-    panel->v.selection.member            = 0;
-    panel->v.selection.cursor            = 0;
-    panel->v.selection.selected          = 0;
-    panel->v.selection.unk_08            = 0;
+    panel->v.selection.member        = 0;
+    panel->v.selection.cursor        = 0;
+    panel->v.selection.selected      = 0;
+    panel->v.selection.unk_08        = 0;
     panel->flags                     = 0;
-    panel->v.selection.unk_09            = 0;
+    panel->v.selection.unk_09        = 0;
     g_BattleChoicePanel.items.active = 0;
     g_BattleChoicePanel.items.pos.vx = SCREEN_WIDTH;
     panel->pos.vx                    = saved_x;
@@ -765,22 +765,22 @@ MATCH void Battle_InitEquipUsePanel(void) {
         three = 3;
     } while (0);
 
-    g_UIPanelTasks[18].panel            = eight;
-    g_UIPanelTasks[18].active           = one;
-    g_UIPanelTasks[18].mode             = three;
-    g_BattlePanelMode                   = three;
-    g_BattleEquipSlot                   = 0;
+    g_UIPanelTasks[18].panel                = eight;
+    g_UIPanelTasks[18].active               = one;
+    g_UIPanelTasks[18].mode                 = three;
+    g_BattlePanelMode                       = three;
+    g_BattleEquipSlot                       = 0;
     g_UIPanelTasks[18].v.selection.selected = 0xFF;
-    entry_index                         = slot[5];
-    D_801485D8                          = &s_BattleEquipment[0];
-    g_UIPanelTasks[18].pos.vx           = -0xAA;
-    g_UIPanelTasks[18].pos.vy           = 0x3F;
-    g_UIPanelTasks[18].flags            = one;
-    g_BattleChoicePhase                 = 4;
+    entry_index                             = slot[5];
+    D_801485D8                              = &s_BattleEquipment[0];
+    g_UIPanelTasks[18].pos.vx               = -0xAA;
+    g_UIPanelTasks[18].pos.vy               = 0x3F;
+    g_UIPanelTasks[18].flags                = one;
+    g_BattleChoicePhase                     = 4;
     g_UIPanelTasks[18].v.selection.member   = entry_index;
-    tail_index                          = slot[5];
-    g_UIPanelTasks[18].flags            = three;
-    D_80148656                          = tail_index;
+    tail_index                              = slot[5];
+    g_UIPanelTasks[18].flags                = three;
+    D_80148656                              = tail_index;
 }
 
 /* func_8009B20C */

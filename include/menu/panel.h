@@ -379,9 +379,9 @@ typedef struct MenuPanelTask {
 
     MenuPanelCells v; /* cells 0x08..0x0C: each user reads the view of its panel kind */
 
-    u8 flags; /* bit 0 tested before the box draw; battle reads it as its cursor */
+    u8 flags;        /* bit 0 tested before the box draw; battle reads it as its cursor */
     u8 ap_extra_bar; /* battle: the length in pixels of the red stretch drawn after the AP bar; 0 draws none */
-    u8 layer; /* panel layer, tested against the dispatch mode */
+    u8 layer;        /* panel layer, tested against the dispatch mode */
 
     /* The cells 0x10..0x1F mean different things to each panel mode; each user reads the view that names what the mode keeps there. */
     union {

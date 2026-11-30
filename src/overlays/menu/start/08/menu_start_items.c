@@ -765,7 +765,7 @@ MATCH void func_801D4884(void) {
     g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].panel         = 6;
     g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.first        = value;
     *ptr                                                        = 0;
-    g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.frame.size = 1;
+    g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.frame.size  = 1;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.frame.color = 1;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].panel               = 6;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].mode                = MENU_START_MODE_CURSOR;
@@ -1552,7 +1552,7 @@ MATCH void func_801D667C(void) {
     D_80148504.drawn_cursor = 1;
     panel->panel            = 6;
     panel->active           = 0;
-    panel->v.frame.size    = 1;
+    panel->v.frame.size     = 1;
     panel->v.frame.color    = 1;
     D_80148625              = 6;
     D_80148626              = 0xE;

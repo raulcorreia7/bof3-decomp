@@ -26,9 +26,9 @@ NON_MATCHING void Menu_OpenPartyScreen(void) {
     record->pos.vy       = -0x14;
     record->u.message.id = 0;
     for (i = 0; i < 2; i++) {
-        panels[i].panel         = 6;
-        panels[i].mode          = MENU_START_MODE_CURSOR_FRAME;
-        panels[i].active        = 0;
+        panels[i].panel        = 6;
+        panels[i].mode         = MENU_START_MODE_CURSOR_FRAME;
+        panels[i].active       = 0;
         panels[i].v.frame.size = 0;
     }
     g_UIPanelTasks[18].panel                       = 6;
@@ -36,7 +36,7 @@ NON_MATCHING void Menu_OpenPartyScreen(void) {
     g_BattlePanelMode                              = 2;
     D_801485B8                                     = 1;
     g_BattleEquipSlot                              = 7;
-    g_UIPanelTasks[18].v.commands.selected               = 0xFF;
+    g_UIPanelTasks[18].v.commands.selected         = 0xFF;
     g_UIPanelTasks[18].pos.vx                      = 0x70;
     g_UIPanelTasks[18].pos.vy                      = -0x14;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].panel  = 6;
@@ -69,7 +69,7 @@ MATCH void Menu_ChoosePartyCommand(void) {
     } else {
         g_UIPanelTasks[MENU_START_PANEL_CURSOR].active = 0;
     }
-    pad                              = &g_PadStates[0].pressed;
+    pad                                    = &g_PadStates[0].pressed;
     g_UIPanelTasks[18].v.commands.selected = 0xFF;
     if (INPUT_REPEATED(*pad, (PADLright | PADLleft)) & (PADLright | PADLleft)) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
@@ -89,7 +89,7 @@ MATCH void Menu_ChoosePartyCommand(void) {
         g_UIPanelTasks[MENU_START_PANEL_CURSOR].active = 0;
         D_80148652                                     = 0;
         D_80148654                                     = 5;
-        g_UIPanelTasks[18].v.commands.selected               = g_MenuPartyCommand;
+        g_UIPanelTasks[18].v.commands.selected         = g_MenuPartyCommand;
         slot                                           = &D_80148651;
         prev                                           = *slot;
         *slot                                          = g_MenuPartyCommand + (prev + 1);
@@ -165,7 +165,7 @@ MATCH void Menu_UpdateFormation(void) {
         y2                                                          = D_801EC4D0[pick].unk_02;
         frame->active                                               = 1;
         g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].pos.vy        = y2;
-        g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.frame.size = D_801EC4D0[pick].unk_04 + 1;
+        g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.frame.size  = D_801EC4D0[pick].unk_04 + 1;
         g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.frame.color = 0;
     }
     index                     = g_FormationCursorRow * 3 + g_FormationCursorColumn;
@@ -174,7 +174,7 @@ MATCH void Menu_UpdateFormation(void) {
     frame++;
     frame->active                    = 1;
     g_UIPanelTasks[20].pos.vy        = y;
-    g_UIPanelTasks[20].v.frame.size = D_801EC4D0[index].unk_04 + 1;
+    g_UIPanelTasks[20].v.frame.size  = D_801EC4D0[index].unk_04 + 1;
     g_UIPanelTasks[20].v.frame.color = 1;
     for (i = 0; i < 6; i++) {
         g_UIPanelTasks[MENU_PANEL_CARD_FIRST + i].v.member.shaded = 0;
@@ -362,7 +362,7 @@ MATCH void Menu_UpdatePartyChange(void) {
     y                                                           = D_801EC548[D_80148659][D_80148658[0]].y;
     frame->active                                               = 1;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].pos.vy        = y;
-    g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.frame.size = D_801EC548[D_80148659][D_80148658[0]].value;
+    g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.frame.size  = D_801EC548[D_80148659][D_80148658[0]].value;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.frame.color = 1;
     if ((s8)D_8014865D != 0x7F) {
         u16 y2;
@@ -371,7 +371,7 @@ MATCH void Menu_UpdatePartyChange(void) {
         y2                               = D_801EC548[(s8)D_8014865D][(s8)D_8014865A].y;
         g_UIPanelTasks[20].active        = 1;
         g_UIPanelTasks[20].pos.vy        = y2;
-        g_UIPanelTasks[20].v.frame.size = D_801EC548[(s8)D_8014865D][(s8)D_8014865A].value;
+        g_UIPanelTasks[20].v.frame.size  = D_801EC548[(s8)D_8014865D][(s8)D_8014865A].value;
         g_UIPanelTasks[20].v.frame.color = 0;
     }
     if (D_801ED69C == GAME_NONE) {
@@ -519,23 +519,23 @@ MATCH void Menu_OpenFormationScreen(void) {
         /* FAKE: retail adds the panel offset and `panels` in this operand order; plain forms swap it. */
         panel = (MenuPanelTask*)(i * sizeof(MenuPanelTask) + (u32)panels);
         i++;
-        panel->panel         = 6;
-        panel->mode          = MENU_START_MODE_CURSOR_FRAME;
-        panel->active        = 0;
+        panel->panel        = 6;
+        panel->mode         = MENU_START_MODE_CURSOR_FRAME;
+        panel->active       = 0;
         panel->v.frame.size = 0;
     }
 
     i = 0;
     while (i < (u8)Party_CountOrder(PARTY_ORDER_FIELD)) {
-        panel                = &g_UIPanelTasks[i + 4];
-        panel->v.member.order = i;
-        panel->panel         = 6;
-        panel->mode          = 0;
-        panel->state         = 0;
-        panel->active        = 1;
-        panel->pos.vx        = 17;
-        panel->pos.vy        = i * 54 + 62;
-        panel->v.member.row = 1;
+        panel                  = &g_UIPanelTasks[i + 4];
+        panel->v.member.order  = i;
+        panel->panel           = 6;
+        panel->mode            = 0;
+        panel->state           = 0;
+        panel->active          = 1;
+        panel->pos.vx          = 17;
+        panel->pos.vy          = i * 54 + 62;
+        panel->v.member.row    = 1;
         panel->v.member.shaded = 0;
         i++;
     }
@@ -690,7 +690,7 @@ MATCH u8 Menu_SwapPartyMembers(void) {
 
     if (D_80148658[0] == D_80148658[2]) {
         if (D_80148658[0] == 0) {
-            tmp                                             = g_UIPanelTasks[D_80148658[1] + 4].v.member.shaded;
+            tmp                                               = g_UIPanelTasks[D_80148658[1] + 4].v.member.shaded;
             g_UIPanelTasks[D_80148658[1] + 4].v.member.shaded = g_UIPanelTasks[D_80148658[5] + 4].v.member.shaded;
             g_UIPanelTasks[D_80148658[5] + 4].v.member.shaded = tmp;
             Menu_SwapBytes_801DAC08(&g_PartyFieldOrder[D_80148658[1]], &g_PartyFieldOrder[D_80148658[5]]);

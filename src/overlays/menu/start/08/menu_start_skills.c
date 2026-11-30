@@ -262,14 +262,14 @@ MATCH void func_801D78FC(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             for (i = 0; i < Party_CountOrder(PARTY_ORDER_FIELD); i++) {
                 panel                       = &g_UIPanelTasks[MENU_START_PANEL_ITEMS + i];
-                panel->v.member.order        = i;
+                panel->v.member.order       = i;
                 panel->panel                = 6;
                 panel->active               = 1;
                 panel->state                = 10;
                 panel->pos.vx               = SCREEN_WIDTH;
                 panel->mode                 = 0;
-                panel->v.member.row        = 0;
-                panel->v.member.shaded        = 0;
+                panel->v.member.row         = 0;
+                panel->v.member.shaded      = 0;
                 panel->pos.vy               = i * 54 + 62;
                 g_UIPanelTasks[i + 4].state = 7;
             }
@@ -847,7 +847,7 @@ MATCH void func_801D9110(void) {
     D_80148580           = 0;
     panel->panel         = 6;
     panel->active        = 0;
-    panel->v.frame.size = 1;
+    panel->v.frame.size  = 1;
     panel->v.frame.color = 1;
     D_80148625           = 6;
     D_80148626           = 0xE;

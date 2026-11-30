@@ -706,8 +706,8 @@ MATCH void Battle_AbilityListPanelSlideIn(void) {
 MATCH void Battle_RunEquipComparePanel(void) {
     g_BattleEquipComparePanelStepRoutines[BATTLE_PANEL_TASK->state]();
     /* FAKE: retail reads g_CharSlot as u8[]. */
-    Battle_DrawEquipCompareWindow(((u8*)g_CharSlot)[g_PartyBattleOrder[g_UIPanelCurrent->v.selection.member]], (u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, ((s32*)g_UIPanelCurrent)[8],
-                                  BATTLE_PANEL_TASK->cursor, g_UIPanelCurrent);
+    Battle_DrawEquipCompareWindow(((u8*)g_CharSlot)[g_PartyBattleOrder[g_UIPanelCurrent->v.selection.member]], (u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy,
+                                  ((s32*)g_UIPanelCurrent)[8], BATTLE_PANEL_TASK->cursor, g_UIPanelCurrent);
 }
 
 /* func_800B23B8 */
