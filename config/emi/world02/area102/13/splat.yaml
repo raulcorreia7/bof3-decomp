@@ -16,5 +16,5 @@ segments:
     vram: 0x801F3930
     align: 4
     subsegments:
-      - [0xD30, .data, g_AreaStepHandlers]
+      - [0xD30, bin, area102_13_payload]
   - [0xED0]

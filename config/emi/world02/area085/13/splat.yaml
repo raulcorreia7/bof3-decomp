@@ -16,5 +16,5 @@ segments:
     vram: 0x801F3D2C
     align: 4
     subsegments:
-      - [0x112C, .data, g_AreaGarrFightFlashModeHandlers]
+      - [0x112C, bin, area085_13_payload]
   - [0x173C]
