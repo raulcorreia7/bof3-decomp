@@ -240,7 +240,7 @@ MATCH static void func_801F77EC(void) {
     ScenePath* work;
     u8         i;
 
-    work = MEM_PTR(ScenePath, AREA_WORK + 0x1400);
+    work = &SCENE_PARTICLE_PATH_WORK->path;
     setVector(&work->focus, g_PartyActors[0].pos.x.fixed, g_AreaFocus.y.fixed, g_PartyActors[0].pos.z.fixed >> 8);
     i = 0;
     do {
@@ -267,7 +267,7 @@ MATCH static void func_801F78F4(void) {
     SceneParticle* particle;
     u8             i;
 
-    work = MEM_PTR(ScenePath, AREA_WORK + 0x1400);
+    work = &SCENE_PARTICLE_PATH_WORK->path;
     if ((SELF(Actor)->vel.x & 0xF) == 0) {
         i = 0;
         do {
@@ -419,7 +419,7 @@ MATCH static void func_801F7EC0() {
     s32            height;
 
     Camera_SetMatrix(camera);
-    particle = MEM_PTR(SceneParticle, AREA_WORK);
+    particle = SCENE_PARTICLE_PATH_WORK->particles;
     for (i = 0; i < 128; particle++, i++) {
         if (particle->life != 0) {
             func_801F7CF0(particle);
@@ -443,7 +443,7 @@ MATCH static void func_801F7FCC(void) {
     s32            index;
     SceneParticle* cell;
 
-    cell  = MEM_PTR(SceneParticle, AREA_WORK);
+    cell  = SCENE_PARTICLE_PATH_WORK->particles;
     index = 0;
     do {
         cell->life = 0;
@@ -456,7 +456,7 @@ MATCH static SceneParticle* func_801F7FF8(void) {
     SceneParticle* p;
     u8             i;
 
-    p = MEM_PTR(SceneParticle, AREA_WORK);
+    p = SCENE_PARTICLE_PATH_WORK->particles;
     for (i = 0; i < 128; i++) {
         if (p->life == 0) {
             return p;

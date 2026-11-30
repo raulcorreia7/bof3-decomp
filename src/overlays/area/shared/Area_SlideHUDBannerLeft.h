@@ -2,8 +2,8 @@
  * the handler index off the left edge; with screen mode 2 it holds state 1,
  * and draws HUD record 0x10 at the banner x coordinate.
  */
-/* func_801F360C (area115), func_801F3620 (area121), func_801F416C
- * (area088), func_801F363C (area087) */
+/* func_801F360C (area115), func_801F3620 (area121), func_801F416C * (area088), func_801F363C (area087),
+   func_801F3578 (area151), func_801F36CC (area104) */
 MATCH void Area_SlideHUDBannerLeft(void) {
     Actor* work;
     s16    origin_x;

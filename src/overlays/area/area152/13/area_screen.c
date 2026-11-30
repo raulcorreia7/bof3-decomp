@@ -19,53 +19,11 @@ MATCH void func_801F2FB0(void) {
     WORLD_MAP_SELECT_KEY_SCRIPT(D_801F4C3C);
 }
 
-/* func_801F30E8 */
-MATCH static void Area_WidenActor(void) {
-    u8*    scratch;
-    Actor* check;
-
-    Actor_SetScreenOrigin();
-
-    scratch = SELF(u8);
-    scratch[0x09] -= 1;
-
-    check = SELF(Actor);
-    *(s32*)(scratch + 0x40) += 0x2000;
-
-    if (check->timer == 0) {
-        check->unk_48            = 0;
-        SELF(Actor)->header.mode = 3;
-    }
-
-    Area_AddActor();
-}
+#include "overlays/area/shared/Area_WidenActor.h"
 
 #include "overlays/area/shared/Area_RequestRestartOnEntryChange.h"
 
-MATCH static void func_801F3224(void) {
-    u8*    scratch;
-    Actor* check;
-
-    Actor_SetScreenOrigin();
-
-    scratch = SELF(u8);
-    scratch[0x09] -= 1;
-
-    check = SELF(Actor);
-    *(s32*)(scratch + 0x40) -= 0x2000;
-
-    if (check->timer == 0) {
-        if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
-            Actor_Clear();
-            return;
-        }
-        check->unk_48            = 0;
-        SELF(Actor)->header.mode = 1;
-        return;
-    }
-
-    Area_AddActor();
-}
+#include "overlays/area/shared/Actor_ZoomOut.h"
 
 #include "overlays/area/shared/Actor_SetScreenOrigin.h"
 

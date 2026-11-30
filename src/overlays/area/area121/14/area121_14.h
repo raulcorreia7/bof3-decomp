@@ -40,7 +40,7 @@ s32 func_801A79A4(s32 handler_x, s32 handler_y);
 /* func_801F35D0 */
 void Area_Update(void);
 
-#define AREA_TURN_SYNC Area_FollowLeaderDraw_801F5C7C
+#define AREA_TURN_SYNC Area_FollowLeaderDraw
 
 /* func_801F60F4 */
 void Area_DrawRisingGroundQuad(void* actor);
