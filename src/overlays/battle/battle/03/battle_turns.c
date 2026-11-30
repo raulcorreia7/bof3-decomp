@@ -1,0 +1,276 @@
+/* The turn setup: the turn order, the messages of a turn and the commit of a command. */
+#include "battle_03.h"
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+/* func_801D2740 */
+MATCH void Battle_UpdateTurnSetup(void) {
+    D_801EAC04[g_Battle.phase.step]();
+}
+
+MATCH void func_801D277C(void) {
+    u32  index;
+    u8   slot;
+    u16  rank;
+    u32  flags;
+    u16* half_flags;
+
+    Battle_BuildTurnOrder();
+    index = 0;
+    if ((g_Battle.flags & BATTLE_STATE_COMMAND_ARMED) == 0) {
+        g_BattleMessageState = 2;
+    }
+    g_UIPanelTasks[3].state      = 2;
+    g_UIPanelTasks[2].state      = 2;
+    g_BattleEventSlots[0].active = 0;
+    for (; (index & BYTE_MASK) < BATTLE_PARTY_CHARACTERS_COUNT; index++) {
+        slot = index;
+        if ((Battle_SlotIsBlocked(slot) & BYTE_MASK) != 0) {
+            continue;
+        }
+        if (g_Game.members[slot].u.turn.command.type != BATTLE_COMMAND_ITEM) {
+            continue;
+        }
+        rank = g_Game.members[slot].u.turn.command.id;
+        if ((rank >> 8) == 0) {
+            continue;
+        }
+        flags = g_Game.members[slot].u.turn.damage_flags.value;
+        if (!(flags & 0x4000)) {
+            func_801DDE7C(D_80145FB2[slot * BATTLE_PARTY_STRIDE], rank);
+        } else {
+            g_Game.members[slot].u.turn.damage_flags.value = flags & ~0x4000;
+        }
+    }
+    half_flags = &g_Battle.flags;
+    *half_flags |= 8;
+    Battle_RunEnemyEvents();
+    if ((*half_flags & BATTLE_STATE_COMMAND_ARMED) == 0) {
+        EMI_ArchiveLoad(EMI_SLOT_BATL_SE);
+    }
+    g_Battle.phase.step += 1;
+}
+
+MATCH void func_801D28E8(void) {
+    u8 i;
+
+    if (D_801EC2E4 == 0) {
+        if (D_801EB5A8 != 0) {
+            for (i = 0; i < 32; i++) {
+                g_TextVariables[0][i] = 0;
+            }
+            for (i = 0; i < ENEMY_NAME_LENGTH; i++) {
+                g_TextVariables[0][i] = g_BattleEnemyBattlers[D_801ED9B0[D_801EB5A8 - 1].owner_index].name[i];
+            }
+            Battle_AddMessage(1, 0, UI_MessageGetText(D_801ED9B0[D_801EB5A8 - 1].panel_id));
+            D_801EB5A8 -= 1;
+        } else {
+            u8* step;
+
+            step = &g_Battle.phase.step;
+            *step += 1;
+        }
+    }
+}
+
+MATCH void func_801D2A24(void) {
+    u16 count;
+
+    if (EMI_IsReady() != 0) {
+        if ((g_Battle.flags & BATTLE_STATE_COMMAND_ARMED) == 0) {
+            count      = D_801463B0;
+            D_801463B0 = count - 1;
+            if (count != 0) {
+                return;
+            }
+        }
+        D_801463B0          = 0;
+        g_Battle.phase.step = 0;
+        g_Battle.phase.mode += 1;
+    }
+}
+
+/* func_801D2AA8 */
+MATCH void Battle_UpdateTurns(void) {
+    D_801EAC10[g_Battle.phase.step]();
+    if ((g_PadStates[0].held & g_InputMasks[BATTLE_INPUT_CANCEL]) != 0u) {
+        g_Battle.flags &= ~BATTLE_STATE_COMMAND_ARMED;
+    }
+}
+
+MATCH void func_801D2B1C(void) {
+    D_801EAC24[g_Battle.phase.sub_step]();
+}
+
+/* The panel row of the acting battler (at g_Battle.active_battler) and of its target (at
+ * g_Battle.target_selector): the two coordinates, the height and the record the row stands for. */
+#define ACTIVE_X      (*(s16*)(&g_Battle.active_battler + 2))
+#define ACTIVE_Y      (*(s16*)(&g_Battle.active_battler + 4))
+#define ACTIVE_DEPTH  (*(u16*)(&g_Battle.active_battler + 6))
+#define TARGET_X      (*(u16*)(&g_Battle.target_selector + 2))
+#define TARGET_Y      (*(u16*)(&g_Battle.target_selector + 4))
+#define TARGET_DEPTH  (*(u16*)(&g_Battle.target_selector + 6))
+#define TARGET_ACTOR  (*(PartyMember**)(&g_Battle.target_selector + 8))
+#define TARGET_ACTION (*(void**)(&g_Battle.target_selector + 12))
+
+/* Advances the battle actor: takes the next actor from the turn table, writes the panel rows of
+ * the actor and of its target, and copies the actor's stats into the damage-calculation pair.
+ */
+#ifdef NON_MATCHING
+NON_MATCHING void func_801D2B58(void) {
+    PartyMember*  actor;
+    BattleAction* action;
+    u8            id;
+    u8            target;
+    s32           index;
+    s32           enemy;
+    s32           target_enemy;
+    s8            dx;
+    s8            dy;
+
+    while (g_Battle.turn_cursor < g_Battle.turn_count) {
+        if (g_Battle.turn_order[g_Battle.turn_cursor] == 0xFF) {
+            g_Battle.turn_cursor++;
+            continue;
+        }
+        id = g_Battle.turn_order[g_Battle.turn_cursor];
+
+        if (id < 3) {
+            Battle_CommitCommand(id);
+        } else {
+            func_801E25E0(id - 3);
+        }
+        g_Battle.active_battler = id;
+
+        if (id < 3) {
+            action                = (BattleAction*)&g_Game.members[id].u.turn.command.target;
+            g_Battle.active_actor = &g_Game.members[id];
+            actor                 = g_BattleActiveActor;
+            g_Battle.action       = action;
+            index                 = actor->facing * 2 + g_Game.members[id].chr.character_id * 8;
+            dx                    = g_BattlePanelOffsets[(u16)index];
+            ACTIVE_X              = actor->screen_x.value + dx;
+            index                 = actor->facing * 2 + g_Game.members[id].chr.character_id * 8;
+            dy                    = D_801EB0B1[(u16)index];
+            ACTIVE_Y              = actor->screen_y.value + dy;
+            ACTIVE_DEPTH          = actor->depth;
+            g_BattleCalcStats[1]  = g_Game.members[id].chr.stats;
+        } else {
+            g_Battle.action       = (BattleAction*)&ENEMY_COMBATANT(id).turn.command.target;
+            g_Battle.active_actor = (PartyMember*)&ENEMY_COMBATANT(id);
+            enemy                 = id - 3;
+            dx                    = g_BattleEnemyBattlers[enemy].panel_offset_x;
+            actor                 = g_BattleActiveActor;
+            ACTIVE_X              = actor->screen_x.value + dx;
+            dy                    = g_BattleEnemyBattlers[enemy].panel_offset_y;
+            ACTIVE_Y              = actor->screen_y.value + dy;
+            ACTIVE_DEPTH          = actor->depth;
+            g_BattleCalcStats[1]  = g_BattleEnemyBattlers[enemy].stats;
+        }
+
+        target = g_Battle.target_selector;
+        if (target < 3) {
+            TARGET_ACTOR  = &g_Game.members[target];
+            TARGET_ACTION = &g_Game.members[target].u.turn.command.target;
+            actor         = g_BattleSelectedActor;
+            index         = g_Game.members[target].chr.character_id * 8 + actor->facing * 2;
+            dx            = g_BattlePanelOffsets[(u16)index];
+            TARGET_X      = actor->screen_x.value + dx;
+            index         = g_Game.members[target].chr.character_id * 8 + actor->facing * 2;
+            dy            = D_801EB0B1[(u16)index];
+            TARGET_Y      = actor->screen_y.value + dy;
+            TARGET_DEPTH  = actor->depth;
+        } else {
+            TARGET_ACTOR  = (PartyMember*)(g_BattleEnemies + target * BATTLE_ENEMY_STRIDE);
+            TARGET_ACTION = &ENEMY_COMBATANT(target).turn.command.target;
+            target_enemy  = target - 3;
+            dx            = g_BattleEnemyBattlers[target_enemy].panel_offset_x;
+            actor         = g_BattleSelectedActor;
+            TARGET_X      = actor->screen_x.value + dx;
+            dy            = g_BattleEnemyBattlers[target_enemy].panel_offset_y;
+            TARGET_Y      = actor->screen_y.value + dy;
+            TARGET_DEPTH  = actor->depth;
+        }
+        g_Battle.phase.sub_step++;
+        g_Battle.turn_cursor++;
+        return;
+    }
+    g_Battle.phase.mode = BATTLE_MODE_ROUND_END;
+    g_Battle.phase.step = 0;
+}
+#else
+INCLUDE_ASM(func_801D2B58);
+#endif
+
+MATCH void func_801D2FC0(void) {
+    if (BATTLE_IS_SCRIPTED()) {
+        g_Battle.boss_event_hook(BOSS_EVENT_ACTION_START);
+    }
+    g_Battle.phase.step     = 1;
+    g_Battle.phase.sub_step = g_Battle.action_type;
+}
+
+MATCH void func_801D3014(void) {
+    D_801EAC2C[g_Battle.phase.sub_step]();
+}
+
+MATCH void func_801D3050(void) {
+    volatile u8* battler;
+    u8           i;
+
+    func_801D4850();
+    if (g_Battle.phase.sub_step == 2 && !BATTLER_IS_PLAYER(g_Battle.active_battler)) {
+        for (i = 0; i < 32; i++) {
+            g_TextVariables[0][i] = 0;
+        }
+        i       = 0;
+        battler = &g_Battle.active_battler;
+        do {
+            s32 enemy_slot;
+
+            enemy_slot            = *battler - 3;
+            g_TextVariables[0][i] = g_BattleEnemyBattlers[enemy_slot].name[i];
+            i++;
+        } while (i < 8);
+        Battle_OpenPanel();
+        Battle_QueueEvent(2, 0, 0, 45, UI_MessageGetText(SYS_THREAD_IDLE));
+    }
+    g_Battle.phase.mode     = BATTLE_MODE_TURNS;
+    g_Battle.phase.step     = 0;
+    g_Battle.phase.sub_step = 0;
+}
+
+MATCH void func_801D3168(void) {
+    Battle_SetSlotPending(g_Battle.active_battler);
+    g_BattleActiveActor->header.mode = 4;
+    g_Battle.phase.mode              = BATTLE_MODE_TURNS;
+    g_Battle.phase.step              = 2;
+    g_Battle.phase.sub_step          = 0;
+}
+
+MATCH void func_801D31C0(void) {
+    D_801EAC44[g_Battle.ui_step]();
+}
+
+MATCH void func_801D31FC(void) {
+    func_801D4850();
+    Battle_QueueEvent(1, 0, 0, 30, D_801EB082);
+    g_BattleMessageState = 1;
+    Battle_SetSlotPending(g_Battle.active_battler);
+    g_BattleActiveActor->header.mode = 9;
+    g_Battle.ui_step += 1;
+}
+
+MATCH void func_801D3280(void) {
+    if (D_801463C2 == 0) {
+        g_Battle.phase.step     = 3;
+        g_Battle.phase.sub_step = 0;
+        g_Battle.ui_step        = 0;
+        g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
+    }
+}
+
+MATCH void func_801D32C8(void) {
+    D_801EAC4C[g_Battle.ui_step]();
+}
