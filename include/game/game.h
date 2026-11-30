@@ -1,6 +1,7 @@
 #ifndef GAME_GAME_H
 #define GAME_GAME_H
 
+#include "gfx/prim.h"
 #include "character.h"
 #include "encoding.h"
 #include "fairy.h"
@@ -133,88 +134,88 @@ extern u16           g_GameLastAreaId;
 /* GAME.EMI#0 exports: the frontend's data and entry points, in address order. */
 
 /* D_80143F14 */
-extern u32      g_GameEntryPosX;
+extern u32           g_GameEntryPosX;
 /* D_80143F18 */
-extern u32      g_GameEntryPosY;
+extern u32           g_GameEntryPosY;
 /* D_80143F1F */
-extern u8       g_GamePrevSelection;
+extern u8            g_GamePrevSelection;
 /* D_80195FE0 */
-extern u8       s_FairyConstructionThresholds[]; /* 0x80195FE0 */
+extern u8            s_FairyConstructionThresholds[]; /* 0x80195FE0 */
 /* Image-local data, in retail address order. */
 /* D_801C7AC0 */
-extern u8       s_PaletteFadeCounts[8];
+extern u8            s_PaletteFadeCounts[8];
 /* D_801C7AC8 */
-extern u8       s_PaletteFadeDivisors[8];
+extern u8            s_PaletteFadeDivisors[8];
 /* D_801C7AD0 */
-extern u8       s_PaletteFadeScales[8];
+extern u8            s_PaletteFadeScales[8];
 /* D_801C7AD8 */
-extern u8       s_PaletteFadeColorCounts[8];
+extern u8            s_PaletteFadeColorCounts[8];
 /* D_801C7AE0 */
-extern u8       s_PaletteFadeRowDivisors[8];
+extern u8            s_PaletteFadeRowDivisors[8];
 /* D_801C7AE8 */
-extern u8       s_PaletteFadeStrides[16];
+extern u8            s_PaletteFadeStrides[16];
 /* D_801C7AF8 */
-extern u8       s_PaletteSlotDivisors[8];
+extern u8            s_PaletteSlotDivisors[8];
 /* D_801C7B00 */
-extern u8       s_PaletteSlotStrides[8];
+extern u8            s_PaletteSlotStrides[8];
 /* D_801C7B08 */
-extern Callback g_GameCampMenuLoad[];
+extern Callback      g_GameCampMenuLoad[];
 /* D_801C7B14 */
-extern Callback g_GameModeHandlers[];
+extern Callback      g_GameModeHandlers[];
 /* D_801C7B44 */
-extern Callback g_GameMenuStepHandlers[3];
+extern Callback      g_GameMenuStepHandlers[3];
 /* D_801C7B50 */
-extern u8       s_DirectionJitters[4];
+extern u8            s_DirectionJitters[4];
 /* D_801C7B54 */
-extern Callback g_GameBattleStepHandlers[8];
+extern Callback      g_GameBattleStepHandlers[8];
 /* D_801C7B7C */
-extern Callback g_GameShopStepHandlers[3];
+extern Callback      g_GameShopStepHandlers[3];
 /* D_801C7B88 */
-extern Callback g_GameFishingStepHandlers[4];
+extern Callback      g_GameFishingStepHandlers[4];
 /* D_801C7B98 */
-extern Callback g_MenuAbilityOpen[3];
+extern Callback      g_MenuAbilityOpen[3];
 /* D_801C7BA4 */
-extern Callback g_GameShisuStepHandlers[3];
+extern Callback      g_GameShisuStepHandlers[3];
 /* D_801C7BB0 */
-extern Callback g_GameSceneCameraStepHandlers[3];
+extern Callback      g_GameSceneCameraStepHandlers[3];
 /* D_801C7BBC */
-extern u8       s_MenuLine1Run[12];
+extern SpriteRunPart s_MenuLine1Run[4];
 /* D_801C7BC8 */
-extern u8       s_MenuLine2Run[12];
+extern SpriteRunPart s_MenuLine2Run[4];
 /* D_801C7BD4 */
-extern u8       s_MenuLine1FlagRun[12];
+extern SpriteRunPart s_MenuLine1FlagRun[4];
 /* D_801C7BE0 */
-extern u8       s_MenuLine2FlagRun[12];
+extern SpriteRunPart s_MenuLine2FlagRun[4];
 /* D_801C7BEC */
-extern Callback g_UIPanelModeHandlers[5];
+extern Callback      g_UIPanelModeHandlers[5];
 /* D_801C7C00 */
-extern Callback g_UIPanelStepHandlers[3];
+extern Callback      g_UIPanelStepHandlers[3];
 /* D_801C7C0C */
-extern Callback g_MenuOptionStepHandlers[3];
+extern Callback      g_MenuOptionStepHandlers[3];
 /* D_801C7C18 */
-extern Callback g_MenuActionStepHandlers[3];
+extern Callback      g_MenuActionStepHandlers[3];
 /* D_801C7C24 */
-extern Callback g_UIPanelTaskStepHandlers[4];
-extern u8*      g_ItemCategoryLabelPointers[5];
+extern Callback      g_UIPanelTaskStepHandlers[4];
+extern u8*           g_ItemCategoryLabelPointers[5];
 /* D_801C7C70 */
-extern Callback g_ActorTypes[187];
-extern u8       D_801C7F74[];
+extern Callback      g_ActorTypes[187];
+extern u8            D_801C7F74[];
 /* g_ActorScreenSpriteModeHandlers */
-extern Callback g_ActorScreenSpriteModeHandlers[3];
+extern Callback      g_ActorScreenSpriteModeHandlers[3];
 /* D_801C809C */
-extern u8       s_ActorScreenSpriteScripts[8];
+extern u8            s_ActorScreenSpriteScripts[8];
 /* g_ActorScreenSpriteTypeHandlers */
-extern Callback g_ActorScreenSpriteTypeHandlers[6];
+extern Callback      g_ActorScreenSpriteTypeHandlers[6];
 /* g_ActorScreenSpriteDriftModeHandlers */
-extern Callback g_ActorScreenSpriteDriftModeHandlers[3];
+extern Callback      g_ActorScreenSpriteDriftModeHandlers[3];
 /* g_ActorScreenSpriteDriftTypeHandlers */
-extern Callback g_ActorScreenSpriteDriftTypeHandlers[6];
+extern Callback      g_ActorScreenSpriteDriftTypeHandlers[6];
 /* D_801C80E0 */
-extern Callback g_CameraAnglePanModeHandlers[3];
+extern Callback      g_CameraAnglePanModeHandlers[3];
 /* D_801C80EC */
-extern Callback g_CameraZoomPanModeHandlers[3];
+extern Callback      g_CameraZoomPanModeHandlers[3];
 /* D_801C80F8 */
-extern Callback g_ActorTossModeHandlers[4];
+extern Callback      g_ActorTossModeHandlers[4];
 
 /* Launch of a tossed actor: initial vertical speed and the gravity pulling it back, both 16.16. */
 typedef struct ActorToss {

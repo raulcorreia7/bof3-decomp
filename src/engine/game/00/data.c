@@ -42,13 +42,21 @@ Callback g_GameShisuStepHandlers[3] = {Game_ShisuLoad, Game_ShisuUpdateFrame, Ga
 
 Callback g_GameSceneCameraStepHandlers[3] = {Game_RunScene, Game_SceneCameraOrbit, Game_SceneCameraEnd};
 
-u8 s_MenuLine1Run[12] = {0x00, 0x00, 0x0B, 0x01, 0x00, 0x14, 0x02, 0x00, 0x0C, 0x00, 0x00, 0xFF};
+SpriteRunPart s_MenuLine1Run[4] = {
+    {0, 0, 11}, {1, 0, 20}, {2, 0, 12}, {0, 0, SPRITE_RUN_END},
+};
 
-u8 s_MenuLine2Run[12] = {0x0F, 0x00, 0x09, 0x11, 0x00, 0x0A, 0x12, 0x00, 0x15, 0x00, 0x00, 0xFF};
+SpriteRunPart s_MenuLine2Run[4] = {
+    {15, 0, 9}, {17, 0, 10}, {18, 0, 21}, {0, 0, SPRITE_RUN_END},
+};
 
-u8 s_MenuLine1FlagRun[12] = {0x00, 0x00, 0x0B, 0x01, 0x00, 0x2D, 0x02, 0x00, 0x0C, 0x00, 0x00, 0xFF};
+SpriteRunPart s_MenuLine1FlagRun[4] = {
+    {0, 0, 11}, {1, 0, 45}, {2, 0, 12}, {0, 0, SPRITE_RUN_END},
+};
 
-u8 s_MenuLine2FlagRun[12] = {0x0F, 0x00, 0x09, 0x11, 0x00, 0x0A, 0x12, 0x00, 0x2E, 0x00, 0x00, 0xFF};
+SpriteRunPart s_MenuLine2FlagRun[4] = {
+    {15, 0, 9}, {17, 0, 10}, {18, 0, 46}, {0, 0, SPRITE_RUN_END},
+};
 
 Callback g_UIPanelModeHandlers[5] = {UI_PanelRunMenu, UI_CursorDrawPanel, UI_PanelRunOption, UI_PanelRunAction, UI_PanelRunTask};
 
