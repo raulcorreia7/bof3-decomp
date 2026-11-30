@@ -416,12 +416,6 @@ MATCH void BMagic_SkillStrikeGlowRun(void) {
     }
 }
 
-/* The area scroll target as the one record retail reads it as: the Y read stays behind the X store. */
-typedef struct {
-    s32 x;
-    s32 y;
-} AreaScrollTarget;
-
 /* Starts the effect: semi-transparent, tinted, at the scroll target on the battler's depth. */
 /* func_801F05FC */
 MATCH void BMagic_SkillStrikeGlowStart(void) {
