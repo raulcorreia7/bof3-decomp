@@ -310,7 +310,7 @@ MATCH void Menu_ItemsClose(void) {
         g_UIPanelTasks[9].state  = 2;
         g_UIPanelTasks[10].state = 2;
         D_80148654               = 0;
-        g_MenuStep.step          = 1;
+        g_MenuStep.step          = MENU_START_STEP_MAIN;
         g_MenuStep.sub_step      = 0;
     }
 }
@@ -1418,7 +1418,7 @@ MATCH void func_801D62AC(void) {
         g_UIPanelTasks[9].state  = 2;
         g_UIPanelTasks[10].state = 2;
         D_80148654               = 0;
-        g_MenuStep.step          = 1;
+        g_MenuStep.step          = MENU_START_STEP_MAIN;
         g_MenuStep.sub_step      = 0;
         D_80148663               = D_80148656;
     }

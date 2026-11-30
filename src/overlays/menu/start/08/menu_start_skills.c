@@ -646,7 +646,7 @@ MATCH void func_801D8BA0(void) {
         g_UIPanelTasks[9].state  = 2;
         g_UIPanelTasks[10].state = 2;
         D_80148654               = 0;
-        g_MenuStep.step          = 1;
+        g_MenuStep.step          = MENU_START_STEP_MAIN;
         g_MenuStep.sub_step      = 0;
         D_80148665               = D_80148656;
     }

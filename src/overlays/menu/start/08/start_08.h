@@ -286,6 +286,20 @@ ASSERT_SIZE(WillpowerCurve, 0x2);
 extern Character      g_NewGameCharacters[CHAR_INDEX_COUNT];
 extern WillpowerCurve g_NewGameWillpowerCurves[CHAR_INDEX_COUNT];
 extern u8             s_CampMenuPanelIds[8];
+
+/* The rows of g_MenuStartStepRoutines, the steps of the start menu g_MenuStep.step selects; each is named for its handler. */
+typedef enum MenuStartStep {
+    MENU_START_STEP_INIT   = 0, /* Menu_StartInit */
+    MENU_START_STEP_MAIN   = 1, /* Menu_RunStartMain */
+    MENU_START_STEP_ITEMS  = 2, /* Menu_RunItems */
+    MENU_START_STEP_SKILLS = 3, /* Menu_RunSkills */
+    MENU_START_STEP_EQUIP  = 4, /* Menu_RunEquip */
+    MENU_START_STEP_PARTY  = 5, /* Menu_RunPartyScreen */
+    MENU_START_STEP_STATS  = 6, /* Menu_RunStats */
+    MENU_START_STEP_CONFIG = 7, /* Menu_RunConfig */
+    MENU_START_STEP_8      = 8, /* Menu_StartStep8 */
+} MenuStartStep;
+
 /* Entries of the step handler tables. */
 #define MENU_START_STEP_COUNT          9
 #define MENU_START_STEP2_COUNT         11
