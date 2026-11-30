@@ -183,7 +183,7 @@ MATCH void func_801F8F98(void) {
                 break;
             }
             g_GameFlags |= 0x80;
-            Game_RequestAreaChange(AREA_ID_MOMO_TOWER_WORLD_MAP, TO_COORD(46), TO_COORD(33), 1);
+            Game_RequestAreaChange(AREA_ID_MOMO_TOWER_WORLD_MAP, TO_COORD(46), TO_COORD(33), FACING_UP);
             g_GameRequestType = 0xFF;
             SYS_SetFlag(g_SceneFlags, 7);
             g_ScenarioState.step = 17;
@@ -225,7 +225,7 @@ MATCH void func_801F8F98(void) {
                 break;
             }
             g_GameFlags &= ~0x80;
-            Game_RequestAreaChange(AREA_ID_ROCKET_LANDING, TO_COORD(14), TO_COORD(16), 0x80);
+            Game_RequestAreaChange(AREA_ID_ROCKET_LANDING, TO_COORD(14), TO_COORD(16), AREA_ENTRY_MAP_LOADING);
             g_GameEntryMode      = 0;
             g_ScenarioState.step = 22;
             break;

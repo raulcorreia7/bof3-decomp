@@ -301,7 +301,7 @@ MATCH void func_801FB1B4(void) {
             break;
         case 10:
             if (g_GameStateIndex != 2) {
-                Game_RequestAreaChange(AREA_ID_KOMBINAT_WORLD_MAP, 0x360000, 0x1D0000, 3);
+                Game_RequestAreaChange(AREA_ID_KOMBINAT_WORLD_MAP, 0x360000, 0x1D0000, FACING_RIGHT);
                 g_ScenarioState.step = 0xB;
             }
             break;

@@ -560,7 +560,7 @@ MATCH void func_801F8C0C(void) {
             if (g_ScriptVars[0] == 2) {
                 g_ScriptVars[1]      = 1;
                 g_ScenarioState.step = 1;
-                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x52), TO_COORD(0x23), 3);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x52), TO_COORD(0x23), FACING_RIGHT);
             }
             break;
         case 1:
@@ -570,7 +570,7 @@ MATCH void func_801F8C0C(void) {
                 SND_SeqStop(0, 0);
                 SND_BGMPlay(0xE, 0x64, 8);
                 g_GameFlags |= 0x80;
-                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x4F), TO_COORD(5), 3);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x4F), TO_COORD(5), FACING_RIGHT);
             }
             break;
         case 2:
@@ -579,7 +579,7 @@ MATCH void func_801F8C0C(void) {
                 g_ScriptVars[2]      = 7;
                 g_ScenarioState.step = 3;
                 SND_SeqStop(0, 1);
-                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x60), TO_COORD(0x12), 3);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x60), TO_COORD(0x12), FACING_RIGHT);
             }
             break;
         case 3:
@@ -607,7 +607,7 @@ MATCH void func_801F8C0C(void) {
                 g_ScriptVars[1]      = 4;
                 g_ScriptVars[2]      = 0;
                 g_ScenarioState.step = 0xA;
-                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x5F), TO_COORD(0x31), 3);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x5F), TO_COORD(0x31), FACING_RIGHT);
             }
             break;
         case 10:
@@ -615,7 +615,7 @@ MATCH void func_801F8C0C(void) {
                 g_ScriptVars[1]      = 5;
                 g_ScenarioState.step = 0xB;
                 g_GameFlags ^= 0x80;
-                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x4F), TO_COORD(5), 0x85);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x4F), TO_COORD(5), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
             }
             break;
         case 11:

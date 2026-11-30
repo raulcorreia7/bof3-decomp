@@ -47,11 +47,11 @@ MATCH void Scene_GarrFightPart1Run(void) {
             SND_SEPlay(0x208);
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 1:
-                    Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(129), TO_COORD(7), 0x85);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(129), TO_COORD(7), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
                     g_GamePrevSelection = 0xFF;
                     break;
                 case 2:
-                    Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(129), TO_COORD(7), 0x84);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(129), TO_COORD(7), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
                     g_GamePrevSelection = 0xFF;
                     break;
             }
@@ -82,7 +82,7 @@ MATCH void Scene_GarrFightPart1Run(void) {
             }
             g_ScriptVars[2]      = 1;
             g_ScenarioState.step = 7;
-            Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(198), TO_COORD(15) + COORD_HALF, 0x82);
+            Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(198), TO_COORD(15) + COORD_HALF, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_GamePrevSelection = 0xFF;
             break;
         case 7:
@@ -141,13 +141,13 @@ MATCH void Scene_GarrFightPart1Run(void) {
                     g_ScenarioState.step = 15;
                     Scene_RunScenario(1);
                     Scene_RunScenario(2);
-                    Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(129), TO_COORD(11), 0x81);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(129), TO_COORD(11), AREA_ENTRY_MAP_LOADING | FACING_UP);
                     break;
                 case 2:
                     g_ScenarioState.step = 15;
                     Scene_RunScenario(1);
                     Scene_RunScenario(3);
-                    Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(129), TO_COORD(11), 0x80);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(129), TO_COORD(11), AREA_ENTRY_MAP_LOADING);
                     break;
             }
             break;

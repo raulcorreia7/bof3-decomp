@@ -589,7 +589,7 @@ MATCH void func_801F9338(void) {
                 Char_AbilityAdd(0x97, g_CharSlot[0], 0, 0);
                 SYS_SetFlag(&g_SaveData.found_genes, 0);
                 SYS_SetFlag(g_SceneFlags, 1);
-                Game_RequestAreaChange(AREA_ID_WYNDIA_WORLD_MAP, TO_COORD(0x28), TO_COORD(0x35), 0x86);
+                Game_RequestAreaChange(AREA_ID_WYNDIA_WORLD_MAP, TO_COORD(0x28), TO_COORD(0x35), AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
                 g_GamePrevSelection  = 0x2F;
                 g_GameRequestType    = 0xFF;
                 g_ScenarioState.step = 5;
@@ -626,7 +626,7 @@ MATCH void func_801F9338(void) {
             if (g_ScriptVars[0] == 2) {
                 SYS_SetFlag(g_SceneFlags, 2);
                 g_GameFlags |= 0x80;
-                Game_RequestAreaChange(AREA_ID_WYNDIA_CASTLE, TO_COORD(0x29), TO_COORD(0x27), 5);
+                Game_RequestAreaChange(AREA_ID_WYNDIA_CASTLE, TO_COORD(0x29), TO_COORD(0x27), FACING_DOWN);
                 g_GameRequestType        = 0xFF;
                 g_GameEntryMode          = 0;
                 g_ScenarioState.state_04 = 3;

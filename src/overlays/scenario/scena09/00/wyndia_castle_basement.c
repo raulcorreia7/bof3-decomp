@@ -28,7 +28,7 @@ MATCH void Scene_WyndiaCastleBasementPart2Run(void) {
             break;
         case 10:
             g_ScenarioState.step = 11;
-            Game_RequestAreaChange(AREA_ID_WYNDIA_LOWER, TO_COORD(32), TO_COORD(52), 0x84);
+            Game_RequestAreaChange(AREA_ID_WYNDIA_LOWER, TO_COORD(32), TO_COORD(52), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
             break;
         case 11:
             g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
@@ -358,7 +358,7 @@ MATCH void Scene_WyndiaCastleBasementPart2Run(void) {
             }
             g_ScriptVars[0]      = 0;
             g_ScenarioState.step = 123;
-            Game_RequestAreaChange(AREA_ID_WYNDIA_BASEMENT_TELEPORTER, TO_COORD(76), TO_COORD_HALF(51), 0x83);
+            Game_RequestAreaChange(AREA_ID_WYNDIA_BASEMENT_TELEPORTER, TO_COORD(76), TO_COORD_HALF(51), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
             break;
         case 123:
             Area_ScrollStartRoute(1);
@@ -371,7 +371,7 @@ MATCH void Scene_WyndiaCastleBasementPart2Run(void) {
             g_ScriptVars[0]      = 0;
             g_ScenarioState.step = 125;
             SYS_SetFlag(g_SceneFlags, 0x39);
-            Game_RequestAreaChange(AREA_ID_WYNDIA_BASEMENT_TELEPORTER, TO_COORD(74), TO_COORD_HALF(30), 0x84);
+            Game_RequestAreaChange(AREA_ID_WYNDIA_BASEMENT_TELEPORTER, TO_COORD(74), TO_COORD_HALF(30), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
             break;
         case 125:
             if (g_ScriptVars[0] != 0x14) {
@@ -379,7 +379,7 @@ MATCH void Scene_WyndiaCastleBasementPart2Run(void) {
             }
             g_ScriptVars[0]      = 0;
             g_ScenarioState.step = 126;
-            Game_RequestAreaChange(AREA_ID_WYNDIA_BASEMENT_TELEPORTER, TO_COORD(72), TO_COORD(52), 0x85);
+            Game_RequestAreaChange(AREA_ID_WYNDIA_BASEMENT_TELEPORTER, TO_COORD(72), TO_COORD(52), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
             break;
         case 126:
             if (g_ScriptVars[0] != 5) {
@@ -389,7 +389,7 @@ MATCH void Scene_WyndiaCastleBasementPart2Run(void) {
             g_ScenarioState.step = 127;
             D_80146258 ^= 0x80;
             SYS_SetFlag(g_SceneEventFlags, 0x40);
-            Game_RequestAreaChange(AREA_ID_DURANDAL, TO_COORD(72), TO_COORD(42), 0x82);
+            Game_RequestAreaChange(AREA_ID_DURANDAL, TO_COORD(72), TO_COORD(42), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             break;
         case 127:
             if (g_ScriptVars[0] != 6) {
@@ -401,7 +401,7 @@ MATCH void Scene_WyndiaCastleBasementPart2Run(void) {
             break;
         case 130:
             g_ScenarioState.step = 131;
-            Game_RequestAreaChange(AREA_ID_DURANDAL, TO_COORD_HALF(16), TO_COORD(20), 0x83);
+            Game_RequestAreaChange(AREA_ID_DURANDAL, TO_COORD_HALF(16), TO_COORD(20), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
             break;
         case 131:
             if (g_ScriptVars[0] != 7) {
@@ -415,7 +415,7 @@ MATCH void Scene_WyndiaCastleBasementPart2Run(void) {
             Scene_RunScenario(13);
             g_ScenarioState.step = 141;
             g_AreaDrawFlags      = 0;
-            Game_RequestAreaChange(AREA_ID_CAMP_BEFORE_ANGEL_TOWER, TO_COORD(18), TO_COORD(24), 0x86);
+            Game_RequestAreaChange(AREA_ID_CAMP_BEFORE_ANGEL_TOWER, TO_COORD(18), TO_COORD(24), AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
             break;
         case 141:
             if (g_ScriptVars[0] != 1) {
@@ -476,7 +476,7 @@ MATCH void Scene_WyndiaCastleBasementPart2Run(void) {
             }
             g_ScenarioState.step = 150;
             SYS_SetFlag(g_SceneFlags, 0x23);
-            Game_RequestAreaChange(AREA_ID_WYNDIA_WORLD_MAP, TO_COORD(35), TO_COORD(36), 4);
+            Game_RequestAreaChange(AREA_ID_WYNDIA_WORLD_MAP, TO_COORD(35), TO_COORD(36), FACING_DOWN_RIGHT);
             break;
         case 150:
             SYS_SetFlag(g_SceneEventFlags, 0x33);

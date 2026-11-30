@@ -225,7 +225,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             if (g_GameStateIndex != GAME_REQUEST_IDLE) {
                 break;
             }
-            Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MYRIA_FIGHT, TO_COORD(22), TO_COORD(18), 0x80);
+            Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MYRIA_FIGHT, TO_COORD(22), TO_COORD(18), AREA_ENTRY_MAP_LOADING);
             g_GameEntryMode          = 0xFF;
             g_GameRequestType        = 0xFF;
             g_GamePrevSelection      = 0xFF;

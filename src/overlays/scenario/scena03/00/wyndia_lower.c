@@ -35,7 +35,7 @@ MATCH void Scene_WyndiaLowerRun(void) {
 
         case 3:
             if (g_GameStateIndex != 2) {
-                Game_RequestAreaChange(AREA_ID_WYNDIA_LOWER, TO_COORD(45), TO_COORD(40), 0x81);
+                Game_RequestAreaChange(AREA_ID_WYNDIA_LOWER, TO_COORD(45), TO_COORD(40), AREA_ENTRY_MAP_LOADING | FACING_UP);
                 g_GameEntryMode      = 0xFF;
                 g_ScenarioState.step = 4;
             }
@@ -64,7 +64,7 @@ MATCH void Scene_WyndiaLowerRun(void) {
             Game_SetScriptActive();
             SYS_SetFlag(g_SceneFlags, 0x15);
             g_ScriptVars[0] = 1;
-            Game_RequestAreaChange(AREA_ID_WYNDIA_LOWER, TO_COORD(45), TO_COORD(40), 0x82);
+            Game_RequestAreaChange(AREA_ID_WYNDIA_LOWER, TO_COORD(45), TO_COORD(40), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_ScenarioState.step = 7;
             break;
 

@@ -1161,7 +1161,7 @@ MATCH void func_801FA010(void) {
             break;
         case 22:
             if (g_GameStateIndex == 0) {
-                Game_RequestAreaChange(AREA_ID_URKAN_TAPA_WORLD_MAP, 0x280000, 0x220000, 1);
+                Game_RequestAreaChange(AREA_ID_URKAN_TAPA_WORLD_MAP, 0x280000, 0x220000, FACING_UP);
                 g_GameRequestType    = GAME_NONE;
                 g_GameEntryMode      = GAME_NONE;
                 g_ScenarioState.step = 23;
@@ -1197,7 +1197,7 @@ MATCH void func_801FA010(void) {
             if (g_ScriptVars[0] == 14) {
                 Game_ClearScriptActive();
                 SYS_SetFlag(g_SceneFlags, 16);
-                Game_RequestAreaChange(AREA_ID_STEEL_BEACH, 0x380000, 0x2C8000, 7);
+                Game_RequestAreaChange(AREA_ID_STEEL_BEACH, 0x380000, 0x2C8000, FACING_LEFT);
                 g_ScriptVars[0] = 0;
                 goto state_zero;
             }
@@ -1292,7 +1292,7 @@ MATCH void func_801FA6BC(void) {
             break;
         case 8:
             SYS_SetFlag(g_SceneFlags, 2);
-            Game_RequestAreaChange(AREA_ID_STEEL_BEACH, 0x198000, 0x188000, 0x86);
+            Game_RequestAreaChange(AREA_ID_STEEL_BEACH, 0x198000, 0x188000, AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
             g_ScriptVars[0]      = 0x28;
             g_ScenarioState.step = 9;
             break;

@@ -289,7 +289,7 @@ MATCH void func_801F9834(void) {
                 break;
             }
             SYS_SetFlag(g_SceneFlags, 0x13);
-            Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BALIO_SUNDER, TO_COORD(30), TO_COORD(11), 0);
+            Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BALIO_SUNDER, TO_COORD(30), TO_COORD(11), FACING_UP_LEFT);
             g_GameRequestType    = GAME_NONE;
             g_ScenarioState.step = 0xF;
             break;
@@ -485,7 +485,7 @@ MATCH void func_801F9834(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA14_073, 0x3E);
             break;
         case 63:
-            Game_RequestAreaChange(AREA_ID_EDEN_TEEPO_FIGHT, TO_COORD_HALF(6), TO_COORD_HALF(44), 0);
+            Game_RequestAreaChange(AREA_ID_EDEN_TEEPO_FIGHT, TO_COORD_HALF(6), TO_COORD_HALF(44), FACING_UP_LEFT);
             g_GameEntryMode      = GAME_NONE;
             g_GamePrevSelection  = 8;
             g_ScenarioState.step = 0x40;
@@ -521,7 +521,7 @@ MATCH void func_801F9834(void) {
             if (g_ScriptVars[0] != 0) {
                 break;
             }
-            Game_RequestAreaChange(AREA_ID_RYU_DREAM_FIRST, TO_COORD_HALF(95), TO_COORD_HALF(10), 0);
+            Game_RequestAreaChange(AREA_ID_RYU_DREAM_FIRST, TO_COORD_HALF(95), TO_COORD_HALF(10), FACING_UP_LEFT);
             g_GameRequestType    = 0xE;
             g_GamePrevSelection  = GAME_NONE;
             g_ScenarioState.step = 0x44;
@@ -814,7 +814,7 @@ MATCH void func_801FA9C8(void) {
         case 26:
             g_ScriptVars[0]++;
             SYS_SetFlag(g_SceneFlags, 0x1F);
-            Game_RequestAreaChange(AREA_ID_EDEN_TEEPO_FIGHT, TO_COORD_HALF(32), TO_COORD_HALF(38), 3);
+            Game_RequestAreaChange(AREA_ID_EDEN_TEEPO_FIGHT, TO_COORD_HALF(32), TO_COORD_HALF(38), FACING_RIGHT);
             g_ScenarioState.state_04 = 0;
             g_ScenarioState.step     = 0;
             break;
