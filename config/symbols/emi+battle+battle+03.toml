@@ -113,7 +113,7 @@ Battle_TurnEffectPlay = { addr = 0x801D3CC4, type = "func", source = "slot 0 of 
 Battle_TurnEffectKeyOff = { addr = 0x801D3E80, type = "func", source = "slot 1 of the step 2 sub-step table" }
 Battle_EndEffectLoad = { addr = 0x801D3F6C, type = "func", source = "Last step of the action effect load: waits EMI_IsReady, raises BOSS_EVENT_EFFECTS_LOADED for scripted battles, clears BATTLE_STATE_EFFECT_LOADING and copies palette row 0x1A; step 2 of D_801EACA4, after the step that streams the effect archive." }
 Battle_RunTurnLearn = { addr = 0x801D3FEC, type = "func", source = "dispatches the sub-step table by phase.sub_step; slot 3 of Battle_UpdateTurns" }
-Battle_TurnLearnCheck = { addr = 0x801D4028, type = "func", source = "slot 0 of the step 3 sub-step table" }
+Battle_TurnLearnTest = { addr = 0x801D4028, type = "func", source = "slot 0 of the step 3 sub-step table" }
 Battle_TurnLearnMessage = { addr = 0x801D409C, type = "func", source = "slot 1 of the step 3 sub-step table" }
 Battle_TurnEnemyMessages = { addr = 0x801D42B4, type = "func", source = "slot 2 of the step 3 sub-step table" }
 Battle_TurnEnd = { addr = 0x801D43EC, type = "func", source = "table of Battle_UpdateTurns, slot 4" }

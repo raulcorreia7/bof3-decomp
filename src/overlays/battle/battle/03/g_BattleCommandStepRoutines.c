@@ -106,7 +106,7 @@ Callback g_BattleTurnEffectStepRoutines[3] = {
 
 /* 0x801EACB0 */
 Callback g_BattleTurnLearnStepRoutines[3] = {
-    (Callback)Battle_TurnLearnCheck,
+    (Callback)Battle_TurnLearnTest,
     (Callback)Battle_TurnLearnMessage,
     (Callback)Battle_TurnEnemyMessages,
 };

@@ -569,7 +569,7 @@ extern void        Battle_EndEffectLoad(void);
 /* func_801D3FEC */
 extern void        Battle_RunTurnLearn(void);
 /* func_801D4028 */
-extern void        Battle_TurnLearnCheck(void);
+extern void        Battle_TurnLearnTest(void);
 /* func_801D409C */
 extern void        Battle_TurnLearnMessage(void);
 /* func_801D42B4 */

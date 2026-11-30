@@ -23,7 +23,7 @@ MATCH void Battle_RunTurnLearn(void) {
  * selection stage to it, clearing the state byte when the helper accepts.
  */
 /* func_801D4028 */
-MATCH void Battle_TurnLearnCheck(void) {
+MATCH void Battle_TurnLearnTest(void) {
     u8 next;
 
     if ((g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) != 0) {
