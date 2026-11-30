@@ -387,7 +387,7 @@ MATCH static void func_801FD000(void) {
             COORD_INT(SELF(Actor)->pos.z) = 0xA00;
             if (D_801FDF7C[idx] != 0) {
                 g_CurrentActor->timer_75 = D_801FDF7C[idx];
-                SELF(Actor)->unk_03      = SELF(Actor)->header.mode;
+                SELF(Actor)->work[0]     = SELF(Actor)->header.mode;
                 SELF(Actor)->header.mode = 5;
             }
         }

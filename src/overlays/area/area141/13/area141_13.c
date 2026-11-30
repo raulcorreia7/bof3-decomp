@@ -159,7 +159,7 @@ MATCH void func_801F35E4(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3688 */
 MATCH void Area_RyuDreamRunShadeDown(void) {
-    SYS_DISPATCH_BYTE(g_AreaRyuDreamShadeDownHandlers, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaRyuDreamShadeDownHandlers, SELF(Actor)->work[1]);
 }
 
 MATCH void func_801F36CC(void) {
@@ -174,7 +174,7 @@ MATCH void func_801F36CC(void) {
     task->tint.steps.delta.r      = -60;
     SELF(Actor)->tint.bytes.flags = 1;
     func_801F3740();
-    SELF(Actor)->unk_04 = 1;
+    SELF(Actor)->work[1] = 1;
 }
 
 MATCH void func_801F3740(void) {
@@ -203,7 +203,7 @@ MATCH void func_801F3740(void) {
     }
     if ((SELF(Actor)->tint.raw & ~0xFF) == 0x80808000) {
         SELF(Actor)->header.flags |= 0x40;
-        SELF(Actor)->unk_04 = 0;
+        SELF(Actor)->work[1] = 0;
     } else {
         g_ScriptState->cursor -= 2;
     }
@@ -212,7 +212,7 @@ MATCH void func_801F3740(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3838 */
 MATCH void Area_RyuDreamRunShadeUp(void) {
-    SYS_DISPATCH_BYTE(g_AreaRyuDreamShadeUpHandlers, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaRyuDreamShadeUpHandlers, SELF(Actor)->work[1]);
 }
 
 /* func_801F387C */
@@ -227,7 +227,7 @@ MATCH void Area_RyuDreamShadeUpStart(void) {
     work->tint.steps.delta.g      = -0x80;
     work->tint.steps.delta.r      = -0x80;
     func_801F390C();
-    SELF(Actor)->unk_04 = 1;
+    SELF(Actor)->work[1] = 1;
 }
 
 #include "overlays/area/shared/Area_FadeActorTint.h"

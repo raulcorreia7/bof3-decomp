@@ -93,7 +93,7 @@ MATCH void func_801BE574(s32 count, u8* ids) {
         SELF(Actor)->timer              = 0;
         g_Game.members[i].u.field.index = ((u32*)FIELD(s32, g_AreaLoads[g_GameAreaId], 0x18u))[ids[i]];
         func_801BE710((GameReset*)&((u8*)g_Game.members)[i * BATTLE_PARTY_STRIDE + 0x118]);
-        GFX_PaletteLoad((SELF(Actor)->unk_05 << 6) + GAME_PALETTE_STAGE, 0);
+        GFX_PaletteLoad((SELF(Actor)->work[2] << 6) + GAME_PALETTE_STAGE, 0);
     }
     g_AreaWalkFlags &= ~AREA_WALK_BUSY_ALL;
 }

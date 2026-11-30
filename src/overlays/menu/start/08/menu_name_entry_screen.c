@@ -254,9 +254,9 @@ MATCH void Menu_DrawNameEntryScreen(void) {
     Menu_DrawNameEntryGrid(D_801ED7E8, 0x18, 0x67);
     SELF(Actor)->timer = SELF(Actor)->timer + 1;
     if (SELF(Actor)->timer >= 10) {
-        SELF(Actor)->timer  = 0;
-        SELF(Actor)->unk_06 = (SELF(Actor)->unk_06 + 1) & 0x7;
-        Script_Select((SELF(Actor)->unk_06 + 8) & BYTE_MASK);
+        SELF(Actor)->timer   = 0;
+        SELF(Actor)->work[3] = (SELF(Actor)->work[3] + 1) & 0x7;
+        Script_Select((SELF(Actor)->work[3] + 8) & BYTE_MASK);
     }
     Area_AddActor();
     Script_AnimStepLoop();

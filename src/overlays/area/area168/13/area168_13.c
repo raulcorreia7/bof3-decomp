@@ -21,11 +21,11 @@ MATCH void Area_MainHallBeamDraw(void) {
     u8     i;
     s32    z;
 
-    SELF(Actor)->unk_06 = 0;
-    actor               = SELF(Actor);
-    actor->unk_18       = TO_COORD(16);
-    actor->vel.x        = TO_COORD(16);
-    actor->pos.z.fixed  = 0;
+    SELF(Actor)->work[3] = 0;
+    actor                = SELF(Actor);
+    actor->unk_18        = TO_COORD(16);
+    actor->vel.x         = TO_COORD(16);
+    actor->pos.z.fixed   = 0;
     for (i = 0; i < 3; i++) {
         Actor* work   = SELF(Actor);
         work->vel.y   = D_801F4B44[i].from;
@@ -68,7 +68,7 @@ MATCH void Area_MainHallDrawBeamSegment(s32* first, s32* second) {
     SetSemiTrans(line, 0);
     Camera_ProjectPoint(first, (DVECTOR*)&line->x0);
     Camera_ProjectPoint(second, (DVECTOR*)&line->x1);
-    setRGB0(line, D_801F4B2C[SELF(Actor)->unk_06 * 3], D_801F4B2D[SELF(Actor)->unk_06 * 3], D_801F4B2E[SELF(Actor)->unk_06 * 3]);
+    setRGB0(line, D_801F4B2C[SELF(Actor)->work[3] * 3], D_801F4B2D[SELF(Actor)->work[3] * 3], D_801F4B2E[SELF(Actor)->work[3] * 3]);
     Area_CellAddPrim(SELF(Actor)->vel.x, SELF(Actor)->vel.y, 1, sizeof(LINE_F2));
     angle   = ratan2(line->y1 - line->y0, line->x1 - line->x0);
     size[0] = 64;
@@ -90,8 +90,8 @@ MATCH void Area_MainHallDrawBeamRibbon(s16 x0, s16 y0, s16 radius0, u16 angle0, 
     PSX_SET_SEMI_TRANSPARENT(prim);
     setXY4(prim, x0, y0, x1, y1, x0 + FIXED_MUL(radius0, rcos(angle0)), y0 + FIXED_MUL(radius0, rsin(angle0)), x1 + FIXED_MUL(radius1, rcos(angle1 + ANGLE_180)),
            y1 + FIXED_MUL(radius1, rsin(angle1 + ANGLE_180)));
-    setRGB0(prim, D_801F4B2C[SELF(Actor)->unk_06 * 3], D_801F4B2D[SELF(Actor)->unk_06 * 3], D_801F4B2E[SELF(Actor)->unk_06 * 3]);
-    setRGB1(prim, D_801F4B2C[(s16)(SELF(Actor)->unk_06 * 3)], D_801F4B2D[(s16)(SELF(Actor)->unk_06 * 3)], D_801F4B2E[(s16)(SELF(Actor)->unk_06 * 3)]);
+    setRGB0(prim, D_801F4B2C[SELF(Actor)->work[3] * 3], D_801F4B2D[SELF(Actor)->work[3] * 3], D_801F4B2E[SELF(Actor)->work[3] * 3]);
+    setRGB1(prim, D_801F4B2C[(s16)(SELF(Actor)->work[3] * 3)], D_801F4B2D[(s16)(SELF(Actor)->work[3] * 3)], D_801F4B2E[(s16)(SELF(Actor)->work[3] * 3)]);
     setRGB2(prim, 0, 0, 0);
     setRGB3(prim, 0, 0, 0);
     Area_CellAddPrim(SELF(Actor)->vel.x, SELF(Actor)->vel.y, 1, sizeof(POLY_G4));

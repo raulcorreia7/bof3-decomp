@@ -5,8 +5,8 @@ MATCH void Area_UpdateSpawn(void) {
     u8     timer;
     u8     frame;
 
-    frame               = SELF(Actor)->unk_06;
-    SELF(Actor)->unk_06 = frame + 1;
+    frame                = SELF(Actor)->work[3];
+    SELF(Actor)->work[3] = frame + 1;
     if (!(frame & 3)) {
         Area_ClaimSpawnSlot();
     }

@@ -16,8 +16,8 @@ MATCH void Actor_Clear(void) {
     SELF(Actor)->header.flags = 0;
     SELF(Actor)->header.mode  = 0;
     ACTOR_CLEAR_STEP();
-    SELF(Actor)->unk_03 = 0;
-    SELF(Actor)->unk_04 = 0;
+    SELF(Actor)->work[0] = 0;
+    SELF(Actor)->work[1] = 0;
 }
 
 MATCH void Actor_Free(u8 record_index) {

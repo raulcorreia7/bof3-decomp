@@ -3,12 +3,12 @@
 
 /* func_800A4688 */
 MATCH void Battle_RunGeneStep(void) {
-    g_BattleGeneStepRoutines[g_Battle.ui_step]();
+    g_BattleGeneStepHandlers[g_Battle.ui_step]();
 }
 
 /* func_800A46C4 */
 MATCH void Battle_RunGeneLoad(void) {
-    g_BattleGeneLoadStepRoutines[g_Battle.ui_mode]();
+    g_BattleGeneLoadStepHandlers[g_Battle.ui_mode]();
 }
 
 /* func_800A4700 */
@@ -79,7 +79,7 @@ MATCH void Battle_OpenMenu(void) {
 
 /* func_800A4900 */
 MATCH void Battle_RunGeneChoice(void) {
-    g_BattleGeneChoiceStepRoutines[g_Battle.ui_mode]();
+    g_BattleGeneChoiceStepHandlers[g_Battle.ui_mode]();
 }
 
 /* func_800A493C */
@@ -180,7 +180,7 @@ MATCH void Battle_EndRe2Load(void) {
 
 /* func_800A4C08 */
 MATCH void Battle_RunGeneLeftList(void) {
-    g_BattleGeneLeftListStepRoutines[g_Battle.ui_mode]();
+    g_BattleGeneLeftListStepHandlers[g_Battle.ui_mode]();
 }
 
 /* Sets g_UIPanelTasks[21].state to 2, clears g_UIPanelTasks[21].v.selection.cursor and increments g_Battle.ui_mode. */
@@ -409,7 +409,7 @@ MATCH void Battle_GeneLeftListQuit(void) {
 
 /* func_800A52C4 */
 MATCH void Battle_RunGeneGrid(void) {
-    g_BattleGeneGridStepRoutines[g_Battle.ui_mode]();
+    g_BattleGeneGridStepHandlers[g_Battle.ui_mode]();
 }
 
 /* Sets g_UIPanelTasks[17].state to 2, g_BattleMessageState to 1 and increments g_Battle.ui_mode. */
@@ -594,7 +594,7 @@ MATCH void Battle_GeneGridEnd(void) {
 
 /* func_800A59AC */
 MATCH void Battle_RunGeneRightList(void) {
-    g_BattleGeneRightListStepRoutines[g_Battle.ui_mode]();
+    g_BattleGeneRightListStepHandlers[g_Battle.ui_mode]();
 }
 
 /* Sets g_UIPanelTasks[21].state to 2, g_UIPanelTasks[21].v.selection.cursor to 1 and increments g_Battle.ui_mode. */
@@ -831,7 +831,7 @@ MATCH void Battle_GeneRightListQuit(void) {
 
 /* func_800A5FF0 */
 MATCH void Battle_RunGeneStep6(void) {
-    g_BattleGeneStep6Routines[g_Battle.ui_mode]();
+    g_BattleGeneStep6Handlers[g_Battle.ui_mode]();
 }
 
 MATCH void func_800A602C(void) {

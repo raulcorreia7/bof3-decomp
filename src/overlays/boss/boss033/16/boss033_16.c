@@ -100,7 +100,7 @@ MATCH static void func_800C1BD4(void) {
     index  = (u8)Battle_FindActorByEntry(0);
     record = &g_Actors[index].interaction_flags;
     if (!Actor_Run(record, 0, -0xE, 0x40, -0x400, 0xFF, 0)) {
-        Battle_ClearSlotPending(SELF(Actor)->unk_05);
+        Battle_ClearSlotPending(SELF(Actor)->work[2]);
         flags = &g_Battle.outcome.result;
         *flags |= BATTLE_RESULT_VICTORY;
         g_Battle.outcome.reward_exp += g_BattleCurrentEnemy->exp;
@@ -116,7 +116,7 @@ MATCH static void Boss_EnemyScriptMode(s32 mode) {
 MATCH static void func_800C1CDC(void) {
     if (g_BattleCurrentEnemy->hp == 65535) {
         g_Battle.action_type = 3;
-        SELF(Actor)->unk_04  = 0;
+        SELF(Actor)->work[1] = 0;
     }
 }
 

@@ -3,7 +3,7 @@
 
 /* func_800980A8 */
 MATCH void Battle_RunExamineCommand(void) {
-    g_BattleExamineStepRoutines[g_Battle.ui_step]();
+    g_BattleExamineStepHandlers[g_Battle.ui_step]();
 }
 
 /* func_800980E4 */

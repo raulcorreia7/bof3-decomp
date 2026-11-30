@@ -12,7 +12,7 @@ MATCH void Area_RaiseHUDBanner(void) {
     origin_y       = work->screen_y - 0xA;
     work->screen_y = origin_y;
     if (origin_y < 201) {
-        work->unk_03++;
+        work->work[0]++;
     }
 
     if (D_801454F2 != 0 && SELF(Actor)->param.unk_0B != 0) {
@@ -25,7 +25,7 @@ MATCH void Area_RaiseHUDBanner(void) {
         goto done;
     }
 force:
-    SELF(Actor)->unk_03 = 3;
+    SELF(Actor)->work[0] = 3;
 done:
     Area_DrawHUDBanner(0x5C, SELF(Actor)->screen_y);
 }

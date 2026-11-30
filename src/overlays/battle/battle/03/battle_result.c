@@ -3,12 +3,12 @@
 
 /* func_801D6774 */
 MATCH void Battle_UpdateResult(void) {
-    g_BattleResultStepRoutines[g_Battle.phase.step]();
+    g_BattleResultStepHandlers[g_Battle.phase.step]();
 }
 
 /* func_801D67B0 */
 MATCH void Battle_RunResultFormEnd(void) {
-    g_BattleResultFormEndStepRoutines[g_Battle.phase.sub_step]();
+    g_BattleResultFormEndStepHandlers[g_Battle.phase.sub_step]();
 }
 
 /* func_801D67EC */
@@ -122,7 +122,7 @@ MATCH void Battle_LoadEndOverlay(void) {
 
 /* func_801D6C84 */
 MATCH void Battle_RunResultVictory(void) {
-    g_BattleResultVictoryStepRoutines[g_Battle.phase.sub_step]();
+    g_BattleResultVictoryStepHandlers[g_Battle.phase.sub_step]();
 }
 
 /* func_801D6CC0 */
@@ -156,7 +156,7 @@ MATCH void Battle_ResultVictoryWait(void) {
 
 /* func_801D6DE4 */
 MATCH void Battle_RunResultDefeat(void) {
-    g_BattleResultDefeatStepRoutines[g_Battle.phase.sub_step]();
+    g_BattleResultDefeatStepHandlers[g_Battle.phase.sub_step]();
 }
 
 /* func_801D6E20 */
@@ -181,7 +181,7 @@ MATCH void Battle_ResultDefeatWait(void) {
 
 /* func_801D6EEC */
 MATCH void Battle_RunResultReload(void) {
-    g_BattleResultReloadStepRoutines[g_Battle.phase.sub_step]();
+    g_BattleResultReloadStepHandlers[g_Battle.phase.sub_step]();
 }
 
 MATCH void Battle_ReloadPartySprites(void) {
@@ -246,7 +246,7 @@ MATCH void Battle_WaitAreaReload(void) {
 
 /* func_801D71A4 */
 MATCH void Battle_RunResultWriteBack(void) {
-    g_BattleResultWriteBackStepRoutines[g_Battle.phase.sub_step]();
+    g_BattleResultWriteBackStepHandlers[g_Battle.phase.sub_step]();
 }
 
 MATCH void Battle_ReloadFieldText(void) {

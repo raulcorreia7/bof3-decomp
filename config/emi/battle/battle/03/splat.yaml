@@ -37,7 +37,7 @@ segments:
     align: 4
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
-      - [0x320, .data, g_BattleScreenFlashStepRoutines]
+      - [0x320, .data, g_BattleScreenFlashStepHandlers]
       - [0x414, c, battle_flow]
       - [0x1054, c, battle_commands]
       - [0x1B40, c, battle_turns]
@@ -71,5 +71,5 @@ segments:
       - [0x16084, c, battle_ailments]
       - [0x16C18, c, battle_form_change]
       - [0x18474, c, battle_panel_tasks]
-      - [0x19FB8, .data, g_BattleCommandStepRoutines]
+      - [0x19FB8, .data, g_BattleCommandStepHandlers]
   - [0x1CDD0]

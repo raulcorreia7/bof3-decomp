@@ -26,7 +26,7 @@ MATCH void Area_CountHUDBannerHold(void) {
         goto done;
     }
 bump:
-    SELF(Actor)->unk_03++;
+    SELF(Actor)->work[0]++;
 done:
     Area_DrawHUDBanner(0x5C, SELF(Actor)->screen_y);
 }

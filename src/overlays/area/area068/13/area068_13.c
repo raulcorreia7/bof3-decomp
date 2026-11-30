@@ -440,12 +440,12 @@ MATCH void Area_ProbePartySlot2Type4(void) {
 
 /* func_801F3B18 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(D_801F4DCC, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(D_801F4DCC, SELF(Actor)->work[1]);
 }
 
 MATCH void func_801F3B5C(void) {
-    SELF(Actor)->unk_0A = 0x10;
-    SELF(Actor)->unk_04 = 1;
+    SELF(Actor)->unk_0A  = 0x10;
+    SELF(Actor)->work[1] = 1;
     g_Game.current->u.field.unk_122 -= 2;
 }
 
@@ -457,12 +457,12 @@ MATCH void func_801F3B9C(void) {
 
 /* func_801F3C2C */
 MATCH void Area_RunSubStep_801F3C2C(void) {
-    SYS_DISPATCH_BYTE(D_801F4DE4, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(D_801F4DE4, SELF(Actor)->work[1]);
 }
 
 MATCH void func_801F3C70(void) {
-    SELF(Actor)->unk_0A = 0x10;
-    SELF(Actor)->unk_04 = 1;
+    SELF(Actor)->unk_0A  = 0x10;
+    SELF(Actor)->work[1] = 1;
     g_Game.current->u.field.unk_122 -= 2;
 }
 

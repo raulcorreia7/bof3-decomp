@@ -189,7 +189,7 @@ MATCH void Area_ChimeraDrawDot(Actor* actor) {
     SetTile1(tile);
     PSX_SET_SEMI_TRANSPARENT(tile);
     Camera_ProjectPoint(&actor->vel.z, (DVECTOR*)&tile->x0);
-    setRGB0(tile, 0, actor->unk_03, actor->unk_03);
+    setRGB0(tile, 0, actor->work[0], actor->work[0]);
     {
         Coord cell_x = {actor->vel.z};
         Coord cell_y = {actor->unk_18};
@@ -394,12 +394,12 @@ MATCH void Area_ShowPartyMessage6(void) {
 
 /* func_801F3F3C */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
 }
 
 MATCH void func_801F3F80(void) {
-    SELF(Actor)->unk_0A = 4;
-    SELF(Actor)->unk_04 = 1;
+    SELF(Actor)->unk_0A  = 4;
+    SELF(Actor)->work[1] = 1;
     g_CurrentActor->unk_7E -= 2;
 }
 
@@ -410,7 +410,7 @@ MATCH void func_801F3FC0(void) {
         SELF(Actor)->unk_0A -= 1;
         g_CurrentActor->unk_7E -= 2;
     } else {
-        SELF(Actor)->unk_04 = 0;
+        SELF(Actor)->work[1] = 0;
     }
 }
 

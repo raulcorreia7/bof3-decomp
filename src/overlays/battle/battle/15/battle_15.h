@@ -275,43 +275,43 @@ extern StepHandlers3         D_80096994;
 extern StepHandlers3         D_800969A0;
 extern StepHandlers3         D_800969AC;
 /* D_800969B8 */
-extern StepHandlers3         g_BattleCommandGridIconStepRoutines;
+extern StepHandlers3         g_BattleCommandGridIconStepHandlers;
 /* D_800969E4 */
-extern ModeHandlers5         g_BattleChoicePanelModeRoutines;
+extern ModeHandlers5         g_BattleChoicePanelModeHandlers;
 /* D_800969F8 */
-extern StepHandlers3         g_BattleApPanelStepRoutines;
+extern StepHandlers3         g_BattleApPanelStepHandlers;
 extern volatile u8           D_80096A04[4];
 /* D_80096A08 */
-extern StepHandlers3         g_BattleChoiceBoxesStepRoutines;
+extern StepHandlers3         g_BattleChoiceBoxesStepHandlers;
 /* D_80096A14 */
-extern StepHandlers5         g_BattleGeneListStepRoutines;
+extern StepHandlers5         g_BattleGeneListStepHandlers;
 /* Main-executable battle state consumed by target-local lifts. */
 extern char                  D_80096A28[];
 extern char                  D_80096A2C[];
 /* D_80096A34 */
-extern StepHandlers3         g_BattleCommandListStepRoutines;
+extern StepHandlers3         g_BattleCommandListStepHandlers;
 /* D_80096A40 */
-extern StepHandlers3         g_BattleCommandGridStepRoutines;
+extern StepHandlers3         g_BattleCommandGridStepHandlers;
 extern char                  D_80096A54[];
 extern Callback              func_800B43B8[];
 /* D_800B43D4 */
-extern Callback              g_BattleAbilityCommandStepRoutines[17];
-extern Callback              g_BattleExamineStepRoutines[4];
+extern Callback              g_BattleAbilityCommandStepHandlers[17];
+extern Callback              g_BattleExamineStepHandlers[4];
 /* D_800B4428 */
-extern Callback              g_BattleItemCommandStepRoutines[12];
+extern Callback              g_BattleItemCommandStepHandlers[12];
 /* D_800B4458 */
-extern Callback              g_BattleItemTargetModeRoutines[5];
+extern Callback              g_BattleItemTargetModeHandlers[5];
 /* D_800B446C */
-extern Callback              g_BattleItemTargetSideModeRoutines[4];
+extern Callback              g_BattleItemTargetSideModeHandlers[4];
 /* D_800B447C */
-extern Callback              g_BattleEquipChoiceModeRoutines[4];
+extern Callback              g_BattleEquipChoiceModeHandlers[4];
 /* D_800B448C */
-extern Callback              g_BattleEquipItemModeRoutines[5];
+extern Callback              g_BattleEquipItemModeHandlers[5];
 extern Callback              D_800B44A0[];
 extern u8                    D_800B44B0[];
 extern u8                    D_800B44B8[];
 /* D_800B44C8 */
-extern Callback              g_BattleEscapeCommandStepRoutines[3];
+extern Callback              g_BattleEscapeCommandStepHandlers[3];
 extern Callback              D_800B44D4[4];
 extern Callback              D_800B44E4[];
 /* D_800B45E0 */
@@ -337,19 +337,19 @@ extern s16                   D_800B497C[8];
 extern s16                   D_800B498C[400];
 extern u8                    D_800B4C90[];
 /* D_800B4CAC */
-extern Callback              g_BattleGeneStepRoutines[7];
+extern Callback              g_BattleGeneStepHandlers[7];
 /* D_800B4CC8 */
-extern Callback              g_BattleGeneLoadStepRoutines[2];
+extern Callback              g_BattleGeneLoadStepHandlers[2];
 /* D_800B4CD0 */
-extern Callback              g_BattleGeneChoiceStepRoutines[5];
+extern Callback              g_BattleGeneChoiceStepHandlers[5];
 /* D_800B4CE4 */
-extern Callback              g_BattleGeneLeftListStepRoutines[7];
+extern Callback              g_BattleGeneLeftListStepHandlers[7];
 /* D_800B4D00 */
-extern Callback              g_BattleGeneGridStepRoutines[5];
+extern Callback              g_BattleGeneGridStepHandlers[5];
 /* D_800B4D14 */
-extern Callback              g_BattleGeneRightListStepRoutines[7];
+extern Callback              g_BattleGeneRightListStepHandlers[7];
 /* D_800B4D30 */
-extern Callback              g_BattleGeneStep6Routines[];
+extern Callback              g_BattleGeneStep6Handlers[];
 extern u8                    D_800B4D7C[18][14];
 extern u8                    D_800B4E78[5][5];
 /* D_800B4E94 */
@@ -362,15 +362,15 @@ extern u16                   D_800B51E8[4][2];
 extern u8                    D_800B70AC[];
 extern PartyMember           s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT];
 /* D_800B50B0 */
-extern Callback              g_BattleJumpAttackStepRoutines[7];
+extern Callback              g_BattleJumpAttackStepHandlers[7];
 extern Callback              D_800B50CC[2];
 /* D_800B50D4 */
-extern Callback              g_BattleUpdateAfterimageRoutines[];
+extern Callback              g_BattleUpdateAfterimageHandlers[];
 extern u8                    D_800B50DC[];
 extern u8                    D_800B50E4[];
 extern u16                   D_800B50EC[][7];
 /* D_800B5108 */
-extern Callback              g_BattleLoadScriptedEncounterRoutines[];
+extern Callback              g_BattleLoadScriptedEncounterHandlers[];
 /* D_800B65F8 */
 extern BattleSelection       g_BattleSelections[];
 extern BattleSelectionAction D_800B65FC[];
@@ -419,15 +419,15 @@ extern u8                    s_BattlePanelUnselectedMarker[6];
 /* D_800B6DDC */
 extern u8                    s_BattlePanelValueRun[42];
 /* D_800B6E08 */
-extern Callback              g_BattlePanelModeRoutines[6];
+extern Callback              g_BattlePanelModeHandlers[6];
 /* D_800B6E20 */
-extern Callback              g_BattleInventoryPanelStepRoutines[5];
+extern Callback              g_BattleInventoryPanelStepHandlers[5];
 /* D_800B6E34 */
-extern Callback              g_BattleAbilityListPanelStepRoutines[3];
+extern Callback              g_BattleAbilityListPanelStepHandlers[3];
 /* D_800B6E40 */
-extern Callback              g_BattleEquipComparePanelStepRoutines[4];
+extern Callback              g_BattleEquipComparePanelStepHandlers[4];
 /* D_800B6E50 */
-extern Callback              g_BattleEquipChoicePanelRoutines[];
+extern Callback              g_BattleEquipChoicePanelHandlers[];
 extern char*                 D_800B6EC4[];
 extern char*                 D_800B6ED4;
 
@@ -1370,7 +1370,7 @@ static inline void BattleRunHandlerQuad(s32 offset) {
     ModeHandlers4 handlers;
     PartyMember*  work;
 
-    handlers = *(ModeHandlers4*)((Callback*)&g_BattleCommandGridIconStepRoutines + offset);
+    handlers = *(ModeHandlers4*)((Callback*)&g_BattleCommandGridIconStepHandlers + offset);
     handlers.modes[SELF(PartyMember)->header.mode]();
     work = SELF(PartyMember);
     if ((work->header.flags != 0u) && (work->header.mode != 0u)) {

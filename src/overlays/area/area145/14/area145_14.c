@@ -288,7 +288,7 @@ MATCH void func_801F3CE4(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3DCC */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
 }
 
 /* func_801F3E10 */
@@ -299,7 +299,7 @@ MATCH void Area_ColonyDropStart(void) {
     SELF(Actor)->vel.x            = 0;
     SELF(Actor)->vel.y            = 0;
     SELF(Actor)->vel.z            = 0;
-    SELF(Actor)->unk_04           = 1;
+    SELF(Actor)->work[1]          = 1;
     Script_Select(0x3B);
     g_ScriptState->flags |= 0x40;
     g_ScriptState->wait_timer = (g_GameState - g_Game.members) * 20;
@@ -317,7 +317,7 @@ MATCH void Area_ColonyDropFall(void) {
         COORD_INT(SELF(Actor)->pos.z) = result;
         SELF(Actor)->vel.z            = 0;
         SELF(Actor)->gravity          = 0;
-        SELF(Actor)->unk_04           = 2;
+        SELF(Actor)->work[1]          = 2;
         Script_Select(0x39U);
         g_ScriptState->wait_timer = 4;
         return;

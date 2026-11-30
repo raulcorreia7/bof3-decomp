@@ -7,7 +7,7 @@ MATCH s32 Area_MyriaRoomParticlesRun(void) {
 }
 
 MATCH void func_801F2C48(void) {
-    if (SELF(Actor)->unk_06 != 0) {
+    if (SELF(Actor)->work[3] != 0) {
         Area_MyriaRoomClearParticles();
     }
     SELF(Actor)->timer = 0;
@@ -25,7 +25,7 @@ MATCH void Area_MyriaRoomParticlesEmit(void) {
         }
     }
     SELF(Actor)->timer += 1;
-    if (SELF(Actor)->unk_06 != 0) {
+    if (SELF(Actor)->work[3] != 0) {
         Area_UpdateShots();
     }
     if (g_PartyActors[0].pos.x.fixed == TO_COORD(60) + COORD_HALF) {
@@ -44,7 +44,7 @@ MATCH void Area_MyriaRoomParticlesEmitOn(void) {
         }
     }
     SELF(Actor)->timer += 1;
-    if (SELF(Actor)->unk_06 != 0) {
+    if (SELF(Actor)->work[3] != 0) {
         Area_UpdateShots();
     }
     if (g_PartyActors[0].pos.x.fixed == TO_COORD(64) + COORD_HALF) {

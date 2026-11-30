@@ -7,7 +7,7 @@ MATCH void Battle_UpdateDamageNumber(void) {
     BattleEffect* slot;
     BattleEffect* work;
 
-    handlers = g_BattleDamageNumberStepRoutines;
+    handlers = g_BattleDamageNumberStepHandlers;
     handlers.steps[D_801EC2E0->header.mode]();
     if (ACTOR_IN_USE(*SELF(PartyMember))) {
         switch (D_801EC2E0->unk_07) {

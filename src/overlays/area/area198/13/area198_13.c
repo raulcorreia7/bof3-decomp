@@ -293,11 +293,11 @@ MATCH void func_801F3A68(void) {
     SELF(Actor)->pos.x.fixed = g_Actors[SELF(Actor)->option_flags].pos.x.fixed;
     SELF(Actor)->pos.y.fixed = g_Actors[SELF(Actor)->option_flags].pos.y.fixed;
     SELF(Actor)->pos.z.fixed = g_Actors[SELF(Actor)->option_flags].pos.z.fixed;
-    Area_SceneSelectRecord(D_801F43D8[SELF(Actor)->unk_06].scene_record);
+    Area_SceneSelectRecord(D_801F43D8[SELF(Actor)->work[3]].scene_record);
     SELF(Actor)->unk_48       = 1;
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->mirror       = 0;
-    Script_Select(D_801F43D8[SELF(Actor)->unk_06].script);
+    Script_Select(D_801F43D8[SELF(Actor)->work[3]].script);
     SELF(Actor)->header.mode = 1;
     func_801F3B98();
 }
@@ -323,11 +323,11 @@ MATCH void func_801F3B98(void) {
     SELF(Actor)->unk_60           = actor->unk_60;
     SELF(Actor)->draw_layer       = 6;
     if (SELF(Actor)->unk_48 != 0) {
-        SELF(Actor)->screen_x += Area_RoundSpriteCoordinate_801F3DCC(D_801F43D4[SELF(Actor)->unk_06].x * SELF(Actor)->scale.x, SELF(Actor)->scale.x);
-        SELF(Actor)->screen_y += Area_RoundSpriteCoordinate_801F3DCC(D_801F43D4[SELF(Actor)->unk_06].y * SELF(Actor)->scale.y, SELF(Actor)->scale.y);
+        SELF(Actor)->screen_x += Area_RoundSpriteCoordinate_801F3DCC(D_801F43D4[SELF(Actor)->work[3]].x * SELF(Actor)->scale.x, SELF(Actor)->scale.x);
+        SELF(Actor)->screen_y += Area_RoundSpriteCoordinate_801F3DCC(D_801F43D4[SELF(Actor)->work[3]].y * SELF(Actor)->scale.y, SELF(Actor)->scale.y);
     } else {
-        SELF(Actor)->screen_x += Area_RoundSpriteCoordinate_801F3DCC(TO_COORD(D_801F43D4[SELF(Actor)->unk_06].x), TO_COORD(1));
-        SELF(Actor)->screen_y += Area_RoundSpriteCoordinate_801F3DCC(TO_COORD(D_801F43D4[SELF(Actor)->unk_06].y), TO_COORD(1));
+        SELF(Actor)->screen_x += Area_RoundSpriteCoordinate_801F3DCC(TO_COORD(D_801F43D4[SELF(Actor)->work[3]].x), TO_COORD(1));
+        SELF(Actor)->screen_y += Area_RoundSpriteCoordinate_801F3DCC(TO_COORD(D_801F43D4[SELF(Actor)->work[3]].y), TO_COORD(1));
     }
 }
 

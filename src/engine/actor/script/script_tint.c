@@ -3,7 +3,7 @@
 
 /* func_801AC9D0 */
 MATCH void Script_TintLightenDispatch(void) {
-    Callback handler = g_ScriptTintLightenStepHandlers[SELF(Actor)->unk_04];
+    Callback handler = g_ScriptTintLightenStepHandlers[SELF(Actor)->work[1]];
     handler();
 }
 
@@ -23,7 +23,7 @@ MATCH void Script_TintLightenStart(void) {
     SELF(Actor)->tint.steps.flags = 1;
     work                          = SELF(Actor);
     g_CurrentActor->unk_7E        = (g_CurrentActor->unk_7E - 1);
-    work->unk_04                  = 1;
+    work->work[1]                 = 1;
 }
 
 /* func_801ACAC0 */
@@ -53,7 +53,7 @@ MATCH void Script_TintLightenStep(void) {
         GFX_PaletteFreeFade(g_CurrentActor->unk_93);
         work_flags               = SELF(Actor);
         work_flags->header.flags = (work_flags->header.flags | ACTOR_FLAG_HIDDEN);
-        SELF(Actor)->unk_04      = 0;
+        SELF(Actor)->work[1]     = 0;
         return;
     }
     g_CurrentActor->unk_7E = (g_CurrentActor->unk_7E - 1);
@@ -61,7 +61,7 @@ MATCH void Script_TintLightenStep(void) {
 
 /* func_801ACBC4 */
 MATCH void Script_TintDarkenDispatch(void) {
-    Callback handler = g_ScriptTintDarkenStepHandlers[SELF(Actor)->unk_04];
+    Callback handler = g_ScriptTintDarkenStepHandlers[SELF(Actor)->work[1]];
     handler();
 }
 
@@ -81,7 +81,7 @@ MATCH void Script_TintDarkenStart(void) {
     tint->tint.steps.delta.b      = -0x80;
     tint->tint.steps.delta.g      = -0x80;
     tint->tint.steps.delta.r      = -0x80;
-    SELF(Actor)->unk_04           = 1;
+    SELF(Actor)->work[1]          = 1;
     g_CurrentActor->unk_7E        = (g_CurrentActor->unk_7E - 1);
 }
 
@@ -118,7 +118,7 @@ MATCH void Script_TintDarkenStep(void) {
         spad4->tint.steps.delta.b     = 0;
         spad4->tint.steps.delta.g     = 0;
         spad4->tint.steps.delta.r     = 0;
-        SELF(Actor)->unk_04           = 0;
+        SELF(Actor)->work[1]          = 0;
         return;
     }
     g_CurrentActor->unk_7E = (g_CurrentActor->unk_7E - 1);

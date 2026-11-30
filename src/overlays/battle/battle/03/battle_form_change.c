@@ -3,7 +3,7 @@
 
 /* func_801E7818 */
 MATCH void Battle_UpdateFormChange(void) {
-    BattleFormChangeStepRoutines table = g_BattleFormChangeStepRoutines;
+    BattleFormChangeStepHandlers table = g_BattleFormChangeStepHandlers;
 
     table.modes[SELF(PartyMember)->header.mode]();
 }

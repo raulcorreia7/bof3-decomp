@@ -11,7 +11,7 @@
 /* In-overlay dispatch targets (split assembly units). */
 
 /* 0x801EABB8 */
-Callback g_BattleCommandStepRoutines[5] = {
+Callback g_BattleCommandStepHandlers[5] = {
     (Callback)Battle_StartCommands, (Callback)Battle_NextCommandMember, (Callback)Battle_ReadCommandMenu, (Callback)Battle_UpdateCommandPanel, (Callback)Battle_RunCommand,
 };
 
@@ -23,50 +23,50 @@ static u32 s_gap_801EABCC[3] = {
 };
 
 /* 0x801EABD8 */
-Callback g_BattleCommandPanelStepRoutines[3] = {
+Callback g_BattleCommandPanelStepHandlers[3] = {
     (Callback)Battle_ShrinkCommandPanel,
     (Callback)Battle_DrawEntrances,
     (Callback)Battle_GrowCommandPanel,
 };
 
 /* 0x801EABE4 */
-Callback g_BattleRunCommandStepRoutines[8] = {
+Callback g_BattleRunCommandStepHandlers[8] = {
     (Callback)Battle_RunAttackCommand, (Callback)Battle_RunAbilityCommand, (Callback)Battle_RunItemCommand,   (Callback)Battle_RunExamineCommand,
     (Callback)Battle_StartDefend,      (Callback)Battle_ArmCommands,       (Callback)Battle_RunEscapeCommand, (Callback)func_800A4688,
 };
 
 /* 0x801EAC04 */
-Callback g_BattleTurnSetupStepRoutines[3] = {
+Callback g_BattleTurnSetupStepHandlers[3] = {
     (Callback)Battle_TurnSetupBegin,
     (Callback)Battle_TurnSetupEnemyMessages,
     (Callback)Battle_TurnSetupWait,
 };
 
 /* 0x801EAC10 */
-Callback g_BattleTurnsStepRoutines[5] = {
+Callback g_BattleTurnsStepHandlers[5] = {
     (Callback)Battle_RunTurnNext, (Callback)Battle_RunTurnAction, (Callback)Battle_RunTurnEffect, (Callback)Battle_RunTurnLearn, (Callback)Battle_TurnEnd,
 };
 
 /* 0x801EAC24 */
-Callback g_BattleTurnNextStepRoutines[2] = {
+Callback g_BattleTurnNextStepHandlers[2] = {
     (Callback)Battle_TurnNextPick,
     (Callback)Battle_TurnNextStart,
 };
 
 /* 0x801EAC2C */
-Callback g_BattleTurnActionStepRoutines[6] = {
+Callback g_BattleTurnActionStepHandlers[6] = {
     (Callback)Battle_TurnActionPass,      (Callback)Battle_TurnActionAttack,     (Callback)Battle_TurnActionPass,
     (Callback)Battle_RunTurnActionEscape, (Callback)Battle_RunTurnActionAbility, (Callback)Battle_RunTurnActionItem,
 };
 
 /* 0x801EAC44 */
-Callback g_BattleTurnEscapeStepRoutines[2] = {
+Callback g_BattleTurnEscapeStepHandlers[2] = {
     (Callback)Battle_TurnEscapeStart,
     (Callback)Battle_TurnEscapeWait,
 };
 
 /* 0x801EAC4C */
-Callback g_BattleTurnAbilityStepRoutines[3] = {
+Callback g_BattleTurnAbilityStepHandlers[3] = {
     (Callback)Battle_SelectAbility,
     (Callback)Battle_TurnAbilityLoad,
     (Callback)Battle_TurnAbilityStart,
@@ -91,73 +91,73 @@ volatile u8 g_BattleMagicShuffleAbilities[32] = {
 };
 
 /* 0x801EAC98 */
-Callback g_BattleTurnItemStepRoutines[3] = {
+Callback g_BattleTurnItemStepHandlers[3] = {
     (Callback)Battle_TurnItemName,
     (Callback)Battle_TurnItemLoad,
     (Callback)Battle_TurnItemStart,
 };
 
 /* 0x801EACA4 */
-Callback g_BattleTurnEffectStepRoutines[3] = {
+Callback g_BattleTurnEffectStepHandlers[3] = {
     (Callback)Battle_TurnEffectPlay,
     (Callback)Battle_TurnEffectKeyOff,
     (Callback)Battle_EndEffectLoad,
 };
 
 /* 0x801EACB0 */
-Callback g_BattleTurnLearnStepRoutines[3] = {
+Callback g_BattleTurnLearnStepHandlers[3] = {
     (Callback)Battle_TurnLearnTest,
     (Callback)Battle_TurnLearnMessage,
     (Callback)Battle_TurnEnemyMessages,
 };
 
 /* 0x801EACBC */
-Callback g_BattleRoundEndStepRoutines[3] = {
+Callback g_BattleRoundEndStepHandlers[3] = {
     (Callback)Battle_RunRoundEndBegin,
     (Callback)Battle_RoundEndStatuses,
     (Callback)Battle_WaitVoiceSlots,
 };
 
 /* 0x801EACC8 */
-Callback g_BattleRoundEndBeginStepRoutines[3] = {
+Callback g_BattleRoundEndBeginStepHandlers[3] = {
     (Callback)Battle_RoundEndStartRound,
     (Callback)Battle_RoundEndAdvance,
     (Callback)Battle_WaitVoiceSlots,
 };
 
 /* 0x801EACD4 */
-Callback g_BattleResultStepRoutines[5] = {
+Callback g_BattleResultStepHandlers[5] = {
     (Callback)Battle_RunResultFormEnd, (Callback)Battle_RunResultVictory, (Callback)Battle_RunResultDefeat, (Callback)Battle_RunResultReload, (Callback)Battle_RunResultWriteBack,
 };
 
 /* 0x801EACE8 */
-Callback g_BattleResultFormEndStepRoutines[3] = {
+Callback g_BattleResultFormEndStepHandlers[3] = {
     (Callback)Battle_ResultFormEndBegin,
     (Callback)Battle_ResultFormEndSpawn,
     (Callback)Battle_LoadEndOverlay,
 };
 
 /* 0x801EACF4 */
-Callback g_BattleResultVictoryStepRoutines[3] = {
+Callback g_BattleResultVictoryStepHandlers[3] = {
     (Callback)Battle_ResultVictoryStart,
     (Callback)Battle_ResultVictoryWait,
     (Callback)func_801EEC58,
 };
 
 /* 0x801EAD00 */
-Callback g_BattleResultDefeatStepRoutines[3] = {
+Callback g_BattleResultDefeatStepHandlers[3] = {
     (Callback)Battle_ResultDefeatStart,
     (Callback)Battle_ResultDefeatWait,
     (Callback)func_801EEC04,
 };
 
 /* 0x801EAD0C */
-Callback g_BattleResultReloadStepRoutines[5] = {
+Callback g_BattleResultReloadStepHandlers[5] = {
     (Callback)Battle_ResultFormEndBegin, (Callback)Battle_ResultFormEndSpawn, (Callback)Battle_ReloadPartySprites, (Callback)Battle_ReloadAreaAudio, (Callback)Battle_WaitAreaReload,
 };
 
 /* 0x801EAD20 */
-Callback g_BattleResultWriteBackStepRoutines[4] = {
+Callback g_BattleResultWriteBackStepHandlers[4] = {
     (Callback)Battle_ReloadFieldText,
     (Callback)Battle_ReloadMusicBank,
     (Callback)Battle_WriteBackParty,
@@ -288,21 +288,21 @@ u8 s_BattlePanelYOffsets[20] = {
 static u8 s_gap_801EB11C[4] = {0};
 
 /* 0x801EB120 */
-Callback g_BattlePartyModeRoutines[15] = {
+Callback g_BattlePartyModeHandlers[15] = {
     (Callback)Battle_PartyModeInit,    (Callback)Battle_PartyDoNothing, (Callback)func_801DF3B8,       (Callback)Battle_PartyRunIdle,          (Callback)Battle_PartyRunCharacterStep,
     (Callback)Battle_PartyRunTaskStep, (Callback)Battle_PartyRunHit,    (Callback)Battle_PartyRunCast, (Callback)Battle_PartyRunAction,        (Callback)Battle_PartyDoNothing_801E1B5C,
     (Callback)Battle_PartyRunMode10,   (Callback)func_801E1C78,         (Callback)Battle_PartyRunItem, (Callback)Battle_PartyStartTargetFlash, (Callback)Battle_PartyRunTargetFlash,
 };
 
 /* 0x801EB15C */
-Callback g_BattlePartyCharacterStepRoutines[11] = {
+Callback g_BattlePartyCharacterStepHandlers[11] = {
     (Callback)Battle_PartyStartCharacterAnim, (Callback)Battle_PartyStartCharacterAnim, (Callback)Battle_PartyStartCharacterAnim, (Callback)Battle_PartyStartCharacterAnim,
     (Callback)Battle_PartyStartCharacterAnim, (Callback)Battle_PartyStartCharacterAnim, (Callback)Battle_PartyStartCharacterAnim, (Callback)Battle_PartyStartCharacterAnim,
     (Callback)Battle_PartyStartCharacterAnim, (Callback)Battle_PartyStartCharacterAnim, (Callback)Battle_PartyStartCharacterAnim,
 };
 
 /* 0x801EB188 */
-Callback g_BattlePartyDragonFormCharacterRoutines[1] = {
+Callback g_BattlePartyDragonFormCharacterHandlers[1] = {
     (Callback)Battle_PartyRunDragonFormStep,
 };
 
@@ -315,49 +315,49 @@ u8 s_BattleCharacterSprites[0x28] = {
 
 /* 0x801EB1B4 */
 /* D_801EB1B4 */
-Callback g_BattleTaskStepRoutines[2] = {
+Callback g_BattleTaskStepHandlers[2] = {
     (Callback)Battle_PartyPlayStrikeSEAfterAnim,
     (Callback)Battle_PartyEndStrike,
 };
 
 /* 0x801EB1BC */
-Callback g_BattlePartyHitStepRoutines[6] = {
+Callback g_BattlePartyHitStepHandlers[6] = {
     (Callback)func_801DFC20, (Callback)Battle_PartyRunDamage, (Callback)func_801DFC20, (Callback)Battle_PartyRunRecoil, (Callback)Battle_PartyRunKnockout, (Callback)Battle_PartyRunHpChange,
 };
 
 /* 0x801EB1D4 */
-Callback g_BattlePartyDamagePhaseRoutines[3] = {
+Callback g_BattlePartyDamagePhaseHandlers[3] = {
     (Callback)Battle_PartyDamageStart,
     (Callback)Battle_PartyWaitHitAnim,
     (Callback)Battle_PartyDamageEnd,
 };
 
 /* 0x801EB1E0 */
-Callback g_BattlePartyRecoilPhaseRoutines[5] = {
+Callback g_BattlePartyRecoilPhaseHandlers[5] = {
     (Callback)Battle_PartyRecoilStart, (Callback)Battle_PartyRecoilSlide, (Callback)Battle_PartyRecoilApply, (Callback)Battle_PartyRecoilWaitAnim, (Callback)Battle_PartyDamageEnd,
 };
 
 /* 0x801EB1F4 */
-Callback g_BattlePartyKnockoutStepRoutines[7] = {
+Callback g_BattlePartyKnockoutStepHandlers[7] = {
     (Callback)Battle_PartyKnockoutStart,    (Callback)Battle_PartySurviveWithOneHp,  (Callback)Battle_PartyEnterMode3,        (Callback)Battle_PartyKnockoutBreakGear,
     (Callback)Battle_PartyRunKnockoutPhase, (Callback)Battle_PartyKnockoutBreakGear, (Callback)Battle_PartyKnockoutBreakGear,
 };
 
 /* 0x801EB210 */
-Callback g_BattlePartyKnockoutPhaseRoutines[2] = {
+Callback g_BattlePartyKnockoutPhaseHandlers[2] = {
     (Callback)Battle_PartyKnockoutFormEnd,
     (Callback)Battle_PartyKnockoutRelease,
 };
 
 /* 0x801EB218 */
-Callback g_BattlePartyHpChangeStepRoutines[3] = {
+Callback g_BattlePartyHpChangeStepHandlers[3] = {
     (Callback)Battle_PartyApplyHpChange,
     (Callback)Battle_PartyWaitHitAnim,
     (Callback)Battle_PartyEndHpChange,
 };
 
 /* 0x801EB224 */
-Callback g_BattlePartyCastStepRoutines[3] = {
+Callback g_BattlePartyCastStepHandlers[3] = {
     (Callback)Battle_PartyStartCast,
     (Callback)Battle_PartyPlayCastSE,
     (Callback)Battle_PartyAdvanceMode,
@@ -371,24 +371,24 @@ u8 g_BattleCharacterStepIds[0x28] = {
 };
 
 /* 0x801EB258 */
-Callback g_BattlePartyActionStepRoutines[5] = {
+Callback g_BattlePartyActionStepHandlers[5] = {
     (Callback)Battle_PartyWaitAnimNextStep, (Callback)Battle_PartyPayCommandAp, (Callback)Battle_PartyDoNothing_801E1ADC, (Callback)Battle_PartyStepAnim, (Callback)func_801E1B04,
 };
 
 /* 0x801EB26C */
-Callback g_BattlePartyMode10StepRoutines[2] = {
+Callback g_BattlePartyMode10StepHandlers[2] = {
     (Callback)func_801E1BA8,
     (Callback)Battle_PartyEnterMode2,
 };
 
 /* 0x801EB274 */
-Callback g_BattlePartyItemStepRoutines[2] = {
+Callback g_BattlePartyItemStepHandlers[2] = {
     (Callback)Battle_PartyStartItemAnim,
     (Callback)Battle_PartyEnterAction,
 };
 
 /* 0x801EB27C */
-Callback g_BattlePartyDragonFormStepRoutines[3] = {
+Callback g_BattlePartyDragonFormStepHandlers[3] = {
     (Callback)Battle_PartyStartFormEffect,
     (Callback)Battle_PartyPlayStrikeSE,
     (Callback)Battle_PartyEndFormEffect,
@@ -400,7 +400,7 @@ static u8 s_gap_801EB288[12] = {
 };
 
 /* 0x801EB294 */
-Callback g_BattleUpdateEnemiesRoutines[1] = {
+Callback g_BattleUpdateEnemiesHandlers[1] = {
     (Callback)Battle_DispatchEnemyMode,
 };
 
@@ -432,7 +432,7 @@ u8 s_BattleFullPartyTargetWeights[6][3] = {
 };
 
 /* 0x801EB3B0 */
-Callback g_BattleEnemyModeRoutines[12] = {
+Callback g_BattleEnemyModeHandlers[12] = {
     (Callback)Battle_EnemyModeInit,        (Callback)Battle_EnemyRunEntrance,   (Callback)Battle_EnemyRequestStance, (Callback)Battle_EnemyRunIdle,
     (Callback)Battle_EnemyModeStartAction, (Callback)Battle_EnemyRunStrike,     (Callback)Battle_EnemyRunHit,        (Callback)Battle_EnemyRunCast,
     (Callback)Battle_EnemyRunAction,       (Callback)Battle_EnemyRunEscapeStep, (Callback)Battle_EnemyDoNothing,     (Callback)func_801E5288,
@@ -442,55 +442,55 @@ Callback g_BattleEnemyModeRoutines[12] = {
 static u8 s_gap_801EB3E0[4] = {0};
 
 /* 0x801EB3E4 */
-Callback g_BattleEnemyEntranceStepRoutines[2] = {
+Callback g_BattleEnemyEntranceStepHandlers[2] = {
     (Callback)Battle_EnemyRunAppear,
     (Callback)Battle_EnemyRunEntryStep,
 };
 
 /* 0x801EB3EC */
-Callback g_BattleEnemyAppearStepRoutines[2] = {
+Callback g_BattleEnemyAppearStepHandlers[2] = {
     (Callback)Battle_EnemyStartAppear,
     (Callback)Battle_EnemyGrowIn,
 };
 
 /* 0x801EB3F4 */
-Callback g_BattleEnemyEntryMoveStepRoutines[2] = {
+Callback g_BattleEnemyEntryMoveStepHandlers[2] = {
     (Callback)Battle_EnemyStartEntryMove,
     (Callback)Battle_EnemyRunEntryMove,
 };
 
 /* 0x801EB3FC */
-Callback g_BattleEnemyMode3StepRoutines[2] = {
+Callback g_BattleEnemyMode3StepHandlers[2] = {
     (Callback)Battle_EnemyStartTargetFlash,
     (Callback)Battle_EnemyRunTargetFlash,
 };
 
 /* 0x801EB404 */
-Callback g_BattleEnemyStrikeStepRoutines[2] = {
+Callback g_BattleEnemyStrikeStepHandlers[2] = {
     (Callback)Battle_EnemyPlayStrikeSEAfterAnim,
     (Callback)Battle_EnemyEndStrike,
 };
 
 /* 0x801EB40C */
-Callback g_BattleEnemyHitStepRoutines[6] = {
+Callback g_BattleEnemyHitStepHandlers[6] = {
     (Callback)Battle_EnemyEnterStep1, (Callback)Battle_EnemyRunDamage, (Callback)Battle_EnemyEnterStep1,
     (Callback)Battle_EnemyRunRecoil,  (Callback)Battle_EnemyRunDefeat, (Callback)Battle_EnemyRunHpChange,
 };
 
 /* 0x801EB424 */
-Callback g_BattleEnemyDamagePhaseRoutines[3] = {
+Callback g_BattleEnemyDamagePhaseHandlers[3] = {
     (Callback)Battle_EnemyDamageStart,
     (Callback)Battle_EnemyNextSubStepAfterAnim,
     (Callback)Battle_EnemyDamageEnd,
 };
 
 /* 0x801EB430 */
-Callback g_BattleEnemyRecoilPhaseRoutines[5] = {
+Callback g_BattleEnemyRecoilPhaseHandlers[5] = {
     (Callback)Battle_EnemyRecoilStart, (Callback)Battle_EnemyRecoilSlide, (Callback)Battle_EnemyRecoilApply, (Callback)Battle_EnemyRecoilWaitAnim, (Callback)Battle_EnemyDamageEnd,
 };
 
 /* 0x801EB444 */
-Callback g_BattleEnemyDefeatStepRoutines[4] = {
+Callback g_BattleEnemyDefeatStepHandlers[4] = {
     (Callback)Battle_EnemyStartDefeatEffect,
     (Callback)Battle_EnemyGrowDefeat,
     (Callback)Battle_EnemyFlashDefeat,
@@ -498,28 +498,28 @@ Callback g_BattleEnemyDefeatStepRoutines[4] = {
 };
 
 /* 0x801EB454 */
-Callback g_BattleEnemyHpChangeStepRoutines[3] = {
+Callback g_BattleEnemyHpChangeStepHandlers[3] = {
     (Callback)Battle_EnemyApplyHpChange,
     (Callback)Battle_EnemyNextSubStepAfterAnim,
     (Callback)Battle_EnemyEndHpChange,
 };
 
 /* 0x801EB460 */
-Callback g_BattleEnemyCastStepRoutines[3] = {
+Callback g_BattleEnemyCastStepHandlers[3] = {
     (Callback)Battle_EnemyStartCast,
     (Callback)Battle_EnemyPlayCastSE,
     (Callback)Battle_EnemyAdvanceMode,
 };
 
 /* 0x801EB46C */
-Callback g_BattleEnemyActionStepRoutines[3] = {
+Callback g_BattleEnemyActionStepHandlers[3] = {
     (Callback)Battle_EnemyWaitAnimNextStep,
     (Callback)Battle_EnemyPayCommandAp,
     (Callback)func_801E4ECC,
 };
 
 /* 0x801EB478 */
-Callback g_BattleEnemyEscapeStepRoutines[3] = {
+Callback g_BattleEnemyEscapeStepHandlers[3] = {
     (Callback)Battle_EnemyStartEscape,
     (Callback)func_801E50C0,
     (Callback)Battle_EnemyEndEscape,

@@ -6,7 +6,7 @@ MATCH void Battle_DispatchGameOverStep(void) {
     /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
     u32 index;
 
-    SYS_DISPATCH_INDEX(g_BattleGameOverStepRoutines, index);
+    SYS_DISPATCH_INDEX(g_BattleGameOverStepHandlers, index);
 }
 
 /* GFX_PaletteCopy(0x1A) copies palette row 26 (0x80036C00), the BATL_OVR bank, into the

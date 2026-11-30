@@ -27,7 +27,7 @@ MATCH void func_801F2C48(void) {
         actor->header.flags = 1;
         actor->header.mode  = 2;
         actor->header.step  = 0;
-        actor->unk_05       = ACTOR_TYPE_FACING_PROBE;
+        actor->work[2]      = ACTOR_TYPE_FACING_PROBE;
         actor->pos.x.fixed  = g_Game.members[SELF(Actor)->option_flags].pos.x.fixed;
         actor->pos.y.fixed  = g_Game.members[SELF(Actor)->option_flags].pos.y.fixed;
         actor->pos.z.fixed  = g_Game.members[SELF(Actor)->option_flags].pos.z.fixed;
@@ -125,7 +125,7 @@ MATCH void Area_DeisDissolveShuffle(void) {
         dot->active = order[j++];
         dot->dx     = RANDOM_MASK(0x1F) - 16;
         dot->dy     = RANDOM_MASK(0x1F) - 16;
-        if (SELF(Actor)->unk_06 == 0) {
+        if (SELF(Actor)->work[3] == 0) {
             dot->life = (RANDOM_MASK(0x1E)) + 10;
             dot->x -= dot->dx * dot->life;
             dot->y -= dot->dy * dot->life;
@@ -150,7 +150,7 @@ MATCH void Area_DeisDissolveTwinkle(void) {
     dot = AREA_TRAIL_DOTS;
     for (i = 0; i < D_801F651C; dot++, i++) {
         if (dot->active != 0) {
-            if (SELF(Actor)->unk_06 == 0) {
+            if (SELF(Actor)->work[3] == 0) {
                 if (dot->life != 0) {
                     dot->x += dot->dx;
                     dot->y += dot->dy;
@@ -185,9 +185,9 @@ MATCH void Area_DeisRayRun(void) {
 /* func_801F3540 */
 MATCH void Area_DeisRayStart(void) {
     Area_DeisClearRays();
-    SELF(Actor)->timer  = 255;
-    SELF(Actor)->unk_0A = 0;
-    SELF(Actor)->unk_06 = 16;
+    SELF(Actor)->timer   = 255;
+    SELF(Actor)->unk_0A  = 0;
+    SELF(Actor)->work[3] = 16;
     SELF(Actor)->header.mode++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
 }
@@ -197,10 +197,10 @@ MATCH void func_801F35B0(void) {
     s32    count;
 
     count = SELF(Actor)->unk_0A;
-    if (count == SELF(Actor)->unk_06) {
+    if (count == SELF(Actor)->work[3]) {
         Area_DeisSpawnRay(count);
-        if (SELF(Actor)->unk_06 != 0) {
-            SELF(Actor)->unk_06 -= 2;
+        if (SELF(Actor)->work[3] != 0) {
+            SELF(Actor)->work[3] -= 2;
         }
         SELF(Actor)->unk_0A = 0;
     } else {
@@ -308,8 +308,8 @@ MATCH void Area_DeisBurstRise(void) {
     GFX_DrawColorFan(&SELF(Actor)->angle.x, (s16)SELF(Actor)->screen_x, 6);
     ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
     if ((timer & BYTE_MASK) == 0) {
-        SELF(Actor)->timer  = 0x20;
-        SELF(Actor)->unk_06 = 0;
+        SELF(Actor)->timer   = 0x20;
+        SELF(Actor)->work[3] = 0;
         SELF(Actor)->header.mode += 1;
         Area_ClearWorkColumn();
         SELF(Actor)->pos.x.fixed = SELF(Actor)->angle.x;
@@ -341,8 +341,8 @@ MATCH void Area_DeisBurstFly(void) {
     u8     frame;
     u8     remaining;
 
-    frame               = SELF(Actor)->unk_06;
-    SELF(Actor)->unk_06 = frame + 1;
+    frame                = SELF(Actor)->work[3];
+    SELF(Actor)->work[3] = frame + 1;
     if (!(frame & 3)) {
         Area_ClaimSpawnSlot();
     }
@@ -353,7 +353,7 @@ MATCH void Area_DeisBurstFly(void) {
     task->vel.x -= 0x800;
     task->vel.y -= 0x200;
     task->unk_18 += task->vel.x;
-    task->unk_03 -= 4;
+    task->work[0] -= 4;
     task->unk_1C += task->vel.y;
     ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
     if (!(remaining & 0xFF)) {
@@ -366,8 +366,8 @@ MATCH void Area_DeisBurstFly(void) {
 MATCH void Area_DeisBurstFlyWait(void) {
     u8 value;
 
-    value               = SELF(Actor)->unk_06;
-    SELF(Actor)->unk_06 = value + 1;
+    value                = SELF(Actor)->work[3];
+    SELF(Actor)->work[3] = value + 1;
     if (!(value & 0x3)) {
         Area_ClaimSpawnSlot();
     }
@@ -375,8 +375,8 @@ MATCH void Area_DeisBurstFlyWait(void) {
     Area_DeisBurstDrawShards();
     Area_DrawYellowLine(&SELF(Actor)->unk_18, &SELF(Actor)->pos.x, 0x40);
     if (*g_ScriptVars == 0x18) {
-        SELF(Actor)->unk_03 = 0x80;
-        SELF(Actor)->timer  = 8;
+        SELF(Actor)->work[0] = 0x80;
+        SELF(Actor)->timer   = 8;
         SELF(Actor)->header.mode += 1;
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x08));
     }
@@ -387,9 +387,9 @@ MATCH void Area_DeisBurstFade(void) {
     u8 remaining;
 
     SELF(Actor)->screen_x -= 0x10;
-    SELF(Actor)->unk_03 -= 8;
+    SELF(Actor)->work[0] -= 8;
     Area_UpdateSpawnSlots();
-    Area_DrawYellowLine(&SELF(Actor)->unk_18, &SELF(Actor)->pos.x, SELF(Actor)->unk_03);
+    Area_DrawYellowLine(&SELF(Actor)->unk_18, &SELF(Actor)->pos.x, SELF(Actor)->work[0]);
     ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
     if (!(remaining & BYTE_MASK)) {
         Actor_Clear();

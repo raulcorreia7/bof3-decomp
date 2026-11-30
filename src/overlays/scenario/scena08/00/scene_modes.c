@@ -447,7 +447,7 @@ MATCH static void Scene_BillboardSpawn(void) {
         work->origin.y = SELF(Actor)->pos.y.fixed;
         work->origin.z = SELF(Actor)->pos.z.fixed >> 8;
         angle          = (u32)rsin(SELF(Actor)->vel.x) >> 4;
-        if (SELF(Actor)->unk_06 == 7) {
+        if (SELF(Actor)->work[3] == 7) {
             angle = (u16)angle;
             angle += ANGLE_180;
         } else {

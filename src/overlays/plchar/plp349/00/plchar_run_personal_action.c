@@ -31,9 +31,9 @@ MATCH static void func_801CE698(void) {
     ((void (*)(s32))SND_SEPlay)(SELF(Actor)->unk_2C + 0x100);
     Script_Request((((s32)(SELF(Actor)->direction - 1) / 2) + 0x42) & 0xFF);
     SELF(Actor)->param.unk_0B = 0;
-    SELF(Actor)->unk_06       = 0;
+    SELF(Actor)->work[3]      = 0;
     SELF(Actor)->unk_0A       = 8;
-    SELF(Actor)->unk_03       = 1;
+    SELF(Actor)->work[0]      = 1;
 }
 
 #include "overlays/plchar/shared/PlChar_RunPersonalAction.h"
