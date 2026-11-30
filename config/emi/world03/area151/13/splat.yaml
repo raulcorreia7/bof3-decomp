@@ -21,4 +21,5 @@ segments:
     subalign: 1
     subsegments:
       - [0x20E8, .data, payload]
+      - [0x2104, bin, area151_13_payload]
   - [0x290E]

@@ -16,5 +16,5 @@ segments:
     vram: 0x801F42E8
     align: 4
     subsegments:
-      - [0x16E8, .data, payload]
+      - [0x16E8, bin, area143_13_payload]
   - [0x2714]
