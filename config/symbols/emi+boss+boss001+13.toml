@@ -8,6 +8,7 @@ Boss_InitEnemyScript = { addr = 0x800C1864, type = "func", source = "body points
 Boss_RunStep = { addr = 0x800C18BC, type = "func", source = "body runs the table the task step byte selects" }
 Boss_EndDefeat2 = { addr = 0x800C1900, type = "func", source = "Defeats the boss with Battle_DefeatEnemy (banks its EXP and Zenny, counts it off and sets BATTLE_RESULT_VICTORY for the last enemy), flags the enemy to skip its action step, unhides the actor and sets header.mode (byte 0x01) to 3 with the step cleared in boss001." }
 Boss_RunStep_800C1980 = { addr = 0x800C1980, type = "func", source = "dispatches a table by header.mode or header.step" }
+Boss_StepScriptAnimation = { addr = 0x800C1AD0, type = "func", source = "Same body as the copies of Actor_StepScriptAnimation in 12 images: Calls Script_AnimStepLoop." }
 Boss_EnemyScriptMode_800C1AF0 = { addr = 0x800C1AF0, type = "func", source = "dispatches the enemy script mode table" }
 Boss_DoNothing = { addr = 0x800C1B28, type = "func", source = "empty body" }
 Boss_DoNothing_800C1B30 = { addr = 0x800C1B30, type = "func", source = "empty body" }

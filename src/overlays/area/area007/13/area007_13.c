@@ -1,7 +1,7 @@
 /* area007: one source file; the bytes show no boundary inside this image. */
 #include "area007_13.h"
 
-/* func_801F2C04 */
+/* Area_SelectionFromMessageChoice */
 MATCH static s32 Area_StartScrollRoute0(void) {
     Area_ScrollStartRoute(0);
 }

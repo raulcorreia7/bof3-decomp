@@ -54,3 +54,5 @@ Area_QueueSelectEffect = { addr = 0x801F3FBC, type = "func", source = "queues th
 Area_PinActorToScrollX = { addr = 0x801F3FDC, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_FairyVillageDolphinShakeDuringMessage = { addr = 0x801F400C, type = "func", source = "Offsets the actor by the shake table while a message is shown in area175." }
 Area_RunSubStep = { addr = 0x801F4204, type = "func", source = "dispatch table indexed by the actor unk_04" }
+Area_FairyVillageDisarmReturn = { addr = 0x801F44D8, type = "func", source = "Same body as the copies of Area_FairyVillageDisarmReturn in 11 images: Clears the return flag and plays area sound 12 on a cell." }
+Area_FairyVillageCheckEventCell = { addr = 0x801F4528, type = "func", source = "Same body as the copies of Area_FairyVillageCheckEventCell: true at cell (0x3F,0xE) facing up and starts the scene event." }

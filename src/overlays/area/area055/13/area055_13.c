@@ -16,12 +16,12 @@ MATCH static s32 Area_AnswerMasterWisdomFruit(void) {
     g_MenuMasterStep = MASTER_STEP_APPLY_MODE;
 }
 
-/* func_801F2C88 */
+/* Area_RingSlotsStart */
 MATCH static void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
-/* func_801F2CB8 */
+/* Area_StepSceneModes */
 MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }

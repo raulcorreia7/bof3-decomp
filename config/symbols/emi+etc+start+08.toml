@@ -110,6 +110,7 @@ Menu_RunPartyChange = { addr = 0x801DA320, type = "func", source = "runs the par
 Menu_UpdatePartyChange = { addr = 0x801DA474, type = "func", source = "moves the cursor between the field party and the reserve list and picks two members to swap" }
 Menu_ClosePartyScreen = { addr = 0x801DA984, type = "func", source = "waits, hides the party panels and returns to the command menu (step 1)" }
 Menu_OpenFormationScreen = { addr = 0x801DAA68, type = "func", source = "opens the formation screen: description bar, member panels, then the formation grid (Menu_OpenFormation); sub_step 2" }
+Menu_DrawWindowClutStrip = { addr = 0x801DABE0, type = "func", source = "Same body as the copies of Menu_DrawWindowClutStrip in 3 images: Calls Menu_DrawClutStrip with g_WindowClut." }
 Menu_SwapBytes_801DAC08 = { addr = 0x801DAC08, type = "func", source = "Swaps the two bytes that two pointers address; the start callers pass entries of g_ItemCategoryIds and g_ItemCategoryCounts, adjacent rows or mirrored pairs. Same bytes as Menu_SwapBytes at 0x801D4A30." }
 Menu_OpenFormation = { addr = 0x801DAC1C, type = "func", source = "builds the formation grid cells and panels from the party menu flags and picks g_PartyFormation's cell" }
 Menu_OpenPartyChange = { addr = 0x801DAE14, type = "func", source = "lists the characters outside the field order into the reserve list and opens its panel" }

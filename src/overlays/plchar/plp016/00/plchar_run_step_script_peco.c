@@ -4,7 +4,6 @@
 
 #include "overlays/plchar/shared/PlChar_RunStepScriptPeco.h"
 
-/* func_801CF70C */
 MATCH static void PlChar_RunAnimation(void) {
     Script_AnimStepLoop();
 }

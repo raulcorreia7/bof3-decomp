@@ -59,7 +59,7 @@
 
 #include "overlays/area/shared/FairySinger_AnswerHearSong.h"
 
-#include "overlays/area/shared/func_801F32D8.h"
+#include "overlays/area/shared/Area_FairyVillageDisarmReturn.h"
 
 MATCH static void Area_QueueSelectEffect(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 1));
@@ -67,6 +67,6 @@ MATCH static void Area_QueueSelectEffect(void) {
 
 #include "overlays/area/shared/Area_PinActorToScrollX.h"
 
-#include "overlays/area/shared/func_801F3378.h"
+#include "overlays/area/shared/Area_FairyVillageCheckEventCell.h"
 
-#include "overlays/area/shared/func_801F33E4.h"
+#include "overlays/area/shared/Area_FairyVillageDolphinReturnFromCell.h"

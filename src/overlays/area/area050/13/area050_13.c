@@ -17,12 +17,12 @@ MATCH s32 func_801F2C04(void) {
     g_MenuMasterStep   = MASTER_STEP_APPLY_MODE;
 }
 
-/* func_801F2C60 */
+/* Area_RingSlotsStart */
 MATCH static void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
-/* func_801F2C90 */
+/* Area_StepSceneModes */
 MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }

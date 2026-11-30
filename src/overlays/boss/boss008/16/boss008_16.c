@@ -124,7 +124,9 @@ MATCH static void func_800C1B48(void) {
     SELF(PartyMember)->scale.y = 0;
 }
 
-MATCH static void func_800C1C68(void) {
+/* Boss_StepScriptAnimation */
+/* func_800C1C68 */
+MATCH static void Boss_StepScriptAnimation(void) {
     Script_AnimStepLoop();
 }
 
