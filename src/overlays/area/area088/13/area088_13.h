@@ -14,8 +14,6 @@ extern u8          D_801F591C[];
 extern u8          D_801F591D[];
 extern Callback    D_801F61A0[];
 extern Callback    D_801F61B4[];
-/* D_801F61BC */
-extern Callback    g_AreaStepHandlers[];
 /* D_801F61CC */
 extern Callback    g_AreaSubStepHandlers[];
 extern u8          D_801F61DC[];

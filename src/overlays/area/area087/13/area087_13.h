@@ -39,7 +39,4 @@ extern u8  D_801F5728[]; /* the "Manillo" text at +0x10 */
 
 #include "overlays/area/shared/world_cloud.h"
 
-/* D_801F5750 */
-extern Callback g_AreaStepHandlers[];
-
 #endif

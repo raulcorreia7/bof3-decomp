@@ -10,8 +10,6 @@
 /* D_801F3DD8 */
 extern u8       g_AreaModeHandlers[];
 extern Callback D_801F3DE4[];
-/* D_801F3DEC */
-extern Callback g_AreaStepHandlers[];
 extern Callback D_801F3DF8[];
 extern Callback D_801F3E00[];
 extern u8*      D_801F4A88;

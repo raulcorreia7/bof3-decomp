@@ -12,8 +12,6 @@
 /* The selection pairs at the payload start. */
 extern u8  D_801F2C04[];
 /* The selection record and the request tables it selects from. */
-/* D_801F39FC */
-extern u16 g_AreaAnswerMessages[];
 extern u16 D_801F3A08[];
 extern u16 D_801F3A10[];
 extern u8  D_801F3A18[];
