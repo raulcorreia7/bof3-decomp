@@ -572,7 +572,7 @@ def _report_new_offsets(ref: str) -> bool:
         }
     # An access a file lost to another file of the change moved with its code: it is not new.
     freed: dict[tuple[str, str], int] = {}
-    for path, counts in grown.items():
+    for counts in grown.values():
         for name, delta in counts.items():
             if delta < 0:
                 key = ("", name)

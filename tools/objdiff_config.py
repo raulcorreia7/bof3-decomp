@@ -562,14 +562,15 @@ def _game_unit(
 
 def _included_sources(sources: list[Path]) -> set[Path]:
     """Return the C sources another source includes: they build inside that unit's object."""
-    return {
-        (source.parent / name).resolve()
-        for source in sources
-        for name in QUOTE_INCLUDE_RE.findall(
-            source.read_text(encoding="utf-8", errors="replace")
-        )
-        if name.endswith(".c")
-    }
+    included = set()
+    for source in sources:
+        text = source.read_text(encoding="utf-8", errors="replace")
+        src_root = next((p for p in source.parents if p.name == "src"), source.parent)
+        for name in QUOTE_INCLUDE_RE.findall(text):
+            if name.endswith(".c"):
+                near = (source.parent / name).resolve()
+                included.add(near if near.is_file() else (src_root / name).resolve())
+    return included
 
 
 def _claimed_functions(sources: list[Path]) -> set[str]:
