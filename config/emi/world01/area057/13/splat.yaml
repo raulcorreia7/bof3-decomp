@@ -17,5 +17,5 @@ segments:
     align: 1
     subalign: 1
     subsegments:
-      - [0x180, .data, D_801F2D80]
+      - [0x180, .data, payload]
   - [0x1F17]

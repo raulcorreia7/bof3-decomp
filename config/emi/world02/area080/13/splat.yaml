@@ -16,5 +16,5 @@ segments:
     vram: 0x801F3DAC
     align: 4
     subsegments:
-      - [0x11AC, .data, D_801F3DAC]
+      - [0x11AC, .data, payload]
   - [0x18AC]

@@ -20,5 +20,5 @@ segments:
     vram: 0x801F407C
     align: 4
     subsegments:
-      - [0x147C, .data, D_801F407C]
+      - [0x147C, .data, payload]
   - [0x2370]

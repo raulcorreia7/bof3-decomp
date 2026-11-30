@@ -9,7 +9,7 @@ segments:
     subsegments:
       - [0x0, .data, overlay_header]
       - [0x4, .rodata, area075_13]
-      - [0x94, .rodata, D_801F2C94]
+      - [0x94, .rodata, payload]
       - [0xA0, c, area075_13]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data

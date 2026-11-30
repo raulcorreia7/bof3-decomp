@@ -16,5 +16,5 @@ segments:
     vram: 0x801F2E90
     align: 4
     subsegments:
-      - [0x290, .data, D_801F2E90]
+      - [0x290, .data, payload]
   - [0x3C0]

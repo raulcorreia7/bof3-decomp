@@ -6,7 +6,7 @@ segments:
     vram: 0x800F5000
     align: 4
     subsegments:
-      - [0x0, .data, D_800F5000]
+      - [0x0, .data, payload]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: main
     type: code

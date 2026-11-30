@@ -33,7 +33,7 @@ segments:
       - [0xF24, c, __SN_ENTRY_POINT]
       - [0xF58, c, __main]
       - [0xF60, c, init]
-      - [0x1130, c, Logo_StartStream]
+      - [0x1130, c, logo_start_stream]
       - [0x1298, c, playback]
       - [0x167C, asm, PadInit]
       - [0x16CC, asm, PadRead]
@@ -134,12 +134,12 @@ segments:
       - [0x94DC, asm, _version]
       - [0x95B8, asm, memset]
       - [0x95E4, o, toolchains/psyq/3.7/libpress/libpress]
-      - {start: 0x9D44, type: .data, name: D_801D7544, linker_section_order: .text}
+      - {start: 0x9D44, type: .data, name: vlc_size_constants, linker_section_order: .text}
       - [0x9D48, c, DecDCTvlcSize]
       - [0x9D68, asm, func_801D7568]
       - [0x9D78, asm, DecDCTvlc]
       - [0xA084, asm, func_801D7884]
-      - {start: 0xA0B8, type: .data, name: D_801D78B8, linker_section_order: .text}
+      - {start: 0xA0B8, type: .data, name: vlc_constants, linker_section_order: .text}
       - [0xA0E4, asm, puts]
       - {start: 0xA0F0, type: bin, name: pad_a0f0, linker_section_order: .text}
       - [0xA0FC, asm, setjmp]
@@ -181,7 +181,7 @@ segments:
       - [0xA558, asm, DesablePAD]
       - [0xA56C, asm, _patch_pad]
       - [0xA5D4, asm, FlushCache]
-      - [0xA5E0, .data, D_801D7DE0]
+      - [0xA5E0, .data, video_state]
       - [0xB3C4, o, toolchains/psyq/3.7/libetc/vsync, .data]
       - [0xB3DC, o, toolchains/psyq/3.7/libetc/intr, .data]
       - [0xC478, o, toolchains/psyq/3.7/libetc/intr_vb, .data]

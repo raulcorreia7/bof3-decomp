@@ -17,5 +17,5 @@ segments:
     vram: 0x801F511C
     align: 4
     subsegments:
-      - [0x251C, .data, D_801F511C]
+      - [0x251C, .data, payload]
   - [0x2DF0]

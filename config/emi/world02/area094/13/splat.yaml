@@ -17,5 +17,5 @@ segments:
     align: 1
     subalign: 1
     subsegments:
-      - [0x904, .data, D_801F3504]
+      - [0x904, .data, payload]
   - [0x2775]
