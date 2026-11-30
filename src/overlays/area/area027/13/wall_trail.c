@@ -3,9 +3,9 @@
 
 static void      Area_WallTrailSpin(void);
 static void      Area_WallTrailStart(void);
-static void      func_801F3164(void);
-static void      func_801F31CC(void);
-static void      func_801F32B0(void);
+static void      Area_WallTrailArm(void);
+static void      Area_WallTrailShut(void);
+static void      Area_WallTrailSwing(void);
 static void      func_801F304C(AreaTrail* trail);
 static void      Area_WallTrailPush(AreaTrail* trail);
 static void      Area_WallTrailDraw(const void* trail);
@@ -13,7 +13,7 @@ static POLY_FT4* func_801F3480(const Vec3S16* point, s32 angle, u32 texture);
 
 /* Dispatch handlers, indexed by work byte +0x01. */
 static Callback s_WallTrailModeHandlers[6] = {
-    Area_WallTrailStart, Area_WallTrailSpin, func_801F3164, func_801F31CC, func_801F32B0, func_801F33A8,
+    Area_WallTrailStart, Area_WallTrailSpin, Area_WallTrailArm, Area_WallTrailShut, Area_WallTrailSwing, Area_WallTrailOpen,
 };
 /* Variable-length script records; no reader names a field, so the block stays a byte array. */
 
@@ -160,17 +160,19 @@ MATCH static void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
-MATCH static void func_801F3164(void) {
+/* func_801F3164 */
+MATCH static void Area_WallTrailArm(void) {
     if (SYS_TestFlag(g_Scenario2Flags, 23) != 0) {
         SELF(Actor)->header.step = 3u;
-        func_801F33A8();
+        Area_WallTrailOpen();
     } else {
         SELF(Actor)->header.step += 1u;
-        func_801F31CC();
+        Area_WallTrailShut();
     }
 }
 
-MATCH static void func_801F31CC(void) {
+/* func_801F31CC */
+MATCH static void Area_WallTrailShut(void) {
     s16 point[3];
 
     if (SYS_TestFlag(g_Scenario2Flags, 23) != 0) {
@@ -192,7 +194,8 @@ MATCH static void func_801F31CC(void) {
 }
 
 /* FAKE: retail passes the low halfword of the angle word (lh). */
-MATCH static void func_801F32B0(void) {
+/* func_801F32B0 */
+MATCH static void Area_WallTrailSwing(void) {
     s16 point[3];
 
     if (SELF(Actor)->vel.x >= ONE / 4) {
@@ -213,7 +216,8 @@ MATCH static void func_801F32B0(void) {
     Area_CellAddPrim(TO_COORD(70) + COORD_HALF, TO_COORD(73) + COORD_HALF, -1, 0x28);
 }
 
-MATCH void func_801F33A8(void) {
+/* func_801F33A8 */
+MATCH void Area_WallTrailOpen(void) {
     s16 point[3];
     s32 u;
     s32 v;
@@ -374,7 +378,8 @@ MATCH static void Area_ClearCellCodes(void) {
     Area_CellSetCode(40, 39, 0);
 }
 
-MATCH void func_801F37E4(void) {
+/* func_801F37E4 */
+MATCH void Area_DropInEvent1(void) {
     switch (g_SceneEventState.step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {

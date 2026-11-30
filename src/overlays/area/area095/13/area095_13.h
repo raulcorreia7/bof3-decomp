@@ -15,6 +15,7 @@ extern AreaQuadCell D_801F3694[];
 /* The payload's fifteen quad cells, three bytes each. */
 #define AREA_PAYLOAD_QUAD_COUNT 15
 
-void func_801F2C48(void);
+/* func_801F2C48 */
+void Area_FloorTilesStart(void);
 
 #endif

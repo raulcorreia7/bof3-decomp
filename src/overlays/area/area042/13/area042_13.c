@@ -292,7 +292,8 @@ MATCH static void UI_MessageAnswerSet(void) {
     g_UIMessageRequest = g_AreaAnswerMessages[g_UIMessageChoice];
 }
 
-MATCH static void func_801F3DBC(void) {
+/* func_801F3DBC */
+MATCH static void Area_StartTimer(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SceneEventFlags, 11) == 0) && (SYS_TestFlag(g_SceneEventFlags, 17) == 0)) {
         SYS_SetFlag(g_SceneEventFlags, 11U);
@@ -303,7 +304,8 @@ MATCH static void func_801F3DBC(void) {
     }
 }
 
-MATCH static void func_801F3E80(void) {
+/* func_801F3E80 */
+MATCH static void Area_ClearMemberFlag(void) {
     SYS_ClearFlag(g_SceneEventFlags, (g_CurrentActor->action_index + 0x10) & BYTE_MASK);
 }
 
@@ -391,7 +393,8 @@ MATCH static s32 Scene_EventBegin(void) {
 
 #include "menu/save_data.h"
 
-MATCH void func_801F4378(void) {
+/* func_801F4378 */
+MATCH void Area_TimerEvent(void) {
     u32 timer;
     u16 thirtieths;
     u16 seconds;

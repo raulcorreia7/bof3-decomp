@@ -6,7 +6,8 @@ MATCH static s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_TrailStart(void) {
     s32 i;
 
     i                        = 0;
@@ -23,7 +24,8 @@ MATCH void func_801F2C48(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-MATCH s32 func_801F2CE4(void) {
+/* func_801F2CE4 */
+MATCH s32 Area_TrailRise(void) {
     u8  tick;
     s32 x;
 
@@ -42,7 +44,8 @@ MATCH s32 func_801F2CE4(void) {
     }
 }
 
-MATCH static void func_801F2D80(void) {
+/* func_801F2D80 */
+MATCH static void Area_TrailHold(void) {
     u8 remaining;
 
     Trail_Update(AREA_TRAIL);
@@ -54,7 +57,8 @@ MATCH static void func_801F2D80(void) {
     }
 }
 
-MATCH static void func_801F2E04(void) {
+/* func_801F2E04 */
+MATCH static void Area_TrailFade(void) {
     Trail_Update(AREA_TRAIL);
     Trail_Draw(AREA_TRAIL);
     D_800E4B3E -= 6;

@@ -133,7 +133,8 @@ MATCH static void Area_HeShellsClearGameFlags1010(void) {
     g_GameFlags &= 0xEFEF;
 }
 
-MATCH static void func_801F4ABC(void) {
+/* func_801F4ABC */
+MATCH static void Area_HeShellsInit(void) {
     s8* mode;
 
     mode = &g_SceneEventState.mode;
@@ -355,7 +356,8 @@ MATCH void func_801F4B58(void) {
     }
 }
 
-MATCH s32 func_801F53A4(s32 x, s32 y) {
+/* func_801F53A4 */
+MATCH s32 Area_HeShellsStepHook(s32 x, s32 y) {
     /* FAKE: retail addresses the scene flags (g_SceneEventFlags) from the mode byte. */
     u8* mode;
 

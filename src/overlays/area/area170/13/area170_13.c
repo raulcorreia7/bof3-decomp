@@ -5,7 +5,7 @@ static void func_801F31DC(s32 x, s32 y);
 static void Area_HeShellsDrawMode(u16 line_index);
 static void Area_HeShellsFillQuad(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2, s16 x3, s16 y3, u8 r, u8 g, u8 b, u8 semi_trans);
 static void Area_HeShellsDrawLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b, u8 semi_trans);
-static void func_801F388C(s32 x, s32 y, s8 type);
+static void Area_HeShellsDrawMark(s32 x, s32 y, s8 type);
 static void Area_HeShellsFillTriangle(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2, u8 r, u8 g, u8 b, u8 semi_trans);
 
 /* func_801F2CF8 */
@@ -92,7 +92,7 @@ MATCH static void Area_HeShellsDrawDial(s16 x, s16 y, s8* glyphs, u8 phase) {
     for (glyph_column = 0; glyph_column < 9; glyph_column++) {
         px = x + glyph_column * 10;
         for (glyph_row = 0; glyph_row < 7; glyph_row++) {
-            func_801F388C(px, (s16)(y + glyph_row * 10), glyphs[glyph_row * 9 + phase]);
+            Area_HeShellsDrawMark(px, (s16)(y + glyph_row * 10), glyphs[glyph_row * 9 + phase]);
         }
         phase++;
         if (phase >= 9) {
@@ -185,7 +185,8 @@ MATCH static void Area_HeShellsDrawMode(u16 line_index) {
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_4BIT, line_index & BYTE_MASK, 896, 256));
 }
 
-MATCH static void func_801F388C(s32 x, s32 y, s8 type) {
+/* func_801F388C */
+MATCH static void Area_HeShellsDrawMark(s32 x, s32 y, s8 type) {
     if (type == 1) {
         Area_HeShellsDrawLine(x + 2, y + 5, x + 8, y + 5, 0xC8, 0, 0, 0);
         Area_HeShellsDrawLine(x + 5, y + 2, x + 5, y + 8, 0xC8, 0, 0, 0);

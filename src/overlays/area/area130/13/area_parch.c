@@ -8,7 +8,8 @@ MATCH static void Area_RunMode_801F31E8(void) {
     SYS_DISPATCH_BYTE(D_801F3ED8 + 0xC, SELF(Actor)->header.mode);
 }
 
-MATCH static void func_801F322C(void) {
+/* func_801F322C */
+MATCH static void Area_ParchRingStart(void) {
     Actor* work;
     Actor* next;
 
@@ -23,7 +24,8 @@ MATCH static void func_801F322C(void) {
     next->header.mode++;
 }
 
-MATCH static void func_801F3284(void) {
+/* func_801F3284 */
+MATCH static void Area_ParchRingGrow(void) {
     u16* cell;
     u8   timer;
 
@@ -31,7 +33,7 @@ MATCH static void func_801F3284(void) {
     *cell += 0xF00;
     SELF(Actor)->vel.x += 15;
     SELF(Actor)->vel.y += 10;
-    func_801F3400(SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->vel.x, SELF(Actor)->vel.y);
+    Area_ParchRingDraw(SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->vel.x, SELF(Actor)->vel.y);
     ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
     if (timer == 0) {
         SELF(Actor)->timer = 60;
@@ -45,21 +47,23 @@ MATCH static void func_801F333C(void) {
 
     cell = &D_801469EA;
     *cell += 0xF00;
-    func_801F3400(SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->vel.x, SELF(Actor)->vel.y);
+    Area_ParchRingDraw(SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->vel.x, SELF(Actor)->vel.y);
     ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
     if (timer == 0) {
         SELF(Actor)->header.mode++;
     }
 }
 
-MATCH static void func_801F33CC(void) {
+/* func_801F33CC */
+MATCH static void Area_ParchRingEnd(void) {
     g_Actors[2].unk_32 = SELF(Actor)->unk_32;
     Actor_Clear();
 }
 
 /* Draws a 32-wedge triangle fan around the screen point, alternating red and white with the frame
  * clock, and files it into the actor's cell. */
-MATCH void func_801F3400(s16 x, s16 y, s16 radius_x, s16 radius_y) {
+/* func_801F3400 */
+MATCH void Area_ParchRingDraw(s16 x, s16 y, s16 radius_x, s16 radius_y) {
     POLY_F3* prim;
     Vec2U16  point;
     u16      angle;
@@ -314,7 +318,8 @@ MATCH static void Area_ParchStartEvent3F(void) {
     g_SceneEventState.selection = 0;
 }
 
-MATCH void func_801F3CD0(void) {
+/* func_801F3CD0 */
+MATCH void Area_ParchGiveItemEvent(void) {
     u8* record;
 
     switch (g_ScenarioState.step) {

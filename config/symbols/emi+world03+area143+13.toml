@@ -13,6 +13,7 @@ Area_SparksStep = { addr = 0x801F2EF0, type = "func", source = "steps and draws 
 Area_SparkEmittersSeed = { addr = 0x801F2FE0, type = "func", source = "AREA_SEED_SPARK_EMITTERS on the emitter table" }
 Area_StepSparkEmitters = { addr = 0x801F30A0, type = "func", source = "Counts down every active spark emitter and spawns two sprite sparks near it as its timer runs out; returns whether any is active; one body shared by sce15ef3 and area143." }
 Area_RunStep = { addr = 0x801F31EC, type = "func", source = "dispatch table indexed by the actor header.step" }
+Area_DragnierSurfaceDrawRing = { addr = 0x801F3584, type = "func", source = "draws 32 quads in a ring at a height" }
 Area_AnswerMasterTeachReady = { addr = 0x801F3988, type = "func", source = "Answer callback: shows MSG_AREA143_MASTER_TEACH_READY once all genes are found, else the not-ready message." }
 Area_AnswerMasterSubStep3 = { addr = 0x801F39E4, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterSubStep5 = { addr = 0x801F3A14, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
