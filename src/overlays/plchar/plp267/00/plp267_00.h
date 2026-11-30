@@ -17,24 +17,6 @@
 
 /* The field work row this overlay moves, at scratchpad 0x1F800044. */
 extern Callback D_801D0988[];
-/* D_801D0994 */
-extern Callback g_PlCharGarrFieldTaskModeHandlers[];
-/* D_801D099C */
-extern Callback g_PlCharPecoRouteModeHandlers[];
-/* D_801D09A8 */
-extern Callback g_PlCharPersonalActionModeHandlers[];
-/* D_801D09B0 */
-extern Callback g_PlCharPersonalActionSubModeHandlers[];
-/* D_801D09C4 */
-extern Callback g_PlCharFacingTurnSubModeHandlers[];
-/* D_801D09D0 */
-extern Callback g_PlCharRyuAdultRouteModeHandlers[];
-/* D_801D09DC */
-extern Callback g_PlCharWalkProbeModeHandlers[];
-/* D_801D09E8 */
-extern Callback g_PlCharRouteModeHandlers[];
-/* D_801D09F4 */
-extern Callback g_PlCharCharacterModeHandlers[];
 
 extern s32  func_801CF99C(void);
 /* func_801CFB40 */

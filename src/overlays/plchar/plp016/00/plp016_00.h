@@ -19,27 +19,6 @@
 /* The tail callback table's entry count in this image. */
 #define PLCHAR_STEP_TABLE_COUNT      30
 
-/* D_801D0630 */
-extern Callback g_PlCharRyuRouteModeStepHandlers[];
-/* D_801D063C */
-extern Callback g_PlCharWalkProbeModeHandlers[];
-/* D_801D0648 */
-extern Callback g_PlCharNinaRouteModeHandlers[];
-/* D_801D0654 */
-extern Callback g_PlCharSpawnedActorTurnModeHandlers[];
-/* D_801D065C */
-extern Callback g_PlCharPecoRouteModeHandlers[];
-/* D_801D0668 */
-extern Callback g_PlCharPersonalActionModeHandlers[];
-/* D_801D0670 */
-extern Callback g_PlCharPersonalActionSubModeHandlers[];
-/* D_801D0684 */
-extern Callback g_PlCharFacingTurnSubModeHandlers[];
-/* D_801D0690 */
-extern Callback g_PlCharRouteModeHandlers[];
-/* D_801D069C */
-extern Callback g_PlCharCharacterModeHandlers[];
-
 /* func_801CFD24 */
 s32        PlChar_ProbeCellSpawnLinked(s16 x, s16 y);
 extern s32 func_801D02A0(void);
