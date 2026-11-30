@@ -83,8 +83,6 @@ void Scene_TestPartyNearX(u8 actor_id);
 void Scene_TestPartyNearX_801FC734(u8 actor_id);
 void func_801FC7E4(void);
 void func_801FC9CC(void);
-/* func_801FCB54 */
-void Scene_ManorAreaPart2Begin(void);
 void func_801FCBDC(s32 delta);
 
 /* D_80146258: the world input/scheduler lock word; retail reads and writes it as a halfword. */

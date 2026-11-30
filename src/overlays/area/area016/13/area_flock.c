@@ -17,7 +17,7 @@ MATCH void func_801F40C4(s16 x, s16 y) {
 
 /* func_801F4178 */
 MATCH void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
 #include "overlays/area/shared/Actor_SpawnFlock.h"
@@ -28,7 +28,7 @@ MATCH void Area_RunMode(void) {
 
 /* func_801F45CC */
 MATCH void Area_RunMode2(void) {
-    SYS_DISPATCH_BYTE(g_AreaMode2Routines, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaMode2Handlers, SELF(Actor)->header.mode);
 }
 
 /* Each access reloads the work cell: the stores go through its pointer, which

@@ -45,7 +45,7 @@ MATCH void Area_WidenActor(void) {
 
 /* func_801F3350 */
 MATCH void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
 #include "overlays/area/shared/Actor_NextStep.h"
@@ -60,7 +60,7 @@ MATCH void Area_RunStepAndSubStep_801F33D4(void) {
 
 /* func_801F33FC */
 MATCH void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaStepRoutines, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
 #include "overlays/area/shared/Actor_SlideScreenLeft.h"
@@ -73,7 +73,7 @@ MATCH void Area_RunStep(void) {
 
 /* func_801F35C0 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->unk_03);
+    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->unk_03);
 }
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"

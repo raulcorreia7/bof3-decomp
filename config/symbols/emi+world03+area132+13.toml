@@ -20,6 +20,6 @@ Area_SpawnType73Pair = { addr = 0x801F3AEC, type = "func", source = "spawns two 
 Area_SpawnType74 = { addr = 0x801F3C1C, type = "func", source = "spawns actor type 74" }
 Area_JunkBoatDisableSceneMode = { addr = 0x801F3CA0, type = "func", source = "area132 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_ColonyDrawGradient = { addr = 0x801F3CB0, type = "func", source = "byte clone of the named gradient draw" }
-g_AreaModeRoutines = { addr = 0x801F3DD8, source = "same reads as g_AreaModeRoutines in emi/world01/area042/13" }
-g_AreaStepRoutines = { addr = 0x801F3DEC, source = "table Area_RunStep dispatches by its mode, step or sub-step index" }
+g_AreaModeHandlers = { addr = 0x801F3DD8, source = "same reads as g_AreaModeHandlers in emi/world01/area042/13" }
+g_AreaStepHandlers = { addr = 0x801F3DEC, source = "table Area_RunStep dispatches by its mode, step or sub-step index" }
 D_801F4A88 = { addr = 0x801F4A88, source = "func_801F3800 and func_801F385C use this work-slot pointer" }

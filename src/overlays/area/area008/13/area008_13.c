@@ -2,7 +2,7 @@
 
 /* func_801F2C18 */
 MATCH void Area_RunMode_801F2C18(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C5C */
@@ -368,7 +368,7 @@ MATCH void Area_TargetEnd(void) {
 
 /* func_801F3A64 */
 MATCH void Area_RunMode2(void) {
-    SYS_DISPATCH_BYTE(g_AreaMode2Routines, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaMode2Handlers, SELF(Actor)->header.mode);
 }
 
 /* Thirty-second field countdown: Area_TimerStart starts it, Area_TimerTick

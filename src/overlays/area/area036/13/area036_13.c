@@ -16,7 +16,7 @@ MATCH s32 Area_TestStepTrigger(s32 x, s32 y) {
 
 /* func_801F2D18 */
 MATCH void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
 #include "overlays/area/shared/Actor_SnapToGround.h"

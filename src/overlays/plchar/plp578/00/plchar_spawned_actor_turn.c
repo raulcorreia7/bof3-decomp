@@ -5,7 +5,7 @@
 
 /* func_801CF868 */
 MATCH static void PlChar_RunSpawnedActorTurnMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharSpawnedActorTurnModeRoutines, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharSpawnedActorTurnModeHandlers, 2, g_Self);
 }
 
 /* func_801CF8AC */
@@ -15,10 +15,10 @@ MATCH static void PlChar_RunSpawnedActorTurnMode(void) {
 
 /* func_801CFA30 */
 MATCH static void PlChar_RunCharacterRouteMode(void) {
-    g_PlCharRouteModeRoutines[SELF(Actor)->unk_2C]();
+    g_PlCharRouteModeHandlers[SELF(Actor)->unk_2C]();
 }
 
 /* func_801CFA74 */
 MATCH static void PlChar_RunCharacterMode(void) {
-    g_PlCharCharacterModeRoutines[SELF(Actor)->unk_2C]();
+    g_PlCharCharacterModeHandlers[SELF(Actor)->unk_2C]();
 }

@@ -3,7 +3,7 @@
 
 /* Scene 15's step script: the rooftop approach, the battle and the world-map return. */
 /* func_801FCBAC */
-MATCH void Scene_Mode6Run(void) {
+MATCH static void Scene_Mode6Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {
@@ -467,7 +467,7 @@ MATCH void Scene_Mode6Run(void) {
     func_801FDC10(D_801FE754);
 }
 
-MATCH void func_801FDB84(void) {
+MATCH static void func_801FDB84(void) {
     if (D_801FE74C == 0) {
         g_ScriptVars[1] = 1;
         D_801FE74C      = (RANDOM_MOD(38) + 42) / 2;
@@ -476,7 +476,7 @@ MATCH void func_801FDB84(void) {
     }
 }
 
-MATCH void func_801FDC10(s32 shift) {
+MATCH static void func_801FDC10(s32 shift) {
     s32 offset;
 
     if (D_801FE750 != 0) {
@@ -507,7 +507,7 @@ MATCH s32 func_801FDC6C(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link) {
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
 /* func_801FDDC0 */
-MATCH void Scene_ShowEntityMessage(Actor* entity) {
+MATCH static void Scene_ShowEntityMessage(Actor* entity) {
     u8 message;
 
     message = D_801FE71C[entity->callback_index];
@@ -520,14 +520,14 @@ MATCH void Scene_ShowEntityMessage(Actor* entity) {
 }
 
 /* func_801FDE2C */
-MATCH void Scene_Mode3BeginAtStep50(void) {
+MATCH static void Scene_Mode3BeginAtStep50(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 3;
     g_ScenarioState.step     = 0x32;
 }
 
 /* func_801FDE64 */
-MATCH void Scene_SetFlag13AndSetupParty11AndAdvanceActor(void* entity) {
+MATCH static void Scene_SetFlag13AndSetupParty11AndAdvanceActor(void* entity) {
     Actor* actor;
 
     actor = entity;
@@ -538,7 +538,7 @@ MATCH void Scene_SetFlag13AndSetupParty11AndAdvanceActor(void* entity) {
 }
 
 /* func_801FDEB4 */
-MATCH void Scene_SetFlag14AndSetupParty12AndAdvanceActor(void* entity) {
+MATCH static void Scene_SetFlag14AndSetupParty12AndAdvanceActor(void* entity) {
     Actor* actor;
 
     actor = entity;
@@ -549,7 +549,7 @@ MATCH void Scene_SetFlag14AndSetupParty12AndAdvanceActor(void* entity) {
 }
 
 /* func_801FDF04 */
-MATCH void Scene_SetFlag12AndAdvanceActor(void* entity) {
+MATCH static void Scene_SetFlag12AndAdvanceActor(void* entity) {
     Actor* actor;
 
     actor = entity;
@@ -559,7 +559,7 @@ MATCH void Scene_SetFlag12AndAdvanceActor(void* entity) {
 }
 
 /* func_801FDF4C */
-MATCH void Scene_SetFlag16AndSetupParty14AndAdvanceActor(void* entity) {
+MATCH static void Scene_SetFlag16AndSetupParty14AndAdvanceActor(void* entity) {
     Actor* actor;
 
     actor = entity;
@@ -570,7 +570,7 @@ MATCH void Scene_SetFlag16AndSetupParty14AndAdvanceActor(void* entity) {
 }
 
 /* func_801FDF9C */
-MATCH void Scene_SetFlag15AndSetupParty13AndAdvanceActor(void* entity) {
+MATCH static void Scene_SetFlag15AndSetupParty13AndAdvanceActor(void* entity) {
     Actor* actor;
 
     actor = entity;
@@ -581,7 +581,7 @@ MATCH void Scene_SetFlag15AndSetupParty13AndAdvanceActor(void* entity) {
 }
 
 /* func_801FDFEC */
-MATCH void Scene_ActivateScriptAndAdvanceActor(void* entity) {
+MATCH static void Scene_ActivateScriptAndAdvanceActor(void* entity) {
     Actor* actor;
 
     actor = entity;
@@ -590,7 +590,7 @@ MATCH void Scene_ActivateScriptAndAdvanceActor(void* entity) {
 }
 
 /* func_801FE024 */
-MATCH s8 Scene_Scenario15TestStepTrigger(s32 x, s32 y) {
+MATCH static s8 Scene_Scenario15TestStepTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_MYRIA_STATION_AFTER_SAMPLES) {
         if (g_GameCellType == 1) {
             if (SYS_TestFlag(g_SceneFlags, 1) == 0 && y > TO_COORD(71)) {
@@ -617,7 +617,7 @@ MATCH s8 Scene_Scenario15TestStepTrigger(s32 x, s32 y) {
 }
 
 /* func_801FE18C */
-MATCH s8 Scene_Scenario15TestArriveTrigger(s32 x, s32 y) {
+MATCH static s8 Scene_Scenario15TestArriveTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_MYRIA_STATION_MYRIA_ROOM) {
         if (SYS_TestFlag(g_SceneFlags, 2) == 0) {
             if (x > 4456447 && (u32)(FIX_INT(y) - 3) < 2) {
@@ -659,7 +659,7 @@ MATCH s8 Scene_Scenario15TestArriveTrigger(s32 x, s32 y) {
 }
 
 /* func_801FE3C8 */
-MATCH void Party_ReplaceWithRyuReiGarr(void) {
+MATCH static void Party_ReplaceWithRyuReiGarr(void) {
     u8 ids[PARTY_SLOT_COUNT];
     u8 slot;
 
@@ -676,18 +676,18 @@ MATCH void Party_ReplaceWithRyuReiGarr(void) {
 }
 
 /* func_801FE49C */
-MATCH void Party_JoinReiGarr(void) {
+MATCH static void Party_JoinReiGarr(void) {
     Party_MemberJoin(CHAR_ID_REI);
     Party_MemberJoin(CHAR_ID_GARR);
     Party_LoadPalettes();
 }
 
-MATCH void Scene_SetPartyRyuAdultNinaAdultGarr(void) {
+MATCH static void Scene_SetPartyRyuAdultNinaAdultGarr(void) {
     SCENE_SET_PARTY(CHAR_ID_RYU_ADULT, CHAR_ID_NINA_ADULT, CHAR_ID_GARR);
 }
 
 #include "overlays/scenario/shared/Scene_SetPartyRyuAdultNinaAdultRei.h"
 
 /* func_801FE574 */
-MATCH void Scene_ModeIdle_801FE574(void) {
+MATCH static void Scene_ModeIdle_801FE574(void) {
 }

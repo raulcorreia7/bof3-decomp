@@ -78,11 +78,6 @@ extern Callback         g_SceneBandPart2Steps[];
 /* D_801D2744 */
 extern SceneBandEffect* g_SceneBandParent;
 
-void Scene_UpdateEffect(void);
-void Scene_EffectBegin(void);
-void Scene_EffectEnd(void);
-void Scene_UpdateEffectState(void);
-void Scene_EffectSetMatrix(void);
 /* func_801D0FAC */
 void Scene_BandPart0Run(void);
 /* func_801D1034 */
@@ -103,17 +98,12 @@ void Scene_BandPart1Grow(void);
 void Scene_BandPart1Orbit(void);
 /* func_801D1544 */
 void Scene_BandPart1OrbitFade(void);
-void Scene_DrawBands(s16 band_height, s16 radius, s16 jitter_mask);
 /* func_801D1D58 */
 void Scene_BandPart2Run(void);
 /* func_801D1DE0 */
 void Scene_BandPart2Place(void);
 /* func_801D1EFC */
 void Scene_BandPart2Grow(void);
-/* func_801D1F50 */
-void Scene_BandPart2Orbit(void);
-/* func_801D2064 */
-void Scene_BandPart2OrbitFade(void);
 /* func_801D218C */
 void Scene_DrawBandLines(void);
 /* func_801D240C */

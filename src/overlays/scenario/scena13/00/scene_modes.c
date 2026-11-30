@@ -6,7 +6,10 @@
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
-MATCH void func_801F6EE8(void) {
+static void func_801F70DC(void);
+static void func_801F7568(void);
+
+MATCH static void func_801F6EE8(void) {
     u8*    first;
     Actor* second;
     Actor* third;
@@ -23,7 +26,7 @@ MATCH void func_801F6EE8(void) {
     third->header.mode = 1;
 }
 
-MATCH void func_801F6F24(void) {
+MATCH static void func_801F6F24(void) {
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer != 0) {
         SELF(Actor)->tint.bytes.rgb.r += 7;
@@ -36,7 +39,7 @@ MATCH void func_801F6F24(void) {
     func_801F70DC();
 }
 
-MATCH void func_801F6FD0(void) {
+MATCH static void func_801F6FD0(void) {
     Area_DrawScreenTint();
     func_801F70DC();
 }
@@ -47,7 +50,7 @@ MATCH void Area_DrawScreenTint(void) {
     Screen_DrawTintLayer(5, (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));
 }
 
-MATCH void func_801F70DC(void) {
+MATCH static void func_801F70DC(void) {
     Actor* actor;
     Actor* actor2;
     s32    i;
@@ -67,11 +70,11 @@ MATCH void func_801F70DC(void) {
 }
 
 /* func_801F7198 */
-MATCH void Scene_RunActorMode(void) {
+MATCH static void Scene_RunActorMode(void) {
     SYS_DISPATCH_TASK(g_SceneActorModeHandlers, 1, g_Self);
 }
 
-MATCH void func_801F71DC(void) {
+MATCH static void func_801F71DC(void) {
     Actor* work;
 
     work                      = SELF(Actor);
@@ -83,7 +86,7 @@ MATCH void func_801F71DC(void) {
     SELF(Actor)->header.mode = 1;
 }
 
-MATCH void func_801F7248(void) {
+MATCH static void func_801F7248(void) {
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
         SELF(Actor)->timer       = 30;
         SELF(Actor)->header.mode = 2;
@@ -92,7 +95,7 @@ MATCH void func_801F7248(void) {
     func_801F7568();
 }
 
-MATCH void func_801F72A0(void) {
+MATCH static void func_801F72A0(void) {
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer != 0) {
         SELF(Actor)->tint.bytes.rgb.r += 2;
@@ -130,7 +133,7 @@ MATCH void func_801F735C(void) {
     func_801F7568();
 }
 
-MATCH void func_801F7444(void) {
+MATCH static void func_801F7444(void) {
     if (g_ScriptVars[0] == 0x35) {
         Actor_Clear();
     }
@@ -139,11 +142,11 @@ MATCH void func_801F7444(void) {
 }
 
 /* func_801F7484 */
-MATCH void Scene_DrawScreenTint(void) {
+MATCH static void Scene_DrawScreenTint(void) {
     Screen_DrawTintLayer(5, (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));
 }
 
-MATCH void func_801F7568(void) {
+MATCH static void func_801F7568(void) {
     Actor* work;
     Actor* actor;
 
@@ -159,11 +162,11 @@ MATCH void func_801F7568(void) {
 }
 
 /* func_801F75F8 */
-MATCH void Scene_RunActorMode_801F75F8(void) {
+MATCH static void Scene_RunActorMode_801F75F8(void) {
     SYS_DISPATCH_TASK(D_801FBF10, 1, g_Self);
 }
 
-MATCH void func_801F763C(void) {
+MATCH static void func_801F763C(void) {
     u8*    work;
     u8*    data;
     Actor* cell;
@@ -208,7 +211,7 @@ MATCH void func_801F763C(void) {
     SELF(Actor)->header.mode = 1;
 }
 
-MATCH void func_801F7958(void) {
+MATCH static void func_801F7958(void) {
     if (SELF(Actor)->timer != 0) {
         g_Actors[SELF(Actor)->unk_03].pos.y.fixed += 0x800;
         g_Actors[SELF(Actor)->unk_04].pos.y.fixed -= 0x800;
@@ -219,7 +222,7 @@ MATCH void func_801F7958(void) {
     }
 }
 
-MATCH void func_801F7A1C(void) {
+MATCH static void func_801F7A1C(void) {
     if (SELF(Actor)->timer != 0) {
         g_Actors[SELF(Actor)->unk_03].tint.bytes.rgb.r += 8;
         g_Actors[SELF(Actor)->unk_03].tint.bytes.rgb.g += 8;
@@ -235,7 +238,7 @@ MATCH void func_801F7A1C(void) {
 }
 
 /* func_801F7C24 */
-MATCH void Scene_ReleaseActors(void) {
+MATCH static void Scene_ReleaseActors(void) {
     g_Actors[SELF(Actor)->unk_03].header.flags = 0;
     g_Actors[SELF(Actor)->unk_04].header.flags = 0;
     GFX_PaletteFreeFadeTarget(&g_Actors[SELF(Actor)->unk_03]);
@@ -244,12 +247,12 @@ MATCH void Scene_ReleaseActors(void) {
 }
 
 /* func_801F7D14 */
-MATCH void Scene_RunFrame(void) {
+MATCH static void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
 }
 
 /* func_801F7D50 */
-MATCH void Scene_ModeStart(void) {
+MATCH static void Scene_ModeStart(void) {
     Game_SetScriptActive();
     g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
     Char_RebuildPartyStats();
@@ -260,7 +263,7 @@ MATCH void Scene_ModeStart(void) {
 }
 
 /* func_801F7DBC */
-MATCH void Scene_ModeEnterArea(void) {
+MATCH static void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_STEEL_BEACH_FREIGHTER) {
         if (g_GameCellType == 1 && g_GameLastAreaId == AREA_ID_RELAY_POINT_A_PORTAL && SYS_TestFlag(g_SceneFlags, 0xC) != 0 && SYS_TestFlag(g_SceneFlags, 0xD) == 0) {
             Game_SetScriptActive();
@@ -372,15 +375,15 @@ MATCH void Scene_ModeEnterArea(void) {
 }
 
 /* func_801F8474 */
-MATCH void Scene_ModeRun(void) {
+MATCH static void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
 /* func_801F84B0 */
-MATCH void Scene_ModeIdle(void) {
+MATCH static void Scene_ModeIdle(void) {
 }
 
-MATCH void func_801F84B8(void) {
+MATCH static void func_801F84B8(void) {
     switch (g_ScenarioState.step) {
         case 0:
             D_801FBFEC = func_8019601C();
@@ -436,7 +439,7 @@ MATCH void func_801F84B8(void) {
     }
 }
 
-MATCH void func_801F873C(void) {
+MATCH static void func_801F873C(void) {
     switch (g_ScenarioState.step) {
         case 0:
             func_8019FA28(0xC2, TO_COORD(19), TO_COORD(25), 1);
@@ -542,15 +545,15 @@ MATCH void func_801F873C(void) {
     }
 }
 
-MATCH void func_801F8C1C(void) {
+MATCH static void func_801F8C1C(void) {
     SCENE_START_SCRIPT_PAIR(D_801FBF78);
 }
 
-MATCH void func_801F8D0C(void) {
+MATCH static void func_801F8D0C(void) {
     SCENE_START_SCRIPT_PAIR(D_801FBF98);
 }
 
-MATCH void func_801F8DFC(void) {
+MATCH static void func_801F8DFC(void) {
     u8* state;
     u8  slot;
     s32 x;

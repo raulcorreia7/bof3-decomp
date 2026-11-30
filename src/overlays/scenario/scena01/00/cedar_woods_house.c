@@ -7,7 +7,7 @@
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801FA844 */
-MATCH void Scene_CedarWoodsHousePart1Run(void) {
+MATCH static void Scene_CedarWoodsHousePart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScenarioState.step = 1;
@@ -305,7 +305,7 @@ MATCH void Scene_CedarWoodsHousePart1Run(void) {
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801FB218 */
-MATCH void Scene_CedarWoodsHousePart2Run(void) {
+MATCH static void Scene_CedarWoodsHousePart2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScriptVars[0] = 0xA;
@@ -414,7 +414,7 @@ MATCH void Scene_CedarWoodsHousePart2Run(void) {
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801FB5BC */
-MATCH void Scene_CedarWoodsHousePart3Run(void) {
+MATCH static void Scene_CedarWoodsHousePart3Run(void) {
     u8  slot;
     u8  v;
     u8* step;
@@ -537,7 +537,7 @@ MATCH void Scene_CedarWoodsHousePart3Run(void) {
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801FBB1C */
-MATCH void Scene_CedarWoodsHousePart4Run(void) {
+MATCH static void Scene_CedarWoodsHousePart4Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {

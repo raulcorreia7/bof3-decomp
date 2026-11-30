@@ -22,7 +22,7 @@ MATCH void Area_RunMode_801F341C(void) {
 
 /* func_801F34C8 */
 MATCH void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaStepRoutines, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
 #include "overlays/area/shared/Actor_SlideScreenLeft.h"
@@ -35,7 +35,7 @@ MATCH void Area_RunStep(void) {
 
 /* func_801F368C */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->unk_03);
+    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->unk_03);
 }
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"

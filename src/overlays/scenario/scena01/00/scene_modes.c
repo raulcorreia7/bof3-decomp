@@ -5,6 +5,10 @@
 #include "overlays/area/shared/Area_DrawDimQuad.h"
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
+static void func_801F7678(s32);
+static void func_801F7DCC(s32 red, s32 green, s32 blue);
+static void func_801F7EDC(void);
+
 MATCH void func_801F71C0(void) {
     POLY_G4* prim;
 
@@ -36,11 +40,11 @@ MATCH void func_801F729C(void) {
 }
 
 /* func_801F73B8 */
-MATCH void Scene_RunActorMode(void) {
+MATCH static void Scene_RunActorMode(void) {
     SYS_DISPATCH_TASK(g_SceneModeTasks, 1, g_Self);
 }
 
-MATCH void func_801F73FC(void) {
+MATCH static void func_801F73FC(void) {
     Actor* work;
     s32    height;
 
@@ -60,7 +64,7 @@ MATCH void func_801F73FC(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
 }
 
-MATCH void func_801F7480(void) {
+MATCH static void func_801F7480(void) {
     func_801F7678(SELF(Actor)->timer);
     if ((g_FrameCount & 0x1) == 0) {
         Area_AddSpark();
@@ -73,7 +77,7 @@ MATCH void func_801F7480(void) {
     }
 }
 
-MATCH void func_801F752C(void) {
+MATCH static void func_801F752C(void) {
     func_801F7678(0xFF);
     if ((g_FrameCount & 0x1) == 0) {
         Area_AddSpark();
@@ -85,7 +89,7 @@ MATCH void func_801F752C(void) {
     }
 }
 
-MATCH void func_801F75C8(void) {
+MATCH static void func_801F75C8(void) {
     func_801F7678(SELF(Actor)->timer);
     Area_StepSparks();
     SELF(Actor)->timer = SELF(Actor)->timer - 4;
@@ -94,14 +98,14 @@ MATCH void func_801F75C8(void) {
     }
 }
 
-MATCH void func_801F7644(void) {
+MATCH static void func_801F7644(void) {
     if (!(Area_StepSparks() & BYTE_MASK)) {
         Actor_Clear();
     }
 }
 
 /* func_801F7678 */
-MATCH void func_801F7678(s32 shade_arg) {
+MATCH static void func_801F7678(s32 shade_arg) {
     DVECTOR  last_inner;
     DVECTOR  last_outer;
     DVECTOR  inner;
@@ -196,7 +200,7 @@ MATCH void func_801F7D04(void) {
     }
 }
 
-MATCH void func_801F7DCC(s32 red, s32 green, s32 blue) {
+MATCH static void func_801F7DCC(s32 red, s32 green, s32 blue) {
     POLY_G4* prim;
     s32      tpage;
 
@@ -210,7 +214,7 @@ MATCH void func_801F7DCC(s32 red, s32 green, s32 blue) {
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_G4));
 }
 
-MATCH void func_801F7EDC(void) {
+MATCH static void func_801F7EDC(void) {
     POLY_F4* prim;
     s32      tpage;
 
@@ -226,12 +230,12 @@ MATCH void func_801F7EDC(void) {
 }
 
 /* func_801F7FC4 */
-MATCH void Scene_RunFrame(void) {
+MATCH static void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
 }
 
 /* func_801F8000 */
-MATCH void Scene_EnterCedarWoods(void) {
+MATCH static void Scene_EnterCedarWoods(void) {
     Scene_RunScenario(0);
     Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_BEFORE_NUE, TO_COORD(87), TO_COORD(4), FACING_LEFT);
     *D_80144E90          = 0;
@@ -239,7 +243,7 @@ MATCH void Scene_EnterCedarWoods(void) {
     D_80146872           = 1;
 }
 
-MATCH void func_801F8050(void) {
+MATCH static void func_801F8050(void) {
     s32 phase;
     u32 scene_flags;
     u8* flags_byte;
@@ -502,15 +506,15 @@ MATCH void func_801F8050(void) {
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801F8AA0 */
-MATCH void Scene_ModeRun(void) {
+MATCH static void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
 /* func_801F8ADC */
-MATCH void Scene_ModeIdle(void) {
+MATCH static void Scene_ModeIdle(void) {
 }
 
-MATCH void func_801F8AE4(void) {
+MATCH static void func_801F8AE4(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_ScriptVars[0] == 1) {
@@ -538,7 +542,7 @@ MATCH void func_801F8AE4(void) {
     }
 }
 
-MATCH void func_801F8C0C(void) {
+MATCH static void func_801F8C0C(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_ScriptVars[0] == 2) {
@@ -614,7 +618,7 @@ MATCH void func_801F8C0C(void) {
     }
 }
 
-MATCH void func_801F8F34(void) {
+MATCH static void func_801F8F34(void) {
     switch (g_ScenarioState.step) {
         case 0:
             Area_ScrollStartRoute(0);
@@ -799,5 +803,5 @@ MATCH void func_801F8F34(void) {
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801F986C */
-MATCH void Scene_ModeIdle_801F986C(void) {
+MATCH static void Scene_ModeIdle_801F986C(void) {
 }

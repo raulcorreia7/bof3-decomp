@@ -85,13 +85,13 @@ MATCH void Shop_DrawSkillList(MenuPanelTask* task) {
     UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 146, 160, 0, CHARACTER_BLOCK->window_style);
     n    = 0;
     y    = task->pos.vy;
-    list = &CHARACTER_BLOCK->records[PANEL_SKILL_MEMBER(*task)][DECOMP_OFFSETOF(Character, abilities.skill)];
+    list = &CHARACTER_BLOCK->records[task->v.skills.member][DECOMP_OFFSETOF(Character, abilities.skill)];
     do {
         if (*list != 0) {
             level   = Char_AbilityGetElement(*list);
-            shade   = (n == task->v.rows.mark) * 2;
+            shade   = (n == task->v.skills.mark) * 2;
             ability = (Ability*)&g_Abilities[*list];
-            if (n == task->v.rows.cursor || n == task->v.rows.mark) {
+            if (n == task->v.skills.cursor || n == task->v.skills.mark) {
                 UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), UI_TEXT_DIM, level, ability, ability->cost, 1);
                 UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x18), shade, level, ability, ability->cost, 0);
             } else {
@@ -102,7 +102,7 @@ MATCH void Shop_DrawSkillList(MenuPanelTask* task) {
         y += 13;
         list++;
     } while (n < 10);
-    record     = g_Characters[PANEL_SKILL_MEMBER(*task)].name;
+    record     = g_Characters[task->v.skills.member].name;
     name_width = Game_ReadCommand(record);
     if ((u8)name_width >= 6) {
         name_width = 5;

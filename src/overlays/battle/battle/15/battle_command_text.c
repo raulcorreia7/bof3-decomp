@@ -587,7 +587,7 @@ static u8    s_gap_800B6D81_2             = 0x80;
 
 /* Ability-panel glyph runs: x, y, glyph triples read by UI_SpriteDrawRun and
  * ending in a 0xFF glyph. func_800B2C90 picks the flag variants by
- * PANEL_ABILITY_TABS(*task). */
+ * task->v.abilities.tabs. */
 /* D_800B6D84 */
 u8        s_BattleAbilityLine1Run[12]      = {0x00, 0x00, 0x0B, 0x01, 0x00, 0x14, 0x02, 0x00, 0x0C, 0x00, 0x00, 0xFF};
 /* D_800B6D90 */

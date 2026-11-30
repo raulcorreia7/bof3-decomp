@@ -16,10 +16,10 @@ extern u8       g_BossEnemyScript[];
 /* D_800C1DBC */
 extern u16      g_BossEnemyActions[];
 /* D_800C1DC4 */
-extern Callback g_BossModeRoutines[];
+extern Callback g_BossModeHandlers[];
 /* D_800C1DF4 */
-extern Callback g_BossStepRoutines[];
+extern Callback g_BossStepHandlers[];
 /* D_800C1DFC */
-extern Callback g_BossEnemyScriptModeRoutines[];
+extern Callback g_BossEnemyScriptModeHandlers[];
 
 #endif

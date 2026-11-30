@@ -5,7 +5,7 @@
 
 /* func_801F4B00 */
 MATCH void Area_RunStepGauge(void) {
-    (*g_AreaStepGaugeRoutines[SELF(Actor)->header.step])();
+    (*g_AreaStepGaugeHandlers[SELF(Actor)->header.step])();
     Area_UpdateRunGauge();
 }
 

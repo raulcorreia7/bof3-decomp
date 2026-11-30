@@ -29,20 +29,25 @@ typedef struct SceneBoxEdge {
     s32    half_z; /* 0x14 */
 } SceneBoxEdge;
 
+ASSERT_OFFSET(SceneBoxEdge, half_y, 0x10);
+ASSERT_OFFSET(SceneBoxEdge, half_z, 0x14);
+ASSERT_SIZE(SceneBoxEdge, 0x18);
+
 /* The box func_801F7084 stamps the eight corners of: one cross-section at the actor's velocity words and one at the actor's words from 0x24. */
 typedef struct SceneBox {
     SceneBoxEdge near; /* 0x00 */
     SceneBoxEdge far;  /* 0x18 */
 } SceneBox;
 
-ASSERT_SIZE(SceneBoxEdge, 0x18);
-ASSERT_OFFSET(SceneBoxEdge, half_y, 0x10);
-ASSERT_OFFSET(SceneBoxEdge, half_z, 0x14);
-ASSERT_SIZE(SceneBox, 0x30);
 ASSERT_OFFSET(SceneBox, far, 0x18);
+ASSERT_SIZE(SceneBox, 0x30);
 
 /* One point of the path func_801F77EC builds in the area work memory. */
 typedef VECTOR ScenePathPoint;
+
+ASSERT_OFFSET(ScenePathPoint, vy, 0x04);
+ASSERT_OFFSET(ScenePathPoint, vz, 0x08);
+ASSERT_SIZE(ScenePathPoint, 0x10);
 
 /* The work area: the area focus point, then the path points. */
 typedef struct ScenePath {
@@ -50,11 +55,8 @@ typedef struct ScenePath {
     ScenePathPoint points[8];
 } ScenePath;
 
-ASSERT_SIZE(ScenePathPoint, 0x10);
-ASSERT_OFFSET(ScenePathPoint, vy, 0x04);
-ASSERT_OFFSET(ScenePathPoint, vz, 0x08);
-ASSERT_SIZE(ScenePath, 0x90);
 ASSERT_OFFSET(ScenePath, points, 0x10);
+ASSERT_SIZE(ScenePath, 0x90);
 extern s8 D_80144EA8;
 
 /* The eight 16-byte path points the scene's quad draws from: func_801F7084 stamps the box's eight corners into D_801FA240 and func_801F732C draws them. */
@@ -119,9 +121,6 @@ extern Callback g_SceneActorModeHandlers[];
 extern s32      D_801FA1A4[];
 extern s32      D_801FA1C4[];
 void            func_80196070(void);
-void            func_801F7084(SceneBox* box);
-void            func_801F732C(u8 v0, u8 v1, u8 v2, u8 v3, s32 shade0, s32 shade1);
-void            func_801F747C(void);
 void            func_801F75BC(u8 weight, u8 shade);
 extern Callback D_801FA1E4[];
 
@@ -140,14 +139,6 @@ extern Callback g_ScenePositionDispatch[];
 /* The eight 16-byte path points the scene's quad draws from; func_801F7084 stamps the box's eight corners into D_801FA240 and func_801F732C draws them. */
 extern ScenePathPoint D_801FA240[];
 
-void func_801F7EC0();
-
 void func_801F7CF0(SceneParticle* particle);
-
-void func_801F7FCC(void);
-
-SceneParticle* func_801F7FF8(void);
-
-s8 func_801F9DF4(s32 x, s32 y);
 
 #endif

@@ -77,20 +77,20 @@ NON_MATCHING void Battle_ChooseAbility(void) {
     sel        = (BattleSelectionScratch*)((u8*)&g_BattleChoicePhase - 3);
     D_801485DC = 1u;
     D_801485E0 = g_UIPanelTasks[16].pos.vx + 7u;
-    D_801485E2 = g_UIPanelTasks[16].pos.vy + ((g_UIPanelTasks[16].v.items.cursor - sel->scroll_base) * 13 + 0x1A);
+    D_801485E2 = g_UIPanelTasks[16].pos.vy + ((g_UIPanelTasks[16].v.abilities.cursor - sel->scroll_base) * 13 + 0x1A);
     trigger    = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL | PADL1 | PADR1);
     if ((g_BattleActorTurn->action_flags.value & (BATTLER_ACTION_DRAGON_FORM | BATTLER_ACTION_DRAGON_FORM_CONTROLLED)) != (u32)BATTLER_ACTION_DRAGON_FORM) {
         if ((trigger & PADLleft) != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-            PANEL_ABILITY_TABS(g_UIPanelTasks[16]) = 0x32u;
-            if ((s8)--PANEL_ABILITY_TYPE(g_UIPanelTasks[16]) < 0) {
-                PANEL_ABILITY_TYPE(g_UIPanelTasks[16]) = 3u;
+            g_UIPanelTasks[16].v.abilities.tabs = 0x32u;
+            if ((s8)--g_UIPanelTasks[16].v.abilities.ability_type < 0) {
+                g_UIPanelTasks[16].v.abilities.ability_type = 3u;
             }
         } else if ((trigger & PADLright) != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-            PANEL_ABILITY_TABS(g_UIPanelTasks[16]) = 0x31u;
-            if (++PANEL_ABILITY_TYPE(g_UIPanelTasks[16]) >= 4u) {
-                PANEL_ABILITY_TYPE(g_UIPanelTasks[16]) = 0u;
+            g_UIPanelTasks[16].v.abilities.tabs = 0x31u;
+            if (++g_UIPanelTasks[16].v.abilities.ability_type >= 4u) {
+                g_UIPanelTasks[16].v.abilities.ability_type = 0u;
             }
         }
     }
@@ -150,12 +150,12 @@ NON_MATCHING void Battle_ChooseAbility(void) {
         return;
     }
     if ((g_PadStates[0].pressed & g_InputMasks[BATTLE_INPUT_CANCEL]) != 0u) {
-        g_BattleChoicePhase                                             = 1u;
-        D_801485DC                                                      = 0u;
-        g_BattleMessages[ring_index].record_type                        = 1u;
-        ((u8*)D_801454F4)[PANEL_ABILITY_MEMBER(g_UIPanelTasks[16]) * 3] = group->index;
-        D_801454F5[PANEL_ABILITY_MEMBER(g_UIPanelTasks[16]) * 3]        = g_UIPanelTasks[16].u.addr.unk_10;
-        D_801454F6[PANEL_ABILITY_MEMBER(g_UIPanelTasks[16]) * 3]        = group->cursor;
+        g_BattleChoicePhase                                          = 1u;
+        D_801485DC                                                   = 0u;
+        g_BattleMessages[ring_index].record_type                     = 1u;
+        ((u8*)D_801454F4)[g_UIPanelTasks[16].v.abilities.member * 3] = group->index;
+        D_801454F5[g_UIPanelTasks[16].v.abilities.member * 3]        = g_UIPanelTasks[16].u.addr.unk_10;
+        D_801454F6[g_UIPanelTasks[16].v.abilities.member * 3]        = group->cursor;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         g_Battle.ui_step += 1;
         return;
@@ -168,14 +168,14 @@ NON_MATCHING void Battle_ChooseAbility(void) {
             return;
         }
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
-        ((u8*)D_801454F4)[PANEL_ABILITY_MEMBER(g_UIPanelTasks[16]) * 3] = group->index;
-        D_801454F5[PANEL_ABILITY_MEMBER(g_UIPanelTasks[16]) * 3]        = g_UIPanelTasks[16].u.addr.unk_10;
-        D_801454F6[PANEL_ABILITY_MEMBER(g_UIPanelTasks[16]) * 3]        = group->cursor;
-        entry                                                           = Party_GetAbilities(message[0], group->index, 1);
-        turn                                                            = g_BattleActorTurn;
-        turn->command.id                                                = entry[group->cursor];
-        g_BattleChoicePanel.abilities.state                             = 1u;
-        g_UIPanelTasks[19].active                                       = 0u;
+        ((u8*)D_801454F4)[g_UIPanelTasks[16].v.abilities.member * 3] = group->index;
+        D_801454F5[g_UIPanelTasks[16].v.abilities.member * 3]        = g_UIPanelTasks[16].u.addr.unk_10;
+        D_801454F6[g_UIPanelTasks[16].v.abilities.member * 3]        = group->cursor;
+        entry                                                        = Party_GetAbilities(message[0], group->index, 1);
+        turn                                                         = g_BattleActorTurn;
+        turn->command.id                                             = entry[group->cursor];
+        g_BattleChoicePanel.abilities.state                          = 1u;
+        g_UIPanelTasks[19].active                                    = 0u;
         if (turn->command.id == 0x97u) {
             g_BattleMessageState              = 2u;
             g_BattleActorTurn->command.target = g_BattleMessageSlot[5];
@@ -198,8 +198,8 @@ MATCH bool Battle_IsAbilityLocked(void) {
     u8* slot = (u8*)&D_80148656;
     u8* entry;
 
-    entry = Party_GetAbilities(*slot, PANEL_ABILITY_TYPE(g_UIPanelTasks[16]), 1);
-    return (Char_CanUseAbility(2, *slot, entry[g_UIPanelTasks[16].v.items.cursor]) & BYTE_MASK) == 0;
+    entry = Party_GetAbilities(*slot, g_UIPanelTasks[16].v.abilities.ability_type, 1);
+    return (Char_CanUseAbility(2, *slot, entry[g_UIPanelTasks[16].v.abilities.cursor]) & BYTE_MASK) == 0;
 }
 
 /* func_800975D4 */
@@ -212,8 +212,8 @@ MATCH void Battle_RouteAbilityTarget(void) {
     u8* entry;
     u8  flags;
 
-    entry = Party_GetAbilities(D_80148656, PANEL_ABILITY_TYPE(g_UIPanelTasks[16]), 1);
-    flags = g_Abilities[entry[g_UIPanelTasks[16].v.items.cursor]].targeting_flags;
+    entry = Party_GetAbilities(D_80148656, g_UIPanelTasks[16].v.abilities.ability_type, 1);
+    flags = g_Abilities[entry[g_UIPanelTasks[16].v.abilities.cursor]].targeting_flags;
     if ((flags & ABILITY_TARGET_FLAG_SELECT) != 0u) {
         if ((flags & ABILITY_TARGET_FLAG_ALL) != 0u) {
             g_Battle.ui_step = 5u;
@@ -287,8 +287,8 @@ MATCH void Battle_SelectAbilityEnemyTarget(void) {
      * makes the scheduler fill the branch delay slot and shifts the call. */
     message = (u8*)&D_80148656;
     trigger = INPUT_REPEATED(held, INPUT_DIRECTIONAL);
-    entry   = Party_GetAbilities(message[0], PANEL_ABILITY_TYPE(g_UIPanelTasks[16]), 1);
-    if ((g_Abilities[entry[g_UIPanelTasks[16].v.items.cursor]].targeting_flags & ABILITY_TARGET_FLAG_BOTH_SIDES) != 0u && (trigger & (PADLup | PADLdown)) != 0) {
+    entry   = Party_GetAbilities(message[0], g_UIPanelTasks[16].v.abilities.ability_type, 1);
+    if ((g_Abilities[entry[g_UIPanelTasks[16].v.abilities.cursor]].targeting_flags & ABILITY_TARGET_FLAG_BOTH_SIDES) != 0u && (trigger & (PADLup | PADLdown)) != 0) {
         g_BattleActorTurn->command.target = Battle_TargetNext(0);
         g_Battle.ui_mode += 1u;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
@@ -324,8 +324,8 @@ MATCH void Battle_SelectAbilityPartyTarget(void) {
      * makes the scheduler fill the branch delay slot and shifts the call. */
     message = (u8*)&D_80148656;
     trigger = INPUT_REPEATED(held, INPUT_DIRECTIONAL);
-    entry   = Party_GetAbilities(message[0], PANEL_ABILITY_TYPE(g_UIPanelTasks[16]), 1);
-    if ((g_Abilities[entry[g_UIPanelTasks[16].v.items.cursor]].targeting_flags & ABILITY_TARGET_FLAG_BOTH_SIDES) != 0u && (trigger & (PADLup | PADLdown)) != 0) {
+    entry   = Party_GetAbilities(message[0], g_UIPanelTasks[16].v.abilities.ability_type, 1);
+    if ((g_Abilities[entry[g_UIPanelTasks[16].v.abilities.cursor]].targeting_flags & ABILITY_TARGET_FLAG_BOTH_SIDES) != 0u && (trigger & (PADLup | PADLdown)) != 0) {
         g_BattleActorTurn->command.target = Battle_TargetNext(3);
         g_Battle.ui_mode -= 1u;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
@@ -412,8 +412,8 @@ MATCH void Battle_ToggleAbilityTargetSide(void) {
         /* FAKE: plain read of the message-slot selector: the volatile qualifier
          * makes the scheduler fill the branch delay slot and shifts the call. */
         message = (u8*)&D_80148656;
-        entry   = Party_GetAbilities(message[0], PANEL_ABILITY_TYPE(g_UIPanelTasks[16]), 1);
-        if ((g_Abilities[entry[g_UIPanelTasks[16].v.items.cursor]].targeting_flags & ABILITY_TARGET_FLAG_BOTH_SIDES) != 0u) {
+        entry   = Party_GetAbilities(message[0], g_UIPanelTasks[16].v.abilities.ability_type, 1);
+        if ((g_Abilities[entry[g_UIPanelTasks[16].v.abilities.cursor]].targeting_flags & ABILITY_TARGET_FLAG_BOTH_SIDES) != 0u) {
             g_BattleActorTurn->command.target ^= BATTLE_TARGET_BOTH_SIDES;
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
         }

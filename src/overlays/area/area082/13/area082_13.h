@@ -13,12 +13,12 @@
 #define SCRATCH_COLUMN_COUNT  0x80
 
 /* D_801F5734 */
-extern u8 g_AreaAngelTowerRingModeRoutines[];
+extern u8 g_AreaAngelTowerRingModeHandlers[];
 
 /* One ring point: the x and y byte offsets from the effect origin. */
 extern Vec2S8   D_801F5764[];
 /* D_801F576C */
-extern Callback g_AreaAngelTowerSpinRoutines[];
+extern Callback g_AreaAngelTowerSpinHandlers[];
 /* The same ring table's byte base: the spark effect reads its rows as s8 pairs. */
 extern s8       D_801F578A[];
 
@@ -39,7 +39,7 @@ extern u8 D_80145EED[3];
 extern u8 D_8014933A;
 
 /* D_801F57D0 */
-extern Callback g_AreaAngelTowerSkyRoutines[];
+extern Callback g_AreaAngelTowerSkyHandlers[];
 
 /* func_801F393C */
 void Area_AddSpark(void);

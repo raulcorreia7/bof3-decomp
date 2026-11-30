@@ -119,7 +119,7 @@ MATCH void func_801F3004(s32 x, s32 y, s32 width, s32 height) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3064 */
 MATCH void Area_BlackShipMarkersRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaBlackShipMarkersRoutines, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaBlackShipMarkersHandlers, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F30A8(void) {
@@ -223,7 +223,7 @@ MATCH void Area_BlackShipMarkersDrawCross(s32 x, s32 y, s32 z, s32 semitrans) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F344C */
 MATCH void Area_BlackShipPanelRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaBlackShipPanelRoutines, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaBlackShipPanelHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F3490 */
@@ -352,7 +352,7 @@ MATCH void Area_BlackShipPanelDrawPiece(s32 texture, s32 cell) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3A78 */
 MATCH void Area_BlackShipGateRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaBlackShipGateRoutines, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaBlackShipGateHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F3ABC */
@@ -723,7 +723,7 @@ MATCH void Area_BlackShipBranchOnOccupied(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F49A8 */
 MATCH void Area_BlackShipQueueRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaBlackShipQueueRoutines, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaBlackShipQueueHandlers, SELF(Actor)->unk_04);
 }
 
 /* Steps the actor up or down toward the row from Area_BlackShipFindFreeRow and repeats the script step until it arrives. */
@@ -775,7 +775,7 @@ MATCH void Area_BlackShipQueueMoveX(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F4BD4 */
 MATCH void Area_BlackShipWalkRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaBlackShipWalkRoutines, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaBlackShipWalkHandlers, SELF(Actor)->unk_04);
 }
 
 MATCH void func_801F4C18(void) {
@@ -805,7 +805,7 @@ MATCH void func_801F4D0C(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F4D88 */
 MATCH void Area_BlackShipLiftRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaBlackShipLiftRoutines, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaBlackShipLiftHandlers, SELF(Actor)->unk_04);
 }
 
 /* func_801F4DCC */
@@ -836,7 +836,7 @@ MATCH void func_801F4E7C(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F4ED4 */
 MATCH void Area_BlackShipSpawnRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaBlackShipSpawnRoutines, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaBlackShipSpawnHandlers, SELF(Actor)->unk_04);
 }
 
 /* func_801F4F18 */

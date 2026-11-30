@@ -4,7 +4,7 @@
 #include "sys/exe.h"
 
 /* Word 1 of the overlay's secondary-state handler run: the step sequence of primary state 7. */
-MATCH void func_801FA7DC(void) {
+MATCH static void func_801FA7DC(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScenarioState.step = 1;
@@ -201,7 +201,7 @@ MATCH void func_801FA7DC(void) {
 }
 
 /* Scene 12 area entry: picks the join message by cell and character, and sets the party flag. */
-MATCH void func_801FAE04(void) {
+MATCH static void func_801FAE04(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
@@ -489,7 +489,7 @@ MATCH void func_801FAE04(void) {
 }
 
 /* The party's walk to the Wyndia balcony, the bridge scene and the world-map return. */
-MATCH void func_801FB864(void) {
+MATCH static void func_801FB864(void) {
     u8 slot;
     u8 i;
 
@@ -752,31 +752,31 @@ MATCH void func_801FB864(void) {
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
 /* func_801FC5B4 */
-MATCH void Scene_ModeIdle_801FC5B4(void) {
+MATCH static void Scene_ModeIdle_801FC5B4(void) {
 }
 
 /* func_801FC5BC */
-MATCH void Scene_ModeIdle_801FC5BC(void) {
+MATCH static void Scene_ModeIdle_801FC5BC(void) {
 }
 
 /* func_801FC5C4 */
-MATCH void Scene_ModeIdle_801FC5C4(void) {
+MATCH static void Scene_ModeIdle_801FC5C4(void) {
 }
 
 /* func_801FC5CC */
-MATCH void Scene_ModeIdle_801FC5CC(void) {
+MATCH static void Scene_ModeIdle_801FC5CC(void) {
 }
 
 /* func_801FC5D4 */
-MATCH void Scene_ModeIdle_801FC5D4(void) {
+MATCH static void Scene_ModeIdle_801FC5D4(void) {
 }
 
 /* func_801FC5DC */
-MATCH void Scene_ModeIdle_801FC5DC(void) {
+MATCH static void Scene_ModeIdle_801FC5DC(void) {
 }
 
 /* func_801FC5E4 */
-MATCH void Scene_Mode1Begin(void) {
+MATCH static void Scene_Mode1Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -786,15 +786,15 @@ MATCH void Scene_Mode1Begin(void) {
 }
 
 /* func_801FC630 */
-MATCH void Scene_ModeIdle_801FC630(void) {
+MATCH static void Scene_ModeIdle_801FC630(void) {
 }
 
 /* func_801FC638 */
-MATCH void Scene_ModeIdle_801FC638(void) {
+MATCH static void Scene_ModeIdle_801FC638(void) {
 }
 
 /* func_801FC640 */
-MATCH void Scene_Mode4BeginAtStep20(void) {
+MATCH static void Scene_Mode4BeginAtStep20(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 0x14;
     g_ScriptVars[1]          = 0;
@@ -804,7 +804,7 @@ MATCH void Scene_Mode4BeginAtStep20(void) {
 }
 
 /* func_801FC690 */
-MATCH void Scene_Mode5BeginAtStep20(void) {
+MATCH static void Scene_Mode5BeginAtStep20(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 0x14;
     g_ScriptVars[1]          = 0;
@@ -814,7 +814,7 @@ MATCH void Scene_Mode5BeginAtStep20(void) {
 }
 
 /* func_801FC6E0 */
-MATCH void Scene_Mode5BeginAtStep2(void) {
+MATCH static void Scene_Mode5BeginAtStep2(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 2;
     g_ScriptVars[0]          = 0;
@@ -825,7 +825,7 @@ MATCH void Scene_Mode5BeginAtStep2(void) {
 }
 
 /* func_801FC738 */
-MATCH void Scene_Mode8Begin(void) {
+MATCH static void Scene_Mode8Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -835,7 +835,7 @@ MATCH void Scene_Mode8Begin(void) {
 }
 
 /* func_801FC784 */
-MATCH void Scene_Mode8BeginAtStep30(void) {
+MATCH static void Scene_Mode8BeginAtStep30(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 0x1e;
     g_ScriptVars[1]          = 0;
@@ -845,14 +845,14 @@ MATCH void Scene_Mode8BeginAtStep30(void) {
 }
 
 /* func_801FC7D4 */
-MATCH void Scene_Mode1BeginAtStep10(void) {
+MATCH static void Scene_Mode1BeginAtStep10(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 0xA;
     g_ScenarioState.state_04 = 1;
 }
 
 /* func_801FC80C */
-MATCH s8 Scene_Scenario12TestArriveTrigger(s32 y) {
+MATCH static s8 Scene_Scenario12TestArriveTrigger(s32 y) {
     if ((g_GameAreaId == AREA_ID_STEEL_BEACH_MAP) && (SYS_TestFlag(g_SceneFlags, 0) != 0)) {
         if (y <= TO_COORD(22)) {
             Game_SetScriptActive();
@@ -868,7 +868,7 @@ MATCH s8 Scene_Scenario12TestArriveTrigger(s32 y) {
 
 /* Starts the scene script for the trigger cell at (x, y) in the current area; returns 1 when one starts. */
 /* func_801FC890 */
-MATCH s8 Scene_Scenario12TestStepTrigger(s32 x, s32 y) {
+MATCH static s8 Scene_Scenario12TestStepTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_BLACK_SHIP_AMMONITE) {
         if (!SYS_TestFlag(g_SceneFlags, 1)) {
             if ((u32)(x - TO_COORD_HALF(31)) <= TO_COORD(1) && (u32)(y - TO_COORD_HALF(36)) <= TO_COORD_HALF(2)) {
@@ -939,11 +939,11 @@ MATCH s8 Scene_Scenario12TestStepTrigger(s32 x, s32 y) {
 }
 
 /* func_801FCC54 */
-MATCH s8 Scene_Scenario12TestCellTrigger(s32 x, s32 y) {
+MATCH static s8 Scene_Scenario12TestCellTrigger(s32 x, s32 y) {
     SCENE_PROBE_POSITION(D_801FD228, 4, D_801FD23C);
 }
 
-MATCH s32 func_801FCCBC(void) {
+MATCH static s32 func_801FCCBC(void) {
     Game_SetScriptActive();
     g_ScriptVars[0] = 0;
     g_ScriptVars[1] = 0;
@@ -959,12 +959,12 @@ MATCH s32 func_801FCCBC(void) {
     return 1;
 }
 
-MATCH s32 func_801FCD38(void) {
+MATCH static s32 func_801FCD38(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
     return -1;
 }
 
-MATCH s32 func_801FCD58(void) {
+MATCH static s32 func_801FCD58(void) {
     if (SYS_TestFlag(g_SceneFlags, 42) == 0) {
         Game_SetScriptActive();
         g_ScriptVars[0]          = 0;
@@ -985,14 +985,14 @@ MATCH s32 func_801FCD58(void) {
 
 #include "overlays/scenario/shared/Scene_JoinMomo.h"
 
-MATCH void Scene_JoinAdultNinaMomo_801FCEB4(void) {
+MATCH static void Scene_JoinAdultNinaMomo_801FCEB4(void) {
     SCENE_JOIN_ADULT_NINA_AND_MOMO();
 }
 
 /* func_801FCF00 */
 #include "overlays/scenario/shared/Scene_JoinMomoWithGarr.h"
 
-MATCH void Scene_JoinMomo_801FCF44(void) {
+MATCH static void Scene_JoinMomo_801FCF44(void) {
     SCENE_JOIN_MOMO();
 }
 
@@ -1003,7 +1003,7 @@ MATCH void Scene_JoinMomo_801FCF44(void) {
 #include "overlays/scenario/shared/Scene_JoinReiGarr.h"
 
 /* func_801FD064 */
-MATCH void Party_JoinGarrMomo(void) {
+MATCH static void Party_JoinGarrMomo(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_MOMO, CHAR_ID_GARR, 0);
     Party_BattlersBuild(PARTY_ORDER_FIELD);
     Party_MemberJoin(CHAR_ID_GARR);

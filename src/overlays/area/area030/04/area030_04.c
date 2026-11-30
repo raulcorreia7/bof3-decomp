@@ -9,7 +9,7 @@ MATCH void Area_DoNothing(void) {
 /* Dispatches the AREA030 scratchpad work byte 0x01 through the
  * overlay's handler table. */
 MATCH void func_801D0C98(void) {
-    g_FishingHudStepRoutines[SELF(FishingState)->handler_index]();
+    g_FishingHudStepHandlers[SELF(FishingState)->handler_index]();
 }
 
 /* Copies the four AREA030 entry bytes into the scratch record and
@@ -65,7 +65,7 @@ MATCH void Fishing_HudSlideIn(void) {
  * 0x02, then opens dialog 0xC at the work area's halfword 0x10. */
 /* func_801D0E40 */
 MATCH void Fishing_HudRunMode(void) {
-    g_FishingHudModeRoutines[SELF(FishingState)->mode_index]();
+    g_FishingHudModeHandlers[SELF(FishingState)->mode_index]();
     Fishing_DrawHUD(12, SELF(FishingState)->cursor_10);
 }
 
@@ -95,7 +95,7 @@ MATCH void Fishing_HudSlideOut(void) {
  * overlay's handler table. */
 /* func_801D0F18 */
 MATCH void Fishing_RunSubStep(void) {
-    g_FishingSubStepRoutines[SELF(FishingState)->sub_index]();
+    g_FishingSubStepHandlers[SELF(FishingState)->sub_index]();
 }
 
 /* Fills the area's 32-entry CLUT working copy from the palette
@@ -428,7 +428,7 @@ MATCH void Fishing_DrawDepthGauge(s16 panel_x, s16 panel_y) {
  * jump table. */
 /* func_801D1B10 */
 MATCH void Fishing_CastGaugeRun(void) {
-    g_FishingCastGaugeStepRoutines[SELF(FishingState)->handler_index]();
+    g_FishingCastGaugeStepHandlers[SELF(FishingState)->handler_index]();
 }
 
 /* Seeds the AREA030 scratchpad record for the next state and advances
@@ -602,7 +602,7 @@ MATCH void Fishing_DrawIconStrip(s16 strip_x, s16 strip_y, u8 icon_mode, s32 ico
  * the overlay's jump table. */
 /* func_801D20C8 */
 MATCH void Fishing_LureRun(void) {
-    g_FishingLureStepRoutines[SELF(FishingState)->handler_index]();
+    g_FishingLureStepHandlers[SELF(FishingState)->handler_index]();
 }
 
 /* Starts the lure cast and positions the camera over its travel height. */
@@ -915,12 +915,12 @@ MATCH void Fishing_ActorFollow(void) {
 
 /* Reads byte 0x01 of the scratchpad work object pointed at by the
  * non-volatile pointer cell at 0x1F800044, then calls the handler stored at
- * that index in the g_FishingReelGaugeStepRoutines dispatch table. */
+ * that index in the g_FishingReelGaugeStepHandlers dispatch table. */
 /* func_801D2BF0 */
 MATCH void Fishing_ReelGaugeRun(void) {
     Callback handler;
 
-    handler = g_FishingReelGaugeStepRoutines[SELF(Actor)->header.mode];
+    handler = g_FishingReelGaugeStepHandlers[SELF(Actor)->header.mode];
     handler();
 }
 
@@ -1122,7 +1122,7 @@ MATCH void Fishing_DrawReelCursor(s16 panel_x, s16 panel_y, u8 panel_width, s8 u
  * jump table. */
 /* func_801D3358 */
 MATCH void Fishing_RunMode(void) {
-    g_FishingPopupStepRoutines[SELF(Actor)->header.mode]();
+    g_FishingPopupStepHandlers[SELF(Actor)->header.mode]();
 }
 
 /* Declared file-locally: this module's shared header omits the callee. */
@@ -1238,7 +1238,7 @@ MATCH void Fishing_PromptRun(void) {
         Actor_Clear();
         return;
     }
-    g_FishingPromptStepRoutines[SELF(FishingState)->handler_index]();
+    g_FishingPromptStepHandlers[SELF(FishingState)->handler_index]();
 }
 
 /* Resets the AREA030 scratchpad panel: it clears the state flag byte,
@@ -1593,7 +1593,7 @@ MATCH void Fishing_PromptShrinkGlyphs(void) {
  * jump table. */
 /* func_801D42A0 */
 MATCH void Fishing_CatchPageRun(void) {
-    g_FishingStepRoutines[SELF(FishingState)->handler_index]();
+    g_FishingStepHandlers[SELF(FishingState)->handler_index]();
 }
 
 /* Resets the AREA030 scratchpad record for the next state: clears the
@@ -3682,21 +3682,21 @@ MATCH void Fishing_DrawGlyph(u8 color, u8* pixels, u8 mask, s16 value) {
 
 /* Reads the byte at offset 0x02 of the scratchpad work object
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
- * handler stored at that index in the g_FishingSceneModeRoutines dispatch table. */
+ * handler stored at that index in the g_FishingSceneModeHandlers dispatch table. */
 
 /* func_801D9B14 */
 MATCH void Fishing_SceneRun(void) {
-    Callback handler = g_FishingSceneModeRoutines[SELF(Actor)->header.step];
+    Callback handler = g_FishingSceneModeHandlers[SELF(Actor)->header.step];
     handler();
 }
 
 /* Reads the byte at offset 0x03 of the scratchpad work object
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
- * handler stored at that index in the g_FishingEntryStepRoutines dispatch table. */
+ * handler stored at that index in the g_FishingEntryStepHandlers dispatch table. */
 
 /* func_801D9B58 */
 MATCH void Fishing_EntryRun(void) {
-    Callback handler = g_FishingEntryStepRoutines[SELF(Actor)->unk_03];
+    Callback handler = g_FishingEntryStepHandlers[SELF(Actor)->unk_03];
     handler();
 }
 
@@ -3762,11 +3762,11 @@ MATCH void Fishing_EntryDone(void) {
 
 /* Reads the byte at offset 0x03 of the scratchpad work object
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
- * handler stored at that index in the g_FishingReadyStepRoutines dispatch table. */
+ * handler stored at that index in the g_FishingReadyStepHandlers dispatch table. */
 
 /* func_801D9CF4 */
 MATCH void Fishing_ReadyRun(void) {
-    Callback handler = g_FishingReadyStepRoutines[SELF(Actor)->unk_03];
+    Callback handler = g_FishingReadyStepHandlers[SELF(Actor)->unk_03];
     handler();
 }
 
@@ -4020,11 +4020,11 @@ MATCH void Fishing_CautionSlideOut(void) {
 
 /* Reads the byte at offset 0x03 of the scratchpad work object
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
- * handler stored at that index in the g_FishingCastStepRoutines dispatch table. */
+ * handler stored at that index in the g_FishingCastStepHandlers dispatch table. */
 
 /* func_801DA5B4 */
 MATCH void Fishing_CastRun(void) {
-    Callback handler = g_FishingCastStepRoutines[SELF(Actor)->unk_03];
+    Callback handler = g_FishingCastStepHandlers[SELF(Actor)->unk_03];
     handler();
 }
 
@@ -4136,13 +4136,13 @@ MATCH void func_801DA78C(void) {
 
 /* Reads the byte at offset 0x03 of the scratchpad work object
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
- * handler stored at that index in the g_FishingWaitStepRoutines dispatch table. */
+ * handler stored at that index in the g_FishingWaitStepHandlers dispatch table. */
 
 /* Fishing_WaitRun */
 /* Fishing_WaitRun */
 /* func_801DA8E8 */
 MATCH void Fishing_WaitRun(void) {
-    Callback handler = g_FishingWaitStepRoutines[SELF(Actor)->unk_03];
+    Callback handler = g_FishingWaitStepHandlers[SELF(Actor)->unk_03];
     handler();
 }
 
@@ -4322,11 +4322,11 @@ MATCH void Fishing_WaitEnd(void) {
 
 /* Reads the byte at offset 0x03 of the scratchpad work object
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
- * handler stored at that index in the g_FishingHookedStepRoutines dispatch table. */
+ * handler stored at that index in the g_FishingHookedStepHandlers dispatch table. */
 
 /* func_801DAED4 */
 MATCH void Fishing_HookedRun(void) {
-    Callback handler = g_FishingHookedStepRoutines[SELF(Actor)->unk_03];
+    Callback handler = g_FishingHookedStepHandlers[SELF(Actor)->unk_03];
     handler();
 }
 
@@ -4988,13 +4988,13 @@ MATCH void func_801DC7EC(void) {
 }
 
 /* Calls `Fishing_DrawDimScreen`, then calls the handler stored at index
- * byte 0x03 of the scratchpad work object in the g_FishingMenuStepRoutines dispatch table. */
+ * byte 0x03 of the scratchpad work object in the g_FishingMenuStepHandlers dispatch table. */
 /* func_801DC838 */
 MATCH void Fishing_MenuRun(void) {
     Callback handler;
 
     Fishing_DrawDimScreen();
-    handler = g_FishingMenuStepRoutines[SELF(Actor)->unk_03];
+    handler = g_FishingMenuStepHandlers[SELF(Actor)->unk_03];
     handler();
 }
 
@@ -5098,18 +5098,18 @@ MATCH void Fishing_MenuTabSelect(void) {
  * slot 6's state index byte. */
 /* func_801DCC74 */
 MATCH void Fishing_MenuTabRun(void) {
-    g_FishingMenuTabRoutines[g_SpawnedActors[6].unk_06]();
+    g_FishingMenuTabHandlers[g_SpawnedActors[6].unk_06]();
 }
 
 /* Reads the byte at offset 0x04 of the scratchpad work object
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
- * handler stored at that index in the g_FishingMenuEquipStepRoutines dispatch table. */
+ * handler stored at that index in the g_FishingMenuEquipStepHandlers dispatch table. */
 
 /* Fishing_MenuEquipRun */
 /* Fishing_MenuEquipRun */
 /* func_801DCCB0 */
 MATCH void Fishing_MenuEquipRun(void) {
-    Callback handler = g_FishingMenuEquipStepRoutines[SELF(Actor)->unk_04];
+    Callback handler = g_FishingMenuEquipStepHandlers[SELF(Actor)->unk_04];
     handler();
 }
 
@@ -5860,7 +5860,7 @@ INCLUDE_ASM(Fishing_SpawnFish);
 /* Walks the 30 state records (stride 0x98) at g_Actors; for every
  * live record it publishes the record pointer to the scratch work slot
  * g_Self and to g_CurrentActor, dispatches through the handler table
- * g_FishingFishStepRoutines with the record's type byte, then rebuilds the record's blend byte
+ * g_FishingFishStepHandlers with the record's type byte, then rebuilds the record's blend byte
  * 0x5D from flag 0x20 and the signed halfword 0x3E and copies it to 0x5E and
  * 0x5F. */
 /* func_801DE4AC */
@@ -5871,7 +5871,7 @@ MATCH void Fishing_UpdateFish(void) {
     s32 base;
 
     i     = 0;
-    table = g_FishingFishStepRoutines;
+    table = g_FishingFishStepHandlers;
     base  = -0x40;
     off   = 0;
     for (; i < 30; i++, off += 0x98) {

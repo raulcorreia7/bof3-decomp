@@ -3,7 +3,7 @@
 #include "area/map.h"
 
 /* func_801F8CE4 */
-MATCH void Scene_CaerXhanLiftRun(void) {
+MATCH static void Scene_CaerXhanLiftRun(void) {
     u8* mode;
     u8  slot;
 
@@ -153,7 +153,7 @@ MATCH void Scene_CaerXhanLiftRun(void) {
     }
 }
 
-MATCH void func_801F924C(void) {
+MATCH static void func_801F924C(void) {
     s32* scroll;
     s32* party;
     s32* focus;

@@ -5,7 +5,7 @@
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801F82F4 */
-MATCH void Scene_ManorAreaPart1Run(void) {
+MATCH static void Scene_ManorAreaPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             Game_SetScriptActive();
@@ -59,7 +59,7 @@ MATCH void Scene_ManorAreaPart1Run(void) {
 }
 
 /* func_801F8538 */
-MATCH void Scene_ManorAreaPart2Run(void) {
+MATCH static void Scene_ManorAreaPart2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScriptVars[2] = 5;

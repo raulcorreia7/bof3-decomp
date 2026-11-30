@@ -176,58 +176,8 @@ extern u8                D_801FCA65[];
 extern SceneSampleEffect g_SceneEffect;
 
 void func_80164020();
-void func_801F6E04(void);
-void func_801F6E48(void);
-void func_801F7134(s32 chapter_id);
-void func_801F7264(void);
-void func_801F72A0(void);
-void func_801F7350(void);
-void func_801F73A8(void);
-/* func_801F7440 */
-void Scene_RunActorStep_801F7440(void);
-void func_801F7670(void);
-void func_801F78EC(volatile SceneLinePoint to, volatile SceneLinePoint from, RGBU8 color);
-void func_801F7A5C(void);
-void func_801F7B0C(void);
-void func_801F7B80(void);
-void func_801F7C34(void);
 void func_801F7CF0(void);
-void func_801F7DC8(void);
-void func_801F7EE0(void);
-void func_801F8014(void);
-void func_801F8140(void);
-void func_801F82B4(void);
-void func_801F8360(void);
-/* func_801F85A8 */
-void Scene_DrawTriangle(s32 size, s32 angle_x, s32 angle_y, s32 angle_z);
-/* func_801F8748 */
-void Scene_RunActorMode_801F8748(void);
-void func_801F878C(void);
-void func_801F882C(void);
-void func_801F8930(void);
-void func_801F89F0(void);
-void func_801F8AB8(void);
-void func_801F8BCC(void);
 void func_801F8D70(void);
-void func_801F8D90(void);
-/* func_801F913C */
-void Scene_RunFrame(void);
-/* func_801F9178 */
-void Scene_ModeStart(void);
-/* func_801F92DC */
-void Scene_ModeEnterArea(void);
-void func_801F9644(void);
-void func_801F9868(void);
-/* func_801F9B98 */
-void Scene_ModeRun(void);
-/* func_801F9BD4 */
-void Scene_ModeIdle(void);
-/* func_801F9BDC */
-void Scene_ModeIdle_801F9BDC(void);
-void Scene_ModeIdle_801FC810(void);
-void func_801F9BE4(void);
-void func_801F9FB8(void);
-void func_801FA27C(void);
 /* func_801FA7D8 */
 void Scene_DaunaMineWhelpPart1Run(void);
 /* func_801FAF6C */
@@ -241,7 +191,6 @@ void Scene_DaunaMineAdultPart3Run(void);
 /* func_801FB744 */
 void Scene_DaunaMineAdultPart4Run(void);
 void func_801FB924(void);
-void func_801FBE88(void);
 void Scene_DispatchActor(Actor* entity);
 s32  Scene_TestStepTrigger(s32 x);
 

@@ -51,26 +51,26 @@ extern char g_SaveCardPortLabelSecond[];
 
 /* The overlay's step and sub-step handler pools; the tables are views into one callback run, selected by the shared menu step byte. */
 /* D_801D96DC */
-extern Callback g_ShisuStepRoutines[SHISU_STEP_COUNT];
+extern Callback g_ShisuStepHandlers[SHISU_STEP_COUNT];
 /* D_801D96F0 */
-extern Callback g_ShisuStep1StepRoutines[SHISU_STEP1_COUNT];
+extern Callback g_ShisuStep1StepHandlers[SHISU_STEP1_COUNT];
 /* D_801D96F8 */
-extern Callback g_ShisuStep3StepRoutines[SHISU_STEP3_COUNT];
+extern Callback g_ShisuStep3StepHandlers[SHISU_STEP3_COUNT];
 /* D_801D9700 */
-extern Callback g_ShisuStep2StepRoutines[SHISU_STEP2_COUNT];
+extern Callback g_ShisuStep2StepHandlers[SHISU_STEP2_COUNT];
 /* D_801D970C */
-extern Callback g_ShisuStep2Sub2StepRoutines[SHISU_STEP2_SUB2_COUNT];
+extern Callback g_ShisuStep2Sub2StepHandlers[SHISU_STEP2_SUB2_COUNT];
 /* D_801D9720 */
-extern Callback g_ShisuBaseModeRoutines[];
+extern Callback g_ShisuBaseModeHandlers[];
 /* D_801D9734 */
-extern Callback g_ShisuToppingModeRoutines[];
-extern Callback g_ShisuTaskStepRoutines[SHISU_TASK_COUNT];
+extern Callback g_ShisuToppingModeHandlers[];
+extern Callback g_ShisuTaskStepHandlers[SHISU_TASK_COUNT];
 /* D_801D975C */
-extern Callback g_ShisuTask1StepRoutines[SHISU_TASK1_STATE_COUNT];
+extern Callback g_ShisuTask1StepHandlers[SHISU_TASK1_STATE_COUNT];
 /* D_801D9768 */
-extern Callback g_ShisuTask2StepRoutines[SHISU_TASK2_STATE_COUNT];
+extern Callback g_ShisuTask2StepHandlers[SHISU_TASK2_STATE_COUNT];
 /* D_801D9774 */
-extern Callback g_ShisuTask3StepRoutines[SHISU_TASK3_STATE_COUNT];
+extern Callback g_ShisuTask3StepHandlers[SHISU_TASK3_STATE_COUNT];
 extern u8       g_MenuCaptionRight[];
 extern u8       g_MenuClockCaption[];
 extern u8       g_MenuCommandFrame[];

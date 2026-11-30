@@ -28,11 +28,11 @@ extern u8       D_801F5420[];
 extern Callback D_801F542C[];
 /* The state handler tables the dispatchers index. */
 /* D_801F5440 */
-extern Callback g_AreaModeRoutines[];
+extern Callback g_AreaModeHandlers[];
 /* D_801F5448 */
-extern Callback g_AreaStepRoutines[];
+extern Callback g_AreaStepHandlers[];
 /* D_801F5458 */
-extern Callback g_AreaSubStepRoutines[];
+extern Callback g_AreaSubStepHandlers[];
 extern Callback D_801F54D8[];
 /* D_801F54E4 */
 /* D_801F54F4 */

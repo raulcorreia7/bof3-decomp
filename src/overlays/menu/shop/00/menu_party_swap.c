@@ -11,12 +11,12 @@ static void func_801DF90C(void);
 
 /* func_801DE188 */
 MATCH void Menu_RunPartySwap(void) {
-    SYS_DISPATCH_BYTE(g_PartySwapStepRoutines, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE(g_PartySwapStepHandlers, g_MenuStep.sub_step);
 }
 
 /* func_801DE1C4 */
 MATCH void Menu_RunPartySwapOpen(void) {
-    SYS_DISPATCH_BYTE(g_PartySwapOpenStepRoutines, g_MenuStep.state);
+    SYS_DISPATCH_BYTE(g_PartySwapOpenStepHandlers, g_MenuStep.state);
 }
 
 /* func_801DE200 */
@@ -254,7 +254,7 @@ MATCH void Menu_PickPartyMember(void) {
 
 /* func_801DE850 */
 MATCH void Menu_RunPartySwapReplace(void) {
-    SYS_DISPATCH_BYTE(g_PartySwapReplaceStepRoutines, g_MenuStep.state);
+    SYS_DISPATCH_BYTE(g_PartySwapReplaceStepHandlers, g_MenuStep.state);
 }
 
 /* func_801DE88C */

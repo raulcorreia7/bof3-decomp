@@ -13,19 +13,19 @@
 #define PLCHAR_STEP_TABLE_COUNT      22
 
 /* D_801CF5EC */
-extern Callback g_PlCharTeepoRouteModeRoutines[];
+extern Callback g_PlCharTeepoRouteModeHandlers[];
 /* D_801CF5F8 */
-extern Callback g_PlCharPersonalActionModeRoutines[];
+extern Callback g_PlCharPersonalActionModeHandlers[];
 /* D_801CF600 */
-extern Callback g_PlCharPersonalActionSubModeRoutines[];
+extern Callback g_PlCharPersonalActionSubModeHandlers[];
 /* D_801CF614 */
-extern Callback g_PlCharFacingTurnSubModeRoutines[];
+extern Callback g_PlCharFacingTurnSubModeHandlers[];
 /* D_801CF620 */
-extern Callback g_PlCharReiRouteModeRoutines[];
+extern Callback g_PlCharReiRouteModeHandlers[];
 /* D_801CF62C */
-extern Callback g_PlCharRouteModeRoutines[];
+extern Callback g_PlCharRouteModeHandlers[];
 /* D_801CF638 */
-extern Callback g_PlCharCharacterModeRoutines[];
+extern Callback g_PlCharCharacterModeHandlers[];
 
 /* func_801CEC18 */
 s32 PlChar_ProbeCellSpawnLinked(s16 x, s16 y);

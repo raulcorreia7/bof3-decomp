@@ -26,7 +26,7 @@ extern u8      D_801F4FC4[];
 extern u32      D_801F5018[];
 extern u8       D_801F5018_U8[];
 /* D_801F5024 */
-extern Callback g_AreaStepRoutines[];
+extern Callback g_AreaStepHandlers[];
 
 /* The three part quads func_801F37B8 draws: their vertex offsets, the scroll
  * factors of each direction, and the texture word of each mode. */
@@ -38,7 +38,7 @@ extern u8                  D_801F6138[][3];
 /* D_801F6144 */
 extern PartyMemberMessages g_PartyMemberMessages[2];
 /* D_801F6160 */
-extern Callback            g_AreaLiftBeamRoutines[];
+extern Callback            g_AreaLiftBeamHandlers[];
 /* The trail step of each follower per walk phase, and the cell offset of a
  * trail step by facing block: one winding around the walking leader. */
 extern s8                  g_PartyTrailStep[10][2];

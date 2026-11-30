@@ -7,12 +7,12 @@ void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text);
 /* The commu03 overlay entry: the shared commu step byte selects the handler. */
 /* func_801D0C44 */
 MATCH static void Fairy_RunMusicRoom(void) {
-    SYS_DISPATCH_BYTE(g_Commu03StepRoutines, D_801F294C);
+    SYS_DISPATCH_BYTE(g_Commu03StepHandlers, D_801F294C);
 }
 
 /* func_801D0C80 */
 MATCH void Fairy_RunMusicRoomOpen(void) {
-    SYS_DISPATCH_BYTE(g_Commu03Step0StepRoutines, D_801F294D);
+    SYS_DISPATCH_BYTE(g_Commu03Step0StepHandlers, D_801F294D);
 }
 
 /* func_801D0CBC */
@@ -47,7 +47,7 @@ MATCH void Fairy_SlideInMusicRoom(void) {
 
 /* func_801D0DEC */
 MATCH void Fairy_RunMusicRoomSelect(void) {
-    SYS_DISPATCH_BYTE(g_Commu03Step1StepRoutines, D_801F294D);
+    SYS_DISPATCH_BYTE(g_Commu03Step1StepHandlers, D_801F294D);
 }
 
 /* func_801D0E28 */
@@ -112,7 +112,7 @@ MATCH void Fairy_PlayMusicTrack(void) {
 
 /* func_801D1058 */
 MATCH void Fairy_RunMusicRoomClose(void) {
-    SYS_DISPATCH_BYTE(g_Commu03Step2StepRoutines, D_801F294D);
+    SYS_DISPATCH_BYTE(g_Commu03Step2StepHandlers, D_801F294D);
 }
 
 /* func_801D1094 */

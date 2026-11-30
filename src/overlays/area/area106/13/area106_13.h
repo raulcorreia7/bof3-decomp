@@ -8,7 +8,7 @@
 
 #define g_CurrentActor ((u8*)g_CurrentActor)
 /* D_801F3EAC */
-extern u8 g_AreaStepRoutines[];
+extern u8 g_AreaStepHandlers[];
 
 /* The cell the scene-flag pair selects. */
 extern Cell2 D_801F4850[];

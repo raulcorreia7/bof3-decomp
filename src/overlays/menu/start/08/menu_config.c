@@ -4,12 +4,12 @@
 
 /* func_801E1680 */
 MATCH void Menu_RunConfigStep(void) {
-    SYS_DISPATCH_BYTE(g_MenuConfigStepRoutines, g_MenuStep.state);
+    SYS_DISPATCH_BYTE(g_MenuConfigStepHandlers, g_MenuStep.state);
 }
 
 /* func_801E16BC */
 MATCH void Menu_ConfigOpen(void) {
-    SYS_DISPATCH_BYTE(g_MenuConfigOpenStepRoutines, D_80148653);
+    SYS_DISPATCH_BYTE(g_MenuConfigOpenStepHandlers, D_80148653);
 }
 
 /* func_801E16F8 */
@@ -364,7 +364,7 @@ INCLUDE_ASM(Menu_ConfigChooseButtons);
 
 /* func_801E2408 */
 MATCH void Menu_ConfigClose(void) {
-    SYS_DISPATCH_BYTE(g_MenuConfigCloseStepRoutines, D_80148653);
+    SYS_DISPATCH_BYTE(g_MenuConfigCloseStepHandlers, D_80148653);
 }
 
 /* func_801E2444 */

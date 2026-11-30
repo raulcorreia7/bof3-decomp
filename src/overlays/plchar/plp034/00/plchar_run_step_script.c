@@ -12,10 +12,10 @@ MATCH static void func_801D025C(void) {
 
 /* func_801D026C */
 MATCH static void PlChar_RunCharacterRouteMode(void) {
-    g_PlCharRouteModeRoutines[SELF(Actor)->unk_2C]();
+    g_PlCharRouteModeHandlers[SELF(Actor)->unk_2C]();
 }
 
 /* func_801D02B0 */
 MATCH static void PlChar_RunCharacterMode(void) {
-    g_PlCharCharacterModeRoutines[SELF(Actor)->unk_2C]();
+    g_PlCharCharacterModeHandlers[SELF(Actor)->unk_2C]();
 }

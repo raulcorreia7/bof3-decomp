@@ -6,7 +6,7 @@ static void func_801E0F78(void);
 
 /* func_801DF978 */
 MATCH void Menu_RunSkillInk(void) {
-    SYS_DISPATCH_BYTE(g_SkillInkStepRoutines, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE(g_SkillInkStepHandlers, g_MenuStep.sub_step);
 }
 
 /* File-local declarations: D_801E6260 and func_801E0F78 are not shared with other targets yet, so they stay owned by this translation unit. */
@@ -66,27 +66,27 @@ NON_MATCHING void Menu_SkillInkChooseCommand(void) {
                 D_8014865B = 1;
             } else {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
-                D_801E625C                            = 0;
-                g_UIPanelTasks[2].mode                = 13;
-                g_UIPanelTasks[2].state               = 2;
-                v                                     = 7;
-                g_UIPanelTasks[2].active              = 1;
-                g_UIPanelTasks[3].v.rows.mark         = 0xFF;
-                g_UIPanelTasks[3].state               = 2;
-                g_UIPanelTasks[2].pos.vy              = 116;
-                g_UIPanelTasks[3].active              = 1;
-                g_UIPanelTasks[3].v.rows.cursor       = 0;
-                g_UIPanelTasks[2].panel               = v;
-                g_UIPanelTasks[3].mode                = 12;
-                g_UIPanelTasks[2].pos.vx              = -150;
-                g_UIPanelTasks[3].panel               = v;
-                v                                     = D_801E6264[0];
-                PANEL_SKILL_MEMBER(g_UIPanelTasks[3]) = v;
-                g_UIPanelTasks[3].flags               = 0;
-                PANEL_SKILL_MEMBER(g_UIPanelTasks[2]) = v;
-                g_UIPanelTasks[3].pos.vx              = 320;
-                g_UIPanelTasks[3].pos.vy              = 62;
-                D_80148652                            = 1;
+                D_801E625C                        = 0;
+                g_UIPanelTasks[2].mode            = 13;
+                g_UIPanelTasks[2].state           = 2;
+                v                                 = 7;
+                g_UIPanelTasks[2].active          = 1;
+                g_UIPanelTasks[3].v.skills.mark   = 0xFF;
+                g_UIPanelTasks[3].state           = 2;
+                g_UIPanelTasks[2].pos.vy          = 116;
+                g_UIPanelTasks[3].active          = 1;
+                g_UIPanelTasks[3].v.skills.cursor = 0;
+                g_UIPanelTasks[2].panel           = v;
+                g_UIPanelTasks[3].mode            = 12;
+                g_UIPanelTasks[2].pos.vx          = -150;
+                g_UIPanelTasks[3].panel           = v;
+                v                                 = D_801E6264[0];
+                g_UIPanelTasks[3].v.skills.member = v;
+                g_UIPanelTasks[3].flags           = 0;
+                g_UIPanelTasks[2].v.skills.member = v;
+                g_UIPanelTasks[3].pos.vx          = 320;
+                g_UIPanelTasks[3].pos.vy          = 62;
+                D_80148652                        = 1;
                 g_MenuStep.sub_step++;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
                 g_UIPanelTasks[1].v.selection.selected = D_801E6260;
@@ -96,16 +96,16 @@ NON_MATCHING void Menu_SkillInkChooseCommand(void) {
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
-            g_UIPanelTasks[4].panel               = 7;
-            g_UIPanelTasks[4].mode                = 11;
-            g_BattleMessageState                  = 3;
-            g_UIPanelTasks[4].active              = 1;
-            g_UIPanelTasks[4].v.rows.mark         = 0xFF;
-            PANEL_SKILL_MEMBER(g_UIPanelTasks[4]) = 0;
-            g_UIPanelTasks[4].v.rows.cursor       = 0;
-            g_UIPanelTasks[4].flags               = 0;
-            g_UIPanelTasks[4].pos.vx              = -170;
-            g_UIPanelTasks[4].pos.vy              = 62;
+            g_UIPanelTasks[4].panel           = 7;
+            g_UIPanelTasks[4].mode            = 11;
+            g_BattleMessageState              = 3;
+            g_UIPanelTasks[4].active          = 1;
+            g_UIPanelTasks[4].v.skills.mark   = 0xFF;
+            g_UIPanelTasks[4].v.skills.member = 0;
+            g_UIPanelTasks[4].v.skills.cursor = 0;
+            g_UIPanelTasks[4].flags           = 0;
+            g_UIPanelTasks[4].pos.vx          = -170;
+            g_UIPanelTasks[4].pos.vy          = 62;
             g_MenuStep.sub_step += 2;
         }
         g_UIPanelTasks[1].v.selection.selected = D_801E6260;
@@ -131,7 +131,7 @@ INCLUDE_ASM(Menu_SkillInkChooseCommand);
 
 /* func_801DFDB8 */
 MATCH void Menu_RunSkillInkSub2(void) {
-    SYS_DISPATCH_BYTE(g_SkillInkSub2StepRoutines, g_MenuStep.state);
+    SYS_DISPATCH_BYTE(g_SkillInkSub2StepHandlers, g_MenuStep.state);
 }
 
 /* func_801DFDF4 */
@@ -248,26 +248,26 @@ MATCH void Menu_SkillInkSub2Step2(void) {
             D_801E625C = 0;
         }
     }
-    PANEL_SKILL_MEMBER(g_UIPanelTasks[2]) = D_801E6264[D_801E625C];
-    PANEL_SKILL_MEMBER(g_UIPanelTasks[3]) = D_801E6264[D_801E625C];
+    g_UIPanelTasks[2].v.skills.member = D_801E6264[D_801E625C];
+    g_UIPanelTasks[3].v.skills.member = D_801E6264[D_801E625C];
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
-        input                                 = 1;
-        g_UIPanelTasks[3].state               = 3;
-        g_UIPanelTasks[4].panel               = 7;
-        g_UIPanelTasks[4].mode                = 0xB;
-        g_BattleMessageState                  = 2;
-        ff                                    = 0xFF;
-        g_UIPanelTasks[3].v.rows.mark         = ff;
-        g_UIPanelTasks[4].v.rows.mark         = ff;
-        g_UIPanelTasks[2].state               = input;
-        g_UIPanelTasks[4].active              = input;
-        PANEL_SKILL_MEMBER(g_UIPanelTasks[4]) = 0;
-        g_UIPanelTasks[4].v.rows.cursor       = 0;
-        g_UIPanelTasks[4].pos.vx              = BATTLE_PARTY_STRIDE;
-        g_UIPanelTasks[4].pos.vy              = 0x3E;
-        g_UIPanelTasks[4].flags               = 0;
+        input                             = 1;
+        g_UIPanelTasks[3].state           = 3;
+        g_UIPanelTasks[4].panel           = 7;
+        g_UIPanelTasks[4].mode            = 0xB;
+        g_BattleMessageState              = 2;
+        ff                                = 0xFF;
+        g_UIPanelTasks[3].v.skills.mark   = ff;
+        g_UIPanelTasks[4].v.skills.mark   = ff;
+        g_UIPanelTasks[2].state           = input;
+        g_UIPanelTasks[4].active          = input;
+        g_UIPanelTasks[4].v.skills.member = 0;
+        g_UIPanelTasks[4].v.skills.cursor = 0;
+        g_UIPanelTasks[4].pos.vx          = BATTLE_PARTY_STRIDE;
+        g_UIPanelTasks[4].pos.vy          = 0x3E;
+        g_UIPanelTasks[4].flags           = 0;
         (*((s8*)(&g_MenuStep.state)))++;
         return;
     }
@@ -290,18 +290,18 @@ MATCH void Menu_SkillInkSub2Step3(void) {
     u8  previous;
     s8  next;
 
-    entry      = (u8*)&g_Characters[PANEL_SKILL_MEMBER(g_UIPanelTasks[3])] + DECOMP_OFFSETOF(Character, abilities.skill) + g_UIPanelTasks[3].v.rows.cursor;
+    entry      = (u8*)&g_Characters[g_UIPanelTasks[3].v.skills.member] + DECOMP_OFFSETOF(Character, abilities.skill) + g_UIPanelTasks[3].v.skills.cursor;
     D_80148340 = g_Abilities[*entry].description;
     if (g_UIPanelTasks[3].state == 0) {
         g_UIPanelTasks[21].active = 1;
         g_UIPanelTasks[21].pos.vx = g_UIPanelTasks[3].pos.vx + 7;
-        row                       = g_UIPanelTasks[3].v.rows.cursor * 0xD + 0x1A;
+        row                       = g_UIPanelTasks[3].v.skills.cursor * 0xD + 0x1A;
         g_UIPanelTasks[21].pos.vy = g_UIPanelTasks[3].pos.vy + row;
     } else {
         g_UIPanelTasks[21].active = 0;
     }
     input    = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
-    cursor   = &g_UIPanelTasks[3].v.rows.cursor;
+    cursor   = &g_UIPanelTasks[3].v.skills.cursor;
     previous = *cursor;
     if (input & PADLup) {
         next    = previous - 1;
@@ -316,18 +316,18 @@ MATCH void Menu_SkillInkSub2Step3(void) {
             *cursor = 9;
         }
     }
-    index = &g_UIPanelTasks[3].v.rows.cursor;
+    index = &g_UIPanelTasks[3].v.skills.cursor;
     if (previous != *index) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
-    g_UIPanelTasks[3].v.rows.mark = 0xFF;
-    cell                          = (u8*)&g_Characters[PANEL_SKILL_MEMBER(g_UIPanelTasks[3])] + DECOMP_OFFSETOF(Character, abilities.skill) + *index;
+    g_UIPanelTasks[3].v.skills.mark = 0xFF;
+    cell                            = (u8*)&g_Characters[g_UIPanelTasks[3].v.skills.member] + DECOMP_OFFSETOF(Character, abilities.skill) + *index;
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         u8* step;
 
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
-        g_UIPanelTasks[3].v.rows.mark = *index;
-        step                          = &D_80148652;
+        g_UIPanelTasks[3].v.skills.mark = *index;
+        step                            = &D_80148652;
         (*step)++;
         return;
     }
@@ -346,11 +346,11 @@ MATCH void Menu_SkillInkSub2Step3(void) {
 
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        g_UIPanelTasks[2].state       = 2;
-        g_UIPanelTasks[3].state       = 4;
-        g_UIPanelTasks[3].v.rows.mark = 0xFF;
-        g_BattleMessageState          = 1;
-        step                          = &D_80148652;
+        g_UIPanelTasks[2].state         = 2;
+        g_UIPanelTasks[3].state         = 4;
+        g_UIPanelTasks[3].v.skills.mark = 0xFF;
+        g_BattleMessageState            = 1;
+        step                            = &D_80148652;
         (*step)--;
     }
 }
@@ -448,7 +448,7 @@ MATCH void Menu_SkillInkSub2Step4(void) {
 
 /* func_801E092C */
 MATCH void Menu_RunSkillInkSub3(void) {
-    SYS_DISPATCH_BYTE(g_SkillInkSub3StepRoutines, g_MenuStep.state);
+    SYS_DISPATCH_BYTE(g_SkillInkSub3StepHandlers, g_MenuStep.state);
 }
 
 /* func_801E0968 */

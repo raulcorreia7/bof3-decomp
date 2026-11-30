@@ -14,7 +14,7 @@
 
 /* The state handler table the dispatcher indexes. */
 /* D_801F3B00 */
-extern Callback g_AreaModeRoutines[];
+extern Callback g_AreaModeHandlers[];
 
 /* The selection-arm and work-reset calls shared with the field. */
 /* The draw step that reads the three-word work position. */

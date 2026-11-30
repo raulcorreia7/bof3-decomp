@@ -21,9 +21,9 @@ ASSERT_SIZE(Area140InputSnapshot, 0x02);
 /* The state handler tables the dispatchers index. */
 extern u8       D_801F47C4[];
 /* D_801F47DC */
-extern Callback g_AreaBlockRoomLiftRoutines[];
+extern Callback g_AreaBlockRoomLiftHandlers[];
 /* D_801F4AC4 */
-extern Callback g_AreaBlockRoomCountdownRoutines[];
+extern Callback g_AreaBlockRoomCountdownHandlers[];
 
 /* The overlay step the timer enters. */
 /* func_801F3050 */

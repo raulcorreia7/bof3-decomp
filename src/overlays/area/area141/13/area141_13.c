@@ -4,7 +4,7 @@
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2CE8 */
 MATCH void Area_RyuDreamTilesRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaRyuDreamTilesRoutines, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaRyuDreamTilesHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F2D2C */
@@ -159,7 +159,7 @@ MATCH void func_801F35E4(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3688 */
 MATCH void Area_RyuDreamRunShadeDown(void) {
-    SYS_DISPATCH_BYTE(g_AreaRyuDreamShadeDownRoutines, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaRyuDreamShadeDownHandlers, SELF(Actor)->unk_04);
 }
 
 MATCH void func_801F36CC(void) {
@@ -212,7 +212,7 @@ MATCH void func_801F3740(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3838 */
 MATCH void Area_RyuDreamRunShadeUp(void) {
-    SYS_DISPATCH_BYTE(g_AreaRyuDreamShadeUpRoutines, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaRyuDreamShadeUpHandlers, SELF(Actor)->unk_04);
 }
 
 /* func_801F387C */

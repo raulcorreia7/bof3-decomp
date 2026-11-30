@@ -4,7 +4,7 @@ static void Title_Begin(void);
 
 /* The eight frontend state handlers are indexed by the state byte in
  * Title_Run. The table ends where the glyph geometry records begin. */
-static Callback s_TitleStepRoutines[8] = {
+static Callback s_TitleStepHandlers[8] = {
     Title_Begin, Title_WaitFade, Title_AdvanceFade, Title_StartFade, Title_StartSelectedGame, Title_WaitInput, Title_UpdateChoicePrompt, Title_Leave,
 };
 
@@ -19,7 +19,7 @@ MATCH static void Title_Run(void) { /* func_801D0C04 */
     for (;;) {
         SYS_ThreadWait(1);
         Title_UpdateStartButton();
-        s_TitleStepRoutines[g_SysThreads[1].tail.title_screen.state]();
+        s_TitleStepHandlers[g_SysThreads[1].tail.title_screen.state]();
         Title_UpdateBannerFade();
         Title_UpdateWindowFade();
     }

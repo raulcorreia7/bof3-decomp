@@ -1,6 +1,6 @@
 /* Starts one spark at a random point near the actor position, falling from rest. */
 /* func_801F8B50 (scena08), func_801F83D0 (scena07) */
-MATCH void Scene_InitSpark(FallingSpark* spark) {
+MATCH static void Scene_InitSpark(FallingSpark* spark) {
     spark->header.active = 1;
     spark->header.life   = 8;
     spark->header.type   = 0;

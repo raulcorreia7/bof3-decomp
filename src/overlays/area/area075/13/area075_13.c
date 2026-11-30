@@ -3,7 +3,7 @@
 
 /* func_801F2CA0 */
 MATCH void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
 MATCH s32 func_801F2CE4(void) {
@@ -158,7 +158,7 @@ MATCH void func_801F32FC(void) {
 
 /* func_801F33D0 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->unk_04);
 }
 
 MATCH void func_801F3414(void) {

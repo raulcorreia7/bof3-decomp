@@ -2,7 +2,7 @@
 #include "scena11_00.h"
 #include "area/map.h"
 
-MATCH void func_801F9184(void) {
+MATCH static void func_801F9184(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScenarioState.step = 1;
@@ -452,7 +452,7 @@ MATCH void func_801F9184(void) {
     }
 }
 
-MATCH void func_801FA3A4(void) {
+MATCH static void func_801FA3A4(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -517,11 +517,11 @@ MATCH void func_801FA3A4(void) {
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
 /* func_801FA5F8 */
-MATCH void Scene_ModeIdle_801FA5F8(void) {
+MATCH static void Scene_ModeIdle_801FA5F8(void) {
 }
 
 /* func_801FA600 */
-MATCH void Scene_ZigBoatPart2Begin(void) {
+MATCH static void Scene_ZigBoatPart2Begin(void) {
     if (SYS_TestFlag(g_SceneFlags, 5) == 0) {
         Game_SetScriptActive();
         g_ScriptVars[1]          = 0;
@@ -534,7 +534,7 @@ MATCH void Scene_ZigBoatPart2Begin(void) {
 }
 
 /* func_801FA674 */
-MATCH void Scene_ShisuIngredientsBegin(void) {
+MATCH static void Scene_ShisuIngredientsBegin(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -544,7 +544,7 @@ MATCH void Scene_ShisuIngredientsBegin(void) {
 }
 
 /* func_801FA6C0 */
-MATCH void Scene_CafeBegin(void) {
+MATCH static void Scene_CafeBegin(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -554,7 +554,7 @@ MATCH void Scene_CafeBegin(void) {
 }
 
 /* func_801FA70C */
-MATCH void Scene_ShisuIngredientsBeginAtStep10(void) {
+MATCH static void Scene_ShisuIngredientsBeginAtStep10(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 0xa;
     g_ScriptVars[1]          = 0;
@@ -564,7 +564,7 @@ MATCH void Scene_ShisuIngredientsBeginAtStep10(void) {
 }
 
 /* func_801FA75C */
-MATCH void Scene_ParchPart1Begin(void) {
+MATCH static void Scene_ParchPart1Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -574,7 +574,7 @@ MATCH void Scene_ParchPart1Begin(void) {
 }
 
 /* func_801FA7A8 */
-MATCH void Scene_Mode7Begin(void) {
+MATCH static void Scene_Mode7Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -584,7 +584,7 @@ MATCH void Scene_Mode7Begin(void) {
 }
 
 /* func_801FA7F4 */
-MATCH void Scene_Mode9Begin(void) {
+MATCH static void Scene_Mode9Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -594,7 +594,7 @@ MATCH void Scene_Mode9Begin(void) {
 }
 
 /* func_801FA840 */
-MATCH void Scene_Mode9BeginAtStep5(void) {
+MATCH static void Scene_Mode9BeginAtStep5(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 5;
     g_ScriptVars[1]          = 0;
@@ -604,7 +604,7 @@ MATCH void Scene_Mode9BeginAtStep5(void) {
 }
 
 /* func_801FA890 */
-MATCH void Scene_Mode10BeginAtStep20(void) {
+MATCH static void Scene_Mode10BeginAtStep20(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 0x14;
     g_ScriptVars[1]          = 0;
@@ -614,7 +614,7 @@ MATCH void Scene_Mode10BeginAtStep20(void) {
 }
 
 /* func_801FA8E0 */
-MATCH void Scene_Mode11BeginAtStep20(void) {
+MATCH static void Scene_Mode11BeginAtStep20(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 0x14;
     g_ScriptVars[1]          = 0;
@@ -624,7 +624,7 @@ MATCH void Scene_Mode11BeginAtStep20(void) {
 }
 
 /* func_801FA930 */
-MATCH void Scene_Mode11BeginAtStep2(void) {
+MATCH static void Scene_Mode11BeginAtStep2(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 2;
     g_ScriptVars[0]          = 0;
@@ -635,7 +635,7 @@ MATCH void Scene_Mode11BeginAtStep2(void) {
 }
 
 /* func_801FA988 */
-MATCH void Scene_Mode14Begin(void) {
+MATCH static void Scene_Mode14Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -645,7 +645,7 @@ MATCH void Scene_Mode14Begin(void) {
 }
 
 /* func_801FA9D4 */
-MATCH void Scene_Mode14BeginAtStep30(void) {
+MATCH static void Scene_Mode14BeginAtStep30(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 0x1e;
     g_ScriptVars[1]          = 0;
@@ -655,7 +655,7 @@ MATCH void Scene_Mode14BeginAtStep30(void) {
 }
 
 /* func_801FAA24 */
-MATCH void Scene_CafeBeginAtStep40(void) {
+MATCH static void Scene_CafeBeginAtStep40(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 0x28;
     g_ScriptVars[1]          = 0;
@@ -665,7 +665,7 @@ MATCH void Scene_CafeBeginAtStep40(void) {
 }
 
 /* func_801FAA74 */
-MATCH s8 Scene_Scenario11TestArriveTrigger(s32 y) {
+MATCH static s8 Scene_Scenario11TestArriveTrigger(s32 y) {
     if (g_GameAreaId == AREA_ID_STEEL_BEACH_MAP) {
         if (SYS_TestFlag(g_SceneFlags, 0) == 0) {
             if (y <= TO_COORD(22)) {
@@ -693,12 +693,12 @@ MATCH s8 Scene_Scenario11TestArriveTrigger(s32 y) {
     return 0;
 }
 
-MATCH s32 func_801FAB64(void) {
+MATCH static s32 func_801FAB64(void) {
     return 0;
 }
 
 /* func_801FAB6C */
-MATCH s8 Scene_Scenario11TestCellTrigger(void) {
+MATCH static s8 Scene_Scenario11TestCellTrigger(void) {
     return -1;
 }
 
@@ -708,14 +708,14 @@ MATCH s8 Scene_Scenario11TestCellTrigger(void) {
 
 #include "overlays/scenario/shared/Scene_JoinMomo.h"
 
-MATCH void Scene_JoinAdultNinaMomo_801FAC48(void) {
+MATCH static void Scene_JoinAdultNinaMomo_801FAC48(void) {
     SCENE_JOIN_ADULT_NINA_AND_MOMO();
 }
 
 /* func_801FAC94 */
 #include "overlays/scenario/shared/Scene_JoinMomoWithGarr.h"
 
-MATCH void Scene_JoinMomo_801FACD8(void) {
+MATCH static void Scene_JoinMomo_801FACD8(void) {
     SCENE_JOIN_MOMO();
 }
 

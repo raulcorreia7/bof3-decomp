@@ -5,7 +5,7 @@
 
 /* func_801F2C04 */
 MATCH s32 Area_MyriaFightFadeRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaMyriaFightFadeStepRoutines, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaMyriaFightFadeStepHandlers, SELF(Actor)->header.step);
 }
 
 MATCH void func_801F2C48(void) {
@@ -286,7 +286,7 @@ MATCH void Area_StartPaletteAnimation_801F39B4(void) {
 
 /* func_801F3A24 */
 MATCH void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F3A68(void) {

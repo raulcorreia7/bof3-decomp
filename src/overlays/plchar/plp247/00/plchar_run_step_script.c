@@ -9,7 +9,7 @@ MATCH static void func_801CEE08(void) {
 
 /* func_801CEE18 */
 MATCH static void PlChar_RunRyuAdultRouteMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharRyuAdultRouteModeRoutines, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharRyuAdultRouteModeHandlers, 2, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartFacingTurn.h"

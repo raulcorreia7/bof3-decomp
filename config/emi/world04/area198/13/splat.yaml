@@ -16,5 +16,5 @@ segments:
     vram: 0x801F3DFC
     align: 4
     subsegments:
-      - [0x11FC, .data, g_AreaMyriaFightFadeStepRoutines]
+      - [0x11FC, .data, g_AreaMyriaFightFadeStepHandlers]
   - [0x17F4]

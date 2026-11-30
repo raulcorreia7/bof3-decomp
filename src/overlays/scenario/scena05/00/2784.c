@@ -4,7 +4,7 @@
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-MATCH void func_801F9384(void) {
+MATCH static void func_801F9384(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_UIWindowChannel & 2) {
