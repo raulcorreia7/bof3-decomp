@@ -17,7 +17,7 @@ MATCH void Game_ShopLoadOverlay(void) {
     if (D_8014865C >= 0) {
         work = &g_Actors[D_8014865C];
         SELF_SET(work);
-        if (work->unk_18 == 9) {
+        if (work->vars[0] == 9) {
             g_GameEntryState    = GAME_MODE_FIELD;
             g_GameEntrySubstate = 0u;
             g_GameStateIndex    = GAME_REQUEST_IDLE;

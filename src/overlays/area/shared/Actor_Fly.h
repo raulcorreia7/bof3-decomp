@@ -7,13 +7,13 @@ MATCH void Actor_Fly(void) {
     Actor* scratch;
 
     scratch = SELF(Actor);
-    if (scratch->param.unk_0B != 0) {
+    if (scratch->param.value != 0) {
         if ((scratch->header.flags & ACTOR_FLAG_OFFSCREEN) != 0) {
             Actor_Clear();
             return;
         }
     } else if ((scratch->header.flags & ACTOR_FLAG_OFFSCREEN) == 0) {
-        scratch->param.unk_0B = 1;
+        scratch->param.value = 1;
     }
 
     work = SELF(Actor);

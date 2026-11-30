@@ -685,7 +685,7 @@ MATCH static void Area_ZubloRingStart(void) {
     work->vel.x            = x;
     work->vel.y            = y;
     work->vel.z            = z;
-    work->unk_1C           = z;
+    work->vars[1]          = z;
     work2->header.mode++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
 }
@@ -730,7 +730,7 @@ MATCH static void Area_BlackShipAmmoniteSeedVelocity(void) {
 
         work->vel.z = Area_HeightSample(x.fixed, y.fixed) << 0x10;
     }
-    work->unk_1C       = 0;
+    work->vars[1]      = 0;
     SELF(Actor)->timer = 10;
     SELF(Actor)->header.mode += 1;
 }
@@ -743,9 +743,9 @@ MATCH static void Area_TurnSpinEffect(void) {
     u8     count;
 
     work = SELF(Actor);
-    Area_ZubloRingDraw(&work->vel.x, work->unk_1C);
+    Area_ZubloRingDraw(&work->vel.x, work->vars[1]);
     work2 = SELF(Actor);
-    work->unk_1C += 0x1199;
+    work->vars[1] += 0x1199;
     count        = (work2->timer - 1);
     work2->timer = count;
     if (count == 0) {

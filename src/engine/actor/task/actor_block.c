@@ -16,7 +16,7 @@ MATCH void Actor_BlockStart(void) {
     Actor* counter;
 
     SELF(Actor)->direction = FACING_UP;
-    SYS_InitScratchpad((u8*)(((AreaLoad*)g_AreaLoads[g_GameAreaId])->def_rows + (SELF(Actor)->param.unk_0B * 8)));
+    SYS_InitScratchpad((u8*)(((AreaLoad*)g_AreaLoads[g_GameAreaId])->def_rows + (SELF(Actor)->param.value * 8)));
     record                          = SELF(Actor);
     record->tint.steps.delta.r      = -0x80;
     other                           = SELF(Actor);
@@ -29,9 +29,9 @@ MATCH void Actor_BlockStart(void) {
     work->vel.z                     = 0;
     work->timer                     = 0;
     Actor_BlockClaimCells();
-    SELF(Actor)->param.unk_0B = 0U;
-    counter                   = SELF(Actor);
-    counter->header.mode      = (counter->header.mode + 1);
+    SELF(Actor)->param.value = 0U;
+    counter                  = SELF(Actor);
+    counter->header.mode     = (counter->header.mode + 1);
     Actor_ProjectForDraw();
 }
 
@@ -52,7 +52,7 @@ MATCH void Actor_BlockWait(void) {
             Actor_BlockReleaseCells();
             goto block_9;
         }
-        if (SELF(Actor)->param.unk_0B != 0) {
+        if (SELF(Actor)->param.value != 0) {
             SELF(Actor)->direction = g_Game.members[0].facing;
             SELF(Actor)->vel.x     = g_FacingOffsets[SELF(Actor)->direction].x * 2;
             SELF(Actor)->vel.y     = g_FacingOffsets[SELF(Actor)->direction].y * 2;
@@ -114,8 +114,8 @@ MATCH void Actor_BlockSlide(void) {
             }
         }
         Actor_BlockClaimCells();
-        SELF(Actor)->param.unk_0B = 0;
-        SELF(Actor)->header.mode  = ACTOR_BLOCK_MODE_WAIT;
+        SELF(Actor)->param.value = 0;
+        SELF(Actor)->header.mode = ACTOR_BLOCK_MODE_WAIT;
     }
     Actor_ProjectForDraw();
 }

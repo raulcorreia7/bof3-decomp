@@ -144,7 +144,7 @@ MATCH void Area_SearchGive(void) {
     if (SYS_TestFlag(D_80144FC4, g_Actors[g_Game.current->status.field.slot].work[2]) != 0) {
         UI_MessageRequest(MSG_SYSTEM_NOTHING_FOUND);
     } else {
-        packed   = g_Actors[g_Game.current->status.field.slot].unk_18;
+        packed   = g_Actors[g_Game.current->status.field.slot].vars[0];
         high     = packed >> 8;
         selector = packed;
         low      = selector;
@@ -179,7 +179,7 @@ MATCH void Area_SearchGive(void) {
             }
         }
         actor_slot = g_Game.current->status.field.slot;
-        if (!(g_Actors[actor_slot].param.unk_0B & 0x1)) {
+        if (!(g_Actors[actor_slot].param.value & 0x1)) {
             saved_work = SELF(Actor);
             SELF_SET(&g_Actors[actor_slot]);
             Script_Select(1U);

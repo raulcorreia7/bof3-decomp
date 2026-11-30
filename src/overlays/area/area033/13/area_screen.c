@@ -72,7 +72,7 @@ MATCH static void Area_HudBoxSlideIn(void) {
         actor->work[0]++;
     }
 
-    if ((D_801454F2 != 0 && SELF(Actor)->param.unk_0B != 0) || g_GameStateIndex == GAME_REQUEST_MESSAGE || (g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) != 0) {
+    if ((D_801454F2 != 0 && SELF(Actor)->param.value != 0) || g_GameStateIndex == GAME_REQUEST_MESSAGE || (g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) != 0) {
         SELF(Actor)->work[0] = 3;
     }
     Area_WorldMapDrawHud(0x5C, SELF(Actor)->screen_y);
@@ -83,15 +83,15 @@ MATCH static void Area_HudBoxHold(void) {
     Actor* work;
 
     work = SELF(Actor);
-    if (work->param.unk_0B == 0) {
+    if (work->param.value == 0) {
         work->timer++;
         work = SELF(Actor);
         if (work->timer >= 0x5A) {
-            work->param.unk_0B++;
+            work->param.value++;
         }
     }
 
-    if (D_801454F2 != 0 && SELF(Actor)->param.unk_0B != 0) {
+    if (D_801454F2 != 0 && SELF(Actor)->param.value != 0) {
         goto bump;
     }
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {

@@ -45,7 +45,7 @@ MATCH bool Game_RequestRockKick(s32 walk_speed) {
     if (result == -1)
         return false;
     g_Game.current->u.field.mode.unsigned_value = GAME_PANEL_MODE_PERSONAL_ACTION;
-    SELF(Actor)->param.unk_0B                   = result;
+    SELF(Actor)->param.value                    = result;
     SELF(Actor)->header.mode                    = FIELD_TASK_MODE_PERSONAL_ACTION;
     SELF(Actor)->header.step                    = 1;
     SELF(Actor)->work[0]                        = 0;
@@ -60,8 +60,8 @@ MATCH bool Game_RequestGarrPush(void) {
     if ((SELF(Actor)->direction & 0x1) == 0) {
         return 0;
     }
-    SELF(Actor)->param.unk_0B++;
-    if (SELF(Actor)->param.unk_0B != GARR_PUSH_HOLD_FRAMES) {
+    SELF(Actor)->param.value++;
+    if (SELF(Actor)->param.value != GARR_PUSH_HOLD_FRAMES) {
         return 0;
     }
     SELF(Actor)->header.mode                    = FIELD_TASK_MODE_PERSONAL_ACTION;

@@ -118,7 +118,7 @@ MATCH void Area_MyriaStationWorkersFallEffectDraw(void) {
     s32       left;
     s32       top;
 
-    layer = SELF(Actor)->param.unk_0B - 0x4B;
+    layer = SELF(Actor)->param.value - 0x4B;
     if (SELF(Actor)->header.step == 0) {
         SELF(Actor)->vel.y    = ((layer * 3) << 9) + 0xC00 + RANDOM_MASK(0xFF);
         side                  = COORD_FRAC(SELF(Actor)->pos.x) == 0;

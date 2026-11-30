@@ -409,7 +409,7 @@ MATCH static void Scene_TrailGlideStep(void) {
     SELF(Actor)->pos.x.fixed += SELF(Actor)->vel.x;
     SELF(Actor)->pos.y.fixed += SELF(Actor)->vel.y;
     SELF(Actor)->pos.z.fixed += SELF(Actor)->vel.z;
-    if (SELF(Actor)->pos.x.fixed == SELF(Actor)->unk_18 && SELF(Actor)->pos.y.fixed == SELF(Actor)->unk_1C) {
+    if (SELF(Actor)->pos.x.fixed == SELF(Actor)->vars[0] && SELF(Actor)->pos.y.fixed == SELF(Actor)->vars[1]) {
         SELF(Actor)->timer = 47;
         SELF(Actor)->header.step++;
     }

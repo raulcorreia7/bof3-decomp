@@ -246,14 +246,14 @@ MATCH static void Battle_DrawChoiceBoxes(s16 base_x, s16 base_y) {
         selection = g_Battle.selection;
         if (selection & 0x80) {
             if (slot == (selection & 0x7F)) {
-                UI_TextDraw(base_x + 4 + slot * 0x30, base_y + 3, UI_TEXT_NORMAL, MENU_LABEL_LENGTH, (u8*)&g_BattleChoiceLabels[slot * 3]);
+                UI_TextDraw(base_x + 4 + slot * 0x30, base_y + 3, UI_TEXT_NORMAL, MENU_LABEL_LENGTH, g_BattleChoiceLabels[slot]);
                 func_801AF390(base_x + slot * 0x30, base_y, (u8*)g_BattleChoiceFixedMarker, 1);
             } else {
-                UI_TextDraw(base_x + 4 + slot * 0x30, base_y + 3, UI_TEXT_DIM, MENU_LABEL_LENGTH, (u8*)&g_BattleChoiceLabels[slot * 3]);
+                UI_TextDraw(base_x + 4 + slot * 0x30, base_y + 3, UI_TEXT_DIM, MENU_LABEL_LENGTH, g_BattleChoiceLabels[slot]);
                 func_801AF390(base_x + slot * 0x30, base_y, (u8*)g_BattleChoiceBoxMarker, 1);
             }
         } else {
-            UI_TextDraw(base_x + 4 + slot * 0x30, base_y + 3, UI_TEXT_NORMAL, MENU_LABEL_LENGTH, (u8*)&g_BattleChoiceLabels[slot * 3]);
+            UI_TextDraw(base_x + 4 + slot * 0x30, base_y + 3, UI_TEXT_NORMAL, MENU_LABEL_LENGTH, g_BattleChoiceLabels[slot]);
             func_801AF390(base_x + slot * 0x30, base_y, (u8*)g_BattleChoiceBoxMarker, 1);
         }
         slot++;
@@ -539,8 +539,8 @@ MATCH static void Battle_DrawTitledFrame(s16 x, s16 y, s32 unused_a, s32 unused_
     title = s_BattleFrameTitles[title_index];
     shift = (u8)Game_ReadCommand(title) * 4 - 70;
     UI_TextDraw(x - shift, y + 7, UI_TEXT_NORMAL, MENU_LABEL_LENGTH, title);
-    UI_SpriteDrawRun(x, y, D_800B6D44, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDrawRun(x, y, D_800B6D50, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun(x, y, s_BattleFrameLeftRun, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun(x, y, s_BattleFrameRightRun, UI_SPRITE_ALT_PAGE);
     for (i = 0; i < 8; i++) {
         UI_SpriteDraw(x + (i + 5) * 8, y, 1, UI_SPRITE_ALT_PAGE);
     }

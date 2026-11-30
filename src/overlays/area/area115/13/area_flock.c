@@ -37,7 +37,7 @@ MATCH static void func_801F4610(void) {
     SELF(Actor)->mirror       = 0;
     ACTOR_CLEAR_TINT();
 
-    row_offset                                                 = SELF(Actor)->param.unk_0B;
+    row_offset                                                 = SELF(Actor)->param.value;
     map_offset                                                 = D_801F4D90[row_offset].y * g_AreaMapBundle.width;
     *(g_AreaCellCodes + map_offset + D_801F4D90[row_offset].x) = 0xA0;
     Script_Select(0);

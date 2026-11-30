@@ -66,7 +66,7 @@ MATCH void Script_Begin(s32 script_index, s32 position) {
         if (!(SELF(Actor)->active_flags & 0x2)) {
             modes                = (u8(*)[3])D_80181B34;
             hint                 = g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK;
-            SELF(Actor)->angle.x = modes[hint][SELF(Actor)->unk_2C];
+            SELF(Actor)->angle.x = modes[hint][SELF(Actor)->script_section];
             SELF(Actor)->angle.y = SELF(Actor)->sheet_row;
             SELF(Actor)->active_flags ^= 3;
         }
@@ -89,7 +89,7 @@ MATCH void Script_Begin(s32 script_index, s32 position) {
         Actor_SelectSprite(SELF(Actor)->script_record);
     } else {
         table = (u8*)g_Scripts;
-        table += ((s32*)table)[SELF(Actor)->unk_2C];
+        table += ((s32*)table)[SELF(Actor)->script_section];
         SELF(Actor)->script = table + ((u16*)table)[SELF(Actor)->script_record];
     }
     Script_Seek(code);

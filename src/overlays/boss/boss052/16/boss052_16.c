@@ -113,9 +113,9 @@ MATCH static void Boss_RunModeEnemy2(void) {
 MATCH static void func_800C1DF8(void) {
     u8 type;
 
-    SELF(Actor)->param.unk_0B = 0;
-    type                      = g_BattleEnemyBattlers[0].type;
-    SELF(Actor)->timer        = ENCOUNTER_ENEMIES[type].unk_84[2];
+    SELF(Actor)->param.value = 0;
+    type                     = g_BattleEnemyBattlers[0].type;
+    SELF(Actor)->timer       = ENCOUNTER_ENEMIES[type].unk_84[2];
     Script_Select(4);
     Script_AnimStepLoop();
     Area_AddActor();

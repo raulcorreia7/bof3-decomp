@@ -18,7 +18,7 @@ MATCH void Party_CellWalkRun(void) {
 /* Stores the actor's facing as its walk direction and sets the run speed index. */
 MATCH void Party_CellWalkStart(void) {
     SELF(Actor)->timer                             = 0;
-    SELF(Actor)->param.unk_0B                      = SELF(Actor)->direction;
+    SELF(Actor)->param.value                       = SELF(Actor)->direction;
     g_Game.current->u.field.counter.unsigned_value = 4;
     SELF(Actor)->work[0]                           = 1;
 }
@@ -47,31 +47,31 @@ MATCH void Party_CellWalkMove(void) {
         }
         switch (g_PadStates[0].held & INPUT_DIRECTIONAL) {
             case PADLup:
-                SELF(Actor)->param.unk_0B = 0;
+                SELF(Actor)->param.value = 0;
                 break;
             case PADLup | PADLright:
-                SELF(Actor)->param.unk_0B = 1;
+                SELF(Actor)->param.value = 1;
                 break;
             case PADLright:
-                SELF(Actor)->param.unk_0B = 2;
+                SELF(Actor)->param.value = 2;
                 break;
             case PADLright | PADLdown:
-                SELF(Actor)->param.unk_0B = 3;
+                SELF(Actor)->param.value = 3;
                 break;
             case PADLdown:
-                SELF(Actor)->param.unk_0B = 4;
+                SELF(Actor)->param.value = 4;
                 break;
             case PADLdown | PADLleft:
-                SELF(Actor)->param.unk_0B = 5;
+                SELF(Actor)->param.value = 5;
                 break;
             case PADLleft:
-                SELF(Actor)->param.unk_0B = 6;
+                SELF(Actor)->param.value = 6;
                 break;
             case PADLleft | PADLup:
-                SELF(Actor)->param.unk_0B = 7;
+                SELF(Actor)->param.value = 7;
                 break;
         }
-        Script_Request((SELF(Actor)->param.unk_0B + 8) & BYTE_MASK);
+        Script_Request((SELF(Actor)->param.value + 8) & BYTE_MASK);
         Area_RunWalk();
     }
     SELF(Actor)->timer -= 1;
@@ -86,7 +86,7 @@ MATCH void Party_CellWalkEnd(void) {
 
     g_Game.current->u.field.counter.value = 3;
     work                                  = SELF(Actor);
-    work->direction                       = work->param.unk_0B;
+    work->direction                       = work->param.value;
     Script_Request(SELF(Actor)->direction);
     g_Game.current->u.field.mode.value = 0;
     SELF(Actor)->header.mode           = 1;

@@ -159,8 +159,8 @@ MATCH static void Area_ParchSpawnType3AtMember2(void) {
     selection = D_801F3ED8[0x28u + index];
     result    = Actor_ClaimSlot(3, 0, selection, x, y);
     if ((u8)result != GAME_NONE) {
-        work               = SELF(Actor);
-        work->param.unk_0B = result;
+        work              = SELF(Actor);
+        work->param.value = result;
     }
 }
 
@@ -196,8 +196,8 @@ MATCH static void Area_ParchSpawnType1AtMember1(void) {
     selection = D_801F3ED8[0x28u + index];
     result    = Actor_ClaimSlot(1, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work               = SELF(Actor);
-        work->param.unk_0B = result;
+        work              = SELF(Actor);
+        work->param.value = result;
     }
 }
 
@@ -217,8 +217,8 @@ MATCH static void Area_ParchSpawnType1AtMember2(void) {
     selection = D_801F3ED8[0x28u + index];
     result    = Actor_ClaimSlot(1, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work               = SELF(Actor);
-        work->param.unk_0B = result;
+        work              = SELF(Actor);
+        work->param.value = result;
     }
 }
 
@@ -238,8 +238,8 @@ MATCH static void Area_ParchSpawnType4AtMember1(void) {
     selection = D_801F3ED8[0x34u + index];
     result    = Actor_ClaimSlot(4, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work               = SELF(Actor);
-        work->param.unk_0B = result;
+        work              = SELF(Actor);
+        work->param.value = result;
     }
 }
 
@@ -259,8 +259,8 @@ MATCH static void Area_ParchSpawnType4AtMember2(void) {
     selection = D_801F3ED8[0x34u + index];
     result    = Actor_ClaimSlot(4, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work               = SELF(Actor);
-        work->param.unk_0B = result;
+        work              = SELF(Actor);
+        work->param.value = result;
     }
 }
 
@@ -280,8 +280,8 @@ MATCH static void Area_ParchSpawnType5AtMember1(void) {
     selection = D_801F3ED8[0x34u + index];
     result    = Actor_ClaimSlot(5, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work               = SELF(Actor);
-        work->param.unk_0B = result;
+        work              = SELF(Actor);
+        work->param.value = result;
     }
 }
 
@@ -301,8 +301,8 @@ MATCH static void Area_ParchSpawnType5AtMember2(void) {
     selection = D_801F3ED8[0x34u + index];
     result    = Actor_ClaimSlot(5, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work               = SELF(Actor);
-        work->param.unk_0B = result;
+        work              = SELF(Actor);
+        work->param.value = result;
     }
 }
 

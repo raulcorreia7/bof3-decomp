@@ -164,8 +164,8 @@ MATCH static void func_801F3230(void) {
     if (g_AreaSceneMode != 1) {
         return;
     }
-    SELF(Actor)->param.unk_0B = 0;
-    SELF(Actor)->pos.z.fixed  = 0;
+    SELF(Actor)->param.value = 0;
+    SELF(Actor)->pos.z.fixed = 0;
     SELF(Actor)->header.step += 1;
 }
 
@@ -292,9 +292,9 @@ MATCH void func_801F3304(void) {
     Area_DragnierSurfaceDrawRing(point6, point7, 1);
     Area_DragnierSurfaceDrawRing(point7, point8, 0);
 
-    if (top >= 0x100 && SELF(Actor)->param.unk_0B == 0) {
+    if (top >= 0x100 && SELF(Actor)->param.value == 0) {
         Area_CellSetPalette(0xB, 0x22);
-        SELF(Actor)->param.unk_0B = 1;
+        SELF(Actor)->param.value = 1;
     }
     if (point8 >= 0x100) {
         g_AreaSceneMode = 2;

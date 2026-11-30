@@ -104,10 +104,10 @@ static inline void FieldActivateActor(void) {
         SELF(Actor)->header.mode = 0x0E;
         return;
     }
-    s = &g_Actors[SELF(Actor)->param.unk_0B];
+    s = &g_Actors[SELF(Actor)->param.value];
     s->header.flags |= 0x40;
     s               = SELF(Actor);
-    index           = s->param.unk_0B;
+    index           = s->param.value;
     g_ScriptVars[2] = 3;
     e               = &g_Actors[index];
     g_Self          = e;

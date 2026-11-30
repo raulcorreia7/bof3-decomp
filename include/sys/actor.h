@@ -198,7 +198,7 @@ typedef union ActorTail {
 ASSERT_SIZE(ActorTail, 0x04);
 
 typedef union ActorRole {
-    u8 unk_0B;
+    u8 value;
     u8 cloud_layer;     /* the world-map cloud layer; two less is its texture row */
     u8 actor_slot;      /* the g_SpawnedActors row a helper actor was spawned in */
     u8 party_index;     /* the party row the actor follows */
@@ -213,15 +213,15 @@ ASSERT_SIZE(ActorRole, 1);
 typedef struct Actor {
     TaskHeader      header; /* 0x00 */
     /* The scratch of the routine that owns the actor; each routine uses it for its own purpose. */
-    u8              work[4];           /* 0x03 */
-    u8              option_flags;      /* 0x07 - ActorOptionFlags */
-    u8              direction;         /* 0x08 - the 1-based direction the actor faces; walk and draw scripts index by it */
-    u8              timer;             /* 0x09 - counted up or down by the area step handlers */
-    u8              counter;           /* 0x0A */
-    ActorRole       param;             /* 0x0B */
-    Vec3S32         vel;               /* 0x0C added to x, y and z each step; z is the signed vertical speed */
-    s32             unk_18;            /* 0x18 - commu00 calls it variant_arg_0; the attach step: the party actor to sit on */
-    s32             unk_1C;            /* 0x1C - commu00 calls it variant_arg_1; the attach step: the offset row from the area table */
+    u8              work[4];      /* 0x03 */
+    u8              option_flags; /* 0x07 - ActorOptionFlags */
+    u8              direction;    /* 0x08 - the 1-based direction the actor faces; walk and draw scripts index by it */
+    u8              timer;        /* 0x09 - counted up or down by the area step handlers */
+    u8              counter;      /* 0x0A */
+    ActorRole       param;        /* 0x0B */
+    Vec3S32         vel;          /* 0x0C added to x, y and z each step; z is the signed vertical speed */
+    /* The two free variables of the routine that owns the actor, beside the byte cells work[4]; each routine uses them for its own purpose (commu00 calls them variant_arg_0 and variant_arg_1: the attach step's party actor to sit on and offset row). */
+    s32             vars[2];           /* 0x18 */
     s32             gravity;           /* 0x20 added to vz each step */
     u8              active_flags;      /* 0x24 - ActorActiveFlags; bit 0x40 marks a usable row */
     u8              sheet_page;        /* 0x25 - sprite: texture page of the sheet (Party_MemberLoadSprite) */
@@ -231,8 +231,8 @@ typedef struct Actor {
     u8              palette_8bit;      /* 0x28 - sprite: palette type, nonzero draws 8-bit (Area_BuildClut) */
     u8              draw_layer;        /* 0x29 - the ordering-table layer GFX_AddPrim files its primitives in */
     u8              mirror;            /* 0x2A - sprite: mirror flag, 0 or 1 (Area_DrawObjectSprite) */
-    u8              unk_2B;            /* 0x2B */
-    u16             unk_2C;            /* 0x2C */
+    u8              rotation;          /* 0x2B - sprite: row of g_SpriteCellRotations that Area_AddGridActor reads (3 entries per row) */
+    u16             script_section;    /* 0x2C - the section of g_Scripts the actor's script_record is looked up in; AreaActorDef.script_section is copied here */
     u16             screen_x;          /* 0x2E - HUD banner and marker screen x */
     s16             screen_y;          /* 0x30 - HUD banner and marker screen y */
     s16             sort_key;          /* 0x32 - signed: every matched user loads it with lh; the draw sort key the sprite draw builds (depth row in the high byte, a position byte below it) */
@@ -284,7 +284,7 @@ ASSERT_OFFSET(Actor, header, 0x00);
 ASSERT_OFFSET(Actor, direction, 0x08);
 ASSERT_OFFSET(Actor, param, 0x0B);
 ASSERT_OFFSET(Actor, vel, 0x0C);
-ASSERT_OFFSET(Actor, unk_18, 0x18);
+ASSERT_OFFSET(Actor, vars, 0x18);
 ASSERT_OFFSET(Actor, gravity, 0x20);
 ASSERT_OFFSET(Actor, active_flags, 0x24);
 ASSERT_OFFSET(Actor, pos, 0x34);

@@ -5,7 +5,7 @@
 MATCH void Actor_SetScreenBottom(void) {
     Actor* actor;
 
-    if (D_801454F2 == 0 || SELF(Actor)->param.unk_0B == 0) {
+    if (D_801454F2 == 0 || SELF(Actor)->param.value == 0) {
         if (g_GameStateIndex != GAME_REQUEST_MESSAGE && GAME_SCRIPT_ACTIVE() == 0) {
             actor           = SELF(Actor);
             actor->screen_y = 240;

@@ -29,10 +29,10 @@ MATCH void Area_FloorTilesStart(void) {
 /* func_801F2D3C */
 MATCH static void Area_FloorTilesWait(void) {
     if ((SYS_TestFlag(g_SceneEventFlags, 34) != 0) || ((SYS_TestFlag(g_SceneEventFlags, 33) != 0) && (g_ScenarioState.scenario_id < 8))) {
-        g_AreaSceneMode           = 1;
-        SELF(Actor)->pos.z.fixed  = -0x100;
-        SELF(Actor)->param.unk_0B = 0x80;
-        SELF(Actor)->timer        = 10;
+        g_AreaSceneMode          = 1;
+        SELF(Actor)->pos.z.fixed = -0x100;
+        SELF(Actor)->param.value = 0x80;
+        SELF(Actor)->timer       = 10;
         SELF(Actor)->header.step += 1;
         Area_FloorTilesDraw(-0x100, 0x80);
     }
