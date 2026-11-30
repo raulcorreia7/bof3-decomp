@@ -61,7 +61,9 @@ MATCH static void func_800C1A4C(void) {
     Script_AnimStepLoop();
 }
 
-MATCH static void func_800C1B9C(void) {
+/* Boss_StepScriptAnimation */
+/* func_800C1B9C */
+MATCH static void Boss_StepScriptAnimation(void) {
     Script_AnimStepLoop();
 }
 

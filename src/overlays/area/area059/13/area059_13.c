@@ -6,12 +6,12 @@ MATCH static void UI_MessageAnswerOpen(void) {
     WORLD_ARM_ANSWER_MESSAGE_IDLE(MSG_AREA059_MASTER_ACCEPT_APPRENTICE, MSG_AREA059_MASTER_FAREWELL);
 }
 
-/* func_801F2C48 */
+/* Area_RingSlotsStart */
 MATCH static void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
-/* func_801F2C78 */
+/* Area_StepSceneModes */
 MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }

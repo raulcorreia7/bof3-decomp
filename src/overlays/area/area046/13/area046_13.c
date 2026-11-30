@@ -54,7 +54,7 @@ MATCH s32 func_801F2CE4(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-/* func_801F2D88 */
+/* Area_SelectionFromMessageChoice */
 MATCH static void Area_StartScrollRoute0(void) {
     Area_ScrollStartRoute(0);
 }

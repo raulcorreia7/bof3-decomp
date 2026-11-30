@@ -5,6 +5,7 @@ jtbl_800C1804 = { addr = 0x800C1804, type = "Callback", size = 0x18, source = "T
 Boss_RunMode = { addr = 0x800C181C, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_InitEnemyScript = { addr = 0x800C1860, type = "func", source = "body points the enemy at its script, mode handler and steps (Boss_StartEnemyScript)" }
 Boss_RunStep = { addr = 0x800C18B8, type = "func", source = "body runs the table the task step byte selects" }
+Boss_StepScriptAnimation = { addr = 0x800C1D40, type = "func", source = "Same body as the copies of Actor_StepScriptAnimation in 12 images: Calls Script_AnimStepLoop." }
 Boss_EnemyScriptMode = { addr = 0x800C1D60, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_DoNothing_800C1D98 = { addr = 0x800C1D98, type = "func", source = "empty" }
 Boss_DoNothing = { addr = 0x800C1DA0, type = "func", source = "empty body" }

@@ -29,12 +29,12 @@ MATCH static void func_801F59F4(void) {
     }
 }
 
-/* func_801F5A68 */
+/* Area_AnswerMasterSubStep3 */
 MATCH static void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
-/* func_801F5A98 */
+/* Area_AnswerMasterSubStep5 */
 MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }

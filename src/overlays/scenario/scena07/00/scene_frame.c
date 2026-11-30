@@ -311,7 +311,9 @@ MATCH static void func_801F7AB0(void) {
     }
 }
 
-MATCH static void func_801F7B68(void) {
+/* Scene_RunSparksThenClear */
+/* func_801F7B68 */
+MATCH static void Scene_RunSparksThenClear(void) {
     if (!(Scene_SparksRun() & BYTE_MASK)) {
         Actor_Clear();
     }

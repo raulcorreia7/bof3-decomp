@@ -59,7 +59,7 @@
 
 #include "overlays/area/shared/FairySinger_AnswerHearSong.h"
 
-#include "overlays/area/shared/func_801F32D8.h"
+#include "overlays/area/shared/Area_FairyVillageDisarmReturn.h"
 
 /* func_801F3328 */
 MATCH static void Area_QueueSelectEffect(void) {
@@ -68,9 +68,9 @@ MATCH static void Area_QueueSelectEffect(void) {
 
 #include "overlays/area/shared/Area_PinActorToScrollX.h"
 
-#include "overlays/area/shared/func_801F3378.h"
+#include "overlays/area/shared/Area_FairyVillageCheckEventCell.h"
 
-#include "overlays/area/shared/func_801F33E4.h"
+#include "overlays/area/shared/Area_FairyVillageDolphinReturnFromCell.h"
 
 MATCH void func_801F3474(void) {
     TILE_1* tile;

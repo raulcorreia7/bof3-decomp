@@ -404,12 +404,12 @@ MATCH static void func_801F38C8(void) {
     g_MenuMasterStep   = MASTER_STEP_APPLY_MODE;
 }
 
-/* func_801F3930 */
+/* Area_RingSlotsStart */
 MATCH static void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
-/* func_801F3960 */
+/* Area_StepSceneModes */
 MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }

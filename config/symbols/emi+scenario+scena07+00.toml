@@ -22,6 +22,7 @@ Scene_EffectEmitterEnd = { addr = 0x801F75C0, type = "func", source = "clears th
 Scene_RunActorStep_801F75F4 = { addr = 0x801F75F4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_RunActorStep_801F786C = { addr = 0x801F786C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_RunActorStep_801F79EC = { addr = 0x801F79EC, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_RunSparksThenClear = { addr = 0x801F7B68, type = "func", source = "Same body as the copies of Scene_RunSparksThenClear in 3 images: Runs Scene_SparksRun and clears the actor when done." }
 Scene_RunActorStep_801F7B9C = { addr = 0x801F7B9C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_RunActorStep_801F7D28 = { addr = 0x801F7D28, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_RunActorStep_801F7E24 = { addr = 0x801F7E24, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }

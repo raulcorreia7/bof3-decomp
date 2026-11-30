@@ -550,7 +550,9 @@ MATCH void Menu_OpenFormationScreen(void) {
     D_80148654          = 5;
 }
 
-MATCH static void func_801DABE0(void) {
+/* Menu_DrawWindowClutStrip */
+/* func_801DABE0 */
+MATCH static void Menu_DrawWindowClutStrip(void) {
     Menu_DrawClutStrip(g_WindowClut);
 }
 

@@ -371,12 +371,12 @@ MATCH static void Area_AnswerMasterTeachReady(void) {
     g_MenuMasterStep   = MASTER_STEP_APPLY_MODE;
 }
 
-/* func_801F39E4 */
+/* Area_AnswerMasterSubStep3 */
 MATCH static void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
-/* func_801F3A14 */
+/* Area_AnswerMasterSubStep5 */
 MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }

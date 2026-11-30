@@ -264,7 +264,7 @@ MATCH static void Scene_SparkEmitterRun(void) {
     }
 }
 
-/* func_801F7A9C */
+/* Scene_RunSparksThenClear */
 MATCH static void Scene_SparkEmitterEnd(void) {
     if (!(Scene_SparksRun() & BYTE_MASK)) {
         Actor_Clear();

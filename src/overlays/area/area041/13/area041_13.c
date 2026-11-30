@@ -390,12 +390,12 @@ MATCH static void Area_AnswerTradeItems(void) {
     g_MenuMasterStep   = MASTER_STEP_APPLY_MODE;
 }
 
-/* func_801F3CD4 */
+/* Area_RingSlotsStart */
 MATCH static s32 Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
-/* func_801F3D04 */
+/* Area_StepSceneModes */
 MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }

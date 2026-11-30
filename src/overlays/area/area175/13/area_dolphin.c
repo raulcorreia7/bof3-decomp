@@ -221,6 +221,8 @@ MATCH static void Area_QueueSelectEffect(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 1));
 }
 
+/* Area_PinActorToScrollX */
+/* Area_PinActorToScrollX */
 /* func_801F3FDC */
 MATCH static void Area_PinActorToScrollX(void) {
     if (g_AreaScrollTargetX <= TO_COORD(46)) {
@@ -325,7 +327,9 @@ MATCH static void func_801F446C(void) {
     Script_Select(0xAU);
 }
 
-MATCH static void func_801F44D8(void) {
+/* Area_FairyVillageDisarmReturn */
+/* func_801F44D8 */
+MATCH static void Area_FairyVillageDisarmReturn(void) {
     if (g_ScenarioState.scenario_id >= 8) {
         func_801EECA4();
     }
@@ -335,7 +339,9 @@ MATCH static void func_801F44D8(void) {
     }
 }
 
-MATCH s32 func_801F4528(u16 handler_x, u16 handler_y) {
+/* Area_FairyVillageCheckEventCell */
+/* func_801F4528 */
+MATCH s32 Area_FairyVillageCheckEventCell(u16 handler_x, u16 handler_y) {
     if (handler_x == 0x3F && handler_y == 0xE && g_Game.members[0].facing == FACING_UP) {
         if (g_ScenarioState.scenario_id >= 8) {
             g_SceneEventState.mode = 0x1A;

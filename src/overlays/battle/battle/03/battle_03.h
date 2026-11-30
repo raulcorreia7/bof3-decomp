@@ -93,6 +93,17 @@ typedef struct DropChances {
 
 ASSERT_SIZE(DropChances, 0x8);
 
+/* The quad of a window-frame piece (Battle_DrawPanelShape): its four vertices as offsets from the
+ * panel origin, in the order setXY4 takes them. */
+typedef struct BattlePanelShape {
+    Pos2 top_left;
+    Pos2 top_right;
+    Pos2 bottom_left;
+    Pos2 bottom_right;
+} BattlePanelShape;
+
+ASSERT_SIZE(BattlePanelShape, 0x10);
+
 /* The battle panel entries; BattlePanel is in battle/records.h. */
 /* The battle mode byte 0x801462E0 selects one of these six handlers, copied to
  * the stack from 0x801D0C04. */
@@ -288,7 +299,7 @@ extern Callback                        g_BattleResultDefeatStepHandlers[];
 extern Callback                        g_BattleResultReloadStepHandlers[];
 /* D_801EAD20 */
 extern Callback                        g_BattleResultWriteBackStepHandlers[];
-extern s16                             D_801EAD30[]; /* Eight signed vertex offsets per shape, 0x10 bytes a shape. */
+extern BattlePanelShape                g_BattlePanelShapes[18];
 extern u16                             D_801EAE50[];
 extern u16                             D_801EAE52[];
 /* D_801EAE94 */
