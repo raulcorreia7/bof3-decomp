@@ -7,7 +7,7 @@ segments:
     align: 4
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
-      - [0x0, .data, g_PlCharModuleId]
+      - [0x0, .data, overlay_header]
       - [0x4, c, plchar_turn_script]
       - [0x114, c, plchar_garr_field_task]
       - [0x90C, c, plchar_advance_facing_turn]

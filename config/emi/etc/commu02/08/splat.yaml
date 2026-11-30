@@ -7,7 +7,7 @@ segments:
     align: 4
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
-      - [0x0, .data, g_EmiOverlayHeader]
+      - [0x0, .data, overlay_header]
       - [0x4, bin, commu02_08_data]
       - [0x50, c, casino_steps]
       - [0x388, c, bet_row]
