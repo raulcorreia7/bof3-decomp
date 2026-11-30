@@ -55,5 +55,5 @@ segments:
     align: 4
     subsegments:
       - [0x766C, bin, g_PartySlotSelection]
-      - [0x7694, bin, g_SceneStateRoutines]
+      - [0x7694, bin, g_SceneStateHandlers]
   - [0x777C]

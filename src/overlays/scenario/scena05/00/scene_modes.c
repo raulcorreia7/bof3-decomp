@@ -33,7 +33,7 @@ MATCH void Scene_ClearActor(void) {
 
 /* func_801F74EC */
 MATCH void Scene_RunActorMode(void) {
-    SYS_DISPATCH_TASK(g_SceneActorModeRoutines, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneActorModeHandlers, 1, g_Self);
 }
 
 MATCH void func_801F7530(void) {
@@ -156,7 +156,7 @@ MATCH void func_801F7660(s32 x, s32 y, s32 z, u16 angle) {
 
 /* func_801F7A78 */
 MATCH void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(g_SceneFrameRoutines, D_80146872);
+    SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
 }
 
 MATCH void func_801F7AB4(void) {
@@ -400,7 +400,7 @@ MATCH void Scene_ModeEnterArea(void) {
 
 /* func_801F83EC */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateRoutines, g_ScenarioState.state_04);
+    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
 /* func_801F8428 */

@@ -40,7 +40,7 @@ MATCH void Scene_BillboardEmitterEnd(void) {
 
 /* func_801F707C */
 MATCH void Scene_RunActorMode(void) {
-    SYS_DISPATCH_TASK(g_SceneActorModeRoutines, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneActorModeHandlers, 1, g_Self);
 }
 
 /* func_801F70C0 */
@@ -219,7 +219,7 @@ MATCH void Scene_RunActorMode_801F7928(void) {
 
 /* func_801F796C */
 MATCH void Scene_RunActorStep(void) {
-    SYS_DISPATCH_TASK(g_SceneActorStepRoutines, 2, g_Self);
+    SYS_DISPATCH_TASK(g_SceneActorStepHandlers, 2, g_Self);
 }
 
 /* func_801F79B0 */
@@ -1045,7 +1045,7 @@ MATCH void func_801FA19C(WorldPos* pos, s32* vx) {
 
 /* func_801FA294 */
 MATCH void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(g_SceneFrameRoutines, D_80146872);
+    SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
 }
 
 /* func_801FA2D0 */
@@ -1201,7 +1201,7 @@ MATCH void Scene_ModeEnterArea(void) {
 
 /* func_801FAB5C */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateRoutines, g_ScenarioState.state_04);
+    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
 /* func_801FAB98 */

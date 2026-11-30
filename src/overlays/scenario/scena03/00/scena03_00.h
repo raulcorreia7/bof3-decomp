@@ -51,7 +51,7 @@ extern u8       D_801FCF30[];
 extern s16      D_801FCF40;
 extern s16      D_801FCF42;
 /* D_801FCF50 */
-extern Callback g_SceneActorModeRoutines[];
+extern Callback g_SceneActorModeHandlers[];
 extern u8       D_801FCF5C[];
 extern Callback D_801FCF70[];
 extern Callback D_801FCF88[];
@@ -59,9 +59,9 @@ extern Callback D_801FCF94[];
 extern Callback D_801FCFA0[];
 extern Callback D_801FCFAC[];
 /* D_801FCFD4 */
-extern Callback g_SceneFrameRoutines[];
+extern Callback g_SceneFrameHandlers[];
 /* D_801FCFE0 */
-extern Callback g_SceneStateRoutines[];
+extern Callback g_SceneStateHandlers[];
 
 /* D_801FD00C */
 
@@ -87,7 +87,7 @@ extern s8       D_801FD004[4];
 extern s8       D_801FD008[2];
 extern u8       D_801FD030;
 /* D_801FD038 */
-extern Callback g_SceneScenario3TestCellTriggerRoutines[];
+extern Callback g_SceneScenario3TestCellTriggerHandlers[];
 
 /* The camera nudges of 270.c: step the scroll words by the table entry picked with the low bits of the facing counter. They differ only in table and mask. */
 #define SCENA03_NUDGE_SCROLL(table, mask)                     \

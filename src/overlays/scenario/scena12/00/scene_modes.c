@@ -6,7 +6,7 @@
 
 /* func_801F71B8 */
 MATCH void Scene_RunActorStep(void) {
-    SYS_DISPATCH_TASK(g_SceneActorStepRoutines, 2, g_Self);
+    SYS_DISPATCH_TASK(g_SceneActorStepHandlers, 2, g_Self);
 }
 
 MATCH void func_801F71FC(void) {
@@ -103,7 +103,7 @@ MATCH void func_801F75EC(void) {
 
 /* func_801F7BA8 */
 MATCH void Scene_RunActorMode(void) {
-    SYS_DISPATCH_TASK(g_SceneActorModeRoutines, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneActorModeHandlers, 1, g_Self);
 }
 
 MATCH void func_801F7BEC(void) {
@@ -167,7 +167,7 @@ MATCH void func_801F7E34(s32* pos_a, s32* pos_b, u8 shade) {
 
 /* func_801F7F28 */
 MATCH void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(g_SceneFrameRoutines, D_80146872);
+    SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
 }
 
 MATCH void func_801F7F64(void) {
@@ -426,7 +426,7 @@ MATCH void func_801F7F78(void) {
 
 /* func_801F886C */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateRoutines, g_ScenarioState.state_04);
+    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
 /* func_801F88A8 */

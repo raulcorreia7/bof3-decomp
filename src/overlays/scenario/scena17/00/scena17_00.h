@@ -32,10 +32,10 @@ extern Callback D_801F9758[];
 extern Callback D_801F9798[];
 
 /* D_801F97A4 */
-extern Callback g_SceneStateRoutines[];
+extern Callback g_SceneStateHandlers[];
 /* D_801F97D8 */
 /* D_801F9DBC */
-extern Callback g_SceneSaveMenuRoutines[];
+extern Callback g_SceneSaveMenuHandlers[];
 /* D_801F9DD0 */
 extern u16      g_EndingRollLine;
 /* D_801F9DD4 */

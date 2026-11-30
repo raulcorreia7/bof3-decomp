@@ -15,7 +15,7 @@ bool            Scene_PartyHasGarr(void);
 extern u16      D_800E4C1E;
 extern s8       D_80144EC0;
 /* D_801FDD3C */
-extern Callback g_SceneActorStepRoutines[];
+extern Callback g_SceneActorStepHandlers[];
 extern Callback D_801FDD48[];
 extern Callback D_801FDD50[];
 extern Callback D_801FDD70[];
@@ -61,9 +61,9 @@ extern u8              D_801FDD84[];
 extern u8              D_801FDD9C[];
 extern u8              D_801FDDA4[];
 /* D_801FDE10 */
-extern Callback        g_SceneFrameRoutines[];
+extern Callback        g_SceneFrameHandlers[];
 /* D_801FDE1C */
-extern Callback        g_SceneStateRoutines[];
+extern Callback        g_SceneStateHandlers[];
 extern SceneTimerSpawn D_801FDE40[12];
 extern u8              D_801FDE88[4];
 extern u8              D_801FDE8C[];

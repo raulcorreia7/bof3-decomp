@@ -67,9 +67,9 @@ Scene_SetPartyRyuYoungNinaYoungGarr = { addr = 0x801FDB80, type = "func", source
 Party_RemoveThirdMember = { addr = 0x801FDBCC, type = "func", source = "Removes the member in party slot 2." }
 Party_RemoveCompanions = { addr = 0x801FDBF4, type = "func", source = "Removes Garr and clears the joined flag of young Nina, Momo, Peco and Garr." }
 g_SceneEntityDispatch = { addr = 0x801FDD14, source = "scenario entity dispatch table" }
-g_SceneActorStepRoutines = { addr = 0x801FDD3C, source = "table Scene_RunActorStep dispatches by its mode, step or sub-step index" }
-g_SceneFrameRoutines = { addr = 0x801FDE10, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
-g_SceneStateRoutines = { addr = 0x801FDE1C, source = "table of Scene_ModeRun" }
+g_SceneActorStepHandlers = { addr = 0x801FDD3C, source = "table Scene_RunActorStep dispatches by its mode, step or sub-step index" }
+g_SceneFrameHandlers = { addr = 0x801FDE10, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
+g_SceneStateHandlers = { addr = 0x801FDE1C, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801FDF8C, source = "scenario actor dispatch table" }
 g_ScenePositions = { addr = 0x801FDFA0, source = "scene position lookup table" }
 g_ScenePositionDispatch = { addr = 0x801FDFA8, source = "scene position dispatch handlers" }

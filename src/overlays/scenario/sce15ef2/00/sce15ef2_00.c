@@ -64,7 +64,7 @@ MATCH void Scene_Scenario15GlowShrink(void) {
 
 /* func_801D0DA4 */
 MATCH void Scene_Scenario15ScanRun(void) {
-    SYS_DISPATCH_TASK(g_SceneScenario15ScanRoutines, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneScenario15ScanHandlers, 1, g_Self);
 }
 
 #include "overlays/scenario/shared/Scene_EndScan.h"
@@ -95,7 +95,7 @@ MATCH void Scene_Scenario15ScanDrain(void) {
 
 /* func_801D0EF8 */
 MATCH void Scene_Scenario15EllipseRun(void) {
-    SYS_DISPATCH_TASK(g_SceneScenario15EllipseRoutines, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneScenario15EllipseHandlers, 1, g_Self);
     if (SELF(Actor)->header.mode != 0) {
         Scene_Scenario15EllipseDraw((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, 0x80);
     }
@@ -153,7 +153,7 @@ MATCH void Scene_Scenario15EllipseShrink(void) {
 
 /* func_801D10A4 */
 MATCH void Scene_Scenario15RedGradientRun(void) {
-    SYS_DISPATCH_TASK(g_SceneScenario15RedGradientRoutines, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneScenario15RedGradientHandlers, 1, g_Self);
 }
 
 /* func_801D10E8 */

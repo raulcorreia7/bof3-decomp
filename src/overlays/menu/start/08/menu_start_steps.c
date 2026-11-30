@@ -222,7 +222,7 @@ MATCH void Menu_StartInit(void) {
     D_801ED891 = 0;
     D_801ED890 = 0;
     if (D_80148660 == 1) {
-        g_MenuStep.step     = 5;
+        g_MenuStep.step     = MENU_START_STEP_PARTY;
         g_MenuStep.sub_step = 5;
     } else {
         Menu_StartOpenCharacterPanels();
@@ -625,7 +625,7 @@ MATCH void Menu_StatsClose(void) {
         g_UIPanelTasks[9].state  = 2;
         g_UIPanelTasks[10].state = 2;
         D_80148654               = 0;
-        g_MenuStep.step          = 1;
+        g_MenuStep.step          = MENU_START_STEP_MAIN;
         g_MenuStep.sub_step      = 0;
     }
 }

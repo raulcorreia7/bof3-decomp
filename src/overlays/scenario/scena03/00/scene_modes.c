@@ -409,7 +409,7 @@ MATCH void func_801F88FC(Scena03Line* line) {
 
 /* func_801F8DA8 */
 MATCH void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(g_SceneFrameRoutines, D_80146872);
+    SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
 }
 
 MATCH void func_801F8DE4(void) {
@@ -513,7 +513,7 @@ MATCH void Scene_ModeEnterArea(void) {
 
 /* func_801F92F4 */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateRoutines, g_ScenarioState.state_04);
+    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
 /* func_801F9330 */
