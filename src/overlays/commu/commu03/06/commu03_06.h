@@ -38,7 +38,5 @@ extern u8       D_801D1948;
 
 /* func_801D1250 */
 void Fairy_DrawMusicRoom(s16 x, s16 y);
-/* func_801D1714 */
-void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text);
 
 #endif

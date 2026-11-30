@@ -127,7 +127,7 @@ MATCH void func_801F4158_area168(s32 index, s32 row) {
     g_ScratchPadVectors[1].vx = g_ScratchPadVectors[3].vx = ((FIX_INT(SELF(Actor)->pos.x.fixed) + row) << 7) - h;
     g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy = (FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7;
 
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), NULL);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (s8)layer, sizeof(DR_MODE));
     x                         = (g_ScratchPadVectors[0].vx + 0x4000) << 9;
     y                         = (g_ScratchPadVectors[0].vy + 0x4000) << 9;

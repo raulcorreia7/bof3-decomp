@@ -129,7 +129,7 @@ MATCH void func_801EF2F4(s32 radius) {
     radius += g_FrameCount & 1;
     for (i = 0; i < 16; i++) {
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(DR_MODE));
         prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
@@ -153,7 +153,7 @@ MATCH void func_801EF500(s32 outer, s32 inner) {
     inner += g_FrameCount & 1;
     for (i = 0; i < 16; i++) {
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(DR_MODE));
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);

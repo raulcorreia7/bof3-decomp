@@ -77,7 +77,7 @@ MATCH void Area_ChimeraDrawChip(SparkParticle* spark) {
     /* FAKE: retail reserves 16 more frame bytes than the two cell positions take; no statement uses them. */
     FAKE_STACK_PADS(u8, 16);
 
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK, NULL);
     {
         Coord cell_x = {spark->pos.vx};
         Coord cell_y = {spark->pos.vy};
@@ -177,7 +177,7 @@ MATCH void Area_ChimeraDrawDot(Actor* actor) {
     /* FAKE: retail reserves 16 more frame bytes than the two cell positions take; no statement uses them. */
     FAKE_STACK_PADS(u8, 16);
 
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), NULL);
     {
         Coord cell_x = {actor->vel.z};
         Coord cell_y = {actor->unk_18};

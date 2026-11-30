@@ -85,7 +85,7 @@ MATCH void func_801F2C90(void) {
         func_801F3288(sizeof(POLY_FT4));
     }
 
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x2A5 : 0xB5, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x2A5 : 0xB5, NULL);
     func_801F3288(sizeof(DR_MODE));
 
     /* The step table's payload: the band's x stops at +8 and its top and bottom rows at +0x14. */
@@ -105,7 +105,7 @@ MATCH void func_801F2C90(void) {
         func_801F3288(sizeof(POLY_G4));
     }
 
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x2A5 : 0xB5, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, (GetGraphType() == 1 || GetGraphType() == 2) ? 0x2A5 : 0xB5, NULL);
     func_801F3288(sizeof(DR_MODE));
 
     for (i = 0; i < 10; i++) {

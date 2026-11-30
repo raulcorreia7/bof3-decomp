@@ -164,7 +164,7 @@ MATCH void BMagic_DrawBurnSprites(void) {
         x                            = (g_ScratchPadVectors[1].vx << 9) + SELF(PartyMember)->pos.x.fixed;
         y                            = (g_ScratchPadVectors[1].vx << 9) + SELF(PartyMember)->pos.y.fixed;
         tpage                        = getTPage(0, 1, 320, 256);
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
         Area_CellAddPrim(x, y, 2, sizeof(DR_MODE));
         prim = GFX_CURSOR(POLY_GT4);
         SetPolyGT4(prim);

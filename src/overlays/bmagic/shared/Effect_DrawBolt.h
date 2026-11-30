@@ -29,7 +29,7 @@ MATCH void Effect_DrawBolt(void) {
         do {
             x = (point[0] >> 3) + SELF(PartyMember)->pos.x.fixed;
             y = (point[1] >> 3) + SELF(PartyMember)->pos.y.fixed;
-            SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), 0);
+            SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
             Area_CellAddPrim(x, y, 2, sizeof(DR_MODE));
             primitive = (LINE_G2*)g_GfxPrimCursor;
             SetLineG2(primitive);

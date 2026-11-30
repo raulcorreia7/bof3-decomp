@@ -322,7 +322,7 @@ MATCH void Area_DesertMapSkyDraw(void) {
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), window);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_MODE));
 
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_SUB, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_SUB, 320, 256), NULL);
     func_801F497C(sizeof(DR_MODE));
 
     tile = GFX_CURSOR(TILE);
@@ -376,7 +376,7 @@ MATCH void Area_DesertMapSkyDraw(void) {
     }
 
     for (j = 0; j < 2; j++) {
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, j + 1, 320, 256), 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, j + 1, 320, 256), NULL);
         func_801F497C(sizeof(DR_MODE));
         first = GFX_CURSOR(POLY_G4);
         for (i = 0; i < 4; i++) {
@@ -459,7 +459,7 @@ MATCH void Area_DesertMapSkyDrawStars(s32 scale) {
     s32     step;
     s32     i;
 
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
     func_801F497C(sizeof(TILE_1));
     tile = GFX_CURSOR(TILE_1);
     SetTile1(tile);

@@ -1,8 +1,10 @@
 #include "commu05_07.h"
 
+static void Fairy_DrawDeathPage(s16 x, s16 y, u8 group);
+
 /* The overlay entry: the commu state byte selects the step handler. */
 /* func_801D0C10 */
-MATCH void Fairy_RunVillageReport(void) {
+MATCH static void Fairy_RunVillageReport(void) {
     SYS_DISPATCH_BYTE(g_Commu05StepRoutines, D_801F294C);
 }
 
@@ -100,7 +102,7 @@ MATCH void Fairy_DrawReportIcon(s16 x, s16 y, u8 row) {
 }
 
 /* func_801D1048 */
-MATCH void Fairy_DrawDeathPage(s16 x, s16 y, u8 group) {
+MATCH static void Fairy_DrawDeathPage(s16 x, s16 y, u8 group) {
     s32 i;
     s16 row_y;
     u8* buffer;

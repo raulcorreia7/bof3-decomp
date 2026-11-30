@@ -217,7 +217,7 @@ MATCH void BMagic_WardOfLightMoteDraw(void) {
     long     flag;
     s32      i;
 
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(DR_MODE));
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 8;
     g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_09 * 12;

@@ -277,7 +277,7 @@ MATCH void Scene_DrawBands(s16 band_height, s16 radius, s16 jitter_mask) {
     g_ScratchPadVectors[0].vy   = FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), *radius_cell);
     g_ScratchPadVectors[0].vz   = 0;
     tpage                       = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MODE));
     for (i = 1; i < 18; i++) {
         cell     = &g_ScratchPad.cells.words[1];

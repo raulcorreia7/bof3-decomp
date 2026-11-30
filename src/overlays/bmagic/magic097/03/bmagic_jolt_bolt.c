@@ -21,7 +21,7 @@ MATCH void BMagic_JoltBoltDrawBand(s16 band_height, u16 radius, u16 jitter_mask)
     g_ScratchPadVectors[0].vy    = FIXED_MUL(rsin(g_ScratchPad.cells.halves[1]), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[0].vz    = 0;
     tpage                        = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     for (i = 1; i < 18; i++) {
         g_ScratchPad.cells.halves[1] = ((SELF(PartyMember)->param.tick + i) & 0xF) << 8;
@@ -129,7 +129,7 @@ MATCH void func_801EFE04(s16 band_height, s16 radius, u16 jitter_mask) {
     g_ScratchPadVectors[0].vy    = FIXED_MUL(rsin(g_ScratchPad.cells.halves[1]), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[0].vz    = 0;
     tpage                        = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     for (i = 1; i < 18; i++) {
         g_ScratchPad.cells.halves[1] = ((SELF(PartyMember)->param.tick + i) & 0xF) << 8;
@@ -252,7 +252,7 @@ MATCH void Effect_DrawBolt(void) {
         do {
             x = (point[0] >> 3) + SELF(PartyMember)->pos.x.fixed;
             y = (point[1] >> 3) + SELF(PartyMember)->pos.y.fixed;
-            SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), 0);
+            SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
             Area_CellAddPrim(x, y, 2, sizeof(DR_MODE));
             primitive = GFX_CURSOR(LINE_G2);
             SetLineG2(primitive);

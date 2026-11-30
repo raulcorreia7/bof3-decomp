@@ -846,7 +846,7 @@ MATCH void Area_ColumnDrawRing(s32 radius) {
     RotTransPers(g_ScratchPadVectors, (long*)D_1F800034_U16, &depth, &flag);
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, tpage, NULL);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
 
     radius <<= 2;

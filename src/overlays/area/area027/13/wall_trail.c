@@ -361,7 +361,7 @@ MATCH void func_801F33A8(void) {
 
     u = TO_COORD(70) + COORD_HALF;
     v = TO_COORD(71) + COORD_HALF;
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), NULL);
     Area_CellAddPrim(u, v, -1, sizeof(DR_MODE));
     point[0] = ((u >> 9) - 0x4000);
     point[1] = ((v >> 9) - 0x4000);

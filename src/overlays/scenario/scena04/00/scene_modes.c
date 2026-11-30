@@ -374,7 +374,7 @@ MATCH void func_801F7CF0(SceneParticle* particle) {
     DVECTOR   scale;
     VECTOR    pos;
 
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256) & HALF_MASK, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256) & HALF_MASK, NULL);
     {
         Coord cell_x = {particle->pos.vx};
         Coord cell_y = {particle->pos.vy};

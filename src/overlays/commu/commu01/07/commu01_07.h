@@ -144,40 +144,4 @@ extern u8             D_801F286D[];
  * it off the selection pointer the commu request walks. */
 #define COMMU_REQUEST_ANCHOR(rec) (*(u32*)((rec) + 0x73F))
 
-/* func_801D28A4 */
-void Fairy_DrawChannelBox(s16 x, s16 y, u8 slot, s32 selected);
-/* func_801D2D98 */
-void Fairy_DrawChannelBar(s16 x, s16 y, s16 width, u8 channel, u8 blink);
-/* func_801D3038 */
-void Fairy_DrawOverview(void);
-/* func_801D36FC */
-void Fairy_DrawCellFrame(s32 cell, s32 selected);
-/* func_801D3984 */
-void Fairy_DrawCursor(s32 x, s32 y, s32 bright);
-u8   Fairy_GetJobActive(u8 job_type);
-/* func_801D3AA0 */
-u8   Fairy_FindJob(u8 type, u8 index);
-/* func_801D3B0C */
-void Fairy_MoveCursor(u8* cell);
-/* func_801D3EFC */
-void Fairy_DrawRoomIcon(s16 x, s16 y, u8 icon);
-/* func_801D4030 */
-void Fairy_DrawPiece(s16 x, s16 y, u8 piece);
-/* func_801D4178 */
-void Fairy_DrawTypeMenu(s16 x, s16 y, u8 mode);
-/* func_801D44E0 */
-s16  Fairy_DrawOptionMenu(s16 x, s16 y, u8 type, u8 mode);
-/* func_801D4694 */
-void Fairy_GetJobPos(s16* out_x, s16* out_y, s32 type, s32 ordinal);
-/* func_801D47C4 */
-void Fairy_RestoreCursor(void);
-/* func_801D482C */
-s32  Fairy_MoveJob(s32 ordinal_offset);
-/* func_801D49C4 */
-void Fairy_ShowTypeMessage(void);
-/* func_801D4AAC */
-void Fairy_ShowTargetMessage(u8* target);
-/* func_801D4B58 */
-void Fairy_AskConfirm(void);
-
 #endif

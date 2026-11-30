@@ -207,7 +207,7 @@ MATCH void BMagic_DrainOrbDraw(void) {
     s16*     angle;
     s32      tick;
 
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256), NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(DR_MODE));
     angle                        = &g_ScratchPad.cells.halves[7];
     tick                         = SELF(PartyMember)->param.tick << 1;
