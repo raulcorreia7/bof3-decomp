@@ -78,7 +78,7 @@ MATCH void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s32 shad
     clut = (u8)shaded ? 7 : 0;
     TEXT_Format(g_UITextFormatBuffer, g_MenuMaxValueFormat, stats->stats.max_ap);
     UI_TextDrawGlyphString(x + 22, y + 39, clut, g_UITextFormatBuffer);
-    UI_SpriteDrawRun(x, y, &D_801EC598, 0);
+    UI_SpriteDrawRun(x, y, g_MenuCharacterFrameSprites, 0);
     Menu_DrawExperienceLine(x + 0x14, y + 0x12, character_index, stats->level, stats->exp);
     /* FAKE: dead stores keep px and py the CSE heads of their x and y copies. */
     px = 0;
