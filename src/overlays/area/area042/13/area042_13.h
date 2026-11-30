@@ -14,8 +14,6 @@ extern u8 D_801F52C6[];
 /* D_801F52D0 */
 extern u8 g_AreaModeHandlers[];
 extern u8 D_801F52E0[];
-/* D_801F52E8 */
-extern u8 g_AreaStepHandlers[];
 
 /* The cell each of the payload's eighteen quads is drawn at. */
 extern AreaQuadCell D_801F52F4[];
@@ -34,14 +32,12 @@ extern u8 D_801F532C[];
 void Area_LightColumnCopyFrame(s32);
 
 /* One bit per spawn-gate flag byte. */
-extern u8  D_80144FC4[];
-extern u8  D_801F5334[];
-extern u8  D_801F534C[];
-extern u8  D_801F5350[];
-extern u8  D_801F5354[];
-extern u8  D_801F5358[];
-/* D_801F56C4 */
-extern u16 g_AreaAnswerMessages[];
+extern u8 D_80144FC4[];
+extern u8 D_801F5334[];
+extern u8 D_801F534C[];
+extern u8 D_801F5350[];
+extern u8 D_801F5354[];
+extern u8 D_801F5358[];
 
 /* The spawn records the event queues, 13 bytes each, one per phase. */
 extern u8 D_801F56D0[];

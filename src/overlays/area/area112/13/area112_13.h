@@ -10,8 +10,6 @@
 extern u8 D_80144EF0[];
 
 /* The battle record rows whose first byte is the slot tag. */
-/* D_801F41F8 */
-extern u8 g_AreaStepHandlers[];
 
 /* The two cell depths of each depth row: [1] while the task step is 2, else [0]. */
 extern s8                  D_801F4240[][2];

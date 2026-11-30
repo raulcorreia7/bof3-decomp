@@ -49,8 +49,6 @@ extern u8 g_AreaZubloRingModeHandlers[];
 extern u8 g_AreaZubloSceneStepHandlers[];
 extern u8 D_801F5A14[];
 extern u8 D_801F5A15[];
-/* D_801F5A28 */
-extern u8 g_AreaStepHandlers[];
 extern u8 D_801F5D64[];
 extern s8 D_801F5D68[];
 

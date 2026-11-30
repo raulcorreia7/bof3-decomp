@@ -31,8 +31,6 @@ extern u8            D_801F50F4[]; /* the "Manillo" text at +0x10 */
 /* D_801F5100 */
 extern Callback      g_AreaCellCodeStepHandlers[5];
 extern Callback      D_801F5114[2];
-/* D_801F511C */
-extern Callback      g_AreaStepHandlers[4];
 /* D_801F512C */
 extern Callback      g_AreaSubStepHandlers[4];
 extern u8            D_801F513C[88];

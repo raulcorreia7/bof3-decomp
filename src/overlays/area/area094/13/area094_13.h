@@ -9,8 +9,6 @@
 #define g_SceneFlags ((void*)g_SceneFlags)
 
 extern u8  D_801F3504[];
-/* D_801F533C */
-extern u16 g_AreaAnswerMessages[];
 extern u16 D_801F5348[];
 extern u16 D_801F5354[];
 extern u16 D_801F5358[];

@@ -349,4 +349,7 @@ void Area_ClaimSpawnSlot(void);
 s32  Area_UpdateSpawnSlots(void);
 void Area_DrawSpawnSlot(AreaSpawnSlot* slot);
 
+extern Callback g_AreaStepHandlers[];
+extern u16      g_AreaAnswerMessages[];
+
 #endif

@@ -14,8 +14,6 @@ void Area_Update(s32 arg);
 
 /* The party position in 16.16 fixed point. */
 /* The state handler tables the dispatchers index. */
-/* D_801F358C */
-extern u8 g_AreaStepHandlers[];
 extern u8 D_801F35A0[];
 extern u8 D_801F35B0[];
 

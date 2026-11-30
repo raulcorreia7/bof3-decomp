@@ -18,8 +18,6 @@ extern u16         D_801F67BC[4];
 extern Callback    D_801F67C4[];
 /* D_801F67D8 */
 extern Callback    g_AreaModeHandlers[];
-/* D_801F67E0 */
-extern Callback    g_AreaStepHandlers[];
 /* D_801F67F0 */
 extern Callback    g_AreaSubStepHandlers[];
 extern u8          D_801F6800[]; /* one four-byte sprite cell per id: w, h, u0, v0 */

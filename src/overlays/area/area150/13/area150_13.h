@@ -11,7 +11,5 @@
 
 /* The request value tables indexed by the selection byte. */
 extern u16 D_801F3804[];
-/* D_801F3808 */
-extern u16 g_AreaAnswerMessages[];
 
 #endif

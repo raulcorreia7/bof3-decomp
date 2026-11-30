@@ -34,7 +34,4 @@ void Area_Update(void);
 
 #include "overlays/area/shared/world_cloud.h"
 
-/* D_801F4F64 */
-extern Callback g_AreaStepHandlers[];
-
 #endif
