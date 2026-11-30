@@ -2,6 +2,7 @@
 g_SceneOverlayHeader = { addr = 0x801F6C00, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
 g_CreditsText = { addr = 0x801F6C04, source = "Start of the scena17 strings: the staff credits text lines that begin with Presented by." }
 Scene_EnterSaveArea = { addr = 0x801F7750, type = "func", source = "resets the palette, enables area drawing and requests the end-game save area, then advances the scene mode" }
+Scene_ModeIdle_801F78D8 = { addr = 0x801F78D8, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_StartEndingXA = { addr = 0x801F80CC, type = "func", source = "starts XA stream 8, resets the stream counters and advances the scene step" }
 Scene_WaitEndingXA = { addr = 0x801F8110, type = "func", source = "waits for the ending XA stream and scene ready state, then starts the long fade out and advances the scene step" }
 Scene_EndingRollRun = { addr = 0x801F8170, type = "func", source = "advances the stage when the thread is idle, else calls Scene_UpdateEndingRoll" }
@@ -19,6 +20,7 @@ Scene_UpdateSaveMenu = { addr = 0x801F9654, type = "func", source = "updates men
 Scene_ExitToTitle = { addr = 0x801F967C, type = "func", source = "clears scene script variables, exits sound and replaces the callback with the frontend start" }
 Scene_Scenario17TestStepTrigger = { addr = 0x801F96CC, type = "func", source = "member of g_ScenarioNNHandlers (step_test or cell_test), returns 0" }
 Scene_SetPartyRyuYoungTeepoRei = { addr = 0x801F96D4, type = "func", source = "Streams the EMI family for young Ryu, Teepo and Rei, empties g_Game.party_size and joins the three with Party_MemberJoin." }
+Scene_ModeIdle_801F9720 = { addr = 0x801F9720, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 g_Scenario17Handlers = { addr = 0x801F9728, source = "The ScenarioHandlers record of scenario 17: g_ScenarioHandlers[17] points at it." }
 g_SceneStateRoutines = { addr = 0x801F97A4, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801F97D8, source = "scenario actor dispatch table" }

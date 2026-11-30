@@ -33,6 +33,7 @@ Scene_SetPartyRyuAdultMomoNinaAdult = { addr = 0x801FBD84, type = "func", source
 Party_ReplaceWithRyuReiGarr = { addr = 0x801FBDD8, type = "func", source = "Removes the three members, loads the adult Ryu, Rei and Garr archives, empties the party and joins adult Ryu." }
 Scene_JoinRei = { addr = 0x801FBE98, type = "func", source = "joins Rei to the party and restages the party palettes" }
 Scene_JoinGarr = { addr = 0x801FBEC0, type = "func", source = "joins Garr to the party and restages the party palettes" }
+Scene_ModeIdle_801FBEE8 = { addr = 0x801FBEE8, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 g_SceneEntityDispatch = { addr = 0x801FBEF0, source = "scenario entity dispatch table" }
 g_SceneActorModeRoutines = { addr = 0x801FBEFC, source = "table Scene_RunActorMode dispatches by its mode, step or sub-step index" }
 g_SceneFrameRoutines = { addr = 0x801FBF48, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }

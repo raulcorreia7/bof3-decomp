@@ -16,8 +16,9 @@ MATCH void Boss_EnemyScriptMode(s32 mode) {
     g_BossEnemyScriptModeRoutines[(u8)mode]();
 }
 
+/* Boss_DoNothing_800C18FC */
 /* func_800C18FC */
-MATCH void func_800C18FC(void) {
+MATCH void Boss_DoNothing_800C18FC(void) {
 }
 
 /* func_800C1904 */

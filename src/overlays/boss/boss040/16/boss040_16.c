@@ -37,8 +37,9 @@ MATCH void func_800C19A4(s32 mode) {
     D_800C1B9C[(u8)mode]();
 }
 
+/* Boss_DoNothing_800C19DC */
 /* func_800C19DC */
-MATCH void func_800C19DC(void) {
+MATCH void Boss_DoNothing_800C19DC(void) {
 }
 
 /* func_800C19E4 */

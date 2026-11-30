@@ -21,7 +21,7 @@ MATCH s16 Battle_RollActionDamage(u8 unused, u8 battler_index, u16 base_value, u
     damage     = (base_value * scale) / 100u;
 
     rate_variance = D_801EC2F2;
-    multiplier    = 100 - (rate_variance / 5);
+    multiplier    = PERCENT_FULL - (rate_variance / 5);
     if (multiplier < 50) {
         multiplier = 50;
     }
@@ -33,7 +33,7 @@ MATCH s16 Battle_RollActionDamage(u8 unused, u8 battler_index, u16 base_value, u
         } else {
             element_mod = Battle_GetFireResistance(battler_index, rule_mask);
         }
-        damage = (damage * element_mod) / 100;
+        damage = (damage * element_mod) / PERCENT_FULL;
     }
 
     roll   = RANDOM_MASK(7);

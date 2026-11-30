@@ -158,7 +158,8 @@ MATCH void func_801F7144(void) {
     D_801F8538.callbacks[SCN_STATE_HANDLER_FIRST + state]();
 }
 
-MATCH void func_801F7180(void) {
+/* func_801F7180 */
+MATCH void Scene_ModeIdle_801F7180(void) {
 }
 
 MATCH void func_801F7188(void) {
@@ -713,7 +714,8 @@ MATCH void Scene_RestorePalette(void) {
 
 #include "overlays/scenario/shared/Scene_ClearParty.h"
 
-MATCH void func_801F8530(void) {
+/* func_801F8530 */
+MATCH void Scene_ModeIdle_801F8530(void) {
 }
 
 /* 16 handlers at 0x801F8538. Scene_RunFrame and func_801F7144 select from
@@ -727,12 +729,12 @@ static ScenarioCallbacks D_801F8538 = {{
     Scene_ModeStart,
     func_801F6D90,
     func_801F7144,
-    func_801F7180,
+    Scene_ModeIdle_801F7180,
     func_801F7188,
     func_801F7230,
     func_801F7790,
     func_801F7CC4,
     (Callback)func_801F8398,
     Scene_ClearParty,
-    func_801F8530,
+    Scene_ModeIdle_801F8530,
 }};

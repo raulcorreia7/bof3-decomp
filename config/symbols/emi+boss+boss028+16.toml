@@ -4,7 +4,7 @@ g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word ev
 Boss_RunMode = { addr = 0x800C1804, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_InitEnemyScript = { addr = 0x800C1848, type = "func", source = "body points the enemy at its script, mode handler and steps (Boss_StartEnemyScript)" }
 Boss_RunStep = { addr = 0x800C18A0, type = "func", source = "body runs the table the task step byte selects" }
-func_800C1A08 = { addr = 0x800C1A08, type = "func", source = "empty" }
+Boss_DoNothing_800C1A08 = { addr = 0x800C1A08, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Boss_RunStep2 = { addr = 0x800C1A10, type = "func", source = "body runs the table the task step byte selects" }
 Boss_RaiseEffectPlaying = { addr = 0x800C1AA0, type = "func", source = "raises BATTLE_STATE_EFFECT_PLAYING and runs Battle_TriggerCritical and func_801E567C when func_801E30F8 is ready in boss028" }
 Boss_EnemyScriptMode = { addr = 0x800C1AF0, type = "func", source = "enemy script mode handler of the boss's first enemy, the routine Boss_InitEnemyScript passes to Boss_StartEnemyScript" }

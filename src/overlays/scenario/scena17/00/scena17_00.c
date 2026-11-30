@@ -48,7 +48,8 @@ MATCH void func_801F789C(void) {
     SYS_DISPATCH_BYTE(D_801F9748, D_80146873);
 }
 
-MATCH void func_801F78D8(void) {
+/* func_801F78D8 */
+MATCH void Scene_ModeIdle_801F78D8(void) {
 }
 
 MATCH void func_801F78E0(void) {
@@ -839,5 +840,6 @@ MATCH s32 Scene_Scenario17TestStepTrigger(void) {
 
 #include "overlays/scenario/shared/Scene_SetPartyRyuYoungTeepoRei.h"
 
-MATCH void func_801F9720(void) {
+/* func_801F9720 */
+MATCH void Scene_ModeIdle_801F9720(void) {
 }

@@ -36,8 +36,9 @@ MATCH void Boss_EnemyScriptMode(s32 mode) {
 MATCH void Boss_DoNothing(void) {
 }
 
+/* Boss_DoNothing_800C19C4 */
 /* func_800C19C4 */
-MATCH void func_800C19C4(void) {
+MATCH void Boss_DoNothing_800C19C4(void) {
 }
 
 /* On the task's mode-7 step-1 event, arms the active enemy's next action: copies the enemy's work record into a fresh battle-effect slot and seeds the slot's handler bytes. */

@@ -50,7 +50,7 @@ MATCH void Battle_BuildTurnOrder(void) {
                     D_801EB550[count].value = 1;
                 }
                 rank                    = Battle_FindLevelThreshold(g_Game.members[index].chr.level, 1);
-                D_801EB550[count].value = (s16)(D_801EB550[count].value * g_BattleTurnPriorityMultipliers[rank]) / 100;
+                D_801EB550[count].value = (s16)(D_801EB550[count].value * g_BattleTurnPriorityMultipliers[rank]) / PERCENT_FULL;
                 D_801EB550[count].value += g_Game.members[index].chr.stats.agility;
                 count++;
             }

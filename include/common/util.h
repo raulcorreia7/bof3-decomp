@@ -48,6 +48,9 @@
 /* A random value from 0 to count - 1; rand() % count, which compiles apart from a mask. */
 #define RANDOM_MOD(count)                        (rand() % (count))
 
+/* One whole as a percent: a value scaled by a rate is value * rate / PERCENT_FULL. */
+#define PERCENT_FULL                             100
+
 /* A percentage roll from 0 to 99, tested against a chance in percent. */
 #define RANDOM_PERCENT()                         RANDOM_MOD(100)
 

@@ -829,7 +829,8 @@ MATCH void func_801FA9C8(void) {
     }
 }
 
-MATCH void func_801FB374(void) {
+/* func_801FB374 */
+MATCH void Scene_ModeIdle_801FB374(void) {
 }
 
 #include "overlays/scenario/shared/Scene_DispatchActor.h"

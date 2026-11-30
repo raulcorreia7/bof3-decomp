@@ -355,7 +355,7 @@ MATCH void Fairy_GrantGift(void) {
     s32       j;
     u32       elapsed;
 
-    memcpy(buf, g_FairyGifts, 0x50);
+    memcpy(buf, g_FairyGifts, sizeof(buf));
     elapsed = g_BattleCount - g_FairyJobs[g_SceneEventState.selection].progress_anchor;
     for (i = 0; i < 20; i++) {
         if (elapsed < buf[i].num_battles) {
@@ -423,7 +423,7 @@ MATCH void Fairy_RollExploreReward(void) {
     u8              high;
     u8              low;
 
-    memcpy(buf, D_801EEC98, 12);
+    memcpy(buf, D_801EEC98, sizeof(buf));
     edp   = &g_SceneEventState.selection;
     state = g_FairyJobs[*edp].record_state;
     if (state == 3) {

@@ -508,9 +508,9 @@ MATCH u8 func_801D1EE8(void) {
     if (denominator == 0) {
         D_801DA034 = 0;
     } else if (denominator - numerator > 0) {
-        D_801DA034 = numerator * 100 / denominator;
+        D_801DA034 = numerator * PERCENT_FULL / denominator;
     } else {
-        D_801DA034 = 200 - numerator * 100 / denominator;
+        D_801DA034 = 200 - numerator * PERCENT_FULL / denominator;
     }
     {
         s32* score = &D_801DA034;
@@ -524,9 +524,9 @@ MATCH u8 func_801D1EE8(void) {
     if (denominator == 0) {
         D_801DA038 = 0;
     } else if (denominator - numerator > 0) {
-        D_801DA038 = numerator * 100 / denominator;
+        D_801DA038 = numerator * PERCENT_FULL / denominator;
     } else {
-        D_801DA038 = 200 - numerator * 100 / denominator;
+        D_801DA038 = 200 - numerator * PERCENT_FULL / denominator;
     }
     {
         s32* score = &D_801DA038;
@@ -554,9 +554,9 @@ MATCH u8 func_801D1EE8(void) {
     if (denominator == 0) {
         D_801DA040 = 0;
     } else if (denominator - numerator > 0) {
-        D_801DA040 = numerator * 100 / denominator;
+        D_801DA040 = numerator * PERCENT_FULL / denominator;
     } else {
-        D_801DA040 = 200 - numerator * 100 / denominator;
+        D_801DA040 = 200 - numerator * PERCENT_FULL / denominator;
     }
     score = &D_801DA040;
     if (*score < 0) {
@@ -565,7 +565,7 @@ MATCH u8 func_801D1EE8(void) {
 
     D_801DA044 = 0;
     D_801DA044 = g_ShisuIngredients.topping_size * 10 * D_801DA034;
-    D_801DA044 += g_ShisuIngredients.used[1] * (D_801DA038 * D_801DA03C / 100);
+    D_801DA044 += g_ShisuIngredients.used[1] * (D_801DA038 * D_801DA03C / PERCENT_FULL);
     D_801DA044 = (D_801DA044 + *score * 16) / 100;
     return D_801DA044;
 }

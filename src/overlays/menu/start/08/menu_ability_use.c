@@ -25,7 +25,7 @@ MATCH s32 Menu_Ability_RestoreHpByInt40(s32 character_index, s32 quarter_limit, 
     Character* rec;
 
     rec  = &g_Characters[character_index & BYTE_MASK];
-    step = (rec->stats.intelligence + 0x64) * 0x28 / 100;
+    step = (rec->stats.intelligence + 0x64) * 0x28 / PERCENT_FULL;
 
     if (Char_HPRestore(quarter_limit & BYTE_MASK, step & HALF_MASK, record_index & BYTE_MASK) & BYTE_MASK) {
         result = 1;
@@ -59,7 +59,7 @@ MATCH s32 Menu_Ability_RestoreHpByInt40Party(s32 character_index, s32 intelligen
     updated = 0;
     index   = 0;
     for (; index < Party_CountOrder(PARTY_ORDER_FIELD); index++) {
-        amount = (((g_Characters[character_index & BYTE_MASK].stats.intelligence + 0x64) * 0x28) / 100);
+        amount = (((g_Characters[character_index & BYTE_MASK].stats.intelligence + 0x64) * 0x28) / PERCENT_FULL);
         updated |= Char_HPRestore(g_Game.members[index].character_index, amount, slot_count & BYTE_MASK);
     }
     result = 4;
@@ -88,7 +88,8 @@ MATCH s32 Menu_Ability_RestoreHpByInt120Party(s32 caster_index, s32 target_index
             break;
         }
         i++;
-        found |= Char_HPRestore(g_Game.members[index].character_index, ((g_Characters[caster_index & BYTE_MASK].stats.intelligence + 0x64) * 0x78 / 100) & HALF_MASK, use_battle_copy & BYTE_MASK);
+        found |=
+            Char_HPRestore(g_Game.members[index].character_index, ((g_Characters[caster_index & BYTE_MASK].stats.intelligence + 0x64) * 0x78 / PERCENT_FULL) & HALF_MASK, use_battle_copy & BYTE_MASK);
     }
     result = 4;
     if (found & BYTE_MASK) {
