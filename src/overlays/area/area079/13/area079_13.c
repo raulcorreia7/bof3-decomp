@@ -94,7 +94,7 @@ MATCH static void Area_RunSubStep(void) {
 }
 
 MATCH static void func_801F2E68(void) {
-    SELF(Actor)->unk_0A  = 0x40;
+    SELF(Actor)->counter = 0x40;
     SELF(Actor)->work[1] = 1;
     g_Game.current->u.field.unk_122 -= 2;
 }
@@ -103,10 +103,10 @@ MATCH static void func_801F2EA8(void) {
     Actor* work;
 
     work = g_Self;
-    if (work->unk_0A != 0) {
-        work->pos.x.fixed += D_801F4C84[work->unk_0A & 0xF] << 11;
-        work->pos.y.fixed -= D_801F4C84[work->unk_0A & 0xF] << 11;
-        work->unk_0A -= 1;
+    if (work->counter != 0) {
+        work->pos.x.fixed += D_801F4C84[work->counter & 0xF] << 11;
+        work->pos.y.fixed -= D_801F4C84[work->counter & 0xF] << 11;
+        work->counter -= 1;
         g_GameState->u.field.unk_122 -= 2;
     } else {
         work->work[1] = 0;

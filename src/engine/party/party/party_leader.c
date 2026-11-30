@@ -23,13 +23,13 @@ MATCH void Party_LeaderStart(void) {
     Actor* pos;
 
     Actor_ClearVelocity();
-    work          = SELF(Actor);
-    work->timer   = 0;
-    work2         = SELF(Actor);
-    work->unk_18  = 0;
-    work->unk_1C  = 0;
-    work->gravity = 0;
-    work2->unk_0A = 0;
+    work           = SELF(Actor);
+    work->timer    = 0;
+    work2          = SELF(Actor);
+    work->unk_18   = 0;
+    work->unk_1C   = 0;
+    work->gravity  = 0;
+    work2->counter = 0;
 
     SELF(Actor)->work[3]      = 0;
     SELF(Actor)->option_flags = 0;
@@ -75,7 +75,7 @@ MATCH void func_801B036C(void) {
             !(Game_RequestPersonalAction() & BYTE_MASK) && !(Game_CameraLookRequest() & BYTE_MASK) && !(Game_SceneCameraRequest() & BYTE_MASK) && (g_Game.input != 0)) {
             Game_GetInput();
             SELF(Actor)->option_flags = 0;
-            SELF(Actor)->unk_0A       = 2;
+            SELF(Actor)->counter      = 2;
             SELF(Actor)->param.unk_0B = 0;
             Actor_RequestRoute(SELF(Actor)->direction);
             SELF(Actor)->header.step = 1;
@@ -100,9 +100,9 @@ MATCH void func_801B0568(void) {
     if (!GAME_SCRIPT_ACTIVE() && !(g_AreaWalkFlags & AREA_WALK_ENTRY_PENDING) && !(Game_RequestInteract() & BYTE_MASK) && !(Game_LeaderSwitchRequest() & BYTE_MASK) &&
         !(Game_MenuRequestField() & BYTE_MASK) && !(Game_RequestPersonalAction() & BYTE_MASK) && !(Game_CameraLookRequest() & BYTE_MASK) && !(Game_SceneCameraRequest() & BYTE_MASK)) {
         temp9 = SELF(Actor);
-        temp4 = temp9->unk_0A;
+        temp4 = temp9->counter;
         if (temp4 != 0) {
-            temp9->unk_0A = (temp4 - 1);
+            temp9->counter = (temp4 - 1);
             return;
         }
         if (!(Game_GetInput() & BYTE_MASK)) {

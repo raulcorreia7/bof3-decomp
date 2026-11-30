@@ -128,7 +128,7 @@ MATCH static void Area_TorchGaugeUpdate(void) {
 MATCH static void func_801F6068(void) {
     u8 count;
 
-    count = SELF(Actor)->unk_0A;
+    count = SELF(Actor)->counter;
     if (count == 0) {
         SELF(Actor)->pos.x.fixed = g_Game.members[0].pos.x.fixed;
         SELF(Actor)->pos.y.fixed = g_Game.members[0].pos.y.fixed;
@@ -137,7 +137,7 @@ MATCH static void func_801F6068(void) {
         SELF(Actor)->header.mode += 1;
         return;
     }
-    SELF(Actor)->unk_0A = count - 1;
+    SELF(Actor)->counter = count - 1;
 }
 
 #include "overlays/area/shared/Area_DrawRisingGroundQuad.h"

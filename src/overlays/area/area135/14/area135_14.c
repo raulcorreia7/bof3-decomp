@@ -879,8 +879,8 @@ MATCH static void Area_BlackShipSpawnSearchSpot(void) {
     next->pos.z.fixed = work->pos.z.fixed;
     SELF_SET(work);
     Actor_ShatterStart();
-    SELF(Actor)->unk_0A = SELF(Actor)->timer;
-    SELF(Actor)->timer  = 0;
+    SELF(Actor)->counter = SELF(Actor)->timer;
+    SELF(Actor)->timer   = 0;
     SELF(Actor)->work[1]++;
 }
 
@@ -889,14 +889,14 @@ MATCH static void func_801F5020(void) {
     u8     count;
 
     g_ScriptState->cursor -= 2;
-    work         = SELF(Actor);
-    count        = work->unk_0A;
-    work->unk_0A = count + 0xFF;
+    work          = SELF(Actor);
+    count         = work->counter;
+    work->counter = count + 0xFF;
     if (count == 0) {
         SELF(Actor)->header.flags = 0;
         SELF(Actor)->work[1]      = 0;
     } else {
-        SELF(Actor)->timer = SELF(Actor)->unk_0A;
+        SELF(Actor)->timer = SELF(Actor)->counter;
         Actor_ShatterRun(work);
         SELF(Actor)->timer = 0;
     }

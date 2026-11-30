@@ -10,7 +10,7 @@ MATCH void Actor_ResetMotion(void) {
     SELF(Actor)->work[0]           = 0;
     SELF(Actor)->active_flags      = 0;
     actor                          = SELF(Actor);
-    actor->unk_0A                  = 0;
+    actor->counter                 = 0;
     actor->timer                   = 0;
     motion                         = SELF(Actor);
     animation                      = g_CurrentActor;

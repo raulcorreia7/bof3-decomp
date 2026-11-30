@@ -427,7 +427,7 @@ MATCH static void Area_RunSubStep(void) {
 MATCH static void Area_TintStart(void) {
     SELF(Actor)->vel.x = 16384;
     Area_TintUp();
-    SELF(Actor)->unk_0A  = 7;
+    SELF(Actor)->counter = 7;
     SELF(Actor)->work[1] = 1;
     g_Game.current->u.field.unk_122 -= 2;
 }
@@ -437,9 +437,9 @@ MATCH static void Area_TintStart(void) {
 /* func_801F3EE4 */
 MATCH static void Area_TintRise(void) {
     Area_TintUp();
-    SELF(Actor)->unk_0A -= 1;
-    if (SELF(Actor)->unk_0A == 0) {
-        SELF(Actor)->unk_0A  = 8;
+    SELF(Actor)->counter -= 1;
+    if (SELF(Actor)->counter == 0) {
+        SELF(Actor)->counter = 8;
         SELF(Actor)->work[1] = 2;
     }
     g_Game.current->u.field.unk_122 -= 2;
@@ -451,10 +451,10 @@ MATCH s32 func_801F3F68(void) {
 
     actor = SELF(Actor);
     speed = actor->vel.x;
-    actor->unk_0A -= 1;
+    actor->counter -= 1;
     actor->pos.x.fixed += speed;
-    if (SELF(Actor)->unk_0A == 0) {
-        SELF(Actor)->unk_0A  = 8;
+    if (SELF(Actor)->counter == 0) {
+        SELF(Actor)->counter = 8;
         SELF(Actor)->work[1] = 3;
     }
     g_Game.current->u.field.unk_122 -= 2;
@@ -471,8 +471,8 @@ MATCH static void Area_TintDown(void) {
     g_PaletteFades[cur->palette_fade].offset.r -= 2;
     g_PaletteFades[g_Game.current->palette_fade].offset.g -= 2;
     g_PaletteFades[g_Game.current->palette_fade].offset.b -= 2;
-    SELF(Actor)->unk_0A--;
-    if (SELF(Actor)->unk_0A == 0) {
+    SELF(Actor)->counter--;
+    if (SELF(Actor)->counter == 0) {
         SELF(Actor)->work[1] = 0;
     } else {
         g_Game.current->u.field.unk_122 -= 2;

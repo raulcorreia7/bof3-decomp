@@ -616,9 +616,9 @@ MATCH static void func_801F491C(void) {
 
     if (g_ScriptVars[0] < 7) {
         work = SELF(Actor);
-        work->pos.x.fixed += D_801F6780[work->unk_0A & 0xF] << 11;
-        work->pos.y.fixed -= D_801F6780[work->unk_0A & 0xF] << 11;
-        work->unk_0A--;
+        work->pos.x.fixed += D_801F6780[work->counter & 0xF] << 11;
+        work->pos.y.fixed -= D_801F6780[work->counter & 0xF] << 11;
+        work->counter--;
         FIELD(u16, g_GameState, 0x122) -= 2;
     } else {
         other = SELF(Actor);

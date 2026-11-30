@@ -55,7 +55,7 @@ MATCH void Party_FloorDamageStart(void) {
     }
     Party_FloorDamageApply(SELF(Actor)->param.unk_0B);
     SELF(Actor)->direction = saved;
-    SELF(Actor)->unk_0A    = 8;
+    SELF(Actor)->counter   = 8;
     Script_Request(SELF(Actor)->direction);
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 8));
     SELF(Actor)->work[0]++;
@@ -77,11 +77,11 @@ MATCH void Party_FloorDamageBlink(void) {
         }
     }
     work      = SELF(Actor);
-    countdown = work->unk_0A;
+    countdown = work->counter;
     if (countdown != 0) {
-        work->unk_0A = (countdown - 1);
-        flag_work    = SELF(Actor);
-        if (flag_work->unk_0A & 0x1) {
+        work->counter = (countdown - 1);
+        flag_work     = SELF(Actor);
+        if (flag_work->counter & 0x1) {
             flag_work->header.flags = (flag_work->header.flags & ~ACTOR_FLAG_HIDDEN);
             return;
         }

@@ -14,7 +14,7 @@ MATCH static void Area_RunMode(void) {
 
 MATCH s32 func_801F2CE4(void) {
     D_801F58CE[SELF(Actor)->param.unk_0B] = SELF(SpawnedActor) - g_SpawnedActors;
-    SELF(Actor)->unk_0A                   = 0x80;
+    SELF(Actor)->counter                  = 0x80;
     SELF(Actor)->vel.x                    = 0;
     SELF(Actor)->work[3]                  = 0x1E;
     SELF(Actor)->tint.steps.delta.r       = -0x80;
@@ -22,8 +22,8 @@ MATCH s32 func_801F2CE4(void) {
 }
 
 MATCH static void func_801F2D88(void) {
-    SELF(Actor)->unk_0A = SELF(Actor)->unk_0A + SELF(Actor)->vel.x;
-    SELF(Actor)->vel.x  = 0;
+    SELF(Actor)->counter = SELF(Actor)->counter + SELF(Actor)->vel.x;
+    SELF(Actor)->vel.x   = 0;
     func_801F2E64(SELF(Actor)->work[3], 0);
 }
 
@@ -90,7 +90,7 @@ MATCH static void func_801F2E64(s32 phase, s32 semi_trans) {
     setClut(prim, 0xD0, 0x1E3);
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
 
-    setUVWH(prim, SELF(Actor)->unk_0A & 0x7, 0, 0x80, 0x10);
+    setUVWH(prim, SELF(Actor)->counter & 0x7, 0, 0x80, 0x10);
     setRGB0(prim, SELF(Actor)->tint.bytes.rgb.r, SELF(Actor)->tint.bytes.rgb.r, SELF(Actor)->tint.bytes.rgb.r);
     SetSemiTrans(prim, semi_trans & 0xFF);
     SetShadeTex(prim, 0);

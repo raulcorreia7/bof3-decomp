@@ -40,7 +40,7 @@ MATCH static void PlChar_WalkStep(void) {
         /* FAKE: retail reads SND_SEPlay as void(s32). */
         ((void (*)(s32))SND_SEPlay)(SELF(Actor)->unk_2C + 0x100);
         Script_Request((SELF(Actor)->direction - 1) / 2 + 0x42);
-        SELF(Actor)->unk_0A = 5;
+        SELF(Actor)->counter = 5;
     }
     SELF(Actor)->param.unk_0B = 0;
     SELF(Actor)->header.step++;

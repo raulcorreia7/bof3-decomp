@@ -362,7 +362,7 @@ MATCH static void Area_GaistPulsePlace(void) {
     SELF(Actor)->pos.y.fixed = TO_COORD(D_801F4405[index * 2]);
     SELF(Actor)->vel.x       = (s32)(D_801EB748 + index * 0x118);
     SELF(Actor)->timer       = 0;
-    SELF(Actor)->unk_0A      = 0;
+    SELF(Actor)->counter     = 0;
     SELF(Actor)->header.step += 1;
     Area_GaistDrawPulse(0x80, 0x40, 1, 0);
 }
@@ -483,10 +483,10 @@ MATCH static void Area_GaistDrawPulse(s32 part, s32 span, s32 phase_step, s32 of
     s32       tpage;
     s32       i;
 
-    SELF(Actor)->unk_0A += phase_step;
-    SELF(Actor)->unk_0A = (SELF(Actor)->unk_0A < 12) ? SELF(Actor)->unk_0A : SELF(Actor)->unk_0A - 12;
-    part_words[0]       = SELF(Actor)->unk_0A >> 1;
-    part_words[1]       = (part_words[0] + 2 < 6U) ? part_words[0] + 2 : part_words[0] - 4;
+    SELF(Actor)->counter += phase_step;
+    SELF(Actor)->counter = (SELF(Actor)->counter < 12) ? SELF(Actor)->counter : SELF(Actor)->counter - 12;
+    part_words[0]        = SELF(Actor)->counter >> 1;
+    part_words[1]        = (part_words[0] + 2 < 6U) ? part_words[0] + 2 : part_words[0] - 4;
     for (i = 0; i < 2; i++) {
         part_words[i] = (((u32)part << 16) | AREA_EFFECT_PART_WORD) + part_words[i];
     }

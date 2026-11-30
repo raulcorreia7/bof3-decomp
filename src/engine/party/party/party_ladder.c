@@ -196,7 +196,7 @@ MATCH void Party_LadderDownDescend(void) {
         store                   = SELF(Actor);
         store->timer            = 2;
         COORD_INT(store->pos.z) = value;
-        SELF(Actor)->unk_0A     = 0;
+        SELF(Actor)->counter    = 0;
         Script_Request((SELF(Actor)->direction == FACING_RIGHT) ? 7 : 1);
         SELF(Actor)->work[1] = 9;
     }
@@ -212,21 +212,21 @@ MATCH void Party_LadderDownDismount(void) {
     if (SELF(Actor)->timer != 0) {
         return;
     }
-    SELF(Actor)->unk_0A = (SELF(Actor)->unk_0A + 1);
+    SELF(Actor)->counter = (SELF(Actor)->counter + 1);
     if (SELF(Actor)->direction == FACING_RIGHT) {
         next_step = 7;
-        next_step -= SELF(Actor)->unk_0A;
+        next_step -= SELF(Actor)->counter;
     } else {
-        next_step = SELF(Actor)->unk_0A;
+        next_step = SELF(Actor)->counter;
         next_step += 1;
     }
     Script_Request(next_step);
-    if (SELF(Actor)->unk_0A == 4) {
+    if (SELF(Actor)->counter == 4) {
         if (SELF(Actor)->work[2] == 0) {
             g_AreaWalkFlags &= ~AREA_WALK_ENTRY_ACTIVE;
         }
         SELF(Actor)->timer       = 0;
-        SELF(Actor)->unk_0A      = 0;
+        SELF(Actor)->counter     = 0;
         SELF(Actor)->header.mode = 1;
         ACTOR_CLEAR_STEP();
         SELF(Actor)->work[0] = 0;

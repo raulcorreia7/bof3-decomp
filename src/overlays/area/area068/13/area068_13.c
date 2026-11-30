@@ -444,7 +444,7 @@ MATCH static void Area_RunSubStep(void) {
 }
 
 MATCH void func_801F3B5C(void) {
-    SELF(Actor)->unk_0A  = 0x10;
+    SELF(Actor)->counter = 0x10;
     SELF(Actor)->work[1] = 1;
     g_Game.current->u.field.unk_122 -= 2;
 }
@@ -461,7 +461,7 @@ MATCH static void Area_RunSubStep_801F3C2C(void) {
 }
 
 MATCH static void func_801F3C70(void) {
-    SELF(Actor)->unk_0A  = 0x10;
+    SELF(Actor)->counter = 0x10;
     SELF(Actor)->work[1] = 1;
     g_Game.current->u.field.unk_122 -= 2;
 }

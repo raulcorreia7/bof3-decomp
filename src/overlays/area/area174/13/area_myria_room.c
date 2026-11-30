@@ -119,9 +119,9 @@ MATCH static void func_801F4594(void) {
     record += g_ScriptState->cursor;
     if (g_ScriptVars[0] < record[2]) {
         work = SELF(Actor);
-        work->pos.x.fixed += D_801F6754[work->unk_0A & 0xF] << 11;
-        work->pos.y.fixed -= D_801F6754[work->unk_0A & 0xF] << 11;
-        work->unk_0A--;
+        work->pos.x.fixed += D_801F6754[work->counter & 0xF] << 11;
+        work->pos.y.fixed -= D_801F6754[work->counter & 0xF] << 11;
+        work->counter--;
         g_GameState->u.field.unk_122 -= 2;
     } else {
         other = SELF(Actor);

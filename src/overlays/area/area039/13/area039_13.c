@@ -7,7 +7,7 @@ MATCH static s32 Area_RunSubStep(void) {
 }
 
 MATCH void func_801F2C48(void) {
-    SELF(Actor)->unk_0A  = 0x40;
+    SELF(Actor)->counter = 0x40;
     SELF(Actor)->work[1] = 1;
     g_CurrentActor->unk_7E -= 2;
 }
@@ -16,10 +16,10 @@ MATCH void func_801F2C88(void) {
     Actor* actor;
 
     actor = SELF(Actor);
-    if (actor->unk_0A != 0) {
-        actor->pos.x.fixed += ((s8*)(D_801F4C10 + 8))[actor->unk_0A & 0xF] << 11;
-        actor->pos.y.fixed -= ((s8*)(D_801F4C10 + 8))[actor->unk_0A & 0xF] << 11;
-        actor->unk_0A -= 1;
+    if (actor->counter != 0) {
+        actor->pos.x.fixed += ((s8*)(D_801F4C10 + 8))[actor->counter & 0xF] << 11;
+        actor->pos.y.fixed -= ((s8*)(D_801F4C10 + 8))[actor->counter & 0xF] << 11;
+        actor->counter -= 1;
         g_CurrentActor->unk_7E -= 2;
     } else {
         actor->work[1] = 0;

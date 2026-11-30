@@ -7,10 +7,10 @@ MATCH static void PlChar_UpdateLinkedFacing(void) {
         SELF(Actor)->work[0] = 2;
         return;
     }
-    timer = SELF(Actor)->unk_0A;
+    timer = SELF(Actor)->counter;
     if (timer != 0) {
-        SELF(Actor)->unk_0A = timer - 1;
-        if (SELF(Actor)->unk_0A == 0) {
+        SELF(Actor)->counter = timer - 1;
+        if (SELF(Actor)->counter == 0) {
             g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_08 = SELF(Actor)->direction;
             if (SELF(Actor)->option_flags == 0) {
                 SELF(Actor)->option_flags = ACTOR_OPT_HIDDEN_ON_SPAWN;

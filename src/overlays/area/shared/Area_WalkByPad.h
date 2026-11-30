@@ -24,7 +24,7 @@
         if (g_GameStateIndex != GAME_REQUEST_IDLE) {                                                                                                  \
             return;                                                                                                                                   \
         }                                                                                                                                             \
-        if (SELF(Actor)->unk_0A != 0) {                                                                                                               \
+        if (SELF(Actor)->counter != 0) {                                                                                                              \
             return;                                                                                                                                   \
         }                                                                                                                                             \
         if (g_Game.input != 0 && !(g_Characters[g_Game.current->character_index].status & STATUS_CONFUSED)) {                                         \

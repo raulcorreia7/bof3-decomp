@@ -56,10 +56,10 @@ MATCH u8 Area_StartActorWalkTo(s32 pos_x, s32 pos_y, s32 step_count, ScriptState
     work2 = SELF(Actor);
     dz    = dist - COORD_INT(work2->pos.z);
     if (deltas->move_mode != 0) {
-        count               = count ? count : 1;
-        work2->timer        = count;
-        SELF(Actor)->unk_0A = count + 1;
-        work3               = SELF(Actor);
+        count                = count ? count : 1;
+        work2->timer         = count;
+        SELF(Actor)->counter = count + 1;
+        work3                = SELF(Actor);
         work3->header.flags |= ACTOR_FLAG_STEP_MOVE;
         work3->vel.x = dx / count;
         work3->vel.y = dy / count;
