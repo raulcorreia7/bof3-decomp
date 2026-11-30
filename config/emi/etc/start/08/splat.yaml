@@ -48,7 +48,15 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x1E0, .data, menu_config_window_data]
+      - [0x1E0, .data, menu_config_window]
+      - [0x2B0, .rodata, menu_config_window]
+  - name: data_3b
+    type: code
+    start: 0x2C8
+    vram: 0x801D0EC8
+    align: 4
+    section_order: [.data, .rodata]
+    subsegments:
       - [0x2C8, .data, menu_load_game_data]
       - [0x2E0, .rodata, menu_load_game]
   # Placement: a source shared with the earlier segment must claim its sections first.

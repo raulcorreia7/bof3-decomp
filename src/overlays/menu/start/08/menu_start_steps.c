@@ -257,15 +257,15 @@ MATCH void Menu_StartChooseCampIcon(void) {
 
     Menu_DrawClutStrip(g_WindowClut);
     saved_work                      = SELF_BYTES;
-    g_UIPanelTasks[9].v.addr.unk_0A = (s8)D_80148655;
+    g_UIPanelTasks[9].v.pick.cursor = (s8)D_80148655;
     type                            = D_801EC38C[(s8)D_80148655];
     SELF_SET(g_Game.members);
     g_UIPanelTasks[10].u.addr.unk_10 = (s16)type;
     if ((g_SaveData.return_point.pending == 0 && ((g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) || g_GameAreaId == AREA_ID_DESERT_OF_DEATH_MAP) && (func_801B6470(type) & BYTE_MASK)) ||
         (g_SaveData.return_point.pending != 0 && (func_801D2190() & BYTE_MASK))) {
-        g_UIPanelTasks[9].v.addr.unk_0C = 0;
+        g_UIPanelTasks[9].v.pick.disabled = 0;
     } else {
-        g_UIPanelTasks[9].v.addr.unk_0C = 1;
+        g_UIPanelTasks[9].v.pick.disabled = 1;
     }
     SELF_SET(saved_work);
     input = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & (PADLright | PADLleft));
@@ -298,7 +298,7 @@ MATCH void Menu_StartChooseCampIcon(void) {
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         selection = (s8*)&D_80148655;
         if (*selection == 6) {
-            if (g_UIPanelTasks[9].v.addr.unk_0C == 0) {
+            if (g_UIPanelTasks[9].v.pick.disabled == 0) {
                 func_801D21F4();
                 D_8014869C = 1;
                 /* FAKE: retail takes the step counter's address before the increment. */
@@ -371,16 +371,16 @@ MATCH void Menu_StartOpenCharacterPanels(void) {
         }
         panel = &g_UIPanelTasks[4 + index];
 
-        panel->v.addr.unk_0A = i;
+        panel->v.member.order = i;
         i += 1;
-        panel->panel         = 6;
-        panel->active        = 1;
-        panel->mode          = MENU_START_MODE_CHARACTER;
-        panel->state         = 0;
-        panel->pos.vx        = 98;
-        panel->pos.vy        = index * 0x36 + 0x3E;
-        panel->v.addr.unk_0B = 0;
-        panel->v.addr.unk_0C = 0;
+        panel->panel           = 6;
+        panel->active          = 1;
+        panel->mode            = MENU_START_MODE_CHARACTER;
+        panel->state           = 0;
+        panel->pos.vx          = 98;
+        panel->pos.vy          = index * 0x36 + 0x3E;
+        panel->v.member.row    = 0;
+        panel->v.member.shaded = 0;
     }
     panel         = &g_UIPanelTasks[7];
     panel->panel  = 6;
@@ -395,21 +395,21 @@ MATCH void Menu_StartOpenCharacterPanels(void) {
     panel->state             = 0;
     panel->active            = 1;
     panel++;
-    panel->mode          = MENU_START_MODE_CAMP_ICONS;
-    D_80148454           = 0x10;
-    D_80148456           = 0x10;
-    panel->panel         = 6;
-    panel->state         = 0;
-    panel->active        = 1;
-    panel->pos.vx        = 104;
-    panel->pos.vy        = 42;
-    D_8014849A           = 4;
-    panel->v.addr.unk_0A = 0;
-    panel->v.addr.unk_0B = 0;
-    panel->v.addr.unk_0C = 0;
-    panel->u.addr.unk_10 = 0;
-    D_80148499           = 6;
-    D_8014849B           = 0;
+    panel->mode            = MENU_START_MODE_CAMP_ICONS;
+    D_80148454             = 0x10;
+    D_80148456             = 0x10;
+    panel->panel           = 6;
+    panel->state           = 0;
+    panel->active          = 1;
+    panel->pos.vx          = 104;
+    panel->pos.vy          = 42;
+    D_8014849A             = 4;
+    panel->v.pick.cursor   = 0;
+    panel->v.pick.prev     = 0;
+    panel->v.pick.disabled = 0;
+    panel->u.addr.unk_10   = 0;
+    D_80148499             = 6;
+    D_8014849B             = 0;
     panel++;
     panel->active        = 1;
     panel->pos.vx        = 115;
@@ -651,14 +651,14 @@ MATCH void Menu_StartOpenStatsPanels(void) {
         if (index >= count) {
             break;
         }
-        panel                = &g_UIPanelTasks[12 + index];
-        panel->panel         = 6;
-        panel->mode          = MENU_START_MODE_STATS;
-        panel->state         = 2;
-        panel->active        = 1;
-        panel->pos.vx        = SCREEN_WIDTH;
-        panel->pos.vy        = g_UIPanelTasks[index + 4].pos.vy;
-        panel->v.addr.unk_0A = i;
+        panel                 = &g_UIPanelTasks[12 + index];
+        panel->panel          = 6;
+        panel->mode           = MENU_START_MODE_STATS;
+        panel->state          = 2;
+        panel->active         = 1;
+        panel->pos.vx         = SCREEN_WIDTH;
+        panel->pos.vy         = g_UIPanelTasks[index + 4].pos.vy;
+        panel->v.member.order = i;
         i += 1;
     }
     panel                                               = &g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION];
@@ -673,8 +673,8 @@ MATCH void Menu_StartOpenStatsPanels(void) {
     g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].mode  = MENU_START_MODE_CURSOR_FRAME;
     panel += 8;
     panel->active        = 0;
-    panel->v.addr.unk_0A = 0;
-    panel->v.addr.unk_0B = 1;
+    panel->v.frame.size  = 0;
+    panel->v.frame.color = 1;
 }
 
 /* func_801D2AC8 */
@@ -698,23 +698,23 @@ MATCH void Menu_StartOpenEquipmentPanel(void) {
     g_UIPanelTasks[15].state = 2;
     *panel                   = 1;
     panel += 0x24;
-    g_UIPanelTasks[15].pos.vx        = BATTLE_PARTY_STRIDE;
-    g_UIPanelTasks[15].pos.vy        = 116;
-    g_UIPanelTasks[16].mode          = 7;
-    g_UIPanelTasks[16].panel         = 6;
-    g_BattleChoicePhase              = 2;
-    g_UIPanelTasks[15].v.addr.unk_0A = D_80148656;
-    *panel                           = 1;
+    g_UIPanelTasks[15].pos.vx         = BATTLE_PARTY_STRIDE;
+    g_UIPanelTasks[15].pos.vy         = 116;
+    g_UIPanelTasks[16].mode           = 7;
+    g_UIPanelTasks[16].panel          = 6;
+    g_BattleChoicePhase               = 2;
+    g_UIPanelTasks[15].v.member.order = D_80148656;
+    *panel                            = 1;
     /* D_80148574 stays an address symbol: a g_UIPanelTasks[16] view changes the code. */
-    D_80148574                       = -100;
-    g_UIPanelTasks[16].pos.vy        = 120;
-    g_UIPanelTasks[17].mode          = 8;
-    g_UIPanelTasks[16].v.addr.unk_0A = D_80148656;
-    g_UIPanelTasks[17].panel         = 6;
-    D_80148597                       = 2;
+    D_80148574                        = -100;
+    g_UIPanelTasks[16].pos.vy         = 120;
+    g_UIPanelTasks[17].mode           = 8;
+    g_UIPanelTasks[16].v.member.order = D_80148656;
+    g_UIPanelTasks[17].panel          = 6;
+    D_80148597                        = 2;
     panel += 0x24;
-    *panel                           = 1;
-    D_80148598                       = -100;
-    g_UIPanelTasks[17].pos.vy        = 168;
-    g_UIPanelTasks[17].v.addr.unk_0A = D_80148656;
+    *panel                            = 1;
+    D_80148598                        = -100;
+    g_UIPanelTasks[17].pos.vy         = 168;
+    g_UIPanelTasks[17].v.member.order = D_80148656;
 }

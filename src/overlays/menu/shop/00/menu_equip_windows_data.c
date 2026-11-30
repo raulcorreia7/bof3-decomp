@@ -8,15 +8,15 @@ char D_801D0C98[0x44] = {
     0x25, 0x73, 0x25, 0x73, 0x82, 0x8D, 0x81, 0x40, 0x82, 0x6B, 0x82, 0x96, 0x81, 0x44, 0x25, 0x73, 0x25, 0x73, 0x00, 0x65, 0x70, 0x74,
 };
 
-char D_801D0CDC[4]               = "%3dZ";
-u8   D_801D0CE0[4]               = {0x00, 0x94, 0x08, 0x00};
-char g_MenuStatFormat[4]         = "%3d";
-char g_MenuCurrentValueFormat[8] = "%3d/   ";
-char g_MenuMaxValueFormat[8]     = "   /%3d";
-char g_MenuExperienceFormat[4]   = "%8d";
-char g_MenuExperienceBlank[12]   = "--------";
-char g_MenuZennyFormat[4]        = "%7d";
-char g_MenuNextExpBlank[8]       = "-------";
+char D_801D0CDC[4]              = "%3dZ";
+u8   D_801D0CE0[4]              = {0x00, 0x94, 0x08, 0x00};
+char g_MenuStatFormat[]         = "%3d";
+char g_MenuCurrentValueFormat[] = "%3d/   ";
+char g_MenuMaxValueFormat[]     = "   /%3d";
+char g_MenuExperienceFormat[]   = "%8d";
+char g_MenuExperienceBlank[12]  = "--------";
+char g_MenuZennyFormat[]        = "%7d";
+char g_MenuNextExpBlank[]       = "-------";
 
 /* The ten formation layouts the party formation menu offers (Menu_DrawFormationPreview copies them to the stack). */
 FormationLayout g_MenuFormations[FORMATION_COUNT] = {

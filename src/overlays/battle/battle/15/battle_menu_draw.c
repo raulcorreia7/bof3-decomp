@@ -39,8 +39,8 @@ MATCH void Battle_ApPanelOpen(void) {
     u8  j;
     u32 slot;
 
-    g_UIPanelCurrent->v.ap.w = 0x18;
-    g_UIPanelCurrent->v.ap.h = 0x11;
+    g_UIPanelCurrent->v.gauge.w = 0x18;
+    g_UIPanelCurrent->v.gauge.h = 0x11;
     for (i = 0; i < 18; i++) {
         D_800B7088[i][0] = 0;
     }
@@ -119,10 +119,10 @@ MATCH void Battle_DrawApPanel(void) {
     s32  entry_index;
     /* FAKE: pin shared fourth argument in a3. */
     FAKE_REG(s32, selection, "a3");
-    Battle_DrawPanelFrame(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.ap.w, g_UIPanelCurrent->v.ap.h);
+    Battle_DrawPanelFrame(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.gauge.w, g_UIPanelCurrent->v.gauge.h);
 
     style = &g_WindowStyle;
-    UI_WindowDraw((u16)(g_UIPanelCurrent->pos.vx + 6u), (u16)(g_UIPanelCurrent->pos.vy + 33u), (u16)(g_UIPanelCurrent->v.ap.w * 8u - 15u), (u16)(g_UIPanelCurrent->v.ap.h * 8u - 39u), 0, *style);
+    UI_WindowDraw((u16)(g_UIPanelCurrent->pos.vx + 6u), (u16)(g_UIPanelCurrent->pos.vy + 33u), (u16)(g_UIPanelCurrent->v.gauge.w * 8u - 15u), (u16)(g_UIPanelCurrent->v.gauge.h * 8u - 39u), 0, *style);
 
     UI_WindowDraw((u16)(g_UIPanelCurrent->pos.vx + 54u), (u16)(g_UIPanelCurrent->pos.vy + 6u), 72, 24, 0, *style);
 
@@ -706,8 +706,8 @@ MATCH void Battle_AbilityListPanelSlideIn(void) {
 MATCH void Battle_RunEquipComparePanel(void) {
     g_BattleEquipComparePanelStepRoutines[BATTLE_PANEL_TASK->state]();
     /* FAKE: retail reads g_CharSlot as u8[]. */
-    Battle_DrawEquipCompareWindow(((u8*)g_CharSlot)[g_PartyBattleOrder[g_UIPanelCurrent->v.addr.unk_0C]], (u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, ((s32*)g_UIPanelCurrent)[8],
-                                  BATTLE_PANEL_TASK->cursor, g_UIPanelCurrent);
+    Battle_DrawEquipCompareWindow(((u8*)g_CharSlot)[g_PartyBattleOrder[g_UIPanelCurrent->v.selection.member]], (u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy,
+                                  g_UIPanelCurrent->item_table, BATTLE_PANEL_TASK->cursor, g_UIPanelCurrent);
 }
 
 /* func_800B23B8 */
@@ -767,7 +767,7 @@ MATCH void UI_PanelSlideLeft(void) {
 /* func_800B258C */
 MATCH void Battle_RunUseEquipPanel(void) {
     MenuPanelTask* task = g_UIPanelCurrent;
-    Battle_DrawUseEquipBoxes(task->pos.vx, task->pos.vy, task->v.addr.unk_0B);
+    Battle_DrawUseEquipBoxes(task->pos.vx, task->pos.vy, task->v.selection.selected);
 }
 
 /* The battle copy of the menu inventory panel: seven visible lines and a shorter frame, without the vital-tab marks. */
@@ -1052,11 +1052,11 @@ MATCH void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, s32 patch, u8 h
     task->u.addr.unk_10           = 0;
     for (i = 0; i < EQUIP_SLOT_COUNT; i++) {
         record = Item_GetRecord(s_BattlePanelEquipTables.slot_categories[i], items[i]);
-        shade  = (i == task->v.addr.unk_0B) ? UI_TEXT_HIGHLIGHT : UI_TEXT_NORMAL;
+        shade  = (i == task->v.selection.selected) ? UI_TEXT_HIGHLIGHT : UI_TEXT_NORMAL;
         if ((task->flags & 2) != 0) {
             if ((Item_PassesTest(ITEM_TEST_SELECTABLE, g_CharSlot[g_PartyBattleOrder[(s8)D_80148656]], s_BattlePanelEquipTables.slot_categories[i], items[i]) & BYTE_MASK) == 0) {
                 shade = UI_TEXT_DIM;
-            } else if (i == task->v.addr.unk_0A) {
+            } else if (i == task->v.selection.cursor) {
                 task->u.addr.unk_10 = (s_BattlePanelEquipTables.slot_categories[i] << 8) + items[i];
             }
         }
@@ -1064,12 +1064,12 @@ MATCH void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, s32 patch, u8 h
             UI_IconDraw((u16)(left + 6), (u16)(draw_y + 2), s_BattlePanelEquipTables.slot_icons[i], 1);
             UI_TextDraw((s16)(left + 0x11), (s16)draw_y, UI_TEXT_DIM, Game_ReadCommand(record) & BYTE_MASK, record);
         }
-        if (i == task->v.addr.unk_0B || i == task->v.addr.unk_0A) {
+        if (i == task->v.selection.selected || i == task->v.selection.cursor) {
             draw_y -= 2;
         }
         UI_IconDraw((u16)(left + 6), (u16)(draw_y + 2), s_BattlePanelEquipTables.slot_icons[i], shade == UI_TEXT_DIM);
         UI_TextDraw((s16)(left + 0x11), (s16)draw_y, shade, Game_ReadCommand(record) & BYTE_MASK, record);
-        if (i == task->v.addr.unk_0B || i == task->v.addr.unk_0A) {
+        if (i == task->v.selection.selected || i == task->v.selection.cursor) {
             draw_y += 2;
         }
         draw_y += 13;

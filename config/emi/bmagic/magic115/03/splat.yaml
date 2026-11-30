@@ -17,4 +17,6 @@ segments:
     align: 4
     subsegments:
       - [0xCBC, bin, g_BMagicEffectModeRoutines]
+      - [0xCC0, bin, g_BMagicRemedyOrbitRoutines]
+      - [0xCD0, bin, g_BMagicRemedyMoteRoutines]
   - [0xCE4]

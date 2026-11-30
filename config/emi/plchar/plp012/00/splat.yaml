@@ -21,4 +21,11 @@ segments:
     align: 4
     subsegments:
       - [0x1980, bin, g_PlCharRyuRouteModeStepRoutines]
+      - [0x198C, bin, g_PlCharWalkProbeModeRoutines]
+      - [0x1998, bin, g_PlCharNinaRouteModeRoutines]
+      - [0x19A4, bin, g_PlCharSpawnedActorTurnModeRoutines]
+      - [0x19AC, bin, g_PlCharGarrRouteModeRoutines]
+      - [0x19B8, bin, g_PlCharGarrFieldTaskModeRoutines]
+      - [0x19C0, bin, g_PlCharRouteModeRoutines]
+      - [0x19CC, bin, g_PlCharCharacterModeRoutines]
   - [0x19D8]

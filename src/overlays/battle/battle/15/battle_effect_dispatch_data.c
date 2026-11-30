@@ -9,14 +9,12 @@ static u8     s_gap_800969C4[32]                  = {
 };
 ModeRoutines5 g_BattleChoicePanelModeRoutines = {Battle_RunApPanelStep, Battle_RunChoiceBoxesStep, Battle_RunGeneListStep, Battle_RunCommandListStep, Battle_RunCommandGridStep};
 StepRoutines3 g_BattleApPanelStepRoutines     = {Battle_ApPanelOpen, Battle_ApPanelSlideIn, Battle_ApPanelSlideOut};
-volatile u8   D_80096A04[4]                   = {0x25, 0x32, 0x64, 0x00};
+volatile u8   D_80096A04[4]                   = "%2d";
 StepRoutines3 g_BattleChoiceBoxesStepRoutines = {Battle_ChoiceBoxesOpen, Battle_ChoiceBoxesSlideIn, Battle_ChoiceBoxesSlideOut};
 StepRoutines5 g_BattleGeneListStepRoutines    = {Battle_GeneListOpen, Battle_GeneListSlideIn, Battle_GeneListSlideOut, Battle_GeneListSlideLeft, Battle_GeneListSlideRight};
-static u8     s_gap_80096A28[12]              = {
-    0x25, 0x64, 0x00, 0x00, 0x41, 0x50, 0x25, 0x32, 0x64, 0x00, 0x00, 0x00,
-};
+static char   s_BattleFormatCount[4]          = "%d";
+static char   s_BattleFormatAp[8]             = "AP%2d";
 StepRoutines3 g_BattleCommandListStepRoutines = {Battle_CommandListOpen, Battle_CommandListSlideIn, Battle_CommandListSlideOut};
 StepRoutines3 g_BattleCommandGridStepRoutines = {Battle_CommandGridOpen, Battle_CommandGridSlideIn, Battle_CommandGridSlideOut};
-static u8     s_gap_80096A4C[16]              = {
-    0x25, 0x33, 0x64, 0x2F, 0x25, 0x33, 0x64, 0x00, 0x25, 0x33, 0x64, 0x00, 0x00, 0x00, 0x00, 0x00,
-};
+static char   s_BattleFormatCurrentMax[8]     = "%3d/%3d";
+static char   s_BattleFormatValue[8]          = "%3d";

@@ -25,4 +25,13 @@ segments:
     align: 4
     subsegments:
       - [0x2458, bin, g_PlCharRyuRouteModeStepRoutines]
+      - [0x2464, bin, g_PlCharWalkProbeModeRoutines]
+      - [0x2470, bin, g_PlCharMomoRouteModeRoutines]
+      - [0x247C, bin, g_PlCharLinkSlotModeRoutines]
+      - [0x2488, bin, g_PlCharPecoRouteModeRoutines]
+      - [0x2494, bin, g_PlCharPersonalActionModeRoutines]
+      - [0x249C, bin, g_PlCharPersonalActionSubModeRoutines]
+      - [0x24B0, bin, g_PlCharFacingTurnSubModeRoutines]
+      - [0x24BC, bin, g_PlCharRouteModeRoutines]
+      - [0x24C8, bin, g_PlCharCharacterModeRoutines]
   - [0x24D4]

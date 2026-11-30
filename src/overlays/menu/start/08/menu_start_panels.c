@@ -25,10 +25,10 @@ MATCH void Menu_DrawCharacterPanel(MenuPanelTask* task) {
     u8* order;
 
     table = g_PartyFieldOrder;
-    order = table + task->v.addr.unk_0B * 3;
-    Menu_DrawCharacterWindow((u16)task->pos.vx, (u16)task->pos.vy, g_CharSlot[order[task->v.addr.unk_0A]], task->v.addr.unk_0C, 0);
+    order = table + task->v.member.row * 3;
+    Menu_DrawCharacterWindow((u16)task->pos.vx, (u16)task->pos.vy, g_CharSlot[order[task->v.member.order]], task->v.member.shaded, 0);
     GFX_AddDrawMode(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
-    Menu_DrawPanelIcon((task->pos.vx + 9) & HALF_MASK, (task->pos.vy + 5) & HALF_MASK, (task->v.addr.unk_0A + 3) & BYTE_MASK, 0x1E, (GetClut(16, STAGE_PALETTE_Y) & HALF_MASK), 128);
+    Menu_DrawPanelIcon((task->pos.vx + 9) & HALF_MASK, (task->pos.vy + 5) & HALF_MASK, (task->v.member.order + 3) & BYTE_MASK, 0x1E, (GetClut(16, STAGE_PALETTE_Y) & HALF_MASK), 128);
 }
 
 /* func_801E8EA8 */
@@ -178,23 +178,23 @@ MATCH void Menu_DrawCampIcons(void) {
     u16 grow;
     u16 cur;
 
-    if (g_UIPanelCurrent->v.addr.unk_0B != g_UIPanelCurrent->v.addr.unk_0A) {
+    if (g_UIPanelCurrent->v.pick.prev != g_UIPanelCurrent->v.pick.cursor) {
         ((s16*)g_UIPanelCurrent)[8] = 0;
     }
     if (((s16*)g_UIPanelCurrent)[8] < 3) {
         ((s16*)g_UIPanelCurrent)[8]++;
     }
     for (i = 0; (u8)i < 7; i++) {
-        if ((u8)i != g_UIPanelCurrent->v.addr.unk_0A) {
+        if ((u8)i != g_UIPanelCurrent->v.pick.cursor) {
             UI_IconDrawCell(s_CampMenuPanelIds[(u8)i], ((u16)g_UIPanelCurrent->pos.vx + (u8)i * 16) & HALF_MASK, (u16)g_UIPanelCurrent->pos.vy, UI_ICON_CELL_SIZE, UI_ICON_CELL_SIZE,
-                            ((u8)i == 6 && g_UIPanelCurrent->v.addr.unk_0C) ? 0x40 : 0x80);
+                            ((u8)i == 6 && g_UIPanelCurrent->v.pick.disabled) ? 0x40 : 0x80);
         }
     }
-    cur  = g_UIPanelCurrent->v.addr.unk_0A;
+    cur  = g_UIPanelCurrent->v.pick.cursor;
     grow = g_UIPanelCurrent->u.icons.grow;
     UI_IconDrawCell(s_CampMenuPanelIds[(u8)cur], ((u16)g_UIPanelCurrent->pos.vx + cur * 0x10 - grow) & HALF_MASK, ((u16)g_UIPanelCurrent->pos.vy - grow) & HALF_MASK, (grow * 2 + 0x10) & BYTE_MASK,
-                    (grow * 2 + 0x10) & BYTE_MASK, (g_UIPanelCurrent->v.addr.unk_0A == 6 && g_UIPanelCurrent->v.addr.unk_0C) ? 0x40 : 0x80);
-    g_UIPanelCurrent->v.addr.unk_0B = g_UIPanelCurrent->v.addr.unk_0A;
+                    (grow * 2 + 0x10) & BYTE_MASK, (g_UIPanelCurrent->v.pick.cursor == 6 && g_UIPanelCurrent->v.pick.disabled) ? 0x40 : 0x80);
+    g_UIPanelCurrent->v.pick.prev = g_UIPanelCurrent->v.pick.cursor;
 }
 
 /* func_801E94D4 */
@@ -400,11 +400,9 @@ MATCH void UI_PanelSlideInTaskTop_801E9D58(void) {
 /* func_801E9D98 */
 MATCH void Menu_CursorFramePanel(void) {
     MenuPanelTask* panel;
-    u8*            bytes;
 
     panel = g_UIPanelCurrent;
-    bytes = (u8*)panel;
-    Menu_DrawCursorFrame(panel->pos.vx, panel->pos.vy, g_MenuStartCursorFrames[bytes[0xA]].w, g_MenuStartCursorFrames[bytes[0xA]].h, bytes[0xB], 6);
+    Menu_DrawCursorFrame(panel->pos.vx, panel->pos.vy, g_MenuStartCursorFrames[panel->v.frame.size].w, g_MenuStartCursorFrames[panel->v.frame.size].h, panel->v.frame.color, 6);
 }
 
 /* Panel handler table and draw helpers owned by this overlay. */
@@ -548,8 +546,8 @@ MATCH void func_801EA1F0(MenuPanelTask* task) {
 MATCH void Menu_EquipComparePanel(void) {
     g_MenuStartEquipCompareStepRoutines[g_UIPanelCurrent->state]();
     /* FAKE: retail reads g_CharSlot as u8[]. */
-    Menu_DrawEquipCompareWindow(((u8*)g_CharSlot)[g_PartyFieldOrder[g_UIPanelCurrent->v.addr.unk_0C]], (u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, (u8*)g_UIPanelCurrent->item_table,
-                                g_UIPanelCurrent->flags, g_UIPanelCurrent);
+    Menu_DrawEquipCompareWindow(((u8*)g_CharSlot)[g_PartyFieldOrder[g_UIPanelCurrent->v.selection.member]], (u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy,
+                                (u8*)g_UIPanelCurrent->item_table, g_UIPanelCurrent->flags, g_UIPanelCurrent);
 }
 
 /* func_801EA598 */

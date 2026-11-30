@@ -18,5 +18,7 @@ segments:
     vram: 0x801F11F4
     align: 4
     subsegments:
-      - [0x25F4, bin, func_801F11F4]
+      - [0x25F4, bin, magic114_03_data_2]
+      - [0x261C, bin, g_BMagicEffectModeRoutines]
+      - [0x2630, bin, magic114_03_data]
   - [0x2644]

@@ -5,6 +5,28 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 #include "sys/actor.h"
 
+/* The config rows' option labels, then the button-row table and the six caption rows (a length byte, then the text). */
+static char s_ConfigLabelMsgSpeed[12]   = "Msg" T_SP "Speed";
+static char s_ConfigLabelWindowClr[12]  = "Window" T_SP "Clr";
+static char s_ConfigLabelBackground[12] = "Background";
+static char s_ConfigLabelSound[8]       = "Sound";
+static char s_ConfigLabelAutorun[]      = "Autorun";
+static char s_ConfigLabelController[12] = "Controller";
+static u8   s_ConfigButtonRows[8]       = {0, 1, 6, 2, 3, 4, 0, 0};
+static char s_ConfigCaptionRows[6][21]  = {"\x05"
+                                           "Speak",
+                                           "\x04"
+                                           "Move",
+                                           "\x06"
+                                           "Action",
+                                           "\x04"
+                                           "Menu",
+                                           "\x04"
+                                           "View",
+                                           "\x06"
+                                           "Change"};
+static u8   s_ConfigRowFlags[8]         = {0x0C, 0x0C, 0x0E, 0x09, 0x08, 0x0C, 0x0C, 0x00};
+
 MATCH void func_801E2668(s32 icon_type, s32 icon_x, s32 icon_y) {
     Menu_DrawCommandRow(icon_x, icon_y, 6, icon_type & BYTE_MASK, g_WindowStyle);
 }
@@ -196,26 +218,25 @@ INCLUDE_ASM(Menu_DrawButtonConfigRow);
 
 /* func_801E30FC */
 MATCH void Menu_DrawButtonCaption(u16 caption_x, u16 caption_y, s32 flags) {
-    u8 data[24];
+    char data[8][3] = {"\x80", "\x81", "\x82", "\x83", "L", "R", "1", "2"};
     /* FAKE: retail keeps the row y in s0. */
     FAKE_REG(u16, y, "s0");
 
-    memcpy(data, s_RowCaptionTags, 0x18);
     y = caption_y;
     if (flags & 0x20) {
-        UI_TextDraw(caption_x + 6, y + 1, UI_TEXT_HIGHLIGHT, 3, data);
+        UI_TextDraw(caption_x + 6, y + 1, UI_TEXT_HIGHLIGHT, 3, data[0]);
     } else if (flags & 0x40) {
-        UI_TextDraw(caption_x + 6, y + 1, 1, 3, (data + 3));
+        UI_TextDraw(caption_x + 6, y + 1, 1, 3, data[1]);
     } else if (flags & 0x10) {
-        UI_TextDraw(caption_x + 6, y + 1, 6, 3, (data + 6));
+        UI_TextDraw(caption_x + 6, y + 1, 6, 3, data[2]);
     } else if (flags & 0x80) {
-        UI_TextDraw(caption_x + 6, y + 1, 5, 3, (data + 9));
+        UI_TextDraw(caption_x + 6, y + 1, 5, 3, data[3]);
     } else if (flags & 0x4) {
-        UI_TextDraw(caption_x + 4, y + 1, 0, 3, (data + 0xC));
-        UI_TextDrawString(caption_x + 12, y + 5, 0, 1, data + 0x12);
+        UI_TextDraw(caption_x + 4, y + 1, 0, 3, data[4]);
+        UI_TextDrawString(caption_x + 12, y + 5, 0, 1, data[6]);
     } else if (flags & 0x8) {
-        UI_TextDraw(caption_x + 4, y + 1, 0, 3, (data + 0xF));
-        UI_TextDrawString(caption_x + 12, y + 5, 0, 1, data + 0x12);
+        UI_TextDraw(caption_x + 4, y + 1, 0, 3, data[5]);
+        UI_TextDrawString(caption_x + 12, y + 5, 0, 1, data[6]);
     } else if (flags & 0x100) {
         GFX_AddDrawMode(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
         y = (y + 3) & HALF_MASK;
