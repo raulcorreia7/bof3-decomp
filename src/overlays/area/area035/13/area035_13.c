@@ -18,7 +18,7 @@ MATCH static void Area_StartChoice3(void) {
 
 MATCH static void func_801F2D54(void) {
     ((Actor*)g_CurrentActor)->interaction_flags = (((Actor*)g_CurrentActor)->interaction_flags & 0xFE);
-    *SELF(s8)                        = 0;
+    *SELF(s8)                                   = 0;
 }
 
 /* Payload data after the last function. */

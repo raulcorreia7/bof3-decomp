@@ -33,7 +33,7 @@ MATCH void func_801F2CF0(void) {
     if (g_PadStates[0].held != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
         SYS_ToggleFlag(g_SceneEventFlags, 79);
-        SELF(Actor)->timer = 0x3C;
+        SELF(Actor)->timer       = 0x3C;
         SELF(Actor)->header.mode = 3;
     }
 }
