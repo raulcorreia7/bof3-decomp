@@ -1,5 +1,10 @@
 ["emi/world04/area199/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunSceneMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by g_AreaSceneMode" }
+Area_DrawBackdrop = { addr = 0x801F2E80, type = "func", source = "Draws the area backdrop: the two opening panels then the cell sprites of the payload table." }
+Area_DrawMemberTrails = { addr = 0x801F3398, type = "func", source = "Stages each member's walked cells and draws both trail rows at every live cell." }
+Area_DrawRisingGlow = { addr = 0x801F36DC, type = "func", source = "Draws a disc that grows and brightens with the timer and four closing rings." }
+Area_DrawShadedRing = { addr = 0x801F3AB0, type = "func", source = "Draws a shaded ring around a screen position." }
+Area_DrawLightPillar = { addr = 0x801F400C, type = "func", source = "Draws the two-panel light pillar, two full-texture quads per band." }
 Area_AnswerPickStep = { addr = 0x801F4478, type = "func", source = "idle selection picks the scenario step" }
 g_Area199TrailCells = { addr = 0x801F54D0, type = "Area199TrailCell", size = 0xC0, alias = true, source = "D_801F54D0 as records: 32 trail slots of the two members, each x, y and the tile flag, that func_801F3398 stages and draws." }

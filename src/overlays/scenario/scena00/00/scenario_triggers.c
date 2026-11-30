@@ -125,7 +125,7 @@ MATCH void func_801FB924(void) {
             s16  magnitude;
             s32* counter;
 
-            D_1F800010                = (s16*)(((AreaLoad*)g_AreaLoads[g_GameAreaId])->unk_0C + 0x12);
+            D_1F800010                = (s16*)(((AreaLoad*)g_AreaLoads[g_GameAreaId])->route_points + 0x12);
             D_1F800010[0]             = RANDOM_MASK(0x7) - 3;
             D_1F800010[magnitude = 1] = RANDOM_MASK(0x7) - 3;
             camera                    = D_1F800010;
@@ -179,7 +179,7 @@ MATCH static void func_801FBE88(void) {
     u16* pad;
 
     pad           = &g_PadStates[0].pressed;
-    D_1F800010    = (s16*)(((AreaLoad*)g_AreaLoads[g_GameAreaId])->unk_0C + 0x12);
+    D_1F800010    = (s16*)(((AreaLoad*)g_AreaLoads[g_GameAreaId])->route_points + 0x12);
     D_1F800010[0] = 0;
     if ((*pad & PADLright) != 0u) {
         D_1F800010[0] += 2;

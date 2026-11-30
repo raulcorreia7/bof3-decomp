@@ -2,7 +2,7 @@
 #include "area040_13.h"
 
 static s32  func_801F2E78(void);
-static void func_801F37D4(void);
+static void Area_DrawMarkedCellQuads(void);
 static void func_801F369C(void);
 static void func_801F372C(s32 pos0, s32 pos1);
 static s32  func_801F3570(void);
@@ -229,7 +229,7 @@ MATCH void func_801F3254(void) {
                 *input                       = held & 0xFFF;
                 *input |= D_801F4984[held >> 12] << 12;
             }
-            func_801F37D4();
+            Area_DrawMarkedCellQuads();
             break;
     }
     if (g_GameAreaId != AREA_ID_MOMO_TOWER_FIRST_FLOOR || g_SceneEventState.step == 10 || g_GameCellType != 6) {
@@ -349,7 +349,8 @@ MATCH static void func_801F372C(s32 pos0, s32 pos1) {
 }
 
 /* Each 4x4 cell with code 0x50 and a cell id gets a flat quad at its corners, grey pulsing with the frame. */
-MATCH static void func_801F37D4(void) {
+/* func_801F37D4 */
+MATCH static void Area_DrawMarkedCellQuads(void) {
     POLY_F4* prim;
     s32      shade;
     s32      id;

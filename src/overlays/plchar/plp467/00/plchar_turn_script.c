@@ -4,7 +4,7 @@
 
 /* func_801CE404 */
 MATCH static void PlChar_RunReiRouteMode(void) {
-    D_801D03AC[SELF(Actor)->header.step]();
+    g_PlCharReiRouteModeHandlers[SELF(Actor)->header.step]();
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurn.h"

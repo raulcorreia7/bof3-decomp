@@ -1,9 +1,9 @@
 /* area199: one source file; the bytes show no boundary inside this image. */
 #include "area199_13.h"
 
-static void func_801F3398(void);
-static void func_801F400C(void);
-static void func_801F36DC(void);
+static void Area_DrawMemberTrails(void);
+static void Area_DrawLightPillar(void);
+static void Area_DrawRisingGlow(void);
 static void func_801F2E14(void);
 
 /* func_801F2C04 */
@@ -12,8 +12,8 @@ MATCH static s32 Area_RunSceneMode(void) {
 
     handler = D_801F44B8[g_AreaSceneMode];
     handler();
-    func_801F3398();
-    func_801F400C();
+    Area_DrawMemberTrails();
+    Area_DrawLightPillar();
 }
 
 MATCH static void func_801F2C50(void) {
@@ -27,11 +27,11 @@ MATCH void func_801F2C7C(void) {
 
     x                        = SELF(Actor)->pos.x.fixed - ((g_FrameCount & 0x3) < 1);
     SELF(Actor)->pos.x.fixed = x;
-    func_801F2E80(x);
+    Area_DrawBackdrop(x);
 }
 
 MATCH s32 func_801F2CC0(void) {
-    func_801F2E80(0);
+    Area_DrawBackdrop(0);
 }
 
 MATCH static void func_801F2CE0(void) {
@@ -39,14 +39,14 @@ MATCH static void func_801F2CE0(void) {
     s32    y     = actor->pos.y.fixed;
 
     if (y > 256) {
-        func_801F36DC();
+        Area_DrawRisingGlow();
     } else if (y > 128) {
-        func_801F36DC();
+        Area_DrawRisingGlow();
         SELF(Actor)->pos.y.fixed += 2;
     } else {
         actor->pos.y.fixed = y > 96 ? y + 2 : y + 1;
     }
-    func_801F2E80(SELF(Actor)->pos.y.fixed);
+    Area_DrawBackdrop(SELF(Actor)->pos.y.fixed);
 }
 
 MATCH static void func_801F2D7C(void) {
@@ -101,7 +101,8 @@ MATCH static void func_801F2E14(void) {
 
 /* Draws the area backdrop: the two opening panels, then the cell sprites of the payload table,
  * scrolled by y_offset. */
-MATCH void func_801F2E80(s32 y_offset) {
+/* func_801F2E80 */
+MATCH void Area_DrawBackdrop(s32 y_offset) {
     RECT*     window;
     POLY_FT4* prim;
     s32       i;
@@ -162,7 +163,8 @@ MATCH void func_801F2E80(s32 y_offset) {
 #define AREA199_TRAIL_PART_WORD ((0x2580u << 16) | 0x8000u)
 
 /* Stages each member's walked cells and draws both trail rows at every live cell. */
-MATCH static void func_801F3398(void) {
+/* func_801F3398 */
+MATCH static void Area_DrawMemberTrails(void) {
     POLY_FT4* prim;
     POLY_FT4* quad;
     POLY_FT4* below;
@@ -213,7 +215,8 @@ MATCH static void func_801F3398(void) {
 }
 
 /* Draws the rising glow: a disc that grows and brightens with the timer and four rings that close in on it. */
-MATCH static void func_801F36DC(void) {
+/* func_801F36DC */
+MATCH static void Area_DrawRisingGlow(void) {
     s32 radius;
     s32 size;
 
@@ -240,14 +243,15 @@ MATCH static void func_801F36DC(void) {
     size = SELF(Actor)->timer * 12;
     size = MIN(0x30, size);
 
-    func_801F3AB0(0x82 + rsin(0x100) * (0x10E - SELF(Actor)->timer * 9) / ONE, SELF(Actor)->timer + 0xA + rcos(0x100) * (0x10E - SELF(Actor)->timer * 9) / ONE, 0x40, size);
-    func_801F3AB0(0x82 + rsin(0x100) * (0xF0 - SELF(Actor)->timer * 8) / ONE, SELF(Actor)->timer + 0xA + rcos(0x100) * (0xF0 - SELF(Actor)->timer * 8) / ONE, 0x20, size);
-    func_801F3AB0(0x82 + rsin(0x100) * (0xB4 - SELF(Actor)->timer * 6) / ONE, SELF(Actor)->timer + 0xA + rcos(0x100) * (0xB4 - SELF(Actor)->timer * 6) / ONE, 8, size);
-    func_801F3AB0(0x82 + rsin(0x100) * (0x78 - SELF(Actor)->timer * 4) / ONE, SELF(Actor)->timer + 0xA + rcos(0x100) * (0x78 - SELF(Actor)->timer * 4) / ONE, 0x10, size);
+    Area_DrawShadedRing(0x82 + rsin(0x100) * (0x10E - SELF(Actor)->timer * 9) / ONE, SELF(Actor)->timer + 0xA + rcos(0x100) * (0x10E - SELF(Actor)->timer * 9) / ONE, 0x40, size);
+    Area_DrawShadedRing(0x82 + rsin(0x100) * (0xF0 - SELF(Actor)->timer * 8) / ONE, SELF(Actor)->timer + 0xA + rcos(0x100) * (0xF0 - SELF(Actor)->timer * 8) / ONE, 0x20, size);
+    Area_DrawShadedRing(0x82 + rsin(0x100) * (0xB4 - SELF(Actor)->timer * 6) / ONE, SELF(Actor)->timer + 0xA + rcos(0x100) * (0xB4 - SELF(Actor)->timer * 6) / ONE, 8, size);
+    Area_DrawShadedRing(0x82 + rsin(0x100) * (0x78 - SELF(Actor)->timer * 4) / ONE, SELF(Actor)->timer + 0xA + rcos(0x100) * (0x78 - SELF(Actor)->timer * 4) / ONE, 0x10, size);
 }
 
 /* Draws a shaded ring around a screen position. */
-MATCH static void func_801F3AB0(s32 x, s32 y, s32 radius, s32 shade) {
+/* func_801F3AB0 */
+MATCH static void Area_DrawShadedRing(s32 x, s32 y, s32 radius, s32 shade) {
     POLY_G4* quad;
     s32      i;
 
@@ -297,7 +301,8 @@ MATCH static void func_801F3EA0(s32 x, s32 y, s32 radius, u8 shade) {
 }
 
 /* Draws the two-panel light pillar: two full-texture quads per band, sliding down as the step grows. */
-MATCH static void func_801F400C(void) {
+/* func_801F400C */
+MATCH static void Area_DrawLightPillar(void) {
     RECT*     window;
     POLY_FT4* prim;
     s32       shade[2];

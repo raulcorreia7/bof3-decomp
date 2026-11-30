@@ -13,8 +13,9 @@
 #define LOGO_WORK_BASE 0x8003B800 /* the work area Logo_Init carves at +0x2D00/+0xA500/+0x10480 */
 
 /* Data, in address order. */
-extern u_long       D_801D8BB0;    /* CAPCOM30.STR base LBA used by the LOGO.EXE scheduler */
-extern u32          jtbl_801EB430; /* start of the BSS __SN_ENTRY_POINT clears */
+extern u32          g_LogoStreamOffsets[884]; /* ascending sector offsets of the logo movie, no reader in C */
+extern u_long       D_801D8BB0;               /* CAPCOM30.STR base LBA used by the LOGO.EXE scheduler */
+extern u32          jtbl_801EB430;            /* start of the BSS __SN_ENTRY_POINT clears */
 extern u8           D_801EB440;
 extern u_long*      D_801EB444;
 extern s32          D_801EB448;

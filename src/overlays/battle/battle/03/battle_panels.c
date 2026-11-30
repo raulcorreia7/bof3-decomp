@@ -15,8 +15,8 @@ MATCH void Battle_DrawPartyPanel(s16 x, s16 y) {
     u8  b;
 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
-    Battle_DrawPanelShape(x, y, ((g_Battle.party_count * 2) + 0xA) & 0xFE, 1);
-    Battle_DrawPanelShape(x, (s16)(y + 0x18), ((g_Battle.party_count * 2) + 0xB) & BYTE_MASK, 1);
+    Battle_DrawFrameBevel(x, y, ((g_Battle.party_count * 2) + BATTLE_BEVEL_INDEX(BATTLE_FRAME_PARTY_BASE, BATTLE_EDGE_TOP)) & 0xFE, 1);
+    Battle_DrawFrameBevel(x, (s16)(y + 0x18), ((g_Battle.party_count * 2) + BATTLE_BEVEL_INDEX(BATTLE_FRAME_PARTY_BASE, BATTLE_EDGE_BOTTOM)) & BYTE_MASK, 1);
     Battle_DrawWindowTile(x, (s16)(y + 2), (g_Battle.party_count + 0xD) & BYTE_MASK, 1);
     color = BATTLE_WINDOW_COLORS[((s8)g_WindowStyle << 5) | 0x10];
     r     = PSX_COLOR_R(color) << 3;
@@ -141,16 +141,16 @@ MATCH static void Battle_DrawIcon(u8 clut_index, u16 x, u16 y, u16 width, u8 hei
 
 /* func_801D7EB0 */
 MATCH void Battle_DrawMessagePanelFrame(s32 x, s32 y) {
-    BattleDrawPanelFrame(x, y, 3, 8, 9, 0x115);
+    BattleDrawPanelFrame(x, y, 3, BATTLE_FRAME_MESSAGE, 0x115);
 }
 
 MATCH static void Battle_DrawSmallPanelFrame(s32 x, s32 y) {
-    BattleDrawPanelFrame(x, y, 6, 4, 5, 0x45);
+    BattleDrawPanelFrame(x, y, 6, BATTLE_FRAME_SMALL, 0x45);
 }
 
 /* func_801D8270 */
 MATCH void Battle_DrawEventPanelFrame(s32 x, s32 y) {
-    BattleDrawPanelFrame(x, y, 0xA, 6, 7, 0x65);
+    BattleDrawPanelFrame(x, y, 0xA, BATTLE_FRAME_EVENT, 0x65);
 }
 
 MATCH void func_801D8450(u32 panel_index) {
@@ -175,8 +175,8 @@ MATCH void func_801D8450(u32 panel_index) {
     g     = PSX_COLOR_G(color) << 3;
     b     = PSX_COLOR_B(color) << 3;
     Battle_DrawWindowTile(x, (y + 2), 5, 1);
-    Battle_DrawPanelShape(x, y, 10, 1);
-    Battle_DrawPanelShape(x, (y + 0x11), 11, 1);
+    Battle_DrawFrameBevel(x, y, BATTLE_BEVEL_INDEX(BATTLE_FRAME_LABEL, BATTLE_EDGE_TOP), 1);
+    Battle_DrawFrameBevel(x, (y + 0x11), BATTLE_BEVEL_INDEX(BATTLE_FRAME_LABEL, BATTLE_EDGE_BOTTOM), 1);
     Battle_DrawPanelLine((x + 2), (y + 2), (x + 0x25), (y + 2), r, g, b);
     Battle_DrawPanelLine((x + 2), (y + 3), (x + 2), (y + 0x10), r, g, b);
     Battle_DrawBlendedLine((x + 0x25), (y + 2), (x + 0x25), (y + 0x10), r, g, b);
@@ -199,13 +199,13 @@ MATCH void Battle_DrawEnemyPanel(s16 x, s16 y, s32 slot) {
     color_g      = (packed_color >> 2) & 0xF8;
     color_b      = (packed_color >> 7) & 0xF8;
     Battle_DrawWindowTile((s16)(x + 4), (s16)(y + 8), 8, 1);
-    Battle_DrawPanelShape((s16)(x + 4), (s16)(y + 6), 2, 1);
-    Battle_DrawPanelShape((s16)(x + 4), (s16)(y + 0x19), 3, 1);
+    Battle_DrawFrameBevel((s16)(x + 4), (s16)(y + 6), BATTLE_BEVEL_INDEX(BATTLE_FRAME_ENEMY, BATTLE_EDGE_TOP), 1);
+    Battle_DrawFrameBevel((s16)(x + 4), (s16)(y + 0x19), BATTLE_BEVEL_INDEX(BATTLE_FRAME_ENEMY, BATTLE_EDGE_BOTTOM), 1);
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
     Battle_DrawWindowTile(x, (s16)(y + 2), 8, 0);
     Battle_DrawTile((s16)(x + 6), (s16)(y + 0xB), 9, 0, 0);
-    Battle_DrawPanelShape(x, y, 2, 0);
-    Battle_DrawPanelShape(x, (s16)(y + 0x13), 3, 0);
+    Battle_DrawFrameBevel(x, y, BATTLE_BEVEL_INDEX(BATTLE_FRAME_ENEMY, BATTLE_EDGE_TOP), 0);
+    Battle_DrawFrameBevel(x, (s16)(y + 0x13), BATTLE_BEVEL_INDEX(BATTLE_FRAME_ENEMY, BATTLE_EDGE_BOTTOM), 0);
     if (g_BattleEnemyBattlers[index].unk_7F == 1) {
         Battle_DrawGaugeBar((s16)(x + 6), (s16)(y + 0xA), g_UIPanelCurrent->v.gauge.hp_bar, g_UIPanelCurrent->flags, 1);
     } else {
@@ -245,8 +245,8 @@ MATCH void Battle_DrawEnemyNamePanel(s32 x, s32 y, s32 slot) {
     b       = PSX_COLOR_B(color) << 3;
     Battle_DrawWindowTile(x, new_var, 8, 1);
     Battle_DrawTile((x + 6), ((new_var = y) + 0xB), 9, 0, 0);
-    Battle_DrawPanelShape(x, y, 2, 1);
-    Battle_DrawPanelShape(x, (y + 0x13), 3, 1);
+    Battle_DrawFrameBevel(x, y, BATTLE_BEVEL_INDEX(BATTLE_FRAME_ENEMY, BATTLE_EDGE_TOP), 1);
+    Battle_DrawFrameBevel(x, (y + 0x13), BATTLE_BEVEL_INDEX(BATTLE_FRAME_ENEMY, BATTLE_EDGE_BOTTOM), 1);
     panel_x = x;
     panel_y = y;
     if (g_BattleEnemyBattlers[index].unk_7F == 1) {
@@ -278,12 +278,12 @@ MATCH void func_801D8DF8(s16 x, s16 y, u8 index) {
     g     = (color >> 2) & 0xF8;
     b     = (color >> 7) & 0xF8;
     Battle_DrawWindowTile((s16)(x + 4), (s16)(y + 8), 8, 1);
-    Battle_DrawPanelShape((s16)(x + 4), (s16)(y + 6), 2, 1);
-    Battle_DrawPanelShape((s16)(x + 4), (s16)(y + 0x19), 3, 1);
+    Battle_DrawFrameBevel((s16)(x + 4), (s16)(y + 6), BATTLE_BEVEL_INDEX(BATTLE_FRAME_ENEMY, BATTLE_EDGE_TOP), 1);
+    Battle_DrawFrameBevel((s16)(x + 4), (s16)(y + 0x19), BATTLE_BEVEL_INDEX(BATTLE_FRAME_ENEMY, BATTLE_EDGE_BOTTOM), 1);
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
     Battle_DrawWindowTile(x, (s16)(y + 2), 8, 0);
-    Battle_DrawPanelShape(x, y, 2, 0);
-    Battle_DrawPanelShape(x, (s16)(y + 0x13), 3, 0);
+    Battle_DrawFrameBevel(x, y, BATTLE_BEVEL_INDEX(BATTLE_FRAME_ENEMY, BATTLE_EDGE_TOP), 0);
+    Battle_DrawFrameBevel(x, (s16)(y + 0x13), BATTLE_BEVEL_INDEX(BATTLE_FRAME_ENEMY, BATTLE_EDGE_BOTTOM), 0);
     if (g_Game.members[index].chr.status & 0x4000) {
         mode = 2;
     } else {

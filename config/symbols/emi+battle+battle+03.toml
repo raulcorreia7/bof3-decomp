@@ -156,7 +156,7 @@ Battle_DrawIcon = { addr = 0x801D7D10, type = "func", source = "battle routine; 
 Battle_DrawMessagePanelFrame = { addr = 0x801D7EB0, type = "func", source = "BattleDrawPanelFrame of the message panel size; called by Battle_DrawMessagePanel, Battle_SlideOutMessagePanel and Battle_UpdateEventPanel" }
 Battle_DrawSmallPanelFrame = { addr = 0x801D8090, type = "func", source = "draws a 6 by 4 panel frame at the position" }
 Battle_DrawEventPanelFrame = { addr = 0x801D8270, type = "func", source = "BattleDrawPanelFrame of the event panel size; called by the event panel text draw" }
-Battle_DrawEnemyPanel = { addr = 0x801D8690, type = "func", source = "battle/03: draws the enemy selection panel placed by Battle_PlaceEnemyPanel (frame via Battle_DrawWindowTile and Battle_DrawPanelShape, name via UI_TextDrawString, border via Battle_DrawPanelLine and Battle_DrawLine)" }
+Battle_DrawEnemyPanel = { addr = 0x801D8690, type = "func", source = "battle/03: draws the enemy selection panel placed by Battle_PlaceEnemyPanel (frame via Battle_DrawWindowTile and Battle_DrawFrameBevel, name via UI_TextDrawString, border via Battle_DrawPanelLine and Battle_DrawLine)" }
 Battle_DrawEnemyNamePanel = { addr = 0x801D8AE4, type = "func", source = "Draws the 0x4B-pixel name panel of enemy slot minus 3 at (x, y) in the window style colour, with the enemy name text when func_801DA69C allows it and an icon in place when its unk_7F is 1." }
 Battle_OpenPartyPanel = { addr = 0x801D9304, type = "func", source = "Opens panel task 1 for the party list: sizes it from the party count through D_801EAF27 and places it at x 0xF0. Called by Battle_OpenPanels." }
 Battle_OpenPanel = { addr = 0x801D9484, type = "func", source = "writes g_UIPanelTasks through UI_PanelOpenTask from every battle end and ability path" }
@@ -165,7 +165,7 @@ Battle_DrawNumber = { addr = 0x801D9684, type = "func", source = "Draws a number
 Battle_DrawDamageLabel = { addr = 0x801D9804, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_DrawDimOverlay = { addr = 0x801D9900, type = "func", source = "Draws a semi-transparent dark grey tile of 960x240 on the font texture page; called by Battle_DrawEntrances." }
 Battle_DrawFadeTile = { addr = 0x801D99AC, type = "func", source = "battle routine; role read from the body and its callers" }
-Battle_DrawPanelShape = { addr = 0x801D9AB4, type = "func", source = "draws a semi-transparent quad from the four-corner shape table g_BattlePanelShapes, tinted from the window palette by shade" }
+Battle_DrawFrameBevel = { addr = 0x801D9AB4, type = "func", source = "draws a semi-transparent quad from the four-corner bevel table g_BattleFrameBevels, tinted from the window palette by shade" }
 Battle_DrawWindowTile = { addr = 0x801D9C80, type = "func", source = "draws one shaded TILE at x/y from the window template and style palette" }
 Battle_DrawTile = { addr = 0x801D9DBC, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_DrawGaugeBar = { addr = 0x801D9E9C, type = "func", source = "battle routine; role read from the body and its callers" }
@@ -485,7 +485,7 @@ g_BattleResultVictoryStepHandlers = { addr = 0x801EACF4, source = "table Battle_
 g_BattleResultDefeatStepHandlers = { addr = 0x801EAD00, source = "table Battle_RunResultDefeat dispatches by g_Battle.phase.sub_step" }
 g_BattleResultReloadStepHandlers = { addr = 0x801EAD0C, source = "table Battle_RunResultReload dispatches by g_Battle.phase.sub_step" }
 g_BattleResultWriteBackStepHandlers = { addr = 0x801EAD20, source = "table Battle_RunResultWriteBack dispatches by g_Battle.phase.sub_step" }
-g_BattlePanelShapes = { addr = 0x801EAD30, source = "four-corner quad of each window-frame piece; Battle_DrawPanelShape reads shape * 0x10 bytes" }
+g_BattleFrameBevels = { addr = 0x801EAD30, source = "the top and bottom bevel of each window frame, as quad offsets; Battle_DrawFrameBevel reads bevel * 0x10 bytes" }
 s_BattlePanelOffsets = { addr = 0x801EAE94, source = "Battle panel positions." }
 g_BattleTurnPriorityMultipliers = { addr = 0x801EAF3C, source = "Turn priority multipliers." }
 g_BattleLevelThresholds = { addr = 0x801EAF88, source = "Battler level thresholds." }

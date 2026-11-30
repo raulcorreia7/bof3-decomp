@@ -2,16 +2,17 @@
 
 Each page owns one part of the project.
 
-| Page                          | Job                                                                             |
-| ----------------------------- | ------------------------------------------------------------------------------- |
-| [toolchain](toolchain.md)     | Set up, build, compile, inspect bytes and find twins                            |
-| [matching](matching.md)       | Match, diagnose and polish a function: gates, markers, labels, permuter         |
-| [conventions](conventions.md) | Write the code: types, values, helpers and comments                             |
-| [naming](naming.md)           | Name a function, global, type, value, local, parameter or member                |
-| [layout](layout.md)           | Where source, headers and symbols live, and how a header is laid out            |
-| [units](units.md)             | Translation units: the evidence, the build to the disc, the migration plan      |
-| [subsystems](subsystems.md)   | Which `src/` directories, records and headers each subsystem owns, and its debt |
-| [reproduce](reproduce.md)     | `bof3` commands that reproduce the facts of each wiki page                      |
+| Page                            | Job                                                                             |
+| ------------------------------- | ------------------------------------------------------------------------------- |
+| [toolchain](toolchain.md)       | Set up, build, compile, inspect bytes and find twins                            |
+| [matching](matching.md)         | Match, diagnose and polish a function: gates, markers, labels, permuter         |
+| [conventions](conventions.md)   | Write the code: types, values, helpers and comments                             |
+| [naming](naming.md)             | Name a function, global, type, value, local, parameter or member                |
+| [layout](layout.md)             | Where source, headers and symbols live, and how a header is laid out            |
+| [units](units.md)               | Translation units: the evidence, the build to the disc, the migration plan      |
+| [subsystems](subsystems.md)     | Which `src/` directories, records and headers each subsystem owns, and its debt |
+| [area-program](area-program.md) | The area image tail: the `AreaLoad` record and the sections it points to        |
+| [reproduce](reproduce.md)       | `bof3` commands that reproduce the facts of each wiki page                      |
 
 The root files: [README](../README.md), [CONTRIBUTING](../CONTRIBUTING.md), and
 [AGENTS](../AGENTS.md) with the [`decomp` skill](../.agents/skills/decomp/SKILL.md) for coding agents.

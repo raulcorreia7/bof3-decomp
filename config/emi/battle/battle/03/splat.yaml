@@ -71,5 +71,5 @@ segments:
       - [0x16084, c, battle_ailments]
       - [0x16C18, c, battle_form_change]
       - [0x18474, c, battle_panel_update]
-      - [0x19FB8, .data, g_BattleCommandStepHandlers]
+      - [0x19FB8, .data, battle_data]
   - [0x1CDD0]

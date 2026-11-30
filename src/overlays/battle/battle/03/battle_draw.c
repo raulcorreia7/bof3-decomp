@@ -118,17 +118,20 @@ MATCH void Battle_DrawFadeTile(s16 x, s16 y, u8 size_index) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }
 
-#define PANEL_SHAPE ((BattlePanelShape*)((u8*)&g_BattlePanelShapes + shape_index))
+/* The bevel at byte offset `offset` of the table. Retail adds the offset to the symbol at every access (lui, addu, lhu);
+ * a typed pointer local forms the address once and uses immediate offsets. */
+#define BATTLE_BEVEL_AT(offset) ((BattleFrameBevel*)((u8*)g_BattleFrameBevels + (offset)))
 
-MATCH void Battle_DrawPanelShape(s16 x, s16 y, s32 shape_index, s32 shade) {
+MATCH void Battle_DrawFrameBevel(s16 x, s16 y, s32 bevel_index, s32 shade) {
     POLY_F4* prim;
     s8*      selector;
 
     prim = GFX_CURSOR(POLY_F4);
     SetPolyF4(prim);
-    shape_index = (shape_index & BYTE_MASK) * 0x10;
-    setXY4(prim, x + PANEL_SHAPE->top_left.vx, y + PANEL_SHAPE->top_left.vy, x + PANEL_SHAPE->top_right.vx, y + PANEL_SHAPE->top_right.vy, x + PANEL_SHAPE->bottom_left.vx,
-           y + PANEL_SHAPE->bottom_left.vy, x + PANEL_SHAPE->bottom_right.vx, y + PANEL_SHAPE->bottom_right.vy);
+    bevel_index = (bevel_index & BYTE_MASK) * 0x10;
+    setXY4(prim, x + BATTLE_BEVEL_AT(bevel_index)->top_left.vx, y + BATTLE_BEVEL_AT(bevel_index)->top_left.vy, x + BATTLE_BEVEL_AT(bevel_index)->top_right.vx,
+           y + BATTLE_BEVEL_AT(bevel_index)->top_right.vy, x + BATTLE_BEVEL_AT(bevel_index)->bottom_left.vx, y + BATTLE_BEVEL_AT(bevel_index)->bottom_left.vy,
+           x + BATTLE_BEVEL_AT(bevel_index)->bottom_right.vx, y + BATTLE_BEVEL_AT(bevel_index)->bottom_right.vy);
     shade &= BYTE_MASK;
     selector = &g_WindowStyle;
     /* A halfword read: the palette entry's low five bits are one channel. */
