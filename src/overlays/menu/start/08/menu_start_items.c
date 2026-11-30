@@ -417,7 +417,7 @@ MATCH void func_801D3A98(void) {
         rows  = D_801EC3E0;
         entry = (rows + task->unk_0A * 6 + task->unk_0B)[1];
         if (entry != 0) {
-            func_801D49F8(entry);
+            Menu_RunStartSortStep(entry);
             return;
         }
         g_UIPanelTasks[MENU_START_PANEL_ITEMS].flags  = 0xFF;
@@ -775,13 +775,15 @@ MATCH void func_801D4884(void) {
     ptr[0x48] = 0;
 }
 
-MATCH void func_801D49F8(s32 step_index) {
+/* func_801D49F8 */
+MATCH void Menu_RunStartSortStep(s32 step_index) {
     D_801EC400[step_index & BYTE_MASK]();
 }
 
 #include "overlays/menu/shared/Menu_SwapBytes.h"
 
-MATCH void func_801D4A44(void) {
+/* func_801D4A44 */
+MATCH void Menu_StartSortStep0(void) {
     u8* row;
     u8* pair;
     u8  i;
@@ -801,7 +803,8 @@ MATCH void func_801D4A44(void) {
     }
 }
 
-MATCH void func_801D4B44(void) {
+/* func_801D4B44 */
+MATCH void Menu_StartSortStep1(void) {
     s32 n;
     u8  j;
     u8  i;
@@ -811,7 +814,7 @@ MATCH void func_801D4B44(void) {
     u8  c0;
     u8  c1;
 
-    func_801D4A44();
+    Menu_StartSortStep0();
     i = 0;
     do {
         row    = g_InventoryIds[0];
@@ -839,7 +842,8 @@ MATCH void func_801D4B44(void) {
     } while (i < INV_SLOTS_PER_CATEGORY - 1);
 }
 
-MATCH void func_801D4C68(void) {
+/* func_801D4C68 */
+MATCH void Menu_StartSortStep2(void) {
     u8* a;
     u8* b;
     u8* c;
@@ -850,7 +854,7 @@ MATCH void func_801D4C68(void) {
     u8  x;
     u8  y;
 
-    func_801D4A44();
+    Menu_StartSortStep0();
     for (i = 0; (i & BYTE_MASK) < INV_SLOTS_PER_CATEGORY - 1; i++) {
         a = g_InventoryIds[0];
         c = a + 0x200;
@@ -881,7 +885,8 @@ MATCH void func_801D4C68(void) {
     }
 }
 
-MATCH void func_801D4D8C(void) {
+/* func_801D4D8C */
+MATCH void Menu_StartSortStep3(void) {
     s32 ring;
     s32 inner;
     s32 limit;
@@ -892,7 +897,7 @@ MATCH void func_801D4D8C(void) {
     u8  left_id;
     u8  right_id;
 
-    func_801D4A44();
+    Menu_StartSortStep0();
     for (ring = 0; (u32)(ring & BYTE_MASK) < INV_SLOTS_PER_CATEGORY - 1; ring += 1) {
         left  = g_InventoryIds[1];
         out   = g_InventoryIds[1] + 0x200;
@@ -923,7 +928,8 @@ MATCH void func_801D4D8C(void) {
 
 /* Armor id list; the quantity list g_InventoryCounts[2] (0x8014534C) sits 0x200 bytes on, and retail reaches it from this single base, so it stays an offset. */
 
-MATCH void func_801D4EA4(void) {
+/* func_801D4EA4 */
+MATCH void Menu_StartSortStep4(void) {
     u8* ids;
     u8* qtys;
     u8  i;
@@ -931,7 +937,7 @@ MATCH void func_801D4EA4(void) {
     u8  cur;
     u8  nxt;
 
-    func_801D4A44();
+    Menu_StartSortStep0();
     for (i = 0; i < INV_SLOTS_PER_CATEGORY - 1; i++) {
         ids  = g_InventoryIds[2];
         qtys = ids + 0x200;
@@ -951,14 +957,15 @@ MATCH void func_801D4EA4(void) {
 }
 
 /* Bubble-sorts the group's id row by rank; the mirror row swaps in step. */
-MATCH void func_801D4FCC(void) {
+/* func_801D4FCC */
+MATCH void Menu_StartSortStep5(void) {
     u8* ids;
     u8* mirror;
     u8  i;
     u8  j;
     u32 group;
 
-    func_801D4A44();
+    Menu_StartSortStep0();
     group = g_UIPanelTasks[MENU_START_PANEL_ITEMS].unk_0A;
     for (i = 0; i < INV_SLOTS_PER_CATEGORY - 1; i++) {
         ids    = g_ItemCategoryIds[group];
@@ -975,7 +982,8 @@ MATCH void func_801D4FCC(void) {
 }
 
 /* Bubble-sorts the panel group's entries so items usable by the acting party member come first. */
-MATCH void func_801D5114(void) {
+/* func_801D5114 */
+MATCH void Menu_StartSortStep6(void) {
     EXTERN_PARTY_CURSOR_S8;
     u8  type;
     u8  mask;
@@ -984,7 +992,7 @@ MATCH void func_801D5114(void) {
     u8* left;
     u8* right;
 
-    func_801D4A44();
+    Menu_StartSortStep0();
     type = D_80148504.group;
     mask = 1 << g_CharSlot[g_PartyFieldOrder[D_80148656]];
     for (i = 0; i < INV_SLOTS_PER_CATEGORY - 1; i++) {

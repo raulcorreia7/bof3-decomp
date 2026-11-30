@@ -5,7 +5,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 /* The bate overlay entry: the shared menu step byte selects the handler. */
-MATCH void func_801D0D9C(void) {
+/* func_801D0D9C */
+MATCH void Menu_RunBateStep(void) {
     SYS_DISPATCH_BYTE(g_MenuBateStepRoutines, g_MenuStep.step);
 }
 
@@ -30,7 +31,8 @@ MATCH void Menu_RunBateStep2(void) {
     SYS_DISPATCH_BYTE(g_MenuBateStep2StepRoutines, g_MenuStep.sub_step);
 }
 
-MATCH void func_801D0E74(void) {
+/* func_801D0E74 */
+MATCH void Menu_RunBateStep2Sub0(void) {
     SYS_DISPATCH_BYTE(g_MenuBateStep2Sub0StepRoutines, g_MenuStep.state);
 }
 
@@ -71,7 +73,8 @@ MATCH void func_801D0F70(void) {
     }
 }
 
-MATCH void func_801D0FF8(void) {
+/* func_801D0FF8 */
+MATCH void Menu_RunBateStep2Sub1(void) {
     SYS_DISPATCH_BYTE(g_MenuBateStep2Sub1StepRoutines, g_MenuStep.state);
     Menu_DrawClutStrip(g_WindowClut);
 }

@@ -16,14 +16,28 @@ g_SaveSlotTimeFormat = { addr = 0x801D0D68, source = "Format of the play time on
 g_SaveSlotTimeColon = { addr = 0x801D0D74, source = "Colon glyphs between the hours and minutes of a save slot row." }
 g_SaveCardPortLabelFirst = { addr = 0x801D0D78, source = "Label of memory card port 1 in the port tabs." }
 g_SaveCardPortLabelSecond = { addr = 0x801D0D7C, source = "Label of memory card port 2 in the port tabs." }
-func_801D0D80 = { addr = 0x801D0D80, type = "func", source = "Entry of the Shisu menu: dispatches on the menu step byte g_MenuStep.step through the D_801D96DC handlers." }
+Menu_RunShisuStep = { addr = 0x801D0D80, type = "func", source = "dispatches g_ShisuStepRoutines by g_MenuStep.step" }
+Menu_RunShisuStep1 = { addr = 0x801D0E4C, type = "func", source = "dispatches g_ShisuStep1StepRoutines" }
+Menu_RunShisuStep3 = { addr = 0x801D0F24, type = "func", source = "dispatches g_ShisuStep3StepRoutines" }
+Menu_RunShisuStep2 = { addr = 0x801D11A4, type = "func", source = "dispatches g_ShisuStep2StepRoutines" }
+Menu_RunShisuStep2Sub2 = { addr = 0x801D1898, type = "func", source = "dispatches g_ShisuStep2Sub2StepRoutines" }
 Menu_SetState = { addr = 0x801D18E4, type = "func", source = "the body stores into g_MenuStep.state" }
+Shisu_CountIngredients = { addr = 0x801D1CA4, type = "func", source = "fills g_ShisuIngredients.held with Item_Count of each ingredient" }
+Menu_DoNothing = { addr = 0x801D2C48, type = "func", source = "empty body" }
+Shisu_TurnBaseRight = { addr = 0x801D2C50, type = "func", source = "adds 0x20 to g_ShisuBaseAngle and redraws" }
+Menu_DoNothing_801D2DE4 = { addr = 0x801D2DE4, type = "func", source = "empty body" }
+Shisu_TurnToppingLeft = { addr = 0x801D2DEC, type = "func", source = "subtracts 0x20 from g_ShisuToppingAngle and redraws" }
+Shisu_TurnToppingRight = { addr = 0x801D2F68, type = "func", source = "adds 0x20 to g_ShisuToppingAngle and redraws" }
+Menu_RunShisuTask = { addr = 0x801D2F9C, type = "func", source = "dispatches g_ShisuTaskStepRoutines" }
+Menu_DoNothing_801D2FE0 = { addr = 0x801D2FE0, type = "func", source = "empty body" }
 UI_CursorDrawPanel = { addr = 0x801D2FE8, type = "func", source = "Draws the menu panel cursor at the x and y of the current task root through UI_CursorDraw." }
+Menu_RunShisuTask1 = { addr = 0x801D3018, type = "func", source = "dispatches g_ShisuTask1StepRoutines by the panel state" }
 UI_PanelSlideOutTask_801D30E4 = { addr = 0x801D30E4, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }
 UI_PanelSlideInTaskTop_801D3124 = { addr = 0x801D3124, type = "func", source = "same body as emi/etc/game/00@0x80199978 UI_PanelSlideInTaskTop" }
 Shisu_UpdateCommandPanel = { addr = 0x801D3164, type = "func", source = "Entry at 0x801D9754 of the shisu step table: runs the g_ShisuTask2StepRoutines handler of the panel state and draws the command row, like Menu_CommandsPanel in the start menu." }
 UI_PanelSlideOutTask_801D31CC = { addr = 0x801D31CC, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }
 Menu_AdvancePanelY = { addr = 0x801D320C, type = "func", source = "the body stores into g_UIPanelCurrent->pos.y" }
+Menu_RunShisuTask3 = { addr = 0x801D324C, type = "func", source = "dispatches g_ShisuTask3StepRoutines by the panel state" }
 UI_PanelSetPosX_801D32E0 = { addr = 0x801D32E0, type = "func", source = "the body stores into g_UIPanelCurrent->pos.x. Same body as emi/etc/game/00@0x8019982C UI_PanelSetPosX." }
 Menu_DrawCharacterWindow = { addr = 0x801D376C, type = "func", source = "Draws the window of one party member of the Bate menu from g_Characters: portrait, name, level, poison and confusion labels, HP and AP values and the experience bar." }
 Menu_DrawStatPanel = { addr = 0x801D3BD4, type = "func", source = "Draws the stat panel of party member palette_index at panel_x, panel_y: the power, defense, intelligence and agility labels with their u16 values from the character record, the status text when the status byte is not GAME_NONE, and the panel border sprite runs." }

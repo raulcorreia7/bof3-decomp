@@ -245,7 +245,8 @@ MATCH void Master_RunStep4(void) {
     SYS_DISPATCH_BYTE(g_MenuMasterStep4StepRoutines, g_MenuMasterSubStep);
 }
 
-MATCH void func_801D3310(void) {
+/* func_801D3310 */
+MATCH void Master_PickQuitter(void) {
     func_801D0DD4((u16)(g_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_PICK_QUITTER), 1);
 }
 

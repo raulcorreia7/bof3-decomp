@@ -5,7 +5,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 #include "sys/actor.h"
 
-MATCH void func_801E1680(void) {
+/* func_801E1680 */
+MATCH void Menu_RunCampSubStep(void) {
     SYS_DISPATCH_BYTE(g_MenuCampSubStepRoutines, g_MenuStep.state);
 }
 
@@ -23,7 +24,7 @@ MATCH void func_801E16F8(void) {
 MATCH void func_801E1734(void) {
     Menu_DrawClutStrip(g_WindowClut);
     Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
-    func_801E26A8(0x1C, 0x40);
+    Menu_DrawConfigWindow(0x1C, 0x40);
     func_801E2668(0xFF, 0x70, 0x26);
     if (WINDOW_EFFECT_IDLE()) {
         D_80148654 = 0;
@@ -41,7 +42,7 @@ MATCH void func_801E17D0(void) {
     }
     Menu_DrawClutStrip(g_WindowClut);
     Menu_DrawHeaderBar(MENU_HEADER_X, (0x10 - D_80148654 * 0x10) & 0xFFF0, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
-    func_801E26A8((D_80148654 << 6) | 0x1C, 0x40);
+    Menu_DrawConfigWindow((D_80148654 << 6) | 0x1C, 0x40);
     func_801E2668(0xFF, 0x70, 0x26 - D_80148654 * 0x10);
     next       = D_80148654 - 1;
     D_80148654 = next;
@@ -62,7 +63,7 @@ MATCH void Menu_CampSubStep1(void) {
     Menu_DrawClutStrip(g_WindowClut);
     Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
     WinDrawCueText(28, 19, (u16)((s8)D_80148655 + 0xBC));
-    func_801E26A8(0x1C, 0x40);
+    Menu_DrawConfigWindow(0x1C, 0x40);
     func_801E2668(0xFF, 0x70, 0x26);
     UI_CursorDraw((((s8)D_80148655 * 0x30) + 0x76) & 0xFFFE, 42, 0);
     pressed = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & INPUT_DIRECTIONAL);
@@ -151,7 +152,7 @@ MATCH void Menu_CampSubStep2(void) {
     Menu_DrawClutStrip(g_WindowClut);
     Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
     WinDrawCueText(28, 19, (u16)((s8)*selection + 0xBC));
-    func_801E26A8(0x1C, 0x40);
+    Menu_DrawConfigWindow(0x1C, 0x40);
     func_801E2668(*selection, 0x70, 0x26);
     switch ((s8)*selection - 2) {
         case 0:
@@ -286,7 +287,7 @@ NON_MATCHING void Menu_CampSubStep3(void) {
 
     Menu_DrawClutStrip(g_WindowClut);
     Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
-    func_801E26A8(0x1C, 0x40);
+    Menu_DrawConfigWindow(0x1C, 0x40);
     cursor = &D_80148655;
     func_801E2668(*cursor, 0x70, 0x26);
     cue = (s8)*cursor;
@@ -373,7 +374,7 @@ MATCH void func_801E2444(void) {
     Menu_DrawClutStrip(g_WindowClut);
     if (g_GameEntryState == 2) {
         Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
-        func_801E26A8(0x1C, 0x40);
+        Menu_DrawConfigWindow(0x1C, 0x40);
         func_801E2668(0, 0x70, 0x26);
         UI_ModeSet(UI_MODE_FADE_OUT);
         D_8014865F = 0x1E;
@@ -382,7 +383,7 @@ MATCH void func_801E2444(void) {
     }
     level = &D_80148654;
     Menu_DrawHeaderBar(MENU_HEADER_X, (0x10 - *level * 0x10) & 0xFFF0, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
-    func_801E26A8((*level << 6) | 0x1C, 0x40);
+    Menu_DrawConfigWindow((*level << 6) | 0x1C, 0x40);
     func_801E2668(0, 0x70, 0x26 - *level * 0x10);
     value  = *level + 1;
     *level = value;
@@ -417,7 +418,7 @@ MATCH void Menu_StartNewGame(void) {
     if (WINDOW_EFFECT_BUSY()) {
         Menu_DrawClutStrip(g_WindowClut);
         Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
-        func_801E26A8(0x1C, 0x40);
+        Menu_DrawConfigWindow(0x1C, 0x40);
         func_801E2668(0, 0x70, 0x26);
     }
 }
@@ -433,7 +434,8 @@ typedef struct {
 } ConfigPair;
 
 /* Draws the config window: the frame and six option rows, the selected row with its value. */
-MATCH void func_801E26A8(s32 x, s32 y) {
+/* func_801E26A8 */
+MATCH void Menu_DrawConfigWindow(s32 x, s32 y) {
     ConfigPair pairs[6] = {{0, g_MessageSpeed}, {1, g_WindowStyle}, {2, g_WindowClut}, {3, g_SndMono}, {4, g_AutoRun}, {5, 0}};
     u16        left;
     s32        row;
@@ -444,7 +446,7 @@ MATCH void func_801E26A8(s32 x, s32 y) {
     row  = y + 9;
     for (i = 0; i < 6; i++, row += 0xF) {
         Menu_DrawConfigRow(left, (u16)row, i & BYTE_MASK, (s8)g_ConfigSelect[1] - 2 == i ? g_ConfigSelect[0] : 0);
-        func_801E2C00(left, (u16)row, pairs[i].option, pairs[i].value, (s8)g_ConfigSelect[1] - 2 == i ? g_ConfigSelect[0] : 0);
+        Menu_DrawConfigLabels(left, (u16)row, pairs[i].option, pairs[i].value, (s8)g_ConfigSelect[1] - 2 == i ? g_ConfigSelect[0] : 0);
     }
 }
 
@@ -516,7 +518,8 @@ MATCH void Menu_DrawConfigRow(s32 raw_x, s32 raw_y, s32 raw_option_index, s32 se
 
 /* Per-group first label row and label count. */
 
-MATCH void func_801E2C00(u16 x, s32 y, s32 group, s32 selected, s32 mode) {
+/* func_801E2C00 */
+MATCH void Menu_DrawConfigLabels(u16 x, s32 y, s32 group, s32 selected, s32 mode) {
     StartLabel* label;
     u8          flag;
     s16         i;
@@ -739,7 +742,8 @@ MATCH void Menu_SetGlyphPage(u16 line_index) {
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 960, line_index));
 }
 
-MATCH void func_801E3E88(void) {
+/* func_801E3E88 */
+MATCH void Menu_RunCampStep(void) {
     g_MenuCampStepRoutines[g_GameEntrySubstate]();
 }
 
@@ -786,7 +790,8 @@ MATCH void Menu_CampStep1(void) {
 
 void Menu_DrawBackdrop(void);
 
-MATCH void func_801E4060(void) {
+/* func_801E4060 */
+MATCH void Menu_CampStep1Sub0(void) {
     Menu_DrawBackdrop();
     D_80148654 = 2;
     g_MenuCampStep += 1;
@@ -794,7 +799,8 @@ MATCH void func_801E4060(void) {
 
 void Menu_DrawBackdrop(void);
 
-MATCH void func_801E40A0(void) {
+/* func_801E40A0 */
+MATCH void Menu_CampStep1Sub1(void) {
     u8* timer;
 
     Menu_DrawBackdrop();
@@ -805,7 +811,8 @@ MATCH void func_801E40A0(void) {
     }
 }
 
-MATCH void func_801E411C(void) {
+/* func_801E411C */
+MATCH void Menu_CampStep1Sub2(void) {
     u16* flag_word;
     s32  packed;
     u8   next_state;
@@ -814,7 +821,7 @@ MATCH void func_801E411C(void) {
     UI_TextDraw(70, 190, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xA8));
     flag_word = (u16*)&g_UIWindowChannel;
     *flag_word |= 2;
-    packed = func_801E7348();
+    packed = Menu_ScanSaveCards();
 
     if ((((u16)packed >> 8) == 0) || ((packed & 0xF) == 0)) {
         D_801ED86C = 1;
@@ -837,7 +844,8 @@ MATCH void func_801E411C(void) {
 
 void Menu_DrawBackdrop(void);
 
-MATCH void func_801E4288(void) {
+/* func_801E4288 */
+MATCH void Menu_CampStep1Sub3(void) {
     u8* state;
 
     state      = &D_80148654;
@@ -856,7 +864,8 @@ MATCH void func_801E4288(void) {
 
 void Menu_DrawBackdrop(void);
 
-MATCH void func_801E4318(void) {
+/* func_801E4318 */
+MATCH void Menu_CampStep1Sub4(void) {
     u8* step;
 
     Menu_DrawBackdrop();
@@ -881,7 +890,8 @@ MATCH void func_801E4318(void) {
 
 void Menu_DrawBackdrop(void);
 
-MATCH void func_801E441C(void) {
+/* func_801E441C */
+MATCH void Menu_CampStep1Sub5(void) {
     Menu_DrawBackdrop();
     func_801E6D88(0);
     if (g_UIWindowChannel & FRONTEND_FLAG_CONFIRM) {
@@ -914,7 +924,8 @@ MATCH void func_801E441C(void) {
 
 void Menu_DrawBackdrop(void);
 
-MATCH void func_801E45CC(void) {
+/* func_801E45CC */
+MATCH void Menu_CampStep1Sub6(void) {
     if (WINDOW_EFFECT_IDLE()) {
         g_MenuCampStep      = 0;
         g_GameEntrySubstate = D_801ED7EC ? 2 : 3;
@@ -932,7 +943,8 @@ MATCH void Menu_UpdateCamp(void) {
 
 /* Start-overlay state byte and the prompt/effect hooks this state runs. */
 
-MATCH void func_801E4670(void) {
+/* func_801E4670 */
+MATCH void Menu_CampStep2Sub0(void) {
     Party_InitDefaults();
     D_801ED7D8      = s_CampMenuState;
     g_AreaDrawFlags = AREA_DRAW_SORTED_RECORDS;
@@ -945,14 +957,16 @@ MATCH void func_801E4670(void) {
     g_MenuCampStep += 1;
 }
 
-MATCH void func_801E46F8(void) {
+/* func_801E46F8 */
+MATCH void Menu_CampStep2Sub1(void) {
     func_801E7000();
     if (WINDOW_EFFECT_IDLE()) {
         g_MenuCampStep += 1;
     }
 }
 
-MATCH void func_801E4744(void) {
+/* func_801E4744 */
+MATCH void Menu_CampStep2Sub2(void) {
     u8  cell_index;
     u8  col;
     u8  row;
@@ -1107,7 +1121,8 @@ MATCH void func_801E4744(void) {
     }
 }
 
-MATCH void func_801E4E8C(void) {
+/* func_801E4E8C */
+MATCH void Menu_CampStep2Sub3(void) {
     if (WINDOW_EFFECT_IDLE()) {
         g_MenuCampStep      = 0;
         g_GameEntrySubstate = 4;
@@ -1254,7 +1269,7 @@ MATCH void func_801E54A4(void) {
     if (g_SaveCardStatus == CARD_EVENT_OK) {
         g_SaveSlotCount = func_801EFCA8(g_SaveFileNameFormat, 0x10);
         if (g_SaveCardDirectory[0] != 0) {
-            func_801E77F0();
+            Menu_ClearSaveSlots();
             g_SaveSlotCount  = 3;
             g_MenuStartTimer = 0;
             g_MenuCampStep += 1;

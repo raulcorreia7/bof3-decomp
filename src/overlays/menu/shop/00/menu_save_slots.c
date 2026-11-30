@@ -438,7 +438,8 @@ MATCH void SAVE_FormatSlot(void) {
 
 /* Source record block of the slot copy. */
 
-MATCH void func_801D7208(void) {
+/* func_801D7208 */
+MATCH void Menu_ClearSaveSlots(void) {
     SaveSlotRow* slot;
     u8*          first;
     u8           i;

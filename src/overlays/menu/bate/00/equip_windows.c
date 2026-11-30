@@ -92,7 +92,8 @@ MATCH void func_801D1244(void) {
     }
 }
 
-MATCH void func_801D153C(void) {
+/* func_801D153C */
+MATCH void Menu_RunBateStep2Sub2(void) {
     SYS_DISPATCH_BYTE(g_MenuBateStep2Sub2StepRoutines, D_80148652);
 }
 
@@ -341,7 +342,8 @@ MATCH void Menu_RunBateStep3(void) {
     SYS_DISPATCH_BYTE(g_MenuBateStep3StepRoutines, D_80148651);
 }
 
-MATCH void func_801D20AC(void) {
+/* func_801D20AC */
+MATCH void Menu_RunBateStep3Sub0(void) {
     SYS_DISPATCH_BYTE(g_MenuBateStep3Sub0StepRoutines, D_80148652);
 }
 
