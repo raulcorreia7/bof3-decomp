@@ -23,5 +23,10 @@ PlChar_FollowerInReach = { addr = 0x801CFB0C, type = "func", source = "Returns 1
 PlChar_ProbeFacingFollower = { addr = 0x801CFBDC, type = "func", source = "Probes the cell one facing step (doubled) from the indexed route record for a party member." }
 PlChar_RunCharacterRouteMode = { addr = 0x801CFCF8, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunRyuRouteMode, PlChar_RunNinaRouteMode, PlChar_RunGarrRouteMode" }
 PlChar_RunCharacterMode = { addr = 0x801CFD3C, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunWalkProbeMode, PlChar_RunSpawnedActorTurnMode, PlChar_RunGarrFieldTaskMode" }
+g_PlCharWalkProbeModeRoutines = { addr = 0x801CFD8C, source = "table PlChar_RunWalkProbeMode dispatches by its mode, step or sub-step index" }
+g_PlCharNinaRouteModeRoutines = { addr = 0x801CFD98, source = "table PlChar_RunNinaRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharSpawnedActorTurnModeRoutines = { addr = 0x801CFDA4, source = "table PlChar_RunSpawnedActorTurnMode dispatches by its mode, step or sub-step index" }
+g_PlCharGarrRouteModeRoutines = { addr = 0x801CFDAC, source = "table PlChar_RunGarrRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharGarrFieldTaskModeRoutines = { addr = 0x801CFDB8, source = "table PlChar_RunGarrFieldTaskMode dispatches by its mode, step or sub-step index" }
 g_PlCharRouteModeRoutines = { addr = 0x801CFDC0, source = "table of PlChar_RunCharacterRouteMode" }
 g_PlCharCharacterModeRoutines = { addr = 0x801CFDCC, source = "table of PlChar_RunCharacterMode" }

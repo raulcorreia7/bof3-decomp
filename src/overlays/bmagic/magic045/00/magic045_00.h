@@ -5,8 +5,10 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern Callback D_801EF8DC[];
-extern Callback D_801EF8EC[];
+/* D_801EF8DC */
+extern Callback g_BMagicBoneDartShaftRoutines[];
+/* D_801EF8EC */
+extern Callback g_BMagicBoneDartShadowRoutines[];
 
 /* func_800AF3A0 */
 void Battle_StepRangeToward(VECTOR pos, s16 step);

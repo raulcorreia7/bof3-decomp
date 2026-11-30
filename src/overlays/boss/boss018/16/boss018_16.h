@@ -20,8 +20,10 @@ extern u16      D_800C2C8C[];
 extern u16      D_800C2C94[];
 extern u16      D_800C2C9C;
 extern u16      D_800C2CA4;
-extern Callback D_800C2CAC[];
-extern Callback D_800C2CDC[];
+/* D_800C2CAC */
+extern Callback g_BossModeRoutines[];
+/* D_800C2CDC */
+extern Callback g_BossEnemyScriptRoutines[];
 extern Callback D_800C2CE8[];
 extern Callback D_800C2D18[];
 extern Callback D_800C2D24[];

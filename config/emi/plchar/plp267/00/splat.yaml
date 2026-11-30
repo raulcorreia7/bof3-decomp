@@ -25,5 +25,5 @@ segments:
     vram: 0x801D0988
     align: 4
     subsegments:
-      - [0x2588, bin, D_801D0988]
+      - [0x2588, bin, g_PlCharGarrRouteModeRoutines]
   - [0x2600]

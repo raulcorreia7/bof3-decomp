@@ -9,7 +9,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801CF70C */
 MATCH void PlChar_RunGarrFieldTaskMode(void) {
-    SYS_DISPATCH_TASK(D_801CFDB8, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharGarrFieldTaskModeRoutines, 2, g_Self);
 }
 
 /* func_801CF750 */

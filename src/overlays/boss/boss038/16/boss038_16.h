@@ -12,10 +12,12 @@
 extern u8       g_BossEnemyScript[];
 /* D_800C1C1C */
 extern u16      g_BossEnemyActions[];
-extern Callback D_800C1C24[];
+/* D_800C1C24 */
+extern Callback g_BossModeRoutines[];
 extern Callback D_800C1C54[];
 extern Callback D_800C1C60[];
-extern Callback D_800C1C90[];
+/* D_800C1C90 */
+extern Callback g_BossEnemyScriptRoutines[];
 
 void func_800C18EC(u8 index);
 

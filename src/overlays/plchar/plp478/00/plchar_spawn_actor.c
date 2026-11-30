@@ -11,7 +11,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801CF27C */
 MATCH void PlChar_RunNinaAdultRouteMode(void) {
-    SYS_DISPATCH_TASK(D_801CF6FC, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharNinaAdultRouteModeRoutines, 2, g_Self);
 }
 
 #if BOF3_USE_ASM

@@ -17,7 +17,9 @@ Boss_RunModeEnemy2 = { addr = 0x800C1E2C, type = "func", source = "body runs the
 Effect_ShakeScreen = { addr = 0x800C26A4, type = "func", source = "Sets the three screen shake offsets (bytes 0x5D to 0x5F) to -16 times the effect ticker (byte 0x0B) and counts the effect timer (byte 0x09) down, clearing the effect at the wrap past zero in the boss033 battle." }
 g_BossModeRoutines = { addr = 0x800C275C, source = "table of Boss_RunMode" }
 g_BossStepRoutines = { addr = 0x800C278C, source = "table of Boss_RunStep" }
+g_BossStep2Routines = { addr = 0x800C2798, source = "table Boss_RunStep2 dispatches by its mode, step or sub-step index" }
 g_BossEnemyScriptRoutines = { addr = 0x800C27A0, source = "table of Boss_EnemyScriptMode" }
+g_BossModeEnemy2Routines = { addr = 0x800C27AC, source = "table Boss_RunModeEnemy2 dispatches by its mode, step or sub-step index" }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory.", alias = true }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory.", alias = true }
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }

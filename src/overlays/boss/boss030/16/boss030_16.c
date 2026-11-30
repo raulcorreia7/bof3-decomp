@@ -13,7 +13,7 @@ MATCH void Boss_InitEnemyScript(void) {
 
 /* func_800C18A0 */
 MATCH void Boss_EnemyScriptMode(s32 mode) {
-    D_800C1B0C[(u8)mode]();
+    g_BossEnemyScriptRoutines[(u8)mode]();
 }
 
 /* func_800C18D8 */

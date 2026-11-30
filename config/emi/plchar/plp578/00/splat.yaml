@@ -22,5 +22,5 @@ segments:
     vram: 0x801CFAB8
     align: 4
     subsegments:
-      - [0x16B8, bin, D_801CFAB8]
+      - [0x16B8, bin, g_PlCharMomoRouteModeRoutines]
   - [0x1714]

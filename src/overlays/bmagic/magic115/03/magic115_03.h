@@ -9,8 +9,10 @@
 
 extern StepRoutines4 D_801EEC04;
 
-extern Callback D_801EF8C0[];
+/* D_801EF8C0 */
+extern Callback g_BMagicRemedyOrbitRoutines[];
 
-extern Callback D_801EF8D0[];
+/* D_801EF8D0 */
+extern Callback g_BMagicRemedyMoteRoutines[];
 
 #endif

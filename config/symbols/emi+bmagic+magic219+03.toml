@@ -20,4 +20,4 @@ BMagic_MagmaBreathRecordDrawGlow = { addr = 0x801EF71C, type = "func", source = 
 BMagic_AllocEffect = { addr = 0x801EF934, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 32 slots are in use in magic219 (Magma Breath)." }
 Actor_Clear = { addr = 0x801EF998, type = "func", source = "Clears the effect work record: header flags, mode (byte 0x01), step (byte 0x02) and bytes 0x03 and 0x04." }
 g_BMagicEffectModeRoutines = { addr = 0x801EFA00, source = "Handlers of magic219 (Magma Breath), run by header.mode (byte 0x01)." }
-D_801EFA04 = { addr = 0x801EFA04, source = "Step handlers of magic219, run by header.step (byte 0x02) from func_801EF068." }
+g_BMagicMagmaBreathRecordRoutines = { addr = 0x801EFA04, source = "table BMagic_MagmaBreathRecordRun dispatches by its mode, step or sub-step index" }

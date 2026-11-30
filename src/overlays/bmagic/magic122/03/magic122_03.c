@@ -75,7 +75,7 @@ MATCH void BMagic_FlameBreathStart(void) {
 
 /* func_801EEEA0 */
 MATCH void BMagic_FlameBreathBeamRun(void) {
-    SYS_DISPATCH_BYTE(D_801F02D0, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicFlameBreathBeamRoutines, SELF(PartyMember)->header.step);
     if (g_BattleEffectBattler->param.unk_0B != 0xFF) {
         if (SELF(PartyMember)->header.step != 0) {
             BMagic_FlameBreathBeamDrawGlow();

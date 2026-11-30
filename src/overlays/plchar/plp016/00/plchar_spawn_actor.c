@@ -13,7 +13,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801CF12C */
 MATCH void PlChar_RunNinaRouteMode(void) {
-    SYS_DISPATCH_TASK(D_801D0648, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharNinaRouteModeRoutines, 2, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurn.h"
@@ -22,7 +22,7 @@ MATCH void PlChar_RunNinaRouteMode(void) {
 
 /* func_801CF338 */
 MATCH void PlChar_RunSpawnedActorTurnMode(void) {
-    SYS_DISPATCH_TASK(D_801D0654, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharSpawnedActorTurnModeRoutines, 2, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_ClaimHelperSlotStep.h"
@@ -36,7 +36,7 @@ MATCH void PlChar_StartSpawnedActorTurn(void) {
 
 /* func_801CF500 */
 MATCH void PlChar_RunPecoRouteMode(void) {
-    SYS_DISPATCH_TASK(D_801D065C, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharPecoRouteModeRoutines, 2, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurnPeco.h"

@@ -16,5 +16,5 @@ segments:
     vram: 0x801EFCD4
     align: 4
     subsegments:
-      - [0x10D4, bin, D_801EFCD4]
+      - [0x10D4, bin, g_BMagicUpdateBurnSpritesRoutines]
   - [0x10E0]

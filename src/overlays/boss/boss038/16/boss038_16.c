@@ -3,7 +3,7 @@
 
 /* func_800C1804 */
 MATCH void Boss_RunMode(void) {
-    SYS_DISPATCH_TASK(D_800C1C24, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
 }
 
 #include "game/enemy.h"
@@ -45,7 +45,7 @@ MATCH void func_800C193C(void) {
 
 /* func_800C19E4 */
 MATCH void Boss_EnemyScriptMode(s32 mode) {
-    D_800C1C90[(u8)mode]();
+    g_BossEnemyScriptRoutines[(u8)mode]();
 }
 
 /* func_800C1A1C */

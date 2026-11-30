@@ -20,5 +20,5 @@ segments:
       - [0xE9C, bin, g_BMagicEffectModeRoutines]
       - [0xEA0, bin, D_801EFAA0]
       - [0xEA4, bin, D_801EFAA4]
-      - [0xEF0, bin, D_801EFAF0]
+      - [0xEF0, bin, g_BMagicPollenMoteRoutines]
   - [0xEFC]

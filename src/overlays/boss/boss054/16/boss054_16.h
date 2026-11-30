@@ -20,8 +20,10 @@ extern Boss054ModeRoutines D_800C1804;
 extern StepRoutines3 D_800C182C;
 extern u8            D_800C2078[];
 extern u16           D_800C2084[];
-extern Callback      D_800C2090[];
-extern Callback      D_800C20C0[];
+/* D_800C2090 */
+extern Callback      g_BossModeRoutines[];
+/* D_800C20C0 */
+extern Callback      g_BossEnemyScriptRoutines[];
 
 /* func_800C18E0 */
 void Boss_EnemyScriptMode(s32 mode);

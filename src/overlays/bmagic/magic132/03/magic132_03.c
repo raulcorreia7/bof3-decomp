@@ -77,7 +77,7 @@ MATCH void BMagic_DoomBreathEnd(void) {
 
 /* func_801EF158 */
 MATCH void BMagic_DoomBreathOrbRun(void) {
-    D_801EFD5C[SELF(PartyMember)->header.step]();
+    g_BMagicDoomBreathOrbRoutines[SELF(PartyMember)->header.step]();
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         if (SELF(PartyMember)->header.step >= 2) {
             SELF(PartyMember)->timer += 1;

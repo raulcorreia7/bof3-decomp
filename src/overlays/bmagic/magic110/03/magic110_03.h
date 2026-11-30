@@ -9,7 +9,8 @@
 extern s16           D_1F800004;
 extern StepRoutines6 D_801EEC04;
 
-extern Callback D_801F0478[];
+/* D_801F0478 */
+extern Callback g_BMagicRagnarokSpriteChildRoutines[];
 extern Callback D_801F049C[];
 
 /* Six points. */

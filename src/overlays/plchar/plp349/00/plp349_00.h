@@ -14,12 +14,14 @@
 
 /* The field work row this overlay moves, at scratchpad 0x1F800044. */
 extern Callback D_801CF5EC[];
-extern Callback D_801CF5F8[];
+/* D_801CF5F8 */
+extern Callback g_PlCharPersonalActionModeRoutines[];
 /* D_801CF600 */
 extern Callback g_PlCharPersonalActionSubModeRoutines[];
 /* D_801CF614 */
 extern Callback g_PlCharFacingTurnSubModeRoutines[];
-extern Callback D_801CF620[];
+/* D_801CF620 */
+extern Callback g_PlCharReiRouteModeRoutines[];
 /* D_801CF62C */
 extern Callback g_PlCharRouteModeRoutines[];
 /* D_801CF638 */

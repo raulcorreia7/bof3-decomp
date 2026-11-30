@@ -86,7 +86,7 @@ MATCH void BMagic_MyollnirEnd(void) {
 
 /* func_801EF264 */
 MATCH void BMagic_MyollnirBoltRun(void) {
-    D_801F09A0[SELF(PartyMember)->header.step]();
+    g_BMagicMyollnirBoltRoutines[SELF(PartyMember)->header.step]();
     Battle_ProjectRange();
     if (SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrixRolled();
@@ -135,7 +135,7 @@ MATCH void BMagic_MyollnirOrbRun(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    D_801F09B0[work->header.step]();
+    g_BMagicMyollnirOrbRoutines[work->header.step]();
     Battle_ProjectRange();
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrixRolled();
@@ -330,7 +330,7 @@ MATCH void BMagic_MyollnirDrawBand(s16 band_height, s16 radius, s16 jitter_mask)
 
 /* func_801F0008 */
 MATCH void BMagic_MyollnirRingRun(void) {
-    D_801F09C0[SELF(PartyMember)->header.step]();
+    g_BMagicMyollnirRingRoutines[SELF(PartyMember)->header.step]();
     Battle_ProjectRange();
     if (SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrixRolled();

@@ -9,7 +9,8 @@ extern u8       D_800C1AB4[];
 extern u8       D_800C1AC0[];
 extern u16      D_800C1ACC[];
 extern u16      D_800C1AD4[];
-extern Callback D_800C1B0C[];
+/* D_800C1B0C */
+extern Callback g_BossEnemyScriptRoutines[];
 extern Callback D_800C1B18[];
 extern Callback D_800C1B48[];
 
