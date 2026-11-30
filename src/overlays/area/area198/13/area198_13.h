@@ -62,6 +62,5 @@ extern AreaSceneSeed D_801F43D8[];
 extern Callback      g_AreaModeHandlers[];
 
 /* The state update's fallback handler. */
-/* The image's setup pass. */
 
 #endif

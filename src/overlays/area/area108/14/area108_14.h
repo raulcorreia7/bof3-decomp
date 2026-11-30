@@ -62,9 +62,9 @@ extern u8       g_AreaZombieDragonDiscModeHandlers[];
 extern u8       g_AreaStepHandlers[];
 /* D_801F63C4 */
 extern u8       g_AreaSubStepHandlers[];
-extern u8*      D_801F63EC;
+extern Pos2     D_801F63DC[];
 
-extern Pos2 D_801F63DC[];
+extern u8* D_801F63EC;
 
 /* The stage quad's tile, palette and luminance word: the timer's top bits raise its luminance. */
 #define AREA108_QUAD_WORD ((0x2510u << 16) | 0x0100u)

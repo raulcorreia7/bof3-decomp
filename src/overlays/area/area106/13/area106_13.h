@@ -7,13 +7,12 @@
 #include "overlays/area/worlds/world02.h"
 
 #define g_CurrentActor ((u8*)g_CurrentActor)
+extern u8 D_801F3E90[];
 /* D_801F3EAC */
 extern u8 g_AreaStepHandlers[];
 
 /* The cell the scene-flag pair selects. */
 extern Cell2 D_801F4850[];
-
-extern u8 D_801F3E90[];
 
 /* The four corner vectors RotTransPers4 projects; g_ScratchPadVectors forwards. */
 

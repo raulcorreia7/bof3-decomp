@@ -56,6 +56,5 @@ extern s8               D_801F54D2;
 extern s8               D_801F54D5;
 
 void func_801F2E80(s32 y_offset);
-/* The image's step passes. */
 
 #endif

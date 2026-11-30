@@ -16,6 +16,4 @@ extern s8       D_801F355C[];
 /* D_801F3B7C */
 extern Callback g_AreaSubStepHandlers[];
 
-/* The step the dispatcher enters with the work timer. */
-
 #endif

@@ -22,19 +22,19 @@ ASSERT_SIZE(Area140InputSnapshot, 0x02);
 extern u8       D_801F47C4[];
 /* D_801F47DC */
 extern Callback g_AreaBlockRoomLiftHandlers[];
-/* D_801F4AC4 */
-extern Callback g_AreaBlockRoomCountdownHandlers[];
 
 /* The overlay step the timer enters. */
 
 /* The four corner offsets (x, y, z) of each quad shape, biased by 0x80 in x and y. */
-extern s8  D_801F4800[][4][3];
+extern s8       D_801F4800[][4][3];
 /* The six quads of each facing: cell x and y step, shape and tile column. */
-extern u8  D_801F4824[][6][4];
+extern u8       D_801F4824[][6][4];
 /* The base height of each facing's quads. */
-extern u16 D_801F4854[];
+extern u16      D_801F4854[];
 /* The tile row of each quad shape. */
-extern u8  D_801F4858[];
+extern u8       D_801F4858[];
+/* D_801F4AC4 */
+extern Callback g_AreaBlockRoomCountdownHandlers[];
 
 /* Draws the six semi-transparent quads of a facing around the task, lowered by height. */
 

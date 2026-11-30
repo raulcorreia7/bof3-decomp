@@ -17,7 +17,6 @@
 extern Callback g_AreaModeHandlers[];
 
 /* The selection-arm and work-reset calls shared with the field. */
-/* The draw step that reads the three-word work position. */
 
 /* The focus-point projection the depth step enters. */
 #endif

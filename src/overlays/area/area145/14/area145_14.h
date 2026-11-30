@@ -5,18 +5,21 @@
  * and its data. Only this image includes the file. */
 #include "game/spawn.h"
 #include "overlays/area/worlds/world03.h"
+extern u8 D_80144EF0[];
+
+/* The actor row table and the per-actor 16-byte turn records. */
+
+/* The work word the stage route reads. */
+/* The shared route steps the stage table indexes. */
+extern s8 D_80181B00[][2];
 
 /* The scratchpad work pointer; the dispatch entry bytes select a handler. */
 
 /* The state handler tables the dispatchers index. */
 /* D_801F5434 */
-extern u8                  g_AreaModeHandlers[];
-extern Callback            D_801F5454[];
-extern Callback            D_801F545C[];
-/* D_801F5C94 */
-extern Callback            g_AreaSubStepHandlers[];
-/* D_801F5C9C */
-extern PartyMemberMessages g_PartyMemberMessages[3];
+extern u8        g_AreaModeHandlers[];
+extern CellBlock D_801F543C[4];
+extern Callback  D_801F544C[];
 
 /* The selected win entry and the cue wrappers that act on it. */
 
@@ -26,28 +29,23 @@ extern PartyMemberMessages g_PartyMemberMessages[3];
 
 /* The selection-arm and work-reset calls shared with the field. */
 /* The bounds step and the choice query the handlers enter. */
-/* The two-quad join between two segments of the marker line. */
 /* The semi-transparent quad that joins the two marker fans. */
 /* Area_BeamBarrierDrawSides */
 /* Area_BeamBarrierDrawSides */
-/* The draw step that reads the three-word work position. */
 
 /* Claims an actor slot of type 0x3F, seeds its two points and returns 1 when no slot is free. */
 
-extern CellBlock D_801F543C[4];
-extern Callback  D_801F544C[];
-extern u8        D_80144EF0[];
-
-/* The actor row table and the per-actor 16-byte turn records. */
-
-/* The work word the stage route reads. */
-/* The shared route steps the stage table indexes. */
-extern s8           D_80181B00[][2];
-extern SceneTrigger D_801F5CC0[];
+extern Callback            D_801F5454[];
+extern Callback            D_801F545C[];
+/* D_801F5C94 */
+extern Callback            g_AreaSubStepHandlers[];
+/* D_801F5C9C */
+extern PartyMemberMessages g_PartyMemberMessages[3];
+extern SceneTrigger        D_801F5CC0[];
 /* The stage table: the route index, the stage length and the next stage code. */
-extern u8           D_801F5CDC[];
-extern u8           D_801F5CDD[];
-extern u8           D_801F5CDE[];
+extern u8                  D_801F5CDC[];
+extern u8                  D_801F5CDD[];
+extern u8                  D_801F5CDE[];
 
 /* The per-direction stage steps of a full stage and of a half stage: the route
  * index, the stage length and the next stage code in each four-byte record. */

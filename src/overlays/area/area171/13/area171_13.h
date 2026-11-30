@@ -18,7 +18,6 @@ extern u8         D_801F3F88[];
 extern TriggerBox D_801F4188[2];
 void              func_801A4BC0(s32 column, s32 row, s32 code);
 void              func_801F3070(s32 mode);
-/* The work bound lookup of the party row's trigger box. */
 /* The resident field-step helpers the party sync calls. */
 void              func_801F3868(void);
 

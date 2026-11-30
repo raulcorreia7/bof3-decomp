@@ -48,6 +48,9 @@ extern s8       D_801F6254[][3];
 extern s8       D_801F6284[];
 extern s8       D_801F6285[];
 extern u8       D_801F62F0[];
+
+/* D_801F62F4 */
+extern Callback g_AreaDesertMapLeaderHandlers[];
 /* The eight-direction unit step table: the x and y words of the entry, 1/16 of a tile per unit. */
 extern Offset2  D_801F6308[];
 
@@ -56,10 +59,5 @@ extern Offset2  D_801F6308[];
 extern u8 D_801F6388[];
 extern u8 D_801F6389[];
 extern u8 D_801F638A[];
-
-/* The image's step passes. */
-
-/* D_801F62F4 */
-extern Callback g_AreaDesertMapLeaderHandlers[];
 
 #endif

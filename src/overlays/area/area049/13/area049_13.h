@@ -13,8 +13,6 @@
 #define SCRATCH_ROW_STRIDE 0x28
 
 extern u32      D_80117000;
-extern u8       D_80144ED0[];
-extern u16      D_80146258;
 extern Callback D_8011818C[];
 extern Callback D_80118194[];
 extern Callback D_8011819C[];
@@ -31,6 +29,8 @@ extern u8      D_801181D0[];
 /* The visible cell window per column: first row, first column, last row, last column. */
 extern u8          D_801181D4[][4];
 extern AreaSprite* D_801181DC;
+extern u8          D_80144ED0[];
+extern u16         D_80146258;
 extern u16         D_1F800034_U16[2];
 
 /* func_80117E78 */
