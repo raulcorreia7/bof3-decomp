@@ -575,15 +575,6 @@ extern u8                    g_UIMessageChoiceStep;
 extern u32                   g_UIMessageScript;
 extern u8*                   D_801490B0;
 
-/* The message window with the byte ahead of it: UI_TextDrawGlyph reads both through this one block. */
-typedef struct MessageWindowBlock {
-    u8        row_offset_index; /* 0x00 - row of g_TextRowOffsets the glyph height uses */
-    u8        pad_01[3];        /* 0x01-0x03 */
-    MenuState window;           /* 0x04 - g_UIMessageWindow */
-} MessageWindowBlock;
-
-ASSERT_SIZE(MessageWindowBlock, 0x14);
-
 extern u8                         D_801490B8[]; /* base form: UI_TextDrawGlyph takes its address and reads [0] */
 extern s8                         D_801490BA[];
 extern u8                         D_801490BB[];

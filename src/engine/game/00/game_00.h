@@ -167,15 +167,6 @@ typedef struct {
 
 ASSERT_SIZE(GameLocaleChoice, 0x0A);
 
-typedef struct {
-    u8                 pad_00[0x20]; /* 0x00-0x1F */
-    GameLocale*        entries;      /* 0x20 */
-    GameLocaleChoice** keys;         /* 0x24 */
-    u8*                counts;       /* 0x28 */
-    u8                 pad_2C[4];    /* 0x2C-0x2F */
-    u8                 outer;        /* 0x30 */
-} GameLocaleBank;
-
 typedef struct TileRun {
     u8 x;
     u8 y;
