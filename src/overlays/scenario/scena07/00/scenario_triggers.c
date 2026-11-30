@@ -135,7 +135,7 @@ MATCH void func_801FC2D0(void) {
             break;
         case 20:
             SYS_SetFlag(g_SceneFlags, 9);
-            Game_RequestAreaChange(0x55, 0x258000, 0x410000, 0x82);
+            Game_RequestAreaChange(AREA_ID_ANGEL_TOWER_GARR_FIGHT, 0x258000, 0x410000, 0x82);
             g_GameRequestType    = 5;
             g_GameEntryMode      = 4;
             g_ScenarioState.step = 21;
@@ -357,7 +357,7 @@ MATCH void func_801FC2D0(void) {
                 g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;
                 func_801A78F8();
-                Game_RequestAreaChange(0x20, 0x900000, 0x550000, 3);
+                Game_RequestAreaChange(AREA_ID_DAUNA_MINE_GARR, 0x900000, 0x550000, 3);
                 g_GameEntryMode = 4;
                 SND_SEPlay(0x20A);
                 g_GameFlags &= ~0x80;

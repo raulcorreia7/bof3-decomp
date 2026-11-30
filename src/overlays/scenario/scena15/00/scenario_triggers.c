@@ -618,7 +618,7 @@ MATCH s8 Scene_Scenario15TestStepTrigger(s32 x, s32 y) {
 
 /* func_801FE18C */
 MATCH s8 Scene_Scenario15TestArriveTrigger(s32 x, s32 y) {
-    if (g_GameAreaId == 0xAE) {
+    if (g_GameAreaId == AREA_ID_MYRIA_STATION_MYRIA_ROOM) {
         if (SYS_TestFlag(g_SceneFlags, 2) == 0) {
             if (x > 4456447 && (u32)(FIX_INT(y) - 3) < 2) {
                 Game_SetScriptActive();

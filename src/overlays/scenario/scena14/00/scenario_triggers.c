@@ -918,14 +918,14 @@ MATCH s8 Scene_Scenario14TestStepTrigger(s32 x, s32 y) {
     u8  origin_hit;
     s32 cell_code;
 
-    if (g_GameAreaId == 0x94 && g_GameCellType == 4 && !SYS_TestFlag(g_SceneFlags, 0x10) && x == 0x738000 && (u32)(FIX_INT(y) - 0x36) < 2) {
+    if (g_GameAreaId == AREA_ID_CAER_XHAN_LIFT_AREA && g_GameCellType == 4 && !SYS_TestFlag(g_SceneFlags, 0x10) && x == 0x738000 && (u32)(FIX_INT(y) - 0x36) < 2) {
         Game_SetScriptActive();
         g_ScenarioState.state_04 = 4;
         g_ScenarioState.step     = 0;
         return 1;
     }
 
-    if (g_GameAreaId == 0xBF && SYS_TestFlag(g_SceneFlags, 5)) {
+    if (g_GameAreaId == AREA_ID_DESERT_CAMP_FIRST && SYS_TestFlag(g_SceneFlags, 5)) {
         map_x      = FIX_INT(x);
         map_y      = FIX_INT(y);
         cell_count = origin_hit = (u8)Area_CellGetCode(map_x, map_y) == 0xA6;

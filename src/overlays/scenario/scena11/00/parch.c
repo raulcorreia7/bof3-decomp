@@ -38,7 +38,7 @@ MATCH void Scene_ParchPart1Run(void) {
             g_ScenarioState.step = 6;
             g_ScriptVars[0]      = 0;
             SYS_SetFlag(g_SceneFlags, 0xA);
-            Game_RequestAreaChange(0x82, 0x290000, 0x540000, 0x82);
+            Game_RequestAreaChange(AREA_ID_PARCH, 0x290000, 0x540000, 0x82);
             break;
         case 6:
             g_AreaDrawFlags      = 0x1F;
@@ -78,7 +78,7 @@ MATCH void Scene_ParchPart1Run(void) {
             }
             g_ScenarioState.step = 0xD;
             g_ScriptVars[0]      = 0;
-            Game_RequestAreaChange(0x82, 0x290000, 0x540000, 0x82);
+            Game_RequestAreaChange(AREA_ID_PARCH, 0x290000, 0x540000, 0x82);
             break;
         case 13:
             g_AreaDrawFlags      = 0x1F;
@@ -103,11 +103,11 @@ MATCH void Scene_ParchPart1Run(void) {
             SYS_SetFlag(g_SceneFlags, 0xA);
             if (g_ScriptVars[3] == 1) {
                 g_ScenarioState.step = 0x1E;
-                Game_RequestAreaChange(0x82, 0x290000, 0x540000, 0x83);
+                Game_RequestAreaChange(AREA_ID_PARCH, 0x290000, 0x540000, 0x83);
                 g_GamePrevSelection = 0xFF;
             } else {
                 g_ScenarioState.step = 0x28;
-                Game_RequestAreaChange(0x82, 0x290000, 0x540000, 0x84);
+                Game_RequestAreaChange(AREA_ID_PARCH, 0x290000, 0x540000, 0x84);
             }
             break;
         case 30:
@@ -195,7 +195,7 @@ MATCH void Scene_ParchPart1Run(void) {
             g_ScenarioState.step = 0x2E;
             g_ScriptVars[2]      = 1;
             SYS_SetFlag(g_SceneFlags, 0xB);
-            Game_RequestAreaChange(0x82, 0x290000, 0x530000, 0x85);
+            Game_RequestAreaChange(AREA_ID_PARCH, 0x290000, 0x530000, 0x85);
             SND_BGMPlay(0x83, 0x64, 8);
             break;
         case 46:

@@ -50,13 +50,13 @@ MATCH void Scene_ManorCutsceneRun(void) {
         case 4:
             if (g_Game.party_size == 3) {
                 g_ScenarioState.step = 5;
-                Game_RequestAreaChange(0x1B, TO_COORD(0x5E), TO_COORD(0x49), 0x8E);
+                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(0x5E), TO_COORD(0x49), 0x8E);
             } else if (g_PartyFieldOrder[0] == 0) {
                 g_ScenarioState.step = 5;
-                Game_RequestAreaChange(0x1B, TO_COORD(0x5E), TO_COORD(0x49), 0x8C);
+                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(0x5E), TO_COORD(0x49), 0x8C);
             } else {
                 g_ScenarioState.step = 5;
-                Game_RequestAreaChange(0x1B, TO_COORD(0x5E), TO_COORD(0x49), 0x8D);
+                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(0x5E), TO_COORD(0x49), 0x8D);
             }
             SND_BGMPlay(0x21, 100, 8);
             break;
@@ -78,7 +78,7 @@ MATCH void Scene_ManorCutsceneRun(void) {
             if (g_ScriptVars[0] == 1) {
                 g_ScriptVars[2]      = 4;
                 g_ScenarioState.step = 0xC;
-                Game_RequestAreaChange(0x1B, TO_COORD(0x5C), TO_COORD(0x48), 0x93);
+                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(0x5C), TO_COORD(0x48), 0x93);
             }
             break;
         case 12:

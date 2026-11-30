@@ -81,19 +81,19 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
         case 21:
             if (g_ScriptVars[0] == 1) {
                 g_ScenarioState.step = 0x16;
-                Game_RequestAreaChange(0x75, 0x38000, 0x158000, 0x84);
+                Game_RequestAreaChange(AREA_ID_HIDDEN_FACTORY_ENTRANCE, 0x38000, 0x158000, 0x84);
             }
             break;
         case 22:
             if (g_ScriptVars[0] == 2) {
                 g_ScenarioState.step = 0x17;
-                Game_RequestAreaChange(0x75, 0x560000, 0x2E0000, 0x85);
+                Game_RequestAreaChange(AREA_ID_HIDDEN_FACTORY_ENTRANCE, 0x560000, 0x2E0000, 0x85);
             }
             break;
         case 23:
             if (g_ScriptVars[0] == 0xF) {
                 g_ScenarioState.step = 0x18;
-                Game_RequestAreaChange(0x75, 0x38000, 0x150000, 0x86);
+                Game_RequestAreaChange(AREA_ID_HIDDEN_FACTORY_ENTRANCE, 0x38000, 0x150000, 0x86);
             }
             break;
         case 24:
@@ -105,7 +105,7 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
             if (g_ScriptVars[0] == 1) {
                 g_ScriptVars[0]      = 0;
                 g_ScenarioState.step = 0x1A;
-                Game_RequestAreaChange(0x75, 0x560000, 0x2E0000, 0x87);
+                Game_RequestAreaChange(AREA_ID_HIDDEN_FACTORY_ENTRANCE, 0x560000, 0x2E0000, 0x87);
             }
             break;
         case 26:
@@ -132,7 +132,7 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
             if (g_UIWindowEffectBusy == 0) {
                 g_AreaDrawFlags      = 0;
                 g_ScenarioState.step = 0x21;
-                Game_RequestAreaChange(0x76, 0x70000, 0x118000, 0x83);
+                Game_RequestAreaChange(AREA_ID_HIDDEN_FACTORY_ROOMS, 0x70000, 0x118000, 0x83);
             }
             break;
         case 33:
@@ -169,7 +169,7 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
                 g_AreaDrawFlags      = 0x1F;
                 g_ScriptVars[0]      = 0;
                 g_ScenarioState.step = 0x25;
-                Game_RequestAreaChange(0x75, 0x560000, 0x2B0000, 0x89);
+                Game_RequestAreaChange(AREA_ID_HIDDEN_FACTORY_ENTRANCE, 0x560000, 0x2B0000, 0x89);
             }
             break;
         case 37:
@@ -196,7 +196,7 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
             if (g_UIWindowEffectBusy == 0) {
                 g_AreaDrawFlags      = 0;
                 g_ScenarioState.step = 0x2B;
-                Game_RequestAreaChange(0x76, 0x88000, 0x78000, 0x83);
+                Game_RequestAreaChange(AREA_ID_HIDDEN_FACTORY_ROOMS, 0x88000, 0x78000, 0x83);
             }
             break;
         case 43:
@@ -232,7 +232,7 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
             if (g_ScriptVars[0] == 2) {
                 g_ScriptVars[0]      = 0;
                 g_ScenarioState.step = 0x2F;
-                Game_RequestAreaChange(0x75, 0x530000, 0x300000, 0x8B);
+                Game_RequestAreaChange(AREA_ID_HIDDEN_FACTORY_ENTRANCE, 0x530000, 0x300000, 0x8B);
             }
             break;
         case 47:
@@ -276,7 +276,7 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
                 g_ScriptVars[0]      = 1;
                 g_AreaDrawFlags      = 0;
                 g_ScenarioState.step = 0x37;
-                Game_RequestAreaChange(0x76, 0x78000, 0x38000, 0x83);
+                Game_RequestAreaChange(AREA_ID_HIDDEN_FACTORY_ROOMS, 0x78000, 0x38000, 0x83);
             }
             break;
         case 55:
@@ -296,7 +296,7 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
             if (g_ScriptVars[0] == 2) {
                 g_ScriptVars[0]      = 0;
                 g_ScenarioState.step = 0x3A;
-                Game_RequestAreaChange(0x75, 0x530000, 0x290000, 0x8D);
+                Game_RequestAreaChange(AREA_ID_HIDDEN_FACTORY_ENTRANCE, 0x530000, 0x290000, 0x8D);
             }
             break;
         case 58:
@@ -387,7 +387,7 @@ MATCH void Scene_HiddenFactoryPart2Run(void) {
             if (!(g_PadStates[0].pressed & g_InputMasks[INPUT_SLOT_MENU]) && g_GameStateIndex == GAME_REQUEST_IDLE) {
                 *g_ScriptVars = 0;
                 *step         = 6;
-                Game_RequestAreaChange(0x76, 0x490000, 0x188000, 0x81);
+                Game_RequestAreaChange(AREA_ID_HIDDEN_FACTORY_ROOMS, 0x490000, 0x188000, 0x81);
             }
             break;
         case 6:
@@ -474,7 +474,7 @@ MATCH void Scene_HiddenFactoryPart3Run(void) {
             break;
         case 30:
             g_ScenarioState.step = 0x1F;
-            Game_RequestAreaChange(0x77, TO_COORD(9) + COORD_HALF, TO_COORD(52) + COORD_HALF, 0x83);
+            Game_RequestAreaChange(AREA_ID_HIDDEN_FACTORY_HUGE_SLUG, TO_COORD(9) + COORD_HALF, TO_COORD(52) + COORD_HALF, 0x83);
             break;
         case 31:
             g_GameFlags |= 8;

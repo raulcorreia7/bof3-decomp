@@ -72,7 +72,7 @@ MATCH void Scene_BunyanBeforeNuePart1Run(void) {
                 g_Characters[g_CharSlot[CHAR_ID_REI]].party_flags &= ~PARTY_FLAG_JOINED;
                 func_801C1E3C(0);
                 SYS_SetFlag(g_SceneFlags, 5);
-                Game_RequestAreaChange(8, TO_COORD(0x32), TO_COORD(0x12), 0x84);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_BUNYAN_BEFORE_NUE, TO_COORD(0x32), TO_COORD(0x12), 0x84);
             }
             break;
         case 16:

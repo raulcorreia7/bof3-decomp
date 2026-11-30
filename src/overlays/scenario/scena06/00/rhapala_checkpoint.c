@@ -97,7 +97,7 @@ MATCH void Scene_RhapalaCheckpointPart2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScenarioState.step = 1;
-            Game_RequestAreaChange(0x2E, 0xF8000, 0x2B0000, 0x80);
+            Game_RequestAreaChange(AREA_ID_RHAPALA_CHECKPOINT, 0xF8000, 0x2B0000, 0x80);
             break;
         case 1:
             UI_ModeSet(1);
@@ -149,7 +149,7 @@ MATCH void Scene_RhapalaCheckpointPart2Run(void) {
         case 6:
             if (g_ScriptVars[0] == 0x1B) {
                 g_ScenarioState.step = 7;
-                Game_RequestAreaChange(0x3C, 0x2F0000, 0x530000, 0x80);
+                Game_RequestAreaChange(AREA_ID_CHECKPOINT_BRIDGE, 0x2F0000, 0x530000, 0x80);
             }
             break;
         case 7:
@@ -160,7 +160,7 @@ MATCH void Scene_RhapalaCheckpointPart2Run(void) {
             if (g_ScriptVars[0] == 9) {
                 g_ScenarioState.step = 10;
                 SYS_SetFlag(g_SceneFlags, 0x3D);
-                Game_RequestAreaChange(0x57, 0x220000, 0x390000, 1);
+                Game_RequestAreaChange(AREA_ID_RHAPALA_WORLD_MAP, 0x220000, 0x390000, 1);
             }
             break;
         case 9:

@@ -35,7 +35,7 @@ MATCH void func_801F2C04(void) {
             count--;
             D_801448EE = count;
             if (count == 0) {
-                Game_RequestAreaChange(0xAD, 0x120000, 0x460000, 0x81);
+                Game_RequestAreaChange(AREA_ID_MYRIA_STATION_AFTER_SAMPLES, 0x120000, 0x460000, 0x81);
                 g_SceneEventState.mode = 0;
                 *step                  = 0;
             }
@@ -67,7 +67,7 @@ MATCH void func_801F2C04(void) {
             count--;
             D_801448EE = count;
             if (count == 0) {
-                Game_RequestAreaChange(0xAD, 0x310000, 0x600000, 0x82);
+                Game_RequestAreaChange(AREA_ID_MYRIA_STATION_AFTER_SAMPLES, 0x310000, 0x600000, 0x82);
                 g_SceneEventState.mode = 0;
                 *step                  = 0;
             }

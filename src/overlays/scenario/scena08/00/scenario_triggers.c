@@ -85,7 +85,7 @@ MATCH void func_801FC45C(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (!WINDOW_EFFECT_BUSY()) {
-                Game_RequestAreaChange(0xB, 0x138000, 0x238000, 0x84);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BALIO_SUNDER, 0x138000, 0x238000, 0x84);
                 g_GameRequestType    = 0xFF;
                 g_GameEntryMode      = 0xFF;
                 g_GamePrevSelection  = 0xFF;
@@ -143,7 +143,7 @@ MATCH void func_801FC45C(void) {
         case 7:
             if (g_GameStateIndex != 2) {
                 SYS_SetFlag(g_SceneFlags, 0xC);
-                Game_RequestAreaChange(0xC, D_801FEA74, D_801FEA78, D_801FEA70);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_AFTER_BALIO_SUNDER, D_801FEA74, D_801FEA78, D_801FEA70);
                 g_GameEntryMode      = 0xFF;
                 g_GameRequestType    = 0xFF;
                 g_ScenarioState.step = 8;
@@ -387,7 +387,7 @@ MATCH void func_801FD1A4(void) {
                 break;
             }
             Game_ClearScriptActive();
-            Game_RequestAreaChange(0xD, TO_COORD(25), TO_COORD(16), 0x84);
+            Game_RequestAreaChange(AREA_ID_FARM, TO_COORD(25), TO_COORD(16), 0x84);
             SYS_SetFlag(g_SceneFlags, 0xF);
             goto reset;
         case 4:
@@ -422,7 +422,7 @@ MATCH void func_801FD1A4(void) {
             Game_ClearScriptActive();
             SND_SEPlay(0x203);
             SYS_SetFlag(g_SceneFlags, 0x10);
-            Game_RequestAreaChange(0xF, TO_COORD_HALF(25), TO_COORD(81), 1);
+            Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_AREA, TO_COORD_HALF(25), TO_COORD(81), 1);
         reset:
             g_ScenarioState.state_04 = 0;
             g_ScenarioState.step     = 0;

@@ -28,7 +28,7 @@ MATCH void func_801FB268(void) {
             }
             break;
         case 2:
-            Game_RequestAreaChange(0x63, 0x68000, 0x230000, 1);
+            Game_RequestAreaChange(AREA_ID_MOUNT_BOUMORE_FIRST, 0x68000, 0x230000, 1);
             g_GameRequestType    = 0xFF;
             g_GameEntryMode      = 0xFF;
             g_ScenarioState.step = 3;
@@ -39,7 +39,7 @@ MATCH void func_801FB268(void) {
             break;
         case 4:
             if (g_ScriptVars[0] == 7) {
-                Game_RequestAreaChange(0x63, 0x230000, 0x510000, 0x85);
+                Game_RequestAreaChange(AREA_ID_MOUNT_BOUMORE_FIRST, 0x230000, 0x510000, 0x85);
                 g_ScenarioState.step = 5;
             }
             break;

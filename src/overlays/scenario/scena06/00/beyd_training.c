@@ -24,7 +24,7 @@ MATCH void Scene_BeydTrainingRun(void) {
                 g_ScriptVars[2]      = 1;
                 g_ScenarioState.step = 2;
                 g_ScenarioState.flags_01 |= 1;
-                Game_RequestAreaChange(0x5C, TO_COORD(14), TO_COORD(60), 0x80);
+                Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(14), TO_COORD(60), 0x80);
                 g_GamePrevSelection = 0xFF;
             }
             break;
@@ -65,14 +65,14 @@ MATCH void Scene_BeydTrainingRun(void) {
             g_ScenarioState.step = 0xB;
             SYS_SetFlag(g_SceneFlags, 0x1A);
             SYS_SetFlag(g_SceneFlags, 0x1B);
-            Game_RequestAreaChange(0x5C, TO_COORD(25), TO_COORD(60), 0x81);
+            Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(25), TO_COORD(60), 0x81);
             g_GamePrevSelection = 0x3C;
             break;
         case 14:
             g_ScriptVars[2]      = 2;
             g_ScenarioState.step = 0xF;
             SYS_SetFlag(g_SceneFlags, 0x17);
-            Game_RequestAreaChange(0x5C, TO_COORD(25), TO_COORD(60), 0x82);
+            Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(25), TO_COORD(60), 0x82);
             break;
         case 18:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -95,7 +95,7 @@ MATCH void Scene_BeydTrainingRun(void) {
                 g_ScenarioState.flags_01 ^= 1;
                 SYS_ClearFlag(g_SceneFlags, 0x15);
                 SYS_ClearFlag(g_SceneFlags, 0x17);
-                Game_RequestAreaChange(0x57, TO_COORD(49), TO_COORD(45), 4);
+                Game_RequestAreaChange(AREA_ID_RHAPALA_WORLD_MAP, TO_COORD(49), TO_COORD(45), 4);
             }
             break;
         case 21:
@@ -113,7 +113,7 @@ MATCH void Scene_BeydTrainingRun(void) {
                 g_AreaDrawFlags      = 0;
                 g_ScenarioState.step = 0x1B;
                 g_ScenarioState.flags_01 |= 1;
-                Game_RequestAreaChange(0x5C, TO_COORD(14), TO_COORD(60), 0x80);
+                Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(14), TO_COORD(60), 0x80);
             }
             break;
         case 27:
@@ -152,7 +152,7 @@ MATCH void Scene_BeydTrainingRun(void) {
             g_ScriptVars[2]      = 2;
             g_ScenarioState.step = 0x21;
             SYS_SetFlag(g_SceneFlags, 0x17);
-            Game_RequestAreaChange(0x5C, TO_COORD(25), TO_COORD(60), 0x82);
+            Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(25), TO_COORD(60), 0x82);
             break;
         case 35:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -168,7 +168,7 @@ MATCH void Scene_BeydTrainingRun(void) {
                 g_ScenarioState.flags_01 ^= 1;
                 SYS_ClearFlag(g_SceneFlags, 0x15);
                 SYS_ClearFlag(g_SceneFlags, 0x17);
-                Game_RequestAreaChange(0x57, TO_COORD(49), TO_COORD(45), 4);
+                Game_RequestAreaChange(AREA_ID_RHAPALA_WORLD_MAP, TO_COORD(49), TO_COORD(45), 4);
             }
             break;
         case 37:
@@ -181,7 +181,7 @@ MATCH void Scene_BeydTrainingRun(void) {
             g_ScriptVars[2]      = 2;
             SYS_SetFlag(g_SceneFlags, 0x1A);
             SYS_SetFlag(g_SceneFlags, 0x1B);
-            Game_RequestAreaChange(0x5C, TO_COORD(25), TO_COORD(60), 0x81);
+            Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(25), TO_COORD(60), 0x81);
             g_GamePrevSelection = 0x3C;
             break;
         case 50:
@@ -189,7 +189,7 @@ MATCH void Scene_BeydTrainingRun(void) {
                 g_ScenarioState.step = 0x33;
                 g_ScriptVars[2]      = 1;
                 g_ScenarioState.flags_01 |= 1;
-                Game_RequestAreaChange(0x5C, TO_COORD(25), TO_COORD(60), 0x88);
+                Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(25), TO_COORD(60), 0x88);
             }
             break;
         case 11:

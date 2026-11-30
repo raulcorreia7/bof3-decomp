@@ -28,7 +28,7 @@ MATCH void Scene_ManorAreaPart1Run(void) {
         case 2:
             g_ScriptVars[0]      = 0;
             g_ScenarioState.step = 3;
-            Game_RequestAreaChange(0xF, 0x110000, 0x3E0000, 0x88);
+            Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_AREA, 0x110000, 0x3E0000, 0x88);
             g_GamePrevSelection = 0x11;
             g_GameFlags |= 0x80;
             break;

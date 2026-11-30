@@ -37,7 +37,7 @@ MATCH void Scene_BunyanPlateRun(void) {
         case 10:
             Game_SetScriptActive();
             g_ScenarioState.step = 11;
-            Game_RequestAreaChange(8, 0x540000, 0x1D0000, 0x81);
+            Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_BUNYAN_BEFORE_NUE, 0x540000, 0x1D0000, 0x81);
             g_GamePrevSelection = 11;
             break;
         case 11:

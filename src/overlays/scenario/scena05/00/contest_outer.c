@@ -316,7 +316,7 @@ MATCH void Scene_ContestOuterPart5Run(void) {
                 SYS_SetFlag(g_SceneFlags, 0xF);
                 SYS_ClearFlag(g_SceneFlags, 0x3F);
                 g_GameFlags ^= GAME_FLAG_SCROLL_LOCK;
-                Game_RequestAreaChange(0x45, TO_COORD(0x1E), TO_COORD(0x19), 0x80);
+                Game_RequestAreaChange(AREA_ID_EYGNOCK_ROAD, TO_COORD(0x1E), TO_COORD(0x19), 0x80);
                 g_GamePrevSelection = 0xFF;
             }
             break;

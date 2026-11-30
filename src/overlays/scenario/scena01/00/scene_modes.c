@@ -252,7 +252,7 @@ MATCH void func_801F8050(void) {
     u32 scene_flags;
     u8* flags_byte;
 
-    if (g_GameAreaId == 0) {
+    if (g_GameAreaId == AREA_ID_MCNEIL) {
         phase = g_ScriptVars[2];
         if (phase != 1) {
             if (phase < 2 && phase == 0) {
@@ -274,7 +274,7 @@ MATCH void func_801F8050(void) {
             }
         }
     }
-    if (g_GameAreaId == 5) {
+    if (g_GameAreaId == AREA_ID_CEDAR_WOODS_HOUSE) {
         switch (g_ScriptVars[2]) {
             case 0:
                 if (!SYS_TestFlag(g_SceneFlags, 0x15)) {
@@ -305,7 +305,7 @@ MATCH void func_801F8050(void) {
                 break;
         }
     }
-    if (g_GameAreaId == 7) {
+    if (g_GameAreaId == AREA_ID_MCNEIL_BEFORE_NUE) {
         if (!SYS_TestFlag(g_SceneFlags, 0x19)) {
             Game_SetScriptActive();
             g_ScriptVars[0]          = 0;
@@ -314,7 +314,7 @@ MATCH void func_801F8050(void) {
             g_ScenarioState.state_04 = 0xB;
         }
     }
-    if (g_GameAreaId == 8) {
+    if (g_GameAreaId == AREA_ID_CEDAR_WOODS_BUNYAN_BEFORE_NUE) {
         switch (g_ScriptVars[2]) {
             case 0:
             case 1:
@@ -341,7 +341,7 @@ MATCH void func_801F8050(void) {
                 break;
         }
     }
-    if (g_GameAreaId == 9) {
+    if (g_GameAreaId == AREA_ID_CEDAR_WOODS_BEFORE_NUE) {
         if (!SYS_TestFlag(g_SceneFlags, 0)) {
             if (g_ScriptVars[2] == 0) {
                 g_AreaDrawFlags = 0;
@@ -351,7 +351,7 @@ MATCH void func_801F8050(void) {
             }
         }
     }
-    if (g_GameAreaId == 0xA) {
+    if (g_GameAreaId == AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE) {
         switch (g_ScriptVars[2]) {
             case 0:
                 if (!SYS_TestFlag(g_SceneFlags, 1)) {
@@ -379,7 +379,7 @@ MATCH void func_801F8050(void) {
                 break;
         }
     }
-    if (g_GameAreaId == 0xD) {
+    if (g_GameAreaId == AREA_ID_FARM) {
         {
             u8* script_phase = &g_ScriptVars[2];
 
@@ -397,7 +397,7 @@ MATCH void func_801F8050(void) {
             }
         }
     }
-    if (g_GameAreaId == 0xE) {
+    if (g_GameAreaId == AREA_ID_FARM_BEFORE_NUE) {
         {
             u8* script_phase = &g_ScriptVars[2];
 
@@ -422,11 +422,11 @@ MATCH void func_801F8050(void) {
             }
         }
     }
-    if (g_GameAreaId == 0x11) {
+    if (g_GameAreaId == AREA_ID_MCNEIL_MANOR_AREA_BEFORE_NUE) {
         SCRIPT_VARS_CLEAR_ALL();
         SCENARIO_RETURN_TO_START();
     }
-    if (g_GameAreaId == 0x16) {
+    if (g_GameAreaId == AREA_ID_NUE_CAVE) {
         if (!SYS_TestFlag(g_SceneFlags, 0xB)) {
             g_ScenarioState.step     = 0;
             g_ScenarioState.state_04 = 9;
@@ -447,7 +447,7 @@ MATCH void func_801F8050(void) {
             g_ScenarioState.state_04 = 9;
         }
     }
-    if (g_GameAreaId == 0x17) {
+    if (g_GameAreaId == AREA_ID_MOUNT_GLAUS) {
         switch (g_ScriptVars[2]) {
             case 0:
                 if (!SYS_TestFlag(g_SceneFlags, 9)) {
@@ -497,7 +497,7 @@ MATCH void func_801F8050(void) {
                 break;
         }
     }
-    if (g_GameAreaId == 0x21 || g_GameAreaId == 0x10) {
+    if (g_GameAreaId == AREA_ID_YRAAL_WORLD_MAP_BEFORE_NUE || g_GameAreaId == AREA_ID_YRAAL_WORLD_MAP) {
         SCRIPT_VARS_CLEAR_ALL();
         g_ScenarioState.state_04 = 0;
         g_ScenarioState.step     = 0;
@@ -560,7 +560,7 @@ MATCH void func_801F8C0C(void) {
             if (g_ScriptVars[0] == 2) {
                 g_ScriptVars[1]      = 1;
                 g_ScenarioState.step = 1;
-                Game_RequestAreaChange(0xA, TO_COORD(0x52), TO_COORD(0x23), 3);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x52), TO_COORD(0x23), 3);
             }
             break;
         case 1:
@@ -570,7 +570,7 @@ MATCH void func_801F8C0C(void) {
                 SND_SeqStop(0, 0);
                 SND_BGMPlay(0xE, 0x64, 8);
                 g_GameFlags |= 0x80;
-                Game_RequestAreaChange(0xA, TO_COORD(0x4F), TO_COORD(5), 3);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x4F), TO_COORD(5), 3);
             }
             break;
         case 2:
@@ -579,7 +579,7 @@ MATCH void func_801F8C0C(void) {
                 g_ScriptVars[2]      = 7;
                 g_ScenarioState.step = 3;
                 SND_SeqStop(0, 1);
-                Game_RequestAreaChange(0xA, TO_COORD(0x60), TO_COORD(0x12), 3);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x60), TO_COORD(0x12), 3);
             }
             break;
         case 3:
@@ -607,7 +607,7 @@ MATCH void func_801F8C0C(void) {
                 g_ScriptVars[1]      = 4;
                 g_ScriptVars[2]      = 0;
                 g_ScenarioState.step = 0xA;
-                Game_RequestAreaChange(0xA, TO_COORD(0x5F), TO_COORD(0x31), 3);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x5F), TO_COORD(0x31), 3);
             }
             break;
         case 10:
@@ -615,7 +615,7 @@ MATCH void func_801F8C0C(void) {
                 g_ScriptVars[1]      = 5;
                 g_ScenarioState.step = 0xB;
                 g_GameFlags ^= 0x80;
-                Game_RequestAreaChange(0xA, TO_COORD(0x4F), TO_COORD(5), 0x85);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x4F), TO_COORD(5), 0x85);
             }
             break;
         case 11:

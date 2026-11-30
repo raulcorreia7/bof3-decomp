@@ -301,7 +301,7 @@ MATCH void Scene_ModeEnterArea(void) {
     u16 updated_flags;
     u8  slot;
 
-    if (g_GameAreaId == 0x52) {
+    if (g_GameAreaId == AREA_ID_ANGEL_TOWER_OUTSIDE) {
         if ((g_GameCellType == 0) && (SYS_TestFlag(g_SceneFlags, 4) == 0)) {
             SYS_ClearFlag(g_SceneFlags, 0x33);
         }
@@ -309,7 +309,7 @@ MATCH void Scene_ModeEnterArea(void) {
             func_801F8550();
         }
     }
-    if (g_GameAreaId == 0x5E) {
+    if (g_GameAreaId == AREA_ID_RHAPALA_DOCK) {
         if ((SYS_TestFlag(g_SceneFlags, 0x17) == 0) && (SYS_TestFlag(g_SceneFlags, 0x16) != 0)) {
             g_AreaDrawFlags = 0;
             SYS_SetFlag(g_SceneFlags, 0x17);
@@ -319,11 +319,11 @@ MATCH void Scene_ModeEnterArea(void) {
             func_801A4BC0(0x32, 0x1A, 0);
         }
     }
-    if ((g_GameAreaId == 0x62) && (g_GameCellType == 0) && (SYS_TestFlag(g_SceneFlags, 4) != 0) && (SYS_TestFlag(g_SceneFlags, 8) == 0)) {
+    if ((g_GameAreaId == AREA_ID_DEIS_ROOM) && (g_GameCellType == 0) && (SYS_TestFlag(g_SceneFlags, 4) != 0) && (SYS_TestFlag(g_SceneFlags, 8) == 0)) {
         func_801C1DF0(0);
         func_801BE1B0(1);
     }
-    if (g_GameAreaId == 0x69) {
+    if (g_GameAreaId == AREA_ID_TIDAL_CAVES_OUTSIDE) {
         if ((g_GameCellType == 0) && (SYS_TestFlag(g_SceneFlags, 0x35) == 0)) {
             SYS_SetFlag(g_SceneEventFlags, 0x4F);
         }
@@ -331,7 +331,7 @@ MATCH void Scene_ModeEnterArea(void) {
             SYS_SetFlag(g_SceneFlags, 0x36);
         }
     }
-    if ((g_GameAreaId == 0x78) && (SYS_TestFlag(g_SceneFlags, 0x3D) == 0)) {
+    if ((g_GameAreaId == AREA_ID_CLIFF_GAIST) && (SYS_TestFlag(g_SceneFlags, 0x3D) == 0)) {
         if (SYS_TestFlag(g_SceneFlags, 0x39) != 0) {
             if (SYS_TestFlag(g_SceneFlags, 0x3A) == 0) {
                 func_801BE1B0(2);
@@ -351,7 +351,7 @@ MATCH void Scene_ModeEnterArea(void) {
             g_GameFlags &= 0xFFEF;
         }
     }
-    if (g_GameAreaId == 0x79) {
+    if (g_GameAreaId == AREA_ID_STEEL_BEACH_MAP) {
         if ((SYS_TestFlag(g_SceneFlags, 0x16) == 0) && (SYS_TestFlag(g_SceneFlags, 0x15) != 0)) {
             g_AreaCameraAngle.vx = -0x2EC;
             g_AreaCameraAngle.vz = 0x360;
@@ -360,10 +360,10 @@ MATCH void Scene_ModeEnterArea(void) {
         }
         g_Game.members[0].param.unk_0B = 0;
     }
-    if ((g_GameAreaId == 0x80) && (g_GameCellType == 3) && (SYS_TestFlag(g_SceneFlags, 0x12) == 0) && (SYS_TestFlag(g_SceneFlags, 0xB) != 0)) {
+    if ((g_GameAreaId == AREA_ID_MACHINE_GUILD_DOCK) && (g_GameCellType == 3) && (SYS_TestFlag(g_SceneFlags, 0x12) == 0) && (SYS_TestFlag(g_SceneFlags, 0xB) != 0)) {
         SYS_SetFlag(g_SceneFlags, 0xC);
     }
-    if (g_GameAreaId == 0x83) {
+    if (g_GameAreaId == AREA_ID_ZIG_BOAT) {
         if (SYS_TestFlag(g_SceneFlags, 0x12) != 0) {
             if (g_GameCellType != 0) {
                 SND_SEPlay(0x205);
@@ -374,7 +374,7 @@ MATCH void Scene_ModeEnterArea(void) {
             }
         }
     }
-    if ((g_GameAreaId == 0x84) && (g_GameCellType == 1) && (SYS_TestFlag(g_SceneFlags, 0x14) == 0)) {
+    if ((g_GameAreaId == AREA_ID_BOAT_FROM_JUNK_TOWN) && (g_GameCellType == 1) && (SYS_TestFlag(g_SceneFlags, 0x14) == 0)) {
         SND_SEPlay(0x204);
         D_801FE9DC           = 1;
         g_AreaCameraAngle.vz = 0x302;
@@ -1161,7 +1161,7 @@ MATCH void func_801FA010(void) {
             break;
         case 22:
             if (g_GameStateIndex == 0) {
-                Game_RequestAreaChange(0x58, 0x280000, 0x220000, 1);
+                Game_RequestAreaChange(AREA_ID_URKAN_TAPA_WORLD_MAP, 0x280000, 0x220000, 1);
                 g_GameRequestType    = GAME_NONE;
                 g_GameEntryMode      = GAME_NONE;
                 g_ScenarioState.step = 23;
@@ -1197,7 +1197,7 @@ MATCH void func_801FA010(void) {
             if (g_ScriptVars[0] == 14) {
                 Game_ClearScriptActive();
                 SYS_SetFlag(g_SceneFlags, 16);
-                Game_RequestAreaChange(0x4B, 0x380000, 0x2C8000, 7);
+                Game_RequestAreaChange(AREA_ID_STEEL_BEACH, 0x380000, 0x2C8000, 7);
                 g_ScriptVars[0] = 0;
                 goto state_zero;
             }
@@ -1292,7 +1292,7 @@ MATCH void func_801FA6BC(void) {
             break;
         case 8:
             SYS_SetFlag(g_SceneFlags, 2);
-            Game_RequestAreaChange(0x4B, 0x198000, 0x188000, 0x86);
+            Game_RequestAreaChange(AREA_ID_STEEL_BEACH, 0x198000, 0x188000, 0x86);
             g_ScriptVars[0]      = 0x28;
             g_ScenarioState.step = 9;
             break;

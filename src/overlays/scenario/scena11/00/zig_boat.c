@@ -47,7 +47,7 @@ MATCH void Scene_ZigBoatPart1Run(void) {
             *progress            = 0;
             g_ScriptVars[2]      = 2;
             g_ScenarioState.step = 4;
-            Game_RequestAreaChange(0x83, 0x50000, 0x5D0000, 0x83);
+            Game_RequestAreaChange(AREA_ID_ZIG_BOAT, 0x50000, 0x5D0000, 0x83);
             g_GameEntryMode = 0xFF;
             break;
         }
@@ -62,7 +62,7 @@ MATCH void Scene_ZigBoatPart1Run(void) {
             g_ScriptVars[2]          = 0;
             g_AreaCameraOffsetY      = 0;
             g_ScenarioState.step     = 5;
-            Game_RequestAreaChange(0x9C, 0x190000, 0x190000, 0x80);
+            Game_RequestAreaChange(AREA_ID_UNUSED_156, 0x190000, 0x190000, 0x80);
             g_GamePrevSelection = 0x92;
             break;
         }
@@ -84,7 +84,7 @@ MATCH void Scene_ZigBoatPart1Run(void) {
             *progress            = 0;
             g_ScenarioState.step = 9;
             SYS_SetFlag(g_SceneFlags, 1);
-            Game_RequestAreaChange(0x83, 0x50000, 0x5D0000, 0x84);
+            Game_RequestAreaChange(AREA_ID_ZIG_BOAT, 0x50000, 0x5D0000, 0x84);
             break;
         }
         case 9: {
@@ -96,7 +96,7 @@ MATCH void Scene_ZigBoatPart1Run(void) {
             *progress            = 0;
             g_ScriptVars[2]      = 1;
             g_ScenarioState.step = 0xA;
-            Game_RequestAreaChange(0x83, 0x200000, 0x2F0000, 0x85);
+            Game_RequestAreaChange(AREA_ID_ZIG_BOAT, 0x200000, 0x2F0000, 0x85);
             break;
         }
         case 10:
@@ -135,7 +135,7 @@ MATCH void Scene_ZigBoatPart1Run(void) {
             *progress            = 0;
             g_ScenarioState.step = 0xF;
             SYS_SetFlag(g_SceneFlags, 2);
-            Game_RequestAreaChange(0x83, 0x70000, 0x5C0000, 0x86);
+            Game_RequestAreaChange(AREA_ID_ZIG_BOAT, 0x70000, 0x5C0000, 0x86);
             break;
         }
         case 15: {

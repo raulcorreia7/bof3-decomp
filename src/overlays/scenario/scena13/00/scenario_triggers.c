@@ -301,7 +301,7 @@ MATCH void func_801FB1B4(void) {
             break;
         case 10:
             if (g_GameStateIndex != 2) {
-                Game_RequestAreaChange(0x97, 0x360000, 0x1D0000, 3);
+                Game_RequestAreaChange(AREA_ID_KOMBINAT_WORLD_MAP, 0x360000, 0x1D0000, 3);
                 g_ScenarioState.step = 0xB;
             }
             break;
@@ -443,13 +443,13 @@ MATCH s8 Scene_Scenario13TestStepTrigger(s32 x, s32 y) {
 
 /* func_801FBA34 */
 MATCH s8 Scene_Scenario13TestArriveTrigger(s32 x, s32 y) {
-    if (g_GameAreaId == 0x8F && g_GameCellType == 0 && SYS_TestFlag(g_SceneFlags, 0x1C) != 0 && SYS_TestFlag(g_SceneFlags, 0x1D) == 0 && FIX_INT(x) == 0x2E && (u32)(FIX_INT(y) - 0x1F) < 4U) {
+    if (g_GameAreaId == AREA_ID_DRAGNIER_SURFACE && g_GameCellType == 0 && SYS_TestFlag(g_SceneFlags, 0x1C) != 0 && SYS_TestFlag(g_SceneFlags, 0x1D) == 0 && FIX_INT(x) == 0x2E && (u32)(FIX_INT(y) - 0x1F) < 4U) {
         Game_SetScriptActive();
         g_ScenarioState.state_04 = 8;
         g_ScenarioState.step     = 0;
         return 1;
     }
-    if (g_GameAreaId != 0x91) {
+    if (g_GameAreaId != AREA_ID_COLONY_OUTSIDE) {
         return 0;
     }
     if (g_GameCellType != 5) {
