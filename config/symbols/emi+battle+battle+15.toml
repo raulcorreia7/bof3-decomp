@@ -533,3 +533,5 @@ D_801EBEF0 = { addr = 0x801EBEF0, type = "BattleStatDisplayTemplate", size = 0x1
 s_BattleBattlerTemplates = { addr = 0x801EBF20, alias = true }
 g_BattleEffects = { addr = 0x801EC330, alias = true }
 g_BattleTemplateStats = { addr = 0x801EC364, source = "Template stat rows of the battlers." }
+
+g_BattleEffectModule = { addr = 0x801EEC00, source = "start of the effect module an archive loads; selection rows call entries at offsets into it." }
