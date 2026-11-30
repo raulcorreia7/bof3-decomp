@@ -29,7 +29,7 @@ MATCH void func_801F9184(void) {
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x1A2;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = D_801492DA;
-                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0x200;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = ANGLE_45;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 4;
                 g_ScenarioState.step                                        = 2;
             }
@@ -56,7 +56,7 @@ MATCH void func_801F9184(void) {
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x31;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x2AA;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = D_801492DA;
-                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0x200;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = ANGLE_45;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].vx             = 0;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0xFF;
                 g_ScenarioState.step                                        = 4;
@@ -87,7 +87,7 @@ MATCH void func_801F9184(void) {
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x2EC;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = D_801492DA;
-                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0x200;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = ANGLE_45;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x0A;
                 g_ScenarioState.step                                        = 7;
                 g_ScriptVars[3]                                             = g_ScratchPad.cells.bytes[0];
@@ -121,7 +121,7 @@ MATCH void func_801F9184(void) {
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x2AA;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = D_801492DA;
-                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0x200;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = ANGLE_45;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x0A;
                 g_ScenarioState.step                                        = 9;
             }

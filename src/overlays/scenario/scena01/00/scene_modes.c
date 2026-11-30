@@ -756,7 +756,7 @@ MATCH void func_801F8F34(void) {
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x2AA;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
-            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0x200;
+            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = ANGLE_45;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x14;
             g_ScenarioState.step                                        = 0x13;
             break;
@@ -772,7 +772,7 @@ MATCH void func_801F8F34(void) {
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x35A;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
-            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0x200;
+            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = ANGLE_45;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x14;
             g_ScenarioState.step                                        = 0x14;
             break;
@@ -790,7 +790,7 @@ MATCH void func_801F8F34(void) {
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x2AA;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
-            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0x200;
+            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = ANGLE_45;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x14;
             g_ScenarioState.step                                        = 0x15;
             g_ScriptVars[3]                                             = g_ScratchPad.cells.bytes[0];

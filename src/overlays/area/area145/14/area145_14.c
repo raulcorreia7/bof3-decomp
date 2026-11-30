@@ -267,7 +267,7 @@ MATCH void func_801F3CE4(void) {
     g_ActorTurnRamps[*index].frames_z  = 0x10;
     g_ActorTurnRamps[*index].frames_xy = 0;
     offset                             = *index;
-    delta                              = 0x200 / g_ActorTurnRamps[offset].frames_z;
+    delta                              = ANGLE_45 / g_ActorTurnRamps[offset].frames_z;
     state                              = g_ScriptState;
     g_ActorTurnRamps[offset].delta.z   = delta;
     state->flags |= 8;
@@ -493,7 +493,7 @@ MATCH void func_801F45EC(void) {
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x2AA;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
-            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0x200;
+            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = ANGLE_45;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x30;
             g_AreaScrollTargetX                                         = g_Game.members[0].pos.x.fixed;
             g_AreaScrollTargetY                                         = g_Game.members[0].pos.y.fixed;

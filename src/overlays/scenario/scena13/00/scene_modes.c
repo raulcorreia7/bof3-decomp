@@ -362,7 +362,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 g_SpawnedActors[D_801FBFEC].type           = 0x31;
                 g_SpawnedActors[D_801FBFEC].camera_angle.x = -0x2AA;
                 g_SpawnedActors[D_801FBFEC].camera_angle.y = g_AreaCameraAngle.vy;
-                g_SpawnedActors[D_801FBFEC].camera_angle.z = 0x200;
+                g_SpawnedActors[D_801FBFEC].camera_angle.z = ANGLE_45;
                 g_SpawnedActors[D_801FBFEC].vx             = 0;
                 g_SpawnedActors[D_801FBFEC].layer          = 0x1E;
             }
@@ -397,7 +397,7 @@ MATCH void func_801F84B8(void) {
                 g_SpawnedActors[D_801FBFEC].type           = 0x13;
                 g_SpawnedActors[D_801FBFEC].camera_angle.x = -0x2AA;
                 g_SpawnedActors[D_801FBFEC].camera_angle.y = g_AreaCameraAngle.vy;
-                g_SpawnedActors[D_801FBFEC].camera_angle.z = 0x200;
+                g_SpawnedActors[D_801FBFEC].camera_angle.z = ANGLE_45;
                 g_SpawnedActors[D_801FBFEC].layer          = 0x80;
                 g_ScenarioState.step                       = 1;
             }
@@ -608,7 +608,7 @@ MATCH void func_801F8DFC(void) {
                     g_SpawnedActors[D_801FBFEC].type           = 0x13;
                     g_SpawnedActors[D_801FBFEC].camera_angle.x = -0x2AA;
                     g_SpawnedActors[D_801FBFEC].camera_angle.y = g_AreaCameraAngle.vy;
-                    g_SpawnedActors[D_801FBFEC].camera_angle.z = 0x200;
+                    g_SpawnedActors[D_801FBFEC].camera_angle.z = ANGLE_45;
                     g_SpawnedActors[D_801FBFEC].layer          = 0x40;
                     g_ScenarioState.timer_06                   = 0x20;
                     g_ScenarioState.step                       = 3;
@@ -670,7 +670,7 @@ MATCH void func_801F8DFC(void) {
                     g_SpawnedActors[D_801FBFEC].type           = 0x13;
                     g_SpawnedActors[D_801FBFEC].camera_angle.x = -0x2AA;
                     g_SpawnedActors[D_801FBFEC].camera_angle.y = g_AreaCameraAngle.vy;
-                    g_SpawnedActors[D_801FBFEC].camera_angle.z = 0x200;
+                    g_SpawnedActors[D_801FBFEC].camera_angle.z = ANGLE_45;
                     g_SpawnedActors[D_801FBFEC].layer          = 0x64;
                     g_ScenarioState.step                       = 13;
                 }

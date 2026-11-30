@@ -67,7 +67,7 @@ MATCH void BMagic_MindSwordBladeAppear(void) {
         SELF(PartyMember)->unk_0C = ratan2(battler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, battler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
         SELF(PartyMember)->unk_10 = 0;
         SELF(PartyMember)->unk_14 =
-            (ratan2((s16)battler->screen_x.value - (s16)SELF(PartyMember)->screen_x.value, (s16)battler->screen_y.value - (s16)SELF(PartyMember)->screen_y.value) - 0x200) & ANGLE_MASK;
+            (ratan2((s16)battler->screen_x.value - (s16)SELF(PartyMember)->screen_x.value, (s16)battler->screen_y.value - (s16)SELF(PartyMember)->screen_y.value) - ANGLE_45) & ANGLE_MASK;
         SND_SEQueueSelection(0x100);
         SELF(PartyMember)->unk_09 = 0x20;
         SELF(PartyMember)->header.step += 1;
@@ -201,7 +201,7 @@ MATCH void BMagic_MindSwordBladeDrawLead(void) {
     SetPolyG4(prim);
     SetSemiTrans(prim, 1);
     g_ScratchPad.cells.halves[3] = 64;
-    g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->unk_14 + 0x200) & ANGLE_MASK;
+    g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->unk_14 + ANGLE_45) & ANGLE_MASK;
     setXY0(prim, g_ScratchPad.cells.halves[0] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]),
            g_ScratchPad.cells.halves[1] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]));
     g_ScratchPad.cells.halves[3] = 56;
@@ -223,7 +223,7 @@ MATCH void BMagic_MindSwordBladeDrawLead(void) {
     SetPolyG4(prim);
     SetSemiTrans(prim, 1);
     g_ScratchPad.cells.halves[3] = 64;
-    g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->unk_14 + 0x200) & ANGLE_MASK;
+    g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->unk_14 + ANGLE_45) & ANGLE_MASK;
     setXY0(prim, g_ScratchPad.cells.halves[0] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]),
            g_ScratchPad.cells.halves[1] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]));
     g_ScratchPad.cells.halves[3] = 56;
@@ -256,7 +256,7 @@ MATCH void BMagic_MindSwordBladeDraw(void) {
     SetPolyG4(prim);
     SetSemiTrans(prim, 1);
     g_ScratchPad.cells.halves[3] = 64;
-    g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->unk_14 + 0x200) & ANGLE_MASK;
+    g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->unk_14 + ANGLE_45) & ANGLE_MASK;
     setXY0(prim, g_ScratchPad.cells.halves[0] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]),
            g_ScratchPad.cells.halves[1] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]));
     g_ScratchPad.cells.halves[3] = 56;
@@ -278,7 +278,7 @@ MATCH void BMagic_MindSwordBladeDraw(void) {
     SetPolyG4(prim);
     SetSemiTrans(prim, 1);
     g_ScratchPad.cells.halves[3] = 64;
-    g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->unk_14 + 0x200) & ANGLE_MASK;
+    g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->unk_14 + ANGLE_45) & ANGLE_MASK;
     setXY0(prim, g_ScratchPad.cells.halves[0] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]),
            g_ScratchPad.cells.halves[1] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]));
     g_ScratchPad.cells.halves[3] = 56;

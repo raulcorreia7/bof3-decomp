@@ -676,7 +676,7 @@ MATCH void Battle_InventoryPanelSlideSettle(void) {
 
 /* func_800B2218 */
 MATCH void Battle_PanelSlideOutOption(void) {
-    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 320);
+    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
 /* func_800B2258 */
@@ -687,7 +687,7 @@ MATCH void Battle_RunAbilityListPanel(void) {
 
 /* func_800B22AC */
 MATCH void Battle_PanelSlideOutOption_800B22AC(void) {
-    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 320);
+    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
 /* func_800B22EC */
@@ -759,7 +759,7 @@ MATCH void Battle_EquipChoicePanelSlideIn(void) {
 
 /* func_800B250C */
 MATCH void Battle_PanelSlideOutOption_800B250C(void) {
-    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 320);
+    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
 #include "shared/UI_PanelSlideLeft.h"

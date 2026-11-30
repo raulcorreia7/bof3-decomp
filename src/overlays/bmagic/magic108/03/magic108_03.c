@@ -136,7 +136,7 @@ MATCH void func_801EF180(void) {
 
             timer  = SELF(PartyMember)->timer;
             rot.vy = 0;
-            rot.vz = 0x800;
+            rot.vz = ANGLE_180;
             rot.vx = (~timer & 0x1F) << 7;
             break;
         }
@@ -145,7 +145,7 @@ MATCH void func_801EF180(void) {
 
             rot.vx = 0;
             timer  = SELF(PartyMember)->timer;
-            rot.vz = 0xC00;
+            rot.vz = ANGLE_270;
             rot.vy = (~timer & 0x1F) << 7;
             break;
         }
@@ -163,7 +163,7 @@ MATCH void func_801EF180(void) {
 
             rot.vx = 0;
             timer  = SELF(PartyMember)->timer;
-            rot.vz = 0x400;
+            rot.vz = ANGLE_90;
             rot.vy = (~timer & 0x1F) << 7;
             break;
         }
@@ -254,7 +254,7 @@ MATCH void BMagic_HypnotizeDrawQuads(void) {
     } else {
         g_ScratchPad.cells.words[0] = 0xC0;
     }
-    setVector(&g_ScratchPadVectors[0], 0, FIXED_MUL(rcos(0x200), g_ScratchPad.cells.words[0]), FIXED_MUL(rsin(0x200), g_ScratchPad.cells.words[0]));
+    setVector(&g_ScratchPadVectors[0], 0, FIXED_MUL(rcos(ANGLE_45), g_ScratchPad.cells.words[0]), FIXED_MUL(rsin(ANGLE_45), g_ScratchPad.cells.words[0]));
     setVector(&g_ScratchPadVectors[1], 0, FIXED_MUL(rcos(0x600), g_ScratchPad.cells.words[0]), FIXED_MUL(rsin(0x600), g_ScratchPad.cells.words[0]));
     setVector(&g_ScratchPadVectors[2], 0, FIXED_MUL(rcos(0xE00), g_ScratchPad.cells.words[0]), FIXED_MUL(rsin(0xE00), g_ScratchPad.cells.words[0]));
     setVector(&g_ScratchPadVectors[3], 0, FIXED_MUL(rcos(0xA00), g_ScratchPad.cells.words[0]), FIXED_MUL(rsin(0xA00), g_ScratchPad.cells.words[0]));
@@ -277,9 +277,9 @@ MATCH void BMagic_HypnotizeDrawQuads(void) {
     SetPolyG4(prim);
     SetSemiTrans(prim, 1);
     setVector(&g_ScratchPadVectors[0], 0, FIXED_MUL(rcos(0), g_ScratchPad.cells.words[0]), FIXED_MUL(rsin(0), g_ScratchPad.cells.words[0]));
-    setVector(&g_ScratchPadVectors[1], 0, FIXED_MUL(rcos(0x400), g_ScratchPad.cells.words[0]), FIXED_MUL(rsin(0x400), g_ScratchPad.cells.words[0]));
-    setVector(&g_ScratchPadVectors[2], 0, FIXED_MUL(rcos(0xC00), g_ScratchPad.cells.words[0]), FIXED_MUL(rsin(0xC00), g_ScratchPad.cells.words[0]));
-    setVector(&g_ScratchPadVectors[3], 0, FIXED_MUL(rcos(0x800), g_ScratchPad.cells.words[0]), FIXED_MUL(rsin(0x800), g_ScratchPad.cells.words[0]));
+    setVector(&g_ScratchPadVectors[1], 0, FIXED_MUL(rcos(ANGLE_90), g_ScratchPad.cells.words[0]), FIXED_MUL(rsin(ANGLE_90), g_ScratchPad.cells.words[0]));
+    setVector(&g_ScratchPadVectors[2], 0, FIXED_MUL(rcos(ANGLE_270), g_ScratchPad.cells.words[0]), FIXED_MUL(rsin(ANGLE_270), g_ScratchPad.cells.words[0]));
+    setVector(&g_ScratchPadVectors[3], 0, FIXED_MUL(rcos(ANGLE_180), g_ScratchPad.cells.words[0]), FIXED_MUL(rsin(ANGLE_180), g_ScratchPad.cells.words[0]));
     RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
                   &flag);
     setRGB0(prim, g_ScratchPad.cells.words[1], 1, g_ScratchPad.cells.words[1]);

@@ -264,7 +264,7 @@ MATCH void BMagic_SiroccoDrawDisc(void) {
     s32      y;
     s32      radius;
 
-    radius                       = rcos(0x800) * 30;
+    radius                       = rcos(ANGLE_180) * 30;
     g_ScratchPad.cells.halves[0] = radius * SELF(PartyMember)->unk_09 >> 12;
     g_ScratchPadVectors[2].vx    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[2].vy    = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);
@@ -310,9 +310,9 @@ MATCH void BMagic_SiroccoDrawRing(void) {
     s32      tpage;
     s32      radius;
 
-    radius                       = rcos(0x800) * 34;
+    radius                       = rcos(ANGLE_180) * 34;
     g_ScratchPad.cells.halves[0] = FIXED_MUL(radius, (SELF(PartyMember)->unk_09 + 1));
-    radius                       = rcos(0x800) * 34;
+    radius                       = rcos(ANGLE_180) * 34;
     g_ScratchPad.cells.halves[1] = radius * SELF(PartyMember)->unk_09 >> 12;
     g_ScratchPadVectors[1].vx    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[1].vy    = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);

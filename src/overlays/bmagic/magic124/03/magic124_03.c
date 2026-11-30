@@ -208,11 +208,11 @@ MATCH void BMagic_ThundrBreathThunderBoltDraw(void) {
     grey                      = SELF(PartyMember)->unk_09 * 15;
     g_ScratchPadVectors[0].vx = RIBBON_PREV_X = SELF(PartyMember)->screen_x.value;
     g_ScratchPadVectors[0].vy = RIBBON_PREV_Y = SELF(PartyMember)->screen_y.value;
-    angle                                     = SELF(PartyMember)->unk_14 - 0x400;
+    angle                                     = SELF(PartyMember)->unk_14 - ANGLE_90;
     sway                                      = FIXED_MUL(rsin((SELF(PartyMember)->param.unk_0B & 0x1F) << 7), 4);
     RIBBON_NEXT_X                             = g_ScratchPadVectors[0].vx + FIXED_MUL(rsin(angle), sway);
     RIBBON_NEXT_Y                             = g_ScratchPadVectors[0].vy + FIXED_MUL(rcos(angle), sway);
-    RIBBON_NEXT_ANGLE                         = ratan2(RIBBON_PREV_X - RIBBON_NEXT_X, RIBBON_PREV_Y - RIBBON_NEXT_Y) - 0x400;
+    RIBBON_NEXT_ANGLE                         = ratan2(RIBBON_PREV_X - RIBBON_NEXT_X, RIBBON_PREV_Y - RIBBON_NEXT_Y) - ANGLE_90;
     for (i = 1; i < SELF(PartyMember)->timer + 1; i++) {
         RIBBON_PREV_WIDTH = RIBBON_WIDTH;
         if ((i & 7) == 0) {
@@ -222,16 +222,16 @@ MATCH void BMagic_ThundrBreathThunderBoltDraw(void) {
         RIBBON_PREV_Y = RIBBON_NEXT_Y;
         g_ScratchPadVectors[0].vx += FIXED_MUL(rsin(SELF(PartyMember)->unk_14), 16);
         g_ScratchPadVectors[0].vy += FIXED_MUL(rcos(SELF(PartyMember)->unk_14), 16);
-        sway              = FIXED_MUL(rsin(((SELF(PartyMember)->param.unk_0B + i) & 0x1F) << 7), FIXED_MUL(rsin(i * (0x800 / SELF(PartyMember)->timer)), RANDOM_MASK(0xF) + 0x18));
+        sway              = FIXED_MUL(rsin(((SELF(PartyMember)->param.unk_0B + i) & 0x1F) << 7), FIXED_MUL(rsin(i * (ANGLE_180 / SELF(PartyMember)->timer)), RANDOM_MASK(0xF) + 0x18));
         RIBBON_NEXT_X     = g_ScratchPadVectors[0].vx + FIXED_MUL(rsin(angle), sway);
         RIBBON_NEXT_Y     = g_ScratchPadVectors[0].vy + FIXED_MUL(rcos(angle), sway);
-        RIBBON_PREV_ANGLE = RIBBON_NEXT_ANGLE + 0x400;
+        RIBBON_PREV_ANGLE = RIBBON_NEXT_ANGLE + ANGLE_90;
         RIBBON_NEXT_ANGLE = ratan2(RIBBON_PREV_X - RIBBON_NEXT_X, RIBBON_PREV_Y - RIBBON_NEXT_Y);
         prim              = (POLY_G4*)g_GfxPrimCursor;
         SetPolyG4(prim);
         SetSemiTrans(prim, 1);
-        RIBBON_PREV_ANGLE += 0x400;
-        RIBBON_NEXT_ANGLE += 0x400;
+        RIBBON_PREV_ANGLE += ANGLE_90;
+        RIBBON_NEXT_ANGLE += ANGLE_90;
         prim->x1 = RIBBON_PREV_X + FIXED_MUL(rsin(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH);
         prim->y1 = RIBBON_PREV_Y + FIXED_MUL(rcos(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH);
         prim->x3 = RIBBON_NEXT_X + FIXED_MUL(rsin(RIBBON_NEXT_ANGLE), RIBBON_WIDTH);
@@ -272,8 +272,8 @@ MATCH void BMagic_ThundrBreathThunderBoltDraw(void) {
         prim = (POLY_G4*)g_GfxPrimCursor;
         SetPolyG4(prim);
         SetSemiTrans(prim, 1);
-        RIBBON_PREV_ANGLE -= 0x800;
-        RIBBON_NEXT_ANGLE -= 0x800;
+        RIBBON_PREV_ANGLE -= ANGLE_180;
+        RIBBON_NEXT_ANGLE -= ANGLE_180;
         setXY0(prim, RIBBON_PREV_X + FIXED_MUL(rsin(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH), RIBBON_PREV_Y + FIXED_MUL(rcos(RIBBON_PREV_ANGLE), RIBBON_PREV_WIDTH));
         prim->x2 = RIBBON_NEXT_X + FIXED_MUL(rsin(RIBBON_NEXT_ANGLE), RIBBON_WIDTH);
         prim->y2 = RIBBON_NEXT_Y + FIXED_MUL(rcos(RIBBON_NEXT_ANGLE), RIBBON_WIDTH);

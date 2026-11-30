@@ -73,7 +73,7 @@ MATCH void func_801FBCA4(void) {
                     g_SpawnedActors[D_801FEA6C].type           = 0x13;
                     g_SpawnedActors[D_801FEA6C].camera_angle.x = -0x2AA;
                     g_SpawnedActors[D_801FEA6C].camera_angle.y = 0;
-                    g_SpawnedActors[D_801FEA6C].camera_angle.z = 0x200;
+                    g_SpawnedActors[D_801FEA6C].camera_angle.z = ANGLE_45;
                     g_SpawnedActors[D_801FEA6C].layer          = 0x5A;
                 }
                 g_ScriptVars[0]++;
