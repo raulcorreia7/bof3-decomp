@@ -40,7 +40,7 @@ MATCH void Actor_TossStart(void) {
     work2->tint.bytes.rgb.r = 0;
     request.rate            = 3;
     request.flags           = 0;
-    Area_MoveActorRoute(&request, SELF(Actor)->direction);
+    Area_MoveActorRoute((ScriptState*)&request, SELF(Actor)->direction);
     Actor_TossLaunch();
 }
 

@@ -60,7 +60,7 @@ MATCH void func_801A27C4(Actor* entity) {
                 entity->timer_75         = 0;
                 SELF(Actor)->header.mode = SELF(Actor)->unk_03;
             }
-            Area_MoveActorRoute(&entity->interaction_flags, SELF(Actor)->direction);
+            Area_MoveActorRoute((ScriptState*)&entity->interaction_flags, SELF(Actor)->direction);
             SELF(Actor)->direction |= 8;
             if (!(SELF(Actor)->option_flags & ACTOR_OPT_ROUTE_LOCKED)) {
                 entity->interaction_flags |= ACTOR_INTERACTION_MOVING;

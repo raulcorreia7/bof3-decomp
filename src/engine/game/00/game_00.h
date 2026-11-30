@@ -581,7 +581,7 @@ void    func_801A02E8(void);
 u8      func_801A0348(s16 map_x, s16 map_y);
 void    func_801A0380(s16 x, s16 y, u16 type);
 /* func_801A17A0 */
-s32     Actor_StartMessage(u8* entry_record);
+s32     Actor_StartMessage(ScriptState* entry_record);
 s32     func_801A1BC0(Actor* record);
 s32     func_801A1C5C(s32 x, s32 y, s32 route, s32 unused);
 s32     func_801A1ED8(s32 x, s32 y, s32 route, s32 unused);
