@@ -3,11 +3,11 @@
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F35D8 */
-MATCH void Area_RunStep_801F35D8(void) {
+MATCH static void Area_RunStep_801F35D8(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
-MATCH void func_801F361C(void) {
+MATCH static void func_801F361C(void) {
     s32 mode;
     s32 value;
 
@@ -26,7 +26,7 @@ MATCH void func_801F361C(void) {
     func_801F37B8(mode, value);
 }
 
-MATCH void func_801F36A0(void) {
+MATCH static void func_801F36A0(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 90) != 0) {
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x08));
@@ -37,7 +37,7 @@ MATCH void func_801F36A0(void) {
     func_801F37B8(1, 1);
 }
 
-MATCH void func_801F3720(void) {
+MATCH static void func_801F3720(void) {
     SELF(Actor)->screen_y = (SELF(Actor)->screen_y + 8);
     if (SELF(Actor)->screen_y >= 0x80) {
         SELF(Actor)->header.step++;
@@ -46,7 +46,7 @@ MATCH void func_801F3720(void) {
     func_801F37B8(1, 1);
 }
 
-MATCH void func_801F3788(void) {
+MATCH static void func_801F3788(void) {
     g_AreaSceneMode = 1;
     func_801F37B8(2, 0);
 }
@@ -87,7 +87,7 @@ INCLUDE_ASM(func_801F37B8);
 #endif
 
 /* func_801F3990 */
-MATCH void Area_SetSceneMode1(void) {
+MATCH static void Area_SetSceneMode1(void) {
     g_AreaSceneMode = 1;
 }
 
@@ -95,12 +95,19 @@ MATCH void Area_SetSceneMode1(void) {
 
 #include "overlays/area/shared/Actor_PlaceAtFocus.h"
 
+static void Area_HeightSampleForward(void);
+static void func_801F45C8(void);
+static void Area_LiftDrawBeam(void* first, void* second);
+static void Area_LiftBeamTurnMembers(void);
+static void func_801F4DF0(s32 x, s32 y, s16 radius, u16 angle);
+static void Area_LiftDrawBeamBand(s16 x0, s16 y0, s16 radius0, u16 angle0, s16 x1, s16 y1, s16 radius1, u16 angle1);
+
 /* func_801F3A0C */
-MATCH void Area_SetSceneMode2(void) {
+MATCH static void Area_SetSceneMode2(void) {
     g_AreaSceneMode = 2;
 }
 
-MATCH void UI_MessageShowParty(void) {
+MATCH static void UI_MessageShowParty(void) {
     u8 i;
     u8 j;
 
@@ -108,7 +115,7 @@ MATCH void UI_MessageShowParty(void) {
 }
 
 /* func_801F3AE4 */
-MATCH void Area_ShowPartyMessage1(void) {
+MATCH static void Area_ShowPartyMessage1(void) {
     u8 i;
     u8 j;
 
@@ -116,12 +123,12 @@ MATCH void Area_ShowPartyMessage1(void) {
 }
 
 /* func_801F3BA8 */
-MATCH void UI_MessageAnswerSelect(void) {
+MATCH static void UI_MessageAnswerSelect(void) {
     WORLD_SELECT_ANSWER_MESSAGE(6, 4);
 }
 
 /* func_801F3BD0 */
-MATCH void Area_AnswerLiftNormalMode(void) {
+MATCH static void Area_AnswerLiftNormalMode(void) {
     if (MENU_SELECTION_IDLE()) {
         g_UIMessageRequest = MSG_AREA148_NORMAL_MODE_ENGAGED;
         SYS_SetFlag(g_SceneEventFlags, 89);
@@ -241,7 +248,7 @@ cleanup:
 }
 
 /* func_801F4108 */
-MATCH u8 Area_TestEventTrigger(s32 x, s32 y) {
+MATCH static u8 Area_TestEventTrigger(s32 x, s32 y) {
     if (FIX_INT(y) == 28 && (u32)(FIX_INT(x) - 18) < 3) {
         Scene_StartEvent(0x1F, 0);
         return 1;
@@ -249,29 +256,29 @@ MATCH u8 Area_TestEventTrigger(s32 x, s32 y) {
     return 0;
 }
 
-MATCH void func_801F4168(void) {
+MATCH static void func_801F4168(void) {
     Scene_StartEvent(0x1F, 0xA);
 }
 
 /* Area_StartSceneTrigger */
 /* Area_StartSceneTrigger */
 /* func_801F41A0 */
-MATCH u8 Area_StartSceneTrigger(u8 x, u8 y) {
+MATCH static u8 Area_StartSceneTrigger(u8 x, u8 y) {
     AREA_START_SCENE_TRIGGER(D_801F615C, 1, 0x1F);
 }
 
 /* func_801F4274 */
-MATCH void Area_DoNothing(void) {
+MATCH static void Area_DoNothing(void) {
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F427C */
-MATCH void Area_LiftBeamRun(void) {
+MATCH static void Area_LiftBeamRun(void) {
     SYS_DISPATCH_BYTE(g_AreaLiftBeamHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F42C0 */
-MATCH void Area_LiftBeamStart(void) {
+MATCH static void Area_LiftBeamStart(void) {
     SELF(Actor)->direction        = SELF(Actor)->param.facing;
     COORD_INT(SELF(Actor)->pos.z) = (u16)COORD_INT(SELF(Actor)->pos.z) + 0xC0;
     Area_HeightSampleForward();
@@ -283,7 +290,7 @@ MATCH void Area_LiftBeamStart(void) {
 }
 
 /* func_801F435C */
-MATCH void Area_LiftBeamSweep(void) {
+MATCH static void Area_LiftBeamSweep(void) {
     Actor* actor;
 
     if (g_GameStateIndex != GAME_REQUEST_IDLE) {
@@ -309,7 +316,7 @@ MATCH void Area_LiftBeamSweep(void) {
 }
 
 /* func_801F44B8 */
-MATCH void Area_LiftBeamPause(void) {
+MATCH static void Area_LiftBeamPause(void) {
     Area_LiftDrawBeam(&SELF(Actor)->pos.x, &SELF(Actor)->unk_18);
     Area_LiftBeamTurnMembers();
     SELF(Actor)->unk_0A -= 1;
@@ -320,7 +327,7 @@ MATCH void Area_LiftBeamPause(void) {
 }
 
 /* func_801F4544 */
-MATCH void Area_HeightSampleForward(void) {
+MATCH static void Area_HeightSampleForward(void) {
     s32 y;
 
     SELF(Actor)->unk_18  = SELF(Actor)->pos.x.fixed + (g_FacingStepOffsets[SELF(Actor)->direction].x * 5);
@@ -329,13 +336,13 @@ MATCH void Area_HeightSampleForward(void) {
     SELF(Actor)->gravity = Area_HeightSample(SELF(Actor)->unk_18, y) << 0x10;
 }
 
-MATCH void func_801F45C8(void) {
+MATCH static void func_801F45C8(void) {
     SELF(Actor)->vel.x = g_FacingOffsets[SELF(Actor)->direction].x << 1;
     SELF(Actor)->vel.y = g_FacingOffsets[SELF(Actor)->direction].y << 1;
 }
 
 /* func_801F4614 */
-MATCH void Area_LiftBeamTurnMembers(void) {
+MATCH static void Area_LiftBeamTurnMembers(void) {
     s8* trail;
     s32 saved_z;
     s32 group;
@@ -368,7 +375,7 @@ MATCH void Area_LiftBeamTurnMembers(void) {
 }
 
 /* func_801F4798 */
-MATCH void Area_LiftDrawBeam(void* first, void* second) {
+MATCH static void Area_LiftDrawBeam(void* first, void* second) {
     LINE_F2* line;
     u16      size[2];
     u16      scale[2];
@@ -417,7 +424,7 @@ MATCH void Area_LiftDrawBeam(void* first, void* second) {
 }
 
 /* func_801F4A50 */
-MATCH void Area_LiftDrawBeamBand(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
+MATCH static void Area_LiftDrawBeamBand(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
     POLY_G4* poly;
 
     poly = GFX_CURSOR(POLY_G4);
@@ -450,7 +457,7 @@ MATCH void Area_LiftDrawBeamBand(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2
     }
 }
 
-MATCH void func_801F4DF0(s32 x, s32 y, s16 radius, u16 angle) {
+MATCH static void func_801F4DF0(s32 x, s32 y, s16 radius, u16 angle) {
     POLY_G3* prim;
     u8       i;
 

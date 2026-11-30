@@ -5,11 +5,11 @@
 #include "overlays/area/shared/UI_MessageClearRequest.h"
 
 /* func_801F2C88 */
-MATCH void Area_SetScriptActorSlot(void) {
+MATCH static void Area_SetScriptActorSlot(void) {
     g_ScriptVars[3] = g_CurrentActor - g_Actors;
 }
 
-MATCH void func_801F2CD4(void) {
+MATCH static void func_801F2CD4(void) {
     u8 actor_slot;
 
     if (g_ScriptVars[2] < 7) {

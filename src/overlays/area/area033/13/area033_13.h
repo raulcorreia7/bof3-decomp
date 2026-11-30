@@ -37,12 +37,8 @@ extern void (*D_801F5010[])(void);
 extern void (*g_AreaMode2Handlers[])(void);
 #define AREA_HUD_MASK_TABLE D_801F4FF8
 
-/* func_801F33FC */
-void Area_RunStep(void);
 /* func_801F34EC */
 void Area_Update(void);
-/* func_801F35C0 */
-void Area_RunSubStep(void);
 /* The value of area update step in the shared Area_Update body. */
 
 void func_801F3FF8(s16 x, s16 y);

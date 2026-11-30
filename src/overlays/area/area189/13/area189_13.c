@@ -5,6 +5,24 @@
 #include <abs.h>
 #include "area/map.h"
 
+static void func_801F2DE0(void);
+static void Area_CellSetTexture(s32 texture, POLY_FT4* prim);
+static void Area_DesertMapSkyFollow(void);
+static void Area_DesertMapSkyDraw(void);
+static void func_801F497C(u8 size);
+static void Area_DesertMapSkyDrawStars(s32 scale);
+static void Area_DesertMapSkyDrawGlow(s32 shade, s32 x);
+static void Area_DesertMapSkyDrawTwinkle(TILE_1* source);
+static u8   Area_DesertMapExitButton(void);
+static bool Area_DesertMapMenuButton(void);
+static s32  Area_DesertMapReadDirection(void);
+static void Area_DesertMapLeaderHalt(void);
+static void Area_DesertMapStartMove(void);
+static void Area_DesertMapStepMove(void);
+static void Area_DesertMapStepArrive(void);
+static void Char_AddFatigue(void);
+static void func_801F6088(void);
+
 MATCH void func_801F2C04(void) {
     SVECTOR view;
     VECTOR  trans;
@@ -37,7 +55,7 @@ MATCH void func_801F2C04(void) {
 /* Draws the visible band of the map: the two per-buffer lists of every grid row are emptied, then
  * each cell of the rotated band is projected, culled against the screen box, textured, and linked
  * into the list its row and the draw buffer select. */
-MATCH void func_801F2DE0(void) {
+MATCH static void func_801F2DE0(void) {
     u8*       base;
     u8*       next;
     s8*       rec;
@@ -171,7 +189,7 @@ MATCH void func_801F2DE0(void) {
 }
 
 /* func_801F3378 */
-MATCH void Area_CellSetTexture(s32 texture, POLY_FT4* prim) {
+MATCH static void Area_CellSetTexture(s32 texture, POLY_FT4* prim) {
     SetSemiTrans(prim, 0);
     /* The channel stores keep retail's b0, g0, r0 order. */
     prim->b0    = 0x80;
@@ -183,11 +201,11 @@ MATCH void Area_CellSetTexture(s32 texture, POLY_FT4* prim) {
 }
 
 /* func_801F343C */
-MATCH void Area_DesertMapSkyRun(void) {
+MATCH static void Area_DesertMapSkyRun(void) {
     SYS_DISPATCH_BYTE(g_AreaDesertMapSkyHandlers, SELF(Actor)->header.step);
 }
 
-MATCH void func_801F3480(void) {
+MATCH static void func_801F3480(void) {
     Area_SceneSelectRecord(680);
     SELF(Actor)->active_flags = 0;
     Script_Select(0);
@@ -197,14 +215,14 @@ MATCH void func_801F3480(void) {
 }
 
 /* func_801F34EC */
-MATCH void Area_DesertMapSkyStep(void) {
+MATCH static void Area_DesertMapSkyStep(void) {
     Area_DesertMapSkyFollow();
     Area_DesertMapSkyDraw();
 }
 
 /* Runs the task script, places the task at the scroll target on screen and flashes red in scene mode 2. */
 /* func_801F3514 */
-MATCH void Area_DesertMapSkyFollow(void) {
+MATCH static void Area_DesertMapSkyFollow(void) {
     SVECTOR* vertex;
     u16*     screen;
     TILE*    tile;
@@ -276,7 +294,7 @@ MATCH void Area_DesertMapSkyFollow(void) {
 /* Draws the area 189 sky: the textured band and the white haze tile, two rows of sky quads coloured
  * by the desert clock, the stars, two layers of four haze bands, and the two glows by the target cell. */
 /* func_801F3800 */
-MATCH void Area_DesertMapSkyDraw(void) {
+MATCH static void Area_DesertMapSkyDraw(void) {
     RECT*     window;
     POLY_FT4* prim;
     TILE*     tile;
@@ -415,7 +433,7 @@ MATCH void Area_DesertMapSkyDraw(void) {
 }
 
 /* func_801F4150 */
-MATCH void Area_DesertMapSkyDrawGlow(s32 shade, s32 x) {
+MATCH static void Area_DesertMapSkyDrawGlow(s32 shade, s32 x) {
     POLY_FT4* prim;
     s32       i;
 
@@ -446,7 +464,7 @@ MATCH void Area_DesertMapSkyDrawGlow(s32 shade, s32 x) {
 
 /* Draws the rain sheet: three placed tiles and a three-tile column stepping down the screen. */
 /* func_801F43E8 */
-MATCH void Area_DesertMapSkyDrawStars(s32 scale) {
+MATCH static void Area_DesertMapSkyDrawStars(s32 scale) {
     TILE_1* tile;
     s16     cell_y;
     s32     x;
@@ -539,7 +557,7 @@ MATCH void Area_DesertMapSkyDrawStars(s32 scale) {
     }
 }
 
-MATCH void func_801F497C(u8 size) {
+MATCH static void func_801F497C(u8 size) {
     u8* prim;
 
     prim = g_GfxPrimCursor;
@@ -551,7 +569,7 @@ MATCH void func_801F497C(u8 size) {
 }
 
 /* Bilinear height of the map cell at the 16.16 point from its four corner heights. */
-MATCH s16 func_801F4A04(s32 x, s32 y) {
+MATCH static s16 func_801F4A04(s32 x, s32 y) {
     s32   cell_x;
     s32   cell_y;
     u8    block;
@@ -591,7 +609,7 @@ MATCH s16 func_801F4A04(s32 x, s32 y) {
 }
 
 /* func_801F4B64 */
-MATCH void Area_DesertMapSkyDrawTwinkle(TILE_1* source) {
+MATCH static void Area_DesertMapSkyDrawTwinkle(TILE_1* source) {
     TILE_1* tile;
     s32     i;
 
@@ -605,14 +623,14 @@ MATCH void Area_DesertMapSkyDrawTwinkle(TILE_1* source) {
     }
 }
 
-MATCH void func_801F4C38(void) {
+MATCH static void func_801F4C38(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 130)) {
         g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
     }
 }
 
 /* func_801F4C70 */
-MATCH void Area_StartEvent32(void) {
+MATCH static void Area_StartEvent32(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(0x32, 0);
@@ -620,7 +638,7 @@ MATCH void Area_StartEvent32(void) {
 }
 
 /* func_801F4CC0 */
-MATCH void Area_StartEvent32Step1(void) {
+MATCH static void Area_StartEvent32Step1(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(0x32, 1);
@@ -645,13 +663,13 @@ MATCH void func_801F4D14(void) {
 }
 
 /* func_801F4D9C */
-MATCH void Area_DesertMapLeaderRun(void) {
+MATCH static void Area_DesertMapLeaderRun(void) {
     SYS_DISPATCH_BYTE(g_AreaDesertMapLeaderHandlers, SELF(Actor)->header.step);
 }
 
 /* Start the Desert of Death walk: camera, leader height and the encounter pace from the party equipment. */
 /* func_801F4DE0 */
-MATCH void Area_DesertMapLeaderStart(void) {
+MATCH static void Area_DesertMapLeaderStart(void) {
     s32 value;
     s32 count;
     s32 i;
@@ -711,7 +729,7 @@ MATCH void Area_DesertMapLeaderStart(void) {
 
 /* Project the leader onto the screen, then pick its next step from the two scenario flags. */
 /* func_801F5038 */
-MATCH void Area_DesertMapLeaderProject(void) {
+MATCH static void Area_DesertMapLeaderProject(void) {
     u8*  flags;
     long depth;
     long flag;
@@ -739,7 +757,7 @@ MATCH void Area_DesertMapLeaderProject(void) {
  * camera angle advances, the actor walks into the exit cells, or the area message
  * starts. Message path 2 writes the state byte through its pointer, path 3 by name. */
 /* func_801F518C */
-MATCH void Area_DesertMapLeaderControl(void) {
+MATCH static void Area_DesertMapLeaderControl(void) {
     u8*  state;
     u16* angle;
     s32  x;
@@ -794,7 +812,7 @@ MATCH void Area_DesertMapLeaderControl(void) {
     }
 }
 
-MATCH void func_801F53E4(void) {
+MATCH static void func_801F53E4(void) {
     Actor* work;
 
     g_Game.current->u.field.mode.unsigned_value = 1;
@@ -808,7 +826,7 @@ MATCH void func_801F53E4(void) {
 }
 
 /* func_801F5440 */
-MATCH void Area_DesertMapLeaderTurn(void) {
+MATCH static void Area_DesertMapLeaderTurn(void) {
     Actor* work;
     u16*   angle;
 
@@ -822,7 +840,7 @@ MATCH void Area_DesertMapLeaderTurn(void) {
 }
 
 /* func_801F54B0 */
-MATCH void Area_DesertMapStartMove(void) {
+MATCH static void Area_DesertMapStartMove(void) {
     s32 ground;
 
     SELF(Actor)->timer = 8;
@@ -833,7 +851,7 @@ MATCH void Area_DesertMapStartMove(void) {
 }
 
 /* func_801F559C */
-MATCH void Area_DesertMapStepMove(void) {
+MATCH static void Area_DesertMapStepMove(void) {
     Actor* work;
 
     work = SELF(Actor);
@@ -847,7 +865,7 @@ MATCH void Area_DesertMapStepMove(void) {
 
 /* The desert walk step: the day clock, the reserve, the random encounters and the step flags. */
 /* func_801F5600 */
-MATCH void Area_DesertMapStepArrive(void) {
+MATCH static void Area_DesertMapStepArrive(void) {
     s32 i;
 
     Actor_ClearVelocity_801F5F20();
@@ -957,7 +975,7 @@ MATCH void Area_DesertMapStepArrive(void) {
 }
 
 /* func_801F5D20 */
-MATCH void Area_DesertMapLeaderHalt(void) {
+MATCH static void Area_DesertMapLeaderHalt(void) {
     Actor_ClearVelocity();
     SELF(Actor)->script_record                  = 0;
     g_Game.current->u.field.mode.unsigned_value = 0;
@@ -965,7 +983,7 @@ MATCH void Area_DesertMapLeaderHalt(void) {
 }
 
 /* func_801F5D6C */
-MATCH u8 Area_DesertMapExitButton(void) {
+MATCH static u8 Area_DesertMapExitButton(void) {
     u8 index;
 
     if ((g_PadStates[0].pressed & PADstart) != 0) {
@@ -986,7 +1004,7 @@ MATCH u8 Area_DesertMapExitButton(void) {
 }
 
 /* func_801F5EA8 */
-MATCH bool Area_DesertMapMenuButton(void) {
+MATCH static bool Area_DesertMapMenuButton(void) {
     if ((g_PadStates[0].pressed & g_InputMasks[FIELD_INPUT_MENU]) == 0) {
         return 0;
     }
@@ -1005,7 +1023,7 @@ MATCH bool Area_DesertMapMenuButton(void) {
  * reads: up only arms step 1 and returns 2, right and left arm steps 2 and 3,
  * step the facing and set the turn parameter. */
 /* func_801F5F3C */
-MATCH s32 Area_DesertMapReadDirection(void) {
+MATCH static s32 Area_DesertMapReadDirection(void) {
     if (g_PadStates[0].held & PADLup) {
         SELF(Actor)->script_record = 1;
         return 2;
@@ -1025,7 +1043,7 @@ MATCH s32 Area_DesertMapReadDirection(void) {
     return 1;
 }
 
-MATCH void Char_AddFatigue(void) {
+MATCH static void Char_AddFatigue(void) {
     Character* chr;
     s32        i;
     u8         fatigue;
@@ -1045,7 +1063,7 @@ loop:
     }
 }
 
-MATCH void func_801F6088(void) {
+MATCH static void func_801F6088(void) {
     s32 i;
     u16 amount;
     u16 loss;

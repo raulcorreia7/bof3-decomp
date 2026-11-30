@@ -3,7 +3,12 @@
 
 #include "overlays/area/shared/WorldMap_SelectKeyScript.h"
 
-MATCH void func_801F3020(void) {
+static void Actor_SetScreenOrigin(void);
+static void Area_RunStep(void);
+static void Area_RunSubStep(void);
+static void Area_DrawGradientDiamond(s16 x, s16 y);
+
+MATCH static void func_801F3020(void) {
     Actor* scratch;
     s32    i;
     u32    key;
@@ -15,7 +20,7 @@ MATCH void func_801F3020(void) {
 }
 
 /* func_801F3158 */
-MATCH void Area_WidenActor(void) {
+MATCH static void Area_WidenActor(void) {
     u8*    work;
     Actor* work2;
     u8     timer;
@@ -44,7 +49,7 @@ MATCH void Area_WidenActor(void) {
 #include "overlays/area/shared/Actor_SetScreenOrigin.h"
 
 /* func_801F3350 */
-MATCH void Area_RunMode(void) {
+MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
@@ -53,13 +58,13 @@ MATCH void Area_RunMode(void) {
 /* Area_RunStepAndSubStep_801F33D4 */
 /* Area_RunStepAndSubStep_801F33D4 */
 /* func_801F33D4 */
-MATCH void Area_RunStepAndSubStep_801F33D4(void) {
+MATCH static void Area_RunStepAndSubStep_801F33D4(void) {
     Area_RunStep();
     Area_RunSubStep();
 }
 
 /* func_801F33FC */
-MATCH void Area_RunStep(void) {
+MATCH static void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
@@ -72,13 +77,13 @@ MATCH void Area_RunStep(void) {
 #include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
 
 /* func_801F35C0 */
-MATCH void Area_RunSubStep(void) {
+MATCH static void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[0]);
 }
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
 
-MATCH void func_801F3684(void) {
+MATCH static void func_801F3684(void) {
     Actor* scratch;
 
     scratch = SELF(Actor);
@@ -93,7 +98,7 @@ MATCH void func_801F3684(void) {
     func_801F3FF8(0x5C, SELF(Actor)->screen_y);
 }
 
-MATCH void func_801F375C(void) {
+MATCH static void func_801F375C(void) {
     Actor* scratch;
 
     scratch = SELF(Actor);

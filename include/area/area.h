@@ -565,7 +565,6 @@ void Fishing_ShowLocation(void);
 void func_801F2C3C(void);
 
 /* The area functions the resident tables and the area images call. */
-void func_801F3224(void);
 void func_801F32C0(void);
 void func_801F341C(void);
 void func_801F34A0();
@@ -585,7 +584,6 @@ void func_801F52F8(void);
 void Actor_NextStep(void);
 void func_801F3608(void);
 void func_801F37B4(void);
-void func_801F3DCC(void);
 void Actor_Fly(void);
 void func_801F45E4(void);
 void Area_DrawScreenTint(void);

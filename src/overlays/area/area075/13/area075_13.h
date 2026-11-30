@@ -30,12 +30,6 @@ typedef struct Area075PoseSequence {
 ASSERT_SIZE(Area075PoseSequence, 0x8);
 
 extern u8                  D_801F2C94[];
-/* func_801F4034 */
-void                       Area_ContestReset(void);
-/* func_801F4080 */
-void                       Area_ContestRunPhase(void);
-/* func_801F4874 */
-extern void                Area_ContestDrawCounters(void);
 extern Area075PoseSequence D_801F5858[3];
 extern u8                  D_801F5870[16];
 extern u8                  D_801F5880[16];
@@ -58,10 +52,5 @@ extern u8                  D_801F58D1;
 extern u8 D_801F58D2;
 
 extern u8 D_801F58D3;
-
-/* func_801F4A50 */
-void UI_WindowDrawPanel(s16 x, s16 y, s16 width, s16 height, u8 mode);
-
-void func_801F2E64(s32 phase, s32 semi_trans);
 
 #endif

@@ -2,7 +2,7 @@
 #include "area013_13.h"
 
 /* func_801F2C04 */
-MATCH s32 Area_AnswerPickMessageScript(void) {
+MATCH static s32 Area_AnswerPickMessageScript(void) {
     s8 state;
 
     state              = g_UIMessageChoice;
@@ -20,7 +20,7 @@ MATCH s32 Area_AnswerPickMessageScript(void) {
 }
 
 /* func_801F2C54 */
-MATCH void Area_ClearCellCodes(void) {
+MATCH static void Area_ClearCellCodes(void) {
     Area_CellSetCode(57, 3, 0);
     Area_CellSetCode(58, 3, 0);
     Area_CellSetCode(57, 2, 0);
@@ -28,13 +28,13 @@ MATCH void Area_ClearCellCodes(void) {
 }
 
 /* func_801F2CAC */
-MATCH void Area_SkipScriptUnlessNina(void) {
+MATCH static void Area_SkipScriptUnlessNina(void) {
     if (g_Game.current->chr.character_id != CHAR_ID_NINA_ADULT) {
         g_ScriptState->cursor = (g_ScriptState->cursor + 0xC);
     }
 }
 
-MATCH void func_801F2CEC(void) {
+MATCH static void func_801F2CEC(void) {
     Actor* work = SELF(Actor);
     s32    diff = TO_COORD(28) + COORD_HALF - work->pos.x.fixed;
 
@@ -45,7 +45,7 @@ MATCH void func_801F2CEC(void) {
     }
 }
 
-MATCH void func_801F2D88(void) {
+MATCH static void func_801F2D88(void) {
     Actor* work = SELF(Actor);
 
     work->direction      = FACING_UP;
@@ -56,7 +56,7 @@ MATCH void func_801F2D88(void) {
 }
 
 /* func_801F2E18 */
-MATCH void Area_RotateActorDirection(void) {
+MATCH static void Area_RotateActorDirection(void) {
     Actor* actor;
 
     actor            = SELF(Actor);

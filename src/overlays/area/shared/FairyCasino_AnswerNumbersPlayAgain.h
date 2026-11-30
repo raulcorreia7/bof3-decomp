@@ -1,7 +1,7 @@
 #include "menu/gameui.h"
 
 /* func_801F3BA4, func_801F2F50 */
-MATCH void FairyCasino_AnswerNumbersPlayAgain(void) {
+MATCH static void FairyCasino_AnswerNumbersPlayAgain(void) {
     u16 value;
 
     if (MENU_SELECTION_ARMED()) {

@@ -1,6 +1,6 @@
 /* Draws a light pillar at the position of the actor that the scratchpad link cell (0x44) points to. */
 /* Area_DrawLinkedLightPillar (area036 0x801F2DA8, area059 0x801F3060) */
-MATCH void Area_DrawLinkedLightPillar(void) {
+MATCH static void Area_DrawLinkedLightPillar(void) {
     Actor* work;
     s32    pos[3];
 

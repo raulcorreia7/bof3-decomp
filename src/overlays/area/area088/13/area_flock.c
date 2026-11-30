@@ -5,7 +5,7 @@
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F4CD8 */
-MATCH void Area_RunMode_801F4CD8(void) {
+MATCH static void Area_RunMode_801F4CD8(void) {
     SYS_DISPATCH_BYTE(D_801F624C, SELF(Actor)->header.mode);
 }
 
@@ -17,7 +17,7 @@ MATCH void Area_RunMode_801F4CD8(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F512C */
-MATCH void Area_DispatchMode(void) {
+MATCH static void Area_DispatchMode(void) {
     SYS_DISPATCH_BYTE(g_AreaDispatchModeHandlers, SELF(Actor)->header.mode);
 }
 
@@ -25,7 +25,7 @@ MATCH void Area_DispatchMode(void) {
  * the compiler must assume may alias the cell. */
 #include "overlays/area/shared/Area_StartCellActor.h"
 
-MATCH void func_801F5170(void) {
+MATCH static void func_801F5170(void) {
     AREA_START_CELL_ACTOR(D_801F591C, D_801F591D);
 }
 

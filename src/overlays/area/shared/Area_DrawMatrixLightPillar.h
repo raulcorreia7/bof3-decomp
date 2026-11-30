@@ -1,6 +1,6 @@
 /* Draws the same pillar of light as Area_DrawLightPillar, with the camera matrix in a local of its own. Every change must verify every member. */
 /* func_801F3980 (area145), func_801F2D60 (area100) */
-MATCH void Area_DrawMatrixLightPillar(s32* pos) {
+MATCH static void Area_DrawMatrixLightPillar(s32* pos) {
     DVECTOR  last_inner;
     DVECTOR  last_outer;
     DVECTOR  inner;

@@ -1,7 +1,7 @@
 #include "area008_13.h"
 
 /* func_801F42D4 */
-MATCH void Area_AnswerPickMessageScript(void) {
+MATCH static void Area_AnswerPickMessageScript(void) {
     s8 state;
 
     state              = g_UIMessageChoice;
@@ -19,20 +19,20 @@ MATCH void Area_AnswerPickMessageScript(void) {
 }
 
 /* func_801F4334 */
-MATCH void Area_SetCellCodes(void) {
+MATCH static void Area_SetCellCodes(void) {
     Area_CellSetCode(51, 21, 0);
     Area_CellSetCode(51, 22, 0);
     Area_CellSetCode(50, 22, 0x51);
 }
 
 /* func_801F437C */
-MATCH void Area_ShowMasterTestFailed(void) {
+MATCH static void Area_ShowMasterTestFailed(void) {
     TEXT_Format(g_TextVariables[0], D_801F2C14, g_ScriptVars[3] & 0x7F);
     MESSAGE_START_WAIT(MSG_AREA008_MASTER_TEST_FAILED);
 }
 
 /* func_801F43C8 */
-MATCH void Area_ShowMasterTestPassed(void) {
+MATCH static void Area_ShowMasterTestPassed(void) {
     TEXT_Format(g_TextVariables[0], D_801F2C14, g_ScriptVars[3] & 0x7F);
     MESSAGE_START_WAIT(MSG_AREA008_MASTER_TEST_PASSED);
     SND_BGMPlay(0xA, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
@@ -52,7 +52,7 @@ MATCH void Area_ShowMasterTestPassed(void) {
  * slot index of the record it selects, which this function files at the
  * entry's `+0x0B` byte. */
 
-MATCH void func_801F4424(void) {
+MATCH static void func_801F4424(void) {
     u8 actor_slot;
 
     actor_slot                  = Actor_FindFreeSpawned();
@@ -65,12 +65,12 @@ MATCH void func_801F4424(void) {
     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].link = ((s32)(-((g_CurrentActor - (s32)g_Actors) * 0xD79435E5)) >> 3);
 }
 
-MATCH void Area_AddCameraOffsetX20(void) {
+MATCH static void Area_AddCameraOffsetX20(void) {
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraOffsetX      = g_AreaCameraOffsetX + 0x14;
 }
 
-MATCH void Area_SubCameraOffsetX20(void) {
+MATCH static void Area_SubCameraOffsetX20(void) {
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraOffsetX      = g_AreaCameraOffsetX - 0x14;
 }
@@ -84,7 +84,7 @@ MATCH void Area_SubCameraOffsetX20(void) {
 #include "overlays/area/shared/Area_ResetCameraOffsetY.h"
 
 /* func_801F45E4 */
-MATCH void Area_Actor6StepRight(void) {
+MATCH static void Area_Actor6StepRight(void) {
     s32* counter;
 
     counter = &g_Actors[6].pos.x.fixed;
@@ -92,7 +92,7 @@ MATCH void Area_Actor6StepRight(void) {
 }
 
 /* func_801F4600 */
-MATCH void Area_Actor6StepLeft(void) {
+MATCH static void Area_Actor6StepLeft(void) {
     s32* counter;
 
     counter = &g_Actors[6].pos.x.fixed;

@@ -5,12 +5,12 @@
 #include "shared/Area_InitSpin.h"
 
 /* func_801F31E4 */
-MATCH void Area_DolphinFadeRun(void) {
+MATCH static void Area_DolphinFadeRun(void) {
     SYS_DISPATCH_BYTE(D_801F45EC + 0xC, SELF(Actor)->header.mode);
 }
 
 /* func_801F3228 */
-MATCH void Area_DolphinFadeStart(void) {
+MATCH static void Area_DolphinFadeStart(void) {
     Actor* work;
 
     SELF(Actor)->timer       = 16;
@@ -22,7 +22,7 @@ MATCH void Area_DolphinFadeStart(void) {
 }
 
 /* func_801F3264 */
-MATCH void Area_DolphinFadeIn(void) {
+MATCH static void Area_DolphinFadeIn(void) {
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer != 0) {
         SELF(Actor)->tint.bytes.rgb.r += 6;
@@ -36,7 +36,7 @@ MATCH void Area_DolphinFadeIn(void) {
 }
 
 /* func_801F3324 */
-MATCH void Area_DolphinFadeWaitMessage(void) {
+MATCH static void Area_DolphinFadeWaitMessage(void) {
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
         SELF(Actor)->timer       = 16;
         SELF(Actor)->header.mode = 3;
@@ -45,7 +45,7 @@ MATCH void Area_DolphinFadeWaitMessage(void) {
 }
 
 /* func_801F3374 */
-MATCH void Area_FadeOutScreenTint(void) {
+MATCH static void Area_FadeOutScreenTint(void) {
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer != 0) {
         SELF(Actor)->tint.bytes.rgb.r -= 6;
@@ -58,30 +58,32 @@ MATCH void Area_FadeOutScreenTint(void) {
 }
 
 /* func_801F3418 */
-MATCH void Area_ClearActor_801F3418(void) {
+MATCH static void Area_ClearActor_801F3418(void) {
     Actor_Clear();
 }
 
 #include "shared/Area_DrawScreenTint.h"
+
+static void Area_DolphinDrawDisc(s16 x, s16 y, s16 radius);
 
 MATCH void Area_DrawScreenTint(void) {
     Screen_DrawTintLayer(2, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y));
 }
 
 /* func_801F352C */
-MATCH void Area_RunMode_801F352C(void) {
+MATCH static void Area_RunMode_801F352C(void) {
     SYS_DISPATCH_BYTE(D_801F45EC + 0x20, SELF(Actor)->header.mode);
 }
 
 /* func_801F3570 */
-MATCH void Area_DolphinDiscStart(void) {
+MATCH static void Area_DolphinDiscStart(void) {
     SELF(Actor)->timer = 0;
     SELF(Actor)->header.mode++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 14));
 }
 
 /* func_801F35B4 */
-MATCH void Area_DolphinDiscGrow(void) {
+MATCH static void Area_DolphinDiscGrow(void) {
     Area_DolphinDrawDisc((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->timer);
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 31U) {
@@ -91,7 +93,7 @@ MATCH void Area_DolphinDiscGrow(void) {
 }
 
 /* func_801F3644 */
-MATCH void Area_DolphinDiscShrink(void) {
+MATCH static void Area_DolphinDiscShrink(void) {
     u8 mode;
 
     Area_DolphinDrawDisc((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->timer);
@@ -102,14 +104,14 @@ MATCH void Area_DolphinDiscShrink(void) {
 }
 
 /* func_801F36BC */
-MATCH void Area_ClearActor_801F36BC(void) {
+MATCH static void Area_ClearActor_801F36BC(void) {
     Actor_Clear();
 }
 
 /* Draws a filled disc as a fan of 32 semi-transparent Gouraud triangles around (x, y) with the
  * given radius; the centre corner is white and the rim black. */
 /* func_801F36DC */
-MATCH void Area_DolphinDrawDisc(s16 x, s16 y, s16 radius) {
+MATCH static void Area_DolphinDrawDisc(s16 x, s16 y, s16 radius) {
     POLY_G3* packet;
     s32      angle;
     s32      next;
@@ -214,18 +216,18 @@ MATCH s32 func_801F3F2C(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-MATCH void Area_QueueSelectEffect(void) {
+MATCH static void Area_QueueSelectEffect(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 1));
 }
 
 /* func_801F3FDC */
-MATCH void Area_PinActorToScrollX(void) {
+MATCH static void Area_PinActorToScrollX(void) {
     if (g_AreaScrollTargetX <= TO_COORD(46)) {
         SELF(Actor)->pos.x.fixed = g_AreaScrollTargetX;
     }
 }
 
-MATCH void func_801F400C(void) {
+MATCH static void func_801F400C(void) {
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
         SELF(Actor)->pos.x.fixed += D_801F5360[g_FrameCount & 0xF] << 11;
         SELF(Actor)->pos.y.fixed -= D_801F5360[g_FrameCount & 0xF] << 11;
@@ -254,11 +256,11 @@ MATCH void func_801F40AC(void) {
 }
 
 /* func_801F4204 */
-MATCH void Area_RunSubStep(void) {
+MATCH static void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F45EC + 0xD84, SELF(Actor)->work[1]);
 }
 
-MATCH void func_801F4248(void) {
+MATCH static void func_801F4248(void) {
     void** scratchpad;
     Actor* work;
 
@@ -269,7 +271,7 @@ MATCH void func_801F4248(void) {
     work->work[1] = 1;
 }
 
-MATCH void func_801F426C(void) {
+MATCH static void func_801F426C(void) {
     Actor* scratch;
     Actor* check;
 
@@ -285,7 +287,7 @@ MATCH void func_801F426C(void) {
     }
 }
 
-MATCH void func_801F431C(void) {
+MATCH static void func_801F431C(void) {
     SpawnedActor* slot;
     s32           index;
 
@@ -299,7 +301,7 @@ MATCH void func_801F431C(void) {
     }
 }
 
-MATCH void func_801F439C(void) {
+MATCH static void func_801F439C(void) {
     u8* bank;
     u8* table;
     u8* row;
@@ -314,14 +316,14 @@ MATCH void func_801F439C(void) {
     g_ScriptState->cursor++;
 }
 
-MATCH void func_801F446C(void) {
+MATCH static void func_801F446C(void) {
     g_ScriptState->flags |= 0x40;
     SELF(Actor)->option_flags |= ACTOR_OPT_ROUTE_LOCKED;
     SELF(Actor)->header.flags |= 0x10;
     Script_Select(0xAU);
 }
 
-MATCH void func_801F44D8(void) {
+MATCH static void func_801F44D8(void) {
     if (g_ScenarioState.scenario_id >= 8) {
         func_801EECA4();
     }
@@ -343,7 +345,7 @@ MATCH s32 func_801F4528(u16 handler_x, u16 handler_y) {
     return 0;
 }
 
-MATCH void func_801F4594(Actor* actor) {
+MATCH static void func_801F4594(Actor* actor) {
     actor->header.mode = 4;
     actor->unk_78      = 2;
     actor->unk_77      = 0xD;

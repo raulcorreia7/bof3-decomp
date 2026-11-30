@@ -106,7 +106,7 @@ MATCH void func_801F2F24(void) {
 /* Each access reloads the work cell: the stores go through its pointer, which
  * the compiler must assume may alias the cell. */
 
-MATCH void func_801F3098(void) {
+MATCH static void func_801F3098(void) {
     SELF(Actor)->active_flags = 0x80;
     Area_SceneSelectRecord(0x53);
     SELF(Actor)->draw_layer = 5;
@@ -117,7 +117,10 @@ MATCH void func_801F3098(void) {
 
 #include "overlays/area/shared/WorldMap_SelectKeyScript.h"
 
-MATCH void func_801F3124(void) {
+static void Actor_SetScreenOrigin(void);
+static void Area_DrawGradientDiamond(s16 x, s16 y);
+
+MATCH static void func_801F3124(void) {
     Actor* scratch;
     s32    i;
     u32    key;
@@ -137,16 +140,16 @@ MATCH void func_801F3124(void) {
 #include "overlays/area/shared/Actor_SetScreenOrigin.h"
 
 /* func_801F3454 */
-MATCH void Area_RunMode(void) {
+MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
 #include "overlays/area/shared/Actor_NextStep.h"
 
-void func_801F3500(void); /* extern */
-void func_801F36C4(void); /* extern */
+static void func_801F3500(void); /* extern */
+static void func_801F36C4(void); /* extern */
 
-MATCH void func_801F34D8(void) {
+MATCH static void func_801F34D8(void) {
     func_801F3500();
     func_801F36C4();
 }
@@ -169,7 +172,7 @@ MATCH void func_801F36C4(void) {
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
 
-MATCH void func_801F3788(void) {
+MATCH static void func_801F3788(void) {
     Actor* scratch;
 
     scratch = SELF(Actor);
@@ -193,7 +196,7 @@ done:
     func_801F40FC(92, SELF(Actor)->screen_y);
 }
 
-MATCH void func_801F3860(void) {
+MATCH static void func_801F3860(void) {
     Actor* scratch;
 
     scratch = SELF(Actor);
@@ -220,7 +223,7 @@ done:
     func_801F40FC(92, SELF(Actor)->screen_y);
 }
 
-MATCH void func_801F3960(void) {
+MATCH static void func_801F3960(void) {
     Actor* scratch;
     s32    armed;
 

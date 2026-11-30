@@ -4,7 +4,7 @@
 /* area081's code in link order: one translation unit for the whole .text run. */
 
 /* func_801F2C04 */
-MATCH s32 Area_AnswerPickScript(void) {
+MATCH static s32 Area_AnswerPickScript(void) {
     MESSAGE_REQUEST_CLEAR();
     switch (g_UIMessageChoice) {
         case 0:
@@ -17,7 +17,7 @@ MATCH s32 Area_AnswerPickScript(void) {
 }
 
 /* func_801F2C44 */
-MATCH void Area_AnswerPickMessageScript(void) {
+MATCH static void Area_AnswerPickMessageScript(void) {
     g_UIMessageRequest = g_AreaAnswerScriptMessages[g_UIMessageChoice];
     switch (g_UIMessageChoice) {
         case 0:
@@ -30,7 +30,7 @@ MATCH void Area_AnswerPickMessageScript(void) {
 }
 
 /* func_801F2C94 */
-MATCH void Area_SpawnEffectAtActor(void) {
+MATCH static void Area_SpawnEffectAtActor(void) {
     SpawnedActor* slot;
     u8            index;
 
@@ -45,13 +45,13 @@ MATCH void Area_SpawnEffectAtActor(void) {
 }
 
 /* func_801F2D14 */
-MATCH void Area_ContestSubCameraOffsetY15(void) {
+MATCH static void Area_ContestSubCameraOffsetY15(void) {
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraOffsetY      = g_AreaCameraOffsetY - 0xF;
 }
 
 /* func_801F2D3C */
-MATCH void Area_ContestAddCameraOffsetY15(void) {
+MATCH static void Area_ContestAddCameraOffsetY15(void) {
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraOffsetY      = g_AreaCameraOffsetY + 0xF;
 }

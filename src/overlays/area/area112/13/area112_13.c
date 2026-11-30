@@ -1,8 +1,11 @@
 /* area112: one source file; the bytes show no boundary inside this image. */
 #include "area112_13.h"
 
+static void func_801F2EA8(void);
+static void Area_DrawLightPillar(s32* pos);
+
 /* func_801F2C18 */
-MATCH void Area_RunStep(void) {
+MATCH static void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
@@ -39,7 +42,7 @@ MATCH void func_801F2D18(void) {
     func_801F3274();
 }
 
-MATCH void func_801F2DA0(void) {
+MATCH static void func_801F2DA0(void) {
     Actor* work  = SELF(Actor);
     u8     timer = work->timer + 1;
     u16    y     = COORD_INT(work->pos.y);
@@ -53,7 +56,7 @@ MATCH void func_801F2DA0(void) {
     func_801F3274();
 }
 
-MATCH void func_801F2E14(void) {
+MATCH static void func_801F2E14(void) {
     if (!SYS_TestFlag(g_SceneEventFlags, COORD_FRAC(SELF(Actor)->pos.x))) {
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step++;
@@ -68,7 +71,7 @@ MATCH void func_801F2E14(void) {
 /* Marks the gate span's cells with byte code 0x11 (0 while the task step is 2), writes the
  * span's cell words from the gate's shade row when the cell column is not zero, then rewrites
  * each cell's height byte from the ground height and the gate's z. */
-MATCH void func_801F2EA8(void) {
+MATCH static void func_801F2EA8(void) {
     s32 n;
     s32 flag;
     s32 x;
@@ -141,7 +144,7 @@ NON_MATCHING void func_801F3274(void) {
 INCLUDE_ASM(func_801F3274);
 #endif
 
-MATCH void func_801F3558(void) {
+MATCH static void func_801F3558(void) {
     s32 base;
     u8  state;
 
@@ -167,14 +170,14 @@ MATCH void func_801F3558(void) {
 #include "overlays/area/shared/Actor_RunAreaStep.h"
 
 /* func_801F366C */
-MATCH void UI_MessageShowParty(void) {
+MATCH static void UI_MessageShowParty(void) {
     u8 i;
     u8 j;
 
     WORLD_SHOW_PARTY_MESSAGE(0, i, j);
 }
 
-MATCH void func_801F3730(void) {
+MATCH static void func_801F3730(void) {
     g_UIMessageRequest = g_UIMessageChoice + 3;
     SYS_SetFlag(g_SceneEventFlags, 0x33);
     switch (g_UIMessageChoice) {
@@ -207,11 +210,11 @@ MATCH void func_801F3730(void) {
 }
 
 /* func_801F3870 */
-MATCH void UI_MessageAnswerSelect(void) {
+MATCH static void UI_MessageAnswerSelect(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0x14, 0x13);
 }
 
-MATCH void func_801F3898(void) {
+MATCH static void func_801F3898(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 0) {
         SYS_ClearFlag(g_SceneEventFlags, 60U);
@@ -304,7 +307,7 @@ MATCH bool func_801F3CF0(void) {
 }
 
 /* func_801F3E14 */
-MATCH void Area_RunMode(void) {
+MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 

@@ -29,8 +29,6 @@ extern s32      D_801F5858[];
 /* The shared work-area reset; the executable map has no name for it yet. */
 
 /* The overlay's gate the request wrapper tests. */
-/* func_801F49A0 */
-s32 Area_QuadSpritesRun(void);
 
 /* The request bytes the selection clear tests. */
 /* Steps the given actor's x by a quarter cell four times and returns the work the step
@@ -73,9 +71,6 @@ static inline void Area_SpawnActorAtFocus(void) {
 /* func_801F4E64 */
 void Area_ZubloRingDraw(s32* center, s32 radius);
 
-/* func_801F4F0C */
-void Area_ZubloRingDrawSegment(s32* center, s32 radius, u16 angle, s32 offset_x, s32 offset_y);
-
 /* The party position x the area compares its work position against. */
 extern s32   D_80145EC4;
 extern u8    D_80146110;
@@ -84,11 +79,6 @@ extern u8    D_80146865;
 extern u8    D_80146866;
 extern Actor D_80146920;
 extern s32   D_80146954;
-
-/* func_801F48B0 */
-void Area_QuadSpriteStart(void);
-/* func_801F4B6C */
-void Area_ZubloRingDrawColumn(void);
 
 /* Returns the area task to the first step of mode 1. */
 static inline void Area_EnterMode1(void) {

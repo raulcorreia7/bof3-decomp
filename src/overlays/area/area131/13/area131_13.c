@@ -5,7 +5,7 @@
 /* area131's code in link order: one translation unit for the whole .text run. */
 
 /* func_801F2C04 */
-MATCH s32 Area_DoNothing(void) {
+MATCH static s32 Area_DoNothing(void) {
 }
 
 #include "overlays/area/shared/UI_MessageClearOnCancel.h"
@@ -26,7 +26,7 @@ MATCH void func_801F2C40(void) {
     }
 }
 
-MATCH void func_801F2CE0(void) {
+MATCH static void func_801F2CE0(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 0) {
         Game_SetScriptActive();
@@ -46,13 +46,13 @@ MATCH void func_801F2CE0(void) {
 #include "overlays/area/shared/Area_AddCameraOffsetY20.h"
 
 /* func_801F2E18 */
-MATCH void Area_ZigBoatSubCameraOffsetY30(void) {
+MATCH static void Area_ZigBoatSubCameraOffsetY30(void) {
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraOffsetY      = g_AreaCameraOffsetY - 0x1E;
 }
 
 /* func_801F2E40 */
-MATCH void Area_ZigBoatAddCameraOffsetY30(void) {
+MATCH static void Area_ZigBoatAddCameraOffsetY30(void) {
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraOffsetY      = g_AreaCameraOffsetY + 0x1E;
 }
@@ -61,11 +61,11 @@ MATCH void Area_ZigBoatAddCameraOffsetY30(void) {
 #include "overlays/area/shared/Area_AddCameraOffsetY2.h"
 
 /* func_801F2EB8 */
-MATCH void Area_SaveLeaderFacing(void) {
+MATCH static void Area_SaveLeaderFacing(void) {
     g_ScriptVars[1] = g_Game.members[0].facing;
 }
 
-MATCH void func_801F2ED0(void) {
+MATCH static void func_801F2ED0(void) {
     s32* counter;
 
     counter = (s32*)&D_801468BC;
@@ -80,7 +80,7 @@ MATCH void func_801F2EEC(void) {
 }
 
 /* func_801F2F08 */
-MATCH void Area_ZigBoatStartEvent22(void) {
+MATCH static void Area_ZigBoatStartEvent22(void) {
     g_SceneEventState.mode = 0x22;
 }
 

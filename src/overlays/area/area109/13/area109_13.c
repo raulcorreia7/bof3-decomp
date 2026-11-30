@@ -1,6 +1,8 @@
 /* area109: one source file; the bytes show no boundary inside this image. */
 #include "area109_13.h"
 
+static s32 func_801F2D04(void);
+
 /* area109's code in link order: one translation unit for the whole .text run. */
 
 MATCH void func_801F2C04(void) {
@@ -25,7 +27,7 @@ MATCH void func_801F2C04(void) {
     g_AreaSceneMode = g_AreaVariantModes[SELF(Actor)->header.step];
 }
 
-MATCH s32 func_801F2D04(void) {
+MATCH static s32 func_801F2D04(void) {
     s32 i;
     s32 flags;
 

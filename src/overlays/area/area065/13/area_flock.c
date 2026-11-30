@@ -3,7 +3,7 @@
 #include "overlays/area/shared/Area_DrawHUDValue.h"
 
 /* func_801F41B0 */
-MATCH void Area_RunMode_801F41B0(void) {
+MATCH static void Area_RunMode_801F41B0(void) {
     SYS_DISPATCH_BYTE(D_801F5320, SELF(Actor)->header.mode);
 }
 
@@ -14,13 +14,13 @@ MATCH void Area_RunMode_801F41B0(void) {
 #include "overlays/area/shared/Actor_Fly.h"
 
 /* func_801F4604 */
-MATCH void Area_RunMode2(void) {
+MATCH static void Area_RunMode2(void) {
     SYS_DISPATCH_BYTE(D_801F5344, SELF(Actor)->header.mode);
 }
 
 /* Each access reloads the work cell: the stores go through its pointer, which
  * the compiler must assume may alias the cell. */
-MATCH void func_801F4648(void) {
+MATCH static void func_801F4648(void) {
     s32 row_offset;
     s32 map_offset;
 

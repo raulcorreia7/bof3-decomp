@@ -9,8 +9,6 @@
 /* D_801F34E8 */
 extern Callback g_AreaModeHandlers[];
 
-void Area_DrawLightPillar(s32* pos);
-
 /* The first row of the trigger band in the shared Area_TestStepTrigger body. */
 
 #endif

@@ -3,12 +3,12 @@
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2CE8 */
-MATCH void Area_RyuDreamTilesRun(void) {
+MATCH static void Area_RyuDreamTilesRun(void) {
     SYS_DISPATCH_BYTE(g_AreaRyuDreamTilesHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F2D2C */
-MATCH void Area_RyuDreamTilesPlace(void) {
+MATCH static void Area_RyuDreamTilesPlace(void) {
     u32* entry;
     s32  row;
     s32  col;
@@ -30,7 +30,7 @@ MATCH void Area_RyuDreamTilesPlace(void) {
     SELF(Actor)->header.step++;
 }
 
-MATCH void func_801F2F14(void) {
+MATCH static void func_801F2F14(void) {
     switch (COORD_INT(SELF(Actor)->pos.x)) {
         case 0:
             if (SYS_TestFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 20)) {
@@ -61,7 +61,7 @@ MATCH void func_801F2F14(void) {
 }
 
 /* func_801F2FE4 */
-MATCH void Area_RyuDreamTilesFade(void) {
+MATCH static void Area_RyuDreamTilesFade(void) {
     u32* entry;
     s32  row;
     s32  col;
@@ -129,7 +129,7 @@ MATCH void func_801F3234(void) {
 }
 
 /* func_801F3588 */
-MATCH void Area_RyuDreamShadeOff(void) {
+MATCH static void Area_RyuDreamShadeOff(void) {
     Actor* actor;
 
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
@@ -141,7 +141,7 @@ MATCH void Area_RyuDreamShadeOff(void) {
     GFX_PaletteFreeFadeTarget(g_Self);
 }
 
-MATCH void func_801F35E4(void) {
+MATCH static void func_801F35E4(void) {
     s32 scale;
 
     scale = (SELF(Actor)->pos.x.fixed - 0x450000) >> 15;
@@ -158,11 +158,11 @@ MATCH void func_801F35E4(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3688 */
-MATCH void Area_RyuDreamRunShadeDown(void) {
+MATCH static void Area_RyuDreamRunShadeDown(void) {
     SYS_DISPATCH_BYTE(g_AreaRyuDreamShadeDownHandlers, SELF(Actor)->work[1]);
 }
 
-MATCH void func_801F36CC(void) {
+MATCH static void func_801F36CC(void) {
     Actor* task;
 
     task = SELF(Actor);
@@ -211,12 +211,12 @@ MATCH void func_801F3740(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3838 */
-MATCH void Area_RyuDreamRunShadeUp(void) {
+MATCH static void Area_RyuDreamRunShadeUp(void) {
     SYS_DISPATCH_BYTE(g_AreaRyuDreamShadeUpHandlers, SELF(Actor)->work[1]);
 }
 
 /* func_801F387C */
-MATCH void Area_RyuDreamShadeUpStart(void) {
+MATCH static void Area_RyuDreamShadeUpStart(void) {
     Actor* work;
 
     SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
@@ -252,7 +252,7 @@ MATCH void func_801F3A38(void) {
 
 #include "overlays/area/shared/UI_MessageClear.h"
 
-MATCH void func_801F3B04(void) {
+MATCH static void func_801F3B04(void) {
     u8 i;
 
     if (g_GameCellType == 0) {

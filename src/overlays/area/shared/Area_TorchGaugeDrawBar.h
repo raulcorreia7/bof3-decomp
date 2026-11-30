@@ -1,6 +1,6 @@
 /* func_801F5418 (area104/14), func_801F595C (area121/14) */
 /* Appends one textured torch gauge bar to the primitive cursor. */
-MATCH void Area_TorchGaugeDrawBar(s32 width, s32 palette) {
+MATCH static void Area_TorchGaugeDrawBar(s32 width, s32 palette) {
     POLY_FT4*       prim;
     TorchGaugeCells cells;
 

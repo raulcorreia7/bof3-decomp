@@ -12,8 +12,6 @@ extern u8  g_AreaModeHandlers[];
 extern u16 D_801F4F5C[];
 extern u8  D_801F4F68[];
 
-void Area_DrawMatrixLightPillar(s32* pos);
 void func_801F31E8(Vec3S32* pos, s32 height);
-void Area_DrawLightPillar(s32* pos);
 
 #endif

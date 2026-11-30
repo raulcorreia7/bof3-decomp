@@ -1,8 +1,14 @@
 /* area040: one source file; the bytes show no boundary inside this image. */
 #include "area040_13.h"
 
+static s32  func_801F2E78(void);
+static void func_801F37D4(void);
+static void func_801F369C(void);
+static void func_801F372C(s32 pos0, s32 pos1);
+static s32  func_801F3570(void);
+
 /* func_801F2C04 */
-MATCH s32 Area_SpawnActorFromRecord(void) {
+MATCH static s32 Area_SpawnActorFromRecord(void) {
     s16 slot;
 
     slot = g_ScratchPad.cells.halves[0] = Actor_FindFreeField();
@@ -14,7 +20,7 @@ MATCH s32 Area_SpawnActorFromRecord(void) {
 }
 
 /* func_801F2C74 */
-MATCH void Area_NudgeActorX(void) {
+MATCH static void Area_NudgeActorX(void) {
     Actor* actor;
 
     if (g_Game.current->chr.character_id == CHAR_ID_GARR) {
@@ -23,7 +29,7 @@ MATCH void Area_NudgeActorX(void) {
     }
 }
 
-MATCH void func_801F2CB4(void) {
+MATCH static void func_801F2CB4(void) {
     u8* flags;
 
     MESSAGE_REQUEST_CLEAR();
@@ -39,7 +45,7 @@ MATCH void func_801F2CB4(void) {
 }
 
 /* func_801F2D28 */
-MATCH void Area_ChoiceSetGateFlag11(void) {
+MATCH static void Area_ChoiceSetGateFlag11(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         SYS_SetFlag(D_80144EA8, 11);
@@ -49,7 +55,7 @@ MATCH void Area_ChoiceSetGateFlag11(void) {
 }
 
 /* func_801F2D7C */
-MATCH void Area_ChoiceSetGateFlag10(void) {
+MATCH static void Area_ChoiceSetGateFlag10(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         SYS_SetFlag(D_80144EA8, 10);
@@ -59,7 +65,7 @@ MATCH void Area_ChoiceSetGateFlag10(void) {
 }
 
 /* func_801F2DD0 */
-MATCH void Area_ChoiceSetGateFlag9(void) {
+MATCH static void Area_ChoiceSetGateFlag9(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         SYS_SetFlag(D_80144EA8, 9);
@@ -68,7 +74,7 @@ MATCH void Area_ChoiceSetGateFlag9(void) {
     }
 }
 
-MATCH void func_801F2E24(void) {
+MATCH static void func_801F2E24(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         SYS_SetFlag(D_80144EA8, 8);
@@ -77,7 +83,7 @@ MATCH void func_801F2E24(void) {
     }
 }
 
-MATCH s32 func_801F2E78(void) {
+MATCH static s32 func_801F2E78(void) {
     s32 value;
     s32 value2;
     s32 i;
@@ -107,7 +113,7 @@ MATCH s32 func_801F2E78(void) {
     return 0;
 }
 
-MATCH void func_801F2F80(void) {
+MATCH static void func_801F2F80(void) {
     u16* request;
     s8*  mode;
 
@@ -135,7 +141,7 @@ MATCH void func_801F2F80(void) {
 
 #include "overlays/area/shared/UI_MessageClear.h"
 
-MATCH s32 func_801F30B8(s32 x, s32 y) {
+MATCH static s32 func_801F30B8(s32 x, s32 y) {
     s16  dx;
     s16  dy;
     s32  row;
@@ -283,7 +289,7 @@ MATCH s32 func_801F3400(s32 x, s32 y) {
     return 0;
 }
 
-MATCH s32 func_801F3570(void) {
+MATCH static s32 func_801F3570(void) {
     u8 row;
     u8 column;
 
@@ -306,7 +312,7 @@ MATCH s32 func_801F3570(void) {
     return 1;
 }
 
-MATCH void func_801F369C(void) {
+MATCH static void func_801F369C(void) {
     s8 row;
     s8 col;
 
@@ -317,7 +323,7 @@ MATCH void func_801F369C(void) {
     }
 }
 
-MATCH void func_801F372C(s32 pos0, s32 pos1) {
+MATCH static void func_801F372C(s32 pos0, s32 pos1) {
     s16 cell0;
     s16 cell1;
     s32 off;
@@ -343,7 +349,7 @@ MATCH void func_801F372C(s32 pos0, s32 pos1) {
 }
 
 /* Each 4x4 cell with code 0x50 and a cell id gets a flat quad at its corners, grey pulsing with the frame. */
-MATCH void func_801F37D4(void) {
+MATCH static void func_801F37D4(void) {
     POLY_F4* prim;
     s32      shade;
     s32      id;
@@ -376,7 +382,7 @@ MATCH void func_801F37D4(void) {
     }
 }
 
-MATCH void func_801F3A00(void) {
+MATCH static void func_801F3A00(void) {
     u8* mode;
     u8  y;
     u8  x;

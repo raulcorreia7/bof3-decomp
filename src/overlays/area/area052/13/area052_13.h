@@ -54,21 +54,9 @@ typedef struct AreaFlagTrigger {
 ASSERT_SIZE(AreaFlagTrigger, 0x05);
 
 extern AreaFlagTrigger D_801F5114[4];
-void                   func_801F2EC8(AreaEffectRow* row);
-void                   func_801F3084(void);
-/* func_801F3194 */
-void                   Area_ClearEffectRows(void);
-s32                    Area_UpdateEffectRows(void);
-s32                    Area_GetCursor(s32* x, s32* y);
 /* func_801F3A14 */
 void                   Area_BlockShiftX(s32 x, s32 y);
-/* func_801F3BA0 */
-void                   Area_BlockDropColumn(s32 x, s32 y);
-/* func_801F3C4C */
-void                   Area_BlockRestore(s32 x, s32 y);
 void                   func_801A4BC0(s32 x, s32 y, s32 value);
-
-void func_801F431C(void);
 
 /* Step the party along the bridge route while the scene event runs: walk it at
  * the lane the event byte names and advance the script cursor once it stops at

@@ -2,7 +2,7 @@
 #include "area043_13.h"
 
 /* func_801F2C04 */
-MATCH s32 Area_RunActorStep(void) {
+MATCH static s32 Area_RunActorStep(void) {
     SYS_DISPATCH_BYTE(g_AreaActorStepHandlers, SELF(Actor)->work[1]);
 }
 
@@ -56,7 +56,7 @@ MATCH void func_801F2D0C(void) {
     }
 }
 
-MATCH void func_801F2E28(void) {
+MATCH static void func_801F2E28(void) {
     u8 slot;
 
     slot                        = Actor_FindFreeSpawned();
@@ -75,7 +75,7 @@ MATCH void func_801F2E28(void) {
     }
 }
 
-MATCH void func_801F2FBC(void) {
+MATCH static void func_801F2FBC(void) {
     Actor* work;
 
     func_80196718(g_Self);

@@ -1,6 +1,6 @@
 /* Returns the first party member whose offset position lies within its reach of (x, y), or -1. */
 /* Area_FindMemberAt (area086, area112) */
-MATCH s8 Area_FindMemberAt(s32 x, s32 y) {
+MATCH static s8 Area_FindMemberAt(s32 x, s32 y) {
     s32 i;
     s32 sx;
     s32 sy;

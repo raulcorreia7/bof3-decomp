@@ -23,11 +23,11 @@ MATCH void func_801F2C7C(void) {
 }
 
 /* func_801F2CD8 */
-MATCH void UI_MessageAnswerSelect(void) {
+MATCH static void UI_MessageAnswerSelect(void) {
     WORLD_SELECT_ANSWER_MESSAGE(1, 0x14);
 }
 
-MATCH void func_801F2D00(void) {
+MATCH static void func_801F2D00(void) {
     u32* p;
 
     if (SYS_TestFlag(g_SceneFlagRows[SCENARIO_DESERT_OF_DEATH], 19) == 0) {

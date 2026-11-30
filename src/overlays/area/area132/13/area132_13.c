@@ -1,19 +1,23 @@
 /* area132: one source file; the bytes show no boundary inside this image. */
 #include "area132_13.h"
 
+static void func_801F37A4(u8* effect);
+static u8   func_801F38B0(void);
+static void Area_ZubloRingDrawColumn(void);
+
 /* func_801F2C04 */
-MATCH s32 Area_RunMode(void) {
+MATCH static s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C48 */
-MATCH void Area_EffectStart(void) {
+MATCH static void Area_EffectStart(void) {
     SELF(Actor)->timer       = 0;
     SELF(Actor)->header.mode = 1;
 }
 
 /* func_801F2C6C */
-MATCH void Area_SpawnPeriodicEffect(void) {
+MATCH static void Area_SpawnPeriodicEffect(void) {
     u8 actor_slot;
 
     actor_slot                  = Actor_FindFreeSpawned();
@@ -30,20 +34,20 @@ MATCH void Area_SpawnPeriodicEffect(void) {
 }
 
 /* func_801F2DA8 */
-MATCH void Area_DoNothing(void) {
+MATCH static void Area_DoNothing(void) {
 }
 
 /* func_801F2DB0 */
-MATCH void Area_RunMode_801F2DB0(void) {
+MATCH static void Area_RunMode_801F2DB0(void) {
     SYS_DISPATCH_BYTE(D_801F3DE4, SELF(Actor)->header.mode);
 }
 
 /* func_801F2DF4 */
-MATCH void Area_RunStep(void) {
+MATCH static void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
-MATCH void func_801F2E38(void) {
+MATCH static void func_801F2E38(void) {
     Area_ClearEffectRows();
     SELF(Actor)->timer = 64;
     SELF(Actor)->header.step += 1;
@@ -74,11 +78,11 @@ MATCH void func_801F2F20(void) {
 }
 
 /* func_801F2F54 */
-MATCH void Area_RunStep_801F2F54(void) {
+MATCH static void Area_RunStep_801F2F54(void) {
     SYS_DISPATCH_BYTE(D_801F3DF8, SELF(Actor)->header.step);
 }
 
-MATCH void func_801F2F98(void) {
+MATCH static void func_801F2F98(void) {
     u8  i;
     u8* effect;
 
@@ -99,19 +103,19 @@ MATCH void func_801F2F98(void) {
     SELF(Actor)->header.step++;
 }
 
-MATCH void func_801F3048(void) {
+MATCH static void func_801F3048(void) {
     if (!(func_801F38B0() & BYTE_MASK)) {
         Actor_Clear();
     }
 }
 
 /* func_801F307C */
-MATCH void Area_RunMode_801F307C(void) {
+MATCH static void Area_RunMode_801F307C(void) {
     SYS_DISPATCH_BYTE(D_801F3E00, SELF(Actor)->header.mode);
 }
 
 /* func_801F30C0 */
-MATCH void Area_ZubloRingStart(void) {
+MATCH static void Area_ZubloRingStart(void) {
     Actor* work = SELF(Actor);
     Actor* work2;
     s32    x = work->pos.x.fixed;
@@ -134,7 +138,7 @@ MATCH void Area_ZubloRingStart(void) {
 #include "overlays/area/shared/Area_ZubloRingGrow.h"
 
 /* func_801F31EC */
-MATCH void Area_ZubloRingFade(void) {
+MATCH static void Area_ZubloRingFade(void) {
     if (--SELF(Actor)->timer == 0) {
         func_80196070();
     } else {
@@ -148,7 +152,7 @@ MATCH void Area_ZubloRingFade(void) {
 #include "overlays/area/shared/Area_DrawRingColumn.h"
 
 /* func_801F3268 */
-MATCH void Area_ZubloRingDrawColumn(void) {
+MATCH static void Area_ZubloRingDrawColumn(void) {
     AREA_DRAW_RING_COLUMN(128);
 }
 
@@ -208,7 +212,7 @@ MATCH void func_801F3560(AreaSpawnSlot* slot) {
     }
 }
 
-MATCH void func_801F37A4(u8* effect) {
+MATCH static void func_801F37A4(u8* effect) {
     Actor* work = SELF(Actor);
 
     /* FAKE: the effect record has no proven type yet. */
@@ -241,7 +245,7 @@ MATCH u8* Area_FindFreeEffectRow(void) {
 }
 
 /* func_801F385C */
-MATCH void Area_ClearEffectRows(void) {
+MATCH static void Area_ClearEffectRows(void) {
     u8 i;
 
     D_801F4A88 = MEM_PTR(u8, AREA_WORK);
@@ -253,7 +257,7 @@ MATCH void Area_ClearEffectRows(void) {
     } while (i < 32u);
 }
 
-MATCH u8 func_801F38B0(void) {
+MATCH static u8 func_801F38B0(void) {
     u8 scratch[32];
     u8 result;
     u8 index;
@@ -287,12 +291,12 @@ MATCH u8 func_801F38B0(void) {
 }
 
 /* func_801F3A24 */
-MATCH void Area_PickAnimByDirection(void) {
+MATCH static void Area_PickAnimByDirection(void) {
     Script_Select((SELF(Actor)->direction & 0x4) ? 0x40 : 0x41);
 }
 
 /* func_801F3A64 */
-MATCH void Area_SpawnType73(void) {
+MATCH static void Area_SpawnType73(void) {
     SpawnedActor* actor;
     s32           slot;
 
@@ -309,7 +313,7 @@ MATCH void Area_SpawnType73(void) {
 }
 
 /* func_801F3AEC */
-MATCH void Area_SpawnType73Pair(void) {
+MATCH static void Area_SpawnType73Pair(void) {
     SpawnedActor* actor;
     s32           slot;
 
@@ -341,7 +345,7 @@ MATCH void Area_SpawnType73Pair(void) {
 }
 
 /* func_801F3C1C */
-MATCH void Area_SpawnType74(void) {
+MATCH static void Area_SpawnType74(void) {
     s32           actor_slot;
     SpawnedActor* slot;
 
@@ -358,14 +362,14 @@ MATCH void Area_SpawnType74(void) {
 }
 
 /* func_801F3CA0 */
-MATCH void Area_JunkBoatDisableSceneMode(void) {
+MATCH static void Area_JunkBoatDisableSceneMode(void) {
     g_AreaSceneMode = 0;
 }
 
 /* Draws the area's full-screen blue-green tint quad while the scene draws cell layers. */
 /* Area_ColonyDrawGradient */
 /* func_801F3CB0 */
-MATCH void Area_ColonyDrawGradient(void) {
+MATCH static void Area_ColonyDrawGradient(void) {
     POLY_G4* prim;
     s32      tpage;
 

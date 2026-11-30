@@ -23,21 +23,8 @@ extern PartyMemberMessages g_PartyMemberMessages[7];
 extern Callback            g_AreaSubStepHandlers[];
 /* The two-byte step table the falling path indexes. */
 extern s8                  D_801F4A88[];
-/* func_801F2FC4 */
-s32                        Area_ChimeraMoveChips(void);
-/* func_801F30E4 */
-void                       Area_ChimeraClearChips(void);
-/* func_801F3110 */
-void                       Area_ChimeraInitChips(u16 start, u16 end, Vec3S32* from, Vec3S32* to);
-/* func_801F3368 */
-s32                        Area_ChimeraMoveDots(void);
-
-/* func_801F3474 */
-void Area_ChimeraClearDots(void);
 
 /* The image's step passes. */
-/* func_801F3768 */
-void Area_ChimeraDrawFloor(s32 shade, s32 rise);
 
 /* The seeded sparks' launch speed, lifetime and shade; the dropped rows fall
  * twice as fast. */
@@ -47,9 +34,6 @@ void Area_ChimeraDrawFloor(s32 shade, s32 rise);
 #define AREA_SPARK_SHADE     0x48
 
 extern TriangleOffset D_801F4328[];
-
-/* func_801F2E74 */
-void Area_ChimeraDrawChip(SparkParticle* spark);
 
 /* The dropped sparks follow the sparks at AREA_WORK. */
 #define AREA_SPARK_ROW_COUNT 128
@@ -66,8 +50,5 @@ typedef struct AreaDropParticle {
 ASSERT_OFFSET(AreaDropParticle, velocity, 0x04);
 ASSERT_OFFSET(AreaDropParticle, pos, 0x14);
 ASSERT_SIZE(AreaDropParticle, 0x24);
-
-/* func_801F32A4 */
-void Area_ChimeraDrawDot(Actor* actor);
 
 #endif

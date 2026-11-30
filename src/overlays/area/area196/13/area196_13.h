@@ -21,8 +21,5 @@ extern u8                  D_801F4168[];
 extern PartyMemberMessages g_PartyMemberMessages[2];
 
 /* The image's step passes. */
-/* func_801F3030 */
-void Area_DrawRingCone(s32 tint);
-void func_801F3850(void);
 
 #endif

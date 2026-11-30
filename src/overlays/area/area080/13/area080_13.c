@@ -1,10 +1,17 @@
 /* area080: one source file; the bytes show no boundary inside this image. */
 #include "area080_13.h"
 
+static void Area_ClearSparks(void);
+static void Area_ProjectRing(AreaRing* ring);
+static void func_801F31A0(AreaRing* ring);
+static void func_801F3870(void);
+static void func_801F395C(void);
+static void func_801F33DC(AreaRing* ring);
+
 /* area080's code in link order: one translation unit for the whole .text run. */
 
 /* func_801F2C04 */
-MATCH s32 Area_RunMode(void) {
+MATCH static s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F3DAC, SELF(Actor)->header.mode);
 }
 
@@ -29,7 +36,7 @@ MATCH void func_801F2C48(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-MATCH void func_801F2D34(void) {
+MATCH static void func_801F2D34(void) {
     u8 remaining;
 
     D_801F44A0->unk_23 += 3;
@@ -43,7 +50,7 @@ MATCH void func_801F2D34(void) {
     }
 }
 
-MATCH void func_801F2DE0(void) {
+MATCH static void func_801F2DE0(void) {
     u8 remaining;
 
     Area_ProjectRing(D_801F44A0);
@@ -58,7 +65,7 @@ MATCH void func_801F2DE0(void) {
     }
 }
 
-MATCH void func_801F2E7C(void) {
+MATCH static void func_801F2E7C(void) {
     s16 radius;
     u8  timer;
 
@@ -78,7 +85,7 @@ MATCH void func_801F2E7C(void) {
     }
 }
 
-MATCH void func_801F2F50(void) {
+MATCH static void func_801F2F50(void) {
     u8 remaining;
 
     setVector(&D_801F44A0->center, D_80146954.x.fixed, D_80146954.y.fixed, D_80146954.z.fixed);
@@ -93,7 +100,7 @@ MATCH void func_801F2F50(void) {
     }
 }
 
-MATCH void func_801F3018(void) {
+MATCH static void func_801F3018(void) {
     u8 remaining;
 
     D_801F44A0->unk_23 -= 3;
@@ -111,7 +118,7 @@ MATCH void func_801F3018(void) {
 
 /* Fill the screen above and below the ring with its band shade and draw the
  * band between each pair of ring points. */
-MATCH void func_801F31A0(AreaRing* ring) {
+MATCH static void func_801F31A0(AreaRing* ring) {
     POLY_F4* poly;
     TILE*    tile;
     u8       shade;
@@ -179,7 +186,7 @@ MATCH void func_801F31A0(AreaRing* ring) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }
 
-MATCH void func_801F33DC(AreaRing* ring) {
+MATCH static void func_801F33DC(AreaRing* ring) {
     POLY_F3* poly;
     u8       shade;
     u8       i;
@@ -202,7 +209,7 @@ MATCH void func_801F33DC(AreaRing* ring) {
     }
 }
 
-MATCH void Area_DrawSpark(AreaSparkSlot* spark) {
+MATCH static void Area_DrawSpark(AreaSparkSlot* spark) {
     CVECTOR  color;
     CVECTOR  delta;
     MATRIX   camera;
@@ -255,7 +262,7 @@ MATCH void Area_DrawSpark(AreaSparkSlot* spark) {
 }
 
 /* func_801F3834 */
-MATCH void Area_ClearSparks(void) {
+MATCH static void Area_ClearSparks(void) {
     s32 index;
 
     D_801F44A4 = g_AreaSparks;
@@ -266,7 +273,7 @@ MATCH void Area_ClearSparks(void) {
     } while ((index & BYTE_MASK) < AREA_SPARK_SLOT_COUNT);
 }
 
-MATCH void func_801F3870(void) {
+MATCH static void func_801F3870(void) {
     u8  index;
     s16 height;
 
@@ -293,7 +300,7 @@ MATCH void func_801F3870(void) {
     } while ((index & BYTE_MASK) < AREA_SPARK_SLOT_COUNT);
 }
 
-MATCH void func_801F395C(void) {
+MATCH static void func_801F395C(void) {
     u8       scratch[0x30];
     CVECTOR* colors;
     u16      angle;
@@ -340,7 +347,7 @@ MATCH void func_801F395C(void) {
 }
 
 /* func_801F3B98 */
-MATCH void* Area_FindFreeSpark(void) {
+MATCH static void* Area_FindFreeSpark(void) {
     u8 i;
 
     D_801F44A4 = g_AreaSparks;
@@ -358,7 +365,7 @@ MATCH void* Area_FindFreeSpark(void) {
 }
 
 /* func_801F3BF4 */
-MATCH void Area_AnswerPickMessageScript(void) {
+MATCH static void Area_AnswerPickMessageScript(void) {
     g_UIMessageRequest = g_AreaAnswerScriptMessages[g_UIMessageChoice];
     switch (g_UIMessageChoice) {
         case 0:
@@ -371,7 +378,7 @@ MATCH void Area_AnswerPickMessageScript(void) {
 }
 
 /* func_801F3C44 */
-MATCH void Area_AnswerPickMessageScript_801F3C44(void) {
+MATCH static void Area_AnswerPickMessageScript_801F3C44(void) {
     g_UIMessageRequest = D_801F4498[g_UIMessageChoice];
     switch (g_UIMessageChoice) {
         case 0:
@@ -384,7 +391,7 @@ MATCH void Area_AnswerPickMessageScript_801F3C44(void) {
 }
 
 /* func_801F3C94 */
-MATCH void Area_AnswerPickMessageScript_801F3C94(void) {
+MATCH static void Area_AnswerPickMessageScript_801F3C94(void) {
     g_UIMessageRequest = D_801F449C[g_UIMessageChoice];
     switch (g_UIMessageChoice) {
         case 0:

@@ -2,7 +2,7 @@
 #include "area088_13.h"
 
 /* func_801F2C04 */
-MATCH s32 Area_RunMode(void) {
+MATCH static s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
@@ -42,7 +42,7 @@ MATCH s32 func_801F2CE4(void) {
     }
 }
 
-MATCH void func_801F2D80(void) {
+MATCH static void func_801F2D80(void) {
     u8 remaining;
 
     Trail_Update((Trail*)AREA_WORK);
@@ -54,7 +54,7 @@ MATCH void func_801F2D80(void) {
     }
 }
 
-MATCH void func_801F2E04(void) {
+MATCH static void func_801F2E04(void) {
     Trail_Update(MEM_PTR(Trail, AREA_WORK));
     Trail_Draw(MEM_PTR(Trail, AREA_WORK));
     D_800E4B3E -= 6;
@@ -64,27 +64,27 @@ MATCH void func_801F2E04(void) {
 }
 
 /* func_801F2E88 */
-MATCH void Area_AdvanceMode(void) {
+MATCH static void Area_AdvanceMode(void) {
     SELF(Actor)->header.mode += 1;
 }
 
 /* func_801F2EA8 */
-MATCH void Area_AdvanceMode_801F2EA8(void) {
+MATCH static void Area_AdvanceMode_801F2EA8(void) {
     SELF(Actor)->header.mode += 1;
 }
 
 /* func_801F2EC8 */
-MATCH void Area_AdvanceMode_801F2EC8(void) {
+MATCH static void Area_AdvanceMode_801F2EC8(void) {
     SELF(Actor)->header.mode += 1;
 }
 
 /* func_801F2EE8 */
-MATCH void Area_AdvanceMode_801F2EE8(void) {
+MATCH static void Area_AdvanceMode_801F2EE8(void) {
     SELF(Actor)->header.mode += 1;
 }
 
 /* func_801F2F08 */
-MATCH void Area_ClearActor(void) {
+MATCH static void Area_ClearActor(void) {
     Actor_Clear();
 }
 
@@ -199,7 +199,7 @@ MATCH void func_801F3A50(void) {
     AREA_RUN_CELL_TYPE_STEP(D_801F61A0);
 }
 
-MATCH void func_801F3BC4(void) {
+MATCH static void func_801F3BC4(void) {
     SELF(Actor)->active_flags = 0x80;
     Area_SceneSelectRecord(0x157);
     SELF(Actor)->draw_layer = 5;
@@ -210,7 +210,12 @@ MATCH void func_801F3BC4(void) {
 
 #include "overlays/area/shared/WorldMap_SelectKeyScript.h"
 
-MATCH void func_801F3C50(void) {
+static void Actor_SetScreenOrigin(void);
+static void Area_RunStep(void);
+static void Area_RunSubStep(void);
+static void Area_DrawGradientDiamond(s16 x, s16 y);
+
+MATCH static void func_801F3C50(void) {
     Actor* scratch;
     s32    i;
     u32    key;
@@ -231,7 +236,7 @@ MATCH void func_801F3C50(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3F80 */
-MATCH void Area_RunMode_801F3F80(void) {
+MATCH static void Area_RunMode_801F3F80(void) {
     SYS_DISPATCH_BYTE(D_801F61B4, SELF(Actor)->header.mode);
 }
 
@@ -240,14 +245,14 @@ MATCH void Area_RunMode_801F3F80(void) {
 /* Area_RunStepAndSubStep_801F4004 */
 /* Area_RunStepAndSubStep_801F4004 */
 /* func_801F4004 */
-MATCH void Area_RunStepAndSubStep_801F4004(void) {
+MATCH static void Area_RunStepAndSubStep_801F4004(void) {
     Area_RunStep();
     Area_RunSubStep();
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F402C */
-MATCH void Area_RunStep(void) {
+MATCH static void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
@@ -261,7 +266,7 @@ MATCH void Area_RunStep(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F41F0 */
-MATCH void Area_RunSubStep(void) {
+MATCH static void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[0]);
 }
 

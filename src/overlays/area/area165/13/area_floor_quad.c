@@ -6,11 +6,11 @@
 #include "overlays/area/shared/Area_UpdateFloorQuad.h"
 
 /* func_801F3418 */
-MATCH void Area_RunStep_801F3418(void) {
+MATCH static void Area_RunStep_801F3418(void) {
     SYS_DISPATCH_BYTE(D_801F3594 + 0x1C, SELF(Actor)->header.step);
 }
 
-MATCH void func_801F345C(void) {
+MATCH static void func_801F345C(void) {
     Actor* scratch;
     Actor* check;
     s32    index;
@@ -34,7 +34,7 @@ MATCH void func_801F345C(void) {
 
 #include "overlays/area/shared/Actor_AdvanceTimer.h"
 
-MATCH void func_801F3518(void) {
+MATCH static void func_801F3518(void) {
     u16 screen_y;
 
     screen_y              = SELF(Actor)->screen_y - 0x10;

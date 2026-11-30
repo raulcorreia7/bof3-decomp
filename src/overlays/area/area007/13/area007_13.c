@@ -2,26 +2,26 @@
 #include "area007_13.h"
 
 /* func_801F2C04 */
-MATCH s32 Area_StartScrollRoute0(void) {
+MATCH static s32 Area_StartScrollRoute0(void) {
     Area_ScrollStartRoute(0);
 }
 
 /* func_801F2C24 */
-MATCH void Area_StartScrollRoute1(void) {
+MATCH static void Area_StartScrollRoute1(void) {
     Area_ScrollStartRoute(1);
 }
 
 /* func_801F2C44 */
-MATCH void Area_StartScrollRoute2(void) {
+MATCH static void Area_StartScrollRoute2(void) {
     Area_ScrollStartRoute(2);
 }
 
 /* func_801F2C64 */
-MATCH s32 Area_StartScrollRoute3(void) {
+MATCH static s32 Area_StartScrollRoute3(void) {
     Area_ScrollStartRoute(3);
 }
 
-MATCH void func_801F2C84(void) {
+MATCH static void func_801F2C84(void) {
     Area_CellSetCode(18, 5, 0);
     Area_CellSetCode(18, 6, 0);
     Area_CellSetCode(18, 12, 0);
@@ -64,7 +64,7 @@ MATCH void func_801F2C84(void) {
 
 /* func_801F2EFC */
 /* Stops the music sequence. */
-MATCH void Area_StopSequence(void) {
+MATCH static void Area_StopSequence(void) {
     SND_SeqStop(0, 0);
 }
 

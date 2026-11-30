@@ -23,7 +23,6 @@ ASSERT_SIZE(LightPillarQuad, 8);
 /* The sixteen quad records Area_ZubloSceneDrawPatch draws around the actor. */
 extern LightPillarQuad D_801F5994[];
 
-u8   Area_FindTaggedPartySlot(void);
 /* Area_ZubloSceneScrollTexture */
 /* Area_ZubloSceneScrollTexture */
 /* func_801F482C */
@@ -68,9 +67,6 @@ typedef struct AreaSpinEffect {
 
 ASSERT_SIZE(AreaSpinEffect, 0x4BC);
 
-/* func_801F2FB8 */
-void Area_ZubloDrawSpiral(AreaSpinEffect* effect);
-
 /* The shared frame tail of the scripted scene steps: every fifth frame it
  * advances the cell palette cycle, then draws both cell layers and the overlay. */
 static inline void Area_StepSceneFrame(void) {
@@ -87,15 +83,9 @@ static inline void Area_StepSceneFrame(void) {
 /* func_801F349C */
 void Area_ZubloInitSpirals(void);
 
-/* func_801F352C */
-void Area_ZubloDrawGlow(s32* pos, s16 radius, u8 center_shade, u8 rim_shade);
 /* Area_ColumnDraw */
 /* Area_ColumnDraw */
-/* func_801F5174 */
-void Area_ColumnDraw(s32 steps, s32 radius);
 /* Area_ColumnDrawRing */
 /* Area_ColumnDrawRing */
-/* func_801F53F0 */
-void Area_ColumnDrawRing(s32 radius);
 
 #endif

@@ -1,8 +1,10 @@
 /* area085: one source file; the bytes show no boundary inside this image. */
 #include "area085_13.h"
 
+static void Area_GarrFightRedrawSprites(void);
+
 /* func_801F2C04 */
-MATCH s32 Area_GarrFightFlashRun(void) {
+MATCH static s32 Area_GarrFightFlashRun(void) {
     SYS_DISPATCH_BYTE(g_AreaGarrFightFlashModeHandlers, SELF(Actor)->header.mode);
 }
 
@@ -21,7 +23,7 @@ MATCH void func_801F2C48(void) {
 }
 
 /* func_801F2CB4 */
-MATCH void Area_GarrFightFlashFadeIn(void) {
+MATCH static void Area_GarrFightFlashFadeIn(void) {
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer != 0) {
         SELF(Actor)->tint.bytes.rgb.r += 4;
@@ -35,7 +37,7 @@ MATCH void Area_GarrFightFlashFadeIn(void) {
     Area_GarrFightRedrawSprites();
 }
 
-MATCH void func_801F2D70(void) {
+MATCH static void func_801F2D70(void) {
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer != 0) {
         SELF(Actor)->tint.bytes.rgb.r -= 4;
@@ -50,7 +52,7 @@ MATCH void func_801F2D70(void) {
 }
 
 /* func_801F2E2C */
-MATCH void Area_GarrFightFlashCount(void) {
+MATCH static void Area_GarrFightFlashCount(void) {
     u8 step;
 
     SELF(Actor)->header.step++;
@@ -66,7 +68,7 @@ MATCH void Area_GarrFightFlashCount(void) {
 }
 
 /* func_801F2EB0 */
-MATCH void Area_DrawGarrFight(void) {
+MATCH static void Area_DrawGarrFight(void) {
     Area_DrawScreenTint();
     Area_GarrFightRedrawSprites();
 }
@@ -78,7 +80,7 @@ MATCH void Area_DrawScreenTint(void) {
 }
 
 /* func_801F2FCC */
-MATCH void Area_GarrFightRedrawSprites(void) {
+MATCH static void Area_GarrFightRedrawSprites(void) {
     Actor* actor;
     Actor* record;
     s32    i;
@@ -102,13 +104,13 @@ MATCH void Area_GarrFightRedrawSprites(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F309C */
-MATCH void Area_GarrFightBlinkRun(void) {
+MATCH static void Area_GarrFightBlinkRun(void) {
     SYS_DISPATCH_BYTE(g_AreaGarrFightBlinkHandlers, SELF(Actor)->header.mode);
 }
 
 /* Spawns two actors from D_801F3D4C and starts the script D_801F3D70 picks for the party's selector. */
 /* func_801F30E0 */
-MATCH void Area_GarrFightBlinkStart(void) {
+MATCH static void Area_GarrFightBlinkStart(void) {
     Actor* work;
     u8     selector;
     u8     index;
@@ -163,7 +165,7 @@ MATCH void Area_GarrFightBlinkStart(void) {
 }
 
 /* func_801F35A0 */
-MATCH void Area_GarrFightBlinkStep(void) {
+MATCH static void Area_GarrFightBlinkStep(void) {
     PartyMember* battler;
     PartyMember* battler2;
 
@@ -188,7 +190,7 @@ MATCH void Area_GarrFightBlinkStep(void) {
 
 #include "shared/Actor_FreePaletteFades.h"
 
-MATCH void func_801F373C(void) {
+MATCH static void func_801F373C(void) {
     g_ScriptState->steps = ((s32)(SELF(Actor)->pos.x.fixed + TO_COORD(-22)) >> 0xF);
     Area_SetFacingOffsetX(7);
     g_AreaCameraHeightDelta = 0;
@@ -198,7 +200,7 @@ MATCH void func_801F373C(void) {
     SELF(Actor)->pos.y.fixed = TO_COORD(62);
 }
 
-MATCH void func_801F37C0(void) {
+MATCH static void func_801F37C0(void) {
     Actor* work;
     u8     i;
 
@@ -219,12 +221,12 @@ MATCH void func_801F37C0(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH void func_801F38D0(void) {
+MATCH static void func_801F38D0(void) {
     SELF(Actor)->work[3]             = 7;
     FIELD(s8, g_CurrentActor, 0x92u) = 0;
 }
 
-MATCH void func_801F38F0(void) {
+MATCH static void func_801F38F0(void) {
     u8 slot;
 
     SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
@@ -239,7 +241,7 @@ MATCH void func_801F38F0(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH void func_801F39F4(void) {
+MATCH static void func_801F39F4(void) {
     u8 slot;
 
     SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
@@ -254,7 +256,7 @@ MATCH void func_801F39F4(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH void func_801F3AF8(void) {
+MATCH static void func_801F3AF8(void) {
     SELF(Actor)->active_flags &= 0xFE;
     Area_SceneSelectRecord(0x184);
     Script_Select(0);
@@ -270,20 +272,20 @@ MATCH void func_801F3B5C(void) {
 
 #include "overlays/area/shared/Actor_FreePalette.h"
 
-MATCH void func_801F3BCC(void) {
+MATCH static void func_801F3BCC(void) {
     Actor* actor;
 
     actor = SELF(Actor);
     COORD_INT(actor->pos.z) += 24;
 }
 
-MATCH void func_801F3BEC(void) {
+MATCH static void func_801F3BEC(void) {
     if (g_GameStateIndex != GAME_REQUEST_AREA_CHANGE) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
     }
 }
 
-MATCH void func_801F3C1C(void) {
+MATCH static void func_801F3C1C(void) {
     func_801F3C3C(-8);
 }
 

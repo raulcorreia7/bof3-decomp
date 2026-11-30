@@ -4,11 +4,11 @@
 #include "shared/Area_InitSpin.h"
 
 /* func_801F31E8 */
-MATCH void Area_RunMode_801F31E8(void) {
+MATCH static void Area_RunMode_801F31E8(void) {
     SYS_DISPATCH_BYTE(D_801F3ED8 + 0xC, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F322C(void) {
+MATCH static void func_801F322C(void) {
     Actor* work;
     Actor* next;
 
@@ -23,7 +23,7 @@ MATCH void func_801F322C(void) {
     next->header.mode++;
 }
 
-MATCH void func_801F3284(void) {
+MATCH static void func_801F3284(void) {
     u16* cell;
     u8   timer;
 
@@ -39,7 +39,7 @@ MATCH void func_801F3284(void) {
     }
 }
 
-MATCH void func_801F333C(void) {
+MATCH static void func_801F333C(void) {
     u16* cell;
     u8   timer;
 
@@ -52,7 +52,7 @@ MATCH void func_801F333C(void) {
     }
 }
 
-MATCH void func_801F33CC(void) {
+MATCH static void func_801F33CC(void) {
     g_Actors[2].unk_32 = SELF(Actor)->unk_32;
     Actor_Clear();
 }
@@ -88,7 +88,7 @@ MATCH void func_801F3400(s16 x, s16 y, s16 radius_x, s16 radius_y) {
     } while (i < 32);
 }
 
-MATCH void func_801F35B0(void) {
+MATCH static void func_801F35B0(void) {
     g_UIMessageRequest = D_801F5058[g_UIMessageChoice];
     switch (g_UIMessageChoice) {
         case 0:
@@ -104,43 +104,43 @@ MATCH void func_801F35B0(void) {
 }
 
 /* func_801F363C */
-MATCH void Area_ParchSpawnType4AtMember0(void) {
+MATCH static void Area_ParchSpawnType4AtMember0(void) {
     Area_ProbeParty(0, (D_801F3ED8 + 0x1Cu), 4);
 }
 
 /* func_801F36BC */
-MATCH void Area_ParchSpawnType3AtMember0(void) {
+MATCH static void Area_ParchSpawnType3AtMember0(void) {
     Area_ProbeParty(0, (D_801F3ED8 + 0x28u), 3);
 }
 
 /* func_801F373C */
-MATCH void Area_StopSequence(void) {
+MATCH static void Area_StopSequence(void) {
     SND_SeqStop(0, 0);
 }
 
 /* func_801F3760 */
-MATCH void Area_PlaySequence(void) {
+MATCH static void Area_PlaySequence(void) {
     SND_SeqPlay(0, 1, 0x64, 0x64);
 }
 
 /* func_801F378C */
-MATCH void Area_FadeOutSequence(void) {
+MATCH static void Area_FadeOutSequence(void) {
     SND_SeqFadeOut(0, 1, 4, 0x1E);
 }
 
 /* func_801F37B8 */
-MATCH void Area_PlayBGM(void) {
+MATCH static void Area_PlayBGM(void) {
     SND_SeqPlay(0, 0, 0x64, 0x64);
     g_SndBGMId = 0x83;
 }
 
 /* func_801F37F0 */
-MATCH void Area_ParchSpawnType3AtMember1(void) {
+MATCH static void Area_ParchSpawnType3AtMember1(void) {
     Area_ProbeParty(1, (D_801F3ED8 + 0x28u), 3);
 }
 
 /* func_801F3870 */
-MATCH void Area_ParchSpawnType3AtMember2(void) {
+MATCH static void Area_ParchSpawnType3AtMember2(void) {
     Actor* work;
     u8     index;
     s16    y;
@@ -161,7 +161,7 @@ MATCH void Area_ParchSpawnType3AtMember2(void) {
 }
 
 /* func_801F38F0 */
-MATCH void Area_ParchSpawnEffect78(void) {
+MATCH static void Area_ParchSpawnEffect78(void) {
     SpawnedActor* slot;
     Actor*        work;
     u8            index;
@@ -177,7 +177,7 @@ MATCH void Area_ParchSpawnEffect78(void) {
 }
 
 /* func_801F397C */
-MATCH void Area_ParchSpawnType1AtMember1(void) {
+MATCH static void Area_ParchSpawnType1AtMember1(void) {
     Actor* work;
     u8     index;
     s16    y;
@@ -198,7 +198,7 @@ MATCH void Area_ParchSpawnType1AtMember1(void) {
 }
 
 /* func_801F39FC */
-MATCH void Area_ParchSpawnType1AtMember2(void) {
+MATCH static void Area_ParchSpawnType1AtMember2(void) {
     Actor* work;
     u8     index;
     s16    y;
@@ -219,7 +219,7 @@ MATCH void Area_ParchSpawnType1AtMember2(void) {
 }
 
 /* func_801F3A7C */
-MATCH void Area_ParchSpawnType4AtMember1(void) {
+MATCH static void Area_ParchSpawnType4AtMember1(void) {
     Actor* work;
     u8     index;
     s16    y;
@@ -240,7 +240,7 @@ MATCH void Area_ParchSpawnType4AtMember1(void) {
 }
 
 /* func_801F3AFC */
-MATCH void Area_ParchSpawnType4AtMember2(void) {
+MATCH static void Area_ParchSpawnType4AtMember2(void) {
     Actor* work;
     u8     index;
     s16    y;
@@ -261,7 +261,7 @@ MATCH void Area_ParchSpawnType4AtMember2(void) {
 }
 
 /* func_801F3B7C */
-MATCH void Area_ParchSpawnType5AtMember1(void) {
+MATCH static void Area_ParchSpawnType5AtMember1(void) {
     Actor* work;
     u8     index;
     s16    y;
@@ -282,7 +282,7 @@ MATCH void Area_ParchSpawnType5AtMember1(void) {
 }
 
 /* func_801F3BFC */
-MATCH void Area_ParchSpawnType5AtMember2(void) {
+MATCH static void Area_ParchSpawnType5AtMember2(void) {
     Actor* work;
     u8     index;
     s16    y;
@@ -303,12 +303,12 @@ MATCH void Area_ParchSpawnType5AtMember2(void) {
 }
 
 /* func_801F3C7C */
-MATCH void Area_GiveSeaCharts(void) {
+MATCH static void Area_GiveSeaCharts(void) {
     Item_VitalAdd(VITAL_ITEM_SEA_CHARTS);
 }
 
 /* func_801F3C9C */
-MATCH void Area_ParchStartEvent3F(void) {
+MATCH static void Area_ParchStartEvent3F(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = 0x3F;
     g_SceneEventState.selection = 0;

@@ -1,10 +1,13 @@
 /* area125: one source file; the bytes show no boundary inside this image. */
 #include "area125_13.h"
 
+static s32  func_801F33B0(void);
+static void func_801F3268(u8 count);
+
 /* area125's code in link order: one translation unit for the whole .text run. */
 
 /* func_801F2C04 */
-MATCH s32 Area_RunMode(void) {
+MATCH static s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F364C + 0x80, SELF(Actor)->header.mode);
 }
 
@@ -21,7 +24,7 @@ MATCH void func_801F2C80(void) {
     SELF(Actor)->header.mode++;
 }
 
-MATCH void func_801F2CD8(void) {
+MATCH static void func_801F2CD8(void) {
     Actor* actor;
 
     func_801F33B0();
@@ -32,12 +35,12 @@ MATCH void func_801F2CD8(void) {
     }
 }
 
-MATCH void func_801F2D3C(void) {
+MATCH static void func_801F2D3C(void) {
     SELF(Actor)->timer = 150;
     SELF(Actor)->header.mode++;
 }
 
-MATCH void func_801F2D6C(void) {
+MATCH static void func_801F2D6C(void) {
     u8 count;
 
     if (SELF(Actor)->timer % 15 == 0) {
@@ -56,13 +59,13 @@ MATCH void func_801F2E10(void) {
     }
 }
 
-MATCH void func_801F2E58(void) {
+MATCH static void func_801F2E58(void) {
     SELF(Actor)->screen_x = 0;
     SELF(Actor)->screen_y = 0;
     SELF(Actor)->header.mode++;
 }
 
-MATCH void func_801F2E7C(void) {
+MATCH static void func_801F2E7C(void) {
     s16 screen_x;
     s16 screen_y;
 
@@ -93,13 +96,13 @@ MATCH void func_801F2E7C(void) {
     func_801F33B0();
 }
 
-MATCH void func_801F2F90(void) {
+MATCH static void func_801F2F90(void) {
     if (!(func_801F33B0() & BYTE_MASK)) {
         Actor_Clear();
     }
 }
 
-MATCH void func_801F2FC4(void* sprite) {
+MATCH static void func_801F2FC4(void* sprite) {
     DVECTOR         screen;
     u16             size[2];
     s16             buf[8];
@@ -158,7 +161,7 @@ MATCH void func_801F31B0(s32 slot) {
     }
 }
 
-MATCH void func_801F3268(u8 count) {
+MATCH static void func_801F3268(u8 count) {
     u8 order[16];
     u8 i;
     u8 a;
@@ -183,7 +186,7 @@ MATCH void func_801F3268(u8 count) {
 #include "overlays/area/shared/Area_FindFreeWorkRow.h"
 #include "shared/Area_ClearWorkColumn.h"
 
-MATCH s32 func_801F33B0(void) {
+MATCH static s32 func_801F33B0(void) {
     u8              scratch[0x30];
     AreaQuadSprite* sprite;
     u8              handled;
@@ -229,6 +232,6 @@ MATCH s32 func_801F33B0(void) {
 
 #include "overlays/area/shared/Area_SpawnWeightedActor.h"
 
-MATCH void func_801F362C(void) {
+MATCH static void func_801F362C(void) {
     Area_SpawnWeightedActor();
 }

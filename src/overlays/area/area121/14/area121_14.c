@@ -4,7 +4,7 @@
 #include "overlays/area/shared/UI_MessageClearOnCancel.h"
 
 /* func_801F2C3C */
-MATCH void Area_SteelBeachRunCamera(void) {
+MATCH static void Area_SteelBeachRunCamera(void) {
     SYS_DISPATCH_BYTE(D_801F64E8 + 0x2CC, SELF(Actor)->work[1]);
 }
 
@@ -15,7 +15,7 @@ MATCH void func_801F2C80(void) {
 }
 
 /* func_801F2CBC */
-MATCH void Area_SteelBeachCameraApproach(void) {
+MATCH static void Area_SteelBeachCameraApproach(void) {
     if (g_AreaCameraOffsetZ < 0x5DC) {
         g_AreaCameraOffsetZ += 0x40;
         g_ScriptState->cursor -= 2;
@@ -26,7 +26,7 @@ MATCH void Area_SteelBeachCameraApproach(void) {
     g_AreaCameraRefreshCount = 2;
 }
 
-MATCH void func_801F2D30(void) {
+MATCH static void func_801F2D30(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     g_CurrentActor->unk_77 = 0;
     g_CurrentActor->unk_7E = 0;
@@ -41,7 +41,7 @@ MATCH void func_801F2D30(void) {
 }
 
 /* func_801F2DC0 */
-MATCH void Area_SteelBeachSpawnEffectBA(void) {
+MATCH static void Area_SteelBeachSpawnEffectBA(void) {
     s32           actor_slot;
     SpawnedActor* slot;
 

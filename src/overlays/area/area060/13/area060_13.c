@@ -2,7 +2,7 @@
 #include "area060_13.h"
 
 /* func_801F2C04 */
-MATCH s32 Area_RunStep(void) {
+MATCH static s32 Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F3330, SELF(Actor)->header.step);
 }
 
@@ -141,6 +141,6 @@ MATCH void func_801F3288(u8 size) {
     }
 }
 
-MATCH void func_801F3310(void) {
+MATCH static void func_801F3310(void) {
     g_GameFlags |= 0x2000;
 }

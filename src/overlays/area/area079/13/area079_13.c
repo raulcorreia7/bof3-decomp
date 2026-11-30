@@ -2,17 +2,17 @@
 #include "area079_13.h"
 
 /* func_801F2C34 */
-MATCH void Area_AnswerSetChoiceResult(void) {
+MATCH static void Area_AnswerSetChoiceResult(void) {
     AREA_SET_MESSAGE_CHOICE_RESULT(1, 0x14);
 }
 
 /* func_801F2C74 */
-MATCH void Area_AnswerSetChoiceResult_801F2C74(void) {
+MATCH static void Area_AnswerSetChoiceResult_801F2C74(void) {
     AREA_SET_MESSAGE_CHOICE_RESULT(1, 0x14);
 }
 
 /* func_801F2CB4 */
-MATCH void Area_AnswerPickScript(void) {
+MATCH static void Area_AnswerPickScript(void) {
     switch (g_UIMessageChoice) {
         case 0:
             g_ScriptVars[3] = 1;
@@ -35,7 +35,7 @@ MATCH void Area_AnswerPickScript(void) {
     }
 }
 
-MATCH void func_801F2D20(void) {
+MATCH static void func_801F2D20(void) {
     s8 choice = g_UIMessageChoice;
 
     g_UIMessageRequest = D_801F4C70[choice];
@@ -62,7 +62,7 @@ MATCH void func_801F2D20(void) {
 }
 
 /* func_801F2DA4 */
-MATCH void Area_AnswerPickScript_801F2DA4(void) {
+MATCH static void Area_AnswerPickScript_801F2DA4(void) {
     MESSAGE_REQUEST_CLEAR();
     switch (g_UIMessageChoice) {
         case 0:
@@ -75,7 +75,7 @@ MATCH void Area_AnswerPickScript_801F2DA4(void) {
 }
 
 /* func_801F2DE4 */
-MATCH void Area_AnswerPickScript_801F2DE4(void) {
+MATCH static void Area_AnswerPickScript_801F2DE4(void) {
     MESSAGE_REQUEST_CLEAR();
     switch (g_UIMessageChoice) {
         case 0:
@@ -89,17 +89,17 @@ MATCH void Area_AnswerPickScript_801F2DE4(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2E24 */
-MATCH void Area_RunSubStep(void) {
+MATCH static void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
 }
 
-MATCH void func_801F2E68(void) {
+MATCH static void func_801F2E68(void) {
     FIELD(u8, g_Self, 0x0Au) = 0x40;
     FIELD(u8, g_Self, 0x04u) = 1;
     g_Game.current->u.field.unk_122 -= 2;
 }
 
-MATCH void func_801F2EA8(void) {
+MATCH static void func_801F2EA8(void) {
     Actor* work;
 
     work = g_Self;

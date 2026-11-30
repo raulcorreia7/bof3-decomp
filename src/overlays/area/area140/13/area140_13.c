@@ -1,14 +1,19 @@
 /* area140: one source file; the bytes show no boundary inside this image. */
 #include "area140_13.h"
 
+static void Area_BlockRoomDrawGate(void);
+static void Area_BlockRoomDrawLift(s32 facing, s32 height);
+static s32  Area_BlockRoomMemberNear(s32 x, s32 y);
+static bool func_801F4058(s16 x, s16 y);
+
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C34 */
-MATCH void Area_BlockRoomGateRun(void) {
+MATCH static void Area_BlockRoomGateRun(void) {
     SYS_DISPATCH_BYTE(D_801F47C4, SELF(Actor)->header.step);
 }
 
 /* func_801F2C78 */
-MATCH void Area_BlockRoomGateStart(void) {
+MATCH static void Area_BlockRoomGateStart(void) {
     Actor* work;
     s16    screen_y;
 
@@ -34,7 +39,7 @@ call:
 }
 
 /* func_801F2D80 */
-MATCH void Area_BlockRoomGateWaitNear(void) {
+MATCH static void Area_BlockRoomGateWaitNear(void) {
     if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD(COORD_INT(SELF(Actor)->pos.x) + 1) | COORD_HALF)) <= COORD_HALF) {
         if (abs(g_Game.members[0].pos.y.fixed - TO_COORD(COORD_INT(SELF(Actor)->pos.y))) <= TO_COORD(1) ||
             abs(g_Game.members[0].pos.y.fixed - TO_COORD(COORD_INT(SELF(Actor)->pos.y) + 1)) <= TO_COORD(1)) {
@@ -47,7 +52,7 @@ MATCH void Area_BlockRoomGateWaitNear(void) {
     Area_BlockRoomDrawGate();
 }
 
-MATCH void func_801F2E64(void) {
+MATCH static void func_801F2E64(void) {
     Actor* work;
 
     work           = SELF(Actor);
@@ -58,7 +63,7 @@ MATCH void func_801F2E64(void) {
     Area_BlockRoomDrawGate();
 }
 
-MATCH void func_801F2EC0(void) {
+MATCH static void func_801F2EC0(void) {
     Actor* work;
 
     work = SELF(Actor);
@@ -78,7 +83,7 @@ call:
 }
 
 /* func_801F2F7C */
-MATCH void Area_BlockRoomGateClose(void) {
+MATCH static void Area_BlockRoomGateClose(void) {
     Actor* work;
 
     work = SELF(Actor);
@@ -93,7 +98,7 @@ MATCH void Area_BlockRoomGateClose(void) {
 }
 
 /* func_801F2FEC */
-MATCH void Area_BlockRoomGateWaitFlag(void) {
+MATCH static void Area_BlockRoomGateWaitFlag(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 84) != 0) {
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
@@ -104,7 +109,7 @@ MATCH void Area_BlockRoomGateWaitFlag(void) {
 }
 
 /* func_801F3050 */
-MATCH void Area_BlockRoomDrawGate(void) {
+MATCH static void Area_BlockRoomDrawGate(void) {
     POLY_FT4* prim;
     long      depth;
     long      flag;
@@ -136,12 +141,12 @@ MATCH void Area_BlockRoomDrawGate(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F32DC */
-MATCH void Area_BlockRoomLiftRun(void) {
+MATCH static void Area_BlockRoomLiftRun(void) {
     SYS_DISPATCH_BYTE(g_AreaBlockRoomLiftHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F3320 */
-MATCH void Area_BlockRoomLiftStart(void) {
+MATCH static void Area_BlockRoomLiftStart(void) {
     s32 i;
 
     i                             = COORD_INT(SELF(Actor)->pos.x);
@@ -160,7 +165,7 @@ MATCH void Area_BlockRoomLiftStart(void) {
 }
 
 /* func_801F33FC */
-MATCH void Area_BlockRoomLiftWaitFlag(void) {
+MATCH static void Area_BlockRoomLiftWaitFlag(void) {
     u8 direction;
 
     direction = SELF(Actor)->direction;
@@ -176,7 +181,7 @@ MATCH void Area_BlockRoomLiftWaitFlag(void) {
 }
 
 /* func_801F34F4 */
-MATCH void Area_BlockRoomLiftRaise(void) {
+MATCH static void Area_BlockRoomLiftRaise(void) {
     s16 height;
 
     height                        = (u16)COORD_INT(SELF(Actor)->pos.z) + 0x10;
@@ -189,7 +194,7 @@ MATCH void Area_BlockRoomLiftRaise(void) {
     Area_BlockRoomDrawLift(SELF(Actor)->direction, COORD_INT(SELF(Actor)->pos.z));
 }
 
-MATCH void func_801F35B0(void) {
+MATCH static void func_801F35B0(void) {
     s32 column;
     s32 row;
     s32 id;
@@ -238,7 +243,7 @@ MATCH void func_801F35B0(void) {
 }
 
 /* func_801F37C4 */
-MATCH void Area_BlockRoomLiftWaitFlagBack(void) {
+MATCH static void Area_BlockRoomLiftWaitFlagBack(void) {
     u8 direction;
 
     direction = SELF(Actor)->direction;
@@ -259,7 +264,7 @@ MATCH void Area_BlockRoomLiftWaitFlagBack(void) {
 }
 
 /* func_801F38C4 */
-MATCH void Area_BlockRoomLiftLower(void) {
+MATCH static void Area_BlockRoomLiftLower(void) {
     s16 z;
 
     z                             = (u16)COORD_INT(SELF(Actor)->pos.z) - 0x10;
@@ -273,7 +278,7 @@ MATCH void Area_BlockRoomLiftLower(void) {
 
 /* Lays the six textured quads of the actor's facing over the neighbouring cells. */
 /* func_801F3950 */
-MATCH void Area_BlockRoomDrawLift(s32 facing, s32 height) {
+MATCH static void Area_BlockRoomDrawLift(s32 facing, s32 height) {
     POLY_FT4* prim;
     long      depth;
     long      flag;
@@ -304,7 +309,7 @@ MATCH void Area_BlockRoomDrawLift(s32 facing, s32 height) {
 
 /* Returns the first party member whose offset position lies within its reach of (x, y), or -1. */
 /* func_801F3C44 */
-MATCH s32 Area_BlockRoomMemberNear(s32 x, s32 y) {
+MATCH static s32 Area_BlockRoomMemberNear(s32 x, s32 y) {
     s32 i;
     s32 sx;
     s32 sy;
@@ -327,7 +332,7 @@ MATCH s32 Area_BlockRoomMemberNear(s32 x, s32 y) {
     return -1;
 }
 
-MATCH void func_801F3D4C(void) {
+MATCH static void func_801F3D4C(void) {
     s32 message;
 
     if (g_UIMessageChoice == 0) {
@@ -341,7 +346,7 @@ MATCH void func_801F3D4C(void) {
     g_UIMessageRequest = message;
 }
 
-MATCH void func_801F3DAC(void) {
+MATCH static void func_801F3DAC(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     if (g_Game.members[0].chr.character_id == CHAR_ID_MOMO || g_Game.members[0].chr.character_id == CHAR_ID_PECO || g_Game.members[0].chr.character_id == CHAR_ID_RYU_ADULT) {
         SYS_SetFlag(g_SceneEventFlags, 84);
@@ -350,7 +355,7 @@ MATCH void func_801F3DAC(void) {
     }
 }
 
-MATCH void func_801F3E30(void) {
+MATCH static void func_801F3E30(void) {
     u8  shift_x;
     u8  shift_y;
     u16 x;
@@ -388,7 +393,7 @@ MATCH void func_801F3E30(void) {
     }
 }
 
-MATCH bool func_801F4058(s16 x, s16 y) {
+MATCH static bool func_801F4058(s16 x, s16 y) {
     if ((Actor_IsAheadBlocked(g_CurrentActor) != 0) && ((Area_CellGetCode(x, y) & BYTE_MASK) != 0x89)) {
         return 1;
     }
@@ -539,18 +544,18 @@ MATCH void func_801F4674(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F46A0 */
-MATCH void Area_BlockRoomCountdownRun(void) {
+MATCH static void Area_BlockRoomCountdownRun(void) {
     SYS_DISPATCH_BYTE(g_AreaBlockRoomCountdownHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F46E4 */
-MATCH void Area_BlockRoomCountdownStart(void) {
+MATCH static void Area_BlockRoomCountdownStart(void) {
     SELF(Actor)->timer       = 210;
     SELF(Actor)->header.mode = 1;
 }
 
 /* func_801F4708 */
-MATCH void Area_BlockRoomCountdownTick(void) {
+MATCH static void Area_BlockRoomCountdownTick(void) {
     Actor* work;
 
     work = SELF(Actor);
@@ -564,7 +569,7 @@ MATCH void Area_BlockRoomCountdownTick(void) {
 }
 
 /* func_801F476C */
-MATCH void Area_BlockRoomCountdownEnd(void) {
+MATCH static void Area_BlockRoomCountdownEnd(void) {
     u8* work;
 
     work = SELF(u8);

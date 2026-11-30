@@ -2,17 +2,17 @@
 #include "area038_13.h"
 
 /* func_801F2C04 */
-MATCH s32 Area_ClearCellColumn(void) {
+MATCH static s32 Area_ClearCellColumn(void) {
     Area_CellSetColumn(0xC, 0x1E, 0x1C, 0x1D, 0);
 }
 
-MATCH void func_801F2C4C(void) {
+MATCH static void func_801F2C4C(void) {
     Area_CellSetColumn(0xC, 0x1E, 0x1C, 0x1D, 0xC0);
 }
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-MATCH void func_801F2C94(void) {
+MATCH static void func_801F2C94(void) {
     if (g_PartyFieldOrder[1] != 0) {
         return;
     }
@@ -21,7 +21,7 @@ MATCH void func_801F2C94(void) {
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-MATCH void func_801F2E60(void) {
+MATCH static void func_801F2E60(void) {
     if (g_PartyFieldOrder[2] != 0) {
         return;
     }
