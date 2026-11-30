@@ -39,10 +39,10 @@ Scene_Mode8Run = { addr = 0x801FB8A4, type = "func", source = "port run 8 of the
 Scene_SpawnStandInAtMember = { addr = 0x801FC1D0, type = "func", source = "stand-in actor at a party member" }
 Scene_DispatchActor = { addr = 0x801FC46C, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_WyndiaLowerBegin = { addr = 0x801FC4AC, type = "func", source = "trigger that sets the scene mode to 4 at step 0" }
-Scene_ObjectSetFlag16 = { addr = 0x801FC4F4, type = "func", source = "sets scene flag 16 then continues" }
-Scene_ObjectSetFlag17 = { addr = 0x801FC520, type = "func", source = "sets scene flag 17 then continues" }
-Scene_ObjectSetFlag18 = { addr = 0x801FC54C, type = "func", source = "sets scene flag 18 then continues" }
-Scene_ObjectSetFlag19 = { addr = 0x801FC578, type = "func", source = "sets scene flag 19 then continues" }
+Scene_SetFlag16ThenContinue = { addr = 0x801FC4F4, type = "func", source = "sets scene flag 16 then continues" }
+Scene_SetFlag17ThenContinue = { addr = 0x801FC520, type = "func", source = "sets scene flag 17 then continues" }
+Scene_SetFlag18ThenContinue = { addr = 0x801FC54C, type = "func", source = "sets scene flag 18 then continues" }
+Scene_SetFlag19ThenContinue = { addr = 0x801FC578, type = "func", source = "sets scene flag 19 then continues" }
 Scene_BeginStep6WhenFourFlagsSet = { addr = 0x801FC5A4, type = "func", source = "all four flag bits set: script active, step 6" }
 Scene_ModeIdle_801FC688 = { addr = 0x801FC688, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_GenmelPart2Begin = { addr = 0x801FC690, type = "func", source = "trigger that sets the scene mode to 6 at step 0" }

@@ -453,22 +453,22 @@ MATCH void Scene_WyndiaLowerBegin(void* entity, void* bits) {
 }
 
 /* func_801FC4F4 */
-MATCH void Scene_ObjectSetFlag16(void* entity, void* flags) {
+MATCH void Scene_SetFlag16ThenContinue(void* entity, void* flags) {
     Scene_SetFlagThenContinue(flags, 0x10);
 }
 
 /* func_801FC520 */
-MATCH void Scene_ObjectSetFlag17(void* entity, void* flags) {
+MATCH void Scene_SetFlag17ThenContinue(void* entity, void* flags) {
     Scene_SetFlagThenContinue(flags, 0x11);
 }
 
 /* func_801FC54C */
-MATCH void Scene_ObjectSetFlag18(void* entity, void* flags) {
+MATCH void Scene_SetFlag18ThenContinue(void* entity, void* flags) {
     Scene_SetFlagThenContinue(flags, 0x12);
 }
 
 /* func_801FC578 */
-MATCH void Scene_ObjectSetFlag19(void* entity, void* flags) {
+MATCH void Scene_SetFlag19ThenContinue(void* entity, void* flags) {
     Scene_SetFlagThenContinue(flags, 0x13);
 }
 
