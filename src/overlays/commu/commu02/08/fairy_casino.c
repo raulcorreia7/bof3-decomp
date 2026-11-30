@@ -644,7 +644,7 @@ MATCH void FairyCasino_DrawFramePiece(s32 x, s32 y, s32 index) {
     index = (u8)index * 4;
     setXY0(sprt, x, y);
     setWH(sprt, D_801DAC60[index + 2], D_801DAC60[index + 3]);
-    setRGB0(sprt, 128, 128, 128);
+    setRGB0(sprt, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
     setUV0(sprt, D_801DAC60[index], D_801DAC60[index + 1]);
     sprt->clut = getClut(112, 482);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));

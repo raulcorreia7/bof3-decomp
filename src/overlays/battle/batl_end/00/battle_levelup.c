@@ -189,7 +189,7 @@ MATCH void Battle_DrawResultWindow(s16 x, s16 y, s16 width, s16 height) {
     SetTile(tile);
     setXY0(tile, x, y + 2);
     setWH(tile, width, height);
-    setRGB0(tile, (WINDOW_STYLE_COLOR & 0x1F) * 8, (WINDOW_STYLE_COLOR >> 2) & 0xF8, (WINDOW_STYLE_COLOR >> 7) & 0xF8);
+    setRGB0(tile, PSX_COLOR_R(WINDOW_STYLE_COLOR) * 8, (WINDOW_STYLE_COLOR >> 2) & 0xF8, (WINDOW_STYLE_COLOR >> 7) & 0xF8);
     SetSemiTrans(tile, 1);
     GFX_AddPrim(1, 0x10);
     color = WINDOW_STYLE_COLOR;

@@ -140,7 +140,7 @@ MATCH void func_801F5AA0(s16 x, s16 y, u8 row) {
     sprite->clut = WORLD_SPRITE_CLUT;
     setXY0(sprite, x, y);
     setUV0(sprite, 0, row * 0x20 + 0x78);
-    setRGB0(sprite, 128, 128, 128);
+    setRGB0(sprite, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(SPRT));
 }
 
