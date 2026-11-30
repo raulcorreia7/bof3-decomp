@@ -8,5 +8,5 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, D_801EEC00]
-      - [0x14, c, BMagic_Effect]
+      - [0x14, c, magic010_00]
   - [0x3A0]

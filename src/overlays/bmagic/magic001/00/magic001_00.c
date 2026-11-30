@@ -1,5 +1,5 @@
+/* magic001: one source file; the bytes show no boundary inside this image. */
 #include "magic001_00.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -56,6 +56,7 @@ MATCH void BMagic_NueStompEndWhenChildDone(void) {
 #include "shared/Effect_StartPlaying.h"
 
 /* func_801EEFD8 */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF01C */

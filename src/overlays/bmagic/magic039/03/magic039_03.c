@@ -1,5 +1,5 @@
+/* magic039: one source file; the bytes show no boundary inside this image. */
 #include "magic039_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -64,6 +64,7 @@ MATCH s32 BMagic_FocusPickVariant(void) {
 }
 
 /* func_801EEF64 */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEFA8 */

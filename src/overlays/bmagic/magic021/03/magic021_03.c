@@ -1,5 +1,5 @@
+/* magic021: one source file; the bytes show no boundary inside this image. */
 #include "magic021_03.h"
-
 #if BOF3_USE_ASM
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
@@ -59,6 +59,7 @@ MATCH void func_801EED30(void) {
 #include "shared/Effect_StartPlaying.h"
 
 /* func_801EEFDC */
+
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EF020(void) {
@@ -272,7 +273,9 @@ MATCH void BMagic_BonebreakMoteDrawRing(void) {
 }
 
 /* func_801EFD4C */
+
 #include "overlays/bmagic/shared/BMagic_AllocEffect.h"
 
 /* func_801EFDB0 */
+
 #include "overlays/bmagic/shared/Actor_Clear.h"
