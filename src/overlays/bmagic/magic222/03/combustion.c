@@ -19,12 +19,12 @@ MATCH static void BMagic_CombustionInit(void) {
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_COMBUSTION) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
-    g_BattleEffects[slot].arg.unk_09   = 16;
+    g_BattleEffects[slot].arg.count    = 16;
     SELF(PartyMember)->param.tick += 1;
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_COMBUSTION) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
-    g_BattleEffects[slot].arg.unk_09   = 16;
+    g_BattleEffects[slot].arg.count    = 16;
     SELF(PartyMember)->param.tick += 1;
     /* Copies arena palette rows 26 and 2 into the work copy with STP set, then restores the first color of each. */
     for (i = 0, dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors, src = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors; i < AREA_PALETTE_COLORS; i++) {

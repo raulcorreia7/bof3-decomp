@@ -31,7 +31,7 @@ MATCH static void BMagic_FlameBreathStart(void) {
     slot                               = Battle_AllocEffect(1, 56) & BYTE_MASK;
     owner                              = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
-    g_BattleEffects[slot].arg.unk_09   = 4;
+    g_BattleEffects[slot].arg.count    = 4;
     g_BattleEffects[slot].target.party = owner;
     i                                  = 1;
     dest                               = &g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[1];

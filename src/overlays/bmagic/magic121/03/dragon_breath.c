@@ -29,7 +29,7 @@ MATCH static void func_801EEC5C(void) {
     slot                               = Battle_AllocEffect(1, 90) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
-    g_BattleEffects[slot].arg.unk_09   = 4;
+    g_BattleEffects[slot].arg.count    = 4;
     /* Copies the first three colour rows of arena palette 26 into the work copy, STP set on rows 0 and 2. */
     dest                               = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
     src                                = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;

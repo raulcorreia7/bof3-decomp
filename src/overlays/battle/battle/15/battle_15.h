@@ -1140,9 +1140,9 @@ static inline void BattleFillEffectGrid(s32 type) {
 
     for (row = 0; (u32)(row & BYTE_MASK) < 3U; row++) {
         for (slot = 0; (u32)(slot & BYTE_MASK) < 3U; slot++) {
-            offset                             = Battle_AllocEffect(0, type) & BYTE_MASK;
-            g_BattleEffects[offset].unk_0A     = slot;
-            g_BattleEffects[offset].arg.unk_09 = row;
+            offset                          = Battle_AllocEffect(0, type) & BYTE_MASK;
+            g_BattleEffects[offset].unk_0A  = slot;
+            g_BattleEffects[offset].arg.row = row;
         }
     }
 }

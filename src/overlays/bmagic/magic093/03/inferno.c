@@ -25,7 +25,7 @@ MATCH static void func_801EED04(void) {
                 owner                              = SELF(PartyMember);
                 g_BattleEffects[slot].header.mode  = 0;
                 g_BattleEffects[slot].sub.battler  = i;
-                g_BattleEffects[slot].arg.unk_09   = 16;
+                g_BattleEffects[slot].arg.count    = 16;
                 g_BattleEffects[slot].target.party = owner;
                 SELF(PartyMember)->arg.count++;
             }
@@ -37,7 +37,7 @@ MATCH static void func_801EED04(void) {
                 owner                              = SELF(PartyMember);
                 g_BattleEffects[slot].header.mode  = 0;
                 g_BattleEffects[slot].sub.battler  = i;
-                g_BattleEffects[slot].arg.unk_09   = 16;
+                g_BattleEffects[slot].arg.count    = 16;
                 g_BattleEffects[slot].target.party = owner;
                 SELF(PartyMember)->arg.count++;
             }
@@ -56,7 +56,7 @@ MATCH static void func_801EED04(void) {
         owner                                  = SELF(PartyMember);
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 1;
         BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;
-        BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = i * 8 + 24;
+        BMAGIC_EFFECT_SLOTS[slot].arg.count    = i * 8 + 24;
         BMAGIC_EFFECT_SLOTS[slot].target.party = owner;
         SELF(PartyMember)->param.tick++;
     }

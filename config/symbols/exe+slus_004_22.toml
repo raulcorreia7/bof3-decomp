@@ -1409,7 +1409,7 @@ g_FacingOffsets = { addr = 0x80181AC0, type = "Offset2", source = "8 facing offs
 g_CharSlot = { addr = 0x80181B10, size = 12, source = "Character slot map." }
 g_AreaClimbHeightOffsets = { addr = 0x80181B70, source = "Per character id: how far the climbing actor's z sits from the ground height at the ladder; Area_ClimbMountLower holds that z and Area_ClimbUp ends the climb there." }
 g_AreaClimbRiseSteps = { addr = 0x80181B88, source = "Per character id: the z step per frame of the ladder mount and dismount rise." }
-g_FacingStepOffsets = { addr = 0x80181B94, type = "Offset2", source = "8 facing steps, PlChar_ProbeFacingCell adds step x and y to a position" }
+g_FacingStepOffsets = { addr = 0x80181B94, type = "Offset2", source = "8 facing steps, PlChar_CheckFacingCell adds step x and y to a position" }
 g_FacingStepY = { addr = 0x80181B98, source = "Y steps of the facing directions." }
 g_RouteSpeedScale = { addr = 0x80181BD4, source = "8 speed scales the route walkers multiply a step by" }
 s_LoaderRecordBytes = { addr = 0x80181D98, source = "Record list bytes of the loader." }

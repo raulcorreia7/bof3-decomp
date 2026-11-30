@@ -72,7 +72,7 @@ MATCH static void BMagic_FrostBreathStart(void) {
         slot                                   = BMagic_AllocEffect();
         owner                                  = SELF(PartyMember);
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = i & 1;
-        BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = (i >> 2) * 3 + 1;
+        BMAGIC_EFFECT_SLOTS[slot].arg.count    = (i >> 2) * 3 + 1;
         BMAGIC_EFFECT_SLOTS[slot].target.party = owner;
         SELF(PartyMember)->param.tick++;
     }

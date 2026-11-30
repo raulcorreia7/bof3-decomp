@@ -15,7 +15,7 @@ MATCH static void Battle_SpawnPartyEffect(void) {
 
     index                               = Battle_AllocEffect(0u, 6u) & BYTE_MASK;
     work_a                              = SELF(PartyMember);
-    g_BattleEffects[index].arg.unk_09   = 0u;
+    g_BattleEffects[index].arg.count    = 0u;
     work_b                              = SELF(PartyMember);
     g_BattleEffects[index].target.party = work_a;
     g_BattleEffects[index].pos.x        = work_b->pos.x;

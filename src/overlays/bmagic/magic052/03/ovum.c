@@ -33,11 +33,11 @@ MATCH static void BMagic_OvumSpawn(void) {
     g_BattleEffects[index].header.step  = 0;
     g_BattleEffects[index].target.party = target;
     rand();
-    x                                 = g_Battle.selected_actor->screen_x.signed_value + RANDOM_MASK(0xF);
-    g_BattleEffects[index].screen_x   = x;
-    g_BattleEffects[index].screen_y   = g_Battle.selected_actor->screen_y.value - RANDOM_MASK(0x1F);
-    g_BattleEffects[index].depth      = g_Battle.selected_actor->depth;
-    g_BattleEffects[index].arg.unk_09 = SELF(PartyMember)->arg.count;
+    x                                = g_Battle.selected_actor->screen_x.signed_value + RANDOM_MASK(0xF);
+    g_BattleEffects[index].screen_x  = x;
+    g_BattleEffects[index].screen_y  = g_Battle.selected_actor->screen_y.value - RANDOM_MASK(0x1F);
+    g_BattleEffects[index].depth     = g_Battle.selected_actor->depth;
+    g_BattleEffects[index].arg.count = SELF(PartyMember)->arg.count;
     if (SELF(PartyMember)->arg.count-- != 0) {
         SELF(PartyMember)->timer = 8;
     } else {

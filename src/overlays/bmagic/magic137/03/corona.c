@@ -50,7 +50,7 @@ MATCH static void BMagic_CoronaStart(void) {
             g_BattleEffects[slot].slot_mode   = 1;
             g_BattleEffects[slot].effect_type = 0x4B;
             g_BattleEffects[slot].header.step = 0;
-            g_BattleEffects[slot].arg.unk_09  = 0;
+            g_BattleEffects[slot].arg.count   = 0;
             g_BattleEffects[slot].action_step = 3;
         }
     }

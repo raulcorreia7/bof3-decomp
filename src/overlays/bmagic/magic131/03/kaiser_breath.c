@@ -106,7 +106,7 @@ MATCH static void BMagic_KaiserBreathStartDragon(void) {
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].pick.variant = 0x21;
     g_BattleEffects[slot].header.mode  = BMAGIC_KAISER_BREATH_EFFECT_DRAGON;
-    g_BattleEffects[slot].arg.unk_09   = 0x18;
+    g_BattleEffects[slot].arg.count    = 0x18;
     g_BattleEffects[slot].target.party = work;
     SELF(PartyMember)->param.tick += 1;
     for (i = 0; i < AREA_PALETTE_COLORS; i++) {

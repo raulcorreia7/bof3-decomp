@@ -32,7 +32,7 @@ MATCH static void func_801EECFC(void) {
     first                               = Battle_AllocEffect(1, 0xD);
     g_BattleEffects[first].target.party = SELF(PartyMember);
     g_BattleEffects[first].header.mode  = 0;
-    g_BattleEffects[first].arg.unk_09   = 0;
+    g_BattleEffects[first].arg.count    = 0;
     battler                             = g_BattleEffectBattler;
     g_BattleEffects[first].pos.x.fixed  = battler->pos.x.fixed;
     g_BattleEffects[first].pos.y.fixed  = battler->pos.y.fixed;
@@ -41,7 +41,7 @@ MATCH static void func_801EECFC(void) {
     g_BattleEffects[slot].target.effect = &g_BattleEffects[first];
     g_BattleEffects[slot].linked        = SELF(PartyMember);
     g_BattleEffects[slot].header.mode   = 1;
-    g_BattleEffects[slot].arg.unk_09    = 0;
+    g_BattleEffects[slot].arg.count     = 0;
     g_BattleEffects[slot].pos.x.fixed   = actor->pos.x.fixed;
     g_BattleEffects[slot].pos.y.fixed   = actor->pos.y.fixed;
     g_BattleEffects[slot].pos.z.fixed   = actor->pos.z.fixed + TO_COORD(256);

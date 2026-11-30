@@ -12,7 +12,7 @@ MATCH static void func_801EEC78(void) {
     g_BattleEffects[index].work[1]                   = TO_COORD(g_Game.members[0].screen_y.signed_value);
     g_BattleEffects[index].work[2]                   = 0;
     g_BattleEffects[index].work[3]                   = 40;
-    g_BattleEffects[index].arg.unk_09                = 0;
+    g_BattleEffects[index].arg.count                 = 0;
     g_BattleEffects[index].work[4]                   = ((g_Battle.selected_actor->screen_x.signed_value - g_Game.members[0].screen_x.signed_value) << 16) / 10;
     g_BattleEffects[index].work[5]                   = ((g_Battle.selected_actor->screen_y.signed_value - g_Game.members[0].screen_y.signed_value) << 16) / 10;
     g_BattleEffects[index].target_index.target_index = 0x100;

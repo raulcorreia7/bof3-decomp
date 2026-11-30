@@ -23,7 +23,7 @@ MATCH static void BMagic_PurifyStart(void) {
         slot                               = Battle_AllocEffect(1, 37) & BYTE_MASK;
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].unk_0B       = i;
-        g_BattleEffects[slot].arg.unk_09   = i * 5 + 1;
+        g_BattleEffects[slot].arg.count    = i * 5 + 1;
         g_BattleEffects[slot].header.mode  = 0;
         g_BattleEffects[slot].target.party = work;
         i++;

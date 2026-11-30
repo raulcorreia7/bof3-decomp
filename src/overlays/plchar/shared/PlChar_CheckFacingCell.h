@@ -1,5 +1,5 @@
 /* Probes the route cell the character stands in; returns nonzero when any probe hits. */
-MATCH s32 PlChar_ProbeFacingCell(void) {
+MATCH s32 PlChar_CheckFacingCell(void) {
     s32 cx;
     s32 cy;
     u8  hit;

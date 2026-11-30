@@ -36,7 +36,7 @@ MATCH static void BMagic_FireblastInit(void) {
                 g_BattleEffects[slot].pos.x.fixed  = g_BattleEnemyBattlers[i].pos.x.fixed;
                 g_BattleEffects[slot].pos.y.fixed  = g_BattleEnemyBattlers[i].pos.y.fixed;
                 g_BattleEffects[slot].pos.z.fixed  = g_BattleEnemyBattlers[i].pos.z.fixed;
-                g_BattleEffects[slot].arg.unk_09   = count * BMAGIC_FIREBLAST_TARGET_DELAY + 1;
+                g_BattleEffects[slot].arg.count    = count * BMAGIC_FIREBLAST_TARGET_DELAY + 1;
                 count++;
                 SELF(PartyMember)->param.tick += 1;
             }
@@ -50,7 +50,7 @@ MATCH static void BMagic_FireblastInit(void) {
                 g_BattleEffects[slot].pos.x.fixed  = g_Game.members[i].pos.x.fixed;
                 g_BattleEffects[slot].pos.y.fixed  = g_Game.members[i].pos.y.fixed;
                 g_BattleEffects[slot].pos.z.fixed  = g_Game.members[i].pos.z.fixed;
-                g_BattleEffects[slot].arg.unk_09   = count * BMAGIC_FIREBLAST_TARGET_DELAY + 1;
+                g_BattleEffects[slot].arg.count    = count * BMAGIC_FIREBLAST_TARGET_DELAY + 1;
                 count++;
                 SELF(PartyMember)->param.tick += 1;
             }

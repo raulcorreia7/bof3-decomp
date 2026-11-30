@@ -45,7 +45,7 @@ MATCH static void BMagic_IceblastStart(void) {
         g_BattleEffects[slot].pos.x.fixed  = SELF(PartyMember)->pos.x.fixed;
         g_BattleEffects[slot].pos.y.fixed  = SELF(PartyMember)->pos.y.fixed;
         g_BattleEffects[slot].pos.z.fixed  = SELF(PartyMember)->pos.z.fixed;
-        g_BattleEffects[slot].arg.unk_09   = 48 - i * 4;
+        g_BattleEffects[slot].arg.count    = 48 - i * 4;
         g_BattleEffects[slot].unk_0B       = i;
         g_BattleEffects[slot].unk_0A       = 0;
     }

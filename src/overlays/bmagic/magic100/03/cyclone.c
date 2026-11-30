@@ -26,7 +26,7 @@ MATCH static void BMagic_CycloneStart(void) {
         work                              = SELF(PartyMember);
         g_BattleEffects[slot].header.mode = 0;
         g_BattleEffects[slot].unk_0B      = i;
-        g_BattleEffects[slot].arg.unk_09  = odd;
+        g_BattleEffects[slot].arg.count   = odd;
         counter                           = SELF(PartyMember);
         /* FAKE: the target link stays before the loop counter update. */
         do {

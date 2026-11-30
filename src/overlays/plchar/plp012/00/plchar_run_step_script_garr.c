@@ -24,7 +24,7 @@ MATCH static void PlChar_RunGarrFieldTask(void) {
 /* func_801CFB0C */
 #include "overlays/plchar/shared/PlChar_FollowerInReach.h"
 
-#include "overlays/plchar/shared/PlChar_ProbeFacingFollower.h"
+#include "overlays/plchar/shared/PlChar_CheckFacingFollower.h"
 
 /* func_801CFCF8 */
 MATCH static void PlChar_RunCharacterRouteMode(void) {

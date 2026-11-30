@@ -35,7 +35,7 @@ MATCH static void BMagic_SpawnBurnFlames(void) {
     for (i = 0; i < 8; i++) {
         slot                               = Battle_AllocEffect(1, 47);
         work                               = SELF(PartyMember);
-        g_BattleEffects[slot].arg.unk_09   = (i + 1) * 4;
+        g_BattleEffects[slot].arg.count    = (i + 1) * 4;
         g_BattleEffects[slot].target.party = work;
         SELF(PartyMember)->param.tick++;
     }

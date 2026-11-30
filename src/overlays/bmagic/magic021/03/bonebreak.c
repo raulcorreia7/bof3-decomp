@@ -92,7 +92,7 @@ MATCH static void func_801EF104(void) {
     for (i = 0; i < 12; i++) {
         slot                                   = BMagic_AllocEffect() & BYTE_MASK;
         work                                   = SELF(PartyMember);
-        BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = (i >> 1) * 3 + 1;
+        BMAGIC_EFFECT_SLOTS[slot].arg.count    = (i >> 1) * 3 + 1;
         BMAGIC_EFFECT_SLOTS[slot].target.party = work;
         SELF(PartyMember)->param.tick += 1;
     }

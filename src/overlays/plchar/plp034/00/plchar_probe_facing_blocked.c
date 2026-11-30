@@ -4,8 +4,8 @@
 
 #include "overlays/plchar/shared/Char_RunFacingProbe.h"
 
-#include "overlays/plchar/shared/Char_ProbeFacingBlocked.h"
-CHAR_DEFINE_PROBE_FACING_BLOCKED(func_801CFEAC);
+#include "overlays/plchar/shared/Char_CheckFacingBlocked.h"
+CHAR_DEFINE_CHECK_FACING_BLOCKED(func_801CFEAC);
 
 /* func_801D0050 */
 MATCH static void PlChar_RunReiRouteMode(void) {

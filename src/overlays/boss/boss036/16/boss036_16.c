@@ -128,7 +128,7 @@ MATCH void func_800C1B6C(void) {
         g_BattleEffects[effect_index].header.step = 0;
         g_BattleEffects[effect_index].slot_mode   = 3;
         g_BattleEffects[effect_index].effect_type = 3;
-        g_BattleEffects[effect_index].arg.unk_09  = 0;
+        g_BattleEffects[effect_index].arg.count   = 0;
         g_BattleEffects[effect_index].action_step = 3;
     }
 }

@@ -20,7 +20,7 @@ MATCH static void BMagic_DrainStart(void) {
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = i;
         g_BattleEffects[slot].header.step  = 0;
-        g_BattleEffects[slot].arg.unk_09   = 0x10;
+        g_BattleEffects[slot].arg.count    = 0x10;
         g_BattleEffects[slot].target.party = work;
         SELF(PartyMember)->param.tick      = SELF(PartyMember)->param.tick + 1;
     }

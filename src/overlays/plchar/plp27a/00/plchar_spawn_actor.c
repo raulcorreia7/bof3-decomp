@@ -6,7 +6,7 @@
 
 #include "overlays/plchar/shared/PlChar_SpawnActor.h"
 
-#include "overlays/plchar/shared/PlChar_ProbeFacingCell.h"
+#include "overlays/plchar/shared/PlChar_CheckFacingCell.h"
 
 MATCH static void func_801CF858(void) {
     g_Game.current->u.field.mode.value = 0;

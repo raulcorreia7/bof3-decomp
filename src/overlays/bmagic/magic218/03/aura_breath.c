@@ -30,7 +30,7 @@ MATCH static void func_801EEC5C(void) {
     slot                               = Battle_AllocEffect(1, 103) & BYTE_MASK;
     target                             = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
-    g_BattleEffects[slot].arg.unk_09   = 1;
+    g_BattleEffects[slot].arg.count    = 1;
     g_BattleEffects[slot].target.party = target;
     SELF(PartyMember)->param.tick += 1;
     BMAGIC_BRIGHTEN_PALETTE_ROW(dest, src, i);
