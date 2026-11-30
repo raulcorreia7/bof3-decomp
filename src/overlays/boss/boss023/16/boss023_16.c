@@ -17,14 +17,14 @@ MATCH static void func_800C1848(void) {
         g_BattleCurrentEnemy->script = D_800C1A40;
     }
     if (SELF(Actor)->work[2] == 3) {
-        g_BattleCurrentEnemy->unk_E8 = D_800C1A58;
+        g_BattleCurrentEnemy->sound_ids = D_800C1A58;
     } else if (SELF(Actor)->work[2] == 4) {
-        g_BattleCurrentEnemy->unk_E8 = D_800C1A60;
+        g_BattleCurrentEnemy->sound_ids = D_800C1A60;
     } else {
-        g_BattleCurrentEnemy->unk_E8 = D_800C1A68;
+        g_BattleCurrentEnemy->sound_ids = D_800C1A68;
     }
-    g_BattleCurrentEnemy->unk_E4 = Boss_EnemyScriptMode;
-    SELF(Actor)->header.mode     = 2;
+    g_BattleCurrentEnemy->script_handler = Boss_EnemyScriptMode;
+    SELF(Actor)->header.mode             = 2;
     Script_AnimStepLoop();
 }
 

@@ -15,7 +15,7 @@ extern u16 D_800C1B3C[];
 
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss014+16.toml. */
 
-/* The enemy-work mode dispatch each installer publishes at unk_E4. */
+/* The enemy-work mode dispatch each installer publishes at script_handler. */
 
 extern Callback D_800C1B80[];
 extern Callback D_800C1BB0[];

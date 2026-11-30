@@ -84,7 +84,7 @@ MATCH static void func_800C1B08(void) {
     timer                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
-        Battle_PlayEnemySE(*g_BattleCurrentEnemy->unk_E8);
+        Battle_PlayEnemySE(*g_BattleCurrentEnemy->sound_ids);
     }
     SELF(PartyMember)->param.tick = 0;
 }

@@ -2,11 +2,11 @@
 MATCH static void Boss_InitEnemy3(void) {
     EnemyBattler* work;
 
-    work         = g_BattleCurrentEnemy;
-    work->script = D_800C1B1C;
-    work->unk_E4 = func_800C19A4;
+    work                 = g_BattleCurrentEnemy;
+    work->script         = D_800C1B1C;
+    work->script_handler = func_800C19A4;
     work->turn.action_flags.value |= BATTLER_ACTION_OWN_MODE;
-    work->unk_E8 = D_800C1B28;
+    work->sound_ids = D_800C1B28;
     ACTOR_SET_MODE(2);
     Script_AnimStepLoop();
 }

@@ -16,7 +16,7 @@ extern u8       g_BossEnemyScript[];
 
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss004+13.toml. */
 
-/* The enemy-work mode dispatch each installer publishes at unk_E4. */
+/* The enemy-work mode dispatch each installer publishes at script_handler. */
 
 /* Every change must verify every member. */
 #define BOSS_RUN_BATTLE_EVENT_BODY(mode)                                                               \
