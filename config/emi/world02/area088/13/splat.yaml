@@ -19,4 +19,5 @@ segments:
     subalign: 1
     subsegments:
       - [0x2CDC, .data, g_AreaModeHandlers]
+      - [0x2D1C, bin, area088_13_payload]
   - [0x3682]

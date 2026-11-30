@@ -17,5 +17,5 @@ segments:
     align: 1
     subalign: 1
     subsegments:
-      - [0xDF8, .data, payload]
+      - [0xDF8, bin, area091_13_payload]
   - [0xFA7]

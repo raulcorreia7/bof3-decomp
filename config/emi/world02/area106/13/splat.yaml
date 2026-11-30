@@ -17,6 +17,6 @@ segments:
     vram: 0x801F3E90
     align: 4
     subsegments:
-      - [0x1290, .data, tidal_caves_tables]
-      - [0x1698, .data, payload]
+      - [0x1290, bin, area106_13_payload]
+      - [0x1698, bin, area106_13_payload_2]
   - [0x1C58]
