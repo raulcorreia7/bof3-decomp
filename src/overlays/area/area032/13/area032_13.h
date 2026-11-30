@@ -6,7 +6,8 @@
 #include "overlays/area/worlds/world00.h"
 
 extern u8       D_801468E4[];
-extern Callback D_801F3F80[];
+/* D_801F3F80 */
+extern Callback g_AreaModeRoutines[];
 
 void func_801F2DAC(void);
 /* func_801F2E64 */

@@ -68,7 +68,7 @@ MATCH void Area_DrawScreenTint(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2EFC */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(D_801F4580, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->unk_04);
 }
 
 MATCH void func_801F2F40(void) {

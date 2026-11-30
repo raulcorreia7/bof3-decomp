@@ -17,7 +17,8 @@ extern Callback D_801FBEFC[];
 extern Callback D_801FBF10[];
 extern u8       D_801FBF20[];
 extern Callback D_801FBF48[];
-extern Callback D_801FBF54[];
+/* D_801FBF54 */
+extern Callback g_SceneStateRoutines[];
 
 void func_801F70DC(void);
 void func_801F7568(void);

@@ -394,7 +394,7 @@ MATCH void Area_ShowPartyMessage6(void) {
 
 /* func_801F3F3C */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(D_801F4A80, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->unk_04);
 }
 
 MATCH void func_801F3F80(void) {

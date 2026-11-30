@@ -13,8 +13,10 @@ extern u8          D_801F591C[];
 extern u8          D_801F591D[];
 extern Callback    D_801F61A0[];
 extern Callback    D_801F61B4[];
-extern Callback    D_801F61BC[];
-extern Callback    D_801F61CC[];
+/* D_801F61BC */
+extern Callback    g_AreaStepRoutines[];
+/* D_801F61CC */
+extern Callback    g_AreaSubStepRoutines[];
 extern u8          D_801F61DC[];
 #define AREA_HUD_SPRITE_CELLS D_801F61DC
 extern Callback D_801F624C[];

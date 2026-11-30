@@ -12,7 +12,8 @@ extern u8          D_801F4DD4[2626];
 extern u8          D_801F4DD5[];
 extern Callback    D_801F5734[];
 extern Callback    D_801F5748[];
-extern Callback    D_801F5760[];
+/* D_801F5760 */
+extern Callback    g_AreaSubStepRoutines[];
 extern u8          D_801F5770[];
 #define AREA_HUD_SPRITE_CELLS D_801F5770
 extern Callback D_801F57E0[];
@@ -40,5 +41,8 @@ extern u8  D_801F5719[]; /* the record-selector byte at +1 */
 extern u8  D_801F5728[]; /* the "Manillo" text at +0x10 */
 
 #include "overlays/area/shared/world_cloud.h"
+
+/* D_801F5750 */
+extern Callback g_AreaStepRoutines[];
 
 #endif

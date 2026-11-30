@@ -27,3 +27,4 @@ Area_SkipScriptUnlessRyuYoung = { addr = 0x801F5738, type = "func", source = "sk
 Area_ZubloShakeCameraHeight = { addr = 0x801F57B4, type = "func", source = "area103 routine; role read from the body, the PC port routine at the same address agrees" }
 Actor_SetGroundHeight = { addr = 0x801F57FC, type = "func", source = "Stores the ground height Area_HeightSample returns at the task position in its Z; unlike Actor_SnapToGround it does not advance the mode. No C caller, it is reached through the area103 tables." }
 Area_ZubloStartEvent2CSelection8 = { addr = 0x801F58F4, type = "func", source = "area103 routine; role read from the body, the PC port routine at the same address agrees" }
+g_AreaStepRoutines = { addr = 0x801F5A28, source = "table of Area_RunStep" }

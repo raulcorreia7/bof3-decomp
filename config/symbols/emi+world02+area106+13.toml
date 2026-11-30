@@ -6,3 +6,4 @@ Area_RunStep = { addr = 0x801F2C48, type = "func", source = "dispatch table inde
 Area_TidalCavesInnerRingStart = { addr = 0x801F2C8C, type = "func", source = "Sets the cue byte to 2 and takes the next step; port routine as evidence" }
 Area_TidalCavesInnerRingTurn = { addr = 0x801F2D0C, type = "func", source = "Draws the ring as it turns, then takes the next step; port routine as evidence" }
 Area_TidalCavesInnerRingHold = { addr = 0x801F2DDC, type = "func", source = "Holds the ring while its counter runs; port routine as evidence" }
+g_AreaStepRoutines = { addr = 0x801F3EAC, source = "table of Area_RunStep" }

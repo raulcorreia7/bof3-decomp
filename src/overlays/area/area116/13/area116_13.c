@@ -66,7 +66,7 @@ MATCH s32 Area_StartMasterEvent(void) {
 
 /* func_801F2EA0 */
 MATCH void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(D_801F34E8, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
 }
 
 #include "overlays/area/shared/Actor_SnapToGround.h"

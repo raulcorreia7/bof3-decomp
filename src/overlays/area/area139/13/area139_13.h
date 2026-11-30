@@ -17,8 +17,10 @@ extern u8       D_801F442C[];
 extern u8       D_801F442D[];
 extern u8       D_801F442E[];
 /* The state handler tables the dispatchers index. */
-extern Callback D_801F4430[];
-extern Callback D_801F4448[];
+/* D_801F4430 */
+extern Callback g_AreaModeRoutines[];
+/* D_801F4448 */
+extern Callback g_AreaStepRoutines[];
 /* The game mode the trigger records of this payload match. */
 /* Trigger records: two match bytes, a mode nibble and a flag bit. */
 extern u8       D_801F45E4[];

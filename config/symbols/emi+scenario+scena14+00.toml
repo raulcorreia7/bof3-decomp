@@ -30,4 +30,5 @@ Scene_SetPartyRyuAdultNinaAdultRei = { addr = 0x801FC22C, type = "func", source 
 Party_JoinRyuReiSavedCompanion = { addr = 0x801FC280, type = "func", source = "Takes the saved member that is neither Ryu nor Rei, loads the archives and joins Ryu, Rei and that member." }
 Party_KeepOnlyRyuAdult = { addr = 0x801FC328, type = "func", source = "Counts the occupied party slots and removes every member but adult Ryu." }
 g_Scenario14Handlers = { addr = 0x801FC404, source = "The ScenarioHandlers record of scenario 14: g_ScenarioHandlers[14] points at it." }
+g_SceneStateRoutines = { addr = 0x801FC424, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801FC468, source = "scenario actor dispatch table" }

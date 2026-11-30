@@ -305,7 +305,7 @@ MATCH bool func_801F3CF0(void) {
 
 /* func_801F3E14 */
 MATCH void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(D_801F493C, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
 }
 
 #include "overlays/area/shared/Actor_SnapToGround.h"

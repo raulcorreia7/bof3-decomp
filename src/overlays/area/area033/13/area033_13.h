@@ -23,8 +23,8 @@ extern WorldMapMessageRow D_801F4EA4[WORLD_MAP_MESSAGE_ROWS];
 /* The work-step handler table indexed by the record's step byte. */
 /* Step tables the step bytes select. */
 extern void (*D_801F4F78[])(void);
-extern void (*D_801F4F80[])(void);
-extern void (*D_801F4F90[])(void);
+extern void (*g_AreaStepRoutines[])(void);
+extern void (*g_AreaSubStepRoutines[])(void);
 /* The map arrow sprite's width, height, u and v per sprite id. */
 extern u8 D_801F4FA0[];
 #define AREA_HUD_SPRITE_CELLS D_801F4FA0

@@ -10,7 +10,8 @@
 /* Reset sentinel stored to g_UIMessageRequest by the request handlers. */
 #define RESET_SENTINEL 0xFFFF
 
-extern Callback D_801F3ABC[];
+/* D_801F3ABC */
+extern Callback g_AreaStepRoutines[];
 
 void      func_801F2C74(void);
 void      func_801F2D5C(void);

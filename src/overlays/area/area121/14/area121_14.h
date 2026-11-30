@@ -17,8 +17,10 @@ extern u8          D_801F64E9[]; /* the y byte of each D_801F64E8 row */
 extern u16         D_801F67BC[4];
 extern Callback    D_801F67C4[];
 extern Callback    D_801F67D8[];
-extern Callback    D_801F67E0[];
-extern Callback    D_801F67F0[];
+/* D_801F67E0 */
+extern Callback    g_AreaStepRoutines[];
+/* D_801F67F0 */
+extern Callback    g_AreaSubStepRoutines[];
 extern u8          D_801F6800[]; /* one four-byte sprite cell per id: w, h, u0, v0 */
 #define AREA_HUD_SPRITE_CELLS D_801F6800
 extern WorldMapMarker D_801F6858[6];

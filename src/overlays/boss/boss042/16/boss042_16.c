@@ -3,7 +3,7 @@
 
 /* func_800C1804 */
 MATCH void Boss_RunMode(void) {
-    SYS_DISPATCH_TASK(D_800C19A4, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
 }
 
 #include "overlays/boss/shared/Boss_InitEnemy.h"

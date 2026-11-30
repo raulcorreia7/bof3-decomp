@@ -113,7 +113,7 @@ typedef struct Scene00Tables {
     u8             speed[12];       /* 0x070; no static reader */
     Callback       unk_7C[4];       /* 0x07C Scene_RunFrame, Scene_DispatchActor, Scene_TestStepTrigger, func_801FC8F4 */
     /* 0x8C */ u32 zero;            /* 0x08C; null terminator */
-    Callback       handlers_90[15]; /* 0x090 D_801FCA10; D_801FCA1C at +0x0C */
+    Callback       handlers_90[15]; /* 0x090 D_801FCA10; g_SceneStateRoutines at +0x0C */
     u8             table_CC[16];    /* 0x0CC D_801FCA4C */
     u8             table_DC[8];     /* 0x0DC D_801FCA5C */
     u8             pairs[16][2];    /* 0x0E4 D_801FCA64/D_801FCA65 */
@@ -163,7 +163,8 @@ extern s8                D_801FC9E8;
 extern s8                D_801FC9E9;
 extern s8                D_801FC9EC[];
 extern Callback          D_801FCA10[];
-extern Callback          D_801FCA1C[];
+/* D_801FCA1C */
+extern Callback          g_SceneStateRoutines[];
 extern u8                D_801FCA4C[];
 extern u8                D_801FCA5C[];
 extern u8                D_801FCA64[];

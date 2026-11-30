@@ -249,7 +249,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801F7A60 */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(D_801FE294, g_ScenarioState.state_04);
+    SYS_DISPATCH_BYTE(g_SceneStateRoutines, g_ScenarioState.state_04);
 }
 
 MATCH void func_801F7A9C(void) {

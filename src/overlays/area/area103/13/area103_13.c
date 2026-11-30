@@ -684,7 +684,7 @@ MATCH void func_801F4E70(s32 frame) {
 
 /* func_801F4F00 */
 MATCH void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(D_801F5A28, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaStepRoutines, SELF(Actor)->header.step);
 }
 
 MATCH void func_801F4F44(void) {

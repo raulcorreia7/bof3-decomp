@@ -7,7 +7,8 @@
 #include "overlays/area/worlds/world02.h"
 
 #define g_CurrentActor ((u8*)g_CurrentActor)
-extern u8 D_801F3EAC[];
+/* D_801F3EAC */
+extern u8 g_AreaStepRoutines[];
 
 /* The cell the scene-flag pair selects. */
 extern Cell2 D_801F4850[];

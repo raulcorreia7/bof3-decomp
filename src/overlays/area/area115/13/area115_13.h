@@ -17,7 +17,8 @@ extern FishingLocationRow D_801F4F30[2];
 extern u8                 D_801F4F3C[]; /* the "Manillo" text at +0x10 */
 extern Callback           D_801F4F48[];
 extern Callback           D_801F4F5C[];
-extern Callback           D_801F4F74[];
+/* D_801F4F74 */
+extern Callback           g_AreaSubStepRoutines[];
 extern u8                 D_801F4F84[]; /* one four-byte sprite cell per id: w, h, u0, v0 */
 #define AREA_HUD_SPRITE_CELLS D_801F4F84
 extern WorldMapMarker D_801F4FDC[6];
@@ -33,5 +34,8 @@ void Area_Update(void);
 /* The value of area update step in the shared Area_Update body. */
 
 #include "overlays/area/shared/world_cloud.h"
+
+/* D_801F4F64 */
+extern Callback g_AreaStepRoutines[];
 
 #endif

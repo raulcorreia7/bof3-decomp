@@ -1130,7 +1130,7 @@ MATCH bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 l
 
 /* func_801FA998 */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(D_801FE678, g_ScenarioState.state_04);
+    SYS_DISPATCH_BYTE(g_SceneStateRoutines, g_ScenarioState.state_04);
 }
 
 /* func_801FA9D4 */

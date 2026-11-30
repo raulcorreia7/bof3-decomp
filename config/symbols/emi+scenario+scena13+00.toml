@@ -33,5 +33,6 @@ Party_ReplaceWithRyuReiGarr = { addr = 0x801FBDD8, type = "func", source = "Remo
 Scene_JoinRei = { addr = 0x801FBE98, type = "func", source = "joins Rei to the party and restages the party palettes" }
 Scene_JoinGarr = { addr = 0x801FBEC0, type = "func", source = "joins Garr to the party and restages the party palettes" }
 g_SceneEntityDispatch = { addr = 0x801FBEF0, source = "scenario entity dispatch table" }
+g_SceneStateRoutines = { addr = 0x801FBF54, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801FBFB8, source = "scenario actor dispatch table" }
 D_801FBFEC = { addr = 0x801FBFEC, type = "u8", size = 0x1, source = "A byte the scene handlers store and reload." }

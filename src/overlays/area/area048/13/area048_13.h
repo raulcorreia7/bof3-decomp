@@ -11,7 +11,8 @@ extern u8  D_8014686B;
 extern u8  D_801F4D5C[];
 extern u8  D_801F4D5D[];
 extern u8  D_801F4D5E[];
-extern u8  D_801F4D68[];
+/* D_801F4D68 */
+extern u8  g_AreaModeRoutines[];
 extern u8  D_801F4D78[];
 extern u8  D_801F4D79[];
 /* The vertex triplets the curtain projects: x, y and z bytes, four per quad. */

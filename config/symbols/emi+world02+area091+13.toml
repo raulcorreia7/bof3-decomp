@@ -9,3 +9,4 @@ Area_AnswerMasterFarewell = { addr = 0x801F2CE4, type = "func", source = "Answer
 Area_AnswerMasterFarewell_801F2D28 = { addr = 0x801F2D28, type = "func", source = "Second copy of the answer callback for MSG_AREA091_MASTER_FAREWELL." }
 Area_RunSubStep = { addr = 0x801F2D6C, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_StartMasterEvent = { addr = 0x801F35BC, type = "func", source = "Scene event mode SCENE_EVENT_MASTER" }
+g_AreaSubStepRoutines = { addr = 0x801F3B44, source = "table of Area_RunSubStep" }

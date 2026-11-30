@@ -43,5 +43,7 @@ Party_JoinRyuNinaReiAdult = { addr = 0x801FE800, type = "func", source = "Emptie
 Party_LoadAndJoinRyuNinaReiAdult = { addr = 0x801FE840, type = "func", source = "Loads the adult Ryu, Nina and Rei archives and joins them." }
 Party_RemoveGarr = { addr = 0x801FE874, type = "func", source = "Removes Garr from the party." }
 g_SceneEntityDispatch = { addr = 0x801FE894, source = "scenario entity dispatch table" }
+g_SceneActorStepRoutines = { addr = 0x801FE8D8, source = "table of Scene_RunActorStep" }
+g_SceneStateRoutines = { addr = 0x801FE970, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801FE9C0, source = "scenario actor dispatch table" }
 D_801FEA6C = { addr = 0x801FEA6C, type = "u8", size = 0x1, source = "A byte the scene handlers store and reload." }

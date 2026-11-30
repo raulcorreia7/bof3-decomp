@@ -59,7 +59,8 @@ extern Callback D_801FCF94[];
 extern Callback D_801FCFA0[];
 extern Callback D_801FCFAC[];
 extern Callback D_801FCFD4[];
-extern Callback D_801FCFE0[];
+/* D_801FCFE0 */
+extern Callback g_SceneStateRoutines[];
 
 /* D_801FD00C */
 

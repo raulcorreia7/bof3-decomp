@@ -22,7 +22,7 @@ segments:
     subsegments:
       - [0x2B8, bin, D_800C1AB8]
       - [0x2C4, bin, D_800C1AC4]
-      - [0x2CC, bin, D_800C1ACC]
-      - [0x2FC, bin, D_800C1AFC]
-      - [0x314, bin, D_800C1B14]
+      - [0x2CC, bin, g_BossModeRoutines]
+      - [0x2FC, bin, g_BossStepRoutines]
+      - [0x314, bin, g_BossEnemyScriptRoutines]
   - [0x320]

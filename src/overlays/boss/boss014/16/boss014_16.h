@@ -11,7 +11,8 @@
 extern u8       D_800C1B28[];
 extern u16      D_800C1B34[];
 extern u16      D_800C1B3C[];
-extern Callback D_800C1B44[];
+/* D_800C1B44 */
+extern Callback g_BossModeRoutines[];
 extern Callback D_800C1B80[];
 extern Callback D_800C1BB0[];
 
@@ -20,5 +21,8 @@ extern Callback D_800C1BB0[];
 /* The enemy-work mode dispatch each installer publishes at unk_E4. */
 /* func_800C18A0 */
 void Boss_EnemyScriptMode(s32 mode);
+
+/* D_800C1B74 */
+extern Callback g_BossEnemyScriptRoutines[];
 
 #endif

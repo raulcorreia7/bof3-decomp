@@ -8,6 +8,7 @@
 
 extern u8 D_80144EA0[];
 extern u8 D_80144EA1;
-extern u8 D_801F3898[];
+/* D_801F3898 */
+extern u8 g_AreaSubStepRoutines[];
 
 #endif

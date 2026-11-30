@@ -17,7 +17,8 @@ extern u32 D_801F6C00;
 
 extern TriangleOffset D_801FE38C[];
 extern Callback       D_801FE3E0[];
-extern Callback       D_801FE3EC[];
+/* D_801FE3EC */
+extern Callback       g_SceneStateRoutines[];
 extern u8             D_801FE430[4];
 
 #define SCENE_SPARK_COUNT 32

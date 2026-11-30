@@ -22,8 +22,8 @@ segments:
     subsegments:
       - [0x410, bin, g_BossEnemyScript]
       - [0x41C, bin, g_BossEnemyActions]
-      - [0x424, bin, D_800C1C24]
+      - [0x424, bin, g_BossModeRoutines]
       - [0x454, bin, D_800C1C54]
       - [0x460, bin, D_800C1C60]
-      - [0x490, bin, D_800C1C90]
+      - [0x490, bin, g_BossEnemyScriptRoutines]
   - [0x49C]

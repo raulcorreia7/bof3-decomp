@@ -10,7 +10,8 @@
  * is a byte cursor, so this image views it as the record it addresses. */
 #define g_ScriptWorkRecord ((Actor*)g_ScriptWorkRecord)
 
-extern u8 D_801F3824[];
+/* D_801F3824 */
+extern u8 g_AreaModeRoutines[];
 
 void Area_DrawLightPillar(s32* pos);
 

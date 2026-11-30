@@ -11,7 +11,8 @@
 
 /* The step handler bank. */
 extern u8                  D_801F412C[];
-extern Callback            D_801F4138[];
+/* D_801F4138 */
+extern Callback            g_AreaStepRoutines[];
 /* The cone's ring radii, ring heights and the per-copy depth rows. */
 extern u8                  D_801F4150[];
 extern u8                  D_801F415C[];

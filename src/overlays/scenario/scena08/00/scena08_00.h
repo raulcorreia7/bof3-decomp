@@ -21,7 +21,8 @@ extern u32      D_801F6C00;
 /* D_801FE894 */
 extern Callback D_801FE8A0[];
 extern Callback D_801FE8D0[];
-extern Callback D_801FE8D8[];
+/* D_801FE8D8 */
+extern Callback g_SceneActorStepRoutines[];
 extern Callback D_801FE8E4[];
 
 /* A billboard row of the sprite work table: the world point it stands on, its shade and its size word. */
@@ -60,7 +61,8 @@ extern Callback D_801FE910[];
 
 extern Callback D_801FE938[];
 extern Callback D_801FE964[];
-extern Callback D_801FE970[];
+/* D_801FE970 */
+extern Callback g_SceneStateRoutines[];
 extern u8       D_801FE9A0[];
 /* D_801FE9C0 */
 extern u16      D_801FE9EC[];

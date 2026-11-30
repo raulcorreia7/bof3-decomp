@@ -286,7 +286,7 @@ MATCH void Area_StartPaletteAnimation_801F39B4(void) {
 
 /* func_801F3A24 */
 MATCH void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(D_801F43EC, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F3A68(void) {

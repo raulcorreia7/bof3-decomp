@@ -7,3 +7,4 @@ Area_AnswerPickScript = { addr = 0x801F2CB4, type = "func", source = "choice sel
 Area_AnswerPickScript_801F2DA4 = { addr = 0x801F2DA4, type = "func", source = "choice selects the script variable value" }
 Area_AnswerPickScript_801F2DE4 = { addr = 0x801F2DE4, type = "func", source = "choice selects the script variable value" }
 Area_RunSubStep = { addr = 0x801F2E24, type = "func", source = "dispatch table indexed by the actor unk_04" }
+g_AreaSubStepRoutines = { addr = 0x801F4C7C, source = "table of Area_RunSubStep" }

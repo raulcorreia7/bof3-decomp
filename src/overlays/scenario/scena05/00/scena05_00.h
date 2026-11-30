@@ -23,11 +23,13 @@
 extern u32 D_801F6C00;
 /* D_801FD5A8 */
 
-extern Callback D_801FD5B4[];
+/* D_801FD5B4 */
+extern Callback g_SceneActorModeRoutines[];
 extern u8       D_801FD5C0[];
 
 extern Callback D_801FD5DC[];
-extern Callback D_801FD5E8[];
+/* D_801FD5E8 */
+extern Callback g_SceneStateRoutines[];
 /* D_801FD644 */
 
 extern u8 D_801FD668;

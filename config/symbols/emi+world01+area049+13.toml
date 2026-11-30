@@ -4,3 +4,4 @@ Area_FindFreeWorkRow = { addr = 0x801178C4, type = "func", source = "Finds the f
 Area_RunStep = { addr = 0x80117A30, type = "func", source = "body runs the table the task mode or step selects" }
 Area_RunStep2 = { addr = 0x80117BF4, type = "func", source = "body runs the table the task mode or step selects" }
 Area_AdvanceActorStepOp = { addr = 0x80117C38, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+g_AreaStepRoutines = { addr = 0x801181AC, source = "table of Area_RunStep" }
