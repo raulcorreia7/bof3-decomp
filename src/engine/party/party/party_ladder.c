@@ -1,0 +1,245 @@
+/* The party ladder transit: up and down. */
+#include "engine/game/00/game_00.h"
+
+/* func_801B78B4 */
+/* Runs the ladder transit for the actor's climb direction. */
+MATCH void Party_LadderTransitRun(void) {
+    g_Game.current->u.field.mode.unsigned_value = 3;
+    g_PartyLadderTransits[SELF(Actor)->unk_03]();
+}
+
+/* func_801B790C */
+/* Runs the up-ladder sub-step the actor's unk_04 selects. */
+MATCH void Party_LadderUpRun(void) {
+    Callback handler = g_PartyLadderUpStepRoutines[SELF(Actor)->unk_04];
+    handler();
+}
+
+/* func_801B7950 */
+/* Grabs the ladder and starts the climb. */
+MATCH void Party_LadderUpGrab(void) {
+    Actor* work;
+
+    Area_ClimbStartGrab();
+    work = SELF(Actor);
+    work->unk_04++;
+}
+
+/* func_801B7988 */
+/* Climbs the actor up out of the area and requests the area change. */
+MATCH void Party_LadderUpLeave(void) {
+    u16 next;
+
+    next = COORD_INT(SELF(Actor)->pos.z);
+    next += 0x10;
+    COORD_INT(SELF(Actor)->pos.z) = next;
+    if ((s16)next > Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) + 0x200)
+        g_GameStateIndex = GAME_REQUEST_AREA_CHANGE;
+    Script_AnimStepLoop();
+}
+
+/* func_801B79F8 */
+/* Places the actor below the ground at the ladder foot, ready to climb up. */
+MATCH void Party_LadderUpEnter(void) {
+    COORD_INT(SELF(Actor)->pos.z) = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) - 0x200;
+    SELF(Actor)->pos.x.fixed -= g_FacingOffsets[SELF(Actor)->direction].x * ((SELF(Actor)->voice_flags.scene_flag + 1) << 5);
+    SELF(Actor)->pos.y.fixed -= g_FacingOffsets[SELF(Actor)->direction].y * ((SELF(Actor)->voice_flags.scene_flag + 1) << 5);
+    if (SELF(Actor)->direction == FACING_LEFT) {
+        Script_Request(0x3C);
+    } else {
+        Script_Request(0x3D);
+    }
+    if (SELF(Actor)->unk_05 != 0) {
+        Actor_SetSemiTransparent();
+        SELF(Actor)->tint.steps.delta.r = -0x80;
+        SELF(Actor)->tint.steps.delta.g = -0x80;
+        SELF(Actor)->tint.steps.delta.b = -0x80;
+        SELF(Actor)->tint.bytes.flags   = 1;
+        SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
+        SELF(Actor)->unk_04 = 3;
+    } else {
+        SELF(Actor)->unk_04 = 4;
+    }
+}
+
+/* func_801B7B54 */
+/* Raises the actor up the ladder to the dismount height. */
+MATCH void Party_LadderUpClimb(void) {
+    u16 next;
+
+    next = COORD_INT(SELF(Actor)->pos.z);
+    next += 0x10;
+    FIELD(u16, g_Self, 0x3Eu) = next;
+    if ((s16)next >= Area_HeightRead(D_80146264, D_80146268) - g_AreaClimbHeightOffsets[g_Game.current->chr.character_id]) {
+        Area_ClimbDismountBegin();
+        SELF(Actor)->unk_04++;
+    } else {
+        Script_AnimStepLoop();
+    }
+}
+
+/* func_801B7C10 */
+MATCH void Party_LadderUpDismount(void) {
+    if (Area_ClimbDismountRise() & BYTE_MASK) {
+        SELF(Actor)->unk_04++;
+    }
+}
+
+/* func_801B7C58 */
+/* Begins stepping off the ladder. */
+MATCH void Party_LadderUpExitBegin(void) {
+    if (Area_ClimbDismountExitBegin() & BYTE_MASK) {
+        SELF(Actor)->unk_04++;
+    }
+}
+
+/* func_801B7CA0 */
+/* Steps off the ladder, then clears the entry flag. */
+MATCH void Party_LadderUpExit(void) {
+    if ((Area_ClimbDismountExit() & BYTE_MASK) && (SELF(Actor)->unk_05 == 0)) {
+        g_AreaWalkFlags &= ~AREA_WALK_ENTRY_ACTIVE;
+    }
+}
+
+/* func_801B7D00 */
+/* Runs the down-ladder sub-step the actor's unk_04 selects. */
+MATCH void Party_LadderDownRun(void) {
+    g_PartyLadderDownStepRoutines[SELF(Actor)->unk_04]();
+}
+
+/* func_801B7D44 */
+/* Starts the approach to the ladder top and marks the area entry active. */
+MATCH void Party_LadderDownApproachBegin(void) {
+    Area_ClimbMountApproachBegin();
+    g_AreaWalkFlags |= AREA_WALK_ENTRY_ACTIVE;
+    SELF(Actor)->unk_04 = 1;
+}
+
+/* func_801B7D84 */
+/* Walks the actor to the ladder top. */
+MATCH void Party_LadderDownApproach(void) {
+    if (Area_ClimbMountApproach() & BYTE_MASK) {
+        SELF(Actor)->unk_04 = 2;
+    }
+}
+
+/* func_801B7DC0 */
+MATCH void Party_LadderDownTurn(void) {
+    if (Area_ClimbMountTurn() & BYTE_MASK) {
+        SELF(Actor)->unk_04 = 3;
+    }
+}
+
+/* func_801B7DFC */
+MATCH void Party_LadderDownTurnWait(void) {
+    if (Area_ClimbMountTurnWait() & BYTE_MASK) {
+        SELF(Actor)->unk_04 = 4;
+    }
+}
+
+/* func_801B7E38 */
+MATCH void Party_LadderDownLower(void) {
+    if (Area_ClimbMountLower() & BYTE_MASK) {
+        SELF(Actor)->unk_04 = 5;
+    }
+}
+
+/* func_801B7E74 */
+/* Climbs the actor down out of the area and requests the area change. */
+MATCH void Party_LadderDownLeave(void) {
+    u16 next;
+
+    next = COORD_INT(SELF(Actor)->pos.z);
+    next -= 0x10;
+    FIELD(u16, g_Self, 0x3Eu) = next;
+    if ((s16)next < Area_HeightRead(D_80146264, D_80146268) - 0x200)
+        g_GameStateIndex = GAME_REQUEST_AREA_CHANGE;
+    Script_AnimStepLoop();
+}
+
+/* func_801B7EF0 */
+/* Places the actor above the ground at the ladder top, ready to climb down. */
+MATCH void Party_LadderDownEnter(void) {
+    s32 value;
+
+    COORD_INT(SELF(Actor)->pos.z) = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) + 0x200;
+    value                         = 0x3D;
+    if (SELF(Actor)->direction == FACING_RIGHT) {
+        value = 0x3C;
+    }
+    Script_Request(value);
+    if (SELF(Actor)->unk_05 != 0) {
+        Actor_SetSemiTransparent();
+        SELF(Actor)->tint.steps.delta.r = -0x80;
+        SELF(Actor)->tint.steps.delta.g = -0x80;
+        SELF(Actor)->tint.steps.delta.b = -0x80;
+        SELF(Actor)->tint.bytes.flags   = 1;
+        SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
+        SELF(Actor)->unk_04 = 7;
+    } else {
+        SELF(Actor)->unk_04 = 8;
+    }
+}
+
+/* func_801B7FE0 */
+/* Lowers the actor down the ladder to the ground. */
+MATCH void Party_LadderDownDescend(void) {
+    Actor* work;
+    Actor* store;
+    s16    value;
+    u8     arg;
+
+    work = SELF(Actor);
+    COORD_INT(work->pos.z) -= 16;
+    if ((s16)COORD_INT(work->pos.z) < Area_HeightRead(work->pos.x.fixed, work->pos.y.fixed)) {
+        value                   = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
+        store                   = SELF(Actor);
+        store->timer            = 2;
+        COORD_INT(store->pos.z) = value;
+        SELF(Actor)->unk_0A     = 0;
+        Script_Request((SELF(Actor)->direction == FACING_RIGHT) ? 7 : 1);
+        SELF(Actor)->unk_04 = 9;
+    }
+    Script_AnimStepLoop();
+}
+
+/* func_801B80B4 */
+/* Steps the dismount frames, then returns the actor to mode 1. */
+MATCH void Party_LadderDownDismount(void) {
+    s32 next_step;
+
+    SELF(Actor)->timer = (SELF(Actor)->timer - 1);
+    if (SELF(Actor)->timer != 0) {
+        return;
+    }
+    SELF(Actor)->unk_0A = (SELF(Actor)->unk_0A + 1);
+    if (SELF(Actor)->direction == FACING_RIGHT) {
+        next_step = 7;
+        next_step -= SELF(Actor)->unk_0A;
+    } else {
+        next_step = SELF(Actor)->unk_0A;
+        next_step += 1;
+    }
+    Script_Request(next_step);
+    if (SELF(Actor)->unk_0A == 4) {
+        if (SELF(Actor)->unk_05 == 0) {
+            g_AreaWalkFlags &= ~AREA_WALK_ENTRY_ACTIVE;
+        }
+        SELF(Actor)->timer       = 0;
+        SELF(Actor)->unk_0A      = 0;
+        SELF(Actor)->header.mode = 1;
+        ACTOR_CLEAR_STEP();
+        SELF(Actor)->unk_03 = 0;
+        SELF(Actor)->unk_04 = 0;
+    } else {
+        SELF(Actor)->timer = 2;
+    }
+}
+
+/* func_801B81EC */
+/* Waits for the fade-in to end, then advances the ladder sub-step. */
+MATCH void Party_LadderWaitFadeIn(void) {
+    if (func_801C27E0(8) & BYTE_MASK) {
+        SELF(Actor)->unk_04++;
+    }
+}

@@ -1,0 +1,297 @@
+/* The party cell walk and the fall through. */
+#include "engine/game/00/game_00.h"
+
+/* func_801B870C */
+/* Runs the cell walk sub-step the actor's unk_03 selects, then advances the animation. */
+MATCH void Party_CellWalkRun(void) {
+    /* INFERRED: g_Game.current is an untyped work record in this TU. Offset 0x12B is a u8 flag (also written by Area_ClimbDismountExit). Promotion to a named field needs a proven struct owner/layout from callers, strides, and field accesses. */
+    g_Game.current->u.field.mode.unsigned_value = 5;
+    g_PartyCellWalkStepRoutines[SELF(Actor)->unk_03]();
+    Script_AnimStepLoop();
+}
+
+/* func_801B876C */
+/* Stores the actor's facing as its walk direction and sets the run speed index. */
+MATCH void Party_CellWalkStart(void) {
+    SELF(Actor)->timer                             = 0;
+    SELF(Actor)->param.unk_0B                      = SELF(Actor)->direction;
+    g_Game.current->u.field.counter.unsigned_value = 4;
+    SELF(Actor)->unk_03                            = 1;
+}
+
+/* func_801B87B8 */
+/* Walks the actor by the pad direction until its footprint is clear of the cell, or hands over to the jump. */
+MATCH void Party_CellWalkMove(void) {
+    Actor* work;
+
+    if (SELF(Actor)->timer == 0) {
+        if (Area_CellTestCorners(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->voice_flags.scene_flag, 0xD0, 0) & BYTE_MASK) {
+            Party_CellWalkEnd();
+            return;
+        }
+        func_801B8A9C();
+        if (func_801B8D18() & BYTE_MASK) {
+            Script_Request(SELF(Actor)->direction);
+            SELF(Actor)->header.step = PARTY_MOVE_STEP_JUMP;
+            SELF(Actor)->unk_03      = 0;
+            return;
+        }
+        if ((func_801B9598() & BYTE_MASK) == 0) {
+            work            = SELF(Actor);
+            work->direction = (work->direction + 1);
+            func_801B9598();
+        }
+        switch (g_PadStates[0].held & INPUT_DIRECTIONAL) {
+            case PADLup:
+                SELF(Actor)->param.unk_0B = 0;
+                break;
+            case PADLup | PADLright:
+                SELF(Actor)->param.unk_0B = 1;
+                break;
+            case PADLright:
+                SELF(Actor)->param.unk_0B = 2;
+                break;
+            case PADLright | PADLdown:
+                SELF(Actor)->param.unk_0B = 3;
+                break;
+            case PADLdown:
+                SELF(Actor)->param.unk_0B = 4;
+                break;
+            case PADLdown | PADLleft:
+                SELF(Actor)->param.unk_0B = 5;
+                break;
+            case PADLleft:
+                SELF(Actor)->param.unk_0B = 6;
+                break;
+            case PADLleft | PADLup:
+                SELF(Actor)->param.unk_0B = 7;
+                break;
+        }
+        Script_Request((SELF(Actor)->param.unk_0B + 8) & BYTE_MASK);
+        Area_RunWalk();
+    }
+    SELF(Actor)->timer -= 1;
+    Actor_MovementUpdate();
+    Script_AnimStepLoop();
+}
+
+/* func_801B8A0C */
+/* Returns the actor to mode 1, facing its stored walk direction. */
+MATCH void Party_CellWalkEnd(void) {
+    Actor* work;
+
+    g_Game.current->u.field.counter.value = 3;
+    work                                  = SELF(Actor);
+    work->direction                       = work->param.unk_0B;
+    Script_Request(SELF(Actor)->direction);
+    g_Game.current->u.field.mode.value = 0;
+    SELF(Actor)->header.mode           = 1;
+    SELF(Actor)->header.step           = 0;
+    SELF(Actor)->unk_03                = 0;
+}
+
+MATCH void func_801B8A9C(void) {
+    s16 vals[2];
+    u8  route;
+    /* FAKE: retail keeps the direction counter in s2. */
+    FAKE_REG(s32, count, "s2");
+    /* FAKE: retail keeps the step count in v1. */
+    FAKE_REG(s32, steps, "v1");
+    s32 word;
+    /* FAKE: retail keeps the work-area pointer in a1. */
+    FAKE_REG(Actor*, work, "a1");
+    s32        pos_x;
+    s32        pos_y;
+    u8         index_copy;
+    const s32* px;
+    s32*       py;
+    s32        found;
+    s32        iter;
+
+    count = 0;
+loop_top:
+    work  = SELF(Actor);
+    route = count;
+    route = (work->direction + route) & 0x7;
+    word  = FIELD(u32, work, 0x70u);
+    pos_x = work->pos.x.fixed + g_FacingStepOffsets[route].x * (steps = (word & BYTE_MASK) + 1);
+    pos_y = work->pos.y.fixed + g_FacingStepOffsets[route].y * steps;
+    if ((Game_TestPlacement(pos_x, pos_y, (u8)word, COORD_INT(SELF(Actor)->pos.z)) & BYTE_MASK) != 0u ||
+        (Area_CellTestCorners(pos_x, pos_y, SELF(Actor)->voice_flags.scene_flag, 0xD0, 0) & BYTE_MASK) == 0u) {
+        count++;
+        if (count < 8) {
+            goto loop_top;
+        }
+        found   = 1;
+        route   = SELF(Actor)->direction;
+        vals[0] = COORD_INT(SELF(Actor)->pos.z);
+        for (iter = 0; iter < 4; iter++) {
+            index_copy = iter * 2 + 1;
+            px         = &g_FacingStepOffsets[(index_copy & BYTE_MASK)].x;
+            py         = &g_FacingStepY[(index_copy & BYTE_MASK) * 2];
+            if ((func_801B8C64(SELF(Actor)->pos.x.fixed + *px, SELF(Actor)->pos.y.fixed + *py, &vals[found], 1) & BYTE_MASK) != 0u) {
+                found++;
+            }
+            if (found == 2) {
+                /* FAKE: the block steers regalloc */
+                do {
+                    found = 1;
+                    if (vals[1] < vals[0]) {
+                        vals[0] = vals[1];
+                        route   = index_copy;
+                    }
+                } while (0);
+            }
+        }
+    }
+    SELF(Actor)->direction = route;
+}
+
+MATCH bool func_801B8C64(s32 pos_x, s32 pos_y, s16* distance_out, s32 probe_mode) {
+    s16 value;
+
+    value         = Area_HeightReadStep(pos_x, pos_y, probe_mode & BYTE_MASK);
+    *distance_out = value;
+    if (SP_REF(u8, 0x0u) != 0 && value >= 0x41 && COORD_INT(SELF(Actor)->pos.z) < Area_HeightRead(pos_x, pos_y)) {
+        return 0;
+    }
+    *distance_out = Area_HeightRead(pos_x, pos_y);
+    return 1;
+}
+
+/* Scratch byte 0: nonzero while the current route probe is active. */
+
+MATCH bool func_801B8D18(void) {
+    s16 value;
+    s32 x;
+    s32 y;
+
+    if (SELF(Actor)->voice_flags.scene_flag == 0) {
+        if (SELF(Actor)->direction == FACING_RIGHT) {
+            if (COORD_FRAC(SELF(Actor)->pos.x) != 0) {
+                return false;
+            }
+            x     = SELF(Actor)->pos.x.fixed + COORD_HALF;
+            y     = SELF(Actor)->pos.y.fixed & 0xFFFF0000;
+            value = Area_HeightReadStep(x, y, 3);
+            if (g_ScratchPad.cells.bytes[0] == 0 || value < 0x41) {
+                return false;
+            }
+            if (COORD_FRAC(SELF(Actor)->pos.y) != 0) {
+                value = Area_HeightReadStep(x, y + 0x8000, 3);
+                if (g_ScratchPad.cells.bytes[0] == 0 || value < 0x41) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        if (SELF(Actor)->direction == FACING_DOWN) {
+            if (COORD_FRAC(SELF(Actor)->pos.y) != 0) {
+                return false;
+            }
+            x     = SELF(Actor)->pos.x.fixed & 0xFFFF0000;
+            y     = SELF(Actor)->pos.y.fixed + COORD_HALF;
+            value = Area_HeightReadStep(x, y, 5);
+            if (g_ScratchPad.cells.bytes[0] == 0 || value < 0x41) {
+                return false;
+            }
+            if (COORD_FRAC(SELF(Actor)->pos.x) != 0) {
+                value = Area_HeightReadStep(x + 0x8000, y, 5);
+                if (g_ScratchPad.cells.bytes[0] == 0 || value < 0x41) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    if (SELF(Actor)->direction == FACING_RIGHT) {
+        if (COORD_FRAC(SELF(Actor)->pos.x) == 0) {
+            return false;
+        }
+        x     = SELF(Actor)->pos.x.fixed + TO_COORD(1);
+        y     = SELF(Actor)->pos.y.fixed & 0xFFFF0000;
+        value = Area_HeightReadStep(x, y, 3);
+        if (g_ScratchPad.cells.bytes[0] == 0 || value < 0x41) {
+            return false;
+        }
+        y |= 32768;
+        value = Area_HeightReadStep(x, y, 3);
+        if (g_ScratchPad.cells.bytes[0] == 0 || value < 0x41) {
+            return false;
+        }
+        if (COORD_FRAC(SELF(Actor)->pos.y) == 0) {
+            value = Area_HeightReadStep(x, y - TO_COORD(1), 3);
+            if (g_ScratchPad.cells.bytes[0] == 0 || value < 0x41) {
+                return false;
+            }
+        }
+        return true;
+    }
+    if (SELF(Actor)->direction == FACING_DOWN) {
+        if (COORD_FRAC(SELF(Actor)->pos.y) == 0) {
+            return false;
+        }
+        x     = SELF(Actor)->pos.x.fixed & 0xFFFF0000;
+        y     = SELF(Actor)->pos.y.fixed + TO_COORD(1);
+        value = Area_HeightReadStep(x, y, 5);
+        if (g_ScratchPad.cells.bytes[0] == 0 || value < 0x41) {
+            return false;
+        }
+        x |= 32768;
+        value = Area_HeightReadStep(x, y, 5);
+        if (g_ScratchPad.cells.bytes[0] == 0 || value < 0x41) {
+            return false;
+        }
+        if (COORD_FRAC(SELF(Actor)->pos.x) == 0) {
+            value = Area_HeightReadStep(x - TO_COORD(1), y, 3);
+            if (g_ScratchPad.cells.bytes[0] == 0 || value < 0x41) {
+                return false;
+            }
+        }
+        return true;
+    }
+    return false;
+}
+
+/* func_801B9048 */
+/* Runs the fall sub-step the actor's unk_03 selects. */
+MATCH void Party_FallThroughRun(void) {
+    g_Game.current->u.field.mode.unsigned_value = 6;
+    g_PartyFallThroughStepRoutines[SELF(Actor)->unk_03]();
+}
+
+/* func_801B90A0 */
+/* Plays the fall sound and requests the area link of the cell. */
+MATCH void Party_FallThroughStart(void) {
+    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
+    Area_RequestLinkAtCell(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y));
+    SELF(Actor)->vel.z = 0;
+    Script_Request(SELF(Actor)->direction);
+    SELF(Actor)->unk_03 = 1;
+}
+
+/* func_801B9100 */
+/* Spins the actor as it sinks and requests the area change once it is far below the ground. */
+MATCH void Party_FallThroughSpin(void) {
+    Actor* work;
+    s32    adjustment;
+    s16    distance;
+
+    work            = SELF(Actor);
+    work->direction = (work->direction + 1) & 0x7;
+    adjustment      = work->vel.z - 8;
+    COORD_INT(work->pos.z) += adjustment;
+    work->vel.z = adjustment;
+    Script_Request(SELF(Actor)->direction);
+    distance = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
+    if (distance - (s16)COORD_INT(SELF(Actor)->pos.z) >= 257) {
+        u8* state = &g_GameStateIndex;
+
+        if (*state != GAME_REQUEST_AREA_CHANGE) {
+            *state = GAME_REQUEST_AREA_CHANGE;
+            g_AreaWalkFlags |= 0x200;
+        }
+    }
+}
