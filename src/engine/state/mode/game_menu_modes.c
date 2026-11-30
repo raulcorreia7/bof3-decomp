@@ -5,7 +5,7 @@ MATCH void Game_ShopUpdate(void) {
     Callback* handlers;
     u16       state;
 
-    handlers = (Callback*)g_GameShopStepRoutines;
+    handlers = (Callback*)g_GameShopStepHandlers;
     state    = g_GameEntrySubstate;
     handlers[state]();
 }
@@ -70,7 +70,7 @@ MATCH void Game_FishingUpdate(void) {
     Callback* handlers;
     u16       state;
 
-    handlers = (Callback*)g_GameFishingStepRoutines;
+    handlers = (Callback*)g_GameFishingStepHandlers;
     state    = g_GameEntrySubstate;
     handlers[state]();
 }
@@ -157,7 +157,7 @@ MATCH void Game_ShisuUpdate(void) {
     Callback* handlers;
     u16       state;
 
-    handlers = (Callback*)g_GameShisuStepRoutines;
+    handlers = (Callback*)g_GameShisuStepHandlers;
     state    = g_GameEntrySubstate;
     handlers[state]();
 }

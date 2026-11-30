@@ -6,10 +6,10 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* Battle flag and the request hand-off these overlays toggle. */
-extern StepRoutines4 D_801EEC04;
+extern StepHandlers4 D_801EEC04;
 
 /* D_801EEC14 */
-extern StepRoutines4 g_BMagicRestTaskBStepRoutines;
+extern StepHandlers4 g_BMagicRestTaskBStepRoutines;
 extern MagicModule   g_BMagicModule;
 
 #endif

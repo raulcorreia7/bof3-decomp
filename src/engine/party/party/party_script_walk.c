@@ -4,7 +4,7 @@
 /* func_801B69C0 */
 /* Runs the handler of the actor's current step in mode 2. */
 MATCH void Party_RunMoveStep(void) {
-    g_PartyMoveStepRoutines[SELF(Actor)->header.step]();
+    g_PartyMoveStepHandlers[SELF(Actor)->header.step]();
 }
 
 /* func_801B6A04 */
@@ -13,7 +13,7 @@ MATCH void Party_ScriptWalkRun(void) {
     Actor* work;
 
     g_Game.current->status.field.flags.unsigned_value |= 4;
-    g_PartyScriptWalkStepRoutines[SELF(Actor)->unk_03]();
+    g_PartyScriptWalkStepHandlers[SELF(Actor)->unk_03]();
     work = SELF(Actor);
     if ((work->option_flags & ACTOR_OPT_WAIT_STREAM) == 0) {
         if (work->header.flags & ACTOR_FLAG_STEP_MOVE) {
@@ -217,7 +217,7 @@ MATCH void Party_AttachRun(void) {
 /* func_801B726C */
 /* Runs the fade-in sub-step the actor's unk_03 selects. */
 MATCH void Party_FadeInRun(void) {
-    g_PartyFadeInStepRoutines[SELF(Actor)->unk_03]();
+    g_PartyFadeInStepHandlers[SELF(Actor)->unk_03]();
 }
 
 /* func_801B72B0 */

@@ -42,8 +42,8 @@ typedef enum ActorScriptStage {
     ACTOR_SCRIPT_STAGE_SET_TARGET_POS      = 0x84, /* args: [sel] [type]; set SCRATCH_WORK to a position */
     ACTOR_SCRIPT_STAGE_CAMERA_SCROLL       = 0x85, /* advance the camera scroll to the held cell, ramp height */
     ACTOR_SCRIPT_STAGE_SET_RECORD_INDEX    = 0x86, /* args: [index]; pick the actor/game record, halt cursor */
-    ACTOR_SCRIPT_STAGE_TINT_DARK           = 0x87, /* tint-darken handler for the actor type (g_ScriptTintDarkenStepRoutines) */
-    ACTOR_SCRIPT_STAGE_TINT_LIGHT          = 0x88, /* tint-lighten handler for the actor type (g_ScriptTintLightenStepRoutines) */
+    ACTOR_SCRIPT_STAGE_TINT_DARK           = 0x87, /* tint-darken handler for the actor type (g_ScriptTintDarkenStepHandlers) */
+    ACTOR_SCRIPT_STAGE_TINT_LIGHT          = 0x88, /* tint-lighten handler for the actor type (g_ScriptTintLightenStepHandlers) */
     ACTOR_SCRIPT_STAGE_START_XA            = 0x89, /* args: [xa_id_u16]; SND_XAStartStream */
     ACTOR_SCRIPT_STAGE_SOUND_STUB          = 0x8A, /* args: [id_u16]; the empty sound stub func_80164020 */
     ACTOR_SCRIPT_STAGE_WAIT_XA_IDLE        = 0x8B, /* wait while the XA stream is not idle */

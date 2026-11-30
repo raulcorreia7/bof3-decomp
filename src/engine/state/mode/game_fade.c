@@ -3,7 +3,7 @@
 
 /* func_801A3594 */
 MATCH void Game_FadeDispatchWhite(void) {
-    g_GameFadeWhiteStepRoutines[SELF(Actor)->unk_04]();
+    g_GameFadeWhiteStepHandlers[SELF(Actor)->unk_04]();
 }
 
 /* func_801A35D8 */
@@ -39,7 +39,7 @@ MATCH void func_801A3648(void) {
 
 /* func_801A37D4 */
 MATCH void Game_FadeDispatchBlack(void) {
-    g_GameFadeBlackStepRoutines[SELF(Actor)->unk_04]();
+    g_GameFadeBlackStepHandlers[SELF(Actor)->unk_04]();
 }
 
 /* func_801A3818 */

@@ -3,7 +3,7 @@
 
 /* func_8019EAF4 */
 MATCH void Actor_FacingProbeRun(void) {
-    g_ActorFacingProbeModeRoutines[SELF(Actor)->header.mode]();
+    g_ActorFacingProbeModeHandlers[SELF(Actor)->header.mode]();
 }
 
 MATCH void func_8019EB38(void) {

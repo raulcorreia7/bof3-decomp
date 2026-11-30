@@ -6,7 +6,7 @@
 #include "overlays/bmagic/bmagic.h"
 #include "sys/exe.h"
 
-extern StepRoutines3 D_801EEC10;
+extern StepHandlers3 D_801EEC10;
 
 /* func_801EF3B0 */
 void Effect_SetFacingMatrix(void);

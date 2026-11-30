@@ -2,7 +2,7 @@
 
 #include "slus.h"
 
-const StepRoutines8 g_UIMessageStateStepRoutines = {{
+const StepHandlers8 g_UIMessageStateStepHandlers = {{
     UI_MessageRunScript,
     UI_MessageTickChoiceTimer,
     UI_MessageRunEnd,
@@ -13,7 +13,7 @@ const StepRoutines8 g_UIMessageStateStepRoutines = {{
     UI_MessageRunBoxEnd,
 }};
 
-const StepRoutines8 g_UIMessageChoiceStateStepRoutines = {{
+const StepHandlers8 g_UIMessageChoiceStateStepHandlers = {{
     UI_MessageWaitInput,
     UI_MessageOpenChoice,
     UI_MessageWaitChoiceReady,
@@ -24,7 +24,7 @@ const StepRoutines8 g_UIMessageChoiceStateStepRoutines = {{
     UI_MessageEndAfterChoice,
 }};
 
-const StepRoutines6 g_UIMessageScrollStateStepRoutines = {{
+const StepHandlers6 g_UIMessageScrollStateStepHandlers = {{
     UI_MessageClosePanel,
     UI_MessageWaitChoiceOpen,
     UI_MessageScrollChoice,
@@ -35,7 +35,7 @@ const StepRoutines6 g_UIMessageScrollStateStepRoutines = {{
 
 #include "slus.h"
 
-const StepRoutines6 g_UIMessageChoiceModeRoutines = {{
+const StepHandlers6 g_UIMessageChoiceModeHandlers = {{
     UI_MessageChoiceIdle,
     UI_MessageUpdateChoice,
     UI_MessageChoiceRampRun,
@@ -46,7 +46,7 @@ const StepRoutines6 g_UIMessageChoiceModeRoutines = {{
 
 #include "slus.h"
 
-const StepRoutines16 g_UIMessageStepRoutines = {{
+const StepHandlers16 g_UIMessageStepHandlers = {{
     UI_MessageAnswerSet0,
     UI_MessageAnswerSet1,
     UI_MessageAnswerSet2,
@@ -81,26 +81,26 @@ const MenuPanelFuncs g_UIPanels = {{
 
 #include "slus.h"
 
-const struct ModeRoutines3 g_UIMessagePanelModeRoutines  = {{
+const struct ModeHandlers3 g_UIMessagePanelModeHandlers  = {{
     UI_MessageUpdateWindow,
     UI_MessageUpdateChoicePanel,
     UI_MessageUpdatePresetPanel,
 }};
-const struct StepRoutines5 g_UIMessageWindowStepRoutines = {{
+const struct StepHandlers5 g_UIMessageWindowStepHandlers = {{
     UI_MessageOpenPanel,
     UI_MessageGrowPanel,
     UI_MessageDrawPanel,
     UI_MessageShrinkPanel,
     UI_PanelClose,
 }};
-const struct StepRoutines5 g_UIMessageChoiceStepRoutines = {{
+const struct StepHandlers5 g_UIMessageChoiceStepHandlers = {{
     UI_MessageOpenChoicePanel,
     UI_MessageGrowPanel,
     UI_MessageDrawChoicePanel,
     UI_MessageShrinkPanel,
     UI_MessageReleasePanel,
 }};
-const struct StepRoutines5 g_UIMessagePresetStepRoutines = {{
+const struct StepHandlers5 g_UIMessagePresetStepHandlers = {{
     UI_MessageOpenPresetPanel,
     UI_MessageGrowPanel,
     UI_MessageDrawPresetPanel,

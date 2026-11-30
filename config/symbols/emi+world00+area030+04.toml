@@ -179,7 +179,7 @@ Fishing_ActorsReset = { addr = 0x801E0A30, type = "func", source = "clears the f
 Fishing_CatchScore = { addr = 0x801E0ABC, type = "func", source = "score of one fish catch: the species row's maximum score (+0x12) scaled by length over the species maximum length (+0x0F), full score from the maximum length up" }
 Fishing_TotalScore = { addr = 0x801E0B6C, type = "func", source = "the player's fishing points: sums Fishing_CatchScore over the 32 g_FishingBestCatch lengths" }
 Fishing_RunFrame = { addr = 0x801E0BD0, type = "func", source = "runs the pond scene per-frame update chain (fish, camera, actors, scene draw); called by the fishing mode steps" }
-Fishing_RunShopStep = { addr = 0x801E0C20, type = "func", source = "calls Fishing_ShopRun as step 3 of g_GameFishingStepRoutines" }
+Fishing_RunShopStep = { addr = 0x801E0C20, type = "func", source = "calls Fishing_ShopRun as step 3 of g_GameFishingStepHandlers" }
 Fishing_RunSceneFrame = { addr = 0x801E0C40, type = "func", source = "runs the pond scene update and draw without the fish update; called while the engine waits for an archive or a window effect" }
 Fishing_SetDrawMode = { addr = 0x801E0C80, type = "func", source = "Sets the draw mode of one fishing graphic." }
 Fishing_DrawSprite = { addr = 0x801E0DCC, type = "func", source = "Draws a fishing panel sprite at the given position." }

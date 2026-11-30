@@ -49,6 +49,6 @@ MATCH void func_8015A7E8(void) {
             func_801A3A08();
             continue;
         }
-        g_ActorModeRoutines[SELF(Actor)->header.mode]((u8*)((i & BYTE_MASK) * ACTOR_SIZE + (u32)base));
+        g_ActorModeHandlers[SELF(Actor)->header.mode]((u8*)((i & BYTE_MASK) * ACTOR_SIZE + (u32)base));
     }
 }

@@ -58,7 +58,7 @@ MATCH void BMagic_NueStompEndWhenChildDone(void) {
 
 /* func_801EF01C */
 MATCH void BMagic_NueStompChildRun(void) {
-    StepRoutines11 handlers;
+    StepHandlers11 handlers;
 
     handlers = D_801EEC10;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -215,7 +215,7 @@ MATCH void func_801EF688(void) {
 
 /* func_801EF72C */
 MATCH void BMagic_NueStompJumpTask(void) {
-    StepRoutines3 handlers;
+    StepHandlers3 handlers;
 
     handlers = g_BMagicNueStompJumpStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);

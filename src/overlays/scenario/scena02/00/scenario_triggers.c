@@ -192,12 +192,12 @@ MATCH static void func_801FBC6C(void) {
     switch (g_ScenarioState.step) {
         case 0:
             UI_MessageStartArea(MSG_SCENA02_111);
-            g_GameStateIndex     = 2;
+            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
             g_ScenarioState.step = 1;
             break;
 
         case 1:
-            if (g_GameStateIndex != 2) {
+            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0] = 0;
                 goto reset;
             }
@@ -261,7 +261,7 @@ MATCH static void func_801FBC6C(void) {
                 if (g_ScriptVars[0] == 0x5C) {
                     D_8014865C           = -2;
                     D_80148698           = 1;
-                    g_GameEntryState     = 7;
+                    g_GameEntryState     = GAME_MODE_SHOP;
                     g_MenuStep.step      = 0;
                     D_80148699           = 0;
                     g_ScenarioState.step = 25;
@@ -274,17 +274,17 @@ MATCH static void func_801FBC6C(void) {
             break;
 
         case 25:
-            if (g_GameStateIndex == 0) {
+            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 goto reset;
             }
             break;
 
         case 10:
-            if (g_GameStateIndex != 2) {
+            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 if (g_ScriptVars[0] == 0x5C) {
                     D_8014865C           = -2;
                     D_80148698           = 1;
-                    g_GameEntryState     = 7;
+                    g_GameEntryState     = GAME_MODE_SHOP;
                     g_MenuStep.step      = 0;
                     D_80148699           = 0;
                     g_ScenarioState.step = 25;

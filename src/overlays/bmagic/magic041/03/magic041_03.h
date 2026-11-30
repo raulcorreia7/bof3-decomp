@@ -5,13 +5,13 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern StepRoutines6 D_801EEC04;
+extern StepHandlers6 D_801EEC04;
 
 /* D_801EEC1C */
-extern StepRoutines3 g_BMagicBerserkRingStepRoutines;
+extern StepHandlers3 g_BMagicBerserkRingStepRoutines;
 
 /* D_801EEC28 */
-extern StepRoutines4 g_BMagicBerserkGlowStepRoutines;
+extern StepHandlers4 g_BMagicBerserkGlowStepRoutines;
 extern MagicModule   g_BMagicModule;
 
 /* func_801EF670 */

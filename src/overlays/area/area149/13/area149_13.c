@@ -207,7 +207,7 @@ MATCH void Area_SceneRunEvent(void) {
             break;
         case 2:
             g_ScriptVars[3]  = 0x20;
-            g_SceneEventMode = 0;
+            g_SceneEventMode = SCENE_EVENT_NONE;
             *step            = 0;
             Game_RequestAreaChange(AREA_ID_MYRIA_STATION_WORKERS, TO_COORD(40), TO_COORD(99), AREA_ENTRY_MAP_LOADING | FACING_UP);
             break;
@@ -237,7 +237,7 @@ MATCH void Area_SceneRunEvent(void) {
             break;
         case 12:
             g_ScriptVars[3]  = 0x20;
-            g_SceneEventMode = 0;
+            g_SceneEventMode = SCENE_EVENT_NONE;
             *step            = 0;
             Game_RequestAreaChange(AREA_ID_CAER_XHAN_LIFT_AREA, TO_COORD(10), TO_COORD(25), AREA_ENTRY_MAP_LOADING | FACING_UP);
             break;

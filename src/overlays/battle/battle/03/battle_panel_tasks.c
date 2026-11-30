@@ -11,7 +11,7 @@ MATCH void Battle_UpdatePanel(void) {
 
 /* func_801E90FC */
 MATCH void Battle_UpdatePartyPanel(void) {
-    StepRoutines3 handlers;
+    StepHandlers3 handlers;
 
     handlers = g_BattlePartyPanelStepRoutines;
     handlers.steps[BATTLE_PANEL_TASK->state]();
@@ -42,7 +42,7 @@ MATCH void Battle_HoldPartyPanel(void) {
 
 /* func_801E91FC */
 MATCH void Battle_UpdateMenuRowsPanel(void) {
-    StepRoutines3 handlers;
+    StepHandlers3 handlers;
 
     handlers = g_BattleMenuRowsPanelStepRoutines;
     handlers.steps[BATTLE_PANEL_TASK->state]();
@@ -115,7 +115,7 @@ MATCH void Battle_AnimatePanels(void) {
 }
 
 MATCH void func_801E943C(void) {
-    StepRoutines3 handlers;
+    StepHandlers3 handlers;
 
     handlers = D_801D0FB8;
     handlers.steps[BATTLE_PANEL_TASK->state]();
@@ -128,7 +128,7 @@ MATCH void func_801E949C(void) {
 }
 
 MATCH void func_801E94D0(void) {
-    StepRoutines3 handlers;
+    StepHandlers3 handlers;
 
     handlers = D_801D0FC4;
     handlers.steps[BATTLE_PANEL_TASK->state]();
@@ -272,7 +272,7 @@ MATCH void Battle_PlaceEnemyPanel(void) {
  */
 /* func_801E9B18 */
 MATCH void Battle_UpdateMemberPanel(void) {
-    StepRoutines3 handlers;
+    StepHandlers3 handlers;
     u16           flags;
     u32           offset;
     u32           slot;
@@ -533,7 +533,7 @@ MATCH void func_801EA59C(u8* counter, s16* budget_max, u32 unused_a, u32 unused_
 
 /* func_801EA650 */
 MATCH void Battle_UpdateEventPanel(void) {
-    StepRoutines3 handlers;
+    StepHandlers3 handlers;
     u8            index;
 
     handlers = g_BattleEventPanelStepRoutines;
@@ -576,7 +576,7 @@ MATCH void Battle_SlideOutEventPanel(void) {
 
 /* func_801EA7DC */
 MATCH void Battle_UpdateMessagePanel(void) {
-    StepRoutines4 table = g_BattleMessagePanelStepRoutines;
+    StepHandlers4 table = g_BattleMessagePanelStepRoutines;
 
     table.steps[g_UIPanelCurrent->state]();
 }

@@ -17,7 +17,7 @@ extern BattleEffect D_801EF9F4[];
 
 void func_801EF2FC(void);
 
-extern StepRoutines3 D_801EEC04;
+extern StepHandlers3 D_801EEC04;
 extern MagicModule   g_BMagicModule;
 
 #endif

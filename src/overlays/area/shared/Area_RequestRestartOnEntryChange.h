@@ -9,7 +9,7 @@ MATCH void Area_RequestRestartOnEntryChange(void) {
     u8     step;
 
     Actor_SetScreenOrigin();
-    if (g_GameEntryState != 1) {
+    if (g_GameEntryState != GAME_MODE_AREA_LOAD) {
         work = SELF(Actor);
         step = work->param.unk_0B;
         if (step == work->option_flags && g_GameStateIndex != GAME_REQUEST_AREA_CHANGE) {

@@ -7,7 +7,7 @@ MATCH void UI_PanelRunMode(void) {
     u8 index;
 
     index = g_UIPanelCurrent->mode;
-    g_UIPanelModeRoutines[index]();
+    g_UIPanelModeHandlers[index]();
 }
 
 /* func_8019959C */
@@ -18,7 +18,7 @@ MATCH void UI_PanelStepIdle(void) {
 /* func_801995A4 */
 /* Runs the menu panel step of its state, then draws its item list. */
 MATCH void UI_PanelRunMenu(void) {
-    g_UIPanelStepRoutines[g_UIPanelCurrent->state]();
+    g_UIPanelStepHandlers[g_UIPanelCurrent->state]();
     func_801999F8(g_UIPanelCurrent);
 }
 

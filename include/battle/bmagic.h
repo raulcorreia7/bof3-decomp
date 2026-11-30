@@ -12,7 +12,7 @@
  * byte. The rest of the head is per-module data measured from its own bytes. */
 typedef struct MagicModule {
     EMIModuleId   id;    /* 0x00; 0x144-0x1BF */
-    StepRoutines3 steps; /* 0x04 */
+    StepHandlers3 steps; /* 0x04 */
 } MagicModule;
 
 ASSERT_SIZE(MagicModule, 0x10);

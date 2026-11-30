@@ -8,104 +8,104 @@ typedef void (*Callback)(void);
 typedef void (*SceneActorCallback)(void* entity, void* scene_flags);
 typedef void (*ActorModeCallback)(void* actor);
 
-/* N step routines a task indexes by its step. A record, not a bare array: the dispatchers copy the
+/* N step handlers a task indexes by its step. A record, not a bare array: the dispatchers copy the
  * whole table to the stack before they index it, and an array gives no assignment that compiles to
  * that copy. */
-typedef struct StepRoutines2 {
+typedef struct StepHandlers2 {
     Callback steps[2];
-} StepRoutines2;
+} StepHandlers2;
 
-ASSERT_SIZE(StepRoutines2, 0x8);
+ASSERT_SIZE(StepHandlers2, 0x8);
 
-typedef struct StepRoutines3 {
+typedef struct StepHandlers3 {
     Callback steps[3];
-} StepRoutines3;
+} StepHandlers3;
 
-ASSERT_SIZE(StepRoutines3, 0xc);
+ASSERT_SIZE(StepHandlers3, 0xc);
 
-typedef struct StepRoutines4 {
+typedef struct StepHandlers4 {
     Callback steps[4];
-} StepRoutines4;
+} StepHandlers4;
 
-ASSERT_SIZE(StepRoutines4, 0x10);
+ASSERT_SIZE(StepHandlers4, 0x10);
 
-typedef struct StepRoutines5 {
+typedef struct StepHandlers5 {
     Callback steps[5];
-} StepRoutines5;
+} StepHandlers5;
 
-ASSERT_SIZE(StepRoutines5, 0x14);
+ASSERT_SIZE(StepHandlers5, 0x14);
 
-typedef struct StepRoutines6 {
+typedef struct StepHandlers6 {
     Callback steps[6];
-} StepRoutines6;
+} StepHandlers6;
 
-ASSERT_SIZE(StepRoutines6, 0x18);
+ASSERT_SIZE(StepHandlers6, 0x18);
 
-typedef struct StepRoutines7 {
+typedef struct StepHandlers7 {
     Callback steps[7];
-} StepRoutines7;
+} StepHandlers7;
 
-ASSERT_SIZE(StepRoutines7, 0x1c);
+ASSERT_SIZE(StepHandlers7, 0x1c);
 
-typedef struct StepRoutines8 {
+typedef struct StepHandlers8 {
     Callback steps[8];
-} StepRoutines8;
+} StepHandlers8;
 
-ASSERT_SIZE(StepRoutines8, 0x20);
+ASSERT_SIZE(StepHandlers8, 0x20);
 
-typedef struct StepRoutines9 {
+typedef struct StepHandlers9 {
     Callback steps[9];
-} StepRoutines9;
+} StepHandlers9;
 
-ASSERT_SIZE(StepRoutines9, 0x24);
+ASSERT_SIZE(StepHandlers9, 0x24);
 
-typedef struct StepRoutines10 {
+typedef struct StepHandlers10 {
     Callback steps[10];
-} StepRoutines10;
+} StepHandlers10;
 
-ASSERT_SIZE(StepRoutines10, 0x28);
+ASSERT_SIZE(StepHandlers10, 0x28);
 
-typedef struct StepRoutines11 {
+typedef struct StepHandlers11 {
     Callback steps[11];
-} StepRoutines11;
+} StepHandlers11;
 
-ASSERT_SIZE(StepRoutines11, 0x2c);
+ASSERT_SIZE(StepHandlers11, 0x2c);
 
-typedef struct StepRoutines12 {
+typedef struct StepHandlers12 {
     Callback steps[12];
-} StepRoutines12;
+} StepHandlers12;
 
-ASSERT_SIZE(StepRoutines12, 0x30);
+ASSERT_SIZE(StepHandlers12, 0x30);
 
-typedef struct StepRoutines16 {
+typedef struct StepHandlers16 {
     Callback steps[16];
-} StepRoutines16;
+} StepHandlers16;
 
-ASSERT_SIZE(StepRoutines16, 0x40);
+ASSERT_SIZE(StepHandlers16, 0x40);
 
-/* N mode routines a task indexes by its mode; copied to the stack like the step tables. */
-typedef struct ModeRoutines3 {
+/* N mode handlers a task indexes by its mode; copied to the stack like the step tables. */
+typedef struct ModeHandlers3 {
     Callback modes[3];
-} ModeRoutines3;
+} ModeHandlers3;
 
-ASSERT_SIZE(ModeRoutines3, 0xc);
+ASSERT_SIZE(ModeHandlers3, 0xc);
 
-typedef struct ModeRoutines4 {
+typedef struct ModeHandlers4 {
     Callback modes[4];
-} ModeRoutines4;
+} ModeHandlers4;
 
-ASSERT_SIZE(ModeRoutines4, 0x10);
+ASSERT_SIZE(ModeHandlers4, 0x10);
 
-typedef struct ModeRoutines5 {
+typedef struct ModeHandlers5 {
     Callback modes[5];
-} ModeRoutines5;
+} ModeHandlers5;
 
-ASSERT_SIZE(ModeRoutines5, 0x14);
+ASSERT_SIZE(ModeHandlers5, 0x14);
 
-typedef struct ModeRoutines6 {
+typedef struct ModeHandlers6 {
     Callback modes[6];
-} ModeRoutines6;
+} ModeHandlers6;
 
-ASSERT_SIZE(ModeRoutines6, 0x18);
+ASSERT_SIZE(ModeHandlers6, 0x18);
 
 #endif

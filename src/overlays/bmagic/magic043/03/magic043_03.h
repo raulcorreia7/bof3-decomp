@@ -6,7 +6,7 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* D_801EEC04 */
-extern StepRoutines5 g_BMagicWardOfLightStepRoutines;
+extern StepHandlers5 g_BMagicWardOfLightStepRoutines;
 
 extern Callback     D_801EFC8C[];
 extern u16          D_801EFC9C[];

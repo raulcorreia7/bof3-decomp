@@ -6,7 +6,7 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* D_801EEC10 */
-extern StepRoutines5 g_BMagicTimedBlowCopyStepRoutines;
+extern StepHandlers5 g_BMagicTimedBlowCopyStepRoutines;
 extern MagicModule   g_BMagicModule;
 
 /* func_801EF1DC */

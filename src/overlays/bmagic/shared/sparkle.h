@@ -20,9 +20,9 @@
 #define EFFECT_SPARKLE_COLORS   g_BMagicSparkleColors
 
 /* D_801EEC04 */
-extern StepRoutines6 g_BMagicSparkleModeRoutines;
+extern StepHandlers6 g_BMagicSparkleModeRoutines;
 /* D_801EEC1C */
-extern StepRoutines3 g_BMagicSparkleStepRoutines;
+extern StepHandlers3 g_BMagicSparkleStepRoutines;
 /* D_801F01B0 (magic070, magic071, magic072), D_801F01AC (magic162, magic168) */
 extern void (*g_BMagicSparkleRecordModeRoutines[])(void);
 /* D_801F00BC (magic070, magic071, magic072), D_801F00B8 (magic162, magic168): the launch offset of each sparkle row from the screen point of the battler. */

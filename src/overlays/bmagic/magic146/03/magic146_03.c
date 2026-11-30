@@ -2,7 +2,7 @@
 #include "magic146_03.h"
 
 MATCH void func_801EEC10(void) {
-    StepRoutines3 handlers = D_801EEC04;
+    StepHandlers3 handlers = D_801EEC04;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;

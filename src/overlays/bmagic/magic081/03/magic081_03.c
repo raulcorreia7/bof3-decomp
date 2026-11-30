@@ -2,7 +2,7 @@
 #include "magic081_03.h"
 
 MATCH void BMagic_UpdateRottenBreath(void) {
-    StepRoutines4 handlers = g_BMagicRottenBreathStepRoutines;
+    StepHandlers4 handlers = g_BMagicRottenBreathStepRoutines;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;
@@ -96,7 +96,7 @@ MATCH void BMagic_RottenBreathEnd(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EF058(void) {
-    StepRoutines3 handlers;
+    StepHandlers3 handlers;
 
     handlers = D_801EEC14;
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
@@ -159,7 +159,7 @@ MATCH void BMagic_RottenBreathAimRun(void) {
 
 /* func_801EF330 */
 MATCH void BMagic_RottenBreathMoteRun(void) {
-    StepRoutines4 handlers;
+    StepHandlers4 handlers;
 
     handlers = g_BMagicRottenBreathMoteStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);

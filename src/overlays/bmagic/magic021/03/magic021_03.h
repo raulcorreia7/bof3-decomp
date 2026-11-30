@@ -19,9 +19,9 @@ extern BattleEffect D_801EFE14[];
 void BMagic_DispatchEffectModeAt1(void);
 
 /* D_801EEC04 */
-extern StepRoutines3 g_BMagicBonebreakStepRoutines;
+extern StepHandlers3 g_BMagicBonebreakStepRoutines;
 
-extern StepRoutines6 D_801EEC10;
+extern StepHandlers6 D_801EEC10;
 extern MagicModule   g_BMagicModule;
 
 #endif

@@ -84,10 +84,10 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
     return delta;
 }
 
-extern ModeRoutines6 D_801EEC28;
+extern ModeHandlers6 D_801EEC28;
 
 MATCH void func_801EFD98(void) {
-    ModeRoutines6 handlers = D_801EEC28;
+    ModeHandlers6 handlers = D_801EEC28;
 
     handlers.modes[g_UIPanelCurrent->mode]();
 }

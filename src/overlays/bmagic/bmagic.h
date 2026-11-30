@@ -293,7 +293,7 @@ static inline void BMagic_AdvanceEffectStep(u8 limit) {
     } while (0)
 
 /* The step routines Effect_DrawRings runs, indexed by header.step (byte 0x02). */
-extern StepRoutines3 BMagic_EffectStepRoutines;
+extern StepHandlers3 BMagic_EffectStepRoutines;
 
 /* The effect work record D_801F17B4 points to: func_801F006C clears bytes 0-4, func_801EF33C dispatches on mode. magic070-072 keep a pool of them, one record per sparkle; magic131 keeps a pool of 48. */
 typedef struct BMagicEffect {

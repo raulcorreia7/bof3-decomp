@@ -32,7 +32,7 @@ MATCH void BMagic_AccessionTransformUpdate(void) {
 
 /* func_801EEE38 */
 MATCH void BMagic_AccessionSoloUpdate(void) {
-    StepRoutines5 handlers;
+    StepHandlers5 handlers;
 
     handlers = g_BMagicAccessionSoloStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 3, g_Self);
@@ -141,7 +141,7 @@ MATCH void BMagic_AccessionTransformEnd(void) {
 
 /* func_801EF318 */
 MATCH void BMagic_AccessionMergeUpdate(void) {
-    StepRoutines5 handlers;
+    StepHandlers5 handlers;
 
     handlers = g_BMagicAccessionMergeStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 3, g_Self);
@@ -254,7 +254,7 @@ MATCH void BMagic_AccessionEnd(void) {
 
 /* func_801EFA34 */
 MATCH void BMagic_AccessionSequenceUpdate(void) {
-    StepRoutines6 handlers;
+    StepHandlers6 handlers;
 
     BMAGIC_DISPATCH_STEP_HANDLERS(g_BMagicAccessionSequenceStepRoutines, header.step);
 }

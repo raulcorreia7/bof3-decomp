@@ -7,7 +7,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern StepRoutines4 D_801EEC04;
+extern StepHandlers4 D_801EEC04;
 
 /* D_801EF8C0 */
 extern Callback g_BMagicRemedyOrbitRoutines[];
