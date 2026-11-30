@@ -60,7 +60,7 @@ MATCH static void Area_DeisDissolveCopyImage(void) {
     actor->timer--;
     if (actor->timer == 0) {
         setRECT(&rect, 832, 256, D_801F5F58[D_801F6520].w, D_801F5F58[D_801F6520].h);
-        StoreImage(&rect, (u32*)AREA_WORK);
+        StoreImage(&rect, (u32*)AREA_CAPTURE_IMAGE);
         SELF(Actor)->header.mode++;
     }
 }
@@ -81,7 +81,7 @@ MATCH static void Area_DeisDissolveScatter(void) {
     point[2] = g_Game.members[SELF(Actor)->option_flags].pos.z.fixed;
     Camera_ProjectPoint(point, &screen);
     D_801F651C = 0;
-    pixels     = MEM_PTR(u16, AREA_WORK);
+    pixels     = AREA_CAPTURE_IMAGE;
     dot        = AREA_TRAIL_DOTS;
     for (row = 0; row < D_801F5F58[D_801F6520].h; row++) {
         for (col = 0; col < D_801F5F58[D_801F6520].w; col++) {
@@ -488,7 +488,7 @@ MATCH static void Area_DeisClearRays(void) {
     u8* p;
     u8  i;
 
-    p = MEM_PTR(u8, AREA_WORK);
+    p = (u8*)AREA_DEIS_RAYS;
     i = 0;
     do {
         p[0] = 0;
@@ -505,7 +505,7 @@ MATCH static void Area_DeisSpawnRay(s32 unused) {
     u8              i;
     u8              shade;
 
-    slot = MEM_PTR(AreaStreakSlot, AREA_WORK);
+    slot = AREA_DEIS_RAYS;
     i    = 0;
     do {
         if (slot->active == 0) {
@@ -561,7 +561,7 @@ MATCH static u8 Area_DeisDrawRays(void) {
     Camera_SetMatrix(&matrix);
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256));
     drawn = 0;
-    slot  = MEM_PTR(AreaStreakSlot, AREA_WORK);
+    slot  = AREA_DEIS_RAYS;
     for (i = 0; i < 24; slot++, i++) {
         if (slot->active != 0) {
             drawn = 1;

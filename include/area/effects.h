@@ -102,8 +102,6 @@ ASSERT_SIZE(SpinEffect, 0x2C);
 /* The area work memory (AREA_WORK) is scratch every area program, scenario and some engine tasks share: a task lays the
  * table it needs from offset 0 and clears it when it starts, so no two of these layouts are live together. Each
  * accessor below names the table for the effect that uses it; counts that differ per user stay with the user. */
-#define AREA_WORK_AS(Type) MEM_PTR(Type, AREA_WORK)
-
 /* The burst effect: the glow discs the shared spawn-slot code claims and updates, then the spin triangles (the users run
  * 16 or 32 of them). */
 typedef struct AreaBurstWork {
@@ -120,10 +118,15 @@ typedef union AreaWork {
     FallingSpark  falling_sparks[16]; /* the users run 16 (area098) or 8 (scena07, scena08) */
 } AreaWork;
 
-#define AREA_BURST_WORK     AREA_WORK_AS(AreaBurstWork)
-#define AREA_SPARKS         (AREA_WORK_AS(AreaWork)->sparks)
-#define AREA_SPRITE_SPARKS  (AREA_WORK_AS(AreaWork)->sprite_sparks)
-#define AREA_FALLING_SPARKS (AREA_WORK_AS(AreaWork)->falling_sparks)
+/* The dissolve effects store the captured screen image (StoreImage, one 16-bit pixel each) at the work base and keep one
+ * particle row per pixel after it; the pixel count is the image's width times height. */
+#define AREA_CAPTURE_IMAGE                   AREA_WORK_AS(u16)
+#define AREA_CAPTURE_PARTICLES(Type, pixels) MEM_PTR(Type, AREA_WORK + (pixels) * sizeof(u16))
+
+#define AREA_BURST_WORK                      AREA_WORK_AS(AreaBurstWork)
+#define AREA_SPARKS                          (AREA_WORK_AS(AreaWork)->sparks)
+#define AREA_SPRITE_SPARKS                   (AREA_WORK_AS(AreaWork)->sprite_sparks)
+#define AREA_FALLING_SPARKS                  (AREA_WORK_AS(AreaWork)->falling_sparks)
 
 /* One point of a trail: a world position and where it lands on the screen. */
 typedef struct TrailPoint {

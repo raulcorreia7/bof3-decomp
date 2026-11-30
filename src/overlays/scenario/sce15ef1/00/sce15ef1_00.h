@@ -26,8 +26,9 @@ extern Callback g_Scenario15ReformModes[];
 
 extern AreaSpawnSlot D_801D39A8[EFFECT_SLOT_COUNT];
 
-/* The dot trail: D_801D40A8 points of 10 bytes at AREA_WORK + 0x5A00. */
-#define SCENE_DOT_TRAIL MEM_PTR(TrailDot, AREA_WORK + 0x5A00)
+/* The captured image takes 0x2D00 pixels of work memory; D_801D40A8 dots of 10 bytes follow it. */
+#define SCENE_CAPTURE_PIXELS 0x2D00
+#define SCENE_DOT_TRAIL      AREA_CAPTURE_PARTICLES(TrailDot, SCENE_CAPTURE_PIXELS)
 
 extern RECT      D_801D393C[];
 extern u16       D_801D40A8;

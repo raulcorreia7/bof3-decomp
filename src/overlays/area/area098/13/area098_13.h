@@ -33,7 +33,7 @@ extern Callback g_AreaDeisBurstHandlers[];
 extern Callback g_AreaDeisMoteHandlers[];
 extern void (*D_801F5FBC[])(void* slot);
 
-/* One of the slots at AREA_WORK, 0x38 bytes each: a streak drawn between two points. */
+/* One 0x38-byte slot of the ray effect: a streak drawn between two points; the effect keeps 24 of them. */
 typedef struct AreaStreakSlot {
     u8     active;     /* 0x00 - 0 marks a free slot */
     u8     type;       /* 0x01 */
@@ -49,11 +49,15 @@ typedef struct AreaStreakSlot {
 
 ASSERT_SIZE(AreaStreakSlot, 0x38);
 
+#define AREA_DEIS_RAYS AREA_WORK_AS(AreaStreakSlot)
+
 extern u8 D_801F6510;
 extern u8 D_801F6514;
 
-/* The trail points at AREA_WORK + 0x2000. */
-#define AREA_TRAIL_DOTS MEM_PTR(TrailDot, AREA_WORK + 0x2000u)
+/* The dissolve effect's trail points: one per pixel after the captured image. */
+/* The largest capture rect is 64 x 64 pixels. */
+#define AREA_DEIS_PIXELS 64 * 64
+#define AREA_TRAIL_DOTS  AREA_CAPTURE_PARTICLES(TrailDot, AREA_DEIS_PIXELS)
 
 extern u16 D_801F651C;
 

@@ -17,10 +17,10 @@ MATCH void Actor_ShatterBuildShards(void) {
     s16* dest_next;
     s16* out;
 
-    dest = MEM_PTR(u16, AREA_WORK);
+    dest = (u16*)SHATTER_WORK->shards;
     row  = 0;
     base = (u16*)SELF(Actor)->script;
-    aux  = MEM_PTR(u16, 0x800E4814u);
+    aux  = (u16*)&SHATTER_WORK->shards[0].rotation.vz;
     src  = (s16*)(base + 12);
     do {
         *dest   = ((src[-11] + src[-8] + src[-5] + src[-2]) >> 2);
@@ -72,9 +72,9 @@ MATCH void Actor_ShatterSpinShards(void) {
     u16           a;
     u16           b;
 
-    dest  = MEM_PTR(u16, AREA_WORK);
+    dest  = (u16*)SHATTER_WORK->shards;
     count = 0;
-    work  = MEM_PTR(u16, 0x800E4804u);
+    work  = (volatile u16*)&SHATTER_WORK->shards[0].pos.z;
     src   = (s16*)SELF(Actor)->script;
     for (;; work += 0x1C) {
         a                      = work[4];
@@ -138,9 +138,9 @@ MATCH void Actor_ShatterStartDust(void) {
     s32    count;
     s32*   dest2;
 
-    dest       = MEM_PTR(s32, 0x800E4D44u);
+    dest       = (s32*)SHATTER_WORK->puffs;
     count      = 0;
-    dest2      = MEM_PTR(s32, 0x800E4D5Cu);
+    dest2      = (s32*)&SHATTER_WORK->puffs[0].vel.vz;
     D_800E4D40 = 0x40;
     D_800E4D42 = 0;
 loop:
@@ -194,17 +194,6 @@ MATCH s32 Actor_ShatterDrawPuff(s32* puff, s16 quad_size, u8 brightness) {
     }
 }
 
-typedef struct ShatterDust {
-    s8  brightness;
-    s8  pad_01;
-    s16 size;
-} ShatterDust;
-
-typedef struct ShatterPuff {
-    VECTOR pos;
-    VECTOR vel;
-} ShatterPuff;
-
 /* func_8019DC6C */
 /* Moves and draws the eight dust puffs, growing them first and then fading them. */
 MATCH void Actor_ShatterRunDust(void) {
@@ -214,8 +203,8 @@ MATCH void Actor_ShatterRunDust(void) {
     s32          i;
 
     Camera_SetMatrix(scratch);
-    state = MEM_PTR(ShatterDust, 0x800E4D40u);
-    rec   = MEM_PTR(ShatterPuff, 0x800E4D44u);
+    state = &SHATTER_WORK->dust;
+    rec   = SHATTER_WORK->puffs;
     i     = 0;
     do {
         Actor_ShatterDrawPuff((s32*)rec, state->size, state->brightness);

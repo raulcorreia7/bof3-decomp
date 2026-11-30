@@ -143,6 +143,30 @@ ASSERT_OFFSET(ShatterShard, rotation, 0x10);
 ASSERT_OFFSET(ShatterShard, corners, 0x18);
 ASSERT_SIZE(ShatterShard, 0x38);
 
+/* The dust state: the puffs' brightness and quad size. */
+typedef struct ShatterDust {
+    s8  brightness;
+    s8  pad_01;
+    s16 size;
+} ShatterDust;
+
+typedef struct ShatterPuff {
+    VECTOR pos;
+    VECTOR vel;
+} ShatterPuff;
+
+/* The shatter effect's tables in the area work memory: the 24 shards, then the dust state and its eight puffs. */
+typedef struct ShatterWork {
+    ShatterShard shards[24]; /* 0x000, ends at 0x540 */
+    ShatterDust  dust;       /* 0x540 */
+    ShatterPuff  puffs[8];   /* 0x544 */
+} ShatterWork;
+
+ASSERT_OFFSET(ShatterWork, dust, 0x540);
+ASSERT_OFFSET(ShatterWork, puffs, 0x544);
+
+#define SHATTER_WORK AREA_WORK_AS(ShatterWork)
+
 /* func_8019CB94 */
 void Actor_BlockRun(void);
 /* func_8019CBD8 */

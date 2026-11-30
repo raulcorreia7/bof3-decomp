@@ -130,6 +130,9 @@ ASSERT_SIZE(PaletteBank, AREA_PALETTE_ROWS* AREA_PALETTE_ROW);
 /* The area program's work memory (AreaWorkPointers.work). */
 #define AREA_WORK                  0x800E4800u
 
+/* The work memory read as one layout: each task names the table it lays there for its effect. */
+#define AREA_WORK_AS(Type)         MEM_PTR(Type, AREA_WORK)
+
 #define WORLD_VERTEX_POINT_SIZE    0x06
 
 #define WORLD_VERTEX_RECORD_SIZE   0x28
