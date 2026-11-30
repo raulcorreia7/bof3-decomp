@@ -520,7 +520,8 @@ u8 g_NameEntryGrid[3][8][12]       = {
         {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},
     },
 };
-static SpriteRunPart s_gap_801ECEDC[73] = {
+/* The parts of g_SaveSlotFrameSprites again; no image or the executable reads this copy. */
+static SpriteRunPart s_SaveSlotFrameSpritesCopy[73] = {
     {0, 0, 0},
     {3, 0, 1},
     {4, 0, 1},
