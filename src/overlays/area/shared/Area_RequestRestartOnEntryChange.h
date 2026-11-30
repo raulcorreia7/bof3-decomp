@@ -21,7 +21,7 @@ MATCH void Area_RequestRestartOnEntryChange(void) {
                 goto tail; /* skips the arming stores: run the step only */
             }
         }
-        SELF(Actor)->unk_48      = 2;
+        SELF(Actor)->scale_flag  = 2;
         SELF(Actor)->timer       = 8;
         SELF(Actor)->header.mode = 4;
     }

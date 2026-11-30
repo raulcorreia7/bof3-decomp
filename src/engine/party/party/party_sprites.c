@@ -76,7 +76,7 @@ MATCH void Party_BattlersBuild(u32 order) {
         entry_table           = g_PartyFieldOrder;
         SELF(Actor)->work[2]  = i;
         ((void (*)(u8, u8))Party_MemberLoadSprite)(*((entry_table + ((order & BYTE_MASK) * 3)) + i), i);
-        SELF(Actor)->unk_48               = 0;
+        SELF(Actor)->scale_flag           = 0;
         SELF(Actor)->scale.x              = 65536;
         SELF(Actor)->scale.y              = 65536;
         type                              = g_CharSlot[*((entry_table + ((order & BYTE_MASK) * 3)) + i)];

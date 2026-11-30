@@ -126,7 +126,7 @@ MATCH static void Area_RunSubStep(void) {
 }
 
 MATCH void func_801F31E4(void) {
-    SELF(Actor)->unk_48           = 2;
+    SELF(Actor)->scale_flag       = 2;
     SELF(Actor)->scale.x          = 65536;
     SELF(Actor)->scale.y          = 65536;
     SELF(Actor)->counter          = 0xFF;

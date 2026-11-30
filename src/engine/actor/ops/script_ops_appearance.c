@@ -54,13 +54,13 @@ NON_MATCHING u8 Script_OpsRunAppearance(ScriptState* sub, ScriptStream stream, u
             CUR(sub) += 3;
             break;
         case ACTOR_SCRIPT_APPEARANCE_ADD_SCALE:
-            SELF(Actor)->unk_48 = (code + CUR(sub))[1];
+            SELF(Actor)->scale_flag = (code + CUR(sub))[1];
             SELF(Actor)->scale.x += PACK24(code + CUR(sub), 2);
             SELF(Actor)->scale.y += PACK24(code + CUR(sub), 4);
             CUR(sub) += 5;
             break;
         case ACTOR_SCRIPT_APPEARANCE_SUB_SCALE:
-            SELF(Actor)->unk_48 = (code + CUR(sub))[1];
+            SELF(Actor)->scale_flag = (code + CUR(sub))[1];
             SELF(Actor)->scale.x -= PACK24(code + CUR(sub), 2);
             SELF(Actor)->scale.y -= PACK24(code + CUR(sub), 4);
             CUR(sub) += 5;
@@ -81,7 +81,7 @@ NON_MATCHING u8 Script_OpsRunAppearance(ScriptState* sub, ScriptStream stream, u
             CUR(sub) += 3;
             break;
         case ACTOR_SCRIPT_APPEARANCE_ADD_SCALE_AND_MOVE:
-            SELF(Actor)->unk_48 = 2;
+            SELF(Actor)->scale_flag = 2;
             SELF(Actor)->scale.x += PACK24(code + CUR(sub), 1);
             SELF(Actor)->scale.y += PACK24(code + CUR(sub), 3);
             SELF(Actor)->pos.x.fixed += PACK24(code + CUR(sub), 5);

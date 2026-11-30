@@ -73,8 +73,8 @@ MATCH void Actor_ScreenSpriteStart(void) {
 
     Area_SceneSelectRecord(0x18);
 
-    ptr         = SELF(Actor);
-    ptr->unk_48 = 0;
+    ptr             = SELF(Actor);
+    ptr->scale_flag = 0;
 
     work               = SELF(Actor);
     delta              = work->vel.x;

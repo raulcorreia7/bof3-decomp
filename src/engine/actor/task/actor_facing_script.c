@@ -30,9 +30,9 @@ MATCH void Actor_SetOptionFlags(u8* script) {
         g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_SCRIPT_PENDING;
     }
     if (script[0] & 0x40) {
-        SELF(Actor)->unk_48 = 0;
+        SELF(Actor)->scale_flag = 0;
     } else {
-        SELF(Actor)->unk_48 = 1;
+        SELF(Actor)->scale_flag = 1;
     }
     mode = g_CurrentActor->unk_78;
     if (mode != 0) {

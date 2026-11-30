@@ -26,7 +26,7 @@ MATCH void Menu_CampInit(void) {
     tail                             = SELF(Actor);
     work->screen_x                   = 0x10A;
     work->screen_y                   = 0x51;
-    tail->unk_48                     = 0;
+    tail->scale_flag                 = 0;
     SELF_BYTES[9]                    = 1;
     SELF_BYTES[0x24]                 = 0x81;
     SELF_BYTES[6]                    = 4;

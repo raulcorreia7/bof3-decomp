@@ -340,7 +340,7 @@ MATCH void Menu_PartySwapReplaceChoose(void) {
         g_Game.party_size        = 1;
         g_Game.members[0].slot   = 0;
         *(Character*)(actor - 5) = g_SaveData.characters[0];
-        SELF(Actor)->unk_48      = 0;
+        SELF(Actor)->scale_flag  = 0;
         Party_MemberLoadSprite(g_Game.members[0].chr.character_id, 0);
         Script_Select(SELF(Actor)->direction);
         ACTOR_SET_MODE(0);

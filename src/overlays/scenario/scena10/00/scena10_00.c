@@ -15,7 +15,7 @@ MATCH static void Scene_PartsWindowsStart(void) {
 
     Area_SceneSelectRecord(0x1EA);
     work                      = SELF(Actor);
-    work->unk_48              = 0;
+    work->scale_flag          = 0;
     COORD_INT(work->pos.z)    = 0x64;
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->mirror       = 0;
