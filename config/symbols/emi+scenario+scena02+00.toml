@@ -24,6 +24,7 @@ jtbl_801F7094 = { addr = 0x801F7094, type = "Callback", source = "The switch tab
 jtbl_801F7114 = { addr = 0x801F7114, type = "Callback", source = "The switch table of func_801FB868: the jump targets of its jr dispatch." }
 jtbl_801F7134 = { addr = 0x801F7134, type = "Callback", source = "The switch table of func_801FBC6C: the jump targets of its jr dispatch." }
 Scene_ModeEnterArea = { addr = 0x801F71FC, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
+Scene_ModeRun = { addr = 0x801F7A60, type = "func", source = "dispatches the state_04 table" }
 Scene_ModeIdle = { addr = 0x801F7C30, type = "func", source = "scene mode 1 of the state_04 table, in the scene_modes unit" }
 Scene_ManorCourtyardPart1Run = { addr = 0x801F7C38, type = "func", source = "scene mode 2 of the state_04 table, in the manor_courtyard unit" }
 Scene_ModeIdle_801F8068 = { addr = 0x801F8068, type = "func", source = "scene mode 3 of the state_04 table, in the manor_courtyard unit" }
@@ -45,6 +46,15 @@ Scene_BalioSunderPart2Run = { addr = 0x801FAA68, type = "func", source = "scene 
 Scene_BalioSunderPart3Run = { addr = 0x801FAC54, type = "func", source = "scene mode 19 of the state_04 table, in the balio_sunder unit" }
 Scene_ModeIdle_801FB0E8 = { addr = 0x801FB0E8, type = "func", source = "scene mode 20 of the state_04 table, in the balio_sunder unit" }
 Scene_ModeIdle_801FB2F8 = { addr = 0x801FB2F8, type = "func", source = "scene mode 22 of the state_04 table, in the 44F0 unit" }
+Scene_TestPartyNearY = { addr = 0x801FBF94, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }
+Scene_TestPartyBehindX = { addr = 0x801FC044, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }
+Scene_TestPartyNearY_801FC25C = { addr = 0x801FC25C, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }
+Scene_TestPartyBehindX_801FC3B4 = { addr = 0x801FC3B4, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }
+Scene_TestPartyNearY_801FC46C = { addr = 0x801FC46C, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }
+Scene_TestPartyBandY = { addr = 0x801FC518, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }
+Scene_TestPartyBandY_801FC5D0 = { addr = 0x801FC5D0, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }
+Scene_TestPartyNearX = { addr = 0x801FC688, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }
+Scene_TestPartyNearX_801FC734 = { addr = 0x801FC734, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }
 Scene_Scenario2DispatchActor = { addr = 0x801FD084, type = "func", source = "Scenario 2's hook that runs the handler of the touched event object; the port's routine at the same address is the scenario's ObjectHook slot." }
 Scene_CedarWoodsHouseBeginAtStep7 = { addr = 0x801FD0CC, type = "func", source = "trigger that sets the scene mode to 11 at step 7" }
 Scene_CedarWoodsHouseBeginAtStep2 = { addr = 0x801FD114, type = "func", source = "trigger that sets the scene mode to 11 at step 2" }

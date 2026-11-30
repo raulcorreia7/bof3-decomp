@@ -22,4 +22,5 @@ Effect_DrawText = { addr = 0x801EF590, type = "func", source = "draws up to 12 e
 BMagic_DispatchEffectMode = { addr = 0x801EFF44, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic060." }
 Effect_ClearTimerNextStep = { addr = 0x801F0000, type = "func", source = "Clears the effect timer (byte 0x09) and runs the next-step routine in magic060 (Identify)." }
 Effect_TickOnTimerZero = { addr = 0x801F00D0, type = "func", source = "Counts the effect timer (byte 0x09) down by 1 per frame; at zero lowers the ticker (byte 0x0B) of g_BattleEffectBattler and clears the effect in magic060 (Identify)." }
+BMagic_DispatchEffectStepAt11 = { addr = 0x801F07E8, type = "func", source = "dispatches g_BMagicEffectModeRoutines+11 by header.step" }
 g_BMagicEffectModeRoutines = { addr = 0x801F0BB0, source = "Handlers of magic060 (Identify), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }

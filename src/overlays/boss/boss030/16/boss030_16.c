@@ -28,6 +28,7 @@ MATCH void Boss_DoNothing_800C18E0(void) {
 MATCH void Boss_DoNothing_800C18E8(void) {
 }
 
+/* func_800C18F0 */
 MATCH void func_800C18F0(void) {
     SYS_DISPATCH_TASK(D_800C1B18, 1, g_Self);
 }
@@ -41,6 +42,7 @@ MATCH void Boss_EnemyScriptMode2(s32 mode) {
     D_800C1B48[(u8)mode]();
 }
 
+/* func_800C19C4 */
 MATCH void func_800C19C4(void) {
 }
 

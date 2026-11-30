@@ -7,7 +7,17 @@ jtbl_801F6CD4 = { addr = 0x801F6CD4, type = "Callback", source = "The switch tab
 jtbl_801F6D74 = { addr = 0x801F6D74, type = "Callback", source = "The switch table of func_801FD0DC: the jump targets of its jr dispatch." }
 Scene_DispatchEntity = { addr = 0x801F6DCC, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801F6DD4 = { addr = 0x801F6DD4, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
+Scene_RunActorStep = { addr = 0x801F6E10, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+func_801F6F48 = { addr = 0x801F6F48, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_RunActorStep_801F700C = { addr = 0x801F700C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_ClearActor = { addr = 0x801F73A4, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Scene_RunActorStep_801F73C4 = { addr = 0x801F73C4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_RunActorStep_801F75F4 = { addr = 0x801F75F4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_RunActorStep_801F786C = { addr = 0x801F786C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_RunActorStep_801F79EC = { addr = 0x801F79EC, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_RunActorStep_801F7B9C = { addr = 0x801F7B9C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_RunActorStep_801F7D28 = { addr = 0x801F7D28, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_RunActorStep_801F7E24 = { addr = 0x801F7E24, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_ClearActor_801F81B4 = { addr = 0x801F81B4, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_InitSpark = { addr = 0x801F83D0, type = "func", source = "Starts one spark at a random point near the actor position, falling from rest; one body shared by scena07, scena08 and area088." }
 Actor_Wait = { addr = 0x801F8730, type = "func", source = "Counts the actor wait byte down reloads it at zero and advances the handler index." }

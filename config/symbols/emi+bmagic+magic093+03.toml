@@ -10,6 +10,7 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", size = 0x8C0, source = "The enemy battlers of the battle, indexed by slot minus BATTLE_PARTY_CHARACTERS_COUNT; Battle_DrawEnemyNamePanel draws the name of each one whose unk_7F is 1." }
 g_BattleEffects = { addr = 0x801EC330, alias = true }
 BMagic_DispatchEffectMode = { addr = 0x801EF080, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic093." }
+func_801EF0C4 = { addr = 0x801EF0C4, type = "func", source = "dispatches g_BMagicEffectModeRoutines+1 by header.step" }
 BMagic_InfernoScorchHit = { addr = 0x801EF264, type = "func", source = "Inferno effect routine: scorch hit. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DispatchEffectModeAt4 = { addr = 0x801EF3D8, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicEffectModeRoutines, starting at entry 4." }
 BMagic_InfernoFlameColumnStart = { addr = 0x801EF4C8, type = "func", source = "Inferno effect routine: flame column start. Role read from the body, with the port's routine at the same address as evidence." }

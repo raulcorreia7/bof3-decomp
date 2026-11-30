@@ -8,6 +8,7 @@ MATCH void Boss_RunMode(void) {
 
 #include "overlays/boss/shared/Boss_InitEnemy.h"
 
+/* func_800C18AC */
 MATCH void func_800C18AC(s32 mode) {
     D_800C19D4[(u8)mode]();
 }

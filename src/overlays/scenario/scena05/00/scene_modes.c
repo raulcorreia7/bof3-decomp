@@ -35,7 +35,8 @@ MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
-MATCH void func_801F74EC(void) {
+/* func_801F74EC */
+MATCH void Scene_RunActorMode(void) {
     SYS_DISPATCH_TASK(D_801FD5B4, 1, g_Self);
 }
 
@@ -409,7 +410,8 @@ MATCH void Scene_ModeEnterArea(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F83EC(void) {
+/* func_801F83EC */
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(D_801FD5E8, g_ScenarioState.state_04);
 }
 

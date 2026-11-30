@@ -13,6 +13,7 @@ Boss_DoNothing = { addr = 0x800C1AF8, type = "func", source = "empty body" }
 Boss_RunModeEnemy2 = { addr = 0x800C1B6C, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
 Boss_RunStepEnemy2 = { addr = 0x800C1C6C, type = "func", source = "body runs the table the task step byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
 Boss_EnemyScriptModeEnemy2 = { addr = 0x800C1D2C, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
+func_800C1D78 = { addr = 0x800C1D78, type = "func", source = "empty" }
 Boss_DoNothing_800C1D80 = { addr = 0x800C1D80, type = "func", source = "empty body" }
 Boss_RunModeEnemy3 = { addr = 0x800C1D88, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 3, numbered by the image's run-mode routines in address order" }
 Boss_RunStepEnemy3 = { addr = 0x800C1EC8, type = "func", source = "body runs the table the task step byte selects; it belongs to the boss's enemy 3, numbered by the image's run-mode routines in address order" }

@@ -448,16 +448,13 @@ extern u8                D_801F591C; /* 0x801F591C */
 extern u8                D_801F599C; /* 0x801F599C */
 extern u8                D_801F5EBC; /* 0x801F5EBC */
 extern u8                D_801F64E8; /* 0x801F64E8 */
-extern u8                D_801F6D58; /* 0x801F6D58 */
 extern u8                D_801F6D80; /* 0x801F6D80 */
 extern u8                D_801F6D84; /* 0x801F6D84 */
-extern u8                D_801F6DBC; /* 0x801F6DBC */
 extern u8                D_801F6DE4; /* 0x801F6DE4 */
 extern u8                D_801F6DE8; /* 0x801F6DE8 */
 extern u8                D_801F8538; /* 0x801F8538 */
 extern u8                D_801F8570; /* 0x801F8570 */
 extern u8                D_801F8574; /* 0x801F8574 */
-extern u8                D_801F9728; /* 0x801F9728 */
 extern u8                D_801F9DC8; /* 0x801F9DC8 */
 extern u8                D_801F9DCC; /* 0x801F9DCC */
 extern u8                D_801FA1F0; /* 0x801FA1F0 */
@@ -469,7 +466,6 @@ extern u8                D_801FAF84; /* 0x801FAF84 */
 extern u8                D_801FBF34; /* 0x801FBF34 */
 extern u8                D_801FBFC8; /* 0x801FBFC8 */
 extern u8                D_801FBFE8; /* 0x801FBFE8 */
-extern u8                D_801FC404; /* 0x801FC404 */
 extern u8                D_801FC488; /* 0x801FC488 */
 extern u8                D_801FC4BC; /* 0x801FC4BC */
 extern u8                D_801FC9FC; /* 0x801FC9FC */
@@ -1220,5 +1216,10 @@ void func_801BBCCC(s16 from_x, s16 from_y, s16 to_x, s16 to_y);
 
 /* The blocked-cell probe, called through the retail caller's signature. */
 #define AREA_CELL_BLOCKED(x, y) ((u8 (*)(s32, s32))Area_CellIsBlocked)((x), (y))
+
+extern u8 g_Scenario18Handlers; /* 0x801F6D58 */
+extern u8 g_Scenario19Handlers; /* 0x801F6DBC */
+extern u8 g_Scenario17Handlers; /* 0x801F9728 */
+extern u8 g_Scenario14Handlers; /* 0x801FC404 */
 
 #endif

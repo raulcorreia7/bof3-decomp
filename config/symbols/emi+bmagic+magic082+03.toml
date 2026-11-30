@@ -23,6 +23,7 @@ Effect_StepWhileTickUnderThree = { addr = 0x801EF680, type = "func", source = "A
 Effect_TickOnTimerZero = { addr = 0x801EF6C4, type = "func", source = "Counts the effect timer (byte 0x09) down by 1 per frame; at zero lowers the ticker (byte 0x0B) of g_BattleEffectBattler and clears the effect in magic082 (Steroids, Magic Belt, Protect…)." }
 BMagic_SteroidsRingDrawDisc = { addr = 0x801EF720, type = "func", source = "Steroids effect routine: ring draw disc. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SteroidsRingDrawBand = { addr = 0x801EFA00, type = "func", source = "Steroids effect routine: ring draw band. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_DispatchEffectStepAt5 = { addr = 0x801EFD30, type = "func", source = "dispatches g_BMagicEffectModeRoutines+5 by header.step" }
 Effect_CountDownAndStep = { addr = 0x801EFD74, type = "func", source = "Counts the effect counter (byte 0x0A) down and advances header.step (byte 0x02) at zero in magic082 (Steroids, Magic Belt, Protect…)." }
 Effect_LaunchFromRing = { addr = 0x801EFDC0, type = "func", source = "Counts the effect down, then places it on a ring of 22 units around its battler at the angle stored in the work byte 0x0B and launches it upward (rise 0x40, gravity -4, 12-frame timer) in magic082." }
 BMagic_SteroidsSpikeSpin = { addr = 0x801F00DC, type = "func", source = "Steroids effect routine: spike spin. Role read from the body, with the port's routine at the same address as evidence." }

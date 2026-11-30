@@ -27,5 +27,5 @@ segments:
     vram: 0x801FC404
     align: 4
     subsegments:
-      - [0x5804, bin, D_801FC404]
+      - [0x5804, bin, g_Scenario14Handlers]
   - [0x58C4]

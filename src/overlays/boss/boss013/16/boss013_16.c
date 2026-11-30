@@ -21,6 +21,7 @@ MATCH void func_800C1860(void) {
     SELF(PartyMember)->unk_2A = 1;
 }
 
+/* func_800C18FC */
 MATCH void func_800C18FC(s32 mode) {
     D_800C2650[(u8)mode]();
 }
@@ -63,7 +64,8 @@ MATCH void func_800C1A04(void) {
 MATCH void Boss_DoNothing(void) {
 }
 
-MATCH void func_800C1A34(void) {
+/* func_800C1A34 */
+MATCH void Boss_RunMode_800C1A34(void) {
     SYS_DISPATCH_TASK(D_800C265C, 1, g_Self);
 }
 

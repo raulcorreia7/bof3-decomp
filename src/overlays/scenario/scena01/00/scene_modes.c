@@ -39,7 +39,8 @@ MATCH void func_801F729C(void) {
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_QUARTER, 0x140, 0x140) & 0xFFFF);
 }
 
-MATCH void func_801F73B8(void) {
+/* func_801F73B8 */
+MATCH void Scene_RunActorMode(void) {
     SYS_DISPATCH_TASK(D_801FE26C, 1, g_Self);
 }
 
@@ -514,7 +515,8 @@ MATCH void func_801F8050(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F8AA0(void) {
+/* func_801F8AA0 */
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(D_801FE2A8, g_ScenarioState.state_04);
 }
 

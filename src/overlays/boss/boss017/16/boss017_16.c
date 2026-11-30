@@ -34,7 +34,8 @@ MATCH void Boss_EnemyScriptMode(s32 mode) {
 MATCH void Boss_DoNothing(void) {
 }
 
-MATCH void func_800C19A4(void) {
+/* func_800C19A4 */
+MATCH void Boss_DoNothing_800C19A4(void) {
 }
 
 /* func_800C19AC */

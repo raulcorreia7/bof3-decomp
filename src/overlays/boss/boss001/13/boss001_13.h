@@ -30,4 +30,7 @@ extern volatile u16 D_801463BE;
 /* func_800C1E00 */
 void Boss_EnemyScriptMode(s32 mode);
 
+/* func_800C1AF0 */
+void Boss_EnemyScriptMode_800C1AF0(s32 mode);
+
 #endif

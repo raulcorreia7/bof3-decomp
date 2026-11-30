@@ -1,0 +1,63 @@
+/* The camera pan to an angle: run, start, step and end. */
+#include "engine/game/00/game_00.h"
+
+/* func_8019A8B4 */
+MATCH void Camera_PanAngleRun(void) {
+    g_CameraAnglePanModeRoutines[SELF(Actor)->header.mode]();
+    g_AreaCameraRefreshCount = 2;
+}
+
+/* func_8019A904 */
+/* Sets the per-frame step from the camera angle to the actor's angle over its timer frames, then starts the step mode. */
+MATCH void Camera_PanAngleStart(void) {
+    Actor* work;
+    s32    start_x;
+    s32    start_y;
+    s32    start_z;
+
+    work                     = SELF(Actor);
+    start_x                  = g_AreaCameraAngle.vx;
+    start_y                  = g_AreaCameraAngle.vy;
+    start_z                  = g_AreaCameraAngle.vz;
+    D_801481E8.x             = start_x << 0x10;
+    D_801481E8.y             = start_y << 0x10;
+    D_801481E8.z             = start_z << 0x10;
+    D_801481F8.x             = ((work->angle.x - start_x) << 0x10) / work->timer;
+    D_801481F8.y             = ((work->angle.y - start_y) << 0x10) / work->timer;
+    D_801481F8.z             = ((work->angle.z - start_z) << 0x10) / work->timer;
+    g_AreaCameraRefreshCount = work->timer;
+    g_ScenarioState.flags_01 |= SCENARIO_STATE_CAMERA_MOVING;
+    work->header.mode = 1;
+}
+
+/* func_8019AA44 */
+/* Adds the step to the camera angle for each of the timer frames, then moves to the end mode. */
+MATCH void Camera_PanAngleStep(void) {
+    Actor*  work;
+    Angle3* angle;
+
+    work = SELF(Actor);
+    if (work->timer != 0) {
+        angle = &D_801481E8;
+        angle->x += D_801481F8.x;
+        angle->y += D_801481F8.y;
+        angle->z += D_801481F8.z;
+        setVector(&g_AreaCameraAngle, (angle->x >> 16), (angle->y >> 16), (angle->z >> 16));
+        work->timer--;
+        return;
+    }
+    work->header.mode = 2;
+}
+
+/* func_8019AAFC */
+/* Sets the camera angle to the actor's angle, clears the camera-moving flag and frees the actor. */
+MATCH void Camera_PanAngleEnd(void) {
+    Actor* work;
+    u8*    flags;
+
+    work  = SELF(Actor);
+    flags = &g_ScenarioState.flags_01;
+    setVector(&g_AreaCameraAngle, work->angle.x, work->angle.y, work->angle.z);
+    *flags &= ~SCENARIO_STATE_CAMERA_MOVING;
+    Actor_Clear();
+}

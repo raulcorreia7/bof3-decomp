@@ -1,0 +1,35 @@
+/* The scene camera: update, run, orbit and end. */
+#include "engine/game/00/game_00.h"
+
+MATCH void Game_SceneCameraUpdate(void) {
+    Callback* entry;
+    Callback  handler;
+
+    entry   = &g_GameSceneCameraStepRoutines[g_GameEntrySubstate];
+    handler = *entry;
+    handler();
+}
+
+/* func_80198B00 */
+MATCH void Game_RunScene(void) {
+    Area_SceneDispatch();
+    Game_RunSceneFrame();
+    if (g_GameStateIndex == GAME_REQUEST_IDLE) {
+        g_GameEntryState = GAME_MODE_FIELD;
+    }
+}
+
+/* func_80198B44 */
+MATCH void Game_SceneCameraOrbit(void) {
+    func_80198F1C();
+    Game_RunSceneFrame();
+}
+
+/* func_80198B6C */
+MATCH void Game_SceneCameraEnd(void) {
+    Game_EaseCameraToRest();
+    Game_RunSceneFrame();
+    if ((g_AreaCameraAngle.vx == -0x2AA) && (g_AreaCameraAngle.vz == 512)) {
+        g_GameEntrySubstate = 0;
+    }
+}

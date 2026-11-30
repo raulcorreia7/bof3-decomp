@@ -59,18 +59,27 @@ extern SceneActorCallback D_801FE304[66];
         }                                                                                                                                                                 \
     }
 
-void func_801FBF94(u8 actor_id);
-void func_801FC044(u8 actor_id);
+/* func_801FBF94 */
+void Scene_TestPartyNearY(u8 actor_id);
+/* func_801FC044 */
+void Scene_TestPartyBehindX(u8 actor_id);
 void func_801FC0F4(u8 actor_id);
 void func_801FC1A4(u8 actor_id);
-void func_801FC25C(u8 actor_id);
+/* func_801FC25C */
+void Scene_TestPartyNearY_801FC25C(u8 actor_id);
 void func_801FC308(u8 actor_id);
-void func_801FC3B4(s32 actor_id);
-void func_801FC46C(u8 actor_id);
-void func_801FC518(s32 actor_id);
-void func_801FC5D0(s32 actor_id);
-void func_801FC688(u8 actor_id);
-void func_801FC734(u8 actor_id);
+/* func_801FC3B4 */
+void Scene_TestPartyBehindX_801FC3B4(s32 actor_id);
+/* func_801FC46C */
+void Scene_TestPartyNearY_801FC46C(u8 actor_id);
+/* func_801FC518 */
+void Scene_TestPartyBandY(s32 actor_id);
+/* func_801FC5D0 */
+void Scene_TestPartyBandY_801FC5D0(s32 actor_id);
+/* func_801FC688 */
+void Scene_TestPartyNearX(u8 actor_id);
+/* func_801FC734 */
+void Scene_TestPartyNearX_801FC734(u8 actor_id);
 void func_801FC7E4(void);
 void func_801FC9CC(void);
 void func_801FCB54(void);

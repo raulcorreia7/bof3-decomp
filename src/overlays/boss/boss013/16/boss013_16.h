@@ -33,6 +33,7 @@ u8   func_800C2138(u32 mode);
 void func_800C2348(void);
 void func_800C243C(void);
 
+/* func_800C18FC */
 void func_800C18FC(s32 mode);
 
 /* func_800C1B14 */

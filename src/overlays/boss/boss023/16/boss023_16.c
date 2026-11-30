@@ -18,12 +18,13 @@ MATCH void func_800C1848(void) {
     } else {
         g_BattleCurrentEnemy->unk_E8 = D_800C1A68;
     }
-    g_BattleCurrentEnemy->unk_E4 = func_800C1934;
+    g_BattleCurrentEnemy->unk_E4 = Boss_EnemyScriptMode;
     SELF(Actor)->header.mode     = 2;
     Script_AnimStepLoop();
 }
 
-MATCH void func_800C1934(s32 mode) {
+/* func_800C1934 */
+MATCH void Boss_EnemyScriptMode(s32 mode) {
     D_800C1AA0[(u8)mode]();
 }
 

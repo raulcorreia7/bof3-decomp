@@ -17,5 +17,5 @@ segments:
     vram: 0x801F9728
     align: 4
     subsegments:
-      - [0x2B28, bin, D_801F9728]
+      - [0x2B28, bin, g_Scenario17Handlers]
   - [0x31DC]

@@ -41,6 +41,7 @@ MATCH void func_800C1950(void) {
     }
 }
 
+/* func_800C1A08 */
 MATCH void func_800C1A08(void) {
 }
 
@@ -208,6 +209,7 @@ MATCH void func_800C20C8(void) {
     Script_AnimStepLoop();
 }
 
-MATCH void func_800C2120(void) {
+/* func_800C2120 */
+MATCH void Boss_ResetEffect(void) {
     Effect_Reset();
 }

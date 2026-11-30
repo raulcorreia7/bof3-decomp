@@ -4,8 +4,11 @@ jtbl_801F6C84 = { addr = 0x801F6C84, type = "Callback", source = "The switch tab
 Scene_DispatchEntity = { addr = 0x801F6D00, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801F6D08 = { addr = 0x801F6D08, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_ClearActor = { addr = 0x801F7064, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Scene_RunActorMode = { addr = 0x801F77A8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_ClearActor_801F7A64 = { addr = 0x801F7A64, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Scene_RunActorMode_801F7A84 = { addr = 0x801F7A84, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_RunFrame = { addr = 0x801F8124, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
+Scene_ModeRun = { addr = 0x801F863C, type = "func", source = "dispatches the state_04 table" }
 Scene_ModeIdle = { addr = 0x801F8678, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
 Scene_DispatchActor = { addr = 0x801F9D48, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_Scenario4TestStepTrigger = { addr = 0x801F9DB4, type = "func", source = "Scenario 4's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }

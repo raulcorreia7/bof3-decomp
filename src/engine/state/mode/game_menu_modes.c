@@ -1,0 +1,174 @@
+/* The update, overlay load and return of the shop, fishing, ability menu and shisu modes. */
+#include "engine/game/00/game_00.h"
+
+MATCH void Game_ShopUpdate(void) {
+    Callback* handlers;
+    u16       state;
+
+    handlers = (Callback*)g_GameShopStepRoutines;
+    state    = g_GameEntrySubstate;
+    handlers[state]();
+}
+
+MATCH void Game_ShopLoadOverlay(void) {
+    Actor* work;
+    u16*   substate;
+
+    if (D_8014865C >= 0) {
+        work = &g_Actors[D_8014865C];
+        SELF_SET(work);
+        if (work->unk_18 == 9) {
+            g_GameEntryState    = GAME_MODE_FIELD;
+            g_GameEntrySubstate = 0u;
+            g_GameStateIndex    = GAME_REQUEST_IDLE;
+            if (!(work->option_flags & ACTOR_OPT_ROUTE_LOCKED)) {
+                work->direction = work->unk_79;
+                Script_DispatchSelector(SELF(Actor)->direction);
+                work->interaction_flags = (work->interaction_flags | ACTOR_INTERACTION_MOVING);
+            }
+            work->interaction_flags = (work->interaction_flags & ~ACTOR_INTERACTION_SCRIPT_PENDING);
+            g_GameFlags &= ~GAME_FLAG_SCRIPT_ACTIVE;
+            Area_RunFrame();
+            return;
+        }
+    }
+    EMI_ArchiveLoad(EMI_SLOT_SHOP);
+    while (EMI_IsReady() == 0) {
+        Area_RunLoadingFrame();
+        SYS_ThreadWait(1u);
+    }
+    GFX_PaletteCopy(1u);
+    GFX_PaletteCopy(2u);
+    g_GfxPalettePending = 1u;
+    Area_RunFrame();
+    substate = &g_GameEntrySubstate;
+    *substate += 1;
+}
+
+MATCH void Game_ShopReturn(void) {
+    g_EmiStreamFlags = 0x20;
+    EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PL);
+    while (EMI_IsReady() == 0) {
+        Area_RunLoadingFrame();
+        SYS_ThreadWait(1u);
+    }
+    if (g_GameRequestFlags & AREA_LOAD_FLAG_FAIRY_VILLAGE) {
+        EMI_ArchiveLoad(EMI_SLOT_COMMU00);
+        while (EMI_IsReady() == 0) {
+            Area_RunLoadingFrame();
+            SYS_ThreadWait(1u);
+        }
+        func_801F03D0();
+    }
+    g_GameEntryState    = GAME_MODE_FIELD;
+    g_GameEntrySubstate = 0u;
+    g_GameStateIndex    = GAME_REQUEST_IDLE;
+    Area_RunFrame();
+}
+
+MATCH void Game_FishingUpdate(void) {
+    Callback* handlers;
+    u16       state;
+
+    handlers = (Callback*)g_GameFishingStepRoutines;
+    state    = g_GameEntrySubstate;
+    handlers[state]();
+}
+
+/* func_801984E8 */
+MATCH void Game_FishingEnd(void) {
+    RECT rect;
+    s32* ptr_503C = &D_8014503C;
+
+    *ptr_503C = *ptr_503C + 1;
+    func_801DE1C0();
+    UI_ModeSet(1u);
+    Camera_Update();
+    Area_SceneDraw();
+    rect.w = 64;
+    rect.x = 0;
+    rect.h = 120;
+    rect.y = (g_GfxBufferIndex * SCREEN_HEIGHT) + 80;
+    SetDrawMove((DR_MOVE*)g_GfxPrimCursor, &rect, 0x340, 0x100);
+    GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(DR_MOVE));
+    func_801E0BD0();
+    g_EncounterSteps = 0;
+    g_GameStateIndex = GAME_REQUEST_IDLE;
+    {
+        u16 tmp_3B92 = g_GameEntrySubstate;
+        u16 tmp_625A = g_AreaWalkFlags;
+        tmp_3B92 += 1;
+        tmp_625A &= 0xFFBF;
+        g_Game.walk_flags   = tmp_625A;
+        g_GameEntrySubstate = tmp_3B92;
+    }
+}
+
+/* func_801985C8 */
+MATCH void Game_FishingReturn(void) {
+    u8 selection;
+
+    g_EmiStreamFlags = 0x20;
+    g_AreaWalkFlags |= AREA_WALK_ENTRY_PENDING;
+    EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PL);
+    while (EMI_IsReady() == 0) {
+        func_801E0C40();
+        SYS_ThreadWait(1);
+    }
+    selection = g_SndBGMId;
+    if (selection != GAME_NONE && g_GamePrevSelection != selection) {
+        SND_StartDecrescendo(g_BGMTracks[selection].sep_slot, g_BGMTracks[selection].sequence, 100, 16);
+    }
+    UI_ModeSet(0);
+    while (WINDOW_EFFECT_BUSY()) {
+        func_801E0C40();
+        SYS_ThreadWait(1);
+    }
+    Game_RequestAreaChange(*(u16*)&g_GameLastAreaId, *(u32*)&g_GameLastX, *(u32*)&g_GameLastY, FACING_DOWN_RIGHT);
+    selection = g_SndBGMId;
+    if (selection != GAME_NONE && g_GamePrevSelection != selection) {
+        SND_SeqStop(g_BGMTracks[selection].sep_slot, g_BGMTracks[selection].sequence);
+    }
+    g_GameEntryState    = GAME_MODE_AREA_LOAD;
+    g_GameEntrySubstate = 0;
+}
+
+MATCH void Game_AbilityMenuUpdate(void) {
+    Callback* handlers;
+    u16       state;
+
+    handlers = (Callback*)g_MenuAbilityOpen;
+    state    = g_GameEntrySubstate;
+    handlers[state]();
+}
+
+MATCH void Game_AbilityMenuLoad(void) {
+    u16* ent;
+    u16  ev;
+
+    GAME_START_STREAM_AND_STAGE_PALETTE(EMI_SLOT_BATE);
+}
+
+MATCH void Game_AbilityMenuReturn(void) {
+    GameRunMapLoadHandshake();
+}
+
+MATCH void Game_ShisuUpdate(void) {
+    Callback* handlers;
+    u16       state;
+
+    handlers = (Callback*)g_GameShisuStepRoutines;
+    state    = g_GameEntrySubstate;
+    handlers[state]();
+}
+
+MATCH void Game_ShisuLoad(void) {
+    u16* ent;
+    u16  ev;
+
+    GAME_START_STREAM_AND_STAGE_PALETTE(EMI_SLOT_SHISU);
+}
+
+MATCH void Game_ShisuReturn(void) {
+    GameRunMapLoadHandshake();
+}

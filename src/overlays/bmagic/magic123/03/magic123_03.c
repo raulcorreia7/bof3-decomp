@@ -85,6 +85,7 @@ MATCH void BMagic_FrostBreathStart(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
+/* func_801EF108 */
 MATCH void func_801EF108(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 2), 2, g_Self);
 }

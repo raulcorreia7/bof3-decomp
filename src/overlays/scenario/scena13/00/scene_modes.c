@@ -70,7 +70,8 @@ MATCH void func_801F70DC(void) {
     g_Self = actor;
 }
 
-MATCH void func_801F7198(void) {
+/* func_801F7198 */
+MATCH void Scene_RunActorMode(void) {
     SYS_DISPATCH_TASK(D_801FBEFC, 1, g_Self);
 }
 
@@ -161,7 +162,8 @@ MATCH void func_801F7568(void) {
     g_Self = work;
 }
 
-MATCH void func_801F75F8(void) {
+/* func_801F75F8 */
+MATCH void Scene_RunActorMode_801F75F8(void) {
     SYS_DISPATCH_TASK(D_801FBF10, 1, g_Self);
 }
 

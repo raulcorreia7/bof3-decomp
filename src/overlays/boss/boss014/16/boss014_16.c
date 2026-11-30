@@ -28,12 +28,14 @@ MATCH void Boss_DoNothing_800C18E0(void) {
 MATCH void Boss_DoNothing_800C18E8(void) {
 }
 
+/* func_800C18F0 */
 MATCH void func_800C18F0(void) {
     SYS_DISPATCH_TASK(D_800C1B80, 1, g_Self);
 }
 
 #include "overlays/boss/shared/func_800C1934.h"
 
+/* func_800C1998 */
 MATCH void func_800C1998(s32 mode) {
     D_800C1BB0[(u8)mode]();
 }

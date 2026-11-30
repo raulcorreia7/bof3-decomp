@@ -8,7 +8,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
-MATCH void func_801F6E10(void) {
+/* func_801F6E10 */
+MATCH void Scene_RunActorStep(void) {
     SYS_DISPATCH_TASK(D_801FDD3C, 2, g_Self);
 }
 
@@ -42,6 +43,7 @@ MATCH void func_801F6F14(void) {
     }
 }
 
+/* func_801F6F48 */
 MATCH void func_801F6F48(void) {
     SYS_DISPATCH_TASK(D_801FDD48, 2, g_Self);
 }
@@ -62,7 +64,8 @@ MATCH void func_801F6FB0(void) {
     }
 }
 
-MATCH void func_801F700C(void) {
+/* func_801F700C */
+MATCH void Scene_RunActorStep_801F700C(void) {
     SYS_DISPATCH_TASK(D_801FDD50, 2, g_Self);
 }
 
@@ -133,7 +136,8 @@ MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
-MATCH void func_801F73C4(void) {
+/* func_801F73C4 */
+MATCH void Scene_RunActorStep_801F73C4(void) {
     SYS_DISPATCH_TASK(D_801FDD70, 2, g_Self);
 }
 
@@ -179,7 +183,8 @@ MATCH void func_801F75C0(void) {
     }
 }
 
-MATCH void func_801F75F4(void) {
+/* func_801F75F4 */
+MATCH void Scene_RunActorStep_801F75F4(void) {
     SYS_DISPATCH_TASK(D_801FDD8C, 2, g_Self);
 }
 
@@ -233,7 +238,8 @@ MATCH void func_801F7810(void) {
     }
 }
 
-MATCH void func_801F786C(void) {
+/* func_801F786C */
+MATCH void Scene_RunActorStep_801F786C(void) {
     SYS_DISPATCH_TASK(D_801FDDAC, 2, g_Self);
 }
 
@@ -259,7 +265,8 @@ MATCH void func_801F7960(void) {
     Scene_TurnBurst(64);
 }
 
-MATCH void func_801F79EC(void) {
+/* func_801F79EC */
+MATCH void Scene_RunActorStep_801F79EC(void) {
     SYS_DISPATCH_TASK(D_801FDDB4, 2, g_Self);
 }
 
@@ -296,7 +303,8 @@ MATCH void func_801F7B68(void) {
     }
 }
 
-MATCH void func_801F7B9C(void) {
+/* func_801F7B9C */
+MATCH void Scene_RunActorStep_801F7B9C(void) {
     SYS_DISPATCH_TASK(D_801FDDC0, 2, g_Self);
 }
 
@@ -326,7 +334,8 @@ MATCH void func_801F7C9C(void) {
     Scene_TurnBurst(-64);
 }
 
-MATCH void func_801F7D28(void) {
+/* func_801F7D28 */
+MATCH void Scene_RunActorStep_801F7D28(void) {
     SYS_DISPATCH_TASK(D_801FDDC8, 2, g_Self);
 }
 
@@ -345,7 +354,8 @@ MATCH void func_801F7DDC(void) {
     }
 }
 
-MATCH void func_801F7E24(void) {
+/* func_801F7E24 */
+MATCH void Scene_RunActorStep_801F7E24(void) {
     SYS_DISPATCH_TASK(D_801FDDD0, 2, g_Self);
 }
 

@@ -1,4 +1,5 @@
 ["emi/boss/boss023/16"]
+Boss_EnemyScriptMode = { addr = 0x800C1934, type = "func", source = "dispatches the enemy script mode table" }
 Boss_DoNothing = { addr = 0x800C196C, type = "func", source = "empty body" }
 Boss_DoNothing_800C1974 = { addr = 0x800C1974, type = "func", source = "empty body" }
 Boss_DoNothing_800C197C = { addr = 0x800C197C, type = "func", source = "empty body" }
