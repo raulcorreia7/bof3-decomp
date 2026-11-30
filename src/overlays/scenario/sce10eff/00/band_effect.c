@@ -1,9 +1,5 @@
 #include "sce10eff_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* The overlay's three entry points. @source: read:Scene_UpdateEffect@0x801D0C10 */
 static StepRoutines3 D_801D0C04 = {
     {Scene_EffectBegin, Scene_EffectEnd, Scene_UpdateEffectState},

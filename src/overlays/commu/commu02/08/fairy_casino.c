@@ -2,10 +2,6 @@
 #include "overlays/commu/shared/Commu_CursorTriangle.h"
 #include "common/util.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* Slides the zenny and value windows one step; the count reaching 0 ends the step. */
 /* func_801D136C */
 MATCH void FairyCasino_HighLowSlideInWindows(void) {
@@ -343,7 +339,7 @@ MATCH void FairyCasino_HighLowShowResult(void) {
             g_CasinoStake = 0;
             UI_MessageStartArea(MSG_AREA175_HIGH_LOW_LOST);
         } else {
-            g_CasinoStake = (g_CasinoStake * D_801DAC34[g_CasinoPayoutSet][(s8)g_HighLowCardIndex - 1] + 50) / 100;
+            g_CasinoStake = (g_CasinoStake * D_801DAC34[g_CasinoPayoutSet][(s8)g_HighLowCardIndex - 1] + 50) / PERCENT_FULL;
             UI_MessageStartArea(MSG_AREA175_HIGH_LOW_WON);
         }
         g_GameStateIndex = GAME_REQUEST_MESSAGE;
@@ -1486,7 +1482,7 @@ MATCH void Fairy_RevealWordPhrase(void) {
 MATCH void Fairy_WaitWordPhraseKey(void) {
     Fairy_DrawWordPhrase();
     if (g_PadStates[0].pressed != 0) {
-        UI_ModeSet(0U);
+        UI_ModeSet(UI_MODE_FADE_OUT);
         D_801F294D += 1;
     }
 }
@@ -1506,7 +1502,7 @@ MATCH void Fairy_RestoreWordPhraseBgm(void) {
         }
         SND_BGMPlay(g_Commu02SavedBgm, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         g_AreaDrawFlags = 0x1F;
-        UI_ModeSet(1U);
+        UI_ModeSet(UI_MODE_FADE_IN);
         D_801F294D += 1;
         return;
     }

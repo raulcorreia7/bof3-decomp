@@ -1,8 +1,5 @@
 /* magic062: code that recurs in other battle magic overlays. */
 #include "magic062_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 #include "menu/clock.h"
 
 MATCH void func_801EFF68(void) {
@@ -30,7 +27,7 @@ MATCH void func_801EFF68(void) {
         value3                   = SELF(PartyMember)->timer - 1;
         SELF(PartyMember)->timer = value3;
         if (!(value3 & BYTE_MASK)) {
-            if (SELF(PartyMember)->param.unk_0B == 0) {
+            if (SELF(PartyMember)->param.tick == 0) {
                 SND_SEQueueSelection(0x101);
             }
             SELF(PartyMember)->unk_10 = 8;

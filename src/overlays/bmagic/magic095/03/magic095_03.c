@@ -1,8 +1,5 @@
 /* magic095: one source file; the bytes show no boundary inside this image. */
 #include "magic095_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801EEC18 */
 MATCH void BMagic_IceblastTask(void) {
@@ -365,7 +362,7 @@ MATCH void BMagic_IceblastIceShardDraw(void) {
     s32      tpage;
     s16      z;
 
-    row = SELF(PartyMember)->param.unk_0B >> 1;
+    row = SELF(PartyMember)->param.tick >> 1;
     for (i = 1; i < 33; i++) {
         g_ScratchPad.cells.words[1] = 0x100 - row * 41;
         g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + D_801F065C[row * 8 + (i / 8 & 7)];
@@ -375,7 +372,7 @@ MATCH void BMagic_IceblastIceShardDraw(void) {
             g_ScratchPad.cells.words[0] += SELF(PartyMember)->unk_09 * 4;
         }
         setVector(&center, FIXED_MUL(rsin(i << 7), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(i << 7), g_ScratchPad.cells.words[0]), -(D_801F065C[row * 8 + (i / 8 & 7)] + row * 72));
-        if (SELF(PartyMember)->param.unk_0B & 1) {
+        if (SELF(PartyMember)->param.tick & 1) {
             center.vz -= 0x24;
         }
         center.vx += D_801F065C[i + row];

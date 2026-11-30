@@ -49,8 +49,8 @@ MATCH void func_80161454(u32 index) {
             if (tmp1 >= 361) {
                 pan = 100;
             }
-            val1 = (val1 * pan) / 100;
-            val0 = (val0 * (100 - pan)) / 100;
+            val1 = (val1 * pan) / PERCENT_FULL;
+            val0 = (val0 * (PERCENT_FULL - pan)) / PERCENT_FULL;
         }
     } else {
         tmp2 = (s32)(SELF(Actor)->pos.x.fixed - g_AreaCamera.scroll_x.fixed) >> 0xC;

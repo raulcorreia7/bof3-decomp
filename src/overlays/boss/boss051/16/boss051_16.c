@@ -24,8 +24,9 @@ MATCH void func_800C1900(void) {
     work->header.step++;
 }
 
+/* Boss_DoNothing_800C1984 */
 /* func_800C1984 */
-MATCH void func_800C1984(void) {
+MATCH void Boss_DoNothing_800C1984(void) {
 }
 
 MATCH void func_800C198C(void) {
@@ -48,8 +49,9 @@ MATCH void Boss_DoNothing(void) {
 MATCH void Boss_DoNothing_800C1A04(void) {
 }
 
+/* Boss_DoNothing_800C1A0C */
 /* func_800C1A0C */
-MATCH void func_800C1A0C(void) {
+MATCH void Boss_DoNothing_800C1A0C(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"

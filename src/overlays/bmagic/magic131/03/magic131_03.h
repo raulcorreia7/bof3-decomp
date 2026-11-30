@@ -106,7 +106,7 @@ extern MagicModule   g_BMagicModule;
     timer                                  = g_BMagicKaiserBreathParticle->timer_05 - 2; \
     g_BMagicKaiserBreathParticle->timer_05 = timer;                                      \
     if (timer == 0) {                                                                    \
-        g_BattleEffectBattler->param.unk_0B -= 1;                                        \
+        g_BattleEffectBattler->param.tick -= 1;                                          \
         BMagic_KaiserBreathFreeParticle();                                               \
     }
 

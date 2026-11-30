@@ -3,12 +3,12 @@
 MATCH void Effect_CountUpAndFinishAt136(void) {
     u8 counter;
 
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     SELF(PartyMember)->unk_04 -= 1;
     counter                   = SELF(PartyMember)->unk_09 + 1;
     SELF(PartyMember)->unk_09 = counter;
     if ((counter & BYTE_MASK) == 0x88) {
-        BATTLE_ACTIVE_WORK->param.unk_0B = 0xFF;
+        BATTLE_ACTIVE_WORK->param.tick = 0xFF;
         Effect_Reset();
     }
 }

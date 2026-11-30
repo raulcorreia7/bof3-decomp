@@ -1,8 +1,5 @@
 /* magic073: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic073_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 #include "overlays/bmagic/shared/Effect_LaunchSparkleBurst.h"
 
@@ -39,7 +36,7 @@ MATCH void BMagic_VitalizeSpawn(void) {
 MATCH void func_801EEF50(void) {
     u16* flags;
 
-    if (SELF(PartyMember)->param.unk_0B == 0 && func_801F04A4() == 0) {
+    if (SELF(PartyMember)->param.tick == 0 && func_801F04A4() == 0) {
         BATTLE_RAISE_STATE(BATTLE_STATE_EFFECT_PLAYING);
         Effect_Reset();
     }

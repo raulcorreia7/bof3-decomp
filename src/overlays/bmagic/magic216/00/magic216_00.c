@@ -1,8 +1,5 @@
 /* magic216: one source file; the bytes show no boundary inside this image. */
 #include "magic216_00.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
@@ -17,7 +14,7 @@ MATCH void func_801EEC70(void) {
     work->pos.x.fixed         = actor->pos.x.fixed;
     work->pos.y.fixed         = actor->pos.y.fixed;
     z                         = actor->pos.z.fixed;
-    work->param.unk_0B        = 0;
+    work->param.tick          = 0;
     work->pos.z.fixed         = z;
     SELF(PartyMember)->header.mode += 1;
 }

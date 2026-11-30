@@ -1,8 +1,5 @@
 /* magic062: code that recurs in other battle magic overlays. */
 #include "magic062_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 #include "menu/clock.h"
 
 /* func_801EEF68 */
@@ -34,7 +31,7 @@ MATCH void BMagic_CelerityApply(void) {
             g_BattleEffects[slot].arg.unk_09   = i * 5 + 1;
             g_BattleEffects[slot].unk_0A       = i * 12 + 1;
             g_BattleEffects[slot].target.party = owner;
-            SELF(PartyMember)->param.unk_0B++;
+            SELF(PartyMember)->param.tick++;
         }
         SELF(PartyMember)->header.mode++;
     }
@@ -44,7 +41,7 @@ MATCH void BMagic_CelerityApply(void) {
 MATCH void BMagic_CelerityEnd(void) {
     u16* flags;
 
-    if (SELF(PartyMember)->param.unk_0B == 0) {
+    if (SELF(PartyMember)->param.tick == 0) {
         flags                     = &g_Battle.flags;
         g_GameCelerityTimer.hours = 5;
         *flags |= BATTLE_STATE_EFFECT_PLAYING;
@@ -226,7 +223,7 @@ MATCH void func_801EFE74(void) {
     task->unk_14 = vel;
     COORD_INT(task->pos.z) += vel;
     if ((timer & BYTE_MASK) == 0) {
-        SELF(PartyMember)->timer = 28 - SELF(PartyMember)->param.unk_0B;
+        SELF(PartyMember)->timer = 28 - SELF(PartyMember)->param.tick;
         SELF(PartyMember)->header.step += 1;
     }
 }

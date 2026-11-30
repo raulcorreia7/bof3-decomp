@@ -5,11 +5,11 @@ MATCH void Effect_ShakeScreen(void) {
         PartyMember* work;
 
         work         = SELF(PartyMember);
-        work->unk_5D = -(work->param.unk_0B * 16);
+        work->unk_5D = -(work->param.tick * 16);
         work         = SELF(PartyMember);
-        work->unk_5F = -(work->param.unk_0B * 16);
+        work->unk_5F = -(work->param.tick * 16);
         work         = SELF(PartyMember);
-        work->unk_5E = -(work->param.unk_0B * 16);
+        work->unk_5E = -(work->param.tick * 16);
     }
     Script_AnimStepOnce();
     {

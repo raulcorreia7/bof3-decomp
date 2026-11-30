@@ -1,8 +1,5 @@
 /* magic106: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic106_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 void BMagic_DeathStart(void);
 
@@ -44,7 +41,7 @@ MATCH void BMagic_DeathStart(void) {
     work->pos.x.fixed         = g_Battle.selected_actor->pos.x.fixed;
     work->pos.y.fixed         = g_Battle.selected_actor->pos.y.fixed;
     work->pos.z.fixed         = g_Battle.selected_actor->pos.z.fixed + TO_COORD(256);
-    work->param.unk_0B        = 0;
+    work->param.tick          = 0;
     SELF(PartyMember)->unk_09 = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 96; i++) {
@@ -56,7 +53,7 @@ MATCH void BMagic_DeathStart(void) {
         growth                = ((i >> 1) & 0x70) + RANDOM_MASK(0xF) + 1;
         D_801EF9F8[row + 10]  = growth;
         D_801EF9F8[row + 8]   = 0x40 - growth;
-        SELF(PartyMember)->param.unk_0B += 1;
+        SELF(PartyMember)->param.tick += 1;
     }
     SND_SEQueueSelection(0x100);
     SND_SEQueueSelection(0x101);

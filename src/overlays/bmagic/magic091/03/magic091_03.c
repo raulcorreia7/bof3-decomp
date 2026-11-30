@@ -1,8 +1,5 @@
 /* magic091: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic091_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 #include "overlays/bmagic/shared/Effect_DrawActor.h"
 
@@ -22,13 +19,13 @@ MATCH void BMagic_RingStart(void) {
     SELF(PartyMember)->facing = actor->facing;
     task                      = SELF(PartyMember);
     WorldPos_Copy(&task->pos, &actor->pos);
-    task->param.unk_0B = 0;
+    task->param.tick = 0;
     for (i = 0, delay = BMAGIC_RING_FIRST_DELAY; i < BMAGIC_RING_COUNT; i++) {
         slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_FLARE);
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].arg.unk_09   = delay;
         g_BattleEffects[slot].target.party = work;
-        SELF(PartyMember)->param.unk_0B += 1;
+        SELF(PartyMember)->param.tick += 1;
         delay += BMAGIC_RING_STAGGER;
     }
     i   = 1;

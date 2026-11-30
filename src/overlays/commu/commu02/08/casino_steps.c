@@ -1,9 +1,5 @@
 #include "commu02_08.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* The commu02 overlay entry: the shared commu step byte selects the handler. */
 /* func_801D0C50 */
 MATCH void FairyCasino_RunHighLow(void) {

@@ -3,17 +3,13 @@
 #include "area/map.h"
 #include "sys/exe.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* Word 1 of the overlay's secondary-state handler run: the step sequence of primary state 7. */
 MATCH void func_801FA7DC(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScenarioState.step = 1;
-            Game_RequestAreaChange(0xBC, 0x158000, 0xB0000, 0x8F);
-            g_GamePrevSelection = 0xFF;
+            Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0x158000, 0xB0000, 0x8F);
+            g_GamePrevSelection = GAME_NONE;
             return;
         case 1:
             if (g_ScriptVars[0] != 2) {
@@ -50,8 +46,8 @@ MATCH void func_801FA7DC(void) {
             *progress            = 0;
             g_ScriptVars[2]      = 8;
             g_ScenarioState.step = 0xC;
-            g_GamePrevSelection  = 0xFF;
-            Game_RequestAreaChange(0xBC, 0xA0000, 0x570000, 0x91);
+            g_GamePrevSelection  = GAME_NONE;
+            Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0xA0000, 0x570000, 0x91);
             return;
         }
         case 12: {
@@ -74,8 +70,8 @@ MATCH void func_801FA7DC(void) {
             g_ScriptVars[2]      = 0;
             g_ScenarioState.step = 0xE;
             SYS_SetFlag(g_SceneFlags, 0x2B);
-            g_GamePrevSelection = 0xFF;
-            Game_RequestAreaChange(0xBC, 0x120000, 0x70000, 0x92);
+            g_GamePrevSelection = GAME_NONE;
+            Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0x120000, 0x70000, 0x92);
             g_GamePrevSelection = 0x8F;
             return;
         }
@@ -91,8 +87,8 @@ MATCH void func_801FA7DC(void) {
             *progress            = 0;
             g_ScenarioState.step = 0x10;
             g_ScriptVars[2]      = 0;
-            g_GamePrevSelection  = 0xFF;
-            Game_RequestAreaChange(0xBC, 0xC0000, 0x590000, 0x93);
+            g_GamePrevSelection  = GAME_NONE;
+            Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0xC0000, 0x590000, 0x93);
             g_GamePrevSelection = 0x8F;
             return;
         }
@@ -100,7 +96,7 @@ MATCH void func_801FA7DC(void) {
             if (g_ScriptVars[0] != 5) {
                 return;
             }
-            UI_ModeSet(0xD);
+            UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             g_ScenarioState.step = 0x11;
             return;
         case 17:
@@ -167,7 +163,7 @@ MATCH void func_801FA7DC(void) {
                     break;
             }
             g_ScriptVars[2] = 9;
-            Game_RequestAreaChange(0xBC, 0x370000, 0x3F8000, 0x94);
+            Game_RequestAreaChange(AREA_ID_BLACK_SHIP, 0x370000, 0x3F8000, 0x94);
             g_GamePrevSelection = 0x8B;
             return;
         case 29:
@@ -203,10 +199,6 @@ MATCH void func_801FA7DC(void) {
     g_ScenarioState.step     = 0;
     g_ScenarioState.state_04 = 0;
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* Scene 12 area entry: picks the join message by cell and character, and sets the party flag. */
 MATCH void func_801FAE04(void) {
@@ -265,7 +257,7 @@ MATCH void func_801FAE04(void) {
             if (g_ScriptVars[0] == 0xA) {
                 g_ScriptVars[0]      = 0;
                 g_ScenarioState.step = 2;
-                UI_ModeSet(0xD);
+                UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                 func_801C16B8();
                 SND_SeqFadeOut(0, 1, 4, 0x1E);
                 break;
@@ -291,7 +283,7 @@ MATCH void func_801FAE04(void) {
             }
             break;
         case 4:
-            UI_ModeSet(0xE);
+            UI_ModeSet(UI_MODE_LONG_FADE_IN);
             g_AreaDrawFlags      = 0x1F;
             g_ScenarioState.step = 5;
             break;
@@ -495,10 +487,6 @@ MATCH void func_801FAE04(void) {
         }
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* The party's walk to the Wyndia balcony, the bridge scene and the world-map return. */
 MATCH void func_801FB864(void) {
@@ -718,7 +706,7 @@ MATCH void func_801FB864(void) {
             break;
         case 43:
             if (g_ScriptVars[0] == 2) {
-                UI_ModeSet(0xD);
+                UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                 g_ScenarioState.step = 0x2C;
             }
             break;
@@ -761,28 +749,30 @@ MATCH void func_801FB864(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
-MATCH void func_801FC5B4(void) {
+/* func_801FC5B4 */
+MATCH void Scene_ModeIdle_801FC5B4(void) {
 }
 
-MATCH void func_801FC5BC(void) {
+/* func_801FC5BC */
+MATCH void Scene_ModeIdle_801FC5BC(void) {
 }
 
-MATCH void func_801FC5C4(void) {
+/* func_801FC5C4 */
+MATCH void Scene_ModeIdle_801FC5C4(void) {
 }
 
-MATCH void func_801FC5CC(void) {
+/* func_801FC5CC */
+MATCH void Scene_ModeIdle_801FC5CC(void) {
 }
 
-MATCH void func_801FC5D4(void) {
+/* func_801FC5D4 */
+MATCH void Scene_ModeIdle_801FC5D4(void) {
 }
 
-MATCH void func_801FC5DC(void) {
+/* func_801FC5DC */
+MATCH void Scene_ModeIdle_801FC5DC(void) {
 }
 
 MATCH void func_801FC5E4(void) {
@@ -794,10 +784,12 @@ MATCH void func_801FC5E4(void) {
     g_ScenarioState.state_04 = 1;
 }
 
-MATCH void func_801FC630(void) {
+/* func_801FC630 */
+MATCH void Scene_ModeIdle_801FC630(void) {
 }
 
-MATCH void func_801FC638(void) {
+/* func_801FC638 */
+MATCH void Scene_ModeIdle_801FC638(void) {
 }
 
 MATCH void func_801FC640(void) {
@@ -866,10 +858,6 @@ MATCH s8 Scene_Scenario12TestArriveTrigger(s32 y) {
     }
     return 0;
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* Starts the scene script for the trigger cell at (x, y) in the current area; returns 1 when one starts. */
 /* func_801FC890 */
@@ -943,10 +931,6 @@ MATCH s8 Scene_Scenario12TestStepTrigger(s32 x, s32 y) {
     return 0;
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FCC54 */
 MATCH s8 Scene_Scenario12TestCellTrigger(s32 x, s32 y) {
     SCENE_PROBE_POSITION(D_801FD228, 4, D_801FD23C);
@@ -987,10 +971,6 @@ MATCH s32 func_801FCD58(void) {
     }
     return -1;
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 #include "overlays/scenario/shared/Scene_JoinAdultNinaMomo.h"
 

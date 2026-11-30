@@ -10,7 +10,7 @@ segments:
       - [0x0, .data, g_SceneOverlayHeader]
       - [0x4, bin, D_801F6C04]
       - [0xC, .rodata, scene_modes]
-      - [0x308, .rodata, D_801F6F08]
+      - [0x308, .rodata, scene_modes_fill]
       - [0x30C, .rodata, scenario_triggers]
       - [0x574, c, scene_modes]
       - [0x3BDC, c, scenario_triggers]

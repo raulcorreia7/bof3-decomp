@@ -8,8 +8,8 @@
         BMAGIC_EFFECT_SLOTS[i].header.mode  = 0;                                                   \
         BMAGIC_EFFECT_SLOTS[i].header.step  = 0;                                                   \
     }                                                                                              \
-    SELF(PartyMember)->unk_04       = (task_04);                                                   \
-    SELF(PartyMember)->param.unk_0B = 0;                                                           \
+    SELF(PartyMember)->unk_04     = (task_04);                                                     \
+    SELF(PartyMember)->param.tick = 0;                                                             \
     SELF(PartyMember)->header.mode += 1;                                                           \
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {                                     \
         for (i = 0; i < 8; i++) {                                                                  \
@@ -21,7 +21,7 @@
                 g_BattleEffects[slot].unk_04       = battler;                                      \
                 g_BattleEffects[slot].arg.unk_09   = count * 28 + 1;                               \
                 count++;                                                                           \
-                SELF(PartyMember)->param.unk_0B += 1;                                              \
+                SELF(PartyMember)->param.tick += 1;                                                \
             }                                                                                      \
         }                                                                                          \
     } else {                                                                                       \
@@ -33,7 +33,7 @@
                 g_BattleEffects[slot].unk_04       = i;                                            \
                 g_BattleEffects[slot].arg.unk_09   = count * 28 + 1;                               \
                 count++;                                                                           \
-                SELF(PartyMember)->param.unk_0B += 1;                                              \
+                SELF(PartyMember)->param.tick += 1;                                                \
             }                                                                                      \
         }                                                                                          \
     }                                                                                              \

@@ -1,8 +1,5 @@
 /* magic082: code that recurs in other battle magic overlays. */
 #include "magic082_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801F00DC */
 MATCH void BMagic_SteroidsSpikeSpin(void) {
@@ -30,7 +27,7 @@ MATCH void BMagic_SteroidsSpikeSpin(void) {
         value3                   = SELF(PartyMember)->timer - 1;
         SELF(PartyMember)->timer = value3;
         if (!(value3 & BYTE_MASK)) {
-            if (SELF(PartyMember)->param.unk_0B == 0) {
+            if (SELF(PartyMember)->param.tick == 0) {
                 SND_SEQueueSelection(0x101);
             }
             SELF(PartyMember)->unk_10 = 8;

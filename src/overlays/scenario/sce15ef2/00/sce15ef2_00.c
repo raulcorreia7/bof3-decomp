@@ -1,10 +1,6 @@
 /* sce15ef2: one source file; the bytes show no boundary inside this image. */
 #include "sce15ef2_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801D0C04 */
 MATCH void Scene_Scenario15GlowRun(void) {
     g_SceneEntityDispatch[SELF(Actor)->header.mode]();

@@ -162,7 +162,7 @@ MATCH s16 Battle_CalcDamage(u8 attacker_slot, u8 target_slot, u16 element_id) {
         damage = Battle_RollHitOnEnemy(damage, attacker_slot, target_slot);
     }
     if (flags & 0x2) {
-        damage = (damage * spread.percent[RANDOM_MOD(8)]) / 100;
+        damage = (damage * spread.percent[RANDOM_MOD(8)]) / PERCENT_FULL;
     }
     if (g_Battle.flags & BATTLE_STATE_CRITICAL) {
         damage = damage * 2 + (s16)Battle_RollBaseDamage(attacker_slot, target_slot, 1) / 4;
@@ -376,14 +376,14 @@ MATCH u32 Battle_ScaleDamage(u32 unused, u8 battler_index, s32 damage_value) {
     mask    = flags & 0x1Fu;
     if (mask != 0u) {
         element = func_800A2AE0(battler_index);
-        damage  = (damage * element) / 100;
+        damage  = (damage * element) / PERCENT_FULL;
     }
     if ((*scratch & 0x20u) != 0u) {
         if (BATTLER_IS_PLAYER(battler_index)) {
-            damage = (damage * D_801EAFC0[g_Game.members[battler_index].chr.stats.resistances[RES_INDEX_HOLY]]) / 100;
+            damage = (damage * D_801EAFC0[g_Game.members[battler_index].chr.stats.resistances[RES_INDEX_HOLY]]) / PERCENT_FULL;
         } else {
             slot   = battler_index - 3u;
-            damage = (damage * D_801EAFC0[g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_HOLY]]) / 100;
+            damage = (damage * D_801EAFC0[g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_HOLY]]) / PERCENT_FULL;
         }
     }
 

@@ -1,8 +1,5 @@
 /* magic114: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic114_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801EEC44 */
 MATCH void BMagic_FireWhipTask(void) {
@@ -139,7 +136,7 @@ MATCH void BMagic_FireWhipDrawRing(void) {
         SELF(PartyMember)->unk_0C      = D_801F11F4[row + 1][0] * SELF(PartyMember)->timer;
         SELF(PartyMember)->unk_10      = D_801F11F4[row + 1][1] * SELF(PartyMember)->timer;
         Effect_RotatePosition(SELF(PartyMember));
-        SELF(PartyMember)->param.unk_0B = i;
+        SELF(PartyMember)->param.tick = i;
         BMagic_FireWhipDrawTriangle(values);
         i++;
     } while (i < 8);

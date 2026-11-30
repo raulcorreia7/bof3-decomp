@@ -1,9 +1,5 @@
 #include "magic060_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 #ifdef NON_MATCHING
 /* Draws the targeted enemy's resistance bar: one 12x12 textured segment per element. */
 NON_MATCHING void func_801EFCE8(s32 x, s32 y) {

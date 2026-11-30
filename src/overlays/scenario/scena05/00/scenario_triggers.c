@@ -4,10 +4,6 @@
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801FC380(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -89,10 +85,6 @@ MATCH void func_801FC380(void) {
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801FC6A8(void) {
     u8* state;
     u8  next;
@@ -160,7 +152,8 @@ MATCH void func_801FC808(void) {
 MATCH void func_801FC8A0(s32 variant){ACTOR_SEED_PARTY_SLOT(0, D_801FD5C0, 6, variant + 112)}
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
-MATCH void func_801FCA98(void) {
+/* func_801FCA98 */
+MATCH void Scene_ModeIdle_801FCA98(void) {
 }
 
 MATCH void func_801FCAA0(void) {

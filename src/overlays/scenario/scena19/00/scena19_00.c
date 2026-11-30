@@ -1,10 +1,6 @@
 /* scena19: one source file; the bytes show no boundary inside this image. */
 #include "scena19_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801F6C0C(void) {
     /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
     u32 index;
@@ -42,7 +38,8 @@ MATCH void func_801F6CA4(void) {
 
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
-MATCH void func_801F6D50(void) {
+/* func_801F6D50 */
+MATCH void Scene_ModeIdle_801F6D50(void) {
 }
 
 /* func_801F6D58 */
@@ -57,5 +54,6 @@ MATCH s32 Scene_Scenario19TestStepTrigger(void) {
 
 #include "overlays/scenario/shared/Scene_SetPartyRyuYoungTeepoRei.h"
 
-MATCH void func_801F6DB4(void) {
+/* func_801F6DB4 */
+MATCH void Scene_ModeIdle_801F6DB4(void) {
 }

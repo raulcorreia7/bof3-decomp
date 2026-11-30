@@ -2,10 +2,6 @@
 #include "scena02_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FA548 */
 MATCH void Scene_BalioSunderPart1Run(void) {
     switch (g_ScenarioState.step) {
@@ -58,7 +54,7 @@ MATCH void Scene_BalioSunderPart1Run(void) {
         case 15:
             if (g_ScriptVars[0] == 0x19) {
                 SND_SEPlay(0x201);
-                UI_ModeSet(0xF);
+                UI_ModeSet(UI_MODE_LONG_WHITE_OUT);
                 g_ScenarioState.step = 0x10;
             }
             break;
@@ -72,7 +68,7 @@ MATCH void Scene_BalioSunderPart1Run(void) {
         case 17:
             if (g_ScriptVars[0] == 0x1B) {
                 g_AreaDrawFlags = 0x1F;
-                UI_ModeSet(0x10);
+                UI_ModeSet(UI_MODE_LONG_WHITE_IN);
                 g_ScenarioState.step = 0x12;
                 func_801BFE34(0x1C0000, 0x5B0000, 0xC);
                 g_ScriptVars[0] = 0x1C;
@@ -94,7 +90,7 @@ MATCH void Scene_BalioSunderPart1Run(void) {
             break;
         case 20:
             if (g_ScriptVars[0] == 0x2B) {
-                UI_ModeSet(0xD);
+                UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                 g_ScenarioState.step = 0x15;
             }
             break;
@@ -113,7 +109,7 @@ MATCH void Scene_BalioSunderPart1Run(void) {
             }
             g_ScenarioState.step = 0x18;
             SYS_SetFlag(g_SceneFlags, 0x36);
-            Game_RequestAreaChange(0, 0x200000, 0x160000, 0x84);
+            Game_RequestAreaChange(AREA_ID_MCNEIL, 0x200000, 0x160000, 0x84);
             g_GamePrevSelection = 1;
             break;
         case 24:
@@ -122,7 +118,7 @@ MATCH void Scene_BalioSunderPart1Run(void) {
             break;
         case 25:
             if (g_ScriptVars[0] == 1) {
-                UI_ModeSet(0xD);
+                UI_ModeSet(UI_MODE_LONG_FADE_OUT);
                 g_ScenarioState.step = 0x1A;
             }
             break;
@@ -142,7 +138,7 @@ MATCH void Scene_BalioSunderPart1Run(void) {
             g_ScriptVars[2] = 6;
             D_80146871 ^= 1;
             g_ScenarioState.step = 0x1D;
-            Game_RequestAreaChange(5, 0x530000, 0x230000, 0x87);
+            Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, 0x530000, 0x230000, 0x87);
             break;
         case 29:
             if (g_ScriptVars[0] == 6) {
@@ -155,10 +151,6 @@ MATCH void Scene_BalioSunderPart1Run(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801FAA68 */
 MATCH void Scene_BalioSunderPart2Run(void) {
@@ -212,10 +204,6 @@ MATCH void Scene_BalioSunderPart2Run(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FAC54 */
 MATCH void Scene_BalioSunderPart3Run(void) {
     u8 slot;
@@ -227,7 +215,7 @@ MATCH void Scene_BalioSunderPart3Run(void) {
             Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BALIO_SUNDER, TO_COORD(0x20), TO_COORD(0x11), AREA_ENTRY_MAP_LOADING);
             break;
         case 11:
-            UI_ModeSet(5);
+            UI_ModeSet(UI_MODE_SLOW_FADE_IN);
             g_AreaDrawFlags      = 0x1F;
             g_ScenarioState.step = 0xC;
             break;
@@ -300,7 +288,7 @@ MATCH void Scene_BalioSunderPart3Run(void) {
             g_ScriptVars[2] = 0;
             SYS_SetFlag(g_SceneFlags, 0x1E);
             Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_BUNYAN, TO_COORD(0x4F), TO_COORD(0x1A), AREA_ENTRY_MAP_LOADING);
-            g_GamePrevSelection = 0xFF;
+            g_GamePrevSelection = GAME_NONE;
             break;
         case 18:
         case 19:
@@ -310,10 +298,6 @@ MATCH void Scene_BalioSunderPart3Run(void) {
 }
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801FB0E8 */
 MATCH void Scene_ModeIdle_801FB0E8(void) {

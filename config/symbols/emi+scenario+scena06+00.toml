@@ -38,6 +38,7 @@ Scene_Battle28Part2Run = { addr = 0x801FBD88, type = "func", source = "scene mod
 Scene_RhapalaCheckpointPart1Run = { addr = 0x801FC498, type = "func", source = "scene mode 16 of the state_04 table, in the rhapala_checkpoint unit" }
 Scene_RhapalaCheckpointPart2Run = { addr = 0x801FC718, type = "func", source = "scene mode 17 of the state_04 table, in the rhapala_checkpoint unit" }
 Scene_DispatchActor = { addr = 0x801FCDD0, type = "func", source = "dispatches a scenario actor to its callback handler" }
+Scene_ModeIdle_801FCE10 = { addr = 0x801FCE10, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_WyndiaCastleBegin = { addr = 0x801FCE18, type = "func", source = "trigger that sets the scene mode to 1 at step 0" }
 Scene_RhapalaDockPart1Begin = { addr = 0x801FCE6C, type = "func", source = "trigger that sets the scene mode to 2 at step 0" }
 Scene_RhapalaDockPart1BeginAtStep10 = { addr = 0x801FCEC0, type = "func", source = "trigger that sets the scene mode to 2 at step 10" }
@@ -52,6 +53,7 @@ Scene_RhapalaCheckpointPart1Begin = { addr = 0x801FD1C8, type = "func", source =
 Scene_RhapalaCheckpointPart1BeginAtStep20 = { addr = 0x801FD234, type = "func", source = "trigger that sets the scene mode to 16 at step 20" }
 Scene_Scenario6TestStepTrigger = { addr = 0x801FD800, type = "func", source = "Scenario 6's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_Scenario6TestCellTrigger = { addr = 0x801FDD14, type = "func", source = "Scenario 6's hook that tests the party cell against the scenario cell triggers; the port's routine at the same address is the scenario's CellHook slot." }
+Scene_ModeIdle_801FDE2C = { addr = 0x801FDE2C, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Party_LoadAndJoinRyuYoungMomo = { addr = 0x801FDFFC, type = "func", source = "Loads the young party archives, rebuilds the battlers, joins young Ryu and Momo and loads the palettes." }
 Party_LoadAndJoinMomo = { addr = 0x801FE048, type = "func", source = "Loads the young party archives, rebuilds the battlers, joins Momo and loads the palettes." }
 Party_LoadAndJoinNinaYoung = { addr = 0x801FE08C, type = "func", source = "Loads the young party archives, rebuilds the battlers, joins young Nina and loads the palettes." }

@@ -1,9 +1,5 @@
 #include "commu05_07.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* The overlay entry: the commu state byte selects the step handler. */
 /* func_801D0C10 */
 MATCH void Fairy_RunVillageReport(void) {

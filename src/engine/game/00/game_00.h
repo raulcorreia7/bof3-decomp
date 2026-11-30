@@ -1125,7 +1125,7 @@ static inline void GameRunMapLoadHandshake(void) {
     while (EMI_IsReady() == 0) {
         SYS_ThreadWait(1U);
     }
-    UI_ModeSet(3U);
+    UI_ModeSet(UI_MODE_FAST_FADE_IN);
     if (WINDOW_EFFECT_BUSY()) {
         do {
             Area_RunLoadingFrame();

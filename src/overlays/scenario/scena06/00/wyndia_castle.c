@@ -1,10 +1,6 @@
 /* scena06: wyndia castle. */
 #include "scena06_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F7A44 */
 MATCH void Scene_WyndiaCastleRun(void) {
     switch (g_ScenarioState.step) {

@@ -1,8 +1,5 @@
 /* The turn setup: the turn order, the messages of a turn and the commit of a command. */
 #include "battle_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801D2740 */
 MATCH void Battle_UpdateTurnSetup(void) {

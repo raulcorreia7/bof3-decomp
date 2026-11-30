@@ -5,10 +5,6 @@
 #include "overlays/area/shared/Area_DrawDimQuad.h"
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F9874 */
 MATCH void Scene_BunyanPlateRun(void) {
     switch (g_ScenarioState.step) {
@@ -37,7 +33,7 @@ MATCH void Scene_BunyanPlateRun(void) {
         case 10:
             Game_SetScriptActive();
             g_ScenarioState.step = 11;
-            Game_RequestAreaChange(8, 0x540000, 0x1D0000, 0x81);
+            Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_BUNYAN_BEFORE_NUE, 0x540000, 0x1D0000, 0x81);
             g_GamePrevSelection = 11;
             break;
         case 11:

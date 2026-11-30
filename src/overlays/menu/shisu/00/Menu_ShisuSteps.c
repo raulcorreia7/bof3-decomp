@@ -1,9 +1,5 @@
 #include "shisu_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* The shisu overlay entry: the shared menu step byte selects the handler. */
 /* func_801D0D80 */
 MATCH void Menu_RunShisuStep(void) {
@@ -63,7 +59,7 @@ MATCH void Menu_RunShisuStep3(void) {
 
 MATCH void func_801D0F60(void) {
     Menu_DrawClutStrip(g_WindowClut);
-    UI_ModeSet(2U);
+    UI_ModeSet(UI_MODE_FAST_FADE_OUT);
     func_801D1E34();
     {
         u8* step = &g_MenuStep.sub_step;
@@ -292,12 +288,12 @@ MATCH void func_801D14C0(void) {
             }
         }
     }
-    cursor                          = g_ShisuIngredients.cursor;
-    g_UIPanelTasks[0].active        = 1;
-    g_UIPanelTasks[0].v.addr.unk_0A = cursor;
-    g_UIPanelTasks[0].pos.vx        = g_UIPanelTasks[3].pos.vx + 7;
-    g_UIPanelTasks[0].pos.vy        = g_UIPanelTasks[3].pos.vy + cursor * 13 + 26;
-    g_UIPanelTasks[3].v.addr.unk_0A = cursor;
+    cursor                               = g_ShisuIngredients.cursor;
+    g_UIPanelTasks[0].active             = 1;
+    g_UIPanelTasks[0].v.selection.cursor = cursor;
+    g_UIPanelTasks[0].pos.vx             = g_UIPanelTasks[3].pos.vx + 7;
+    g_UIPanelTasks[0].pos.vy             = g_UIPanelTasks[3].pos.vy + cursor * 13 + 26;
+    g_UIPanelTasks[3].v.selection.cursor = cursor;
     if (g_ShisuIngredients.rounds != 0) {
         D_801DA0FC = D_801DA084 + g_ShisuBaseScale * 0xA00;
     }
@@ -437,34 +433,34 @@ MATCH void Shisu_CountIngredients(void) {
 
 /* Places the four shisu panels and points the ingredient list at the item counts. */
 MATCH void func_801D1D1C(void) {
-    g_UIPanelTasks[0].active        = 0;
-    g_UIPanelTasks[0].panel         = 1;
-    g_UIPanelTasks[0].mode          = 0;
-    g_UIPanelTasks[0].state         = 2;
-    g_UIPanelTasks[0].pos.vx        = 0;
-    g_UIPanelTasks[0].pos.vy        = 0;
-    g_UIPanelTasks[1].active        = 1;
-    g_UIPanelTasks[1].panel         = 1;
-    g_UIPanelTasks[1].mode          = 1;
-    g_UIPanelTasks[1].state         = 2;
-    g_UIPanelTasks[1].pos.vx        = 0x14;
-    g_UIPanelTasks[1].pos.vy        = -0x64;
-    g_UIPanelTasks[2].active        = 1;
-    g_UIPanelTasks[2].panel         = 1;
-    g_UIPanelTasks[2].mode          = 2;
-    g_UIPanelTasks[2].state         = 2;
-    g_UIPanelTasks[2].pos.vx        = 0x70;
-    g_UIPanelTasks[2].pos.vy        = -0x64;
-    g_UIPanelTasks[2].v.addr.unk_0A = 8;
-    g_UIPanelTasks[2].v.addr.unk_0B = 0xFF;
-    g_UIPanelTasks[3].active        = 1;
-    g_UIPanelTasks[3].panel         = 1;
-    g_UIPanelTasks[3].mode          = 3;
-    g_UIPanelTasks[3].state         = 2;
-    g_UIPanelTasks[3].pos.vx        = -0x78;
-    g_UIPanelTasks[3].pos.vy        = 0x3F;
-    g_UIPanelTasks[3].v.addr.unk_0A = 0xFF;
-    g_UIPanelTasks[3].item_table    = (s32)&g_ShisuIngredients;
+    g_UIPanelTasks[0].active               = 0;
+    g_UIPanelTasks[0].panel                = 1;
+    g_UIPanelTasks[0].mode                 = 0;
+    g_UIPanelTasks[0].state                = 2;
+    g_UIPanelTasks[0].pos.vx               = 0;
+    g_UIPanelTasks[0].pos.vy               = 0;
+    g_UIPanelTasks[1].active               = 1;
+    g_UIPanelTasks[1].panel                = 1;
+    g_UIPanelTasks[1].mode                 = 1;
+    g_UIPanelTasks[1].state                = 2;
+    g_UIPanelTasks[1].pos.vx               = 0x14;
+    g_UIPanelTasks[1].pos.vy               = -0x64;
+    g_UIPanelTasks[2].active               = 1;
+    g_UIPanelTasks[2].panel                = 1;
+    g_UIPanelTasks[2].mode                 = 2;
+    g_UIPanelTasks[2].state                = 2;
+    g_UIPanelTasks[2].pos.vx               = 0x70;
+    g_UIPanelTasks[2].pos.vy               = -0x64;
+    g_UIPanelTasks[2].v.selection.cursor   = 8;
+    g_UIPanelTasks[2].v.selection.selected = 0xFF;
+    g_UIPanelTasks[3].active               = 1;
+    g_UIPanelTasks[3].panel                = 1;
+    g_UIPanelTasks[3].mode                 = 3;
+    g_UIPanelTasks[3].state                = 2;
+    g_UIPanelTasks[3].pos.vx               = -0x78;
+    g_UIPanelTasks[3].pos.vy               = 0x3F;
+    g_UIPanelTasks[3].v.selection.cursor   = 0xFF;
+    g_UIPanelTasks[3].item_table           = (s32)&g_ShisuIngredients;
 }
 
 MATCH void func_801D1E34(void) {
@@ -512,9 +508,9 @@ MATCH u8 func_801D1EE8(void) {
     if (denominator == 0) {
         D_801DA034 = 0;
     } else if (denominator - numerator > 0) {
-        D_801DA034 = numerator * 100 / denominator;
+        D_801DA034 = numerator * PERCENT_FULL / denominator;
     } else {
-        D_801DA034 = 200 - numerator * 100 / denominator;
+        D_801DA034 = 200 - numerator * PERCENT_FULL / denominator;
     }
     {
         s32* score = &D_801DA034;
@@ -528,9 +524,9 @@ MATCH u8 func_801D1EE8(void) {
     if (denominator == 0) {
         D_801DA038 = 0;
     } else if (denominator - numerator > 0) {
-        D_801DA038 = numerator * 100 / denominator;
+        D_801DA038 = numerator * PERCENT_FULL / denominator;
     } else {
-        D_801DA038 = 200 - numerator * 100 / denominator;
+        D_801DA038 = 200 - numerator * PERCENT_FULL / denominator;
     }
     {
         s32* score = &D_801DA038;
@@ -558,9 +554,9 @@ MATCH u8 func_801D1EE8(void) {
     if (denominator == 0) {
         D_801DA040 = 0;
     } else if (denominator - numerator > 0) {
-        D_801DA040 = numerator * 100 / denominator;
+        D_801DA040 = numerator * PERCENT_FULL / denominator;
     } else {
-        D_801DA040 = 200 - numerator * 100 / denominator;
+        D_801DA040 = 200 - numerator * PERCENT_FULL / denominator;
     }
     score = &D_801DA040;
     if (*score < 0) {
@@ -569,7 +565,7 @@ MATCH u8 func_801D1EE8(void) {
 
     D_801DA044 = 0;
     D_801DA044 = g_ShisuIngredients.topping_size * 10 * D_801DA034;
-    D_801DA044 += g_ShisuIngredients.used[1] * (D_801DA038 * D_801DA03C / 100);
+    D_801DA044 += g_ShisuIngredients.used[1] * (D_801DA038 * D_801DA03C / PERCENT_FULL);
     D_801DA044 = (D_801DA044 + *score * 16) / 100;
     return D_801DA044;
 }

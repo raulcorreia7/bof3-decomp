@@ -1,10 +1,6 @@
 /* scena09: scene modes. */
 #include "scena09_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
 MATCH void func_801F73A0(void) {

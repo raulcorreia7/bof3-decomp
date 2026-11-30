@@ -1,10 +1,6 @@
 /* scena09: scenario triggers. */
 #include "scena09_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801FBD6C(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -172,10 +168,6 @@ MATCH void func_801FBD6C(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FC588 */
 MATCH void Scene_ModeIdle_801FC588(void) {
 }
@@ -192,7 +184,8 @@ MATCH void Scene_ModeIdle_801FC5DC(void) {
 
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
-MATCH void func_801FC624(void) {
+/* func_801FC624 */
+MATCH void Scene_ModeIdle_801FC624(void) {
 }
 
 /* func_801FC62C */
@@ -265,7 +258,8 @@ MATCH void Scene_HiddenFactoryPart3BeginAtStep15(void) {
     g_ScenarioState.step     = 0xF;
 }
 
-MATCH void func_801FC870(void) {
+/* func_801FC870 */
+MATCH void Scene_ModeIdle_801FC870(void) {
 }
 
 /* func_801FC878 */

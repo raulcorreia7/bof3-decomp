@@ -6,10 +6,6 @@
 #include "overlays/area/shared/Area_DrawDimQuad.h"
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FA844 */
 MATCH void Scene_CedarWoodsHousePart1Run(void) {
     switch (g_ScenarioState.step) {
@@ -308,10 +304,6 @@ MATCH void Scene_CedarWoodsHousePart1Run(void) {
 #include "overlays/area/shared/Area_DrawDimQuad.h"
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FB218 */
 MATCH void Scene_CedarWoodsHousePart2Run(void) {
     switch (g_ScenarioState.step) {
@@ -399,7 +391,7 @@ MATCH void Scene_CedarWoodsHousePart2Run(void) {
                 g_ScriptVars[2] = 0;
                 SCENARIO_RETURN_TO_START();
                 Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, TO_COORD(0x30), TO_COORD(1), 0);
-                g_GamePrevSelection = 0xFF;
+                g_GamePrevSelection = GAME_NONE;
             }
             break;
         case 30:
@@ -412,7 +404,7 @@ MATCH void Scene_CedarWoodsHousePart2Run(void) {
                 g_ScriptVars[2] = 0;
                 SCENARIO_RETURN_TO_START();
                 Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, TO_COORD(0x30), TO_COORD(1), 0);
-                g_GamePrevSelection = 0xFF;
+                g_GamePrevSelection = GAME_NONE;
             }
             break;
     }
@@ -420,10 +412,6 @@ MATCH void Scene_CedarWoodsHousePart2Run(void) {
 
 #include "overlays/area/shared/Area_DrawDimQuad.h"
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801FB5BC */
 MATCH void Scene_CedarWoodsHousePart3Run(void) {
@@ -548,10 +536,6 @@ MATCH void Scene_CedarWoodsHousePart3Run(void) {
 #include "overlays/area/shared/Area_DrawDimQuad.h"
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FBB1C */
 MATCH void Scene_CedarWoodsHousePart4Run(void) {
     u8 slot;
@@ -562,7 +546,7 @@ MATCH void Scene_CedarWoodsHousePart4Run(void) {
             g_ScenarioState.step = 1;
             g_GameFlags ^= 0x20;
             Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, TO_COORD(0x30), TO_COORD(1), 0);
-            g_GamePrevSelection = 0xFF;
+            g_GamePrevSelection = GAME_NONE;
             break;
         case 1:
             g_ScriptVars[0] = 1;

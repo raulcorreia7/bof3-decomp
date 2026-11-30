@@ -91,8 +91,9 @@ MATCH void func_800C1B50(void) {
 MATCH void Boss_DoNothing_800C1B74(void) {
 }
 
+/* Boss_DoNothing_800C1B7C */
 /* func_800C1B7C */
-MATCH void func_800C1B7C(void) {
+MATCH void Boss_DoNothing_800C1B7C(void) {
 }
 
 /* func_800C1B84 */

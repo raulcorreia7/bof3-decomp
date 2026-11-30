@@ -1,8 +1,5 @@
 /* magic083: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic083_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 #include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.h"
 
@@ -19,8 +16,8 @@ MATCH void func_801EED04(void) {
 
     count = 0;
     BMAGIC_CLEAR_EFFECTS(i);
-    SELF(PartyMember)->unk_04       = BMagic_ShieldVariant();
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->unk_04     = BMagic_ShieldVariant();
+    SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.mode++;
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
         for (i = 0; i < 8; i++) {
@@ -37,7 +34,7 @@ MATCH void func_801EED04(void) {
                 g_BattleEffects[slot].pos.x.fixed  = g_BattleEnemyBattlers[i].pos.x.fixed;
                 g_BattleEffects[slot].pos.y.fixed  = g_BattleEnemyBattlers[i].pos.y.fixed;
                 g_BattleEffects[slot].pos.z.fixed  = g_BattleEnemyBattlers[i].pos.z.fixed;
-                SELF(PartyMember)->param.unk_0B++;
+                SELF(PartyMember)->param.tick++;
                 count++;
             }
         }
@@ -55,7 +52,7 @@ MATCH void func_801EED04(void) {
                 g_BattleEffects[slot].pos.x.fixed  = g_Game.members[i].pos.x.fixed;
                 g_BattleEffects[slot].pos.y.fixed  = g_Game.members[i].pos.y.fixed;
                 g_BattleEffects[slot].pos.z.fixed  = g_Game.members[i].pos.z.fixed;
-                SELF(PartyMember)->param.unk_0B++;
+                SELF(PartyMember)->param.tick++;
                 count++;
             }
         }
@@ -127,8 +124,8 @@ MATCH void BMagic_ShieldBattlerGlow(void) {
         g_PaletteFades[SELF(PartyMember)->timer].offset.b++;
     }
     if (++SELF(PartyMember)->unk_09 == 16) {
-        base                            = SELF(PartyMember)->param.unk_0B;
-        SELF(PartyMember)->param.unk_0B = 0;
+        base                          = SELF(PartyMember)->param.tick;
+        SELF(PartyMember)->param.tick = 0;
         for (i = 0; i < 3; i++) {
             slot = BMagic_AllocEffect();
             if (slot != 0xFF) {
@@ -141,7 +138,7 @@ MATCH void BMagic_ShieldBattlerGlow(void) {
                 BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i * 10;
                 BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = i * 8 + 1;
                 BMAGIC_EFFECT_SLOTS[slot].unk_0A       = 1;
-                SELF(PartyMember)->param.unk_0B++;
+                SELF(PartyMember)->param.tick++;
             }
         }
         SELF(PartyMember)->header.step++;
@@ -171,7 +168,7 @@ MATCH void BMagic_ShieldBattlerRestore(void) {
         GFX_PaletteFreeFadeTarget(battler);
         Battle_FadePoisonedBattler(slot);
         func_800AEEC8(SELF(PartyMember)->unk_04, SELF(PartyMember)->unk_03);
-        SELF(PartyMember)->param.unk_0B++;
+        SELF(PartyMember)->param.tick++;
         SELF(PartyMember)->header.step++;
     }
 }

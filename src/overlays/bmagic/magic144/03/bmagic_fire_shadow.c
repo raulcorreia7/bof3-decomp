@@ -1,8 +1,5 @@
 /* magic144: code that recurs in other battle magic overlays. */
 #include "magic144_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801EF294 */
 MATCH void BMagic_WallOfFireDrawShadow(void) {
@@ -82,7 +79,7 @@ MATCH void BMagic_WallOfFireGlowUpdate(void) {
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         work = SELF(PartyMember);
-        if (work->param.unk_0B == 1) {
+        if (work->param.tick == 1) {
             x = work->screen_x.value - BMAGIC_WALL_OF_FIRE_GLOW_DRIFT_X;
             y = work->screen_y.value;
         } else {

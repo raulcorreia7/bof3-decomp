@@ -1,8 +1,5 @@
 /* The shop screen steps: buying, selling, price percent and equipping a bought item. */
 #include "shop_00.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* Step table dispatched by the shop state counter. */
 
@@ -775,19 +772,19 @@ MATCH void Shop_SellChooseCount(void) {
     s32 input;
     u8  previous;
 
-    D_80148340                       = 0x51;
-    g_UIPanelTasks[7].v.addr.unk_09  = 1;
-    g_UIPanelTasks[10].active        = 1;
-    g_UIPanelTasks[10].panel         = 7;
-    g_UIPanelTasks[10].mode          = 0xA;
-    g_UIPanelTasks[10].pos.vx        = g_UIPanelTasks[7].pos.vx;
-    g_UIPanelTasks[10].pos.vy        = (g_UIPanelTasks[7].pos.vy + (g_ShopStockIndex - g_UIPanelTasks[7].v.addr.unk_0B) * 0xD) + 0x14;
-    g_UIPanelTasks[10].v.addr.unk_0A = g_ShopItemCategory;
-    g_UIPanelTasks[10].v.addr.unk_0B = g_ShopItemId;
-    g_UIPanelTasks[10].v.addr.unk_0C = g_ShopItemCount;
-    g_UIPanelTasks[10].flags         = D_801E606C;
-    input                            = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
-    previous                         = g_ShopItemCount;
+    D_80148340                         = 0x51;
+    g_UIPanelTasks[7].v.addr.unk_09    = 1;
+    g_UIPanelTasks[10].active          = 1;
+    g_UIPanelTasks[10].panel           = 7;
+    g_UIPanelTasks[10].mode            = 0xA;
+    g_UIPanelTasks[10].pos.vx          = g_UIPanelTasks[7].pos.vx;
+    g_UIPanelTasks[10].pos.vy          = (g_UIPanelTasks[7].pos.vy + (g_ShopStockIndex - g_UIPanelTasks[7].v.addr.unk_0B) * 0xD) + 0x14;
+    g_UIPanelTasks[10].v.sale.category = g_ShopItemCategory;
+    g_UIPanelTasks[10].v.sale.item_id  = g_ShopItemId;
+    g_UIPanelTasks[10].v.sale.count    = g_ShopItemCount;
+    g_UIPanelTasks[10].flags           = D_801E606C;
+    input                              = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
+    previous                           = g_ShopItemCount;
     if (input & PADLleft) {
         g_ShopItemCount -= 1;
     } else if (input & PADLright) {
@@ -1014,7 +1011,7 @@ MATCH void func_801D3560(u16* result_code) {
 MATCH s32 Shop_ApplyPercent(s32 value, s32 percent) {
     u32 scaled;
 
-    scaled = (u32)(value * (percent & HALF_MASK)) / 100;
+    scaled = (u32)(value * (percent & HALF_MASK)) / PERCENT_FULL;
     if (scaled == 0) {
         scaled = 1;
     }

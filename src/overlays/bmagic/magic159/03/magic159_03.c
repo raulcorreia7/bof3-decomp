@@ -1,8 +1,5 @@
 /* magic159: one source file; the bytes show no boundary inside this image. */
 #include "magic159_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801EEC04 */
 MATCH void BMagic_GloomUpdate(void) {
@@ -20,18 +17,18 @@ MATCH void BMagic_GloomInit(void) {
     u16          i;
     u32          slot;
 
-    work               = SELF(PartyMember);
-    work->pos.x.fixed  = g_BattleSelectedActor->pos.x.fixed;
-    work->pos.y.fixed  = g_BattleSelectedActor->pos.y.fixed;
-    work->pos.z.fixed  = g_BattleSelectedActor->pos.z.fixed;
-    work->param.unk_0B = 0;
+    work              = SELF(PartyMember);
+    work->pos.x.fixed = g_BattleSelectedActor->pos.x.fixed;
+    work->pos.y.fixed = g_BattleSelectedActor->pos.y.fixed;
+    work->pos.z.fixed = g_BattleSelectedActor->pos.z.fixed;
+    work->param.tick  = 0;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_GLOOM) & BYTE_MASK;
     target                             = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].arg.unk_09   = 8;
     g_BattleEffects[slot].target.party = target;
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     BMAGIC_BRIGHTEN_PALETTE_ROW(dst, src, i);
     g_GfxPalettePending = 1;
     Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
@@ -110,7 +107,7 @@ MATCH void BMagic_GloomFlareEnd(void) {
     work->timer = count;
     if (count == 0) {
         active = BATTLE_ACTIVE_WORK;
-        active->param.unk_0B--;
+        active->param.tick--;
         Effect_Reset();
     }
 }

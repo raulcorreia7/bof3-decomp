@@ -30,15 +30,15 @@ MATCH void Boss_RunStep(void) {
 }
 
 MATCH void func_800C19A4(void) {
-    SELF(PartyMember)->param.unk_0B = 1;
-    g_Battle.unk_DE                 = 0;
+    SELF(PartyMember)->param.tick = 1;
+    g_Battle.unk_DE               = 0;
     Battle_RequestEnemyScript(0);
     func_801E30F8();
     SELF(PartyMember)->header.step++;
 }
 
 MATCH void func_800C19FC(void) {
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->param.tick = 0;
     func_801E30F8();
     SELF(PartyMember)->header.mode++;
     SELF(PartyMember)->header.step = 0;
@@ -66,7 +66,7 @@ MATCH void func_800C1B08(void) {
     if (timer == 0) {
         Battle_PlayEnemySE(*g_BattleCurrentEnemy->unk_E8);
     }
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->param.tick = 0;
 }
 
 /* func_800C1B6C */
@@ -157,8 +157,8 @@ MATCH u8 func_800C1DD0(void) {
 MATCH void func_800C1FBC(void) {
     u8 count;
 
-    SELF(PartyMember)->param.unk_0B = 0;
-    count                           = SELF(PartyMember)->unk_09;
+    SELF(PartyMember)->param.tick = 0;
+    count                         = SELF(PartyMember)->unk_09;
     if (count == 0) {
         if ((g_Battle.unk_DE == 3) || (g_Battle.unk_DE == 5)) {
             SND_SEPlay(0x602U);
@@ -212,7 +212,7 @@ MATCH void func_800C21E4(void) {
 }
 
 MATCH void func_800C2234(void) {
-    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->param.tick = 0;
 }
 
 MATCH void func_800C2244(void) {
@@ -224,9 +224,9 @@ MATCH void func_800C2244(void) {
 MATCH void func_800C227C(void) {
     if (g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) {
         if (g_Battle.action_id == ABILITY_HOLOCAUST) {
-            SELF(PartyMember)->param.unk_0B = 1;
-            g_Battle.unk_DE                 = 8;
-            SELF(PartyMember)->header.step  = 3;
+            SELF(PartyMember)->param.tick  = 1;
+            g_Battle.unk_DE                = 8;
+            SELF(PartyMember)->header.step = 3;
             return;
         }
         func_801E567C();
@@ -253,8 +253,8 @@ MATCH void Boss_DoNothing_800C2338(void) {
 /* func_800C2340 */
 MATCH void Boss_StartEffectAction(u8 mode, u8 index, u8 value) {
     Boss_SpawnEnemyEffect(mode, index);
-    SELF(PartyMember)->param.unk_0B = 1;
-    g_Battle.unk_DE                 = value;
+    SELF(PartyMember)->param.tick = 1;
+    g_Battle.unk_DE               = value;
 }
 
 /* func_800C238C */
@@ -333,7 +333,7 @@ MATCH void func_800C27E8(void) {
     Boss055ScriptIds scripts;
 
     scripts = D_800C1804;
-    if (g_BattleEffectBattler->param.unk_0B != 0) {
+    if (g_BattleEffectBattler->param.tick != 0) {
         Script_Select(scripts.byte[g_Battle.unk_DE]);
     }
     func_801E30F8();
@@ -360,7 +360,7 @@ MATCH void func_800C2948(void) {
     Boss055ScriptIds scripts;
 
     scripts = D_800C1810;
-    if (g_BattleEffectBattler->param.unk_0B != 0) {
+    if (g_BattleEffectBattler->param.tick != 0) {
         Script_Select(scripts.byte[g_Battle.unk_DE]);
     }
     func_801E30F8();
@@ -387,7 +387,7 @@ MATCH void func_800C2AA8(void) {
     Boss055ScriptIds scripts;
 
     scripts = D_800C181C;
-    if (g_BattleEffectBattler->param.unk_0B != 0) {
+    if (g_BattleEffectBattler->param.tick != 0) {
         Script_Select(scripts.byte[g_Battle.unk_DE]);
     }
     func_801E30F8();
@@ -515,7 +515,7 @@ MATCH void func_800C3134(void) {
     Boss055ScriptIds scripts;
 
     scripts = D_800C1858;
-    if (g_BattleEffectBattler->param.unk_0B != 0) {
+    if (g_BattleEffectBattler->param.tick != 0) {
         Script_Select(scripts.byte[g_Battle.unk_DE]);
         SELF(PartyMember)->header.step++;
     }

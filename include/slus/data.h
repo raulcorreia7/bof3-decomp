@@ -4,6 +4,7 @@
 #include "psx/psyq.h"
 #include "types.h"
 #include "common/util.h"
+#include "common/geometry.h"
 #include "area/area.h"
 #include "scenario/flags.h"
 #include "scenario/party.h"
@@ -126,6 +127,9 @@ static inline void Camera_SetModelMatrix(SVECTOR* rot, MATRIX* matrix) {
     SetRotMatrix(matrix);
     SetTransMatrix(matrix);
 }
+
+/* The X and Y scroll targets as the one record retail reads them as: the second read stays behind the first store. */
+typedef Vec2S32 AreaScrollTarget;
 
 /* D_80149308 */
 /* A unit that must re-read the target after storing it defines FAKE_DECL_AREA_SCROLL_TARGET_VOLATILE before its first include. */

@@ -33,6 +33,7 @@ Scene_WyndiaCastleBasementPart1Run = { addr = 0x801FBD0C, type = "func", source 
 Scene_ModeIdle_801FC588 = { addr = 0x801FC588, type = "func", source = "scene mode 12 of the state_04 table, in the scenario_triggers unit" }
 Scene_ModeIdle_801FC5DC = { addr = 0x801FC5DC, type = "func", source = "scene mode 13 of the state_04 table, in the scenario_triggers unit" }
 Scene_DispatchActor = { addr = 0x801FC5E4, type = "func", source = "dispatches a scenario actor to its callback handler" }
+Scene_ModeIdle_801FC624 = { addr = 0x801FC624, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_YggdrasilMasterPart4Begin = { addr = 0x801FC62C, type = "func", source = "trigger that sets the scene mode to 5 at step 0" }
 Scene_YggdrasilMasterPart4BeginAtStep5 = { addr = 0x801FC668, type = "func", source = "trigger that sets the scene mode to 5 at step 5" }
 Scene_YggdrasilMasterPart3BeginAtStep5 = { addr = 0x801FC6A4, type = "func", source = "trigger that sets the scene mode to 4 at step 5" }
@@ -40,6 +41,7 @@ Scene_WyndiaCastleBasementPart1Begin = { addr = 0x801FC6DC, type = "func", sourc
 Scene_WyndiaCastleBasementPart1BeginAtStep1 = { addr = 0x801FC710, type = "func", source = "trigger that sets the scene mode to 10 at step 1" }
 Scene_HiddenFactoryPart1BeginAtStep100 = { addr = 0x801FC7B0, type = "func", source = "trigger that sets the scene mode to 6 at step 100" }
 Scene_HiddenFactoryPart3BeginAtStep15 = { addr = 0x801FC838, type = "func", source = "trigger that sets the scene mode to 8 at step 15" }
+Scene_ModeIdle_801FC870 = { addr = 0x801FC870, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_WyndiaCastleBasementPart2Begin = { addr = 0x801FC878, type = "func", source = "trigger that sets the scene mode to 15 at step 0" }
 Scene_WyndiaCastleBasementPart2BeginAtStep20 = { addr = 0x801FC8AC, type = "func", source = "trigger that sets the scene mode to 15 at step 20" }
 Scene_WyndiaCastleBasementPart2BeginAtStep40 = { addr = 0x801FC8E4, type = "func", source = "trigger that sets the scene mode to 15 at step 40" }

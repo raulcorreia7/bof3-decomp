@@ -34,7 +34,7 @@ void func_801EFB00(s32 value, s32 x, s32 y);
 /* Advance the effect mode when the effect battler's parameter is `param_value`. */
 #define MAGIC060_ADVANCE_AT_EFFECT_PARAM(param_value) \
     work = (PartyMember*)g_BattleEffectBattler;       \
-    if (work->param.unk_0B == (param_value)) {        \
+    if (work->param.tick == (param_value)) {          \
         SELF(PartyMember)->header.step++;             \
     }
 

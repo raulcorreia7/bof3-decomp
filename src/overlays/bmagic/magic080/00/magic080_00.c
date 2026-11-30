@@ -1,8 +1,5 @@
 /* magic080: one source file; the bytes show no boundary inside this image. */
 #include "magic080_00.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 void BMagic_RecallRun(void);
 void BMagic_RecallStart(void);
@@ -18,14 +15,14 @@ MATCH void BMagic_RecallStart(void) {
     s32*         channel;
     s32          y;
 
-    work                                = SELF(PartyMember);
-    channel                             = &g_AreaScrollTargetX;
-    work->pos.x.fixed                   = channel[0];
-    y                                   = channel[1];
-    work->pos.y.fixed                   = y;
-    COORD_INT(SELF(PartyMember)->pos.z) = Area_HeightSample(work->pos.x.fixed, y);
-    SELF(PartyMember)->param.unk_0B     = RANDOM_MASK(0x3F);
-    SELF(PartyMember)->unk_09           = 0x30;
+    work                                  = SELF(PartyMember);
+    channel                               = &g_AreaScrollTargetX;
+    work->pos.x.fixed                     = channel[0];
+    y                                     = channel[1];
+    work->pos.y.fixed                     = y;
+    SELF(PartyMember)->pos.z.part.integer = Area_HeightSample(work->pos.x.fixed, y);
+    SELF(PartyMember)->param.tick         = RANDOM_MASK(0x3F);
+    SELF(PartyMember)->unk_09             = 0x30;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -36,7 +33,7 @@ MATCH void BMagic_RecallRun(void) {
     u8 count;
 
     Battle_ProjectRange();
-    ticks = SELF(PartyMember)->param.unk_0B;
+    ticks = SELF(PartyMember)->param.tick;
     SELF(PartyMember)->screen_x.value -= 0x24;
     if (ticks != 0) {
         BMagic_RecallDrawGlyphs();

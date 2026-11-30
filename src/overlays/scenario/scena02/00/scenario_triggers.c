@@ -2,10 +2,6 @@
 #include "scena02_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801FB6C4(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -48,10 +44,6 @@ MATCH void func_801FB6C4(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FB868(void) {
     switch (g_ScenarioState.step) {
@@ -196,10 +188,6 @@ MATCH void func_801FB868(void) {
 #include "shared/etc.h"
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801FBC6C(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -231,7 +219,7 @@ MATCH void func_801FBC6C(void) {
                 }
                 g_ScriptVars[2]      = 1;
                 g_ScenarioState.step = 20;
-                UI_ModeSet(0xD);
+                UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             }
             break;
 
@@ -332,10 +320,6 @@ reset:
 }
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FBF24(void) {
     u8* state;
@@ -533,7 +517,8 @@ MATCH void Scene_Scenario2DispatchActor(Actor* record) {
     D_801FE304[record->callback_index](record, &g_Scenario2Flags);
 }
 
-MATCH void func_801FD0C4(void) {
+/* func_801FD0C4 */
+MATCH void Scene_ModeIdle_801FD0C4(void) {
 }
 
 /* func_801FD0CC */
@@ -554,7 +539,8 @@ MATCH void Scene_CedarWoodsHouseBeginAtStep2(void) {
     g_ScenarioState.state_04 = 11;
 }
 
-MATCH void func_801FD15C(void) {
+/* func_801FD15C */
+MATCH void Scene_ModeIdle_801FD15C(void) {
 }
 
 /* func_801FD164 */
@@ -663,7 +649,8 @@ MATCH void Scene_BalioSunderPart2Begin(void) {
     g_ScenarioState.state_04 = 18;
 }
 
-MATCH void func_801FD4E4(void) {
+/* func_801FD4E4 */
+MATCH void Scene_ModeIdle_801FD4E4(void) {
 }
 
 /* func_801FD4EC */

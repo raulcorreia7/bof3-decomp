@@ -52,7 +52,7 @@ MATCH void Fishing_ShopOpen(void) {
 
 /* func_800F50B4 */
 MATCH void Fishing_ShopInit(void) {
-    UI_ModeSet(1);
+    UI_ModeSet(UI_MODE_FADE_IN);
     s_ListCursor    = 0;
     s_ListItemId    = 1;
     s_ShopItemCount = Fishing_ShopItemCount();
@@ -294,7 +294,7 @@ MATCH void Fishing_ShopConfirmAllInput(void) {
         }
         if ((*keys & g_InputMasks[FISHING_INPUT_CAST]) != 0) {
             if (s_ShopDeclined == 0) {
-                UI_ModeSet(0);
+                UI_ModeSet(UI_MODE_FADE_OUT);
                 s_Step += 1;
             } else {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));

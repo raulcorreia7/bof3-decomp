@@ -1,8 +1,5 @@
 /* magic226: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic226_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 #include "sys/scene.h"
 
 #include "overlays/bmagic/shared/Effect_RunSlots.h"
@@ -28,13 +25,13 @@ MATCH void BMagic_MeteorStrikeInit(void) {
     } else {
         SELF(PartyMember)->facing = g_BattleActiveActor->facing ^ 2;
     }
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 0x10;
+    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->unk_09     = 0x10;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_METEOR_STRIKE) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
-    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->param.tick += 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);
     for (; i < AREA_PALETTE_COLORS; i++) {
@@ -107,10 +104,10 @@ MATCH void BMagic_MeteorStrikeStart(void) {
     SELF(PartyMember)->unk_2B       = 0;
     SELF(PartyMember)->unk_24       = 0;
     Script_Select(0);
-    SELF(PartyMember)->unk_04       = 0;
-    SELF(PartyMember)->param.unk_0B = 0;
-    SELF(PartyMember)->unk_09       = 32;
-    SELF(PartyMember)->timer        = 16;
+    SELF(PartyMember)->unk_04     = 0;
+    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->unk_09     = 32;
+    SELF(PartyMember)->timer      = 16;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -130,7 +127,7 @@ MATCH void BMagic_MeteorStrikeFall(void) {
     work->pos.y.fixed += work->unk_10;
     work->unk_14 -= work->unk_20;
     work->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + work->unk_14;
-    work->param.unk_0B += 6;
+    work->param.tick += 6;
     if ((g_FrameCount & 3) == 0) {
         slot = BMagic_AllocEffect();
         if (slot != GAME_NONE) {
@@ -159,7 +156,7 @@ MATCH void BMagic_MeteorStrikeFall(void) {
             BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = (index >> 3) * 3 + 1;
             BMAGIC_EFFECT_SLOTS[slot].unk_5D       = shade;
             BMAGIC_EFFECT_SLOTS[slot].unk_0A       = D_801F0C5C[index >> 3];
-            g_BattleEffectBattler->param.unk_0B += 1;
+            g_BattleEffectBattler->param.tick += 1;
         }
         i++;
     } while (i < 0x20);
@@ -188,7 +185,7 @@ MATCH void BMagic_MeteorStrikeEnd(void) {
     SELF(PartyMember)->unk_5E -= 8;
     SELF(PartyMember)->unk_5F -= 8;
     if ((s8)SELF(PartyMember)->unk_5D == -0x80) {
-        g_BattleEffectBattler->param.unk_0B -= 1;
+        g_BattleEffectBattler->param.tick -= 1;
         Effect_Reset();
     }
 }
