@@ -257,25 +257,25 @@ ASSERT_SIZE(PanelIcon, 0x10);
 
 /* g_FishingLureRow selects a 0x14-byte row from D_801E2720. */
 typedef struct FishingTarget {
-    s32 unk_00;    /* 0x00 */
-    s32 unk_04;    /* 0x04 */
-    s32 unk_08;    /* 0x08 */
-    u16 unk_0C;    /* 0x0C */
-    u8  unk_0E;    /* 0x0E */
-    u8  unk_0F;    /* 0x0F */
-    u8  unk_10;    /* 0x10 */
-    s8  unk_11;    /* 0x11 */
-    u8  pad_12[2]; /* 0x12 */
+    s32 unk_00;          /* 0x00 */
+    s32 unk_04;          /* 0x04 */
+    s32 unk_08;          /* 0x08 */
+    u16 scene_record_id; /* 0x0C the scene record Area_SceneSelectRecord selects */
+    u8  unk_0E;          /* 0x0E */
+    u8  unk_0F;          /* 0x0F */
+    u8  step_index;      /* 0x10 the step the fishing state resumes at */
+    s8  chance;          /* 0x11 compared against RANDOM_MASK(0xF) */
+    u8  pad_12[2];       /* 0x12 */
 } FishingTarget;
 
 ASSERT_OFFSET(FishingTarget, unk_00, 0x00);
 ASSERT_OFFSET(FishingTarget, unk_04, 0x04);
 ASSERT_OFFSET(FishingTarget, unk_08, 0x08);
-ASSERT_OFFSET(FishingTarget, unk_0C, 0x0C);
+ASSERT_OFFSET(FishingTarget, scene_record_id, 0x0C);
 ASSERT_OFFSET(FishingTarget, unk_0E, 0x0E);
 ASSERT_OFFSET(FishingTarget, unk_0F, 0x0F);
-ASSERT_OFFSET(FishingTarget, unk_10, 0x10);
-ASSERT_OFFSET(FishingTarget, unk_11, 0x11);
+ASSERT_OFFSET(FishingTarget, step_index, 0x10);
+ASSERT_OFFSET(FishingTarget, chance, 0x11);
 ASSERT_OFFSET(FishingTarget, pad_12, 0x12);
 ASSERT_SIZE(FishingTarget, 0x14);
 
