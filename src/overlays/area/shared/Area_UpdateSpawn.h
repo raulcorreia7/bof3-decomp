@@ -15,12 +15,12 @@ MATCH static void Area_UpdateSpawn(void) {
     timer              = SELF(Actor)->timer - 1;
     SELF(Actor)->timer = timer;
     if (!(timer & 0xFF)) {
-        work               = SELF(Actor);
-        work->vel.x        = -0x1000;
-        work->vel.y        = -0x400;
-        work->long_work[0] = work->angle.x;
-        work->long_work[1] = work->angle.y;
-        work->gravity      = work->angle.z;
+        work          = SELF(Actor);
+        work->vel.x   = -0x1000;
+        work->vel.y   = -0x400;
+        work->vars[0] = work->angle.x;
+        work->vars[1] = work->angle.y;
+        work->gravity = work->angle.z;
         work->header.mode++;
     }
 }

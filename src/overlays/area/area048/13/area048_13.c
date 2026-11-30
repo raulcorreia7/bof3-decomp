@@ -33,15 +33,15 @@ MATCH static void Area_BeamBarrierStart(void) {
 MATCH static void Area_BeamBarrierOneBeam(void) {
     s32 value;
 
-    SELF(Actor)->work[3]      = 1;
-    SELF(Actor)->vel.x        = 6324224;
-    SELF(Actor)->long_work[0] = 0x6B8000;
-    SELF(Actor)->long_work[1] = 0x118000;
-    SELF(Actor)->vel.y        = 1146880;
-    value                     = (Area_HeightSample(SELF(Actor)->vel.x, 0x118000) << 0x10) + 0x01000000;
-    SELF(Actor)->gravity      = value;
-    SELF(Actor)->vel.z        = value;
-    Area_BeamBarrierDrawBeam(&SELF(Actor)->vel.x, &SELF(Actor)->long_work[0], SELF(Actor));
+    SELF(Actor)->work[3] = 1;
+    SELF(Actor)->vel.x   = 6324224;
+    SELF(Actor)->vars[0] = 0x6B8000;
+    SELF(Actor)->vars[1] = 0x118000;
+    SELF(Actor)->vel.y   = 1146880;
+    value                = (Area_HeightSample(SELF(Actor)->vel.x, 0x118000) << 0x10) + 0x01000000;
+    SELF(Actor)->gravity = value;
+    SELF(Actor)->vel.z   = value;
+    Area_BeamBarrierDrawBeam(&SELF(Actor)->vel.x, &SELF(Actor)->vars[0], SELF(Actor));
     Area_BeamBarrierTurnParty();
     if (SYS_TestFlag(g_SceneEventFlags, 13) == 0) {
         SELF(Actor)->header.mode = 2;
@@ -52,26 +52,26 @@ MATCH static void Area_BeamBarrierOneBeam(void) {
 MATCH static void Area_BeamBarrierTwoBeams(void) {
     s32 top;
 
-    SELF(Actor)->work[3]      = 0;
-    SELF(Actor)->vel.x        = TO_COORD_HALF(96);
-    SELF(Actor)->long_work[0] = TO_COORD_HALF(107);
-    SELF(Actor)->long_work[1] = TO_COORD_HALF(13);
-    SELF(Actor)->vel.y        = TO_COORD_HALF(13);
-    top                       = TO_COORD(Area_HeightSample(SELF(Actor)->vel.x, TO_COORD_HALF(13)) + 0x100);
-    SELF(Actor)->gravity      = top;
-    SELF(Actor)->vel.z        = top;
-    Area_BeamBarrierDrawBeam(&SELF(Actor)->vel.x, &SELF(Actor)->long_work[0], SELF(Actor));
+    SELF(Actor)->work[3] = 0;
+    SELF(Actor)->vel.x   = TO_COORD_HALF(96);
+    SELF(Actor)->vars[0] = TO_COORD_HALF(107);
+    SELF(Actor)->vars[1] = TO_COORD_HALF(13);
+    SELF(Actor)->vel.y   = TO_COORD_HALF(13);
+    top                  = TO_COORD(Area_HeightSample(SELF(Actor)->vel.x, TO_COORD_HALF(13)) + 0x100);
+    SELF(Actor)->gravity = top;
+    SELF(Actor)->vel.z   = top;
+    Area_BeamBarrierDrawBeam(&SELF(Actor)->vel.x, &SELF(Actor)->vars[0], SELF(Actor));
     Area_BeamBarrierTurnParty();
 
-    SELF(Actor)->work[3]      = 2;
-    SELF(Actor)->vel.x        = TO_COORD_HALF(96);
-    SELF(Actor)->long_work[0] = TO_COORD_HALF(107);
-    SELF(Actor)->long_work[1] = TO_COORD_HALF(21);
-    SELF(Actor)->vel.y        = TO_COORD_HALF(21);
-    top                       = TO_COORD(Area_HeightSample(SELF(Actor)->vel.x, TO_COORD_HALF(21)) + 0x100);
-    SELF(Actor)->gravity      = top;
-    SELF(Actor)->vel.z        = top;
-    Area_BeamBarrierDrawBeam(&SELF(Actor)->vel.x, &SELF(Actor)->long_work[0], SELF(Actor));
+    SELF(Actor)->work[3] = 2;
+    SELF(Actor)->vel.x   = TO_COORD_HALF(96);
+    SELF(Actor)->vars[0] = TO_COORD_HALF(107);
+    SELF(Actor)->vars[1] = TO_COORD_HALF(21);
+    SELF(Actor)->vel.y   = TO_COORD_HALF(21);
+    top                  = TO_COORD(Area_HeightSample(SELF(Actor)->vel.x, TO_COORD_HALF(21)) + 0x100);
+    SELF(Actor)->gravity = top;
+    SELF(Actor)->vel.z   = top;
+    Area_BeamBarrierDrawBeam(&SELF(Actor)->vel.x, &SELF(Actor)->vars[0], SELF(Actor));
     Area_BeamBarrierTurnParty();
 
     if (SYS_TestFlag(g_SceneEventFlags, 13) != 0) {

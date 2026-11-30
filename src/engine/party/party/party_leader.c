@@ -23,13 +23,13 @@ MATCH void Party_LeaderStart(void) {
     Actor* pos;
 
     Actor_ClearVelocity();
-    work               = SELF(Actor);
-    work->timer        = 0;
-    work2              = SELF(Actor);
-    work->long_work[0] = 0;
-    work->long_work[1] = 0;
-    work->gravity      = 0;
-    work2->counter     = 0;
+    work           = SELF(Actor);
+    work->timer    = 0;
+    work2          = SELF(Actor);
+    work->vars[0]  = 0;
+    work->vars[1]  = 0;
+    work->gravity  = 0;
+    work2->counter = 0;
 
     SELF(Actor)->work[3]      = 0;
     SELF(Actor)->option_flags = 0;
