@@ -14,7 +14,7 @@ MATCH void func_801F2CD4(void) {
     SELF(Actor)->pos.y.fixed = TO_COORD(99) + COORD_HALF;
     SELF(Actor)->gravity     = 0x500000;
     SELF(Actor)->vel.z       = 5242880;
-    SND_SEQueueSelection(0x208);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 8));
     SELF(Actor)->header.mode++;
     SELF(Actor)->header.step = 0;
 }
@@ -601,7 +601,7 @@ MATCH u8 func_801F4CF0(u16 frame) {
     }
     Area_ColonySpawnTrail(0x428000, 0x638000, y, 0x638000);
     if (frame == 5) {
-        SND_SEPlay(0x206);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
     }
     if (frame >= 5) {
         result = func_801F4DA4(frame);

@@ -643,7 +643,7 @@ MATCH void func_801F4388(void) {
     work->vel.z            = z;
     work->unk_1C           = z;
     work2->header.mode++;
-    SND_SEPlay(0x208);
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
 }
 
 MATCH void func_801F4400(void) {

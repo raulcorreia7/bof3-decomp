@@ -372,7 +372,7 @@ MATCH void Scene_Scenario15DissolveScatterDots(void) {
 
     SELF(Actor)->timer = 80;
     SELF(Actor)->header.mode++;
-    SND_SEPlay(0x20C);
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
 }
 
 /* func_801D2934 */
@@ -621,7 +621,7 @@ MATCH void Scene_Scenario15ReformScatterDots(void) {
 
     SELF(Actor)->timer = 80;
     SELF(Actor)->header.mode++;
-    SND_SEPlay(0x20C);
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
 }
 
 /* Step the dot trail: move and draw each live dot, then advance when the countdown ends. */

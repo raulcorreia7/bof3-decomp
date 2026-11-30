@@ -161,7 +161,7 @@ MATCH void func_800C1FBC(void) {
     count                         = SELF(PartyMember)->unk_09;
     if (count == 0) {
         if ((g_Battle.unk_DE == 3) || (g_Battle.unk_DE == 5)) {
-            SND_SEPlay(0x602U);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 2));
         }
         SELF(PartyMember)->header.step += 1;
     } else {

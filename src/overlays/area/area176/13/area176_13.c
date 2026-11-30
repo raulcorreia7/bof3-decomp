@@ -62,7 +62,7 @@
 #include "overlays/area/shared/func_801F32D8.h"
 
 MATCH void Area_QueueSelectEffect(void) {
-    SND_SEQueueSelection(0x201);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 1));
 }
 
 #include "overlays/area/shared/Area_PinActorToScrollX.h"

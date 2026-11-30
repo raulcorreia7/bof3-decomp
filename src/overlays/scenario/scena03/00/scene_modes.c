@@ -486,7 +486,7 @@ MATCH void Scene_ModeEnterArea(void) {
         if (g_GameCellType == 1 && !SYS_TestFlag(g_SceneFlags, 0x17)) {
             func_801C1E3C(0);
             Scene_SetupParty(4);
-            SND_SEPlay(0x201);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
             SYS_SetFlag(g_SceneFlags, 0x17);
         }
     }

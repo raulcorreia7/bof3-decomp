@@ -1353,7 +1353,7 @@ MATCH void func_801FABD8(void) {
             break;
         case 25:
             if (g_ScriptVars[0] == 0x45) {
-                SND_SEPlay(0x20C);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
                 func_801BFE34(0x240000, 0x1C8000, 0x1D);
                 g_ScenarioState.step = 0x1A;
             }
@@ -1366,7 +1366,7 @@ MATCH void func_801FABD8(void) {
             }
             break;
         case 28:
-            SND_SEPlay(0x201);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
             Game_ClearScriptActive();
             g_ScriptVars[0]          = 0;
             g_ScenarioState.state_04 = 0;

@@ -1234,7 +1234,7 @@ MATCH void func_801F9F0C(void) {
             if (*progress != 2) {
                 break;
             }
-            SND_SEPlay(0x20C);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
             *progress            = 0;
             g_ScriptVars[2]      = 4;
             g_ScriptVars[1]      = 6;

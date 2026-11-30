@@ -457,7 +457,7 @@ MATCH void Scene_HiddenFactoryPart3Run(void) {
             SCENARIO_RETURN_TO_START();
             break;
         case 20:
-            SND_SEPlay(0x206);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
             g_AreaSceneMode = 3;
             Scene_SetupParty(2);
             g_ScenarioState.step = 0x15;
@@ -480,7 +480,7 @@ MATCH void Scene_HiddenFactoryPart3Run(void) {
             g_GameFlags |= 8;
             UI_ModeSet(UI_MODE_FADE_IN);
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-            SND_SEPlay(0x207);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 7));
             g_AreaSceneMode      = 3;
             g_ScenarioState.step = 0x20;
             break;
@@ -549,7 +549,7 @@ MATCH void Scene_HiddenFactoryPart3Run(void) {
                 break;
             }
             g_AreaSceneMode = 0;
-            SND_SEPlay(0x208);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
             g_ScenarioState.step = 0x24;
             break;
         case 36:

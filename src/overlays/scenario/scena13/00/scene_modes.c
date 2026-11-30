@@ -311,7 +311,7 @@ MATCH void Scene_ModeEnterArea(void) {
             } else if (SYS_TestFlag(g_SceneFlags, 0x12) == 0) {
                 func_801F3E60(1);
                 g_AreaDrawFlags = 0;
-                SND_SEPlay(0x203);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
             } else if (SYS_TestFlag(g_SceneFlags, 0x13) == 0) {
                 func_801C1DF0(6);
                 func_801BE1B0(6);

@@ -1316,7 +1316,7 @@ MATCH void func_801FABA0(void) {
             if (--g_ScenarioState.timer_06 != 0) {
                 break;
             }
-            SND_SEPlay(0x204);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             UI_ModeSet(UI_MODE_FADE_IN);
             g_ScenarioState.step = 0xA;

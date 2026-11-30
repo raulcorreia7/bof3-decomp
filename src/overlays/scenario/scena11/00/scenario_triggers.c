@@ -177,7 +177,7 @@ MATCH void func_801F9184(void) {
         case 14: {
             u8 object_index;
 
-            SND_SEPlay(0x200);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
             Area_ScrollStartRoute(1);
             g_AreaCameraRefreshCount = 2;
             g_AreaCameraOffsetZHalf -= 0x780;
@@ -356,7 +356,7 @@ MATCH void func_801F9184(void) {
             g_AreaDrawFlags      = 0;
             g_ScenarioState.step = 0x1D;
             SYS_SetFlag(g_SceneFlags, 0xF);
-            SND_SEPlay(0x201);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
             Game_RequestAreaChange(AREA_ID_BOAT_FROM_JUNK_TOWN, 0x50000, 0x460000, 0x84);
             break;
         }

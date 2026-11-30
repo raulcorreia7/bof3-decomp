@@ -109,7 +109,7 @@ MATCH void Scene_BunyanBeforeNuePart1Run(void) {
                 g_GameState = &g_Game.members[0];
                 SELF_SET(&g_Game.members[0]);
                 D_80145FA8 |= 0x40;
-                SND_SEPlay(0x20F);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 15));
                 Script_Select(0x44);
                 g_ScriptVars[1]      = 1;
                 g_ScenarioState.step = 0x13;

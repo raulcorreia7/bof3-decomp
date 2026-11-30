@@ -101,7 +101,7 @@ MATCH void BMagic_WeretigerBurst(void) {
     g_BattleEffects[effect_slot].header.mode  = 1;
     g_BattleEffects[effect_slot].target.party = task;
     SELF(PartyMember)->param.tick &= 0xFE;
-    SND_SEPlay(0x101);
+    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     SELF(PartyMember)->header.step++;
 }
 
@@ -200,7 +200,7 @@ MATCH void BMagic_WeretigerFadeIn(void) {
         func_801DDAB4(g_Game.members[g_Battle.active_battler].chr.status);
         GFX_PaletteUploadRows();
         SELF(PartyMember)->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
-        SND_SEPlay(0x102);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
         battler->header.step += 1;
     }
     g_Self = battler;

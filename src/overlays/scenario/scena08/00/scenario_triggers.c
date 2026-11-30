@@ -186,7 +186,7 @@ MATCH void func_801FC45C(void) {
         case 12:
             if (g_ScenarioState.timer_06-- == 0) {
                 SND_BGMFadeOut(g_SndBGMId, 100, 0x20);
-                SND_SEPlay(0x201);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
                 g_ScenarioState.step = 13;
                 g_ScriptVars[0]++;
             }
@@ -420,7 +420,7 @@ MATCH void func_801FD1A4(void) {
             }
             g_ScriptVars[0] = 0;
             Game_ClearScriptActive();
-            SND_SEPlay(0x203);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
             SYS_SetFlag(g_SceneFlags, 0x10);
             Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_AREA, TO_COORD_HALF(25), TO_COORD(81), 1);
         reset:
@@ -822,18 +822,18 @@ MATCH s8 Scene_Scenario8TestArriveTrigger(s32 x, s32 y) {
         }
         if (x == TO_COORD(0x1B) && y == TO_COORD(0x11) && !SYS_TestFlag(g_SceneFlags, 0x18)) {
             SYS_SetFlag(g_SceneFlags, 0x18);
-            SND_SEPlay(0x201);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
         }
         if (x == TO_COORD(0x16) && y == TO_COORD(0xD) && !SYS_TestFlag(g_SceneFlags, 0x19)) {
             SYS_SetFlag(g_SceneFlags, 0x19);
-            SND_SEPlay(0x202);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
         }
         if (x == TO_COORD(0x11) && y == TO_COORD(0x13) && !SYS_TestFlag(g_SceneFlags, 0x1A)) {
             SYS_SetFlag(g_SceneFlags, 0x1A);
-            SND_SEPlay(0x203);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
         }
         if (x == TO_COORD(7) && y == TO_COORD(0x13)) {
-            SND_SEPlay(0x204);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
             Game_SetScriptActive();
             g_ScenarioState.state_04 = 8;
             g_ScenarioState.step     = 20;

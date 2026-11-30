@@ -61,7 +61,7 @@ MATCH void func_801FA7DC(void) {
             }
             *progress            = 5;
             g_ScenarioState.step = 0xD;
-            SND_SEPlay(0x20E);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 14));
             SND_BGMPlay(0x8F, 0x64, 8);
             return;
         }

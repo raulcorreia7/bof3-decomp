@@ -585,7 +585,7 @@ MATCH void func_801F8C0C(void) {
         case 3:
             if (g_ScriptVars[0] == 1) {
                 UI_ModeSet(UI_MODE_LONG_WHITE_OUT);
-                SND_SEPlay(0x201);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
                 g_ScenarioState.step = 4;
             }
             break;

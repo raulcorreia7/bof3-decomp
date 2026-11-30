@@ -659,7 +659,7 @@ MATCH void func_801F8680(void) {
                 break;
             }
             Area_CellSetPalette(0x57, 0x12);
-            SND_SEPlay(0x103);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             g_ScenarioState.step = 3;
             break;
         case 3:
@@ -689,7 +689,7 @@ MATCH void func_801F8680(void) {
                 *timer = *timer - 1;
                 break;
             }
-            SND_SEPlay(0x200);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
             *timer               = 0x3C;
             g_ScenarioState.step = 6;
             g_ScriptVars[0]++;

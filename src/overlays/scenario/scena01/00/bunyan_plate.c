@@ -29,7 +29,7 @@ MATCH void Scene_BunyanPlateRun(void) {
             break;
         case 2:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                SND_SEPlay(0x103);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
                 g_ScenarioState.step = 10;
                 g_GameFlags |= 0x1E;
             }

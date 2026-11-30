@@ -200,7 +200,7 @@ MATCH void Area_RunSubStep_801F35F4(void) {
 }
 
 MATCH void func_801F3638(void) {
-    SND_SEQueueSelection(0x200);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 0));
     g_ScriptState->cursor -= 2;
     SELF(Actor)->unk_04 = 1;
 }

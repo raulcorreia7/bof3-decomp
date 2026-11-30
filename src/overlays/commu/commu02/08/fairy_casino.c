@@ -111,7 +111,7 @@ MATCH void FairyCasino_HighLowDealCards(void) {
             }
             D_801F294E += 1;
         } else {
-            SND_SEPlay(0x102);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
             g_Commu02Tick = 2;
         }
     }
@@ -193,7 +193,7 @@ MATCH void FairyCasino_HighLowEditGuesses(void) {
     repeated = INPUT_GetRepeatedButtons(*input & (PADLleft | PADLright));
     if (repeated != 0) {
         if ((s8)g_Commu02Selection < 8) {
-            SND_SEPlay(0x100);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
             if (LOB(g_Commu02Selection) != 0) {
                 if (repeated & PADLleft) {
                     g_Commu02ChoiceCursor = (u8)g_Commu02ChoiceCursor - 1;
@@ -212,14 +212,14 @@ MATCH void FairyCasino_HighLowEditGuesses(void) {
         }
     } else if (*input & g_InputMasks[MENU_INPUT_CONFIRM]) {
         if (g_Commu02ChoiceCursor == 2) {
-            SND_SEPlay(0x104);
-            SND_SEPlay(0x102);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
             g_Commu02Tick = 0;
             D_801F294D++;
         } else if ((slot = LOB(g_Commu02Selection)) < 8) {
             g_Commu02Scratch.bytes[10 + slot] = (u8)g_Commu02ChoiceCursor;
             g_Commu02Selection++;
-            SND_SEPlay(0x103);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             if ((s8)g_Commu02Selection == 8) {
                 g_Commu02ChoiceCursor = 2;
             }
@@ -227,7 +227,7 @@ MATCH void FairyCasino_HighLowEditGuesses(void) {
     } else if (*input & g_InputMasks[MENU_INPUT_CANCEL]) {
         if (LOB(g_Commu02Selection) == 0) {
         } else {
-            SND_SEPlay(0x106);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
             scnt               = LOBU(g_Commu02Selection) - 1;
             g_Commu02Selection = scnt;
             if (scnt == 0 && g_Commu02ChoiceCursor == 2) {
@@ -288,7 +288,7 @@ MATCH void FairyCasino_HighLowRevealCard(void) {
         idx = (s8)g_HighLowCardIndex;
         lt  = g_Commu02Scratch.bytes[idx - 1] < g_Commu02Scratch.bytes[idx];
         if (g_Commu02Scratch.bytes[idx + 9] == (lt ^ 1)) {
-            SND_SEPlay(0x104);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
             old                = g_HighLowCardIndex;
             g_HighLowCardIndex = old + 1;
             if ((s8)g_HighLowCardIndex == (s8)g_Commu02Selection + 1) {
@@ -300,7 +300,7 @@ MATCH void FairyCasino_HighLowRevealCard(void) {
                 g_Commu02Tick = 0x1E;
             }
         } else {
-            SND_SEPlay(0x107);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
             g_HighLowLost = 1;
             g_Commu02Tick = 0x3C;
             D_801F294D += 1;
@@ -843,7 +843,7 @@ MATCH void FairyCasino_NumbersPickAnswer(void) {
     FairyCasino_DrawZennyWindow(0xCC, 0x10);
     FairyCasino_DrawValueWindow(0xCC, 0x3C, 0);
     g_Commu02Tick = 4;
-    SND_SEPlay(0x102);
+    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     D_801F294E += 1;
 }
 
@@ -902,7 +902,7 @@ MATCH void FairyCasino_NumbersEditGuess(void) {
     pad     = &g_PadStates[0].pressed;
     buttons = INPUT_GetRepeatedButtons(*pad & (PADLup | PADLright | PADLdown | PADLleft));
     if (buttons != 0) {
-        SND_SEPlay(0x100);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
         k = (s8)g_Commu02Selection * 5 + 3;
         k += (u8)g_Commu02ChoiceCursor;
         if (buttons & PADLdown) {
@@ -929,7 +929,7 @@ MATCH void FairyCasino_NumbersEditGuess(void) {
             }
         }
     } else if (*pad & g_InputMasks[MENU_INPUT_CONFIRM]) {
-        SND_SEPlay(0x104);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
         D_801F294D += 1;
     }
     FairyCasino_DrawGuessRecord(0x10, 0x18, 0);

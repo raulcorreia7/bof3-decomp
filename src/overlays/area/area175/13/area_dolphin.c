@@ -77,7 +77,7 @@ MATCH void Area_RunMode_801F352C(void) {
 MATCH void Area_DolphinDiscStart(void) {
     SELF(Actor)->timer = 0;
     SELF(Actor)->header.mode++;
-    SND_SEPlay(526);
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 14));
 }
 
 MATCH void func_801F35B4(void) {
@@ -213,7 +213,7 @@ MATCH s32 func_801F3F2C(s32 entry_x, s32 entry_y) {
 }
 
 MATCH void Area_QueueSelectEffect(void) {
-    SND_SEQueueSelection(0x201);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 1));
 }
 
 /* func_801F3FDC */

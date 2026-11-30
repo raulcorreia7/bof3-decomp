@@ -37,7 +37,7 @@ MATCH void Scene_BalioSunderPart1Run(void) {
         case 4:
             if (g_ScriptVars[0] == 0xE) {
                 SND_XAStartStream(1, 1);
-                SND_SEPlay(0x203);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
                 g_ScriptVars[1]      = 0;
                 g_ScriptVars[3]      = 0;
                 g_ScenarioState.step = 5;
@@ -52,12 +52,12 @@ MATCH void Scene_BalioSunderPart1Run(void) {
                 g_ScriptVars[3]          = 0;
                 g_ScriptVars[0]          = 0x15;
                 g_ScenarioState.step     = 0xF;
-                SND_SEPlay(0x204);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
             }
             break;
         case 15:
             if (g_ScriptVars[0] == 0x19) {
-                SND_SEPlay(0x201);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
                 UI_ModeSet(UI_MODE_LONG_WHITE_OUT);
                 g_ScenarioState.step = 0x10;
             }

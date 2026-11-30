@@ -497,7 +497,7 @@ MATCH void func_801F9834(void) {
             SCENE_SPAWN_SLOT_ACTOR_MODE3();
             g_Game.members[1].header.flags |= ACTOR_FLAG_HIDDEN;
             g_Game.members[2].header.flags |= ACTOR_FLAG_HIDDEN;
-            SND_SEPlay(0x208);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
             g_ScenarioState.step = 0x41;
             break;
         case 65:
@@ -505,7 +505,7 @@ MATCH void func_801F9834(void) {
                 break;
             }
             SCENE_SPAWN_SLOT_ACTOR_MODE3();
-            SND_SEPlay(0x208);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
             g_ScenarioState.step = 0x42;
             break;
         case 66:
@@ -514,7 +514,7 @@ MATCH void func_801F9834(void) {
             }
             SCENE_SPAWN_SLOT_ACTOR_MODE3();
             g_Game.members[0].header.flags |= ACTOR_FLAG_HIDDEN;
-            SND_SEPlay(0x208);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
             g_ScenarioState.step = 0x43;
             break;
         case 67:

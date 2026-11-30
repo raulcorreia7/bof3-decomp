@@ -365,7 +365,7 @@ MATCH s32 Scene_StartPositionEvent(s32 x, s32 y) {
         if (SYS_TestFlag(g_SceneFlags, 6) == 0) {
             if (x == TO_COORD_HALF(84) && (u32)(FIX_INT(y) - 28) < 2U) {
                 Game_SetScriptActive();
-                SND_SEPlay(0x202);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
                 g_ScenarioState.state_04 = 21;
                 return 1;
             }

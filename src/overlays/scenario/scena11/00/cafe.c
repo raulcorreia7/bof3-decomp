@@ -82,7 +82,7 @@ MATCH void Scene_CafeRun(void) {
             g_GameState = &g_Game.members[0];
             SELF_SET(&g_Game.members[0]);
             D_80145FA8 &= 0xBF;
-            SND_SEPlay(0x201);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
             SND_SeqFadeOut(0, 1, 4, 0x1E);
             g_ScenarioState.step = 9;
             break;
@@ -174,7 +174,7 @@ MATCH void Scene_CafeRun(void) {
             } else {
                 UI_MessageStartArea(MSG_SCENA11_050);
                 g_GameStateIndex = 2;
-                SND_SEPlay(0x106);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
                 g_ScenarioState.step = 0x14;
             }
             break;

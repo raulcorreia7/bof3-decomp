@@ -163,7 +163,7 @@ MATCH void func_801FCBAC(void) {
             }
             D_801FE74C = 0;
             func_801FDB84();
-            SND_SEPlay(0x206);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
             g_ScenarioState.timer_06 = 0x3C;
             g_ScenarioState.step     = 0x12;
             break;
@@ -193,7 +193,7 @@ MATCH void func_801FCBAC(void) {
                 break;
             }
             g_AreaDrawFlags = 0;
-            SND_SEPlay(0x206);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
             g_ScenarioState.timer_06 = 0x78;
             g_ScenarioState.step     = 0x16;
             break;
@@ -214,7 +214,7 @@ MATCH void func_801FCBAC(void) {
             SND_BGMRequest(0x5F);
             D_801FE750 = 1;
             D_801FE754 = 4;
-            SND_SEPlay(0x205);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
             g_ScenarioState.timer_06 = 8;
             g_ScenarioState.step     = 0x18;
             break;

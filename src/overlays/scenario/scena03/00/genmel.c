@@ -339,10 +339,10 @@ MATCH void Scene_GenmelPart2Run(void) {
         case 19:
             if (g_ScenarioState.timer_06 != 0) {
                 if (g_ScenarioState.timer_06 == 50) {
-                    SND_SEPlay(0x201);
+                    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
                 }
                 if (g_ScenarioState.timer_06 == 10) {
-                    SND_SEPlay(0x201);
+                    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
                 }
                 g_ScenarioState.timer_06--;
             } else {

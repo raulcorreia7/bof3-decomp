@@ -366,16 +366,16 @@ MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_ZIG_BOAT) {
         if (SYS_TestFlag(g_SceneFlags, 0x12) != 0) {
             if (g_GameCellType != 0) {
-                SND_SEPlay(0x205);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
                 D_801FE9DC = 1;
             } else {
-                SND_SEPlay(0x204);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
                 D_801FE9DC = 0;
             }
         }
     }
     if ((g_GameAreaId == AREA_ID_BOAT_FROM_JUNK_TOWN) && (g_GameCellType == 1) && (SYS_TestFlag(g_SceneFlags, 0x14) == 0)) {
-        SND_SEPlay(0x204);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
         D_801FE9DC           = 1;
         g_AreaCameraAngle.vz = 0x302;
         slot                 = func_8019601C();
@@ -1283,7 +1283,7 @@ MATCH void func_801FA6BC(void) {
             break;
         case 6:
             if (g_ScriptVars[0] == 0x24) {
-                SND_SEPlay(0x207);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 7));
                 Game_BattleStartScripted(0x24);
                 g_ScenarioState.step = 7;
             }
@@ -1354,7 +1354,7 @@ MATCH void func_801FA98C(void) {
                 break;
             }
             SND_BGMFadeOut(0x88, 0x64, 4);
-            SND_SEPlay(0x204);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
             D_801FE9DC               = 1;
             g_ScenarioState.timer_06 = 0x1E;
             g_ScenarioState.step     = 5;
@@ -1492,7 +1492,7 @@ MATCH void func_801FA98C(void) {
             g_SpawnedActors[D_801FE9D8].camera_angle.y = g_AreaCameraAngle.vy;
             g_SpawnedActors[D_801FE9D8].camera_angle.z = 0xE2;
             g_SpawnedActors[D_801FE9D8].layer          = 0x5A;
-            SND_SEPlay(0x203);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
             g_ScenarioState.step = 0x11;
             break;
         case 17:
@@ -1501,7 +1501,7 @@ MATCH void func_801FA98C(void) {
             }
             D_801FE9DC = 0;
             g_GameFlags |= 0x80;
-            SND_SEPlay(0x205);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
             func_8019FA28(0x79, 0x2A0000, 0x180000, 0x80);
             g_GameRequestType    = 1;
             g_ScenarioState.step = 0x12;
@@ -1697,8 +1697,8 @@ MATCH void func_801FA98C(void) {
             }
             g_AreaDrawFlags = 0x1F;
             g_ScriptVars[0]++;
-            SND_SEPlay(0x205);
-            SND_SEPlay(0x200);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
             SND_StartDecrescendo(0, 0, 0x64, 8);
             slot       = func_8019601C();
             D_801FE9D8 = slot;
@@ -1800,8 +1800,8 @@ MATCH void func_801FA98C(void) {
             g_ScriptVars[0]++;
             SND_SeqPlay(0, 0, 0, 0);
             SND_SeqFadeIn(0, 0, 0x64, 8);
-            SND_SEPlay(0x201);
-            SND_SEPlay(0x204);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
             break;
         case 42:
             g_AreaSceneMode = 0x23;
@@ -1839,7 +1839,7 @@ MATCH void func_801FA98C(void) {
             }
             D_801FE9DC = 0;
             func_801C1DF0(3);
-            SND_SEPlay(0x205);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
             func_8019FA28(0x79, 0x2C0000, 0x370000, 0x80);
             g_GameRequestType    = 1;
             g_ScenarioState.step = 0x2E;

@@ -34,7 +34,7 @@ MATCH void Scene_RhapalaCheckpointPart1Run(void) {
                 g_TextVariables[0][ITEM_NAME_LENGTH] = 0;
                 MESSAGE_START_WAIT(MSG_SCENA06_148);
                 SYS_SetFlag(g_SceneFlags, 0x22);
-                SND_SEPlay(0x106);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
                 g_ScenarioState.step = 0x15;
             }
             break;
@@ -64,7 +64,7 @@ MATCH void Scene_RhapalaCheckpointPart1Run(void) {
                 g_TextVariables[1][ITEM_NAME_LENGTH] = 0;
                 MESSAGE_START_WAIT(MSG_SCENA06_149);
                 SYS_SetFlag(g_SceneFlags, 0x23);
-                SND_SEPlay(0x106);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
                 g_ScenarioState.step = 0x15;
             }
             break;
