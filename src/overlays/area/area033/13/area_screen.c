@@ -19,28 +19,7 @@ MATCH static void func_801F3020(void) {
     WORLD_MAP_SELECT_KEY_SCRIPT(D_801F4CB0);
 }
 
-/* func_801F3158 */
-MATCH static void Area_WidenActor(void) {
-    u8*    work;
-    Actor* work2;
-    u8     timer;
-
-    Actor_SetScreenOrigin();
-
-    work    = SELF(u8);
-    timer   = work[9];
-    work[9] = timer - 1;
-    work2   = SELF(Actor);
-    *(s32*)(work + 0x40) += 0x2000;
-
-    if (work2->timer == 0) {
-        work2->unk_48 = 0;
-        work          = SELF(u8);
-        work[1]       = 3;
-    }
-
-    Area_AddActor();
-}
+#include "overlays/area/shared/Area_WidenActor.h"
 
 #include "overlays/area/shared/Area_RequestRestartOnEntryChange.h"
 

@@ -186,14 +186,7 @@ MATCH static void Area_TorchGaugeUpdate(void) {
     AREA_UPDATE_TORCH_GAUGE(!(g_ScenarioState.flags_01 & SCENARIO_STATE_SCRIPT_ACTIVE), (g_Game.members[0].timer == 0), Area_TorchGaugeDrawSprite, Area_TorchGaugeDrawBar);
 }
 
-/* func_801F5738 */
-MATCH static void Area_FollowLeaderDraw(void) {
-    SELF(Actor)->pos.x.fixed      = g_Game.members[0].pos.x.fixed;
-    SELF(Actor)->pos.y.fixed      = g_Game.members[0].pos.y.fixed;
-    COORD_INT(SELF(Actor)->pos.z) = COORD_INT(g_Game.members[0].pos.z);
-    Actor_ProjectForDraw();
-    Area_TorchGaugeUpdate();
-}
+#include "overlays/area/shared/Area_FollowLeaderDraw.h"
 
 #include "overlays/area/shared/Area_SpawnSpinEffect.h"
 

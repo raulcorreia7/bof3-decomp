@@ -2,7 +2,8 @@
  * counting the timer down; at zero it clears the reset flag and moves the
  * handler to mode 3.
  */
-/* func_801F3228 (area115), func_801F323C (area121) */
+/* func_801F3228 (area115), func_801F323C (area121), func_801F3194 (area151), func_801F30E8 (area152),
+   func_801F3158 (area033) */
 MATCH void Area_WidenActor(void) {
     Actor* work;
     Actor* reload;
