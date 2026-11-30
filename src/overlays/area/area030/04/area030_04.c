@@ -5809,8 +5809,8 @@ next_column:
         SELF_SET((u8*)g_Actors + row_offset);
         g_CurrentActor       = (Actor*)((u8*)g_Actors + row_offset);
         *(u8*)g_CurrentActor = 0x21;
-        SELF(Actor)->unk_05  = row_index;
-        SELF(Actor)->unk_06  = column;
+        SELF(Actor)->work[2] = row_index;
+        SELF(Actor)->work[3] = column;
         FISHING_ROW->roll_90 = RANDOM_MASK(BYTE_MASK);
         fish                 = FISHING_ROW;
         task                 = SELF(Actor);
@@ -5824,9 +5824,9 @@ next_column:
         }
         masked        = (masked < (limit >> 1)) ? (limit >> 1) : roll;
         fish->roll_90 = masked;
-        ROW_VALUE     = FISH_TYPES[SELF(Actor)->unk_06 * FISHING_TYPE_STRIDE] * (ROW_ROLL * 10 / LIMIT_TABLE[SELF(Actor)->unk_06 * FISHING_TYPE_STRIDE]) / 10;
+        ROW_VALUE     = FISH_TYPES[SELF(Actor)->work[3] * FISHING_TYPE_STRIDE] * (ROW_ROLL * 10 / LIMIT_TABLE[SELF(Actor)->work[3] * FISHING_TYPE_STRIDE]) / 10;
         ROW_VALUE2    = ROW_VALUE;
-        type          = SELF(Actor)->unk_06;
+        type          = SELF(Actor)->work[3];
         if (type != 0x15 && ROW_ROLL == LIMIT_TABLE[type * FISHING_TYPE_STRIDE]) {
             limit = LIMIT_TABLE[type * FISHING_TYPE_STRIDE];
             for (walk = 0; walk <= (u8)(limit / 10); walk++) {
@@ -5839,9 +5839,9 @@ next_column:
         SELF(Actor)->header.mode = 0;
         ACTOR_CLEAR_STEP();
         row_offset += FISHING_ROW_STRIDE;
-        SELF(Actor)->unk_03 = 0;
+        SELF(Actor)->work[0] = 0;
         row_index++;
-        SELF(Actor)->unk_04 = 0;
+        SELF(Actor)->work[1] = 0;
         count--;
         SELF(Actor)->tint.bytes.flags = 0;
         if (count > 0) {
@@ -6152,7 +6152,7 @@ NON_MATCHING void func_801DECDC(void) {
 
             if ((func_801E0770() & BYTE_MASK) && (D_801E2AD4[SELF(FishingState)->cue_index][0] > (rand() & 0xF) || (g_FishingLureRow->unk_0E & 0x80)) &&
                 (s8)D_801E2ACC[SELF(FishingState)->cue_index][lure = g_FishingLureRow->unk_0E & 0xF] != 9) {
-                g_FishingHookedFish              = SELF(Actor)->unk_05;
+                g_FishingHookedFish              = SELF(Actor)->work[2];
                 D_80145E92[0]                    = 4;
                 D_80145E93[0]                    = 0;
                 g_SpawnedActors[0].header.mode   = 5;

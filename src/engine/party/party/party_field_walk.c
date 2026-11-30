@@ -846,7 +846,7 @@ NON_MATCHING s32 func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1) {
 
     switch (key) {
         case 0x80:
-            if (SELF(Actor)->unk_05 != 0)
+            if (SELF(Actor)->work[2] != 0)
                 return 0xFF;
         case 0x00:
         case 0x60:
@@ -895,7 +895,7 @@ NON_MATCHING s32 func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1) {
                 }
                 if ((code1 & 0xFF) == 0xAF)
                     return 0xA1;
-                if (SELF(Actor)->unk_05 == 0)
+                if (SELF(Actor)->work[2] == 0)
                     return code1 & 0xFF;
                 return 0xFF;
             }
