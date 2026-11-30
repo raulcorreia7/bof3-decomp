@@ -4,6 +4,10 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
+/* The unit reads these globals at both widths, so each function declares the one it needs. */
+#define EXTERN_PARTY_CURSOR_S8 extern s8 D_80148656
+#define EXTERN_PARTY_CURSOR_U8 extern u8 D_80148656
+
 MATCH void func_801D72B0(void) {
     u8* timer;
     u8  count;
@@ -419,7 +423,7 @@ MATCH void func_801D8354(void) {
 }
 
 MATCH void func_801D8390(void) {
-    extern u8      D_80148656;
+    EXTERN_PARTY_CURSOR_U8;
     u16*           message;
     MenuPanelTask* list;
     MenuPanelTask* frame;
@@ -493,7 +497,7 @@ MATCH void func_801D8390(void) {
 
 /* Handles the start menu command list. */
 MATCH void func_801D8680(void) {
-    extern s8      D_80148656;
+    EXTERN_PARTY_CURSOR_S8;
     s16*           panel;
     MenuPanelTask* task;
     u8*            rows;
@@ -556,7 +560,7 @@ MATCH void func_801D8680(void) {
 
 /* func_801D8908 */
 MATCH void Menu_ReorderSkills(void) {
-    extern s8   D_80148656;
+    EXTERN_PARTY_CURSOR_S8;
     SkillOrder* rec;
     u8*         table;
     u8*         entry;
@@ -622,11 +626,11 @@ MATCH void Menu_ReorderSkills(void) {
 }
 
 MATCH void func_801D8BA0(void) {
-    extern u8 D_80148656; /* local: u8 read; a sibling copy is s8 */
-    s32       i;
-    s32       off;
-    s32       temp;
-    u8*       cell;
+    EXTERN_PARTY_CURSOR_U8;
+    s32 i;
+    s32 off;
+    s32 temp;
+    u8* cell;
 
     Menu_DrawClutStrip(g_WindowClut);
     cell  = &D_80148654;

@@ -6,6 +6,10 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #include "menu/save_data.h"
 #include "area/map.h"
 
+/* The unit reads these globals at both widths, so each function declares the one it needs. */
+#define EXTERN_PARTY_CURSOR_S8 extern s8 D_80148656
+#define EXTERN_PARTY_CURSOR_U8 extern u8 D_80148656
+
 /* Seeds the save image from one starting point of the D_801EBA44 table. */
 #ifdef NON_MATCHING
 NON_MATCHING void func_801D0F2C(u8 start) {
@@ -483,7 +487,7 @@ MATCH void Menu_RunStartStep6(void) {
 
 /* func_801D244C */
 MATCH void Menu_StartStep6Step0(void) {
-    extern u8 D_80148656; /* local: u8 read; a sibling copy is s8 */
+    EXTERN_PARTY_CURSOR_U8;
     Menu_DrawClutStrip(g_WindowClut);
     func_801D29A4();
     D_80148656 = 0;
@@ -494,8 +498,8 @@ MATCH void Menu_StartStep6Step0(void) {
 
 /* func_801D24AC */
 MATCH void Menu_StartStep6Step1(void) {
-    extern s8 D_80148656; /* local: s8 read; a sibling copy is u8 */
-    u8        count;
+    EXTERN_PARTY_CURSOR_S8;
+    u8 count;
 
     UI_MessageSetVariable(0, 5, g_Characters[g_CharSlot[g_PartyFieldOrder[D_80148656]]].name);
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0x12;
@@ -509,16 +513,16 @@ MATCH void Menu_StartStep6Step1(void) {
 
 /* func_801D2564 */
 MATCH void Menu_StartStep6Step2(void) {
-    extern s8 D_80148656; /* local: s8 read; a sibling copy is u8 */
-    s32       selection_index;
-    u8*       panel_data;
-    s8*       selection;
-    s32       input;
-    u8        count;
-    u8        old_selection;
-    s8        new_selection;
-    u16*      pad_state;
-    u16       pad_buttons;
+    EXTERN_PARTY_CURSOR_S8;
+    s32  selection_index;
+    u8*  panel_data;
+    s8*  selection;
+    s32  input;
+    u8   count;
+    u8   old_selection;
+    s8   new_selection;
+    u16* pad_state;
+    u16  pad_buttons;
 
     panel_data = &g_WindowClut;
     Menu_DrawClutStrip(*panel_data);
@@ -581,9 +585,9 @@ MATCH void Menu_StartStep6Step2(void) {
 
 /* func_801D27CC */
 MATCH void Menu_StartStep6Step3(void) {
-    extern s8 D_80148656;
-    u8*       records;
-    u8*       panel_data;
+    EXTERN_PARTY_CURSOR_S8;
+    u8* records;
+    u8* panel_data;
     panel_data = &g_WindowClut;
     Menu_DrawClutStrip(*panel_data);
     records = panel_data + 0x15;
@@ -670,9 +674,9 @@ MATCH void func_801D29A4(void) {
 }
 
 MATCH void func_801D2AC8(void) {
-    extern s8 D_80148656; /* local: s8 read; a sibling copy is u8 */
-    u8        i;
-    s8*       panel;
+    EXTERN_PARTY_CURSOR_S8;
+    u8  i;
+    s8* panel;
 
     for (i = 0; i < (Party_CountOrder(PARTY_ORDER_FIELD)); i++) {
         if (i == D_80148656) {

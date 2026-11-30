@@ -2,6 +2,10 @@
 #include "start_08.h"
 #include "menu/inventory.h"
 
+/* The unit reads these globals at both widths, so each function declares the one it needs. */
+#define EXTERN_PARTY_CURSOR_S8 extern s8 D_80148656
+#define EXTERN_PARTY_CURSOR_U8 extern u8 D_80148656
+
 /* gcc 2.7.2 needs the declaration form to emit the direct symbol store this function matched with. */
 extern volatile u8 D_80148594; /* local: volatile access; the shared copy is plain */
 
@@ -127,23 +131,23 @@ MATCH void Menu_StartStep2Step2(void) {
 
 /* func_801D3174 */
 MATCH void Menu_StartStep2Step3(void) {
-    extern u8 D_80148656;
-    u8*       base;
-    u8        mode;
-    u8*       step;
-    u8*       row;
-    u8*       pair;
-    s32       trigger;
-    u8        old_cursor;
-    s8        step_down;
-    u8        step_up;
-    u8        entry;
-    u8        counter;
-    u8        saved;
-    u8*       count;
-    s32       result;
-    s32       offset;
-    u16       pad;
+    EXTERN_PARTY_CURSOR_U8;
+    u8* base;
+    u8  mode;
+    u8* step;
+    u8* row;
+    u8* pair;
+    s32 trigger;
+    u8  old_cursor;
+    s8  step_down;
+    u8  step_up;
+    u8  entry;
+    u8  counter;
+    u8  saved;
+    u8* count;
+    s32 result;
+    s32 offset;
+    u16 pad;
 
     Menu_DrawClutStrip(g_WindowClut);
     step = &g_UIPanelTasks[13].unk_08;
@@ -568,15 +572,15 @@ MATCH void Menu_StartStep2Step6(void) {
 
 /* func_801D42F0 */
 MATCH void Menu_StartStep2Step7(void) {
-    extern s8 D_80148656;
-    u8*       items;
-    u8*       counts;
-    s8*       sel;
-    s8*       current;
-    s32       input;
-    u8        count;
-    u8        old;
-    u8        result;
+    EXTERN_PARTY_CURSOR_S8;
+    u8* items;
+    u8* counts;
+    s8* sel;
+    s8* current;
+    s32 input;
+    u8  count;
+    u8  old;
+    u8  result;
 
     Menu_DrawClutStrip(g_WindowClut);
     items  = &g_ItemCategoryIds[g_UIPanelTasks[13].unk_0A][g_UIPanelTasks[13].unk_0C];
@@ -972,13 +976,13 @@ MATCH void func_801D4FCC(void) {
 
 /* Bubble-sorts the panel group's entries so items usable by the acting party member come first. */
 MATCH void func_801D5114(void) {
-    extern s8 D_80148656; /* local: s8 read (lb); sibling copies are u8 */
-    u8        type;
-    u8        mask;
-    u8        i;
-    u8        j;
-    u8*       left;
-    u8*       right;
+    EXTERN_PARTY_CURSOR_S8;
+    u8  type;
+    u8  mask;
+    u8  i;
+    u8  j;
+    u8* left;
+    u8* right;
 
     func_801D4A44();
     type = D_80148504.group;
@@ -1384,11 +1388,11 @@ MATCH void func_801D5E90(void) {
 }
 
 MATCH void func_801D62AC(void) {
-    extern u8 D_80148656; /* local: u8 read; a sibling copy is s8 */
-    s32       i;
-    s32       off;
-    s32       temp;
-    u8*       cell;
+    EXTERN_PARTY_CURSOR_U8;
+    s32 i;
+    s32 off;
+    s32 temp;
+    u8* cell;
 
     Menu_DrawClutStrip(g_WindowClut);
     cell  = &D_80148654;
