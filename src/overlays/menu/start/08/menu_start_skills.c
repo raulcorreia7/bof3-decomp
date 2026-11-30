@@ -99,29 +99,31 @@ MATCH static void Menu_SkillsChooseCommand(void) {
     }
 }
 
-#ifdef NON_MATCHING
-/* Update of the start menu's skill-order list: the party slot and the ability
- * group cursors, the description of the selected skill, and the confirm that
- * picks it. */
-NON_MATCHING void func_801D759C(void) {
+/* Updates the party and ability group cursors in the skill order menu. */
+MATCH void func_801D759C(void) {
     MenuPanelTask* task;
     u8*            window;
     s8*            chosen;
     s32            input;
-    s32            count;
+    u8             count;
     s8             slot;
     s8             previous;
     s32            limit;
+    u8             style;
+    u8             message_state;
 
     Menu_DrawClutStrip(g_WindowClut);
     window = &D_80148578;
+    style  = 3;
     if (D_801ED648 == 0) {
-        window[0] = 1;
+        style         = 1;
+        message_state = g_BattleMessageState;
     } else {
-        window[0] = 3;
+        message_state = g_BattleMessageState;
     }
+    window[0]  = style;
     D_80148624 = 0;
-    if (g_BattleMessageState == 0) {
+    if (message_state == 0) {
         window[0x64]              = 1;
         D_801485E7                = 1;
         g_UIPanelTasks[19].pos.vx = D_801483C4;
@@ -135,8 +137,7 @@ NON_MATCHING void func_801D759C(void) {
     D_8014857C = 0xFF;
     D_8014857D = 0xFF;
     task       = &g_UIPanelTasks[16];
-    /* FAKE: retail keeps the whole return word; the u8 prototype extends it. */
-    count      = ((s32 (*)(s32))Party_CountOrder)(PARTY_ORDER_FIELD);
+    count      = Party_CountOrder(PARTY_ORDER_FIELD);
     previous   = D_8014857A;
     if ((input & PADLup) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
@@ -188,9 +189,6 @@ NON_MATCHING void func_801D759C(void) {
         D_80148651--;
     }
 }
-#else
-INCLUDE_ASM(func_801D759C);
-#endif
 
 /* Updates the start menu's ability order list: the group and entry cursors. */
 MATCH static void func_801D78FC(void) {
