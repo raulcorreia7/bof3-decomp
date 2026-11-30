@@ -7,6 +7,18 @@
 
 #include "overlays/area/worlds/world00.h"
 
+typedef struct AreaTrail {
+    Vec3S32 pos;                     /* 0x00 - the head anchor */
+    s32     unk_0C;                  /* 0x0C */
+    s32     radius;                  /* 0x10 - the ring radius */
+    u16     angle;                   /* 0x14 - the rotation angle */
+    u16     pad_16;                  /* 0x16 */
+    DVECTOR points[WORLD_TRAIL_MAX]; /* 0x18 - the trail points */
+} AreaTrail;
+
+ASSERT_OFFSET(AreaTrail, points, 0x18);
+ASSERT_SIZE(AreaTrail, WORLD_TRAIL_SIZE);
+
 /* Reset sentinel stored to g_UIMessageRequest by the request handlers. */
 #define RESET_SENTINEL 0xFFFF
 
