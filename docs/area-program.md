@@ -70,7 +70,7 @@ nibble). Two comments disagree with the handlers: `ACTOR_SCRIPT_APPEARANCE_ADD_P
 table gives 5 bytes (the handler reads three and takes 4), and `ACTOR_SCRIPT_CONTROL_RUN_ACTOR` says seven operand bytes where
 the handler reads eight.
 
-The setup record list entries are not opcode streams: 657 of 670 are fixed records of 12 and 16 bytes that hold zero as data.
+The setup record list entries are setup chains, not actor scripts: records and control codes of the setup grammar above, ended by `FF`. Walked with `s_ScriptOpcodeLengths` and one test argument byte, 654 of 670 reach their end; 15 never reach an `FF` and 1 stops short.
 
 **Actor definition rows (0x08).** Bytes 0 to 3 are the scratchpad setup the row copies; bytes 4 to 7 are a pointer into the
 tail. A setup record of type A or B names a row by `script[9]`.
@@ -106,4 +106,4 @@ them.
 3. The 15 actor script entries that do not tile, and the per-area lengths of `03` and `DE`.
 4. Tail bytes that neither a pointer nor a code read reaches.
 
-Splitting a tail into one `bin` row per section needs an address anchor for each row; the actor-script streams parse; the setup record entries are fixed records.
+Splitting a tail into one `bin` row per section needs an address anchor for each row; the actor-script streams and the setup chains parse.
