@@ -734,7 +734,7 @@ MATCH u8 Menu_SwapPartyMembers(void) {
         }
     }
     /* FAKE: retail reads g_UIPanelTasks[MENU_START_PANEL_COMMANDS].v.commands.row as u8[]. */
-    for (i = 0; i < ((u8*)&g_UIPanelTasks[12].v.commands.row)[0]; i++) {
+    for (i = 0; i < (&g_UIPanelTasks[12].v.commands.row)[0]; i++) {
         if (D_801ED690[i] == reserve) {
             D_801ED690[i] = member;
         }
