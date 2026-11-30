@@ -3,12 +3,12 @@
 
 /* func_801E200C */
 MATCH void Shop_RunStep9(void) {
-    SYS_DISPATCH_BYTE(g_ShopStep9StepRoutines, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE(g_ShopStep9StepHandlers, g_MenuStep.sub_step);
 }
 
 /* func_801E2048 */
 MATCH void Shop_RunStep9Sub0(void) {
-    SYS_DISPATCH_BYTE(g_ShopStep9Sub0StepRoutines, g_MenuStep.state);
+    SYS_DISPATCH_BYTE(g_ShopStep9Sub0StepHandlers, g_MenuStep.state);
 }
 
 /* func_801E2084 */
@@ -40,7 +40,7 @@ MATCH void Shop_Step9Sub0Step1(void) {
 
 /* func_801E2114 */
 MATCH void Shop_RunStep9Sub1(void) {
-    SYS_DISPATCH_BYTE(g_ShopStep9Sub1StepRoutines, g_MenuStep.state);
+    SYS_DISPATCH_BYTE(g_ShopStep9Sub1StepHandlers, g_MenuStep.state);
 }
 
 /* func_801E2150 */
@@ -161,7 +161,7 @@ MATCH void Shop_Step9Sub1Step2(void) {
 
 /* func_801E2590 */
 MATCH void Shop_RunStep9Sub2(void) {
-    SYS_DISPATCH_BYTE(g_ShopStep9Sub2StepRoutines, g_MenuStep.state);
+    SYS_DISPATCH_BYTE(g_ShopStep9Sub2StepHandlers, g_MenuStep.state);
 }
 
 /* func_801E25CC */
@@ -241,5 +241,5 @@ MATCH void func_801E2724(void) {
 /* File-local declaration: the panel dispatch table selected by panel-task byte 2 is owned by this translation unit. */
 
 MATCH void func_801E27BC(void) {
-    g_ShopPanelModeRoutines[g_UIPanelCurrent->mode]();
+    g_ShopPanelModeHandlers[g_UIPanelCurrent->mode]();
 }

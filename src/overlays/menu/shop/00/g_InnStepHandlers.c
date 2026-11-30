@@ -1,24 +1,24 @@
 #include "shop_00.h"
 
-Callback g_InnStepRoutines[INN_STEP_COUNT] = {
+Callback g_InnStepHandlers[INN_STEP_COUNT] = {
     Menu_InnOpen, Menu_RunInnMenu, Menu_RunInnRest, SAVE_DispatchState, Menu_InnClose,
 };
 
-Callback g_InnMenuStepRoutines[INN_MENU_STATE_COUNT] = {
+Callback g_InnMenuStepHandlers[INN_MENU_STATE_COUNT] = {
     Menu_InnMenuHeaderIn, Menu_InnMenuAskStay, Menu_InnMenuChoiceIn, Menu_InnMenuChooseStay, Menu_InnMenuNoMoney, Menu_InnMenuChoiceOut,
 };
 
-Callback g_InnRestStepRoutines[INN_REST_STATE_COUNT] = {
+Callback g_InnRestStepHandlers[INN_REST_STATE_COUNT] = {
     Menu_InnRestFadeOut, Menu_InnRestWaitFade, Menu_InnRestPlayJingle, Menu_InnRestWaitJingle, Menu_InnRestAskSave, Menu_InnRestWaitSaveAnswer, Menu_InnRestEnd,
 };
 
-Callback g_SaveStepRoutines[SAVE_STATE_COUNT] = {
+Callback g_SaveStepHandlers[SAVE_STATE_COUNT] = {
     Menu_SaveBegin,      Menu_SaveWaitProbe,  Menu_SaveProbeCards,       Menu_SavePortTabsIn,    Menu_SaveChoosePort, Menu_SaveScanPort,     Menu_SavePortTabsOut,
     Menu_SaveSlotsIn,    Menu_SaveChooseSlot, Menu_SaveConfirmOverwrite, Menu_SaveOverwriteSlot, Menu_SaveSlotsOut,   Menu_SaveReportResult, Menu_SaveConfirmCreate,
     Menu_SaveCreateSlot, Menu_SaveAskFormat,  Menu_SaveConfirmFormat,    Menu_SaveFormatCard,    Menu_SaveAskNext,    Menu_SaveWaitMessage,  Menu_SaveWaitAnswer,
 };
 
-Callback g_ShopCampRestStepRoutines[SHOP_STEP10_COUNT] = {
+Callback g_ShopCampRestStepHandlers[SHOP_STEP10_COUNT] = {
     Shop_CampRestPauseMusic, Shop_CampRestRestoreArea, Shop_CampRestPlayJingle, Shop_CampRestWaitJingle, Shop_CampRestWaitFade, Shop_CampRestDone, Shop_CampRestWaitMessage,
 };
 

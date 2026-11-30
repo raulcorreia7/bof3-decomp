@@ -150,7 +150,7 @@ MATCH void Party_InitDefaults(void) {
 }
 
 MATCH void Menu_DispatchStep(void) {
-    SYS_DISPATCH_BYTE(g_MenuStartStepRoutines, g_MenuStep.step);
+    SYS_DISPATCH_BYTE(g_MenuStartStepHandlers, g_MenuStep.step);
 }
 
 /* func_801D177C */
@@ -233,7 +233,7 @@ MATCH void Menu_StartInit(void) {
 
 /* func_801D1B24 */
 MATCH void Menu_RunStartMain(void) {
-    SYS_DISPATCH_BYTE(g_MenuStartMainStepRoutines, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE(g_MenuStartMainStepHandlers, g_MenuStep.sub_step);
 }
 
 /* func_801D1B60 */
@@ -478,7 +478,7 @@ MATCH void func_801D21F4(void) {
 
 /* func_801D2410 */
 MATCH void Menu_RunStats(void) {
-    SYS_DISPATCH_BYTE(g_MenuStatsStepRoutines, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE(g_MenuStatsStepHandlers, g_MenuStep.sub_step);
 }
 
 /* func_801D244C */
