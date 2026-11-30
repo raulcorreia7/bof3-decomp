@@ -402,6 +402,7 @@ g_MenuClutStripCells = { addr = 0x801ECB40, source = "Sprite cells (u, v, w, h) 
 g_MenuClutStripEntries = { addr = 0x801ECBEC, source = "Cell ids that Menu_DrawClutStrip draws down each strip column, a run per palette." }
 g_MenuClutStripPalettes = { addr = 0x801ECC38, source = "Start of the run in g_MenuClutStripEntries for each of the four strip palettes." }
 g_MenuInventoryTitles = { addr = 0x801ECC64, source = "the inventory panel's category titles, ITEM, WEAPON, ARMOR, OPTION and VITAL, by ItemCategory" }
+g_MenuAbilityListNames = { addr = 0x801ECC98, source = "the list names indexed by the ability type, drawn above the ability list" }
 g_MenuEquipTitles = { addr = 0x801ECCD0, source = "the equip list's category titles, ITEM, WEAPON, ARMOR, OPTION and VITAL, by ItemCategory" }
 g_MenuConfigOpenStepHandlers = { addr = 0x801ECCF8, source = "table Menu_ConfigOpen dispatches by its mode, step or sub-step index" }
 g_MenuConfigCloseStepHandlers = { addr = 0x801ECD1C, source = "table Menu_ConfigClose dispatches by its mode, step or sub-step index" }
