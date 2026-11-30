@@ -60,10 +60,10 @@ typedef struct AreaDeisDissolveWork {
 
 ASSERT_OFFSET(AreaDeisDissolveWork, dots, 0x2000);
 
-/* The burst effect's spin triangles: 16 of 0x2C bytes. */
+/* The burst effect's tables: the glow discs the shared spawn-slot code claims and updates, then 16 spin triangles of 0x2C. */
 typedef struct AreaDeisBurstWork {
-    u8         pad_00[0xC0];
-    SpinEffect spins[16]; /* 0x0C0 */
+    AreaSpawnSlot spawn_slots[AREA_SPAWN_SLOT_COUNT]; /* 0x000 8 slots of 0x18, ends at 0xC0 */
+    SpinEffect    spins[16];                          /* 0x0C0 */
 } AreaDeisBurstWork;
 
 ASSERT_OFFSET(AreaDeisBurstWork, spins, 0xC0);
