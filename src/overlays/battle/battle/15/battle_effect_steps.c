@@ -33,7 +33,8 @@ MATCH void func_800ADE6C(void) {
     }
 }
 
-MATCH void func_800ADF9C(void) {
+/* func_800ADF9C */
+MATCH void Battle_EndEffect_800ADF9C(void) {
     Effect_Reset();
 }
 

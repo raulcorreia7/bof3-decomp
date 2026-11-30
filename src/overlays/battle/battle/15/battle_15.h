@@ -524,13 +524,16 @@ extern volatile u16              D_801EC312;
 extern BattleTemplateStats       g_BattleTemplateStats[]; /* 0x801EC364 */
 
 /* The battle program's handler tables call these functions. */
-void        func_80096F3C(void);
-void        func_80096F78(void);
+/* func_80096F3C */
+void        Battle_RunAbilityCommandMode(void);
+/* func_80096F78 */
+void        Battle_AddMessageAndStep(void);
 void        Battle_SetCommandType(void);
 void        Battle_ChooseAbility(void);
 /* func_8009761C */
 void        Battle_RouteAbilityTarget(void);
-void        func_8009773C(void);
+/* func_8009773C */
+void        Battle_RunAbilityCommandSubstate(void);
 void        Battle_SetCommandId(void);
 /* func_80097844 */
 void        Battle_SelectAbilityEnemyTarget(void);
@@ -538,7 +541,8 @@ void        Battle_SelectAbilityEnemyTarget(void);
 void        Battle_SelectAbilityPartyTarget(void);
 void        Battle_ResetSelectionLatch(void);
 void        Battle_SetPhaseStep(void);
-void        func_80097D1C(void);
+/* func_80097D1C */
+void        Battle_RunExamineCommandMode(void);
 /* func_80097D58 */
 void        Battle_SetAbilityTargetSide(void);
 /* func_80097DC0 */
@@ -553,15 +557,18 @@ void        Battle_SelectExamineEnemyTarget(void);
 void        Battle_ConfirmExamine(void);
 /* func_800982E4 */
 void        Battle_CancelExamine(void);
-void        func_80098388(void);
-void        func_800983C4(void);
+/* func_80098388 */
+void        Battle_RunItemCommandMode(void);
+/* func_800983C4 */
+void        Battle_AddMessageAndStep_800983C4(void);
 /* func_80098408 */
 void        Battle_StartItemCommand(void);
 /* func_80098450 */
 void        Battle_SelectItem(void);
 /* func_800989FC */
 void        Battle_RouteItemTarget(void);
-void        func_80098B08(void);
+/* func_80098B08 */
+void        Battle_RunItemTargetMode(void);
 /* func_80098B44 */
 void        Battle_StartItemTarget(void);
 /* func_80098C18 */
@@ -572,12 +579,14 @@ void        Battle_SelectItemPartyTarget(void);
 void        Battle_ConfirmItem(void);
 /* func_80099114 */
 void        Battle_CancelItem(void);
-void        func_80099178(void);
+/* func_80099178 */
+void        Battle_RunItemTargetSideMode(void);
 /* func_800991B4 */
 void        Battle_SetItemTargetSide(void);
 /* func_80099248 */
 void        Battle_ToggleItemTargetSide(void);
-void        func_80099328(void);
+/* func_80099328 */
+void        Battle_RunEquipChoiceMode(void);
 /* func_80099364 */
 void        Battle_ChooseEquipAction(void);
 /* func_80099568 */
@@ -588,7 +597,8 @@ void        Battle_SelectEquipChoice(void);
 void        Battle_SelectEquipItem(void);
 /* func_80099E80 */
 void        Battle_RouteEquipItem(void);
-void        func_80099F90(void);
+/* func_80099F90 */
+void        Battle_RunEquipItemMode(void);
 /* func_80099FCC */
 void        Battle_SetEquipTarget(void);
 void        func_8009A0A4(void);
@@ -627,11 +637,14 @@ void        Battle_MergeEnemyPanels(void);
 /* func_8009DA94 */
 void        Battle_DealNoDamage(void);
 void        func_8009DAB4(void);
-void        func_8009DBA4(void);
-void        func_8009DC6C(void);
+/* func_8009DBA4 */
+void        Battle_CastThunderStrike(void);
+/* func_8009DC6C */
+void        Battle_CastBoneDart(void);
 /* func_8009DD20 */
 void        Battle_CurePoison(void);
-void        func_8009DD50(void);
+/* func_8009DD50 */
+void        Battle_CastWhelpBreath(void);
 /* func_8009DE18 */
 extern void Battle_ApplyHeal(void);
 /* func_8009DE50 */
@@ -654,7 +667,8 @@ void        Battle_CurePetrification(void);
 void        Battle_CureAilments(void);
 /* func_8009E07C */
 void        Battle_ReviveOneHP(void);
-void        func_8009E184(void);
+/* func_8009E184 */
+void        Battle_CastChlorine(void);
 void        func_8009E1E0(void);
 /* func_8009E200 */
 void        Battle_Heal20AP(void);
@@ -674,19 +688,27 @@ void        Battle_InflictConfusion(void);
 void        Battle_ReviveQuarterHP(void);
 /* func_8009E98C */
 void        Battle_ReviveFullHP(void);
-void        func_8009EA30(void);
+/* func_8009EA30 */
+void        Battle_CastBlind(void);
 void        func_8009EA8C(void);
-void        func_8009EACC(void);
-void        func_8009EB28(void);
+/* func_8009EACC */
+void        Battle_CastSnap(void);
+/* func_8009EB28 */
+void        Battle_CastAirRaid(void);
 void        func_8009EC48(void);
-void        func_8009EDB4(void);
-void        func_8009EECC(void);
+/* func_8009EDB4 */
+void        Battle_CastCharge(void);
+/* func_8009EECC */
+void        Battle_CastChill(void);
 void        func_8009EF08(void);
 void        func_8009EF28(void);
 void        func_8009EFB8(void);
-void        func_8009F010(void);
-void        func_8009F0A4(void);
-void        func_8009F1BC(void);
+/* func_8009F010 */
+void        Battle_CastMindSword(void);
+/* func_8009F0A4 */
+void        Battle_CastFlyingKick(void);
+/* func_8009F1BC */
+void        Battle_CastAura(void);
 /* func_8009F258 */
 void        Battle_InflictSilence(void);
 /* func_8009F278 */
@@ -719,12 +741,14 @@ void        Battle_CastCyclone(void);
 void        Battle_CastSilence(void);
 /* func_8009F60C */
 void        Battle_CastJolt(void);
-void        func_8009F644(void);
+/* func_8009F644 */
+void        Battle_CastHeal(void);
 /* func_8009F67C */
 void        Battle_CastSimoon(void);
 /* func_8009F6B4 */
 void        Battle_CastBarrier(void);
-void        func_8009F6EC(void);
+/* func_8009F6EC */
+void        Battle_CastBonebreak(void);
 void        func_8009F758(void);
 /* func_8009F7EC */
 void        Battle_ThirdHPDamage(void);
@@ -734,17 +758,23 @@ void        Battle_FullHPDamage(void);
 void        Battle_HalfHPDamage(void);
 /* func_8009F864 */
 void        Battle_InflictParalysis(void);
-void        func_8009F884(void);
+/* func_8009F884 */
+void        Battle_CastFrostStrike(void);
 /* func_8009F978 */
 void        Battle_InflictBlindness(void);
 /* func_8009F998 */
 void        Battle_InflictPoison(void);
-void        func_8009F9B8(void);
-void        func_8009F9E0(void);
+/* func_8009F9B8 */
+void        Battle_CastHowling(void);
+/* func_8009F9E0 */
+void        Battle_CastRest(void);
 void        func_8009FA20(void);
-void        func_8009FAE4(void);
-void        func_8009FB38(void);
-void        func_8009FE10(void);
+/* func_8009FAE4 */
+void        Battle_CastInfluence(void);
+/* func_8009FB38 */
+void        Battle_CastWeretiger(void);
+/* func_8009FE10 */
+void        Battle_CastSnooze(void);
 /* func_8009FE70 */
 void        Battle_Heal1HP(void);
 /* func_8009FE84 */
@@ -754,60 +784,92 @@ void        Battle_Heal240HP(void);
 /* func_8009FEAC */
 void        Battle_Heal5AP(void);
 void        func_8009FED0(void);
-void        func_8009FEF4(void);
+/* func_8009FEF4 */
+void        Battle_UseAngler(void);
 /* func_8009FF7C */
 void        Battle_CastMyollnir(void);
 /* func_8009FFB4 */
 void        Battle_FullRestore(void);
 /* func_8009FFE4 */
 void        Battle_Heal5HP(void);
-void        func_8009FFF8(void);
-void        func_800A0000(void);
-void        func_800A0188(void);
-void        func_800A0244(void);
-void        func_800A02E8(void);
+/* func_8009FFF8 */
+void        Battle_DoNothing(void);
+/* func_800A0000 */
+void        Battle_CastCharm(void);
+/* func_800A0188 */
+void        Battle_CastBackhand(void);
+/* func_800A0244 */
+void        Battle_CastTsunami(void);
+/* func_800A02E8 */
+void        Battle_CastOvum(void);
 extern void func_800A0378(void);
-void        func_800A042C(void);
-void        func_800A0564(void);
-void        func_800A0660(void);
+/* func_800A042C */
+void        Battle_CastJump(void);
+/* func_800A0564 */
+void        Battle_CastDouse(void);
+/* func_800A0660 */
+void        Battle_CastTarget(void);
 /* func_800A07D0 */
 void        Battle_DoubleRewards(void);
-void        func_800A0898(void);
+/* func_800A0898 */
+void        Battle_CastIntimidate(void);
 /* func_800A0920 */
 void        Battle_StopTurns(void);
-void        func_800A0A04(void);
-void        func_800A0A40(void);
-void        func_800A0B2C(void);
-void        func_800A0BF4(void);
-void        func_800A0C44(void);
+/* func_800A0A04 */
+void        Battle_CastWardOfLight(void);
+/* func_800A0A40 */
+void        Battle_CastTimedBlow(void);
+/* func_800A0B2C */
+void        Battle_CastSacrifice(void);
+/* func_800A0BF4 */
+void        Battle_CastCure(void);
+/* func_800A0C44 */
+void        Battle_CastTransfer(void);
 void        func_800A0C68(void);
 void        func_800A0D64(void);
-void        func_800A0E68(void);
-void        func_800A0EC4(void);
+/* func_800A0E68 */
+void        Battle_CastBoneDance(void);
+/* func_800A0EC4 */
+void        Battle_CastDisembowel(void);
 void        Battle_GrantReprisal(void);
-void        func_800A14B4(void);
-void        func_800A15DC(void);
+/* func_800A14B4 */
+void        Battle_CastFocus(void);
+/* func_800A15DC */
+void        Battle_CastMeditation(void);
 void        Battle_GrantAlwaysHits(void);
-void        func_800A17A4(void);
-void        func_800A1978(void);
+/* func_800A17A4 */
+void        Battle_CastSanctuary(void);
+/* func_800A1978 */
+void        Battle_CastTornado(void);
 void        Battle_GrantDamageImmunity(void);
-void        func_800A1AD0(void);
-void        func_800A1B38(void);
+/* func_800A1AD0 */
+void        Battle_CastDepress(void);
+/* func_800A1B38 */
+void        Battle_CastKyrie(void);
 void        func_800A1BE4(void);
-void        func_800A1CB4(void);
-void        func_800A1D84(void);
-void        func_800A2120(void);
-void        func_800A21D0(void);
-void        func_800A22CC(void);
-void        func_800A23CC(void);
+/* func_800A1CB4 */
+void        Battle_CastMonopolize(void);
+/* func_800A1D84 */
+void        Battle_UseMandrake(void);
+/* func_800A2120 */
+void        Battle_CastLastResort(void);
+/* func_800A21D0 */
+void        Battle_CastGloom(void);
+/* func_800A22CC */
+void        Battle_CastBerserk(void);
+/* func_800A23CC */
+void        Battle_CastVenom(void);
 /* func_800A2404 */
 void        Battle_CastDeath(void);
 void        Battle_ApplyAbilityDamage(void);
-void        func_800A243C(void);
+/* func_800A243C */
+void        Battle_CastDragonBreath(void);
 void        func_800A250C(void);
 void        func_800A2560(void);
-void        func_800A2598(void);
-void        func_800A2668(void);
+/* func_800A2598 */
+void        Battle_CastDemonbane(void);
+/* func_800A2668 */
+void        Battle_CastParalyzer(void);
 void        func_800A26F0(void);
 s16         Battle_RollActionDamage(u8 unused, u8 battler_index, u16 base_value, u8 element_flag);
 s16         Battle_GetFireResistance(u8 battler_index, u16 element_mask);
@@ -832,43 +894,70 @@ u8          Battle_InflictStatus(s32 status_mask);
 u8          Battle_TryAddStatus(s32 status_mask);
 /* func_800A4294 */
 s16         Battle_RollHPDamage(s32 divisor);
-void        func_800A46C4(void);
+/* func_800A46C4 */
+void        Battle_RunGeneStep0(void);
 /* func_800A4700 */
 void        Battle_LoadDraArchive(void);
 /* func_800A4744 */
 void        Battle_EndDraLoad(void);
 /* func_800A47AC */
 void        Battle_OpenMenu(void);
-void        func_800A4900(void);
-void        func_800A493C(void);
-void        func_800A4AD0(void);
-void        func_800A4B08(void);
+/* func_800A4900 */
+void        Battle_RunGeneStep2(void);
+/* func_800A493C */
+void        Battle_GeneStep2Mode0(void);
+/* func_800A4AD0 */
+void        Battle_GeneStep2Mode1(void);
+/* func_800A4B08 */
+void        Battle_GeneStep2Mode2(void);
 /* func_800A4B2C */
 void        Battle_LoadRe2Archive(void);
 /* func_800A4BB4 */
 void        Battle_EndRe2Load(void);
-void        func_800A4C08(void);
-void        func_800A4C44(void);
-void        func_800A4C70(void);
-void        func_800A4D3C(void);
-void        func_800A50B8(void);
-void        func_800A5120(void);
-void        func_800A5164(void);
-void        func_800A5244(void);
-void        func_800A52C4(void);
-void        func_800A5300(void);
-void        func_800A5330(void);
-void        func_800A5874(void);
-void        func_800A58F4(void);
-void        func_800A59AC(void);
-void        func_800A59E8(void);
-void        func_800A5A18(void);
-void        func_800A5AE4(void);
-void        func_800A5DE0(void);
-void        func_800A5E54(void);
-void        func_800A5E98(void);
-void        func_800A5F80(void);
-void        func_800A5FF0(void);
+/* func_800A4C08 */
+void        Battle_RunGeneStep3(void);
+/* func_800A4C44 */
+void        Battle_GeneStep3Mode0(void);
+/* func_800A4C70 */
+void        Battle_GeneStep3Mode1(void);
+/* func_800A4D3C */
+void        Battle_GeneStep3Mode2(void);
+/* func_800A50B8 */
+void        Battle_GeneStep3Mode3(void);
+/* func_800A5120 */
+void        Battle_GeneStep3Mode4(void);
+/* func_800A5164 */
+void        Battle_GeneStep3Mode5(void);
+/* func_800A5244 */
+void        Battle_GeneStep3Mode6(void);
+/* func_800A52C4 */
+void        Battle_RunGeneStep4(void);
+/* func_800A5300 */
+void        Battle_GeneStep4Mode0(void);
+/* func_800A5330 */
+void        Battle_GeneStep4Mode1(void);
+/* func_800A5874 */
+void        Battle_GeneStep4Mode3(void);
+/* func_800A58F4 */
+void        Battle_GeneStep4Mode4(void);
+/* func_800A59AC */
+void        Battle_RunGeneStep5(void);
+/* func_800A59E8 */
+void        Battle_GeneStep5Mode0(void);
+/* func_800A5A18 */
+void        Battle_GeneStep5Mode1(void);
+/* func_800A5AE4 */
+void        Battle_GeneStep5Mode2(void);
+/* func_800A5DE0 */
+void        Battle_GeneStep5Mode3(void);
+/* func_800A5E54 */
+void        Battle_GeneStep5Mode4(void);
+/* func_800A5E98 */
+void        Battle_GeneStep5Mode5(void);
+/* func_800A5F80 */
+void        Battle_GeneStep5Mode6(void);
+/* func_800A5FF0 */
+void        Battle_RunGeneStep6(void);
 bool        func_800A6CF8(u8 selection_id, u8 column_index);
 u8          func_800A6D84(void);
 void        func_800A6E14(u8 value);
@@ -910,18 +999,22 @@ void        func_800AD2EC(void);
 void        func_800AD434(void);
 extern void func_800AD4D4(void);
 extern void func_800AD5C8(void);
-void        func_800AD67C(void);
+/* func_800AD67C */
+void        Battle_EndEffect(void);
 void        func_800AD71C(void);
 void        func_800AD808(void);
 extern void func_800AD8D8(void);
 extern void func_800AD930(void);
-void        func_800AD9AC(void);
+/* func_800AD9AC */
+void        Battle_EndEffect_800AD9AC(void);
 void        func_800ADA4C(void);
 void        func_800ADB74(void);
-void        func_800ADCA4(void);
+/* func_800ADCA4 */
+void        Battle_EndEffect_800ADCA4(void);
 void        func_800ADD44(void);
 void        func_800ADE6C(void);
-void        func_800ADF9C(void);
+/* func_800ADF9C */
+void        Battle_EndEffect_800ADF9C(void);
 void        func_800AE06C(void);
 void        func_800AE09C(void);
 void        func_800AE9C4(u8 texture_index);
@@ -957,10 +1050,12 @@ void        func_800B16D0(void);
 extern void Battle_DrawCommandList(void);
 /* func_800B1A74 */
 extern void Battle_DrawTitledFrame(s16 x, s16 y, s32 unused_a, s32 unused_b, u8 title_index);
-void        func_800B20CC(void);
+/* func_800B20CC */
+void        Battle_DoNothing_800B20CC(void);
 /* func_800B2104 */
 void        Battle_DrawInventoryPanel(void);
-void        func_800B2158(void);
+/* func_800B2158 */
+void        Battle_PanelSlideLeft(void);
 void        func_800B2198(void);
 void        func_800B21D8(void);
 void        func_800B2258(void);
@@ -968,7 +1063,8 @@ void        func_800B22EC(void);
 void        func_800B232C(void);
 void        func_800B2438(void);
 void        func_800B2478(void);
-void        func_800B250C(void);
+/* func_800B250C */
+void        Battle_PanelSlideOutOption_800B250C(void);
 void        func_800B258C(void);
 /* func_800B25C0 */
 void        Menu_DrawInventoryWindow(MenuPanelTask* task);

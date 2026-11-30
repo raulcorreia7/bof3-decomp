@@ -824,16 +824,6 @@ def _epilogue(insn: Insn) -> bool:
     return False
 
 
-def bool_write(mnemonic: str, operands_text: str) -> bool:
-    """Whether one write of v0 produces 0 or 1."""
-    if mnemonic in ("slt", "sltu", "slti", "sltiu"):
-        return True
-    if mnemonic in ("addiu", "ori", "addi"):
-        ops = operands_text.split(",")
-        return len(ops) >= 3 and register(ops[1]) == 0 and integer(ops[2]) in (0, 1)
-    return False
-
-
 def width_of(mnemonic: str, operands_text: str) -> tuple[int, bool | None] | None:
     """Return the width and sign a write gives the value, else None."""
     if mnemonic in READ_WIDTH:

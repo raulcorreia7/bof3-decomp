@@ -411,32 +411,37 @@ MATCH u8 Battle_IsEnemyBlockedOnce(void) {
     return Script_AnimStepOnce();
 }
 
-MATCH void func_801E31C8(void) {
+/* func_801E31C8 */
+MATCH void Battle_DispatchEnemyMode(void) {
     D_801EB3B0[SELF(PartyMember)->header.mode]();
 }
 
-MATCH void func_801E320C(void) {
+/* func_801E320C */
+MATCH void Battle_EnemyModeInit(void) {
     *(u32*)((u32)g_BattleCurrentEnemy + 0xECu) = (g_BattleEnemies - 0x60);
     g_Battle.choose_ending_hook                = Battle_RunDesertDefeat;
-    g_Battle.end_hook                          = func_801E57C8;
+    g_Battle.end_hook                          = Battle_EndDesertDefeat;
     Battle_RequestEnemyScript(0);
     SELF(PartyMember)->header.flags |= ACTOR_FLAG_HIDDEN;
     Battle_StartStatusFade(g_BattleCurrentEnemy->status);
     SELF(PartyMember)->header.mode += 1;
 }
 
-MATCH void func_801E32AC(void) {
+/* func_801E32AC */
+MATCH void Battle_EnemyRunMode1(void) {
     D_801EB3E4[SELF(PartyMember)->header.step]();
 }
 
-MATCH void func_801E32F0(void) {
+/* func_801E32F0 */
+MATCH void Battle_EnemyRunMode1Step0(void) {
     D_801EB3EC[SELF(PartyMember)->unk_03]();
 }
 
 /* clears local work flag 0x40, selects enemy mode 0, then resets the
  * local work timers and counters and enters substate 1.
  */
-MATCH void func_801E3334(void) {
+/* func_801E3334 */
+MATCH void Battle_EnemyStartAppear(void) {
     PartyMember* work;
 
     SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
@@ -455,7 +460,8 @@ MATCH void func_801E3334(void) {
  * resets the local step when the position passes 0xFFFF, then refreshes the
  * battle update.
  */
-MATCH void func_801E3398(void) {
+/* func_801E3398 */
+MATCH void Battle_EnemyGrowIn(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -472,11 +478,13 @@ MATCH void func_801E3398(void) {
     Battle_IsEnemyBlocked();
 }
 
-MATCH void func_801E3438(void) {
+/* func_801E3438 */
+MATCH void Battle_EnemyRunMode1Step1(void) {
     D_801EB3F4[SELF(PartyMember)->unk_03]();
 }
 
-MATCH void func_801E347C(void) {
+/* func_801E347C */
+MATCH void Battle_EnemyStartEntryMove(void) {
     PartyMember* work;
     s32          old38;
     s32          old34;
@@ -513,7 +521,8 @@ MATCH void func_801E347C(void) {
     work->header.step = work->header.step + 1;
 }
 
-MATCH void func_801E352C(void) {
+/* func_801E352C */
+MATCH void Battle_EnemyRunEntryMove(void) {
     PartyMember* work;
     PartyMember* work2;
     s32          y;
@@ -536,7 +545,8 @@ MATCH void func_801E352C(void) {
     }
 }
 
-MATCH void func_801E35D8(void) {
+/* func_801E35D8 */
+MATCH void Battle_EnemyRequestStance(void) {
     volatile EnemyBattler* enemy;
 
     enemy = g_BattleCurrentEnemy;
@@ -579,7 +589,8 @@ MATCH void func_801E3638(void) {
     }
 }
 
-MATCH void func_801E383C(void) {
+/* func_801E383C */
+MATCH void Battle_EnemyStartTargetFlash(void) {
     u8 value;
 
     if (g_Battle.selection_latch != 0) {
@@ -595,7 +606,8 @@ MATCH void func_801E383C(void) {
  * row, then restarts the stance when the enemy re-selected it and the step
  * byte's 0x40 bit is clear.
  */
-MATCH void func_801E38C0(void) {
+/* func_801E38C0 */
+MATCH void Battle_EnemyRunTargetFlash(void) {
     s32          offset;
     PaletteFade* entry;
     u8           sprite;
@@ -613,7 +625,8 @@ MATCH void func_801E38C0(void) {
     }
 }
 
-MATCH void func_801E3980(void) {
+/* func_801E3980 */
+MATCH void Battle_EnemyModeStartAction(void) {
     u8 type;
 
     Battle_RequestEnemyScript(2);
@@ -623,11 +636,13 @@ MATCH void func_801E3980(void) {
     SELF(PartyMember)->header.step = 0;
 }
 
-MATCH void func_801E3A00(void) {
+/* func_801E3A00 */
+MATCH void Battle_EnemyRunMode5(void) {
     D_801EB404[SELF(PartyMember)->header.step]();
 }
 
-MATCH void func_801E3A44(void) {
+/* func_801E3A44 */
+MATCH void Battle_EnemyPlayStrikeSEAfterAnim(void) {
     PartyMember* work;
     u8           count;
 
@@ -645,7 +660,8 @@ MATCH void func_801E3A44(void) {
     }
 }
 
-MATCH void func_801E3B04(void) {
+/* func_801E3B04 */
+MATCH void Battle_EnemyEndStrike(void) {
     if (Battle_IsEnemyBlocked() != 0u) {
         Battle_MarkDamaged(g_Battle.target_selector);
         Battle_TriggerCritical();
@@ -654,16 +670,19 @@ MATCH void func_801E3B04(void) {
     }
 }
 
-MATCH void func_801E3B68(void) {
+/* func_801E3B68 */
+MATCH void Battle_EnemyRunMode6(void) {
     D_801EB40C[SELF(PartyMember)->header.step]();
 }
 
-MATCH void func_801E3BAC(void) {
+/* func_801E3BAC */
+MATCH void Battle_EnemyEnterStep1(void) {
     SELF(PartyMember)->unk_04      = 0u;
     SELF(PartyMember)->header.step = 1u;
 }
 
-MATCH void func_801E3BD0(void) {
+/* func_801E3BD0 */
+MATCH void Battle_EnemyRunMode6Step1(void) {
     D_801EB424[SELF(PartyMember)->unk_03]();
 }
 
@@ -771,7 +790,8 @@ MATCH void func_801E3C14(void) {
     SELF(PartyMember)->unk_03 += 1;
 }
 
-MATCH void func_801E4104(void) {
+/* func_801E4104 */
+MATCH void Battle_EnemyNextSubStepAfterAnim(void) {
     if ((Battle_IsEnemyBlockedOnce() & BYTE_MASK) != 0u) {
         SELF(PartyMember)->unk_03 += 1u;
     }
@@ -842,7 +862,8 @@ MATCH u8 func_801E4368(void) {
     return 0u;
 }
 
-MATCH void func_801E4490(void) {
+/* func_801E4490 */
+MATCH void Battle_EnemyRunMode6Step3(void) {
     D_801EB430[SELF(PartyMember)->unk_03]();
 }
 
@@ -902,11 +923,13 @@ MATCH void func_801E46EC(void) {
     }
 }
 
-MATCH void func_801E4760(void) {
+/* func_801E4760 */
+MATCH void Battle_EnemyRunMode6Step4(void) {
     D_801EB444[SELF(PartyMember)->unk_03]();
 }
 
-MATCH void func_801E47A4(void) {
+/* func_801E47A4 */
+MATCH void Battle_EnemyStartDefeatEffect(void) {
     PartyMember** scratch_slots;
     PartyMember*  work;
 
@@ -924,7 +947,8 @@ MATCH void func_801E47A4(void) {
 /* Advances local-work fields +0x40/+0x44 by +0x0C and then +0x0C by
  * +0x18 while signed +0x40 is at most 0x13FFF; otherwise sets byte +0x03 to 2.
  */
-MATCH void func_801E47E0(void) {
+/* func_801E47E0 */
+MATCH void Battle_EnemyGrowDefeat(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -937,7 +961,8 @@ MATCH void func_801E47E0(void) {
     }
 }
 
-MATCH void func_801E483C(void) {
+/* func_801E483C */
+MATCH void Battle_EnemyFlashDefeat(void) {
     volatile u8*          global;
     volatile PartyMember* work;
 
@@ -957,7 +982,8 @@ MATCH void func_801E483C(void) {
 /* advances the active local-work timers by adding +0x10 into +0x44
  * and +0x1C into +0x10, then re-arms the effect when +0x44 went negative.
  */
-MATCH void func_801E48D4(void) {
+/* func_801E48D4 */
+MATCH void Battle_EnemyShrinkDefeat(void) {
     PartyMember* work;
     s32          timer;
 
@@ -970,11 +996,13 @@ MATCH void func_801E48D4(void) {
     }
 }
 
-MATCH void func_801E4928(void) {
+/* func_801E4928 */
+MATCH void Battle_EnemyRunMode6Step5(void) {
     D_801EB454[SELF(PartyMember)->unk_03]();
 }
 
-MATCH void func_801E496C(void) {
+/* func_801E496C */
+MATCH void Battle_EnemyApplyHpChange(void) {
     u16 remainder;
     u16 cap;
 
@@ -1000,7 +1028,8 @@ MATCH void func_801E496C(void) {
     SELF(PartyMember)->unk_03 = SELF(PartyMember)->unk_03 + 1;
 }
 
-MATCH void func_801E4A50(void) {
+/* func_801E4A50 */
+MATCH void Battle_EnemyEndHpChange(void) {
     if ((g_BattleCurrentEnemy->status & STATUS_KO) != 0u) {
         SELF(PartyMember)->header.mode = 6;
         SELF(PartyMember)->header.step = 4;
@@ -1012,11 +1041,13 @@ MATCH void func_801E4A50(void) {
     SELF(PartyMember)->unk_03 = 0;
 }
 
-MATCH void func_801E4AE8(void) {
+/* func_801E4AE8 */
+MATCH void Battle_EnemyRunMode7(void) {
     D_801EB460[SELF(PartyMember)->header.step]();
 }
 
-MATCH void func_801E4B2C(void) {
+/* func_801E4B2C */
+MATCH void Battle_EnemyStartCast(void) {
     PartyMember* work;
 
     if (EMI_IsReady() != 0) {
@@ -1045,7 +1076,8 @@ MATCH void func_801E4B2C(void) {
     }
 }
 
-MATCH void func_801E4C7C(void) {
+/* func_801E4C7C */
+MATCH void Battle_EnemyPlayCastSE(void) {
     PartyMember* work;
     u8           count;
 
@@ -1065,23 +1097,26 @@ MATCH void func_801E4C7C(void) {
     Battle_IsEnemyBlockedOnce();
 }
 
-MATCH void func_801E4D34(void) {
+/* func_801E4D34 */
+MATCH void Battle_EnemyAdvanceMode(void) {
     if (Battle_IsEnemyBlockedOnce() != 0u) {
         SELF(PartyMember)->header.mode = (SELF(PartyMember)->header.mode + 1u);
         SELF(PartyMember)->header.step = 0u;
     }
 }
 
-MATCH void func_801E4D8C(void) {
+/* func_801E4D8C */
+MATCH void Battle_EnemyRunMode8(void) {
     D_801EB46C[SELF(PartyMember)->header.step]();
-    func_801E4F34();
+    Battle_EnemyResetWhenEffectPlaying();
 }
 
 /* runs the battle step routine Battle_IsEnemyBlockedOnce, then increments the
  * counter at offset 0x02 of the battle work record held in the scratchpad
  * pointer cell at 0x1F800044.
  */
-MATCH void func_801E4DD8(void) {
+/* func_801E4DD8 */
+MATCH void Battle_EnemyWaitAnimNextStep(void) {
     PartyMember* work;
 
     Battle_IsEnemyBlockedOnce();
@@ -1089,7 +1124,8 @@ MATCH void func_801E4DD8(void) {
     work->header.step += 1;
 }
 
-MATCH void func_801E4E10(void) {
+/* func_801E4E10 */
+MATCH void Battle_EnemyPayCommandAp(void) {
     u16*          battle_flags;
     EnemyBattler* enemy;
     u32           expected;
@@ -1115,7 +1151,8 @@ MATCH void func_801E4ECC(void) {
     SELF(PartyMember)->unk_09 += 1u;
 }
 
-MATCH void func_801E4F34(void) {
+/* func_801E4F34 */
+MATCH void Battle_EnemyResetWhenEffectPlaying(void) {
     if ((g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) == 0u) {
         return;
     }
@@ -1123,11 +1160,13 @@ MATCH void func_801E4F34(void) {
     Battle_ResetEnemyTurn();
 }
 
-MATCH void func_801E4F64(void) {
+/* func_801E4F64 */
+MATCH void Battle_EnemyRunEscapeStep(void) {
     D_801EB478[SELF(PartyMember)->header.step]();
 }
 
-MATCH void func_801E4FA8(void) {
+/* func_801E4FA8 */
+MATCH void Battle_EnemyStartEscape(void) {
     PartyMember* work;
 
     SELF(PartyMember)->unk_18 = -ONE;
@@ -1193,7 +1232,8 @@ MATCH void func_801E50C0(void) {
  * timer down and raises its pending bit on expiry, then queues the work area's
  * step and closes the sequence.
  */
-MATCH void func_801E51DC(void) {
+/* func_801E51DC */
+MATCH void Battle_EnemyEndEscape(void) {
     volatile u8* timer;
     u8           count;
 
@@ -1223,5 +1263,6 @@ MATCH void func_801E5288(void) {
     }
 }
 
-MATCH void func_801E52E8(void) {
+/* func_801E52E8 */
+MATCH void Battle_EnemyDoNothing(void) {
 }

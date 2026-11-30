@@ -13,7 +13,6 @@ from bof3.errors import SymbolError
 from bof3.resolve.ids import source_folder
 
 if TYPE_CHECKING:
-    from bof3.symbols.assembly import Assembly
     from bof3.symbols.probe import Layout
 
 
@@ -26,12 +25,6 @@ class Context:
     layout_index: dict[str, dict] | None = None
     spans: dict[str, dict[int, int]] = field(default_factory=dict)
     ranges: dict[str, tuple[int, int] | None] = field(default_factory=dict)
-    value_shared: dict = field(default_factory=dict)
-    value_index: dict[str, dict] = field(default_factory=dict)
-    value_views: list[tuple[str, str, str]] = field(default_factory=list)
-    asm_functions: dict[str, list] = field(default_factory=dict)
-    assembly: Assembly | None = None
-    extent_rows: list[dict] | None = None
 
     def git(
         self, *args: str, check: bool = True, env: dict[str, str] | None = None
@@ -45,10 +38,6 @@ class Context:
     @property
     def xref_cache(self) -> Path:
         return self.root / "build/symbol-xrefs"
-
-    @property
-    def asm_root(self) -> Path:
-        return self.root / "build/asm"
 
 
 @dataclass(frozen=True)

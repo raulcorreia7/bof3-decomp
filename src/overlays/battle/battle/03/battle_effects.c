@@ -86,7 +86,8 @@ MATCH void Battle_ClearEffectSlots(void) {
     } while (index < BATTLE_EFFECT_COUNT);
 }
 
-MATCH void func_801E5AEC(void) {
+/* func_801E5AEC */
+MATCH void Battle_DoNothing_801E5AEC(void) {
 }
 
 /* func_801E5AF4 */

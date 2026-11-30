@@ -86,13 +86,6 @@ def image_layout(root: Path, image: str):
         return None
 
 
-def manifest_layout(root: Path, manifest):
-    """The reviewed layout of an image manifest."""
-    from bof3.resolve.layout import parse_splat_layout
-
-    return parse_splat_layout(root / manifest.splat, manifest.load_address)
-
-
 def splat_owners(root: Path, target: str) -> list[str]:
     """The targets whose rows Splat reads for ``target``, in order."""
     from bof3.resolve.layout import read_splat

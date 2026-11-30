@@ -1,9 +1,9 @@
 #include "battle_15.h"
 
-StepRoutines3 D_80096994         = {func_800AD2EC, func_800AD434, func_800AD67C};
-StepRoutines3 D_800969A0         = {func_800AD71C, func_800AD808, func_800AD9AC};
-StepRoutines3 D_800969AC         = {func_800ADA4C, func_800ADB74, func_800ADCA4};
-StepRoutines3 D_800969B8         = {func_800ADD44, func_800ADE6C, func_800ADF9C};
+StepRoutines3 D_80096994         = {func_800AD2EC, func_800AD434, Battle_EndEffect};
+StepRoutines3 D_800969A0         = {func_800AD71C, func_800AD808, Battle_EndEffect_800AD9AC};
+StepRoutines3 D_800969AC         = {func_800ADA4C, func_800ADB74, Battle_EndEffect_800ADCA4};
+StepRoutines3 D_800969B8         = {func_800ADD44, func_800ADE6C, Battle_EndEffect_800ADF9C};
 static u8     s_gap_800969C4[32] = {
     0x74, 0xE5, 0x0A, 0x80, 0x40, 0xE6, 0x0A, 0x80, 0xC8, 0xE6, 0x0A, 0x80, 0x28, 0xE7, 0x0A, 0x80, 0x2C, 0xE8, 0x0A, 0x80, 0x40, 0xE6, 0x0A, 0x80, 0xC8, 0xE6, 0x0A, 0x80, 0x28, 0xE7, 0x0A, 0x80,
 };

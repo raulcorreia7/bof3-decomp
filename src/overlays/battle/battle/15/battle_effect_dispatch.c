@@ -111,7 +111,8 @@ MATCH void func_800AD5C8(void) {
     SELF(PartyMember)->header.step--;
 }
 
-MATCH void func_800AD67C(void) {
+/* func_800AD67C */
+MATCH void Battle_EndEffect(void) {
     Effect_Reset();
 }
 
@@ -201,7 +202,8 @@ MATCH void func_800AD930(void) {
     }
 }
 
-MATCH void func_800AD9AC(void) {
+/* func_800AD9AC */
+MATCH void Battle_EndEffect_800AD9AC(void) {
     Effect_Reset();
 }
 
@@ -279,7 +281,8 @@ MATCH void func_800ADB74(void) {
     }
 }
 
-MATCH void func_800ADCA4(void) {
+/* func_800ADCA4 */
+MATCH void Battle_EndEffect_800ADCA4(void) {
     Effect_Reset();
 }
 

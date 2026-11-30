@@ -26,10 +26,6 @@ _BOUNDARY = re.compile(r"[;}]")
 _BRACE = re.compile(r"[{}]")
 _NON_SPACE = re.compile(r"\S")
 _PLACEHOLDER = re.compile(r"^arg\d+$")
-_CALL_CAST = re.compile(
-    r"\(\s*\(\s*([^()]*?)\(\s*\*\s*\)\s*\(([^()]*)\)\s*\)\s*(\w+)\s*\)"
-)
-_RETURN_CAST = re.compile(r"\(\s*((?:struct\s+|union\s+)?\w+\s*\*+)\s*\)\s*(\w+)\s*\(")
 _INCLUDE = re.compile(r'^\s*#\s*include\s*[<"]([^>"]+)[>"]', re.M)
 
 

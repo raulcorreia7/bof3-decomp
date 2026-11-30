@@ -158,7 +158,7 @@ extern u8              D_80145F20[];
  * names. */
 extern u8              D_80145FB1;
 extern u8              D_80145FB2[];
-/* FAKE: func_801D4B38 and Battle_GetActionLock only match with the flags cell as its own volatile word. */
+/* FAKE: Battle_RoundEndStep0Sub0 and Battle_GetActionLock only match with the flags cell as its own volatile word. */
 extern volatile u32    D_80145FB8[][80];
 extern u8              D_80145FCC[];
 extern u8              D_801462F6[];
@@ -305,7 +305,7 @@ extern volatile u16                    D_801EB09C[][10]; /* Event-script records
 /* D_801EB108 */
 extern u8                              s_BattlePanelYOffsets[];
 extern s32                             D_801EB08F;
-/* g_BattlePanelOffsets + 1: func_801D3624 only, the sum changes its bytes */
+/* g_BattlePanelOffsets + 1: Battle_TurnsStep1Sub4Ui1 only, the sum changes its bytes */
 extern s8                              D_801EB0B1[];
 extern u8                              D_801EB109[];
 /* D_801EB120 */
@@ -468,56 +468,92 @@ extern void        Battle_StartDefend(void);
 extern void        Battle_ArmCommands(void);
 /* func_801D2740 */
 extern void        Battle_UpdateTurnSetup(void);
-extern void        func_801D277C(void);
-extern void        func_801D28E8(void);
-extern void        func_801D2A24(void);
+/* func_801D277C */
+extern void        Battle_TurnSetupStep0(void);
+/* func_801D28E8 */
+extern void        Battle_TurnSetupStep1(void);
+/* func_801D2A24 */
+extern void        Battle_TurnSetupStep2(void);
 /* func_801D2AA8 */
 extern void        Battle_UpdateTurns(void);
-extern void        func_801D2B1C(void);
-extern void        func_801D2B58(void);
-extern void        func_801D2FC0(void);
-extern void        func_801D3014(void);
-extern void        func_801D3050(void);
-extern void        func_801D3168(void);
-extern void        func_801D31C0(void);
-extern void        func_801D31FC(void);
-extern void        func_801D3280(void);
-extern void        func_801D32C8(void);
+/* func_801D2B1C */
+extern void        Battle_RunTurnsStep0(void);
+/* func_801D2B58 */
+extern void        Battle_TurnsStep0Sub0(void);
+/* func_801D2FC0 */
+extern void        Battle_TurnsStep0Sub1(void);
+/* func_801D3014 */
+extern void        Battle_RunTurnsStep1(void);
+/* func_801D3050 */
+extern void        Battle_TurnsStep1Sub0(void);
+/* func_801D3168 */
+extern void        Battle_TurnsStep1Sub1(void);
+/* func_801D31C0 */
+extern void        Battle_RunTurnsStep1Sub3(void);
+/* func_801D31FC */
+extern void        Battle_TurnsStep1Sub3Ui0(void);
+/* func_801D3280 */
+extern void        Battle_TurnsStep1Sub3Ui1(void);
+/* func_801D32C8 */
+extern void        Battle_RunTurnsStep1Sub4(void);
 /* func_801D3304 */
 extern void        Battle_SelectAbility(void);
-extern void        func_801D3624(void);
+/* func_801D3624 */
+extern void        Battle_TurnsStep1Sub4Ui1(void);
 /* func_801D3844 */
 u8                 Battle_PickTarget(void);
-extern void        func_801D39BC(void);
-extern void        func_801D3A28(void);
-extern void        func_801D3A64(void);
-extern void        func_801D3BB4(void);
-extern void        func_801D3C1C(void);
-extern void        func_801D3C88(void);
-extern void        func_801D3CC4(void);
-extern void        func_801D3E80(void);
+/* func_801D39BC */
+extern void        Battle_TurnsStep1Sub4Ui2(void);
+/* func_801D3A28 */
+extern void        Battle_RunTurnsStep1Sub5(void);
+/* func_801D3A64 */
+extern void        Battle_TurnsStep1Sub5Ui0(void);
+/* func_801D3BB4 */
+extern void        Battle_TurnsStep1Sub5Ui1(void);
+/* func_801D3C1C */
+extern void        Battle_TurnsStep1Sub5Ui2(void);
+/* func_801D3C88 */
+extern void        Battle_RunTurnsStep2(void);
+/* func_801D3CC4 */
+extern void        Battle_TurnsStep2Sub0(void);
+/* func_801D3E80 */
+extern void        Battle_TurnsStep2Sub1(void);
 /* func_801D3F6C */
 extern void        Battle_EndEffectLoad(void);
-extern void        func_801D3FEC(void);
-extern void        func_801D4028(void);
-extern void        func_801D409C(void);
-extern void        func_801D42B4(void);
-extern void        func_801D43EC(void);
+/* func_801D3FEC */
+extern void        Battle_RunTurnsStep3(void);
+/* func_801D4028 */
+extern void        Battle_TurnsStep3Sub0(void);
+/* func_801D409C */
+extern void        Battle_TurnsStep3Sub1(void);
+/* func_801D42B4 */
+extern void        Battle_TurnsStep3Sub2(void);
+/* func_801D43EC */
+extern void        Battle_TurnsStep4(void);
 void               func_801D4850(void);
 /* func_801D4AC0 */
 extern void        Battle_UpdateRoundEnd(void);
-extern void        func_801D4AFC(void);
-extern void        func_801D4B38(void);
+/* func_801D4AFC */
+extern void        Battle_RunRoundEndStep0(void);
+/* func_801D4B38 */
+extern void        Battle_RoundEndStep0Sub0(void);
 /* func_801D4D44 */
 void               Battle_TickCountdowns(void);
-extern void        func_801D5008(void);
-extern void        func_801D5024(void);
+/* func_801D5008 */
+extern void        Battle_RoundEndStep0Sub1(void);
+/* func_801D5024 */
+extern void        Battle_RoundEndStep1(void);
 u8                 func_801D54F8(void);
-u8                 func_801D5658(void);
-u8                 func_801D57AC(void);
-u8                 func_801D590C(void);
-u8                 func_801D5A60(void);
-u8                 func_801D5BC0(void);
+/* func_801D5658 */
+u8                 Battle_RecoverPartySleep(void);
+/* func_801D57AC */
+u8                 Battle_RecoverEnemySleep(void);
+/* func_801D590C */
+u8                 Battle_RecoverPartyConfusion(void);
+/* func_801D5A60 */
+u8                 Battle_RecoverEnemyConfusion(void);
+/* func_801D5BC0 */
+u8                 Battle_ApplyPartyPoison(void);
 /* func_801D5DCC */
 u8                 Battle_ApplyTurnDamage(void);
 u8                 Battle_GetActionLock(u8 battler_index);
@@ -525,28 +561,40 @@ u8                 Battle_GetActionLock(u8 battler_index);
 extern void        Battle_WaitVoiceSlots(void);
 /* func_801D6774 */
 extern void        Battle_UpdateResult(void);
-extern void        func_801D67B0(void);
-extern void        func_801D67EC(void);
-extern void        func_801D6818(void);
+/* func_801D67B0 */
+extern void        Battle_RunResultStep0(void);
+/* func_801D67EC */
+extern void        Battle_ResultStep0Sub0(void);
+/* func_801D6818 */
+extern void        Battle_ResultStep0Sub1(void);
 /* func_801D6A14 */
 extern void        Battle_LoadEndOverlay(void);
-extern void        func_801D6C84(void);
-extern void        func_801D6CC0(void);
-extern void        func_801D6D90(void);
-extern void        func_801D6DE4(void);
-extern void        func_801D6E20(void);
-extern void        func_801D6EAC(void);
-extern void        func_801D6EEC(void);
+/* func_801D6C84 */
+extern void        Battle_RunResultStep1(void);
+/* func_801D6CC0 */
+extern void        Battle_ResultStep1Sub0(void);
+/* func_801D6D90 */
+extern void        Battle_ResultStep1Sub1(void);
+/* func_801D6DE4 */
+extern void        Battle_RunResultStep2(void);
+/* func_801D6E20 */
+extern void        Battle_ResultStep2Sub0(void);
+/* func_801D6EAC */
+extern void        Battle_ResultStep2Sub1(void);
+/* func_801D6EEC */
+extern void        Battle_RunResultStep3(void);
 extern void        Battle_ReloadPartySprites(void);
 extern void        Battle_ReloadAreaAudio(void);
 /* func_801D716C */
 extern void        Battle_WaitAreaReload(void);
-extern void        func_801D71A4(void);
+/* func_801D71A4 */
+extern void        Battle_RunResultStep4(void);
 extern void        Battle_ReloadFieldText(void);
 extern void        Battle_ReloadMusicBank(void);
 /* func_801D7350 */
 extern void        Battle_WriteBackParty(void);
-extern void        func_801D74D4(void);
+/* func_801D74D4 */
+extern void        Battle_ResultStep4Sub3(void);
 void               Battle_DrawPartyPanel(s16 x, s16 y);
 /* func_801D7A40 */
 void               Battle_DrawPanels(s16 x, s16 y);
@@ -593,15 +641,18 @@ u8                 func_801DA69C(u32 enemy_index);
 void               func_801DA7D4(void);
 u8                 func_801DB058(void);
 u8                 func_801DB2F8(u32 battler_index);
-u8                 func_801DB3A0(u32 battler_index, u32 average_threshold, u32 max_threshold);
-u8                 func_801DB3E4(u32 battler_index, u32 average_threshold, u32 max_threshold);
+/* func_801DB3A0 */
+u8                 Battle_IsPartyAgilityHigh(u32 battler_index, u32 average_threshold, u32 max_threshold);
+/* func_801DB3E4 */
+u8                 Battle_IsEnemyAgilityHigh(u32 battler_index, u32 average_threshold, u32 max_threshold);
 u32                func_801DB434(u8 compare_value, u32 side);
 /* func_801DB494 */
 void               Battle_ClearTurnRecords(void);
 u8                 func_801DB844(u32 battler_index);
 /* func_801DB9E4 */
 u8                 Battle_CanBattlerAct(u32 battler_index);
-PartyMember*       func_801DBB20(u8 selector);
+/* func_801DBB20 */
+PartyMember*       Battle_FindPartyMember(u8 selector);
 /* func_801DBB78 */
 u32                Battle_ApplyDamage(u8 attacker_slot, u8 target_slot);
 /* func_801DC73C */
@@ -619,30 +670,35 @@ void               func_801DD08C(void);
 void               func_801DD29C(void);
 void               func_801DD3CC(PartyMember* work);
 u8                 func_801DD448(void);
-extern u8          func_801DD704(u8 battler_index);
+/* func_801DD704 */
+extern u8          Battle_IsExpRecipient(u8 battler_index);
 void               func_801DD800(void);
 /* func_801DD8AC */
 void               Battle_SaveMemberStats(u32 battler_index);
 void               func_801DDAF0(void);
 void               func_801DDB7C(void);
-u8                 func_801DDCB4(u32 battler_index);
+/* func_801DDCB4 */
+u8                 Battle_RollStatusRecovery(u32 battler_index);
 u8                 func_801DDE7C(u32 counter_index, u32 packed_value);
 void               func_801DE1D4(void);
 /* func_801DE43C */
 void               Battle_UpdateEvents(void);
 /* func_801DE60C */
 void               Battle_SetSlotEvent(u32 slot, u8 event_type, u8 event_value, u8 group, u8 timer, u8* payload);
-void               func_801DE690(void);
+/* func_801DE690 */
+void               Battle_DoNothing_801DE690(void);
 extern void        func_801DE698(void);
 extern void        func_801DE754(void);
-void               func_801DE7FC(void);
+/* func_801DE7FC */
+void               Battle_DoNothing_801DE7FC(void);
 /* func_801DE804 */
 void               Battle_ClearEventSlots(void);
 /* func_801DE858 */
 u8                 Battle_IsEventIdle(s8 event_type);
 /* func_801DE8C0 */
 void               Battle_AddMessage(s8 index, s8 record_type, u8* text);
-u8                 func_801DE92C(void);
+/* func_801DE92C */
+u8                 Battle_HasPendingMessages(void);
 void               Battle_SetTextPartyName(u32 party_slot);
 void               Battle_SetTextEnemyName(u32 enemy_index);
 /* func_801DEA64 */
@@ -664,66 +720,105 @@ void               Battle_GetTurnCursor(u32 battler_index);
 void               Battle_QueueEvent(u8 event_type, u8 event_value, u8 group, u8 timer, u8* payload);
 /* func_801DEEB4 */
 void               Battle_DispatchPartyMode(void);
-void               func_801DEF0C(void);
-extern void        func_801DEFDC(void);
+/* func_801DEF0C */
+void               Battle_PartyModeInit(void);
+/* func_801DEFDC */
+extern void        Battle_PartyDoNothing(void);
 void               func_801DEFE4(void);
-void               func_801DF34C(void);
+/* func_801DF34C */
+void               Battle_PartyRequestFacingAnim(void);
 extern void        func_801DF3B8(void);
 extern void        func_801DF3F8(void);
-extern void        func_801DF768(void);
-extern void        func_801DF7EC(void);
-void               func_801DF8AC(void);
+/* func_801DF768 */
+extern void        Battle_PartyStartTargetFlash(void);
+/* func_801DF7EC */
+extern void        Battle_PartyRunTargetFlash(void);
+/* func_801DF8AC */
+void               Battle_PartyRunCharacterStep(void);
 void               func_801DF914(void);
-extern void        func_801DFA1C(void);
-extern void        func_801DFA60(void);
-extern void        func_801DFB64(void);
-extern void        func_801DFBDC(void);
+/* func_801DFA1C */
+extern void        Battle_PartyRunTaskStep(void);
+/* func_801DFA60 */
+extern void        Battle_PartyPlayStrikeSEAfterAnim(void);
+/* func_801DFB64 */
+extern void        Battle_PartyEndStrike(void);
+/* func_801DFBDC */
+extern void        Battle_PartyRunMode6(void);
 void               func_801DFC20(void);
-extern void        func_801DFC70(void);
+/* func_801DFC70 */
+extern void        Battle_PartyRunMode6Step1(void);
 extern void        func_801DFCB4(void);
 void               func_801E019C(void);
 extern void        func_801E020C(void);
-void               func_801E046C(void);
+/* func_801E046C */
+void               Battle_PartyRunMode6Step3(void);
 extern void        func_801E04B0(void);
 extern void        func_801E0554(void);
 extern void        func_801E05EC(void);
 extern void        func_801E06EC(void);
-extern void        func_801E0744(void);
+/* func_801E0744 */
+extern void        Battle_PartyRunMode6Step4(void);
 extern void        func_801E0788(void);
-void               func_801E0B64(void);
-u8                 func_801E0E0C(void);
-extern void        func_801E0F0C(void);
-extern void        func_801E1050(void);
+/* func_801E0B64 */
+void               Battle_RebuildPartyStats(void);
+/* func_801E0E0C */
+u8                 Battle_IsPartyDefeated(void);
+/* func_801E0F0C */
+extern void        Battle_PartySurviveWithOneHp(void);
+/* func_801E1050 */
+extern void        Battle_PartyEnterMode3(void);
 extern void        func_801E10C8(void);
-void               func_801E1298(void);
+/* func_801E1298 */
+void               Battle_PartyRunMode6Step4Phase(void);
 extern void        func_801E12DC(void);
 extern void        func_801E13B8(void);
-void               func_801E1450(void);
-extern void        func_801E1494(void);
-extern void        func_801E15CC(void);
-void               func_801E1670(void);
-extern void        func_801E16B4(void);
-extern void        func_801E1888(void);
-extern void        func_801E1938(void);
-extern void        func_801E1990(void);
-extern void        func_801E19DC(void);
-extern void        func_801E1A14(void);
-extern void        func_801E1ADC(void);
-extern void        func_801E1AE4(void);
+/* func_801E1450 */
+void               Battle_PartyRunMode6Step5(void);
+/* func_801E1494 */
+extern void        Battle_PartyApplyHpChange(void);
+/* func_801E15CC */
+extern void        Battle_PartyEndHpChange(void);
+/* func_801E1670 */
+void               Battle_PartyRunMode7(void);
+/* func_801E16B4 */
+extern void        Battle_PartyStartCast(void);
+/* func_801E1888 */
+extern void        Battle_PartyPlayCastSE(void);
+/* func_801E1938 */
+extern void        Battle_PartyAdvanceMode(void);
+/* func_801E1990 */
+extern void        Battle_PartyRunMode8(void);
+/* func_801E19DC */
+extern void        Battle_PartyWaitAnimNextStep(void);
+/* func_801E1A14 */
+extern void        Battle_PartyPayCommandAp(void);
+/* func_801E1ADC */
+extern void        Battle_PartyDoNothing_801E1ADC(void);
+/* func_801E1AE4 */
+extern void        Battle_PartyStepAnim(void);
 extern void        func_801E1B04(void);
-void               func_801E1B2C(void);
-extern void        func_801E1B5C(void);
-void               func_801E1B64(void);
+/* func_801E1B2C */
+void               Battle_PartyResetWhenEffectPlaying(void);
+/* func_801E1B5C */
+extern void        Battle_PartyDoNothing_801E1B5C(void);
+/* func_801E1B64 */
+void               Battle_PartyRunMode10(void);
 extern void        func_801E1BA8(void);
-extern void        func_801E1C58(void);
+/* func_801E1C58 */
+extern void        Battle_PartyEnterMode2(void);
 extern void        func_801E1C78(void);
-void               func_801E1CD8(void);
+/* func_801E1CD8 */
+void               Battle_PartyRunMode12(void);
 extern void        func_801E1D1C(void);
-extern void        func_801E1D88(void);
-void               func_801E1DD4(void);
-void               func_801E1E7C(void);
+/* func_801E1D88 */
+extern void        Battle_PartyEnterMode8(void);
+/* func_801E1DD4 */
+void               Battle_PartyResetToMode2(void);
+/* func_801E1E7C */
+void               Battle_PartyRunDragonFormStep(void);
 extern void        func_801E1EC0(void);
-extern void        func_801E2024(void);
+/* func_801E2024 */
+extern void        Battle_PartyPlayStrikeSE(void);
 extern void        func_801E2120(void);
 /* func_801E2170 */
 void               Battle_UpdateEnemies(void);
@@ -743,53 +838,85 @@ u8                 Battle_PickWeakestPartySlot(u8 slot_offset);
 u8                 Battle_PickFormationTarget(void);
 /* bytes, caller passes a byte index, no sign extension */
 u8                 func_801E30B8(u8 slot_offset);
-void               func_801E31C8(void);
-extern void        func_801E320C(void);
-extern void        func_801E32AC(void);
-extern void        func_801E32F0(void);
-extern void        func_801E3334(void);
-extern void        func_801E3398(void);
-extern void        func_801E3438(void);
-extern void        func_801E347C(void);
-extern void        func_801E352C(void);
-extern void        func_801E383C(void);
-extern void        func_801E38C0(void);
-extern void        func_801E3A44(void);
-extern void        func_801E3B04(void);
+/* func_801E31C8 */
+void               Battle_DispatchEnemyMode(void);
+/* func_801E320C */
+extern void        Battle_EnemyModeInit(void);
+/* func_801E32AC */
+extern void        Battle_EnemyRunMode1(void);
+/* func_801E32F0 */
+extern void        Battle_EnemyRunMode1Step0(void);
+/* func_801E3334 */
+extern void        Battle_EnemyStartAppear(void);
+/* func_801E3398 */
+extern void        Battle_EnemyGrowIn(void);
+/* func_801E3438 */
+extern void        Battle_EnemyRunMode1Step1(void);
+/* func_801E347C */
+extern void        Battle_EnemyStartEntryMove(void);
+/* func_801E352C */
+extern void        Battle_EnemyRunEntryMove(void);
+/* func_801E383C */
+extern void        Battle_EnemyStartTargetFlash(void);
+/* func_801E38C0 */
+extern void        Battle_EnemyRunTargetFlash(void);
+/* func_801E3A44 */
+extern void        Battle_EnemyPlayStrikeSEAfterAnim(void);
+/* func_801E3B04 */
+extern void        Battle_EnemyEndStrike(void);
 extern void        func_801E3C14(void);
-extern void        func_801E4104(void);
+/* func_801E4104 */
+extern void        Battle_EnemyNextSubStepAfterAnim(void);
 extern void        func_801E414C(void);
 u8                 func_801E4368(void);
 extern void        func_801E44D4(void);
 extern void        func_801E4544(void);
 extern void        func_801E45DC(void);
 extern void        func_801E46EC(void);
-extern void        func_801E4760(void);
-extern void        func_801E47A4(void);
-void               func_801E47E0(void);
-extern void        func_801E483C(void);
-extern void        func_801E48D4(void);
-void               func_801E4928(void);
-extern void        func_801E496C(void);
-extern void        func_801E4A50(void);
-extern void        func_801E4B2C(void);
-extern void        func_801E4C7C(void);
-extern void        func_801E4D34(void);
-extern void        func_801E4DD8(void);
-extern void        func_801E4E10(void);
+/* func_801E4760 */
+extern void        Battle_EnemyRunMode6Step4(void);
+/* func_801E47A4 */
+extern void        Battle_EnemyStartDefeatEffect(void);
+/* func_801E47E0 */
+void               Battle_EnemyGrowDefeat(void);
+/* func_801E483C */
+extern void        Battle_EnemyFlashDefeat(void);
+/* func_801E48D4 */
+extern void        Battle_EnemyShrinkDefeat(void);
+/* func_801E4928 */
+void               Battle_EnemyRunMode6Step5(void);
+/* func_801E496C */
+extern void        Battle_EnemyApplyHpChange(void);
+/* func_801E4A50 */
+extern void        Battle_EnemyEndHpChange(void);
+/* func_801E4B2C */
+extern void        Battle_EnemyStartCast(void);
+/* func_801E4C7C */
+extern void        Battle_EnemyPlayCastSE(void);
+/* func_801E4D34 */
+extern void        Battle_EnemyAdvanceMode(void);
+/* func_801E4DD8 */
+extern void        Battle_EnemyWaitAnimNextStep(void);
+/* func_801E4E10 */
+extern void        Battle_EnemyPayCommandAp(void);
 extern void        func_801E4ECC(void);
-void               func_801E4F34(void);
-extern void        func_801E4FA8(void);
+/* func_801E4F34 */
+void               Battle_EnemyResetWhenEffectPlaying(void);
+/* func_801E4FA8 */
+extern void        Battle_EnemyStartEscape(void);
 extern void        func_801E50C0(void);
-extern void        func_801E51DC(void);
+/* func_801E51DC */
+extern void        Battle_EnemyEndEscape(void);
 /* func_801E531C */
 void               Battle_RollEnemyDrops(void);
 /* func_801E5768 */
 void               Battle_RunDesertDefeat(void);
-void               func_801E57C8(void);
+/* func_801E57C8 */
+void               Battle_EndDesertDefeat(void);
 /* func_801E5824 */
 void               Battle_UpdateEffects(void);
-extern void        func_801E5AEC(void);
+/* func_801E5AEC */
+extern void        Battle_DoNothing_801E5AEC(void);
 /* Battle_RunBattlerEffect */
 void               Battle_RunBattlerEffect(void);
 /* Battle_RunMagicEffect */
@@ -831,7 +958,8 @@ extern void        Battle_StartScreenFade(void);
 extern void        Battle_RaiseScreenFade(void);
 /* func_801E6A54 */
 extern void        Battle_HoldScreenFade(void);
-extern void        func_801E6AA0(void);
+/* func_801E6AA0 */
+extern void        Battle_DispatchScreenEffectMode(void);
 extern void        func_801E6B28(void);
 extern void        func_801E6BC8(void);
 extern void        func_801E6C20(void);
@@ -851,7 +979,8 @@ extern void        Battle_WaitAilmentEffect(void);
 void               Battle_UpdateBattlerGhost(void);
 /* Battle_CopyBattlerGhost */
 void               Battle_CopyBattlerGhost(void);
-void               func_801E74B8(void);
+/* func_801E74B8 */
+void               Battle_DispatchAilmentMode(void);
 extern void        func_801E7528(void);
 extern void        func_801E7558(void);
 extern void        func_801E75B0(void);
@@ -896,7 +1025,8 @@ extern void        Battle_AnimatePanels(void);
 extern void        func_801E943C(void);
 void               func_801E949C(void);
 extern void        func_801E94D0(void);
-extern void        func_801E9530(void);
+/* func_801E9530 */
+extern void        Battle_DoNothing_801E9530(void);
 extern void        func_801E9538(void);
 /* func_801E960C */
 extern void        Battle_UpdateEnemyPanel(void);
@@ -924,7 +1054,8 @@ void               Battle_DispatchPanelTaskStep(s32 panel_arg0, s32 panel_arg1, 
 void               Battle_UpdateEventPanel(void);
 /* func_801EA728 */
 extern void        Battle_SlideInEventPanel(void);
-extern void        func_801EA76C(void);
+/* func_801EA76C */
+extern void        Battle_DoNothing_801EA76C(void);
 /* func_801EA774 */
 extern void        Battle_SlideOutEventPanel(void);
 /* func_801EA7DC */

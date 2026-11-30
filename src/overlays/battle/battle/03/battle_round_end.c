@@ -14,14 +14,16 @@ MATCH void Battle_EndEffectLoad(void) {
     }
 }
 
-MATCH void func_801D3FEC(void) {
+/* func_801D3FEC */
+MATCH void Battle_RunTurnsStep3(void) {
     D_801EACB0[g_Battle.phase.sub_step]();
 }
 
 /* with the setup flag set and no pending slot, asks the selection helper for a state and advances the
  * selection stage to it, clearing the state byte when the helper accepts.
  */
-MATCH void func_801D4028(void) {
+/* func_801D4028 */
+MATCH void Battle_TurnsStep3Sub0(void) {
     u8 next;
 
     if ((g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) != 0) {
@@ -41,7 +43,8 @@ MATCH void func_801D4028(void) {
  * appends a selection-ring record (the 0x24 ability name for the flagged type, else the 0x23 resource); when all are
  * past it advances the phase byte.
  */
-MATCH void func_801D409C(void) {
+/* func_801D409C */
+MATCH void Battle_TurnsStep3Sub1(void) {
     u8*                     state;
     u8*                     battler;
     const volatile Ability* ability;
@@ -90,7 +93,8 @@ MATCH void func_801D409C(void) {
     *phase_byte = *phase_byte + 1;
 }
 
-MATCH void func_801D42B4(void) {
+/* func_801D42B4 */
+MATCH void Battle_TurnsStep3Sub2(void) {
     u8 i;
 
     if (D_801EC2E4 == 0) {
@@ -113,7 +117,8 @@ MATCH void func_801D42B4(void) {
 /* Restarts the round step; for a pending reprisal, swaps the acting and saved
  * battler blocks, copies the actor's stats and queues its message.
  */
-MATCH void func_801D43EC(void) {
+/* func_801D43EC */
+MATCH void Battle_TurnsStep4(void) {
     Cpy16 saved;
     u16*  battle_flags;
     u8    index;
@@ -233,13 +238,15 @@ MATCH void Battle_UpdateRoundEnd(void) {
     D_801EACBC[g_Battle.phase.step]();
 }
 
-MATCH void func_801D4AFC(void) {
+/* func_801D4AFC */
+MATCH void Battle_RunRoundEndStep0(void) {
     D_801EACC8[g_Battle.phase.sub_step]();
 }
 
 /* Advances battle state, clears the suppression flag on the battler and enemy rows, and updates the scene counter. */
 
-MATCH void func_801D4B38(void) {
+/* func_801D4B38 */
+MATCH void Battle_RoundEndStep0Sub0(void) {
     u8  action;
     u8  i;
     u8  slot;
@@ -381,7 +388,8 @@ MATCH void Battle_TickCountdowns(void) {
     }
 }
 
-MATCH void func_801D5008(void) {
+/* func_801D5008 */
+MATCH void Battle_RoundEndStep0Sub1(void) {
     u8* state = &g_Battle.phase.sub_step;
     *state    = *state + 1;
 }
@@ -390,7 +398,8 @@ MATCH void func_801D5008(void) {
 #define Battle_EndRound     ((u8 (*)(void))Battle_EndRound)
 #define Battle_StepBattlers ((u8 (*)(void))Battle_StepBattlers)
 
-MATCH void func_801D5024(void) {
+/* func_801D5024 */
+MATCH void Battle_RoundEndStep1(void) {
     switch (g_Battle.phase.sub_step) {
         case 0: {
             u8* counter = &g_Battle.phase.sub_step;
@@ -415,7 +424,7 @@ MATCH void func_801D5024(void) {
             u8* counter = &g_Battle.phase.sub_step;
 
             *counter += 1;
-            if (func_801D5658() != 0) {
+            if (Battle_RecoverPartySleep() != 0) {
                 return;
             }
         }
@@ -424,7 +433,7 @@ MATCH void func_801D5024(void) {
             u8* counter = &g_Battle.phase.sub_step;
 
             *counter += 1;
-            if (func_801D57AC() != 0) {
+            if (Battle_RecoverEnemySleep() != 0) {
                 return;
             }
         }
@@ -433,7 +442,7 @@ MATCH void func_801D5024(void) {
             u8* counter = &g_Battle.phase.sub_step;
 
             *counter += 1;
-            if (func_801D590C() != 0) {
+            if (Battle_RecoverPartyConfusion() != 0) {
                 return;
             }
         }
@@ -442,7 +451,7 @@ MATCH void func_801D5024(void) {
             u8* counter = &g_Battle.phase.sub_step;
 
             *counter += 1;
-            if (func_801D5A60() != 0) {
+            if (Battle_RecoverEnemyConfusion() != 0) {
                 return;
             }
         }
@@ -451,7 +460,7 @@ MATCH void func_801D5024(void) {
             u8* counter = &g_Battle.phase.sub_step;
 
             *counter += 1;
-            if (func_801D5BC0() != 0) {
+            if (Battle_ApplyPartyPoison() != 0) {
                 return;
             }
             *counter += 1;
@@ -595,7 +604,8 @@ MATCH u8 func_801D54F8(void) {
     return false;
 }
 
-MATCH u8 func_801D5658(void) {
+/* func_801D5658 */
+MATCH u8 Battle_RecoverPartySleep(void) {
     u8 index;
     u8 count;
     u8 last_index;
@@ -604,7 +614,7 @@ MATCH u8 func_801D5658(void) {
     last_index = 0u;
     for (index = 0u; index < BATTLE_PARTY_CHARACTERS_COUNT; index++) {
         if ((Battle_GetActionLock(index) == 0u) && (HAS_STATUS(g_Game.members[index], STATUS_SLEEPING))) {
-            if (func_801DDCB4(index) != 0u) {
+            if (Battle_RollStatusRecovery(index) != 0u) {
                 last_index                           = index;
                 g_Game.members[index].u.turn.counter = 0u;
                 g_Game.members[index].chr.status &= ~STATUS_SLEEPING;
@@ -633,7 +643,8 @@ MATCH u8 func_801D5658(void) {
     return false;
 }
 
-MATCH u8 func_801D57AC(void) {
+/* func_801D57AC */
+MATCH u8 Battle_RecoverEnemySleep(void) {
     u8 index;
     u8 count;
     u8 last_index;
@@ -642,7 +653,7 @@ MATCH u8 func_801D57AC(void) {
     last_index = 0u;
     for (index = 3u; index < 11u; index++) {
         if ((Battle_GetActionLock(index) == 0u) && ((ENEMY_COMBATANT(index).status & STATUS_SLEEPING) != 0u)) {
-            if (func_801DDCB4(index) != 0u) {
+            if (Battle_RollStatusRecovery(index) != 0u) {
                 last_index                          = index;
                 ENEMY_COMBATANT(index).turn.counter = 0u;
                 ENEMY_COMBATANT(index).status &= ~STATUS_SLEEPING;
@@ -671,7 +682,8 @@ MATCH u8 func_801D57AC(void) {
     return false;
 }
 
-MATCH u8 func_801D590C(void) {
+/* func_801D590C */
+MATCH u8 Battle_RecoverPartyConfusion(void) {
     u8 index;
     u8 count;
     u8 last_index;
@@ -680,7 +692,7 @@ MATCH u8 func_801D590C(void) {
     last_index = 0u;
     for (index = 0u; index < BATTLE_PARTY_CHARACTERS_COUNT; index++) {
         if ((Battle_GetActionLock(index) == 0u) && (HAS_STATUS(g_Game.members[index], STATUS_CONFUSED))) {
-            if (func_801DDCB4(index) != 0u) {
+            if (Battle_RollStatusRecovery(index) != 0u) {
                 last_index                           = index;
                 g_Game.members[index].u.turn.counter = 0u;
                 g_Game.members[index].chr.status &= ~STATUS_CONFUSED;
@@ -709,7 +721,8 @@ MATCH u8 func_801D590C(void) {
     return false;
 }
 
-MATCH u8 func_801D5A60(void) {
+/* func_801D5A60 */
+MATCH u8 Battle_RecoverEnemyConfusion(void) {
     u8 index;
     u8 count;
     u8 last_index;
@@ -718,7 +731,7 @@ MATCH u8 func_801D5A60(void) {
     last_index = 0u;
     for (index = 3u; index < 11u; index++) {
         if ((Battle_GetActionLock(index) == 0u) && ((ENEMY_COMBATANT(index).status & STATUS_CONFUSED) != 0u)) {
-            if (func_801DDCB4(index) != 0u) {
+            if (Battle_RollStatusRecovery(index) != 0u) {
                 last_index                          = index;
                 ENEMY_COMBATANT(index).turn.counter = 0u;
                 ENEMY_COMBATANT(index).status &= ~STATUS_CONFUSED;
@@ -750,7 +763,8 @@ MATCH u8 func_801D5A60(void) {
 /* resets one local/enemy `0x80` path, zeroes saved values, rebuilds
  * the followup state bytes, and queues the common event when needed.
  */
-MATCH u8 func_801D5BC0(void) {
+/* func_801D5BC0 */
+MATCH u8 Battle_ApplyPartyPoison(void) {
     u8 index;
     u8 count;
 

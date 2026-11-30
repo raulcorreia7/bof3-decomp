@@ -127,7 +127,7 @@ MATCH u8 func_801DB058(void) {
     count = 0u;
     index = 0u;
     while ((u8)index < 3u) {
-        if ((Battle_CanBattlerAct((u8)index) != 0u) && (func_801DB3A0((u8)index, total, maximum) != 0u)) {
+        if ((Battle_CanBattlerAct((u8)index) != 0u) && (Battle_IsPartyAgilityHigh((u8)index, total, maximum) != 0u)) {
             g_Game.members[(u8)index].u.turn.action_flags.value |= BATTLER_ACTION_PREEMPTIVE_TURN;
             count += 1u;
         }
@@ -160,7 +160,7 @@ MATCH u8 func_801DB058(void) {
 
     index = 3u;
     while ((u8)index < 11u) {
-        if ((Battle_CanBattlerAct((u8)index) != 0u) && (func_801DB3E4((u8)index, total, maximum) != 0u)) {
+        if ((Battle_CanBattlerAct((u8)index) != 0u) && (Battle_IsEnemyAgilityHigh((u8)index, total, maximum) != 0u)) {
             u32 slot;
 
             slot = (u8)index - 3u;
@@ -199,7 +199,8 @@ MATCH u8 func_801DB2F8(u32 battler_index) {
     return true;
 }
 
-MATCH u8 func_801DB3A0(u32 battler_index, u32 average_threshold, u32 max_threshold) {
+/* func_801DB3A0 */
+MATCH u8 Battle_IsPartyAgilityHigh(u32 battler_index, u32 average_threshold, u32 max_threshold) {
     u16 value;
     int threshold;
     /* FAKE: pin the scaled row offset to v1 so the load keeps v1. */
@@ -215,7 +216,8 @@ MATCH u8 func_801DB3A0(u32 battler_index, u32 average_threshold, u32 max_thresho
     return 0;
 }
 
-MATCH u8 func_801DB3E4(u32 battler_index, u32 average_threshold, u32 max_threshold) {
+/* func_801DB3E4 */
+MATCH u8 Battle_IsEnemyAgilityHigh(u32 battler_index, u32 average_threshold, u32 max_threshold) {
     u16 value;
     int threshold;
     /* FAKE: pin the scaled row offset to v1 so the load keeps v1. */
@@ -464,7 +466,8 @@ MATCH u8 Battle_CanBattlerAct(u32 battler_index) {
     return true;
 }
 
-MATCH PartyMember* func_801DBB20(u8 selector) {
+/* func_801DBB20 */
+MATCH PartyMember* Battle_FindPartyMember(u8 selector) {
     u8 i;
 
     for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {

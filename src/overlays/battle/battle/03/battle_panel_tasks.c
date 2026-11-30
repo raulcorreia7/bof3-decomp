@@ -133,7 +133,8 @@ MATCH void func_801E94D0(void) {
     handlers.steps[BATTLE_PANEL_TASK->state]();
 }
 
-MATCH void func_801E9530(void) {
+/* func_801E9530 */
+MATCH void Battle_DoNothing_801E9530(void) {
 }
 
 MATCH void func_801E9538(void) {
@@ -551,7 +552,8 @@ MATCH void Battle_SlideInEventPanel(void) {
     }
 }
 
-MATCH void func_801EA76C(void) {
+/* func_801EA76C */
+MATCH void Battle_DoNothing_801EA76C(void) {
 }
 
 /* func_801EA774 */
