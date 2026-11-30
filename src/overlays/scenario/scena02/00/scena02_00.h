@@ -22,7 +22,7 @@ extern SceneActorCallback D_801FE304[66];
         if (g_GameCellType == 0) {                                                                                                                                        \
             if (g_Actors[actor_id].pos.y.fixed + (y_pad) >= g_Game.members[0].pos.y.fixed && g_Game.members[0].pos.y.fixed >= g_Actors[actor_id].pos.y.fixed - (y_pad) && \
                 g_Game.members[0].pos.x.fixed >= g_Actors[actor_id].pos.x.fixed && g_Actors[actor_id].pos.x.fixed + (x_len) >= g_Game.members[0].pos.x.fixed) {           \
-                Scene_ManorAreaPart2Begin();                                                                                                                                          \
+                Scene_ManorAreaPart2Begin();                                                                                                                              \
             }                                                                                                                                                             \
         }                                                                                                                                                                 \
     }
@@ -33,7 +33,7 @@ extern SceneActorCallback D_801FE304[66];
         if (g_GameCellType == 0) {                                                                                                                                        \
             if (g_Actors[actor_id].pos.x.fixed + (x_pad) >= g_Game.members[0].pos.x.fixed && g_Game.members[0].pos.x.fixed >= g_Actors[actor_id].pos.x.fixed - (x_pad) && \
                 g_Game.members[0].pos.y.fixed >= g_Actors[actor_id].pos.y.fixed && g_Actors[actor_id].pos.y.fixed + (y_len) >= g_Game.members[0].pos.y.fixed) {           \
-                Scene_ManorAreaPart2Begin();                                                                                                                                          \
+                Scene_ManorAreaPart2Begin();                                                                                                                              \
             }                                                                                                                                                             \
         }                                                                                                                                                                 \
     }
@@ -44,7 +44,7 @@ extern SceneActorCallback D_801FE304[66];
         if (g_GameCellType == 0) {                                                                                                                                            \
             if (g_Actors[actor_id].pos.y.fixed + (y_above) >= g_Game.members[0].pos.y.fixed && g_Game.members[0].pos.y.fixed >= g_Actors[actor_id].pos.y.fixed - (y_below) && \
                 g_Game.members[0].pos.x.fixed >= g_Actors[actor_id].pos.x.fixed && g_Actors[actor_id].pos.x.fixed + (x_len) >= g_Game.members[0].pos.x.fixed) {               \
-                Scene_ManorAreaPart2Begin();                                                                                                                                              \
+                Scene_ManorAreaPart2Begin();                                                                                                                                  \
             }                                                                                                                                                                 \
         }                                                                                                                                                                     \
     }
@@ -55,7 +55,7 @@ extern SceneActorCallback D_801FE304[66];
         if (g_GameCellType == 0) {                                                                                                                                        \
             if (g_Game.members[0].pos.x.fixed >= g_Actors[actor_id].pos.x.fixed - (x_len) && g_Actors[actor_id].pos.x.fixed >= g_Game.members[0].pos.x.fixed &&           \
                 g_Game.members[0].pos.y.fixed >= g_Actors[actor_id].pos.y.fixed - (y_pad) && g_Actors[actor_id].pos.y.fixed + (y_pad) >= g_Game.members[0].pos.y.fixed) { \
-                Scene_ManorAreaPart2Begin();                                                                                                                                          \
+                Scene_ManorAreaPart2Begin();                                                                                                                              \
             }                                                                                                                                                             \
         }                                                                                                                                                                 \
     }

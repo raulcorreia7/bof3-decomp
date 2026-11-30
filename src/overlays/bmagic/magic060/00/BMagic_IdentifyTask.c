@@ -47,9 +47,9 @@ MATCH void BMagic_IdentifyShowTimed(void) {
     u8 timer;
 
     if (g_Battle.target_selector < 3U) {
-        BMagic_IdentifyDrawPartyInfo();
+        BMagic_IdentifyDrawPartyName();
     } else {
-        BMagic_IdentifyDrawEnemyInfo();
+        BMagic_IdentifyDrawEnemyStats();
     }
     timer                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = timer;
@@ -61,9 +61,9 @@ MATCH void BMagic_IdentifyShowTimed(void) {
 /* func_801EEE84 */
 MATCH void BMagic_IdentifyShowUntilInput(void) {
     if (g_Battle.target_selector < 3) {
-        BMagic_IdentifyDrawPartyInfo();
+        BMagic_IdentifyDrawPartyName();
     } else {
-        BMagic_IdentifyDrawEnemyInfo();
+        BMagic_IdentifyDrawEnemyStats();
     }
     if (g_PadStates[0].pressed != 0) {
         SELF(PartyMember)->param.tick = 0x83;
@@ -139,7 +139,7 @@ MATCH bool Effect_TargetIsIdentified(void) {
 }
 
 /* func_801EF174 */
-MATCH void BMagic_IdentifyDrawPartyInfo(void) {
+MATCH void BMagic_IdentifyDrawPartyName(void) {
     u8 id;
 
     /* kept: retail reloads the target row at each access; a PartyMember* local changes the bytes. */
@@ -160,7 +160,7 @@ MATCH void BMagic_IdentifyDrawPartyInfo(void) {
 }
 
 /* func_801EF2DC */
-MATCH void BMagic_IdentifyDrawEnemyInfo(void) {
+MATCH void BMagic_IdentifyDrawEnemyStats(void) {
     u8 slot;
 
     slot = g_Battle.target_selector - BATTLE_PARTY_CHARACTERS_COUNT;

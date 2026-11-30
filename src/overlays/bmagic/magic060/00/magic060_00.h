@@ -23,7 +23,7 @@ void            func_801F012C(void);
 extern Callback    D_801F0BCC[];
 extern MagicModule g_BMagicModule;
 /* func_801EF2DC */
-void               BMagic_IdentifyDrawEnemyInfo(void);
+void               BMagic_IdentifyDrawEnemyStats(void);
 
 void func_801F0428(void);
 void Effect_DrawText(u8* text, s32 x, s32 y);
