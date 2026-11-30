@@ -50,20 +50,20 @@ MATCH void Battle_RunEffectMode(void) {
 /* Starts the battle screen fade. */
 /* func_800AE390 */
 MATCH static void Battle_StartScreenFade_800AE390(void) {
-    PartyMember* work;
+    PartyMember* self;
 
     SELF(PartyMember)->arg.count = 0;
-    work                         = SELF(PartyMember);
-    work->header.mode            = (work->header.mode + 1);
+    self                         = SELF(PartyMember);
+    self->header.mode            = (self->header.mode + 1);
 }
 
 MATCH static void func_800AE3C0(void) {
-    PartyMember* work;
+    PartyMember* self;
     s8           counter;
 
-    work            = SELF(PartyMember);
-    counter         = work->arg.count - 1;
-    work->arg.count = counter;
+    self            = SELF(PartyMember);
+    counter         = self->arg.count - 1;
+    self->arg.count = counter;
     if (counter == -6) {
         SELF(PartyMember)->header.mode++;
     }
@@ -83,11 +83,11 @@ MATCH static void func_800AE438(void) {
 }
 
 MATCH static void func_800AE474(void) {
-    PartyMember* work;
+    PartyMember* self;
 
-    work = SELF(PartyMember);
-    work->arg.count++;
-    if (work->arg.count == 0) {
+    self = SELF(PartyMember);
+    self->arg.count++;
+    if (self->arg.count == 0) {
         Effect_Reset();
     }
     /* Reload: work does not survive the cue call. */
@@ -192,12 +192,12 @@ MATCH static void func_800AE6C8(void) {
 /* EXE-side pointer to the shared battle state record. */
 
 MATCH static void func_800AE728(void) {
-    PartyMember* work;
+    PartyMember* self;
     u8           next;
 
-    work            = SELF(PartyMember);
-    next            = work->arg.count + 1;
-    work->arg.count = next;
+    self            = SELF(PartyMember);
+    next            = self->arg.count + 1;
+    self->arg.count = next;
     if (next == 0x1C) {
         g_BattleEffectBattler->param.tick--;
         Effect_Reset();

@@ -67,11 +67,11 @@ MATCH void Battle_UpdateJumpAttack(void) {
 
 /* func_800A85A8 */
 MATCH void Battle_JumpAttackTakeOff(void) {
-    PartyMember* work;
+    PartyMember* self;
 
-    work          = SELF(PartyMember);
-    work->work[5] = work->pos.z.fixed + 0x04000000;
-    Script_Select((work->facing + 0x38) & BYTE_MASK);
+    self          = SELF(PartyMember);
+    self->work[5] = self->pos.z.fixed + 0x04000000;
+    Script_Select((self->facing + 0x38) & BYTE_MASK);
     SELF(PartyMember)->param.tick = 0x10;
     SELF(PartyMember)->header.mode++;
 }
@@ -161,7 +161,7 @@ MATCH void Battle_JumpAttackStrike(void) {
 /* func_800A8A28 */
 MATCH void Battle_JumpAttackReturnStart(void) {
     volatile u8* battler;
-    PartyMember* work;
+    PartyMember* self;
     u8           index;
     s32          delta_x;
     s32          delta_y;
@@ -170,41 +170,41 @@ MATCH void Battle_JumpAttackReturnStart(void) {
     if ((func_801DEE4C() & BYTE_MASK) != 0) {
         battler = &g_Battle.active_battler;
         index   = *battler;
-        work    = SELF(PartyMember);
-        delta_x = g_Game.members[index].pos.x.fixed - work->pos.x.fixed;
+        self    = SELF(PartyMember);
+        delta_x = g_Game.members[index].pos.x.fixed - self->pos.x.fixed;
         if (delta_x < 0) {
             delta_x += 0xF;
         }
-        work->work[0] = delta_x >> 4;
-        delta_y       = g_Game.members[*battler].pos.y.fixed - work->pos.y.fixed;
+        self->work[0] = delta_x >> 4;
+        delta_y       = g_Game.members[*battler].pos.y.fixed - self->pos.y.fixed;
         if (delta_y < 0) {
             delta_y += 0xF;
         }
-        work->work[1] = delta_y >> 4;
-        work->work[2] = 0x40;
-        work->work[5] = -8;
-        delta_z       = g_Game.members[*battler].pos.z.fixed - work->pos.z.fixed;
+        self->work[1] = delta_y >> 4;
+        self->work[2] = 0x40;
+        self->work[5] = -8;
+        delta_z       = g_Game.members[*battler].pos.z.fixed - self->pos.z.fixed;
         if (delta_z < 0) {
             delta_z += 0xF;
         }
-        work->work[3] = delta_z >> 4;
-        work->header.mode++;
+        self->work[3] = delta_z >> 4;
+        self->header.mode++;
         func_801DEE4C();
     }
 }
 
 /* func_800A8B40 */
 MATCH void Battle_JumpAttackReturnArc(void) {
-    PartyMember* work;
+    PartyMember* self;
 
-    work = SELF(PartyMember);
-    work->pos.x.fixed += work->work[0];
-    work->pos.y.fixed += work->work[1];
-    COORD_INT(work->pos.z) += work->work[2];
-    work->pos.z.fixed += work->work[3];
-    work->work[2] += work->work[5];
-    if (work->work[2] == -0x40) {
-        work->header.mode++;
+    self = SELF(PartyMember);
+    self->pos.x.fixed += self->work[0];
+    self->pos.y.fixed += self->work[1];
+    COORD_INT(self->pos.z) += self->work[2];
+    self->pos.z.fixed += self->work[3];
+    self->work[2] += self->work[5];
+    if (self->work[2] == -0x40) {
+        self->header.mode++;
     }
     func_801DEE4C();
 }
@@ -258,21 +258,21 @@ MATCH void Battle_UpdateAfterimage(void) {
 
 /* func_800A8DE8 */
 MATCH static void Battle_AfterimageStart(void) {
-    PartyMember* work;
+    PartyMember* self;
 
-    work = SELF(PartyMember);
-    work->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-    work            = SELF(PartyMember);
-    work->unk_5C    = 3u;
-    work            = SELF(PartyMember);
-    work->unk_5D    = -(work->param.tick * 16);
-    work            = SELF(PartyMember);
-    work->unk_5F    = -(work->param.tick * 16);
-    work            = SELF(PartyMember);
-    work->unk_5E    = -(work->param.tick * 16);
-    work            = SELF(PartyMember);
-    work->arg.count = 8u;
-    work            = SELF(PartyMember);
-    work->header.mode++;
+    self = SELF(PartyMember);
+    self->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
+    self            = SELF(PartyMember);
+    self->unk_5C    = 3u;
+    self            = SELF(PartyMember);
+    self->unk_5D    = -(self->param.tick * 16);
+    self            = SELF(PartyMember);
+    self->unk_5F    = -(self->param.tick * 16);
+    self            = SELF(PartyMember);
+    self->unk_5E    = -(self->param.tick * 16);
+    self            = SELF(PartyMember);
+    self->arg.count = 8u;
+    self            = SELF(PartyMember);
+    self->header.mode++;
     Script_AnimStepOnce();
 }

@@ -6,7 +6,7 @@ static void Battle_DamageDelayWait(void);
 
 /* func_800ADE6C */
 MATCH void Battle_CommandGridIconUpdate(void) {
-    PartyMember* work;
+    PartyMember* self;
     BattleSlot*  entries;
     BattleSlot*  entry;
     s32          slot;
@@ -20,12 +20,12 @@ MATCH void Battle_CommandGridIconUpdate(void) {
         SELF(PartyMember)->header.mode = 0;
         return;
     }
-    work                 = SELF(PartyMember);
-    work->screen_x.value = g_UIPanelTasks[19].pos.vx + (work->timer * 0x16 + 0x44);
-    work->screen_y.value = g_UIPanelTasks[19].pos.vy + (work->arg.count * 0x20 + 0x22);
+    self                 = SELF(PartyMember);
+    self->screen_x.value = g_UIPanelTasks[19].pos.vx + (self->timer * 0x16 + 0x44);
+    self->screen_y.value = g_UIPanelTasks[19].pos.vy + (self->arg.count * 0x20 + 0x22);
     entries              = D_80145518;
-    entry                = &entries[(s16)g_UIPanelTasks[19].u.battle.row_base + work->arg.count];
-    slot                 = (&entry->slot_00)[work->timer];
+    entry                = &entries[(s16)g_UIPanelTasks[19].u.battle.row_base + self->arg.count];
+    slot                 = (&entry->slot_00)[self->timer];
     if (slot != GAME_NONE) {
         Script_Request(slot);
         /* FAKE: opaque slot so CSE cannot fold the second test. */

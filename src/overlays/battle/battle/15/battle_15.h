@@ -1164,12 +1164,12 @@ static inline s32 BattleCompareStatusByte(s32 battler_index, s32 compare_value, 
 /* Run the handler the spad step byte selects out of the caller's table. */
 static inline void Battle_DispatchEffect(StepHandlers3* table) {
     StepHandlers3 handlers;
-    PartyMember*  work;
+    PartyMember*  self;
 
     handlers  = *table;
-    work      = SELF(PartyMember);
+    self      = SELF(PartyMember);
     g_Scripts = BATTLE_SCRIPT_TABLE;
-    ((Callback*)&handlers)[work->header.mode]();
+    ((Callback*)&handlers)[self->header.mode]();
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
@@ -1273,13 +1273,13 @@ static inline void BattleSetSelectionFlag(u32 flag) {
 /* Run the handler quad at offset with the spad step. */
 static inline void BattleRunHandlerQuad(s32 offset) {
     ModeHandlers4 handlers;
-    PartyMember*  work;
+    PartyMember*  self;
 
     handlers = *(ModeHandlers4*)((Callback*)&g_BattleCommandGridIconStepHandlers + offset);
     handlers.modes[SELF(PartyMember)->header.mode]();
-    work = SELF(PartyMember);
-    if ((work->header.flags != 0u) && (work->header.mode != 0u)) {
-        func_800AE9C4(work->pick.battler);
+    self = SELF(PartyMember);
+    if ((self->header.flags != 0u) && (self->header.mode != 0u)) {
+        func_800AE9C4(self->pick.battler);
     }
 }
 
