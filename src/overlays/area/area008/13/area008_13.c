@@ -1,7 +1,10 @@
 #include "area008_13.h"
 
+static void Area_TimerDrawTime(void);
+static void Area_TimerDrawCount(void);
+
 /* func_801F2C18 */
-MATCH void Area_RunMode_801F2C18(void) {
+MATCH static void Area_RunMode_801F2C18(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
@@ -171,7 +174,7 @@ MATCH void Area_TrialEnd(void) {
 }
 
 /* func_801F3244 */
-MATCH void Area_RunMode(void) {
+MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F46B0, SELF(Actor)->header.mode);
 }
 
@@ -367,7 +370,7 @@ MATCH void Area_TargetEnd(void) {
 }
 
 /* func_801F3A64 */
-MATCH void Area_RunMode2(void) {
+MATCH static void Area_RunMode2(void) {
     SYS_DISPATCH_BYTE(g_AreaMode2Handlers, SELF(Actor)->header.mode);
 }
 
@@ -416,7 +419,7 @@ MATCH void func_801F3BB4(void) {
 }
 
 /* func_801F3C2C */
-MATCH void Area_TimerDrawTime(void) {
+MATCH static void Area_TimerDrawTime(void) {
     Actor* scratch;
     char*  buf;
 
@@ -436,7 +439,7 @@ MATCH void Area_TimerDrawTime(void) {
 }
 
 /* func_801F3D18 */
-MATCH void Area_TimerDrawCount(void) {
+MATCH static void Area_TimerDrawCount(void) {
     char* buffer;
     char* fmt;
     u8    value;

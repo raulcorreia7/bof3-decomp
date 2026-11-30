@@ -3,6 +3,11 @@
 
 #include "overlays/area/shared/WorldMap_SelectKeyScript.h"
 
+static void Actor_SetScreenOrigin(void);
+static void Area_RunStep(void);
+static void Area_RunSubStep(void);
+static void Area_DrawGradientDiamond(s16 x, s16 y);
+
 MATCH void func_801F2FB0(void) {
     Actor* scratch;
     s32    i;
@@ -15,7 +20,7 @@ MATCH void func_801F2FB0(void) {
 }
 
 /* func_801F30E8 */
-MATCH void Area_WidenActor(void) {
+MATCH static void Area_WidenActor(void) {
     u8*    scratch;
     Actor* check;
 
@@ -37,7 +42,7 @@ MATCH void Area_WidenActor(void) {
 
 #include "overlays/area/shared/Area_RequestRestartOnEntryChange.h"
 
-MATCH void func_801F3224(void) {
+MATCH static void func_801F3224(void) {
     u8*    scratch;
     Actor* check;
 
@@ -65,7 +70,7 @@ MATCH void func_801F3224(void) {
 #include "overlays/area/shared/Actor_SetScreenOrigin.h"
 
 /* func_801F32E0 */
-MATCH void Area_RunMode(void) {
+MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F4C48 + 0x124, SELF(Actor)->header.mode);
 }
 
@@ -74,13 +79,13 @@ MATCH void Area_RunMode(void) {
 /* Area_RunStepAndSubStep_801F3364 */
 /* Area_RunStepAndSubStep_801F3364 */
 /* func_801F3364 */
-MATCH void Area_RunStepAndSubStep_801F3364(void) {
+MATCH static void Area_RunStepAndSubStep_801F3364(void) {
     Area_RunStep();
     Area_RunSubStep();
 }
 
 /* func_801F338C */
-MATCH void Area_RunStep(void) {
+MATCH static void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F4C48 + 0x12C, SELF(Actor)->header.step);
 }
 
@@ -93,14 +98,14 @@ MATCH void Area_RunStep(void) {
 #include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
 
 /* func_801F3550 */
-MATCH void Area_RunSubStep(void) {
+MATCH static void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F4C48 + 0x13C, SELF(Actor)->work[0]);
 }
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
 
 /* func_801F3614 */
-MATCH void Area_RaiseHUDBanner(void) {
+MATCH static void Area_RaiseHUDBanner(void) {
     Actor* scratch;
 
     scratch = SELF(Actor);

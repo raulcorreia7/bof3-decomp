@@ -70,7 +70,7 @@ MATCH bool Game_RequestGarrPush(void) {
     return 1;
 }
 
-MATCH void func_801B60DC(s32 actor_index) {
+MATCH static void func_801B60DC(s32 actor_index) {
     s32 index;
 
     index = actor_index & BYTE_MASK;

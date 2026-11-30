@@ -1,13 +1,15 @@
 /* area111: one source file; the bytes show no boundary inside this image. */
 #include "area111_13.h"
 
+static void Area_RingGrowDraw(void* position, s32 radius1, s32 radius2);
+
 /* func_801F2C64 */
-MATCH s32 Area_RunMode(void) {
+MATCH static s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2CA8 */
-MATCH void Area_RingGrowStart(void) {
+MATCH static void Area_RingGrowStart(void) {
     Actor* work = SELF(Actor);
 
     work->timer    = 40;
@@ -18,7 +20,7 @@ MATCH void Area_RingGrowStart(void) {
 }
 
 /* func_801F2CFC */
-MATCH void Area_RingGrowRun(void) {
+MATCH static void Area_RingGrowRun(void) {
     u8     remaining;
     Actor* actor;
 
@@ -33,14 +35,14 @@ MATCH void Area_RingGrowRun(void) {
 }
 
 /* func_801F2D80 */
-MATCH void Area_ClearActor(void) {
+MATCH static void Area_ClearActor(void) {
     Actor_Clear();
 }
 
 /* Draws a band of 32 semi-transparent Gouraud quads between the rings of the
  * two radii around the position, alternating the shade at the two edges. */
 /* func_801F2DA0 */
-MATCH void Area_RingGrowDraw(void* position, s32 radius1, s32 radius2) {
+MATCH static void Area_RingGrowDraw(void* position, s32 radius1, s32 radius2) {
     VECTOR   point;
     VECTOR   last;
     DVECTOR  inner;
@@ -102,12 +104,12 @@ MATCH void Area_RingGrowDraw(void* position, s32 radius1, s32 radius2) {
 }
 
 /* func_801F30EC */
-MATCH void Area_RelayPlatformSlideRun(void) {
+MATCH static void Area_RelayPlatformSlideRun(void) {
     SYS_DISPATCH_BYTE(g_AreaRelayPlatformSlideStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F3130 */
-MATCH void Area_RelayPlatformSlideStart(void) {
+MATCH static void Area_RelayPlatformSlideStart(void) {
     SELF(Actor)->screen_y = 0;
     if (SYS_TestFlag(g_SceneEventFlags, 40) != 0) {
         Actor_Clear();
@@ -118,7 +120,7 @@ MATCH void Area_RelayPlatformSlideStart(void) {
 }
 
 /* func_801F319C */
-MATCH void Area_RelayPlatformSlideWaitFlag(void) {
+MATCH static void Area_RelayPlatformSlideWaitFlag(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 40)) {
         SELF(Actor)->header.step++;
     }
@@ -126,7 +128,7 @@ MATCH void Area_RelayPlatformSlideWaitFlag(void) {
 }
 
 /* func_801F31F0 */
-MATCH void Area_RelayPlatformSlideMove(void) {
+MATCH static void Area_RelayPlatformSlideMove(void) {
     FIELD(s16, g_Self, 0x30u) += 4;
     if (FIELD(s16, g_Self, 0x30u) >= 0x100) {
         Actor_Clear();
@@ -137,7 +139,7 @@ MATCH void Area_RelayPlatformSlideMove(void) {
 /* Draw the Tidal Caves entrance trail: one textured quad over the actor's cell, queued with its
  * draw mode. */
 /* func_801F3244 */
-MATCH void Area_RelayPlatformDrawSlide(void) {
+MATCH static void Area_RelayPlatformDrawSlide(void) {
     POLY_FT4* prim;
     SVECTOR*  quad;
     SVECTOR*  corner1;
@@ -170,11 +172,11 @@ MATCH void Area_RelayPlatformDrawSlide(void) {
 }
 
 /* func_801F33D0 */
-MATCH void UI_MessageAnswerSelect(void) {
+MATCH static void UI_MessageAnswerSelect(void) {
     WORLD_SELECT_ANSWER_MESSAGE(3, 2);
 }
 
-MATCH void func_801F33F8(void) {
+MATCH static void func_801F33F8(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Game_SetScriptActive();
@@ -189,7 +191,7 @@ MATCH void func_801F3448(void) {
 
 /* Walks the cell grid from the actor along its facing while the cells are empty and sets the script step count from the cells crossed. */
 /* func_801F3460 */
-MATCH void Area_RelayPlatformMarkCell(void) {
+MATCH static void Area_RelayPlatformMarkCell(void) {
     s16 x;
     s16 y;
     s8  offset;
@@ -230,7 +232,7 @@ done:
 /* Reads the cell the lead party member stands on and turns the lead's facing to
  * the direction the cell's event record asks for. */
 /* func_801F35F4 */
-MATCH void Area_RelayPlatformAttachAtLeader(void) {
+MATCH static void Area_RelayPlatformAttachAtLeader(void) {
     u8  col;
     u8  row;
     u8  cell;
@@ -258,7 +260,7 @@ MATCH void Area_RelayPlatformAttachAtLeader(void) {
 }
 
 /* func_801F3768 */
-MATCH void Area_RelayPlatformSetMemberBit(void) {
+MATCH static void Area_RelayPlatformSetMemberBit(void) {
     void* state;
 
     state           = g_Self;
@@ -266,7 +268,7 @@ MATCH void Area_RelayPlatformSetMemberBit(void) {
 }
 
 /* func_801F3790 */
-MATCH void Area_RelayPlatformWaitMemberBit(void) {
+MATCH static void Area_RelayPlatformWaitMemberBit(void) {
     u32 slot = -(((s32)g_CurrentActor - (s32)g_PartyActors) * 0xD79435E5) >> 3;
 
     if (g_ScriptVars[3] != (16 << slot)) {
@@ -276,7 +278,7 @@ MATCH void Area_RelayPlatformWaitMemberBit(void) {
 
 /* Place the current member on the grid: clear its old cell, then mark the cell under the task. */
 /* func_801F3808 */
-MATCH void Area_RelayPlatformPlaceMember(void) {
+MATCH static void Area_RelayPlatformPlaceMember(void) {
     s16 x;
     s16 y;
     u8  index;
@@ -305,7 +307,7 @@ MATCH void Area_RelayPlatformPlaceMember(void) {
 }
 
 /* func_801F39E0 */
-MATCH void Area_RelayPlatformAttachAhead(void) {
+MATCH static void Area_RelayPlatformAttachAhead(void) {
     u8  x;
     u8  y;
     u8  facing;
@@ -351,7 +353,7 @@ static inline s8 Area_SlideCell(s8 x, s8 y) {
 
 /* Walks the cell grid from the actor along its facing up to a wall cell and starts the slide over the cells crossed. */
 /* func_801F3BC0 */
-MATCH void Area_RelayPlatformSlideAhead(void) {
+MATCH static void Area_RelayPlatformSlideAhead(void) {
     s8  x;
     s8  y;
     s8  offset;
@@ -386,7 +388,7 @@ done:
 
 /* Walks the lead party member toward the cell the focus actor faces, then starts
  * a 32-frame move along the step the cell's event record gives. */
-MATCH void func_801F3D3C(void) {
+MATCH static void func_801F3D3C(void) {
     Coord target_x;
     Coord target_y;
     s32   dx;
@@ -538,7 +540,7 @@ MATCH s32 func_801F4140(s32 x, s32 y) {
     return 0;
 }
 
-MATCH void func_801F4510(s32 direction) {
+MATCH static void func_801F4510(s32 direction) {
     u8 row;
     u8 column;
     u8 selection;
@@ -582,7 +584,7 @@ MATCH void func_801F4604(s32 cell_x, s32 cell_y, s32 tile_value) {
     func_801A4BC0(x_right, y_bottom, value);
 }
 
-MATCH void func_801F46A8(void) {
+MATCH static void func_801F46A8(void) {
     s16 i;
     s16 j;
 

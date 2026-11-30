@@ -1,6 +1,8 @@
 /* The party leader run and the leader input routines. */
 #include "engine/game/00/game_00.h"
 
+static void func_801B0C88(void);
+
 /* func_801B00F8 */
 /* Runs the leader's frame: the per-frame helper, the countdown byte, then the mode handler. */
 MATCH void Party_RunLeader(void) {
@@ -258,7 +260,7 @@ MATCH void func_801B0568(void) {
     }
 }
 
-MATCH void func_801B0C88(void) {
+MATCH static void func_801B0C88(void) {
     s32 index;
     s32 total;
     u8  sel;

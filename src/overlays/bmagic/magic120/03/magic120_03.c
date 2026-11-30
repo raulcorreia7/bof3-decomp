@@ -65,7 +65,7 @@ MATCH static void BMagic_WhelpBreathInit(void) {
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[32] = 0;
     g_GfxPalettePending                                           = 1;
     SELF(PartyMember)->param.tick                                 = 0;
-    SELF(PartyMember)->unk_09                                     = 0;
+    SELF(PartyMember)->arg.count                                  = 0;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -121,8 +121,8 @@ MATCH static void BMagic_WhelpBreathStreamStart(void) {
     PartyMember* work;
     s32          angle;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
         Battle_CenterCamera();
@@ -140,9 +140,9 @@ MATCH static void BMagic_WhelpBreathStreamStart(void) {
         work                         = SELF(PartyMember);
         work->param.tick             = 17;
         work->work[2]                = angle;
-        SELF(PartyMember)->unk_09    = 0;
+        SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->timer     = 1;
-        SELF(PartyMember)->unk_04    = 16;
+        SELF(PartyMember)->pick.work = 16;
         SELF(PartyMember)->header.step += 1;
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
@@ -153,8 +153,8 @@ MATCH static void BMagic_WhelpBreathStreamStart(void) {
 MATCH static void BMagic_WhelpBreathStreamGrow(void) {
     u8 counter;
     SELF(PartyMember)->timer += 3;
-    counter                   = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = counter;
+    counter                      = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = counter;
     if ((counter & BYTE_MASK) == 8) {
         g_BattleEffectBattler->param.tick = BMAGIC_WHELP_BREATH_GROWN;
         SELF(PartyMember)->header.step += 1;
@@ -186,12 +186,12 @@ MATCH static void BMagic_WhelpBreathDrawStream(void) {
     for (i = 1; i < SELF(PartyMember)->timer + 1; i++) {
         g_ScratchPad.cells.halves[6] = g_ScratchPad.cells.halves[4];
         g_ScratchPad.cells.halves[7] = g_ScratchPad.cells.halves[5];
-        g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] + FIXED_MUL(rsin(((i + SELF(PartyMember)->unk_09) << 6) & 0xFC0), 352)) & ANGLE_MASK;
+        g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] + FIXED_MUL(rsin(((i + SELF(PartyMember)->arg.count) << 6) & 0xFC0), 352)) & ANGLE_MASK;
         g_ScratchPad.cells.halves[4] += FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), 16);
         g_ScratchPad.cells.halves[5] += FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), 16);
         prim  = GFX_CURSOR(POLY_GT4);
-        inner = ((i - 1 - SELF(PartyMember)->unk_09) & 0x3F) << 6;
-        outer = ((i - SELF(PartyMember)->unk_09) & 0x3F) << 6;
+        inner = ((i - 1 - SELF(PartyMember)->arg.count) & 0x3F) << 6;
+        outer = ((i - SELF(PartyMember)->arg.count) & 0x3F) << 6;
         SetPolyGT4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] + ANGLE_90) & ANGLE_MASK;
@@ -213,12 +213,12 @@ MATCH static void BMagic_WhelpBreathDrawStream(void) {
         prim->y2    = g_ScratchPad.cells.halves[5];
         prim->clut  = GetClut(0, 0x1FA);
         prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100);
-        setUV4(prim, 0x40, i * 8 - SELF(PartyMember)->unk_09 * 16, 0x80, i * 8 - SELF(PartyMember)->unk_09 * 16, 0x40, i * 8 - SELF(PartyMember)->unk_09 * 16 + 8, 0x80,
-               i * 8 - SELF(PartyMember)->unk_09 * 16 + 8);
-        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_04 * 12;
+        setUV4(prim, 0x40, i * 8 - SELF(PartyMember)->arg.count * 16, 0x80, i * 8 - SELF(PartyMember)->arg.count * 16, 0x40, i * 8 - SELF(PartyMember)->arg.count * 16 + 8, 0x80,
+               i * 8 - SELF(PartyMember)->arg.count * 16 + 8);
+        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->pick.work * 12;
         setRGB0(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         setRGB2(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
-        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_04;
+        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->pick.work;
         setRGB1(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         setRGB3(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_GT4));
@@ -244,12 +244,12 @@ MATCH static void BMagic_WhelpBreathDrawStream(void) {
         prim->y3                     = g_ScratchPad.cells.halves[5];
         prim->clut                   = GetClut(0, 0x1FA);
         prim->tpage                  = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100);
-        setUV4(prim, 0, i * 8 - SELF(PartyMember)->unk_09 * 16, 0x40, i * 8 - SELF(PartyMember)->unk_09 * 16, 0, i * 8 - SELF(PartyMember)->unk_09 * 16 + 8, 0x40,
-               i * 8 - SELF(PartyMember)->unk_09 * 16 + 8);
-        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_04 * 12;
+        setUV4(prim, 0, i * 8 - SELF(PartyMember)->arg.count * 16, 0x40, i * 8 - SELF(PartyMember)->arg.count * 16, 0, i * 8 - SELF(PartyMember)->arg.count * 16 + 8, 0x40,
+               i * 8 - SELF(PartyMember)->arg.count * 16 + 8);
+        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->pick.work * 12;
         setRGB1(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         setRGB3(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
-        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_04;
+        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->pick.work;
         setRGB0(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         setRGB2(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_GT4));
@@ -290,7 +290,7 @@ MATCH static void BMagic_WhelpBreathActorStart(void) {
             }
             break;
         case BMAGIC_WHELP_BREATH_ACTOR_LOOP:
-            SELF(PartyMember)->unk_09      = 120;
+            SELF(PartyMember)->arg.count   = 120;
             SELF(PartyMember)->header.step = 2;
             Script_Select(1);
             break;
@@ -298,11 +298,11 @@ MATCH static void BMagic_WhelpBreathActorStart(void) {
             for (i = 0; i < 6; i++) {
                 g_BMagicWhelpBreathPuffAges[i] = 0;
             }
-            SELF(PartyMember)->unk_09      = 0;
+            SELF(PartyMember)->arg.count   = 0;
             SELF(PartyMember)->header.step = 3;
             break;
         case BMAGIC_WHELP_BREATH_ACTOR_SHADE:
-            SELF(PartyMember)->unk_09      = 0;
+            SELF(PartyMember)->arg.count   = 0;
             SELF(PartyMember)->timer       = 80;
             SELF(PartyMember)->header.step = 5;
             break;
@@ -325,8 +325,8 @@ MATCH static void BMagic_WhelpBreathActorLoop(void) {
 
     Script_AnimStepLoop();
     Area_AddGridActor();
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         Effect_Reset();
     }
@@ -338,8 +338,8 @@ MATCH static void BMagic_WhelpBreathPuffsLoop(void) {
     u8 timer;
 
     BMagic_WhelpBreathDrawPuffRows();
-    timer                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 96) {
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }
@@ -351,8 +351,8 @@ MATCH static void BMagic_WhelpBreathPuffsEnd(void) {
     u8 count;
 
     BMagic_WhelpBreathDrawPuffRows();
-    count                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) == 0x70) {
         Effect_Reset();
     }
@@ -364,8 +364,8 @@ MATCH static void BMagic_WhelpBreathShadeFadeIn(void) {
     u8 timer;
 
     BMagic_WhelpBreathDrawShade();
-    timer                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 16) {
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }
@@ -390,8 +390,8 @@ MATCH static void BMagic_WhelpBreathShadeFadeOut(void) {
     u8 count;
 
     BMagic_WhelpBreathDrawShade();
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         Effect_Reset();
     }
@@ -430,7 +430,7 @@ MATCH static void BMagic_WhelpBreathDrawPuffRows(void) {
         }
     }
     for (j = 0; j < 6; j++) {
-        if (j * 3 < SELF(PartyMember)->unk_09) {
+        if (j * 3 < SELF(PartyMember)->arg.count) {
             g_BMagicWhelpBreathPuffAges[j]++;
         }
         if (SELF(PartyMember)->header.step == 3) {
@@ -449,7 +449,7 @@ MATCH static void BMagic_WhelpBreathDrawPuffs(void) {
     s32       z;
 
     for (i = 0; i < 6; i++) {
-        if (i * 3 < SELF(PartyMember)->unk_09 && g_BMagicWhelpBreathPuffAges[i] < 16) {
+        if (i * 3 < SELF(PartyMember)->arg.count && g_BMagicWhelpBreathPuffAges[i] < 16) {
             prim = GFX_CURSOR(POLY_FT4);
             SetPolyFT4(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
@@ -539,7 +539,7 @@ MATCH static void BMagic_WhelpBreathDrawShadeWedge(void) {
     setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(BMAGIC_PHASE_ANGLE(phase)), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(BMAGIC_PHASE_ANGLE(phase)), g_ScratchPad.cells.halves[0]), 0);
     phase = (g_BMagicWhelpBreathShadePhases[SELF(PartyMember)->facing] + 6) & BMAGIC_PHASE_MASK;
     setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(BMAGIC_PHASE_ANGLE(phase)), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(BMAGIC_PHASE_ANGLE(phase)), g_ScratchPad.cells.halves[0]), 0);
-    setRGB0(prim, SELF(PartyMember)->unk_09 * 10 + 1, SELF(PartyMember)->unk_09 * 10 + 1, SELF(PartyMember)->unk_09 * 10 + 1);
+    setRGB0(prim, SELF(PartyMember)->arg.count * 10 + 1, SELF(PartyMember)->arg.count * 10 + 1, SELF(PartyMember)->arg.count * 10 + 1);
     setRGB1(prim, 1, 1, 1);
     setRGB2(prim, 1, 1, 1);
     RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);

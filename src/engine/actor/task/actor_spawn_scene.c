@@ -1,6 +1,8 @@
 /* The scene actor spawn and the toss spawn. */
 #include "engine/game/00/game_00.h"
 
+static s8 func_801ADC98(void);
+
 /* The slot scanner is entered with a0 still holding the caller's argument, so it is reached through a K&R declaration rather than its typed prototype. */
 
 MATCH void Actor_SpawnSceneActor(s8 actor_slot) {
@@ -20,7 +22,7 @@ MATCH void Actor_SpawnSceneActor(s8 actor_slot) {
     }
 }
 
-MATCH s8 func_801ADC98(void) {
+MATCH static s8 func_801ADC98(void) {
     s8 unit;
     s8 scaled;
 

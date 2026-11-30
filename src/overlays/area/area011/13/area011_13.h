@@ -6,6 +6,4 @@
 
 #include "overlays/area/worlds/world00.h"
 
-extern u8 D_801F2D78[];
-
 #endif

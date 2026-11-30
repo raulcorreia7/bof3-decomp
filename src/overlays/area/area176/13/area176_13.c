@@ -61,7 +61,7 @@
 
 #include "overlays/area/shared/func_801F32D8.h"
 
-MATCH void Area_QueueSelectEffect(void) {
+MATCH static void Area_QueueSelectEffect(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 1));
 }
 

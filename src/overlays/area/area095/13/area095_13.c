@@ -1,10 +1,12 @@
 /* area095: one source file; the bytes show no boundary inside this image. */
 #include "area095_13.h"
 
+static void func_801F2F3C(s32 depth, s32 height);
+
 /* area095's code in link order: one translation unit for the whole .text run. */
 
 /* func_801F2C04 */
-MATCH s32 Area_RunStep(void) {
+MATCH static s32 Area_RunStep(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
@@ -23,7 +25,7 @@ MATCH void func_801F2C48(void) {
     }
 }
 
-MATCH void func_801F2D3C(void) {
+MATCH static void func_801F2D3C(void) {
     if ((SYS_TestFlag(g_SceneEventFlags, 34) != 0) || ((SYS_TestFlag(g_SceneEventFlags, 33) != 0) && (g_ScenarioState.scenario_id < 8))) {
         g_AreaSceneMode           = 1;
         SELF(Actor)->pos.z.fixed  = -0x100;
@@ -34,7 +36,7 @@ MATCH void func_801F2D3C(void) {
     }
 }
 
-MATCH void func_801F2DF4(void) {
+MATCH static void func_801F2DF4(void) {
     u8* width;
 
     func_801F2F3C(SELF(Actor)->pos.z.fixed, 0x80);
@@ -52,11 +54,11 @@ MATCH void func_801F2DF4(void) {
 /* Area_SweepDepthStep */
 /* Area_SweepDepthStep */
 /* func_801F2EC0 */
-MATCH void Area_SweepDepthStep(void) {
+MATCH static void Area_SweepDepthStep(void) {
     AREA_DEPTH_SWEEP_STEP(func_801F2F3C);
 }
 
-MATCH void func_801F2F3C(s32 depth, s32 height) {
+MATCH static void func_801F2F3C(s32 depth, s32 height) {
     SVECTOR* quad;
     u8*      prim;
     long     p;
@@ -83,13 +85,13 @@ MATCH void func_801F2F3C(s32 depth, s32 height) {
 
 #include "overlays/area/shared/Area_RewindCursorForSpawnedActorBody.h"
 
-MATCH void func_801F30E8(void) {
+MATCH static void func_801F30E8(void) {
     AREA_REWIND_CURSOR_FOR_SPAWNED_ACTOR_BODY();
 }
 
 /* Spawns the area's object on the first free spawned-actor row and sets the
  * event flag for the region it stands in. */
-MATCH void func_801F31F8(void) {
+MATCH static void func_801F31F8(void) {
     /* kept: area096 func_801F3188 has the same body over the same engine globals; the spawn step is per area. */
     u8 index;
 
@@ -120,7 +122,7 @@ MATCH void func_801F31F8(void) {
 
 #include "overlays/area/shared/Area_StepToGround.h"
 
-MATCH void func_801F336C(void) {
+MATCH static void func_801F336C(void) {
     Actor* work;
     s32    steps;
     s32    x;
@@ -133,7 +135,7 @@ MATCH void func_801F336C(void) {
 
 #include "overlays/area/shared/Area_StartDirectionalScript.h"
 
-MATCH void func_801F351C(void) {
+MATCH static void func_801F351C(void) {
     Actor* actor = SELF(Actor);
 
     if (COORD_INT(actor->pos.y) == 58) {
@@ -152,7 +154,7 @@ MATCH void func_801F351C(void) {
 }
 
 /* func_801F35A4 */
-MATCH void Area_ToggleCellCode(void) {
+MATCH static void Area_ToggleCellCode(void) {
     if ((Area_CellGetCode(65, 57) & BYTE_MASK) == 0) {
         Area_CellSetCode(65, 57, 0x10);
     } else {

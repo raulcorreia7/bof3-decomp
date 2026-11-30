@@ -23,8 +23,8 @@ MATCH static void BMagic_ThundrStrikeStart(void) {
     battler                   = g_BattleEffectBattler;
     task                      = SELF(PartyMember);
     WorldPos_Copy(&task->pos, &battler->pos);
-    task->param.tick          = 0;
-    SELF(PartyMember)->unk_09 = 0;
+    task->param.tick             = 0;
+    SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->header.mode++;
     Battle_SelectActiveBattlerScript(12, 2);
     func_801EF490();
@@ -41,8 +41,8 @@ MATCH static void BMagic_ThundrStrikeStart(void) {
     parent                             = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
     g_BattleEffects[slot].target.party = parent;
-    g_BattleEffects[slot].unk_03       = SELF(PartyMember)->unk_03;
-    g_BattleEffects[slot].unk_04       = SELF(PartyMember)->unk_04;
+    g_BattleEffects[slot].unk_03       = SELF(PartyMember)->sub.step;
+    g_BattleEffects[slot].unk_04       = SELF(PartyMember)->pick.variant;
     SELF(PartyMember)->param.tick++;
     g_BattleEffectBattler->header.flags |= ACTOR_FLAG_HIDDEN;
     g_Battle.flags |= BATTLE_STATE_DAMAGE_APPLIED;
@@ -60,9 +60,9 @@ MATCH static void BMagic_ThundrStrikeTint(void) {
 
     if (SELF(PartyMember)->param.tick < 2) {
         BMAGIC_SELECT_TARGET_BATTLER();
-        SELF(PartyMember)->unk_5D = D_801EFE10[SELF(PartyMember)->unk_04 * 3];
-        SELF(PartyMember)->unk_5E = D_801EFE11[SELF(PartyMember)->unk_04 * 3];
-        SELF(PartyMember)->unk_5F = D_801EFE12[SELF(PartyMember)->unk_04 * 3];
+        SELF(PartyMember)->unk_5D = D_801EFE10[SELF(PartyMember)->pick.variant * 3];
+        SELF(PartyMember)->unk_5E = D_801EFE11[SELF(PartyMember)->pick.variant * 3];
+        SELF(PartyMember)->unk_5F = D_801EFE12[SELF(PartyMember)->pick.variant * 3];
         GFX_PaletteFreeFadeTarget(battler);
         SELF(PartyMember)->timer = GFX_PaletteAllocFade(battler, (s8)SELF(PartyMember)->unk_5D, (s8)SELF(PartyMember)->unk_5E, (s8)SELF(PartyMember)->unk_5F, 0);
         Battle_SelectActiveBattlerScript(4, 0);
@@ -81,12 +81,12 @@ MATCH static void BMagic_ThundrStrikeHit(void) {
     u16 cue;
 
     if (SELF(PartyMember)->param.tick == 0) {
-        cue = D_801EFE40[SELF(PartyMember)->unk_04];
+        cue = D_801EFE40[SELF(PartyMember)->pick.variant];
         if (cue != 0) {
             SND_SEQueueSelection(cue);
         }
         Battle_MarkDamaged(g_Battle.target_selector);
-        SELF(PartyMember)->unk_09 = 0;
+        SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->header.mode++;
     }
 }
@@ -96,9 +96,9 @@ MATCH static void BMagic_ThundrStrikeFade(void) {
     PartyMember* battler;
     u8           selector;
 
-    if (SELF(PartyMember)->unk_09 < 12) {
+    if (SELF(PartyMember)->arg.count < 12) {
         Effect_DrawScreenFade();
-        SELF(PartyMember)->unk_09 += 4;
+        SELF(PartyMember)->arg.count += 4;
     }
     if ((s8)SELF(PartyMember)->unk_5D != 0) {
         SELF(PartyMember)->unk_5D -= 2;
@@ -141,54 +141,54 @@ MATCH static void BMagic_ThundrStrikeEnd(void) {
 MATCH static void func_801EF490(void) {
     switch (g_Battle.action_id) {
         case ABILITY_THUNDER_STRIKE:
-            SELF(PartyMember)->unk_03 = 0;
-            SELF(PartyMember)->unk_04 = 0;
+            SELF(PartyMember)->sub.step     = 0;
+            SELF(PartyMember)->pick.variant = 0;
             break;
         case ABILITY_FLAME_STRIKE:
-            SELF(PartyMember)->unk_03 = 1;
-            SELF(PartyMember)->unk_04 = 1;
+            SELF(PartyMember)->sub.step     = 1;
+            SELF(PartyMember)->pick.variant = 1;
             break;
         case ABILITY_MIND_FLAY:
-            SELF(PartyMember)->unk_03 = 0;
-            SELF(PartyMember)->unk_04 = 2;
+            SELF(PartyMember)->sub.step     = 0;
+            SELF(PartyMember)->pick.variant = 2;
             break;
         case ABILITY_WIND_STRIKE:
-            SELF(PartyMember)->unk_03 = 1;
-            SELF(PartyMember)->unk_04 = 3;
+            SELF(PartyMember)->sub.step     = 1;
+            SELF(PartyMember)->pick.variant = 3;
             break;
         case ABILITY_FROST_STRIKE:
-            SELF(PartyMember)->unk_03 = 0;
-            SELF(PartyMember)->unk_04 = 4;
+            SELF(PartyMember)->sub.step     = 0;
+            SELF(PartyMember)->pick.variant = 4;
             break;
         case ABILITY_PYROKINESIS:
-            SELF(PartyMember)->unk_03 = 1;
-            SELF(PartyMember)->unk_04 = 5;
+            SELF(PartyMember)->sub.step     = 1;
+            SELF(PartyMember)->pick.variant = 5;
             break;
         case ABILITY_HOLY_STRIKE:
-            SELF(PartyMember)->unk_03 = 0;
-            SELF(PartyMember)->unk_04 = 6;
+            SELF(PartyMember)->sub.step     = 0;
+            SELF(PartyMember)->pick.variant = 6;
             break;
         /* FAKE: retail bounds the compare tree above ABILITY_HOLY_STRIKE, so one id there shares the default body; the bytes do not say which id, ABILITY_DEMONBANE is the nearest. */
         case ABILITY_DEMONBANE:
         default:
-            SELF(PartyMember)->unk_03 = 0;
-            SELF(PartyMember)->unk_04 = 7;
+            SELF(PartyMember)->sub.step     = 0;
+            SELF(PartyMember)->pick.variant = 7;
             break;
         case ABILITY_FLAME_CLAW:
-            SELF(PartyMember)->unk_03 = 1;
-            SELF(PartyMember)->unk_04 = 8;
+            SELF(PartyMember)->sub.step     = 1;
+            SELF(PartyMember)->pick.variant = 8;
             break;
         case ABILITY_FROST_CLAW:
-            SELF(PartyMember)->unk_03 = 1;
-            SELF(PartyMember)->unk_04 = 9;
+            SELF(PartyMember)->sub.step     = 1;
+            SELF(PartyMember)->pick.variant = 9;
             break;
         case ABILITY_THUNDER_CLAW:
-            SELF(PartyMember)->unk_03 = 1;
-            SELF(PartyMember)->unk_04 = 10;
+            SELF(PartyMember)->sub.step     = 1;
+            SELF(PartyMember)->pick.variant = 10;
             break;
         case ABILITY_SHINING_CLAW:
-            SELF(PartyMember)->unk_03 = 1;
-            SELF(PartyMember)->unk_04 = 11;
+            SELF(PartyMember)->sub.step     = 1;
+            SELF(PartyMember)->pick.variant = 11;
             break;
     }
 }
@@ -219,8 +219,8 @@ MATCH static void BMagic_ThundrStrikeCopyPlay(void) {
     u8 counter;
 
     Script_AnimStepOnce();
-    counter                   = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = counter;
+    counter                      = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = counter;
     if (!(counter & BYTE_MASK)) {
         if (g_Battle.action_id > 0x84) {
             Battle_PlayActiveBattlerSE(2, 4);
@@ -254,7 +254,7 @@ MATCH static void BMagic_ThundrStrikePlaceAtActor(void) {
     work->pos.z.fixed         = g_Battle.selected_actor->pos.z.fixed + 0x800000;
     SELF(PartyMember)->unk_25 = 0x1D;
     SELF(PartyMember)->unk_26 = 0;
-    if (SELF(PartyMember)->unk_03 != 0) {
+    if (SELF(PartyMember)->sub.step != 0) {
         SELF(PartyMember)->unk_27 = 0x1A;
         SELF(PartyMember)->unk_28 = 1;
         SELF(PartyMember)->unk_24 = 0;
@@ -272,17 +272,17 @@ MATCH static void BMagic_ThundrStrikePlaceAtActor(void) {
     SELF(PartyMember)->unk_2C.value = 0;
     SELF(PartyMember)->unk_2B       = 1;
     Script_Select(0);
-    SELF(PartyMember)->unk_09 = D_801EFE34[SELF(PartyMember)->unk_04];
+    SELF(PartyMember)->arg.work = D_801EFE34[SELF(PartyMember)->pick.variant];
     SELF(PartyMember)->header.step += 1;
 }
 
 MATCH static void func_801EFD84(void) {
     u8 count;
 
-    count = SELF(PartyMember)->unk_09;
+    count = SELF(PartyMember)->arg.count;
     if (count != 0) {
         count -= 1;
-        SELF(PartyMember)->unk_09 = count;
+        SELF(PartyMember)->arg.count = count;
         if (!(count & BYTE_MASK)) {
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         }

@@ -88,7 +88,7 @@ MATCH static void BMagic_BoneDartShaftStart(void) {
     SELF(PartyMember)->unk_2C.value     = 0;
     SELF(PartyMember)->unk_2B           = 1;
     Script_Select(0);
-    SELF(PartyMember)->unk_09 = 0;
+    SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -115,7 +115,7 @@ MATCH static void BMagic_BoneDartShaftFly(void) {
         SELF(PartyMember)->work[0] = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
         work                       = SELF(PartyMember);
         work->work[2]              = 0x40;
-        work->unk_09               = 16;
+        work->arg.count            = 16;
         work->work[5]              = -8;
         SELF(PartyMember)->header.step += 1;
     }
@@ -138,10 +138,10 @@ MATCH static void BMagic_BoneDartShaftBounce(void) {
     angle = (rcos(SELF(PartyMember)->work[0]) << 13) >> 12;
     task  = SELF(PartyMember);
     task->pos.y.fixed += angle;
-    count         = task->unk_09 - 1;
-    task->unk_09  = count;
-    dz            = task->work[2] + task->work[5];
-    task->work[2] = dz;
+    count           = task->arg.count - 1;
+    task->arg.count = count;
+    dz              = task->work[2] + task->work[5];
+    task->work[2]   = dz;
     COORD_INT(task->pos.z) += dz;
     if (count == 0) {
         SELF(PartyMember)->header.step++;
@@ -184,7 +184,7 @@ MATCH static void BMagic_BoneDartShadowStart(void) {
     SELF(PartyMember)->unk_2C.value = 0;
     SELF(PartyMember)->unk_2B       = 0;
     Script_Select(0U);
-    SELF(PartyMember)->unk_09 = 0;
+    SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->header.step += 1;
 }
 

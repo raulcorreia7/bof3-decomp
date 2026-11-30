@@ -3,12 +3,12 @@
 #include "menu/save_data.h"
 
 /* func_801F2C80 */
-MATCH void Area_DesertCampTintRun(void) {
+MATCH static void Area_DesertCampTintRun(void) {
     SYS_DISPATCH_BYTE(g_AreaDesertCampTintModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2CC4 */
-MATCH void Area_DesertCampTintStart(void) {
+MATCH static void Area_DesertCampTintStart(void) {
     Actor* work;
 
     work                     = SELF(Actor);
@@ -20,7 +20,7 @@ MATCH void Area_DesertCampTintStart(void) {
 }
 
 /* func_801F2D00 */
-MATCH void Area_DesertCampTintBrighten(void) {
+MATCH static void Area_DesertCampTintBrighten(void) {
     u8 mode;
 
     ACTOR_COUNT_DOWN(SELF(Actor), mode, timer);
@@ -36,7 +36,7 @@ MATCH void Area_DesertCampTintBrighten(void) {
 }
 
 /* func_801F2DBC */
-MATCH void Area_DesertCampTintWaitMessage(void) {
+MATCH static void Area_DesertCampTintWaitMessage(void) {
     u8* state;
 
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -48,7 +48,7 @@ MATCH void Area_DesertCampTintWaitMessage(void) {
 }
 
 /* func_801F2E14 */
-MATCH void Area_DrawScreenTintOp(void) {
+MATCH static void Area_DrawScreenTintOp(void) {
     Area_DrawScreenTint();
 }
 
@@ -59,14 +59,14 @@ MATCH void Area_DrawScreenTint(void) {
 }
 
 /* func_801F2F18 */
-MATCH void Area_AnswerSelectMessage(void) {
+MATCH static void Area_AnswerSelectMessage(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0xFFFF, 0x68);
 }
 
 #include "overlays/area/shared/Area_SceneResumeAfterMessage.h"
 
 /* func_801F2F94 */
-MATCH void Area_AnswerPickRecordPair(void) {
+MATCH static void Area_AnswerPickRecordPair(void) {
     Actor* record;
 
     record = g_ScriptWorkRecord;
@@ -79,18 +79,18 @@ MATCH void Area_AnswerPickRecordPair(void) {
 }
 
 /* func_801F2FEC */
-MATCH void Area_AnswerSelectMessage_801F2FEC(void) {
+MATCH static void Area_AnswerSelectMessage_801F2FEC(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0xFFFF, 0x6C);
 }
 
 #include "overlays/area/shared/WorldMap_SelectEventStep.h"
 
 /* func_801F3014 */
-MATCH void Area_RunSelectEventStep(void) {
+MATCH static void Area_RunSelectEventStep(void) {
     WorldMap_SelectEventStep();
 }
 
-MATCH void func_801F3054(void) {
+MATCH static void func_801F3054(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 1) {
         Scene_StartEvent(0x35, 0x1E);
@@ -103,7 +103,11 @@ MATCH void func_801F3054(void) {
 
 #include "overlays/area/shared/Area_CloseTalk.h"
 
-MATCH void func_801F3130(void) {
+static void func_801F3AB0(void);
+static u16  Area_SelectIndexedEntry(s32 base, s32 character_id, s32 row, s32 mode);
+static void func_801F39AC(void);
+
+MATCH static void func_801F3130(void) {
     Actor* work;
 
     Game_SetScriptActive();
@@ -116,7 +120,7 @@ MATCH void func_801F3130(void) {
 }
 
 /* func_801F31A0 */
-MATCH void Area_RunSubStep(void) {
+MATCH static void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F41D0 + 0xC, SELF(Actor)->work[1]);
 }
 
@@ -133,7 +137,7 @@ MATCH void func_801F31E4(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH void func_801F3278(void) {
+MATCH static void func_801F3278(void) {
     Actor* scratch;
     Actor* work;
     Actor* check;
@@ -170,7 +174,7 @@ MATCH void func_801F3278(void) {
     }
 }
 
-MATCH void func_801F3320(void) {
+MATCH static void func_801F3320(void) {
     Actor* scratch;
     Actor* work;
     Actor* check;
@@ -302,7 +306,7 @@ MATCH void func_801F33C8(void) {
 #include "overlays/area/shared/Area_StartEntryEvent.h"
 
 /* func_801F3658 */
-MATCH u8 Area_DesertCampFirstStartEntryEvent35(s32 x, s32 y) {
+MATCH static u8 Area_DesertCampFirstStartEntryEvent35(s32 x, s32 y) {
     AREA_START_ENTRY_EVENT(0x35);
 }
 
@@ -348,11 +352,11 @@ MATCH u16 func_801F37AC(u8 character_id) {
 #include "overlays/area/shared/Area_IndexedEntry.h"
 
 /* func_801F3924 */
-MATCH u16 Area_SelectIndexedEntry(s32 base, s32 character_id, s32 row, s32 mode) {
+MATCH static u16 Area_SelectIndexedEntry(s32 base, s32 character_id, s32 row, s32 mode) {
     AREA_INDEXED_ENTRY(D_801F4290, D_801F4260);
 }
 
-MATCH void func_801F3964(void) {
+MATCH static void func_801F3964(void) {
     if (g_ScenarioState.scenario_id == 0xE) {
         if (SYS_TestFlag(g_SceneFlags, 5)) {
             return;
@@ -361,7 +365,7 @@ MATCH void func_801F3964(void) {
     func_801F39AC();
 }
 
-MATCH void func_801F39AC(void) {
+MATCH static void func_801F39AC(void) {
     u8* flags;
     u8  fatigue;
     u8  mode;
@@ -398,7 +402,7 @@ MATCH void func_801F39AC(void) {
     }
 }
 
-MATCH void func_801F3AB0(void) {
+MATCH static void func_801F3AB0(void) {
     s32        count;
     s32        dest_off;
     Character* src_base;

@@ -70,37 +70,8 @@ extern u8  D_801F6B6C;
 extern u8  D_801F6B70;
 extern u8  D_801F6B74;
 
-void func_801F30E8(s16 x0, s16 y0, s16 x1, s16 y1);
-/* func_801F3198 */
-void GFX_AddBlendDrawMode(u8 blend_mode);
-/* func_801F31EC */
-void Area_LighthouseDrawPanel();
 /* The spin-step draw reads six arguments from its two callers; the shared area.h cannot carry it
  * because three other images give Area_LighthouseTraceShift no arguments. */
-/* func_801F35E0 */
-s16  Area_LighthouseTraceShift(s32 origin_x, s32 origin_y, s16 scroll_x, s16 scroll_y, s16 radius, s16 focus_x);
-/* func_801F3778 */
-void Area_LighthouseDrawTraceLines(u8 count, Pos2* current, RECT* rect);
-/* func_801F3898 */
-void Area_DrawLine(Pos2 first, Pos2 second, u8 shade);
-/* func_801F3B48 */
-void Area_LighthousePlotPoint(Pos2* pos, u8 shade);
-/* func_801F3BC4 */
-void Area_LighthouseFillRect(s16 x, s16 y, s16 w, s16 h);
-/* func_801F3CB8 */
-void Area_LighthouseTrailStart(void);
-/* func_801F41B4 */
-void Area_LighthouseTrailClear(void);
-
-void Actor_InitSlot(s32 type);
-/* func_801F462C */
-void Area_LighthouseDrawFan(s32* pos, s16 radius, u8 center_shade, u8 rim_shade);
-
-/* func_801F529C */
-void Area_PaletteCopyRow(s32 src_x, s32 src_y, s32 dest_x, s32 dest_y);
-
-/* func_801F54B8 */
-extern void Area_LighthouseSlideDraw(void);
 
 /* The resident scenario dispatcher that runs the motion helper the scratchpad work byte 0x04 selects. */
 s8 func_801FD34C(ScriptState* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags);

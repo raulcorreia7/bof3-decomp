@@ -4,9 +4,9 @@ MATCH static void Effect_CountUpAndEndAt136(void) {
     u8 counter;
 
     SELF(PartyMember)->param.tick += 1;
-    SELF(PartyMember)->unk_04 -= 1;
-    counter                   = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = counter;
+    SELF(PartyMember)->pick.work -= 1;
+    counter                      = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = counter;
     if ((counter & BYTE_MASK) == 0x88) {
         BATTLE_ACTIVE_WORK->param.tick = 0xFF;
         Effect_Reset();

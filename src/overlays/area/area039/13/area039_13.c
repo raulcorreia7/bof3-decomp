@@ -2,7 +2,7 @@
 #include "area039_13.h"
 
 /* func_801F2C04 */
-MATCH s32 Area_RunSubStep(void) {
+MATCH static s32 Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F4C10, SELF(Actor)->work[1]);
 }
 
@@ -29,7 +29,7 @@ MATCH void func_801F2C88(void) {
 #include "overlays/area/shared/Area_SetCameraZOffset.h"
 #include "overlays/area/shared/Area_ResetCameraOffsetZ.h"
 
-MATCH void func_801F2D54(void) {
+MATCH static void func_801F2D54(void) {
     s32 slot = Actor_FindFreeSpawned() & BYTE_MASK;
 
     if (slot != GAME_NONE) {
@@ -42,48 +42,48 @@ MATCH void func_801F2D54(void) {
 }
 
 /* func_801F2DE4 */
-MATCH void Area_ClearCellCodes(void) {
+MATCH static void Area_ClearCellCodes(void) {
     Area_CellSetCode(67, 54, 0);
     Area_CellSetCode(68, 54, 0);
 }
 
 /* func_801F2E1C */
-MATCH void Area_SetCellCodes(void) {
+MATCH static void Area_SetCellCodes(void) {
     Area_CellSetCode(88, 13, 0x51);
     Area_CellSetCode(89, 13, 0x51);
 }
 
 /* func_801F2E54 */
-MATCH void Area_SetCellCodes_801F2E54(void) {
+MATCH static void Area_SetCellCodes_801F2E54(void) {
     Area_CellSetCode(88, 13, 0x50);
     Area_CellSetCode(89, 13, 0x50);
 }
 
 /* func_801F2E8C */
-MATCH void Area_DoNothing(void) {
+MATCH static void Area_DoNothing(void) {
 }
 
 /* func_801F2E94 */
-MATCH void Area_DoNothing_801F2E94(void) {
+MATCH static void Area_DoNothing_801F2E94(void) {
 }
 
 /* func_801F2E9C */
-MATCH void Area_PauseBGM(void) {
+MATCH static void Area_PauseBGM(void) {
     SND_BGMPause(g_SndBGMId);
 }
 
 /* func_801F2EC4 */
-MATCH void Area_PlayMusic(void) {
+MATCH static void Area_PlayMusic(void) {
     SND_BGMPlay(0xA3, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
 }
 
 /* func_801F2EEC */
-MATCH void Area_LockScroll(void) {
+MATCH static void Area_LockScroll(void) {
     g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
 }
 
 /* func_801F2F0C */
-MATCH void Area_GivePassport(void) {
+MATCH static void Area_GivePassport(void) {
     s32 index;
     u8* item;
 
@@ -101,11 +101,11 @@ MATCH void Area_GivePassport(void) {
 }
 
 /* func_801F2F68 */
-MATCH void Area_FadeOutMusic(void) {
+MATCH static void Area_FadeOutMusic(void) {
     SND_SeqFadeOut(0U, 0, 4, 30);
 }
 
-MATCH void func_801F2F94(void) {
+MATCH static void func_801F2F94(void) {
     if (g_PartyFieldOrder[0] == 4) {
         g_ScriptVars[1] = 0;
         return;

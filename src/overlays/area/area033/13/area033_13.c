@@ -3,7 +3,7 @@
 
 #include "overlays/area/shared/UI_MessageClearOnCancel.h"
 
-MATCH void func_801F2C38(void) {
+MATCH static void func_801F2C38(void) {
     func_801A4BC0(58, 28, 0);
     func_801A4BC0(59, 28, 0);
     func_801A4BC0(58, 29, 0);
@@ -15,7 +15,7 @@ MATCH void func_801F2C38(void) {
 }
 
 /* func_801F2CD0 */
-MATCH void Area_ClearCellCodes(void) {
+MATCH static void Area_ClearCellCodes(void) {
     Area_CellSetCode(17, 21, 0);
     Area_CellSetCode(17, 22, 0);
     Area_CellSetCode(18, 22, 0);
@@ -29,9 +29,9 @@ MATCH void func_801F2E20(void) {
     s32 scaled;
     u8* scratch;
 
-    scaled = g_Game.members[0].work[0] * g_Game.members[0].unk_09;
+    scaled = g_Game.members[0].work[0] * g_Game.members[0].arg.count;
     x      = FIX_INT(g_Game.members[0].pos.x.fixed + scaled);
-    y      = FIX_INT(g_Game.members[0].pos.y.fixed + g_Game.members[0].work[1] * g_Game.members[0].unk_09);
+    y      = FIX_INT(g_Game.members[0].pos.y.fixed + g_Game.members[0].work[1] * g_Game.members[0].arg.count);
 
     scratch                 = SELF(u8);
     *(s32*)(scratch + 0x0C) = x;

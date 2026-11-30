@@ -2,7 +2,7 @@
 #include "area061_13.h"
 
 /* func_801F2C04 */
-MATCH s32 Area_AnswerMasterApprenticeOffer(void) {
+MATCH static s32 Area_AnswerMasterApprenticeOffer(void) {
     s8 sel;
 
     sel = g_UIMessageChoice;
@@ -16,27 +16,27 @@ MATCH s32 Area_AnswerMasterApprenticeOffer(void) {
 }
 
 /* func_801F2C50 */
-MATCH void Area_AnswerMasterSubStep3(void) {
+MATCH static void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
 /* func_801F2C80 */
-MATCH void Area_AnswerMasterSubStep5(void) {
+MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }
 
 /* func_801F2CB0 */
-MATCH void Area_AnswerMasterComeBackStronger(void) {
+MATCH static void Area_AnswerMasterComeBackStronger(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA061_MASTER_COME_BACK_STRONGER);
 }
 
 /* func_801F2CF4 */
-MATCH void Area_AnswerMasterComeBackStronger_801F2CF4(void) {
+MATCH static void Area_AnswerMasterComeBackStronger_801F2CF4(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA061_MASTER_COME_BACK_STRONGER);
 }
 
 /* func_801F2D38 */
-MATCH s32 Area_StartMasterEvent(void) {
+MATCH static s32 Area_StartMasterEvent(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = 4;
     g_SceneEventState.selection = 1;

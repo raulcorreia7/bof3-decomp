@@ -1,6 +1,12 @@
 /* The encounter build, pick, roll and placement of party and enemies. */
 #include "engine/game/00/game_00.h"
 
+static bool func_801C6DCC(void);
+static bool func_801C6658(s32 table_index, s32 table_slot, s32 entry_index, s32 selection);
+static s32  func_801C6888(s32 entity_index);
+static s32  func_801C69C8(s32 record_index);
+static bool func_801C6EE0(s32 entry_count, s32 pos_x, s32 pos_y, s32 reach);
+
 MATCH s32 Area_EncounterBuild(u8 work_mode, s32 work_index) {
     s32 result;
     /* FAKE: both loops' counter; retail keeps it in s2 while the record pointers take s1/s0 (allocation only, no source shape reached it). */
@@ -155,7 +161,7 @@ MATCH bool Area_EncounterPlaceParty(void) {
     return 1;
 }
 
-MATCH bool func_801C6658(s32 table_index, s32 table_slot, s32 entry_index, s32 selection) {
+MATCH static bool func_801C6658(s32 table_index, s32 table_slot, s32 entry_index, s32 selection) {
     u8* entry;
     s32 arg2b;
     s32 index;
@@ -233,7 +239,7 @@ MATCH bool func_801C6658(s32 table_index, s32 table_slot, s32 entry_index, s32 s
     return 0;
 }
 
-MATCH s32 func_801C6888(s32 entity_index) {
+MATCH static s32 func_801C6888(s32 entity_index) {
     s32 base_x;
     s32 base_y;
     u8  half;
@@ -264,7 +270,7 @@ loop:
             BYTE_MASK) != 0;
 }
 
-MATCH s32 func_801C69C8(s32 record_index) {
+MATCH static s32 func_801C69C8(s32 record_index) {
     s32           index;
     FormationPos* slot;
     s32           mode;
@@ -387,7 +393,7 @@ MATCH bool Area_EncounterPlaceEnemies(void) {
     return D_801CD8C4 != 0;
 }
 
-MATCH bool func_801C6DCC(void) {
+MATCH static bool func_801C6DCC(void) {
     s16             outer;
     s16             inner;
     u8              flag;
@@ -422,7 +428,7 @@ MATCH bool func_801C6DCC(void) {
     return D_801CD8C4 != 0;
 }
 
-MATCH bool func_801C6EE0(s32 entry_count, s32 pos_x, s32 pos_y, s32 reach) {
+MATCH static bool func_801C6EE0(s32 entry_count, s32 pos_x, s32 pos_y, s32 reach) {
     s32             index;
     s32             count;
     s32             probe_reach;

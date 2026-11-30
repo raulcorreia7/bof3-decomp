@@ -5,8 +5,8 @@ MATCH static void BMagic_RingBandShrink(void) {
 
     SELF(PartyMember)->param.tick += 1;
     SELF(PartyMember)->timer += 2;
-    counter                   = SELF(PartyMember)->unk_09 - 2;
-    SELF(PartyMember)->unk_09 = counter;
+    counter                      = SELF(PartyMember)->arg.count - 2;
+    SELF(PartyMember)->arg.count = counter;
     if ((counter & BYTE_MASK) == BMAGIC_RING_BAND_SHRINK_LIMIT) {
         SELF(PartyMember)->header.mode += 1;
     }

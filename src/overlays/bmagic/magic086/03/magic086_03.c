@@ -33,7 +33,7 @@ MATCH static void BMagic_BarrierStart(void) {
     COORD_INT(g_BattleEffects[slot].pos.z) = COORD_INT(SELF(PartyMember)->pos.z);
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -44,8 +44,8 @@ MATCH static void BMagic_BarrierTint(void) {
     battler = g_Battle.selected_actor;
     if (SELF(PartyMember)->param.tick == 1) {
         GFX_PaletteFreeFadeTarget(battler);
-        SELF(PartyMember)->timer  = GFX_PaletteAllocFade(battler, 1, 1, 1, 0);
-        SELF(PartyMember)->unk_09 = 0x10;
+        SELF(PartyMember)->timer     = GFX_PaletteAllocFade(battler, 1, 1, 1, 0);
+        SELF(PartyMember)->arg.count = 0x10;
         SELF(PartyMember)->header.mode += 1;
     }
 }
@@ -97,9 +97,9 @@ MATCH static void BMagic_BarrierDiscRun(void) {
 
 /* func_801EF334 */
 MATCH static void BMagic_BarrierDiscGrow(void) {
-    SELF(PartyMember)->unk_09 += 1;
+    SELF(PartyMember)->arg.count += 1;
     SELF(PartyMember)->timer += 1;
-    if (SELF(PartyMember)->unk_09 == 0x10) {
+    if (SELF(PartyMember)->arg.count == 0x10) {
         BMagic_NextStep();
     }
 }
@@ -119,8 +119,8 @@ MATCH static void BMagic_BarrierDiscWait(void) {
 MATCH static void func_801EF3E0(void) {
     u8 timer;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         Effect_Reset();
     }
@@ -150,8 +150,8 @@ MATCH static void BMagic_BarrierDiscDraw(void) {
         g_ScratchPadVectors[0].vz = 0;
         prim                      = GFX_BeginPolyG3(1);
         RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
-        setRGB0(prim, SELF(PartyMember)->unk_09 * 6, SELF(PartyMember)->unk_09 * 6, SELF(PartyMember)->unk_09 * 4);
-        setRGB1(prim, SELF(PartyMember)->unk_09 * 4, SELF(PartyMember)->unk_09 * 4, SELF(PartyMember)->unk_09 * 2);
+        setRGB0(prim, SELF(PartyMember)->arg.count * 6, SELF(PartyMember)->arg.count * 6, SELF(PartyMember)->arg.count * 4);
+        setRGB1(prim, SELF(PartyMember)->arg.count * 4, SELF(PartyMember)->arg.count * 4, SELF(PartyMember)->arg.count * 2);
         setRGB2(prim, prim->r1, prim->g1, prim->b1);
         GFX_AddPrim(BMAGIC_LAYER_BEHIND_BATTLERS, sizeof(POLY_G3));
     }
@@ -171,8 +171,8 @@ MATCH static void func_801EF7D4(void) {
     u8 count;
 
     SELF(PartyMember)->timer += 1;
-    count                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) == 0x18) {
         g_BattleEffectBattler->param.tick = 1;
         SELF(PartyMember)->header.step += 1;
@@ -188,9 +188,9 @@ MATCH static void func_801EF850(void) {
 #include "overlays/bmagic/shared/Effect_CountDownTickerAndStep.h"
 
 MATCH static void func_801EF8EC(void) {
-    SELF(PartyMember)->unk_09 -= 1;
+    SELF(PartyMember)->arg.count -= 1;
     SELF(PartyMember)->timer -= 1;
-    if (SELF(PartyMember)->unk_09 == 0x10) {
+    if (SELF(PartyMember)->arg.count == 0x10) {
         g_BattleEffectBattler->param.tick = 2;
         SELF(PartyMember)->header.step += 1;
     }
@@ -200,9 +200,9 @@ MATCH static void func_801EF974(void) {
     u8 count;
     u8 timer_next;
 
-    count = SELF(PartyMember)->unk_09;
+    count = SELF(PartyMember)->arg.count;
     if (count != 0) {
-        SELF(PartyMember)->unk_09 = count - 1;
+        SELF(PartyMember)->arg.count = count - 1;
     }
     timer_next               = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer = timer_next;
@@ -230,9 +230,9 @@ MATCH static void func_801EF9E0(void) {
     if (SELF(PartyMember)->header.step != 0) {
         D_1F800000_WORD[0] = 0xC0;
     } else {
-        D_1F800000_WORD[0] = SELF(PartyMember)->unk_09 * 12;
+        D_1F800000_WORD[0] = SELF(PartyMember)->arg.count * 12;
     }
-    D_1F800000_WORD[1] = SELF(PartyMember)->unk_09 * 14;
+    D_1F800000_WORD[1] = SELF(PartyMember)->arg.count * 14;
     D_1F800000_WORD[3] = SELF(PartyMember)->timer << 4;
     spark              = g_FrameCount & 7;
     next               = (g_FrameCount + 1) & 7;
@@ -273,8 +273,8 @@ MATCH static void func_801EF9E0(void) {
         if ((i & 7) == spark || (i & 7) == next || SELF(PartyMember)->header.step == 0) {
             setRGB0(prim, 1, 1, 1);
             setRGB1(prim, 1, 1, 1);
-            setRGB2(prim, SELF(PartyMember)->unk_09 * 2, SELF(PartyMember)->unk_09 * 2, SELF(PartyMember)->unk_09);
-            setRGB3(prim, SELF(PartyMember)->unk_09 * 2, SELF(PartyMember)->unk_09 * 2, SELF(PartyMember)->unk_09);
+            setRGB2(prim, SELF(PartyMember)->arg.count * 2, SELF(PartyMember)->arg.count * 2, SELF(PartyMember)->arg.count);
+            setRGB3(prim, SELF(PartyMember)->arg.count * 2, SELF(PartyMember)->arg.count * 2, SELF(PartyMember)->arg.count);
             GFX_AddPrim(BMAGIC_LAYER_BEHIND_BATTLERS, sizeof(POLY_G4));
         } else {
             setRGB0(prim, 1, 1, 1);
@@ -297,8 +297,8 @@ MATCH static void func_801F0038(void) {
 MATCH static void func_801F0100(void) {
     u8 count;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         SELF(PartyMember)->work[2] = 0x20;
         SELF(PartyMember)->work[5] = -1;

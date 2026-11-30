@@ -20,7 +20,7 @@ MATCH static void BMagic_CelerityApply(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b--;
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         GFX_PaletteFreeFadeTarget(g_Battle.selected_actor);
         Battle_FadePoisonedBattler(g_Battle.target_selector);
         for (i = 0; i < 4; i++) {
@@ -107,10 +107,10 @@ MATCH static void func_801EF678(void) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
-    g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_09 * 5;
-    g_ScratchPad.cells.halves[4] = (RANDOM_MASK(3) + 3) * SELF(PartyMember)->unk_09;
-    g_ScratchPad.cells.halves[5] = (RANDOM_MASK(3) + 3) * SELF(PartyMember)->unk_09;
-    g_ScratchPad.cells.halves[6] = (RANDOM_MASK(3) + 3) * SELF(PartyMember)->unk_09;
+    g_ScratchPad.cells.halves[3] = SELF(PartyMember)->arg.count * 5;
+    g_ScratchPad.cells.halves[4] = (RANDOM_MASK(3) + 3) * SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[5] = (RANDOM_MASK(3) + 3) * SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[6] = (RANDOM_MASK(3) + 3) * SELF(PartyMember)->arg.count;
     g_ScratchPadVectors[2].vx    = FIXED_MUL(rsin(0), 128U);
     g_ScratchPadVectors[2].vy    = FIXED_MUL(rcos(0), 128U);
     for (i = 1; i <= 16; i++) {
@@ -191,7 +191,7 @@ MATCH static void func_801EFD80(void) {
     func_801F0910((RANDOM_MASK(3)) | 0x18);
     BMAGIC_DRAW_IN_ACTOR_MATRIX(func_801F026C);
     if (g_FrameCount & 0x1) {
-        SELF(PartyMember)->unk_09 += 1;
+        SELF(PartyMember)->arg.count += 1;
     }
     task          = SELF(PartyMember);
     timer         = task->timer - 1;
@@ -217,7 +217,7 @@ MATCH static void func_801EFE74(void) {
     func_801F0910((RANDOM_MASK(3)) | 0x18);
     BMAGIC_DRAW_IN_ACTOR_MATRIX(func_801F026C);
     if (g_FrameCount & 0x1) {
-        SELF(PartyMember)->unk_09 += 1;
+        SELF(PartyMember)->arg.count += 1;
     }
     task          = SELF(PartyMember);
     timer         = task->timer - 1;

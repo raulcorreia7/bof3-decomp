@@ -11,7 +11,7 @@ MATCH static void func_801EEC70(void) {
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->facing     = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
-    SELF(PartyMember)->unk_09 = 10;
+    SELF(PartyMember)->arg.count = 10;
     SELF(PartyMember)->header.mode += 1;
     i = 0;
     do {
@@ -53,8 +53,8 @@ MATCH s32 func_801EEF3C(void) {
     FAKE_REG(s32, scroll, "a1"); /* FAKE: pins the scroll offset to retail a1; the best plain form differs in 6 instructions (scroll and battler registers). */
     u8 count;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) == 0) {
         func_801EF6A0();
         SELF(PartyMember)->work[0] = 0x10000;
@@ -72,7 +72,7 @@ MATCH s32 func_801EEF3C(void) {
         scroll        = g_AreaScrollTargetY;
         work->work[1] += scroll;
         COORD_INT(work->pos.z)   = COORD_INT(g_BattleEffectBattler->pos.z) + 0x100;
-        work->unk_09             = 0;
+        work->arg.count          = 0;
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.step += 1;
     }
@@ -81,7 +81,7 @@ MATCH s32 func_801EEF3C(void) {
 MATCH static void func_801EF05C(void) {
     VECTOR pos;
 
-    SELF(PartyMember)->unk_09 += 1;
+    SELF(PartyMember)->arg.count += 1;
     setVector(&pos, (SELF(PartyMember)->work[0] >> 9) - AREA_CELL_ORIGIN, (SELF(PartyMember)->work[1] >> 9) - AREA_CELL_ORIGIN, SELF(PartyMember)->work[2] >> 1);
     Battle_StepRangeToward(pos, 0x10);
     if (SELF(PartyMember)->timer != 16) {
@@ -98,9 +98,9 @@ MATCH void func_801EF158(void) {
 
     setVector(&pos, (SELF(PartyMember)->work[0] >> 9) - AREA_CELL_ORIGIN, (SELF(PartyMember)->work[1] >> 9) - AREA_CELL_ORIGIN, SELF(PartyMember)->work[2] >> 1);
     Battle_StepRangeToward(pos, 0x10);
-    SELF(PartyMember)->unk_09 = SELF(PartyMember)->unk_09 + 1;
-    count                     = SELF(PartyMember)->timer - 1;
-    SELF(PartyMember)->timer  = count;
+    SELF(PartyMember)->arg.count = SELF(PartyMember)->arg.count + 1;
+    count                        = SELF(PartyMember)->timer - 1;
+    SELF(PartyMember)->timer     = count;
     if (!(count & BYTE_MASK)) {
         g_BattleEffectBattler->param.tick -= 1;
         Effect_Reset();
@@ -119,9 +119,9 @@ MATCH static void BMagic_DreamBreathMoteDraw(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_09 * 4;
-    g_ScratchPad.cells.halves[2] = SELF(PartyMember)->unk_09 * 6;
-    if (SELF(PartyMember)->unk_09 >= 9) {
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->arg.count * 4;
+    g_ScratchPad.cells.halves[2] = SELF(PartyMember)->arg.count * 6;
+    if (SELF(PartyMember)->arg.count >= 9) {
         g_ScratchPad.cells.halves[2] += RANDOM_MASK(0xF);
     }
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->timer * 8;

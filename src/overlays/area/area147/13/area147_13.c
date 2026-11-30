@@ -3,7 +3,7 @@
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C04 */
-MATCH s32 Area_RunStep(void) {
+MATCH static s32 Area_RunStep(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 

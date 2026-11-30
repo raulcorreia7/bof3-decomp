@@ -13,7 +13,7 @@ MATCH static void func_801EEC7C(void) {
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->header.mode += 1;
     index = Battle_AllocEffect(1, 87) & BYTE_MASK;
     Effect_CopyActiveBattlerToSlot(index);
@@ -102,11 +102,11 @@ MATCH void func_801EF158(void) {
 MATCH static void func_801EF1D4(void) {
     s32 start;
 
-    start                      = RANDOM_MASK(0x3F);
-    SELF(PartyMember)->work[0] = start;
-    SELF(PartyMember)->work[1] = start + 0x1F;
-    SELF(PartyMember)->unk_09  = 0;
-    SELF(PartyMember)->timer   = 60;
+    start                        = RANDOM_MASK(0x3F);
+    SELF(PartyMember)->work[0]   = start;
+    SELF(PartyMember)->work[1]   = start + 0x1F;
+    SELF(PartyMember)->arg.count = 0;
+    SELF(PartyMember)->timer     = 60;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -134,27 +134,27 @@ MATCH void func_801EF330(void) {
     setXYWH(prim, 0, 0, 319, 239);
     g_ScratchPadHalves[0] = (SELF(PartyMember)->work[0] & 0x3F) << 6;
     D_1F800002            = (SELF(PartyMember)->work[1] & 0x3F) << 6;
-    r                     = SELF(PartyMember)->unk_09 * (FIXED_MUL(rsin(g_ScratchPadHalves[0]), 6) + 8);
-    g                     = SELF(PartyMember)->unk_09 * (FIXED_MUL(rsin(D_1F800002), 6) + 8);
-    b                     = SELF(PartyMember)->unk_09 * (FIXED_MUL(rsin(D_1F800002), 6) + 8);
+    r                     = SELF(PartyMember)->arg.count * (FIXED_MUL(rsin(g_ScratchPadHalves[0]), 6) + 8);
+    g                     = SELF(PartyMember)->arg.count * (FIXED_MUL(rsin(D_1F800002), 6) + 8);
+    b                     = SELF(PartyMember)->arg.count * (FIXED_MUL(rsin(D_1F800002), 6) + 8);
     setRGB0(prim, r, g, b);
     g_ScratchPadHalves[0] = ((SELF(PartyMember)->work[0] + 0xF) & 0x3F) << 6;
     D_1F800002            = ((SELF(PartyMember)->work[1] + 0xF) & 0x3F) << 6;
-    r                     = SELF(PartyMember)->unk_09 * (FIXED_MUL(rsin(D_1F800002), 6) + 8);
-    g                     = SELF(PartyMember)->unk_09 * (FIXED_MUL(rsin(g_ScratchPadHalves[0]), 6) + 8);
-    b                     = SELF(PartyMember)->unk_09 * (FIXED_MUL(rsin(D_1F800002), 6) + 8);
+    r                     = SELF(PartyMember)->arg.count * (FIXED_MUL(rsin(D_1F800002), 6) + 8);
+    g                     = SELF(PartyMember)->arg.count * (FIXED_MUL(rsin(g_ScratchPadHalves[0]), 6) + 8);
+    b                     = SELF(PartyMember)->arg.count * (FIXED_MUL(rsin(D_1F800002), 6) + 8);
     setRGB1(prim, r, g, b);
     g_ScratchPadHalves[0] = ((SELF(PartyMember)->work[0] + 0x1F) & 0x3F) << 6;
     D_1F800002            = ((SELF(PartyMember)->work[1] + 0x1F) & 0x3F) << 6;
-    r                     = SELF(PartyMember)->unk_09 * (FIXED_MUL(rsin(D_1F800002), 6) + 8);
-    g                     = SELF(PartyMember)->unk_09 * (FIXED_MUL(rsin(D_1F800002), 6) + 8);
-    b                     = SELF(PartyMember)->unk_09 * (FIXED_MUL(rsin(g_ScratchPadHalves[0]), 6) + 8);
+    r                     = SELF(PartyMember)->arg.count * (FIXED_MUL(rsin(D_1F800002), 6) + 8);
+    g                     = SELF(PartyMember)->arg.count * (FIXED_MUL(rsin(D_1F800002), 6) + 8);
+    b                     = SELF(PartyMember)->arg.count * (FIXED_MUL(rsin(g_ScratchPadHalves[0]), 6) + 8);
     setRGB2(prim, r, g, b);
     g_ScratchPadHalves[0] = ((SELF(PartyMember)->work[0] + 0x2F) & 0x3F) << 6;
     D_1F800002            = ((SELF(PartyMember)->work[1] + 0x2F) & 0x3F) << 6;
-    r                     = SELF(PartyMember)->unk_09 * (FIXED_MUL(rsin(g_ScratchPadHalves[0]), 6) + 8);
-    g                     = SELF(PartyMember)->unk_09 * (FIXED_MUL(rsin(g_ScratchPadHalves[0]), 6) + 8);
-    b                     = SELF(PartyMember)->unk_09 * (FIXED_MUL(rsin(D_1F800002), 6) + 8);
+    r                     = SELF(PartyMember)->arg.count * (FIXED_MUL(rsin(g_ScratchPadHalves[0]), 6) + 8);
+    g                     = SELF(PartyMember)->arg.count * (FIXED_MUL(rsin(g_ScratchPadHalves[0]), 6) + 8);
+    b                     = SELF(PartyMember)->arg.count * (FIXED_MUL(rsin(D_1F800002), 6) + 8);
     setRGB3(prim, r, g, b);
     GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_G4));
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
@@ -170,7 +170,7 @@ MATCH static void func_801EF7F8(void) {
 
 MATCH static void func_801EF870(void) {
     if (g_BattleEffectBattler->param.tick < 3U) {
-        SELF(PartyMember)->unk_09 = 0;
+        SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }

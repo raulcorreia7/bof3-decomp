@@ -6,7 +6,7 @@ MATCH void Game_ScenarioDispatch(s32 handler_index) {
     D_801CD510[g_ScenarioState.scenario_id][handler_index & BYTE_MASK]();
 }
 
-MATCH void func_801C1E88(s32 key, s32* counter) {
+MATCH static void func_801C1E88(s32 key, s32* counter) {
     s32 room_index;
     s32 outer;
     s32 total;
@@ -38,7 +38,7 @@ MATCH void func_801C1E88(s32 key, s32* counter) {
     }
 }
 
-MATCH void func_801C1F4C(s32 key) {
+MATCH static void func_801C1F4C(s32 key) {
     u8* counter;
     s32 step;
     s32 outer;

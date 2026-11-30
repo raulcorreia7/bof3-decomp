@@ -195,7 +195,6 @@ extern Callback g_MenuOptionStepHandlers[3];
 extern Callback g_MenuActionStepHandlers[3];
 /* D_801C7C24 */
 extern Callback g_UIPanelTaskStepHandlers[4];
-extern char     g_ItemCategoryLabels[5][8];
 extern u8*      g_ItemCategoryLabelPointers[5];
 /* D_801C7C70 */
 extern Callback g_ActorTypes[187];

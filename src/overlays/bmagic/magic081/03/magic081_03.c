@@ -119,7 +119,7 @@ MATCH static void BMagic_RottenBreathCloudStart(void) {
     SELF(PartyMember)->timer                   = slot;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -130,8 +130,8 @@ MATCH static void func_801EF18C(void) {
     if ((g_FrameCount & 0x3) == 0x3) {
         slot                                   = BMagic_AllocEffect();
         BMAGIC_EFFECT_SLOTS[slot].target.party = SELF(PartyMember);
-        BMAGIC_EFFECT_SLOTS[slot].unk_0B       = SELF(PartyMember)->unk_09;
-        tick                                   = SELF(PartyMember)->unk_09;
+        BMAGIC_EFFECT_SLOTS[slot].unk_0B       = SELF(PartyMember)->arg.count;
+        tick                                   = SELF(PartyMember)->arg.count;
         if (tick < 100) {
             BMAGIC_EFFECT_SLOTS[slot].unk_0A = 8;
         } else {
@@ -139,8 +139,8 @@ MATCH static void func_801EF18C(void) {
         }
         SELF(PartyMember)->param.tick += 1;
     }
-    tick                      = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = tick;
+    tick                         = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = tick;
     if (tick >= 129U) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -176,7 +176,7 @@ MATCH static void BMagic_RottenBreathMoteStart(void) {
     COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(g_BattleEffectBattler->pos.z) + 256;
     effect_slot                         = g_BattleEffectBattler->timer;
     SELF(PartyMember)->work[2]          = ratan2(g_BattleEffects[effect_slot].pos.x.fixed - SELF(PartyMember)->pos.x.fixed, g_BattleEffects[effect_slot].pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
-    SELF(PartyMember)->unk_09           = 0;
+    SELF(PartyMember)->arg.count        = 0;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -186,7 +186,7 @@ MATCH static void BMagic_RottenBreathMoteSwirl(void) {
     s32 phase;
     u8  count;
 
-    phase                        = (SELF(PartyMember)->unk_09 + SELF(PartyMember)->param.tick) & 0x3F;
+    phase                        = (SELF(PartyMember)->arg.count + SELF(PartyMember)->param.tick) & 0x3F;
     g_ScratchPad.cells.halves[1] = BMAGIC_PHASE_ANGLE(phase);
     angle                        = SELF(PartyMember)->work[2] + FIXED_MUL(rsin((s16)BMAGIC_PHASE_ANGLE(phase)), 0x12C);
     SELF(PartyMember)->work[0]   = angle;
@@ -194,8 +194,8 @@ MATCH static void BMagic_RottenBreathMoteSwirl(void) {
     SELF(PartyMember)->pos.y.fixed += FIXED_MUL(rcos(SELF(PartyMember)->work[0]), 0x7000);
     Battle_ProjectRange();
     BMagic_RottenBreathMoteDraw();
-    count                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) == 0x10) {
         SELF(PartyMember)->timer = 64;
         SELF(PartyMember)->header.step += 1;
@@ -223,8 +223,8 @@ MATCH static void BMagic_RottenBreathMoteEnd(void) {
     SELF(PartyMember)->header.flags = 0;
     SELF(PartyMember)->header.mode  = 0;
     SELF(PartyMember)->header.step  = 0;
-    SELF(PartyMember)->unk_03       = 0;
-    SELF(PartyMember)->unk_04       = 0;
+    SELF(PartyMember)->sub.step     = 0;
+    SELF(PartyMember)->pick.work    = 0;
 }
 
 /* Draws the effect glow as one textured quad around its screen point; the radius grows with the timer up to 0x40. */
@@ -239,8 +239,8 @@ MATCH static void BMagic_RottenBreathMoteDraw(void) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     prim = GFX_CURSOR(POLY_GT4);
     SetPolyGT4(prim);
-    if (SELF(PartyMember)->unk_09 < 8) {
-        g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->unk_09 + 1) * 8;
+    if (SELF(PartyMember)->arg.count < 8) {
+        g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->arg.count + 1) * 8;
     } else {
         g_ScratchPad.cells.halves[0] = 0x40;
     }

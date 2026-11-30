@@ -1,8 +1,13 @@
 /* area047: one source file; the bytes show no boundary inside this image. */
 #include "area047_13.h"
 
+static void Area_ClearEffectRows(void);
+static void func_801F31F4(s16 scale);
+static u8   func_801F330C(void);
+static void Area_AllocRing(void);
+
 /* func_801F2C04 */
-MATCH s32 Area_RunMode(void) {
+MATCH static s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
@@ -26,7 +31,7 @@ MATCH void func_801F2C6C(void) {
     }
 }
 
-MATCH void func_801F2CC8(void) {
+MATCH static void func_801F2CC8(void) {
     Actor* work;
 
     func_801F31F4(0x80);
@@ -41,7 +46,7 @@ MATCH void func_801F2CC8(void) {
     }
 }
 
-MATCH void func_801F2D44(void) {
+MATCH static void func_801F2D44(void) {
     s32 val;
 
     val = SELF(Actor)->vel.x;
@@ -91,7 +96,7 @@ MATCH void func_801F2DB4(s32* pos, s16 radius, u8 center_shade, u8 rim_shade) {
     } while ((u16)angle < ONE);
 }
 
-MATCH void Area_DrawRingQuads(AreaRingEffect* ring) {
+MATCH static void Area_DrawRingQuads(AreaRingEffect* ring) {
     DVECTOR  screen;
     DVECTOR  size;
     DVECTOR  scale;
@@ -135,7 +140,7 @@ MATCH void Area_DrawRingQuads(AreaRingEffect* ring) {
     } while (pass < 2);
 }
 
-MATCH void func_801F31F4(s16 scale) {
+MATCH static void func_801F31F4(s16 scale) {
     VECTOR pos;
 
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100) & HALF_MASK);
@@ -144,7 +149,7 @@ MATCH void func_801F31F4(s16 scale) {
 }
 
 /* func_801F3298 */
-MATCH void Area_ClearEffectRows(void) {
+MATCH static void Area_ClearEffectRows(void) {
     s32   index;
     void* cell;
 
@@ -158,7 +163,7 @@ MATCH void Area_ClearEffectRows(void) {
 }
 
 /* func_801F32C4 */
-MATCH void Area_AllocRing(void) {
+MATCH static void Area_AllocRing(void) {
     u8* p;
     u8  i;
 
@@ -173,7 +178,7 @@ MATCH void Area_AllocRing(void) {
     }
 }
 
-MATCH u8 func_801F330C(void) {
+MATCH static u8 func_801F330C(void) {
     AreaRingEffect* ring;
     s32*            pos;
     u8              alive;
@@ -300,7 +305,7 @@ MATCH void func_801F34A0(void) {
     PopMatrix();
 }
 
-MATCH void func_801F38F4(void) {
+MATCH static void func_801F38F4(void) {
     SELF(Actor)->pos.x.fixed    = TO_COORD(18);
     g_AreaCamera.scroll_x.fixed = TO_COORD(18);
     SELF(Actor)->pos.y.fixed    = TO_COORD(36);
@@ -312,7 +317,7 @@ MATCH void func_801F38F4(void) {
     D_801492DC           = 0xF8;
 }
 
-MATCH void func_801F396C(void) {
+MATCH static void func_801F396C(void) {
     s32           actor_slot;
     SpawnedActor* slot;
 

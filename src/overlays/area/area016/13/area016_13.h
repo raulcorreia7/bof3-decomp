@@ -53,8 +53,6 @@ void func_801F30EC(void);
 /* func_801F32A0 */
 void Area_RequestRestartOnEntryChange(void);
 /* func_801F3460 */
-/* func_801F34C8 */
-void Area_RunStep(void);
 /* func_801F350C */
 void Actor_SlideScreenLeft(void);
 /* func_801F355C */
@@ -63,8 +61,6 @@ void Actor_SlideScreenX(void);
 void Area_Update(void);
 /* func_801F3608 */
 void Area_SlideHUDBannerLeft(void);
-/* func_801F368C */
-void Area_RunSubStep(void);
 /* func_801F36D0 */
 void Actor_SetScreenBottom(void);
 void func_801F3828(void);

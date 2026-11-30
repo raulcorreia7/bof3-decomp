@@ -7,7 +7,4 @@
 
 #include "overlays/area/worlds/world00.h"
 
-/* Resets the destination state the scratchpad work pointer selects. */
-void func_801F2CD8(void);
-
 #endif

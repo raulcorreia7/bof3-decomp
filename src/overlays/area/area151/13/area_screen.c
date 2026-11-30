@@ -3,7 +3,11 @@
 
 #include "overlays/area/shared/WorldMap_SelectKeyScript.h"
 
-MATCH void func_801F305C(void) {
+static void Actor_SetScreenOrigin(void);
+static void Area_RunStep(void);
+static void Area_DrawGradientDiamond(s16 x, s16 y);
+
+MATCH static void func_801F305C(void) {
     Actor* scratch;
     s32    i;
     u32    key;
@@ -15,7 +19,7 @@ MATCH void func_801F305C(void) {
 }
 
 /* func_801F3194 */
-MATCH void Area_WidenActor(void) {
+MATCH static void Area_WidenActor(void) {
     Actor* scratch;
     Actor* scratch2;
     u8     timer;
@@ -38,7 +42,7 @@ MATCH void Area_WidenActor(void) {
 
 /* Requests an area restart when the entry changes. */
 /* func_801F3210 */
-MATCH s32 Area_RequestRestartOnEntryChange(void) {
+MATCH static s32 Area_RequestRestartOnEntryChange(void) {
     Actor* scratch;
     u8     step;
 
@@ -68,7 +72,7 @@ tail:
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F338C */
-MATCH void Area_RunMode(void) {
+MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
@@ -77,14 +81,14 @@ MATCH void Area_RunMode(void) {
 /* Area_RunStepAndSubStep_801F3410 */
 /* Area_RunStepAndSubStep_801F3410 */
 /* func_801F3410 */
-MATCH void Area_RunStepAndSubStep_801F3410(void) {
+MATCH static void Area_RunStepAndSubStep_801F3410(void) {
     Area_RunStep();
     Area_RunSubStep();
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3438 */
-MATCH void Area_RunStep(void) {
+MATCH static void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
@@ -95,7 +99,7 @@ MATCH void Area_RunStep(void) {
 #include "overlays/area/shared/Area_Update.h"
 
 /* func_801F3578 */
-MATCH void Area_SlideHUDBannerLeft(void) {
+MATCH static void Area_SlideHUDBannerLeft(void) {
     Actor* scratch;
     u8     mode;
 
@@ -116,14 +120,14 @@ MATCH void Area_SlideHUDBannerLeft(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F35FC */
-MATCH void Area_RunSubStep(void) {
+MATCH static void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[0]);
 }
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
 
 /* func_801F36C0 */
-MATCH void Area_RaiseHUDBanner(void) {
+MATCH static void Area_RaiseHUDBanner(void) {
     Actor* scratch;
 
     scratch = SELF(Actor);
@@ -150,7 +154,7 @@ done:
 #include "overlays/area/shared/Area_CountHUDBannerHold.h"
 
 /* func_801F3898 */
-MATCH void Area_StepHUDBannerDown(void) {
+MATCH static void Area_StepHUDBannerDown(void) {
     Actor* scratch;
     /* FAKE: value pinned to v0. */
     s32    armed;

@@ -1,8 +1,13 @@
 /* area199: one source file; the bytes show no boundary inside this image. */
 #include "area199_13.h"
 
+static void func_801F3398(void);
+static void func_801F400C(void);
+static void func_801F36DC(void);
+static void func_801F2E14(void);
+
 /* func_801F2C04 */
-MATCH s32 Area_RunSceneMode(void) {
+MATCH static s32 Area_RunSceneMode(void) {
     Callback handler;
 
     handler = D_801F44B8[g_AreaSceneMode];
@@ -11,7 +16,7 @@ MATCH s32 Area_RunSceneMode(void) {
     func_801F400C();
 }
 
-MATCH void func_801F2C50(void) {
+MATCH static void func_801F2C50(void) {
     if (g_AreaCameraX == 0x16FF) {
         SELF(Actor)->header.step = 4;
     }
@@ -29,7 +34,7 @@ MATCH s32 func_801F2CC0(void) {
     func_801F2E80(0);
 }
 
-MATCH void func_801F2CE0(void) {
+MATCH static void func_801F2CE0(void) {
     Actor* actor = SELF(Actor);
     s32    y     = actor->pos.y.fixed;
 
@@ -44,7 +49,7 @@ MATCH void func_801F2CE0(void) {
     func_801F2E80(SELF(Actor)->pos.y.fixed);
 }
 
-MATCH void func_801F2D7C(void) {
+MATCH static void func_801F2D7C(void) {
     Actor* scratch;
 
     do {
@@ -62,12 +67,12 @@ MATCH void func_801F2D7C(void) {
     } while (0);
 }
 
-MATCH void func_801F2DE8(void) {
+MATCH static void func_801F2DE8(void) {
     func_801F2E14();
     g_AreaSceneMode = 1;
 }
 
-MATCH void func_801F2E14(void) {
+MATCH static void func_801F2E14(void) {
     s32 i;
     s32 offset;
     s32 j;
@@ -157,7 +162,7 @@ MATCH void func_801F2E80(s32 y_offset) {
 #define AREA199_TRAIL_PART_WORD ((0x2580u << 16) | 0x8000u)
 
 /* Stages each member's walked cells and draws both trail rows at every live cell. */
-MATCH void func_801F3398(void) {
+MATCH static void func_801F3398(void) {
     POLY_FT4* prim;
     POLY_FT4* quad;
     POLY_FT4* below;
@@ -208,7 +213,7 @@ MATCH void func_801F3398(void) {
 }
 
 /* Draws the rising glow: a disc that grows and brightens with the timer and four rings that close in on it. */
-MATCH void func_801F36DC(void) {
+MATCH static void func_801F36DC(void) {
     s32 radius;
     s32 size;
 
@@ -242,7 +247,7 @@ MATCH void func_801F36DC(void) {
 }
 
 /* Draws a shaded ring around a screen position. */
-MATCH void func_801F3AB0(s32 x, s32 y, s32 radius, s32 shade) {
+MATCH static void func_801F3AB0(s32 x, s32 y, s32 radius, s32 shade) {
     POLY_G4* quad;
     s32      i;
 
@@ -273,7 +278,7 @@ MATCH void func_801F3AB0(s32 x, s32 y, s32 radius, s32 shade) {
     } while (i < 64);
 }
 
-MATCH void func_801F3EA0(s32 x, s32 y, s32 radius, u8 shade) {
+MATCH static void func_801F3EA0(s32 x, s32 y, s32 radius, u8 shade) {
     POLY_G3* prim;
     s32      i;
 
@@ -292,7 +297,7 @@ MATCH void func_801F3EA0(s32 x, s32 y, s32 radius, u8 shade) {
 }
 
 /* Draws the two-panel light pillar: two full-texture quads per band, sliding down as the step grows. */
-MATCH void func_801F400C(void) {
+MATCH static void func_801F400C(void) {
     RECT*     window;
     POLY_FT4* prim;
     s32       shade[2];
@@ -356,7 +361,7 @@ MATCH void func_801F400C(void) {
 }
 
 /* func_801F4478 */
-MATCH void Area_AnswerPickStep(void) {
+MATCH static void Area_AnswerPickStep(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         g_ScenarioState.step = 0;

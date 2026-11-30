@@ -4,17 +4,17 @@ MATCH static void Effect_ReleaseTarget(void) {
     u8 count;
 
     SELF(PartyMember)->param.tick += 1;
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
-            Battle_MarkDamaged((SELF(PartyMember)->unk_03 + 3) & BYTE_MASK);
-            GFX_PaletteFreeFadeTarget(&g_BattleEnemyBattlers[SELF(PartyMember)->unk_03]);
-            Battle_FadePoisonedBattler((SELF(PartyMember)->unk_03 + 3) & BYTE_MASK);
+            Battle_MarkDamaged((SELF(PartyMember)->sub.battler + 3) & BYTE_MASK);
+            GFX_PaletteFreeFadeTarget(&g_BattleEnemyBattlers[SELF(PartyMember)->sub.battler]);
+            Battle_FadePoisonedBattler((SELF(PartyMember)->sub.battler + 3) & BYTE_MASK);
         } else {
-            Battle_MarkDamaged(SELF(PartyMember)->unk_03);
-            GFX_PaletteFreeFadeTarget((EnemyBattler*)&g_Game.members[SELF(PartyMember)->unk_03]);
-            Battle_FadePoisonedBattler(SELF(PartyMember)->unk_03);
+            Battle_MarkDamaged(SELF(PartyMember)->sub.battler);
+            GFX_PaletteFreeFadeTarget((EnemyBattler*)&g_Game.members[SELF(PartyMember)->sub.battler]);
+            Battle_FadePoisonedBattler(SELF(PartyMember)->sub.battler);
         }
         SELF(PartyMember)->header.step += 1;
     }

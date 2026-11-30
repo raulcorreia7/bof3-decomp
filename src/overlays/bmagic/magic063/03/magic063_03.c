@@ -37,7 +37,7 @@ MATCH static void BMagic_SuddenDeathSpawn(void) {
         D_801F0454[(i << 5) + 2] = 0;
     }
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 8; i++) {
         battler = i + BATTLE_PARTY_CHARACTERS_COUNT;
@@ -85,7 +85,7 @@ MATCH static void func_801EEFE4(void) {
     s32          offset;
     u32          random;
 
-    index = SELF(PartyMember)->unk_04;
+    index = SELF(PartyMember)->pick.work;
     if (index < BATTLE_PARTY_CHARACTERS_COUNT) {
         record = &g_Game.members[index];
     } else {
@@ -96,7 +96,7 @@ MATCH static void func_801EEFE4(void) {
     target->pos.y.fixed           = record->pos.y.fixed;
     target->pos.z.fixed           = record->pos.z.fixed + TO_COORD(512);
     random                        = RANDOM_MASK(0xF);
-    SELF(PartyMember)->unk_09     = random + 1;
+    SELF(PartyMember)->arg.count  = random + 1;
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.step += 1;
     claimed = BMagic_SuddenDeathMoteAlloc();
@@ -113,8 +113,8 @@ MATCH static void func_801EEFE4(void) {
 MATCH static void func_801EF110(void) {
     u8 timer;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         if (g_BattleEffectBattler->param.tick == 1) {
             SELF(PartyMember)->header.step = 3;

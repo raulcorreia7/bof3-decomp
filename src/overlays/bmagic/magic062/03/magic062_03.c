@@ -20,7 +20,7 @@ MATCH static void BMagic_CelerityStart(void) {
     SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
     SELF(PartyMember)->param.tick  = 0;
-    SELF(PartyMember)->unk_09      = 16;
+    SELF(PartyMember)->arg.count   = 16;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, 74);
     owner                              = SELF(PartyMember);
@@ -39,7 +39,7 @@ MATCH static void BMagic_CelerityStart(void) {
         g_BattleEffects[slot].unk_04       = i;
         g_BattleEffects[slot].arg.unk_09   = i * 8 + 1;
         g_BattleEffects[slot].target.party = spawner;
-        g_BattleEffects[slot].unk_0A       = SELF(PartyMember)->unk_09;
+        g_BattleEffects[slot].unk_0A       = SELF(PartyMember)->arg.count;
         SELF(PartyMember)->param.tick += 1;
     }
     BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);

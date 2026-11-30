@@ -6,7 +6,7 @@ MATCH void Game_LeaderSwitchRun(void) {
     g_GameLeaderSwitchStepHandlers[SELF(Actor)->header.step]();
 }
 
-MATCH s32 func_801B1B2C(s32 x, s32 y, s32 probe_type, s32 flags) {
+MATCH static s32 func_801B1B2C(s32 x, s32 y, s32 probe_type, s32 flags) {
     s16    value;
     s32    mode;
     s32    px;
@@ -39,7 +39,7 @@ MATCH s32 func_801B1B2C(s32 x, s32 y, s32 probe_type, s32 flags) {
     return 0;
 }
 
-MATCH s32 func_801B1C18(s32 x, s32 y, s32 mode) {
+MATCH static s32 func_801B1C18(s32 x, s32 y, s32 mode) {
     s16 value;
     s32 i;
     s32 px;
@@ -148,7 +148,7 @@ MATCH void Game_LeaderSwitchGather(void) {
 }
 
 /* func_801B207C */
-/* Step 1: turns the leader one facing per frame while the timer rises and darkens the mode 3 members; advances when unk_09 is 4. */
+/* Step 1: turns the leader one facing per frame while the timer rises and darkens the mode 3 members; advances when arg.count is 4. */
 MATCH void Game_LeaderSwitchSpinDarken(void) {
     Actor* work;
     s32    limit;
@@ -172,7 +172,7 @@ MATCH void Game_LeaderSwitchSpinDarken(void) {
         }
     }
     SELF_SET(g_Game.members);
-    if (g_Game.members[0].unk_09 == 4) {
+    if (g_Game.members[0].arg.count == 4) {
         ((PartyMember*)g_Game.members)[0].header.step += 1;
     }
 }
@@ -263,7 +263,7 @@ NON_MATCHING void Game_LeaderSwitchPlaceMembers(void) {
     } else {
         g_AreaCameraHeightDelta = 0;
     }
-    SELF(PartyMember)->unk_09 = 4;
+    SELF(PartyMember)->arg.count = 4;
     SELF(PartyMember)->header.step++;
 }
 #else
@@ -271,7 +271,7 @@ INCLUDE_ASM(Game_LeaderSwitchPlaceMembers);
 #endif
 
 /* func_801B26E0 */
-/* Step 3: turns the leader one facing per frame while the timer falls and restores the mode 3 members; advances when unk_09 is 0. */
+/* Step 3: turns the leader one facing per frame while the timer falls and restores the mode 3 members; advances when arg.count is 0. */
 MATCH void Game_LeaderSwitchSpinRestore(void) {
     u8 i;
     u8 level;
@@ -294,7 +294,7 @@ MATCH void Game_LeaderSwitchSpinRestore(void) {
     }
     g_GameState = g_Game.members;
     SELF_SET(g_Game.members);
-    if (g_Game.members[0].unk_09 == 0) {
+    if (g_Game.members[0].arg.count == 0) {
         for (i = 1; i < g_PartySize; i++) {
             SELF_SET(&g_Game.members[i]);
             if (SELF(Actor)->header.mode == 3) {

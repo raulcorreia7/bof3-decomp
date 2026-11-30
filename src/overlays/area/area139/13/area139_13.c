@@ -1,9 +1,11 @@
 /* area139: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area139_13.h"
 
+static void func_801F36DC(s16 x0, s16 y0, s16 radius0, u16 angle0, s16 x1, s16 y1, s16 radius1, u16 angle1);
+
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C04 */
-MATCH s32 Area_RunMode(void) {
+MATCH static s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
@@ -25,7 +27,7 @@ MATCH void func_801F2C48(void) {
 }
 
 /* Sets the platform actor's start height and sweeps it up two steps, then raises the scene flag. */
-MATCH void func_801F2CE0(void) {
+MATCH static void func_801F2CE0(void) {
     u8 i;
 
     SELF(Actor)->work[3]          = 0;
@@ -59,7 +61,7 @@ MATCH void func_801F2CE0(void) {
 }
 
 /* Sweeps the platform actor two steps from its start cell and raises the scene flag. */
-MATCH void func_801F2E68(void) {
+MATCH static void func_801F2E68(void) {
     u8 i;
 
     SELF(Actor)->work[3]          = 0;
@@ -103,7 +105,7 @@ MATCH void func_801F2FF0(void) {
     }
 }
 
-MATCH void func_801F308C(s32 mode) {
+MATCH static void func_801F308C(s32 mode) {
     s32 i;
     u8  index;
     u8* table;
@@ -177,7 +179,7 @@ MATCH void func_801F3288(s32* first, s32* second) {
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
 }
 
-MATCH void func_801F3504(s32 x, s32 y, s16 radius, u16 angle) {
+MATCH static void func_801F3504(s32 x, s32 y, s16 radius, u16 angle) {
     POLY_G3* prim;
     u8       i;
 
@@ -197,7 +199,7 @@ MATCH void func_801F3504(s32 x, s32 y, s16 radius, u16 angle) {
 }
 
 /* Draws the two-quad ring segment between two circles in the task colour row. */
-MATCH void func_801F36DC(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
+MATCH static void func_801F36DC(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
     POLY_G4* poly;
 
     poly = GFX_CURSOR(POLY_G4);
@@ -220,20 +222,20 @@ MATCH void func_801F36DC(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(POLY_G4));
 }
 
-MATCH void func_801F3A7C(void) {
+MATCH static void func_801F3A7C(void) {
     /* FAKE: retail reserves 0x10 unused frame bytes. */
     FAKE_STACK_PADS(u8, 0x10);
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3A8C */
-MATCH void Area_RunStep(void) {
+MATCH static void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
 #include "overlays/area/shared/func_801F2C48.h"
 
-MATCH void func_801F3AD0(void) {
+MATCH static void func_801F3AD0(void) {
     Actor* work;
     Actor* cell;
     Actor* actor;
@@ -260,7 +262,7 @@ MATCH void func_801F3AD0(void) {
 #include "overlays/area/shared/Actor_AdvanceWhenPartyNear.h"
 
 /* func_801F3DA8 */
-MATCH void Actor_SlideScreenOffBottom(void) {
+MATCH static void Actor_SlideScreenOffBottom(void) {
     Actor* work;
 
     work           = SELF(Actor);

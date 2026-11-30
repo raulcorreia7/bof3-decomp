@@ -2,7 +2,7 @@
 #include "area000_13.h"
 
 /* func_801F2C04 */
-MATCH s32 Area_AnswerPickScript(void) {
+MATCH static s32 Area_AnswerPickScript(void) {
     s8  sel;
     s32 value;
 
@@ -23,7 +23,7 @@ MATCH s32 Area_AnswerPickScript(void) {
 }
 
 /* func_801F2C4C */
-MATCH void UI_MessageAnswerSelectValue(void) {
+MATCH static void UI_MessageAnswerSelectValue(void) {
     WorldMap_SelectAnswerValue(0xFFFFu, 20, 25);
 }
 
@@ -32,7 +32,7 @@ MATCH void func_801F2C8C(void) {
     Script_DispatchSelector(SELF(Actor)->direction);
 }
 
-MATCH void func_801F2CD8(void) {
+MATCH static void func_801F2CD8(void) {
     s32 value;
 
     Area_MoveActorRoute(g_ScriptState, SELF(Actor)->direction);

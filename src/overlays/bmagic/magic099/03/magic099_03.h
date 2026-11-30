@@ -36,8 +36,8 @@ static inline void BattleEffectTimerStep(void) {
     if (work->timer < 16) {
         work->timer += 2;
     } else {
-        work->unk_09 = 60;
-        work         = SELF(PartyMember);
+        work->arg.count = 60;
+        work            = SELF(PartyMember);
         work->header.step++;
     }
 }
@@ -67,7 +67,7 @@ static inline void MagicOrbitProjectionStep(s32 depth) {
     velocity                       = rsin(*angle_cell) * g_ScratchPad.cells.words[0];
     SELF(PartyMember)->pos.y.fixed = BATTLE_ACTIVE_WORK->pos.y.fixed + velocity;
 
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         SELF(PartyMember)->header.step++;
     }
 }

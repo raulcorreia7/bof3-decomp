@@ -50,7 +50,7 @@ MATCH static void BMagic_SpawnBurnFlames(void) {
     *MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW) + 0x20) = 0;
     g_GfxPalettePending                                                      = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-    SELF(PartyMember)->unk_09 = 0;
+    SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -59,8 +59,8 @@ MATCH static void BMagic_SpawnBurnFlames(void) {
 MATCH static void BMagic_ApplyBurnDamage(void) {
     u8 timer;
 
-    timer                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 16) {
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
         SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
@@ -87,7 +87,7 @@ MATCH static void BMagic_BurnFlameStart(void) {
     PartyMember* dest;
     s32          z;
 
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         src                           = BATTLE_ACTIVE_WORK;
         dest                          = SELF(PartyMember);
         dest->pos.x.fixed             = src->pos.x.fixed;
@@ -98,7 +98,7 @@ MATCH static void BMagic_BurnFlameStart(void) {
         dest->pos.z.fixed             = z;
         dest->work[2]                 = 0;
         SELF(PartyMember)->param.tick = 0x10;
-        SELF(PartyMember)->unk_09     = 0x20;
+        SELF(PartyMember)->arg.count  = 0x20;
         SELF(PartyMember)->header.mode++;
     }
 }
@@ -111,8 +111,8 @@ MATCH static void func_801EF0A4(void) {
     sum           = work->work[5] + work->timer;
     work->work[5] = sum;
     work->work[2] += sum;
-    work->unk_09 -= 2;
-    if (SELF(PartyMember)->unk_09 == 16) {
+    work->arg.count -= 2;
+    if (SELF(PartyMember)->arg.count == 16) {
         SELF(PartyMember)->header.mode++;
     }
 }
@@ -122,9 +122,9 @@ MATCH void func_801EF108(void) {
     u8           timer;
 
     SELF(PartyMember)->param.tick--;
-    work         = SELF(PartyMember);
-    timer        = work->unk_09 - 1;
-    work->unk_09 = timer;
+    work            = SELF(PartyMember);
+    timer           = work->arg.count - 1;
+    work->arg.count = timer;
     work->work[5] += work->timer;
     work->work[2] += work->work[5];
     if (timer == 0) {
@@ -144,7 +144,7 @@ MATCH static void BMagic_DrawBurnSprites(void) {
     s32       y;
 
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->param.tick * 8;
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 4;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 4;
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->work[2] + 0x20;
     g_ScratchPad.cells.halves[4] = (g_FrameCount & 0xF) << 8;
     g_ScratchPadVectors[1].vx    = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);
@@ -204,7 +204,7 @@ MATCH static void BMagic_DrawBurnFlameQuads(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_BEHIND_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256));
     DARK_RING_INNER           = 0x80;
     DARK_RING_OUTER           = 0xC0;
-    DARK_RING_SHADE           = SELF(PartyMember)->unk_09 * 6;
+    DARK_RING_SHADE           = SELF(PartyMember)->arg.count * 6;
     g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(0), DARK_RING_OUTER);
     g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(0), DARK_RING_OUTER);
     setVector(&g_ScratchPadVectors[3], FIXED_MUL(rsin(0), DARK_RING_INNER), FIXED_MUL(rcos(0), DARK_RING_INNER), 0);
@@ -242,8 +242,8 @@ MATCH static void BMagic_DrawBurnFlameTris(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
     g_ScratchPad.cells.halves[0] = 0x80;
-    g_ScratchPad.cells.halves[5] = SELF(PartyMember)->unk_09 * 4;
-    g_ScratchPad.cells.halves[6] = SELF(PartyMember)->unk_09 * 6;
+    g_ScratchPad.cells.halves[5] = SELF(PartyMember)->arg.count * 4;
+    g_ScratchPad.cells.halves[6] = SELF(PartyMember)->arg.count * 6;
     setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]), 0);
     g_ScratchPadVectors[1].vz = 0;
     g_ScratchPadVectors[0].vz = 0;

@@ -31,7 +31,7 @@ MATCH void func_801F2C04(void) {
 
 /* Draws the rotating petal fan around the actor: sixteen Gouraud quads whose radius and shade
  * follow the frame count. */
-MATCH void func_801F2D44(void) {
+MATCH static void func_801F2D44(void) {
     SVECTOR   position;
     SVECTOR   rotation;
     MATRIX    matrix;
@@ -136,77 +136,77 @@ MATCH void func_801F31B0(void) {
 }
 
 /* func_801F3464 */
-MATCH void Area_AnswerFollowMe(void) {
+MATCH static void Area_AnswerFollowMe(void) {
     WORLD_ARM_ANSWER_MESSAGE_IDLE(MSG_AREA037_FOLLOW_ME, MSG_AREA037_DECLINED_COME_BACK);
 }
 
 /* func_801F34A8 */
-MATCH void Area_AnswerMasterSubStep3(void) {
+MATCH static void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
 /* func_801F34D8 */
-MATCH void Area_AnswerMasterSubStep5(void) {
+MATCH static void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }
 
 /* func_801F3508 */
-MATCH void Area_AnswerDeclinedComeBack(void) {
+MATCH static void Area_AnswerDeclinedComeBack(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_COME_BACK);
 }
 
 /* func_801F354C */
-MATCH void Area_AnswerDeclinedComeBack_801F354C(void) {
+MATCH static void Area_AnswerDeclinedComeBack_801F354C(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_COME_BACK);
 }
 
 /* func_801F3590 */
-MATCH void Area_AnswerAskSure(void) {
+MATCH static void Area_AnswerAskSure(void) {
     WORLD_ARM_ANSWER_MESSAGE_IDLE(MSG_AREA037_ASK_SURE, MSG_AREA037_DECLINED_LET_ME_KNOW);
 }
 
 /* func_801F35D4 */
-MATCH void Area_AnswerDeclinedLetMeKnow(void) {
+MATCH static void Area_AnswerDeclinedLetMeKnow(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_LET_ME_KNOW);
 }
 
 /* func_801F3618 */
-MATCH void Area_AnswerDeclinedLetMeKnow_801F3618(void) {
+MATCH static void Area_AnswerDeclinedLetMeKnow_801F3618(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_LET_ME_KNOW);
 }
 
 /* func_801F365C */
-MATCH void Area_AnswerThanksGoodLuck(void) {
+MATCH static void Area_AnswerThanksGoodLuck(void) {
     WORLD_ARM_ANSWER_MESSAGE_IDLE(MSG_AREA037_THANKS_GOOD_LUCK, MSG_AREA037_DECLINED_SEE_YOU);
 }
 
 /* func_801F36A0 */
-MATCH void Area_AnswerDeclinedSeeYou(void) {
+MATCH static void Area_AnswerDeclinedSeeYou(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_SEE_YOU);
 }
 
 /* func_801F36E4 */
-MATCH void Area_AnswerDeclinedSeeYou_801F36E4(void) {
+MATCH static void Area_AnswerDeclinedSeeYou_801F36E4(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_SEE_YOU);
 }
 
 /* func_801F3728 */
-MATCH void Area_AnswerAcceptedGoodLuck(void) {
+MATCH static void Area_AnswerAcceptedGoodLuck(void) {
     WORLD_ARM_ANSWER_MESSAGE_IDLE(MSG_AREA037_ACCEPTED_GOOD_LUCK, MSG_AREA037_DECLINED_SEE_AROUND);
 }
 
 /* func_801F376C */
-MATCH void Area_AnswerDeclinedSeeAround(void) {
+MATCH static void Area_AnswerDeclinedSeeAround(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_SEE_AROUND);
 }
 
 /* func_801F37B0 */
-MATCH void Area_AnswerDeclinedSeeAround_801F37B0(void) {
+MATCH static void Area_AnswerDeclinedSeeAround_801F37B0(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_SEE_AROUND);
 }
 
 /* func_801F37F4 */
-MATCH void Area_AnswerGameInvitation(void) {
+MATCH static void Area_AnswerGameInvitation(void) {
     s8 sel;
 
     sel = g_UIMessageChoice;
@@ -220,7 +220,7 @@ MATCH void Area_AnswerGameInvitation(void) {
     }
 }
 
-MATCH void func_801F3854(void) {
+MATCH static void func_801F3854(void) {
     s8 choice = g_UIMessageChoice;
 
     if (choice == 0) {
@@ -277,7 +277,7 @@ MATCH void func_801F38DC(void) {
 }
 
 /* func_801F3A34 */
-MATCH s32 Area_StartMasterEvent(void) {
+MATCH static s32 Area_StartMasterEvent(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = 4;
     g_SceneEventState.selection = 11;
@@ -285,7 +285,7 @@ MATCH s32 Area_StartMasterEvent(void) {
 }
 
 /* func_801F3A6C */
-MATCH s32 Area_StartMasterEvent_801F3A6C(void) {
+MATCH static s32 Area_StartMasterEvent_801F3A6C(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = 4;
     g_SceneEventState.selection = 12;
@@ -293,7 +293,7 @@ MATCH s32 Area_StartMasterEvent_801F3A6C(void) {
 }
 
 /* func_801F3AA4 */
-MATCH s32 Area_StartMasterEvent_801F3AA4(void) {
+MATCH static s32 Area_StartMasterEvent_801F3AA4(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = 4;
     g_SceneEventState.selection = 14;
@@ -301,7 +301,7 @@ MATCH s32 Area_StartMasterEvent_801F3AA4(void) {
 }
 
 /* func_801F3ADC */
-MATCH s32 Area_StartMasterEvent_801F3ADC(void) {
+MATCH static s32 Area_StartMasterEvent_801F3ADC(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = 4;
     g_SceneEventState.selection = 13;
@@ -309,7 +309,7 @@ MATCH s32 Area_StartMasterEvent_801F3ADC(void) {
 }
 
 /* func_801F3B14 */
-MATCH void Area_ToggleScrollLock(void) {
+MATCH static void Area_ToggleScrollLock(void) {
     g_GameFlags ^= GAME_FLAG_SCROLL_LOCK;
 }
 

@@ -22,7 +22,7 @@ MATCH static void func_801EED18(void) {
 
     BMAGIC_CLEAR_EFFECTS(i);
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 8;
+    SELF(PartyMember)->arg.count  = 8;
     SELF(PartyMember)->header.mode++;
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
         for (i = 0; i < 8; i++) {
@@ -81,11 +81,11 @@ MATCH static void func_801EF0D4(void) {
     u8           slot;
     u8           i;
 
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
-            battler = (PartyMember*)(g_BattleEnemies + SELF(PartyMember)->unk_04 * BATTLE_ENEMY_STRIDE);
+            battler = (PartyMember*)(g_BattleEnemies + SELF(PartyMember)->pick.battler * BATTLE_ENEMY_STRIDE);
         } else {
-            battler = &g_Game.members[SELF(PartyMember)->unk_04];
+            battler = &g_Game.members[SELF(PartyMember)->pick.battler];
         }
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
         SELF(PartyMember)->facing = battler->facing;
@@ -104,7 +104,7 @@ MATCH static void func_801EF0D4(void) {
                 SELF(PartyMember)->param.tick++;
             }
         }
-        Battle_ApplyDamageFlags(SELF(PartyMember)->unk_04, 0x10);
+        Battle_ApplyDamageFlags(SELF(PartyMember)->pick.battler, 0x10);
     }
 }
 
@@ -125,7 +125,7 @@ MATCH static void func_801EF3B8(void) {
     PartyMember* battler;
     PartyMember* work;
 
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
         battler                   = g_BattleEffectBattler;
         work                      = SELF(PartyMember);
@@ -137,8 +137,8 @@ MATCH static void func_801EF3B8(void) {
         SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
         SELF(PartyMember)->pos.z.fixed += D_801EF9D0[SELF(PartyMember)->param.tick].z;
         Battle_ProjectRange();
-        SELF(PartyMember)->unk_09 = 0;
-        SELF(PartyMember)->timer  = 0;
+        SELF(PartyMember)->arg.count = 0;
+        SELF(PartyMember)->timer     = 0;
         SELF(PartyMember)->header.step++;
     }
 }
@@ -151,7 +151,7 @@ MATCH static void func_801EF58C(void) {
     u8           count;
 
     work = SELF(PartyMember);
-    work->unk_09++;
+    work->arg.count++;
     work        = SELF(PartyMember);
     count       = work->timer - 1;
     work->timer = count;

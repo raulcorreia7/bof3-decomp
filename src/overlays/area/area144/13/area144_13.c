@@ -1,14 +1,18 @@
 /* area144: one source file; the bytes show no boundary inside this image. */
 #include "area144_13.h"
 
+static void func_801F2E18(void);
+static u8   Area_DragnierStepPanes(void);
+static void Area_DragnierFadePanes(void);
+
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C04 */
-MATCH s32 Area_DragnierPanesRun(void) {
+MATCH static s32 Area_DragnierPanesRun(void) {
     SYS_DISPATCH_BYTE(g_AreaDragnierPanesHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C48 */
-MATCH void Area_DragnierStart(void) {
+MATCH static void Area_DragnierStart(void) {
     Actor* work;
 
     work            = SELF(Actor);
@@ -20,7 +24,7 @@ MATCH void Area_DragnierStart(void) {
 }
 
 /* func_801F2CA4 */
-MATCH void Area_DragnierFadeWhenSettled(void) {
+MATCH static void Area_DragnierFadeWhenSettled(void) {
     if (Area_DragnierStepPanes() == 0) {
         Area_DragnierFadePanes();
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
@@ -29,14 +33,14 @@ MATCH void Area_DragnierFadeWhenSettled(void) {
 }
 
 /* func_801F2CFC */
-MATCH void Area_DragnierWaitPanes(void) {
+MATCH static void Area_DragnierWaitPanes(void) {
     if (Area_DragnierStepPanes() == 0) {
         SELF(Actor)->header.mode += 1;
     }
 }
 
 /* func_801F2D44 */
-MATCH void Area_DragnierRestoreDrawFlags(void) {
+MATCH static void Area_DragnierRestoreDrawFlags(void) {
     Actor* work;
 
     work            = SELF(Actor);
@@ -45,32 +49,32 @@ MATCH void Area_DragnierRestoreDrawFlags(void) {
 }
 
 /* func_801F2D70 */
-MATCH void Area_AdvanceMode(void) {
+MATCH static void Area_AdvanceMode(void) {
     SELF(Actor)->header.mode += 1;
 }
 
 /* func_801F2D90 */
-MATCH void Area_AdvanceMode_801F2D90(void) {
+MATCH static void Area_AdvanceMode_801F2D90(void) {
     SELF(Actor)->header.mode += 1;
 }
 
 /* func_801F2DB0 */
-MATCH void Area_AdvanceMode_801F2DB0(void) {
+MATCH static void Area_AdvanceMode_801F2DB0(void) {
     SELF(Actor)->header.mode += 1;
 }
 
 /* func_801F2DD0 */
-MATCH void Area_AdvanceMode_801F2DD0(void) {
+MATCH static void Area_AdvanceMode_801F2DD0(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-MATCH void func_801F2DF0(void) {
+MATCH static void func_801F2DF0(void) {
     Actor_Clear();
     g_ScenarioState.timer_06 = 0;
 }
 
 /* Seeds the six light rows, points each at its five projected points and averages the corners of the eight-point star into its six midpoints. */
-MATCH void func_801F2E18(void) {
+MATCH static void func_801F2E18(void) {
     /* 16 bytes of frame the function never uses. */
     VECTOR unused;
     s32    i;
@@ -139,7 +143,7 @@ MATCH void func_801F2E18(void) {
 }
 
 /* func_801F30CC */
-MATCH void Area_DragnierFadePanes(void) {
+MATCH static void Area_DragnierFadePanes(void) {
     /* FAKE: unused frame, 16 bytes. */
     FAKE_STACK_PADS(u8, 16);
     /* FAKE: the held constants keep their loads ahead of the entry base; plain stores put the base first. */
@@ -169,7 +173,7 @@ MATCH void Area_DragnierFadePanes(void) {
 }
 
 /* func_801F3124 */
-MATCH void Area_DragnierDrawPane(u8* data) {
+MATCH static void Area_DragnierDrawPane(u8* data) {
     POLY_G3* poly;
     u8       half_color;
 
@@ -249,7 +253,7 @@ MATCH void Area_DragnierDrawPane(u8* data) {
 }
 
 /* func_801F34FC */
-MATCH u8 Area_DragnierStepPanes(void) {
+MATCH static u8 Area_DragnierStepPanes(void) {
     MATRIX world;
     MATRIX screen;
     Actor* task;
@@ -318,13 +322,13 @@ MATCH u8 Area_DragnierStepPanes(void) {
 }
 
 /* func_801F376C */
-MATCH void Area_DragnierMidpoint(u8 from, u8 to, u8 dest) {
+MATCH static void Area_DragnierMidpoint(u8 from, u8 to, u8 dest) {
     D_801F3D80[dest].vx = (D_801F3D80[from].vx + D_801F3D80[to].vx) >> 1;
     D_801F3D80[dest].vy = (D_801F3D80[from].vy + D_801F3D80[to].vy) >> 1;
     D_801F3D80[dest].vz = (D_801F3D80[from].vz + D_801F3D80[to].vz) >> 1;
 }
 
-MATCH void func_801F3818(void) {
+MATCH static void func_801F3818(void) {
     if (SYS_TestFlag(g_SceneFlags, 23) == 0) {
         g_ScriptState->script_index = 2;
         g_ScriptState->cursor       = 0xFFFE;
@@ -363,7 +367,7 @@ MATCH void func_801F3818(void) {
     g_ScriptState->cursor = 0xFFFE;
 }
 
-MATCH void func_801F3A20(void) {
+MATCH static void func_801F3A20(void) {
     s32 diff;
 
     diff = (TO_COORD(29) + COORD_HALF - SELF(Actor)->pos.y.fixed) >> 15;
@@ -378,19 +382,19 @@ MATCH void func_801F3A20(void) {
     }
 }
 
-MATCH void func_801F3AB4(void) {
+MATCH static void func_801F3AB4(void) {
     if (g_Game.members[2].chr.character_id == 4) {
         g_ScriptState->cursor = (g_ScriptState->cursor + 3);
     }
 }
 
-MATCH void func_801F3AEC(void) {
+MATCH static void func_801F3AEC(void) {
     if (g_Game.members[2].chr.character_id == 2) {
         g_ScriptState->cursor = (g_ScriptState->cursor + 3);
     }
 }
 
-MATCH void func_801F3B24(void) {
+MATCH static void func_801F3B24(void) {
     s32 diff;
 
     diff = (TO_COORD(28) - SELF(Actor)->pos.y.fixed) >> 15;
@@ -402,7 +406,7 @@ MATCH void func_801F3B24(void) {
     g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
 }
 
-MATCH void func_801F3BAC(void) {
+MATCH static void func_801F3BAC(void) {
     u8 slot;
 
     slot = Actor_FindFreeSpawned();
@@ -415,7 +419,7 @@ MATCH void func_801F3BAC(void) {
     }
 }
 
-MATCH void func_801F3C78(void) {
+MATCH static void func_801F3C78(void) {
     Actor* work;
     u8     mode;
 
@@ -430,7 +434,7 @@ MATCH void func_801F3C78(void) {
 }
 
 /* func_801F3CE4 */
-MATCH void Area_AnswerPickScript(void) {
+MATCH static void Area_AnswerPickScript(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_ARMED()) {
         g_ScriptVars[0] = 0x23;
@@ -439,7 +443,7 @@ MATCH void Area_AnswerPickScript(void) {
     }
 }
 
-MATCH void func_801F3D14(void) {
+MATCH static void func_801F3D14(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         g_ScriptVars[0] = 5;

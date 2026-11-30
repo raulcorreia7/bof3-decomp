@@ -1,3 +1,3 @@
 /* func_801F3B9C, func_801F2F48 */
-MATCH void FairyCasino_AnswerNumbersGiveUp(void) {
+MATCH static void FairyCasino_AnswerNumbersGiveUp(void) {
 }

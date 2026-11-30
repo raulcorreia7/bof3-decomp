@@ -7,14 +7,12 @@
 #include "overlays/area/worlds/world02.h"
 
 #define g_CurrentActor ((u8*)g_CurrentActor)
+extern u8 D_801F3E90[];
 /* D_801F3EAC */
 extern u8 g_AreaStepHandlers[];
 
 /* The cell the scene-flag pair selects. */
 extern Cell2 D_801F4850[];
-
-void      func_801F2F38(s32 index, s32 height);
-extern u8 D_801F3E90[];
 
 /* The four corner vectors RotTransPers4 projects; g_ScratchPadVectors forwards. */
 
@@ -42,8 +40,6 @@ extern u8 D_801F3F34[][4][3];
 
 /* The bits of a tile word a depth-scaled offset may change. */
 #define AREA106_TILE_WORD_MASK (0xFFF8u << 16)
-
-void func_801F31DC(s32 depth, s32 height);
 
 /* The ring centre x and y func_801F33D4 keeps on the scratchpad, read back as unsigned halfwords. */
 extern s16 D_1F800034_S16;

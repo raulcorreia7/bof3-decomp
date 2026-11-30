@@ -16,18 +16,11 @@ extern Callback g_AreaDragnierPanesHandlers[];
 /* The palette-dirty byte the setup step clears. */
 extern u8       D_801F4960;
 
-void func_801F2E18(void);
 /* The palette row clear the setup step enters. */
-/* func_801F30CC */
-void Area_DragnierFadePanes(void);
 
 /* Draws one rising record of AREA_WORK as three semi-transparent triangles. */
-/* func_801F3124 */
-void Area_DragnierDrawPane(u8* data);
 
 /* Projects the 14 points, then steps and draws the six records at AREA_WORK; nonzero while any is active. */
-/* func_801F34FC */
-u8 Area_DragnierStepPanes(void);
 
 /* One of the six rising light records at AREA_WORK: five projected points, a colour and its step state. */
 typedef struct LightRow {

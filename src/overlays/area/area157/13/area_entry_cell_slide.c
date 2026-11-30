@@ -2,13 +2,13 @@
 #include "area157_13.h"
 
 /* func_801F3440 */
-MATCH void Area_RunStep_801F3440(void) {
+MATCH static void Area_RunStep_801F3440(void) {
     SYS_DISPATCH_BYTE(D_801F3924, SELF(Actor)->header.step);
 }
 
 #include "overlays/area/shared/func_801F2C48.h"
 
-MATCH void func_801F3484(void) {
+MATCH static void func_801F3484(void) {
     AREA_START_ENTRY_CELL(D_801F3924, 256, -2);
 }
 
@@ -36,14 +36,14 @@ MATCH void func_801F35E0(void) {
     }
 }
 
-MATCH void func_801F3718(void) {
+MATCH static void func_801F3718(void) {
     SELF(Actor)->screen_y += 0x20;
     if (SELF(Actor)->screen_y >= 0x100) {
         SELF(Actor)->header.step++;
     }
 }
 
-MATCH void func_801F3760(void) {
+MATCH static void func_801F3760(void) {
     Actor* work;
 
     work = SELF(Actor);
@@ -72,7 +72,7 @@ advance:
     work->header.step++;
 }
 
-MATCH void func_801F3864(void) {
+MATCH static void func_801F3864(void) {
     Actor* work;
 
     work = SELF(Actor);

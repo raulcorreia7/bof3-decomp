@@ -17,8 +17,6 @@
 extern Callback g_AreaModeHandlers[];
 
 /* The selection-arm and work-reset calls shared with the field. */
-/* The draw step that reads the three-word work position. */
-void Area_DrawLightPillar(s32* pos);
 
 /* The focus-point projection the depth step enters. */
 #endif

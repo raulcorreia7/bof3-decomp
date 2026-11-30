@@ -17,7 +17,7 @@ MATCH static void BMagic_BlizzardStart(void) {
     func_800AF764();
     SELF(PartyMember)->facing     = g_BattleEffectBattler->facing;
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 8;
+    SELF(PartyMember)->arg.count  = 8;
     SELF(PartyMember)->timer      = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 16; i++) {
@@ -39,8 +39,8 @@ MATCH static void BMagic_BlizzardStart(void) {
 MATCH static void func_801EEDD8(void) {
     u8 timer;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x200);
         SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
@@ -71,19 +71,19 @@ MATCH void func_801EEEE4(void) {
 MATCH static void func_801EEFB8(void) {
     u8 timer;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
         SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
-        SELF(PartyMember)->work[0] = D_801F0408[SELF(PartyMember)->unk_04].x;
-        SELF(PartyMember)->work[1] = D_801F0408[SELF(PartyMember)->unk_04].y;
+        SELF(PartyMember)->work[0] = D_801F0408[SELF(PartyMember)->pick.variant].x;
+        SELF(PartyMember)->work[1] = D_801F0408[SELF(PartyMember)->pick.variant].y;
         Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->work[0];
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->work[1];
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
         switch (SELF(PartyMember)->facing) {
             case 0:
-                if (!(SELF(PartyMember)->unk_04 & 1)) {
+                if (!(SELF(PartyMember)->pick.variant & 1)) {
                     SELF(PartyMember)->work[3] = RANDOM_MASK(0xFF) + 0xE80;
                 } else {
                     SELF(PartyMember)->work[3] = RANDOM_MASK(0xFF) + 0x80;
@@ -94,7 +94,7 @@ MATCH static void func_801EEFB8(void) {
                 }
                 break;
             case 1:
-                if (!(SELF(PartyMember)->unk_04 & 1)) {
+                if (!(SELF(PartyMember)->pick.variant & 1)) {
                     SELF(PartyMember)->work[4] = RANDOM_MASK(0xFF) + 0xE80;
                 } else {
                     SELF(PartyMember)->work[4] = RANDOM_MASK(0xFF) + 0x80;
@@ -105,7 +105,7 @@ MATCH static void func_801EEFB8(void) {
                 }
                 break;
             case 2:
-                if (SELF(PartyMember)->unk_04 & 1) {
+                if (SELF(PartyMember)->pick.variant & 1) {
                     SELF(PartyMember)->work[3] = RANDOM_MASK(0xFF) + 0xE80;
                 } else {
                     SELF(PartyMember)->work[3] = RANDOM_MASK(0xFF) + 0x80;
@@ -116,7 +116,7 @@ MATCH static void func_801EEFB8(void) {
                 }
                 break;
             case 3:
-                if (SELF(PartyMember)->unk_04 & 1) {
+                if (SELF(PartyMember)->pick.variant & 1) {
                     SELF(PartyMember)->work[4] = RANDOM_MASK(0xFF) + 0xE80;
                 } else {
                     SELF(PartyMember)->work[4] = RANDOM_MASK(0xFF) + 0x80;
@@ -127,8 +127,8 @@ MATCH static void func_801EEFB8(void) {
                 }
                 break;
         }
-        SELF(PartyMember)->param.tick = 30 - D_801F0498[SELF(PartyMember)->unk_04];
-        SELF(PartyMember)->unk_09     = 0;
+        SELF(PartyMember)->param.tick = 30 - D_801F0498[SELF(PartyMember)->pick.variant];
+        SELF(PartyMember)->arg.count  = 0;
         SELF(PartyMember)->timer      = 0;
         SELF(PartyMember)->header.step += 1;
     }
@@ -136,9 +136,9 @@ MATCH static void func_801EEFB8(void) {
 
 /* func_801EF2CC */
 MATCH static void BMagic_BlizzardShardGrow(void) {
-    SELF(PartyMember)->unk_09 += 2;
+    SELF(PartyMember)->arg.count += 2;
     SELF(PartyMember)->timer += 2;
-    if (SELF(PartyMember)->unk_09 == g_BMagicBlizzardShardGrowStepHandlers[SELF(PartyMember)->unk_04]) {
+    if (SELF(PartyMember)->arg.count == g_BMagicBlizzardShardGrowStepHandlers[SELF(PartyMember)->pick.variant]) {
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -171,10 +171,10 @@ MATCH static void BMagic_BlizzardShardDrawCrystal(void) {
     s32       x;
     s32       y;
 
-    g_ScratchPad.cells.halves[2] = SELF(PartyMember)->unk_09 * 34;
-    g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_09 * 24;
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 6;
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_09 * 9;
+    g_ScratchPad.cells.halves[2] = SELF(PartyMember)->arg.count * 34;
+    g_ScratchPad.cells.halves[3] = SELF(PartyMember)->arg.count * 24;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 6;
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->arg.count * 9;
     for (j = 0; j < 4; j++) {
         if (j == 2) {
             continue;

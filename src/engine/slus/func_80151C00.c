@@ -6,7 +6,7 @@
 
 /* Steps the menu cursor bob and its blink timer. */
 /* func_80151C00 */
-MATCH void func_80151C00(void) {
+MATCH static void func_80151C00(void) {
     s8  pos;
     u16 timer;
     u8* step = &g_UIMessageChoiceStep;

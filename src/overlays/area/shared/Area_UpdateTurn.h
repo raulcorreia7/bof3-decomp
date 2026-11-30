@@ -1,4 +1,4 @@
-MATCH void Area_UpdateTurn(void) {
+MATCH static void Area_UpdateTurn(void) {
     Actor* actor;
     s32    heading;
 

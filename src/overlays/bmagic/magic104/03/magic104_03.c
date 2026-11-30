@@ -44,7 +44,7 @@ MATCH static void BMagic_SiroccoStart(void) {
 /* func_801EEE7C */
 MATCH static void BMagic_SiroccoWaitFirstRing(void) {
     if (SELF(PartyMember)->param.tick == 7) {
-        SELF(PartyMember)->unk_09 = 8;
+        SELF(PartyMember)->arg.count = 8;
         SELF(PartyMember)->header.mode += 1;
     }
 }
@@ -55,8 +55,8 @@ MATCH static void BMagic_SiroccoSecondRing(void) {
     u8  slot;
     u32 i;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         SELF(PartyMember)->param.tick = 0;
         SELF(PartyMember)->header.mode += 1;
@@ -120,8 +120,8 @@ MATCH static void func_801EF178(void) {
             cue = 0x101;
         }
         SND_SEQueueSelection(cue);
-        SELF(PartyMember)->unk_09 = 0;
-        SELF(PartyMember)->timer  = 0;
+        SELF(PartyMember)->arg.count = 0;
+        SELF(PartyMember)->timer     = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -130,8 +130,8 @@ MATCH static void func_801EF178(void) {
 MATCH static void BMagic_SiroccoWhirlGrow(void) {
     u8 count;
 
-    count                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) == 8) {
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.step += 1;
@@ -143,8 +143,8 @@ MATCH static void BMagic_SiroccoWhirlSpin(void) {
     u8 count;
 
     SELF(PartyMember)->timer += 1;
-    count                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) == 0x10) {
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.step += 1;
@@ -156,11 +156,11 @@ MATCH static void BMagic_SiroccoWhirlEnd(void) {
     PartyMember* work;
     PartyMember* active;
 
-    work         = SELF(PartyMember);
-    work->timer  = work->timer + 1;
-    work         = SELF(PartyMember);
-    work->unk_09 = work->unk_09 + 1;
-    if (work->unk_09 == 0x18) {
+    work            = SELF(PartyMember);
+    work->timer     = work->timer + 1;
+    work            = SELF(PartyMember);
+    work->arg.count = work->arg.count + 1;
+    if (work->arg.count == 0x18) {
         active             = BATTLE_ACTIVE_WORK;
         active->param.tick = SELF(PartyMember)->param.tick;
         Effect_Reset();
@@ -178,13 +178,13 @@ MATCH static void BMagic_SiroccoDrawFunnel(void) {
     s32      x;
     s32      y;
 
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 30;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 30;
     if (SELF(PartyMember)->header.step >= 2) {
-        g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->unk_09 - 8) * 15 + 240;
+        g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->arg.count - 8) * 15 + 240;
     }
     g_ScratchPad.cells.halves[2] = 24;
     if (SELF(PartyMember)->header.step >= 2) {
-        g_ScratchPad.cells.halves[2] -= (SELF(PartyMember)->unk_09 - 8) / 2;
+        g_ScratchPad.cells.halves[2] -= (SELF(PartyMember)->arg.count - 8) / 2;
     }
     for (k = g_ScratchPad.cells.halves[2]; k > 16; k--) {
         setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(0), FIXED_MUL(rcos((k - 1) << 7), g_ScratchPad.cells.halves[0])),
@@ -268,7 +268,7 @@ MATCH static void BMagic_SiroccoDrawDisc(void) {
     s32      radius;
 
     radius                       = rcos(ANGLE_180) * 30;
-    g_ScratchPad.cells.halves[0] = radius * SELF(PartyMember)->unk_09 >> 12;
+    g_ScratchPad.cells.halves[0] = radius * SELF(PartyMember)->arg.count >> 12;
     g_ScratchPadVectors[2].vx    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[2].vy    = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);
     for (i = 1; i <= 32; i++) {
@@ -314,9 +314,9 @@ MATCH static void BMagic_SiroccoDrawRing(void) {
     s32      radius;
 
     radius                       = rcos(ANGLE_180) * 34;
-    g_ScratchPad.cells.halves[0] = FIXED_MUL(radius, (SELF(PartyMember)->unk_09 + 1));
+    g_ScratchPad.cells.halves[0] = FIXED_MUL(radius, (SELF(PartyMember)->arg.count + 1));
     radius                       = rcos(ANGLE_180) * 34;
-    g_ScratchPad.cells.halves[1] = radius * SELF(PartyMember)->unk_09 >> 12;
+    g_ScratchPad.cells.halves[1] = radius * SELF(PartyMember)->arg.count >> 12;
     g_ScratchPadVectors[1].vx    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[1].vy    = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[3].vx    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[1]);
@@ -339,8 +339,8 @@ MATCH static void BMagic_SiroccoDrawRing(void) {
         g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(i << 8), g_ScratchPad.cells.halves[1]);
         g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(i << 8), g_ScratchPad.cells.halves[1]);
         g_ScratchPadVectors[3].vz = 0;
-        if (SELF(PartyMember)->unk_09 > 8) {
-            g_ScratchPad.cells.halves[3] = 33 - (SELF(PartyMember)->unk_09 - 8) * 2;
+        if (SELF(PartyMember)->arg.count > 8) {
+            g_ScratchPad.cells.halves[3] = 33 - (SELF(PartyMember)->arg.count - 8) * 2;
             setRGB0(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
             setRGB1(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         } else {
@@ -370,7 +370,7 @@ MATCH static void BMagic_SiroccoBurstDelay(void) {
 
     work = SELF(PartyMember);
     if (work->timer == 0) {
-        work->unk_09 = 8;
+        work->arg.count = 8;
         COORD_INT(work->pos.z) += 512;
         BMagic_NextStep();
     } else {
@@ -386,9 +386,9 @@ MATCH static void func_801F034C(void) {
     BMagic_SiroccoDrawSphere();
     PopMatrix();
     work = SELF(PartyMember);
-    next = work->unk_09 - 1;
+    next = work->arg.count - 1;
     COORD_INT(work->pos.z) -= 64;
-    work->unk_09 = next;
+    work->arg.count = next;
     if (next == 0) {
         g_BattleEffectBattler->param.tick = SELF(PartyMember)->param.tick;
         Effect_Reset();
@@ -406,7 +406,7 @@ MATCH static void BMagic_SiroccoDrawSphere(void) {
     s32      x;
     s32      y;
 
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 8;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 8;
     for (band = 4; band < 12; band++) {
         g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(0), FIXED_MUL(rcos(band << 8), g_ScratchPad.cells.halves[0]));
         g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(0), FIXED_MUL(rcos(band << 8), g_ScratchPad.cells.halves[0]));
@@ -435,7 +435,7 @@ MATCH static void BMagic_SiroccoDrawSphere(void) {
             PSX_SET_SEMI_TRANSPARENT(prim);
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                           &depth, &flag);
-            setRGB0(prim, SELF(PartyMember)->unk_09 * 24 + 1, SELF(PartyMember)->unk_09 * 24 + 1, SELF(PartyMember)->unk_09 * 16 + 1);
+            setRGB0(prim, SELF(PartyMember)->arg.count * 24 + 1, SELF(PartyMember)->arg.count * 24 + 1, SELF(PartyMember)->arg.count * 16 + 1);
             setRGB1(prim, prim->r0, prim->g0, prim->b0);
             setRGB2(prim, prim->r0, prim->g0, prim->b0);
             setRGB3(prim, prim->r0, prim->g0, prim->b0);

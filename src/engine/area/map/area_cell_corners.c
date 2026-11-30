@@ -1,11 +1,14 @@
 /* The cell corner test. */
 #include "engine/game/00/game_00.h"
 
+static u8 func_801C476C(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cells);
+static u8 func_801C48FC(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cells);
+
 MATCH u8 Area_CellTestCorners(s32 pos_x, s32 pos_y, s32 flag, s32 wanted_code, u8 mask_cells) {
     GAME_TEST_MAP_CELLS(func_801C48FC, func_801C476C, pos_x, pos_y, flag, wanted_code, mask_cells);
 }
 
-MATCH u8 func_801C476C(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cells) {
+MATCH static u8 func_801C476C(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cells) {
     u8  cells[4];
     s16 x;
     s16 y;
@@ -45,7 +48,7 @@ found:
     return 1;
 }
 
-MATCH u8 func_801C48FC(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cells) {
+MATCH static u8 func_801C48FC(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cells) {
     u8  cells[4];
     s32 i;
 

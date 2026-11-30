@@ -1,6 +1,9 @@
 /* The actor motion modes: wander, flee, chase, route and the request script. */
 #include "engine/game/00/game_00.h"
 
+static s32 func_801A1BC0(Actor* record);
+static s32 func_801A1ED8(s32 x, s32 y, s32 route, s32 unused);
+
 /* func_801A0AE4 */
 MATCH void Actor_RunWander(Actor* record) {
     u8     result;
@@ -486,7 +489,7 @@ MATCH bool Actor_IsAheadBlocked(Actor* arg) {
 
 /* Route movement step table in main-exe data: one 8-byte record per route {x step, y step}. */
 
-MATCH s32 func_801A1BC0(Actor* record) {
+MATCH static s32 func_801A1BC0(Actor* record) {
     Actor* work;
     u8     route;
     s32    xstep;
@@ -590,7 +593,7 @@ INCLUDE_ASM(func_801A1C5C);
 #endif
 
 /* Accumulates the blocked-cell probes around a 16.16 point for the route's facing. */
-MATCH s32 func_801A1ED8(s32 x, s32 y, s32 route, s32 unused) {
+MATCH static s32 func_801A1ED8(s32 x, s32 y, s32 route, s32 unused) {
     u8 sum;
 
     switch (route & BYTE_MASK) {

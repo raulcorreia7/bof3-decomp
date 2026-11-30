@@ -18,7 +18,7 @@ MATCH static void BMagic_LastResortStart(void) {
     SELF(PartyMember)->pos.y      = battler->pos.y;
     SELF(PartyMember)->pos.z      = battler->pos.z;
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 16;
+    SELF(PartyMember)->arg.count  = 16;
     SELF(PartyMember)->header.mode += 1;
     first_slot                                   = Battle_AllocEffect(1, 0x47) & BYTE_MASK;
     g_BattleEffects[first_slot].target.party     = SELF(PartyMember);

@@ -1,8 +1,10 @@
 /* area105: one source file; the bytes show no boundary inside this image. */
 #include "area105_13.h"
 
+static void func_801F2D9C(s32);
+
 /* func_801F2C04 */
-MATCH s32 Area_RunStep(void) {
+MATCH static s32 Area_RunStep(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
@@ -13,7 +15,7 @@ MATCH void func_801F2C48(void) {
     }
 }
 
-MATCH void func_801F2C94(void) {
+MATCH static void func_801F2C94(void) {
     if (g_AreaSceneMode == 1) {
         SELF(Actor)->header.step += 1;
         func_801F2D9C(0);
@@ -29,7 +31,7 @@ MATCH void func_801F2CDC(void) {
     func_801F2D9C(0);
 }
 
-MATCH void func_801F2D38(void) {
+MATCH static void func_801F2D38(void) {
     SELF(Actor)->timer++;
     if (g_AreaSceneMode == 0) {
         Actor_Clear();
@@ -39,7 +41,7 @@ MATCH void func_801F2D38(void) {
 
 /* Draws the three cell-row quads: the texture window, a semi-transparent quad a row, and the
  * final 0x100-wide window. */
-MATCH void func_801F2D9C(s32 phase) {
+MATCH static void func_801F2D9C(s32 phase) {
     POLY_FT4* prim;
     RECT*     tw;
     long      depth;
@@ -99,7 +101,7 @@ MATCH void func_801F2D9C(s32 phase) {
 }
 
 /* func_801F3140 */
-MATCH void Area_StartGeneFoundEvent(void) {
+MATCH static void Area_StartGeneFoundEvent(void) {
     Scene_StartEvent(0x2C, 0);
     g_SceneEventState.selection = 9;
 }
@@ -146,7 +148,7 @@ MATCH s32 func_801F3210(s32 x, s32 y) {
     return 0;
 }
 
-MATCH void func_801F32B0(void) {
+MATCH static void func_801F32B0(void) {
     if (g_GameLastAreaId == AREA_ID_RHAPALA_WORLD_MAP) {
         if (g_GameCellType == 0) {
             SYS_SetFlag(g_SceneEventFlags, 79);

@@ -98,7 +98,7 @@ NON_MATCHING void BMagic_TornadoStart(void) {
     SELF(PartyMember)->pos.y.fixed = SELF(PartyMember)->work[4] + (rcos(0) << 6);
     func_801F0544();
     SND_SEQueueSelection(0x100);
-    SELF(PartyMember)->unk_09 = D_801F065C[SELF(PartyMember)->facing];
+    SELF(PartyMember)->arg.work = D_801F065C[SELF(PartyMember)->facing];
     SELF(PartyMember)->header.mode++;
 }
 #else
@@ -113,8 +113,8 @@ MATCH static void func_801EF118(void) {
 
     work                           = SELF(PartyMember);
     cell                           = (s16*)&D_1F80000E;
-    angle                          = work->unk_09 + 1;
-    work->unk_09                   = angle;
+    angle                          = work->arg.count + 1;
+    work->arg.count                = angle;
     *cell                          = angle << 4;
     SELF(PartyMember)->pos.x.fixed = SELF(PartyMember)->work[3] + (rsin((s16)(angle << 4)) << 6);
     SELF(PartyMember)->pos.y.fixed = SELF(PartyMember)->work[4] + (rcos(*cell) << 6);
@@ -133,29 +133,29 @@ MATCH static void func_801EF224(void) {
     SYS_DISPATCH_BYTE(D_801F0670, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         func_801EF638();
-        BMagic_TornadoFunnelDrawBand(-SELF(PartyMember)->unk_09 & 0x3F, 0x20);
-        BMagic_TornadoFunnelDrawBand((8 - SELF(PartyMember)->unk_09) & 0x3F, 0x20);
-        BMagic_TornadoFunnelDrawBand((16 - SELF(PartyMember)->unk_09) & 0x3F, 0x20);
-        BMagic_TornadoFunnelDrawBand((24 - SELF(PartyMember)->unk_09) & 0x3F, 0x20);
-        BMagic_TornadoFunnelDrawBand((32 - SELF(PartyMember)->unk_09) & 0x3F, 0x20);
-        BMagic_TornadoFunnelDrawBand((40 - SELF(PartyMember)->unk_09) & 0x3F, 0x20);
-        BMagic_TornadoFunnelDrawBand((48 - SELF(PartyMember)->unk_09) & 0x3F, 0x20);
-        BMagic_TornadoFunnelDrawBand((56 - SELF(PartyMember)->unk_09) & 0x3F, 0x20);
-        BMagic_TornadoFunnelDrawBand((4 - SELF(PartyMember)->unk_09 * 2) & 0x3E, 0x50);
-        BMagic_TornadoFunnelDrawBand((12 - SELF(PartyMember)->unk_09 * 2) & 0x3E, 0x50);
-        BMagic_TornadoFunnelDrawBand((20 - SELF(PartyMember)->unk_09 * 2) & 0x3E, 0x50);
-        BMagic_TornadoFunnelDrawBand((28 - SELF(PartyMember)->unk_09 * 2) & 0x3E, 0x50);
-        BMagic_TornadoFunnelDrawBand((36 - SELF(PartyMember)->unk_09 * 2) & 0x3E, 0x50);
-        BMagic_TornadoFunnelDrawBand((44 - SELF(PartyMember)->unk_09 * 2) & 0x3E, 0x50);
-        BMagic_TornadoFunnelDrawBand((52 - SELF(PartyMember)->unk_09 * 2) & 0x3E, 0x50);
-        BMagic_TornadoFunnelDrawBand((60 - SELF(PartyMember)->unk_09 * 2) & 0x3E, 0x50);
+        BMagic_TornadoFunnelDrawBand(-SELF(PartyMember)->arg.count & 0x3F, 0x20);
+        BMagic_TornadoFunnelDrawBand((8 - SELF(PartyMember)->arg.count) & 0x3F, 0x20);
+        BMagic_TornadoFunnelDrawBand((16 - SELF(PartyMember)->arg.count) & 0x3F, 0x20);
+        BMagic_TornadoFunnelDrawBand((24 - SELF(PartyMember)->arg.count) & 0x3F, 0x20);
+        BMagic_TornadoFunnelDrawBand((32 - SELF(PartyMember)->arg.count) & 0x3F, 0x20);
+        BMagic_TornadoFunnelDrawBand((40 - SELF(PartyMember)->arg.count) & 0x3F, 0x20);
+        BMagic_TornadoFunnelDrawBand((48 - SELF(PartyMember)->arg.count) & 0x3F, 0x20);
+        BMagic_TornadoFunnelDrawBand((56 - SELF(PartyMember)->arg.count) & 0x3F, 0x20);
+        BMagic_TornadoFunnelDrawBand((4 - SELF(PartyMember)->arg.count * 2) & 0x3E, 0x50);
+        BMagic_TornadoFunnelDrawBand((12 - SELF(PartyMember)->arg.count * 2) & 0x3E, 0x50);
+        BMagic_TornadoFunnelDrawBand((20 - SELF(PartyMember)->arg.count * 2) & 0x3E, 0x50);
+        BMagic_TornadoFunnelDrawBand((28 - SELF(PartyMember)->arg.count * 2) & 0x3E, 0x50);
+        BMagic_TornadoFunnelDrawBand((36 - SELF(PartyMember)->arg.count * 2) & 0x3E, 0x50);
+        BMagic_TornadoFunnelDrawBand((44 - SELF(PartyMember)->arg.count * 2) & 0x3E, 0x50);
+        BMagic_TornadoFunnelDrawBand((52 - SELF(PartyMember)->arg.count * 2) & 0x3E, 0x50);
+        BMagic_TornadoFunnelDrawBand((60 - SELF(PartyMember)->arg.count * 2) & 0x3E, 0x50);
         PopMatrix();
     }
 }
 
 MATCH void func_801EF4C4(void) {
-    SELF(PartyMember)->unk_09 = 0;
-    SELF(PartyMember)->timer  = 0;
+    SELF(PartyMember)->arg.count = 0;
+    SELF(PartyMember)->timer     = 0;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -164,7 +164,7 @@ MATCH static void BMagic_TornadoFunnelGrow(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    work->unk_09++;
+    work->arg.count++;
     work = SELF(PartyMember);
     work->timer += 2;
     if (work->timer == 32) {
@@ -177,7 +177,7 @@ MATCH static void BMagic_TornadoFunnelGrow(void) {
 MATCH static void BMagic_TornadoHold_801EF570(void) {
     u8 timer;
 
-    BMAGIC_STEP_TIMER(unk_09, 1, 160);
+    BMAGIC_STEP_TIMER(arg.count, 1, 160);
 }
 
 /* func_801EF5C0 */
@@ -311,7 +311,7 @@ MATCH static void BMagic_TornadoMoteTask(void) {
     SYS_DISPATCH_BYTE(g_BMagicTornadoMoteTaskHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         angle                          = &g_ScratchPad.cells.halves[7];
-        *angle                         = ((SELF(PartyMember)->unk_09 * 3) & 0x3F) << 6;
+        *angle                         = ((SELF(PartyMember)->arg.count * 3) & 0x3F) << 6;
         g_ScratchPad.cells.halves[0]   = SELF(PartyMember)->work[0] + FIXED_MUL(rsin((g_FrameCount & 0xF) << 6), 16);
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + ((rcos(*angle) * g_ScratchPad.cells.halves[0]) >> 3);
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + ((rsin(*angle) * g_ScratchPad.cells.halves[0]) >> 3);
@@ -334,7 +334,7 @@ MATCH static void BMagic_TornadoMoteRise(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    work->unk_09++;
+    work->arg.count++;
     work = SELF(PartyMember);
     work->timer++;
     if (work->timer == 32) {
@@ -347,7 +347,7 @@ MATCH static void BMagic_TornadoMoteRise(void) {
 MATCH static void BMagic_TornadoHold(void) {
     u8 timer;
 
-    BMAGIC_STEP_TIMER(unk_09, 1, 160);
+    BMAGIC_STEP_TIMER(arg.count, 1, 160);
 }
 
 MATCH static void func_801F012C(void) {
@@ -355,7 +355,7 @@ MATCH static void func_801F012C(void) {
     u8           count;
 
     work = SELF(PartyMember);
-    work->unk_09++;
+    work->arg.count++;
     work        = SELF(PartyMember);
     count       = work->timer - 1;
     work->timer = count;

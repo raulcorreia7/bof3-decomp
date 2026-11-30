@@ -14,7 +14,7 @@ MATCH static void BMagic_CombustionSparkPlace(void) {
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + (rsin(*angle) * SELF(PartyMember)->work[0]);
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + (rcos(*angle) * SELF(PartyMember)->work[0]);
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
-    SELF(PartyMember)->unk_09      = 8;
+    SELF(PartyMember)->arg.count   = 8;
     SELF(PartyMember)->timer       = 16;
     SELF(PartyMember)->header.step += 1;
 }
@@ -35,7 +35,7 @@ MATCH static void BMagic_CombustionSparkFly(void) {
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + velocity;
     velocity                       = rcos(*angle_cell) * SELF(PartyMember)->work[0];
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + velocity;
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -116,7 +116,7 @@ MATCH static void BMagic_CombustionWavePlace(void) {
     SELF(PartyMember)->screen_y.value = src->screen_y.value;
     func_800A9610(g_Battle.target_selector, 16);
     SELF(PartyMember)->param.tick = 8;
-    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->timer      = 4;
     SELF(PartyMember)->header.step += 1;
 }
@@ -157,9 +157,9 @@ MATCH static void BMagic_CombustionWaveEnd(void) {
 
     work = SELF(PartyMember);
     work->param.tick += 4;
-    work         = SELF(PartyMember);
-    count        = work->unk_09 - 1;
-    work->unk_09 = count;
+    work            = SELF(PartyMember);
+    count           = work->arg.count - 1;
+    work->arg.count = count;
     if (count == 0) {
         active = BATTLE_ACTIVE_WORK;
         active->param.tick--;
@@ -181,9 +181,9 @@ MATCH static void BMagic_CombustionDrawWave(void) {
     work                         = SELF(PartyMember);
     g_ScratchPad.cells.halves[0] = work->param.tick;
     g_ScratchPad.cells.halves[1] = work->param.tick * 2;
-    g_ScratchPad.cells.halves[5] = work->unk_09 * 15;
-    g_ScratchPad.cells.halves[6] = work->unk_09 * 8;
-    g_ScratchPad.cells.halves[7] = work->unk_09 * 8;
+    g_ScratchPad.cells.halves[5] = work->arg.count * 15;
+    g_ScratchPad.cells.halves[6] = work->arg.count * 8;
+    g_ScratchPad.cells.halves[7] = work->arg.count * 8;
     x                            = work->screen_x.value - 0x100;
     y                            = work->screen_y.value;
     for (i = 0; (u32)(i & BYTE_MASK) < 32; i++) {

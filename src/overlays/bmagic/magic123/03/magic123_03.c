@@ -78,7 +78,7 @@ MATCH static void BMagic_FrostBreathStart(void) {
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x02));
     Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
-    SELF(PartyMember)->unk_09 = 0;
+    SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->header.mode++;
 }
 
@@ -97,8 +97,8 @@ MATCH void func_801EF108(void) {
 MATCH static void BMagic_FrostBreathMoteLaunch(void) {
     u8 timer;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                       = SELF(PartyMember)->arg.work - 1;
+    SELF(PartyMember)->arg.work = timer;
     if (!(timer & BYTE_MASK)) {
         SELF(PartyMember)->screen_x.value = g_BattleEffectBattler->screen_x.value;
         SELF(PartyMember)->screen_y.value = g_BattleEffectBattler->screen_y.value;
@@ -107,10 +107,10 @@ MATCH static void BMagic_FrostBreathMoteLaunch(void) {
         } else {
             SELF(PartyMember)->work[2] = g_BattleEffectBattler->work[2] - RANDOM_MASK(BYTE_MASK);
         }
-        SELF(PartyMember)->unk_03     = RANDOM_MASK(7);
+        SELF(PartyMember)->sub.work   = RANDOM_MASK(7);
         SELF(PartyMember)->work[0]    = RANDOM_MASK(7) + 8;
         SELF(PartyMember)->param.tick = rand();
-        SELF(PartyMember)->unk_09     = RANDOM_MASK(0xF) + 8;
+        SELF(PartyMember)->arg.work   = RANDOM_MASK(0xF) + 8;
         SELF(PartyMember)->timer      = 2;
         SELF(PartyMember)->header.step += 1;
     }
@@ -128,10 +128,10 @@ MATCH static void BMagic_FrostBreathMoteFly(void) {
     SELF(PartyMember)->screen_y.value += FIXED_MUL(rcos(*angle), g_ScratchPad.cells.halves[0]);
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->screen_y.value;
-    if (SELF(PartyMember)->timer < SELF(PartyMember)->unk_03 + 6) {
+    if (SELF(PartyMember)->timer < SELF(PartyMember)->sub.work + 6) {
         SELF(PartyMember)->timer += 2;
     }
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         if (g_FrameCount & 1) {
             if (SELF(PartyMember)->header.mode & 1) {
                 SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
@@ -153,7 +153,7 @@ MATCH static void func_801EF4AC(void) {
     u8 timer;
 
     SELF(PartyMember)->param.tick += 1;
-    SELF(PartyMember)->unk_09 += 1;
+    SELF(PartyMember)->arg.count += 1;
     timer                    = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer = timer;
     if (!(timer & BYTE_MASK)) {
@@ -182,11 +182,11 @@ MATCH static void BMagic_FrostBreathMoteDrawHex(void) {
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[4]);
-        phase                        = (D_801EFD6C[i] + SELF(PartyMember)->unk_09) & 0x3F;
+        phase                        = (D_801EFD6C[i] + SELF(PartyMember)->arg.count) & 0x3F;
         g_ScratchPad.cells.halves[2] = phase << 6;
         prim->x1                     = g_ScratchPad.cells.halves[3] + FIXED_MUL(rsin(phase << 6), g_ScratchPad.cells.halves[0]);
         prim->y1                     = g_ScratchPad.cells.halves[4] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
-        phase                        = (D_801EFD6C[i + 1] + SELF(PartyMember)->unk_09) & 0x3F;
+        phase                        = (D_801EFD6C[i + 1] + SELF(PartyMember)->arg.count) & 0x3F;
         g_ScratchPad.cells.halves[2] = phase << 6;
         prim->x2                     = g_ScratchPad.cells.halves[3] + FIXED_MUL(rsin(phase << 6), g_ScratchPad.cells.halves[0]);
         prim->y2                     = g_ScratchPad.cells.halves[4] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
@@ -210,13 +210,13 @@ MATCH static void BMagic_FrostBreathMoteDrawRing(void) {
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        phase                        = (D_801EFD6C[i] + SELF(PartyMember)->unk_09) & 0x3F;
+        phase                        = (D_801EFD6C[i] + SELF(PartyMember)->arg.count) & 0x3F;
         g_ScratchPad.cells.halves[2] = phase << 6;
         setXY0(prim, g_ScratchPad.cells.halves[3] + FIXED_MUL(rsin(phase << 6), g_ScratchPad.cells.halves[7]),
                g_ScratchPad.cells.halves[4] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[7]));
         prim->x2                     = g_ScratchPad.cells.halves[3] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         prim->y2                     = g_ScratchPad.cells.halves[4] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
-        phase                        = (D_801EFD6C[i + 1] + SELF(PartyMember)->unk_09) & 0x3F;
+        phase                        = (D_801EFD6C[i + 1] + SELF(PartyMember)->arg.count) & 0x3F;
         g_ScratchPad.cells.halves[2] = phase << 6;
         prim->x1                     = g_ScratchPad.cells.halves[3] + FIXED_MUL(rsin(phase << 6), g_ScratchPad.cells.halves[7]);
         prim->y1                     = g_ScratchPad.cells.halves[4] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[7]);
@@ -257,16 +257,16 @@ draw:
     PSX_SET_SEMI_TRANSPARENT(prim);
 
     k         = i * 2;
-    angle     = (k + SELF(PartyMember)->unk_09) & 0xF;
+    angle     = (k + SELF(PartyMember)->arg.count) & 0xF;
     params[2] = angle << 8;
     setXY0(prim, params[3] + FIXED_MUL(rsin(params[2]), params[7]), params[4] + FIXED_MUL(rcos(params[2]), params[7]));
 
-    angle     = (k + 5 + SELF(PartyMember)->unk_09) & 0xF;
+    angle     = (k + 5 + SELF(PartyMember)->arg.count) & 0xF;
     params[2] = angle << 8;
     prim->x1  = params[3] + FIXED_MUL(rsin(params[2]), params[7]);
     prim->y1  = params[4] + FIXED_MUL(rcos(params[2]), params[7]);
 
-    k         = (k + 10 + SELF(PartyMember)->unk_09) & 0xF;
+    k         = (k + 10 + SELF(PartyMember)->arg.count) & 0xF;
     params[2] = k << 8;
     prim->x2  = params[3] + FIXED_MUL(rsin(params[2]), params[7]);
     prim->y2  = params[4] + FIXED_MUL(rcos(params[2]), params[7]);

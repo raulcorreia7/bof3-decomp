@@ -547,13 +547,13 @@ MATCH static void func_801F7FB8(void) {
             if (TIMER_EXPIRED(g_ScenarioState.timer_06)) {
                 SCENARIO_MESSAGE_WAIT(MSG_SCENA14_004, 35);
             }
-            g_Game.members[0].unk_09++;
+            g_Game.members[0].arg.count++;
             break;
         case 35:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 g_ScenarioState.step = 36;
             }
-            g_Game.members[0].unk_09++;
+            g_Game.members[0].arg.count++;
             break;
         case 36:
             Game_RequestAreaChange(AREA_ID_OASIS, TO_COORD_HALF(28), TO_COORD_HALF(20), FACING_DOWN);

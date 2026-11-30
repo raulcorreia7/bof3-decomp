@@ -13,8 +13,6 @@
 /* D_801F3824 */
 extern u8 g_AreaModeHandlers[];
 
-void Area_DrawLightPillar(s32* pos);
-
 /* The first row of the trigger band in the shared Area_TestStepTrigger body. */
 
 #endif

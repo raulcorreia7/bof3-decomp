@@ -19,7 +19,6 @@ enum {
 
 /* The shadow-quad renderer the step pairs call; func_801F4158 in the retail
  * symbol map. */
-void               func_801F4158_area168(s32 index, s32 row);
 /* The cell-code write, taking the three values as full words (this image passes the table words unnarrowed). */
 void               func_801A4BC0(s32 column, s32 row, s32 code);
 /* The scratchpad quad the shadow pass fills and the GTE reads. */
@@ -41,11 +40,7 @@ ASSERT_SIZE(LineEndpoints, 0x8);
 extern LineEndpoints D_801F4B44[];
 
 /* Draws a line between two world points. */
-/* func_801F2E10 */
-void Area_MainHallDrawBeamSegment(s32* first, s32* second);
 /* The drop-shadow pair under the line, one shadow per endpoint. */
-/* func_801F3040 */
-void Area_MainHallDrawBeamRibbon(s16 x0, s16 y0, s16 radius0, u16 angle0, s16 x1, s16 y1, s16 radius1, u16 angle1);
 
 #define AREA168_ENTRY_TABLE(type, offset, index) AREA_PAYLOAD_FIELD(D_801F4B2C, type, offset, index)
 /* The payload's data after the last function; the per-state handler tables

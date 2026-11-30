@@ -34,11 +34,7 @@ static inline s32 Area_DistanceTo(s32 value, s32 point) {
 /* func_801F301C */
 void Area_HugeSlugSlideWait(void);
 
-/* func_801F3324 */
-void Area_HugeSlugDrawSlide(void);
 /* func_801F369C */
 void Area_HugeSlugDrawRays(s32 level);
-/* func_801F3F04 */
-void Area_HugeSlugDrawColumn(s32 steps);
 
 #endif

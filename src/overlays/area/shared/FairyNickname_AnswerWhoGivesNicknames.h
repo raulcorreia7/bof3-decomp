@@ -1,7 +1,7 @@
 #include "menu/gameui.h"
 
 /* func_801F3D60, func_801F310C */
-MATCH void FairyNickname_AnswerWhoGivesNicknames(void) {
+MATCH static void FairyNickname_AnswerWhoGivesNicknames(void) {
     if (MENU_SELECTION_IDLE()) {
         D_801F294C = 1;
     } else {

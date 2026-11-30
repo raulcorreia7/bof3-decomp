@@ -1,10 +1,12 @@
 /* area198: one source file; the bytes show no boundary inside this image. */
 #include "area198_13.h"
 
+static void func_801F2D28(s32 scale);
+
 /* area198's code in link order: one translation unit for the whole .text run. */
 
 /* func_801F2C04 */
-MATCH s32 Area_MyriaFightFadeRun(void) {
+MATCH static s32 Area_MyriaFightFadeRun(void) {
     SYS_DISPATCH_BYTE(g_AreaMyriaFightFadeStepHandlers, SELF(Actor)->header.step);
 }
 
@@ -14,7 +16,7 @@ MATCH void func_801F2C48(void) {
 }
 
 /* func_801F2C80 */
-MATCH void Area_MyriaFightFadeWait(void) {
+MATCH static void Area_MyriaFightFadeWait(void) {
     volatile u8* scratch;
     u8           flag;
 
@@ -26,7 +28,7 @@ MATCH void Area_MyriaFightFadeWait(void) {
 }
 
 /* func_801F2CB8 */
-MATCH void Area_MyriaFightFadeIn(void) {
+MATCH static void Area_MyriaFightFadeIn(void) {
     SELF(Actor)->timer += 1;
     func_801F2D28(SELF(Actor)->timer);
     if (SELF(Actor)->timer >= 128) {
@@ -34,7 +36,7 @@ MATCH void Area_MyriaFightFadeIn(void) {
     }
 }
 
-MATCH void func_801F2D28(s32 scale) {
+MATCH static void func_801F2D28(s32 scale) {
     s32        block;
     u16*       destination;
     const u16* source;
@@ -74,7 +76,7 @@ MATCH void func_801F2D28(s32 scale) {
 }
 
 /* func_801F2E04 */
-MATCH void Area_StartPaletteAnimation(void) {
+MATCH static void Area_StartPaletteAnimation(void) {
     GFX_PaletteFreeSlotOwner(g_Self);
     GFX_PaletteStartAnimation(SELF(u8), (u8*)D_801F4324);
     SELF(Actor)->mirror = 1;
@@ -87,7 +89,7 @@ MATCH void Area_StartPaletteAnimation(void) {
 
 #include "overlays/area/shared/Actor_FreePalette.h"
 
-MATCH void func_801F2FFC(void) {
+MATCH static void func_801F2FFC(void) {
     Actor* work;
     u8     count;
     s8     tint_a;
@@ -128,7 +130,7 @@ MATCH void func_801F2FFC(void) {
     }
 }
 
-MATCH void func_801F319C(void) {
+MATCH static void func_801F319C(void) {
     s32 slot;
 
     slot = Actor_FindFreeSpawned() & BYTE_MASK;
@@ -154,7 +156,7 @@ MATCH void func_801F319C(void) {
     }
 }
 
-MATCH void func_801F3388(void) {
+MATCH static void func_801F3388(void) {
     Actor* work;
     Actor* task;
 
@@ -191,7 +193,7 @@ MATCH void func_801F3388(void) {
     }
 }
 
-MATCH void func_801F3528(void) {
+MATCH static void func_801F3528(void) {
     s32 diff;
 
     diff = (TO_COORD(25) - SELF(Actor)->pos.x.fixed) >> 15;
@@ -203,7 +205,7 @@ MATCH void func_801F3528(void) {
 }
 
 /* func_801F35A4 */
-MATCH void Area_PaletteFreeOnChange(void) {
+MATCH static void Area_PaletteFreeOnChange(void) {
     if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
         GFX_PaletteFreeSlotOwner(g_Self);
     } else {
@@ -211,7 +213,7 @@ MATCH void Area_PaletteFreeOnChange(void) {
     }
 }
 
-MATCH void func_801F3600(void) {
+MATCH static void func_801F3600(void) {
     /* FAKE: the best unpinned form differs in two instructions; retail reserves eight more frame bytes. */
     FAKE_STACK_PADS(u8, 8);
 
@@ -235,7 +237,7 @@ MATCH void func_801F3600(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH void func_801F36B4(void) {
+MATCH static void func_801F36B4(void) {
     Actor* work;
     s16    slot;
     u8     x;
@@ -262,7 +264,7 @@ MATCH void func_801F36B4(void) {
     work->param.unk_0B += 1;
 }
 
-MATCH void func_801F3854(void) {
+MATCH static void func_801F3854(void) {
     SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
     if (SELF(Actor)->param.actor_slot != GAME_NONE) {
         g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = 1;
@@ -276,7 +278,7 @@ MATCH void func_801F3854(void) {
 }
 
 /* func_801F39B4 */
-MATCH void Area_StartPaletteAnimation_801F39B4(void) {
+MATCH static void Area_StartPaletteAnimation_801F39B4(void) {
     GFX_PaletteFreeSlotOwner(g_Self);
     GFX_PaletteStartAnimation(SELF(u8), D_801F4368);
     SELF(Actor)->mirror = 1;
@@ -285,11 +287,11 @@ MATCH void Area_StartPaletteAnimation_801F39B4(void) {
 }
 
 /* func_801F3A24 */
-MATCH void Area_RunMode(void) {
+MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F3A68(void) {
+MATCH static void func_801F3A68(void) {
     SELF(Actor)->pos.x.fixed = g_Actors[SELF(Actor)->option_flags].pos.x.fixed;
     SELF(Actor)->pos.y.fixed = g_Actors[SELF(Actor)->option_flags].pos.y.fixed;
     SELF(Actor)->pos.z.fixed = g_Actors[SELF(Actor)->option_flags].pos.z.fixed;
@@ -302,7 +304,7 @@ MATCH void func_801F3A68(void) {
     func_801F3B98();
 }
 
-MATCH void func_801F3B98(void) {
+MATCH static void func_801F3B98(void) {
     Actor* actor;
 
     actor                     = &g_Actors[SELF(Actor)->option_flags];

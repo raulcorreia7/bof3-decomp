@@ -9,8 +9,8 @@ MATCH static void Effect_DrawFlameColumn(void) {
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->screen_y.value;
     step                         = SELF(PartyMember)->timer;
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09;
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_09 * 3;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->arg.count * 3;
 
     for (i = 4; i < 32; i++) {
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
@@ -19,7 +19,7 @@ MATCH static void Effect_DrawFlameColumn(void) {
         g_ScratchPad.cells.halves[4] = FIXED_MUL(rsin((i + 1) << 6), g_ScratchPad.cells.halves[0]);
         g_ScratchPad.cells.halves[5] = FIXED_MUL(rsin(i << 6), g_ScratchPad.cells.halves[0]);
         g_ScratchPad.cells.halves[7] = FIXED_MUL(rsin(i << 6), g_ScratchPad.cells.halves[1]);
-        g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_09 * 3 + RANDOM_MASK(0xF);
+        g_ScratchPad.cells.halves[1] = SELF(PartyMember)->arg.count * 3 + RANDOM_MASK(0xF);
         g_ScratchPad.cells.halves[6] = FIXED_MUL(rsin((i + 1) << 6), g_ScratchPad.cells.halves[1]);
 
         prim = (POLY_GT4*)g_GfxPrimCursor;

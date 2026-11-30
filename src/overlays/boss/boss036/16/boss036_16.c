@@ -28,8 +28,8 @@ MATCH static void Boss_RunStep(void) {
 MATCH void func_800C18FC(void) {
     u8 type;
 
-    type                      = g_BattleCurrentEnemy->type;
-    SELF(PartyMember)->unk_09 = MEM_PTR(u8, 0x800E40CEu)[type * 0x88u];
+    type                        = g_BattleCurrentEnemy->type;
+    SELF(PartyMember)->arg.work = MEM_PTR(u8, 0x800E40CEu)[type * 0x88u];
     Battle_RequestEnemyScript(2);
     func_801E30F8();
     SELF(PartyMember)->work[0] = 0x4000;
@@ -40,7 +40,7 @@ MATCH void func_800C18FC(void) {
 MATCH static void func_800C1980(void) {
     PartyMember* work;
 
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         Battle_PlayEnemySE(*g_BattleCurrentEnemy->unk_E8);
     }
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];

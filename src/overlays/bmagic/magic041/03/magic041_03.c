@@ -15,7 +15,7 @@ MATCH static void BMagic_BerserkStart(void) {
     SELF(PartyMember)->pos.y.fixed = battler->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = battler->pos.z.fixed;
     SELF(PartyMember)->param.tick  = 0;
-    SELF(PartyMember)->unk_09      = 0xA;
+    SELF(PartyMember)->arg.count   = 0xA;
     SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->header.mode += 1;
 
@@ -38,12 +38,12 @@ MATCH static void BMagic_BerserkTint(void) {
     u8            timer;
     PartyMember** selected;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                       = SELF(PartyMember)->arg.work - 1;
+    SELF(PartyMember)->arg.work = timer;
     if (!(timer & BYTE_MASK)) {
         selected = &g_Battle.selected_actor;
         GFX_PaletteFreeFadeTarget(*selected);
-        SELF(PartyMember)->unk_09 = GFX_PaletteAllocFade(*selected, 0, 0, 0, 1);
+        SELF(PartyMember)->arg.work = GFX_PaletteAllocFade(*selected, 0, 0, 0, 1);
         SELF(PartyMember)->header.mode += 1;
     }
 }
@@ -52,9 +52,9 @@ MATCH static void BMagic_BerserkTint(void) {
 MATCH static void BMagic_BerserkBrighten(void) {
     u8 timer;
 
-    g_PaletteFades[SELF(PartyMember)->unk_09].offset.r += 2;
-    g_PaletteFades[SELF(PartyMember)->unk_09].offset.g += 1;
-    g_PaletteFades[SELF(PartyMember)->unk_09].offset.b += 1;
+    g_PaletteFades[SELF(PartyMember)->arg.count].offset.r += 2;
+    g_PaletteFades[SELF(PartyMember)->arg.count].offset.g += 1;
+    g_PaletteFades[SELF(PartyMember)->arg.count].offset.b += 1;
     timer                    = SELF(PartyMember)->timer + 1;
     SELF(PartyMember)->timer = timer;
     if (timer == 8) {
@@ -66,9 +66,9 @@ MATCH static void BMagic_BerserkBrighten(void) {
 
 /* func_801EEFF8 */
 MATCH static void BMagic_BerserkFade(void) {
-    g_PaletteFades[SELF(PartyMember)->unk_09].offset.r -= 2;
-    g_PaletteFades[SELF(PartyMember)->unk_09].offset.g -= 1;
-    g_PaletteFades[SELF(PartyMember)->unk_09].offset.b -= 1;
+    g_PaletteFades[SELF(PartyMember)->arg.count].offset.r -= 2;
+    g_PaletteFades[SELF(PartyMember)->arg.count].offset.g -= 1;
+    g_PaletteFades[SELF(PartyMember)->arg.count].offset.b -= 1;
     if (--SELF(PartyMember)->timer == 0) {
         GFX_PaletteFreeFadeTarget(g_Battle.selected_actor);
         Battle_FadePoisonedBattler(g_Battle.target_selector);
@@ -99,13 +99,13 @@ MATCH void func_801EF27C(void) {
     PartyMember* src;
     PartyMember* dest;
 
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         src                      = g_BattleEffectBattler;
         dest                     = SELF(PartyMember);
         dest->pos.x.fixed        = src->pos.x.fixed;
         dest->pos.y.fixed        = src->pos.y.fixed;
         dest->pos.z              = src->pos.z;
-        dest->unk_09             = 0;
+        dest->arg.count          = 0;
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.step++;
     }
@@ -124,7 +124,7 @@ MATCH static void func_801EF358(void) {
     u8           count;
 
     work = SELF(PartyMember);
-    work->unk_09 += 4;
+    work->arg.count += 4;
     work        = SELF(PartyMember);
     count       = work->timer - 1;
     work->timer = count;
@@ -153,7 +153,7 @@ MATCH static void func_801EF484(void) {
     SELF(PartyMember)->pos.x.fixed = src->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = src->pos.y.fixed;
     SELF(PartyMember)->pos.z       = src->pos.z;
-    SELF(PartyMember)->unk_09      = 0;
+    SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
 }
 
@@ -177,10 +177,10 @@ MATCH static void BMagic_BerserkRingDraw(void) {
     s32      y;
     s32      tpage;
 
-    g_ScratchPad.cells.halves[2] = ((RANDOM_MASK(3) + SELF(PartyMember)->unk_09) & 0xF) * 256;
+    g_ScratchPad.cells.halves[2] = ((RANDOM_MASK(3) + SELF(PartyMember)->arg.count) & 0xF) * 256;
     start                        = g_ScratchPad.cells.halves[2];
     g_ScratchPad.cells.halves[0] = 0x80;
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_09 + 160 - FIXED_MUL(rsin(start), 16);
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->arg.count + 160 - FIXED_MUL(rsin(start), 16);
     g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->timer << 3) + 32 - FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), 8);
     setVector(&g_ScratchPadVectors[1], FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[1]), FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[1]), -g_ScratchPad.cells.halves[4]);
     g_ScratchPadVectors[3].vx = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);
@@ -188,11 +188,11 @@ MATCH static void BMagic_BerserkRingDraw(void) {
     g_ScratchPadVectors[2].vz = 0;
     g_ScratchPadVectors[3].vz = 0;
     for (i = 1; i <= 64; i++) {
-        g_ScratchPad.cells.halves[2] = ((RANDOM_MASK(3) + i + SELF(PartyMember)->unk_09) & 0xF) * 256;
+        g_ScratchPad.cells.halves[2] = ((RANDOM_MASK(3) + i + SELF(PartyMember)->arg.count) & 0xF) * 256;
         if (i == 64) {
             g_ScratchPad.cells.halves[2] = start;
         }
-        g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_09 + 160 - FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), 16);
+        g_ScratchPad.cells.halves[1] = SELF(PartyMember)->arg.count + 160 - FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), 16);
         g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->timer << 3) + 32 - FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), 8);
         g_ScratchPadVectors[0].vx    = g_ScratchPadVectors[1].vx;
         g_ScratchPadVectors[0].vy    = g_ScratchPadVectors[1].vy;
@@ -231,7 +231,7 @@ MATCH static void BMagic_BerserkGlowDraw(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
     g_ScratchPad.cells.halves[0] = 0x88;
-    g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_09 << 3;
+    g_ScratchPad.cells.halves[3] = SELF(PartyMember)->arg.count << 3;
     setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]), 0);
     g_ScratchPadVectors[1].vz = 0;
     g_ScratchPadVectors[0].vz = 0;

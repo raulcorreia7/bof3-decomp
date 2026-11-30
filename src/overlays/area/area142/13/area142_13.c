@@ -1,6 +1,8 @@
 /* area142: one source file; the bytes show no boundary inside this image. */
 #include "area142_13.h"
 
+static void func_801F2CB0(s32 timer);
+
 MATCH s32 func_801F2C04(void) {
     SYS_DISPATCH_BYTE(D_801F3554, SELF(Actor)->header.step);
     func_801F2CB0(SELF(Actor)->timer);
@@ -8,7 +10,7 @@ MATCH s32 func_801F2C04(void) {
 
 /* Clears the effect timer and advances to the next step. */
 /* func_801F2C60 */
-MATCH void Effect_ClearTimerNextStep(void) {
+MATCH static void Effect_ClearTimerNextStep(void) {
     SELF(Actor)->timer = 0;
     SELF(Actor)->header.step += 1;
 }
@@ -18,7 +20,7 @@ MATCH void func_801F2C90(void) {
 }
 
 /* The area's spiral backdrop: sixteen wedge-and-band steps turn with the actor timer, behind the scene. */
-MATCH void func_801F2CB0(s32 timer) {
+MATCH static void func_801F2CB0(s32 timer) {
     typedef struct {
         POLY_G3 wedge;
         POLY_G4 inner_band;
@@ -159,11 +161,11 @@ MATCH void func_801F3118(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3414 */
-MATCH void Area_RunSubStep(void) {
+MATCH static void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
 }
 
-MATCH void func_801F3458(void) {
+MATCH static void func_801F3458(void) {
     if (g_ScriptVars[0] != 1) {
         if (g_GameStateIndex == GAME_REQUEST_BATTLE) {
             SELF(Actor)->header.flags |= ACTOR_FLAG_HIDDEN;
@@ -173,7 +175,7 @@ MATCH void func_801F3458(void) {
     }
 }
 
-MATCH void func_801F34D0(void) {
+MATCH static void func_801F34D0(void) {
     if (g_GameStateIndex != GAME_REQUEST_BATTLE) {
         SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
         Script_Select(SELF(Actor)->direction);

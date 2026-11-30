@@ -65,7 +65,7 @@ MATCH static void BMagic_SimoonDomePlace(void) {
     SELF(PartyMember)->pos.x.fixed      = src->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed      = src->pos.y.fixed;
     COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(src->pos.z);
-    SELF(PartyMember)->unk_09           = 0;
+    SELF(PartyMember)->arg.count        = 0;
     SELF(PartyMember)->timer            = 0;
     SELF(PartyMember)->header.step      = SELF(PartyMember)->header.step + 1;
 }
@@ -74,12 +74,12 @@ MATCH static void BMagic_SimoonDomePlace(void) {
 MATCH static void BMagic_SimoonDomeGrow(void) {
     u8 counter;
 
-    if (SELF(PartyMember)->unk_09 == 4) {
+    if (SELF(PartyMember)->arg.count == 4) {
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10U);
     }
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 0x1C;
-    counter                      = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09    = counter;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 0x1C;
+    counter                      = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = counter;
     if ((counter & BYTE_MASK) == 0x8) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -89,10 +89,10 @@ MATCH static void BMagic_SimoonDomeGrow(void) {
 MATCH static void BMagic_SimoonDomeEnd(void) {
     u8 count;
 
-    g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->unk_09 * 4) + 0xC0;
+    g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->arg.count * 4) + 0xC0;
     SELF(PartyMember)->timer += 1;
-    count                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) == 0x28) {
         g_BattleEffectBattler->param.tick -= 1;
         Effect_Reset();
@@ -117,16 +117,16 @@ MATCH static void BMagic_SimoonDrawDome(void) {
     for (band = 24, row = 1; band >= 17; band--, row++) {
         g_ScratchPad.cells.halves[3] = 0x81;
         g_ScratchPad.cells.halves[4] = 0x81;
-        if (row - 1 < SELF(PartyMember)->unk_09 - 16) {
-            g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_09 - 15 - row;
+        if (row - 1 < SELF(PartyMember)->arg.count - 16) {
+            g_ScratchPad.cells.halves[3] = SELF(PartyMember)->arg.count - 15 - row;
             if (g_ScratchPad.cells.halves[3] < 17) {
                 g_ScratchPad.cells.halves[3] = 0x81 - g_ScratchPad.cells.halves[3] * 8;
             } else {
                 g_ScratchPad.cells.halves[3] = 1;
             }
         }
-        if (row < SELF(PartyMember)->unk_09 - 16) {
-            g_ScratchPad.cells.halves[4] = SELF(PartyMember)->unk_09 - 16 - row;
+        if (row < SELF(PartyMember)->arg.count - 16) {
+            g_ScratchPad.cells.halves[4] = SELF(PartyMember)->arg.count - 16 - row;
             if (g_ScratchPad.cells.halves[4] < 17) {
                 g_ScratchPad.cells.halves[4] = 0x81 - g_ScratchPad.cells.halves[4] * 8;
             } else {
@@ -182,9 +182,9 @@ MATCH static void BMagic_SimoonDrawRing(void) {
     s32      scale;
 
     scale                        = rcos(ANGLE_180) * 6;
-    g_ScratchPad.cells.halves[0] = FIXED_MUL(scale, SELF(PartyMember)->unk_09 + 0xE1);
+    g_ScratchPad.cells.halves[0] = FIXED_MUL(scale, SELF(PartyMember)->arg.count + 0xE1);
     scale                        = rcos(ANGLE_180) * 6;
-    g_ScratchPad.cells.halves[0] = FIXED_MUL(scale, SELF(PartyMember)->unk_09 + 0xE0);
+    g_ScratchPad.cells.halves[0] = FIXED_MUL(scale, SELF(PartyMember)->arg.count + 0xE0);
     g_ScratchPadVectors[1].vx    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[1].vy    = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[3].vx    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[1]);
@@ -200,7 +200,7 @@ MATCH static void BMagic_SimoonDrawRing(void) {
         setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(i << 8), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(i << 8), g_ScratchPad.cells.halves[0]), 0);
         setVector(&g_ScratchPadVectors[2], g_ScratchPadVectors[3].vx, g_ScratchPadVectors[3].vy, 0);
         setVector(&g_ScratchPadVectors[3], FIXED_MUL(rsin(i << 8), g_ScratchPad.cells.halves[1]), FIXED_MUL(rcos(i << 8), g_ScratchPad.cells.halves[1]), 0);
-        g_ScratchPad.cells.halves[3] = 0x29 - SELF(PartyMember)->unk_09;
+        g_ScratchPad.cells.halves[3] = 0x29 - SELF(PartyMember)->arg.count;
         setRGB0(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         setRGB1(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         setRGB2(prim, 1, 1, 1);
@@ -224,14 +224,14 @@ MATCH static void BMagic_SimoonGlowPlace(void) {
     PartyMember* work;
     u8           timer;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         work                     = SELF(PartyMember);
         work->pos.x.fixed        = g_BattleSelectedActor->pos.x.fixed + g_BMagicSimoonGlowOffsets[work->param.tick].x;
         work->pos.y.fixed        = g_BattleSelectedActor->pos.y.fixed + g_BMagicSimoonGlowOffsets[work->param.tick].y;
         work->pos.z.fixed        = g_BattleSelectedActor->pos.z.fixed + g_BMagicSimoonGlowOffsets[work->param.tick].z;
-        work->unk_09             = 0;
+        work->arg.count          = 0;
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.step += 1;
     }
@@ -243,8 +243,8 @@ MATCH static void BMagic_SimoonGlowGrow(void) {
 
     Battle_ProjectRange();
     SELF(PartyMember)->timer += 2;
-    count                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) == 8) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -257,10 +257,10 @@ MATCH static void BMagic_SimoonGlowRise(void) {
     s32          drop;
 
     Battle_ProjectRange();
-    work         = SELF(PartyMember);
-    counter      = work->unk_09 + 1;
-    drop         = (FAKE_VOLATILE(u8, work->unk_09) - 8) / 2;
-    work->unk_09 = counter;
+    work            = SELF(PartyMember);
+    counter         = work->arg.count + 1;
+    drop            = (FAKE_VOLATILE(u8, work->arg.count) - 8) / 2;
+    work->arg.count = counter;
     work->screen_y.value -= drop;
     if ((counter & BYTE_MASK) == 0x1C) {
         SELF(PartyMember)->header.step += 1;
@@ -272,9 +272,9 @@ MATCH static void BMagic_SimoonGlowEnd(void) {
     u8 counter;
 
     Battle_ProjectRange();
-    SELF(PartyMember)->screen_y.value -= (SELF(PartyMember)->unk_09 - 8) / 2;
-    if ((SELF(PartyMember)->unk_09 & BYTE_MASK) != 0x2C) {
-        SELF(PartyMember)->unk_09 = SELF(PartyMember)->unk_09 + 1;
+    SELF(PartyMember)->screen_y.value -= (SELF(PartyMember)->arg.count - 8) / 2;
+    if ((SELF(PartyMember)->arg.count & BYTE_MASK) != 0x2C) {
+        SELF(PartyMember)->arg.count = SELF(PartyMember)->arg.count + 1;
     }
     counter                  = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer = counter;
@@ -297,23 +297,23 @@ MATCH static void BMagic_SimoonDrawGlow(void) {
     SetPolyGT4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
     if (SELF(PartyMember)->header.step >= 2) {
-        g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 2;
+        g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 2;
     } else {
-        g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->unk_09 - 8) / 4 + 0x10;
+        g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->arg.count - 8) / 4 + 0x10;
     }
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->timer * 8;
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->timer * 7;
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->timer * 4;
     g_ScratchPad.cells.halves[6] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[7] = SELF(PartyMember)->screen_y.value;
-    setXY4(prim, g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin((u8)(SELF(PartyMember)->unk_09 + 0x80) << 4), g_ScratchPad.cells.halves[0]),
-           g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos((u8)(SELF(PartyMember)->unk_09 + 0x80) << 4), g_ScratchPad.cells.halves[0]),
-           g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin((u8)(SELF(PartyMember)->unk_09 + 0x40) << 4), g_ScratchPad.cells.halves[0]),
-           g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos((u8)(SELF(PartyMember)->unk_09 + 0x40) << 4), g_ScratchPad.cells.halves[0]),
-           g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin((u8)(SELF(PartyMember)->unk_09 + 0xC0) << 4), g_ScratchPad.cells.halves[0]),
-           g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos((u8)(SELF(PartyMember)->unk_09 + 0xC0) << 4), g_ScratchPad.cells.halves[0]),
-           g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(SELF(PartyMember)->unk_09 << 4), g_ScratchPad.cells.halves[0]),
-           g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(SELF(PartyMember)->unk_09 << 4), g_ScratchPad.cells.halves[0]));
+    setXY4(prim, g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin((u8)(SELF(PartyMember)->arg.count + 0x80) << 4), g_ScratchPad.cells.halves[0]),
+           g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos((u8)(SELF(PartyMember)->arg.count + 0x80) << 4), g_ScratchPad.cells.halves[0]),
+           g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin((u8)(SELF(PartyMember)->arg.count + 0x40) << 4), g_ScratchPad.cells.halves[0]),
+           g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos((u8)(SELF(PartyMember)->arg.count + 0x40) << 4), g_ScratchPad.cells.halves[0]),
+           g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin((u8)(SELF(PartyMember)->arg.count + 0xC0) << 4), g_ScratchPad.cells.halves[0]),
+           g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos((u8)(SELF(PartyMember)->arg.count + 0xC0) << 4), g_ScratchPad.cells.halves[0]),
+           g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(SELF(PartyMember)->arg.count << 4), g_ScratchPad.cells.halves[0]),
+           g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(SELF(PartyMember)->arg.count << 4), g_ScratchPad.cells.halves[0]));
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 832, 256);
     prim->clut  = GetClut(16, 506);
     setUVWH(prim, 1, 1, 30, 30);
@@ -334,7 +334,7 @@ MATCH static void BMagic_SimoonShadowPlace(void) {
     SELF(PartyMember)->pos.x.fixed = src->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = src->pos.y.fixed;
     SELF(PartyMember)->pos.z       = src->pos.z;
-    SELF(PartyMember)->unk_09      = 0;
+    SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
 }
@@ -346,8 +346,8 @@ MATCH static void BMagic_SimoonShadowGrow(void) {
     work = SELF(PartyMember);
     work->timer += 2;
     work = SELF(PartyMember);
-    work->unk_09++;
-    if (work->unk_09 == 8) {
+    work->arg.count++;
+    if (work->arg.count == 8) {
         work = SELF(PartyMember);
         work->header.step++;
     }
@@ -369,10 +369,10 @@ MATCH static void BMagic_SimoonDrawShadow(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
     if (SELF(PartyMember)->header.step >= 2) {
-        g_ScratchPad.cells.halves[0] = FIXED_MUL(SELF(PartyMember)->unk_09 * 4 + 0x160, rcos(ANGLE_180));
+        g_ScratchPad.cells.halves[0] = FIXED_MUL(SELF(PartyMember)->arg.count * 4 + 0x160, rcos(ANGLE_180));
     } else {
         scale                        = rcos(ANGLE_180) * 48;
-        g_ScratchPad.cells.halves[0] = FIXED_MUL(scale, SELF(PartyMember)->unk_09);
+        g_ScratchPad.cells.halves[0] = FIXED_MUL(scale, SELF(PartyMember)->arg.count);
     }
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->timer << 3;
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->timer * 6;

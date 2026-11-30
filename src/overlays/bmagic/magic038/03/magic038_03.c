@@ -18,7 +18,7 @@ MATCH static void BMagic_WarShoutStart(void) {
     task             = SELF(PartyMember);
     task->param.tick = 0;
     task->pos.z.fixed += TO_COORD(0x200);
-    SELF(PartyMember)->unk_09 = 0;
+    SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 16; i++) {
         slot                               = Battle_AllocEffect(1, 89);
@@ -111,8 +111,8 @@ MATCH static void BMagic_WarShoutMoteAppear(void) {
     s8           tint;
     PartyMember* work;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         SELF(PartyMember)->work[0]     = 0;
         SELF(PartyMember)->work[2]     = 0;

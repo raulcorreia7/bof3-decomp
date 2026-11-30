@@ -4,11 +4,11 @@
 #include "overlays/area/shared/func_801F2C04.h"
 
 /* func_801F2C5C */
-MATCH void Area_DoNothing(void) {
+MATCH static void Area_DoNothing(void) {
 }
 
 /* func_801F2C64 */
-MATCH s32 Area_DoNothing_801F2C64(void) {
+MATCH static s32 Area_DoNothing_801F2C64(void) {
 }
 
 /* Payload data after the last function. */
