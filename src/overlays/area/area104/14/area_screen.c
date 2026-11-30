@@ -1,0 +1,86 @@
+/* The screen slide, zoom and HUD banner routines shared by the area overlays. */
+#include "area104_14.h"
+
+#include "overlays/area/shared/WorldMap_SelectKeyScript.h"
+
+MATCH void func_801F31B0(void) {
+    Actor* scratch;
+    s32    i;
+    u32    key;
+    u8     state;
+    u8     next_step;
+    s32    full_scale;
+
+    WORLD_MAP_SELECT_KEY_SCRIPT(D_801F6980);
+}
+
+#include "overlays/area/shared/Area_WidenActor.h"
+
+#include "overlays/area/shared/Area_RequestRestartOnEntryChange.h"
+
+#include "overlays/area/shared/Actor_ZoomOut.h"
+
+#include "overlays/area/shared/Actor_SetScreenOrigin.h"
+
+MATCH void func_801F34E0(void) {
+    SYS_DISPATCH_BYTE(D_801F6A78, SELF(Actor)->header.mode);
+}
+
+#include "overlays/area/shared/Actor_NextStep.h"
+
+MATCH void func_801F3564(void) {
+    func_801F358C();
+    func_801F3750();
+}
+
+MATCH void func_801F358C(void) {
+    SYS_DISPATCH_BYTE(D_801F6A80, SELF(Actor)->header.step);
+}
+
+#include "overlays/area/shared/Actor_SlideScreenLeft.h"
+
+#include "overlays/area/shared/Actor_SlideScreenX.h"
+
+#include "overlays/area/shared/Area_Update.h"
+
+/* func_801F36CC */
+MATCH void Area_SlideHUDBannerLeft(void) {
+    SELF(Actor)->screen_x -= 0x10;
+    if ((s16)SELF(Actor)->screen_x < -0x2F) {
+        SELF(Actor)->header.step = 0;
+    }
+
+    if (D_801454F2 != 2) {
+        SELF(Actor)->header.step = 1;
+    }
+
+    Area_DrawHUD(16, SELF(Actor)->screen_x);
+}
+
+MATCH void func_801F3750(void) {
+    SYS_DISPATCH_BYTE(D_801F6A90, SELF(Actor)->unk_03);
+}
+
+#include "overlays/area/shared/Actor_SetScreenBottom.h"
+
+#include "overlays/area/shared/Area_RaiseHUDBanner.h"
+
+#include "overlays/area/shared/Area_CountHUDBannerHold.h"
+
+/* func_801F39EC */
+MATCH void Area_StepHUDBannerDown(void) {
+    SELF(Actor)->screen_y += 0xA;
+    if (SELF(Actor)->screen_y >= 0xF0) {
+        SELF(Actor)->unk_03 = 0;
+    }
+    if (D_801454F2 == 0 && g_GameStateIndex != GAME_REQUEST_MESSAGE && GAME_SCRIPT_ACTIVE() == 0) {
+        SELF(Actor)->unk_03 = 1;
+    }
+    Area_DrawHUDBanner(92, SELF(Actor)->screen_y);
+}
+
+#include "overlays/area/shared/Area_DrawHUDSprite.h"
+
+#include "overlays/area/shared/Area_DrawHUD.h"
+
+#include "overlays/area/shared/Area_DrawGradientDiamond.h"

@@ -28,4 +28,7 @@ u8   Item_Remove(s32 category, u8 item_id, s32 count, s32 unused);
 /* func_801666C8 */
 s32  Item_GetDescription(s32 category, s32 item_id);
 
+bool Item_CanEquip(s32 bit, s32 role, ItemCategory category, s32 item_id);
+s32  Item_VitalRemove(s32 item_id);
+
 #endif

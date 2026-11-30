@@ -42,4 +42,10 @@ void Scene_Scenario15OrbDrawTrail(s32* from, s32* to, u8 intensity);
 /* func_801D36BC */
 void Scene_Scenario15RingDrawRing(s32* pos, s32 vx, s32 vy);
 
+void func_801D2138(s32* first, s32* second);
+void Scene_Scenario15OrbSpawnSpark(void);
+s32  func_801D1A60(void);
+void Scene_Scenario15OrbDrawShards(void);
+void Scene_Scenario15OrbClearSparks(void);
+
 #endif

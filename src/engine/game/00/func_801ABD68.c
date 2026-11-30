@@ -1,6 +1,6 @@
 #include "game_00.h"
 
-MATCH u8 func_801ABD68(s32 pos_x, s32 pos_y, s32 step_count, void* deltas) {
+MATCH u8 func_801ABD68(s32 pos_x, s32 pos_y, s32 step_count, ScriptState* deltas) {
     Actor* work;
     Actor* work2;
     Actor* work3;
@@ -19,7 +19,7 @@ MATCH u8 func_801ABD68(s32 pos_x, s32 pos_y, s32 step_count, void* deltas) {
     dist  = Area_HeightSample(pos_x, pos_y);
     work2 = SELF(Actor);
     dz    = dist - COORD_INT(work2->pos.z);
-    if (FIELD(u8, deltas, 0x4u) != 0) {
+    if (deltas->move_mode != 0) {
         count               = count ? count : 1;
         work2->timer        = count;
         SELF(Actor)->unk_0A = count + 1;

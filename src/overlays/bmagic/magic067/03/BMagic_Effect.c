@@ -150,7 +150,7 @@ MATCH void BMagic_ChillRayStart(void) {
     func_800AFD9C();
     SELF(PartyMember)->unk_0C = -0x40000;
     SELF(PartyMember)->unk_10 = 0;
-    Effect_RotatePosition(g_Self);
+    Effect_RotatePosition(SELF(PartyMember));
     SELF(PartyMember)->pos.x.fixed = g_AreaScrollTargetCoordX.fixed + SELF(PartyMember)->unk_0C;
     SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->unk_10;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));

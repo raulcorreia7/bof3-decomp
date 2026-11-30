@@ -46,4 +46,7 @@ void Camera_PanZoomEnd(void);
 /* func_801C7244 */
 void Camera_SetEncounter(s32 mode);
 
+s32 Camera_TurnX(s16 target_degrees, s8 step_degrees);
+s32 Camera_TurnZ(s16 target_degrees, s8 step_degrees);
+
 #endif

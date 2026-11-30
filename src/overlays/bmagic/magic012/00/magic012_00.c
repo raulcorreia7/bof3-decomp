@@ -1,0 +1,258 @@
+/* magic012: one source file; the bytes show no boundary inside this image. */
+#include "magic012_00.h"
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+/* func_801EEC04 */
+MATCH void BMagic_BlitzTask(void) {
+    BMagic_DispatchTaskPair(func_801EEC5C, func_801EEEAC);
+}
+
+/* Copies the battler's facing and position. */
+MATCH void func_801EEC5C(void) {
+    PartyMember* battler;
+    PartyMember* work;
+    u16          i;
+    u8           side;
+    u8           slot;
+    u8           delay;
+
+    SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
+    battler                   = g_BattleEffectBattler;
+    work                      = SELF(PartyMember);
+    work->pos.x               = battler->pos.x;
+    work->pos.y               = battler->pos.y;
+    work->pos.z               = battler->pos.z;
+    work->param.unk_0B        = 0;
+    delay                     = 1;
+    if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
+        for (i = 0; i < 8; i++) {
+            side = i + BATTLE_PARTY_CHARACTERS_COUNT;
+            if (!(Battle_SlotIsBlocked(side) & BYTE_MASK)) {
+                slot                               = Battle_AllocEffect(1, 55);
+                g_BattleEffects[slot].target.party = SELF(PartyMember);
+                g_BattleEffects[slot].unk_03       = side;
+                g_BattleEffects[slot].unk_04       = i;
+                g_BattleEffects[slot].arg.unk_09   = delay;
+                SELF(PartyMember)->param.unk_0B++;
+                delay += 8;
+            }
+        }
+    } else {
+        for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
+            if (!(Battle_SlotIsBlocked((u8)i) & BYTE_MASK)) {
+                slot                               = Battle_AllocEffect(1, 55);
+                g_BattleEffects[slot].target.party = SELF(PartyMember);
+                g_BattleEffects[slot].unk_03       = i;
+                g_BattleEffects[slot].unk_04       = i;
+                g_BattleEffects[slot].arg.unk_09   = delay;
+                SELF(PartyMember)->param.unk_0B++;
+                delay += 8;
+            }
+        }
+    }
+    for (i = 0; i < AREA_PALETTE_ROW / sizeof(u16); i++) {
+        MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW))[i] = MEM_PTR(u16, AREA_PALETTE_ARENA_ROW(AREA_PALETTE_BATL_OVR_ROW))[i] | PSX_COLOR_STP_BIT;
+    }
+    g_GfxPalettePending                                          = 1;
+    g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0] = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0];
+    SELF(PartyMember)->header.mode++;
+}
+
+MATCH void func_801EEEAC(void) {
+    if (SELF(PartyMember)->param.unk_0B == 0) {
+        if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
+            g_Game.members[g_Battle.active_battler].chr.hp >>= 1;
+            if (g_Game.members[g_Battle.active_battler].chr.hp == 0) {
+                g_Game.members[g_Battle.active_battler].chr.hp = 1;
+            }
+        } else {
+            ENEMY_COMBATANT(g_Battle.active_battler).hp >>= 1;
+            if (ENEMY_COMBATANT(g_Battle.active_battler).hp == 0) {
+                ENEMY_COMBATANT(g_Battle.active_battler).hp = 1;
+            }
+        }
+        g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
+        Effect_Reset();
+    }
+}
+
+/* func_801EEFF8 */
+
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+
+/* func_801EF03C */
+MATCH void BMagic_BlitzBoltRun(void) {
+    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 2, g_Self);
+}
+
+/* func_801EF080 */
+MATCH void BMagic_BlitzBoltStart(void) {
+    u8 value;
+
+    value                     = SELF(PartyMember)->unk_09 - 1;
+    SELF(PartyMember)->unk_09 = value;
+    if (!(value & BYTE_MASK)) {
+        SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
+        SELF(PartyMember)->unk_0C = 0x20000;
+        SELF(PartyMember)->unk_10 = 0;
+        Effect_RotatePosition(SELF(PartyMember));
+        SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->unk_0C;
+        SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->unk_10;
+        COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(g_BattleEffectBattler->pos.z) + 0x100;
+        SELF(PartyMember)->param.unk_0B     = RANDOM_MASK(7);
+        SELF(PartyMember)->unk_09           = 0x10;
+        SELF(PartyMember)->timer            = 0;
+        SELF(PartyMember)->header.step += 1;
+    }
+}
+
+/* func_801EF188 */
+MATCH void BMagic_BlitzBoltSeek(void) {
+    PartyMember* target;
+    VECTOR       pos;
+
+    if (g_FrameCount & 1) {
+        SELF(PartyMember)->timer += 1;
+    }
+    if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
+        target = (PartyMember*)&g_BattleEnemyBattlers[SELF(PartyMember)->unk_04];
+    } else {
+        target = &g_Game.members[SELF(PartyMember)->unk_04];
+    }
+    setVector(&pos, (target->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (target->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, (COORD_INT(target->pos.z) + 0xC0) >> 1);
+    if (Battle_SlotIsBlocked(SELF(PartyMember)->unk_03) & BYTE_MASK) {
+        SELF(PartyMember)->unk_0C      = (target->pos.x.fixed >> 9) - AREA_CELL_ORIGIN;
+        SELF(PartyMember)->unk_10      = (target->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
+        SELF(PartyMember)->unk_14      = (COORD_INT(target->pos.z) + 0xC0) >> 1;
+        SELF(PartyMember)->header.step = 0xB;
+    }
+    Battle_StepRangeToward(pos, 0x40);
+    if (func_800AF66C((BattleRange*)target, 0x8000)) {
+        g_Battle.flags |= BATTLE_STATE_DAMAGE_APPLIED;
+        Battle_MarkDamaged(SELF(PartyMember)->unk_03);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 0x03));
+        SELF(PartyMember)->unk_0C = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
+        SELF(PartyMember)->unk_14 = 0x40;
+        SELF(PartyMember)->unk_20 = -8;
+        SELF(PartyMember)->header.step += 1;
+    }
+    Battle_ProjectRange();
+    BMagic_BlitzBoltDraw(SELF(PartyMember)->param.unk_0B, 0);
+}
+
+/* func_801EF3C4 */
+MATCH void BMagic_BlitzBoltBounce(void) {
+    s32          angle;
+    s32          dz;
+    u8           count;
+    PartyMember* task;
+
+    SELF(PartyMember)->timer += 1;
+    SELF(PartyMember)->pos.x.fixed += (rsin(SELF(PartyMember)->unk_0C) << 13) >> 12;
+    angle = (rcos(SELF(PartyMember)->unk_0C) << 13) >> 12;
+    task  = SELF(PartyMember);
+    task->pos.y.fixed += angle;
+    count        = task->unk_09 - 1;
+    task->unk_09 = count;
+    dz           = task->unk_14 + task->unk_20;
+    task->unk_14 = dz;
+    task->pos.z.part.integer += dz;
+    if (count == 0) {
+        SELF(PartyMember)->header.step++;
+    }
+    Battle_ProjectRange();
+    BMagic_BlitzBoltDraw(SELF(PartyMember)->param.unk_0B, 1);
+}
+
+/* func_801EF4B8 */
+MATCH void BMagic_BlitzBoltNext(void) {
+    s32 mode;
+    u8  ready;
+
+    ready = 0;
+    if (Battle_SlotIsBlocked(SELF(PartyMember)->unk_03) & BYTE_MASK) {
+        SELF(PartyMember)->header.step = 0xA;
+        return;
+    }
+
+    if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
+        mode = g_BattleEnemyBattlers[SELF(PartyMember)->unk_04].header.mode;
+    } else {
+        mode = g_Game.members[SELF(PartyMember)->unk_04].header.mode;
+    }
+
+    if (mode != 6) {
+        ready = 1;
+    }
+
+    if (ready) {
+        SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
+        SELF(PartyMember)->unk_0C = 0x10000;
+        SELF(PartyMember)->unk_10 = 0;
+        Effect_RotatePosition(SELF(PartyMember));
+        SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->unk_0C;
+        SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->unk_10;
+        COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(g_BattleEffectBattler->pos.z) + 0x100;
+        SELF(PartyMember)->param.unk_0B     = RANDOM_MASK(7);
+        SELF(PartyMember)->unk_09           = 0x10;
+        SELF(PartyMember)->timer            = 0;
+        SELF(PartyMember)->header.step += 1;
+    }
+}
+
+#include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
+
+/* func_801EF6A4 */
+MATCH void BMagic_BlitzBoltDrift(void) {
+    VECTOR pos;
+    u8     count;
+
+    if (g_FrameCount & 0x1) {
+        SELF(PartyMember)->timer += 1;
+    }
+    setVector(&pos, SELF(PartyMember)->unk_0C, SELF(PartyMember)->unk_10, SELF(PartyMember)->unk_14);
+    Battle_StepRangeToward(pos, 0x30);
+    count                     = SELF(PartyMember)->unk_09 - 1;
+    SELF(PartyMember)->unk_09 = count;
+    if (!(count & BYTE_MASK)) {
+        SELF(PartyMember)->header.step -= 1;
+    }
+    func_800AF764();
+    BMagic_BlitzBoltDraw(SELF(PartyMember)->param.unk_0B, 0);
+}
+
+/* func_801EF79C */
+MATCH void BMagic_BlitzBoltDraw(u8 unused, s32 semi) {
+    POLY_FT4* prim;
+    s32       tpage;
+    u8        trans;
+
+    trans = semi;
+    tpage = getTPage(TPAGE_DEPTH_4BIT, semi, 320, 256);
+    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+    Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
+    g_ScratchPad.cells.words[0] = 36;
+    g_ScratchPad.cells.words[1] = SELF(PartyMember)->unk_09 << 3;
+    prim                        = (POLY_FT4*)g_GfxPrimCursor;
+    SetPolyFT4(prim);
+    SetSemiTrans(prim, trans);
+    g_ScratchPad.cells.words[2] = ((SELF(PartyMember)->timer + 13) & 0xF) << 8;
+    setXY0(prim, SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]),
+           SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]));
+    g_ScratchPad.cells.words[2] = ((SELF(PartyMember)->timer + 11) & 0xF) << 8;
+    prim->x1                    = SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]);
+    prim->y1                    = SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]);
+    g_ScratchPad.cells.words[2] = ((SELF(PartyMember)->timer + 3) & 0xF) << 8;
+    prim->x2                    = SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]);
+    prim->y2                    = SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]);
+    g_ScratchPad.cells.words[2] = ((SELF(PartyMember)->timer + 5) & 0xF) << 8;
+    prim->x3                    = SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]);
+    prim->y3                    = SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]);
+    prim->tpage                 = GetTPage(TPAGE_DEPTH_8BIT, trans, 832, 256);
+    prim->clut                  = GetClut(0, 506);
+    setUV4(prim, SELF(PartyMember)->param.unk_0B << 5, 0, (SELF(PartyMember)->param.unk_0B << 5) + 31, 0, SELF(PartyMember)->param.unk_0B << 5, 64, (SELF(PartyMember)->param.unk_0B << 5) + 31, 64);
+    setRGB0(prim, g_ScratchPad.cells.words[1], g_ScratchPad.cells.words[1], g_ScratchPad.cells.words[1]);
+    Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_FT4));
+}

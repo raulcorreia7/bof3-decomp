@@ -1,0 +1,213 @@
+/* magic009: one source file; the bytes show no boundary inside this image. */
+#include "magic009_03.h"
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+#include "overlays/bmagic/shared/func_801EEC28.h"
+
+/* func_801EEC98 */
+MATCH void BMagic_ChlorineStart(void) {
+    BattleEffect* slot;
+    PartyMember*  work;
+    u16*          dst;
+    u16*          src;
+    u32           index;
+    u32           i;
+    u8            active;
+
+    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->header.mode += 1;
+    active = g_Battle.active_battler;
+    if (BATTLER_IS_PLAYER(active)) {
+        g_Game.members[active].unk_4B = 0xFF;
+    } else {
+        g_BattleEnemyBattlers[active - BATTLE_PARTY_CHARACTERS_COUNT].unk_4B = 0xFF;
+    }
+    Battle_SelectActiveBattlerScript(0x2C, 6);
+    index  = Battle_AllocEffect(1, 42) & BYTE_MASK;
+    active = g_Battle.active_battler;
+    if (BATTLER_IS_PLAYER(active)) {
+        BattleWorkImage* image;
+
+        slot                    = &g_BattleEffects[index & BYTE_MASK];
+        image                   = (BattleWorkImage*)&g_Game.members[active];
+        *(BattleWorkImage*)slot = *image;
+    } else {
+        BattleWorkImage* image;
+        u32              enemy;
+
+        slot                    = &g_BattleEffects[index & BYTE_MASK];
+        enemy                   = active - BATTLE_PARTY_CHARACTERS_COUNT;
+        image                   = (BattleWorkImage*)&g_BattleEnemyBattlers[enemy];
+        *(BattleWorkImage*)slot = *image;
+    }
+    work                                            = SELF(PartyMember);
+    g_BattleEffects[index & BYTE_MASK].header.mode  = 1;
+    g_BattleEffects[index & BYTE_MASK].unk_06       = 1;
+    g_BattleEffects[index & BYTE_MASK].header.step  = 0;
+    g_BattleEffects[index & BYTE_MASK].effect_type  = 42;
+    g_BattleEffects[index & BYTE_MASK].target.party = work;
+    SELF(PartyMember)->param.unk_0B += 1;
+    i   = 1;
+    src = MEM_PTR(u16, AREA_PALETTE_ARENA + 0x3402u);
+    dst = MEM_PTR(u16, AREA_PALETTE_WORK + 0x3402u);
+    for (; i < 16; i++) {
+        dst[0x20] = src[0x20] | PSX_COLOR_STP_BIT;
+        src++;
+        dst++;
+    }
+    *MEM_PTR(u16, AREA_PALETTE_WORK + 0x3440u) = 0;
+    g_GfxPalettePending                        = 1;
+    g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
+}
+
+/* func_801EEF08 */
+MATCH void BMagic_ChlorineRelease(void) {
+    u32 slot;
+    u32 i;
+
+    if (SELF(PartyMember)->param.unk_0B == 0) {
+        i = 0;
+        do {
+            slot                               = Battle_AllocEffect(1, 42) & BYTE_MASK;
+            g_BattleEffects[slot].target.party = SELF(PartyMember);
+            g_BattleEffects[slot].header.mode  = 0;
+            g_BattleEffects[slot].unk_0B       = i;
+            g_BattleEffects[slot].arg.unk_09   = i * 4 + 1;
+            SELF(PartyMember)->param.unk_0B += 1;
+            i++;
+        } while (i < 3);
+        Battle_SelectActiveBattlerScript(4, 0);
+        BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
+        SELF(PartyMember)->unk_09 = 8;
+        SELF(PartyMember)->header.mode += 1;
+    }
+}
+
+#include "overlays/bmagic/shared/Effect_CountDownTimerNextStep.h"
+
+#include "overlays/bmagic/shared/Effect_NextStepOnZeroTick.h"
+
+MATCH void func_801EF09C(void) {
+    u16* battle_flags;
+
+    battle_flags = &g_BattleState;
+    *battle_flags |= 0x2004;
+    Battle_MarkDamaged(*(battle_flags = &g_Battle.target_selector));
+    Effect_Reset();
+}
+
+/* func_801EF0DC */
+
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+
+MATCH void func_801EF120(void) {
+    SYS_DISPATCH_BYTE(D_801EF8A4, SELF(PartyMember)->header.step);
+    if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
+        BMagic_ChlorineCloudDraw();
+    }
+}
+
+/* func_801EF198 */
+MATCH void BMagic_ChlorineCloudStart(void) {
+    PartyMember* actor;
+    PartyMember* work;
+    u8           count;
+
+    count                     = SELF(PartyMember)->unk_09 - 1;
+    SELF(PartyMember)->unk_09 = count;
+    if (!(count & BYTE_MASK)) {
+        actor                     = g_BattleSelectedActor;
+        SELF(PartyMember)->facing = actor->facing;
+        work                      = SELF(PartyMember);
+        work->unk_0C              = D_801EF8B0[work->param.unk_0B].x;
+        work->unk_10              = D_801EF8B0[work->param.unk_0B].y;
+        Effect_RotatePosition(work);
+        SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed + SELF(PartyMember)->unk_0C;
+        SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed + SELF(PartyMember)->unk_10;
+        SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed + D_801EF8B0[SELF(PartyMember)->param.unk_0B].z;
+        func_800AF764();
+        SELF(PartyMember)->timer = 0;
+        SELF(PartyMember)->header.step += 1;
+    }
+}
+
+#include "overlays/bmagic/shared/Effect_CountUpTimersByTwoNextStep.h"
+
+/* func_801EF340 */
+MATCH void Effect_CountDownTimer(void) {
+    BMagic_CountDownEffectTimer(1);
+}
+
+/* func_801EF3B8 */
+MATCH void BMagic_ChlorineCloudDraw(void) {
+    POLY_FT4* prim;
+    s32       tpage;
+
+    tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
+    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+    Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
+    g_ScratchPad.cells.words[0] = SELF(PartyMember)->unk_09 << 1;
+    prim                        = (POLY_FT4*)g_GfxPrimCursor;
+    SetPolyFT4(prim);
+    SetSemiTrans(prim, 1);
+    setXY4(prim, SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(512), g_ScratchPad.cells.words[0]), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(512), g_ScratchPad.cells.words[0]),
+           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(1536), g_ScratchPad.cells.words[0]), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(1536), g_ScratchPad.cells.words[0]),
+           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(3584), g_ScratchPad.cells.words[0]), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(3584), g_ScratchPad.cells.words[0]),
+           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(2560), g_ScratchPad.cells.words[0]), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(2560), g_ScratchPad.cells.words[0]));
+    prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 832, 256);
+    prim->clut  = GetClut(32, 506);
+    setUVWH(prim, 128, 32, 32, 32);
+    setRGB0(prim, SELF(PartyMember)->timer * 10, 0, SELF(PartyMember)->timer * 9);
+    Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_FT4));
+}
+
+/* func_801EF6B0 */
+MATCH void BMagic_ChlorineCopyTask(void) {
+    StepRoutines4 handlers;
+
+    handlers = D_801EEC18;
+    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
+    if (SELF(PartyMember)->header.flags != 0) {
+        Area_AddGridActor();
+    }
+}
+
+#include "overlays/bmagic/shared/Effect_SetDuration.h"
+
+/* func_801EF788 */
+MATCH void BMagic_ChlorineCopyPlay(void) {
+    u8 timer;
+    u8 next;
+
+    timer = SELF(PartyMember)->unk_09;
+    if ((timer & BYTE_MASK) != 0xFF) {
+        next                      = timer - 1;
+        SELF(PartyMember)->unk_09 = next;
+        if (!(next & BYTE_MASK)) {
+            Battle_PlayActiveBattlerSE(2, 5);
+        }
+    }
+    if (Script_AnimStepOnce() & BYTE_MASK) {
+        SELF(PartyMember)->unk_09 = 8;
+        SELF(PartyMember)->header.step += 1;
+    }
+}
+
+MATCH void func_801EF814(void) {
+    u8 count;
+
+    count                     = SELF(PartyMember)->unk_09 - 1;
+    SELF(PartyMember)->unk_09 = count;
+    if (!(count & BYTE_MASK)) {
+        g_BattleEffectBattler->param.unk_0B -= 1;
+        SELF(PartyMember)->header.step += 1;
+    }
+}
+
+/* func_801EF87C */
+MATCH void Effect_End(void) {
+    Effect_Reset();
+}

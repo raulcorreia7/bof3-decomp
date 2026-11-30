@@ -89,7 +89,7 @@ MATCH void BMagic_CoronaRayStart(void) {
 
     SELF(PartyMember)->unk_0C = -TO_COORD_HALF(2);
     SELF(PartyMember)->unk_10 = 0;
-    Effect_RotatePosition(g_Self);
+    Effect_RotatePosition(SELF(PartyMember));
     SELF(PartyMember)->pos.x.fixed        = g_AreaScrollTargetCoordX.fixed + SELF(PartyMember)->unk_0C;
     SELF(PartyMember)->pos.y.fixed        = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->unk_10;
     SELF(PartyMember)->pos.z.part.integer = Area_HeightSample(g_AreaScrollTargetCoordX.fixed, g_AreaScrollTargetCoordY.fixed) + 0x200;
