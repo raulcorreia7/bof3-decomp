@@ -100,6 +100,4 @@ extern Callback g_SceneScenario3TestCellTriggerRoutines[];
 
 void func_801F7FFC(Scena03Quad* quad);
 
-/* The area probes Scene_Scenario3TestStepTrigger dispatches to: each tests the entry coordinates against the cells of its area. */
-
 #endif

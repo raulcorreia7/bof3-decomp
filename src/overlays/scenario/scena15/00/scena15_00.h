@@ -46,29 +46,29 @@ extern Scena15SpriteCell D_801FE5E8[];
 /* func_801F75D8 */
 void            Area_AddSpark(void);
 void            func_801F7FFC(s16 x, s16 y);
+/* D_801FE6EC */
+extern u8       D_80143F1D;
+extern u8       D_80143F49;
+extern u16      D_80146258;
+extern u8       D_80148660;
+extern s16      D_801492DA;
+extern s16      D_801492DC;
 extern Callback D_801FE5CC[];
+extern u8       D_801FE608[];
 /* D_801FE66C */
 extern Callback g_SceneFrameRoutines[];
 /* D_801FE678 */
 extern Callback g_SceneStateRoutines[];
-extern s8       D_801FE6E8[];
-/* D_801FE6EC */
-extern u8       D_80143F1D;
-extern u8       D_80148660;
-extern u8       D_801FE608[];
-extern u8       D_801FE71C[];
-/* The scene band's velocity. */
-extern Vec3S32  D_801FE738;
-extern u8       D_801FE748;
-extern u8       D_801FE74C;
+extern u8       D_801FE694[];
 
-extern u8  D_80143F49;
-extern u16 D_80146258;
-extern s16 D_801492DA;
-extern s16 D_801492DC;
-extern u8  D_801FE694[];
-extern u8  D_801FE6C8[];
-extern u8  D_801FE750;
-extern u8  D_801FE754;
+extern u8      D_801FE6C8[];
+extern s8      D_801FE6E8[];
+extern u8      D_801FE71C[];
+/* The scene band's velocity. */
+extern Vec3S32 D_801FE738;
+extern u8      D_801FE748;
+extern u8      D_801FE74C;
+extern u8      D_801FE750;
+extern u8      D_801FE754;
 
 #endif
