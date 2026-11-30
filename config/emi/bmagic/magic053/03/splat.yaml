@@ -9,8 +9,8 @@ segments:
     subsegments:
       - [0x0, bin, D_801EEC00]
       - [0x10, c, magic053_03]
-      - [0xBE0, c, BE0]
-      - [0x121C, c, 121C]
+      - [0xBE0, c, bmagic_dark_ring]
+      - [0x121C, c, bmagic_combustion_sparks]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code
