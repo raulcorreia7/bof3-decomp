@@ -255,7 +255,7 @@ MATCH void Battle_RoundEndStartRound(void) {
 
     state = (u8*)&D_801463BA;
     if (*state == 0 && g_Battle.action_lock == 0) {
-        action = func_801DB058();
+        action = Battle_FlagPreemptiveTurns();
         switch (action) {
             case 0:
                 *state = 0;

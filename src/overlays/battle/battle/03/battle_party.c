@@ -233,7 +233,7 @@ MATCH void func_801DF3B8(void) {
 /* updates the active battler's animation: runs its state handler, eases the hurt blend bytes and recomputes
  * the sprite vector from the pose tables.
  */
-MATCH void func_801DF3F8(void) {
+MATCH void Battle_PartyRunIdle(void) {
     PartyMember* actor;
     s32          y_pos;
     s8           offset;
@@ -376,7 +376,7 @@ MATCH void Battle_PartyRunCharacterStep(void) {
  * battler table or the current battler table, queues the palette step and
  * advances the area's phase.
  */
-MATCH void func_801DF914(void) {
+MATCH void Battle_PartyStartCharacterAnim(void) {
     PartyMember* current;
     PartyMember* work;
     u8*          selector;
@@ -478,7 +478,7 @@ MATCH void Battle_PartyRunMode6Step1(void) {
  * applies the 0x11C and 0x11E cells, marks a knockout at zero hp, then
  * advances the step.
  */
-MATCH void func_801DFCB4(void) {
+MATCH void Battle_PartyDamageStart(void) {
     PartyMember* self;
     PartyMember* stats_work;
     PartyMember* lock_work;
@@ -589,7 +589,7 @@ MATCH void func_801DFCB4(void) {
     SELF(PartyMember)->unk_03 += 1;
 }
 
-MATCH void func_801E019C(void) {
+MATCH void Battle_PartyWaitHitAnim(void) {
     if (Script_AnimStepOnce() != 0u) {
         SELF(PartyMember)->unk_03 += 1u;
         if (!HAS_STATUS(*g_Game.current, STATUS_PARALYZED)) {
@@ -605,7 +605,7 @@ MATCH void func_801E019C(void) {
 /* runs the queued step: while not retreating and the enemy's spin flag is set it clears the gate and arms
  * the retreat; otherwise it re-arms the gate from the type and flag records and reseeds the step and tint fields.
  */
-MATCH void func_801E020C(void) {
+MATCH void Battle_PartyDamageEnd(void) {
     PartyMember* work;
 
     Battle_IsPartyMemberBlocked();
@@ -624,11 +624,11 @@ MATCH void func_801E020C(void) {
         if ((*half & BATTLE_STATE_REPRISAL_PENDING) == 0) {
             if ((g_Battle.target_selector & BATTLE_TARGET_BOTH_SIDES) == 0) {
                 if (LOBU(g_Battle.action_type) == BATTLE_ACTION_ATTACK) {
-                    if ((func_801DD448() & BYTE_MASK) != 0) {
+                    if ((Battle_CanPartyReprisal() & BYTE_MASK) != 0) {
                         *half |= BATTLE_STATE_REPRISAL_PENDING;
                     }
                 }
-                if ((LOBU(g_Battle.action_type) == BATTLE_ACTION_ABILITY) && ((D_801CA71C[g_Battle.action_id].mask & 0x800) != 0) && ((func_801DD448() & BYTE_MASK) != 0) &&
+                if ((LOBU(g_Battle.action_type) == BATTLE_ACTION_ABILITY) && ((D_801CA71C[g_Battle.action_id].mask & 0x800) != 0) && ((Battle_CanPartyReprisal() & BYTE_MASK) != 0) &&
                     ((g_Abilities[g_Battle.action_id].targeting_flags & ABILITY_TARGET_FLAG_ALL) == 0)) {
                     g_Battle.flags |= BATTLE_STATE_REPRISAL_PENDING;
                 }
@@ -656,7 +656,7 @@ MATCH void Battle_PartyRunMode6Step3(void) {
     (*g_BattlePartyMode6Step3PhaseRoutines[SELF(PartyMember)->unk_03])();
 }
 
-MATCH void func_801E04B0(void) {
+MATCH void Battle_PartyRecoilStart(void) {
     PartyMember* enemy_work;
     PartyMember* work;
 
@@ -677,7 +677,7 @@ MATCH void func_801E04B0(void) {
     SELF(PartyMember)->unk_03 += 1;
 }
 
-MATCH void func_801E0554(void) {
+MATCH void Battle_PartyRecoilSlide(void) {
     BattleAdvanceCoords(Battle_IsPartyMemberBlocked);
 }
 
@@ -685,7 +685,7 @@ MATCH void func_801E0554(void) {
  * increments the active step; otherwise subtracts its deltas, decrements the
  * countdown and runs the next step.
  */
-MATCH void func_801E05EC(void) {
+MATCH void Battle_PartyRecoilApply(void) {
     u32          slot;
     PartyMember* work;
     PartyMember* increment_work;
@@ -733,7 +733,7 @@ MATCH void func_801E05EC(void) {
     Battle_IsPartyMemberBlocked();
 }
 
-MATCH void func_801E06EC(void) {
+MATCH void Battle_PartyRecoilWaitAnim(void) {
     volatile PartyMember* work = SELF(PartyMember);
     volatile PartyMember* battle_work;
 
@@ -749,7 +749,7 @@ MATCH void Battle_PartyRunMode6Step4(void) {
     g_BattlePartyMode6Step4PhaseRoutines[SELF(PartyMember)->unk_03]();
 }
 
-MATCH void func_801E0788(void) {
+MATCH void Battle_PartyKnockoutStart(void) {
     PartyMember* w;
     PartyMember* w2;
     u32          flags;
@@ -970,7 +970,7 @@ MATCH void Battle_PartyEnterMode3(void) {
     SELF(PartyMember)->unk_03       = 0;
 }
 
-MATCH void func_801E10C8(void) {
+MATCH void Battle_PartyKnockoutBreakGear(void) {
     PartyMember* current;
     u32          slot;
     u32          cue;
@@ -1024,7 +1024,7 @@ MATCH void Battle_PartyRunMode6Step4Phase(void) {
 /* when no active local damage row carries the 0x2000 flag, marks the local work word, records the work
  * pointer in the slot the route state selects and advances the work byte at 0x04.
  */
-MATCH void func_801E12DC(void) {
+MATCH void Battle_PartyKnockoutFormEnd(void) {
     PartyMember* work;
     PartyMember* slot_work;
     u8           i;
@@ -1053,7 +1053,7 @@ MATCH void func_801E12DC(void) {
  * status bits, clears the active battler's pending bit, and restarts the local
  * presentation at substate 2.
  */
-MATCH void func_801E13B8(void) {
+MATCH void Battle_PartyKnockoutRelease(void) {
     PartyMember*          work;
     volatile PartyMember* cell;
     u32                   flags;
@@ -1323,7 +1323,7 @@ MATCH void Battle_PartyRunItem(void) {
     g_BattlePartyItemStepRoutines[SELF(PartyMember)->header.step]();
 }
 
-MATCH void func_801E1D1C(void) {
+MATCH void Battle_PartyStartItemAnim(void) {
     if (EMI_IsReady() != 0) {
         Script_Request(SELF(PartyMember)->facing + 0x24u);
         Battle_IsPartyMemberBlocked();
@@ -1360,7 +1360,7 @@ MATCH void Battle_PartyRunDragonFormStep(void) {
     g_BattlePartyDragonFormStepRoutines[SELF(PartyMember)->header.step]();
 }
 
-MATCH void func_801E1EC0(void) {
+MATCH void Battle_PartyStartFormEffect(void) {
     u32                   effect_slot;
     Cpy16*                src;
     Cpy16*                dst;
@@ -1421,7 +1421,7 @@ MATCH void Battle_PartyPlayStrikeSE(void) {
     }
 }
 
-MATCH void func_801E2120(void) {
+MATCH void Battle_PartyEndFormEffect(void) {
     volatile PartyMember* work;
     volatile u16*         gate;
     u16                   half;

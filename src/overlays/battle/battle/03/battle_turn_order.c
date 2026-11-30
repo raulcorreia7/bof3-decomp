@@ -49,7 +49,7 @@ MATCH void Battle_BuildTurnOrder(void) {
                 if (g_Game.members[index].u.turn.command.type == BATTLE_COMMAND_ITEM) {
                     D_801EB550[count].value = 1;
                 }
-                rank                    = func_801DB434(g_Game.members[index].chr.level, 1);
+                rank                    = Battle_FindLevelThreshold(g_Game.members[index].chr.level, 1);
                 D_801EB550[count].value = (s16)(D_801EB550[count].value * g_BattleTurnPriorityMultipliers[rank]) / 100;
                 D_801EB550[count].value += g_Game.members[index].chr.stats.agility;
                 count++;
@@ -60,7 +60,7 @@ MATCH void Battle_BuildTurnOrder(void) {
     for (index = 3; index < 11; index++) {
         if (D_801463BA == 0 || (g_BattleEnemyBattlers[index - 3].turn.action_flags.value & BATTLER_ACTION_PREEMPTIVE_TURN)) {
             if (Battle_CanBattlerAct(index)) {
-                enemy_rank              = func_801DB434(g_BattleEnemyBattlers[index - 3].level, 0);
+                enemy_rank              = Battle_FindLevelThreshold(g_BattleEnemyBattlers[index - 3].level, 0);
                 D_801EB550[count].value = g_BattleEnemyBattlers[index - 3].stats.agility + D_801EAF48[enemy_rank][RANDOM_MASK(0xF)];
                 D_801EB550[count].index = index;
                 count++;
@@ -94,7 +94,7 @@ MATCH void Battle_BuildTurnOrder(void) {
  * battlers, then marks the battlers that pass each threshold pair with the
  * shared `0x8000` state bit.
  */
-MATCH u8 func_801DB058(void) {
+MATCH u8 Battle_FlagPreemptiveTurns(void) {
     u16 local_hits;
     u16 total;
     u16 maximum;
@@ -107,7 +107,7 @@ MATCH u8 func_801DB058(void) {
     count      = 0u;
     index      = 3u;
     while ((u8)index < 11u) {
-        if (func_801DB2F8((u8)index) != 0u) {
+        if (Battle_IsBattlerAble((u8)index) != 0u) {
             u32 slot;
             u16 value;
 
@@ -143,7 +143,7 @@ MATCH u8 func_801DB058(void) {
     count   = 0u;
     index   = 0u;
     while ((u8)index < 3u) {
-        if (func_801DB2F8((u8)index) != 0u) {
+        if (Battle_IsBattlerAble((u8)index) != 0u) {
             u16 value;
 
             value = g_Game.members[(u8)index].chr.stats.agility;
@@ -172,7 +172,7 @@ MATCH u8 func_801DB058(void) {
     return local_hits;
 }
 
-MATCH u8 func_801DB2F8(u32 battler_index) {
+MATCH u8 Battle_IsBattlerAble(u32 battler_index) {
     u32 index;
     u32 subindex;
     u32 offset;
@@ -233,7 +233,7 @@ MATCH u8 Battle_IsEnemyAgilityHigh(u32 battler_index, u32 average_threshold, u32
     return 0;
 }
 
-MATCH u32 func_801DB434(u8 compare_value, u32 side) {
+MATCH u32 Battle_FindLevelThreshold(u8 compare_value, u32 side) {
     const volatile u8* base;
     const volatile u8* thresholds;
     u8                 index;
@@ -383,7 +383,7 @@ MATCH u8 Battle_TargetPrev(u8 slot) {
  * against that group's flag byte, gate halfword and stage word, and accepts only when the selection byte is neither
  * the slot's own group nor 3.
  */
-MATCH u8 func_801DB844(u32 battler_index) {
+MATCH u8 Battle_CanBattlerCommand(u32 battler_index) {
     u8  index;
     u32 offset;
     u8  group;
