@@ -85,7 +85,7 @@ MATCH void BMagic_SkillStrikeGlowInit(void) {
 }
 
 /* func_801EF324 */
-MATCH void BMagic_SkillStrikeGlowFinish(void) {
+MATCH void BMagic_SkillStrikeGlowEnd(void) {
     u16* battle_flags;
 
     if (SELF(PartyMember)->param.unk_0B == 0xFF) {
@@ -140,7 +140,7 @@ MATCH void BMagic_SkillStrikeDashInit(void) {
 #include "overlays/bmagic/shared/Effect_RestorePaletteAndReleaseActive.h"
 
 /* func_801EF6AC */
-MATCH void BMagic_SkillStrikeDashFinish(void) {
+MATCH void BMagic_SkillStrikeDashEnd(void) {
     EFFECT_RESTORE_PALETTE_AND_RELEASE_ACTIVE();
 }
 
@@ -182,7 +182,7 @@ MATCH void BMagic_SkillStrikeTwoBlowsInit(void) {
 }
 
 /* func_801EF9D4 */
-MATCH void BMagic_SkillStrikeTwoBlowsFinish(void) {
+MATCH void BMagic_SkillStrikeTwoBlowsEnd(void) {
     MAGIC008_RELEASE_ACTIVE_AT_END();
 }
 
@@ -223,7 +223,7 @@ MATCH void BMagic_SkillStrikeThreeBlowsInit(void) {
 }
 
 /* func_801EFC90 */
-MATCH void BMagic_SkillStrikeThreeBlowsFinish(void) {
+MATCH void BMagic_SkillStrikeThreeBlowsEnd(void) {
     MAGIC008_RELEASE_ACTIVE_AT_END();
 }
 

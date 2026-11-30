@@ -26,17 +26,17 @@ Effect_StartPlaying = { addr = 0x801EEFDC, type = "func", source = "Raises BATTL
 Effect_PlayOnce = { addr = 0x801EF010, type = "func", source = "Plays the effect the target selector chose, raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic008 (Gambit, Mind Flay, Blind…)." }
 BMagic_SkillStrikeGlowUpdate = { addr = 0x801EF058, type = "func", source = "Runs the step routines of the glow variant of the skill strike on the caster." }
 BMagic_SkillStrikeGlowInit = { addr = 0x801EF0B8, type = "func", source = "Starts the glow variant of the skill strike: places the caster, selects its battle script and spawns the glow effect." }
-BMagic_SkillStrikeGlowFinish = { addr = 0x801EF324, type = "func", source = "Ends the glow variant once the effect has set the caster's done flag." }
+BMagic_SkillStrikeGlowEnd = { addr = 0x801EF324, type = "func", source = "Ends the glow variant once the effect has set the caster's done flag." }
 BMagic_SkillStrikeDashUpdate = { addr = 0x801EF384, type = "func", source = "Runs the step routines of the dash variant of the skill strike on the caster." }
 BMagic_SkillStrikeDashInit = { addr = 0x801EF3F0, type = "func", source = "Starts the dash variant of the skill strike: places the caster, selects its battle script and spawns the dash effect." }
-BMagic_SkillStrikeDashFinish = { addr = 0x801EF6AC, type = "func", source = "same body as emi/bmagic/magic015/00@0x801EF150 BMagic_ChargeEnd" }
+BMagic_SkillStrikeDashEnd = { addr = 0x801EF6AC, type = "func", source = "same body as emi/bmagic/magic015/00@0x801EF150 BMagic_ChargeEnd" }
 Effect_StartPlaying_801EF728 = { addr = 0x801EF728, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic008 (Gambit, Mind Flay, Blind…)." }
 BMagic_SkillStrikeTwoBlowsInit = { addr = 0x801EF7C8, type = "func", source = "Starts the two-blow variant of the skill strike: places the caster, selects its battle script and spawns the two-blow effect." }
-BMagic_SkillStrikeTwoBlowsFinish = { addr = 0x801EF9D4, type = "func", source = "Ends the two-blow variant once the effect has set the caster's done flag." }
+BMagic_SkillStrikeTwoBlowsEnd = { addr = 0x801EF9D4, type = "func", source = "Ends the two-blow variant once the effect has set the caster's done flag." }
 Effect_StartPlaying_801EFA40 = { addr = 0x801EFA40, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic008 (Gambit, Mind Flay, Blind…)." }
 BMagic_SkillStrikeThreeBlowsUpdate = { addr = 0x801EFA74, type = "func", source = "Runs the step routines of the three-blow variant of the skill strike on the caster." }
 BMagic_SkillStrikeThreeBlowsInit = { addr = 0x801EFAD4, type = "func", source = "Starts the three-blow variant of the skill strike: places the caster, selects its battle script and spawns the three-blow effect." }
-BMagic_SkillStrikeThreeBlowsFinish = { addr = 0x801EFC90, type = "func", source = "Ends the three-blow variant once the effect has set the caster's done flag." }
+BMagic_SkillStrikeThreeBlowsEnd = { addr = 0x801EFC90, type = "func", source = "Ends the three-blow variant once the effect has set the caster's done flag." }
 Effect_StartPlaying_801EFCFC = { addr = 0x801EFCFC, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic008 (Gambit, Mind Flay, Blind…)." }
 BMagic_SkillStrikeUpdate = { addr = 0x801EFD30, type = "func", source = "Runs the task's current mode: start the strike, wait for it, then launch the follow-up effect (magic008, the strike of Gambit, Mind Flay, Blind, Devour, Target, Syphon, Feign Swing, Backhand and Risky Blow)." }
 BMagic_SkillStrikeInit = { addr = 0x801EFD90, type = "func", source = "Places the task at the battler, starts the strike effect on a copy of the battler, flags the battler busy and copies the battle overlay palette row from the arena palette." }
