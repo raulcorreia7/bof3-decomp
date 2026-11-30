@@ -491,12 +491,12 @@ MATCH void Shop_PanelMode14(void) {
     func_801E3F5C(g_UIPanelCurrent);
 }
 
-#define PANEL_X    FIELD(u16, panel, 0x4u)
-#define PANEL_Y    FIELD(u16, panel, 0x6u)
-#define PANEL_SEL  FIELD(u8, panel, 0xAu)
-#define PANEL_PREV FIELD(u8, panel, 0xBu)
+#define PANEL_X    (u16)panel->pos.vx
+#define PANEL_Y    (u16)panel->pos.vy
+#define PANEL_SEL  panel->unk_0A
+#define PANEL_PREV panel->unk_0B
 
-MATCH void func_801E3F5C(void* panel) {
+MATCH void func_801E3F5C(MenuPanelTask* panel) {
     u32 color;
     u8  i;
     u8* count;
