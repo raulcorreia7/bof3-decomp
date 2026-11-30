@@ -93,44 +93,29 @@ typedef struct DropChances {
 
 ASSERT_SIZE(DropChances, 0x8);
 
-/* The window frames drawn by Battle_DrawFrameBevel; the frame's window tile is two pixels wider than its bevel
- * (D_801EAE50). */
-typedef enum BattleFrame {
-    BATTLE_FRAME_0       = 0, /* no caller in the image; window tiles 0 and 2 are 105 wide */
-    BATTLE_FRAME_ENEMY   = 1, /* the enemy panel and the enemy name panel, window tile 8 */
-    BATTLE_FRAME_SMALL   = 2, /* Battle_DrawSmallPanelFrame, window tile 6 */
-    BATTLE_FRAME_EVENT   = 3, /* Battle_DrawEventPanelFrame, window tile 10 */
-    BATTLE_FRAME_MESSAGE = 4, /* Battle_DrawMessagePanelFrame, window tile 3 */
-    BATTLE_FRAME_LABEL   = 5, /* the panels of D_801EAEE8, window tile 5 */
-    BATTLE_FRAME_PARTY_1 = 6, /* the party panel for one member, window tile 14; each member adds a frame */
-    BATTLE_FRAME_PARTY_2 = 7,
-    BATTLE_FRAME_PARTY_3 = 8,
-    BATTLE_FRAME_COUNT   = 9,
-} BattleFrame;
-
-#define BATTLE_FRAME_PARTY_BASE (BATTLE_FRAME_PARTY_1 - 1)
-
-/* The widths of the frames' bevels, in BattleFrame order. */
-typedef enum BattleFrameWidth {
-    BATTLE_FRAME_WIDTH_0       = 103,
-    BATTLE_FRAME_WIDTH_ENEMY   = 74,
-    BATTLE_FRAME_WIDTH_SMALL   = 70,
-    BATTLE_FRAME_WIDTH_EVENT   = 102,
-    BATTLE_FRAME_WIDTH_MESSAGE = 278,
-    BATTLE_FRAME_WIDTH_LABEL   = 38,
-    BATTLE_FRAME_WIDTH_PARTY_1 = 94,
-    BATTLE_FRAME_WIDTH_PARTY_2 = 188,
-    BATTLE_FRAME_WIDTH_PARTY_3 = 282,
-} BattleFrameWidth;
-
-/* The two edges of a frame: each is a two-pixel bevel drawn as one quad. */
-typedef enum BattleFrameEdge {
-    BATTLE_EDGE_TOP    = 0,
-    BATTLE_EDGE_BOTTOM = 1,
-} BattleFrameEdge;
-
-/* The bevel index Battle_DrawFrameBevel takes: two per frame, top then bottom. */
-#define BATTLE_BEVEL_INDEX(frame, edge) ((frame) * 2 + (edge))
+/* The two bevels of each window frame Battle_DrawFrameBevel draws, top then bottom. The frame's window tile is two
+ * pixels wider than its bevel (D_801EAE50). */
+typedef enum BattleBevel {
+    BATTLE_BEVEL_0_TOP = 0, /* no caller in the image; window tiles 0 and 2 are 105 wide */
+    BATTLE_BEVEL_0_BOTTOM,
+    BATTLE_BEVEL_ENEMY_TOP, /* the enemy panel and the enemy name panel, window tile 8 */
+    BATTLE_BEVEL_ENEMY_BOTTOM,
+    BATTLE_BEVEL_SMALL_TOP, /* Battle_DrawSmallPanelFrame, window tile 6 */
+    BATTLE_BEVEL_SMALL_BOTTOM,
+    BATTLE_BEVEL_EVENT_TOP, /* Battle_DrawEventPanelFrame, window tile 10 */
+    BATTLE_BEVEL_EVENT_BOTTOM,
+    BATTLE_BEVEL_MESSAGE_TOP, /* Battle_DrawMessagePanelFrame, window tile 3 */
+    BATTLE_BEVEL_MESSAGE_BOTTOM,
+    BATTLE_BEVEL_LABEL_TOP, /* the panels of D_801EAEE8, window tile 5 */
+    BATTLE_BEVEL_LABEL_BOTTOM,
+    BATTLE_BEVEL_PARTY_1_TOP, /* the party panel for one member, window tile 14; each member adds a frame */
+    BATTLE_BEVEL_PARTY_1_BOTTOM,
+    BATTLE_BEVEL_PARTY_2_TOP,
+    BATTLE_BEVEL_PARTY_2_BOTTOM,
+    BATTLE_BEVEL_PARTY_3_TOP,
+    BATTLE_BEVEL_PARTY_3_BOTTOM,
+    BATTLE_BEVEL_COUNT,
+} BattleBevel;
 
 /* One edge of a frame (Battle_DrawFrameBevel): the four vertices of its quad as offsets from the panel origin, in
  * the order setXY4 takes them. */
@@ -338,7 +323,7 @@ extern Callback                        g_BattleResultDefeatStepHandlers[];
 extern Callback                        g_BattleResultReloadStepHandlers[];
 /* D_801EAD20 */
 extern Callback                        g_BattleResultWriteBackStepHandlers[];
-extern BattleFrameBevel                g_BattleFrameBevels[BATTLE_FRAME_COUNT][2];
+extern BattleFrameBevel                g_BattleFrameBevels[BATTLE_BEVEL_COUNT / 2][2];
 extern u16                             D_801EAE50[];
 extern u16                             D_801EAE52[];
 /* D_801EAE94 */
@@ -1166,7 +1151,7 @@ static inline void BattleSetEnding(u32 value) {
 }
 
 /* Draw the battle panel frame, its two glyphs and the horizontal rails. */
-static inline void BattleDrawPanelFrame(s32 x, s32 y, s32 type, s32 frame, s32 width) {
+static inline void BattleDrawPanelFrame(s32 x, s32 y, s32 type, s32 bevel, s32 width) {
     u16 color;
     u8  r;
     u8  g;
@@ -1179,8 +1164,8 @@ static inline void BattleDrawPanelFrame(s32 x, s32 y, s32 type, s32 frame, s32 w
     g     = PSX_COLOR_G(color) << 3;
     b     = PSX_COLOR_B(color) << 3;
     Battle_DrawWindowTile((s16)x, (s16)(y + 2), type, 1);
-    Battle_DrawFrameBevel((s16)x, (s16)y, BATTLE_BEVEL_INDEX(frame, BATTLE_EDGE_TOP), 1);
-    Battle_DrawFrameBevel((s16)x, (s16)(y + 0x11), BATTLE_BEVEL_INDEX(frame, BATTLE_EDGE_BOTTOM), 1);
+    Battle_DrawFrameBevel((s16)x, (s16)y, bevel, 1);
+    Battle_DrawFrameBevel((s16)x, (s16)(y + 0x11), bevel + 1, 1);
     Battle_DrawPanelLine((s16)(x + 2), (s16)(y + 2), (s16)(x + width), (s16)(y + 2), r, g, b);
     Battle_DrawPanelLine((s16)(x + 2), (s16)(y + 3), (s16)(x + 2), (s16)(y + 0x10), r, g, b);
     Battle_DrawBlendedLine((s16)(x + width), (s16)(y + 2), (s16)(x + width), (s16)(y + 0x10), r, g, b);

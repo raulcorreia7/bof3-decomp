@@ -165,16 +165,19 @@ Callback g_BattleResultWriteBackStepHandlers[4] = {
 };
 
 /* 0x801EAD30 */
-/* The top edge's right end sits two pixels past the width and the bottom edge's one short: the corners are bevelled. */
-#define BATTLE_BEVEL_TOP(w)    {{2, 0}, {(w), 0}, {0, 2}, {(w) + 2, 2}}
-#define BATTLE_BEVEL_BOTTOM(w) {{1, 0}, {(w) + 1, 0}, {3, 2}, {(w) - 1, 2}}
-#define BATTLE_BEVELS(w)       {BATTLE_BEVEL_TOP(w), BATTLE_BEVEL_BOTTOM(w)}
-
-BattleFrameBevel g_BattleFrameBevels[BATTLE_FRAME_COUNT][2] = {
-    BATTLE_BEVELS(BATTLE_FRAME_WIDTH_0),       BATTLE_BEVELS(BATTLE_FRAME_WIDTH_ENEMY),   BATTLE_BEVELS(BATTLE_FRAME_WIDTH_SMALL),
-    BATTLE_BEVELS(BATTLE_FRAME_WIDTH_EVENT),   BATTLE_BEVELS(BATTLE_FRAME_WIDTH_MESSAGE), BATTLE_BEVELS(BATTLE_FRAME_WIDTH_LABEL),
-    BATTLE_BEVELS(BATTLE_FRAME_WIDTH_PARTY_1), BATTLE_BEVELS(BATTLE_FRAME_WIDTH_PARTY_2), BATTLE_BEVELS(BATTLE_FRAME_WIDTH_PARTY_3),
+/* clang-format off */
+BattleFrameBevel g_BattleFrameBevels[BATTLE_BEVEL_COUNT / 2][2] = {
+    {{{2, 0}, {103, 0}, {0, 2}, {105, 2}}, {{1, 0}, {104, 0}, {3, 2}, {102, 2}}},
+    {{{2, 0}, {74, 0}, {0, 2}, {76, 2}}, {{1, 0}, {75, 0}, {3, 2}, {73, 2}}},
+    {{{2, 0}, {70, 0}, {0, 2}, {72, 2}}, {{1, 0}, {71, 0}, {3, 2}, {69, 2}}},
+    {{{2, 0}, {102, 0}, {0, 2}, {104, 2}}, {{1, 0}, {103, 0}, {3, 2}, {101, 2}}},
+    {{{2, 0}, {278, 0}, {0, 2}, {280, 2}}, {{1, 0}, {279, 0}, {3, 2}, {277, 2}}},
+    {{{2, 0}, {38, 0}, {0, 2}, {40, 2}}, {{1, 0}, {39, 0}, {3, 2}, {37, 2}}},
+    {{{2, 0}, {94, 0}, {0, 2}, {96, 2}}, {{1, 0}, {95, 0}, {3, 2}, {93, 2}}},
+    {{{2, 0}, {188, 0}, {0, 2}, {190, 2}}, {{1, 0}, {189, 0}, {3, 2}, {187, 2}}},
+    {{{2, 0}, {282, 0}, {0, 2}, {284, 2}}, {{1, 0}, {283, 0}, {3, 2}, {281, 2}}},
 };
+/* clang-format on */
 
 /* 0x801EAE50 */
 u16 D_801EAE50[34] = {
