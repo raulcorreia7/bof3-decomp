@@ -15,12 +15,13 @@ extern Callback D_801F0030[];
 void            BMagic_MolassesDrawFan(void);
 
 /* The red, green and blue weight of each of the six bands, one table per effect index (byte 0x04). */
-extern u8       D_801EFFE0[][6][3];
-extern s32      D_801F003C[];
-extern Callback D_801F005C[];
-extern u8       g_BMagicMolassesDrawWaveStepRoutines[][6][3];
-void            func_801EFAE8(void);
+extern u8          D_801EFFE0[][6][3];
+extern s32         D_801F003C[];
+extern Callback    D_801F005C[];
+extern u8          g_BMagicMolassesDrawWaveStepRoutines[][6][3];
+extern MagicModule g_BMagicModule;
+void               func_801EFAE8(void);
 /* func_801EFB34 */
-void            BMagic_MolassesDrawWave(void);
+void               BMagic_MolassesDrawWave(void);
 
 #endif

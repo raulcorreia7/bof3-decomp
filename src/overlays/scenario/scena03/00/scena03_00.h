@@ -46,7 +46,6 @@ ASSERT_SIZE(Scena03Quad, 0x54);
 extern s8       D_80144EA0;
 extern u8       D_801468E4[];
 extern s16      D_801492DA;
-extern u32      D_801F6C00;
 /* D_801FCF24 */
 extern u8       D_801FCF30[];
 extern s16      D_801FCF40;

@@ -2,6 +2,7 @@
 D_801448EE = { addr = 0x801448EE, type = "s16", size = 0x2, source = "The countdown used by the area scene event.", alias = true }
 UI_WindowDrawPanelBox = { addr = 0x80159B9C, type = "func", source = "Draws a window panel box at x, y of w by h tiles: a dark translucent tile, the window texture in the current style over it, a grey outline and a darker line outside each edge. The resident image owns the body." }
 UI_WindowDrawBoxOutline = { addr = 0x80159FA0, type = "func", source = "Draws the grey outline of the box at x, y of width by height: a closed line strip one pixel outside it, then its left edge again as a line. The resident image owns the body." }
+g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C0C = { addr = 0x801F2C0C, type = "Callback", size = 0x80, source = "The switch table of func_801F529C: 32 jump targets of its jr dispatch." }
 Area_RunMode = { addr = 0x801F2C8C, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_BlackShipMarkersRun = { addr = 0x801F3064, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }

@@ -12,7 +12,6 @@ extern u8  D_801460FB;
 extern u8  D_8014623B;
 extern u16 D_80146258;
 extern u16 D_8014625A;
-extern u32 D_801F6C00;
 /* D_801FE384 */
 
 extern TriangleOffset D_801FE38C[];

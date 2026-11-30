@@ -76,9 +76,10 @@ void BMagic_WeretigerStreakDrawLine(s16 x0, s16 y0, s16 x1, s16 y1);
 void BMagic_WeretigerDrawSprite(u32 sprite, s32 blend, s32 color);
 void func_801F103C(void);
 
-extern u16 D_80149336;
+extern u16         D_80149336;
 /* D_8014933D */
-extern u8  g_AreaCellPacketCount;
+extern u8          g_AreaCellPacketCount;
+extern MagicModule g_BMagicModule;
 
 void BMagic_ProjectCell(s32 px, s32 py, AreaCell* out);
 

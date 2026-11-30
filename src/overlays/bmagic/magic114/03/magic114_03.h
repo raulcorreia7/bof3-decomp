@@ -26,6 +26,7 @@ void func_801F0004(void);
 /* func_801F093C */
 void BMagic_FireWhipDrawBeamGlow(void);
 
-extern u16 g_BattleEffectPalette[256];
+extern u16         g_BattleEffectPalette[256];
+extern MagicModule g_BMagicModule;
 
 #endif

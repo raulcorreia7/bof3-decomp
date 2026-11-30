@@ -11,6 +11,7 @@ extern BattleEffect  D_801EC330[];
 extern StepRoutines4 g_BMagicHowlingStepRoutines;
 /* D_801EEC14 */
 extern StepRoutines6 g_BMagicHowlingChildStepRoutines;
+extern MagicModule   g_BMagicModule;
 
 void func_800A9610(u8 target_mask, u16 damage_flags);
 u8   func_801DB524(u32 slot);

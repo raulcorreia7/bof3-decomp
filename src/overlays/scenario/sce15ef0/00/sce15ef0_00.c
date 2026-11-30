@@ -11,7 +11,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 MATCH void Scene_Scenario15FanStart(void) {
     SELF(Actor)->pos.x.fixed      = TO_COORD(48) + COORD_HALF;
     SELF(Actor)->pos.y.fixed      = TO_COORD(116);
-    SELF(Actor)->pos.z.fixed      = Area_HeightSample(SELF(Actor)->pos.x.fixed, TO_COORD(116)) << 16;
+    SELF(Actor)->pos.z.fixed      = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, TO_COORD(116)));
     SELF(Actor)->vel.x            = 0x308000;
     SELF(Actor)->vel.y            = 0x718000;
     SELF(Actor)->vel.z            = 0xFEC00000;

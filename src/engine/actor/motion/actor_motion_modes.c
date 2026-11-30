@@ -440,7 +440,7 @@ MATCH bool Actor_IsAheadInHomeBox(Actor* actor) {
     dx += g_FacingStepOffsets[(route & 0x7)].x;
     dy_sum = entity->pos.y.fixed;
     dy_sum += g_FacingStepOffsets[route & 0x7].y;
-    dx = (dx >> 16) - FIELD(s16, entity, 0x82u);
+    dx = FIX_INT(dx) - FIELD(s16, entity, 0x82u);
     /* FAKE: retail loads the x bound after the delta. */
     FAKE_BARRIER();
     bound_x = entity->ext.bounds.half_width;
@@ -450,7 +450,7 @@ MATCH bool Actor_IsAheadInHomeBox(Actor* actor) {
     if (bound_x != 0) {
         return 0;
     }
-    dy_delta = (dy_sum >> 16) - FIELD(s16, entity, 0x86u);
+    dy_delta = FIX_INT(dy_sum) - FIELD(s16, entity, 0x86u);
     bound_y  = entity->ext.bounds.half_height;
     if (dy_delta < 0) {
         dy_delta = -dy_delta;

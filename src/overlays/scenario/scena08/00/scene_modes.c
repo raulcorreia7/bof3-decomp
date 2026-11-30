@@ -261,7 +261,7 @@ MATCH void func_801F7B2C(void) {
     D_800E4C1E         = 0xC0;
     SELF(Actor)->pos.x = 7012352;
     SELF(Actor)->pos.y = 4587520;
-    SELF(Actor)->pos.z = Area_HeightSample(SELF(Actor)->pos.x.fixed, 4587520) << 16;
+    SELF(Actor)->pos.z = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, 4587520));
     SELF(Actor)->timer = 32;
     SELF(Actor)->header.step += 1;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x02));
@@ -285,7 +285,7 @@ MATCH void func_801F7C08(void) {
     if (--SELF(Actor)->timer == 0) {
         SELF(Actor)->pos.x = 6553600;
         SELF(Actor)->pos.y = 7733248;
-        SELF(Actor)->pos.z = Area_HeightSample(SELF(Actor)->pos.x.fixed, 7733248) << 16;
+        SELF(Actor)->pos.z = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, 7733248));
         SELF(Actor)->timer = 32;
         SELF(Actor)->header.step += 1;
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x02));
@@ -824,7 +824,7 @@ MATCH void func_801F98E0(void) {
 }
 
 MATCH void func_801F995C(void) {
-    SELF(Actor)->pos.x.fixed -= 0x10000;
+    SELF(Actor)->pos.x.fixed -= COORD_ONE;
     SELF(Actor)->pos.z.fixed += SELF(Actor)->vel.z;
     SELF(Actor)->vel.z -= 2097152;
     func_801F9F8C(&SELF(Actor)->pos, 0x20, 8, 0);
@@ -854,7 +854,7 @@ MATCH void func_801F9AC0(void) {
     if (--SELF(Actor)->timer == 0) {
         SELF(Actor)->pos.x = 4915200;
         SELF(Actor)->pos.y = 4915200;
-        SELF(Actor)->pos.z = Area_HeightSample(SELF(Actor)->pos.x.fixed, 4915200) << 16;
+        SELF(Actor)->pos.z = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, 4915200));
         SELF(Actor)->vel.x = 0xFFFF4925;
         SELF(Actor)->vel.y = 0xFFFF0000;
         SELF(Actor)->vel.z = 4993220;
@@ -889,7 +889,7 @@ MATCH void func_801F9C00(void) {
 }
 
 MATCH void func_801F9C58(void) {
-    SELF(Actor)->pos.y.fixed += 0x10000;
+    SELF(Actor)->pos.y.fixed += COORD_ONE;
     SELF(Actor)->pos.z.fixed += SELF(Actor)->vel.z;
     SELF(Actor)->vel.z -= 2097152;
     func_801F9F8C(&SELF(Actor)->pos, 0x20, 8, 0);
@@ -911,7 +911,7 @@ MATCH void func_801F9CE0(void) {
 }
 
 MATCH void func_801F9D30(void) {
-    SELF(Actor)->pos.y.fixed += 0x10000;
+    SELF(Actor)->pos.y.fixed += COORD_ONE;
     SELF(Actor)->pos.z.fixed += SELF(Actor)->vel.z;
     SELF(Actor)->vel.z -= 2097152;
     func_801F9F8C(&SELF(Actor)->pos, 0x20, 8, 4);

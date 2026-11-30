@@ -109,7 +109,7 @@ MATCH bool Camera_StepAngle(s16 degrees, s8 duration) {
             }
             scale *= speed;
             frames     = duration * (128 / scale);
-            D_801481F0 = g_AreaCamera.angle.vz << 16;
+            D_801481F0 = TO_COORD(g_AreaCamera.angle.vz);
             D_801481F4 = frames;
             D_80148200 = ((((degrees << 12) / 360) - (g_AreaCamera.angle.vz & 0x7FF)) << 16) / frames;
         } else {
@@ -118,7 +118,7 @@ MATCH bool Camera_StepAngle(s16 degrees, s8 duration) {
     } else {
         *remaining -= 1;
         D_801481F0 += D_80148200;
-        g_AreaCamera.angle.vz = D_801481F0 >> 16;
+        g_AreaCamera.angle.vz = FIX_INT(D_801481F0);
     }
     return D_801481F4 != 0;
 }

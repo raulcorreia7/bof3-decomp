@@ -232,9 +232,9 @@ MATCH void func_801FC01C(void) {
             SCENE_EFFECT_CELL(g_SceneEffect.delta, slot, 8)  = rec->weight[2] << shift;
             SCENE_EFFECT_CELL(g_SceneEffect.accum, slot, 9)  = rec->sample[9] << 16;
             SCENE_EFFECT_CELL(g_SceneEffect.delta, slot, 9)  = rec->weight[0] << shift;
-            SCENE_EFFECT_CELL(g_SceneEffect.accum, slot, 10) = rec->sample[10] << 16;
+            SCENE_EFFECT_CELL(g_SceneEffect.accum, slot, 10) = TO_COORD(rec->sample[10]);
             SCENE_EFFECT_CELL(g_SceneEffect.delta, slot, 10) = rec->weight[1] << shift;
-            SCENE_EFFECT_CELL(g_SceneEffect.accum, slot, 11) = rec->sample[11] << 16;
+            SCENE_EFFECT_CELL(g_SceneEffect.accum, slot, 11) = TO_COORD(rec->sample[11]);
             SCENE_EFFECT_CELL(g_SceneEffect.delta, slot, 11) = rec->weight[2] << shift;
 
             lifetime                                              = RANDOM_MASK(7) + 1;
@@ -277,29 +277,29 @@ MATCH void func_801FC3A0(void) {
             dst = (SceneLife*)(i * sizeof(SceneLife) + ((s32)dst_base));
 
             g_SceneEffect.accum[i].cell[0] += g_SceneEffect.delta[i].cell[0];
-            rec->sample[0] = g_SceneEffect.accum[i].cell[0] >> 16;
+            rec->sample[0] = FIX_INT(g_SceneEffect.accum[i].cell[0]);
             g_SceneEffect.accum[i].cell[1] += g_SceneEffect.delta[i].cell[1];
-            rec->sample[1] = g_SceneEffect.accum[i].cell[1] >> 16;
+            rec->sample[1] = FIX_INT(g_SceneEffect.accum[i].cell[1]);
             g_SceneEffect.accum[i].cell[2] += g_SceneEffect.delta[i].cell[2];
-            rec->sample[2] = g_SceneEffect.accum[i].cell[2] >> 16;
+            rec->sample[2] = FIX_INT(g_SceneEffect.accum[i].cell[2]);
             g_SceneEffect.accum[i].cell[3] += g_SceneEffect.delta[i].cell[3];
-            rec->sample[3] = g_SceneEffect.accum[i].cell[3] >> 16;
+            rec->sample[3] = FIX_INT(g_SceneEffect.accum[i].cell[3]);
             g_SceneEffect.accum[i].cell[4] += g_SceneEffect.delta[i].cell[4];
-            rec->sample[4] = g_SceneEffect.accum[i].cell[4] >> 16;
+            rec->sample[4] = FIX_INT(g_SceneEffect.accum[i].cell[4]);
             g_SceneEffect.accum[i].cell[5] += g_SceneEffect.delta[i].cell[5];
-            rec->sample[5] = g_SceneEffect.accum[i].cell[5] >> 16;
+            rec->sample[5] = FIX_INT(g_SceneEffect.accum[i].cell[5]);
             g_SceneEffect.accum[i].cell[6] += g_SceneEffect.delta[i].cell[6];
-            rec->sample[6] = g_SceneEffect.accum[i].cell[6] >> 16;
+            rec->sample[6] = FIX_INT(g_SceneEffect.accum[i].cell[6]);
             g_SceneEffect.accum[i].cell[7] += g_SceneEffect.delta[i].cell[7];
-            rec->sample[7] = g_SceneEffect.accum[i].cell[7] >> 16;
+            rec->sample[7] = FIX_INT(g_SceneEffect.accum[i].cell[7]);
             g_SceneEffect.accum[i].cell[8] += g_SceneEffect.delta[i].cell[8];
-            rec->sample[8] = g_SceneEffect.accum[i].cell[8] >> 16;
+            rec->sample[8] = FIX_INT(g_SceneEffect.accum[i].cell[8]);
             g_SceneEffect.accum[i].cell[9] += g_SceneEffect.delta[i].cell[9];
-            rec->sample[9] = g_SceneEffect.accum[i].cell[9] >> 16;
+            rec->sample[9] = FIX_INT(g_SceneEffect.accum[i].cell[9]);
             g_SceneEffect.accum[i].cell[10] += g_SceneEffect.delta[i].cell[10];
-            rec->sample[10] = g_SceneEffect.accum[i].cell[10] >> 16;
+            rec->sample[10] = FIX_INT(g_SceneEffect.accum[i].cell[10]);
             g_SceneEffect.accum[i].cell[11] += g_SceneEffect.delta[i].cell[11];
-            rec->sample[11] = g_SceneEffect.accum[i].cell[11] >> 16;
+            rec->sample[11] = FIX_INT(g_SceneEffect.accum[i].cell[11]);
 
             dst->lifetime[0] -= g_SceneEffect.life_delta[i].cell[0];
             dst->lifetime[1] -= g_SceneEffect.life_delta[i].cell[1];
@@ -336,13 +336,13 @@ MATCH void func_801FC810(void) {
 
 /* Step trigger: entry_08 of the scenario, called by Area_IsStepBlocked with its handler_x (x >> 16 is compared with the column). */
 MATCH s32 Scene_TestStepTrigger(s32 x) { /* func_801FC818 */
-    if ((g_GameAreaId == AREA_ID_DAUNA_MINE_WORKER) && ((x >> 16) == 43) && (SYS_TestFlag(g_SceneFlags, 6) != 0)) {
+    if ((g_GameAreaId == AREA_ID_DAUNA_MINE_WORKER) && (FIX_INT(x) == 43) && (SYS_TestFlag(g_SceneFlags, 6) != 0)) {
         g_ScenarioState.state_04 = 7;
         g_ScenarioState.step     = 0;
     }
     if (g_GameAreaId == AREA_ID_DAUNA_MINE_WHELP) {
         if (g_GameCellType == 0) {
-            if ((x >> 16) == 20) {
+            if (FIX_INT(x) == 20) {
                 if (SYS_TestFlag(g_SceneFlags, 7) != 0) {
                     return 0;
                 }

@@ -10,6 +10,7 @@ extern StepRoutines4 g_BMagicThundrBreathStepRoutines;
 extern Callback      D_801F08F4[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect  D_801F0900[];
+extern MagicModule   g_BMagicModule;
 #define BMAGIC_EFFECT_SLOTS D_801F0900
 #define BMAGIC_EFFECT_COUNT 64
 void func_800B0118(void);

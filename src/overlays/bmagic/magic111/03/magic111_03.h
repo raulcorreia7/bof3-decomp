@@ -13,6 +13,7 @@ extern s16 D_1F800002;
 
 extern StepRoutines3 D_801EEC10;
 
-extern Callback D_801EFAB8[];
+extern Callback    D_801EFAB8[];
+extern MagicModule g_BMagicModule;
 
 #endif

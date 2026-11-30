@@ -57,8 +57,9 @@ void BMagic_SwirlDraw(s32 twist);
 extern Offset2 g_BMagicSwirlStartPoints[];
 
 /* BMagic_SwirlDraw's points: the outer and inner edge of the band being drawn, and the texture offsets of the mesh. */
-extern Offset2 g_BMagicSwirlOuter[BMAGIC_SWIRL_SEGMENTS];
-extern Offset2 g_BMagicSwirlInner[BMAGIC_SWIRL_SEGMENTS];
-extern Offset2 g_BMagicSwirlTexOffsets[BMAGIC_SWIRL_RINGS + 1][BMAGIC_SWIRL_SEGMENTS];
+extern Offset2     g_BMagicSwirlOuter[BMAGIC_SWIRL_SEGMENTS];
+extern Offset2     g_BMagicSwirlInner[BMAGIC_SWIRL_SEGMENTS];
+extern Offset2     g_BMagicSwirlTexOffsets[BMAGIC_SWIRL_RINGS + 1][BMAGIC_SWIRL_SEGMENTS];
+extern MagicModule g_BMagicModule;
 
 #endif

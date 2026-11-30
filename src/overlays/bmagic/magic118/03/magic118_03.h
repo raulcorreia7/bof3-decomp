@@ -9,6 +9,7 @@
 extern StepRoutines5 g_BMagicBurnStepRoutines;
 /* D_801EFCD4 */
 extern Callback      g_BMagicUpdateBurnSpritesRoutines[];
+extern MagicModule   g_BMagicModule;
 
 /* func_801EF194 */
 void BMagic_DrawBurnSprites(void);

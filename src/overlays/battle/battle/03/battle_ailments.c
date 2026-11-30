@@ -284,7 +284,7 @@ MATCH void func_801E7778(void) {
     g_BattleEffectBattler->header.flags &= ~ACTOR_FLAG_HIDDEN;
     work = g_BattleEffectBattler;
     step = work->scale.x;
-    if (step != 0x10000) {
+    if (step != COORD_ONE) {
         work->scale.x = step + 0x2000;
     } else {
         work->unk_48                                    = 0;

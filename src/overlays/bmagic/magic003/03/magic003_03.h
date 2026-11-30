@@ -75,6 +75,7 @@ extern RectU16 g_BMagicSuperComboBoxes[];
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect D_801F0B38[];
+extern MagicModule  g_BMagicModule;
 #define BMAGIC_EFFECT_SLOTS D_801F0B38
 #define BMAGIC_EFFECT_COUNT 32
 

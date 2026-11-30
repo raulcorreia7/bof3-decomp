@@ -249,7 +249,7 @@ MATCH void Area_GaistInitSparks(void) {
 
     SELF(Actor)->pos.x.fixed = TO_COORD(37);
     SELF(Actor)->pos.y.fixed = TO_COORD(116) + COORD_HALF;
-    SELF(Actor)->pos.z.fixed = Area_HeightSample(SELF(Actor)->pos.x.fixed, TO_COORD(116) + COORD_HALF) << 16;
+    SELF(Actor)->pos.z.fixed = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, TO_COORD(116) + COORD_HALF));
     p                        = MEM_PTR(u8, AREA_WORK);
     for (i = 0; i < AREA_EFFECT_COUNT; i++) {
         *p = 0;
@@ -295,7 +295,7 @@ MATCH u8 Area_GaistRunSparks(void) {
                     effect->x     = SELF(Actor)->pos.x.fixed;
                     effect->z     = SELF(Actor)->pos.y.fixed + (effect->side != 0 ? TO_COORD_HALF(2) : -TO_COORD_HALF(2));
                     effect->y     = SELF(Actor)->pos.z.fixed + TO_COORD(384);
-                    effect->speed = ((RANDOM_MASK(0x1FF) - 0x180) << 16) / 32;
+                    effect->speed = TO_COORD(RANDOM_MASK(0x1FF) - 0x180) / 32;
                     effect->state += 1;
                     break;
                 case 1:
@@ -353,8 +353,8 @@ MATCH void Area_GaistPulsePlace(void) {
     s16 index;
 
     index                    = SELF(Actor)->pos.x.part.integer;
-    SELF(Actor)->pos.x.fixed = D_801F4404[index * 2] << 16;
-    SELF(Actor)->pos.y.fixed = D_801F4405[index * 2] << 16;
+    SELF(Actor)->pos.x.fixed = TO_COORD(D_801F4404[index * 2]);
+    SELF(Actor)->pos.y.fixed = TO_COORD(D_801F4405[index * 2]);
     SELF(Actor)->vel.x       = (s32)(D_801EB748 + index * 0x118);
     SELF(Actor)->timer       = 0;
     SELF(Actor)->unk_0A      = 0;

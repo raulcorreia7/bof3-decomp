@@ -11,8 +11,8 @@ MATCH void func_801EEC78(void) {
 
     index                                            = Battle_AllocEffect(3, 1) & BYTE_MASK;
     g_BattleEffects[index].header.mode               = 0;
-    g_BattleEffects[index].unk_0C                    = g_Game.members[0].screen_x.signed_value << 16;
-    g_BattleEffects[index].unk_10                    = g_Game.members[0].screen_y.signed_value << 16;
+    g_BattleEffects[index].unk_0C                    = TO_COORD(g_Game.members[0].screen_x.signed_value);
+    g_BattleEffects[index].unk_10                    = TO_COORD(g_Game.members[0].screen_y.signed_value);
     g_BattleEffects[index].unk_14                    = 0;
     g_BattleEffects[index].unk_18                    = 40;
     g_BattleEffects[index].arg.unk_09                = 0;

@@ -1,4 +1,5 @@
 ["emi/boss/boss037/16"]
+g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 Boss_RunMode = { addr = 0x800C1804, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_InitEnemy = { addr = 0x800C1848, type = "func", source = "Sets up the current boss enemy of boss037: points its script at D_800C1990, its mode handler (member 0xE4) at func_800C18AC and its action table (member 0xE8) at D_800C199C, flags BATTLER_ACTION_OWN_MODE, sets header.mode (byte 0x01) to 2 and runs Script_AnimStepLoop." }
 func_800C18AC = { addr = 0x800C18AC, type = "func", source = "dispatches the enemy script mode table" }
