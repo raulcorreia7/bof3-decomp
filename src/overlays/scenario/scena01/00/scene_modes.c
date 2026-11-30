@@ -5,7 +5,7 @@
 #include "overlays/area/shared/Area_DrawDimQuad.h"
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-static void func_801F7678(s32 arg0);
+static void func_801F7678(s32);
 static void func_801F7DCC(s32 red, s32 green, s32 blue);
 static void func_801F7EDC(void);
 
