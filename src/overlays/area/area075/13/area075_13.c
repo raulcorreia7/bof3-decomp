@@ -170,9 +170,9 @@ MATCH static void Area_RunSubStep(void) {
 }
 
 MATCH static void func_801F3414(void) {
-    SELF(Actor)->vel.z   = D_801F5810[SELF(Actor)->param.unk_0B];
-    SELF(Actor)->unk_2B  = 3;
-    SELF(Actor)->work[1] = 1;
+    SELF(Actor)->vel.z    = D_801F5810[SELF(Actor)->param.unk_0B];
+    SELF(Actor)->rotation = 3;
+    SELF(Actor)->work[1]  = 1;
     g_ScriptState->cursor -= 2;
 }
 

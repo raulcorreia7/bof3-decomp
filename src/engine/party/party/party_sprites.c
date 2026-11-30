@@ -45,13 +45,13 @@ found:
     SELF(Actor)->palette_8bit     = PALETTE_TYPE_CELLS_2;
     SELF(Actor)->sheet_page       = 5;
     SELF(Actor)->sheet_row        = (slot * 0x50);
-    SELF(Actor)->unk_2B           = D_80181B1C[key];
+    SELF(Actor)->rotation         = D_80181B1C[key];
     work                          = SELF(Actor);
     work->draw_layer              = g_AreaDrawMode;
     value                         = FIELD(s32, work, 0x70u) & ~0xFF;
     FIELD(s32, work, 0x70u)       = value;
     next_5d                       = SELF(Actor);
-    FIELD(s32, work, 0x70u)       = value | (work->unk_2B != 0);
+    FIELD(s32, work, 0x70u)       = value | (work->rotation != 0);
     next_5d->tint.bytes.rgb.r     = 0;
     SELF(Actor)->tint.bytes.rgb.g = 0;
     SELF(Actor)->tint.bytes.rgb.b = 0;

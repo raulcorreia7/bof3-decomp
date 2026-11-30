@@ -44,8 +44,8 @@ MATCH void Menu_DrawAbilitiesPanel(MenuPanelTask* task) {
             }
         }
     }
-    label_x = (u16)task->pos.vx + 0x4E - strlen((const char*)D_801ECC98[task->v.abilities.ability_type]) * 4;
-    UI_TextDraw(label_x, (task->pos.vy + 7), UI_TEXT_NORMAL, MENU_LABEL_LENGTH, (u8*)(D_801ECC98[task->v.abilities.ability_type]));
+    label_x = (u16)task->pos.vx + 0x4E - strlen(g_MenuAbilityListNames[task->v.abilities.ability_type]) * 4;
+    UI_TextDraw(label_x, (task->pos.vy + 7), UI_TEXT_NORMAL, MENU_LABEL_LENGTH, g_MenuAbilityListNames[task->v.abilities.ability_type]);
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (task->v.abilities.tabs & 0x2) ? g_MenuListTab2OnSprites : g_MenuListTab2OffSprites, UI_SPRITE_ALT_PAGE);
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (task->v.abilities.tabs & 0x1) ? g_MenuListTab1OnSprites : g_MenuListTab1OffSprites, UI_SPRITE_ALT_PAGE);
     flags = task->v.abilities.tabs;

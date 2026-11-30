@@ -304,8 +304,8 @@ MATCH void Game_LeaderSwitchSpinRestore(void) {
                 SELF(Actor)->tint.bytes.flags = 0;
                 SELF(Actor)->timer            = 0;
                 Actor_ClearVelocity();
-                SELF(Actor)->unk_18  = 0;
-                SELF(Actor)->unk_1C  = 0;
+                SELF(Actor)->vars[0] = 0;
+                SELF(Actor)->vars[1] = 0;
                 SELF(Actor)->gravity = 0;
             }
         }

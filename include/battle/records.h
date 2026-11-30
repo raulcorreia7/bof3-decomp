@@ -168,11 +168,10 @@ typedef union BattleEffectTarget {
 
 ASSERT_SIZE(BattleEffectTarget, 0x4);
 
-/* The byte at +0x07 of an effect slot: what a damage number slot draws, the sound a hit slot plays, or the index of a sparkle. */
+/* The byte at +0x07 of an effect slot: what a damage number slot draws, or the sound a hit slot plays. */
 typedef union BattleEffectDetail {
     u8 label;
     u8 sound;
-    u8 index;
 } BattleEffectDetail;
 
 ASSERT_SIZE(BattleEffectDetail, 1);
@@ -519,7 +518,7 @@ typedef struct FieldEntry {
 
 ASSERT_SIZE(FieldEntry, 0x08);
 
-/* The byte at +0x07: the palette fade slot the task allocated, or an index into the effect's tables. */
+/* The byte at +0x07: the palette fade slot the task allocated, or the routine's own use. */
 typedef union PartyMemberFade {
     u8 slot;
     u8 work; /* neither: the routine's own use */

@@ -103,7 +103,7 @@ extern u8            g_MenuCaptionIcon[];
 extern u8            g_MenuClockColon[];
 extern u8*           g_MenuCommandLabels[];
 extern u8            g_MenuCommandRows[][5];
-extern char*         D_801D9EA4[];
+extern u8*           g_MenuAbilityListNames[];
 extern s32           D_801DA098;
 /* The two work pointers retail stores and then re-reads; volatile keeps the reload. */
 extern s32* volatile D_801DA09C;

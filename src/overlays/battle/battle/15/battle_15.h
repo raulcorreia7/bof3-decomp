@@ -397,11 +397,9 @@ extern u8                    D_800B6D00[28];
 extern volatile u32          D_800B6D1C[1];
 extern volatile u16          g_BattleChoiceBoxMarker[4];
 extern volatile u16          g_BattleChoiceFixedMarker[4];
-extern volatile u16          g_BattleChoiceLabels[28];
-/* The two glyph runs UI_SpriteDrawRun stamps at the frame's top-left corner;
- * they lie inside the g_BattleChoiceLabels word table, so their length is unproven. */
-extern u8                    D_800B6D44[];
-extern u8                    D_800B6D50[];
+extern u8                    g_BattleChoiceLabels[3][6];
+extern SpriteRunPart         s_BattleFrameLeftRun[4];
+extern SpriteRunPart         s_BattleFrameRightRun[4];
 /* D_800B6D5C */
 extern u8                    s_BattleFrameTitles[2][5];
 /* D_800B6D68 */

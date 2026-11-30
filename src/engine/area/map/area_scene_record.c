@@ -33,7 +33,7 @@ MATCH bool Area_SceneSelectRecord(s32 wanted_id) {
                 SELF(Actor)->voice_flags.raw &= mask;
                 /* FAKE: non-const byte view of the flag table; a const read lets the address loads fold. */
                 SELF(Actor)->voice_flags.raw = ((u8*)g_SceneFlagPairs)[palette_offset];
-                SELF(Actor)->unk_2B          = ((u8*)g_SceneFlagPairs)[palette_offset + 1];
+                SELF(Actor)->rotation        = ((u8*)g_SceneFlagPairs)[palette_offset + 1];
                 return false;
             }
             i++;

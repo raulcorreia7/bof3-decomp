@@ -212,11 +212,11 @@ MATCH void func_801F4764(void) {
         Scene_StartEvent(SCENE_EVENT_INN, 0x5);
         g_SceneEventState.selection = 0xFF;
     }
-    record         = (u8*)g_ScriptWorkRecord;
-    record->unk_18 = D_801F4F94[g_UIMessageChoice * 2];
+    record          = (u8*)g_ScriptWorkRecord;
+    record->vars[0] = D_801F4F94[g_UIMessageChoice * 2];
     /* FAKE: retail reloads the selection byte after the 0x18 store. */
     FAKE_BARRIER();
-    record->unk_1C = D_801F4F95[g_UIMessageChoice * 2];
+    record->vars[1] = D_801F4F95[g_UIMessageChoice * 2];
 }
 
 #include "overlays/area/shared/UI_MessageClearRequest.h"
