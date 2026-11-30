@@ -22,10 +22,12 @@ MATCH void PlChar_RunSpawnedActorTurnMode(void) {
 
 #include "overlays/plchar/shared/PlChar_ClearModeIfSlotFree.h"
 
-MATCH void func_801D04DC(void) {
+/* func_801D04DC */
+MATCH void PlChar_RunCharacterRouteMode(void) {
     D_801D05C4[SELF(Actor)->unk_2C]();
 }
 
-MATCH void func_801D0520(void) {
+/* func_801D0520 */
+MATCH void PlChar_RunCharacterMode(void) {
     D_801D05D0[SELF(Actor)->unk_2C]();
 }

@@ -20,10 +20,12 @@ MATCH void func_801CF554(void) {
     g_Game.current->u.field.mode.value = 0;
 }
 
-MATCH void func_801CF564(void) {
+/* func_801CF564 */
+MATCH void PlChar_RunCharacterRouteMode(void) {
     D_801CF62C[SELF(Actor)->unk_2C]();
 }
 
-MATCH void func_801CF5A8(void) {
+/* func_801CF5A8 */
+MATCH void PlChar_RunCharacterMode(void) {
     D_801CF638[SELF(Actor)->unk_2C]();
 }

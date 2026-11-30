@@ -9,10 +9,12 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/plchar/shared/PlChar_ProbeFacingCell.h"
 
-MATCH void func_801CFA74(void) {
+/* func_801CFA74 */
+MATCH void PlChar_RunCharacterRouteMode(void) {
     D_801CFB34[SELF(Actor)->unk_2C]();
 }
 
-MATCH void func_801CFAB8(void) {
+/* func_801CFAB8 */
+MATCH void PlChar_RunCharacterMode(void) {
     D_801CFB40[SELF(Actor)->unk_2C]();
 }

@@ -20,7 +20,8 @@ MATCH s32 PlChar_ProbeCellSpawnLinked(s16 x, s16 y) {
 /* func_801CEE24 */
 #include "overlays/plchar/shared/PlChar_SpawnLinkedActor.h"
 
-MATCH void func_801CEF10(void) {
+/* func_801CEF10 */
+MATCH void PlChar_RunFacingTurnSubMode(void) {
     SYS_DISPATCH_TASK(D_801CF614, 3, g_Self);
 }
 

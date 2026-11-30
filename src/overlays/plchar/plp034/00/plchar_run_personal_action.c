@@ -14,7 +14,8 @@ MATCH void PlChar_RunPersonalActionMode(void) {
     SYS_DISPATCH_TASK(D_801D0318, 2, g_Self);
 }
 
-MATCH void func_801CF37C(void) {
+/* func_801CF37C */
+MATCH void PlChar_RunPersonalActionSubMode(void) {
     SYS_DISPATCH_TASK(D_801D0320, 3, g_Self);
 }
 

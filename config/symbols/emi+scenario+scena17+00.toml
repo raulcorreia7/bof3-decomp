@@ -3,9 +3,13 @@ g_CreditsText = { addr = 0x801F6C04, source = "Start of the scena17 strings: the
 Scene_EnterSaveArea = { addr = 0x801F7750, type = "func", source = "resets the palette, enables area drawing and requests the end-game save area, then advances the scene mode" }
 Scene_StartEndingXA = { addr = 0x801F80CC, type = "func", source = "starts XA stream 8, resets the stream counters and advances the scene step" }
 Scene_WaitEndingXA = { addr = 0x801F8110, type = "func", source = "waits for the ending XA stream and scene ready state, then starts the long fade out and advances the scene step" }
+Scene_EndingRollRun = { addr = 0x801F8170, type = "func", source = "advances the stage when the thread is idle, else calls Scene_UpdateEndingRoll" }
 Scene_ModeRun = { addr = 0x801F81BC, type = "func", source = "dispatches the state_04 table" }
+Scene_EndingStartFrontend = { addr = 0x801F87D0, type = "func", source = "when no message is pending, advances the state or replaces the thread with SYS_StartFrontend" }
+Scene_EndingOpenSaveMenu = { addr = 0x801F8844, type = "func", source = "clears the stage and state and replaces the thread with Scene_RunSaveMenu" }
 Scene_DispatchActor = { addr = 0x801F887C, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_Scenario17TestArriveTrigger = { addr = 0x801F88C4, type = "func", source = "member of g_ScenarioNNHandlers (step_test or cell_test), returns 0" }
+Scene_EndingDrawTopBar = { addr = 0x801F8EF0, type = "func", source = "draws one black TILE primitive 320 wide and 30 high at the screen origin" }
 Scene_DrawEndingRollLine = { addr = 0x801F91F0, type = "func", source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: draws one text line from glyph codes" }
 Scene_UpdateEndingRoll = { addr = 0x801F938C, type = "func", source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: draws 16 lines, scrolls one pixel, true at the end" }
 Scene_RunSaveMenu = { addr = 0x801F9490, type = "func", source = "replaces the callback with a loop that resets menu panel tasks and dispatches the save menu step table" }

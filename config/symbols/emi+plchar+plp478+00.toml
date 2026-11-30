@@ -18,3 +18,5 @@ PlChar_RunStepScriptNinaAdult = { addr = 0x801CF38C, type = "func", source = "Ru
 PlChar_RunSpawnedActorTurnMode = { addr = 0x801CF488, type = "func", source = "Runs the step table, selected by header.step, of the mode that turns a spawned actor toward its facing." }
 PlChar_StartSpawnedActorTurn = { addr = 0x801CF4CC, type = "func", source = "same body as emi/plchar/plp578/00@0x801CF8AC PlChar_StartSpawnedActorTurn" }
 PlChar_ClearModeIfSlotFree = { addr = 0x801CF5E4, type = "func", source = "Clears the panel mode byte of g_Game.current when the actor slot in param.actor_slot has header.flags 0; always runs Script_AnimStepLoop." }
+PlChar_RunCharacterRouteMode = { addr = 0x801CF650, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunReiRouteMode, PlChar_RunRyuAdultRouteMode, PlChar_RunNinaAdultRouteMode" }
+PlChar_RunCharacterMode = { addr = 0x801CF694, type = "func", source = "indexed by the actor unk_2C over: func_801CE610, PlChar_RunWalkProbeMode, PlChar_RunSpawnedActorTurnMode" }
