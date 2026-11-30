@@ -1,6 +1,12 @@
 #include "bate_00.h"
 
-MATCH void func_801D1244(void) {
+static void func_801D1AB8(u16* base, u16* current, u16* trial, u8* change, u8* equipped, u8 swap, u8 slot);
+static void func_801D259C(void);
+static void func_801D26E0(s16 x, s16 y);
+static s32  Char_GetExpForLevel(s32 character, s32 level);
+static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
+
+MATCH static void func_801D1244(void) {
     s32 cursor_x;
     s32 row;
     s32 first;
@@ -93,7 +99,7 @@ MATCH void Menu_RunBateStep2Sub2(void) {
     SYS_DISPATCH_BYTE(g_MenuBateStep2Sub2StepHandlers, D_80148652);
 }
 
-MATCH void func_801D1578(void) {
+MATCH static void func_801D1578(void) {
     u8* timer = &D_80148654;
     u8  count;
 
@@ -106,7 +112,7 @@ MATCH void func_801D1578(void) {
     }
 }
 
-MATCH void func_801D15E4(void) {
+MATCH static void func_801D15E4(void) {
     if (g_SysThreads[2].state == 0) {
         D_80148654 = 0;
         D_80148650 = 1;
@@ -119,7 +125,7 @@ MATCH void func_801D15E4(void) {
 }
 
 /* Draws the equip menu's four stat rows, the six slot icons and the two equipped item names. */
-MATCH void func_801D165C(s32 panel_x, s32 panel_y, u8 category, u8 item_id) {
+MATCH static void func_801D165C(s32 panel_x, s32 panel_y, u8 category, u8 item_id) {
     Character* character;
     u8*        name;
     u16        base[EQUIP_PREVIEW_STAT_COUNT];
@@ -183,7 +189,7 @@ MATCH void func_801D165C(s32 panel_x, s32 panel_y, u8 category, u8 item_id) {
 }
 
 /* Totals the equipment menu's current and trial stat rows and marks each stat up (2), down (1) or equal (0). */
-MATCH void func_801D1AB8(u16* base, u16* current, u16* trial, u8* change, u8* equipped, u8 swap, u8 slot) {
+MATCH static void func_801D1AB8(u16* base, u16* current, u16* trial, u8* change, u8* equipped, u8 swap, u8 slot) {
     Weapon* weapon;
     Armor*  armor;
     s32     i;
@@ -287,7 +293,7 @@ MATCH void func_801D1C90(void) {
 
 /* Applies the equipment menu's trial set to the record it edits. */
 /* func_801D1E8C */
-MATCH void Menu_ApplyEquipment(void) {
+MATCH static void Menu_ApplyEquipment(void) {
     u8* slots[EQUIP_SLOT_COUNT];
     u8  item;
     u8  slot;
@@ -314,7 +320,7 @@ MATCH void Menu_ApplyEquipment(void) {
     Char_RebuildStats(&g_Characters[MENU_BATE_CHARACTER_RECORD]);
 }
 
-MATCH void func_801D1FA0(void) {
+MATCH static void func_801D1FA0(void) {
     u8 slot;
 
     slot = g_UIPanelTasks[0].flags;
@@ -344,7 +350,7 @@ MATCH void Menu_RunBateStep3Sub0(void) {
 }
 
 /* func_801D20E8 */
-MATCH void Menu_StartFadeIn_801D20E8(void) {
+MATCH static void Menu_StartFadeIn_801D20E8(void) {
     u8* count;
 
     UI_ModeSet(UI_MODE_FAST_FADE_IN);
@@ -352,7 +358,7 @@ MATCH void Menu_StartFadeIn_801D20E8(void) {
     *count += 1;
 }
 
-MATCH void func_801D211C(void) {
+MATCH static void func_801D211C(void) {
     Menu_DrawClutStrip(g_WindowClut);
     func_801D2304(0x37, 0x37);
     if (g_SysThreads[2].state == 0) {
@@ -364,7 +370,7 @@ MATCH void func_801D211C(void) {
 }
 
 /* Counts each shown stat gain up to its target in turn; a press jumps to the target, the last press leaves. */
-MATCH void func_801D2190(void) {
+MATCH static void func_801D2190(void) {
     s8*  stat;
     s32* shown;
     s32* counter;
@@ -387,7 +393,7 @@ MATCH void func_801D2190(void) {
     }
 }
 
-MATCH void func_801D2298(void) {
+MATCH static void func_801D2298(void) {
     if (g_SysThreads[2].state == 0) {
         D_80148654 = 0;
         D_80148650 = 1;
@@ -436,7 +442,7 @@ NON_MATCHING void func_801D2304(s32 x, s32 y) {
 INCLUDE_ASM(func_801D2304);
 #endif
 
-MATCH void func_801D259C(void) {
+MATCH static void func_801D259C(void) {
     Character* character;
     u8         i;
 
@@ -466,7 +472,7 @@ MATCH void func_801D259C(void) {
     Char_AddStat(&character->stats.power, (s16)D_801D8EE8[5]);
 }
 
-MATCH void func_801D26E0(s16 x, s16 y) {
+MATCH static void func_801D26E0(s16 x, s16 y) {
     LINE_F2* line;
 
     line = GFX_CURSOR(LINE_F2);
@@ -488,7 +494,7 @@ MATCH void func_801D26E0(s16 x, s16 y) {
 }
 
 /* Draws one party member's status window from g_Characters. */
-MATCH void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s32 shaded, s32 unused) {
+MATCH static void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s32 shaded, s32 unused) {
     Character* records;
     Character* stats;
     u32        clut;
@@ -576,7 +582,7 @@ MATCH void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s32 shad
 
 #include "overlays/menu/shared/Menu_DrawExperienceWindow.h"
 
-MATCH void func_801D31B0(s16 x, s16 y, u8 index, u8 flag){MENU_DRAW_EXPERIENCE_WINDOW(D_801D8B48, D_801D8B4C, D_801D8984)}
+MATCH static void func_801D31B0(s16 x, s16 y, u8 index, u8 flag){MENU_DRAW_EXPERIENCE_WINDOW(D_801D8B48, D_801D8B4C, D_801D8984)}
 #include "overlays/menu/shared/Menu_DrawCursorFrame.h"
 
 #include "shared/Menu_DrawPortrait.h"
@@ -594,7 +600,7 @@ MATCH void func_801D31B0(s16 x, s16 y, u8 index, u8 flag){MENU_DRAW_EXPERIENCE_W
 #include "overlays/menu/shared/Menu_DrawIcon.h"
 
 /* func_801D4678 */
-MATCH void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color) {
+MATCH static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color) {
     MenuDrawPanelIcon(x, y, u, v, clut, color);
 }
 

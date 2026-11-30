@@ -3,6 +3,12 @@
 #include "menu/save_data.h"
 #include "area/map.h"
 
+static void Menu_StartOpenCharacterPanels(void);
+static s32  func_801D2190(void);
+static void func_801D21F4(void);
+static void Menu_StartOpenStatsPanels(void);
+static void Menu_StartOpenEquipmentPanel(void);
+
 /* Seeds the save image from one starting point of the D_801EBA44 table. */
 #ifdef NON_MATCHING
 NON_MATCHING void func_801D0F2C(u8 start) {
@@ -237,7 +243,7 @@ MATCH void Menu_RunStartMain(void) {
 }
 
 /* func_801D1B60 */
-MATCH void Menu_StartChooseCampIcon(void) {
+MATCH static void Menu_StartChooseCampIcon(void) {
     u8*  saved_work;
     u8*  step;
     u16* counter;
@@ -329,7 +335,7 @@ MATCH void Menu_StartChooseCampIcon(void) {
 }
 
 /* func_801D1F38 */
-MATCH void Menu_StartEnterCommand(void) {
+MATCH static void Menu_StartEnterCommand(void) {
     u8* timer;
 
     Menu_DrawClutStrip(g_WindowClut);
@@ -343,12 +349,12 @@ MATCH void Menu_StartEnterCommand(void) {
     }
 }
 
-MATCH void func_801D1FB4(void) {
+MATCH static void func_801D1FB4(void) {
     Menu_DrawClutStrip(g_WindowClut);
 }
 
 /* func_801D1FDC */
-MATCH void Menu_StartOpenCharacterPanels(void) {
+MATCH static void Menu_StartOpenCharacterPanels(void) {
     s32            i;
     u8             count;
     u32            index;
@@ -410,7 +416,7 @@ MATCH void Menu_StartOpenCharacterPanels(void) {
     panel->u.addr.unk_10 = 0;
 }
 
-MATCH s32 func_801D2190(void) {
+MATCH static s32 func_801D2190(void) {
     u8 value;
     u8 code;
 
@@ -423,7 +429,7 @@ MATCH s32 func_801D2190(void) {
     return 0;
 }
 
-MATCH void func_801D21F4(void) {
+MATCH static void func_801D21F4(void) {
     u8 saved[PARTY_SLOT_COUNT][3];
     u8 i;
     u8 j;
@@ -631,7 +637,7 @@ MATCH void Menu_StatsClose(void) {
 }
 
 /* func_801D29A4 */
-MATCH void Menu_StartOpenStatsPanels(void) {
+MATCH static void Menu_StartOpenStatsPanels(void) {
     s32            i;
     u8             count;
     u32            index;
@@ -671,7 +677,7 @@ MATCH void Menu_StartOpenStatsPanels(void) {
 }
 
 /* func_801D2AC8 */
-MATCH void Menu_StartOpenEquipmentPanel(void) {
+MATCH static void Menu_StartOpenEquipmentPanel(void) {
     EXTERN_PARTY_CURSOR_S8;
     u8  i;
     s8* panel;

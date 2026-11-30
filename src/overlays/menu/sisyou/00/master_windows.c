@@ -2,6 +2,10 @@
 #define MENU_STAT_PANEL_DEFINITION
 #include "sisyou_00.h"
 
+static void Menu_DrawPortrait(u16 x, u16 y, u8 sprite_id, u8 shade);
+static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
+static s32  Char_GetExpForLevel(s32 character, s32 level);
+
 /* "%3d" format and the stat-label strings in this overlay. */
 
 /* Stat glyph-row templates in this overlay. */
@@ -196,7 +200,7 @@ MATCH void Menu_DrawSelectionBox(s32 x, s32 y, s32 width, s32 height, u8 color, 
 
 /* Panel atlas records: u, v, clut x, clut y (4-byte stride). */
 
-MATCH void Menu_DrawPortrait(u16 x, u16 y, u8 sprite_id, u8 shade) {
+MATCH static void Menu_DrawPortrait(u16 x, u16 y, u8 sprite_id, u8 shade) {
     SPRT*               sprt;
     MenuPortraitSprite* entry;
     s32                 shade_value;
@@ -238,6 +242,6 @@ MATCH void Menu_DrawPortrait(u16 x, u16 y, u8 sprite_id, u8 shade) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 }
 
-MATCH void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color) {
+MATCH static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color) {
     MenuDrawPanelIcon(x, y, u, v, clut, color);
 }

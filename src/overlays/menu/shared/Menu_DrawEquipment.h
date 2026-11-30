@@ -3,7 +3,7 @@
 
 /* Draws a party member's weapon, shield, helmet, armor and two accessories in the equipment slots. */
 /* func_801D3B4C (bate), func_801D4AF4 (shisu), func_801D95F4 (shop), func_801DCAEC (start) */
-MATCH void Menu_DrawEquipment(s32 origin_x, s32 origin_y, s32 index, s32 selection) {
+MATCH static void Menu_DrawEquipment(s32 origin_x, s32 origin_y, s32 index, s32 selection) {
     Character* record;
     s32        x;
     s32        y;

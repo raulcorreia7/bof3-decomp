@@ -2,7 +2,7 @@
 #include "start_08.h"
 
 /* func_801E715C */
-MATCH u8 Menu_RollSum(s32 range_low, s32 range_high, s32 draw_count) {
+MATCH static u8 Menu_RollSum(s32 range_low, s32 range_high, s32 draw_count) {
     s32 range;
     s32 sum;
     u8  count;
@@ -101,7 +101,7 @@ MATCH s32 Menu_ScanSaveCards(void) {
 #define START08_ICON_STRIDE 10u
 
 /* func_801E7514 */
-MATCH void Menu_DrawIconSprite(s32 x, s32 y, s32 icon, s32 palette) {
+MATCH static void Menu_DrawIconSprite(s32 x, s32 y, s32 icon, s32 palette) {
     SPRT* sprite;
     u32   geom;
 
@@ -175,6 +175,6 @@ MATCH void Menu_ClearSaveSlots(void) {
     }
 }
 
-MATCH s32 func_801E792C(void) {
+MATCH static s32 func_801E792C(void) {
     return 3;
 }

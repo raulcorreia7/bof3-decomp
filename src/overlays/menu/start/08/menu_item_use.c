@@ -3,24 +3,24 @@
 #include "menu/save_data.h"
 
 /* func_801E7EF0 */
-MATCH s32 Menu_Item_RestoreHp40(u8 character_index, u8 record_index) {
+MATCH static s32 Menu_Item_RestoreHp40(u8 character_index, u8 record_index) {
     return (Char_HPRestore(character_index, 40, record_index) & BYTE_MASK) == 0 ? 3 : 0;
 }
 
 /* func_801E7F24 */
-MATCH s32 Menu_Item_RestoreHp100(u8 character_index, u8 record_index) {
+MATCH static s32 Menu_Item_RestoreHp100(u8 character_index, u8 record_index) {
     return (Char_HPRestore(character_index, 100, record_index) & BYTE_MASK) == 0 ? 3 : 0;
 }
 
 /* func_801E7F58 */
-MATCH s32 Menu_Item_RestoreHpFull(u8 character_index, u8 record_index) {
+MATCH static s32 Menu_Item_RestoreHpFull(u8 character_index, u8 record_index) {
     return (Char_HPRestore(character_index, 0, record_index) & BYTE_MASK) == 0 ? 3 : 0;
 }
 
 /* Glyph tables and the per-record meter step used by the prompt loop. */
 
 /* func_801E7F8C */
-MATCH s32 Menu_Item_RestoreHp100Party(s32 slot_count, s32 record_index) {
+MATCH static s32 Menu_Item_RestoreHp100Party(s32 slot_count, s32 record_index) {
     u8  i;
     s32 result;
 
@@ -32,17 +32,17 @@ MATCH s32 Menu_Item_RestoreHp100Party(s32 slot_count, s32 record_index) {
 }
 
 /* func_801E8020 */
-MATCH s32 Menu_Item_RestoreAp20(u8 character_index, u8 record_index) {
+MATCH static s32 Menu_Item_RestoreAp20(u8 character_index, u8 record_index) {
     return (Char_APRestore(character_index, 20, record_index) & BYTE_MASK) == 0 ? 3 : 0;
 }
 
 /* func_801E8054 */
-MATCH s32 Menu_Item_RestoreAp100(u8 character_index, u8 record_index) {
+MATCH static s32 Menu_Item_RestoreAp100(u8 character_index, u8 record_index) {
     return (Char_APRestore(character_index, 100, record_index) & BYTE_MASK) == 0 ? 3 : 0;
 }
 
 /* func_801E8088 */
-MATCH s32 Menu_Item_RestoreHp5CureStatusChance(s32 character_index, s32 record_index) {
+MATCH static s32 Menu_Item_RestoreHp5CureStatusChance(s32 character_index, s32 record_index) {
     s32        mode;
     s32        index;
     s32        value;
@@ -70,27 +70,27 @@ MATCH s32 Menu_Item_RestoreHp5CureStatusChance(s32 character_index, s32 record_i
 }
 
 /* func_801E81A0 */
-MATCH s32 Item_CurePoison(u8 character_index, u8 record_index) {
+MATCH static s32 Item_CurePoison(u8 character_index, u8 record_index) {
     return (Char_ClearStatus(character_index, STATUS_POISONED, record_index) & BYTE_MASK) == 0 ? 3 : 0;
 }
 
 /* func_801E81D4 */
-MATCH s32 Item_CureBlind(u8 character_index, u8 record_index) {
+MATCH static s32 Item_CureBlind(u8 character_index, u8 record_index) {
     return (Char_ClearStatus(character_index, STATUS_BLIND, record_index) & BYTE_MASK) == 0 ? 3 : 0;
 }
 
 /* func_801E8208 */
-MATCH s32 Menu_Item_CurePetrify(u8 character_index, u8 use_battle_copy) {
+MATCH static s32 Menu_Item_CurePetrify(u8 character_index, u8 use_battle_copy) {
     return (Char_ClearStatus(character_index, 0x100, use_battle_copy) & BYTE_MASK) == 0 ? 3 : 0;
 }
 
 /* func_801E823C */
-MATCH s32 Menu_Item_CureConfusionPoison(u8 character_index, u8 use_battle_copy) {
+MATCH static s32 Menu_Item_CureConfusionPoison(u8 character_index, u8 use_battle_copy) {
     return (Char_ClearStatus(character_index, STATUS_CONFUSED | STATUS_POISONED, use_battle_copy) & BYTE_MASK) == 0 ? 3 : 0;
 }
 
 /* func_801E8270 */
-MATCH s32 Item_Revive(s32 character_index, s32 record_index) {
+MATCH static s32 Item_Revive(s32 character_index, s32 record_index) {
     Character* rec;
 
     if ((record_index & BYTE_MASK) == 0) {
@@ -103,7 +103,7 @@ MATCH s32 Item_Revive(s32 character_index, s32 record_index) {
 }
 
 /* func_801E82F8 */
-MATCH s32 Menu_Item_RestoreHpFullCureStatusParty(s32 first_index, u8 last_index, s32 update_mask) {
+MATCH static s32 Menu_Item_RestoreHpFullCureStatusParty(s32 first_index, u8 last_index, s32 update_mask) {
     u8 flags;
     u8 id;
     u8 i;
@@ -118,7 +118,7 @@ MATCH s32 Menu_Item_RestoreHpFullCureStatusParty(s32 first_index, u8 last_index,
 }
 
 /* func_801E83AC */
-MATCH s32 Item_AddMaxHP(s32 character_index, s32 record_index) {
+MATCH static s32 Item_AddMaxHP(s32 character_index, s32 record_index) {
     Character* rec;
     u8         a;
     u8         b;
@@ -133,7 +133,7 @@ MATCH s32 Item_AddMaxHP(s32 character_index, s32 record_index) {
 }
 
 /* func_801E8448 */
-MATCH s32 Item_AddMaxAP(s32 character_index, s32 record_index) {
+MATCH static s32 Item_AddMaxAP(s32 character_index, s32 record_index) {
     Character* rec;
     u8         a;
     u8         b;
@@ -148,7 +148,7 @@ MATCH s32 Item_AddMaxAP(s32 character_index, s32 record_index) {
 }
 
 /* func_801E84E4 */
-MATCH s32 Item_AddPower(s32 character_index, s32 record_index) {
+MATCH static s32 Item_AddPower(s32 character_index, s32 record_index) {
     Character* rec;
     u8         a;
     u8         b;
@@ -163,7 +163,7 @@ MATCH s32 Item_AddPower(s32 character_index, s32 record_index) {
 }
 
 /* func_801E8580 */
-MATCH s32 Item_AddDefense(s32 character_index, s32 record_index) {
+MATCH static s32 Item_AddDefense(s32 character_index, s32 record_index) {
     Character* rec;
     u8         a;
     u8         b;
@@ -178,7 +178,7 @@ MATCH s32 Item_AddDefense(s32 character_index, s32 record_index) {
 }
 
 /* func_801E861C */
-MATCH s32 Item_AddAgility(s32 character_index, s32 record_index) {
+MATCH static s32 Item_AddAgility(s32 character_index, s32 record_index) {
     Character* rec;
     u8         a;
     u8         b;
@@ -193,7 +193,7 @@ MATCH s32 Item_AddAgility(s32 character_index, s32 record_index) {
 }
 
 /* func_801E86B8 */
-MATCH s32 Item_AddIntelligence(s32 character_index, s32 record_index) {
+MATCH static s32 Item_AddIntelligence(s32 character_index, s32 record_index) {
     Character* rec;
     u8         a;
     u8         b;
@@ -208,7 +208,7 @@ MATCH s32 Item_AddIntelligence(s32 character_index, s32 record_index) {
 }
 
 /* func_801E8754 */
-MATCH s32 Item_AddWillpower(s32 character_index, s32 record_index) {
+MATCH static s32 Item_AddWillpower(s32 character_index, s32 record_index) {
     Character* rec;
     u8         a;
     u8         b;
@@ -229,7 +229,7 @@ MATCH s32 Item_AddWillpower(s32 character_index, s32 record_index) {
 /* First shop record table; the fade helper lives in the EXE overlay. */
 
 /* func_801E87F0 */
-MATCH s32 Menu_Item_AddFatigueFullHp(s32 record_index, s32 use_battle_record) {
+MATCH static s32 Menu_Item_AddFatigueFullHp(s32 record_index, s32 use_battle_record) {
     Character* rec;
     u16        cur;
     u16        limit;
@@ -257,22 +257,22 @@ MATCH s32 Menu_Item_AddFatigueFullHp(s32 record_index, s32 use_battle_record) {
 }
 
 /* func_801E88AC */
-MATCH s32 Menu_Item_RestoreHp1(u8 character_index, u8 record_index) {
+MATCH static s32 Menu_Item_RestoreHp1(u8 character_index, u8 record_index) {
     return (Char_HPRestore(character_index, 1, record_index) & BYTE_MASK) == 0 ? 3 : 0;
 }
 
 /* func_801E88E0 */
-MATCH s32 Menu_Item_RestoreAp5(u8 character_index, u8 record_index) {
+MATCH static s32 Menu_Item_RestoreAp5(u8 character_index, u8 record_index) {
     return (Char_APRestore(character_index, 5, record_index) & BYTE_MASK) == 0 ? 3 : 0;
 }
 
 /* func_801E8914 */
-MATCH s32 Menu_Item_RestoreHp80(u8 character_index, u8 record_index) {
+MATCH static s32 Menu_Item_RestoreHp80(u8 character_index, u8 record_index) {
     return (Char_HPRestore(character_index, 80, record_index) & BYTE_MASK) == 0 ? 3 : 0;
 }
 
 /* func_801E8948 */
-MATCH s32 Menu_Item_RestoreHp80Party(s32 slot_count, u8 record_index) {
+MATCH static s32 Menu_Item_RestoreHp80Party(s32 slot_count, u8 record_index) {
     u8  i;
     s32 changed;
 
@@ -284,7 +284,7 @@ MATCH s32 Menu_Item_RestoreHp80Party(s32 slot_count, u8 record_index) {
 }
 
 /* func_801E89DC */
-MATCH s32 Menu_Item_RestoreHp240Party(s32 slot_count, u8 record_index) {
+MATCH static s32 Menu_Item_RestoreHp240Party(s32 slot_count, u8 record_index) {
     u8  i;
     s32 changed;
 
@@ -295,7 +295,7 @@ MATCH s32 Menu_Item_RestoreHp240Party(s32 slot_count, u8 record_index) {
     return (changed & BYTE_MASK) == 0 ? 3 : 0;
 }
 
-MATCH s32 Item_CurePoisonParty(s32 slot_count, u8 record_index) {
+MATCH static s32 Item_CurePoisonParty(s32 slot_count, u8 record_index) {
     u8  i;
     s32 changed;
 
@@ -307,21 +307,21 @@ MATCH s32 Item_CurePoisonParty(s32 slot_count, u8 record_index) {
 }
 
 /* func_801E8B04 */
-MATCH s32 Menu_Item_RestoreAp40(u8 character_index, u8 record_index) {
+MATCH static s32 Menu_Item_RestoreAp40(u8 character_index, u8 record_index) {
     return (Char_APRestore(character_index, 40, record_index) & BYTE_MASK) == 0 ? 3 : 0;
 }
 
 /* func_801E8B38 */
-MATCH s32 Menu_Item_RestoreAp5_801E8B38(u8 character_index, u8 record_index) {
+MATCH static s32 Menu_Item_RestoreAp5_801E8B38(u8 character_index, u8 record_index) {
     return (Char_APRestore(character_index, 5, record_index) & BYTE_MASK) == 0 ? 3 : 0;
 }
 
 /* func_801E8B6C */
-MATCH s32 Menu_Item_RestoreHp5(u8 character_index, u8 record_index) {
+MATCH static s32 Menu_Item_RestoreHp5(u8 character_index, u8 record_index) {
     return (Char_HPRestore(character_index, 5, record_index) & BYTE_MASK) == 0 ? 3 : 0;
 }
 
-MATCH s32 func_801E8BA0(void) {
+MATCH static s32 func_801E8BA0(void) {
     s32  bit_index;
     u8*  counter_byte;
     u8*  bitset;
@@ -355,7 +355,7 @@ MATCH s32 func_801E8BA0(void) {
 }
 
 /* func_801E8C88 */
-MATCH s32 Menu_Item_SetDesertReserve(void) {
+MATCH static s32 Menu_Item_SetDesertReserve(void) {
     g_SaveData.desert.reserve = 0xF0;
     return 0;
 }

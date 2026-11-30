@@ -2,6 +2,10 @@
 #include "shop_00.h"
 #include "area/map.h"
 
+static void func_801D8050(s32 panel_x);
+static void Menu_DrawInoculationWindow(u8 slot, s32 x, s32 y, s32 style, u8 cursor);
+static u8   func_801D81B4(u8* cursor_byte, s32 palette_index);
+
 /* func_801D7344 */
 MATCH void Menu_RunInoculation(void) {
     SYS_DISPATCH_BYTE(g_InoculationStepHandlers, g_MenuStep.sub_step);
@@ -223,7 +227,7 @@ MATCH void Menu_InoculationRefuseMessage(void) {
 
 /* The per-slot shop byte arrays (stride 0x140), the item records addressed by byte offset (stride 0xA4), the shop caption buffer and the panel helpers are declared by shop_00.h; func_8014F800 is declared by gfx/prim.h. */
 /* func_801D7E1C */
-MATCH void Menu_DrawInoculationWindow(u8 slot, s32 x, s32 y, s32 style, u8 cursor) {
+MATCH static void Menu_DrawInoculationWindow(u8 slot, s32 x, s32 y, s32 style, u8 cursor) {
     u8  item;
     s32 rec;
     /* FAKE: the retail build homes the x copy in s4 and reuses x's s2 for gx; unpinned the allocator merges x and xpos into one pseudo (82.98). */
@@ -267,7 +271,7 @@ MATCH void Menu_DrawInoculationWindow(u8 slot, s32 x, s32 y, s32 style, u8 curso
 
 /* Target-local declarations; the module header is owned elsewhere. */
 
-MATCH void func_801D8050(s32 panel_x) {
+MATCH static void func_801D8050(s32 panel_x) {
     s32 s2;
     s16 s0;
     s32 s1;
@@ -301,7 +305,7 @@ loop:
     Menu_DrawZennyWindow((s2 << 5) + 0xB4, 0x26, 0, g_Zenny);
 }
 
-MATCH u8 func_801D81B4(u8* cursor_byte, s32 palette_index) {
+MATCH static u8 func_801D81B4(u8* cursor_byte, s32 palette_index) {
     u8* counter;
     u8  count;
 
