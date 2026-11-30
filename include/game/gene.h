@@ -94,9 +94,8 @@ typedef struct Gene {
 
 ASSERT_SIZE(Gene, GENE_OBJECT_SIZE);
 
-typedef struct Chrysm {
-    u8 gene_index;
-} Chrysm;
+/* A Chrysm object has the layout of a Gene object. */
+typedef Gene Chrysm;
 
 ASSERT_SIZE(Chrysm, CHRYSM_OBJECT_SIZE);
 
