@@ -25,6 +25,7 @@ from dataclasses import dataclass, field
 
 from bof3.adapters.git import changed_files, ls_files, merge_base
 from bof3.core.paths import ROOT
+from bof3.status.claims import marked_names
 from bof3.symbols import SPLIT
 
 ADDR_NAME = re.compile(r"\b(?:func|D|jtbl|jpt|L|s_gap)_([0-9A-Fa-f]{6,8})\b")
@@ -50,7 +51,6 @@ ROW = re.compile(r"^([A-Za-z_]\w*)\s*=\s*\{.*\baddr\s*=\s*(0[xX][0-9A-Fa-f]+)")
 OBJECT_DEF = re.compile(
     r"^(?:static\s+)?(?:const\s+|volatile\s+)*\w+\s+\**(D_\w+|g_\w+|s_\w+)\s*(?:\[[^\]]*\])?\s*="
 )
-FUNC_DEF = re.compile(r"^(?:MATCH|NON_MATCHING)\s+.*?\b(func_[0-9A-Fa-f]+|\w+)\s*\(")
 DECL_FUNC_NAME = re.compile(r"\b([A-Za-z_]\w*)\s*\(")
 UNNAMED_PARAM = re.compile(r"\barg\d+\b")
 
@@ -439,11 +439,9 @@ def check_data_file(path: str, lines: list[str]) -> list[Finding]:
     items: list[tuple[int, int | None, str]] = []
     for i, line in enumerate(lines):
         m = OBJECT_DEF.match(line)
-        if not m:
-            m = FUNC_DEF.match(line)
-        if not m:
+        name = m.group(1) if m else (marked_names(line) or [""])[0]
+        if not name:
             continue
-        name = m.group(1)
         mm = ADDR_NAME.search(name)
         if not mm:
             continue

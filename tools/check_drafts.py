@@ -16,7 +16,6 @@ a draft in the same folder. With no compiler or no build graph the check skips w
 from __future__ import annotations
 
 import json
-import re
 import shlex
 import subprocess
 import sys
@@ -26,10 +25,10 @@ from pathlib import Path
 
 from bof3.adapters.git import git, merge_base
 from bof3.core.paths import ROOT
+from bof3.status.claims import DRAFT_RE
 
 BUILD = ROOT / "build/meson"
 GCC = ROOT / "toolchains/gcc-2.7.2-psx/gcc"
-DRAFT = re.compile(r"^NON_MATCHING\b", re.MULTILINE)
 DROP = {"--empty-on-failure", "-MMD", "-MP"}
 
 
@@ -60,7 +59,7 @@ def changed_drafts(ref: str) -> list[str]:
     for name in names.splitlines():
         path = ROOT / name
         if name.endswith(".c") and path.is_file():
-            if DRAFT.search(path.read_text(errors="replace")):
+            if DRAFT_RE.search(path.read_text(errors="replace")):
                 drafts.append(name)
     return drafts
 

@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 import shlex
 import subprocess
 import sys
@@ -21,30 +20,22 @@ from pathlib import Path
 from bof3.core.io import write_atomic
 from bof3.core.paths import ROOT
 from bof3.resolve.ids import asm_dir
-from bof3.status.claims import source_text
+from bof3.status.claims import NON_MATCHING, marked_names, source_text
 
 # The permuter's MIPS flags (its MIPS_SETTINGS). A set objdump_command replaces its default arguments.
 OBJDUMP_ARGUMENTS = ["-drz", "-m", "mips:4300"]
 # C23 (the host cpp default) hides the types.h bool typedef from the permuter's parser; _ASM_H skips
 # the psyq register names (v0 -> $2), which the parser rejects in a member name.
 PERMUTER_FLAGS = "-O2 -DNON_MATCHING -DBOF3_ASM_MATCH=0 -U__STDC_VERSION__ -D_ASM_H"
-_DRAFT = re.compile(r"^NON_MATCHING\s+.*?\b([A-Za-z_]\w*)\s*\(", re.M)
-_DEFINITION = re.compile(
-    r"^(?:MATCH|NON_MATCHING)\s+(?:INCLUDE_ASM\(\s*(\w+)\s*\)|.*?\b([A-Za-z_]\w*)\s*\()",
-    re.M,
-)
 
 
 def function_name(source: Path) -> str:
     """Return the draft's function name, else the first matched definition."""
     text = source_text(source)
-    draft = _DRAFT.search(text)
-    if draft is not None:
-        return draft.group(1)
-    match = _DEFINITION.search(text)
-    if match is None:
+    names = marked_names(text, NON_MATCHING) or marked_names(text)
+    if not names:
         raise SystemExit(f"{source}: no MATCH or NON_MATCHING definition")
-    return match.group(1) or match.group(2)
+    return names[0]
 
 
 def settings_toml(compiler: str, assembler: str, prelude: str) -> str:

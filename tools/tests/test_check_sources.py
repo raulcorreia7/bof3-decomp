@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from check_sources import images, orphans
+from check_sources import find_members, images, orphans
 
 IMAGES = {
     "overlays/plchar/plp278/00": (
@@ -42,3 +42,11 @@ def test_a_source_a_unit_includes_counts_as_named(tmp_path: Path) -> None:
             {"arc_00", "first", "second"},
         )
     }
+
+
+KIND = "typedef enum Kind { K_A, K_B } Kind;\n"
+
+
+def test_a_typedef_enum_member_fails() -> None:
+    text = KIND + "typedef struct S {\n    s32 a;\n    Kind kind;\n} S;\n"
+    assert find_members({"a.h": text}) == [("a.h", 4)]
