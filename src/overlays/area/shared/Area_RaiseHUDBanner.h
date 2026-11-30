@@ -5,14 +5,14 @@
 /* func_801F3754 (area115), func_801F3768 (area121), func_801F3814
  * (area104), func_801F42B4 (area088) */
 MATCH static void Area_RaiseHUDBanner(void) {
-    Actor* work;
+    Actor* actor;
     s16    origin_y;
 
-    work           = SELF(Actor);
-    origin_y       = work->screen_y - 0xA;
-    work->screen_y = origin_y;
+    actor           = SELF(Actor);
+    origin_y        = actor->screen_y - 0xA;
+    actor->screen_y = origin_y;
     if (origin_y < 201) {
-        work->work[0]++;
+        actor->work[0]++;
     }
 
     if (D_801454F2 != 0 && SELF(Actor)->param.unk_0B != 0) {

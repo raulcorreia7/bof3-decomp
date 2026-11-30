@@ -272,11 +272,11 @@ MATCH static void Area_DebrisBurst(void) {
 
 /* func_801F2DB4 */
 MATCH static void Area_DebrisHideLeader(void) {
-    Actor* scratch;
+    Actor* work;
 
-    scratch                       = SELF(Actor);
+    work                          = SELF(Actor);
     g_PartyActors[0].header.flags = 0;
-    scratch->header.mode++;
+    work->header.mode++;
 }
 
 /* func_801F2DD8 */

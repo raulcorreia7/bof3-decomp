@@ -6,19 +6,19 @@
 /* func_801F392C (area115), func_801F3940 (area121), func_801F448C
  * (area088), func_801F37EC (area152), func_801F395C (area087) */
 MATCH static void Area_StepHUDBannerDown(void) {
-    Actor* work;
+    Actor* actor;
     s16    origin_y;
 
-    work           = SELF(Actor);
-    origin_y       = work->screen_y + 0xA;
-    work->screen_y = origin_y;
+    actor           = SELF(Actor);
+    origin_y        = actor->screen_y + 0xA;
+    actor->screen_y = origin_y;
     if (origin_y >= 240) {
-        work->work[0] = 0;
+        actor->work[0] = 0;
     }
 
     if (D_801454F2 == 0 && g_GameStateIndex != GAME_REQUEST_MESSAGE && GAME_SCRIPT_ACTIVE() == 0) {
-        work          = SELF(Actor);
-        work->work[0] = 1;
+        actor          = SELF(Actor);
+        actor->work[0] = 1;
     }
 
     Area_DrawHUDBanner(0x5C, SELF(Actor)->screen_y);

@@ -67,15 +67,15 @@ MATCH void func_801F2FB0(void) {
     s32    x;
     s32    y;
     s32    scaled;
-    Actor* scratch;
+    Actor* work;
 
     scaled = g_Game.members[0].work[0] * g_Game.members[0].arg.count;
     x      = FIX_INT(g_Game.members[0].pos.x.fixed + scaled);
     y      = FIX_INT(g_Game.members[0].pos.y.fixed + g_Game.members[0].work[1] * g_Game.members[0].arg.count);
 
-    scratch        = SELF(Actor);
-    scratch->vel.x = x;
-    scratch->vel.y = y;
+    work        = SELF(Actor);
+    work->vel.x = x;
+    work->vel.y = y;
 
     /* The step stores re-read the work cell: the compiler must assume a call
      * may have changed it. */

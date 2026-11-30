@@ -57,12 +57,12 @@ MATCH static void Area_MainHallPanelWaitParty(void) {
 
 /* func_801F3F54 */
 MATCH static void Area_MainHallPanelOpen(void) {
-    Actor* scratch;
+    Actor* work;
 
-    scratch = SELF(Actor);
-    scratch->screen_y += 0x10;
-    if (scratch->screen_y >= 0x80) {
-        scratch->header.step++;
+    work = SELF(Actor);
+    work->screen_y += 0x10;
+    if (work->screen_y >= 0x80) {
+        work->header.step++;
     }
     func_801F4158_area168(0, 0);
     func_801F4158_area168(1, 3);
@@ -95,16 +95,16 @@ MATCH static void Area_MainHallPanelWaitClear(void) {
 
 /* func_801F40D8 */
 MATCH static void Area_MainHallPanelClose(void) {
-    Actor* scratch;
+    Actor* work;
 
-    scratch = SELF(Actor);
-    scratch->screen_y -= 0x10;
-    if (scratch->screen_y <= 0) {
+    work = SELF(Actor);
+    work->screen_y -= 0x10;
+    if (work->screen_y <= 0) {
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
         }
-        scratch              = SELF(Actor);
-        scratch->header.step = 1;
+        work              = SELF(Actor);
+        work->header.step = 1;
     }
     func_801F4158_area168(0, 1);
     func_801F4158_area168(1, 2);

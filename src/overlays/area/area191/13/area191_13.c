@@ -139,7 +139,7 @@ MATCH void func_801F31E4(void) {
 
 MATCH static void func_801F3278(void) {
     Actor* scratch;
-    Actor* work;
+    Actor* actor;
     Actor* check;
     u8     mode;
     s32    x;
@@ -165,10 +165,10 @@ MATCH static void func_801F3278(void) {
 
     /* FAKE: retail splits the last re-read across the copy so the row stays
      * in one register. */
-    work    = SELF(Actor);
-    scratch = work;
+    actor   = SELF(Actor);
+    scratch = actor;
     if (scratch->unk_0A == 0) {
-        work->work[1] = 0;
+        actor->work[1] = 0;
     } else {
         g_ScriptState->cursor -= 2;
     }
@@ -176,7 +176,7 @@ MATCH static void func_801F3278(void) {
 
 MATCH static void func_801F3320(void) {
     Actor* scratch;
-    Actor* work;
+    Actor* actor;
     Actor* check;
     u8     mode;
     s32    x;
@@ -202,10 +202,10 @@ MATCH static void func_801F3320(void) {
 
     /* FAKE: retail splits the last re-read across the copy so the row stays
      * in one register. */
-    work    = SELF(Actor);
-    scratch = work;
+    actor   = SELF(Actor);
+    scratch = actor;
     if (scratch->unk_0A == 0) {
-        work->work[1] = 0;
+        actor->work[1] = 0;
     } else {
         g_ScriptState->cursor -= 2;
     }

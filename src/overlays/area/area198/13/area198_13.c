@@ -17,13 +17,13 @@ MATCH void func_801F2C48(void) {
 
 /* func_801F2C80 */
 MATCH static void Area_MyriaFightFadeWait(void) {
-    volatile u8* scratch;
+    volatile u8* work;
     u8           flag;
 
     flag = g_ScriptVars[0];
     if (flag == 0xDu) {
-        scratch    = SELF(u8);
-        scratch[2] = (scratch[2] + 1u);
+        work    = SELF(u8);
+        work[2] = (work[2] + 1u);
     }
 }
 

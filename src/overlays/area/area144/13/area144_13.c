@@ -13,10 +13,10 @@ MATCH static s32 Area_DragnierPanesRun(void) {
 
 /* func_801F2C48 */
 MATCH static void Area_DragnierStart(void) {
-    Actor* work;
+    Actor* actor;
 
-    work            = SELF(Actor);
-    work->work[3]   = g_AreaDrawFlags;
+    actor           = SELF(Actor);
+    actor->work[3]  = g_AreaDrawFlags;
     g_AreaDrawFlags = AREA_DRAW_SORTED_RECORDS | 0x2 | AREA_DRAW_APPEND_ACTOR_PRIMITIVES | AREA_DRAW_APPEND_AREA_PRIMITIVES;
     func_801F2E18();
     D_801F4960 = 0;
@@ -41,11 +41,11 @@ MATCH static void Area_DragnierWaitPanes(void) {
 
 /* func_801F2D44 */
 MATCH static void Area_DragnierRestoreDrawFlags(void) {
-    Actor* work;
+    Actor* actor;
 
-    work            = SELF(Actor);
-    g_AreaDrawFlags = work->work[3];
-    work->header.mode += 1;
+    actor           = SELF(Actor);
+    g_AreaDrawFlags = actor->work[3];
+    actor->header.mode += 1;
 }
 
 /* func_801F2D70 */

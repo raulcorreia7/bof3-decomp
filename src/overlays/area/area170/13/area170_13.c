@@ -22,7 +22,7 @@ MATCH static void Area_HeShellsDialStart(void) {
 
 /* func_801F2D80 */
 MATCH static void Area_HeShellsDialInput(void) {
-    Actor* work;
+    Actor* actor;
     u8     old;
 
     old = MEM_PTR(u8, SELF(Actor)->unk_4C)[0];
@@ -44,9 +44,9 @@ MATCH static void Area_HeShellsDialInput(void) {
 
     if ((g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
-        work                      = SELF(Actor);
-        D_801F5990[work->work[3]] = MEM_PTR(u8, work->unk_4C)[0];
-        D_801448EE                = 1;
+        actor                      = SELF(Actor);
+        D_801F5990[actor->work[3]] = MEM_PTR(u8, actor->unk_4C)[0];
+        D_801448EE                 = 1;
         SELF(Actor)->header.mode += 1;
     } else if ((g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
