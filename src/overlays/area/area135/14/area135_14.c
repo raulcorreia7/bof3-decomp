@@ -658,9 +658,7 @@ MATCH void Area_BlackShipFallToFloor(void) {
         do {
             g_AreaHeightOffsetEnabled = 1;
             height                    = Area_HeightRead(x, y);
-            if (highest < height) {
-                highest = height;
-            }
+            CLAMP_MIN(highest, height);
             col++;
             hi = FIX_INT(x);
             x &= 65535;

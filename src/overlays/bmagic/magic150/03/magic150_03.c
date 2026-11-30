@@ -228,7 +228,7 @@ MATCH void BMagic_EyeBeamSparksSpawn(void) {
         if (D_801EFAF4->active == 0) {
             D_801EFAF4->active = 1;
             D_801EFAF4->offset = 0x300;
-            D_801EFAF4->angle  = (rand() & BYTE_MASK) << 4;
+            D_801EFAF4->angle  = (RANDOM_MASK(BYTE_MASK)) << 4;
             D_801EFAF4->life   = 8;
             break;
         }

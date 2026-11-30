@@ -348,9 +348,7 @@ MATCH void Area_DesertMapSkyDraw(void) {
     } else {
         shade = (g_SaveData.desert.clock - 0x390) / 3;
         phase = shade - 6;
-        if (phase < 0) {
-            phase = 0;
-        }
+        CLAMP_MIN(phase, 0);
         g_ScratchPadVectors[0].vx = 0x80 - phase * 12;
         g_ScratchPadVectors[0].vy = g_ScratchPadVectors[0].vz = 0x80 - shade * 8;
         g_ScratchPadVectors[1].vx = g_ScratchPadVectors[1].vy = g_ScratchPadVectors[1].vz = shade * 8;
@@ -469,8 +467,8 @@ MATCH void Area_DesertMapSkyDrawStars(s32 scale) {
     tile->x0 = (((g_AreaCameraAngle.vz + ANGLE_45) & 0xFFFu) * 5) >> 4;
     tile->y0 = 0x2D;
     tile->r0 = ((scale << 8) - scale) / 128;
-    tile->g0 = (rand() & 0x7F) * scale / 128;
-    tile->b0 = (rand() & 0x7F) * scale / 128;
+    tile->g0 = (RANDOM_MASK(0x7F)) * scale / 128;
+    tile->b0 = (RANDOM_MASK(0x7F)) * scale / 128;
     func_801F497C(sizeof(TILE_1));
     Area_DesertMapSkyDrawTwinkle(tile);
 
@@ -483,8 +481,8 @@ MATCH void Area_DesertMapSkyDrawStars(s32 scale) {
         SetSemiTrans(tile, 1);
         tile->x0 = (((g_AreaCameraAngle.vz + ANGLE_90) & 0xFFFu) * 5) >> 4;
         tile->r0 = ((scale << 8) - scale) / 128;
-        tile->g0 = (rand() & 0x7F) * scale / 128;
-        tile->b0 = (rand() & 0x7F) * scale / 128;
+        tile->g0 = (RANDOM_MASK(0x7F)) * scale / 128;
+        tile->b0 = (RANDOM_MASK(0x7F)) * scale / 128;
         func_801F497C(sizeof(TILE_1));
         Area_DesertMapSkyDrawTwinkle(tile);
     }
@@ -518,14 +516,10 @@ MATCH void Area_DesertMapSkyDrawStars(s32 scale) {
     dx = (0xD00 - (dx + dy)) / 43 + 0x14;
     dx = dx < 0x28 ? 0x28 : dx;
     x  = g_AreaTargetCellX;
-    if (x < 0xB00) {
-        x = 0xB00;
-    }
+    CLAMP_MIN(x, 0xB00);
     x  = x > 0x1E00 ? 0x1E00 : x;
     cy = g_AreaTargetCellY;
-    if (cy < 0xF00) {
-        cy = 0xF00;
-    }
+    CLAMP_MIN(cy, 0xF00);
     cy = cy > 0x1800 ? 0x1800 : cy;
     for (i = 0, step = 0, tile_y = dx; i < 3; i++) {
         tile     = (TILE_1*)g_GfxPrimCursor;
@@ -535,8 +529,8 @@ MATCH void Area_DesertMapSkyDrawStars(s32 scale) {
             SetSemiTrans(tile, 1);
             angle    = g_AreaCameraAngle.vz + ratan2(cy - 0x1380, x - 0x1480) + 0x633;
             tile->x0 = ((angle & ANGLE_MASK) * 5 >> 4) - step;
-            tile->r0 = (rand() & 0x7F) * scale / 128;
-            tile->g0 = (rand() & 0x7F) * scale / 128;
+            tile->r0 = (RANDOM_MASK(0x7F)) * scale / 128;
+            tile->g0 = (RANDOM_MASK(0x7F)) * scale / 128;
             tile->b0 = ((scale << 8) - scale) / 128;
             func_801F497C(sizeof(TILE_1));
         }
@@ -984,7 +978,7 @@ MATCH u8 Area_DesertMapExitButton(void) {
         g_SaveData.return_point.y       = SELF(Actor)->pos.y.fixed;
         g_SaveData.return_point.area_id = g_GameAreaId;
         g_SaveData.return_point.pending++;
-        g_SaveData.return_point.facing = (SELF(Actor)->direction + D_801F62F0[rand() & 3]) & 0xF;
+        g_SaveData.return_point.facing = (SELF(Actor)->direction + D_801F62F0[RANDOM_MASK(3)]) & 0xF;
         Game_RequestAreaChange(g_GameEntryAreaId, g_GameEntryPosX, g_GameEntryPosY, g_GameEntryFacing);
         return 1;
     }

@@ -193,9 +193,7 @@ MATCH void func_801F7D04(void) {
             red  = (s16)SELF(Actor)->screen_x;
             blue = 255 - red * 2;
             red += 64;
-            if (blue < 0) {
-                blue = 0;
-            }
+            CLAMP_MIN(blue, 0);
             func_801F7DCC(red, 90, blue);
             func_801F7EDC();
             break;

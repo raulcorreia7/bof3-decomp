@@ -509,8 +509,8 @@ MATCH void Area_AngelTowerSpinFade(void) {
     task         = SELF(Actor);
     task->unk_32 = (task->unk_32 - (task->vel.z / 10000)) & 0xFFD;
 
-    SELF(Actor)->vel.x = rand() & 0x2000;
-    SELF(Actor)->vel.y = rand() & 0x2000;
+    SELF(Actor)->vel.x = RANDOM_MASK(0x2000);
+    SELF(Actor)->vel.y = RANDOM_MASK(0x2000);
 
     if ((SELF(Actor)->screen_x & 0x800) != (SELF(Actor)->unk_32 & 0x800)) {
         if (SELF(Actor)->screen_y >= 0x41) {

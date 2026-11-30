@@ -93,7 +93,7 @@ MATCH s32 BMagic_CycloneFunnelWait(void) {
         } else {
             SELF(PartyMember)->unk_18 = RANDOM_MASK(3) + 4;
         }
-        SELF(PartyMember)->unk_1C = (rand() & 0x30) + 0x50;
+        SELF(PartyMember)->unk_1C = (RANDOM_MASK(0x30)) + 0x50;
         SELF(PartyMember)->timer  = 0;
         SELF(PartyMember)->header.step++;
     }
