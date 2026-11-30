@@ -42,7 +42,7 @@ MATCH u8 Battle_PlayVoiceLine(u16 entry_id, u32 table_index) {
     u32* entry;
     u32  id;
 
-    table = *(u32**)((char*)D_800B6178 + ((table_index & BYTE_MASK) << 2));
+    table = (u32*)g_BattleVoiceLists[table_index & BYTE_MASK];
     if (table == (u32*)0) {
         /* no table for this type */
         goto no_match;

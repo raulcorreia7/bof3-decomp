@@ -122,13 +122,26 @@ ASSERT_SIZE(BattleScrollDelta, 0x02);
 extern BattleScrollDelta g_BattleScrollDeltas[4];
 /* D_800B6510 */
 extern u8                g_BattleActionSelection[232];
-extern u8*               D_800B6AB0[4];
+/* D_800B6AB0: the selection indices of an item action, by its category and then its id. */
+extern u8*               g_BattleItemSelectionRows[4];
+extern u8                g_BattleAiActionSlots[36];
+
+/* One voice line of a g_BattleVoiceLists list: the stream, started as stream + 0x1000, and the id it answers. */
+typedef struct BattleVoiceLine {
+    u16 stream;
+    u16 id;
+} BattleVoiceLine;
+
+ASSERT_SIZE(BattleVoiceLine, 0x4);
+
+extern BattleVoiceLine  s_BattleVoiceLines[983];
+extern BattleVoiceLine* g_BattleVoiceLists[217];
 /* One-field views of the same records: the party records (stride 0x140) and the
  * enemy records (stride 0x118), each anchored at the field the retail symbol
  * names. */
-extern u8                D_801454F5[];
-extern u8                D_801454F6[];
-extern u8                D_80145FA8[];
+extern u8               D_801454F5[];
+extern u8               D_801454F6[];
+extern u8               D_80145FA8[];
 
 /* One 8-byte message of the 16-message ring at g_BattleMessages; D_801EC328 is the next message to fill. */
 typedef struct BattleMessageSlot {

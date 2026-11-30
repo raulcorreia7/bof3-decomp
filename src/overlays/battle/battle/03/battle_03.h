@@ -181,8 +181,6 @@ typedef struct {
 extern u8              D_1F800002;
 extern u16*            D_800B4A64;
 extern u16*            D_800B4A68;
-extern u8              D_800B51F8[];
-extern void*           D_800B6178[];
 /* D_800B65F8 */
 extern BattleSelection g_BattleSelections[];
 /* D_80143F00 */
