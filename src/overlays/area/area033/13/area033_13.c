@@ -40,15 +40,15 @@ MATCH void func_801F2E20(void) {
     /* The step stores re-read the work cell: the compiler must assume a call
      * may have changed it. */
     if ((Area_CellGetCode(x, y) & BYTE_MASK) == 0xA1) {
-        SELF(Actor)->param.unk_0B = 1;
+        SELF(Actor)->param.value = 1;
     } else if ((Area_CellGetCode(x, y) & BYTE_MASK) == 0xA0) {
-        SELF(Actor)->param.unk_0B = 2;
+        SELF(Actor)->param.value = 2;
     } else if ((Area_CellGetCode(x, y) & BYTE_MASK) == 0xAE) {
-        SELF(Actor)->param.unk_0B = 3;
+        SELF(Actor)->param.value = 3;
     } else if (g_Game.walk_flags & AREA_WALK_TRANSITION) {
-        SELF(Actor)->param.unk_0B = 4;
+        SELF(Actor)->param.value = 4;
     } else {
-        SELF(Actor)->param.unk_0B = 0;
+        SELF(Actor)->param.value = 0;
     }
 
     D_801F4F64[SELF(Actor)->header.mode]();

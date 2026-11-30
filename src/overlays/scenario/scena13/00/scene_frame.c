@@ -77,12 +77,12 @@ MATCH static void Scene_RunActorMode(void) {
 MATCH static void func_801F71DC(void) {
     Actor* work;
 
-    work                      = SELF(Actor);
-    work->tint.bytes.rgb.b    = 0;
-    work->tint.bytes.rgb.g    = 0;
-    work->tint.bytes.rgb.r    = 0;
-    SELF(Actor)->param.unk_0B = 0x33;
-    MESSAGE_START_WAIT(SELF(Actor)->param.unk_0B);
+    work                     = SELF(Actor);
+    work->tint.bytes.rgb.b   = 0;
+    work->tint.bytes.rgb.g   = 0;
+    work->tint.bytes.rgb.r   = 0;
+    SELF(Actor)->param.value = 0x33;
+    MESSAGE_START_WAIT(SELF(Actor)->param.value);
     SELF(Actor)->header.mode = 1;
 }
 
@@ -115,9 +115,9 @@ MATCH void func_801F735C(void) {
 
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer == 0) {
-        SELF(Actor)->param.unk_0B += 1;
+        SELF(Actor)->param.value += 1;
         work       = SELF(Actor);
-        message_id = work->param.unk_0B;
+        message_id = work->param.value;
         if ((u8)message_id == 0x37) {
             work->tint.steps.delta.b = -1;
             work->tint.steps.delta.g = -1;

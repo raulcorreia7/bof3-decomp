@@ -2,9 +2,9 @@
 /* A member declares the locals: Actor* scratch, s32 i, u32 key, u8 state, u8 next_step, s32 full_scale. */
 #define WORLD_MAP_SELECT_KEY_SCRIPT(keys)             \
     scratch               = SELF(Actor);              \
-    scratch->option_flags = scratch->param.unk_0B;    \
+    scratch->option_flags = scratch->param.value;     \
                                                       \
-    if (SELF(Actor)->param.unk_0B == 1) {             \
+    if (SELF(Actor)->param.value == 1) {              \
         key = g_GameEntryAreaId;                      \
         for (i = 0;; i++) {                           \
             if (key == (keys)[i].key) {               \
@@ -24,7 +24,7 @@
         }                                             \
     }                                                 \
     scratch = SELF(Actor);                            \
-    state   = scratch->param.unk_0B;                  \
+    state   = scratch->param.value;                   \
     if (state == 2) {                                 \
         state = 3;                                    \
     } else if (state == 3) {                          \

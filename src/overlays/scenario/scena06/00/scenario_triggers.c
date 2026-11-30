@@ -219,9 +219,9 @@ MATCH static s8 func_801FD3BC(Actor* entry, s8 dir_x, s8 dir_y, s16 vz_start, s1
         span = absX;
     }
     if (span != 0) {
-        SELF(Actor)->param.unk_0B = span - 1;
+        SELF(Actor)->param.value = span - 1;
     } else {
-        SELF(Actor)->param.unk_0B = 0;
+        SELF(Actor)->param.value = 0;
     }
     SELF(Actor)->counter = 16 / size;
     SELF(Actor)->vel.z   = vz_start << 8;
@@ -261,9 +261,9 @@ MATCH static s8 func_801FD568(Actor* entry, s8 dir_x, s8 dir_y, s16 vz_start, s1
         Script_Request(landing_script);
     }
     if (SELF(Actor)->counter == 0) {
-        if (SELF(Actor)->param.unk_0B != 0) {
+        if (SELF(Actor)->param.value != 0) {
             SELF(Actor)->counter = 0x10 / g_RouteSpeedScale[entry->work[1]];
-            SELF(Actor)->param.unk_0B -= 1;
+            SELF(Actor)->param.value -= 1;
         } else {
             Actor_ApplyVelocity();
             SELF(Actor)->work[1] = 2;

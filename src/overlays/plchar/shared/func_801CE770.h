@@ -38,6 +38,6 @@ MATCH static void func_801CE770(void) {
         Script_Request((SELF(Actor)->direction - 1) / 2 + 0x42);
         SELF(Actor)->counter = 5;
     }
-    SELF(Actor)->param.unk_0B = 0;
+    SELF(Actor)->param.value = 0;
     SELF(Actor)->header.step++;
 }

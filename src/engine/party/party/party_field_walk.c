@@ -53,7 +53,7 @@ MATCH void Party_FloorDamageStart(void) {
     } else {
         Actor_ClearVelocity();
     }
-    Party_FloorDamageApply(SELF(Actor)->param.unk_0B);
+    Party_FloorDamageApply(SELF(Actor)->param.value);
     SELF(Actor)->direction = saved;
     SELF(Actor)->counter   = 8;
     Script_Request(SELF(Actor)->direction);

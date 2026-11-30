@@ -69,9 +69,9 @@ MATCH void Actor_SpawnSearchSpot(const volatile u8* data) {
     do {
         rec->vars[0] = (data[9] << 8) | ((const u8*)data)[0xA];
     } while (0);
-    SELF(Actor)->work[2]      = data[8];
-    SELF(Actor)->param.unk_0B = data[0xC];
-    SELF(Actor)->mirror       = (SELF(Actor)->option_flags >> ACTOR_OPT_NO_SCRIPT_START) & 0x1;
+    SELF(Actor)->work[2]     = data[8];
+    SELF(Actor)->param.value = data[0xC];
+    SELF(Actor)->mirror      = (SELF(Actor)->option_flags >> ACTOR_OPT_NO_SCRIPT_START) & 0x1;
 
     mode = SELF(Actor)->work[2];
     if ((D_80144FC4[mode >> 3] >> (mode & 0x7)) & 0x1) {

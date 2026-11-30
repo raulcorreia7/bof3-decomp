@@ -168,7 +168,7 @@ MATCH void func_8019F840(void) {
             i      = 0;
             offset = 0;
             do {
-                if ((SELF(Actor)->param.unk_0B >> i) & 0x1) {
+                if ((SELF(Actor)->param.value >> i) & 0x1) {
                     D_80145E91[offset] = 1;
                     if (i != 0) {
                         D_80145E92[offset] = 1;
@@ -191,7 +191,7 @@ MATCH void Actor_RunTaskMode(void) {
 }
 
 MATCH void Actor_SelectModeFromParam(void) {
-    SELF(Actor)->header.mode = SELF(Actor)->param.unk_0B;
+    SELF(Actor)->header.mode = SELF(Actor)->param.value;
     ACTOR_CLEAR_STEP();
     SELF(Actor)->work[0] = 0;
     SELF(Actor)->work[1] = 0;

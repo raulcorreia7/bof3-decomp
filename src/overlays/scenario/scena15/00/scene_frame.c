@@ -255,7 +255,7 @@ MATCH static void func_801F7AEC(void) {
         return;
     }
 
-    index = SELF(Actor)->param.unk_0B;
+    index = SELF(Actor)->param.value;
     g_Actors[index].active_flags |= 8;
     {
         Actor* task;
@@ -589,7 +589,7 @@ MATCH static void Scene_BandStart(void) {
         SELF(Actor)->timer       = 8;
         SELF(Actor)->header.mode = SELF(Actor)->header.mode + 1;
     }
-    if (!(SELF(Actor)->param.unk_0B & 0x1)) {
+    if (!(SELF(Actor)->param.value & 0x1)) {
         cue = 0x202;
         if (!(SELF(Actor)->work[3] & 0x4)) {
             cue = 0x207;
@@ -661,7 +661,7 @@ MATCH static void func_801F8EA8(void) {
     Scene_BandDrawFlash(&work->pos.x, &work->vel.x);
     SELF(Actor)->timer       = 8;
     SELF(Actor)->header.mode = SELF(Actor)->header.mode + 1;
-    if (!(SELF(Actor)->param.unk_0B & 0x2)) {
+    if (!(SELF(Actor)->param.value & 0x2)) {
         cue = 0x203;
         if (!(SELF(Actor)->work[3] & 0x4)) {
             cue = 0x208;

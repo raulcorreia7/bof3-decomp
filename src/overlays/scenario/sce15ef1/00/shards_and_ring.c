@@ -346,7 +346,7 @@ MATCH static void Scene_Scenario15DissolveScatterDots(void) {
         }
 
         dot->active = order[j++];
-        if (SELF(Actor)->param.unk_0B == 0) {
+        if (SELF(Actor)->param.value == 0) {
             dot->dx = RANDOM_MASK(0x1F) - 16;
             dot->dy = RANDOM_MASK(0x1F) - 16;
         } else {

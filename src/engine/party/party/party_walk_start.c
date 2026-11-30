@@ -293,11 +293,11 @@ MATCH s32 Party_StartFloorDamage(s32 wanted_code, s32 damage_index, s32 find_fac
         }
         SELF(Actor)->direction = route ^ 0x4;
     }
-    SELF(Actor)->header.mode  = 2;
-    SELF(Actor)->header.step  = PARTY_MOVE_STEP_FLOOR_DAMAGE;
-    SELF(Actor)->work[0]      = 0;
-    SELF(Actor)->work[1]      = 0;
-    SELF(Actor)->param.unk_0B = damage_index;
+    SELF(Actor)->header.mode = 2;
+    SELF(Actor)->header.step = PARTY_MOVE_STEP_FLOOR_DAMAGE;
+    SELF(Actor)->work[0]     = 0;
+    SELF(Actor)->work[1]     = 0;
+    SELF(Actor)->param.value = damage_index;
     return 1;
 }
 

@@ -42,6 +42,6 @@ MATCH static void PlChar_WalkStep(void) {
         Script_Request((SELF(Actor)->direction - 1) / 2 + 0x42);
         SELF(Actor)->counter = 5;
     }
-    SELF(Actor)->param.unk_0B = 0;
+    SELF(Actor)->param.value = 0;
     SELF(Actor)->header.step++;
 }

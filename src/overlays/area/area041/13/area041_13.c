@@ -17,16 +17,16 @@ MATCH static s32 Area_RunStep_801F2C04(void) {
 MATCH static void Area_SlideStart(void) {
     u8 index;
 
-    SELF(Actor)->param.unk_0B = COORD_INT(SELF(Actor)->pos.x);
-    index                     = SELF(Actor)->param.unk_0B;
+    SELF(Actor)->param.value = COORD_INT(SELF(Actor)->pos.x);
+    index                    = SELF(Actor)->param.value;
     if (SYS_TestFlag(g_SceneFlagRows[D_801F42CC[index]], D_801F42D0[index])) {
         SELF(Actor)->header.step = 3;
-        SELF(Actor)->pos.y.fixed = D_801F42C8[SELF(Actor)->param.unk_0B] + 2;
+        SELF(Actor)->pos.y.fixed = D_801F42C8[SELF(Actor)->param.value] + 2;
     } else {
         SELF(Actor)->header.step++;
-        SELF(Actor)->pos.y.fixed = D_801F42C8[SELF(Actor)->param.unk_0B];
-        func_801A4BC0(0x29, D_801F42C8[SELF(Actor)->param.unk_0B], 0x50);
-        func_801A4BC0(0x29, D_801F42C8[SELF(Actor)->param.unk_0B] + 1, 0x50);
+        SELF(Actor)->pos.y.fixed = D_801F42C8[SELF(Actor)->param.value];
+        func_801A4BC0(0x29, D_801F42C8[SELF(Actor)->param.value], 0x50);
+        func_801A4BC0(0x29, D_801F42C8[SELF(Actor)->param.value] + 1, 0x50);
     }
     SELF(Actor)->pos.x.fixed = -0x2B80;
     SELF(Actor)->pos.y.fixed = (SELF(Actor)->pos.y.fixed << 7) - 0x4040;
@@ -38,7 +38,7 @@ MATCH static void Area_SlideStart(void) {
 /* Area_SlideWait */
 /* func_801F2DA8 */
 MATCH static void Area_SlideWait(void) {
-    if (SYS_TestFlag(g_SceneFlagRows[D_801F42CC[SELF(Actor)->param.unk_0B]], D_801F42D0[SELF(Actor)->param.unk_0B])) {
+    if (SYS_TestFlag(g_SceneFlagRows[D_801F42CC[SELF(Actor)->param.value]], D_801F42D0[SELF(Actor)->param.value])) {
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step++;
     }
@@ -54,8 +54,8 @@ MATCH static void Area_SlideDown(void) {
     SELF(Actor)->pos.y.fixed += 8;
     if (SELF(Actor)->timer >= 32) {
         SELF(Actor)->header.step++;
-        Area_CellSetCode(41, D_801F42C8[SELF(Actor)->param.unk_0B], 0);
-        Area_CellSetCode(41, D_801F42C8[SELF(Actor)->param.unk_0B] + 1, 0);
+        Area_CellSetCode(41, D_801F42C8[SELF(Actor)->param.value], 0);
+        Area_CellSetCode(41, D_801F42C8[SELF(Actor)->param.value] + 1, 0);
     }
     Area_SlideDraw();
 }

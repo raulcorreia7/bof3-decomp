@@ -45,7 +45,7 @@ MATCH void Actor_RockWait(void) {
     if (*state != 1) {
         if (SELF(Actor)->counter != 0) {
             if ((Actor_RockIsBlockedAhead() & BYTE_MASK) == 0) {
-                Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), SELF(Actor)->param.unk_0B);
+                Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), SELF(Actor)->param.value);
                 SELF(Actor)->counter = (u8)((SELF(Actor)->counter + 1) >> 1);
                 vx                   = g_FacingOffsets[SELF(Actor)->direction].x;
                 span                 = (SELF(Actor)->counter - 1) * 0xC00;
@@ -83,12 +83,12 @@ MATCH void Actor_RockWait(void) {
                 SELF(Actor)->timer       = 0;
                 SELF(Actor)->header.mode = SELF(Actor)->header.mode + 1;
             } else {
-                Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), SELF(Actor)->param.unk_0B);
+                Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), SELF(Actor)->param.value);
                 SELF(Actor)->timer       = 0;
                 SELF(Actor)->header.mode = ACTOR_ROCK_MODE_END;
             }
         } else if (g_SysThreads[0].tail.game_entry.request == GAME_REQUEST_AREA_CHANGE) {
-            Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), SELF(Actor)->param.unk_0B);
+            Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), SELF(Actor)->param.value);
         }
     }
     Area_SetDrawMode();
@@ -334,7 +334,7 @@ MATCH void Actor_RockRest(void) {
 /* func_8019BF78 */
 /* Saves the cell code under the rock and marks the cell 0x10. */
 MATCH void Actor_RockClaimCell(void) {
-    SELF(Actor)->param.unk_0B = (u8)Area_CellGetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y));
+    SELF(Actor)->param.value = (u8)Area_CellGetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y));
     Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), 0x10);
 }
 

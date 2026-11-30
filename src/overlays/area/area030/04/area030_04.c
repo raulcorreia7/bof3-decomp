@@ -2871,7 +2871,7 @@ MATCH void Fishing_RunSubStep_801D6EC4(void) {
  * pointer cell at `0x1F800044` to byte offset `0x0B`. */
 MATCH void func_801D6F08(void) {
     func_801D6A2C();
-    SELF(Actor)->param.unk_0B = 0x37;
+    SELF(Actor)->param.value = 0x37;
 }
 
 /* Advances the accessory panel's step cursor through the

@@ -366,7 +366,7 @@ MATCH void Game_BattleGatherStart(void) {
                 index++;
             } while (index < g_Game.party_size);
         }
-        SELF(Actor)->param.unk_0B = 0xFF;
+        SELF(Actor)->param.value = 0xFF;
     }
     SELF(Actor)->header.step = 1;
 }
@@ -375,14 +375,14 @@ MATCH void Game_BattleGatherStart(void) {
 MATCH void Game_BattleGatherWait(void) {
     u8 route;
 
-    route = SELF(Actor)->param.unk_0B;
+    route = SELF(Actor)->param.value;
     if (route != GAME_NONE) {
         if (g_SpawnedActors[route].header.flags == 0) {
-            SELF(Actor)->param.unk_0B = 0xFF;
+            SELF(Actor)->param.value = 0xFF;
         }
     } else if ((g_Game.party_size < 2) || ((g_Game.members[1].header.mode == 5) && ((g_Game.party_size != 3) || (g_Game.members[2].header.mode == g_Game.members[1].header.mode)))) {
-        SELF(Actor)->param.unk_0B = 0;
-        g_GameStateIndex          = GAME_REQUEST_BATTLE;
+        SELF(Actor)->param.value = 0;
+        g_GameStateIndex         = GAME_REQUEST_BATTLE;
         g_AreaWalkFlags &= ~AREA_WALK_TRANSITION;
     }
 }
@@ -397,8 +397,8 @@ MATCH void func_801B2C38(void) {
         Script_Request(SELF(Actor)->direction);
         SELF(Actor)->timer = 0;
         Party_BattlersClearState(CHAR_INDEX_RYU);
-        SELF(Actor)->header.mode  = 1;
-        SELF(Actor)->param.unk_0B = 0;
+        SELF(Actor)->header.mode = 1;
+        SELF(Actor)->param.value = 0;
         func_801B036C();
     }
 }

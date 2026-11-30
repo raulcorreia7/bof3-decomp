@@ -33,7 +33,7 @@ MATCH void Party_LeaderStart(void) {
 
     SELF(Actor)->work[3]      = 0;
     SELF(Actor)->option_flags = 0;
-    SELF(Actor)->param.unk_0B = 0;
+    SELF(Actor)->param.value  = 0;
 
     pos                                      = SELF(Actor);
     COORD_INT(SELF(Actor)->pos.z)            = Area_HeightRead(pos->pos.x.fixed, pos->pos.y.fixed);
@@ -76,7 +76,7 @@ MATCH void func_801B036C(void) {
             Game_GetInput();
             SELF(Actor)->option_flags = 0;
             SELF(Actor)->counter      = 2;
-            SELF(Actor)->param.unk_0B = 0;
+            SELF(Actor)->param.value  = 0;
             Actor_RequestRoute(SELF(Actor)->direction);
             SELF(Actor)->header.step = 1;
         }
@@ -112,7 +112,7 @@ MATCH void func_801B0568(void) {
             Actor_ClearVelocity();
             SELF(Actor)->option_flags = 0;
             SELF(Actor)->timer        = 0U;
-            SELF(Actor)->param.unk_0B = 0;
+            SELF(Actor)->param.value  = 0;
             g_AreaCameraSpeed         = 0;
             g_AreaCameraHeightDelta   = 0;
             SELF(Actor)->header.step  = 0;
@@ -154,11 +154,11 @@ MATCH void func_801B0568(void) {
                 Actor_RequestRoute(SELF(Actor)->direction);
                 goto block_35;
             }
-            SELF(Actor)->param.unk_0B = 0;
+            SELF(Actor)->param.value = 0;
             func_801B0C88();
             Area_RunWalk();
             func_801C4C48();
-            SELF(Actor)->param.unk_0B = 0;
+            SELF(Actor)->param.value = 0;
             if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
                 if (g_Game.walk_flags & (AREA_WALK_TRANSITION | 0x2000)) {
                     temp5          = SELF(Actor);
@@ -252,7 +252,7 @@ MATCH void func_801B0568(void) {
             g_Game.current->u.field.mode.value             = 0;
             g_Game.current->u.field.counter.unsigned_value = 3U;
             SELF(Actor)->timer                             = 0U;
-            SELF(Actor)->param.unk_0B                      = 0;
+            SELF(Actor)->param.value                       = 0;
             Actor_RequestRoute(SELF(Actor)->direction);
             g_Game.current->u.field.mode.value = 0;
             return;

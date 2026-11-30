@@ -59,8 +59,8 @@ MATCH void func_801F2DB0(void) {
 MATCH static void func_801F2E6C(void) {
     if (g_Game.members[0].u.field.mode.unsigned_value == 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));
-        SELF(Actor)->counter      = 0;
-        SELF(Actor)->param.unk_0B = 0;
+        SELF(Actor)->counter     = 0;
+        SELF(Actor)->param.value = 0;
         SELF(Actor)->work[1] += 1;
     }
 }
@@ -169,8 +169,8 @@ MATCH static void func_801F3228(void) {
             i++;
         } while (i < 32);
         g_GfxPalettePending++;
-        SELF(Actor)->param.unk_0B = 0;
-        SELF(Actor)->counter      = 2;
+        SELF(Actor)->param.value = 0;
+        SELF(Actor)->counter     = 2;
     }
     func_801F2ED4(300, 0xFF);
 }
@@ -188,23 +188,23 @@ NON_MATCHING void func_801F3318(void) {
     if (SELF(Actor)->counter != 0) {
         arena   = AREA_PALETTE_ARENA;
         colors  = MEM_PTR(u16, arena + (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW + (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT);
-        index   = SELF(Actor)->param.unk_0B;
+        index   = SELF(Actor)->param.value;
         color_a = (colors[index] & 0x7BDE) >> 1;
         color_b = (colors[31 - index] & 0x7BDE) >> 1;
     } else {
         arena   = AREA_PALETTE_ARENA;
         colors  = MEM_PTR(u16, arena + (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW + (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT);
-        index   = SELF(Actor)->param.unk_0B;
+        index   = SELF(Actor)->param.value;
         color_a = colors[index];
         color_b = colors[31 - index];
     }
-    work                                                                                                                                                         = AREA_PALETTE_WORK;
-    MEM_PTR(u16, work + (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW + (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT)[SELF(Actor)->param.unk_0B]      = color_a;
-    MEM_PTR(u16, work + (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW + (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT)[31 - SELF(Actor)->param.unk_0B] = color_b;
+    work                                                                                                                                                        = AREA_PALETTE_WORK;
+    MEM_PTR(u16, work + (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW + (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT)[SELF(Actor)->param.value]      = color_a;
+    MEM_PTR(u16, work + (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW + (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT)[31 - SELF(Actor)->param.value] = color_b;
     if (SELF(Actor)->counter == 0) {
         SELF(Actor)->counter = 2;
-        SELF(Actor)->param.unk_0B++;
-        if (SELF(Actor)->param.unk_0B == 0x10) {
+        SELF(Actor)->param.value++;
+        if (SELF(Actor)->param.value == 0x10) {
             SELF(Actor)->counter = 0x1E;
             SELF(Actor)->work[1]++;
         }

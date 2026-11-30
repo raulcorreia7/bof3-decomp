@@ -14,7 +14,7 @@ MATCH static void Menu_DrawCampMember(s32 overlay_x, s32 overlay_y) {
     UI_CursorDrawName((s16)(base_x + ((u32)D_801ED7DC * 8 + 0x3B)), (s16)(base_y + 0x25), 8, 0);
     base_x <<= 0x10;
     base_y <<= 0x10;
-    UI_SpriteDrawRun(base_x >> 0x10, base_y >> 0x10, &D_801ECFB8, 0);
+    UI_SpriteDrawRun(base_x >> 0x10, base_y >> 0x10, &g_MenuCampMemberFrame, 0);
 }
 
 /* Character grid of the name entry window. */
@@ -31,7 +31,7 @@ MATCH static void Menu_DrawNameEntryGrid(u8 page, s16 grid_x, s32 grid_y) {
     memcpy(&labels, &D_801D0F00, sizeof(labels));
     base_y = grid_y;
     UI_WindowDraw(grid_x & HALF_MASK, base_y, 272, 123, 0, g_WindowStyle);
-    cell = D_801ECDBC[page & BYTE_MASK][0];
+    cell = g_NameEntryGrid[page & BYTE_MASK][0];
     y    = base_y + 6;
     for (row = 0; row < 8; row++) {
         x = grid_x + 4;
