@@ -8,6 +8,6 @@
 extern u16 D_800C199C[];
 
 /* D_800C19A4 */
-extern Callback g_BossModeRoutines[];
+extern Callback g_BossModeHandlers[];
 
 #endif

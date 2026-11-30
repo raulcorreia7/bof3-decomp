@@ -10,13 +10,13 @@ extern u8       D_800C1D84[];
 extern u16      D_800C1D90[];
 extern u16      D_800C1D98[];
 /* D_800C1DA0 */
-extern Callback g_BossModeRoutines[];
+extern Callback g_BossModeHandlers[];
 /* D_800C1DD0 */
-extern Callback g_BossEnemyScriptModeRoutines[];
+extern Callback g_BossEnemyScriptModeHandlers[];
 /* D_800C1DDC */
-extern Callback g_BossModeEnemy2Routines[];
+extern Callback g_BossModeEnemy2Handlers[];
 /* D_800C1E0C */
-extern Callback g_BossEnemyScriptEnemy2ModeRoutines[];
+extern Callback g_BossEnemyScriptEnemy2ModeHandlers[];
 /* The text buffer SYS_CopyString fills with an ability name. */
 extern s32      D_80149298;
 extern u16      g_BossEnemyActions[];

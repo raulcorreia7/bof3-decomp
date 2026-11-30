@@ -270,7 +270,7 @@ MATCH static void Fairy_ResumeActiveActor(void) {
 
 /* func_801F16BC */
 MATCH void Fairy_RunCommu01Scene(void) {
-    SYS_DISPATCH_BYTE(g_FairyCommu01StepRoutines, g_SceneEventState.step);
+    SYS_DISPATCH_BYTE(g_FairyCommu01StepHandlers, g_SceneEventState.step);
 }
 
 /* FAKE: holds the state cell address in a local pointer so it stays in a
@@ -342,7 +342,7 @@ MATCH void Fairy_EndCommu01(void) {
 
 /* func_801F18BC */
 MATCH void Fairy_RunGiftScene(void) {
-    SYS_DISPATCH_BYTE(g_FairyGiftStepRoutines, g_SceneEventState.step);
+    SYS_DISPATCH_BYTE(g_FairyGiftStepHandlers, g_SceneEventState.step);
 }
 
 /* 4-byte gift-shop row: the battle count, the item index and the item type;
@@ -406,7 +406,7 @@ MATCH void Fairy_WarnGiftItemsFull(void) {
 
 /* func_801F1B8C */
 MATCH void Fairy_RunExploreReward(void) {
-    SYS_DISPATCH_BYTE(g_FairyExploreRewardStepRoutines, g_SceneEventState.step);
+    SYS_DISPATCH_BYTE(g_FairyExploreRewardStepHandlers, g_SceneEventState.step);
 }
 
 /* 4-byte weighted-roll entry: a value followed by three weight bytes. */
@@ -483,7 +483,7 @@ done:
 
 /* func_801F1E74 */
 MATCH void Fairy_RunCommu02Scene(void) {
-    SYS_DISPATCH_BYTE(g_FairyCommu02StepRoutines, g_SceneEventState.step);
+    SYS_DISPATCH_BYTE(g_FairyCommu02StepHandlers, g_SceneEventState.step);
 }
 
 MATCH void Fairy_LoadCommu02(void) {
@@ -512,7 +512,7 @@ MATCH void Fairy_EndCommu02Load(void) {
 
 /* func_801F1F9C */
 MATCH void Fairy_RunCommu03Scene(void) {
-    SYS_DISPATCH_BYTE(g_FairyCommu03StepRoutines, g_SceneEventState.step);
+    SYS_DISPATCH_BYTE(g_FairyCommu03StepHandlers, g_SceneEventState.step);
 }
 
 MATCH void Fairy_LoadCommu03(void) {
@@ -523,7 +523,7 @@ MATCH void Fairy_LoadCommu03(void) {
 
 /* func_801F2020 */
 MATCH void Fairy_RunCommu04Scene(void) {
-    SYS_DISPATCH_BYTE(g_FairyCommu04StepRoutines, g_SceneEventState.step);
+    SYS_DISPATCH_BYTE(g_FairyCommu04StepHandlers, g_SceneEventState.step);
 }
 
 /* func_801F205C */
@@ -585,7 +585,7 @@ MATCH void Fairy_LoadCommu04(void) {
 
 /* func_801F228C */
 MATCH void Fairy_RunCommu05Scene(void) {
-    SYS_DISPATCH_BYTE(g_FairyCommu05StepRoutines, g_SceneEventState.step);
+    SYS_DISPATCH_BYTE(g_FairyCommu05StepHandlers, g_SceneEventState.step);
 }
 
 MATCH void Fairy_LoadCommu05(void) {
