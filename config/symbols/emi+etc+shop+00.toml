@@ -283,6 +283,7 @@ g_InnRestStepHandlers = { addr = 0x801E52F0, source = "7 handlers of sub-step 2 
 g_SaveStepHandlers = { addr = 0x801E530C, source = "the 21 state handlers of the save screen of the shop overlay, called by SAVE_DispatchState and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_ShopCampRestStepHandlers = { addr = 0x801E5360, source = "7 sub-step handlers of step 10 of the shop, called by func_801D6184 (the step 10 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_InoculationStepHandlers = { addr = 0x801E545C, source = "8 sub-step handlers of step 5 of the shop, called by func_801D7344 (the step 5 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
+g_MenuCharacterFrameSprites = { addr = 0x801E547C, source = "Sprite run drawn over the character window by Menu_DrawCharacterWindow." }
 g_MenuStatFrameLeft = { addr = 0x801E550C, source = "Sprite run of the left end of the stat panel border, drawn by Menu_DrawStatPanel." }
 g_MenuStatFrameMiddle = { addr = 0x801E5538, source = "Sprite run repeated 16 times along the stat panel border, drawn by Menu_DrawStatPanel." }
 g_MenuStatFrameRight = { addr = 0x801E5544, source = "Sprite run of the right end of the stat panel border, drawn by Menu_DrawStatPanel." }
@@ -302,6 +303,7 @@ g_MenuListTab2OnSprites = { addr = 0x801E5650, source = "the sprite run of the l
 g_MenuInventoryTab1OnSprites = { addr = 0x801E565C, source = "the sprite run of the inventory panel's first tab while its flag is set" }
 g_MenuListTab1OffSprites = { addr = 0x801E5668, source = "the sprite run of the list panel's first tab while its flag is clear" }
 g_MenuListTab1OnSprites = { addr = 0x801E5674, source = "the sprite run of the list panel's first tab while its flag is set" }
+g_MenuExperienceSprites = { addr = 0x801E5680, source = "Sprite run drawn over the experience window by the experience window draw." }
 g_MenuEquipStatSprites = { addr = 0x801E56DC, source = "Sprite run of the equip stat window frame that Menu_DrawEquipStatWindow draws over the window." }
 g_SaveSlotFrameSprites = { addr = 0x801E5738, source = "Sprite run of a save slot row frame." }
 g_MenuLabelPower = { addr = 0x801E5824, source = "Text of the power label, drawn by Menu_DrawStatPanel at the left of the first stat row." }
