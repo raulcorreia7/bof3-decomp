@@ -319,7 +319,7 @@ MATCH void Scene_EndingRollRun(void) {
 
 /* func_801F81BC */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateRoutines, g_ScenarioState.state_04);
+    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
 MATCH void func_801F81F8(void) {
@@ -775,7 +775,7 @@ MATCH void Scene_RunSaveMenu(void) {
     SYS_ClearCurrentThread();
     UI_PanelResetTasks();
     while (1) {
-        SYS_DISPATCH_BYTE(g_SceneSaveMenuRoutines, g_GameEntrySubstate);
+        SYS_DISPATCH_BYTE(g_SceneSaveMenuHandlers, g_GameEntrySubstate);
         SYS_ThreadWait(1);
     }
 }

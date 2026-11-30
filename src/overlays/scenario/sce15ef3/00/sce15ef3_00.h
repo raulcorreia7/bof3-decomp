@@ -15,16 +15,16 @@
 extern s8       g_SceneSparkEmitterOffsets[][2];
 /* D_801D27C0 */
 /* D_801D27CC */
-extern Callback g_SceneScenario15RedGradientRoutines[];
+extern Callback g_SceneScenario15RedGradientHandlers[];
 /* D_801D27D8 */
-extern Callback g_SceneScenario15PillarRoutines[];
+extern Callback g_SceneScenario15PillarHandlers[];
 /* D_801D27EC */
-extern Callback g_SceneScenario15BeamRoutines[];
+extern Callback g_SceneScenario15BeamHandlers[];
 /* D_801D2800 */
-extern Callback g_SceneScenario15RedFadeRoutines[];
+extern Callback g_SceneScenario15RedFadeHandlers[];
 
 /* D_801D280C */
-extern Callback g_SceneScenario15ScanRoutines[];
+extern Callback g_SceneScenario15ScanHandlers[];
 
 /* func_801D16DC */
 void Scene_Scenario15SparksClear(void);

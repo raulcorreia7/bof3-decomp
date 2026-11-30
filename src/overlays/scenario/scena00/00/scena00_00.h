@@ -103,9 +103,9 @@ ASSERT_SIZE(Scene00OverlayHeader, 8);
 
 /* The scenario line colour, copied from D_801F6C04 and passed to func_801F78EC by value. */
 
-/* The shared table block at 0x801FC980..0x801FCA84, read through several overlapping views: g_SceneActorModeRoutines and its sub-tables at +0x08, +0x1C, +0x2C and +0x54 are state-handler pointer arrays. */
+/* The shared table block at 0x801FC980..0x801FCA84, read through several overlapping views: g_SceneActorModeHandlers and its sub-tables at +0x08, +0x1C, +0x2C and +0x54 are state-handler pointer arrays. */
 typedef struct Scene00Tables {
-    Callback       handlers_00[26]; /* 0x000; g_SceneActorModeRoutines, sub-views at +0x08/+0x1C/+0x2C/+0x54 */
+    Callback       handlers_00[26]; /* 0x000; g_SceneActorModeHandlers, sub-views at +0x08/+0x1C/+0x2C/+0x54 */
     s8             unk_68;          /* 0x068 D_801FC9E8 */
     s8             unk_69;          /* 0x069 D_801FC9E9 */
     u8             pad_6A[2];
@@ -113,7 +113,7 @@ typedef struct Scene00Tables {
     u8             speed[12];       /* 0x070; no static reader */
     Callback       unk_7C[4];       /* 0x07C Scene_RunFrame, Scene_DispatchActor, Scene_TestStepTrigger, func_801FC8F4 */
     /* 0x8C */ u32 zero;            /* 0x08C; null terminator */
-    Callback       handlers_90[15]; /* 0x090 g_SceneFrameRoutines; g_SceneStateRoutines at +0x0C */
+    Callback       handlers_90[15]; /* 0x090 g_SceneFrameHandlers; g_SceneStateHandlers at +0x0C */
     u8             table_CC[16];    /* 0x0CC D_801FCA4C */
     u8             table_DC[8];     /* 0x0DC D_801FCA5C */
     u8             pairs[16][2];    /* 0x0E4 D_801FCA64/D_801FCA65 */
@@ -155,9 +155,9 @@ extern s32               D_801468A4;
 extern u32               D_80147B28;
 extern RGBU8             D_801F6C04;
 /* D_801FC980 */
-extern Callback          g_SceneActorModeRoutines[];
+extern Callback          g_SceneActorModeHandlers[];
 /* D_801FC988 */
-extern Callback          g_SceneActorStepRoutines[];
+extern Callback          g_SceneActorStepHandlers[];
 extern Callback          D_801FC99C[];
 extern Callback          D_801FC9AC[];
 extern Callback          D_801FC9D4[];
@@ -165,9 +165,9 @@ extern s8                D_801FC9E8;
 extern s8                D_801FC9E9;
 extern s8                D_801FC9EC[];
 /* D_801FCA10 */
-extern Callback          g_SceneFrameRoutines[];
+extern Callback          g_SceneFrameHandlers[];
 /* D_801FCA1C */
-extern Callback          g_SceneStateRoutines[];
+extern Callback          g_SceneStateHandlers[];
 extern u8                D_801FCA4C[];
 extern u8                D_801FCA5C[];
 extern u8                D_801FCA64[];

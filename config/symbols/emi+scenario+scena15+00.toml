@@ -52,7 +52,7 @@ Scene_SetPartyRyuAdultNinaAdultGarr = { addr = 0x801FE4CC, type = "func", source
 Scene_SetPartyRyuAdultNinaAdultRei = { addr = 0x801FE520, type = "func", source = "Streams the EMI family for adult Ryu, adult Nina and Rei, empties g_Game.party_size, joins the three with Party_MemberJoin and restages the party palettes." }
 Scene_ModeIdle_801FE574 = { addr = 0x801FE574, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 g_SceneEntityDispatch = { addr = 0x801FE57C, source = "scenario entity dispatch table" }
-g_SceneActorModeRoutines = { addr = 0x801FE590, source = "table Scene_RunActorMode dispatches by its mode, step or sub-step index" }
-g_SceneFrameRoutines = { addr = 0x801FE66C, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
-g_SceneStateRoutines = { addr = 0x801FE678, source = "table of Scene_ModeRun" }
+g_SceneActorModeHandlers = { addr = 0x801FE590, source = "table Scene_RunActorMode dispatches by its mode, step or sub-step index" }
+g_SceneFrameHandlers = { addr = 0x801FE66C, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
+g_SceneStateHandlers = { addr = 0x801FE678, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801FE6EC, source = "scenario actor dispatch table" }

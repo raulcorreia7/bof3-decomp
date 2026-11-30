@@ -23,7 +23,7 @@ s32  func_801FDC6C(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link);
 
 /* D_801FE57C */
 /* D_801FE590 */
-extern Callback g_SceneActorModeRoutines[];
+extern Callback g_SceneActorModeHandlers[];
 extern Callback D_801FE5A0[];
 extern Callback D_801FE5B0[];
 extern Callback D_801FE5C0[];
@@ -60,9 +60,9 @@ void            func_801F97CC(WorldPos* pos, s32* arg);
 void            func_801F9A20(WorldPos* pos, s32* vx);
 extern Callback D_801FE5CC[];
 /* D_801FE66C */
-extern Callback g_SceneFrameRoutines[];
+extern Callback g_SceneFrameHandlers[];
 /* D_801FE678 */
-extern Callback g_SceneStateRoutines[];
+extern Callback g_SceneStateHandlers[];
 extern s8       D_801FE6E8[];
 /* D_801FE6EC */
 void            func_801F83AC(Vec2U16* out);

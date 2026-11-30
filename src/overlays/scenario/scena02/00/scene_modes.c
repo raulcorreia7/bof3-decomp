@@ -237,7 +237,7 @@ MATCH void Scene_ModeEnterArea(void) {
 
 /* func_801F7A60 */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateRoutines, g_ScenarioState.state_04);
+    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
 MATCH void func_801F7A9C(void) {
