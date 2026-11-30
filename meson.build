@@ -1,25 +1,15 @@
 project('rebof3', version: '0.1.0', meson_version: '>=1.3.0')
 
-# The 428 PSX images, byte-for-byte, with the period toolchain.
+# The PSX images, byte-for-byte, with the period toolchain (docs/toolchain.md#commands).
 #
-#   meson setup build/meson
-#   meson compile -C build/meson            # every image
-#   meson compile -C build/meson check      # every image against its retail SHA-1
-#
-# tools/split.py runs at configure time. It splits the stale targets, writes each image's
-# link script into build/ld and prints the build graph: the objects of every image and how
-# each is made. Meson regenerates when a file that decides that graph changes.
-#
-# Without the extracted disc or the compiler toolchain, setup still works and offers
-# only the targets that need neither.
-
+# tools/split.py runs at configure time: it splits the stale targets, writes each image's
+# link script into build/ld and prints the build graph. Without the disc or the compiler,
+# setup still works and offers only the targets that need neither.
 
 fs = import('fs')
 root = meson.project_source_root()
 bld = meson.project_build_root()
 tools = root / 'tools'
-# The generated text files the tools read back: headers.txt, hand.txt, plain-flags.txt,
-# images.sha1, compile_commands.json, cflags.txt and asflags.txt.
 emit_dir = bld / 'tools/build/emit'
 
 sh = find_program('sh')
@@ -197,6 +187,9 @@ if have_compiler
   # The list of headers at configure time; the script notices a header added since.
   configure_file(input: 'tools/build/emit/text.in', output: 'headers.txt',
     configuration: configuration_data({'TEXT': '\n'.join(headers)}))
+  run_target('check-headers',
+    command: [tools / 'check_configured.sh', 'headers', bld / 'headers.txt'],
+    depends: probes)
 
   cdb_root = root.replace('\\', '\\\\').replace('"', '\\"')
   cdb_flags = []
@@ -400,22 +393,12 @@ else
   test('tools', sh, args: ['-c', 'echo "pytest is missing: run tools/setup.sh --dev, then meson setup --reconfigure build/meson" >&2; exit 1'])
 endif
 
-if have_compiler
-  run_target('check-headers',
-    command: [tools / 'check_configured.sh', 'headers', bld / 'headers.txt'],
-    depends: probes)
-endif
-
 if have_game
   run_target('check',
     command: [sh, '-c', '"$2" hand "$3" && sha1sum --quiet -c "$0" && echo "check: $1 images match"',
               emit_dir / 'images.sha1', checksums.length().to_string(),
               tools / 'check_configured.sh', bld / 'hand.txt'],
     depends: image_bins)
-endif
-
-
-if have_game
   check_sums = configuration_data()
   check_sums.set('TEXT', '\n'.join(checksums))
   cdb = configuration_data()
