@@ -34,14 +34,12 @@ MATCH void UI_SpriteDraw(s16 x, s16 y, u8 sprite_id, u8 flags) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 }
 
-MATCH void UI_SpriteDrawRun(s16 base_x, s16 base_y, const u8* record_table, u8 flags) {
-    s16       x;
-    s16       y;
-    u16       shift;
-    u8        id;
-    const u8* rec;
-    u8        terminator;
-    int       tpage;
+MATCH void UI_SpriteDrawRun(s16 base_x, s16 base_y, const SpriteRunPart* run, u8 flags) {
+    s16 x;
+    s16 y;
+    u16 shift;
+    u8  id;
+    int tpage;
 
     tpage = 832;
     if (!(flags & 0x1)) {
@@ -50,21 +48,17 @@ MATCH void UI_SpriteDrawRun(s16 base_x, s16 base_y, const u8* record_table, u8 f
     shift = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, tpage, 256);
     GFX_AddDrawMode(shift);
 
-    id = record_table[2];
+    id = run->sprite_id;
     if (id == GAME_NONE) {
         return;
     }
-    terminator = 0xFF;
-    rec        = record_table + 2;
     for (;;) {
-        shift = 0x15;
-        x     = base_x + ((record_table[0] << 24) >> shift);
-        y     = base_y + ((rec[-1] << 24) >> shift);
+        x = base_x + (run->dx << 3);
+        y = base_y + (run->dy << 3);
         UI_SpriteDraw(x, y, id, flags);
-        rec += 3;
-        id = rec[0];
-        record_table += 3;
-        if (id == terminator) {
+        run++;
+        id = run->sprite_id;
+        if (id == SPRITE_RUN_END) {
             break;
         }
     }

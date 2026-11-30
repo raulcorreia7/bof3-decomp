@@ -511,7 +511,7 @@ MATCH static void func_801EA1F0(MenuPanelTask* task) {
     u32 color;
     UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 101, (D_801ED560[task->v.sort.list][0] * 16) + 25, 0, g_WindowStyle);
     UI_TextDraw((task->pos.vx + 39), (task->pos.vy + 7), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)D_801ED534[0]);
-    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, D_801ED468, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, g_MenuSortWindowHeader, UI_SPRITE_ALT_PAGE);
     group_index = task->v.sort.list;
     i           = 0;
     if (D_801ED560[group_index][0] != 0) {
@@ -529,14 +529,14 @@ MATCH static void func_801EA1F0(MenuPanelTask* task) {
                 row = i * 0x10 + 0x1A;
                 UI_TextDraw((task->pos.vx + 7), (task->pos.vy + row), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)color);
             }
-            UI_SpriteDrawRun(task->pos.vx, (task->pos.vy + (i * 2 + 3) * 8), D_801ED48C, UI_SPRITE_ALT_PAGE);
-            UI_SpriteDrawRun(task->pos.vx, (task->pos.vy + (i * 2 + 4) * 8), D_801ED48C, UI_SPRITE_ALT_PAGE);
+            UI_SpriteDrawRun(task->pos.vx, (task->pos.vy + (i * 2 + 3) * 8), g_MenuSortRowFrame, UI_SPRITE_ALT_PAGE);
+            UI_SpriteDrawRun(task->pos.vx, (task->pos.vy + (i * 2 + 4) * 8), g_MenuSortRowFrame, UI_SPRITE_ALT_PAGE);
             group_index = task->v.sort.list;
             i++;
         } while (i < D_801ED560[group_index][0]);
     }
     row = i * 0x10 + 0x18;
-    UI_SpriteDrawRun(task->pos.vx, (task->pos.vy + row), D_801ED498, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun(task->pos.vx, (task->pos.vy + row), g_MenuSortWindowFooter, UI_SPRITE_ALT_PAGE);
 }
 
 /* func_801EA50C */
