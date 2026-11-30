@@ -176,7 +176,7 @@ typedef struct MenuPanelGrow {
 ASSERT_SIZE(MenuPanelGrow, 0xc);
 
 typedef struct MenuPanelMessage {
-    u16 id; /* 0x10 the message the bar draws, 0 for none */
+    s16 id; /* 0x10 the message the bar draws, 0 for none; the bars read it signed */
     u16 w;  /* 0x12 the bar's width */
 } MenuPanelMessage;
 
