@@ -2,10 +2,6 @@
 #include "scena09_00.h"
 #include "sys/exe.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F9498 */
 MATCH void Scene_HiddenFactoryPart1Run(void) {
     u8* game_state_index;
@@ -360,10 +356,6 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FA08C */
 MATCH void Scene_HiddenFactoryPart2Run(void) {
     u8* step = &g_ScenarioState.step;
@@ -400,10 +392,6 @@ MATCH void Scene_HiddenFactoryPart2Run(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801FA1F0 */
 MATCH void Scene_HiddenFactoryPart3Run(void) {

@@ -3,10 +3,6 @@
 #include "area/map.h"
 #include "menu/save_data.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801F6FE0(void) {
     /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
     u32 index;
@@ -227,10 +223,6 @@ MATCH void Scene_ModeRun(void) {
 MATCH void Scene_ModeIdle(void) {
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801F7BA0(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -340,10 +332,6 @@ MATCH void func_801F7BA0(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801F7FB8(void) {
     u8* char_slots;
@@ -578,10 +566,6 @@ MATCH void func_801F7FB8(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801F8800(u8 amount) {
     s32 step;

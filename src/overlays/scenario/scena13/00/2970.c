@@ -1,10 +1,6 @@
 /* scena13: one object of the overlay link; its role is not known yet. */
 #include "scena13_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801F9570(void) {
     u8* state;
 
@@ -124,10 +120,6 @@ MATCH void func_801F9570(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801F9A44(void) {
     u8   index;
@@ -265,10 +257,6 @@ MATCH void func_801F9A44(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801F9E70(u16 phase) {
     s16 volume;

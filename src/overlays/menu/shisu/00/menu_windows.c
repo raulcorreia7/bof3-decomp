@@ -1,9 +1,5 @@
 #include "shisu_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801D2ADC(void) {
     u8  saved[3];
     s8  shade;

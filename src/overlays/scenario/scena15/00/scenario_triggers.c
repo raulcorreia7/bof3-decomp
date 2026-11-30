@@ -1,10 +1,6 @@
 /* scena15: scenario triggers. */
 #include "scena15_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* Scene 15's step script: the rooftop approach, the battle and the world-map return. */
 MATCH void func_801FCBAC(void) {
     u8 slot;
@@ -469,10 +465,6 @@ MATCH void func_801FCBAC(void) {
     }
     func_801FDC10(D_801FE754);
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FDB84(void) {
     if (D_801FE74C == 0) {

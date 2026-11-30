@@ -3,10 +3,6 @@
 #include "area/map.h"
 #include "sys/exe.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* Word 1 of the overlay's secondary-state handler run: the step sequence of primary state 7. */
 MATCH void func_801FA7DC(void) {
     switch (g_ScenarioState.step) {
@@ -203,10 +199,6 @@ MATCH void func_801FA7DC(void) {
     g_ScenarioState.step     = 0;
     g_ScenarioState.state_04 = 0;
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* Scene 12 area entry: picks the join message by cell and character, and sets the party flag. */
 MATCH void func_801FAE04(void) {
@@ -496,10 +488,6 @@ MATCH void func_801FAE04(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* The party's walk to the Wyndia balcony, the bridge scene and the world-map return. */
 MATCH void func_801FB864(void) {
     u8 slot;
@@ -761,10 +749,6 @@ MATCH void func_801FB864(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
 MATCH void func_801FC5B4(void) {
@@ -867,10 +851,6 @@ MATCH s8 Scene_Scenario12TestArriveTrigger(s32 y) {
     return 0;
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* Starts the scene script for the trigger cell at (x, y) in the current area; returns 1 when one starts. */
 /* func_801FC890 */
 MATCH s8 Scene_Scenario12TestStepTrigger(s32 x, s32 y) {
@@ -943,10 +923,6 @@ MATCH s8 Scene_Scenario12TestStepTrigger(s32 x, s32 y) {
     return 0;
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FCC54 */
 MATCH s8 Scene_Scenario12TestCellTrigger(s32 x, s32 y) {
     SCENE_PROBE_POSITION(D_801FD228, 4, D_801FD23C);
@@ -987,10 +963,6 @@ MATCH s32 func_801FCD58(void) {
     }
     return -1;
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 #include "overlays/scenario/shared/Scene_JoinAdultNinaMomo.h"
 

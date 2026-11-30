@@ -4,10 +4,6 @@
 #include "menu/gameui.h"
 #include "menu/message_ids.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
 /* func_801F97C0 */
 MATCH void Scene_BeydTrainingRun(void) {

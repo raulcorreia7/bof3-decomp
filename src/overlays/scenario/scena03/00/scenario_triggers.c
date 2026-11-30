@@ -135,10 +135,6 @@ MATCH void func_801FB268(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801FB8A4(void) {
     u8 slot;
 
@@ -379,10 +375,6 @@ MATCH void func_801FB8A4(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH s32 func_801FC1D0(s32 member_index) {
     s32    actor_index;

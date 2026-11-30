@@ -4,10 +4,6 @@
 
 #include "shared/Area_DrawScreenTint.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
 /* func_801F6F7C */
@@ -1143,10 +1139,6 @@ MATCH void Scene_ModeRun(void) {
 MATCH void Scene_ModeIdle(void) {
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801FA9DC(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -1257,10 +1249,6 @@ MATCH void func_801FA9DC(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801FADFC(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -1293,10 +1281,6 @@ MATCH void func_801FADFC(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FAFA8(void) {
     u8* vars;

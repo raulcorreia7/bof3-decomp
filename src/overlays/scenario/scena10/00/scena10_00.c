@@ -1,10 +1,6 @@
 /* scena10: one source file; the bytes show no boundary inside this image. */
 #include "scena10_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
 MATCH void func_801F6FAC(void) {
@@ -577,10 +573,6 @@ MATCH void func_801F86D8(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* Step script: the cutscene actors, timers and music cues that end with scene flag 8. */
 MATCH void func_801F8C00(void) {
     switch (g_ScenarioState.step) {
@@ -853,10 +845,6 @@ MATCH void func_801F8C00(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* Step script: camera-actor cuts, the scene messages and the stream that end with scene flags 0xA and 0xB. */
 MATCH void func_801F95B8(void) {
     s16 message;
@@ -1038,20 +1026,12 @@ MATCH void func_801F95B8(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801F9FC4(void) {
     g_ScratchPad.cells.halves[0] = Actor_FindFreeField();
     if (g_ScratchPad.cells.halves[0] != 255) {
         Actor_SpawnFromRecord(D_801FE938);
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* The scene's opening message handshake, its spawned actors and the map transition. */
 MATCH void func_801FA010(void) {
@@ -1211,10 +1191,6 @@ step_zero:
     g_ScenarioState.step = 0;
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH u8 func_801FA5EC(void) {
     u8 i;
     u8 count;
@@ -1234,10 +1210,6 @@ MATCH s32 func_801FA644(void) {
     }
     return 0;
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FA6BC(void) {
     switch (g_ScenarioState.step) {
@@ -1310,10 +1282,6 @@ MATCH void func_801FA6BC(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* Scene 10's step script: one case per g_ScenarioState.step. */
 MATCH void func_801FA98C(void) {
@@ -1903,10 +1871,6 @@ MATCH void func_801FA98C(void) {
     func_801FC220();
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801FC220(void) {
     if (D_801FE9DC != 0) {
         s8 step                  = D_801FE94C[g_FrameCount & 0x3];
@@ -1914,10 +1878,6 @@ MATCH void func_801FC220(void) {
         g_AreaCameraOffsetY += step * 4;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FC280(void) {
     u8 i;
@@ -2057,10 +2017,6 @@ MATCH void func_801FC280(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801FC830(void) {
     if (g_ScenarioState.step == 1) {
         if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -2081,10 +2037,6 @@ MATCH void func_801FC8A0(void) {
         g_ScenarioState.step     = 0;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FC900(void) {
     u16* timer;
@@ -2148,10 +2100,6 @@ MATCH void func_801FC900(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FCD80(void) {
     u8 slot;

@@ -7,10 +7,6 @@
 #include "engine/area/collision/collision.h"
 #include "engine/sound/sound.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801FC21C(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -73,10 +69,6 @@ MATCH void func_801FC21C(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* Scene 08 step script: the balcony scene, the party transition and the return to the world map. */
 MATCH void func_801FC45C(void) {
@@ -310,10 +302,6 @@ MATCH void func_801FC45C(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801FD07C(void) {
     s16* counter;
     s32  first;
@@ -341,10 +329,6 @@ MATCH void func_801FD07C(void) {
     Actor_SpawnPartyFromRecord(D_801FE9A0 + 0x10);
     Script_Begin(0x36, 0);
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FD1A4(void) {
     SpawnedActor* record;
@@ -430,10 +414,6 @@ MATCH void func_801FD1A4(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801FD400(void) {
     u8 slot;
 
@@ -482,10 +462,6 @@ MATCH void func_801FD400(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* Step script: the party loads, the Rei collapse cutscene, the scripted battle and the chapter advance. */
 MATCH void func_801FD704(void) {
@@ -721,10 +697,6 @@ MATCH void func_801FD704(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FDF84(void) {
     g_Characters[CHAR_INDEX_REI].exp += 10000;

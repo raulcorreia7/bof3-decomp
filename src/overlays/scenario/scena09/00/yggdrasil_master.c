@@ -2,10 +2,6 @@
 #include "scena09_00.h"
 #include "menu/gameui.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F8504 */
 MATCH void Scene_YggdrasilMasterPart1Run(void) {
     switch (g_ScenarioState.step) {
@@ -78,10 +74,6 @@ MATCH void Scene_YggdrasilMasterPart1Run(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801F8770 */
 MATCH void Scene_YggdrasilMasterPart2Run(void) {
@@ -197,10 +189,6 @@ MATCH void Scene_YggdrasilMasterPart2Run(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801F8D30 */
 MATCH void Scene_YggdrasilMasterPart3Run(void) {
@@ -358,10 +346,6 @@ MATCH void Scene_YggdrasilMasterPart3Run(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801F9354 */
 MATCH void Scene_YggdrasilMasterPart4Run(void) {

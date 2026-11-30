@@ -1,10 +1,6 @@
 /* scena15: character swap. */
 #include "scena15_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* Step script: the cutscene that swaps the party's loaded character, then the area changes that follow it. */
 /* func_801FB788 */
 MATCH void Scene_CharacterSwapRun(void) {
@@ -235,10 +231,6 @@ MATCH void Scene_CharacterSwapRun(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FC100(void) {
     u8 i;

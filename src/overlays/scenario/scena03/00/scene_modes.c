@@ -3,10 +3,6 @@
 #include "area/map.h"
 #include "common/palette_fades.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void Scene_FreePaletteFades(void) {
     ACTOR_FREE_PALETTE_FADES();
 }
@@ -524,10 +520,6 @@ MATCH void Scene_ModeRun(void) {
 MATCH void Scene_ModeIdle(void) {
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801F9338(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -636,10 +628,6 @@ MATCH void func_801F9338(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801F97F8(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -656,10 +644,6 @@ MATCH void func_801F97F8(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801F9880(void) {
     u8 slot;

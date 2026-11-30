@@ -1,10 +1,6 @@
 /* scena13: one object of the overlay link; its role is not known yet. */
 #include "scena13_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* Step script: camera-actor cuts, area changes and scene flags 0x11 to 0x16. */
 MATCH void func_801F9F18(void) {
     switch (g_ScenarioState.step) {

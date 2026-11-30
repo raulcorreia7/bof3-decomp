@@ -2,10 +2,6 @@
 #include "scena06_00.h"
 #include "sys/exe.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* Step script: party lines, a field actor for Ryu in the party, then scripted battle 0x1C. */
 /* func_801FB30C */
 MATCH void Scene_Battle28Part1Run(void) {
@@ -208,10 +204,6 @@ MATCH void func_801FBC88(void) {
     g_GameStateIndex     = 2;
     g_ScenarioState.step = 0xC;
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801FBD88 */
 MATCH void Scene_Battle28Part2Run(void) {

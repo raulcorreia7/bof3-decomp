@@ -7,10 +7,6 @@
 #include "menu/gameui.h"
 #include "psx/mem.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
 /* func_801F6F8C */
@@ -1201,10 +1197,6 @@ MATCH void Scene_ModeRun(void) {
 MATCH void Scene_ModeIdle(void) {
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801FABA0(void) {
     SpawnedActor* actor;
     SpawnedActor* spawned;
@@ -1348,10 +1340,6 @@ MATCH void func_801FABA0(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FB168(void) {
     u8* step;

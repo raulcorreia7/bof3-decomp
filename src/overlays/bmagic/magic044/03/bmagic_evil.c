@@ -1,8 +1,5 @@
 /* magic044: code that recurs in other battle magic overlays. */
 #include "magic044_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801F0478(void) {
     SYS_DISPATCH_BYTE(D_801F0A2C, SELF(PartyMember)->header.step);

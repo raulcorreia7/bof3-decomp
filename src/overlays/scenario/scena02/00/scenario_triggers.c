@@ -2,10 +2,6 @@
 #include "scena02_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801FB6C4(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -48,10 +44,6 @@ MATCH void func_801FB6C4(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FB868(void) {
     switch (g_ScenarioState.step) {
@@ -196,10 +188,6 @@ MATCH void func_801FB868(void) {
 #include "shared/etc.h"
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801FBC6C(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -332,10 +320,6 @@ reset:
 }
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FBF24(void) {
     u8* state;

@@ -1,8 +1,5 @@
 /* magic082: code that recurs in other battle magic overlays. */
 #include "magic082_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* Draws a semi-transparent disc of the given radius round the effect's screen point as eight shaded triangles, bright at the centre and dark at the rim. */
 /* Sets the battle magic x position in fixed point. */

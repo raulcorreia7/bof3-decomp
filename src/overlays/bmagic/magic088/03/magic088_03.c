@@ -1,8 +1,5 @@
 /* magic088: one source file; the bytes show no boundary inside this image. */
 #include "magic088_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 #include "overlays/bmagic/shared/func_801EEC20.h"
 

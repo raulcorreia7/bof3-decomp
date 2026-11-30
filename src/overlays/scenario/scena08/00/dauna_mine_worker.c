@@ -2,10 +2,6 @@
 #include "scena08_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FB8A0 */
 MATCH void Scene_DaunaMineWorkerPart1Run(void) {
     switch (g_ScenarioState.step) {
@@ -53,10 +49,6 @@ MATCH void Scene_DaunaMineWorkerPart1Run(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801FBA70 */
 MATCH void Scene_DaunaMineWorkerPart2Run(void) {

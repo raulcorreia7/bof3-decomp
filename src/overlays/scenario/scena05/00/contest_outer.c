@@ -4,10 +4,6 @@
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F8564 */
 MATCH void Scene_ContestOuterPart1Run(void) {
     switch (g_ScenarioState.step) {
@@ -78,10 +74,6 @@ MATCH void Scene_ContestOuterPart1Run(void) {
 }
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801F87C4 */
 MATCH void Scene_ContestOuterPart2Run(void) {
@@ -231,10 +223,6 @@ MATCH void Scene_ContestOuterPart2Run(void) {
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F8B94 */
 MATCH void Scene_ContestOuterPart3Run(void) {
     if (g_ScenarioState.step == 0) {
@@ -268,10 +256,6 @@ MATCH void Scene_ContestOuterPart4Run(void) {
 }
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801F8CAC */
 MATCH void Scene_ContestOuterPart5Run(void) {
@@ -326,10 +310,6 @@ MATCH void Scene_ContestOuterPart5Run(void) {
 }
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801F8EB0 */
 MATCH void Scene_ContestOuterPart6Run(void) {
@@ -403,10 +383,6 @@ MATCH void Scene_ContestOuterPart6Run(void) {
 }
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801F9148 */
 MATCH void Scene_ContestOuterPart7Run(void) {

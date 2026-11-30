@@ -1,10 +1,6 @@
 /* scena06: one object of the overlay link; its role is not known yet. */
 #include "scena06_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801FA8EC(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -74,10 +70,6 @@ MATCH void func_801FA8EC(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
 MATCH void func_801FAB08(void) {
@@ -221,10 +213,6 @@ MATCH void func_801FAB08(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FB014(void) {
     SpawnedActor* actor;

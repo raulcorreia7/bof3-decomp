@@ -1,8 +1,5 @@
 /* The start menu panels: character, zenny, play time, icons, title, stats, equipment and message. */
 #include "start_08.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801E8D14 */
 MATCH void Menu_RunStartPanel(void) {

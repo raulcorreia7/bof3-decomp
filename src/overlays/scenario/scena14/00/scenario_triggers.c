@@ -2,10 +2,6 @@
 #include "scena14_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801F9320(void) {
     u16*          timer;
     u8            slot;
@@ -157,10 +153,6 @@ MATCH void func_801F9320(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* Spawns an actor of type 0x94 into the free g_SpawnedActors slot D_801FC4C0. */
 #define SCENE_SPAWN_SLOT_ACTOR()                         \
@@ -581,10 +573,6 @@ MATCH void func_801F9834(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH u16 func_801FA904(u8* tags, u16* messages) {
     u8 i;
     u8 j;
@@ -602,10 +590,6 @@ MATCH u16 func_801FA904(u8* tags, u16* messages) {
     }
     return MESSAGE_NONE;
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* Spawns the actor of `actor_type` on the ground at (TO_COORD_HALF(28), TO_COORD_HALF(38)). */
 #define SCENE_SPAWN_ON_GROUND(actor_type)                                                                       \
@@ -844,10 +828,6 @@ MATCH void func_801FA9C8(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FB374(void) {
 }

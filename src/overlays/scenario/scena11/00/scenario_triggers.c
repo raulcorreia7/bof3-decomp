@@ -2,10 +2,6 @@
 #include "scena11_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801F9184(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -456,10 +452,6 @@ MATCH void func_801F9184(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801FA3A4(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -522,15 +514,7 @@ MATCH void func_801FA3A4(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801FA5F8 */
 MATCH void Scene_ModeIdle_801FA5F8(void) {

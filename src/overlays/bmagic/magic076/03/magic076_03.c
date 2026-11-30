@@ -1,8 +1,5 @@
 /* magic076: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic076_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801EEC28(void) {
     StepRoutines6 handlers;

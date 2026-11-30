@@ -2,10 +2,6 @@
 #include "scena11_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F8B84 */
 MATCH void Scene_ParchPart1Run(void) {
     switch (g_ScenarioState.step) {
@@ -227,10 +223,6 @@ MATCH void Scene_ParchPart1Run(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801F917C */
 MATCH void Scene_ModeIdle_801F917C(void) {

@@ -6,10 +6,6 @@
 #include "overlays/area/shared/Area_DrawDimQuad.h"
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FA844 */
 MATCH void Scene_CedarWoodsHousePart1Run(void) {
     switch (g_ScenarioState.step) {
@@ -308,10 +304,6 @@ MATCH void Scene_CedarWoodsHousePart1Run(void) {
 #include "overlays/area/shared/Area_DrawDimQuad.h"
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FB218 */
 MATCH void Scene_CedarWoodsHousePart2Run(void) {
     switch (g_ScenarioState.step) {
@@ -420,10 +412,6 @@ MATCH void Scene_CedarWoodsHousePart2Run(void) {
 
 #include "overlays/area/shared/Area_DrawDimQuad.h"
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801FB5BC */
 MATCH void Scene_CedarWoodsHousePart3Run(void) {
@@ -547,10 +535,6 @@ MATCH void Scene_CedarWoodsHousePart3Run(void) {
 #include "shared/etc.h"
 #include "overlays/area/shared/Area_DrawDimQuad.h"
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801FBB1C */
 MATCH void Scene_CedarWoodsHousePart4Run(void) {

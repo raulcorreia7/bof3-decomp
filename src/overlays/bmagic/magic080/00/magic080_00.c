@@ -1,8 +1,5 @@
 /* magic080: one source file; the bytes show no boundary inside this image. */
 #include "magic080_00.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 void BMagic_RecallRun(void);
 void BMagic_RecallStart(void);

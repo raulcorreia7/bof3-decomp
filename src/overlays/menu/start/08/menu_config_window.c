@@ -1,8 +1,5 @@
 /* The config window: frame, option rows, labels, the button rows and their captions. */
 #include "start_08.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 #include "sys/actor.h"
 
 MATCH void func_801E2668(s32 icon_type, s32 icon_x, s32 icon_y) {

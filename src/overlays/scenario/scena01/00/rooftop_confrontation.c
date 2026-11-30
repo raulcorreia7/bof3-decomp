@@ -5,10 +5,6 @@
 #include "overlays/area/shared/Area_DrawDimQuad.h"
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* The Wyndia rooftop confrontation: the shop hand-off, the party-size choice and the escape route. */
 /* func_801FA24C */
 MATCH void Scene_RooftopConfrontationRun(void) {

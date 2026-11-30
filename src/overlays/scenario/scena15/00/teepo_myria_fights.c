@@ -1,10 +1,6 @@
 /* scena15: teepo myria fights. */
 #include "scena15_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FC1D8 */
 MATCH void Scene_TeepoMyriaFightsRun(void) {
     u8* state;
@@ -235,10 +231,6 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FCA3C(u32 mode) {
     u8  row;

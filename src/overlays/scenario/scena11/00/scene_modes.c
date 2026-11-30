@@ -2,10 +2,6 @@
 #include "scena11_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801F70BC(void) {
     u8* entity;
 
@@ -70,10 +66,6 @@ MATCH void Scene_ModeStart(void) {
     g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
     D_80146872      = 1;
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801F72E4 */
 MATCH void Scene_ModeEnterArea(void) {
@@ -244,10 +236,6 @@ MATCH void Scene_ModeEnterArea(void) {
     }
     g_ScenarioState.mode_02 = 2;
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801F7748 */
 MATCH void Scene_ModeRun(void) {

@@ -2,10 +2,6 @@
 #include "scena03_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FA34C */
 MATCH void Scene_GenmelPart1Run(void) {
     u8 slot;
@@ -195,10 +191,6 @@ MATCH void Scene_GenmelPart1Run(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801FABA8 */
 MATCH void Scene_GenmelPart2Run(void) {

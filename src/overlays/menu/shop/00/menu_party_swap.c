@@ -1,8 +1,5 @@
 /* The port tabs and the party swap: open, pick a member and replace. */
 #include "shop_00.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 #include "area/map.h"
 
 #include "overlays/menu/shared/SAVE_DrawPortTabs.h"

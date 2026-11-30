@@ -1,10 +1,6 @@
 /* scena13: scenario triggers. */
 #include "scena13_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801FA844(void) {
     u8 slot;
 
@@ -207,10 +203,6 @@ MATCH void func_801FA844(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* Draws the area message and fades the palette in over its first 0x20 frames and out over its last 0x20. */
 MATCH void func_801FAFA0(s32 message, u8 frames) {
     u16  elapsed;
@@ -254,10 +246,6 @@ MATCH void Scene_RestorePalette(void) {
     } while (i < 16);
     g_GfxPalettePending = (g_GfxPalettePending + 1u);
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FB1B4(void) {
     u8* progress;
@@ -316,10 +304,6 @@ MATCH void func_801FB1B4(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 

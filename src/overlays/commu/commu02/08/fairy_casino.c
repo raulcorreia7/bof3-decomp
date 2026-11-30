@@ -2,10 +2,6 @@
 #include "overlays/commu/shared/Commu_CursorTriangle.h"
 #include "common/util.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* Slides the zenny and value windows one step; the count reaching 0 ends the step. */
 /* func_801D136C */
 MATCH void FairyCasino_HighLowSlideInWindows(void) {

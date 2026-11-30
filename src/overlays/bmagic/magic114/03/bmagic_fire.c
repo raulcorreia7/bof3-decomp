@@ -1,8 +1,5 @@
 /* magic114: a second object, set off by its own .rodata. */
 #include "magic114_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* One segment of the fan. */
 /* func_801EF280 */

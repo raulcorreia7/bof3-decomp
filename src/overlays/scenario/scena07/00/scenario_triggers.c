@@ -4,10 +4,6 @@
 #include "engine/area/collision/collision.h"
 #include "engine/sound/sound.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* Advances the scene through its messages and actor effects. */
 MATCH void func_801FC2D0(void) {
     SpawnedActor* func_801FD610(u8 mode);
@@ -372,10 +368,6 @@ MATCH void func_801FC2D0(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801FCFB4(void) {
     u8 cam                   = D_801FDE88[g_FrameCount & 0x3];
     g_AreaCameraRefreshCount = 2;
@@ -400,10 +392,6 @@ MATCH void func_801FD000(void) {
         }
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FD0DC(void) {
     switch (g_ScenarioState.step) {
@@ -483,10 +471,6 @@ MATCH void func_801FD0DC(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FD35C(void) {
     u8* timer;

@@ -2,10 +2,6 @@
 #include "scena02_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FA548 */
 MATCH void Scene_BalioSunderPart1Run(void) {
     switch (g_ScenarioState.step) {
@@ -156,10 +152,6 @@ MATCH void Scene_BalioSunderPart1Run(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FAA68 */
 MATCH void Scene_BalioSunderPart2Run(void) {
     switch (g_ScenarioState.step) {
@@ -211,10 +203,6 @@ MATCH void Scene_BalioSunderPart2Run(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801FAC54 */
 MATCH void Scene_BalioSunderPart3Run(void) {
@@ -310,10 +298,6 @@ MATCH void Scene_BalioSunderPart3Run(void) {
 }
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801FB0E8 */
 MATCH void Scene_ModeIdle_801FB0E8(void) {

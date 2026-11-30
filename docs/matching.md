@@ -142,7 +142,7 @@ functions:
 
 1. One `.c` file and one `c` row per block that defines a table function; adjacent blocks without a
    table stay together in a run named after its first function. Copy the unit's preamble (image
-   header, the `#if BOF3_USE_ASM` block) into every file and keep each block's comments.
+   header) into every file and keep each block's comments.
 2. Replace the unit's row with one `c` row per piece at the piece's first function address.
 3. Place each table as above. While the function is `INCLUDE_ASM`, splat pairs the row with the
    function's text and emits the table into the function's asm file; once the function is `MATCH`,

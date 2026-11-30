@@ -2,10 +2,6 @@
 #include "scena06_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FC498 */
 MATCH void Scene_RhapalaCheckpointPart1Run(void) {
     switch (g_ScenarioState.step) {
@@ -85,10 +81,6 @@ MATCH void Scene_RhapalaCheckpointPart1Run(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801FC718 */
 MATCH void Scene_RhapalaCheckpointPart2Run(void) {
@@ -178,10 +170,6 @@ MATCH void Scene_RhapalaCheckpointPart2Run(void) {
 }
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* Give the lead party member a field actor of type 6: claim a free slot and seed its row from the member. */
 MATCH void func_801FCB80(s32 variant) {

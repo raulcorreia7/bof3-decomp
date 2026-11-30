@@ -4,10 +4,6 @@
 #define FAKE_DECL_AREA_SCROLL_TARGET_Y_VOLATILE
 #include "scena13_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
 MATCH void func_801F6EE8(void) {
@@ -384,10 +380,6 @@ MATCH void Scene_ModeRun(void) {
 MATCH void Scene_ModeIdle(void) {
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801F84B8(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -443,10 +435,6 @@ MATCH void func_801F84B8(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801F873C(void) {
     switch (g_ScenarioState.step) {
@@ -554,10 +542,6 @@ MATCH void func_801F873C(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801F8C1C(void) {
     SCENE_START_SCRIPT_PAIR(D_801FBF78);
 }
@@ -565,10 +549,6 @@ MATCH void func_801F8C1C(void) {
 MATCH void func_801F8D0C(void) {
     SCENE_START_SCRIPT_PAIR(D_801FBF98);
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801F8DFC(void) {
     u8* state;

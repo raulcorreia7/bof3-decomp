@@ -4,10 +4,6 @@
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F82F4 */
 MATCH void Scene_ManorAreaPart1Run(void) {
     switch (g_ScenarioState.step) {
@@ -61,10 +57,6 @@ MATCH void Scene_ManorAreaPart1Run(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801F8538 */
 MATCH void Scene_ManorAreaPart2Run(void) {
