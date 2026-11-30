@@ -17,7 +17,8 @@ void                BMagic_DispatchEffectModeAt11(void);
 void                func_801EFCF0(void);
 extern s16          D_801F004E[];
 /* The step handlers the bank-swap runner dispatches. */
-extern Callback     D_801F0078[];
+/* D_801F0078 */
+extern Callback     g_BMagicKyrieMoteRoutines[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect D_801F00A0[];
 #define BMAGIC_EFFECT_SLOTS D_801F00A0

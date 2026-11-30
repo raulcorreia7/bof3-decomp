@@ -154,18 +154,18 @@ MATCH void func_801F9A44(void) {
             if (g_PadStates[0].held & PADLright) {
                 angle += 0x10;
                 *angle_cell = angle;
-                func_801F9E70(angle & 0xFFF);
+                func_801F9E70(angle & ANGLE_MASK);
             } else if (g_PadStates[0].held & PADLleft) {
                 angle -= 0x10;
                 *angle_cell = angle;
-                func_801F9E70(angle & 0xFFF);
+                func_801F9E70(angle & ANGLE_MASK);
             }
             if (g_PadStates[0].pressed & PADRdown) {
                 g_ScenarioState.step = 3;
             }
             break;
         case 3: {
-            u32 turn = D_80147B5C & 0xFFF;
+            u32 turn = D_80147B5C & ANGLE_MASK;
 
             LOH(g_ScratchPad.cells.bytes) = turn;
             if (turn - 0x4A0 < 0x41) {

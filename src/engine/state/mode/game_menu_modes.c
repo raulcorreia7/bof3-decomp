@@ -91,7 +91,7 @@ MATCH void Game_FishingEnd(void) {
     rect.y = (g_GfxBufferIndex * SCREEN_HEIGHT) + 80;
     SetDrawMove((DR_MOVE*)g_GfxPrimCursor, &rect, 0x340, 0x100);
     GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(DR_MOVE));
-    func_801E0BD0();
+    Fishing_RunFrame();
     g_EncounterSteps = 0;
     g_GameStateIndex = GAME_REQUEST_IDLE;
     {
@@ -112,7 +112,7 @@ MATCH void Game_FishingReturn(void) {
     g_AreaWalkFlags |= AREA_WALK_ENTRY_PENDING;
     EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PL);
     while (EMI_IsReady() == 0) {
-        func_801E0C40();
+        Fishing_RunSceneFrame();
         SYS_ThreadWait(1);
     }
     selection = g_SndBGMId;
@@ -121,7 +121,7 @@ MATCH void Game_FishingReturn(void) {
     }
     UI_ModeSet(0);
     while (WINDOW_EFFECT_BUSY()) {
-        func_801E0C40();
+        Fishing_RunSceneFrame();
         SYS_ThreadWait(1);
     }
     Game_RequestAreaChange(*(u16*)&g_GameLastAreaId, *(u32*)&g_GameLastX, *(u32*)&g_GameLastY, FACING_DOWN_RIGHT);

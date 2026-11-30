@@ -9,7 +9,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 MATCH void func_801F70BC(void) {
     u8* entity;
 
-    D_801FAEC0[entity[1]]();
+    g_SceneEntityKindHandlers[entity[1]]();
     g_AreaCameraRefreshCount = 2;
 }
 

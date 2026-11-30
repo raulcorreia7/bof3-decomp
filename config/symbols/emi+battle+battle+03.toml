@@ -53,7 +53,9 @@ g_BattleDamageNumberStepRoutines = { addr = 0x801D0EF4, source = "The damage num
 jtbl_801D0F0C = { addr = 0x801D0F0C, type = "Callback", source = "The switch table of func_801E5CA4: the jump targets of its jr dispatch." }
 g_BattleScreenFlashStepRoutines = { addr = 0x801D0F20, source = "The screen flash effect's three step routines" }
 g_BattleScreenFadeStepRoutines = { addr = 0x801D0F2C, source = "The screen fade effect's three step routines" }
+g_BattleScreenEffectModeStepRoutines = { addr = 0x801D0F38, source = "table of Battle_DispatchScreenEffectMode: the routine its step byte selects" }
 g_BattleAilmentActorStepRoutines = { addr = 0x801D0F44, source = "The ailment actor's five step routines" }
+g_BattleAilmentModeStepRoutines = { addr = 0x801D0F58, source = "table of Battle_DispatchAilmentMode: the routine its step byte selects" }
 g_BattleFormChangeStepRoutines = { addr = 0x801D0F6C, source = "The form change effect's five step routines." }
 g_BattlePanelModeRoutines = { addr = 0x801D0F80, source = "Battle panel update handlers." }
 g_BattlePartyPanelStepRoutines = { addr = 0x801D0FA0, source = "The party panel's three state steps." }

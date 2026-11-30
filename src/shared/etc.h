@@ -21,10 +21,6 @@
 #include <strings.h>
 
 extern s8       D_801448EA[1];
-/* D_801448FC */
-/* D_801448FF */
-/* D_80144900 */
-/* D_80144904 */
 /* The game state the overlay tests. */
 extern u32      D_80145034; /* 0x80145034 */
 extern u32      D_80145038;

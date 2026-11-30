@@ -8,11 +8,16 @@
 
 extern u8       D_800C2744[];
 extern u16      D_800C2750[];
-extern Callback D_800C275C[];
-extern Callback D_800C278C[];
-extern Callback D_800C2798[];
-extern Callback D_800C27A0[];
-extern Callback D_800C27AC[];
+/* D_800C275C */
+extern Callback g_BossModeRoutines[];
+/* D_800C278C */
+extern Callback g_BossStepRoutines[];
+/* D_800C2798 */
+extern Callback g_BossStep2Routines[];
+/* D_800C27A0 */
+extern Callback g_BossEnemyScriptModeRoutines[];
+/* D_800C27AC */
+extern Callback g_BossModeEnemy2Routines[];
 extern Callback D_800C27B4[];
 extern Callback D_800C27D0[];
 

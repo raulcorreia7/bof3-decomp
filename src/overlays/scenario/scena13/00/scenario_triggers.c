@@ -105,7 +105,7 @@ MATCH void func_801FA844(void) {
                 g_ScenarioState.timer_06--;
             } else {
                 g_AreaCameraAngle.vx = -0x2AA;
-                g_AreaCameraAngle.vz = 0x200;
+                g_AreaCameraAngle.vz = ANGLE_45;
                 g_ScriptVars[0]++;
                 UI_ModeSet(1);
                 g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;

@@ -200,7 +200,7 @@ MATCH void func_801FC45C(void) {
                     g_SpawnedActors[D_801FEA6C].type           = 0x13;
                     g_SpawnedActors[D_801FEA6C].camera_angle.x = g_AreaCameraAngle.vx;
                     g_SpawnedActors[D_801FEA6C].camera_angle.y = g_AreaCameraAngle.vy;
-                    g_SpawnedActors[D_801FEA6C].camera_angle.z = 0x200;
+                    g_SpawnedActors[D_801FEA6C].camera_angle.z = ANGLE_45;
                     g_SpawnedActors[D_801FEA6C].layer          = 0x20;
                     g_ScenarioState.step                       = 14;
                 }
@@ -262,7 +262,7 @@ MATCH void func_801FC45C(void) {
                     g_SpawnedActors[D_801FEA6C].type           = 0x13;
                     g_SpawnedActors[D_801FEA6C].camera_angle.x = -0x2AA;
                     g_SpawnedActors[D_801FEA6C].camera_angle.y = g_AreaCameraAngle.vy;
-                    g_SpawnedActors[D_801FEA6C].camera_angle.z = 0x200;
+                    g_SpawnedActors[D_801FEA6C].camera_angle.z = ANGLE_45;
                     g_SpawnedActors[D_801FEA6C].layer          = 0x20;
                     g_ScenarioState.step                       = 24;
                 }

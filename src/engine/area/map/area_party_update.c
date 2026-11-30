@@ -38,7 +38,7 @@ MATCH void func_8015A7E8(void) {
             ctrl = g_PartyActors[i & BYTE_MASK].interaction_flags;
             if ((ctrl & 0x20) != 0) {
                 if ((ctrl & LZ77_CONTROL_LITERAL_FLAG) != 0) {
-                    func_801A17A0((u8*)&g_PartyActors[i & BYTE_MASK].interaction_flags);
+                    Actor_StartMessage((u8*)&g_PartyActors[i & BYTE_MASK].interaction_flags);
                 } else {
                     func_801A18C8((u8*)((i & BYTE_MASK) * ACTOR_SIZE + (u32)base));
                 }

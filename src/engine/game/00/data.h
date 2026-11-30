@@ -136,7 +136,8 @@ extern Offset2             s_EncounterOriginNudges[6];
 extern Pos2                D_801CD778[5];
 extern PartySlot           D_801CD944[3];
 
-s32 func_801A17A0(u8* entry_record);
+/* func_801A17A0 */
+s32 Actor_StartMessage(u8* entry_record);
 u16 func_801ACE9C(s32 index);
 s8  func_801A79A4(s32 handler_x, s32 handler_y);
 

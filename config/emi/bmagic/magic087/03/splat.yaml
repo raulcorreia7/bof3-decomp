@@ -19,7 +19,7 @@ segments:
       - [0x1908, bin, g_BMagicEffectModeRoutines]
       - [0x190C, bin, D_801F050C]
       - [0x1920, bin, D_801F0520]
-      - [0x1930, bin, D_801F0530]
+      - [0x1930, bin, g_BMagicSilenceOrbitRoutines]
       - [0x1940, bin, D_801F0540]
       - [0x1948, bin, D_801F0548]
       - [0x194C, bin, D_801F054C]

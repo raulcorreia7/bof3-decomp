@@ -25,5 +25,5 @@ segments:
     vram: 0x801D078C
     align: 4
     subsegments:
-      - [0x238C, bin, D_801D078C]
+      - [0x238C, bin, g_PlCharMomoRouteModeRoutines]
   - [0x2408]

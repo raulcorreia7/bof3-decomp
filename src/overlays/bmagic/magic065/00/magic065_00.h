@@ -21,7 +21,8 @@ extern EnemyStealRow D_801EB6C8[];
 extern u8            D_801EC2E4;
 extern BattleEffect  D_801EC330[];
 extern StepRoutines4 D_801EEC04;
-extern StepRoutines4 D_801EEC14;
+/* D_801EEC14 */
+extern StepRoutines4 g_BMagicPilferCloneStepRoutines;
 /* The drop chance of each rate index. */
 extern s8            D_801EF508[];
 

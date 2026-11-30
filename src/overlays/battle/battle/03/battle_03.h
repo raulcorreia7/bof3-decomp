@@ -156,7 +156,6 @@ extern u8              D_80145F20[];
 /* One-field views of the same records: the party records (stride 0x140) and the
  * enemy records (stride 0x118), each anchored at the field the retail symbol
  * names. */
-extern u8              D_80145FB1;
 extern u8              D_80145FB2[];
 /* FAKE: Battle_RoundEndStep0Sub0 and Battle_GetActionLock only match with the flags cell as its own volatile word. */
 extern volatile u32    D_80145FB8[][80];
@@ -216,10 +215,12 @@ extern StepRoutines5                   g_BattleDamageNumberStepRoutines;
 extern StepRoutines3                   g_BattleScreenFlashStepRoutines;
 /* D_801D0F2C */
 extern StepRoutines3                   g_BattleScreenFadeStepRoutines;
-extern StepRoutines3                   D_801D0F38;
+/* D_801D0F38 */
+extern StepRoutines3                   g_BattleScreenEffectModeStepRoutines;
 /* D_801D0F44 */
 extern StepRoutines5                   g_BattleAilmentActorStepRoutines;
-extern StepRoutines5                   D_801D0F58;
+/* D_801D0F58 */
+extern StepRoutines5                   g_BattleAilmentModeStepRoutines;
 /* D_801D0F6C */
 extern BattleFormChangeStepRoutines    g_BattleFormChangeStepRoutines;
 /* D_801D0F80 */

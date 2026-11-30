@@ -381,8 +381,8 @@ MATCH void func_801F6368(void) {
 
     x        = g_Game.members[0].pos.x.part.integer - 0x25;
     y        = g_Game.members[0].pos.y.part.integer - 0x2D;
-    centre_x = FIXED_MUL((x - y), rcos(0x200)) + 0xFA;
-    centre_y = FIXED_MUL((x + y), rcos(0x200)) + 0xAF;
+    centre_x = FIXED_MUL((x - y), rcos(ANGLE_45)) + 0xFA;
+    centre_y = FIXED_MUL((x + y), rcos(ANGLE_45)) + 0xAF;
 
     tpage = getTPage(0, 1, 896, 256);
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, tpage);

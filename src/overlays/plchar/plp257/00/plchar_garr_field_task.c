@@ -9,7 +9,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801CE610 */
 MATCH void PlChar_RunGarrFieldTaskMode(void) {
-    SYS_DISPATCH_TASK(D_801CFEE8, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharGarrFieldTaskModeRoutines, 2, g_Self);
 }
 
 /* func_801CE654 */
@@ -30,7 +30,7 @@ MATCH void PlChar_RunGarrFieldTask(void) {
 
 /* func_801CEBFC */
 MATCH void PlChar_RunMomoRouteMode(void) {
-    SYS_DISPATCH_TASK(D_801CFEF0, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharMomoRouteModeRoutines, 2, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurn.h"

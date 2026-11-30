@@ -26,7 +26,7 @@ segments:
       - [0x182C, bin, D_801F042C]
       - [0x1834, bin, D_801F0434]
       - [0x183C, bin, D_801F043C]
-      - [0x1840, bin, D_801F0440]
+      - [0x1840, bin, g_BMagicSuddenDeathOrbitRoutines]
       - [0x1854, bin, D_801F0454]
       - [0x1858, bin, D_801F0458]
       - [0x185C, bin, D_801F045C]

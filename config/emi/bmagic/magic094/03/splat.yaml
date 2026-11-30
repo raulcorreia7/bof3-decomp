@@ -18,5 +18,5 @@ segments:
     vram: 0x801EF988
     align: 4
     subsegments:
-      - [0xD88, bin, D_801EF988]
+      - [0xD88, bin, g_BMagicFrostRingTaskRoutines]
   - [0xD98]

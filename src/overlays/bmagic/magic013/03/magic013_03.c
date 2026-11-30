@@ -6,7 +6,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801EEC14 */
 MATCH void BMagic_SnapTask(void) {
-    StepRoutines4 handlers = D_801EEC04;
+    StepRoutines4 handlers = g_BMagicSnapStepRoutines;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;
@@ -72,7 +72,7 @@ MATCH void BMagic_SnapBuff(void) {
 
 /* func_801EF014 */
 MATCH void BMagic_SnapWaveRun(void) {
-    SYS_DISPATCH_BYTE(D_801F03C0, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicSnapWaveRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         func_801EF4F0();
         BMagic_SnapWaveDrawRingA();

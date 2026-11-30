@@ -30,7 +30,7 @@ MATCH void Scene_CaerXhanLiftRun(void) {
             if (g_ScriptVars[0] != 2) {
                 break;
             }
-            if ((u8)Scene_SpawnActor(0x13, -0x2AA, g_AreaCameraAngle.vy, 0x200, 0x98, 0)) {
+            if ((u8)Scene_SpawnActor(0x13, -0x2AA, g_AreaCameraAngle.vy, ANGLE_45, 0x98, 0)) {
                 goto clear_step;
             }
             break;

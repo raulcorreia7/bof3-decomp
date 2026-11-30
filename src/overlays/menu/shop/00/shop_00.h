@@ -809,7 +809,7 @@ void Menu_RetreatPanelX_801E3EB4(void);
 void UI_PanelSlideRight_801E3EF4(void);
 /* func_801E3F34 */
 void Shop_PanelMode14(void);
-void func_801E3F5C(void* panel);
+void func_801E3F5C(MenuPanelTask* panel);
 /* func_801E4224 */
 void Shop_PanelMode15(void);
 /* func_801E4278 */

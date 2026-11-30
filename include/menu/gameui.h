@@ -7,22 +7,26 @@
 #include "engine/input/pad/pad.h"
 #include "sys/sched.h"
 
-/* Script interpreter state; the same 12-byte record in each handler. */
+/* The state of an actor script run: the record at Actor +0x74 and in the party field step. */
 typedef struct ScriptState {
-    u8  flags; /* GameCursorFlags */
-    u8  unk_01;
-    u8  count;
-    u8  script_index; /* 0x03 the row of the area script table to run */
-    u8  move_mode;    /* 0x04 the type of move the script starts; 0 for none */
-    u8  direction;    /* 0x05 the facing the script runs under */
-    u8  pad_06;
-    u8  steps;      /* 0x07 the frames or half cells the started move runs for */
-    s16 message_id; /* 0x08 the message or scenario the script opens; 0xFFFF for none */
-    u16 cursor;
+    /* 0x00 */ u8  flags;          /* ActorInteractionFlags, with bits 6 and 7 used by the move opcodes */
+    /* 0x01 */ u8  wait_timer;     /* the frames the actor waits after its move ends */
+    /* 0x02 */ u8  count;          /* a counter: the repeats a loop has left */
+    /* 0x03 */ u8  script_index;   /* the row of the area script table to run */
+    /* 0x04 */ u8  move_mode;      /* the type of move the script starts; 0 for none */
+    /* 0x05 */ u8  direction;      /* the facing the script runs under */
+    /* 0x06 */ u8  callback_index; /* the scenario callback row; 0xFF for none */
+    /* 0x07 */ u8  steps;          /* the frames or half cells the started move runs for */
+    /* 0x08 */ s16 message_id;     /* the message or scenario the script opens; 0xFFFF for none */
+    /* 0x0A */ u16 cursor;         /* the offset of the opcode in the stream */
 } ScriptState;
 
+ASSERT_OFFSET(ScriptState, wait_timer, 0x01);
+ASSERT_OFFSET(ScriptState, count, 0x02);
+ASSERT_OFFSET(ScriptState, script_index, 0x03);
 ASSERT_OFFSET(ScriptState, move_mode, 0x04);
 ASSERT_OFFSET(ScriptState, direction, 0x05);
+ASSERT_OFFSET(ScriptState, callback_index, 0x06);
 ASSERT_OFFSET(ScriptState, steps, 0x07);
 ASSERT_OFFSET(ScriptState, message_id, 0x08);
 ASSERT_OFFSET(ScriptState, cursor, 0x0A);

@@ -3,7 +3,7 @@
 /* The retail caller loads the fifth argument with lh, so the declaration keeps s16 although the definition names it u16; the low halfword is identical. */
 /* func_801AB8B0 */
 /* Runs one helper-spawn opcode. */
-MATCH s32 Script_OpsRunSpawn(ScriptState* state, u8* table, s32 value) {
+MATCH s32 Script_OpsRunSpawn(ScriptState* state, ScriptStream table, s32 value) {
     switch (table[state->cursor]) {
         case ACTOR_SCRIPT_SPAWN_CLAIM_AT_SCREEN_FIRST:
         case ACTOR_SCRIPT_SPAWN_CLAIM_AT_SCREEN_FIRST + 1:
@@ -11,7 +11,7 @@ MATCH s32 Script_OpsRunSpawn(ScriptState* state, u8* table, s32 value) {
         case ACTOR_SCRIPT_SPAWN_CLAIM_AT_SCREEN_FIRST + 3:
         case ACTOR_SCRIPT_SPAWN_CLAIM_AT_SCREEN_FIRST + 4:
         case ACTOR_SCRIPT_SPAWN_CLAIM_AT_SCREEN_FIRST + 5:
-            SELF(Actor)->param.unk_0B = Actor_ClaimSlot(table[state->cursor] - ACTOR_SCRIPT_SPAWN_CLAIM_AT_SCREEN_FIRST, (s8)table[state->cursor + 1], (s8)table[state->cursor + 2],
+            SELF(Actor)->param.unk_0B = Actor_ClaimSlot(table[state->cursor] - ACTOR_SCRIPT_SPAWN_CLAIM_AT_SCREEN_FIRST, (s8)SCRIPT_ARG8(table, state, 1), (s8)SCRIPT_ARG8(table, state, 2),
                                                         (s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y);
             state->cursor += 2;
             break;
@@ -21,7 +21,7 @@ MATCH s32 Script_OpsRunSpawn(ScriptState* state, u8* table, s32 value) {
         case ACTOR_SCRIPT_SPAWN_AT_ACTOR_FIRST + 3:
         case ACTOR_SCRIPT_SPAWN_AT_ACTOR_FIRST + 4:
         case ACTOR_SCRIPT_SPAWN_AT_ACTOR_FIRST + 5:
-            SELF(Actor)->param.unk_0B = Actor_SpawnHelper(table[state->cursor] - ACTOR_SCRIPT_SPAWN_AT_ACTOR_FIRST, (s8)table[state->cursor + 1], (s8)table[state->cursor + 2],
+            SELF(Actor)->param.unk_0B = Actor_SpawnHelper(table[state->cursor] - ACTOR_SCRIPT_SPAWN_AT_ACTOR_FIRST, (s8)SCRIPT_ARG8(table, state, 1), (s8)SCRIPT_ARG8(table, state, 2),
                                                           SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->pos.z.fixed);
             state->cursor += 2;
             break;

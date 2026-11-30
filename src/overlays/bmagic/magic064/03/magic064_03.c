@@ -263,7 +263,7 @@ MATCH void BMagic_WeretigerEnd(void) {
 MATCH void BMagic_WeretigerChildTask(void) {
     StepRoutines4 table;
 
-    table = D_801EEC40;
+    table = g_BMagicWeretigerChildStepRoutines;
     SYS_DISPATCH_TASK(table.steps, 1, g_Self);
 }
 
@@ -271,7 +271,7 @@ MATCH void BMagic_WeretigerChildTask(void) {
 MATCH void BMagic_WeretigerCopyRun(void) {
     StepRoutines3 handlers;
 
-    handlers = D_801EEC50;
+    handlers = g_BMagicWeretigerCopyStepRoutines;
     handlers.steps[SELF(PartyMember)->header.step]();
     if (SELF(PartyMember)->header.flags) {
         Area_AddGridActor();
@@ -551,7 +551,7 @@ MATCH void BMagic_WeretigerStreakDrawLine(s16 x0, s16 y0, s16 x1, s16 y1) {
 MATCH void BMagic_WeretigerImageRun(void) {
     StepRoutines3 handlers;
 
-    handlers = D_801EEC70;
+    handlers = g_BMagicWeretigerImageStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();

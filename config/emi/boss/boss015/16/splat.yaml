@@ -23,5 +23,5 @@ segments:
       - [0x19C, bin, D_800C199C]
       - [0x1A8, bin, D_800C19A8]
       - [0x1B0, bin, g_BossModeRoutines]
-      - [0x1E0, bin, g_BossEnemyScriptRoutines]
+      - [0x1E0, bin, g_BossEnemyScriptModeRoutines]
   - [0x1EC]

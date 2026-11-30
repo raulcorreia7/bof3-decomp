@@ -265,9 +265,9 @@ MATCH void func_801F34A0(void) {
         quad->clut = getClut(240, 483);
         shade      = g_FrameCount * 512;
         if (i == 0) {
-            angle = shade & 0xFFF;
+            angle = shade & ANGLE_MASK;
         } else {
-            angle = (shade + (i - 1) * 512) & 0xFFF;
+            angle = (shade + (i - 1) * 512) & ANGLE_MASK;
         }
         shade    = rcos(angle);
         quad->b0 = i == 0 ? (u32)i + 128 : (u32)(shade * (i - 1) >> 11) + 128;
@@ -280,9 +280,9 @@ MATCH void func_801F34A0(void) {
         g_ScratchPadVectors[1].vx = g_ScratchPadVectors[3].vx = next * 16;
         angle                                                 = g_FrameCount * 512;
         if (i == 0) {
-            angle &= 0xFFF;
+            angle &= ANGLE_MASK;
         } else {
-            angle = (angle - (i - 1) * 512) & 0xFFF;
+            angle = (angle - (i - 1) * 512) & ANGLE_MASK;
         }
         shade                     = rsin(angle);
         g_ScratchPadVectors[0].vy = i == 0 ? (s16)i : shade * (i - 1) >> 12;

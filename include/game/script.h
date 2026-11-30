@@ -37,6 +37,12 @@ enum {
 
 typedef u8 (*ScriptOpCallback)(u8** cursor);
 
+/* One actor script variable op: the opcode's operand bytes in, the operand length (or -1 to hold the cursor) out. */
+typedef s32 (*ScriptVarOpCallback)(u8* operand);
+
+/* The bytes of one actor script; an opcode and its operands are read at ScriptState.cursor. */
+typedef u8* ScriptStream;
+
 /* The script variable bytes at 0x80146864. */
 extern u8  g_ScriptVars[4];
 /* The same four bytes as one word. */

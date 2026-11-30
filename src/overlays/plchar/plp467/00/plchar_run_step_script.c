@@ -14,7 +14,7 @@ MATCH void func_801CE610(void) {
 
 /* func_801CE620 */
 MATCH void PlChar_RunPecoRouteMode(void) {
-    SYS_DISPATCH_TASK(D_801D03B8, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharPecoRouteModeRoutines, 2, g_Self);
 }
 
 #if BOF3_USE_ASM

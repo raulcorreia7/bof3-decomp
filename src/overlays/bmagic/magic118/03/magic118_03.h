@@ -5,8 +5,10 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern StepRoutines5 D_801EEC04;
-extern Callback      D_801EFCD4[];
+/* D_801EEC04 */
+extern StepRoutines5 g_BMagicBurnStepRoutines;
+/* D_801EFCD4 */
+extern Callback      g_BMagicUpdateBurnSpritesRoutines[];
 
 /* func_801EF194 */
 void BMagic_DrawBurnSprites(void);

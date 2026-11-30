@@ -13,7 +13,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801CF12C */
 MATCH void PlChar_RunTeepoRouteMode(void) {
-    SYS_DISPATCH_TASK(D_801D030C, 2, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharTeepoRouteModeRoutines, 2, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurn.h"

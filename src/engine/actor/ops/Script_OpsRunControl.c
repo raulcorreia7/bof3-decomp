@@ -1,7 +1,7 @@
 #include "engine/game/00/game_00.h"
 
 /* func_801A9944 */
-MATCH u8 Script_OpsRunControl(void* sub, s32 target, u8 value) {
+MATCH u8 Script_OpsRunControl(ScriptState* sub, ScriptStream target, u8 value) {
     u8*    target_bytes;
     u16    next_cursor_e7;
     u16    next_cursor_e8;
@@ -35,9 +35,9 @@ MATCH u8 Script_OpsRunControl(void* sub, s32 target, u8 value) {
     switch (opcode) {
         case ACTOR_SCRIPT_CONTROL_START_SELECTED:
             state->direction = SELF(Actor)->direction;
-            Script_DispatchSelector((target_bytes + state->cursor)[1]);
-            state->message_id = (target_bytes + state->cursor)[2];
-            func_801A17A0((u8*)state);
+            Script_DispatchSelector(SCRIPT_ARG8(target_bytes, state, 1));
+            state->message_id = SCRIPT_ARG8(target_bytes, state, 2);
+            Actor_StartMessage((u8*)state);
             state->flags  = ((state->flags & ~ACTOR_INTERACTION_SCRIPT_REQUEST) | ACTOR_INTERACTION_SCRIPT_PENDING);
             state->cursor = (state->cursor + 2);
             return 0xFFU;
@@ -53,7 +53,7 @@ MATCH u8 Script_OpsRunControl(void* sub, s32 target, u8 value) {
             next_cursor_e0e3  = state->cursor + 1;
             state->cursor     = next_cursor_e0e3;
             state->message_id = *(target_bytes + (next_cursor_e0e3 & HALF_MASK));
-            func_801A17A0((u8*)state);
+            Actor_StartMessage((u8*)state);
             state_flags   = state->flags;
             updated_flags = state_flags & ~ACTOR_INTERACTION_SCRIPT_REQUEST;
             state->flags  = updated_flags;
@@ -89,8 +89,8 @@ MATCH u8 Script_OpsRunControl(void* sub, s32 target, u8 value) {
             return 0xFFU;
         case ACTOR_SCRIPT_CONTROL_RUN_ACTOR:
             target_entry_e9 = target_bytes + state->cursor;
-            if ((Actor_Run(state, ((s8*)target_entry_e9)[1], ((s8*)target_entry_e9)[2], ((target_entry_e9[3] << 8) | target_entry_e9[4]), (s32)(s16)(target_entry_e9[6] | (target_entry_e9[5] << 8)),
-                           (target_bytes + state->cursor)[7], (target_bytes + state->cursor)[8])
+            if ((Actor_Run(state, (s8)SCRIPT_ARG8(target_bytes, state, 1), (s8)SCRIPT_ARG8(target_bytes, state, 2), SCRIPT_ARG16(target_bytes, state, 3),
+                           (s32)(s16)(target_entry_e9[6] | (target_entry_e9[5] << 8)), SCRIPT_ARG8(target_bytes, state, 7), SCRIPT_ARG8(target_bytes, state, 8))
                  << 0x18) != 0) {
                 state->cursor = (state->cursor - 1);
                 result        = 0xFF;
@@ -141,9 +141,9 @@ MATCH u8 Script_OpsRunControl(void* sub, s32 target, u8 value) {
                 target_entry_ea = target_bytes + state->cursor;
                 GFX_PaletteAllocFade((u8*)spad_work_ea, target_entry_ea[1], target_entry_ea[2], target_entry_ea[3], target_entry_ea[4]);
             } else {
-                spad_work_ea->tint.bytes.rgb.r = (target_bytes + state->cursor)[1];
-                SELF(Actor)->tint.bytes.rgb.g  = (target_bytes + state->cursor)[2];
-                SELF(Actor)->tint.bytes.rgb.b  = (target_bytes + state->cursor)[3];
+                spad_work_ea->tint.bytes.rgb.r = SCRIPT_ARG8(target_bytes, state, 1);
+                SELF(Actor)->tint.bytes.rgb.g  = SCRIPT_ARG8(target_bytes, state, 2);
+                SELF(Actor)->tint.bytes.rgb.b  = SCRIPT_ARG8(target_bytes, state, 3);
             }
             next_cursor = state->cursor + 4;
         block_28:

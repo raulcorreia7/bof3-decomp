@@ -21,8 +21,8 @@ MATCH void func_801F2C04(void) {
             g_ScratchPadVectors[i].vz = D_801F32E0[D_801F334C[quad] + i].pos.z;
         }
         for (i = 0; i < 2; i++) {
-            g_ScratchPadVectors[i + 2].vx = D_801F32E0[D_801F334C[quad] + i].pos.x + D_801F3328[D_801F334C[quad] + i].radius * rsin(g_AreaCameraAngle.vz + 0x200) / 4096;
-            g_ScratchPadVectors[i + 2].vy = D_801F32E0[D_801F334C[quad] + i].pos.y + D_801F3328[D_801F334C[quad] + i].radius * rcos(g_AreaCameraAngle.vz + 0x200) / 4096;
+            g_ScratchPadVectors[i + 2].vx = D_801F32E0[D_801F334C[quad] + i].pos.x + D_801F3328[D_801F334C[quad] + i].radius * rsin(g_AreaCameraAngle.vz + ANGLE_45) / 4096;
+            g_ScratchPadVectors[i + 2].vy = D_801F32E0[D_801F334C[quad] + i].pos.y + D_801F3328[D_801F334C[quad] + i].radius * rcos(g_AreaCameraAngle.vz + ANGLE_45) / 4096;
             g_ScratchPadVectors[i + 2].vz = D_801F3328[D_801F334C[quad] + i].z;
         }
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,

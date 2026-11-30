@@ -69,7 +69,7 @@ MATCH void BMagic_TsunamiRings(void) {
 
 /* func_801EEF00 */
 MATCH void BMagic_TsunamiWaveRun(void) {
-    SYS_DISPATCH_BYTE(D_801F006C, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicTsunamiWaveRoutines, SELF(PartyMember)->header.step);
     if (BATTLE_ACTIVE_WORK->param.unk_0B != 0xFF) {
         BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_TsunamiWaveDraw);
     }
@@ -342,8 +342,8 @@ MATCH void BMagic_TsunamiRingDrawQuads(void) {
             PSX_SET_SEMI_TRANSPARENT(poly);
             g_ScratchPad.cells.halves[0] = D_801F00B0[i] * 4 + 50;
             g_ScratchPad.cells.halves[2] = D_801F00B0[i] * 15;
-            g_ScratchPadVectors[0].vx    = FIXED_MUL(rcos(0x200), g_ScratchPad.cells.halves[0]);
-            g_ScratchPadVectors[0].vy    = FIXED_MUL(rsin(0x200), g_ScratchPad.cells.halves[0]);
+            g_ScratchPadVectors[0].vx    = FIXED_MUL(rcos(ANGLE_45), g_ScratchPad.cells.halves[0]);
+            g_ScratchPadVectors[0].vy    = FIXED_MUL(rsin(ANGLE_45), g_ScratchPad.cells.halves[0]);
             g_ScratchPadVectors[0].vz    = -g_ScratchPad.cells.halves[2];
             setVector(&g_ScratchPadVectors[1], FIXED_MUL(rcos(0x600), g_ScratchPad.cells.halves[0]), FIXED_MUL(rsin(0x600), g_ScratchPad.cells.halves[0]), -g_ScratchPad.cells.halves[2]);
             setVector(&g_ScratchPadVectors[2], FIXED_MUL(rcos(0xE00), g_ScratchPad.cells.halves[0]), FIXED_MUL(rsin(0xE00), g_ScratchPad.cells.halves[0]), -g_ScratchPad.cells.halves[2]);

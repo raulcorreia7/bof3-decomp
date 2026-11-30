@@ -25,5 +25,5 @@ segments:
     vram: 0x801D0564
     align: 4
     subsegments:
-      - [0x2164, bin, D_801D0564]
+      - [0x2164, bin, g_PlCharPecoRouteModeRoutines]
   - [0x21DC]

@@ -140,7 +140,7 @@ MATCH void Scene_Scenario15BeamStart(void) {
     Camera_ProjectPoint(point, &start);
     point[2] -= TO_COORD(256);
     Camera_ProjectPoint(point, &end);
-    SELF(Actor)->unk_32 = ratan2(end.vy - start.vy, end.vx - start.vx) + 0x400;
+    SELF(Actor)->unk_32 = ratan2(end.vy - start.vy, end.vx - start.vx) + ANGLE_90;
     SND_SEPlay(0x202);
 }
 
@@ -373,7 +373,7 @@ MATCH s32 Scene_Scenario15SparksStep(void) {
 #include "shared/Area_SeedSparkEmitters.h"
 
 /* func_801D19A0 */
-MATCH void Scene_Scenario15SparksSeed(void){AREA_SEED_SPARK_EMITTERS(D_801D27B0)}
+MATCH void Scene_Scenario15SparksSeed(void){AREA_SEED_SPARK_EMITTERS(g_SceneSparkEmitterOffsets)}
 /* func_801D1A60 */
 #include "shared/Area_StepSparkEmitters.h"
 

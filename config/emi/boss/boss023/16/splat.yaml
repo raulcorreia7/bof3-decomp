@@ -26,5 +26,5 @@ segments:
       - [0x260, bin, D_800C1A60]
       - [0x268, bin, D_800C1A68]
       - [0x270, bin, D_800C1A70]
-      - [0x2A0, bin, g_BossEnemyScriptRoutines]
+      - [0x2A0, bin, g_BossEnemyScriptModeRoutines]
   - [0x2AC]

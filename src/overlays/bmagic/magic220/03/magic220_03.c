@@ -48,7 +48,7 @@ MATCH void func_801EED18(void) {
 /* func_801EEFBC */
 MATCH void BMagic_GeoBreathChildRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(D_801F06E0, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicGeoBreathChildRoutines, SELF(PartyMember)->header.step);
     if ((SELF(PartyMember)->header.flags & BMAGIC_EFFECT_IN_USE) != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
         Effect_SetActiveActorMatrix();

@@ -7,7 +7,8 @@
 
 extern StepRoutines5 D_801EEC04;
 
-extern StepRoutines4 D_801EEC18;
+/* D_801EEC18 */
+extern StepRoutines4 g_BMagicThundrStrikeCopyStepRoutines;
 extern u8            D_801EFE10[];
 extern u8            D_801EFE11[];
 extern u8            D_801EFE12[];

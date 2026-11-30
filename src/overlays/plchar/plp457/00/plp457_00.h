@@ -12,9 +12,12 @@
 #define PLCHAR_STEP_TABLE_COUNT 21
 
 /* The field work row this overlay moves, at scratchpad 0x1F800044. */
-extern Callback D_801CF918[];
-extern Callback D_801CF924[];
-extern Callback D_801CF930[];
+/* D_801CF918 */
+extern Callback g_PlCharLinkSlotModeRoutines[];
+/* D_801CF924 */
+extern Callback g_PlCharRyuAdultRouteModeRoutines[];
+/* D_801CF930 */
+extern Callback g_PlCharWalkProbeModeRoutines[];
 /* D_801CF93C */
 extern Callback g_PlCharRouteModeRoutines[];
 /* D_801CF948 */

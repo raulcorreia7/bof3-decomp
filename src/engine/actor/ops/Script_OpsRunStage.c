@@ -2,7 +2,7 @@
 
 /* func_801AB458 */
 /* Runs one scene stage opcode. */
-MATCH u8 Script_OpsRunStage(ScriptState* state, const u8* table, u8 value) {
+MATCH u8 Script_OpsRunStage(ScriptState* state, ScriptStream table, u8 value) {
     u8        byte;
     u8        flag;
     u8        slot;
@@ -33,7 +33,7 @@ MATCH u8 Script_OpsRunStage(ScriptState* state, const u8* table, u8 value) {
             state->flags |= ACTOR_INTERACTION_FADE_BLACK;
             break;
         case ACTOR_SCRIPT_STAGE_SET_TARGET_POS: {
-            func_801ABF30(buf, (table + state->cursor)[1], (table + state->cursor)[2]);
+            Area_GetActorSelectorPos(buf, SCRIPT_ARG8(table, state, 1), SCRIPT_ARG8(table, state, 2));
             SELF(Actor)->pos.x.fixed = buf[0];
             SELF(Actor)->pos.y.fixed = buf[1];
             SELF(Actor)->pos.z       = buf[2];
@@ -76,26 +76,26 @@ MATCH u8 Script_OpsRunStage(ScriptState* state, const u8* table, u8 value) {
         case ACTOR_SCRIPT_STAGE_SET_RECORD_INDEX:
             if (Actor_GetOwner() == 1) {
                 entry                      = g_AreaLoads[g_GameAreaId];
-                byte                       = (table + state->cursor)[1];
+                byte                       = SCRIPT_ARG8(table, state, 1);
                 list                       = entry->unk_18;
                 g_GameState->u.field.index = list[byte];
             } else {
-                state->script_index = (table + state->cursor)[1];
+                state->script_index = SCRIPT_ARG8(table, state, 1);
             }
             state->cursor = 0xFFFF;
             break;
         case ACTOR_SCRIPT_STAGE_TINT_DARK:
-            func_801ACBC4();
+            Script_TintDarkenDispatch();
             break;
         case ACTOR_SCRIPT_STAGE_TINT_LIGHT:
-            func_801AC9D0();
+            Script_TintLightenDispatch();
             break;
         case ACTOR_SCRIPT_STAGE_START_XA:
-            SND_XAStartStream(((table + state->cursor)[1] << 8) | (table + state->cursor)[2], 1);
+            SND_XAStartStream(SCRIPT_ARG16(table, state, 1), 1);
             state->cursor += 2;
             break;
         case ACTOR_SCRIPT_STAGE_SOUND_STUB:
-            func_80164020(((table + state->cursor)[1] << 8) | (table + state->cursor)[2], 1);
+            func_80164020(SCRIPT_ARG16(table, state, 1), 1);
             state->cursor += 2;
             break;
         case ACTOR_SCRIPT_STAGE_WAIT_XA_IDLE:
@@ -105,7 +105,7 @@ MATCH u8 Script_OpsRunStage(ScriptState* state, const u8* table, u8 value) {
             state->cursor--;
             break;
         case ACTOR_SCRIPT_STAGE_SPAWN_HELPER: {
-            flag = (table + state->cursor)[1];
+            flag = SCRIPT_ARG8(table, state, 1);
             slot = g_GameState->chr.character_id;
             SELF(Actor)->param.unk_0B =
                 Actor_SpawnHelper(flag - 0x90, -((flag ^ 0x94) == 0) & 0xA, D_80181B28[g_CharSlot[slot]], SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->pos.z.fixed);

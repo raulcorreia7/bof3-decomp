@@ -51,25 +51,25 @@ MATCH void func_801F2CB0(s32 timer) {
         SetPolyG4(&slice->outer_band);
 
         /* Each rim point is shared: the wedge's corner is the band's, the band's is the outer's. */
-        setXY0(&slice->wedge, 160, 120);
-        slice->wedge.x1 = slice->inner_band.x0 = 160 + (rcos(i << 8) >> 4) / 3;
-        slice->wedge.y1 = slice->inner_band.y0 = 120 + (rsin(i << 8) >> 5) / 3;
+        setXY0(&slice->wedge, SCREEN_HALF_WIDTH, SCREEN_HALF_HEIGHT);
+        slice->wedge.x1 = slice->inner_band.x0 = SCREEN_HALF_WIDTH + (rcos(i << 8) >> 4) / 3;
+        slice->wedge.y1 = slice->inner_band.y0 = SCREEN_HALF_HEIGHT + (rsin(i << 8) >> 5) / 3;
         next_angle                             = (i + 1) << 8;
-        slice->wedge.x2 = slice->inner_band.x1 = 160 + (rcos(next_angle) >> 4) / 3;
-        slice->wedge.y2 = slice->inner_band.y1 = 120 + (rsin(next_angle) >> 5) / 3;
-        slice->inner_band.x2 = slice->outer_band.x0 = 160 + (rcos(next_angle) >> 3) / 3;
-        slice->inner_band.y2 = slice->outer_band.y0 = 120 + (rsin(next_angle) >> 4) / 3;
+        slice->wedge.x2 = slice->inner_band.x1 = SCREEN_HALF_WIDTH + (rcos(next_angle) >> 4) / 3;
+        slice->wedge.y2 = slice->inner_band.y1 = SCREEN_HALF_HEIGHT + (rsin(next_angle) >> 5) / 3;
+        slice->inner_band.x2 = slice->outer_band.x0 = SCREEN_HALF_WIDTH + (rcos(next_angle) >> 3) / 3;
+        slice->inner_band.y2 = slice->outer_band.y0 = SCREEN_HALF_HEIGHT + (rsin(next_angle) >> 4) / 3;
         angle                                       = i << 8;
         outer_angle                                 = i + 2;
         outer_angle <<= 8;
-        slice->inner_band.x3 = slice->outer_band.x1 = 160 + (rcos(outer_angle) >> 3) / 3;
-        slice->inner_band.y3 = slice->outer_band.y1 = 120 + (rsin(outer_angle) >> 4) / 3;
-        slice->outer_band.x2                        = 160 + (rcos(outer_angle) >> 2) / 3;
-        slice->outer_band.y2                        = 120 + (rsin(outer_angle) >> 3) / 3;
+        slice->inner_band.x3 = slice->outer_band.x1 = SCREEN_HALF_WIDTH + (rcos(outer_angle) >> 3) / 3;
+        slice->inner_band.y3 = slice->outer_band.y1 = SCREEN_HALF_HEIGHT + (rsin(outer_angle) >> 4) / 3;
+        slice->outer_band.x2                        = SCREEN_HALF_WIDTH + (rcos(outer_angle) >> 2) / 3;
+        slice->outer_band.y2                        = SCREEN_HALF_HEIGHT + (rsin(outer_angle) >> 3) / 3;
         outer_angle                                 = i + 3;
         outer_angle <<= 8;
         i++;
-        slice->outer_band.x3 = 160 + (rcos(outer_angle) >> 2) / 3;
+        slice->outer_band.x3 = SCREEN_HALF_WIDTH + (rcos(outer_angle) >> 2) / 3;
         rim_y                = rsin(outer_angle);
 
         /* A blue wave turns with the timer, a red one half a turn against it; the rim colours go blue first. */
@@ -77,7 +77,7 @@ MATCH void func_801F2CB0(s32 timer) {
         slice->wedge.r0 = slice->wedge.g0 = slice->wedge.b0 = shade;
         slice->outer_band.r3 = slice->outer_band.g3 = slice->outer_band.b3 = shade;
         slice->outer_band.r2 = slice->outer_band.g2 = slice->outer_band.b2 = shade;
-        slice->outer_band.y3                                               = 120 + (rim_y >> 3) / 3;
+        slice->outer_band.y3                                               = SCREEN_HALF_HEIGHT + (rim_y >> 3) / 3;
         color                                                              = (u32)((rcos(angle + (timer << 4)) >> 6) + GFX_COLOR_NEUTRAL) >> 1;
         slice->outer_band.b0                                               = color;
         slice->inner_band.b2                                               = color;
