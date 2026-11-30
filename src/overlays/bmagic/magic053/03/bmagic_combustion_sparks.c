@@ -1,23 +1,7 @@
 /* magic053: code that recurs in other battle magic overlays. */
 #include "magic053_03.h"
 
-/* func_801EFE1C */
-MATCH static void BMagic_CombustionSparkPlace(void) {
-    s32  r;
-    s32  direction;
-    s16* angle = &D_1F800004;
-
-    r                              = rand();
-    direction                      = SELF(PartyMember)->param.tick;
-    SELF(PartyMember)->work[0]     = (r & 0x7) + 8;
-    *angle                         = direction << 9;
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + (rsin(*angle) * SELF(PartyMember)->work[0]);
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + (rcos(*angle) * SELF(PartyMember)->work[0]);
-    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
-    SELF(PartyMember)->arg.count   = 8;
-    SELF(PartyMember)->timer       = 16;
-    SELF(PartyMember)->header.step += 1;
-}
+#include "overlays/bmagic/shared/BMagic_CombustionSparkPlace.h"
 
 MATCH static void func_801EFF24(void) {
     PartyMember* task;
