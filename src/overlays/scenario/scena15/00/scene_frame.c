@@ -161,7 +161,7 @@ MATCH static bool Scene_DrawSparks(void) {
     bool       alive;
 
     alive = false;
-    spark = MEM_PTR(AreaSpark, AREA_WORK);
+    spark = AREA_SPARKS;
     i     = 0;
     do {
         if (spark->active != 0) {

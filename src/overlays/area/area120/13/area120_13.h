@@ -24,6 +24,9 @@ typedef union AreaScreenRect {
 
 ASSERT_SIZE(AreaScreenRect, 0x8);
 
+/* The captured image is 80 x 72 pixels (0x2D00 bytes of work memory). */
+#define AREA_GAIST_PIXELS  80 * 72
+#define AREA_GAIST_SPARKS  AREA_WORK_AS(AreaEffect)
 #define AREA120_IMAGE_RECT ((AreaScreenRect*)D_801F43B8)
 
 extern u8 D_801F43E4;

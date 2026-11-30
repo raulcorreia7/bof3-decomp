@@ -353,7 +353,7 @@ MATCH static AreaSprite* Scene_BillboardFindFree(void) {
     u8* p;
     u8  i;
 
-    p = MEM_PTR(u8, AREA_WORK);
+    p = (u8*)SCENE_BILLBOARDS;
     for (i = 0; i < 64; i++) {
         if (p[SCRATCH_ROW_OFFSET] == 0) {
             return (AreaSprite*)p;
@@ -368,7 +368,7 @@ MATCH static void Scene_BillboardsClear(void) {
     s32 index;
     s8* cell;
 
-    cell  = (s8*)AREA_WORK;
+    cell  = (s8*)SCENE_BILLBOARDS;
     index = 0;
     do {
         *cell = 0;
@@ -389,7 +389,7 @@ MATCH static s32 Scene_BillboardsRun(void) {
     GFX_ADD_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x2C0, 0x100) & 0xFFFF);
     Camera_SetMatrix(&camera);
     drawn     = 1;
-    billboard = MEM_PTR(Scena08Billboard, AREA_WORK);
+    billboard = SCENE_BILLBOARDS;
     for (i = 0; i < 0x40; billboard++, i++) {
         if (billboard->unk_00[0] != 0) {
             drawn = 0;
@@ -678,7 +678,7 @@ MATCH static void Scene_SparkPoolClear(void) {
     s32           index;
     FallingSpark* spark;
 
-    spark = (FallingSpark*)AREA_WORK;
+    spark = AREA_FALLING_SPARKS;
     index = 0;
     do {
         spark->header.active = 0;
@@ -692,7 +692,7 @@ MATCH static FallingSpark* Scene_SparkFindFree(void) {
     FallingSpark* spark;
     u8            i;
 
-    spark = (FallingSpark*)AREA_WORK;
+    spark = AREA_FALLING_SPARKS;
     for (i = 0; i < SCENA08_SPARK_COUNT; i++) {
         if (spark->header.active == 0) {
             return spark;
@@ -714,7 +714,7 @@ MATCH static u8 Scene_SparksRun(void) {
     live = 0;
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
     Camera_SetMatrix(buffer);
-    spark = (FallingSpark*)AREA_WORK;
+    spark = AREA_FALLING_SPARKS;
     for (i = 0; i < SCENA08_SPARK_COUNT; i += 1, spark += 1) {
         if (spark->header.active != 0) {
             D_801FE8FC[spark->header.type](spark);

@@ -10,7 +10,7 @@ MATCH static void func_801F2C60(void) {
     s32 i;
     s32 work;
 
-    work = AREA_WORK;
+    work = (s32)AREA_SPIN_EFFECTS;
     i    = 0;
     do {
         Area_InitSpin(work);

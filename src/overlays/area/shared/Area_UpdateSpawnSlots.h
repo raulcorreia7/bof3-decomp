@@ -9,7 +9,7 @@ MATCH s32 Area_UpdateSpawnSlots(void) {
 
     active = 0;
     Camera_SetMatrix(&camera);
-    slot = MEM_PTR(AreaSpawnSlot, AREA_WORK);
+    slot = AREA_BURST_WORK->spawn_slots;
     for (i = 0; i < AREA_SPAWN_SLOT_COUNT; i++) {
         if (slot->active != 0) {
             active = 1;

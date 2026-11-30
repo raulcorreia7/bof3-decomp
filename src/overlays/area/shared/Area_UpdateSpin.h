@@ -9,7 +9,7 @@ MATCH static void Area_UpdateSpin(void) {
     GFX_ADD_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100));
     Camera_SetMatrix(scratch);
 
-    spin  = (SpinEffect*)AREA_WORK;
+    spin  = AREA_SPIN_EFFECTS;
     index = 0;
     do {
         Area_DrawSpinTriangle(spin);

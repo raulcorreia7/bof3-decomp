@@ -71,6 +71,8 @@ typedef struct AreaShot {
     u8       pad_28[4];
 } AreaShot;
 
+#define AREA_SHOTS AREA_WORK_AS(AreaShot)
+
 ASSERT_OFFSET(AreaShot, angle, 0x06);
 ASSERT_OFFSET(AreaShot, pos, 0x0C);
 ASSERT_OFFSET(AreaShot, velocity, 0x1C);

@@ -99,7 +99,7 @@ MATCH static void func_801F2F84(void) {
     actor->timer--;
     if (actor->timer == 0) {
         setRECT(&rect, 832, 256, AREA120_IMAGE_RECT->box.w, AREA120_IMAGE_RECT->box.h);
-        StoreImage(&rect, (u32*)AREA_WORK);
+        StoreImage(&rect, (u32*)AREA_CAPTURE_IMAGE);
         SELF(Actor)->header.mode++;
     }
 }
@@ -123,8 +123,8 @@ MATCH static void Area_GaistTilesScatter(void) {
     point[1] = g_Actors[2].pos.y.fixed;
     point[2] = g_Actors[2].pos.z.fixed;
     Camera_ProjectPoint(point, &screen);
-    pixels     = MEM_PTR(u16, AREA_WORK);
-    tile       = MEM_PTR(AreaRiseTile, AREA_WORK + 0x2D00u);
+    pixels     = AREA_CAPTURE_IMAGE;
+    tile       = AREA_CAPTURE_PARTICLES(AreaRiseTile, AREA_GAIST_PIXELS);
     D_801F4FD4 = 0;
     for (row = 0; row < LOH(AREA120_IMAGE_RECT->box.h); row++) {
         rect = AREA120_IMAGE_RECT;
@@ -173,7 +173,7 @@ MATCH static void Area_GaistTilesFall(void) {
     u16           i;
 
     missed = 1;
-    tile   = MEM_PTR(AreaRiseTile, AREA_WORK + 0x2D00u);
+    tile   = AREA_CAPTURE_PARTICLES(AreaRiseTile, AREA_GAIST_PIXELS);
     i      = 0;
     g_Actors[2].header.flags |= ACTOR_FLAG_HIDDEN;
     if (D_801F4FD4 != 0) {
@@ -255,7 +255,7 @@ MATCH static void Area_GaistInitSparks(void) {
     SELF(Actor)->pos.x.fixed = TO_COORD(37);
     SELF(Actor)->pos.y.fixed = TO_COORD(116) + COORD_HALF;
     SELF(Actor)->pos.z.fixed = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, TO_COORD(116) + COORD_HALF));
-    p                        = MEM_PTR(u8, AREA_WORK);
+    p                        = (u8*)AREA_GAIST_SPARKS;
     for (i = 0; i < AREA_EFFECT_COUNT; i++) {
         *p = 0;
         p += AREA_EFFECT_STRIDE;
@@ -267,7 +267,7 @@ MATCH static void Area_GaistAddSpark(void) {
     u8* p;
     u16 i;
 
-    p = MEM_PTR(u8, AREA_WORK);
+    p = (u8*)AREA_GAIST_SPARKS;
     for (i = 0; i < AREA_EFFECT_COUNT; i++) {
         if (p[0] == 0) {
             p[0] = 1;
@@ -290,7 +290,7 @@ MATCH static u8 Area_GaistRunSparks(void) {
     Camera_SetMatrix(scratch);
 
     handled = 0;
-    effect  = MEM_PTR(AreaEffect, AREA_WORK);
+    effect  = AREA_GAIST_SPARKS;
     i       = 0;
     do {
         if (effect->active != 0) {

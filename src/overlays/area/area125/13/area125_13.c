@@ -196,7 +196,7 @@ MATCH static s32 func_801F33B0(void) {
 
     Camera_SetMatrix(scratch);
     handled = 0;
-    sprite  = MEM_PTR(AreaQuadSprite, AREA_WORK);
+    sprite  = AREA_QUAD_SPRITES;
     i       = 0;
     do {
         if (sprite->unk_00[0] != 0) {

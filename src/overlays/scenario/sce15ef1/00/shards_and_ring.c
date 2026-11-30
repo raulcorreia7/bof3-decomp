@@ -303,9 +303,9 @@ MATCH static void Scene_Scenario15DissolveCapture(void) {
     actor->timer = mode;
     if (!(mode & BYTE_MASK)) {
         setRECT(&rect, 832, 256, D_801D393C[D_801D40AC].w, D_801D393C[D_801D40AC].h);
-        StoreImage(&rect, (u32*)AREA_WORK);
-        D_801D40B0         = (u16*)AREA_WORK;
-        D_801D40B4         = (TrailDot*)(AREA_WORK + 0x5A00);
+        StoreImage(&rect, (u32*)AREA_CAPTURE_IMAGE);
+        D_801D40B0         = AREA_CAPTURE_IMAGE;
+        D_801D40B4         = SCENE_DOT_TRAIL;
         D_801D40A8         = 0;
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.mode++;
@@ -329,7 +329,7 @@ MATCH static void Scene_Scenario15DissolveScatterDots(void) {
         order[i] = i & 1;
     }
 
-    dot = MEM_PTR(TrailDot, AREA_WORK + 0x5A00);
+    dot = SCENE_DOT_TRAIL;
     j   = 0;
     for (i = 0; i < D_801D40A8; i++) {
         if ((i & 0xF) == 0) {
@@ -384,7 +384,7 @@ MATCH static void Scene_Scenario15DissolveStepDots(void) {
 
     actor = (Actor*)SELF(Actor)->unk_4C;
     actor->header.flags |= ACTOR_FLAG_HIDDEN;
-    dot = MEM_PTR(TrailDot, AREA_WORK + 0x5A00);
+    dot = SCENE_DOT_TRAIL;
     for (i = 0; i < D_801D40A8; dot++, i++) {
         if (dot->active != 0) {
             if (SELF(Actor)->work[3] == 0) {
@@ -561,9 +561,9 @@ MATCH static void Scene_Scenario15ReformCapture(void) {
     actor->timer = mode;
     if (!(mode & BYTE_MASK)) {
         setRECT(&rect, 832, 256, D_801D393C[D_801D40AC].w, D_801D393C[D_801D40AC].h);
-        StoreImage(&rect, (u32*)AREA_WORK);
-        D_801D40B0         = (u16*)AREA_WORK;
-        D_801D40B4         = (TrailDot*)(AREA_WORK + 0x5A00);
+        StoreImage(&rect, (u32*)AREA_CAPTURE_IMAGE);
+        D_801D40B0         = AREA_CAPTURE_IMAGE;
+        D_801D40B4         = SCENE_DOT_TRAIL;
         D_801D40A8         = 0;
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.mode++;
@@ -587,7 +587,7 @@ MATCH static void Scene_Scenario15ReformScatterDots(void) {
         order[i] = i & 1;
     }
 
-    dot = MEM_PTR(TrailDot, AREA_WORK + 0x5A00);
+    dot = SCENE_DOT_TRAIL;
     j   = 0;
     for (i = 0; i < D_801D40A8; i++) {
         if ((i & 0xF) == 0) {
@@ -631,7 +631,7 @@ MATCH static void Scene_Scenario15ReformGatherDots(void) {
     TILE_1*   tile;
 
     ((Actor*)SELF(Actor)->unk_4C)->header.flags |= ACTOR_FLAG_HIDDEN;
-    dot = MEM_PTR(TrailDot, AREA_WORK + 0x5A00);
+    dot = SCENE_DOT_TRAIL;
     for (i = 0; i < D_801D40A8; dot++, i++) {
         if (dot->active) {
             if (dot->life != 0) {

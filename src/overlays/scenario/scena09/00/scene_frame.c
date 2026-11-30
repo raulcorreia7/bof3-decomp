@@ -53,7 +53,7 @@ MATCH static void Scene_ClearWorkRows(void) {
     SparkParticle* particle;
     u8             i;
 
-    particle = (SparkParticle*)(MEM_PTR(u8, AREA_WORK + 0x800) + SELF(Actor)->work[3] * 0x500);
+    particle = SCENE_SPARK_POOLS[SELF(Actor)->work[3]];
     for (i = 0; i < SCENE_SPARK_COUNT; i++, particle++) {
         particle->header.active = 0;
     }
@@ -68,7 +68,7 @@ MATCH s32 func_801F75BC(void) {
 
     Camera_SetMatrix(&camera);
     alive    = 0;
-    particle = (SparkParticle*)(MEM_PTR(u8, AREA_WORK + 0x800) + SELF(Actor)->work[3] * 0x500);
+    particle = SCENE_SPARK_POOLS[SELF(Actor)->work[3]];
     for (i = 0; i < SCENE_SPARK_COUNT; particle++, i++) {
         if (particle->header.active == 0) {
             continue;
@@ -97,7 +97,7 @@ MATCH static void func_801F76D0(void) {
 
     FAKE_STACK_PADS(u8, 0x20); /* FAKE: retail reserves 32 unused stack bytes. */
     mode  = SELF(Actor)->work[3];
-    spark = MEM_PTR(SparkParticle, AREA_WORK + 0x800 + mode * 0x500);
+    spark = SCENE_SPARK_POOLS[mode];
     i     = 0;
     do {
         if (SELF(Actor)->work[3] == 0) {
