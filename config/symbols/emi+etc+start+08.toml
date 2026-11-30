@@ -406,6 +406,11 @@ g_MenuAbilityListNames = { addr = 0x801ECC98, source = "the list names indexed b
 g_MenuEquipTitles = { addr = 0x801ECCD0, source = "the equip list's category titles, ITEM, WEAPON, ARMOR, OPTION and VITAL, by ItemCategory" }
 g_MenuConfigOpenStepHandlers = { addr = 0x801ECCF8, source = "table Menu_ConfigOpen dispatches by its mode, step or sub-step index" }
 g_MenuConfigCloseStepHandlers = { addr = 0x801ECD1C, source = "table Menu_ConfigClose dispatches by its mode, step or sub-step index" }
+g_MenuConfigLabels = { addr = 0x801ECD24, source = "the 17 config option labels (length, x nudge, text); Menu_DrawConfigLabels draws the rows of one group." }
+g_MenuConfigGroupFirstLabels = { addr = 0x801ECDAC, source = "index in g_MenuConfigLabels of the first label of each config group." }
+g_MenuConfigGroupLabelCounts = { addr = 0x801ECDB4, source = "label count of each config group." }
+g_NameEntryGrid = { addr = 0x801ECDBC, source = "the name entry character grid: 3 pages of 8 rows by 12 cells, read by Menu_NameEntryPick and Menu_DrawNameEntryGrid." }
+g_MenuCampMemberFrame = { addr = 0x801ECFB8, source = "Sprite run drawn at the origin of the name entry window of Menu_DrawCampMember." }
 g_NameEntryControlsFrame = { addr = 0x801ED05C, source = "the sprite layout of the name entry control window's frame, drawn by func_801AF390" }
 s_CampMenuState = { addr = 0x801ED100, source = "State bytes of the start menu overlay, kept by func_801E4670, func_801E4744 and func_801E6388." }
 g_MenuCampChoiceStepHandlers = { addr = 0x801ED11C, source = "table Menu_RunCampChoice dispatches by g_MenuCampStep" }
@@ -433,6 +438,8 @@ g_MenuStartCommandsStepHandlers = { addr = 0x801ED45C, source = "the state handl
 g_MenuSortWindowHeader = { addr = 0x801ED468, source = "Sprite run drawn once at the origin of the sort window by Menu_SortPanel." }
 g_MenuSortRowFrame = { addr = 0x801ED48C, source = "Sprite run drawn at each of the two tile rows of every sort option by Menu_SortPanel." }
 g_MenuSortWindowFooter = { addr = 0x801ED498, source = "Sprite run drawn below the last sort option by Menu_SortPanel." }
+g_MenuSortLabels = { addr = 0x801ED534, source = "the sort window texts: the SORT title, then the labels of the sorts, indexed by the ids of g_MenuSortLists." }
+g_MenuSortLists = { addr = 0x801ED560, source = "per sort window list: the entry count, then the g_MenuSortLabels ids of its rows, 6 bytes each." }
 g_MenuStartEquipCompareStepHandlers = { addr = 0x801ED58C, source = "the state handlers of panel mode 16, indexed by the panel task state" }
 g_MenuStartAbilitiesStepHandlers = { addr = 0x801ED5A0, source = "the state handlers of panel mode 17, indexed by the panel task state" }
 g_MenuEquipChoiceStepHandlers = { addr = 0x801ED5B4, source = "the state handlers of panel mode 18, indexed by the panel task state" }

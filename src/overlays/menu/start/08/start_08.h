@@ -168,7 +168,7 @@ typedef struct StartLabel {
 
 ASSERT_SIZE(StartLabel, 0x8);
 
-extern StartLabel D_801ECD24[];
+extern StartLabel g_MenuConfigLabels[17];
 
 /* The command cells of the name entry grid, beside the letter cells (0 is an empty cell). */
 typedef enum NameEntryCommand {
@@ -202,11 +202,11 @@ extern u8              D_801484EB;
 extern u8*             D_80148500;
 extern MenuChoicePanel D_80148504;
 extern NameEntryLabels D_801D0F00;
-extern u8              D_801ECDBC[][8][12]; /* name entry grid: pages of 8 rows by 12 cells */
-extern s16             D_80148508;          /* signed scalar view of the panel's x */
-extern u8              D_8014850E;          /* the panel's group */
-extern u8              D_80148510;          /* the panel's group cursor */
-extern s8              D_80148511;          /* signed scalar view of the panel's drawn cursor */
+extern u8              g_NameEntryGrid[3][8][12]; /* name entry grid: pages of 8 rows by 12 cells */
+extern s16             D_80148508;                /* signed scalar view of the panel's x */
+extern u8              D_8014850E;                /* the panel's group */
+extern u8              D_80148510;                /* the panel's group cursor */
+extern s8              D_80148511;                /* signed scalar view of the panel's drawn cursor */
 extern u8*             D_80148524;
 extern u8              D_80148532;
 extern u8              D_80148533;
@@ -427,8 +427,8 @@ extern Callback        g_MenuStartCommandsStepHandlers[MENU_START_PANEL13_STATE_
 extern SpriteRunPart   g_MenuSortWindowHeader[12];
 extern SpriteRunPart   g_MenuSortRowFrame[3];
 extern SpriteRunPart   g_MenuSortWindowFooter[15];
-extern u32             D_801ED534[];
-extern u8              D_801ED560[][6];
+extern u8*             g_MenuSortLabels[11];
+extern u8              g_MenuSortLists[7][6];
 /* D_801ED58C */
 extern Callback        g_MenuStartEquipCompareStepHandlers[MENU_START_PANEL16_STATE_COUNT];
 /* D_801ED5A0 */
@@ -900,14 +900,20 @@ extern SpriteRunPart   g_MenuCommandFrameSelected[8];
 extern u8              g_MenuLabelPoison[8];
 extern u8              g_MenuLabelConfusion[8];
 extern u8              g_MenuClockColon[];
-extern u8*             g_MenuCommandLabels[];  /* label id -> button text */
-extern u8              g_MenuCommandRows[][5]; /* button count, then four label ids */
+extern u8*             g_MenuCommandLabels[];   /* label id -> button text */
+extern u8              g_MenuCommandRows[9][5]; /* button count, then four label ids */
+extern u8              g_MenuEquipCompareLabels[24];
+extern u8              g_MenuEquipSlotIcons[8];
+extern u8              g_MenuEquipStatLabels[20];
+extern UvRect          g_MenuClutStripCells[43];
+extern u8              g_MenuClutStripEntries[0x4C];
+extern u8              g_MenuClutStripPalettes[4];
 extern u8              D_801485B8;
 extern u8              D_801ECD0C[];
 extern u8              D_801ECD14[];
-extern u8              D_801ECDAC[];
-extern u8              D_801ECDB4[];
-extern s32             D_801ECFB8;
+extern u8              g_MenuConfigGroupFirstLabels[8];
+extern u8              g_MenuConfigGroupLabelCounts[8];
+extern SpriteRunPart   g_MenuCampMemberFrame[54];
 extern u8              D_801ED105;
 extern u16             D_801ED1FC[];
 extern u16             D_801ED1FE[];

@@ -37,7 +37,7 @@ MATCH void Menu_NameEntryPick(void) {
 
     Menu_DrawNameEntryScreen();
     input = INPUT_REPEATED(g_PadStates[0].pressed, (INPUT_DIRECTIONAL | PADL1 | PADL2 | PADR1 | PADR2));
-    cell  = &D_801ECDBC[D_801ED7E8][(s8)D_801ED7E4][(s8)D_801ED7E0];
+    cell  = &g_NameEntryGrid[D_801ED7E8][(s8)D_801ED7E4][(s8)D_801ED7E0];
     if (input & PADLup) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
         do {
@@ -46,7 +46,7 @@ MATCH void Menu_NameEntryPick(void) {
             if ((s8)row < 0) {
                 D_801ED7E4 = 7;
             }
-        } while (D_801ECDBC[D_801ED7E8][(s8)D_801ED7E4][(s8)D_801ED7E0] == 0);
+        } while (g_NameEntryGrid[D_801ED7E8][(s8)D_801ED7E4][(s8)D_801ED7E0] == 0);
     } else if (input & PADLdown) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
         do {
@@ -55,7 +55,7 @@ MATCH void Menu_NameEntryPick(void) {
             if ((s8)row >= 8) {
                 D_801ED7E4 = 0;
             }
-        } while (D_801ECDBC[D_801ED7E8][(s8)D_801ED7E4][(s8)D_801ED7E0] == 0);
+        } while (g_NameEntryGrid[D_801ED7E8][(s8)D_801ED7E4][(s8)D_801ED7E0] == 0);
     } else if (input & PADLleft) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
         if (*cell != 0 && *cell < 6) {
@@ -67,7 +67,7 @@ MATCH void Menu_NameEntryPick(void) {
                 if ((s8)col < 0) {
                     D_801ED7E0 = 0xB;
                 }
-            } while (D_801ECDBC[D_801ED7E8][(s8)D_801ED7E4][(s8)D_801ED7E0] == 0);
+            } while (g_NameEntryGrid[D_801ED7E8][(s8)D_801ED7E4][(s8)D_801ED7E0] == 0);
         }
     } else if (input & PADLright) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
@@ -80,11 +80,11 @@ MATCH void Menu_NameEntryPick(void) {
                 if ((s8)col >= 0xC) {
                     D_801ED7E0 = 0;
                 }
-            } while (D_801ECDBC[D_801ED7E8][(s8)D_801ED7E4][(s8)D_801ED7E0] == 0);
+            } while (g_NameEntryGrid[D_801ED7E8][(s8)D_801ED7E4][(s8)D_801ED7E0] == 0);
         }
     }
     if (g_PadStates[0].pressed & PADRdown) {
-        cell = &D_801ECDBC[D_801ED7E8][(s8)D_801ED7E4][(s8)D_801ED7E0];
+        cell = &g_NameEntryGrid[D_801ED7E8][(s8)D_801ED7E4][(s8)D_801ED7E0];
         switch (*cell) {
             case NAME_ENTRY_NEXT:
                 if (D_801ED7DC < 4) {
