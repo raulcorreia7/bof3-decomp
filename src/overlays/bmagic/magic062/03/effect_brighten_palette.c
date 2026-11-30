@@ -193,17 +193,17 @@ MATCH static void func_801EFD80(void) {
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->unk_09 += 1;
     }
-    task         = SELF(PartyMember);
-    timer        = task->timer - 1;
-    vel          = task->unk_14 + task->unk_20;
-    task->timer  = timer;
-    task->unk_14 = vel;
+    task          = SELF(PartyMember);
+    timer         = task->timer - 1;
+    vel           = task->work[2] + task->work[5];
+    task->timer   = timer;
+    task->work[2] = vel;
     COORD_INT(task->pos.z) += vel;
     if ((timer & BYTE_MASK) == 0) {
-        reset         = SELF(PartyMember);
-        reset->unk_14 = -0x10;
-        reset->timer  = 8;
-        reset->unk_20 = 4;
+        reset          = SELF(PartyMember);
+        reset->work[2] = -0x10;
+        reset->timer   = 8;
+        reset->work[5] = 4;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -219,11 +219,11 @@ MATCH static void func_801EFE74(void) {
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->unk_09 += 1;
     }
-    task         = SELF(PartyMember);
-    timer        = task->timer - 1;
-    vel          = task->unk_14 + task->unk_20;
-    task->timer  = timer;
-    task->unk_14 = vel;
+    task          = SELF(PartyMember);
+    timer         = task->timer - 1;
+    vel           = task->work[2] + task->work[5];
+    task->timer   = timer;
+    task->work[2] = vel;
     COORD_INT(task->pos.z) += vel;
     if ((timer & BYTE_MASK) == 0) {
         SELF(PartyMember)->timer = 28 - SELF(PartyMember)->param.tick;

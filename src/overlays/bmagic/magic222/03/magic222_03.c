@@ -67,11 +67,11 @@ MATCH static void BMagic_CombustionActorPlace(void) {
     PartyMember* work;
 
     if (--SELF(PartyMember)->unk_09 == 0) {
-        SELF(PartyMember)->unk_14       = TO_COORD(0x780);
-        SELF(PartyMember)->unk_20       = TO_COORD(96);
+        SELF(PartyMember)->work[2]      = TO_COORD(0x780);
+        SELF(PartyMember)->work[5]      = TO_COORD(96);
         SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed;
         SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed;
-        SELF(PartyMember)->pos.z.fixed  = g_BattleEffectBattler->pos.z.fixed + SELF(PartyMember)->unk_14;
+        SELF(PartyMember)->pos.z.fixed  = g_BattleEffectBattler->pos.z.fixed + SELF(PartyMember)->work[2];
         SELF(PartyMember)->unk_25       = 0x1D;
         SELF(PartyMember)->unk_26       = 0;
         SELF(PartyMember)->unk_27       = 0x1A;
@@ -100,8 +100,8 @@ MATCH static void BMagic_CombustionActorFall(void) {
     u32 slot;
     u8  i;
 
-    SELF(PartyMember)->unk_14 -= SELF(PartyMember)->unk_20;
-    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + SELF(PartyMember)->unk_14;
+    SELF(PartyMember)->work[2] -= SELF(PartyMember)->work[5];
+    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + SELF(PartyMember)->work[2];
     if (--SELF(PartyMember)->unk_09 == 0) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         for (i = 0; i < 8; i++) {
@@ -183,7 +183,7 @@ MATCH static void BMagic_CombustionShadowPlace(void) {
         dst->pos.x.fixed         = src->pos.x.fixed;
         dst->pos.y.fixed         = src->pos.y.fixed;
         dst->pos.z               = src->pos.z;
-        dst->unk_14              = 0;
+        dst->work[2]             = 0;
         dst->unk_09              = 0;
         SELF(PartyMember)->timer = 38;
         SELF(PartyMember)->header.step++;
@@ -193,7 +193,7 @@ MATCH static void BMagic_CombustionShadowPlace(void) {
 /* func_801EF6C8 */
 MATCH static void BMagic_CombustionShadowGrow(void) {
     SELF(PartyMember)->unk_09 += 1;
-    SELF(PartyMember)->unk_14 += 6;
+    SELF(PartyMember)->work[2] += 6;
     if (SELF(PartyMember)->unk_09 == 0x10) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -215,7 +215,7 @@ MATCH static void BMagic_CombustionDrawShadow(void) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_14;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->work[2];
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->unk_09 << 2;
     setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]), 0);
     g_ScratchPadVectors[1].vz = 0;
@@ -237,8 +237,8 @@ MATCH static void BMagic_CombustionDrawShadow(void) {
 /* func_801EFACC */
 MATCH void BMagic_DrawDarkRing(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_BEHIND_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256));
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_14;
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_14 * 2;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->work[2];
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->work[2] * 2;
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->unk_09 * 4;
     BMAGIC_DRAW_DARK_RING_QUADS(BMAGIC_LAYER_BEHIND_BATTLERS, 5);
 }

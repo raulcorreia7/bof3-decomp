@@ -153,7 +153,7 @@ MATCH static void BMagic_TempestGustLaunch(void) {
         *angle_cell = phase + D_801EFC50[SELF(PartyMember)->facing];
         SELF(PartyMember)->screen_x.value += FIXED_MUL(rsin(*angle_cell), 72);
         SELF(PartyMember)->screen_y.value += FIXED_MUL(rcos(*angle_cell), 72);
-        SELF(PartyMember)->unk_14 = D_801EFC50[SELF(PartyMember)->facing];
+        SELF(PartyMember)->work[2] = D_801EFC50[SELF(PartyMember)->facing];
         if (g_Battle.action_id == ABILITY_TEMPEST) {
             SELF(PartyMember)->param.tick = 0;
         } else {
@@ -169,8 +169,8 @@ MATCH static void func_801EF628(void) {
     s32 offset;
     u8  timer;
 
-    SELF(PartyMember)->screen_x.value += FIXED_MUL(rsin(SELF(PartyMember)->unk_14), 8);
-    offset = FIXED_MUL(rcos(SELF(PartyMember)->unk_14), 8);
+    SELF(PartyMember)->screen_x.value += FIXED_MUL(rsin(SELF(PartyMember)->work[2]), 8);
+    offset = FIXED_MUL(rcos(SELF(PartyMember)->work[2]), 8);
     SELF(PartyMember)->screen_y.value += offset;
     SELF(PartyMember)->unk_09 += 1;
     timer                    = SELF(PartyMember)->timer + 4;
@@ -183,8 +183,8 @@ MATCH static void func_801EF628(void) {
 MATCH static void func_801EF6E0(void) {
     s32 cosine;
 
-    SELF(PartyMember)->screen_x.value += FIXED_MUL(rsin(SELF(PartyMember)->unk_14), 0x18);
-    cosine = rcos(SELF(PartyMember)->unk_14);
+    SELF(PartyMember)->screen_x.value += FIXED_MUL(rsin(SELF(PartyMember)->work[2]), 0x18);
+    cosine = rcos(SELF(PartyMember)->work[2]);
     SELF(PartyMember)->screen_y.value += FIXED_MUL(cosine, 0x18);
     SELF(PartyMember)->unk_09 += 1;
     if (SELF(PartyMember)->unk_09 == 0x14) {
@@ -205,16 +205,16 @@ MATCH static void BMagic_TempestGustDraw(void) {
     g_ScratchPad.cells.words[2] = SELF(PartyMember)->timer * 8;
     SetPolyFT4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    g_ScratchPad.cells.words[1] = SELF(PartyMember)->unk_14 + 0xF78;
+    g_ScratchPad.cells.words[1] = SELF(PartyMember)->work[2] + 0xF78;
     setXY0(prim, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]),
            SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]));
-    g_ScratchPad.cells.words[1] = SELF(PartyMember)->unk_14 + 0x888;
+    g_ScratchPad.cells.words[1] = SELF(PartyMember)->work[2] + 0x888;
     prim->x1                    = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]);
     prim->y1                    = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]);
-    g_ScratchPad.cells.words[1] = SELF(PartyMember)->unk_14 + 0x88;
+    g_ScratchPad.cells.words[1] = SELF(PartyMember)->work[2] + 0x88;
     prim->x2                    = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]);
     prim->y2                    = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]);
-    g_ScratchPad.cells.words[1] = SELF(PartyMember)->unk_14 + 0x773;
+    g_ScratchPad.cells.words[1] = SELF(PartyMember)->work[2] + 0x773;
     prim->x3                    = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]);
     prim->y3                    = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]);
     prim->tpage                 = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 832, 256);

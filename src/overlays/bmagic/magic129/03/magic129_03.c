@@ -89,14 +89,14 @@ MATCH static void BMagic_HolocaustBeamAim(void) {
         SELF(PartyMember)->pos.x.fixed -= TO_COORD(1);
         SELF(PartyMember)->pos.z.fixed += TO_COORD(0x360);
         Battle_ProjectRange();
-        D_1F800008[0]             = SELF(PartyMember)->screen_x.value;
-        D_1F800008[1]             = SELF(PartyMember)->screen_y.value;
-        SELF(PartyMember)->unk_0C = (D_1F800008[2] - D_1F800008[0]) / 16;
-        SELF(PartyMember)->unk_10 = (D_1F800008[3] - D_1F800008[1]) / 16;
-        SELF(PartyMember)->unk_14 = ratan2(D_1F800008[2] - D_1F800008[0], D_1F800008[3] - D_1F800008[1]) & ANGLE_MASK;
-        SELF(PartyMember)->unk_5D = 0x10;
-        SELF(PartyMember)->unk_09 = 0x96;
-        SELF(PartyMember)->timer  = 0;
+        D_1F800008[0]              = SELF(PartyMember)->screen_x.value;
+        D_1F800008[1]              = SELF(PartyMember)->screen_y.value;
+        SELF(PartyMember)->work[0] = (D_1F800008[2] - D_1F800008[0]) / 16;
+        SELF(PartyMember)->work[1] = (D_1F800008[3] - D_1F800008[1]) / 16;
+        SELF(PartyMember)->work[2] = ratan2(D_1F800008[2] - D_1F800008[0], D_1F800008[3] - D_1F800008[1]) & ANGLE_MASK;
+        SELF(PartyMember)->unk_5D  = 0x10;
+        SELF(PartyMember)->unk_09  = 0x96;
+        SELF(PartyMember)->timer   = 0;
         SELF(PartyMember)->header.step += 1;
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
@@ -157,7 +157,7 @@ MATCH static void func_801EF54C(void) {
     power                        = (s8)SELF(PartyMember)->unk_5D;
     g_ScratchPad.cells.halves[1] = 8;
     grey                         = power * 15;
-    g_ScratchPad.cells.halves[3] = (SELF(PartyMember)->unk_14 + ANGLE_180) & ANGLE_MASK;
+    g_ScratchPad.cells.halves[3] = (SELF(PartyMember)->work[2] + ANGLE_180) & ANGLE_MASK;
     red                          = power * 12;
     green                        = power * 6;
     blue                         = grey;
@@ -168,9 +168,9 @@ MATCH static void func_801EF54C(void) {
         g_ScratchPad.cells.halves[1] = FIXED_MUL(rsin(i << 7), 32) + 8;
         g_ScratchPad.cells.halves[6] = g_ScratchPad.cells.halves[4];
         g_ScratchPad.cells.halves[7] = g_ScratchPad.cells.halves[5];
-        g_ScratchPad.cells.halves[4] = SELF(PartyMember)->screen_x.value + SELF(PartyMember)->unk_0C * i;
-        g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value + SELF(PartyMember)->unk_10 * i;
-        angle                        = (SELF(PartyMember)->unk_14 + ANGLE_90) & ANGLE_MASK;
+        g_ScratchPad.cells.halves[4] = SELF(PartyMember)->screen_x.value + SELF(PartyMember)->work[0] * i;
+        g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value + SELF(PartyMember)->work[1] * i;
+        angle                        = (SELF(PartyMember)->work[2] + ANGLE_90) & ANGLE_MASK;
         sway                         = FIXED_MUL(rsin(i << 7), 48);
         sway                         = FIXED_MUL(rsin(((i + SELF(PartyMember)->param.tick) & 0x3F) << 6), sway);
         g_ScratchPad.cells.halves[4] += FIXED_MUL(rsin(angle), sway);
@@ -310,8 +310,8 @@ MATCH static void func_801F00D4(void) {
     value3                    = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = value3;
     if (!(value3 & BYTE_MASK)) {
-        SELF(PartyMember)->unk_14      = 0x40000;
-        SELF(PartyMember)->unk_20      = 0x20000;
+        SELF(PartyMember)->work[2]     = 0x40000;
+        SELF(PartyMember)->work[5]     = 0x20000;
         value2                         = RANDOM_MASK(0xF) + 0x1C;
         value                          = (SELF(PartyMember)->param.tick & 0x1F) << 7;
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + (rsin(value) * value2);
@@ -329,9 +329,9 @@ MATCH static void func_801F00D4(void) {
 MATCH static void func_801F023C(void) {
     PartyMember* work  = SELF(PartyMember);
     u8           timer = work->unk_09 - 1;
-    s32          value = work->unk_14 + work->unk_20;
+    s32          value = work->work[2] + work->work[5];
     work->unk_09       = timer;
-    work->unk_14       = value;
+    work->work[2]      = value;
     work->pos.z.fixed += value;
     if (timer == 0) {
         SELF(PartyMember)->header.step += 1;
@@ -341,9 +341,9 @@ MATCH static void func_801F023C(void) {
 MATCH static void func_801F029C(void) {
     PartyMember* work  = SELF(PartyMember);
     u8           timer = work->timer - 1;
-    s32          value = work->unk_14 + work->unk_20;
+    s32          value = work->work[2] + work->work[5];
     work->timer        = timer;
-    work->unk_14       = value;
+    work->work[2]      = value;
     work->pos.z.fixed += value;
     if (timer == 0) {
         g_BattleEffectBattler->param.tick -= 1;

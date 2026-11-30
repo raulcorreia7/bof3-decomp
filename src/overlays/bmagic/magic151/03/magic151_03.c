@@ -569,7 +569,7 @@ MATCH static void BMagic_AccessionRayUpdate(void) {
         Effect_SetActorMatrix();
         work = SELF(PartyMember);
         work->unk_09 += 2;
-        work->unk_0C += 1;
+        work->work[0] += 1;
         BMagic_AccessionDrawRay(g_BMagicAccessionRayAngles[SELF(PartyMember)->unk_04][0] + SELF(PartyMember)->unk_09, g_BMagicAccessionRayAngles[SELF(PartyMember)->unk_04][1]);
         PopMatrix();
     }
@@ -586,7 +586,7 @@ MATCH static void BMagic_AccessionRayStart(void) {
     value                          = RANDOM_MASK(0x1F);
     work                           = SELF(PartyMember);
     work->unk_5D                   = 0x10;
-    work->unk_0C                   = value;
+    work->work[0]                  = value;
     SELF(PartyMember)->param.tick  = 0;
     SELF(PartyMember)->unk_09      = 0;
     SELF(PartyMember)->timer       = 4;
@@ -640,7 +640,7 @@ MATCH static void BMagic_AccessionDrawRay(u8 azimuth, u8 polar) {
         g_ScratchPadVectors[0].vy    = g_ScratchPadVectors[1].vy;
         g_ScratchPadVectors[0].vz    = g_ScratchPadVectors[1].vz;
         g_ScratchPad.cells.halves[2] = RANDOM_MASK(3) + 4;
-        g_ScratchPad.cells.halves[7] = ((SELF(PartyMember)->unk_0C + i) & 0x1F) * 128;
+        g_ScratchPad.cells.halves[7] = ((SELF(PartyMember)->work[0] + i) & 0x1F) * 128;
         g_ScratchPad.cells.halves[7] = (polar + FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[2])) << 4;
         g_ScratchPad.cells.halves[1] = FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[1].vz    = FIXED_MUL(rcos(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[0]);

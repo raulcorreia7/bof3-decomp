@@ -71,38 +71,38 @@ MATCH static void func_801EEEFC(void) {
     source                    = g_BattleSelectedActor;
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     if (g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) {
-        SELF(PartyMember)->unk_0C = 0x4000;
-        SELF(PartyMember)->unk_10 = 0;
-        SELF(PartyMember)->unk_14 = TO_COORD(0x100);
+        SELF(PartyMember)->work[0] = 0x4000;
+        SELF(PartyMember)->work[1] = 0;
+        SELF(PartyMember)->work[2] = TO_COORD(0x100);
     } else {
         switch (ENEMY_COMBATANT(g_Battle.active_battler).enemy_id.byte.type) {
             case 0x99:
             default:
-                SELF(PartyMember)->unk_0C = 0x2000;
-                SELF(PartyMember)->unk_10 = 0;
-                SELF(PartyMember)->unk_14 = TO_COORD(0x1C0);
+                SELF(PartyMember)->work[0] = 0x2000;
+                SELF(PartyMember)->work[1] = 0;
+                SELF(PartyMember)->work[2] = TO_COORD(0x1C0);
                 break;
             case 0x9A:
-                SELF(PartyMember)->unk_0C = 0x10000;
-                SELF(PartyMember)->unk_10 = 0;
-                SELF(PartyMember)->unk_14 = TO_COORD(0x200);
+                SELF(PartyMember)->work[0] = 0x10000;
+                SELF(PartyMember)->work[1] = 0;
+                SELF(PartyMember)->work[2] = TO_COORD(0x200);
                 break;
             case 0xB5:
-                SELF(PartyMember)->unk_0C = -0xE000;
-                SELF(PartyMember)->unk_10 = 0;
-                SELF(PartyMember)->unk_14 = TO_COORD(0x380);
+                SELF(PartyMember)->work[0] = -0xE000;
+                SELF(PartyMember)->work[1] = 0;
+                SELF(PartyMember)->work[2] = TO_COORD(0x380);
                 break;
         }
     }
     Effect_RotatePosition(SELF(PartyMember));
-    record                    = g_BattleEffectBattler;
-    work                      = SELF(PartyMember);
-    work->pos.x.fixed         = record->pos.x.fixed + work->unk_0C;
-    work->pos.y.fixed         = record->pos.y.fixed + work->unk_10;
-    work->pos.z.fixed         = record->pos.z.fixed + work->unk_14;
-    heading                   = ratan2(source->pos.x.fixed - work->pos.x.fixed, source->pos.y.fixed - work->pos.y.fixed);
-    SELF(PartyMember)->unk_0C = heading;
-    SELF(PartyMember)->unk_10 = 0;
+    record                     = g_BattleEffectBattler;
+    work                       = SELF(PartyMember);
+    work->pos.x.fixed          = record->pos.x.fixed + work->work[0];
+    work->pos.y.fixed          = record->pos.y.fixed + work->work[1];
+    work->pos.z.fixed          = record->pos.z.fixed + work->work[2];
+    heading                    = ratan2(source->pos.x.fixed - work->pos.x.fixed, source->pos.y.fixed - work->pos.y.fixed);
+    SELF(PartyMember)->work[0] = heading;
+    SELF(PartyMember)->work[1] = 0;
     Battle_ProjectRange();
     BMagic_Trail[SELF(PartyMember)->unk_04][0].vx = SELF(PartyMember)->screen_x.value;
     BMagic_Trail[SELF(PartyMember)->unk_04][0].vy = SELF(PartyMember)->screen_y.value;
@@ -127,19 +127,19 @@ MATCH static void func_801EF138(void) {
     actor = g_Battle.selected_actor;
     setVector(&pos, (actor->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (actor->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, (actor->pos.z.fixed + 0x800000) >> 17);
     Battle_StepRangeToward(pos, 0xC0);
-    SELF(PartyMember)->unk_10 = SELF(PartyMember)->unk_0C;
-    SELF(PartyMember)->unk_0C = ratan2(actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
+    SELF(PartyMember)->work[1] = SELF(PartyMember)->work[0];
+    SELF(PartyMember)->work[0] = ratan2(actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
     if (func_800AF66C((BattleRange*)actor, 0x8000) != 0) {
         SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed;
         SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
         SELF(PartyMember)->header.step += 1;
     } else {
-        diff                      = (SELF(PartyMember)->unk_10 & ANGLE_MASK) - (SELF(PartyMember)->unk_0C & ANGLE_MASK);
-        SELF(PartyMember)->unk_10 = diff;
+        diff                       = (SELF(PartyMember)->work[1] & ANGLE_MASK) - (SELF(PartyMember)->work[0] & ANGLE_MASK);
+        SELF(PartyMember)->work[1] = diff;
         if (diff < 0) {
-            SELF(PartyMember)->unk_10 = ~diff + 1;
+            SELF(PartyMember)->work[1] = ~diff + 1;
         }
-        if ((u32)(SELF(PartyMember)->unk_10 - 0x601) < 0x3FF) {
+        if ((u32)(SELF(PartyMember)->work[1] - 0x601) < 0x3FF) {
             SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed;
             SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
             SELF(PartyMember)->header.step += 1;

@@ -1047,8 +1047,8 @@ static inline void BattleAdvanceCoords(u8 (*tail_update)(void)) {
         SELF(PartyMember)->unk_03 += 1;
     }
     work = SELF(PartyMember);
-    work->pos.x.fixed += work->unk_0C;
-    work->pos.y.fixed += work->unk_10;
+    work->pos.x.fixed += work->work[0];
+    work->pos.y.fixed += work->work[1];
     tail_update();
 }
 

@@ -19,26 +19,26 @@ extern BattleEffect D_801F0710[];
 #define BMAGIC_EFFECT_SLOT_STEP func_801EFF60
 
 /* Alternates the effect between both sides of the battler by unk_0C. */
-#define MAGIC220_SWAY_AND_SPAWN()                                                                        \
-    if (g_FrameCount & 0x1) {                                                                            \
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->unk_0C; \
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->unk_0C; \
-    } else {                                                                                             \
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->unk_0C; \
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->unk_0C; \
-    }                                                                                                    \
-    if ((g_FrameCount & 0x7) == 0) {                                                                     \
-        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 2));                                             \
-        for (i = 0; i < 16; i++) {                                                                       \
-            slot = BMagic_AllocEffect();                                                                 \
-            if (slot != GAME_NONE) {                                                                     \
-                battler                                = g_BattleEffectBattler;                          \
-                BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;                                              \
-                BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;                                              \
-                BMAGIC_EFFECT_SLOTS[slot].target.party = battler;                                        \
-                g_BattleEffectBattler->param.tick++;                                                     \
-            }                                                                                            \
-        }                                                                                                \
+#define MAGIC220_SWAY_AND_SPAWN()                                                                         \
+    if (g_FrameCount & 0x1) {                                                                             \
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->work[0]; \
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->work[0]; \
+    } else {                                                                                              \
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->work[0]; \
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->work[0]; \
+    }                                                                                                     \
+    if ((g_FrameCount & 0x7) == 0) {                                                                      \
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 2));                                              \
+        for (i = 0; i < 16; i++) {                                                                        \
+            slot = BMagic_AllocEffect();                                                                  \
+            if (slot != GAME_NONE) {                                                                      \
+                battler                                = g_BattleEffectBattler;                           \
+                BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;                                               \
+                BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;                                               \
+                BMAGIC_EFFECT_SLOTS[slot].target.party = battler;                                         \
+                g_BattleEffectBattler->param.tick++;                                                      \
+            }                                                                                             \
+        }                                                                                                 \
     }
 extern StepHandlers3 D_801EEC04;
 extern MagicModule   g_BMagicModule;

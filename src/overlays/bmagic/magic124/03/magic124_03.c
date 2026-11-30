@@ -36,8 +36,8 @@ MATCH static void BMagic_ThundrBreathStart(void) {
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
     Battle_ProjectRange();
     func_800B0118();
-    SELF(PartyMember)->screen_x.value += SELF(PartyMember)->unk_0C;
-    SELF(PartyMember)->screen_y.value += SELF(PartyMember)->unk_10;
+    SELF(PartyMember)->screen_x.value += SELF(PartyMember)->work[0];
+    SELF(PartyMember)->screen_y.value += SELF(PartyMember)->work[1];
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->unk_09     = 8;
     SELF(PartyMember)->timer      = 16;
@@ -145,13 +145,13 @@ MATCH static void BMagic_ThundrBreathThunderBoltAim(void) {
         g_ScratchPad.cells.halves[7] = SELF(PartyMember)->screen_y.value;
         g_ScratchPad.cells.halves[4] = SELF(PartyMember)->screen_x.value = battler->screen_x.value;
         g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value = battler->screen_y.value;
-        SELF(PartyMember)->unk_14 = ratan2(g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]);
+        SELF(PartyMember)->work[2] = ratan2(g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]);
         if (SELF(PartyMember)->unk_04 & 1) {
-            SELF(PartyMember)->unk_14 += RANDOM_MASK(7) << 6;
+            SELF(PartyMember)->work[2] += RANDOM_MASK(7) << 6;
         } else {
-            SELF(PartyMember)->unk_14 -= RANDOM_MASK(7) << 6;
+            SELF(PartyMember)->work[2] -= RANDOM_MASK(7) << 6;
         }
-        SELF(PartyMember)->unk_0C     = 0;
+        SELF(PartyMember)->work[0]    = 0;
         SELF(PartyMember)->param.tick = RANDOM_MASK(0x3F);
         SELF(PartyMember)->unk_09     = 0x10;
         SELF(PartyMember)->timer      = 0;
@@ -168,8 +168,8 @@ MATCH static void BMagic_ThundrBreathThunderBoltGrow(void) {
 
 MATCH static void func_801EF5D8(void) {
     SELF(PartyMember)->timer = 16 + FIXED_MUL(rsin((SELF(PartyMember)->param.tick & 0x3F) << 6), 4);
-    SELF(PartyMember)->unk_0C++;
-    if (SELF(PartyMember)->unk_0C == 0x10) {
+    SELF(PartyMember)->work[0]++;
+    if (SELF(PartyMember)->work[0] == 0x10) {
         SELF(PartyMember)->header.step++;
     }
 }
@@ -211,7 +211,7 @@ MATCH static void BMagic_ThundrBreathThunderBoltDraw(void) {
     grey                      = SELF(PartyMember)->unk_09 * 15;
     g_ScratchPadVectors[0].vx = RIBBON_PREV_X = SELF(PartyMember)->screen_x.value;
     g_ScratchPadVectors[0].vy = RIBBON_PREV_Y = SELF(PartyMember)->screen_y.value;
-    angle                                     = SELF(PartyMember)->unk_14 - ANGLE_90;
+    angle                                     = SELF(PartyMember)->work[2] - ANGLE_90;
     sway                                      = FIXED_MUL(rsin((SELF(PartyMember)->param.tick & 0x1F) << 7), 4);
     RIBBON_NEXT_X                             = g_ScratchPadVectors[0].vx + FIXED_MUL(rsin(angle), sway);
     RIBBON_NEXT_Y                             = g_ScratchPadVectors[0].vy + FIXED_MUL(rcos(angle), sway);
@@ -223,8 +223,8 @@ MATCH static void BMagic_ThundrBreathThunderBoltDraw(void) {
         }
         RIBBON_PREV_X = RIBBON_NEXT_X;
         RIBBON_PREV_Y = RIBBON_NEXT_Y;
-        g_ScratchPadVectors[0].vx += FIXED_MUL(rsin(SELF(PartyMember)->unk_14), 16);
-        g_ScratchPadVectors[0].vy += FIXED_MUL(rcos(SELF(PartyMember)->unk_14), 16);
+        g_ScratchPadVectors[0].vx += FIXED_MUL(rsin(SELF(PartyMember)->work[2]), 16);
+        g_ScratchPadVectors[0].vy += FIXED_MUL(rcos(SELF(PartyMember)->work[2]), 16);
         sway              = FIXED_MUL(rsin(((SELF(PartyMember)->param.tick + i) & 0x1F) << 7), FIXED_MUL(rsin(i * (ANGLE_180 / SELF(PartyMember)->timer)), RANDOM_MASK(0xF) + 0x18));
         RIBBON_NEXT_X     = g_ScratchPadVectors[0].vx + FIXED_MUL(rsin(angle), sway);
         RIBBON_NEXT_Y     = g_ScratchPadVectors[0].vy + FIXED_MUL(rcos(angle), sway);

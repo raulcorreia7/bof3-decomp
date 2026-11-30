@@ -69,8 +69,8 @@ MATCH void Battle_UpdateJumpAttack(void) {
 MATCH void Battle_JumpAttackTakeOff(void) {
     PartyMember* work;
 
-    work         = SELF(PartyMember);
-    work->unk_20 = work->pos.z.fixed + 0x04000000;
+    work          = SELF(PartyMember);
+    work->work[5] = work->pos.z.fixed + 0x04000000;
     Script_Select((work->facing + 0x38) & BYTE_MASK);
     SELF(PartyMember)->param.tick = 0x10;
     SELF(PartyMember)->header.mode++;
@@ -175,19 +175,19 @@ MATCH void Battle_JumpAttackReturnStart(void) {
         if (delta_x < 0) {
             delta_x += 0xF;
         }
-        work->unk_0C = delta_x >> 4;
-        delta_y      = g_Game.members[*battler].pos.y.fixed - work->pos.y.fixed;
+        work->work[0] = delta_x >> 4;
+        delta_y       = g_Game.members[*battler].pos.y.fixed - work->pos.y.fixed;
         if (delta_y < 0) {
             delta_y += 0xF;
         }
-        work->unk_10 = delta_y >> 4;
-        work->unk_14 = 0x40;
-        work->unk_20 = -8;
-        delta_z      = g_Game.members[*battler].pos.z.fixed - work->pos.z.fixed;
+        work->work[1] = delta_y >> 4;
+        work->work[2] = 0x40;
+        work->work[5] = -8;
+        delta_z       = g_Game.members[*battler].pos.z.fixed - work->pos.z.fixed;
         if (delta_z < 0) {
             delta_z += 0xF;
         }
-        work->unk_18 = delta_z >> 4;
+        work->work[3] = delta_z >> 4;
         work->header.mode++;
         func_801DEE4C();
     }
@@ -198,12 +198,12 @@ MATCH void Battle_JumpAttackReturnArc(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    work->pos.x.fixed += work->unk_0C;
-    work->pos.y.fixed += work->unk_10;
-    COORD_INT(work->pos.z) += work->unk_14;
-    work->pos.z.fixed += work->unk_18;
-    work->unk_14 += work->unk_20;
-    if (work->unk_14 == -0x40) {
+    work->pos.x.fixed += work->work[0];
+    work->pos.y.fixed += work->work[1];
+    COORD_INT(work->pos.z) += work->work[2];
+    work->pos.z.fixed += work->work[3];
+    work->work[2] += work->work[5];
+    if (work->work[2] == -0x40) {
         work->header.mode++;
     }
     func_801DEE4C();

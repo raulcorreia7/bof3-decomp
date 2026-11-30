@@ -245,8 +245,8 @@ MATCH static void BMagic_SilenceOrbitStart(void) {
     value                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = value;
     if (!(value & BYTE_MASK)) {
-        SELF(PartyMember)->unk_0C = 0x100;
-        SELF(PartyMember)->unk_18 = 4;
+        SELF(PartyMember)->work[0] = 0x100;
+        SELF(PartyMember)->work[3] = 4;
         if (SELF(PartyMember)->header.mode != 0) {
             SELF(PartyMember)->param.tick = 0;
             SELF(PartyMember)->unk_09     = 0;
@@ -267,7 +267,7 @@ MATCH static void BMagic_SilenceOrbitSpin(void) {
 
     SELF(PartyMember)->param.tick += 1;
     g_ScratchPad.cells.words[1]    = (++SELF(PartyMember)->unk_09 & 0x3F) << 6;
-    g_ScratchPad.cells.words[0]    = SELF(PartyMember)->unk_0C -= SELF(PartyMember)->unk_18;
+    g_ScratchPad.cells.words[0]    = SELF(PartyMember)->work[0] -= SELF(PartyMember)->work[3];
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + ((rsin(g_ScratchPad.cells.words[1]) * g_ScratchPad.cells.words[0]) >> 3);
     offset                         = rcos(g_ScratchPad.cells.words[1]) * g_ScratchPad.cells.words[0];
     battler                        = g_BattleEffectBattler;
@@ -277,7 +277,7 @@ MATCH static void BMagic_SilenceOrbitSpin(void) {
     if (work->timer < 33) {
         work->timer += 1;
     }
-    if (SELF(PartyMember)->unk_0C == 0) {
+    if (SELF(PartyMember)->work[0] == 0) {
         if (SELF(PartyMember)->unk_04 != 0) {
             BATTLE_ACTIVE_WORK->param.tick -= 1;
             SELF(PartyMember)->header.flags = 0;

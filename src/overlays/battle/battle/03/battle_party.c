@@ -104,12 +104,12 @@ MATCH void Battle_PartyModeInit(void) {
     work                                = SELF(PartyMember);
     work->unk_29                        = 4;
     out                                 = SELF(PartyMember);
-    work->unk_0C                        = 0;
-    work->unk_10                        = 0;
-    work->unk_14                        = 0;
-    work->unk_18                        = 0;
-    work->unk_1C                        = 0;
-    work->unk_20                        = 0;
+    work->work[0]                       = 0;
+    work->work[1]                       = 0;
+    work->work[2]                       = 0;
+    work->work[3]                       = 0;
+    work->work[4]                       = 0;
+    work->work[5]                       = 0;
     out->facing                         = g_Battle.scroll_dir;
     SELF(PartyMember)->unk_48           = 0;
     tail                                = SELF(PartyMember);
@@ -673,8 +673,8 @@ MATCH void Battle_PartyRecoilStart(void) {
     }
     work                                = SELF(PartyMember);
     *(u16*)(((u32)enemy_work + 0x11Cu)) = 0;
-    work->unk_0C                        = 0;
-    work->unk_10                        = -0x2000;
+    work->work[0]                       = 0;
+    work->work[1]                       = -0x2000;
     Effect_RotatePosition(work);
     SELF(PartyMember)->timer = 4;
     Battle_IsPartyMemberBlocked();
@@ -725,9 +725,9 @@ MATCH void Battle_PartyRecoilApply(void) {
          * test load. */
         countdown         = FAKE_VOLATILE(u8, work->timer);
         position_x        = work->pos.x.fixed;
-        delta_x           = work->unk_0C;
+        delta_x           = work->work[0];
         position_y        = work->pos.y.fixed;
-        delta_y           = work->unk_10;
+        delta_y           = work->work[1];
         countdown         = countdown - 1;
         position_x        = position_x - delta_x;
         position_y        = position_y - delta_y;

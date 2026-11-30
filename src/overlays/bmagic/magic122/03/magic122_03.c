@@ -101,28 +101,28 @@ MATCH static void BMagic_FlameBreathBeamAim(void) {
         } else {
             switch (SELF(PartyMember)->facing) {
                 case 0:
-                    SELF(PartyMember)->unk_0C = 41;
-                    SELF(PartyMember)->unk_10 = -13;
+                    SELF(PartyMember)->work[0] = 41;
+                    SELF(PartyMember)->work[1] = -13;
                     break;
                 case 1:
-                    SELF(PartyMember)->unk_0C = -41;
-                    SELF(PartyMember)->unk_10 = -13;
+                    SELF(PartyMember)->work[0] = -41;
+                    SELF(PartyMember)->work[1] = -13;
                     break;
                 case 2:
-                    SELF(PartyMember)->unk_0C = -38;
-                    SELF(PartyMember)->unk_10 = -38;
+                    SELF(PartyMember)->work[0] = -38;
+                    SELF(PartyMember)->work[1] = -38;
                     break;
                 default:
-                    SELF(PartyMember)->unk_0C = 38;
-                    SELF(PartyMember)->unk_10 = -38;
+                    SELF(PartyMember)->work[0] = 38;
+                    SELF(PartyMember)->work[1] = -38;
                     break;
             }
         }
-        SELF(PartyMember)->screen_x.value += SELF(PartyMember)->unk_0C;
-        SELF(PartyMember)->screen_y.value += SELF(PartyMember)->unk_10;
+        SELF(PartyMember)->screen_x.value += SELF(PartyMember)->work[0];
+        SELF(PartyMember)->screen_y.value += SELF(PartyMember)->work[1];
         g_ScratchPad.cells.halves[4]  = SELF(PartyMember)->screen_x.value;
         g_ScratchPad.cells.halves[5]  = SELF(PartyMember)->screen_y.value;
-        SELF(PartyMember)->unk_14     = ratan2(g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]);
+        SELF(PartyMember)->work[2]    = ratan2(g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]);
         SELF(PartyMember)->unk_04     = 16;
         SELF(PartyMember)->param.tick = 17;
         SELF(PartyMember)->unk_09     = 0;
@@ -165,7 +165,7 @@ MATCH static void BMagic_FlameBreathBeamDrawTextured(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value;
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_14;
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->work[2];
     for (i = 1; i < SELF(PartyMember)->timer + 1; i++) {
         g_ScratchPad.cells.halves[6] = g_ScratchPad.cells.halves[4];
         g_ScratchPad.cells.halves[7] = g_ScratchPad.cells.halves[5];
@@ -249,7 +249,7 @@ MATCH static void BMagic_FlameBreathBeamDrawGlow(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value;
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_14;
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->work[2];
     iteration                    = 1;
     if (iteration < SELF(PartyMember)->timer + 1) {
         do {

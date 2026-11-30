@@ -93,10 +93,10 @@ MATCH static void BMagic_BurnFlameStart(void) {
         dst->pos.x.fixed              = src->pos.x.fixed;
         dst->pos.y.fixed              = src->pos.y.fixed;
         z                             = src->pos.z.fixed;
-        dst->unk_20                   = 8;
+        dst->work[5]                  = 8;
         dst->timer                    = 2;
         dst->pos.z.fixed              = z;
-        dst->unk_14                   = 0;
+        dst->work[2]                  = 0;
         SELF(PartyMember)->param.tick = 0x10;
         SELF(PartyMember)->unk_09     = 0x20;
         SELF(PartyMember)->header.mode++;
@@ -107,10 +107,10 @@ MATCH static void func_801EF0A4(void) {
     PartyMember* work;
     s32          sum;
 
-    work         = SELF(PartyMember);
-    sum          = work->unk_20 + work->timer;
-    work->unk_20 = sum;
-    work->unk_14 += sum;
+    work          = SELF(PartyMember);
+    sum           = work->work[5] + work->timer;
+    work->work[5] = sum;
+    work->work[2] += sum;
     work->unk_09 -= 2;
     if (SELF(PartyMember)->unk_09 == 16) {
         SELF(PartyMember)->header.mode++;
@@ -125,8 +125,8 @@ MATCH void func_801EF108(void) {
     work         = SELF(PartyMember);
     timer        = work->unk_09 - 1;
     work->unk_09 = timer;
-    work->unk_20 += work->timer;
-    work->unk_14 += work->unk_20;
+    work->work[5] += work->timer;
+    work->work[2] += work->work[5];
     if (timer == 0) {
         g_BattleEffectBattler->param.tick--;
         Effect_Reset();
@@ -145,7 +145,7 @@ MATCH static void BMagic_DrawBurnSprites(void) {
 
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->param.tick * 8;
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 4;
-    g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_14 + 0x20;
+    g_ScratchPad.cells.halves[3] = SELF(PartyMember)->work[2] + 0x20;
     g_ScratchPad.cells.halves[4] = (g_FrameCount & 0xF) << 8;
     g_ScratchPadVectors[1].vx    = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[1].vy    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);

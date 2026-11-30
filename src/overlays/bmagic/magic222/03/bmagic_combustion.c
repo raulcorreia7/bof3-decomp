@@ -9,10 +9,10 @@ MATCH static void BMagic_CombustionSparkPlace(void) {
 
     r                              = rand();
     phase                          = SELF(PartyMember)->param.tick;
-    SELF(PartyMember)->unk_0C      = (r & 0x7) + 8;
+    SELF(PartyMember)->work[0]     = (r & 0x7) + 8;
     *angle                         = phase << 9;
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + (rsin(*angle) * SELF(PartyMember)->unk_0C);
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + (rcos(*angle) * SELF(PartyMember)->unk_0C);
+    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + (rsin(*angle) * SELF(PartyMember)->work[0]);
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + (rcos(*angle) * SELF(PartyMember)->work[0]);
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     SELF(PartyMember)->unk_09      = 8;
     SELF(PartyMember)->timer       = 16;
@@ -29,11 +29,11 @@ MATCH static void BMagic_CombustionSparkFly(void) {
     task       = SELF(PartyMember);
     angle_cell = &D_1F800004;
     direction  = task->param.tick;
-    task->unk_0C += 1;
+    task->work[0] += 1;
     *angle_cell                    = direction << 9;
-    velocity                       = rsin((s16)(direction << 9)) * SELF(PartyMember)->unk_0C;
+    velocity                       = rsin((s16)(direction << 9)) * SELF(PartyMember)->work[0];
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + velocity;
-    velocity                       = rcos(*angle_cell) * SELF(PartyMember)->unk_0C;
+    velocity                       = rcos(*angle_cell) * SELF(PartyMember)->work[0];
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + velocity;
     if (--SELF(PartyMember)->unk_09 == 0) {
         SELF(PartyMember)->header.step += 1;
@@ -48,10 +48,10 @@ MATCH static void BMagic_CombustionSparkEnd(void) {
 
     angle_cell = &D_1F800004;
     phase      = SELF(PartyMember)->param.tick;
-    SELF(PartyMember)->unk_0C += 1;
+    SELF(PartyMember)->work[0] += 1;
     *angle_cell                    = phase << 9;
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin((s16)(phase << 9)) * SELF(PartyMember)->unk_0C;
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * SELF(PartyMember)->unk_0C;
+    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin((s16)(phase << 9)) * SELF(PartyMember)->work[0];
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * SELF(PartyMember)->work[0];
     count                          = SELF(PartyMember)->timer - 1;
     SELF(PartyMember)->timer       = count;
     if (count == 0) {

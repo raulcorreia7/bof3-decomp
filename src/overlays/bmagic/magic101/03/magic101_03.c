@@ -139,10 +139,10 @@ MATCH static void func_801EF3DC(void) {
         SELF(PartyMember)->param.tick  = SELF(PartyMember)->unk_04 * 0x4 & 0x3F;
         work                           = SELF(PartyMember);
         value                          = D_801EFCC0[work->unk_04];
-        work->unk_10                   = 0x60;
-        work->unk_14                   = 0x20;
+        work->work[1]                  = 0x60;
+        work->work[2]                  = 0x20;
         work->unk_09                   = work->unk_04 * 4 + 1;
-        work->unk_0C                   = value << 8;
+        work->work[0]                  = value << 8;
         SELF(PartyMember)->timer       = 0;
         SELF(PartyMember)->header.step += 1;
     }
@@ -188,10 +188,10 @@ MATCH static void BMagic_TyphoonSpiralHold(void) {
     effectForFacing             = SELF(PartyMember);
     effectForFacing->param.tick = D_801EFCE0[effectForFacing->facing];
     effectForSetup              = SELF(PartyMember);
-    effectForSetup->unk_10      = 128;
-    effectForSetup->unk_14      = 128;
+    effectForSetup->work[1]     = 128;
+    effectForSetup->work[2]     = 128;
     effectForSetup->unk_09      = 16;
-    effectForSetup->unk_1C      = 24;
+    effectForSetup->work[4]     = 24;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -201,7 +201,7 @@ MATCH static void func_801EF690(void) {
 
     SELF(PartyMember)->param.tick += 4;
     work = SELF(PartyMember);
-    work->unk_10 += work->unk_1C;
+    work->work[1] += work->work[4];
     counter      = work->unk_09 - 1;
     work->unk_09 = counter;
     if (!(counter & BYTE_MASK)) {
@@ -215,12 +215,12 @@ MATCH static void func_801EF700(void) {
     PartyMember* work;
 
     SELF(PartyMember)->param.tick += SELF(PartyMember)->timer >> 1;
-    work         = SELF(PartyMember);
-    counter      = work->timer - 1;
-    value        = work->unk_1C - 2;
-    work->timer  = counter;
-    work->unk_1C = value;
-    work->unk_10 += value;
+    work          = SELF(PartyMember);
+    counter       = work->timer - 1;
+    value         = work->work[4] - 2;
+    work->timer   = counter;
+    work->work[4] = value;
+    work->work[1] += value;
     if (!(counter & BYTE_MASK)) {
         g_BattleEffectBattler->param.tick -= 1;
         Effect_Reset();
@@ -235,9 +235,9 @@ MATCH void func_801EF78C(void) {
 
     PushMatrix();
     if (BATTLE_ACTIVE_WORK->facing & 0x1) {
-        setVector(&rot, 0, SELF(PartyMember)->unk_0C, 0);
+        setVector(&rot, 0, SELF(PartyMember)->work[0], 0);
     } else {
-        setVector(&rot, SELF(PartyMember)->unk_0C, 0, 0);
+        setVector(&rot, SELF(PartyMember)->work[0], 0, 0);
     }
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
@@ -253,8 +253,8 @@ MATCH static void BMagic_TyphoonSpiralDraw(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_10 + FIXED_MUL(rsin(0), SELF(PartyMember)->unk_14);
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_10;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->work[1] + FIXED_MUL(rsin(0), SELF(PartyMember)->work[2]);
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->work[1];
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->param.tick;
     g_ScratchPad.cells.halves[3] = (g_ScratchPad.cells.halves[2] & 0x3F) << 6;
     g_ScratchPadVectors[1].vx    = FIXED_MUL(rsin(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[0]);
@@ -263,7 +263,7 @@ MATCH static void BMagic_TyphoonSpiralDraw(void) {
     g_ScratchPadVectors[3].vy    = FIXED_MUL(rcos(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[1]);
     for (i = 1; i < 32; i++) {
         g_ScratchPad.cells.halves[3] = ((i + g_ScratchPad.cells.halves[2]) & 0x3F) * 64;
-        g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_10 + FIXED_MUL(rsin(i << 6), SELF(PartyMember)->unk_14);
+        g_ScratchPad.cells.halves[0] = SELF(PartyMember)->work[1] + FIXED_MUL(rsin(i << 6), SELF(PartyMember)->work[2]);
         g_ScratchPadVectors[0].vx    = g_ScratchPadVectors[1].vx;
         g_ScratchPadVectors[0].vy    = g_ScratchPadVectors[1].vy;
         g_ScratchPadVectors[0].vz    = 0;

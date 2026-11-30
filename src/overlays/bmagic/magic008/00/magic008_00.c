@@ -581,8 +581,8 @@ MATCH static void BMagic_SkillStrikeDashStart(void) {
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
-    SELF(PartyMember)->unk_0C      = D_801F1C04[SELF(PartyMember)->param.tick].x;
-    SELF(PartyMember)->unk_10      = D_801F1C04[SELF(PartyMember)->param.tick].y;
+    SELF(PartyMember)->work[0]     = D_801F1C04[SELF(PartyMember)->param.tick].x;
+    SELF(PartyMember)->work[1]     = D_801F1C04[SELF(PartyMember)->param.tick].y;
     Effect_RotatePosition(SELF(PartyMember));
     SELF(PartyMember)->unk_09 = func_800AFF98();
     SELF(PartyMember)->header.step += 1;
@@ -603,8 +603,8 @@ MATCH static void BMagic_SkillStrikeDashFlicker(void) {
             SELF(PartyMember)->header.step += 1;
         }
     } else {
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->unk_0C;
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->unk_10;
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->work[0];
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->work[1];
     }
 }
 
@@ -625,8 +625,8 @@ MATCH static void BMagic_SkillStrikeDashStrike(void) {
             SELF(PartyMember)->header.step += 1;
         }
     } else {
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->unk_0C;
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->unk_10;
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->work[0];
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->work[1];
     }
 }
 

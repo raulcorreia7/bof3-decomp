@@ -130,11 +130,11 @@ MATCH static void func_801EF3B8(void) {
         battler                   = g_BattleEffectBattler;
         work                      = SELF(PartyMember);
         WorldPos_Copy(&work->pos, &battler->pos);
-        work->unk_0C = D_801EF9D0[work->param.tick].x;
-        work->unk_10 = D_801EF9D0[work->param.tick].y;
+        work->work[0] = D_801EF9D0[work->param.tick].x;
+        work->work[1] = D_801EF9D0[work->param.tick].y;
         Effect_RotatePosition(work);
-        SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->unk_0C;
-        SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->unk_10;
+        SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
+        SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
         SELF(PartyMember)->pos.z.fixed += D_801EF9D0[SELF(PartyMember)->param.tick].z;
         Battle_ProjectRange();
         SELF(PartyMember)->unk_09 = 0;

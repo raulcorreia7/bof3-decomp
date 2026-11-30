@@ -32,8 +32,8 @@ MATCH void func_800C18FC(void) {
     SELF(PartyMember)->unk_09 = MEM_PTR(u8, 0x800E40CEu)[type * 0x88u];
     Battle_RequestEnemyScript(2);
     func_801E30F8();
-    SELF(PartyMember)->unk_0C = 0x4000;
-    SELF(PartyMember)->unk_18 = SELF(PartyMember)->pos.x.fixed + 0x30000;
+    SELF(PartyMember)->work[0] = 0x4000;
+    SELF(PartyMember)->work[3] = SELF(PartyMember)->pos.x.fixed + 0x30000;
     SELF(PartyMember)->header.step++;
 }
 
@@ -43,13 +43,13 @@ MATCH static void func_800C1980(void) {
     if (--SELF(PartyMember)->unk_09 == 0) {
         Battle_PlayEnemySE(*g_BattleCurrentEnemy->unk_E8);
     }
-    SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->unk_0C;
-    if (SELF(PartyMember)->pos.x.fixed == SELF(PartyMember)->unk_18) {
+    SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
+    if (SELF(PartyMember)->pos.x.fixed == SELF(PartyMember)->work[3]) {
         Battle_MarkDamaged(g_Battle.target_selector);
         Battle_TriggerCritical();
         work = SELF(PartyMember);
         work->header.mode++;
-        work->unk_18 -= 0x30000;
+        work->work[3] -= 0x30000;
         SELF(PartyMember)->header.step = 0;
     }
     Battle_IsEnemyBlocked();

@@ -275,19 +275,19 @@ MATCH static void func_800C2310(void) {
         if (delta_x < 0) {
             delta_x += 0xF;
         }
-        work->unk_0C = delta_x >> 4;
-        delta_y      = g_BattleEnemyBattlers[*battler - 3].pos.y.fixed - work->pos.y.fixed;
+        work->work[0] = delta_x >> 4;
+        delta_y       = g_BattleEnemyBattlers[*battler - 3].pos.y.fixed - work->pos.y.fixed;
         if (delta_y < 0) {
             delta_y += 0xF;
         }
-        work->unk_10 = delta_y >> 4;
-        work->unk_14 = 0x40;
-        work->unk_20 = -8;
-        delta_z      = g_BattleEnemyBattlers[*battler - 3].pos.z.fixed - work->pos.z.fixed;
+        work->work[1] = delta_y >> 4;
+        work->work[2] = 0x40;
+        work->work[5] = -8;
+        delta_z       = g_BattleEnemyBattlers[*battler - 3].pos.z.fixed - work->pos.z.fixed;
         if (delta_z < 0) {
             delta_z += 0xF;
         }
-        work->unk_18 = delta_z >> 4;
+        work->work[3] = delta_z >> 4;
         work->header.step++;
         Script_AnimStepOnce();
     }
@@ -297,12 +297,12 @@ MATCH static void func_800C244C(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    work->pos.x.fixed += work->unk_0C;
-    work->pos.y.fixed += work->unk_10;
-    COORD_INT(work->pos.z) += work->unk_14;
-    work->pos.z.fixed += work->unk_18;
-    work->unk_14 += work->unk_20;
-    if (work->unk_14 == -0x40) {
+    work->pos.x.fixed += work->work[0];
+    work->pos.y.fixed += work->work[1];
+    COORD_INT(work->pos.z) += work->work[2];
+    work->pos.z.fixed += work->work[3];
+    work->work[2] += work->work[5];
+    if (work->work[2] == -0x40) {
         work->header.step++;
     }
     Script_AnimStepOnce();

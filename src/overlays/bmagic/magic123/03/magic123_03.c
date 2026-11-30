@@ -45,28 +45,28 @@ MATCH static void BMagic_FrostBreathStart(void) {
     } else {
         switch (SELF(PartyMember)->facing) {
             case 0:
-                SELF(PartyMember)->unk_0C = 0x29;
-                SELF(PartyMember)->unk_10 = -0xD;
+                SELF(PartyMember)->work[0] = 0x29;
+                SELF(PartyMember)->work[1] = -0xD;
                 break;
             case 1:
-                SELF(PartyMember)->unk_0C = -0x29;
-                SELF(PartyMember)->unk_10 = -0xD;
+                SELF(PartyMember)->work[0] = -0x29;
+                SELF(PartyMember)->work[1] = -0xD;
                 break;
             case 2:
-                SELF(PartyMember)->unk_0C = -0x26;
-                SELF(PartyMember)->unk_10 = -0x26;
+                SELF(PartyMember)->work[0] = -0x26;
+                SELF(PartyMember)->work[1] = -0x26;
                 break;
             default:
-                SELF(PartyMember)->unk_0C = 0x26;
-                SELF(PartyMember)->unk_10 = -0x26;
+                SELF(PartyMember)->work[0] = 0x26;
+                SELF(PartyMember)->work[1] = -0x26;
                 break;
         }
     }
-    SELF(PartyMember)->screen_x.value += SELF(PartyMember)->unk_0C;
-    SELF(PartyMember)->screen_y.value += SELF(PartyMember)->unk_10;
+    SELF(PartyMember)->screen_x.value += SELF(PartyMember)->work[0];
+    SELF(PartyMember)->screen_y.value += SELF(PartyMember)->work[1];
     g_ScratchPad.cells.halves[3]  = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[4]  = SELF(PartyMember)->screen_y.value;
-    SELF(PartyMember)->unk_14     = ratan2(g_ScratchPad.cells.halves[5] - g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4]);
+    SELF(PartyMember)->work[2]    = ratan2(g_ScratchPad.cells.halves[5] - g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4]);
     SELF(PartyMember)->param.tick = 0;
     for (i = 0; i < BMAGIC_EFFECT_COUNT; i++) {
         slot                                   = BMagic_AllocEffect();
@@ -103,12 +103,12 @@ MATCH static void BMagic_FrostBreathMoteLaunch(void) {
         SELF(PartyMember)->screen_x.value = g_BattleEffectBattler->screen_x.value;
         SELF(PartyMember)->screen_y.value = g_BattleEffectBattler->screen_y.value;
         if RANDOM_MASK (1) {
-            SELF(PartyMember)->unk_14 = g_BattleEffectBattler->unk_14 + RANDOM_MASK(BYTE_MASK);
+            SELF(PartyMember)->work[2] = g_BattleEffectBattler->work[2] + RANDOM_MASK(BYTE_MASK);
         } else {
-            SELF(PartyMember)->unk_14 = g_BattleEffectBattler->unk_14 - RANDOM_MASK(BYTE_MASK);
+            SELF(PartyMember)->work[2] = g_BattleEffectBattler->work[2] - RANDOM_MASK(BYTE_MASK);
         }
         SELF(PartyMember)->unk_03     = RANDOM_MASK(7);
-        SELF(PartyMember)->unk_0C     = RANDOM_MASK(7) + 8;
+        SELF(PartyMember)->work[0]    = RANDOM_MASK(7) + 8;
         SELF(PartyMember)->param.tick = rand();
         SELF(PartyMember)->unk_09     = RANDOM_MASK(0xF) + 8;
         SELF(PartyMember)->timer      = 2;
@@ -122,8 +122,8 @@ MATCH static void BMagic_FrostBreathMoteFly(void) {
 
     SELF(PartyMember)->param.tick++;
     angle                        = &g_ScratchPad.cells.halves[2];
-    *angle                       = SELF(PartyMember)->unk_14 + FIXED_MUL(rsin((SELF(PartyMember)->param.tick & 0x3F) << 6), 128);
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_0C;
+    *angle                       = SELF(PartyMember)->work[2] + FIXED_MUL(rsin((SELF(PartyMember)->param.tick & 0x3F) << 6), 128);
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->work[0];
     SELF(PartyMember)->screen_x.value += FIXED_MUL(rsin(*angle), g_ScratchPad.cells.halves[0]);
     SELF(PartyMember)->screen_y.value += FIXED_MUL(rcos(*angle), g_ScratchPad.cells.halves[0]);
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->screen_x.value;

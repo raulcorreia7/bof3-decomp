@@ -117,21 +117,21 @@ MATCH static void BMagic_HowlingChildStart(void) {
     SELF(PartyMember)->scale.x = COORD_ONE;
     SELF(PartyMember)->scale.y = COORD_ONE;
     SELF(PartyMember)->unk_48  = 2;
-    SELF(PartyMember)->unk_0C  = -0xC60;
-    SELF(PartyMember)->unk_10  = 0x1080;
-    SELF(PartyMember)->unk_18  = 0x60;
-    SELF(PartyMember)->unk_1C  = -0x80;
+    SELF(PartyMember)->work[0] = -0xC60;
+    SELF(PartyMember)->work[1] = 0x1080;
+    SELF(PartyMember)->work[3] = 0x60;
+    SELF(PartyMember)->work[4] = -0x80;
     SELF(PartyMember)->header.step++;
 }
 
 /* func_801EF3A4 */
 MATCH static void BMagic_HowlingChildOut(void) {
     Script_AnimStepLoop();
-    SELF(PartyMember)->unk_0C += SELF(PartyMember)->unk_18;
-    SELF(PartyMember)->unk_10 += SELF(PartyMember)->unk_1C;
-    SELF(PartyMember)->scale.x += SELF(PartyMember)->unk_0C;
-    SELF(PartyMember)->scale.y += SELF(PartyMember)->unk_10;
-    if (SELF(PartyMember)->unk_0C == 0) {
+    SELF(PartyMember)->work[0] += SELF(PartyMember)->work[3];
+    SELF(PartyMember)->work[1] += SELF(PartyMember)->work[4];
+    SELF(PartyMember)->scale.x += SELF(PartyMember)->work[0];
+    SELF(PartyMember)->scale.y += SELF(PartyMember)->work[1];
+    if (SELF(PartyMember)->work[0] == 0) {
         SELF(PartyMember)->unk_09 = 0x10;
         SELF(PartyMember)->header.step += 1;
     }
@@ -145,8 +145,8 @@ MATCH static void BMagic_HowlingChildHold(void) {
     timer                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = timer;
     if (!(timer & BYTE_MASK)) {
-        SELF(PartyMember)->unk_18 = 0x60;
-        SELF(PartyMember)->unk_1C = -0x80;
+        SELF(PartyMember)->work[3] = 0x60;
+        SELF(PartyMember)->work[4] = -0x80;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -157,11 +157,11 @@ MATCH static void BMagic_HowlingChildBack(void) {
 
     Script_AnimStepLoop();
     work = SELF(PartyMember);
-    work->unk_0C += work->unk_18;
-    work->unk_10 += work->unk_1C;
-    work->scale.x += work->unk_0C;
-    work->scale.y += work->unk_10;
-    if (work->unk_0C == 0xC00) {
+    work->work[0] += work->work[3];
+    work->work[1] += work->work[4];
+    work->scale.x += work->work[0];
+    work->scale.y += work->work[1];
+    if (work->work[0] == 0xC00) {
         work->header.step++;
     }
 }

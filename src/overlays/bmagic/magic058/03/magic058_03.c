@@ -87,7 +87,7 @@ MATCH static void BMagic_SanctuaryRingStart(void) {
     work->pos.y.fixed         = actor->pos.y.fixed;
     z                         = actor->pos.z.fixed;
     work->timer               = 16;
-    work->unk_0C              = 8;
+    work->work[0]             = 8;
     work->pos.z.fixed         = z;
     SELF(PartyMember)->header.step += 1;
 }
@@ -97,8 +97,8 @@ MATCH void func_801EF080(void) {
     u8 j;
     u8 slot;
 
-    SELF(PartyMember)->unk_0C += 32;
-    g_ScratchPadHalves = SELF(PartyMember)->unk_0C;
+    SELF(PartyMember)->work[0] += 32;
+    g_ScratchPadHalves = SELF(PartyMember)->work[0];
     for (i = 0; i < 8; i++) {
         if (D_801F0FD4[i + 3] == 0 && !(Battle_SlotIsBlocked((u8)(i + 3)) & BYTE_MASK) && func_801EFDD4(&g_BattleEnemyBattlers[i]) && g_Battle.active_battler != i + 3) {
             D_801F0FD4[i + 3] = -1;
@@ -125,7 +125,7 @@ MATCH void func_801EF080(void) {
             }
         }
     }
-    if (SELF(PartyMember)->unk_0C > 0x600) {
+    if (SELF(PartyMember)->work[0] > 0x600) {
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -164,9 +164,9 @@ MATCH static void BMagic_SanctuaryMoteWait(void) {
             work->pos.y.fixed = ENEMY_COMBATANT(work->param.tick).pos.y.fixed;
             work->pos.z.fixed = ENEMY_COMBATANT(work->param.tick).pos.z.fixed;
         }
-        SELF(PartyMember)->unk_0C = 16;
-        SELF(PartyMember)->unk_18 = 16;
-        SELF(PartyMember)->timer  = 16;
+        SELF(PartyMember)->work[0] = 16;
+        SELF(PartyMember)->work[3] = 16;
+        SELF(PartyMember)->timer   = 16;
         SELF(PartyMember)->header.step += 1;
         SELF(PartyMember)->header.step += 1;
     }
@@ -176,9 +176,9 @@ MATCH static void BMagic_SanctuaryMoteWait(void) {
 MATCH static void BMagic_SanctuaryMoteSlow(void) {
     PartyMember* work;
 
-    work         = SELF(PartyMember);
-    work->unk_0C = work->unk_0C + work->unk_18;
-    if (--work->unk_18 == 0x10) {
+    work          = SELF(PartyMember);
+    work->work[0] = work->work[0] + work->work[3];
+    if (--work->work[3] == 0x10) {
         work->header.step++;
     }
 }
@@ -187,9 +187,9 @@ MATCH static void func_801EF61C(void) {
     PartyMember* work;
     u8           timer;
     work = SELF(PartyMember);
-    work->unk_0C += work->unk_18;
+    work->work[0] += work->work[3];
     if (g_FrameCount & 1) {
-        work->unk_18 -= 1;
+        work->work[3] -= 1;
         timer       = work->timer - 1;
         work->timer = timer;
         if (timer == 0) {
@@ -208,8 +208,8 @@ MATCH static void func_801EF74C(void) {
     s32      i;
     s32      tpage;
 
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_0C + 0x80;
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_0C;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->work[0] + 0x80;
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->work[0];
     g_ScratchPadVectors[1].vx    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[1].vy    = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[3].vx    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[1]);
@@ -246,8 +246,8 @@ MATCH static void func_801EFA78(void) {
     s32      tpage;
 
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->timer * 6;
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_0C + 0x40;
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_0C;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->work[0] + 0x40;
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->work[0];
     g_ScratchPadVectors[1].vx    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[1].vy    = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[3].vx    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[1]);

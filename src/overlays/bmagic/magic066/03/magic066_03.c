@@ -79,8 +79,8 @@ MATCH static void BMagic_TsunamiWaveStart(void) {
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     SELF(PartyMember)->param.tick  = 0x1A;
     SELF(PartyMember)->unk_09      = 0x10;
-    SELF(PartyMember)->unk_10      = 0;
-    SELF(PartyMember)->unk_14      = 0xF0;
+    SELF(PartyMember)->work[1]     = 0;
+    SELF(PartyMember)->work[2]     = 0xF0;
     SELF(PartyMember)->header.step++;
 }
 
@@ -102,8 +102,8 @@ MATCH static void BMagic_TsunamiWaveGrow(void) {
     s32 phase;
 
     SELF(PartyMember)->param.tick = (SELF(PartyMember)->param.tick - 1) & 0x1F;
-    phase                         = SELF(PartyMember)->unk_10 + 2;
-    SELF(PartyMember)->unk_10     = phase;
+    phase                         = SELF(PartyMember)->work[1] + 2;
+    SELF(PartyMember)->work[1]    = phase;
     if (phase == 0x80) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -112,9 +112,9 @@ MATCH static void BMagic_TsunamiWaveGrow(void) {
 /* func_801EF0A4 */
 MATCH static void BMagic_TsunamiWaveShrink(void) {
     SELF(PartyMember)->param.tick = (SELF(PartyMember)->param.tick - 1) & 0x1F;
-    SELF(PartyMember)->unk_14 -= 2;
-    SELF(PartyMember)->unk_10 -= 2;
-    if (SELF(PartyMember)->unk_10 == 0x20) {
+    SELF(PartyMember)->work[2] -= 2;
+    SELF(PartyMember)->work[1] -= 2;
+    if (SELF(PartyMember)->work[1] == 0x20) {
         SELF(PartyMember)->header.step++;
     }
 }
@@ -123,9 +123,9 @@ MATCH static void BMagic_TsunamiWaveShrink(void) {
 MATCH static void BMagic_TsunamiWaveEnd(void) {
     s32 count;
 
-    count = SELF(PartyMember)->unk_10 - 1;
-    SELF(PartyMember)->unk_14 -= 2;
-    SELF(PartyMember)->unk_10 = count;
+    count = SELF(PartyMember)->work[1] - 1;
+    SELF(PartyMember)->work[2] -= 2;
+    SELF(PartyMember)->work[1] = count;
     if (count == 0) {
         g_BattleEffectBattler->param.tick = 0xFF;
         Effect_Reset();
@@ -144,7 +144,7 @@ MATCH static void BMagic_TsunamiWaveDraw(void) {
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_FOREGROUND, tpage);
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_14;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->work[2];
     angle                        = SELF(PartyMember)->param.tick;
     g_ScratchPadVectors[0].vx    = 0;
     g_ScratchPadVectors[0].vy    = 0;
@@ -164,13 +164,13 @@ MATCH static void BMagic_TsunamiWaveDraw(void) {
         angle                        = (SELF(PartyMember)->param.tick + i) & 0x1F;
         g_ScratchPadVectors[0].vx    = 0;
         g_ScratchPad.cells.halves[3] = angle << 7;
-        g_ScratchPadVectors[0].vy    = -(i * 128 + (SELF(PartyMember)->unk_10 >> 1) * i);
+        g_ScratchPadVectors[0].vy    = -(i * 128 + (SELF(PartyMember)->work[1] >> 1) * i);
         g_ScratchPadVectors[0].vz    = FIXED_MUL(rsin(angle << 7), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[1].vx    = 0x1000;
         g_ScratchPadVectors[1].vy    = g_ScratchPadVectors[0].vy;
         g_ScratchPadVectors[1].vz    = g_ScratchPadVectors[0].vz;
         if (SELF(PartyMember)->header.step == 4) {
-            g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->unk_10 / 2) * 8;
+            g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->work[1] / 2) * 8;
         } else {
             g_ScratchPad.cells.halves[1] = 0x80;
         }
@@ -187,7 +187,7 @@ MATCH static void BMagic_TsunamiWaveDraw(void) {
     angle                        = (SELF(PartyMember)->param.tick + i) & 0x1F;
     g_ScratchPadVectors[0].vx    = 0;
     g_ScratchPad.cells.halves[3] = angle << 7;
-    g_ScratchPadVectors[0].vy    = -(i * 128 + (SELF(PartyMember)->unk_10 >> 1) * i);
+    g_ScratchPadVectors[0].vy    = -(i * 128 + (SELF(PartyMember)->work[1] >> 1) * i);
     g_ScratchPadVectors[0].vz    = FIXED_MUL(rsin(angle << 7), g_ScratchPad.cells.halves[0]);
     for (i++; i < 129; i++) {
         prim                         = GFX_BeginPolyG4(1);
@@ -200,13 +200,13 @@ MATCH static void BMagic_TsunamiWaveDraw(void) {
         angle                        = (SELF(PartyMember)->param.tick + i) & 0x1F;
         g_ScratchPadVectors[0].vx    = 0;
         g_ScratchPad.cells.halves[3] = angle << 7;
-        g_ScratchPadVectors[0].vy    = -(i * 128 + (SELF(PartyMember)->unk_10 >> 1) * i);
+        g_ScratchPadVectors[0].vy    = -(i * 128 + (SELF(PartyMember)->work[1] >> 1) * i);
         g_ScratchPadVectors[0].vz    = FIXED_MUL(rsin(angle << 7), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[1].vx    = 0x1000;
         g_ScratchPadVectors[1].vy    = g_ScratchPadVectors[0].vy;
         g_ScratchPadVectors[1].vz    = g_ScratchPadVectors[0].vz;
         if (SELF(PartyMember)->header.step == 4) {
-            g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->unk_10 / 2) * 12;
+            g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->work[1] / 2) * 12;
         } else {
             g_ScratchPad.cells.halves[1] = 0xC0;
         }

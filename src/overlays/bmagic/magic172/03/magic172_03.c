@@ -122,7 +122,7 @@ MATCH static void BMagic_MagicBallCorePlace(void) {
     angle                          = ratan2(actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
     work                           = SELF(PartyMember);
     work->param.tick               = 0;
-    work->unk_0C                   = angle;
+    work->work[0]                  = angle;
     SELF(PartyMember)->unk_09      = 0;
     SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->header.step += 1;
@@ -142,15 +142,15 @@ MATCH static void BMagic_MagicBallCoreFly(void) {
     actor = g_Battle.selected_actor;
     setVector(&pos, (actor->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (actor->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, (actor->pos.z.fixed + TO_COORD(256)) >> 17);
     Battle_StepRangeToward(pos, 0x40);
-    SELF(PartyMember)->unk_10 = SELF(PartyMember)->unk_0C;
-    SELF(PartyMember)->unk_0C = ratan2(actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
+    SELF(PartyMember)->work[1] = SELF(PartyMember)->work[0];
+    SELF(PartyMember)->work[0] = ratan2(actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
     if (func_800AF66C((BattleRange*)actor, 0x8000) == 0) {
-        diff                      = (SELF(PartyMember)->unk_10 & ANGLE_MASK) - (SELF(PartyMember)->unk_0C & ANGLE_MASK);
-        SELF(PartyMember)->unk_10 = diff;
+        diff                       = (SELF(PartyMember)->work[1] & ANGLE_MASK) - (SELF(PartyMember)->work[0] & ANGLE_MASK);
+        SELF(PartyMember)->work[1] = diff;
         if (diff < 0) {
-            SELF(PartyMember)->unk_10 = ~diff + 1;
+            SELF(PartyMember)->work[1] = ~diff + 1;
         }
-        if ((u32)(SELF(PartyMember)->unk_10 - 0x601) >= 0x3FF) {
+        if ((u32)(SELF(PartyMember)->work[1] - 0x601) >= 0x3FF) {
             return;
         }
     }
@@ -216,7 +216,7 @@ MATCH static void BMagic_MagicBallTrailPlace(void) {
         angle                          = ratan2(actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
         work                           = SELF(PartyMember);
         work->unk_09                   = 0;
-        work->unk_0C                   = angle;
+        work->work[0]                  = angle;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -232,8 +232,8 @@ MATCH static void BMagic_MagicBallTrailFly(void) {
     actor = g_Battle.selected_actor;
     setVector(&pos, (actor->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (actor->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, (actor->pos.z.fixed + TO_COORD(256)) >> 17);
     Battle_StepRangeToward(pos, 0x40);
-    SELF(PartyMember)->unk_10 = SELF(PartyMember)->unk_0C;
-    SELF(PartyMember)->unk_0C = ratan2(actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
+    SELF(PartyMember)->work[1] = SELF(PartyMember)->work[0];
+    SELF(PartyMember)->work[0] = ratan2(actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
     if (g_BattleEffects[SELF(PartyMember)->unk_04].header.step == 2) {
         SELF(PartyMember)->header.step += 1;
     }

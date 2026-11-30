@@ -132,14 +132,14 @@ MATCH static void BMagic_WhelpBreathStreamStart(void) {
         func_800B0118();
         WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
         Battle_ProjectRange();
-        SELF(PartyMember)->screen_x.value += SELF(PartyMember)->unk_0C;
-        SELF(PartyMember)->screen_y.value += SELF(PartyMember)->unk_10;
+        SELF(PartyMember)->screen_x.value += SELF(PartyMember)->work[0];
+        SELF(PartyMember)->screen_y.value += SELF(PartyMember)->work[1];
         g_ScratchPad.cells.halves[4] = SELF(PartyMember)->screen_x.value;
         g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value;
         angle                        = ratan2(g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]);
         work                         = SELF(PartyMember);
         work->param.tick             = 17;
-        work->unk_14                 = angle;
+        work->work[2]                = angle;
         SELF(PartyMember)->unk_09    = 0;
         SELF(PartyMember)->timer     = 1;
         SELF(PartyMember)->unk_04    = 16;
@@ -182,7 +182,7 @@ MATCH static void BMagic_WhelpBreathDrawStream(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value;
-    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_14;
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->work[2];
     for (i = 1; i < SELF(PartyMember)->timer + 1; i++) {
         g_ScratchPad.cells.halves[6] = g_ScratchPad.cells.halves[4];
         g_ScratchPad.cells.halves[7] = g_ScratchPad.cells.halves[5];
@@ -417,11 +417,11 @@ MATCH static void BMagic_WhelpBreathDrawPuffRows(void) {
             SELF(PartyMember)->param.tick = j;
             SELF(PartyMember)->timer      = enemy;
             work                          = SELF(PartyMember);
-            work->unk_0C                  = g_BMagicWhelpBreathPuffOffsets[j].x;
-            work->unk_10                  = g_BMagicWhelpBreathPuffOffsets[j].y;
+            work->work[0]                 = g_BMagicWhelpBreathPuffOffsets[j].x;
+            work->work[1]                 = g_BMagicWhelpBreathPuffOffsets[j].y;
             Effect_RotatePosition(work);
-            SELF(PartyMember)->pos.x.fixed = g_BattleEnemyBattlers[i].pos.x.fixed + SELF(PartyMember)->unk_0C;
-            SELF(PartyMember)->pos.y.fixed = g_BattleEnemyBattlers[i].pos.y.fixed + SELF(PartyMember)->unk_10;
+            SELF(PartyMember)->pos.x.fixed = g_BattleEnemyBattlers[i].pos.x.fixed + SELF(PartyMember)->work[0];
+            SELF(PartyMember)->pos.y.fixed = g_BattleEnemyBattlers[i].pos.y.fixed + SELF(PartyMember)->work[1];
             SELF(PartyMember)->pos.z.fixed = g_BattleEnemyBattlers[i].pos.z.fixed + g_BMagicWhelpBreathPuffOffsets[j].z;
             SELF(PartyMember)->facing      = g_BattleEnemyBattlers[i].unk_08;
             BMagic_WhelpBreathSetEnemyMatrix();

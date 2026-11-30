@@ -40,13 +40,13 @@ MATCH static void BMagic_KyrieStart(void) {
 
     BMAGIC_CLEAR_EFFECTS(i);
     Battle_CenterCamera();
-    SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->unk_0C = -0x80000;
-    SELF(PartyMember)->unk_10 = 0;
+    SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->work[0] = -0x80000;
+    SELF(PartyMember)->work[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));
-    SELF(PartyMember)->pos.x.fixed = g_AreaScrollTargetCoordX.fixed + SELF(PartyMember)->unk_0C;
-    SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->unk_10;
-    SELF(PartyMember)->unk_0C      = ratan2(g_AreaScrollTargetCoordX.fixed - SELF(PartyMember)->pos.x.fixed, g_AreaScrollTargetCoordY.fixed - SELF(PartyMember)->pos.y.fixed);
+    SELF(PartyMember)->pos.x.fixed = g_AreaScrollTargetCoordX.fixed + SELF(PartyMember)->work[0];
+    SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->work[1];
+    SELF(PartyMember)->work[0]     = ratan2(g_AreaScrollTargetCoordX.fixed - SELF(PartyMember)->pos.x.fixed, g_AreaScrollTargetCoordY.fixed - SELF(PartyMember)->pos.y.fixed);
     SELF(PartyMember)->param.tick  = 0;
     for (i = 0; i < 7; i++) {
         slot                               = Battle_AllocEffect(1, 51);
@@ -93,8 +93,8 @@ MATCH static void func_801EF06C(void) {
     work->pos.x.fixed         = src->pos.x.fixed;
     work->pos.y.fixed         = src->pos.y.fixed;
     work->pos.z               = src->pos.z;
-    work->unk_0C              = src->unk_0C + D_801F004C[work->unk_04];
-    work->unk_10              = src->unk_0C + D_801F004E[work->unk_04];
+    work->work[0]             = src->work[0] + D_801F004C[work->unk_04];
+    work->work[1]             = src->work[0] + D_801F004E[work->unk_04];
     work->param.tick          = 0;
     SELF(PartyMember)->unk_09 = 0;
     SELF(PartyMember)->timer  = 0;
@@ -113,7 +113,7 @@ MATCH static void BMagic_KyrieOrbEmit(void) {
             BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
             BMAGIC_EFFECT_SLOTS[slot].header.step  = 0;
             BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = SELF(PartyMember)->unk_09;
-            BMAGIC_EFFECT_SLOTS[slot].unk_10       = SELF(PartyMember)->unk_10;
+            BMAGIC_EFFECT_SLOTS[slot].unk_10       = SELF(PartyMember)->work[1];
             SELF(PartyMember)->param.tick += 1;
         }
     }
@@ -168,8 +168,8 @@ MATCH static void BMagic_KyrieDrawOrb(void) {
     g_ScratchPad.cells.halves[5] = D_801F005C[row + 1][0] - (D_801F005C[row + 1][0] >> 6) * work->timer;
     g_ScratchPad.cells.halves[6] = D_801F005C[row + 1][1] - (D_801F005C[row + 1][1] >> 6) * work->timer;
     g_ScratchPad.cells.halves[7] = D_801F005C[row + 1][2] - (D_801F005C[row + 1][2] >> 6) * work->timer;
-    setVector(&g_ScratchPadVectors[0], (u32)rsin(SELF(PartyMember)->unk_0C) >> 6, (u32)rcos(SELF(PartyMember)->unk_0C) >> 6, 0);
-    setVector(&g_ScratchPadVectors[1], (u32)rsin(SELF(PartyMember)->unk_10) >> 6, (u32)rcos(SELF(PartyMember)->unk_10) >> 6, 0);
+    setVector(&g_ScratchPadVectors[0], (u32)rsin(SELF(PartyMember)->work[0]) >> 6, (u32)rcos(SELF(PartyMember)->work[0]) >> 6, 0);
+    setVector(&g_ScratchPadVectors[1], (u32)rsin(SELF(PartyMember)->work[1]) >> 6, (u32)rcos(SELF(PartyMember)->work[1]) >> 6, 0);
     for (i = 1; i < SELF(PartyMember)->unk_09 + 1; i++) {
         g_ScratchPad.cells.halves[1] = -FIXED_MUL(rsin(i << 6), 384);
         g_ScratchPadVectors[2].vx    = g_ScratchPadVectors[0].vx;
@@ -179,9 +179,9 @@ MATCH static void BMagic_KyrieDrawOrb(void) {
         g_ScratchPadVectors[3].vy    = g_ScratchPadVectors[1].vy;
         g_ScratchPadVectors[3].vz    = g_ScratchPadVectors[1].vz;
         g_ScratchPad.cells.halves[0] = (i << 6) + 64;
-        setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(SELF(PartyMember)->unk_0C), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(SELF(PartyMember)->unk_0C), g_ScratchPad.cells.halves[0]),
+        setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(SELF(PartyMember)->work[0]), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(SELF(PartyMember)->work[0]), g_ScratchPad.cells.halves[0]),
                   g_ScratchPad.cells.halves[1]);
-        setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(SELF(PartyMember)->unk_10), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(SELF(PartyMember)->unk_10), g_ScratchPad.cells.halves[0]),
+        setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(SELF(PartyMember)->work[1]), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(SELF(PartyMember)->work[1]), g_ScratchPad.cells.halves[0]),
                   g_ScratchPad.cells.halves[1]);
         x     = (g_ScratchPadVectors[0].vx << 9) + SELF(PartyMember)->pos.x.fixed;
         y     = (g_ScratchPadVectors[0].vy << 9) + SELF(PartyMember)->pos.y.fixed;
@@ -224,13 +224,13 @@ MATCH static void BMagic_KyrieMoteStart(void) {
     cell                                = &g_ScratchPad.cells.halves[1];
     *cell                               = ((u32)(rsin(SELF(PartyMember)->unk_09 << 6) * 3) >> 4);
     g_ScratchPad.cells.halves[0]        = (SELF(PartyMember)->unk_09 << 6) + 0x40;
-    SELF(PartyMember)->pos.x.fixed      = BATTLE_ACTIVE_WORK->pos.x.fixed + ((rsin(SELF(PartyMember)->unk_10) * g_ScratchPad.cells.halves[0]) >> 3);
-    SELF(PartyMember)->pos.y.fixed      = BATTLE_ACTIVE_WORK->pos.y.fixed + ((rcos(SELF(PartyMember)->unk_10) * g_ScratchPad.cells.halves[0]) >> 3);
+    SELF(PartyMember)->pos.x.fixed      = BATTLE_ACTIVE_WORK->pos.x.fixed + ((rsin(SELF(PartyMember)->work[1]) * g_ScratchPad.cells.halves[0]) >> 3);
+    SELF(PartyMember)->pos.y.fixed      = BATTLE_ACTIVE_WORK->pos.y.fixed + ((rcos(SELF(PartyMember)->work[1]) * g_ScratchPad.cells.halves[0]) >> 3);
     COORD_INT(SELF(PartyMember)->pos.z) = (COORD_INT(BATTLE_ACTIVE_WORK->pos.z) + *cell) - 0x20;
     height                              = TO_COORD(Area_HeightSample(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed));
     work                                = SELF(PartyMember);
     work->unk_25                        = 0x1D;
-    work->unk_14                        = height >> 16;
+    work->work[2]                       = height >> 16;
     SELF(PartyMember)->unk_26           = 0;
     SELF(PartyMember)->unk_27           = 0xA0;
     SELF(PartyMember)->unk_28           = 0;
@@ -256,7 +256,7 @@ MATCH static void BMagic_KyrieMoteDrift(void) {
     SELF(PartyMember)->pos.x.fixed += (rsin((SELF(PartyMember)->timer & 0x3F) << 8) * 8) >> 3;
     SELF(PartyMember)->pos.y.fixed += (rcos((SELF(PartyMember)->timer & 0x3F) << 8) * 8) >> 3;
     COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(SELF(PartyMember)->pos.z) - 8;
-    if ((Script_AnimStepOnce() & BYTE_MASK) || (COORD_INT(SELF(PartyMember)->pos.z) < SELF(PartyMember)->unk_14)) {
+    if ((Script_AnimStepOnce() & BYTE_MASK) || (COORD_INT(SELF(PartyMember)->pos.z) < SELF(PartyMember)->work[2])) {
         g_BattleEffectBattler->param.tick -= 1;
         SELF(PartyMember)->header.flags = 0;
         SELF(PartyMember)->header.mode  = 0;

@@ -74,56 +74,56 @@ MATCH static void func_801EEFB8(void) {
     timer                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = timer;
     if (!(timer & BYTE_MASK)) {
-        SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
-        SELF(PartyMember)->unk_0C = D_801F0408[SELF(PartyMember)->unk_04].x;
-        SELF(PartyMember)->unk_10 = D_801F0408[SELF(PartyMember)->unk_04].y;
+        SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
+        SELF(PartyMember)->work[0] = D_801F0408[SELF(PartyMember)->unk_04].x;
+        SELF(PartyMember)->work[1] = D_801F0408[SELF(PartyMember)->unk_04].y;
         Effect_RotatePosition(SELF(PartyMember));
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->unk_0C;
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->unk_10;
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->work[0];
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->work[1];
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
         switch (SELF(PartyMember)->facing) {
             case 0:
                 if (!(SELF(PartyMember)->unk_04 & 1)) {
-                    SELF(PartyMember)->unk_18 = RANDOM_MASK(0xFF) + 0xE80;
+                    SELF(PartyMember)->work[3] = RANDOM_MASK(0xFF) + 0xE80;
                 } else {
-                    SELF(PartyMember)->unk_18 = RANDOM_MASK(0xFF) + 0x80;
+                    SELF(PartyMember)->work[3] = RANDOM_MASK(0xFF) + 0x80;
                 }
-                SELF(PartyMember)->unk_1C = (RANDOM_MASK(0xFF) - 0x80) & ANGLE_MASK;
+                SELF(PartyMember)->work[4] = (RANDOM_MASK(0xFF) - 0x80) & ANGLE_MASK;
                 if (!RANDOM_MASK(0xF)) {
-                    SELF(PartyMember)->unk_18 = RANDOM_MASK(0xFF) - 0x80;
+                    SELF(PartyMember)->work[3] = RANDOM_MASK(0xFF) - 0x80;
                 }
                 break;
             case 1:
                 if (!(SELF(PartyMember)->unk_04 & 1)) {
-                    SELF(PartyMember)->unk_1C = RANDOM_MASK(0xFF) + 0xE80;
+                    SELF(PartyMember)->work[4] = RANDOM_MASK(0xFF) + 0xE80;
                 } else {
-                    SELF(PartyMember)->unk_1C = RANDOM_MASK(0xFF) + 0x80;
+                    SELF(PartyMember)->work[4] = RANDOM_MASK(0xFF) + 0x80;
                 }
-                SELF(PartyMember)->unk_18 = (RANDOM_MASK(0xFF) - 0x80) & ANGLE_MASK;
+                SELF(PartyMember)->work[3] = (RANDOM_MASK(0xFF) - 0x80) & ANGLE_MASK;
                 if (!RANDOM_MASK(0xF)) {
-                    SELF(PartyMember)->unk_1C = RANDOM_MASK(0xFF) - 0x80;
+                    SELF(PartyMember)->work[4] = RANDOM_MASK(0xFF) - 0x80;
                 }
                 break;
             case 2:
                 if (SELF(PartyMember)->unk_04 & 1) {
-                    SELF(PartyMember)->unk_18 = RANDOM_MASK(0xFF) + 0xE80;
+                    SELF(PartyMember)->work[3] = RANDOM_MASK(0xFF) + 0xE80;
                 } else {
-                    SELF(PartyMember)->unk_18 = RANDOM_MASK(0xFF) + 0x80;
+                    SELF(PartyMember)->work[3] = RANDOM_MASK(0xFF) + 0x80;
                 }
-                SELF(PartyMember)->unk_1C = (RANDOM_MASK(0xFF) - 0x80) & ANGLE_MASK;
+                SELF(PartyMember)->work[4] = (RANDOM_MASK(0xFF) - 0x80) & ANGLE_MASK;
                 if (!RANDOM_MASK(0xF)) {
-                    SELF(PartyMember)->unk_18 = RANDOM_MASK(0xFF) - 0x80;
+                    SELF(PartyMember)->work[3] = RANDOM_MASK(0xFF) - 0x80;
                 }
                 break;
             case 3:
                 if (SELF(PartyMember)->unk_04 & 1) {
-                    SELF(PartyMember)->unk_1C = RANDOM_MASK(0xFF) + 0xE80;
+                    SELF(PartyMember)->work[4] = RANDOM_MASK(0xFF) + 0xE80;
                 } else {
-                    SELF(PartyMember)->unk_1C = RANDOM_MASK(0xFF) + 0x80;
+                    SELF(PartyMember)->work[4] = RANDOM_MASK(0xFF) + 0x80;
                 }
-                SELF(PartyMember)->unk_18 = (RANDOM_MASK(0xFF) - 0x80) & ANGLE_MASK;
+                SELF(PartyMember)->work[3] = (RANDOM_MASK(0xFF) - 0x80) & ANGLE_MASK;
                 if (!RANDOM_MASK(0xF)) {
-                    SELF(PartyMember)->unk_1C = RANDOM_MASK(0xFF) - 0x80;
+                    SELF(PartyMember)->work[4] = RANDOM_MASK(0xFF) - 0x80;
                 }
                 break;
         }
@@ -156,7 +156,7 @@ MATCH static void func_801EF43C(void) {
     long    flags;
 
     PushMatrix();
-    setVector(&rot, SELF(PartyMember)->unk_18, SELF(PartyMember)->unk_1C, 0);
+    setVector(&rot, SELF(PartyMember)->work[3], SELF(PartyMember)->work[4], 0);
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 

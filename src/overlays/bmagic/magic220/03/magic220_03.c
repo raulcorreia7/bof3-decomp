@@ -123,9 +123,9 @@ MATCH static void BMagic_GeoBreathChildBurst(void) {
                 SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
             }
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 2));
-            work         = SELF(PartyMember);
-            work->unk_09 = 4;
-            work->unk_0C = 0x800;
+            work          = SELF(PartyMember);
+            work->unk_09  = 4;
+            work->work[0] = 0x800;
             SELF(PartyMember)->header.step += 1;
         } else {
             g_AreaCameraRefreshCount       = 93;
@@ -137,11 +137,11 @@ MATCH static void BMagic_GeoBreathChildBurst(void) {
 
 MATCH static void func_801EF40C(void) {
     if (g_FrameCount & 0x1) {
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->unk_0C;
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->unk_0C;
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->work[0];
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->work[0];
     } else {
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->unk_0C;
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->unk_0C;
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->work[0];
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->work[0];
     }
     if (--SELF(PartyMember)->unk_09 == 0) {
         SELF(PartyMember)->unk_09 = 8;
