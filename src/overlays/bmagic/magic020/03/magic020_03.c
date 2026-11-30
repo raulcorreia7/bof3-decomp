@@ -106,7 +106,7 @@ MATCH void BMagic_DisembowelEnd(void) {
 
 /* func_801EF3DC */
 MATCH void BMagic_DisembowelLeadRun(void) {
-    StepHandlers8 handlers = g_BMagicDisembowelLeadStepRoutines;
+    StepHandlers8 handlers = g_BMagicDisembowelLeadStepHandlers;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -215,7 +215,7 @@ MATCH void Effect_End(void) {
 MATCH void BMagic_DisembowelShadowRun(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BMagicDisembowelShadowStepRoutines;
+    handlers = g_BMagicDisembowelShadowStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();

@@ -193,7 +193,7 @@ MATCH void Effect_StartPlaying_801EFA40(void) {
 MATCH void BMagic_SkillStrikeThreeBlowsUpdate(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BMagicSkillStrikeThreeBlowsStepRoutines;
+    handlers = g_BMagicSkillStrikeThreeBlowsStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
 }
 
@@ -234,7 +234,7 @@ MATCH void Effect_StartPlaying_801EFCFC(void) {
 MATCH void BMagic_SkillStrikeUpdate(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BMagicSkillStrikeModeRoutines;
+    handlers = g_BMagicSkillStrikeModeHandlers;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
 }
 
@@ -290,7 +290,7 @@ MATCH void BMagic_SkillStrikeSpawnFollowUp(void) {
         SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed;
         SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
         SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
-        if (Battle_CanTarget(g_BMagicSkillStrikeSpawnFollowUpStepRoutines[SELF(PartyMember)->unk_04 & 3], g_Battle.target_selector) & BYTE_MASK) {
+        if (Battle_CanTarget(g_BMagicSkillStrikeSpawnFollowUpStepHandlers[SELF(PartyMember)->unk_04 & 3], g_Battle.target_selector) & BYTE_MASK) {
             slot                               = Battle_AllocEffect(1, 72);
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             g_BattleEffects[slot].unk_04       = SELF(PartyMember)->unk_04;
@@ -498,7 +498,7 @@ MATCH void BMagic_SkillStrikeGlowDim(void) {
 MATCH void BMagic_SkillStrikeEffectUpdate(void) {
     StepHandlers4 handlers;
 
-    handlers = g_BMagicSkillStrikeStepRoutines;
+    handlers = g_BMagicSkillStrikeStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
 }
 
@@ -654,7 +654,7 @@ MATCH void Effect_End_801F1274(void) {
 MATCH void BMagic_SkillStrikeTwoBlowsRun(void) {
     StepHandlers7 handlers;
 
-    handlers = g_BMagicSkillStrikeTwoBlowsStepRoutines;
+    handlers = g_BMagicSkillStrikeTwoBlowsStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();

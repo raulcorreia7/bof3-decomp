@@ -262,7 +262,7 @@ MATCH void BMagic_WeretigerEnd(void) {
 MATCH void BMagic_WeretigerChildTask(void) {
     StepHandlers4 table;
 
-    table = g_BMagicWeretigerChildStepRoutines;
+    table = g_BMagicWeretigerChildStepHandlers;
     SYS_DISPATCH_TASK(table.steps, 1, g_Self);
 }
 
@@ -270,7 +270,7 @@ MATCH void BMagic_WeretigerChildTask(void) {
 MATCH void BMagic_WeretigerCopyRun(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BMagicWeretigerCopyStepRoutines;
+    handlers = g_BMagicWeretigerCopyStepHandlers;
     handlers.steps[SELF(PartyMember)->header.step]();
     if (SELF(PartyMember)->header.flags) {
         Area_AddGridActor();
@@ -551,7 +551,7 @@ MATCH void BMagic_WeretigerStreakDrawLine(s16 x0, s16 y0, s16 x1, s16 y1) {
 MATCH void BMagic_WeretigerImageRun(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BMagicWeretigerImageStepRoutines;
+    handlers = g_BMagicWeretigerImageStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();
@@ -577,7 +577,7 @@ MATCH void func_801F0D34(void) {
 
 /* func_801F0D64 */
 MATCH void BMagic_DispatchEffectStep(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers, 2, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_ClearTimerNextStep.h"

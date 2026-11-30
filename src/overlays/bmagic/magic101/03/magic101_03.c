@@ -5,7 +5,7 @@
 MATCH void BMagic_TyphoonTask(void) {
     StepHandlers5 handlers;
 
-    handlers = g_BMagicTyphoonStepRoutines;
+    handlers = g_BMagicTyphoonStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->timer != 0 && SELF(PartyMember)->header.flags != 0) {
         BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_TyphoonDrawFan);

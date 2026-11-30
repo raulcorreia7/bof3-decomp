@@ -11,4 +11,4 @@ BMagic_PurifyGlow = { addr = 0x801EEDE0, type = "func", source = "Purify effect 
 BMagic_DispatchEffectMode = { addr = 0x801EEFF4, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic075." }
 BMagic_PurifyMoteTask = { addr = 0x801EF038, type = "func", source = "Purify effect routine: mote task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_PurifyMotePlace = { addr = 0x801EF0D0, type = "func", source = "Purify effect routine: mote place. Role read from the body, with the port's routine at the same address as evidence." }
-g_BMagicEffectModeRoutines = { addr = 0x801EF7A0, source = "Handlers of magic075 (Purify), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeHandlers = { addr = 0x801EF7A0, source = "Handlers of magic075 (Purify), run by header.mode (byte 0x01)." }

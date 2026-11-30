@@ -10,7 +10,7 @@ extern u8  D_801EC2E4;
 extern s16 g_ScratchPadHalves;
 
 /* D_801EEC04 */
-extern StepHandlers3 g_BMagicSanctuaryStepRoutines;
+extern StepHandlers3 g_BMagicSanctuaryStepHandlers;
 /* func_801EF36C */
 void                 BMagic_DispatchEffectModeAt1(void);
 extern StepHandlers3 D_801EEC10;

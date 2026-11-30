@@ -9,9 +9,9 @@
 #define EFFECT_TIMER_TICK 2
 
 /* D_801F0B7C */
-extern Callback    g_BMagicMagicBallCoreStepRoutines[];
+extern Callback    g_BMagicMagicBallCoreStepHandlers[];
 /* D_801F0B90 */
-extern Callback    g_BMagicMagicBallTrailStepRoutines[];
+extern Callback    g_BMagicMagicBallTrailStepHandlers[];
 /* D_801F0B9C */
 extern BMagicTint  g_BMagicMagicBallTrailTints[];
 extern MagicModule g_BMagicModule;

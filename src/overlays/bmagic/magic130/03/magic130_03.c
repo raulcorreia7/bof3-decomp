@@ -50,7 +50,7 @@ MATCH void BMagic_VenomStart(void) {
 /* func_801EEF18 */
 MATCH void BMagic_VenomSpriteRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    g_BMagicVenomSpriteRoutines[SELF(PartyMember)->header.step]();
+    g_BMagicVenomSpriteHandlers[SELF(PartyMember)->header.step]();
     if ((SELF(PartyMember)->header.flags & ACTOR_FLAG_IN_USE) && (SELF(PartyMember)->header.step != 0)) {
         Area_AddGridActor();
     }
@@ -122,7 +122,7 @@ MATCH void func_801EF1E0(void) {
 
 /* func_801EF284 */
 MATCH void BMagic_VenomRingRun(void) {
-    SYS_DISPATCH_BYTE(g_BMagicVenomRingRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicVenomRingHandlers, SELF(PartyMember)->header.step);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_FOREGROUND, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_VenomRingDrawFan();

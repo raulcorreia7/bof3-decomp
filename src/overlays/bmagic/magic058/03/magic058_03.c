@@ -3,7 +3,7 @@
 
 /* func_801EEC28 */
 MATCH void BMagic_SanctuaryTask(void) {
-    StepHandlers3 handlers = g_BMagicSanctuaryStepRoutines;
+    StepHandlers3 handlers = g_BMagicSanctuaryStepHandlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;
@@ -129,7 +129,7 @@ MATCH void func_801EF080(void) {
 
 /* func_801EF36C */
 MATCH void BMagic_DispatchEffectModeAt1(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 1, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), 1, g_Self);
 }
 
 MATCH void func_801EF3B0(void) {

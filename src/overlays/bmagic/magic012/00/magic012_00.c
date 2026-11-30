@@ -81,7 +81,7 @@ MATCH void func_801EEEAC(void) {
 
 /* func_801EF03C */
 MATCH void BMagic_BlitzBoltRun(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 2, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), 2, g_Self);
 }
 
 /* func_801EF080 */

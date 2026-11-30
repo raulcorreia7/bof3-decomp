@@ -18,10 +18,10 @@ segments:
     vram: 0x801F04D0
     align: 4
     subsegments:
-      - [0x18D0, bin, g_BMagicEffectModeRoutines]
-      - [0x18D4, bin, g_BMagicWallOfFireTargetStepRoutines]
-      - [0x18E4, bin, g_BMagicWallOfFireSlotModeRoutines]
-      - [0x18EC, bin, g_BMagicWallOfFireFlameStepRoutines]
-      - [0x18FC, bin, g_BMagicWallOfFireGlowStepRoutines]
+      - [0x18D0, bin, g_BMagicEffectModeHandlers]
+      - [0x18D4, bin, g_BMagicWallOfFireTargetStepHandlers]
+      - [0x18E4, bin, g_BMagicWallOfFireSlotModeHandlers]
+      - [0x18EC, bin, g_BMagicWallOfFireFlameStepHandlers]
+      - [0x18FC, bin, g_BMagicWallOfFireGlowStepHandlers]
       - [0x190C, bin, g_BMagicWallOfFireEffects]
   - [0x2F8C]

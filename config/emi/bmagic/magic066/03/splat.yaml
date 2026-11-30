@@ -16,8 +16,8 @@ segments:
     vram: 0x801F0064
     align: 4
     subsegments:
-      - [0x1464, bin, g_BMagicEffectModeRoutines]
-      - [0x146C, bin, g_BMagicTsunamiWaveRoutines]
+      - [0x1464, bin, g_BMagicEffectModeHandlers]
+      - [0x146C, bin, g_BMagicTsunamiWaveHandlers]
       - [0x1480, bin, D_801F0080]
       - [0x148C, bin, D_801F008C]
       - [0x1490, bin, D_801F0090]

@@ -50,7 +50,7 @@ MATCH void BMagic_SimoonInit(void) {
 
 /* func_801EEF0C */
 MATCH void BMagic_SimoonDomeUpdate(void) {
-    BMAGIC_DISPATCH_AND_DRAW(g_BMagicSimoonDomeStepRoutines, BMagic_SimoonDrawDome);
+    BMAGIC_DISPATCH_AND_DRAW(g_BMagicSimoonDomeStepHandlers, BMagic_SimoonDrawDome);
 }
 
 /* func_801EEF94 */
@@ -209,7 +209,7 @@ MATCH void BMagic_SimoonDrawRing(void) {
 
 /* func_801EFB10 */
 MATCH void BMagic_SimoonGlowUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicSimoonGlowStepRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicSimoonGlowStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_SimoonDrawGlow();
     }
@@ -319,7 +319,7 @@ MATCH void BMagic_SimoonDrawGlow(void) {
 
 /* func_801F02BC */
 MATCH void BMagic_SimoonShadowUpdate(void) {
-    BMAGIC_DISPATCH_AND_DRAW(g_BMagicSimoonShadowStepRoutines, BMagic_SimoonDrawShadow);
+    BMAGIC_DISPATCH_AND_DRAW(g_BMagicSimoonShadowStepHandlers, BMagic_SimoonDrawShadow);
 }
 
 /* func_801F0344 */

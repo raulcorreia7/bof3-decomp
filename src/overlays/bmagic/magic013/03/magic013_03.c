@@ -3,7 +3,7 @@
 
 /* func_801EEC14 */
 MATCH void BMagic_SnapTask(void) {
-    StepHandlers4 handlers = g_BMagicSnapStepRoutines;
+    StepHandlers4 handlers = g_BMagicSnapStepHandlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;
@@ -69,7 +69,7 @@ MATCH void BMagic_SnapBuff(void) {
 
 /* func_801EF014 */
 MATCH void BMagic_SnapWaveRun(void) {
-    SYS_DISPATCH_BYTE(g_BMagicSnapWaveRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicSnapWaveHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         func_801EF4F0();
         BMagic_SnapWaveDrawRingA();
@@ -257,7 +257,7 @@ MATCH void BMagic_SnapWaveDrawRingB(void) {
 
 /* func_801EFDB4 */
 MATCH void BMagic_DispatchEffectModeAt7(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 7), 1, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 7), 1, g_Self);
 }
 
 MATCH void func_801EFDF8(void) {

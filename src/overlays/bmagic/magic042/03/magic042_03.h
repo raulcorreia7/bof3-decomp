@@ -12,7 +12,7 @@ void BMagic_BurstInit(void);
 void BMagic_BurstFlareOffset(void);
 
 /* D_801EEC04 */
-extern StepHandlers5 g_BMagicBurstFlareStepRoutines;
+extern StepHandlers5 g_BMagicBurstFlareStepHandlers;
 /* D_801EFB74 */
 extern Pos2          g_BMagicBurstCharacterOffsets[][2];
 /* D_801EFBCC */

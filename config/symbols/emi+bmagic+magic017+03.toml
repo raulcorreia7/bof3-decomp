@@ -23,4 +23,4 @@ BMagic_AstralWarpImageReturn = { addr = 0x801EF460, type = "func", source = "Ast
 BMagic_AstralWarpImageStrike = { addr = 0x801EF5FC, type = "func", source = "AstralWarp effect routine: image strike. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_AstralWarpImageScript = { addr = 0x801EF694, type = "func", source = "AstralWarp effect routine: image script. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_End = { addr = 0x801EF970, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
-g_BMagicEffectModeRoutines = { addr = 0x801EF990, source = "Handlers of magic017 (Astral Warp, Shadowwalk), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeHandlers = { addr = 0x801EF990, source = "Handlers of magic017 (Astral Warp, Shadowwalk), run by header.mode (byte 0x01)." }

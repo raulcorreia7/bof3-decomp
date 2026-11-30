@@ -11,7 +11,7 @@ BMagic_WallOfFireUpdate = { addr = 0x801EEC04, type = "func", source = "The modu
 BMagic_WallOfFireInit = { addr = 0x801EED04, type = "func", source = "Starts one target effect at the selected battler, sets STP on colours 1 to 15 of the battle overlay palette row and steps." }
 Effect_StartOnZeroTick = { addr = 0x801EEE50, type = "func", source = "When the effect ticker (byte 0x0B) is zero raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic144 (Wall of Fire)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEE9C, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic144." }
-BMagic_WallOfFireTargetUpdate = { addr = 0x801EEEE0, type = "func", source = "Runs the step of the target effect that g_BMagicWallOfFireTargetStepRoutines selects and draws the shadow disc." }
+BMagic_WallOfFireTargetUpdate = { addr = 0x801EEEE0, type = "func", source = "Runs the step of the target effect that g_BMagicWallOfFireTargetStepHandlers selects and draws the shadow disc." }
 BMagic_WallOfFireTargetSpawn = { addr = 0x801EEF68, type = "func", source = "Spawns the flame and two glow effects, plays the first sound and steps." }
 BMagic_WallOfFireTargetHit = { addr = 0x801EF078, type = "func", source = "Raises the timer by 2 per frame; at 16 starts the selected battler's palette fade to dark, marks the targets damaged and steps." }
 Effect_StepOnOwnTickFlag = { addr = 0x801EF11C, type = "func", source = "Advances header.step (byte 0x02) while bit 0x80 of the effect ticker (byte 0x0B) is set in magic144 (Wall of Fire)." }
@@ -32,9 +32,9 @@ Effect_StepOnTickFlag = { addr = 0x801F00F0, type = "func", source = "Advances h
 Effect_TickCounter = { addr = 0x801F0134, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero lowers the active battler's ticker (byte 0x0B) and clears the effect in magic144 (Wall of Fire)." }
 BMagic_WallOfFireDrawGlow = { addr = 0x801F01D0, type = "func", source = "Draws the glow as a fan of eight additive triangles around the effect's screen point, radius 64 to 79 picked once per draw, red at the centre with a fifth of it in green and blue." }
 BMagic_AllocEffect = { addr = 0x801F046C, type = "func", source = "Claims the first free slot of the 48-entry effect table (bit 0 of header.flags) and returns its index, or 0xFF when every slot is in use in magic144 (Wall of Fire)." }
-g_BMagicEffectModeRoutines = { addr = 0x801F04D0, source = "Handlers of magic144 (Wall of Fire), run by header.mode (byte 0x01)." }
-g_BMagicWallOfFireTargetStepRoutines = { addr = 0x801F04D4, source = "The steps of the target effect: spawn, hit, wait for the 0x80 mark, end." }
-g_BMagicWallOfFireSlotModeRoutines = { addr = 0x801F04E4, source = "The handlers of the effect records, run by header.mode: flame and glow." }
-g_BMagicWallOfFireFlameStepRoutines = { addr = 0x801F04EC, source = "The steps of the flame: place, grow, hold, fade." }
-g_BMagicWallOfFireGlowStepRoutines = { addr = 0x801F04FC, source = "The steps of a glow: place, grow, wait for the 0x80 mark, count down." }
+g_BMagicEffectModeHandlers = { addr = 0x801F04D0, source = "Handlers of magic144 (Wall of Fire), run by header.mode (byte 0x01)." }
+g_BMagicWallOfFireTargetStepHandlers = { addr = 0x801F04D4, source = "The steps of the target effect: spawn, hit, wait for the 0x80 mark, end." }
+g_BMagicWallOfFireSlotModeHandlers = { addr = 0x801F04E4, source = "The handlers of the effect records, run by header.mode: flame and glow." }
+g_BMagicWallOfFireFlameStepHandlers = { addr = 0x801F04EC, source = "The steps of the flame: place, grow, hold, fade." }
+g_BMagicWallOfFireGlowStepHandlers = { addr = 0x801F04FC, source = "The steps of a glow: place, grow, wait for the 0x80 mark, count down." }
 g_BMagicWallOfFireEffects = { addr = 0x801F050C, source = "The effect records of the overlay (BATTLE_EFFECT_COUNT rows) that BMagic_AllocEffect claims and the module entry runs while in use." }

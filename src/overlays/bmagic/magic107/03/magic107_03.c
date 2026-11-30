@@ -33,7 +33,7 @@ MATCH void BMagic_SleepStart(void) {
 
 /* func_801EEDA0 */
 MATCH void BMagic_SleepChild(void) {
-    SYS_DISPATCH_BYTE(g_BMagicSleepChildRoutines, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE(g_BMagicSleepChildHandlers, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0) {
         func_801EEFD4();
         BMagic_SleepDrawStem();

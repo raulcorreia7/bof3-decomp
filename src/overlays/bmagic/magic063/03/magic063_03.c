@@ -163,7 +163,7 @@ MATCH void func_801EF1C8(void) {
 
 /* func_801EF340 */
 MATCH void BMagic_DispatchEffectModeAt1(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines + 1, 1, g_BMagicOrbit);
+    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 1, 1, g_BMagicOrbit);
 }
 
 MATCH void func_801EF384(void) {

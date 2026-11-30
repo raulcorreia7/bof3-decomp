@@ -295,14 +295,14 @@ MATCH void BMagic_TornadoFunnelDrawBand(s32 phase, s32 radius) {
 
 /* func_801EFE48 */
 MATCH void BMagic_DispatchEffectModeAt5(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines + 5, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 5, 1, g_Self);
 }
 
 /* func_801EFE8C */
 MATCH void BMagic_TornadoMoteTask(void) {
     s16* angle;
 
-    SYS_DISPATCH_BYTE(g_BMagicTornadoMoteTaskRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicTornadoMoteTaskHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         angle                          = &g_ScratchPad.cells.halves[7];
         *angle                         = ((SELF(PartyMember)->unk_09 * 3) & 0x3F) << 6;

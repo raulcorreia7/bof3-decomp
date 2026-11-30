@@ -36,7 +36,7 @@ MATCH void BMagic_MindSwordStart(void) {
 MATCH void BMagic_MindSwordBladeRun(void) {
     StepHandlers6 handlers;
 
-    handlers = g_BMagicMindSwordBladeStepRoutines;
+    handlers = g_BMagicMindSwordBladeStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
@@ -298,7 +298,7 @@ MATCH void BMagic_MindSwordBladeDraw(void) {
 MATCH void BMagic_MindSwordSparkRun(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BMagicMindSwordSparkStepRoutines;
+    handlers = g_BMagicMindSwordSparkStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
@@ -378,7 +378,7 @@ MATCH void BMagic_MindSwordSparkDraw(void) {
 MATCH void BMagic_MindSwordFlashRun(void) {
     StepHandlers4 handlers;
 
-    handlers = g_BMagicMindSwordFlashStepRoutines;
+    handlers = g_BMagicMindSwordFlashStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     BMAGIC_DRAW_IF_RUNNING(BMagic_MindSwordFlashDraw);
 }

@@ -4,7 +4,7 @@ MATCH void Effect_SparkleStep(void) {
     StepHandlers3 handlers;
     u8            radius;
 
-    handlers = g_BMagicSparkleStepRoutines;
+    handlers = g_BMagicSparkleStepHandlers;
     handlers.steps[g_BMagicSparkle->header.step]();
     if ((g_BMagicSparkle->header.flags & EFFECT_SPARKLE_IN_USE) && g_BMagicSparkle->header.step != 0) {
         Effect_SparkleDrawDisc();

@@ -217,7 +217,7 @@ MATCH void func_801EF688(void) {
 MATCH void BMagic_NueStompJumpTask(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BMagicNueStompJumpStepRoutines;
+    handlers = g_BMagicNueStompJumpStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
 }
 
@@ -279,7 +279,7 @@ MATCH void Effect_StartPlaying_801EFA84(void) {
 
 /* func_801EFAB8 */
 MATCH void BMagic_DispatchEffectModeAt1(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 1, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), 1, g_Self);
 }
 
 /* func_801EFAFC */

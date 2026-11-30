@@ -7,7 +7,7 @@ MATCH void BMagic_SuperComboUpdate(void) {
     PartyMember* saved_battler;
     u8           i;
 
-    SYS_DISPATCH_BYTE(g_BMagicSuperComboModeRoutines, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE(g_BMagicSuperComboModeHandlers, SELF(PartyMember)->header.mode);
 
     BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_DispatchEffectMode);
 }
@@ -175,7 +175,7 @@ MATCH void BMagic_SuperComboRunEffect(void) {
 MATCH void BMagic_SuperComboStrikeUpdate(void) {
     StepHandlers5 handlers;
 
-    handlers = g_BMagicSuperComboStrikeStepRoutines;
+    handlers = g_BMagicSuperComboStrikeStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Area_SetDrawMode();
@@ -286,7 +286,7 @@ MATCH void BMagic_SuperComboStrikeEnd(void) {
 MATCH void BMagic_SuperComboAfterimageUpdate(void) {
     StepHandlers4 handlers;
 
-    handlers = g_BMagicSuperComboAfterimageStepRoutines;
+    handlers = g_BMagicSuperComboAfterimageStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Area_SetDrawMode();

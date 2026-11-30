@@ -3,7 +3,7 @@
 
 /* func_801EECA0 */
 MATCH void BMagic_ChargeUpdate(void) {
-    StepHandlers4 table = g_BMagicChargeTaskModeRoutines;
+    StepHandlers4 table = g_BMagicChargeTaskModeHandlers;
 
     SYS_DISPATCH_TASK(table.steps, 1, g_Self);
 }
@@ -65,7 +65,7 @@ MATCH void BMagic_ChargeEnd(void) {
 
 /* func_801EF248 */
 MATCH void BMagic_RestTaskB(void) {
-    StepHandlers4 table = g_BMagicRestTaskBStepRoutines;
+    StepHandlers4 table = g_BMagicRestTaskBStepHandlers;
 
     SYS_DISPATCH_TASK(table.steps, 1, g_Self);
 }
@@ -115,7 +115,7 @@ MATCH void Effect_StartPlaying_801EF610(void) {
 
 /* func_801EF644 */
 MATCH void BMagic_FlyingKickUpdate(void) {
-    StepHandlers4 table = g_BMagicFlyingKickTaskModeRoutines;
+    StepHandlers4 table = g_BMagicFlyingKickTaskModeHandlers;
 
     SYS_DISPATCH_TASK(table.steps, 1, g_Self);
 }
@@ -171,7 +171,7 @@ MATCH void Effect_StartPlaying_801EF9B0(void) {
 
 /* func_801EFA28 */
 MATCH void BMagic_ChargeLeadUpdate(void) {
-    StepHandlers8 handlers = g_BMagicChargeLeadStepRoutines;
+    StepHandlers8 handlers = g_BMagicChargeLeadStepHandlers;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -298,7 +298,7 @@ MATCH void Effect_End(void) {
 MATCH void BMagic_ChargeTrailUpdate(void) {
     StepHandlers5 handlers;
 
-    handlers = g_BMagicChargeTrailStepRoutines;
+    handlers = g_BMagicChargeTrailStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
@@ -557,7 +557,7 @@ MATCH void func_801F0B8C(void) {
 MATCH void BMagic_FlyingKickImageUpdate(void) {
     Callback handlers[7];
 
-    __builtin_memcpy(handlers, g_BMagicFlyingKickImageStepRoutines, sizeof(handlers));
+    __builtin_memcpy(handlers, g_BMagicFlyingKickImageStepHandlers, sizeof(handlers));
     SYS_DISPATCH_BYTE(handlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();

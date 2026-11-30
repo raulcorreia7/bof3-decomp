@@ -8,10 +8,10 @@
 extern u16 g_BattleEffectPalette[256];
 
 /* D_801EEC10 */
-extern StepHandlers3 g_BMagicMainCannonShellStepRoutines;
+extern StepHandlers3 g_BMagicMainCannonShellStepHandlers;
 
 /* D_801EEC1C */
-extern StepHandlers3 g_BMagicMainCannonBlastStepRoutines;
+extern StepHandlers3 g_BMagicMainCannonBlastStepHandlers;
 extern MagicModule   g_BMagicModule;
 
 #endif

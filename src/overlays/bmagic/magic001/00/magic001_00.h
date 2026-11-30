@@ -13,7 +13,7 @@ void Battle_ClearCellPaletteEntry(void* record);
 
 extern StepHandlers11 D_801EEC10;
 /* D_801EEC3C */
-extern StepHandlers3  g_BMagicNueStompJumpStepRoutines;
+extern StepHandlers3  g_BMagicNueStompJumpStepHandlers;
 extern Callback       D_801EEC48[];
 extern MagicModule    g_BMagicModule;
 

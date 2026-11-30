@@ -9,12 +9,12 @@
 #define BMAGIC_WALL_OF_FIRE_GLOW_DRIFT_X 16
 #define BMAGIC_WALL_OF_FIRE_GLOW_RISE_Y  12
 
-/* The effect the task starts: header.mode picks the routine g_BMagicEffectModeRoutines runs. */
+/* The effect the task starts: header.mode picks the routine g_BMagicEffectModeHandlers runs. */
 typedef enum BMagicWallOfFireEffectMode {
     BMAGIC_WALL_OF_FIRE_EFFECT_TARGET = 0
 } BMagicWallOfFireEffectMode;
 
-/* The effects of the record table: header.mode picks the handler of g_BMagicWallOfFireSlotModeRoutines. */
+/* The effects of the record table: header.mode picks the handler of g_BMagicWallOfFireSlotModeHandlers. */
 typedef enum BMagicWallOfFireSlotMode {
     BMAGIC_WALL_OF_FIRE_SLOT_FLAME = 0,
     BMAGIC_WALL_OF_FIRE_SLOT_GLOW  = 1
@@ -24,17 +24,17 @@ typedef enum BMagicWallOfFireSlotMode {
 void BMagic_WallOfFireInit(void);
 
 /* D_801F04D4 */
-extern Callback g_BMagicWallOfFireTargetStepRoutines[];
+extern Callback g_BMagicWallOfFireTargetStepHandlers[];
 /* D_801F04E4 */
-extern Callback g_BMagicWallOfFireSlotModeRoutines[];
+extern Callback g_BMagicWallOfFireSlotModeHandlers[];
 
 /* D_801F04FC */
-extern Callback g_BMagicWallOfFireGlowStepRoutines[];
+extern Callback g_BMagicWallOfFireGlowStepHandlers[];
 /* func_801EF818 */
 void            Effect_DrawFlameColumn(void);
 
 /* D_801F04EC */
-extern Callback     g_BMagicWallOfFireFlameStepRoutines[];
+extern Callback     g_BMagicWallOfFireFlameStepHandlers[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 /* D_801F050C */
 extern BattleEffect g_BMagicWallOfFireEffects[];

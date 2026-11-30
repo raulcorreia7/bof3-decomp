@@ -22,4 +22,4 @@ Effect_SetActorMatrixRolled = { addr = 0x801EF188, type = "func", source = "Sets
 BMagic_ThunderClapBoltDrawBand = { addr = 0x801EF23C, type = "func", source = "ThunderClap effect routine: bolt draw band. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_DrawBolt = { addr = 0x801EF9A4, type = "func", source = "Draws the lightning bolt of the effect as LINE_G2 segments: each segment swings by the effect ticker, its length and brightness flicker at random, and it goes into the depth cell of the effect's position." }
 BMagic_ThunderClapBoltDrawFlash = { addr = 0x801EFC74, type = "func", source = "ThunderClap effect routine: bolt draw flash. Role read from the body, with the port's routine at the same address as evidence." }
-g_BMagicEffectModeRoutines = { addr = 0x801EFEE8, source = "Handlers of magic143 (Thunder Clap), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeHandlers = { addr = 0x801EFEE8, source = "Handlers of magic143 (Thunder Clap), run by header.mode (byte 0x01)." }

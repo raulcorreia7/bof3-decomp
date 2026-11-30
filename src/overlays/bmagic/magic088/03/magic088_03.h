@@ -18,7 +18,7 @@ void            BMagic_MolassesDrawFan(void);
 extern u8          D_801EFFE0[][6][3];
 extern s32         D_801F003C[];
 extern Callback    D_801F005C[];
-extern u8          g_BMagicMolassesDrawWaveStepRoutines[][6][3];
+extern u8          g_BMagicMolassesDrawWaveStepHandlers[][6][3];
 extern MagicModule g_BMagicModule;
 void               func_801EFAE8(void);
 /* func_801EFB34 */

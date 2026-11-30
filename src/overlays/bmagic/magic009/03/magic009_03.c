@@ -165,7 +165,7 @@ MATCH void BMagic_ChlorineCloudDraw(void) {
 MATCH void BMagic_ChlorineCopyTask(void) {
     StepHandlers4 handlers;
 
-    handlers = g_BMagicChlorineCopyStepRoutines;
+    handlers = g_BMagicChlorineCopyStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();

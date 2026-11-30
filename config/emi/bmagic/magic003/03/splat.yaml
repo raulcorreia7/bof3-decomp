@@ -8,8 +8,8 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x4, bin, g_BMagicSuperComboStrikeStepRoutines]
-      - [0x18, bin, g_BMagicSuperComboAfterimageStepRoutines]
+      - [0x4, bin, g_BMagicSuperComboStrikeStepHandlers]
+      - [0x18, bin, g_BMagicSuperComboAfterimageStepHandlers]
       - [0x28, c, magic003_03]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
@@ -24,8 +24,8 @@ segments:
       - [0x1E9C, bin, g_BMagicSuperComboLabelLengths]
       - [0x1EA0, bin, g_BMagicSuperComboLabels]
       - [0x1ED4, bin, g_BMagicSuperComboButtonCluts]
-      - [0x1ED8, bin, g_BMagicSuperComboModeRoutines]
-      - [0x1F00, bin, g_BMagicEffectModeRoutines]
+      - [0x1ED8, bin, g_BMagicSuperComboModeHandlers]
+      - [0x1F00, bin, g_BMagicEffectModeHandlers]
       - [0x1F04, bin, D_801F0B04]
       - [0x1F10, bin, g_BMagicSuperComboBoxes]
       - [0x1F14, bin, D_801F0B14]

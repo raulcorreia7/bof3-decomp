@@ -24,4 +24,4 @@ Effect_CountUpAndStep = { addr = 0x801EFCDC, type = "func", source = "Counts the
 BMagic_DrainOrbDiscRun_801EFE00 = { addr = 0x801EFE00, type = "func", source = "dispatches the step table then draws with BMagic_DrainOrbDrawDisc" }
 Effect_CountUpAndStep_801EFF08 = { addr = 0x801EFF08, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 16 in magic079 (Drain)." }
 BMagic_DrainOrbDrawDisc = { addr = 0x801F002C, type = "func", source = "Drain effect routine: orb draw disc. Role read from the body, with the port's routine at the same address as evidence." }
-g_BMagicEffectModeRoutines = { addr = 0x801F02A4, source = "Handlers of magic079 (Drain), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeHandlers = { addr = 0x801F02A4, source = "Handlers of magic079 (Drain), run by header.mode (byte 0x01)." }

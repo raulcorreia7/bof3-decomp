@@ -19,11 +19,11 @@ extern s32           D_1F800008;
 extern s32           D_1F80000C;
 extern StepHandlers5 D_801EEC04;
 /* D_801F09A0 */
-extern Callback      g_BMagicMyollnirBoltRoutines[4];
+extern Callback      g_BMagicMyollnirBoltHandlers[4];
 /* D_801F09B0 */
-extern Callback      g_BMagicMyollnirOrbRoutines[4];
+extern Callback      g_BMagicMyollnirOrbHandlers[4];
 /* D_801F09C0 */
-extern Callback      g_BMagicMyollnirRingRoutines[4];
+extern Callback      g_BMagicMyollnirRingHandlers[4];
 extern MagicModule   g_BMagicModule;
 
 /* Advance the effect timer: one step of the counter, reloading the work cell on every store. */

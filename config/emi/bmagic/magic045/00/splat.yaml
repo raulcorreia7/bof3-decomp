@@ -16,7 +16,7 @@ segments:
     vram: 0x801EF8D8
     align: 4
     subsegments:
-      - [0xCD8, bin, g_BMagicEffectModeRoutines]
-      - [0xCDC, bin, g_BMagicBoneDartShaftRoutines]
-      - [0xCEC, bin, g_BMagicBoneDartShadowRoutines]
+      - [0xCD8, bin, g_BMagicEffectModeHandlers]
+      - [0xCDC, bin, g_BMagicBoneDartShaftHandlers]
+      - [0xCEC, bin, g_BMagicBoneDartShadowHandlers]
   - [0xD00]

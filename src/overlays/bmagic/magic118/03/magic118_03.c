@@ -5,7 +5,7 @@
 MATCH void BMagic_UpdateBurn(void) {
     StepHandlers5 handlers;
 
-    handlers = g_BMagicBurnStepRoutines;
+    handlers = g_BMagicBurnStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.mode != 0) {
         Effect_SetActorMatrix();
@@ -71,7 +71,7 @@ MATCH void BMagic_ApplyBurnDamage(void) {
 
 /* func_801EEF6C */
 MATCH void BMagic_UpdateBurnSprites(void) {
-    SYS_DISPATCH_BYTE(g_BMagicUpdateBurnSpritesRoutines, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE(g_BMagicUpdateBurnSpritesHandlers, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.mode != 0) {
         BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_DrawBurnSprites);
     }

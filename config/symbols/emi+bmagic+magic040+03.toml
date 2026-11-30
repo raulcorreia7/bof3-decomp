@@ -21,4 +21,4 @@ BMagic_EnlightenAnchorToActor = { addr = 0x801EF430, type = "func", source = "En
 BMagic_EnlightenRaysDrawLines = { addr = 0x801EF600, type = "func", source = "Enlighten effect routine: rays draw lines. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_EnlightenRaysDrawDisc = { addr = 0x801EF7FC, type = "func", source = "Enlighten effect routine: rays draw disc. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DrawShrinkingRing = { addr = 0x801EFA3C, type = "func", size = 0x230, source = "Draws 32 additive LINE_F2 segments in the shrinking gray ring around the effect in magic040 (Enlighten)." }
-g_BMagicEffectModeRoutines = { addr = 0x801EFC6C, source = "Handlers of magic040 (Enlighten), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeHandlers = { addr = 0x801EFC6C, source = "Handlers of magic040 (Enlighten), run by header.mode (byte 0x01)." }

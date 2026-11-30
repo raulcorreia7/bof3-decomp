@@ -6,9 +6,9 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* D_801EF8DC */
-extern Callback    g_BMagicBoneDartShaftRoutines[];
+extern Callback    g_BMagicBoneDartShaftHandlers[];
 /* D_801EF8EC */
-extern Callback    g_BMagicBoneDartShadowRoutines[];
+extern Callback    g_BMagicBoneDartShadowHandlers[];
 extern MagicModule g_BMagicModule;
 
 /* func_800AF3A0 */

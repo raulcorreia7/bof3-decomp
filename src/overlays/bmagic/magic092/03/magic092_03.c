@@ -70,7 +70,7 @@ MATCH void BMagic_FireblastInit(void) {
 
 /* func_801EF044 */
 MATCH void BMagic_FireblastTargetUpdate(void) {
-    BMAGIC_DISPATCH_AND_DRAW(g_BMagicFireblastTargetStepRoutines, BMagic_FireblastDrawShadow);
+    BMAGIC_DISPATCH_AND_DRAW(g_BMagicFireblastTargetStepHandlers, BMagic_FireblastDrawShadow);
 }
 
 /* func_801EF0CC */

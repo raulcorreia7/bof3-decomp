@@ -40,8 +40,8 @@ BMagic_CombustionWaveWait = { addr = 0x801F066C, type = "func", source = "Counts
 BMagic_CombustionWaveRise = { addr = 0x801F06C8, type = "func", source = "Raises the wave radius by 4 per frame and counts the timer down; steps at zero." }
 BMagic_CombustionWaveEnd = { addr = 0x801F0730, type = "func", source = "Raises the wave radius by 4 per frame and counts the counter down; at zero lowers the active battler's live-effect count and resets the effect." }
 BMagic_CombustionDrawWave = { addr = 0x801F07A8, type = "func", source = "Draws 32 columns 16 wide from 0x100 left of the effect point, each of four additive quads, two above the row and two mirrored below, their heights following rsin over the column with the wave radius and twice it, shaded by the counter." }
-g_BMagicEffectModeRoutines = { addr = 0x801F0D54, source = "Handlers of magic222 (Combustion), run by header.mode (byte 0x01)." }
-g_BMagicCombustionActorStepRoutines = { addr = 0x801F0D64, source = "The six steps of the actor: place, fall, swing the camera, spawn the wave, tint, fade." }
-g_BMagicCombustionShadowStepRoutines = { addr = 0x801F0D7C, source = "The four steps of the shadow: place, grow, hold, end." }
-g_BMagicCombustionSparkStepRoutines = { addr = 0x801F0D8C, source = "The three steps of a spark: place, fly, end." }
-g_BMagicCombustionWaveStepRoutines = { addr = 0x801F0D98, source = "The five steps of the wave: place, count up, wait, rise, end." }
+g_BMagicEffectModeHandlers = { addr = 0x801F0D54, source = "Handlers of magic222 (Combustion), run by header.mode (byte 0x01)." }
+g_BMagicCombustionActorStepHandlers = { addr = 0x801F0D64, source = "The six steps of the actor: place, fall, swing the camera, spawn the wave, tint, fade." }
+g_BMagicCombustionShadowStepHandlers = { addr = 0x801F0D7C, source = "The four steps of the shadow: place, grow, hold, end." }
+g_BMagicCombustionSparkStepHandlers = { addr = 0x801F0D8C, source = "The three steps of a spark: place, fly, end." }
+g_BMagicCombustionWaveStepHandlers = { addr = 0x801F0D98, source = "The five steps of the wave: place, count up, wait, rise, end." }

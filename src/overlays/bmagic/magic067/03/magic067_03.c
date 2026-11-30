@@ -5,7 +5,7 @@
 MATCH void BMagic_ChillTask(void) {
     StepHandlers5 handlers;
 
-    handlers = g_BMagicChillStepRoutines;
+    handlers = g_BMagicChillStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
 }
 
@@ -302,7 +302,7 @@ MATCH void BMagic_ChillFlashDraw(void) {
 
 /* func_801F02A0 */
 MATCH void BMagic_DispatchEffectStepAt12(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines + 12, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 12, 2, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_QueueEntry.h"

@@ -9,7 +9,7 @@ MATCH void BMagic_KaiserBreathUpdate(void) {
     s32          tpage;
     u8           i;
 
-    __builtin_memcpy(handlers, g_BMagicKaiserBreathModeRoutines, sizeof(handlers));
+    __builtin_memcpy(handlers, g_BMagicKaiserBreathModeHandlers, sizeof(handlers));
     SYS_DISPATCH_BYTE(handlers, SELF(PartyMember)->header.mode);
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
@@ -228,7 +228,7 @@ MATCH void BMagic_KaiserBreathRunDragon(void) {
     u8   i;
 
     g_Scripts = CHARACTER_SPRITES_BASE;
-    SYS_DISPATCH_BYTE(g_BMagicKaiserBreathDragonStepRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicKaiserBreathDragonStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
         if ((g_FrameCount & 3) == 0) {
@@ -484,7 +484,7 @@ MATCH void BMagic_KaiserBreathDragonEnd(void) {
 
 /* func_801F0100 */
 MATCH void BMagic_KaiserBreathRunFlash(void) {
-    SYS_DISPATCH_BYTE(g_BMagicKaiserBreathFlashStepRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicKaiserBreathFlashStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_KaiserBreathDrawFlash();
     }
@@ -519,7 +519,7 @@ MATCH void BMagic_KaiserBreathDrawFlash(void) {
 
 /* func_801F0438 */
 MATCH void BMagic_KaiserBreathRunRings(void) {
-    BMAGIC_DISPATCH_AND_DRAW(g_BMagicKaiserBreathRingsStepRoutines, BMagic_KaiserBreathDrawRings);
+    BMAGIC_DISPATCH_AND_DRAW(g_BMagicKaiserBreathRingsStepHandlers, BMagic_KaiserBreathDrawRings);
 }
 
 /* func_801F04C0 */
@@ -630,7 +630,7 @@ MATCH void BMagic_KaiserBreathDrawRings(void) {
 
 /* func_801F0B44 */
 MATCH void BMagic_KaiserBreathRunBeam(void) {
-    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(g_BMagicKaiserBreathBeamStepRoutines, Effect_SetActorMatrix_801F0D44, BMagic_KaiserBreathDrawBeam);
+    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(g_BMagicKaiserBreathBeamStepHandlers, Effect_SetActorMatrix_801F0D44, BMagic_KaiserBreathDrawBeam);
 }
 
 /* func_801F0BCC */
@@ -738,12 +738,12 @@ MATCH void BMagic_KaiserBreathDrawBeam(void) {
 
 /* func_801F10F4 */
 MATCH void BMagic_KaiserBreathRunParticle(void) {
-    SYS_DISPATCH_TASK(g_BMagicKaiserBreathParticleModeRoutines, 1, g_BMagicKaiserBreathParticle);
+    SYS_DISPATCH_TASK(g_BMagicKaiserBreathParticleModeHandlers, 1, g_BMagicKaiserBreathParticle);
 }
 
 /* func_801F1138 */
 MATCH void BMagic_KaiserBreathRunOrb(void) {
-    SYS_DISPATCH_BYTE(g_BMagicKaiserBreathOrbStepRoutines, g_BMagicKaiserBreathParticle->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicKaiserBreathOrbStepHandlers, g_BMagicKaiserBreathParticle->header.step);
     if (g_BMagicKaiserBreathParticle->header.flags != 0 && g_BMagicKaiserBreathParticle->header.step != 0) {
         BMagic_KaiserBreathProjectParticle();
         BMagic_KaiserBreathDrawGlow();
@@ -790,7 +790,7 @@ MATCH void BMagic_KaiserBreathOrbEnd(void) {
 MATCH void BMagic_KaiserBreathRunSpark(void) {
     s16 timer;
 
-    SYS_DISPATCH_BYTE(g_BMagicKaiserBreathSparkStepRoutines, g_BMagicKaiserBreathParticle->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicKaiserBreathSparkStepHandlers, g_BMagicKaiserBreathParticle->header.step);
     timer = g_BMagicKaiserBreathParticle->unk_26;
     if (timer != 0) {
         g_BMagicKaiserBreathParticle->unk_26 = timer - 1;

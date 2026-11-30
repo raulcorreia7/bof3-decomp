@@ -98,7 +98,7 @@ MATCH void BMagic_WarShoutRally(void) {
 /* func_801EF114 */
 MATCH void BMagic_WarShoutMoteRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicWarShoutMoteRoutines + 1, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicWarShoutMoteHandlers + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
     }
@@ -219,7 +219,7 @@ MATCH void BMagic_WarShoutMoteFade(void) {
 
 /* func_801EF8B8 */
 MATCH void BMagic_DispatchEffectStepAt11(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 11), 2, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 11), 2, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_QueueEntry.h"

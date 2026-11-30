@@ -5,7 +5,7 @@
 MATCH void BMagic_HowlingTask(void) {
     StepHandlers4 table;
 
-    table = g_BMagicHowlingStepRoutines;
+    table = g_BMagicHowlingStepHandlers;
     SYS_DISPATCH_TASK(table.steps, 1, g_Self);
 }
 
@@ -96,7 +96,7 @@ MATCH void BMagic_HowlingStart(void) {
 MATCH void BMagic_HowlingChildRun(void) {
     StepHandlers6 handlers;
 
-    handlers = g_BMagicHowlingChildStepRoutines;
+    handlers = g_BMagicHowlingChildStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();

@@ -24,4 +24,4 @@ BMagic_FirebreathBreathMoteFade = { addr = 0x801EF660, type = "func", source = "
 BMagic_FirebreathBreathMoteDraw = { addr = 0x801EF7E8, type = "func", source = "Firebreath effect routine: breath mote draw. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FirebreathBreathMoteDrawFlare = { addr = 0x801EFC48, type = "func", source = "Firebreath effect routine: breath mote draw flare. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_AllocEffect = { addr = 0x801EFED0, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all effect slots are in use in magic046 (Firebreath)." }
-g_BMagicEffectModeRoutines = { addr = 0x801EFF34, source = "Handlers of magic046 (Firebreath), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeHandlers = { addr = 0x801EFF34, source = "Handlers of magic046 (Firebreath), run by header.mode (byte 0x01)." }

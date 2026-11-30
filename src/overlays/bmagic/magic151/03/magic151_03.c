@@ -34,7 +34,7 @@ MATCH void BMagic_AccessionTransformUpdate(void) {
 MATCH void BMagic_AccessionSoloUpdate(void) {
     StepHandlers5 handlers;
 
-    handlers = g_BMagicAccessionSoloStepRoutines;
+    handlers = g_BMagicAccessionSoloStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, 3, g_Self);
 }
 
@@ -143,7 +143,7 @@ MATCH void BMagic_AccessionTransformEnd(void) {
 MATCH void BMagic_AccessionMergeUpdate(void) {
     StepHandlers5 handlers;
 
-    handlers = g_BMagicAccessionMergeStepRoutines;
+    handlers = g_BMagicAccessionMergeStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, 3, g_Self);
 }
 
@@ -256,7 +256,7 @@ MATCH void BMagic_AccessionEnd(void) {
 MATCH void BMagic_AccessionSequenceUpdate(void) {
     StepHandlers6 handlers;
 
-    BMAGIC_DISPATCH_STEP_HANDLERS(g_BMagicAccessionSequenceStepRoutines, header.step);
+    BMAGIC_DISPATCH_STEP_HANDLERS(g_BMagicAccessionSequenceStepHandlers, header.step);
 }
 
 /* func_801EFAAC */
@@ -355,7 +355,7 @@ MATCH void BMagic_AccessionSequenceEnd(void) {
 
 /* func_801EFE00 */
 MATCH void BMagic_AccessionDomeUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicAccessionDomeStepRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicAccessionDomeStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
         BMagic_AccessionDrawDome();
@@ -558,7 +558,7 @@ MATCH void BMagic_AccessionDrawFlare(void) {
 MATCH void BMagic_AccessionRayUpdate(void) {
     PartyMember* work;
 
-    SYS_DISPATCH_BYTE(g_BMagicAccessionRayStepRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicAccessionRayStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
         work = SELF(PartyMember);
@@ -659,7 +659,7 @@ MATCH void BMagic_AccessionDrawRay(u8 azimuth, u8 polar) {
 /* Runs the step's handler, projects the battle range and, once the effect is live, sets the rolled actor matrix and draws its three bands. */
 /* func_801F10E8 */
 MATCH void BMagic_AccessionBandUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicAccessionBandStepRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicAccessionBandStepHandlers, SELF(PartyMember)->header.step);
     Battle_ProjectRange();
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrixQuarterRoll();

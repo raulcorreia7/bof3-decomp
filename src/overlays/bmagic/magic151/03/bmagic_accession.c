@@ -114,7 +114,7 @@ MATCH void BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask
 
 /* func_801F1C3C */
 MATCH void BMagic_AccessionGlowUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicAccessionGlowStepRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicAccessionGlowStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix_801F1DC0();
         BMagic_DrawGlowRingInner();

@@ -148,7 +148,7 @@ MATCH void BMagic_RagnarokDrawScreenTint(void) {
 /* func_801EF43C */
 MATCH void BMagic_RagnarokSpriteChild(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicRagnarokSpriteChildRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicRagnarokSpriteChildHandlers, SELF(PartyMember)->header.step);
     if ((SELF(PartyMember)->header.flags & 0x1) && SELF(PartyMember)->header.step >= 2) {
         Area_AddGridActor();
     }

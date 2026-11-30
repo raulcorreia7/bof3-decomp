@@ -65,7 +65,7 @@ MATCH void BMagic_LeechPowerShellTask(void) {
         }
     }
 
-    SYS_DISPATCH_BYTE((g_BMagicEffectModeRoutines + 2), SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 2), SELF(PartyMember)->header.step);
 
     if (g_BattleEffectBattler->param.tick != 0xFF) {
         func_801EFEB8();

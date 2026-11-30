@@ -22,4 +22,4 @@ Effect_SetActorMatrixRolled = { addr = 0x801EF510, type = "func", source = "Sets
 BMagic_JoltBoltDrawBand = { addr = 0x801EF5C4, type = "func", source = "Jolt effect routine: bolt draw band. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_DrawBolt = { addr = 0x801F0568, type = "func", source = "Draws the lightning bolt of the effect as LINE_G2 segments: each segment swings by the effect ticker, its length and brightness flicker at random, and it goes into the depth cell of the effect's position." }
 BMagic_JoltBoltDrawFlash = { addr = 0x801F083C, type = "func", source = "Jolt effect routine: bolt draw flash. Role read from the body, with the port's routine at the same address as evidence." }
-g_BMagicEffectModeRoutines = { addr = 0x801F0AC0, source = "Handlers of magic097 (Jolt), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeHandlers = { addr = 0x801F0AC0, source = "Handlers of magic097 (Jolt), run by header.mode (byte 0x01)." }

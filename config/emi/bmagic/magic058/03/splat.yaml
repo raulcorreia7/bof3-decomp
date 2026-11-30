@@ -8,7 +8,7 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
-      - [0x4, bin, g_BMagicSanctuaryStepRoutines]
+      - [0x4, bin, g_BMagicSanctuaryStepHandlers]
       - [0x28, c, magic058_03]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
@@ -17,6 +17,6 @@ segments:
     vram: 0x801EFEEC
     align: 4
     subsegments:
-      - [0x12EC, bin, g_BMagicEffectModeRoutines]
+      - [0x12EC, bin, g_BMagicEffectModeHandlers]
       - [0x12F4, bin, D_801EFEF4]
   - [0x23E0]

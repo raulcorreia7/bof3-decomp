@@ -9,7 +9,7 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true, source = "The enemy battlers of the battle, indexed by slot minus BATTLE_PARTY_CHARACTERS_COUNT; Battle_DrawEnemyNamePanel draws the name of each one whose unk_7F is 1." }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-g_BMagicIdentifyStepRoutines = { addr = 0x801EEC04, source = "table of BMagic_IdentifyTask: the routine its step byte selects" }
+g_BMagicIdentifyStepHandlers = { addr = 0x801EEC04, source = "table of BMagic_IdentifyTask: the routine its step byte selects" }
 jtbl_801EEC1C = { addr = 0x801EEC1C, type = "Callback", source = "The switch table of func_801EFCE8: the jump targets of its jr dispatch." }
 BMagic_IdentifyTask = { addr = 0x801EEC34, type = "func", source = "Identify effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_IdentifyStart = { addr = 0x801EECA4, type = "func", source = "Identify effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
@@ -29,5 +29,5 @@ BMagic_IdentifyDrawNumber = { addr = 0x801EFB00, type = "func", source = "draws 
 BMagic_DispatchEffectMode = { addr = 0x801EFF44, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic060." }
 Effect_ClearTimerNextStep = { addr = 0x801F0000, type = "func", source = "Clears the effect timer (byte 0x09) and runs the next-step routine in magic060 (Identify)." }
 Effect_TickOnTimerZero = { addr = 0x801F00D0, type = "func", source = "Counts the effect timer (byte 0x09) down by 1 per frame; at zero lowers the ticker (byte 0x0B) of g_BattleEffectBattler and clears the effect in magic060 (Identify)." }
-BMagic_DispatchEffectStepAt11 = { addr = 0x801F07E8, type = "func", source = "dispatches g_BMagicEffectModeRoutines+11 by header.step" }
-g_BMagicEffectModeRoutines = { addr = 0x801F0BB0, source = "Handlers of magic060 (Identify), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
+BMagic_DispatchEffectStepAt11 = { addr = 0x801F07E8, type = "func", source = "dispatches g_BMagicEffectModeHandlers+11 by header.step" }
+g_BMagicEffectModeHandlers = { addr = 0x801F0BB0, source = "Handlers of magic060 (Identify), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }

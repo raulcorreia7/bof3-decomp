@@ -64,7 +64,7 @@ MATCH void BMagic_InfluenceInit(void) {
 MATCH void BMagic_InfluenceRightRingUpdate(void) {
     s32 tpage;
 
-    SYS_DISPATCH_BYTE(g_BMagicInfluenceRightRingStepRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicInfluenceRightRingStepHandlers, SELF(PartyMember)->header.step);
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
     if (SELF(PartyMember)->header.flags & 0x1) {
@@ -177,7 +177,7 @@ MATCH void BMagic_InfluenceRightRingEnd(void) {
 /* Runs the left ring step that header.step selects and draws its ring and fans. */
 /* func_801EF30C */
 MATCH void BMagic_InfluenceLeftRingUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicInfluenceLeftRingStepRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicInfluenceLeftRingStepHandlers, SELF(PartyMember)->header.step);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
     if (SELF(PartyMember)->header.flags & 0x1 && SELF(PartyMember)->header.step != 0) {
         BMagic_InfluenceDrawRing();
@@ -218,10 +218,10 @@ MATCH void BMagic_InfluenceLeftRingApproach(void) {
     }
 }
 
-/* Runs the mark step that header.step selects from g_BMagicInfluenceMarkStepRoutines. */
+/* Runs the mark step that header.step selects from g_BMagicInfluenceMarkStepHandlers. */
 /* func_801EF520 */
 MATCH void BMagic_InfluenceMarkUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicInfluenceMarkStepRoutines, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicInfluenceMarkStepHandlers, 2, g_Self);
 }
 
 /* Mark step 0: starts a palette fade on the mark's battler and places the mark's quad at its upper left. */

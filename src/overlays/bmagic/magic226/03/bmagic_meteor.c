@@ -9,12 +9,12 @@
 
 /* func_801EFD84 */
 MATCH void BMagic_MeteorStrikeSlotUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicMeteorStrikeSlotModeRoutines, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicMeteorStrikeSlotModeHandlers, 1, g_Self);
 }
 
 /* func_801EFDC8 */
 MATCH void BMagic_MeteorStrikeFragmentUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicMeteorStrikeFragmentStepRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicMeteorStrikeFragmentStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         BMagic_MeteorStrikeDrawFragment();
@@ -115,7 +115,7 @@ MATCH void BMagic_MeteorStrikeDrawFragment(void) {
 
 /* func_801F04D4 */
 MATCH void BMagic_MeteorStrikeRingUpdate(void) {
-    BMAGIC_DISPATCH_AND_DRAW(g_BMagicMeteorStrikeRingStepRoutines, BMagic_MeteorStrikeDrawRing);
+    BMAGIC_DISPATCH_AND_DRAW(g_BMagicMeteorStrikeRingStepHandlers, BMagic_MeteorStrikeDrawRing);
 }
 
 /* func_801F055C */

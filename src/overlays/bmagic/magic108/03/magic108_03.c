@@ -26,7 +26,7 @@ MATCH void func_801EEC5C(void) {
 
 /* func_801EED7C */
 MATCH void BMagic_HypnotizeChild(void) {
-    SYS_DISPATCH_BYTE(g_BMagicHypnotizeChildRoutines, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE(g_BMagicHypnotizeChildHandlers, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0) {
         func_801EF5C0();
         BMagic_HypnotizeDrawQuads();

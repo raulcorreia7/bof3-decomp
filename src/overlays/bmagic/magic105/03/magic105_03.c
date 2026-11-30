@@ -199,13 +199,13 @@ MATCH void BMagic_KyrieDrawOrb(void) {
 
 /* func_801EF880 */
 MATCH void BMagic_DispatchEffectModeAt11(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 11), 1, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 11), 1, g_Self);
 }
 
 /* func_801EF8C4 */
 MATCH void BMagic_KyrieMoteRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicKyrieMoteRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicKyrieMoteHandlers, SELF(PartyMember)->header.step);
     Battle_ProjectRange();
     g_Scripts = AREA_SCRIPT_TABLE;
 }

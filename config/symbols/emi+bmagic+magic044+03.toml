@@ -24,7 +24,7 @@ BMagic_EvilEyeSparkStart = { addr = 0x801F04F0, type = "func", source = "EvilEye
 BMagic_EvilEyeSparkGrow = { addr = 0x801F05AC, type = "func", source = "EvilEye effect routine: spark grow. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_EvilEyeSparkFade = { addr = 0x801F0638, type = "func", source = "EvilEye effect routine: spark fade. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_EvilEyeSparkDraw = { addr = 0x801F06D8, type = "func", source = "EvilEye effect routine: spark draw. Role read from the body, with the port's routine at the same address as evidence." }
-g_BMagicEffectModeRoutines = { addr = 0x801F0A14, source = "Handlers of magic044 (Evil Eye), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeHandlers = { addr = 0x801F0A14, source = "Handlers of magic044 (Evil Eye), run by header.mode (byte 0x01)." }
 D_801F0A1C = { addr = 0x801F0A1C, source = "Step handlers of the magic044 effect (Evil Eye), run by header.step (byte 0x02) from func_801EEE44; the fourth entry is reached before the table's second half." }
 D_801F0A2C = { addr = 0x801F0A2C, source = "Step handlers of the bmagic/magic044/03 effect, run by header.step from func_801F0478." }
 BMagic_Trail = { addr = 0x801F0A38, source = "Trail points of the magic044 effect, one x and y per trail slot and step, shifted each frame by BMAGIC_SHIFT_TRAIL." }

@@ -16,8 +16,8 @@ segments:
     vram: 0x801EFA44
     align: 4
     subsegments:
-      - [0xE44, bin, g_BMagicEffectModeRoutines]
-      - [0xE4C, bin, g_BMagicVenomSpriteRoutines]
-      - [0xE5C, bin, g_BMagicVenomRingRoutines]
+      - [0xE44, bin, g_BMagicEffectModeHandlers]
+      - [0xE4C, bin, g_BMagicVenomSpriteHandlers]
+      - [0xE5C, bin, g_BMagicVenomRingHandlers]
       - [0xE6C, bin, D_801EFA6C]
   - [0xE78]

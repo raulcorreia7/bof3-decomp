@@ -17,7 +17,7 @@ segments:
     vram: 0x801F08B0
     align: 4
     subsegments:
-      - [0x1CB0, bin, g_BMagicEffectModeRoutines]
+      - [0x1CB0, bin, g_BMagicEffectModeHandlers]
       - [0x1CB8, bin, magic167_03_data]
       - [0x1CC4, bin, magic167_03_data_2]
   - [0x1CD4]

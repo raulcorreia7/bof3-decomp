@@ -9,7 +9,7 @@ MATCH void BMagic_ThundrBreathTask(void) {
     s32           tpage;
     u8            i;
 
-    handlers = g_BMagicThundrBreathStepRoutines;
+    handlers = g_BMagicThundrBreathStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
@@ -105,7 +105,7 @@ MATCH void BMagic_ThundrBreathThunderBoltTask(void) {
     u8           slot;
     PartyMember* battler;
 
-    SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines + 2, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 2, 2, g_Self);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         SELF(PartyMember)->param.tick++;
         BMagic_ThundrBreathThunderBoltDraw();

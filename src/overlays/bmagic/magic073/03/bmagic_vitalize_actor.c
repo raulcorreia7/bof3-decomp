@@ -31,7 +31,7 @@ MATCH void BMagic_VitalizeActorStart(void) {
 
 /* func_801EF724 */
 MATCH void BMagic_DispatchEffectModeAt1(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 1, D_801F21F0);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), 1, D_801F21F0);
 }
 
 MATCH void func_801EF768(void) {

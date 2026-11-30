@@ -110,7 +110,7 @@ MATCH void BMagic_FireWhipSetModelMatrix(void) {
 
 /* func_801EF7B8 */
 MATCH void BMagic_DispatchEffectStepAt3(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 3), 2, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 3), 2, g_Self);
 }
 
 MATCH void func_801EF7FC(void) {

@@ -23,7 +23,7 @@ BMagic_InfluenceRightRingEnd = { addr = 0x801EF2AC, type = "func", source = "Rig
 BMagic_InfluenceLeftRingUpdate = { addr = 0x801EF30C, type = "func", source = "Runs the left ring step that header.step selects and draws its ring and fans." }
 BMagic_InfluenceLeftRingStart = { addr = 0x801EF430, type = "func", source = "Left ring step 0: after its delay places the ring 0x37 left of the effect battler's screen point and sets its radius to 32." }
 BMagic_InfluenceLeftRingApproach = { addr = 0x801EF4C0, type = "func", source = "Left ring step 1: moves the ring right over 11 frames, then lowers the count of live pieces and clears the effect." }
-BMagic_InfluenceMarkUpdate = { addr = 0x801EF520, type = "func", source = "Runs the mark step that header.step selects from g_BMagicInfluenceMarkStepRoutines." }
+BMagic_InfluenceMarkUpdate = { addr = 0x801EF520, type = "func", source = "Runs the mark step that header.step selects from g_BMagicInfluenceMarkStepHandlers." }
 BMagic_InfluenceMarkStart = { addr = 0x801EF564, type = "func", source = "Mark step 0: starts a palette fade on the mark's battler and places the mark's quad at its upper left." }
 BMagic_InfluenceMarkFadeIn = { addr = 0x801EF724, type = "func", source = "Mark step 1: raises the battler's palette fade by 1 per frame to 16." }
 BMagic_InfluenceMarkFadeOut = { addr = 0x801EF834, type = "func", source = "Mark step 2: lowers the battler's palette fade to 0, plays the sound for the first mark, frees the fade and restores the battler's poison fade." }
@@ -34,8 +34,8 @@ BMagic_InfluenceDrawFans = { addr = 0x801EFC00, type = "func", source = "Draws f
 BMagic_InfluenceDrawRing = { addr = 0x801EFF14, type = "func", source = "Draws a ring of 64 line segments round the effect's screen point, keeping the middle half of every sixteen." }
 BMagic_InfluenceDrawCross = { addr = 0x801F0104, type = "func", source = "Draws a cross of two 8 long lines at the effect's screen point." }
 BMagic_InfluenceSpawnMarks = { addr = 0x801F0274, type = "func", source = "Spawns a mark on every selectable battler other than the actor and the target that is confused, charging or has under 2 intelligence, and counts them in the effect battler's byte 0x0B." }
-g_BMagicEffectModeRoutines = { addr = 0x801F04F8, source = "Handlers of magic069 (Influence), run by header.mode (byte 0x01): right ring, left ring, mark." }
-g_BMagicInfluenceRightRingStepRoutines = { addr = 0x801F0504, source = "The step routines of a right ring." }
-g_BMagicInfluenceLeftRingStepRoutines = { addr = 0x801F0518, source = "The step routines of a left ring." }
-g_BMagicInfluenceMarkStepRoutines = { addr = 0x801F0520, source = "The step routines of a mark." }
+g_BMagicEffectModeHandlers = { addr = 0x801F04F8, source = "Handlers of magic069 (Influence), run by header.mode (byte 0x01): right ring, left ring, mark." }
+g_BMagicInfluenceRightRingStepHandlers = { addr = 0x801F0504, source = "The step routines of a right ring." }
+g_BMagicInfluenceLeftRingStepHandlers = { addr = 0x801F0518, source = "The step routines of a left ring." }
+g_BMagicInfluenceMarkStepHandlers = { addr = 0x801F0520, source = "The step routines of a mark." }
 g_BMagicInfluenceFanPhases = { addr = 0x801F0534, source = "The edge phases of the three triangles of each fan, in 64ths of a turn." }

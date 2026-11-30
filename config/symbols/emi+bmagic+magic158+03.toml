@@ -9,4 +9,4 @@ BMagic_CharmMoteRun = { addr = 0x801EEF34, type = "func", source = "dispatches t
 BMagic_CharmMoteToOwner = { addr = 0x801EF140, type = "func", source = "Charm effect routine: mote to owner. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_CharmMoteDraw = { addr = 0x801EF3EC, type = "func", source = "Charm effect routine: mote draw. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_AllocEffect = { addr = 0x801EF708, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 64 slots are in use in magic158 (Charm)." }
-g_BMagicEffectModeRoutines = { addr = 0x801EF784, source = "Handlers of magic158 (Charm), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeHandlers = { addr = 0x801EF784, source = "Handlers of magic158 (Charm), run by header.mode (byte 0x01)." }
