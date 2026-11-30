@@ -9,6 +9,10 @@ static void Battle_DrawResultText(void);
 static u32  Char_GetExpToNextLevel(s32 slot);
 static void Battle_DrawVictoryZenny(void);
 static void func_801F09D4(void);
+static void Battle_RunLevelUpRowsState(void);
+static void Battle_DrawResultDrops(void);
+static void Battle_RunResultPanelState(void);
+static void func_801F097C(void);
 
 /* The level-ups the party member gains: the stat rows the flag selects, or the level count
  * for flag 0; each gain adds its level-up modifier and a negative total reports no gain. */
@@ -93,10 +97,8 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
     return delta;
 }
 
-extern ModeHandlers6 D_801EEC28;
-
 MATCH static void Battle_RunLevelUpPanelMode(void) {
-    ModeHandlers6 handlers = D_801EEC28;
+    ModeHandlers6 handlers = {{Battle_RunLevelUpRowsState, Battle_DrawResultDrops, NULL, NULL, Battle_RunResultPanelState, func_801F097C}};
 
     handlers.modes[g_UIPanelCurrent->mode]();
 }

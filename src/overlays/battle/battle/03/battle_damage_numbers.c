@@ -122,11 +122,11 @@ MATCH void Battle_RiseDamageNumber(void) {
     slot->arg.unk_09 = count + 0xFF;
     if (count == 0) {
         D_801EC2E0->header.mode += 1;
-        slot         = D_801EC2E0;
-        slot->unk_0C = 0x8000;
-        slot->unk_10 = 0xFFFA0000;
-        slot->unk_1C = COORD_INT(slot->pos.y);
-        slot->unk_18 = COORD_INT(slot->pos.x);
+        slot          = D_801EC2E0;
+        slot->work[0] = 0x8000;
+        slot->work[1] = 0xFFFA0000;
+        slot->work[4] = COORD_INT(slot->pos.y);
+        slot->work[3] = COORD_INT(slot->pos.x);
     }
 }
 
@@ -136,14 +136,14 @@ MATCH void Battle_BounceDamageNumber(void) {
     BattleEffect* new_var;
 
     work = D_801EC2E0;
-    if ((COORD_INT(work->pos.y) >= work->unk_1C) && (work->unk_18 != COORD_INT(work->pos.x))) {
+    if ((COORD_INT(work->pos.y) >= work->work[4]) && (work->work[3] != COORD_INT(work->pos.x))) {
         work->arg.unk_09 = 10;
         D_801EC2E0->header.mode++;
     } else {
         work = new_var = D_801EC2E0;
-        work->pos.x.fixed += work->unk_0C;
-        new_var->pos.y.fixed += new_var->unk_10;
-        new_var->unk_10 += 0x14000;
+        work->pos.x.fixed += work->work[0];
+        new_var->pos.y.fixed += new_var->work[1];
+        new_var->work[1] += 0x14000;
     }
 }
 
