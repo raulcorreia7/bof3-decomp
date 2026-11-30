@@ -20,11 +20,11 @@ segments:
     vram: 0x801CF5EC
     align: 4
     subsegments:
-      - [0x11EC, bin, g_PlCharTeepoRouteModeRoutines]
-      - [0x11F8, bin, g_PlCharPersonalActionModeRoutines]
-      - [0x1200, bin, g_PlCharPersonalActionSubModeRoutines]
-      - [0x1214, bin, g_PlCharFacingTurnSubModeRoutines]
-      - [0x1220, bin, g_PlCharReiRouteModeRoutines]
-      - [0x122C, bin, g_PlCharRouteModeRoutines]
-      - [0x1238, bin, g_PlCharCharacterModeRoutines]
+      - [0x11EC, bin, g_PlCharTeepoRouteModeHandlers]
+      - [0x11F8, bin, g_PlCharPersonalActionModeHandlers]
+      - [0x1200, bin, g_PlCharPersonalActionSubModeHandlers]
+      - [0x1214, bin, g_PlCharFacingTurnSubModeHandlers]
+      - [0x1220, bin, g_PlCharReiRouteModeHandlers]
+      - [0x122C, bin, g_PlCharRouteModeHandlers]
+      - [0x1238, bin, g_PlCharCharacterModeHandlers]
   - [0x1244]

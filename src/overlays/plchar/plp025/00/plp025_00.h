@@ -12,20 +12,20 @@
 #define PLCHAR_STEP_TABLE_COUNT 23
 
 /* D_801CFFA8 */
-extern Callback g_PlCharRyuRouteModeStepRoutines[];
+extern Callback g_PlCharRyuRouteModeStepHandlers[];
 /* D_801CFFB4 */
-extern Callback g_PlCharWalkProbeModeRoutines[];
+extern Callback g_PlCharWalkProbeModeHandlers[];
 /* D_801CFFC0 */
-extern Callback g_PlCharGarrRouteModeRoutines[];
+extern Callback g_PlCharGarrRouteModeHandlers[];
 /* D_801CFFCC */
-extern Callback g_PlCharGarrFieldTaskModeRoutines[];
+extern Callback g_PlCharGarrFieldTaskModeHandlers[];
 /* D_801CFFD4 */
-extern Callback g_PlCharMomoRouteModeRoutines[];
+extern Callback g_PlCharMomoRouteModeHandlers[];
 /* D_801CFFE0 */
-extern Callback g_PlCharLinkSlotModeRoutines[];
+extern Callback g_PlCharLinkSlotModeHandlers[];
 /* D_801CFFEC */
-extern Callback g_PlCharRouteModeRoutines[];
+extern Callback g_PlCharRouteModeHandlers[];
 /* D_801CFFF8 */
-extern Callback g_PlCharCharacterModeRoutines[];
+extern Callback g_PlCharCharacterModeHandlers[];
 
 #endif
