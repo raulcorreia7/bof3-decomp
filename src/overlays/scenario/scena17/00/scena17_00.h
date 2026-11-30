@@ -13,9 +13,6 @@ extern Callback D_801F9748[];
 extern Callback D_801F9758[];
 extern Callback D_801F9798[];
 
-/* D_801F97A4 */
-extern Callback g_SceneStateHandlers[];
-
 /* D_801F97D8 */
 /* D_801F9DBC */
 extern Callback g_SceneSaveMenuHandlers[];

@@ -1,8 +1,21 @@
 ["emi/world03/area125/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_DesertBattlefieldQuadSpritesInit = { addr = 0x801F2C48, type = "func", source = "Clears the work column and steps the mode in area125 (DESERT_BATTLEFIELD, ident certain)." }
+Area_DesertBattlefieldQuadSpritesLaunch = { addr = 0x801F2C80, type = "func", source = "Spawns the quad sprites in slots 6, 9 and 13 and sets a 60 tick timer in area125." }
+Area_DesertBattlefieldQuadSpritesWait = { addr = 0x801F2CD8, type = "func", source = "Runs the quad sprites until the timer ends, then steps the mode in area125." }
+Area_DesertBattlefieldQuadSpritesBurstStart = { addr = 0x801F2D3C, type = "func", source = "Sets the 150 tick timer of the burst and steps the mode in area125." }
+Area_DesertBattlefieldQuadSpritesBurst = { addr = 0x801F2D6C, type = "func", source = "Every 15 ticks spawns 2 random quad sprites while the timer counts down in area125." }
+Area_DesertBattlefieldQuadSpritesDrain = { addr = 0x801F2E10, type = "func", source = "Steps the mode once no quad sprite is active in area125." }
+Area_DesertBattlefieldQuadSpritesResetScreen = { addr = 0x801F2E58, type = "func", source = "Clears the screen position of the task and steps the mode in area125." }
+Area_DesertBattlefieldQuadSpritesEnd = { addr = 0x801F2F90, type = "func", source = "Clears the task once no quad sprite is active in area125." }
+Area_DesertBattlefieldQuadSpriteDraw = { addr = 0x801F2FC4, type = "func", source = "Draws one quad sprite as a textured quad in area125." }
+Area_DesertBattlefieldQuadSpriteSpawn = { addr = 0x801F31B0, type = "func", source = "Takes a free work row and fills it as the quad sprite of a slot in area125." }
+Area_DesertBattlefieldQuadSpritesSpawnRandom = { addr = 0x801F3268, type = "func", source = "Shuffles the 16 slots and spawns count quad sprites from the shuffled order in area125." }
 Area_FindFreeWorkRow = { addr = 0x801F3348, type = "func", source = "Finds the first work-window row whose byte is zero or returns NULL." }
 Area_ClearWorkColumn = { addr = 0x801F3384, type = "func", source = "Zeroes byte 0 of each of the 0x80 work rows, 0x14 bytes apart." }
+Area_DesertBattlefieldQuadSpritesRun = { addr = 0x801F33B0, type = "func", source = "Steps and draws every quad sprite and returns whether any is active in area125." }
 Area_SpawnWeightedActor = { addr = 0x801F3504, type = "func", source = "Rolls rand() & 0x3F against eight weights to pick one of eight actor slots, clears header.flags of the others, places the picked actor at one of eight random coordinates with its height from Area_HeightSample, and sets g_EncounterSteps to D_80145FB8 - 5." }
+Area_BattlefieldSpawnWeightedActor = { addr = 0x801F362C, type = "func", source = "Calls Area_SpawnWeightedActor; the same body is in area020 and area124." }
 g_AreaSpawnPositions = { addr = 0x801F37D8, source = "Positions for weighted actor spawns." }
 g_AreaSpawnWeights = { addr = 0x801F37E8, source = "Weights for actor spawns." }

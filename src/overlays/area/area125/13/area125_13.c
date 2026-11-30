@@ -1,8 +1,8 @@
 /* area125: one source file; the bytes show no boundary inside this image. */
 #include "area125_13.h"
 
-static s32  func_801F33B0(void);
-static void func_801F3268(u8 count);
+static s32  Area_DesertBattlefieldQuadSpritesRun(void);
+static void Area_DesertBattlefieldQuadSpritesSpawnRandom(u8 count);
 
 /* area125's code in link order: one translation unit for the whole .text run. */
 
@@ -11,23 +11,26 @@ MATCH static s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F364C + 0x80, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_DesertBattlefieldQuadSpritesInit(void) {
     Area_ClearWorkColumn();
     SELF(Actor)->header.mode++;
 }
 
-MATCH void func_801F2C80(void) {
-    func_801F31B0(6);
-    func_801F31B0(9);
-    func_801F31B0(0xD);
+/* func_801F2C80 */
+MATCH void Area_DesertBattlefieldQuadSpritesLaunch(void) {
+    Area_DesertBattlefieldQuadSpriteSpawn(6);
+    Area_DesertBattlefieldQuadSpriteSpawn(9);
+    Area_DesertBattlefieldQuadSpriteSpawn(0xD);
     SELF(Actor)->timer = 60;
     SELF(Actor)->header.mode++;
 }
 
-MATCH static void func_801F2CD8(void) {
+/* func_801F2CD8 */
+MATCH static void Area_DesertBattlefieldQuadSpritesWait(void) {
     Actor* actor;
 
-    func_801F33B0();
+    Area_DesertBattlefieldQuadSpritesRun();
     actor = SELF(Actor);
     actor->timer--;
     if (actor->timer == 0) {
@@ -35,31 +38,35 @@ MATCH static void func_801F2CD8(void) {
     }
 }
 
-MATCH static void func_801F2D3C(void) {
+/* func_801F2D3C */
+MATCH static void Area_DesertBattlefieldQuadSpritesBurstStart(void) {
     SELF(Actor)->timer = 150;
     SELF(Actor)->header.mode++;
 }
 
-MATCH static void func_801F2D6C(void) {
+/* func_801F2D6C */
+MATCH static void Area_DesertBattlefieldQuadSpritesBurst(void) {
     u8 count;
 
     if (SELF(Actor)->timer % 15 == 0) {
-        func_801F3268(2);
+        Area_DesertBattlefieldQuadSpritesSpawnRandom(2);
     }
-    func_801F33B0();
+    Area_DesertBattlefieldQuadSpritesRun();
     ACTOR_COUNT_DOWN(SELF(Actor), count, timer);
     if (count == 0) {
         SELF(Actor)->header.mode += 1;
     }
 }
 
-MATCH void func_801F2E10(void) {
-    if (!(func_801F33B0() & BYTE_MASK)) {
+/* func_801F2E10 */
+MATCH void Area_DesertBattlefieldQuadSpritesDrain(void) {
+    if (!(Area_DesertBattlefieldQuadSpritesRun() & BYTE_MASK)) {
         SELF(Actor)->header.mode += 1;
     }
 }
 
-MATCH static void func_801F2E58(void) {
+/* func_801F2E58 */
+MATCH static void Area_DesertBattlefieldQuadSpritesResetScreen(void) {
     SELF(Actor)->screen_x = 0;
     SELF(Actor)->screen_y = 0;
     SELF(Actor)->header.mode++;
@@ -84,7 +91,7 @@ MATCH static void func_801F2E7C(void) {
         }
         screen_y = SELF(Actor)->screen_y;
         if (screen_y == 0) {
-            func_801F3268(D_801F36F0[D_801F3834]);
+            Area_DesertBattlefieldQuadSpritesSpawnRandom(D_801F36F0[D_801F3834]);
             SELF(Actor)->screen_y = D_801F36F8[D_801F3834];
         } else {
             SELF(Actor)->screen_y = screen_y - 1;
@@ -93,16 +100,18 @@ MATCH static void func_801F2E7C(void) {
     } else {
         SELF(Actor)->header.mode++;
     }
-    func_801F33B0();
+    Area_DesertBattlefieldQuadSpritesRun();
 }
 
-MATCH static void func_801F2F90(void) {
-    if (!(func_801F33B0() & BYTE_MASK)) {
+/* func_801F2F90 */
+MATCH static void Area_DesertBattlefieldQuadSpritesEnd(void) {
+    if (!(Area_DesertBattlefieldQuadSpritesRun() & BYTE_MASK)) {
         Actor_Clear();
     }
 }
 
-MATCH static void func_801F2FC4(void* sprite) {
+/* func_801F2FC4 */
+MATCH static void Area_DesertBattlefieldQuadSpriteDraw(void* sprite) {
     DVECTOR         screen;
     u16             size[2];
     s16             buf[8];
@@ -132,7 +141,8 @@ MATCH static void func_801F2FC4(void* sprite) {
     Area_CellAddPrim(work->origin.x, work->origin.y, 3, sizeof(POLY_FT4));
 }
 
-MATCH void func_801F31B0(s32 slot) {
+/* func_801F31B0 */
+MATCH void Area_DesertBattlefieldQuadSpriteSpawn(s32 slot) {
     AreaQuadSprite* sprite;
     u8              index;
     s32             x;
@@ -161,7 +171,8 @@ MATCH void func_801F31B0(s32 slot) {
     }
 }
 
-MATCH static void func_801F3268(u8 count) {
+/* func_801F3268 */
+MATCH static void Area_DesertBattlefieldQuadSpritesSpawnRandom(u8 count) {
     u8 order[16];
     u8 i;
     u8 a;
@@ -179,14 +190,15 @@ MATCH static void func_801F3268(u8 count) {
         order[b] = temp;
     }
     for (i = 0; i < count; i++) {
-        func_801F31B0(order[i]);
+        Area_DesertBattlefieldQuadSpriteSpawn(order[i]);
     }
 }
 
 #include "overlays/area/shared/Area_FindFreeWorkRow.h"
 #include "shared/Area_ClearWorkColumn.h"
 
-MATCH static s32 func_801F33B0(void) {
+/* func_801F33B0 */
+MATCH static s32 Area_DesertBattlefieldQuadSpritesRun(void) {
     u8              scratch[0x30];
     AreaQuadSprite* sprite;
     u8              handled;
@@ -222,7 +234,7 @@ MATCH static s32 func_801F33B0(void) {
             y                = sprite->origin.y + sprite->unk_1C;
             sprite->origin.y = y;
             sprite->unk_10   = TO_COORD(Area_HeightSample(sprite->origin.x, y));
-            func_801F2FC4(sprite);
+            Area_DesertBattlefieldQuadSpriteDraw(sprite);
         }
         sprite++;
         i++;
@@ -232,6 +244,7 @@ MATCH static s32 func_801F33B0(void) {
 
 #include "overlays/area/shared/Area_SpawnWeightedActor.h"
 
-MATCH static void func_801F362C(void) {
+/* func_801F362C */
+MATCH static void Area_BattlefieldSpawnWeightedActor(void) {
     Area_SpawnWeightedActor();
 }

@@ -167,15 +167,6 @@ typedef struct {
 
 ASSERT_SIZE(GameLocaleChoice, 0x0A);
 
-typedef struct {
-    u8                 pad_00[0x20]; /* 0x00-0x1F */
-    GameLocale*        entries;      /* 0x20 */
-    GameLocaleChoice** keys;         /* 0x24 */
-    u8*                counts;       /* 0x28 */
-    u8                 pad_2C[4];    /* 0x2C-0x2F */
-    u8                 outer;        /* 0x30 */
-} GameLocaleBank;
-
 typedef struct TileRun {
     u8 x;
     u8 y;
@@ -575,15 +566,15 @@ void    Actor_DebrisDriftStart(void);
 void    Actor_DebrisDriftMove(void);
 void    Actor_DebrisEnd(void);
 /* func_8019EB38 */
-void    Actor_FacingScanStart(void);
+void    Actor_FacingCheckStart(void);
 /* func_8019EC20 */
-void    Actor_FacingScanMove(void);
+void    Actor_FacingCheckMove(void);
 /* func_8019ED40 */
-void    Actor_FacingScanHitRun(void);
+void    Actor_FacingCheckHitRun(void);
 /* func_8019EE10 */
 void    Actor_CopyLeaderSprite(void);
 /* func_8019EEE4 */
-u8      Actor_FacingScanTestHit(void);
+u8      Actor_FacingCheckHit(void);
 void    Actor_ValuePopupStart(void);
 void    Actor_ValuePopupHold(void);
 void    Actor_ValuePopupFall(void);

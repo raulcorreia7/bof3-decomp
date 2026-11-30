@@ -122,7 +122,7 @@ Callback g_ActorTypes[187] = {WorldMap_StepWalk,
                               Actor_AnimOnceRun,
                               func_801F31E4,
                               func_801F352C,
-                              Actor_FacingScanRun,
+                              Actor_FacingCheckRun,
                               (Callback)func_801F2C04,
                               func_801F7508,
                               (Callback)func_801F2C04,
@@ -334,7 +334,7 @@ Callback g_ActorDebrisFallStepHandlers[2] = {Actor_DebrisFallStart, Actor_Debris
 
 Callback g_ActorDebrisDriftStepHandlers[2] = {Actor_DebrisDriftStart, Actor_DebrisDriftMove};
 
-Callback g_ActorFacingScanModeHandlers[3] = {Actor_FacingScanStart, Actor_FacingScanMove, Actor_FacingScanHitRun};
+Callback g_ActorFacingCheckModeHandlers[3] = {Actor_FacingCheckStart, Actor_FacingCheckMove, Actor_FacingCheckHitRun};
 
 Callback g_ActorValuePopupModeHandlers[4] = {Actor_ValuePopupStart, Actor_ValuePopupHold, Actor_ValuePopupFall, Actor_ValuePopupBounce};
 

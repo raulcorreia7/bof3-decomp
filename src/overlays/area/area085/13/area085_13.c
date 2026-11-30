@@ -8,7 +8,8 @@ MATCH static s32 Area_GarrFightFlashRun(void) {
     SYS_DISPATCH_BYTE(g_AreaGarrFightFlashModeHandlers, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_AngelTowerGarrFightFadeStart(void) {
     Actor* work;
 
     SELF(Actor)->timer       = 12;
@@ -37,7 +38,8 @@ MATCH static void Area_GarrFightFlashFadeIn(void) {
     Area_GarrFightRedrawSprites();
 }
 
-MATCH static void func_801F2D70(void) {
+/* func_801F2D70 */
+MATCH static void Area_AngelTowerGarrFightFadeStep(void) {
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer != 0) {
         SELF(Actor)->tint.bytes.rgb.r -= 4;
@@ -256,7 +258,8 @@ MATCH static void func_801F39F4(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH static void func_801F3AF8(void) {
+/* func_801F3AF8 */
+MATCH static void Area_AngelTowerGarrFightSelectScript(void) {
     SELF(Actor)->active_flags &= 0xFE;
     Area_SceneSelectRecord(0x184);
     Script_Select(0);
@@ -264,7 +267,8 @@ MATCH static void func_801F3AF8(void) {
     SELF(Actor)->header.flags |= ACTOR_FLAG_STEP_MOVE;
 }
 
-MATCH void func_801F3B5C(void) {
+/* func_801F3B5C */
+MATCH void Area_AngelTowerGarrFightStartPaletteAnimation(void) {
     GFX_PaletteFreeSlotOwner(SP_REF(s32, 0x44));
     GFX_PaletteStartAnimation(SELF(Actor), D_801F4330);
     Script_Select(0);
@@ -279,17 +283,20 @@ MATCH static void func_801F3BCC(void) {
     COORD_INT(actor->pos.z) += 24;
 }
 
-MATCH static void func_801F3BEC(void) {
+/* func_801F3BEC */
+MATCH static void Area_AngelTowerGarrFightPlaySound(void) {
     if (g_GameStateIndex != GAME_REQUEST_AREA_CHANGE) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
     }
 }
 
-MATCH static void func_801F3C1C(void) {
-    func_801F3C3C(-8);
+/* func_801F3C1C */
+MATCH static void Area_AngelTowerGarrFightFadePaletteDown(void) {
+    Area_AngelTowerGarrFightFadePalette(-8);
 }
 
-MATCH void func_801F3C3C(s32 delta) {
+/* func_801F3C3C */
+MATCH void Area_AngelTowerGarrFightFadePalette(s32 delta) {
     u16* src;
     u16* dest;
     u16  color;
