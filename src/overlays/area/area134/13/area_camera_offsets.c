@@ -17,8 +17,8 @@ MATCH static void Area_SpawnType4AtLeader(void) {
     selection = D_801F5724[0x150u + index];
     result    = Actor_ClaimSlot(4, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work               = SELF(Actor);
-        work->param.unk_0B = result;
+        work              = SELF(Actor);
+        work->param.value = result;
     }
 }
 
@@ -50,8 +50,8 @@ MATCH static void Area_SpawnType1AtLeader(void) {
     selection = D_801F5724[0x144u + index];
     result    = Actor_ClaimSlot(1, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work               = SELF(Actor);
-        work->param.unk_0B = result;
+        work              = SELF(Actor);
+        work->param.value = result;
     }
 }
 

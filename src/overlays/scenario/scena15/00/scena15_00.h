@@ -48,7 +48,8 @@ void            Area_AddSpark(void);
 void            Scene_GlowDrawBright(s16 x, s16 y);
 /* D_801FE6EC */
 extern u8       D_80143F1D;
-extern u8       D_80143F49;
+/* D_80143F49 */
+extern u8       g_AreaScrollMode;
 extern u16      D_80146258;
 extern u8       D_80148660;
 extern s16      D_801492DA;

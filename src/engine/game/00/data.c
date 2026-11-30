@@ -43,19 +43,31 @@ Callback g_GameShisuStepHandlers[3] = {Game_ShisuLoad, Game_ShisuUpdateFrame, Ga
 Callback g_GameSceneCameraStepHandlers[3] = {Game_RunScene, Game_SceneCameraOrbit, Game_SceneCameraEnd};
 
 SpriteRunPart s_MenuLine1Run[4] = {
-    {0, 0, 11}, {1, 0, 20}, {2, 0, 12}, {0, 0, SPRITE_RUN_END},
+    {0, 0, 11},
+    {1, 0, 20},
+    {2, 0, 12},
+    {0, 0, SPRITE_RUN_END},
 };
 
 SpriteRunPart s_MenuLine2Run[4] = {
-    {15, 0, 9}, {17, 0, 10}, {18, 0, 21}, {0, 0, SPRITE_RUN_END},
+    {15, 0, 9},
+    {17, 0, 10},
+    {18, 0, 21},
+    {0, 0, SPRITE_RUN_END},
 };
 
 SpriteRunPart s_MenuLine1FlagRun[4] = {
-    {0, 0, 11}, {1, 0, 45}, {2, 0, 12}, {0, 0, SPRITE_RUN_END},
+    {0, 0, 11},
+    {1, 0, 45},
+    {2, 0, 12},
+    {0, 0, SPRITE_RUN_END},
 };
 
 SpriteRunPart s_MenuLine2FlagRun[4] = {
-    {15, 0, 9}, {17, 0, 10}, {18, 0, 46}, {0, 0, SPRITE_RUN_END},
+    {15, 0, 9},
+    {17, 0, 10},
+    {18, 0, 46},
+    {0, 0, SPRITE_RUN_END},
 };
 
 Callback g_UIPanelModeHandlers[5] = {UI_PanelRunMenu, UI_CursorDrawPanel, UI_PanelRunOption, UI_PanelRunAction, UI_PanelRunTask};
@@ -1727,21 +1739,22 @@ LevelGrowth g_LevelGrowth[LEVEL_GROWTH_CHARACTER_COUNT][LEVEL_GROWTH_LEVEL_COUNT
      LEVEL(65535, 1, 2, 0, 1, 0, 0, ABILITY_NONE, ABILITY_NONE),
      LEVEL(0, 0, 0, 0, 0, 0, 0, ABILITY_NONE, ABILITY_NONE)}};
 
-UvRect D_801CCE84[62] = {{120, 144, 24, 16}, {144, 144, 8, 16}, {120, 160, 24, 40}, {144, 160, 8, 8},  {144, 168, 8, 16}, {144, 184, 8, 8},  {144, 192, 8, 8},  {112, 192, 8, 16}, {152, 144, 8, 56},
-                         {160, 144, 8, 8},   {160, 152, 8, 8},  {160, 160, 8, 8},   {160, 168, 8, 8},  {160, 176, 8, 8},  {160, 184, 8, 16}, {168, 144, 8, 8},  {168, 152, 8, 8},  {168, 160, 8, 16},
-                         {168, 176, 8, 8},   {168, 184, 8, 16}, {176, 144, 48, 40}, {224, 144, 8, 40}, {232, 144, 8, 40}, {240, 0, 8, 56},   {248, 0, 8, 56},   {240, 56, 8, 56},  {248, 56, 8, 56},
-                         {240, 112, 8, 56},  {176, 184, 8, 8},  {176, 192, 8, 8},   {184, 184, 8, 16}, {192, 184, 8, 24}, {200, 184, 8, 16}, {208, 192, 8, 16}, {216, 184, 8, 24}, {168, 200, 24, 8},
-                         {224, 184, 8, 24},  {232, 184, 8, 24}, {240, 184, 8, 24},  {248, 184, 8, 24}, {0, 192, 8, 8},    {8, 192, 8, 8},    {16, 192, 8, 8},   {0, 200, 8, 8},    {16, 200, 8, 8},
-                         {0, 208, 8, 8},     {8, 208, 8, 8},    {16, 208, 8, 8},    {24, 192, 32, 16}, {248, 112, 8, 56}, {56, 192, 48, 16}, {24, 208, 8, 8},   {32, 208, 8, 8},   {40, 208, 8, 8},
-                         {48, 208, 48, 16},  {96, 208, 8, 8},   {104, 208, 8, 8},   {112, 208, 8, 8},  {96, 216, 8, 8},   {104, 216, 8, 8},  {112, 216, 8, 8},  {200, 48, 27, 13}};
+UvRect g_UISpriteRects896[62] = {{120, 144, 24, 16}, {144, 144, 8, 16}, {120, 160, 24, 40}, {144, 160, 8, 8},  {144, 168, 8, 16},  {144, 184, 8, 8},  {144, 192, 8, 8},  {112, 192, 8, 16},
+                                 {152, 144, 8, 56},  {160, 144, 8, 8},  {160, 152, 8, 8},   {160, 160, 8, 8},  {160, 168, 8, 8},   {160, 176, 8, 8},  {160, 184, 8, 16}, {168, 144, 8, 8},
+                                 {168, 152, 8, 8},   {168, 160, 8, 16}, {168, 176, 8, 8},   {168, 184, 8, 16}, {176, 144, 48, 40}, {224, 144, 8, 40}, {232, 144, 8, 40}, {240, 0, 8, 56},
+                                 {248, 0, 8, 56},    {240, 56, 8, 56},  {248, 56, 8, 56},   {240, 112, 8, 56}, {176, 184, 8, 8},   {176, 192, 8, 8},  {184, 184, 8, 16}, {192, 184, 8, 24},
+                                 {200, 184, 8, 16},  {208, 192, 8, 16}, {216, 184, 8, 24},  {168, 200, 24, 8}, {224, 184, 8, 24},  {232, 184, 8, 24}, {240, 184, 8, 24}, {248, 184, 8, 24},
+                                 {0, 192, 8, 8},     {8, 192, 8, 8},    {16, 192, 8, 8},    {0, 200, 8, 8},    {16, 200, 8, 8},    {0, 208, 8, 8},    {8, 208, 8, 8},    {16, 208, 8, 8},
+                                 {24, 192, 32, 16},  {248, 112, 8, 56}, {56, 192, 48, 16},  {24, 208, 8, 8},   {32, 208, 8, 8},    {40, 208, 8, 8},   {48, 208, 48, 16}, {96, 208, 8, 8},
+                                 {104, 208, 8, 8},   {112, 208, 8, 8},  {96, 216, 8, 8},    {104, 216, 8, 8},  {112, 216, 8, 8},   {200, 48, 27, 13}};
 
-UvRect D_801CCF7C[53] = {{0, 128, 32, 24},   {32, 128, 8, 24},   {40, 128, 16, 24},  {56, 128, 8, 24},   {0, 152, 8, 8},    {0, 160, 8, 8},     {8, 160, 8, 8},     {16, 160, 8, 8},
-                         {16, 152, 8, 8},    {64, 128, 16, 24},  {80, 128, 8, 24},   {88, 128, 8, 24},   {96, 128, 24, 24}, {24, 152, 8, 8},    {32, 152, 8, 8},    {40, 152, 8, 8},
-                         {24, 160, 8, 8},    {32, 160, 8, 8},    {40, 160, 8, 8},    {120, 128, 16, 24}, {136, 128, 8, 24}, {144, 128, 16, 24}, {160, 128, 16, 16}, {160, 144, 16, 8},
-                         {176, 128, 16, 24}, {48, 152, 8, 16},   {56, 152, 8, 16},   {64, 152, 8, 16},   {72, 152, 8, 16},  {80, 152, 8, 16},   {88, 152, 8, 8},    {192, 128, 16, 24},
-                         {208, 128, 16, 8},  {208, 136, 16, 8},  {224, 128, 16, 16}, {96, 152, 16, 16},  {112, 152, 8, 8},  {112, 160, 8, 8},   {120, 152, 16, 16}, {136, 152, 16, 16},
-                         {152, 160, 8, 8},   {160, 152, 16, 16}, {176, 152, 8, 8},   {176, 160, 8, 8},   {0, 168, 40, 48},  {208, 144, 8, 24},  {216, 144, 16, 24}, {232, 144, 16, 24},
-                         {40, 168, 48, 24},  {88, 168, 48, 24},  {136, 168, 8, 24},  {144, 168, 16, 24}, {160, 168, 16, 24}};
+UvRect g_UISpriteRects832[53] = {{0, 128, 32, 24},   {32, 128, 8, 24},   {40, 128, 16, 24},  {56, 128, 8, 24},   {0, 152, 8, 8},    {0, 160, 8, 8},     {8, 160, 8, 8},     {16, 160, 8, 8},
+                                 {16, 152, 8, 8},    {64, 128, 16, 24},  {80, 128, 8, 24},   {88, 128, 8, 24},   {96, 128, 24, 24}, {24, 152, 8, 8},    {32, 152, 8, 8},    {40, 152, 8, 8},
+                                 {24, 160, 8, 8},    {32, 160, 8, 8},    {40, 160, 8, 8},    {120, 128, 16, 24}, {136, 128, 8, 24}, {144, 128, 16, 24}, {160, 128, 16, 16}, {160, 144, 16, 8},
+                                 {176, 128, 16, 24}, {48, 152, 8, 16},   {56, 152, 8, 16},   {64, 152, 8, 16},   {72, 152, 8, 16},  {80, 152, 8, 16},   {88, 152, 8, 8},    {192, 128, 16, 24},
+                                 {208, 128, 16, 8},  {208, 136, 16, 8},  {224, 128, 16, 16}, {96, 152, 16, 16},  {112, 152, 8, 8},  {112, 160, 8, 8},   {120, 152, 16, 16}, {136, 152, 16, 16},
+                                 {152, 160, 8, 8},   {160, 152, 16, 16}, {176, 152, 8, 8},   {176, 160, 8, 8},   {0, 168, 40, 48},  {208, 144, 8, 24},  {216, 144, 16, 24}, {232, 144, 16, 24},
+                                 {40, 168, 48, 24},  {88, 168, 48, 24},  {136, 168, 8, 24},  {144, 168, 16, 24}, {160, 168, 16, 24}};
 
 u8 s_ItemSpriteIds[16] = {0x06, 0x08, 0x0A, 0x09, 0x0B, 0x0C, 0x06, 0x06, 0x06, 0x06, 0x14, 0x15, 0x16, 0x00, 0x00, 0x00};
 
@@ -1765,7 +1778,7 @@ u16 D_801CD0F4[4] = {0x0103, 0x0109, 0x010A, 0x0000};
 
 Callback g_GameLeaderSwitchStepHandlers[5] = {Game_LeaderSwitchGather, Game_LeaderSwitchSpinDarken, Game_LeaderSwitchPlaceMembers, Game_LeaderSwitchSpinRestore, Game_LeaderSwitchEnd};
 
-Callback D_801CD110[2] = {Game_MenuRequest, Game_MenuWaitClose};
+Callback g_GameMenuRunHandlers[2] = {Game_MenuRequest, Game_MenuWaitClose};
 
 Callback g_GameBattleGatherStepHandlers[2] = {Game_BattleGatherStart, Game_BattleGatherWait};
 
@@ -1793,16 +1806,16 @@ u8 s_RouteSlotAlternates[12] = {0x00, 0x00, 0x01, 0x00, 0x01, 0x01, 0x00, 0x01, 
 Callback D_801CD1D8[19] = {func_801CFCF8, func_801CFAFC, func_801D05A8, func_801CFF20, func_801D09CC, func_801D026C, func_801D07D0, func_801CFA74, func_801CFE54, func_801D0900,
                            func_801CFC2C, func_801CF878, func_801CF564, func_801CF878, func_801D0324, func_801CF650, func_801D0704, func_801CFA30, func_801D04DC};
 
-WorldMapBattlefields D_801CD224 = {{{AREA_ID_YRAAL_WORLD_MAP, AREA_ID_YRAAL_BATTLEFIELD},
-                                    {AREA_ID_YRAAL_WORLD_MAP_BEFORE_NUE, AREA_ID_YRAAL_BATTLEFIELD_BEFORE_NUE},
-                                    {AREA_ID_WYNDIA_WORLD_MAP, AREA_ID_WYNDIA_CENTRAL_BATTLEFIELD},
-                                    {AREA_ID_MOMO_TOWER_WORLD_MAP, AREA_ID_WYNDIA_EASTERN_BATTLEFIELD},
-                                    {AREA_ID_RHAPALA_WORLD_MAP, AREA_ID_RHAPALA_BATTLEFIELD},
-                                    {AREA_ID_URKAN_TAPA_WORLD_MAP, AREA_ID_URKAN_BATTLEFIELD},
-                                    {AREA_ID_DAUNA_WORLD_MAP, AREA_ID_DAUNA_HILLS_BATTLEFIELD},
-                                    {AREA_ID_STEEL_BEACH_MAP, AREA_ID_YRAAL_BATTLEFIELD},
-                                    {AREA_ID_KOMBINAT_WORLD_MAP, AREA_ID_LOST_SHORE_BATTLEFIELD},
-                                    {AREA_ID_DRAGNIER_WORLD_MAP, AREA_ID_DESERT_BATTLEFIELD}}};
+WorldMapBattlefields g_WorldMapBattlefields = {{{AREA_ID_YRAAL_WORLD_MAP, AREA_ID_YRAAL_BATTLEFIELD},
+                                                {AREA_ID_YRAAL_WORLD_MAP_BEFORE_NUE, AREA_ID_YRAAL_BATTLEFIELD_BEFORE_NUE},
+                                                {AREA_ID_WYNDIA_WORLD_MAP, AREA_ID_WYNDIA_CENTRAL_BATTLEFIELD},
+                                                {AREA_ID_MOMO_TOWER_WORLD_MAP, AREA_ID_WYNDIA_EASTERN_BATTLEFIELD},
+                                                {AREA_ID_RHAPALA_WORLD_MAP, AREA_ID_RHAPALA_BATTLEFIELD},
+                                                {AREA_ID_URKAN_TAPA_WORLD_MAP, AREA_ID_URKAN_BATTLEFIELD},
+                                                {AREA_ID_DAUNA_WORLD_MAP, AREA_ID_DAUNA_HILLS_BATTLEFIELD},
+                                                {AREA_ID_STEEL_BEACH_MAP, AREA_ID_YRAAL_BATTLEFIELD},
+                                                {AREA_ID_KOMBINAT_WORLD_MAP, AREA_ID_LOST_SHORE_BATTLEFIELD},
+                                                {AREA_ID_DRAGNIER_WORLD_MAP, AREA_ID_DESERT_BATTLEFIELD}}};
 
 WorldMapDestination D_801CD24C[WORLD_MAP_DESTINATION_COUNT] = {
     {AREA_ID_YRAAL_WORLD_MAP, AREA_ID_CAMP_ANGEL_TOWER, {0x13, 0x16}},   {AREA_ID_YRAAL_WORLD_MAP_BEFORE_NUE, AREA_ID_CAMP_ANGEL_TOWER, {0x13, 0x16}},
@@ -1969,7 +1982,7 @@ Offset2 s_EncounterOriginNudges[6] = {{0, 0}, {TO_COORD(1), 0}, {-TO_COORD(1), 0
 u8 s_EncounterSpawnChances[8] = {0x10, 0x10, 0x10, 0x0A, 0x08, 0x06, 0x04, 0x02};
 
 /* Camera offsets per mode: x, y pairs. */
-Pos2 D_801CD778[5] = {
+Pos2 g_CameraEncounterOffsets[5] = {
     {4, 0}, {0, 4}, {-4, 0}, {0, -4}, {0, 0},
 };
 

@@ -37,7 +37,7 @@ MATCH u32 Actor_RunInteractions(void) {
                     func_801A18C8(actor);
                 }
             } else if (g_CurrentActor->interaction_flags & ACTOR_INTERACTION_PENDING) {
-                func_801A3A08();
+                Game_RunAreaAction();
                 continue;
             } else if (g_Actors[i].roll_90 >= 0x1F && SELF(Actor)->timer == 0) {
                 func_801A27C4(&g_Actors[i]);

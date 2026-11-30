@@ -48,6 +48,7 @@ Area_EndTurn = { addr = 0x801F58E8, type = "func", source = "Stores direction in
 Area_StartTurn = { addr = 0x801F5988, type = "func", source = "Begins one turning step: when direction is within two steps of the stored direction D_80145E98, moves direction one step toward it, sets the turn velocity at +0x14 to -0x40 or +0x40, the 8-frame timer at +0x09 and state_01 to 2, stores the new direction in D_80145E98, runs Area_UpdateTurn once and returns 1, else returns 0; Area_EndTurn calls it for the direction and for its opposite (direction ^ 4)." }
 Area_UpdateTurn = { addr = 0x801F5AB4, type = "func", source = "Runs one frame of a turning step: adds the velocity at +0x14 to the angle at +0x6C (masked to 0xFFF), counts the timer at +0x09 down and, at zero, sets state_01 to 1 and calls Area_EndTurn, else calls the image's per-frame sync; Area_StartTurn calls it." }
 Area_DrawRisingGroundQuad = { addr = 0x801F5BB0, type = "func", source = "rising ground quad" }
+Area_BuildMinimap = { addr = 0x801F656C, type = "func", source = "Builds the 4-bit Tidal Caves minimap at AREA_CODE_BASE from map cells, queues its VRAM transfer to (896, 256) and writes its four-color palette; called when the party holds the Sea Charts." }
 g_AreaModeHandlers = { addr = 0x801F6A78, source = "same reads as g_AreaModeHandlers in emi/world01/area042/13" }
 g_AreaStepHandlers = { addr = 0x801F6A80, source = "table of Area_RunStep" }
 g_AreaSubStepHandlers = { addr = 0x801F6A90, source = "table of Area_RunSubStep" }

@@ -14,7 +14,8 @@ extern u8 D_801F3F5C[];
 /* The signed step scale the quad's height sample uses. */
 extern u8         D_801F3F84[];
 /* The quad's blue level by step, in units of 8. */
-extern u8         D_801F3F88[];
+/* D_801F3F88 */
+extern u8         g_AreaPlantPulseShades[];
 extern TriggerBox D_801F4188[2];
 void              func_801A4BC0(s32 column, s32 row, s32 code);
 /* func_801F3070 */

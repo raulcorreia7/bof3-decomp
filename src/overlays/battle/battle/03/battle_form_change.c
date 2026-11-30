@@ -273,12 +273,12 @@ MATCH static void Battle_StartFormRestore(void) {
  */
 /* func_801E8D04 */
 MATCH static void Battle_EndFormRestore(void) {
-    u32 value;
+    u32 scale;
 
     BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
-    value = BATTLE_ACTIVE_WORK->scale.x;
-    if (value != COORD_ONE) {
-        BATTLE_ACTIVE_WORK->scale.x = value + 0x2000;
+    scale = BATTLE_ACTIVE_WORK->scale.x;
+    if (scale != COORD_ONE) {
+        BATTLE_ACTIVE_WORK->scale.x = scale + 0x2000;
         return;
     }
     BATTLE_ACTIVE_WORK->unk_48 = 0;

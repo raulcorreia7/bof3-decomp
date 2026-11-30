@@ -63,7 +63,7 @@ MATCH void Area_Update(s32 arg) {
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (s8)arg, sizeof(POLY_FT4));
     }
 
-    if (SELF(Actor)->unk_32 != 0) {
+    if (SELF(Actor)->sort_key != 0) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
@@ -77,7 +77,7 @@ MATCH void Area_Update(s32 arg) {
         g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz = (u16)COORD_INT(SELF(Actor)->pos.z) - 0x140;
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
-        Area_ApplyTileToQuad(D_801F35D8[SELF(Actor)->unk_32], prim, 1);
+        Area_ApplyTileToQuad(D_801F35D8[SELF(Actor)->sort_key], prim, 1);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0, sizeof(POLY_FT4));
     }
 }

@@ -38,7 +38,7 @@ MATCH void func_801F2C48(void) {
     g_GameFlags |= GAME_FLAG_SCRIPT_ACTIVE;
     SELF(Actor)->screen_x         = 0;
     SELF(Actor)->screen_y         = 2560;
-    SELF(Actor)->unk_32           = 0;
+    SELF(Actor)->sort_key         = 0;
     SELF(Actor)->tint.bytes.rgb.r = 0;
     SELF(Actor)->header.mode++;
     if (SYS_TestFlag(g_SceneFlags, 0x25) != 0) {
@@ -67,13 +67,13 @@ MATCH static void Area_LighthouseTraceTune(void) {
             if (SELF(Actor)->screen_y < 512) {
                 SELF(Actor)->screen_y = 512;
             }
-            SELF(Actor)->unk_32 = SELF(Actor)->unk_32 + ((g_FrameCount & 3) == 0);
-            if (SELF(Actor)->unk_32 >= 25) {
-                SELF(Actor)->unk_32 = 24;
+            SELF(Actor)->sort_key = SELF(Actor)->sort_key + ((g_FrameCount & 3) == 0);
+            if (SELF(Actor)->sort_key >= 25) {
+                SELF(Actor)->sort_key = 24;
             }
             COORD_INT(SELF(Actor)->pos.x) = 0;
         }
-        Area_LighthouseTraceShift(130, 10, SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->unk_32, COORD_INT(SELF(Actor)->pos.x));
+        Area_LighthouseTraceShift(130, 10, SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->sort_key, COORD_INT(SELF(Actor)->pos.x));
         i++;
     } while (i < 2);
 
@@ -103,7 +103,7 @@ MATCH static void Area_LighthouseTraceAim(void) {
             SELF(Actor)->screen_x         = 0;
             COORD_INT(SELF(Actor)->pos.x) = (COORD_INT(SELF(Actor)->pos.x) - 8) & 0x1F;
         }
-        Area_LighthouseTraceShift(130, 10, SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->unk_32, COORD_INT(SELF(Actor)->pos.x));
+        Area_LighthouseTraceShift(130, 10, SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->sort_key, COORD_INT(SELF(Actor)->pos.x));
         if ((s16)SELF(Actor)->screen_x == 2) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
         }
@@ -795,17 +795,17 @@ MATCH static void Area_PaletteCopyRow(s32 src_x, s32 src_y, s32 dest_x, s32 dest
     s32* src;
     s32* dest;
     s32  i;
-    s32  temp;
+    s32  word;
 
     base = 0x80037800;
     i    = 0;
     dest = (s32*)((dest_x << 9) + ((dest_y << 5) + base));
     src  = (s32*)((src_x << 9) + ((src_y << 5) + base));
     do {
-        temp = *src;
+        word = *src;
         src += 1;
         i += 1;
-        *dest = temp;
+        *dest = word;
         dest += 1;
     } while (i < 8);
     g_GfxPalettePending = 1;

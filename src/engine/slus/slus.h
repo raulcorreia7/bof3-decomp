@@ -546,12 +546,16 @@ extern PanelSortDepth        D_80147D0C[]; /* == &D_80147CFC[1].depth */
 extern MATRIX                D_801481B8;
 extern CameraAngle           D_801481D8;
 extern u16                   D_801481E0;
-extern s32                   D_801481F0;
-extern s32                   D_801481F4;
-extern s32                   D_80148200;
+/* D_801481F0 */
+extern s32                   g_CameraAngleStepValue;
+/* D_801481F4 */
+extern s32                   g_CameraAngleStepFrames;
+/* D_80148200 */
+extern s32                   g_CameraAngleStepDelta;
 extern u8                    D_8014820C;
 /* The work-record table: Area_AddActor appends g_Self, Area_DrawActors sorts it by the s16 at +0x3E. */
-extern Actor*                D_80148214[];
+/* D_80148214 */
+extern Actor*                g_AreaDrawActors[];
 /* D_8014828C */
 extern s32                   g_AreaGridActors[];
 extern u8                    D_80148332[];
@@ -628,11 +632,13 @@ extern const u8                   D_8017F5B4[4];
 extern const Rec_8017F5B4         D_8017F5B8[26];
 /* D_8017F628 */
 extern const u16                  g_AnswerMessages[32];
-extern const CellDrawCallback     D_8017F668[77];
+/* D_8017F668 */
+extern const CellDrawCallback     g_AreaCellDrawHandlers[77];
 extern const s16                  D_8017F7A8[54];
 extern const s16                  D_8017F814[54];
 extern const u16                  D_8017F880[10];
-extern const u32                  D_8017F8E0[4];
+/* D_8017F8E0 */
+extern const u32                  g_AreaCellSideParts[4];
 /* D_8017F8F0 */
 extern const BundleOpcodeCallback g_BundleOpcodes[7];
 extern u8                         D_8017F91C;
@@ -656,7 +662,8 @@ extern u8                         D_80182174;
 extern u8                         D_80182175;
 extern u8                         D_80182176;
 extern u8                         D_80182177;
-extern s32                        D_801821D0;
+/* D_801821D0 */
+extern s32                        g_ActorMovementHandlers;
 /* Program 3 therefore reads 0, and programs 4-7 read the first tone-table halfwords (0, 32, 64, 96), so the slot is not `512 * program`. */
 extern u16                        g_VabProgramOffsets[4];
 extern u16                        g_VabToneOffsets[80];
@@ -1086,7 +1093,8 @@ void                              func_8015B2AC(s16* out, s32* in);
 /* func_8015B83C */
 s32                               Game_IsGeneFound(u8** cursor);
 void                              func_80163698(void);
-u8*                               func_801642F4(u8* dest, const u8* src, u32 count);
+/* func_801642F4 */
+u8*                               LZ77_CopyBytes(u8* dest, const u8* src, u32 count);
 extern void                       func_80167428(void);
 /* func_8016BA04 */
 void                              SND_QuitSPU(void);

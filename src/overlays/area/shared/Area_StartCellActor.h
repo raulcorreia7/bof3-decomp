@@ -9,11 +9,11 @@
     }                                                                                                         \
     WorldMap_FindRegion();                                                                                    \
     Area_SceneSelectRecord(0x205);                                                                            \
-    SELF(Actor)->unk_48       = 0;                                                                            \
+    SELF(Actor)->scale_flag   = 0;                                                                            \
     SELF(Actor)->active_flags = 0;                                                                            \
     SELF(Actor)->mirror       = 0;                                                                            \
     ACTOR_CLEAR_TINT();                                                                                       \
-    row_offset                                           = SELF(Actor)->param.unk_0B * 4;                     \
+    row_offset                                           = SELF(Actor)->param.value * 4;                      \
     map_offset                                           = CELL_Y[row_offset] * g_AreaMapBundle.width;        \
     *(g_AreaCellCodes + map_offset + CELL_X[row_offset]) = 0xA0;                                              \
     Script_Select(0);                                                                                         \

@@ -2,15 +2,17 @@
 #include "battle_15.h"
 
 static void Battle_GeneIconPlace(void);
-static void func_800AD5C8(void);
+static void Battle_GeneIconFindSlot(void);
 static void func_800AD8D8(void);
 static void func_800AD930(void);
 
-MATCH void func_800AD26C(void) {
-    Battle_DispatchEffect(&D_80096994);
+/* func_800AD26C */
+MATCH void Battle_RunGeneIcon(void) {
+    Battle_DispatchEffect(&g_BattleGeneIconStepHandlers);
 }
 
-MATCH void func_800AD2EC(void) {
+/* func_800AD2EC */
+MATCH void Battle_GeneIconStart(void) {
     volatile u8* record;
     PartyMember* ptr;
     u32          first;
@@ -52,7 +54,7 @@ MATCH void func_800AD2EC(void) {
 
 MATCH void Battle_GeneIconRun(void) {
     PartyMember* work;
-    Callback     funcs[2] = {Battle_GeneIconPlace, func_800AD5C8};
+    Callback     funcs[2] = {Battle_GeneIconPlace, Battle_GeneIconFindSlot};
     u8           two;
 
     work = SELF(PartyMember);
@@ -93,7 +95,8 @@ MATCH static void Battle_GeneIconPlace(void) {
     }
 }
 
-MATCH static void func_800AD5C8(void) {
+/* func_800AD5C8 */
+MATCH static void Battle_GeneIconFindSlot(void) {
     PartyMember*  work;
     u8            count;
     u8            i;
@@ -291,14 +294,15 @@ MATCH void Battle_EndEffect_800ADCA4(void) {
     Effect_Reset();
 }
 
-MATCH void func_800ADCC4(void) {
+/* func_800ADCC4 */
+MATCH void Battle_RunCommandGridIcon(void) {
     Battle_DispatchEffect(&g_BattleCommandGridIconStepHandlers);
 }
 
-StepHandlers3 D_80096994                          = {func_800AD2EC, Battle_GeneIconRun, Battle_EndEffect};
+StepHandlers3 g_BattleGeneIconStepHandlers        = {Battle_GeneIconStart, Battle_GeneIconRun, Battle_EndEffect};
 StepHandlers3 D_800969A0                          = {func_800AD71C, func_800AD808, Battle_EndEffect_800AD9AC};
 StepHandlers3 D_800969AC                          = {func_800ADA4C, func_800ADB74, Battle_EndEffect_800ADCA4};
-StepHandlers3 g_BattleCommandGridIconStepHandlers = {func_800ADD44, Battle_CommandGridIconUpdate, Battle_EndEffect_800ADF9C};
+StepHandlers3 g_BattleCommandGridIconStepHandlers = {Battle_CommandGridIconStart, Battle_CommandGridIconUpdate, Battle_EndEffect_800ADF9C};
 static u8     s_gap_800969C4[32]                  = {
     0x74, 0xE5, 0x0A, 0x80, 0x40, 0xE6, 0x0A, 0x80, 0xC8, 0xE6, 0x0A, 0x80, 0x28, 0xE7, 0x0A, 0x80, 0x2C, 0xE8, 0x0A, 0x80, 0x40, 0xE6, 0x0A, 0x80, 0xC8, 0xE6, 0x0A, 0x80, 0x28, 0xE7, 0x0A, 0x80,
 };

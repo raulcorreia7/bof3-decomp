@@ -444,24 +444,24 @@ MATCH u16 Battle_CureStatus(u8 battler_index, u16 status_mask) {
 /* func_800A39B4 */
 MATCH void Battle_AddStatClamped(s16 delta, u8 battler_index) {
     s8* record;
-    s8  value;
+    s8  stat;
     s32 total;
-    s8  result;
+    s8  clamped;
 
     /* FAKE: volatile-drop cell read. */
     record = *(s8**)&g_Battle.target_record + battler_index;
-    value  = record[0x14];
-    total  = value + delta;
+    stat   = record[0x14];
+    total  = stat + delta;
     if (total >= 51) {
-        result = 0x32;
+        clamped = 0x32;
     } else if (total < -25) {
-        result = -0x19;
+        clamped = -0x19;
     } else {
-        result = (delta + value);
+        clamped = (delta + stat);
     }
     /* FAKE: statement boundary keeps the retail register order and schedule. */
     do {
-        record[0x14] = result;
+        record[0x14] = clamped;
     } while (0);
 }
 
@@ -474,7 +474,8 @@ MATCH u8 Battle_PickAbility(u8 battler_index, u8 selection_type) {
 
 s16 Battle_GetElementResistance(u8 battler_index, u16 element_mask);
 
-MATCH u8 func_800A3B6C(u8 battler_index, u8 selection_type, u16 input_mask) {
+/* func_800A3B6C */
+MATCH u8 Battle_RollElementHit(u8 battler_index, u8 selection_type, u16 input_mask) {
     s32 rate;
     s32 threshold;
     s32 rollSeed;
@@ -506,7 +507,8 @@ MATCH u8 Battle_RollKyrieHit(u8 battler_index, u8 selection_type) {
 
 s16 Battle_GetElementResistance(u8 battler_index, u16 element_mask);
 
-MATCH u8 func_800A3DF8(u8 battler_index, u8 selection_type) {
+/* func_800A3DF8 */
+MATCH u8 Battle_RollStatusHit(u8 battler_index, u8 selection_type) {
     s32 rate;
     s32 threshold;
     s32 rollSeed;

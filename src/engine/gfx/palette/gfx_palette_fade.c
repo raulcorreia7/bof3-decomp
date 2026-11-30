@@ -3,23 +3,23 @@
 
 MATCH s32 GFX_PaletteAllocFade(void* owner, s32 red, s32 green, s32 blue, s32 fade_flags) {
     s32 slot;
-    s32 result;
-    s32 value;
+    s32 fade_index;
+    s32 slot_flags;
     s32 flagged;
     u8  saved_byte;
     u8  palette_type;
 
-    value   = fade_flags * 2 + 0x41;
-    flagged = value | 0x80;
+    slot_flags = fade_flags * 2 + 0x41;
+    flagged    = slot_flags | 0x80;
 
     for (slot = 0; slot < PALETTE_FADE_COUNT; slot++) {
         if ((g_PaletteFades[slot].flags & PALETTE_FADE_ACTIVE) == 0) {
-            g_PaletteFades[slot].flags = value;
+            g_PaletteFades[slot].flags = slot_flags;
             if ((PALETTE_OWNER(owner)->palette_type == PALETTE_TYPE_CELL) && ((PALETTE_OWNER(owner)->flags & 0x4) == 0)) {
                 g_PaletteFades[slot].flags = flagged;
             }
-            result                           = slot & BYTE_MASK;
-            g_PaletteFades[slot].cell_index  = GFX_PaletteMarkCells(PALETTE_OWNER(owner)->palette_type, result, 1);
+            fade_index                       = slot & BYTE_MASK;
+            g_PaletteFades[slot].cell_index  = GFX_PaletteMarkCells(PALETTE_OWNER(owner)->palette_type, fade_index, 1);
             saved_byte                       = PALETTE_OWNER(owner)->saved_byte;
             g_PaletteFades[slot].saved_byte  = saved_byte;
             palette_type                     = PALETTE_OWNER(owner)->palette_type;
@@ -28,7 +28,7 @@ MATCH s32 GFX_PaletteAllocFade(void* owner, s32 red, s32 green, s32 blue, s32 fa
             g_PaletteFades[slot].offset.g    = green;
             g_PaletteFades[slot].offset.b    = blue;
             g_PaletteFades[slot].table_index = palette_type;
-            return result;
+            return fade_index;
         }
     }
     return 0xFF;

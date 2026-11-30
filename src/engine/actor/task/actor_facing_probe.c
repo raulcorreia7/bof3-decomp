@@ -23,7 +23,7 @@ MATCH void Actor_FacingCheckStart(void) {
     work->counter          = 0xE;
     flags                  = SELF(Actor);
     work->vel.y            = step;
-    flags->param.unk_0B    = 0;
+    flags->param.value     = 0;
     state                  = SELF(Actor);
     state->header.mode     = (u8)(state->header.mode + 1);
 }
@@ -54,16 +54,16 @@ MATCH void Actor_FacingCheckMove(void) {
 /* func_8019ED40 */
 MATCH void Actor_FacingCheckHitRun(void) {
     if (g_SysThreads[0].tail.game_entry.request != GAME_REQUEST_IDLE) {
-        if (SELF(Actor)->param.unk_0B == 0u) {
+        if (SELF(Actor)->param.value == 0u) {
             return;
         }
         if (Script_AnimStepOnce() != 0u) {
-            SELF(Actor)->param.unk_0B = 1;
+            SELF(Actor)->param.value = 1;
         }
-        if (SELF(Actor)->param.unk_0B != 2u) {
+        if (SELF(Actor)->param.value != 2u) {
             return;
         }
-    } else if ((Script_AnimStepOnce() != 0u) || (SELF(Actor)->param.unk_0B != 0u)) {
+    } else if ((Script_AnimStepOnce() != 0u) || (SELF(Actor)->param.value != 0u)) {
         Actor_Clear();
         return;
     }
@@ -79,7 +79,7 @@ MATCH void Actor_CopyLeaderSprite(void) {
     FIELD(u16, g_Self, 0x2Cu) = g_Game.members[0].unk_2C.value;
     SELF(Actor)->palette_8bit = PALETTE_TYPE_CELLS_2;
     SELF(Actor)->unk_4C       = D_80145EDC;
-    SELF(Actor)->unk_2B       = 1;
+    SELF(Actor)->rotation     = 1;
     SELF(Actor)->draw_layer   = g_Game.members[0].unk_29;
     /* The work pointer cell is re-read once per store; the second read is kept in its own local so both reads stay in the original load-then-store order. */
     work                      = SELF(Actor);
@@ -89,7 +89,7 @@ MATCH void Actor_CopyLeaderSprite(void) {
     next->sheet_row           = 0;
     ACTOR_CLEAR_TINT();
     SELF(Actor)->tint.bytes.flags = 0;
-    SELF(Actor)->unk_48           = 0;
+    SELF(Actor)->scale_flag       = 0;
 }
 
 /* func_8019EEE4 */
@@ -139,7 +139,7 @@ MATCH u8 Actor_FacingCheckHit(void) {
     if (found) {
         roll = RANDOM_MASK(0xF);
         if (roll >= 0xD) {
-            SELF(Actor)->param.unk_0B = 2;
+            SELF(Actor)->param.value = 2;
             if (roll == 0xF) {
                 Game_RewardZenny(0xA);
             } else {
@@ -157,7 +157,7 @@ MATCH u8 Actor_FacingCheckHit(void) {
             }
             g_Game.members[0].fade.work = 1;
         } else {
-            SELF(Actor)->param.unk_0B = 0;
+            SELF(Actor)->param.value = 0;
         }
         return true;
     }

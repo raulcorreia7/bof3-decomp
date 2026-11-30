@@ -82,8 +82,8 @@ MATCH void Game_NewGame(void) {
     entry_y                  = g_SaveEntryY;
     entry_facing             = g_SaveEntryFacing;
     D_80146256               = 0u;
-    D_80143F49               = 0u;
-    D_80143F4A               = 0u;
+    g_AreaScrollMode         = 0u;
+    g_AreaScrollStep         = 0u;
     D_80143F4B               = 0u;
     g_Battle.outcome.options = 0u;
     g_Battle.encounter       = 0u;
@@ -344,7 +344,7 @@ MATCH void func_801979D4(void) {
         g_SysThreads[0].tail.game_entry.state   = GAME_MODE_FIELD;
     }
 
-    func_80199230();
+    Area_RunScenarioFrame();
 }
 
 MATCH void Game_UpdateBattle(void) {

@@ -485,12 +485,12 @@ MATCH static void BMagic_NotingActorPlace(void) {
 
 /* func_801F0A80 */
 MATCH static void BMagic_NotingActorPlay(void) {
-    u8 value;
+    u8 count;
 
     if (Script_AnimStepOnce() & BYTE_MASK) {
-        value                        = SELF(PartyMember)->arg.count + 1;
-        SELF(PartyMember)->arg.count = value;
-        if ((value & BYTE_MASK) >= 3U) {
+        count                        = SELF(PartyMember)->arg.count + 1;
+        SELF(PartyMember)->arg.count = count;
+        if ((count & BYTE_MASK) >= 3U) {
             g_BattleEffectBattler->param.tick += 1;
             Effect_Reset();
             return;

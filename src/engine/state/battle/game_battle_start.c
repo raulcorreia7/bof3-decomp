@@ -20,7 +20,7 @@ MATCH void Game_BattleQueueEncounterTurns(void) {
     work = (u8*)g_Game.members + index * BATTLE_PARTY_STRIDE;
     do {
         SELF_SET(work);
-        SELF(Actor)->param.unk_0B = Actor_GetTurnStep(s_RouteIndexByMode[g_Battle.scroll_dir]);
+        SELF(Actor)->param.value = Actor_GetTurnStep(s_RouteIndexByMode[g_Battle.scroll_dir]);
         work += BATTLE_PARTY_STRIDE;
         index += 1;
     } while (index < g_Game.party_size);
@@ -78,13 +78,13 @@ found:
         flags = g_Characters[type].status;
         if ((flags & 0x4000) != 0) {
             Script_Stage(rec[0x4B], 0, MEM_PTR(u8, BATTLE_SCRIPT_TABLE), 0xA00);
-            SELF(Actor)->param.unk_0B = 0;
+            SELF(Actor)->param.value = 0;
         } else {
             sel = rec[0x08];
             if ((sel & BYTE_MASK) == s_RouteIndexByMode[g_Battle.scroll_dir]) {
                 if (rec[0x0B] != 0) {
                     Script_Stage(sel, 0, MEM_PTR(u8, BATTLE_SCRIPT_TABLE), 0xA00);
-                    SELF(Actor)->param.unk_0B = 0;
+                    SELF(Actor)->param.value = 0;
                 }
             } else {
                 rec[0x08] = (sel + rec[0x0B]) & 0x7;
@@ -120,7 +120,7 @@ phase2:
         } while (index < 32);
         off += BATTLE_PARTY_STRIDE;
         Actor_SetSemiTransparent();
-        SELF(Actor)->param.unk_0B     = 0;
+        SELF(Actor)->param.value      = 0;
         SELF(Actor)->tint.bytes.rgb.r = neg;
         SELF(Actor)->tint.bytes.rgb.g = neg;
         SELF(Actor)->tint.bytes.rgb.b = neg;
@@ -154,7 +154,7 @@ MATCH bool Game_BattleWalkMembersIn(void) {
         work           = &g_Game.members[i];
         g_Game.current = work;
         SELF_SET(work);
-        if (SELF(Actor)->param.unk_0B == 0) {
+        if (SELF(Actor)->param.value == 0) {
             if (Area_StepFadeOut(8) & BYTE_MASK) {
                 for (order = 0; order < PARTY_SLOT_COUNT; order++) {
                     if (g_PartyBattleOrder[order] == g_Game.current->chr.character_id) {
@@ -166,10 +166,10 @@ MATCH bool Game_BattleWalkMembersIn(void) {
                 SELF(Actor)->pos.x            = g_AreaEncounterPlacement.party[order].x;
                 SELF(Actor)->pos.y            = g_AreaEncounterPlacement.party[order].y;
                 COORD_INT(SELF(Actor)->pos.z) = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
-                SELF(Actor)->unk_48           = 0;
-                SELF(Actor)->param.unk_0B     = 1;
+                SELF(Actor)->scale_flag       = 0;
+                SELF(Actor)->param.value      = 1;
             }
-        } else if (SELF(Actor)->param.unk_0B == 1) {
+        } else if (SELF(Actor)->param.value == 1) {
             if (Area_StepTintUp(8) & BYTE_MASK) {
                 actor = SELF(Actor);
                 for (j = 0; j < 32; j++) {
@@ -183,10 +183,10 @@ MATCH bool Game_BattleWalkMembersIn(void) {
                 }
                 g_GfxPalettePending = 1;
                 SELF(Actor)->header.flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
-                SELF(Actor)->param.unk_0B = 0;
+                SELF(Actor)->param.value = 0;
                 ACTOR_CLEAR_TINT();
                 SELF(Actor)->tint.bytes.flags = 0;
-                SELF(Actor)->param.unk_0B     = 2;
+                SELF(Actor)->param.value      = 2;
             }
         }
         Script_AnimStepLoop();
@@ -232,7 +232,7 @@ MATCH void Game_BattlePlaceMembers(void) {
             SELF(Actor)->pos.x.fixed = *(s32*)((u8*)g_AreaEncounterPlacement.party + tab);
             val                      = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed = *(s32*)((u8*)&g_AreaEncounterPlacement.party[0].y + tab));
             work                     = SELF(Actor);
-            work->param.unk_0B       = 0;
+            work->param.value        = 0;
             COORD_INT(work->pos.z)   = val;
             if ((g_Characters[g_GameState->character_index].status & STATUS_KO) != 0)
                 Script_Select((g_Battle.scroll_dir + 0x1C));
@@ -292,8 +292,8 @@ MATCH bool Game_BattleIsPartyInPlace(void) {
                 break;
             }
         }
-        if (SELF(Actor)->param.unk_0B == 0 && (Script_AnimStepOnce() & BYTE_MASK) != 0) {
-            SELF(Actor)->param.unk_0B = 1;
+        if (SELF(Actor)->param.value == 0 && (Script_AnimStepOnce() & BYTE_MASK) != 0) {
+            SELF(Actor)->param.value = 1;
         }
     }
     for (i = 0; i < g_Game.party_size; i++) {
@@ -510,7 +510,7 @@ MATCH void Game_BattleStartEncounter(s32 origin_x, s32 origin_y, s32 scroll_mode
             type <<= 3;
             *(s32*)((u8*)g_AreaEncounterPlacement.party + type)       = SELF(Actor)->pos.x.fixed;
             *(s32*)((u8*)&g_AreaEncounterPlacement.party[0].y + type) = SELF(Actor)->pos.y.fixed;
-            SELF(Actor)->unk_48                                       = 0;
+            SELF(Actor)->scale_flag                                   = 0;
             SELF(Actor)->direction                                    = s_RouteIndexByMode[g_Battle.scroll_dir];
             Script_Request(SELF(Actor)->direction);
             offset += BATTLE_PARTY_STRIDE;
@@ -564,7 +564,7 @@ MATCH void func_801BFF9C(u32 work_type, u32 work_index, u32 work_mode) {
         g_Game.members[CHAR_INDEX_RYU].character_index = CHAR_INDEX_RYU;
         flags                                          = &D_80145FBC;
         *flags &= 0xFE;
-        SELF(Actor)->unk_48 = 0;
+        SELF(Actor)->scale_flag = 0;
         if (LOBU(g_GameRequestFlags) & 0x1) {
             if (g_Characters[CHAR_INDEX_RYU].character_id == CHAR_ID_RYU_YOUNG) {
                 id = 0x52;

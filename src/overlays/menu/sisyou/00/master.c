@@ -337,7 +337,8 @@ MATCH void Master_LessonStart(void) {
     g_MenuMasterSubStep++;
 }
 
-MATCH static void func_801D39CC(u32 entry) {
+/* func_801D39CC */
+MATCH static void Master_SetNameVariable(u32 entry) {
     s32 i;
     u8* name;
 
@@ -387,7 +388,7 @@ NON_MATCHING void Master_LessonGrant(void) {
             case MASTER_BAIS:
                 if (diff >= 3 && !(g_PartyMenuFlags & (1 << CHAR_INDEX_TEEPO))) {
                     g_PartyMenuFlags |= 1 << CHAR_INDEX_TEEPO;
-                    func_801D39CC(g_Game.members[g_MenuMasterCursor].character_index);
+                    Master_SetNameVariable(g_Game.members[g_MenuMasterCursor].character_index);
                     done = 1;
                 }
                 break;
@@ -396,7 +397,7 @@ NON_MATCHING void Master_LessonGrant(void) {
                     if (SYS_TestFlag(sel + 0x63B, 0x6C) == 0) {
                         if (Item_Add(ITEM_CATEGORY_ACCESSORY, ACCESSORY_CUPIDS_LYRE, 1, 0) & BYTE_MASK) {
                             SYS_SetFlag(sel + 0x63B, 0x6C);
-                            func_801D39CC(g_Game.members[g_MenuMasterCursor].character_index);
+                            Master_SetNameVariable(g_Game.members[g_MenuMasterCursor].character_index);
                             done = 1;
                         }
                     }
@@ -405,14 +406,14 @@ NON_MATCHING void Master_LessonGrant(void) {
             case MASTER_LEE:
                 if (diff >= 3 && !(g_PartyMenuFlags & (1 << CHAR_INDEX_REI))) {
                     g_PartyMenuFlags |= 1 << CHAR_INDEX_REI;
-                    func_801D39CC(g_Game.members[g_MenuMasterCursor].character_index);
+                    Master_SetNameVariable(g_Game.members[g_MenuMasterCursor].character_index);
                     done = 1;
                 }
                 break;
             case MASTER_WYNN:
                 if (diff >= 3 && !(g_PartyMenuFlags & (1 << CHAR_INDEX_MOMO))) {
                     g_PartyMenuFlags |= 1 << CHAR_INDEX_MOMO;
-                    func_801D39CC(g_Game.members[g_MenuMasterCursor].character_index);
+                    Master_SetNameVariable(g_Game.members[g_MenuMasterCursor].character_index);
                     done = 1;
                 }
                 break;
@@ -428,7 +429,7 @@ NON_MATCHING void Master_LessonGrant(void) {
                     if (!(Char_AbilityAdd(skill, g_Game.members[g_MenuMasterCursor].character_index, 0, 0) & 0xFF)) {
                         continue;
                     }
-                    func_801D39CC(g_Game.members[g_MenuMasterCursor].character_index);
+                    Master_SetNameVariable(g_Game.members[g_MenuMasterCursor].character_index);
                     for (k = 0; k < 12; k++) {
                         D_801490F8[k] = ((const u8*)(g_Abilities))[g_MenuMasterSkills[*sel][i].ability * 0x14 + k];
                     }

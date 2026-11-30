@@ -35,7 +35,8 @@ MATCH void Battle_InsertTurnFirst(s8 battler) {
     g_Battle.turn_order[cursor & BYTE_MASK] = battler;
 }
 
-MATCH void func_801DD29C(void) {
+/* func_801DD29C */
+MATCH void Battle_QueueAttackCommands(void) {
     s8* p;
     s8* r;
     u8  v;

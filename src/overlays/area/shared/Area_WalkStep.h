@@ -24,7 +24,7 @@
         g_EncounterSteps = value2 + 2;                                                                                      \
     }                                                                                                                       \
     Actor_StopMoving();                                                                                                     \
-    if (func_801A79A4(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) == 0) {                                           \
+    if (Area_TestStepHooks(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) == 0) {                                      \
         func_801C329C();                                                                                                    \
         if (!(g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) && !(g_AreaWalkFlags & AREA_WALK_ENTRY_PENDING)) {                    \
             value = g_Game.input & (g_InputMasks[WORLD_INPUT_RUN] | (g_InputMasks[WORLD_INPUT_ENTER] | INPUT_DIRECTIONAL)); \

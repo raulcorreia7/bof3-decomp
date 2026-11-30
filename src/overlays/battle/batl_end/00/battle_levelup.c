@@ -3,7 +3,7 @@
 
 static void Battle_DrawLevelUpRows(void);
 static void Battle_DrawResultWindow(s16 x, s16 y, s16 width, s16 height);
-static void func_801F0A74(s16 x, s16 y, u8 clut, u8 category, u8 item, u8 amount, u8 shade);
+static void Battle_DrawResultDropRow(s16 x, s16 y, u8 clut, u8 category, u8 item, u8 amount, u8 shade);
 static void Battle_ResultPanelAdvance(void);
 static void Battle_DrawResultText(void);
 static u32  Char_GetExpToNextLevel(s32 slot);
@@ -228,7 +228,7 @@ MATCH static void Battle_DrawResultDrops(void) {
         if (item != 0) {
             x_offset = (slot & 0x1) * 138 + 5;
             y_offset = (slot >> 1) * 13 + 4;
-            func_801F0A74(g_UIPanelCurrent->pos.vx + x_offset, g_UIPanelCurrent->pos.vy + y_offset, 0, item >> 8, item & BYTE_MASK, g_Battle.outcome.drops.item_counts[slot], 0);
+            Battle_DrawResultDropRow(g_UIPanelCurrent->pos.vx + x_offset, g_UIPanelCurrent->pos.vy + y_offset, 0, item >> 8, item & BYTE_MASK, g_Battle.outcome.drops.item_counts[slot], 0);
         }
     }
 }
@@ -293,7 +293,8 @@ MATCH static void Battle_DrawVictoryZenny(void) {
     UI_TextDraw(182, 42, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_BattleZennyUnitText);
 }
 
-MATCH static void func_801F0A74(s16 x, s16 y, u8 clut, u8 category, u8 item, u8 amount, u8 shade) {
+/* func_801F0A74 */
+MATCH static void Battle_DrawResultDropRow(s16 x, s16 y, u8 clut, u8 category, u8 item, u8 amount, u8 shade) {
     u8* record;
 
     if (item == 0) {

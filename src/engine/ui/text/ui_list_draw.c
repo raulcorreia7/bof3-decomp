@@ -33,7 +33,7 @@ MATCH void UI_ListDrawItemRow(s16 record_x, s32 record_y, u8 text_shade, u8 cate
     count = quantity_byte & BYTE_MASK;
     if (count >= 2U) {
         buffer = (char*)g_UITextFormatBuffer;
-        TEXT_Format(buffer, D_80195F90, count);
+        TEXT_Format(buffer, g_UIListCountFormat, count);
         UI_TextDrawGlyphString((x + 109), row, text_color, (const u8*)buffer);
     }
 }

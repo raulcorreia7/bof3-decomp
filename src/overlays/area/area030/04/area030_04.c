@@ -1231,10 +1231,10 @@ MATCH void Fishing_PopupSlideIn(void) {
 MATCH void Fishing_PopupHold(void) {
     u8* head = SELF(u8);
     u8* tail;
-    u8  value;
+    u8  frames_left;
 
-    value   = (head[9] - 1);
-    head[9] = value;
+    frames_left = (head[9] - 1);
+    head[9]     = frames_left;
 
     tail = SELF(u8);
     if (tail[9] == 0) {
@@ -2871,7 +2871,7 @@ MATCH void Fishing_RunSubStep_801D6EC4(void) {
  * pointer cell at `0x1F800044` to byte offset `0x0B`. */
 MATCH void func_801D6F08(void) {
     func_801D6A2C();
-    SELF(Actor)->param.unk_0B = 0x37;
+    SELF(Actor)->param.value = 0x37;
 }
 
 /* Advances the accessory panel's step cursor through the
@@ -3457,7 +3457,7 @@ MATCH void Fishing_ShopDrawEquipment(s16 x, s16 y) {
         UI_TextDraw((s16)(x + 28), (s16)(y + 40), SELF(Actor)->option_flags & ACTOR_OPT_KEEP_FACING, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_FishingEquipment.lure_id]);
     }
     UI_TextDraw((s16)(x0 + 51), (s16)(y0 + 71), UI_TEXT_NORMAL, 5U, D_801E21D9);
-    guide = SELF(Actor)->unk_2C;
+    guide = SELF(Actor)->script_section;
     if (guide != 0xFFFF) {
         UI_TextDraw(25, 154, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, guide));
     }
@@ -4532,15 +4532,15 @@ MATCH void Fishing_HookedReel(void) {
 /* func_801DB554 */
 MATCH void Fishing_CatchRecord(void) {
     FishingState* record;
-    u8            value;
+    u8            fish_type;
     u16           limit;
 
     if (g_SpawnedActors[4].header.mode == 4) {
-        value = g_Actors[g_FishingHookedFish].work[3];
-        limit = g_Actors[g_FishingHookedFish].roll_90;
-        if (g_FishingBestCatch[value] < limit) {
-            g_FishingBestCatch[value] = limit;
-            g_FishingNewRecord        = 1;
+        fish_type = g_Actors[g_FishingHookedFish].work[3];
+        limit     = g_Actors[g_FishingHookedFish].roll_90;
+        if (g_FishingBestCatch[fish_type] < limit) {
+            g_FishingBestCatch[fish_type] = limit;
+            g_FishingNewRecord            = 1;
         }
 
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
@@ -5172,12 +5172,12 @@ MATCH void Fishing_MenuEquipRun(void) {
 /* func_801DCCF4 */
 MATCH void Fishing_MenuEquipCategory(void) {
     FishingState* record;
-    s32           value;
+    s32           row;
 
     if ((u8)(g_SpawnedActors[6].header.mode - 3) < 2) {
-        value                     = g_SpawnedActors[6].unk_07 & 0x7F;
-        g_SpawnedActors[6].unk_07 = value;
-        UI_CursorDraw(28, ((value << 4) + 88), 0);
+        row                       = g_SpawnedActors[6].unk_07 & 0x7F;
+        g_SpawnedActors[6].unk_07 = row;
+        UI_CursorDraw(28, ((row << 4) + 88), 0);
 
         record          = SELF(FishingState);
         record->flag_04 = (record->flag_04 + 1);
@@ -6657,26 +6657,26 @@ MATCH void func_801E023C(void) {
 /* func_801E026C */
 MATCH static void Fishing_FishStaminaAdd(s8 delta) {
     Actor* work;
-    s32    value;
+    s32    stamina;
     s16    max;
-    u16    result;
+    u16    clamped;
 
-    value                            = FISHING_ROW->ext.fishing.stamina + delta;
-    FISHING_ROW->ext.fishing.stamina = value;
+    stamina                          = FISHING_ROW->ext.fishing.stamina + delta;
+    FISHING_ROW->ext.fishing.stamina = stamina;
     work                             = FISHING_ROW;
-    result                           = work->ext.fishing.stamina;
-    if ((s16)value >= 0) {
+    clamped                          = work->ext.fishing.stamina;
+    if ((s16)stamina >= 0) {
         max = work->ext.fishing.stamina_max;
-        if (max < (s16)value) {
-            result = max;
+        if (max < (s16)stamina) {
+            clamped = max;
         }
     } else {
         /* FAKE: the block steers regalloc */
         do {
-            result = 0;
+            clamped = 0;
         } while (0);
     }
-    work->ext.fishing.stamina = result;
+    work->ext.fishing.stamina = clamped;
 }
 
 /* Picks a randomised reaction tier from the distance between the

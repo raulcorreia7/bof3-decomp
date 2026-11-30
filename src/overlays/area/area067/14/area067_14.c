@@ -514,7 +514,7 @@ MATCH void func_801F3F80(void) {
     selection = D_801F4644[index];
     result    = Actor_SpawnAt(3, 0, selection, x, y, g_Game.members[0].pos.z.fixed);
     if ((u8)result != GAME_NONE) {
-        SELF(Actor)->param.unk_0B = result;
+        SELF(Actor)->param.value = result;
     }
 }
 
@@ -532,7 +532,7 @@ MATCH static void func_801F400C(void) {
     selection = D_801F4644[index];
     result    = Actor_SpawnAt(3, 0, selection, x, y, g_Game.members[1].pos.z.fixed);
     if ((u8)result != GAME_NONE) {
-        SELF(Actor)->param.unk_0B = result;
+        SELF(Actor)->param.value = result;
     }
 }
 
@@ -550,7 +550,7 @@ MATCH static void func_801F4098(void) {
     selection = D_801F4644[index];
     result    = Actor_SpawnAt(3, 0, selection, x, y, g_Game.members[2].pos.z.fixed);
     if ((u8)result != GAME_NONE) {
-        SELF(Actor)->param.unk_0B = result;
+        SELF(Actor)->param.value = result;
     }
 }
 

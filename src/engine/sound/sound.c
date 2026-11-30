@@ -100,12 +100,12 @@ MATCH void SND_VoiceUpdateStatus(void) {
 /* func_8015D104 */
 MATCH void SND_VoiceDecreaseTargetVolume(s32 slot, s32 amount) {
     u32 index;
-    s8  value;
+    s8  volume;
 
     index                         = slot & HALF_MASK;
-    value                         = g_SndVoiceTargetVolume[index] - amount;
-    g_SndVoiceTargetVolume[index] = value;
-    if (value <= 0) {
+    volume                        = g_SndVoiceTargetVolume[index] - amount;
+    g_SndVoiceTargetVolume[index] = volume;
+    if (volume <= 0) {
         g_SndVoiceTargetVolume[index] = 0;
     }
 }
@@ -245,15 +245,15 @@ MATCH void SND_SeqStopAll(void) {
 MATCH bool SND_VoiceTestEffectsBusy(u8* out_index, u8* out_seq) {
     s32 i;
     s32 j;
-    s16 value;
+    s16 eos;
     s8  sep;
 
     for (i = 0; (i & BYTE_MASK) == 0; i++) {
         for (j = 0; (j & BYTE_MASK) < 4U; j++) {
             sep = g_SelectionEffectVoices[i & BYTE_MASK];
             if (sep != -1) {
-                value = SsIsEos(sep, j & BYTE_MASK);
-                if (value != 0) {
+                eos = SsIsEos(sep, j & BYTE_MASK);
+                if (eos != 0) {
                     *out_index = i;
                     *out_seq   = j;
                     return 0;
@@ -707,13 +707,13 @@ MATCH void SND_BGMStart(u8 bgm_id, u8 cue_level, u8 cue_shape) {
 /* Starts the sound entry when the bgm_id selection disagrees with the active one, or when no selection is active. */
 MATCH bool SND_BGMRequest(s32 bgm_id) {
     u8  current;
-    u16 value;
+    u16 track_id;
 
     /* Byte-offset form: a plain array index spills the address pseudo and leaves an unused 8-byte frame slot that retail does not have. */
-    current = g_SndBGMId;
-    value   = *(u16*)((u8*)g_BGMTracks + ((bgm_id & BYTE_MASK) << 2));
-    if ((value != *(u16*)((u8*)g_BGMTracks + (current << 2))) || (current == GAME_NONE)) {
-        EMI_ArchiveLoad(value);
+    current  = g_SndBGMId;
+    track_id = *(u16*)((u8*)g_BGMTracks + ((bgm_id & BYTE_MASK) << 2));
+    if ((track_id != *(u16*)((u8*)g_BGMTracks + (current << 2))) || (current == GAME_NONE)) {
+        EMI_ArchiveLoad(track_id);
         return 1;
     }
     return 0;

@@ -45,7 +45,7 @@ MATCH bool Game_RequestRockKick(s32 walk_speed) {
     if (result == -1)
         return false;
     g_Game.current->u.field.mode.unsigned_value = GAME_PANEL_MODE_PERSONAL_ACTION;
-    SELF(Actor)->param.unk_0B                   = result;
+    SELF(Actor)->param.value                    = result;
     SELF(Actor)->header.mode                    = FIELD_TASK_MODE_PERSONAL_ACTION;
     SELF(Actor)->header.step                    = 1;
     SELF(Actor)->work[0]                        = 0;
@@ -60,8 +60,8 @@ MATCH bool Game_RequestGarrPush(void) {
     if ((SELF(Actor)->direction & 0x1) == 0) {
         return 0;
     }
-    SELF(Actor)->param.unk_0B++;
-    if (SELF(Actor)->param.unk_0B != GARR_PUSH_HOLD_FRAMES) {
+    SELF(Actor)->param.value++;
+    if (SELF(Actor)->param.value != GARR_PUSH_HOLD_FRAMES) {
         return 0;
     }
     SELF(Actor)->header.mode                    = FIELD_TASK_MODE_PERSONAL_ACTION;
@@ -70,7 +70,8 @@ MATCH bool Game_RequestGarrPush(void) {
     return 1;
 }
 
-MATCH static void func_801B60DC(s32 actor_index) {
+/* func_801B60DC */
+MATCH static void Game_StartInteract(s32 actor_index) {
     s32 index;
 
     index = actor_index & BYTE_MASK;
@@ -110,21 +111,21 @@ MATCH bool Game_RequestInteract(void) {
         return 0;
     }
     saved = SELF(Actor)->direction;
-    ((s32 (*)(s32))func_801B4494)(0x30);
-    current = func_801B4150();
+    ((s32 (*)(s32))Area_TestCellCodeAhead)(0x30);
+    current = Area_FindInteractTarget();
     prev    = current;
-    if ((prev != -1) || (SELF(Actor)->direction = saved, current = func_801B4150(), (s8)current != prev)) {
-        func_801B60DC(current & BYTE_MASK);
+    if ((prev != -1) || (SELF(Actor)->direction = saved, current = Area_FindInteractTarget(), (s8)current != prev)) {
+        Game_StartInteract(current & BYTE_MASK);
         return 1;
     }
-    if ((((s32 (*)(s32))func_801B4494)(0x51) & BYTE_MASK) && (((s32 (*)(u16, u16))Game_ScenarioCall)(SP_REF(u16, 0x0u), GAME_ENTITY_ENTRY_DATA) != 0)) {
+    if ((((s32 (*)(s32))Area_TestCellCodeAhead)(0x51) & BYTE_MASK) && (((s32 (*)(u16, u16))Game_ScenarioCall)(SP_REF(u16, 0x0u), GAME_ENTITY_ENTRY_DATA) != 0)) {
         Actor_RequestRoute(SELF(Actor)->direction);
         ACTOR_CLEAR_STEP();
         return 1;
     }
     SELF(Actor)->direction = saved;
-    if (!((((s32 (*)(s32))func_801B4494)(0x50) & BYTE_MASK) || (((s32 (*)(s32))func_801B4494)(0x53) & BYTE_MASK) || (((s32 (*)(s32))func_801B4494)(0x55) & BYTE_MASK) ||
-          (((s32 (*)(s32))func_801B4494)(0x52) & BYTE_MASK))) {
+    if (!((((s32 (*)(s32))Area_TestCellCodeAhead)(0x50) & BYTE_MASK) || (((s32 (*)(s32))Area_TestCellCodeAhead)(0x53) & BYTE_MASK) || (((s32 (*)(s32))Area_TestCellCodeAhead)(0x55) & BYTE_MASK) ||
+          (((s32 (*)(s32))Area_TestCellCodeAhead)(0x52) & BYTE_MASK))) {
         return 0;
     }
     sel  = FIELD(u8, Actor_FindExamineRecord(), 0x2u) & 0xF;
@@ -146,7 +147,7 @@ MATCH void Game_SetBattlefieldEntry(void) {
     world_id = g_GameAreaId;
     offset   = 0;
 loop:
-    if (world_id == *(u16*)(&D_801CD224.bytes[offset])) {
+    if (world_id == *(u16*)(&g_WorldMapBattlefields.bytes[offset])) {
         g_GameEntryAreaId = *(u16*)(&D_801CD226[offset]);
         goto end; /* the routing table entry matched */
     }
@@ -200,20 +201,20 @@ MATCH bool func_801B6470(void) {
 }
 
 MATCH bool func_801B6610(s16 map_x, s16 map_y) {
-    s32 value;
+    s32 cell_code;
     s32 index;
     s32 sentinel;
     u8  entry;
 
-    value    = Area_CellGetCode(map_x, map_y);
-    index    = 0;
-    sentinel = 0xFF;
-    value &= BYTE_MASK;
+    cell_code = Area_CellGetCode(map_x, map_y);
+    index     = 0;
+    sentinel  = 0xFF;
+    cell_code &= BYTE_MASK;
     do {
         entry = s_AreaCellTypes[index];
         if (entry == sentinel)
             return 0;
         index += 1;
-    } while (value != entry);
+    } while (cell_code != entry);
     return 1;
 }

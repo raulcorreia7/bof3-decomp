@@ -194,7 +194,7 @@ MATCH void Area_TargetArm(void) {
         return;
     }
     if (g_ScriptVars[2] == 1) {
-        index = SELF(Actor)->param.unk_0B;
+        index = SELF(Actor)->param.value;
         e     = &g_Actors[index];
         e->header.flags &= ~ACTOR_FLAG_HIDDEN;
         SELF(Actor)->header.mode = 2;
@@ -208,7 +208,7 @@ MATCH void Area_TargetCue(void) {
     u8     index;
 
     s     = SELF(Actor);
-    index = s->param.unk_0B;
+    index = s->param.value;
     e     = &g_Actors[index];
     SELF_SET(e);
     if ((g_ScriptVars[3] & 0x80u) != 0u) {
@@ -233,7 +233,7 @@ MATCH void Area_TargetStrike(void) {
     s    = SELF(Actor);
     flag = &g_ScriptVars[3];
     step = *flag;
-    e    = &g_Actors[s->param.unk_0B];
+    e    = &g_Actors[s->param.value];
     SELF_SET(e);
     if ((step & 0x80u) != 0u) {
         s->header.mode = 0x0E;
@@ -262,7 +262,7 @@ MATCH void Area_TargetWaitPose2(void) {
     u8     index;
 
     s     = SELF(Actor);
-    index = s->param.unk_0B;
+    index = s->param.value;
     e     = &g_Actors[index];
     SELF_SET(e);
     if ((g_ScriptVars[3] & 0x80u) != 0u) {
@@ -289,7 +289,7 @@ MATCH void Area_TargetWaitPose8(void) {
     u8     index;
 
     s     = SELF(Actor);
-    index = s->param.unk_0B;
+    index = s->param.value;
     e     = &g_Actors[index];
     SELF_SET(e);
     if ((g_ScriptVars[3] & 0x80u) != 0u) {
@@ -315,7 +315,7 @@ MATCH void Area_TargetRecoil(void) {
     u8     index;
 
     s     = SELF(Actor);
-    index = s->param.unk_0B;
+    index = s->param.value;
     e     = &g_Actors[index];
     SELF_SET(e);
     if ((g_ScriptVars[3] & 0x80u) != 0u) {
@@ -333,7 +333,7 @@ MATCH void func_801F385C(void) {
     u8     index;
 
     s     = SELF(Actor);
-    index = s->param.unk_0B;
+    index = s->param.value;
     e     = &g_Actors[index];
     SELF_SET(e);
     if ((g_ScriptVars[3] & 0x80u) != 0u) {
@@ -358,10 +358,10 @@ MATCH void Area_TargetEnd(void) {
     Actor* e;
     s32    index;
 
-    s = &g_Actors[SELF(Actor)->param.unk_0B];
+    s = &g_Actors[SELF(Actor)->param.value];
     s->header.flags |= ACTOR_FLAG_HIDDEN;
     s     = SELF(Actor);
-    index = s->param.unk_0B;
+    index = s->param.value;
     e     = &g_Actors[index];
     SELF_SET(e);
     Script_Select(1);
@@ -442,13 +442,13 @@ MATCH static void Area_TimerDrawTime(void) {
 MATCH static void Area_TimerDrawCount(void) {
     char* buffer;
     char* fmt;
-    u8    value;
+    u8    count;
 
     buffer = (char*)g_UITextFormatBuffer;
     Menu_DrawHeaderBar(200, 160, 34, 20, 1u);
-    value = g_ScriptVars[3];
+    count = g_ScriptVars[3];
     fmt   = WORLD00_AREA008_D_801F2C10;
-    TEXT_Format(buffer, fmt, value);
+    TEXT_Format(buffer, fmt, count);
     UI_TextDrawAscii(0xD1, 0xA3, UI_TEXT_NORMAL, buffer);
 }
 

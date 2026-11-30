@@ -29,11 +29,11 @@ ASSERT_SIZE(AreaRingDepthView, 0x28);
     }                                                                       \
     Camera_ProjectPoint(pt, &a);                                            \
     pt[2] = org.vz;                                                         \
-    if (SELF(Actor)->unk_1C < pt[2]) {                                      \
-        pt[2] = SELF(Actor)->unk_1C;                                        \
+    if (SELF(Actor)->vars[1] < pt[2]) {                                     \
+        pt[2] = SELF(Actor)->vars[1];                                       \
     }                                                                       \
     Camera_ProjectPoint(pt, &b);                                            \
-    while (org.vz < SELF(Actor)->unk_1C + TO_COORD(256)) {                  \
+    while (org.vz < SELF(Actor)->vars[1] + TO_COORD(256)) {                 \
         prim = (POLY_FT4*)g_GfxPrimCursor;                                  \
         SetPolyFT4(prim);                                                   \
         SetSemiTrans(prim, 0);                                              \
@@ -51,8 +51,8 @@ ASSERT_SIZE(AreaRingDepthView, 0x28);
         }                                                                   \
         Camera_ProjectPoint(pt, &a);                                        \
         pt[2] = org.vz;                                                     \
-        if (SELF(Actor)->unk_1C < pt[2]) {                                  \
-            pt[2] = SELF(Actor)->unk_1C;                                    \
+        if (SELF(Actor)->vars[1] < pt[2]) {                                 \
+            pt[2] = SELF(Actor)->vars[1];                                   \
         }                                                                   \
         Camera_ProjectPoint(pt, &b);                                        \
         prim->x2 = a.vx;                                                    \

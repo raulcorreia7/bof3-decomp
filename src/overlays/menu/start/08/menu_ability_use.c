@@ -3,19 +3,19 @@
 
 /* func_801E7934 */
 MATCH static s32 Menu_Ability_RestoreHpByInt20(u8 character_index, u8 target_index, u8 record_index) {
-    s32 value;
+    s32 intelligence;
     u16 amount;
     u8  updated;
-    s32 result;
+    s32 outcome;
 
-    value   = g_Characters[character_index].stats.intelligence;
-    amount  = (value + 0x64) / 5;
-    updated = Char_HPRestore(target_index, amount, record_index) & BYTE_MASK;
-    result  = 4;
+    intelligence = g_Characters[character_index].stats.intelligence;
+    amount       = (intelligence + 0x64) / 5;
+    updated      = Char_HPRestore(target_index, amount, record_index) & BYTE_MASK;
+    outcome      = 4;
     if (updated) {
-        result = 1;
+        outcome = 1;
     }
-    return result;
+    return outcome;
 }
 
 /* func_801E79A8 */

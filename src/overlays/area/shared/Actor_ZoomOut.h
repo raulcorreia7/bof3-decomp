@@ -18,7 +18,7 @@ MATCH void Actor_ZoomOut(void) {
             Actor_Clear();
             return;
         }
-        check->unk_48            = 0;
+        check->scale_flag        = 0;
         SELF(Actor)->header.mode = 1;
         return;
     }

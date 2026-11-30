@@ -12,7 +12,8 @@ extern SVECTOR D_1F80001C;
 /* The cell ordering-table rows: six 8-byte lists per grid row, head then tail. */
 extern u8      D_80142CC0[];
 /* The per-buffer ordering-table heads, one 8-byte entry per slot. */
-extern u32*    D_80143534[][2];
+/* D_80143534 */
+extern u32*    g_AreaCellPacketTails[][2];
 
 /* The character work record, viewed as bytes here. */
 

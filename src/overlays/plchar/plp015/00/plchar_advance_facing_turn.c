@@ -20,10 +20,10 @@ MATCH static void PlChar_StartFreeFacing(void) {
 
 /* func_801CFAFC */
 MATCH static void PlChar_RunCharacterRouteMode(void) {
-    g_PlCharRouteModeHandlers[SELF(Actor)->unk_2C]();
+    g_PlCharRouteModeHandlers[SELF(Actor)->script_section]();
 }
 
 /* func_801CFB40 */
 MATCH static void PlChar_RunCharacterMode(void) {
-    g_PlCharCharacterModeHandlers[SELF(Actor)->unk_2C]();
+    g_PlCharCharacterModeHandlers[SELF(Actor)->script_section]();
 }

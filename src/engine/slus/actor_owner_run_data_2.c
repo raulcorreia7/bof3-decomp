@@ -9,7 +9,7 @@ const u8 g_SpriteSizes[16][2] = {
     {8, 8}, {16, 8}, {24, 8}, {32, 8}, {8, 16}, {16, 16}, {24, 16}, {32, 16}, {8, 24}, {16, 24}, {24, 24}, {32, 24}, {8, 32}, {16, 32}, {24, 32}, {32, 32},
 };
 
-/* Stride 3: Area_AddGridActor takes the row at [SELF(Actor)->unk_2B * 3]. needs: type, the three members. */
+/* Stride 3: Area_AddGridActor takes the row at [SELF(Actor)->rotation * 3]. needs: type, the three members. */
 const s8 g_SpriteCellRotations[16] = {
     0, 0, 0, 0, 1, 1, 1, 2, 3, 2, 2, 3, 0, 0, 1, 0,
 };
@@ -46,7 +46,7 @@ const u16 g_AnswerMessages[32] = {
 
 /* Callback table read by Area_CellDrawLayer. */
 
-const CellDrawCallback D_8017F668[77] = {
+const CellDrawCallback g_AreaCellDrawHandlers[77] = {
     (CellDrawCallback)Area_DrawPartQuads,
     func_8015642C,
     func_8015642C,
@@ -164,7 +164,7 @@ const u8 g_SpriteCellCluts[12] = {
     0x00, 0x00, 0x00, 0x00, 0xE0, 0x00, 0xB0, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
-const u32 D_8017F8E0[4] = {
+const u32 g_AreaCellSideParts[4] = {
     0xB1800007,
     0xB1810007,
     0xBD800006,

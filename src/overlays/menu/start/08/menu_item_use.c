@@ -45,28 +45,28 @@ MATCH static s32 Menu_Item_RestoreAp100(u8 character_index, u8 record_index) {
 MATCH static s32 Menu_Item_RestoreHp5CureStatusChance(s32 character_index, s32 record_index) {
     s32        mode;
     s32        index;
-    s32        value;
-    s32        result;
+    s32        restored;
+    s32        restored_byte;
     Character* record;
 
-    index = character_index & BYTE_MASK;
-    mode  = record_index & BYTE_MASK;
-    value = Char_HPRestore(index, 5, mode);
+    index    = character_index & BYTE_MASK;
+    mode     = record_index & BYTE_MASK;
+    restored = Char_HPRestore(index, 5, mode);
     if (mode == 0) {
         record = &g_Characters[index];
     } else {
         record = &g_Game.members[index].chr;
     }
     if (record->status & (STATUS_POISONED | STATUS_CONFUSED)) {
-        value |= 1;
+        restored |= 1;
         if ((RANDOM_PERCENT()) < 0x1E) {
             Char_ClearStatus(character_index & BYTE_MASK, 0xA0U, record_index & BYTE_MASK);
         }
-        result = value & BYTE_MASK;
+        restored_byte = restored & BYTE_MASK;
     } else {
-        result = value & BYTE_MASK;
+        restored_byte = restored & BYTE_MASK;
     }
-    return -(result == 0) & 0x3;
+    return -(restored_byte == 0) & 0x3;
 }
 
 /* func_801E81A0 */

@@ -7,18 +7,18 @@ MATCH void GFX_PaletteLoad(u8* dest, s32 field) {
     u8* src;
     u8* second;
     s32 index;
-    u16 value;
+    u16 color;
 
     record = (u8*)SELF(Actor)->unk_4C;
     table  = record + *(u32*)(record + 4);
     src    = table + *(u32*)(table + (field & BYTE_MASK) * 4);
     second = dest + 0x4000;
     for (index = 0; index < 32; index++) {
-        value       = *(u16*)src;
-        *(u16*)dest = value;
+        color       = *(u16*)src;
+        *(u16*)dest = color;
         src += 2;
         dest += 2;
-        *(u16*)second = value;
+        *(u16*)second = color;
         second += 2;
     }
     g_GfxPalettePending = 1;

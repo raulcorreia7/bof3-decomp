@@ -54,5 +54,5 @@ static ActorMovementCallback const s_dispatch[] = {
 
 /* Forwards the caller's seven arguments to the handler the work area's dispatch byte at +0x04 selects and returns the handler's byte result. */
 MATCH s8 Actor_Run(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 landing_flags) {
-    return ((ActorMovementCallback*)(void*)&D_801821D0)[SELF(Actor)->work[1]](entry, dir_x, dir_y, vz_start, vz_delta, landing_script, landing_flags);
+    return ((ActorMovementCallback*)(void*)&g_ActorMovementHandlers)[SELF(Actor)->work[1]](entry, dir_x, dir_y, vz_start, vz_delta, landing_script, landing_flags);
 }

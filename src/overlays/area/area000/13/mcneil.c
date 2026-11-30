@@ -4,22 +4,22 @@
 /* func_801F2C04 */
 MATCH static s32 Area_AnswerPickScript(void) {
     s8  sel;
-    s32 value;
+    s32 script_id;
 
     MESSAGE_REQUEST_CLEAR();
     sel = g_UIMessageChoice;
     switch (sel) {
         case 0:
-            value = 0x14;
+            script_id = 0x14;
             break;
         case 1:
-            value = 0x19;
+            script_id = 0x19;
             break;
         default:
             return;
     }
-    g_ScriptVars[0] = value;
-    g_ScriptVars[3] = value;
+    g_ScriptVars[0] = script_id;
+    g_ScriptVars[3] = script_id;
 }
 
 /* func_801F2C4C */

@@ -22,7 +22,8 @@ extern u8 D_801F3A90[];
 extern volatile u8 D_801F3AAC[];
 
 /* The quad's blue level by step, in units of 8. */
-extern u8 D_801F3AB0[];
+/* D_801F3AB0 */
+extern u8 g_AreaPlantPulseShades[];
 
 extern TriggerBox D_801F3B9C[2];
 

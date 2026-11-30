@@ -11,14 +11,14 @@ MATCH void func_801F2C48(void) {
 
     g_CurrentActor->fade_slot = GFX_PaletteAllocFade(g_Self, 0, 0, 0, 1);
     SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-    /* The ActorTint word: its flags byte and three signed fade steps; unk_48, unk_04 and
+    /* The ActorTint word: its flags byte and three signed fade steps; unk_04 and
      * unk_7E have no names. */
     tint                          = SELF(Actor);
     tint->tint.steps.delta.b      = -0x40;
     tint->tint.steps.delta.g      = -0x40;
     tint->tint.steps.delta.r      = -0x40;
     SELF(Actor)->tint.bytes.flags = 1;
-    SELF(Actor)->unk_48           = 2;
+    SELF(Actor)->scale_flag       = 2;
     SELF(Actor)->work[1]          = 1;
     g_CurrentActor->unk_7E        = g_CurrentActor->unk_7E - 2;
 }
@@ -90,7 +90,7 @@ MATCH static void func_801F2FBC(void) {
     work->tint.steps.delta.b      = 0x14;
     work->tint.steps.delta.g      = 0x14;
     work->tint.steps.delta.r      = 0x14;
-    SELF(Actor)->unk_2B           = 3;
+    SELF(Actor)->rotation         = 3;
 }
 
 MATCH void func_801F3070(void) {

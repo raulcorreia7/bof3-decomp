@@ -69,6 +69,8 @@ g_AreaEncounterPlacement = { addr = 0x80143F24, size = 0x20, source = "The field
 g_EncounterOriginY = { addr = 0x80143F28, type = "s32", alias = true, source = "The formation origin y; a unit that keeps its own absolute address per access reads this view of g_AreaEncounterPlacement.origin.y." }
 g_EncounterParty = { addr = 0x80143F2C, type = "FormationPos", size = 0x18, alias = true, source = "g_AreaEncounterPlacement.party: one field-battle start position per party order slot." }
 g_SysResetHoldFrames = { addr = 0x80143F44, source = "SYS_Main counts held reset-key frames until EMI_IsReady" }
+g_AreaScrollMode = { addr = 0x80143F49, source = "Actor_RunScrollMode dispatches g_AreaScrollModeHandlers by it" }
+g_AreaScrollStep = { addr = 0x80143F4A, source = "Actor_RunScrollStep dispatches g_AreaScrollStepHandlers by it" }
 g_PartyX = { addr = 0x80143F7C, type = "s32", source = "X position of the party." }
 g_PartyPos = { addr = 0x80143F7C, size = 0xC, alias = true, source = "The party's field position in 16.16; the area scroll code reads x, y and z and g_ScrollHeight is the integer half of z." }
 g_PartyY = { addr = 0x80143F80, type = "s32", source = "Y position of the party." }
@@ -292,10 +294,15 @@ g_PartyActors = { addr = 0x80147A58, source = "The four party actor rows after g
 g_AreaFocus = { addr = 0x80147A8C, size = 0xC, alias = true, source = "The area's focus point in 16.16; the area placement and scene camera code copy it to actors and scroll targets." }
 g_AreaFocusY = { addr = 0x80147A90, source = "Y focus of the area." }
 g_ActorTurnRamps = { addr = 0x80147CB8, type = "ActorTurnRamp", size = 0x50, source = "The turn ramps of the four party slots and one non-party slot: the steps and frame counts that turn an actor's angle words over several frames." }
+g_CameraAngleStepValue = { addr = 0x801481F0, source = "Camera_StepAngle: the angle (vz) being stepped, 16.16" }
+g_CameraAngleStepFrames = { addr = 0x801481F4, source = "Camera_StepAngle: the frames left" }
+g_CameraAngleStepDelta = { addr = 0x80148200, source = "Camera_StepAngle: the per-frame delta added to the value" }
 g_ScriptWorkRecord = { addr = 0x80148208, type = "Actor", source = "The script work record." }
 g_ScriptState = { addr = 0x80148210, type = "ScriptState", source = "The script state." }
+g_AreaDrawActors = { addr = 0x80148214, source = "Area_AddActor appends and Area_SwapActors orders the actors by z for Area_DrawActors" }
 g_AreaGridActors = { addr = 0x8014828C, source = "The grid actors queued for the frame, as task pointers." }
 g_AreaDrawState = { addr = 0x8014832C, size = 0x4, alias = true, source = "Area draw counts." }
+g_AreaDrawActorCount = { addr = 0x8014832C, source = "Area_AddActor counts, Area_DrawActors reads it and Area_SceneDraw clears it" }
 g_AreaGridActorCount = { addr = 0x8014832D, source = "Number of grid actors in the queue." }
 g_AreaDrawFlags = { addr = 0x8014832E, source = "Flags that select the area draw passes." }
 g_UIPanelTasks = { addr = 0x80148330, source = "The menu panel tasks." }
@@ -811,6 +818,7 @@ SND_FadeCDVolume = { addr = 0x80163F50, type = "func", source = "Steps the latch
 LZ77_DecodeBegin = { addr = 0x80164028, type = "func", source = "Starts decoding an EMI entry." }
 LZ77_DecodeStep = { addr = 0x80164064, type = "func", source = "Decodes one step of the EMI stream." }
 func_801642D0 = { addr = 0x801642D0, type = "func", source = "The restore tail of the handwritten dispatcher func_801642CC: it restores $s0-$s7 from the $t0 context base and returns." }
+LZ77_CopyBytes = { addr = 0x801642F4, type = "func", source = "copies count bytes in 32-byte blocks and returns the end of the destination; LZ77_DecodeStep calls it" }
 UI_IconDrawCell = { addr = 0x801644D8, type = "func", source = "Draws one indexed icon cell as a textured quad with its selected texture page and palette." }
 UI_CursorDraw = { addr = 0x801647C4, type = "func", source = "Draws the menu cursor sprite." }
 Char_ApplyMaster = { addr = 0x801648A0, type = "func", source = "Applies the character's master bonuses." }
@@ -870,6 +878,7 @@ Area_SceneInit = { addr = 0x801673AC, type = "func", source = "Sets up the area 
 Area_SceneStepTimer = { addr = 0x80167800, type = "func", source = "Ticks the scene timer and runs Area_SceneReset on expiry." }
 Area_HeightSyncScroll = { addr = 0x80167848, type = "func", source = "Syncs the scroll height with the actor." }
 Area_SceneReset = { addr = 0x8016788C, type = "func", source = "Resets the mode work record: clears the camera step counters and the actor velocity, sets byte 0x11C of the mode work area to 3, then runs func_80167428 when a directional input is held or sets mode 1." }
+Area_AssignDrawLayers = { addr = 0x80167E00, type = "func", source = "sets the draw layer of each of the 30 actors in use: 4 when the active flag 0x10 is set, else the area's draw mode" }
 Char_HPAdd = { addr = 0x80167FDC, type = "func", source = "Heals HP of a character." }
 Char_APAdd = { addr = 0x801680CC, type = "func", source = "Adds to current_ap clamped at max_ap." }
 Char_HPLose = { addr = 0x8016813C, type = "func", source = "Damages HP of a character." }
@@ -1395,12 +1404,14 @@ g_NumberRowShades = { addr = 0x8017F580, source = "Shades of the number font row
 g_TextRowShades = { addr = 0x8017F5A0, source = "Shades of the window font rows." }
 g_TextRowOffsets = { addr = 0x8017F620, source = "UI_TextDrawGlyph takes the per-row pixel offset of the window text" }
 g_AnswerMessages = { addr = 0x8017F628, source = "Messages that answer menu choices." }
+g_AreaCellDrawHandlers = { addr = 0x8017F668, source = "Area_CellDrawLayer calls entry record[3] with the record and the cell" }
 g_SpriteCellPartCounts = { addr = 0x8017F79C, source = "Sprite part counts by cell." }
 g_SpriteCellTopV = { addr = 0x8017F894, source = "Top texture coordinates of the sprite cells." }
 g_SpriteCellBottomV = { addr = 0x8017F8A8, source = "Bottom texture coordinates of the sprite cells." }
 g_SpriteCellLeftU = { addr = 0x8017F8BC, source = "Left texture coordinates of the sprite cells." }
 g_SpriteCellRightU = { addr = 0x8017F8C8, source = "Right texture coordinates of the sprite cells." }
 g_SpriteCellCluts = { addr = 0x8017F8D4, source = "CLUTs of the sprite cells." }
+g_AreaCellSideParts = { addr = 0x8017F8E0, source = "Area_CellDrawSides passes entry side as the part word of Area_ApplyTileToQuad" }
 g_BundleOpcodes = { addr = 0x8017F8F0, source = "Handlers of the area bundle opcodes." }
 g_BundleRecordOpcodes = { addr = 0x8017F8FC, source = "Handlers of the area bundle records." }
 g_UIPanelOrigins = { addr = 0x8017F90C, source = "Origins of the menu panels." }

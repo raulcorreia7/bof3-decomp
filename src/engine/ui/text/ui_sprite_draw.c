@@ -4,8 +4,8 @@
 /* func_801AF270 */
 MATCH UvRect* UI_SpriteGetRect(u8 sprite_id, u8 flags) {
     if (flags & BYTE_MASK)
-        return &D_801CCF7C[sprite_id & BYTE_MASK];
-    return &D_801CCE84[sprite_id & BYTE_MASK];
+        return &g_UISpriteRects832[sprite_id & BYTE_MASK];
+    return &g_UISpriteRects896[sprite_id & BYTE_MASK];
 }
 
 /* Sets no draw mode: the sprite uses the page its caller set with UI_SpriteDrawRun (832, 256 when flags bit 0 is set, else 896, 256). */

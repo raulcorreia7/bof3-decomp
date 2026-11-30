@@ -300,56 +300,56 @@ MATCH static void Area_AnswerSetMode2(void) {
 
 /* func_801F3650 */
 MATCH static void Area_AnswerPickScript(void) {
-    u8 value;
+    u8 script_id;
 
     g_UIMessageRequest = RESET_SENTINEL;
     switch (g_UIMessageChoice) {
         case 0:
-            value = 5;
+            script_id = 5;
             break;
         case 1:
-            value = 6;
+            script_id = 6;
             break;
         default:
             return;
     }
-    g_ScriptVars[0] = value;
+    g_ScriptVars[0] = script_id;
 }
 
 /* func_801F3690 */
 MATCH static void Area_AnswerPickScript_801F3690(void) {
-    u8 value;
+    u8 script_id;
 
     g_UIMessageRequest = RESET_SENTINEL;
     switch (g_UIMessageChoice) {
         case 0:
-            value = 0x5B;
+            script_id = 0x5B;
             break;
         case 1:
-            value = 0x5A;
+            script_id = 0x5A;
             break;
         default:
             return;
     }
-    g_ScriptVars[0] = value;
+    g_ScriptVars[0] = script_id;
 }
 
 /* func_801F36D0 */
 MATCH static void Area_AnswerPickScript_801F36D0(void) {
-    u8 value;
+    u8 script_id;
 
     g_UIMessageRequest = RESET_SENTINEL;
     switch (g_UIMessageChoice) {
         case 0:
-            value = 92;
+            script_id = 92;
             break;
         case 1:
-            value = 93;
+            script_id = 93;
             break;
         default:
             return;
     }
-    g_ScriptVars[0] = value;
+    g_ScriptVars[0] = script_id;
 }
 
 /* Original sets no mode argument (etc/game/00 revision ignores it); declared

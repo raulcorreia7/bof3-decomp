@@ -8,20 +8,20 @@ MATCH s32 Camera_TurnX(s16 target_degrees, s8 step_degrees) {
 
 /* Otherwise it snaps to target and rebuilds D_801481D8 from D_801481E0 + 0x2AA. The two arms spell the comparison with the masked accumulator on the left. */
 MATCH u8 Camera_StepX(s16 target, s8 step) {
-    s32  value;
+    s32  next_angle;
     u16* angle;
     s32  coord;
 
     if (step != 0) {
-        angle  = &g_AreaCamera.angle.vx;
-        value  = *angle + step;
-        *angle = value;
+        angle      = &g_AreaCamera.angle.vx;
+        next_angle = *angle + step;
+        *angle     = next_angle;
         if (step > 0) {
-            if ((value & ANGLE_MASK) < target) {
+            if ((next_angle & ANGLE_MASK) < target) {
                 return 1;
             }
         } else {
-            if ((value & ANGLE_MASK) > target) {
+            if ((next_angle & ANGLE_MASK) > target) {
                 return 1;
             }
         }
@@ -39,19 +39,19 @@ MATCH s32 Camera_TurnY(s16 target_degrees, s8 step_degrees) {
 
 /* Steps the scene angle g_AreaCameraAngle.vy by step and reports 1 once the masked accumulator has passed target; otherwise it snaps to target and rebuilds D_801481DA from D_801481E2. */
 MATCH u8 Camera_StepY(s16 target, s8 step) {
-    s32  value;
+    s32  next_angle;
     u16* angle;
 
     if (step != 0) {
-        angle  = &g_AreaCamera.angle.vy;
-        value  = *angle + step;
-        *angle = value;
+        angle      = &g_AreaCamera.angle.vy;
+        next_angle = *angle + step;
+        *angle     = next_angle;
         if (step > 0) {
-            if ((value & ANGLE_MASK) < target) {
+            if ((next_angle & ANGLE_MASK) < target) {
                 return 1;
             }
         } else {
-            if ((value & ANGLE_MASK) > target) {
+            if ((next_angle & ANGLE_MASK) > target) {
                 return 1;
             }
         }
@@ -68,20 +68,20 @@ MATCH s32 Camera_TurnZ(s16 target_degrees, s8 step_degrees) {
 
 /* Advances the 12-bit rotation position g_AreaCameraAngle.vz by the signed step step toward target and reports 1 once it has passed the target; otherwise it snaps to target and rebuilds D_801481DC from D_801481E4 - ANGLE_45. */
 MATCH u8 Camera_StepZ(s16 target, s8 step) {
-    s32  value;
+    s32  next_angle;
     u16* angle;
     s32  coord;
 
     if (step != 0) {
-        angle  = (u16*)&g_AreaCameraAngle.vz;
-        value  = *angle + step;
-        *angle = value;
+        angle      = (u16*)&g_AreaCameraAngle.vz;
+        next_angle = *angle + step;
+        *angle     = next_angle;
         if (step > 0) {
-            if ((value & ANGLE_MASK) < target) {
+            if ((next_angle & ANGLE_MASK) < target) {
                 return 1;
             }
         } else {
-            if ((value & ANGLE_MASK) > target) {
+            if ((next_angle & ANGLE_MASK) > target) {
                 return 1;
             }
         }
@@ -100,7 +100,7 @@ MATCH bool Camera_StepAngle(s16 degrees, s8 duration) {
     u8   speed;
 
     scale     = 4;
-    remaining = &D_801481F4;
+    remaining = &g_CameraAngleStepFrames;
     speed     = g_RouteSpeedScale[D_80143FC0];
     if (*remaining == 0) {
         if (speed != 0) {
@@ -108,17 +108,17 @@ MATCH bool Camera_StepAngle(s16 degrees, s8 duration) {
                 scale = 8;
             }
             scale *= speed;
-            frames     = duration * (128 / scale);
-            D_801481F0 = TO_COORD(g_AreaCamera.angle.vz);
-            D_801481F4 = frames;
-            D_80148200 = ((((degrees << 12) / 360) - (g_AreaCamera.angle.vz & 0x7FF)) << 16) / frames;
+            frames                  = duration * (128 / scale);
+            g_CameraAngleStepValue  = TO_COORD(g_AreaCamera.angle.vz);
+            g_CameraAngleStepFrames = frames;
+            g_CameraAngleStepDelta  = ((((degrees << 12) / 360) - (g_AreaCamera.angle.vz & 0x7FF)) << 16) / frames;
         } else {
             g_AreaCamera.angle.vz = (degrees << 12) / 360;
         }
     } else {
         *remaining -= 1;
-        D_801481F0 += D_80148200;
-        g_AreaCamera.angle.vz = FIX_INT(D_801481F0);
+        g_CameraAngleStepValue += g_CameraAngleStepDelta;
+        g_AreaCamera.angle.vz = FIX_INT(g_CameraAngleStepValue);
     }
-    return D_801481F4 != 0;
+    return g_CameraAngleStepFrames != 0;
 }

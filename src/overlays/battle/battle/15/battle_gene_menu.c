@@ -2,8 +2,8 @@
 #include "battle_15.h"
 
 static void Battle_SetGeneCount(void);
-static bool func_800A4FD8(void);
-static bool func_800A5D00(void);
+static bool Battle_CanPayLeftGeneRow(void);
+static bool Battle_CanPayRightGeneRow(void);
 static u8   Battle_PickGeneFormRow(void);
 static void Battle_ApplyFormStats(u8 slot);
 static void Battle_RebuildFormAffinities(u8 value);
@@ -140,24 +140,24 @@ MATCH void Battle_GeneChoicePick(void) {
  */
 /* func_800A4AD0 */
 MATCH void Battle_GeneChoiceEnter(void) {
-    u8 value = g_BattleSelection;
+    u8 selection = g_BattleSelection;
 
     g_Battle.ui_mode            = 0;
     g_Battle.cursor.panel_entry = 0;
-    g_Battle.ui_step            = value + 3;
-    g_Battle.selection          = value | BATTLE_SELECTION_ACTIVE;
+    g_Battle.ui_step            = selection + 3;
+    g_Battle.selection          = selection | BATTLE_SELECTION_ACTIVE;
 }
 
 /* Sets g_UIPanelTasks[21].state to 2 and increments g_Battle.ui_mode. */
 /* func_800A4B08 */
 MATCH void Battle_GeneChoiceClose(void) {
     u8* counter;
-    u8  value;
+    u8  mode;
 
     counter                  = (u8*)&g_Battle.ui_mode;
-    value                    = *counter;
+    mode                     = *counter;
     g_UIPanelTasks[21].state = 2;
-    *counter                 = value + 1;
+    *counter                 = mode + 1;
 }
 
 /* func_800A4B2C */
@@ -258,7 +258,7 @@ MATCH void Battle_GeneLeftListPick(void) {
         return;
     }
     if (pad & g_InputMasks[BATTLE_INPUT_CONFIRM]) {
-        if (func_800A4FD8() & BYTE_MASK) {
+        if (Battle_CanPayLeftGeneRow() & BYTE_MASK) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
             g_Battle.ui_mode = 5;
             return;
@@ -324,7 +324,8 @@ MATCH void Battle_GeneLeftListPick(void) {
 /* Four-byte battle slot entries: the gate byte at +0x03 skips the entry, the three
  * slot bytes at +0x00..+0x02 index the g_GeneApCosts value table. */
 
-MATCH static bool func_800A4FD8(void) {
+/* func_800A4FD8 */
+MATCH static bool Battle_CanPayLeftGeneRow(void) {
     s32 entry_index;
     u32 sum;
     u8  slot_01;
@@ -428,13 +429,13 @@ MATCH void Battle_RunGeneGrid(void) {
 /* func_800A5300 */
 MATCH void Battle_GeneGridBegin(void) {
     u8* counter;
-    u8  value;
+    u8  mode;
 
     counter                  = (u8*)&g_Battle.ui_mode;
     g_UIPanelTasks[17].state = 2;
-    value                    = *counter;
+    mode                     = *counter;
     g_BattleMessageState     = 1;
-    *counter                 = value + 1;
+    *counter                 = mode + 1;
 }
 
 /* The Accession gene grid and the most genes one transformation combines. */
@@ -688,7 +689,7 @@ MATCH void Battle_GeneRightListPick(void) {
         return;
     }
     if (pad_bits & g_InputMasks[BATTLE_INPUT_CONFIRM]) {
-        if (func_800A5D00() & BYTE_MASK) {
+        if (Battle_CanPayRightGeneRow() & BYTE_MASK) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
             g_Battle.ui_mode = 5;
             return;
@@ -745,7 +746,8 @@ MATCH void Battle_GeneRightListPick(void) {
 /* Four-byte battle slot entries: the gate byte at +0x03 skips the entry, the three
  * slot bytes at +0x00..+0x02 index the g_GeneApCosts value table. */
 
-MATCH static bool func_800A5D00(void) {
+/* func_800A5D00 */
+MATCH static bool Battle_CanPayRightGeneRow(void) {
     s32 entry_index;
     u32 sum;
     u8  slot_01;
@@ -1234,7 +1236,7 @@ MATCH static u8 Battle_PickFusionFormation(void) {
     return 0;
 }
 
-s8   func_800A7648(s8 index);
+s8   Battle_GetAffinityBonus(s8 index);
 void func_800A7694(s8 affinity_0, s8 affinity_1, s8 affinity_2, s8 affinity_3, s8 affinity_4);
 void Battle_BuildGeneActionList(void);
 
@@ -1311,7 +1313,7 @@ MATCH static void Battle_RebuildFormAffinities(u8 value) {
         D_800B6F58 = 1;
     }
 
-    percent = D_800B4E78[D_800B6F58][0] + func_800A7648(D_800B6F60[5]);
+    percent = D_800B4E78[D_800B6F58][0] + Battle_GetAffinityBonus(D_800B6F60[5]);
     if (percent > 0) {
         D_801EBEF0.max_hp = func_801DE0F8(character->base.max_hp, percent * 10);
     } else {
@@ -1323,7 +1325,7 @@ MATCH static void Battle_RebuildFormAffinities(u8 value) {
     chr->hp           = stat;
 
     D_801EBEF0.power = chr->base.power;
-    percent          = D_800B4E78[D_800B6F58][1] + func_800A7648(D_800B6F60[6]);
+    percent          = D_800B4E78[D_800B6F58][1] + Battle_GetAffinityBonus(D_800B6F60[6]);
     if (percent > 0) {
         stat = Battle_ScaleStat(chr->base.power, percent * 10);
     } else {
@@ -1334,7 +1336,7 @@ MATCH static void Battle_RebuildFormAffinities(u8 value) {
     chr->stats.power = stat;
 
     D_801EBEF0.defense = chr->base.defense;
-    percent            = D_800B4E78[D_800B6F58][2] + func_800A7648(D_800B6F60[7]);
+    percent            = D_800B4E78[D_800B6F58][2] + Battle_GetAffinityBonus(D_800B6F60[7]);
     if (percent > 0) {
         stat = Battle_ScaleStat(chr->base.defense, percent * 10);
     } else {
@@ -1345,7 +1347,7 @@ MATCH static void Battle_RebuildFormAffinities(u8 value) {
     chr->stats.defense = stat;
 
     D_801EBEF0.agility = chr->base.agility;
-    percent            = D_800B4E78[D_800B6F58][3] + func_800A7648(D_800B6F60[8]);
+    percent            = D_800B4E78[D_800B6F58][3] + Battle_GetAffinityBonus(D_800B6F60[8]);
     if (percent > 0) {
         stat = Battle_ScaleStat(chr->base.agility, percent * 10);
     } else {
@@ -1356,7 +1358,7 @@ MATCH static void Battle_RebuildFormAffinities(u8 value) {
     chr->stats.agility = stat;
 
     D_801EBEF0.intelligence = chr->base.intelligence;
-    percent                 = D_800B4E78[D_800B6F58][4] + func_800A7648(D_800B6F60[9]);
+    percent                 = D_800B4E78[D_800B6F58][4] + Battle_GetAffinityBonus(D_800B6F60[9]);
     if (percent > 0) {
         stat = Battle_ScaleStat(chr->base.intelligence, percent * 10);
     } else {
@@ -1381,7 +1383,8 @@ MATCH static void Battle_RebuildFormAffinities(u8 value) {
     Battle_BuildGeneActionList();
 }
 
-MATCH static s8 func_800A7648(s8 index) {
+/* func_800A7648 */
+MATCH static s8 Battle_GetAffinityBonus(s8 index) {
     index += 2;
     CLAMP_MIN(index, 0);
     if (index >= 5) {

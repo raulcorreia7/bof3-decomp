@@ -13,7 +13,7 @@ MATCH void Battle_StartCommands(void) {
     Battle_BuildCommandOrder();
     g_Battle.command_count = index;
     if (g_Battle.flags & BATTLE_STATE_COMMAND_ARMED) {
-        func_801DD29C();
+        Battle_QueueAttackCommands();
         g_Battle.phase.mode = BATTLE_MODE_TURN_SETUP;
         return;
     }
@@ -162,11 +162,11 @@ MATCH void Battle_UpdateCommandPanel(void) {
 
 /* func_801D22E8 */
 MATCH void Battle_ShrinkCommandPanel(void) {
-    u8 value;
+    u8 width;
 
-    value = g_Battle.panel_widths[g_Battle.panel_slot];
-    if (value != 0) {
-        g_Battle.panel_widths[g_Battle.panel_slot] = value - 2;
+    width = g_Battle.panel_widths[g_Battle.panel_slot];
+    if (width != 0) {
+        g_Battle.panel_widths[g_Battle.panel_slot] = width - 2;
     } else {
         g_Battle.phase.sub_step += 1;
     }
@@ -204,11 +204,11 @@ MATCH void Battle_DrawEntrances(void) {
 
 /* func_801D2480 */
 MATCH void Battle_GrowCommandPanel(void) {
-    u8 value;
+    u8 width;
 
-    value = g_Battle.panel_widths[g_Battle.panel_slot];
-    if (value < 8u) {
-        g_Battle.panel_widths[g_Battle.panel_slot] = value + 4;
+    width = g_Battle.panel_widths[g_Battle.panel_slot];
+    if (width < 8u) {
+        g_Battle.panel_widths[g_Battle.panel_slot] = width + 4;
     } else {
         g_Battle.phase.step     = 2;
         g_Battle.phase.sub_step = 0;
@@ -217,7 +217,7 @@ MATCH void Battle_GrowCommandPanel(void) {
 
 /* func_801D24D4 */
 MATCH void Battle_RunCommand(void) {
-    func_801DD800();
+    Battle_UpdateBlink();
     g_BattleRunCommandStepHandlers[g_Battle.phase.sub_step]();
 }
 

@@ -91,7 +91,8 @@ MATCH static void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s
 static s32  Char_GetExpForLevel(s32 character, s32 level);
 static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
 
-MATCH static void func_801D4158(s16 x, s16 y, u8 index, u8 flag) {
+/* func_801D4158 */
+MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag) {
     Character* character;
     s16        label_x;
     s32        text_x;

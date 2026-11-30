@@ -129,8 +129,8 @@ MATCH static void Menu_DrawConfigLabels(u16 x, s32 y, s32 group, s32 selected, s
     u8          flag;
     s16         i;
 
-    label = &D_801ECD24[D_801ECDAC[group & BYTE_MASK]];
-    for (i = 0; i < D_801ECDB4[group & BYTE_MASK]; label++, i++) {
+    label = &g_MenuConfigLabels[g_MenuConfigGroupFirstLabels[group & BYTE_MASK]];
+    for (i = 0; i < g_MenuConfigGroupLabelCounts[group & BYTE_MASK]; label++, i++) {
         flag = ((selected & BYTE_MASK) == i) * 2;
         if ((selected & BYTE_MASK) == i && mode == 3) {
             UI_TextDraw(x + (s8)label->offset_x - label->length * 4 + 116, y - 2, flag, label->length, label->text);

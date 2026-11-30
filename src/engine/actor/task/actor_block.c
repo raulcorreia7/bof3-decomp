@@ -16,7 +16,7 @@ MATCH void Actor_BlockStart(void) {
     Actor* counter;
 
     SELF(Actor)->direction = FACING_UP;
-    SYS_InitScratchpad((u8*)(((AreaLoad*)g_AreaLoads[g_GameAreaId])->def_rows + (SELF(Actor)->param.unk_0B * 8)));
+    SYS_InitScratchpad((u8*)(((AreaLoad*)g_AreaLoads[g_GameAreaId])->def_rows + (SELF(Actor)->param.value * 8)));
     record                          = SELF(Actor);
     record->tint.steps.delta.r      = -0x80;
     other                           = SELF(Actor);
@@ -29,9 +29,9 @@ MATCH void Actor_BlockStart(void) {
     work->vel.z                     = 0;
     work->timer                     = 0;
     Actor_BlockClaimCells();
-    SELF(Actor)->param.unk_0B = 0U;
-    counter                   = SELF(Actor);
-    counter->header.mode      = (counter->header.mode + 1);
+    SELF(Actor)->param.value = 0U;
+    counter                  = SELF(Actor);
+    counter->header.mode     = (counter->header.mode + 1);
     Actor_ProjectForDraw();
 }
 
@@ -52,7 +52,7 @@ MATCH void Actor_BlockWait(void) {
             Actor_BlockReleaseCells();
             goto block_9;
         }
-        if (SELF(Actor)->param.unk_0B != 0) {
+        if (SELF(Actor)->param.value != 0) {
             SELF(Actor)->direction = g_Game.members[0].facing;
             SELF(Actor)->vel.x     = g_FacingOffsets[SELF(Actor)->direction].x * 2;
             SELF(Actor)->vel.y     = g_FacingOffsets[SELF(Actor)->direction].y * 2;
@@ -114,8 +114,8 @@ MATCH void Actor_BlockSlide(void) {
             }
         }
         Actor_BlockClaimCells();
-        SELF(Actor)->param.unk_0B = 0;
-        SELF(Actor)->header.mode  = ACTOR_BLOCK_MODE_WAIT;
+        SELF(Actor)->param.value = 0;
+        SELF(Actor)->header.mode = ACTOR_BLOCK_MODE_WAIT;
     }
     Actor_ProjectForDraw();
 }
@@ -123,10 +123,10 @@ MATCH void Actor_BlockSlide(void) {
 /* func_8019CFCC */
 /* Spins the shards and puffs of a broken block until the timer ends, then clears the actor. */
 MATCH void Actor_BlockShatter(void) {
-    u8 value;
+    u8 timer_left;
 
-    ACTOR_COUNT_DOWN(SELF(Actor), value, timer);
-    if ((value & BYTE_MASK) == 0) {
+    ACTOR_COUNT_DOWN(SELF(Actor), timer_left, timer);
+    if ((timer_left & BYTE_MASK) == 0) {
         if (LOHU(g_GameAreaId) == AREA_ID_CONTAINER_YARD) {
             SYS_SetFlag(g_SceneEventFlags, 68);
         }
@@ -192,10 +192,10 @@ MATCH bool Actor_BlockIsPathBlocked(s32 point_x, s32 point_y) {
 /* func_8019D20C */
 /* Returns whether one map cell code stops the block. */
 MATCH s32 Actor_BlockIsCellSolid(s16 map_x, s16 map_y) {
-    s32 value = Area_CellGetCode(map_x, map_y);
-    s32 low   = value & BYTE_MASK;
+    s32 code     = Area_CellGetCode(map_x, map_y);
+    s32 low_code = code & BYTE_MASK;
 
-    if (low != 0 && low != 0xC0 && (value & 0xF0) != 0x80 && (value & 0xF0) != 0xA0 && low != 0x20) {
+    if (low_code != 0 && low_code != 0xC0 && (code & 0xF0) != 0x80 && (code & 0xF0) != 0xA0 && low_code != 0x20) {
         return 1;
     }
     return 0;

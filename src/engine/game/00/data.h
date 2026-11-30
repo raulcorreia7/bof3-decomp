@@ -48,7 +48,7 @@ typedef struct WorldMapBattlefield {
     u16 context;
 } WorldMapBattlefield;
 
-/* The ten rows fill the 40 bytes of D_801CD224. */
+/* The ten rows fill the 40 bytes of g_WorldMapBattlefields. */
 ASSERT_SIZE(WorldMapBattlefield, 0x4);
 
 /* Byte views of two typed tables. */
@@ -121,9 +121,12 @@ extern AreaActionCallback   g_AreaActions[11];
 extern u8*                  g_ItemCategoryIds[5];
 extern u8*                  g_ItemCategoryCounts[5];
 extern ShopStock            g_GameShopStock[SHOP_COUNT];
-extern UvRect               D_801CCE84[62];
-extern UvRect               D_801CCF7C[53];
-extern WorldMapBattlefields D_801CD224;
+/* D_801CCE84 */
+extern UvRect               g_UISpriteRects896[62];
+/* D_801CCF7C */
+extern UvRect               g_UISpriteRects832[53];
+/* D_801CD224 */
+extern WorldMapBattlefields g_WorldMapBattlefields;
 #define WORLD_MAP_DESTINATION_COUNT 10
 extern WorldMapDestination D_801CD24C[WORLD_MAP_DESTINATION_COUNT];
 extern SlotSource          D_801CD4AC[5];
@@ -133,12 +136,14 @@ extern Step2               s_EncounterSpawnOffsets[ENCOUNTER_SPAWN_OFFSET_COUNT]
 extern Offset2             s_EncounterEnemyOffsets[36];
 /* D_801CD740 */
 extern Offset2             s_EncounterOriginNudges[6];
-extern Pos2                D_801CD778[5];
+/* D_801CD778 */
+extern Pos2                g_CameraEncounterOffsets[5];
 extern PartySlot           D_801CD944[3];
 
 /* func_801A17A0 */
 s32 Actor_StartMessage(ScriptState* entry_record);
 u16 func_801ACE9C(s32 index);
-s8  func_801A79A4(s32 handler_x, s32 handler_y);
+/* func_801A79A4 */
+s8  Area_TestStepHooks(s32 handler_x, s32 handler_y);
 
 #endif

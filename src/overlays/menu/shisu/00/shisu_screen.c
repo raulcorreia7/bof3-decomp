@@ -321,13 +321,13 @@ MATCH static void Menu_RunShisuStep2Sub2(void) {
 /* func_801D18E4 */
 MATCH static void Menu_SetState(void) {
     u8* count;
-    u8  value;
+    u8  state;
 
     count                  = &g_MenuStep.state;
-    value                  = *count;
+    state                  = *count;
     D_801DA0C0.header.mode = 2;
     D_801DA048.header.mode = 2;
-    *count                 = value + 1;
+    *count                 = state + 1;
 }
 
 MATCH static void func_801D1910(void) {
@@ -603,7 +603,7 @@ NON_MATCHING void func_801D2308(void* record) {
     Actor_BuildTransformMatrix(&m);
     SetRotMatrix(&m);
     SetTransMatrix(&m);
-    if (SELF(Actor)->unk_48 == 0) {
+    if (SELF(Actor)->scale_flag == 0) {
         normal.vx = normal.vy = normal.vz = SELF(Actor)->scale.x;
         ScaleMatrix(&m, &normal);
     }
@@ -688,7 +688,7 @@ MATCH static void Shisu_InitModels(void) {
     D_801DA09C             = *record_cell;
     D_801DA098             = D_801DA09C[1];
     D_801DA048.header.mode = 0;
-    D_801DA048.unk_48      = 0;
+    D_801DA048.scale_flag  = 0;
     D_801DA048.scale.x     = 0x1000;
     D_801DA048.angle.x     = 0;
     D_801DA048.angle.y     = 0;
@@ -703,7 +703,7 @@ MATCH static void Shisu_InitModels(void) {
     D_801DA114             = *record_cell + 2;
     D_801DA110             = D_801DA114[1];
     D_801DA0C0.header.mode = 0;
-    D_801DA0C0.unk_48      = 0;
+    D_801DA0C0.scale_flag  = 0;
     D_801DA0C0.scale.x     = 0x1000;
     D_801DA0C0.angle.x     = 0;
     D_801DA0C0.angle.y     = 0;

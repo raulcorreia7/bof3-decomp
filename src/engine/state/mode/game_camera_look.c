@@ -57,7 +57,7 @@ MATCH void Game_ReturnFromBattle(void) {
 
 MATCH void Game_CameraLookUpdate(void) {
     if (g_GameEntrySubstate == 0) {
-        func_80198F1C();
+        Game_CameraOrbitByPad();
     } else {
         Game_CameraLookEnd();
     }
@@ -65,7 +65,7 @@ MATCH void Game_CameraLookUpdate(void) {
 }
 
 MATCH static void func_801981B4(void) {
-    func_80198F1C();
+    Game_CameraOrbitByPad();
 }
 
 /* func_801981D4 */

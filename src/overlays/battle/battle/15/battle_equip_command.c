@@ -792,13 +792,13 @@ MATCH static void Battle_InitEquipUsePanel(void) {
 MATCH void Battle_ClearMenuPanels(void) {
     u8  i;
     u8* base;
-    u8* ptr;
+    u8* panel;
 
     i    = 0x10;
     base = (u8*)g_UIPanelTasks;
     do {
-        ptr              = (u8*)(i * 0x24u + (u32)base);
-        g_UIPanelCurrent = (MenuPanelTask*)ptr;
+        panel            = (u8*)(i * 0x24u + (u32)base);
+        g_UIPanelCurrent = (MenuPanelTask*)panel;
         i += 1;
         UI_PanelClear();
     } while (i < 20);

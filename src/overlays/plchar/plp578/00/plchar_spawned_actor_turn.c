@@ -15,10 +15,10 @@ MATCH static void PlChar_RunSpawnedActorTurnMode(void) {
 
 /* func_801CFA30 */
 MATCH static void PlChar_RunCharacterRouteMode(void) {
-    g_PlCharRouteModeHandlers[SELF(Actor)->unk_2C]();
+    g_PlCharRouteModeHandlers[SELF(Actor)->script_section]();
 }
 
 /* func_801CFA74 */
 MATCH static void PlChar_RunCharacterMode(void) {
-    g_PlCharCharacterModeHandlers[SELF(Actor)->unk_2C]();
+    g_PlCharCharacterModeHandlers[SELF(Actor)->script_section]();
 }

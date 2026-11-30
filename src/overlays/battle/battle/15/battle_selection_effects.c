@@ -22,7 +22,7 @@ MATCH void Battle_AllocActionEffect(u16 selection, u32 payload) {
     u32 slot;
 
     g_Battle.action_id                   = selection;
-    steps                                = D_800B6AB0[(selection >> 8) & BYTE_MASK];
+    steps                                = g_BattleItemSelectionRows[(selection >> 8) & BYTE_MASK];
     slot                                 = Battle_AllocEffect(2, steps[selection & BYTE_MASK]) & BYTE_MASK;
     g_BattleEffects[slot].target.address = payload;
 }
@@ -34,7 +34,7 @@ MATCH void func_800AE2D4(u32 selection) {
     u8*           row;
     u16           value;
 
-    row   = D_800B6AB0[(selection >> 8) & BYTE_MASK];
+    row   = g_BattleItemSelectionRows[(selection >> 8) & BYTE_MASK];
     value = g_BattleSelections[row[selection & BYTE_MASK]].id;
     if (value != 0xFFFF) {
         EMI_ArchiveLoad(value);

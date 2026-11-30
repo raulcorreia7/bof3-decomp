@@ -1,5 +1,5 @@
 /* Every change must verify every member. */
-/* func_801D31B0 (bate), func_801D8C58 (shop), func_801DC150 (start) */
+/* Menu_DrawExpWindow in bate (func_801D31B0), shop (func_801D8C58), start (func_801DC150) */
 #define MENU_DRAW_EXPERIENCE_WINDOW(exp_caption, next_caption, sprites)                                                                                                                     \
     {                                                                                                                                                                                       \
         Character* character;                                                                                                                                                               \

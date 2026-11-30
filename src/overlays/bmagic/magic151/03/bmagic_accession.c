@@ -145,12 +145,12 @@ MATCH static void BMagic_AccessionGlowStart(void) {
 /* func_801F1D28 */
 MATCH static void BMagic_AccessionGlowGrow(void) {
     PartyMember* member;
-    s32          value;
+    s32          size;
 
     member          = SELF(PartyMember);
-    value           = member->work[2] + 0x80;
-    member->work[2] = value;
-    if (value == 0x400) {
+    size            = member->work[2] + 0x80;
+    member->work[2] = size;
+    if (size == 0x400) {
         member->header.step++;
     }
 }

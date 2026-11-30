@@ -277,7 +277,7 @@ MATCH static void Scene_Scenario15DissolveSpawnCopy(void) {
         parent = SELF(Actor);
         g_Self = actor;
         if (actor->active_flags & 1) {
-            if (actor->unk_2C == 0) {
+            if (actor->script_section == 0) {
                 Script_Begin(0x4D, 0x1C);
                 SELF(Actor)->mirror = 0;
             } else {
@@ -346,7 +346,7 @@ MATCH static void Scene_Scenario15DissolveScatterDots(void) {
         }
 
         dot->active = order[j++];
-        if (SELF(Actor)->param.unk_0B == 0) {
+        if (SELF(Actor)->param.value == 0) {
             dot->dx = RANDOM_MASK(0x1F) - 16;
             dot->dy = RANDOM_MASK(0x1F) - 16;
         } else {
@@ -428,12 +428,12 @@ MATCH static void Scene_Scenario15RingRun(void) {
 MATCH static void Scene_Scenario15RingStart(void) {
     Actor* work;
 
-    work         = SELF(Actor);
-    work->timer  = 20;
-    work->vel.x  = 0;
-    work->vel.y  = 0;
-    work->unk_18 = 0;
-    work->unk_1C = 0;
+    work          = SELF(Actor);
+    work->timer   = 20;
+    work->vel.x   = 0;
+    work->vel.y   = 0;
+    work->vars[0] = 0;
+    work->vars[1] = 0;
     SELF(Actor)->header.mode++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
 }
@@ -444,10 +444,10 @@ MATCH static void Scene_Scenario15RingGrow(void) {
     u8     timer;
 
     work = SELF(Actor);
-    work->unk_18 += 0x200;
-    work->unk_1C += 0x100;
-    work->vel.x += work->unk_18;
-    work->vel.y += work->unk_1C;
+    work->vars[0] += 0x200;
+    work->vars[1] += 0x100;
+    work->vel.x += work->vars[0];
+    work->vel.y += work->vars[1];
     Scene_Scenario15RingDrawRing(&work->pos.x.fixed, work->vel.x, work->vel.y);
     timer              = SELF(Actor)->timer - 1;
     SELF(Actor)->timer = timer;
@@ -466,17 +466,17 @@ MATCH static void Scene_Scenario15RingRewind(void) {
     s32*   pairs;
     u8     i;
 
-    work         = SELF(Actor);
-    work->vel.x  = 0;
-    work->vel.y  = 0;
-    work->unk_18 = 0;
-    work->unk_1C = 0;
-    actor        = work;
+    work          = SELF(Actor);
+    work->vel.x   = 0;
+    work->vel.y   = 0;
+    work->vars[0] = 0;
+    work->vars[1] = 0;
+    actor         = work;
     for (i = 0; i < 20; i++) {
-        actor->unk_18 += 0x100;
-        actor->unk_1C += 0x200;
-        actor->vel.x += actor->unk_18;
-        actor->vel.y += actor->unk_1C;
+        actor->vars[0] += 0x100;
+        actor->vars[1] += 0x200;
+        actor->vel.x += actor->vars[0];
+        actor->vel.y += actor->vars[1];
     }
     arm        = SELF(Actor);
     arm->timer = 20;
@@ -499,10 +499,10 @@ MATCH static void Scene_Scenario15RingShrink(void) {
     work2        = SELF(Actor);
     timer        = work2->timer - 1;
     work2->timer = timer;
-    work2->vel.x += work2->unk_18;
-    work2->vel.y += work2->unk_1C;
-    work2->unk_18 -= 0x100;
-    work2->unk_1C -= 0x200;
+    work2->vel.x += work2->vars[0];
+    work2->vel.y += work2->vars[1];
+    work2->vars[0] -= 0x100;
+    work2->vars[1] -= 0x200;
     if (timer == 0) {
         Actor_Clear();
     }

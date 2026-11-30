@@ -70,15 +70,15 @@ MATCH void BMagic_DrainOrbASink(void) {
 /* func_801EEF34 */
 MATCH static void BMagic_DrainOrbARun(void) {
     u8 count;
-    u8 value;
+    u8 timer;
 
     count = SELF(PartyMember)->arg.count;
     if ((count & BYTE_MASK) != 0x20) {
         SELF(PartyMember)->arg.count = count + 1;
     }
-    value                    = SELF(PartyMember)->timer - 1;
-    SELF(PartyMember)->timer = value;
-    if ((value & BYTE_MASK) == 0x30) {
+    timer                    = SELF(PartyMember)->timer - 1;
+    SELF(PartyMember)->timer = timer;
+    if ((timer & BYTE_MASK) == 0x30) {
         SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->header.step += 1;
     }
@@ -154,15 +154,15 @@ MATCH static void BMagic_DrainOrbBDrop(void) {
 /* func_801EF23C */
 MATCH static void BMagic_DrainOrbBRun(void) {
     u8 count;
-    u8 value;
+    u8 timer;
 
     count = SELF(PartyMember)->arg.count;
     if (count != 0) {
         SELF(PartyMember)->arg.count = count - 1;
     }
-    value                    = SELF(PartyMember)->timer + 1;
-    SELF(PartyMember)->timer = value;
-    if ((value & BYTE_MASK) == 0x80) {
+    timer                    = SELF(PartyMember)->timer + 1;
+    SELF(PartyMember)->timer = timer;
+    if ((timer & BYTE_MASK) == 0x80) {
         SELF(PartyMember)->arg.count = 0x20;
         SELF(PartyMember)->header.step += 1;
     }

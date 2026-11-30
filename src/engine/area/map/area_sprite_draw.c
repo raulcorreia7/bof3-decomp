@@ -23,7 +23,7 @@ MATCH void Area_DrawObjectSprite(void) {
     if (SELF(Actor)->header.flags & ACTOR_FLAG_HIDDEN) {
         return;
     }
-    if (!(SELF(Actor)->active_flags & 0x80) && SELF(Actor)->unk_48 == 1) {
+    if (!(SELF(Actor)->active_flags & 0x80) && SELF(Actor)->scale_flag == 1) {
         if (SELF(Actor)->unk_60 == 0) {
             SELF(Actor)->scale.x = 0;
             SELF(Actor)->scale.y = 0;
@@ -58,13 +58,13 @@ MATCH void Area_DrawObjectSprite(void) {
         if (SELF(Actor)->mirror != 0) {
             mode |= 2;
         }
-        if (SELF(Actor)->unk_48 != 0) {
+        if (SELF(Actor)->scale_flag != 0) {
             mode |= 4;
         }
         if (mode == 0 || mode == 3) {
             Area_DrawSpriteCell(mode, cell, clut);
         } else {
-            if (SELF(Actor)->unk_48 != 0) {
+            if (SELF(Actor)->scale_flag != 0) {
                 clip_x = (u32)(SELF(Actor)->scale.x + 0x1E000) > 0x3C000;
                 clip_y = (u32)(SELF(Actor)->scale.y + 0x1E000) > 0x3C000;
             } else {
@@ -274,7 +274,7 @@ NON_MATCHING void Area_AddGridActor(void) {
     key += col;
 
     zero  = (COORD_FRAC(SELF(Actor)->pos.x) == 0);
-    table = &g_SpriteCellRotations[SELF(Actor)->unk_2B * 3];
+    table = &g_SpriteCellRotations[SELF(Actor)->rotation * 3];
     if (COORD_FRAC(SELF(Actor)->pos.y) == 0) {
         ptr = table + 1 + zero;
     } else {
@@ -285,14 +285,14 @@ NON_MATCHING void Area_AddGridActor(void) {
     } else {
         sum = key + *ptr;
     }
-    work->unk_32 = sum;
-    task         = SELF(Actor);
-    if ((u16)task->unk_32 >= 0x37) {
+    work->sort_key = sum;
+    task           = SELF(Actor);
+    if ((u16)task->sort_key >= 0x37) {
         task->header.flags |= ACTOR_FLAG_OFFSCREEN;
         return;
     }
-    sort         = (u16)task->unk_32 << 8;
-    task->unk_32 = sort;
+    sort           = (u16)task->sort_key << 8;
+    task->sort_key = sort;
     if (g_AreaDrawMode == GFX_LAYER_BATTLE_SCENE) {
         if (D_8014933F != 0) {
             sort |= (task->pos.x.fixed >> 15) & BYTE_MASK;
@@ -302,7 +302,7 @@ NON_MATCHING void Area_AddGridActor(void) {
     } else {
         sort |= (((u16)COORD_INT(task->pos.z) >> 5) & BYTE_MASK) ^ 0x80;
     }
-    task->unk_32 = sort;
+    task->sort_key = sort;
     Actor_ReadValue();
 
     setVector(&vec, (SELF(Actor)->pos.x.fixed >> 9) - 0x4000, (SELF(Actor)->pos.y.fixed >> 9) - 0x4000, -COORD_INT(SELF(Actor)->pos.z) / 2);
@@ -328,12 +328,12 @@ MATCH void Area_AddActor(void) {
     u32    index;
     Actor* work;
 
-    byte  = D_8014832C;
+    byte  = g_AreaDrawActorCount;
     index = byte;
     if (index < 30) {
-        work              = SELF(Actor);
-        D_8014832C        = byte + 1;
-        D_80148214[index] = work;
+        work                    = SELF(Actor);
+        g_AreaDrawActorCount    = byte + 1;
+        g_AreaDrawActors[index] = work;
         if (work->header.flags & ACTOR_FLAG_SELECTION_EFFECT) {
             func_80161454(index);
         }

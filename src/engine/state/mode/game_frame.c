@@ -8,7 +8,7 @@ MATCH void Game_RunSceneFrame(void) {
     func_80167910();
     Area_UpdateParty();
     Area_QueuePartyDraw();
-    func_80167E00();
+    Area_AssignDrawLayers();
     Actor_DispatchAll();
     Actor_PaletteFadesApply();
     Area_SceneDraw();

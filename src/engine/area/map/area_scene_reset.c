@@ -73,7 +73,7 @@ MATCH void func_80167910(void) {
     poly->v3    = poly->v1;
     poly->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y);
     poly->clut  = getClut(32, 480);
-    if (!(SELF(Actor)->param.unk_0B & 0x1)) {
+    if (!(SELF(Actor)->param.value & 0x1)) {
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(POLY_FT4));
     } else {
         GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_FT4));
@@ -85,7 +85,7 @@ MATCH void func_80167910(void) {
     Camera_SetModelMatrix(&axis, &mtx);
     mode = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 896, 256);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, mode, NULL);
-    if (!(SELF(Actor)->param.unk_0B & 0x1)) {
+    if (!(SELF(Actor)->param.value & 0x1)) {
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
     } else {
         GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(DR_MODE));
@@ -113,7 +113,7 @@ MATCH void func_80167910(void) {
         setRGB0(prim, 0x80, 0x80, 0x80);
         setRGB1(prim, 0, 0, 0);
         setRGB2(prim, 0, 0, 0);
-        if (!(SELF(Actor)->param.unk_0B & 0x1)) {
+        if (!(SELF(Actor)->param.value & 0x1)) {
             Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(POLY_G3));
         } else {
             GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_G3));
@@ -125,7 +125,8 @@ MATCH void func_80167910(void) {
 /* Steps the 30 field actor slots: when the selected slot is live it refreshes its state byte and runs the type-10 step, or looks its scene up in the loaded scene table and D_80183A70 and runs the type step only on a listed scene. */
 #define SCENE_SLOTS ((AreaActorDef*)g_SceneActorDefs)
 
-MATCH void func_80167E00(void) {
+/* func_80167E00 */
+MATCH void Area_AssignDrawLayers(void) {
     u8 i;
     u8 slot;
     u8 j;
@@ -149,7 +150,7 @@ MATCH void func_80167E00(void) {
             continue;
         }
         for (slot = 0; slot < MEM(u8, SCENE_TABLE_BASE); slot++) {
-            if (SCENE_SLOTS[slot].script_section == SELF(Actor)->unk_2C) {
+            if (SCENE_SLOTS[slot].script_section == SELF(Actor)->script_section) {
                 break;
             }
         }

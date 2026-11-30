@@ -248,13 +248,13 @@ MATCH static void Area_TeepoBurstFlash(void) {
     if (scratch->timer != 0) {
         return;
     }
-    cell_2          = SELF(Actor);
-    scratch         = (Actor*)cell_2;
-    scratch->unk_32 = 0x140;
-    scratch->timer  = 16;
-    check           = SELF(Actor);
-    scratch->vel.x  = 256;
-    scratch->vel.y  = 256;
+    cell_2            = SELF(Actor);
+    scratch           = (Actor*)cell_2;
+    scratch->sort_key = 0x140;
+    scratch->timer    = 16;
+    check             = SELF(Actor);
+    scratch->vel.x    = 256;
+    scratch->vel.y    = 256;
     check->header.mode++;
     g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
 }
@@ -278,7 +278,7 @@ MATCH static void Area_TeepoBurstRise(void) {
     work->screen_x = screen.vx;
     work->screen_y = screen.vy;
     work->vel.y -= 16;
-    Area_TeepoDrawBurst((s16)work->screen_x, work->screen_y, (s16)work->unk_32, (s16)work->vel.x, (s16)work->vel.y);
+    Area_TeepoDrawBurst((s16)work->screen_x, work->screen_y, (s16)work->sort_key, (s16)work->vel.x, (s16)work->vel.y);
     ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
     if (!(remaining & BYTE_MASK)) {
         SELF(Actor)->timer = 16;
@@ -305,8 +305,8 @@ MATCH static void Area_TeepoBurstFall(void) {
     work->screen_x = screen.vx;
     work->screen_y = screen.vy;
     work->vel.x -= 16;
-    work->unk_32 -= 20;
-    Area_TeepoDrawBurst((s16)work->screen_x, work->screen_y, (s16)work->unk_32, (s16)work->vel.x, (s16)work->vel.y);
+    work->sort_key -= 20;
+    Area_TeepoDrawBurst((s16)work->screen_x, work->screen_y, (s16)work->sort_key, (s16)work->vel.x, (s16)work->vel.y);
     ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
     if (!(remaining & BYTE_MASK)) {
         Actor_Clear();

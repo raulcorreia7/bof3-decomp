@@ -35,7 +35,7 @@ found:
 
     first                         = SELF(Actor);
     masked                        = index & BYTE_MASK;
-    first->unk_2C                 = masked;
+    first->script_section         = masked;
     value                         = MEM(s32, 0x8003B800u + masked * 4);
     first->active_flags           = 1;
     next                          = SELF(u8) + 0x27u;
@@ -45,13 +45,13 @@ found:
     SELF(Actor)->palette_8bit     = PALETTE_TYPE_CELLS_2;
     SELF(Actor)->sheet_page       = 5;
     SELF(Actor)->sheet_row        = (slot * 0x50);
-    SELF(Actor)->unk_2B           = D_80181B1C[key];
+    SELF(Actor)->rotation         = D_80181B1C[key];
     work                          = SELF(Actor);
     work->draw_layer              = g_AreaDrawMode;
     value                         = FIELD(s32, work, 0x70u) & ~0xFF;
     FIELD(s32, work, 0x70u)       = value;
     next_5d                       = SELF(Actor);
-    FIELD(s32, work, 0x70u)       = value | (work->unk_2B != 0);
+    FIELD(s32, work, 0x70u)       = value | (work->rotation != 0);
     next_5d->tint.bytes.rgb.r     = 0;
     SELF(Actor)->tint.bytes.rgb.g = 0;
     SELF(Actor)->tint.bytes.rgb.b = 0;
@@ -76,7 +76,7 @@ MATCH void Party_BattlersBuild(u32 order) {
         entry_table           = g_PartyFieldOrder;
         SELF(Actor)->work[2]  = i;
         ((void (*)(u8, u8))Party_MemberLoadSprite)(*((entry_table + ((order & BYTE_MASK) * 3)) + i), i);
-        SELF(Actor)->unk_48               = 0;
+        SELF(Actor)->scale_flag           = 0;
         SELF(Actor)->scale.x              = 65536;
         SELF(Actor)->scale.y              = 65536;
         type                              = g_CharSlot[*((entry_table + ((order & BYTE_MASK) * 3)) + i)];

@@ -365,48 +365,35 @@ loop:
     }
 }
 
-#ifdef NON_MATCHING
-NON_MATCHING void func_801F656C(void) {
-    u8* base;
-    s32 col;
-    s32 row;
-    s16 y;
-    s32 v;
-    u8  index;
-    u8  pending;
-    u8  next;
+/* func_801F656C */
+MATCH void Area_BuildMinimap(void) {
+    u8*  cursor;
+    u16* header;
+    s32  col;
+    s32  row;
 
-    base                         = MEM_PTR(u8, AREA_CODE_BASE + 4);
-    row                          = 13;
-    MEM(u16, AREA_CODE_BASE)     = 20;
-    MEM(u16, AREA_CODE_BASE + 2) = 68;
-    do {
-        col = 5;
-        y   = row;
-        do {
-            v     = func_801F66D0(col, y);
-            *base = v | (func_801F66D0(col + 1, y) << 4);
-            col += 2;
-            base++;
-        } while (col < 0x55);
-        row++;
-    } while (row < 0x52);
-    index                  = g_GfxTransferCount;
-    next                   = index + 1;
-    pending                = g_GfxPalettePending + 1;
-    D_80145A54[index]      = 0x380;
-    D_80145A54[index + 20] = 0x100;
-    (&D_80145A04)[index]   = AREA_CODE_BASE;
-    D_800396C0[0]          = 0xFE10;
-    D_800396C0[1]          = 0xDC00;
-    D_800396C0[2]          = 0x8908;
-    g_GfxTransferCount     = next;
-    D_800396C0[3]          = 0x85F;
-    g_GfxPalettePending    = pending;
+    cursor  = MEM_PTR(u8, AREA_CODE_BASE);
+    header  = (u16*)cursor;
+    *header = 20;
+    cursor += 2;
+    header  = (u16*)cursor;
+    *header = 68;
+    cursor += 2;
+    for (row = 13; row < 0x52; row++) {
+        for (col = 5; col < 0x55; col += 2) {
+            *cursor++ = func_801F66D0(col, row) | (func_801F66D0(col + 1, row) << 4);
+        }
+    }
+    D_80145A54[g_GfxTransferCount]      = 0x380;
+    D_80145A54[g_GfxTransferCount + 20] = 0x100;
+    (&D_80145A04)[g_GfxTransferCount]   = AREA_CODE_BASE;
+    g_GfxTransferCount++;
+    D_800396C0[0] = 0xFE10;
+    D_800396C0[1] = 0xDC00;
+    D_800396C0[2] = 0x8908;
+    D_800396C0[3] = 0x85F;
+    g_GfxPalettePending++;
 }
-#else
-INCLUDE_ASM(func_801F656C);
-#endif
 
 MATCH static s32 func_801F66D0(s16 cell_x, s16 cell_y) {
     switch (Area_CellGetCode(cell_x, cell_y) & BYTE_MASK) {

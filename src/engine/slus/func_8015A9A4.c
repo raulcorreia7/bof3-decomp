@@ -36,19 +36,19 @@ NON_MATCHING void func_8015A9A4(void) {
     if (COORD_FRAC(SELF(Actor)->pos.y) == 0) {
         key = sum;
     }
-    actor         = SELF(Actor);
-    task->unk_32  = key;
-    key           = (actor->unk_32 + (s8)((u8*)actor->range_54.table)[1]) << 8;
-    actor->unk_32 = key;
+    actor           = SELF(Actor);
+    task->sort_key  = key;
+    key             = (actor->sort_key + (s8)((u8*)actor->range_54.table)[1]) << 8;
+    actor->sort_key = key;
     if (g_AreaDrawMode == GFX_LAYER_BATTLE_SCENE) {
         if (D_8014933F != 0) {
-            sum           = actor->pos.x.fixed >> 15;
-            actor->unk_32 = key | (sum & BYTE_MASK);
+            sum             = actor->pos.x.fixed >> 15;
+            actor->sort_key = key | (sum & BYTE_MASK);
         } else {
-            actor->unk_32 = key | ((actor->pos.y.fixed >> 15) & BYTE_MASK);
+            actor->sort_key = key | ((actor->pos.y.fixed >> 15) & BYTE_MASK);
         }
     } else {
-        actor->unk_32 = key | ((((u16)COORD_INT(actor->pos.z) >> 5) & BYTE_MASK) ^ 0x80);
+        actor->sort_key = key | ((((u16)COORD_INT(actor->pos.z) >> 5) & BYTE_MASK) ^ 0x80);
     }
     if (!(((u8*)SELF(Actor)->range_54.table)[3] & 0x10)) {
         Actor_ReadValue();

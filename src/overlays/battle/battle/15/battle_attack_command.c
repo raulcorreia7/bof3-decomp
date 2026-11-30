@@ -19,13 +19,13 @@ MATCH void Battle_RunAttackCommandMode(void) {
 
 /* func_80096B24 */
 MATCH static void Battle_StartAttackTarget(void) {
-    u8 value;
+    u8 ui_state;
 
     g_BattleActorTurn->command.target = Battle_TargetNext(3);
-    value                             = g_BattleUIState;
+    ui_state                          = g_BattleUIState;
     g_Battle.selection_latch          = 1;
     g_InputRepeatButtons              = 0;
-    g_Battle.ui_mode                  = value + 1;
+    g_Battle.ui_mode                  = ui_state + 1;
 }
 
 /* func_80096B7C */

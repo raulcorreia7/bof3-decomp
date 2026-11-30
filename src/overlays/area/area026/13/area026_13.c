@@ -26,16 +26,16 @@ MATCH static void Area_StartSpinEffect(void) {
     s32    v1;
     s32    v2;
 
-    work         = SELF(Actor);
-    v0           = work->pos.x.fixed;
-    v1           = work->pos.y.fixed;
-    v2           = work->pos.z.fixed;
-    work->timer  = 10;
-    work2        = SELF(Actor);
-    work->unk_1C = 0;
-    work->vel.x  = v0;
-    work->vel.y  = v1;
-    work->vel.z  = v2;
+    work          = SELF(Actor);
+    v0            = work->pos.x.fixed;
+    v1            = work->pos.y.fixed;
+    v2            = work->pos.z.fixed;
+    work->timer   = 10;
+    work2         = SELF(Actor);
+    work->vars[1] = 0;
+    work->vel.x   = v0;
+    work->vel.y   = v1;
+    work->vel.z   = v2;
     work2->header.mode++;
 }
 
@@ -49,9 +49,9 @@ MATCH static void Area_TurnSpinEffect(void) {
     u8     count;
 
     work = SELF(Actor);
-    func_801F2D5C(&work->vel.x, work->unk_1C);
+    func_801F2D5C(&work->vel.x, work->vars[1]);
     work2 = SELF(Actor);
-    work->unk_1C += 0x1199;
+    work->vars[1] += 0x1199;
     count        = (work2->timer - 1);
     work2->timer = count;
     if (count == 0) {
@@ -191,8 +191,8 @@ MATCH static void func_801F32B8(void) {
     selection = D_801F4CE0[index];
     result    = Actor_ClaimSlot(1, 0, selection, x, y);
     if ((u8)result != GAME_NONE) {
-        work               = SELF(Actor);
-        work->param.unk_0B = result;
+        work              = SELF(Actor);
+        work->param.value = result;
     }
 }
 

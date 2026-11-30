@@ -2,7 +2,7 @@
 
 #include "slus.h"
 
-/* Colour matrix, 16-byte copy block and the script handler table of the resident executable; the emi/etc/game/00 script interpreter indexes the handlers and its tail (D_801821C0). */
+/* Colour matrix, 16-byte copy block and the script handler table of the resident executable; the emi/etc/game/00 script interpreter indexes the handlers and its tail (g_ScriptFlowOperandHandlers). */
 
 const MATRIX D_8018214C = {
     {{3096, 0, 0}, {3096, 0, 0}, {3096, 0, 0}},

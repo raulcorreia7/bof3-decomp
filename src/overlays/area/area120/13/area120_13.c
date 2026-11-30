@@ -16,9 +16,9 @@ MATCH static void Area_GaistSparksStart(void) {
     Actor* actor;
 
     Area_GaistInitSparks();
-    actor          = SELF(Actor);
-    actor->work[3] = 0;
-    actor->unk_32  = 0x78;
+    actor           = SELF(Actor);
+    actor->work[3]  = 0;
+    actor->sort_key = 0x78;
     SELF(Actor)->header.mode++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));
 }
@@ -32,11 +32,11 @@ MATCH static void Area_GaistSparksGather(void) {
     Area_GaistAddSpark();
     Area_GaistAddSpark();
     Area_GaistRunSparks();
-    timer               = SELF(Actor)->unk_32 - 1;
-    SELF(Actor)->unk_32 = timer;
+    timer                 = SELF(Actor)->sort_key - 1;
+    SELF(Actor)->sort_key = timer;
     if (timer == 0) {
-        SELF(Actor)->work[3] = 1;
-        SELF(Actor)->unk_32  = 0x3C;
+        SELF(Actor)->work[3]  = 1;
+        SELF(Actor)->sort_key = 0x3C;
         SELF(Actor)->header.mode++;
     }
 }

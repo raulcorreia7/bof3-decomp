@@ -19,12 +19,12 @@ MATCH static void Area_DispatchMode_801F2C7C(void) {
 
 /* func_801F2CC0 */
 MATCH s32 Area_WyndiaBasementBeamStart(void) {
-    s32 value;
+    s32 ground_z;
 
     SELF(Actor)->pos.x.fixed = TO_COORD(10);
     SELF(Actor)->pos.y.fixed = TO_COORD(99);
-    value                    = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed));
-    SELF(Actor)->pos.z.fixed = value;
+    ground_z                 = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed));
+    SELF(Actor)->pos.z.fixed = ground_z;
     SELF(Actor)->header.mode++;
 }
 
@@ -49,11 +49,11 @@ MATCH static void Area_RunMode(void) {
 /* func_801F30B4 */
 MATCH static void Area_WyndiaBasementBeamPlace(void) {
     Actor* work;
-    s32    value;
+    s32    ground_z;
 
-    value             = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed));
+    ground_z          = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed));
     work              = SELF(Actor);
-    work->pos.z.fixed = value;
+    work->pos.z.fixed = ground_z;
     work->vel.z       = 0;
     work->gravity     = 0;
     work->header.mode++;
