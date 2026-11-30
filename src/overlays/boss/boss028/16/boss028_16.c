@@ -41,8 +41,9 @@ MATCH void func_800C1950(void) {
     }
 }
 
+/* Boss_DoNothing_800C1A08 */
 /* func_800C1A08 */
-MATCH void func_800C1A08(void) {
+MATCH void Boss_DoNothing_800C1A08(void) {
 }
 
 /* func_800C1A10 */

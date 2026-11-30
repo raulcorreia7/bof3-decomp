@@ -495,7 +495,8 @@ MATCH void func_801FC5FC(void) {
     SND_BGMResume(g_SndBGMId);
 }
 
-MATCH void func_801FC688(void) {
+/* func_801FC688 */
+MATCH void Scene_ModeIdle_801FC688(void) {
 }
 
 /* func_801FC690 */

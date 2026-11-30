@@ -145,8 +145,9 @@ MATCH void func_800C1D64(void) {
     g_Battle.target_selector = 4;
 }
 
+/* Boss_DoNothing_800C1D78 */
 /* func_800C1D78 */
-MATCH void func_800C1D78(void) {
+MATCH void Boss_DoNothing_800C1D78(void) {
 }
 
 /* func_800C1D80 */

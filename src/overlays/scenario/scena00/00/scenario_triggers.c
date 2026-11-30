@@ -319,7 +319,7 @@ MATCH void func_801FC3A0(void) {
 }
 
 /* The scenario entity-handler table, indexed by byte 0x7A of the entity record. */
-static SceneActorCallback s_SceneActorDispatch[] = {(SceneActorCallback)func_801FC810, (SceneActorCallback)Scene_ClearParty};
+static SceneActorCallback s_SceneActorDispatch[] = {(SceneActorCallback)Scene_ModeIdle_801FC810, (SceneActorCallback)Scene_ClearParty};
 
 /* func_801FC7D0. Not Scene_DispatchActor.h: that body reads the global g_SceneActorDispatch, and this table is file-local. */
 MATCH void Scene_DispatchActor(Actor* entity) {
@@ -331,7 +331,8 @@ MATCH void Scene_DispatchActor(Actor* entity) {
     handler(entity, g_SceneFlags);
 }
 
-MATCH void func_801FC810(void) {
+/* func_801FC810 */
+MATCH void Scene_ModeIdle_801FC810(void) {
 }
 
 /* Step trigger: entry_08 of the scenario, called by Area_IsStepBlocked with its handler_x (x >> 16 is compared with the column). */

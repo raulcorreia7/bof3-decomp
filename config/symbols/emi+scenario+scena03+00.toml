@@ -33,6 +33,7 @@ Scene_GenmelPart1Run = { addr = 0x801FA34C, type = "func", source = "scene mode 
 Scene_GenmelPart2Run = { addr = 0x801FABA8, type = "func", source = "scene mode 6 of the state_04 table, in the genmel unit" }
 Scene_DispatchActor = { addr = 0x801FC46C, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_WyndiaLowerBegin = { addr = 0x801FC4AC, type = "func", source = "trigger that sets the scene mode to 4 at step 0" }
+Scene_ModeIdle_801FC688 = { addr = 0x801FC688, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_GenmelPart2Begin = { addr = 0x801FC690, type = "func", source = "trigger that sets the scene mode to 6 at step 0" }
 Scene_Scenario3TestStepTrigger = { addr = 0x801FC704, type = "func", source = "Scenario 3's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_WyndiaLowerBeginAtStep5 = { addr = 0x801FC944, type = "func", source = "trigger that sets the scene mode to 4 at step 5" }

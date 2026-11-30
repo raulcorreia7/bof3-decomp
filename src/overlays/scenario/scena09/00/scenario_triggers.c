@@ -192,7 +192,8 @@ MATCH void Scene_ModeIdle_801FC5DC(void) {
 
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
-MATCH void func_801FC624(void) {
+/* func_801FC624 */
+MATCH void Scene_ModeIdle_801FC624(void) {
 }
 
 /* func_801FC62C */
@@ -265,7 +266,8 @@ MATCH void Scene_HiddenFactoryPart3BeginAtStep15(void) {
     g_ScenarioState.step     = 0xF;
 }
 
-MATCH void func_801FC870(void) {
+/* func_801FC870 */
+MATCH void Scene_ModeIdle_801FC870(void) {
 }
 
 /* func_801FC878 */

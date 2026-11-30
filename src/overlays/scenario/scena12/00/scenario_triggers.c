@@ -767,22 +767,28 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
-MATCH void func_801FC5B4(void) {
+/* func_801FC5B4 */
+MATCH void Scene_ModeIdle_801FC5B4(void) {
 }
 
-MATCH void func_801FC5BC(void) {
+/* func_801FC5BC */
+MATCH void Scene_ModeIdle_801FC5BC(void) {
 }
 
-MATCH void func_801FC5C4(void) {
+/* func_801FC5C4 */
+MATCH void Scene_ModeIdle_801FC5C4(void) {
 }
 
-MATCH void func_801FC5CC(void) {
+/* func_801FC5CC */
+MATCH void Scene_ModeIdle_801FC5CC(void) {
 }
 
-MATCH void func_801FC5D4(void) {
+/* func_801FC5D4 */
+MATCH void Scene_ModeIdle_801FC5D4(void) {
 }
 
-MATCH void func_801FC5DC(void) {
+/* func_801FC5DC */
+MATCH void Scene_ModeIdle_801FC5DC(void) {
 }
 
 MATCH void func_801FC5E4(void) {
@@ -794,10 +800,12 @@ MATCH void func_801FC5E4(void) {
     g_ScenarioState.state_04 = 1;
 }
 
-MATCH void func_801FC630(void) {
+/* func_801FC630 */
+MATCH void Scene_ModeIdle_801FC630(void) {
 }
 
-MATCH void func_801FC638(void) {
+/* func_801FC638 */
+MATCH void Scene_ModeIdle_801FC638(void) {
 }
 
 MATCH void func_801FC640(void) {

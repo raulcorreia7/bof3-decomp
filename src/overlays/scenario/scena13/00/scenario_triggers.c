@@ -552,5 +552,6 @@ MATCH void Scene_JoinGarr(void) {
     Party_LoadPalettes();
 }
 
-MATCH void func_801FBEE8(void) {
+/* func_801FBEE8 */
+MATCH void Scene_ModeIdle_801FBEE8(void) {
 }

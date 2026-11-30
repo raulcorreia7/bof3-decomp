@@ -4,7 +4,7 @@ jtbl_800C1804 = { addr = 0x800C1804, type = "Callback", size = 0x18, source = "T
 Boss_RunMode = { addr = 0x800C181C, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_InitEnemyAction = { addr = 0x800C1860, type = "func", source = "body is Boss_StartEnemyScriptAction: the enemy script plus its own action mode" }
 Boss_EnemyScriptMode = { addr = 0x800C18C4, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
-func_800C18FC = { addr = 0x800C18FC, type = "func", source = "empty" }
+Boss_DoNothing_800C18FC = { addr = 0x800C18FC, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Boss_DoNothing = { addr = 0x800C1904, type = "func", source = "empty body" }
 Boss_RunModeEnemy2 = { addr = 0x800C1950, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
 Boss_InitEnemyActionEnemy2 = { addr = 0x800C1994, type = "func", source = "body is Boss_StartEnemyScriptAction: the enemy script plus its own action mode" }

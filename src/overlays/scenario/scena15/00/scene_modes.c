@@ -220,7 +220,8 @@ MATCH void func_801F7920(void) {
     Scene_DrawDarkenLayer();
 }
 
-MATCH void func_801F79BC(void) {
+/* func_801F79BC */
+MATCH void Scene_ModeIdle_801F79BC(void) {
 }
 
 /* func_801F79C4 */

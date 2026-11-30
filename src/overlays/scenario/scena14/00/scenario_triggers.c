@@ -849,7 +849,8 @@ MATCH void func_801FA9C8(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FB374(void) {
+/* func_801FB374 */
+MATCH void Scene_ModeIdle_801FB374(void) {
 }
 
 #include "overlays/scenario/shared/Scene_DispatchActor.h"

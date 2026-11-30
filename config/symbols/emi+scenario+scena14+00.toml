@@ -13,6 +13,7 @@ Scene_ModeRun = { addr = 0x801F7B5C, type = "func", source = "Scenario mode 2: r
 Scene_ModeIdle = { addr = 0x801F7B98, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
 Scene_OasisRun = { addr = 0x801F88DC, type = "func", source = "scene mode 3 of the state_04 table, in the oasis unit" }
 Scene_CaerXhanLiftRun = { addr = 0x801F8CE4, type = "func", source = "scene mode 4 of the state_04 table, in the caer_xhan_lift unit" }
+Scene_ModeIdle_801FB374 = { addr = 0x801FB374, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_DispatchActor = { addr = 0x801FB37C, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_Scenario14TestStepTrigger = { addr = 0x801FB648, type = "func", source = "Scenario 14's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_Scenario14TestArriveTrigger = { addr = 0x801FB84C, type = "func", source = "Scenario 14's hook that tests the party arrival in an area against the scenario triggers; the port's routine at the same address is the scenario's ArriveHook slot." }

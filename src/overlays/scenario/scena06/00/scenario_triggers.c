@@ -32,7 +32,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
-MATCH void func_801FCE10(void) {
+/* func_801FCE10 */
+MATCH void Scene_ModeIdle_801FCE10(void) {
 }
 
 /* func_801FCE18 */
@@ -397,7 +398,8 @@ MATCH s32 func_801FDD7C(void) {
     return 1;
 }
 
-MATCH void func_801FDE2C(void) {
+/* func_801FDE2C */
+MATCH void Scene_ModeIdle_801FDE2C(void) {
 }
 
 MATCH s32 func_801FDE34(void) {

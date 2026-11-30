@@ -166,7 +166,8 @@ MATCH void Scene_Scenario1DispatchActor(Actor* record) {
     D_801FE308[record->callback_index](record, &D_80144E90);
 }
 
-MATCH void func_801FD484(void) {
+/* func_801FD484 */
+MATCH void Scene_ModeIdle_801FD484(void) {
 }
 
 /* func_801FD48C */

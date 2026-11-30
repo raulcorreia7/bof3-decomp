@@ -14,7 +14,7 @@ func_800C19E8 = { addr = 0x800C19E8, type = "func", source = "dispatches a table
 Boss_EndEntrance2 = { addr = 0x800C1ADC, type = "func", source = "Ends the entrance of boss018: once Script_AnimStepOnce reports the actor script ready, sets header.mode (byte 0x01) to 2." }
 Boss_EnemyScriptMode2 = { addr = 0x800C1B18, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_DoNothing_800C1B74 = { addr = 0x800C1B74, type = "func", source = "empty body" }
-func_800C1B7C = { addr = 0x800C1B7C, type = "func", source = "empty" }
+Boss_DoNothing_800C1B7C = { addr = 0x800C1B7C, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Boss_RunMode2 = { addr = 0x800C1B84, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_EnemyScriptMode3 = { addr = 0x800C1C6C, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_DoNothing_800C1CC8 = { addr = 0x800C1CC8, type = "func", source = "empty body" }

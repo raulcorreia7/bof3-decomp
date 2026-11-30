@@ -533,7 +533,8 @@ MATCH void Scene_Scenario2DispatchActor(Actor* record) {
     D_801FE304[record->callback_index](record, &g_Scenario2Flags);
 }
 
-MATCH void func_801FD0C4(void) {
+/* func_801FD0C4 */
+MATCH void Scene_ModeIdle_801FD0C4(void) {
 }
 
 /* func_801FD0CC */
@@ -554,7 +555,8 @@ MATCH void Scene_CedarWoodsHouseBeginAtStep2(void) {
     g_ScenarioState.state_04 = 11;
 }
 
-MATCH void func_801FD15C(void) {
+/* func_801FD15C */
+MATCH void Scene_ModeIdle_801FD15C(void) {
 }
 
 /* func_801FD164 */
@@ -663,7 +665,8 @@ MATCH void Scene_BalioSunderPart2Begin(void) {
     g_ScenarioState.state_04 = 18;
 }
 
-MATCH void func_801FD4E4(void) {
+/* func_801FD4E4 */
+MATCH void Scene_ModeIdle_801FD4E4(void) {
 }
 
 /* func_801FD4EC */
