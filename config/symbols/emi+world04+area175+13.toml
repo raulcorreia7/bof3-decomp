@@ -2,6 +2,7 @@
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", source = "The switch table of UI_MessageAnswerSet: the jump targets of its jr dispatch." }
 Area_RunMode = { addr = 0x801F2C18, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_FairyVillageDolphinInitSpins = { addr = 0x801F2C5C, type = "func", source = "Initialises each spin effect row in area175 (FAIRY_VILLAGE_DOLPHIN, ident certain)." }
 Area_UpdateSpin = { addr = 0x801F2CD8, type = "func", source = "Draws the area spin effect's 32 records each frame, spinning and fading them, and ends the effect after 0x45 frames." }
 Area_ClearActor = { addr = 0x801F2E0C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_DrawSpinTriangle = { addr = 0x801F2E2C, type = "func", source = "Draws one spin-effect triangle: a gradient POLY_G3 from the record origin and its two rotated vertex offsets, shaded by the record fade; the sibling of Area_InitSpin." }
@@ -48,6 +49,8 @@ FairyNickname_AnswerKeepMakingNicknames = { addr = 0x801F3DDC, type = "func", so
 Fairy_AnswerKnowsWhatToDo = { addr = 0x801F3E28, type = "func", source = "the answer to the village fairy asking whether the party already knows what to do (messages 0xCF and 0x29C to 0x29F): requests 0xF9 for the first choice, the topic menu 0xF8 otherwise" }
 UI_MessageAnswerSet = { addr = 0x801F3E50, type = "func", source = "Stores the message id the menu choice g_UIMessageChoice selects in g_UIMessageRequest: 0xFA to 0xFD for choices 0 to 3, 0xF9 for 4." }
 FairySinger_AnswerHearSong = { addr = 0x801F3EB4, type = "func", source = "the answer to the singing fairy asking to hear Pure Again (message 0x2A0): the first choice clears the request and the answer byte 0x801F2944, the second sets it to 1, otherwise requests the farewell 0x2A1 and ends the callback" }
+Area_FairyVillageDolphinReturnFromCell = { addr = 0x801F3F2C, type = "func", source = "At the exit cell with the flag set, clears it and returns to the saved return point in area175." }
 Area_QueueSelectEffect = { addr = 0x801F3FBC, type = "func", source = "queues the selection sound effect (0x201)" }
 Area_PinActorToScrollX = { addr = 0x801F3FDC, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_FairyVillageDolphinShakeDuringMessage = { addr = 0x801F400C, type = "func", source = "Offsets the actor by the shake table while a message is shown in area175." }
 Area_RunSubStep = { addr = 0x801F4204, type = "func", source = "dispatch table indexed by the actor unk_04" }

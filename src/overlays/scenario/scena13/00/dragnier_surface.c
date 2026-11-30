@@ -3,7 +3,7 @@
 
 /* Step script: camera-actor cuts, area changes and scene flags 0x11 to 0x16. */
 /* func_801F9F18 */
-MATCH static void Scene_Mode6Run(void) {
+MATCH static void Scene_DragnierSurfaceRun(void) {
     switch (g_ScenarioState.step) {
         case 0:
             func_8019FA28(0x8F, 0x3A8000, 0x1F8000, 0x82);

@@ -14,7 +14,7 @@ MATCH static void Boss_RunMode(void) {
 
 /* func_800C1860 */
 MATCH static void Boss_InitEnemyScript(void) {
-    Boss_StartEnemyScript(D_800C1CB0, Boss_EnemyScriptMode, D_800C1CC8);
+    Boss_StartEnemyScript(g_BossEmitaiEnemyScript, Boss_EnemyScriptMode, D_800C1CC8);
 }
 
 /* func_800C18B8 */
@@ -43,8 +43,9 @@ MATCH static void Boss_EnemyScriptMode(s32 mode) {
     g_BossEnemyScriptModeHandlers[(u8)mode]();
 }
 
+/* Boss_EmitaiClearAction */
 /* func_800C19C4 */
-MATCH static void func_800C19C4(void) {
+MATCH static void Boss_EmitaiClearAction(void) {
     g_Battle.action_type = BATTLE_ACTION_NONE;
 }
 

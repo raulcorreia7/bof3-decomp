@@ -1,9 +1,9 @@
 /* boss012: one source file; the bytes show no boundary inside this image. */
 #include "boss012_16.h"
 
-static void func_800C1978(s32 mode);
+static void Boss_BalioSunderDeathStart(s32 mode);
 static void Boss_EnemyScriptMode(s32 mode);
-static void func_800C1C08(s32 mode);
+static void Boss_BalioSunderDeathDrawStrip(s32 mode);
 static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
@@ -13,14 +13,15 @@ MATCH static void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(g_BossModeHandlers, 1, g_Self);
 }
 
-MATCH static void func_800C1848(void) {
+/* Boss_GarrInitEnemyScript */
+MATCH static void Boss_BalioSunderInitEnemyScript(void) {
     EnemyBattler* work;
     u8*           spad;
 
     work = g_BattleCurrentEnemy;
     spad = SELF_BYTES;
-    EnemyBattler_SetScript(work, D_800C1E14, Boss_EnemyScriptMode, D_800C1E20);
-    GFX_PaletteStartAnimation(spad, D_800C1E64);
+    EnemyBattler_SetScript(work, g_BossBalioSunderEnemyScript, Boss_EnemyScriptMode, g_BossBalioSunderEnemyActions);
+    GFX_PaletteStartAnimation(spad, g_BossBalioSunderPaletteAnimation);
     ACTOR_SET_MODE(2);
     Script_AnimStepLoop();
 }
@@ -30,17 +31,20 @@ MATCH static void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(g_BossStepHandlers, 2, g_Self);
 }
 
-MATCH static void func_800C18F8(void) {
-    SYS_DISPATCH_TASK(D_800C1EBC, 3, g_Self);
+/* Boss_BalioSunderRunDeathStep */
+MATCH static void Boss_BalioSunderRunDeathStep(void) {
+    SYS_DISPATCH_TASK(g_BossBalioSunderDeathStepHandlers, 3, g_Self);
 }
 
-MATCH void func_800C193C(void) {
+/* Boss_AmmoniteRunStep */
+MATCH void Boss_BalioSunderDeathWait(void) {
     if (Script_AnimStepLoop() != 0) {
         SELF(Actor)->work[0] = 1;
     }
 }
 
-MATCH static void func_800C1978(s32 mode) {
+/* Boss_BalioSunderDeathStart */
+MATCH static void Boss_BalioSunderDeathStart(s32 mode) {
     g_Battle.flags |= BATTLE_STATE_EFFECT_LOADING;
     Script_AnimStepOnce();
     GFX_ClearRect(832, 256, 128, 256);
@@ -51,20 +55,22 @@ MATCH static void func_800C1978(s32 mode) {
     SELF(Actor)->screen_y = 65;
     SELF(Actor)->gravity  = 0;
     SELF(Actor)->active_flags |= 0x88;
-    func_800C1C08(LOHU(SELF(Actor)->gravity));
+    Boss_BalioSunderDeathDrawStrip(LOHU(SELF(Actor)->gravity));
     SELF(Actor)->work[0] = 2;
 }
 
-MATCH static void func_800C1A24(void) {
-    func_800C1C08((u16)SELF(Actor)->gravity);
-    func_800C1CD8((u16)SELF(Actor)->gravity);
+/* Boss_BalioSunderDeathWipe */
+MATCH static void Boss_BalioSunderDeathWipe(void) {
+    Boss_BalioSunderDeathDrawStrip((u16)SELF(Actor)->gravity);
+    Boss_BalioSunderDeathDrawFade((u16)SELF(Actor)->gravity);
     SELF(Actor)->gravity += 2;
     if (SELF(Actor)->gravity == 0x56) {
         SELF(Actor)->work[0] = 3;
     }
 }
 
-MATCH static void func_800C1A90(void) {
+/* Boss_BalioSunderDeathEnd */
+MATCH static void Boss_BalioSunderDeathEnd(void) {
     EnemyBattler* work;
 
     GFX_PaletteFreeSlotOwner(g_Self);
@@ -120,7 +126,8 @@ MATCH static void Boss_EndBattle(void) {
 
 #include "overlays/battle/battle.h"
 
-MATCH static void func_800C1C08(s32 mode) {
+/* Boss_BalioSunderDeathDrawStrip */
+MATCH static void Boss_BalioSunderDeathDrawStrip(s32 mode) {
     SPRT*  sprt;
     Actor* task;
     s32    y1;
@@ -142,7 +149,8 @@ MATCH static void func_800C1C08(s32 mode) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 }
 
-MATCH void func_800C1CD8(s32 shade) {
+/* Boss_BalioSunderDeathDrawFade */
+MATCH void Boss_BalioSunderDeathDrawFade(s32 shade) {
     POLY_FT4* poly;
     s32       bottom;
     Actor*    task;

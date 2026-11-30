@@ -8,11 +8,11 @@ MATCH static void Boss_RunMode(void) {
 
 #include "game/enemy.h"
 
-static void func_800C18EC(u8 index);
+static void Boss_AmmoniteRunEnemyScriptMode(u8 index);
 static void Boss_EnemyScriptMode(s32 mode);
-static void func_800C1B10(void);
+static void Boss_AmmoniteChooseBattleEnding(void);
 static void Boss_DoNothing_800C1B74(void);
-static u8   func_800C1B08(u32 mode);
+static u8   Boss_AmmoniteRunBattleEvent(u32 mode);
 static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
@@ -20,7 +20,7 @@ static void Boss_EndBattle(void);
 /* func_800C1848 */
 MATCH static void Boss_InitEnemyScript(void) {
     g_BattleCurrentEnemy->script = g_BossEnemyScript;
-    g_BattleCurrentEnemy->unk_E4 = func_800C18EC;
+    g_BattleCurrentEnemy->unk_E4 = Boss_AmmoniteRunEnemyScriptMode;
     g_BattleCurrentEnemy->unk_E8 = g_BossEnemyActions;
     g_BattleCurrentEnemy->turn.action_flags.value |= BATTLER_ACTION_OWN_MODE;
     SELF(PartyMember)->header.mode = 2;
@@ -30,8 +30,9 @@ MATCH static void Boss_InitEnemyScript(void) {
     }
 }
 
-MATCH static void func_800C18EC(u8 index) {
-    D_800C1C54[index]();
+/* func_800C18EC */
+MATCH static void Boss_AmmoniteRunEnemyScriptMode(u8 index) {
+    g_BossAmmoniteEnemyScriptModeHandlers[index]();
 }
 
 /* func_800C1924 */
@@ -46,9 +47,10 @@ MATCH static void Boss_DoNothing_800C192C(void) {
 MATCH static void Boss_DoNothing_800C1934(void) {
 }
 
+/* Boss_AmmoniteRunStep */
 /* func_800C193C */
-MATCH void func_800C193C(void) {
-    SYS_DISPATCH_TASK(D_800C1C60, 1, g_Self);
+MATCH void Boss_AmmoniteRunStep(void) {
+    SYS_DISPATCH_TASK(g_BossAmmoniteStepHandlers, 1, g_Self);
 }
 
 #include "overlays/boss/shared/Boss_SetEnemyScript.h"
@@ -70,10 +72,11 @@ MATCH static void Boss_DoNothing_800C1A24(void) {
 MATCH static void Boss_DoNothing_800C1A2C(void) {
 }
 
-MATCH void func_800C1A34(void) {
-    g_Battle.choose_ending_hook = func_800C1B10;
+/* func_800C1A34 */
+MATCH void Boss_AmmoniteInstallBattleHooks(void) {
+    g_Battle.choose_ending_hook = Boss_AmmoniteChooseBattleEnding;
     g_Battle.end_hook           = Boss_DoNothing_800C1B74;
-    g_Battle.boss_event_hook    = func_800C1B08;
+    g_Battle.boss_event_hook    = Boss_AmmoniteRunBattleEvent;
     g_Battle.target_selector    = BATTLE_TARGET_ENEMY_SIDE;
     SELF_SET(&g_BattleEnemyBattlers[7]);
     Battle_CenterCamera();
@@ -82,13 +85,15 @@ MATCH void func_800C1A34(void) {
     g_AreaCameraSpeed              = 0x20;
 }
 
-MATCH static u8 func_800C1B08(u32 mode) {
+/* func_800C1B08 */
+MATCH static u8 Boss_AmmoniteRunBattleEvent(u32 mode) {
     return 0;
 }
 
 #include "scenario/state.h"
 
-MATCH static void func_800C1B10(void) {
+/* func_800C1B10 */
+MATCH static void Boss_AmmoniteChooseBattleEnding(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_VICTORY) {
         g_ScriptVars[0]      = 5;
         g_ScenarioState.step = 0x20;

@@ -2,12 +2,12 @@
 #include "engine/game/00/game_00.h"
 
 /* func_8019EAF4 */
-MATCH void Actor_FacingScanRun(void) {
-    g_ActorFacingScanModeHandlers[SELF(Actor)->header.mode]();
+MATCH void Actor_FacingCheckRun(void) {
+    g_ActorFacingCheckModeHandlers[SELF(Actor)->header.mode]();
 }
 
 /* func_8019EB38 */
-MATCH void Actor_FacingScanStart(void) {
+MATCH void Actor_FacingCheckStart(void) {
     Actor* work;
     Actor* flags;
     Actor* state;
@@ -29,14 +29,14 @@ MATCH void Actor_FacingScanStart(void) {
 }
 
 /* func_8019EC20 */
-MATCH void Actor_FacingScanMove(void) {
+MATCH void Actor_FacingCheckMove(void) {
     Actor* work;
 
     work = SELF(Actor);
     work->pos.x.fixed += work->vel.x;
     work->pos.y.fixed += work->vel.y;
     if (AREA_MAP_GRID_ROW(COORD_INT(work->pos.y))[COORD_INT(work->pos.x)] != 0) {
-        if (Actor_FacingScanTestHit()) {
+        if (Actor_FacingCheckHit()) {
             Actor_CopyLeaderSprite();
             SELF(Actor)->clut_select = g_Game.members[0].unk_27;
             Script_Select(0x4A);
@@ -52,7 +52,7 @@ MATCH void Actor_FacingScanMove(void) {
 }
 
 /* func_8019ED40 */
-MATCH void Actor_FacingScanHitRun(void) {
+MATCH void Actor_FacingCheckHitRun(void) {
     if (g_SysThreads[0].tail.game_entry.request != GAME_REQUEST_IDLE) {
         if (SELF(Actor)->param.unk_0B == 0u) {
             return;
@@ -93,7 +93,7 @@ MATCH void Actor_CopyLeaderSprite(void) {
 }
 
 /* func_8019EEE4 */
-MATCH u8 Actor_FacingScanTestHit(void) {
+MATCH u8 Actor_FacingCheckHit(void) {
     s16 distance;
     s8  slot;
     u8  found;

@@ -14,13 +14,13 @@ segments:
       - [0x88, .rodata, scena08_00_fill]
       - [0x8C, .rodata, dauna_mine_worker]
       - [0xB8, .rodata, dauna_mine_worker_fill]
-      - [0xBC, .rodata, 50A4]
+      - [0xBC, .rodata, ogre_road]
       - [0xE0, .rodata, scena08_00_fill_2]
       - [0xE4, .rodata, scenario_triggers]
       - [0x348, c, scene_frame]
       - [0x4670, c, 4670]
       - [0x4CA0, c, dauna_mine_worker]
-      - [0x50A4, c, 50A4]
+      - [0x50A4, c, ogre_road]
       - [0x561C, c, scenario_triggers]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
