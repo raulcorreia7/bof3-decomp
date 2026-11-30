@@ -1,4 +1,25 @@
-#include "game_00.h"
+/* The area width and its helpers. */
+#include "engine/game/00/game_00.h"
+
+/* func_801C6FD4 */
+MATCH u32 Area_GetWidth(s32 map_column, s32 map_row) {
+    u16 row;
+    s32 index;
+    u16 tile;
+    u16 offset;
+
+    row = map_row & HALF_MASK;
+    if (((u32)(map_column & HALF_MASK) >= g_AreaMapBundle.width) || (row >= g_AreaMapBundle.height)) {
+        return 0;
+    }
+    index  = map_column + (g_AreaMapBundle.width * (s16)map_row);
+    tile   = index;
+    offset = tile >> 1;
+    if ((tile & 0x1) != 0) {
+        return MEM_PTR(u8, 0x80032000u)[offset] & 0xF;
+    }
+    return (MEM_PTR(u8, 0x80032000u)[offset] >> 4) & 0xF;
+}
 
 /* Callee entry writes one word through out and returns the incoming pointer (caller ignores the result). */
 
@@ -35,4 +56,22 @@ MATCH bool func_801C7064(s32 x, s32 y, s32 reach, s32 height) {
     base_y = y + step;
     func_801C71C4(halves, base_x, base_y, Area_HeightSample(base_x, base_y) << 0x10);
     return ((s16)halves[1] - (height & BYTE_MASK)) >= 8;
+}
+
+MATCH s16 func_801C7188(s16 value) {
+    if (value < 0)
+        return -value;
+    return value;
+}
+
+MATCH s32 func_801C71AC(s32 delta) {
+    s32 v0;
+    s32 v1;
+
+    v0 = delta;
+    v1 = v0 << 0x10;
+    if (v1 > 0) {
+        return 1;
+    }
+    return v1 >> 0x1F;
 }
