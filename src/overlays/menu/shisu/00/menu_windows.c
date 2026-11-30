@@ -39,8 +39,9 @@ MATCH void func_801D2ADC(void) {
     g_ShisuToppingB = saved[2];
 }
 
-MATCH void func_801D2C0C(void) {
-    SYS_DISPATCH_BYTE(D_801D9720, D_801DA048.header.mode);
+/* func_801D2C0C */
+MATCH void Shisu_RunBase(void) {
+    SYS_DISPATCH_BYTE(g_ShisuBaseModeRoutines, D_801DA048.header.mode);
 }
 
 /* func_801D2C48 */
@@ -68,7 +69,8 @@ MATCH void func_801D2C84(void) {
     func_801D2978();
 }
 
-MATCH void func_801D2CE4(void) {
+/* func_801D2CE4 */
+MATCH void Shisu_DropBase(void) {
     s32* p;
     s32  h;
 
@@ -88,8 +90,9 @@ MATCH void func_801D2D88(void) {
     func_801D2978();
 }
 
-MATCH void func_801D2DA8(void) {
-    SYS_DISPATCH_BYTE(D_801D9734, D_801DA0C0.header.mode);
+/* func_801D2DA8 */
+MATCH void Shisu_RunTopping(void) {
+    SYS_DISPATCH_BYTE(g_ShisuToppingModeRoutines, D_801DA0C0.header.mode);
 }
 
 /* func_801D2DE4 */

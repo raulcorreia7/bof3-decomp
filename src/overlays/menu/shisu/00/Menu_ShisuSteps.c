@@ -189,8 +189,8 @@ MATCH void func_801D11F4(void) {
     if (g_ShisuIngredients.rounds != 0) {
         D_801DA0FC = D_801DA084 + g_ShisuBaseScale * 0xA00;
     }
-    func_801D2C0C();
-    func_801D2DA8();
+    Shisu_RunBase();
+    Shisu_RunTopping();
 }
 
 MATCH void func_801D14C0(void) {
@@ -301,8 +301,8 @@ MATCH void func_801D14C0(void) {
     if (g_ShisuIngredients.rounds != 0) {
         D_801DA0FC = D_801DA084 + g_ShisuBaseScale * 0xA00;
     }
-    func_801D2C0C();
-    func_801D2DA8();
+    Shisu_RunBase();
+    Shisu_RunTopping();
 }
 
 /* func_801D1898 */
@@ -311,8 +311,8 @@ MATCH void Menu_RunShisuStep2Sub2(void) {
 
     handler = g_ShisuStep2Sub2StepRoutines[g_MenuStep.state];
     handler();
-    func_801D2C0C();
-    func_801D2DA8();
+    Shisu_RunBase();
+    Shisu_RunTopping();
 }
 
 /* func_801D18E4 */

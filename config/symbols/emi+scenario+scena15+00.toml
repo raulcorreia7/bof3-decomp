@@ -8,13 +8,19 @@ jtbl_801F6E5C = { addr = 0x801F6E5C, type = "Callback", source = "The switch tab
 Scene_DispatchEntity = { addr = 0x801F6F38, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801F6F40 = { addr = 0x801F6F40, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_InitTaskArea = { addr = 0x801F6F7C, type = "func", source = "sets the task screen position and timer, clears the work column and advances the task mode" }
+Scene_LightPillarHold = { addr = 0x801F7078, type = "func", source = "draws the light pillar at full strength with sparks" }
+Scene_LightPillarFade = { addr = 0x801F7100, type = "func", source = "draws the pillar and sparks while the timer falls by 4, then advances the mode" }
+Scene_LightPillarEnd = { addr = 0x801F717C, type = "func", source = "clears the actor once no spark is alive" }
 Scene_DrawLightPillar = { addr = 0x801F71B0, type = "func", source = "pillar of light with a fade: twin of Area_DrawLightPillar; callers fade it in, hold at 0xFF, and out" }
+Scene_DrawSparkDot = { addr = 0x801F752C, type = "func", source = "projects a spark and draws it as a one pixel tile" }
 Area_ClearWorkColumn = { addr = 0x801F75AC, type = "func", source = "Clears one byte of each row in the actor window." }
 Area_AddSpark = { addr = 0x801F75D8, type = "func", source = "Adds one falling spark to the first free row of the 128-spark work table: marks it active, sets its fall speed and places it around the work position at a random angle and radius." }
 Scene_DrawSparks = { addr = 0x801F7748, type = "func", source = "Falls and draws every active light pillar spark, retiring one below the task; returns whether any remain." }
 Scene_RunActorMode = { addr = 0x801F77F8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_DrawDarkenLayer = { addr = 0x801F79C4, type = "func", source = "screen tint layer 3 with a subtractive tpage" }
 Scene_RunActorMode_801F7AA8 = { addr = 0x801F7AA8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_RunActorMode_801F8488 = { addr = 0x801F8488, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_TintPartyExceptRyu = { addr = 0x801F8704, type = "func", source = "shades every party member that is not the adult Ryu by the actor tint" }
 Scene_RunActorMode_801F87B4 = { addr = 0x801F87B4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_RunActorMode_801F8A5C = { addr = 0x801F8A5C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_ClearActor = { addr = 0x801F9000, type = "func", source = "clears the current actor" }

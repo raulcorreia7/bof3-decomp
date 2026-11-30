@@ -60,8 +60,10 @@ extern Callback g_ShisuStep3StepRoutines[SHISU_STEP3_COUNT];
 extern Callback g_ShisuStep2StepRoutines[SHISU_STEP2_COUNT];
 /* D_801D970C */
 extern Callback g_ShisuStep2Sub2StepRoutines[SHISU_STEP2_SUB2_COUNT];
-extern Callback D_801D9720[];
-extern Callback D_801D9734[];
+/* D_801D9720 */
+extern Callback g_ShisuBaseModeRoutines[];
+/* D_801D9734 */
+extern Callback g_ShisuToppingModeRoutines[];
 extern Callback g_ShisuTaskStepRoutines[SHISU_TASK_COUNT];
 /* D_801D975C */
 extern Callback g_ShisuTask1StepRoutines[SHISU_TASK1_STATE_COUNT];
@@ -123,8 +125,10 @@ extern void func_801D1D1C(void);
 extern void func_801D1E34(void);
 extern void func_801D2978(void);
 extern void func_801D2ADC(void);
-extern void func_801D2C0C(void);
-extern void func_801D2DA8(void);
+/* func_801D2C0C */
+extern void Shisu_RunBase(void);
+/* func_801D2DA8 */
+extern void Shisu_RunTopping(void);
 void        func_801D4158(s16 x, s16 y, u8 index, u8 flag);
 extern void Menu_DrawIcon(u16 sprite_x, u16 sprite_y, u8 icon_column, u8 shade_mode);
 extern void Menu_DrawCommandRow(s16 x, s16 y, u8 row, u8 selected, s32 unused);

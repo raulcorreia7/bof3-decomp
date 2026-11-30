@@ -13,28 +13,31 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
-MATCH void func_801F6F8C(void) {
+/* func_801F6F8C */
+MATCH void Scene_BillboardEmitterInit(void) {
     Actor* work;
 
-    func_801F7DE8();
+    Scene_BillboardsClear();
     work        = SELF(Actor);
     work->vel.x = 0;
     work->header.mode += 1;
 }
 
-MATCH void func_801F6FC4(void) {
+/* func_801F6FC4 */
+MATCH void Scene_BillboardEmitterRun(void) {
     if ((g_FrameCount & 0x3) == 0) {
-        func_801F802C();
+        Scene_BillboardSpawn();
     }
-    func_801F7E14();
+    Scene_BillboardsRun();
     SELF(Actor)->vel.x = (SELF(Actor)->vel.x + 0x80) & 0xFFF;
     if (--SELF(Actor)->timer == 0) {
         SELF(Actor)->header.mode += 1;
     }
 }
 
-MATCH void func_801F7048(void) {
-    if (func_801F7E14() & BYTE_MASK) {
+/* func_801F7048 */
+MATCH void Scene_BillboardEmitterEnd(void) {
+    if (Scene_BillboardsRun() & BYTE_MASK) {
         Actor_Clear();
     }
 }
@@ -212,35 +215,38 @@ MATCH void Scene_RunActorStep(void) {
     SYS_DISPATCH_TASK(g_SceneActorStepRoutines, 2, g_Self);
 }
 
-MATCH void func_801F79B0(void) {
+/* func_801F79B0 */
+MATCH void Scene_SparkEmitterInit(void) {
     Actor* work;
 
-    func_801F8AE8();
+    Scene_SparkPoolClear();
     work              = SELF(Actor);
     work->frame_cells = 0x40;
     work->header.step = work->header.step + 1;
 }
 
-MATCH void func_801F79EC(void) {
+/* func_801F79EC */
+MATCH void Scene_SparkEmitterRun(void) {
     FallingSpark* spark;
 
     if (SELF(Actor)->frame_cells == 4) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));
     }
     if ((SELF(Actor)->frame_cells & 0x7) == 0) {
-        spark = func_801F8B14();
+        spark = Scene_SparkFindFree();
         if (spark != NULL) {
             Scene_InitSpark(spark);
         }
     }
-    func_801F8BF8();
+    Scene_SparksRun();
     if (--SELF(Actor)->frame_cells == 0) {
         SELF(Actor)->header.step += 1;
     }
 }
 
-MATCH void func_801F7A9C(void) {
-    if (!(func_801F8BF8() & BYTE_MASK)) {
+/* func_801F7A9C */
+MATCH void Scene_SparkEmitterEnd(void) {
+    if (!(Scene_SparksRun() & BYTE_MASK)) {
         Actor_Clear();
     }
 }
@@ -322,7 +328,8 @@ MATCH void func_801F7D54(void) {
     }
 }
 
-MATCH AreaSprite* func_801F7DAC(void) {
+/* func_801F7DAC */
+MATCH AreaSprite* Scene_BillboardFindFree(void) {
     u8* p;
     u8  i;
 
@@ -336,7 +343,8 @@ MATCH AreaSprite* func_801F7DAC(void) {
     return NULL;
 }
 
-MATCH void func_801F7DE8(void) {
+/* func_801F7DE8 */
+MATCH void Scene_BillboardsClear(void) {
     s32 index;
     s8* cell;
 
@@ -350,7 +358,8 @@ MATCH void func_801F7DE8(void) {
 }
 
 /* steps the fade phase of each active billboard, draws it and moves it; returns 1 when none is active */
-MATCH s32 func_801F7E14(void) {
+/* func_801F7E14 */
+MATCH s32 Scene_BillboardsRun(void) {
     Scena08Billboard* billboard;
     VECTOR            pos;
     MATRIX            camera;
@@ -405,11 +414,12 @@ MATCH s32 func_801F7E14(void) {
     return drawn;
 }
 
-MATCH void func_801F802C(void) {
+/* func_801F802C */
+MATCH void Scene_BillboardSpawn(void) {
     AreaSprite* work;
     u32         angle;
 
-    work = func_801F7DAC();
+    work = Scene_BillboardFindFree();
     if (work != NULL) {
         work->flags    = 1;
         work->count    = 0;
@@ -638,11 +648,13 @@ MATCH void func_801F85F0(s16 x, s16 y, s16 radius) {
 
 #include "shared/GFX_DrawProjectedDisc.h"
 
-MATCH void func_801F8964(FallingSpark* spark) {
+/* func_801F8964 */
+MATCH void Scene_SparkDraw(FallingSpark* spark) {
     GFX_DRAW_PROJECTED_DISC(&spark->pos.vx, spark->header.shade, 0x20, 1);
 }
 
-MATCH void func_801F8AE8(void) {
+/* func_801F8AE8 */
+MATCH void Scene_SparkPoolClear(void) {
     s32           index;
     FallingSpark* spark;
 
@@ -655,7 +667,8 @@ MATCH void func_801F8AE8(void) {
     } while ((index & BYTE_MASK) < SCENA08_SPARK_COUNT);
 }
 
-MATCH FallingSpark* func_801F8B14(void) {
+/* func_801F8B14 */
+MATCH FallingSpark* Scene_SparkFindFree(void) {
     FallingSpark* spark;
     u8            i;
 
@@ -671,7 +684,8 @@ MATCH FallingSpark* func_801F8B14(void) {
 
 #include "overlays/scenario/shared/Scene_InitSpark.h"
 
-MATCH u8 func_801F8BF8(void) {
+/* func_801F8BF8 */
+MATCH u8 Scene_SparksRun(void) {
     u8            i;
     s32           live;
     FallingSpark* spark;
@@ -685,13 +699,14 @@ MATCH u8 func_801F8BF8(void) {
         if (spark->header.active != 0) {
             D_801FE8FC[spark->header.type](spark);
             live = 1;
-            func_801F8964(spark);
+            Scene_SparkDraw(spark);
         }
     }
     return live;
 }
 
-MATCH void func_801F8CDC(FallingSpark* spark) {
+/* func_801F8CDC */
+MATCH void Scene_SparkStepGlow(FallingSpark* spark) {
     u8 life;
 
     life = spark->header.life - 1;
@@ -705,7 +720,8 @@ MATCH void func_801F8CDC(FallingSpark* spark) {
 
 #include "overlays/scenario/shared/Actor_Wait.h"
 
-MATCH void func_801F8D4C(FallingSpark* spark) {
+/* func_801F8D4C */
+MATCH void Scene_SparkStepFly(FallingSpark* spark) {
     u8  life;
     s32 speed;
 

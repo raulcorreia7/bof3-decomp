@@ -35,7 +35,8 @@ MATCH void func_801F6FCC(void) {
     }
 }
 
-MATCH void func_801F7078(void) {
+/* func_801F7078 */
+MATCH void Scene_LightPillarHold(void) {
     Scene_DrawLightPillar(0xFF);
     if (g_FrameCount & 0x1) {
         Area_AddSpark();
@@ -47,7 +48,8 @@ MATCH void func_801F7078(void) {
     }
 }
 
-MATCH void func_801F7100(void) {
+/* func_801F7100 */
+MATCH void Scene_LightPillarFade(void) {
     Scene_DrawLightPillar(SELF(Actor)->timer);
     Scene_DrawSparks();
     SELF(Actor)->timer = SELF(Actor)->timer - 4;
@@ -56,7 +58,8 @@ MATCH void func_801F7100(void) {
     }
 }
 
-MATCH void func_801F717C(void) {
+/* func_801F717C */
+MATCH void Scene_LightPillarEnd(void) {
     if (!(Scene_DrawSparks() & BYTE_MASK)) {
         Actor_Clear();
     }
@@ -120,7 +123,8 @@ MATCH void Scene_DrawLightPillar(u8 fade) {
     }
 }
 
-MATCH void func_801F752C(AreaSpark* spark) {
+/* func_801F752C */
+MATCH void Scene_DrawSparkDot(AreaSpark* spark) {
     DVECTOR screen;
     TILE_1* tile;
     u8      shade;
@@ -153,7 +157,7 @@ MATCH bool Scene_DrawSparks(void) {
     do {
         if (spark->active != 0) {
             spark->pos.vz -= spark->fall_speed << 8;
-            func_801F752C(spark);
+            Scene_DrawSparkDot(spark);
             if (spark->pos.vz < SELF(Actor)->pos.z.fixed) {
                 spark->active = 0;
             }
@@ -196,7 +200,7 @@ MATCH void func_801F783C(void) {
 }
 
 MATCH void func_801F7900(void) {
-    func_801F79C4();
+    Scene_DrawDarkenLayer();
 }
 
 MATCH void func_801F7920(void) {
@@ -213,13 +217,14 @@ MATCH void func_801F7920(void) {
         *counter          = *counter + 1;
         work->header.mode = 3;
     }
-    func_801F79C4();
+    Scene_DrawDarkenLayer();
 }
 
 MATCH void func_801F79BC(void) {
 }
 
-MATCH void func_801F79C4(void) {
+/* func_801F79C4 */
+MATCH void Scene_DrawDarkenLayer(void) {
     Screen_DrawTintLayer(3, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y));
 }
 
@@ -435,13 +440,13 @@ MATCH void func_801F8548(void) {
         *counter          = *counter + 1;
         work->header.mode = 2;
     }
-    func_801F79C4();
-    func_801F8704();
+    Scene_DrawDarkenLayer();
+    Scene_TintPartyExceptRyu();
 }
 
 MATCH void func_801F85F0(void) {
-    func_801F79C4();
-    func_801F8704();
+    Scene_DrawDarkenLayer();
+    Scene_TintPartyExceptRyu();
 }
 
 MATCH void func_801F8618(void) {
@@ -458,11 +463,12 @@ MATCH void func_801F8618(void) {
         func_80196070();
         return;
     }
-    func_801F79C4();
-    func_801F8704();
+    Scene_DrawDarkenLayer();
+    Scene_TintPartyExceptRyu();
 }
 
-MATCH void func_801F8704(void) {
+/* func_801F8704 */
+MATCH void Scene_TintPartyExceptRyu(void) {
     Actor*       actor;
     PartyMember* member;
     s32          shade;
@@ -510,12 +516,12 @@ MATCH void func_801F8874(void) {
         *counter                 = *counter + 1;
         SELF(Actor)->header.mode = 2;
     }
-    func_801F79C4();
+    Scene_DrawDarkenLayer();
     func_801F8958();
 }
 
 MATCH void func_801F8930(void) {
-    func_801F79C4();
+    Scene_DrawDarkenLayer();
     func_801F8958();
 }
 
