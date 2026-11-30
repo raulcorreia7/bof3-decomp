@@ -170,7 +170,7 @@ u8   Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value);
 /* func_801AA470 */
 u8   Script_OpsRunWait(ScriptState* state, ScriptStream base, u8 value);
 /* func_801AAB00 */
-u8   Script_OpsRunAppearance(ScriptState* sub, ScriptStream target, u8 value);
+u8   Script_OpsRunAppearance(ScriptState* sub, ScriptStream stream, u8 value);
 /* func_801AB458 */
 u8   Script_OpsRunStage(ScriptState* state, ScriptStream table, u8 value);
 /* func_801AB8B0 */
