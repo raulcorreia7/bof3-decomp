@@ -9,7 +9,7 @@ MATCH s32 Area_StepSparkEmitters(void) {
     SpriteSpark*  spark;
 
     alive   = 0;
-    emitter = AREA_WORK_EMITTERS;
+    emitter = g_SparkEmitters;
     for (i = 0; i < SPARK_EMITTER_COUNT; emitter++, i++) {
         if (emitter->active != 0) {
             alive = 1;
