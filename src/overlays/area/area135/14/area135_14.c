@@ -743,7 +743,7 @@ MATCH static void Area_BlackShipQueueRun(void) {
 /* Steps the actor up or down toward the row from Area_BlackShipFindFreeRow and repeats the script step until it arrives. */
 /* func_801F49EC */
 MATCH static void Area_BlackShipQueueMoveY(void) {
-    Actor* work;
+    Actor* actor;
     u8     count;
     s32    delta;
     u32    magnitude;
@@ -765,8 +765,8 @@ MATCH static void Area_BlackShipQueueMoveY(void) {
         Area_MoveActorRoute(g_ScriptState, SELF(Actor)->direction);
         SELF(Actor)->vel.z = 0;
     }
-    work = SELF(Actor);
-    work->work[1] += 1;
+    actor = SELF(Actor);
+    actor->work[1] += 1;
     g_ScriptState->cursor -= 2;
 }
 
@@ -793,7 +793,7 @@ MATCH static void Area_BlackShipWalkRun(void) {
 }
 
 MATCH static void func_801F4C18(void) {
-    Actor* work;
+    Actor* actor;
 
     SELF(Actor)->direction = FACING_LEFT;
     g_ScriptState->steps   = ((s32)(SELF(Actor)->pos.x.fixed + 0xFFE38000) >> 0xF);
@@ -802,9 +802,9 @@ MATCH static void func_801F4C18(void) {
         g_ScriptState->steps = -g_ScriptState->steps;
     }
     Area_MoveActorRoute(g_ScriptState, SELF(Actor)->direction);
-    work = SELF(Actor);
-    work->work[1] += 1;
-    work->vel.z = 0;
+    actor = SELF(Actor);
+    actor->work[1] += 1;
+    actor->vel.z = 0;
     g_ScriptState->cursor -= 2;
 }
 

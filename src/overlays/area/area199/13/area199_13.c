@@ -50,14 +50,14 @@ MATCH static void func_801F2CE0(void) {
 }
 
 MATCH static void func_801F2D7C(void) {
-    Actor* scratch;
+    Actor* work;
 
     do {
-        scratch              = SELF(Actor);
+        work              = SELF(Actor);
         g_AreaSceneMode      = 0;
-        scratch->pos.x.fixed = 0x54;
-        scratch->pos.y.fixed = 0;
-        scratch->pos.z.fixed = 0;
+        work->pos.x.fixed = 0x54;
+        work->pos.y.fixed = 0;
+        work->pos.z.fixed = 0;
         D_801F54D0[0]        = 0x7E;
         D_801F54D0[1]        = 0x14;
         D_801F54D0[2]        = 1;

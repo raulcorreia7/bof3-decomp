@@ -106,12 +106,12 @@ MATCH static void Area_RunSubStep(void) {
 
 /* func_801F3614 */
 MATCH static void Area_RaiseHUDBanner(void) {
-    Actor* scratch;
+    Actor* actor;
 
-    scratch = SELF(Actor);
-    scratch->screen_y -= 0xA;
-    if (scratch->screen_y < 0xC9) {
-        scratch->work[0]++;
+    actor = SELF(Actor);
+    actor->screen_y -= 0xA;
+    if (actor->screen_y < 0xC9) {
+        actor->work[0]++;
     }
 
     if (D_801454F2 != 0 && SELF(Actor)->param.unk_0B != 0) {

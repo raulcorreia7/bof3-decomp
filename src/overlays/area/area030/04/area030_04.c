@@ -919,7 +919,7 @@ MATCH void Fishing_ActorInit(void) {
  * not active. */
 /* func_801D2AE0 */
 MATCH void Fishing_ActorFollow(void) {
-    volatile u8* scratch;
+    volatile u8* work;
     volatile u8* world;
 
     world = ((volatile u8*)&D_80140000);
@@ -929,22 +929,22 @@ MATCH void Fishing_ActorFollow(void) {
         return;
     }
 
-    scratch                    = SELF(volatile u8);
-    *(u32*)((scratch + 0x34u)) = *(u32*)((world + 0x3FFCu));
-    *(u32*)((scratch + 0x38u)) = *(u32*)((world + 0x4000u));
-    scratch[0x2Au]             = world[0x3FF2u];
+    work                    = SELF(volatile u8);
+    *(u32*)((work + 0x34u)) = *(u32*)((world + 0x3FFCu));
+    *(u32*)((work + 0x38u)) = *(u32*)((world + 0x4000u));
+    work[0x2Au]             = world[0x3FF2u];
 
-    scratch                    = SELF(volatile u8);
-    scratch[0x49u]             = world[0x4011u];
-    scratch                    = SELF(volatile u8);
-    scratch[0x4Au]             = world[0x4012u];
-    scratch                    = SELF(volatile u8);
-    scratch[0x4Bu]             = world[0x4013u];
-    scratch                    = SELF(volatile u8);
-    *(u32*)((scratch + 0x50u)) = *(u32*)((world + 0x4018u));
-    *(u32*)((scratch + 0x54u)) = *(u32*)((world + 0x401Cu));
-    *(u16*)((scratch + 0x58u)) = *(u16*)((world + 0x4020u));
-    *(u16*)(scratch + 0x5Au)   = *(u16*)((world + 0x4022u));
+    work                    = SELF(volatile u8);
+    work[0x49u]             = world[0x4011u];
+    work                    = SELF(volatile u8);
+    work[0x4Au]             = world[0x4012u];
+    work                    = SELF(volatile u8);
+    work[0x4Bu]             = world[0x4013u];
+    work                    = SELF(volatile u8);
+    *(u32*)((work + 0x50u)) = *(u32*)((world + 0x4018u));
+    *(u32*)((work + 0x54u)) = *(u32*)((world + 0x401Cu));
+    *(u16*)((work + 0x58u)) = *(u16*)((world + 0x4020u));
+    *(u16*)(work + 0x5Au)   = *(u16*)((world + 0x4022u));
     Area_AddGridActor();
 }
 
@@ -3840,11 +3840,11 @@ MATCH void Fishing_ReadyBegin(void) {
 /* Increments scratch byte 0x03 when the shared state byte is 6. */
 /* func_801D9E08 */
 MATCH void Fishing_ReadyWait(void) {
-    u8* scratch;
+    u8* work;
 
     if (g_SpawnedActors[3].header.mode == 6) {
-        scratch = SELF(u8);
-        scratch[3]++;
+        work = SELF(u8);
+        work[3]++;
     }
 }
 
