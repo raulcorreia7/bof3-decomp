@@ -153,6 +153,10 @@ typedef enum ActorScriptMotion {
     ACTOR_SCRIPT_MOTION_WAIT                = 0xFF, /* hold the cursor at this record */
 } ActorScriptMotion;
 
+/* The operand at offset N after the opcode of the script at STATE->cursor in the stream BASE; a 16-bit operand is big-endian. */
+#define SCRIPT_ARG8(base, state, n)  ((base + (state)->cursor)[n])
+#define SCRIPT_ARG16(base, state, n) (SCRIPT_ARG8(base, state, n) << 8 | SCRIPT_ARG8(base, state, (n) + 1))
+
 #endif
 
 /* Declarations of the executable and game/00 sources: an overlay that calls these without a prototype compiles the call differently, so they are visible only after ENGINE_LOCAL_DECLS. */

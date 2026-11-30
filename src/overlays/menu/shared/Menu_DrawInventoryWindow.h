@@ -23,16 +23,16 @@ MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
     s32  title_x;
     u8   scroll_shift;
 
-    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_WINDOW_HEIGHT, task->unk_09, CHARACTER_BLOCK->window_style);
-    first  = UI_ScrollList(&task->unk_0B, &scroll_y, &scroll_rows, (u8*)&task->u.list.scroll);
+    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_WINDOW_HEIGHT, task->v.items.dimmed, CHARACTER_BLOCK->window_style);
+    first  = UI_ScrollList(&task->v.items.first, &scroll_y, &scroll_rows, (u8*)&task->u.list.scroll);
     y      = task->pos.vy + (s8)scroll_y;
-    ids    = g_ItemCategoryIds[task->unk_0A] + first;
-    counts = g_ItemCategoryCounts[task->unk_0A] + first;
+    ids    = g_ItemCategoryIds[task->v.items.group] + first;
+    counts = g_ItemCategoryCounts[task->v.items.group] + first;
     for (i = 0; i < scroll_rows + 9; i++) {
         item = *ids;
         if (item != 0) {
             unusable = false;
-            if (task->unk_09 != 0 || (Item_PassesTest(task->unk_08, g_CharSlot[g_PartyFieldOrder[(s8)D_80148656]], task->unk_0A, item) & BYTE_MASK) == 0) {
+            if (task->v.items.dimmed != 0 || (Item_PassesTest(task->v.items.type, g_CharSlot[g_PartyFieldOrder[(s8)D_80148656]], task->v.items.group, item) & BYTE_MASK) == 0) {
                 unusable = true;
             }
             dim         = unusable;
@@ -42,22 +42,22 @@ MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
             } else {
                 scroll_shift = 0;
             }
-            row = task->unk_0B + i;
+            row = task->v.items.first + i;
             if (row == task->flags + scroll_shift) {
                 shade_value = UI_TEXT_HIGHLIGHT;
             }
             shade = shade_value;
             held  = 1;
-            if (task->unk_0A != ITEM_CATEGORY_VITAL) {
+            if (task->v.items.group != ITEM_CATEGORY_VITAL) {
                 held = *counts;
             }
-            if (row == task->flags + scroll_shift || row == task->unk_0C + scroll_shift) {
+            if (row == task->flags + scroll_shift || row == task->v.items.cursor + scroll_shift) {
                 if (shade != UI_TEXT_DIM) {
-                    UI_ListDrawItemRow(task->pos.vx + 7, (s16)(y + 26), UI_TEXT_DIM, task->unk_0A, *ids, held, true);
+                    UI_ListDrawItemRow(task->pos.vx + 7, (s16)(y + 26), UI_TEXT_DIM, task->v.items.group, *ids, held, true);
                 }
-                UI_ListDrawItemRow(task->pos.vx + 7, (s16)(y + 24), shade, task->unk_0A, *ids, held, dim);
+                UI_ListDrawItemRow(task->pos.vx + 7, (s16)(y + 24), shade, task->v.items.group, *ids, held, dim);
             } else {
-                UI_ListDrawItemRow(task->pos.vx + 7, (s16)(y + 26), shade, task->unk_0A, *ids, held, dim);
+                UI_ListDrawItemRow(task->pos.vx + 7, (s16)(y + 26), shade, task->v.items.group, *ids, held, dim);
             }
         }
         ids++;
@@ -65,14 +65,15 @@ MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
         y += 13;
     }
 
-    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_TOP_HEIGHT, task->unk_09, CHARACTER_BLOCK->window_style);
-    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 146, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_BOTTOM_HEIGHT, task->unk_09, CHARACTER_BLOCK->window_style);
-    title   = &g_MenuInventoryTitles[task->unk_0A];
+    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_TOP_HEIGHT, task->v.items.dimmed, CHARACTER_BLOCK->window_style);
+    UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 146, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_BOTTOM_HEIGHT, task->v.items.dimmed, CHARACTER_BLOCK->window_style);
+    title   = &g_MenuInventoryTitles[task->v.items.group];
     length  = Game_ReadCommand(*title);
     title_x = length * 4 - 78;
-    UI_TextDraw(task->pos.vx - title_x, task->pos.vy + 7, -(task->unk_09 != 0) & UI_TEXT_DIM, MENU_LABEL_LENGTH, *title);
-    sprintf(g_UITextFormatBuffer, g_MenuInventoryCountFormat, Item_CountHeld(task->unk_0A) & BYTE_MASK, task->unk_0A != ITEM_CATEGORY_VITAL ? INV_SLOTS_PER_CATEGORY : INV_VITAL_ITEM_SLOTS);
-    UI_TextDrawGlyphString(task->pos.vx + 85, task->pos.vy + 146, -(task->unk_09 != 0) & UI_TEXT_DIM, g_UITextFormatBuffer);
+    UI_TextDraw(task->pos.vx - title_x, task->pos.vy + 7, -(task->v.items.dimmed != 0) & UI_TEXT_DIM, MENU_LABEL_LENGTH, *title);
+    sprintf(g_UITextFormatBuffer, g_MenuInventoryCountFormat, Item_CountHeld(task->v.items.group) & BYTE_MASK,
+            task->v.items.group != ITEM_CATEGORY_VITAL ? INV_SLOTS_PER_CATEGORY : INV_VITAL_ITEM_SLOTS);
+    UI_TextDrawGlyphString(task->pos.vx + 85, task->pos.vy + 146, -(task->v.items.dimmed != 0) & UI_TEXT_DIM, g_UITextFormatBuffer);
 
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (task->u.list.tabs & MENU_LIST_FLAG_TAB_2) ? g_MenuListTab2OnSprites : g_MenuListTab2OffSprites, UI_SPRITE_ALT_PAGE);
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (task->u.list.tabs & MENU_LIST_FLAG_TAB_1) ? g_MenuInventoryTab1OnSprites : g_MenuInventoryTab1OffSprites, UI_SPRITE_ALT_PAGE);
@@ -103,11 +104,11 @@ MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
         UI_SpriteDraw(task->pos.vx + (i + 11) * 8, task->pos.vy + 144, 0x1C, UI_SPRITE_ALT_PAGE);
     }
     UI_SpriteDraw(task->pos.vx + 136, task->pos.vy + 144, 0x1D, UI_SPRITE_ALT_PAGE);
-    if (task->unk_0A == ITEM_CATEGORY_VITAL) {
+    if (task->v.items.group == ITEM_CATEGORY_VITAL) {
         UI_SpriteDraw(task->pos.vx + 8, task->pos.vy, 0x32, UI_SPRITE_ALT_PAGE);
         UI_SpriteDraw(task->pos.vx + 144, task->pos.vy, 0x33, UI_SPRITE_ALT_PAGE);
     }
 
-    UI_ListDrawScrollbar(g_ItemCategoryIds[task->unk_0A], task->unk_0B, task->pos.vx + 144, task->pos.vy + 24, 9, task->unk_0A != ITEM_CATEGORY_VITAL ? INV_SLOTS_PER_CATEGORY : INV_VITAL_ITEM_SLOTS,
-                         116);
+    UI_ListDrawScrollbar(g_ItemCategoryIds[task->v.items.group], task->v.items.first, task->pos.vx + 144, task->pos.vy + 24, 9,
+                         task->v.items.group != ITEM_CATEGORY_VITAL ? INV_SLOTS_PER_CATEGORY : INV_VITAL_ITEM_SLOTS, 116);
 }

@@ -35,8 +35,8 @@ MATCH u8 Script_OpsRunControl(ScriptState* sub, ScriptStream target, u8 value) {
     switch (opcode) {
         case ACTOR_SCRIPT_CONTROL_START_SELECTED:
             state->direction = SELF(Actor)->direction;
-            Script_DispatchSelector((target_bytes + state->cursor)[1]);
-            state->message_id = (target_bytes + state->cursor)[2];
+            Script_DispatchSelector(SCRIPT_ARG8(target_bytes, state, 1));
+            state->message_id = SCRIPT_ARG8(target_bytes, state, 2);
             func_801A17A0((u8*)state);
             state->flags  = ((state->flags & ~ACTOR_INTERACTION_SCRIPT_REQUEST) | ACTOR_INTERACTION_SCRIPT_PENDING);
             state->cursor = (state->cursor + 2);
@@ -89,8 +89,8 @@ MATCH u8 Script_OpsRunControl(ScriptState* sub, ScriptStream target, u8 value) {
             return 0xFFU;
         case ACTOR_SCRIPT_CONTROL_RUN_ACTOR:
             target_entry_e9 = target_bytes + state->cursor;
-            if ((Actor_Run(state, ((s8*)target_entry_e9)[1], ((s8*)target_entry_e9)[2], ((target_entry_e9[3] << 8) | target_entry_e9[4]), (s32)(s16)(target_entry_e9[6] | (target_entry_e9[5] << 8)),
-                           (target_bytes + state->cursor)[7], (target_bytes + state->cursor)[8])
+            if ((Actor_Run(state, (s8)SCRIPT_ARG8(target_bytes, state, 1), (s8)SCRIPT_ARG8(target_bytes, state, 2), SCRIPT_ARG16(target_bytes, state, 3),
+                           (s32)(s16)(target_entry_e9[6] | (target_entry_e9[5] << 8)), SCRIPT_ARG8(target_bytes, state, 7), SCRIPT_ARG8(target_bytes, state, 8))
                  << 0x18) != 0) {
                 state->cursor = (state->cursor - 1);
                 result        = 0xFF;
@@ -141,9 +141,9 @@ MATCH u8 Script_OpsRunControl(ScriptState* sub, ScriptStream target, u8 value) {
                 target_entry_ea = target_bytes + state->cursor;
                 GFX_PaletteAllocFade((u8*)spad_work_ea, target_entry_ea[1], target_entry_ea[2], target_entry_ea[3], target_entry_ea[4]);
             } else {
-                spad_work_ea->tint.bytes.rgb.r = (target_bytes + state->cursor)[1];
-                SELF(Actor)->tint.bytes.rgb.g  = (target_bytes + state->cursor)[2];
-                SELF(Actor)->tint.bytes.rgb.b  = (target_bytes + state->cursor)[3];
+                spad_work_ea->tint.bytes.rgb.r = SCRIPT_ARG8(target_bytes, state, 1);
+                SELF(Actor)->tint.bytes.rgb.g  = SCRIPT_ARG8(target_bytes, state, 2);
+                SELF(Actor)->tint.bytes.rgb.b  = SCRIPT_ARG8(target_bytes, state, 3);
             }
             next_cursor = state->cursor + 4;
         block_28:
