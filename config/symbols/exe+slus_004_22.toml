@@ -717,7 +717,7 @@ Actor_ApplyVelocity = { addr = 0x8015C9CC, type = "func", source = "Moves an act
 Actor_FindFreeField = { addr = 0x8015CA48, type = "func", source = "Returns the index of the first g_Actors entry whose first byte is 0, or 0xFF when all ACTOR_COUNT are in use." }
 Actor_ReadState = { addr = 0x8015CA9C, type = "func", source = "Reads the script state of an actor." }
 Actor_ClaimSlot = { addr = 0x8015CB18, type = "func", source = "claims the free record slot, fills its header, id, step and halfword fields; comment says the same" }
-Actor_SpawnHelper = { addr = 0x8015CC00, type = "func", source = "Creates a helper actor from its script id, step, selection and position." }
+Actor_SpawnAt = { addr = 0x8015CC00, type = "func", source = "Creates an actor at a position from its script id, step, selection and position." }
 SND_Init = { addr = 0x8015CD00, type = "func", source = "Initializes the sound system." }
 SND_Start = { addr = 0x8015CE70, type = "func", source = "Starts the sound system." }
 SND_Exit = { addr = 0x8015CEBC, type = "func", source = "Shuts down the sound system." }

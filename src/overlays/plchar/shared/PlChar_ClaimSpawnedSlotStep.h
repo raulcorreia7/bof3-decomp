@@ -1,7 +1,7 @@
-#ifndef PLCHAR_CHAR_CLAIM_HELPER_SLOT_STEP_H
-#define PLCHAR_CHAR_CLAIM_HELPER_SLOT_STEP_H
+#ifndef PLCHAR_CHAR_CLAIM_SPAWNED_SLOT_STEP_H
+#define PLCHAR_CHAR_CLAIM_SPAWNED_SLOT_STEP_H
 
-static inline void PlChar_ClaimHelperSlotStep(void) {
+static inline void PlChar_ClaimSpawnedSlotStep(void) {
     u8 slot;
 
     if (!(SELF(Actor)->direction & 1)) {

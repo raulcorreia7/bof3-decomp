@@ -8,11 +8,11 @@ MATCH static void PlChar_RunSpawnedActorTurnMode(void) {
     SYS_DISPATCH_TASK(g_PlCharSpawnedActorTurnModeHandlers, 2, g_Self);
 }
 
-#include "overlays/plchar/shared/PlChar_ClaimHelperSlotStep.h"
+#include "overlays/plchar/shared/PlChar_ClaimSpawnedSlotStep.h"
 
 /* func_801CFAA8 */
 MATCH static void PlChar_StartSpawnedActorTurn(void) {
-    PlChar_ClaimHelperSlotStep();
+    PlChar_ClaimSpawnedSlotStep();
 }
 
 #include "overlays/plchar/shared/PlChar_ClearModeIfSlotFree.h"

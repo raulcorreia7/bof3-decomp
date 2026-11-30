@@ -512,7 +512,7 @@ MATCH void func_801F3F80(void) {
     y         = g_Game.members[0].pos.y.fixed;
     x         = g_Game.members[0].pos.x.fixed;
     selection = D_801F4644[index];
-    result    = Actor_SpawnHelper(3, 0, selection, x, y, g_Game.members[0].pos.z.fixed);
+    result    = Actor_SpawnAt(3, 0, selection, x, y, g_Game.members[0].pos.z.fixed);
     if ((u8)result != GAME_NONE) {
         SELF(Actor)->param.unk_0B = result;
     }
@@ -530,7 +530,7 @@ MATCH static void func_801F400C(void) {
     y         = g_Game.members[1].screen_y.signed_value;
     x         = g_Game.members[1].screen_x.signed_value;
     selection = D_801F4644[index];
-    result    = Actor_SpawnHelper(3, 0, selection, x, y, g_Game.members[1].pos.z.fixed);
+    result    = Actor_SpawnAt(3, 0, selection, x, y, g_Game.members[1].pos.z.fixed);
     if ((u8)result != GAME_NONE) {
         SELF(Actor)->param.unk_0B = result;
     }
@@ -548,7 +548,7 @@ MATCH static void func_801F4098(void) {
     y         = g_Game.members[2].screen_y.signed_value;
     x         = g_Game.members[2].screen_x.signed_value;
     selection = D_801F4644[index];
-    result    = Actor_SpawnHelper(3, 0, selection, x, y, g_Game.members[2].pos.z.fixed);
+    result    = Actor_SpawnAt(3, 0, selection, x, y, g_Game.members[2].pos.z.fixed);
     if ((u8)result != GAME_NONE) {
         SELF(Actor)->param.unk_0B = result;
     }
