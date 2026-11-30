@@ -1,25 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* Opcodes 0xE0 to 0xEF of the actor script: start and end scripts, actor flags. */
-typedef enum ActorScriptControl {
-    ACTOR_SCRIPT_CONTROL_START_FACING_PARTY     = 0xE0, /* args: [wait]; script of the facing opposite the leader, mark the interaction moving */
-    ACTOR_SCRIPT_CONTROL_START_SELECTED         = 0xE1, /* args: [script] [wait]; select the actor script and mark it pending */
-    ACTOR_SCRIPT_CONTROL_SET_WAIT               = 0xE2, /* args: [wait_hi] [wait_lo]; set the interaction wait */
-    ACTOR_SCRIPT_CONTROL_START_DIRECTION        = 0xE3, /* args: [wait]; start with the current direction */
-    ACTOR_SCRIPT_CONTROL_RELEASE_ROUTE          = 0xE4, /* release the route lock and the wait on the stream */
-    ACTOR_SCRIPT_CONTROL_END_SCRIPT             = 0xE5, /* end the script and restore the actor mode */
-    ACTOR_SCRIPT_CONTROL_CLEAR_ACTOR            = 0xE6, /* clear the actor header flags */
-    ACTOR_SCRIPT_CONTROL_SELECT_ROUTE           = 0xE7, /* args: [route]; select the scene route and stop moving */
-    ACTOR_SCRIPT_CONTROL_SET_UNK_04             = 0xE8, /* args: [value]; store in the interaction state */
-    ACTOR_SCRIPT_CONTROL_RUN_ACTOR              = 0xE9, /* args: seven bytes; run the actor along its route, hold until done */
-    ACTOR_SCRIPT_CONTROL_SET_TINT               = 0xEA, /* args: [r] [g] [b] [steps]; fade or set the actor tint */
-    ACTOR_SCRIPT_CONTROL_TOGGLE_HIDDEN          = 0xEB, /* toggle the hidden flag */
-    ACTOR_SCRIPT_CONTROL_TOGGLE_NO_SCRIPT_START = 0xEC, /* toggle the no-script-start option */
-    ACTOR_SCRIPT_CONTROL_TOGGLE_ROUTE_LOCK      = 0xED, /* toggle the route-lock option */
-    ACTOR_SCRIPT_CONTROL_TOGGLE_WAIT_STREAM     = 0xEE, /* toggle the wait-stream option */
-    ACTOR_SCRIPT_CONTROL_MARK_MOVING            = 0xEF, /* mark the interaction moving */
-} ActorScriptControl;
-
 /* func_801A9944 */
 MATCH u8 Script_OpsRunControl(void* sub, s32 target, u8 value) {
     u8*    target_bytes;

@@ -1,26 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* Opcodes 0xF0 to 0xFF of the actor script table. */
-/* Opcodes 0xF0 to 0xFF of the actor script table. */
-typedef enum ActorScriptMotion {
-    ACTOR_SCRIPT_MOTION_CLEAR_SCRIPT_ACTIVE = 0xF0, /* clear GAME_FLAG_SCRIPT_ACTIVE */
-    ACTOR_SCRIPT_MOTION_SET_SCRIPT_ACTIVE   = 0xF1, /* set GAME_FLAG_SCRIPT_ACTIVE */
-    ACTOR_SCRIPT_MOTION_MOVE_SCRIPT         = 0xF2, /* args: [script_id] [steps]; start the move script */
-    ACTOR_SCRIPT_MOTION_MOVE_SCRIPT_RAMP_Z  = 0xF3, /* args: [script_id] [steps] [z]; also ramp vz to z */
-    ACTOR_SCRIPT_MOTION_SET_Z_VELOCITY      = 0xF4, /* args: [z] [steps]; vz to target, stop vx and vy */
-    ACTOR_SCRIPT_MOTION_STOP_MOVING         = 0xF5, /* clear GAME_CURSOR_FLAG_MOVING */
-    ACTOR_SCRIPT_MOTION_SET_SCENARIO_STATE  = 0xF6, /* args: [value] -> g_ScenarioState.state_04 */
-    ACTOR_SCRIPT_MOTION_WALK_TO             = 0xF7, /* args: [x] [y] [steps]; step to the cell, z follows */
-    ACTOR_SCRIPT_MOTION_SET_ACTOR_MODE      = 0xF8, /* args: [mode]; func_801AC768 stores mode and walk fields */
-    ACTOR_SCRIPT_MOTION_WAIT_WALK_ROUTE     = 0xF9, /* args: [a] [b]; step the walk, wait while it runs */
-    ACTOR_SCRIPT_MOTION_SET_Z_POSITION      = 0xFA, /* args: [id] [keep] [z]; set z, stop the z move */
-    ACTOR_SCRIPT_MOTION_SET_CELL_PALETTE    = 0xFB, /* Area_CellSetPalette at the cell; cue 1.3 when set */
-    ACTOR_SCRIPT_MOTION_CLEAR_CELL_PALETTE  = 0xFC, /* Area_CellClearPalette at the cell; cue 1.3, cleared */
-    ACTOR_SCRIPT_MOTION_WAIT_SCRIPT_READY   = 0xFD, /* wait while the script stream reports not ready */
-    ACTOR_SCRIPT_MOTION_PLAY_CUE_ON_SCRIPT  = 0xFE, /* args: [cue] [pc]; play 0x200|cue when record changed */
-    ACTOR_SCRIPT_MOTION_WAIT                = 0xFF, /* hold the cursor at this record */
-} ActorScriptMotion;
-
 /* Entity spawn counter cell in scratchpad (signed 16-bit slot index). */
 /* The entry cell is stored through D_1F800002 and read back signed. */
 /* func_801A9DE8 */

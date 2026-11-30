@@ -10,22 +10,22 @@ MATCH u16 Script_FindLabel(ScriptState* state, u8 wanted_id, u8* base) {
     s32 opcode;
 
     cursor = state->cursor;
-    if (!(cursor & 0x4000)) {
+    if (!(cursor & ACTOR_SCRIPT_LABEL_FLAG)) {
         return cursor;
     }
-    if (base[offset] == 0x0A && base[offset + 1] == wanted_id) {
+    if (base[offset] == ACTOR_SCRIPT_FLOW_SKIP && base[offset + 1] == wanted_id) {
         goto done;
     }
 loop:
     record = base + (u16)offset;
     opcode = record[0];
-    if ((opcode & BYTE_MASK) == 0xF8) {
+    if ((opcode & BYTE_MASK) == ACTOR_SCRIPT_MOTION_SET_ACTOR_MODE) {
         if (record[1] == 7) {
             offset += 5;
         } else {
             offset += 2;
         }
-    } else if ((opcode - 14) < 2U) {
+    } else if ((opcode - ACTOR_SCRIPT_FLOW_RUN_SCRIPT) < 2U) {
         if (record[3] & 0x2) {
             offset += 5;
         } else {
@@ -34,7 +34,7 @@ loop:
     } else {
         offset += s_ActorScriptLengths[opcode & BYTE_MASK];
     }
-    if (base[(u16)offset] != 0x0A || base[(u16)offset + 1] != wanted_id) {
+    if (base[(u16)offset] != ACTOR_SCRIPT_FLOW_SKIP || base[(u16)offset + 1] != wanted_id) {
         goto loop;
     }
 done:
