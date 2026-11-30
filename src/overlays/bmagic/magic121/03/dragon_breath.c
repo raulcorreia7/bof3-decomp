@@ -144,11 +144,11 @@ MATCH static void BMagic_DragonBreathBeamHit(void) {
 
 /* func_801EF324 */
 MATCH static void BMagic_DragonBreathBeamHold(void) {
-    PartyMember* work;
+    PartyMember* member;
 
-    work = SELF(PartyMember);
-    if (++work->work[0] == 0x2E) {
-        work->header.step++;
+    member = SELF(PartyMember);
+    if (++member->work[0] == 0x2E) {
+        member->header.step++;
     }
 }
 

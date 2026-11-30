@@ -281,19 +281,19 @@ MATCH static void func_801EFE14(LINE_F4* prim, s32* out, SVECTOR v0, SVECTOR v1,
 }
 
 MATCH static void func_801EFEB8(void) {
-    PartyMember* work;
+    PartyMember* member;
     SVECTOR      pos;
     SVECTOR      rot;
     MATRIX       matrix;
     long         flags;
 
     PushMatrix();
-    work = SELF(PartyMember);
+    member = SELF(PartyMember);
     setVector(&rot, 0, 0, 0);
-    if (work->slot == 13) {
-        rot.vz = work->work[0];
+    if (member->slot == 13) {
+        rot.vz = member->work[0];
     }
-    setVector(&pos, (work->pos.x.fixed >> 9) - 0x4000, (work->pos.y.fixed >> 9) - 0x4000, -COORD_INT(work->pos.z) / 2);
+    setVector(&pos, (member->pos.x.fixed >> 9) - 0x4000, (member->pos.y.fixed >> 9) - 0x4000, -COORD_INT(member->pos.z) / 2);
     RotTransMatrix(&pos, matrix, &flags);
     Camera_SetModelMatrix(&rot, &matrix);
 }

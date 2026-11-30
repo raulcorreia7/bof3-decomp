@@ -153,16 +153,16 @@ MATCH static void BMagic_HowlingChildHold(void) {
 
 /* func_801EF4A8 */
 MATCH static void BMagic_HowlingChildBack(void) {
-    PartyMember* work;
+    PartyMember* member;
 
     Script_AnimStepLoop();
-    work = SELF(PartyMember);
-    work->work[0] += work->work[3];
-    work->work[1] += work->work[4];
-    work->scale.x += work->work[0];
-    work->scale.y += work->work[1];
-    if (work->work[0] == 0xC00) {
-        work->header.step++;
+    member = SELF(PartyMember);
+    member->work[0] += member->work[3];
+    member->work[1] += member->work[4];
+    member->scale.x += member->work[0];
+    member->scale.y += member->work[1];
+    if (member->work[0] == 0xC00) {
+        member->header.step++;
     }
 }
 
