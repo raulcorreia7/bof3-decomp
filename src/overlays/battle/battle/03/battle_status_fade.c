@@ -1,0 +1,103 @@
+/* The status fade effects. */
+#include "battle_03.h"
+
+/* func_801DDAB4 */
+MATCH void Battle_StartStatusFade(u32 status) {
+    if ((status & 0x80u) != 0u) {
+        GFX_PaletteAllocFade((void*)SP_REF(volatile void*, 0x44u), -6, -10, 0, 0);
+    }
+}
+
+MATCH void func_801DDAF0(void) {
+    PartyMember*          work_a;
+    volatile PartyMember* work_b;
+    u32                   index;
+
+    index                               = Battle_AllocEffect(0u, 6u) & BYTE_MASK;
+    work_a                              = SELF(PartyMember);
+    g_BattleEffects[index].arg.unk_09   = 0u;
+    work_b                              = SELF(PartyMember);
+    g_BattleEffects[index].target.party = work_a;
+    g_BattleEffects[index].pos.x        = work_b->pos.x;
+    g_BattleEffects[index].pos.y        = work_b->pos.y;
+    g_BattleEffects[index].pos.z.fixed  = work_b->pos.z.fixed;
+}
+
+/* Active-enemy flag bytes: element 0 of this stride-0x118 table corresponds to
+ * master record slot 3 (the three preceding slots are the party members). */
+
+MATCH void func_801DDB7C(void) {
+    PartyMember*  work;
+    EnemyBattler* enemy;
+    u8            index;
+
+    index = 0u;
+    while (index < 3u) {
+        if (ACTOR_IN_USE(g_Game.members[index])) {
+            work = &g_Game.members[index];
+            SELF_SET((work));
+            g_GameState = work;
+            func_801DDAF0();
+        } else {
+            Battle_AllocEffect(0u, 0u);
+        }
+        index += 1u;
+    }
+
+    index = 3u;
+    while (index < 11u) {
+        if ((ENEMY_COMBATANT(index).header.flags & 0x1u) != 0u) {
+            enemy = (EnemyBattler*)g_BattleEnemies + index;
+            SELF_SET((enemy));
+            BATTLE_CURRENT_ENEMY_PTR = enemy;
+            func_801DDAF0();
+        } else {
+            Battle_AllocEffect(0u, 0u);
+        }
+        index += 1u;
+    }
+}
+
+/* Countdown/retry state bytes: per-battler fields viewed as arrays whose
+ * element stride equals one battler record (0x140 local, 0x118 enemy).
+ * D_801EAFFC holds short-counter thresholds; D_801EAFF4 maps a retry-state
+ * byte to the retry percentage used for the long-shot reroll below. */
+
+MATCH u8 func_801DDCB4(u32 battler_index) {
+    u32 id;
+    u32 id2;
+    u8  counter;
+    u8  state;
+    s32 limit;
+    s32 r100;
+    u8* rt;
+    /* FAKE: retail keeps the enemy row index in v0 and scales it in v1. */
+    FAKE_REG(u32, enemy_index, "v0");
+
+    id = battler_index & BYTE_MASK;
+    if (id < 3u) {
+        counter = g_Game.members[id].u.turn.counter & BYTE_MASK;
+    } else {
+        counter = ENEMY_COMBATANT(id).turn.counter & BYTE_MASK;
+    }
+    if (counter == 0u) {
+        return 0u;
+    }
+
+    r100 = RANDOM_PERCENT();
+    if (counter < 3u ? (s_BattleStatusRecoveryChances[counter] >= r100) : (r100 < 76)) {
+        return 1u;
+    }
+
+    rt  = s_BattleStatusRecoveryPenalties;
+    id2 = battler_index & BYTE_MASK;
+    if (id2 < 3u) {
+        state = g_Game.members[id2].chr.stats.resistances[RES_INDEX_STATUS];
+    } else {
+        enemy_index = id2 - 3u;
+        state       = g_BattleEnemyBattlers[enemy_index].stats.resistances[RES_INDEX_STATUS];
+    }
+
+    limit = 10000 - rt[state] * 50;
+    return (RANDOM_MOD(10000) <= limit) ? 1u : 0u;
+}

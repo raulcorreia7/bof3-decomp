@@ -3,7 +3,6 @@
 #ifdef NON_MATCHING
 NON_MATCHING s32 func_801BA678(void) {
     s32 near_x;
-    s32 near_y;
     s32 ahead_x;
     s32 ahead_y;
     s32 dx;
@@ -44,11 +43,10 @@ NON_MATCHING s32 func_801BA678(void) {
         near_x++;
     }
     if (D_80181B00[SELF(Actor)->direction][1] == 1) {
-        near_y = COORD_INT(SELF(Actor)->pos.y) + 1;
+        func_801BBCCC(ahead_x, ahead_y, near_x, COORD_INT(SELF(Actor)->pos.y) + 1);
     } else {
-        near_y = COORD_INT(SELF(Actor)->pos.y);
+        func_801BBCCC(ahead_x, ahead_y, near_x, COORD_INT(SELF(Actor)->pos.y));
     }
-    func_801BBCCC(ahead_x, ahead_y, near_x, near_y);
 
     dir = SELF(Actor)->direction;
     if (!(dir & 1)) {

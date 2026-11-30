@@ -1,0 +1,112 @@
+/* The turn queue: cancelling and inserting a turn. */
+#include "battle_03.h"
+
+/* clears the small local/enemy action scratch flags for one battler
+ * and removes it from the ranked owner list if present.
+ */
+/* func_801DD14C */
+MATCH void Battle_CancelTurn(u8 battler_index) {
+    u8 index;
+
+    if (BATTLER_IS_PLAYER(battler_index)) {
+        g_Game.members[battler_index].u.turn.damage_flags.value &= ~BATTLER_DAMAGE_DEFENDING;
+        g_Game.members[battler_index].u.turn.command.type = 0u;
+        g_Game.members[battler_index].u.turn.action_flags.value &= ~BATTLER_ACTION_ABILITY_ALT_POSE;
+    } else {
+        u32 f                                                  = ENEMY_COMBATANT(battler_index).turn.damage_flags.value;
+        ENEMY_COMBATANT(battler_index).turn.command.type       = 0u;
+        ENEMY_COMBATANT(battler_index).turn.damage_flags.value = f & ~2u;
+    }
+
+    index = 0u;
+    while (index < *(&g_Battle.turn_count)) {
+        if (battler_index == g_Battle.turn_order[index]) {
+            g_Battle.turn_order[index] = 0xFFu;
+        }
+        index += 1u;
+    }
+}
+
+/* func_801DD26C */
+MATCH void Battle_InsertTurnFirst(s8 battler) {
+    volatile u8* b                        = &g_Battle.turn_cursor;
+    s32          temp                     = b[0] - 1;
+    b[0]                                  = temp;
+    g_Battle.turn_order[temp & BYTE_MASK] = battler;
+}
+
+MATCH void func_801DD29C(void) {
+    s8* p;
+    s8* r;
+    u8  v;
+
+    p = &g_Battle.command_count;
+    if (*p < 3) {
+        r = p;
+        while (*r < 3) {
+            v = D_801462F6[*r];
+            if ((v & BYTE_MASK) == GAME_NONE) {
+                break;
+            }
+            ((u8*)r)[-0x15]                                       = v;
+            g_Game.members[(v & BYTE_MASK)].u.turn.command.type   = BATTLE_COMMAND_ATTACK;
+            g_Game.members[((u8*)r)[-0x15]].u.turn.command.target = 3;
+            ((u8*)r)[0] += 1;
+        }
+    }
+}
+
+/* func_801DD350 */
+MATCH void Effect_RotatePosition(PartyMember* work) {
+    BattleRotateWorkPair(work, 0x0C, 0x10);
+}
+
+MATCH void func_801DD3CC(PartyMember* work) {
+    BattleRotateWorkPair(work, 0x18, 0x1C);
+}
+
+/* The battle-local work pointer cell lives in normal RAM, not scratchpad;
+ * reads of the cell itself are ordinary loads in the original code.
+ */
+
+/* reports whether the current local work is eligible for the queued
+ * branch, optionally applying the reprisal-pending gate and one random threshold.
+ */
+MATCH u8 func_801DD448(void) {
+    PartyMember*  work;
+    volatile u16* gate;
+    u16           gate_flags;
+    u8            threshold;
+
+    gate       = &g_Battle.flags;
+    gate_flags = *gate;
+    if ((gate_flags & BATTLE_STATE_REPRISAL_PENDING) != 0u) {
+        *gate = gate_flags & ~BATTLE_STATE_REPRISAL_PENDING;
+        return 0u;
+    }
+
+    work = g_Game.current;
+    if ((work->u.turn.damage_flags.value & BATTLER_DAMAGE_COMMAND_ENTERED) != 0u) {
+        return 0u;
+    }
+    if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
+        return 0u;
+    }
+    if (HAS_STATUS(*work, 0x4864u)) {
+        return 0u;
+    }
+    if ((LOBU(g_Battle.action_type) == BATTLE_ACTION_ABILITY) && (LOHU(g_Battle.action_id) == ABILITY_TIMED_BLOW)) {
+        return 0u;
+    }
+
+    if ((g_Battle.action_lock != 0u) && ((g_Game.current->u.turn.action_flags.value & BATTLER_ACTION_SUPPRESSION_EXEMPT) == 0u)) {
+        return 0u;
+    }
+
+    work = g_Game.current;
+    if ((work->u.turn.damage_flags.value & BATTLER_DAMAGE_REPRISAL) == 0u) {
+        threshold = work->chr.stats.reprisal_chance;
+        return (RANDOM_PERCENT()) < threshold;
+    }
+    return 1u;
+}
