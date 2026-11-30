@@ -43,7 +43,7 @@ MATCH void Scene_ZigBoatPart1Run(void) {
             *progress            = 0;
             g_ScriptVars[2]      = 2;
             g_ScenarioState.step = 4;
-            Game_RequestAreaChange(AREA_ID_ZIG_BOAT, 0x50000, 0x5D0000, 0x83);
+            Game_RequestAreaChange(AREA_ID_ZIG_BOAT, 0x50000, 0x5D0000, AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
             g_GameEntryMode = GAME_NONE;
             break;
         }

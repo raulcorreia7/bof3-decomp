@@ -29,7 +29,7 @@ MATCH void Scene_Mode7Run(void) {
             }
             break;
         case 2:
-            Game_RequestAreaChange(AREA_ID_MOUNT_BOUMORE_FIRST, 0x68000, 0x230000, 1);
+            Game_RequestAreaChange(AREA_ID_MOUNT_BOUMORE_FIRST, 0x68000, 0x230000, FACING_UP);
             g_GameRequestType    = GAME_NONE;
             g_GameEntryMode      = GAME_NONE;
             g_ScenarioState.step = 3;

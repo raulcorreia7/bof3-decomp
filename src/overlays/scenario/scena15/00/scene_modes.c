@@ -1408,7 +1408,7 @@ MATCH void func_801FAFA8(void) {
             break;
         case 25:
             if (!WINDOW_EFFECT_BUSY()) {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_AreaCameraOffsetZ      = 0x5DC;
                 g_AreaCameraRefreshCount = 2;
@@ -1481,7 +1481,7 @@ MATCH void func_801FAFA8(void) {
             break;
         case 51:
             if (g_ScriptVars[0] == 1) {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.step = 0x34;
             }

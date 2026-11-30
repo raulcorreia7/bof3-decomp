@@ -117,11 +117,11 @@ MATCH void Scene_EmitaiFightRun(void) {
             SYS_SetFlag(g_SceneFlags, 0x29);
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 1:
-                    Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(53), TO_COORD(7), 0x83);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(53), TO_COORD(7), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
                     g_GamePrevSelection = GAME_NONE;
                     break;
                 case 2:
-                    Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(53), TO_COORD(7), 0x82);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(53), TO_COORD(7), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                     g_GamePrevSelection = GAME_NONE;
                     break;
             }
@@ -136,7 +136,7 @@ MATCH void Scene_EmitaiFightRun(void) {
             }
             g_ScenarioState.step = 22;
             SYS_SetFlag(g_SceneFlags, 0x2A);
-            Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(90), TO_COORD(6), 0x84);
+            Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(90), TO_COORD(6), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
             g_GamePrevSelection = GAME_NONE;
             break;
         case 22:
@@ -147,11 +147,11 @@ MATCH void Scene_EmitaiFightRun(void) {
             g_ScriptVars[2]      = 2;
             switch (g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK) {
                 case 1:
-                    Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(197), TO_COORD(14), 0x86);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(197), TO_COORD(14), AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
                     g_GamePrevSelection = GAME_NONE;
                     break;
                 case 2:
-                    Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(197), TO_COORD(14), 0x85);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(197), TO_COORD(14), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
                     g_GamePrevSelection = GAME_NONE;
                     break;
             }

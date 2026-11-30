@@ -89,7 +89,7 @@ MATCH void Scene_YggdrasilMasterPart2Run(void) {
         case 1:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 UI_ModeSet(UI_MODE_SLOW_FADE_IN);
-                g_AreaDrawFlags      = 0x1F;
+                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_ScenarioState.step = 2;
             }
             break;
@@ -177,7 +177,7 @@ MATCH void Scene_YggdrasilMasterPart2Run(void) {
             if (g_GameStateIndex == 0) {
                 g_ScenarioState.step = 0xD;
                 Game_RequestAreaChange(AREA_ID_YGGDRASIL_MASTER, 0x160000, 0x130000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
-                SND_BGMPlay(0x79, 0x64, 8);
+                SND_BGMPlay(0x79, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             }
             break;
         case 13:
