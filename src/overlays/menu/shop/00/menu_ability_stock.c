@@ -44,8 +44,8 @@ MATCH void Shop_DrawAbilityStock(MenuPanelTask* task) {
     UI_TextDraw((task->pos.vx - title_x), (task->pos.vy + 7), UI_TEXT_NORMAL, MENU_LABEL_LENGTH, D_801E5D1C);
     TEXT_Format(g_UITextFormatBuffer, D_801D0E7C, Party_CountAbilities(CHAR_INDEX_RYU, 0xFF, 0) & BYTE_MASK, 0x80);
     UI_TextDrawGlyphString((task->pos.vx + 85), (task->pos.vy + 146), UI_TEXT_NORMAL, g_UITextFormatBuffer);
-    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, D_801E5C78, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, D_801E5C84, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, g_ShopLine1Run, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, g_ShopLine2Run, UI_SPRITE_ALT_PAGE);
     for (i = 0; i < 10; i++) {
         UI_SpriteDraw(task->pos.vx + (i + 5) * 8, task->pos.vy, 1, UI_SPRITE_ALT_PAGE);
     }
@@ -108,8 +108,8 @@ MATCH void Shop_DrawSkillList(MenuPanelTask* task) {
         name_width = 5;
     }
     UI_TextDraw((task->pos.vx - (u32)((u8)name_width * 6 - 72)), (task->pos.vy + 7), UI_TEXT_NORMAL, CHARACTER_NAME_LENGTH, record);
-    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (task->flags & MENU_LIST_FLAG_TAB_2) ? D_801E5C90 : (u8*)&D_801E5C78, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDrawRun(task->pos.vx - 8, task->pos.vy, (task->flags & MENU_LIST_FLAG_TAB_1) ? D_801E5CB4 : D_801E5CA8, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (task->flags & MENU_LIST_FLAG_TAB_2) ? g_ShopLine1FlagRun : g_ShopLine1Run, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun(task->pos.vx - 8, task->pos.vy, (task->flags & MENU_LIST_FLAG_TAB_1) ? g_ShopLine3FlagRun : g_ShopLine3Run, UI_SPRITE_ALT_PAGE);
     flags = task->flags;
     if (!(flags & MENU_LIST_FRAME_MASK)) {
         task->flags = 0;
@@ -229,9 +229,9 @@ MATCH void Shop_DrawSkillInkCount(s16 panel_x, s16 panel_y) {
     value = Item_Count(ITEM_CATEGORY_ITEM, ITEM_SKILL_INK, 0);
     TEXT_Format(g_UITextFormatBuffer, D_801D0E84, value & HALF_MASK);
     UI_TextDrawAscii(x + 52, y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
-    UI_SpriteDrawRun(x, FIX_INT(scaled_y), D_801E5CC0, 0);
+    UI_SpriteDrawRun(x, FIX_INT(scaled_y), g_ShopSkillInkCaptionLeft, 0);
     for (i = 0; i < 9; i++) {
-        UI_SpriteDrawRun((base_x + (i * 8)), FIX_INT(scaled_y), D_801E5CCC, 0);
+        UI_SpriteDrawRun((base_x + (i * 8)), FIX_INT(scaled_y), g_ShopSkillInkCaptionMiddle, 0);
     }
-    UI_SpriteDrawRun(base_x, base_y, D_801E5CD8, 0);
+    UI_SpriteDrawRun(base_x, base_y, g_ShopSkillInkCaptionRight, 0);
 }

@@ -509,7 +509,7 @@ MATCH static void func_801E3F5C(MenuPanelTask* panel) {
 
     UI_WindowDraw(((u16)panel->pos.vx + 3), ((u16)panel->pos.vy + 3), 101, *count * 16 + 25, 0, g_WindowStyle);
     UI_TextDraw(((u16)panel->pos.vx + 39), ((u16)panel->pos.vy + 7), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)D_801E5EFC[0]);
-    UI_SpriteDrawRun((u16)panel->pos.vx, (u16)panel->pos.vy, D_801E5E7C, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun((u16)panel->pos.vx, (u16)panel->pos.vy, g_MenuSortWindowHeader, UI_SPRITE_ALT_PAGE);
     i = 0;
     if (*count != 0) {
         do {
@@ -526,13 +526,13 @@ MATCH static void func_801E3F5C(MenuPanelTask* panel) {
                 row = i * 0x10 + 0x1A;
                 UI_TextDraw(((u16)panel->pos.vx + 7), ((u16)panel->pos.vy + row), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)color);
             }
-            UI_SpriteDrawRun((u16)panel->pos.vx, ((u16)panel->pos.vy + (i * 2 + 3) * 8), D_801E5EA0, UI_SPRITE_ALT_PAGE);
-            UI_SpriteDrawRun((u16)panel->pos.vx, ((u16)panel->pos.vy + (i * 2 + 4) * 8), D_801E5EA0, UI_SPRITE_ALT_PAGE);
+            UI_SpriteDrawRun((u16)panel->pos.vx, ((u16)panel->pos.vy + (i * 2 + 3) * 8), g_MenuSortRowFrame, UI_SPRITE_ALT_PAGE);
+            UI_SpriteDrawRun((u16)panel->pos.vx, ((u16)panel->pos.vy + (i * 2 + 4) * 8), g_MenuSortRowFrame, UI_SPRITE_ALT_PAGE);
             i++;
         } while (i < D_801E5F0C);
     }
     row = i * 0x10 + 0x18;
-    UI_SpriteDrawRun((u16)panel->pos.vx, ((u16)panel->pos.vy + row), D_801E5EAC, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun((u16)panel->pos.vx, ((u16)panel->pos.vy + row), g_MenuSortWindowFooter, UI_SPRITE_ALT_PAGE);
 }
 
 /* func_801E4224 */
@@ -698,8 +698,8 @@ MATCH static void func_801E45C0(MenuPanelTask* task) {
     title_x = (Game_ReadCommand((u8*)D_801E5F60) & BYTE_MASK) * 4 - 0x3A;
     UI_TextDraw(((u16)task->pos.vx - title_x), ((u16)task->pos.vy + 7), UI_TEXT_NORMAL, MENU_LABEL_LENGTH, (u8*)D_801E5F60);
 
-    UI_SpriteDrawRun((u16)task->pos.vx, (u16)task->pos.vy, (u8*)D_801E5F48, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDrawRun((u16)task->pos.vx, (u16)task->pos.vy, (u8*)D_801E5F54, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun((u16)task->pos.vx, (u16)task->pos.vy, g_ShopMasterLine1Run, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun((u16)task->pos.vx, (u16)task->pos.vy, g_ShopMasterLine2Run, UI_SPRITE_ALT_PAGE);
     for (i = 0; i < 5; i++) {
         UI_SpriteDraw(((u16)task->pos.vx + (i + 5) * 8), (u16)task->pos.vy, 1, UI_SPRITE_ALT_PAGE);
     }
