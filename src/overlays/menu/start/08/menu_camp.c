@@ -749,9 +749,9 @@ MATCH void Menu_RunCampStep(void) {
 
 /* func_801E3EC4 */
 MATCH void Menu_CampStep0(void) {
-    u8* hint;
-    u8* work;
-    u8* tail;
+    u8*    hint;
+    Actor* work;
+    Actor* tail;
 
     hint              = &g_EmiLoadedCharacterIndex;
     g_Game.flags      = 0;
@@ -762,12 +762,12 @@ MATCH void Menu_CampStep0(void) {
     Party_MemberLoadSprite(CHAR_ID_RYU_YOUNG, 0);
     SELF_BYTES[0]                    = 1;
     g_Game.current->chr.character_id = CHAR_ID_RYU_YOUNG;
-    work                             = SELF_BYTES;
-    work[0x29]                       = 0;
-    tail                             = SELF_BYTES;
-    FIELD(s16, work, 0x2Eu)          = 0x10A;
-    FIELD(s16, work, 0x30u)          = 0x51;
-    tail[0x48]                       = 0;
+    work                             = SELF(Actor);
+    work->draw_layer                 = 0;
+    tail                             = SELF(Actor);
+    work->screen_x                   = 0x10A;
+    work->screen_y                   = 0x51;
+    tail->unk_48                     = 0;
     SELF_BYTES[9]                    = 1;
     SELF_BYTES[0x24]                 = 0x81;
     SELF_BYTES[6]                    = 4;
