@@ -15,6 +15,7 @@ Scene_DispatchActor = { addr = 0x801F9D48, type = "func", source = "dispatches a
 Scene_Scenario4TestStepTrigger = { addr = 0x801F9DB4, type = "func", source = "Scenario 4's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
 Scene_ShowMessage = { addr = 0x801F9FD0, type = "func", source = "Starts the area message of the given index, switches the game state to 2 and sets the script-active flag." }
 Scene_DispatchByPosition = { addr = 0x801FA010, type = "func", source = "dispatches a scene handler by position index" }
+Scene_Mode2Begin = { addr = 0x801FA074, type = "func", source = "trigger that sets the scene mode to 2 at step 0" }
 Party_ResetToRyuNinaYoung = { addr = 0x801FA0B4, type = "func", source = "Loads the young Ryu, Nina and Momo archives, clears the orders and joins young Ryu and Nina." }
 Scene_SetPartyRyuYoungNinaYoungMomo = { addr = 0x801FA12C, type = "func", source = "Streams the EMI family for young Ryu, young Nina and Momo, empties g_Game.party_size and joins the three with Party_MemberJoin." }
 Scene_ModeIdle_801FA178 = { addr = 0x801FA178, type = "func", source = "An empty routine; its callers dispatch to it through a table." }

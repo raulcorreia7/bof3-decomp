@@ -632,7 +632,8 @@ MATCH bool Scene_PartyHasGarr(void) {
 
 #include "overlays/scenario/shared/Scene_DispatchByPosition.h"
 
-MATCH void func_801FDAFC(void) {
+/* func_801FDAFC */
+MATCH void Scene_Mode6BeginAtStep10(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 6;
     g_ScenarioState.step     = 0xA;

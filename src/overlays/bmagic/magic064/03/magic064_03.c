@@ -5,7 +5,8 @@
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-MATCH void func_801EECDC(void) {
+/* func_801EECDC */
+MATCH void BMagic_WeretigerNextMode(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -133,7 +134,8 @@ MATCH void func_801EF0E0(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF20C(void) {
+/* func_801EF20C */
+MATCH void BMagic_WeretigerFreeFadeTarget(void) {
     u8 timer;
 
     timer = SELF(PartyMember)->unk_09;
@@ -275,11 +277,13 @@ MATCH void BMagic_WeretigerCopyRun(void) {
     }
 }
 
-MATCH void func_801EF87C(void) {
+/* func_801EF87C */
+MATCH void BMagic_WeretigerNextStep(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF89C(void) {
+/* func_801EF89C */
+MATCH void BMagic_WeretigerCopyDispatch(void) {
     Callback table[2] = {BMagic_WeretigerCopySpawn, func_801F001C};
 
     table[SELF(PartyMember)->unk_03]();

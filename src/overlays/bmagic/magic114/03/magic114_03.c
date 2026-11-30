@@ -49,7 +49,8 @@ MATCH void func_801EEDA0(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-MATCH void func_801EEE84(void) {
+/* func_801EEE84 */
+MATCH void BMagic_FireWhipWaitTimer(void) {
     u8 count;
 
     count                    = SELF(PartyMember)->timer + 1;
@@ -60,7 +61,8 @@ MATCH void func_801EEE84(void) {
     }
 }
 
-MATCH void func_801EEEE4(void) {
+/* func_801EEEE4 */
+MATCH void BMagic_FireWhipWaitCount(void) {
     u8 count;
 
     count                     = SELF(PartyMember)->unk_09 + 1;
@@ -89,7 +91,8 @@ MATCH void BMagic_FireWhipLaunch(void) {
     g_BattleEffects[slot].target.party = g_BattleEffectBattler;
 }
 
-MATCH void func_801EEFFC(void) {
+/* func_801EEFFC */
+MATCH void BMagic_FireWhipRaysHold(void) {
     u8 count;
 
     count                     = SELF(PartyMember)->unk_09 - 1;
@@ -101,7 +104,8 @@ MATCH void func_801EEFFC(void) {
     BMagic_FireWhipDrawRays();
 }
 
-MATCH void func_801EF060(void) {
+/* func_801EF060 */
+MATCH void BMagic_FireWhipCountdown(void) {
     u8 count;
 
     count                    = SELF(PartyMember)->timer - 1;
@@ -123,7 +127,7 @@ MATCH void BMagic_FireWhipDrawRing(void) {
     u32 i;
     u32 row;
 
-    func_801EF6A8();
+    BMagic_FireWhipSetModelMatrix();
     prim = g_GfxPrimCursor;
     i    = 0;
     do {

@@ -2259,13 +2259,15 @@ MATCH void func_801FD4CC(void) {
     Scene_SetupParty(4);
 }
 
-MATCH void func_801FD4F4(void) {
+/* func_801FD4F4 */
+MATCH void Scene_Mode2Begin(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 2;
     g_ScenarioState.step     = 0;
 }
 
-MATCH void func_801FD528(void) {
+/* func_801FD528 */
+MATCH void Scene_Mode3BeginAtStep10(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 3;
     g_ScenarioState.step     = 0xA;
@@ -2360,7 +2362,8 @@ MATCH void func_801FDA74(void) {
     SYS_SetFlag(g_SceneFlags, 25U);
 }
 
-MATCH void func_801FDA9C(void) {
+/* func_801FDA9C */
+MATCH void Scene_Mode10BeginAtStep1(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 0xA;
     g_ScenarioState.step     = 1;

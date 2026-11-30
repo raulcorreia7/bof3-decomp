@@ -313,7 +313,8 @@ MATCH s8 func_801F9DF4(s32 x, s32 y) {
 
 #include "overlays/scenario/shared/Scene_DispatchByPosition.h"
 
-MATCH void func_801FA074(void) {
+/* func_801FA074 */
+MATCH void Scene_Mode2Begin(void) {
     Game_SetScriptActive();
     g_ScenarioState.timer_06 = 0xA;
     g_ScenarioState.state_04 = 2;

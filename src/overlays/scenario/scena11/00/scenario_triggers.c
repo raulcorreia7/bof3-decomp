@@ -573,7 +573,8 @@ MATCH void Scene_ParchPart1Begin(void) {
     g_ScenarioState.state_04 = 6;
 }
 
-MATCH void func_801FA7A8(void) {
+/* func_801FA7A8 */
+MATCH void Scene_Mode7Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -582,7 +583,8 @@ MATCH void func_801FA7A8(void) {
     g_ScenarioState.state_04 = 7;
 }
 
-MATCH void func_801FA7F4(void) {
+/* func_801FA7F4 */
+MATCH void Scene_Mode9Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -591,7 +593,8 @@ MATCH void func_801FA7F4(void) {
     g_ScenarioState.state_04 = 9;
 }
 
-MATCH void func_801FA840(void) {
+/* func_801FA840 */
+MATCH void Scene_Mode9BeginAtStep5(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 5;
     g_ScriptVars[1]          = 0;
@@ -600,7 +603,8 @@ MATCH void func_801FA840(void) {
     g_ScenarioState.state_04 = 9;
 }
 
-MATCH void func_801FA890(void) {
+/* func_801FA890 */
+MATCH void Scene_Mode10BeginAtStep20(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 0x14;
     g_ScriptVars[1]          = 0;
@@ -609,7 +613,8 @@ MATCH void func_801FA890(void) {
     g_ScenarioState.state_04 = 0xa;
 }
 
-MATCH void func_801FA8E0(void) {
+/* func_801FA8E0 */
+MATCH void Scene_Mode11BeginAtStep20(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 0x14;
     g_ScriptVars[1]          = 0;
@@ -618,7 +623,8 @@ MATCH void func_801FA8E0(void) {
     g_ScenarioState.state_04 = 0xb;
 }
 
-MATCH void func_801FA930(void) {
+/* func_801FA930 */
+MATCH void Scene_Mode11BeginAtStep2(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 2;
     g_ScriptVars[0]          = 0;
@@ -628,7 +634,8 @@ MATCH void func_801FA930(void) {
     g_ScenarioState.state_04 = 11;
 }
 
-MATCH void func_801FA988(void) {
+/* func_801FA988 */
+MATCH void Scene_Mode14Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -637,7 +644,8 @@ MATCH void func_801FA988(void) {
     g_ScenarioState.state_04 = 14;
 }
 
-MATCH void func_801FA9D4(void) {
+/* func_801FA9D4 */
+MATCH void Scene_Mode14BeginAtStep30(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 0x1e;
     g_ScriptVars[1]          = 0;

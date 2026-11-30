@@ -864,7 +864,8 @@ MATCH void func_801FB51C(void) {
     SCENA14_START_AREA_MESSAGE(MSG_SCENA14_006);
 }
 
-MATCH void func_801FB574(void) {
+/* func_801FB574 */
+MATCH void Scene_Mode5BeginAtStep5(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 5;
     g_ScenarioState.step     = 5;

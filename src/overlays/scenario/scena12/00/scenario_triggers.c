@@ -775,7 +775,8 @@ MATCH void Scene_ModeIdle_801FC5D4(void) {
 MATCH void Scene_ModeIdle_801FC5DC(void) {
 }
 
-MATCH void func_801FC5E4(void) {
+/* func_801FC5E4 */
+MATCH void Scene_Mode1Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -792,7 +793,8 @@ MATCH void Scene_ModeIdle_801FC630(void) {
 MATCH void Scene_ModeIdle_801FC638(void) {
 }
 
-MATCH void func_801FC640(void) {
+/* func_801FC640 */
+MATCH void Scene_Mode4BeginAtStep20(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 0x14;
     g_ScriptVars[1]          = 0;
@@ -801,7 +803,8 @@ MATCH void func_801FC640(void) {
     g_ScenarioState.state_04 = 4;
 }
 
-MATCH void func_801FC690(void) {
+/* func_801FC690 */
+MATCH void Scene_Mode5BeginAtStep20(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 0x14;
     g_ScriptVars[1]          = 0;
@@ -810,7 +813,8 @@ MATCH void func_801FC690(void) {
     g_ScenarioState.state_04 = 5;
 }
 
-MATCH void func_801FC6E0(void) {
+/* func_801FC6E0 */
+MATCH void Scene_Mode5BeginAtStep2(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 2;
     g_ScriptVars[0]          = 0;
@@ -820,7 +824,8 @@ MATCH void func_801FC6E0(void) {
     g_ScenarioState.state_04 = 5;
 }
 
-MATCH void func_801FC738(void) {
+/* func_801FC738 */
+MATCH void Scene_Mode8Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -829,7 +834,8 @@ MATCH void func_801FC738(void) {
     g_ScenarioState.state_04 = 8;
 }
 
-MATCH void func_801FC784(void) {
+/* func_801FC784 */
+MATCH void Scene_Mode8BeginAtStep30(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 0x1e;
     g_ScriptVars[1]          = 0;
@@ -838,7 +844,8 @@ MATCH void func_801FC784(void) {
     g_ScenarioState.state_04 = 8;
 }
 
-MATCH void func_801FC7D4(void) {
+/* func_801FC7D4 */
+MATCH void Scene_Mode1BeginAtStep10(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 0xA;
     g_ScenarioState.state_04 = 1;
