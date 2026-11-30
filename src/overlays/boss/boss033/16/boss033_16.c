@@ -270,20 +270,20 @@ MATCH static void func_800C2310(void) {
     if ((Script_AnimStepOnce() & BYTE_MASK) != 0) {
         battler = &g_Battle.active_battler;
         index   = *battler;
-        member    = SELF(PartyMember);
+        member  = SELF(PartyMember);
         delta_x = g_BattleEnemyBattlers[index - 3].pos.x.fixed - member->pos.x.fixed;
         if (delta_x < 0) {
             delta_x += 0xF;
         }
         member->work[0] = delta_x >> 4;
-        delta_y       = g_BattleEnemyBattlers[*battler - 3].pos.y.fixed - member->pos.y.fixed;
+        delta_y         = g_BattleEnemyBattlers[*battler - 3].pos.y.fixed - member->pos.y.fixed;
         if (delta_y < 0) {
             delta_y += 0xF;
         }
         member->work[1] = delta_y >> 4;
         member->work[2] = 0x40;
         member->work[5] = -8;
-        delta_z       = g_BattleEnemyBattlers[*battler - 3].pos.z.fixed - member->pos.z.fixed;
+        delta_z         = g_BattleEnemyBattlers[*battler - 3].pos.z.fixed - member->pos.z.fixed;
         if (delta_z < 0) {
             delta_z += 0xF;
         }
