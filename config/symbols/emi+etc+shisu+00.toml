@@ -108,7 +108,9 @@ g_ShisuTaskStepHandlers = { addr = 0x801D974C, source = "Task state handlers of 
 g_ShisuTask1StepHandlers = { addr = 0x801D975C, source = "the state handlers of panel task mode 1, indexed by the panel task state" }
 g_ShisuTask2StepHandlers = { addr = 0x801D9768, source = "the state handlers of panel task mode 2, indexed by the panel task state" }
 g_ShisuTask3StepHandlers = { addr = 0x801D9774, source = "the state handlers of panel task mode 3, indexed by the panel task state" }
-D_801D97A4 = { addr = 0x801D97A4, source = "Sprite run drawn by Menu_DrawCharacterWindow: it follows D_801D979C, the play time caption, by 8 bytes." }
+g_ShisuLine1Run = { addr = 0x801D9780, source = "Sprite run of the first line of the topping list panel, drawn by the topping panel." }
+g_ShisuLine2Run = { addr = 0x801D978C, source = "Sprite run of the second line of the topping list panel." }
+g_MenuCharacterFrameSprites = { addr = 0x801D97A4, source = "Sprite run drawn over the character window by Menu_DrawCharacterWindow." }
 g_MenuStatFrameLeft = { addr = 0x801D9834, source = "Sprite run of the left end of the stat panel border, drawn by Menu_DrawStatPanel." }
 g_MenuStatFrameMiddle = { addr = 0x801D9860, source = "Sprite run repeated 16 times along the stat panel border, drawn by Menu_DrawStatPanel." }
 g_MenuStatFrameRight = { addr = 0x801D986C, source = "Sprite run of the right end of the stat panel border, drawn by Menu_DrawStatPanel." }

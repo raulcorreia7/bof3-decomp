@@ -13,28 +13,28 @@
 
 #define g_ScenarioState     (*(struct ScenarioState*)&g_ScenarioState)
 
-extern u8   D_80148656;
+extern u8            D_80148656;
 /* g_EmiOverlayHeader */
-extern char g_MenuStatFormat[];
+extern char          g_MenuStatFormat[];
 /* The value formats Menu_DrawCharacterWindow prints. */
-extern char g_MenuCurrentValueFormat[];
-extern char g_MenuMaxValueFormat[];
-extern u8   D_801D97A4[];
-extern u8   D_801D9B3C[];
-extern u8   D_801D9B44[];
-extern char g_MenuZennyFormat[];
+extern char          g_MenuCurrentValueFormat[];
+extern char          g_MenuMaxValueFormat[];
+extern SpriteRunPart g_MenuCharacterFrameSprites[47];
+extern u8            D_801D9B3C[];
+extern u8            D_801D9B44[];
+extern char          g_MenuZennyFormat[];
 /* D_801D0C2C */
-extern char g_MenuClockFormat[];
+extern char          g_MenuClockFormat[];
 /* D_801D0D64 */
-extern char g_SaveSlotLevelFormat[];
+extern char          g_SaveSlotLevelFormat[];
 /* D_801D0D68 */
-extern char g_SaveSlotTimeFormat[];
+extern char          g_SaveSlotTimeFormat[];
 /* D_801D0D74 */
-extern u8   g_SaveSlotTimeColon[];
+extern u8            g_SaveSlotTimeColon[];
 /* D_801D0D78 */
-extern char g_SaveCardPortLabelFirst[];
+extern char          g_SaveCardPortLabelFirst[];
 /* D_801D0D7C */
-extern char g_SaveCardPortLabelSecond[];
+extern char          g_SaveCardPortLabelSecond[];
 /* Entries of the handler tables. */
 #define SHISU_STEP_COUNT        5
 #define SHISU_TASK_COUNT        4
@@ -78,8 +78,8 @@ extern SpriteRunPart g_MenuCommandFrameSelected[8];
 extern u8            D_80148654;
 extern u8*           g_ItemCategoryIds[];
 extern u8*           g_ItemCategoryCounts[];
-extern u8            D_801D9780[12];
-extern u8            D_801D978C[12];
+extern SpriteRunPart g_ShisuLine1Run[4];
+extern SpriteRunPart g_ShisuLine2Run[4];
 extern u8            D_801D9798[4];
 extern u8            D_801D979C[];
 /* D_801D9960 */
