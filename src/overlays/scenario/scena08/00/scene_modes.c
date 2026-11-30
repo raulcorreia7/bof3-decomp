@@ -129,8 +129,7 @@ MATCH void func_801F757C(void) {
     }
 }
 
-/* Draws the sprite at its projected position, advances the animation, and ends
- * the effect when its frame timer runs out. */
+/* Draws the sprite at its projected position, advances the animation, and ends the effect when its frame timer runs out. */
 MATCH void func_801F75E4(void) {
     u16 count;
     u16 timer;
@@ -1175,7 +1174,8 @@ MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(D_801FE970, g_ScenarioState.state_04);
 }
 
-MATCH void func_801FAB98(void) {
+/* func_801FAB98 */
+MATCH void Scene_ModeIdle(void) {
 }
 
 #if BOF3_USE_ASM

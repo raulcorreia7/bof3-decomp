@@ -20,8 +20,16 @@ GFX_DrawShadedDisc = { addr = 0x801F8C04, type = "func", source = "Fans 32 POLY_
 Scene_RunFrame = { addr = 0x801F8DA8, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
 Scene_ModeEnterArea = { addr = 0x801F8E00, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801F92F4, type = "func", source = "Scenario mode 2: runs the routine of the current scenario progress step." }
+Scene_ModeIdle = { addr = 0x801F9330, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
+Scene_WyndiaLowerRun = { addr = 0x801FA0A4, type = "func", source = "scene mode 4 of the state_04 table, in the wyndia_lower unit" }
+Scene_GenmelPart1Run = { addr = 0x801FA34C, type = "func", source = "scene mode 5 of the state_04 table, in the genmel unit" }
+Scene_GenmelPart2Run = { addr = 0x801FABA8, type = "func", source = "scene mode 6 of the state_04 table, in the genmel unit" }
 Scene_DispatchActor = { addr = 0x801FC46C, type = "func", source = "dispatches a scenario actor to its callback handler" }
+Scene_WyndiaLowerBegin = { addr = 0x801FC4AC, type = "func", source = "trigger that sets the scene mode to 4 at step 0" }
+Scene_GenmelPart2Begin = { addr = 0x801FC690, type = "func", source = "trigger that sets the scene mode to 6 at step 0" }
 Scene_Scenario3TestStepTrigger = { addr = 0x801FC704, type = "func", source = "Scenario 3's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }
+Scene_WyndiaLowerBeginAtStep5 = { addr = 0x801FC944, type = "func", source = "trigger that sets the scene mode to 4 at step 5" }
+Scene_GenmelPart1BeginAtStep16 = { addr = 0x801FCAB8, type = "func", source = "trigger that sets the scene mode to 5 at step 16" }
 Scene_ShowMessage = { addr = 0x801FCC9C, type = "func", source = "Starts the area message of the given index, switches the game state to 2 and sets the script-active flag." }
 Scene_Scenario3TestArriveTrigger = { addr = 0x801FCCDC, type = "func", source = "Scenario 3's hook that tests the party arrival in an area against the scenario triggers; the port's routine at the same address is the scenario's ArriveHook slot." }
 Scene_Scenario3TestCellTrigger = { addr = 0x801FCDB4, type = "func", source = "Scenario 3's hook that tests the party cell against the scenario cell triggers; the port's routine at the same address is the scenario's CellHook slot." }

@@ -37,10 +37,8 @@ archive=$LOCAL
 if [ ! -f "$archive" ]; then
     archive=$DOWNLOAD
     if [ ! -f "$archive" ]; then
-        mkdir -p "$(dirname "$archive")"
         echo "psyq: downloading $URL"
-        curl --fail --location --silent --show-error --retry 3 -o "$archive.tmp" "$URL"
-        mv "$archive.tmp" "$archive"
+        sh "$(dirname "$0")/fetch_verified.sh" "$URL" "$SHA256" "$archive"
     fi
 fi
 printf '%s  %s\n' "$SHA256" "$archive" | sha256sum -c --quiet -

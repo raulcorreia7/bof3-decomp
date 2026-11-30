@@ -8,7 +8,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 void func_801FC808(void);
 
-MATCH void func_801F98A4(void) {
+/* func_801F98A4 */
+MATCH void Scene_ContestFirstFightRun(void) {
     u8* mode;
     s32 lineup;
     s16 message;

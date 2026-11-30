@@ -24,17 +24,17 @@ static Scene00Tables D_801FC980_Tables = {
         Scene_ModeStart,
         Scene_ModeEnterArea,
         Scene_ModeRun,
-        func_801F9BD4,
-        func_801F9BDC,
+        Scene_ModeIdle,
+        Scene_ModeIdle_801F9BDC,
         func_801F9BE4,
         func_801F9FB8,
         func_801FA27C,
-        func_801FA7D8,
-        func_801FAF6C,
-        func_801FB204,
-        func_801FB620,
-        func_801FB67C,
-        func_801FB744,
+        Scene_DaunaMineWhelpPart1Run,
+        Scene_DaunaMineWhelpPart2Run,
+        Scene_DaunaMineAdultPart1Run,
+        Scene_DaunaMineAdultPart2Run,
+        Scene_DaunaMineAdultPart3Run,
+        Scene_DaunaMineAdultPart4Run,
         func_801FB924,
     },
     {0xFF, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x01, 0x00},
@@ -303,9 +303,7 @@ MATCH void func_801F74EC(void) {
     }
 }
 
-/* Draws the scenario line forward from the active point to the actor point in 0x8000 steps, then back
- * from the far corner to the actor point.
- */
+/* Draws the scenario line forward from the active point to the actor point in 0x8000 steps, then back from the far corner to the actor point. */
 MATCH void func_801F7670(void) {
     FAKE_STACK_PADS(u8, 8);
     SceneEffect*   work;
@@ -371,9 +369,7 @@ MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
-/* Draws the scenario line between two transformed points with the given color and appends one
- * LINE_F2 primitive.
- */
+/* Draws the scenario line between two transformed points with the given color and appends one LINE_F2 primitive. */
 MATCH void func_801F78EC(volatile SceneLinePoint to, volatile SceneLinePoint from, RGBU8 color) {
     LINE_F2* prim;
     SVECTOR  vec;
@@ -663,11 +659,9 @@ MATCH void func_801F8360(void) {
     } while (i < 24);
 }
 
-/* The current scenario work object. The cell is a volatile pointer so every
- * read of it stays its own load, as in the shipped image. */
+/* The cell is a volatile pointer so every read of it stays its own load, as in the shipped image. */
 
-/* Scene_DrawTriangle saves the active effect's rotation across a triangle draw;
- * Actor_BuildTransformMatrix passes the three angles to RotMatrix. */
+/* Scene_DrawTriangle saves the active effect's rotation across a triangle draw; Actor_BuildTransformMatrix passes the three angles to RotMatrix. */
 typedef struct SceneRotation {
     Angle3 angle;
     s32    unk_0C; /* 0x0C */
@@ -1204,10 +1198,12 @@ MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(D_801FCA1C, g_ScenarioState.state_04);
 }
 
-MATCH void func_801F9BD4(void) {
+/* func_801F9BD4 */
+MATCH void Scene_ModeIdle(void) {
 }
 
-MATCH void func_801F9BDC(void) {
+/* func_801F9BDC */
+MATCH void Scene_ModeIdle_801F9BDC(void) {
 }
 
 /* PsyQ master volume: the left and right channel levels (SPU_VOL_MAIN_L/R). */

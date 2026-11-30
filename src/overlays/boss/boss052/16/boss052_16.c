@@ -1,15 +1,18 @@
 /* boss052: one source file; the bytes show no boundary inside this image. */
 #include "boss052_16.h"
 
-MATCH void func_800C1810(void) {
+/* func_800C1810 */
+MATCH void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(D_800C1F50, 1, g_Self);
 }
 
-MATCH void func_800C1854(void) {
-    Boss_StartEnemyScriptAction(D_800C1F3C, func_800C1984, D_800C1F48);
+/* func_800C1854 */
+MATCH void Boss_InitEnemyAction(void) {
+    Boss_StartEnemyScriptAction(D_800C1F3C, Boss_EnemyScriptMode, D_800C1F48);
 }
 
-MATCH void func_800C18B8(void) {
+/* func_800C18B8 */
+MATCH void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(D_800C1F80, 2, g_Self);
 }
 
@@ -24,11 +27,13 @@ MATCH void func_800C18FC(void) {
     SELF(Actor)->unk_03      = 0;
 }
 
-MATCH void func_800C1984(s32 mode) {
+/* func_800C1984 */
+MATCH void Boss_EnemyScriptMode(s32 mode) {
     D_800C1F98[(u8)mode]();
 }
 
-MATCH void func_800C19BC(void) {
+/* func_800C19BC */
+MATCH void Boss_DoNothing(void) {
 }
 
 MATCH void func_800C19C4(void) {
@@ -90,7 +95,8 @@ MATCH void Boss_EndBattle(void) {
     Script_Select(5);
 }
 
-MATCH void func_800C1D54(void) {
+/* func_800C1D54 */
+MATCH void Boss_RunModeEnemy2(void) {
     SYS_DISPATCH_TASK(D_800C1FA4, 1, g_Self);
 }
 

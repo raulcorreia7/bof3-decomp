@@ -5,7 +5,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FAE0C(void) {
+/* func_801FAE0C */
+MATCH void Scene_WyndiaCastleBasementPart2Run(void) {
     u8* request;
 
     switch (g_ScenarioState.step) {
@@ -487,7 +488,8 @@ MATCH void func_801FAE0C(void) {
     }
 }
 
-MATCH void func_801FBC78(void) {
+/* func_801FBC78 */
+MATCH void Scene_WyndiaCastleBasementPart3Run(void) {
     u8* step = &g_ScenarioState.step;
 
     switch (*step) {
@@ -506,7 +508,8 @@ MATCH void func_801FBC78(void) {
     }
 }
 
-MATCH void func_801FBD0C(void) {
+/* func_801FBD0C */
+MATCH void Scene_WyndiaCastleBasementPart1Run(void) {
     u8* timer;
 
     timer = &g_ScenarioState.step;

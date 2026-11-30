@@ -8,7 +8,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F9678(void) {
+/* func_801F9678 */
+MATCH void Scene_Battle9Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_GameFlags |= GAME_FLAG_SCROLL_LOCK;

@@ -1,25 +1,30 @@
 /* boss050: one source file; the bytes show no boundary inside this image. */
 #include "boss050_16.h"
 
-MATCH void func_800C1810(void) {
+/* func_800C1810 */
+MATCH void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(D_800C1B4C, 1, g_Self);
 }
 
-MATCH void func_800C1854(void) {
-    Boss_StartEnemyScriptAction(D_800C1B34, func_800C18B8, D_800C1B40);
+/* func_800C1854 */
+MATCH void Boss_InitEnemyAction(void) {
+    Boss_StartEnemyScriptAction(D_800C1B34, Boss_EnemyScriptMode, D_800C1B40);
 }
 
-MATCH void func_800C18B8(s32 mode) {
+/* func_800C18B8 */
+MATCH void Boss_EnemyScriptMode(s32 mode) {
     D_800C1B7C[(u8)mode]();
 }
 
 MATCH void func_800C18F0(void) {
 }
 
-MATCH void func_800C18F8(void) {
+/* func_800C18F8 */
+MATCH void Boss_DoNothing(void) {
 }
 
-MATCH void func_800C1900(void) {
+/* func_800C1900 */
+MATCH void Boss_DoNothing_800C1900(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"

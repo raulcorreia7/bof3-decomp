@@ -5,6 +5,7 @@ from __future__ import annotations
 import collections
 import os
 import re
+from bisect import bisect_left
 from dataclasses import dataclass, field
 
 from bof3.source.ctext import mask, split_args
@@ -156,6 +157,7 @@ class Tree:
         text = strip_comments(self.texts[name])
         self.stripped[name] = text
         top, spans = _top_level(text)
+        newlines = [m.start() for m in re.finditer("\n", text)]
         for m in _HEAD.finditer(top):
             ret, fname, params, end = m.groups()
             ret = ret.strip()
@@ -184,7 +186,7 @@ class Tree:
                     Call(
                         callee,
                         name,
-                        text.count("\n", 0, a + m.start()) + 1,
+                        bisect_left(newlines, a + m.start()) + 1,
                         body[max(0, m.start() - 12) : m.start()],
                     )
                 )
@@ -241,13 +243,16 @@ class Tree:
 def signature_rows(tree: Tree) -> list[Problem]:
     """Return the prototypes that are neither their owner's signature nor its non-prototype form."""
     views = tree.views()
+    visible: dict[str, set[str]] = {}
     rows: list[Problem] = []
     for name, found in tree.decls.items():
         defs = [d for d in found if d.kind == "def"]
         if not defs:
             continue
         for p in (d for d in found if d.kind == "proto"):
-            sees = set().union(*views[p.file]) if views[p.file] else set()
+            if p.file not in visible:
+                visible[p.file] = set().union(*views[p.file])
+            sees = visible[p.file]
             owners = [d for d in defs if _owns(d, p, sees)]
             if (
                 not owners

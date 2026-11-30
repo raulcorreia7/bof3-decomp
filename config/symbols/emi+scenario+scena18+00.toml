@@ -1,5 +1,6 @@
 ["emi/scenario/scena18/00"]
 Scene_ModeEnterArea = { addr = 0x801F6C54, type = "func", source = "same body as emi/scenario/scena19/00@0x801F6C54 Scene_ModeEnterArea" }
+Scene_ModeIdle = { addr = 0x801F6CA4, type = "func", source = "scene mode 0 of the state_04 table, in the scena18_00 unit" }
 Scene_DispatchActor = { addr = 0x801F6CAC, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_SetPartyRyuYoungTeepoRei = { addr = 0x801F6D04, type = "func", source = "Streams the EMI family for young Ryu, Teepo and Rei, empties g_Game.party_size and joins the three with Party_MemberJoin." }
 g_SceneActorDispatch = { addr = 0x801F6D7C, source = "scenario actor dispatch table" }

@@ -19,7 +19,7 @@ extern const BGMTrack g_BGMTracks[BGM_TRACK_COUNT];
 /* sig-kept: the retail callers narrow x and y to u16; the callee masks them to u8. */
 s8 func_801A7AD8(u8* entry, u8 count, u16 x, u16 y);
 
-/* The body of a scene's position probe: look the position up in a table of `count` entries and run the handler at the index found, returning its result, else -1. The probes differ only in table, count and handlers. */
+/* The body of a scene's position probe. */
 #define SCENE_PROBE_POSITION(table, count, handlers)    \
     do {                                                \
         s8 index;                                       \
@@ -39,7 +39,7 @@ s8 func_801A7AD8(u8* entry, u8 count, u16 x, u16 y);
     (actor)->unk_77      = (step);            \
     (actor)->unk_7E      = 0
 
-/* The red-gradient fade step of the sce15ef images: draw the gradient at full strength on the peak tick, else scaled from the countdown, and leave the scene when it ends. The members differ only in peak and shift; the caller declares the u8 `timer`. */
+/* The red-gradient fade step of the sce15ef images. */
 #define SCENE_RED_GRADIENT_FADE(timer, peak, shift)              \
     (timer) = SELF(Actor)->timer;                                \
     if ((timer) == (peak)) {                                     \
@@ -98,8 +98,7 @@ static inline void Scene_ClearScriptState(u8* step) {
     g_ScenarioState.state_04 = 0;
 }
 
-/* The scenario request cell: the step machine stores and steps it as a byte,
- * while the frontend reset clears the whole word. */
+/* The scenario request cell: the step machine stores and steps it as a byte, while the frontend reset clears the whole word. */
 typedef union SceneRequest {
     u32 word;
     u8  byte;

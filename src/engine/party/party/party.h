@@ -170,4 +170,8 @@ void Party_FloorDamageApply(u8 damage_index);
 void Party_FlashDamage(s32 color_index);
 /* func_801C364C */
 s32  Party_StartFloorDamage(s32 wanted_code, s32 damage_index, s32 find_facing);
+
+void Party_RunFrame(void);
+s32  Party_MemberAdd(u8 character_id);
+
 #endif

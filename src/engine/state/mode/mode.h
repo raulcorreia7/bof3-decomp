@@ -2,6 +2,7 @@
 #define OVERLAY_STATE_MODE_H
 
 #include "types.h"
+#include "sys/actor.h"
 /* func_8015C058 */
 void Game_ClearScriptActive(void);
 
@@ -18,7 +19,7 @@ void       Game_RequestAreaChange(u16 area_id, u32 entry_x, u32 entry_y, u8 entr
 /* func_801A782C */
 void       Game_ScenarioUpdate(void);
 /* func_801A7878 */
-void       Game_ScenarioDispatchRecord(void* record);
+void       Game_ScenarioDispatchRecord(Actor* record);
 /* func_801A7A34 */
 s8         Game_ScenarioCall(u16 handler_arg0, u16 handler_arg1);
 /* func_801A7BF0 */

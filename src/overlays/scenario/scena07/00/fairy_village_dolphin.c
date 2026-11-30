@@ -6,7 +6,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FB6DC(void) {
+/* func_801FB6DC */
+MATCH void Scene_FairyVillageDolphinRun(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_ScriptVars[0] == 3) {

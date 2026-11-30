@@ -1,0 +1,364 @@
+/* area199: one source file; the bytes show no boundary inside this image. */
+#include "area199_13.h"
+
+MATCH s32 func_801F2C04(void) {
+    Callback handler;
+
+    handler = D_801F44B8[g_AreaSceneMode];
+    handler();
+    func_801F3398();
+    func_801F400C();
+}
+
+MATCH void func_801F2C50(void) {
+    if (g_AreaCameraX == 0x16FF) {
+        SELF(Actor)->header.step = 4;
+    }
+}
+
+MATCH void func_801F2C7C(void) {
+    s32 x;
+
+    x                        = SELF(Actor)->pos.x.fixed - ((g_FrameCount & 0x3) < 1);
+    SELF(Actor)->pos.x.fixed = x;
+    func_801F2E80(x);
+}
+
+MATCH s32 func_801F2CC0(void) {
+    func_801F2E80(0);
+}
+
+MATCH void func_801F2CE0(void) {
+    Actor* actor = SELF(Actor);
+    s32    y     = actor->pos.y.fixed;
+
+    if (y > 256) {
+        func_801F36DC();
+    } else if (y > 128) {
+        func_801F36DC();
+        SELF(Actor)->pos.y.fixed += 2;
+    } else {
+        actor->pos.y.fixed = y > 96 ? y + 2 : y + 1;
+    }
+    func_801F2E80(SELF(Actor)->pos.y.fixed);
+}
+
+MATCH void func_801F2D7C(void) {
+    Actor* scratch;
+
+    do {
+        scratch              = SELF(Actor);
+        g_AreaSceneMode      = 0;
+        scratch->pos.x.fixed = 0x54;
+        scratch->pos.y.fixed = 0;
+        scratch->pos.z.fixed = 0;
+        D_801F54D0[0]        = 0x7E;
+        D_801F54D0[1]        = 0x14;
+        D_801F54D0[2]        = 1;
+        D_801F54D0[3]        = 0x54;
+        D_801F54D0[4]        = 0x13;
+        D_801F54D0[5]        = 0;
+    } while (0);
+}
+
+MATCH void func_801F2DE8(void) {
+    func_801F2E14();
+    g_AreaSceneMode = 1;
+}
+
+MATCH void func_801F2E14(void) {
+    s32 i;
+    s32 offset;
+    s32 j;
+    s32 cell;
+    u8  fill;
+
+    i      = 0;
+    fill   = 0xFF;
+    offset = 0;
+    do {
+        D_801F44B4[i] = 0;
+        j             = 0x1F;
+        cell          = offset + 0xBA;
+        do {
+            D_801F54D0[cell] = fill;
+            j -= 1;
+            cell -= 6;
+        } while (j >= 0);
+        i += 1;
+        offset += 3;
+    } while (i < 2);
+    D_801F54D2      = 1;
+    D_801F54D5      = 0;
+    g_AreaSceneMode = 0;
+}
+
+/* Draws the area backdrop: the two opening panels, then the cell sprites of the payload table,
+ * scrolled by y_offset. */
+MATCH void func_801F2E80(s32 y_offset) {
+    RECT*     window;
+    POLY_FT4* prim;
+    s32       i;
+
+    if ((g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) == 0) {
+        return;
+    }
+    window          = (RECT*)g_GfxPrimCursor;
+    g_GfxPrimCursor = (u8*)(window + 1);
+    window->x       = 0x10;
+    window->y       = 0;
+    window->h       = 0x10;
+    window->w       = 0x10;
+    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 576, 256), window);
+    GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_MODE));
+
+    prim = (POLY_FT4*)g_GfxPrimCursor;
+    SetPolyFT4(prim);
+    SetShadeTex(prim, 1);
+    setXY4(prim, 0, 0, 0x100, 0, 0, 0x100, 0x100, 0x100);
+    setUV4(prim, 0, 0, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF);
+    prim->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 576, 256);
+    prim->clut  = getClut(0, 487);
+    GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_FT4));
+
+    prim = (POLY_FT4*)g_GfxPrimCursor;
+    SetPolyFT4(prim);
+    SetShadeTex(prim, 1);
+    setXY4(prim, 0x100, 0, 0x140, 0, 0x100, 0x100, 0x140, 0x100);
+    setUV4(prim, 0, 0, 0x40, 0, 0, 0xFF, 0x40, 0xFF);
+    prim->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 576, 256);
+    prim->clut  = getClut(0, 487);
+    GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_FT4));
+
+    window          = (RECT*)g_GfxPrimCursor;
+    g_GfxPrimCursor = (u8*)(window + 1);
+    window->x       = 0;
+    window->y       = 0;
+    window->h       = 0x100;
+    window->w       = 0x100;
+    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 576, 256), window);
+    GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_MODE));
+
+    for (i = 0; i < 8; i++) {
+        prim = (POLY_FT4*)g_GfxPrimCursor;
+        SetPolyFT4(prim);
+        SetShadeTex(prim, 1);
+        setXY4(prim, D_801F44D4[i].x, D_801F44D4[i].y + y_offset, D_801F44D4[i].x + D_801F44D4[i].w, D_801F44D4[i].y + y_offset, D_801F44D4[i].x, D_801F44D4[i].y + y_offset + D_801F44D4[i].h,
+               D_801F44D4[i].x + D_801F44D4[i].w, D_801F44D4[i].y + y_offset + D_801F44D4[i].h);
+        setUV4(prim, D_801F44D4[i].u, D_801F44D4[i].v, D_801F44D4[i].u + D_801F44D4[i].u_size, D_801F44D4[i].v, D_801F44D4[i].u, D_801F44D4[i].v + D_801F44D4[i].v_size,
+               D_801F44D4[i].u + D_801F44D4[i].u_size, D_801F44D4[i].v + D_801F44D4[i].v_size);
+        prim->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, (D_801F44D4[i].page << 7) + 0x140, 256);
+        prim->clut  = getClut(0, D_801F44D4[i].page + 0x1E5);
+        GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_FT4));
+    }
+}
+
+#define AREA199_TRAIL_PART_WORD ((0x2580u << 16) | 0x8000u)
+
+/* Stages each member's walked cells and draws both trail rows at every live cell. */
+MATCH void func_801F3398(void) {
+    POLY_FT4* prim;
+    POLY_FT4* quad;
+    POLY_FT4* below;
+    s32       member;
+    s32       slot;
+    s32       i;
+    s32       x;
+
+    for (member = 0; member < 2; member++) {
+        if (g_Area199TrailCells[D_801F44B4[member]][member].x > (x = (g_Actors[member + 1].pos.x.fixed + 0x4000) >> 16)) {
+            slot                                   = (D_801F44B4[member] + 1) & 0x1F;
+            g_Area199TrailCells[slot][member].x    = x;
+            g_Area199TrailCells[slot][member].y    = COORD_INT(g_Actors[member + 1].pos.y);
+            g_Area199TrailCells[slot][member].flag = (g_Area199TrailCells[D_801F44B4[member]][member].flag - 1) & 1;
+            D_801F44B4[member]                     = slot;
+        }
+
+        for (i = 0; i < 0x20; i++) {
+            quad = Area_CellFindQuad(g_Area199TrailCells[i][member].x, g_Area199TrailCells[i][member].y);
+            if (quad == NULL) {
+                continue;
+            }
+            prim = (POLY_FT4*)g_GfxPrimCursor;
+            SetPolyFT4(prim);
+            SetShadeTex(prim, 1);
+            LOWU(prim->x0) = LOWU(quad->x0);
+            LOWU(prim->x1) = LOWU(quad->x1);
+            LOWU(prim->x2) = LOWU(quad->x2);
+            LOWU(prim->x3) = LOWU(quad->x3);
+            Area_ApplyTileToQuad(AREA199_TRAIL_PART_WORD + D_801F4544[member * 2] + g_Area199TrailCells[i][member].flag, prim, 1);
+            Area_CellAddPrim(g_Area199TrailCells[i][member].x << 16, g_Area199TrailCells[i][member].y << 16, 0, sizeof(POLY_FT4));
+
+            below = Area_CellFindQuad(g_Area199TrailCells[i][member].x, g_Area199TrailCells[i][member].y + (s8)D_801F4548[member]);
+            if (below == NULL) {
+                continue;
+            }
+            prim = (POLY_FT4*)g_GfxPrimCursor;
+            SetPolyFT4(prim);
+            SetShadeTex(prim, 1);
+            LOWU(prim->x0) = LOWU(below->x0);
+            LOWU(prim->x1) = LOWU(below->x1);
+            LOWU(prim->x2) = LOWU(below->x2);
+            LOWU(prim->x3) = LOWU(below->x3);
+            Area_ApplyTileToQuad(AREA199_TRAIL_PART_WORD + D_801F4545[member * 2] + g_Area199TrailCells[i][member].flag, prim, 1);
+            Area_CellAddPrim(g_Area199TrailCells[i][member].x << 16, (g_Area199TrailCells[i][member].y + (s8)D_801F4548[member]) << 16, 0, sizeof(POLY_FT4));
+        }
+    }
+}
+
+/* Draws the rising glow: a disc that grows and brightens with the timer and four rings that close in on it. */
+MATCH void func_801F36DC(void) {
+    s32 radius;
+    s32 size;
+
+    GFX_ADD_DITHERED_DRAW_MODE(4, getTPage(1, 1, 320, 256));
+
+    if (SELF(Actor)->timer < 0xFF) {
+        SELF(Actor)->timer++;
+    }
+
+    if (SELF(Actor)->timer < 0x15) {
+        radius = 0x20;
+    } else {
+        radius = (SELF(Actor)->timer - 0x14) * 20 + 0x20;
+    }
+    radius = MIN(0x1F4, radius);
+    if (SELF(Actor)->timer >= 0x15) {
+        size = (SELF(Actor)->timer - 0x14) * 12 + 0x80;
+    } else {
+        size = 0x80;
+    }
+    size = MIN(0xFF, size);
+    func_801F3EA0(0x82, SELF(Actor)->timer + 0xA, radius, size);
+
+    size = SELF(Actor)->timer * 12;
+    size = MIN(0x30, size);
+
+    func_801F3AB0(0x82 + rsin(0x100) * (0x10E - SELF(Actor)->timer * 9) / ONE, SELF(Actor)->timer + 0xA + rcos(0x100) * (0x10E - SELF(Actor)->timer * 9) / ONE, 0x40, size);
+    func_801F3AB0(0x82 + rsin(0x100) * (0xF0 - SELF(Actor)->timer * 8) / ONE, SELF(Actor)->timer + 0xA + rcos(0x100) * (0xF0 - SELF(Actor)->timer * 8) / ONE, 0x20, size);
+    func_801F3AB0(0x82 + rsin(0x100) * (0xB4 - SELF(Actor)->timer * 6) / ONE, SELF(Actor)->timer + 0xA + rcos(0x100) * (0xB4 - SELF(Actor)->timer * 6) / ONE, 8, size);
+    func_801F3AB0(0x82 + rsin(0x100) * (0x78 - SELF(Actor)->timer * 4) / ONE, SELF(Actor)->timer + 0xA + rcos(0x100) * (0x78 - SELF(Actor)->timer * 4) / ONE, 0x10, size);
+}
+
+/* Draws a shaded ring around a screen position. */
+MATCH void func_801F3AB0(s32 x, s32 y, s32 radius, s32 shade) {
+    POLY_G4* quad;
+    s32      i;
+
+    i = 0;
+    do {
+        quad = (POLY_G4*)g_GfxPrimCursor;
+        SetPolyG4(quad);
+        SetSemiTrans(quad, 1);
+        setXY4(quad, x + rsin(i * 64) * (radius + 2) / ONE, y + rcos(i * 64) * (radius + 2) / ONE, x + rsin((i + 1) * 64) * (radius + 2) / ONE, y + rcos((i + 1) * 64) * (radius + 2) / ONE,
+               x + rsin(i * 64) * radius / ONE, y + rcos(i * 64) * radius / ONE, x + rsin((i + 1) * 64) * radius / ONE, y + rcos((i + 1) * 64) * radius / ONE);
+        setRGB0(quad, 0, 0, 0);
+        setRGB1(quad, 0, 0, 0);
+        setRGB2(quad, shade, shade, shade);
+        setRGB3(quad, shade, shade, shade);
+        GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_G4));
+
+        quad = (POLY_G4*)g_GfxPrimCursor;
+        SetPolyG4(quad);
+        SetSemiTrans(quad, 1);
+        setXY4(quad, x + rsin(i * 64) * radius / ONE, y + rcos(i * 64) * radius / ONE, x + rsin((i + 1) * 64) * radius / ONE, y + rcos((i + 1) * 64) * radius / ONE,
+               x + rsin(i * 64) * (radius - 8) / ONE, y + rcos(i * 64) * (radius - 8) / ONE, x + rsin((i + 1) * 64) * (radius - 8) / ONE, y + rcos((i + 1) * 64) * (radius - 8) / ONE);
+        setRGB0(quad, shade, shade, shade);
+        setRGB1(quad, shade, shade, shade);
+        setRGB2(quad, 0, 0, 0);
+        setRGB3(quad, 0, 0, 0);
+        GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_G4));
+        i++;
+    } while (i < 64);
+}
+
+MATCH void func_801F3EA0(s32 x, s32 y, s32 radius, u8 shade) {
+    POLY_G3* prim;
+    s32      i;
+
+    i = 0;
+    do {
+        prim = (POLY_G3*)g_GfxPrimCursor;
+        SetPolyG3(prim);
+        SetSemiTrans(prim, 1);
+        setXY3(prim, x, y, x + rsin(i << 6) * radius / ONE, y + rcos(i << 6) * radius / ONE, x + rsin((i + 1) << 6) * radius / ONE, y + rcos((i + 1) << 6) * radius / ONE);
+        setRGB0(prim, shade, shade, shade);
+        setRGB1(prim, 0, 0, 0);
+        setRGB2(prim, 0, 0, 0);
+        GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_G3));
+        i++;
+    } while (i < AREA_SHADE_FAN_SEGMENTS);
+}
+
+/* Draws the two-panel light pillar: two full-texture quads per band, sliding down as the step grows. */
+MATCH void func_801F400C(void) {
+    RECT*     window;
+    POLY_FT4* prim;
+    s32       shade[2];
+    s32       size[2];
+    s32       i;
+
+    if (SELF(Actor)->header.step == 0) {
+        return;
+    }
+    shade[0] = (0x80 - abs(0x80 - SELF(Actor)->header.step)) >> 1;
+    if (abs(0x80 - SELF(Actor)->header.step) > 0x40) {
+        shade[1] = 0x80 - abs(0x80 - SELF(Actor)->header.step);
+    } else {
+        shade[1] = ((rcos((SELF(Actor)->header.step - 0x40) << 5) >> 7) + 0x60) >> 1;
+    }
+    size[0] = SELF(Actor)->header.step & 0x3F;
+    size[1] = (SELF(Actor)->header.step * 2) & 0x3F;
+
+    for (i = 0; i < 2; i++) {
+        window          = (RECT*)g_GfxPrimCursor;
+        g_GfxPrimCursor = (u8*)(window + 1);
+        window->x       = 0;
+        window->y       = 0;
+        window->h       = 0x40;
+        window->w       = 0x40;
+        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 448, 256), window);
+        GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(DR_MODE));
+
+        prim = (POLY_FT4*)g_GfxPrimCursor;
+        SetPolyFT4(prim);
+        SetShadeTex(prim, 0);
+        SetSemiTrans(prim, 1);
+        setXY4(prim, -size[i], size[i] - 0x20, -size[i] + 0x100, size[i] - 0x20, -size[i], size[i] + 0xE0, -size[i] + 0x100, size[i] + 0xE0);
+        setUV4(prim, 0, 0, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF);
+        setRGB0(prim, shade[i], shade[i], shade[i]);
+        prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_QUARTER, 704, 256);
+        prim->clut  = getClut(0, 483);
+        GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_FT4));
+
+        prim = (POLY_FT4*)g_GfxPrimCursor;
+        SetPolyFT4(prim);
+        SetShadeTex(prim, 0);
+        SetSemiTrans(prim, 1);
+        setXY4(prim, 0x100 - size[i], size[i] - 0x20, 0x200 - size[i], size[i] - 0x20, 0x100 - size[i], size[i] + 0xE0, 0x200 - size[i], size[i] + 0xE0);
+        setUV4(prim, 0, 0, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF);
+        setRGB0(prim, shade[i], shade[i], shade[i]);
+        prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_QUARTER, 704, 256);
+        prim->clut  = getClut(0, 483);
+        GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_FT4));
+
+        window          = (RECT*)g_GfxPrimCursor;
+        g_GfxPrimCursor = (u8*)(window + 1);
+        window->x       = 0;
+        window->y       = 0;
+        window->h       = 0x100;
+        window->w       = 0x100;
+        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 448, 256), window);
+        GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(DR_MODE));
+    }
+    SELF(Actor)->header.step += 4;
+}
+
+MATCH void func_801F4478(void) {
+    MESSAGE_REQUEST_CLEAR();
+    if (MENU_SELECTION_IDLE()) {
+        g_ScenarioState.step = 0;
+    } else {
+        g_ScenarioState.step = 1;
+    }
+}

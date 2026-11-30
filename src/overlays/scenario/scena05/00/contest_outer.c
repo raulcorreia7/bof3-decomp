@@ -8,7 +8,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F8564(void) {
+/* func_801F8564 */
+MATCH void Scene_ContestOuterPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScriptVars[2]      = 2;
@@ -82,7 +83,8 @@ MATCH void func_801F8564(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F87C4(void) {
+/* func_801F87C4 */
+MATCH void Scene_ContestOuterPart2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             break;
@@ -233,7 +235,8 @@ MATCH void func_801F87C4(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F8B94(void) {
+/* func_801F8B94 */
+MATCH void Scene_ContestOuterPart3Run(void) {
     if (g_ScenarioState.step == 0) {
         if (g_ScriptVars[0] == 0x18) {
             SYS_SetFlag(g_SceneFlags, 10);
@@ -244,7 +247,8 @@ MATCH void func_801F8B94(void) {
     }
 }
 
-MATCH void func_801F8C1C(void) {
+/* func_801F8C1C */
+MATCH void Scene_ContestOuterPart4Run(void) {
     u8* state;
 
     state = &g_ScenarioState.step;
@@ -269,7 +273,8 @@ MATCH void func_801F8C1C(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F8CAC(void) {
+/* func_801F8CAC */
+MATCH void Scene_ContestOuterPart5Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScenarioState.step = 1;
@@ -326,7 +331,8 @@ MATCH void func_801F8CAC(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F8EB0(void) {
+/* func_801F8EB0 */
+MATCH void Scene_ContestOuterPart6Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             SND_BGMPlay(1, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
@@ -402,7 +408,8 @@ MATCH void func_801F8EB0(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F9148(void) {
+/* func_801F9148 */
+MATCH void Scene_ContestOuterPart7Run(void) {
     u8* step = &g_ScenarioState.step;
 
     switch (*step) {
@@ -443,7 +450,8 @@ MATCH void func_801F9148(void) {
     }
 }
 
-MATCH void func_801F92EC(void) {
+/* func_801F92EC */
+MATCH void Scene_ContestOuterPart8Run(void) {
     u8* state;
 
     state = &g_ScenarioState.step;
@@ -462,5 +470,6 @@ MATCH void func_801F92EC(void) {
     }
 }
 
-MATCH void func_801F937C(void) {
+/* func_801F937C */
+MATCH void Scene_ModeIdle_801F937C(void) {
 }

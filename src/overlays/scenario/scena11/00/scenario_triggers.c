@@ -532,10 +532,12 @@ __asm__(".include \"include/match/macro.inc\"\n");
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FA5F8(void) {
+/* func_801FA5F8 */
+MATCH void Scene_ModeIdle_801FA5F8(void) {
 }
 
-MATCH void func_801FA600(void) {
+/* func_801FA600 */
+MATCH void Scene_ZigBoatPart2Begin(void) {
     if (SYS_TestFlag(g_SceneFlags, 5) == 0) {
         Game_SetScriptActive();
         g_ScriptVars[1]          = 0;
@@ -547,7 +549,8 @@ MATCH void func_801FA600(void) {
     }
 }
 
-MATCH void func_801FA674(void) {
+/* func_801FA674 */
+MATCH void Scene_ShisuIngredientsBegin(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -556,7 +559,8 @@ MATCH void func_801FA674(void) {
     g_ScenarioState.state_04 = 3;
 }
 
-MATCH void func_801FA6C0(void) {
+/* func_801FA6C0 */
+MATCH void Scene_CafeBegin(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -565,7 +569,8 @@ MATCH void func_801FA6C0(void) {
     g_ScenarioState.state_04 = 5;
 }
 
-MATCH void func_801FA70C(void) {
+/* func_801FA70C */
+MATCH void Scene_ShisuIngredientsBeginAtStep10(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 0xa;
     g_ScriptVars[1]          = 0;
@@ -574,7 +579,8 @@ MATCH void func_801FA70C(void) {
     g_ScenarioState.state_04 = 3;
 }
 
-MATCH void func_801FA75C(void) {
+/* func_801FA75C */
+MATCH void Scene_ParchPart1Begin(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -656,7 +662,8 @@ MATCH void func_801FA9D4(void) {
     g_ScenarioState.state_04 = 0xe;
 }
 
-MATCH void func_801FAA24(void) {
+/* func_801FAA24 */
+MATCH void Scene_CafeBeginAtStep40(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 0x28;
     g_ScriptVars[1]          = 0;

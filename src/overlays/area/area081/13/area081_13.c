@@ -1,9 +1,57 @@
-/* area081's code in link order: one translation unit for the whole .text run. */
+/* area081: one source file; the bytes show no boundary inside this image. */
 #include "area081_13.h"
 
-#include "func_801F2C04.c"
-#include "func_801F2C44.c"
-#include "Area_SpawnEffectAtActor.c"
-#include "Area_ContestSubCameraOffsetY15.c"
-#include "Area_ContestAddCameraOffsetY15.c"
+/* area081's code in link order: one translation unit for the whole .text run. */
+
+MATCH s32 func_801F2C04(void) {
+    MESSAGE_REQUEST_CLEAR();
+    switch (g_UIMessageChoice) {
+        case 0:
+            g_ScriptVars[0] = 1;
+            break;
+        case 1:
+            g_ScriptVars[0] = 2;
+            break;
+    }
+}
+
+MATCH void func_801F2C44(void) {
+    g_UIMessageRequest = D_801F37FC[g_UIMessageChoice];
+    switch (g_UIMessageChoice) {
+        case 0:
+            g_ScriptVars[0] = 3;
+            break;
+        case 1:
+            g_ScriptVars[0] = 4;
+            break;
+    }
+}
+
+/* func_801F2C94 */
+MATCH void Area_SpawnEffectAtActor(void) {
+    SpawnedActor* slot;
+    u8            index;
+
+    index = Actor_FindFreeSpawned();
+    if (index != GAME_NONE) {
+        slot               = &g_SpawnedActors[index];
+        slot->header.flags = 1;
+        slot->type         = 0x27;
+        slot->pos.x.fixed  = SELF(Actor)->pos.x.fixed;
+        slot->pos.y.fixed  = SELF(Actor)->pos.y.fixed;
+    }
+}
+
+/* func_801F2D14 */
+MATCH void Area_ContestSubCameraOffsetY15(void) {
+    g_AreaCameraRefreshCount = 2;
+    g_AreaCameraOffsetY      = g_AreaCameraOffsetY - 0xF;
+}
+
+/* func_801F2D3C */
+MATCH void Area_ContestAddCameraOffsetY15(void) {
+    g_AreaCameraRefreshCount = 2;
+    g_AreaCameraOffsetY      = g_AreaCameraOffsetY + 0xF;
+}
+
 #include "overlays/area/shared/Area_ResetCameraOffsetY.h"

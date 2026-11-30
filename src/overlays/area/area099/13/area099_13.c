@@ -1,0 +1,58 @@
+/* area099: the overlay's own code, ahead of the first recurring or proven edge. */
+#include "area099_13.h"
+
+MATCH void func_801F2C08(void) {
+    u16 value;
+
+    g_AreaCameraOffsetZ      = value;
+    g_AreaCameraRefreshCount = 2;
+}
+
+#include "overlays/area/shared/Area_ResetCameraOffsetZ.h"
+
+MATCH void func_801F2C40(void) {
+    u8 slot;
+
+    if (!(SELF(Actor)->direction & 0x1)) {
+        SELF(Actor)->direction = (SELF(Actor)->direction - 1) & 0x7;
+    }
+    /* FAKE: retail reads SND_SEPlay as void(s32). */
+    ((void (*)(s32))SND_SEPlay)(SELF(Actor)->unk_2C + 0x100);
+    Script_Request(((SELF(Actor)->direction - 1) / 2) + 0x42);
+    g_Game.current->u.field.flags |= 0x40;
+    slot                          = Actor_FindFreeSpawned();
+    SELF(Actor)->param.actor_slot = slot;
+    if (SELF(Actor)->param.actor_slot != GAME_NONE) {
+        g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = 1;
+        g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 0x1B;
+    }
+}
+
+/* Dispatch the scratchpad state byte through the overlay's handler table. */
+MATCH void func_801F2D68(void) {
+    SYS_DISPATCH_BYTE(D_801F4988, SELF(Actor)->unk_04);
+}
+
+MATCH void func_801F2DAC(void) {
+    SELF(Actor)->unk_0A = 0x48;
+    SELF(Actor)->unk_04 = 1;
+    g_CurrentActor->unk_7E -= 2;
+}
+
+MATCH void func_801F2DEC(void) {
+    Actor* work;
+
+    work = SELF(Actor);
+    if (work->unk_0A != 0) {
+        work->pos.y.fixed -= D_801F4990[work->unk_0A & 0xF] << 11;
+        work->unk_0A--;
+        g_CurrentActor->unk_7E -= 2;
+    } else {
+        work->unk_04 = 0;
+    }
+}
+
+/* Dispatch the scratchpad state byte through the overlay's handler table. */
+MATCH void func_801F2E58(void) {
+    SYS_DISPATCH_BYTE(D_801F49A0, SELF(Actor)->unk_04);
+}

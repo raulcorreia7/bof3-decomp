@@ -5,7 +5,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F9DF4(void) {
+/* func_801F9DF4 */
+MATCH void Scene_BeydBattlesPart1Run(void) {
     PartyMember member;
     u8          i;
     u8          j;
@@ -200,7 +201,8 @@ MATCH void func_801F9DF4(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FA3D0(void) {
+/* func_801FA3D0 */
+MATCH void Scene_BeydBattlesPart2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -315,7 +317,8 @@ MATCH void func_801FA3D0(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FA760(void) {
+/* func_801FA760 */
+MATCH void Scene_BeydBattlesPart3Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {

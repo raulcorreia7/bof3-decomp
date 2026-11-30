@@ -102,7 +102,8 @@ MATCH void func_801F3064(void) {
     Area_CellAddPrim((SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN) << 9, (SELF(Actor)->pos.y.fixed + 0x40C0) << 9, 1, sizeof(POLY_FT4));
 }
 
-MATCH void func_801F31AC(void) {
+/* func_801F31AC */
+MATCH void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F42EC, SELF(Actor)->header.step);
 }
 

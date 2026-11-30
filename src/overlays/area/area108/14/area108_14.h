@@ -65,7 +65,7 @@ extern u8*      D_801F63EC;
 
 /* func_801F2D40 */
 void Area_ZombieDragonDrawShard(void* sprite);
-void func_801F2F1C(void* sprite);
+void func_801F2F1C(AreaSprite* work);
 /* func_801F2FC8 */
 void Area_ZombieDragonInitShards(void);
 /* func_801F321C */

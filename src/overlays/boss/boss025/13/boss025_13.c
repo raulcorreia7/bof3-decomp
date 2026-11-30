@@ -1,7 +1,8 @@
 /* boss025: one source file; the bytes show no boundary inside this image. */
 #include "boss025_13.h"
 
-MATCH void func_800C1850(void) {
+/* func_800C1850 */
+MATCH void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(D_800C319C, 1, g_Self);
 }
 
@@ -37,7 +38,8 @@ MATCH void func_800C1894(void) {
     }
 }
 
-MATCH void func_800C197C(void) {
+/* func_800C197C */
+MATCH void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(D_800C31CC, 2, g_Self);
 }
 
@@ -69,7 +71,8 @@ MATCH void func_800C1AA0(void) {
     }
 }
 
-MATCH void func_800C1AF8(void) {
+/* func_800C1AF8 */
+MATCH void Boss_DoNothing(void) {
 }
 
 MATCH void func_800C1B00(void) {
@@ -82,7 +85,8 @@ MATCH void func_800C1B00(void) {
     }
 }
 
-MATCH void func_800C1B6C(void) {
+/* func_800C1B6C */
+MATCH void Boss_RunModeEnemy2(void) {
     SYS_DISPATCH_TASK(D_800C31F0, 1, g_Self);
 }
 
@@ -92,7 +96,7 @@ MATCH void func_800C1BB0(void) {
 
     enemy         = g_BattleCurrentEnemy;
     enemy->script = D_800C3174;
-    enemy->unk_E4 = func_800C1D2C;
+    enemy->unk_E4 = Boss_EnemyScriptModeEnemy2;
     enemy->unk_E8 = D_800C318C;
 
     SELF(PartyMember)->header.mode = 2;
@@ -116,7 +120,8 @@ MATCH void func_800C1BB0(void) {
     enemy->stats.defense = v;
 }
 
-MATCH void func_800C1C6C(void) {
+/* func_800C1C6C */
+MATCH void Boss_RunStepEnemy2(void) {
     SYS_DISPATCH_TASK(D_800C3220, 2, g_Self);
 }
 
@@ -131,7 +136,8 @@ MATCH void func_800C1CB0(void) {
     SELF(PartyMember)->unk_03      = 0;
 }
 
-MATCH void func_800C1D2C(s32 mode) {
+/* func_800C1D2C */
+MATCH void Boss_EnemyScriptModeEnemy2(s32 mode) {
     D_800C3238[(u8)mode]();
 }
 
@@ -142,10 +148,12 @@ MATCH void func_800C1D64(void) {
 MATCH void func_800C1D78(void) {
 }
 
-MATCH void func_800C1D80(void) {
+/* func_800C1D80 */
+MATCH void Boss_DoNothing_800C1D80(void) {
 }
 
-MATCH void func_800C1D88(void) {
+/* func_800C1D88 */
+MATCH void Boss_RunModeEnemy3(void) {
     SYS_DISPATCH_TASK(D_800C3244, 1, g_Self);
 }
 
@@ -154,7 +162,7 @@ MATCH void func_800C1DCC(void) {
 
     work                           = g_BattleCurrentEnemy;
     work->script                   = D_800C3180;
-    work->unk_E4                   = func_800C20F0;
+    work->unk_E4                   = Boss_EnemyScriptModeEnemy3;
     work->unk_E8                   = D_800C3194;
     SELF(PartyMember)->facing      = FACING_RIGHT;
     SELF(PartyMember)->header.mode = 2;
@@ -175,7 +183,8 @@ MATCH void func_800C1E34(void) {
     SELF(PartyMember)->header.mode++;
 }
 
-MATCH void func_800C1EC8(void) {
+/* func_800C1EC8 */
+MATCH void Boss_RunStepEnemy3(void) {
     SYS_DISPATCH_TASK(D_800C3274, 2, g_Self);
 }
 
@@ -204,7 +213,8 @@ MATCH void func_800C1F90(void) {
     }
 }
 
-MATCH void func_800C2030(void) {
+/* func_800C2030 */
+MATCH void Boss_RunStep4(void) {
     SYS_DISPATCH_TASK(D_800C327C, 2, g_Self);
 }
 
@@ -219,7 +229,8 @@ MATCH void func_800C2074(void) {
     SELF(PartyMember)->unk_03      = 0;
 }
 
-MATCH void func_800C20F0(s32 mode) {
+/* func_800C20F0 */
+MATCH void Boss_EnemyScriptModeEnemy3(s32 mode) {
     D_800C3294[(u8)mode]();
 }
 
@@ -236,7 +247,8 @@ MATCH void func_800C2160(void) {
     *flag |= 0x20;
 }
 
-MATCH void func_800C217C(void) {
+/* func_800C217C */
+MATCH void Boss_DoNothing_800C217C(void) {
 }
 
 MATCH void func_800C2184(void) {
@@ -374,16 +386,16 @@ MATCH void func_800C2680(void) {
     g_Game.party_size = 3;
 }
 
-MATCH void Boss_InstallBattleHooks2(void) {
-    g_Battle.choose_ending_hook = Boss_ChooseBattleEnding2;
-    g_Battle.end_hook           = Boss_EndBattle2;
-    g_Battle.boss_event_hook    = Boss_RunBattleEvent2;
+MATCH void Boss_InstallBattleHooksSet2(void) {
+    g_Battle.choose_ending_hook = Boss_ChooseBattleEndingSet2;
+    g_Battle.end_hook           = Boss_EndBattleSet2;
+    g_Battle.boss_event_hook    = Boss_RunBattleEventSet2;
     D_801FE4F0                  = 0;
     D_801FE4E8                  = 0;
     D_801FE4EF                  = 0;
 }
 
-MATCH u8 Boss_RunBattleEvent2(u32 mode) {
+MATCH u8 Boss_RunBattleEventSet2(u32 mode) {
     s16 hp_change;
 
     switch (mode & BYTE_MASK) {
@@ -441,7 +453,7 @@ MATCH u8 Boss_RunBattleEvent2(u32 mode) {
     return 0;
 }
 
-MATCH void Boss_ChooseBattleEnding2(void) {
+MATCH void Boss_ChooseBattleEndingSet2(void) {
     BOSS_SEND_PARTY_TO_ENDING_POSE(0)
     BOSS_SEND_PARTY_TO_ENDING_POSE(1)
     BOSS_SEND_PARTY_TO_ENDING_POSE(2)
@@ -451,7 +463,7 @@ MATCH void Boss_ChooseBattleEnding2(void) {
 
 #include "overlays/boss/shared/Boss_SetEndWindowBody.h"
 
-MATCH void Boss_EndBattle2(void) {
+MATCH void Boss_EndBattleSet2(void) {
     BOSS_SET_END_WINDOW_BODY();
 }
 
@@ -534,7 +546,8 @@ MATCH void Boss_EndBattle(void) {
     Battle_ShowActorEntry(2);
 }
 
-MATCH void func_800C2FF4(void) {
+/* func_800C2FF4 */
+MATCH void Boss_RunModeEnemy4(void) {
     SYS_DISPATCH_TASK(D_800C32A0, 1, g_Self);
 }
 

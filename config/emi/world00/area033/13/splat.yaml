@@ -9,7 +9,7 @@ segments:
     subsegments:
       - [0x0, .data, g_AreaModuleId]
       - [0x4, c, area033_13]
-      - [0x394, c, func_801F2F94]
+      - [0x394, c, area_scene_init_actor]
       - [0x420, c, area_screen]
       - [0x13F8, c, area_flock]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.

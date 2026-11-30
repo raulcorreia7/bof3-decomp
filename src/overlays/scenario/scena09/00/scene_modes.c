@@ -404,7 +404,8 @@ MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(D_801FE3EC, g_ScenarioState.state_04);
 }
 
-MATCH void func_801F8414(void) {
+/* func_801F8414 */
+MATCH void Scene_ModeIdle(void) {
 }
 
 MATCH void func_801F841C(void) {

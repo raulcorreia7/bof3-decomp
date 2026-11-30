@@ -6,7 +6,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FC498(void) {
+/* func_801FC498 */
+MATCH void Scene_RhapalaCheckpointPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -89,7 +90,8 @@ MATCH void func_801FC498(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801FC718(void) {
+/* func_801FC718 */
+MATCH void Scene_RhapalaCheckpointPart2Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {

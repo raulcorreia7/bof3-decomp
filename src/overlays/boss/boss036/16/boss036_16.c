@@ -1,15 +1,18 @@
 /* boss036: one source file; the bytes show no boundary inside this image. */
 #include "boss036_16.h"
 
-MATCH void func_800C1810(void) {
+/* func_800C1810 */
+MATCH void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(D_800C2034, 1, g_Self);
 }
 
-MATCH void func_800C1854(void) {
-    Boss_StartEnemyScriptAction(D_800C2020, func_800C1B24, D_800C202C);
+/* func_800C1854 */
+MATCH void Boss_InitEnemyAction(void) {
+    Boss_StartEnemyScriptAction(D_800C2020, Boss_EnemyScriptMode, D_800C202C);
 }
 
-MATCH void func_800C18B8(void) {
+/* func_800C18B8 */
+MATCH void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(D_800C2064, 2, g_Self);
 }
 
@@ -43,7 +46,8 @@ MATCH void func_800C1980(void) {
     Battle_IsEnemyBlocked();
 }
 
-MATCH void func_800C1A54(void) {
+/* func_800C1A54 */
+MATCH void Boss_RunStep2(void) {
     SYS_DISPATCH_TASK(D_800C206C, 2, g_Self);
 }
 
@@ -65,14 +69,17 @@ MATCH void func_800C1AE8(void) {
     func_801E567C();
 }
 
-MATCH void func_800C1B24(s32 mode) {
+/* func_800C1B24 */
+MATCH void Boss_EnemyScriptMode(s32 mode) {
     D_800C2074[(u8)mode]();
 }
 
-MATCH void func_800C1B5C(void) {
+/* func_800C1B5C */
+MATCH void Boss_DoNothing(void) {
 }
 
-MATCH void func_800C1B64(void) {
+/* func_800C1B64 */
+MATCH void Boss_DoNothing_800C1B64(void) {
 }
 
 MATCH void func_800C1B6C(void) {
@@ -117,15 +124,18 @@ MATCH void func_800C1B6C(void) {
     }
 }
 
-MATCH void func_800C1C98(void) {
+/* func_800C1C98 */
+MATCH void Boss_RunModeEnemy2(void) {
     SYS_DISPATCH_TASK(D_800C2080, 1, g_Self);
 }
 
-MATCH void func_800C1CDC(void) {
-    Boss_StartEnemyScriptAction(D_800C2020, func_800C1D40, D_800C202C);
+/* func_800C1CDC */
+MATCH void Boss_InitEnemyActionEnemy2(void) {
+    Boss_StartEnemyScriptAction(D_800C2020, Boss_EnemyScriptModeEnemy2, D_800C202C);
 }
 
-MATCH void func_800C1D40(s32 mode) {
+/* func_800C1D40 */
+MATCH void Boss_EnemyScriptModeEnemy2(s32 mode) {
     D_800C20B0[(u8)mode]();
 }
 
@@ -147,18 +157,19 @@ MATCH void Boss_ChooseBattleEnding(void) {
 MATCH void Boss_EndBattle(void) {
 }
 
-#include "overlays/boss/shared/Boss_InstallBattleHooks2.h"
+#include "overlays/boss/shared/Boss_InstallBattleHooksSet2.h"
 
-MATCH u8 Boss_RunBattleEvent2(u32 mode) {
+MATCH u8 Boss_RunBattleEventSet2(u32 mode) {
     return 0;
 }
 
-#include "overlays/boss/shared/Boss_ChooseBattleEnding2.h"
+#include "overlays/boss/shared/Boss_ChooseBattleEndingSet2.h"
 
-MATCH void Boss_EndBattle2(void) {
+MATCH void Boss_EndBattleSet2(void) {
 }
 
-MATCH void func_800C1EA0(void) {
+/* func_800C1EA0 */
+MATCH void Boss_RunModeEnemy3(void) {
     SYS_DISPATCH_TASK(D_800C20BC, 1, g_Self);
 }
 

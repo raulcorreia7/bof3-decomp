@@ -7,7 +7,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/plchar/shared/Char_RunFacingProbe.h"
 
-MATCH void func_801CF3DC(void) {
+/* func_801CF3DC */
+MATCH void PlChar_RunFacingProbe(void) {
     CHAR_RUN_FACING_PROBE()
 }
 

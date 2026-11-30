@@ -12,7 +12,8 @@ extern u16      D_800C1B40[];
 extern Callback D_800C1B4C[];
 extern Callback D_800C1B7C[];
 
-void                 func_800C18B8(s32 mode);
+/* func_800C18B8 */
+void                 Boss_EnemyScriptMode(s32 mode);
 extern BattleEffect* D_801EC2E0;
 
 #endif

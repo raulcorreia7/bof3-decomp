@@ -53,7 +53,8 @@ MATCH void func_801F2D88(void) {
     SELF(Actor)->header.mode = 1;
 }
 
-MATCH void func_801F2DA4(void) {
+/* func_801F2DA4 */
+MATCH void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F4004, SELF(Actor)->header.mode);
 }
 

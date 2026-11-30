@@ -1,0 +1,101 @@
+/* area100: a second object, set off by its own .rodata. */
+#include "area100_13.h"
+
+MATCH void func_801F38D8(void) {
+    SpawnedActor* slot;
+    u8            index;
+
+    switch (g_SceneEventState.step) {
+        case 0:
+            Area_ScrollStartRoute(0);
+            g_SceneEventState.step = 1;
+            break;
+        case 1:
+            if (g_ScriptVars[0] == 1) {
+                index = Actor_FindFreeSpawned() & BYTE_MASK;
+                if (index != 0xFF) {
+                    slot               = &g_SpawnedActors[index];
+                    slot->header.flags = ACTOR_FLAG_IN_USE;
+                    slot->type         = 0x9B;
+                    slot->pos.x.fixed  = 0x460000;
+                    slot->pos.y.fixed  = 0x340000;
+                }
+                D_801448EE             = 0x1E;
+                g_SceneEventState.step = 2;
+            }
+            break;
+        case 2: {
+            u16* timer = &D_801448EE;
+
+            if (TIMER_EXPIRED(*timer)) {
+                g_SceneEventState.step = 3;
+                g_ScriptVars[0]++;
+            }
+        } break;
+        case 3:
+            if (g_ScriptVars[0] == 0) {
+                MESSAGE_START_WAIT(MSG_AREA100_PORTAL_ACTIVATED);
+                g_SceneEventState.step = 4;
+            }
+            break;
+        case 4:
+            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
+                Game_ClearScriptActive();
+                g_SceneEventState.mode = SCENE_EVENT_NONE;
+                g_SceneEventState.step = 0;
+            }
+            break;
+    }
+}
+
+MATCH s32 func_801F3A6C(s32 x, s32 y) {
+    if (g_GameCellType == 3 && SYS_TestFlag(g_SceneEventFlags, 51) != 0 && (u32)(FIX_INT(x) - 69) < 3) {
+        if ((u32)(FIX_INT(y) - 51) < 3 && (g_Game.members[0].facing == FACING_UP_LEFT || (u32)(g_Game.members[0].facing - 6) < 2)) {
+            *g_ScriptVars = 0;
+            Scene_SetupParty(0);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+MATCH void func_801F3B20(void) {
+    SYS_SetFlag(g_SceneEventFlags, 69);
+    Area_CellSetPalette(74, 30);
+    SND_SEPlay(265);
+    Area_CellSetCode(73, 30, 161);
+    Area_CellSetCode(73, 31, 161);
+    Area_CellSetCode(77, 51, 161);
+    Area_CellSetCode(77, 52, 161);
+}
+
+MATCH void func_801F3B9C(void) {
+    SYS_SetFlag(g_SceneEventFlags, 64);
+    Area_CellSetPalette(74, 47);
+    Scene_StartEvent(0x1C, 0);
+}
+
+/* func_801F3BEC */
+MATCH void Area_WyndiaBasementStartEvent2CSelection2(void) {
+    Scene_StartEvent(0x2C, 0);
+    g_SceneEventState.selection = 2;
+}
+
+MATCH void func_801F3C2C(void) {
+    if (SYS_TestFlag(g_SceneEventFlags, 69) == 0) {
+        Area_CellSetCode(73, 30, 0x50);
+        Area_CellSetCode(73, 31, 0x50);
+        Area_CellSetCode(77, 51, 0x50);
+        Area_CellSetCode(77, 52, 0x50);
+    }
+}
+
+MATCH void func_801F3C98(void) {
+    SYS_DISPATCH_BYTE(D_801F4F68, SELF(Actor)->header.mode);
+}
+
+#include "overlays/area/shared/Actor_SnapToGround.h"
+
+#include "overlays/area/shared/Area_DrawActorLightPillar.h"
+
+#include "overlays/area/shared/Area_DrawLightPillar.h"

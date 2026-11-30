@@ -1,0 +1,272 @@
+/* area102: one source file; the bytes show no boundary inside this image. */
+#include "area102_13.h"
+
+MATCH s32 func_801F2C04(void) {
+    SYS_DISPATCH_BYTE(D_801F3930, SELF(Actor)->header.step);
+}
+
+MATCH void func_801F2C48(void) {
+    Actor* work;
+
+    COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
+    work                          = SELF(Actor);
+    work->unk_0A                  = D_801F3944[(COORD_INT(work->pos.x) & 0x1) | ((COORD_INT(work->pos.y) & 0x1) << 1)];
+    SELF(Actor)->timer            = SELF(Actor)->unk_0A + (RANDOM_MASK(0x2F));
+    Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), 0);
+    SELF(Actor)->header.step++;
+}
+
+/* func_801F2D04 */
+MATCH void Area_TickTaskTimer(void) {
+    AREA_TICK_TASK_TIMER();
+}
+
+MATCH void func_801F2D84(void) {
+    func_801F2F44(SELF(Actor)->timer);
+    SELF(Actor)->timer += 1;
+    if ((u8)SELF(Actor)->timer >= 8U) {
+        Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), 0x8A);
+        SELF(Actor)->timer = 0;
+        SELF(Actor)->header.step += 1;
+    }
+}
+
+MATCH void func_801F2E28(void) {
+    func_801F2F44(7);
+    SELF(Actor)->timer += 1;
+    if ((u8)SELF(Actor)->timer >= 31U) {
+        Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), 0);
+        SELF(Actor)->timer = 31;
+        SELF(Actor)->header.step += 1;
+    }
+}
+
+MATCH void func_801F2EC0(void) {
+    func_801F2F44(SELF(Actor)->timer >> 2);
+    SELF(Actor)->timer -= 1;
+    if (SELF(Actor)->timer < 8U) {
+        SELF(Actor)->timer       = SELF(Actor)->unk_0A;
+        SELF(Actor)->header.step = 1;
+    }
+}
+
+/* Draws eight stacked, widening quads over the task's cell, swaying with the frame count. */
+MATCH void func_801F2F44(s32 steps) {
+    POLY_FT4* prim;
+    /* FAKE: retail keeps the scratchpad vector base in s7; a plain pointer or direct members move every saved register. */
+    FAKE_REG(SVECTOR*, corners, "s7");
+    s16* out;
+    long p;
+    long flag;
+    s32  height;
+    s32  i;
+    s32  order;
+    s32  phase;
+    s32  spread;
+    s32  step;
+    s32  x;
+    s32  y;
+    s32  shade;
+
+    phase   = (g_FrameCount * 4) & 7;
+    step    = phase * steps;
+    x       = (COORD_INT(SELF(Actor)->pos.x) - 0x80) << 7;
+    y       = (COORD_INT(SELF(Actor)->pos.y) - 0x80) << 7;
+    height  = (s16) - (COORD_INT(SELF(Actor)->pos.z) / 2);
+    i       = 0;
+    corners = g_ScratchPadVectors;
+    out     = D_1F800034;
+    order   = 0;
+loop:
+    prim = g_GfxPrimCursor;
+    SetPolyFT4(prim);
+    SetShadeTex(prim, 0);
+    corners->vx               = x;
+    g_ScratchPadVectors[0].vz = height - step - (order << 3);
+    g_ScratchPadVectors[0].vy = y;
+    RotTransPers(corners, (long*)D_1F800034, &p, &flag);
+    spread   = step / 16 + 4 + ((i < 4) ? order / 2 : steps * 2);
+    shade    = (7 - i) * 8 + 7;
+    shade    = ((shade - phase) << 17) / (8 - steps);
+    prim->x0 = prim->x2 = out[0] - spread;
+    prim->x1 = prim->x3 = out[0] + spread;
+    prim->y0 = prim->y1 = out[1] - spread;
+    prim->y2 = prim->y3 = out[1] + spread;
+    Area_ApplyTileToQuad((shade & 0xF80000) | AREA_CELL_QUAD_CODE, prim, 1);
+    order += steps;
+    Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(POLY_FT4));
+    i++;
+    if (i < 8) {
+        goto loop;
+    }
+}
+
+MATCH s32 func_801F3194(void) {
+    s32  vx;
+    s32  vy;
+    s16  vz;
+    long depth;
+    long flag;
+
+    vx = (COORD_INT(SELF(Actor)->pos.x) - 0x80) << 7;
+    vy = (COORD_INT(SELF(Actor)->pos.y) - 0x80) << 7;
+    vz = -(COORD_INT(SELF(Actor)->pos.z) / 2);
+    setVector(&g_ScratchPadVectors[0], vx, vy, vz);
+    RotTransPers(g_ScratchPadVectors, (long*)D_1F800034, &depth, &flag);
+    if ((u16)(D_1F800034[0] + 0x14) >= 0x169 || (u16)(D_1F800034[1] + 0x14) >= 0x169) {
+        return 0;
+    }
+    return 1;
+}
+
+MATCH void func_801F3264(void) {
+    SYS_DISPATCH_BYTE(D_801F3948, SELF(Actor)->header.step);
+}
+
+MATCH void func_801F32A8(void) {
+    Actor* gate;
+    Actor* level;
+    Actor* from;
+    Actor* position;
+    Actor* state;
+    u8     countdown;
+    s32    distance;
+    s16    offset_distance;
+
+    level                      = SELF(Actor);
+    countdown                  = D_801F395C[(COORD_INT(level->pos.x) & 1) | ((COORD_INT(level->pos.y) & 1) << 1)];
+    level->unk_0A              = countdown;
+    level->timer               = countdown;
+    from                       = SELF(Actor);
+    distance                   = Area_HeightSample(from->pos.x.fixed, from->pos.y.fixed);
+    position                   = SELF(Actor);
+    COORD_INT(position->pos.z) = distance;
+    offset_distance            = Area_HeightSample(position->pos.x.fixed + 0x8000, position->pos.y.fixed - 0x8000);
+    gate                       = SELF(Actor);
+    if (COORD_INT(gate->pos.z) < offset_distance) {
+        gate->vel.x = 0;
+        gate->vel.y = 1;
+    } else {
+        gate->vel.x = 1;
+        gate->vel.y = 0;
+    }
+    state = SELF(Actor);
+    state->header.step++;
+}
+
+/* func_801F3388 */
+MATCH void Area_TickTaskTimer_801F3388(void) {
+    AREA_TICK_TASK_TIMER();
+}
+
+#include "overlays/area/shared/Area_TimedDrawStep.h"
+
+MATCH void func_801F3408(void) {
+    AREA_TIMED_DRAW_STEP(func_801F36B4);
+}
+
+/* Points the game at the party member each of the two cells behind the actor
+ * holds, applies that member's status change, then advances the step timer. */
+MATCH void func_801F3490(void) {
+    Actor*       work;
+    PartyMember* member;
+    Actor*       saved;
+    s8           index;
+    u8           result;
+    s32          i;
+    s32          x;
+    s32          y;
+
+    for (i = 0; i < 2; i++) {
+        work  = SELF(Actor);
+        x     = work->pos.x.fixed + (i + 1) * (work->vel.x << 16);
+        y     = work->pos.y.fixed + (i + 1) * (work->vel.y << 16);
+        index = Game_GetPartySize(x, y, 0);
+        if (index < 0) {
+            continue;
+        }
+        member      = &g_Game.members[index];
+        saved       = SELF(Actor);
+        g_GameState = member;
+        SELF_SET(member);
+        result = Char_CountEquipped(g_GameState->character_index, EQUIP_GROUP_ACCESSORY, 8);
+        if (result == 0) {
+            if ((g_Characters[g_GameState->character_index].status & 0x20) == 0) {
+                Party_FlashDamage(PARTY_DAMAGE_COLOR_YELLOW);
+            }
+            Party_FloorDamageApply(5);
+        }
+        SELF_SET(saved);
+    }
+    func_801F36B4(7);
+    SELF(Actor)->timer++;
+    if (SELF(Actor)->timer >= 0x1F) {
+        SELF(Actor)->timer = 0x1F;
+        SELF(Actor)->header.step++;
+    }
+}
+
+MATCH void func_801F3630(void) {
+    func_801F36B4(SELF(Actor)->timer >> 2);
+    SELF(Actor)->timer -= 1;
+    if (SELF(Actor)->timer < 8U) {
+        SELF(Actor)->timer       = SELF(Actor)->unk_0A;
+        SELF(Actor)->header.step = 1;
+    }
+}
+
+/* Draws eight stacked quads over the task's cell, each row raised by the task's
+ * velocity and swaying with the frame count. */
+MATCH void func_801F36B4(s32 steps) {
+    POLY_FT4* prim;
+    /* FAKE: retail keeps the scratchpad vector base in s7; a plain pointer or direct members move every saved register. */
+    FAKE_REG(SVECTOR*, corners, "s7");
+    s16* out;
+    long depth;
+    long flag;
+    s32  height;
+    s32  i;
+    s32  order;
+    s32  phase;
+    s32  rise;
+    s32  spread;
+    s32  step;
+    s32  x;
+    s32  y;
+    s32  shade;
+
+    phase   = (g_FrameCount * 4) & 7;
+    step    = phase * steps;
+    x       = (COORD_INT(SELF(Actor)->pos.x) - 0x80) << 7;
+    y       = (COORD_INT(SELF(Actor)->pos.y) - 0x80) << 7;
+    height  = (s16) - (COORD_INT(SELF(Actor)->pos.z) / 2);
+    i       = 0;
+    corners = g_ScratchPadVectors;
+    out     = D_1F800034;
+    order   = 0;
+loop:
+    prim = g_GfxPrimCursor;
+    SetPolyFT4(prim);
+    SetShadeTex(prim, 0);
+    rise                      = step + (order << 3);
+    corners->vx               = x + rise * SELF(Actor)->vel.x;
+    g_ScratchPadVectors[0].vy = y + rise * SELF(Actor)->vel.y;
+    g_ScratchPadVectors[0].vz = height;
+    RotTransPers(corners, (long*)D_1F800034, &depth, &flag);
+    spread   = step / 16 + 4 + ((i < 4) ? order / 2 : steps * 2);
+    shade    = (7 - i) * 8 + 7;
+    shade    = ((shade - phase) << 17) / (8 - steps);
+    /* Not setXYWH: retail adds the radius to each corner and stores the far corners first. */
+    prim->x0 = prim->x2 = out[0] - spread;
+    prim->x1 = prim->x3 = out[0] + spread;
+    prim->y0 = prim->y1 = out[1] - spread;
+    prim->y2 = prim->y3 = out[1] + spread;
+    Area_ApplyTileToQuad((shade & 0xF80000) | AREA_CELL_QUAD_CODE, prim, 1);
+    prim->b0 = 0;
+    order += steps;
+    Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 3, sizeof(POLY_FT4));
+    i++;
+    if (i < 8) {
+        goto loop;
+    }
+}

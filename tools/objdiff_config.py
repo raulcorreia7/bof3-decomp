@@ -91,7 +91,7 @@ SHT_SYMTAB = 2
 
 #: Retail name, linked name, address and size, scoped to the owning image and unit.
 REPORT_ALIASES = {
-    ("emi/bmagic/magic078/03", "overlays/bmagic/magic078/03/BMagic_Effect.c"): (
+    ("emi/bmagic/magic078/03", "overlays/bmagic/magic078/03/magic078_03.c"): (
         ("func_801F00EC", "Effect_PlayCueAtTick", 0x801F00EC, 0x60),
         ("Effect_ApproachTarget", "func_801F014C", 0x801F014C, 0x84),
         ("func_801F01D0", "Effect_PlayCueOnTimeout", 0x801F01D0, 0x60),

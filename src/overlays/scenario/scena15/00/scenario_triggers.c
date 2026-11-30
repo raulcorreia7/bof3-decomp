@@ -514,10 +514,10 @@ MATCH s32 func_801FDC6C(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link) {
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
 /* func_801FDDC0 */
-MATCH void Scene_ShowEntityMessage(void* entity) {
+MATCH void Scene_ShowEntityMessage(Actor* entity) {
     u8 message;
 
-    message = D_801FE71C[((Actor*)entity)->callback_index];
+    message = D_801FE71C[entity->callback_index];
     if (g_GameAreaId == AREA_ID_DESERT_CAMP_SECOND) {
         UI_MessageStartArea(func_801F326C(message));
     } else {

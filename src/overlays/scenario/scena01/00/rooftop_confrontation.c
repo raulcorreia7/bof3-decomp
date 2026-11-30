@@ -10,7 +10,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 /* The Wyndia rooftop confrontation: the shop hand-off, the party-size choice and the escape route. */
-MATCH void func_801FA24C(void) {
+/* func_801FA24C */
+MATCH void Scene_RooftopConfrontationRun(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_Game.members[0].pos.x.part.integer == 0x1B && g_Game.members[0].pos.y.part.integer < 0x24) {

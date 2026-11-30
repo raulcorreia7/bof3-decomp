@@ -6,7 +6,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F7CC8(void) {
+/* func_801F7CC8 */
+MATCH void Scene_ShisuIngredientsRun(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_GameStateIndex == 2) {

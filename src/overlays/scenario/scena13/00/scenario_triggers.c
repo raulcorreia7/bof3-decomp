@@ -323,8 +323,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
-MATCH void func_801FB390(void* entity) {
-    ((Actor*)entity)->unk_7E = (((Actor*)entity)->unk_7E + 1);
+MATCH void func_801FB390(Actor* entity) {
+    entity->unk_7E = (entity->unk_7E + 1);
 }
 
 MATCH void func_801FB3A4(void) {

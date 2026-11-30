@@ -23,5 +23,6 @@ Area_MainHallCondLiftRun = { addr = 0x801F44B0, type = "func", source = "Dispatc
 Area_MainHallCondLiftPlace = { addr = 0x801F44F4, type = "func", source = "Places the lift like Area_MainHallCellLiftPlace; port routine as evidence" }
 Area_MainHallCondLiftWait = { addr = 0x801F4634, type = "func", source = "Waits for a scene mode bit, then changes the cells; port routine as evidence" }
 UI_MessageClearRequest = { addr = 0x801F4808, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 0 and g_SceneEventSelection to AREA_RESET_VARIANT." }
+Area_StartEvent3BStepA = { addr = 0x801F4980, type = "func", source = "Clears the message request, then starts scene event 0x3B at step 0xA once the menu selection is idle." }
 D_801F4B2D = { addr = 0x801F4B2D, type = "u8", source = "D_801F4B2C+0x1", alias = true }
 D_801F4B2E = { addr = 0x801F4B2E, type = "u8", source = "D_801F4B2C+0x2", alias = true }

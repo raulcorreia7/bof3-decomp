@@ -12,7 +12,8 @@ MATCH void func_801F41B0(void) {
 
 #include "overlays/area/shared/Actor_Fly.h"
 
-MATCH void func_801F4604(void) {
+/* func_801F4604 */
+MATCH void Area_RunMode2(void) {
     SYS_DISPATCH_BYTE(D_801F5344, SELF(Actor)->header.mode);
 }
 

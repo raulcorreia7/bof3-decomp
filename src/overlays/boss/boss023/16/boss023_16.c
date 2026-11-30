@@ -27,13 +27,16 @@ MATCH void func_800C1934(s32 mode) {
     D_800C1AA0[(u8)mode]();
 }
 
-MATCH void func_800C196C(void) {
+/* func_800C196C */
+MATCH void Boss_DoNothing(void) {
 }
 
-MATCH void func_800C1974(void) {
+/* func_800C1974 */
+MATCH void Boss_DoNothing_800C1974(void) {
 }
 
-MATCH void func_800C197C(void) {
+/* func_800C197C */
+MATCH void Boss_DoNothing_800C197C(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"
@@ -42,5 +45,5 @@ MATCH u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
-#include "overlays/boss/shared/Boss_ChooseBattleEnding3.h"
-#include "overlays/boss/shared/Boss_EndBattle2.h"
+#include "overlays/boss/shared/Boss_ChooseBattleEndingSet3.h"
+#include "overlays/boss/shared/Boss_EndBattleSet2.h"

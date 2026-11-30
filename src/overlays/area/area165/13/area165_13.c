@@ -1,0 +1,12 @@
+/* area165: the overlay's own code, ahead of the first recurring or proven edge. */
+#include "area165_13.h"
+
+MATCH s32 func_801F2C04(void) {
+    SYS_DISPATCH_BYTE(D_801F3594, SELF(Actor)->header.step);
+}
+
+#include "overlays/area/shared/func_801F2C48.h"
+
+MATCH void func_801F2C48(void) {
+    AREA_START_WORK_AT_ENTRY_CELL_BODY(D_801F3594, 256);
+}

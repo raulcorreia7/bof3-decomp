@@ -1,8 +1,7 @@
 #ifndef OVERLAY_SCENARIO_SCENA02_00_H
 #define OVERLAY_SCENARIO_SCENA02_00_H
 
-/* The scenario/scena02/00 overlay's local declarations. Only this image
- * includes the file. */
+/* The scenario/scena02/00 overlay's local declarations. */
 
 #include "overlays/scenario/scenario.h"
 #include "sys/exe.h"
@@ -91,5 +90,8 @@ extern u8  D_80146871;
     g_ScriptVars[3]          = 0;    \
     g_ScenarioState.step     = 0;    \
     g_ScenarioState.state_04 = 0x1A
+
+void func_801FBF24(void);
+void func_801FD6FC(u8 character);
 
 #endif

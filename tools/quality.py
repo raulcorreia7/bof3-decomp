@@ -47,11 +47,10 @@ import argparse
 import collections
 import json
 import re
-import subprocess
 from collections.abc import Iterable, Iterator
 from pathlib import Path
 
-from bof3.adapters.git import git
+from bof3.adapters.git import git, tree_texts
 from bof3.adapters.git import merge_base as branch_point
 from bof3.core.paths import ROOT
 from bof3.source.ctext import mask
@@ -234,23 +233,7 @@ def rev_files(rev: str) -> dict[str, str]:
     """Return every C file under ``src/`` at Git revision ``rev`` (``WORK`` is the tree)."""
     if rev == "WORK":
         return work_files()
-    names = subprocess.run(
-        ["git", "ls-tree", "-r", "--name-only", rev, "src"],
-        cwd=ROOT, capture_output=True, text=True, check=True,
-    ).stdout.split()  # fmt: skip
-    names = [n for n in names if n.endswith((".c", ".h"))]
-    blobs = subprocess.run(
-        ["git", "cat-file", "--batch"],
-        cwd=ROOT, input="".join(f"{rev}:{n}\n" for n in names).encode(),
-        capture_output=True, check=True,
-    ).stdout  # fmt: skip
-    files, pos = {}, 0
-    for name in names:
-        eol = blobs.index(b"\n", pos)
-        size = int(blobs[pos:eol].split()[-1])
-        files[name] = blobs[eol + 1 : eol + 1 + size].decode(errors="ignore")
-        pos = eol + 1 + size + 1
-    return files
+    return tree_texts(rev, "src", root=ROOT)
 
 
 def merge_base(base: str, to: str) -> str:

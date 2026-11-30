@@ -1,7 +1,8 @@
 /* area052: one source file; the bytes show no boundary inside this image. */
 #include "area052_13.h"
 
-MATCH void func_801F2CC4(void) {
+/* func_801F2CC4 */
+MATCH void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F44B8, SELF(Actor)->header.mode);
 }
 
@@ -247,7 +248,7 @@ MATCH void func_801F3894(void) {
     AREA_STEP_PARTY_TO_BRIDGE(TO_COORD_HALF(102));
 }
 
-MATCH s32 func_801F3980(s32* x, s32* y) {
+MATCH s32 Area_GetCursor(s32* x, s32* y) {
     Actor* actor = SELF(Actor);
     s32    y_half;
 

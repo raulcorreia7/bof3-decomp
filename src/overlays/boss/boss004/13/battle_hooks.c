@@ -1,11 +1,13 @@
 #include "boss004_13.h"
 
-MATCH void func_800C1860(void) {
+/* func_800C1860 */
+MATCH void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(D_800C2740, 1, g_Self);
 }
 
-MATCH void func_800C18A4(void) {
-    Boss_StartEnemyScript(D_800C2720, func_800C1BBC, D_800C2738);
+/* func_800C18A4 */
+MATCH void Boss_InitEnemyScript(void) {
+    Boss_StartEnemyScript(D_800C2720, Boss_EnemyScriptMode, D_800C2738);
 }
 
 MATCH void func_800C18FC(void) {
@@ -16,7 +18,8 @@ MATCH void Boss_EndDefeat(void) {
     BOSS_FINISH_DEFEAT();
 }
 
-MATCH void func_800C19C0(void) {
+/* func_800C19C0 */
+MATCH void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(D_800C2788, 2, g_Self);
 }
 
@@ -56,17 +59,21 @@ MATCH void func_800C1B9C(void) {
     Script_AnimStepLoop();
 }
 
-MATCH void func_800C1BBC(s32 mode) {
+/* func_800C1BBC */
+MATCH void Boss_EnemyScriptMode(s32 mode) {
     D_800C2794[(u8)mode]();
 }
 
-MATCH void func_800C1BF4(void) {
+/* func_800C1BF4 */
+MATCH void Boss_DoNothing(void) {
 }
 
-MATCH void func_800C1BFC(void) {
+/* func_800C1BFC */
+MATCH void Boss_DoNothing_800C1BFC(void) {
 }
 
-MATCH void func_800C1C04(void) {
+/* func_800C1C04 */
+MATCH void Boss_DoNothing_800C1C04(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"

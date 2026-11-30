@@ -1,0 +1,114 @@
+/* magic216: one source file; the bytes show no boundary inside this image. */
+#include "magic216_00.h"
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+
+MATCH void func_801EEC70(void) {
+    PartyMember* work;
+    PartyMember* actor;
+    s32          z;
+
+    SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
+    work                      = SELF(PartyMember);
+    actor                     = g_BattleEffectBattler;
+    work->pos.x.fixed         = actor->pos.x.fixed;
+    work->pos.y.fixed         = actor->pos.y.fixed;
+    z                         = actor->pos.z.fixed;
+    work->param.unk_0B        = 0;
+    work->pos.z.fixed         = z;
+    SELF(PartyMember)->header.mode += 1;
+}
+
+/* Rolls the steal: the chance is the drop rate entry of the target enemy scaled by the agility lead of the acting battler. */
+/* func_801EECDC */
+MATCH void BMagic_StealRoll(void) {
+    s32 value;
+    s32 active;
+    s32 slot;
+    s32 scale;
+    s32 category;
+
+    active = g_BattleActiveBattler;
+    slot   = g_BattleTargetSelector;
+    value  = g_Game.members[active].chr.stats.agility - g_BattleEnemyBattlers[slot - 3].stats.agility;
+    scale  = 12;
+    if (value < 49) {
+        scale = 11;
+    }
+    if (value < 29) {
+        scale = 10;
+    }
+    if (value < 19) {
+        scale = 9;
+    }
+    if (value < 9) {
+        scale = 8;
+    }
+    if (value < -10) {
+        scale = 7;
+    }
+    if (value < -20) {
+        scale = 6;
+    }
+    if (value < -30) {
+        scale = 5;
+    }
+    if (value < -50) {
+        scale = 4;
+    }
+    value = g_BattleEnemyBattlers[slot - 3].drops[0].rate;
+    value = D_801EF078[value] * scale;
+    if (RANDOM_MASK(0xFF) < value) {
+        value = g_BattleEnemyBattlers[g_BattleTargetSelector - 3].drops[0].item;
+        if (value != 0) {
+            category = value >> 8;
+            if (Item_Add(category, value & 0xFF, 1, 0)) {
+                BMagic_SetTextItemName(value & 0xFF, category & 0xFF);
+                func_801DE8C0(1, 0xFF, UI_MessageGetText(0x38));
+                g_BattleEnemyBattlers[g_BattleTargetSelector - 3].drops[0].rate = 0;
+                g_BattleEnemyBattlers[g_BattleTargetSelector - 3].drops[0].item = 0;
+            } else {
+                func_801DE8C0(1, 0xFF, UI_MessageGetText(0x39));
+            }
+        } else {
+            func_801DE8C0(1, 0xFF, UI_MessageGetText(0x3A));
+        }
+    } else if (g_BattleEnemyBattlers[g_BattleTargetSelector - 3].drops[0].rate != 0) {
+        func_801DE8C0(1, 0xFF, UI_MessageGetText(0x39));
+    } else {
+        func_801DE8C0(1, 0xFF, UI_MessageGetText(0x3A));
+    }
+    SELF(PartyMember)->header.mode += 1;
+}
+
+/* func_801EEF58 */
+MATCH void BMagic_PilferEndWhenIdle(void) {
+    u16* flags;
+
+    if (D_801EC2E4 == 0) {
+        BATTLE_RAISE_STATE(BATTLE_STATE_EFFECT_PLAYING);
+        Effect_Reset();
+    }
+}
+
+/* func_801EEF98 */
+MATCH void BMagic_SetTextItemName(s32 index, s32 category) {
+    switch (category & BYTE_MASK) {
+        case ITEM_CATEGORY_ITEM:
+        default:
+            SYS_CopyString(g_TextVariables, g_Items[index & BYTE_MASK].name, 12);
+            break;
+        case ITEM_CATEGORY_WEAPON:
+            SYS_CopyString(g_TextVariables, g_Weapons[index & BYTE_MASK].header.name, 12);
+            break;
+        case ITEM_CATEGORY_ARMOR:
+            SYS_CopyString(g_TextVariables, g_Armors[index & BYTE_MASK].header.name, 12);
+            break;
+        case ITEM_CATEGORY_ACCESSORY:
+            SYS_CopyString(g_TextVariables, g_Accessories[index & BYTE_MASK].header.name, 12);
+            break;
+    }
+}

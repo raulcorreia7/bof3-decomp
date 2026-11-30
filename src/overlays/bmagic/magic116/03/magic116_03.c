@@ -1,0 +1,174 @@
+/* magic116: one source file; the bytes show no boundary inside this image. */
+#include "magic116_03.h"
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+#include "overlays/bmagic/shared/func_801EEC14.h"
+
+/* func_801EEC80 */
+MATCH void BMagic_UtmostAttackStart(void) {
+    PartyMember* saved_work;
+
+    SELF(PartyMember)->pos.x.fixed = D_801EC2E0->target.party->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed = D_801EC2E0->target.party->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed = D_801EC2E0->target.party->pos.z.fixed + 0x01000000;
+    BMagic_UtmostAttackClearStreaks();
+    saved_work = SELF(PartyMember);
+    g_Self     = D_801EC2E0->target.party;
+    Script_Select(1U);
+    g_Self = saved_work;
+    saved_work->header.mode += 1;
+}
+
+/* func_801EED2C */
+MATCH void BMagic_UtmostAttackWaitCaster(void) {
+    PartyMember* saved;
+
+    saved  = SELF(PartyMember);
+    g_Self = D_801EC2E0->target.party;
+    if (Script_AnimStepOnce() & BYTE_MASK) {
+        g_Self        = saved;
+        saved->unk_09 = 0x78;
+        SELF(PartyMember)->header.mode++;
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x00));
+    }
+    g_Self = saved;
+}
+
+/* func_801EEDB0 */
+MATCH void BMagic_UtmostAttackStream(void) {
+    u8 timer;
+
+    func_801EF258();
+    BMagic_UtmostAttackDrawStreaks();
+    timer                     = SELF(PartyMember)->unk_09 - 1;
+    SELF(PartyMember)->unk_09 = timer;
+    if (timer == 0) {
+        SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
+        func_800A9820(g_Battle.target_selector);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x01));
+    }
+}
+
+MATCH void func_801EEE34(void) {
+    u16* flags;
+
+    if ((BMagic_UtmostAttackDrawStreaks() & BYTE_MASK) == 0) {
+        BATTLE_RAISE_STATE(BATTLE_STATE_EFFECT_PLAYING);
+        Effect_Reset();
+    }
+}
+
+/* func_801EEE7C */
+MATCH void BMagic_UtmostAttackDrawStreak(BMagicStreakSegment* segment) {
+    POLY_G4* prim;
+    /* FAKE: retail reserves 8 bytes below point[] that no statement uses; pure C 60 of 79 instructions. */
+    FAKE_STACK_PADS(u8, 8);
+    s32 point[3];
+
+    prim = (POLY_G4*)g_GfxPrimCursor;
+    SetPolyG4(prim);
+    SetSemiTrans(prim, 1);
+    point[0] = segment->head.vx + 0x1000;
+    point[1] = segment->head.vy;
+    point[2] = segment->head.vz;
+    Camera_ProjectPoint(point, POLY_XY(prim, 0));
+    point[0] = segment->head.vx - 0x1000;
+    Camera_ProjectPoint(point, POLY_XY(prim, 1));
+    point[0] = segment->tail.vx + 0x1000;
+    point[1] = segment->tail.vy;
+    point[2] = segment->tail.vz;
+    Camera_ProjectPoint(point, POLY_XY(prim, 2));
+    point[0] = segment->tail.vx - 0x1000;
+    Camera_ProjectPoint(point, POLY_XY(prim, 3));
+    setRGB0(prim, prim->r1 = segment->head_color.r, prim->g1 = segment->head_color.g, prim->b1 = segment->head_color.b);
+    setRGB2(prim, prim->r3 = segment->tail_color.r, prim->g3 = segment->tail_color.g, prim->b3 = segment->tail_color.b);
+    GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_G4));
+}
+
+MATCH BMagicStreakSegment* func_801EEFB8(void) {
+    BMagicStreakSegment* record;
+    u8                   index;
+
+    record = D_801EF2A8;
+    for (index = 0; index < 128; index++, record++) {
+        if (record->active == 0) {
+            return record;
+        }
+    }
+    return NULL;
+}
+
+/* func_801EEFF4 */
+MATCH void BMagic_UtmostAttackClearStreaks(void) {
+    BMagicStreakSegment* record;
+    u8                   index;
+
+    record = D_801EF2A8;
+    index  = 0;
+    do {
+        record->active = 0;
+        index++;
+        record++;
+    } while (index < 128);
+}
+
+/* func_801EF020 */
+MATCH void BMagic_UtmostAttackInitStreak(BMagicStreakSegment* record) {
+    s32 offset;
+
+    record->active = 1;
+    record->unk_01 = 0;
+    record->life   = 16;
+    offset         = (RANDOM_MASK(0x1FF) - 0x100) << 8;
+    setVector(&record->head, SELF(PartyMember)->pos.x.fixed + offset + offset, SELF(PartyMember)->pos.y.fixed + 0x20000, SELF(PartyMember)->pos.z.fixed);
+    setVector(&record->tail, SELF(PartyMember)->pos.x.fixed + offset, SELF(PartyMember)->pos.y.fixed, SELF(PartyMember)->pos.z.fixed);
+    record->head_color.r = RANDOM_MASK(1) << 7;
+    record->head_color.g = RANDOM_MASK(1) << 7;
+    record->head_color.b = RANDOM_MASK(1) << 7;
+    setVector(&record->velocity, offset >> 1, 0x10000, 0);
+    record->tail_color.r = 0;
+    record->tail_color.g = 0;
+    record->tail_color.b = 0;
+}
+
+/* func_801EF118 */
+MATCH u8 BMagic_UtmostAttackDrawStreaks(void) {
+    BMagicStreakSegment* record;
+    u8                   i;
+    u8                   drawn;
+
+    drawn = 0;
+    GFX_SET_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x2C0, 0x100) & HALF_MASK);
+    GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(DR_MODE));
+    func_801AFE18();
+    for (record = D_801EF2A8, i = 0; i < 128; record++, i++) {
+        if (record->active != 0) {
+            BMagic_UtmostAttackDrawStreak(record);
+            drawn = 1;
+            record->head.vx += record->velocity.vx;
+            record->head.vy += record->velocity.vy;
+            record->head.vz += record->velocity.vz;
+            record->tail.vx += record->velocity.vx;
+            record->tail.vy += record->velocity.vy;
+            record->tail.vz += record->velocity.vz;
+            if (--record->life == 0) {
+                record->active = 0;
+            }
+        }
+    }
+    return drawn;
+}
+
+MATCH void func_801EF258(void) {
+    BMagicStreakSegment* record;
+    u8                   i;
+
+    for (i = 0; i < 8; i++) {
+        record = func_801EEFB8();
+        if (record != NULL) {
+            BMagic_UtmostAttackInitStreak(record);
+        }
+    }
+}

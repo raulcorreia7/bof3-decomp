@@ -620,7 +620,7 @@ u8          func_8009C794(s32 skip_slot, s32 enemy_slot);
 /* func_8009C8AC */
 u8          Battle_ActionHasElement(u16 required_mask);
 /* func_8009CCBC */
-void        Battle_ScaleEnemyStat(void* battler, s32 rate_type, s32 rate_percent);
+void        Battle_ScaleEnemyStat(EnemyBattler* battler, s32 rate_type, s32 rate_percent);
 void        func_8009CF80(u8* record, s32 index, s32 new_value);
 /* func_8009CFEC */
 void        Battle_MergeEnemyPanels(void);
@@ -1221,7 +1221,7 @@ u8 func_800A40D0(u8 battler_index);
 /* func_800AED5C */
 u8 Battle_CanTarget(s32 selector, u32 battler_index);
 
-volatile u8* Battle_FindActorEntry(u8 entry_id);
+PartyMember* Battle_FindActorEntry(u8 entry_id);
 void         Battle_MoveRangeToward(BattleRange* target, s32 step);
 u8           Battle_SelectStepRule(void);
 

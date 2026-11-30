@@ -49,4 +49,22 @@ def changed_files(*args: str, root: Path | None = None) -> list[str]:
 
 
 def ls_files(*paths: str, root: Path | None = None) -> list[str]:
-    return git("ls-files", *paths, root=root).split()
+    return [n for n in git("ls-files", "-z", "--", *paths, root=root).split("\0") if n]
+
+
+def tree_texts(rev: str, *paths: str, root: Path | None = None) -> dict[str, str]:
+    """Each C source and header under ``paths`` at ``rev``, read in one ``git cat-file`` pass."""
+    listed = git("ls-tree", "-r", "--name-only", rev, *paths, root=root).split()
+    names = [n for n in listed if n.endswith((".c", ".h"))]
+    blobs = subprocess.run(
+        ["git", "cat-file", "--batch"],
+        cwd=root, input="".join(f"{rev}:{n}\n" for n in names).encode(),
+        capture_output=True, check=True,
+    ).stdout  # fmt: skip
+    files, pos = {}, 0
+    for name in names:
+        eol = blobs.index(b"\n", pos)
+        size = int(blobs[pos:eol].split()[-1])
+        files[name] = blobs[eol + 1 : eol + 1 + size].decode(errors="ignore")
+        pos = eol + 1 + size + 1
+    return files

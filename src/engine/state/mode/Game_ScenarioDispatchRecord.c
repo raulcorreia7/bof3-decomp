@@ -1,9 +1,9 @@
 #include "engine/game/00/game_00.h"
 
-MATCH void Game_ScenarioDispatchRecord(void* record) {
+MATCH void Game_ScenarioDispatchRecord(Actor* record) {
     Actor* actor;
 
-    actor = (Actor*)record;
+    actor = record;
     if (actor->unk_7C & 0x4000) {
         Scene_DispatchObject(actor);
     } else {

@@ -1,0 +1,124 @@
+/* magic052: one source file; the bytes show no boundary inside this image. */
+#include "magic052_03.h"
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+void BMagic_OvumChildRun(void);
+
+void BMagic_OvumChildRun(void);
+
+#include "overlays/bmagic/shared/BMagic_DispatchMode.h"
+
+/* func_801EEC7C */
+MATCH void BMagic_OvumStart(void) {
+    PartyMember* work;
+
+    SELF(PartyMember)->unk_09 = 8;
+    SELF(PartyMember)->timer  = 4;
+    work                      = SELF(PartyMember);
+    work->header.mode         = work->header.mode + 1;
+}
+
+/* func_801EECBC */
+MATCH void BMagic_OvumSpawn(void) {
+    PartyMember* target;
+    u8           index;
+    s32          x;
+
+    if (SELF(PartyMember)->timer-- != 0) {
+        return;
+    }
+
+    index                               = Battle_AllocEffect(1, 80) & BYTE_MASK;
+    target                              = SELF(PartyMember);
+    g_BattleEffects[index].header.mode  = 0;
+    g_BattleEffects[index].header.step  = 0;
+    g_BattleEffects[index].target.party = target;
+    rand();
+    x                                 = g_Battle.selected_actor->screen_x.signed_value + RANDOM_MASK(0xF);
+    g_BattleEffects[index].screen_x   = x;
+    g_BattleEffects[index].screen_y   = g_Battle.selected_actor->screen_y.value - RANDOM_MASK(0x1F);
+    g_BattleEffects[index].depth      = g_Battle.selected_actor->depth;
+    g_BattleEffects[index].arg.unk_09 = SELF(PartyMember)->unk_09;
+    if (SELF(PartyMember)->unk_09-- != 0) {
+        SELF(PartyMember)->timer = 8;
+    } else {
+        SELF(PartyMember)->timer = 0x2D;
+        SELF(PartyMember)->header.mode++;
+    }
+}
+
+/* func_801EEE30 */
+MATCH void BMagic_OvumEnd(void) {
+    if (SELF(PartyMember)->timer-- == 0) {
+        Battle_MarkDamaged(g_Battle.target_selector);
+        g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
+        Effect_Reset();
+    }
+}
+
+MATCH void func_801EEE94(void) {
+    Callback handlers[2];
+
+    handlers[0] = BMagic_OvumChildRun;
+    handlers[SELF(PartyMember)->header.mode]();
+}
+
+/* func_801EEEE0 */
+MATCH void BMagic_OvumChildRun(void) {
+    StepRoutines3 handlers = D_801EEC10;
+
+    g_Scripts = BATTLE_SCRIPT_TABLE;
+    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
+    if (SELF(PartyMember)->header.flags != 0) {
+        Area_AddGridActor();
+    }
+    g_Scripts = AREA_SCRIPT_TABLE;
+}
+
+/* func_801EEF84 */
+MATCH void BMagic_OvumChildStart(void) {
+    PartyMember* work;
+    s32          cue;
+    u8           timer;
+
+    SELF(PartyMember)->unk_29 = 0;
+    SELF(PartyMember)->unk_25 = 0x1D;
+    SELF(PartyMember)->unk_26 = 0;
+    SELF(PartyMember)->unk_24 = 0x84;
+    SELF(PartyMember)->unk_27 = 0xB4;
+    SELF(PartyMember)->unk_28 = 0;
+    work                      = SELF(PartyMember);
+    work->unk_2B              = 0;
+    work->unk_2C.value        = 0;
+    SELF(PartyMember)->unk_2A = 0;
+    timer                     = SELF(PartyMember)->unk_09;
+    if (timer != 0) {
+        cue = 0x100;
+        if (timer & 0x1) {
+            cue = 0x101;
+        }
+    } else {
+        cue = 0x102;
+    }
+    SND_SEQueueSelection(cue);
+    Script_Select(5U);
+    SELF(PartyMember)->header.step += 1;
+}
+
+MATCH void func_801EF070(void) {
+    PartyMember* work;
+
+    if (Script_AnimStepLoop() != 0u) {
+        work              = SELF(PartyMember);
+        work->header.step = work->header.step + 1;
+    } else {
+        Area_AddActor();
+    }
+}
+
+/* func_801EF0C4 */
+MATCH void Effect_End(void) {
+    Effect_Reset();
+}

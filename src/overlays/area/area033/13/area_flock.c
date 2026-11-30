@@ -1,3 +1,4 @@
+/* The flock of birds and the world map clouds shared by the area overlays. */
 #include "area033_13.h"
 
 MATCH void func_801F3FF8(s16 x, s16 y) {
@@ -40,7 +41,8 @@ MATCH void Actor_Fly(void) {
     Area_AddGridActor();
 }
 
-MATCH void func_801F4500(void) {
+/* func_801F4500 */
+MATCH void Area_RunMode2(void) {
     SYS_DISPATCH_BYTE(D_801F5034, SELF(Actor)->header.mode);
 }
 

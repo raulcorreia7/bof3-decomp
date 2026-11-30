@@ -9,7 +9,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F936C(void) {
+/* func_801F936C */
+MATCH void Scene_CedarWoodsHouseRun(void) {
     switch (g_ScenarioState.step) {
         case 0: {
             u8* vars;

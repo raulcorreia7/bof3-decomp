@@ -35,8 +35,10 @@ extern u8           D_801FE4E4;
 extern u8           D_801FE4EC[];
 
 void func_800C1A68(u8 index);
-void func_800C1D2C(s32 mode);
-void func_800C20F0(s32 mode);
+/* func_800C1D2C */
+void Boss_EnemyScriptModeEnemy2(s32 mode);
+/* func_800C20F0 */
+void Boss_EnemyScriptModeEnemy3(s32 mode);
 u8   func_800C2208(u32 mode);
 void func_800C2634(void);
 void func_800C2680(void);

@@ -37,7 +37,8 @@ extern void (*D_801F5010[])(void);
 extern void (*D_801F5034[])(void);
 #define AREA_HUD_MASK_TABLE D_801F4FF8
 
-void func_801F33FC(void);
+/* func_801F33FC */
+void Area_RunStep(void);
 /* func_801F34EC */
 void Area_Update(void);
 void func_801F35C0(void);

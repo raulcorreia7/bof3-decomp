@@ -167,8 +167,7 @@ MATCH void func_801FB924(void) {
     }
 }
 
-/* Current selection id: the index into the world-entry pointer table
- * g_AreaLoads. */
+/* Current selection id. */
 
 /* Scratchpad camera pointer cell, re-read on every use. */
 
@@ -323,11 +322,11 @@ MATCH void func_801FC3A0(void) {
 static SceneActorCallback s_SceneActorDispatch[] = {(SceneActorCallback)func_801FC810, (SceneActorCallback)Scene_ClearParty};
 
 /* func_801FC7D0. Not Scene_DispatchActor.h: that body reads the global g_SceneActorDispatch, and this table is file-local. */
-MATCH void Scene_DispatchActor(void* entity) {
+MATCH void Scene_DispatchActor(Actor* entity) {
     SceneActorCallback handler;
     u8                 index;
 
-    index   = ((Actor*)entity)->callback_index;
+    index   = entity->callback_index;
     handler = s_SceneActorDispatch[index];
     handler(entity, g_SceneFlags);
 }
@@ -335,8 +334,7 @@ MATCH void Scene_DispatchActor(void* entity) {
 MATCH void func_801FC810(void) {
 }
 
-/* Step trigger: entry_08 of the scenario, called by Area_IsStepBlocked with its handler_x (x >> 16 is compared with the
- * column). A hit starts a scripted scene and returns 1; a nonzero result blocks the step. */
+/* Step trigger: entry_08 of the scenario, called by Area_IsStepBlocked with its handler_x (x >> 16 is compared with the column). */
 MATCH s32 Scene_TestStepTrigger(s32 x) { /* func_801FC818 */
     if ((g_GameAreaId == AREA_ID_DAUNA_MINE_WORKER) && ((x >> 16) == 43) && (SYS_TestFlag(g_SceneFlags, 6) != 0)) {
         g_ScenarioState.state_04 = 7;

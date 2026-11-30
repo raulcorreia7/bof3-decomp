@@ -1,15 +1,13 @@
 #ifndef OVERLAY_SCENARIO_SCENA15_00_H
 #define OVERLAY_SCENARIO_SCENA15_00_H
 
-/* The scenario/scena15/00 overlay's local declarations. Only this image
- * includes the file. */
+/* The scenario/scena15/00 overlay's local declarations. */
 
 #include "overlays/scenario/scenario.h"
 #include "battle/records.h"
 #include "area/effects.h"
 
-/* The sprite quad func_801F7FFC and func_801F81D8 draw: a 24 by 48 quad at (x, y) whose texture window is centred
- * on the work record's screen position. They differ only in the vertex colours. */
+/* The sprite quad func_801F7FFC and func_801F81D8 draw. */
 #define SCENA15_SPRITE_GEOMETRY(prim, x, y)                                                                                                                                      \
     setXY4(prim, x, y, (x) + 24, y, x, (y) + 48, (x) + 24, (y) + 48);                                                                                                            \
     setUV4(prim, (u8)SELF(Actor)->screen_x - 12, (u8)SELF(Actor)->screen_y - 37, (u8)SELF(Actor)->screen_x + 12, (u8)SELF(Actor)->screen_y - 37, (u8)SELF(Actor)->screen_x - 12, \
@@ -28,8 +26,7 @@ extern Callback D_801FE5B0[];
 extern Callback D_801FE5C0[];
 extern s32      D_801FE740;
 
-/* One textured cell of the scene's sprite sheet: the texture page origin and the cell's corner in
- * it. func_801F9500 takes the second cell when bit 0x4 of the task's unk_06 is set. */
+/* One textured cell of the scene's sprite sheet. */
 typedef struct Scena15SpriteCell {
     s16 page_x; /* 0x0 */
     s16 page_y; /* 0x2 */

@@ -6,7 +6,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F8CE4(void) {
+/* func_801F8CE4 */
+MATCH void Scene_CaerXhanLiftRun(void) {
     u8* mode;
     u8  slot;
 

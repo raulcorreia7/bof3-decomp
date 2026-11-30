@@ -1,7 +1,8 @@
 /* boss012: one source file; the bytes show no boundary inside this image. */
 #include "boss012_16.h"
 
-MATCH void func_800C1804(void) {
+/* func_800C1804 */
+MATCH void Boss_RunMode(void) {
     SYS_DISPATCH_TASK(D_800C1E74, 1, g_Self);
 }
 
@@ -11,13 +12,14 @@ MATCH void func_800C1848(void) {
 
     work = g_BattleCurrentEnemy;
     spad = SELF_BYTES;
-    EnemyBattler_SetScript(work, D_800C1E14, func_800C1B18, D_800C1E20);
+    EnemyBattler_SetScript(work, D_800C1E14, Boss_EnemyScriptMode, D_800C1E20);
     GFX_PaletteStartAnimation(spad, D_800C1E64);
     ACTOR_SET_MODE(2);
     Script_AnimStepLoop();
 }
 
-MATCH void func_800C18B4(void) {
+/* func_800C18B4 */
+MATCH void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(D_800C1EA4, 2, g_Self);
 }
 
@@ -68,17 +70,21 @@ MATCH void func_800C1A90(void) {
     SELF(Actor)->unk_03      = 0;
 }
 
-MATCH void func_800C1B18(s32 mode) {
+/* func_800C1B18 */
+MATCH void Boss_EnemyScriptMode(s32 mode) {
     D_800C1ECC[(u8)mode]();
 }
 
-MATCH void func_800C1B50(void) {
+/* func_800C1B50 */
+MATCH void Boss_DoNothing(void) {
 }
 
-MATCH void func_800C1B58(void) {
+/* func_800C1B58 */
+MATCH void Boss_DoNothing_800C1B58(void) {
 }
 
-MATCH void func_800C1B60(void) {
+/* func_800C1B60 */
+MATCH void Boss_DoNothing_800C1B60(void) {
 }
 
 #include "overlays/boss/shared/Boss_InstallBattleHooks.h"

@@ -1,0 +1,95 @@
+/* area104: the overlay's own code, ahead of the first recurring or proven edge. */
+#include "area104_14.h"
+
+/* The sine wave that ripples through the map's cell heights around the target cell. */
+MATCH void func_801F2C14(void) {
+    u8* map_width;
+    s32 cell_x;
+    s32 cell_y;
+    s32 offset_x;
+    s32 offset_y;
+    s32 delta_0;
+    s32 delta_1;
+    s32 angle_0;
+    s32 angle_1;
+    s32 width;
+
+    if (g_AreaSceneMode == 0) {
+        return;
+    }
+
+    offset_y  = 0;
+    map_width = MEM_PTR(u8, MAP_BUNDLE_BASE);
+    angle_1   = 0x180;
+    angle_0   = 0;
+    cell_x    = g_AreaCamera.scroll_x.part.integer - 20;
+    cell_y    = g_AreaCamera.scroll_y.part.integer - 20;
+    for (offset_y = 0; offset_y < 35; offset_y++) {
+        delta_0 = (rsin(((g_FrameCount << 7) + angle_0) & 0xFFF) >> 10) - (rsin((((g_FrameCount - 1) << 7) + angle_0) & 0xFFF) >> 10);
+        delta_1 = (rsin(((g_FrameCount << 7) + angle_1) & 0xFFF) >> 10) - (rsin((((g_FrameCount - 1) << 7) + angle_1) & 0xFFF) >> 10);
+        for (offset_x = 0; offset_x < 35; offset_x++) {
+            if (cell_y + offset_y < 0 || cell_y + offset_y >= g_AreaMapBundle.height || cell_x + offset_x < 0) {
+                continue;
+            }
+            width = *map_width;
+            if (cell_x + offset_x >= (u8)width) {
+                continue;
+            }
+            /* The cell's four corner heights. */
+            MEM_PTR(u8, MAP_BUNDLE_BASE + AREA_MAP_BUNDLE_SIZE)[((cell_y + offset_y) * *map_width << 2) + ((cell_x + offset_x) << 2)] += delta_0;
+            MEM_PTR(u8, MAP_BUNDLE_BASE + AREA_MAP_BUNDLE_SIZE + 1)[((cell_y + offset_y) * *map_width << 2) + ((cell_x + offset_x) << 2)] += delta_0;
+            MEM_PTR(u8, MAP_BUNDLE_BASE + AREA_MAP_BUNDLE_SIZE + 2)[((cell_y + offset_y) * *map_width << 2) + ((cell_x + offset_x) << 2)] += delta_1;
+            MEM_PTR(u8, MAP_BUNDLE_BASE + AREA_MAP_BUNDLE_SIZE + 3)[((cell_y + offset_y) * *map_width << 2) + ((cell_x + offset_x) << 2)] += delta_1;
+        }
+        angle_1 += 0x180;
+        angle_0 += 0x180;
+    }
+
+    COORD_INT(g_Game.members[0].pos.z) = Area_HeightSample(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed);
+    g_AreaCameraRefreshCount           = 2;
+}
+
+MATCH void func_801F2E8C(void) {
+    g_SceneEventState.mode = 0x28;
+    g_GameFlags |= (GAME_FLAG_MENU_LOCK | GAME_FLAG_SCRIPT_ACTIVE);
+    if (!Item_VitalHas(VITAL_ITEM_SEA_CHARTS)) {
+        g_SceneEventState.step = 0;
+        g_AreaSceneMode++;
+    } else {
+        func_801F656C();
+        g_SceneEventState.step = 2;
+    }
+}
+
+#include "shared/UI_MessageRunArea.h"
+
+MATCH void func_801F2FB0(void) {
+    s32    x;
+    s32    y;
+    s32    scaled;
+    Actor* scratch;
+
+    scaled = g_Game.members[0].unk_0C * g_Game.members[0].unk_09;
+    x      = FIX_INT(g_Game.members[0].pos.x.fixed + scaled);
+    y      = FIX_INT(g_Game.members[0].pos.y.fixed + g_Game.members[0].unk_10 * g_Game.members[0].unk_09);
+
+    scratch        = SELF(Actor);
+    scratch->vel.x = x;
+    scratch->vel.y = y;
+
+    /* The step stores re-read the work cell: the compiler must assume a call
+     * may have changed it. */
+    if ((Area_CellGetCode(x, y) & BYTE_MASK) == 0xA1) {
+        SELF(Actor)->param.unk_0B = 1;
+    } else if ((Area_CellGetCode(x, y) & BYTE_MASK) == 0xA0) {
+        SELF(Actor)->param.unk_0B = 2;
+    } else if ((Area_CellGetCode(x, y) & BYTE_MASK) == 0xAE) {
+        SELF(Actor)->param.unk_0B = 3;
+    } else if (g_Game.walk_flags & AREA_WALK_TRANSITION) {
+        SELF(Actor)->param.unk_0B = 4;
+    } else {
+        SELF(Actor)->param.unk_0B = 0;
+    }
+
+    D_801F6A64[SELF(Actor)->header.mode]();
+}

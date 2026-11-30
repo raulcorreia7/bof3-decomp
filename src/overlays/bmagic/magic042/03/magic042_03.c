@@ -1,0 +1,211 @@
+/* magic042: one source file; the bytes show no boundary inside this image. */
+#include "magic042_03.h"
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+/* func_801EEC18 */
+MATCH void BMagic_BurstUpdate(void) {
+    BMagic_DispatchTaskPair(BMagic_BurstInit, Effect_MarkDamagedOnZeroTick);
+}
+
+/* func_801EEC70 */
+MATCH void BMagic_BurstInit(void) {
+    u32 slot;
+
+    SELF(PartyMember)->facing       = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed  = g_BattleEffectBattler->pos.z.fixed;
+    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->header.mode += 1;
+    slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_BURST) & BYTE_MASK;
+    g_BattleEffects[slot].target.party = SELF(PartyMember);
+    g_BattleEffects[slot].header.mode  = 0;
+    SELF(PartyMember)->param.unk_0B += 1;
+    SND_SEQueueSelection(0x100);
+}
+
+#include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
+
+/* func_801EEDA4 */
+
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+
+/* func_801EEDE8 */
+MATCH void BMagic_BurstFlareUpdate(void) {
+    StepRoutines5 handlers;
+
+    handlers = g_BMagicBurstFlareStepRoutines;
+    SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
+    if (SELF(PartyMember)->header.flags & 0x1 && SELF(PartyMember)->header.step != 0) {
+        BMagic_BurstDrawGlow();
+        BMagic_BurstDrawRays(0, SELF(PartyMember)->unk_09);
+        BMagic_BurstDrawSpokes(SELF(PartyMember)->param.unk_0B + 8, SELF(PartyMember)->timer);
+        BMagic_BurstDrawSpokes(SELF(PartyMember)->param.unk_0B + 0x10, SELF(PartyMember)->timer);
+        BMagic_BurstDrawSpokes(SELF(PartyMember)->param.unk_0B + 0x18, SELF(PartyMember)->timer);
+    }
+}
+
+/* func_801EEF08 */
+MATCH void BMagic_BurstFlareStart(void) {
+    SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+    BMagic_BurstFlareOffset();
+    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->unk_09       = 0;
+    SELF(PartyMember)->timer        = 0;
+    SELF(PartyMember)->header.step += 1;
+}
+
+/* func_801EEFB8 */
+MATCH void BMagic_BurstFlareOpen(void) {
+    PartyMember* work;
+
+    work = SELF(PartyMember);
+    work->param.unk_0B++;
+    work = SELF(PartyMember);
+    work->timer++;
+    if (work->timer == 4) {
+        work = SELF(PartyMember);
+        work->header.step++;
+    }
+}
+
+/* func_801EF024 */
+MATCH void BMagic_BurstFlareLengthen(void) {
+    PartyMember* work;
+
+    work = SELF(PartyMember);
+    work->param.unk_0B++;
+    work = SELF(PartyMember);
+    work->unk_09 += 8;
+    if (work->unk_09 == 80) {
+        work = SELF(PartyMember);
+        work->header.step++;
+    }
+}
+
+/* func_801EF090 */
+MATCH void BMagic_BurstFlareGrow(void) {
+    u8 timer;
+
+    SELF(PartyMember)->param.unk_0B += 1;
+    SELF(PartyMember)->unk_09 += 4;
+    timer                    = SELF(PartyMember)->timer + 4;
+    SELF(PartyMember)->timer = timer;
+    if ((timer & BYTE_MASK) == 32) {
+        SELF(PartyMember)->header.step += 1;
+    }
+}
+
+/* func_801EF118 */
+MATCH void BMagic_BurstFlareEnd(void) {
+    u8 count;
+    u8 timer_next;
+
+    SELF(PartyMember)->param.unk_0B += 1;
+    count = SELF(PartyMember)->unk_09;
+    if (count != 0) {
+        SELF(PartyMember)->unk_09 = count - 0xC;
+    }
+    timer_next               = SELF(PartyMember)->timer - 4;
+    SELF(PartyMember)->timer = timer_next;
+    if (!(timer_next & BYTE_MASK)) {
+        g_BattleEffectBattler->param.unk_0B -= 1;
+        Effect_Reset();
+    }
+}
+
+#include "overlays/bmagic/shared/Effect_OffsetByTargetPose.h"
+
+/* func_801EF1B0 */
+MATCH void BMagic_BurstFlareOffset(void) {
+    PartyMember* work;
+    u32          slot;
+    u8           type;
+
+    EFFECT_OFFSET_BY_TARGET_POSE(g_BMagicBurstFormTypes, g_BMagicBurstFormOffsets, g_BMagicBurstCharacterOffsets);
+}
+
+/* func_801EF380 */
+MATCH void BMagic_BurstDrawRays(u8 start, u16 radius) {
+    LINE_G2* line;
+    s32      tpage;
+    u8       i;
+
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->screen_x.value;
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->screen_y.value;
+    tpage                        = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
+    GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
+    for (i = start; i < start + 32; i += 16) {
+        line = (LINE_G2*)g_GfxPrimCursor;
+        SetLineG2(line);
+        SetSemiTrans(line, 1);
+        g_ScratchPad.cells.halves[4] = (i & 0x1F) << 7;
+        setXY2(line, g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[0] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), radius),
+               g_ScratchPad.cells.halves[1] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), radius));
+        setRGB0(line, 0xC0, 0xC0, 0xC0);
+        setRGB1(line, 1, 1, 1);
+        GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(LINE_G2));
+        g_ScratchPad.cells.halves[2] = radius / 3 * 2;
+        line                         = (LINE_G2*)g_GfxPrimCursor;
+        SetLineG2(line);
+        SetSemiTrans(line, 1);
+        g_ScratchPad.cells.halves[4] = (i & 0x1F) << 7;
+        setXY2(line, g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1] - 1, g_ScratchPad.cells.halves[0] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[2]),
+               g_ScratchPad.cells.halves[1] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[2]) - 1);
+        setRGB0(line, 0x80, 0x80, 0x80);
+        setRGB1(line, 1, 1, 1);
+        GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(LINE_G2));
+        line = (LINE_G2*)g_GfxPrimCursor;
+        SetLineG2(line);
+        SetSemiTrans(line, 1);
+        g_ScratchPad.cells.halves[4] = (i & 0x1F) << 7;
+        setXY2(line, g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1] + 1, g_ScratchPad.cells.halves[0] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[2]),
+               g_ScratchPad.cells.halves[1] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[2]) + 1);
+        setRGB0(line, 0x80, 0x80, 0x80);
+        setRGB1(line, 1, 1, 1);
+        GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(LINE_G2));
+    }
+    tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
+    GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
+}
+
+/* func_801EF71C */
+MATCH void BMagic_BurstDrawSpokes(u8 start, u16 radius) {
+    LINE_G2* line;
+    s32      tpage;
+    s16      i;
+
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->screen_x.value;
+    g_ScratchPad.cells.halves[1] = SELF(PartyMember)->screen_y.value;
+    tpage                        = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
+    GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
+    for (i = start; i < start + 128; i += 32) {
+        line = (LINE_G2*)g_GfxPrimCursor;
+        SetLineG2(line);
+        SetSemiTrans(line, 1);
+        g_ScratchPad.cells.halves[4] = (i & 0x7F) << 5;
+        setXY2(line, g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[0] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), radius),
+               g_ScratchPad.cells.halves[1] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), radius));
+        setRGB0(line, 0x80, 0x80, 0x20);
+        setRGB1(line, 1, 1, 1);
+        GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(LINE_G2));
+    }
+    tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
+    GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
+}
+
+#include "overlays/bmagic/shared/Effect_DrawGlowFan.h"
+
+/* func_801EF920 */
+MATCH void BMagic_BurstDrawGlow(void) {
+    POLY_G3* poly;
+    s32      tpage;
+    s32      i;
+
+    EFFECT_DRAW_GLOW_FAN((SELF(PartyMember)->timer >> 1) + RANDOM_MASK(3), 0x60);
+}

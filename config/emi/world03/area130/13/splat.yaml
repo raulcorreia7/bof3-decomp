@@ -8,12 +8,9 @@ segments:
     section_order: [.data, .rodata, .text, .bss]
     subsegments:
       - [0x0, .data, D_801F2C00]
-      - [0x4, .rodata, area_add_sea_charts]
-      - [0x1C, c, area_update_spin]
-      - [0xBF0, c, area_801f37f0]
-      - [0xCF0, c, area_801f38f0]
-      - [0xD7C, c, area_801f397c]
-      - [0xE7C, c, area_add_sea_charts]
+      - [0x4, .rodata, area_parch]
+      - [0x1C, c, area130_13]
+      - [0x4D0, c, area_parch]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code

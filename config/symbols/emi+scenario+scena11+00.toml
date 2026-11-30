@@ -12,7 +12,22 @@ Scene_RunFrame = { addr = 0x801F7288, type = "func", source = "Runs the routine 
 Scene_ModeStart = { addr = 0x801F72C4, type = "func", source = "Scenario mode 0: sets up the first frame and moves the mode byte on to 1." }
 Scene_ModeEnterArea = { addr = 0x801F72E4, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801F7748, type = "func", source = "Scenario mode 2: runs the routine of the current scenario progress step." }
+Scene_ModeIdle = { addr = 0x801F7784, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
+Scene_ZigBoatPart1Run = { addr = 0x801F778C, type = "func", source = "scene mode 1 of the state_04 table, in the zig_boat unit" }
+Scene_ZigBoatPart2Run = { addr = 0x801F7BFC, type = "func", source = "scene mode 2 of the state_04 table, in the zig_boat unit" }
+Scene_ShisuIngredientsRun = { addr = 0x801F7CC8, type = "func", source = "scene mode 3 of the state_04 table, in the shisu_ingredients unit" }
+Scene_IngredientHuntRun = { addr = 0x801F7F08, type = "func", source = "scene mode 4 of the state_04 table, in the ingredient_hunt unit" }
+Scene_CafeRun = { addr = 0x801F83C8, type = "func", source = "scene mode 5 of the state_04 table, in the cafe unit" }
+Scene_ParchPart1Run = { addr = 0x801F8B84, type = "func", source = "scene mode 6 of the state_04 table, in the parch unit" }
+Scene_ModeIdle_801F917C = { addr = 0x801F917C, type = "func", source = "scene mode 7 of the state_04 table, in the parch unit" }
 Scene_DispatchActor = { addr = 0x801FA5B8, type = "func", source = "dispatches a scenario actor to its callback handler" }
+Scene_ModeIdle_801FA5F8 = { addr = 0x801FA5F8, type = "func", source = "scene mode 10 of the state_04 table, in the scenario_triggers unit" }
+Scene_ZigBoatPart2Begin = { addr = 0x801FA600, type = "func", source = "trigger that sets the scene mode to 2 at step 0" }
+Scene_ShisuIngredientsBegin = { addr = 0x801FA674, type = "func", source = "trigger that sets the scene mode to 3 at step 0" }
+Scene_CafeBegin = { addr = 0x801FA6C0, type = "func", source = "trigger that sets the scene mode to 5 at step 0" }
+Scene_ShisuIngredientsBeginAtStep10 = { addr = 0x801FA70C, type = "func", source = "trigger that sets the scene mode to 3 at step 10" }
+Scene_ParchPart1Begin = { addr = 0x801FA75C, type = "func", source = "trigger that sets the scene mode to 6 at step 0" }
+Scene_CafeBeginAtStep40 = { addr = 0x801FAA24, type = "func", source = "trigger that sets the scene mode to 5 at step 40" }
 Scene_Scenario11TestArriveTrigger = { addr = 0x801FAA74, type = "func", source = "Scenario 11's hook that tests the party arrival in an area against the scenario triggers; the port's routine at the same address is the scenario's ArriveHook slot." }
 Scene_Scenario11TestCellTrigger = { addr = 0x801FAB6C, type = "func", source = "Scenario 11's hook that tests the party cell against the scenario cell triggers; the port's routine at the same address is the scenario's CellHook slot." }
 Scene_JoinAdultNinaMomo = { addr = 0x801FAB74, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild, joins character 8 (CHAR_ID_NINA_ADULT) then character 5 (CHAR_ID_MOMO) with Party_MemberJoin and restages every party palette through Party_LoadPalettes." }

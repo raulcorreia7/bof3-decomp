@@ -50,14 +50,14 @@ void func_800C1978(s32 mode);
 void func_800C1998(s32 mode);
 /* func_800C1ACC (boss014), func_800C1AE8 (boss024), func_800C1E74 (boss002), func_800C1FE8 (boss004), func_800C20C0
    (boss008), func_800C2430 (boss018) */
-u8   Boss_RunBattleEvent2(u32 mode);
+u8   Boss_RunBattleEventSet2(u32 mode);
 /* func_800C1AD4 (boss014), func_800C1AF0 (boss024), func_800C1E7C (boss002), func_800C20C8 (boss008), func_800C2188
    (boss004), func_800C253C (boss018) */
-void Boss_ChooseBattleEnding2(void);
+void Boss_ChooseBattleEndingSet2(void);
 void func_800C1AF0(s32 mode);
 /* func_800C1B20 (boss014), func_800C1B3C (boss024), func_800C1EE8 (boss002), func_800C2114 (boss008), func_800C2208
    (boss004), func_800C265C (boss018) */
-void Boss_EndBattle2(void);
+void Boss_EndBattleSet2(void);
 /* func_800C1928 (boss015), func_800C1928 (boss029), func_800C1934 (boss037), func_800C1934 (boss042), func_800C1940
    (boss050), func_800C1968 (boss054), func_800C19BC (boss023), func_800C19FC (boss017), func_800C1A00 (boss031),
    func_800C1A00 (boss032), func_800C1A14 (boss030), func_800C1A20 (boss014), func_800C1A20 (boss024), func_800C1A2C
@@ -89,11 +89,11 @@ void func_800C1B18(s32 mode);
 void func_800C1C08(s32 mode);
 void func_800C1E58(s32 mode);
 /* func_800C1F40 (boss002), func_800C21BC (boss008), func_800C2384 (boss004), func_800C2714 (boss018) */
-u8   Boss_RunBattleEvent3(u32 mode);
+u8   Boss_RunBattleEventSet3(u32 mode);
 /* func_800C1F48 (boss002), func_800C21C4 (boss008), func_800C2524 (boss004), func_800C2820 (boss018) */
-void Boss_ChooseBattleEnding3(void);
+void Boss_ChooseBattleEndingSet3(void);
 /* func_800C1F94 (boss002), func_800C2210 (boss008), func_800C25A4 (boss004), func_800C292C (boss018) */
-void Boss_EndBattle3(void);
+void Boss_EndBattleSet3(void);
 
 /* The ending hooks of both sets send each live party battler into its ending pose. */
 #define BOSS_SEND_PARTY_TO_ENDING_POSE(n)                                                             \
@@ -126,6 +126,6 @@ void Boss_EndBattle3(void);
 void func_800C18C4(s32);
 void func_800C1A80(s32);
 void func_800C1C88(s32);
-u8   Boss_RunBattleEvent4(u32);
+u8   Boss_RunBattleEventSet4(u32);
 
 #endif
