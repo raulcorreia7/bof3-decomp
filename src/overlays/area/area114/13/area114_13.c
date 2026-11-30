@@ -145,6 +145,6 @@ set_result_1:
 
 tail:
     UI_MessageStartArea(message);
-    g_GameStateIndex = 2;
+    g_GameStateIndex = GAME_REQUEST_MESSAGE;
     return result;
 }

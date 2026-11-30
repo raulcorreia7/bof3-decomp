@@ -63,7 +63,7 @@ MATCH void Scene_Battle8Part1Run(void) {
             SCENARIO_MESSAGE_WAIT(MSG_SCENA02_154, 7);
             break;
         case 7:
-            if (g_GameStateIndex != 2) {
+            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_ScenarioState.step     = 8;
                 g_ScenarioState.state_04 = 8;

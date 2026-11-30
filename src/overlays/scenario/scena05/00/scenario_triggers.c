@@ -68,7 +68,7 @@ MATCH void func_801FC380(void) {
             }
             break;
         case 5:
-            if (g_GameStateIndex == 0) {
+            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 g_ScriptVars[0]      = 0x5;
                 g_ScenarioState.step = 6;
             }

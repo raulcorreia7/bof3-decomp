@@ -234,7 +234,7 @@ MATCH void Scene_FarmPart4Run(void) {
             break;
         case 3:
         case 7:
-            if (g_GameStateIndex == 0) {
+            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 SCRIPT_VARS_CLEAR_ALL();
                 Game_ClearScriptActive();
                 SCENARIO_RETURN_TO_START();

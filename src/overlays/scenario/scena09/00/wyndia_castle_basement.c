@@ -467,7 +467,7 @@ MATCH void Scene_WyndiaCastleBasementPart2Run(void) {
             g_ScenarioState.step = 149;
             break;
         case 149:
-            if (g_GameStateIndex != 0) {
+            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
                 break;
             }
             g_ScenarioState.step = 150;

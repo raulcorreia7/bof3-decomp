@@ -110,14 +110,14 @@ MATCH void Scene_CedarWoodsHouseRun(void) {
             }
             break;
         case 3:
-            if (g_GameStateIndex == 0) {
+            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 SCRIPT_VARS_CLEAR_ALL();
                 Game_ClearScriptActive();
                 SCENARIO_RETURN_TO_START();
             }
             break;
         case 8:
-            if (g_GameStateIndex == 0) {
+            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 SCRIPT_VARS_CLEAR_ALL();
                 Game_ClearScriptActive();
                 SCENARIO_RETURN_TO_START();

@@ -1059,17 +1059,17 @@ MATCH void func_801FA010(void) {
                     g_ScenarioState.step = 2;
                 }
                 UI_MessageStartArea(message_index);
-                g_GameStateIndex = 2;
+                g_GameStateIndex = GAME_REQUEST_MESSAGE;
             }
             break;
         case 2:
-            if (g_GameStateIndex != 2) {
+            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0] = 0;
                 goto clear_script;
             }
             break;
         case 3:
-            if (g_GameStateIndex != 2) {
+            if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 slot       = Actor_FindFreeSpawned();
                 D_801FE9D8 = slot;
                 if (slot != GAME_NONE) {
@@ -1140,7 +1140,7 @@ MATCH void func_801FA010(void) {
             }
             break;
         case 22:
-            if (g_GameStateIndex == 0) {
+            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 Game_RequestAreaChange(AREA_ID_URKAN_TAPA_WORLD_MAP, 0x280000, 0x220000, FACING_UP);
                 g_GameRequestType    = GAME_NONE;
                 g_GameEntryMode      = GAME_NONE;
@@ -1148,7 +1148,7 @@ MATCH void func_801FA010(void) {
             }
             break;
         case 23:
-            if (g_GameStateIndex == 0) {
+            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(0xB);
                 g_ScenarioState.step = 24;
@@ -1249,7 +1249,7 @@ MATCH void func_801FA6BC(void) {
         case 5:
             if (g_ScriptVars[0] == 0x23) {
                 UI_MessageStartArea((s16)func_801FD278());
-                g_GameStateIndex     = 2;
+                g_GameStateIndex     = GAME_REQUEST_MESSAGE;
                 g_ScenarioState.step = 6;
             }
             break;
@@ -1845,11 +1845,11 @@ MATCH void func_801FA98C(void) {
                 break;
             }
             UI_MessageStartArea(0x96);
-            g_GameStateIndex     = 2;
+            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
             g_ScenarioState.step = 0x31;
             break;
         case 49:
-            if (g_GameStateIndex == 2) {
+            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
@@ -2044,12 +2044,12 @@ MATCH void func_801FC900(void) {
     switch (g_ScenarioState.step) {
         case 0:
             UI_MessageStartArea(MSG_SCENA10_002);
-            g_GameStateIndex     = 2;
+            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
             g_ScenarioState.step = 1;
             break;
 
         case 1:
-            if (g_GameStateIndex != 2 && g_PadStates[0].held != 0) {
+            if (g_GameStateIndex != GAME_REQUEST_MESSAGE && g_PadStates[0].held != 0) {
                 Scene_SetupParty(0);
                 g_ScenarioState.timer_06 = 0x1E;
                 g_ScenarioState.step     = 2;

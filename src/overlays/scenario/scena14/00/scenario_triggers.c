@@ -763,7 +763,7 @@ MATCH void func_801FA9C8(void) {
             break;
         }
         case 23:
-            if (g_GameStateIndex != 0) {
+            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
                 break;
             }
             g_AreaDrawMode           = 4;

@@ -142,12 +142,12 @@ MATCH void func_801F9184(void) {
 
         case 11:
             UI_MessageStartArea(MSG_SCENA11_004);
-            g_GameStateIndex     = 2;
+            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
             g_ScenarioState.step = 0xC;
             break;
 
         case 12:
-            if (g_GameStateIndex == 2) {
+            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.step = 0xD;
@@ -216,13 +216,13 @@ MATCH void func_801F9184(void) {
             }
             *claimed = 0;
             UI_MessageStartArea(MSG_SCENA11_026);
-            g_GameStateIndex     = 2;
+            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
             g_ScenarioState.step = 0x10;
             break;
         }
 
         case 16:
-            if (g_GameStateIndex == 2) {
+            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
             UI_ModeSet(UI_MODE_LONG_FADE_OUT);
@@ -419,7 +419,7 @@ MATCH void func_801F9184(void) {
             break;
 
         case 37:
-            if (g_GameStateIndex == 2) {
+            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
             g_ScenarioState.step = 0x26;

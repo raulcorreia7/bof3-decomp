@@ -201,7 +201,7 @@ MATCH void func_801FBC88(void) {
             UI_MessageStartArea(MSG_SCENA06_020);
         }
     }
-    g_GameStateIndex     = 2;
+    g_GameStateIndex     = GAME_REQUEST_MESSAGE;
     g_ScenarioState.step = 0xC;
 }
 

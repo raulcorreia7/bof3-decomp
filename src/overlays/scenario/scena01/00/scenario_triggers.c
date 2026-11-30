@@ -78,7 +78,7 @@ MATCH void func_801FCEC0(void) {
             }
             break;
         case 3:
-            if (g_GameStateIndex == 0) {
+            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 g_ScriptVars[0] = 0;
                 SCRIPT_VARS_CLEAR_EXCEPT_CHOICE();
                 Game_ClearScriptActive();

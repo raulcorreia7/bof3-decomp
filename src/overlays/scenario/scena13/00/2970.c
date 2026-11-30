@@ -94,7 +94,7 @@ MATCH void func_801F9570(void) {
             }
             break;
         case 29:
-            if (g_GameStateIndex == 0) {
+            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 g_ScriptVars[0] = 0;
                 SYS_SetFlag(g_SceneFlags, 0xF);
                 func_8019FA28(0x56, TO_COORD(16), TO_COORD(9) + COORD_HALF, 3);
@@ -104,7 +104,7 @@ MATCH void func_801F9570(void) {
             }
             break;
         case 30:
-            if (g_GameStateIndex == 0) {
+            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.step = 31;
@@ -231,14 +231,14 @@ MATCH void func_801F9A44(void) {
             }
             SND_XAStartStream(5, 1);
             UI_MessageStartArea(MSG_SCENA13_005);
-            g_GameStateIndex     = 2;
+            g_GameStateIndex     = GAME_REQUEST_MESSAGE;
             g_ScenarioState.step = 0xF;
             break;
         case 15:
             if (SND_XAIsIdle() == 0) {
                 break;
             }
-            if (g_GameStateIndex == 2) {
+            if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
             SND_BGMPlay(g_SndBGMId, 0x6E, 0x20);

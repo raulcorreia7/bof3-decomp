@@ -608,7 +608,7 @@ MATCH void func_801F8A04(void) {
             g_ScenarioState.step = 28;
             break;
         case 28:
-            if (g_GameStateIndex != 0) {
+            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
                 break;
             }
             g_ScenarioState.step = 29;
@@ -649,7 +649,7 @@ MATCH void func_801F8A04(void) {
             Game_RequestAreaChange(AREA_ID_BOAT_AFTER_BLACK_SHIP, TO_COORD(61), TO_COORD_HALF(43), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
             break;
         case 30:
-            if (g_GameStateIndex != 0) {
+            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
                 break;
             }
             if (D_8014865F != 1) {
