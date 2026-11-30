@@ -11,6 +11,7 @@ Scene_ModeEnterArea = { addr = 0x801F7028, type = "func", source = "Scenario mod
 Scene_SpawnActor = { addr = 0x801F7A18, type = "func", source = "Claims a free actor slot and seeds its type, camera angles, scene step and layer; returns whether a slot was free; one role shared by scena14 and scena15." }
 Scene_ModeRun = { addr = 0x801F7B5C, type = "func", source = "Scenario mode 2: runs the routine of the current scenario progress step." }
 Scene_ModeIdle = { addr = 0x801F7B98, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
+Scene_Mode2Begin = { addr = 0x801F8850, type = "func", source = "sets state Scene_Mode2Begin" }
 Scene_OasisRun = { addr = 0x801F88DC, type = "func", source = "scene mode 3 of the state_04 table, in the oasis unit" }
 Scene_CaerXhanLiftRun = { addr = 0x801F8CE4, type = "func", source = "scene mode 4 of the state_04 table, in the caer_xhan_lift unit" }
 Scene_ModeIdle_801FB374 = { addr = 0x801FB374, type = "func", source = "An empty routine; its callers dispatch to it through a table." }

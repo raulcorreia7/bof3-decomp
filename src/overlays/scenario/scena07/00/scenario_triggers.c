@@ -5,7 +5,8 @@
 #include "engine/sound/sound.h"
 
 /* Advances the scene through its messages and actor effects. */
-MATCH void func_801FC2D0(void) {
+/* func_801FC2D0 */
+MATCH void Scene_Mode6Run(void) {
     SpawnedActor* func_801FD610(u8 mode);
     u8            slot;
 
@@ -472,7 +473,8 @@ MATCH void func_801FD0DC(void) {
     }
 }
 
-MATCH void func_801FD35C(void) {
+/* func_801FD35C */
+MATCH void Scene_Mode8Run(void) {
     u8* timer;
 
     timer = &g_ScenarioState.step;
@@ -504,7 +506,8 @@ MATCH void func_801FD4C4(Actor* actor) {
     SCENE_START_ACTOR(actor, 9, 0x1D);
 }
 
-MATCH void func_801FD524(void) {
+/* func_801FD524 */
+MATCH void Scene_Mode7BeginAtStepByFlag34(void) {
     Game_SetScriptActive();
     g_ScriptVars[0] = 0;
     g_ScriptVars[1] = 0;
@@ -518,7 +521,8 @@ MATCH void func_801FD524(void) {
     g_ScenarioState.state_04 = 7;
 }
 
-MATCH void func_801FD5A0(void) {
+/* func_801FD5A0 */
+MATCH void Scene_Mode7BeginAtStepByFlag35(void) {
     Game_SetScriptActive();
     g_ScriptVars[0] = 0;
     g_ScriptVars[1] = 0;

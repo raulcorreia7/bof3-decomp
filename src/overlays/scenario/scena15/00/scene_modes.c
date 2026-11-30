@@ -1250,7 +1250,8 @@ MATCH void func_801FA9DC(void) {
     }
 }
 
-MATCH void func_801FADFC(void) {
+/* func_801FADFC */
+MATCH void Scene_Mode2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_PadStates[0].held != 0) {

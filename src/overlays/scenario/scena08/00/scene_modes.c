@@ -43,20 +43,23 @@ MATCH void Scene_RunActorMode(void) {
     SYS_DISPATCH_TASK(g_SceneActorModeRoutines, 1, g_Self);
 }
 
-MATCH void func_801F70C0(void) {
+/* func_801F70C0 */
+MATCH void Scene_SparkleStart(void) {
     u8 i;
 
     SCENA08_SPARKLE_START(i, EMI_SE_ID(SND_BANK_AREA, 0x08));
 }
 
-MATCH void func_801F7164(void) {
+/* func_801F7164 */
+MATCH void Scene_SparkleGrow(void) {
     u16 count;
     u16 timer;
 
     SCENA08_SPARKLE_STEP(count, timer, 0x96);
 }
 
-MATCH void func_801F7200(void) {
+/* func_801F7200 */
+MATCH void Scene_SparkleWait(void) {
     func_801F8534();
     SELF(Actor)->script_pc += RANDOM_MASK(BYTE_MASK);
     if (g_ScriptVars[0] == 0xB) {
@@ -65,7 +68,8 @@ MATCH void func_801F7200(void) {
     }
 }
 
-MATCH void func_801F7268(void) {
+/* func_801F7268 */
+MATCH void Scene_SparkleShrink(void) {
     u16 timer;
 
     func_801F8534();
@@ -84,7 +88,8 @@ MATCH void func_801F7268(void) {
     }
 }
 
-MATCH void func_801F7320(void) {
+/* func_801F7320 */
+MATCH void Scene_SparkleRingTighten(void) {
     u16 count;
     u16 timer;
 
@@ -101,26 +106,30 @@ MATCH void func_801F7320(void) {
     }
 }
 
-MATCH void func_801F73D4(void) {
+/* func_801F73D4 */
+MATCH void Scene_SparkleRingGrow(void) {
     Actor* work;
 
     SCENA08_SCREEN_EFFECT_STEP(work, 0x10);
 }
 
-MATCH void func_801F743C(void) {
+/* func_801F743C */
+MATCH void Scene_SmallSparkleStart(void) {
     u8 i;
 
     SCENA08_SPARKLE_START(i, EMI_SE_ID(SND_BANK_AREA, 0x02));
 }
 
-MATCH void func_801F74E0(void) {
+/* func_801F74E0 */
+MATCH void Scene_SmallSparkleGrow(void) {
     u16 count;
     u16 timer;
 
     SCENA08_SPARKLE_STEP(count, timer, 0x2D);
 }
 
-MATCH void func_801F757C(void) {
+/* func_801F757C */
+MATCH void Scene_SmallSparkleWait(void) {
     func_801F8534();
     SELF(Actor)->script_pc += RANDOM_MASK(BYTE_MASK);
     if (g_ScriptVars[0] == 0xB) {
@@ -130,7 +139,8 @@ MATCH void func_801F757C(void) {
 }
 
 /* Draws the sprite at its projected position, advances the animation, and ends the effect when its frame timer runs out. */
-MATCH void func_801F75E4(void) {
+/* func_801F75E4 */
+MATCH void Scene_SmallSparkleRingTighten(void) {
     u16 count;
     u16 timer;
 
@@ -169,7 +179,8 @@ MATCH void func_801F7688(void) {
     func_801F85F0((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, (s16)SELF(Actor)->unk_32);
 }
 
-MATCH void func_801F774C(void) {
+/* func_801F774C */
+MATCH void Scene_SparkleRingShrink(void) {
     Actor* work;
 
     SCENA08_SCREEN_EFFECT_STEP(work, -0x10);
@@ -1043,7 +1054,7 @@ MATCH void Scene_ModeStart(void) {
     g_ScriptVarsWord = 0;
     D_80146872       = 1;
     Party_RebuildAllStats();
-    func_801FE12C();
+    Scene_ReplacePassportWithOldPassport();
     SYS_SetFlag(&D_80144EC8[0x60], 67);
 }
 
@@ -1197,7 +1208,8 @@ MATCH void Scene_ModeRun(void) {
 MATCH void Scene_ModeIdle(void) {
 }
 
-MATCH void func_801FABA0(void) {
+/* func_801FABA0 */
+MATCH void Scene_Mode1Run(void) {
     SpawnedActor* actor;
     SpawnedActor* spawned;
     u8*           character;
@@ -1341,7 +1353,8 @@ MATCH void func_801FABA0(void) {
     }
 }
 
-MATCH void func_801FB168(void) {
+/* func_801FB168 */
+MATCH void Scene_Mode2Run(void) {
     u8* step;
 
     step = &g_ScenarioState.step;

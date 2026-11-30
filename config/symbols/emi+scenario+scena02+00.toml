@@ -68,6 +68,7 @@ Scene_SetScriptVar1To1 = { addr = 0x801FD254, type = "func", source = "sets scri
 Scene_SetScriptVar2To1 = { addr = 0x801FD268, type = "func", source = "sets script var 2 to 1" }
 Scene_SetFlag13 = { addr = 0x801FD290, type = "func", source = "sets Flag 13" }
 Scene_SetFlag14 = { addr = 0x801FD2B8, type = "func", source = "sets Flag 14" }
+Scene_Mode7Begin = { addr = 0x801FD2E0, type = "func", source = "sets state Scene_Mode7Begin" }
 Scene_CedarWoodsHouseBegin = { addr = 0x801FD330, type = "func", source = "trigger that sets the scene mode to 11 at step 0" }
 Scene_CedarWoodsHouseBeginAtStep5 = { addr = 0x801FD374, type = "func", source = "trigger that sets the scene mode to 11 at step 5" }
 Scene_ManorCourtyardPart1BeginAtStep20 = { addr = 0x801FD3BC, type = "func", source = "trigger that sets the scene mode to 2 at step 20" }

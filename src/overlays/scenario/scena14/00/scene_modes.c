@@ -575,7 +575,8 @@ MATCH void func_801F8800(u8 amount) {
     g_AreaCameraOffsetY += step;
 }
 
-MATCH void func_801F8850(void) {
+/* func_801F8850 */
+MATCH void Scene_Mode2Begin(void) {
     u8* flags;
 
     flags = &g_Game.members[1].unk_24;

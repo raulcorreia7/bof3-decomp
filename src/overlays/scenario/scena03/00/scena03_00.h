@@ -65,12 +65,13 @@ extern Callback g_SceneStateRoutines[];
 
 /* D_801FD00C */
 
-s32 func_801FC5A4(void);
+/* func_801FC5A4 */
+s32 Scene_BeginStep6WhenFourFlagsSet(void);
 
-/* Sets one scene flag bit, then runs func_801FC5A4. */
+/* Sets one scene flag bit, then runs Scene_BeginStep6WhenFourFlagsSet. */
 static inline void Scene_SetFlagThenContinue(void* flags, u8 bit) {
     SYS_SetFlag(flags, bit);
-    func_801FC5A4();
+    Scene_BeginStep6WhenFourFlagsSet();
 }
 
 extern u8 D_80144EA2;
