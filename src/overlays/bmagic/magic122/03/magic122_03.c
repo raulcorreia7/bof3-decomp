@@ -1,8 +1,5 @@
 /* magic122: one source file; the bytes show no boundary inside this image. */
 #include "magic122_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 void BMagic_FlameBreathBeamDrawTextured(void);
 void BMagic_FlameBreathStart(void);
@@ -131,7 +128,7 @@ MATCH void BMagic_FlameBreathBeamAim(void) {
         SELF(PartyMember)->unk_09     = 0;
         SELF(PartyMember)->timer      = 1;
         SELF(PartyMember)->header.step++;
-        SND_SEQueueSelection(0x100);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
 }
 

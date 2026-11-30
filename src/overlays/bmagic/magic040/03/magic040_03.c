@@ -1,8 +1,5 @@
 /* magic040: one source file; the bytes show no boundary inside this image. */
 #include "magic040_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 void BMagic_EnlightenRaysDrawDisc(void);
 void BMagic_EnlightenRingStart(void);
@@ -45,7 +42,7 @@ MATCH void BMagic_EnlightenStart(void) {
         i++;
     } while (i < 16);
     g_GfxPalettePending = 1;
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
 /* func_801EEDFC */

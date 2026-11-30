@@ -1,10 +1,6 @@
 /* The shisu base and topping steps and the panel tasks of the shisu menu. */
 #include "shisu_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801D2ADC(void) {
     u8  saved[3];
     s8  shade;
@@ -171,7 +167,7 @@ MATCH void Menu_RunShisuTask1(void) {
 
     g_ShisuTask1StepRoutines[g_UIPanelCurrent->state]();
     Menu_DrawHeaderBar((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
-    id = (s16)g_UIPanelCurrent->u.message.id;
+    id = g_UIPanelCurrent->u.message.id;
     if (id != 0) {
         UI_TextDraw((s16)(g_UIPanelCurrent->pos.vx + 7), (s16)(g_UIPanelCurrent->pos.vy + 3), 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, id));
     }

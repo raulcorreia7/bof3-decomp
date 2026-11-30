@@ -3,10 +3,6 @@
 #include "area/map.h"
 #include "menu/save_data.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801F6FE0(void) {
     /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
     u32 index;
@@ -227,10 +223,6 @@ MATCH void Scene_ModeRun(void) {
 MATCH void Scene_ModeIdle(void) {
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801F7BA0(void) {
     switch (g_ScenarioState.step) {
         case 0:
@@ -311,7 +303,7 @@ MATCH void func_801F7BA0(void) {
                     SYS_SetFlag(g_SceneFlags, 2);
                     SYS_SetFlag(g_SceneFlags, 3);
                     Game_RequestAreaChange(AREA_ID_DESERT_ENTRANCE_CAMP, TO_COORD_HALF(26), TO_COORD(28), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
-                    g_GameEntryMode = 0xFF;
+                    g_GameEntryMode = GAME_NONE;
                 }
                 SYS_SetFlag(g_SceneEventFlags, 0x8A);
                 g_GameRequestType        = GAME_NONE;
@@ -340,10 +332,6 @@ MATCH void func_801F7BA0(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801F7FB8(void) {
     u8* char_slots;
@@ -457,7 +445,7 @@ MATCH void func_801F7FB8(void) {
             if (g_ScriptVars[0] != 1) {
                 break;
             }
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step = 13;
             break;
         case 13:
@@ -475,8 +463,8 @@ MATCH void func_801F7FB8(void) {
             break;
         case 15:
             Game_RequestAreaChange(AREA_ID_DESERT_CAMP_FIRST, TO_COORD(73), TO_COORD(13), AREA_ENTRY_MAP_LOADING | FACING_UP);
-            g_GameEntryMode      = 0xFF;
-            g_GameRequestType    = 0xFF;
+            g_GameEntryMode      = GAME_NONE;
+            g_GameRequestType    = GAME_NONE;
             g_ScenarioState.step = 16;
             break;
         case 16:
@@ -484,7 +472,7 @@ MATCH void func_801F7FB8(void) {
                 break;
             }
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_ScenarioState.step = 17;
             break;
         case 17:
@@ -578,10 +566,6 @@ MATCH void func_801F7FB8(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801F8800(u8 amount) {
     s32 step;

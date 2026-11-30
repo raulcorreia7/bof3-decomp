@@ -3,10 +3,6 @@
 #include "area/map.h"
 #include "menu/panel.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FC488 */
 MATCH void Scene_FarmPart1Run(void) {
     switch (g_ScenarioState.step) {
@@ -66,10 +62,6 @@ MATCH void Scene_FarmPart1Run(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FC6B4 */
 MATCH void Scene_FarmPart2Run(void) {
     switch (g_ScenarioState.step) {
@@ -125,10 +117,6 @@ MATCH void Scene_FarmPart2Run(void) {
 #include "overlays/area/shared/Area_DrawDimQuad.h"
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FC890 */
 MATCH void Scene_ModeIdle_801FC890(void) {
 }
@@ -136,10 +124,6 @@ MATCH void Scene_ModeIdle_801FC890(void) {
 #include "shared/etc.h"
 #include "overlays/area/shared/Area_DrawDimQuad.h"
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801FC898 */
 MATCH void Scene_FarmPart4Run(void) {
@@ -261,10 +245,6 @@ MATCH void Scene_FarmPart4Run(void) {
 
 #include "overlays/area/shared/Area_DrawDimQuad.h"
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801FCC24 */
 MATCH void Scene_FarmPart5Run(void) {

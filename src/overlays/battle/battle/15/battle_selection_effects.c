@@ -278,7 +278,7 @@ MATCH void func_800AE9C4(u8 texture_index) {
     BattlePanelGeometry* panel2;
 
     mode = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
-    GFX_AddDitheredDrawMode(2, mode);
+    GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT_FRONT, mode);
     primitive = (POLY_FT4*)g_GfxPrimCursor;
     SetPolyFT4(primitive);
     panel = SELF(BattlePanelGeometry);

@@ -1,8 +1,5 @@
 /* magic110: one source file; the bytes show no boundary inside this image. */
 #include "magic110_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 #include "overlays/bmagic/shared/Effect_DispatchMode.h"
 
@@ -50,7 +47,7 @@ MATCH void BMagic_RagnarokStart(void) {
 /* func_801EEE68 */
 MATCH void BMagic_RagnarokWaitChildren(void) {
     if (SELF(PartyMember)->param.tick == 2) {
-        SND_SEQueueSelection(0x101);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         SELF(PartyMember)->unk_09 = 0;
         SELF(PartyMember)->timer  = 0;
         SELF(PartyMember)->header.mode += 1;

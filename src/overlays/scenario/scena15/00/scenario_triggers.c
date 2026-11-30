@@ -1,10 +1,6 @@
 /* scena15: scenario triggers. */
 #include "scena15_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* Scene 15's step script: the rooftop approach, the battle and the world-map return. */
 MATCH void func_801FCBAC(void) {
     u8 slot;
@@ -15,7 +11,7 @@ MATCH void func_801FCBAC(void) {
                 break;
             }
             g_AreaDrawFlags = 0xFB;
-            UI_ModeSet(1);
+            UI_ModeSet(UI_MODE_FADE_IN);
             g_ScenarioState.step = 1;
             g_ScriptVars[0]++;
             EMI_ArchiveLoad(0x293);
@@ -163,7 +159,7 @@ MATCH void func_801FCBAC(void) {
             }
             D_801FE74C = 0;
             func_801FDB84();
-            SND_SEPlay(0x206);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
             g_ScenarioState.timer_06 = 0x3C;
             g_ScenarioState.step     = 0x12;
             break;
@@ -183,7 +179,7 @@ MATCH void func_801FCBAC(void) {
             break;
         case 20:
             if (--g_ScenarioState.timer_06 == 0) {
-                UI_ModeSet(0);
+                UI_ModeSet(UI_MODE_FADE_OUT);
                 g_ScenarioState.step = 0x15;
             }
             func_801FDB84();
@@ -193,7 +189,7 @@ MATCH void func_801FCBAC(void) {
                 break;
             }
             g_AreaDrawFlags = 0;
-            SND_SEPlay(0x206);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
             g_ScenarioState.timer_06 = 0x78;
             g_ScenarioState.step     = 0x16;
             break;
@@ -203,8 +199,8 @@ MATCH void func_801FCBAC(void) {
             }
             SYS_SetFlag(g_SceneFlags, 0x13);
             func_8019FA28(0xAE, TO_COORD(0x35), TO_COORD(0x27), 0);
-            g_GameEntryMode      = 0xFF;
-            g_GamePrevSelection  = 0xFF;
+            g_GameEntryMode      = GAME_NONE;
+            g_GamePrevSelection  = GAME_NONE;
             g_ScenarioState.step = 0x17;
             break;
         case 23:
@@ -214,7 +210,7 @@ MATCH void func_801FCBAC(void) {
             SND_BGMRequest(0x5F);
             D_801FE750 = 1;
             D_801FE754 = 4;
-            SND_SEPlay(0x205);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
             g_ScenarioState.timer_06 = 8;
             g_ScenarioState.step     = 0x18;
             break;
@@ -277,7 +273,7 @@ MATCH void func_801FCBAC(void) {
             if (g_ScriptVars[0] != 0) {
                 break;
             }
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step = 0x1F;
             break;
         case 31:
@@ -298,7 +294,7 @@ MATCH void func_801FCBAC(void) {
         case 33:
             SYS_SetFlag(g_SceneFlags, 0x14);
             func_8019FA28(0xAE, TO_COORD(0x34), TO_COORD(0x27), 0x94);
-            g_GameEntryMode      = 0xFF;
+            g_GameEntryMode      = GAME_NONE;
             g_GamePrevSelection  = 0x5F;
             g_ScenarioState.step = 0x22;
             break;
@@ -306,7 +302,7 @@ MATCH void func_801FCBAC(void) {
             if (g_ScriptVars[0] != 3) {
                 break;
             }
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step = 0x23;
             break;
         case 35:
@@ -326,7 +322,7 @@ MATCH void func_801FCBAC(void) {
             break;
         case 37:
             func_8019FA28(0xC6, TO_COORD(0x17), TO_COORD(0x12), 0x82);
-            g_GameEntryMode      = 0xFF;
+            g_GameEntryMode      = GAME_NONE;
             g_GamePrevSelection  = 0x5F;
             g_ScenarioState.step = 0x26;
             break;
@@ -335,7 +331,7 @@ MATCH void func_801FCBAC(void) {
                 break;
             }
             g_ScriptVars[0] = 0;
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step = 0x27;
             break;
         case 39:
@@ -357,7 +353,7 @@ MATCH void func_801FCBAC(void) {
             SYS_SetFlag(g_SceneFlags, 0x15);
             SYS_SetFlag(g_SceneEventFlags, 0x58);
             func_8019FA28(0xAD, TO_COORD(0x2E), TO_COORD(0x61), 0);
-            g_GameEntryMode      = 0xFF;
+            g_GameEntryMode      = GAME_NONE;
             g_GamePrevSelection  = 0xA1;
             g_ScenarioState.step = 0x2A;
             break;
@@ -373,7 +369,7 @@ MATCH void func_801FCBAC(void) {
                 break;
             }
             g_ScriptVars[0] = 0;
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_ScenarioState.step = 0x2C;
             break;
         case 44:
@@ -393,7 +389,7 @@ MATCH void func_801FCBAC(void) {
             break;
         case 46:
             func_8019FA28(0xC6, TO_COORD(0x17), TO_COORD(0x12), 0x82);
-            g_GameEntryMode      = 0xFF;
+            g_GameEntryMode      = GAME_NONE;
             g_GamePrevSelection  = 0x5F;
             g_ScenarioState.step = 0x2F;
             break;
@@ -434,7 +430,7 @@ MATCH void func_801FCBAC(void) {
             if (g_ScriptVars[0] == 0x15) {
                 SND_StartDecrescendo(0, 0, BGM_CUE_LEVEL_DEFAULT, 8);
                 SND_SEPlay(2);
-                UI_ModeSet(0xF);
+                UI_ModeSet(UI_MODE_LONG_WHITE_OUT);
                 g_ScenarioState.step = 0x34;
             }
             func_801F32D4();
@@ -445,7 +441,7 @@ MATCH void func_801FCBAC(void) {
             }
             SND_SeqStop(0, 0);
             g_AreaDrawFlags = 0;
-            UI_ModeSet(0x10);
+            UI_ModeSet(UI_MODE_LONG_WHITE_IN);
             g_ScenarioState.step = 0x35;
             break;
         case 53:
@@ -469,10 +465,6 @@ MATCH void func_801FCBAC(void) {
     }
     func_801FDC10(D_801FE754);
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FDB84(void) {
     if (D_801FE74C == 0) {
@@ -618,7 +610,7 @@ MATCH s8 Scene_Scenario15TestStepTrigger(s32 x, s32 y) {
 
 /* func_801FE18C */
 MATCH s8 Scene_Scenario15TestArriveTrigger(s32 x, s32 y) {
-    if (g_GameAreaId == 0xAE) {
+    if (g_GameAreaId == AREA_ID_MYRIA_STATION_MYRIA_ROOM) {
         if (SYS_TestFlag(g_SceneFlags, 2) == 0) {
             if (x > 4456447 && (u32)(FIX_INT(y) - 3) < 2) {
                 Game_SetScriptActive();

@@ -2,10 +2,6 @@
 #include "scena02_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F9EA4 */
 MATCH void Scene_ManorCutsceneRun(void) {
     switch (g_ScenarioState.step) {
@@ -50,13 +46,13 @@ MATCH void Scene_ManorCutsceneRun(void) {
         case 4:
             if (g_Game.party_size == 3) {
                 g_ScenarioState.step = 5;
-                Game_RequestAreaChange(0x1B, TO_COORD(0x5E), TO_COORD(0x49), 0x8E);
+                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(0x5E), TO_COORD(0x49), 0x8E);
             } else if (g_PartyFieldOrder[0] == 0) {
                 g_ScenarioState.step = 5;
-                Game_RequestAreaChange(0x1B, TO_COORD(0x5E), TO_COORD(0x49), 0x8C);
+                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(0x5E), TO_COORD(0x49), 0x8C);
             } else {
                 g_ScenarioState.step = 5;
-                Game_RequestAreaChange(0x1B, TO_COORD(0x5E), TO_COORD(0x49), 0x8D);
+                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(0x5E), TO_COORD(0x49), 0x8D);
             }
             SND_BGMPlay(0x21, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             break;
@@ -78,7 +74,7 @@ MATCH void Scene_ManorCutsceneRun(void) {
             if (g_ScriptVars[0] == 1) {
                 g_ScriptVars[2]      = 4;
                 g_ScenarioState.step = 0xC;
-                Game_RequestAreaChange(0x1B, TO_COORD(0x5C), TO_COORD(0x48), 0x93);
+                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(0x5C), TO_COORD(0x48), 0x93);
             }
             break;
         case 12:

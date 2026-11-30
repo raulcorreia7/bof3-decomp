@@ -1,8 +1,5 @@
 /* magic058: one source file; the bytes show no boundary inside this image. */
 #include "magic058_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801EEC28 */
 MATCH void BMagic_SanctuaryTask(void) {
@@ -40,7 +37,7 @@ MATCH void func_801EED30(void) {
     g_BattleEffects[slot & BYTE_MASK].target.party = SELF(PartyMember);
     g_BattleEffects[slot & BYTE_MASK].header.mode  = 0;
     SELF(PartyMember)->param.tick += 1;
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
 /* func_801EEE78 */

@@ -10,7 +10,7 @@ MATCH void GFX_DrawColorFan(s32* pos, s16 origin, s32 flags) {
     s32      angle;
     s32      i;
 
-    GFX_AddDitheredDrawMode(2u, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x2C0, 0x100));
+    GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x2C0, 0x100));
     Camera_SetMatrix(&camera);
     Camera_ProjectPoint(pos, &screen);
     size.vx = size.vy = origin;

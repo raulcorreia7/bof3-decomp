@@ -1,9 +1,5 @@
 #include "commu03_06.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text);
 
 /* The commu03 overlay entry: the shared commu step byte selects the handler. */

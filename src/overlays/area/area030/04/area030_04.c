@@ -4957,7 +4957,7 @@ MATCH void func_801DC74C(void) {
         g_AreaCamera.scroll_y.fixed = TO_COORD(60);
         Area_InitMapRenderer();
         Fishing_ActorsReset();
-        UI_ModeSet(3);
+        UI_ModeSet(UI_MODE_FAST_FADE_IN);
         if (g_Game.current->chr.character_id == CHAR_ID_RYU_YOUNG) {
             Script_Begin(0xA, 2);
         } else {
@@ -5525,7 +5525,7 @@ MATCH void Fishing_RunSubStep_801DDBC8(void) {
  * increments byte 0x03 of the scratchpad work object. */
 MATCH void func_801DDC0C(void) {
     if (g_SpawnedActors[3].header.mode == 0) {
-        UI_ModeSet(0);
+        UI_ModeSet(UI_MODE_FADE_OUT);
         SELF(Actor)->unk_03 += 1;
     }
 }
@@ -5552,7 +5552,7 @@ MATCH void func_801DDC54(void) {
  * flag at `0x8014832E`, then increments byte `3` of the buffer referenced by
  * the scratch-pad pointer cell at `0x1F800044`. */
 MATCH void func_801DDCB8(void) {
-    UI_ModeSet(1);
+    UI_ModeSet(UI_MODE_FADE_IN);
     g_AreaDrawFlags     = AREA_DRAW_SORTED_RECORDS | 0x2 | AREA_DRAW_CELL_LAYERS | AREA_DRAW_APPEND_ACTOR_PRIMITIVES | AREA_DRAW_APPEND_AREA_PRIMITIVES;
     SELF(Actor)->unk_03 = (SELF(Actor)->unk_03 + 1u);
 }
@@ -5667,7 +5667,7 @@ MATCH void func_801DDEEC(void) {
 /* func_801DDF7C */
 MATCH s32 Fishing_EndOnButton(u16 request) {
     if ((g_PadStates[0].pressed & request) != 0) {
-        UI_ModeSet(2);
+        UI_ModeSet(UI_MODE_FAST_FADE_OUT);
         SELF(FishingState)->mode_index = 8;
         SELF(FishingState)->sub_index  = 0;
         return 1;

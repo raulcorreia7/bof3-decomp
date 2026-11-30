@@ -1,9 +1,5 @@
 #include "bate_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* The bate overlay entry: the shared menu step byte selects the handler. */
 /* func_801D0D9C */
 MATCH void Menu_RunBateStep(void) {

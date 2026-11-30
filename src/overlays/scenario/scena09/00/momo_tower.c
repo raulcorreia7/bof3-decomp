@@ -1,10 +1,6 @@
 /* scena09: momo tower. */
 #include "scena09_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801FA8B8 */
 MATCH void Scene_MomoTowerPart1Run(void) {
     u8 slot;
@@ -52,7 +48,7 @@ MATCH void Scene_MomoTowerPart1Run(void) {
             }
             *g_ScriptVars = 0;
             Scene_SetupParty(9);
-            UI_ModeSet(4);
+            UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
             g_ScenarioState.step = 5;
             break;
         case 5:
@@ -69,9 +65,9 @@ MATCH void Scene_MomoTowerPart1Run(void) {
             if (*g_ScriptVars != 1) {
                 break;
             }
-            UI_ModeSet(5);
+            UI_ModeSet(UI_MODE_SLOW_FADE_IN);
             g_AreaDrawFlags = 0x1F;
-            SND_SEPlay(0x20C);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
             g_ScenarioState.step = 7;
             break;
         case 7:

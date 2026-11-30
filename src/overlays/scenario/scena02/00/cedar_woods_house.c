@@ -5,10 +5,6 @@
 #include "shared/etc.h"
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F936C */
 MATCH void Scene_CedarWoodsHouseRun(void) {
     switch (g_ScenarioState.step) {

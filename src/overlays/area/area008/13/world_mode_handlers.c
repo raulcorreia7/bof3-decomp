@@ -1,14 +1,15 @@
 #include "area008_13.h"
 
 Callback g_AreaModeRoutines[10] = {
-    func_801F2C5C, func_801F2C88, func_801F2D24, func_801F2E1C, Area_DrawSelectMode, func_801F2F78, func_801F3010, func_801F30B8, Area_DrawSelectMode_801F317C, func_801F31D0,
+    Area_TrialStart,    Area_TrialBegin, Area_TrialWaitPose4, Area_TrialCountdown,          Area_DrawSelectMode,
+    Area_TrialCooldown, Area_TrialHit,   Area_TrialWaitPose8, Area_DrawSelectMode_801F317C, Area_TrialEnd,
 };
 Callback D_801F46B0[15] = {
-    func_801F3288, func_801F32AC,           func_801F3344, func_801F33F0, func_801F34FC, func_801F357C,           Area_DoNothing, func_801F365C,
-    func_801F36DC, Area_DoNothing_801F37B4, func_801F37BC, func_801F385C, func_801F38DC, Area_DoNothing_801F39B4, func_801F39BC,
+    Area_TargetStart, Area_TargetArm,          Area_TargetCue,    Area_TargetStrike, Area_TargetWaitPose2, Area_TargetRearm,        Area_DoNothing, Area_TargetWaitPose8,
+    func_801F36DC,    Area_DoNothing_801F37B4, Area_TargetRecoil, func_801F385C,     func_801F38DC,        Area_DoNothing_801F39B4, Area_TargetEnd,
 };
 Callback g_AreaMode2Routines[3] = {
-    func_801F3AA8,
-    func_801F3AE8,
+    Area_TimerStart,
+    Area_TimerTick,
     func_801F3BB4,
 };

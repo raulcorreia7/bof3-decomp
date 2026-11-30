@@ -1,10 +1,6 @@
 /* sce15ef0: one source file; the bytes show no boundary inside this image. */
 #include "sce15ef0_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
 /* func_801D0C48 */
@@ -177,7 +173,7 @@ MATCH void Scene_Scenario15FanDrawBeam(s32* first, s32* second, s16 width) {
     s16      radius1;
     s16      radius2;
 
-    GFX_AddDitheredDrawMode(3, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
+    GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
     Camera_SetMatrix(&camera);
     line = (LINE_F2*)g_GfxPrimCursor;
     SetLineF2(line);

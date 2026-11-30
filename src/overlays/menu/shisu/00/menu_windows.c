@@ -1,10 +1,6 @@
 /* The window kit of the shisu menu: character, stat, equipment, item and save windows. */
 #include "shisu_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* Draws one party member's status window from g_Characters. */
 MATCH void Menu_DrawCharacterWindow(s32 px, s32 py, u8 character_index, s32 shaded, s32 unused) {
     Character* records;

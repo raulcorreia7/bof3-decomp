@@ -1,8 +1,5 @@
 /* magic161: one source file; the bytes show no boundary inside this image. */
 #include "magic161_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
@@ -93,7 +90,7 @@ MATCH void BMagic_TimedBlowCopyFlash(void) {
 
     count = SELF(PartyMember)->unk_09;
     if ((count & BYTE_MASK) == 0x10) {
-        SND_SEQueueSelection(0x100);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
         SELF(PartyMember)->header.step += 1;
     } else {
         SELF(PartyMember)->unk_09 = count + 4;

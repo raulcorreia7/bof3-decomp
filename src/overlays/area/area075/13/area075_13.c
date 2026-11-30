@@ -105,7 +105,8 @@ MATCH void func_801F317C(void) {
     Scene_SetupParty(0);
 }
 
-MATCH void func_801F319C(void) {
+/* func_801F319C */
+MATCH void Area_StartEvent30(void) {
     Scene_StartEvent(0x1E, 0);
 }
 
@@ -200,7 +201,7 @@ MATCH void Area_RunSubStep_801F35F4(void) {
 }
 
 MATCH void func_801F3638(void) {
-    SND_SEQueueSelection(0x200);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 0));
     g_ScriptState->cursor -= 2;
     SELF(Actor)->unk_04 = 1;
 }
@@ -257,7 +258,7 @@ MATCH void Area_AnswerForemanReady(void) {
 MATCH void func_801F37EC(void) {
     switch (g_SceneEventStep) {
         case 0:
-            UI_ModeSet(0);
+            UI_ModeSet(UI_MODE_FADE_OUT);
             g_SceneEventStep = 1;
             break;
         case 1:
@@ -268,7 +269,7 @@ MATCH void func_801F37EC(void) {
             break;
         case 2:
             SYS_SetFlag(g_SceneEventFlags, 0x41);
-            Game_RequestAreaChange(0x4B, 0x170000, 0x190000, 0x82);
+            Game_RequestAreaChange(AREA_ID_STEEL_BEACH, 0x170000, 0x190000, 0x82);
             g_GamePrevSelection = 0x58;
             /* The area's event flag word sits 0x50 bytes before g_SceneEventFlags. */
             if (SYS_TestFlag(g_SceneEventFlags - 0x50, 1) != 0) {
@@ -281,7 +282,7 @@ MATCH void func_801F37EC(void) {
         case 3:
             if (!g_SysThreads[2].state) {
                 g_AreaDrawFlags = 0x1F;
-                UI_ModeSet(1);
+                UI_ModeSet(UI_MODE_FADE_IN);
                 g_SceneEventStep = 4;
             }
             break;
@@ -295,7 +296,7 @@ MATCH void func_801F37EC(void) {
             if (g_ScriptVars[0] == 3) {
                 u8* flags = &D_801F58C6;
 
-                func_801F4034();
+                Area_ContestReset();
                 D_801F58C0 = 2;
                 D_801F58C3 = 0;
                 D_801F58C9 = 0;
@@ -363,7 +364,7 @@ MATCH void func_801F37EC(void) {
             break;
         case 13:
             if (g_ScriptVars[0] == 0xC) {
-                func_801F4034();
+                Area_ContestReset();
                 g_SceneEventStep = 0xE;
             }
             break;
@@ -376,7 +377,7 @@ MATCH void func_801F37EC(void) {
         } break;
         case 20:
             if (g_GameStateIndex != 2) {
-                func_801F4034();
+                Area_ContestReset();
                 D_801F58C0 = 2;
                 D_801F58C3 = 0;
                 D_801F58C4 = 0x78;
@@ -391,7 +392,7 @@ MATCH void func_801F37EC(void) {
             }
             break;
         case 21:
-            func_801F4080();
+            Area_ContestRunPhase();
             break;
         case 30:
             g_Actors[D_801F58D0].unk_7E += 1;
@@ -400,8 +401,8 @@ MATCH void func_801F37EC(void) {
             break;
         case 31:
             if (g_ScriptVars[0] == 0x1A) {
-                UI_ModeSet(0);
-                SND_StartDecrescendo(g_SelectionSepSlots[g_SndBGMId * 4], g_SelectionSequences[g_SndBGMId * 4], BGM_CUE_LEVEL_DEFAULT, 0x20);
+                UI_ModeSet(UI_MODE_FADE_OUT);
+                SND_StartDecrescendo(g_SelectionSepSlots[g_SndBGMId * 4], g_SelectionSequences[g_SndBGMId * 4], 0x64, 0x20);
                 g_SceneEventStep = 0x20;
             }
             break;
@@ -422,13 +423,13 @@ MATCH void func_801F37EC(void) {
             break;
         case 34:
             SYS_ClearFlag(g_SceneEventFlags, 0x41);
-            Game_RequestAreaChange(0x4B, 0x198000, 0x1B8000, 0x83);
+            Game_RequestAreaChange(AREA_ID_STEEL_BEACH, 0x198000, 0x1B8000, 0x83);
             g_SceneEventStep = 0x23;
             break;
         case 35:
             if (!g_SysThreads[2].state) {
                 g_AreaDrawFlags = 0x1F;
-                UI_ModeSet(1);
+                UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScriptVars[0] = 1;
                 Game_ClearScriptActive();
                 g_SceneEventMode = 0;
@@ -439,11 +440,12 @@ MATCH void func_801F37EC(void) {
             break;
     }
     if ((u8)(g_SceneEventStep - 6) < 9) {
-        func_801F4080();
+        Area_ContestRunPhase();
     }
 }
 
-MATCH s32 func_801F3F68(s32 entry_x, s32 entry_y) {
+/* func_801F3F68 */
+MATCH s32 Area_TestStepTrigger(s32 entry_x, s32 entry_y) {
     if (!SYS_TestFlag(&D_80144ED8, 2) && entry_x <= TO_COORD(27) && FIX_INT(entry_y) >= 56 && FIX_INT(entry_y) <= 59) {
         Game_SetScriptActive();
         g_ScriptVars[3] = 10;
@@ -458,7 +460,8 @@ MATCH void Area_StartGeneFoundEvent(void) {
     g_SceneEventState.selection = 0xC;
 }
 
-MATCH void func_801F4034(void) {
+/* func_801F4034 */
+MATCH void Area_ContestReset(void) {
     D_801F58C0 = 0;
     D_801F58C6 = 0;
     D_801F58C7 = 0;
@@ -469,9 +472,10 @@ MATCH void func_801F4034(void) {
     D_801F58CA = 0x5DC;
 }
 
-MATCH void func_801F4080(void) {
+/* func_801F4080 */
+MATCH void Area_ContestRunPhase(void) {
     D_801F5820[D_801F58C0]();
-    func_801F4874();
+    Area_ContestDrawCounters();
 }
 
 /* func_801F40C4 */
@@ -523,18 +527,19 @@ MATCH void func_801F40CC(void) {
     D_801F58C0 = result;
 }
 
-MATCH void func_801F42F0(void) {
+/* func_801F42F0 */
+MATCH void Area_ContestPhasePlay(void) {
     u16* timer;
 
     switch (D_801F58C3) {
         case 2:
-            func_801F45A8();
+            Area_ContestPartnerPress();
         case 1:
-            func_801F46D4();
+            Area_ContestPlayerPress();
             break;
 
         case 0:
-            func_801F45A8();
+            Area_ContestPartnerPress();
         default:
             func_801F47BC();
             break;
@@ -557,13 +562,15 @@ MATCH void func_801F42F0(void) {
     }
 }
 
-MATCH void func_801F443C(void) {
+/* func_801F443C */
+MATCH void Area_ContestPhaseMissed(void) {
     SYS_SetFlag((u8*)&D_80144ED8, 1U);
     g_SceneEventState.step = 0x1E;
 }
 
 /* Clears event flag 0x41 and, in scenario 10, starts the area's party transition. */
-MATCH void func_801F4470(void) {
+/* func_801F4470 */
+MATCH void Area_ContestPhaseReached(void) {
     u8* actor_id;
 
     SYS_ClearFlag(g_SceneEventFlags, 0x41);
@@ -585,7 +592,8 @@ MATCH void func_801F4470(void) {
 }
 
 /* On a hit in the D_801F58A0 timing row: plays the sound, lowers the opponent gauge by 4 or 5 and steps its two actors. */
-MATCH void func_801F45A8(void) {
+/* func_801F45A8 */
+MATCH void Area_ContestPartnerPress(void) {
     Actor* actor;
 
     if (D_801F58A0[D_801F58C9][D_801F58C4 % 15] != 0) {
@@ -599,7 +607,8 @@ MATCH void func_801F45A8(void) {
     }
 }
 
-MATCH void func_801F46D4(void) {
+/* func_801F46D4 */
+MATCH void Area_ContestPlayerPress(void) {
     u16* timer;
     u8*  counter;
 
@@ -633,7 +642,8 @@ MATCH void func_801F47BC(void) {
 }
 
 /* Draws the two counter panels, D_801F58CA and D_801F58CC as two-digit pairs, blinking while bit 2 of D_801F58C6 is set and skipped while bit 0 is. */
-MATCH void func_801F4874(void) {
+/* func_801F4874 */
+MATCH void Area_ContestDrawCounters(void) {
     u8  shown;
     u8  blink;
     u8* buffer;

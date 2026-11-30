@@ -1,8 +1,5 @@
 /* magic106: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic106_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 void BMagic_DeathStart(void);
 
@@ -58,8 +55,8 @@ MATCH void BMagic_DeathStart(void) {
         D_801EF9F8[row + 8]   = 0x40 - growth;
         SELF(PartyMember)->param.tick += 1;
     }
-    SND_SEQueueSelection(0x100);
-    SND_SEQueueSelection(0x101);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
 }
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"

@@ -1,8 +1,5 @@
 /* magic219: one source file; the bytes show no boundary inside this image. */
 #include "magic219_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801EEC14 */
 MATCH void BMagic_MagmaBreathTask(void) {
@@ -69,7 +66,7 @@ MATCH void func_801EEF54(void) {
     timer                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = timer;
     if (timer == 0) {
-        SND_SEQueueSelection(0x101);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
         SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
     }

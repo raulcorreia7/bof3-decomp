@@ -4,10 +4,6 @@
 #include "engine/area/collision/collision.h"
 #include "engine/sound/sound.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* Advances the scene through its messages and actor effects. */
 MATCH void func_801FC2D0(void) {
     SpawnedActor* func_801FD610(u8 mode);
@@ -135,7 +131,7 @@ MATCH void func_801FC2D0(void) {
             break;
         case 20:
             SYS_SetFlag(g_SceneFlags, 9);
-            Game_RequestAreaChange(0x55, 0x258000, 0x410000, 0x82);
+            Game_RequestAreaChange(AREA_ID_ANGEL_TOWER_GARR_FIGHT, 0x258000, 0x410000, 0x82);
             g_GameRequestType    = 5;
             g_GameEntryMode      = 4;
             g_ScenarioState.step = 21;
@@ -165,8 +161,8 @@ MATCH void func_801FC2D0(void) {
                 actor->selection   = 0;
                 actor->counter_1C  = 0x3F0000;
                 actor->unk_20      = TO_COORD(0x300);
-                SND_SEPlay(0x203);
-                SND_SEPlay(0x206);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
                 g_ScenarioState.timer_06 = 0x78;
                 g_ScenarioState.step     = 23;
             }
@@ -253,7 +249,7 @@ MATCH void func_801FC2D0(void) {
             break;
         case 31:
             if (g_ScriptVars[0] == 0x1E) {
-                SND_SEPlay(0x202);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
                 g_ScenarioState.step = 32;
             }
             break;
@@ -357,9 +353,9 @@ MATCH void func_801FC2D0(void) {
                 g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;
                 func_801A78F8();
-                Game_RequestAreaChange(0x20, 0x900000, 0x550000, 3);
+                Game_RequestAreaChange(AREA_ID_DAUNA_MINE_GARR, 0x900000, 0x550000, 3);
                 g_GameEntryMode = 4;
-                SND_SEPlay(0x20A);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 10));
                 g_GameFlags &= ~0x80;
             }
             break;
@@ -371,10 +367,6 @@ MATCH void func_801FC2D0(void) {
         func_801FCFB4();
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FCFB4(void) {
     u8 cam                   = D_801FDE88[g_FrameCount & 0x3];
@@ -400,10 +392,6 @@ MATCH void func_801FD000(void) {
         }
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FD0DC(void) {
     switch (g_ScenarioState.step) {
@@ -432,7 +420,7 @@ MATCH void func_801FD0DC(void) {
                 g_TextVariables[0][ITEM_NAME_LENGTH] = 0;
                 MESSAGE_START_WAIT(MSG_SCENA07_148);
                 SYS_SetFlag(g_SceneFlags, 0x22);
-                SND_SEPlay(0x106);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
                 g_ScenarioState.step = 0x15;
             }
             break;
@@ -462,7 +450,7 @@ MATCH void func_801FD0DC(void) {
                 g_TextVariables[1][ITEM_NAME_LENGTH] = 0;
                 MESSAGE_START_WAIT(MSG_SCENA07_149);
                 SYS_SetFlag(g_SceneFlags, 0x23);
-                SND_SEPlay(0x106);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
                 g_ScenarioState.step = 0x15;
             }
             break;
@@ -483,10 +471,6 @@ MATCH void func_801FD0DC(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FD35C(void) {
     u8* timer;

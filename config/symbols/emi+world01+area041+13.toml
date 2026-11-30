@@ -3,10 +3,24 @@ g_MenuMasterStep = { addr = 0x801D4285, source = "Current step of the master men
 g_MenuMasterSubStep = { addr = 0x801D4286, source = "Current sub-step of the master menu that the step handlers advance." }
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunStep_801F2C04 = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.step" }
+Area_SlideStart = { addr = 0x801F2C48, type = "func", source = "picks the step by the scene flag of the column" }
+Area_SlideWait = { addr = 0x801F2DA8, type = "func", source = "waits for the flag" }
+Area_SlideDown = { addr = 0x801F2E3C, type = "func", source = "lowers 32 frames and clears the cell code" }
+Area_SlideDraw = { addr = 0x801F2EFC, type = "func", source = "two quads" }
+Area_SlideDrawTop = { addr = 0x801F3064, type = "func", source = "top face" }
 Area_RunStep = { addr = 0x801F31AC, type = "func", source = "body runs the table the task mode or step selects" }
+Area_ToppleStart = { addr = 0x801F31F0, type = "func", source = "sets the step by flag 6" }
+Area_ToppleWait = { addr = 0x801F3290, type = "func", source = "waits for flag 5" }
+Area_ToppleShake = { addr = 0x801F32FC, type = "func", source = "shakes 8 frames" }
+Area_ToppleWaitPush = { addr = 0x801F338C, type = "func", source = "waits for flag 6 then nudges" }
+Area_ToppleFall = { addr = 0x801F3400, type = "func", source = "tilts through the angle table and plays the SE" }
+Area_ToppleCrash = { addr = 0x801F34AC, type = "func", source = "crash animation" }
+Area_ToppleDrawFallen = { addr = 0x801F3704, type = "func", source = "six floor tiles" }
+Area_ToppleDrawTilted = { addr = 0x801F387C, type = "func", source = "one tilted slab" }
 Area_AnswerSetupParty = { addr = 0x801F3A48, type = "func", source = "choice picks Scene_SetupParty variant" }
 Area_AnswerSetupParty_801F3AA0 = { addr = 0x801F3AA0, type = "func", source = "choice picks Scene_SetupParty variant" }
 UI_MessageClearRequest = { addr = 0x801F3B08, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 0 and g_SceneEventSelection to AREA_RESET_VARIANT." }
+Area_AnswerTradeItems = { addr = 0x801F3BCC, type = "func", source = "removes four items on the first answer" }
 Area_AnswerMasterSubStep3 = { addr = 0x801F3CD4, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterSubStep5 = { addr = 0x801F3D04, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerComeAgain = { addr = 0x801F3D34, type = "func", source = "Answer callback: when the menu selection is armed shows MSG_AREA041_COME_AGAIN and arms the master panel step, else clears the request." }
@@ -15,8 +29,13 @@ UI_MessageClear = { addr = 0x801F3DBC, type = "func", source = "Clears the messa
 Area_SetCameraZOffset = { addr = 0x801F3E00, type = "func", source = "Sets g_AreaCameraOffsetZ to -0x100, the Z shift of the camera, and g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_ResetCameraOffsetZ = { addr = 0x801F3E20, type = "func", source = "Zeroes g_AreaCameraOffsetZ, the Z shift of the camera, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_RunSubStep = { addr = 0x801F3E3C, type = "func", source = "dispatch table indexed by the actor unk_04" }
+Area_TintStart = { addr = 0x801F3E80, type = "func", source = "starts the palette tint" }
+Area_TintRise = { addr = 0x801F3EE4, type = "func", source = "tint rises over its steps" }
+Area_TintDown = { addr = 0x801F3FDC, type = "func", source = "palette offset down" }
+Area_TintUp = { addr = 0x801F4118, type = "func", source = "palette offset up" }
 Area_ClearCellCodes = { addr = 0x801F41F8, type = "func", source = "a run of Area_CellSetCode calls" }
 Area_StartScrollRoute = { addr = 0x801F4230, type = "func", source = "Area_ScrollStartRoute call" }
 Area_StartMasterEvent = { addr = 0x801F4250, type = "func", source = "Scene event mode SCENE_EVENT_MASTER" }
+Area_SetTriggerFlag = { addr = 0x801F4288, type = "func", source = "sets the scene flag of a trigger and plays the SE" }
 g_AreaStepRoutines = { addr = 0x801F42EC, source = "same reads as g_AreaStepRoutines in emi/world01/area042/13" }
 g_AreaSubStepRoutines = { addr = 0x801F567C, source = "table of Area_RunSubStep" }

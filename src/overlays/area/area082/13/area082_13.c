@@ -209,7 +209,7 @@ MATCH void Area_AngelTowerSparkRise(void) {
         Area_ClearWorkColumn();
         SELF(Actor)->unk_32 = 300;
         SELF(Actor)->header.mode++;
-        SND_SEPlay(0x209);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
     }
 }
 
@@ -887,7 +887,7 @@ MATCH void Area_AngelTowerSkyWhiteOut(void) {
     setXY4(poly, 0, 0, SCREEN_WIDTH, 0, 0, SCREEN_HEIGHT, SCREEN_WIDTH, SCREEN_HEIGHT);
     setRGB0(poly, 0xFF, 0xFF, 0xFF);
     GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, 24);
-    SND_SEPlay(0x202);
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
     D_8014933A = 1;
     Area_AngelTowerShadePalette(0x80);
     D_80145EED[2] = 0;

@@ -4,10 +4,6 @@
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
 MATCH void func_801F743C(void) {
@@ -168,10 +164,6 @@ MATCH void func_801F7AB4(void) {
 }
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801F7AC8 */
 MATCH void Scene_ModeEnterArea(void) {
@@ -405,10 +397,6 @@ MATCH void Scene_ModeEnterArea(void) {
 }
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801F83EC */
 MATCH void Scene_ModeRun(void) {

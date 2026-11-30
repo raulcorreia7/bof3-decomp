@@ -1,8 +1,5 @@
 /* The start menu steps: new game defaults, the first steps and the command step 6. */
 #include "start_08.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 #include "menu/save_data.h"
 #include "area/map.h"
 
@@ -18,7 +15,7 @@ NON_MATCHING void func_801D0F2C(u8 start) {
     u8*       src;
     u8        member;
     u16       item;
-    u8        kind;
+    u8        category;
     u8        id;
     u8        vital;
     s32       i;
@@ -71,11 +68,11 @@ NON_MATCHING void func_801D0F2C(u8 start) {
     Char_RebuildPartyStats();
     g_Zenny = D_801EBA44[start].zenny;
     for (i = 0; i < 8; i++) {
-        item = D_801EBA44[start].items[i];
-        kind = item >> 8;
-        id   = item & 0xFF;
+        item     = D_801EBA44[start].items[i];
+        category = item >> 8;
+        id       = item & 0xFF;
         if (id != 0xFF) {
-            Item_Add(kind, id, 1, 0);
+            Item_Add(category, id, 1, 0);
         }
     }
     for (i = 0; i < 16; i++) {

@@ -6,12 +6,14 @@ MATCH s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_EffectStart(void) {
     SELF(Actor)->timer       = 0;
     SELF(Actor)->header.mode = 1;
 }
 
-MATCH void func_801F2C6C(void) {
+/* func_801F2C6C */
+MATCH void Area_SpawnPeriodicEffect(void) {
     u8 actor_slot;
 
     actor_slot                  = Actor_FindFreeSpawned();
@@ -93,7 +95,7 @@ MATCH void func_801F2F98(void) {
         }
         i++;
     } while (i < 0x10);
-    SND_SEPlay(0x206);
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
     SELF(Actor)->header.step++;
 }
 
@@ -108,7 +110,8 @@ MATCH void Area_RunMode_801F307C(void) {
     SYS_DISPATCH_BYTE(D_801F3E00, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F30C0(void) {
+/* func_801F30C0 */
+MATCH void Area_ZubloRingStart(void) {
     Actor* work = SELF(Actor);
     Actor* work2;
     s32    x = work->pos.x.fixed;
@@ -125,43 +128,27 @@ MATCH void func_801F30C0(void) {
     work->vel.z            = z;
     work->unk_1C           = z;
     work2->header.mode++;
-    SND_SEPlay(0x207);
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 7));
 }
 
-MATCH void func_801F312C(void) {
-    Actor* work;
-    s32    limit;
-    u8     timer;
+#include "overlays/area/shared/Area_ZubloRingGrow.h"
 
-    work = SELF(Actor);
-    work->unk_1C += 0x1000000;
-    limit = work->vel.z + 0x8000000;
-    if (limit < work->unk_1C) {
-        work->unk_1C = limit;
-    }
-    FIELD(u16, g_Self, 0x20u) -= 0x200;
-    func_801F3268();
-    ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
-    if (timer == 0) {
-        SELF(Actor)->timer = 16;
-        SELF(Actor)->header.mode++;
-    }
-}
-
-MATCH void func_801F31EC(void) {
+/* func_801F31EC */
+MATCH void Area_ZubloRingFade(void) {
     if (--SELF(Actor)->timer == 0) {
         func_80196070();
     } else {
         /* FAKE: gravity is s32 but asm accesses offset 0x20 as u16; active_flags is u8 but asm accesses 0x24 as s32 */
         FIELD(u16, g_Self, 0x20) -= 0x200;
         FIELD(s32, g_Self, 0x24) -= 0x100000;
-        func_801F3268();
+        Area_ZubloRingDrawColumn();
     }
 }
 
 #include "overlays/area/shared/Area_DrawRingColumn.h"
 
-MATCH void func_801F3268(void) {
+/* func_801F3268 */
+MATCH void Area_ZubloRingDrawColumn(void) {
     AREA_DRAW_RING_COLUMN(128);
 }
 
@@ -299,11 +286,13 @@ MATCH u8 func_801F38B0(void) {
     return result;
 }
 
-MATCH void func_801F3A24(void) {
+/* func_801F3A24 */
+MATCH void Area_PickAnimByDirection(void) {
     Script_Select((SELF(Actor)->direction & 0x4) ? 0x40 : 0x41);
 }
 
-MATCH void func_801F3A64(void) {
+/* func_801F3A64 */
+MATCH void Area_SpawnType73(void) {
     SpawnedActor* actor;
     s32           slot;
 
@@ -319,7 +308,8 @@ MATCH void func_801F3A64(void) {
     }
 }
 
-MATCH void func_801F3AEC(void) {
+/* func_801F3AEC */
+MATCH void Area_SpawnType73Pair(void) {
     SpawnedActor* actor;
     s32           slot;
 
@@ -350,7 +340,8 @@ MATCH void func_801F3AEC(void) {
     }
 }
 
-MATCH void func_801F3C1C(void) {
+/* func_801F3C1C */
+MATCH void Area_SpawnType74(void) {
     s32           actor_slot;
     SpawnedActor* slot;
 
@@ -372,8 +363,9 @@ MATCH void Area_JunkBoatDisableSceneMode(void) {
 }
 
 /* Draws the area's full-screen blue-green tint quad while the scene draws cell layers. */
+/* Area_ColonyDrawGradient */
 /* func_801F3CB0 */
-MATCH void func_801F3CB0(void) {
+MATCH void Area_ColonyDrawGradient(void) {
     POLY_G4* prim;
     s32      tpage;
 

@@ -1301,7 +1301,7 @@ MATCH void func_801F9BE4(void) {
                 break;
             }
             Game_RequestAreaChange(AREA_ID_TITLE_INTRO, TO_COORD(7), TO_COORD(20), FACING_UP_LEFT);
-            g_GameRequestType = 0xFF;
+            g_GameRequestType = GAME_NONE;
             SND_BGMFadeOut(6, 0x5A, 0x40);
             g_ScenarioState.state_04 = 3;
             g_ScenarioState.step     = 0;

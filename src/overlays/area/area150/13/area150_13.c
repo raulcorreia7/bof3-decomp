@@ -36,7 +36,7 @@ MATCH void func_801F2D0C(void) {
         case 12:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
-                Game_RequestAreaChange(0xBD, TO_COORD(0x1780), TO_COORD(0xF00), 0xA);
+                Game_RequestAreaChange(AREA_ID_DESERT_OF_DEATH_MAP, TO_COORD(0x1780), TO_COORD(0xF00), 0xA);
                 g_SaveData.return_point.facing = 0xA;
                 g_SaveData.desert.reserve      = 0xF0;
                 g_SaveData.desert.clock        = 0;

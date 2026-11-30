@@ -2,14 +2,10 @@
 #include "scena11_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801F70BC(void) {
     u8* entity;
 
-    g_SceneEntityKindHandlers[entity[1]]();
+    g_SceneEntityTypeRoutines[entity[1]]();
     g_AreaCameraRefreshCount = 2;
 }
 
@@ -71,17 +67,13 @@ MATCH void Scene_ModeStart(void) {
     D_80146872      = 1;
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F72E4 */
 MATCH void Scene_ModeEnterArea(void) {
     u8*           sub;
     u8            index;
     SpawnedActor* record;
 
-    if (g_GameAreaId == 0x65) {
+    if (g_GameAreaId == AREA_ID_LEGENDARY_MARINER_HUT) {
         sub = &g_ScriptVars[2];
         switch (*sub) {
             case 0:
@@ -149,7 +141,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 break;
         }
     }
-    if (g_GameAreaId == 0x79) {
+    if (g_GameAreaId == AREA_ID_STEEL_BEACH_MAP) {
         switch (g_ScriptVars[2]) {
             case 0:
                 break;
@@ -158,7 +150,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 break;
         }
     }
-    if (g_GameAreaId == 0x82) {
+    if (g_GameAreaId == AREA_ID_PARCH) {
         switch (g_ScriptVars[2]) {
             case 0:
                 break;
@@ -167,7 +159,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 break;
         }
     }
-    if (g_GameAreaId == 0x83) {
+    if (g_GameAreaId == AREA_ID_ZIG_BOAT) {
         switch (g_ScriptVars[2]) {
             case 0:
                 break;
@@ -184,7 +176,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 break;
         }
     }
-    if (g_GameAreaId == 0x84) {
+    if (g_GameAreaId == AREA_ID_BOAT_FROM_JUNK_TOWN) {
         switch (g_ScriptVars[2]) {
             case 0:
                 break;
@@ -197,7 +189,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 break;
         }
     }
-    if (g_GameAreaId == 0x88) {
+    if (g_GameAreaId == AREA_ID_BLACK_SHIP_BOOST_COUNTER) {
         switch (g_ScriptVars[2]) {
             case 0:
                 break;
@@ -234,7 +226,8 @@ MATCH void Scene_ModeEnterArea(void) {
                 break;
         }
     }
-    if (g_GameAreaId == 0x2D || g_GameAreaId == 0x41 || g_GameAreaId == 0x57 || g_GameAreaId == 0x10 || g_GameAreaId == 0x73) {
+    if (g_GameAreaId == AREA_ID_WYNDIA_WORLD_MAP || g_GameAreaId == AREA_ID_MOMO_TOWER_WORLD_MAP || g_GameAreaId == AREA_ID_RHAPALA_WORLD_MAP || g_GameAreaId == AREA_ID_YRAAL_WORLD_MAP ||
+        g_GameAreaId == AREA_ID_DAUNA_WORLD_MAP) {
         g_ScriptVars[0]          = 0;
         g_ScriptVars[1]          = 0;
         g_ScriptVars[2]          = 0;
@@ -244,10 +237,6 @@ MATCH void Scene_ModeEnterArea(void) {
     }
     g_ScenarioState.mode_02 = 2;
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801F7748 */
 MATCH void Scene_ModeRun(void) {

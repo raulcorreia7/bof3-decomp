@@ -1,8 +1,5 @@
 /* magic069: one source file; the bytes show no boundary inside this image. */
 #include "magic069_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* The module entry: runs the init, then Effect_MarkDamagedOnZeroTick. */
 /* func_801EEC04 */
@@ -113,7 +110,7 @@ MATCH void BMagic_InfluenceRightRingApproach(void) {
     SELF(PartyMember)->screen_x.value -= step_next;
     if (SELF(PartyMember)->unk_0C == 0) {
         if (SELF(PartyMember)->param.tick == 0) {
-            SND_SEQueueSelection(0x103);
+            SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 3));
             SELF(PartyMember)->header.step += 1;
             return;
         }
@@ -156,7 +153,7 @@ MATCH void BMagic_InfluenceRightRingPulse(void) {
         }
     }
     if (g_BattleEffectBattler->param.tick == 1) {
-        SND_SEQueueSelection(0x101);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         SELF(PartyMember)->unk_09 = 0x10;
         SELF(PartyMember)->header.step += 1;
     }

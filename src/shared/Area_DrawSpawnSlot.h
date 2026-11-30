@@ -12,7 +12,7 @@ MATCH void Area_DrawSpawnSlot(AreaSpawnSlot* slot) {
     u8       core;
     u8       rim;
 
-    GFX_AddDitheredDrawMode(2u, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
+    GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
     size[0] = slot->radius;
     Game_ProjectWorldPoint(&slot->pos, size, scale);
     Camera_ProjectPoint(&slot->pos.x.fixed, &screen);

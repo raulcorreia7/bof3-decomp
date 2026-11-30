@@ -1,10 +1,6 @@
 /* scena15: character swap. */
 #include "scena15_00.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* Step script: the cutscene that swaps the party's loaded character, then the area changes that follow it. */
 /* func_801FB788 */
 MATCH void Scene_CharacterSwapRun(void) {
@@ -174,8 +170,8 @@ MATCH void Scene_CharacterSwapRun(void) {
             if (g_ScriptVars[0] == 0) {
                 SYS_SetFlag(g_SceneFlags, 0xA);
                 func_8019FA28(0xAE, 0x2F8000, 0x278000, 0x8A);
-                g_GameRequestType    = 0xFF;
-                g_GamePrevSelection  = 0xFF;
+                g_GameRequestType    = GAME_NONE;
+                g_GamePrevSelection  = GAME_NONE;
                 g_GameEntryMode      = 0;
                 g_ScenarioState.step = 17;
             }
@@ -189,7 +185,7 @@ MATCH void Scene_CharacterSwapRun(void) {
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE && EMI_IsReady()) {
                 SND_BGMPlay(0xA2, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_AreaDrawFlags = 0x1F;
-                UI_ModeSet(1);
+                UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScriptVars[0]      = 1;
                 g_ScenarioState.step = 19;
             }
@@ -235,10 +231,6 @@ MATCH void Scene_CharacterSwapRun(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FC100(void) {
     u8 i;

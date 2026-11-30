@@ -2,16 +2,12 @@
 #include "scena11_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 MATCH void func_801F9184(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScenarioState.step = 1;
             SYS_SetFlag(g_SceneFlags, 0xE);
-            Game_RequestAreaChange(0x65, 0x240000, 0x250000, 0x80);
+            Game_RequestAreaChange(AREA_ID_LEGENDARY_MARINER_HUT, 0x240000, 0x250000, 0x80);
             break;
 
         case 1: {
@@ -132,7 +128,7 @@ MATCH void func_801F9184(void) {
             if (g_ScriptVars[0] != 0x14) {
                 break;
             }
-            UI_ModeSet(0xD);
+            UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             g_ScenarioState.step = 0xA;
             break;
 
@@ -157,7 +153,7 @@ MATCH void func_801F9184(void) {
             g_ScenarioState.step = 0xD;
             g_ScriptVars[0]      = 0;
             g_ScriptVars[2]      = 1;
-            Game_RequestAreaChange(0x65, 0x490000, 0x90000, 0x81);
+            Game_RequestAreaChange(AREA_ID_LEGENDARY_MARINER_HUT, 0x490000, 0x90000, 0x81);
             break;
 
         case 13: {
@@ -170,14 +166,14 @@ MATCH void func_801F9184(void) {
             *progress            = 0;
             g_ScriptVars[2]      = 1;
             g_ScenarioState.step = 0xE;
-            Game_RequestAreaChange(0x84, 0x530000, 0x1B0000, 0x83);
+            Game_RequestAreaChange(AREA_ID_BOAT_FROM_JUNK_TOWN, 0x530000, 0x1B0000, 0x83);
             break;
         }
 
         case 14: {
             u8 object_index;
 
-            SND_SEPlay(0x200);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
             Area_ScrollStartRoute(1);
             g_AreaCameraRefreshCount = 2;
             g_AreaCameraOffsetZHalf -= 0x780;
@@ -229,7 +225,7 @@ MATCH void func_801F9184(void) {
             if (g_GameStateIndex == 2) {
                 break;
             }
-            UI_ModeSet(0xD);
+            UI_ModeSet(UI_MODE_LONG_FADE_OUT);
             g_ScenarioState.step = 0x11;
             break;
 
@@ -356,8 +352,8 @@ MATCH void func_801F9184(void) {
             g_AreaDrawFlags      = 0;
             g_ScenarioState.step = 0x1D;
             SYS_SetFlag(g_SceneFlags, 0xF);
-            SND_SEPlay(0x201);
-            Game_RequestAreaChange(0x84, 0x50000, 0x460000, 0x84);
+            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
+            Game_RequestAreaChange(AREA_ID_BOAT_FROM_JUNK_TOWN, 0x50000, 0x460000, 0x84);
             break;
         }
 
@@ -395,7 +391,7 @@ MATCH void func_801F9184(void) {
             *progress            = 0;
             g_ScenarioState.step = 0x22;
             SYS_SetFlag(g_SceneFlags, 0x10);
-            Game_RequestAreaChange(0x83, 0x200000, 0x2F0000, 0x87);
+            Game_RequestAreaChange(AREA_ID_ZIG_BOAT, 0x200000, 0x2F0000, 0x87);
             break;
         }
 
@@ -408,7 +404,7 @@ MATCH void func_801F9184(void) {
             if (g_ScriptVars[0] != 2) {
                 break;
             }
-            UI_ModeSet(4);
+            UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
             g_ScenarioState.step = 0x24;
             break;
 
@@ -428,7 +424,7 @@ MATCH void func_801F9184(void) {
             }
             g_ScenarioState.step = 0x26;
             SYS_SetFlag(g_SceneFlags, 0x11);
-            Game_RequestAreaChange(0x83, 0x50000, 0x5D0000, 0x88);
+            Game_RequestAreaChange(AREA_ID_ZIG_BOAT, 0x50000, 0x5D0000, 0x88);
             break;
 
         case 38:
@@ -455,10 +451,6 @@ MATCH void func_801F9184(void) {
         }
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801FA3A4(void) {
     switch (g_ScenarioState.step) {
@@ -499,7 +491,7 @@ MATCH void func_801FA3A4(void) {
             break;
         case 7:
             if (g_ScriptVars[0] == 0xF) {
-                UI_ModeSet(4);
+                UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
                 g_ScenarioState.step = 8;
             }
             break;
@@ -516,21 +508,13 @@ MATCH void func_801FA3A4(void) {
                 Scene_RequestChapterAdvance();
                 g_ScriptVars[2] = 2;
                 g_GameFlags ^= 0x16;
-                Game_RequestAreaChange(0x79, 0x290000, 0x330000, 7);
+                Game_RequestAreaChange(AREA_ID_STEEL_BEACH_MAP, 0x290000, 0x330000, 7);
             }
             break;
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801FA5F8 */
 MATCH void Scene_ModeIdle_801FA5F8(void) {

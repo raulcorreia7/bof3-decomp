@@ -1,8 +1,5 @@
 /* magic013: one source file; the bytes show no boundary inside this image. */
 #include "magic013_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801EEC14 */
 MATCH void BMagic_SnapTask(void) {
@@ -131,7 +128,7 @@ MATCH void BMagic_SnapWaveBurst(void) {
         SELF(PartyMember)->unk_0C = 0x3000;
         SELF(PartyMember)->unk_10 = 0;
         Effect_RotatePosition(SELF(PartyMember));
-        SND_SEQueueSelection(0x100);
+        SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -149,7 +146,7 @@ MATCH void BMagic_SnapWaveSwing(void) {
     if (count == limit) {
         if (--SELF(PartyMember)->timer == 0) {
             Battle_MarkDamaged(g_Battle.target_selector);
-            SND_SEQueueSelection(0x201);
+            SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 1));
             g_BattleEffectBattler->param.tick -= 1;
             SELF(PartyMember)->header.step += 1;
         } else {

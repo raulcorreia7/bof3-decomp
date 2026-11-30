@@ -1,8 +1,5 @@
 /* magic055: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic055_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 #include "overlays/bmagic/shared/Effect_DrawActor.h"
 
@@ -39,7 +36,7 @@ MATCH void BMagic_RingStart(void) {
     }
     *MEM_PTR(u16, 0x8003AC00u) = 0;
     g_GfxPalettePending        = 1;
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
     SELF(PartyMember)->unk_09 = 1;
     SELF(PartyMember)->timer  = 1;

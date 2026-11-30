@@ -1,8 +1,5 @@
 /* magic118: one source file; the bytes show no boundary inside this image. */
 #include "magic118_03.h"
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* func_801EEC18 */
 MATCH void BMagic_UpdateBurn(void) {
@@ -48,7 +45,7 @@ MATCH void BMagic_SpawnBurnFlames(void) {
     g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0]             = 0;
     *MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW) + 0x20) = 0;
     g_GfxPalettePending                                                      = 1;
-    SND_SEQueueSelection(0x100);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     SELF(PartyMember)->unk_09 = 0;
     SELF(PartyMember)->header.mode += 1;
 }
