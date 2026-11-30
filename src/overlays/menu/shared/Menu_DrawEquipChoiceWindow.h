@@ -14,29 +14,29 @@ MATCH void Menu_DrawEquipChoiceWindow(MenuPanelTask* task) {
     u8   length;
     s32  title_x;
 
-    switch (task->v.work[1]) {
+    switch (task->v.equip.slot) {
         case EQUIP_SLOT_WEAPON:
         default:
-            task->v.work[0] = ITEM_CATEGORY_WEAPON;
+            task->v.equip.category = ITEM_CATEGORY_WEAPON;
             break;
         case EQUIP_SLOT_SHIELD:
         case EQUIP_SLOT_HELMET:
         case EQUIP_SLOT_ARMOR:
-            task->v.work[0] = ITEM_CATEGORY_ARMOR;
+            task->v.equip.category = ITEM_CATEGORY_ARMOR;
             break;
         case EQUIP_SLOT_ACCESSORY_1:
         case EQUIP_SLOT_ACCESSORY_2:
-            task->v.work[0] = ITEM_CATEGORY_ACCESSORY;
+            task->v.equip.category = ITEM_CATEGORY_ACCESSORY;
             break;
     }
 
     i       = 0;
     choices = 0;
-    ids     = g_ItemCategoryIds[task->v.work[0]];
-    counts  = g_ItemCategoryCounts[task->v.work[0]];
+    ids     = g_ItemCategoryIds[task->v.equip.category];
+    counts  = g_ItemCategoryCounts[task->v.equip.category];
     for (slot = 0; slot < INV_SLOTS_PER_CATEGORY; slot++) {
-        if ((Item_PassesTest(ITEM_TEST_EQUIPPABLE, g_CharSlot[g_PartyFieldOrder[task->v.work[4]]], task->v.work[0], *ids) & BYTE_MASK) &&
-            (task->v.work[0] != ITEM_CATEGORY_ARMOR || task->v.work[1] - EQUIP_SLOT_SHIELD == (Item_GetIcon(ITEM_CATEGORY_ARMOR, *ids) & BYTE_MASK) - ITEM_TYPE_SHIELD)) {
+        if ((Item_PassesTest(ITEM_TEST_EQUIPPABLE, g_CharSlot[g_PartyFieldOrder[task->v.equip.member]], task->v.equip.category, *ids) & BYTE_MASK) &&
+            (task->v.equip.category != ITEM_CATEGORY_ARMOR || task->v.equip.slot - EQUIP_SLOT_SHIELD == (Item_GetIcon(ITEM_CATEGORY_ARMOR, *ids) & BYTE_MASK) - ITEM_TYPE_SHIELD)) {
             choices++;
             g_MenuEquipChoiceIds[i]    = *ids;
             g_MenuEquipChoiceCounts[i] = *counts;
@@ -49,20 +49,20 @@ MATCH void Menu_DrawEquipChoiceWindow(MenuPanelTask* task) {
         g_MenuEquipChoiceIds[i]    = 0;
         g_MenuEquipChoiceCounts[i] = 0;
     }
-    task->flags = g_MenuEquipChoiceIds[task->v.rows.cursor];
+    task->flags = g_MenuEquipChoiceIds[task->v.equip.cursor];
 
     UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_WINDOW_HEIGHT, 0, CHARACTER_BLOCK->window_style);
-    first  = UI_ScrollList(&task->v.rows.first, &scroll_y, &scroll_rows, (u8*)&task->u.addr.unk_10);
+    first  = UI_ScrollList(&task->v.equip.first, &scroll_y, &scroll_rows, (u8*)&task->u.addr.unk_10);
     ids    = &g_MenuEquipChoiceIds[first];
     counts = &g_MenuEquipChoiceCounts[first];
     y      = task->pos.vy + (s8)scroll_y;
     for (i = 0; i < scroll_rows + 9; i++) {
         if (*ids != 0) {
-            if (task->v.rows.first + i == task->v.rows.cursor) {
-                UI_ListDrawItemRow(task->pos.vx + 7, (s16)(y + 26), UI_TEXT_DIM, task->v.work[0], *ids, *counts, true);
-                UI_ListDrawItemRow(task->pos.vx + 7, (s16)(y + 24), UI_TEXT_NORMAL, task->v.work[0], *ids, *counts, false);
+            if (task->v.equip.first + i == task->v.equip.cursor) {
+                UI_ListDrawItemRow(task->pos.vx + 7, (s16)(y + 26), UI_TEXT_DIM, task->v.equip.category, *ids, *counts, true);
+                UI_ListDrawItemRow(task->pos.vx + 7, (s16)(y + 24), UI_TEXT_NORMAL, task->v.equip.category, *ids, *counts, false);
             } else {
-                UI_ListDrawItemRow(task->pos.vx + 7, (s16)(y + 26), UI_TEXT_NORMAL, task->v.work[0], *ids, *counts, false);
+                UI_ListDrawItemRow(task->pos.vx + 7, (s16)(y + 26), UI_TEXT_NORMAL, task->v.equip.category, *ids, *counts, false);
             }
         }
         ids++;
@@ -72,7 +72,7 @@ MATCH void Menu_DrawEquipChoiceWindow(MenuPanelTask* task) {
 
     UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_TOP_HEIGHT, 0, CHARACTER_BLOCK->window_style);
     UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 146, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_BOTTOM_HEIGHT, 0, CHARACTER_BLOCK->window_style);
-    title   = &g_MenuEquipTitles[task->v.work[0]];
+    title   = &g_MenuEquipTitles[task->v.equip.category];
     length  = Game_ReadCommand(*title);
     title_x = length * 4 - 78;
     UI_TextDraw(task->pos.vx - title_x, task->pos.vy + 7, UI_TEXT_NORMAL, MENU_LABEL_LENGTH, *title);
@@ -105,5 +105,5 @@ MATCH void Menu_DrawEquipChoiceWindow(MenuPanelTask* task) {
     UI_SpriteDraw(task->pos.vx + 8, task->pos.vy, 0x32, UI_SPRITE_ALT_PAGE);
     UI_SpriteDraw(task->pos.vx + 144, task->pos.vy, 0x33, UI_SPRITE_ALT_PAGE);
 
-    UI_ListDrawScrollbar(g_MenuEquipChoiceIds, task->v.rows.first, task->pos.vx + 144, task->pos.vy + 24, 9, INV_SLOTS_PER_CATEGORY, 116);
+    UI_ListDrawScrollbar(g_MenuEquipChoiceIds, task->v.equip.first, task->pos.vx + 144, task->pos.vy + 24, 9, INV_SLOTS_PER_CATEGORY, 116);
 }
