@@ -32,6 +32,7 @@ MATCH void EMI_Init(void) {
         slot_state -= 1;
     } while (i >= 0);
 }
+
 /* Initializes EMI streaming state, refreshes the active LBA, and installs CD callbacks. */
 MATCH void EMI_ArchiveLoad(u32 emi_id) {
     u32 cd_base;
@@ -87,10 +88,12 @@ MATCH void EMI_ArchiveLoad(u32 emi_id) {
     CdSyncCallback((CdlCB)CD_OnSync);
     EMI_ArchiveStart();
 }
+
 /* Returns one loader slot's disc start LBA from the file table. */
 MATCH DiscLba EMI_ArchiveGetSector(EMISlotId emi_id) {
     return g_EmiSlotLbas[emi_id];
 }
+
 /* Resets EMI transfer counters, converts the current LBA to CdlLOC, and arms the next loader phase. */
 MATCH void EMI_ArchiveStart(void) {
     volatile u8* read_progress;
@@ -107,8 +110,10 @@ MATCH void EMI_ArchiveStart(void) {
     state            = D_8014648B;
     g_CDState        = state == 1 ? CD_STATE_PAUSE : CD_STATE_SET_SPEED;
 }
+
 #include "engine/cd/drive/cd_on_sync.c"
 #include "engine/cd/drive/cd_on_ready.c"
+
 /* Validates the active EMI header tag and builds cumulative sector offsets for its entries; invalid tags disable the active load. */
 MATCH void EMI_ReadToc(void) {
     u8*           header;
@@ -164,6 +169,7 @@ MATCH void EMI_ReadToc(void) {
         offsets++;
     } while (tag_index <= *entry_count);
 }
+
 /* Copies the current type-0 EMI payload to RAM, then advances the loader's completed-entry count. */
 MATCH void EMI_LoadToRam(void) {
     s32* completed_entries;
@@ -172,6 +178,7 @@ MATCH void EMI_LoadToRam(void) {
     completed_entries  = &g_EmiStream.step;
     *completed_entries = *completed_entries + 1;
 }
+
 /* Records the current EMI dispatch handler for the active ring slot, marks that slot active, and advances the loader step. */
 MATCH void EMI_LoadCompressed(void) {
     s8*           flag;
@@ -190,6 +197,7 @@ MATCH void EMI_LoadCompressed(void) {
 
     g_EmiStep += 1;
 }
+
 /* On the first call resets the strip and unpacks its type, row and entry count from g_EmiLoadArg. */
 MATCH void EMI_LoadToVram(void) {
     u32* loader_step;
@@ -221,6 +229,7 @@ MATCH void EMI_LoadToVram(void) {
 
     *loader_step = *loader_step + 1;
 }
+
 /* Selects the next EMI entry, transfers its dispatch metadata into loader state, releases any prior owner, and advances the loader step. */
 MATCH void EMI_VabLoadHeader(void) {
     /* FAKE: unused frame, 64 bytes. */
@@ -261,6 +270,7 @@ MATCH void EMI_VabLoadHeader(void) {
         *loader_step = *loader_step + 1;
     }
 }
+
 /* Starts the current EMI entry transfer and records either its active-slot state or a terminal loader error before advancing the step. */
 MATCH void EMI_VabLoadBody(void) {
     u32 read_cursor;
@@ -288,6 +298,7 @@ MATCH void EMI_VabLoadBody(void) {
     g_EmiRingStates[g_EmiRingSlot] = 4;
     g_EmiStep += 1;
 }
+
 /* Selects the current EMI entry's primary destination, advances the loader state machine, and advances the loader step. */
 MATCH void EMI_LoadSE(void) {
     if (EMI_LOADER_STEP == 0) {
@@ -297,6 +308,7 @@ MATCH void EMI_LoadSE(void) {
     EMI_SectorCopy();
     EMI_LOADER_STEP += 1;
 }
+
 /* Selects the current EMI entry's alternate destination, marks the entry with flag 2, advances the loader state machine, and advances the step. */
 MATCH void EMI_LoadSequence(void) {
     if (EMI_LOADER_STEP == 0) {
@@ -307,6 +319,7 @@ MATCH void EMI_LoadSequence(void) {
     EMI_SectorCopy();
     EMI_LOADER_STEP += 1;
 }
+
 /* Starts the transfer of slot. */
 MATCH s32 EMI_NextEntry(u8 slot) {
     volatile EMITocEntry* toc_entry;
@@ -345,6 +358,7 @@ MATCH s32 EMI_NextEntry(u8 slot) {
 
     return result;
 }
+
 /* Copies the next EMI transfer chunk from the CD sector buffer, wrapping into the active slot's sector when a partial sector remains. */
 MATCH void EMI_SectorCopy(void) {
     u32  transfer_words;
@@ -371,12 +385,14 @@ MATCH void EMI_SectorCopy(void) {
         g_EmiLoadArg += transfer_words << 2;
     }
 }
+
 /* Selects the CD pause state and EMI phase 2, then clears its busy flag. */
 MATCH void EMI_ArchiveEnd(void) {
     g_EmiStream.cd_state = CD_STATE_PAUSE;
     g_EmiStream.state    = 0;
     g_EmiStream.unk_3B   = 2;
 }
+
 /* Returns true only when the EXE-side EMI loader reached ready state 3. */
 MATCH bool EMI_IsReady(void) {
     volatile const u8* emi_state_base;
@@ -384,6 +400,7 @@ MATCH bool EMI_IsReady(void) {
     emi_state_base = ((volatile const u8*)&D_80140000);
     return emi_state_base[0x6494] == 3u;
 }
+
 #include "engine/cd/drive/cd_update.c"
 #include "engine/cd/drive/cd_idle.c"
 #include "engine/cd/drive/cd_set_speed.c"
@@ -402,6 +419,7 @@ MATCH void EMI_Update(void) {
         SND_XAUpdate();
     }
 }
+
 /* Once per frame while an archive streams. */
 MATCH void EMI_UpdateStream(void) {
     EmiRingSteps callbacks;
@@ -455,7 +473,9 @@ MATCH void EMI_UpdateStream(void) {
         EMI_ArchiveStart();
     }
 }
+
 #include "engine/slus/func_80163230.c"
+
 /* The subtract-of-negated-offset form is load-bearing: retail's `addu v1,v1,v0` needs the pointer as the first operand after folding. */
 MATCH void EMI_SectorDecompress(void) {
     s8* rec;
@@ -466,6 +486,7 @@ MATCH void EMI_SectorDecompress(void) {
     LZ77_DecodeBegin(*(u8**)(rec + 0x30));
     EMI_SectorCopyToScratchpad();
 }
+
 /* Copies two 0x400-byte halves of the active CD sector to scratchpad. */
 MATCH void EMI_SectorCopyToScratchpad(void) {
     /* FAKE: retail keeps the CD-sector base in a0. */
@@ -507,6 +528,7 @@ MATCH void EMI_SectorCopyToScratchpad(void) {
         }
     }
 }
+
 /* Programs the sprite rectangle for the current stream slot from its record entry and uploads the slot's image when it fits the screen. */
 MATCH void EMI_SectorUploadImage(void) {
     s8* idxp;
@@ -532,6 +554,7 @@ MATCH void EMI_SectorUploadImage(void) {
         LoadImage(&g_EmiUploadRect, (u_long*)(g_EmiStream.ring_base + (index << 11)));
     }
 }
+
 /* Sends the next chunk of the pending sound bank body to the SPU; when the body is in, opens the bank's sequence set and plays the queued sequence. */
 MATCH void EMI_VabUploadBody(void) {
     s32*          state;
