@@ -19,17 +19,5 @@ extern Callback    g_BMagicSleepChildRoutines[];
 extern MagicModule g_BMagicModule;
 
 void func_801EED40(void);
-/* func_801EF0E4 */
-void BMagic_SleepDrawStem(void);
-/* func_801EF290 */
-void BMagic_SleepDrawFan(void);
-/* func_801EF544 */
-void BMagic_SleepDrawDome(void);
-/* func_801EFAE0 */
-void BMagic_SleepDrawTrail(void);
-/* func_801EFEA8 */
-void BMagic_SleepDrawTrailLines(void);
-/* func_801F01AC */
-void BMagic_SleepDrawShadowFan(void);
 
 #endif

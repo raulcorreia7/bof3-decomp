@@ -26,10 +26,6 @@ extern s16         D_801F0434[];
 /* The phase each wedge adds to the effect tick. */
 extern u8          D_801F043C[];
 extern MagicModule g_BMagicModule;
-/* func_801EECF8 */
-void               BMagic_SuddenDeathSpawn(void);
-/* func_801EF340 */
-void               BMagic_DispatchEffectModeAt1(void);
 /* func_801EF994 */
 void               Effect_SetOrbitModelMatrix(void);
 /* func_801EFA5C */

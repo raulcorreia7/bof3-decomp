@@ -1,12 +1,15 @@
 /* magic094: one source file; the bytes show no boundary inside this image. */
 #include "magic094_03.h"
 
+static void BMagic_FrostWait(void);
+static void func_801EEC5C(void);
+
 /* func_801EEC04 */
-MATCH void BMagic_FrostTask(void) {
+MATCH static void BMagic_FrostTask(void) {
     ACTOR_RUN_MODE_HANDLER(func_801EEC5C, BMagic_FrostWait);
 }
 
-MATCH void func_801EEC5C(void) {
+MATCH static void func_801EEC5C(void) {
     PartyMember* actor;
     u32          effect_slot;
 
@@ -29,7 +32,7 @@ MATCH void func_801EEC5C(void) {
 
 /* Copies the selected actor's unk_2E and unk_30 - 0x10; at unk_0B 0xFF releases the target and plays. */
 /* func_801EED60 */
-MATCH void BMagic_FrostWait(void) {
+MATCH static void BMagic_FrostWait(void) {
     u32          slot;
     u8*          selector;
     PartyMember* battler;
@@ -42,7 +45,7 @@ MATCH void BMagic_FrostWait(void) {
 }
 
 /* func_801EEE4C */
-MATCH void BMagic_FrostRingTask(void) {
+MATCH static void BMagic_FrostRingTask(void) {
     SYS_DISPATCH_BYTE(g_BMagicFrostRingTaskRoutines, SELF(PartyMember)->header.mode);
     if (g_BattleEffectBattler->param.tick != 0xFF) {
         func_801EF654();
@@ -54,7 +57,7 @@ MATCH void BMagic_FrostRingTask(void) {
 }
 
 /* func_801EEF1C */
-MATCH void BMagic_FrostRingHit(void) {
+MATCH static void BMagic_FrostRingHit(void) {
     Battle_ApplyDamageFlags(g_Battle.target_selector, 32);
     SELF(PartyMember)->unk_09 = 0;
     SELF(PartyMember)->timer  = 0;
@@ -62,7 +65,7 @@ MATCH void BMagic_FrostRingHit(void) {
 }
 
 /* func_801EEF7C */
-MATCH void BMagic_FrostRingGrow(void) {
+MATCH static void BMagic_FrostRingGrow(void) {
     u32          slot;
     u8           step;
     PartyMember* battler;
@@ -85,7 +88,7 @@ MATCH void BMagic_FrostRingGrow(void) {
 }
 
 /* func_801EF078 */
-MATCH void BMagic_FrostRingSpin(void) {
+MATCH static void BMagic_FrostRingSpin(void) {
     u8 timer;
     u8 count;
 
@@ -102,7 +105,7 @@ MATCH void BMagic_FrostRingSpin(void) {
 }
 
 /* func_801EF0FC */
-MATCH void BMagic_FrostRingFade(void) {
+MATCH static void BMagic_FrostRingFade(void) {
     u8 count;
 
     count                     = SELF(PartyMember)->unk_09 + 1;
@@ -114,7 +117,7 @@ MATCH void BMagic_FrostRingFade(void) {
 }
 
 /* Draws the effect's six rings of Gouraud triangles. */
-MATCH void func_801EF14C(void) {
+MATCH static void func_801EF14C(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;
@@ -192,7 +195,7 @@ MATCH void func_801EF14C(void) {
     }
 }
 
-MATCH void func_801EF654(void) {
+MATCH static void func_801EF654(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
@@ -203,7 +206,7 @@ MATCH void func_801EF654(void) {
     BMAGIC_PROJECT_ACTOR_MATRIX(SELF(PartyMember));
 }
 
-MATCH void func_801EF710(void) {
+MATCH static void func_801EF710(void) {
     POLY_G3* prim;
     s32      tpage;
     s32      i;

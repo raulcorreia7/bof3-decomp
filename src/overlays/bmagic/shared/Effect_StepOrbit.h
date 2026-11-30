@@ -1,6 +1,6 @@
 /* Circles the effect around its battler, one turn every 64 frames, until its frames run out. */
 /* func_801EF29C (magic106), func_801EF704 (magic063) */
-MATCH void Effect_StepOrbit(void) {
+MATCH static void Effect_StepOrbit(void) {
     u8 timer;
 
     g_BMagicOrbit->angle       = (g_BMagicOrbit->angle + 0x40) & 0xFFF;

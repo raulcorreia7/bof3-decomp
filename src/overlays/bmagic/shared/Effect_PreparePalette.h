@@ -3,7 +3,7 @@ enum {
 };
 
 /* Prepares the selected battler palette. */
-MATCH void Effect_PreparePalette(void) {
+MATCH static void Effect_PreparePalette(void) {
     PartyMember** selected;
 
     if (--SELF(PartyMember)->unk_09 == 0) {

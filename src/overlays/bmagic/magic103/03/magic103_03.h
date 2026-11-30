@@ -19,16 +19,9 @@ extern Vec3S32  g_BMagicSimoonGlowOffsets[];
 
 /* D_801F07C4 */
 extern Callback g_BMagicSimoonGlowStepRoutines[];
-/* func_801EF1D8 */
-void            BMagic_SimoonDrawDome(void);
-
-/* func_801EFE20 */
-void BMagic_SimoonDrawGlow(void);
 
 /* D_801F07D4 */
 extern Callback    g_BMagicSimoonShadowStepRoutines[];
 extern MagicModule g_BMagicModule;
-/* func_801F04E0 */
-void               BMagic_SimoonDrawShadow(void);
 
 #endif

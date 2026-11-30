@@ -5,8 +5,11 @@
 
 #include "overlays/bmagic/shared/Effect_SpawnTargetFades.h"
 
+static void BMagic_VitalizeSpawn(void);
+static void func_801EEF50(void);
+
 /* func_801EEC28 */
-MATCH void BMagic_VitalizeTask(void) {
+MATCH static void BMagic_VitalizeTask(void) {
     PartyMember* saved;
     u8           i;
 
@@ -24,7 +27,7 @@ MATCH void BMagic_VitalizeTask(void) {
 }
 
 /* func_801EED18 */
-MATCH void BMagic_VitalizeSpawn(void) {
+MATCH static void BMagic_VitalizeSpawn(void) {
     u32 slot;
     u8  i;
     u8  battler;
@@ -33,7 +36,7 @@ MATCH void BMagic_VitalizeSpawn(void) {
     EFFECT_SPAWN_TARGET_FADES(0x26, 0);
 }
 
-MATCH void func_801EEF50(void) {
+MATCH static void func_801EEF50(void) {
     u16* flags;
 
     if (SELF(PartyMember)->param.tick == 0 && func_801F04A4() == 0) {

@@ -1,16 +1,23 @@
 /* magic173: one source file; the bytes show no boundary inside this image. */
 #include "magic173_03.h"
 
+static void BMagic_IntimidateInit(void);
+static void BMagic_IntimidateDrawStreakNarrow(void);
+static void BMagic_IntimidateDrawStreakWide(void);
+static void Effect_RecordTrail();
+static void Effect_ClearTrail();
+static void BMagic_IntimidateDrawImpactBurst(void);
+
 /* BMagic_IntimidateUpdate */
 /* func_801EEC04 */
-MATCH void BMagic_IntimidateUpdate(void) {
+MATCH static void BMagic_IntimidateUpdate(void) {
     Callback handlers[2] = {BMagic_IntimidateInit, Effect_MarkDamagedOnZeroTick};
 
     SYS_DISPATCH_TASK(handlers, 1, g_Self);
 }
 
 /* func_801EEC5C */
-MATCH void BMagic_IntimidateInit(void) {
+MATCH static void BMagic_IntimidateInit(void) {
     u32          i;
     u8           slot;
     PartyMember* task;
@@ -46,7 +53,7 @@ MATCH void BMagic_IntimidateInit(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEE34 */
-MATCH void BMagic_IntimidateStreakUpdate(void) {
+MATCH static void BMagic_IntimidateStreakUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicIntimidateStreakStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->unk_04 != 0) {
         if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -60,7 +67,7 @@ MATCH void BMagic_IntimidateStreakUpdate(void) {
 }
 
 /* func_801EEEEC */
-MATCH void BMagic_IntimidateStreakPlace(void) {
+MATCH static void BMagic_IntimidateStreakPlace(void) {
     PartyMember* target;
     u8           battler;
     u8           type;
@@ -116,7 +123,7 @@ MATCH void BMagic_IntimidateStreakPlace(void) {
 }
 
 /* func_801EF148 */
-MATCH void BMagic_IntimidateStreakFly(void) {
+MATCH static void BMagic_IntimidateStreakFly(void) {
     VECTOR       pos;
     PartyMember* target;
     PartyMember* battler;
@@ -167,7 +174,7 @@ MATCH void BMagic_IntimidateStreakFly(void) {
 }
 
 /* func_801EF3D8 */
-MATCH void BMagic_IntimidateStreakSlide(void) {
+MATCH static void BMagic_IntimidateStreakSlide(void) {
     u8 timer;
 
     if (SELF(PartyMember)->timer < 8U) {
@@ -188,7 +195,7 @@ MATCH void BMagic_IntimidateStreakSlide(void) {
 #include "overlays/bmagic/shared/Effect_EndTrail.h"
 
 /* func_801EF4EC */
-MATCH void BMagic_IntimidateDrawStreakNarrow(void) {
+MATCH static void BMagic_IntimidateDrawStreakNarrow(void) {
     POLY_G4* prim;
     s32      tpage;
     s32      i;
@@ -243,7 +250,7 @@ MATCH void BMagic_IntimidateDrawStreakNarrow(void) {
 }
 
 /* func_801EFA34 */
-MATCH void BMagic_IntimidateDrawStreakWide(void) {
+MATCH static void BMagic_IntimidateDrawStreakWide(void) {
     POLY_G4* prim;
     s32      tpage;
     s32      i;
@@ -343,7 +350,7 @@ MATCH void BMagic_IntimidateDrawStreakWide(void) {
 #include "overlays/bmagic/shared/Effect_ClearTrail.h"
 
 /* func_801F0488 */
-MATCH void BMagic_IntimidateImpactUpdate(void) {
+MATCH static void BMagic_IntimidateImpactUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicIntimidateImpactStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
@@ -357,7 +364,7 @@ MATCH void BMagic_IntimidateImpactUpdate(void) {
 }
 
 /* func_801F0540 */
-MATCH void BMagic_IntimidateImpactPlace(void) {
+MATCH static void BMagic_IntimidateImpactPlace(void) {
     SELF(PartyMember)->unk_25       = 0x1D;
     SELF(PartyMember)->unk_26       = 0;
     SELF(PartyMember)->unk_27       = 0xA0;
@@ -377,7 +384,7 @@ MATCH void BMagic_IntimidateImpactPlace(void) {
 }
 
 /* func_801F0648 */
-MATCH void BMagic_IntimidateImpactRise(void) {
+MATCH static void BMagic_IntimidateImpactRise(void) {
     u8 timer;
 
     Script_AnimStepOnce();
@@ -389,7 +396,7 @@ MATCH void BMagic_IntimidateImpactRise(void) {
 }
 
 /* func_801F06B0 */
-MATCH void BMagic_IntimidateImpactPlay(void) {
+MATCH static void BMagic_IntimidateImpactPlay(void) {
     Script_AnimStepOnce();
     if (Script_AnimStepOnce() != 0u) {
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
@@ -399,7 +406,7 @@ MATCH void BMagic_IntimidateImpactPlay(void) {
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
 
 /* func_801F075C */
-MATCH void BMagic_IntimidateDrawImpactBurst(void) {
+MATCH static void BMagic_IntimidateDrawImpactBurst(void) {
     POLY_G3* prim;
     s32      i;
     s32      tpage;

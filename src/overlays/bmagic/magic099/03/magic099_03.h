@@ -75,7 +75,5 @@ static inline void MagicOrbitProjectionStep(s32 depth) {
 /* func_801EF8F0 */
 void BMagic_MyollnirDrawBand(s16 band_height, s16 radius, s16 jitter_mask);
 /* func_801F043C */
-/* func_801F070C */
-void BMagic_MyollnirDrawFlash(void);
 
 #endif

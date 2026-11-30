@@ -1,8 +1,10 @@
 /* magic144: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic144_03.h"
 
+static void BMagic_WallOfFireInit(void);
+
 /* func_801EEC04 */
-MATCH void BMagic_WallOfFireUpdate(void) {
+MATCH static void BMagic_WallOfFireUpdate(void) {
     PartyMember* saved_task;
     PartyMember* saved_battler;
     u8           i;
@@ -13,7 +15,7 @@ MATCH void BMagic_WallOfFireUpdate(void) {
 }
 
 /* func_801EED04 */
-MATCH void BMagic_WallOfFireInit(void) {
+MATCH static void BMagic_WallOfFireInit(void) {
     PartyMember* actor;
     PartyMember* task;
     u32          i;
@@ -50,12 +52,12 @@ MATCH void BMagic_WallOfFireInit(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEEE0 */
-MATCH void BMagic_WallOfFireTargetUpdate(void) {
+MATCH static void BMagic_WallOfFireTargetUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW(g_BMagicWallOfFireTargetStepRoutines, BMagic_WallOfFireDrawShadow);
 }
 
 /* func_801EEF68 */
-MATCH void BMagic_WallOfFireTargetSpawn(void) {
+MATCH static void BMagic_WallOfFireTargetSpawn(void) {
     PartyMember* work;
     u8           i;
     u8           slot;
@@ -79,7 +81,7 @@ MATCH void BMagic_WallOfFireTargetSpawn(void) {
 }
 
 /* func_801EF078 */
-MATCH void BMagic_WallOfFireTargetHit(void) {
+MATCH static void BMagic_WallOfFireTargetHit(void) {
     u8            timer;
     PartyMember** actor;
     timer                     = SELF(PartyMember)->unk_09 + 2;
@@ -96,7 +98,7 @@ MATCH void BMagic_WallOfFireTargetHit(void) {
 #include "overlays/bmagic/shared/Effect_StepOnOwnTickFlag.h"
 
 /* func_801EF154 */
-MATCH void BMagic_WallOfFireTargetEnd(void) {
+MATCH static void BMagic_WallOfFireTargetEnd(void) {
     u8 count;
 
     count = SELF(PartyMember)->unk_09;

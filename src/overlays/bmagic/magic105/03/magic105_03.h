@@ -12,9 +12,6 @@ extern s16           D_801F004C[];
 extern u8            D_801F005C[][3];
 
 void                func_801EF2F0(void);
-/* func_801EF880 */
-void                BMagic_DispatchEffectModeAt11(void);
-void                func_801EFCF0(void);
 extern s16          D_801F004E[];
 /* The step handlers the bank-swap runner dispatches. */
 /* D_801F0078 */
@@ -24,8 +21,6 @@ extern BattleEffect D_801F00A0[];
 #define BMAGIC_EFFECT_SLOTS D_801F00A0
 #define BMAGIC_EFFECT_COUNT 64
 
-/* func_801EF3A0 */
-void               BMagic_KyrieDrawOrb(void);
 /* The sprite cell sizes the cell record picks with its low nibble: width and height. */
 extern u8          D_801F0080[][2];
 extern MagicModule g_BMagicModule;

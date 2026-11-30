@@ -1,6 +1,6 @@
 /* Ring band mode that no mode reaches. */
 /* func_801EF1B8 (magic055), func_801EF1B8 (magic091) */
-MATCH void func_801EF1B8(void) {
+MATCH static void func_801EF1B8(void) {
     u8 timer;
 
     SELF(PartyMember)->unk_09 -= 1;

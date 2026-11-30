@@ -4,7 +4,7 @@
 #include "overlays/bmagic/shared/func_801EEC14.h"
 
 /* func_801EEC80 */
-MATCH void BMagic_RemedyStart(void) {
+MATCH static void BMagic_RemedyStart(void) {
     PartyMember* actor;
     PartyMember* work;
     u32          slot;
@@ -35,7 +35,7 @@ MATCH void BMagic_RemedyStart(void) {
 }
 
 /* func_801EEDDC */
-MATCH void BMagic_RemedyTintUp(void) {
+MATCH static void BMagic_RemedyTintUp(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r = SELF(PartyMember)->unk_09 * 2;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g = SELF(PartyMember)->unk_09 * 2;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b = SELF(PartyMember)->unk_09 * 2;
@@ -44,7 +44,7 @@ MATCH void BMagic_RemedyTintUp(void) {
     }
 }
 
-MATCH void func_801EEEB0(void) {
+MATCH static void func_801EEEB0(void) {
     if (g_FrameCount & 1) {
         g_PaletteFades[SELF(PartyMember)->timer].offset.r -= 1;
         g_PaletteFades[SELF(PartyMember)->timer].offset.g -= 1;
@@ -63,7 +63,7 @@ MATCH void func_801EEEB0(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF098 */
-MATCH void BMagic_RemedyOrbitRun(void) {
+MATCH static void BMagic_RemedyOrbitRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicRemedyOrbitRoutines + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -73,7 +73,7 @@ MATCH void BMagic_RemedyOrbitRun(void) {
 }
 
 /* func_801EF130 */
-MATCH void BMagic_RemedyOrbitStart(void) {
+MATCH static void BMagic_RemedyOrbitStart(void) {
     SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed;
     COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(g_BattleEffectBattler->pos.z) + 0x2C0;
@@ -99,7 +99,7 @@ MATCH void BMagic_RemedyOrbitStart(void) {
 }
 
 /* func_801EF27C */
-MATCH void BMagic_RemedyOrbit(void) {
+MATCH static void BMagic_RemedyOrbit(void) {
     s32          angle;
     s32*         angle_cell;
     u8           count;
@@ -139,7 +139,7 @@ MATCH void BMagic_RemedyOrbit(void) {
 }
 
 /* func_801EF49C */
-MATCH void BMagic_RemedyOrbitFade(void) {
+MATCH static void BMagic_RemedyOrbitFade(void) {
     s32  value = -0x80;
     s32* d;
     u8   tick;
@@ -161,7 +161,7 @@ MATCH void BMagic_RemedyOrbitFade(void) {
 #include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
 
 /* func_801EF5F8 */
-MATCH void BMagic_RemedyMoteRun(void) {
+MATCH static void BMagic_RemedyMoteRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicRemedyMoteRoutines + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -171,7 +171,7 @@ MATCH void BMagic_RemedyMoteRun(void) {
 }
 
 /* func_801EF690 */
-MATCH void BMagic_RemedyMoteStart(void) {
+MATCH static void BMagic_RemedyMoteStart(void) {
     SELF(PartyMember)->unk_25       = 0x1D;
     SELF(PartyMember)->unk_26       = 0;
     SELF(PartyMember)->scale.x      = 0x10000;
@@ -193,14 +193,14 @@ MATCH void BMagic_RemedyMoteStart(void) {
 }
 
 /* func_801EF7A4 */
-MATCH void BMagic_RemedyMoteTick(void) {
+MATCH static void BMagic_RemedyMoteTick(void) {
     Script_AnimStepOnce();
     if (Script_AnimStepOnce() != 0u) {
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 2;
     }
 }
 
-MATCH void func_801EF7F4(void) {
+MATCH static void func_801EF7F4(void) {
     s32 value = -0x80;
     SELF(PartyMember)->unk_5D -= 4;
     SELF(PartyMember)->unk_5E -= 4;
@@ -210,6 +210,6 @@ MATCH void func_801EF7F4(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void Effect_TickDownAndClear_801EF888(void) {
+MATCH static void Effect_TickDownAndClear_801EF888(void) {
     EFFECT_TICK_DOWN_AND_CLEAR();
 }

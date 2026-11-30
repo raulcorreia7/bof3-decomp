@@ -1,6 +1,6 @@
 /* Starts the effect's next orbit once its delay runs out. */
 /* func_801EEFAC (magic106), func_801EF40C (magic063) */
-MATCH void Effect_StartOrbit(void) {
+MATCH static void Effect_StartOrbit(void) {
     u8 phase;
 
     if (--g_BMagicOrbit->unk_0A == 0) {

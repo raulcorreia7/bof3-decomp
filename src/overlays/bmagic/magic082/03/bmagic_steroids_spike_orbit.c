@@ -2,7 +2,7 @@
 #include "magic082_03.h"
 
 /* func_801F0260 */
-MATCH void BMagic_SteroidsSpikeOrbit(void) {
+MATCH static void BMagic_SteroidsSpikeOrbit(void) {
     s16* angle;
     u16  phase;
     u8   count;

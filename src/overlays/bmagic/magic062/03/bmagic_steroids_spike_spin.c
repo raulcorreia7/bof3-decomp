@@ -2,7 +2,7 @@
 #include "magic062_03.h"
 #include "menu/clock.h"
 
-MATCH void func_801EFF68(void) {
+MATCH static void func_801EFF68(void) {
     s32 value;
     s32 value2;
     u8  value3;

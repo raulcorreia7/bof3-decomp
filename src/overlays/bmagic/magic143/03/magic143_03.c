@@ -4,14 +4,14 @@
 void BMagic_ThunderClapStart(void);
 
 /* func_801EEC04 */
-MATCH void BMagic_ThunderClapTask(void) {
+MATCH static void BMagic_ThunderClapTask(void) {
     Callback handlers[2] = {BMagic_ThunderClapStart, func_801EED24};
 
     SYS_DISPATCH_TASK(handlers, 1, g_Self);
 }
 
 /* func_801EEC5C */
-MATCH void BMagic_ThunderClapStart(void) {
+MATCH static void BMagic_ThunderClapStart(void) {
     PartyMember* src;
     u32          slot;
     PartyMember* task;
@@ -35,8 +35,11 @@ MATCH void BMagic_ThunderClapStart(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
+static void BMagic_ThunderClapBoltDrawBand(s16 band_height, s16 radius, s16 jitter_mask);
+static void BMagic_ThunderClapBoltDrawFlash(void);
+
 /* func_801EEDB4 */
-MATCH void BMagic_ThunderClapBoltRun(void) {
+MATCH static void BMagic_ThunderClapBoltRun(void) {
     SYS_DISPATCH_BYTE((g_BMagicEffectModeRoutines + 1), SELF(PartyMember)->header.step);
     func_800AF764();
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
@@ -58,7 +61,7 @@ MATCH void BMagic_ThunderClapBoltRun(void) {
 }
 
 /* func_801EEF10 */
-MATCH void BMagic_ThunderClapBoltStart(void) {
+MATCH static void BMagic_ThunderClapBoltStart(void) {
     SELF(PartyMember)->param.tick = RANDOM_MASK(15);
     SELF(PartyMember)->unk_09     = 0;
     SELF(PartyMember)->timer      = 0;
@@ -66,7 +69,7 @@ MATCH void BMagic_ThunderClapBoltStart(void) {
 }
 
 /* func_801EEF78 */
-MATCH void BMagic_ThunderClapBoltRise(void) {
+MATCH static void BMagic_ThunderClapBoltRise(void) {
     u8 timer;
 
     SELF(PartyMember)->timer += 4;
@@ -82,7 +85,7 @@ MATCH void BMagic_ThunderClapBoltRise(void) {
 }
 
 /* func_801EF054 */
-MATCH void BMagic_ThunderClapBoltFade(void) {
+MATCH static void BMagic_ThunderClapBoltFade(void) {
     u8  timer;
     u8* selector;
 
@@ -104,7 +107,7 @@ MATCH void BMagic_ThunderClapBoltFade(void) {
 
 /* Draws twenty-three steps of four quads: the ring sways with the effect counter and its radius jitters by jitter_mask. */
 /* func_801EF23C */
-MATCH void BMagic_ThunderClapBoltDrawBand(s16 band_height, s16 radius, s16 jitter_mask) {
+MATCH static void BMagic_ThunderClapBoltDrawBand(s16 band_height, s16 radius, s16 jitter_mask) {
     POLY_G4* prim;
     long     p;
     long     flag;
@@ -216,7 +219,7 @@ MATCH void BMagic_ThunderClapBoltDrawBand(s16 band_height, s16 radius, s16 jitte
 #include "overlays/bmagic/shared/Effect_DrawBolt.h"
 
 /* func_801EFC74 */
-MATCH void BMagic_ThunderClapBoltDrawFlash(void) {
+MATCH static void BMagic_ThunderClapBoltDrawFlash(void) {
     POLY_G3* prim;
     s32*     radius;
     s32      i;

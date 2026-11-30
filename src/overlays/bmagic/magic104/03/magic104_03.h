@@ -16,14 +16,4 @@ extern Callback    g_BMagicSiroccoWhirlRoutines[];
 extern Callback    g_BMagicSiroccoBurstRoutines[];
 extern MagicModule g_BMagicModule;
 
-/* func_801EF370 */
-void BMagic_SiroccoDrawFunnel(void);
-void func_801EFA54(void);
-/* func_801EFB2C */
-void BMagic_SiroccoDrawDisc(void);
-/* func_801EFE34 */
-void BMagic_SiroccoDrawRing(void);
-/* func_801F03C4 */
-void BMagic_SiroccoDrawSphere(void);
-
 #endif

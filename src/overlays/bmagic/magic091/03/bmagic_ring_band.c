@@ -1,6 +1,8 @@
 /* magic091: code that recurs in other battle magic overlays. */
 #include "magic091_03.h"
 
+static void BMagic_RingBandDraw(void);
+
 #include "overlays/bmagic/shared/BMagic_RingBandUpdate.h"
 
 /* func_801EEFFC */
@@ -16,7 +18,7 @@
 #include "overlays/bmagic/shared/BMagic_RingBandDraw.h"
 
 /* func_801EF240 */
-MATCH void BMagic_RingBandDraw(void) {
+MATCH static void BMagic_RingBandDraw(void) {
     POLY_GT4* prim;
     long      depth;
     long      flag;

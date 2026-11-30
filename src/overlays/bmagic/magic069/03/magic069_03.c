@@ -1,14 +1,20 @@
 /* magic069: one source file; the bytes show no boundary inside this image. */
 #include "magic069_03.h"
 
+static void BMagic_InfluenceInit(void);
+static void BMagic_InfluenceDrawRing(void);
+static void BMagic_InfluenceDrawFans(void);
+static void BMagic_InfluenceSpawnMarks(void);
+static void BMagic_InfluenceDrawMark(void);
+
 /* The module entry: runs the init, then Effect_MarkDamagedOnZeroTick. */
 /* func_801EEC04 */
-MATCH void BMagic_InfluenceUpdate(void) {
+MATCH static void BMagic_InfluenceUpdate(void) {
     ACTOR_RUN_MODE_HANDLER(BMagic_InfluenceInit, Effect_MarkDamagedOnZeroTick);
 }
 
 /* func_801EEC5C */
-MATCH void BMagic_InfluenceInit(void) {
+MATCH static void BMagic_InfluenceInit(void) {
     u8           i;
     u8           slot;
     PartyMember* actor;
@@ -61,7 +67,7 @@ MATCH void BMagic_InfluenceInit(void) {
 
 /* Runs the right ring step that header.step selects and draws its ring and fans, and from step 3 a cross. */
 /* func_801EEED4 */
-MATCH void BMagic_InfluenceRightRingUpdate(void) {
+MATCH static void BMagic_InfluenceRightRingUpdate(void) {
     s32 tpage;
 
     SYS_DISPATCH_BYTE(g_BMagicInfluenceRightRingStepRoutines, SELF(PartyMember)->header.step);
@@ -84,7 +90,7 @@ MATCH void BMagic_InfluenceRightRingUpdate(void) {
 
 /* Right ring step 0: after its delay places the ring 0x37 right of the effect battler's screen point and sets its radius to 32. */
 /* func_801EF034 */
-MATCH void BMagic_InfluenceRightRingStart(void) {
+MATCH static void BMagic_InfluenceRightRingStart(void) {
     PartyMember* src;
     PartyMember* dst;
 
@@ -102,7 +108,7 @@ MATCH void BMagic_InfluenceRightRingStart(void) {
 
 /* Right ring step 1: moves the ring left over 11 frames; the first ring plays the sound and advances, the others end. */
 /* func_801EF0C4 */
-MATCH void BMagic_InfluenceRightRingApproach(void) {
+MATCH static void BMagic_InfluenceRightRingApproach(void) {
     s32 step_next;
 
     step_next                 = SELF(PartyMember)->unk_0C - 1;
@@ -121,7 +127,7 @@ MATCH void BMagic_InfluenceRightRingApproach(void) {
 
 /* Right ring step 2: after 16 frames spawns the marks and advances. */
 /* func_801EF15C */
-MATCH void BMagic_InfluenceRightRingSpawnMarks(void) {
+MATCH static void BMagic_InfluenceRightRingSpawnMarks(void) {
     u8 count;
 
     count                     = SELF(PartyMember)->unk_09 + 1;
@@ -135,7 +141,7 @@ MATCH void BMagic_InfluenceRightRingSpawnMarks(void) {
 
 /* Right ring step 3: pulses its shade until the effect battler's count of live pieces is 1, then plays the sound and advances. */
 /* func_801EF1D0 */
-MATCH void BMagic_InfluenceRightRingPulse(void) {
+MATCH static void BMagic_InfluenceRightRingPulse(void) {
     u8 value;
     u8 value2;
 
@@ -161,7 +167,7 @@ MATCH void BMagic_InfluenceRightRingPulse(void) {
 
 /* Right ring step 4: shrinks the radius by 2 per frame to 8, then lowers the count of live pieces and clears the effect. */
 /* func_801EF2AC */
-MATCH void BMagic_InfluenceRightRingEnd(void) {
+MATCH static void BMagic_InfluenceRightRingEnd(void) {
     PartyMember* work;
     u8           next;
 
@@ -176,7 +182,7 @@ MATCH void BMagic_InfluenceRightRingEnd(void) {
 
 /* Runs the left ring step that header.step selects and draws its ring and fans. */
 /* func_801EF30C */
-MATCH void BMagic_InfluenceLeftRingUpdate(void) {
+MATCH static void BMagic_InfluenceLeftRingUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicInfluenceLeftRingStepRoutines, SELF(PartyMember)->header.step);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
     if (SELF(PartyMember)->header.flags & 0x1 && SELF(PartyMember)->header.step != 0) {
@@ -188,7 +194,7 @@ MATCH void BMagic_InfluenceLeftRingUpdate(void) {
 
 /* Left ring step 0: after its delay places the ring 0x37 left of the effect battler's screen point and sets its radius to 32. */
 /* func_801EF430 */
-MATCH void BMagic_InfluenceLeftRingStart(void) {
+MATCH static void BMagic_InfluenceLeftRingStart(void) {
     PartyMember* src;
     PartyMember* dst;
 
@@ -206,7 +212,7 @@ MATCH void BMagic_InfluenceLeftRingStart(void) {
 
 /* Left ring step 1: moves the ring right over 11 frames, then lowers the count of live pieces and clears the effect. */
 /* func_801EF4C0 */
-MATCH void BMagic_InfluenceLeftRingApproach(void) {
+MATCH static void BMagic_InfluenceLeftRingApproach(void) {
     s32 count;
 
     count                     = SELF(PartyMember)->unk_0C - 1;
@@ -220,13 +226,13 @@ MATCH void BMagic_InfluenceLeftRingApproach(void) {
 
 /* Runs the mark step that header.step selects from g_BMagicInfluenceMarkStepRoutines. */
 /* func_801EF520 */
-MATCH void BMagic_InfluenceMarkUpdate(void) {
+MATCH static void BMagic_InfluenceMarkUpdate(void) {
     SYS_DISPATCH_TASK(g_BMagicInfluenceMarkStepRoutines, 2, g_Self);
 }
 
 /* Mark step 0: starts a palette fade on the mark's battler and places the mark's quad at its upper left. */
 /* func_801EF564 */
-MATCH void BMagic_InfluenceMarkStart(void) {
+MATCH static void BMagic_InfluenceMarkStart(void) {
     PartyMember* battler;
     u8           slot;
     u16          y;
@@ -257,7 +263,7 @@ MATCH void BMagic_InfluenceMarkStart(void) {
 
 /* Mark step 1: raises the battler's palette fade by 1 per frame to 16. */
 /* func_801EF724 */
-MATCH void BMagic_InfluenceMarkFadeIn(void) {
+MATCH static void BMagic_InfluenceMarkFadeIn(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r += 1;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g += 1;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b += 1;
@@ -268,7 +274,7 @@ MATCH void BMagic_InfluenceMarkFadeIn(void) {
 
 /* Mark step 2: lowers the battler's palette fade to 0, plays the sound for the first mark, frees the fade and restores the battler's poison fade. */
 /* func_801EF834 */
-MATCH void BMagic_InfluenceMarkFadeOut(void) {
+MATCH static void BMagic_InfluenceMarkFadeOut(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r -= 1;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g -= 1;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b -= 1;
@@ -286,7 +292,7 @@ MATCH void BMagic_InfluenceMarkFadeOut(void) {
 
 /* Mark step 3: draws the mark's quad, which grows 4 per frame to 24 tall, for 20 frames. */
 /* func_801EF9C4 */
-MATCH void BMagic_InfluenceMarkGrow(void) {
+MATCH static void BMagic_InfluenceMarkGrow(void) {
     u8 timer;
     u8 counter;
 
@@ -306,7 +312,7 @@ MATCH void BMagic_InfluenceMarkGrow(void) {
 
 /* Draws the mark: a 48 wide textured quad as tall as the effect's timer. */
 /* func_801EFA84 */
-MATCH void BMagic_InfluenceDrawMark(void) {
+MATCH static void BMagic_InfluenceDrawMark(void) {
     POLY_FT4* prim;
     s32       tpage;
 
@@ -325,7 +331,7 @@ MATCH void BMagic_InfluenceDrawMark(void) {
 
 /* Draws four fans of three shaded triangles round the effect's screen point, one per quarter turn at the timer radius; their red and green shades change with the step. */
 /* func_801EFC00 */
-MATCH void BMagic_InfluenceDrawFans(void) {
+MATCH static void BMagic_InfluenceDrawFans(void) {
     POLY_G3* prim;
     s32      i;
     s32      j;
@@ -363,7 +369,7 @@ MATCH void BMagic_InfluenceDrawFans(void) {
 
 /* Draws a ring of 64 line segments round the effect's screen point, keeping the middle half of every sixteen, at the timer radius. */
 /* func_801EFF14 */
-MATCH void BMagic_InfluenceDrawRing(void) {
+MATCH static void BMagic_InfluenceDrawRing(void) {
     LINE_F2* prim;
     s32      i;
     s32      segment;
@@ -395,7 +401,7 @@ MATCH void BMagic_InfluenceDrawRing(void) {
 
 /* Draws a cross of two 8 long lines at the effect's screen point. */
 /* func_801F0104 */
-MATCH void BMagic_InfluenceDrawCross(void) {
+MATCH static void BMagic_InfluenceDrawCross(void) {
     LINE_F2* line;
     s16*     shade;
 
@@ -423,7 +429,7 @@ MATCH void BMagic_InfluenceDrawCross(void) {
 
 /* Spawns a mark on every selectable battler other than the actor and the target that is confused, charging or has under 2 intelligence, and counts them in the effect battler's byte 0x0B. */
 /* func_801F0274 */
-MATCH void BMagic_InfluenceSpawnMarks(void) {
+MATCH static void BMagic_InfluenceSpawnMarks(void) {
     s32          i;
     s32          count;
     s32          slot;

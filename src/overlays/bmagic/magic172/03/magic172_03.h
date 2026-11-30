@@ -18,22 +18,6 @@ extern MagicModule g_BMagicModule;
 
 /* func_800AF3A0 */
 void Battle_StepRangeToward(VECTOR pos, s16 step);
-/* func_801EEC5C */
-void BMagic_MagicBallInit(void);
-/* func_801EF7CC */
-void BMagic_MagicBallDrawDisc(void);
-/* func_801EFA2C */
-void BMagic_MagicBallDrawRing(void);
-/* func_801EFD04 */
-void BMagic_MagicBallDrawWaveInner(void);
-/* func_801EFFE8 */
-void BMagic_MagicBallDrawWaveOuter(void);
-/* func_801F02C8 */
-void BMagic_MagicBallDrawBoltWide(s32 angle, s32 spread);
-/* func_801F05E8 */
-void BMagic_MagicBallDrawBoltNarrow(s32 angle, s32 spread);
-/* func_801F0908 */
-void BMagic_MagicBallDrawTrail(void);
 
 /* Draws one jagged line out from the effect cell at ANGLE. */
 #define MAGIC172_DRAW_JAGGED_LINE(ANGLE, SPREAD, WOBBLE, FADE, MIN)                                                                                                                     \

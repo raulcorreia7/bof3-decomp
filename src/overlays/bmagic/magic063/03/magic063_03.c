@@ -1,8 +1,11 @@
 /* magic063: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic063_03.h"
 
+static void BMagic_SuddenDeathSpawn(void);
+static void BMagic_DispatchEffectModeAt1(void);
+
 /* func_801EEC18 */
-MATCH void BMagic_SuddenDeathTask(void) {
+MATCH static void BMagic_SuddenDeathTask(void) {
     PartyMember* saved;
     PartyMember* swap;
     s32          count;
@@ -23,7 +26,7 @@ MATCH void BMagic_SuddenDeathTask(void) {
 }
 
 /* func_801EECF8 */
-MATCH void BMagic_SuddenDeathSpawn(void) {
+MATCH static void BMagic_SuddenDeathSpawn(void) {
     u8 slot;
     u8 i;
     u8 battler;
@@ -72,7 +75,7 @@ MATCH void func_801EEF74(void) {
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
 }
 
-MATCH void func_801EEFE4(void) {
+MATCH static void func_801EEFE4(void) {
     PartyMember* record;
     PartyMember* target;
     PartyMember* claims;
@@ -107,7 +110,7 @@ MATCH void func_801EEFE4(void) {
     }
 }
 
-MATCH void func_801EF110(void) {
+MATCH static void func_801EF110(void) {
     u8 timer;
 
     timer                     = SELF(PartyMember)->unk_09 - 1;
@@ -128,7 +131,7 @@ MATCH void func_801EF190(void) {
     }
 }
 
-MATCH void func_801EF1C8(void) {
+MATCH static void func_801EF1C8(void) {
     u8           i;
     u8           slot;
     u8           val;
@@ -162,11 +165,11 @@ MATCH void func_801EF1C8(void) {
 #include "overlays/bmagic/shared/Effect_EndOnZeroTick.h"
 
 /* func_801EF340 */
-MATCH void BMagic_DispatchEffectModeAt1(void) {
+MATCH static void BMagic_DispatchEffectModeAt1(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines + 1, 1, g_BMagicOrbit);
 }
 
-MATCH void func_801EF384(void) {
+MATCH static void func_801EF384(void) {
     SYS_DISPATCH_BYTE(D_801F040C, g_BMagicOrbit->header.step);
     if (g_BMagicOrbit->header.flags != 0 && g_BMagicOrbit->header.step != 0) {
         Effect_SetOrbitModelMatrix();

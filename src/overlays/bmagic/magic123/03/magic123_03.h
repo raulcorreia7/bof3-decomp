@@ -13,13 +13,4 @@ extern BattleEffect D_801EFD74[];
 extern u8          D_801EFD6C[];
 extern MagicModule g_BMagicModule;
 
-/* func_801EEDAC */
-void BMagic_FrostBreathStart(void);
-/* func_801EF584 */
-void BMagic_FrostBreathMoteDrawHex(void);
-/* func_801EF750 */
-void BMagic_FrostBreathMoteDrawRing(void);
-/* func_801EF9E0 */
-void BMagic_FrostBreathMoteDrawBurst(void);
-
 #endif

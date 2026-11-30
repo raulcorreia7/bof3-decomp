@@ -72,10 +72,6 @@ extern Callback    g_BMagicNotingWallStepRoutines[];
 /* D_801F0BD8 */
 extern Callback    g_BMagicNotingActorStepRoutines[];
 extern MagicModule g_BMagicModule;
-/* func_801EFDA0 */
-void               BMagic_NotingDrawStar(void);
-/* func_801F02CC */
-void               BMagic_NotingDrawWall(void);
 
 /* Advance the effect's step when the effect battler's stage (byte 0x0B) is `param_value`. */
 #define BMAGIC_NOTING_ADVANCE_AT_STAGE(param_value) \

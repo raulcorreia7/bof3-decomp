@@ -4,7 +4,7 @@
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
 /* func_801EEC70 */
-MATCH void BMagic_TsunamiStart(void) {
+MATCH static void BMagic_TsunamiStart(void) {
     PartyMember* task;
     PartyMember* battler;
     u32          slot;
@@ -41,7 +41,7 @@ MATCH void BMagic_TsunamiStart(void) {
 }
 
 /* func_801EEDB8 */
-MATCH void BMagic_TsunamiRings(void) {
+MATCH static void BMagic_TsunamiRings(void) {
     u8           timer;
     u32          slot;
     PartyMember* work;
@@ -65,7 +65,7 @@ MATCH void BMagic_TsunamiRings(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEF00 */
-MATCH void BMagic_TsunamiWaveRun(void) {
+MATCH static void BMagic_TsunamiWaveRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicTsunamiWaveRoutines, SELF(PartyMember)->header.step);
     if (BATTLE_ACTIVE_WORK->param.tick != 0xFF) {
         BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_TsunamiWaveDraw);
@@ -73,7 +73,7 @@ MATCH void BMagic_TsunamiWaveRun(void) {
 }
 
 /* func_801EEF78 */
-MATCH void BMagic_TsunamiWaveStart(void) {
+MATCH static void BMagic_TsunamiWaveStart(void) {
     SELF(PartyMember)->pos.x.fixed = g_AreaScrollTargetX + 0xFFEE0000;
     SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetY + 0x880000;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
@@ -98,7 +98,7 @@ MATCH void func_801EEFF8(void) {
 }
 
 /* func_801EF04C */
-MATCH void BMagic_TsunamiWaveGrow(void) {
+MATCH static void BMagic_TsunamiWaveGrow(void) {
     s32 phase;
 
     SELF(PartyMember)->param.tick = (SELF(PartyMember)->param.tick - 1) & 0x1F;
@@ -110,7 +110,7 @@ MATCH void BMagic_TsunamiWaveGrow(void) {
 }
 
 /* func_801EF0A4 */
-MATCH void BMagic_TsunamiWaveShrink(void) {
+MATCH static void BMagic_TsunamiWaveShrink(void) {
     SELF(PartyMember)->param.tick = (SELF(PartyMember)->param.tick - 1) & 0x1F;
     SELF(PartyMember)->unk_14 -= 2;
     SELF(PartyMember)->unk_10 -= 2;
@@ -120,7 +120,7 @@ MATCH void BMagic_TsunamiWaveShrink(void) {
 }
 
 /* func_801EF108 */
-MATCH void BMagic_TsunamiWaveEnd(void) {
+MATCH static void BMagic_TsunamiWaveEnd(void) {
     s32 count;
 
     count = SELF(PartyMember)->unk_10 - 1;
@@ -133,7 +133,7 @@ MATCH void BMagic_TsunamiWaveEnd(void) {
 }
 
 /* func_801EF158 */
-MATCH void BMagic_TsunamiWaveDraw(void) {
+MATCH static void BMagic_TsunamiWaveDraw(void) {
     POLY_FT4* poly;
     POLY_G4*  prim;
     long      depth;
@@ -231,12 +231,16 @@ MATCH void BMagic_TsunamiWaveDraw(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
+static void func_801EF984(void);
+static void func_801EFFB0(void);
+static void BMagic_TsunamiRingDrawQuads(void);
+
 /* func_801EF834 */
-MATCH void BMagic_DispatchEffectStepAt7(void) {
+MATCH static void BMagic_DispatchEffectStepAt7(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 7), 2, g_Self);
 }
 
-MATCH void func_801EF878(void) {
+MATCH static void func_801EF878(void) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
@@ -247,7 +251,7 @@ MATCH void func_801EF878(void) {
 }
 
 /* func_801EF8C8 */
-MATCH void BMagic_TsunamiRingsGrow(void) {
+MATCH static void BMagic_TsunamiRingsGrow(void) {
     u8 timer;
 
     func_801EF984();
@@ -259,7 +263,7 @@ MATCH void BMagic_TsunamiRingsGrow(void) {
 }
 
 /* func_801EF930 */
-MATCH void BMagic_TsunamiRingsEnd(void) {
+MATCH static void BMagic_TsunamiRingsEnd(void) {
     u8 timer;
 
     func_801EF984();
@@ -271,7 +275,7 @@ MATCH void BMagic_TsunamiRingsEnd(void) {
 }
 
 /* Draws the effect's three layers over every selectable enemy and party member, then advances the four staggered frame counters. */
-MATCH void func_801EF984(void) {
+MATCH static void func_801EF984(void) {
     PartyMember* work;
     s32          tpage;
     u32          j;
@@ -326,7 +330,7 @@ MATCH void func_801EF984(void) {
 }
 
 /* func_801EFCC8 */
-MATCH void BMagic_TsunamiRingDrawQuads(void) {
+MATCH static void BMagic_TsunamiRingDrawQuads(void) {
     POLY_FT4* poly;
     long      depth;
     long      flag;
@@ -357,7 +361,7 @@ MATCH void BMagic_TsunamiRingDrawQuads(void) {
     }
 }
 
-MATCH void func_801EFFB0(void) {
+MATCH static void func_801EFFB0(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;

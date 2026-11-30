@@ -1,11 +1,14 @@
 /* magic083: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic083_03.h"
 
+static void func_801EED04(void);
+static s32  BMagic_ShieldVariant(void);
+
 #include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.h"
 
 /* Clears the effect slot table, then spawns one effect on each selectable battler of the targeted side at its position. */
 /* func_801EED04 */
-MATCH void func_801EED04(void) {
+MATCH static void func_801EED04(void) {
     PartyMember* owner;
     u16*         dst;
     u16*         src;
@@ -69,7 +72,7 @@ MATCH void func_801EED04(void) {
 #include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
 
 /* func_801EF0CC */
-MATCH s32 BMagic_ShieldVariant(void) {
+MATCH static s32 BMagic_ShieldVariant(void) {
     if (g_Battle.action_type != BATTLE_ACTION_ABILITY && g_Battle.action_id == 0x136) {
         g_Battle.action_id = ABILITY_SHIELD;
     }
@@ -81,7 +84,7 @@ MATCH s32 BMagic_ShieldVariant(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF14C */
-MATCH void BMagic_ShieldBattlerUpdate(void) {
+MATCH static void BMagic_ShieldBattlerUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicShieldBattlerStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
@@ -92,7 +95,7 @@ MATCH void BMagic_ShieldBattlerUpdate(void) {
 }
 
 /* func_801EF1DC */
-MATCH void BMagic_ShieldBattlerStart(void) {
+MATCH static void BMagic_ShieldBattlerStart(void) {
     void* battler;
     u8    count;
 
@@ -112,7 +115,7 @@ MATCH void BMagic_ShieldBattlerStart(void) {
 }
 
 /* func_801EF2F8 */
-MATCH void BMagic_ShieldBattlerGlow(void) {
+MATCH static void BMagic_ShieldBattlerGlow(void) {
     PartyMember* owner;
     u8           slot;
     u8           base;
@@ -148,7 +151,7 @@ MATCH void BMagic_ShieldBattlerGlow(void) {
 #include "overlays/bmagic/shared/Effect_StepOnZeroTick.h"
 
 /* func_801EF55C */
-MATCH void BMagic_ShieldBattlerRestore(void) {
+MATCH static void BMagic_ShieldBattlerRestore(void) {
     PartyMember* battler;
     u8           slot;
 

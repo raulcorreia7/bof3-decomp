@@ -17,7 +17,4 @@ extern Callback      D_801EF8A4[];
 extern Vec3S32       D_801EF8B0[];
 extern MagicModule   g_BMagicModule;
 
-/* func_801EF3B8 */
-void BMagic_ChlorineCloudDraw(void);
-
 #endif

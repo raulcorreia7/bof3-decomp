@@ -5,9 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* func_801EEC5C */
-void BMagic_GloomInit(void);
-
 /* D_801EF424 */
 extern Callback    g_BMagicGloomFlareStepRoutines[];
 extern MagicModule g_BMagicModule;

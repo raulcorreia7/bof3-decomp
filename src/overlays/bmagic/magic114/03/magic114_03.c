@@ -1,8 +1,10 @@
 /* magic114: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic114_03.h"
 
+static void BMagic_FireWhipDrawRing(void);
+
 /* func_801EEC44 */
-MATCH void BMagic_FireWhipTask(void) {
+MATCH static void BMagic_FireWhipTask(void) {
     Callback handlers[7];
     s32      tpage;
 
@@ -50,7 +52,7 @@ MATCH void func_801EEDA0(void) {
 }
 
 /* func_801EEE84 */
-MATCH void BMagic_FireWhipWaitTimer(void) {
+MATCH static void BMagic_FireWhipWaitTimer(void) {
     u8 count;
 
     count                    = SELF(PartyMember)->timer + 1;
@@ -62,7 +64,7 @@ MATCH void BMagic_FireWhipWaitTimer(void) {
 }
 
 /* func_801EEEE4 */
-MATCH void BMagic_FireWhipWaitCount(void) {
+MATCH static void BMagic_FireWhipWaitCount(void) {
     u8 count;
 
     count                     = SELF(PartyMember)->unk_09 + 1;
@@ -74,7 +76,7 @@ MATCH void BMagic_FireWhipWaitCount(void) {
 }
 
 /* func_801EEF44 */
-MATCH void BMagic_FireWhipLaunch(void) {
+MATCH static void BMagic_FireWhipLaunch(void) {
     u8  count;
     u32 slot;
 
@@ -92,7 +94,7 @@ MATCH void BMagic_FireWhipLaunch(void) {
 }
 
 /* func_801EEFFC */
-MATCH void BMagic_FireWhipRaysHold(void) {
+MATCH static void BMagic_FireWhipRaysHold(void) {
     u8 count;
 
     count                     = SELF(PartyMember)->unk_09 - 1;
@@ -105,7 +107,7 @@ MATCH void BMagic_FireWhipRaysHold(void) {
 }
 
 /* func_801EF060 */
-MATCH void BMagic_FireWhipCountdown(void) {
+MATCH static void BMagic_FireWhipCountdown(void) {
     u8 count;
 
     count                    = SELF(PartyMember)->timer - 1;
@@ -119,7 +121,7 @@ MATCH void BMagic_FireWhipCountdown(void) {
 #include "overlays/bmagic/shared/Effect_CountDownAndMarkDamaged.h"
 
 /* func_801EF128 */
-MATCH void BMagic_FireWhipDrawRing(void) {
+MATCH static void BMagic_FireWhipDrawRing(void) {
     s32 values[8];
     s32 pos_x;
     s32 pos_y;

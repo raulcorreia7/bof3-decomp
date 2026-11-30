@@ -1,6 +1,6 @@
 /* Counts the timer up and advances the step at 120. */
 /* func_801EF374 (magic120), func_801EF24C (magic122) */
-MATCH void Effect_CountUpAndStepAt120(void) {
+MATCH static void Effect_CountUpAndStepAt120(void) {
     u8 timer;
 
     timer                     = SELF(PartyMember)->unk_09 + 1;
