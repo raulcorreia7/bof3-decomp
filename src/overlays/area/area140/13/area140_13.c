@@ -48,12 +48,12 @@ MATCH void Area_BlockRoomGateWaitNear(void) {
 }
 
 MATCH void func_801F2E64(void) {
-    u8* work;
+    Actor* work;
 
-    work                   = SELF(u8);
-    FIELD(u16, work, 0x30) = (FIELD(u16, work, 0x30) - 0x20);
-    if ((s16)FIELD(u16, work, 0x30) < -0xFF) {
-        work[2]++;
+    work           = SELF(Actor);
+    work->screen_y = work->screen_y - 0x20;
+    if (work->screen_y < -0xFF) {
+        work->header.step++;
     }
     Area_BlockRoomDrawGate();
 }
@@ -551,11 +551,11 @@ MATCH void Area_BlockRoomCountdownStart(void) {
 
 /* func_801F4708 */
 MATCH void Area_BlockRoomCountdownTick(void) {
-    u8* work;
+    Actor* work;
 
-    work = SELF(u8);
-    work[9]--;
-    if (work[9] == 0) {
+    work = SELF(Actor);
+    work->timer--;
+    if (work->timer == 0) {
         SELF(Actor)->header.mode = 2;
     }
     if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {

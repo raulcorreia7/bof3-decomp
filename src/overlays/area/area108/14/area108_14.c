@@ -9,12 +9,12 @@ MATCH void Area_ZombieDragonShardsRun(void) {
 
 /* func_801F2C88 */
 MATCH void Area_ZombieDragonShardsStart(void) {
-    u8* work;
+    Actor* work;
 
     Area_ZombieDragonInitShards();
     Area_ZombieDragonSplitModel();
-    work = SELF(u8);
-    work[1] += 1;
+    work = SELF(Actor);
+    work->header.mode += 1;
 }
 
 /* func_801F2CC8 */
@@ -67,7 +67,7 @@ MATCH void Area_ZombieDragonDrawShard(void* sprite) {
 MATCH void func_801F2F1C(AreaSprite* work) {
     volatile Actor* scratch;
 
-    scratch        = SP_REF(volatile Actor*, 0x44u);
+    scratch        = SELF(Actor);
     work->origin.x = scratch->pos.x.fixed;
     work->origin.y = scratch->pos.y.fixed;
     work->origin.z = scratch->pos.z.fixed;

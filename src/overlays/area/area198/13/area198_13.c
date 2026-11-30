@@ -20,7 +20,7 @@ MATCH void Area_MyriaFightFadeWait(void) {
 
     flag = g_ScriptVars[0];
     if (flag == 0xDu) {
-        scratch    = SP_REF(volatile u8*, 0x44u);
+        scratch    = SELF(u8);
         scratch[2] = (scratch[2] + 1u);
     }
 }

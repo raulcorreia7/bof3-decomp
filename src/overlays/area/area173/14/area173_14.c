@@ -479,9 +479,9 @@ MATCH void Area_Update(void) {
         prim = (POLY_FT4*)g_GfxPrimCursor;
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
-        bias = FAKE_VOLATILE(u8, D_801F4ED4[AREA_ROW_SCALE_OFFSET + i]); /* FAKE: retail loads the scale unsigned and sign-extends it apart; the volatile read keeps the two steps. */
+        bias                      = D_801F4ED4[AREA_ROW_SCALE_OFFSET + i];
         g_ScratchPadVectors[0].vx = g_ScratchPadVectors[2].vx = ((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x7F) << 7) + (s16)(SELF(Actor)->screen_y * bias + 0x40);
-        bias = FAKE_VOLATILE(u8, D_801F4ED4[AREA_ROW_SCALE_OFFSET + i]); /* FAKE: retail loads the scale unsigned and sign-extends it apart; the volatile read keeps the two steps. */
+        bias                                                  = D_801F4ED4[AREA_ROW_SCALE_OFFSET + i];
         g_ScratchPadVectors[1].vx = g_ScratchPadVectors[3].vx = ((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80) << 7) + (s16)(SELF(Actor)->screen_y * bias - 0x40);
         x                                                     = (g_ScratchPadVectors[0].vx + 0x4000) << 9;
         y                                                     = (g_ScratchPadVectors[0].vy + 0x4000) << 9;

@@ -682,13 +682,13 @@ MATCH void Fishing_LureFly(void) {
     target_y  = work_a->cursor_10;
     if (current_y == target_y) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
-        work_b                    = SELF(FishingState);
-        work_b->timer             = 0;
-        work_c                    = SELF(FishingState);
-        FIELD(s32, work_b, 0x3Cu) = 0;
-        work_b->bounce_speed      = 0;
-        work_b->bounce_accel      = 0;
-        work_c->step_index        = 0;
+        work_b               = SELF(FishingState);
+        work_b->timer        = 0;
+        work_c               = SELF(FishingState);
+        work_b->bounce       = 0;
+        work_b->bounce_speed = 0;
+        work_b->bounce_accel = 0;
+        work_c->step_index   = 0;
         if (g_AreaCameraMoving == 0) {
             work_c                = SELF(FishingState);
             g_AreaCameraSpeed     = 0;
@@ -1013,7 +1013,7 @@ MATCH void Fishing_ReelGaugeUpdate(void) {
     } else {
         work->timer = 0;
     }
-    LOH(SELF(FishingState)->origin_y) += SELF(FishingState)->cursor_10;
+    SELF(FishingState)->origin_y += SELF(FishingState)->cursor_10;
     gauge  = SELF(FishingState);
     cursor = gauge->origin_y;
     if (cursor < g_FishingRodRow->reel_cursor_size * 4 - 36) {
@@ -3471,7 +3471,7 @@ MATCH void func_801D934C(u16 x, u16 y, u16 width, u16 height) {
     u8       green;
     u8       blue;
 
-    style          = MEM(s8, &g_WindowStyle);
+    style          = (s8)g_WindowStyle;
     palette_offset = (style << 6) | 0x20;
     color          = MEM(u16, AREA_PALETTE_ARENA_33A00 + 8u + palette_offset);
     red            = PSX_COLOR_R(color) << 3;
@@ -3536,7 +3536,7 @@ MATCH void func_801D95C4(u16 x, u16 y, u16 w, u16 h, u8 shade) {
     u8       green;
     u8       blue;
 
-    style          = MEM(s8, &g_WindowStyle);
+    style          = (s8)g_WindowStyle;
     palette_offset = (style << 6) | 0x20;
     color          = MEM(u16, AREA_PALETTE_ARENA_33A00 + 8u + palette_offset);
     red            = PSX_COLOR_R(color) << 3;
@@ -3760,7 +3760,7 @@ MATCH void Fishing_ReadyWait(void) {
     u8* scratch;
 
     if (g_SpawnedActors[3].header.mode == 6) {
-        scratch = (u8*)SP_REF(volatile u8*, 0x44u);
+        scratch = SELF(u8);
         scratch[3]++;
     }
 }
@@ -6496,7 +6496,7 @@ MATCH void func_801E01DC(void) {
  * >= 10. */
 MATCH void func_801E023C(void) {
     if (D_80145E93[0] >= 10u) {
-        *SP_REF(volatile u8*, 0x44u) = 0u;
+        *SELF(u8) = 0u;
     }
 }
 

@@ -527,7 +527,7 @@ MATCH void func_801DFCB4(void) {
     if (!(g_Game.current->u.turn.damage_flags.value & BATTLER_DAMAGE_ROW_PRESENT)) {
         switch (LOBU(g_Battle.action_type)) {
             case BATTLE_ACTION_ITEM:
-                if (!(Item_GetFlags(LOHU(g_Battle.action_id) >> 8, LOHU(g_Battle.action_id) & BYTE_MASK) & ITEM_TARGET_ENEMY_DEFAULT)) {
+                if (!(Item_GetFlags(g_Battle.action_id >> 8, g_Battle.action_id & BYTE_MASK) & ITEM_TARGET_ENEMY_DEFAULT)) {
                     Battle_PartyRequestFacingAnim();
                 }
                 break;

@@ -222,7 +222,7 @@ MATCH void func_800C2244(void) {
 
 MATCH void func_800C227C(void) {
     if (g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) {
-        if (LOHU(g_Battle.action_id) == ABILITY_HOLOCAUST) {
+        if (g_Battle.action_id == ABILITY_HOLOCAUST) {
             SELF(PartyMember)->param.unk_0B = 1;
             g_Battle.unk_DE                 = 8;
             SELF(PartyMember)->header.step  = 3;

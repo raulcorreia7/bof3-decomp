@@ -206,8 +206,8 @@ MATCH void func_801F4508(void) {
 
     slot = Actor_FindFreeField();
     if (slot != GAME_NONE) {
-        g_Actors[slot].header.flags = ACTOR_FLAG_IN_USE;
-        SP_REF(u16, 0)              = slot;
+        g_Actors[slot].header.flags  = ACTOR_FLAG_IN_USE;
+        g_ScratchPad.cells.halves[0] = slot;
         Actor_SpawnPartyFromRecord(D_801F4DFC);
         Script_Begin(3, 0);
     }
@@ -266,8 +266,8 @@ MATCH void func_801F4764(void) {
 
     slot = Actor_FindFreeField();
     if (slot != GAME_NONE) {
-        g_Actors[slot].header.flags = 1;
-        SP_REF(u16, 0x00)           = slot;
+        g_Actors[slot].header.flags  = 1;
+        g_ScratchPad.cells.halves[0] = slot;
         Actor_SpawnFromRecord(D_801F4E50);
     }
 }

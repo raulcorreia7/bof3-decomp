@@ -113,7 +113,7 @@ MATCH void Battle_DrawFadeTile(s16 x, s16 y, u8 size_index) {
     setXY0(tile, x, y);
     *(u16*)&tile->w = D_801EAE50[size_index * 2];
     *(u16*)&tile->h = D_801EAE52[size_index * 2];
-    setRGB0(tile, SP_REF(u8, 0), SP_REF(u8, 1), SP_REF(u8, 2));
+    setRGB0(tile, g_ScratchPad.cells.bytes[0], g_ScratchPad.cells.bytes[1], g_ScratchPad.cells.bytes[2]);
     PSX_SET_SEMI_TRANSPARENT(tile);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }

@@ -176,7 +176,7 @@ MATCH void Battle_TurnsStep4(void) {
 MATCH void func_801D4850(void) {
     u32 clr;
 
-    if (((LOBU(g_Battle.action_type)) != BATTLE_ACTION_ABILITY) || ((LOHU(g_Battle.action_id)) != ABILITY_FOCUS)) {
+    if (((LOBU(g_Battle.action_type)) != BATTLE_ACTION_ABILITY) || (g_Battle.action_id != ABILITY_FOCUS)) {
         if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
             {
                 u32 flags = BATTLE_ACTIVE_PARTY.u.turn.action_flags.value & BATTLER_ACTION_POWER_BOOST;
@@ -204,7 +204,7 @@ MATCH void func_801D4850(void) {
         }
     }
 
-    if (((LOBU(g_Battle.action_type)) != BATTLE_ACTION_ABILITY) || ((LOHU(g_Battle.action_id)) != ABILITY_MEDITATION)) {
+    if (((LOBU(g_Battle.action_type)) != BATTLE_ACTION_ABILITY) || (g_Battle.action_id != ABILITY_MEDITATION)) {
         if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
             {
                 u32 flags = BATTLE_ACTIVE_PARTY.u.turn.action_flags.value & BATTLER_ACTION_MEDITATION;

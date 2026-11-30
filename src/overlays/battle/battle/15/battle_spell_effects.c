@@ -575,7 +575,7 @@ MATCH void func_8009FA20(void) {
         value                      = g_BattleEnemyBattlers[enemy_index].stats.power;
         g_BattleCalcStats[1].power = value;
     }
-    LOHU(g_BattleCalcStats[1].power)  = LOHU(g_BattleCalcStats[1].power) * 80 / 100;
+    g_BattleCalcStats[1].power        = g_BattleCalcStats[1].power * 80 / 100;
     battler_index                     = g_Battle.active_battler;
     selection_type                    = g_Battle.target;
     res                               = Battle_CalcDamage(battler_index, selection_type, BATTLE_ELEMENT_FROM_WEAPON);
@@ -699,7 +699,7 @@ MATCH void Battle_UseAngler(void) {
     s16         value;
 
     g_Battle.action_type                                      = BATTLE_ACTION_ABILITY;
-    MEM(u16, 0x801463C0u)                                     = 0x66;
+    g_Battle.action_id                                        = 0x66;
     value                                                     = Battle_RollActionDamage(g_Battle.active_battler, g_Battle.target, D_801CAF13, 0);
     ((volatile BattleTurn*)g_Battle.target_record)->hp_change = value;
     record                                                    = g_Battle.target_record;

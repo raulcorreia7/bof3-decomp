@@ -15,7 +15,7 @@ MATCH void func_801F2C48(void) {
         g_AreaSceneMode = 1;
         func_80196070();
     } else {
-        width                               = MEM_PTR(u8, 0x80104000u);
+        width                               = &AREA_MAP_BUNDLE->width;
         g_AreaCellCodes[*width * 60 + 0x45] = 0x10;
         g_AreaCellCodes[*width * 60 + 0x46] = 0x10;
         func_801F2F3C(-0x100, 0x80);
@@ -40,7 +40,7 @@ MATCH void func_801F2DF4(void) {
     func_801F2F3C(SELF(Actor)->pos.z.fixed, 0x80);
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer == 0) {
-        width                               = MEM_PTR(u8, 0x80104000u);
+        width                               = &AREA_MAP_BUNDLE->width;
         g_AreaCellCodes[*width * 60 + 0x45] = 0;
         g_AreaCellCodes[*width * 60 + 0x46] = 0;
         SELF(Actor)->header.step += 1;

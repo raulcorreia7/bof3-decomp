@@ -95,7 +95,7 @@ MATCH u8 func_801DD448(void) {
     if (HAS_STATUS(*work, 0x4864u)) {
         return 0u;
     }
-    if ((LOBU(g_Battle.action_type) == BATTLE_ACTION_ABILITY) && (LOHU(g_Battle.action_id) == ABILITY_TIMED_BLOW)) {
+    if ((LOBU(g_Battle.action_type) == BATTLE_ACTION_ABILITY) && (g_Battle.action_id == ABILITY_TIMED_BLOW)) {
         return 0u;
     }
 

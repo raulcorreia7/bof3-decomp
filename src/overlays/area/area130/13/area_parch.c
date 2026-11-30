@@ -141,12 +141,12 @@ MATCH void Area_ParchSpawnType3AtMember1(void) {
 
 /* func_801F3870 */
 MATCH void Area_ParchSpawnType3AtMember2(void) {
-    u8* work;
-    u8  index;
-    s16 y;
-    s16 x;
-    u8  selection;
-    s32 result;
+    Actor* work;
+    u8     index;
+    s16    y;
+    s16    x;
+    u8     selection;
+    s32    result;
 
     SELF_SET(&D_80146110);
     index     = D_80144F5C;
@@ -155,8 +155,8 @@ MATCH void Area_ParchSpawnType3AtMember2(void) {
     selection = D_801F3ED8[0x28u + index];
     result    = Actor_ClaimSlot(3, 0, selection, x, y);
     if ((u8)result != GAME_NONE) {
-        work      = SELF(u8);
-        work[0xB] = result;
+        work               = SELF(Actor);
+        work->param.unk_0B = result;
     }
 }
 
@@ -178,12 +178,12 @@ MATCH void Area_ParchSpawnEffect78(void) {
 
 /* func_801F397C */
 MATCH void Area_ParchSpawnType1AtMember1(void) {
-    u8* work;
-    u8  index;
-    s16 y;
-    s16 x;
-    u8  selection;
-    s32 result;
+    Actor* work;
+    u8     index;
+    s16    y;
+    s16    x;
+    u8     selection;
+    s32    result;
 
     SELF_SET(&D_80145FD0);
     index     = D_80144F5B;
@@ -192,19 +192,19 @@ MATCH void Area_ParchSpawnType1AtMember1(void) {
     selection = D_801F3ED8[0x28u + index];
     result    = Actor_ClaimSlot(1, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work      = SELF(u8);
-        work[0xB] = result;
+        work               = SELF(Actor);
+        work->param.unk_0B = result;
     }
 }
 
 /* func_801F39FC */
 MATCH void Area_ParchSpawnType1AtMember2(void) {
-    u8* work;
-    u8  index;
-    s16 y;
-    s16 x;
-    u8  selection;
-    s32 result;
+    Actor* work;
+    u8     index;
+    s16    y;
+    s16    x;
+    u8     selection;
+    s32    result;
 
     SELF_SET(&D_80146110);
     index     = D_80144F5C;
@@ -213,19 +213,19 @@ MATCH void Area_ParchSpawnType1AtMember2(void) {
     selection = D_801F3ED8[0x28u + index];
     result    = Actor_ClaimSlot(1, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work      = SELF(u8);
-        work[0xB] = result;
+        work               = SELF(Actor);
+        work->param.unk_0B = result;
     }
 }
 
 /* func_801F3A7C */
 MATCH void Area_ParchSpawnType4AtMember1(void) {
-    u8* work;
-    u8  index;
-    s16 y;
-    s16 x;
-    u8  selection;
-    s32 result;
+    Actor* work;
+    u8     index;
+    s16    y;
+    s16    x;
+    u8     selection;
+    s32    result;
 
     SELF_SET(&D_80145FD0);
     index     = D_80144F5B;
@@ -234,19 +234,19 @@ MATCH void Area_ParchSpawnType4AtMember1(void) {
     selection = D_801F3ED8[0x34u + index];
     result    = Actor_ClaimSlot(4, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work      = SELF(u8);
-        work[0xB] = result;
+        work               = SELF(Actor);
+        work->param.unk_0B = result;
     }
 }
 
 /* func_801F3AFC */
 MATCH void Area_ParchSpawnType4AtMember2(void) {
-    u8* work;
-    u8  index;
-    s16 y;
-    s16 x;
-    u8  selection;
-    s32 result;
+    Actor* work;
+    u8     index;
+    s16    y;
+    s16    x;
+    u8     selection;
+    s32    result;
 
     SELF_SET(&D_80146110);
     index     = D_80144F5C;
@@ -255,19 +255,19 @@ MATCH void Area_ParchSpawnType4AtMember2(void) {
     selection = D_801F3ED8[0x34u + index];
     result    = Actor_ClaimSlot(4, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work      = SELF(u8);
-        work[0xB] = result;
+        work               = SELF(Actor);
+        work->param.unk_0B = result;
     }
 }
 
 /* func_801F3B7C */
 MATCH void Area_ParchSpawnType5AtMember1(void) {
-    u8* work;
-    u8  index;
-    s16 y;
-    s16 x;
-    u8  selection;
-    s32 result;
+    Actor* work;
+    u8     index;
+    s16    y;
+    s16    x;
+    u8     selection;
+    s32    result;
 
     SELF_SET(&D_80145FD0);
     index     = D_80144F5B;
@@ -276,19 +276,19 @@ MATCH void Area_ParchSpawnType5AtMember1(void) {
     selection = D_801F3ED8[0x34u + index];
     result    = Actor_ClaimSlot(5, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work      = SELF(u8);
-        work[0xB] = result;
+        work               = SELF(Actor);
+        work->param.unk_0B = result;
     }
 }
 
 /* func_801F3BFC */
 MATCH void Area_ParchSpawnType5AtMember2(void) {
-    u8* work;
-    u8  index;
-    s16 y;
-    s16 x;
-    u8  selection;
-    s32 result;
+    Actor* work;
+    u8     index;
+    s16    y;
+    s16    x;
+    u8     selection;
+    s32    result;
 
     SELF_SET(&D_80146110);
     index     = D_80144F5C;
@@ -297,8 +297,8 @@ MATCH void Area_ParchSpawnType5AtMember2(void) {
     selection = D_801F3ED8[0x34u + index];
     result    = Actor_ClaimSlot(5, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work      = SELF(u8);
-        work[0xB] = result;
+        work               = SELF(Actor);
+        work->param.unk_0B = result;
     }
 }
 

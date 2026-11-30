@@ -298,7 +298,7 @@ MATCH void Battle_TurnsStep2Sub1(void) {
     }
 
     if (LOBU(g_Battle.action_type) == BATTLE_ACTION_ABILITY) {
-        entry_index = g_BattleActionSelection[LOHU(g_Battle.action_id)];
+        entry_index = g_BattleActionSelection[g_Battle.action_id];
         /* mode 4 shares the stream-entry test below */
         goto check_entry;
     }

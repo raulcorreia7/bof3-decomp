@@ -194,7 +194,7 @@ MATCH void Battle_FailEscape(void) {
         g_BattleSubStep = 0;
         g_BattleUIStep  = 0;
         g_BattleUIState = 0;
-        LOHU(g_Battle.flags) |= 8;
+        g_Battle.flags |= 8;
     }
 }
 

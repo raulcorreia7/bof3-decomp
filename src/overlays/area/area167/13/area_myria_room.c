@@ -472,7 +472,7 @@ MATCH void func_801F4494(void) {
             }
             break;
         case 32:
-            countdown = &LOHU(D_801448EE);
+            countdown = &D_801448EE;
             if (--*countdown == 0) {
                 Game_ClearScriptActive();
                 /* FAKE: retail reaches g_SceneEventFlags as the countdown halfword plus 0x31D. */

@@ -798,13 +798,13 @@ MATCH void func_801F89F0(void) {
     SceneEffect* update_work;
     SceneEffect* setup_work;
 
-    setup_work                    = SELF(SceneEffect);
-    setup_work->pos.x             = g_PartyActors[0].pos.x.fixed;
-    setup_work->pos.y             = g_AreaFocus.y.fixed;
-    FIELD(s32, setup_work, 0x3Cu) = g_PartyActors[0].pos.z.fixed;
-    setup_work->angle.x           = g_PartyActors[0].angle.x;
-    setup_work->angle.y           = g_PartyActors[0].angle.y;
-    setup_work->angle.z           = g_PartyActors[0].angle.z;
+    setup_work          = SELF(SceneEffect);
+    setup_work->pos.x   = g_PartyActors[0].pos.x.fixed;
+    setup_work->pos.y   = g_AreaFocus.y.fixed;
+    setup_work->pos.z   = g_PartyActors[0].pos.z.fixed;
+    setup_work->angle.x = g_PartyActors[0].angle.x;
+    setup_work->angle.y = g_PartyActors[0].angle.y;
+    setup_work->angle.z = g_PartyActors[0].angle.z;
     func_801AC1DC(deltas, FIELD(u8, setup_work, 0x1Cu));
     update_work                     = SELF(SceneEffect);
     update_work->pos.x              = (update_work->pos.x + deltas[0]);
@@ -829,10 +829,10 @@ MATCH void func_801F8AB8(void) {
     point[2] = work->pos.z.fixed;
     Camera_ProjectPoint(point, screen);
 
-    current                               = SELF(SceneEffect);
-    FAKE_VOLATILE(u16, current->origin.x) = (u16)screen->vx;
-    current->origin.y                     = SP_REF(u16, 0x36u);
-    shade                                 = *(s8*)&current->color.r;
+    current           = SELF(SceneEffect);
+    current->origin.x = (u16)screen->vx;
+    current->origin.y = (u16)screen->vy;
+    shade             = *(s8*)&current->color.r;
 
     if (shade != 0) {
         current->color.r = shade - 4;

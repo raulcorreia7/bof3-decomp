@@ -8,10 +8,10 @@ MATCH s32 Area_DragnierPanesRun(void) {
 }
 
 MATCH void func_801F2C48(void) {
-    u8* work;
+    Actor* work;
 
-    work            = SELF(u8);
-    work[6]         = g_AreaDrawFlags;
+    work            = SELF(Actor);
+    work->unk_06    = g_AreaDrawFlags;
     g_AreaDrawFlags = AREA_DRAW_SORTED_RECORDS | 0x2 | AREA_DRAW_APPEND_ACTOR_PRIMITIVES | AREA_DRAW_APPEND_AREA_PRIMITIVES;
     func_801F2E18();
     D_801F4960 = 0;
@@ -33,11 +33,11 @@ MATCH void func_801F2CFC(void) {
 }
 
 MATCH void func_801F2D44(void) {
-    u8* work;
+    Actor* work;
 
-    work            = SELF(u8);
-    g_AreaDrawFlags = work[6];
-    work[1] += 1;
+    work            = SELF(Actor);
+    g_AreaDrawFlags = work->unk_06;
+    work->header.mode += 1;
 }
 
 /* func_801F2D70 */

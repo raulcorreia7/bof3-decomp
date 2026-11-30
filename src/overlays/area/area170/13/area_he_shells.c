@@ -281,14 +281,14 @@ MATCH void func_801F4B58(void) {
             }
             break;
         case 43:
-            countdown = &LOHU(D_801448EE);
+            countdown = &D_801448EE;
             if (--*countdown == 0) {
                 *countdown             = 0x1E;
                 g_SceneEventState.step = 0x2C;
             }
             break;
         case 44:
-            countdown = &LOHU(D_801448EE);
+            countdown = &D_801448EE;
             if (--*countdown == 0) {
                 g_AreaCameraSpeed           = g_RouteSpeedScale[3] << 3;
                 g_AreaScrollTargetX         = g_Game.members[0].pos.x.fixed;
@@ -326,10 +326,10 @@ MATCH void func_801F4B58(void) {
                 u16* input;
                 u16  held;
 
-                input           = &g_PadStates[0].held;
-                held            = *input;
-                SP_REF(u16, 0u) = held;
-                *input          = held & 0xFFF;
+                input                        = &g_PadStates[0].held;
+                held                         = *input;
+                g_ScratchPad.cells.halves[0] = held;
+                *input                       = held & 0xFFF;
                 *input |= D_801F64B8[held >> 12] << 12;
             }
             break;

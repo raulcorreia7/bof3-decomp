@@ -261,12 +261,12 @@ MATCH void func_801F3AD0(void) {
 
 /* func_801F3DA8 */
 MATCH void Actor_SlideScreenOffBottom(void) {
-    u8* work;
+    Actor* work;
 
-    work                   = SELF(u8);
-    FIELD(u16, work, 0x30) = (FIELD(u16, work, 0x30) - 0x20);
-    if ((s16)FIELD(u16, work, 0x30) < -0xFF) {
-        work[2]++;
+    work           = SELF(Actor);
+    work->screen_y = work->screen_y - 0x20;
+    if (work->screen_y < -0xFF) {
+        work->header.step++;
     }
     Area_Update();
 }

@@ -77,7 +77,7 @@ ASSERT_SIZE(ScanBar, 6);
 static inline void Scene_AdvanceActorStep(void) {
     Actor* actor;
 
-    actor              = SP_REF(Actor*, 0x44);
+    actor              = SELF(Actor);
     actor->header.step = (u8)(actor->header.step + 1);
 }
 
@@ -85,7 +85,7 @@ static inline void Scene_AdvanceActorStep(void) {
 static inline void Scene_AdvanceActorMode(void) {
     Actor* actor;
 
-    actor              = SP_REF(Actor*, 0x44);
+    actor              = SELF(Actor);
     actor->header.mode = (u8)(actor->header.mode + 1);
 }
 
@@ -120,22 +120,21 @@ void Scene_ClearScanBars(void);
 void Area_ClearWorkColumn(void);
 
 /* Scene dispatch table indexed by the mode byte at D_80146872. */
-extern s8 D_80146872;
+extern s8     D_80146872;
 /* Prototypes the images of this group share. */
-void      func_801D16DC(void);
-void      func_801F7180();
-void      func_801F78CC();
-s32       func_801F8398();
-s32       func_801F83A0();
-void      func_801F845C();
-void      func_801F8530();
-void      func_801F9BD4();
-void      func_801F9BDC();
-void      GFX_PaletteCopyCapped(u32);
-void      func_801FC810();
-s32       func_801FC8F4();
-
+void          func_801D16DC(void);
+void          func_801F7180();
+void          func_801F78CC();
 FallingSpark* func_801F8394(void);
+s32           func_801F8398();
+s32           func_801F83A0();
+void          func_801F845C();
+void          func_801F8530();
+void          func_801F9BD4();
+void          func_801F9BDC();
+void          GFX_PaletteCopyCapped(u32);
+void          func_801FC810();
+s32           func_801FC8F4();
 
 /* The two dispatch tables the scenario step code indexes. */
 extern SceneActorCallback g_SceneActorDispatch[];

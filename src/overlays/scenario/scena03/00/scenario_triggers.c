@@ -517,7 +517,7 @@ MATCH s32 func_801FC6C4(void) {
 /* func_801FC704 */
 MATCH s8 Scene_Scenario3TestStepTrigger(s32 entry_x, s32 entry_y) {
     /* kept: the LOHU halfword compare matches retail; the plain u16 lvalue adds four bytes. */
-    switch (LOHU(g_GameAreaId)) {
+    switch (g_GameAreaId) {
         case AREA_ID_WYNDIA_LOWER:
             return Scene_WyndiaLowerBeginAtStep5(entry_x, entry_y);
         case AREA_ID_WYNDIA_CASTLE_BASEMENT:
@@ -669,7 +669,7 @@ MATCH s8 func_801FCB4C(s32 entry_x, s32 entry_y) {
 
 /* func_801FCCDC */
 MATCH s8 Scene_Scenario3TestArriveTrigger(s32 x, s32 y) {
-    if (MEM(u16, GAME_AREA_ID_ADDR) == AREA_ID_MOUNT_BOUMORE_SECOND) {
+    if (g_GameAreaId == AREA_ID_MOUNT_BOUMORE_SECOND) {
         return func_801FCD1C(x, y);
     }
     return 0;

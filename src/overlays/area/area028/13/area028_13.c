@@ -96,14 +96,14 @@ MATCH s32 Area_RunMode(void) {
 }
 
 MATCH void func_801F2C48(void) {
-    u8* work;
+    Actor* work;
 
     Area_ClearRingSlots();
 
-    work = SELF(u8);
+    work = SELF(Actor);
 
-    work[1] += 1u;
-    FIELD(u16, work, 0x2Eu) = 0;
+    work->header.mode += 1u;
+    work->screen_x = 0;
 }
 
 MATCH void func_801F2C80(void) {

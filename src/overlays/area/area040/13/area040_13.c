@@ -5,7 +5,7 @@
 MATCH s32 Area_SpawnActorFromRecord(void) {
     s16 slot;
 
-    slot = SP_REF(s16, 0x0u) = Actor_FindFreeField();
+    slot = g_ScratchPad.cells.halves[0] = Actor_FindFreeField();
     if (slot != GAME_NONE) {
         Actor_SpawnFromRecord(D_801F4970);
     } else {

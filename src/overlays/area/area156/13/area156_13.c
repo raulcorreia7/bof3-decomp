@@ -17,8 +17,8 @@ MATCH void WorldMap_WaveCells(void) {
     s32 angle_1;
 
     offset_x            = 0;
-    map_height          = MEM_PTR(u8, MAP_BUNDLE_BASE + 1);
-    map_width           = MEM_PTR(u8, MAP_BUNDLE_BASE);
+    map_height          = &AREA_MAP_BUNDLE->height;
+    map_width           = &AREA_MAP_BUNDLE->width;
     g_AreaCameraOffsetZ = 0x5DC;
     angle_1             = 0x180;
     angle_0             = 0;
