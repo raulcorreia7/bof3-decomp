@@ -118,6 +118,9 @@ MATCH void Battle_DrawFadeTile(s16 x, s16 y, u8 size_index) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }
 
+/* Corner `i` of the shape at byte offset shape_index; the offset stays a byte count, a typed index keeps the ordinary code layout. */
+#define PANEL_CORNER(i) (((BattlePanelCorner*)((u8*)&g_BattlePanelShapes + shape_index))[i])
+
 MATCH void Battle_DrawPanelShape(s16 x, s16 y, s32 shape_index, s32 shade) {
     POLY_F4* prim;
     s8*      selector;
@@ -125,9 +128,8 @@ MATCH void Battle_DrawPanelShape(s16 x, s16 y, s32 shape_index, s32 shade) {
     prim = GFX_CURSOR(POLY_F4);
     SetPolyF4(prim);
     shape_index = (shape_index & BYTE_MASK) * 0x10;
-    setXY4(prim, x + *(s16*)((u8*)&D_801EAD30 + shape_index), y + *(s16*)((u8*)&D_801EAD30 + shape_index + 2), x + *(s16*)((u8*)&D_801EAD30 + shape_index + 4),
-           y + *(s16*)((u8*)&D_801EAD30 + shape_index + 6), x + *(s16*)((u8*)&D_801EAD30 + shape_index + 8), y + *(s16*)((u8*)&D_801EAD30 + shape_index + 0xA),
-           x + *(s16*)((u8*)&D_801EAD30 + shape_index + 0xC), y + *(s16*)((u8*)&D_801EAD30 + shape_index + 0xE));
+    setXY4(prim, x + PANEL_CORNER(0).x, y + PANEL_CORNER(0).y, x + PANEL_CORNER(1).x, y + PANEL_CORNER(1).y, x + PANEL_CORNER(2).x, y + PANEL_CORNER(2).y, x + PANEL_CORNER(3).x,
+           y + PANEL_CORNER(3).y);
     shade &= BYTE_MASK;
     selector = &g_WindowStyle;
     /* A halfword read: the palette entry's low five bits are one channel. */
