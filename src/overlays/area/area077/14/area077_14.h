@@ -26,7 +26,7 @@ extern u8       D_800E5502;
 extern u8       D_80144EB8[];
 extern WorldPos D_80146954;
 
-/* One of the 64 slots at AREA_WORK, 0x34 bytes each: the trail centre, its two
+/* One of the 64 slots of AreaLighthouseTrailWork, 0x34 bytes each: the trail centre, its two
  * ribbon edges and the rotation angle. */
 typedef struct AreaSlot {
     Vec3S32 pos;      /* 0x00 - the trail centre */
@@ -38,7 +38,21 @@ typedef struct AreaSlot {
 
 ASSERT_SIZE(AreaSlot, 0x34);
 
-#define AREA_SLOT_COUNT 64
+#define AREA_SLOT_COUNT       64
+
+/* The lighthouse trace: Pos2 points from the base (the draw takes 72; the shift moves 36 and the start clears 32). */
+#define AREA_LIGHTHOUSE_TRACE AREA_WORK_AS(Pos2)
+
+/* The lighthouse trail: its 64 slots (0xD00 bytes), then the scatter's 32 spin triangles. */
+typedef struct AreaLighthouseTrailWork {
+    AreaSlot   slots[AREA_SLOT_COUNT]; /* 0x000 */
+    u8         pad_D00[4];
+    SpinEffect spins[32]; /* 0xD04 */
+} AreaLighthouseTrailWork;
+
+ASSERT_OFFSET(AreaLighthouseTrailWork, spins, 0xD04);
+
+#define AREA_LIGHTHOUSE_TRAIL AREA_WORK_AS(AreaLighthouseTrailWork)
 
 extern u8  D_801F6250[];
 extern u8  D_801F6278[];
