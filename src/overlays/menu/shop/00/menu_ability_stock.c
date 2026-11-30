@@ -1,0 +1,234 @@
+/* The ability stock: its list screen and the sort by cost. */
+#include "shop_00.h"
+
+/* Draws the ability stock panel. */
+MATCH void func_801E112C(MenuPanelTask* task) {
+    u8       row_offset;
+    u8       count;
+    u8       offset;
+    u8       shade;
+    u8       i;
+    u16      y;
+    s32      mask;
+    s32      level;
+    s32      title_x;
+    u8*      types;
+    Ability* ability;
+
+    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_WINDOW_HEIGHT, 0, CHARACTER_BLOCK->window_style);
+    /* The ability stock begins 0xB1A bytes past the window style the panel block opens with. */
+    types = MEM_PTR(u8, CHARACTER_BLOCK) + 0xB1A + (UI_ScrollList(&task->unk_0A, &row_offset, &count, MEM_PTR(u8, &task->flags)) & BYTE_MASK);
+    y     = task->pos.vy + (s8)row_offset;
+    for (i = 0; i < count + 9; i++) {
+        if (*types != 0) {
+            ability = (Ability*)&g_Abilities[*types];
+            mask    = ((u32)task->flags >> 4) ^ 0xF;
+            mask    = (mask != 0) ? -1 : 0;
+            offset  = count & mask;
+            level   = Char_AbilityGetElement(*types);
+            shade   = (task->unk_0A + i == task->unk_0C + offset) * 2;
+            if (task->unk_0A + i == task->unk_0B + offset || task->unk_0A + i == task->unk_0C + offset) {
+                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), UI_TEXT_DIM, level, ability, ability->cost, 1);
+                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x18), shade, level, ability, ability->cost, 0);
+            } else {
+                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), 0, level, ability, ability->cost, 0);
+            }
+        }
+        types++;
+        y += 13;
+    }
+    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_TOP_HEIGHT, task->unk_09, CHARACTER_BLOCK->window_style);
+    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 146) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_BOTTOM_HEIGHT, task->unk_09, CHARACTER_BLOCK->window_style);
+    title_x = (Game_ReadCommand(D_801E5D1C) & BYTE_MASK) * 4 - 0x4E;
+    UI_TextDraw((task->pos.vx - title_x), (task->pos.vy + 7), 0, MENU_LABEL_LENGTH, D_801E5D1C);
+    TEXT_Format(g_UITextFormatBuffer, D_801D0E7C, Party_CountAbilities(CHAR_INDEX_RYU, 0xFF, 0) & BYTE_MASK, 0x80);
+    UI_TextDrawGlyphString((task->pos.vx + 85), (task->pos.vy + 146), 0, g_UITextFormatBuffer);
+    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, D_801E5C78, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, D_801E5C84, UI_SPRITE_ALT_PAGE);
+    for (i = 0; i < 10; i++) {
+        UI_SpriteDraw(task->pos.vx + (i + 5) * 8, task->pos.vy, 1, UI_SPRITE_ALT_PAGE);
+    }
+    for (i = 0; i < 15; i++) {
+        UI_SpriteDraw(task->pos.vx, task->pos.vy + (i + 3) * 8, 4, UI_SPRITE_ALT_PAGE);
+    }
+    UI_SpriteDraw(task->pos.vx + 144, task->pos.vy + 24, 0x16, UI_SPRITE_ALT_PAGE);
+    for (i = 0; i < 12; i++) {
+        UI_SpriteDraw(task->pos.vx + 144, task->pos.vy + (i + 5) * 8, 0x17, UI_SPRITE_ALT_PAGE);
+    }
+    UI_SpriteDraw(task->pos.vx + 144, task->pos.vy + 136, 0x18, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(task->pos.vx, task->pos.vy + 144, 0x19, UI_SPRITE_ALT_PAGE);
+    for (i = 0; i < 9; i++) {
+        UI_SpriteDraw(task->pos.vx + (i + 1) * 8, task->pos.vy + 144, 0x1A, UI_SPRITE_ALT_PAGE);
+    }
+    UI_SpriteDraw(task->pos.vx + 80, task->pos.vy + 144, 0x1B, UI_SPRITE_ALT_PAGE);
+    for (i = 0; i < 6; i++) {
+        UI_SpriteDraw(task->pos.vx + (i + 11) * 8, task->pos.vy + 144, 0x1C, UI_SPRITE_ALT_PAGE);
+    }
+    UI_SpriteDraw(task->pos.vx + 136, task->pos.vy + 144, 0x1D, UI_SPRITE_ALT_PAGE);
+    UI_ListDrawScrollbar(D_8014546C, task->unk_0A, task->pos.vx + 0x90, task->pos.vy + 0x18, 9, 0x80, 0x74);
+}
+
+/* Draws the skill-ability list panel of one character. */
+MATCH void func_801E1710(MenuPanelTask* task) {
+    Ability* ability;
+    u8*      list;
+    u8*      record;
+    s32      level;
+    u8       shade;
+    s32      name_width;
+    u16      y;
+    u8       flags;
+    u8       n;
+
+    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 146, 160, 0, CHARACTER_BLOCK->window_style);
+    n    = 0;
+    y    = task->pos.vy;
+    list = &CHARACTER_BLOCK->records[task->unk_0A][DECOMP_OFFSETOF(Character, abilities.skill)];
+    do {
+        if (*list != 0) {
+            level   = Char_AbilityGetElement(*list);
+            shade   = (n == task->unk_0C) * 2;
+            ability = (Ability*)&g_Abilities[*list];
+            if (n == task->unk_0B || n == task->unk_0C) {
+                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), UI_TEXT_DIM, level, ability, ability->cost, 1);
+                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x18), shade, level, ability, ability->cost, 0);
+            } else {
+                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), 0, level, ability, ability->cost, 0);
+            }
+        }
+        n++;
+        y += 13;
+        list++;
+    } while (n < 10);
+    record     = g_Characters[task->unk_0A].name;
+    name_width = Game_ReadCommand(record);
+    if ((u8)name_width >= 6) {
+        name_width = 5;
+    }
+    UI_TextDraw((task->pos.vx - (u32)((u8)name_width * 6 - 72)), (task->pos.vy + 7), 0, CHARACTER_NAME_LENGTH, record);
+    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (task->flags & MENU_LIST_FLAG_TAB_2) ? D_801E5C90 : (u8*)&D_801E5C78, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun(task->pos.vx - 8, task->pos.vy, (task->flags & MENU_LIST_FLAG_TAB_1) ? D_801E5CB4 : D_801E5CA8, UI_SPRITE_ALT_PAGE);
+    flags = task->flags;
+    if (!(flags & MENU_LIST_FRAME_MASK)) {
+        task->flags = 0;
+    } else {
+        task->flags = flags - MENU_LIST_FRAME_STEP;
+    }
+    for (n = 0; n < 9; n++) {
+        UI_SpriteDraw(task->pos.vx + (n + 5) * 8, task->pos.vy, 1, UI_SPRITE_ALT_PAGE);
+    }
+    for (n = 0; n < 17; n++) {
+        UI_SpriteDraw(task->pos.vx, task->pos.vy + (n + 3) * 8, 4, UI_SPRITE_ALT_PAGE);
+    }
+    UI_SpriteDraw(task->pos.vx + 136, task->pos.vy + 24, 0x20, UI_SPRITE_ALT_PAGE);
+    for (n = 0; n < 15; n++) {
+        UI_SpriteDraw(task->pos.vx + 136, task->pos.vy + (n + 4) * 8, 0x21, UI_SPRITE_ALT_PAGE);
+    }
+    UI_SpriteDraw(task->pos.vx, task->pos.vy + 160, 5, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(task->pos.vx + 136, task->pos.vy + 152, 0x22, UI_SPRITE_ALT_PAGE);
+    for (n = 0; n < 16; n++) {
+        UI_SpriteDraw(task->pos.vx + (n + 1) * 8, task->pos.vy + 160, 6, UI_SPRITE_ALT_PAGE);
+    }
+}
+
+/* func_801E1B80 */
+MATCH void Menu_RunAbilityStockSort(s32 cursor_row) {
+    g_AbilityStockCommands[cursor_row & BYTE_MASK]();
+}
+
+MATCH void Menu_SwapBytes_801E1BB8(u8* first, u8* second) {
+    Menu_SwapEntries(first, second);
+}
+
+/* func_801E1BCC */
+MATCH void Menu_PackAbilityStock(void) {
+    u8* abilities;
+    u8  i;
+    u8  j;
+
+    for (i = 0; i < ABILITY_STOCK_SLOT_COUNT - 1; i++) {
+        abilities = D_8014546C;
+        for (j = 0; j < ABILITY_STOCK_SLOT_COUNT - 1 - i; j++) {
+            if (*abilities == 0 && *(abilities + 1) != 0) {
+                Menu_SwapBytes_801E1BB8(abilities, abilities + 1);
+            }
+            abilities++;
+        }
+    }
+}
+
+/* Indexed at each use so the symbol address rematerializes per access (no held base pointer). */
+
+/* func_801E1C88 */
+MATCH void Menu_SortAbilityStockByCostDescending(void) {
+    u8* abilities;
+    u8  i;
+    u8  j;
+    u8  cur;
+    u8  nxt;
+
+    Menu_PackAbilityStock();
+    for (i = 0; i < ABILITY_STOCK_SLOT_COUNT - 1; i++) {
+        abilities = D_8014546C;
+        for (j = 0; j < ABILITY_STOCK_SLOT_COUNT - 1 - i; j++) {
+            cur = *abilities;
+            if (cur != 0) {
+                nxt = *(abilities + 1);
+                if ((nxt != 0) && (g_Abilities[cur].cost < g_Abilities[nxt].cost)) {
+                    Menu_SwapBytes_801E1BB8(abilities, abilities + 1);
+                }
+            }
+            abilities++;
+        }
+    }
+}
+
+/* Indexed at each use so the symbol address rematerializes per access (no held base pointer). */
+
+/* func_801E1D84 */
+MATCH void Menu_SortAbilityStockByCostAscending(void) {
+    u8* abilities;
+    u8  i;
+    u8  j;
+    u8  cur;
+
+    Menu_PackAbilityStock();
+    for (i = 0; i < ABILITY_STOCK_SLOT_COUNT - 1; i++) {
+        abilities = D_8014546C;
+        for (j = 0; j < ABILITY_STOCK_SLOT_COUNT - 1 - i; j++) {
+            cur = *abilities;
+            if ((cur != 0) && (*(abilities + 1) != 0) && (g_Abilities[cur].cost > g_Abilities[*(abilities + 1)].cost)) {
+                Menu_SwapBytes_801E1BB8(abilities, abilities + 1);
+            }
+            abilities++;
+        }
+    }
+}
+
+MATCH void func_801E1E80(s16 panel_x, s16 panel_y) {
+    s16 x;
+    s16 y;
+    s16 base_x;
+    s16 base_y;
+    s32 scaled_y;
+    s32 value;
+    u8  i;
+
+    x      = panel_x;
+    y      = panel_y;
+    base_x = x;
+    base_y = y;
+
+    scaled_y = y << 16;
+    UI_WindowDraw(x + 3, y + 3, MENU_PLAY_TIME_WINDOW_WIDTH, MENU_PLAY_TIME_WINDOW_HEIGHT, 0, g_WindowStyle);
+    y += 4;
+    UI_TextDraw(x + 4, y, 0, TEXT_LENGTH_MAX, D_801E5D38);
+    value = Item_Count(ITEM_CATEGORY_ITEM, ITEM_SKILL_INK, 0);
+    TEXT_Format(g_UITextFormatBuffer, D_801D0E84, value & HALF_MASK);
+    UI_TextDrawAscii(x + 52, y, 0, g_UITextFormatBuffer);
+    UI_SpriteDrawRun(x, FIX_INT(scaled_y), D_801E5CC0, 0);
+    for (i = 0; i < 9; i++) {
+        UI_SpriteDrawRun((base_x + (i * 8)), FIX_INT(scaled_y), D_801E5CCC, 0);
+    }
+    UI_SpriteDrawRun(base_x, base_y, D_801E5CD8, 0);
+}

@@ -1,0 +1,245 @@
+/* The shop step 9 screens. */
+#include "shop_00.h"
+
+/* func_801E200C */
+MATCH void Shop_RunStep9(void) {
+    SYS_DISPATCH_BYTE(g_ShopStep9StepRoutines, g_MenuStep.sub_step);
+}
+
+/* func_801E2048 */
+MATCH void Shop_RunStep9Sub0(void) {
+    SYS_DISPATCH_BYTE(g_ShopStep9Sub0StepRoutines, g_MenuStep.state);
+}
+
+/* func_801E2084 */
+MATCH void Shop_Step9Sub0Step0(void) {
+    u8 count;
+
+    func_801E2650();
+    count      = D_80148652;
+    D_80148654 = 6;
+    D_80148652 = count + 1;
+    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+}
+
+/* func_801E20CC */
+MATCH void Shop_Step9Sub0Step1(void) {
+    volatile u8* timer;
+    u8           temp;
+    u8           count;
+
+    timer  = &D_80148654;
+    temp   = *timer - 1;
+    *timer = temp;
+    if (temp == 0) {
+        count      = D_80148651;
+        D_80148652 = 0;
+        D_80148651 = count + 1;
+    }
+}
+
+/* func_801E2114 */
+MATCH void Shop_RunStep9Sub1(void) {
+    SYS_DISPATCH_BYTE(g_ShopStep9Sub1StepRoutines, g_MenuStep.state);
+}
+
+/* func_801E2150 */
+MATCH void Shop_Step9Sub1Step0(void) {
+    s32 buttons;
+    u16 pad;
+    u8  next;
+    u8  row;
+
+    D_80148340                = 0x32;
+    g_UIPanelTasks[21].active = 1;
+    g_UIPanelTasks[8].unk_0A  = 0;
+    g_UIPanelTasks[21].pos.vx = g_UIPanelTasks[1].pos.vx + 4;
+    g_UIPanelTasks[21].pos.vy = g_UIPanelTasks[1].pos.vy + (g_UIPanelTasks[1].unk_0B - g_UIPanelTasks[1].unk_0A) * 0xD + 0x1A;
+    buttons                   = INPUT_REPEATED(g_PadStates[0].pressed, (INPUT_DIRECTIONAL | PADL1 | PADR1));
+    row                       = g_UIPanelTasks[1].unk_0B;
+    if (buttons & PADLup) {
+        if (row != 0) {
+            g_UIPanelTasks[1].unk_0B = row - 1;
+        }
+        if (g_UIPanelTasks[1].unk_0B < g_UIPanelTasks[1].unk_0A) {
+            g_UIPanelTasks[1].unk_08 = 0xF0;
+        }
+    } else if (buttons & PADLdown) {
+        if (row < 16) {
+            g_UIPanelTasks[1].unk_0B = row + 1;
+        }
+        if (g_UIPanelTasks[1].unk_0B >= g_UIPanelTasks[1].unk_0A + 9) {
+            g_UIPanelTasks[1].unk_08 = 0x10;
+        }
+    } else if (buttons & PADL1) {
+        if (g_UIPanelTasks[1].unk_0A == 0) {
+            g_UIPanelTasks[1].unk_0B = 0;
+        } else if (g_UIPanelTasks[1].unk_0A < 9) {
+            g_UIPanelTasks[1].unk_0B -= g_UIPanelTasks[1].unk_0A;
+            g_UIPanelTasks[1].unk_0A = 0;
+        } else {
+            g_UIPanelTasks[1].unk_0B -= 9;
+            g_UIPanelTasks[1].unk_0A -= 9;
+        }
+    } else if (buttons & PADR1) {
+        if (g_UIPanelTasks[1].unk_0A == 8) {
+            g_UIPanelTasks[1].unk_0B = 0x10;
+        } else {
+            next                     = row + 8;
+            g_UIPanelTasks[1].unk_0B = next - g_UIPanelTasks[1].unk_0A;
+            g_UIPanelTasks[1].unk_0A = 8;
+        }
+    }
+    if (row != g_UIPanelTasks[1].unk_0B) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
+    }
+    if (g_UIPanelTasks[1].unk_08 == 0) {
+        pad = g_PadStates[0].pressed;
+        if (pad & g_InputMasks[MENU_INPUT_CONFIRM]) {
+            if (g_UIPanelTasks[1].flags != GAME_NONE) {
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+                func_801E2724();
+                g_UIPanelTasks[1].state   = 3;
+                g_UIPanelTasks[21].active = 0;
+                D_80148654                = 8;
+                D_80148652 += 1;
+            } else {
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
+            }
+        } else if (pad & g_InputMasks[MENU_INPUT_CANCEL]) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+            g_UIPanelTasks[0].state   = 1;
+            g_UIPanelTasks[1].state   = 1;
+            g_UIPanelTasks[21].active = 0;
+            D_80148654                = 0xA;
+            D_80148652                = 0;
+            D_80148651 += 1;
+        }
+    }
+}
+
+/* func_801E2474 */
+MATCH void Shop_Step9Sub1Step1(void) {
+    u8* counter;
+    u8  count;
+
+    D_80148340               = g_UIPanelTasks[1].flags + 0x122;
+    g_UIPanelTasks[1].unk_0C = g_UIPanelTasks[1].unk_0B;
+
+    counter = &D_80148654;
+    count   = *counter;
+    if (count != 0) {
+        *counter = count - 1;
+        return;
+    }
+    if ((g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) != 0) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+        g_UIPanelTasks[1].state  = 2;
+        g_UIPanelTasks[2].state  = 1;
+        g_UIPanelTasks[3].state  = 1;
+        g_UIPanelTasks[1].unk_0C = 0x7F;
+        *counter                 = 8;
+        D_80148652++;
+    }
+}
+
+/* func_801E254C */
+MATCH void Shop_Step9Sub1Step2(void) {
+    volatile u8* timer;
+    u8           temp;
+
+    timer  = &D_80148654;
+    temp   = *timer - 1;
+    *timer = temp;
+    if (temp == 0) {
+        D_80148652 -= 2;
+    }
+}
+
+/* func_801E2590 */
+MATCH void Shop_RunStep9Sub2(void) {
+    SYS_DISPATCH_BYTE(g_ShopStep9Sub2StepRoutines, g_MenuStep.state);
+}
+
+/* func_801E25CC */
+MATCH void Shop_Step9Sub2Step0(void) {
+    volatile u8* p;
+    u8           val;
+
+    SHOP_TICK_COUNTDOWN_AND_STEP();
+}
+
+/* func_801E2610 */
+MATCH void Shop_Step9Sub2Step1(void) {
+    u8* counter = &g_MenuStep.state;
+
+    *counter += 1;
+}
+
+/* func_801E262C */
+MATCH void Shop_Step9Sub2Step2(void) {
+    g_MenuStep.step     = 1;
+    g_MenuStep.sub_step = 0;
+    g_MenuStep.state    = 0;
+}
+
+MATCH void func_801E2650(void) {
+    u8* panel;
+    s32 offset;
+
+    panel                   = (u8*)g_UIPanelTasks;
+    g_UIPanelTasks[0].panel = 7;
+    g_UIPanelTasks[0].mode  = 0;
+    g_UIPanelTasks[0].state = 2;
+    panel[0]                = 1;
+    D_80148334              = 0x14;
+    /* FAKE: retail reads D_80148336 as s16. */
+    (*(s16*)&D_80148336)    = -0x14;
+    D_80148626              = 3;
+    D_80148340              = 0;
+    D_80148625              = 7;
+    offset                  = 0x2D0;
+    panel                   = panel + 0x2F4;
+    panel[0]                = 0;
+    D_80148356              = 0xF;
+    D_80148360              = 0x7F;
+    D_80148358              = -0x64;
+    D_80148355              = 7;
+    D_80148357              = 2;
+    D_8014835F              = 0;
+    D_8014835E              = 0;
+    D_80148361              = 0;
+    D_8014835C              = 0;
+    D_8014835A              = 0x3E;
+    panel[-offset]          = 1;
+}
+
+/* File-local declarations: shop panel slot flags, type/count/source bytes and frame halfwords are not declared by this target's shop_00.h. */
+
+MATCH void func_801E2724(void) {
+    u8* flags = D_80148378;
+
+    g_UIPanelTasks[2].panel  = 7;
+    g_UIPanelTasks[2].mode   = 0x10;
+    g_UIPanelTasks[2].state  = 2;
+    D_8014837C               = BATTLE_PARTY_STRIDE;
+    D_8014837E               = 0x3F;
+    g_UIPanelTasks[2].unk_0A = g_UIPanelTasks[1].flags;
+    *flags                   = 1;
+    g_UIPanelTasks[3].mode   = 0x11;
+    g_UIPanelTasks[3].pos.vx = 0xB4;
+    g_UIPanelTasks[3].panel  = 7;
+    g_UIPanelTasks[3].state  = 2;
+    g_UIPanelTasks[3].pos.vy = 0xF0;
+    flags += 0x24;
+    *flags = 1;
+}
+
+/* File-local declaration: the panel dispatch table selected by panel-task byte 2 is owned by this translation unit. */
+
+MATCH void func_801E27BC(void) {
+    g_ShopPanelModeRoutines[g_UIPanelCurrent->mode]();
+}
