@@ -52,7 +52,7 @@ MATCH void Area_RunMode(void) {
 
 MATCH void func_801F33D4(void) {
     Area_RunStep();
-    func_801F35C0();
+    Area_RunSubStep();
 }
 
 /* func_801F33FC */
@@ -68,7 +68,8 @@ MATCH void Area_RunStep(void) {
 
 #include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
 
-MATCH void func_801F35C0(void) {
+/* func_801F35C0 */
+MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F4F90, SELF(Actor)->unk_03);
 }
 

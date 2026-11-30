@@ -58,13 +58,15 @@ MATCH void Area_DrawScreenTint(void) {
     Screen_DrawTintLayer(5, (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));
 }
 
-MATCH void func_801F2F18(void) {
+/* func_801F2F18 */
+MATCH void Area_AnswerSelectMessage(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0xFFFF, 0x68);
 }
 
 #include "overlays/area/shared/Area_SceneResumeAfterMessage.h"
 
-MATCH void func_801F2F94(void) {
+/* func_801F2F94 */
+MATCH void Area_AnswerPickRecordPair(void) {
     Actor* record;
 
     record = g_ScriptWorkRecord;
@@ -76,13 +78,15 @@ MATCH void func_801F2F94(void) {
     record->unk_1C = D_801F41D1[g_UIMessageChoice * 2];
 }
 
-MATCH void func_801F2FEC(void) {
+/* func_801F2FEC */
+MATCH void Area_AnswerSelectMessage_801F2FEC(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0xFFFF, 0x6C);
 }
 
 #include "overlays/area/shared/WorldMap_SelectEventStep.h"
 
-MATCH void func_801F3014(void) {
+/* func_801F3014 */
+MATCH void Area_RunSelectEventStep(void) {
     WorldMap_SelectEventStep();
 }
 
@@ -111,7 +115,8 @@ MATCH void func_801F3130(void) {
     g_ScenarioState.step     = 0x19;
 }
 
-MATCH void func_801F31A0(void) {
+/* func_801F31A0 */
+MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F41D0 + 0xC, SELF(Actor)->unk_04);
 }
 
@@ -323,7 +328,7 @@ MATCH u16 func_801F37AC(u8 character_id) {
     slot    = g_CharSlot[character_id];
     fatigue = g_Characters[slot].fatigue;
     if (SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 0xA) != 0) {
-        return func_801F3924(row, character_id, area, fatigue);
+        return Area_SelectIndexedEntry(row, character_id, area, fatigue);
     }
     if (fatigue < 8) {
         if (fatigue >= 5 && area < 7) {
@@ -342,7 +347,8 @@ MATCH u16 func_801F37AC(u8 character_id) {
 
 #include "overlays/area/shared/Area_IndexedEntry.h"
 
-MATCH u16 func_801F3924(s32 base, s32 character_id, s32 row, s32 mode) {
+/* func_801F3924 */
+MATCH u16 Area_SelectIndexedEntry(s32 base, s32 character_id, s32 row, s32 mode) {
     AREA_INDEXED_ENTRY(D_801F4290, D_801F4260);
 }
 

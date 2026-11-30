@@ -70,9 +70,9 @@ Callback D_801E1CD4[5] = {
 };
 Callback D_801E1CE8[4] = {
     (Callback)Area_DoNothing,
-    (Callback)func_801D0F18,
+    (Callback)Fishing_RunSubStep,
     (Callback)func_801D11C0,
-    (Callback)func_801D12C8,
+    (Callback)Fishing_RunSubStep_801D12C8,
 };
 Callback D_801E1CF8[2] = {
     (Callback)func_801D0F5C,
@@ -168,7 +168,7 @@ Callback g_FishingStepRoutines[17] = {
     (Callback)func_801D52D4,         (Callback)func_801D5398, (Callback)func_801D54F8, (Callback)func_801D5574, (Callback)func_801D56F4,
 };
 Callback D_801E1FBC[6] = {
-    (Callback)func_801D576C, (Callback)func_801D5C48, (Callback)func_801D6000, (Callback)func_801D6554, (Callback)func_801D69E8, (Callback)func_801D6EC4,
+    (Callback)Fishing_RunSubStep_801D576C, (Callback)func_801D5C48, (Callback)func_801D6000, (Callback)func_801D6554, (Callback)func_801D69E8, (Callback)func_801D6EC4,
 };
 Callback D_801E1FD4[5] = {
     (Callback)func_801D57B0, (Callback)func_801D5958, (Callback)func_801D5A48, (Callback)func_801D5B48, (Callback)func_801D5B70,

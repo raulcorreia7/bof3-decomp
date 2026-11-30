@@ -5,7 +5,8 @@
 MATCH void Area_DoNothing(void) {
 }
 
-MATCH void func_801F2C10(void) {
+/* func_801F2C10 */
+MATCH void Area_AnswerPayZenny(void) {
     s8  sel;
     u16 request;
 

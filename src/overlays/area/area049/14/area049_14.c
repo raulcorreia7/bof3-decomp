@@ -156,7 +156,8 @@ MATCH void func_801F3288(void) {
     SYS_SetFlag(g_SceneFlags, 63U);
 }
 
-MATCH void func_801F32B0(void) {
+/* func_801F32B0 */
+MATCH void Area_ClearCellCodes(void) {
     Area_CellSetCode(41, 91, 0);
     Area_CellSetCode(42, 91, 0);
     Area_CellSetCode(43, 91, 0);
@@ -165,7 +166,8 @@ MATCH void func_801F32B0(void) {
     Area_CellSetCode(43, 92, 0);
 }
 
-MATCH void func_801F3328(void) {
+/* func_801F3328 */
+MATCH void Area_SetCellCodes(void) {
     Area_CellSetCode(41, 91, 192);
     Area_CellSetCode(42, 91, 192);
     Area_CellSetCode(43, 91, 192);
@@ -204,7 +206,8 @@ MATCH void func_801F3554(void) {
     Area_ProbeParty(2, D_801F398C, 4);
 }
 
-MATCH void func_801F35D4(void) {
+/* func_801F35D4 */
+MATCH void Area_ClearCellCodes_801F35D4(void) {
     Area_CellSetCode(11, 85, 0);
     Area_CellSetCode(12, 85, 0);
 }

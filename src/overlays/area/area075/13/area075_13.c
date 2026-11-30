@@ -109,11 +109,13 @@ MATCH void func_801F319C(void) {
     Scene_StartEvent(0x1E, 0);
 }
 
-MATCH void func_801F31D0(void) {
+/* func_801F31D0 */
+MATCH void Area_MarkActorSlot(void) {
     D_801F58D1 = g_CurrentActor - g_Actors;
 }
 
-MATCH void func_801F321C(void) {
+/* func_801F321C */
+MATCH void Area_MarkActorSlot_801F321C(void) {
     D_801F58D0 = g_CurrentActor - g_Actors;
 }
 
@@ -153,7 +155,8 @@ MATCH void func_801F32FC(void) {
     g_CurrentActor = saved;
 }
 
-MATCH void func_801F33D0(void) {
+/* func_801F33D0 */
+MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F5808, SELF(Actor)->unk_04);
 }
 
@@ -191,7 +194,8 @@ MATCH void func_801F3530(void) {
     }
 }
 
-MATCH void func_801F35F4(void) {
+/* func_801F35F4 */
+MATCH void Area_RunSubStep_801F35F4(void) {
     SYS_DISPATCH_BYTE(D_801F5818, SELF(Actor)->unk_04);
 }
 
@@ -448,7 +452,8 @@ MATCH s32 func_801F3F68(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-MATCH void func_801F3FF4(void) {
+/* func_801F3FF4 */
+MATCH void Area_StartGeneFoundEvent(void) {
     Scene_StartEvent(0x2C, 0);
     g_SceneEventState.selection = 0xC;
 }

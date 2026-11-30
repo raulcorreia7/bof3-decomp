@@ -72,7 +72,8 @@ MATCH void func_801F4238(void) {
     GFX_AddPrim(4, sizeof(POLY_FT4));
 }
 
-MATCH void func_801F45BC(void) {
+/* func_801F45BC */
+MATCH void Area_RunStepGauge(void) {
     u8* work = SELF(u8);
 
     ((Callback*)D_801F6B10)[FIELD(u8, work, 0x2u)]();
@@ -83,7 +84,7 @@ MATCH void func_801F45BC(void) {
 
 /* func_801F4608 */
 MATCH void Area_TidalCavesWalkLeaderByPad(s32 input) {
-    AREA_WALK_BY_PAD(func_801F4D24, func_801F50A8, func_801F4BB0);
+    AREA_WALK_BY_PAD(func_801F4D24, Area_TestViewInput, func_801F4BB0);
 }
 
 #include "overlays/area/shared/Actor_FacingToward.h"
@@ -143,7 +144,8 @@ MATCH void Area_TidalCavesWalkLeaderStep(void) {
 
 #include "overlays/area/shared/Game_RequestMenuOnInput.h"
 
-MATCH bool func_801F50A8(void) {
+/* func_801F50A8 */
+MATCH bool Area_TestViewInput(void) {
     if ((g_Game.flags & 0x2000) != 0) {
         return 0;
     }
@@ -163,7 +165,8 @@ MATCH bool func_801F50A8(void) {
 
 #include "overlays/area/shared/Area_UpdateRunGauge.h"
 
-MATCH void func_801F53D4(void) {
+/* func_801F53D4 */
+MATCH void Area_RunMode_801F53D4(void) {
     SYS_DISPATCH_BYTE(D_801F6B18, SELF(Actor)->header.mode);
 }
 
@@ -219,7 +222,8 @@ MATCH void func_801F564C(void) {
     AREA_UPDATE_TORCH_GAUGE(!(g_ScenarioState.flags_01 & SCENARIO_STATE_SCRIPT_ACTIVE), (g_Game.members[0].timer == 0), func_801F555C, func_801F5418);
 }
 
-MATCH void func_801F5738(void) {
+/* func_801F5738 */
+MATCH void Area_FollowLeaderDraw(void) {
     SELF(Actor)->pos.x.fixed      = g_Game.members[0].pos.x.fixed;
     SELF(Actor)->pos.y.fixed      = g_Game.members[0].pos.y.fixed;
     COORD_INT(SELF(Actor)->pos.z) = COORD_INT(g_Game.members[0].pos.z);

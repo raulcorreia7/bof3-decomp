@@ -42,9 +42,10 @@ void func_801F595C(s32 value, s32 flag);
 
 void func_801F5B90(void);
 
-void func_801F5C7C(void);
+/* func_801F5C7C */
+void Area_FollowLeaderDraw_801F5C7C(void);
 
-#define AREA_TURN_SYNC func_801F5C7C
+#define AREA_TURN_SYNC Area_FollowLeaderDraw_801F5C7C
 
 /* func_801F4B4C */
 void Area_SteelBeachWalkLeaderByPad(s32 input);

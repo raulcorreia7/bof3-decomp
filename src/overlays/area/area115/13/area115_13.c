@@ -135,18 +135,20 @@ MATCH void func_801F30F0(void) {
 
 #include "overlays/area/shared/Actor_SetScreenOrigin.h"
 
-MATCH void func_801F3420(void) {
+/* func_801F3420 */
+MATCH void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F4F5C, SELF(Actor)->header.mode);
 }
 
 #include "overlays/area/shared/Actor_NextStep.h"
 
 MATCH void func_801F34A4(void) {
-    func_801F34CC();
-    func_801F3690();
+    Area_RunStep();
+    Area_RunSubStep();
 }
 
-MATCH void func_801F34CC(void) {
+/* func_801F34CC */
+MATCH void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F4F64, SELF(Actor)->header.step);
 }
 
@@ -158,7 +160,8 @@ MATCH void func_801F34CC(void) {
 
 #include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
 
-MATCH void func_801F3690(void) {
+/* func_801F3690 */
+MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F4F74, SELF(Actor)->unk_03);
 }
 

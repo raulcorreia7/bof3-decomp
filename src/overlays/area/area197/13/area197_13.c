@@ -392,7 +392,8 @@ MATCH void Area_ShowPartyMessage6(void) {
     WORLD_SHOW_PARTY_MESSAGE(6, i, j);
 }
 
-MATCH void func_801F3F3C(void) {
+/* func_801F3F3C */
+MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F4A80, SELF(Actor)->unk_04);
 }
 

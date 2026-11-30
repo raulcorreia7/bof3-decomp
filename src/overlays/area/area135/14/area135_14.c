@@ -2,7 +2,8 @@
 #include "area135_14.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-MATCH void func_801F2C8C(void) {
+/* func_801F2C8C */
+MATCH void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F61F8, SELF(Actor)->header.mode);
 }
 
@@ -256,7 +257,8 @@ MATCH void Area_BlackShipPanelOpen(void) {
     }
 }
 
-MATCH void func_801F358C(void) {
+/* func_801F358C */
+MATCH void Area_DrawBlackShipPanel(void) {
     if (SELF(Actor)->unk_06 != 0) {
         UI_WindowDrawPanelBox(D_801F6210, D_801F6212, D_801F6214, D_801F6216);
         Area_BlackShipPanelMessage();
@@ -265,7 +267,8 @@ MATCH void func_801F358C(void) {
     Area_BlackShipPanelDrawPiece(2, 1);
 }
 
-MATCH void func_801F3604(void) {
+/* func_801F3604 */
+MATCH void Area_DrawBlackShipPanel_801F3604(void) {
     if (SELF(Actor)->unk_06 != 0) {
         UI_WindowDrawPanelBox(D_801F6210, D_801F6212, D_801F6214, D_801F6216);
         Area_BlackShipPanelMessage();

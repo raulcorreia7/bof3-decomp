@@ -1,7 +1,8 @@
 /* area105: one source file; the bytes show no boundary inside this image. */
 #include "area105_13.h"
 
-MATCH s32 func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH s32 Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F3320, SELF(Actor)->header.step);
 }
 
@@ -97,7 +98,8 @@ MATCH void func_801F2D9C(s32 phase) {
     GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(DR_MODE));
 }
 
-MATCH void func_801F3140(void) {
+/* func_801F3140 */
+MATCH void Area_StartGeneFoundEvent(void) {
     Scene_StartEvent(0x2C, 0);
     g_SceneEventState.selection = 9;
 }

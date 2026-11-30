@@ -734,7 +734,8 @@ MATCH void Area_AngelTowerSkyWarm(void) {
     }
 }
 
-MATCH void func_801F4C34(void) {
+/* func_801F4C34 */
+MATCH void Area_DrawGradientWait(void) {
     D_8014933A = 0;
     Area_DrawGradient(0x10001805);
     if (g_ScriptVars[0] == 0x29) {
@@ -803,7 +804,8 @@ MATCH void Area_AngelTowerSkyDim(void) {
     }
 }
 
-MATCH void func_801F4F28(void) {
+/* func_801F4F28 */
+MATCH void Area_DrawGradientWait_801F4F28(void) {
     D_8014933A = 0;
     Area_DrawGradient(0x10001805);
     if (g_ScriptVars[0] == 0x35) {
@@ -825,7 +827,8 @@ MATCH void Area_AngelTowerSkyTrail(void) {
     }
 }
 
-MATCH void func_801F5068(void) {
+/* func_801F5068 */
+MATCH void Area_DrawGradientWait_801F5068(void) {
     D_8014933A = 0;
     Area_DrawGradient(0x10001805);
     if (g_ScriptVars[0] == 0x37) {
@@ -867,7 +870,8 @@ MATCH void Area_AngelTowerSkySpinFade(void) {
     }
 }
 
-MATCH void func_801F527C(void) {
+/* func_801F527C */
+MATCH void Area_DrawGradientWait_801F527C(void) {
     D_8014933A = 0;
     Area_DrawGradient(0x10001805);
     if (g_ScriptVars[0] == 0x3B) {

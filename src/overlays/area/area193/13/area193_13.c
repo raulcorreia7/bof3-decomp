@@ -25,7 +25,8 @@ MATCH void Area_RefillWaterJugs(void) {
     }
 }
 
-MATCH void func_801F2D70(void) {
+/* func_801F2D70 */
+MATCH void Area_AnswerPickRecordPair_801F2D70(void) {
     Actor* record;
 
     record = g_ScriptWorkRecord;

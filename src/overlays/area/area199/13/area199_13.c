@@ -1,7 +1,8 @@
 /* area199: one source file; the bytes show no boundary inside this image. */
 #include "area199_13.h"
 
-MATCH s32 func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH s32 Area_RunSceneMode(void) {
     Callback handler;
 
     handler = D_801F44B8[g_AreaSceneMode];
@@ -354,7 +355,8 @@ MATCH void func_801F400C(void) {
     SELF(Actor)->header.step += 4;
 }
 
-MATCH void func_801F4478(void) {
+/* func_801F4478 */
+MATCH void Area_AnswerPickStep(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         g_ScenarioState.step = 0;

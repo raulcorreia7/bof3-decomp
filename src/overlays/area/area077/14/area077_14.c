@@ -954,7 +954,8 @@ MATCH s32 func_801F5880(s32 x, s32 y) {
     return 1;
 }
 
-MATCH void func_801F599C(void) {
+/* func_801F599C */
+MATCH void Area_StartGeneFoundEvent(void) {
     Scene_StartEvent(0x2C, 0);
     g_SceneEventState.selection = 7;
 }
@@ -964,7 +965,8 @@ MATCH void UI_MessageAnswerSet(void) {
     g_UIMessageRequest = D_801F6B1C[g_UIMessageChoice];
 }
 
-MATCH void func_801F5A08(void) {
+/* func_801F5A08 */
+MATCH void Area_AnswerPickScript(void) {
     MESSAGE_REQUEST_CLEAR();
     switch (g_UIMessageChoice) {
         case 0:

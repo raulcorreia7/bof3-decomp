@@ -68,7 +68,8 @@ MATCH void Area_DrawScreenTint(void) {
     Screen_DrawTintLayer(2, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y));
 }
 
-MATCH void func_801F352C(void) {
+/* func_801F352C */
+MATCH void Area_RunMode_801F352C(void) {
     SYS_DISPATCH_BYTE(D_801F45EC + 0x20, SELF(Actor)->header.mode);
 }
 
@@ -250,7 +251,8 @@ MATCH void func_801F40AC(void) {
     g_CurrentActor->unk_7E -= 2;
 }
 
-MATCH void func_801F4204(void) {
+/* func_801F4204 */
+MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F45EC + 0xD84, SELF(Actor)->unk_04);
 }
 

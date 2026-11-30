@@ -36,7 +36,8 @@ MATCH void Area_AnswerMasterFarewell_801F2D28(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA091_MASTER_FAREWELL);
 }
 
-MATCH void func_801F2D6C(void) {
+/* func_801F2D6C */
+MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F3B44, SELF(Actor)->unk_04);
 }
 
@@ -227,7 +228,8 @@ MATCH void func_801F3504(void) {
     func_801F2ED4(SELF(Actor)->unk_0A * 0xA, 0xFF);
 }
 
-MATCH s32 func_801F35BC(void) {
+/* func_801F35BC */
+MATCH s32 Area_StartMasterEvent(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = SCENE_EVENT_MASTER;
     g_SceneEventState.selection = 0x10;

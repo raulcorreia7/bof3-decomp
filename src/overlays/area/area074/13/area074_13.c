@@ -76,7 +76,8 @@ MATCH void func_801F2E74(void) {
     g_CurrentActor->interaction_flags = (u8)(g_CurrentActor->interaction_flags & 0xFE);
 }
 
-MATCH s32 func_801F2E94(void) {
+/* func_801F2E94 */
+MATCH s32 Area_StartMasterEvent(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = 4;
     g_SceneEventState.selection = 7;

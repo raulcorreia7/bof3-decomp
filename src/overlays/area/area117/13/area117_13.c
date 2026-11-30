@@ -276,7 +276,8 @@ MATCH void Area_HiddenFactoryStartEvent2CSelection5(void) {
 
 #include "overlays/area/shared/UI_MessageClearRequest.h"
 
-MATCH void func_801F3FF0(void) {
+/* func_801F3FF0 */
+MATCH void Area_AnswerPickMessageScript(void) {
     s8 choice;
 
     choice             = g_UIMessageChoice;

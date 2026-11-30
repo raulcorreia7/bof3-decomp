@@ -22,6 +22,7 @@ Area_ZombieDragonDiscEnd = { addr = 0x801F3B18, type = "func", source = "Sets ev
 Area_DrawScreenTint = { addr = 0x801F3BA0, type = "func", source = "Draws a semi-transparent tile over the whole screen in the colour of the task tint." }
 Area_ZombieDragonRefreshSprites = { addr = 0x801F3C84, type = "func", source = "Resets the sprite records of the party and objects; port routine as evidence" }
 GFX_DrawShadedDisc = { addr = 0x801F3D90, type = "func", source = "Fans 32 POLY_G3 around (x, y), each spanning 128 of the 4096-step angle and reaching radius through rcos and rsin; the centre vertex uses center_shade, the rim vertices rim_shade." }
+Area_RunStep = { addr = 0x801F3FF8, type = "func", source = "dispatch table indexed by the actor header.step" }
 Area_AdvanceActorStepOp = { addr = 0x801F403C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AdvanceActorStepOp_801F4108 = { addr = 0x801F4108, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 UI_MessageClearRequest = { addr = 0x801F4320, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 0 and g_SceneEventSelection to AREA_RESET_VARIANT." }
@@ -30,6 +31,7 @@ Area_ClearScriptVar1Pair0 = { addr = 0x801F43A4, type = "func", source = "Clears
 Area_ClearScriptVar1Pair1 = { addr = 0x801F43C0, type = "func", source = "Clears bits 2 and 3 of script variable 1; port routine as evidence" }
 Area_ClearScriptVar1Pair2 = { addr = 0x801F43DC, type = "func", source = "Clears bits 4 and 5 of script variable 1; port routine as evidence" }
 Area_ClearScriptVar1Pair3 = { addr = 0x801F43F8, type = "func", source = "Clears bits 6 and 7 of script variable 1; port routine as evidence" }
+Area_RunSubStep = { addr = 0x801F4B14, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_ReserveActorSlot = { addr = 0x801F4D60, type = "func", source = "finds a free actor slot or backs up the script" }
 Area_PauseBGM = { addr = 0x801F4EBC, type = "func", source = "pauses the BGM" }
 Area_ResumeBGM = { addr = 0x801F4EE4, type = "func", source = "resumes the BGM" }

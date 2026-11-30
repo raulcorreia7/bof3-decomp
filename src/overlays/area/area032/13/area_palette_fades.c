@@ -26,7 +26,8 @@ MATCH void func_801F363C(void) {
 
 #include "overlays/area/shared/UI_MessageClear.h"
 
-MATCH void func_801F36E4(void) {
+/* func_801F36E4 */
+MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F4900, SELF(Actor)->unk_04);
 }
 
@@ -64,7 +65,8 @@ MATCH void func_801F378C(void) {
     SP_REF(Actor*, 0x44)->unk_04 = 0;
 }
 
-MATCH void func_801F3800(void) {
+/* func_801F3800 */
+MATCH void Area_RunSubStep_801F3800(void) {
     SYS_DISPATCH_BYTE(D_801F4908, SELF(Actor)->unk_04);
 }
 

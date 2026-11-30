@@ -1,7 +1,8 @@
 /* area114: one source file; the bytes show no boundary inside this image. */
 #include "area114_13.h"
 
-MATCH s32 func_801F2C68(void) {
+/* func_801F2C68 */
+MATCH s32 Area_StartGeneFoundEvent(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = SCENE_EVENT_GENE_FOUND;
     g_SceneEventState.step      = 0;

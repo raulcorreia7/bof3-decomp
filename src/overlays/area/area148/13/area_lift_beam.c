@@ -2,7 +2,8 @@
 #include "area148_13.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-MATCH void func_801F35D8(void) {
+/* func_801F35D8 */
+MATCH void Area_RunStep_801F35D8(void) {
     SYS_DISPATCH_BYTE(D_801F5024, SELF(Actor)->header.step);
 }
 
@@ -239,7 +240,8 @@ cleanup:
     g_SceneEventStep = 0;
 }
 
-MATCH u8 func_801F4108(s32 x, s32 y) {
+/* func_801F4108 */
+MATCH u8 Area_TestEventTrigger(s32 x, s32 y) {
     if (FIX_INT(y) == 28 && (u32)(FIX_INT(x) - 18) < 3) {
         Scene_StartEvent(0x1F, 0);
         return 1;

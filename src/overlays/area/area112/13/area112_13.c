@@ -1,7 +1,8 @@
 /* area112: one source file; the bytes show no boundary inside this image. */
 #include "area112_13.h"
 
-MATCH void func_801F2C18(void) {
+/* func_801F2C18 */
+MATCH void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F41F8, SELF(Actor)->header.step);
 }
 
@@ -302,7 +303,8 @@ MATCH bool func_801F3CF0(void) {
     return false;
 }
 
-MATCH void func_801F3E14(void) {
+/* func_801F3E14 */
+MATCH void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F493C, SELF(Actor)->header.mode);
 }
 

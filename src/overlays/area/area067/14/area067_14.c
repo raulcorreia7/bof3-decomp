@@ -1,7 +1,8 @@
 /* area067: one source file; the bytes show no boundary inside this image. */
 #include "area067_14.h"
 
-MATCH s32 func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F4624, SELF(Actor)->header.mode);
 }
 
@@ -87,7 +88,7 @@ MATCH void func_801F2E98(void) {
     rect[3] += 0x40;
     func_801F358C(rect);
     if (--SELF(Actor)->timer == 0) {
-        func_801F39AC();
+        Area_ClearEffectRows();
         rect[4]            = 0;
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.mode++;
@@ -112,7 +113,7 @@ MATCH void func_801F2F5C(void) {
     ((void (*)(void))func_801F39D8)();
     func_801F3AD8(quad);
     if ((g_FrameCount & 1) != 0) {
-        row = func_801F3A9C();
+        row = Area_FindFreeEffectRow();
         if (row != NULL) {
             func_801F3D54(row);
         }
@@ -298,7 +299,8 @@ MATCH void func_801F38A0(s16* row) {
     Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(POLY_F4));
 }
 
-MATCH void func_801F39AC(void) {
+/* func_801F39AC */
+MATCH void Area_ClearEffectRows(void) {
     s32   index;
     void* cell;
 
@@ -332,7 +334,8 @@ MATCH void func_801F39D8(s32 x, s32 y, u32 sprite_id) {
 }
 
 /* Finds the first row of the 14-byte work table whose halfword at +0xC is zero. */
-MATCH s16* func_801F3A9C(void) {
+/* func_801F3A9C */
+MATCH s16* Area_FindFreeEffectRow(void) {
     s16* row;
     u8   i;
 
@@ -415,7 +418,8 @@ MATCH void func_801F3D54(s16* row) {
     row[5] = y;
 }
 
-MATCH void func_801F3E04(void) {
+/* func_801F3E04 */
+MATCH void Area_AnswerPickMessageScript(void) {
     s8 sel;
 
     sel                = g_UIMessageChoice;
@@ -434,7 +438,8 @@ MATCH void UI_MessageAnswerSet(void) {
     g_UIMessageRequest = D_801F5390[g_UIMessageChoice];
 }
 
-MATCH void func_801F3E7C(void) {
+/* func_801F3E7C */
+MATCH void Area_AnswerPickMessageScript_801F3E7C(void) {
     s8 sel;
 
     sel                = g_UIMessageChoice;
@@ -594,7 +599,8 @@ MATCH void func_801F45BC(void) {
     Area_CellSetCode(37, 11, 0);
 }
 
-MATCH void func_801F45E4(void) {
+/* func_801F45E4 */
+MATCH void Area_StartGeneFoundEvent(void) {
     Scene_StartEvent(0x2C, 0);
     g_SceneEventState.selection = 1;
 }

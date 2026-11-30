@@ -1,7 +1,8 @@
 /* area171: one source file; the bytes show no boundary inside this image. */
 #include "area171_13.h"
 
-MATCH void func_801F2C5C(void) {
+/* func_801F2C5C */
+MATCH void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F3F5C, SELF(Actor)->header.step);
 }
 
@@ -183,7 +184,8 @@ MATCH void func_801F33D8(void) {
     }
 }
 
-MATCH void func_801F34F8(void) {
+/* func_801F34F8 */
+MATCH void Area_AnswerStartInn(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(SCENE_EVENT_INN, 5);
@@ -232,7 +234,8 @@ MATCH void func_801F3650(void) {
     func_801A4BC0(3, 0x22, 0x89);
 }
 
-MATCH void func_801F3764(void) {
+/* func_801F3764 */
+MATCH void Area_ClearCellEventFlag(void) {
     if (g_GameCellType != 3) {
         SYS_ClearFlag(g_SceneEventFlags, 116);
     }
@@ -400,7 +403,8 @@ MATCH u8 func_801F3CF0(s32 x, s32 y) {
     return 0;
 }
 
-MATCH s32 func_801F3EBC(void) {
+/* func_801F3EBC */
+MATCH s32 Area_TestCellEventTrigger(void) {
     if (g_GameCellType == 3) {
         if (!SYS_TestFlag(g_SceneEventFlags, 116)) {
             Scene_StartEvent(0x30, 0);

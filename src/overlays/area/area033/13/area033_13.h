@@ -41,7 +41,8 @@ extern void (*D_801F5034[])(void);
 void Area_RunStep(void);
 /* func_801F34EC */
 void Area_Update(void);
-void func_801F35C0(void);
+/* func_801F35C0 */
+void Area_RunSubStep(void);
 /* The value of area update step in the shared Area_Update body. */
 
 void func_801F3FF8(s16 x, s16 y);

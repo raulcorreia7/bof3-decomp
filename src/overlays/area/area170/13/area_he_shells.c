@@ -112,7 +112,8 @@ MATCH void Area_StartEvent25Step19(void) {
     }
 }
 
-MATCH void func_801F4A4C(void) {
+/* func_801F4A4C */
+MATCH void Area_AnswerPickStep(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_ARMED()) {
         g_SceneEventState.step = 0x37;

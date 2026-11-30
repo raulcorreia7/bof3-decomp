@@ -1,7 +1,8 @@
 /* area041: one source file; the bytes show no boundary inside this image. */
 #include "area041_13.h"
 
-MATCH s32 func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH s32 Area_RunStep_801F2C04(void) {
     SYS_DISPATCH_BYTE(D_801F42DC, SELF(Actor)->header.step);
 }
 
@@ -275,7 +276,8 @@ MATCH void func_801F387C(s32 angle) {
     PopMatrix();
 }
 
-MATCH void func_801F3A48(void) {
+/* func_801F3A48 */
+MATCH void Area_AnswerSetupParty(void) {
     s32 sel;
     u8  value;
 
@@ -291,7 +293,8 @@ MATCH void func_801F3A48(void) {
     g_ScriptVars[1] = value;
 }
 
-MATCH void func_801F3AA0(void) {
+/* func_801F3AA0 */
+MATCH void Area_AnswerSetupParty_801F3AA0(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 0) {
         Scene_SetupParty(3U);
@@ -366,7 +369,8 @@ MATCH s32 Area_AnswerComeAgain_801F3D78(void) {
 
 #include "overlays/area/shared/Area_ResetCameraOffsetZ.h"
 
-MATCH void func_801F3E3C(void) {
+/* func_801F3E3C */
+MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F567C, SELF(Actor)->unk_04);
 }
 
@@ -429,16 +433,19 @@ MATCH void func_801F4118(void) {
     g_PaletteFades[g_Game.current->palette_fade].offset.b += 2;
 }
 
-MATCH void func_801F41F8(void) {
+/* func_801F41F8 */
+MATCH void Area_ClearCellCodes(void) {
     Area_CellSetCode(64, 40, 0);
     Area_CellSetCode(64, 39, 0);
 }
 
-MATCH void func_801F4230(void) {
+/* func_801F4230 */
+MATCH void Area_StartScrollRoute(void) {
     Area_ScrollStartRoute(8);
 }
 
-MATCH s32 func_801F4250(void) {
+/* func_801F4250 */
+MATCH s32 Area_StartMasterEvent(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = 4;
     g_SceneEventState.selection = 10;

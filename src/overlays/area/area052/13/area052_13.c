@@ -20,7 +20,7 @@ MATCH void func_801F2D08(void) {
     }
     SELF(Actor)->unk_06 = 0;
     SELF(Actor)->timer  = 0;
-    func_801F3194();
+    Area_ClearEffectRows();
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
     SELF(Actor)->header.mode++;
 }
@@ -100,7 +100,8 @@ MATCH void func_801F3084(void) {
 
 #include "overlays/area/shared/Area_FindFreeWorkRow.h"
 
-MATCH void func_801F3194(void) {
+/* func_801F3194 */
+MATCH void Area_ClearEffectRows(void) {
     s32   index;
     void* cell;
 

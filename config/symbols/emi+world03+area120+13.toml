@@ -18,4 +18,6 @@ Area_GaistPulsePlace = { addr = 0x801F3A7C, type = "func", source = "Places the 
 Area_GaistPulseWaitBattle = { addr = 0x801F3B28, type = "func", source = "Waits for the battle state; port routine as evidence" }
 Area_GaistPulseStep = { addr = 0x801F3DF0, type = "func", source = "Steps the pulse level up and down; port routine as evidence" }
 Area_GaistDrawPulse = { addr = 0x801F3F5C, type = "func", source = "Draws the pulse's frames; port routine as evidence" }
+Area_AnswerPickScript = { addr = 0x801F42F0, type = "func", source = "armed selection picks the script variable value" }
+Area_AnswerPickScript_801F4320 = { addr = 0x801F4320, type = "func", source = "armed selection picks the script variable value" }
 Area_AnswerTakeYourTime = { addr = 0x801F4350, type = "func", source = "Answer callback: accepting counts the choice and moves the scene on, else shows MSG_AREA120_DECLINE_TAKE_TIME." }

@@ -17,7 +17,8 @@ MATCH void UI_MessageAnswerSet(void) {
     g_UIMessageRequest = D_801F3808[g_UIMessageChoice];
 }
 
-MATCH void func_801F2CDC(void) {
+/* func_801F2CDC */
+MATCH void Area_AnswerPickStep(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_ARMED()) {
         g_SceneEventState.step = 0xE;
@@ -88,7 +89,8 @@ MATCH void func_801F2D0C(void) {
     }
 }
 
-MATCH u8 func_801F2F58(s32 x, s32 y) {
+/* func_801F2F58 */
+MATCH u8 Area_TestEventTrigger(s32 x, s32 y) {
     if ((u32)(FIX_INT(x) - 23) < 6 && (u32)(FIX_INT(y) - 51) < 6) {
         Scene_StartEvent(0x3A, 0xA);
         return 1;

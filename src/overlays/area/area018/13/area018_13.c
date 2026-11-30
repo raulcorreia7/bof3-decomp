@@ -10,7 +10,8 @@ MATCH s32 Area_SetEncounterRateByScenario(void) {
     }
 }
 
-MATCH void func_801F2C68(void) {
+/* func_801F2C68 */
+MATCH void Area_SkipScriptUnlessGarr(void) {
     if (g_Game.current->chr.character_id != CHAR_ID_GARR) {
         g_ScriptState->cursor = (g_ScriptState->cursor + 9);
     }

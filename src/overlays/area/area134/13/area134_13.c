@@ -4,7 +4,8 @@
 #include <rand.h>
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-MATCH s32 func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F5744, SELF(Actor)->header.mode);
 }
 
@@ -245,7 +246,8 @@ MATCH void func_801F34DC(void) {
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-MATCH void func_801F3560(void) {
+/* func_801F3560 */
+MATCH void Area_RunMode_801F3560(void) {
     SYS_DISPATCH_BYTE(D_801F57A4, SELF(Actor)->header.mode);
 }
 
@@ -570,7 +572,8 @@ MATCH void Area_ClearActor_801F41B0(void) {
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-MATCH void func_801F41D0(void) {
+/* func_801F41D0 */
+MATCH void Area_RunMode_801F41D0(void) {
     SYS_DISPATCH_BYTE(D_801F581C, SELF(Actor)->header.mode);
 }
 
@@ -607,7 +610,8 @@ MATCH void func_801F4310(void) {
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-MATCH void func_801F4344(void) {
+/* func_801F4344 */
+MATCH void Area_RunMode_801F4344(void) {
     SYS_DISPATCH_BYTE(D_801F5828, SELF(Actor)->header.mode);
 }
 
@@ -673,7 +677,8 @@ MATCH void Area_ClearActor_801F453C(void) {
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-MATCH void func_801F455C(void) {
+/* func_801F455C */
+MATCH void Area_RunMode_801F455C(void) {
     SYS_DISPATCH_BYTE(D_801F5838, SELF(Actor)->header.mode);
 }
 
@@ -759,7 +764,7 @@ MATCH void func_801F46EC(AreaQuadSprite* sprite) {
 MATCH void func_801F48B0(void) {
     AreaQuadSprite* record;
 
-    record = (AreaQuadSprite*)func_801F4938();
+    record = (AreaQuadSprite*)Area_FindFreeEffectRow();
     if (record == NULL) {
         return;
     }
@@ -776,7 +781,8 @@ MATCH void func_801F48B0(void) {
     record->unk_20    = 0;
 }
 
-MATCH u8* func_801F4938(void) {
+/* func_801F4938 */
+MATCH u8* Area_FindFreeEffectRow(void) {
     u8* p;
     u8  i;
 

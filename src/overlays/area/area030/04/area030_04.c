@@ -89,7 +89,8 @@ MATCH void func_801D0E9C(void) {
 
 /* Dispatches the AREA030 scratchpad work byte 0x03 through the
  * overlay's handler table. */
-MATCH void func_801D0F18(void) {
+/* func_801D0F18 */
+MATCH void Fishing_RunSubStep(void) {
     D_801E1CF8[SELF(FishingState)->sub_index]();
 }
 
@@ -188,7 +189,8 @@ MATCH void func_801D11C0(void) {
 
 /* Dispatches the AREA030 scratchpad mode byte through the overlay's
  * jump table. */
-MATCH void func_801D12C8(void) {
+/* func_801D12C8 */
+MATCH void Fishing_RunSubStep_801D12C8(void) {
     D_801E1D00[SELF(FishingState)->sub_index]();
 }
 
@@ -1105,7 +1107,8 @@ MATCH void Fishing_DrawReelCursor(s16 panel_x, s16 panel_y, u8 panel_width, s8 u
 
 /* Dispatches the AREA030 scratchpad state byte through the overlay's
  * jump table. */
-MATCH void func_801D3358(void) {
+/* func_801D3358 */
+MATCH void Fishing_RunMode(void) {
     D_801E1D8C[SELF(Actor)->header.mode]();
 }
 
@@ -2069,7 +2072,8 @@ MATCH void func_801D56F4(void) {
 
 /* Dispatches the AREA030 scratchpad state byte through the overlay's
  * jump table. */
-MATCH void func_801D576C(void) {
+/* func_801D576C */
+MATCH void Fishing_RunSubStep_801D576C(void) {
     D_801E1FD4[SELF(FishingState)->sub_index]();
 }
 

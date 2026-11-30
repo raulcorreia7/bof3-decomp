@@ -10,7 +10,8 @@ MATCH void func_801F3FF8(s16 x, s16 y) {
     UI_TextDraw(x + 4, y + 4, 0, TEXT_LENGTH_MAX, (u8*)(D_80010008 + 0x80010000u));
 }
 
-MATCH void func_801F40AC(void) {
+/* func_801F40AC */
+MATCH void Area_RunMode_801F40AC(void) {
     SYS_DISPATCH_BYTE(D_801F5010, SELF(Actor)->header.mode);
 }
 

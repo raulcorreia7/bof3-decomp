@@ -512,7 +512,8 @@ MATCH void Area_GaistDrawPulse(s32 part, s32 span, s32 phase_step, s32 offset) {
     }
 }
 
-MATCH void func_801F42F0(void) {
+/* func_801F42F0 */
+MATCH void Area_AnswerPickScript(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_ARMED()) {
         g_ScriptVars[0] = 0x14;
@@ -521,7 +522,8 @@ MATCH void func_801F42F0(void) {
     }
 }
 
-MATCH void func_801F4320(void) {
+/* func_801F4320 */
+MATCH void Area_AnswerPickScript_801F4320(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_ARMED()) {
         g_ScriptVars[0] = 0x1E;

@@ -1,7 +1,8 @@
 /* area013: one source file; the bytes show no boundary inside this image. */
 #include "area013_13.h"
 
-MATCH s32 func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH s32 Area_AnswerPickMessageScript(void) {
     s8 state;
 
     state              = g_UIMessageChoice;
@@ -18,14 +19,16 @@ MATCH s32 func_801F2C04(void) {
     }
 }
 
-MATCH void func_801F2C54(void) {
+/* func_801F2C54 */
+MATCH void Area_ClearCellCodes(void) {
     Area_CellSetCode(57, 3, 0);
     Area_CellSetCode(58, 3, 0);
     Area_CellSetCode(57, 2, 0);
     Area_CellSetCode(58, 2, 0);
 }
 
-MATCH void func_801F2CAC(void) {
+/* func_801F2CAC */
+MATCH void Area_SkipScriptUnlessNina(void) {
     if (g_Game.current->chr.character_id != CHAR_ID_NINA_ADULT) {
         g_ScriptState->cursor = (g_ScriptState->cursor + 0xC);
     }
@@ -52,7 +55,8 @@ MATCH void func_801F2D88(void) {
     }
 }
 
-MATCH void func_801F2E18(void) {
+/* func_801F2E18 */
+MATCH void Area_RotateActorDirection(void) {
     Actor* actor;
 
     actor            = SELF(Actor);

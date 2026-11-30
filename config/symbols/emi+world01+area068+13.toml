@@ -2,6 +2,7 @@
 g_MenuMasterStep = { addr = 0x801D4285, source = "Current step of the master menu (retail text Master), indexing the step handlers." }
 g_MenuMasterSubStep = { addr = 0x801D4286, source = "Current sub-step of the master menu that the step handlers advance." }
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_RunMode_801F2C04 = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_RunMode = { addr = 0x801F2DA4, type = "func", source = "body runs the table the task mode or step selects" }
 Well_Begin = { addr = 0x801F2DE8, type = "func", source = "starts the well minigame: picks a lowering and raising time limit from g_WellTimeLimits, clears the press counters and sets task mode WELL_MODE_LOWER_READY" }
 Well_LowerReady = { addr = 0x801F2E68, type = "func", source = "lowering phase, mode WELL_MODE_LOWER_READY: ticks g_WellLowerTimer; a Triangle press counts and sets WELL_MODE_LOWER_COUNT, running out plays WELL_CUE_LOWER_END_READY, stores the count in g_WellLowerCount and sets WELL_MODE_LOWER_DONE" }
@@ -23,10 +24,14 @@ Well_RaiseCount = { addr = 0x801F3658, type = "func", source = "raising phase, m
 Well_RaiseRepeat = { addr = 0x801F36CC, type = "func", source = "raising phase, mode WELL_MODE_RAISE_REPEAT: ticks g_WellRaiseTimer; an X press counts and sets WELL_MODE_RAISE_READY, otherwise WELL_MODE_RAISE_COUNT, running out sets WELL_MODE_RAISE_CHECK" }
 Area_DoNothing_801F375C = { addr = 0x801F375C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Well_TestRaiseCount = { addr = 0x801F3764, type = "func", source = "mode WELL_MODE_RAISE_CHECK: sets WELL_MODE_SUCCESS when g_WellPressCount is within one of g_WellLowerCount, else WELL_MODE_FAIL" }
+Area_AnswerPickMessageScript = { addr = 0x801F381C, type = "func", source = "choice selects the message and script variable" }
+Area_AnswerPickMessageScript_801F386C = { addr = 0x801F386C, type = "func", source = "choice selects the message and script variable" }
 Area_AnswerMasterSubStep3 = { addr = 0x801F3930, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterSubStep5 = { addr = 0x801F3960, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterFarewell = { addr = 0x801F3990, type = "func", source = "Answer callback: when the menu selection is armed shows MSG_AREA068_MASTER_FAREWELL and arms the master panel step, else clears the request." }
 Area_AnswerMasterFarewell_801F39D4 = { addr = 0x801F39D4, type = "func", source = "Second copy of the answer callback for MSG_AREA068_MASTER_FAREWELL." }
+Area_RunSubStep = { addr = 0x801F3B18, type = "func", source = "dispatch table indexed by the actor unk_04" }
+Area_RunSubStep_801F3C2C = { addr = 0x801F3C2C, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_DoNothing_801F3E40 = { addr = 0x801F3E40, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 g_WellLowerTimer = { addr = 0x801F4DFC, source = "frames left in the well minigame's bucket-lowering phase; the Triangle presses are counted until it runs out" }
 g_WellRaiseTimer = { addr = 0x801F4E00, source = "frames left in the well minigame's bucket-raising phase; the X presses are counted until it runs out" }

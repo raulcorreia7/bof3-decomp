@@ -221,11 +221,13 @@ MATCH void func_801F3DD4(void) {
     }
 }
 
-MATCH void func_801F3E54(void) {
+/* func_801F3E54 */
+MATCH void Area_AnswerStartScript(void) {
     AREA167_START_SCRIPT_ON_IDLE();
 }
 
-MATCH void func_801F3EB4(void) {
+/* func_801F3EB4 */
+MATCH void Area_AnswerStartScript_801F3EB4(void) {
     AREA167_START_SCRIPT_ON_IDLE();
 }
 
@@ -484,7 +486,8 @@ MATCH void func_801F4494(void) {
     }
 }
 
-MATCH u8 func_801F48B4(s32 x, s32 y) {
+/* func_801F48B4 */
+MATCH u8 Area_TestEventTrigger(s32 x, s32 y) {
     if (FIX_INT(y) == 102 && (u32)(FIX_INT(x) - 20) < 3) {
         Scene_StartEvent(0x20, 0);
         return 1;

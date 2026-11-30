@@ -56,7 +56,8 @@ void func_801F31A0(AreaRing* ring);
 void func_801F33DC(AreaRing* ring);
 /* func_801F352C */
 void Area_DrawSpark(AreaSparkSlot* spark);
-void func_801F3834(void);
+/* func_801F3834 */
+void Area_ClearSparks(void);
 void func_801F3870(void);
 
 void func_801F395C(void);

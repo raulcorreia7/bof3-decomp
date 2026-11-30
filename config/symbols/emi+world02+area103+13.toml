@@ -21,7 +21,9 @@ Area_ZubloSceneCount = { addr = 0x801F4030, type = "func", source = "Steps the t
 Area_ZubloSceneWaitBattle = { addr = 0x801F4108, type = "func", source = "Waits for the battle state; port routine as evidence" }
 Area_ZubloSceneSettle = { addr = 0x801F41EC, type = "func", source = "Lets the count settle; port routine as evidence" }
 Area_ZubloSceneEnd = { addr = 0x801F42E0, type = "func", source = "Runs the count down and clears the actor; port routine as evidence" }
+Area_RunStep = { addr = 0x801F4F00, type = "func", source = "dispatch table indexed by the actor header.step" }
 Area_FindTaggedPartySlot = { addr = 0x801F56B0, type = "func", source = "Returns the first index 0 to 2 of D_801F5D64 whose tag equals byte 0 of a battle party row, 0xFF when none match; func_801F560C calls it." }
+Area_SkipScriptUnlessRyuYoung = { addr = 0x801F5738, type = "func", source = "skips script bytes unless CHAR_ID_RYU_YOUNG leads" }
 Area_ZubloShakeCameraHeight = { addr = 0x801F57B4, type = "func", source = "area103 routine; role read from the body, the PC port routine at the same address agrees" }
 Actor_SetGroundHeight = { addr = 0x801F57FC, type = "func", source = "Stores the ground height Area_HeightSample returns at the task position in its Z; unlike Actor_SnapToGround it does not advance the mode. No C caller, it is reached through the area103 tables." }
 Area_ZubloStartEvent2CSelection8 = { addr = 0x801F58F4, type = "func", source = "area103 routine; role read from the body, the PC port routine at the same address agrees" }

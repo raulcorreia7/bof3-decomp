@@ -1,11 +1,16 @@
 ["emi/world00/area008/13"]
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_RunMode_801F2C18 = { addr = 0x801F2C18, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_DrawSelectMode = { addr = 0x801F2F24, type = "func", source = "calls FieldSelectDrawMode" }
+Area_DrawSelectMode_801F317C = { addr = 0x801F317C, type = "func", source = "calls FieldSelectDrawMode" }
 Area_RunMode = { addr = 0x801F3244, type = "func", source = "body runs the table the task mode or step selects" }
 Area_DoNothing = { addr = 0x801F3654, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_DoNothing_801F37B4 = { addr = 0x801F37B4, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_DoNothing_801F39B4 = { addr = 0x801F39B4, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_RunMode2 = { addr = 0x801F3A64, type = "func", source = "body runs the table the task mode or step selects" }
 Menu_DrawHeaderBar = { addr = 0x801F3D88, type = "func", source = "Draws the header bar window from x, y, width and height with window_style (the callers pass the master menu frame rect and D_80144952)." }
+Area_AnswerPickMessageScript = { addr = 0x801F42D4, type = "func", source = "choice selects the message and script variable" }
+Area_SetCellCodes = { addr = 0x801F4334, type = "func", source = "a run of Area_CellSetCode calls" }
 Area_ShowMasterTestFailed = { addr = 0x801F437C, type = "func", source = "Shows the failed-test message with the score." }
 Area_ShowMasterTestPassed = { addr = 0x801F43C8, type = "func", source = "Shows the passed-test message with the score and plays the pass music." }
 Area_AddCameraOffsetX20 = { addr = 0x801F450C, type = "func", source = "Adds 0x14 to g_AreaCameraOffsetX, the X shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }

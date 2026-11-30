@@ -2,7 +2,8 @@
 #include "area139_13.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-MATCH s32 func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F4430, SELF(Actor)->header.mode);
 }
 
@@ -225,7 +226,8 @@ MATCH void func_801F3A7C(void) {
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-MATCH void func_801F3A8C(void) {
+/* func_801F3A8C */
+MATCH void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F4448, SELF(Actor)->header.step);
 }
 

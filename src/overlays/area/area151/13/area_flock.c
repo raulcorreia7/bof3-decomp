@@ -4,7 +4,8 @@
 #include "shared/Area_DrawHUDBanner.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-MATCH void func_801F40E4(void) {
+/* func_801F40E4 */
+MATCH void Area_RunMode_801F40E4(void) {
     SYS_DISPATCH_BYTE(D_801F54D8, SELF(Actor)->header.mode);
 }
 
@@ -15,7 +16,8 @@ MATCH void func_801F40E4(void) {
 #include "overlays/area/shared/Actor_Fly.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-MATCH void func_801F4538(void) {
+/* func_801F4538 */
+MATCH void Area_RunMode_801F4538(void) {
     SYS_DISPATCH_BYTE(D_801F54FC, SELF(Actor)->header.mode);
 }
 

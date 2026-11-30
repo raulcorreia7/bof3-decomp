@@ -3,7 +3,8 @@
 
 /* area080's code in link order: one translation unit for the whole .text run. */
 
-MATCH s32 func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F3DAC, SELF(Actor)->header.mode);
 }
 
@@ -22,7 +23,7 @@ MATCH void func_801F2C48(void) {
     ring->unk_23 = 0;
     ring->radius = 0;
 
-    func_801F3834();
+    Area_ClearSparks();
 
     SELF(Actor)->timer = AREA_RING_STEP_FRAMES;
     SELF(Actor)->header.mode += 1;
@@ -36,7 +37,7 @@ MATCH void func_801F2D34(void) {
     func_801F31A0(D_801F44A0);
     ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
     if (!(remaining & BYTE_MASK)) {
-        func_801F3834();
+        Area_ClearSparks();
         SELF(Actor)->timer = 120;
         SELF(Actor)->header.mode++;
     }
@@ -253,7 +254,8 @@ MATCH void Area_DrawSpark(AreaSparkSlot* spark) {
     }
 }
 
-MATCH void func_801F3834(void) {
+/* func_801F3834 */
+MATCH void Area_ClearSparks(void) {
     s32 index;
 
     D_801F44A4 = g_AreaSparks;
@@ -299,7 +301,7 @@ MATCH void func_801F395C(void) {
     s32      turn;
     u8       i;
 
-    D_801F44A4 = func_801F3B98();
+    D_801F44A4 = Area_FindFreeSpark();
     if ((g_FrameCount & 3) != 0) {
         return;
     }
@@ -337,7 +339,8 @@ MATCH void func_801F395C(void) {
     }
 }
 
-MATCH void* func_801F3B98(void) {
+/* func_801F3B98 */
+MATCH void* Area_FindFreeSpark(void) {
     u8 i;
 
     D_801F44A4 = g_AreaSparks;
@@ -354,7 +357,8 @@ MATCH void* func_801F3B98(void) {
     return 0;
 }
 
-MATCH void func_801F3BF4(void) {
+/* func_801F3BF4 */
+MATCH void Area_AnswerPickMessageScript(void) {
     g_UIMessageRequest = D_801F4494[g_UIMessageChoice];
     switch (g_UIMessageChoice) {
         case 0:
@@ -366,7 +370,8 @@ MATCH void func_801F3BF4(void) {
     }
 }
 
-MATCH void func_801F3C44(void) {
+/* func_801F3C44 */
+MATCH void Area_AnswerPickMessageScript_801F3C44(void) {
     g_UIMessageRequest = D_801F4498[g_UIMessageChoice];
     switch (g_UIMessageChoice) {
         case 0:
@@ -378,7 +383,8 @@ MATCH void func_801F3C44(void) {
     }
 }
 
-MATCH void func_801F3C94(void) {
+/* func_801F3C94 */
+MATCH void Area_AnswerPickMessageScript_801F3C94(void) {
     g_UIMessageRequest = D_801F449C[g_UIMessageChoice];
     switch (g_UIMessageChoice) {
         case 0:

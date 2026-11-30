@@ -55,7 +55,8 @@ ASSERT_SIZE(AreaFlagTrigger, 0x05);
 extern AreaFlagTrigger D_801F5114[4];
 void                   func_801F2EC8(AreaEffectRow* row);
 void                   func_801F3084(void);
-void                   func_801F3194(void);
+/* func_801F3194 */
+void                   Area_ClearEffectRows(void);
 s32                    Area_UpdateEffectRows(void);
 s32                    Area_GetCursor(s32* x, s32* y);
 void                   func_801F3A14(s32 x, s32 y);

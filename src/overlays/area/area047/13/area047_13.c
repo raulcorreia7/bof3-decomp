@@ -1,7 +1,8 @@
 /* area047: one source file; the bytes show no boundary inside this image. */
 #include "area047_13.h"
 
-MATCH s32 func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F39C8, SELF(Actor)->header.mode);
 }
 
@@ -20,7 +21,7 @@ MATCH void func_801F2C6C(void) {
     SELF(Actor)->vel.x = remaining;
     if (remaining == 0) {
         SELF(Actor)->vel.x = 560;
-        func_801F3298();
+        Area_ClearEffectRows();
         SELF(Actor)->header.mode += 1;
     }
 }
@@ -31,7 +32,7 @@ MATCH void func_801F2CC8(void) {
     func_801F31F4(0x80);
     func_801F330C();
     if ((g_FrameCount & 0x7) == 0) {
-        func_801F32C4();
+        Area_AllocRing();
     }
     work = SELF(Actor);
     if (--work->vel.x == 0) {
@@ -142,7 +143,8 @@ MATCH void func_801F31F4(s16 scale) {
     func_801F2DB4(&pos, scale, 0x60, 0);
 }
 
-MATCH void func_801F3298(void) {
+/* func_801F3298 */
+MATCH void Area_ClearEffectRows(void) {
     s32   index;
     void* cell;
 
@@ -155,7 +157,8 @@ MATCH void func_801F3298(void) {
     } while ((index & BYTE_MASK) < 0x10U);
 }
 
-MATCH void func_801F32C4(void) {
+/* func_801F32C4 */
+MATCH void Area_AllocRing(void) {
     u8* p;
     u8  i;
 

@@ -123,7 +123,8 @@ MATCH void func_801F2E04(s32* center, s32 radius, u16 angle, s32 offset_x, s32 o
     } while (((i & BYTE_MASK)) < 4u);
 }
 
-MATCH void func_801F300C(void) {
+/* func_801F300C */
+MATCH void Area_AnswerPickMessageScript(void) {
     s8 state;
 
     state              = g_UIMessageChoice;

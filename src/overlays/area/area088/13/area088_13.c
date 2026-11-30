@@ -1,7 +1,8 @@
 /* area088: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area088_13.h"
 
-MATCH s32 func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F58DC, SELF(Actor)->header.mode);
 }
 
@@ -229,19 +230,21 @@ MATCH void func_801F3C50(void) {
 #include "overlays/area/shared/Actor_SetScreenOrigin.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-MATCH void func_801F3F80(void) {
+/* func_801F3F80 */
+MATCH void Area_RunMode_801F3F80(void) {
     SYS_DISPATCH_BYTE(D_801F61B4, SELF(Actor)->header.mode);
 }
 
 #include "overlays/area/shared/Actor_NextStep.h"
 
 MATCH void func_801F4004(void) {
-    func_801F402C();
-    func_801F41F0();
+    Area_RunStep();
+    Area_RunSubStep();
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-MATCH void func_801F402C(void) {
+/* func_801F402C */
+MATCH void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F61BC, SELF(Actor)->header.step);
 }
 
@@ -254,7 +257,8 @@ MATCH void func_801F402C(void) {
 #include "overlays/area/shared/Area_SlideHUDBannerLeft.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-MATCH void func_801F41F0(void) {
+/* func_801F41F0 */
+MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F61CC, SELF(Actor)->unk_03);
 }
 

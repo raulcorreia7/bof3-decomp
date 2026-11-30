@@ -29,19 +29,23 @@ MATCH void Area_DoNothing(void) {
 MATCH void Area_DoNothing_801F2C70(void) {
 }
 
-MATCH void func_801F2C78(void) {
+/* func_801F2C78 */
+MATCH void Area_AnswerSetChoiceResult(void) {
     AREA_SET_MESSAGE_CHOICE_RESULT(0x2B, 0x2C);
 }
 
+/* func_801F2CB8 */
 MATCH void func_801F2CB8(void) {
     AREA_SET_MESSAGE_CHOICE_RESULT(0x2B, 0x2C);
 }
 
-MATCH void func_801F2CF8(void) {
+/* func_801F2CF8 */
+MATCH void Area_AnswerSetChoiceResult_801F2CF8(void) {
     AREA_SET_MESSAGE_CHOICE_RESULT(0xA, 2);
 }
 
-MATCH void func_801F2D38(void) {
+/* func_801F2D38 */
+MATCH void Area_AnswerSetChoiceResult_801F2D38(void) {
     AREA_SET_MESSAGE_CHOICE_RESULT(0xA, 2);
 }
 

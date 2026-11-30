@@ -212,7 +212,8 @@ static u8 D_801F4224[6364] = {
 /* Current work record; the payload starts null. */
 static volatile AreaSprite* D_801F5B00 = 0;
 
-MATCH void func_801F2C14(void) {
+/* func_801F2C14 */
+MATCH void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F4200, WORLD00_AREA024_SCRATCH_PTR->header.mode);
 }
 

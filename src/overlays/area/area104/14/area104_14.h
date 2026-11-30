@@ -6,7 +6,8 @@
 
 #include "overlays/area/worlds/world02.h"
 
-void func_801F358C(void);
+/* func_801F358C */
+void Area_RunStep(void);
 
 /* The arrow cell of each torch gauge state. */
 extern TorchGaugeCells D_801F2C04;
@@ -38,9 +39,10 @@ void Area_TidalCavesWalkLeaderStep(void);
 void func_801F5418(s32 value, s32 flag);
 void func_801F555C(s16 x, s16 y, u8 row);
 void func_801F564C(void);
-void func_801F5738(void);
+/* func_801F5738 */
+void Area_FollowLeaderDraw(void);
 
-#define AREA_TURN_SYNC       func_801F5738
+#define AREA_TURN_SYNC       Area_FollowLeaderDraw
 #define AREA_MESSAGE_REQUEST 4 /* the message UI_MessageRunArea starts */
 
 /* The value of area update step in the shared Area_Update body. */

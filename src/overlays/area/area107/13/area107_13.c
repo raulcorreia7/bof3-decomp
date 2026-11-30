@@ -3,7 +3,8 @@
 
 /* area107's code in link order: one translation unit for the whole .text run. */
 
-MATCH s32 func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F2E44, SELF(Actor)->header.mode);
 }
 

@@ -25,7 +25,8 @@ MATCH s32 func_801F2CC0(void) {
     SELF(Actor)->header.mode++;
 }
 
-MATCH void func_801F2D18(void) {
+/* func_801F2D18 */
+MATCH void Area_DrawActorLightPillar_801F2D18(void) {
     s32    pos[3];
     Actor* work = SELF(Actor);
 
@@ -37,7 +38,8 @@ MATCH void func_801F2D18(void) {
 
 #include "overlays/area/shared/Area_DrawMatrixLightPillar.h"
 
-MATCH void func_801F3070(void) {
+/* func_801F3070 */
+MATCH void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F4084, SELF(Actor)->header.mode);
 }
 

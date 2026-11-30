@@ -195,7 +195,8 @@ MATCH void Area_MainHallCondLiftWait(void) {
     Area_Update();
 }
 
-MATCH void func_801F46F8(void) {
+/* func_801F46F8 */
+MATCH void Area_AnswerTestKeyCard(void) {
     u16 message;
 
     AREA168_TEST_KEY_CARD();
@@ -218,13 +219,15 @@ MATCH void func_801F4764(void) {
 
 #include "overlays/area/shared/UI_MessageClearRequest.h"
 
-MATCH void func_801F4848(void) {
+/* func_801F4848 */
+MATCH void Area_AnswerTestKeyCard_801F4848(void) {
     u16 message;
 
     AREA168_TEST_KEY_CARD();
 }
 
-MATCH s32 func_801F48B4(void) {
+/* func_801F48B4 */
+MATCH s32 Area_AnswerTestKeyCard_801F48B4(void) {
     u16 message;
 
     if (g_UIMessageChoice == 0) {

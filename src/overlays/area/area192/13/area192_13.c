@@ -2,13 +2,15 @@
 #include "area192_13.h"
 #include "menu/save_data.h"
 
-MATCH void func_801F2C80(void) {
+/* func_801F2C80 */
+MATCH void Area_AnswerSelectMessage(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0xFFFF, 0x68);
 }
 
 #include "overlays/area/shared/Area_SceneResumeAfterMessage.h"
 
-MATCH void func_801F2CFC(void) {
+/* func_801F2CFC */
+MATCH void Area_AnswerPickRecordPair_801F2CFC(void) {
     Actor* record;
 
     record = g_ScriptWorkRecord;
@@ -20,13 +22,15 @@ MATCH void func_801F2CFC(void) {
     record->unk_1C = D_801F380D[g_UIMessageChoice * 2];
 }
 
-MATCH void func_801F2D54(void) {
+/* func_801F2D54 */
+MATCH void Area_AnswerSelectMessage_801F2D54(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0xFFFF, 0x6C);
 }
 
 #include "overlays/area/shared/WorldMap_SelectEventStep.h"
 
-MATCH void func_801F2D7C(void) {
+/* func_801F2D7C */
+MATCH void Area_RunSelectEventStep(void) {
     WorldMap_SelectEventStep();
 }
 
@@ -157,7 +161,7 @@ MATCH u16 func_801F326C(u8 character_id) {
     slot    = g_CharSlot[character_id];
     fatigue = g_Characters[slot].fatigue;
     if (SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 0xA) != 0) {
-        return func_801F33E4(row, character_id, area, fatigue);
+        return Area_SelectIndexedEntry(row, character_id, area, fatigue);
     }
     if (fatigue < 8) {
         if (fatigue >= 5 && area < 7) {
@@ -176,7 +180,8 @@ MATCH u16 func_801F326C(u8 character_id) {
 
 #include "overlays/area/shared/Area_IndexedEntry.h"
 
-MATCH u16 func_801F33E4(s32 base, s32 arg1, s32 row, s32 mode) {
+/* func_801F33E4 */
+MATCH u16 Area_SelectIndexedEntry(s32 base, s32 character_id, s32 row, s32 mode) {
     AREA_INDEXED_ENTRY(D_801F38C0, D_801F3890);
 }
 

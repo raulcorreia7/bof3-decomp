@@ -1,6 +1,7 @@
 #include "area008_13.h"
 
-MATCH void func_801F42D4(void) {
+/* func_801F42D4 */
+MATCH void Area_AnswerPickMessageScript(void) {
     s8 state;
 
     state              = g_UIMessageChoice;
@@ -17,7 +18,8 @@ MATCH void func_801F42D4(void) {
     }
 }
 
-MATCH void func_801F4334(void) {
+/* func_801F4334 */
+MATCH void Area_SetCellCodes(void) {
     Area_CellSetCode(51, 21, 0);
     Area_CellSetCode(51, 22, 0);
     Area_CellSetCode(50, 22, 0x51);

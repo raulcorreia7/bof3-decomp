@@ -56,14 +56,16 @@ MATCH s32 Area_TestStepTrigger(s32 x, s32 y) {
     return Area_StepIntoTrigger(x, y, 0x33);
 }
 
-MATCH s32 func_801F2E68(void) {
+/* func_801F2E68 */
+MATCH s32 Area_StartMasterEvent(void) {
     Game_SetScriptActive();
     g_SceneEventState.mode      = SCENE_EVENT_MASTER;
     g_SceneEventState.selection = 8;
     return 0;
 }
 
-MATCH void func_801F2EA0(void) {
+/* func_801F2EA0 */
+MATCH void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F34E8, SELF(Actor)->header.mode);
 }
 

@@ -4,7 +4,8 @@
 #include "area/map.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-MATCH s32 func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH s32 Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F4308, SELF(Actor)->header.mode);
 }
 
@@ -142,7 +143,8 @@ MATCH void func_801F2FE0(void){AREA_SEED_SPARK_EMITTERS(D_801F42E8)}
 #include "shared/Area_StepSparkEmitters.h"
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-MATCH void func_801F31EC(void) {
+/* func_801F31EC */
+MATCH void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F4314, SELF(Actor)->header.step);
 }
 
@@ -499,7 +501,8 @@ MATCH void func_801F3E60(s32 shift) {
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
-MATCH void func_801F3F04(void) {
+/* func_801F3F04 */
+MATCH void Area_RunMode_801F3F04(void) {
     SYS_DISPATCH_BYTE(D_801F5308, SELF(Actor)->header.mode);
 }
 
