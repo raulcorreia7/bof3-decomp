@@ -22,7 +22,7 @@ MATCH void func_801D90D8(s32 x, s32 y, s32 character, s32 frame_mode) {
     if ((u8)frame_mode == 0) {
         text = CHARACTER_BLOCK->records[slot];
     } else {
-        text = D_801DB080.bytes;
+        text = g_Commu02Scratch.bytes;
     }
     UI_TextDraw((s16)(x + 0x3B), (s16)(y + 0x19), 0, 5, text);
     func_801AF390((s16)frame_x, (s16)frame_y, g_MenuPortraitAtlas + 0x24, 0);
@@ -330,65 +330,65 @@ MATCH s8 func_801DA114(void) {
     u16 pad;
 
     pressed = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & (INPUT_DIRECTIONAL | PADL1 | PADL2 | PADR1 | PADR2));
-    cell    = &D_801DAAAC[D_801DAAA8][(s8)D_801DB0D8][(s8)D_801DB0D4];
+    cell    = &D_801DAAAC[D_801DAAA8][(s8)g_NameEntryRow][(s8)g_NameEntryColumn];
     if (pressed & PADLup) {
         SND_SEPlay(0x100);
         do {
-            D_801DB0D8 -= 1;
-            if ((s8)D_801DB0D8 < 0) {
-                D_801DB0D8 = 7;
+            g_NameEntryRow -= 1;
+            if ((s8)g_NameEntryRow < 0) {
+                g_NameEntryRow = 7;
             }
-        } while (D_801DAAAC[D_801DAAA8][(s8)D_801DB0D8][(s8)D_801DB0D4] == 0);
+        } while (D_801DAAAC[D_801DAAA8][(s8)g_NameEntryRow][(s8)g_NameEntryColumn] == 0);
     } else if (pressed & PADLdown) {
         SND_SEPlay(0x100);
         do {
-            D_801DB0D8 += 1;
-            if ((s8)D_801DB0D8 >= 8) {
-                D_801DB0D8 = 0;
+            g_NameEntryRow += 1;
+            if ((s8)g_NameEntryRow >= 8) {
+                g_NameEntryRow = 0;
             }
-        } while (D_801DAAAC[D_801DAAA8][(s8)D_801DB0D8][(s8)D_801DB0D4] == 0);
+        } while (D_801DAAAC[D_801DAAA8][(s8)g_NameEntryRow][(s8)g_NameEntryColumn] == 0);
     } else if (pressed & PADLleft) {
         SND_SEPlay(0x100);
         if (*cell != 0 && *cell < 6) {
-            D_801DB0D4 = 9;
+            g_NameEntryColumn = 9;
         } else {
             do {
-                D_801DB0D4 -= 1;
-                if ((s8)D_801DB0D4 < 0) {
-                    D_801DB0D4 = 11;
+                g_NameEntryColumn -= 1;
+                if ((s8)g_NameEntryColumn < 0) {
+                    g_NameEntryColumn = 11;
                 }
-            } while (D_801DAAAC[D_801DAAA8][(s8)D_801DB0D8][(s8)D_801DB0D4] == 0);
+            } while (D_801DAAAC[D_801DAAA8][(s8)g_NameEntryRow][(s8)g_NameEntryColumn] == 0);
         }
     } else if (pressed & PADLright) {
         SND_SEPlay(0x100);
         if (*cell != 0 && *cell < 6) {
-            D_801DB0D4 = 0;
+            g_NameEntryColumn = 0;
         } else {
             do {
-                D_801DB0D4 += 1;
-                if ((s8)D_801DB0D4 >= 12) {
-                    D_801DB0D4 = 0;
+                g_NameEntryColumn += 1;
+                if ((s8)g_NameEntryColumn >= 12) {
+                    g_NameEntryColumn = 0;
                 }
-            } while (D_801DAAAC[D_801DAAA8][(s8)D_801DB0D8][(s8)D_801DB0D4] == 0);
+            } while (D_801DAAAC[D_801DAAA8][(s8)g_NameEntryRow][(s8)g_NameEntryColumn] == 0);
         }
     }
 
     pad = g_PadStates[0].pressed;
     if (pad & PADRdown) {
-        cell = &D_801DAAAC[D_801DAAA8][(s8)D_801DB0D8][(s8)D_801DB0D4];
+        cell = &D_801DAAAC[D_801DAAA8][(s8)g_NameEntryRow][(s8)g_NameEntryColumn];
         switch (*cell) {
             case 1:
-                if (D_801DB0D0 < 4) {
+                if (g_NameEntryPosition < 4) {
                     SND_SEPlay(0x103);
-                    D_801DB0D0 += 1;
+                    g_NameEntryPosition += 1;
                 } else {
                     SND_SEPlay(0x107);
                 }
                 break;
             case 2:
-                if (D_801DB0D0 != 0) {
+                if (g_NameEntryPosition != 0) {
                     SND_SEPlay(0x103);
-                    D_801DB0D0 -= 1;
+                    g_NameEntryPosition -= 1;
                 } else {
                     SND_SEPlay(0x107);
                 }
@@ -401,62 +401,62 @@ MATCH s8 func_801DA114(void) {
                 break;
             default:
                 SND_SEPlay(0x103);
-                D_801DB080.bytes[D_801DB0D0] = *cell;
-                if (D_801DB0D0 < 4) {
-                    D_801DB0D0 += 1;
+                g_Commu02Scratch.bytes[g_NameEntryPosition] = *cell;
+                if (g_NameEntryPosition < 4) {
+                    g_NameEntryPosition += 1;
                 }
                 break;
         }
     }
 
     if ((g_PadStates[0].pressed & PADRright) || (pressed & (PADR1 | PADR2))) {
-        if (D_801DB0D0 < 4) {
+        if (g_NameEntryPosition < 4) {
             SND_SEPlay(0x101);
-            D_801DB0D0 += 1;
+            g_NameEntryPosition += 1;
         }
         return 0;
     } else if (g_PadStates[0].pressed & PADRleft) {
-        if (D_801DB0D0 != 0) {
+        if (g_NameEntryPosition != 0) {
             SND_SEPlay(0x101);
-            D_801DB0D0 -= 1;
+            g_NameEntryPosition -= 1;
         }
         return 0;
     } else if (pressed & PADL1) {
-        if (D_801DB0D0 != 0) {
+        if (g_NameEntryPosition != 0) {
             SND_SEPlay(0x101);
-            D_801DB0D0 -= 1;
+            g_NameEntryPosition -= 1;
         }
         return 0;
     } else if (pressed & PADL2) {
-        if (D_801DB0D0 != 0) {
+        if (g_NameEntryPosition != 0) {
             SND_SEPlay(0x101);
-            D_801DB0D0 -= 1;
+            g_NameEntryPosition -= 1;
         }
         return 0;
     }
     if (g_PadStates[0].pressed & PADRup) {
-        u8 slot = D_801DB0D0;
+        u8 slot = g_NameEntryPosition;
 
-        if (slot != 0 && (D_801DB080.bytes[slot] == 0xFF || D_801DB080.bytes[slot] == 0)) {
-            D_801DB0D0 = slot - 1;
+        if (slot != 0 && (g_Commu02Scratch.bytes[slot] == 0xFF || g_Commu02Scratch.bytes[slot] == 0)) {
+            g_NameEntryPosition = slot - 1;
         }
         SND_SEPlay(0x106);
-        D_801DB080.bytes[D_801DB0D0] = 0xFF;
+        g_Commu02Scratch.bytes[g_NameEntryPosition] = 0xFF;
     } else if (g_PadStates[0].pressed & PADstart) {
         SND_SEPlay(0x104);
         count = 5;
         for (i = 4; i >= 0; i--) {
-            if (D_801DB080.bytes[i] != 0xFF) {
+            if (g_Commu02Scratch.bytes[i] != 0xFF) {
                 break;
             }
             count--;
         }
         if (count < 5) {
             for (i = 4; i >= 0; i--) {
-                if (D_801DB080.bytes[i] != 0xFF) {
+                if (g_Commu02Scratch.bytes[i] != 0xFF) {
                     break;
                 }
-                D_801DB080.bytes[i] = 0;
+                g_Commu02Scratch.bytes[i] = 0;
             }
         }
         D_801F294E += 1;
@@ -469,14 +469,14 @@ MATCH void func_801DA7A4(void) {
     s32 i;
 
     for (i = 0; i < 5; i++) {
-        g_TextVariables[0][i] = g_Characters[Party_GetJoinedCharacter(D_801DB0B4)].name[i];
+        g_TextVariables[0][i] = g_Characters[Party_GetJoinedCharacter(g_Commu02Selection)].name[i];
     }
     g_TextVariables[0][5] = 0;
     for (i = 0; i < 6; i++) {
-        D_801490F8[i] = D_801DB080.bytes[i];
+        D_801490F8[i] = g_Commu02Scratch.bytes[i];
     }
     for (i = 0; i < 5; i++) {
-        g_Characters[Party_GetJoinedCharacter(D_801DB0B4)].name[i] = D_801DB080.bytes[i];
+        g_Characters[Party_GetJoinedCharacter(g_Commu02Selection)].name[i] = g_Commu02Scratch.bytes[i];
     }
     MESSAGE_START_WAIT(MSG_AREA175_NICKNAME_REMINDER);
     D_801F294C = 3;
@@ -492,25 +492,25 @@ MATCH void func_801DA8E8(void) {
 
     started = 0;
     for (i = 4; i >= 0; i--) {
-        if (D_801457E8[Fairy_FindActiveJob(D_801DB0B4)][i] == 0xFF && started == 0) {
+        if (D_801457E8[Fairy_FindActiveJob(g_Commu02Selection)][i] == 0xFF && started == 0) {
             g_TextVariables[0][i] = 0;
         } else {
             started               = 1;
-            g_TextVariables[0][i] = D_801457E8[Fairy_FindActiveJob(D_801DB0B4)][i];
+            g_TextVariables[0][i] = D_801457E8[Fairy_FindActiveJob(g_Commu02Selection)][i];
         }
     }
     g_TextVariables[0][5] = 0;
     for (i = 0; i < 6; i++) {
-        D_801490F8[i] = D_801DB080.bytes[i];
+        D_801490F8[i] = g_Commu02Scratch.bytes[i];
     }
     i    = 0;
     jobs = D_801457E8;
-    src  = D_801DB080.bytes;
+    src  = g_Commu02Scratch.bytes;
     for (; i < 5; i++, src++) {
         if (*src == 0) {
-            jobs[Fairy_FindActiveJob(D_801DB0B4)][i] = 0xFF;
+            jobs[Fairy_FindActiveJob(g_Commu02Selection)][i] = 0xFF;
         } else {
-            jobs[Fairy_FindActiveJob(D_801DB0B4)][i] = *src;
+            jobs[Fairy_FindActiveJob(g_Commu02Selection)][i] = *src;
         }
     }
     MESSAGE_START_WAIT(MSG_AREA175_NICKNAME_REMINDER);

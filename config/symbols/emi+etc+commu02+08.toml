@@ -1,4 +1,5 @@
 ["emi/etc/commu02/08"]
+g_CasinoPayoutSet = { addr = 0x801448F2, source = "The set the casino games read: 0 or 1 picks the row of their payout and prize rates." }
 g_EmiOverlayHeader = { addr = 0x801D0C00, source = "The overlay's payload prologue: the overlay id word the EMI loader compares with the archive's table of contents." }
 FairyCasino_RunHighLow = { addr = 0x801D0C50, type = "func", source = "Overlay entry: dispatches g_Commu02Event0StepRoutines, the high-low game (commu02 scene event 0); its messages are the AREA175 HIGH_LOW and ASK_HOW_MUCH_BET set." }
 FairyCasino_HighLowRunStart = { addr = 0x801D0C8C, type = "func", source = "Step 0 of event 0: switches the BGM to BGM_COMMU02 and plays it." }
@@ -102,6 +103,7 @@ Menu_DrawHeaderBar = { addr = 0x801D8A40, type = "func", source = "Draws the win
 Menu_DrawPortrait = { addr = 0x801D8F8C, type = "func", source = "Draws a 40x48 character portrait from g_MenuPortraitAtlas record atlas_index at sprite_x, sprite_y, shaded dark when shade_mode is nonzero." }
 Party_GetJoinedCharacter = { addr = 0x801D92F4, type = "func", source = "Returns the g_Characters index of the arg-th character whose party_flags has PARTY_FLAG_JOINED, counting the 7 characters in order, or 0xFF when fewer have joined." }
 Menu_DrawPanelIcon = { addr = 0x801D9AC8, type = "func", source = "Draws one menu icon cell at x, y from atlas position u, v with clut and the grey level color, through MenuDrawPanelIcon." }
+g_NameEntryPage = { addr = 0x801DAAA8, source = "The page of the name entry letter grid." }
 g_Commu02Event0StepRoutines = { addr = 0x801DABCC, source = "the 3 step handlers of the commu02 scene event 0, called by func_801D0C50 (the overlay entry) and indexed by the commu step byte D_801F294C" }
 g_Commu02Event0Step0StepRoutines = { addr = 0x801DABD8, source = "2 sub-step handlers of step 0 of the commu02 scene event 0, called by func_801D0C8C (the step 0 handler) and indexed by the commu sub-step byte D_801F294D" }
 g_Commu02Event0Step1StepRoutines = { addr = 0x801DABE0, source = "13 sub-step handlers of step 1 of the commu02 scene event 0, called by func_801D0DA4 (the step 1 handler) and indexed by the commu sub-step byte D_801F294D" }
@@ -122,5 +124,20 @@ g_Commu02Event3Step2StepRoutines = { addr = 0x801DAE44, source = "9 sub-step han
 g_Commu02Event3Step2Sub6StepRoutines = { addr = 0x801DAE68, source = "3 handlers of sub-step 6 of step 2 of the commu02 scene event 3, called by func_801D7474 (the sub-step 6 handler of step 2) and indexed by the commu sub-sub-step byte D_801F294E" }
 g_Commu02Event3Step2Sub7StepRoutines = { addr = 0x801DAE74, source = "5 handlers of sub-step 7 of step 2 of the commu02 scene event 3, called by func_801D7660 (the sub-step 7 handler of step 2) and indexed by the commu sub-sub-step byte D_801F294E" }
 g_MenuPortraitAtlas = { addr = 0x801DAEDC, source = "4-byte portrait atlas records read by Menu_DrawPortrait by atlas index." }
+g_CasinoStake = { addr = 0x801DB07C, source = "The zenny of the round in the casino games: the bet in high-low, the 500 zenny prize in the numbers game, the payout after a win." }
+g_Commu02Scratch = { addr = 0x801DB080, source = "The overlay's scratch bytes: the numbers row, the typed or generated name, and the words each category already gave." }
+g_WordPhraseFirst = { addr = 0x801DB0AD, source = "The message index of the first word of the commu02 word phrase." }
+g_WordPhraseSecond = { addr = 0x801DB0AE, source = "The message index of the second word of the commu02 word phrase; 0xFF when the phrase has one word." }
+g_Commu02Selection = { addr = 0x801DB0B4, source = "The index the commu02 event steps act on: the card position, the picked member, the picked fairy, the word phrase set." }
+g_Commu02ChoiceCursor = { addr = 0x801DB0B8, source = "The two-choice cursor of the commu02 menus: 0 or 1, toggled by left and right." }
+g_HighLowCardIndex = { addr = 0x801DB0BC, source = "The card of the high-low row the guesses have reached." }
+g_HighLowLost = { addr = 0x801DB0C0, source = "Set to 1 when a high-low guess is wrong; the payout then is 0." }
+g_Commu02Tick = { addr = 0x801DB0C4, source = "The step counter of the commu02 slides and waits: counts a slide in 0 to 4 or a wait in frames." }
+g_Commu02HeaderMessage = { addr = 0x801DB0C8, source = "The AREA175 message id drawn in the header bar; 0xFFFF draws none." }
+g_Commu02SavedBgm = { addr = 0x801DB0CC, source = "The BGM id saved while a commu02 event plays its own track." }
+g_NameEntryPosition = { addr = 0x801DB0D0, source = "The letter position the name entry edits." }
+g_NameEntryColumn = { addr = 0x801DB0D4, source = "The column of the cursor on the name entry letter grid." }
+g_NameEntryRow = { addr = 0x801DB0D8, source = "The row of the cursor on the name entry letter grid." }
+g_NameEntryDone = { addr = 0x801DB0DC, source = "Set by the name entry when the player confirmed the name." }
 g_Fairies = { addr = 0x801F2700, source = "the fairy roster: nine bytes a fairy, the five-byte name first" }
 D_801F294F = { addr = 0x801F294F, type = "u8", size = 0x1, source = "the pending selection byte checked by the commu02 fairy list" }

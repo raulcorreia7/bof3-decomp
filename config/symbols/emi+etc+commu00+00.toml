@@ -1,4 +1,5 @@
 ["emi/etc/commu00/00"]
+g_CasinoPayoutSet = { addr = 0x801448F2, source = "The set the casino games read: 0 or 1 picks the row of their payout and prize rates." }
 g_FairyVillageOverlayHeader = { addr = 0x801EEC00, source = "The fairy village overlay's payload prologue: its overlay id, the exploration success thresholds and the label caps." }
 jtbl_801EEC0C = { addr = 0x801EEC0C, type = "Callback", source = "The switch table of Fairy_SpawnWorker: the jump targets of its jr dispatch." }
 g_FairyGifts = { addr = 0x801EEC48, source = "Fairy_GrantGift copies the FairyGift table" }

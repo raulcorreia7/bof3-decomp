@@ -187,7 +187,8 @@ ASSERT_OFFSET(FairyVillage, labels, 0x434);
 ASSERT_SIZE(FairyVillage, FAIRY_VILLAGE_DATA_SIZE);
 
 /* Retail-address data symbols, in address order. */
-extern u8           D_801448F2;
+/* D_801448F2 */
+extern u8           g_CasinoPayoutSet;
 extern s32          D_80145030;
 extern s32          D_8014503C;
 extern s32          D_801455A8;

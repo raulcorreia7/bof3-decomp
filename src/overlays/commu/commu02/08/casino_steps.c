@@ -24,14 +24,14 @@ MATCH void FairyCasino_StartBgm(void) {
     u8  space = STRING_SPACE;
 
     i   = 9;
-    dst = &D_801DB080.bytes[9];
+    dst = &g_Commu02Scratch.bytes[9];
     while (i >= 0) {
         *dst-- = space;
         i--;
     }
-    D_801DB0CC = g_SndBGMId;
-    cues       = g_SelectionSepSlots + g_SndBGMId * 4;
-    sequences  = g_SelectionSequences + g_SndBGMId * 4;
+    g_Commu02SavedBgm = g_SndBGMId;
+    cues              = g_SelectionSepSlots + g_SndBGMId * 4;
+    sequences         = g_SelectionSequences + g_SndBGMId * 4;
     SND_SeqStop(*cues, *sequences);
     SND_BGMRequest(BGM_COMMU02);
     D_801F294D += 1;
@@ -57,21 +57,21 @@ MATCH void FairyCasino_HighLowOpenBetWindows(void) {
     u8 check;
 
     if (D_801F294E == 0) {
-        D_801DB0C4 = 4;
+        g_Commu02Tick = 4;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
         D_801F294E += 1;
         return;
     }
-    count      = D_801DB0C4 - 1;
-    D_801DB0C4 = count;
+    count         = g_Commu02Tick - 1;
+    g_Commu02Tick = count;
     FairyCasino_DrawZennyWindow(0x6E - ((count & BYTE_MASK) * 0x28), 0x48);
-    FairyCasino_DrawValueWindow(0x6E - ((u8)D_801DB0C4 * 0x28), 0x74, 1);
-    check = D_801DB0C4;
+    FairyCasino_DrawValueWindow(0x6E - ((u8)g_Commu02Tick * 0x28), 0x74, 1);
+    check = g_Commu02Tick;
     if (check == 0) {
         MESSAGE_START_WAIT(MSG_AREA175_ASK_HOW_MUCH_BET);
-        D_801DB07C = 0;
-        D_801DB0B4 = 0;
-        D_801F294E = 0;
+        g_CasinoStake      = 0;
+        g_Commu02Selection = 0;
+        D_801F294E         = 0;
         D_801F294D += 1;
     }
 }

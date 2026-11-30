@@ -15,8 +15,8 @@ MATCH void FairyCasino_HighLowEditBet(void) {
     s32 clamped;
     s8  rest;
 
-    g_ScratchPad.cells.bytes[2] = (s8)D_801DB07C / 100;
-    rest                        = (s8)D_801DB07C % 100;
+    g_ScratchPad.cells.bytes[2] = (s8)g_CasinoStake / 100;
+    rest                        = (s8)g_CasinoStake % 100;
     g_ScratchPad.cells.bytes[1] = rest / 10;
     g_ScratchPad.cells.bytes[0] = rest % 10;
 
@@ -26,43 +26,43 @@ MATCH void FairyCasino_HighLowEditBet(void) {
     }
     SND_SEPlay(0x100);
     if (input & PADLleft) {
-        D_801DB0B4 += 1;
-        if ((s8)D_801DB0B4 >= 3) {
-            D_801DB0B4 = 0;
+        g_Commu02Selection += 1;
+        if ((s8)g_Commu02Selection >= 3) {
+            g_Commu02Selection = 0;
         }
     } else if (input & PADLright) {
-        D_801DB0B4 -= 1;
-        if ((s8)D_801DB0B4 < 0) {
-            D_801DB0B4 = 2;
+        g_Commu02Selection -= 1;
+        if ((s8)g_Commu02Selection < 0) {
+            g_Commu02Selection = 2;
         }
     } else if (input & PADLdown) {
-        g_ScratchPad.cells.bytes[(s8)D_801DB0B4] -= 1;
-        if ((s8)g_ScratchPad.cells.bytes[(s8)D_801DB0B4] < 0) {
-            g_ScratchPad.cells.bytes[(s8)D_801DB0B4] = 9;
+        g_ScratchPad.cells.bytes[(s8)g_Commu02Selection] -= 1;
+        if ((s8)g_ScratchPad.cells.bytes[(s8)g_Commu02Selection] < 0) {
+            g_ScratchPad.cells.bytes[(s8)g_Commu02Selection] = 9;
         }
     } else if (input & PADLup) {
-        g_ScratchPad.cells.bytes[(s8)D_801DB0B4] += 1;
-        if ((s8)g_ScratchPad.cells.bytes[(s8)D_801DB0B4] >= 10) {
-            g_ScratchPad.cells.bytes[(s8)D_801DB0B4] = 0;
+        g_ScratchPad.cells.bytes[(s8)g_Commu02Selection] += 1;
+        if ((s8)g_ScratchPad.cells.bytes[(s8)g_Commu02Selection] >= 10) {
+            g_ScratchPad.cells.bytes[(s8)g_Commu02Selection] = 0;
         }
     }
 
-    price      = (s8)g_ScratchPad.cells.bytes[2] * 100 + (s8)g_ScratchPad.cells.bytes[1] * 10 + (s8)g_ScratchPad.cells.bytes[0];
-    D_801DB07C = price;
-    clamped    = price < 0 ? 0 : price > 100 ? 100 : price;
-    D_801DB07C = clamped;
+    price         = (s8)g_ScratchPad.cells.bytes[2] * 100 + (s8)g_ScratchPad.cells.bytes[1] * 10 + (s8)g_ScratchPad.cells.bytes[0];
+    g_CasinoStake = price;
+    clamped       = price < 0 ? 0 : price > 100 ? 100 : price;
+    g_CasinoStake = clamped;
     if (g_Zenny < (u32)clamped) {
-        D_801DB07C = (s16)g_Zenny;
+        g_CasinoStake = (s16)g_Zenny;
     }
     goto draw;
 
 confirm:
     if (g_PadStates[0].pressed & g_InputMasks[INPUT_SLOT_CONFIRM]) {
         SND_SEPlay(0x102);
-        if (D_801DB07C != 0) {
-            D_801DB0C4 = 4;
+        if (g_CasinoStake != 0) {
+            g_Commu02Tick = 4;
             SND_SEPlay(0x104);
-            g_SaveData.zenny -= D_801DB07C;
+            g_SaveData.zenny -= g_CasinoStake;
             D_801F294E++;
             goto draw;
         }
@@ -71,13 +71,13 @@ confirm:
     } else {
         SND_SEPlay(0x102);
     }
-    D_801DB0C4 = 0;
+    g_Commu02Tick = 0;
     D_801F294E += 2;
 
 draw:
     if (D_801F294C == 1 && D_801F294D == 2) {
         FairyCasino_DrawZennyWindow(0x6E, 0x48);
-        FairyCasino_DrawValueWindow(0x6E, 0x74, (u8)(D_801DB0B4 + 1));
-        FairyCasino_DrawCellUnderline(0xB4 - (s8)D_801DB0B4 * 8, 0x99);
+        FairyCasino_DrawValueWindow(0x6E, 0x74, (u8)(g_Commu02Selection + 1));
+        FairyCasino_DrawCellUnderline(0xB4 - (s8)g_Commu02Selection * 8, 0x99);
     }
 }

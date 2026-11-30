@@ -20,5 +20,5 @@ segments:
     vram: 0x801DAAA8
     align: 4
     subsegments:
-      - [0x9EA8, bin, D_801DAAA8]
+      - [0x9EA8, bin, g_NameEntryPage]
   - [0xA4E0]
