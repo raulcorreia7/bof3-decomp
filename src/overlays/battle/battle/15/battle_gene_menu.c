@@ -1658,7 +1658,7 @@ MATCH static void Battle_ApplyFormStats(u8 slot) {
         if (ability == CHARACTER_ABILITY_COUNT - 1) {
             break;
         }
-        ability_id = D_800B5008[slot][index];
+        ability_id = g_BattleFormAbilityIds[slot][index];
         if (ability_id == 0) {
             break;
         }
