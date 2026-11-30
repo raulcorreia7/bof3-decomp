@@ -1,0 +1,301 @@
+/* The victory screen: the experience and zenny split, the item drops and the step to the level-up panel. */
+#include "batl_end_00.h"
+
+MATCH void func_801EEC60(void) {
+    /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
+    u32 index;
+
+    SYS_DISPATCH_INDEX(D_801F0C98, index);
+}
+
+/* func_801EEC94 */
+MATCH void Battle_DispatchUIMode(void) {
+    D_801F0CA4[g_Battle.ui_mode]();
+}
+
+MATCH void func_801EECD0(void) {
+    u32* pool = &g_Battle.outcome.reward_exp;
+    u8   count;
+
+    if (*pool != 0 && (count = func_801EEDA8()) != 0) {
+        *pool = (*pool + count - 1) / count;
+    } else {
+        *pool = 0;
+    }
+    TEXT_Format(g_TextVariables, D_801EEC04, g_Battle.outcome.reward_exp);
+    g_BattleEventSlots[0].payload = UI_MessageGetText(5);
+    EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & 0x7F, 0);
+    g_Battle.ui_mode += 1;
+}
+
+MATCH u8 func_801EEDA8(void) {
+    u8 count = 0;
+    u8 slot;
+
+    for (slot = 0; slot < g_Battle.party_count; slot++) {
+        if (Battle_SlotIsBlocked(slot) == 0) {
+            if ((g_Game.members[slot].u.turn.action_flags.volatile_value & BATTLER_ACTION_SELECT_EXCLUDED) == 0) {
+                count++;
+            }
+        }
+    }
+
+    return count;
+}
+
+MATCH void func_801EEE4C(void) {
+    UI_PanelOpenTask(1, 4);
+
+    g_UIPanelTasks[1].mode   = 4;
+    g_UIPanelTasks[1].state  = 0;
+    g_UIPanelTasks[1].unk_09 = g_Battle.party_count * 16 + 4;
+    if (g_Battle.outcome.reward_exp < 30) {
+        D_801463B0 = 1;
+    } else {
+        D_801463B0 = g_Battle.outcome.reward_exp / 30;
+    }
+    {
+        /* Base held once for the read-modify-write, as in retail. */
+        u8* counter = (u8*)&g_Battle.ui_mode;
+
+        *counter += 1;
+    }
+}
+
+/* func_801EEEE0 */
+MATCH void Battle_AdvanceUIModeOnPress(void) {
+    if (g_PadStates[0].held != 0) {
+        volatile u8* counter = &g_Battle.ui_mode;
+        *counter += 1;
+    }
+}
+
+/* Adds the battle's reward experience a step at a time; a held input pays the rest
+ * at once, and either branch clears the amount and advances the UI state. */
+MATCH void func_801EEF14(void) {
+    if (g_PadStates[0].held != 0 && EMI_IsReady()) {
+        Battle_GivePartyExp(g_Battle.outcome.reward_exp);
+        g_Battle.outcome.reward_exp = 0;
+        g_Battle.ui_mode += 1;
+    } else if ((s32)g_Battle.outcome.reward_exp - D_801463B0 > 0) {
+        Battle_GivePartyExp(D_801463B0);
+        g_Battle.outcome.reward_exp -= D_801463B0;
+    } else {
+        Battle_GivePartyExp(g_Battle.outcome.reward_exp);
+        g_Battle.outcome.reward_exp = 0;
+        g_Battle.ui_mode += 1;
+    }
+}
+
+/* func_801EEFCC */
+MATCH void Battle_WaitVictoryLoad(void) {
+    if (EMI_IsReady() != 0) {
+        g_Battle.selection = 0;
+        g_Battle.ui_mode   = 0;
+        g_Battle.ui_step += 1;
+    }
+}
+
+MATCH void func_801EF018(void) {
+    D_801F0CB8[g_Battle.ui_mode]();
+}
+
+/* Steps g_Battle.selection over the party members, asking Battle_GetLevelUpGain about each member's id. On
+ * the first hit it sets bit 5 of g_Battle.outcome.result and steps g_Battle.ui_mode; when no member hits it
+ * resets g_Battle.ui_mode and steps g_Battle.ui_step. Retail reaches g_Battle.ui_mode, the selected
+ * member's id byte and g_Battle.outcome.result as offsets from the g_Battle.selection address, so this
+ * keeps the address view. */
+/* func_801EF054 */
+MATCH void Battle_NextLevelUpMember(void) {
+    u8* state = &g_Battle.selection;
+    u8* cursor;
+    u8* step;
+    u8  id;
+    u8  mode;
+
+    if (*state < g_Battle.party_count) {
+        cursor = state;
+        do {
+            id        = Battle_GetCharacterSlot(g_Game.members[*cursor].chr.character_id);
+            cursor[2] = id;
+            *cursor += 1;
+            if (Battle_GetLevelUpGain(id, 0) != 0) {
+                mode = cursor[-1] + 1;
+                cursor[0x43] |= 0x20;
+                cursor[-1] = mode;
+                return;
+            }
+        } while (*cursor < g_Battle.party_count);
+    }
+    step             = &g_Battle.ui_step;
+    g_Battle.ui_mode = 0;
+    *step += 1;
+}
+
+/* Opens the victory level-up panel for the character the battle cursor points at: counts the
+ * stat rows the level-ups add and the ability rows the next level teaches, then sizes the panel.
+ */
+/* func_801EF140 */
+MATCH void Battle_OpenLevelUpPanel(void) {
+    u16 i;
+    s32 height;
+    u8  step;
+
+    height = 0;
+    if (g_PadStates[0].pressed == 0) {
+        return;
+    }
+    func_801DE9A8((g_Battle.selection - 1) & BYTE_MASK);
+    g_Battle.level       = g_Characters[g_Battle.cursor.gene.column].level;
+    g_Battle.level_shown = g_Characters[g_Battle.cursor.gene.column].level + Battle_GetLevelUpGain(g_Battle.cursor.gene.column, 0);
+    sprintf((char*)D_801490F8, D_801EEC04, g_Battle.level_shown);
+    g_BattleEventSlots[0].payload = UI_MessageGetText(7);
+    for (i = 1; i < 7; i++) {
+        if (Battle_GetLevelUpGain(g_Battle.cursor.gene.column, (u8)i) != 0) {
+            height += 0x10;
+        }
+    }
+    if (g_LevelGrowth[g_Battle.cursor.gene.column][g_Battle.level].ability != 0) {
+        height += 0x10;
+    }
+    if (g_LevelGrowth[g_Battle.cursor.gene.column][g_Battle.level].extra_ability != 0) {
+        height += 0x10;
+    }
+    UI_PanelOpenTask(1, 4);
+    g_UIPanelTasks[1].mode   = 0;
+    g_UIPanelTasks[1].state  = 0;
+    g_UIPanelTasks[1].unk_09 = height + 4;
+    /* FAKE: retail writes the three fields above before loading the two below. */
+    FAKE_BARRIER();
+    step                     = g_Battle.ui_mode;
+    g_UIPanelTasks[1].unk_0A = g_Battle.cursor.gene.column;
+    g_UIPanelTasks[1].unk_0B = g_Battle.level;
+    g_Battle.ui_mode         = step - 1;
+}
+
+MATCH void func_801EF30C(void) {
+    D_801F0CC0[g_Battle.ui_mode]();
+}
+
+/* Ends the battle on the victory screen: applies each member's level-ups, pays out the reward zenny
+ * and fills the reward and drop panels before loading the next area's archive. */
+/* func_801EF348 */
+MATCH void Battle_EndVictoryScreen(void) {
+    u8 i;
+    u8 j;
+
+    if ((g_Battle.outcome.result & 0x20) != 0) {
+        if (g_PadStates[0].pressed == 0) {
+            return;
+        }
+    }
+    if (g_PadStates[0].held == 0) {
+        return;
+    }
+    for (i = 0; i < g_Battle.party_count; i++) {
+        if (Battle_GetLevelUpGain(Battle_GetCharacterSlot(g_Game.members[i].chr.character_id), 0) != 0) {
+            Char_ApplyLevelUps(Battle_GetCharacterSlot(g_Game.members[i].chr.character_id));
+        }
+    }
+    if ((u8)Battle_HasMidasStone() != 0) {
+        g_Battle.outcome.reward_zenny += (u32)g_Battle.outcome.reward_zenny >> 1;
+    }
+    g_UIPanelTasks[1].active = 0;
+    UI_PanelOpenTask(1, 4);
+    g_UIPanelTasks[1].mode  = 5;
+    g_UIPanelTasks[1].state = 0;
+    sprintf(g_TextVariables, D_801EEC04, g_Battle.outcome.reward_zenny);
+    g_BattleEventSlots[0].payload = UI_MessageGetText(6);
+    if ((u32)g_Battle.outcome.reward_zenny < 30) {
+        D_801463B0 = 1;
+    } else {
+        D_801463B0 = (u32)g_Battle.outcome.reward_zenny / 30;
+    }
+    if (g_Battle.outcome.drop_count != 0) {
+        UI_PanelOpenTask(0x15, 4);
+        g_UIPanelTasks[21].mode   = 1;
+        g_UIPanelTasks[21].pos.vx = 0x14;
+        g_UIPanelTasks[21].pos.vy = 0x46;
+        g_UIPanelTasks[21].unk_09 = ((g_Battle.outcome.drop_count - 1) / 2) * 13 + 18;
+        if (g_Battle.outcome.drop_count >= 2) {
+            for (i = 0; i < g_Battle.outcome.drop_count - 1; i++) {
+                for (j = i + 1; j < g_Battle.outcome.drop_count; j++) {
+                    if (g_Battle.outcome.drops.items[i] > g_Battle.outcome.drops.items[j]) {
+                        g_Battle.outcome.drops.items[i] ^= g_Battle.outcome.drops.items[j];
+                        g_Battle.outcome.drops.items[j] ^= g_Battle.outcome.drops.items[i];
+                        g_Battle.outcome.drops.items[i] ^= g_Battle.outcome.drops.items[j];
+                        g_Battle.outcome.drops.item_counts[i] ^= g_Battle.outcome.drops.item_counts[j];
+                        g_Battle.outcome.drops.item_counts[j] ^= g_Battle.outcome.drops.item_counts[i];
+                        g_Battle.outcome.drops.item_counts[i] ^= g_Battle.outcome.drops.item_counts[j];
+                    }
+                }
+            }
+        }
+    }
+    g_EmiStreamFlags |= 0x20;
+    EMI_ArchiveLoad(g_GameAreaId + EMI_SLOT_AREA);
+    {
+        /* Base held once for the read-modify-write, as in retail. */
+        u8* counter = (u8*)&g_Battle.ui_mode;
+
+        *counter += 1;
+    }
+}
+
+/* func_801EF6C0 */
+MATCH s32 Battle_HasMidasStone(void) {
+    u8 slot;
+
+    for (slot = 0; slot < g_Battle.party_count; slot++) {
+        if (Battle_SlotIsBlocked(slot) == 0) {
+            if ((g_Game.members[slot].chr.equip.accessories[0] == ACCESSORY_MIDAS_STONE) || (g_Game.members[slot].chr.equip.accessories[1] == ACCESSORY_MIDAS_STONE)) {
+                return 1;
+            }
+        }
+    }
+
+    return 0;
+}
+
+MATCH void func_801EF77C(void) {
+    if (g_PadStates[0].held != 0) {
+        g_Battle.selection = 0;
+        g_Battle.ui_mode += 1;
+    }
+}
+
+/* Adds the battle's reward zenny a step at a time; a held input pays the rest at
+ * once, and either branch clears the amount and advances the UI state. */
+/* func_801EF7B4 */
+MATCH void Battle_PayRewardZenny(void) {
+    if (g_PadStates[0].held != 0 && EMI_IsReady()) {
+        Party_AddZenny(g_Battle.outcome.reward_zenny, 0);
+        g_Battle.outcome.reward_zenny = 0;
+        g_Battle.ui_mode += 1;
+    } else if (g_Battle.outcome.reward_zenny - D_801463B0 > 0) {
+        Party_AddZenny(D_801463B0, 0);
+        g_Battle.outcome.reward_zenny -= D_801463B0;
+    } else {
+        Party_AddZenny(g_Battle.outcome.reward_zenny, 0);
+        g_Battle.outcome.reward_zenny = 0;
+        g_Battle.ui_mode += 1;
+    }
+}
+
+/* func_801EF870 */
+MATCH void Battle_GrantQueuedItems(void) {
+    u8  slot;
+    u16 item;
+
+    if (EMI_IsReady() != 0) {
+        for (slot = 0; slot < g_Battle.outcome.drop_count; slot++) {
+            item = g_Battle.outcome.drops.items[slot];
+            Item_Add(item >> 8, item & BYTE_MASK, g_Battle.outcome.drops.item_counts[slot], 0);
+        }
+
+        g_Battle.phase.step     = 4;
+        g_Battle.phase.sub_step = 0;
+        g_Battle.ui_step        = 0;
+        g_Battle.ui_mode        = 0;
+    }
+}

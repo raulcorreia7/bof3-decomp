@@ -10,16 +10,7 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, D_801EEC00]
-      - [0xC, c, func_801EEC0C]
-      - [0x40, c, Battle_StartGameOver]
-      - [0x7C, c, Battle_PlaceGameOverParty]
-      - [0x2B8, c, func_801EEEB8]
-      - [0x310, c, Battle_RunDefeatFade]
-      - [0x4A8, c, Battle_UpdateGameOver]
-      - [0x580, c, func_801EF180]
-      - [0x718, c, Battle_DrawBlackScreen]
-      - [0x7B4, c, func_801EF3B4]
-      - [0x87C, c, func_801EF47C]
+      - [0xC, c, battle_game_over]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code
