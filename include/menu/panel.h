@@ -280,8 +280,7 @@ typedef struct MenuPanelGauge {
 
 /* The cursor and the pick of a choice: the battle use or equip choice, the equipment slot list and the equipment compare window. */
 typedef struct MenuPanelSelection {
-    u8 unk_08;
-    u8 unk_09;
+    u8 pad_08[2];
     u8 cursor;   /* the button or slot the cursor is on */
     u8 selected; /* the one picked, 0xFF until then */
     u8 member;   /* the party order index */
@@ -289,8 +288,7 @@ typedef struct MenuPanelSelection {
 
 /* The skill list of a party member: the shop's skill ink windows. */
 typedef struct MenuPanelSkills {
-    u8 unk_08;
-    u8 unk_09;
+    u8 pad_08[2];
     u8 member; /* the character whose skills are listed */
     u8 cursor; /* the cursor's skill row */
     u8 mark;   /* the skill row picked, 0xFF until then */
@@ -298,7 +296,7 @@ typedef struct MenuPanelSkills {
 
 /* The battle result windows: Battle_DrawResultWindow's height. */
 typedef struct MenuPanelResult {
-    u8 unk_08;
+    u8 pad_08;
     u8 height; /* the window height in pixels */
     u8 column; /* the gene column, Battle_GetLevelUpGain's first argument */
     u8 level;  /* the level gained */
@@ -371,7 +369,7 @@ typedef struct MenuPanelBuy {
 typedef struct MenuPanelFormation {
     u8 pad_08[2];
     u8 index; /* Menu_DrawFormationPreview's index */
-    u8 unk_0B;
+    u8 pad_0B;
     u8 blink; /* non-zero blinks the cursor frame over it */
 } MenuPanelFormation;
 
@@ -382,17 +380,6 @@ typedef struct MenuPanelSort {
     u8 mark;   /* the sort drawn raised beside the cursor */
     u8 cursor; /* the highlighted sort */
 } MenuPanelSort;
-
-/* Cells whose purpose is not read yet, by address. */
-typedef struct MenuPanelCellsRaw {
-    u8 unk_08;
-    u8 unk_09;
-    u8 unk_0A;
-    u8 unk_0B;
-    u8 unk_0C;
-} MenuPanelCellsRaw;
-
-ASSERT_SIZE(MenuPanelCellsRaw, 0x05);
 
 /* The cells 0x08..0x0C mean different things to each panel type; each user reads the view of its type. */
 typedef union MenuPanelCells {
@@ -415,7 +402,7 @@ typedef union MenuPanelCells {
     MenuPanelBuy       buy;        /* the shop's price panel */
     MenuPanelFormation formation;  /* the formation preview */
     MenuPanelSort      sort;       /* the sort choice window */
-    MenuPanelCellsRaw  addr;       /* cells whose purpose is not read yet, by address */
+    u8                 work[5];    /* the cells of a panel type with no view */
 } MenuPanelCells;
 
 ASSERT_SIZE(MenuPanelCells, 0x05);

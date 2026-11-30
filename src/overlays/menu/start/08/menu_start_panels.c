@@ -659,7 +659,7 @@ MATCH void func_801EAA14(MenuPanelTask* task) {
     x     = task->pos.vx + 7;
     y     = task->pos.vy + 6;
     item  = (u8*)task->item_table;
-    if (task->v.addr.unk_0A == 0) {
+    if (task->v.work[2] == 0) {
         return;
     }
     portrait_x = (task->pos.vx + 0x5D) & HALF_MASK;
@@ -732,7 +732,7 @@ MATCH void func_801EAA14(MenuPanelTask* task) {
         TEXT_Format(g_UITextFormatBuffer, D_801D0F24, character->stats.max_ap);
         UI_TextDrawGlyphString(stat_x, (s16)(y + 0x25), color, g_UITextFormatBuffer);
         y += 0x34;
-    } while (count < task->v.addr.unk_0A);
+    } while (count < task->v.work[2]);
 }
 
 /* func_801EAEC4 */

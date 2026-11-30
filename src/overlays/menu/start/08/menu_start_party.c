@@ -123,7 +123,7 @@ MATCH void Menu_FormationOpen(void) {
         i = 0;
         while (i < Party_CountOrder(PARTY_ORDER_FIELD)) {
             /* FAKE: retail reads g_UIPanelTasks[0].v.member.row as u8[]. */
-            ((u8*)&g_UIPanelTasks[0].v.member.row)[((i + 4) * 9) << 2] = 1;
+            (&g_UIPanelTasks[0].v.member.row)[((i + 4) * 9) << 2] = 1;
             i++;
         }
         timer = &g_MenuStep.state;
@@ -292,7 +292,7 @@ MATCH void Menu_FormationClose(void) {
         i = 0;
         while (i < Party_CountOrder(PARTY_ORDER_FIELD)) {
             /* FAKE: retail reads g_UIPanelTasks[0].v.member.row as u8[]. */
-            ((u8*)&g_UIPanelTasks[0].v.member.row)[((i + 4) * 9) << 2] = 0;
+            (&g_UIPanelTasks[0].v.member.row)[((i + 4) * 9) << 2] = 0;
             i++;
         }
         timer = &g_MenuStep.sub_step;
@@ -594,18 +594,18 @@ MATCH void Menu_OpenFormation(void) {
             }
             if (col != 0) {
                 if ((bit & g_PartyMenuFlags) != 0 && panel_index < limit) {
-                    table[col]                = 1;
-                    panel                     = &g_UIPanelTasks[MENU_PANEL_CARD_FIRST] + panel_index;
-                    panel->panel              = 6;
-                    panel->mode               = 0xB;
-                    panel->state              = 2;
-                    panel->pos.vx             = (col - 1) * 0x4B + 0x140;
-                    panel->v.formation.index  = group_base + panel_index;
-                    panel->active             = 1;
-                    panel->pos.vy             = row * 0x36 + 0x3E;
-                    panel->v.formation.unk_0B = panel_index;
-                    panel->v.formation.blink  = 0;
-                    panel->u.addr.unk_10      = 0xE00;
+                    table[col]               = 1;
+                    panel                    = &g_UIPanelTasks[MENU_PANEL_CARD_FIRST] + panel_index;
+                    panel->panel             = 6;
+                    panel->mode              = 0xB;
+                    panel->state             = 2;
+                    panel->pos.vx            = (col - 1) * 0x4B + 0x140;
+                    panel->v.formation.index = group_base + panel_index;
+                    panel->active            = 1;
+                    panel->pos.vy            = row * 0x36 + 0x3E;
+                    panel->v.work[3]         = panel_index;
+                    panel->v.formation.blink = 0;
+                    panel->u.addr.unk_10     = 0xE00;
                 } else {
                     table[col] = 0;
                 }
