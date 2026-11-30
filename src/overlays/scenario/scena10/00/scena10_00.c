@@ -2370,8 +2370,7 @@ MATCH void Scene_Mode10BeginAtStep1(void) {
     g_ScenarioState.step     = 1;
 }
 
-/* func_801FDAD4 */
-MATCH void Scene_Mode13BeginAtStep5(void) {
+MATCH void func_801FDAD4(void) {
     *SELF(s8) = 0;
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 0xD;
