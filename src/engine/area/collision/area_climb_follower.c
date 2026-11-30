@@ -86,7 +86,8 @@ MATCH bool func_801BD938(void) {
     return 0;
 }
 
-MATCH void func_801BDAB8(void) {
+/* func_801BDAB8 */
+MATCH void Area_QueuePartyDraw(void) {
     s32 index;
     s32 off;
 

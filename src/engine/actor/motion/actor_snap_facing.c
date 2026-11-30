@@ -22,7 +22,8 @@ MATCH void Actor_SnapFacing(u8 arg_a, u8 arg_b, u8 arg_c) {
     }
 }
 
-MATCH bool func_801BB934(s32 first_index, s32 second_index, s8 route_value, s32 expected_value) {
+/* func_801BB934 */
+MATCH bool Actor_SnapFacingByCells(s32 first_index, s32 second_index, s8 route_value, s32 expected_value) {
     s32 expected;
 
     expected = expected_value & BYTE_MASK;

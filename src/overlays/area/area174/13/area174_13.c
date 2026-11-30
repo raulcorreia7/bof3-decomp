@@ -12,7 +12,8 @@ MATCH static s32 Area_MyriaRoomParticlesRun(void) {
     SYS_DISPATCH_BYTE(D_801F4FAC, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_MyriaRoomParticlesStop(void) {
     if (SELF(Actor)->work[3] != 0) {
         Area_MyriaRoomClearParticles();
     }
@@ -58,7 +59,8 @@ MATCH static void Area_MyriaRoomParticlesEmitOn(void) {
     }
 }
 
-MATCH static void func_801F2E28(void) {
+/* func_801F2E28 */
+MATCH static void Area_MyriaRoomShotsRun(void) {
     if (!(Area_UpdateShots() & BYTE_MASK)) {
         Actor_Clear();
     }

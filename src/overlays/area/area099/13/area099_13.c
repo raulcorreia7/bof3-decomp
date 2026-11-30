@@ -36,7 +36,7 @@ MATCH static void Area_RiseRun(void) {
 
 /* func_801F2DAC */
 MATCH static void Area_RiseStart(void) {
-    SELF(Actor)->unk_0A  = 0x48;
+    SELF(Actor)->counter = 0x48;
     SELF(Actor)->work[1] = 1;
     g_CurrentActor->unk_7E -= 2;
 }
@@ -46,9 +46,9 @@ MATCH static void Area_RiseStep(void) {
     Actor* actor;
 
     actor = SELF(Actor);
-    if (actor->unk_0A != 0) {
-        actor->pos.y.fixed -= D_801F4990[actor->unk_0A & 0xF] << 11;
-        actor->unk_0A--;
+    if (actor->counter != 0) {
+        actor->pos.y.fixed -= D_801F4990[actor->counter & 0xF] << 11;
+        actor->counter--;
         g_CurrentActor->unk_7E -= 2;
     } else {
         actor->work[1] = 0;

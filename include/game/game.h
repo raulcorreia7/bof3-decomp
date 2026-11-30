@@ -425,8 +425,10 @@ extern Callback* D_801CD4C0[20];
 extern Callback* D_801CD510[20];
 /* D_801CD560 */
 extern u8        s_AreaProbeCellCodes[8];
-extern Callback  D_801CD568[2];
-extern Callback  D_801CD570[5];
+/* D_801CD568 */
+extern Callback  g_AreaScrollModeHandlers[2];
+/* D_801CD570 */
+extern Callback  g_AreaScrollStepHandlers[5];
 extern u8        D_801CD584[56];
 /* D_801CD5BC */
 /* D_801CD770 */

@@ -15,8 +15,8 @@ MATCH void Area_PillarStart(void) {
 
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     work                          = SELF(Actor);
-    work->unk_0A                  = D_801F3944[(COORD_INT(work->pos.x) & 0x1) | ((COORD_INT(work->pos.y) & 0x1) << 1)];
-    SELF(Actor)->timer            = SELF(Actor)->unk_0A + (RANDOM_MASK(0x2F));
+    work->counter                 = D_801F3944[(COORD_INT(work->pos.x) & 0x1) | ((COORD_INT(work->pos.y) & 0x1) << 1)];
+    SELF(Actor)->timer            = SELF(Actor)->counter + (RANDOM_MASK(0x2F));
     Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), 0);
     SELF(Actor)->header.step++;
 }
@@ -53,7 +53,7 @@ MATCH static void Area_PillarSink(void) {
     Area_PillarDraw(SELF(Actor)->timer >> 2);
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer < 8U) {
-        SELF(Actor)->timer       = SELF(Actor)->unk_0A;
+        SELF(Actor)->timer       = SELF(Actor)->counter;
         SELF(Actor)->header.step = 1;
     }
 }
@@ -145,7 +145,7 @@ MATCH static void func_801F32A8(void) {
 
     level                      = SELF(Actor);
     countdown                  = D_801F395C[(COORD_INT(level->pos.x) & 1) | ((COORD_INT(level->pos.y) & 1) << 1)];
-    level->unk_0A              = countdown;
+    level->counter             = countdown;
     level->timer               = countdown;
     from                       = SELF(Actor);
     distance                   = Area_HeightSample(from->pos.x.fixed, from->pos.y.fixed);
@@ -225,7 +225,7 @@ MATCH static void Area_LeaningPillarSink(void) {
     Area_LeaningPillarDraw(SELF(Actor)->timer >> 2);
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer < 8U) {
-        SELF(Actor)->timer       = SELF(Actor)->unk_0A;
+        SELF(Actor)->timer       = SELF(Actor)->counter;
         SELF(Actor)->header.step = 1;
     }
 }

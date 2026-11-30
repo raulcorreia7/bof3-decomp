@@ -7,7 +7,7 @@ MATCH static s32 Area_RunGlideStep(void) {
 }
 
 MATCH void func_801F2C48(void) {
-    SELF(Actor)->unk_0A  = 0x40;
+    SELF(Actor)->counter = 0x40;
     SELF(Actor)->work[1] = 1;
     g_Game.current->u.field.unk_122 -= 2;
 }

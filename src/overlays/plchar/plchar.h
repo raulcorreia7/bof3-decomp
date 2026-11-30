@@ -56,7 +56,7 @@
 #define CHAR_START_FACING_TURN(PREPARE)                      \
     PREPARE();                                               \
     Script_Request((SELF(Actor)->direction - 1) / 2 + 0x42); \
-    SELF(Actor)->unk_0A  = 0xB;                              \
+    SELF(Actor)->counter = 0xB;                              \
     SELF(Actor)->work[0] = 1
 
 /* Chooses a direction and requests its script. */
@@ -78,7 +78,7 @@
     PREPARE();                                                               \
     Script_Request((((s32)(SELF(Actor)->direction - 1) / 2) + 0x42) & 0xFF); \
     SELF(Actor)->param.unk_0B = 0;                                           \
-    SELF(Actor)->unk_0A       = 0xB;                                         \
+    SELF(Actor)->counter      = 0xB;                                         \
     SELF(Actor)->work[0]      = 1
 
 /* Probes facing clearance for the character's free-direction choice; sets SELF(Actor)->unk_2B to 0 when blocked. */

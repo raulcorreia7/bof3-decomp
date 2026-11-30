@@ -20,7 +20,7 @@ MATCH void Actor_FacingCheckStart(void) {
     COORD_INT(work->pos.z) = (s16)((u16)COORD_INT(g_Game.members[0].pos.z) + 0xC0);
     work->vel.x            = g_FacingOffsets[work->direction].x * 0x10;
     step                   = g_FacingOffsets[work->direction].y * 0x10;
-    work->unk_0A           = 0xE;
+    work->counter          = 0xE;
     flags                  = SELF(Actor);
     work->vel.y            = step;
     flags->param.unk_0B    = 0;
@@ -44,7 +44,7 @@ MATCH void Actor_FacingCheckMove(void) {
             SELF(Actor)->header.mode++;
             return;
         }
-        if (--SELF(Actor)->unk_0A != 0) {
+        if (--SELF(Actor)->counter != 0) {
             return;
         }
     }

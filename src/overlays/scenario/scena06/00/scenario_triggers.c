@@ -223,11 +223,11 @@ MATCH static s8 func_801FD3BC(Actor* entry, s8 dir_x, s8 dir_y, s16 vz_start, s1
     } else {
         SELF(Actor)->param.unk_0B = 0;
     }
-    SELF(Actor)->unk_0A = 16 / size;
-    SELF(Actor)->vel.z  = vz_start << 8;
+    SELF(Actor)->counter = 16 / size;
+    SELF(Actor)->vel.z   = vz_start << 8;
     if (span != 0) {
-        SELF(Actor)->vel.x = (dir_x << 15) / (SELF(Actor)->unk_0A * span);
-        SELF(Actor)->vel.y = (dir_y << 15) / (SELF(Actor)->unk_0A * span);
+        SELF(Actor)->vel.x = (dir_x << 15) / (SELF(Actor)->counter * span);
+        SELF(Actor)->vel.y = (dir_y << 15) / (SELF(Actor)->counter * span);
     } else {
         SELF(Actor)->vel.y = 0;
         SELF(Actor)->vel.x = 0;
@@ -246,13 +246,13 @@ MATCH static s8 func_801FD568(Actor* entry, s8 dir_x, s8 dir_y, s16 vz_start, s1
     work              = SELF(Actor);
     speed             = work->vel.z;
     sum               = work->pos.x.fixed;
-    count             = work->unk_0A - 1;
+    count             = work->counter - 1;
     work->pos.x.fixed = sum + work->vel.x;
     work->pos.y.fixed += work->vel.y;
     COORD_INT(work->pos.z) += work->vel.z >> 8;
-    work->unk_0A = count;
-    work->vel.z  = speed + vz_delta;
-    height       = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
+    work->counter = count;
+    work->vel.z   = speed + vz_delta;
+    height        = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     if (SELF(Actor)->vel.z < 0 && height > COORD_INT(SELF(Actor)->pos.z) + 576) {
         COORD_INT(SELF(Actor)->pos.z) = height + 576;
     }
@@ -260,9 +260,9 @@ MATCH static s8 func_801FD568(Actor* entry, s8 dir_x, s8 dir_y, s16 vz_start, s1
         SELF(Actor)->mirror = flags != 0;
         Script_Request(landing_script);
     }
-    if (SELF(Actor)->unk_0A == 0) {
+    if (SELF(Actor)->counter == 0) {
         if (SELF(Actor)->param.unk_0B != 0) {
-            SELF(Actor)->unk_0A = 0x10 / g_RouteSpeedScale[entry->work[1]];
+            SELF(Actor)->counter = 0x10 / g_RouteSpeedScale[entry->work[1]];
             SELF(Actor)->param.unk_0B -= 1;
         } else {
             Actor_ApplyVelocity();

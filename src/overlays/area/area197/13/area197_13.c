@@ -405,16 +405,16 @@ MATCH static void Area_RunSubStep(void) {
 }
 
 MATCH void func_801F3F80(void) {
-    SELF(Actor)->unk_0A  = 4;
+    SELF(Actor)->counter = 4;
     SELF(Actor)->work[1] = 1;
     g_CurrentActor->unk_7E -= 2;
 }
 
 MATCH static void func_801F3FC0(void) {
-    if (SELF(Actor)->unk_0A != 0) {
-        SELF(Actor)->pos.x.fixed += D_801F4A88[SELF(Actor)->unk_0A & 0xF] << 11;
-        SELF(Actor)->pos.y.fixed -= D_801F4A88[SELF(Actor)->unk_0A & 0xF] << 11;
-        SELF(Actor)->unk_0A -= 1;
+    if (SELF(Actor)->counter != 0) {
+        SELF(Actor)->pos.x.fixed += D_801F4A88[SELF(Actor)->counter & 0xF] << 11;
+        SELF(Actor)->pos.y.fixed -= D_801F4A88[SELF(Actor)->counter & 0xF] << 11;
+        SELF(Actor)->counter -= 1;
         g_CurrentActor->unk_7E -= 2;
     } else {
         SELF(Actor)->work[1] = 0;

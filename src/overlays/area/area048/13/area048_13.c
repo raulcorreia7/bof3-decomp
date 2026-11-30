@@ -109,7 +109,7 @@ MATCH static void Area_BeamBarrierTurnParty(void) {
             g_Game.members[index].facing = FACING_DOWN;
         }
         if (g_Game.members[index].header.mode == 1) {
-            func_8015C214(index, D_801F4D79[SELF(Actor)->work[3] * 2]);
+            Actor_StartMemberFloorDamage(index, D_801F4D79[SELF(Actor)->work[3] * 2]);
         }
     }
 }

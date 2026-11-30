@@ -55,7 +55,7 @@ MATCH void Party_FloorDamageStart(void) {
     }
     Party_FloorDamageApply(SELF(Actor)->param.unk_0B);
     SELF(Actor)->direction = saved;
-    SELF(Actor)->unk_0A    = 8;
+    SELF(Actor)->counter   = 8;
     Script_Request(SELF(Actor)->direction);
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 8));
     SELF(Actor)->work[0]++;
@@ -77,11 +77,11 @@ MATCH void Party_FloorDamageBlink(void) {
         }
     }
     work      = SELF(Actor);
-    countdown = work->unk_0A;
+    countdown = work->counter;
     if (countdown != 0) {
-        work->unk_0A = (countdown - 1);
-        flag_work    = SELF(Actor);
-        if (flag_work->unk_0A & 0x1) {
+        work->counter = (countdown - 1);
+        flag_work     = SELF(Actor);
+        if (flag_work->counter & 0x1) {
             flag_work->header.flags = (flag_work->header.flags & ~ACTOR_FLAG_HIDDEN);
             return;
         }
@@ -262,22 +262,22 @@ MATCH s32 Party_GetWalkTypeSingle(void) {
             return 0;
         }
         if (PAD_A == 0x10) {
-            if (func_801BB934(2, 4, 3, 0xFF) & BYTE_MASK) {
+            if (Actor_SnapFacingByCells(2, 4, 3, 0xFF) & BYTE_MASK) {
                 return 0;
             }
-            if (func_801BB934(2, 4, 3, 0x70) & BYTE_MASK) {
+            if (Actor_SnapFacingByCells(2, 4, 3, 0x70) & BYTE_MASK) {
                 return 0;
             }
-            if (func_801BB934(2, 4, 7, 0xA0) & BYTE_MASK) {
+            if (Actor_SnapFacingByCells(2, 4, 7, 0xA0) & BYTE_MASK) {
                 return 0;
             }
-            if (func_801BB934(2, 4, 7, 0xA1) & BYTE_MASK) {
+            if (Actor_SnapFacingByCells(2, 4, 7, 0xA1) & BYTE_MASK) {
                 return 0;
             }
-            if (func_801BB934(2, 4, 7, 0xA2) & BYTE_MASK) {
+            if (Actor_SnapFacingByCells(2, 4, 7, 0xA2) & BYTE_MASK) {
                 return 0;
             }
-            return (func_801BB934(2, 4, 7, 0xA3) & BYTE_MASK) == 0;
+            return (Actor_SnapFacingByCells(2, 4, 7, 0xA3) & BYTE_MASK) == 0;
         }
         if ((PAD_A & 0xF0) == 0xA0) {
             return func_801BB7B0(8) & BYTE_MASK;
@@ -304,22 +304,22 @@ diag_south:
         return 0;
     }
     if (PAD_A == 0x10) {
-        if (func_801BB934(3, 5, 5, 0xFF) & BYTE_MASK) {
+        if (Actor_SnapFacingByCells(3, 5, 5, 0xFF) & BYTE_MASK) {
             return 0;
         }
-        if (func_801BB934(3, 5, 5, 0x70) & BYTE_MASK) {
+        if (Actor_SnapFacingByCells(3, 5, 5, 0x70) & BYTE_MASK) {
             return 0;
         }
-        if (func_801BB934(3, 5, 1, 0xA0) & BYTE_MASK) {
+        if (Actor_SnapFacingByCells(3, 5, 1, 0xA0) & BYTE_MASK) {
             return 0;
         }
-        if (func_801BB934(3, 5, 1, 0xA1) & BYTE_MASK) {
+        if (Actor_SnapFacingByCells(3, 5, 1, 0xA1) & BYTE_MASK) {
             return 0;
         }
-        if (func_801BB934(3, 5, 1, 0xA2) & BYTE_MASK) {
+        if (Actor_SnapFacingByCells(3, 5, 1, 0xA2) & BYTE_MASK) {
             return 0;
         }
-        return -((func_801BB934(3, 5, 1, 0xA3) & BYTE_MASK) == 0) & 3;
+        return -((Actor_SnapFacingByCells(3, 5, 1, 0xA3) & BYTE_MASK) == 0) & 3;
     }
     if ((PAD_A & 0xF0) == 0xA0) {
         return func_801BB7B0(8) & BYTE_MASK;
@@ -720,14 +720,14 @@ NON_MATCHING s32 Party_GetWalkTypeWide(void) {
                 if (g_ScratchPad.cells.bytes[11] == 0x10) {
                     return 0;
                 }
-                if (func_801BB934(9, 10, 1, 0x10) & BYTE_MASK) {
+                if (Actor_SnapFacingByCells(9, 10, 1, 0x10) & BYTE_MASK) {
                     return 0;
                 }
                 if (g_ScratchPad.cells.bytes[11] == 0xA2) {
-                    if (func_801BB934(9, 10, 5, 0xA2) & BYTE_MASK) {
+                    if (Actor_SnapFacingByCells(9, 10, 5, 0xA2) & BYTE_MASK) {
                         return 0;
                     }
-                } else if (func_801BB934(9, 10, 1, 0xA2) & BYTE_MASK) {
+                } else if (Actor_SnapFacingByCells(9, 10, 1, 0xA2) & BYTE_MASK) {
                     return 0;
                 }
             }
@@ -763,14 +763,14 @@ NON_MATCHING s32 Party_GetWalkTypeWide(void) {
             if (g_ScratchPad.cells.bytes[11] == 0x10) {
                 return 0;
             }
-            if (func_801BB934(9, 10, 7, 0x10) & BYTE_MASK) {
+            if (Actor_SnapFacingByCells(9, 10, 7, 0x10) & BYTE_MASK) {
                 return 0;
             }
             if (g_ScratchPad.cells.bytes[11] == 0xA2) {
-                if (func_801BB934(9, 10, 3, 0xA2) & BYTE_MASK) {
+                if (Actor_SnapFacingByCells(9, 10, 3, 0xA2) & BYTE_MASK) {
                     return 0;
                 }
-            } else if (func_801BB934(9, 10, 7, 0xA2) & BYTE_MASK) {
+            } else if (Actor_SnapFacingByCells(9, 10, 7, 0xA2) & BYTE_MASK) {
                 return 0;
             }
         }

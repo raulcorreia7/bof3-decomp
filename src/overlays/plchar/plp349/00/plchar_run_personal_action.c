@@ -32,7 +32,7 @@ MATCH static void func_801CE698(void) {
     Script_Request((((s32)(SELF(Actor)->direction - 1) / 2) + 0x42) & 0xFF);
     SELF(Actor)->param.unk_0B = 0;
     SELF(Actor)->work[3]      = 0;
-    SELF(Actor)->unk_0A       = 8;
+    SELF(Actor)->counter      = 8;
     SELF(Actor)->work[0]      = 1;
 }
 

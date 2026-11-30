@@ -191,7 +191,7 @@ MATCH static void Area_DeisRayRun(void) {
 MATCH static void Area_DeisRayStart(void) {
     Area_DeisClearRays();
     SELF(Actor)->timer   = 255;
-    SELF(Actor)->unk_0A  = 0;
+    SELF(Actor)->counter = 0;
     SELF(Actor)->work[3] = 16;
     SELF(Actor)->header.mode++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
@@ -201,15 +201,15 @@ MATCH static void func_801F35B0(void) {
     Actor* task;
     s32    count;
 
-    count = SELF(Actor)->unk_0A;
+    count = SELF(Actor)->counter;
     if (count == SELF(Actor)->work[3]) {
         Area_DeisSpawnRay(count);
         if (SELF(Actor)->work[3] != 0) {
             SELF(Actor)->work[3] -= 2;
         }
-        SELF(Actor)->unk_0A = 0;
+        SELF(Actor)->counter = 0;
     } else {
-        SELF(Actor)->unk_0A = count + 1;
+        SELF(Actor)->counter = count + 1;
     }
     Area_DeisDrawRays();
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE && g_UIMessageRequest == 0x12 && g_ScenarioState.step == 0xC) {
@@ -291,7 +291,8 @@ MATCH static void Area_DeisBurstGrow(void) {
     }
 }
 
-MATCH static void func_801F3910(void) {
+/* func_801F3910 */
+MATCH static void Area_DeisGlowHold(void) {
     u8 remaining;
 
     GFX_DrawColorFan(&SELF(Actor)->angle.x, (s16)SELF(Actor)->screen_x, 6);

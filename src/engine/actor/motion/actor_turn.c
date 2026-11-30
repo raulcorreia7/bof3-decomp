@@ -34,8 +34,8 @@ MATCH void Actor_RunTurn(Actor* entity) {
         SELF(Actor)->direction = entity->unk_79;
     }
 
-    if (SELF(Actor)->unk_0A != 0) {
-        SELF(Actor)->unk_0A--;
+    if (SELF(Actor)->counter != 0) {
+        SELF(Actor)->counter--;
         return;
     }
 
@@ -46,14 +46,14 @@ MATCH void Actor_RunTurn(Actor* entity) {
         if (!(SELF(Actor)->option_flags & ACTOR_OPT_NO_TARGET)) {
             if ((Actor_IsAheadBlocked(entity) & BYTE_MASK) != 0u) {
                 SELF(Actor)->direction &= 7u;
-                SELF(Actor)->unk_0A = 0u;
+                SELF(Actor)->counter = 0u;
                 return;
             }
         }
         Area_MoveActorRoute((ScriptState*)((u8*)entity + 0x74), SELF(Actor)->direction);
         SELF(Actor)->direction |= 8u;
         entity->interaction_flags |= ACTOR_INTERACTION_MOVING;
-        SELF(Actor)->unk_0A = SELF(Actor)->timer >> 1;
+        SELF(Actor)->counter = SELF(Actor)->timer >> 1;
         return;
     }
 
@@ -62,7 +62,7 @@ MATCH void Actor_RunTurn(Actor* entity) {
         sel = 1;
     }
 
-    SELF(Actor)->unk_0A    = 3u;
+    SELF(Actor)->counter   = 3u;
     current                = SELF(Actor)->direction;
     SELF(Actor)->vel.y     = 0;
     SELF(Actor)->vel.x     = 0;

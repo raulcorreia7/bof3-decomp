@@ -4,8 +4,8 @@
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
-static void func_801F75EC(void);
-static void func_801F7E34(s32* pos_a, s32* pos_b, u8 shade);
+static void Scene_BoostCounterDraw(void);
+static void Scene_DrawBeamLine(s32* pos_a, s32* pos_b, u8 shade);
 
 /* func_801F71B8 */
 MATCH static void Scene_RunActorStep(void) {
@@ -52,11 +52,12 @@ MATCH static void func_801F71FC(void) {
         D_801FD288.half = (value & BYTE_MASK) | bits;                                               \
     }
 
-MATCH static void func_801F7240(void) {
+/* func_801F7240 */
+MATCH static void Scene_StepCounter(void) {
     SCENA12_STEP_COUNTER();
 }
 
-/* The statements of func_801F7348 and func_801F7518, byte-identical twins: unless a message is pending, the entry state is 4 or scene flag 0x2E is set, queue script step 5 with g_ScenarioState.step = 0x19, raise the script-active flag and clear the work. */
+/* The statements of Scene_StartScript and Scene_StartScript_801F7518, byte-identical twins: unless a message is pending, the entry state is 4 or scene flag 0x2E is set, queue script step 5 with g_ScenarioState.step = 0x19, raise the script-active flag and clear the work. */
 #define SCENA12_START_SCRIPT()                                                                                        \
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE && g_GameEntryState != 4 && SYS_TestFlag(g_SceneFlags, 0x2E) == 0) { \
         g_ScenarioState.step     = 0x19;                                                                              \
@@ -65,7 +66,8 @@ MATCH static void func_801F7240(void) {
         Actor_Clear();                                                                                                \
     }
 
-MATCH static void func_801F7348(void) {
+/* func_801F7348 */
+MATCH static void Scene_StartScript(void) {
     SCENA12_START_SCRIPT();
 }
 
@@ -74,22 +76,26 @@ MATCH static void Scene_RunActorStep_801F73CC(void) {
     SYS_DISPATCH_TASK(D_801FD190, 2, g_Self);
 }
 
-MATCH static void func_801F7410(void) {
+/* func_801F7410 */
+MATCH static void Scene_StepCounter_801F7410(void) {
     SCENA12_STEP_COUNTER();
 }
 
-MATCH void func_801F7518(void) {
+/* func_801F7518 */
+MATCH void Scene_StartScript_801F7518(void) {
     SCENA12_START_SCRIPT();
 }
 
-MATCH static void func_801F759C(void) {
-    func_801F75EC();
+/* func_801F759C */
+MATCH static void Scene_BoostCounterRun(void) {
+    Scene_BoostCounterDraw();
     if ((g_GameStateIndex != GAME_REQUEST_MESSAGE) && (g_GameEntryState != GAME_MODE_MESSAGE)) {
         Actor_Clear();
     }
 }
 
-MATCH static void func_801F75EC(void) {
+/* func_801F75EC */
+MATCH static void Scene_BoostCounterDraw(void) {
     char* buffer;
     char* fmt;
     u8    value;
@@ -136,7 +142,7 @@ MATCH static void func_801F7C24(void) {
     SELF(Actor)->vel.x       = g_PartyActors[1].pos.x.fixed + to.vx - ((s16)SELF(Actor)->screen_x << 15);
     SELF(Actor)->vel.y       = g_PartyActors[1].pos.y.fixed + to.vy;
     SELF(Actor)->vel.z       = g_PartyActors[1].pos.z.fixed + to.vz;
-    func_801F7E34(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, 0x40);
+    Scene_DrawBeamLine(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, 0x40);
     SELF(Actor)->screen_x += 1;
     if ((s16)SELF(Actor)->screen_x == 330) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 22));
@@ -149,7 +155,8 @@ MATCH static void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
-MATCH static void func_801F7E34(s32* pos_a, s32* pos_b, u8 shade) {
+/* func_801F7E34 */
+MATCH static void Scene_DrawBeamLine(s32* pos_a, s32* pos_b, u8 shade) {
     LINE_F2* prim;
     DVECTOR  xy;
     MATRIX   matrix;

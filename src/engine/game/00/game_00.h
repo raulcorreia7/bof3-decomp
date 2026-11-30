@@ -507,7 +507,8 @@ void    func_80167E00(void);
 void    func_801979D4(void);
 void    func_80198F1C(void);
 void    func_80199230(void);
-void    func_80199398(void);
+/* func_80199398 */
+void    Game_RunFieldFrame(void);
 void    func_801999F8(MenuPanelTask* task);
 void    WorldMap_StepWalk(void);
 void    WorldMap_StepEntry(void);
@@ -581,7 +582,8 @@ void    Actor_ValuePopupFall(void);
 void    Actor_ValuePopupBounce(void);
 void    func_8019F840(void);
 void    Actor_SelectModeFromParam(void);
-void    func_801A02E8(void);
+/* func_801A02E8 */
+void    Area_PickEntryRequestType(void);
 u8      func_801A0348(s16 map_x, s16 map_y);
 void    func_801A0380(s16 x, s16 y, u16 type);
 /* func_801A17A0 */
@@ -665,7 +667,8 @@ void  Area_SearchRun(void);
 void  Area_SearchGive(void);
 /* func_801B3A3C */
 void  Area_SearchEnd(void);
-void  func_801B3BFC(void);
+/* func_801B3BFC */
+void  Area_RunLadderStep(void);
 s32   func_801B4150(void);
 u8    func_801B4494(u8 wanted_code);
 u8    func_801B4D7C(u8 wanted_code);
@@ -689,7 +692,8 @@ s32   Party_GetWalkTypeWide(void);
 s32   func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1);
 /* func_801BB760 */
 s32   Party_IsStepTooHighRead(s32 x, s32 y);
-bool  func_801BB934(s32 first_index, s32 second_index, s8 route_value, s32 expected_value);
+/* func_801BB934 */
+bool  Actor_SnapFacingByCells(s32 first_index, s32 second_index, s8 route_value, s32 expected_value);
 /* func_801BBE98 */
 void  Party_FollowerStart(void);
 /* func_801BBFB4 */
@@ -738,14 +742,22 @@ bool  Party_TestFloorDamageHeavy(s32 mode_byte);
 bool  Party_TestFloorDamageMedium(s32 mode_byte);
 /* func_801C3828 */
 void  Party_RegenHPByEquipment(void);
-void  func_801C57F4(void);
-void  func_801C5830(void);
-void  func_801C5838(void);
-void  func_801C5874(void);
-void  func_801C5BB8(void);
-void  func_801C5C7C(void);
-void  func_801C5CB4(void);
-void  func_801C5D68(void);
+/* func_801C57F4 */
+void  Actor_RunScrollMode(void);
+/* func_801C5830 */
+void  Actor_ScrollModeIdle(void);
+/* func_801C5838 */
+void  Actor_RunScrollStep(void);
+/* func_801C5874 */
+void  Actor_ScrollScriptStep(void);
+/* func_801C5BB8 */
+void  Actor_ScrollStepPan(void);
+/* func_801C5C7C */
+void  Actor_ScrollStepWaitMessage(void);
+/* func_801C5CB4 */
+void  Actor_ScrollStepRamp(void);
+/* func_801C5D68 */
+void  Actor_ScrollStepCount(void);
 bool  func_801C7064(s32 x, s32 y, s32 reach, s32 height);
 /* func_801C7188 */
 s16   Area_AbsDelta(s16 value);

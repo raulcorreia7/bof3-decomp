@@ -3,7 +3,8 @@
 #include "menu/save_data.h"
 
 /* Runs the area 141 cell-band scene: the two messages, the timed beat and the three bands the script retires. */
-MATCH void func_801F3D28(void) {
+/* func_801F3D28 */
+MATCH void Area_RyuDreamEvent(void) {
     u8* request;
 
     switch (g_SceneEventState.step) {

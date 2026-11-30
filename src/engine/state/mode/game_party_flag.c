@@ -16,6 +16,7 @@ MATCH s32 Game_HasPartyFlag(u8** cursor) {
 }
 
 /* Reports bit **cursor of the found-genes mask. */
-MATCH s32 func_8015B83C(u8** cursor) {
+/* func_8015B83C */
+MATCH s32 Game_IsGeneFound(u8** cursor) {
     return SYS_TestFlag((u8*)&g_SaveData.found_genes, **cursor) & BYTE_MASK;
 }

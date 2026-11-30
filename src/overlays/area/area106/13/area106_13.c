@@ -39,7 +39,7 @@ MATCH static void Area_TidalCavesInnerRingTurn(void) {
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
         }
-        SELF(Actor)->unk_0A = 0;
+        SELF(Actor)->counter = 0;
         SELF(Actor)->header.step += 1;
     }
 }
@@ -56,13 +56,13 @@ MATCH static void Area_TidalCavesInnerRingHold(void) {
         SELF(Actor)->timer = 0;
     }
     if (SYS_TestFlag(g_SceneEventFlags, 0x4F) != 0) {
-        if (SELF(Actor)->unk_0A < 0x19) {
-            func_801F31DC(D_801F3E90[0x2C + SELF(Actor)->unk_0A] << 2, D_801F3E90[0x48 + (SELF(Actor)->unk_0A >> 1)]);
+        if (SELF(Actor)->counter < 0x19) {
+            func_801F31DC(D_801F3E90[0x2C + SELF(Actor)->counter] << 2, D_801F3E90[0x48 + (SELF(Actor)->counter >> 1)]);
         }
-        func_801F33D4(SELF(Actor)->unk_0A);
+        func_801F33D4(SELF(Actor)->counter);
     }
-    SELF(Actor)->unk_0A += 1;
-    if (SELF(Actor)->unk_0A >= 0x31) {
+    SELF(Actor)->counter += 1;
+    if (SELF(Actor)->counter >= 0x31) {
         Actor_Clear();
     }
 }

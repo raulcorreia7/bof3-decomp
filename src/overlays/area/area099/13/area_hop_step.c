@@ -16,7 +16,7 @@ MATCH static void Area_HopStep(void) {
 
     actor = g_Self;
     x     = actor->pos.x.fixed;
-    mode  = actor->unk_0A;
+    mode  = actor->counter;
     /* FAKE: the barrier keeps the mode load above the vx load. */
     FAKE_BARRIER();
     vx                 = actor->vel.x;
@@ -24,7 +24,7 @@ MATCH static void Area_HopStep(void) {
     actor->pos.x.fixed = x + vx;
     y                  = actor->pos.y.fixed;
     vz                 = actor->vel.z;
-    actor->unk_0A      = mode - 1;
+    actor->counter     = mode - 1;
     actor->pos.y.fixed = y + vy;
     COORD_INT(actor->pos.z) += actor->vel.z >> 8;
     actor->vel.z = vz - 0x700;
@@ -32,7 +32,7 @@ MATCH static void Area_HopStep(void) {
         Script_Request(0x51);
     }
     task = g_Self;
-    if (task->unk_0A == 0) {
+    if (task->counter == 0) {
         task->work[1] = 0;
     } else {
         g_Game.current->u.field.unk_122 -= 2;

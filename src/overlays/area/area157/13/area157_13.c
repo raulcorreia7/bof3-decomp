@@ -18,7 +18,7 @@ MATCH void func_801F2C48(void) {
     s32    pair;
     s16    screen_y;
     work                   = SELF(Actor);
-    work->unk_0A           = ((u16)COORD_INT(work->pos.y) >> 1) & 1;
+    work->counter          = ((u16)COORD_INT(work->pos.y) >> 1) & 1;
     entry                  = COORD_INT(work->pos.x);
     pair                   = entry * 2;
     SELF(Actor)->direction = (COORD_INT(SELF(Actor)->pos.y) ^ 1) & 1;

@@ -1045,7 +1045,7 @@ MATCH void Fishing_ReelGaugeUpdate(void) {
     Fishing_DrawSprite(0x11, 2, 135, 180);
     work = SELF(FishingState);
     if (work->cursor_10 == 0) {
-        limit  = (s8)g_Actors[g_FishingHookedFish].unk_0A;
+        limit  = (s8)g_Actors[g_FishingHookedFish].counter;
         origin = work->origin_y;
         step   = g_FishingRodRow->reel_cursor_size * 4;
         if ((origin + step + 12 < limit) || (limit < origin - step - 12)) {
@@ -1091,7 +1091,7 @@ MATCH void Fishing_ReelGaugeUpdate(void) {
     band     = size * 8 + 24;
     line     = panel->origin_y - size * 4 + 173;
     marker_y = line + size * 8 + 24;
-    fish_y   = (s8)g_Actors[g_FishingHookedFish].unk_0A + 185;
+    fish_y   = (s8)g_Actors[g_FishingHookedFish].counter + 185;
     if ((fish_y > marker_y) || (fish_y < line)) {
         Fishing_DrawReelCursor(line, 203, band, (panel->step_index & 7) * 2, 2, 1);
     } else {
@@ -1647,7 +1647,7 @@ MATCH void Fishing_InitCursor(void) {
     SELF(Actor)->work[3]      = 0;
     SELF(Actor)->option_flags = ACTOR_OPT_NO_TARGET;
     SELF(Actor)->timer        = 4;
-    SELF(Actor)->unk_0A       = 0;
+    SELF(Actor)->counter      = 0;
 
     work              = SELF(FishingState);
     work->saved_index = 0;
@@ -1703,14 +1703,16 @@ MATCH void Fishing_StepPanelBack(void) {
 /* Runs the panel helper, derives the option mask from the scratch
  * record byte at +6 when the progress counter reaches 3, then issues the
  * three panel draws. */
-MATCH void func_801D4570(void) {
+/* func_801D4570 */
+MATCH void Fishing_DrawCue0(void) {
     FishingDrawCue(0);
 }
 
 /* Runs the panel helper, derives the option mask from the scratch
  * record byte at +6 when the progress counter reaches 3, then issues the
  * three panel draws. */
-MATCH void func_801D45F8(void) {
+/* func_801D45F8 */
+MATCH void Fishing_DrawCue1(void) {
     FishingDrawCue(1);
 }
 
@@ -4973,7 +4975,8 @@ MATCH void Fishing_RunSubStep_801DC590(void) {
     handler();
 }
 
-MATCH void func_801DC5D4(void) {
+/* func_801DC5D4 */
+MATCH void Fishing_AdvanceToSubState4(void) {
     WorldAdvanceFishingSubState(4);
 }
 
@@ -4989,7 +4992,8 @@ MATCH void Fishing_RunSubStep_801DC64C(void) {
     handler();
 }
 
-MATCH void func_801DC690(void) {
+/* func_801DC690 */
+MATCH void Fishing_AdvanceToSubState5(void) {
     WorldAdvanceFishingSubState(5);
 }
 
@@ -6689,7 +6693,7 @@ MATCH static bool Fishing_CursorDistanceFlag(u8 current_byte, u8 target_byte) {
 
     raw      = (g_FishingRodRow->reel_cursor_size * 8 + 0x18) * target_byte;
     /* FAKE: retail reads the byte at +0x0A signed (lb). */
-    distance = (s8)SELF(Actor)->unk_0A - current_byte;
+    distance = (s8)SELF(Actor)->counter - current_byte;
     distance = ABS(distance);
 
     diff      = distance & BYTE_MASK;
@@ -7014,7 +7018,7 @@ MATCH void Fishing_RunFrame(void) {
     func_80199440();
     Fishing_UpdateFish();
     Camera_Update();
-    func_801BDAB8();
+    Area_QueuePartyDraw();
     Fishing_DrawActors();
     Actor_DispatchAll();
     Area_SceneDraw();
@@ -7032,7 +7036,7 @@ MATCH void Fishing_RunShopStep(void) {
 /* func_801E0C40 */
 MATCH void Fishing_RunSceneFrame(void) {
     Camera_Update();
-    func_801BDAB8();
+    Area_QueuePartyDraw();
     Fishing_DrawActors();
     Actor_DispatchAll();
     Area_SceneDraw();

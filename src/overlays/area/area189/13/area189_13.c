@@ -9,7 +9,7 @@ static void func_801F2DE0(void);
 static void Area_CellSetTexture(s32 texture, POLY_FT4* prim);
 static void Area_DesertMapSkyFollow(void);
 static void Area_DesertMapSkyDraw(void);
-static void func_801F497C(u8 size);
+static void Area_ReservePrimBytes(u8 size);
 static void Area_DesertMapSkyDrawStars(s32 scale);
 static void Area_DesertMapSkyDrawGlow(s32 shade, s32 x);
 static void Area_DesertMapSkyDrawTwinkle(TILE_1* source);
@@ -341,7 +341,7 @@ MATCH static void Area_DesertMapSkyDraw(void) {
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_MODE));
 
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_SUB, 320, 256), NULL);
-    func_801F497C(sizeof(DR_MODE));
+    Area_ReservePrimBytes(sizeof(DR_MODE));
 
     tile = GFX_CURSOR(TILE);
     SetTile(tile);
@@ -350,7 +350,7 @@ MATCH static void Area_DesertMapSkyDraw(void) {
     tile->w = 0x140;
     tile->h = 0x28;
     setRGB0(tile, 0xFF, 0xFF, 0xFF);
-    func_801F497C(sizeof(TILE));
+    Area_ReservePrimBytes(sizeof(TILE));
 
     if (g_SaveData.desert.clock < 0x1B0) {
         g_ScratchPadVectors[0].vx = g_ScratchPadVectors[0].vy = g_ScratchPadVectors[0].vz = 0;
@@ -384,7 +384,7 @@ MATCH static void Area_DesertMapSkyDraw(void) {
             prim->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 448, 256);
             prim->clut  = getClut(0, j + 0x1E6);
             setUVWH(prim, 0, j * 0x60, 0xFF, 0x5A);
-            func_801F497C(sizeof(POLY_FT4));
+            Area_ReservePrimBytes(sizeof(POLY_FT4));
         }
     }
 
@@ -395,7 +395,7 @@ MATCH static void Area_DesertMapSkyDraw(void) {
 
     for (j = 0; j < 2; j++) {
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, j + 1, 320, 256), NULL);
-        func_801F497C(sizeof(DR_MODE));
+        Area_ReservePrimBytes(sizeof(DR_MODE));
         first = GFX_CURSOR(POLY_G4);
         for (i = 0; i < 4; i++) {
             quad = &first[i];
@@ -406,7 +406,7 @@ MATCH static void Area_DesertMapSkyDraw(void) {
             setRGB1(quad, g_ScratchPadVectors[j].vx, g_ScratchPadVectors[j].vy, g_ScratchPadVectors[j].vz);
             setRGB2(quad, 0, 0, 0);
             setRGB3(quad, 0, 0, 0);
-            func_801F497C(sizeof(POLY_G4));
+            Area_ReservePrimBytes(sizeof(POLY_G4));
         }
     }
 
@@ -446,7 +446,7 @@ MATCH static void Area_DesertMapSkyDrawGlow(s32 shade, s32 x) {
     prim->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_SUB, 448, 256);
     prim->clut  = getClut(0, 0x1E8);
     setUVWH(prim, 0, 0xC0, 0x4F, 0x1F);
-    func_801F497C(sizeof(POLY_FT4));
+    Area_ReservePrimBytes(sizeof(POLY_FT4));
 
     for (i = 0; i < 2; i++) {
         prim = GFX_CURSOR(POLY_FT4);
@@ -458,7 +458,7 @@ MATCH static void Area_DesertMapSkyDrawGlow(s32 shade, s32 x) {
         prim->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 448, 256);
         prim->clut  = getClut(0, i + 0x1E6);
         setUVWH(prim, i * 0x50, 0xC0, 0x4F, 0x1F);
-        func_801F497C(sizeof(POLY_FT4));
+        Area_ReservePrimBytes(sizeof(POLY_FT4));
     }
 }
 
@@ -478,7 +478,7 @@ MATCH static void Area_DesertMapSkyDrawStars(s32 scale) {
     s32     i;
 
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
-    func_801F497C(sizeof(TILE_1));
+    Area_ReservePrimBytes(sizeof(TILE_1));
     tile = GFX_CURSOR(TILE_1);
     SetTile1(tile);
     PSX_SET_SEMI_TRANSPARENT(tile);
@@ -487,7 +487,7 @@ MATCH static void Area_DesertMapSkyDrawStars(s32 scale) {
     tile->r0 = ((scale << 8) - scale) / 128;
     tile->g0 = (RANDOM_MASK(0x7F)) * scale / 128;
     tile->b0 = (RANDOM_MASK(0x7F)) * scale / 128;
-    func_801F497C(sizeof(TILE_1));
+    Area_ReservePrimBytes(sizeof(TILE_1));
     Area_DesertMapSkyDrawTwinkle(tile);
 
     cell_y   = g_AreaTargetCellY;
@@ -501,7 +501,7 @@ MATCH static void Area_DesertMapSkyDrawStars(s32 scale) {
         tile->r0 = ((scale << 8) - scale) / 128;
         tile->g0 = (RANDOM_MASK(0x7F)) * scale / 128;
         tile->b0 = (RANDOM_MASK(0x7F)) * scale / 128;
-        func_801F497C(sizeof(TILE_1));
+        Area_ReservePrimBytes(sizeof(TILE_1));
         Area_DesertMapSkyDrawTwinkle(tile);
     }
 
@@ -523,7 +523,7 @@ MATCH static void Area_DesertMapSkyDrawStars(s32 scale) {
         tile->r0 = ((rand() + 0x80) & 0xFF) * scale / 128;
         tile->g0 = ((rand() + 0x80) & 0xFF) * scale / 128;
         tile->b0 = ((rand() + 0x80) & 0xFF) * scale / 128;
-        func_801F497C(sizeof(TILE_1));
+        Area_ReservePrimBytes(sizeof(TILE_1));
         Area_DesertMapSkyDrawTwinkle(tile);
     }
 
@@ -550,14 +550,15 @@ MATCH static void Area_DesertMapSkyDrawStars(s32 scale) {
             tile->r0 = (RANDOM_MASK(0x7F)) * scale / 128;
             tile->g0 = (RANDOM_MASK(0x7F)) * scale / 128;
             tile->b0 = ((scale << 8) - scale) / 128;
-            func_801F497C(sizeof(TILE_1));
+            Area_ReservePrimBytes(sizeof(TILE_1));
         }
         step += 0xA;
         tile_y += 8;
     }
 }
 
-MATCH static void func_801F497C(u8 size) {
+/* func_801F497C */
+MATCH static void Area_ReservePrimBytes(u8 size) {
     u8* prim;
 
     prim = g_GfxPrimCursor;
@@ -619,11 +620,12 @@ MATCH static void Area_DesertMapSkyDrawTwinkle(TILE_1* source) {
         PSX_SET_SEMI_TRANSPARENT(tile);
         setXY0(tile, source->x0 + D_801F6284[i], source->y0 + D_801F6285[i]);
         setRGB0(tile, source->r0 >> 2, source->g0 >> 2, source->b0 >> 2);
-        func_801F497C(sizeof(TILE_1));
+        Area_ReservePrimBytes(sizeof(TILE_1));
     }
 }
 
-MATCH static void func_801F4C38(void) {
+/* func_801F4C38 */
+MATCH static void Area_DesertMapInit(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 130)) {
         g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
     }

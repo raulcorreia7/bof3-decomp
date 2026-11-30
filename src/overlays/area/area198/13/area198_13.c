@@ -163,10 +163,10 @@ MATCH static void func_801F3388(void) {
     Actor* task;
 
     work = SELF(Actor);
-    work->pos.x.fixed += D_801F43B0[work->unk_0A & 0xF] << 11;
-    work->pos.y.fixed -= D_801F43B0[work->unk_0A & 0xF] << 11;
-    COORD_INT(work->pos.z) += D_801F43B0[work->unk_0A & 0xF] * 16;
-    work->unk_0A -= 1;
+    work->pos.x.fixed += D_801F43B0[work->counter & 0xF] << 11;
+    work->pos.y.fixed -= D_801F43B0[work->counter & 0xF] << 11;
+    COORD_INT(work->pos.z) += D_801F43B0[work->counter & 0xF] * 16;
+    work->counter -= 1;
     g_ScriptState->cursor -= 2;
 
     if (g_ScriptVars[1] != 0) {

@@ -315,9 +315,9 @@ MATCH static void Area_LiftBeamSweep(void) {
     if (SELF(Actor)->timer == 0) {
         SELF(Actor)->direction = (SELF(Actor)->direction + 2) & 0x7;
         func_801F45C8();
-        SELF(Actor)->timer  = 80;
-        SELF(Actor)->unk_0A = RANDOM_MOD(45);
-        if (SELF(Actor)->unk_0A != 0) {
+        SELF(Actor)->timer   = 80;
+        SELF(Actor)->counter = RANDOM_MOD(45);
+        if (SELF(Actor)->counter != 0) {
             SELF(Actor)->timer -= 1;
             SELF(Actor)->header.mode = 2;
         }
@@ -328,8 +328,8 @@ MATCH static void Area_LiftBeamSweep(void) {
 MATCH static void Area_LiftBeamPause(void) {
     Area_LiftDrawBeam(&SELF(Actor)->pos.x, &SELF(Actor)->unk_18);
     Area_LiftBeamTurnMembers();
-    SELF(Actor)->unk_0A -= 1;
-    if (SELF(Actor)->unk_0A == 0) {
+    SELF(Actor)->counter -= 1;
+    if (SELF(Actor)->counter == 0) {
         SELF(Actor)->timer += 1;
         SELF(Actor)->header.mode = 1;
     }
@@ -375,7 +375,7 @@ MATCH static void Area_LiftBeamTurnMembers(void) {
             }
             if (g_Game.members[code].header.mode == 1) {
                 g_Game.members[code].facing = next;
-                func_8015C214(code, 2);
+                Actor_StartMemberFloorDamage(code, 2);
             }
         }
         i++;

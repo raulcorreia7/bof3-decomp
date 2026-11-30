@@ -27,7 +27,8 @@ void GFX_FadeFromWhite(void);
 void GFX_ZoomToBlackSlow(void);
 /* func_8014F024 */
 void GFX_ZoomFromBlackSlow(void);
-void func_8014F16C(void);
+/* func_8014F16C */
+void GFX_StartBlackFade(void);
 /* func_8014F1AC */
 void GFX_FadeToBlackSlower(void);
 /* func_8014F1D4 */

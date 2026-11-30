@@ -129,7 +129,7 @@ MATCH void func_801F31E4(void) {
     SELF(Actor)->unk_48           = 2;
     SELF(Actor)->scale.x          = 65536;
     SELF(Actor)->scale.y          = 65536;
-    SELF(Actor)->unk_0A           = 0xFF;
+    SELF(Actor)->counter          = 0xFF;
     SELF(Actor)->voice_flags.raw  = 1;
     SELF(Actor)->tint.bytes.rgb.r = 0x50;
     SELF(Actor)->tint.bytes.rgb.g = 0x3C;
@@ -149,18 +149,18 @@ MATCH static void func_801F3278(void) {
     s32    spin;
 
     scratch              = SELF(Actor);
-    mode                 = scratch->unk_0A - 1;
+    mode                 = scratch->counter - 1;
     x                    = scratch->pos.x.fixed;
     step                 = scratch->vel.x;
     angle                = scratch->scale.x;
     scratch->pos.x.fixed = x + step;
     spin                 = scratch->scale.y;
     scratch->scale.x     = angle + 0x2000;
-    scratch->unk_0A      = mode;
+    scratch->counter     = mode;
     check                = SELF(Actor);
     scratch->scale.y     = spin + 0x2000;
 
-    if ((check->unk_0A & 0x3) == 0) {
+    if ((check->counter & 0x3) == 0) {
         check->work[1] = 2;
     }
 
@@ -168,7 +168,7 @@ MATCH static void func_801F3278(void) {
      * in one register. */
     actor   = SELF(Actor);
     scratch = actor;
-    if (scratch->unk_0A == 0) {
+    if (scratch->counter == 0) {
         actor->work[1] = 0;
     } else {
         g_ScriptState->cursor -= 2;
@@ -186,18 +186,18 @@ MATCH static void func_801F3320(void) {
     s32    spin;
 
     scratch              = SELF(Actor);
-    mode                 = scratch->unk_0A - 1;
+    mode                 = scratch->counter - 1;
     x                    = scratch->pos.x.fixed;
     step                 = scratch->vel.x;
     angle                = scratch->scale.x;
     scratch->pos.x.fixed = x + step;
     spin                 = scratch->scale.y;
     scratch->scale.x     = angle - 0x2000;
-    scratch->unk_0A      = mode;
+    scratch->counter     = mode;
     check                = SELF(Actor);
     scratch->scale.y     = spin - 0x2000;
 
-    if ((check->unk_0A & 0x3) == 0) {
+    if ((check->counter & 0x3) == 0) {
         check->work[1] = 1;
     }
 
@@ -205,7 +205,7 @@ MATCH static void func_801F3320(void) {
      * in one register. */
     actor   = SELF(Actor);
     scratch = actor;
-    if (scratch->unk_0A == 0) {
+    if (scratch->counter == 0) {
         actor->work[1] = 0;
     } else {
         g_ScriptState->cursor -= 2;

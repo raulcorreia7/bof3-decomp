@@ -32,7 +32,7 @@ Callback g_GameBattleStepHandlers[8] = {Game_BattleTurnToEncounter, Game_BattleL
 
 Step2 s_BattleScrollCellSteps[4] = {{4, 0}, {0, 4}, {-4, 0}, {0, -4}};
 
-Callback g_GameShopStepHandlers[3] = {Game_ShopLoadOverlay, func_80199398, Game_ShopReturn};
+Callback g_GameShopStepHandlers[3] = {Game_ShopLoadOverlay, Game_RunFieldFrame, Game_ShopReturn};
 
 Callback g_GameFishingStepHandlers[4] = {Game_FishingEnd, Fishing_RunFrame, Game_FishingReturn, Fishing_RunShopStep};
 
@@ -274,7 +274,8 @@ Callback g_ActorScreenSpriteTypeHandlers[6] = {Actor_ScreenSpriteBlink, Actor_Sc
 
 Callback g_ActorScreenSpriteDriftModeHandlers[3] = {Actor_ScreenSpriteStart, Actor_ScreenSpriteDriftTypeRun, Actor_ScreenSpriteEnd};
 
-Callback g_ActorScreenSpriteDriftTypeHandlers[6] = {Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink, Actor_ScreenSpriteFade, Actor_ScreenSpriteBlink, Actor_ScreenSpritePlayOnce};
+Callback g_ActorScreenSpriteDriftTypeHandlers[6] = {Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink,
+                                                    Actor_ScreenSpriteFade,  Actor_ScreenSpriteBlink, Actor_ScreenSpritePlayOnce};
 
 Callback g_CameraAnglePanModeHandlers[3] = {Camera_PanAngleStart, Camera_PanAngleStep, Camera_PanAngleEnd};
 
@@ -338,22 +339,111 @@ Callback g_ActorFacingCheckModeHandlers[3] = {Actor_FacingCheckStart, Actor_Faci
 
 Callback g_ActorValuePopupModeHandlers[4] = {Actor_ValuePopupStart, Actor_ValuePopupHold, Actor_ValuePopupFall, Actor_ValuePopupBounce};
 
-Callback g_TaskModeHandlers[105] = {
-    Actor_SelectModeFromParam,           func_801F7D04,           WorldMap_DrawClouds,     WorldMap_DrawClouds,     func_801F3120,           func_801F4CDC,           (Callback)func_801F2C04,
-    (Callback)func_801F2C04, func_801F31AC,           (Callback)func_801F2C04, func_801F37B0,           func_801F35FC,           (Callback)func_801F3944, func_801F3D60,
-    func_801F2C1C,           func_801F3014,           func_801F2E98,           (Callback)func_801F2C04, (Callback)func_801F2C04, func_801F33B4,           func_80117A30,
-    (Callback)func_801F2C04, func_801F3448,           func_801F3BD0,           func_801F4F00,           (Callback)func_801F2C04, func_801F52F8,           func_801F3F34,
-    (Callback)func_801F2C04, func_801F3264,           func_80117BF4,           func_801F5608,           func_801F3A78,           (Callback)func_801F2C04, func_801F2C18,
-    func_801F30EC,           func_801F3B5C,           (Callback)func_801F2C04, func_801F2C5C,           func_801F3A8C,           func_801F2C34,           func_801F2C88,
-    func_801F3BE8,           func_801F2C5C,           func_801F33E0,           (Callback)func_801F2C04, (Callback)func_801F2C04, (Callback)func_801F2C04, (Callback)func_801F2C04,
-    (Callback)func_801F2C04, (Callback)func_801F2C04, (Callback)func_801F2C04, (Callback)func_801F2C04, (Callback)func_801F2C04, func_801F33D8,           func_801F3418,
-    func_801F3418,           func_801F35D8,           func_801F3D6C,           (Callback)func_801F2C04, func_801F44F8,           func_801F2C14,           func_801F3440,
-    func_801F49D4,           (Callback)func_801F2C04, func_801F2C48,           func_801F32DC,           func_801F3FF8,           func_801F343C,           func_801F31EC,
-    func_801F6390,           func_801F35F4,           func_801F35E0,           func_801F3764,           func_801F44B0,           func_801F39BC,           func_801F39BC,
-    func_801F3BE0,           func_801F3678,           func_801F3C10,           func_801F410C,           func_801F2CE8,           (Callback)func_801F3118, func_801F3234,
-    func_801F3404,           (Callback)func_801F3628, func_801F358C,           func_801F3AFC,           func_801F3D08,           (Callback)func_801F2C04, func_801F2C48,
-    func_801F3380,           func_801F3B94,           func_801F344C,           func_801F4254,           func_801F3CB0,           func_801F532C,           (Callback)func_801F2C04,
-    (Callback)func_801F2C04, (Callback)func_801F2C04, func_801F3A38,           (Callback)func_801F2C04, func_801F38C0,           func_801F3474,           func_801F31B0};
+Callback g_TaskModeHandlers[105] = {Actor_SelectModeFromParam,
+                                    func_801F7D04,
+                                    WorldMap_DrawClouds,
+                                    WorldMap_DrawClouds,
+                                    func_801F3120,
+                                    func_801F4CDC,
+                                    (Callback)func_801F2C04,
+                                    (Callback)func_801F2C04,
+                                    func_801F31AC,
+                                    (Callback)func_801F2C04,
+                                    func_801F37B0,
+                                    func_801F35FC,
+                                    (Callback)func_801F3944,
+                                    func_801F3D60,
+                                    func_801F2C1C,
+                                    func_801F3014,
+                                    func_801F2E98,
+                                    (Callback)func_801F2C04,
+                                    (Callback)func_801F2C04,
+                                    func_801F33B4,
+                                    func_80117A30,
+                                    (Callback)func_801F2C04,
+                                    func_801F3448,
+                                    func_801F3BD0,
+                                    func_801F4F00,
+                                    (Callback)func_801F2C04,
+                                    func_801F52F8,
+                                    func_801F3F34,
+                                    (Callback)func_801F2C04,
+                                    func_801F3264,
+                                    func_80117BF4,
+                                    func_801F5608,
+                                    func_801F3A78,
+                                    (Callback)func_801F2C04,
+                                    func_801F2C18,
+                                    func_801F30EC,
+                                    func_801F3B5C,
+                                    (Callback)func_801F2C04,
+                                    func_801F2C5C,
+                                    func_801F3A8C,
+                                    func_801F2C34,
+                                    func_801F2C88,
+                                    func_801F3BE8,
+                                    func_801F2C5C,
+                                    func_801F33E0,
+                                    (Callback)func_801F2C04,
+                                    (Callback)func_801F2C04,
+                                    (Callback)func_801F2C04,
+                                    (Callback)func_801F2C04,
+                                    (Callback)func_801F2C04,
+                                    (Callback)func_801F2C04,
+                                    (Callback)func_801F2C04,
+                                    (Callback)func_801F2C04,
+                                    (Callback)func_801F2C04,
+                                    func_801F33D8,
+                                    func_801F3418,
+                                    func_801F3418,
+                                    func_801F35D8,
+                                    func_801F3D6C,
+                                    (Callback)func_801F2C04,
+                                    func_801F44F8,
+                                    func_801F2C14,
+                                    func_801F3440,
+                                    func_801F49D4,
+                                    (Callback)func_801F2C04,
+                                    func_801F2C48,
+                                    func_801F32DC,
+                                    func_801F3FF8,
+                                    func_801F343C,
+                                    func_801F31EC,
+                                    func_801F6390,
+                                    func_801F35F4,
+                                    func_801F35E0,
+                                    func_801F3764,
+                                    func_801F44B0,
+                                    func_801F39BC,
+                                    func_801F39BC,
+                                    func_801F3BE0,
+                                    func_801F3678,
+                                    func_801F3C10,
+                                    func_801F410C,
+                                    func_801F2CE8,
+                                    (Callback)func_801F3118,
+                                    func_801F3234,
+                                    func_801F3404,
+                                    (Callback)func_801F3628,
+                                    func_801F358C,
+                                    func_801F3AFC,
+                                    func_801F3D08,
+                                    (Callback)func_801F2C04,
+                                    func_801F2C48,
+                                    func_801F3380,
+                                    func_801F3B94,
+                                    func_801F344C,
+                                    func_801F4254,
+                                    func_801F3CB0,
+                                    func_801F532C,
+                                    (Callback)func_801F2C04,
+                                    (Callback)func_801F2C04,
+                                    (Callback)func_801F2C04,
+                                    func_801F3A38,
+                                    (Callback)func_801F2C04,
+                                    func_801F38C0,
+                                    func_801F3474,
+                                    func_801F31B0};
 
 u8 s_EntityModes[4] = {0x00, 0x03, 0x02, 0x06};
 
@@ -1657,8 +1747,9 @@ s8 s_EntityPlacementOffsets[32] = {
     0x00, 0x03, 0x03, 0x00, 0xFE, 0x02, 0x01, 0x04, 0xFD, 0x00, 0x00, 0x03, 0xFE, 0xFE, 0xFC, 0x01, 0x00, 0xFD, 0xFD, 0x00, 0x02, 0xFE, 0xFF, 0xFC, 0x03, 0x00, 0x00, 0xFD, 0x02, 0x02, 0x04, 0xFF,
 };
 
-Callback g_PartyLeaderModeHandlers[15] = {Party_LeaderStart, Party_LeaderRun, Party_RunMoveStep, Game_LeaderSwitchRun, Game_MenuRun, Game_BattleGatherRun, func_801B2C38, Actor_LeaderExamineRun,
-                                          Area_Climb,    func_801D9B14, Area_PersonalActionRun,     Area_SearchRun,        func_801B3BFC, func_801F4D9C, func_801C22D8};
+Callback g_PartyLeaderModeHandlers[15] = {Party_LeaderStart,      Party_LeaderRun, Party_RunMoveStep,      Game_LeaderSwitchRun, Game_MenuRun,
+                                          Game_BattleGatherRun,   func_801B2C38,   Actor_LeaderExamineRun, Area_Climb,           func_801D9B14,
+                                          Area_PersonalActionRun, Area_SearchRun,  Area_RunLadderStep,     func_801F4D9C,        func_801C22D8};
 
 Callback g_PartyLeaderStepHandlers[3] = {func_801B036C, func_801B0568, func_801B0DA0};
 
@@ -1777,8 +1868,8 @@ u8 D_801CD384[128] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00
                       0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0xFE, 0xFF, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0xFE, 0xFF, 0x00, 0x00, 0x00, 0x00,
                       0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0xFE, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFE, 0xFF, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0xFF, 0xFF};
 
-Callback g_PartyFollowerModeHandlers[15] = {Party_FollowerStart,      Party_FollowerRun, Party_RunMoveStep, Area_WaitLeaderSwitch, Area_WaitMenu, func_801BD38C, func_801BD394, func_801BD5A4,
-                                            Area_ClimbFollower, (Callback)0,   (Callback)0,       (Callback)0,   (Callback)0,   (Callback)0,   func_801C22D8};
+Callback g_PartyFollowerModeHandlers[15] = {Party_FollowerStart, Party_FollowerRun, Party_RunMoveStep, Area_WaitLeaderSwitch, Area_WaitMenu, func_801BD38C, func_801BD394, func_801BD5A4,
+                                            Area_ClimbFollower,  (Callback)0,       (Callback)0,       (Callback)0,           (Callback)0,   (Callback)0,   func_801C22D8};
 
 Callback g_PartyFollowerStepHandlers[2] = {Party_FollowerWalk, Area_StepIdleActorTimer};
 
@@ -1813,9 +1904,9 @@ Callback* D_801CD510[20] = {(Callback*)0,           (Callback*)&D_801FE370, (Cal
 
 u8 s_AreaProbeCellCodes[8] = {0x30, 0x40, 0x50, 0x80, 0x90, 0xE0, 0xF0, 0xFF};
 
-Callback D_801CD568[2] = {func_801C5830, func_801C5838};
+Callback g_AreaScrollModeHandlers[2] = {Actor_ScrollModeIdle, Actor_RunScrollStep};
 
-Callback D_801CD570[5] = {func_801C5874, func_801C5BB8, func_801C5C7C, func_801C5CB4, func_801C5D68};
+Callback g_AreaScrollStepHandlers[5] = {Actor_ScrollScriptStep, Actor_ScrollStepPan, Actor_ScrollStepWaitMessage, Actor_ScrollStepRamp, Actor_ScrollStepCount};
 
 u8 D_801CD584[56] = {0x00, 0x00, 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x02, 0x01, 0x00, 0x00, 0x01, 0x02, 0x00, 0x00, 0x02, 0x01, 0x01, 0x02, 0x02, 0x02, 0x00, 0x00, 0x03, 0x02, 0x00, 0x00,
                      0x02, 0x03, 0x00, 0x00, 0x03, 0x02, 0x02, 0x03, 0x03, 0x03, 0x00, 0x00, 0x04, 0x03, 0x00, 0x00, 0x03, 0x04, 0x00, 0x00, 0x04, 0x03, 0x03, 0x04, 0x04, 0x04, 0x00, 0x00};

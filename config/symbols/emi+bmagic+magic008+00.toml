@@ -34,6 +34,7 @@ BMagic_SkillStrikeDashUpdate = { addr = 0x801EF384, type = "func", source = "Run
 BMagic_SkillStrikeDashInit = { addr = 0x801EF3F0, type = "func", source = "Starts the dash variant of the skill strike: places the caster, selects its battle script and spawns the dash effect." }
 BMagic_SkillStrikeDashEnd = { addr = 0x801EF6AC, type = "func", source = "same body as emi/bmagic/magic015/00@0x801EF150 BMagic_ChargeEnd" }
 Effect_StartPlaying_801EF728 = { addr = 0x801EF728, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic008 (Gambit, Mind Flay, Blind…)." }
+BMagic_SkillStrikeGrowUpdate_801EF75C = { addr = 0x801EF75C, type = "func", source = "same body as BMagic_SkillStrikeGrowUpdate" }
 BMagic_SkillStrikeTwoBlowsInit = { addr = 0x801EF7C8, type = "func", source = "Starts the two-blow variant of the skill strike: places the caster, selects its battle script and spawns the two-blow effect." }
 BMagic_SkillStrikeTwoBlowsEnd = { addr = 0x801EF9D4, type = "func", source = "Ends the two-blow variant once the effect has set the caster's done flag." }
 Effect_StartPlaying_801EFA40 = { addr = 0x801EFA40, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic008 (Gambit, Mind Flay, Blind…)." }

@@ -59,7 +59,8 @@ MATCH static void func_801F3F4C(void) {
     g_SpawnedActors[SELF(Actor)->param.actor_slot].pad_4B[0x13] = 0x30;
 }
 
-MATCH static void func_801F3FFC(void) {
+/* func_801F3FFC */
+MATCH static void Area_MyriaRoomSinkAndBrighten(void) {
     s8     tint_a;
     s8     tint_b;
     s8     tint_c;
@@ -110,7 +111,8 @@ MATCH static void Area_MyriaRoomSpawnLinkedActorA1(void) {
     AREA_SPAWN_LINKED_ACTOR(0xA1);
 }
 
-MATCH static void func_801F4594(void) {
+/* func_801F4594 */
+MATCH static void Area_MyriaRoomStepByScript(void) {
     Actor* work;
     Actor* other;
     u8*    record;
@@ -119,9 +121,9 @@ MATCH static void func_801F4594(void) {
     record += g_ScriptState->cursor;
     if (g_ScriptVars[0] < record[2]) {
         work = SELF(Actor);
-        work->pos.x.fixed += D_801F6754[work->unk_0A & 0xF] << 11;
-        work->pos.y.fixed -= D_801F6754[work->unk_0A & 0xF] << 11;
-        work->unk_0A--;
+        work->pos.x.fixed += D_801F6754[work->counter & 0xF] << 11;
+        work->pos.y.fixed -= D_801F6754[work->counter & 0xF] << 11;
+        work->counter--;
         g_GameState->u.field.unk_122 -= 2;
     } else {
         other = SELF(Actor);
@@ -162,7 +164,8 @@ MATCH static void Area_MyriaRoomTurnLeftStep(void) {
     ACTOR_RUN_SCRIPT_ROW_STEP(SELF(Actor)->direction - 1);
 }
 
-MATCH static void func_801F49C8(void) {
+/* func_801F49C8 */
+MATCH static void Area_MyriaRoomFaceAwayFromLeader(void) {
     u8* bank;
     u8* table;
     u8* row;

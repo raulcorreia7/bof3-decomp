@@ -505,6 +505,7 @@ GFX_FadeToWhite = { addr = 0x8014EF30, type = "func", source = "Fades the screen
 GFX_FadeFromWhite = { addr = 0x8014EF58, type = "func", source = "Fades the screen back in from white at the normal speed (scheduler thread)." }
 GFX_ZoomToBlackSlow = { addr = 0x8014EF80, type = "func", source = "Screen effect 10: fades to black at the slow rate while the camera spins and pulls in." }
 GFX_ZoomFromBlackSlow = { addr = 0x8014F024, type = "func", source = "Screen effect 11: fades in from black at the slow rate while the camera spins back and pulls out." }
+GFX_StartBlackFade = { addr = 0x8014F16C, type = "func", source = "sets the camera offset and starts the fade to black" }
 GFX_FadeToBlackSlower = { addr = 0x8014F1AC, type = "func", source = "Fades the screen to black at the slower speed (scheduler thread)." }
 GFX_FadeFromBlackSlower = { addr = 0x8014F1D4, type = "func", source = "Fades the screen back in from black at the slower speed (scheduler thread)." }
 GFX_FadeToWhiteSlower = { addr = 0x8014F1FC, type = "func", source = "Fades the screen to white at the slower speed (scheduler thread)." }
@@ -685,7 +686,7 @@ Game_TestEventFlag = { addr = 0x8015B764, type = "func", source = "Tests a scene
 Game_HasVitalItem = { addr = 0x8015B798, type = "func", source = "Tests whether a vital item is held." }
 Game_IsScenarioAtMost = { addr = 0x8015B7C4, type = "func", source = "Tests whether the scenario is at least a value." }
 Game_HasPartyFlag = { addr = 0x8015B7F0, type = "func", source = "Script condition (table g_AreaScriptTests): bit 0 of party_flags of the character the record byte names." }
-func_8015B83C = { addr = 0x8015B83C, type = "func", source = "Entry of the script condition table data_8018214C: tests bit **cursor of the D_80145548 mask, whose owner is not proven." }
+Game_IsGeneFound = { addr = 0x8015B83C, type = "func", source = "tests the found-genes flag the script cursor names" }
 Script_ReadValue = { addr = 0x8015B870, type = "func", source = "Reads the state value a script condition names by type id; func_801A8F94 compares two of them or one against a byte." }
 Game_IsScriptVar0Equal = { addr = 0x8015B98C, type = "func", source = "Tests whether a script variable equals a value." }
 Game_IsScriptVar1Equal = { addr = 0x8015B9B4, type = "func", source = "Tests whether a script variable equals a value." }
@@ -708,6 +709,8 @@ Game_SetScriptActive = { addr = 0x8015C088, type = "func", source = "Marks the s
 Party_BattlersShow = { addr = 0x8015C0B8, type = "func", source = "Shows the party battlers." }
 Party_BattlersHide = { addr = 0x8015C100, type = "func", source = "Hides the party battlers." }
 Actor_GetOwner = { addr = 0x8015C148, type = "func", source = "Returns the type of the current task." }
+Actor_StartMemberAttach = { addr = 0x8015C1A8, type = "func", source = "sets the member to the attach move step and raises the map loading flag" }
+Actor_StartMemberFloorDamage = { addr = 0x8015C214, type = "func", source = "sets the member to the floor damage move step" }
 Actor_Run = { addr = 0x8015C264, type = "func", source = "Runs the handler of the actor." }
 Actor_MovementInit = { addr = 0x8015C2D4, type = "func", source = "Seeds the hold counter and velocity dividers from the handler entry - or publishes the direction into the scroll globals." }
 Actor_MovementStep = { addr = 0x8015C540, type = "func", source = "Moves the actor and requests the next script at the end of the route." }

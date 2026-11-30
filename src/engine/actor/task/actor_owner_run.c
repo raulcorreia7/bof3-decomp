@@ -16,7 +16,8 @@ MATCH s32 Actor_GetOwner(void) {
 }
 
 /* Writes the two record fields selected by slot and sets the mode flag. */
-MATCH static void func_8015C1A8(s32 slot, u8 field_1c, u8 field_18) {
+/* func_8015C1A8 */
+MATCH static void Actor_StartMemberAttach(s32 slot, u8 field_1c, u8 field_18) {
     u32 index;
     u16 flags;
 
@@ -30,7 +31,8 @@ MATCH static void func_8015C1A8(s32 slot, u8 field_1c, u8 field_18) {
 }
 
 /* Writes the 0x140-stride record flags selected by slot. */
-MATCH void func_8015C214(s32 slot, u8 value) {
+/* func_8015C214 */
+MATCH void Actor_StartMemberFloorDamage(s32 slot, u8 value) {
     u32 index;
 
     index                             = slot & BYTE_MASK;
