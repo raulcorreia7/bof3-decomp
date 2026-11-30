@@ -179,7 +179,7 @@ MATCH static bool Scene_DrawSparks(void) {
 }
 
 /* func_801F77F8 */
-MATCH void Scene_RunActorMode(void) {
+MATCH static void Scene_RunActorMode(void) {
     SYS_DISPATCH_TASK(g_SceneActorModeHandlers, 1, g_Self);
 }
 
@@ -948,7 +948,7 @@ MATCH static void func_801F9A20(WorldPos* pos, s32* vx) {
 }
 
 /* func_801F9CAC */
-MATCH void Scene_RunFrame(void) {
+MATCH static void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
 }
 
@@ -1145,7 +1145,7 @@ MATCH static void func_801FA6BC(u8 point) {
 MATCH bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 layer, s32 vx){SCENE_SPAWN_ACTOR(D_801FE748)}
 
 /* func_801FA998 */
-MATCH void Scene_ModeRun(void) {
+MATCH static void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 

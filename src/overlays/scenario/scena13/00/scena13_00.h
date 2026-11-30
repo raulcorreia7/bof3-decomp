@@ -20,7 +20,7 @@ extern Callback g_SceneEntityDispatch[];
 extern Callback g_SceneActorModeHandlers[];
 extern Callback D_801FBF10[];
 
-extern u8                 D_801FBF20[];
+extern u8       D_801FBF20[];
 /* D_801FBF48 */
 extern Callback g_SceneFrameHandlers[];
 /* D_801FBF54 */

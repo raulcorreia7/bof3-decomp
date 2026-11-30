@@ -45,7 +45,7 @@ MATCH static void Scene_ClearActor(void) {
 }
 
 /* func_801D0D38 */
-MATCH void Scene_Scenario15RedGradientRun(void) {
+MATCH static void Scene_Scenario15RedGradientRun(void) {
     SYS_DISPATCH_TASK(g_SceneScenario15RedGradientHandlers, 1, g_Self);
 }
 
@@ -76,7 +76,7 @@ MATCH static void Scene_Scenario15RedGradientFadeOut(void) {
 }
 
 /* func_801D0EAC */
-MATCH void Scene_Scenario15PillarRun(void) {
+MATCH static void Scene_Scenario15PillarRun(void) {
     SYS_DISPATCH_TASK(g_SceneScenario15PillarHandlers, 1, g_Self);
 }
 
@@ -120,7 +120,7 @@ MATCH static void Scene_ClearActor_801D1048(void) {
 }
 
 /* func_801D1068 */
-MATCH void Scene_Scenario15BeamRun(void) {
+MATCH static void Scene_Scenario15BeamRun(void) {
     SYS_DISPATCH_TASK(g_SceneScenario15BeamHandlers, 1, g_Self);
 }
 
@@ -207,7 +207,7 @@ MATCH static void Scene_Scenario15BeamShrink(void) {
 }
 
 /* func_801D13DC */
-MATCH void Scene_Scenario15RedFadeRun(void) {
+MATCH static void Scene_Scenario15RedFadeRun(void) {
     SYS_DISPATCH_TASK(g_SceneScenario15RedFadeHandlers, 1, g_Self);
 }
 
@@ -245,7 +245,7 @@ MATCH static void Scene_Scenario15RedFadeOut(void) {
 }
 
 /* func_801D1588 */
-MATCH void Scene_Scenario15ScanRun(void) {
+MATCH static void Scene_Scenario15ScanRun(void) {
     SYS_DISPATCH_TASK(g_SceneScenario15ScanHandlers, 1, g_Self);
 }
 

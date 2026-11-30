@@ -8,7 +8,7 @@ static void func_801F75EC(void);
 static void func_801F7E34(s32* pos_a, s32* pos_b, u8 shade);
 
 /* func_801F71B8 */
-MATCH void Scene_RunActorStep(void) {
+MATCH static void Scene_RunActorStep(void) {
     SYS_DISPATCH_TASK(g_SceneActorStepHandlers, 2, g_Self);
 }
 
@@ -105,7 +105,7 @@ MATCH static void func_801F75EC(void) {
 #include "shared/Menu_DrawHeaderBar.h"
 
 /* func_801F7BA8 */
-MATCH void Scene_RunActorMode(void) {
+MATCH static void Scene_RunActorMode(void) {
     SYS_DISPATCH_TASK(g_SceneActorModeHandlers, 1, g_Self);
 }
 
@@ -169,7 +169,7 @@ MATCH static void func_801F7E34(s32* pos_a, s32* pos_b, u8 shade) {
 }
 
 /* func_801F7F28 */
-MATCH void Scene_RunFrame(void) {
+MATCH static void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
 }
 
@@ -428,7 +428,7 @@ MATCH static void func_801F7F78(void) {
 }
 
 /* func_801F886C */
-MATCH void Scene_ModeRun(void) {
+MATCH static void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
