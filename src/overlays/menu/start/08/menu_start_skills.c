@@ -632,21 +632,21 @@ MATCH void func_801D8BA0(void) {
     EXTERN_PARTY_CURSOR_U8;
     s32 i;
     s32 off;
-    s32 temp;
+    s32 cell_value;
     u8* cell;
 
     Menu_DrawClutStrip(g_WindowClut);
-    cell  = &D_80148654;
-    temp  = *cell - 1;
-    *cell = temp;
-    if (!(temp & BYTE_MASK)) {
+    cell       = &D_80148654;
+    cell_value = *cell - 1;
+    *cell      = cell_value;
+    if (!(cell_value & BYTE_MASK)) {
         func_801D96D4();
         i   = 0;
         off = 0x90;
         while (i < (Party_CountOrder(PARTY_ORDER_FIELD) & BYTE_MASK)) {
             i++;
-            temp                             = off;
-            (&g_UIPanelTasks[0].state)[temp] = 4;
+            cell_value                             = off;
+            (&g_UIPanelTasks[0].state)[cell_value] = 4;
             off += 0x24;
         }
         g_UIPanelTasks[7].state  = 2;

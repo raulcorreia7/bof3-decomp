@@ -3,7 +3,7 @@
 
 /* func_801DAAE4 */
 MATCH void Battle_BuildTurnOrder(void) {
-    BattleRank temp;
+    BattleRank held;
     u16        total;
     u16        maximum;
     u16        agility;
@@ -73,9 +73,9 @@ MATCH void Battle_BuildTurnOrder(void) {
         for (index = 0; index < g_Battle.turn_count - 1; index++) {
             for (count = index + 1; count < g_Battle.turn_count; count++) {
                 if (D_801EB550[index].value < D_801EB550[count].value) {
-                    temp              = D_801EB550[index];
+                    held              = D_801EB550[index];
                     D_801EB550[index] = D_801EB550[count];
-                    D_801EB550[count] = temp;
+                    D_801EB550[count] = held;
                 }
             }
         }
