@@ -7,7 +7,7 @@
 #include "overlays/area/worlds/world00.h"
 
 /* Step tables the step bytes selects. */
-extern void (*g_AreaModeRoutines[])(void);
+extern void (*g_AreaModeHandlers[])(void);
 
 /* The scratchpad work object's loader hook. */
 /* Drains the copied position against the image's wall list. */

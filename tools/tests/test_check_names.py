@@ -353,5 +353,5 @@ def test_a_new_mismatch_fails_and_a_listed_one_passes(
 
 
 def test_a_table_of_functions_is_handlers_and_routine_is_rejected() -> None:
-    text = "extern Callback g_AreaStepRoutines[]; extern Callback g_AreaStepHandlers[]; u8 handler;\n"
-    assert check_names.rejected_names(text) == {"g_AreaStepRoutines"}
+    text = "extern Callback g_AreaStepHandlers[]; extern Callback g_AreaStepHandlers[]; u8 handler;\n"
+    assert check_names.rejected_names(text) == {"g_AreaStepHandlers"}

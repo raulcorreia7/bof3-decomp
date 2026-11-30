@@ -12,7 +12,7 @@
 /* The scratchpad work row. */
 /* The state dispatch table in the trailing payload. */
 /* D_801F3C54 */
-extern u8 g_AreaDesertCampTintModeRoutines[];
+extern u8 g_AreaDesertCampTintModeHandlers[];
 /* The selection record and its two step tables. */
 extern u8 D_801F41D0[];
 extern u8 D_801F41D1[];

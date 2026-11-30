@@ -14,7 +14,7 @@ extern u8       D_801F3554[];
 extern s8       D_801F355C[];
 /* The state handler tables the dispatchers index. */
 /* D_801F3B7C */
-extern Callback g_AreaSubStepRoutines[];
+extern Callback g_AreaSubStepHandlers[];
 
 /* The step the dispatcher enters with the work timer. */
 void func_801F2CB0(s32 timer);

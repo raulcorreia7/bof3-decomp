@@ -15,4 +15,4 @@ Area_DragnierStepPanes = { addr = 0x801F34FC, type = "func", source = "Projects 
 Area_DragnierMidpoint = { addr = 0x801F376C, type = "func", source = "Stores the midpoint of two projected rows; port routine as evidence" }
 Area_AnswerPickScript = { addr = 0x801F3CE4, type = "func", source = "armed selection picks the script variable value" }
 D_801F3E60 = { addr = 0x801F3E60, type = "u16", alias = true, source = "Sound effect ids func_801F34FC plays in turn; inside the D_801F3D80 table." }
-g_AreaDragnierPanesRoutines = { addr = 0x801F3E68, source = "table Area_DragnierPanesRun dispatches by its mode, step or sub-step index" }
+g_AreaDragnierPanesHandlers = { addr = 0x801F3E68, source = "table Area_DragnierPanesRun dispatches by its mode, step or sub-step index" }

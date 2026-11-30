@@ -16,5 +16,5 @@ segments:
     vram: 0x801F3614
     align: 4
     subsegments:
-      - [0xA14, .data, g_AreaStepRoutines]
+      - [0xA14, .data, g_AreaStepHandlers]
   - [0x1210]

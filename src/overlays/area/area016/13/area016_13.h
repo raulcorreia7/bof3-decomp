@@ -29,22 +29,22 @@ extern u8            D_801F50E4[28];
 extern u8            D_801F50E5[]; /* the record-selector byte at +1 */
 extern u8            D_801F50F4[]; /* the "Manillo" text at +0x10 */
 /* D_801F5100 */
-extern Callback      g_AreaCellCodeStepRoutines[5];
+extern Callback      g_AreaCellCodeStepHandlers[5];
 extern Callback      D_801F5114[2];
 /* D_801F511C */
-extern Callback      g_AreaStepRoutines[4];
+extern Callback      g_AreaStepHandlers[4];
 /* D_801F512C */
-extern Callback      g_AreaSubStepRoutines[4];
+extern Callback      g_AreaSubStepHandlers[4];
 extern u8            D_801F513C[88];
 #define AREA_HUD_SPRITE_CELLS D_801F513C
 extern WorldMapMarker D_801F5194[6];
 #define AREA_HUD_MASK_TABLE D_801F5194
 /* D_801F51AC */
-extern Callback g_AreaModeRoutines[3];
+extern Callback g_AreaModeHandlers[3];
 /* D_801F51B8 */
 /* D_801F51C8 */
 /* D_801F51D0 */
-extern Callback g_AreaMode2Routines[2];
+extern Callback g_AreaMode2Handlers[2];
 extern u8       D_801F51D8[4];
 extern u8       D_801F51DC[4];
 extern u8       D_801F51E0[2];

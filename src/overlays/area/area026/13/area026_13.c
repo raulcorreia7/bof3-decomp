@@ -2,7 +2,7 @@
 #include "area026_13.h"
 
 /* Defined at their addresses after the functions. */
-static const Callback s_SpinEffectModeRoutines[4];
+static const Callback s_SpinEffectModeHandlers[4];
 static const s32      D_801F33FC[4];
 static const s32      D_801F340C[4];
 static u16            g_AreaAnswerScriptMessages[2];
@@ -10,7 +10,7 @@ static u8             D_801F4CE0[4];
 
 /* func_801F2C04 */
 MATCH s32 Area_RunSpinEffect(void) {
-    SYS_DISPATCH_BYTE(s_SpinEffectModeRoutines, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(s_SpinEffectModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* `work2` re-reads the slot so each site emits its own address load;
@@ -250,7 +250,7 @@ MATCH void func_801F3360(void) {
 }
 
 /* Dispatch handlers, indexed by work byte +0x01. */
-static const Callback s_SpinEffectModeRoutines[4] = {
+static const Callback s_SpinEffectModeHandlers[4] = {
     Area_StartSpinEffect,
     Area_TurnSpinEffect,
     Area_ClearActor,

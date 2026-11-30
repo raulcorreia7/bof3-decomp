@@ -3,7 +3,7 @@
 
 /* func_801F2C04 */
 MATCH s32 Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F2C48(void) {
@@ -248,7 +248,7 @@ MATCH void Area_RunStepAndSubStep_801F4004(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F402C */
 MATCH void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaStepRoutines, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
 #include "overlays/area/shared/Actor_SlideScreenLeft.h"
@@ -262,7 +262,7 @@ MATCH void Area_RunStep(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F41F0 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->unk_03);
+    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->unk_03);
 }
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"

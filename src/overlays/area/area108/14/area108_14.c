@@ -4,7 +4,7 @@
 
 /* func_801F2C44 */
 MATCH void Area_ZombieDragonShardsRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaZombieDragonShardsModeRoutines, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaZombieDragonShardsModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C88 */
@@ -261,7 +261,7 @@ MATCH void Area_ZombieDragonTurnPiece(u8* dst, u8* src, AreaTransform* state) {
 
 /* func_801F36A4 */
 MATCH void Area_ZombieDragonDiscRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaZombieDragonDiscModeRoutines, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaZombieDragonDiscModeHandlers, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F36E8(void) {
@@ -434,7 +434,7 @@ MATCH void func_801F3F34(void) {
 
 /* func_801F3FF8 */
 MATCH void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaStepRoutines, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F403C */
@@ -705,7 +705,7 @@ MATCH void func_801F4A98(void) {
 
 /* func_801F4B14 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->unk_04);
 }
 
 MATCH void func_801F4B58(void) {

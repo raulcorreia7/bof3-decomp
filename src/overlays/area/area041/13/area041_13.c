@@ -120,7 +120,7 @@ MATCH void Area_SlideDrawTop(void) {
 
 /* func_801F31AC */
 MATCH void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaStepRoutines, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
 /* Area_ToppleStart */
@@ -413,7 +413,7 @@ MATCH s32 Area_AnswerComeAgain_801F3D78(void) {
 
 /* func_801F3E3C */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->unk_04);
 }
 
 /* Area_TintStart */

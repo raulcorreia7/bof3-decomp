@@ -23,7 +23,7 @@ extern u8  D_801F42D0[];
 extern u32 D_801F42D4[];
 extern u8  D_801F42DC[];
 /* D_801F42EC */
-extern u8  g_AreaStepRoutines[];
+extern u8  g_AreaStepHandlers[];
 extern u8  D_801F4308[];
 extern u8  D_801F4334[];
 extern u8  D_801F4344[];
@@ -35,7 +35,7 @@ extern u8  D_801F4370[];
 extern u8  D_801F5651[];
 extern u16 D_801F5678[];
 /* D_801F567C */
-extern u8  g_AreaSubStepRoutines[];
+extern u8  g_AreaSubStepHandlers[];
 
 /* Area_ToppleDrawTilted */
 /* Area_ToppleDrawTilted */

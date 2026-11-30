@@ -17,7 +17,7 @@ extern u8          D_801F4674[12];
 extern u8          D_801F4680[8];
 extern Callback    D_801F46B0[15];
 /* D_801F46EC */
-extern Callback    g_AreaMode2Routines[3];
+extern Callback    g_AreaMode2Handlers[3];
 extern u8          D_801F46F8[3320];
 /* D_801F53F0 */
 extern u16         g_AreaAnswerScriptMessages[2];
@@ -27,7 +27,7 @@ extern u8          D_801F53F6;
 extern u8          D_801F53F7;
 extern char        WORLD00_AREA008_D_801F2C04[];
 extern char        WORLD00_AREA008_D_801F2C10[];
-extern Callback    g_AreaModeRoutines[10];
+extern Callback    g_AreaModeHandlers[10];
 
 /* func_801F2C5C */
 void Area_TrialStart(void);

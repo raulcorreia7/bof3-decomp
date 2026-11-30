@@ -13,7 +13,7 @@ extern Actor D_80143F48;
 
 /* The state handler tables the dispatchers index. */
 /* D_801F47E8 */
-extern Callback g_AreaRyuDreamTilesRoutines[];
+extern Callback g_AreaRyuDreamTilesHandlers[];
 /* The angular speed of the marker ring's wave, one per row parity. */
 extern s8       D_801F47F4[];
 extern u8       D_801F4D94;
@@ -24,13 +24,13 @@ extern u8       D_801F4DA8[];
 extern u8       D_801F4DB2[];
 extern u8       D_801F4DBC[];
 /* D_801F4DC4 */
-extern Callback g_AreaRyuDreamShadeDownRoutines[];
+extern Callback g_AreaRyuDreamShadeDownHandlers[];
 
 void func_801F390C(void);
 void func_801F3740(void);
 
 /* D_801F4DCC */
-extern Callback g_AreaRyuDreamShadeUpRoutines[];
+extern Callback g_AreaRyuDreamShadeUpHandlers[];
 extern u8       D_801F4DDC[];
 extern u8       D_801F4E0C[];
 extern u8       D_801F4E2C[];

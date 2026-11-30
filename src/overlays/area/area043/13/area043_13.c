@@ -3,7 +3,7 @@
 
 /* func_801F2C04 */
 MATCH s32 Area_RunActorStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaActorStepRoutines, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaActorStepHandlers, SELF(Actor)->unk_04);
 }
 
 MATCH void func_801F2C48(void) {

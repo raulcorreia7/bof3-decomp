@@ -3,8 +3,8 @@
 /* The loader-verified payload id. */
 u32 D_801F2C00 = 84;
 
-/* Work-state handlers; Area_RunMode enters the same table at its sixth entry (g_AreaModeRoutines). */
-static const Callback s_MarkerModeRoutines[8] = {
+/* Work-state handlers; Area_RunMode enters the same table at its sixth entry (g_AreaModeHandlers). */
+static const Callback s_MarkerModeHandlers[8] = {
     Actor_TrackFocus, func_801F2D18, func_801F2DAC, Area_ShrinkDisc, Area_ClearActor, func_801F30EC, Actor_Reveal, Actor_FreePaletteFades,
 };
 
@@ -90,7 +90,7 @@ static const u8 D_801F3F8C[2420] = {
 
 /* func_801F2C04 */
 MATCH s32 Area_RunMarker(void) {
-    SYS_DISPATCH_BYTE(s_MarkerModeRoutines, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(s_MarkerModeHandlers, SELF(Actor)->header.mode);
 }
 
 #include "shared/Actor_TrackFocus.h"
@@ -137,7 +137,7 @@ MATCH void Area_ClearActor(void) {
 
 /* func_801F30A8 */
 MATCH void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
 #include "overlays/Actor_StartFadePair.h"

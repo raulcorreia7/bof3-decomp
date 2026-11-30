@@ -4,7 +4,7 @@
 
 /* func_801F2C04 */
 MATCH s32 Area_ChimeraShardsRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaChimeraShardsModeRoutines, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaChimeraShardsModeHandlers, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F2C48(void) {
@@ -272,7 +272,7 @@ MATCH void Area_ChimeraInitDots(u16 start, u16 end, Vec3S32* from, Vec3S32* to) 
 
 /* func_801F3628 */
 MATCH void Area_ChimeraFloorRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaChimeraFloorRoutines, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaChimeraFloorHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F366C */
@@ -394,7 +394,7 @@ MATCH void Area_ShowPartyMessage6(void) {
 
 /* func_801F3F3C */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->unk_04);
 }
 
 MATCH void func_801F3F80(void) {

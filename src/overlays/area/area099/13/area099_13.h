@@ -8,11 +8,11 @@
 
 extern u8       D_80144EA0[];
 /* D_801F4988 */
-extern Callback g_AreaRiseRoutines[];
+extern Callback g_AreaRiseHandlers[];
 
 extern s8 D_801F4990[];
 
 /* D_801F49A0 */
-extern Callback g_AreaHopRoutines[];
+extern Callback g_AreaHopHandlers[];
 
 #endif
