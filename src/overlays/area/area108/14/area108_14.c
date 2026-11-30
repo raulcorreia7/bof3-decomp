@@ -96,7 +96,7 @@ MATCH static void Area_ZombieDragonShardInit(AreaSprite* work) {
 MATCH static void Area_ZombieDragonInitShards(void) {
     u8 i;
 
-    D_801F63EC = MEM_PTR(u8, AREA_WORK);
+    D_801F63EC = (u8*)AREA_ZOMBIE_DRAGON_WORK->shards;
     i          = 0u;
     do {
         Area_ZombieDragonShardInit((AreaSprite*)D_801F63EC);
@@ -114,7 +114,7 @@ MATCH static s32 Area_ZombieDragonDrawShards(void) {
     Camera_SetMatrix(scratch);
 
     result     = 0;
-    D_801F63EC = MEM_PTR(u8, AREA_WORK);
+    D_801F63EC = (u8*)AREA_ZOMBIE_DRAGON_WORK->shards;
     i          = 0u;
 
     do {
