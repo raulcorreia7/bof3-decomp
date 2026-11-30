@@ -112,7 +112,7 @@ MATCH void Battle_RebuildFormBattler(void) {
     GFX_PaletteFreeFadeTarget(&g_Game.members[g_BattleEffectBattler->slot]);
     if (g_Battle.flags & BATTLE_STATE_RELOAD_PARTY) {
         g_Battle.living_party_count = 0;
-        g_Battle.party_count        = g_Battle.unk_EF;
+        g_Battle.party_count        = g_Battle.saved_party_count;
         for (i = 0; i < g_Battle.party_count; i++) {
             if (!(s_BattleBattlerTemplates[i].chr.status & 0x4000)) {
                 g_Battle.living_party_count++;

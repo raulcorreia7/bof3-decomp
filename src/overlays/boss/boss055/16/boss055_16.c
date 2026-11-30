@@ -30,8 +30,8 @@ MATCH static void Boss_RunMode(void) {
 MATCH static void Boss_InitEnemyScript(void) {
     EnemyBattler* enemy;
 
-    enemy           = g_BattleCurrentEnemy;
-    g_Battle.unk_DE = 0;
+    enemy         = g_BattleCurrentEnemy;
+    g_Battle.work = 0;
     EnemyBattler_SetScript(enemy, D_800C34F0, (EnemyScriptCallback)Boss_EnemyScriptMode, D_800C34FC);
     enemy->unk_29 = 6;
     enemy->turn.action_flags.value |= BATTLER_ACTION_OWN_MODE;
@@ -51,7 +51,7 @@ MATCH static void Boss_RunStep(void) {
 
 MATCH static void func_800C19A4(void) {
     SELF(PartyMember)->param.tick = 1;
-    g_Battle.unk_DE               = 0;
+    g_Battle.work                 = 0;
     Battle_RequestEnemyScript(0);
     func_801E30F8();
     SELF(PartyMember)->header.step++;
@@ -140,7 +140,7 @@ MATCH static u8 func_800C1DD0(void) {
     if (g_BattleCurrentEnemy->turn.command.type == BATTLE_COMMAND_ABILITY) {
         if (BATTLE_IS_SCRIPTED()) {
             if (Battle_PlayVoiceLine((g_BattleCurrentEnemy->unk_F0 + 0x20) & BYTE_MASK, D_801463CD) != 0) {
-                g_Battle.unk_DE = 0;
+                g_Battle.work = 0;
             } else {
                 SELF(PartyMember)->arg.work = 0x1E;
             }
@@ -181,7 +181,7 @@ MATCH static void func_800C1FBC(void) {
     SELF(PartyMember)->param.tick = 0;
     count                         = SELF(PartyMember)->arg.count;
     if (count == 0) {
-        if ((g_Battle.unk_DE == 3) || (g_Battle.unk_DE == 5)) {
+        if ((g_Battle.work == 3) || (g_Battle.work == 5)) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 2));
         }
         SELF(PartyMember)->header.step += 1;
@@ -246,7 +246,7 @@ MATCH static void func_800C227C(void) {
     if (g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) {
         if (g_Battle.action_id == ABILITY_HOLOCAUST) {
             SELF(PartyMember)->param.tick  = 1;
-            g_Battle.unk_DE                = 8;
+            g_Battle.work                  = 8;
             SELF(PartyMember)->header.step = 3;
             return;
         }
@@ -275,7 +275,7 @@ MATCH static void Boss_DoNothing_800C2338(void) {
 MATCH static void Boss_StartEffectAction(u8 mode, u8 index, u8 value) {
     Boss_SpawnEnemyEffect(mode, index);
     SELF(PartyMember)->param.tick = 1;
-    g_Battle.unk_DE               = value;
+    g_Battle.work                 = value;
 }
 
 /* func_800C238C */
@@ -355,7 +355,7 @@ MATCH static void func_800C27E8(void) {
 
     scripts = D_800C1804;
     if (g_BattleEffectBattler->param.tick != 0) {
-        Script_Select(scripts.byte[g_Battle.unk_DE]);
+        Script_Select(scripts.byte[g_Battle.work]);
     }
     func_801E30F8();
     Area_AddActor();
@@ -382,7 +382,7 @@ MATCH static void func_800C2948(void) {
 
     scripts = D_800C1810;
     if (g_BattleEffectBattler->param.tick != 0) {
-        Script_Select(scripts.byte[g_Battle.unk_DE]);
+        Script_Select(scripts.byte[g_Battle.work]);
     }
     func_801E30F8();
     Area_AddActor();
@@ -409,7 +409,7 @@ MATCH static void func_800C2AA8(void) {
 
     scripts = D_800C181C;
     if (g_BattleEffectBattler->param.tick != 0) {
-        Script_Select(scripts.byte[g_Battle.unk_DE]);
+        Script_Select(scripts.byte[g_Battle.work]);
     }
     func_801E30F8();
     Area_AddActor();
@@ -430,7 +430,7 @@ MATCH static void func_800C2BA0(void) {
     SELF(PartyMember)->unk_48      = 0;
     SELF(PartyMember)->unk_24      = 0;
     SELF(PartyMember)->pos.z.fixed = 0;
-    Script_Select(scripts.byte[g_Battle.unk_DE]);
+    Script_Select(scripts.byte[g_Battle.work]);
     Battle_IsEnemyBlockedOnce();
     Area_AddActor();
     Boss_CopyEffectTransform();
@@ -461,7 +461,7 @@ MATCH static void func_800C2D2C(void) {
     SELF(PartyMember)->unk_48      = 0;
     SELF(PartyMember)->unk_24      = 0;
     SELF(PartyMember)->pos.z.fixed = 0;
-    Script_Select(scripts.byte[g_Battle.unk_DE]);
+    Script_Select(scripts.byte[g_Battle.work]);
     Battle_IsEnemyBlockedOnce();
     Area_AddActor();
     Boss_CopyEffectTransform();
@@ -493,7 +493,7 @@ MATCH static void func_800C2ECC(void) {
     SELF(PartyMember)->unk_48      = 0;
     SELF(PartyMember)->unk_24      = 0;
     SELF(PartyMember)->pos.z.fixed = 0;
-    Script_Select(scripts.byte[g_Battle.unk_DE]);
+    Script_Select(scripts.byte[g_Battle.work]);
     Battle_IsEnemyBlocked();
     Area_AddActor();
     Boss_CopyEffectTransform();
@@ -525,7 +525,7 @@ MATCH static void func_800C305C(void) {
     SELF(PartyMember)->unk_48      = 0;
     SELF(PartyMember)->unk_24      = 0;
     SELF(PartyMember)->pos.z.fixed = 0;
-    Script_Select(scripts.byte[g_Battle.unk_DE]);
+    Script_Select(scripts.byte[g_Battle.work]);
     Battle_IsEnemyBlocked();
     Area_AddActor();
     Boss_CopyEffectTransform();
@@ -537,7 +537,7 @@ MATCH static void func_800C3134(void) {
 
     scripts = D_800C1858;
     if (g_BattleEffectBattler->param.tick != 0) {
-        Script_Select(scripts.byte[g_Battle.unk_DE]);
+        Script_Select(scripts.byte[g_Battle.work]);
         SELF(PartyMember)->header.step++;
     }
     func_801E30F8();

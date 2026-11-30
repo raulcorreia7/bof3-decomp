@@ -98,10 +98,10 @@ MATCH u8 func_800A9304(u8 slot) {
     if (!(g_Battle.flags & BATTLE_STATE_OVER)) {
         return true;
     }
-    if (Battle_SlotIsBlocked(g_Battle.unk_EA[1])) {
+    if (Battle_SlotIsBlocked(g_Battle.last_target)) {
         return true;
     }
-    if (g_Battle.unk_EA[1] == slot) {
+    if (g_Battle.last_target == slot) {
         return true;
     }
     if (slot < BATTLE_PARTY_CHARACTERS_COUNT) {
@@ -115,7 +115,7 @@ MATCH u8 func_800A9304(u8 slot) {
             action = g_Abilities[ENEMY_COMBATANT(slot).turn.command.id].targeting_flags;
             if (action & ABILITY_TARGET_FLAG_ALL) {
                 if (!(action & ABILITY_TARGET_FLAG_BOTH_SIDES)) {
-                    if (g_Battle.unk_EA[1] >= BATTLE_PARTY_CHARACTERS_COUNT) {
+                    if (g_Battle.last_target >= BATTLE_PARTY_CHARACTERS_COUNT) {
                         g_Battle.target_selector = BATTLE_TARGET_PARTY_SIDE;
                     } else {
                         g_Battle.target_selector = BATTLE_TARGET_ENEMY_SIDE;
@@ -136,7 +136,7 @@ MATCH u8 func_800A9304(u8 slot) {
     return true;
 
 copy_selection:
-    g_Battle.target_selector = g_Battle.unk_EA[1];
+    g_Battle.target_selector = g_Battle.last_target;
     return false;
 }
 

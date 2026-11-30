@@ -154,25 +154,25 @@ MATCH void Battle_RunEnemyEvents(void) {
                     BATTLE_UPDATE_ENEMY_EVENT(enemy->ap > enemy->stats.max_ap / 2);
                     break;
                 case 19:
-                    BATTLE_UPDATE_ENEMY_EVENT(g_Battle.unk_F0 == 2);
+                    BATTLE_UPDATE_ENEMY_EVENT(g_Battle.round == 2);
                     break;
                 case 20:
-                    BATTLE_UPDATE_ENEMY_EVENT(g_Battle.unk_F0 == 10);
+                    BATTLE_UPDATE_ENEMY_EVENT(g_Battle.round == 10);
                     break;
                 case 21:
                     BATTLE_UPDATE_ENEMY_EVENT((s32)g_Game.members[0].chr.level - enemy->level >= 6);
                     break;
                 case 25:
-                    BATTLE_UPDATE_ENEMY_EVENT((g_Battle.unk_F0 & 1) == 0);
+                    BATTLE_UPDATE_ENEMY_EVENT((g_Battle.round & 1) == 0);
                     break;
                 case 26:
-                    BATTLE_UPDATE_ENEMY_EVENT((g_Battle.unk_F0 & 1) != 0);
+                    BATTLE_UPDATE_ENEMY_EVENT((g_Battle.round & 1) != 0);
                     break;
                 case 27:
-                    BATTLE_UPDATE_ENEMY_EVENT(g_Battle.unk_F0 % 3 == 0);
+                    BATTLE_UPDATE_ENEMY_EVENT(g_Battle.round % 3 == 0);
                     break;
                 case 28:
-                    BATTLE_UPDATE_ENEMY_EVENT(g_Battle.unk_F0 % 3 != 0);
+                    BATTLE_UPDATE_ENEMY_EVENT(g_Battle.round % 3 != 0);
                     break;
                 case 29:
                     BATTLE_UPDATE_ENEMY_EVENT(g_Battle.living_party_count == 1);

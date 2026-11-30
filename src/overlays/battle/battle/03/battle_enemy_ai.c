@@ -626,7 +626,7 @@ MATCH void Battle_EnemyRunTargetFlash(void) {
 
     offset                                     = SELF(PartyMember)->fade.slot * sizeof(PaletteFade);
     entry                                      = (PaletteFade*)((u8*)g_PaletteFades + offset);
-    sprite                                     = g_Battle.unk_24[4];
+    sprite                                     = g_Battle.blink;
     entry->offset.b                            = sprite;
     entry->offset.g                            = sprite;
     *((u8*)&g_PaletteFades->offset.r + offset) = sprite;
@@ -1064,7 +1064,7 @@ MATCH void Battle_EnemyStartCast(void) {
     if (EMI_IsReady() != 0) {
         if (((EnemyBattler*)g_BattleCurrentEnemy)->turn.command.type == BATTLE_COMMAND_ABILITY) {
             if (BATTLE_IS_SCRIPTED()) {
-                if (!(Battle_PlayVoiceLine((((EnemyBattler*)g_BattleCurrentEnemy)->unk_F0 + 0x20) & BYTE_MASK, g_Battle.unk_EA[3]) & BYTE_MASK)) {
+                if (!(Battle_PlayVoiceLine((((EnemyBattler*)g_BattleCurrentEnemy)->unk_F0 + 0x20) & BYTE_MASK, g_Battle.last_action) & BYTE_MASK)) {
                     SELF(PartyMember)->arg.work = 0x1EU;
                 } else {
                     /* Shared zero store: blocked ability or non-4 state. */
@@ -1144,7 +1144,7 @@ MATCH void Battle_EnemyPayCommandAp(void) {
     expected = 4;
     enemy    = g_BattleCurrentEnemy;
     if (enemy->turn.command.type == expected) {
-        enemy->ap = enemy->ap - g_Battle.unk_E8;
+        enemy->ap = enemy->ap - g_Battle.ap_cost;
     }
     battle_flags = &g_Battle.flags;
     *battle_flags |= 0x800;
