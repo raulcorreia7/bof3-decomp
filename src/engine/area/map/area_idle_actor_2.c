@@ -270,14 +270,14 @@ INCLUDE_ASM(func_801BCD60);
 #endif
 
 MATCH static void func_801BD290(s32 pos_x, s32 pos_y, s8* direction_out) {
-    Actor* work;
+    Actor* self;
     s32    dx;
     s32    dy;
     s8     direction;
 
-    work = SELF(Actor);
-    dx   = pos_x - work->pos.x.fixed;
-    dy   = pos_y - work->pos.y.fixed;
+    self = SELF(Actor);
+    dx   = pos_x - self->pos.x.fixed;
+    dy   = pos_y - self->pos.y.fixed;
     if (dx < 0 && dy < 0) {
         *direction_out = 0;
         return;
@@ -320,7 +320,7 @@ MATCH void func_801BD38C(void) {
 }
 
 MATCH void func_801BD394(void) {
-    Actor* work;
+    Actor* self;
     Actor* slot;
     s32    x;
     s32    y;
@@ -337,8 +337,8 @@ MATCH void func_801BD394(void) {
     if (g_GameStateIndex != GAME_REQUEST_IDLE) {
         flag = 1;
     }
-    work  = SELF(Actor);
-    slot  = (Actor*)((u8*)g_Game.members + work->work[3] * BATTLE_PARTY_STRIDE);
+    self  = SELF(Actor);
+    slot  = (Actor*)((u8*)g_Game.members + self->work[3] * BATTLE_PARTY_STRIDE);
     count = slot->timer;
     x     = slot->pos.x.fixed + slot->vel.x * count;
     y     = slot->pos.y.fixed + slot->vel.y * count;
@@ -346,12 +346,12 @@ MATCH void func_801BD394(void) {
     if (slot->voice_flags.scene_flag != 0) {
         range = TO_COORD(2);
     }
-    dx = work->pos.x.fixed - x;
+    dx = self->pos.x.fixed - x;
     dx = ABS(dx);
     if (dx > range) {
         flag = 1;
     } else {
-        dy = work->pos.y.fixed - y;
+        dy = self->pos.y.fixed - y;
         dy = ABS(dy);
         if (dy > range) {
             flag = 1;
@@ -373,15 +373,15 @@ MATCH void func_801BD394(void) {
 }
 
 MATCH void func_801BD5A4(void) {
-    Actor* work;
+    Actor* self;
     Actor* tail;
     u8*    ids;
 
-    work = SELF(Actor);
-    switch (work->header.step) {
+    self = SELF(Actor);
+    switch (self->header.step) {
         case 0:
             if (g_Game.members[0].u.field.mode.unsigned_value != 8) {
-                work->header.mode = 1;
+                self->header.mode = 1;
                 ACTOR_CLEAR_STEP();
             }
             break;

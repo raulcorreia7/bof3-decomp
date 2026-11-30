@@ -45,13 +45,13 @@ MATCH void Area_SetWalkVelocity(void) {
 
 /* func_801C2710 */
 MATCH void Area_ScrollUpdateWalk(void) {
-    Actor* work;
+    Actor* self;
     Actor* state;
     s32    product;
     u8     index;
 
-    work = SELF(Actor);
-    if ((work->direction == 2) || (work->direction == 6)) {
+    self = SELF(Actor);
+    if ((self->direction == 2) || (self->direction == 6)) {
         g_AreaCameraSpeed = 4;
     } else {
         g_AreaCameraSpeed = 8;

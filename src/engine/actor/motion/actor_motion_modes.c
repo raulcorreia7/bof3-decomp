@@ -71,7 +71,7 @@ MATCH void Actor_RunWander(Actor* record) {
 /* Mode 1: walks away from the leader once the leader is inside the actor's box. */
 MATCH void Actor_RunFlee(Actor* entity) {
     s32    value;
-    Actor* work;
+    Actor* self;
     u8     saved;
     u8     mode;
     u8     param;
@@ -106,9 +106,9 @@ MATCH void Actor_RunFlee(Actor* entity) {
         SELF(Actor)->header.mode = ACTOR_MODE_TURN;
         entity->unk_79           = (value & 0x7);
         SELF(Actor)->direction   = (saved & 0x7);
-        work                     = SELF(Actor);
-        work->unk_0A             = 0;
-        work->timer              = 0;
+        self                     = SELF(Actor);
+        self->unk_0A             = 0;
+        self->timer              = 0;
         Actor_RunTurn(entity);
         if (SELF(Actor)->header.mode == ACTOR_MODE_TURN) {
             return;
@@ -344,7 +344,7 @@ MATCH s32 Actor_StartMessage(ScriptState* entry_record) {
     s32*   list;
     u16    mode;
     s32    result;
-    Actor* work;
+    Actor* self;
 
     flags = entry_record->message_id;
     entry_record->flags &= ~ACTOR_INTERACTION_SCRIPT_REQUEST;
@@ -367,9 +367,9 @@ MATCH s32 Actor_StartMessage(ScriptState* entry_record) {
     }
     g_GameStateIndex = GAME_REQUEST_MESSAGE;
 stored:
-    work                     = SELF(Actor);
+    self                     = SELF(Actor);
     entry_record->message_id = flags;
-    if (work->option_flags & ACTOR_OPT_NO_SCRIPT_START) {
+    if (self->option_flags & ACTOR_OPT_NO_SCRIPT_START) {
         entry_record->flags &= ~ACTOR_INTERACTION_SCRIPT_PENDING;
         result = 1;
     } else {
@@ -414,9 +414,9 @@ MATCH void func_801A18C8(Actor* record) {
 /* func_801A1A24 */
 /* Mode 6: raises the script request bit every frame unless the live flag is 8. */
 MATCH void Actor_RunRequestScript(u8* record) {
-    Actor* work = SELF(Actor);
+    Actor* self = SELF(Actor);
 
-    if (work->work[3] != 8) {
+    if (self->work[3] != 8) {
         record[0x74] |= ACTOR_INTERACTION_SCRIPT_REQUEST;
     }
 }
@@ -490,7 +490,7 @@ MATCH bool Actor_IsAheadBlocked(Actor* arg) {
 /* Route movement step table in main-exe data: one 8-byte record per route {x step, y step}. */
 
 MATCH static s32 func_801A1BC0(Actor* record) {
-    Actor* work;
+    Actor* self;
     u8     route;
     s32    xstep;
     s32    ystep;
@@ -501,16 +501,16 @@ MATCH static s32 func_801A1BC0(Actor* record) {
     s32    next_x;
     s32    next_y;
 
-    work   = SELF(Actor);
-    route  = work->direction & 0x7;
+    self   = SELF(Actor);
+    route  = self->direction & 0x7;
     xstep  = g_FacingStepOffsets[route].x;
     ystep  = g_FacingStepOffsets[route].y;
-    next_x = record->pos.x.fixed + xstep * (steps = work->voice_flags.scene_flag + 1);
+    next_x = record->pos.x.fixed + xstep * (steps = self->voice_flags.scene_flag + 1);
     x      = next_x;
     next_y = record->pos.y.fixed + ystep * steps;
     y      = next_y;
 
-    if (work->voice_flags.scene_flag == 0u) {
+    if (self->voice_flags.scene_flag == 0u) {
         result = func_801A1ED8(x, y, route, route);
     } else {
         result = func_801A1C5C(x, y, route, route);

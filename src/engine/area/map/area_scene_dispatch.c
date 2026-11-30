@@ -11,22 +11,22 @@ MATCH void Area_SceneDispatch(void) {
 
 /* Seeds the scratch work area for the incoming scene: clears work byte 0x5, copies D_80145FBC to byte 0xB, sets byte 0x11C of the local-work block, stores g_Game.members[0].pos.x.fixed/8/C at +0x34/+0x38/+0x3C and advances the work byte at 0x1. */
 MATCH void Area_SceneInit(void) {
-    Actor* work;
+    Actor* self;
 
     SELF(Actor)->work[2]                   = 0;
     SELF(Actor)->param.unk_0B              = g_Game.members[0].status.field.flags.unsigned_value;
     LOBU(g_Game.current->u.turn.hp_change) = 3; /* FAKE: retail stores the byte. */
-    work                                   = SELF(Actor);
-    work->pos.x.fixed                      = g_Game.members[0].pos.x.fixed;
-    work->pos.y.fixed                      = g_Game.members[0].pos.y.fixed;
-    work->pos.z.fixed                      = g_Game.members[0].pos.z.fixed;
-    work->header.mode                      = work->header.mode + 1;
+    self                                   = SELF(Actor);
+    self->pos.x.fixed                      = g_Game.members[0].pos.x.fixed;
+    self->pos.y.fixed                      = g_Game.members[0].pos.y.fixed;
+    self->pos.z.fixed                      = g_Game.members[0].pos.z.fixed;
+    self->header.mode                      = self->header.mode + 1;
 }
 
 #ifdef NON_MATCHING
 NON_MATCHING void func_80167428(void) {
     PartyMember* player;
-    Actor*       work;
+    Actor*       self;
     s32          dx;
     s32          dy;
     s32*         px;
@@ -71,26 +71,26 @@ NON_MATCHING void func_80167428(void) {
     }
     if (!(Game_GetInput() & BYTE_MASK)) {
         g_Game.current->u.field.counter.unsigned_value = 3;
-        work                                           = SELF(Actor);
-        work->timer                                    = 0;
-        work->vel.x                                    = 0;
-        work->vel.y                                    = 0;
-        work->vel.z                                    = 0;
+        self                                           = SELF(Actor);
+        self->timer                                    = 0;
+        self->vel.x                                    = 0;
+        self->vel.y                                    = 0;
+        self->vel.z                                    = 0;
         g_AreaCameraSpeed                              = 0;
         g_AreaCameraHeightDelta                        = 0;
         SELF(Actor)->header.mode                       = 1;
         return;
     }
     if (!func_801B0E44()) {
-        work = SELF(Actor);
-        dx   = abs(g_Game.members[0].pos.x.fixed - (work->pos.x.fixed + g_FacingStepOffsets[work->direction].x));
-        dy   = abs(g_Game.members[0].pos.y.fixed - (work->pos.y.fixed + g_FacingStepOffsets[work->direction].y));
+        self = SELF(Actor);
+        dx   = abs(g_Game.members[0].pos.x.fixed - (self->pos.x.fixed + g_FacingStepOffsets[self->direction].x));
+        dy   = abs(g_Game.members[0].pos.y.fixed - (self->pos.y.fixed + g_FacingStepOffsets[self->direction].y));
         if (dx > TO_COORD(6) || dy > TO_COORD(6) || g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
-            work                     = SELF(Actor);
-            work->timer              = 0;
-            work->vel.x              = 0;
-            work->vel.y              = 0;
-            work->vel.z              = 0;
+            self                     = SELF(Actor);
+            self->timer              = 0;
+            self->vel.x              = 0;
+            self->vel.y              = 0;
+            self->vel.z              = 0;
             g_AreaCameraSpeed        = 0;
             g_AreaCameraHeightDelta  = 0;
             SELF(Actor)->header.mode = 1;
@@ -122,15 +122,15 @@ INCLUDE_ASM(func_80167428);
 
 /* Tick the scene timer and run Area_SceneReset when it expires, else the motion update. */
 MATCH void Area_SceneStepTimer(void) {
-    Actor* work;
+    Actor* self;
     u8     timer;
 
-    work  = SELF(Actor);
-    timer = work->timer;
+    self  = SELF(Actor);
+    timer = self->timer;
     if (timer == 0) {
         AREA_SCENE_TIMER_EXPIRED();
         return;
     }
-    work->timer = timer - 1;
+    self->timer = timer - 1;
     Actor_MovementUpdate();
 }

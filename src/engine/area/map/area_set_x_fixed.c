@@ -3,7 +3,7 @@
 /* func_801A253C */
 MATCH void Area_SetXFixed(Actor* entity) {
     s32    start_x;
-    Actor* work;
+    Actor* self;
     u8     mode;
     u8     state;
     u8     flags;
@@ -18,9 +18,9 @@ MATCH void Area_SetXFixed(Actor* entity) {
             if (!(entity->interaction_flags & 0x80)) {
                 COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
             }
-            work            = SELF(Actor);
+            self            = SELF(Actor);
             entity->roll_90 = 0;
-            mode            = work->header.step;
+            mode            = self->header.step;
             if (mode - 1 < 3) {
                 entity->timer_75 = (mode & 0x3) * 30;
                 if ((entity->timer_75 & 0xFE) != 0) {

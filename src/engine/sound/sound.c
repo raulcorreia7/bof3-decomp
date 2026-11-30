@@ -268,7 +268,7 @@ MATCH bool SND_VoiceTestEffectsBusy(u8* out_index, u8* out_seq) {
 /* FAKE: retail accesses the word at +0x70 whole; the member is the byte the entity rows use. */
 MATCH void SND_SEQueueSelection(s32 se_id) {
     u32    packed;
-    Actor* work;
+    Actor* self;
 
     g_SndSELayer0KeyedVoice = -1;
     g_SndSELayer1KeyedVoice = -1;
@@ -279,9 +279,9 @@ MATCH void SND_SEQueueSelection(s32 se_id) {
     packed |= ((u8)g_SndSELayer1KeyedVoice & 0x1F) << 13;
     packed |= ((u8)g_SndSELayer2KeyedVoice & 0x1F) << 18;
     packed |= ((u8)g_SndSELayer3KeyedVoice & 0x1F) << 23;
-    work                  = SELF(Actor);
-    work->voice_flags.raw = work->voice_flags.raw | packed;
-    work->header.flags    = (work->header.flags | ACTOR_FLAG_SELECTION_EFFECT);
+    self                  = SELF(Actor);
+    self->voice_flags.raw = self->voice_flags.raw | packed;
+    self->header.flags    = (self->header.flags | ACTOR_FLAG_SELECTION_EFFECT);
 }
 
 /* Latches the g_SndVolumeLevels u16 level-table entries at left_index and right_index into the volume cells g_SndSEVolumeL (volL) and g_SndSEVolumeR (volR) that SND_SEPlay forwards to SsUtSetDetVVol. */

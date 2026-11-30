@@ -100,7 +100,7 @@ MATCH bool Game_RequestInteract(void) {
     s8     prev;
     s32    current;
     u8     saved;
-    Actor* work;
+    Actor* self;
     u8     sel;
 
     if (D_80146256 != 0) {
@@ -128,13 +128,13 @@ MATCH bool Game_RequestInteract(void) {
         return 0;
     }
     sel  = FIELD(u8, Actor_FindExamineRecord(), 0x2u) & 0xF;
-    work = SELF(Actor);
-    if ((work->direction == sel) || (sel == 8)) {
-        work->header.mode = 7;
+    self = SELF(Actor);
+    if ((self->direction == sel) || (sel == 8)) {
+        self->header.mode = 7;
         ACTOR_CLEAR_STEP();
         return 1;
     }
-    work->direction = saved;
+    self->direction = saved;
     return 0;
 }
 

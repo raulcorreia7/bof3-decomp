@@ -10,17 +10,17 @@ MATCH u8 Actor_PickFleeFacing(Actor* actor) {
     u8     status;
     s32    delta;
     u8     route;
-    Actor* work;
+    Actor* self;
 
     entity = actor;
-    work   = SELF(Actor);
-    route  = work->direction;
-    delta  = work->pos.x.fixed;
+    self   = SELF(Actor);
+    route  = self->direction;
+    delta  = self->pos.x.fixed;
     dx     = g_Game.members[0].pos.x.fixed - delta;
     dx     = ABS(dx);
     if ((dx >> 0x10) < entity->ext.bounds.half_width) {
         dy    = g_Game.members[0].pos.y.fixed;
-        delta = work->pos.y.fixed;
+        delta = self->pos.y.fixed;
         dy -= delta;
         dy = ABS(dy);
         if ((dy >> 0x10) < entity->ext.bounds.half_height) {
@@ -54,15 +54,15 @@ MATCH u8 Actor_PickChaseFacing(Actor* entity) {
     u8     status;
     s32    delta;
     u8     route;
-    Actor* work;
+    Actor* self;
 
-    work  = SELF(Actor);
-    route = work->direction;
+    self  = SELF(Actor);
+    route = self->direction;
     delta = g_Game.members[0].pos.x.fixed;
-    dx    = work->pos.x.fixed - delta;
+    dx    = self->pos.x.fixed - delta;
     dx    = ABS(dx);
     if ((dx >> 0x10) < entity->ext.bounds.half_width) {
-        dy    = work->pos.y.fixed;
+        dy    = self->pos.y.fixed;
         delta = g_Game.members[0].pos.y.fixed;
         dy -= delta;
         dy = ABS(dy);
@@ -150,7 +150,7 @@ MATCH u8 Actor_PickFacingByLeaderDistance(Actor* entity, u8 route_step) {
 
 #ifdef NON_MATCHING
 NON_MATCHING void func_801A3080(Actor* actor, u8 facing) {
-    Actor* work;
+    Actor* self;
     s32    angle_x;
     s32    angle_y;
     s8     n;
@@ -158,17 +158,17 @@ NON_MATCHING void func_801A3080(Actor* actor, u8 facing) {
     u16    angle;
 
     n       = actor - g_PartyActors;
-    work    = SELF(Actor);
-    angle_x = work->angle.x;
-    angle_y = work->angle.y;
+    self    = SELF(Actor);
+    angle_x = self->angle.x;
+    angle_y = self->angle.y;
     if (n < 0) {
         n = 4;
     }
     if (g_ActorTurnRamps[n].flags & 1) {
         return;
     }
-    if (work->vel.x + work->vel.y != 0) {
-        rise = Area_HeightSample(work->pos.x.fixed + g_FacingStepOffsets[(u8)facing].x, work->pos.y.fixed + g_FacingStepOffsets[(u8)facing].y) - COORD_INT(SELF(Actor)->pos.z);
+    if (self->vel.x + self->vel.y != 0) {
+        rise = Area_HeightSample(self->pos.x.fixed + g_FacingStepOffsets[(u8)facing].x, self->pos.y.fixed + g_FacingStepOffsets[(u8)facing].y) - COORD_INT(SELF(Actor)->pos.z);
         if (facing & 2) {
             {
                 s32 slope = rise;
@@ -195,10 +195,10 @@ NON_MATCHING void func_801A3080(Actor* actor, u8 facing) {
     if (SELF(Actor)->unk_0A != 0) {
         g_ActorTurnRamps[n].frames_xy = SELF(Actor)->unk_0A * 2;
         g_ActorTurnRamps[n].frames_z  = SELF(Actor)->unk_0A * 4;
-        work                          = SELF(Actor);
-        g_ActorTurnRamps[n].delta.x   = (angle_x - work->angle.x) / (work->unk_0A * 2);
-        g_ActorTurnRamps[n].delta.y   = (angle_y - work->angle.y) / (work->unk_0A * 2);
-        if ((u8)(facing - 5) < 2 && g_ActorFacingAngles[3] < (work->angle.z & ANGLE_MASK)) {
+        self                          = SELF(Actor);
+        g_ActorTurnRamps[n].delta.x   = (angle_x - self->angle.x) / (self->unk_0A * 2);
+        g_ActorTurnRamps[n].delta.y   = (angle_y - self->angle.y) / (self->unk_0A * 2);
+        if ((u8)(facing - 5) < 2 && g_ActorFacingAngles[3] < (self->angle.z & ANGLE_MASK)) {
             angle = g_ActorFacingAngles[(u8)facing] + ONE;
         } else {
             angle = g_ActorFacingAngles[(u8)facing];
@@ -216,29 +216,29 @@ INCLUDE_ASM(func_801A3080);
 /* func_801A3410 */
 /* Mode 7: copies the position of another actor plus an offset row, then runs the route. */
 MATCH void Actor_RunAttach(void* work_index) {
-    Actor* work;
+    Actor* self;
     Actor* tail;
     s32    delta[3];
     u8     index;
 
     index = Script_FindSlot(FIELD(u8, g_Self, 0x18));
-    work  = SELF(Actor);
-    if (work->timer == 0) {
-        work->active_flags |= 0x20;
-        work              = SELF(Actor);
-        work->pos.x.fixed = g_Actors[index].pos.x.fixed;
-        work->pos.y.fixed = g_Actors[index].pos.y.fixed;
-        work->pos.z.fixed = g_Actors[index].pos.z.fixed;
-        if (work->work[3] != 0xA) {
-            work->angle.x = g_Actors[index].angle.x;
-            work->angle.y = g_Actors[index].angle.y;
-            work->angle.z = g_Actors[index].angle.z;
+    self  = SELF(Actor);
+    if (self->timer == 0) {
+        self->active_flags |= 0x20;
+        self              = SELF(Actor);
+        self->pos.x.fixed = g_Actors[index].pos.x.fixed;
+        self->pos.y.fixed = g_Actors[index].pos.y.fixed;
+        self->pos.z.fixed = g_Actors[index].pos.z.fixed;
+        if (self->work[3] != 0xA) {
+            self->angle.x = g_Actors[index].angle.x;
+            self->angle.y = g_Actors[index].angle.y;
+            self->angle.z = g_Actors[index].angle.z;
         }
         func_801AC1DC(delta, FIELD(u8, g_Self, 0x1Cu));
-        work = SELF(Actor);
-        work->pos.x.fixed += delta[0];
-        work->pos.y.fixed += delta[1];
-        COORD_INT(work->pos.z) += delta[2];
+        self = SELF(Actor);
+        self->pos.x.fixed += delta[0];
+        self->pos.y.fixed += delta[1];
+        COORD_INT(self->pos.z) += delta[2];
     }
     Actor_RunRoute(work_index);
     tail = SELF(Actor);

@@ -3,7 +3,7 @@
 /* func_801C2438 */
 /* Makes the current actor semi-transparent. */
 MATCH void Actor_SetSemiTransparent(void) {
-    Actor* work;
+    Actor* self;
     u16*   table;
     u16    value;
     s32    i;
@@ -12,9 +12,9 @@ MATCH void Actor_SetSemiTransparent(void) {
 
     i    = 0;
     base = GAME_PALETTE_MIRROR;
-    work = SELF(Actor);
+    self = SELF(Actor);
     do {
-        table = (u16*)(i * 2 + ((work->work[2] << 6) + base));
+        table = (u16*)(i * 2 + ((self->work[2] << 6) + base));
         value = *table;
         i += 1;
         *table = (value | 0x8000);

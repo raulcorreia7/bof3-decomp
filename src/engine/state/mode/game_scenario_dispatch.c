@@ -156,17 +156,17 @@ MATCH void func_801C2018(void) {
 MATCH void func_801C22D8(void) {
     s32    dx;
     s32    dy;
-    Actor* work;
+    Actor* self;
 
     if (g_GameStateIndex != GAME_REQUEST_SCENE_CAMERA) {
         SELF(Actor)->header.mode = 1;
         return;
     }
-    work = SELF(Actor);
-    dx   = g_Game.base_x.fixed - work->pos.x.fixed;
-    dy   = g_Game.base_y.fixed - work->pos.y.fixed;
+    self = SELF(Actor);
+    dx   = g_Game.base_x.fixed - self->pos.x.fixed;
+    dy   = g_Game.base_y.fixed - self->pos.y.fixed;
     if (dx < 0 && dy < 0) {
-        work->direction = FACING_UP_LEFT;
+        self->direction = FACING_UP_LEFT;
     } else if (dx > 0 && dy > 0) {
         SELF(Actor)->direction = FACING_DOWN_RIGHT;
     } else if (dx < 0 && dy > 0) {

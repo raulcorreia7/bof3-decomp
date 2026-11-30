@@ -6,11 +6,11 @@ MATCH void Actor_BuildTransformMatrix(MATRIX* matrix) {
     SVECTOR vertex;
     SVECTOR rotation;
     long    flag;
-    Actor*  work;
+    Actor*  self;
 
-    work = SELF(Actor);
-    setVector(&vertex, (s16)(work->pos.x.fixed >> 9) - 0x4000, (s16)(work->pos.y.fixed >> 9) - 0x4000, (s16)(-COORD_INT(work->pos.z) / 2));
-    setVector(&rotation, (s16)work->angle.x, (s16)work->angle.y, (s16)work->angle.z);
+    self = SELF(Actor);
+    setVector(&vertex, (s16)(self->pos.x.fixed >> 9) - 0x4000, (s16)(self->pos.y.fixed >> 9) - 0x4000, (s16)(-COORD_INT(self->pos.z) / 2));
+    setVector(&rotation, (s16)self->angle.x, (s16)self->angle.y, (s16)self->angle.z);
     RotTrans(&vertex, (VECTOR*)matrix->t, &flag);
     RotMatrix(&rotation, matrix);
 }

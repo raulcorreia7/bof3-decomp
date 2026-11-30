@@ -133,7 +133,7 @@ MATCH void Actor_ShatterWriteShard(ShatterShard* quad, s16* out) {
 /* func_8019D9C0 */
 /* Starts the eight dust puffs at the actor with random velocities. */
 MATCH void Actor_ShatterStartDust(void) {
-    Actor* work;
+    Actor* self;
     s32*   dest;
     s32    count;
     s32*   dest2;
@@ -144,11 +144,11 @@ MATCH void Actor_ShatterStartDust(void) {
     D_800E4D40 = 0x40;
     D_800E4D42 = 0;
 loop:
-    work         = SELF(Actor);
-    *dest        = work->pos.x.fixed;
-    *(dest2 - 5) = work->pos.y.fixed;
+    self         = SELF(Actor);
+    *dest        = self->pos.x.fixed;
+    *(dest2 - 5) = self->pos.y.fixed;
     /* The third coord word follows y.fixed with no named field. */
-    *(dest2 - 4) = ((s32*)&work->pos.x.fixed)[2];
+    *(dest2 - 4) = ((s32*)&self->pos.x.fixed)[2];
     count += 1;
     *(dest2 - 2) = RANDOM_MASK(0xFF) - 0x80;
     *(dest2 - 1) = RANDOM_MASK(0xFF) - 0x80;
@@ -251,7 +251,7 @@ MATCH void Actor_DebrisBurstRun(void) {
 MATCH void Actor_DebrisBurstStart(void) {
     s32    i;
     u8     index;
-    Actor* work;
+    Actor* self;
 
     for (i = 0; i < 10; i++) {
         index = Actor_FindFreeSpawned() & BYTE_MASK;
@@ -260,10 +260,10 @@ MATCH void Actor_DebrisBurstStart(void) {
             g_SpawnedActors[index].type         = 0x34;
             g_SpawnedActors[index].header.step  = 2;
             g_SpawnedActors[index].unk_06       = i;
-            work                                = SELF(Actor);
-            g_SpawnedActors[index].pos.x.fixed  = work->pos.x.fixed;
-            g_SpawnedActors[index].pos.y.fixed  = work->pos.y.fixed;
-            g_SpawnedActors[index].pos.z.fixed  = work->pos.z.fixed;
+            self                                = SELF(Actor);
+            g_SpawnedActors[index].pos.x.fixed  = self->pos.x.fixed;
+            g_SpawnedActors[index].pos.y.fixed  = self->pos.y.fixed;
+            g_SpawnedActors[index].pos.z.fixed  = self->pos.z.fixed;
         }
     }
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 12));
@@ -388,7 +388,7 @@ MATCH void Actor_DebrisHopRun(void) {
 }
 
 MATCH void Actor_DebrisHopStart(void) {
-    Actor* work;
+    Actor* self;
     Actor* state;
     Actor* other;
     Actor* flags;
@@ -396,8 +396,8 @@ MATCH void Actor_DebrisHopStart(void) {
     Area_SceneSelectRecord(0x18);
     SELF(Actor)->active_flags       = 0;
     SELF(Actor)->mirror             = 0;
-    work                            = SELF(Actor);
-    work->unk_2B                    = (work->unk_2B + 1);
+    self                            = SELF(Actor);
+    self->unk_2B                    = (self->unk_2B + 1);
     SELF(Actor)->unk_48             = 0;
     state                           = SELF(Actor);
     state->tint.steps.delta.r       = 0;
@@ -442,23 +442,23 @@ MATCH void Actor_DebrisRainStart(void) {
 }
 
 MATCH void Actor_DebrisRainSpawn(void) {
-    Actor* work;
+    Actor* self;
     u8     index;
 
     SELF(Actor)->timer += 1;
-    work = SELF(Actor);
-    if (work->timer == 4) {
-        work->timer = 0;
+    self = SELF(Actor);
+    if (self->timer == 4) {
+        self->timer = 0;
         index       = Actor_FindFreeSpawned();
         if (index != GAME_NONE) {
             g_SpawnedActors[index].header.flags = 1;
             g_SpawnedActors[index].type         = ACCESSORY_COUNT;
             g_SpawnedActors[index].header.mode  = 2;
             g_SpawnedActors[index].header.step  = 2;
-            work                                = SELF(Actor);
-            g_SpawnedActors[index].pos.x.fixed  = work->pos.x.fixed;
-            g_SpawnedActors[index].pos.y.fixed  = work->pos.y.fixed;
-            g_SpawnedActors[index].pos.z.fixed  = work->pos.z.fixed;
+            self                                = SELF(Actor);
+            g_SpawnedActors[index].pos.x.fixed  = self->pos.x.fixed;
+            g_SpawnedActors[index].pos.y.fixed  = self->pos.y.fixed;
+            g_SpawnedActors[index].pos.z.fixed  = self->pos.z.fixed;
         }
         SELF(Actor)->unk_0A -= 1;
         if (SELF(Actor)->unk_0A == 0) {
@@ -485,10 +485,10 @@ MATCH void Actor_DebrisRainPieceStart(void) {
     }
     value = rand();
     {
-        Actor* record   = SELF(Actor);
-        record->gravity = -8;
-        record->vel.z   = 0;
-        record->pos.y.fixed += value & HALF_MASK;
+        Actor* self   = SELF(Actor);
+        self->gravity = -8;
+        self->vel.z   = 0;
+        self->pos.y.fixed += value & HALF_MASK;
     }
     value = RANDOM_MASK(3);
 
@@ -507,15 +507,15 @@ MATCH void Actor_DebrisRainPieceStart(void) {
 }
 
 MATCH void Actor_DebrisRainPieceFall(void) {
-    Actor* work;
+    Actor* self;
     s32    value;
 
     Script_AnimStepLoop();
-    work        = SELF(Actor);
-    value       = work->vel.z + work->gravity;
-    work->vel.z = value;
-    COORD_INT(work->pos.z) += value;
-    if (Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed) >= (s16)COORD_INT(work->pos.z)) {
+    self        = SELF(Actor);
+    value       = self->vel.z + self->gravity;
+    self->vel.z = value;
+    COORD_INT(self->pos.z) += value;
+    if (Area_HeightSample(self->pos.x.fixed, self->pos.y.fixed) >= (s16)COORD_INT(self->pos.z)) {
         Actor_Clear();
         return;
     }
@@ -527,7 +527,7 @@ MATCH void Actor_DebrisFallRun(void) {
 }
 
 MATCH void Actor_DebrisFallStart(void) {
-    Actor* work;
+    Actor* self;
     Actor* other;
 
     Area_SceneSelectRecord(0x18);
@@ -537,11 +537,11 @@ MATCH void Actor_DebrisFallStart(void) {
     SELF(Actor)->unk_2B       = (SELF(Actor)->unk_2B + 1);
     SELF(Actor)->unk_48       = 0;
 
-    work                    = SELF(Actor);
-    work->tint.bytes.rgb.r  = 0;
+    self                    = SELF(Actor);
+    self->tint.bytes.rgb.r  = 0;
     other                   = SELF(Actor);
-    work->vel.z             = 0;
-    work->gravity           = -8;
+    self->vel.z             = 0;
+    self->gravity           = -8;
     other->tint.bytes.rgb.g = 0;
 
     SELF(Actor)->tint.bytes.rgb.b = 0;
@@ -551,7 +551,7 @@ MATCH void Actor_DebrisFallStart(void) {
 }
 
 MATCH void Actor_DebrisFallDrop(void) {
-    Actor* work;
+    Actor* self;
     s32    add;
     s16    dist;
 
@@ -559,9 +559,9 @@ MATCH void Actor_DebrisFallDrop(void) {
     SELF(Actor)->vel.z = add;
     COORD_INT(SELF(Actor)->pos.z) += add;
     Script_AnimStepLoop();
-    work = SELF(Actor);
-    dist = Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed);
-    if (COORD_INT(work->pos.z) < dist) {
+    self = SELF(Actor);
+    dist = Area_HeightSample(self->pos.x.fixed, self->pos.y.fixed);
+    if (COORD_INT(self->pos.z) < dist) {
         Actor_Clear();
         return;
     }
@@ -574,7 +574,7 @@ MATCH void Actor_DebrisDriftRun(void) {
 }
 
 MATCH void Actor_DebrisDriftStart(void) {
-    Actor* work;
+    Actor* self;
     Actor* other;
 
     if ((u8)Area_SceneSelectRecord(0x46) != 0) {
@@ -588,12 +588,12 @@ MATCH void Actor_DebrisDriftStart(void) {
     SELF(Actor)->unk_2B       = (SELF(Actor)->unk_2B + 1);
     SELF(Actor)->unk_48       = 1;
 
-    work                          = SELF(Actor);
-    work->tint.bytes.rgb.r        = 0;
+    self                          = SELF(Actor);
+    self->tint.bytes.rgb.r        = 0;
     other                         = SELF(Actor);
-    work->vel.y                   = -0x2000;
-    work->vel.x                   = 0;
-    work->vel.z                   = 64;
+    self->vel.y                   = -0x2000;
+    self->vel.x                   = 0;
+    self->vel.z                   = 64;
     other->tint.bytes.rgb.g       = 0;
     SELF(Actor)->tint.bytes.rgb.b = 0;
     Script_Select(0);

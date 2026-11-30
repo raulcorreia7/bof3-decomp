@@ -17,18 +17,18 @@ MATCH void Area_ClimbStartGrab(void) {
 /* func_801C4D58 */
 /* Starts the mount approach: sets the walk velocity and the move timer, requests the animation of the facing plus 8 and moves one frame. */
 MATCH void Area_ClimbMountApproachBegin(void) {
-    Actor* work;
+    Actor* self;
     Actor* state;
     Actor* reload;
     s32    doubled;
 
     g_Game.current->u.field.counter.value = (SELF(Actor)->voice_flags.raw + 2);
     Area_SetWalkVelocity();
-    work          = SELF(Actor);
-    doubled       = work->timer * 2;
-    work->timer   = (doubled * (work->voice_flags.raw + 1));
+    self          = SELF(Actor);
+    doubled       = self->timer * 2;
+    self->timer   = (doubled * (self->voice_flags.raw + 1));
     state         = SELF(Actor);
-    work->vel.z   = 0;
+    self->vel.z   = 0;
     state->unk_0A = (state->timer >> 1);
     Script_Request((SELF(Actor)->direction + 8) & BYTE_MASK);
     Actor_Move();
@@ -100,7 +100,7 @@ MATCH bool Area_ClimbMountTurnWait(void) {
 /* func_801C4FE0 */
 /* Lowers the actor's z by the character's step toward its hold height on the ladder, then requests the grab animation; returns nonzero when it is reached. */
 MATCH s32 Area_ClimbMountLower(void) {
-    Actor* work;
+    Actor* self;
     s32    rise;
     s32    ahead_x;
     s32    ahead_y;
@@ -111,13 +111,13 @@ MATCH s32 Area_ClimbMountLower(void) {
     u8     slot;
     s32    landed;
 
-    work     = SELF(Actor);
-    rise     = work->voice_flags.scene_flag + 2;
-    ahead_x  = work->pos.x.fixed + g_FacingStepOffsets[work->direction].x * rise;
+    self     = SELF(Actor);
+    rise     = self->voice_flags.scene_flag + 2;
+    ahead_x  = self->pos.x.fixed + g_FacingStepOffsets[self->direction].x * rise;
     target_x = ahead_x;
-    ahead_y  = work->pos.y.fixed + g_FacingStepOffsets[work->direction].y * rise;
+    ahead_y  = self->pos.y.fixed + g_FacingStepOffsets[self->direction].y * rise;
     target_y = ahead_y;
-    z        = COORD_INT(work->pos.z);
+    z        = COORD_INT(self->pos.z);
     landed   = 0;
 
     ground = Area_HeightRead(target_x, target_y);
@@ -207,7 +207,7 @@ MATCH s32 Area_ClimbDismountRise(void) {
 /* func_801C539C */
 /* Once the dismount animation ends, starts the exit approach as the mount does and returns true. */
 MATCH bool Area_ClimbDismountExitBegin(void) {
-    Actor* work;
+    Actor* self;
     Actor* state;
     Actor* reload;
     s32    doubled;
@@ -217,11 +217,11 @@ MATCH bool Area_ClimbDismountExitBegin(void) {
     }
     g_Game.current->u.field.counter.value = (SELF(Actor)->voice_flags.raw + 2);
     Area_SetWalkVelocity();
-    work          = SELF(Actor);
-    doubled       = work->timer * 2;
-    work->timer   = (doubled * (work->voice_flags.raw + 1));
+    self          = SELF(Actor);
+    doubled       = self->timer * 2;
+    self->timer   = (doubled * (self->voice_flags.raw + 1));
     state         = SELF(Actor);
-    work->vel.z   = 0;
+    self->vel.z   = 0;
     state->unk_0A = (state->timer >> 1);
     Script_Request((SELF(Actor)->direction + 8) & BYTE_MASK);
     Actor_Move();
@@ -261,7 +261,7 @@ MATCH s32 Area_ClimbDismountExit(void) {
 /* func_801C5558 */
 /* Raises the actor 16 units and enters the dismount step once it reaches the hold height of the ground ahead. */
 MATCH void Area_ClimbUp(void) {
-    Actor* work;
+    Actor* self;
     u16    z;
     u8     facing;
     s32    reach;
@@ -270,23 +270,23 @@ MATCH void Area_ClimbUp(void) {
     s32    ground;
     s16    hold_offset;
 
-    work                   = SELF(Actor);
-    z                      = COORD_INT(work->pos.z) + 16;
-    facing                 = work->direction;
-    COORD_INT(work->pos.z) = z;
+    self                   = SELF(Actor);
+    z                      = COORD_INT(self->pos.z) + 16;
+    facing                 = self->direction;
+    COORD_INT(self->pos.z) = z;
 
-    work    = SELF(Actor);
-    reach   = work->voice_flags.scene_flag + 2;
+    self    = SELF(Actor);
+    reach   = self->voice_flags.scene_flag + 2;
     /* FAKE: non-const view of the facing table on the first read keeps retail's store order. */
     ahead_x = (*(Offset2(*)[8])g_FacingStepOffsets)[facing].x * reach;
     ahead_y = g_FacingStepOffsets[facing].y * reach;
-    ground  = Area_HeightRead(work->pos.x.fixed + ahead_x, work->pos.y.fixed + ahead_y);
+    ground  = Area_HeightRead(self->pos.x.fixed + ahead_x, self->pos.y.fixed + ahead_y);
 
     hold_offset = g_AreaClimbHeightOffsets[g_Game.current->chr.character_id];
 
-    work = SELF(Actor);
-    if ((s16)COORD_INT(work->pos.z) >= ground - hold_offset) {
-        work->header.step = 3;
+    self = SELF(Actor);
+    if ((s16)COORD_INT(self->pos.z) >= ground - hold_offset) {
+        self->header.step = 3;
     }
 
     Script_AnimStepLoop();

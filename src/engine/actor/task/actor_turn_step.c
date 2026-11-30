@@ -36,7 +36,7 @@ MATCH void Actor_LeaderExamineRun(void) {
 MATCH void Actor_LeaderExamineStart(void) {
     Actor  rec;
     Actor* state;
-    Actor* work;
+    Actor* self;
     void*  sel;
     void*  base;
     u32*   list;
@@ -49,8 +49,8 @@ MATCH void Actor_LeaderExamineStart(void) {
     if (g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) {
         Actor_RequestRoute(SELF(Actor)->direction);
     } else {
-        work = SELF(Actor);
-        Script_Request(((work->direction >> 1) + 0x10));
+        self = SELF(Actor);
+        Script_Request(((self->direction >> 1) + 0x10));
     }
     value = FIELD(s16, sel, 0x4u);
     if (((value & 0x8000) != 0) && ((type = FIELD(u8, sel, 0x6u)) != GAME_NONE)) {

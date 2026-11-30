@@ -1167,7 +1167,7 @@ static inline s32 Game_AddStepByFlag(s32 step, Actor* actor, s32 value_b, u8 fla
     s32 bit0;
     s32 flags;
     u8  value;
-    u8* work;
+    u8* self;
 
     bit0 = flag_bits & 1;
     if (bit0 != 0) {
@@ -1182,10 +1182,10 @@ static inline s32 Game_AddStepByFlag(s32 step, Actor* actor, s32 value_b, u8 fla
     flags = flag_bits & 0x2;
     if (flags != 0) {
         if (actor->unk_7B != 0u) {
-            work      = SELF(u8);
-            work[9]   = (u8)(0x20 / (s32)(value_b & BYTE_MASK));
-            work      = SELF(u8);
-            work[0xA] = (u8)(work[9] >> 1);
+            self      = SELF(u8);
+            self[9]   = (u8)(0x20 / (s32)(value_b & BYTE_MASK));
+            self      = SELF(u8);
+            self[0xA] = (u8)(self[9] >> 1);
         }
     }
     return 0;

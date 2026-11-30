@@ -3,22 +3,22 @@
 
 /* func_801BB8E8 */
 MATCH void Actor_SnapFacing(u8 arg_a, u8 arg_b, u8 arg_c) {
-    Actor* work;
+    Actor* self;
     u8     current;
 
-    work    = SELF(Actor);
-    current = work->direction;
+    self    = SELF(Actor);
+    current = self->direction;
 
     if (current & 0x1) {
         return;
     }
 
     if (current == arg_a) {
-        work->direction = arg_c;
+        self->direction = arg_c;
     } else if (current == arg_b) {
-        work->direction = arg_c;
+        self->direction = arg_c;
     } else {
-        work->direction = arg_c ^ 0x4;
+        self->direction = arg_c ^ 0x4;
     }
 }
 

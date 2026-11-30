@@ -17,7 +17,7 @@ typedef struct GameRouteRequest {
 /* func_8019ADE8 */
 /* Puts the actor on the position of its source actor, faces it like the leader, starts its route move and launches it. */
 MATCH void Actor_TossStart(void) {
-    Actor*           work;
+    Actor*           self;
     Actor*           work2;
     s32              z;
     GameRouteRequest request;
@@ -28,13 +28,13 @@ MATCH void Actor_TossStart(void) {
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->mirror       = 0;
     Script_Select(8);
-    work                    = SELF(Actor);
-    work->pos.x.fixed       = g_Actors[work->work[3]].pos.x.fixed;
-    work->pos.y.fixed       = g_Actors[work->work[3]].pos.y.fixed;
-    z                       = g_Actors[work->work[3]].pos.z.fixed;
-    work->tint.bytes.flags  = 0;
+    self                    = SELF(Actor);
+    self->pos.x.fixed       = g_Actors[self->work[3]].pos.x.fixed;
+    self->pos.y.fixed       = g_Actors[self->work[3]].pos.y.fixed;
+    z                       = g_Actors[self->work[3]].pos.z.fixed;
+    self->tint.bytes.flags  = 0;
     work2                   = SELF(Actor);
-    work->pos.z.fixed       = z;
+    self->pos.z.fixed       = z;
     work2->tint.bytes.rgb.b = 0;
     work2->tint.bytes.rgb.g = 0;
     work2->tint.bytes.rgb.r = 0;
@@ -47,15 +47,15 @@ MATCH void Actor_TossStart(void) {
 /* func_8019AF1C */
 /* Loads the rise speed and gravity of its toss arc when on the ground, then moves by its speeds under gravity. */
 MATCH void Actor_TossLaunch(void) {
-    Actor* work;
+    Actor* self;
     s16    dist;
 
     dist = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
-    work = SELF(Actor);
-    if (dist >= COORD_INT(work->pos.z) || (work->header.flags & ACTOR_FLAG_OFFSCREEN) || work->header.mode == 0) {
-        work->vel.z   = s_ActorTossArcs[work->header.step].vz;
-        work->gravity = s_ActorTossArcs[work->header.step].gravity;
-        work->header.mode++;
+    self = SELF(Actor);
+    if (dist >= COORD_INT(self->pos.z) || (self->header.flags & ACTOR_FLAG_OFFSCREEN) || self->header.mode == 0) {
+        self->vel.z   = s_ActorTossArcs[self->header.step].vz;
+        self->gravity = s_ActorTossArcs[self->header.step].gravity;
+        self->header.mode++;
     }
     SELF(Actor)->pos.x.fixed += SELF(Actor)->vel.x;
     SELF(Actor)->pos.y.fixed += SELF(Actor)->vel.y;
@@ -68,7 +68,7 @@ MATCH void Actor_TossLaunch(void) {
 /* func_8019B024 */
 /* Moves the actor up by its vertical speed under gravity until it is 0x80 above the ground or below it, with a sound. */
 MATCH void Actor_TossFall(void) {
-    Actor* work;
+    Actor* self;
     s16    dist;
     s16    counter;
     s32    diff;
@@ -76,8 +76,8 @@ MATCH void Actor_TossFall(void) {
     dist    = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     counter = COORD_INT(SELF(Actor)->pos.z);
     if ((counter >= dist + 0x80) || (counter < dist) || (SELF(Actor)->header.flags & ACTOR_FLAG_OFFSCREEN)) {
-        work = SELF(Actor);
-        work->header.mode++;
+        self = SELF(Actor);
+        self->header.mode++;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
     }
     SELF(Actor)->pos.z.fixed += SELF(Actor)->vel.z;
@@ -100,7 +100,7 @@ MATCH void Actor_AnimOnceRun(void) {
 
 /* func_8019B150 */
 MATCH void Actor_AnimOnceStart(void) {
-    Actor* work;
+    Actor* self;
     s32    flag;
 
     flag = 1;
@@ -110,8 +110,8 @@ MATCH void Actor_AnimOnceStart(void) {
 
     SELF(Actor)->active_flags = 0;
 
-    work         = SELF(Actor);
-    work->mirror = (work->work[3] >> 7);
+    self         = SELF(Actor);
+    self->mirror = (self->work[3] >> 7);
 
     Script_Select((SELF(Actor)->work[3] & 0x7F));
     SELF(Actor)->header.mode = flag;
@@ -142,15 +142,15 @@ MATCH void Actor_AnimOncePlay(void) {
 
 /* func_8019B284 */
 MATCH void Actor_LinkedOffsetRun(void) {
-    Actor* work;
+    Actor* self;
     u8     index;
 
-    work  = SELF(Actor);
-    index = work->param.unk_0B;
-    if ((work->header.flags & ACTOR_FLAG_HIDDEN) == 0) {
-        g_Actors[index].screen_x += work->screen_x;
-        g_Actors[index].screen_y += work->screen_y;
-        g_Actors[index].draw_layer = work->draw_layer;
+    self  = SELF(Actor);
+    index = self->param.unk_0B;
+    if ((self->header.flags & ACTOR_FLAG_HIDDEN) == 0) {
+        g_Actors[index].screen_x += self->screen_x;
+        g_Actors[index].screen_y += self->screen_y;
+        g_Actors[index].draw_layer = self->draw_layer;
     }
     if (!ACTOR_IN_USE(g_Actors[index])) {
         Actor_Clear();

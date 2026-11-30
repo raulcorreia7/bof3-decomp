@@ -18,17 +18,17 @@ MATCH void Party_RunLeader(void) {
 }
 
 MATCH void Party_LeaderStart(void) {
-    Actor* work;
+    Actor* self;
     Actor* work2;
     Actor* pos;
 
     Actor_ClearVelocity();
-    work          = SELF(Actor);
-    work->timer   = 0;
+    self          = SELF(Actor);
+    self->timer   = 0;
     work2         = SELF(Actor);
-    work->unk_18  = 0;
-    work->unk_1C  = 0;
-    work->gravity = 0;
+    self->unk_18  = 0;
+    self->unk_1C  = 0;
+    self->gravity = 0;
     work2->unk_0A = 0;
 
     SELF(Actor)->work[3]      = 0;
@@ -301,16 +301,16 @@ MATCH static void func_801B0C88(void) {
 }
 
 MATCH void func_801B0DA0(void) {
-    Actor* work;
+    Actor* self;
     u8     count;
 
     g_Game.current->u.field.mode.unsigned_value = 1;
-    work                                        = SELF(Actor);
-    count                                       = work->timer;
+    self                                        = SELF(Actor);
+    count                                       = self->timer;
     if (count == 0) {
         func_801B146C();
     } else {
-        work->timer = count - 1;
+        self->timer = count - 1;
         Actor_MovementUpdate();
     }
 }

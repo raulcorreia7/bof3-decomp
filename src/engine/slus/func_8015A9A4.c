@@ -7,7 +7,7 @@
 NON_MATCHING void func_8015A9A4(void) {
     SVECTOR vec;
     s16     sxy[2];
-    Actor*  task;
+    Actor*  self;
     Actor*  actor;
     Actor*  view;
     s32     dx;
@@ -22,10 +22,10 @@ NON_MATCHING void func_8015A9A4(void) {
     u8      step;
     s8      sstep;
 
-    task = SELF(Actor);
-    dx   = COORD_INT(task->pos.x) - g_AreaTileOriginX;
-    dy   = COORD_INT(task->pos.y) - g_AreaTileOriginY;
-    if (COORD_FRAC(task->pos.x) != 0) {
+    self = SELF(Actor);
+    dx   = COORD_INT(self->pos.x) - g_AreaTileOriginX;
+    dy   = COORD_INT(self->pos.y) - g_AreaTileOriginY;
+    if (COORD_FRAC(self->pos.x) != 0) {
         dy++;
     }
     /* FAKE: keeps dx in its own pseudo so the x delta loads first, as in Area_CellAddPrim; pure C best 11 rows. */
@@ -37,7 +37,7 @@ NON_MATCHING void func_8015A9A4(void) {
         key = sum;
     }
     actor         = SELF(Actor);
-    task->unk_32  = key;
+    self->unk_32  = key;
     key           = (actor->unk_32 + (s8)((u8*)actor->range_54.table)[1]) << 8;
     actor->unk_32 = key;
     if (g_AreaDrawMode == GFX_LAYER_BATTLE_SCENE) {

@@ -18,11 +18,11 @@ MATCH void Party_LadderUpRun(void) {
 /* func_801B7950 */
 /* Grabs the ladder and starts the climb. */
 MATCH void Party_LadderUpGrab(void) {
-    Actor* work;
+    Actor* self;
 
     Area_ClimbStartGrab();
-    work = SELF(Actor);
-    work->work[1]++;
+    self = SELF(Actor);
+    self->work[1]++;
 }
 
 /* func_801B7988 */
@@ -184,14 +184,14 @@ MATCH void Party_LadderDownEnter(void) {
 /* func_801B7FE0 */
 /* Lowers the actor down the ladder to the ground. */
 MATCH void Party_LadderDownDescend(void) {
-    Actor* work;
+    Actor* self;
     Actor* store;
     s16    value;
     u8     arg;
 
-    work = SELF(Actor);
-    COORD_INT(work->pos.z) -= 16;
-    if ((s16)COORD_INT(work->pos.z) < Area_HeightRead(work->pos.x.fixed, work->pos.y.fixed)) {
+    self = SELF(Actor);
+    COORD_INT(self->pos.z) -= 16;
+    if ((s16)COORD_INT(self->pos.z) < Area_HeightRead(self->pos.x.fixed, self->pos.y.fixed)) {
         value                   = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
         store                   = SELF(Actor);
         store->timer            = 2;

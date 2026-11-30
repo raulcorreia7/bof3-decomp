@@ -2,7 +2,7 @@
 
 /* func_801AD734 */
 MATCH void AreaAction_RollFade(void) {
-    Actor* work;
+    Actor* self;
     u32    choice;
     s8     value;
 
@@ -49,8 +49,8 @@ MATCH void AreaAction_RollFade(void) {
         SELF(Actor)->work[1] = 1;
     }
     value                  = -0x50;
-    work                   = SELF(Actor);
-    work->tint.bytes.rgb.g = value;
-    work->tint.bytes.rgb.b = value;
-    work->tint.bytes.rgb.r = value;
+    self                   = SELF(Actor);
+    self->tint.bytes.rgb.g = value;
+    self->tint.bytes.rgb.b = value;
+    self->tint.bytes.rgb.r = value;
 }

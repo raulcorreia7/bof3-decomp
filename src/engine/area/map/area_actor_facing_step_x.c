@@ -2,7 +2,7 @@
 
 /* func_801BDF08 */
 MATCH s32 Area_GetActorFacingStepX(void) {
-    Actor* work;
+    Actor* self;
     Actor* rec;
     s32    step_x;
     s32    step_y;
@@ -15,12 +15,12 @@ MATCH s32 Area_GetActorFacingStepX(void) {
     s32    offset;
     s8     found;
 
-    work   = SELF(Actor);
+    self   = SELF(Actor);
     found  = 0;
-    step_x = g_FacingStepOffsets[work->direction].x;
-    step_y = g_FacingStepOffsets[work->direction].y;
-    pos_x  = work->pos.x.fixed + step_x;
-    pos_y  = work->pos.y.fixed + step_y;
+    step_x = g_FacingStepOffsets[self->direction].x;
+    step_y = g_FacingStepOffsets[self->direction].y;
+    pos_x  = self->pos.x.fixed + step_x;
+    pos_y  = self->pos.y.fixed + step_y;
     if (g_Game.flags & 0x1000) {
         pos_x += step_x;
         pos_y += step_y;

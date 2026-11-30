@@ -3,7 +3,7 @@
 
 MATCH void func_801B690C(void) {
     WorldMapPoint* entry;
-    Actor*         work;
+    Actor*         self;
     u16            value;
 
     if ((Area_CellGetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y)) & BYTE_MASK) != 0xA0) {
@@ -11,13 +11,13 @@ MATCH void func_801B690C(void) {
     }
 
     entry = WorldMap_GetPoints();
-    work  = SELF(Actor);
+    self  = SELF(Actor);
     for (;;) {
-        if (COORD_INT(work->pos.x) != entry->x) {
+        if (COORD_INT(self->pos.x) != entry->x) {
             entry++;
             continue;
         }
-        if (COORD_INT(work->pos.y) != entry->y) {
+        if (COORD_INT(self->pos.y) != entry->y) {
             entry++;
             continue;
         }

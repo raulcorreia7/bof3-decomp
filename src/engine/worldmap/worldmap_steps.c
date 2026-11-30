@@ -65,7 +65,7 @@ MATCH void Actor_ScreenSpriteRun(void) {
 
 /* FAKE: retail reads the screen origin as unsigned halfwords (lhu). */
 MATCH void Actor_ScreenSpriteStart(void) {
-    Actor* work;
+    Actor* self;
     Actor* other;
     Actor* ptr;
     s32    delta;
@@ -76,38 +76,38 @@ MATCH void Actor_ScreenSpriteStart(void) {
     ptr         = SELF(Actor);
     ptr->unk_48 = 0;
 
-    work               = SELF(Actor);
-    delta              = work->vel.x;
-    total              = work->screen_x + delta;
-    delta              = work->vel.y;
-    work->active_flags = 0;
-    work->screen_x     = total;
-    total              = (u16)work->screen_y;
+    self               = SELF(Actor);
+    delta              = self->vel.x;
+    total              = self->screen_x + delta;
+    delta              = self->vel.y;
+    self->active_flags = 0;
+    self->screen_x     = total;
+    total              = (u16)self->screen_y;
     other              = SELF(Actor);
-    work->screen_y     = (total - delta);
+    self->screen_y     = (total - delta);
     other->mirror      = 0;
 
-    work             = SELF(Actor);
-    work->draw_layer = 2;
+    self             = SELF(Actor);
+    self->draw_layer = 2;
 
     if (SELF(Actor)->work[3] == 3) {
         SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-        work                     = SELF(Actor);
-        work->tint.bytes.flags   = 1;
-        work                     = SELF(Actor);
-        work->tint.steps.delta.b = -8;
-        work->tint.steps.delta.g = -8;
-        work->tint.steps.delta.r = -8;
-        work                     = SELF(Actor);
-        work->timer              = 20;
+        self                     = SELF(Actor);
+        self->tint.bytes.flags   = 1;
+        self                     = SELF(Actor);
+        self->tint.steps.delta.b = -8;
+        self->tint.steps.delta.g = -8;
+        self->tint.steps.delta.r = -8;
+        self                     = SELF(Actor);
+        self->timer              = 20;
     } else {
         SELF(Actor)->tint.bytes.flags = 0;
         ptr                           = SELF(Actor);
         ptr->tint.bytes.rgb.b         = 0;
         ptr->tint.bytes.rgb.g         = 0;
         ptr->tint.bytes.rgb.r         = 0;
-        work                          = SELF(Actor);
-        work->timer                   = 16;
+        self                          = SELF(Actor);
+        self->timer                   = 16;
     }
 
     ((void (*)(u8, Actor*))Script_Select)(s_ActorScreenSpriteScripts[SELF(Actor)->work[3]], other);
@@ -120,11 +120,11 @@ MATCH void Actor_ScreenSpriteTypeRun(void) {
 }
 
 MATCH void Actor_ScreenSpriteBlink(void) {
-    Actor* work;
+    Actor* self;
     Actor* next;
 
-    work = SELF(Actor);
-    work->timer--;
+    self = SELF(Actor);
+    self->timer--;
     next = SELF(Actor);
     if (next->timer == 0) {
         next->header.mode++;
@@ -142,12 +142,12 @@ MATCH void Actor_ScreenSpriteBlink(void) {
 }
 
 MATCH void Actor_ScreenSpritePlayOnce(void) {
-    Actor* work;
+    Actor* self;
     Actor* next;
 
     if (Script_AnimStepOnce() != 0u) {
-        work = SELF(Actor);
-        work->header.mode++;
+        self = SELF(Actor);
+        self->header.mode++;
     }
 
     next = SELF(Actor);
@@ -159,7 +159,7 @@ MATCH void Actor_ScreenSpritePlayOnce(void) {
 }
 
 MATCH void Actor_ScreenSpriteFade(void) {
-    Actor* work;
+    Actor* self;
 
     SELF(Actor)->timer--;
     if (SELF(Actor)->timer == 0) {
@@ -170,27 +170,27 @@ MATCH void Actor_ScreenSpriteFade(void) {
     SELF(Actor)->tint.bytes.rgb.g -= 6;
     SELF(Actor)->tint.bytes.rgb.b -= 6;
     Script_AnimStepLoop();
-    work = SELF(Actor);
-    if (work->work[2] == 6) {
-        if ((work->timer & 0x1) != 0) {
-            work->screen_y++;
+    self = SELF(Actor);
+    if (self->work[2] == 6) {
+        if ((self->timer & 0x1) != 0) {
+            self->screen_y++;
         }
         Area_AddActor();
     } else {
-        if ((work->timer & 0x1) != 0) {
-            work->vel.y--;
+        if ((self->timer & 0x1) != 0) {
+            self->vel.y--;
         }
         Area_AddGridActor();
     }
 }
 
 MATCH void Actor_ScreenSpriteEnd(void) {
-    Actor* work;
+    Actor* self;
 
-    work                   = SELF(Actor);
-    work->tint.bytes.rgb.b = 0;
-    work->tint.bytes.rgb.g = 0;
-    work->tint.bytes.rgb.r = 0;
+    self                   = SELF(Actor);
+    self->tint.bytes.rgb.b = 0;
+    self->tint.bytes.rgb.g = 0;
+    self->tint.bytes.rgb.r = 0;
     Actor_Clear();
 }
 
@@ -199,11 +199,11 @@ MATCH void Actor_ScreenSpriteDriftRun(void) {
 }
 
 MATCH void Actor_ScreenSpriteDriftTypeRun(void) {
-    Actor* work;
+    Actor* self;
 
     g_ActorScreenSpriteDriftTypeHandlers[SELF(Actor)->work[3]]();
 
-    work = SELF(Actor);
-    work->screen_x += work->vel.x;
-    work->screen_y -= work->vel.y;
+    self = SELF(Actor);
+    self->screen_x += self->vel.x;
+    self->screen_y -= self->vel.y;
 }

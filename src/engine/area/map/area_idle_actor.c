@@ -6,21 +6,21 @@
 /* func_801BC3B8 */
 /* Tick the scene timer and run Area_UpdateIdleActor when it expires, else the motion update. */
 MATCH void Area_StepIdleActorTimer(void) {
-    Actor* work;
+    Actor* self;
     u8     timer;
 
-    work  = SELF(Actor);
-    timer = work->timer;
+    self  = SELF(Actor);
+    timer = self->timer;
     if (timer == 0) {
         AREA_SCENE_TIMER_EXPIRED();
         return;
     }
-    work->timer = timer - 1;
+    self->timer = timer - 1;
     Actor_MovementUpdate();
 }
 
 MATCH void Area_UpdateIdleActor(void) {
-    Actor* work;
+    Actor* self;
 
     Party_RegenHPByEquipment();
     Party_TickConfusion();
@@ -30,9 +30,9 @@ MATCH void Area_UpdateIdleActor(void) {
         Actor_ClearVelocity();
         g_Game.current->u.field.counter.value = 3;
         Party_FollowerWalk();
-        work = SELF(Actor);
-        if ((work->vel.x == 0) && (work->vel.y == 0) && (work->header.mode == 1)) {
-            work->header.step = 0;
+        self = SELF(Actor);
+        if ((self->vel.x == 0) && (self->vel.y == 0) && (self->header.mode == 1)) {
+            self->header.step = 0;
         }
     }
 }

@@ -108,7 +108,7 @@ MATCH u8 GFX_PaletteFindCell(u8 value) {
 }
 
 MATCH void GFX_PaletteUploadRows(void) {
-    Actor* work;
+    Actor* self;
     u32    table_index;
     /* FAKE: retail keeps the dividend in v1. */
     FAKE_REG(u32, value, "v1");
@@ -126,13 +126,13 @@ MATCH void GFX_PaletteUploadRows(void) {
     volatile u16* colors;
     u32           color_index;
 
-    work        = SELF(Actor);
-    table_index = work->palette_8bit;
-    value       = work->clut_select;
+    self        = SELF(Actor);
+    table_index = self->palette_8bit;
+    value       = self->clut_select;
     divisor     = s_PaletteFadeRowDivisors[table_index];
     quotient    = value / divisor;
     remainder   = value % divisor;
-    flags       = work->active_flags;
+    flags       = self->active_flags;
     stride      = s_PaletteFadeStrides[table_index];
     product     = stride * remainder;
     if ((flags & 0x4u) != 0u) {
@@ -144,7 +144,7 @@ MATCH void GFX_PaletteUploadRows(void) {
     if (color_index < (s_PaletteFadeColorCounts[table_index] << 4)) {
         colors    = g_GraphicsPaletteDest + (start & BYTE_MASK) * 256u;
         cell_base = product & BYTE_MASK;
-        loop_work = work;
+        loop_work = self;
         do {
             colors[cell_base + color_index] |= PSX_COLOR_STP_BIT;
             color_index++;

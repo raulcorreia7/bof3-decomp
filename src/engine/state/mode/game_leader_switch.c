@@ -13,15 +13,15 @@ MATCH static s32 func_801B1B2C(s32 x, s32 y, s32 probe_type, s32 flags) {
     s32    py;
     s32    distance;
     u8     saved;
-    Actor* work;
+    Actor* self;
 
     px          = x;
     py          = y;
     mode        = flags;
     value       = Area_HeightRead(x, y);
-    work        = SELF(Actor);
-    saved       = work->timer;
-    work->timer = 0U;
+    self        = SELF(Actor);
+    saved       = self->timer;
+    self->timer = 0U;
     if (Game_TestPlacement(px, py, mode & BYTE_MASK, value) & BYTE_MASK) {
         return 0;
     }

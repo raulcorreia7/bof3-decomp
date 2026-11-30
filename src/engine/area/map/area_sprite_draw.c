@@ -233,10 +233,10 @@ MATCH void Area_DrawSpriteCell(s32 mirror, SpriteCell* cell, u16 clut) {
 
 /* Stages the shared mode byte g_AreaDrawMode into the work-area state byte at +0x29, then runs the work-area update at Area_AddGridActor. */
 MATCH void Area_SetDrawMode(void) {
-    Actor* work;
+    Actor* self;
 
-    work             = SELF(Actor);
-    work->draw_layer = g_AreaDrawMode;
+    self             = SELF(Actor);
+    self->draw_layer = g_AreaDrawMode;
     Area_AddGridActor();
 }
 
@@ -258,7 +258,7 @@ NON_MATCHING void Area_AddGridActor(void) {
     s32       rot;
     Actor*    work;
     const s8* ptr;
-    Actor*    task;
+    Actor*    self;
     s32       sum;
 
     if (SP_REF(Actor*, 0x44)->active_flags & 0x80) {
@@ -286,23 +286,23 @@ NON_MATCHING void Area_AddGridActor(void) {
         sum = key + *ptr;
     }
     work->unk_32 = sum;
-    task         = SELF(Actor);
-    if ((u16)task->unk_32 >= 0x37) {
-        task->header.flags |= ACTOR_FLAG_OFFSCREEN;
+    self         = SELF(Actor);
+    if ((u16)self->unk_32 >= 0x37) {
+        self->header.flags |= ACTOR_FLAG_OFFSCREEN;
         return;
     }
-    sort         = (u16)task->unk_32 << 8;
-    task->unk_32 = sort;
+    sort         = (u16)self->unk_32 << 8;
+    self->unk_32 = sort;
     if (g_AreaDrawMode == GFX_LAYER_BATTLE_SCENE) {
         if (D_8014933F != 0) {
-            sort |= (task->pos.x.fixed >> 15) & BYTE_MASK;
+            sort |= (self->pos.x.fixed >> 15) & BYTE_MASK;
         } else {
-            sort |= (task->pos.y.fixed >> 15) & BYTE_MASK;
+            sort |= (self->pos.y.fixed >> 15) & BYTE_MASK;
         }
     } else {
-        sort |= (((u16)COORD_INT(task->pos.z) >> 5) & BYTE_MASK) ^ 0x80;
+        sort |= (((u16)COORD_INT(self->pos.z) >> 5) & BYTE_MASK) ^ 0x80;
     }
-    task->unk_32 = sort;
+    self->unk_32 = sort;
     Actor_ReadValue();
 
     setVector(&vec, (SELF(Actor)->pos.x.fixed >> 9) - 0x4000, (SELF(Actor)->pos.y.fixed >> 9) - 0x4000, -COORD_INT(SELF(Actor)->pos.z) / 2);
@@ -326,15 +326,15 @@ INCLUDE_ASM(Area_AddGridActor);
 MATCH void Area_AddActor(void) {
     u8     byte;
     u32    index;
-    Actor* work;
+    Actor* self;
 
     byte  = D_8014832C;
     index = byte;
     if (index < 30) {
-        work              = SELF(Actor);
+        self              = SELF(Actor);
         D_8014832C        = byte + 1;
-        D_80148214[index] = work;
-        if (work->header.flags & ACTOR_FLAG_SELECTION_EFFECT) {
+        D_80148214[index] = self;
+        if (self->header.flags & ACTOR_FLAG_SELECTION_EFFECT) {
             func_80161454(index);
         }
     }

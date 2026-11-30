@@ -11,10 +11,10 @@ MATCH void AreaAction_None_801AD69C(void) {
 
 /* func_801AD6BC */
 MATCH void AreaAction_RunFadeSteps(void) {
-    Actor*        work;
+    Actor*        self;
     StepHandlers6 table;
 
-    work  = SELF(Actor);
+    self  = SELF(Actor);
     table = g_AreaActionFadeStepHandlers;
-    table.steps[work->work[1]]();
+    table.steps[self->work[1]]();
 }

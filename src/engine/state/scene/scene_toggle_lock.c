@@ -3,17 +3,17 @@
 
 /* func_8019AB5C */
 MATCH void Scene_StepToggleLock(void) {
-    Actor* work;
+    Actor* self;
     u8     value;
 
-    work  = SELF(Actor);
-    value = work->timer;
+    self  = SELF(Actor);
+    value = self->timer;
     if (value == 0) {
         SYS_ClearFlag(g_SceneEventFlags, 28u);
         Actor_Clear();
         return;
     }
-    work->timer = (value - 1);
+    self->timer = (value - 1);
 }
 
 /* K&R call keeps a0 undisturbed; the callee ignores the argument. */

@@ -37,7 +37,7 @@ MATCH void Area_MoveActorRoute(ScriptState* sub, s32 route) {
 
 /* func_801ABD68 */
 MATCH u8 Area_StartActorWalkTo(s32 pos_x, s32 pos_y, s32 step_count, ScriptState* deltas) {
-    Actor* work;
+    Actor* self;
     Actor* work2;
     Actor* work3;
     s16    dist;
@@ -47,11 +47,11 @@ MATCH u8 Area_StartActorWalkTo(s32 pos_x, s32 pos_y, s32 step_count, ScriptState
     u8     count;
     u8     ret;
 
-    work  = SELF(Actor);
+    self  = SELF(Actor);
     count = step_count;
-    ret   = work->direction;
-    dx    = pos_x - work->pos.x.fixed;
-    dy    = pos_y - work->pos.y.fixed;
+    ret   = self->direction;
+    dx    = pos_x - self->pos.x.fixed;
+    dy    = pos_y - self->pos.y.fixed;
     dist  = Area_HeightSample(pos_x, pos_y);
     work2 = SELF(Actor);
     dz    = dist - COORD_INT(work2->pos.z);
@@ -119,7 +119,7 @@ MATCH VECTOR* Area_GetActorSelectorPos(VECTOR* out, s32 sel, s32 selector_type) 
 }
 
 MATCH static void func_801AC0A0(s8 tuning_delta) {
-    Actor* work;
+    Actor* self;
     s32    buf[4];
     s8     arg;
     s8     step;
@@ -134,10 +134,10 @@ MATCH static void func_801AC0A0(s8 tuning_delta) {
     }
     step               = next;
     SELF(Actor)->timer = step;
-    work               = SELF(Actor);
-    work->vel.x        = (buf[0] - work->pos.x.fixed) / step;
-    work->vel.y        = (buf[1] - work->pos.y.fixed) / step;
-    work->vel.z        = (buf[2] - COORD_INT(work->pos.z)) / step;
+    self               = SELF(Actor);
+    self->vel.x        = (buf[0] - self->pos.x.fixed) / step;
+    self->vel.y        = (buf[1] - self->pos.y.fixed) / step;
+    self->vel.z        = (buf[2] - COORD_INT(self->pos.z)) / step;
 }
 
 MATCH void func_801AC1DC(s32* out, u8 selector) {
@@ -170,7 +170,7 @@ MATCH void func_801AC1DC(s32* out, u8 selector) {
 
 /* func_801AC33C */
 MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
-    Actor* work;
+    Actor* self;
     s32    step_x;
     s32    step_y;
     s32    delta;
@@ -184,8 +184,8 @@ MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
     s32    reached_x;
     s32    reached_y;
 
-    work                          = SELF(Actor);
-    route_index                   = work->direction & 0x7;
+    self                          = SELF(Actor);
+    route_index                   = self->direction & 0x7;
     step_x                        = g_FacingOffsets[route_index].x * g_RouteSpeedScale[g_CurrentActor->unk_78];
     step_y                        = g_FacingOffsets[route_index].y * g_RouteSpeedScale[g_CurrentActor->unk_78];
     reached_y                     = 0;

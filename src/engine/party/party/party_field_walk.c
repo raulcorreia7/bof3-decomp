@@ -64,22 +64,22 @@ MATCH void Party_FloorDamageStart(void) {
 /* func_801B9478 */
 /* Blinks the actor for eight frames, then returns it to mode 1. */
 MATCH void Party_FloorDamageBlink(void) {
-    Actor* work;
+    Actor* self;
     Actor* flag_work;
     u8     countdown;
 
     if (SELF(Actor)->timer != 0) {
         Actor_Move();
-        work        = SELF(Actor);
-        work->timer = (work->timer - 1);
+        self        = SELF(Actor);
+        self->timer = (self->timer - 1);
         if (SELF(Actor)->timer == 0) {
             Actor_ClearVelocity();
         }
     }
-    work      = SELF(Actor);
-    countdown = work->unk_0A;
+    self      = SELF(Actor);
+    countdown = self->unk_0A;
     if (countdown != 0) {
-        work->unk_0A = (countdown - 1);
+        self->unk_0A = (countdown - 1);
         flag_work    = SELF(Actor);
         if (flag_work->unk_0A & 0x1) {
             flag_work->header.flags = (flag_work->header.flags & ~ACTOR_FLAG_HIDDEN);
@@ -88,7 +88,7 @@ MATCH void Party_FloorDamageBlink(void) {
         flag_work->header.flags = (flag_work->header.flags | ACTOR_FLAG_HIDDEN);
         return;
     }
-    work->header.flags       = (work->header.flags & ~ACTOR_FLAG_HIDDEN);
+    self->header.flags       = (self->header.flags & ~ACTOR_FLAG_HIDDEN);
     SELF(Actor)->header.mode = 1;
     SELF(Actor)->header.step = 0;
     SELF(Actor)->work[0]     = 0;

@@ -26,15 +26,15 @@ MATCH void AreaAction_FindLarge(void) {
 
 /* func_801AD218 */
 MATCH void AreaAction_End(void) {
-    Actor*          work;
+    Actor*          self;
     volatile Actor* area;
 
-    work = SELF(Actor);
-    if (ACTOR_IN_USE(g_SpawnedActors[work->param.actor_slot])) {
+    self = SELF(Actor);
+    if (ACTOR_IN_USE(g_SpawnedActors[self->param.actor_slot])) {
         return;
     }
-    if ((work->option_flags & ACTOR_OPT_ROUTE_LOCKED) == 0) {
-        Script_DispatchSelector(work->direction);
+    if ((self->option_flags & ACTOR_OPT_ROUTE_LOCKED) == 0) {
+        Script_DispatchSelector(self->direction);
     }
     area = GAME_WORK_AREA_PTR;
     area->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
@@ -45,12 +45,12 @@ MATCH void AreaAction_End(void) {
 
 /* func_801AD2CC */
 MATCH void AreaAction_WaitMessage(void) {
-    Actor* work;
+    Actor* self;
 
     if (g_SysThreads[0].tail.game_entry.request != GAME_REQUEST_MESSAGE) {
-        work = SELF(Actor);
-        if (!(work->option_flags & ACTOR_OPT_ROUTE_LOCKED)) {
-            Script_DispatchSelector(work->direction);
+        self = SELF(Actor);
+        if (!(self->option_flags & ACTOR_OPT_ROUTE_LOCKED)) {
+            Script_DispatchSelector(self->direction);
         }
         g_CurrentActor->interaction_flags = (g_CurrentActor->interaction_flags & ~ACTOR_INTERACTION_PENDING);
         g_GameFlags &= ~GAME_FLAG_SCRIPT_ACTIVE;
@@ -60,10 +60,10 @@ MATCH void AreaAction_WaitMessage(void) {
 
 /* func_801AD35C */
 MATCH void AreaAction_RunReact(void) {
-    Actor*   work        = SELF(Actor);
+    Actor*   self        = SELF(Actor);
     Callback handlers[2] = {AreaAction_React, AreaAction_End};
 
-    handlers[work->work[1]]();
+    handlers[self->work[1]]();
 }
 
 /* func_801AD3B4 */
@@ -89,10 +89,10 @@ MATCH void AreaAction_None(void) {
 
 /* func_801AD46C */
 MATCH void AreaAction_RunAltSteps(void) {
-    Actor*        work;
+    Actor*        self;
     StepHandlers5 table;
 
-    work  = SELF(Actor);
+    self  = SELF(Actor);
     table = g_AreaActionAltStepHandlers;
-    table.steps[work->work[1]]();
+    table.steps[self->work[1]]();
 }

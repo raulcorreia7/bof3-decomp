@@ -4,13 +4,13 @@
 /* func_801A225C */
 /* Pace of steps 0 to 3: starts every move at once and sets its frame count from the speed. */
 MATCH s32 Actor_PaceFree(s32 unused, s32 divisor, s32 flag_bits) {
-    Actor* work;
+    Actor* self;
 
     if (flag_bits & 0x2) {
-        work         = SELF(Actor);
-        work->timer  = (0x20 / (divisor & BYTE_MASK));
-        work         = SELF(Actor);
-        work->unk_0A = (work->timer >> 1);
+        self         = SELF(Actor);
+        self->timer  = (0x20 / (divisor & BYTE_MASK));
+        self         = SELF(Actor);
+        self->unk_0A = (self->timer >> 1);
     }
     return 1;
 }
@@ -35,7 +35,7 @@ MATCH s32 Actor_PaceByPartyStepBit1(s32 value_a, s32 value_b, s32 flag_bits) {
     /* FAKE: retail computes the merged bit-1 test into v0 so both branch delay slots carry it; the allocator otherwise places it in a3. */
     s32 flags;
     u8  value;
-    u8* work;
+    u8* self;
 
     saved = flag_bits;
     flag_bits &= 1;
@@ -51,10 +51,10 @@ MATCH s32 Actor_PaceByPartyStepBit1(s32 value_a, s32 value_b, s32 flag_bits) {
     flags = saved & 0x2;
     if (flags != 0) {
         if (FIELD(u8, value_a, 0x7Bu) != 0u) {
-            work      = SELF(u8);
-            work[9]   = (0x20 / (value_b & BYTE_MASK));
-            work      = SELF(u8);
-            work[0xA] = (work[9] >> 1);
+            self      = SELF(u8);
+            self[9]   = (0x20 / (value_b & BYTE_MASK));
+            self      = SELF(u8);
+            self[0xA] = (self[9] >> 1);
         }
     }
     return 0;

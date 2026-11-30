@@ -11,31 +11,31 @@ MATCH void Camera_PanZoomRun(void) {
 /* func_8019AC84 */
 /* Starts the angle pan and sets the per-frame step of the camera z offset toward the actor's target. */
 MATCH void Camera_PanZoomStart(void) {
-    Actor* work;
+    Actor* self;
 
     Camera_PanAngleStart();
-    work        = SELF(Actor);
-    work->vel.y = ((work->vel.x - g_AreaCameraOffsetZ) << 0x10) / work->timer;
+    self        = SELF(Actor);
+    self->vel.y = ((self->vel.x - g_AreaCameraOffsetZ) << 0x10) / self->timer;
 }
 
 /* func_8019ACF4 */
 /* Steps the angle pan and moves the camera z offset toward the target, stopping at it. */
 MATCH void Camera_PanZoomStep(void) {
-    Actor* work;
+    Actor* self;
     s32    pos;
     s32    step;
 
     Camera_PanAngleStep();
-    work                = SELF(Actor);
-    pos                 = TO_COORD(g_AreaCameraOffsetZ) + work->vel.y;
+    self                = SELF(Actor);
+    pos                 = TO_COORD(g_AreaCameraOffsetZ) + self->vel.y;
     /* FAKE: volatile re-read keeps the direction load before the store. */
-    step                = FIELD(volatile s32, work, 0x10u);
+    step                = FIELD(volatile s32, self, 0x10u);
     g_AreaCameraOffsetZ = FIX_INT(pos);
     if (step < 0) {
-        CLAMP_MIN(g_AreaCameraOffsetZ, work->vel.x);
+        CLAMP_MIN(g_AreaCameraOffsetZ, self->vel.x);
     } else {
-        if (g_AreaCameraOffsetZ > work->vel.x) {
-            g_AreaCameraOffsetZ = work->vel.x;
+        if (g_AreaCameraOffsetZ > self->vel.x) {
+            g_AreaCameraOffsetZ = self->vel.x;
         }
     }
 }
@@ -43,9 +43,9 @@ MATCH void Camera_PanZoomStep(void) {
 /* func_8019AD70 */
 /* Sets the camera z offset to the target and ends the angle pan. */
 MATCH void Camera_PanZoomEnd(void) {
-    Actor* work;
+    Actor* self;
 
-    work                = SELF(Actor);
-    g_AreaCameraOffsetZ = work->vel.x;
+    self                = SELF(Actor);
+    g_AreaCameraOffsetZ = self->vel.x;
     Camera_PanAngleEnd();
 }

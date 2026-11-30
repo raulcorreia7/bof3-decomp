@@ -39,13 +39,13 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value) {
             state->steps = next;
             if (next != 0) {
                 if (Actor_GetOwner() != 2) {
-                    Actor* work;
+                    Actor* self;
                     s32    den;
 
                     Area_MoveActorRoute(state, value);
-                    work        = SELF(Actor);
-                    den         = work->timer * state->steps;
-                    work->vel.z = ((s16)((*(table + state->cursor + 3) << 8) | *(table + state->cursor + 4)) - (s16)COORD_INT(work->pos.z)) / den;
+                    self        = SELF(Actor);
+                    den         = self->timer * state->steps;
+                    self->vel.z = ((s16)((*(table + state->cursor + 3) << 8) | *(table + state->cursor + 4)) - (s16)COORD_INT(self->pos.z)) / den;
                     state->flags |= GAME_CURSOR_FLAG_MOVING;
                 } else {
                     s16* counter;
@@ -64,16 +64,16 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value) {
             break;
         }
         case ACTOR_SCRIPT_MOTION_SET_Z_VELOCITY: {
-            Actor* work;
+            Actor* self;
 
             state->flags |= GAME_CURSOR_FLAG_MOVING;
             SELF(Actor)->timer = *(table + state->cursor + 3);
             if (SELF(Actor)->timer == 0)
                 SELF(Actor)->timer = 1;
-            work        = SELF(Actor);
-            work->vel.z = ((s16)((*(table + state->cursor + 1) << 8) | *(table + state->cursor + 2)) - (s16)COORD_INT(work->pos.z)) / work->timer;
-            work->vel.x = 0;
-            work->vel.y = 0;
+            self        = SELF(Actor);
+            self->vel.z = ((s16)((*(table + state->cursor + 1) << 8) | *(table + state->cursor + 2)) - (s16)COORD_INT(self->pos.z)) / self->timer;
+            self->vel.x = 0;
+            self->vel.y = 0;
             state->cursor += 3;
             break;
         }
@@ -81,20 +81,20 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value) {
             state->flags &= ~GAME_CURSOR_FLAG_MOVING;
             break;
         case ACTOR_SCRIPT_MOTION_WAIT_WALK_ROUTE: {
-            Actor* work;
+            Actor* self;
 
             if ((Area_StepActorWalk(*(table + state->cursor + 1), *(table + state->cursor + 2)) << 24) != 0) {
                 state->cursor--;
                 return ACTOR_SCRIPT_NO_FACING;
             }
             state->cursor += 2;
-            work  = SELF(Actor);
-            value = work->direction & 0x7;
+            self  = SELF(Actor);
+            value = self->direction & 0x7;
             break;
         }
         case ACTOR_SCRIPT_MOTION_SET_Z_POSITION: {
             u8     next;
-            Actor* work;
+            Actor* self;
 
             value        = *(table + state->cursor + 1);
             next         = *(table + state->cursor + 2);
@@ -109,9 +109,9 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value) {
                     state->flags |= ACTOR_INTERACTION_SCRIPT_RUNNING;
                 }
             }
-            work                   = SELF(Actor);
-            work->vel.z            = 0;
-            COORD_INT(work->pos.z) = (u16)((*(table + state->cursor + 3) << 8) | *(table + state->cursor + 4));
+            self                   = SELF(Actor);
+            self->vel.z            = 0;
+            COORD_INT(self->pos.z) = (u16)((*(table + state->cursor + 3) << 8) | *(table + state->cursor + 4));
             state->cursor += 4;
             break;
         }
@@ -122,16 +122,16 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value) {
             state->cursor--;
             break;
         case ACTOR_SCRIPT_MOTION_PLAY_CUE_ON_SCRIPT: {
-            Actor* work;
+            Actor* self;
             u16    mode;
 
             if (g_GameStateIndex != GAME_REQUEST_BATTLE) {
                 mode                = Actor_ReadState();
-                work                = SELF(Actor);
+                self                = SELF(Actor);
                 GAME_ENTITY_COUNTER = mode;
                 /* FAKE: counter store before work read. */
                 FAKE_BARRIER();
-                if ((work->script_pc != mode) && (mode == *(table + state->cursor + 2)))
+                if ((self->script_pc != mode) && (mode == *(table + state->cursor + 2)))
                     SND_SEPlay((u16)(0x200u | *(table + state->cursor + 1)));
             }
             state->cursor += 2;
@@ -160,18 +160,18 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value) {
             state->cursor += 1;
             break;
         case ACTOR_SCRIPT_MOTION_SET_CELL_PALETTE: {
-            Actor* work;
+            Actor* self;
 
-            work   = SELF(Actor);
-            result = Area_CellSetPalette(COORD_INT(work->pos.x), COORD_INT(work->pos.y));
+            self   = SELF(Actor);
+            result = Area_CellSetPalette(COORD_INT(self->pos.x), COORD_INT(self->pos.y));
             /* Retail shares the cue check with case 0xFC. */
             goto queue_cue;
         }
         case ACTOR_SCRIPT_MOTION_CLEAR_CELL_PALETTE: {
-            Actor* work;
+            Actor* self;
 
-            work   = SELF(Actor);
-            result = Area_CellClearPalette(COORD_INT(work->pos.x), COORD_INT(work->pos.y));
+            self   = SELF(Actor);
+            result = Area_CellClearPalette(COORD_INT(self->pos.x), COORD_INT(self->pos.y));
         }
         queue_cue:
             if (result != 0)

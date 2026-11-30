@@ -10,7 +10,7 @@ MATCH void Actor_RockRun(void) {
 /* func_8019B3A8 */
 /* Starts a rock: blocks its cell, selects its sprite and clears its motion. */
 MATCH void Actor_RockStart(void) {
-    Actor* work;
+    Actor* self;
 
     Area_SceneSelectRecord(SELF(Actor)->param.scene_record_id);
     Actor_RockClaimCell();
@@ -19,14 +19,14 @@ MATCH void Actor_RockStart(void) {
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->mirror       = 0;
     ACTOR_CLEAR_TINT();
-    work                = SELF(Actor);
-    work->option_flags  = 0;
-    work->vel.x         = 0;
-    work->vel.y         = 0;
-    work->vel.z         = 0;
-    work->unk_18        = 0;
-    work->unk_1C        = 0;
-    work->gravity       = 0;
+    self                = SELF(Actor);
+    self->option_flags  = 0;
+    self->vel.x         = 0;
+    self->vel.y         = 0;
+    self->vel.z         = 0;
+    self->unk_18        = 0;
+    self->unk_1C        = 0;
+    self->gravity       = 0;
     SELF(Actor)->unk_0A = 0;
     Script_Select(0);
     SELF(Actor)->header.mode++;
@@ -289,15 +289,15 @@ MATCH void Actor_RockSettle(void) {
 /* func_8019BE28 */
 /* Scales the rock up each frame and removes it once it has doubled and the camera is still. */
 MATCH void Actor_RockEnd(void) {
-    Actor* work;
+    Actor* self;
 
     SELF(Actor)->unk_48 = 2;
-    work                = SELF(Actor);
-    work->scale.x += 0x4000;
-    work->scale.y += 0x4000;
-    if (work->timer != 0) {
+    self                = SELF(Actor);
+    self->scale.x += 0x4000;
+    self->scale.y += 0x4000;
+    if (self->timer != 0) {
         if (g_AreaCameraMoving == 0) {
-            work->timer = (work->timer - 1);
+            self->timer = (self->timer - 1);
         }
     }
     if (SELF(Actor)->scale.x > 131071) {
@@ -313,17 +313,17 @@ MATCH void Actor_RockEnd(void) {
 /* func_8019BEFC */
 /* Counts the rest timer down and returns the camera and the rock to waiting. */
 MATCH void Actor_RockRest(void) {
-    Actor* work;
+    Actor* self;
     u8     count;
-    work  = SELF(Actor);
-    count = work->timer;
+    self  = SELF(Actor);
+    count = self->timer;
     if (count != 0) {
-        work->timer = (count - 1);
+        self->timer = (count - 1);
     }
     if (g_AreaCameraMoving == 0) {
-        work = SELF(Actor);
-        if (work->timer == 0) {
-            work->header.mode = ACTOR_ROCK_MODE_WAIT;
+        self = SELF(Actor);
+        if (self->timer == 0) {
+            self->header.mode = ACTOR_ROCK_MODE_WAIT;
             Actor_RockReleaseCamera();
         }
     }
@@ -380,15 +380,15 @@ fail:
 /* func_8019C124 */
 /* Sets the cell edge the rock rolls on to along its velocity and enters the settle mode. */
 MATCH void Actor_RockSetTarget(s32 step_byte) {
-    Actor* work;
+    Actor* self;
     s32    vel;
 
-    work = SELF(Actor);
-    if (COORD_FRAC(work->pos.x) != 0) {
-        vel = work->vel.x;
+    self = SELF(Actor);
+    if (COORD_FRAC(self->pos.x) != 0) {
+        vel = self->vel.x;
         if (vel > 0) {
             if ((step_byte & BYTE_MASK) == 0) {
-                work->unk_18 = (work->pos.x.fixed + TO_COORD(1)) & 0xFFFF0000;
+                self->unk_18 = (self->pos.x.fixed + TO_COORD(1)) & 0xFFFF0000;
                 goto set_state;
             }
         } else if (vel < 0) {
@@ -396,12 +396,12 @@ MATCH void Actor_RockSetTarget(s32 step_byte) {
         } else {
             goto set_state;
         }
-        work->unk_18 = work->pos.x.fixed & 0xFFFF0000;
-    } else if (COORD_FRAC(work->pos.y) != 0) {
-        vel = work->vel.y;
+        self->unk_18 = self->pos.x.fixed & 0xFFFF0000;
+    } else if (COORD_FRAC(self->pos.y) != 0) {
+        vel = self->vel.y;
         if (vel > 0) {
             if ((step_byte & BYTE_MASK) == 0) {
-                work->unk_18 = (work->pos.y.fixed + TO_COORD(1)) & 0xFFFF0000;
+                self->unk_18 = (self->pos.y.fixed + TO_COORD(1)) & 0xFFFF0000;
                 goto set_state;
             }
         } else if (vel < 0) {
@@ -409,7 +409,7 @@ MATCH void Actor_RockSetTarget(s32 step_byte) {
         } else {
             goto set_state;
         }
-        work->unk_18 = work->pos.y.fixed & 0xFFFF0000;
+        self->unk_18 = self->pos.y.fixed & 0xFFFF0000;
     } else {
         return;
     }
@@ -420,28 +420,28 @@ set_state:
 /* func_8019C1E4 */
 /* Returns whether the cell two steps ahead of the rock blocks it. */
 MATCH s32 Actor_RockIsBlockedAhead(void) {
-    Actor* work;
+    Actor* self;
     s32    x;
     s32    y;
 
-    work = SELF(Actor);
-    x    = work->pos.x.fixed + g_FacingStepOffsets[work->direction].x * 2;
-    y    = work->pos.y.fixed + g_FacingStepOffsets[work->direction].y * 2;
+    self = SELF(Actor);
+    x    = self->pos.x.fixed + g_FacingStepOffsets[self->direction].x * 2;
+    y    = self->pos.y.fixed + g_FacingStepOffsets[self->direction].y * 2;
     return Actor_RockIsPointBlocked(x, y) & BYTE_MASK;
 }
 
 /* func_8019C244 */
 /* Returns whether the cell at the rock's leading edge blocks it. */
 MATCH s32 Actor_RockIsBlockedAtEdge(void) {
-    Actor* work;
+    Actor* self;
     s32    x;
     s32    y;
     s32    hi;
 
-    work = SELF(Actor);
-    x    = work->pos.x.fixed;
-    y    = work->pos.y.fixed;
-    switch (work->direction) {
+    self = SELF(Actor);
+    x    = self->pos.x.fixed;
+    y    = self->pos.y.fixed;
+    switch (self->direction) {
         case FACING_UP:
             if ((((u32)y >> 15) & 0x1) == 0) {
                 hi = FIX_INT(y);
@@ -614,14 +614,14 @@ MATCH void Actor_ProjectileStart(void) {
 
 /* func_8019C794 */
 MATCH void Actor_ProjectileFly(void) {
-    Actor* work;
+    Actor* self;
     u8     code;
     u8     index;
 
-    work = SELF(Actor);
-    work->pos.x.fixed += work->vel.x;
-    work->unk_0A -= 1;
-    work->pos.y.fixed += work->vel.y;
+    self = SELF(Actor);
+    self->pos.x.fixed += self->vel.x;
+    self->unk_0A -= 1;
+    self->pos.y.fixed += self->vel.y;
     if (SELF(Actor)->unk_0A == 0 || AREA_MAP_GRID_ROW(COORD_INT(SELF(Actor)->pos.y))[COORD_INT(SELF(Actor)->pos.x)] == 0) {
         code = 0x4E;
         goto report;
@@ -672,16 +672,16 @@ MATCH void Actor_ProjectileTrailStart(void) {
     SELF(Actor)->draw_layer   = record->draw_layer;
     SELF(Actor)->unk_48       = 0;
     {
-        Actor* work;
+        Actor* self;
         Actor* next;
 
-        work                   = SELF(Actor);
-        work->pos.x.fixed      = record->pos.x.fixed;
-        work->pos.y.fixed      = record->pos.y.fixed;
+        self                   = SELF(Actor);
+        self->pos.x.fixed      = record->pos.x.fixed;
+        self->pos.y.fixed      = record->pos.y.fixed;
         counter                = COORD_INT(record->pos.z);
-        work->tint.bytes.rgb.r = 0;
+        self->tint.bytes.rgb.r = 0;
         next                   = SELF(Actor);
-        COORD_INT(work->pos.z) = counter;
+        COORD_INT(self->pos.z) = counter;
         next->tint.bytes.rgb.g = 0;
     }
     SELF(Actor)->tint.bytes.rgb.b = 0;
@@ -692,12 +692,12 @@ MATCH void Actor_ProjectileTrailStart(void) {
 
 /* func_8019CAB4 */
 MATCH u8 Actor_ProjectileTestHit(void) {
-    Actor* work;
+    Actor* self;
     s8     id;
     u8     walkable;
 
-    work = SELF(Actor);
-    id   = Actor_FindInRange(work->pos.x.fixed, work->pos.y.fixed, 0);
+    self = SELF(Actor);
+    id   = Actor_FindInRange(self->pos.x.fixed, self->pos.y.fixed, 0);
     if (id != -1) {
         g_Actors[id].interaction_flags |= ACTOR_INTERACTION_PENDING;
         return 1;
@@ -705,8 +705,8 @@ MATCH u8 Actor_ProjectileTestHit(void) {
     if (COORD_INT(g_Game.members[0].pos.z) + 64 < Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed)) {
         walkable = 1;
     } else {
-        work     = SELF(Actor);
-        walkable = (Area_CellGetCode(COORD_INT(work->pos.x), COORD_INT(work->pos.y)) & BYTE_MASK) == 0x11;
+        self     = SELF(Actor);
+        walkable = (Area_CellGetCode(COORD_INT(self->pos.x), COORD_INT(self->pos.y)) & BYTE_MASK) == 0x11;
     }
     return walkable;
 }

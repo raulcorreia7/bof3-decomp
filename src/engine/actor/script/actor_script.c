@@ -123,7 +123,7 @@ MATCH void Script_Seek(u16 position) {
 /* func_8014D978 */
 MATCH u8 Script_AnimStepLoop(void) {
     Actor* first_work;
-    Actor* work;
+    Actor* self;
     u8*    entry;
     u16    index;
     u8     result;
@@ -131,15 +131,15 @@ MATCH u8 Script_AnimStepLoop(void) {
     first_work = SELF(Actor);
     result     = 0;
     if (--first_work->unk_4A == 0) {
-        work  = SELF(Actor);
-        index = work->script_pc;
-        if ((index >> 1) == work->unk_49) {
-            work->script_pc = 0;
+        self  = SELF(Actor);
+        index = self->script_pc;
+        if ((index >> 1) == self->unk_49) {
+            self->script_pc = 0;
             result          = 1;
         } else {
-            entry = work->script + index;
+            entry = self->script + index;
             if (entry[0] >= 0x80U) {
-                work->script_pc = (entry[1] * 2);
+                self->script_pc = (entry[1] * 2);
                 result          = 1;
             }
         }

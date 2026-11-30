@@ -92,7 +92,7 @@ MATCH void Party_FloorDamageApply(u8 damage_index) {
 /* Floods the field actor's palette row with a damage colour, plays the common sound effect 8 and sets bit 3 of the member's field flags. */
 MATCH void Party_FlashDamage(s32 color_index) {
     PaletteColors   seed;
-    volatile Actor* work;
+    volatile Actor* self;
     s32             index;
     s32             off;
     u32             base_dest;
@@ -103,12 +103,12 @@ MATCH void Party_FlashDamage(s32 color_index) {
 
     seed      = g_PartyDamageColors;
     index     = 1;
-    work      = SELF(Actor);
+    self      = SELF(Actor);
     /* CLUT block base as a literal keeps the lui+ori codegen. */
     base_dest = AREA_PALETTE_WORK;
     do {
         off = index << 1;
-        sel = work->clut_select;
+        sel = self->clut_select;
         index += 1;
         page                             = (sel >> 3) << 9;
         addr_dest                        = page + base_dest;
@@ -126,7 +126,7 @@ MATCH void Party_FlashDamage(s32 color_index) {
 #define CLUT_BLOCK_SRC 0x80033800u
 
 MATCH void func_801C3154(void) {
-    volatile Actor* work;
+    volatile Actor* self;
     u32             base_dest;
     u32             base_src;
     u32             page;
@@ -138,12 +138,12 @@ MATCH void func_801C3154(void) {
 
     if ((g_Game.current->status.field.flags.unsigned_value & 0x8) != 0) {
         index     = 1;
-        work      = SELF(Actor);
+        self      = SELF(Actor);
         base_dest = AREA_PALETTE_WORK;
         base_src  = CLUT_BLOCK_SRC;
         do {
             off = index << 1;
-            sel = work->clut_select;
+            sel = self->clut_select;
             index += 1;
             page                             = (sel >> 3) << 9;
             addr_dest                        = page + base_dest;
@@ -173,7 +173,7 @@ MATCH void Party_SetFieldFlagsByStatus(void) {
 
 MATCH void func_801C329C(void) {
     s32           index;
-    Actor*        work;
+    Actor*        self;
     s32           found;
     u8            total;
     u8            id;
@@ -238,9 +238,9 @@ MATCH void func_801C329C(void) {
                 g_SpawnedActors[slot].unk_27           = 0;
                 g_SpawnedActors[slot].unk_06           = 1;
                 record                                 = g_SpawnedActors;
-                work                                   = SELF(Actor);
+                self                                   = SELF(Actor);
                 COORD_INT(record[slot].pos.y)          = value30;
-                g_SpawnedActors[slot].link             = work->work[2];
+                g_SpawnedActors[slot].link             = self->work[2];
             }
         }
     }

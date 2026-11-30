@@ -48,21 +48,21 @@ MATCH s8 Actor_MovementInit(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_
 
 /* It keeps the larger ground height in the z integer, and when unk_0A runs out it writes 0x10 divided by the byte from g_RouteSpeedScale into unk_0A, or calls Actor_ApplyVelocity and sets unk_04 to 3. */
 MATCH s8 Actor_MovementStep(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags) {
-    Actor* work;
+    Actor* self;
     s32    speed;
     s16    height;
     u8     count;
     s32    sum;
 
-    work              = SELF(Actor);
-    speed             = work->vel.z;
-    sum               = work->pos.x.fixed;
-    count             = work->unk_0A - 1;
-    work->pos.x.fixed = sum + work->vel.x;
-    work->pos.y.fixed += work->vel.y;
-    COORD_INT(work->pos.z) += work->vel.z >> 8;
-    work->unk_0A = count;
-    work->vel.z  = speed + vz_delta;
+    self              = SELF(Actor);
+    speed             = self->vel.z;
+    sum               = self->pos.x.fixed;
+    count             = self->unk_0A - 1;
+    self->pos.x.fixed = sum + self->vel.x;
+    self->pos.y.fixed += self->vel.y;
+    COORD_INT(self->pos.z) += self->vel.z >> 8;
+    self->unk_0A = count;
+    self->vel.z  = speed + vz_delta;
     height       = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     if (SELF(Actor)->vel.z < 0 && height > COORD_INT(SELF(Actor)->pos.z)) {
         COORD_INT(SELF(Actor)->pos.z) = height;

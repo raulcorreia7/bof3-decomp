@@ -26,7 +26,7 @@ MATCH void Party_CellWalkStart(void) {
 /* func_801B87B8 */
 /* Walks the actor by the pad direction until its footprint is clear of the cell, or hands over to the jump. */
 MATCH void Party_CellWalkMove(void) {
-    Actor* work;
+    Actor* self;
 
     if (SELF(Actor)->timer == 0) {
         if (Area_CellTestCorners(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->voice_flags.scene_flag, 0xD0, 0) & BYTE_MASK) {
@@ -41,8 +41,8 @@ MATCH void Party_CellWalkMove(void) {
             return;
         }
         if ((Party_GetWalkType() & BYTE_MASK) == 0) {
-            work            = SELF(Actor);
-            work->direction = (work->direction + 1);
+            self            = SELF(Actor);
+            self->direction = (self->direction + 1);
             Party_GetWalkType();
         }
         switch (g_PadStates[0].held & INPUT_DIRECTIONAL) {
@@ -82,11 +82,11 @@ MATCH void Party_CellWalkMove(void) {
 /* func_801B8A0C */
 /* Returns the actor to mode 1, facing its stored walk direction. */
 MATCH void Party_CellWalkEnd(void) {
-    Actor* work;
+    Actor* self;
 
     g_Game.current->u.field.counter.value = 3;
-    work                                  = SELF(Actor);
-    work->direction                       = work->param.unk_0B;
+    self                                  = SELF(Actor);
+    self->direction                       = self->param.unk_0B;
     Script_Request(SELF(Actor)->direction);
     g_Game.current->u.field.mode.value = 0;
     SELF(Actor)->header.mode           = 1;
@@ -279,15 +279,15 @@ MATCH void Party_FallThroughStart(void) {
 /* func_801B9100 */
 /* Spins the actor as it sinks and requests the area change once it is far below the ground. */
 MATCH void Party_FallThroughSpin(void) {
-    Actor* work;
+    Actor* self;
     s32    adjustment;
     s16    distance;
 
-    work            = SELF(Actor);
-    work->direction = (work->direction + 1) & 0x7;
-    adjustment      = work->vel.z - 8;
-    COORD_INT(work->pos.z) += adjustment;
-    work->vel.z = adjustment;
+    self            = SELF(Actor);
+    self->direction = (self->direction + 1) & 0x7;
+    adjustment      = self->vel.z - 8;
+    COORD_INT(self->pos.z) += adjustment;
+    self->vel.z = adjustment;
     Script_Request(SELF(Actor)->direction);
     distance = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     if (distance - (s16)COORD_INT(SELF(Actor)->pos.z) >= 257) {

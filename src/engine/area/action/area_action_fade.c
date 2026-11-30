@@ -31,15 +31,15 @@ MATCH void AreaAction_WaitMessageFade(void) {
 
 /* func_801AD9F0 */
 MATCH void AreaAction_Fade(void) {
-    Actor* work;
+    Actor* self;
     Actor* area;
     s8     count;
 
-    work  = SELF(Actor);
-    count = work->tint.steps.delta.r;
+    self  = SELF(Actor);
+    count = self->tint.steps.delta.r;
     if (count == 0) {
-        if ((work->option_flags & ACTOR_OPT_ROUTE_LOCKED) == 0) {
-            Script_DispatchSelector(work->direction);
+        if ((self->option_flags & ACTOR_OPT_ROUTE_LOCKED) == 0) {
+            Script_DispatchSelector(self->direction);
         }
         area = (Actor*)GAME_WORK_AREA_PTR;
         area->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
@@ -47,10 +47,10 @@ MATCH void AreaAction_Fade(void) {
         area          = SELF(Actor);
         area->work[1] = 0;
     } else {
-        work->tint.steps.delta.r = (count + 0x10);
-        work                     = SELF(Actor);
-        work->tint.bytes.rgb.b   = (work->tint.bytes.rgb.b + 0x10);
-        work                     = SELF(Actor);
-        work->tint.bytes.rgb.g   = (work->tint.bytes.rgb.g + 0x10);
+        self->tint.steps.delta.r = (count + 0x10);
+        self                     = SELF(Actor);
+        self->tint.bytes.rgb.b   = (self->tint.bytes.rgb.b + 0x10);
+        self                     = SELF(Actor);
+        self->tint.bytes.rgb.g   = (self->tint.bytes.rgb.g + 0x10);
     }
 }

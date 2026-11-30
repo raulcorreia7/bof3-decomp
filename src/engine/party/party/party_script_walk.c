@@ -10,13 +10,13 @@ MATCH void Party_RunMoveStep(void) {
 /* func_801B6A04 */
 /* Runs the script walk sub-step, then advances the actor's animation. */
 MATCH void Party_ScriptWalkRun(void) {
-    Actor* work;
+    Actor* self;
 
     g_Game.current->status.field.flags.unsigned_value |= 4;
     g_PartyScriptWalkStepHandlers[SELF(Actor)->work[0]]();
-    work = SELF(Actor);
-    if ((work->option_flags & ACTOR_OPT_WAIT_STREAM) == 0) {
-        if (work->header.flags & ACTOR_FLAG_STEP_MOVE) {
+    self = SELF(Actor);
+    if ((self->option_flags & ACTOR_OPT_WAIT_STREAM) == 0) {
+        if (self->header.flags & ACTOR_FLAG_STEP_MOVE) {
             Script_AnimStepLoop();
         } else {
             Script_AnimStepOnce();
@@ -48,7 +48,7 @@ MATCH void Party_ScriptWalkAlign(void) {
 /* func_801B6BC8 */
 /* Reads the next script record and picks the sub-step it asks for. */
 MATCH void Party_ScriptWalkRead(void) {
-    Actor* work;
+    Actor* self;
     u8     sel;
     u8     flags;
     u8     delay;
@@ -107,8 +107,8 @@ MATCH void Party_ScriptWalkRead(void) {
             SELF(Actor)->work[0] = 5;
             return;
         }
-        work = SELF(Actor);
-        if (work->timer != 0) {
+        self = SELF(Actor);
+        if (self->timer != 0) {
             delay = g_GameState->u.field.wait;
             if (delay != 0) {
                 g_GameState->u.field.wait = (delay - 1);
@@ -119,7 +119,7 @@ MATCH void Party_ScriptWalkRead(void) {
             SELF(Actor)->timer = (SELF(Actor)->timer - 1);
             Actor_MovementUpdate();
         } else {
-            work->direction      = sel;
+            self->direction      = sel;
             SELF(Actor)->work[0] = 1;
         }
         if ((g_Game.current->u.field.flags & 0x40) == 0) {
@@ -193,23 +193,23 @@ MATCH void Party_ScriptWalkFadeIn(void) {
 /* func_801B70D4 */
 /* Places the actor on party actor unk_18, offset by row unk_1C, then runs the script walk. */
 MATCH void Party_AttachRun(void) {
-    Actor* work;
+    Actor* self;
     s32    delta[3];
 
     if (SELF(Actor)->timer == 0) {
         SELF(Actor)->active_flags |= 0x20;
-        work              = SELF(Actor);
-        work->pos.x.fixed = g_PartyActors[work->unk_18].pos.x.fixed;
-        work->pos.y.fixed = g_PartyActors[work->unk_18].pos.y.fixed;
-        work->pos.z.fixed = FIELD(s32, &g_PartyActors[0].pos.z.fixed, work->unk_18 * ACTOR_SIZE);
-        work->angle.x     = g_PartyActors[work->unk_18].angle.x;
-        work->angle.y     = g_PartyActors[work->unk_18].angle.y;
-        work->angle.z     = g_PartyActors[work->unk_18].angle.z;
+        self              = SELF(Actor);
+        self->pos.x.fixed = g_PartyActors[self->unk_18].pos.x.fixed;
+        self->pos.y.fixed = g_PartyActors[self->unk_18].pos.y.fixed;
+        self->pos.z.fixed = FIELD(s32, &g_PartyActors[0].pos.z.fixed, self->unk_18 * ACTOR_SIZE);
+        self->angle.x     = g_PartyActors[self->unk_18].angle.x;
+        self->angle.y     = g_PartyActors[self->unk_18].angle.y;
+        self->angle.z     = g_PartyActors[self->unk_18].angle.z;
         func_801AC1DC(delta, FIELD(u8, g_Self, 0x1Cu));
-        work = SELF(Actor);
-        work->pos.x.fixed += delta[0];
-        work->pos.y.fixed += delta[1];
-        COORD_INT(work->pos.z) += delta[2];
+        self = SELF(Actor);
+        self->pos.x.fixed += delta[0];
+        self->pos.y.fixed += delta[1];
+        COORD_INT(self->pos.z) += delta[2];
     }
     Party_ScriptWalkRun();
 }
