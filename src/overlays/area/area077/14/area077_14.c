@@ -27,7 +27,7 @@ MATCH void func_801F2C48(void) {
     u8    i;
 
     i      = 0;
-    points = MEM_PTR(Pos2, AREA_WORK);
+    points = AREA077_WORK->trace;
     do {
         points[i].vx                        = 0;
         /* The Y column is its own address in the original; the two halves load apart. */
@@ -241,22 +241,22 @@ MATCH static s16 Area_LighthouseTraceShift(s32 origin_x, s32 origin_y, s16 scrol
     s8    i;
 
     i       = 0x22;
-    next    = MEM_PTR(Pos2, AREA_WORK + 4);
-    current = MEM_PTR(Pos2, AREA_WORK);
+    next    = &AREA077_WORK->trace[1];
+    current = AREA077_WORK->trace;
     do {
         next[i] = current[i];
         i--;
     } while (i >= 0);
 
-    MEM(s16, AREA_WORK) = origin_x + 4 + scroll_x;
-    angle               = ((s16)scroll_y << 4) * (scroll_x - focus_x - 0x20);
+    AREA077_WORK->trace[0].vx = origin_x + 4 + scroll_x;
+    angle                     = ((s16)scroll_y << 4) * (scroll_x - focus_x - 0x20);
     if (angle < 0) {
         angle += 0x3F;
     }
-    offset                  = FIXED_MUL((s16)radius, rsin((u16)((u32)angle >> 6)));
-    y                       = offset + 0x24;
-    MEM(s16, AREA_WORK + 2) = origin_y;
-    MEM(s16, AREA_WORK + 2) += y;
+    offset                    = FIXED_MUL((s16)radius, rsin((u16)((u32)angle >> 6)));
+    y                         = offset + 0x24;
+    AREA077_WORK->trace[0].vy = origin_y;
+    AREA077_WORK->trace[0].vy += y;
     return offset;
 }
 
@@ -267,9 +267,9 @@ MATCH static void Area_LighthouseDrawTrace(s32 x, s32 y) {
     setRECT(&rect, x + 4, y + 4, 64, 64);
     GFX_AddBlendDrawMode(1);
     if (D_800E4800 >= rect.x && D_800E4800 < rect.x + rect.w) {
-        Area_LighthousePlotPoint((void*)AREA_WORK, 128);
+        Area_LighthousePlotPoint(AREA077_WORK->trace, 128);
     }
-    Area_LighthouseDrawTraceLines(72, (void*)AREA_WORK, &rect);
+    Area_LighthouseDrawTraceLines(72, AREA077_WORK->trace, &rect);
 }
 
 /* func_801F3778 */
@@ -394,7 +394,7 @@ MATCH static void Area_LighthouseTrailFollow(void) {
     }
     Area_LighthouseTrailPush();
     Area_LighthouseDrawTrail();
-    Area_LighthouseDrawFan(MEM_PTR(s32, AREA_WORK), 128, 128, 0);
+    Area_LighthouseDrawFan((s32*)AREA077_WORK->trail.slots, 128, 128, 0);
     PopMatrix();
     if (--SELF(Actor)->vel.x == 0) {
         func_80196070();
@@ -420,7 +420,7 @@ MATCH static void Area_LighthouseScatterStart(void) {
         SELF(Actor)->pos.z.fixed = TO_COORD(Area_HeightSample(sample_x.fixed, sample_y.fixed)) + 0x800000;
     }
     PushMatrix();
-    spin = (u8*)(AREA_WORK + 0xD04);
+    spin = (u8*)AREA077_WORK->trail.spins;
     i    = 0;
     do {
         Area_InitSpin(spin);
@@ -443,7 +443,7 @@ MATCH static void Area_LighthouseScatterSpread(void) {
     GFX_ADD_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100));
     PushMatrix();
     Camera_SetMatrix(scratch);
-    spin  = (SpinEffect*)(AREA_WORK + 0xD04);
+    spin  = AREA077_WORK->trail.spins;
     index = 0;
     do {
         Area_DrawSpinTriangle(spin);
@@ -500,7 +500,7 @@ MATCH static void Area_LighthouseCrackle(void) {
 
 /* func_801F41B4 */
 MATCH static void Area_LighthouseTrailClear(void) {
-    AreaSlot* slot = (AreaSlot*)AREA_WORK;
+    AreaSlot* slot = AREA077_WORK->trail.slots;
     u8        i;
 
     D_800E5500 = 0;
@@ -520,7 +520,7 @@ MATCH static void Area_LighthouseTrailPush(void) {
     s32       sin;
     u8        i;
 
-    slot = (AreaSlot*)AREA_WORK + (AREA_SLOT_COUNT - 2);
+    slot = AREA077_WORK->trail.slots + (AREA_SLOT_COUNT - 2);
     i    = 0;
     do {
         slot[1] = slot[0];
@@ -528,7 +528,7 @@ MATCH static void Area_LighthouseTrailPush(void) {
         slot--;
     } while (i < AREA_SLOT_COUNT - 1);
 
-    slot        = (AreaSlot*)AREA_WORK;
+    slot        = AREA077_WORK->trail.slots;
     slot->pos.x = SELF(Actor)->pos.x.fixed;
     slot->pos.y = SELF(Actor)->pos.y.fixed;
     slot->pos.z = SELF(Actor)->pos.z.fixed + (rsin((u16) ~(g_FrameCount << 7)) << 10);
@@ -566,10 +566,10 @@ MATCH static void Area_LighthouseDrawTrail(void) {
     tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 960, 0);
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI, tpage & HALF_MASK);
     Camera_SetMatrix(&matrix);
-    Camera_ProjectPoint(&MEM_PTR(AreaSlot, AREA_WORK)->edges[0].vx, &first);
-    Camera_ProjectPoint(&MEM_PTR(AreaSlot, AREA_WORK)->edges[1].vx, &second);
+    Camera_ProjectPoint(&AREA077_WORK->trail.slots->edges[0].vx, &first);
+    Camera_ProjectPoint(&AREA077_WORK->trail.slots->edges[1].vx, &second);
 
-    slot  = MEM_PTR(AreaSlot, AREA_WORK);
+    slot  = AREA077_WORK->trail.slots;
     shade = 0x40;
     i     = 0;
     do {

@@ -26,7 +26,7 @@ extern u8       D_800E5502;
 extern u8       D_80144EB8[];
 extern WorldPos D_80146954;
 
-/* One of the 64 slots at AREA_WORK, 0x34 bytes each: the trail centre, its two
+/* One 0x34-byte slot of Area077TrailWork.slots: the trail centre, its two
  * ribbon edges and the rotation angle. */
 typedef struct AreaSlot {
     Vec3S32 pos;      /* 0x00 - the trail centre */
@@ -39,6 +39,25 @@ typedef struct AreaSlot {
 ASSERT_SIZE(AreaSlot, 0x34);
 
 #define AREA_SLOT_COUNT 64
+
+/* The trail and scatter tasks' tables: the trail's 64 slots (0xD00 bytes), then the scatter task's 32 spin triangles. */
+typedef struct Area077TrailWork {
+    AreaSlot   slots[AREA_SLOT_COUNT]; /* 0x000 */
+    u8         pad_D00[4];
+    SpinEffect spins[32]; /* 0xD04 */
+} Area077TrailWork;
+
+ASSERT_OFFSET(Area077TrailWork, spins, 0xD04);
+
+/* The area work memory (AREA_WORK) of this overlay. The trace task (dispatch table at D_801F6250) and the trail task (at
+ * D_801F6250 + 0x10) are separate tasks that each clear their table from offset 0 when they start, so they share the
+ * bytes; the scatter task's spins sit past the slots and overlap neither table. */
+typedef union Area077Work {
+    Pos2             trace[72]; /* 0x000 the trace points, 72 as drawn (4 bytes each) */
+    Area077TrailWork trail;
+} Area077Work;
+
+#define AREA077_WORK MEM_PTR(Area077Work, AREA_WORK)
 
 extern u8  D_801F6250[];
 extern u8  D_801F6278[];
