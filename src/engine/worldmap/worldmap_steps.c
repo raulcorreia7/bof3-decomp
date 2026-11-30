@@ -1,0 +1,209 @@
+/* The world map region lookup and steps, the clouds and the map actors. */
+#include "engine/game/00/game_00.h"
+
+/* returns the index of the handler row of g_GameAreaId, or WORLD_MAP_REGION_COUNT when no row matches. */
+MATCH u8 WorldMap_FindRegion(void) {
+    s32 count;
+    s32 offset;
+    u16 cur;
+
+    /* FAKE: statement boundary keeps the retail register order and schedule. */
+    do {
+        count = 0;
+    } while (0);
+    cur    = g_GameAreaId;
+    offset = 0;
+loop:
+    if (cur != D_801C7F74[offset]) {
+        count += 1;
+        offset += 0x1C;
+        if (count < WORLD_MAP_REGION_COUNT) {
+            goto loop;
+        }
+    }
+    return count;
+}
+
+/* func_8019A1D4 */
+MATCH WorldMapPoint* WorldMap_GetPoints(void) {
+    return g_WorldMapRegions[WorldMap_FindRegion() & BYTE_MASK].map_points;
+}
+
+MATCH void WorldMap_StepWalk(void) {
+    g_WorldMapRegions[WorldMap_FindRegion()].walk();
+}
+
+MATCH void WorldMap_StepEntry(void) {
+    g_WorldMapRegions[WorldMap_FindRegion()].entry();
+}
+
+MATCH void WorldMap_StepFlock(void) {
+    g_WorldMapRegions[WorldMap_FindRegion()].flock();
+}
+
+MATCH void WorldMap_StepScript(void) {
+    g_WorldMapRegions[WorldMap_FindRegion() & BYTE_MASK].script();
+}
+
+MATCH void func_8019A330(void) {
+    if (LOHU(g_GameAreaId) == AREA_ID_TIDAL_CAVES_ENTRANCE) {
+        func_801F53D4();
+        return;
+    }
+    func_801F5918();
+}
+
+MATCH void WorldMap_DrawClouds(void) {
+    g_WorldMapRegions[WorldMap_FindRegion() & BYTE_MASK].clouds();
+}
+
+MATCH void func_8019A3B8(void) {
+    D_801C8090[SELF(Actor)->header.mode]();
+}
+
+/* The retail leaves the work pointer in $a1 at this call. */
+
+/* FAKE: retail reads the screen origin as unsigned halfwords (lhu). */
+MATCH void func_8019A3FC(void) {
+    Actor* work;
+    Actor* other;
+    Actor* ptr;
+    s32    delta;
+    s32    total;
+
+    Area_SceneSelectRecord(0x18);
+
+    ptr         = SELF(Actor);
+    ptr->unk_48 = 0;
+
+    work               = SELF(Actor);
+    delta              = work->vel.x;
+    total              = work->screen_x + delta;
+    delta              = work->vel.y;
+    work->active_flags = 0;
+    work->screen_x     = total;
+    total              = (u16)work->screen_y;
+    other              = SELF(Actor);
+    work->screen_y     = (total - delta);
+    other->mirror      = 0;
+
+    work             = SELF(Actor);
+    work->draw_layer = 2;
+
+    if (SELF(Actor)->unk_06 == 3) {
+        SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
+        work                     = SELF(Actor);
+        work->tint.bytes.flags   = 1;
+        work                     = SELF(Actor);
+        work->tint.steps.delta.b = -8;
+        work->tint.steps.delta.g = -8;
+        work->tint.steps.delta.r = -8;
+        work                     = SELF(Actor);
+        work->timer              = 20;
+    } else {
+        SELF(Actor)->tint.bytes.flags = 0;
+        ptr                           = SELF(Actor);
+        ptr->tint.bytes.rgb.b         = 0;
+        ptr->tint.bytes.rgb.g         = 0;
+        ptr->tint.bytes.rgb.r         = 0;
+        work                          = SELF(Actor);
+        work->timer                   = 16;
+    }
+
+    ((void (*)(u8, Actor*))Script_Select)(s_SceneHandlerIds[SELF(Actor)->unk_06], other);
+
+    SELF(Actor)->header.mode = 1;
+}
+
+MATCH void func_8019A53C(void) {
+    D_801C80A4[SELF(Actor)->unk_06]();
+}
+
+MATCH void func_8019A580(void) {
+    Actor* work;
+    Actor* next;
+
+    work = SELF(Actor);
+    work->timer--;
+    next = SELF(Actor);
+    if (next->timer == 0) {
+        next->header.mode++;
+        return;
+    }
+    Script_AnimStepLoop();
+    next = SELF(Actor);
+    if ((next->timer & 0x4) != 0) {
+        if (next->unk_05 == 6) {
+            Area_AddActor();
+            return;
+        }
+        Area_AddGridActor();
+    }
+}
+
+MATCH void func_8019A630(void) {
+    Actor* work;
+    Actor* next;
+
+    if (Script_AnimStepOnce() != 0u) {
+        work = SELF(Actor);
+        work->header.mode++;
+    }
+
+    next = SELF(Actor);
+    if (next->unk_05 == 6) {
+        Area_AddActor();
+        return;
+    }
+    Area_AddGridActor();
+}
+
+MATCH void func_8019A6AC(void) {
+    Actor* work;
+
+    SELF(Actor)->timer--;
+    if (SELF(Actor)->timer == 0) {
+        SELF(Actor)->header.mode++;
+        return;
+    }
+    SELF(Actor)->tint.bytes.rgb.r -= 6;
+    SELF(Actor)->tint.bytes.rgb.g -= 6;
+    SELF(Actor)->tint.bytes.rgb.b -= 6;
+    Script_AnimStepLoop();
+    work = SELF(Actor);
+    if (work->unk_05 == 6) {
+        if ((work->timer & 0x1) != 0) {
+            work->screen_y++;
+        }
+        Area_AddActor();
+    } else {
+        if ((work->timer & 0x1) != 0) {
+            work->vel.y--;
+        }
+        Area_AddGridActor();
+    }
+}
+
+MATCH void func_8019A7D4(void) {
+    Actor* work;
+
+    work                   = SELF(Actor);
+    work->tint.bytes.rgb.b = 0;
+    work->tint.bytes.rgb.g = 0;
+    work->tint.bytes.rgb.r = 0;
+    Actor_Clear();
+}
+
+MATCH void func_8019A804(void) {
+    D_801C80BC[SELF(Actor)->header.mode]();
+}
+
+MATCH void func_8019A848(void) {
+    Actor* work;
+
+    D_801C80C8[SELF(Actor)->unk_06]();
+
+    work = SELF(Actor);
+    work->screen_x += work->vel.x;
+    work->screen_y -= work->vel.y;
+}

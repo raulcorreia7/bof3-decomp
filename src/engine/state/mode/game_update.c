@@ -1,0 +1,357 @@
+/* The game mode updates: field, area load, camp menu, menu and battle. */
+#include "engine/game/00/game_00.h"
+#include "menu/save_data.h"
+
+MATCH void Game_RunCampMenu(void) {
+    const Callback* callbacks;
+
+    g_GameEntryState    = 0u;
+    g_GameEntrySubstate = 0u;
+    SYS_ClearCurrentThread();
+    UI_PanelResetTasks();
+
+    while (1) {
+        callbacks = g_GameCampMenuLoad;
+        SYS_ThreadWait(1u);
+        callbacks[g_GameEntryState]();
+        UI_PanelUpdateTasks();
+    }
+}
+
+MATCH void Game_LoadCampMenu(void) {
+    u16* ent;
+    u16  ev;
+    u8   pv;
+
+    EMI_ArchiveLoad(EMI_SLOT_START);
+
+    while (!EMI_IsReady()) {
+        SYS_ThreadWait(1u);
+    }
+
+    GFX_PaletteReset();
+
+    ent = (u16*)&g_GameEntryState;
+    ev  = g_GfxPalettePending;
+    pv  = ev;
+    ev  = *ent;
+    pv++;
+    ev++;
+    g_GfxPalettePending = pv;
+    *ent                = ev;
+}
+
+struct GameSelState {
+    u8           pad[0x3B90];
+    volatile u16 state;
+    volatile u16 substate;
+};
+
+#define GAME_SEL_STATE ((volatile struct GameSelState*)&D_80140000)
+
+MATCH void Game_RunMain(void) {
+    const Callback* callbacks;
+
+    GAME_SEL_STATE->state    = 0u;
+    GAME_SEL_STATE->substate = 0u;
+    SYS_ClearCurrentThread();
+    UI_PanelResetTasks();
+
+    while (1) {
+        callbacks = g_GameModeRoutines;
+        callbacks[GAME_SEL_STATE->state]();
+        Game_UpdateClock();
+        SYS_ThreadWait(1u);
+    }
+}
+
+MATCH void Game_NewGame(void) {
+    u16 area_id;
+    u16 world_flags;
+    u32 entry_x;
+    u32 entry_y;
+    u8  entry_facing;
+
+    g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
+    g_AreaDrawMode  = GFX_LAYER_FIELD_SCENE;
+    Party_BattlersBuild(PARTY_ORDER_FIELD);
+    area_id                  = g_SaveAreaId;
+    g_GameAreaId             = 0xFFFFu;
+    world_flags              = g_AreaWalkFlags;
+    entry_x                  = g_SaveEntryX;
+    entry_y                  = g_SaveEntryY;
+    entry_facing             = g_SaveEntryFacing;
+    D_80146256               = 0u;
+    D_80143F49               = 0u;
+    D_80143F4A               = 0u;
+    D_80143F4B               = 0u;
+    g_Battle.outcome.options = 0u;
+    g_Battle.encounter       = 0u;
+    D_80146880               = 0u;
+    D_80146881               = 0u;
+    g_Game.walk_flags        = world_flags | (0x4000u | AREA_WALK_ENTRY_PENDING);
+    Game_RequestAreaChange(area_id, entry_x, entry_y, entry_facing);
+
+    if (*(u32*)&g_PlayClock != 0u) {
+        g_GamePrevSelection = g_SndBGMId;
+    }
+
+    g_SndBGMId       = 0xFFu;
+    g_GameEntryState = GAME_MODE_AREA_LOAD;
+}
+
+MATCH void Game_UpdateAreaLoad(void) {
+    u16 area_id;
+    u32 entry_x;
+    u32 entry_y;
+    u8  entry_facing;
+    u16 world_flags;
+    u16 final_world_flags;
+    u8  ui_mode;
+    s32 pending_world;
+
+    area_id           = g_GameEntryAreaId;
+    entry_x           = g_GameEntryPosX;
+    world_flags       = g_AreaWalkFlags;
+    entry_y           = g_GameEntryPosY;
+    entry_facing      = g_GameEntryFacing;
+    g_Game.walk_flags = world_flags & ~AREA_WALK_ENTRY_ACTIVE;
+    Game_EnterArea(area_id, entry_x, entry_y, entry_facing);
+
+    if (g_GameRequestFlags & AREA_LOAD_FLAG_FISHING) {
+        g_GameEntryState = GAME_MODE_FISHING;
+        return;
+    }
+
+    ui_mode = g_GameRequestType;
+    if ((u8)(ui_mode + 2u) >= 2u) {
+        UI_ModeSet(ui_mode);
+        Area_WaitWindowEffect(1u);
+        if (LOBU(g_GameRequestFlags) & 0x1u) {
+            Area_RequestLinkAtCell(g_AreaCamera.scroll_x.part.integer, g_AreaCamera.scroll_y.part.integer);
+        }
+    } else if (ui_mode == 0xFEu) {
+        g_AreaDrawFlags = 0u;
+    }
+
+    if (LOBU(g_GameRequestFlags) & 0x1u) {
+        g_GameEntryMode = 10u;
+    } else if (LOHU(g_GameAreaId) == AREA_ID_DESERT_OF_DEATH_MAP) {
+        g_GameEntryMode = 20u;
+    } else {
+        g_GameEntryMode = 0u;
+    }
+
+    pending_world = LOHU(g_GameAreaId);
+    if (pending_world != AREA_ID_DESERT_OF_DEATH_MAP) {
+        Area_EncounterRollThreshold(1u);
+    }
+
+    final_world_flags = g_AreaWalkFlags;
+    g_GameStateIndex  = GAME_REQUEST_IDLE;
+    g_GameEntryState  = GAME_MODE_FIELD;
+    g_Game.walk_flags = final_world_flags & ~AREA_WALK_ENTRY_PENDING;
+}
+
+MATCH void Game_UpdateField(void) {
+    u32* counter;
+
+    Game_ScenarioUpdate();
+    Area_RunFrame();
+
+    switch (g_GameStateIndex) {
+        case GAME_REQUEST_IDLE:
+            break;
+        case GAME_REQUEST_MENU:
+            UI_ModeSet(2);
+            Area_WaitWindowEffect(0);
+            g_GameEntryState    = GAME_MODE_MENU;
+            g_GameEntrySubstate = 0;
+            break;
+        case GAME_REQUEST_MESSAGE:
+            g_GameEntryState = GAME_MODE_MESSAGE;
+            break;
+        case GAME_REQUEST_BATTLE:
+            g_Battle.phase.mode     = BATTLE_MODE_ENTRANCE;
+            g_Battle.phase.step     = 0;
+            g_Battle.phase.sub_step = 0;
+            D_80145E9B              = 0;
+            D_80145FDB              = 0;
+            D_8014611B              = 0;
+            counter                 = &g_BattleCount;
+            g_GameEntryState        = GAME_MODE_BATTLE;
+            g_GameEntrySubstate     = 0;
+            (*counter)++;
+            break;
+        case GAME_REQUEST_CAMERA_LOOK:
+            g_GameEntryState = GAME_MODE_CAMERA_LOOK;
+            break;
+        case GAME_REQUEST_AREA_CHANGE: {
+            u8 selection;
+
+            g_AreaWalkFlags |= AREA_WALK_ENTRY_PENDING;
+            selection = g_SndBGMId;
+            if (selection != GAME_NONE && g_GamePrevSelection != selection) {
+                SND_StartDecrescendo(g_BGMTracks[selection].sep_slot, g_BGMTracks[selection].sequence, 100, 16);
+            }
+            if (g_GameEntryMode != GAME_NONE) {
+                UI_ModeSet(g_GameEntryMode);
+                Area_WaitWindowEffect(0);
+            }
+            selection = g_SndBGMId;
+            if (selection != GAME_NONE && g_GamePrevSelection != selection) {
+                SND_SeqStop(g_BGMTracks[selection].sep_slot, g_BGMTracks[selection].sequence);
+            }
+            g_GameEntryState = GAME_MODE_AREA_LOAD;
+            break;
+        }
+        case GAME_REQUEST_SHOP:
+            g_MenuStep.step     = 6;
+            D_8014865C          = -1;
+            g_MenuStep.sub_step = 0;
+            g_MenuStep.state    = 0;
+            g_GameEntryState    = GAME_MODE_SHOP;
+            g_GameEntrySubstate = 0;
+            break;
+        case GAME_REQUEST_ABILITY_MENU:
+            g_GameEntryState    = GAME_MODE_ABILITY_MENU;
+            g_GameEntrySubstate = 0;
+            g_MenuStep.step     = 0;
+            g_MenuStep.sub_step = 0;
+            g_MenuStep.state    = 0;
+            break;
+        case GAME_REQUEST_SHISU:
+            g_GameEntryState    = GAME_MODE_SHISU;
+            g_GameEntrySubstate = 0;
+            g_MenuStep.step     = 0;
+            g_MenuStep.sub_step = 0;
+            g_MenuStep.state    = 0;
+            break;
+        case GAME_REQUEST_SCENE_CAMERA:
+            D_8014626C       = 1;
+            D_8014626D       = 0;
+            D_8014626E       = 0;
+            D_8014626F       = 0;
+            D_80146270       = 0;
+            g_GameEntryState = GAME_MODE_SCENE_CAMERA;
+            break;
+    }
+}
+
+MATCH void Game_MenuUpdate(void) {
+    Callback* handlers;
+    u16       state;
+
+    handlers = (Callback*)g_GameMenuStepRoutines;
+    state    = g_GameEntrySubstate;
+    handlers[state]();
+}
+
+MATCH void Game_MenuLoad(void) {
+    u8 sep_index;
+    u8 seq_index;
+
+    EMI_ArchiveLoad(EMI_SLOT_STATUS);
+    while (EMI_IsReady() == 0) {
+        SYS_ThreadWait(1u);
+    }
+    GFX_PaletteCopy(1u);
+    GFX_PaletteCopy(2u);
+    g_GfxPalettePending = 1u;
+    g_MenuStep.step     = 0u;
+    D_80148654          = 3;
+    /* FAKE: keep the mode argument in the call delay slot. */
+    do {
+        UI_ModeSet(3);
+    } while (0);
+    UI_WindowWaitEffect(1u);
+    if ((D_80143F20 == 0x6Eu) && !(SND_VoiceTestEffectsBusy(&sep_index, &seq_index) & BYTE_MASK)) {
+        SND_StartDecrescendo(sep_index, seq_index, 0x14, 0x10);
+    }
+    {
+        u16* counter;
+
+        counter = &g_GameEntrySubstate;
+        *counter += 1u;
+    }
+}
+
+MATCH void Game_MenuReturn(void) {
+    u8  sep_index;
+    u8  seq_index;
+    u8* request;
+    u8* pending;
+
+    Game_MenuUpdateFrame();
+    UI_ModeSet(2u);
+    UI_WindowWaitEffect(0u);
+    SYS_ThreadWait(1u);
+    if (D_80148661 != 0u) {
+        EMI_PartyLoadArchives(g_PartyFieldOrder[0], g_PartyFieldOrder[1], g_PartyFieldOrder[2], 0u);
+        while (EMI_IsReady() == 0) {
+            SYS_ThreadWait(1u);
+        }
+        D_80148661 = 0u;
+    }
+    g_EmiStreamFlags = 0x20;
+    EMI_ArchiveLoadFamily(g_EmiLoadedCharacterIndex & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PL);
+    while (EMI_IsReady() == 0) {
+        SYS_ThreadWait(1u);
+    }
+    if (g_GameRequestFlags & AREA_LOAD_FLAG_FAIRY_VILLAGE) {
+        EMI_ArchiveLoad(EMI_SLOT_COMMU00);
+        while (EMI_IsReady() == 0) {
+            SYS_ThreadWait(1u);
+        }
+        func_801F03D0();
+    }
+    UI_ModeSet(3u);
+    Area_WaitWindowEffect(1u);
+    if ((D_80143F20 == 0x6Eu) && !(SND_VoiceTestEffectsBusy(&sep_index, &seq_index) & BYTE_MASK)) {
+        SND_SeqFadeIn(sep_index, seq_index, 0x14, 0x10);
+    }
+    request = &D_8014869C;
+    if (*request != 0u) {
+        pending  = &g_SaveData.return_point.pending;
+        *request = 0u;
+        if ((*pending == 0u) && ((g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) || (LOHU(g_GameAreaId) == AREA_ID_DESERT_OF_DEATH_MAP))) {
+            *pending                        = 1u;
+            g_SaveData.return_point.x       = g_Game.members[0].pos.x.fixed;
+            g_SaveData.return_point.y       = g_Game.members[0].pos.y.fixed;
+            g_SaveData.return_point.area_id = g_GameAreaId;
+            g_SaveData.return_point.facing  = (g_Game.members[0].facing + s_DirectionJitters[RANDOM_MASK(3)]) & 0xF;
+            Game_RequestAreaChange(g_GameEntryAreaId, g_GameEntryPosX, g_GameEntryPosY, g_GameEntryFacing);
+        } else {
+            g_SaveData.return_point.pending = 0u;
+            SYS_ClearFlag(g_SaveData.scene_event_flags, 119u);
+            Game_RequestAreaChange(g_SaveData.return_point.area_id, g_SaveData.return_point.x, g_SaveData.return_point.y, FACING_DOWN_RIGHT);
+        }
+    } else if (D_8014869D != 0u) {
+        Game_RequestAreaChange(D_8014869D, TO_COORD(67), TO_COORD(22), FACING_DOWN_RIGHT);
+        D_8014869D = 0u;
+    } else {
+        g_GameStateIndex = GAME_REQUEST_IDLE;
+    }
+    UI_PanelResetTasks();
+    g_GameEntryState    = GAME_MODE_FIELD;
+    g_GameEntrySubstate = 0u;
+}
+
+MATCH void func_801979D4(void) {
+    if ((g_UIWindowChannel & FRONTEND_FLAG_CONFIRM) != 0u) {
+        D_80146256                              = 0x10u;
+        g_SysThreads[0].tail.game_entry.request = GAME_REQUEST_IDLE;
+        g_SysThreads[0].tail.game_entry.state   = GAME_MODE_FIELD;
+    }
+
+    func_80199230();
+}
+
+MATCH void Game_UpdateBattle(void) {
+    Callback* handlers;
+    u16       state;
+
+    handlers = (Callback*)g_GameBattleStepRoutines;
+    state    = g_GameEntrySubstate;
+    handlers[state]();
+}
