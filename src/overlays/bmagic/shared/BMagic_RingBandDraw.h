@@ -1,8 +1,8 @@
 /* Draws the ring band: 32 textured quads around the effect cell, each under its own draw mode, the outer edge rising and falling with the phase (byte 0x0B) and the inner edge shaded by it. */
 /* func_801EF240 (magic055), func_801EF240 (magic091) */
 #define BMAGIC_DRAW_RING_BAND(ABR)                                                                                                                                                                \
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 4;                                                                                                                                 \
-    g_ScratchPad.cells.halves[2] = SELF(PartyMember)->unk_09 * 3;                                                                                                                                 \
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 4;                                                                                                                              \
+    g_ScratchPad.cells.halves[2] = SELF(PartyMember)->arg.count * 3;                                                                                                                              \
     g_ScratchPad.cells.halves[3] = (SELF(PartyMember)->timer + 16) * 4;                                                                                                                           \
     g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->param.tick & 0xF) << 8;                                                                                                                    \
     g_ScratchPadVectors[1].vx    = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);                                                                                                              \

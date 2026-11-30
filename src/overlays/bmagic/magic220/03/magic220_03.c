@@ -15,7 +15,7 @@ MATCH static void func_801EED18(void) {
     SELF(PartyMember)->pos.x.fixed = g_AreaScrollTargetCoordX.fixed;
     SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetCoordY.fixed;
     SELF(PartyMember)->param.tick  = 0;
-    SELF(PartyMember)->unk_09      = 0x38;
+    SELF(PartyMember)->arg.count   = 0x38;
     SELF(PartyMember)->header.mode += 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     slot                               = Battle_AllocEffect(1, 97) & BYTE_MASK;
@@ -80,7 +80,7 @@ MATCH static void BMagic_GeoBreathChildStart(void) {
     Script_Select(0U);
     SELF(PartyMember)->unk_5D     = 0x10;
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 10;
+    SELF(PartyMember)->arg.count  = 10;
     SELF(PartyMember)->timer      = 0;
     SELF(PartyMember)->header.step += 1;
 }
@@ -91,11 +91,11 @@ MATCH static void BMagic_GeoBreathChildSwirl(void) {
 
     Script_AnimStepOnce();
     SELF(PartyMember)->param.tick += 0xC;
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
-        SELF(PartyMember)->unk_09 = 0x1E;
-        SELF(PartyMember)->timer  = 3;
+        SELF(PartyMember)->arg.count = 0x1E;
+        SELF(PartyMember)->timer     = 3;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -107,7 +107,7 @@ MATCH static void BMagic_GeoBreathChildBurst(void) {
     u8           i;
     u8           slot;
 
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         if (--SELF(PartyMember)->timer != 0) {
             for (i = 0; i < 16; i++) {
                 slot = BMagic_AllocEffect();
@@ -123,13 +123,13 @@ MATCH static void BMagic_GeoBreathChildBurst(void) {
                 SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
             }
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 2));
-            work          = SELF(PartyMember);
-            work->unk_09  = 4;
-            work->work[0] = 0x800;
+            work            = SELF(PartyMember);
+            work->arg.count = 4;
+            work->work[0]   = 0x800;
             SELF(PartyMember)->header.step += 1;
         } else {
             g_AreaCameraRefreshCount       = 93;
-            SELF(PartyMember)->unk_09      = 60;
+            SELF(PartyMember)->arg.count   = 60;
             SELF(PartyMember)->header.step = 4;
         }
     }
@@ -143,8 +143,8 @@ MATCH static void func_801EF40C(void) {
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->work[0];
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->work[0];
     }
-    if (--SELF(PartyMember)->unk_09 == 0) {
-        SELF(PartyMember)->unk_09 = 8;
+    if (--SELF(PartyMember)->arg.count == 0) {
+        SELF(PartyMember)->arg.count = 8;
         SELF(PartyMember)->header.step--;
     }
 }
@@ -158,15 +158,15 @@ MATCH static void BMagic_GeoBreathChildQuake(void) {
     u8           timer;
 
     MAGIC220_SWAY_AND_SPAWN();
-    if (SELF(PartyMember)->unk_09 & 0x1) {
+    if (SELF(PartyMember)->arg.count & 0x1) {
         g_AreaCameraOffsetX = 16;
     } else {
         g_AreaCameraOffsetX = 0;
     }
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
-        SELF(PartyMember)->unk_09 = 32;
+        SELF(PartyMember)->arg.count = 32;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -180,16 +180,16 @@ MATCH static void BMagic_GeoBreathChildSettle(void) {
     u8           timer;
 
     MAGIC220_SWAY_AND_SPAWN();
-    if (SELF(PartyMember)->unk_09 & 0x1) {
-        g_AreaCameraOffsetX = SELF(PartyMember)->unk_09 >> 1;
+    if (SELF(PartyMember)->arg.count & 0x1) {
+        g_AreaCameraOffsetX = SELF(PartyMember)->arg.count >> 1;
     } else {
         g_AreaCameraOffsetX = 0;
     }
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
-        g_AreaCameraOffsetX       = 0;
-        SELF(PartyMember)->unk_09 = 8;
+        g_AreaCameraOffsetX          = 0;
+        SELF(PartyMember)->arg.count = 8;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -273,7 +273,7 @@ MATCH static void BMagic_GeoBreathRecordStart(void) {
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin((s8)phase << 8) * 24;
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * 24;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
-    SELF(PartyMember)->unk_09      = 8;
+    SELF(PartyMember)->arg.count   = 8;
     SELF(PartyMember)->timer       = 16;
     SELF(PartyMember)->header.step += 1;
 }
@@ -288,8 +288,8 @@ MATCH static void func_801F010C(void) {
     *angle_cell = phase << 8;
     SELF(PartyMember)->pos.x.fixed += rsin((s16)(phase << 8)) * 3;
     SELF(PartyMember)->pos.y.fixed += rcos(*angle_cell) * 3;
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (count == 0) {
         SELF(PartyMember)->header.step += 1;
     }

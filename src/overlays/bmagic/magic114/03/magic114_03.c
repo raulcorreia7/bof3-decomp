@@ -59,7 +59,7 @@ MATCH static void BMagic_FireWhipWaitTimer(void) {
     SELF(PartyMember)->timer = count;
     if ((count & BYTE_MASK) >= 0x21U) {
         SELF(PartyMember)->header.mode += 1;
-        SELF(PartyMember)->unk_09 = 0;
+        SELF(PartyMember)->arg.count = 0;
     }
 }
 
@@ -67,11 +67,11 @@ MATCH static void BMagic_FireWhipWaitTimer(void) {
 MATCH static void BMagic_FireWhipWaitCount(void) {
     u8 count;
 
-    count                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) >= 0x21U) {
         SELF(PartyMember)->header.mode += 1;
-        SELF(PartyMember)->unk_09 = 0;
+        SELF(PartyMember)->arg.count = 0;
     }
 }
 
@@ -80,8 +80,8 @@ MATCH static void BMagic_FireWhipLaunch(void) {
     u8  count;
     u32 slot;
 
-    count                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) < 0x20U) {
         return;
     }
@@ -97,8 +97,8 @@ MATCH static void BMagic_FireWhipLaunch(void) {
 MATCH static void BMagic_FireWhipRaysHold(void) {
     u8 count;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         SELF(PartyMember)->header.mode += 1;
         return;
@@ -114,7 +114,7 @@ MATCH static void BMagic_FireWhipCountdown(void) {
     SELF(PartyMember)->timer = count;
     if (!(count & BYTE_MASK)) {
         SELF(PartyMember)->header.mode += 1;
-        SELF(PartyMember)->unk_09 = 0x40;
+        SELF(PartyMember)->arg.count = 0x40;
     }
 }
 

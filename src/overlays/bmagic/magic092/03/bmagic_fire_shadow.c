@@ -17,8 +17,8 @@ MATCH void BMagic_FireblastDrawShadow(void) {
     g_ScratchPad.cells.halves[0] = 0x180;
     g_ScratchPadVectors[2].vx    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[2].vy    = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);
-    if (SELF(PartyMember)->unk_09 < 16) {
-        g_ScratchPad.cells.halves[7] = SELF(PartyMember)->unk_09 * 8;
+    if (SELF(PartyMember)->arg.count < 16) {
+        g_ScratchPad.cells.halves[7] = SELF(PartyMember)->arg.count * 8;
     } else {
         g_ScratchPad.cells.halves[7] = 0x80;
     }
@@ -116,7 +116,7 @@ MATCH static void BMagic_FireblastDrawGlow(void) {
 
     g_ScratchPad.cells.halves[0] = RANDOM_MASK(0xF) + 0x40;
     i                            = 0;
-    g_ScratchPad.cells.halves[7] = SELF(PartyMember)->unk_09 * 10;
+    g_ScratchPad.cells.halves[7] = SELF(PartyMember)->arg.count * 10;
     do {
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), NULL);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));

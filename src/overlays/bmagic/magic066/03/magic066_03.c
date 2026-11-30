@@ -36,7 +36,7 @@ MATCH static void BMagic_TsunamiStart(void) {
     g_GfxPalettePending                                        = 1;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 24;
+    SELF(PartyMember)->arg.count  = 24;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -46,8 +46,8 @@ MATCH static void BMagic_TsunamiRings(void) {
     u32          slot;
     PartyMember* work;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         slot                               = Battle_AllocEffect(1, 17) & BYTE_MASK;
         work                               = SELF(PartyMember);
@@ -78,7 +78,7 @@ MATCH static void BMagic_TsunamiWaveStart(void) {
     SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetY + 0x880000;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     SELF(PartyMember)->param.tick  = 0x1A;
-    SELF(PartyMember)->unk_09      = 0x10;
+    SELF(PartyMember)->arg.count   = 0x10;
     SELF(PartyMember)->work[1]     = 0;
     SELF(PartyMember)->work[2]     = 0xF0;
     SELF(PartyMember)->header.step++;
@@ -90,8 +90,8 @@ MATCH void func_801EEFF8(void) {
 
     work->pos.y.fixed += 0xFFFF4000;
 
-    timer        = work->unk_09 - 1;
-    work->unk_09 = timer;
+    timer           = work->arg.count - 1;
+    work->arg.count = timer;
     if (timer == 0) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -246,7 +246,7 @@ MATCH static void func_801EF878(void) {
     for (i = 0; i < 4; i++) {
         D_801F00B0[i] = 0;
     }
-    SELF(PartyMember)->unk_09 = 0;
+    SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -255,8 +255,8 @@ MATCH static void BMagic_TsunamiRingsGrow(void) {
     u8 timer;
 
     func_801EF984();
-    timer                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 96) {
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }
@@ -267,8 +267,8 @@ MATCH static void BMagic_TsunamiRingsEnd(void) {
     u8 timer;
 
     func_801EF984();
-    timer                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = timer;
     if ((timer & BYTE_MASK) == 128) {
         Effect_Reset();
     }
@@ -318,7 +318,7 @@ MATCH static void func_801EF984(void) {
         }
     }
     for (j = 0; j < 4; j++) {
-        if (j * 3 < SELF(PartyMember)->unk_09) {
+        if (j * 3 < SELF(PartyMember)->arg.count) {
             D_801F00B0[j]++;
         }
         if (SELF(PartyMember)->header.step == 1) {
@@ -337,7 +337,7 @@ MATCH static void BMagic_TsunamiRingDrawQuads(void) {
     s32       i;
 
     for (i = 0; i < 4; i++) {
-        if (i * 3 < SELF(PartyMember)->unk_09 && D_801F00B0[i] < 16) {
+        if (i * 3 < SELF(PartyMember)->arg.count && D_801F00B0[i] < 16) {
             poly = GFX_CURSOR(POLY_FT4);
             SetPolyFT4(poly);
             PSX_SET_SEMI_TRANSPARENT(poly);

@@ -16,7 +16,7 @@ MATCH static void BMagic_PollenStart(void) {
     SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->unk_09      = 0;
+    SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->param.tick  = 0;
     SELF(PartyMember)->header.mode += 1;
     i = 0;
@@ -43,7 +43,7 @@ MATCH static void BMagic_PollenSounds(void) {
     s32 timer;
     u8  timer_next;
 
-    timer = SELF(PartyMember)->unk_09;
+    timer = SELF(PartyMember)->arg.count;
     if (timer != 16) {
         if (timer < 17) {
             cue = 0x101;
@@ -63,8 +63,8 @@ MATCH static void BMagic_PollenSounds(void) {
     block_7:
         SND_SEQueueSelection(cue);
     }
-    timer_next                = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = timer_next;
+    timer_next                   = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = timer_next;
     if ((timer_next & BYTE_MASK) == 25) {
         SELF(PartyMember)->header.mode += 1;
     }
@@ -95,8 +95,8 @@ MATCH static void BMagic_PollenMoteStart(void) {
     PartyMember* next;
     u8           timer;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         next          = SELF(PartyMember);
         next->work[0] = D_801EFAA0[next->param.tick].x;
@@ -108,8 +108,8 @@ MATCH static void BMagic_PollenMoteStart(void) {
         if (work->param.tick == 0) {
             Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
         }
-        SELF(PartyMember)->unk_09 = 32;
-        SELF(PartyMember)->timer  = 2;
+        SELF(PartyMember)->arg.count = 32;
+        SELF(PartyMember)->timer     = 2;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -122,9 +122,9 @@ MATCH static void func_801EF138(void) {
 
     work = SELF(PartyMember);
     work->timer++;
-    work         = SELF(PartyMember);
-    count        = work->unk_09 - 1;
-    work->unk_09 = count;
+    work            = SELF(PartyMember);
+    count           = work->arg.count - 1;
+    work->arg.count = count;
     if (count == 0) {
         BATTLE_ACTIVE_WORK->param.tick--;
         Effect_Reset();
@@ -140,11 +140,11 @@ MATCH static void BMagic_PollenMoteDrawFan(void) {
 
     g_ScratchPad.cells.words[0] = SELF(PartyMember)->timer;
     if (g_Battle.action_id == 50) {
-        g_ScratchPad.cells.words[2] = SELF(PartyMember)->unk_09 * 3;
-        g_ScratchPad.cells.words[3] = SELF(PartyMember)->unk_09;
+        g_ScratchPad.cells.words[2] = SELF(PartyMember)->arg.count * 3;
+        g_ScratchPad.cells.words[3] = SELF(PartyMember)->arg.count;
     } else {
-        g_ScratchPad.cells.words[2] = SELF(PartyMember)->unk_09 * 5;
-        g_ScratchPad.cells.words[3] = SELF(PartyMember)->unk_09;
+        g_ScratchPad.cells.words[2] = SELF(PartyMember)->arg.count * 5;
+        g_ScratchPad.cells.words[3] = SELF(PartyMember)->arg.count;
     }
     for (i = 0; i < 16; i++) {
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
@@ -179,11 +179,11 @@ MATCH static void BMagic_PollenMoteDrawRing(void) {
     g_ScratchPad.cells.words[0] = SELF(PartyMember)->timer;
     g_ScratchPad.cells.words[1] = SELF(PartyMember)->timer + SELF(PartyMember)->timer / 2;
     if (g_Battle.action_id == 50) {
-        g_ScratchPad.cells.words[2] = SELF(PartyMember)->unk_09 * 4;
-        g_ScratchPad.cells.words[3] = SELF(PartyMember)->unk_09;
+        g_ScratchPad.cells.words[2] = SELF(PartyMember)->arg.count * 4;
+        g_ScratchPad.cells.words[3] = SELF(PartyMember)->arg.count;
     } else {
-        g_ScratchPad.cells.words[2] = SELF(PartyMember)->unk_09 * 6;
-        g_ScratchPad.cells.words[3] = SELF(PartyMember)->unk_09;
+        g_ScratchPad.cells.words[2] = SELF(PartyMember)->arg.count * 6;
+        g_ScratchPad.cells.words[3] = SELF(PartyMember)->arg.count;
     }
     for (i = 0; i < 16; i++) {
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
@@ -217,8 +217,8 @@ MATCH static void BMagic_PollenMoteDrawSparks(void) {
     s32     tpage;
 
     g_ScratchPad.cells.words[0] = SELF(PartyMember)->timer * 3;
-    g_ScratchPad.cells.words[2] = SELF(PartyMember)->unk_09 * 6;
-    g_ScratchPad.cells.words[3] = SELF(PartyMember)->unk_09;
+    g_ScratchPad.cells.words[2] = SELF(PartyMember)->arg.count * 6;
+    g_ScratchPad.cells.words[3] = SELF(PartyMember)->arg.count;
     for (i = 0; i < 16; i++) {
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);

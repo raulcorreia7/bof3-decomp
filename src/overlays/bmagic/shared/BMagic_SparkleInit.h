@@ -11,19 +11,19 @@ MATCH static void BMagic_SparkleInit(void) {
         g_BMagicSparkles[i].header.mode  = 0;
         g_BMagicSparkles[i].header.step  = 0;
     }
-    SELF(PartyMember)->unk_04 = EFFECT_SPARKLE_TYPE;
-    battler                   = g_Battle.selected_actor;
-    SELF(PartyMember)->facing = battler->facing;
-    SELF(PartyMember)->pos.x  = battler->pos.x;
-    SELF(PartyMember)->pos.y  = battler->pos.y;
-    SELF(PartyMember)->pos.z  = battler->pos.z;
+    SELF(PartyMember)->pick.variant = EFFECT_SPARKLE_TYPE;
+    battler                         = g_Battle.selected_actor;
+    SELF(PartyMember)->facing       = battler->facing;
+    SELF(PartyMember)->pos.x        = battler->pos.x;
+    SELF(PartyMember)->pos.y        = battler->pos.y;
+    SELF(PartyMember)->pos.z        = battler->pos.z;
     Battle_ProjectRange();
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 8;
+    SELF(PartyMember)->arg.count  = 8;
     SELF(PartyMember)->timer      = 0;
     SELF(PartyMember)->header.mode++;
 
-    for (i = 0; i < g_BMagicSparkleCounts[SELF(PartyMember)->unk_04]; i++) {
+    for (i = 0; i < g_BMagicSparkleCounts[SELF(PartyMember)->pick.variant]; i++) {
         sparkle_index = Effect_SparkleAlloc();
         if (sparkle_index != GAME_NONE) {
             owner                                       = SELF(PartyMember);
@@ -31,9 +31,9 @@ MATCH static void BMagic_SparkleInit(void) {
             g_BMagicSparkles[sparkle_index].header.step = 0;
             g_BMagicSparkles[sparkle_index].battler     = owner;
             g_BMagicSparkles[sparkle_index].unk_03      = RANDOM_MASK(3);
-            g_BMagicSparkles[sparkle_index].unk_04      = SELF(PartyMember)->unk_04;
+            g_BMagicSparkles[sparkle_index].unk_04      = SELF(PartyMember)->pick.variant;
             g_BMagicSparkles[sparkle_index].unk_07      = i;
-            g_BMagicSparkles[sparkle_index].timer_05    = g_BMagicSparkleDelays[SELF(PartyMember)->unk_04] * (i >> 2) + 1;
+            g_BMagicSparkles[sparkle_index].timer_05    = g_BMagicSparkleDelays[SELF(PartyMember)->pick.variant] * (i >> 2) + 1;
             SELF(PartyMember)->param.tick++;
         }
     }

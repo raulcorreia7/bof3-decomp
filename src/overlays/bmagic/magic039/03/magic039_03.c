@@ -11,8 +11,8 @@ MATCH static void BMagic_FocusStart(void) {
     u16* src;
 
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
-    SELF(PartyMember)->unk_04     = BMagic_FocusPickVariant();
-    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->pick.variant = BMagic_FocusPickVariant();
+    SELF(PartyMember)->param.tick   = 0;
     SELF(PartyMember)->header.mode += 1;
     slot = Battle_AllocEffect(1, 59);
     {
@@ -21,7 +21,7 @@ MATCH static void BMagic_FocusStart(void) {
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
         g_BattleEffects[slot].target.party = work;
-        g_BattleEffects[slot].unk_04       = SELF(PartyMember)->unk_04 - 2;
+        g_BattleEffects[slot].unk_04       = SELF(PartyMember)->pick.variant - 2;
     }
     SELF(PartyMember)->param.tick += 1;
     for (i = 0; i < 8; i++) {
@@ -31,7 +31,7 @@ MATCH static void BMagic_FocusStart(void) {
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 1;
         g_BattleEffects[slot].target.party = work;
-        g_BattleEffects[slot].unk_04       = SELF(PartyMember)->unk_04 - 2;
+        g_BattleEffects[slot].unk_04       = SELF(PartyMember)->pick.variant - 2;
         g_BattleEffects[slot].unk_0B       = i;
         g_BattleEffects[slot].arg.unk_09   = D_801F041C[i] + 9;
         SELF(PartyMember)->param.tick += 1;
@@ -87,7 +87,7 @@ MATCH static void func_801EF070(void) {
     SELF(PartyMember)->pos.x.fixed = src->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = src->pos.y.fixed;
     SELF(PartyMember)->pos.z       = src->pos.z;
-    SELF(PartyMember)->unk_09      = 0;
+    SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->timer       = 1;
     SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
 }
@@ -96,8 +96,8 @@ MATCH static void func_801EF070(void) {
 MATCH static void BMagic_FocusAuraGrow(void) {
     u8 timer;
 
-    timer                     = SELF(PartyMember)->unk_09 + 2;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count + 2;
+    SELF(PartyMember)->arg.count = timer;
     if ((timer & BYTE_MASK) == 16) {
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.step += 1;
@@ -109,7 +109,7 @@ MATCH static void BMagic_FocusAuraSwell(void) {
     u8            timer_next;
     PartyMember** selected;
 
-    SELF(PartyMember)->unk_09 += 1;
+    SELF(PartyMember)->arg.count += 1;
     timer_next               = SELF(PartyMember)->timer + 2;
     SELF(PartyMember)->timer = timer_next;
     if ((timer_next & BYTE_MASK) == 0x18) {
@@ -122,7 +122,7 @@ MATCH static void BMagic_FocusAuraSwell(void) {
 
 /* func_801EF1F4 */
 MATCH static void BMagic_FocusAuraBrighten(void) {
-    SELF(PartyMember)->unk_09 += 1;
+    SELF(PartyMember)->arg.count += 1;
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.r += 2;
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.g += 2;
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.b += 2;
@@ -133,7 +133,7 @@ MATCH static void BMagic_FocusAuraBrighten(void) {
 
 /* Counts the effect counter up and fades the palette row the effect claimed down to zero, then steps. */
 MATCH static void func_801EF320(void) {
-    SELF(PartyMember)->unk_09 += 1;
+    SELF(PartyMember)->arg.count += 1;
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.r -= 2;
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.g -= 2;
     g_PaletteFades[SELF(PartyMember)->param.tick].offset.b -= 2;
@@ -146,7 +146,7 @@ MATCH static void func_801EF320(void) {
 MATCH static void BMagic_FocusAuraEnd(void) {
     u8 timer_next;
 
-    SELF(PartyMember)->unk_09 += 1;
+    SELF(PartyMember)->arg.count += 1;
     timer_next               = SELF(PartyMember)->timer - 2;
     SELF(PartyMember)->timer = timer_next;
     if (!(timer_next & BYTE_MASK)) {
@@ -176,8 +176,8 @@ MATCH static void BMagic_FocusMoteStart(void) {
     u8           count;
     u8           phase;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (count == 0) {
         phase                                   = SELF(PartyMember)->param.tick;
         angle_cell                              = &g_ScratchPad.cells.halves[5];
@@ -185,7 +185,7 @@ MATCH static void BMagic_FocusMoteStart(void) {
         SELF(PartyMember)->pos.x.fixed          = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rcos((s16)(phase << 9)), 0xC000);
         (work = SELF(PartyMember))->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rsin(*angle_cell), 0xC000);
         work->pos.z.fixed                       = g_BattleEffectBattler->pos.z.fixed;
-        work->unk_09                            = 0;
+        work->arg.count                         = 0;
         SELF(PartyMember)->timer                = 4;
         SELF(PartyMember)->header.step++;
     }
@@ -195,7 +195,7 @@ MATCH static void BMagic_FocusMoteStart(void) {
 MATCH static void BMagic_FocusMoteGrow(void) {
     u8 timer;
 
-    BMAGIC_STEP_TIMER(unk_09, 16, 128);
+    BMAGIC_STEP_TIMER(arg.count, 16, 128);
 }
 
 MATCH static void Effect_CountDownTimer(void) {
@@ -208,13 +208,13 @@ MATCH static void BMagic_FocusMoteDraw(void) {
     POLY_G4* prim;
     s32      tpage;
 
-    g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_09;
+    g_ScratchPad.cells.halves[3] = SELF(PartyMember)->arg.count;
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->timer;
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[6] = SELF(PartyMember)->screen_y.value;
-    g_ScratchPad.cells.halves[0] = D_801F040C[SELF(PartyMember)->unk_04][0];
-    g_ScratchPad.cells.halves[1] = D_801F040C[SELF(PartyMember)->unk_04][1];
-    g_ScratchPad.cells.halves[2] = D_801F040C[SELF(PartyMember)->unk_04][2];
+    g_ScratchPad.cells.halves[0] = D_801F040C[SELF(PartyMember)->pick.variant][0];
+    g_ScratchPad.cells.halves[1] = D_801F040C[SELF(PartyMember)->pick.variant][1];
+    g_ScratchPad.cells.halves[2] = D_801F040C[SELF(PartyMember)->pick.variant][2];
     tpage                        = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(DR_MODE));
@@ -246,19 +246,19 @@ MATCH static void BMagic_FocusAuraDrawRing(void) {
     s32      wobble;
 
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->timer;
-    g_ScratchPad.cells.halves[5] = ((RANDOM_MASK(3) + SELF(PartyMember)->unk_09) & 0xF) * 256;
+    g_ScratchPad.cells.halves[5] = ((RANDOM_MASK(3) + SELF(PartyMember)->arg.count) & 0xF) * 256;
     g_ScratchPad.cells.halves[3] = FIXED_MUL(rsin(g_ScratchPad.cells.halves[5]) << 1, g_ScratchPad.cells.halves[4]) - g_ScratchPad.cells.halves[4] * 6;
     g_ScratchPad.cells.halves[6] = 0x80;
     wobble                       = FIXED_MUL(rsin(g_ScratchPad.cells.halves[5]) << 2, g_ScratchPad.cells.halves[4]) - 0x80;
     g_ScratchPad.cells.halves[7] = g_ScratchPad.cells.halves[4] * 8 - wobble;
-    if (SELF(PartyMember)->unk_09 < 16) {
-        g_ScratchPad.cells.halves[0] = D_801F0414[SELF(PartyMember)->unk_04][0] * SELF(PartyMember)->unk_09;
-        g_ScratchPad.cells.halves[1] = D_801F0414[SELF(PartyMember)->unk_04][1] * SELF(PartyMember)->unk_09;
-        g_ScratchPad.cells.halves[2] = D_801F0414[SELF(PartyMember)->unk_04][2] * SELF(PartyMember)->unk_09;
+    if (SELF(PartyMember)->arg.count < 16) {
+        g_ScratchPad.cells.halves[0] = D_801F0414[SELF(PartyMember)->pick.variant][0] * SELF(PartyMember)->arg.count;
+        g_ScratchPad.cells.halves[1] = D_801F0414[SELF(PartyMember)->pick.variant][1] * SELF(PartyMember)->arg.count;
+        g_ScratchPad.cells.halves[2] = D_801F0414[SELF(PartyMember)->pick.variant][2] * SELF(PartyMember)->arg.count;
     } else {
-        g_ScratchPad.cells.halves[0] = D_801F0414[SELF(PartyMember)->unk_04][0] * 16;
-        g_ScratchPad.cells.halves[1] = D_801F0414[SELF(PartyMember)->unk_04][1] * 16;
-        g_ScratchPad.cells.halves[2] = D_801F0414[SELF(PartyMember)->unk_04][2] * 16;
+        g_ScratchPad.cells.halves[0] = D_801F0414[SELF(PartyMember)->pick.variant][0] * 16;
+        g_ScratchPad.cells.halves[1] = D_801F0414[SELF(PartyMember)->pick.variant][1] * 16;
+        g_ScratchPad.cells.halves[2] = D_801F0414[SELF(PartyMember)->pick.variant][2] * 16;
     }
     setVector(&g_ScratchPadVectors[1], FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[7]), FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[3]);
     g_ScratchPadVectors[3].vx = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[6]);
@@ -266,7 +266,7 @@ MATCH static void BMagic_FocusAuraDrawRing(void) {
     g_ScratchPadVectors[2].vz = 0;
     g_ScratchPadVectors[3].vz = 0;
     for (i = 1; i <= 64; i++) {
-        g_ScratchPad.cells.halves[5] = ((RANDOM_MASK(3) + i + SELF(PartyMember)->unk_09) & 0xF) * 256;
+        g_ScratchPad.cells.halves[5] = ((RANDOM_MASK(3) + i + SELF(PartyMember)->arg.count) & 0xF) * 256;
         g_ScratchPad.cells.halves[3] = FIXED_MUL(rsin(g_ScratchPad.cells.halves[5]) << 1, g_ScratchPad.cells.halves[4]) - g_ScratchPad.cells.halves[4] * 6;
         wobble                       = FIXED_MUL(rsin(g_ScratchPad.cells.halves[5]) << 2, g_ScratchPad.cells.halves[4]) - 0x80;
         g_ScratchPad.cells.halves[7] = g_ScratchPad.cells.halves[4] * 8 - wobble;
@@ -308,14 +308,14 @@ MATCH static void BMagic_FocusAuraDrawDisc(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
     g_ScratchPad.cells.halves[3] = 0x88;
-    if (SELF(PartyMember)->unk_09 < 16) {
-        g_ScratchPad.cells.halves[0] = D_801F0404[SELF(PartyMember)->unk_04][0] * SELF(PartyMember)->unk_09;
-        g_ScratchPad.cells.halves[1] = D_801F0404[SELF(PartyMember)->unk_04][1] * SELF(PartyMember)->unk_09;
-        g_ScratchPad.cells.halves[2] = D_801F0404[SELF(PartyMember)->unk_04][2] * SELF(PartyMember)->unk_09;
+    if (SELF(PartyMember)->arg.count < 16) {
+        g_ScratchPad.cells.halves[0] = D_801F0404[SELF(PartyMember)->pick.variant][0] * SELF(PartyMember)->arg.count;
+        g_ScratchPad.cells.halves[1] = D_801F0404[SELF(PartyMember)->pick.variant][1] * SELF(PartyMember)->arg.count;
+        g_ScratchPad.cells.halves[2] = D_801F0404[SELF(PartyMember)->pick.variant][2] * SELF(PartyMember)->arg.count;
     } else {
-        g_ScratchPad.cells.halves[0] = D_801F0404[SELF(PartyMember)->unk_04][0] * 16;
-        g_ScratchPad.cells.halves[1] = D_801F0404[SELF(PartyMember)->unk_04][1] * 16;
-        g_ScratchPad.cells.halves[2] = D_801F0404[SELF(PartyMember)->unk_04][2] * 16;
+        g_ScratchPad.cells.halves[0] = D_801F0404[SELF(PartyMember)->pick.variant][0] * 16;
+        g_ScratchPad.cells.halves[1] = D_801F0404[SELF(PartyMember)->pick.variant][1] * 16;
+        g_ScratchPad.cells.halves[2] = D_801F0404[SELF(PartyMember)->pick.variant][2] * 16;
     }
     setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[3]), FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[3]), 0);
     g_ScratchPadVectors[1].vz = 0;

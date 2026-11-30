@@ -24,7 +24,7 @@ MATCH static void Boss_RunStep(void) {
 #include "game/enemy.h"
 
 MATCH static void func_800C18E4(void) {
-    SELF(PartyMember)->unk_09 = ENCOUNTER_ENEMIES[g_BattleCurrentEnemy->type].unk_84[2];
+    SELF(PartyMember)->arg.work = ENCOUNTER_ENEMIES[g_BattleCurrentEnemy->type].unk_84[2];
     Battle_RequestEnemyScript(2);
     SELF(PartyMember)->header.step++;
 }
@@ -33,8 +33,8 @@ MATCH void func_800C1950(void) {
     u8 timer;
     u8 index;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (!timer) {
         Battle_PlayEnemySE(*g_BattleCurrentEnemy->unk_E8);
     }
@@ -134,7 +134,7 @@ MATCH static void func_800C1C9C(void) {
     COORD_INT(party->pos.z)            = COORD_INT(battler->pos.z) + 0x1000;
     party->work[5]                     = -0x20;
     party->work[2]                     = 0;
-    party->unk_09                      = 6;
+    party->arg.count                   = 6;
     slot                               = Battle_AllocEffect(3, 2) & BYTE_MASK;
     g_BattleEffects[slot].header.mode  = 1;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
@@ -150,8 +150,8 @@ MATCH static void func_800C1D90(void) {
         SELF(PartyMember)->work[2]          = 0;
         SELF(PartyMember)->work[5]          = 0x40;
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_ENEMY, 0));
-        if (SELF(PartyMember)->unk_09 != 0) {
-            SELF(PartyMember)->unk_09--;
+        if (SELF(PartyMember)->arg.count != 0) {
+            SELF(PartyMember)->arg.count--;
             SELF(PartyMember)->header.step += 1;
         } else {
             SELF(PartyMember)->header.step += 2;

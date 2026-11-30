@@ -34,7 +34,7 @@ MATCH static void BMagic_QuakeStart(void) {
     D_801F0CC4                    = g_AreaTargetCellX + D_801F0C94[offset];
     D_801F0CC8                    = g_AreaTargetCellY + D_801F0C94[offset + 1];
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->arg.count  = 0;
     for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
         if (g_Game.members[i].header.flags) {
             D_801F0ECC[i] = COORD_INT(g_Game.members[i].pos.z) - Area_HeightSample(g_BattleEffects[i].pos.x.fixed, g_BattleEffects[i].pos.y.fixed);
@@ -113,14 +113,14 @@ MATCH static void BMagic_QuakeRumble(void) {
     PartyMember* work;
     u8           tick;
 
-    work         = SELF(PartyMember);
-    tick         = work->unk_09 + EFFECT_TICK_INCREMENT;
-    work->unk_09 = tick;
+    work            = SELF(PartyMember);
+    tick            = work->arg.count + EFFECT_TICK_INCREMENT;
+    work->arg.count = tick;
     if (tick >= EFFECT_TICK_LIMIT) {
-        SELF(PartyMember)->unk_09 = 0;
+        SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->header.mode += 1;
     }
-    g_AreaCameraOffsetY      = (((g_FrameCount & 0x1) * 2) - 1) * (SELF(PartyMember)->unk_09 >> 1);
+    g_AreaCameraOffsetY      = (((g_FrameCount & 0x1) * 2) - 1) * (SELF(PartyMember)->arg.count >> 1);
     g_AreaCameraRefreshCount = 2;
 }
 
@@ -133,8 +133,8 @@ MATCH static void BMagic_QuakeHeave(void) {
     s32 fall;
 
     for (i = 0; i < 16; i++) {
-        rise = (rsin(((SELF(PartyMember)->unk_09 << 7) + (i << 8)) & ANGLE_MASK) >> 8) - (rsin((((SELF(PartyMember)->unk_09 - 1) << 7) + (i << 8)) & ANGLE_MASK) >> 8);
-        fall = (rsin(((SELF(PartyMember)->unk_09 << 7) + ((i + 1) << 8)) & ANGLE_MASK) >> 8) - (rsin((((SELF(PartyMember)->unk_09 - 1) << 7) + ((i + 1) << 8)) & ANGLE_MASK) >> 8);
+        rise = (rsin(((SELF(PartyMember)->arg.count << 7) + (i << 8)) & ANGLE_MASK) >> 8) - (rsin((((SELF(PartyMember)->arg.count - 1) << 7) + (i << 8)) & ANGLE_MASK) >> 8);
+        fall = (rsin(((SELF(PartyMember)->arg.count << 7) + ((i + 1) << 8)) & ANGLE_MASK) >> 8) - (rsin((((SELF(PartyMember)->arg.count - 1) << 7) + ((i + 1) << 8)) & ANGLE_MASK) >> 8);
         if (i == 0) {
             rise = 0;
         }
@@ -197,7 +197,7 @@ MATCH static void BMagic_QuakeHeave(void) {
     }
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraOffsetY      = (((g_FrameCount & 1) * 2) - 1) * 8;
-    SELF(PartyMember)->unk_09++;
+    SELF(PartyMember)->arg.count++;
     for (i = 0; i < 16; i++) {
         for (j = 0; j < 14; j++) {
             if (D_801F0CCC[i][j] != 0) {
@@ -205,7 +205,7 @@ MATCH static void BMagic_QuakeHeave(void) {
             }
         }
     }
-    if (SELF(PartyMember)->unk_09 >= 0x5B) {
+    if (SELF(PartyMember)->arg.count >= 0x5B) {
         SELF(PartyMember)->header.mode++;
     }
 }

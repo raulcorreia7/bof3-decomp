@@ -26,7 +26,7 @@ MATCH static void BMagic_TemptationInit(void) {
     BMAGIC_CLEAR_EFFECTS(i);
     Battle_CenterCamera();
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 24;
+    SELF(PartyMember)->arg.count  = 24;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_TEMPTATION) & BYTE_MASK;
     work                               = SELF(PartyMember);
@@ -53,8 +53,8 @@ MATCH static void BMagic_TemptationSpawnActors(void) {
     u8           slot;
     PartyMember* work;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (count == 0) {
         i = 0;
         do {
@@ -185,7 +185,7 @@ MATCH static void BMagic_TemptationFlashStart(void) {
         SELF(PartyMember)->unk_29 = 3;
     }
     SELF(PartyMember)->param.tick = 1;
-    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->timer      = 0;
     SELF(PartyMember)->header.step += 1;
 }
@@ -216,8 +216,8 @@ MATCH static void BMagic_TemptationFlashWait(void) {
 MATCH static void BMagic_TemptationFlashEnd(void) {
     s32 i;
 
-    if (SELF(PartyMember)->unk_09 != 0) {
-        SELF(PartyMember)->unk_09 -= 2;
+    if (SELF(PartyMember)->arg.count != 0) {
+        SELF(PartyMember)->arg.count -= 2;
     }
     if (--SELF(PartyMember)->timer == 0) {
         BMAGIC_MARK_SELECTED_SIDE(4);
@@ -237,10 +237,10 @@ MATCH static void BMagic_TemptationDrawGlow(s32 x, s32 y, s32 radius, s32 color)
     GFX_ADD_DITHERED_DRAW_MODE((u8)SELF(PartyMember)->unk_29, tpage);
     D_1F800000_WORD[0] = (s16)radius;
     D_1F800000_WORD[1] = (s16)radius + (s16)radius / 2;
-    D_1F800000_WORD[3] = SELF(PartyMember)->unk_09 * 4;
-    D_1F800000_WORD[4] = g_BMagicTemptationGlowColors[color & BYTE_MASK].r * SELF(PartyMember)->unk_09;
-    D_1F800000_WORD[5] = g_BMagicTemptationGlowColors[color & BYTE_MASK].g * SELF(PartyMember)->unk_09;
-    D_1F800000_WORD[6] = g_BMagicTemptationGlowColors[color & BYTE_MASK].b * SELF(PartyMember)->unk_09;
+    D_1F800000_WORD[3] = SELF(PartyMember)->arg.count * 4;
+    D_1F800000_WORD[4] = g_BMagicTemptationGlowColors[color & BYTE_MASK].r * SELF(PartyMember)->arg.count;
+    D_1F800000_WORD[5] = g_BMagicTemptationGlowColors[color & BYTE_MASK].g * SELF(PartyMember)->arg.count;
+    D_1F800000_WORD[6] = g_BMagicTemptationGlowColors[color & BYTE_MASK].b * SELF(PartyMember)->arg.count;
     for (i = 0; (u32)(i & BYTE_MASK) < 32; i++) {
         prim = GFX_BeginPolyG3(1);
         setXY3(prim, x, y, x + FIXED_MUL(rsin((i & BYTE_MASK) << 7), D_1F800000_WORD[0]), y + FIXED_MUL(rcos((i & BYTE_MASK) << 7), D_1F800000_WORD[0]),
@@ -305,8 +305,8 @@ MATCH static void BMagic_TemptationActorPlace(void) {
     PartyMember* task;
     u8           timer;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
         caster                     = g_BattleActiveActor;
         SELF(PartyMember)->facing  = caster->facing;
@@ -341,9 +341,9 @@ MATCH static void BMagic_TemptationActorPlace(void) {
         SELF(PartyMember)->unk_2C.value = 0;
         SELF(PartyMember)->unk_2B       = 1;
         Script_Select(0);
-        task          = SELF(PartyMember);
-        task->unk_09  = 16;
-        task->work[0] = 12;
+        task            = SELF(PartyMember);
+        task->arg.count = 16;
+        task->work[0]   = 12;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -374,7 +374,7 @@ MATCH static void BMagic_TemptationActorEnd(void) {
     SELF(PartyMember)->scale.y += 0x800;
     SELF(PartyMember)->pos.x.fixed += rsin(SELF(PartyMember)->work[2]) << 2;
     SELF(PartyMember)->pos.y.fixed += rcos(SELF(PartyMember)->work[2]) << 2;
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         g_BattleEffectBattler->param.tick--;
         Actor_Clear();
     }

@@ -18,8 +18,8 @@ MATCH static void func_801EFF88(void) {
 MATCH static void func_801F0030(void) {
     u8 count;
 
-    count                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) == 0x10) {
         g_BattleEffectBattler->param.tick = 1;
         SELF(PartyMember)->header.step += 1;
@@ -48,7 +48,7 @@ MATCH static void func_801F012C(void) {
     tile->y0     = 0;
     tile->x0     = 0;
     tile->h      = SCREEN_HEIGHT;
-    SCREEN_SHADE = SELF(PartyMember)->unk_09;
+    SCREEN_SHADE = SELF(PartyMember)->arg.count;
     setRGB0(tile, SCREEN_SHADE, SCREEN_SHADE, SCREEN_SHADE);
     GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(TILE));
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256));
@@ -63,7 +63,7 @@ MATCH static void func_801F0254(void) {
 
 MATCH static void func_801F02CC(void) {
     if (g_BattleEffectBattler->param.tick == 1) {
-        SELF(PartyMember)->unk_09 = 0;
+        SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -71,8 +71,8 @@ MATCH static void func_801F02CC(void) {
 MATCH static void func_801F031C(void) {
     u8 count;
 
-    count                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) == 0x1E) {
         g_BattleEffectBattler->param.tick = 2;
         SELF(PartyMember)->header.step += 1;
@@ -88,8 +88,8 @@ MATCH static void func_801F037C(void) {
 MATCH static void func_801F03BC(void) {
     PartyMember* active;
 
-    SELF(PartyMember)->unk_09 = SELF(PartyMember)->unk_09 - 2;
-    if (SELF(PartyMember)->unk_09 == 0) {
+    SELF(PartyMember)->arg.count = SELF(PartyMember)->arg.count - 2;
+    if (SELF(PartyMember)->arg.count == 0) {
         active             = BATTLE_ACTIVE_WORK;
         active->param.tick = active->param.tick - 1;
         Effect_Reset();
@@ -103,20 +103,20 @@ MATCH static void func_801F0428(void) {
 
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256));
     prim                        = GFX_BeginPolyG4(1);
-    g_ScratchPad.cells.words[0] = SELF(PartyMember)->unk_09 * 3 + 18;
-    g_ScratchPad.cells.words[2] = ((SELF(PartyMember)->unk_09 + 6) & 0x1F) << 7;
+    g_ScratchPad.cells.words[0] = SELF(PartyMember)->arg.count * 3 + 18;
+    g_ScratchPad.cells.words[2] = ((SELF(PartyMember)->arg.count + 6) & 0x1F) << 7;
     setXY0(prim, FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_WIDTH,
            FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_HEIGHT);
-    g_ScratchPad.cells.words[2] = ((SELF(PartyMember)->unk_09 + 14) & 0x1F) << 7;
+    g_ScratchPad.cells.words[2] = ((SELF(PartyMember)->arg.count + 14) & 0x1F) << 7;
     prim->x1                    = FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_WIDTH;
     prim->y1                    = FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_HEIGHT;
-    g_ScratchPad.cells.words[2] = ((SELF(PartyMember)->unk_09 + 30) & 0x1F) << 7;
+    g_ScratchPad.cells.words[2] = ((SELF(PartyMember)->arg.count + 30) & 0x1F) << 7;
     prim->x2                    = FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_WIDTH;
     prim->y2                    = FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_HEIGHT;
-    g_ScratchPad.cells.words[2] = ((SELF(PartyMember)->unk_09 + 22) & 0x1F) << 7;
+    g_ScratchPad.cells.words[2] = ((SELF(PartyMember)->arg.count + 22) & 0x1F) << 7;
     prim->x3                    = FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_WIDTH;
     prim->y3                    = FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_HEIGHT;
-    shade                       = SELF(PartyMember)->unk_09 / 3;
+    shade                       = SELF(PartyMember)->arg.count / 3;
     g_ScratchPad.cells.words[1] = shade * 6;
     GFX_SET_RGB_ALL(prim, g_ScratchPad.cells.words[1], g_ScratchPad.cells.words[1], g_ScratchPad.cells.words[1]);
     GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_G4));
@@ -134,7 +134,7 @@ MATCH static void func_801F082C(void) {
     actor = &g_Battle.selected_actor;
     GFX_PaletteFreeFadeTarget(*actor);
     SELF(PartyMember)->param.tick = GFX_PaletteAllocFade(*actor, 0, 0, 0, 1);
-    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->header.step += 1;
 }
 

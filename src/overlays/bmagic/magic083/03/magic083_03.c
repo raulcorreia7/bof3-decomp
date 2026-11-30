@@ -19,8 +19,8 @@ MATCH static void func_801EED04(void) {
 
     count = 0;
     BMAGIC_CLEAR_EFFECTS(i);
-    SELF(PartyMember)->unk_04     = BMagic_ShieldVariant();
-    SELF(PartyMember)->param.tick = 0;
+    SELF(PartyMember)->pick.variant = BMagic_ShieldVariant();
+    SELF(PartyMember)->param.tick   = 0;
     SELF(PartyMember)->header.mode++;
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
         for (i = 0; i < 8; i++) {
@@ -31,7 +31,7 @@ MATCH static void func_801EED04(void) {
                 g_BattleEffects[slot].header.mode  = 0;
                 g_BattleEffects[slot].unk_03       = i;
                 g_BattleEffects[slot].target.party = owner;
-                g_BattleEffects[slot].unk_04       = SELF(PartyMember)->unk_04;
+                g_BattleEffects[slot].unk_04       = SELF(PartyMember)->pick.variant;
                 g_BattleEffects[slot].unk_0B       = count;
                 g_BattleEffects[slot].arg.unk_09   = (count * 16) + 1;
                 g_BattleEffects[slot].pos.x.fixed  = g_BattleEnemyBattlers[i].pos.x.fixed;
@@ -49,7 +49,7 @@ MATCH static void func_801EED04(void) {
                 g_BattleEffects[slot].header.mode  = 0;
                 g_BattleEffects[slot].unk_03       = i;
                 g_BattleEffects[slot].target.party = owner;
-                g_BattleEffects[slot].unk_04       = SELF(PartyMember)->unk_04;
+                g_BattleEffects[slot].unk_04       = SELF(PartyMember)->pick.variant;
                 g_BattleEffects[slot].unk_0B       = count;
                 g_BattleEffects[slot].arg.unk_09   = (count * 16) + 1;
                 g_BattleEffects[slot].pos.x.fixed  = g_Game.members[i].pos.x.fixed;
@@ -99,17 +99,17 @@ MATCH static void BMagic_ShieldBattlerStart(void) {
     void* battler;
     u8    count;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (count == 0) {
         if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
-            battler = &g_BattleEnemyBattlers[SELF(PartyMember)->unk_03];
+            battler = &g_BattleEnemyBattlers[SELF(PartyMember)->sub.battler];
         } else {
-            battler = &g_Game.members[SELF(PartyMember)->unk_03];
+            battler = &g_Game.members[SELF(PartyMember)->sub.battler];
         }
         GFX_PaletteFreeFadeTarget(battler);
-        SELF(PartyMember)->timer  = GFX_PaletteAllocFade(battler, 0, 0, 0, 1);
-        SELF(PartyMember)->unk_09 = 0;
+        SELF(PartyMember)->timer     = GFX_PaletteAllocFade(battler, 0, 0, 0, 1);
+        SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -126,7 +126,7 @@ MATCH static void BMagic_ShieldBattlerGlow(void) {
         g_PaletteFades[SELF(PartyMember)->timer].offset.g++;
         g_PaletteFades[SELF(PartyMember)->timer].offset.b++;
     }
-    if (++SELF(PartyMember)->unk_09 == 16) {
+    if (++SELF(PartyMember)->arg.count == 16) {
         base                          = SELF(PartyMember)->param.tick;
         SELF(PartyMember)->param.tick = 0;
         for (i = 0; i < 3; i++) {
@@ -137,7 +137,7 @@ MATCH static void BMagic_ShieldBattlerGlow(void) {
                 BMAGIC_EFFECT_SLOTS[slot].header.step  = 0;
                 BMAGIC_EFFECT_SLOTS[slot].unk_03       = base + (i << 4);
                 BMAGIC_EFFECT_SLOTS[slot].target.party = owner;
-                BMAGIC_EFFECT_SLOTS[slot].unk_04       = SELF(PartyMember)->unk_04;
+                BMAGIC_EFFECT_SLOTS[slot].unk_04       = SELF(PartyMember)->pick.variant;
                 BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i * 10;
                 BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = i * 8 + 1;
                 BMAGIC_EFFECT_SLOTS[slot].unk_0A       = 1;
@@ -156,10 +156,10 @@ MATCH static void BMagic_ShieldBattlerRestore(void) {
     u8           slot;
 
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
-        slot    = SELF(PartyMember)->unk_03 + 3;
-        battler = (PartyMember*)&g_BattleEnemyBattlers[SELF(PartyMember)->unk_03];
+        slot    = SELF(PartyMember)->sub.battler + 3;
+        battler = (PartyMember*)&g_BattleEnemyBattlers[SELF(PartyMember)->sub.battler];
     } else {
-        slot    = SELF(PartyMember)->unk_03;
+        slot    = SELF(PartyMember)->sub.battler;
         battler = &g_Game.members[slot];
     }
     if (g_PaletteFades[SELF(PartyMember)->timer].offset.r != 0) {
@@ -167,10 +167,10 @@ MATCH static void BMagic_ShieldBattlerRestore(void) {
         g_PaletteFades[SELF(PartyMember)->timer].offset.g--;
         g_PaletteFades[SELF(PartyMember)->timer].offset.b--;
     }
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         GFX_PaletteFreeFadeTarget(battler);
         Battle_FadePoisonedBattler(slot);
-        func_800AEEC8(SELF(PartyMember)->unk_04, SELF(PartyMember)->unk_03);
+        func_800AEEC8(SELF(PartyMember)->pick.variant, SELF(PartyMember)->sub.battler);
         SELF(PartyMember)->param.tick++;
         SELF(PartyMember)->header.step++;
     }

@@ -278,12 +278,12 @@ MATCH void func_801F3868(void) {
                 saved->param.unk_0B |= BIT(index);
                 g_AreaWalkFlags |= BIT(index);
                 g_GameState->u.field.counter.unsigned_value = 2;
-                SELF(PartyMember)->unk_09                   = 0;
+                SELF(PartyMember)->arg.count                = 0;
                 SELF(PartyMember)->facing                   = D_801F4188[bounds].unk_04;
                 Script_Request(SELF(PartyMember)->facing);
                 goto next_record;
             }
-            if (SELF(PartyMember)->unk_09 == 0) {
+            if (SELF(PartyMember)->arg.count == 0) {
                 func_801C2538();
                 if (index == 0) {
                     func_801C2710();
@@ -291,15 +291,15 @@ MATCH void func_801F3868(void) {
             } else {
                 type = D_801F4188[bounds].unk_04;
                 if (SELF(PartyMember)->facing != type) {
-                    SELF(PartyMember)->facing  = type;
-                    SELF(PartyMember)->work[0] = -SELF(PartyMember)->work[0];
-                    SELF(PartyMember)->work[1] = -SELF(PartyMember)->work[1];
-                    SELF(PartyMember)->work[2] = -SELF(PartyMember)->work[2];
-                    SELF(PartyMember)->unk_09  = 8 - SELF(PartyMember)->unk_09;
+                    SELF(PartyMember)->facing    = type;
+                    SELF(PartyMember)->work[0]   = -SELF(PartyMember)->work[0];
+                    SELF(PartyMember)->work[1]   = -SELF(PartyMember)->work[1];
+                    SELF(PartyMember)->work[2]   = -SELF(PartyMember)->work[2];
+                    SELF(PartyMember)->arg.count = 8 - SELF(PartyMember)->arg.count;
                 }
             }
             func_801B0DFC();
-            SELF(PartyMember)->unk_09--;
+            SELF(PartyMember)->arg.count--;
             Script_AnimStepLoop();
             g_GameFlags |= 0x2000;
         next_record:

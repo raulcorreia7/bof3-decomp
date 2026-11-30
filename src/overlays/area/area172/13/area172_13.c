@@ -63,8 +63,8 @@ MATCH void func_801F2D48(void) {
 MATCH void Area_TeepoFlashOut(void) {
     PartyMember* work;
 
-    work         = SELF(Actor);
-    work->unk_09 = work->unk_09 - 1;
+    work            = SELF(Actor);
+    work->arg.count = work->arg.count - 1;
     if (SELF(Actor)->timer == 0) {
         Actor_Clear();
     }

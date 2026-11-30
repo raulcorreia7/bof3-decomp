@@ -34,7 +34,7 @@ MATCH static void func_801EED8C(void) {
     MEM(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW)) = MEM(u16, AREA_PALETTE_ARENA_ROW(AREA_PALETTE_BATL_OVR_ROW));
     g_GfxPalettePending                                          = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
-    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.mode += 1;
 }
@@ -46,7 +46,7 @@ MATCH static void BMagic_BenedictionSpawn(void) {
     u32          slot;
     PartyMember* work;
 
-    if (++SELF(PartyMember)->unk_09 == 16) {
+    if (++SELF(PartyMember)->arg.count == 16) {
         if (g_Battle.target_selector & BATTLE_TARGET_PARTY_SIDE) {
             i = 0;
             if (g_Battle.party_count != 0) {
@@ -70,8 +70,8 @@ MATCH static void func_801EEFE0(void) {
     u8 timer;
 
     if (SELF(PartyMember)->param.tick == 0) {
-        timer                     = SELF(PartyMember)->unk_09 - 1;
-        SELF(PartyMember)->unk_09 = timer;
+        timer                        = SELF(PartyMember)->arg.count - 1;
+        SELF(PartyMember)->arg.count = timer;
         if (!(timer & BYTE_MASK)) {
             SELF(PartyMember)->header.mode += 1;
         }
@@ -93,7 +93,7 @@ MATCH static void BMagic_BenedictionDrawHalo(void) {
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 1, sizeof(DR_MODE));
     shade  = &D_1F800006;
     prim   = GFX_CURSOR(POLY_FT4);
-    *shade = SELF(PartyMember)->unk_09 * 8;
+    *shade = SELF(PartyMember)->arg.count * 8;
     x      = SELF(PartyMember)->screen_x.value;
     y      = SELF(PartyMember)->screen_y.value;
     SetPolyFT4(prim);
@@ -124,14 +124,14 @@ MATCH static void BMagic_BenedictionChildStart(void) {
     PartyMember* actor;
     PartyMember* work;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (count == 0) {
-        actor                     = &g_Game.members[SELF(PartyMember)->unk_04];
+        actor                     = &g_Game.members[SELF(PartyMember)->pick.battler];
         SELF(PartyMember)->facing = actor->facing;
         WorldPos_Copy(&SELF(PartyMember)->pos, &actor->pos);
         SELF(PartyMember)->param.tick = 0;
-        SELF(PartyMember)->unk_09     = 8;
+        SELF(PartyMember)->arg.count  = 8;
         SELF(PartyMember)->timer      = 0;
         SELF(PartyMember)->header.step += 1;
         i = 0;
@@ -155,14 +155,14 @@ MATCH static void func_801EF444(void) {
     u8           timer;
     PartyMember* work;
 
-    work         = SELF(PartyMember);
-    timer        = work->unk_09 - 1;
-    work->unk_09 = timer;
-    battler      = &g_Game.members[work->unk_04];
+    work            = SELF(PartyMember);
+    timer           = work->arg.count - 1;
+    work->arg.count = timer;
+    battler         = &g_Game.members[work->pick.battler];
     if (!(timer & BYTE_MASK)) {
         GFX_PaletteFreeFadeTarget(battler);
-        SELF(PartyMember)->timer  = GFX_PaletteAllocFade(battler, 0, 0, 0, 1);
-        SELF(PartyMember)->unk_09 = 8;
+        SELF(PartyMember)->timer     = GFX_PaletteAllocFade(battler, 0, 0, 0, 1);
+        SELF(PartyMember)->arg.count = 8;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -173,9 +173,9 @@ MATCH static void func_801EF4FC(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r++;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g++;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b++;
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         cue = EMI_SE_ID(SND_BANK_COMMON, 0x02);
-        if (SELF(PartyMember)->unk_04 & 0x1) {
+        if (SELF(PartyMember)->pick.battler & 0x1) {
             cue = EMI_SE_ID(SND_BANK_COMMON, 0x01);
         }
         SND_SEQueueSelection(cue);
@@ -192,16 +192,16 @@ MATCH static void BMagic_BenedictionChildFade(void) {
     u8           unk04;
     PartyMember* battler;
 
-    unk04 = SELF(PartyMember)->unk_04;
+    unk04 = SELF(PartyMember)->pick.battler;
     g_PaletteFades[SELF(PartyMember)->timer].offset.r--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b--;
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
-    battler                   = &g_Game.members[unk04];
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
+    battler                      = &g_Game.members[unk04];
     if (!(count & BYTE_MASK)) {
         GFX_PaletteFreeFadeTarget(battler);
-        Battle_FadePoisonedBattler(SELF(PartyMember)->unk_04);
+        Battle_FadePoisonedBattler(SELF(PartyMember)->pick.battler);
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -209,8 +209,8 @@ MATCH static void BMagic_BenedictionChildFade(void) {
 MATCH static void func_801EF7D0(void) {
     if (SELF(PartyMember)->param.tick == 0) {
         BATTLE_ACTIVE_WORK->param.tick -= 1;
-        if (Battle_SlotIsBlocked(SELF(PartyMember)->unk_04) & BYTE_MASK) {
-            Battle_MarkDamaged(SELF(PartyMember)->unk_04);
+        if (Battle_SlotIsBlocked(SELF(PartyMember)->pick.battler) & BYTE_MASK) {
+            Battle_MarkDamaged(SELF(PartyMember)->pick.battler);
         }
         Effect_Reset();
     }
@@ -229,8 +229,8 @@ MATCH static void BMagic_BenedictionMoteLaunch(void) {
     s16* angle_cell;
     u8   count;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (count == 0) {
         SELF(PartyMember)->work[0]     = 8;
         angle_cell                     = &D_1F800004;
@@ -245,7 +245,7 @@ MATCH static void BMagic_BenedictionMoteLaunch(void) {
         SELF(PartyMember)->unk_5D      = (RANDOM_MASK(7)) + 6;
         SELF(PartyMember)->unk_5E      = (RANDOM_MASK(7)) + 6;
         SELF(PartyMember)->unk_5F      = (RANDOM_MASK(7)) + 6;
-        SELF(PartyMember)->unk_09      = 0;
+        SELF(PartyMember)->arg.count   = 0;
         SELF(PartyMember)->timer       = 16;
         SELF(PartyMember)->header.step++;
     }

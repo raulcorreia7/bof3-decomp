@@ -58,15 +58,15 @@ MATCH static void BMagic_MagmaBreathSpawn(void) {
             SELF(PartyMember)->param.tick++;
         }
     }
-    SELF(PartyMember)->unk_09 = 8;
+    SELF(PartyMember)->arg.count = 8;
     SELF(PartyMember)->header.mode++;
 }
 
 MATCH static void func_801EEF54(void) {
     u8 timer;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
@@ -98,8 +98,8 @@ MATCH static void BMagic_MagmaBreathRecordLaunch(void) {
     PartyMember* cell;
     u8           timer;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         cell                       = g_BattleActiveActor;
         SELF(PartyMember)->facing  = cell->facing;
@@ -131,9 +131,9 @@ MATCH static void BMagic_MagmaBreathRecordLaunch(void) {
         SELF(PartyMember)->unk_2C.value = 0;
         SELF(PartyMember)->unk_2B       = 0;
         Script_Select(0);
-        SELF(PartyMember)->work[3] = ratan2(SELF(PartyMember)->work[0] - SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->work[1] - SELF(PartyMember)->pos.y.fixed);
-        SELF(PartyMember)->unk_09  = 3;
-        SELF(PartyMember)->timer   = 4;
+        SELF(PartyMember)->work[3]   = ratan2(SELF(PartyMember)->work[0] - SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->work[1] - SELF(PartyMember)->pos.y.fixed);
+        SELF(PartyMember)->arg.count = 3;
+        SELF(PartyMember)->timer     = 4;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -147,9 +147,9 @@ MATCH static void BMagic_MagmaBreathRecordFly(void) {
     s32 diff;
     u8  count;
 
-    count = SELF(PartyMember)->unk_09;
+    count = SELF(PartyMember)->arg.count;
     if (count != 0) {
-        SELF(PartyMember)->unk_09 = count - 1;
+        SELF(PartyMember)->arg.count = count - 1;
         Script_AnimStepLoop();
     }
     x                          = SELF(PartyMember)->work[0];
@@ -187,8 +187,8 @@ MATCH static void BMagic_MagmaBreathRecordLand(void) {
     SELF(PartyMember)->unk_27 = 0x1A;
     SELF(PartyMember)->unk_2B = 1;
     Script_Select(1);
-    SELF(PartyMember)->unk_09 = 0xE;
-    SELF(PartyMember)->timer  = 12;
+    SELF(PartyMember)->arg.count = 0xE;
+    SELF(PartyMember)->timer     = 12;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -201,8 +201,8 @@ MATCH static void func_801EF5DC(void) {
     if (timer_next != 0) {
         SELF(PartyMember)->timer = timer_next - 1;
     }
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         g_BattleEffectBattler->param.tick -= 1;
         Actor_Clear();

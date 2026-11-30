@@ -73,16 +73,16 @@ MATCH static void func_800C1A8C(void) {
     u8 type;
 
     Boss_StartEffectAction(4, 2, 2);
-    type                      = g_BattleCurrentEnemy->type;
-    SELF(PartyMember)->unk_09 = MEM_PTR(u8, 0x800E40CEu)[type * 0x88u];
+    type                        = g_BattleCurrentEnemy->type;
+    SELF(PartyMember)->arg.work = MEM_PTR(u8, 0x800E40CEu)[type * 0x88u];
     SELF(PartyMember)->header.step += 1;
 }
 
 MATCH static void func_800C1B08(void) {
     u8 timer;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         Battle_PlayEnemySE(*g_BattleCurrentEnemy->unk_E8);
     }
@@ -125,7 +125,7 @@ MATCH static void Boss_StartDeath(void) {
     SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
     ACTOR_SET_MODE(2);
     SELF(PartyMember)->header.step = 0;
-    SELF(PartyMember)->unk_03      = 0;
+    SELF(PartyMember)->sub.step    = 0;
 }
 
 /* func_800C1D8C */
@@ -142,14 +142,14 @@ MATCH static u8 func_800C1DD0(void) {
             if (Battle_PlayVoiceLine((g_BattleCurrentEnemy->unk_F0 + 0x20) & BYTE_MASK, D_801463CD) != 0) {
                 g_Battle.unk_DE = 0;
             } else {
-                SELF(PartyMember)->unk_09 = 0x1E;
+                SELF(PartyMember)->arg.work = 0x1E;
             }
         }
     } else {
-        SELF(PartyMember)->unk_09 = 0;
+        SELF(PartyMember)->arg.work = 0;
     }
     if (!(D_801CA71C[g_Battle.action_id].mask & 0x800)) {
-        SELF(PartyMember)->unk_09 = ENCOUNTER_ENEMIES[g_BattleCurrentEnemy->type].unk_84[3];
+        SELF(PartyMember)->arg.work = ENCOUNTER_ENEMIES[g_BattleCurrentEnemy->type].unk_84[3];
         switch (g_Battle.action_id) {
             case ABILITY_SANCTUARY:
                 Boss_StartEffectAction(5, 4, 7);
@@ -179,14 +179,14 @@ MATCH static void func_800C1FBC(void) {
     u8 count;
 
     SELF(PartyMember)->param.tick = 0;
-    count                         = SELF(PartyMember)->unk_09;
+    count                         = SELF(PartyMember)->arg.count;
     if (count == 0) {
         if ((g_Battle.unk_DE == 3) || (g_Battle.unk_DE == 5)) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 2));
         }
         SELF(PartyMember)->header.step += 1;
     } else {
-        SELF(PartyMember)->unk_09 = count - 1;
+        SELF(PartyMember)->arg.count = count - 1;
     }
     func_801E3160();
 }

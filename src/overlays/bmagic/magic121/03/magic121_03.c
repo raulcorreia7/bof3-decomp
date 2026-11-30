@@ -52,7 +52,7 @@ MATCH static void func_801EEC5C(void) {
     g_GfxPalettePending                                           = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -88,8 +88,8 @@ MATCH static void BMagic_DragonBreathBeamAim(void) {
     PartyMember* effect;
     u8           timer;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
         SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
         Battle_CenterCamera();
@@ -112,10 +112,10 @@ MATCH static void BMagic_DragonBreathBeamAim(void) {
         SELF(PartyMember)->unk_5E     = RANDOM_MASK(3);
         SELF(PartyMember)->unk_5F     = RANDOM_MASK(3);
         effect                        = SELF(PartyMember);
-        effect->unk_04                = 0;
+        effect->pick.work             = 0;
         effect->work[0]               = 0;
         SELF(PartyMember)->param.tick = 0;
-        SELF(PartyMember)->unk_09     = 16;
+        SELF(PartyMember)->arg.count  = 16;
         SELF(PartyMember)->timer      = 0;
         SELF(PartyMember)->header.step += 1;
     }
@@ -155,8 +155,8 @@ MATCH static void BMagic_DragonBreathBeamHold(void) {
 MATCH static void func_801EF35C(void) {
     u8 timer;
 
-    timer                     = SELF(PartyMember)->unk_04 - 2;
-    SELF(PartyMember)->unk_04 = timer;
+    timer                        = SELF(PartyMember)->pick.work - 2;
+    SELF(PartyMember)->pick.work = timer;
     if (timer == 0) {
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }
@@ -171,8 +171,8 @@ MATCH static void BMagic_DragonBreathBeamEnd(void) {
     if (ticks != 0) {
         SELF(PartyMember)->param.tick = ticks - 1;
     }
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         g_BattleEffectBattler->param.tick = 0xFF;
         Effect_Reset();
@@ -204,7 +204,7 @@ MATCH static void BMagic_DrawDragonBreath(void) {
         if (i < 4) {
             g_ScratchPad.cells.halves[1] = SELF(PartyMember)->param.tick * i;
         }
-        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_09 * 15;
+        g_ScratchPad.cells.halves[3] = SELF(PartyMember)->arg.count * 15;
         prev_jitter                  = jitter;
         jitter                       = RANDOM_MASK(3);
         prim                         = GFX_CURSOR(POLY_G4);

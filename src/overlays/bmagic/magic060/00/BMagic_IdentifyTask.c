@@ -44,7 +44,7 @@ MATCH static void BMagic_IdentifyWaitOpen(void) {
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 2;
         g_BattleEffects[slot].target.party = work;
-        SELF(PartyMember)->unk_09          = 0x10;
+        SELF(PartyMember)->arg.count       = 0x10;
         SELF(PartyMember)->header.mode     = SELF(PartyMember)->header.mode + 1;
     }
 }
@@ -58,8 +58,8 @@ MATCH static void BMagic_IdentifyShowTimed(void) {
     } else {
         BMagic_IdentifyDrawEnemyStats();
     }
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
         SELF(PartyMember)->header.mode += 1;
     }
@@ -120,12 +120,12 @@ MATCH static void BMagic_IdentifyRoll(void) {
     value      = threshold > RANDOM_MASK(0xF);
     identified = Effect_TargetIsIdentified();
     if (identified != 0) {
-        SELF(PartyMember)->unk_04 = 1;
+        SELF(PartyMember)->pick.work = 1;
     } else if (value != 0 && ENEMY_COMBATANT(g_Battle.target_selector).unk_7F != 0) {
         Effect_MarkTargetIdentified();
-        SELF(PartyMember)->unk_04 = 1;
+        SELF(PartyMember)->pick.work = 1;
     } else {
-        SELF(PartyMember)->unk_04 = 0;
+        SELF(PartyMember)->pick.work = 0;
     }
 }
 
@@ -192,7 +192,7 @@ MATCH static void func_801EF470(u8 item_id, u8 category, s32 y) {
     /* FAKE: the record pointer must stay in s0 through the switch; an unpinned local scales the table index in v1, and the best pure-C body differs in 11 instructions at the same 0x120-byte size. */
     FAKE_REG(u8*, record, "s0");
 
-    if (SELF(PartyMember)->unk_04 != 0) {
+    if (SELF(PartyMember)->pick.work != 0) {
         switch (category) {
             case ITEM_CATEGORY_ITEM:
             default:

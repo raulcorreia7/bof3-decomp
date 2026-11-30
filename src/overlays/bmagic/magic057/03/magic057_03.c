@@ -56,7 +56,7 @@ MATCH static void BMagic_BoneDanceWaitShake(void) {
     g_Self = D_801EC2E0->target.party;
     Script_AnimStepOnce();
     g_Self                   = work;
-    work->unk_09             = 0;
+    work->arg.count          = 0;
     SELF(PartyMember)->timer = 0;
 }
 
@@ -68,7 +68,7 @@ MATCH static void BMagic_BoneDanceSpawnBones(void) {
     u32          slot;
 
     if (g_FrameCount & 1) {
-        if (SELF(PartyMember)->unk_09 < BMAGIC_BONE_DANCE_BONE_COUNT) {
+        if (SELF(PartyMember)->arg.count < BMAGIC_BONE_DANCE_BONE_COUNT) {
             slot = Battle_AllocEffect(1, BMAGIC_EFFECT_BONE_DANCE) & BYTE_MASK;
             if (slot != 0xFF) {
                 g_BattleEffects[slot].header.mode  = BMAGIC_BONE_DANCE_EFFECT_BONE;
@@ -79,7 +79,7 @@ MATCH static void BMagic_BoneDanceSpawnBones(void) {
                 z                                  = battler->pos.z.fixed;
                 g_BattleEffects[slot].target.party = SELF(PartyMember);
                 g_BattleEffects[slot].pos.z.fixed  = z;
-                SELF(PartyMember)->unk_09 += 1;
+                SELF(PartyMember)->arg.count += 1;
             }
         } else {
             SELF(PartyMember)->header.step += 1;
@@ -90,7 +90,7 @@ MATCH static void BMagic_BoneDanceSpawnBones(void) {
 /* Task step 3: once every bone has ended (the ended count in byte 0x0A equals the spawned count in byte 0x09), advances the task mode. */
 /* func_801EEFA4 */
 MATCH static void BMagic_BoneDanceWaitBones(void) {
-    if (SELF(PartyMember)->unk_09 == SELF(PartyMember)->timer) {
+    if (SELF(PartyMember)->arg.count == SELF(PartyMember)->timer) {
         SELF(PartyMember)->header.mode += 1;
         SELF(PartyMember)->header.step = 0;
     }
@@ -171,7 +171,7 @@ MATCH static void BMagic_BoneDanceBoneStart(void) {
     SELF(PartyMember)->unk_29       = 4;
     SELF(PartyMember)->unk_2C.value = 0;
     Script_Select(0);
-    SELF(PartyMember)->unk_09 = BMAGIC_BONE_DANCE_BONE_BOUNCES;
+    SELF(PartyMember)->arg.count = BMAGIC_BONE_DANCE_BONE_BOUNCES;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -192,8 +192,8 @@ MATCH static void BMagic_BoneDanceBoneBounce(void) {
         SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + offset_y;
         SELF(PartyMember)->work[2]          = -0x20;
         COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT(SELF(PartyMember)->pos.z) + 0x600;
-        count                               = SELF(PartyMember)->unk_09 - 1;
-        SELF(PartyMember)->unk_09           = count;
+        count                               = SELF(PartyMember)->arg.count - 1;
+        SELF(PartyMember)->arg.count        = count;
         if (count == 0) {
             SELF(PartyMember)->header.step += 1;
         }
@@ -222,8 +222,8 @@ MATCH void BMagic_BoneDanceShakeUpdate(void) {
 /* Shake step 0: loads the length of the first shake and queues its sound. */
 /* func_801EF5BC */
 MATCH static void BMagic_BoneDanceShakeStart(void) {
-    SELF(PartyMember)->unk_09 = 0;
-    SELF(PartyMember)->timer  = g_BMagicBoneDanceShakeFrames[SELF(PartyMember)->unk_09];
+    SELF(PartyMember)->arg.count = 0;
+    SELF(PartyMember)->timer     = g_BMagicBoneDanceShakeFrames[SELF(PartyMember)->arg.count];
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     SELF(PartyMember)->work[1] = 0;
     SELF(PartyMember)->header.step++;
@@ -239,26 +239,26 @@ MATCH static void BMagic_BoneDanceShakeRun(void) {
     u8           stage;
     s32          ramp;
 
-    handlers[SELF(PartyMember)->unk_03]();
+    handlers[SELF(PartyMember)->sub.step]();
     if (SELF(PartyMember)->timer != 0xFF && --SELF(PartyMember)->timer == 0) {
-        work         = SELF(PartyMember);
-        stage        = work->unk_09 + 1;
-        work->unk_09 = stage;
-        work->timer  = g_BMagicBoneDanceShakeFrames[stage];
+        work            = SELF(PartyMember);
+        stage           = work->arg.count + 1;
+        work->arg.count = stage;
+        work->timer     = g_BMagicBoneDanceShakeFrames[stage];
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-        if (SELF(PartyMember)->unk_09 == BMAGIC_BONE_DANCE_SHAKE_COUNT) {
+        if (SELF(PartyMember)->arg.count == BMAGIC_BONE_DANCE_SHAKE_COUNT) {
             g_BattleEffectBattler->header.step++;
             SELF(PartyMember)->timer = 0xFF;
         } else {
-            SELF(PartyMember)->unk_03 = 0;
+            SELF(PartyMember)->sub.step = 0;
         }
     }
     if ((g_BattleEffectBattler->header.flags & 1) == 0) {
         tail_record = SELF(PartyMember);
         tail_record->header.step += 1;
-        tail_record->work[1] = 0;
-        phase_record         = SELF(PartyMember);
-        phase_record->unk_03 = 0;
+        tail_record->work[1]   = 0;
+        phase_record           = SELF(PartyMember);
+        phase_record->sub.step = 0;
     }
     ramp                     = SELF(PartyMember)->work[1];
     g_AreaCameraRefreshCount = 2;
@@ -273,7 +273,7 @@ MATCH static void BMagic_BoneDanceShakeDown(void) {
     if (work->work[1] >= -2) {
         work->work[1]--;
     } else {
-        work->unk_03++;
+        work->sub.step++;
     }
 }
 
@@ -286,7 +286,7 @@ MATCH static void BMagic_BoneDanceShakeUp(void) {
     if (work->work[1] < 0) {
         work->work[1]++;
     } else {
-        work->unk_03--;
+        work->sub.step--;
     }
 }
 

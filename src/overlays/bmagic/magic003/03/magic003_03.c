@@ -36,7 +36,7 @@ MATCH static void BMagic_SuperComboInit(void) {
     SELF(PartyMember)->screen_x.value = SCREEN_HALF_WIDTH;
     SELF(PartyMember)->screen_y.value = 112;
     SELF(PartyMember)->param.tick     = 0;
-    SELF(PartyMember)->unk_09         = 30;
+    SELF(PartyMember)->arg.count      = 30;
     SELF(PartyMember)->timer          = 0;
     SELF(PartyMember)->header.mode += 1;
 }
@@ -47,10 +47,10 @@ MATCH static void BMagic_SuperComboShowReady(void) {
 
     BMagic_SuperComboDrawBox(1);
     BMagic_SuperComboDrawLabel(1);
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
-        SELF(PartyMember)->unk_09 = 0x1E;
+        SELF(PartyMember)->arg.count = 0x1E;
         SELF(PartyMember)->header.mode += 1;
     }
 }
@@ -61,10 +61,10 @@ MATCH static void BMagic_SuperComboShowGo(void) {
 
     BMagic_SuperComboDrawBox(2);
     BMagic_SuperComboDrawLabel(2);
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
-        SELF(PartyMember)->unk_09 = 0xA;
+        SELF(PartyMember)->arg.count = 0xA;
         SELF(PartyMember)->header.mode += 1;
     }
 }
@@ -73,14 +73,14 @@ MATCH static void BMagic_SuperComboShowGo(void) {
 MATCH static void BMagic_SuperComboPickButton(void) {
     u8 delay;
 
-    delay                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = delay;
+    delay                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = delay;
     if (delay == 0) {
         SELF(PartyMember)->param.tick = RANDOM_MASK(3);
         if (SELF(PartyMember)->timer < 16) {
-            SELF(PartyMember)->unk_09 = g_BMagicSuperComboPressTimes[SELF(PartyMember)->timer];
+            SELF(PartyMember)->arg.count = g_BMagicSuperComboPressTimes[SELF(PartyMember)->timer];
         } else {
-            SELF(PartyMember)->unk_09 = 3;
+            SELF(PartyMember)->arg.count = 3;
         }
         SELF(PartyMember)->header.mode += 1;
     }
@@ -95,12 +95,12 @@ MATCH static void BMagic_SuperComboReadButton(void) {
     BMagic_SuperComboDrawButton(SELF(PartyMember)->param.tick);
     if (g_PadStates[0].pressed & (PADRup | PADRdown | PADRleft | PADRright)) {
         if (g_PadStates[0].pressed != g_BMagicSuperComboButtonMasks[SELF(PartyMember)->param.tick]) {
-            SELF(PartyMember)->unk_09      = 6;
+            SELF(PartyMember)->arg.count   = 6;
             SELF(PartyMember)->header.mode = BMAGIC_SUPER_COMBO_MODE_WAIT_RESULT;
         } else {
-            SELF(PartyMember)->unk_09 = 6;
-            hits                      = SELF(PartyMember)->timer + 1;
-            SELF(PartyMember)->timer  = hits;
+            SELF(PartyMember)->arg.count = 6;
+            hits                         = SELF(PartyMember)->timer + 1;
+            SELF(PartyMember)->timer     = hits;
             if (hits < BMAGIC_SUPER_COMBO_HIT_MAX) {
                 SELF(PartyMember)->header.mode = BMAGIC_SUPER_COMBO_MODE_PICK_BUTTON;
             } else {
@@ -108,10 +108,10 @@ MATCH static void BMagic_SuperComboReadButton(void) {
             }
         }
     } else {
-        time_left                 = SELF(PartyMember)->unk_09 - 1;
-        SELF(PartyMember)->unk_09 = time_left;
+        time_left                    = SELF(PartyMember)->arg.count - 1;
+        SELF(PartyMember)->arg.count = time_left;
         if (time_left == 0) {
-            SELF(PartyMember)->unk_09      = 6;
+            SELF(PartyMember)->arg.count   = 6;
             SELF(PartyMember)->header.mode = BMAGIC_SUPER_COMBO_MODE_WAIT_RESULT;
         }
     }
@@ -121,10 +121,10 @@ MATCH static void BMagic_SuperComboReadButton(void) {
 MATCH static void BMagic_SuperComboWaitResult(void) {
     u8 timer;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
-        SELF(PartyMember)->unk_09      = 0x1E;
+        SELF(PartyMember)->arg.count   = 0x1E;
         SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
     }
 }
@@ -136,8 +136,8 @@ MATCH static void BMagic_SuperComboShowHitCount(void) {
     BMagic_SuperComboDrawBox(0);
     BMagic_SuperComboDrawHitCount(SELF(PartyMember)->timer);
     BMagic_SuperComboDrawLabel(0);
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
         SELF(PartyMember)->header.mode += 1;
     }
@@ -154,7 +154,7 @@ MATCH static void BMagic_SuperComboStartAttack(void) {
     Battle_SelectActiveBattlerScript(0xC, 2);
     BMagic_SuperComboStrikeSpawn();
     BMagic_SuperComboAfterimageSpawn();
-    SELF(PartyMember)->unk_04 = SELF(PartyMember)->param.tick;
+    SELF(PartyMember)->pick.work = SELF(PartyMember)->param.tick;
     g_BattleEffectBattler->header.flags |= ACTOR_FLAG_HIDDEN;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
@@ -202,8 +202,8 @@ MATCH static void BMagic_SuperComboStrikeStart(void) {
     u32 z;
     u8  timer;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                       = SELF(PartyMember)->arg.work - 1;
+    SELF(PartyMember)->arg.work = timer;
     if (!(timer & BYTE_MASK)) {
         x                          = SELF(PartyMember)->pos.x.fixed;
         y                          = SELF(PartyMember)->pos.y.fixed;
@@ -216,7 +216,7 @@ MATCH static void BMagic_SuperComboStrikeStart(void) {
         SELF(PartyMember)->work[4] = y;
         SELF(PartyMember)->scale.y = z;
         Effect_RotatePosition(SELF(PartyMember));
-        SELF(PartyMember)->unk_09 = func_800AFF98();
+        SELF(PartyMember)->arg.work = func_800AFF98();
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -225,17 +225,17 @@ MATCH static void BMagic_SuperComboStrikeStart(void) {
 MATCH static void BMagic_SuperComboStrikeJump(void) {
     u8 timer;
 
-    timer = SELF(PartyMember)->unk_09;
+    timer = SELF(PartyMember)->arg.count;
     if (timer != 0) {
         if (timer != 0xFF) {
-            SELF(PartyMember)->unk_09 = timer - 1;
+            SELF(PartyMember)->arg.count = timer - 1;
         }
     } else {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         Battle_PlayActiveBattlerSE(2, 0);
         BMagic_SuperComboHitImageSpawn();
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10U);
-        SELF(PartyMember)->unk_09 = 0xFF;
+        SELF(PartyMember)->arg.count = 0xFF;
     }
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
     SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
@@ -251,20 +251,20 @@ MATCH static void BMagic_SuperComboStrikeJump(void) {
 MATCH static void BMagic_SuperComboStrikeHit(void) {
     u8 timer;
 
-    timer = SELF(PartyMember)->unk_09;
+    timer = SELF(PartyMember)->arg.count;
     if (timer != 0) {
         if (timer != 0xFF) {
-            SELF(PartyMember)->unk_09 = timer - 1;
+            SELF(PartyMember)->arg.count = timer - 1;
         }
     } else {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         Battle_PlayActiveBattlerSE(2, 0);
         BMagic_SuperComboHitImageSpawn();
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10U);
-        SELF(PartyMember)->unk_09 = 0xFF;
+        SELF(PartyMember)->arg.count = 0xFF;
     }
     Script_AnimStepOnce();
-    if (SELF(PartyMember)->unk_09 == 0xFF) {
+    if (SELF(PartyMember)->arg.count == 0xFF) {
         SELF(PartyMember)->work[0] = -0x2000;
         SELF(PartyMember)->work[1] = 0;
         Effect_RotatePosition(SELF(PartyMember));
@@ -313,8 +313,8 @@ MATCH static void BMagic_SuperComboAfterimageStart(void) {
     u32 z;
     u8  timer;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
         x                          = SELF(PartyMember)->pos.x.fixed;
         y                          = SELF(PartyMember)->pos.y.fixed;
@@ -388,8 +388,8 @@ MATCH static void BMagic_SuperComboHitImageStart(void) {
     PartyMember* work;
     u8           timer;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
         actor                          = g_BattleSelectedActor;
         SELF(PartyMember)->facing      = actor->facing;
@@ -406,7 +406,7 @@ MATCH static void BMagic_SuperComboHitImageStart(void) {
         work->unk_2C.value        = 0;
         SELF(PartyMember)->unk_28 = 0;
         SELF(PartyMember)->unk_27 = D_801F0B04[SELF(PartyMember)->param.tick] + 0xB0;
-        if (SELF(PartyMember)->unk_04 & 1) {
+        if (SELF(PartyMember)->pick.work & 1) {
             SELF(PartyMember)->unk_2A = 1;
         } else {
             SELF(PartyMember)->unk_2A = 0;

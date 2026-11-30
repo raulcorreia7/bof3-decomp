@@ -86,8 +86,8 @@ MATCH static void func_801EEF8C(void) {
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if ((SELF(PartyMember)->header.flags & BMAGIC_EFFECT_IN_USE) != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_EnlightenRaysDrawDisc();
-        BMagic_EnlightenRaysDrawLines(SELF(PartyMember)->unk_09, SELF(PartyMember)->timer * 3);
-        next_09 = SELF(PartyMember)->unk_09 + 4;
+        BMagic_EnlightenRaysDrawLines(SELF(PartyMember)->arg.count, SELF(PartyMember)->timer * 3);
+        next_09 = SELF(PartyMember)->arg.count + 4;
         BMagic_EnlightenRaysDrawLines(next_09, SELF(PartyMember)->timer * 2);
     }
 }
@@ -98,8 +98,8 @@ MATCH static void func_801EF074(void) {
     SELF(PartyMember)->pos.y.fixed = BATTLE_ACTIVE_WORK->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = BATTLE_ACTIVE_WORK->pos.z.fixed;
     BMagic_EnlightenAnchorToActor(g_Self);
-    SELF(PartyMember)->unk_09 = 0;
-    SELF(PartyMember)->timer  = 0;
+    SELF(PartyMember)->arg.count = 0;
+    SELF(PartyMember)->timer     = 0;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -133,14 +133,14 @@ MATCH static void BMagic_EnlightenRingStart(void) {
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     BMagic_EnlightenAnchorToActor(g_Self);
     SELF(PartyMember)->param.tick = 0xB;
-    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->timer      = 128;
     SELF(PartyMember)->header.step += 1;
 }
 
 MATCH static void func_801EF388(void) {
     SELF(PartyMember)->param.tick -= 1;
-    SELF(PartyMember)->unk_09 += SELF(PartyMember)->param.tick;
+    SELF(PartyMember)->arg.count += SELF(PartyMember)->param.tick;
     SELF(PartyMember)->timer -= 12;
     if (SELF(PartyMember)->param.tick == 0) {
         BATTLE_ACTIVE_WORK->param.tick -= 1;
@@ -206,7 +206,7 @@ MATCH static void BMagic_DrawShrinkingRing(void) {
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[1] = SELF(PartyMember)->screen_y.value;
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->timer;
-    g_ScratchPad.cells.halves[2] = SELF(PartyMember)->unk_09;
+    g_ScratchPad.cells.halves[2] = SELF(PartyMember)->arg.count;
     for (i = 0; i < 32; i++) {
         line = GFX_CURSOR(LINE_F2);
         SetLineF2(line);

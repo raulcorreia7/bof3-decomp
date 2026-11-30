@@ -136,7 +136,7 @@ MATCH static void BMagic_AccessionGlowStart(void) {
     work->pos.x.fixed = actor->pos.x.fixed;
     work->pos.y.fixed = actor->pos.y.fixed;
     z                 = actor->pos.z.fixed;
-    work->unk_09      = 0x10;
+    work->arg.count   = 0x10;
     work->work[2]     = 0x100;
     work->pos.z.fixed = z;
     SELF(PartyMember)->header.step += 1;
@@ -183,7 +183,7 @@ MATCH static void BMagic_DrawGlowRingInner(void) {
     GFX_AddDitheredDrawMode(GFX_LAYER_BATTLE_SCENE, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
     GLOW_RING_INNER           = SELF(PartyMember)->work[2];
     GLOW_RING_OUTER           = SELF(PartyMember)->work[2] + 0x40;
-    GLOW_RING_SHADE           = SELF(PartyMember)->unk_09 * 15;
+    GLOW_RING_SHADE           = SELF(PartyMember)->arg.count * 15;
     g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(0), GLOW_RING_OUTER);
     g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(0), GLOW_RING_OUTER);
     setVector(&g_ScratchPadVectors[3], FIXED_MUL(rsin(0), GLOW_RING_INNER), FIXED_MUL(rcos(0), GLOW_RING_INNER), 0);
@@ -220,7 +220,7 @@ MATCH static void BMagic_DrawGlowRingOuter(void) {
     GFX_AddDitheredDrawMode(GFX_LAYER_BATTLE_SCENE, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
     GLOW_RING_INNER           = SELF(PartyMember)->work[2] + 0x40;
     GLOW_RING_OUTER           = SELF(PartyMember)->work[2] + 0x80;
-    GLOW_RING_SHADE           = SELF(PartyMember)->unk_09 * 15;
+    GLOW_RING_SHADE           = SELF(PartyMember)->arg.count * 15;
     g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(0), GLOW_RING_OUTER);
     g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(0), GLOW_RING_OUTER);
     setVector(&g_ScratchPadVectors[3], FIXED_MUL(rsin(0), GLOW_RING_INNER), FIXED_MUL(rcos(0), GLOW_RING_INNER), 0);

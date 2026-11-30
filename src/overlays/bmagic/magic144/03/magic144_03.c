@@ -62,7 +62,7 @@ MATCH static void BMagic_WallOfFireTargetSpawn(void) {
     u8           i;
     u8           slot;
 
-    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->param.tick = 0;
     for (i = 0; i < 3; i++) {
         slot = BMagic_AllocEffect();
@@ -84,8 +84,8 @@ MATCH static void BMagic_WallOfFireTargetSpawn(void) {
 MATCH static void BMagic_WallOfFireTargetHit(void) {
     u8            timer;
     PartyMember** actor;
-    timer                     = SELF(PartyMember)->unk_09 + 2;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count + 2;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 16) {
         actor = &g_Battle.selected_actor;
         GFX_PaletteFreeFadeTarget(*actor);
@@ -101,9 +101,9 @@ MATCH static void BMagic_WallOfFireTargetHit(void) {
 MATCH static void BMagic_WallOfFireTargetEnd(void) {
     u8 count;
 
-    count = SELF(PartyMember)->unk_09;
+    count = SELF(PartyMember)->arg.count;
     if (count != 0) {
-        SELF(PartyMember)->unk_09 = count - 1;
+        SELF(PartyMember)->arg.count = count - 1;
     }
     if (SELF(PartyMember)->param.tick == 0x80) {
         GFX_PaletteFreeFadeTarget(g_Battle.selected_actor);

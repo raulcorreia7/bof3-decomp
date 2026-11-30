@@ -51,8 +51,8 @@ MATCH static void BMagic_WeretigerWaitPose(void) {
     battler = SELF(PartyMember);
     g_Self  = &g_Game.members[g_Battle.active_battler];
     if (!(Script_AnimStepOnce() & BYTE_MASK)) {
-        g_Self          = battler;
-        battler->unk_09 = 0x10;
+        g_Self             = battler;
+        battler->arg.count = 0x10;
         return;
     }
     g_Self = battler;
@@ -66,7 +66,7 @@ MATCH static void BMagic_WeretigerFocusActor(void) {
     PartyMember* target;
     u8           index;
 
-    if (SELF(PartyMember)->unk_09-- != 0) {
+    if (SELF(PartyMember)->arg.count-- != 0) {
         return;
     }
 
@@ -83,7 +83,7 @@ MATCH static void BMagic_WeretigerFocusActor(void) {
     target                              = SELF(PartyMember);
     g_BattleEffects[index].header.mode  = 3;
     g_BattleEffects[index].target.party = target;
-    SELF(PartyMember)->unk_09           = 1;
+    SELF(PartyMember)->arg.count        = 1;
     SELF(PartyMember)->timer            = 1;
     SELF(PartyMember)->header.step += 1;
 }
@@ -99,8 +99,8 @@ MATCH static void BMagic_WeretigerBurst(void) {
         SELF(PartyMember)->timer = 0;
     }
 
-    timer                     = SELF(PartyMember)->unk_09;
-    SELF(PartyMember)->unk_09 = timer + 0xFF;
+    timer                        = SELF(PartyMember)->arg.count;
+    SELF(PartyMember)->arg.count = timer + 0xFF;
     if (timer != 0) {
         return;
     }
@@ -141,7 +141,7 @@ MATCH static void func_801EF0E0(void) {
     g_BattleEffects[effect_slot & BYTE_MASK].unk_03       = 0;
     g_BattleEffects[effect_slot & BYTE_MASK].unk_06       = 1;
     g_BattleEffects[effect_slot & BYTE_MASK].effect_type  = 58;
-    SELF(PartyMember)->unk_09                             = 1;
+    SELF(PartyMember)->arg.count                          = 1;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -149,14 +149,14 @@ MATCH static void func_801EF0E0(void) {
 MATCH static void BMagic_WeretigerFreeFadeTarget(void) {
     u8 timer;
 
-    timer = SELF(PartyMember)->unk_09;
+    timer = SELF(PartyMember)->arg.count;
     if (timer != 0) {
-        SELF(PartyMember)->unk_09 = timer - 1;
+        SELF(PartyMember)->arg.count = timer - 1;
         return;
     }
     GFX_PaletteFreeFadeTarget(g_BattleEffectBattler);
     g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
-    SELF(PartyMember)->unk_09 = 0;
+    SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -171,10 +171,10 @@ MATCH static void BMagic_WeretigerLoadForm(void) {
 
     battler = SELF(PartyMember);
     g_Self  = &g_Game.members[g_Battle.active_battler];
-    BMagic_WeretigerDrawSprite(1, 2, (0x80 - battler->unk_09) & BYTE_MASK);
-    BMagic_WeretigerDrawSprite(0, 1, (0x80 - battler->unk_09) & BYTE_MASK);
-    BMagic_WeretigerDrawSprite(3, 2, battler->unk_09);
-    BMagic_WeretigerDrawSprite(2, 1, battler->unk_09);
+    BMagic_WeretigerDrawSprite(1, 2, (0x80 - battler->arg.count) & BYTE_MASK);
+    BMagic_WeretigerDrawSprite(0, 1, (0x80 - battler->arg.count) & BYTE_MASK);
+    BMagic_WeretigerDrawSprite(3, 2, battler->arg.count);
+    BMagic_WeretigerDrawSprite(2, 1, battler->arg.count);
     g_Self = battler;
     if (g_BattleEffectBattler->unk_2C.value == 0) {
         value = EMI_SLOT_RTU00;
@@ -197,12 +197,12 @@ MATCH static void BMagic_WeretigerFadeIn(void) {
 
     battler = SELF(PartyMember);
     g_Self  = &g_Game.members[g_Battle.active_battler];
-    BMagic_WeretigerDrawSprite(1, 2, (0x80 - battler->unk_09) & BYTE_MASK);
-    BMagic_WeretigerDrawSprite(0, 1, (0x80 - battler->unk_09) & BYTE_MASK);
-    BMagic_WeretigerDrawSprite(3, 2, battler->unk_09);
-    BMagic_WeretigerDrawSprite(2, 1, battler->unk_09);
-    if (battler->unk_09 != 0x80) {
-        battler->unk_09 += 2;
+    BMagic_WeretigerDrawSprite(1, 2, (0x80 - battler->arg.count) & BYTE_MASK);
+    BMagic_WeretigerDrawSprite(0, 1, (0x80 - battler->arg.count) & BYTE_MASK);
+    BMagic_WeretigerDrawSprite(3, 2, battler->arg.count);
+    BMagic_WeretigerDrawSprite(2, 1, battler->arg.count);
+    if (battler->arg.count != 0x80) {
+        battler->arg.count += 2;
     } else if (EMI_IsReady()) {
         Script_Request(SELF(PartyMember)->facing);
         GFX_PaletteFreeFadeTarget(&g_Game.members[g_Battle.active_battler]);
@@ -240,7 +240,7 @@ MATCH static void BMagic_WeretigerReturn(void) {
         g_AreaScrollTargetCoordY.fixed = work->pos.y.fixed;
         g_AreaCameraHeight             = COORD_INT(work->pos.z);
         func_801F103C();
-        SELF(PartyMember)->unk_09      = 0x40;
+        SELF(PartyMember)->arg.count   = 0x40;
         SELF(PartyMember)->timer       = 1;
         SELF(PartyMember)->header.mode = 2;
         SELF(PartyMember)->header.step = 0;
@@ -256,8 +256,8 @@ MATCH static void BMagic_WeretigerEnd(void) {
         SELF(PartyMember)->timer = 0;
     }
 
-    timer                     = SELF(PartyMember)->unk_09;
-    SELF(PartyMember)->unk_09 = timer + 0xFF;
+    timer                        = SELF(PartyMember)->arg.count;
+    SELF(PartyMember)->arg.count = timer + 0xFF;
     if (timer != 0) {
         return;
     }
@@ -297,7 +297,7 @@ MATCH static void BMagic_WeretigerNextStep(void) {
 MATCH static void BMagic_WeretigerCopyDispatch(void) {
     Callback table[2] = {BMagic_WeretigerCopySpawn, func_801F001C};
 
-    table[SELF(PartyMember)->unk_03]();
+    table[SELF(PartyMember)->sub.step]();
 }
 
 /* Stages the effect's four sprite rows over the active battler's work image. */
@@ -391,14 +391,14 @@ MATCH static void BMagic_WeretigerCopySpawn(void) {
     g_BattleEffects[slot].screen_y = 0x90;
     g_BattleEffects[slot].active_flags |= 0x88;
     g_BattleEffects[slot].unk_27 = 0x7D;
-    SELF(PartyMember)->unk_03 += 1;
+    SELF(PartyMember)->sub.step += 1;
 }
 
 MATCH static void func_801F001C(void) {
     Script_AnimStepOnce();
     g_BattleEffectBattler->header.step += 1;
     SELF(PartyMember)->header.step += 1;
-    SELF(PartyMember)->unk_03 = 0;
+    SELF(PartyMember)->sub.step = 0;
 }
 
 /* func_801F007C */
@@ -427,7 +427,7 @@ MATCH static void func_801F009C(void) {
 /* func_801F01C4 */
 MATCH static void BMagic_WeretigerBurstStart(void) {
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 64;
+    SELF(PartyMember)->arg.count  = 64;
     BMagic_WeretigerStreakAlloc();
     SELF(PartyMember)->header.step++;
 }
@@ -436,8 +436,8 @@ MATCH static void func_801F0214(void) {
     u8 timer;
 
     BMagic_WeretigerStreakAlloc();
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }
@@ -598,13 +598,13 @@ MATCH static void BMagic_WeretigerDimDown(void) {
     PartyMember* work;
     s8           counter;
 
-    work         = SELF(PartyMember);
-    counter      = work->unk_09 - 1;
-    work->unk_09 = counter;
+    work            = SELF(PartyMember);
+    counter         = work->arg.count - 1;
+    work->arg.count = counter;
     if (counter == -6) {
         SELF(PartyMember)->header.step++;
     }
-    Area_PaletteUpdateTint((s8)SELF(PartyMember)->unk_09);
+    Area_PaletteUpdateTint((s8)SELF(PartyMember)->arg.count);
 }
 
 /* func_801F0E50 */
@@ -623,11 +623,11 @@ MATCH static void func_801F0E90(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    work->unk_09++;
-    if (work->unk_09 == 0) {
+    work->arg.count++;
+    if (work->arg.count == 0) {
         Effect_Reset();
     }
-    Area_PaletteUpdateTint((s8)SELF(PartyMember)->unk_09);
+    Area_PaletteUpdateTint((s8)SELF(PartyMember)->arg.count);
 }
 
 /* func_801F0EEC */

@@ -77,8 +77,8 @@ MATCH static void BMagic_TimedBlowCopyStrike(void) {
     u8 count;
 
     Script_AnimStepOnce();
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         Battle_PlayActiveBattlerSE(2, 4);
         Battle_MarkDamaged(g_Battle.target_selector);
@@ -90,12 +90,12 @@ MATCH static void BMagic_TimedBlowCopyStrike(void) {
 MATCH static void BMagic_TimedBlowCopyFlash(void) {
     u8 count;
 
-    count = SELF(PartyMember)->unk_09;
+    count = SELF(PartyMember)->arg.count;
     if ((count & BYTE_MASK) == 0x10) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
         SELF(PartyMember)->header.step += 1;
     } else {
-        SELF(PartyMember)->unk_09 = count + 4;
+        SELF(PartyMember)->arg.count = count + 4;
     }
     BMagic_TimedBlowDrawFlash();
     Script_AnimStepOnce();
@@ -118,8 +118,8 @@ MATCH static void BMagic_TimedBlowDrawFlash(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI, tpage);
     prim  = GFX_CURSOR(POLY_G4);
-    red   = SELF(PartyMember)->unk_09 * 12;
-    shade = SELF(PartyMember)->unk_09 * 6;
+    red   = SELF(PartyMember)->arg.count * 12;
+    shade = SELF(PartyMember)->arg.count * 6;
     SetPolyG4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
     setXYWH(prim, 0, 0, 319, 120);

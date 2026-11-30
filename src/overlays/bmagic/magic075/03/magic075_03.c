@@ -83,8 +83,8 @@ MATCH static void BMagic_PurifyMotePlace(void) {
     u8           count;
     PartyMember* work;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (count == 0) {
         angle                                 = (SELF(PartyMember)->param.tick & 0x7) << 9;
         angle_cell                            = &g_ScratchPad;

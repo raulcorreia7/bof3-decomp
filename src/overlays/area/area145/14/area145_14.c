@@ -534,7 +534,7 @@ MATCH void func_801F45EC(void) {
             g_Game.members[0].header.mode = 2;
             g_Game.members[0].header.step = 3;
             g_SaveData.scene_event_timer  = 0x17;
-            g_Game.members[0].unk_03      = 0;
+            g_Game.members[0].sub.step    = 0;
             g_SceneEventState.step        = 0x1A;
             break;
         case 26:

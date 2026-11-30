@@ -35,7 +35,7 @@ MATCH static void BMagic_MyollnirStart(void) {
         g_BattleEffects[slot].header.mode  = 2;
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-    SELF(PartyMember)->unk_09     = 8;
+    SELF(PartyMember)->arg.count  = 8;
     SELF(PartyMember)->param.tick = 0;
     SELF(PartyMember)->header.mode += 1;
 }
@@ -44,7 +44,7 @@ MATCH void func_801EEE70(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b--;
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         Battle_ApplyDamageFlags(g_Battle.target_selector, 16);
         SELF(PartyMember)->header.mode++;
     }
@@ -56,7 +56,7 @@ MATCH static void BMagic_MyollnirWaitChildren(void) {
 
     work = SELF(PartyMember);
     if (work->param.tick != 0) {
-        work->unk_09      = 8;
+        work->arg.count   = 8;
         work              = SELF(PartyMember);
         work->header.mode = work->header.mode + 1;
     }
@@ -95,7 +95,7 @@ MATCH static void BMagic_MyollnirBoltRun(void) {
 /* func_801EF2EC */
 MATCH static void BMagic_MyollnirBoltStart(void) {
     SELF(PartyMember)->param.tick  = RANDOM_MASK(0xF);
-    SELF(PartyMember)->unk_09      = 0;
+    SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
@@ -152,11 +152,11 @@ MATCH static void BMagic_MyollnirOrbStart(void) {
     s32*         angle_cell;
     s32          velocity;
 
-    SELF(PartyMember)->unk_09 = 0;
-    SELF(PartyMember)->timer  = 0;
+    SELF(PartyMember)->arg.count = 0;
+    SELF(PartyMember)->timer     = 0;
 
     work                        = SELF(PartyMember);
-    temp                        = work->unk_03 << 5;
+    temp                        = work->sub.work << 5;
     angle_cell                  = &g_ScratchPad.cells.words[1];
     angle                       = (temp & 0x7F) << 5;
     work->work[0]               = temp;
@@ -348,11 +348,11 @@ MATCH static void BMagic_MyollnirRingStart(void) {
     s32          velocity;
 
     SELF(PartyMember)->param.tick = RANDOM_MASK(0xF);
-    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->timer      = 0;
 
     work                        = SELF(PartyMember);
-    counter                     = (work->unk_03 << 5) + 0x10;
+    counter                     = (work->sub.work << 5) + 0x10;
     angle                       = (counter & 0x7F) << 5;
     work->work[0]               = counter;
     angle_cell                  = &g_ScratchPad.cells.words[1];
@@ -377,8 +377,8 @@ MATCH static void BMagic_MyollnirRingGrow(void) {
     if (work->timer < 16) {
         work->timer += 2;
     } else {
-        work->unk_09 = 60;
-        work         = SELF(PartyMember);
+        work->arg.count = 60;
+        work            = SELF(PartyMember);
         work->header.step++;
     }
 }

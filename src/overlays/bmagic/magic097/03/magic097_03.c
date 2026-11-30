@@ -56,17 +56,17 @@ MATCH static void BMagic_JoltBoltRise(void) {
     SELF(PartyMember)->timer += 4;
     if (SELF(PartyMember)->timer == 0x10) {
         if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
-            battler = &g_BattleEnemyBattlers[SELF(PartyMember)->unk_03];
+            battler = &g_BattleEnemyBattlers[SELF(PartyMember)->sub.battler];
             GFX_PaletteFreeFadeTarget(battler);
             GFX_PaletteAllocFade(battler, -8, -8, -8, 1);
-            Battle_ApplyDamageFlags((SELF(PartyMember)->unk_03 + 3) & BYTE_MASK, 0x10);
+            Battle_ApplyDamageFlags((SELF(PartyMember)->sub.battler + 3) & BYTE_MASK, 0x10);
         } else {
-            battler = &g_Game.members[SELF(PartyMember)->unk_03];
+            battler = &g_Game.members[SELF(PartyMember)->sub.battler];
             GFX_PaletteFreeFadeTarget(battler);
             GFX_PaletteAllocFade(battler, -8, -8, -8, 1);
-            Battle_ApplyDamageFlags(SELF(PartyMember)->unk_03, 0x10);
+            Battle_ApplyDamageFlags(SELF(PartyMember)->sub.battler, 0x10);
         }
-        SELF(PartyMember)->unk_09 = 8;
+        SELF(PartyMember)->arg.count = 8;
         SELF(PartyMember)->header.step += 1;
     }
 }

@@ -18,7 +18,7 @@ MATCH static void BMagic_MindSwordStart(void) {
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->header.mode += 1;
     for (i = 0; i < 4; i++) {
         slot                               = Battle_AllocEffect(1, 83) & BYTE_MASK;
@@ -57,8 +57,8 @@ MATCH static void BMagic_MindSwordBladeAppear(void) {
     PartyMember* battler;
     u8           value;
 
-    value                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = value;
+    value                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = value;
     if (!(value & BYTE_MASK)) {
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
@@ -70,7 +70,7 @@ MATCH static void BMagic_MindSwordBladeAppear(void) {
         SELF(PartyMember)->work[2] =
             (ratan2((s16)battler->screen_x.value - (s16)SELF(PartyMember)->screen_x.value, (s16)battler->screen_y.value - (s16)SELF(PartyMember)->screen_y.value) - ANGLE_45) & ANGLE_MASK;
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
-        SELF(PartyMember)->unk_09 = 0x20;
+        SELF(PartyMember)->arg.count = 0x20;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -82,10 +82,10 @@ MATCH static void BMagic_MindSwordBladeSpin(void) {
 
     work->work[2] += 0x80;
 
-    timer        = work->unk_09 - 1;
-    work->unk_09 = timer;
+    timer           = work->arg.count - 1;
+    work->arg.count = timer;
     if (timer == 0) {
-        SELF(PartyMember)->unk_09 = SELF(PartyMember)->param.tick + 0xC;
+        SELF(PartyMember)->arg.count = SELF(PartyMember)->param.tick + 0xC;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -93,9 +93,9 @@ MATCH static void BMagic_MindSwordBladeSpin(void) {
 MATCH static void func_801EF0B8(void) {
     PartyMember* work;
 
-    work         = SELF(PartyMember);
-    work->unk_09 = work->unk_09 - 1;
-    if (work->unk_09 == 0) {
+    work            = SELF(PartyMember);
+    work->arg.count = work->arg.count - 1;
+    if (work->arg.count == 0) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }
@@ -153,7 +153,7 @@ MATCH static void BMagic_MindSwordBladeBurst(void) {
         g_BattleEffects[slot].header.mode  = 2;
         g_BattleEffectBattler->param.tick += 1;
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x02));
-        SELF(PartyMember)->unk_09 = 0x10;
+        SELF(PartyMember)->arg.count = 0x10;
         SELF(PartyMember)->header.step += 1;
     } else {
         g_BattleEffectBattler->param.tick -= 1;
@@ -318,8 +318,8 @@ MATCH static void BMagic_MindSwordSparkStart(void) {
     u8           count;
     u8           phase;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (count == 0) {
         phase                                   = SELF(PartyMember)->param.tick;
         angle_cell                              = &D_1F800008;
@@ -328,7 +328,7 @@ MATCH static void BMagic_MindSwordSparkStart(void) {
         SELF(PartyMember)->pos.x.fixed          = actor->pos.x.fixed + FIXED_MUL(rcos((s16)(phase << 9)), 0xC000);
         (work = SELF(PartyMember))->pos.y.fixed = actor->pos.y.fixed + FIXED_MUL(rsin(*angle_cell), 0xC000);
         work->pos.z.fixed                       = actor->pos.z.fixed;
-        work->unk_09                            = 0;
+        work->arg.count                         = 0;
         SELF(PartyMember)->timer                = 4;
         SELF(PartyMember)->header.step++;
     }
@@ -341,8 +341,8 @@ MATCH static void BMagic_MindSwordSparkGrow(void) {
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->timer += 1;
     }
-    counter                   = SELF(PartyMember)->unk_09 + 0x10;
-    SELF(PartyMember)->unk_09 = counter;
+    counter                      = SELF(PartyMember)->arg.count + 0x10;
+    SELF(PartyMember)->arg.count = counter;
     if ((counter & BYTE_MASK) == 0x80) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -358,7 +358,7 @@ MATCH static void BMagic_MindSwordSparkDraw(void) {
     POLY_G4* prim;
     s32      tpage;
 
-    g_ScratchPad.cells.halves[2] = SELF(PartyMember)->unk_09;
+    g_ScratchPad.cells.halves[2] = SELF(PartyMember)->arg.count;
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->timer;
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[1] = SELF(PartyMember)->screen_y.value;
@@ -394,7 +394,7 @@ MATCH static void func_801F05A4(void) {
     SELF(PartyMember)->pos.x.fixed = src->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = src->pos.y.fixed;
     SELF(PartyMember)->pos.z       = src->pos.z;
-    SELF(PartyMember)->unk_09      = 0;
+    SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
 }
 
@@ -402,7 +402,7 @@ MATCH static void func_801F05A4(void) {
 MATCH static void BMagic_MindSwordFlashGrow(void) {
     u8 timer;
 
-    BMAGIC_STEP_TIMER(unk_09, 4, 16);
+    BMAGIC_STEP_TIMER(arg.count, 4, 16);
 }
 
 #include "overlays/bmagic/shared/Effect_NextStepOnLastTick.h"
@@ -426,8 +426,8 @@ MATCH static void BMagic_MindSwordFlashDraw(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
     g_ScratchPad.cells.halves[0] = 0x100;
-    g_ScratchPad.cells.halves[5] = SELF(PartyMember)->unk_09 << 3;
-    g_ScratchPad.cells.halves[6] = SELF(PartyMember)->unk_09 << 1;
+    g_ScratchPad.cells.halves[5] = SELF(PartyMember)->arg.count << 3;
+    g_ScratchPad.cells.halves[6] = SELF(PartyMember)->arg.count << 1;
     g_ScratchPad.cells.halves[7] = 1;
     setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]), 0);
     g_ScratchPadVectors[1].vz = 0;

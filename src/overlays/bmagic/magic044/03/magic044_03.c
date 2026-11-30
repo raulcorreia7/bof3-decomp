@@ -51,7 +51,7 @@ MATCH static void func_801EEC5C(void) {
 
 MATCH static void func_801EEE44(void) {
     SYS_DISPATCH_BYTE(D_801F0A1C, SELF(PartyMember)->header.step);
-    if (SELF(PartyMember)->unk_04 != 0) {
+    if (SELF(PartyMember)->pick.variant != 0) {
         if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
             BMagic_EvilEyeBeamDrawThin();
         }
@@ -104,13 +104,13 @@ MATCH static void func_801EEEFC(void) {
     SELF(PartyMember)->work[0] = heading;
     SELF(PartyMember)->work[1] = 0;
     Battle_ProjectRange();
-    BMagic_Trail[SELF(PartyMember)->unk_04][0].vx = SELF(PartyMember)->screen_x.value;
-    BMagic_Trail[SELF(PartyMember)->unk_04][0].vy = SELF(PartyMember)->screen_y.value;
-    BMagic_Trail[SELF(PartyMember)->unk_04][1].vx = SELF(PartyMember)->screen_x.value;
-    BMagic_Trail[SELF(PartyMember)->unk_04][1].vy = SELF(PartyMember)->screen_y.value;
-    SELF(PartyMember)->param.tick                 = 0;
-    SELF(PartyMember)->unk_09                     = 0x10;
-    SELF(PartyMember)->timer                      = 1;
+    BMagic_Trail[SELF(PartyMember)->pick.variant][0].vx = SELF(PartyMember)->screen_x.value;
+    BMagic_Trail[SELF(PartyMember)->pick.variant][0].vy = SELF(PartyMember)->screen_y.value;
+    BMagic_Trail[SELF(PartyMember)->pick.variant][1].vx = SELF(PartyMember)->screen_x.value;
+    BMagic_Trail[SELF(PartyMember)->pick.variant][1].vy = SELF(PartyMember)->screen_y.value;
+    SELF(PartyMember)->param.tick                       = 0;
+    SELF(PartyMember)->arg.count                        = 0x10;
+    SELF(PartyMember)->timer                            = 1;
     SELF(PartyMember)->header.step++;
 }
 
@@ -147,7 +147,7 @@ MATCH static void func_801EF138(void) {
     }
     Battle_ProjectRange();
     Effect_RecordTrail();
-    if (SELF(PartyMember)->header.step != 1 && SELF(PartyMember)->unk_04 == 0) {
+    if (SELF(PartyMember)->header.step != 1 && SELF(PartyMember)->pick.variant == 0) {
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
     }
 }
@@ -178,7 +178,7 @@ MATCH static void BMagic_EvilEyeBeamTrail(void) {
     }
     count = SELF(PartyMember)->timer;
     if ((count & BYTE_MASK) == 0x10) {
-        SELF(PartyMember)->unk_09 = count;
+        SELF(PartyMember)->arg.count = count;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -196,22 +196,22 @@ MATCH static void BMagic_EvilEyeBeamDrawThin(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
     k = SELF(PartyMember)->param.tick;
-    while (BMagic_Trail[SELF(PartyMember)->unk_04][k].vx == -1) {
+    while (BMagic_Trail[SELF(PartyMember)->pick.variant][k].vx == -1) {
         k++;
     }
     g_ScratchPad.cells.halves[0] = 2;
-    g_ScratchPad.cells.halves[6] = BMagic_Trail[SELF(PartyMember)->unk_04][k].vx;
-    g_ScratchPad.cells.halves[7] = BMagic_Trail[SELF(PartyMember)->unk_04][k].vy;
-    g_ScratchPad.cells.halves[4] = BMagic_Trail[SELF(PartyMember)->unk_04][k + 1].vx;
-    g_ScratchPad.cells.halves[5] = BMagic_Trail[SELF(PartyMember)->unk_04][k + 1].vy;
+    g_ScratchPad.cells.halves[6] = BMagic_Trail[SELF(PartyMember)->pick.variant][k].vx;
+    g_ScratchPad.cells.halves[7] = BMagic_Trail[SELF(PartyMember)->pick.variant][k].vy;
+    g_ScratchPad.cells.halves[4] = BMagic_Trail[SELF(PartyMember)->pick.variant][k + 1].vx;
+    g_ScratchPad.cells.halves[5] = BMagic_Trail[SELF(PartyMember)->pick.variant][k + 1].vy;
     g_ScratchPad.cells.halves[1] = ratan2(g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[5] - g_ScratchPad.cells.halves[7]);
-    g_ScratchPad.cells.halves[4] = BMagic_Trail[SELF(PartyMember)->unk_04][k].vx;
-    g_ScratchPad.cells.halves[5] = BMagic_Trail[SELF(PartyMember)->unk_04][k].vy;
+    g_ScratchPad.cells.halves[4] = BMagic_Trail[SELF(PartyMember)->pick.variant][k].vx;
+    g_ScratchPad.cells.halves[5] = BMagic_Trail[SELF(PartyMember)->pick.variant][k].vy;
     for (k = k + 1; k < SELF(PartyMember)->timer; k++) {
         g_ScratchPad.cells.halves[6] = g_ScratchPad.cells.halves[4];
         g_ScratchPad.cells.halves[7] = g_ScratchPad.cells.halves[5];
-        g_ScratchPad.cells.halves[4] = BMagic_Trail[SELF(PartyMember)->unk_04][k].vx;
-        g_ScratchPad.cells.halves[5] = BMagic_Trail[SELF(PartyMember)->unk_04][k].vy;
+        g_ScratchPad.cells.halves[4] = BMagic_Trail[SELF(PartyMember)->pick.variant][k].vx;
+        g_ScratchPad.cells.halves[5] = BMagic_Trail[SELF(PartyMember)->pick.variant][k].vy;
         prim                         = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
@@ -252,21 +252,21 @@ MATCH static void BMagic_EvilEyeBeamDrawWide(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
     g_ScratchPad.cells.halves[0] = 12;
     k                            = SELF(PartyMember)->param.tick;
-    while (BMagic_Trail[SELF(PartyMember)->unk_04][k].vx == -1) {
+    while (BMagic_Trail[SELF(PartyMember)->pick.variant][k].vx == -1) {
         k++;
     }
-    g_ScratchPad.cells.halves[6] = BMagic_Trail[SELF(PartyMember)->unk_04][k].vx;
-    g_ScratchPad.cells.halves[7] = BMagic_Trail[SELF(PartyMember)->unk_04][k].vy;
-    g_ScratchPad.cells.halves[4] = BMagic_Trail[SELF(PartyMember)->unk_04][k + 1].vx;
-    g_ScratchPad.cells.halves[5] = BMagic_Trail[SELF(PartyMember)->unk_04][k + 1].vy;
+    g_ScratchPad.cells.halves[6] = BMagic_Trail[SELF(PartyMember)->pick.variant][k].vx;
+    g_ScratchPad.cells.halves[7] = BMagic_Trail[SELF(PartyMember)->pick.variant][k].vy;
+    g_ScratchPad.cells.halves[4] = BMagic_Trail[SELF(PartyMember)->pick.variant][k + 1].vx;
+    g_ScratchPad.cells.halves[5] = BMagic_Trail[SELF(PartyMember)->pick.variant][k + 1].vy;
     g_ScratchPad.cells.halves[1] = ratan2(g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[5] - g_ScratchPad.cells.halves[7]);
-    g_ScratchPad.cells.halves[4] = BMagic_Trail[SELF(PartyMember)->unk_04][k].vx;
-    g_ScratchPad.cells.halves[5] = BMagic_Trail[SELF(PartyMember)->unk_04][k].vy;
+    g_ScratchPad.cells.halves[4] = BMagic_Trail[SELF(PartyMember)->pick.variant][k].vx;
+    g_ScratchPad.cells.halves[5] = BMagic_Trail[SELF(PartyMember)->pick.variant][k].vy;
     for (k = k + 1; k < SELF(PartyMember)->timer; k++) {
         g_ScratchPad.cells.halves[6] = g_ScratchPad.cells.halves[4];
         g_ScratchPad.cells.halves[7] = g_ScratchPad.cells.halves[5];
-        g_ScratchPad.cells.halves[4] = BMagic_Trail[SELF(PartyMember)->unk_04][k].vx;
-        g_ScratchPad.cells.halves[5] = BMagic_Trail[SELF(PartyMember)->unk_04][k].vy;
+        g_ScratchPad.cells.halves[4] = BMagic_Trail[SELF(PartyMember)->pick.variant][k].vx;
+        g_ScratchPad.cells.halves[5] = BMagic_Trail[SELF(PartyMember)->pick.variant][k].vy;
         prim                         = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
@@ -290,21 +290,21 @@ MATCH static void BMagic_EvilEyeBeamDrawWide(void) {
         GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_G4));
     }
     k = SELF(PartyMember)->param.tick;
-    while (BMagic_Trail[SELF(PartyMember)->unk_04][k].vx == -1) {
+    while (BMagic_Trail[SELF(PartyMember)->pick.variant][k].vx == -1) {
         k++;
     }
-    g_ScratchPad.cells.halves[6] = BMagic_Trail[SELF(PartyMember)->unk_04][k].vx;
-    g_ScratchPad.cells.halves[7] = BMagic_Trail[SELF(PartyMember)->unk_04][k].vy;
-    g_ScratchPad.cells.halves[4] = BMagic_Trail[SELF(PartyMember)->unk_04][k + 1].vx;
-    g_ScratchPad.cells.halves[5] = BMagic_Trail[SELF(PartyMember)->unk_04][k + 1].vy;
+    g_ScratchPad.cells.halves[6] = BMagic_Trail[SELF(PartyMember)->pick.variant][k].vx;
+    g_ScratchPad.cells.halves[7] = BMagic_Trail[SELF(PartyMember)->pick.variant][k].vy;
+    g_ScratchPad.cells.halves[4] = BMagic_Trail[SELF(PartyMember)->pick.variant][k + 1].vx;
+    g_ScratchPad.cells.halves[5] = BMagic_Trail[SELF(PartyMember)->pick.variant][k + 1].vy;
     g_ScratchPad.cells.halves[1] = ratan2(g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[5] - g_ScratchPad.cells.halves[7]);
-    g_ScratchPad.cells.halves[4] = BMagic_Trail[SELF(PartyMember)->unk_04][k].vx;
-    g_ScratchPad.cells.halves[5] = BMagic_Trail[SELF(PartyMember)->unk_04][k].vy;
+    g_ScratchPad.cells.halves[4] = BMagic_Trail[SELF(PartyMember)->pick.variant][k].vx;
+    g_ScratchPad.cells.halves[5] = BMagic_Trail[SELF(PartyMember)->pick.variant][k].vy;
     for (k = k + 1; k < SELF(PartyMember)->timer; k++) {
         g_ScratchPad.cells.halves[6] = g_ScratchPad.cells.halves[4];
         g_ScratchPad.cells.halves[7] = g_ScratchPad.cells.halves[5];
-        g_ScratchPad.cells.halves[4] = BMagic_Trail[SELF(PartyMember)->unk_04][k].vx;
-        g_ScratchPad.cells.halves[5] = BMagic_Trail[SELF(PartyMember)->unk_04][k].vy;
+        g_ScratchPad.cells.halves[4] = BMagic_Trail[SELF(PartyMember)->pick.variant][k].vx;
+        g_ScratchPad.cells.halves[5] = BMagic_Trail[SELF(PartyMember)->pick.variant][k].vy;
         prim                         = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);

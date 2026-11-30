@@ -14,7 +14,7 @@ MATCH static void BMagic_VenomStart(void) {
     Battle_CenterCamera();
     SELF(PartyMember)->facing     = g_BattleEffectBattler->facing;
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 30;
+    SELF(PartyMember)->arg.count  = 30;
     SELF(PartyMember)->header.mode += 1;
     slot                               = Battle_AllocEffect(1, 102) & BYTE_MASK;
     work                               = SELF(PartyMember);
@@ -93,8 +93,8 @@ MATCH static void BMagic_VenomSpriteStart(void) {
     SELF(PartyMember)->unk_2C.value = 0;
     SELF(PartyMember)->unk_2B       = flag;
     Script_Select(0);
-    SELF(PartyMember)->unk_09 = 0x3C;
-    SELF(PartyMember)->timer  = 0xFF;
+    SELF(PartyMember)->arg.count = 0x3C;
+    SELF(PartyMember)->timer     = 0xFF;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -139,7 +139,7 @@ MATCH static void BMagic_VenomRingStart(void) {
     task->screen_x.value     = task->param.tick * 26 + 0x98;
     value                    = D_801EFA6C[task->param.tick];
     task->work[2]            = 0x20;
-    task->unk_09             = 0x3C;
+    task->arg.count          = 0x3C;
     task->screen_y.value     = value + 0x50;
     SELF(PartyMember)->timer = 0;
     SELF(PartyMember)->header.step += 1;

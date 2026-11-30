@@ -63,7 +63,7 @@ MATCH static void BMagic_ThunderClapBoltRun(void) {
 /* func_801EEF10 */
 MATCH static void BMagic_ThunderClapBoltStart(void) {
     SELF(PartyMember)->param.tick = RANDOM_MASK(15);
-    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->timer      = 0;
     SELF(PartyMember)->header.step++;
 }
@@ -79,7 +79,7 @@ MATCH static void BMagic_ThunderClapBoltRise(void) {
         GFX_PaletteFreeFadeTarget(g_Battle.selected_actor);
         GFX_PaletteAllocFade(g_Battle.selected_actor, -8, -8, -8, 1);
         Battle_ApplyDamageFlags(g_Battle.target_selector, 16);
-        SELF(PartyMember)->unk_09 = 32;
+        SELF(PartyMember)->arg.count = 32;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -90,8 +90,8 @@ MATCH static void BMagic_ThunderClapBoltFade(void) {
     u8* selector;
 
     SELF(PartyMember)->param.tick++;
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         selector = &g_BattleTargetSelector;
         Battle_MarkDamaged(*selector);

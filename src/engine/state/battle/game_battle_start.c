@@ -459,8 +459,8 @@ MATCH void Game_BattlePlaceFieldMembers(void) {
             SELF(Actor)->direction    = s_RouteIndexByMode[g_Battle.scroll_dir];
             SELF(PartyMember)->unk_29 = 6;
             if (i != 0) {
-                SELF(PartyMember)->unk_07 = 0;
-                SELF(PartyMember)->pad_06 = SELF(PartyMember)->slot - 1;
+                SELF(PartyMember)->fade.work = 0;
+                SELF(PartyMember)->pad_06    = SELF(PartyMember)->slot - 1;
             }
             func_801C3204();
             Script_Select(SELF(Actor)->direction);
@@ -809,8 +809,8 @@ MATCH void func_801C0AB4(void) {
                         g_Game.members[index].header.flags &= 0xBF;
                         g_Game.members[index].header.mode = 2;
                         g_Game.members[index].header.step = 2;
-                        g_Game.members[index].unk_03      = 0;
-                        g_Game.members[index].unk_04      = 0;
+                        g_Game.members[index].sub.step    = 0;
+                        g_Game.members[index].pick.work   = 0;
                         g_Game.members[index].status.field.flags.unsigned_value &= 0xFD;
                         g_AreaWalkFlags &= ~(BIT(*count));
                     }
@@ -965,8 +965,8 @@ scan_slot:
             g_Game.members[*cursor].header.flags &= ~ACTOR_FLAG_HIDDEN;
             g_Game.members[*cursor].header.mode = D_801CD4AC[source_row].unk_00;
             g_Game.members[*cursor].header.step = D_801CD4AC[source_row].unk_01;
-            g_Game.members[*cursor].unk_03      = D_801CD4AC[source_row].unk_02;
-            g_Game.members[*cursor].unk_04      = D_801CD4AC[source_row].unk_03;
+            g_Game.members[*cursor].sub.step    = D_801CD4AC[source_row].unk_02;
+            g_Game.members[*cursor].pick.work   = D_801CD4AC[source_row].unk_03;
             g_Game.members[*cursor].status.field.flags.unsigned_value &= 0xFD;
         }
         (*cursor)++;

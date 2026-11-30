@@ -22,7 +22,7 @@ MATCH static void func_800C1900(void) {
     u8           slot;
     PartyMember* work;
 
-    SELF(PartyMember)->unk_09          = ENCOUNTER_ENEMIES[g_BattleCurrentEnemy->type].unk_84[2];
+    SELF(PartyMember)->arg.work        = ENCOUNTER_ENEMIES[g_BattleCurrentEnemy->type].unk_84[2];
     slot                               = Battle_AllocEffect(3, 7);
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].target.party = work;
@@ -91,9 +91,9 @@ MATCH static void func_800C1B14(void) {
     u8           type;
 
     SELF(PartyMember)->header.mode += 1;
-    type                      = g_BattleEnemyBattlers[0].type;
-    SELF(PartyMember)->unk_09 = ENCOUNTER_ENEMIES[type].unk_84[2];
-    SELF(PartyMember)->timer  = 45;
+    type                        = g_BattleEnemyBattlers[0].type;
+    SELF(PartyMember)->arg.work = ENCOUNTER_ENEMIES[type].unk_84[2];
+    SELF(PartyMember)->timer    = 45;
 
     battler = g_BattleEffectBattler;
     saved   = SELF(PartyMember);
@@ -119,14 +119,14 @@ MATCH static void func_800C1BF0(void) {
     g_Self  = g_BattleEffectBattler;
     Script_AnimStepOnce();
     g_Self = battler;
-    value2 = battler->unk_09;
+    value2 = battler->arg.count;
     value  = value2 & BYTE_MASK;
     if (value != 0xFF) {
         if (value == 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 1));
-            SELF(PartyMember)->unk_09 = 0xFF;
+            SELF(PartyMember)->arg.count = 0xFF;
         } else {
-            battler->unk_09 = value2 - 1;
+            battler->arg.count = value2 - 1;
         }
     }
     value3 = SELF(PartyMember)->timer;

@@ -30,16 +30,16 @@ MATCH static void BMagic_RemedyStart(void) {
     g_GfxPalettePending                                          = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     SELF(PartyMember)->param.tick = 1;
-    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->header.mode++;
 }
 
 /* func_801EEDDC */
 MATCH static void BMagic_RemedyTintUp(void) {
-    g_PaletteFades[SELF(PartyMember)->timer].offset.r = SELF(PartyMember)->unk_09 * 2;
-    g_PaletteFades[SELF(PartyMember)->timer].offset.g = SELF(PartyMember)->unk_09 * 2;
-    g_PaletteFades[SELF(PartyMember)->timer].offset.b = SELF(PartyMember)->unk_09 * 2;
-    if (SELF(PartyMember)->unk_09 >= 6) {
+    g_PaletteFades[SELF(PartyMember)->timer].offset.r = SELF(PartyMember)->arg.count * 2;
+    g_PaletteFades[SELF(PartyMember)->timer].offset.g = SELF(PartyMember)->arg.count * 2;
+    g_PaletteFades[SELF(PartyMember)->timer].offset.b = SELF(PartyMember)->arg.count * 2;
+    if (SELF(PartyMember)->arg.count >= 6) {
         SELF(PartyMember)->header.mode++;
     }
 }
@@ -94,7 +94,7 @@ MATCH static void BMagic_RemedyOrbitStart(void) {
     SELF(PartyMember)->unk_2C.value     = 0;
     SELF(PartyMember)->unk_2B           = 0;
     Script_Select(0U);
-    SELF(PartyMember)->unk_09 = 0xFF;
+    SELF(PartyMember)->arg.count = 0xFF;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -108,26 +108,26 @@ MATCH static void BMagic_RemedyOrbit(void) {
     PartyMember* battler;
 
     Script_AnimStepLoop();
-    count                          = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09      = count;
+    count                          = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count   = count;
     angle                          = (count & 0x3F) << 6;
     angle_cell                     = &g_ScratchPad.cells.words[0];
     *angle_cell                    = angle;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin(angle), 0xC000);
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(*angle_cell), 0xC000);
-    if ((SELF(PartyMember)->unk_09 & 7) == 0) {
+    if ((SELF(PartyMember)->arg.count & 7) == 0) {
         slot                               = Battle_AllocEffect(1, 48) & BYTE_MASK;
         battler                            = g_BattleEffectBattler;
         g_BattleEffects[slot].header.mode  = 1;
         g_BattleEffects[slot].target.party = battler;
-        g_BattleEffects[slot].arg.unk_09   = (SELF(PartyMember)->unk_09 & 0xFC) + 8;
+        g_BattleEffects[slot].arg.unk_09   = (SELF(PartyMember)->arg.count & 0xFC) + 8;
         g_BattleEffects[slot].pos.x.fixed  = SELF(PartyMember)->pos.x.fixed;
         g_BattleEffects[slot].pos.y.fixed  = SELF(PartyMember)->pos.y.fixed;
         g_BattleEffects[slot].pos.z.fixed  = SELF(PartyMember)->pos.z.fixed;
-        g_BattleEffectBattler->unk_09++;
+        g_BattleEffectBattler->arg.count++;
         g_BattleEffectBattler->param.tick++;
     }
-    if (SELF(PartyMember)->unk_09 == 0x40) {
+    if (SELF(PartyMember)->arg.count == 0x40) {
         SELF(PartyMember)->header.flags |= 0x20;
         SELF(PartyMember)->unk_5C = 1;
         tint                      = -0x40;
@@ -148,8 +148,8 @@ MATCH static void BMagic_RemedyOrbitFade(void) {
     SELF(PartyMember)->unk_5E -= 4;
     SELF(PartyMember)->unk_5F -= 4;
     Script_AnimStepLoop();
-    tick                           = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09      = tick;
+    tick                           = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count   = tick;
     d                              = &g_ScratchPad.cells.words[0];
     d[0]                           = BMAGIC_PHASE_ANGLE(tick & BMAGIC_PHASE_MASK);
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin(d[0]), 0xC000);

@@ -25,7 +25,7 @@ MATCH static void BMagic_RecallStart(void) {
     work->pos.y.fixed                     = y;
     SELF(PartyMember)->pos.z.part.integer = Area_HeightSample(work->pos.x.fixed, y);
     SELF(PartyMember)->param.tick         = RANDOM_MASK(0x3F);
-    SELF(PartyMember)->unk_09             = 0x30;
+    SELF(PartyMember)->arg.count          = 0x30;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -43,8 +43,8 @@ MATCH static void BMagic_RecallRun(void) {
     } else {
         func_801EED94();
     }
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         Battle_MarkDamaged(g_Battle.target_selector);
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;

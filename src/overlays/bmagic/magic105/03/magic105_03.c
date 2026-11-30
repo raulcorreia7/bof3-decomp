@@ -88,16 +88,16 @@ MATCH static void func_801EF06C(void) {
     PartyMember* work;
     FAKE_STACK_PADS(u8, 8);
 
-    src                       = BATTLE_ACTIVE_WORK;
-    work                      = SELF(PartyMember);
-    work->pos.x.fixed         = src->pos.x.fixed;
-    work->pos.y.fixed         = src->pos.y.fixed;
-    work->pos.z               = src->pos.z;
-    work->work[0]             = src->work[0] + D_801F004C[work->unk_04];
-    work->work[1]             = src->work[0] + D_801F004E[work->unk_04];
-    work->param.tick          = 0;
-    SELF(PartyMember)->unk_09 = 0;
-    SELF(PartyMember)->timer  = 0;
+    src                          = BATTLE_ACTIVE_WORK;
+    work                         = SELF(PartyMember);
+    work->pos.x.fixed            = src->pos.x.fixed;
+    work->pos.y.fixed            = src->pos.y.fixed;
+    work->pos.z                  = src->pos.z;
+    work->work[0]                = src->work[0] + D_801F004C[work->pick.variant];
+    work->work[1]                = src->work[0] + D_801F004E[work->pick.variant];
+    work->param.tick             = 0;
+    SELF(PartyMember)->arg.count = 0;
+    SELF(PartyMember)->timer     = 0;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -106,20 +106,20 @@ MATCH static void BMagic_KyrieOrbEmit(void) {
     u8 slot;
     u8 tick;
 
-    if ((g_FrameCount & 0x3) == (SELF(PartyMember)->unk_04 & 0x3)) {
+    if ((g_FrameCount & 0x3) == (SELF(PartyMember)->pick.variant & 0x3)) {
         slot = BMagic_AllocEffect();
         if (slot != GAME_NONE) {
             BMAGIC_EFFECT_SLOTS[slot].target.party = SELF(PartyMember);
             BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
             BMAGIC_EFFECT_SLOTS[slot].header.step  = 0;
-            BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = SELF(PartyMember)->unk_09;
+            BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = SELF(PartyMember)->arg.count;
             BMAGIC_EFFECT_SLOTS[slot].unk_10       = SELF(PartyMember)->work[1];
             SELF(PartyMember)->param.tick += 1;
         }
     }
     if (g_FrameCount & 0x1) {
-        tick                      = SELF(PartyMember)->unk_09 + 1;
-        SELF(PartyMember)->unk_09 = tick;
+        tick                         = SELF(PartyMember)->arg.count + 1;
+        SELF(PartyMember)->arg.count = tick;
         if (tick == 0x20) {
             SELF(PartyMember)->header.step += 1;
         }
@@ -161,7 +161,7 @@ MATCH static void BMagic_KyrieDrawOrb(void) {
     u8           row;
 
     work                         = SELF(PartyMember);
-    row                          = work->unk_04;
+    row                          = work->pick.variant;
     g_ScratchPad.cells.halves[2] = D_801F005C[row][0] - (D_801F005C[row][0] >> 6) * work->timer;
     g_ScratchPad.cells.halves[3] = D_801F005C[row][1] - (D_801F005C[row][1] >> 6) * work->timer;
     g_ScratchPad.cells.halves[4] = D_801F005C[row][2] - (D_801F005C[row][2] >> 6) * work->timer;
@@ -170,7 +170,7 @@ MATCH static void BMagic_KyrieDrawOrb(void) {
     g_ScratchPad.cells.halves[7] = D_801F005C[row + 1][2] - (D_801F005C[row + 1][2] >> 6) * work->timer;
     setVector(&g_ScratchPadVectors[0], (u32)rsin(SELF(PartyMember)->work[0]) >> 6, (u32)rcos(SELF(PartyMember)->work[0]) >> 6, 0);
     setVector(&g_ScratchPadVectors[1], (u32)rsin(SELF(PartyMember)->work[1]) >> 6, (u32)rcos(SELF(PartyMember)->work[1]) >> 6, 0);
-    for (i = 1; i < SELF(PartyMember)->unk_09 + 1; i++) {
+    for (i = 1; i < SELF(PartyMember)->arg.count + 1; i++) {
         g_ScratchPad.cells.halves[1] = -FIXED_MUL(rsin(i << 6), 384);
         g_ScratchPadVectors[2].vx    = g_ScratchPadVectors[0].vx;
         g_ScratchPadVectors[2].vy    = g_ScratchPadVectors[0].vy;
@@ -222,8 +222,8 @@ MATCH static void BMagic_KyrieMoteStart(void) {
     PartyMember* work;
 
     cell                                = &g_ScratchPad.cells.halves[1];
-    *cell                               = ((u32)(rsin(SELF(PartyMember)->unk_09 << 6) * 3) >> 4);
-    g_ScratchPad.cells.halves[0]        = (SELF(PartyMember)->unk_09 << 6) + 0x40;
+    *cell                               = ((u32)(rsin(SELF(PartyMember)->arg.count << 6) * 3) >> 4);
+    g_ScratchPad.cells.halves[0]        = (SELF(PartyMember)->arg.count << 6) + 0x40;
     SELF(PartyMember)->pos.x.fixed      = BATTLE_ACTIVE_WORK->pos.x.fixed + ((rsin(SELF(PartyMember)->work[1]) * g_ScratchPad.cells.halves[0]) >> 3);
     SELF(PartyMember)->pos.y.fixed      = BATTLE_ACTIVE_WORK->pos.y.fixed + ((rcos(SELF(PartyMember)->work[1]) * g_ScratchPad.cells.halves[0]) >> 3);
     COORD_INT(SELF(PartyMember)->pos.z) = (COORD_INT(BATTLE_ACTIVE_WORK->pos.z) + *cell) - 0x20;

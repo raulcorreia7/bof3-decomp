@@ -1279,7 +1279,7 @@ static inline void BattleRunHandlerQuad(s32 offset) {
     handlers.modes[SELF(PartyMember)->header.mode]();
     work = SELF(PartyMember);
     if ((work->header.flags != 0u) && (work->header.mode != 0u)) {
-        func_800AE9C4(work->unk_04);
+        func_800AE9C4(work->pick.battler);
     }
 }
 

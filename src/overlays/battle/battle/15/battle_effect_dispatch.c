@@ -244,7 +244,7 @@ MATCH void func_800ADA4C(void) {
     work->pos.z.fixed         = 0;
     pair                      = &D_801485CA;
     base                      = (u8*)g_BattleTargetRows;
-    row                       = base + ((*pair + slotp->unk_09) * 4);
+    row                       = base + ((*pair + slotp->arg.count) * 4);
     slot                      = row[slotp->timer];
     if (slot != GAME_NONE) {
         Script_Select(slot);
@@ -271,9 +271,9 @@ MATCH void func_800ADB74(void) {
     }
     work                 = SELF(PartyMember);
     work->screen_x.value = g_UIPanelTasks[18].pos.vx + (work->timer * 0x16 + 0x44);
-    work->screen_y.value = g_UIPanelTasks[18].pos.vy + (work->unk_09 * 0x20 + 0x22);
+    work->screen_y.value = g_UIPanelTasks[18].pos.vy + (work->arg.count * 0x20 + 0x22);
     entries              = g_BattleTargetRows;
-    entry                = &entries[(s16)g_UIPanelTasks[18].u.battle.row_base + work->unk_09];
+    entry                = &entries[(s16)g_UIPanelTasks[18].u.battle.row_base + work->arg.count];
     slot                 = (&entry->slot_00)[work->timer];
     if (slot != GAME_NONE) {
         Script_Request(slot);

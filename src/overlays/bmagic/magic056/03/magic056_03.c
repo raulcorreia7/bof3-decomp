@@ -19,7 +19,7 @@ MATCH static void BMagic_SacrificeInit(void) {
 
     Battle_CenterCamera();
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(8, 0);
     index  = Battle_AllocEffect(1, BMAGIC_EFFECT_SACRIFICE) & BYTE_MASK;
@@ -101,12 +101,12 @@ MATCH static void BMagic_SacrificeDomeUpdate(void) {
 MATCH static void BMagic_SacrificeDomeExpand(void) {
     u8 counter;
 
-    if (SELF(PartyMember)->unk_09 == 4) {
+    if (SELF(PartyMember)->arg.count == 4) {
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10U);
     }
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 0x1C;
-    counter                      = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09    = counter;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 0x1C;
+    counter                      = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = counter;
     if ((counter & BYTE_MASK) == 0xC) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -116,10 +116,10 @@ MATCH static void BMagic_SacrificeDomeExpand(void) {
 MATCH static void BMagic_SacrificeDomeEnd(void) {
     u8 count;
 
-    g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->unk_09 * 4) + 0x120;
+    g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->arg.count * 4) + 0x120;
     SELF(PartyMember)->timer += 1;
-    count                     = SELF(PartyMember)->unk_09 + 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) == 0x28) {
         g_BattleEffectBattler->param.tick -= 1;
         Effect_Reset();
@@ -143,16 +143,16 @@ MATCH static void BMagic_SacrificeDrawDome(void) {
     for (band = 24, row = 1; band >= 17; band--, row++) {
         g_ScratchPad.cells.halves[3] = 0x81;
         g_ScratchPad.cells.halves[4] = 0x81;
-        if (row - 1 < SELF(PartyMember)->unk_09 - 16) {
-            g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_09 - 15 - row;
+        if (row - 1 < SELF(PartyMember)->arg.count - 16) {
+            g_ScratchPad.cells.halves[3] = SELF(PartyMember)->arg.count - 15 - row;
             if (g_ScratchPad.cells.halves[3] < 17) {
                 g_ScratchPad.cells.halves[3] = 0x81 - g_ScratchPad.cells.halves[3] * 8;
             } else {
                 g_ScratchPad.cells.halves[3] = 1;
             }
         }
-        if (row < SELF(PartyMember)->unk_09 - 16) {
-            g_ScratchPad.cells.halves[4] = SELF(PartyMember)->unk_09 - 16 - row;
+        if (row < SELF(PartyMember)->arg.count - 16) {
+            g_ScratchPad.cells.halves[4] = SELF(PartyMember)->arg.count - 16 - row;
             if (g_ScratchPad.cells.halves[4] < 17) {
                 g_ScratchPad.cells.halves[4] = 0x81 - g_ScratchPad.cells.halves[4] * 8;
             } else {
@@ -212,8 +212,8 @@ MATCH static void BMagic_SacrificeShadowGrow(void) {
     work = SELF(PartyMember);
     work->timer += 2;
     work = SELF(PartyMember);
-    work->unk_09++;
-    if (work->unk_09 == 12) {
+    work->arg.count++;
+    if (work->arg.count == 12) {
         work = SELF(PartyMember);
         work->header.step++;
     }
@@ -234,10 +234,10 @@ MATCH static void BMagic_SacrificeDrawShadow(void) {
 
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256));
     if (SELF(PartyMember)->header.step >= 2) {
-        g_ScratchPad.cells.halves[0] = FIXED_MUL((SELF(PartyMember)->unk_09 * 4 + 0x210), rcos(ANGLE_180));
+        g_ScratchPad.cells.halves[0] = FIXED_MUL((SELF(PartyMember)->arg.count * 4 + 0x210), rcos(ANGLE_180));
     } else {
         scale                        = rcos(ANGLE_180) * 48;
-        g_ScratchPad.cells.halves[0] = (scale * SELF(PartyMember)->unk_09) >> 12;
+        g_ScratchPad.cells.halves[0] = (scale * SELF(PartyMember)->arg.count) >> 12;
     }
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->timer * 8;
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->timer * 6;
@@ -297,8 +297,8 @@ MATCH static void BMagic_SacrificeCloneShow(void) {
     SELF(PartyMember)->unk_5F += 0x10;
     if ((s8)SELF(PartyMember)->unk_5D == 0) {
         SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
-        SELF(PartyMember)->unk_5C = 0;
-        SELF(PartyMember)->unk_09 = 8;
+        SELF(PartyMember)->unk_5C    = 0;
+        SELF(PartyMember)->arg.count = 8;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -310,8 +310,8 @@ MATCH static void BMagic_SacrificeCloneCast(void) {
     u8           slot;
     u8           count;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (count == 0) {
         slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_SACRIFICE);
         g_BattleEffects[slot].target.party = g_BattleEffectBattler;
@@ -337,7 +337,7 @@ MATCH static void BMagic_SacrificeCloneCast(void) {
         } else {
             func_801E257C(g_Battle.active_battler, 4);
         }
-        SELF(PartyMember)->unk_09 = 30;
+        SELF(PartyMember)->arg.count = 30;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -347,8 +347,8 @@ MATCH static void BMagic_SacrificeCloneHold(void) {
     u8 count;
 
     Script_AnimStepLoop();
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
         SELF(PartyMember)->unk_5C = 1;

@@ -67,21 +67,21 @@ MATCH static void func_801EF048(void) {
     u8           slot;
     u8           i;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (count != 0) {
         return;
     }
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
-        battler = (PartyMember*)&ENEMY_COMBATANT(SELF(PartyMember)->unk_04);
+        battler = (PartyMember*)&ENEMY_COMBATANT(SELF(PartyMember)->pick.battler);
     } else {
-        battler = &g_Game.members[SELF(PartyMember)->unk_04];
+        battler = &g_Game.members[SELF(PartyMember)->pick.battler];
     }
     SELF(PartyMember)->pos.x.fixed = battler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = battler->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = battler->pos.z.fixed;
     SELF(PartyMember)->param.tick  = 0;
-    SELF(PartyMember)->unk_09      = 0x10;
+    SELF(PartyMember)->arg.count   = 0x10;
     SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->header.step += 1;
     for (i = 0; i < 7; i++) {
@@ -103,7 +103,7 @@ MATCH static void func_801EF23C(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r += 1;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g += 1;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b += 1;
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         SELF(PartyMember)->header.step++;
     }
 }
@@ -114,7 +114,7 @@ MATCH static void func_801EF348(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.b -= 1;
     if (g_PaletteFades[SELF(PartyMember)->timer].offset.r == 0) {
         GFX_PaletteFreeFade(SELF(PartyMember)->timer);
-        Battle_MarkDamaged(SELF(PartyMember)->unk_04);
+        Battle_MarkDamaged(SELF(PartyMember)->pick.battler);
         SELF(PartyMember)->header.step++;
     }
 }
@@ -139,8 +139,8 @@ MATCH static void func_801EF5BC(void) {
     u8           count;
     PartyMember* work;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (count == 0) {
         angle                          = SELF(PartyMember)->param.tick & 0x7;
         g_ScratchPad.cells.halves[0]   = angle << 9;

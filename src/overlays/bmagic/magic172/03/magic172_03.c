@@ -123,7 +123,7 @@ MATCH static void BMagic_MagicBallCorePlace(void) {
     work                           = SELF(PartyMember);
     work->param.tick               = 0;
     work->work[0]                  = angle;
-    SELF(PartyMember)->unk_09      = 0;
+    SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->header.step += 1;
 }
@@ -135,9 +135,9 @@ MATCH static void BMagic_MagicBallCoreFly(void) {
     s32          diff;
     u8           count;
 
-    count = SELF(PartyMember)->unk_09;
+    count = SELF(PartyMember)->arg.count;
     if (count < 16) {
-        SELF(PartyMember)->unk_09 = count + 4;
+        SELF(PartyMember)->arg.count = count + 4;
     }
     actor = g_Battle.selected_actor;
     setVector(&pos, (actor->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (actor->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, (actor->pos.z.fixed + TO_COORD(256)) >> 17);
@@ -156,7 +156,7 @@ MATCH static void BMagic_MagicBallCoreFly(void) {
     }
     Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
-    SELF(PartyMember)->unk_09 = 16;
+    SELF(PartyMember)->arg.count = 16;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -170,8 +170,8 @@ MATCH static void BMagic_MagicBallCoreBurst(void) {
     if (timer < 16U) {
         SELF(PartyMember)->timer = timer + 2;
     }
-    counter                   = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = counter;
+    counter                      = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = counter;
     if (!(counter & BYTE_MASK)) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -186,7 +186,7 @@ MATCH static void BMagic_MagicBallCoreFade(void) {
     SELF(PartyMember)->timer = timer_next;
     if (!(timer_next & BYTE_MASK)) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 2));
-        SELF(PartyMember)->unk_09 = 0x10;
+        SELF(PartyMember)->arg.count = 0x10;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -208,14 +208,14 @@ MATCH static void BMagic_MagicBallTrailPlace(void) {
     PartyMember* work;
     s32          angle;
 
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + 0x800000;
         actor                          = g_Battle.selected_actor;
         angle                          = ratan2(actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
         work                           = SELF(PartyMember);
-        work->unk_09                   = 0;
+        work->arg.count                = 0;
         work->work[0]                  = angle;
         SELF(PartyMember)->header.step += 1;
     }
@@ -226,15 +226,15 @@ MATCH static void BMagic_MagicBallTrailFly(void) {
     PartyMember* actor;
     VECTOR       pos;
 
-    if (SELF(PartyMember)->unk_09 < 0x10) {
-        SELF(PartyMember)->unk_09 += 4;
+    if (SELF(PartyMember)->arg.count < 0x10) {
+        SELF(PartyMember)->arg.count += 4;
     }
     actor = g_Battle.selected_actor;
     setVector(&pos, (actor->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (actor->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, (actor->pos.z.fixed + TO_COORD(256)) >> 17);
     Battle_StepRangeToward(pos, 0x40);
     SELF(PartyMember)->work[1] = SELF(PartyMember)->work[0];
     SELF(PartyMember)->work[0] = ratan2(actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
-    if (g_BattleEffects[SELF(PartyMember)->unk_04].header.step == 2) {
+    if (g_BattleEffects[SELF(PartyMember)->pick.variant].header.step == 2) {
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -255,10 +255,10 @@ MATCH static void BMagic_MagicBallDrawDisc(void) {
     g_ScratchPad.cells.halves[0] = 16;
     x                            = SELF(PartyMember)->screen_x.value;
     y                            = SELF(PartyMember)->screen_y.value;
-    g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_09 * 12;
-    g_ScratchPad.cells.halves[4] = SELF(PartyMember)->unk_09 * 2;
-    g_ScratchPad.cells.halves[5] = SELF(PartyMember)->unk_09 * 2;
-    g_ScratchPad.cells.halves[6] = SELF(PartyMember)->unk_09 * 14;
+    g_ScratchPad.cells.halves[3] = SELF(PartyMember)->arg.count * 12;
+    g_ScratchPad.cells.halves[4] = SELF(PartyMember)->arg.count * 2;
+    g_ScratchPad.cells.halves[5] = SELF(PartyMember)->arg.count * 2;
+    g_ScratchPad.cells.halves[6] = SELF(PartyMember)->arg.count * 14;
     for (i = 0; i < 16; i++) {
         prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
@@ -287,9 +287,9 @@ MATCH static void BMagic_MagicBallDrawRing(void) {
     g_ScratchPad.cells.halves[2] = 0;
     g_ScratchPad.cells.halves[0] = 16;
     g_ScratchPad.cells.halves[1] = 24;
-    g_ScratchPad.cells.halves[4] = SELF(PartyMember)->unk_09;
-    g_ScratchPad.cells.halves[5] = SELF(PartyMember)->unk_09;
-    g_ScratchPad.cells.halves[6] = SELF(PartyMember)->unk_09 * 14;
+    g_ScratchPad.cells.halves[4] = SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[5] = SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[6] = SELF(PartyMember)->arg.count * 14;
     x                            = SELF(PartyMember)->screen_x.value;
     y                            = SELF(PartyMember)->screen_y.value;
     for (i = 0; i < 16; i++) {
@@ -426,10 +426,10 @@ MATCH static void BMagic_MagicBallDrawTrail(void) {
     g_ScratchPad.cells.halves[0] = 24;
     x                            = SELF(PartyMember)->screen_x.value;
     y                            = SELF(PartyMember)->screen_y.value;
-    g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_09 * SELF(PartyMember)->param.tick;
-    g_ScratchPad.cells.halves[4] = SELF(PartyMember)->unk_09 * g_BMagicMagicBallTrailTints[SELF(PartyMember)->param.tick].r;
-    g_ScratchPad.cells.halves[5] = SELF(PartyMember)->unk_09;
-    g_ScratchPad.cells.halves[6] = SELF(PartyMember)->unk_09 * g_BMagicMagicBallTrailTints[SELF(PartyMember)->param.tick].b;
+    g_ScratchPad.cells.halves[3] = SELF(PartyMember)->arg.count * SELF(PartyMember)->param.tick;
+    g_ScratchPad.cells.halves[4] = SELF(PartyMember)->arg.count * g_BMagicMagicBallTrailTints[SELF(PartyMember)->param.tick].r;
+    g_ScratchPad.cells.halves[5] = SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[6] = SELF(PartyMember)->arg.count * g_BMagicMagicBallTrailTints[SELF(PartyMember)->param.tick].b;
     for (i = 0; i < 16; i++) {
         prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);

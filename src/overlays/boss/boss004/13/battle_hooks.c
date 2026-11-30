@@ -31,7 +31,7 @@ MATCH static void Boss_RunStep(void) {
 
 MATCH static void func_800C1A04(void) {
     Battle_RequestEnemyScript(4);
-    SELF(PartyMember)->unk_09 = 60;
+    SELF(PartyMember)->arg.count = 60;
     SELF(PartyMember)->header.step++;
 }
 
@@ -39,8 +39,8 @@ MATCH static void func_800C1A4C(void) {
     u8* result;
     u8  timer;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
         Area_SceneSelectRecord(0x5F);
         if (g_Battle.encounter == 5) {

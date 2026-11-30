@@ -9,7 +9,7 @@
         SELF(PartyMember)->pos.x       = src->pos.x;                          \
         SELF(PartyMember)->pos.y       = src->pos.y;                          \
         SELF(PartyMember)->pos.z       = src->pos.z;                          \
-        SELF(PartyMember)->unk_09      = 0;                                   \
+        SELF(PartyMember)->arg.count   = 0;                                   \
         SELF(PartyMember)->timer       = 0;                                   \
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;  \
     } while (0)

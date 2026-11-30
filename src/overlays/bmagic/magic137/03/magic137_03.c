@@ -18,7 +18,7 @@ MATCH static void BMagic_CoronaStart(void) {
     u8*              effects;
 
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 0x18;
+    SELF(PartyMember)->arg.count  = 0x18;
     SELF(PartyMember)->header.mode += 1;
     slot                               = (u8)Battle_AllocEffect(1, 0x4B);
     g_BattleEffects[slot].target.party = g_Self;
@@ -62,7 +62,7 @@ MATCH static void BMagic_CoronaStart(void) {
 MATCH static void BMagic_CoronaEnd(void) {
     if (SELF(PartyMember)->param.phase == 0) {
         Battle_MarkDamaged(g_Battle.target_selector);
-        SELF(PartyMember)->unk_09 = 30;
+        SELF(PartyMember)->arg.count = 30;
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
         Effect_Reset();
     }
@@ -95,11 +95,11 @@ MATCH static void BMagic_CoronaRayStart(void) {
     SELF(PartyMember)->pos.y.fixed      = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->work[1];
     COORD_INT(SELF(PartyMember)->pos.z) = Area_HeightSample(g_AreaScrollTargetCoordX.fixed, g_AreaScrollTargetCoordY.fixed) + 0x200;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
-    work                      = SELF(PartyMember);
-    work->param.tick          = 0x34;
-    work->work[2]             = 0x2FFF;
-    SELF(PartyMember)->unk_09 = 0;
-    SELF(PartyMember)->timer  = 0x10;
+    work                         = SELF(PartyMember);
+    work->param.tick             = 0x34;
+    work->work[2]                = 0x2FFF;
+    SELF(PartyMember)->arg.count = 0;
+    SELF(PartyMember)->timer     = 0x10;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -110,13 +110,13 @@ MATCH static void BMagic_ChillRayGrow(void) {
     u8           phase = work->param.phase;
     u8           timer;
     phase += 1;
-    timer             = work->unk_09;
+    timer             = work->arg.count;
     work->param.phase = phase + (timer >> 6);
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->timer += 1;
     }
-    count                     = SELF(PartyMember)->unk_09 + 2;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count + 2;
+    SELF(PartyMember)->arg.count = count;
     if (count == 192) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -128,13 +128,13 @@ MATCH static void func_801EF21C(void) {
     u8           phase = work->param.phase;
     u8           timer;
     phase += 1;
-    timer             = work->unk_09;
+    timer             = work->arg.count;
     work->param.phase = phase + (timer >> 6);
     if (g_FrameCount & 0x1) {
         SELF(PartyMember)->timer -= 1;
     }
-    count                     = SELF(PartyMember)->unk_09 - 2;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 2;
+    SELF(PartyMember)->arg.count = count;
     if (count == 96) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -155,7 +155,7 @@ MATCH static void BMagic_CoronaRayDraw(void) {
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
     g_ScratchPad.cells.halves[1] = 128;
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count;
     g_ScratchPad.cells.halves[2] = 128;
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->timer;
     g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->param.tick & 0x3F) << 6;
@@ -180,7 +180,7 @@ MATCH static void BMagic_CoronaRayDraw(void) {
         setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(0x280), g_ScratchPad.cells.halves[2]), FIXED_MUL(rcos(0x280), g_ScratchPad.cells.halves[2]),
                   FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]));
         if (SELF(PartyMember)->header.step == 3) {
-            g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->unk_09 - 48) / 3 * 8;
+            g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->arg.count - 48) / 3 * 8;
         }
         GFX_SET_RGB_ALL(prim, g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1]);
         if (i < 16) {
@@ -243,9 +243,9 @@ MATCH static void BMagic_CoronaFlashDraw(void) {
     } else {
         setXY4(prim, 0x13F, 0, 0, 0, 0x13F, 0xEF, 0, 0xEF);
     }
-    prim->r0 = prim->r3 = prim->g0 = prim->g3 = prim->b0 = prim->b3 = SELF(PartyMember)->unk_09;
-    prim->r1 = prim->r2 = SELF(PartyMember)->unk_09 * 12;
-    prim->g1 = prim->b1 = prim->g2 = prim->b2 = SELF(PartyMember)->unk_09 * 4;
+    prim->r0 = prim->r3 = prim->g0 = prim->g3 = prim->b0 = prim->b3 = SELF(PartyMember)->arg.count;
+    prim->r1 = prim->r2 = SELF(PartyMember)->arg.count * 12;
+    prim->g1 = prim->b1 = prim->g2 = prim->b2 = SELF(PartyMember)->arg.count * 4;
     GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_G4));
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
@@ -256,7 +256,7 @@ MATCH static void BMagic_CoronaFlashDraw(void) {
 /* func_801F001C */
 MATCH static void BMagic_CoronaEnemyStart(void) {
     SELF(PartyMember)->param.phase = 0;
-    SELF(PartyMember)->unk_09      = 0;
+    SELF(PartyMember)->arg.count   = 0;
     Script_Select(3);
     Script_AnimStepLoop();
     Area_AddActor();

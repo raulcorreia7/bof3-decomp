@@ -28,7 +28,7 @@ MATCH static void BMagic_DoomBreathStart(void) {
     SELF(PartyMember)->timer = GFX_PaletteAllocFade(*selected, 0, 0, 0, 1);
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 0;
+    SELF(PartyMember)->arg.count  = 0;
     SELF(PartyMember)->header.mode += 1;
 }
 
@@ -37,7 +37,7 @@ MATCH static void BMagic_DoomBreathBrighten(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r++;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g++;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b++;
-    if (++SELF(PartyMember)->unk_09 == 16) {
+    if (++SELF(PartyMember)->arg.count == 16) {
         g_BattleActiveActor->unk_29 = 2;
         SELF(PartyMember)->header.mode++;
     }
@@ -48,10 +48,10 @@ MATCH static void BMagic_DoomBreathFade(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g--;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b--;
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         GFX_PaletteFreeFadeTarget(g_BattleActiveActor);
         Battle_FadePoisonedBattler(g_Battle.active_battler);
-        SELF(PartyMember)->unk_09 = 16;
+        SELF(PartyMember)->arg.count = 16;
         SELF(PartyMember)->header.mode++;
     }
 }
@@ -95,8 +95,8 @@ MATCH static void BMagic_DoomBreathOrbLaunch(void) {
     u8  timer;
     s32 z;
 
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if ((timer & BYTE_MASK) == 0) {
         SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
         SELF(PartyMember)->work[0] = -0x80000;
@@ -110,7 +110,7 @@ MATCH static void BMagic_DoomBreathOrbLaunch(void) {
         SELF(PartyMember)->pos.z.fixed = z;
         Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->param.tick = 0x1A;
-        SELF(PartyMember)->unk_09     = 0x2C;
+        SELF(PartyMember)->arg.count  = 0x2C;
         SELF(PartyMember)->timer      = 0;
         SELF(PartyMember)->work[4]    = 0;
         SELF(PartyMember)->work[5]    = 0x80;
@@ -122,9 +122,9 @@ MATCH static void func_801EF324(void) {
     PartyMember* work;
     u8           count;
 
-    work         = SELF(PartyMember);
-    count        = work->unk_09 - 1;
-    work->unk_09 = count;
+    work            = SELF(PartyMember);
+    count           = work->arg.count - 1;
+    work->arg.count = count;
     work->pos.x.fixed += work->work[0];
     work->pos.y.fixed += work->work[1];
     if (count == 0) {

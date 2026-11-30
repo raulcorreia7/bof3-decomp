@@ -32,9 +32,9 @@ MATCH void func_800C18FC(void) {
 
 MATCH static void func_800C1940(void) {
     if (Script_AnimStepLoop() != 0) {
-        SELF(PartyMember)->unk_09 = 64;
-        SELF(PartyMember)->timer  = 32;
-        SELF(PartyMember)->unk_03 = 1;
+        SELF(PartyMember)->arg.count = 64;
+        SELF(PartyMember)->timer     = 32;
+        SELF(PartyMember)->sub.step  = 1;
     }
 }
 
@@ -42,7 +42,7 @@ MATCH static void func_800C199C(void) {
     u8* flags;
     u8  timer;
 
-    timer = SELF(PartyMember)->unk_09;
+    timer = SELF(PartyMember)->arg.count;
     if (timer == SELF(PartyMember)->timer) {
         flags = &g_Battle.boss_flags;
         if (!(*flags & 0x4)) {
@@ -52,10 +52,10 @@ MATCH static void func_800C199C(void) {
         func_801D9DBC(0, 0, 11, 65535, 1);
         SELF(PartyMember)->timer = SELF(PartyMember)->timer >> 1;
     } else {
-        SELF(PartyMember)->unk_09 = timer - 1;
+        SELF(PartyMember)->arg.count = timer - 1;
     }
-    if (SELF(PartyMember)->unk_09 == 0) {
-        SELF(PartyMember)->unk_03 += 1;
+    if (SELF(PartyMember)->arg.count == 0) {
+        SELF(PartyMember)->sub.step += 1;
     }
 }
 
@@ -72,8 +72,8 @@ MATCH static void func_800C1A78(void) {
     SELF(PartyMember)->timer                 = 1;
     SELF(PartyMember)->unk_24 |= 0x88;
     SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 2));
-    func_800C23D4(SELF(PartyMember)->unk_09);
-    SELF(PartyMember)->unk_03++;
+    func_800C23D4(SELF(PartyMember)->arg.count);
+    SELF(PartyMember)->sub.step++;
 }
 
 MATCH void func_800C1B40(void) {
@@ -92,7 +92,7 @@ MATCH void func_800C1B40(void) {
         SELF(PartyMember)->timer++;
     }
     if (SELF(PartyMember)->timer >= 64) {
-        SELF(PartyMember)->unk_03++;
+        SELF(PartyMember)->sub.step++;
     }
 }
 
@@ -103,7 +103,7 @@ MATCH static void func_800C1C44(void) {
     SELF(PartyMember)->unk_24 &= 0x77;
     Script_AnimStepLoop();
     EMI_ArchiveLoad(EMI_SLOT_BATL_RET);
-    SELF(PartyMember)->unk_03 += 1;
+    SELF(PartyMember)->sub.step += 1;
 }
 
 MATCH static void func_800C1CBC(void) {
@@ -113,7 +113,7 @@ MATCH static void func_800C1CBC(void) {
         SELF(PartyMember)->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
         SELF(PartyMember)->header.mode = 6;
         SELF(PartyMember)->header.step = 4;
-        SELF(PartyMember)->unk_03      = 6;
+        SELF(PartyMember)->sub.step    = 6;
     }
 }
 

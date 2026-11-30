@@ -8,10 +8,10 @@ MATCH static void BMagic_DrawRingTriangles(void) {
     x                            = SELF(PartyMember)->screen_x.value;
     y                            = SELF(PartyMember)->screen_y.value;
     g_ScratchPad.cells.halves[0] = 8;
-    g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_09 * 12;
-    g_ScratchPad.cells.halves[4] = (s8)SELF(PartyMember)->unk_5D * SELF(PartyMember)->unk_09;
-    g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->unk_5E * SELF(PartyMember)->unk_09;
-    g_ScratchPad.cells.halves[6] = (s8)SELF(PartyMember)->unk_5F * SELF(PartyMember)->unk_09;
+    g_ScratchPad.cells.halves[3] = SELF(PartyMember)->arg.count * 12;
+    g_ScratchPad.cells.halves[4] = (s8)SELF(PartyMember)->unk_5D * SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->unk_5E * SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[6] = (s8)SELF(PartyMember)->unk_5F * SELF(PartyMember)->arg.count;
     for (i = 0; i < 8; i++) {
         prim = (POLY_G3*)g_GfxPrimCursor;
         SetPolyG3(prim);

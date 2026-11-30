@@ -17,7 +17,7 @@ MATCH static void BMagic_PilferStart(void) {
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     SELF(PartyMember)->param.tick  = 0;
-    SELF(PartyMember)->unk_09      = 0x1E;
+    SELF(PartyMember)->arg.count   = 0x1E;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(12, 2);
     slot                                             = func_801E590C(1, 0x45);
@@ -85,12 +85,12 @@ MATCH static void BMagic_PilferWait(void) {
     u8 counter;
 
     if (SELF(PartyMember)->param.tick == 0) {
-        if (SELF(PartyMember)->unk_09 == 0x1E) {
+        if (SELF(PartyMember)->arg.count == 0x1E) {
             Battle_SelectActiveBattlerScript(4, 0);
             BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
         }
-        counter                   = SELF(PartyMember)->unk_09 - 1;
-        SELF(PartyMember)->unk_09 = counter;
+        counter                      = SELF(PartyMember)->arg.count - 1;
+        SELF(PartyMember)->arg.count = counter;
         if (!(counter & BYTE_MASK)) {
             SELF(PartyMember)->header.mode += 1;
         }
@@ -144,8 +144,8 @@ MATCH static void BMagic_PilferCloneRun(void) {
     u8 timer;
 
     Script_AnimStepOnce();
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         Battle_PlayActiveBattlerSE(0, 4);
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;

@@ -22,9 +22,9 @@ MATCH static void BMagic_AccessionInit(void) {
         SELF(PartyMember)->header.step += 1;
     }
     if (g_Game.members[g_Battle.target_selector].chr.character_id == CHAR_ID_RYU_YOUNG) {
-        SELF(PartyMember)->unk_09 = 3;
+        SELF(PartyMember)->arg.count = 3;
     } else {
-        SELF(PartyMember)->unk_09 = 30;
+        SELF(PartyMember)->arg.count = 30;
     }
     SELF(PartyMember)->header.mode += 1;
 }
@@ -54,7 +54,7 @@ MATCH static void BMagic_AccessionCastStart(void) {
     g_Self     = battler;
     Script_Request((battler->facing + 0x3C) & BYTE_MASK);
     g_Self = saved_work;
-    saved_work->unk_03 += 1;
+    saved_work->sub.step += 1;
 }
 
 /* func_801EEF24 */
@@ -65,8 +65,8 @@ MATCH static void BMagic_AccessionCastWait(void) {
     s32          cue;
     u32          slot;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         cue = EMI_SE_ID(SND_BANK_COMMON, 0x01);
         if (g_Game.members[g_Battle.target_selector].chr.character_id == CHAR_ID_RYU_YOUNG) {
@@ -87,7 +87,7 @@ MATCH static void BMagic_AccessionCastWait(void) {
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = BMAGIC_ACCESSION_EFFECT_SEQUENCE;
     g_BattleEffects[slot].target.party = work;
-    SELF(PartyMember)->unk_03 += 1;
+    SELF(PartyMember)->sub.step += 1;
 }
 
 /* Loads the character archive the active battler's facing selects from the dragon-form row once the sequence has marked the task ready (byte 0x0B is 1), then advances byte 0x03. */
@@ -102,7 +102,7 @@ MATCH static void BMagic_AccessionSoloLoad(void) {
             archive_id = D_800B499C[g_Battle.dragon_form][1][g_EmiLoadedCharacterIndex];
         }
         EMI_ArchiveLoad(archive_id);
-        SELF(PartyMember)->unk_03 += 1;
+        SELF(PartyMember)->sub.step += 1;
     }
 }
 
@@ -126,7 +126,7 @@ MATCH static void BMagic_AccessionSoloShow(void) {
         GFX_PaletteUploadRows();
         Script_Request((SELF(PartyMember)->facing + 4) & BYTE_MASK);
         g_Self = saved;
-        saved->unk_03 += 1;
+        saved->sub.step += 1;
     }
 }
 
@@ -142,7 +142,7 @@ MATCH static void BMagic_AccessionTransformEnd(void) {
     g_Self = saved_work;
     saved_work->header.mode += 1;
     SELF(PartyMember)->header.step = 0;
-    SELF(PartyMember)->unk_03      = 0;
+    SELF(PartyMember)->sub.step    = 0;
 }
 
 /* func_801EF318 */
@@ -169,7 +169,7 @@ MATCH static void BMagic_AccessionMergeLoad(void) {
             archive_id = D_800B499C[g_Battle.dragon_form][1][0];
         }
         EMI_ArchiveLoad(archive_id);
-        SELF(PartyMember)->unk_03 += 1;
+        SELF(PartyMember)->sub.step += 1;
     }
 }
 
@@ -241,7 +241,7 @@ MATCH static void BMagic_AccessionMerge(void) {
     GFX_PaletteUploadRows();
     Script_Request((u8)(SELF(PartyMember)->facing + 4));
     SELF_SET(task);
-    task->unk_03 += 1;
+    task->sub.step += 1;
 }
 
 /* func_801EF938 */
@@ -277,7 +277,7 @@ MATCH static void BMagic_AccessionSequenceSpawnBand(void) {
     SELF(PartyMember)->pos.y.fixed      = y;
     COORD_INT(SELF(PartyMember)->pos.z) = Area_HeightSample(SELF(PartyMember)->pos.x.fixed, y);
     SELF(PartyMember)->param.tick       = 0;
-    SELF(PartyMember)->unk_09           = 4;
+    SELF(PartyMember)->arg.count        = 4;
     SELF(PartyMember)->header.step += 1;
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_ACCESSION) & BYTE_MASK;
     work                               = SELF(PartyMember);
@@ -294,15 +294,15 @@ MATCH static void BMagic_AccessionSequenceSpawnGlow(void) {
     u32          slot;
     PartyMember* work;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (count == 0) {
         slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_ACCESSION) & BYTE_MASK;
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_ACCESSION_EFFECT_GLOW;
         g_BattleEffects[slot].target.party = work;
         SELF(PartyMember)->param.tick += 1;
-        SELF(PartyMember)->unk_09 = 4;
+        SELF(PartyMember)->arg.count = 4;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -313,7 +313,7 @@ MATCH static void BMagic_AccessionSequenceSpawnDome(void) {
     PartyMember* task;
     u32          slot;
 
-    if (--SELF(PartyMember)->unk_09 == 0) {
+    if (--SELF(PartyMember)->arg.count == 0) {
         slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_ACCESSION) & BYTE_MASK;
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_ACCESSION_EFFECT_DOME;
@@ -321,7 +321,7 @@ MATCH static void BMagic_AccessionSequenceSpawnDome(void) {
         g_BattleEffects[slot].target.party = work;
         task->param.tick += 1;
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x03));
-        SELF(PartyMember)->unk_09 = 20;
+        SELF(PartyMember)->arg.count = 20;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -330,8 +330,8 @@ MATCH static void BMagic_AccessionSequenceSpawnDome(void) {
 MATCH static void BMagic_AccessionSequenceWait(void) {
     u8 count;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (count == 0) {
         BATTLE_ACTIVE_WORK->param.tick = 1;
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
@@ -376,17 +376,17 @@ MATCH static void BMagic_AccessionDomeStart(void) {
     PartyMember* actor = g_BattleEffectBattler;
     s32          z;
 
-    work->pos.x.fixed             = actor->pos.x.fixed;
-    work->pos.y.fixed             = actor->pos.y.fixed;
-    z                             = actor->pos.z.fixed;
-    work->unk_5D                  = 0x10;
-    work->pos.z.fixed             = z;
-    SELF(PartyMember)->unk_5E     = 0x10;
-    SELF(PartyMember)->unk_5F     = 0x24;
-    SELF(PartyMember)->unk_04     = 0;
-    SELF(PartyMember)->param.tick = 0;
-    SELF(PartyMember)->unk_09     = 0;
-    SELF(PartyMember)->timer      = 30;
+    work->pos.x.fixed               = actor->pos.x.fixed;
+    work->pos.y.fixed               = actor->pos.y.fixed;
+    z                               = actor->pos.z.fixed;
+    work->unk_5D                    = 0x10;
+    work->pos.z.fixed               = z;
+    SELF(PartyMember)->unk_5E       = 0x10;
+    SELF(PartyMember)->unk_5F       = 0x24;
+    SELF(PartyMember)->pick.variant = 0;
+    SELF(PartyMember)->param.tick   = 0;
+    SELF(PartyMember)->arg.count    = 0;
+    SELF(PartyMember)->timer        = 30;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -394,7 +394,7 @@ MATCH static void BMagic_AccessionDomeStart(void) {
 MATCH static void BMagic_AccessionDomeGrow(void) {
     u8 timer;
 
-    BMAGIC_STEP_TIMER(unk_09, 2, 32);
+    BMAGIC_STEP_TIMER(arg.count, 2, 32);
 }
 
 /* func_801EFF94 */
@@ -407,9 +407,9 @@ MATCH static void BMagic_AccessionDomeSpawnRays(void) {
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_ACCESSION_EFFECT_RAY;
         g_BattleEffects[slot].target.party = work;
-        g_BattleEffects[slot].unk_04       = SELF(PartyMember)->unk_04 & 0xF;
+        g_BattleEffects[slot].unk_04       = SELF(PartyMember)->pick.variant & 0xF;
         SELF(PartyMember)->param.tick += 1;
-        SELF(PartyMember)->unk_04 += 1;
+        SELF(PartyMember)->pick.variant += 1;
     }
     if (g_BattleEffectBattler->header.step == 5) {
         if (--SELF(PartyMember)->timer == 0) {
@@ -462,7 +462,7 @@ MATCH static void BMagic_AccessionDrawDome(void) {
     u8       i;
 
     g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->unk_5D * 15;
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 16;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 16;
     g_ScratchPad.cells.halves[1] = FIXED_MUL(rsin(ANGLE_90), g_ScratchPad.cells.halves[0]);
     g_ScratchPad.cells.halves[3] = FIXED_MUL(rcos(ANGLE_90), g_ScratchPad.cells.halves[0]);
     for (ring = 9; ring <= 16; ring++) {
@@ -516,10 +516,10 @@ MATCH static void BMagic_AccessionDrawFlare(void) {
 
     g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->unk_5E * 12;
     g_ScratchPad.cells.halves[6] = (s8)SELF(PartyMember)->unk_5E * 8;
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 16;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 16;
     g_ScratchPad.cells.halves[2] = FIXED_MUL(rsin(ANGLE_90), g_ScratchPad.cells.halves[0]);
     g_ScratchPad.cells.halves[4] = FIXED_MUL(rcos(ANGLE_90), g_ScratchPad.cells.halves[0]);
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 * 18;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 18;
     g_ScratchPad.cells.halves[7] = ((s8)SELF(PartyMember)->unk_5F + RANDOM_MASK(3)) * 32;
     g_ScratchPad.cells.halves[1] = FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[0]);
     g_ScratchPad.cells.halves[3] = FIXED_MUL(rcos(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[0]);
@@ -568,9 +568,9 @@ MATCH static void BMagic_AccessionRayUpdate(void) {
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
         work = SELF(PartyMember);
-        work->unk_09 += 2;
+        work->arg.count += 2;
         work->work[0] += 1;
-        BMagic_AccessionDrawRay(g_BMagicAccessionRayAngles[SELF(PartyMember)->unk_04][0] + SELF(PartyMember)->unk_09, g_BMagicAccessionRayAngles[SELF(PartyMember)->unk_04][1]);
+        BMagic_AccessionDrawRay(g_BMagicAccessionRayAngles[SELF(PartyMember)->pick.variant][0] + SELF(PartyMember)->arg.count, g_BMagicAccessionRayAngles[SELF(PartyMember)->pick.variant][1]);
         PopMatrix();
     }
 }
@@ -588,7 +588,7 @@ MATCH static void BMagic_AccessionRayStart(void) {
     work->unk_5D                   = 0x10;
     work->work[0]                  = value;
     SELF(PartyMember)->param.tick  = 0;
-    SELF(PartyMember)->unk_09      = 0;
+    SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->timer       = 4;
     SELF(PartyMember)->header.step += 1;
 }
@@ -683,14 +683,14 @@ MATCH static void BMagic_AccessionBandUpdate(void) {
 MATCH static void BMagic_AccessionBandStart(void) {
     u8 count;
 
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
         SELF(PartyMember)->param.tick  = RANDOM_MASK(0xF);
-        SELF(PartyMember)->unk_09      = 0;
+        SELF(PartyMember)->arg.count   = 0;
         SELF(PartyMember)->timer       = 0;
         SELF(PartyMember)->header.step += 1;
     }
@@ -701,7 +701,7 @@ MATCH static void BMagic_AccessionBandGrow(void) {
     SELF(PartyMember)->param.tick += 1;
     SELF(PartyMember)->timer += 4;
     if (SELF(PartyMember)->timer == 16) {
-        SELF(PartyMember)->unk_09 = 8;
+        SELF(PartyMember)->arg.count = 8;
         SELF(PartyMember)->header.step += 1;
     }
 }

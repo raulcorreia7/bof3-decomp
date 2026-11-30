@@ -154,12 +154,12 @@ typedef Pos2 BMagicTrailPoint;
 #define BMAGIC_TRAIL_LENGTH 32
 
 /* Shift the points of the trail TRAIL[unk_04] from unk_0B up to unk_0A - 1 one place toward the end, freeing the point at unk_0B. A statement macro. */
-#define BMAGIC_SHIFT_TRAIL(TRAIL)                                                                \
-    i = SELF(PartyMember)->timer - 1;                                                            \
-    while (i >= SELF(PartyMember)->param.tick) {                                                 \
-        (TRAIL)[SELF(PartyMember)->unk_04][i + 1].vx = (TRAIL)[SELF(PartyMember)->unk_04][i].vx; \
-        (TRAIL)[SELF(PartyMember)->unk_04][i + 1].vy = (TRAIL)[SELF(PartyMember)->unk_04][i].vy; \
-        i -= 1;                                                                                  \
+#define BMAGIC_SHIFT_TRAIL(TRAIL)                                                                            \
+    i = SELF(PartyMember)->timer - 1;                                                                        \
+    while (i >= SELF(PartyMember)->param.tick) {                                                             \
+        (TRAIL)[SELF(PartyMember)->pick.variant][i + 1].vx = (TRAIL)[SELF(PartyMember)->pick.variant][i].vx; \
+        (TRAIL)[SELF(PartyMember)->pick.variant][i + 1].vy = (TRAIL)[SELF(PartyMember)->pick.variant][i].vy; \
+        i -= 1;                                                                                              \
     }
 
 /* Decrement the active effect ticker. */
@@ -202,8 +202,8 @@ static inline void BMagic_ResetLocalWork(void) {
     SELF(PartyMember)->header.flags = 0;
     SELF(PartyMember)->header.mode  = 0;
     SELF(PartyMember)->header.step  = 0;
-    SELF(PartyMember)->unk_03       = 0;
-    SELF(PartyMember)->unk_04       = 0;
+    SELF(PartyMember)->sub.step     = 0;
+    SELF(PartyMember)->pick.work    = 0;
 }
 
 /* Free every row of the image's effect slot table, counting with `i`. */
@@ -242,7 +242,7 @@ static inline void BMagic_CountDownEffectTimer(u8 step) {
     u8           count;
 
     work = SELF(PartyMember);
-    work->unk_09 += step;
+    work->arg.count += step;
     work        = SELF(PartyMember);
     count       = work->timer - 1;
     work->timer = count;
@@ -259,7 +259,7 @@ static inline void BMagic_AdvanceEffectStep(u8 limit) {
 
     work = SELF(PartyMember);
     if (work->param.tick < limit) {
-        work->unk_09      = 8;
+        work->arg.count   = 8;
         work              = SELF(PartyMember);
         work->header.mode = work->header.mode + 1;
     }
@@ -279,18 +279,18 @@ static inline void BMagic_AdvanceEffectStep(u8 limit) {
     }
 
 /* Swing the area camera pitch by 20 each tick, up on odd timer values and down on even ones; at zero, rest it at -60 degrees, reload the timer with `settle_ticks` and go to the next step. */
-#define BMAGIC_SWING_CAMERA(settle_ticks)               \
-    do {                                                \
-        if ((SELF(PartyMember)->unk_09 & 1) != 0) {     \
-            g_AreaCameraAngle.vx += 20;                 \
-        } else {                                        \
-            g_AreaCameraAngle.vx -= 20;                 \
-        }                                               \
-        if (--SELF(PartyMember)->unk_09 == 0) {         \
-            g_AreaCameraAngle.vx      = -DEG(60);       \
-            SELF(PartyMember)->unk_09 = (settle_ticks); \
-            SELF(PartyMember)->header.step++;           \
-        }                                               \
+#define BMAGIC_SWING_CAMERA(settle_ticks)                  \
+    do {                                                   \
+        if ((SELF(PartyMember)->arg.count & 1) != 0) {     \
+            g_AreaCameraAngle.vx += 20;                    \
+        } else {                                           \
+            g_AreaCameraAngle.vx -= 20;                    \
+        }                                                  \
+        if (--SELF(PartyMember)->arg.count == 0) {         \
+            g_AreaCameraAngle.vx         = -DEG(60);       \
+            SELF(PartyMember)->arg.count = (settle_ticks); \
+            SELF(PartyMember)->header.step++;              \
+        }                                                  \
     } while (0)
 
 /* The step handlers Effect_DrawRings runs, indexed by header.step (byte 0x02). */
@@ -459,12 +459,12 @@ void Effect_DrawTexturedQuad(void);
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1; \
     }
 
-#define EFFECT_ADVANCE_AT_COUNT(increment, limit)   \
-    do {                                            \
-        SELF(PartyMember)->unk_09 += (increment);   \
-        if (SELF(PartyMember)->unk_09 == (limit)) { \
-            SELF(PartyMember)->header.step += 1;    \
-        }                                           \
+#define EFFECT_ADVANCE_AT_COUNT(increment, limit)      \
+    do {                                               \
+        SELF(PartyMember)->arg.count += (increment);   \
+        if (SELF(PartyMember)->arg.count == (limit)) { \
+            SELF(PartyMember)->header.step += 1;       \
+        }                                              \
     } while (0)
 
 /* Prototypes the images of this group share. */

@@ -27,7 +27,7 @@ MATCH void func_801F2C6C(void) {
         g_Game.members[0].u.turn.command.target |= 0x40;
         Script_Select(0x6FU);
         g_Self = task;
-        g_Game.members[0].unk_07 &= 0x11;
+        g_Game.members[0].fade.work &= 0x11;
         task->header.mode = 2;
     }
 }
@@ -44,7 +44,7 @@ MATCH void func_801F2CF8(void) {
     if (D_80145EE8 == 0xC && D_80145EDA == 1) {
         Script_Select(0x6E);
         g_Self = actor;
-        g_Game.members[0].unk_07 &= 0x11;
+        g_Game.members[0].fade.work &= 0x11;
         actor->header.mode = 3;
     }
 }

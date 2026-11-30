@@ -14,7 +14,7 @@ MATCH static void BMagic_EyeBeamStart(void) {
     D_801EFA9C.offset = 0;
     D_801EFA9C.angle  = 0;
     func_801EF6B0();
-    SELF(PartyMember)->unk_09 = 0x3C;
+    SELF(PartyMember)->arg.count = 0x3C;
     SELF(PartyMember)->header.mode += 1;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
@@ -25,8 +25,8 @@ MATCH static void BMagic_EyeBeamCharge(void) {
 
     BMagic_EyeBeamSparksSpawn();
     func_801EF8EC();
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
     }
@@ -35,7 +35,7 @@ MATCH static void BMagic_EyeBeamCharge(void) {
 /* func_801EEDCC */
 MATCH static void BMagic_EyeBeamWaitSparks(void) {
     if (func_801EF8EC() == 0) {
-        SELF(PartyMember)->unk_09      = 4;
+        SELF(PartyMember)->arg.count   = 4;
         SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
     }
 }
@@ -49,10 +49,10 @@ MATCH static void BMagic_EyeBeamWiden(void) {
     *radius += 0x40;
     D_801EFA9C.offset += 96;
     BMagic_EyeBeamDraw();
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
-        SELF(PartyMember)->unk_09 = 120;
+        SELF(PartyMember)->arg.count = 120;
         SELF(PartyMember)->header.mode += 1;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
@@ -65,10 +65,10 @@ MATCH static void BMagic_EyeBeamFire(void) {
     D_801EFA9C.radius = ((g_FrameCount & 0x1) * 16) + 256;
     D_801EFA9C.angle -= ANGLE_45;
     BMagic_EyeBeamDraw();
-    count                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = count;
+    count                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
-        SELF(PartyMember)->unk_09 = 4;
+        SELF(PartyMember)->arg.count = 4;
         SELF(PartyMember)->header.mode += 1;
         Battle_MarkDamaged(g_Battle.target_selector);
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
@@ -83,8 +83,8 @@ MATCH void func_801EEF80(void) {
     *radius -= 0x40;
     D_801EFA9C.offset -= 96;
     BMagic_EyeBeamDraw();
-    timer                     = SELF(PartyMember)->unk_09 - 1;
-    SELF(PartyMember)->unk_09 = timer;
+    timer                        = SELF(PartyMember)->arg.count - 1;
+    SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         SELF(PartyMember)->header.mode += 1;
     }

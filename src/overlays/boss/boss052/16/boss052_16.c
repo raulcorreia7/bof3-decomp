@@ -57,7 +57,7 @@ MATCH static void func_800C19CC(void) {
     s32              enemy;
 
     task = SELF(PartyMember);
-    if (task->header.mode != 7 || task->header.step != 1 || task->unk_09 != 0) {
+    if (task->header.mode != 7 || task->header.step != 1 || task->arg.count != 0) {
         return;
     }
 

@@ -4,9 +4,9 @@ MATCH static void Effect_TickOnTimerNegative(void) {
     PartyMember* work;
     s8           timer;
 
-    work         = SELF(PartyMember);
-    timer        = work->unk_09 - 2;
-    work->unk_09 = timer;
+    work            = SELF(PartyMember);
+    timer           = work->arg.count - 2;
+    work->arg.count = timer;
     if (timer < 0) {
         work             = g_BattleEffectBattler;
         work->param.tick = work->param.tick - 1;
