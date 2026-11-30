@@ -26,7 +26,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801CF718 */
 MATCH void PlChar_RunFacingTurnSubMode(void) {
-    SYS_DISPATCH_TASK(D_801D09C4, 3, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharFacingTurnSubModeRoutines, 3, g_Self);
 }
 
 /* func_801CF75C */

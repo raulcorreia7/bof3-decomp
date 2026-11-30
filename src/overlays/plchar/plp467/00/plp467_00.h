@@ -19,12 +19,16 @@
 extern Callback D_801D03AC[];
 extern Callback D_801D03B8[];
 extern Callback D_801D03C4[];
-extern Callback D_801D03CC[];
-extern Callback D_801D03E0[];
+/* D_801D03CC */
+extern Callback g_PlCharPersonalActionSubModeRoutines[];
+/* D_801D03E0 */
+extern Callback g_PlCharFacingTurnSubModeRoutines[];
 extern Callback D_801D03EC[];
 extern Callback D_801D03F8[];
-extern Callback D_801D0404[];
-extern Callback D_801D0410[];
+/* D_801D0404 */
+extern Callback g_PlCharRouteModeRoutines[];
+/* D_801D0410 */
+extern Callback g_PlCharCharacterModeRoutines[];
 
 extern s32  func_801CF3C0(void);
 /* func_801CF564 */

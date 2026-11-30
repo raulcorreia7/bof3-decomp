@@ -18,7 +18,9 @@ extern Callback D_801CFCC8[];
 extern Callback D_801CFCD4[];
 extern Callback D_801CFCE0[];
 extern Callback D_801CFCEC[];
-extern Callback D_801CFCF4[];
-extern Callback D_801CFD00[];
+/* D_801CFCF4 */
+extern Callback g_PlCharRouteModeRoutines[];
+/* D_801CFD00 */
+extern Callback g_PlCharCharacterModeRoutines[];
 
 #endif

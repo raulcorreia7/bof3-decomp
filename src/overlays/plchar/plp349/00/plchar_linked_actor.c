@@ -22,7 +22,7 @@ MATCH s32 PlChar_ProbeCellSpawnLinked(s16 x, s16 y) {
 
 /* func_801CEF10 */
 MATCH void PlChar_RunFacingTurnSubMode(void) {
-    SYS_DISPATCH_TASK(D_801CF614, 3, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharFacingTurnSubModeRoutines, 3, g_Self);
 }
 
 MATCH void func_801CEF54(void) {

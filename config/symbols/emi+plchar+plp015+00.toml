@@ -21,3 +21,5 @@ PlChar_ClaimLinkSlot = { addr = 0x801CF91C, type = "func", source = "When script
 PlChar_PollScriptRequest = { addr = 0x801CFA28, type = "func", source = "With option_flags set, requests the script of direction once Script_AnimStepOnce reports ready and clears the flags; otherwise, when ready and the actor slot in param.actor_slot is free, clears the marker at byte 0x2B and the panel mode byte." }
 PlChar_RunCharacterRouteMode = { addr = 0x801CFAFC, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunRyuRouteMode, PlChar_RunNinaRouteMode, PlChar_RunMomoRouteMode" }
 PlChar_RunCharacterMode = { addr = 0x801CFB40, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunWalkProbeMode, PlChar_RunSpawnedActorTurnMode, PlChar_RunLinkSlotMode" }
+g_PlCharRouteModeRoutines = { addr = 0x801CFBC8, source = "table of PlChar_RunCharacterRouteMode" }
+g_PlCharCharacterModeRoutines = { addr = 0x801CFBD4, source = "table of PlChar_RunCharacterMode" }

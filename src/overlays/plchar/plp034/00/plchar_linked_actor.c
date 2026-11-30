@@ -22,7 +22,7 @@ MATCH s32 func_801CF940(s16 x, s16 y) {
 
 /* func_801CFC38 */
 MATCH void PlChar_RunFacingTurnSubMode(void) {
-    SYS_DISPATCH_TASK(D_801D0334, 3, g_Self);
+    SYS_DISPATCH_TASK(g_PlCharFacingTurnSubModeRoutines, 3, g_Self);
 }
 
 MATCH void func_801CFC7C(void) {
