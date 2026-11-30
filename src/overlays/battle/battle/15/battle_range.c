@@ -518,7 +518,7 @@ MATCH void Battle_CopyPalette(void) {
         *dst++ = *src++;
         i++;
     } while (i < 256u);
-    MEM(u8, 0x80145988u) = 1u;
+    g_GfxPalettePending = 1u;
 }
 
 /* publishes the active battler's work record for the pending-action update: local battlers (type under 3)

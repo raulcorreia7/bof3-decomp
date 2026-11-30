@@ -153,8 +153,7 @@ MATCH void Battle_UpdateGameOver(void) {
 
 MATCH void func_801EF180(s32 shade) {
     SPRT* sprt;
-    /* FAKE: keeps the first two sprites' y coordinate in retail register s2. */
-    FAKE_REG(s16, y, "s2");
+    s16   y;
     /* FAKE: keeps the last two sprites' x coordinate in retail register s1. */
     FAKE_REG(s16, x, "s1");
 

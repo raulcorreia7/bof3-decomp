@@ -88,7 +88,7 @@ MATCH void func_801DE698(void) {
             return;
         }
     }
-    g_UIPanelTasks[4].unk_0A = SP_REF(u8, 0);
+    g_UIPanelTasks[4].unk_0A = g_ScratchPad.cells.bytes[0];
 }
 
 MATCH void func_801DE754(void) {

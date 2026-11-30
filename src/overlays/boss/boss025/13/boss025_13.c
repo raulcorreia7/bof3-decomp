@@ -503,7 +503,7 @@ MATCH u8 Boss_RunBattleEvent(u32 mode) {
         case BOSS_EVENT_TURN_END:
             if (!(g_Battle.outcome.result & 4) && (g_Battle.boss_flags & 0x10)) {
                 g_Battle.boss_flags &= 0xEF;
-                SP_REF(PartyMember*, 0x44u) = (PartyMember*)D_801EB748;
+                SELF_SET(D_801EB748);
                 Script_Request(0xC);
                 g_Battle.boss_flags |= 8;
             }

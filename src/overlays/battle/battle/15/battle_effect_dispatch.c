@@ -7,7 +7,7 @@ MATCH void func_800AD26C(void) {
 
 MATCH void func_800AD2EC(void) {
     volatile u8* record;
-    u8*          ptr;
+    PartyMember* ptr;
     u32          first;
     u32          second;
     u8           remainder;
@@ -39,9 +39,9 @@ MATCH void func_800AD2EC(void) {
     count                           = record[1];
     label                           = g_UIPanelTasks[21].pos.vy;
     record[1]                       = count + 1;
-    ptr                             = SELF_BYTES;
+    ptr                             = SELF(PartyMember);
     *(u16*)(record + 0x30)          = (second / 3 * 0x10 & 0x1FE0) + (0x30 + label);
-    Script_Select(ptr[0x4B]);
+    Script_Select(ptr->unk_4B);
     Area_AddActor();
 }
 

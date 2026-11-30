@@ -465,12 +465,12 @@ MATCH void func_801EA254(u8* scale, s16* max_value, s16* last_max, s16* value, s
             *delta = *scale;
             *scale = 0;
         } else {
-            SP_REF(u8, 0x0) = *scale;
-            *scale          = (*target * BATTLE_BAR_SCALE_MAX / *max_value);
+            g_ScratchPad.cells.bytes[0] = *scale;
+            *scale                      = (*target * BATTLE_BAR_SCALE_MAX / *max_value);
             if (*target != 0 && *scale == 0) {
                 *scale = 1;
             }
-            *delta = SP_REF(u8, 0x0) - *scale;
+            *delta = g_ScratchPad.cells.bytes[0] - *scale;
         }
         *steps     = *delta >> BATTLE_BAR_STEP_SHIFT;
         *direction = 1;
