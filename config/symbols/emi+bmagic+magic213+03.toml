@@ -8,6 +8,7 @@ Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer,
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true }
 g_BattleEffects = { addr = 0x801EC330, alias = true }
+g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 Effect_StartOnZeroTick = { addr = 0x801EEF74, type = "func", source = "When the effect ticker (byte 0x0B) is zero raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic213 (Noting)." }
 BMagic_DispatchEffectMode = { addr = 0x801EEFC0, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic213." }
 Effect_TickOnZeroTick = { addr = 0x801EF490, type = "func", source = "When the effect ticker (byte 0x0B) is zero lowers the ticker of battler g_BattleEffectBattler and clears the effect in magic213 (Noting)." }

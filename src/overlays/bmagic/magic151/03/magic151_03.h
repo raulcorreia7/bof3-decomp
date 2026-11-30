@@ -56,18 +56,19 @@ void                 BMagic_AccessionDrawRay(u8 azimuth, u8 polar);
 void                 BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask);
 
 /* D_801F24B8 */
-extern Callback g_BMagicAccessionDomeStepRoutines[];
+extern Callback    g_BMagicAccessionDomeStepRoutines[];
 /* The azimuth and polar angle of each ray by ray index. */
 /* D_801F24D0 */
-extern u8       g_BMagicAccessionRayAngles[][2];
+extern u8          g_BMagicAccessionRayAngles[][2];
 /* D_801F24F0 */
-extern Callback g_BMagicAccessionRayStepRoutines[];
+extern Callback    g_BMagicAccessionRayStepRoutines[];
 /* D_801F24FC */
-extern Callback g_BMagicAccessionBandStepRoutines[];
+extern Callback    g_BMagicAccessionBandStepRoutines[];
 /* D_801F250C */
-extern Callback g_BMagicAccessionGlowStepRoutines[];
-void            Effect_SetActorMatrix_801F1DC0(void);
-void            BMagic_DrawGlowRingInner(void);
-void            BMagic_DrawGlowRingOuter(void);
+extern Callback    g_BMagicAccessionGlowStepRoutines[];
+extern MagicModule g_BMagicModule;
+void               Effect_SetActorMatrix_801F1DC0(void);
+void               BMagic_DrawGlowRingInner(void);
+void               BMagic_DrawGlowRingOuter(void);
 
 #endif

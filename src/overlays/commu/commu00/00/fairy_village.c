@@ -399,7 +399,7 @@ MATCH s32 Fairy_ResolveExploreTrips(void) {
                 if (g_FairyJobs[index].record_state < 2) {
                     trip   = D_801457A9[entry] * 2 + 1;
                     chance = trip * 10 - g_Fairies[index][5] * trip;
-                    roll   = rand() & 0x7F;
+                    roll   = RANDOM_MASK(0x7F);
                     if (roll > 100) {
                         roll -= 100;
                     }
@@ -413,7 +413,7 @@ MATCH s32 Fairy_ResolveExploreTrips(void) {
                         g_FairyJobs[index].record_state                  = 3;
                         D_80145E60[(u16)(g_FairyVillageUpdateCount * 2)] = 2;
                     } else {
-                        roll = rand() & 0x7F;
+                        roll = RANDOM_MASK(0x7F);
                         if (roll > 100) {
                             roll -= 100;
                         }

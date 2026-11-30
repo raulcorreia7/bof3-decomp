@@ -26,6 +26,8 @@ ASSERT_SIZE(Coord, 0x04);
 /* A whole number of cells as a 16.16 coordinate: `TO_COORD(12) + COORD_HALF` is 12.5. */
 #define TO_COORD(n)      ((n) << 16)
 #define COORD_HALF       0x8000
+/* One whole cell, or 1.0 as a 16.16 scale. */
+#define COORD_ONE        TO_COORD(1)
 
 /* A whole number of cells plus a half: `TO_COORD_HALF(1)` is 1.5. */
 #define TO_COORD_HALF(n) (TO_COORD(n) + COORD_HALF)

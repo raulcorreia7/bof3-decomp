@@ -173,9 +173,7 @@ MATCH void func_801F3278(void) {
     }
 
     bottom = z - 0x18;
-    if (bottom < 0) {
-        bottom = 0;
-    }
+    CLAMP_MIN(bottom, 0);
 
     func_801F3584(top, bottom, 1);
 
@@ -245,36 +243,28 @@ MATCH void func_801F3304(void) {
     }
     point4 = value;
     point5 = current - 0x98;
-    if (point5 < 0) {
-        point5 = 0;
-    }
+    CLAMP_MIN(point5, 0);
     value = 0x100;
     if (point5 < 0x100) {
         value = point5;
     }
     point5 = value;
     point6 = SELF(Actor)->pos.z.fixed - 0xC0;
-    if (point6 < 0) {
-        point6 = 0;
-    }
+    CLAMP_MIN(point6, 0);
     value = 0x100;
     if (point6 < 0x100) {
         value = point6;
     }
     point6 = value;
     point7 = SELF(Actor)->pos.z.fixed - 0xE0;
-    if (point7 < 0) {
-        point7 = 0;
-    }
+    CLAMP_MIN(point7, 0);
     value = 0x100;
     if (point7 < 0x100) {
         value = point7;
     }
     point7 = value;
     point8 = SELF(Actor)->pos.z.fixed - 0x100;
-    if (point8 < 0) {
-        point8 = 0;
-    }
+    CLAMP_MIN(point8, 0);
     value = 0x100;
     if (point8 < 0x100) {
         value = point8;

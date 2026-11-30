@@ -126,8 +126,8 @@ MATCH void BMagic_SwirlDraw(s32 twist) {
     ring_angle = 0;
     for (ring = 0; ring < BMAGIC_SWIRL_RINGS + 1; ring++) {
         for (segment = 0; segment < BMAGIC_SWIRL_SEGMENTS; segment++) {
-            g_BMagicSwirlTexOffsets[ring][segment].x = (rsin(segment << 8) * ring * (SELF(Magic109Task)->radius >> 3)) >> 12;
-            g_BMagicSwirlTexOffsets[ring][segment].y = (rcos(segment << 8) * ring * (SELF(Magic109Task)->radius >> 3)) >> 12;
+            g_BMagicSwirlTexOffsets[ring][segment].x = FIXED_MUL(rsin(segment << 8) * ring, (SELF(Magic109Task)->radius >> 3));
+            g_BMagicSwirlTexOffsets[ring][segment].y = FIXED_MUL(rcos(segment << 8) * ring, (SELF(Magic109Task)->radius >> 3));
         }
     }
     move.x = SELF(Magic109Task)->screen_x.value - SELF(Magic109Task)->radius;
@@ -143,8 +143,8 @@ MATCH void BMagic_SwirlDraw(s32 twist) {
     for (ring = BMAGIC_SWIRL_RINGS - 1; ring >= 0; ring--) {
         ring_angle += twist * (BMAGIC_SWIRL_RINGS - ring);
         for (segment = 0; segment < BMAGIC_SWIRL_SEGMENTS; segment++) {
-            g_BMagicSwirlInner[segment].x = (rsin(ring_angle + (segment << 8)) * ring * (SELF(Magic109Task)->radius >> 3)) >> 12;
-            g_BMagicSwirlInner[segment].y = (rcos(ring_angle + (segment << 8)) * ring * (SELF(Magic109Task)->radius >> 3)) >> 12;
+            g_BMagicSwirlInner[segment].x = FIXED_MUL(rsin(ring_angle + (segment << 8)) * ring, (SELF(Magic109Task)->radius >> 3));
+            g_BMagicSwirlInner[segment].y = FIXED_MUL(rcos(ring_angle + (segment << 8)) * ring, (SELF(Magic109Task)->radius >> 3));
         }
         outer = g_BMagicSwirlOuter;
         inner = g_BMagicSwirlInner;

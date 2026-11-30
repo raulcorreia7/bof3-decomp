@@ -1,0 +1,226 @@
+/* The config window: frame, option rows, labels, the button rows and their captions. */
+#include "start_08.h"
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+#include "sys/actor.h"
+
+MATCH void func_801E2668(s32 icon_type, s32 icon_x, s32 icon_y) {
+    Menu_DrawCommandRow(icon_x, icon_y, 6, icon_type & BYTE_MASK, g_WindowStyle);
+}
+
+/* One config row's option and its current value. */
+typedef struct {
+    u8 option;
+    u8 value;
+} ConfigPair;
+
+/* Draws the config window: the frame and six option rows, the selected row with its value. */
+/* func_801E26A8 */
+MATCH void Menu_DrawConfigWindow(s32 x, s32 y) {
+    ConfigPair pairs[6] = {{0, g_MessageSpeed}, {1, g_WindowStyle}, {2, g_WindowClut}, {3, g_SndMono}, {4, g_AutoRun}, {5, 0}};
+    u16        left;
+    s32        row;
+    s16        i;
+
+    Menu_DrawWindowFrame((s16)x, (s16)y, 0x21, 0xD);
+    left = x + 5;
+    row  = y + 9;
+    for (i = 0; i < 6; i++, row += 0xF) {
+        Menu_DrawConfigRow(left, (u16)row, i & BYTE_MASK, (s8)g_ConfigSelect[1] - 2 == i ? g_ConfigSelect[0] : 0);
+        Menu_DrawConfigLabels(left, (u16)row, pairs[i].option, pairs[i].value, (s8)g_ConfigSelect[1] - 2 == i ? g_ConfigSelect[0] : 0);
+    }
+}
+
+typedef struct {
+    char* text[6];
+} ConfigText;
+
+typedef struct {
+    Record10   unk_00;
+    u8         pad_0A[6];
+    Record11   unk_10;
+    u8         pad_1B[5];
+    Record11   unk_20;
+    u8         pad_2B[5];
+    Record6    unk_30;
+    u8         pad_36[2];
+    Record8    unk_38;
+    Record11   unk_40;
+    u8         pad_4B[5];
+    ConfigText chosen;
+    ConfigText all;
+} ConfigRowLabels;
+
+typedef union {
+    ConfigRowLabels fields;
+    s32             words[32];
+} ConfigRow;
+
+/* Draws one config-menu row: its window, the chosen setting's text, the cursor and a line. */
+MATCH void Menu_DrawConfigRow(s32 raw_x, s32 raw_y, s32 raw_option_index, s32 select_step) {
+    s16       x            = raw_x;
+    s16       y            = raw_y;
+    u8        option_index = raw_option_index;
+    ConfigRow work;
+    s16       line_x;
+    LINE_F2*  line;
+
+    work.fields.unk_00      = D_801D0DE0;
+    work.fields.unk_10      = D_801D0DEC;
+    work.fields.unk_20      = D_801D0DF8;
+    work.fields.unk_30      = D_801D0E04;
+    work.fields.unk_38      = D_801D0E0C;
+    work.fields.unk_40      = D_801D0E14;
+    work.fields.all.text[0] = (char*)&work.fields.unk_00;
+    work.fields.all.text[1] = (char*)&work.fields.unk_10;
+    work.fields.all.text[2] = (char*)&work.fields.unk_20;
+    work.fields.all.text[3] = (char*)&work.fields.unk_30;
+    work.fields.all.text[4] = (char*)&work.fields.unk_38;
+    work.fields.all.text[5] = (char*)&work.fields.unk_40;
+    work.fields.chosen      = work.fields.all;
+    UI_WindowDraw(x & HALF_MASK, (y - (select_step & BYTE_MASK)) & HALF_MASK, 249, ((select_step & BYTE_MASK) * 2) + 11, 0, CHARACTER_BLOCK->window_style);
+    if ((u8)select_step == 3) {
+        UI_TextDraw((s16)(x + 58) - (strlen(work.fields.chosen.text[option_index]) * 4), (s16)(y - 1), 0, TEXT_LENGTH_MAX, work.fields.chosen.text[option_index]);
+        if (g_MenuStep.state != 1) {
+            UI_CursorDraw((x + 4) & HALF_MASK, y & HALF_MASK, 0);
+        }
+    } else {
+        UI_TextDrawString((s16)(x + 58) - (strlen(work.fields.chosen.text[option_index]) * 4), (s16)(y + 2), 0, TEXT_LENGTH_MAX, work.fields.chosen.text[option_index]);
+    }
+    line = (LINE_F2*)g_GfxPrimCursor;
+    SetLineF2(line);
+    line_x   = x + 0x74;
+    line->x1 = line_x;
+    setXY0(line, line_x, (s16)(y + 1) - (select_step & BYTE_MASK));
+    line->y1 = (s16)(y + (select_step & BYTE_MASK) + 9);
+    setRGB0(line, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F2));
+}
+
+/* Per-group first label row and label count. */
+
+/* func_801E2C00 */
+MATCH void Menu_DrawConfigLabels(u16 x, s32 y, s32 group, s32 selected, s32 mode) {
+    StartLabel* label;
+    u8          flag;
+    s16         i;
+
+    label = &D_801ECD24[D_801ECDAC[group & BYTE_MASK]];
+    for (i = 0; i < D_801ECDB4[group & BYTE_MASK]; label++, i++) {
+        flag = ((selected & BYTE_MASK) == i) * 2;
+        if ((selected & BYTE_MASK) == i && mode == 3) {
+            UI_TextDraw(x + (s8)label->offset_x - label->length * 4 + 116, y - 2, flag, label->length, label->text);
+        } else {
+            UI_TextDrawString(x + (s8)label->offset_x - label->length * 4 + 116, y + 2, flag, label->length, label->text);
+        }
+    }
+}
+
+/* func_801E2D84 */
+MATCH void Menu_DrawButtonConfigWindow(s16 x, s32 y) {
+    u8   data[6];
+    u16* flag_table;
+    s32  row_y;
+    s32  i;
+
+    memcpy(data, D_801D0E20, sizeof(data));
+    Menu_DrawWindowFrame(x, y, 12, 15);
+    i          = 0;
+    row_y      = y + 6;
+    flag_table = g_InputMasks;
+    do {
+        u8  cell;
+        s32 cell_y;
+
+        cell   = i;
+        cell_y = (row_y + cell * 0x12) & HALF_MASK;
+        Menu_DrawButtonConfigRow((u16)(x + 5), cell_y, cell);
+        Menu_DrawButtonCaption((x + 0x44), cell_y, flag_table[data[cell]]);
+        i += 1;
+    } while ((i & BYTE_MASK) < 6U);
+}
+
+/* The 0x7E-byte six-row panel table and the seven-byte attribute tail copied out of the fixed tables at the top of this unit. */
+typedef struct MenuPanelRows {
+    u8 rows[6][0x15];
+} MenuPanelRows;
+
+ASSERT_SIZE(MenuPanelRows, 0x7E);
+
+typedef struct MenuPanelTail {
+    u8 bytes[7];
+} MenuPanelTail;
+
+/* func_801E2E90 */
+#ifdef NON_MATCHING
+NON_MATCHING void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index) {
+    MenuPanelRows table;
+    MenuPanelTail tail;
+    u8*           row;
+    LINE_F2*      line;
+    s32           index;
+    u8            icon;
+    s32           text_left;
+    /* The integer round trip keeps the window base in one register, as retail does. */
+    u8*           window_style = (u8*)(u32)&g_WindowStyle;
+
+    table     = *(MenuPanelRows*)&D_801D0E28;
+    /* Retail copies the unused attribute tail and sizes its frame with it. */
+    tail      = *(MenuPanelTail*)&D_801D0EA8;
+    index     = row_index & BYTE_MASK;
+    row       = table.rows[index];
+    text_left = x + 32;
+
+    UI_WindowDraw(x, y, 84, 16, 0, *window_style);
+    icon = *row;
+    row++;
+    UI_TextDraw(text_left - icon * 4, y + 1, 0, 6, row);
+    if (index != 1) {
+        UI_MessageGetText((u8)row_index + 0xCA);
+    } else {
+        UI_MessageGetText((u16)(window_style[4] == 0 ? (u8)row_index + 0xCA : 0xD0));
+    }
+
+    line = (LINE_F2*)g_GfxPrimCursor;
+    SetLineF2(line);
+    line->x1 = x + 63;
+    setXY0(line, x + 63, y + 1);
+    line->y1 = y + 14;
+    setRGB0(line, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F2));
+}
+#else
+INCLUDE_ASM(Menu_DrawButtonConfigRow);
+#endif
+
+/* func_801E30FC */
+MATCH void Menu_DrawButtonCaption(u16 caption_x, u16 caption_y, s32 flags) {
+    u8 data[24];
+    /* FAKE: retail keeps the row y in s0. */
+    FAKE_REG(u16, y, "s0");
+
+    memcpy(data, s_RowCaptionTags, 0x18);
+    y = caption_y;
+    if (flags & 0x20) {
+        UI_TextDraw(caption_x + 6, y + 1, UI_TEXT_HIGHLIGHT, 3, data);
+    } else if (flags & 0x40) {
+        UI_TextDraw(caption_x + 6, y + 1, 1, 3, (data + 3));
+    } else if (flags & 0x10) {
+        UI_TextDraw(caption_x + 6, y + 1, 6, 3, (data + 6));
+    } else if (flags & 0x80) {
+        UI_TextDraw(caption_x + 6, y + 1, 5, 3, (data + 9));
+    } else if (flags & 0x4) {
+        UI_TextDraw(caption_x + 4, y + 1, 0, 3, (data + 0xC));
+        UI_TextDrawString(caption_x + 12, y + 5, 0, 1, data + 0x12);
+    } else if (flags & 0x8) {
+        UI_TextDraw(caption_x + 4, y + 1, 0, 3, (data + 0xF));
+        UI_TextDrawString(caption_x + 12, y + 5, 0, 1, data + 0x12);
+    } else if (flags & 0x100) {
+        GFX_AddDrawMode(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
+        y = (y + 3) & HALF_MASK;
+        Menu_DrawPanelIcon(caption_x + 1, y, 6, 2, GetClut(0, STAGE_PALETTE_Y) & HALF_MASK, 128);
+        Menu_DrawPanelIcon(caption_x + 9, y, 7, 2, GetClut(0, STAGE_PALETTE_Y) & HALF_MASK, 128);
+        Menu_DrawPanelIcon(caption_x + 0x11, y, 8, 2, GetClut(0, STAGE_PALETTE_Y) & HALF_MASK, 128);
+    }
+}

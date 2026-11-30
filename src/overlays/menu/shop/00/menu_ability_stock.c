@@ -222,7 +222,7 @@ MATCH void Shop_DrawSkillInkCount(s16 panel_x, s16 panel_y) {
     base_x = x;
     base_y = y;
 
-    scaled_y = y << 16;
+    scaled_y = TO_COORD(y);
     UI_WindowDraw(x + 3, y + 3, MENU_PLAY_TIME_WINDOW_WIDTH, MENU_PLAY_TIME_WINDOW_HEIGHT, 0, g_WindowStyle);
     y += 4;
     UI_TextDraw(x + 4, y, 0, TEXT_LENGTH_MAX, D_801E5D38);

@@ -13,7 +13,6 @@ extern u8           D_80146866;
 extern u8           D_80146867;
 extern volatile s32 D_80147B28;
 extern s8           D_8014865F;
-extern u32          D_801F6C00;
 
 /* D_801FD178 */
 /* D_801FD184 */

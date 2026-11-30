@@ -93,7 +93,7 @@ MATCH void Area_AngelTowerRingAim(void) {
         pos[1] = SELF(Actor)->pos.y.fixed;
         pos[2] = SELF(Actor)->pos.z.fixed;
         Camera_ProjectPoint(pos, from);
-        pos[1] += 0x10000;
+        pos[1] += COORD_ONE;
         Camera_ProjectPoint(pos, to);
         SELF(Actor)->angle.z = ratan2(to[0].vy - from[0].vy, to[0].vx - from[0].vx) + ANGLE_90;
         SELF(Actor)->unk_2C  = 30;
@@ -509,8 +509,8 @@ MATCH void Area_AngelTowerSpinFade(void) {
     task         = SELF(Actor);
     task->unk_32 = (task->unk_32 - (task->vel.z / 10000)) & 0xFFD;
 
-    SELF(Actor)->vel.x = rand() & 0x2000;
-    SELF(Actor)->vel.y = rand() & 0x2000;
+    SELF(Actor)->vel.x = RANDOM_MASK(0x2000);
+    SELF(Actor)->vel.y = RANDOM_MASK(0x2000);
 
     if ((SELF(Actor)->screen_x & 0x800) != (SELF(Actor)->unk_32 & 0x800)) {
         if (SELF(Actor)->screen_y >= 0x41) {

@@ -22,9 +22,9 @@ segments:
     align: 4
     subsegments:
       - [0x2098, bin, g_BattleVictoryStepRoutines]
-      - [0x20A4, bin, g_BattleVictoryStep0ModeRoutines]
-      - [0x20B8, bin, g_BattleVictoryStep1ModeRoutines]
-      - [0x20C0, bin, g_BattleVictoryStep2ModeRoutines]
+      - [0x20A4, bin, g_BattleVictoryExpStepRoutines]
+      - [0x20B8, bin, g_BattleVictoryLevelUpStepRoutines]
+      - [0x20C0, bin, g_BattleVictoryRewardsStepRoutines]
       - [0x20D0, bin, g_BattleZennyUnitText]
       - [0x20D4, bin, g_BattleItemIconTextures]
   - [0x20E0, bin, D_801F0CE0]

@@ -26,6 +26,7 @@ void func_801EFA78(void);
 s32  func_801EFDD4(void* battler);
 
 /* One claim byte per battler slot: set to -1 once the slot has drawn its effects. */
-extern s8 D_801F0FD4[];
+extern s8          D_801F0FD4[];
+extern MagicModule g_BMagicModule;
 
 #endif

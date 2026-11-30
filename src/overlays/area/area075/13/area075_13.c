@@ -56,28 +56,28 @@ MATCH void func_801F2E64(s32 phase, s32 semi_trans) {
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, 0xC);
 
     origin = (u16)phase << 15;
-    height = Area_HeightSample(SELF(Actor)->pos.x.fixed - origin, SELF(Actor)->pos.y.fixed) << 16;
+    height = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed - origin, SELF(Actor)->pos.y.fixed));
 
     prim = (POLY_FT4*)g_GfxPrimCursor;
     SetPolyFT4(prim);
 
     corner[0] = SELF(Actor)->pos.x.fixed - origin;
-    corner[1] = SELF(Actor)->pos.y.fixed - 0x8000;
+    corner[1] = SELF(Actor)->pos.y.fixed - COORD_HALF;
     corner[2] = height + 0xE00000;
     Camera_ProjectPoint(corner, (DVECTOR*)&prim->x0);
 
     corner[0] = SELF(Actor)->pos.x.fixed;
-    corner[1] = SELF(Actor)->pos.y.fixed - 0x8000;
+    corner[1] = SELF(Actor)->pos.y.fixed - COORD_HALF;
     corner[2] = SELF(Actor)->pos.z.fixed + 0xE00000;
     Camera_ProjectPoint(corner, (DVECTOR*)&prim->x1);
 
     corner[0] = SELF(Actor)->pos.x.fixed - origin;
-    corner[1] = SELF(Actor)->pos.y.fixed + 0x8000;
+    corner[1] = SELF(Actor)->pos.y.fixed + COORD_HALF;
     corner[2] = height + 0xE00000;
     Camera_ProjectPoint(corner, (DVECTOR*)&prim->x2);
 
     corner[0] = SELF(Actor)->pos.x.fixed;
-    corner[1] = SELF(Actor)->pos.y.fixed + 0x8000;
+    corner[1] = SELF(Actor)->pos.y.fixed + COORD_HALF;
     corner[2] = SELF(Actor)->pos.z.fixed + 0xE00000;
     Camera_ProjectPoint(corner, (DVECTOR*)&prim->x3);
 

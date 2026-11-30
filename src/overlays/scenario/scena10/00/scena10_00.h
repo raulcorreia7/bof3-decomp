@@ -11,7 +11,6 @@
 extern u8   D_80144908[];
 extern s16  D_801492DA;
 extern u8   D_80181BD7;
-extern u32  D_801F6C00;
 /* D_801F6C04 */
 extern char g_FormatString[];
 extern char D_801F6C08[];

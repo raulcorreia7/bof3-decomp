@@ -12,6 +12,7 @@ extern Callback     D_801EFC8C[];
 extern u16          D_801EFC9C[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect D_801EFCA4[];
+extern MagicModule  g_BMagicModule;
 #define BMAGIC_EFFECT_SLOTS D_801EFCA4
 #define BMAGIC_EFFECT_COUNT 64
 /* func_801EF7F8 */

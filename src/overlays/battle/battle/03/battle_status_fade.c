@@ -8,7 +8,7 @@ MATCH void Battle_StartStatusFade(u32 status) {
     }
 }
 
-MATCH void func_801DDAF0(void) {
+MATCH void Battle_SpawnPartyEffect(void) {
     PartyMember*          work_a;
     volatile PartyMember* work_b;
     u32                   index;
@@ -26,7 +26,7 @@ MATCH void func_801DDAF0(void) {
 /* Active-enemy flag bytes: element 0 of this stride-0x118 table corresponds to
  * master record slot 3 (the three preceding slots are the party members). */
 
-MATCH void func_801DDB7C(void) {
+MATCH void Battle_SpawnActorEffects(void) {
     PartyMember*  work;
     EnemyBattler* enemy;
     u8            index;
@@ -37,7 +37,7 @@ MATCH void func_801DDB7C(void) {
             work = &g_Game.members[index];
             SELF_SET((work));
             g_GameState = work;
-            func_801DDAF0();
+            Battle_SpawnPartyEffect();
         } else {
             Battle_AllocEffect(0u, 0u);
         }
@@ -50,7 +50,7 @@ MATCH void func_801DDB7C(void) {
             enemy = (EnemyBattler*)g_BattleEnemies + index;
             SELF_SET((enemy));
             BATTLE_CURRENT_ENEMY_PTR = enemy;
-            func_801DDAF0();
+            Battle_SpawnPartyEffect();
         } else {
             Battle_AllocEffect(0u, 0u);
         }

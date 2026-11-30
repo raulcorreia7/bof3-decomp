@@ -37,7 +37,7 @@ MATCH void func_801F6DD4(void) {
     work     = SELF(Actor);
     box      = (SceneBox*)&work->vel.x;
     fraction = (0x10 - work->timer * 2) & 0xFE;
-    box->far.pos.vx += 0x10000;
+    box->far.pos.vx += COORD_ONE;
     work->pos.x.fixed += 0x2000;
     work->pos.y.fixed += 0x220000;
     func_801F75BC(fraction, 0xFF);

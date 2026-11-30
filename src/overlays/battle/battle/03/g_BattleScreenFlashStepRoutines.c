@@ -34,7 +34,7 @@ StepRoutines5 g_BattleAilmentActorStepRoutines = {
 
 /* 0x801D0F58 */
 StepRoutines5 g_BattleAilmentModeStepRoutines = {
-    (Callback)func_801E7528, (Callback)func_801E7558, (Callback)func_801E75B0, (Callback)func_801E7634, (Callback)func_801E7778,
+    (Callback)Battle_GhostStart, (Callback)Battle_GhostWait, (Callback)Battle_GhostLoad, (Callback)Battle_GhostApply, (Callback)Battle_GhostGrow,
 };
 
 /* 0x801D0F6C */

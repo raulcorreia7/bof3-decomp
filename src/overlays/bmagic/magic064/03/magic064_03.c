@@ -498,7 +498,7 @@ MATCH void func_801F0448(void) {
 /* Start the magic064 ring at the active battler. */
 /* func_801F04A0 */
 MATCH void BMagic_WeretigerStreakStart(void) {
-    D_801F28B4->angle       = rand() & 0xFFF;
+    D_801F28B4->angle       = RANDOM_MASK(0xFFF);
     D_801F28B4->inner.fixed = TO_COORD(SELF(PartyMember)->param.unk_0B);
     D_801F28B4->outer.fixed = TO_COORD(SELF(PartyMember)->param.unk_0B);
     D_801F28B4->inner_speed = 0x32000;
@@ -660,8 +660,8 @@ MATCH void func_801F103C(void) {
     }
     g_AreaCameraX         = 0x7FFF - (g_AreaScrollTargetX >> 8);
     g_AreaCameraY         = 0x8000 - (g_AreaScrollTargetY >> 8);
-    g_AreaTileOriginX     = (g_AreaScrollTargetX >> 16) - 24;
-    g_AreaTileOriginY     = (g_AreaScrollTargetY >> 16) + 3;
+    g_AreaTileOriginX     = FIX_INT(g_AreaScrollTargetX) - 24;
+    g_AreaTileOriginY     = FIX_INT(g_AreaScrollTargetY) + 3;
     g_AreaCellPacketCount = 0;
     if (g_AreaMapBundle.scroll != 0) {
         g_AreaTileRemainderY = g_AreaMapBundle.scroll;

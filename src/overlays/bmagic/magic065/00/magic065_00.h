@@ -25,6 +25,7 @@ extern StepRoutines4 D_801EEC04;
 extern StepRoutines4 g_BMagicPilferCloneStepRoutines;
 /* The drop chance of each rate index. */
 extern s8            D_801EF508[];
+extern MagicModule   g_BMagicModule;
 
 void func_801DE8C0(s32 arg0, s32 arg1, s32 arg2);
 u32  func_801E590C(u32 mode, u32 effect_type);

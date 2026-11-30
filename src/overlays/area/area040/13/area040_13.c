@@ -367,7 +367,7 @@ MATCH void func_801F37D4(void) {
             shade    = ((g_FrameCount >> 1) & 0xF) - 8;
             shade    = (shade < 0 ? -shade : shade) * 31;
             prim->r0 = (prim->g0 = (prim->b0 = shade));
-            Area_CellAddPrim(x << 16, (i + 0x20) << 16, 0, sizeof(POLY_F4));
+            Area_CellAddPrim(TO_COORD(x), TO_COORD(i + 0x20), 0, sizeof(POLY_F4));
         }
     }
 }

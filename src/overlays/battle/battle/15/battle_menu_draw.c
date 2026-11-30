@@ -294,9 +294,7 @@ MATCH void Battle_GeneListSlideLeft(void) {
     if (g_UIPanelCurrent->pos.vx >= 18) {
         g_UIPanelCurrent->pos.vx = g_UIPanelCurrent->pos.vx - 32;
     }
-    if (g_UIPanelCurrent->pos.vx < 17) {
-        g_UIPanelCurrent->pos.vx = 17;
-    }
+    CLAMP_MIN(g_UIPanelCurrent->pos.vx, 17);
 }
 
 /* func_800B0F30 */
@@ -443,9 +441,7 @@ MATCH void Battle_CommandGridSlideIn(void) {
     if (g_UIPanelCurrent->pos.vx >= 164) {
         g_UIPanelCurrent->pos.vx = g_UIPanelCurrent->pos.vx - 32;
     }
-    if (g_UIPanelCurrent->pos.vx < 163) {
-        g_UIPanelCurrent->pos.vx = 163;
-    }
+    CLAMP_MIN(g_UIPanelCurrent->pos.vx, 163);
 }
 
 /* func_800B16D0 */

@@ -1,4 +1,5 @@
 ["emi/boss/boss012/16"]
+g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 Boss_RunMode = { addr = 0x800C1804, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_RunStep = { addr = 0x800C18B4, type = "func", source = "body runs the table the task step byte selects" }
 Boss_EnemyScriptMode = { addr = 0x800C1B18, type = "func", source = "same body as the named Boss_EnemyScriptMode" }

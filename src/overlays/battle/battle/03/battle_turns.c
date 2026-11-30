@@ -39,7 +39,7 @@ MATCH void Battle_TurnSetupBegin(void) {
         }
         flags = g_Game.members[slot].u.turn.damage_flags.value;
         if (!(flags & 0x4000)) {
-            func_801DDE7C(D_80145FB2[slot * BATTLE_PARTY_STRIDE], rank);
+            Battle_RestoreItem(D_80145FB2[slot * BATTLE_PARTY_STRIDE], rank);
         } else {
             g_Game.members[slot].u.turn.damage_flags.value = flags & ~0x4000;
         }
@@ -144,7 +144,7 @@ NON_MATCHING void Battle_TurnNextPick(void) {
         if (id < 3) {
             Battle_CommitCommand(id);
         } else {
-            func_801E25E0(id - 3);
+            Battle_ChooseEnemyAction(id - 3);
         }
         g_Battle.active_battler = id;
 

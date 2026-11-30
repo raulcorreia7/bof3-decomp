@@ -14,6 +14,7 @@ extern StepRoutines3 D_801EEC14;
 extern StepRoutines4 g_BMagicRottenBreathMoteStepRoutines;
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect  D_801EFA8C[];
+extern MagicModule   g_BMagicModule;
 #define BMAGIC_EFFECT_SLOTS D_801EFA8C
 #define BMAGIC_EFFECT_COUNT BATTLE_EFFECT_COUNT
 

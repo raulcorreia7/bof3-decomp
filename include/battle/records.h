@@ -841,7 +841,7 @@ ASSERT_SIZE(BattleRange, 0x40);
 /* The drop list cap Battle_RollEnemyDrops walks. */
 #define BATTLE_DROP_COUNT_MAX             15
 
-/* func_801DB434 reads six threshold bytes per row. */
+/* Battle_FindLevelThreshold reads six threshold bytes per row. */
 #define BATTLE_LEVEL_THRESHOLD_COUNT      6u
 
 #define BATTLE_PARTY_CHARACTERS_COUNT     3 /* player slots 0-2; enemy slots start at 3 */
@@ -903,7 +903,7 @@ ASSERT_SIZE(BattleRange, 0x40);
  * (Character.stats.reprisal_chance, or the enemy's event_flags bit 2): the hit's
  * ending step sets REPRISAL_PENDING, the turn's closing step hands the action
  * to that battler, and the answer's own ending step sets REPRISAL_DONE so the
- * answer is not itself answered (func_801E020C, func_801E414C, func_801D43EC).
+ * answer is not itself answered (Battle_PartyDamageEnd, Battle_EnemyDamageEnd, func_801D43EC).
  * EFFECT_LOADING is held from the action's effect stream request
  * (EMI_ArchiveLoad) until the loader is ready (Battle_EndEffectLoad). */
 

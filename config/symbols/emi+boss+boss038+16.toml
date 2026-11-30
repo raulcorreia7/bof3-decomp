@@ -2,6 +2,7 @@
 Battle_LoadEnemyBattler = { addr = 0x800AC218, type = "func", source = "Loads the area enemy record enemy_index into the EnemyBattler row of battle slot slot." }
 Battle_FindEnemySlotById = { addr = 0x800AC704, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_CenterCamera = { addr = 0x800AFD9C, alias = true }
+g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 Boss_RunMode = { addr = 0x800C1804, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_DoNothing = { addr = 0x800C1924, type = "func", source = "empty body" }
 Boss_DoNothing_800C192C = { addr = 0x800C192C, type = "func", source = "empty body" }

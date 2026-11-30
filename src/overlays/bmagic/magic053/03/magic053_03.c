@@ -101,7 +101,7 @@ MATCH void BMagic_LavaburstChildLaunch(void) {
     if (!(count & BYTE_MASK)) {
         angle                          = &g_ScratchPad.cells.halves[2];
         *angle                         = SELF(PartyMember)->param.unk_0B << 9;
-        g_ScratchPad.cells.halves[0]   = (rand() & 0x10) + 0x18;
+        g_ScratchPad.cells.halves[0]   = (RANDOM_MASK(0x10)) + 0x18;
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin(*angle) * g_ScratchPad.cells.halves[0];
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle) * g_ScratchPad.cells.halves[0];
         SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;

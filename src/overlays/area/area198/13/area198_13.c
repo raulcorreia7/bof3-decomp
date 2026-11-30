@@ -255,8 +255,8 @@ MATCH void func_801F36B4(void) {
             x = RANDOM_MOD(14) + 0x10;
             y = RANDOM_MOD(25) + 0xB;
         } while (x - 0x15 < 5 && y - 0x10 < 5);
-        SELF(Actor)->pos.x.fixed = x << 16;
-        SELF(Actor)->pos.y.fixed = y << 16;
+        SELF(Actor)->pos.x.fixed = TO_COORD(x);
+        SELF(Actor)->pos.y.fixed = TO_COORD(y);
     }
     SELF_SET(work);
     work->param.unk_0B += 1;

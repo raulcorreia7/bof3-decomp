@@ -34,6 +34,7 @@ u32                  Battle_CopyCellPalette(PartyMember* record);
 void                 Battle_ClearCellPaletteEntry(PartyMember* record);
 /* D_801EEC84 */
 extern Callback      g_BMagicFlyingKickImageStepRoutines[];
+extern MagicModule   g_BMagicModule;
 
 /* func_801F1250 */
 void BMagic_PushGroundMatrix(void);

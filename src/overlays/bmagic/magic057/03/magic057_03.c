@@ -136,20 +136,20 @@ MATCH void BMagic_BoneDanceBoneStart(void) {
     PartyMember* work;
 
     if (SELF(PartyMember)->facing & 1) {
-        s32 offset = (RANDOM_MOD(6) << 16) + 0x20000;
+        s32 offset = TO_COORD(RANDOM_MOD(6)) + 0x20000;
 
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + offset;
     } else {
-        s32 offset = (RANDOM_MOD(6) << 16) - 0x30000;
+        s32 offset = TO_COORD(RANDOM_MOD(6)) - 0x30000;
 
         SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + offset;
     }
     if (SELF(PartyMember)->facing & 1) {
-        s32 offset = (RANDOM_MOD(6) << 16) + 0x30000;
+        s32 offset = TO_COORD(RANDOM_MOD(6)) + 0x30000;
 
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + offset;
     } else {
-        s32 offset = (RANDOM_MOD(6) << 16) + 0x20000;
+        s32 offset = TO_COORD(RANDOM_MOD(6)) + 0x20000;
 
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + offset;
     }
@@ -186,9 +186,9 @@ MATCH void BMagic_BoneDanceBoneBounce(void) {
     SELF(PartyMember)->unk_14             = SELF(PartyMember)->unk_14 + SELF(PartyMember)->unk_20;
     Script_AnimStepLoop();
     if (SELF(PartyMember)->pos.z.part.integer < Area_HeightSample(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed)) {
-        offset_x                              = (RANDOM_MOD(6) << 16) + 0x20000;
+        offset_x                              = TO_COORD(RANDOM_MOD(6)) + 0x20000;
         SELF(PartyMember)->pos.x.fixed        = g_BattleEffectBattler->pos.x.fixed + offset_x;
-        offset_y                              = (RANDOM_MOD(6) << 16) - 0x30000;
+        offset_y                              = TO_COORD(RANDOM_MOD(6)) - 0x30000;
         SELF(PartyMember)->pos.y.fixed        = g_BattleEffectBattler->pos.y.fixed + offset_y;
         SELF(PartyMember)->unk_14             = -0x20;
         SELF(PartyMember)->pos.z.part.integer = (u16)SELF(PartyMember)->pos.z.part.integer + 0x600;

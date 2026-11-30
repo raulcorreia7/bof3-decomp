@@ -7,7 +7,7 @@ segments:
     align: 4
     section_order: [.data, .rodata, .text, .bss]
     subsegments:
-      - [0x0, .data, D_801F2C00]
+      - [0x0, .data, g_AreaModuleId]
       - [0x4, .rodata, area075_13]
       - [0x94, .rodata, D_801F2C94]
       - [0xA0, c, area075_13]

@@ -78,7 +78,7 @@ MATCH void Shisu_DropBase(void) {
     *p += 0x200000;
     h = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
     if ((h << 16) < *p) {
-        *p         = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY) << 16;
+        *p         = TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY));
         D_801DA04E = 1;
     } else {
         D_801DA04E = 0;
@@ -125,8 +125,8 @@ MATCH void func_801D2E80(void) {
     s32  target;
     s32  delta;
 
-    target = (Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY) << 16) + g_ShisuBaseScale * 0xA00;
-    delta  = (Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY) << 16) + SHISU_HEIGHT_BIAS - target;
+    target = TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY)) + g_ShisuBaseScale * 0xA00;
+    delta  = TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY)) + SHISU_HEIGHT_BIAS - target;
     follow = &D_801DA0FC;
     *follow -= delta / 16;
     if (*follow < target) {

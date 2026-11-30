@@ -374,29 +374,19 @@ MATCH void func_801D1A20(void) {
     }
     g_ShisuTopping[0] = topping0;
     topping1          = D_801D9EF0[1];
-    if (topping1 < level) {
-        topping1 = level;
-    }
+    CLAMP_MIN(topping1, level);
     g_ShisuTopping[1] = topping1;
     topping2          = D_801D9EF0[2];
-    if (topping2 < level) {
-        topping2 = level;
-    }
+    CLAMP_MIN(topping2, level);
     g_ShisuTopping[2] = topping2;
     base0             = D_801D9EF4[0];
-    if (base0 < level) {
-        base0 = level;
-    }
+    CLAMP_MIN(base0, level);
     g_ShisuBase[0] = base0;
     base1          = D_801D9EF4[1];
-    if (base1 < level) {
-        base1 = level;
-    }
+    CLAMP_MIN(base1, level);
     g_ShisuBase[1] = base1;
     base2          = D_801D9EF4[2];
-    if (base2 < level) {
-        base2 = level;
-    }
+    CLAMP_MIN(base2, level);
     g_ShisuBase[2] = base2;
     if (level == 0x80) {
         SND_SEPlay(0x200);
@@ -705,7 +695,7 @@ MATCH void func_801D27BC(void) {
     g_ShisuBase[2]         = -0x80;
     D_801DA048.pos.x.fixed = *scroll_x;
     D_801DA048.pos.y.fixed = *scroll_y;
-    D_801DA048.pos.z.fixed = (Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY) << 16) - SHISU_HEIGHT_BIAS;
+    D_801DA048.pos.z.fixed = TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY)) - SHISU_HEIGHT_BIAS;
 
     D_801DA114             = *record_cell + 2;
     D_801DA110             = D_801DA114[1];
@@ -720,7 +710,7 @@ MATCH void func_801D27BC(void) {
     g_ShisuTopping[2]      = -0x80;
     D_801DA0C0.pos.x.fixed = *scroll_x;
     D_801DA0C0.pos.y.fixed = *scroll_y;
-    D_801DA0C0.pos.z.fixed = (Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY) << 16) + SHISU_HEIGHT_BIAS;
+    D_801DA0C0.pos.z.fixed = TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY)) + SHISU_HEIGHT_BIAS;
 }
 
 /* Draws the base model with its tint shifted by the vinegar used, then restores the tint. */

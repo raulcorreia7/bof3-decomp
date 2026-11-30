@@ -10,7 +10,7 @@ MATCH void Battle_UpdateCommands(void) {
 MATCH void Battle_StartCommands(void) {
     int index = 0;
     Battle_ClearTurnRecords();
-    func_801DA7D4();
+    Battle_BuildCommandOrder();
     g_Battle.command_count = index;
     if (g_Battle.flags & BATTLE_STATE_COMMAND_ARMED) {
         func_801DD29C();
@@ -90,7 +90,7 @@ MATCH void Battle_ReadCommandMenu(void) {
         if (((PartyMember*)g_BattleMessageSlot)->u.turn.command.type == BATTLE_COMMAND_ITEM) {
             damage_flags = ((PartyMember*)g_BattleMessageSlot)->u.turn.damage_flags.value;
             if (!(damage_flags & 0x4000)) {
-                func_801DDE7C(((PartyMember*)g_BattleMessageSlot)->u.turn.choice, ((PartyMember*)g_BattleMessageSlot)->u.turn.command.id);
+                Battle_RestoreItem(((PartyMember*)g_BattleMessageSlot)->u.turn.choice, ((PartyMember*)g_BattleMessageSlot)->u.turn.command.id);
             } else {
                 ((PartyMember*)g_BattleMessageSlot)->u.turn.damage_flags.value = damage_flags & ~0x4000;
             }
@@ -256,7 +256,7 @@ MATCH void Battle_ArmCommands(void) {
             rank = D_801462F6[i & BYTE_MASK];
             if ((rank != GAME_NONE) && ((Battle_SlotIsBlocked(rank) & BYTE_MASK) == 0)) {
                 if (g_Game.members[rank].u.turn.command.type == BATTLE_COMMAND_ITEM) {
-                    func_801DDE7C(g_Game.members[rank].u.turn.choice, g_Game.members[rank].u.turn.command.id);
+                    Battle_RestoreItem(g_Game.members[rank].u.turn.choice, g_Game.members[rank].u.turn.command.id);
                 }
             }
             i += 1;

@@ -9,6 +9,6 @@ segments:
     align: 4
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
-      - [0x0, bin, D_801EEC00]
+      - [0x0, bin, g_BMagicModule]
       - [0x24, c, magic117_00]
   - [0x78C]
