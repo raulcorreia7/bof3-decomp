@@ -31,7 +31,7 @@ MATCH void func_801F2C6C(void) {
     }
 }
 
-MATCH void func_801F2CC8(void) {
+MATCH static void func_801F2CC8(void) {
     Actor* work;
 
     func_801F31F4(0x80);
@@ -46,7 +46,7 @@ MATCH void func_801F2CC8(void) {
     }
 }
 
-MATCH void func_801F2D44(void) {
+MATCH static void func_801F2D44(void) {
     s32 val;
 
     val = SELF(Actor)->vel.x;
@@ -329,3 +329,10 @@ MATCH static void func_801F396C(void) {
     slot->header.flags = 1;
     slot->type         = 0x3D;
 }
+
+Callback g_AreaModeHandlers[] = {
+    func_801F2C48,
+    func_801F2C6C,
+    func_801F2CC8,
+    func_801F2D44,
+};

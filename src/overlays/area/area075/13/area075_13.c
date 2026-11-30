@@ -21,13 +21,13 @@ MATCH s32 func_801F2CE4(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-MATCH void func_801F2D88(void) {
+MATCH static void func_801F2D88(void) {
     SELF(Actor)->unk_0A = SELF(Actor)->unk_0A + SELF(Actor)->vel.x;
     SELF(Actor)->vel.x  = 0;
     func_801F2E64(SELF(Actor)->work[3], 0);
 }
 
-MATCH void func_801F2DD8(void) {
+MATCH static void func_801F2DD8(void) {
     u8 tint;
 
     tint                          = SELF(Actor)->tint.bytes.rgb.r - 2;
@@ -691,3 +691,9 @@ MATCH static void Area_ContestDrawCounters(void) {
 /* func_801F4FCC */
 MATCH static void Area_DoNothing_801F4FCC(void) {
 }
+
+Callback g_AreaModeHandlers[] = {
+    (Callback)func_801F2CE4,
+    func_801F2D88,
+    func_801F2DD8,
+};

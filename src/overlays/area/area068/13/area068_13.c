@@ -49,7 +49,7 @@ MATCH void func_801F2CF8(void) {
     }
 }
 
-MATCH void func_801F2D88(void) {
+MATCH static void func_801F2D88(void) {
     g_ScriptVars[1]          = 0;
     SELF(Actor)->header.mode = 1;
 }
@@ -60,7 +60,7 @@ MATCH static void Area_RunMode(void) {
 }
 
 /* func_801F2DE8 */
-MATCH void Well_Begin(void) {
+MATCH static void Well_Begin(void) {
     u8 pick;
 
     pick                     = RANDOM_MASK(WELL_TIME_LIMIT_MASK);
@@ -75,16 +75,16 @@ MATCH void Well_Begin(void) {
 }
 
 /* func_801F2E68 */
-MATCH void Well_LowerReady(void) {
+MATCH static void Well_LowerReady(void) {
     WELL_TICK_LOWER(WELL_CUE_LOWER_END_READY, WELL_MODE_LOWER_COUNT, WELL_MODE_LOWER_READY);
 }
 
 /* func_801F2F1C */
-MATCH void Area_DoNothing(void) {
+MATCH static void Area_DoNothing(void) {
 }
 
 /* func_801F2F24 */
-MATCH void Well_LowerCount(void) {
+MATCH static void Well_LowerCount(void) {
     Actor* work;
     u8     step;
 
@@ -103,32 +103,32 @@ MATCH void Well_LowerCount(void) {
 }
 
 /* func_801F2F98 */
-MATCH void Well_LowerRepeat(void) {
+MATCH static void Well_LowerRepeat(void) {
     WELL_TICK_LOWER(WELL_CUE_LOWER_END_REPEAT, WELL_MODE_LOWER_READY, WELL_MODE_LOWER_COUNT);
 }
 
 /* func_801F304C */
-MATCH void Area_DoNothing_801F304C(void) {
+MATCH static void Area_DoNothing_801F304C(void) {
 }
 
 /* func_801F3054 */
-MATCH void Area_DoNothing_801F3054(void) {
+MATCH static void Area_DoNothing_801F3054(void) {
 }
 
 /* func_801F305C */
-MATCH void Area_DoNothing_801F305C(void) {
+MATCH static void Area_DoNothing_801F305C(void) {
 }
 
 /* func_801F3064 */
-MATCH void Area_DoNothing_801F3064(void) {
+MATCH static void Area_DoNothing_801F3064(void) {
 }
 
 /* func_801F306C */
-MATCH void Area_DoNothing_801F306C(void) {
+MATCH static void Area_DoNothing_801F306C(void) {
 }
 
 /* func_801F3074 */
-MATCH void Well_EndLowering(void) {
+MATCH static void Well_EndLowering(void) {
     if (g_WellLowerCount == 0) {
         SELF(Actor)->header.mode = WELL_MODE_FAIL;
     } else {
@@ -138,7 +138,7 @@ MATCH void Well_EndLowering(void) {
 }
 
 /* func_801F30B0 */
-MATCH void Well_ReadSwishInput(void) {
+MATCH static void Well_ReadSwishInput(void) {
     Actor* work;
     u16*   input;
 
@@ -187,7 +187,7 @@ MATCH void Well_ReadSwishInput(void) {
     }
 }
 
-MATCH void func_801F32CC(void) {
+MATCH static void func_801F32CC(void) {
     Actor* work;
     u8     value;
 
@@ -200,7 +200,7 @@ MATCH void func_801F32CC(void) {
 }
 
 /* func_801F3304 */
-MATCH void Well_StepSwish(void) {
+MATCH static void Well_StepSwish(void) {
     Actor* work;
 
     if (++g_WellSwishStep >= WELL_SWISH_STEPS) {
@@ -253,11 +253,11 @@ MATCH void Well_StepSwish(void) {
 }
 
 /* func_801F3530 */
-MATCH void Area_DoNothing_801F3530(void) {
+MATCH static void Area_DoNothing_801F3530(void) {
 }
 
 /* func_801F3538 */
-MATCH void Well_BeginRaise(void) {
+MATCH static void Well_BeginRaise(void) {
     if (g_PadStates[0].pressed == PADRdown) {
         g_WellPressCount += 1;
         SELF(Actor)->header.mode = WELL_MODE_RAISE_READY;
@@ -265,7 +265,7 @@ MATCH void Well_BeginRaise(void) {
 }
 
 /* func_801F3578 */
-MATCH void Well_RaiseReady(void) {
+MATCH static void Well_RaiseReady(void) {
     u8* counter;
 
     if (--g_WellRaiseTimer == 0) {
@@ -284,7 +284,7 @@ MATCH void Well_RaiseReady(void) {
 }
 
 /* func_801F3658 */
-MATCH s32 Well_RaiseCount(void) {
+MATCH static s32 Well_RaiseCount(void) {
     Actor* work;
     u8     step;
 
@@ -303,7 +303,7 @@ MATCH s32 Well_RaiseCount(void) {
 }
 
 /* func_801F36CC */
-MATCH void Well_RaiseRepeat(void) {
+MATCH static void Well_RaiseRepeat(void) {
     u8 timer;
 
     timer            = g_WellRaiseTimer - 1;
@@ -321,11 +321,11 @@ MATCH void Well_RaiseRepeat(void) {
 }
 
 /* func_801F375C */
-MATCH void Area_DoNothing_801F375C(void) {
+MATCH static void Area_DoNothing_801F375C(void) {
 }
 
 /* func_801F3764 */
-MATCH void Well_TestRaiseCount(void) {
+MATCH static void Well_TestRaiseCount(void) {
     u16 lower;
     u16 raise;
 
@@ -339,13 +339,13 @@ MATCH void Well_TestRaiseCount(void) {
     }
 }
 
-MATCH void func_801F37BC(void) {
+MATCH static void func_801F37BC(void) {
     g_ScriptVars[0]      = 0;
     g_ScenarioState.step = 0xF;
     Actor_Clear();
 }
 
-MATCH void func_801F37F0(void) {
+MATCH static void func_801F37F0(void) {
     g_ScenarioState.step = 8;
     Actor_Clear();
 }
@@ -539,3 +539,36 @@ MATCH static s32 func_801F3F48(void) {
     g_SceneEventState.selection = step;
     return 0;
 }
+
+Callback D_801F3FF4[] = {
+    func_801F2C48,
+    func_801F2C6C,
+    func_801F2CF8,
+    func_801F2D88,
+};
+
+Callback g_AreaModeHandlers[] = {
+    Well_Begin,
+    Well_LowerReady,
+    Area_DoNothing,
+    Well_LowerCount,
+    Well_LowerRepeat,
+    Area_DoNothing_801F304C,
+    Area_DoNothing_801F3054,
+    Area_DoNothing_801F305C,
+    Area_DoNothing_801F3064,
+    Area_DoNothing_801F306C,
+    Well_EndLowering,
+    Well_ReadSwishInput,
+    func_801F32CC,
+    Well_StepSwish,
+    Area_DoNothing_801F3530,
+    Well_BeginRaise,
+    Well_RaiseReady,
+    (Callback)Well_RaiseCount,
+    Well_RaiseRepeat,
+    Area_DoNothing_801F375C,
+    Well_TestRaiseCount,
+    func_801F37BC,
+    func_801F37F0,
+};
