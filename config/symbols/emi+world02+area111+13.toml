@@ -3,12 +3,22 @@ g_SceneEventStep_u8 = { addr = 0x801448EC, type = "u8", alias = true, source = "
 g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x60, source = "The switch table of func_801F3EE8: 24 jump targets of its jr dispatch." }
 Area_RunMode = { addr = 0x801F2C64, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_RingGrowStart = { addr = 0x801F2CA8, type = "func", source = "starts the ring effect: timer 40, radius start, sound" }
+Area_RingGrowRun = { addr = 0x801F2CFC, type = "func", source = "draws the ring and grows both radii until the timer ends" }
 Area_ClearActor = { addr = 0x801F2D80, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Area_RingGrowDraw = { addr = 0x801F2DA0, type = "func", source = "draws the ring between two radii at a position" }
 Area_RelayPlatformSlideRun = { addr = 0x801F30EC, type = "func", source = "Dispatches the slide effect's steps; port routine at the same address as evidence" }
 Area_RelayPlatformSlideStart = { addr = 0x801F3130, type = "func", source = "Sets the slide's start position; ends the effect when story flag 0x28 is set; port routine as evidence" }
 Area_RelayPlatformSlideWaitFlag = { addr = 0x801F319C, type = "func", source = "Waits for story flag 0x28, then draws; port routine as evidence" }
 Area_RelayPlatformSlideMove = { addr = 0x801F31F0, type = "func", source = "Moves the slide until its limit, then ends the effect; port routine as evidence" }
 Area_RelayPlatformDrawSlide = { addr = 0x801F3244, type = "func", source = "Draws the slide as a textured quad; port routine as evidence" }
 UI_MessageAnswerSelect = { addr = 0x801F33D0, type = "func", source = "Sets g_UIMessageRequest to 3 when g_UIMessageChoice is nonzero, otherwise to 2." }
+Area_RelayPlatformMarkCell = { addr = 0x801F3460, type = "func", source = "marks the running actor's platform cell" }
+Area_RelayPlatformAttachAtLeader = { addr = 0x801F35F4, type = "func", source = "reads the platform nibble at the leader cell" }
+Area_RelayPlatformSetMemberBit = { addr = 0x801F3768, type = "func", source = "script var 3 = 0x10 shifted by the actor slot" }
+Area_RelayPlatformWaitMemberBit = { addr = 0x801F3790, type = "func", source = "loops the script until var 3 holds the member bit" }
+Area_RelayPlatformPlaceMember = { addr = 0x801F3808, type = "func", source = "places the member key in the platform grid at its cell" }
+Area_RelayPlatformAttachAhead = { addr = 0x801F39E0, type = "func", source = "attaches the platform ahead of the party actor" }
+Area_RelayPlatformSlideAhead = { addr = 0x801F3BC0, type = "func", source = "slides the platform ahead of the running actor" }
 g_AreaModeRoutines = { addr = 0x801F4890, source = "routine table dispatched by Area_RunMode (Mode byte)" }
 g_AreaRelayPlatformSlideStepRoutines = { addr = 0x801F489C, source = "routine table dispatched by Area_RelayPlatformSlideRun (Step byte)" }

@@ -552,7 +552,7 @@ MATCH void func_801F8C0C(void) {
                 g_ScriptVars[1]      = 2;
                 g_ScenarioState.step = 2;
                 SND_SeqStop(0, 0);
-                SND_BGMPlay(0xE, 0x64, 8);
+                SND_BGMPlay(0xE, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_GameFlags |= 0x80;
                 Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE, TO_COORD(0x4F), TO_COORD(5), FACING_RIGHT);
             }
@@ -719,7 +719,7 @@ MATCH void func_801F8F34(void) {
             if (g_ScriptVars[0] != 0xA) {
                 break;
             }
-            SND_BGMPlay(0x14, 0x64, 8);
+            SND_BGMPlay(0x14, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_ScenarioState.step = 0x12;
             break;
         case 18:
@@ -759,7 +759,7 @@ MATCH void func_801F8F34(void) {
                 break;
             }
             SND_SeqStop(0, 1);
-            SND_BGMPlay(0x13, 0x64, 8);
+            SND_BGMPlay(0x13, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_ScratchPad.cells.bytes[0] = Actor_FindFreeSpawned();
             if (g_ScratchPad.cells.bytes[0] == GAME_NONE) {
                 break;

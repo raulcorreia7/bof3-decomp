@@ -228,7 +228,7 @@ MATCH void Scene_CedarWoodsHousePart1Run(void) {
         case 31:
             if (g_ScriptVars[0] == 0x66) {
                 SND_SeqStop(0, 0);
-                SND_BGMPlay(0x19, 0x64, 8);
+                SND_BGMPlay(0x19, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_ScenarioState.step = 0x20;
             }
             break;

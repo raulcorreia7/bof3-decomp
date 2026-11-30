@@ -3,7 +3,14 @@ g_MenuMasterStep = { addr = 0x801D4285, source = "Current step of the master men
 g_MenuMasterSubStep = { addr = 0x801D4286, source = "Current sub-step of the master menu that the step handlers advance." }
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_SparksStart = { addr = 0x801F2C48, type = "func", source = "places the effect at the leader and starts emitters and sparks" }
+Area_SparksPour = { addr = 0x801F2CB4, type = "func", source = "waits for script var 0 to reach 12 then steps emitters and sparks" }
+Area_SparksEnd = { addr = 0x801F2D08, type = "func", source = "clears the actor when no spark is alive" }
+Area_SparksInit = { addr = 0x801F2D3C, type = "func", source = "clears the spark rows" }
 Area_FindFreeSpriteRow = { addr = 0x801F2D7C, type = "func", source = "Finds the first empty 0x18 record in the 256-entry sprite work table at 0x800E4800, or NULL." }
+Area_SparkDraw = { addr = 0x801F2DB8, type = "func", source = "draws one spark as a tile at its projected point" }
+Area_SparksStep = { addr = 0x801F2EF0, type = "func", source = "steps and draws every spark, returns whether any is alive" }
+Area_SparkEmittersSeed = { addr = 0x801F2FE0, type = "func", source = "AREA_SEED_SPARK_EMITTERS on the emitter table" }
 Area_StepSparkEmitters = { addr = 0x801F30A0, type = "func", source = "Counts down every active spark emitter and spawns two sprite sparks near it as its timer runs out; returns whether any is active; one body shared by sce15ef3 and area143." }
 Area_RunStep = { addr = 0x801F31EC, type = "func", source = "dispatch table indexed by the actor header.step" }
 Area_AnswerMasterTeachReady = { addr = 0x801F3988, type = "func", source = "Answer callback: shows MSG_AREA143_MASTER_TEACH_READY once all genes are found, else the not-ready message." }

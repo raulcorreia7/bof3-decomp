@@ -86,7 +86,7 @@ MATCH void func_801FAB08(void) {
         case 2:
             if (g_ScriptVars[0] == 1) {
                 SND_SeqStop(0, 0);
-                SND_BGMPlay(0x45, 100, 8);
+                SND_BGMPlay(0x45, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_ScenarioState.step = 3;
             }
             break;
@@ -146,7 +146,7 @@ MATCH void func_801FAB08(void) {
             if (D_80148660 == 0) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 func_801BFE34(TO_COORD(0x1D), TO_COORD(0x1D), 0x18);
-                SND_BGMPlay(0x45, 100, 8);
+                SND_BGMPlay(0x45, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_ScenarioState.step = 13;
             }
         case 13:
@@ -203,7 +203,7 @@ MATCH void func_801FAB08(void) {
             break;
         case 19:
             if (g_ScriptVars[0] == 0x14) {
-                SND_BGMPlay(0x44, 100, 8);
+                SND_BGMPlay(0x44, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_ScriptVars[1] = 0;
                 g_ScriptVars[2] = 0;
                 g_ScriptVars[3] = 0;

@@ -42,9 +42,11 @@ void Area_Update(void);
 u8   func_801F5028(s32 x, s32 y, u8 dir);
 /* func_801F5380 */
 void Area_SteelBeachWalkLeaderStep(void);
-void func_801F595C(s32 value, s32 flag);
+/* func_801F595C */
+void Area_TorchGaugeDrawBar(s32 value, s32 flag);
 
-void func_801F5B90(void);
+/* func_801F5B90 */
+void Area_TorchGaugeUpdate(void);
 
 /* func_801F5C7C */
 void Area_FollowLeaderDraw_801F5C7C(void);
@@ -53,7 +55,8 @@ void Area_FollowLeaderDraw_801F5C7C(void);
 
 /* func_801F4B4C */
 void Area_SteelBeachWalkLeaderByPad(s32 input);
-void func_801F60F4(void* actor);
+/* func_801F60F4 */
+void Area_DrawRisingGroundQuad(void* actor);
 
 extern u8 D_801F68B8[];
 

@@ -106,7 +106,7 @@ MATCH void Scene_EmitaiFightRun(void) {
             if (g_ScriptVars[0] != 6) {
                 break;
             }
-            SND_BGMPlay(0x4E, 0x64, 8);
+            SND_BGMPlay(0x4E, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_ScenarioState.step = 15;
             break;
         case 15:

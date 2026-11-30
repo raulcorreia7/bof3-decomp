@@ -470,8 +470,8 @@ MATCH void Scene_ModeEnterArea(void) {
                 SYS_SetFlag(g_SceneFlags, 0x16);
             } else if (g_GameLastCellType == 1 && !SYS_TestFlag(g_SceneFlags, 0x18)) {
                 Game_SetScriptActive();
-                SND_BGMFadeOut(g_SndBGMId, 100, 8);
-                SND_BGMPlay(20, 0, 8);
+                SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+                SND_BGMPlay(20, 0, BGM_CUE_SHAPE_DEFAULT);
                 D_80146258 |= 0x80;
                 Scene_SetupParty(5);
                 SYS_SetFlag(g_SceneFlags, 0x18);

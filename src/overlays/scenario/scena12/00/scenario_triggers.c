@@ -291,7 +291,7 @@ MATCH void func_801FAE04(void) {
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            SND_BGMPlay(0x8B, 100, 8);
+            SND_BGMPlay(0x8B, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             Game_ClearScriptActive();
             g_ScenarioState.step     = 0;
             g_ScenarioState.state_04 = 0;
@@ -515,7 +515,7 @@ MATCH void func_801FB864(void) {
             break;
         case 10:
             SND_SeqStop(0, 0);
-            SND_BGMPlay(0xA4, 0x64, 8);
+            SND_BGMPlay(0xA4, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             func_801BE1B0(1);
             func_801C601C(0);
             g_ScenarioState.step = 0xB;

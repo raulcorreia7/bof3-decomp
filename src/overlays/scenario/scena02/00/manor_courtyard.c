@@ -111,7 +111,7 @@ MATCH void Scene_ManorCourtyardPart1Run(void) {
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            SND_BGMPlay(0x11, 0x64, 8);
+            SND_BGMPlay(0x11, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             SCENARIO_MESSAGE_WAIT(MSG_SCENA02_010, 0x23);
             break;
         case 35:

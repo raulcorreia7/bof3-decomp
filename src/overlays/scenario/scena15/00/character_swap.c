@@ -51,7 +51,7 @@ MATCH void Scene_CharacterSwapRun(void) {
                     g_SpawnedActors[D_801FE748].header.flags = 1;
                     g_SpawnedActors[D_801FE748].type         = 0xA0;
                 }
-                SND_StartDecrescendo(0, 0, 0x64, 0x10);
+                SND_StartDecrescendo(0, 0, BGM_CUE_LEVEL_DEFAULT, 0x10);
                 g_ScenarioState.step = 5;
             }
             break;
@@ -126,7 +126,7 @@ MATCH void Scene_CharacterSwapRun(void) {
                 func_801BE1B0(8);
                 func_801FC100();
                 g_ScriptVars[0]++;
-                SND_BGMPlay(0xA2, 0x64, 8);
+                SND_BGMPlay(0xA2, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_SpawnedActors[D_801FE748].header.mode++;
                 g_ScenarioState.step = 12;
             } else {
@@ -183,7 +183,7 @@ MATCH void Scene_CharacterSwapRun(void) {
             break;
         case 18:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE && EMI_IsReady()) {
-                SND_BGMPlay(0xA2, 0x64, 8);
+                SND_BGMPlay(0xA2, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_AreaDrawFlags = 0x1F;
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScriptVars[0]      = 1;

@@ -726,7 +726,7 @@ MATCH void Area_BlackShipQueueRun(void) {
     SYS_DISPATCH_BYTE(g_AreaBlackShipQueueRoutines, SELF(Actor)->unk_04);
 }
 
-/* Steps the actor up or down toward the row from func_801F5D1C and repeats the script step until it arrives. */
+/* Steps the actor up or down toward the row from Area_BlackShipFindFreeRow and repeats the script step until it arrives. */
 /* func_801F49EC */
 MATCH void Area_BlackShipQueueMoveY(void) {
     Actor* work;
@@ -735,7 +735,7 @@ MATCH void Area_BlackShipQueueMoveY(void) {
     u32    magnitude;
     s32    y_offset;
 
-    count    = func_801F5D1C();
+    count    = Area_BlackShipFindFreeRow();
     y_offset = -TO_COORD_HALF(12);
     /* FAKE: retail forms the fixed-point offset before the task read. */
     FAKE_BARRIER();
@@ -760,7 +760,7 @@ MATCH void Area_BlackShipQueueMoveY(void) {
 MATCH void Area_BlackShipQueueMoveX(void) {
     u8 target;
 
-    target = func_801F5D1C();
+    target = Area_BlackShipFindFreeRow();
     if (target != 4) {
         SELF(Actor)->direction = FACING_RIGHT;
         g_ScriptState->steps   = ((TO_COORD(D_801F6B3C[target]) | COORD_HALF) - SELF(Actor)->pos.x.fixed) >> 15;
@@ -958,7 +958,7 @@ MATCH void func_801F529C(void) {
             }
             break;
         case 5:
-            at_cell = func_801F60E0();
+            at_cell = Area_BlackShipTestPartyInZone();
             if (at_cell != 0) {
                 UI_MessageStartArea(MSG_AREA135_CATWALK_WARNING);
                 goto message_request;
@@ -1166,7 +1166,8 @@ MATCH u8 Area_BlackShipFindActorAtCell(s32 x, s32 y) {
     return 0xFF;
 }
 
-MATCH u8 func_801F5D1C(void) {
+/* func_801F5D1C */
+MATCH u8 Area_BlackShipFindFreeRow(void) {
     u8 i;
 
     for (i = 0; i < 4; i++) {
@@ -1245,7 +1246,8 @@ MATCH s32 func_801F603C(s32 x, s32 y) {
     return 0;
 }
 
-MATCH bool func_801F60E0(void) {
+/* func_801F60E0 */
+MATCH bool Area_BlackShipTestPartyInZone(void) {
     u8 i;
 
     for (i = 0; i < g_Game.party_size; i++) {

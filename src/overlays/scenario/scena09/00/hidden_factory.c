@@ -347,7 +347,7 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
             break;
         case 105:
             if (g_UIWindowEffectBusy == 0) {
-                SND_BGMPlay(0x61, 0x64, 8);
+                SND_BGMPlay(0x61, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 Game_ClearScriptActive();
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.state_04 = 0;

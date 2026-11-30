@@ -38,7 +38,7 @@ MATCH void SND_StartSelectionEffect(void) { /* func_801D1134 */
     if (selection != 0xFFu) {
         u32 offset = selection << 2;
 
-        SND_StartDecrescendo(g_SelectionSepSlots[offset], g_SelectionSepSlots[offset + 1u], 100, 0x10);
+        SND_StartDecrescendo(g_SelectionSepSlots[offset], g_SelectionSepSlots[offset + 1u], BGM_CUE_LEVEL_DEFAULT, 0x10);
     }
 }
 

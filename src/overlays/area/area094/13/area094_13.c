@@ -136,7 +136,8 @@ MATCH void Area_RhapalaClearCells(void) {
     Area_CellSetCode(82, 52, 0);
 }
 
-MATCH s32 func_801F3118(void) {
+/* func_801F3118 */
+MATCH s32 Area_ClaimSlotType1AtMember1(void) {
     u8  index;
     s16 y;
     s16 x;
@@ -156,7 +157,8 @@ MATCH s32 func_801F3118(void) {
     }
 }
 
-MATCH void func_801F3198(void) {
+/* func_801F3198 */
+MATCH void Area_ClaimSlotType1AtMember2(void) {
     u8  index;
     s16 y;
     s16 x;
@@ -188,7 +190,8 @@ MATCH void Area_ProbePartySlot0Type3(void) {
     Area_ProbeParty(0, D_801F5364, 3);
 }
 
-MATCH void func_801F32B0(void) {
+/* func_801F32B0 */
+MATCH void Area_ClaimSlotType4AtMember1(void) {
     u8  index;
     s16 y;
     s16 x;
@@ -208,7 +211,8 @@ MATCH void func_801F32B0(void) {
     }
 }
 
-MATCH void func_801F3330(void) {
+/* func_801F3330 */
+MATCH void Area_ClaimSlotType4AtMember2(void) {
     u8  index;
     s16 y;
     s16 x;

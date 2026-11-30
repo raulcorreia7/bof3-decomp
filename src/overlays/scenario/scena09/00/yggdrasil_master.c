@@ -44,7 +44,7 @@ MATCH void Scene_YggdrasilMasterPart1Run(void) {
                 break;
             }
             *g_ScriptVars = 0x12;
-            SND_BGMPlay(0x10, 0x64, 8);
+            SND_BGMPlay(0x10, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_ScenarioState.step = 7;
             break;
         case 7:

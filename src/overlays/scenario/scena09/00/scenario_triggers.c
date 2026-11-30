@@ -233,7 +233,8 @@ MATCH void Scene_Mode13BeginAtStep5(void) {
     g_ScenarioState.step     = 5;
 }
 
-MATCH void func_801FC788(void) {
+/* func_801FC788 */
+MATCH void Scene_SetFlag14(void) {
     SYS_SetFlag(g_SceneFlags, 0xEU);
 }
 
@@ -244,11 +245,13 @@ MATCH void Scene_HiddenFactoryPart1BeginAtStep100(void) {
     g_ScenarioState.step     = 0x64;
 }
 
-MATCH void func_801FC7E8(void) {
+/* func_801FC7E8 */
+MATCH void Scene_SetFlag16(void) {
     SYS_SetFlag(g_SceneFlags, 0x10U);
 }
 
-MATCH void func_801FC810(void) {
+/* func_801FC810 */
+MATCH void Scene_SetFlag20(void) {
     SYS_SetFlag(g_SceneFlags, 0x14U);
 }
 

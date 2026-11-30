@@ -568,11 +568,13 @@ MATCH void Scene_ManorCourtyardPart3BeginAtStep7(void) {
     }
 }
 
-MATCH void func_801FD254(void) {
+/* func_801FD254 */
+MATCH void Scene_SetScriptVar1To1(void) {
     g_ScriptVars[1] = 1;
 }
 
-MATCH void func_801FD268(void) {
+/* func_801FD268 */
+MATCH void Scene_SetScriptVar2To1(void) {
     g_ScriptVars[2] = 1;
 }
 
@@ -580,11 +582,13 @@ MATCH void func_801FD27C(void) {
     g_ScriptVars[1] = 1;
 }
 
-MATCH void func_801FD290(void) {
+/* func_801FD290 */
+MATCH void Scene_SetFlag13(void) {
     SYS_SetFlag(g_SceneFlags, 0xDU);
 }
 
-MATCH void func_801FD2B8(void) {
+/* func_801FD2B8 */
+MATCH void Scene_SetFlag14(void) {
     SYS_SetFlag(g_SceneFlags, 0xEU);
 }
 
@@ -694,7 +698,8 @@ MATCH void Scene_Mode25BeginAtStep10(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
 }
 
-MATCH void func_801FD65C(void) {
+/* func_801FD65C */
+MATCH void Scene_SetFlag49(void) {
     SYS_SetFlag(g_SceneFlags, 0x31U);
 }
 

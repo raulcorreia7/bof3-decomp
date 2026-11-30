@@ -272,19 +272,23 @@ MATCH void func_801FD84C(Actor* actor) {
     g_ScenarioState.state_04 = 13;
 }
 
-MATCH void func_801FD8F8(void) {
+/* func_801FD8F8 */
+MATCH void Scene_SetScriptVar0To100(void) {
     g_ScriptVars[0] = 0x64;
 }
 
-MATCH void func_801FD90C(void) {
+/* func_801FD90C */
+MATCH void Scene_SetScriptVar0To102(void) {
     g_ScriptVars[0] = 0x66;
 }
 
-MATCH void func_801FD920(void) {
+/* func_801FD920 */
+MATCH void Scene_SetScriptVar0To103(void) {
     g_ScriptVars[0] = 0x67;
 }
 
-MATCH void func_801FD934(void) {
+/* func_801FD934 */
+MATCH void Scene_SetScriptVar0To104(void) {
     g_ScriptVars[0] = 0x68;
 }
 

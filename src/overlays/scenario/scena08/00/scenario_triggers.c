@@ -173,7 +173,7 @@ MATCH void Scene_Mode8Run(void) {
                     g_SpawnedActors[D_801FEA6C].layer          = 0x20;
                     g_ScenarioState.step                       = 12;
                     g_ScenarioState.timer_06                   = 0x20;
-                    SND_StartDecrescendo(g_SelectionSepSlots[g_SndBGMId * 4], g_SelectionSequences[g_SndBGMId * 4], 100, 0x20);
+                    SND_StartDecrescendo(g_SelectionSepSlots[g_SndBGMId * 4], g_SelectionSequences[g_SndBGMId * 4], BGM_CUE_LEVEL_DEFAULT, 0x20);
                 }
             }
             break;
@@ -265,7 +265,7 @@ MATCH void Scene_Mode8Run(void) {
         case 24:
             if (g_ScriptVars[0] == 0x1A) {
                 Game_ClearScriptActive();
-                SND_BGMFadeOut(g_SndBGMId, 100, 8);
+                SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 SYS_SetFlag(g_SceneFlags, 0xD);
                 g_ScenarioState.timer_06 = 0x3C;
                 g_ScenarioState.step     = 25;
@@ -273,7 +273,7 @@ MATCH void Scene_Mode8Run(void) {
             break;
         case 25:
             if (g_ScenarioState.timer_06-- == 0) {
-                SND_BGMStart(g_GamePrevSelection, 100, 8);
+                SND_BGMStart(g_GamePrevSelection, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_ScenarioState.step = 26;
             }
             break;

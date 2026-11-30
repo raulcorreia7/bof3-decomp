@@ -64,6 +64,10 @@ Scene_CedarWoodsHouseBeginAtStep2 = { addr = 0x801FD114, type = "func", source =
 Scene_ModeIdle_801FD15C = { addr = 0x801FD15C, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_ManorCourtyardPart3BeginAtStep5 = { addr = 0x801FD164, type = "func", source = "trigger that sets the scene mode to 4 at step 5" }
 Scene_ManorCourtyardPart3BeginAtStep7 = { addr = 0x801FD1DC, type = "func", source = "trigger that sets the scene mode to 4 at step 7" }
+Scene_SetScriptVar1To1 = { addr = 0x801FD254, type = "func", source = "sets script var 1 to 1" }
+Scene_SetScriptVar2To1 = { addr = 0x801FD268, type = "func", source = "sets script var 2 to 1" }
+Scene_SetFlag13 = { addr = 0x801FD290, type = "func", source = "sets Flag 13" }
+Scene_SetFlag14 = { addr = 0x801FD2B8, type = "func", source = "sets Flag 14" }
 Scene_Mode7Begin = { addr = 0x801FD2E0, type = "func", source = "sets state Scene_Mode7Begin" }
 Scene_CedarWoodsHouseBegin = { addr = 0x801FD330, type = "func", source = "trigger that sets the scene mode to 11 at step 0" }
 Scene_CedarWoodsHouseBeginAtStep5 = { addr = 0x801FD374, type = "func", source = "trigger that sets the scene mode to 11 at step 5" }
@@ -77,6 +81,7 @@ Scene_Mode27BeginAtStep10 = { addr = 0x801FD53C, type = "func", source = "trigge
 Scene_Mode23Begin = { addr = 0x801FD574, type = "func", source = "trigger that sets the scene mode to 23 at step 0" }
 Scene_Mode25Begin = { addr = 0x801FD5A8, type = "func", source = "trigger that sets the scene mode to 25 at step 0" }
 Scene_Mode25BeginAtStep10 = { addr = 0x801FD5FC, type = "func", source = "trigger that sets the scene mode to 25 at step 10" }
+Scene_SetFlag49 = { addr = 0x801FD65C, type = "func", source = "sets Flag 49" }
 Scene_Mode26BeginAtStep25 = { addr = 0x801FD684, type = "func", source = "trigger that sets the scene mode to 26 at step 25" }
 Scene_Mode27BeginAtStep5 = { addr = 0x801FD6BC, type = "func", source = "trigger that sets the scene mode to 27 at step 5" }
 Scene_Scenario2TestStepTrigger = { addr = 0x801FD780, type = "func", source = "Scenario 2's hook that tests the party step against the scenario triggers of the area; the port's routine at the same address is the scenario's StepHook slot." }

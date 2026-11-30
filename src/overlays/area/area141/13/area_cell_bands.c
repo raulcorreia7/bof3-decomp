@@ -175,7 +175,8 @@ MATCH void Area_CellSetRun(u8* table, u8 arg) {
     }
 }
 
-MATCH void func_801F4400(void) {
+/* func_801F4400 */
+MATCH void Area_SpawnPairAnimated(void) {
     s32 first;
     s32 second;
     s32 first_index;
@@ -201,7 +202,8 @@ MATCH void func_801F4400(void) {
     }
 }
 
-MATCH void func_801F4508(void) {
+/* func_801F4508 */
+MATCH void Area_SpawnOneAnimated(void) {
     u8 slot;
 
     slot = Actor_FindFreeField();

@@ -56,8 +56,10 @@ Area_BlackShipCellTrigger = { addr = 0x801F5130, type = "func", source = "black 
 Area_BlackShipStepTrigger = { addr = 0x801F5208, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipInit = { addr = 0x801F5A44, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipFindActorAtCell = { addr = 0x801F5C60, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipFindFreeRow = { addr = 0x801F5D1C, type = "func", source = "scans four rows for one with no actor" }
 Area_BlackShipBlockCells = { addr = 0x801F5D98, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipFreeCells = { addr = 0x801F5F28, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipTestPartyInZone = { addr = 0x801F60E0, type = "func", source = "true when a party member stands in the zone cells" }
 Area_BlackShipOpenMessage = { addr = 0x801F61A8, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 g_AreaBlackShipMarkersRoutines = { addr = 0x801F6200, source = "table Area_BlackShipMarkersRun dispatches by its mode, step or sub-step index" }
 g_AreaBlackShipPanelRoutines = { addr = 0x801F6218, source = "table Area_BlackShipPanelRun dispatches by its mode, step or sub-step index" }

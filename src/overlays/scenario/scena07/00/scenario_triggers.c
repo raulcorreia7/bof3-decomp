@@ -280,7 +280,7 @@ MATCH void Scene_Mode6Run(void) {
                 g_ScenarioState.timer_06 = 0x3C;
                 g_ScenarioState.step     = 34;
                 g_ScriptVars[0]++;
-                SND_BGMFadeOut(g_SndBGMId, 100, 8);
+                SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             } else {
                 g_ScenarioState.timer_06--;
             }
@@ -612,7 +612,7 @@ MATCH s32 Scene_Battle30Part1Begin(s32 x, s32 y) {
             if ((FIX_INT(x) - 74) < 2U) {
                 Game_SetScriptActive();
                 value = g_SndBGMId * 4;
-                SND_StartDecrescendo(g_SelectionSepSlots[value], g_SelectionSepSlots[value + 1], 0x64, 0x20);
+                SND_StartDecrescendo(g_SelectionSepSlots[value], g_SelectionSepSlots[value + 1], BGM_CUE_LEVEL_DEFAULT, 0x20);
                 g_ScenarioState.state_04 = 4;
                 g_ScenarioState.step     = 0;
                 return 1;

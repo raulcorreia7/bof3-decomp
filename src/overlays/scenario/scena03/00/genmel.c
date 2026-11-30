@@ -265,7 +265,7 @@ MATCH void Scene_GenmelPart2Run(void) {
             if (g_ScenarioState.timer_06 != 0) {
                 g_ScenarioState.timer_06--;
             } else {
-                SND_BGMFadeOut(g_SndBGMId, 100, 8);
+                SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 SND_XAStartStream(0, 1);
                 func_801C16B8();
                 g_ScenarioState.step = 10;

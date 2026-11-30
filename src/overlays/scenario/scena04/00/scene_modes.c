@@ -527,8 +527,8 @@ MATCH void func_801F817C(void) {
             if (SYS_TestFlag(g_SceneFlags, 3) == 0) {
                 SYS_SetFlag(g_SceneFlags, 3);
                 g_ScriptVarsWord = 0;
-                SND_BGMFadeOut(g_SndBGMId, 0x64, 8);
-                SND_BGMPlay(0x3F, 0x64, 8);
+                SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+                SND_BGMPlay(0x3F, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 Game_SetScriptActive();
                 g_ScenarioState.state_04 = 1;
                 g_ScenarioState.step     = 7;

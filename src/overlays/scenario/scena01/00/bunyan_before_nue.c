@@ -42,7 +42,7 @@ MATCH void Scene_BunyanBeforeNuePart1Run(void) {
             break;
         case 10:
             if (g_ScriptVars[0] == 2) {
-                SND_BGMPlay(10, 100, 8);
+                SND_BGMPlay(10, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_AreaDrawFlags = 0;
                 func_801C601C(1);
                 g_ScenarioState.step = 0xB;
@@ -79,7 +79,7 @@ MATCH void Scene_BunyanBeforeNuePart1Run(void) {
             break;
         case 17:
             if (g_ScriptVars[0] == 5) {
-                SND_BGMPlay(9, 100, 8);
+                SND_BGMPlay(9, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 slot                        = Actor_FindFreeSpawned();
                 g_ScratchPad.cells.bytes[0] = slot;
                 if (slot != GAME_NONE) {
@@ -135,7 +135,7 @@ MATCH void Scene_BunyanBeforeNuePart1Run(void) {
                 g_ScriptVars[2]          = 0;
                 g_ScriptVars[3]          = 0;
                 g_ScenarioState.timer_06 = 0;
-                SND_BGMPlay(9, 100, 8);
+                SND_BGMPlay(9, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 slot                        = Actor_FindFreeSpawned();
                 g_ScratchPad.cells.bytes[0] = slot;
                 if (slot != GAME_NONE) {
