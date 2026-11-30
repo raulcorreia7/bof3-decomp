@@ -204,8 +204,8 @@ static inline void Area_ProbeParty(s32 slot, const u8* table, s32 type) {
     selection = table[index];
     result    = Actor_ClaimSlot(type, 0, selection, x, y);
     if ((u8)result != GAME_NONE) {
-        battler               = SELF(PartyMember);
-        battler->param.unk_0B = (u8)result;
+        battler             = SELF(PartyMember);
+        battler->param.work = (u8)result;
     }
 }
 

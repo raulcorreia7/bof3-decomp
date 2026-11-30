@@ -361,7 +361,7 @@ MATCH static void Scene_ModeEnterArea(void) {
             g_AreaCameraOffsetZ  = 0x5DC;
             func_801C601C(0);
         }
-        g_Game.members[0].param.unk_0B = 0;
+        g_Game.members[0].param.work = 0;
     }
     if ((g_GameAreaId == AREA_ID_MACHINE_GUILD_DOCK) && (g_GameCellType == 3) && (SYS_TestFlag(g_SceneFlags, 0x12) == 0) && (SYS_TestFlag(g_SceneFlags, 0xB) != 0)) {
         SYS_SetFlag(g_SceneFlags, 0xC);

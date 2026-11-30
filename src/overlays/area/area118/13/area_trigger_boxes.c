@@ -25,19 +25,19 @@ MATCH void func_801F4CD0(void) {
             g_GameState = record;
             SELF_SET(record);
             if ((bounds = func_801F4C08((u8)index)) == 0xFF) {
-                if (((saved->param.unk_0B >> index) & 1) != 0) {
-                    saved->param.unk_0B &= ~BIT(index);
+                if (((saved->param.work >> index) & 1) != 0) {
+                    saved->param.work &= ~BIT(index);
                     g_AreaWalkFlags &= ~BIT(index);
                 }
                 goto next_record;
             }
-            if (((saved->param.unk_0B >> index) & 1) == 0) {
+            if (((saved->param.work >> index) & 1) == 0) {
                 if ((((g_GameFlags | g_AreaWalkFlags) >> index) & 1) != 0) {
                     goto next_record;
                 }
                 g_GameState->u.field.counter.unsigned_value = 2;
                 SELF(PartyMember)->unk_09                   = 0;
-                saved->param.unk_0B |= BIT(index);
+                saved->param.work |= BIT(index);
                 g_AreaWalkFlags |= BIT(index);
                 SELF(PartyMember)->facing = D_801F5998[bounds * 6];
                 if (SYS_TestFlag(g_SceneEventFlags, D_801F5999[bounds * 6]) != 0) {

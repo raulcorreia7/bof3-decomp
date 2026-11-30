@@ -188,7 +188,7 @@ MATCH bool Game_BattleWalkMembersIn(void) {
     }
 
     for (i = 0; i < g_Game.party_size; i++) {
-        if (g_Game.members[i].param.unk_0B != 2) {
+        if (g_Game.members[i].param.work != 2) {
             return 0;
         }
     }
@@ -292,7 +292,7 @@ MATCH bool Game_BattleIsPartyInPlace(void) {
         }
     }
     for (i = 0; i < g_Game.party_size; i++) {
-        if (g_Game.members[i].param.unk_0B != 1) {
+        if (g_Game.members[i].param.work != 1) {
             return 0;
         }
     }
