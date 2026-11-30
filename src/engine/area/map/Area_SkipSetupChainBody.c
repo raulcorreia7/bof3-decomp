@@ -10,21 +10,21 @@ MATCH u8* Area_SkipSetupChainBody(u8* cursor) {
     while (keep_going) {
         value = *cursor;
         if (value >= AREA_SETUP_CONTROL_IF) {
-            switch (value - 0xF0) {
-                case 0x0:
-                case 0x1:
-                case 0x4:
-                case 0x9:
-                case 0xA:
+            switch (value) {
+                case AREA_SETUP_CONTROL_IF:
+                case AREA_SETUP_CONTROL_IF_NOT:
+                case AREA_SETUP_CONTROL_IF_CHAIN:
+                case AREA_SETUP_CONTROL_SET_SCENARIO_ID_BYTE:
+                case AREA_SETUP_CONTROL_SET_SCENARIO_ID:
                     cursor = Area_SkipSetupBranch(cursor);
                     break;
-                case 0x6:
+                case AREA_SETUP_CONTROL_CHAIN_ELSE_IF:
                     return cursor;
-                case 0x8:
+                case AREA_SETUP_CONTROL_CHAIN_BRANCH_END:
                     keep_going = 0;
                     cursor += 1;
                     break;
-                case 0x7:
+                case AREA_SETUP_CONTROL_CHAIN_ELSE:
                     cursor += 1;
                     break;
             }

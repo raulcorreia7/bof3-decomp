@@ -72,7 +72,7 @@ MATCH void func_801F70DC(void) {
 
 /* func_801F7198 */
 MATCH void Scene_RunActorMode(void) {
-    SYS_DISPATCH_TASK(D_801FBEFC, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneActorModeRoutines, 1, g_Self);
 }
 
 MATCH void func_801F71DC(void) {
@@ -249,7 +249,7 @@ MATCH void Scene_ReleaseActors(void) {
 
 /* func_801F7D14 */
 MATCH void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(D_801FBF48, D_80146872);
+    SYS_DISPATCH_BYTE(g_SceneFrameRoutines, D_80146872);
 }
 
 /* func_801F7D50 */

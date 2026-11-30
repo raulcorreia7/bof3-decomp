@@ -1,20 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* The high nibble of an actor script opcode selects its handler group. */
-typedef enum ActorScriptGroup {
-    ACTOR_SCRIPT_GROUP_FLOW       = 0x00, /* jumps, branches, calls: Script_OpsRunFlow */
-    ACTOR_SCRIPT_GROUP_WALK       = 0x10, /* 0x10 to 0x4F: step toward a facing (bits 3-5) for a count (bits 0-2) */
-    ACTOR_SCRIPT_GROUP_SET_UNK_01 = 0x50, /* store the low nibble in the interaction state byte 1 */
-    ACTOR_SCRIPT_GROUP_FACE       = 0x60, /* Script_OpsRunFace */
-    ACTOR_SCRIPT_GROUP_STAGE      = 0x80, /* Script_OpsRunStage */
-    ACTOR_SCRIPT_GROUP_SPAWN      = 0x90, /* Script_OpsRunSpawn */
-    ACTOR_SCRIPT_GROUP_STEP_BACK  = 0xA0, /* move the cursor back one record */
-    ACTOR_SCRIPT_GROUP_APPEARANCE = 0xC0, /* Script_OpsRunAppearance */
-    ACTOR_SCRIPT_GROUP_WAIT       = 0xD0, /* Script_OpsRunWait */
-    ACTOR_SCRIPT_GROUP_CONTROL    = 0xE0, /* Script_OpsRunControl */
-    ACTOR_SCRIPT_GROUP_MOTION     = 0xF0, /* Script_OpsRunMotion */
-} ActorScriptGroup;
-
 /* func_801A8D38 */
 /* Runs the actor script at the cursor and returns the facing it selects. */
 MATCH u8 Script_Run(ScriptState* sub, s32 target) {
@@ -26,11 +11,11 @@ MATCH u8 Script_Run(ScriptState* sub, s32 target) {
     g_ScriptState = sub;
     sel           = Script_OpsRunFlow(sub, (u8*)target, sel);
     script        = ((u8*)target)[sub->cursor];
-    switch (script & 0xF0) {
-        case ACTOR_SCRIPT_GROUP_WALK:
-        case ACTOR_SCRIPT_GROUP_WALK + 0x10:
-        case ACTOR_SCRIPT_GROUP_WALK + 0x20:
-        case ACTOR_SCRIPT_GROUP_WALK + 0x30:
+    switch (script & ACTOR_SCRIPT_GROUP_MASK) {
+        case ACTOR_SCRIPT_GROUP_WALK_FACING_0_1:
+        case ACTOR_SCRIPT_GROUP_WALK_FACING_2_3:
+        case ACTOR_SCRIPT_GROUP_WALK_FACING_4_5:
+        case ACTOR_SCRIPT_GROUP_WALK_FACING_6_7:
             value = ((u8*)target)[sub->cursor];
             sel   = (u8)(value - 0x10) >> 3;
             value &= 7;
@@ -43,7 +28,7 @@ MATCH u8 Script_Run(ScriptState* sub, s32 target) {
                 }
             }
             break;
-        case ACTOR_SCRIPT_GROUP_SET_UNK_01:
+        case ACTOR_SCRIPT_GROUP_SET_ROUTE_WAIT:
             sub->unk_01 = script & 0xF;
             break;
         case ACTOR_SCRIPT_GROUP_FACE:
@@ -55,7 +40,7 @@ MATCH u8 Script_Run(ScriptState* sub, s32 target) {
         case ACTOR_SCRIPT_GROUP_SPAWN:
             sel = Script_OpsRunSpawn(sub, (u8*)target, sel);
             break;
-        case ACTOR_SCRIPT_GROUP_STEP_BACK:
+        case ACTOR_SCRIPT_GROUP_VAR:
             sub->cursor--;
             break;
         case ACTOR_SCRIPT_GROUP_APPEARANCE:

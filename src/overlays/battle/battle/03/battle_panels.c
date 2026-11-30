@@ -136,7 +136,8 @@ MATCH void Battle_DrawIcon(u8 clut_index, u16 x, u16 y, u16 width, u8 height, u8
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
 }
 
-MATCH void func_801D7EB0(s32 x, s32 y) {
+/* func_801D7EB0 */
+MATCH void Battle_DrawMessagePanelFrame(s32 x, s32 y) {
     BattleDrawPanelFrame(x, y, 3, 8, 9, 0x115);
 }
 
@@ -144,7 +145,8 @@ MATCH void func_801D8090(s32 x, s32 y) {
     BattleDrawPanelFrame(x, y, 6, 4, 5, 0x45);
 }
 
-MATCH void func_801D8270(s32 x, s32 y) {
+/* func_801D8270 */
+MATCH void Battle_DrawEventPanelFrame(s32 x, s32 y) {
     BattleDrawPanelFrame(x, y, 0xA, 6, 7, 0x65);
 }
 

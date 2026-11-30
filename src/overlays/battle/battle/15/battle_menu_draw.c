@@ -740,7 +740,7 @@ MATCH void Battle_EquipComparePanelSlideIn(void) {
 
 /* func_800B2478 */
 MATCH void Battle_RunEquipChoicePanel(void) {
-    D_800B6E50[g_UIPanelCurrent->state]();
+    g_BattleEquipChoicePanelRoutines[g_UIPanelCurrent->state]();
     Menu_DrawEquipChoiceWindow(g_UIPanelCurrent);
 }
 

@@ -171,7 +171,7 @@ MATCH bool Scene_DrawSparks(void) {
 
 /* func_801F77F8 */
 MATCH void Scene_RunActorMode(void) {
-    SYS_DISPATCH_TASK(D_801FE590, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneActorModeRoutines, 1, g_Self);
 }
 
 MATCH void func_801F783C(void) {
@@ -939,7 +939,7 @@ MATCH void func_801F9A20(WorldPos* pos, s32* vx) {
 
 /* func_801F9CAC */
 MATCH void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(D_801FE66C, D_80146872);
+    SYS_DISPATCH_BYTE(g_SceneFrameRoutines, D_80146872);
 }
 
 MATCH void func_801F9CE8(void) {

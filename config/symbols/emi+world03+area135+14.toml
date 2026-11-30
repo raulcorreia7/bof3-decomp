@@ -58,5 +58,12 @@ Area_BlackShipFindActorAtCell = { addr = 0x801F5C60, type = "func", source = "bl
 Area_BlackShipBlockCells = { addr = 0x801F5D98, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipFreeCells = { addr = 0x801F5F28, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipOpenMessage = { addr = 0x801F61A8, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+g_AreaBlackShipMarkersRoutines = { addr = 0x801F6200, source = "table Area_BlackShipMarkersRun dispatches by its mode, step or sub-step index" }
+g_AreaBlackShipPanelRoutines = { addr = 0x801F6218, source = "table Area_BlackShipPanelRun dispatches by its mode, step or sub-step index" }
+g_AreaBlackShipGateRoutines = { addr = 0x801F6258, source = "table Area_BlackShipGateRun dispatches by its mode, step or sub-step index" }
 D_801F69AF = { addr = 0x801F69AF, type = "u8", size = 0x1, source = "The flag byte the scene event sets during the selection animation." }
+g_AreaBlackShipQueueRoutines = { addr = 0x801F6B34, source = "table Area_BlackShipQueueRun dispatches by its mode, step or sub-step index" }
+g_AreaBlackShipWalkRoutines = { addr = 0x801F6B40, source = "table Area_BlackShipWalkRun dispatches by its mode, step or sub-step index" }
+g_AreaBlackShipLiftRoutines = { addr = 0x801F6B48, source = "table Area_BlackShipLiftRun dispatches by its mode, step or sub-step index" }
+g_AreaBlackShipSpawnRoutines = { addr = 0x801F6B6C, source = "table Area_BlackShipSpawnRun dispatches by its mode, step or sub-step index" }
 g_SceneActorSlot = { addr = 0x801F6BC0, source = "The spawned actor slot the scene event fills and steps." }

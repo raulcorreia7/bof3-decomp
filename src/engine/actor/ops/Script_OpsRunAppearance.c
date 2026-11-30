@@ -3,25 +3,6 @@
 #define CUR(s)       FIELD(u16, (s), 0xAu)
 #define PACK24(c, o) (((s32)(s8)(c)[o] << 0x10) | ((c)[(o) + 1] << 8))
 
-/* Opcodes 0xC0 to 0xCE of the actor script: palette fade, scale, tint, turning. */
-typedef enum ActorScriptAppearance {
-    ACTOR_SCRIPT_APPEARANCE_START_PALETTE_FADE   = 0xC0, /* args: [r] [g] [b] [steps]; claim a palette fade for the actor */
-    ACTOR_SCRIPT_APPEARANCE_ADD_PALETTE_FADE     = 0xC1, /* args: [r] [g] [b]; raise the fade offset */
-    ACTOR_SCRIPT_APPEARANCE_SUB_PALETTE_FADE     = 0xC2, /* args: [r] [g] [b]; lower the fade offset */
-    ACTOR_SCRIPT_APPEARANCE_ADD_SCALE            = 0xC3, /* args: [mode] [x_hi] [x_lo] [y_hi] [y_lo]; grow the scale */
-    ACTOR_SCRIPT_APPEARANCE_SUB_SCALE            = 0xC4, /* args: [mode] [x_hi] [x_lo] [y_hi] [y_lo]; shrink the scale */
-    ACTOR_SCRIPT_APPEARANCE_SET_TRANSPARENCY     = 0xC5, /* args: [flags]; semi-transparent bit and blend mode */
-    ACTOR_SCRIPT_APPEARANCE_ADD_TINT             = 0xC6, /* args: [r] [g] [b]; raise the tint */
-    ACTOR_SCRIPT_APPEARANCE_ADD_SCALE_AND_MOVE   = 0xC7, /* args: scale x y, position x y z; grow and shift together */
-    ACTOR_SCRIPT_APPEARANCE_TURN_TO              = 0xC8, /* args: [facing] [dir]; turn one step toward the facing, repeat until reached */
-    ACTOR_SCRIPT_APPEARANCE_SET_UNK_2B           = 0xC9, /* args: [value]; store in the actor record */
-    ACTOR_SCRIPT_APPEARANCE_SET_UNK_94           = 0xCA, /* args: [value]; store in the current actor */
-    ACTOR_SCRIPT_APPEARANCE_SELECT_SCENE_SCRIPT  = 0xCB, /* args: [scene_hi] [scene_lo] [script] [flag]; select a scene record and its script */
-    ACTOR_SCRIPT_APPEARANCE_WAIT_UNTIL_MOVE_ENDS = 0xCC, /* hold the cursor while the interaction is moving */
-    ACTOR_SCRIPT_APPEARANCE_FREE_PALETTE_FADE    = 0xCD, /* release the actor palette fade */
-    ACTOR_SCRIPT_APPEARANCE_TURN_TO_PARTY        = 0xCE, /* turn one step toward the party leader facing the actor */
-} ActorScriptAppearance;
-
 /* func_801AAB00 */
 /* Runs one appearance opcode. */
 #ifdef NON_MATCHING

@@ -8,3 +8,4 @@ Area_AddCameraOffsetY20 = { addr = 0x801F2D34, type = "func", source = "Adds 0x1
 Area_ResetCameraOffsetY = { addr = 0x801F2D5C, type = "func", source = "Zeroes g_AreaCameraOffsetY, the Y shift of the camera, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_RunSubStep = { addr = 0x801F2D78, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_RunSubStep_801F2EE8 = { addr = 0x801F2EE8, type = "func", source = "dispatch table indexed by the actor unk_04" }
+g_AreaSubStepRoutines = { addr = 0x801F40F0, source = "table Area_RunSubStep dispatches by its mode, step or sub-step index" }

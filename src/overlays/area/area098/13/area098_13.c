@@ -3,7 +3,7 @@
 
 /* func_801F2C04 */
 MATCH s32 Area_DeisDissolveRun(void) {
-    SYS_DISPATCH_BYTE(D_801F5F68, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaDeisDissolveRoutines, SELF(Actor)->header.mode);
 }
 
 /* Spawns the capture probe actor from the party member the task points at. */
@@ -179,7 +179,7 @@ MATCH void Area_DeisDissolveTwinkle(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F34FC */
 MATCH void Area_DeisRayRun(void) {
-    SYS_DISPATCH_BYTE(D_801F5F7C, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaDeisRayRoutines, SELF(Actor)->header.mode);
 }
 
 /* func_801F3540 */
@@ -250,7 +250,7 @@ MATCH void Area_DeisRayBlast(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F37D0 */
 MATCH void Area_DeisBurstRun(void) {
-    SYS_DISPATCH_BYTE(D_801F5F88, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaDeisBurstRoutines, SELF(Actor)->header.mode);
 }
 
 /* func_801F3814 */
@@ -399,7 +399,7 @@ MATCH void Area_DeisBurstFade(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3E20 */
 MATCH void Area_DeisMoteRun(void) {
-    SYS_DISPATCH_BYTE(D_801F5FAC, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaDeisMoteRoutines, SELF(Actor)->header.mode);
 }
 
 /* func_801F3E64 */

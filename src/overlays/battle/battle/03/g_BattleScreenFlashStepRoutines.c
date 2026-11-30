@@ -73,7 +73,7 @@ StepRoutines3 D_801D0FB8 = {
 /* 0x801D0FC4 */
 StepRoutines3 D_801D0FC4 = {
     (Callback)Battle_DoNothing_801E9530,
-    (Callback)func_801E9538,
+    (Callback)Battle_DrawEventPanelMessage,
     (Callback)Battle_DoNothing,
 };
 

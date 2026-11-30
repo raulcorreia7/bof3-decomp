@@ -11,12 +11,12 @@ MATCH u8* Area_SkipSetupIf(u8* script) {
     FAKE_BARRIER();
     script += 3;
     value = *script;
-    while (value != 0xFE) {
-        if (value >= 0xF0) {
-            if (value < 0xFD) {
+    while (value != AREA_SETUP_CONTROL_BLOCK_END) {
+        if (value >= AREA_SETUP_CONTROL_IF) {
+            if (value < AREA_SETUP_CONTROL_BLOCK_ELSE) {
                 script = Area_SkipSetupBranch(script);
             }
-            if (*script == 0xFD) {
+            if (*script == AREA_SETUP_CONTROL_BLOCK_ELSE) {
                 script++;
             }
         } else {

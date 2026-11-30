@@ -1,17 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* Opcodes 0x60 to 0x66 of the actor script table. */
-/* Opcodes 0x60 to 0x66 of the actor script table. */
-typedef enum ActorScriptFace {
-    ACTOR_SCRIPT_FACE_SELECT_FACING  = 0x60, /* the script for the current facing */
-    ACTOR_SCRIPT_FACE_SELECT_BASE_14 = 0x61, /* facing + bank base 0x14 */
-    ACTOR_SCRIPT_FACE_SELECT_BASE_1C = 0x62, /* facing + bank base 0x1C */
-    ACTOR_SCRIPT_FACE_SELECT_BASE_24 = 0x63, /* facing + bank base 0x24 */
-    ACTOR_SCRIPT_FACE_SELECT_BASE_2C = 0x64, /* facing + bank base 0x2C */
-    ACTOR_SCRIPT_FACE_AXIS_BASE_34   = 0x65, /* straighten to the axis facing, script base 0x34 + axis */
-    ACTOR_SCRIPT_FACE_AXIS_BASE_10   = 0x66, /* straighten to the axis facing, script base 0x10 + axis */
-} ActorScriptFace;
-
 /* func_801ABA24 */
 /* Runs one facing-script opcode. */
 MATCH u8 Script_OpsRunFace(void* sub, s32 target, u8 value) {

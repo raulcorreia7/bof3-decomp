@@ -13,7 +13,8 @@ extern Callback D_801FAEC0[];
 /* D_801FAF24 */
 
 extern u8       D_801FAECC[];
-extern Callback D_801FAEF0[];
+/* D_801FAEF0 */
+extern Callback g_SceneFrameRoutines[];
 /* D_801FAEFC */
 extern Callback g_SceneStateRoutines[];
 extern u16      g_AreaCameraOffsetZHalf;

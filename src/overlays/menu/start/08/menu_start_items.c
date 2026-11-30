@@ -321,7 +321,7 @@ MATCH void Menu_StartStep2Step4(void) {
 
 /* func_801D3848 */
 MATCH void Menu_StartStep2Step5(void) {
-    SYS_DISPATCH_BYTE(D_801EC3D4, g_MenuStep.state);
+    SYS_DISPATCH_BYTE(g_MenuStartStep2Step5Routines, g_MenuStep.state);
 }
 
 MATCH void func_801D3884(void) {
@@ -777,7 +777,7 @@ MATCH void func_801D4884(void) {
 
 /* func_801D49F8 */
 MATCH void Menu_RunStartSortStep(s32 step_index) {
-    D_801EC400[step_index & BYTE_MASK]();
+    g_MenuStartSortStepRoutines[step_index & BYTE_MASK]();
 }
 
 #include "overlays/menu/shared/Menu_SwapBytes.h"
@@ -1017,7 +1017,7 @@ MATCH void func_801D528C(void) {
 
 /* func_801D52AC */
 MATCH void Menu_StartStep4(void) {
-    SYS_DISPATCH_BYTE(D_801EC41C, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE(g_MenuStartStep4Routines, g_MenuStep.sub_step);
 }
 
 MATCH void func_801D52E8(void) {
@@ -1751,5 +1751,5 @@ MATCH void func_801D71EC(void) {
 
 /* func_801D7204 */
 MATCH void Menu_StartStep3(void) {
-    SYS_DISPATCH_BYTE(D_801EC460, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE(g_MenuStartStep3Routines, g_MenuStep.sub_step);
 }

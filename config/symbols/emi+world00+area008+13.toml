@@ -20,3 +20,4 @@ Area_AddCameraOffsetY20 = { addr = 0x801F4578, type = "func", source = "Adds 0x1
 Area_SubCameraOffsetY20 = { addr = 0x801F45A0, type = "func", source = "Subtracts 0x14 from g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_ResetCameraOffsetY = { addr = 0x801F45C8, type = "func", source = "Zeroes g_AreaCameraOffsetY, the Y shift of the camera, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_ClearCellCodes = { addr = 0x801F461C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+g_AreaMode2Routines = { addr = 0x801F46EC, source = "table Area_RunMode2 dispatches by header.mode" }

@@ -7,7 +7,7 @@ Callback D_801F46B0[15] = {
     func_801F3288, func_801F32AC,           func_801F3344, func_801F33F0, func_801F34FC, func_801F357C,           Area_DoNothing, func_801F365C,
     func_801F36DC, Area_DoNothing_801F37B4, func_801F37BC, func_801F385C, func_801F38DC, Area_DoNothing_801F39B4, func_801F39BC,
 };
-Callback D_801F46EC[3] = {
+Callback g_AreaMode2Routines[3] = {
     func_801F3AA8,
     func_801F3AE8,
     func_801F3BB4,

@@ -12,7 +12,7 @@ MATCH void Menu_RunCampSubStep(void) {
 
 /* func_801E16BC */
 MATCH void Menu_CampSubStep0(void) {
-    SYS_DISPATCH_BYTE(D_801ECCF8, D_80148653);
+    SYS_DISPATCH_BYTE(g_MenuCampSubStep0Routines, D_80148653);
 }
 
 /* func_801E16F8 */
@@ -367,7 +367,7 @@ INCLUDE_ASM(Menu_CampSubStep3);
 
 /* func_801E2408 */
 MATCH void Menu_CampSubStep4(void) {
-    SYS_DISPATCH_BYTE(D_801ECD1C, D_80148653);
+    SYS_DISPATCH_BYTE(g_MenuCampSubStep4Routines, D_80148653);
 }
 
 /* func_801E2444 */
@@ -792,7 +792,7 @@ MATCH void Menu_CampStep0(void) {
 
 /* func_801E4024 */
 MATCH void Menu_CampStep1(void) {
-    SYS_DISPATCH_BYTE(D_801ED11C, g_MenuCampStep);
+    SYS_DISPATCH_BYTE(g_MenuCampStep1Routines, g_MenuCampStep);
 }
 
 void Menu_DrawBackdrop(void);
@@ -1140,7 +1140,7 @@ MATCH void Menu_CampStep2Sub3(void) {
 
 /* func_801E4ED4 */
 MATCH void Menu_CampStep3(void) {
-    SYS_DISPATCH_BYTE(D_801ED148, g_MenuCampStep);
+    SYS_DISPATCH_BYTE(g_MenuCampStep3Routines, g_MenuCampStep);
 }
 
 /* func_801E4F10 */

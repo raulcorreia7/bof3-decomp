@@ -16,7 +16,8 @@ extern u32 D_801F6C00;
 /* D_801FE384 */
 
 extern TriangleOffset D_801FE38C[];
-extern Callback       D_801FE3E0[];
+/* D_801FE3E0 */
+extern Callback       g_SceneFrameRoutines[];
 /* D_801FE3EC */
 extern Callback       g_SceneStateRoutines[];
 extern u8             D_801FE430[4];

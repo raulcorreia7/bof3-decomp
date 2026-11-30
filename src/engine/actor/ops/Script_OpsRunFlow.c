@@ -1,24 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* Opcodes 0x00 to 0x0F of the actor script: flow control. */
-typedef enum ActorScriptFlow {
-    ACTOR_SCRIPT_FLOW_JUMP             = 1,  /* jump to the target; a labelled target seeks its label record */
-    ACTOR_SCRIPT_FLOW_LOOP             = 2,  /* args: [offset] [times]; jump back a counted number of times */
-    ACTOR_SCRIPT_FLOW_CALL_AREA_SCRIPT = 3,  /* args: [index]; call the area handler and take the task facing */
-    ACTOR_SCRIPT_FLOW_IF_VAR_EQUALS    = 4,  /* args: [value] [var] [then_lo] [then_hi] [else_lo] [else_hi]; branch on a script variable equal to the value */
-    ACTOR_SCRIPT_FLOW_IF_VARS_EQUAL    = 5,  /* args: [var] [var] ...; branch when two script variables are equal */
-    ACTOR_SCRIPT_FLOW_IF_VAR_LESS      = 6,  /* args: [value] [var] ...; branch when the variable is below the value */
-    ACTOR_SCRIPT_FLOW_IF_VARS_LESS     = 7,  /* args: [var] [var] ...; branch when the first variable is below the second */
-    ACTOR_SCRIPT_FLOW_IF_VAR_MASK      = 8,  /* args: [mask] [var] ...; branch when the variable has any mask bit */
-    ACTOR_SCRIPT_FLOW_IF_VARS_MASK     = 9,  /* args: [var] [var] ...; branch when the first variable has any bit of the second */
-    ACTOR_SCRIPT_FLOW_SKIP             = 10, /* skip the two-byte label record */
-    ACTOR_SCRIPT_FLOW_END              = 11, /* end the script: cursor to the start */
-    ACTOR_SCRIPT_FLOW_SHOW_BATTLERS    = 12, /* args: [show]; show or hide the party battlers */
-    ACTOR_SCRIPT_FLOW_SET_POSITION     = 13, /* args: [x] [x_half] [y] [y_half]; place the actor or the party */
-    ACTOR_SCRIPT_FLOW_RUN_SCRIPT       = 14, /* args: [script] [flags] [route] ...; start an actor script */
-    ACTOR_SCRIPT_FLOW_RUN_TALK_SCRIPT  = 15, /* args: [talk] [flags] [route] ...; start the script of the talk for the leading character */
-} ActorScriptFlow;
-
 /* The message ids of one talk, one per character. */
 typedef struct TalkMessageRow {
     u8 ids[11];
@@ -34,13 +15,13 @@ MATCH u8 Script_OpsRunFlow(ScriptState* state, u8* base, s32 seed) {
 
     sel = seed;
     for (;;) {
-        group = base[state->cursor] & 0xF0;
-        if (!(group < 0x10 || group == 0xA0 || group == 0xB0))
+        group = base[state->cursor] & ACTOR_SCRIPT_GROUP_MASK;
+        if (!(group < ACTOR_SCRIPT_GROUP_WALK_FACING_0_1 || group == ACTOR_SCRIPT_GROUP_VAR || group == ACTOR_SCRIPT_GROUP_SOUND))
             break;
-        if (group < 0x10) {
+        if (group < ACTOR_SCRIPT_GROUP_WALK_FACING_0_1) {
             switch (base[state->cursor]) {
                 case ACTOR_SCRIPT_FLOW_JUMP:
-                    if ((base[state->cursor + 1] & 0xC0) == 0x40) {
+                    if ((base[state->cursor + 1] & ACTOR_SCRIPT_TARGET_HI_MASK) == ACTOR_SCRIPT_TARGET_HI_LABEL) {
                         state->cursor = (u16)(base[state->cursor + 1] << 8 | base[state->cursor + 2]);
                         state->cursor = Script_FindLabel(state, (u8)state->cursor, base);
                     } else {
@@ -153,7 +134,7 @@ MATCH u8 Script_OpsRunFlow(ScriptState* state, u8* base, s32 seed) {
                     state->cursor += 4;
                     break;
             }
-        } else if (group == 0xA0) {
+        } else if (group == ACTOR_SCRIPT_GROUP_VAR) {
             arg_size = D_801821C0[base[state->cursor] & 3](base + state->cursor);
             if (arg_size < 0)
                 break;

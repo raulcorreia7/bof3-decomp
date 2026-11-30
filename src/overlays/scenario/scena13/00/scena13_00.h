@@ -13,10 +13,12 @@ extern u8       D_801468E4[];
 extern u32      D_801F6C00;
 /* D_801FBEF0 */
 extern Callback g_SceneEntityDispatch[];
-extern Callback D_801FBEFC[];
+/* D_801FBEFC */
+extern Callback g_SceneActorModeRoutines[];
 extern Callback D_801FBF10[];
 extern u8       D_801FBF20[];
-extern Callback D_801FBF48[];
+/* D_801FBF48 */
+extern Callback g_SceneFrameRoutines[];
 /* D_801FBF54 */
 extern Callback g_SceneStateRoutines[];
 

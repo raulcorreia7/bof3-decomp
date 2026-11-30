@@ -14,12 +14,17 @@
 extern u32      D_801D0C00;
 extern s8       D_801D27B0[][2];
 /* D_801D27C0 */
-extern Callback D_801D27CC[];
-extern Callback D_801D27D8[];
-extern Callback D_801D27EC[];
-extern Callback D_801D2800[];
+/* D_801D27CC */
+extern Callback g_SceneScenario15RedGradientRoutines[];
+/* D_801D27D8 */
+extern Callback g_SceneScenario15PillarRoutines[];
+/* D_801D27EC */
+extern Callback g_SceneScenario15BeamRoutines[];
+/* D_801D2800 */
+extern Callback g_SceneScenario15RedFadeRoutines[];
 
-extern Callback D_801D280C[];
+/* D_801D280C */
+extern Callback g_SceneScenario15ScanRoutines[];
 
 /* func_801D16DC */
 void Scene_Scenario15SparksClear(void);

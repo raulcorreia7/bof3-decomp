@@ -47,6 +47,8 @@ Scene_RemovePeco = { addr = 0x801FD100, type = "func", source = "Removes charact
 Scene_RemoveMomo = { addr = 0x801FD128, type = "func", source = "Removes character 5 (CHAR_ID_MOMO) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
 Scene_RemoveAdultNina = { addr = 0x801FD150, type = "func", source = "Removes character 8 (CHAR_ID_NINA_ADULT) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
 g_SceneEntityDispatch = { addr = 0x801FD178, source = "scenario entity dispatch table" }
+g_SceneActorStepRoutines = { addr = 0x801FD184, source = "table Scene_RunActorStep dispatches by its mode, step or sub-step index" }
 g_SceneActorModeRoutines = { addr = 0x801FD198, source = "table of Scene_RunActorMode" }
+g_SceneFrameRoutines = { addr = 0x801FD1B8, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateRoutines = { addr = 0x801FD1C4, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801FD1EC, source = "scenario actor dispatch table" }

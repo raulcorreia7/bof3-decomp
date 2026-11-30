@@ -62,4 +62,5 @@ Scene_SetPartyRyuTeepoRei = { addr = 0x801FE1B0, type = "func", source = "sets y
 Party_JoinRei = { addr = 0x801FE224, type = "func", source = "Adds Rei to the party." }
 Scene_RemoveRei = { addr = 0x801FE244, type = "func", source = "Removes character 4 (CHAR_ID_REI) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
 g_SceneModeTasks = { addr = 0x801FE26C, source = "Start of the scena01 data blob: the task table the mode handler dispatches through; selection and handler tables follow." }
+g_SceneFrameRoutines = { addr = 0x801FE29C, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateRoutines = { addr = 0x801FE2A8, source = "table of Scene_ModeRun" }

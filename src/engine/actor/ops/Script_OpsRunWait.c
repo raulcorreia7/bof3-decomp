@@ -1,25 +1,5 @@
 #include "engine/game/00/game_00.h"
 
-/* Opcodes 0xD0 to 0xDF of the actor script: camera, waits, cell palette. */
-typedef enum ActorScriptWait {
-    ACTOR_SCRIPT_WAIT_SNAP_PARTY_TO_SCROLL      = 0xD0, /* put the party at the scroll target */
-    ACTOR_SCRIPT_WAIT_PLAY_CUE_ON_SCRIPT        = 0xD1, /* args: [cue_hi] [cue_lo] [pc] [index]; play a cue when the script reaches the record */
-    ACTOR_SCRIPT_WAIT_TOGGLE_ROUTE_STEP         = 0xD2, /* toggle the route-step option bit */
-    ACTOR_SCRIPT_WAIT_TOGGLE_NO_TARGET          = 0xD3, /* toggle the no-target option bit */
-    ACTOR_SCRIPT_WAIT_SET_PARTY_SLOT_MOVE       = 0xD4, /* args: three position deltas and a step count; move a party slot */
-    ACTOR_SCRIPT_WAIT_WAIT_PARTY_SLOT_MOVE      = 0xD5, /* hold while the party slot is moving */
-    ACTOR_SCRIPT_WAIT_TOGGLE_PARTY_SLOT         = 0xD6, /* toggle a party slot flag */
-    ACTOR_SCRIPT_WAIT_SET_UNK_06                = 0xD7, /* args: [value]; store in the interaction state */
-    ACTOR_SCRIPT_WAIT_UNLOCK_SCROLL             = 0xD8, /* clear the scroll lock */
-    ACTOR_SCRIPT_WAIT_WAIT_MESSAGE              = 0xD9, /* hold while a message request runs */
-    ACTOR_SCRIPT_WAIT_WAIT_WINDOW_EFFECT        = 0xDA, /* hold while the window effect is busy */
-    ACTOR_SCRIPT_WAIT_MOVE_AND_SET_CELL_PALETTE = 0xDB, /* apply the velocity, follow the height, then set the cell palette */
-    ACTOR_SCRIPT_WAIT_SET_CELL_PALETTE          = 0xDC, /* set the palette of the actor cell */
-    ACTOR_SCRIPT_WAIT_CLEAR_CELL_PALETTE        = 0xDD, /* clear the palette of the actor cell */
-    ACTOR_SCRIPT_WAIT_CALL_AREA_SCRIPT          = 0xDE, /* args: [index]; call the area handler */
-    ACTOR_SCRIPT_WAIT_WAIT_BATTLE               = 0xDF, /* hold while a battle request runs */
-} ActorScriptWait;
-
 /* func_801AA470 */
 /* Runs one wait or camera opcode. */
 MATCH u8 Script_OpsRunWait(ScriptState* state, u8* base, u8 value) {

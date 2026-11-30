@@ -28,7 +28,7 @@ MATCH void Area_BlackShipDrawShadeHalf(void) {
 
 /* func_801F2EEC */
 MATCH void Area_BlackShipPulseRun(void) {
-    SYS_DISPATCH_BYTE(D_801F4DF4, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaBlackShipPulseRoutines, SELF(Actor)->header.mode);
 }
 
 /* func_801F2F30 */
@@ -43,7 +43,7 @@ MATCH void Area_BlackShipPulseStep(void) {
 
 /* func_801F30C8 */
 MATCH void Area_BlackShipPulseReleaseRun(void) {
-    SYS_DISPATCH_BYTE(D_801F4DFC, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaBlackShipPulseReleaseRoutines, SELF(Actor)->header.mode);
 }
 
 /* func_801F310C */
@@ -61,7 +61,7 @@ MATCH void Area_BlackShipPulseReleaseStep(void) {
 
 /* func_801F32C0 */
 MATCH void Area_BlackShipLaunchRun(void) {
-    SYS_DISPATCH_BYTE(D_801F4E04, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaBlackShipLaunchRoutines, SELF(Actor)->header.mode);
 }
 
 /* func_801F3304 */

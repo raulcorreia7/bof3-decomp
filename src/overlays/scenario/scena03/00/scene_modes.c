@@ -413,7 +413,7 @@ MATCH void func_801F88FC(Scena03Line* line) {
 
 /* func_801F8DA8 */
 MATCH void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(D_801FCFD4, D_80146872);
+    SYS_DISPATCH_BYTE(g_SceneFrameRoutines, D_80146872);
 }
 
 MATCH void func_801F8DE4(void) {

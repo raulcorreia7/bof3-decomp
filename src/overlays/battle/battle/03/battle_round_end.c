@@ -16,7 +16,7 @@ MATCH void Battle_EndEffectLoad(void) {
 
 /* func_801D3FEC */
 MATCH void Battle_RunTurnsStep3(void) {
-    D_801EACB0[g_Battle.phase.sub_step]();
+    g_BattleTurnsStep3SubStepRoutines[g_Battle.phase.sub_step]();
 }
 
 /* with the setup flag set and no pending slot, asks the selection helper for a state and advances the
@@ -138,7 +138,7 @@ MATCH void Battle_TurnsStep4(void) {
             g_Battle.phase.step = 2;
             return;
         }
-        func_801D4850();
+        Battle_ResetFocusCounter();
         if (*battle_flags & BATTLE_STATE_REPRISAL_DONE) {
             *battle_flags &= ~BATTLE_STATE_REPRISAL_DONE;
         }
@@ -173,7 +173,8 @@ MATCH void Battle_TurnsStep4(void) {
  * for the current battler, except under two specific global mode/type
  * combinations.
  */
-MATCH void func_801D4850(void) {
+/* func_801D4850 */
+MATCH void Battle_ResetFocusCounter(void) {
     u32 clr;
 
     if (((LOBU(g_Battle.action_type)) != BATTLE_ACTION_ABILITY) || (g_Battle.action_id != ABILITY_FOCUS)) {
@@ -235,12 +236,12 @@ MATCH void func_801D4850(void) {
 
 /* func_801D4AC0 */
 MATCH void Battle_UpdateRoundEnd(void) {
-    D_801EACBC[g_Battle.phase.step]();
+    g_BattleRoundEndStepRoutines[g_Battle.phase.step]();
 }
 
 /* func_801D4AFC */
 MATCH void Battle_RunRoundEndStep0(void) {
-    D_801EACC8[g_Battle.phase.sub_step]();
+    g_BattleRoundEndStep0SubStepRoutines[g_Battle.phase.sub_step]();
 }
 
 /* Advances battle state, clears the suppression flag on the battler and enemy rows, and updates the scene counter. */

@@ -47,3 +47,5 @@ Area_AngelTowerSkyWhiteOut = { addr = 0x801F52D8, type = "func", source = "Draws
 Area_AngelTowerShadePalette = { addr = 0x801F5388, type = "func", source = "Scales the 16-bit palette work area by a shade factor" }
 Area_DrawGradient = { addr = 0x801F5428, type = "func", source = "Draws a full-screen two-tone colour gradient quad." }
 Area_ShowEntryDenied = { addr = 0x801F56EC, type = "func", source = "Shows the holy-ground or permit message of the entry check" }
+g_AreaAngelTowerSpinRoutines = { addr = 0x801F576C, source = "table Area_AngelTowerSpinRun dispatches by its mode, step or sub-step index" }
+g_AreaAngelTowerSkyRoutines = { addr = 0x801F57D0, source = "table Area_AngelTowerSkyRun dispatches by its mode, step or sub-step index" }

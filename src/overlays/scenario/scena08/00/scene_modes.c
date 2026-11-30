@@ -44,7 +44,7 @@ MATCH void Scene_BillboardEmitterEnd(void) {
 
 /* func_801F707C */
 MATCH void Scene_RunActorMode(void) {
-    SYS_DISPATCH_TASK(D_801FE8A0, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneActorModeRoutines, 1, g_Self);
 }
 
 MATCH void func_801F70C0(void) {
@@ -1038,7 +1038,7 @@ MATCH void func_801FA19C(WorldPos* pos, s32* vx) {
 
 /* func_801FA294 */
 MATCH void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(D_801FE964, D_80146872);
+    SYS_DISPATCH_BYTE(g_SceneFrameRoutines, D_80146872);
 }
 
 /* func_801FA2D0 */

@@ -398,8 +398,15 @@ Menu_DrawPanelIcon = { addr = 0x800B326C, type = "func", source = "Draws one Men
 Battle_DrawEquipCompareWindow = { addr = 0x800B3324, type = "func", source = "battle routine; role read from the body and its callers" }
 Menu_DrawEquipChoiceWindow = { addr = 0x800B3AE8, type = "func", source = "Draws the equip list: gathers the inventory rows of the equipment slot's category (unk_09) that the party member can equip, armor only of the slot's type, into g_MenuEquipChoiceIds and g_MenuEquipChoiceCounts, then draws them with the category title, the choice count and the scroll bar." }
 Battle_DrawUseEquipBoxes = { addr = 0x800B4220, type = "func", source = "battle routine; role read from the body and its callers" }
+g_BattleAbilityCommandStepRoutines = { addr = 0x800B43D4, source = "table Battle_RunAbilityCommand dispatches by g_Battle.ui_step" }
 g_BattleExamineStepRoutines = { addr = 0x800B4418, source = "The Examine command's four step routines (start, pick enemy, confirm, cancel); Battle_RunExamineCommand and func_80097D1C index it." }
+g_BattleItemCommandStepRoutines = { addr = 0x800B4428, source = "table Battle_RunItemCommand dispatches by g_Battle.ui_step" }
+g_BattleItemTargetModeRoutines = { addr = 0x800B4458, source = "table Battle_RunItemTargetMode dispatches by g_Battle.ui_mode" }
+g_BattleItemTargetSideModeRoutines = { addr = 0x800B446C, source = "table Battle_RunItemTargetSideMode dispatches by g_Battle.ui_mode" }
+g_BattleEquipChoiceModeRoutines = { addr = 0x800B447C, source = "table Battle_RunEquipChoiceMode dispatches by g_Battle.ui_mode" }
+g_BattleEquipItemModeRoutines = { addr = 0x800B448C, source = "table Battle_RunEquipItemMode dispatches by g_Battle.ui_mode" }
 g_BattleScrollDeltas = { addr = 0x800B44C0, source = "The camera scroll step of each scroll direction; the battle scroll routines add one entry indexed by g_Battle.scroll_dir." }
+g_BattleEscapeCommandStepRoutines = { addr = 0x800B44C8, source = "table Battle_RunEscapeCommand dispatches by g_Battle.ui_step" }
 g_BattleEscapeThresholds = { addr = 0x800B44F0, source = "Escape chances by party and enemy agility difference." }
 g_BattleAbilityEffectIds = { addr = 0x800B44F8, source = "The battle effect id of each ability: func_8009D198 reads the row the ability id selects and runs the handler of g_BattleItemEffects the id names." }
 g_BattleItemEffectIds = { addr = 0x800B45E0, source = "The battle effect id of each ITEM-category item: D_800B470C[0] reads the row the item id selects and D_800B471C runs the handler the id names. The Antidote row holds the cure-poison id, the Firecracker row the Inferno id." }
@@ -408,6 +415,13 @@ g_BattleArmorEffectIds = { addr = 0x800B469C, source = "The battle effect id of 
 g_BattleAccessoryEffectIds = { addr = 0x800B46E4, source = "The battle effect id of each worn accessory: D_800B470C[3] reads the row the accessory id selects; every row is zero, so no accessory has a battle effect." }
 D_800B470C = { addr = 0x800B470C, size = 0x10, source = "The four byte tables that select a handler in D_800B471C." }
 g_BattleItemEffects = { addr = 0x800B471C, source = "The battle item effects, one handler per effect id: the four g_BattleItemEffectIds tables name the row that selects each handler." }
+g_BattleGeneStepRoutines = { addr = 0x800B4CAC, source = "table Battle_RunGeneStep dispatches by g_Battle.ui_step" }
+g_BattleGeneStep0ModeRoutines = { addr = 0x800B4CC8, source = "table Battle_RunGeneStep0 dispatches by g_Battle.ui_mode" }
+g_BattleGeneStep2ModeRoutines = { addr = 0x800B4CD0, source = "table Battle_RunGeneStep2 dispatches by g_Battle.ui_mode" }
+g_BattleGeneStep3ModeRoutines = { addr = 0x800B4CE4, source = "table Battle_RunGeneStep3 dispatches by g_Battle.ui_mode" }
+g_BattleGeneStep4ModeRoutines = { addr = 0x800B4D00, source = "table Battle_RunGeneStep4 dispatches by g_Battle.ui_mode" }
+g_BattleGeneStep5ModeRoutines = { addr = 0x800B4D14, source = "table Battle_RunGeneStep5 dispatches by g_Battle.ui_mode" }
+g_BattleGeneStep6Routines = { addr = 0x800B4D30, source = "table Battle_RunGeneStep6 dispatches by its mode, step or sub-step index" }
 D_800B4D7C = { addr = 0x800B4D7C, size = 0xFC, source = "Rows of 14 bytes added to the 14 bytes at D_800B6F60." }
 D_800B4E78 = { addr = 0x800B4E78, size = 0x19, source = "Five rows of five bytes." }
 s_BattleAffinityLevelBonus = { addr = 0x800B4E94, source = "Affinity bonus by affinity level." }
@@ -415,8 +429,9 @@ D_800B4EE0 = { addr = 0x800B4EE0, size = 0x126, source = "Rows of 14 bytes, one 
 D_800B5008 = { addr = 0x800B5008, size = 0xA8, source = "Rows of eight bytes, one per form." }
 g_BattleJumpAttackStepRoutines = { addr = 0x800B50B0, size = 0x1C, source = "modes of the type 15 jump attack" }
 D_800B50CC = { addr = 0x800B50CC, size = 0x8, source = "Mode handlers of queued battle effect handler 0x10: select the facing script, then run the active effect until its mode 5 releases it." }
-D_800B50D4 = { addr = 0x800B50D4, source = "Mode handlers of queued battle effect handler 0x12: a semi-transparent tint set from the parameter, then Effect_ShakeScreen." }
+g_BattleUpdateAfterimageRoutines = { addr = 0x800B50D4, source = "table Battle_UpdateAfterimage dispatches by its mode, step or sub-step index" }
 D_800B50DC = { addr = 0x800B50DC, size = 0x8, source = "func_800AA5F4 rolls rand() % entry == 0 with the entry the ability high nibble selects (D_800B50E4 for char 6); needs: what the roll decides" }
+g_BattleLoadScriptedEncounterRoutines = { addr = 0x800B5108, source = "table Battle_LoadScriptedEncounter dispatches by its mode, step or sub-step index" }
 D_800B51E8 = { addr = 0x800B51E8, size = 0x10, source = "Four pairs of halfwords." }
 g_BattleActionSelection = { addr = 0x800B6510, type = "u8", size = 0xE8, source = "Battle action row selector: the action id (the ability index, low byte of g_BattleActionId) picks a row of g_BattleSelections." }
 g_BattleSelections = { addr = 0x800B65F8, source = "Battle selection rows." }
@@ -446,6 +461,7 @@ g_BattlePanelModeRoutines = { addr = 0x800B6E08, source = "modes of the battle l
 g_BattleInventoryPanelStepRoutines = { addr = 0x800B6E20, source = "steps of the battle inventory panel" }
 g_BattleAbilityListPanelStepRoutines = { addr = 0x800B6E34, source = "steps of the ability list panel" }
 g_BattleEquipComparePanelStepRoutines = { addr = 0x800B6E40, source = "steps of the equip compare panel" }
+g_BattleEquipChoicePanelRoutines = { addr = 0x800B6E50, source = "table Battle_RunEquipChoicePanel dispatches by its mode, step or sub-step index" }
 g_MenuInventoryTitles = { addr = 0x800B6E88, source = "the inventory panel's category titles, ITEM, WEAPON, ARMOR, OPTION and VITAL, by ItemCategory" }
 g_MenuEquipTitles = { addr = 0x800B6F28, source = "the equip list's category titles, ITEM, WEAPON, ARMOR, OPTION and VITAL, by ItemCategory" }
 s_BattlePanelUseLabel = { addr = 0x800B6F3C, source = "Label for the use entry of a battle panel." }

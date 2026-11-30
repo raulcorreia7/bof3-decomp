@@ -93,7 +93,7 @@ MATCH void func_801F73BC(void) {
 
 /* func_801F7508 */
 MATCH void Scene_RunActorMode(void) {
-    SYS_DISPATCH_TASK(D_801FCF50, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneActorModeRoutines, 1, g_Self);
 }
 
 #include "overlays/Actor_StartFadePair.h"

@@ -36,7 +36,7 @@ MATCH void Battle_StartCharacterLoad(void) {
     u32 slot;
 
     if (g_Battle.flags & BATTLE_STATE_RELOAD_PARTY) {
-        if (func_801E7B34() & BYTE_MASK) {
+        if (Battle_IsDragonFormQueued() & BYTE_MASK) {
             if (g_EmiLoadedCharacterIndex == 7) {
                 slot = EMI_SLOT_BRTU247;
                 if (g_BattleEffectBattler->facing < 2) {
@@ -78,7 +78,8 @@ MATCH void Battle_StartCharacterLoad(void) {
     SELF(PartyMember)->header.mode++;
 }
 
-MATCH u8 func_801E7B34(void) {
+/* func_801E7B34 */
+MATCH u8 Battle_IsDragonFormQueued(void) {
     u8 index;
 
     for (index = 0u; index < BATTLE_PARTY_CHARACTERS_COUNT; index++) {
@@ -286,7 +287,8 @@ MATCH void Battle_EndFormRestore(void) {
 /* derives queued-slot position offsets from either the local or enemy
  * source tables and writes them into the current queued object.
  */
-MATCH void func_801E8DD8(void) {
+/* func_801E8DD8 */
+MATCH void Battle_PlaceAilmentActor(void) {
     u8* slot = (u8*)g_BattleEffectBattler;
     s8  offset_x;
     u8  offset_y;
