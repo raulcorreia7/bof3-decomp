@@ -340,7 +340,7 @@ MATCH static void BMagic_LastResortBeamDrawColumn(void) {
 
 /* func_801F05C8 */
 MATCH static void BMagic_LastResortBeamDrawSparks(s32 step) {
-    TILE_1*      primitive;
+    TILE_1*      prim;
     PartyMember* work;
     s32*         angle;
     s32*         shade;
@@ -392,12 +392,12 @@ MATCH static void BMagic_LastResortBeamDrawSparks(s32 step) {
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
         Area_CellAddPrim(x, y, 0, sizeof(DR_MODE));
-        primitive = GFX_CURSOR(TILE_1);
-        SetTile1(primitive);
-        PSX_SET_SEMI_TRANSPARENT(primitive);
-        RotTransPers(g_ScratchPadVectors, (long*)&primitive->x0, &p, &flag);
+        prim = GFX_CURSOR(TILE_1);
+        SetTile1(prim);
+        PSX_SET_SEMI_TRANSPARENT(prim);
+        RotTransPers(g_ScratchPadVectors, (long*)&prim->x0, &p, &flag);
         shade = &D_1F800004;
-        setRGB0(primitive, *shade, *shade, *shade);
+        setRGB0(prim, *shade, *shade, *shade);
         /* Retail advances the cell by 0x24 bytes here, more than the tile takes. */
         Area_CellAddPrim(x, y, 0, 0x24);
     }

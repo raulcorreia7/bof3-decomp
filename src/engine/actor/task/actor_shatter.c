@@ -167,24 +167,24 @@ loop:
 MATCH s32 Actor_ShatterDrawPuff(s32* puff, s16 quad_size, u8 brightness) {
     DVECTOR   screen;
     u16       size[2];
-    POLY_FT4* primitive;
+    POLY_FT4* prim;
 
-    primitive = GFX_CURSOR(POLY_FT4);
+    prim = GFX_CURSOR(POLY_FT4);
 
-    SetPolyFT4(primitive);
-    PSX_SET_SEMI_TRANSPARENT(primitive);
+    SetPolyFT4(prim);
+    PSX_SET_SEMI_TRANSPARENT(prim);
 
     Camera_ProjectPoint(puff, &screen);
     size[0] = quad_size;
     size[1] = quad_size;
     Game_ProjectWorldPoint(puff, size, size);
 
-    setXY4(primitive, (u16)screen.vx - ((s16)size[0] >> 1), (u16)screen.vy - ((s16)size[1] >> 1), ((u16)screen.vx - ((s16)size[0] >> 1)) + size[0], (u16)screen.vy - ((s16)size[1] >> 1),
+    setXY4(prim, (u16)screen.vx - ((s16)size[0] >> 1), (u16)screen.vy - ((s16)size[1] >> 1), ((u16)screen.vx - ((s16)size[0] >> 1)) + size[0], (u16)screen.vy - ((s16)size[1] >> 1),
            (u16)screen.vx - ((s16)size[0] >> 1), ((u16)screen.vy - ((s16)size[1] >> 1)) + size[1], ((u16)screen.vx - ((s16)size[0] >> 1)) + size[0], ((u16)screen.vy - ((s16)size[1] >> 1)) + size[1]);
-    setUV4(primitive, 224u, 48u, 255u, 48u, 224u, 79u, 255u, 79u);
-    setClut(primitive, 160, STAGE_PALETTE_Y + 3);
-    primitive->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
-    setRGB0(primitive, brightness, brightness, brightness);
+    setUV4(prim, 224u, 48u, 255u, 48u, 224u, 79u, 255u, 79u);
+    setClut(prim, 160, STAGE_PALETTE_Y + 3);
+    prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
+    setRGB0(prim, brightness, brightness, brightness);
 
     {
         Coord cell_x = {puff[0]};

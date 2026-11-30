@@ -271,7 +271,7 @@ ASSERT_OFFSET(BattlePanelGeometry, origin, 0x2E);
 
 /* Draws the two panel quads at the active battle-work origin, one normal and one dark. */
 MATCH void func_800AE9C4(u8 texture_index) {
-    POLY_FT4*            primitive;
+    POLY_FT4*            prim;
     u32                  tex_offset;
     s32                  mode;
     BattlePanelGeometry* panel;
@@ -280,33 +280,33 @@ MATCH void func_800AE9C4(u8 texture_index) {
 
     mode = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
     GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT_FRONT, mode);
-    primitive = (POLY_FT4*)g_GfxPrimCursor;
-    SetPolyFT4(primitive);
+    prim = (POLY_FT4*)g_GfxPrimCursor;
+    SetPolyFT4(prim);
     panel = SELF(BattlePanelGeometry);
-    setXY4(primitive, panel->origin.x + 1, panel->origin.y + 1, panel->origin.x + 49, panel->origin.y + 1, panel->origin.x + 1, panel->origin.y + (panel->height + 1), panel->origin.x + 0x31,
+    setXY4(prim, panel->origin.x + 1, panel->origin.y + 1, panel->origin.x + 49, panel->origin.y + 1, panel->origin.x + 1, panel->origin.y + (panel->height + 1), panel->origin.x + 0x31,
            panel->origin.y + (panel->height + 1));
-    primitive->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, BATTLE_PANEL_TPAGE_X, BATTLE_PANEL_TPAGE_Y);
-    setClut(primitive, BATTLE_PANEL_CLUT_X, BATTLE_PANEL_CLUT_Y);
+    prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, BATTLE_PANEL_TPAGE_X, BATTLE_PANEL_TPAGE_Y);
+    setClut(prim, BATTLE_PANEL_CLUT_X, BATTLE_PANEL_CLUT_Y);
     /* The texture entry is read through the table symbol at every use: the retail
      * code materializes the table address again for each access. */
     tex_offset = texture_index * BATTLE_PANEL_TEX_STRIDE;
-    setUV4(primitive, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x + BATTLE_PANEL_WIDTH,
+    setUV4(prim, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x + BATTLE_PANEL_WIDTH,
            ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x, SELF(BattlePanelGeometry)->height + ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y,
            ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x + BATTLE_PANEL_WIDTH, SELF(BattlePanelGeometry)->height + ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y);
-    setRGB0(primitive, 1, 1, 1);
+    setRGB0(prim, 1, 1, 1);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_FT4));
-    primitive = GFX_CURSOR(POLY_FT4);
-    SetPolyFT4(primitive);
+    prim = GFX_CURSOR(POLY_FT4);
+    SetPolyFT4(prim);
     panel2 = SELF(BattlePanelGeometry);
-    setXY4(primitive, panel2->origin.x, panel2->origin.y, panel2->origin.x + BATTLE_PANEL_WIDTH, panel2->origin.y, panel2->origin.x, panel2->origin.y + panel2->height,
+    setXY4(prim, panel2->origin.x, panel2->origin.y, panel2->origin.x + BATTLE_PANEL_WIDTH, panel2->origin.y, panel2->origin.x, panel2->origin.y + panel2->height,
            panel2->origin.x + BATTLE_PANEL_WIDTH, panel2->origin.y + panel2->height);
-    primitive->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, BATTLE_PANEL_TPAGE_X, BATTLE_PANEL_TPAGE_Y);
-    setClut(primitive, BATTLE_PANEL_CLUT_X, BATTLE_PANEL_CLUT_Y);
+    prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, BATTLE_PANEL_TPAGE_X, BATTLE_PANEL_TPAGE_Y);
+    setClut(prim, BATTLE_PANEL_CLUT_X, BATTLE_PANEL_CLUT_Y);
     /* The second texture block reads the work record again for its last row, the
      * way the retail code reloads the scratchpad work pointer there. */
-    setUV4(primitive, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x + BATTLE_PANEL_WIDTH,
+    setUV4(prim, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x + BATTLE_PANEL_WIDTH,
            ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x, SELF(BattlePanelGeometry)->height + ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y,
            ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x + BATTLE_PANEL_WIDTH, SELF(BattlePanelGeometry)->height + ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y);
-    setRGB0(primitive, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    setRGB0(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_FT4));
 }

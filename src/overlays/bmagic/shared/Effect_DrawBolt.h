@@ -1,7 +1,7 @@
 /* Draws the lightning bolt of the effect as LINE_G2 segments. */
 /* func_801F043C (magic099), func_801EF9A4 (magic143) */
 MATCH void Effect_DrawBolt(void) {
-    LINE_G2* primitive;
+    LINE_G2* prim;
     s32*     d;
     s32*     cell;
     s16*     vec;
@@ -31,10 +31,10 @@ MATCH void Effect_DrawBolt(void) {
             y = (point[1] >> 3) + SELF(PartyMember)->pos.y.fixed;
             SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
             Area_CellAddPrim(x, y, 2, sizeof(DR_MODE));
-            primitive = (LINE_G2*)g_GfxPrimCursor;
-            SetLineG2(primitive);
-            SetSemiTrans(primitive, 1);
-            RotTransPers(g_ScratchPadVectors, (long*)&primitive->x0, &p, &flag);
+            prim = (LINE_G2*)g_GfxPrimCursor;
+            SetLineG2(prim);
+            SetSemiTrans(prim, 1);
+            RotTransPers(g_ScratchPadVectors, (long*)&prim->x0, &p, &flag);
             if RANDOM_MASK (1) {
                 BOLT_FLICKER_CELL = RANDOM_MASK(BOLT_FLICKER_MASK) + BOLT_FLICKER_BASE;
             } else {
@@ -45,10 +45,10 @@ MATCH void Effect_DrawBolt(void) {
             cell[0]  = page;
             point[1] = FIXED_MUL(rsin(page), cell[-1]);
             point[2] = -(i << 6);
-            RotTransPers((SVECTOR*)point, (long*)&primitive->x1, &p, &flag);
-            setRGB0(primitive, cell[1], cell[1], 32);
+            RotTransPers((SVECTOR*)point, (long*)&prim->x1, &p, &flag);
+            setRGB0(prim, cell[1], cell[1], 32);
             cell[1] = (rand() + 0x40) & 0x3F;
-            setRGB1(primitive, cell[1], cell[1], 32);
+            setRGB1(prim, cell[1], cell[1], 32);
             Area_CellAddPrim(x, y, 2, sizeof(LINE_G2));
             i++;
         } while (i < cell[2]);

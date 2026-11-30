@@ -321,60 +321,60 @@ MATCH void Fishing_DrawHUD(s16 panel_x, s16 panel_y) {
 
 /* Builds the AREA030 Gouraud quad panel: two 16-pixel-wide columns
  * whose right column repeats the left column's edge, then appends the 0x24-byte
- * primitive with the caller's semi-transparency mode. */
+ * prim with the caller's semi-transparency mode. */
 /* func_801D1744 */
 MATCH void Fishing_DrawGaugeGradient(s16 panel_x, s16 panel_y, u8 column_shade) {
-    POLY_G4* primitive;
+    POLY_G4* prim;
 
-    primitive = GFX_CURSOR(POLY_G4);
-    SetPolyG4(primitive);
-    primitive->x0 = panel_x;
-    primitive->x1 = panel_x + 16;
-    primitive->y0 = panel_y;
-    primitive->y1 = panel_y;
-    primitive->x2 = primitive->x0;
-    primitive->x3 = primitive->x1;
-    primitive->y2 = primitive->y0 + 32;
-    primitive->y3 = primitive->y2;
-    setRGB0(primitive, 100, 100, 128);
-    setRGB1(primitive, 100, 100, 128);
-    setRGB2(primitive, 0, 0, 80);
-    setRGB3(primitive, 0, 0, 80);
+    prim = GFX_CURSOR(POLY_G4);
+    SetPolyG4(prim);
+    prim->x0 = panel_x;
+    prim->x1 = panel_x + 16;
+    prim->y0 = panel_y;
+    prim->y1 = panel_y;
+    prim->x2 = prim->x0;
+    prim->x3 = prim->x1;
+    prim->y2 = prim->y0 + 32;
+    prim->y3 = prim->y2;
+    setRGB0(prim, 100, 100, 128);
+    setRGB1(prim, 100, 100, 128);
+    setRGB2(prim, 0, 0, 80);
+    setRGB3(prim, 0, 0, 80);
     GFX_AddPrim(column_shade, sizeof(POLY_G4));
 }
 
 /* PsyQ SetSprt16; the SDK map omits this entry, so the address name is kept. */
 
-/* Configures the shared 16x16 sprite primitive as the AREA030 mode
+/* Configures the shared 16x16 sprite prim as the AREA030 mode
  * icon and appends it with the caller's semi-transparency mode. The sprite's U
  * coordinate comes from the texture table entry selected by the world graphics
  * mode bits. */
 /* func_801D1818 */
 MATCH void Fishing_DrawGaugeMarker(s16 sprite_x, s16 sprite_y, u8 icon_index) {
-    SPRT_16* primitive;
+    SPRT_16* prim;
 
     Fishing_SetDrawMode(0, icon_index);
-    primitive = GFX_CURSOR(SPRT_16);
-    SetSprt16(primitive);
-    PSX_SET_NEUTRAL_RGB(primitive);
-    primitive->clut = getClut(0, 489);
-    setXY0(primitive, sprite_x, sprite_y);
-    setUV0(primitive, D_801E1D0C[(g_FrameCount >> 0x3) & 3], 72);
+    prim = GFX_CURSOR(SPRT_16);
+    SetSprt16(prim);
+    PSX_SET_NEUTRAL_RGB(prim);
+    prim->clut = getClut(0, 489);
+    setXY0(prim, sprite_x, sprite_y);
+    setUV0(prim, D_801E1D0C[(g_FrameCount >> 0x3) & 3], 72);
     GFX_AddPrim(icon_index, sizeof(SPRT_16));
 }
 
-/* Configures the shared 8x8 sprite primitive as the dim AREA030 icon
+/* Configures the shared 8x8 sprite prim as the dim AREA030 icon
  * marker and appends it with the caller's semi-transparency mode. */
 /* func_801D18CC */
 MATCH void Fishing_DrawIcon(s16 sprite_x, s16 sprite_y, u8 icon_index) {
-    SPRT_8* primitive;
+    SPRT_8* prim;
 
-    primitive = GFX_CURSOR(SPRT_8);
-    SetSprt8(primitive);
-    setRGB0(primitive, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
-    primitive->clut = getClut(0, 489);
-    setXY0(primitive, sprite_x, sprite_y);
-    setUV0(primitive, 184, 72);
+    prim = GFX_CURSOR(SPRT_8);
+    SetSprt8(prim);
+    setRGB0(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    prim->clut = getClut(0, 489);
+    setXY0(prim, sprite_x, sprite_y);
+    setUV0(prim, 184, 72);
     GFX_AddPrim(icon_index, sizeof(SPRT_8));
 }
 
@@ -386,7 +386,7 @@ MATCH void Fishing_DrawIcon(s16 sprite_x, s16 sprite_y, u8 icon_index) {
  * the second icon slides up while the count is still running. */
 /* func_801D195C */
 MATCH void Fishing_DrawDepthGauge(s16 panel_x, s16 panel_y) {
-    POLY_F4* primitive;
+    POLY_F4* prim;
     s16      x;
     s16      y;
     s16      base;
@@ -403,16 +403,16 @@ MATCH void Fishing_DrawDepthGauge(s16 panel_x, s16 panel_y) {
     x = (panel_x + 89);
     Fishing_DrawGaugeMarker(x, y, 4);
 
-    primitive = GFX_CURSOR(POLY_F4);
-    SetPolyF4(primitive);
-    primitive->x1 = (panel_x + 105);
-    setXY0(primitive, x, (y + 16));
-    primitive->y1 = (y + 16);
-    primitive->y2 = (base + 40);
-    primitive->y3 = (base + 40);
-    setRGB0(primitive, 72, 32, 0);
-    primitive->x2 = primitive->x0;
-    primitive->x3 = primitive->x1;
+    prim = GFX_CURSOR(POLY_F4);
+    SetPolyF4(prim);
+    prim->x1 = (panel_x + 105);
+    setXY0(prim, x, (y + 16));
+    prim->y1 = (y + 16);
+    prim->y2 = (base + 40);
+    prim->y3 = (base + 40);
+    setRGB0(prim, 72, 32, 0);
+    prim->x2 = prim->x0;
+    prim->x3 = prim->x1;
     GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_F4));
 
     if (g_SpawnedActors[0].header.mode == 4) {
@@ -453,36 +453,36 @@ MATCH void Fishing_CastGaugeInit(void) {
 
 /* func_801D1B88 */
 MATCH void Fishing_DrawGaugeFill(s16 quad_x, s16 quad_y, s16 quad_width, u8 corner_shade) {
-    POLY_G4* primitive;
+    POLY_G4* prim;
 
-    primitive = GFX_CURSOR(POLY_G4);
-    SetPolyG4(primitive);
-    setXY0(primitive, quad_x, quad_y);
-    primitive->x1 = quad_x + quad_width;
-    primitive->y1 = quad_y;
-    setRGB0(primitive, 0, 0, 0);
-    setRGB1(primitive, 0, 0, 0);
-    setRGB2(primitive, 0, 128, 0);
-    setRGB3(primitive, 0, 128, 0);
-    primitive->x2 = primitive->x0;
-    primitive->x3 = primitive->x1;
-    primitive->y2 = primitive->y0 + 4;
-    primitive->y3 = primitive->y2;
+    prim = GFX_CURSOR(POLY_G4);
+    SetPolyG4(prim);
+    setXY0(prim, quad_x, quad_y);
+    prim->x1 = quad_x + quad_width;
+    prim->y1 = quad_y;
+    setRGB0(prim, 0, 0, 0);
+    setRGB1(prim, 0, 0, 0);
+    setRGB2(prim, 0, 128, 0);
+    setRGB3(prim, 0, 128, 0);
+    prim->x2 = prim->x0;
+    prim->x3 = prim->x1;
+    prim->y2 = prim->y0 + 4;
+    prim->y3 = prim->y2;
     GFX_AddPrim(corner_shade & BYTE_MASK, sizeof(POLY_G4));
 
-    primitive = GFX_CURSOR(POLY_G4);
-    SetPolyG4(primitive);
-    primitive->x1 = quad_x + quad_width;
-    setXY0(primitive, quad_x, quad_y + 4);
-    primitive->y1 = quad_y + 4;
-    setRGB0(primitive, 0, 128, 0);
-    setRGB1(primitive, 0, 128, 0);
-    setRGB2(primitive, 0, 0, 0);
-    setRGB3(primitive, 0, 0, 0);
-    primitive->x2 = primitive->x0;
-    primitive->x3 = primitive->x1;
-    primitive->y2 = primitive->y0 + 4;
-    primitive->y3 = primitive->y2;
+    prim = GFX_CURSOR(POLY_G4);
+    SetPolyG4(prim);
+    prim->x1 = quad_x + quad_width;
+    setXY0(prim, quad_x, quad_y + 4);
+    prim->y1 = quad_y + 4;
+    setRGB0(prim, 0, 128, 0);
+    setRGB1(prim, 0, 128, 0);
+    setRGB2(prim, 0, 0, 0);
+    setRGB3(prim, 0, 0, 0);
+    prim->x2 = prim->x0;
+    prim->x3 = prim->x1;
+    prim->y2 = prim->y0 + 4;
+    prim->y3 = prim->y2;
     GFX_AddPrim(corner_shade & BYTE_MASK, sizeof(POLY_G4));
 }
 
@@ -925,41 +925,41 @@ MATCH void Fishing_ReelGaugeRun(void) {
 }
 
 /* Builds the AREA030 fish arrow textured quad from page (576, 256) with CLUT
- * (0, 489), mirrored when flip is nonzero, and queues the primitive.
+ * (0, 489), mirrored when flip is nonzero, and queues the prim.
  */
 
 /* func_801D2C34 */
 MATCH void Fishing_DrawFishArrow(s16 x, s16 y, s8 flip, u8 ot_index) {
-    POLY_FT4* primitive;
+    POLY_FT4* prim;
 
-    primitive = GFX_CURSOR(POLY_FT4);
-    SetPolyFT4(primitive);
+    prim = GFX_CURSOR(POLY_FT4);
+    SetPolyFT4(prim);
 
-    primitive->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 576, 256);
-    primitive->clut  = getClut(0, 489);
-    setXY0(primitive, (x - 8), y);
-    primitive->x1 = (x + 8);
-    setRGB0(primitive, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
-    primitive->y1 = y;
-    primitive->x2 = primitive->x0;
-    primitive->x3 = primitive->x1;
-    primitive->y2 = primitive->y0 + 8;
-    primitive->y3 = primitive->y2;
+    prim->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 576, 256);
+    prim->clut  = getClut(0, 489);
+    setXY0(prim, (x - 8), y);
+    prim->x1 = (x + 8);
+    setRGB0(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    prim->y1 = y;
+    prim->x2 = prim->x0;
+    prim->x3 = prim->x1;
+    prim->y2 = prim->y0 + 8;
+    prim->y3 = prim->y2;
 
     if ((flip & BYTE_MASK) == 0) {
-        primitive->u0 = 40;
-        primitive->u1 = 56;
+        prim->u0 = 40;
+        prim->u1 = 56;
     } else {
-        primitive->u0 = 56;
-        primitive->u1 = 40;
+        prim->u0 = 56;
+        prim->u1 = 40;
     }
 
-    primitive->v0 = 88;
-    primitive->v1 = 88;
-    primitive->u2 = primitive->u0;
-    primitive->u3 = primitive->u1;
-    primitive->v2 = primitive->v0 + 8;
-    primitive->v3 = primitive->v2;
+    prim->v0 = 88;
+    prim->v1 = 88;
+    prim->u2 = prim->u0;
+    prim->u3 = prim->u1;
+    prim->v2 = prim->v0 + 8;
+    prim->v3 = prim->v2;
 
     GFX_AddPrim(ot_index & BYTE_MASK, sizeof(POLY_FT4));
 }
@@ -7165,17 +7165,17 @@ MATCH void Fishing_DrawIconRow(s16 cell_x, s16 cell_y, u16 icon_index) {
  * after selecting graphics mode 4. */
 /* func_801E16DC */
 MATCH void Fishing_DrawDimScreen(void) {
-    TILE* primitive;
+    TILE* prim;
 
     Fishing_SetDrawMode(4, 2);
-    primitive = GFX_CURSOR(TILE);
-    SetTile(primitive);
-    primitive->b0 = 32;
-    primitive->g0 = 32;
-    primitive->r0 = 32;
-    setXY0(primitive, 0, 0);
-    setWH(primitive, SCREEN_WIDTH, SCREEN_HEIGHT);
-    PSX_SET_SEMI_TRANSPARENT(primitive);
+    prim = GFX_CURSOR(TILE);
+    SetTile(prim);
+    prim->b0 = 32;
+    prim->g0 = 32;
+    prim->r0 = 32;
+    setXY0(prim, 0, 0);
+    setWH(prim, SCREEN_WIDTH, SCREEN_HEIGHT);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(TILE));
 }
 

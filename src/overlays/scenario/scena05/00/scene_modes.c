@@ -96,7 +96,7 @@ MATCH static void func_801F7660(s32 x, s32 y, s32 z, u16 angle) {
     u32      step_low;
     u32      inner_color;
     u32      outer_color;
-    POLY_G4* primitive;
+    POLY_G4* prim;
 
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI, GetTPage(0, 1, 0x3C0, 0) & 0xFFFF);
     Camera_SetMatrix(&matrix);
@@ -122,27 +122,27 @@ MATCH static void func_801F7660(s32 x, s32 y, s32 z, u16 angle) {
     next_radial = 0x100;
     segment     = 0;
     do {
-        primitive = GFX_CURSOR(POLY_G4);
-        SetPolyG4(primitive);
-        PSX_SET_SEMI_TRANSPARENT(primitive);
+        prim = GFX_CURSOR(POLY_G4);
+        SetPolyG4(prim);
+        PSX_SET_SEMI_TRANSPARENT(prim);
 
         point[0] = x + (FIXED_MUL(rsin(outer_angle), Scene_RingRadius(rcos(radial))) * 16);
         point[1] = y + (FIXED_MUL(rsin(outer_angle), Scene_RingRadius(rsin(radial))) * 16);
         point[2] = z + (rcos(outer_angle) * 0x3000);
-        Camera_ProjectPoint(point, (DVECTOR*)&primitive->x0);
-        setRGB0(primitive, outer_color, outer_color, outer_color);
+        Camera_ProjectPoint(point, (DVECTOR*)&prim->x0);
+        setRGB0(prim, outer_color, outer_color, outer_color);
 
         point[0] = x + (FIXED_MUL(rsin(inner_angle), Scene_RingRadius(rcos(radial))) * 16);
         point[1] = y + (FIXED_MUL(rsin(inner_angle), Scene_RingRadius(rsin(radial))) * 16);
         point[2] = z + (rcos(inner_angle) * 0x3000);
-        Camera_ProjectPoint(point, (DVECTOR*)&primitive->x1);
-        setRGB1(primitive, inner_color, inner_color, inner_color);
+        Camera_ProjectPoint(point, (DVECTOR*)&prim->x1);
+        setRGB1(prim, inner_color, inner_color, inner_color);
 
         point[0] = x + (FIXED_MUL(rsin(outer_angle), Scene_RingRadius(rcos(next_radial))) * 16);
         point[1] = y + (FIXED_MUL(rsin(outer_angle), Scene_RingRadius(rsin(next_radial))) * 16);
         point[2] = z + (rcos(outer_angle) * 0x3000);
-        Camera_ProjectPoint(point, (DVECTOR*)&primitive->x2);
-        setRGB2(primitive, outer_color, outer_color, outer_color);
+        Camera_ProjectPoint(point, (DVECTOR*)&prim->x2);
+        setRGB2(prim, outer_color, outer_color, outer_color);
 
         point[0] = x + (FIXED_MUL(rsin(inner_angle), Scene_RingRadius(rcos(next_radial))) * 16);
         point[1] = y + (FIXED_MUL(rsin(inner_angle), Scene_RingRadius(rsin(next_radial))) * 16);
@@ -150,8 +150,8 @@ MATCH static void func_801F7660(s32 x, s32 y, s32 z, u16 angle) {
         next_radial += 0x100;
         segment++;
         point[2] = z + (rcos(inner_angle) * 0x3000);
-        Camera_ProjectPoint(point, (DVECTOR*)&primitive->x3);
-        setRGB3(primitive, inner_color, inner_color, inner_color);
+        Camera_ProjectPoint(point, (DVECTOR*)&prim->x3);
+        setRGB3(prim, inner_color, inner_color, inner_color);
         GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G4));
     } while (segment < 16);
 }

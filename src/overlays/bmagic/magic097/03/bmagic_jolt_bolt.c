@@ -224,7 +224,7 @@ MATCH static void func_801EFE04(s16 band_height, s16 radius, u16 jitter_mask) {
 }
 
 MATCH void Effect_DrawBolt(void) {
-    LINE_G2* primitive;
+    LINE_G2* prim;
     s16*     d;
     s16*     cell;
     s16*     vec;
@@ -254,10 +254,10 @@ MATCH void Effect_DrawBolt(void) {
             y = (point[1] >> 3) + SELF(PartyMember)->pos.y.fixed;
             SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
             Area_CellAddPrim(x, y, 2, sizeof(DR_MODE));
-            primitive = GFX_CURSOR(LINE_G2);
-            SetLineG2(primitive);
-            PSX_SET_SEMI_TRANSPARENT(primitive);
-            RotTransPers(g_ScratchPadVectors, (long*)&primitive->x0, &p, &flag);
+            prim = GFX_CURSOR(LINE_G2);
+            SetLineG2(prim);
+            PSX_SET_SEMI_TRANSPARENT(prim);
+            RotTransPers(g_ScratchPadVectors, (long*)&prim->x0, &p, &flag);
             if RANDOM_MASK (1) {
                 g_ScratchPadHalves[0] = RANDOM_MASK(0x1F) + 0x40;
             } else {
@@ -268,10 +268,10 @@ MATCH void Effect_DrawBolt(void) {
             cell[0]  = page << 8;
             point[1] = FIXED_MUL(rsin(page << 8), cell[-1]);
             point[2] = -(i << 6);
-            RotTransPers((SVECTOR*)point, (long*)&primitive->x1, &p, &flag);
-            setRGB0(primitive, cell[1], cell[1], 32);
+            RotTransPers((SVECTOR*)point, (long*)&prim->x1, &p, &flag);
+            setRGB0(prim, cell[1], cell[1], 32);
             cell[1] = (rand() + 0x40) & 0x3F;
-            setRGB1(primitive, cell[1], cell[1], 32);
+            setRGB1(prim, cell[1], cell[1], 32);
             Area_CellAddPrim(x, y, 2, sizeof(LINE_G2));
             i++;
         } while (i < cell[3]);
