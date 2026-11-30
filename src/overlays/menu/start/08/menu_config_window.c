@@ -200,7 +200,7 @@ MATCH void Menu_DrawButtonCaption(u16 caption_x, u16 caption_y, s32 flags) {
     /* FAKE: retail keeps the row y in s0. */
     FAKE_REG(u16, y, "s0");
 
-    memcpy(data, s_RowCaptionTags, 0x18);
+    memcpy(data, s_RowCaptionTags, sizeof(data));
     y = caption_y;
     if (flags & 0x20) {
         UI_TextDraw(caption_x + 6, y + 1, UI_TEXT_HIGHLIGHT, 3, data);

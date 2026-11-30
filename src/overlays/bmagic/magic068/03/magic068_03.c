@@ -44,7 +44,7 @@ MATCH void BMagic_ForetellRead(void) {
                 if (g_Game.members[i].chr.status & STATUS_KO) {
                     score -= 24;
                 } else {
-                    percent = g_Game.members[i].chr.hp * 100 / g_Game.members[i].chr.stats.max_hp;
+                    percent = g_Game.members[i].chr.hp * PERCENT_FULL / g_Game.members[i].chr.stats.max_hp;
                     party_count++;
                     party_levels += g_Game.members[i].chr.level;
                     if (percent == 0) {
@@ -82,7 +82,7 @@ MATCH void BMagic_ForetellRead(void) {
         enemy_levels = 0;
         for (i = 0; i < 8; i++) {
             if (Battle_SlotIsBlocked((u8)(i + 3)) == 0) {
-                percent = g_BattleEnemyBattlers[i].hp * 100 / g_BattleEnemyBattlers[i].stats.max_hp;
+                percent = g_BattleEnemyBattlers[i].hp * PERCENT_FULL / g_BattleEnemyBattlers[i].stats.max_hp;
                 enemy_count++;
                 enemy_levels += g_BattleEnemyBattlers[i].level;
                 if (percent == 0) {

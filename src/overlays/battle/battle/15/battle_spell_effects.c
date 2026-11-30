@@ -575,7 +575,7 @@ MATCH void func_8009FA20(void) {
         value                      = g_BattleEnemyBattlers[enemy_index].stats.power;
         g_BattleCalcStats[1].power = value;
     }
-    g_BattleCalcStats[1].power        = g_BattleCalcStats[1].power * 80 / 100;
+    g_BattleCalcStats[1].power        = g_BattleCalcStats[1].power * 80 / PERCENT_FULL;
     battler_index                     = g_Battle.active_battler;
     selection_type                    = g_Battle.target;
     res                               = Battle_CalcDamage(battler_index, selection_type, BATTLE_ELEMENT_FROM_WEAPON);

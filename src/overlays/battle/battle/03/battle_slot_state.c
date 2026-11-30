@@ -41,7 +41,7 @@ MATCH void Battle_GetTurnCursor(u32 battler_index) {
 MATCH s16 Battle_ScaleStat(s32 stat, s32 percent) {
     s32 value;
 
-    value = (stat * percent) / 100;
+    value = (stat * percent) / PERCENT_FULL;
     if (value >= 1000) {
         value = 999;
     }
@@ -53,7 +53,7 @@ MATCH s16 Battle_ScaleStat(s32 stat, s32 percent) {
 MATCH s16 Battle_ScaleByPercent(s32 base, s32 percent) {
     s32 value;
 
-    value = (base * percent) / 100;
+    value = (base * percent) / PERCENT_FULL;
     if (value >= 10000) {
         value = 9999;
     }
@@ -65,7 +65,7 @@ MATCH s16 Battle_ScaleByPercent(s32 base, s32 percent) {
 MATCH s16 Battle_ScaleRate(s32 base, s32 percent) {
     s32 value;
 
-    value = (base * percent) / 100;
+    value = (base * percent) / PERCENT_FULL;
     if (value >= 101) {
         value = 100;
     }

@@ -137,7 +137,7 @@ MATCH void Fairy_DrawNameGrid(s32 raw_page, s32 raw_left, s32 raw_top, s32 raw_c
     u16 row;
     u16 col;
 
-    memcpy(tags, D_801D0C3C, 20);
+    memcpy(tags, D_801D0C3C, sizeof(tags));
     UI_WindowDraw(left, top, 0x110, 123, 0, g_WindowStyle);
     cell = D_801DAAAC[page][0];
     y    = top + 6;

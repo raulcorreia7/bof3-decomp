@@ -343,7 +343,7 @@ MATCH void FairyCasino_HighLowShowResult(void) {
             g_CasinoStake = 0;
             UI_MessageStartArea(MSG_AREA175_HIGH_LOW_LOST);
         } else {
-            g_CasinoStake = (g_CasinoStake * D_801DAC34[g_CasinoPayoutSet][(s8)g_HighLowCardIndex - 1] + 50) / 100;
+            g_CasinoStake = (g_CasinoStake * D_801DAC34[g_CasinoPayoutSet][(s8)g_HighLowCardIndex - 1] + 50) / PERCENT_FULL;
             UI_MessageStartArea(MSG_AREA175_HIGH_LOW_WON);
         }
         g_GameStateIndex = GAME_REQUEST_MESSAGE;

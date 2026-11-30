@@ -1014,7 +1014,7 @@ MATCH void func_801D3560(u16* result_code) {
 MATCH s32 Shop_ApplyPercent(s32 value, s32 percent) {
     u32 scaled;
 
-    scaled = (u32)(value * (percent & HALF_MASK)) / 100;
+    scaled = (u32)(value * (percent & HALF_MASK)) / PERCENT_FULL;
     if (scaled == 0) {
         scaled = 1;
     }
