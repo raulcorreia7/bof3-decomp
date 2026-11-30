@@ -18,5 +18,5 @@ segments:
     vram: 0x801F4FAC
     align: 4
     subsegments:
-      - [0x23AC, .data, payload]
+      - [0x23AC, bin, area174_13_payload]
   - [0x3B64]
