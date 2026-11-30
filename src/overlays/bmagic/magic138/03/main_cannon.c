@@ -14,8 +14,8 @@ MATCH static void func_801EEC88(void) {
     work->screen_x.value = 240;
     work->screen_y.value = 250;
     i                    = 0;
-    dest                 = g_AreaPaletteCopy->rows[26].colors;
-    src                  = g_AreaPaletteArena->rows[26].colors;
+    dest                 = g_AreaPaletteCopy[26];
+    src                  = g_AreaPaletteArena[26];
     for (; i < 16; i++) {
         dest[i] = src[i];
     }

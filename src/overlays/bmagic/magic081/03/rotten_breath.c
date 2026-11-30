@@ -39,10 +39,10 @@ MATCH static void BMagic_RottenBreathStart(void) {
         MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(AREA_PALETTE_BATL_OVR_ROW))[index] = MEM_PTR(u16, AREA_PALETTE_ARENA_ROW(AREA_PALETTE_BATL_OVR_ROW))[index] | PSX_COLOR_STP_BIT;
     }
 
-    effect                                                       = D_801EC2E0;
-    saved                                                        = SELF(PartyMember);
-    g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0] = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0];
-    g_Self                                                       = Effect_GetTarget(effect);
+    effect                                          = D_801EC2E0;
+    saved                                           = SELF(PartyMember);
+    g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][0] = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][0];
+    g_Self                                          = Effect_GetTarget(effect);
     Script_Select(1);
     g_Self = saved;
     saved->header.mode++;

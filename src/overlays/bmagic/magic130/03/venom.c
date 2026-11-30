@@ -33,8 +33,8 @@ MATCH static void BMagic_VenomStart(void) {
     for (; i < AREA_PALETTE_COLORS; i++) {
         *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
-    g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0] = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0];
-    g_GfxPalettePending                                          = 1;
+    g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][0] = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][0];
+    g_GfxPalettePending                             = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
 }

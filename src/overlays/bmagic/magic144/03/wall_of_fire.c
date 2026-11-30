@@ -40,8 +40,8 @@ MATCH static void BMagic_WallOfFireInit(void) {
     for (; i < 16; i++) {
         *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
-    g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0] = 0;
-    g_GfxPalettePending                                          = 1;
+    g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][0] = 0;
+    g_GfxPalettePending                             = 1;
     SELF(PartyMember)->header.mode += 1;
 }
 

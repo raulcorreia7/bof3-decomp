@@ -23,8 +23,8 @@ MATCH static void func_801EEC70(void) {
     }
     /* Copies colours 1 to 15 of CLUT 1 of arena palette row 26 into the work copy with STP set, then clears colour 0. */
     i    = 1;
-    dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
-    src  = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors;
+    dest = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW];
+    src  = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW];
     for (; i < 16; i++) {
         dest[i + 32] = src[i + 32] | PSX_COLOR_STP_BIT;
     }

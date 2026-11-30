@@ -38,14 +38,14 @@ MATCH static void BMagic_MeteorStrikeInit(void) {
         *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
     i    = 0;
-    dest = g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors;
-    src  = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors;
+    dest = g_AreaPaletteCopy[AREA_PALETTE_BMAGIC_ROW];
+    src  = g_AreaPaletteArena[AREA_PALETTE_BMAGIC_ROW];
     for (; i < 16; i++) {
         *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
-    g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0] = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0];
-    g_AreaPaletteCopy->rows[AREA_PALETTE_BMAGIC_ROW].colors[0]   = g_AreaPaletteArena->rows[AREA_PALETTE_BMAGIC_ROW].colors[0];
-    g_GfxPalettePending                                          = 1;
+    g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][0] = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][0];
+    g_AreaPaletteCopy[AREA_PALETTE_BMAGIC_ROW][0]   = g_AreaPaletteArena[AREA_PALETTE_BMAGIC_ROW][0];
+    g_GfxPalettePending                             = 1;
 }
 
 #include "overlays/bmagic/shared/Effect_RequestTargetOnTimerZero.h"

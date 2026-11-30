@@ -36,7 +36,7 @@ MATCH static void BMagic_WhelpBreathInit(void) {
         u16* row;
         u16* arena;
 
-        for (i = 1, row = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors + 1, arena = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors + 1; i < 16; i++) {
+        for (i = 1, row = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW] + 1, arena = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW] + 1; i < 16; i++) {
             *row++ = *arena++ | PSX_COLOR_STP_BIT;
         }
     }
@@ -44,7 +44,7 @@ MATCH static void BMagic_WhelpBreathInit(void) {
         u16* arena;
         u16* row;
 
-        for (i = 1, arena = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors + 1, row = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors + 1; i < 16; i++) {
+        for (i = 1, arena = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW] + 1, row = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW] + 1; i < 16; i++) {
             row[16] = arena[16];
             arena++;
             row++;
@@ -54,18 +54,18 @@ MATCH static void BMagic_WhelpBreathInit(void) {
         u16* arena;
         u16* row;
 
-        for (i = 1, arena = g_AreaPaletteArena->rows[AREA_PALETTE_BATL_OVR_ROW].colors + 1, row = g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors + 1; i < 16; i++) {
+        for (i = 1, arena = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW] + 1, row = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW] + 1; i < 16; i++) {
             row[32] = arena[32] | PSX_COLOR_STP_BIT;
             arena++;
             row++;
         }
     }
-    g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[0]  = 0;
-    g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[16] = 0;
-    g_AreaPaletteCopy->rows[AREA_PALETTE_BATL_OVR_ROW].colors[32] = 0;
-    g_GfxPalettePending                                           = 1;
-    SELF(PartyMember)->param.tick                                 = 0;
-    SELF(PartyMember)->arg.count                                  = 0;
+    g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][0]  = 0;
+    g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][16] = 0;
+    g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][32] = 0;
+    g_GfxPalettePending                              = 1;
+    SELF(PartyMember)->param.tick                    = 0;
+    SELF(PartyMember)->arg.count                     = 0;
     SELF(PartyMember)->header.mode += 1;
 }
 

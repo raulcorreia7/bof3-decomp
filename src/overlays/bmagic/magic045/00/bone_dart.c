@@ -38,8 +38,8 @@ MATCH static void BMagic_BoneDartStart(void) {
             dest[first] = src[first] | PSX_COLOR_STP_BIT;
             first++;
         } while (first < 16);
-        g_AreaPaletteCopy->rows[26].colors[0] = g_AreaPaletteArena->rows[26].colors[0];
-        SELF(PartyMember)->param.tick         = 2;
+        g_AreaPaletteCopy[26][0]      = g_AreaPaletteArena[26][0];
+        SELF(PartyMember)->param.tick = 2;
         SELF(PartyMember)->header.mode += 1;
     }
 }
