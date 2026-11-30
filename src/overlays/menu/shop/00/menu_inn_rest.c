@@ -176,7 +176,7 @@ MATCH void Shop_CampRestRestoreArea(void) {
         Area_InitMapRenderer();
         Area_RunSetupStream(*g_AreaLoads[g_GameAreaId]);
     }
-    (*(s8*)&g_MenuStep.sub_step)++;
+    (LOB(g_MenuStep.sub_step))++;
 }
 
 /* func_801D65A0 */

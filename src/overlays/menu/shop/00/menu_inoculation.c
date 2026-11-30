@@ -109,8 +109,8 @@ MATCH void Menu_InoculationChooseType(void) {
     }
     if (input & PADLup) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
-        if (--(*(s8*)&D_8014865D) < 0) {
-            *(s8*)&D_8014865D = 7;
+        if (--(LOB(D_8014865D)) < 0) {
+            LOB(D_8014865D) = 7;
         }
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
@@ -129,7 +129,7 @@ MATCH void Menu_InoculationChooseType(void) {
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        (*(s8*)&D_80148651)--;
+        (LOB(D_80148651))--;
     }
 }
 
