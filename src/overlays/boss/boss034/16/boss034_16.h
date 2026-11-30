@@ -18,11 +18,15 @@ extern u8       D_800C26B8[];
 extern u16      D_800C26C4[];
 extern Callback D_800C2714[];
 /* D_800C2730 */
-extern Callback g_BossEnemyScriptRoutines[];
-extern Callback D_800C273C[];
+extern Callback g_BossEnemyScriptModeRoutines[];
+/* D_800C273C */
+extern Callback g_BossModeEnemy2Routines[];
 extern Callback D_800C276C[];
 extern u8       D_800C2778;
 extern u8       D_80181B14;
+extern Callback g_BossModeRoutines[];
+extern Callback g_BossStepRoutines[];
+extern Callback g_BossEnemyScriptEnemy2ModeRoutines[];
 
 /* func_800C1D60 */
 void Boss_EnemyScriptMode(s32 mode);

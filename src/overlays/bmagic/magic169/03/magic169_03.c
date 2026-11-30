@@ -11,7 +11,7 @@ MATCH void BMagic_BenedictionTask(void) {
     PartyMember*  saved_battler;
     u8            i;
 
-    handlers = D_801EEC04;
+    handlers = g_BMagicBenedictionStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.mode != 0) {
         func_800AF764();

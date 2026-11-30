@@ -7,8 +7,10 @@
 
 extern StepRoutines6 D_801EEC04;
 
-extern StepRoutines8 D_801EEC1C;
-extern StepRoutines3 D_801EEC3C;
+/* D_801EEC1C */
+extern StepRoutines8 g_BMagicDisembowelLeadStepRoutines;
+/* D_801EEC3C */
+extern StepRoutines3 g_BMagicDisembowelShadowStepRoutines;
 extern u8            D_801EFEC4[];
 
 /* func_800AFB48 */

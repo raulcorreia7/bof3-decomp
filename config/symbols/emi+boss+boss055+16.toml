@@ -25,7 +25,8 @@ Boss_CopyEffectTransform = { addr = 0x800C3284, type = "func", source = "copies 
 g_BossModeRoutines = { addr = 0x800C356C, source = "table of Boss_RunMode" }
 g_BossStepRoutines = { addr = 0x800C359C, source = "table of Boss_RunStep" }
 g_BossStep2Routines = { addr = 0x800C35A4, source = "table Boss_RunStep2 dispatches by its mode, step or sub-step index" }
-g_BossEnemyScriptRoutines = { addr = 0x800C35EC, source = "table Boss_EnemyScriptMode dispatches by its mode, step or sub-step index" }
+g_BossEnemyScriptModeRoutines = { addr = 0x800C35EC, source = "table Boss_EnemyScriptMode dispatches by its mode, step or sub-step index" }
+g_BossEffectModeRoutines = { addr = 0x800C35F8, source = "table of Boss_RunEffectMode: the routine its mode byte selects" }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory.", alias = true }
 Battle_EndToArea = { addr = 0x801DDF28, type = "func", source = "Ends the battle without a result panel: sets the battle phase to the result mode at step 3, which reloads the party sprites and the area audio and hands the scene back to its script.", alias = true }
 Battle_PlayVoiceLine = { addr = 0x801DDF50, type = "func", source = "battle routine; role read from the body and its callers" }

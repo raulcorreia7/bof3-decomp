@@ -11,6 +11,7 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true }
 g_BattleEffects = { addr = 0x801EC330, alias = true }
 g_BMagicChargeTaskModeRoutines = { addr = 0x801EEC04, source = "The task modes of Charge (g_BattleSelections row 4): init, end, start playing, play once." }
+g_BMagicRestTaskBStepRoutines = { addr = 0x801EEC14, source = "table of BMagic_RestTaskB: the routine its step byte selects" }
 g_BMagicFlyingKickTaskModeRoutines = { addr = 0x801EEC24, source = "The task modes of Flying Kick (g_BattleSelections row 55): init, end, start playing, play once." }
 g_BMagicChargeLeadStepRoutines = { addr = 0x801EEC34, type = "Magic015SecondStepRoutines", source = "The steps of the lead image of Charge, run by header.step (byte 0x02) from BMagic_ChargeLeadUpdate; the eight Callback slots are copied to a local table first." }
 g_BMagicChargeTrailStepRoutines = { addr = 0x801EEC54, source = "The steps of a trailing image of Charge, run by header.step from BMagic_ChargeTrailUpdate." }

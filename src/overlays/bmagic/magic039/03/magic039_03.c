@@ -71,7 +71,7 @@ MATCH s32 BMagic_FocusPickVariant(void) {
 MATCH void BMagic_FocusAuraRun(void) {
     StepRoutines6 handlers;
 
-    handlers = D_801EEC10;
+    handlers = g_BMagicFocusAuraStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if ((SELF(PartyMember)->header.flags & 0x1) && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
@@ -162,7 +162,7 @@ MATCH void BMagic_FocusAuraEnd(void) {
 MATCH void BMagic_FocusMoteRun(void) {
     StepRoutines3 handlers;
 
-    handlers = D_801EEC28;
+    handlers = g_BMagicFocusMoteStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (ACTOR_IN_USE(*SELF(PartyMember)) && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();

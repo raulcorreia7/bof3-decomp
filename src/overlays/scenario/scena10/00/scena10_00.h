@@ -12,12 +12,14 @@ extern u8   D_80144908[];
 extern s16  D_801492DA;
 extern u8   D_80181BD7;
 extern u32  D_801F6C00;
-extern char D_801F6C04[];
+/* D_801F6C04 */
+extern char g_FormatString[];
 extern char D_801F6C08[];
 extern char D_801F6C10[];
 
 /* A scene rectangle the panel draws: position and size. */
-extern RectU16 D_801FE7CC[];
+/* D_801FE7CC */
+extern RectU16 g_ItemWindowBoxes[];
 extern u8      D_801FE804[2];
 extern u8      D_801FE808[2];
 extern u8      D_801FE830[8][3];

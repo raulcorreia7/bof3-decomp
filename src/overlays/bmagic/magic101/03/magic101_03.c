@@ -8,7 +8,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 MATCH void BMagic_TyphoonTask(void) {
     StepRoutines5 handlers;
 
-    handlers = D_801EEC04;
+    handlers = g_BMagicTyphoonStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->timer != 0 && SELF(PartyMember)->header.flags != 0) {
         BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_TyphoonDrawFan);

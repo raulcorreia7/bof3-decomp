@@ -34,6 +34,7 @@ PlChar_ClearModeIfUnused = { addr = 0x801D0628, type = "func", source = "When th
 PlChar_ProbeFacingClearance = { addr = 0x801D0868, type = "func", source = "Probes facing clearance for the free-direction choice: sets byte 0x2B to 0 when the cell to the right or below is a high step above the character." }
 PlChar_RunCharacterRouteMode = { addr = 0x801D09CC, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunRyuRouteMode, PlChar_RunGarrRouteMode, PlChar_RunPecoRouteMode" }
 PlChar_RunCharacterMode = { addr = 0x801D0A10, type = "func", source = "indexed by the actor unk_2C over: PlChar_RunWalkProbeMode, PlChar_RunGarrFieldTaskMode, PlChar_RunPersonalActionMode" }
+g_PlCharRyuRouteModeStepRoutines = { addr = 0x801D0A54, source = "table of PlChar_RunRyuRouteMode: the routine its step byte selects" }
 g_PlCharWalkProbeModeRoutines = { addr = 0x801D0A60, source = "table PlChar_RunWalkProbeMode dispatches by its mode, step or sub-step index" }
 g_PlCharGarrRouteModeRoutines = { addr = 0x801D0A6C, source = "table PlChar_RunGarrRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharGarrFieldTaskModeRoutines = { addr = 0x801D0A78, source = "table PlChar_RunGarrFieldTaskMode dispatches by its mode, step or sub-step index" }

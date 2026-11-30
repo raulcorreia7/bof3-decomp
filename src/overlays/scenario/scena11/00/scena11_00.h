@@ -9,7 +9,8 @@ extern u8       D_80145F09;
 extern u8       D_80145FA8;
 extern s16      D_801492DA;
 extern u32      D_801F6C00;
-extern Callback D_801FAEC0[];
+/* D_801FAEC0 */
+extern Callback g_SceneEntityKindHandlers[];
 /* D_801FAF24 */
 
 extern u8       D_801FAECC[];

@@ -45,6 +45,7 @@ void func_801D0354(s32 type, s32 x, s32 y, s32 code);
 extern s32 func_801D06C4(void);
 
 /* func_801D0868 */
-extern void PlChar_ProbeFacingClearance(void);
+extern void     PlChar_ProbeFacingClearance(void);
+extern Callback g_PlCharRyuRouteModeStepRoutines[];
 
 #endif

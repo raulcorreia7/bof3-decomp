@@ -87,7 +87,7 @@ MATCH void func_800C1B00(void) {
 
 /* func_800C1B6C */
 MATCH void Boss_RunModeEnemy2(void) {
-    SYS_DISPATCH_TASK(D_800C31F0, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BossModeEnemy2Routines, 1, g_Self);
 }
 
 MATCH void func_800C1BB0(void) {

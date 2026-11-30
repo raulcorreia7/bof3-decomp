@@ -15,6 +15,7 @@ extern Callback g_BossModeRoutines[];
 extern Callback g_BossStepRoutines[];
 /* FAKE: g_Game.battle_order as a global of its own; the stores match only through a separate symbol. */
 extern u8       g_BattlePartyOrder;
+extern Callback g_BossEnemyScriptModeRoutines[];
 
 /* func_800C19B8 */
 void Boss_EnemyScriptMode(s32 mode);

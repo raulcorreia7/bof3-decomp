@@ -18,7 +18,8 @@ extern BattleEffect D_801EFE14[];
 /* func_801EF534 */
 void BMagic_DispatchEffectModeAt1(void);
 
-extern StepRoutines3 D_801EEC04;
+/* D_801EEC04 */
+extern StepRoutines3 g_BMagicBonebreakStepRoutines;
 
 extern StepRoutines6 D_801EEC10;
 

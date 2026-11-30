@@ -14,6 +14,7 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running e
 g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true, source = "The enemy battlers of the battle, indexed by slot minus BATTLE_PARTY_CHARACTERS_COUNT; Battle_DrawEnemyNamePanel draws the name of each one whose unk_7F is 1." }
 g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 D_801EEC10 = { addr = 0x801EEC10, type = "Magic001StepRoutines", source = "Eleven step handlers of magic001, copied to the stack and run by header.step (byte 0x02) from func_801EF01C." }
+g_BMagicNueStompJumpStepRoutines = { addr = 0x801EEC3C, source = "table of BMagic_NueStompJumpTask: the routine its step byte selects" }
 BMagic_DispatchMode = { addr = 0x801EEC64, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic001 (Nue Stomp, Jump)." }
 BMagic_NueStompStart = { addr = 0x801EECC4, type = "func", source = "NueStomp effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_NueStompEndWhenChildDone = { addr = 0x801EEF34, type = "func", source = "NueStomp effect routine: end when child done. Role read from the body, with the port's routine at the same address as evidence." }

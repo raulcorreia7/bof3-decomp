@@ -226,7 +226,7 @@ MATCH void BMagic_DispatchEffectModeAt6(void) {
 
 /* func_801EF99C */
 MATCH void BMagic_SilenceOrbitRun(void) {
-    SYS_DISPATCH_BYTE(D_801F0530, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicSilenceOrbitRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.step != 3) {
             func_801EFF50();

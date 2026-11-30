@@ -7,7 +7,8 @@
 
 extern s32 D_1F800004;
 
-extern StepRoutines4 D_801EEC04;
+/* D_801EEC04 */
+extern StepRoutines4 g_BMagicSnapStepRoutines;
 
 /* D_801F03C0 */
 extern Callback     g_BMagicSnapWaveRoutines[];

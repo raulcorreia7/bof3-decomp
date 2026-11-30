@@ -51,7 +51,7 @@ MATCH void Scene_Battle28Part1Run(void) {
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 6;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_06       = 3;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].vx           = 0;
-                    g_SpawnedActors[SELF(Actor)->param.actor_slot].selection    = D_801FE3BC[g_PartyFieldOrder[0]];
+                    g_SpawnedActors[SELF(Actor)->param.actor_slot].selection    = g_PartySlotSelection[g_PartyFieldOrder[0]];
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_x     = SELF(Actor)->screen_x;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_y     = SELF(Actor)->screen_y;
                 }
@@ -64,7 +64,7 @@ MATCH void Scene_Battle28Part1Run(void) {
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 6;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_06       = 3;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].vx           = 0;
-                    g_SpawnedActors[SELF(Actor)->param.actor_slot].selection    = D_801FE3BC[g_PartyFieldOrder[1]];
+                    g_SpawnedActors[SELF(Actor)->param.actor_slot].selection    = g_PartySlotSelection[g_PartyFieldOrder[1]];
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_x     = SELF(Actor)->screen_x;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_y     = SELF(Actor)->screen_y;
                 }
@@ -77,7 +77,7 @@ MATCH void Scene_Battle28Part1Run(void) {
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 6;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_06       = 3;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].vx           = 0;
-                    g_SpawnedActors[SELF(Actor)->param.actor_slot].selection    = D_801FE3BC[g_PartyFieldOrder[2]];
+                    g_SpawnedActors[SELF(Actor)->param.actor_slot].selection    = g_PartySlotSelection[g_PartyFieldOrder[2]];
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_x     = SELF(Actor)->screen_x;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_y     = SELF(Actor)->screen_y;
                 }

@@ -7,8 +7,10 @@
 
 extern u16 g_BattleEffectPalette[256];
 
-extern StepRoutines3 D_801EEC10;
+/* D_801EEC10 */
+extern StepRoutines3 g_BMagicMainCannonShellStepRoutines;
 
-extern StepRoutines3 D_801EEC1C;
+/* D_801EEC1C */
+extern StepRoutines3 g_BMagicMainCannonBlastStepRoutines;
 
 #endif

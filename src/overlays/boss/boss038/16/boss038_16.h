@@ -17,7 +17,7 @@ extern Callback g_BossModeRoutines[];
 extern Callback D_800C1C54[];
 extern Callback D_800C1C60[];
 /* D_800C1C90 */
-extern Callback g_BossEnemyScriptRoutines[];
+extern Callback g_BossEnemyScriptModeRoutines[];
 
 void func_800C18EC(u8 index);
 

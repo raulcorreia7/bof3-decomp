@@ -585,7 +585,6 @@ typedef struct MessageWindowBlock {
 ASSERT_SIZE(MessageWindowBlock, 0x14);
 
 extern u8                         D_801490B8[]; /* base form: UI_TextDrawGlyph takes its address and reads [0] */
-extern u8                         D_801490B9;
 extern s8                         D_801490BA[];
 extern u8                         D_801490BB[];
 /* D_801490BC */

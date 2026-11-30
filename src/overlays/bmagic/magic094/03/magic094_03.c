@@ -46,7 +46,7 @@ MATCH void BMagic_FrostWait(void) {
 
 /* func_801EEE4C */
 MATCH void BMagic_FrostRingTask(void) {
-    SYS_DISPATCH_BYTE(D_801EF988, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE(g_BMagicFrostRingTaskRoutines, SELF(PartyMember)->header.mode);
     if (g_BattleEffectBattler->param.unk_0B != 0xFF) {
         func_801EF654();
         func_801EF14C();

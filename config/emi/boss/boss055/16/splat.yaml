@@ -31,6 +31,6 @@ segments:
       - [0x1DB4, bin, D_800C35B4]
       - [0x1DCC, bin, D_800C35CC]
       - [0x1DD8, bin, D_800C35D8]
-      - [0x1DEC, bin, g_BossEnemyScriptRoutines]
-      - [0x1DF8, bin, D_800C35F8]
+      - [0x1DEC, bin, g_BossEnemyScriptModeRoutines]
+      - [0x1DF8, bin, g_BossEffectModeRoutines]
   - [0x1E14]

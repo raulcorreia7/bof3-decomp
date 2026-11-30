@@ -373,7 +373,7 @@ MATCH s32 Scene_Scenario15SparksStep(void) {
 #include "shared/Area_SeedSparkEmitters.h"
 
 /* func_801D19A0 */
-MATCH void Scene_Scenario15SparksSeed(void){AREA_SEED_SPARK_EMITTERS(D_801D27B0)}
+MATCH void Scene_Scenario15SparksSeed(void){AREA_SEED_SPARK_EMITTERS(g_SceneSparkEmitterOffsets)}
 /* func_801D1A60 */
 #include "shared/Area_StepSparkEmitters.h"
 

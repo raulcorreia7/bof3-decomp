@@ -212,7 +212,7 @@ MATCH void Battle_CopyBattlerGhost(void) {
 MATCH void Battle_DispatchAilmentMode(void) {
     StepRoutines5 handlers;
 
-    handlers = D_801D0F58;
+    handlers = g_BattleAilmentModeStepRoutines;
     handlers.steps[SELF(PartyMember)->header.mode]();
 }
 

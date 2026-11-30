@@ -28,5 +28,6 @@ extern Callback g_PlCharLinkSlotModeRoutines[];
 extern Callback g_PlCharRouteModeRoutines[];
 /* D_801CFFF8 */
 extern Callback g_PlCharCharacterModeRoutines[];
+extern Callback g_PlCharRyuRouteModeStepRoutines[];
 
 #endif

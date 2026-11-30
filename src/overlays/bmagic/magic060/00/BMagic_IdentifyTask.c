@@ -8,7 +8,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 MATCH void BMagic_IdentifyTask(void) {
     StepRoutines5 handlers;
 
-    handlers = D_801EEC04;
+    handlers = g_BMagicIdentifyStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
 }
 

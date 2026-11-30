@@ -21,7 +21,7 @@ StepRoutines3 g_BattleScreenFadeStepRoutines = {
 };
 
 /* 0x801D0F38 */
-StepRoutines3 D_801D0F38 = {
+StepRoutines3 g_BattleScreenEffectModeStepRoutines = {
     (Callback)func_801E6B28,
     (Callback)func_801E6BC8,
     (Callback)func_801E6C20,
@@ -33,7 +33,7 @@ StepRoutines5 g_BattleAilmentActorStepRoutines = {
 };
 
 /* 0x801D0F58 */
-StepRoutines5 D_801D0F58 = {
+StepRoutines5 g_BattleAilmentModeStepRoutines = {
     (Callback)func_801E7528, (Callback)func_801E7558, (Callback)func_801E75B0, (Callback)func_801E7634, (Callback)func_801E7778,
 };
 

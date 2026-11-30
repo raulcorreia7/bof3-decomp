@@ -104,7 +104,6 @@ ASSERT_OFFSET(Scena07BurstBuffer, angle, 0x510);
 ASSERT_OFFSET(Scena07BurstBuffer, unk_514, 0x514);
 ASSERT_SIZE(Scena07BurstBuffer, 0x520);
 
-extern Scena07BurstBuffer  D_800E4C24;
 extern s16                 D_800E595C;
 extern s16                 D_800E595E;
 extern s16                 D_800E5960;

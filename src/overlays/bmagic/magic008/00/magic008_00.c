@@ -196,7 +196,7 @@ MATCH void Effect_StartPlaying_801EFA40(void) {
 MATCH void BMagic_SkillStrikeThreeBlowsUpdate(void) {
     StepRoutines3 handlers;
 
-    handlers = D_801EEC40;
+    handlers = g_BMagicSkillStrikeThreeBlowsStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
 }
 
@@ -663,7 +663,7 @@ MATCH void Effect_End_801F1274(void) {
 MATCH void BMagic_SkillStrikeTwoBlowsRun(void) {
     StepRoutines7 handlers;
 
-    handlers = D_801EECAC;
+    handlers = g_BMagicSkillStrikeTwoBlowsStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();

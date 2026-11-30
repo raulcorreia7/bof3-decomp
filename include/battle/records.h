@@ -1003,7 +1003,6 @@ extern s32          D_80145A04;
 extern s16          D_801462AA;
 /* FAKE: g_Battle.selection as a global of its own; the sites that use it match only with a separate symbol. */
 extern u8           g_BattleSelection;
-extern u8           D_801462EE;
 /* FAKE: g_Battle.boss_flags as a global of its own; the sites that set a bit in it match only with a separate symbol. */
 extern u8           g_BattleBossFlags;
 /* FAKE: g_Battle.party_count as a global of its own; the sites that use it match only with a separate symbol. */
@@ -1149,7 +1148,6 @@ extern u8            D_801463C8;
 /* The slot that owns the pending panel: battle/battle/15 latches the selected slot
  * into it (func_8009FAE4), battle/battle/03 clears the 0x4000 event bit when the
  * active row's slot matches it (Battle_DefeatEnemy). */
-extern u8            D_801463CA;
 extern u8            D_801463CD;
 extern u8            D_8014845A;
 extern u8            D_801484BC;

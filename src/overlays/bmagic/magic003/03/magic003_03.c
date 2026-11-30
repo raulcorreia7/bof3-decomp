@@ -178,7 +178,7 @@ MATCH void BMagic_SuperComboRunEffect(void) {
 MATCH void BMagic_SuperComboStrikeUpdate(void) {
     StepRoutines5 handlers;
 
-    handlers = D_801EEC04;
+    handlers = g_BMagicSuperComboStrikeStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Area_SetDrawMode();
@@ -289,7 +289,7 @@ MATCH void BMagic_SuperComboStrikeEnd(void) {
 MATCH void BMagic_SuperComboAfterimageUpdate(void) {
     StepRoutines4 handlers;
 
-    handlers = D_801EEC18;
+    handlers = g_BMagicSuperComboAfterimageStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Area_SetDrawMode();

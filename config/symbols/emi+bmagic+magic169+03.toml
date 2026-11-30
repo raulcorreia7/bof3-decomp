@@ -7,6 +7,7 @@ Battle_AllocEffect = { addr = 0x801E590C, alias = true }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
 g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEffects = { addr = 0x801EC330, alias = true }
+g_BMagicBenedictionStepRoutines = { addr = 0x801EEC04, source = "table of BMagic_BenedictionTask: the routine its step byte selects" }
 BMagic_EffectStepRoutines = { addr = 0x801EEC2C, source = "Step handlers of magic169, run by header.step (byte 0x02) through Effect_DrawRings." }
 BMagic_BenedictionTask = { addr = 0x801EEC38, type = "func", source = "Benediction effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_BenedictionSpawn = { addr = 0x801EEEB0, type = "func", source = "Benediction effect routine: spawn. Role read from the body, with the port's routine at the same address as evidence." }

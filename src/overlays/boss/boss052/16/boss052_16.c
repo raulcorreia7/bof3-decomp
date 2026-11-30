@@ -29,7 +29,7 @@ MATCH void func_800C18FC(void) {
 
 /* func_800C1984 */
 MATCH void Boss_EnemyScriptMode(s32 mode) {
-    g_BossEnemyScriptRoutines[(u8)mode]();
+    g_BossEnemyScriptModeRoutines[(u8)mode]();
 }
 
 /* func_800C19BC */
@@ -98,7 +98,7 @@ MATCH void Boss_EndBattle(void) {
 
 /* func_800C1D54 */
 MATCH void Boss_RunModeEnemy2(void) {
-    SYS_DISPATCH_TASK(D_800C1FA4, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BossModeEnemy2Routines, 1, g_Self);
 }
 
 #include "overlays/boss/shared/Boss_RunSubStep.h"

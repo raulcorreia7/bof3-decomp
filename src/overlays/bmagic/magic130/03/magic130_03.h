@@ -5,8 +5,10 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern Callback D_801EFA4C[];
-extern Callback D_801EFA5C[];
+/* D_801EFA4C */
+extern Callback g_BMagicVenomSpriteRoutines[];
+/* D_801EFA5C */
+extern Callback g_BMagicVenomRingRoutines[];
 extern u16      D_801EFA6C[];
 
 #endif

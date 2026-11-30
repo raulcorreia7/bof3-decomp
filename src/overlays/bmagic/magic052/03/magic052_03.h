@@ -5,6 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern StepRoutines3 D_801EEC10;
+/* D_801EEC10 */
+extern StepRoutines3 g_BMagicOvumChildStepRoutines;
 
 #endif
