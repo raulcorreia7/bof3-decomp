@@ -68,7 +68,8 @@ MATCH u8 Area_StartActorWalkTo(s32 pos_x, s32 pos_y, s32 step_count, ScriptState
     return ret;
 }
 
-MATCH static void func_801ABEE0(void) {
+/* func_801ABEE0 */
+MATCH static void Area_ClearRouteStep(void) {
     SELF(Actor)->active_flags &= 0xDF;
     if (Actor_GetOwner() == 1) {
         ACTOR_CLEAR_STEP();
@@ -269,7 +270,7 @@ MATCH void Area_SetActorMode(ScriptState* cursor_state, s32 mode_byte, s32 value
     status = Actor_GetOwner();
     if (status != 1) {
         if (SELF(Actor)->header.mode == ACTOR_MODE_ATTACH) {
-            func_801ABEE0();
+            Area_ClearRouteStep();
         }
         SELF(Actor)->header.mode = mode_byte;
         slot                     = SELF(Actor);
@@ -283,7 +284,7 @@ MATCH void Area_SetActorMode(ScriptState* cursor_state, s32 mode_byte, s32 value
         }
     } else {
         if (SELF(Actor)->header.step == status) {
-            func_801ABEE0();
+            Area_ClearRouteStep();
         }
         if ((mode_byte & BYTE_MASK) == 7) {
             SELF(Actor)->header.step = 1;

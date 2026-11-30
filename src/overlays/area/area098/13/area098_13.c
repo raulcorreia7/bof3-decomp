@@ -291,7 +291,8 @@ MATCH static void Area_DeisBurstGrow(void) {
     }
 }
 
-MATCH static void func_801F3910(void) {
+/* func_801F3910 */
+MATCH static void Area_DeisGlowHold(void) {
     u8 remaining;
 
     GFX_DrawColorFan(&SELF(Actor)->angle.x, (s16)SELF(Actor)->screen_x, 6);

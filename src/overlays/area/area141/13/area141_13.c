@@ -141,7 +141,8 @@ MATCH static void Area_RyuDreamShadeOff(void) {
     GFX_PaletteFreeFadeTarget(g_Self);
 }
 
-MATCH static void func_801F35E4(void) {
+/* func_801F35E4 */
+MATCH static void Area_WalkToColumn69(void) {
     s32 scale;
 
     scale = (SELF(Actor)->pos.x.fixed - 0x450000) >> 15;

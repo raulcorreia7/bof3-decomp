@@ -101,7 +101,8 @@ MATCH static void func_801F7050(void) {
     SELF(Actor)->header.step++;
 }
 
-MATCH static void func_801F70F8(void) {
+/* func_801F70F8 */
+MATCH static void Scene_TrailDropStep(void) {
     Trail_Update(SCENA07_TRAIL);
     Trail_Draw(SCENA07_TRAIL);
     SELF(Actor)->pos.x.fixed -= TO_COORD(1);
@@ -116,7 +117,8 @@ MATCH static void func_801F70F8(void) {
     }
 }
 
-MATCH void func_801F71C0(void) {
+/* func_801F71C0 */
+MATCH void Scene_TrailWaitSound(void) {
     Trail_Update(SCENA07_TRAIL);
     Trail_Draw(SCENA07_TRAIL);
     if (--SELF(Actor)->timer == 0) {
@@ -126,11 +128,13 @@ MATCH void func_801F71C0(void) {
     }
 }
 
-MATCH static void func_801F724C(void) {
+/* func_801F724C */
+MATCH static void Scene_PanelBrightenStep(void) {
     SCENA07_PANEL_BRIGHTEN_STEP();
 }
 
-MATCH static void func_801F72E0(void) {
+/* func_801F72E0 */
+MATCH static void Scene_PanelFadeStep(void) {
     SCENA07_PANEL_FADE_STEP();
 }
 
@@ -202,7 +206,8 @@ MATCH static void Scene_RunActorStep_801F75F4(void) {
     SYS_DISPATCH_TASK(D_801FDD8C, 2, g_Self);
 }
 
-MATCH static void func_801F7638(void) {
+/* func_801F7638 */
+MATCH static void Scene_BurstColumnStart(void) {
     Scena07Burst* burst;
 
     {
@@ -222,7 +227,8 @@ MATCH static void func_801F7638(void) {
     SELF(Actor)->header.step++;
 }
 
-MATCH static void func_801F76D0(void) {
+/* func_801F76D0 */
+MATCH static void Scene_BurstColumnRise(void) {
     if ((SELF(Actor)->vel.x & D_801FDD9C[SELF(Actor)->timer]) == 0) {
         D_801FDFBC->unk_10 += D_801FDDA4[SELF(Actor)->timer];
     }
@@ -236,7 +242,8 @@ MATCH static void func_801F76D0(void) {
     }
 }
 
-MATCH static void func_801F77AC(void) {
+/* func_801F77AC */
+MATCH static void Scene_BurstColumnGrow(void) {
     D_801FDFBC->unk_10 += 4;
     Scene_DrawBurstColumn(D_801FDFBC);
     if (--SELF(Actor)->vel.x == 0) {
@@ -244,7 +251,8 @@ MATCH static void func_801F77AC(void) {
     }
 }
 
-MATCH static void func_801F7810(void) {
+/* func_801F7810 */
+MATCH static void Scene_BurstColumnLift(void) {
     D_801FDFBC->pos.vz += 0x1000000;
     Scene_DrawBurstColumn(D_801FDFBC);
     if (D_801FDFBC->pos.vz > 0xFFFFFFF) {
@@ -257,7 +265,8 @@ MATCH static void Scene_RunActorStep_801F786C(void) {
     SYS_DISPATCH_TASK(D_801FDDAC, 2, g_Self);
 }
 
-MATCH static void func_801F78B0(void) {
+/* func_801F78B0 */
+MATCH static void Scene_BurstRingsStart(void) {
     Scena07BurstBuffer* buffer;
     Coord               x = {SELF(Actor)->pos.x.fixed};
     Coord               y = {SELF(Actor)->pos.y.fixed};
@@ -275,7 +284,8 @@ MATCH static void func_801F78B0(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
 }
 
-MATCH static void func_801F7960(void) {
+/* func_801F7960 */
+MATCH static void Scene_TurnBurstRight(void) {
     Scene_TurnBurst(64);
 }
 
@@ -295,7 +305,8 @@ MATCH static void func_801F7A30(void) {
     SELF(Actor)->header.step += 1;
 }
 
-MATCH static void func_801F7AB0(void) {
+/* func_801F7AB0 */
+MATCH static void Scene_BurstRingsRun(void) {
     FallingSpark* spark;
 
     Scene_DrawBurstRings(D_801FDFC0);
@@ -324,7 +335,8 @@ MATCH static void Scene_RunActorStep_801F7B9C(void) {
     SYS_DISPATCH_TASK(D_801FDDC0, 2, g_Self);
 }
 
-MATCH static void func_801F7BE0(void) {
+/* func_801F7BE0 */
+MATCH static void Scene_BurstRingsStartAtLead(void) {
     Scena07BurstBuffer* buffer;
 
     SELF(Actor)->pos.x.fixed = g_Game.members[0].pos.x.fixed;
@@ -346,7 +358,8 @@ MATCH static void func_801F7BE0(void) {
     SELF(Actor)->header.step++;
 }
 
-MATCH static void func_801F7C9C(void) {
+/* func_801F7C9C */
+MATCH static void Scene_TurnBurstLeft(void) {
     Scene_TurnBurst(-64);
 }
 
@@ -375,7 +388,8 @@ MATCH static void Scene_RunActorStep_801F7E24(void) {
     SYS_DISPATCH_TASK(D_801FDDD0, 2, g_Self);
 }
 
-MATCH static void func_801F7E68(void) {
+/* func_801F7E68 */
+MATCH static void Scene_TrailPrime(void) {
     u8 i;
 
     D_800E4C1E = 0xC0;
@@ -388,7 +402,8 @@ MATCH static void func_801F7E68(void) {
     SELF(Actor)->header.step++;
 }
 
-MATCH static void func_801F7EF8(void) {
+/* func_801F7EF8 */
+MATCH static void Scene_TrailGlideStep(void) {
     Trail_Update(SCENA07_TRAIL);
     Trail_Draw(SCENA07_TRAIL);
     SELF(Actor)->pos.x.fixed += SELF(Actor)->vel.x;

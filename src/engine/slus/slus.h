@@ -1083,7 +1083,8 @@ extern void                       func_8015A170(void);
 extern void                       func_8015A9A4(void);
 s8                                func_8015AD00(PanelSortItem* sort_list);
 void                              func_8015B2AC(s16* out, s32* in);
-s32                               func_8015B83C(u8** cursor);
+/* func_8015B83C */
+s32                               Game_IsGeneFound(u8** cursor);
 void                              func_80163698(void);
 u8*                               func_801642F4(u8* dest, const u8* src, u32 count);
 extern void                       func_80167428(void);

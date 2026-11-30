@@ -579,7 +579,8 @@ MATCH static void Area_ClearScriptVar1Pair3(void) {
 
 /* Steps the scene event the party leader's answer picks: the cell table row the leader's facing and
  * cell select chooses the branch, the party cells build the scene run and the actor step follows. */
-MATCH static void func_801F4414(void) {
+/* func_801F4414 */
+MATCH static void Area_ZombieDragonPlaceScene(void) {
     u8  facing;
     u8  index;
     u8  i;
@@ -700,7 +701,8 @@ MATCH static void Area_PlaceActor_801F4998(void) {
     AREA_PLACE_ACTOR(D_801F63A0);
 }
 
-MATCH s32 func_801F4A18(void) {
+/* func_801F4A18 */
+MATCH s32 Area_PickScriptByFlags(void) {
     if (SYS_TestFlag(g_SceneEventFlags, 30)) {
         g_CurrentActor->unk_77 = 0x12;
     } else if (SYS_TestFlag(g_SceneEventFlags, 31)) {
@@ -709,7 +711,8 @@ MATCH s32 func_801F4A18(void) {
     g_CurrentActor->unk_7E = 0xFFFE;
 }
 
-MATCH static void func_801F4A98(void) {
+/* func_801F4A98 */
+MATCH static void Area_SetFlagForSlot5Leader(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     if (g_CharSlot[g_Game.members[0].chr.character_id] == 5) {
         SYS_SetFlag(g_SceneEventFlags, 48U);
@@ -866,7 +869,8 @@ MATCH static u8 Area_TestCellFacing(s32 x, s32 y) {
     return 1;
 }
 
-MATCH void func_801F50F0(void) {
+/* func_801F50F0 */
+MATCH void Area_ZombieDragonPlaceEvent(void) {
     SceneSampleTrack* track;
     u8                i;
     u8                index;

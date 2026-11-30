@@ -375,7 +375,7 @@ MATCH static void Area_LiftBeamTurnMembers(void) {
             }
             if (g_Game.members[code].header.mode == 1) {
                 g_Game.members[code].facing = next;
-                func_8015C214(code, 2);
+                Actor_StartMemberFloorDamage(code, 2);
             }
         }
         i++;

@@ -5,7 +5,8 @@
 
 #include "shared/GFX_DrawProjectedDisc.h"
 
-MATCH void func_801F4BC0(FallingSpark* slot) {
+/* func_801F4BC0 */
+MATCH void Area_DeisDrawMote(FallingSpark* slot) {
     GFX_DRAW_PROJECTED_DISC(&slot->pos.vx, slot->header.shade, 0x18, 2);
 }
 
@@ -55,7 +56,7 @@ MATCH s32 Area_DeisStepMotes(void) {
         if (slot->header.active != 0) {
             D_801F5FBC[slot->header.type](slot);
             live = 1;
-            func_801F4BC0(slot);
+            Area_DeisDrawMote(slot);
         }
     }
     return live;

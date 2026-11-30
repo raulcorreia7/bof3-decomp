@@ -3,7 +3,7 @@
 
 static void func_801B8A9C(void);
 static bool func_801B8D18(void);
-static bool func_801B8C64(s32 pos_x, s32 pos_y, s16* distance_out, s32 probe_mode);
+static bool Party_CanClimbStep(s32 pos_x, s32 pos_y, s16* distance_out, s32 probe_mode);
 
 /* func_801B870C */
 /* Runs the cell walk sub-step the actor's unk_03 selects, then advances the animation. */
@@ -133,7 +133,7 @@ loop_top:
             index_copy = iter * 2 + 1;
             px         = &g_FacingStepOffsets[(index_copy & BYTE_MASK)].x;
             py         = &g_FacingStepY[(index_copy & BYTE_MASK) * 2];
-            if ((func_801B8C64(SELF(Actor)->pos.x.fixed + *px, SELF(Actor)->pos.y.fixed + *py, &vals[found], 1) & BYTE_MASK) != 0u) {
+            if ((Party_CanClimbStep(SELF(Actor)->pos.x.fixed + *px, SELF(Actor)->pos.y.fixed + *py, &vals[found], 1) & BYTE_MASK) != 0u) {
                 found++;
             }
             if (found == 2) {
@@ -151,7 +151,8 @@ loop_top:
     SELF(Actor)->direction = route;
 }
 
-MATCH static bool func_801B8C64(s32 pos_x, s32 pos_y, s16* distance_out, s32 probe_mode) {
+/* func_801B8C64 */
+MATCH static bool Party_CanClimbStep(s32 pos_x, s32 pos_y, s16* distance_out, s32 probe_mode) {
     s16 value;
 
     value         = Area_HeightReadStep(pos_x, pos_y, probe_mode & BYTE_MASK);

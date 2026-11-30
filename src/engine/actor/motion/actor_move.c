@@ -10,18 +10,22 @@ MATCH void Actor_Move(void) {
     COORD_INT(SELF(Actor)->pos.z) += SELF(Actor)->vel.z;
 }
 
-MATCH void func_801C57F4(void) {
-    SYS_DISPATCH_BYTE(D_801CD568, D_80143F49);
+/* func_801C57F4 */
+MATCH void Actor_RunScrollMode(void) {
+    SYS_DISPATCH_BYTE(g_AreaScrollModeHandlers, D_80143F49);
 }
 
-MATCH void func_801C5830(void) {
+/* func_801C5830 */
+MATCH void Actor_ScrollModeIdle(void) {
 }
 
-MATCH void func_801C5838(void) {
-    SYS_DISPATCH_BYTE(D_801CD570, D_80143F4A);
+/* func_801C5838 */
+MATCH void Actor_RunScrollStep(void) {
+    SYS_DISPATCH_BYTE(g_AreaScrollStepHandlers, D_80143F4A);
 }
 
-MATCH void func_801C5874(void) {
+/* func_801C5874 */
+MATCH void Actor_ScrollScriptStep(void) {
     u8*           base;
     s32*          px;
     s32*          py;
@@ -101,7 +105,8 @@ tail:
     D_80143F4A = 0;
 }
 
-MATCH void func_801C5BB8(void) {
+/* func_801C5BB8 */
+MATCH void Actor_ScrollStepPan(void) {
     u8*  flags;
     s32* value;
 
@@ -113,7 +118,7 @@ MATCH void func_801C5BB8(void) {
         D_80143FC3 = 0;
         D_80143F4A = 0;
         *flags &= 0xBF;
-        func_801C5874();
+        Actor_ScrollScriptStep();
     } else {
         value = &g_PartyPos.z.fixed;
         *value += D_80143F5C;
@@ -121,7 +126,8 @@ MATCH void func_801C5BB8(void) {
     }
 }
 
-MATCH void func_801C5C7C(void) {
+/* func_801C5C7C */
+MATCH void Actor_ScrollStepWaitMessage(void) {
     u8* flags;
 
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -131,7 +137,8 @@ MATCH void func_801C5C7C(void) {
     }
 }
 
-MATCH void func_801C5CB4(void) {
+/* func_801C5CB4 */
+MATCH void Actor_ScrollStepRamp(void) {
     u8* addr;
     u8  val;
 
@@ -152,7 +159,8 @@ MATCH void func_801C5CB4(void) {
     }
 }
 
-MATCH void func_801C5D68(void) {
+/* func_801C5D68 */
+MATCH void Actor_ScrollStepCount(void) {
     s16 value;
     u8* counter;
 

@@ -212,7 +212,8 @@ MATCH static void Scene_DarkenRun(void) {
     Scene_DrawDarkenLayer();
 }
 
-MATCH static void func_801F7920(void) {
+/* func_801F7920 */
+MATCH static void Scene_TintFadeOutStep(void) {
     Actor* work;
     u8*    counter;
 
@@ -417,7 +418,7 @@ MATCH static void Scene_RunActorMode_801F8488(void) {
     SYS_DISPATCH_TASK(D_801FE5B0, 1, g_Self);
 }
 
-/* The statements of func_801F84CC and func_801F87F8, byte-identical twins: set +0x29 of every party battler row to 3, clear the three tint bytes of the current work and move it to step 1. */
+/* The statements of Scene_PartySetup and func_801F87F8, byte-identical twins: set +0x29 of every party battler row to 3, clear the three tint bytes of the current work and move it to step 1. */
 #define SCENA15_PARTY_SETUP()           \
     work = g_Self;                      \
     for (i = 0; i < g_PartySize; i++) { \
@@ -429,14 +430,16 @@ MATCH static void Scene_RunActorMode_801F8488(void) {
     work->tint.bytes.rgb.r   = 0;       \
     SELF(Actor)->header.mode = 1
 
-MATCH static void func_801F84CC(void) {
+/* func_801F84CC */
+MATCH static void Scene_PartySetup(void) {
     Actor* work;
     u8     i;
 
     SCENA15_PARTY_SETUP();
 }
 
-MATCH static void func_801F8548(void) {
+/* func_801F8548 */
+MATCH static void Scene_TintFadeInStep(void) {
     Actor* work;
     u8*    counter;
 

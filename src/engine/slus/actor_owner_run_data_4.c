@@ -30,7 +30,7 @@ const ScriptOpCallback g_AreaScriptTests[21] = {
     (ScriptOpCallback)Game_HasVitalItem,
     (ScriptOpCallback)Game_IsScenarioAtMost,
     (ScriptOpCallback)Game_HasPartyFlag,
-    (ScriptOpCallback)func_8015B83C,
+    (ScriptOpCallback)Game_IsGeneFound,
     (ScriptOpCallback)Game_ScriptVarSet,
     (ScriptOpCallback)Game_ScriptVarIsEqual,
     (ScriptOpCallback)Game_ScriptVarInc,

@@ -147,8 +147,9 @@ MATCH static void Effect_StartPlaying_801EF728(void) {
     BATTLE_RAISE_EFFECT_PLAYING();
 }
 
+/* BMagic_SkillStrikeGrowUpdate_801EF75C */
 /* func_801EF75C */
-MATCH void func_801EF75C(void) {
+MATCH void BMagic_SkillStrikeGrowUpdate_801EF75C(void) {
     StepHandlers4 handlers;
 
     handlers = D_801EEC30;

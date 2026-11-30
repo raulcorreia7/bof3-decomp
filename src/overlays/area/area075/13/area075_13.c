@@ -126,7 +126,8 @@ MATCH static void Area_MarkActorSlot_801F321C(void) {
     D_801F58D0 = g_CurrentActor - g_Actors;
 }
 
-MATCH static void func_801F3268(void) {
+/* func_801F3268 */
+MATCH static void Area_ShowSlotEffects(void) {
     g_SpawnedActors[D_801F58CE[0]].header.mode = 2;
     g_SpawnedActors[D_801F58CE[1]].header.mode = 2;
 }
@@ -138,7 +139,8 @@ MATCH static void func_801F32C8(void) {
     D_80146B81 = 4;
 }
 
-MATCH static void func_801F32FC(void) {
+/* func_801F32FC */
+MATCH static void Area_SpawnFiveActors(void) {
     Actor* actor;
     Actor* saved;
     Actor* work;
@@ -261,7 +263,8 @@ MATCH static void Area_AnswerForemanReady(void) {
 
 /* The area's scene event: the cutscene steps that arm the window effect and the
  * music, hand the script request to the two actors and give the field back. */
-MATCH void func_801F37EC(void) {
+/* func_801F37EC */
+MATCH void Area_PressesEvent(void) {
     switch (g_SceneEventStep) {
         case 0:
             UI_ModeSet(UI_MODE_FADE_OUT);
@@ -488,7 +491,8 @@ MATCH static void Area_ContestRunPhase(void) {
 MATCH static void Area_DoNothing(void) {
 }
 
-MATCH static void func_801F40CC(void) {
+/* func_801F40CC */
+MATCH static void Area_DealPhase(void) {
     u8* state;
     u8  index;
     u8  step;

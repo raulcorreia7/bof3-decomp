@@ -26,7 +26,8 @@
 #include "engine/camera/camera.h"
 
 volatile u8* func_800AC754(u8 entry_id);
-void         func_8015C214(s32 slot, u8 value);
+/* func_8015C214 */
+void         Actor_StartMemberFloorDamage(s32 slot, u8 value);
 /* formats a game-text buffer; PsyQ declares sprintf on char, the game keeps its text as u8 */
 #define TEXT_Format(dest, fmt, args...) sprintf((char*)(dest), (char*)(fmt), ##args)
 #define TEXT_FormatLiteral(dest, fmt)   sprintf((char*)(dest), (char*)(fmt))
