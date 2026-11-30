@@ -167,7 +167,7 @@ MATCH bool Area_TestViewInput(void) {
 
 /* func_801F53D4 */
 MATCH void Area_RunMode_801F53D4(void) {
-    SYS_DISPATCH_BYTE(D_801F6B18, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaMode2Routines, SELF(Actor)->header.mode);
 }
 
 /* kept: area121/14 func_801F595C holds the same torch gauge body; the two

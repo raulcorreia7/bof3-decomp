@@ -29,6 +29,8 @@ Scene_TestStepTrigger = { addr = 0x801FC818, type = "func", source = "Entry_08 o
 Scene_ClearParty = { addr = 0x801FC8FC, type = "func", source = "Resets the party to Whelp: streams the Whelp EMI family, sets the field and battle orders to 0xFF and g_Game.party_size to 0, sets the low three bits of the menu flags and joins CHAR_ID_WHELP with Party_MemberJoin." }
 g_SceneActorModeRoutines = { addr = 0x801FC980, source = "table Scene_RunActorMode dispatches by its mode, step or sub-step index" }
 g_SceneActorStepRoutines = { addr = 0x801FC988, source = "table Scene_RunActorStep dispatches by its mode, step or sub-step index" }
+g_SceneActorStep2Routines = { addr = 0x801FC99C, source = "routine table dispatched by Scene_RunActorStep_801F7440 (Step byte); numbered by address among the image's tables of that name" }
+g_SceneActorStep3Routines = { addr = 0x801FC9AC, source = "routine table dispatched by Scene_RunActorStep_801F7A18 (Step byte); numbered by address among the image's tables of that name" }
 g_SceneFrameRoutines = { addr = 0x801FCA10, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateRoutines = { addr = 0x801FCA1C, source = "table of Scene_ModeRun" }
 s_SceneActorDispatch = { addr = 0x801FCA84, source = "scenario actor dispatch table" }

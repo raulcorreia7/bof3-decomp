@@ -7,10 +7,12 @@
 #include "overlays/area/worlds/world02.h"
 #include "sys/scratchpad.h"
 
+/* g_AreaStepRoutines */
 /* D_801F3930 */
 extern u8 g_AreaStepRoutines[];
 extern u8 D_801F3944[];
-extern u8 D_801F3948[];
+/* D_801F3948 */
+extern u8 g_AreaStep2Routines[];
 /* The countdowns the cell byte pair selects. */
 extern u8 D_801F395C[];
 

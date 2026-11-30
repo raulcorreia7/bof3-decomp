@@ -122,7 +122,7 @@ MATCH s32 func_801F3194(void) {
 
 /* func_801F3264 */
 MATCH void Area_RunStep_801F3264(void) {
-    SYS_DISPATCH_BYTE(D_801F3948, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaStep2Routines, SELF(Actor)->header.step);
 }
 
 MATCH void func_801F32A8(void) {

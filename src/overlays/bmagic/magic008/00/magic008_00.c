@@ -8,7 +8,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 MATCH void BMagic_SkillStrikeGrowUpdate(void) {
     StepRoutines4 handlers;
 
-    handlers = D_801EEC04;
+    handlers = g_BMagicSkillStrikeGrowStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
 }
 
@@ -53,7 +53,7 @@ MATCH void func_801EEF6C(void) {
 MATCH void BMagic_SkillStrikeGlowUpdate(void) {
     StepRoutines3 handlers;
 
-    handlers = D_801EEC14;
+    handlers = g_BMagicSkillStrikeGlowStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
 }
 
@@ -101,7 +101,7 @@ MATCH void BMagic_SkillStrikeGlowEnd(void) {
 MATCH void BMagic_SkillStrikeDashUpdate(void) {
     StepRoutines4 handlers;
 
-    handlers = D_801EEC20;
+    handlers = g_BMagicSkillStrikeDashStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
 }
 
@@ -330,7 +330,7 @@ MATCH u32 BMagic_SkillStrikeFollowUp(void) {
 MATCH void BMagic_SkillStrikeGrowRun(void) {
     StepRoutines6 handlers;
 
-    handlers = D_801EEC58;
+    handlers = g_BMagicSkillStrikeGrowStep2Routines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();
@@ -409,7 +409,7 @@ MATCH void Effect_End(void) {
 MATCH void BMagic_SkillStrikeGlowRun(void) {
     StepRoutines5 handlers;
 
-    handlers = D_801EEC70;
+    handlers = g_BMagicSkillStrikeGlowStep2Routines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();
@@ -564,7 +564,7 @@ MATCH void BMagic_SkillStrikeEffectEnd(void) {
 MATCH void BMagic_SkillStrikeDashRun(void) {
     StepRoutines6 handlers;
 
-    handlers = D_801EEC94;
+    handlers = g_BMagicSkillStrikeDashStep2Routines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();

@@ -44,6 +44,11 @@ Party_JoinNinaYoung = { addr = 0x801FCEDC, type = "func", source = "Adds Nina Yo
 Scene_RemoveNina = { addr = 0x801FCEFC, type = "func", source = "Removes character 1 (CHAR_ID_NINA_YOUNG) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
 g_SceneEntityDispatch = { addr = 0x801FCF24, source = "scenario entity dispatch table" }
 g_SceneActorModeRoutines = { addr = 0x801FCF50, source = "table Scene_RunActorMode dispatches by its mode, step or sub-step index" }
+g_SceneActorMode2Routines = { addr = 0x801FCF70, source = "routine table dispatched by Scene_RunActorMode_801F7A9C (Mode byte); numbered by address among the image's tables of that name" }
+g_SceneActorMode3Routines = { addr = 0x801FCF88, source = "routine table dispatched by Scene_RunActorMode_801F7DF0 (Mode byte); numbered by address among the image's tables of that name" }
+g_SceneActorMode4Routines = { addr = 0x801FCF94, source = "routine table dispatched by Scene_RunActorMode_801F82E4 (Mode byte); numbered by address among the image's tables of that name" }
+g_SceneActorMode5Routines = { addr = 0x801FCFA0, source = "routine table dispatched by Scene_RunActorMode_801F844C (Mode byte); numbered by address among the image's tables of that name" }
+g_SceneActorMode6Routines = { addr = 0x801FCFAC, source = "routine table dispatched by Scene_RunActorMode_801F85FC (Mode byte); numbered by address among the image's tables of that name" }
 g_SceneFrameRoutines = { addr = 0x801FCFD4, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateRoutines = { addr = 0x801FCFE0, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801FD00C, source = "scenario actor dispatch table" }

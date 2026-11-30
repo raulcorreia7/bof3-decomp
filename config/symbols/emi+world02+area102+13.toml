@@ -6,3 +6,4 @@ Area_RunStep_801F3264 = { addr = 0x801F3264, type = "func", source = "dispatch t
 Area_TickTaskTimer_801F3388 = { addr = 0x801F3388, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_DrawTimedStep = { addr = 0x801F3408, type = "func", source = "AREA_TIMED_DRAW_STEP macro" }
 g_AreaStepRoutines = { addr = 0x801F3930, source = "same reads as g_AreaStepRoutines in emi/world01/area042/13" }
+g_AreaStep2Routines = { addr = 0x801F3948, source = "routine table dispatched by Area_RunStep_801F3264 (Step byte); numbered by address among the image's tables of that name" }

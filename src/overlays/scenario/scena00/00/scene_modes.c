@@ -250,7 +250,7 @@ MATCH void Scene_RunActorStep_801F7440(void) {
     SceneEffect* work;
 
     work = SELF(SceneEffect);
-    D_801FC99C[work->step]();
+    g_SceneActorStep2Routines[work->step]();
 }
 
 MATCH void func_801F7484(void) {
@@ -405,7 +405,7 @@ MATCH void Scene_RunActorStep_801F7A18(void) {
     SceneEffect* work;
 
     work = SELF(SceneEffect);
-    D_801FC9AC[work->step]();
+    g_SceneActorStep3Routines[work->step]();
 }
 
 MATCH void func_801F7A5C(void) {

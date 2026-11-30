@@ -170,7 +170,7 @@ MATCH void func_801F3434(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2
 
 /* func_801F37B0 */
 MATCH void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(D_801F4D80, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaStepRoutines, SELF(Actor)->header.step);
 }
 
 MATCH void func_801F37F4(void) {
@@ -266,7 +266,7 @@ MATCH void func_801F3AE4(u16 angle, s32 pos, s32 variant) {
 
 /* func_801F3D60 */
 MATCH void Area_RunStep_801F3D60(void) {
-    SYS_DISPATCH_BYTE(D_801F4E54, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaStep2Routines, SELF(Actor)->header.step);
 }
 
 MATCH void func_801F3DA4(void) {

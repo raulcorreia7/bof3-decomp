@@ -18,11 +18,15 @@ extern u8       D_801F5724[];
 /* The state handler tables the dispatchers index. */
 /* D_801F5744 */
 extern Callback g_AreaModeRoutines[];
-extern Callback D_801F57A4[];
+/* D_801F57A4 */
+extern Callback g_AreaMode2Routines[];
 extern s32      D_801F5818;
-extern Callback D_801F581C[];
-extern Callback D_801F5828[];
-extern Callback D_801F5838[];
+/* D_801F581C */
+extern Callback g_AreaMode3Routines[];
+/* D_801F5828 */
+extern Callback g_AreaMode4Routines[];
+/* D_801F5838 */
+extern Callback g_AreaMode5Routines[];
 extern s32      D_801F5848[];
 extern s32      D_801F5858[];
 

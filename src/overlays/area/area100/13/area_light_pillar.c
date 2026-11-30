@@ -92,7 +92,7 @@ MATCH void func_801F3C2C(void) {
 
 /* func_801F3C98 */
 MATCH void Area_RunMode_801F3C98(void) {
-    SYS_DISPATCH_BYTE(D_801F4F68, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaMode2Routines, SELF(Actor)->header.mode);
 }
 
 #include "overlays/area/shared/Actor_SnapToGround.h"

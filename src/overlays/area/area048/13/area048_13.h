@@ -23,9 +23,11 @@ extern s8  D_801F4E34[][2][2];
 
 void func_801F3AE4(u16 angle, s32 pos, s32 variant);
 
-extern u8 D_801F4D80[];
+/* D_801F4D80 */
+extern u8 g_AreaStepRoutines[];
 
-extern u8 D_801F4E54[];
+/* D_801F4E54 */
+extern u8 g_AreaStep2Routines[];
 extern u8 D_801F4E6C[];
 extern u8 D_801F4E70[];
 extern u8 D_801F4E74[];

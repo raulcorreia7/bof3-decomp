@@ -50,6 +50,8 @@ Area_UpdateTurn = { addr = 0x801F5FF8, type = "func", source = "Runs one frame o
 g_AreaModeRoutines = { addr = 0x801F67D8, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }
 g_AreaStepRoutines = { addr = 0x801F67E0, source = "table of Area_RunStep" }
 g_AreaSubStepRoutines = { addr = 0x801F67F0, source = "table of Area_RunSubStep" }
+g_AreaMode2Routines = { addr = 0x801F6870, source = "routine table dispatched by Area_RunMode_801F418C (Mode byte); numbered by address among the image's tables of that name" }
 g_FlockVelocity = { addr = 0x801F687C, source = "Velocity per facing of the world map flock (x, y), read by Actor_StartFlying." }
 g_FlockScript = { addr = 0x801F688C, source = "Script and script slot per facing of the world map flock, two bytes each; read by Actor_StartFlying." }
+g_AreaMode3Routines = { addr = 0x801F6894, source = "routine table dispatched by Area_RunMode_801F45E0 (Mode byte); numbered by address among the image's tables of that name" }
 g_AreaStepGaugeRoutines = { addr = 0x801F689C, source = "table Area_RunStepGauge dispatches by its mode, step or sub-step index" }

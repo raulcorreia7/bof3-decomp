@@ -32,6 +32,8 @@ WorldMap_UpdateClouds = { addr = 0x801F4768, type = "func", source = "Drifts the
 g_AreaModeRoutines = { addr = 0x801F4F5C, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }
 g_AreaStepRoutines = { addr = 0x801F4F64, source = "table of Area_RunStep" }
 g_AreaSubStepRoutines = { addr = 0x801F4F74, source = "table of Area_RunSubStep" }
+g_AreaMode2Routines = { addr = 0x801F4FF4, source = "routine table dispatched by Area_RunMode_801F4178 (Mode byte); numbered by address among the image's tables of that name" }
 g_FlockVelocity = { addr = 0x801F5000, source = "Velocity per facing of the world map flock (x, y), read by Actor_StartFlying." }
 g_FlockScript = { addr = 0x801F5010, source = "Script and script slot per facing of the world map flock, two bytes each; read by Actor_StartFlying." }
+g_AreaMode3Routines = { addr = 0x801F5018, source = "routine table dispatched by Area_RunMode_801F45CC (Mode byte); numbered by address among the image's tables of that name" }
 g_WorldMapCloudTexture = { addr = 0x801F5020, source = "Texture window of the cloud layer per layer width: u origins, v origins, then cell sizes, 4 bytes each; read by WorldMap_UpdateClouds." }

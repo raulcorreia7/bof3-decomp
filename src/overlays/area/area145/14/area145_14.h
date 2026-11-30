@@ -9,10 +9,13 @@
 /* The scratchpad work pointer; the dispatch entry bytes select a handler. */
 
 /* The state handler tables the dispatchers index. */
+/* g_AreaModeRoutines */
 /* D_801F5434 */
 extern u8                  g_AreaModeRoutines[];
-extern Callback            D_801F5454[];
-extern Callback            D_801F545C[];
+/* D_801F5454 */
+extern Callback            g_AreaMode2Routines[];
+/* D_801F545C */
+extern Callback            g_AreaMode3Routines[];
 /* D_801F5C94 */
 extern Callback            g_AreaSubStepRoutines[];
 /* D_801F5C9C */

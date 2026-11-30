@@ -10,5 +10,7 @@ Area_FindFreeEffectRow = { addr = 0x801F3800, type = "func", source = "first wor
 Area_ClearEffectRows = { addr = 0x801F385C, type = "func", source = "clears the in-use byte of each of the 32 work rows" }
 Area_JunkBoatDisableSceneMode = { addr = 0x801F3CA0, type = "func", source = "area132 routine; role read from the body, the PC port routine at the same address agrees" }
 g_AreaModeRoutines = { addr = 0x801F3DD8, source = "same reads as g_AreaModeRoutines in emi/world01/area042/13" }
+g_AreaMode2Routines = { addr = 0x801F3DE4, source = "routine table dispatched by Area_RunMode_801F2DB0 (Mode byte); numbered by address among the image's tables of that name" }
 g_AreaStepRoutines = { addr = 0x801F3DEC, source = "table Area_RunStep dispatches by its mode, step or sub-step index" }
+g_AreaMode3Routines = { addr = 0x801F3E00, source = "routine table dispatched by Area_RunMode_801F307C (Mode byte); numbered by address among the image's tables of that name" }
 D_801F4A88 = { addr = 0x801F4A88, source = "func_801F3800 and func_801F385C use this work-slot pointer" }

@@ -207,7 +207,7 @@ MATCH void func_801F77B4(Scena08Billboard* sprite) {
 
 /* func_801F7928 */
 MATCH void Scene_RunActorMode_801F7928(void) {
-    SYS_DISPATCH_TASK(D_801FE8D0, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneActorMode2Routines, 1, g_Self);
 }
 
 /* func_801F796C */
@@ -746,7 +746,7 @@ MATCH void Scene_SparkStepFly(FallingSpark* spark) {
 
 /* func_801F95D4 */
 MATCH void Scene_RunActorMode_801F95D4(void) {
-    SYS_DISPATCH_TASK(D_801FE908, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneActorMode3Routines, 1, g_Self);
 }
 
 MATCH void func_801F9618(void) {
@@ -802,7 +802,7 @@ MATCH void func_801F9688(void) {
 
 /* func_801F986C */
 MATCH void Scene_RunActorMode_801F986C(void) {
-    SYS_DISPATCH_TASK(D_801FE910, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneActorMode4Routines, 1, g_Self);
 }
 
 /* Stores 60 in timer and increments mode of the current task. */
@@ -922,7 +922,7 @@ MATCH void func_801F9D30(void) {
 
 /* func_801F9DBC */
 MATCH void Scene_RunActorMode_801F9DBC(void) {
-    SYS_DISPATCH_TASK(D_801FE938, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneActorMode5Routines, 1, g_Self);
 }
 
 MATCH void func_801F9E00(void) {

@@ -29,6 +29,9 @@ Effect_End_801EFAD4 = { addr = 0x801EFAD4, type = "func", source = "same body as
 BMagic_RunStep = { addr = 0x801EFAF4, type = "func", source = "Runs the battle magic effect step with the script table set for the overlay." }
 Effect_StepWhileTickUnderTwo = { addr = 0x801EFBA8, type = "func", source = "Advances header.step (byte 0x02) while the ticker (byte 0x0B) of g_BattleEffectBattler is under 2 in magic004 (ThundrStrike)." }
 BMagic_ThundrStrikePlaceAtActor = { addr = 0x801EFBEC, type = "func", source = "ThundrStrike effect routine: fx start. Role read from the body, with the port's routine at the same address as evidence." }
+g_BMagicThundrStrikeTintStepRoutines = { addr = 0x801EFE10, source = "routine table dispatched by BMagic_ThundrStrikeTint (Step byte); numbered by address among the image's tables of that name" }
+g_BMagicThundrStrikeTintStep2Routines = { addr = 0x801EFE11, source = "routine table dispatched by BMagic_ThundrStrikeTint (Step byte); numbered by address among the image's tables of that name" }
+g_BMagicThundrStrikeTintStep3Routines = { addr = 0x801EFE12, source = "routine table dispatched by BMagic_ThundrStrikeTint (Step byte); numbered by address among the image's tables of that name" }
 g_BMagicThundrStrikePlaceAtActorStepRoutines = { addr = 0x801EFE34, source = "routine table dispatched by BMagic_ThundrStrikePlaceAtActor (Step byte)" }
 g_BMagicThundrStrikeHitStepRoutines = { addr = 0x801EFE40, source = "routine table dispatched by BMagic_ThundrStrikeHit (Step byte)" }
 g_BMagicEffectModeRoutines = { addr = 0x801EFE58, source = "Handlers of magic004 (ThundrStrike), run by header.mode (byte 0x01)." }

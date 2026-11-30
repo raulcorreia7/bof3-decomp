@@ -4,7 +4,7 @@
 
 /* func_801F41B0 */
 MATCH void Area_RunMode_801F41B0(void) {
-    SYS_DISPATCH_BYTE(D_801F5320, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaMode2Routines, SELF(Actor)->header.mode);
 }
 
 #include "overlays/area/shared/Actor_SpawnFlock.h"

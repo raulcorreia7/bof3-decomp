@@ -5,7 +5,7 @@
 
 /* func_801F418C */
 MATCH void Area_RunMode_801F418C(void) {
-    SYS_DISPATCH_BYTE(D_801F6870, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaMode2Routines, SELF(Actor)->header.mode);
 }
 
 #include "overlays/area/shared/Actor_SpawnFlock.h"
@@ -16,7 +16,7 @@ MATCH void Area_RunMode_801F418C(void) {
 
 /* func_801F45E0 */
 MATCH void Area_RunMode_801F45E0(void) {
-    SYS_DISPATCH_BYTE(D_801F6894, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaMode3Routines, SELF(Actor)->header.mode);
 }
 
 #include "overlays/area/shared/Area_StartCellActor.h"

@@ -7,13 +7,16 @@
 #include "sys/actor.h"
 #include "overlays/area/worlds/world03.h"
 
+/* g_AreaModeRoutines */
 /* D_801F3DD8 */
 extern u8       g_AreaModeRoutines[];
-extern Callback D_801F3DE4[];
+/* D_801F3DE4 */
+extern Callback g_AreaMode2Routines[];
 /* D_801F3DEC */
 extern Callback g_AreaStepRoutines[];
 extern Callback D_801F3DF8[];
-extern Callback D_801F3E00[];
+/* D_801F3E00 */
+extern Callback g_AreaMode3Routines[];
 extern u8*      D_801F4A88;
 
 /* The spawn slot's draw and step; the update passes the slot it advances. */

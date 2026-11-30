@@ -18,6 +18,7 @@ extern Callback       g_AreaCellCodeStepRoutines[];
 extern u8             D_801F534C[];
 extern u8             D_801F5354[];
 extern WorldMapMarker D_801F53CC[6];
+/* g_AreaModeRoutines */
 /* D_801F53E4 */
 extern u8             g_AreaModeRoutines[];
 

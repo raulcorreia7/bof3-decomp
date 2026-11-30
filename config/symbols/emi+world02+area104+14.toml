@@ -42,3 +42,4 @@ Area_UpdateTurn = { addr = 0x801F5AB4, type = "func", source = "Runs one frame o
 g_AreaModeRoutines = { addr = 0x801F6A78, source = "same reads as g_AreaModeRoutines in emi/world01/area042/13" }
 g_AreaStepRoutines = { addr = 0x801F6A80, source = "table of Area_RunStep" }
 g_AreaSubStepRoutines = { addr = 0x801F6A90, source = "table of Area_RunSubStep" }
+g_AreaMode2Routines = { addr = 0x801F6B18, source = "routine table dispatched by Area_RunMode_801F53D4 (Mode byte); numbered by address among the image's tables of that name" }

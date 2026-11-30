@@ -25,9 +25,12 @@ extern u32      D_801F6C00;
 /* D_801FE57C */
 /* D_801FE590 */
 extern Callback g_SceneActorModeRoutines[];
-extern Callback D_801FE5A0[];
-extern Callback D_801FE5B0[];
-extern Callback D_801FE5C0[];
+/* D_801FE5A0 */
+extern Callback g_SceneActorMode2Routines[];
+/* D_801FE5B0 */
+extern Callback g_SceneActorMode3Routines[];
+/* D_801FE5C0 */
+extern Callback g_SceneActorMode4Routines[];
 extern s32      D_801FE740;
 
 /* One textured cell of the scene's sprite sheet. */
@@ -59,7 +62,8 @@ void            func_801F81D8(s16 x, s16 y);
 void            func_801F9500(WorldPos* pos, s32* vx);
 void            func_801F97CC(WorldPos* pos, s32* arg);
 void            func_801F9A20(WorldPos* pos, s32* vx);
-extern Callback D_801FE5CC[];
+/* D_801FE5CC */
+extern Callback g_SceneActorMode5Routines[];
 /* D_801FE66C */
 extern Callback g_SceneFrameRoutines[];
 /* D_801FE678 */

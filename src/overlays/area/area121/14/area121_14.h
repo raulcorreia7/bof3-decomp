@@ -29,8 +29,10 @@ extern WorldMapMarker D_801F6858[6];
 
 /* The two 2-byte cells of the torch gauge bar texture. */
 extern TorchGaugeCells D_801F2C04;
-extern Callback        D_801F6870[];
-extern Callback        D_801F6894[];
+/* D_801F6870 */
+extern Callback        g_AreaMode2Routines[];
+/* D_801F6894 */
+extern Callback        g_AreaMode3Routines[];
 /* D_801F689C */
 extern Callback        g_AreaStepGaugeRoutines[];
 
