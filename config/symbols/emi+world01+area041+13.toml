@@ -19,7 +19,7 @@ Area_ToppleDrawFallen = { addr = 0x801F3704, type = "func", source = "six floor 
 Area_ToppleDrawTilted = { addr = 0x801F387C, type = "func", source = "one tilted slab" }
 Area_AnswerSetupParty = { addr = 0x801F3A48, type = "func", source = "choice picks Scene_SetupParty variant" }
 Area_AnswerSetupParty_801F3AA0 = { addr = 0x801F3AA0, type = "func", source = "choice picks Scene_SetupParty variant" }
-UI_MessageClearRequest = { addr = 0x801F3B08, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 0 and g_SceneEventSelection to AREA_RESET_VARIANT." }
+UI_MessageClearRequest = { addr = 0x801F3B08, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 0 and g_SceneEventSelection to AREA_RESET_SELECTION." }
 Area_AnswerTradeItems = { addr = 0x801F3BCC, type = "func", source = "removes four items on the first answer" }
 Area_AnswerMasterSubStep3 = { addr = 0x801F3CD4, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterSubStep5 = { addr = 0x801F3D04, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }

@@ -19,7 +19,7 @@ Area_AnswerMasterSubStep5 = { addr = 0x801F3A14, type = "func", source = "Area b
 Area_AnswerMasterFarewell = { addr = 0x801F3A44, type = "func", source = "Answer callback: when the menu selection is armed shows MSG_AREA143_MASTER_FAREWELL and arms the master panel step, else clears the request." }
 Area_AnswerMasterFarewell_801F3A88 = { addr = 0x801F3A88, type = "func", source = "Second copy of the answer callback for MSG_AREA143_MASTER_FAREWELL." }
 UI_MessageAnswerSelect = { addr = 0x801F3ACC, type = "func", source = "Sets g_UIMessageRequest to 0x4A when g_UIMessageChoice is nonzero, otherwise to 0x49." }
-UI_MessageClearRequest = { addr = 0x801F3B8C, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 0 and g_SceneEventSelection to AREA_RESET_VARIANT." }
+UI_MessageClearRequest = { addr = 0x801F3B8C, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 0 and g_SceneEventSelection to AREA_RESET_SELECTION." }
 UI_MessageClear = { addr = 0x801F3BCC, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 5 and g_SceneEventSelection to 0xFF." }
 Area_EnterRelayPointPortal = { addr = 0x801F3C10, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Actor_RunAreaStep = { addr = 0x801F3C40, type = "func", source = "Clears the work byte 0x48 and frees the palette fade target of the current g_Self." }

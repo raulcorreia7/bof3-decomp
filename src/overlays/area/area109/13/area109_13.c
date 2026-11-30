@@ -15,7 +15,7 @@ MATCH void func_801F2C04(void) {
     step = SELF(Actor)->header.step;
     if (step != func_801F2D04()) {
         SELF(Actor)->header.step      = func_801F2D04();
-        height                        = g_AreaVariantHeights[SELF(Actor)->header.step];
+        height                        = g_AreaStepHeights[SELF(Actor)->header.step];
         COORD_INT(SELF(Actor)->pos.z) = height;
         shade                         = ((s16)height != -0x80) << 4;
         for (row = 3; row < 7; row++) {
@@ -24,7 +24,7 @@ MATCH void func_801F2C04(void) {
             }
         }
     }
-    g_AreaSceneMode = g_AreaVariantModes[SELF(Actor)->header.step];
+    g_AreaSceneMode = g_AreaStepModes[SELF(Actor)->header.step];
 }
 
 MATCH static s32 func_801F2D04(void) {

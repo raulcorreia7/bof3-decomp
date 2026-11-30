@@ -32,7 +32,7 @@ Area_ExpandQuadRun = { addr = 0x801F405C, type = "func", source = "grows the qua
 Area_AdvanceActorStepOp_801F4108 = { addr = 0x801F4108, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_DrawExpandQuad = { addr = 0x801F4160, type = "func", source = "draws a screen quad grown by the step" }
 Area_ChoiceSetStoryFlag = { addr = 0x801F4298, type = "func", source = "sets story flag 0x1E or 0x1F by the message answer" }
-UI_MessageClearRequest = { addr = 0x801F4320, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 0 and g_SceneEventSelection to AREA_RESET_VARIANT." }
+UI_MessageClearRequest = { addr = 0x801F4320, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 0 and g_SceneEventSelection to AREA_RESET_SELECTION." }
 UI_MessageClear = { addr = 0x801F4360, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 5 and g_SceneEventSelection to 0xFF." }
 Area_ClearScriptVar1Pair0 = { addr = 0x801F43A4, type = "func", source = "Clears bits 0 and 1 of script variable 1; port routine as evidence" }
 Area_ClearScriptVar1Pair1 = { addr = 0x801F43C0, type = "func", source = "Clears bits 2 and 3 of script variable 1; port routine as evidence" }

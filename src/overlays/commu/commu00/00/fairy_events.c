@@ -213,7 +213,7 @@ MATCH static s32 Fairy_StartCommu02Scene(u8* active_ui) {
 }
 
 /* func_801F14F8 */
-MATCH static s32 Fairy_StartCommu02SceneVariant1(u8* active_ui) {
+MATCH static s32 Fairy_StartCommu02SceneSetPayout(u8* active_ui) {
     FAIRY_VILLAGE_ACTIVE_UI = active_ui;
     g_SceneEventState.mode  = 0x17;
     Game_SetScriptActive();

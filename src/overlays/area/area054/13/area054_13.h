@@ -6,6 +6,6 @@
 
 #include "overlays/area/worlds/world01.h"
 
-#define AREA_SCRIPT_VARIANT 0xA
+#define AREA_SCRIPT_SELECTION 0xA
 
 #endif

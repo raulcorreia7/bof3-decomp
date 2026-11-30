@@ -14,7 +14,7 @@
 /* The game-overlay state bytes the cancel path resets. */
 
 /* The variant byte the cancel path stores in the game-overlay state. */
-#define AREA_RESET_VARIANT 0xFF
+#define AREA_RESET_SELECTION 0xFF
 extern s8 D_801F42E8[][2];
 
 /* The character work record the span step reads. */
