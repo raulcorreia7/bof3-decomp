@@ -84,7 +84,7 @@ MATCH void BMagic_BenedictionDrawHalo(void) {
     s16       y;
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 1, sizeof(DR_MODE));
     shade  = &D_1F800006;
     prim   = GFX_CURSOR(POLY_FT4);

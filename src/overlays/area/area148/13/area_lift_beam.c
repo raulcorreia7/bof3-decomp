@@ -377,7 +377,7 @@ MATCH void Area_LiftDrawBeam(void* first, void* second) {
     u16      radius2;
 
     if (g_AreaDrawFlags != 0 && SYS_TestFlag(g_SceneEventFlags, 0x6A) != 0) {
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), NULL);
         {
             Coord cell_x = {SELF(Actor)->unk_18};
             Coord cell_y = {SELF(Actor)->unk_1C};
@@ -406,7 +406,7 @@ MATCH void Area_LiftDrawBeam(void* first, void* second) {
         radius2 = scale[0] + (g_FrameCount & 1);
         func_801F4DF0(line->x1, line->y1, radius2, angle + ANGLE_270);
         Area_LiftDrawBeamBand(line->x0, line->y0, radius1, angle + ANGLE_90, line->x1, line->y1, radius2, angle + ANGLE_270);
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), NULL);
         {
             Coord cell_x = {SELF(Actor)->unk_18};
             Coord cell_y = {SELF(Actor)->unk_1C};

@@ -60,7 +60,7 @@ MATCH void Area_MainHallDrawBeamSegment(s32* first, s32* second) {
     u16      radius1;
     u16      radius2;
 
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), NULL);
     Area_CellAddPrim(SELF(Actor)->vel.x, SELF(Actor)->vel.y, 1, sizeof(DR_MODE));
     Camera_SetMatrix(&camera);
     line = GFX_CURSOR(LINE_F2);

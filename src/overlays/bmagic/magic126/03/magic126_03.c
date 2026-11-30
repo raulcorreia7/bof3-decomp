@@ -259,7 +259,7 @@ MATCH void BMagic_ShadowBreathDrawPillar(void) {
     g_ScratchPad.cells.halves[6] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[7] = SELF(PartyMember)->screen_y.value;
     tpage                        = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     prim = GFX_CURSOR(POLY_GT4);
     SetPolyGT4(prim);
@@ -532,7 +532,7 @@ MATCH void BMagic_DrawMote(void) {
     g_ScratchPad.cells.halves[2] = MAGIC126_MOTE->unk_06 * 6;
     g_ScratchPad.cells.halves[6] = MAGIC126_MOTE->unk_0C;
     g_ScratchPad.cells.halves[7] = MAGIC126_MOTE->unk_0E;
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
     Area_CellAddPrim(MAGIC126_MOTE->unk_10, MAGIC126_MOTE->unk_14, 2, sizeof(DR_MODE));
     prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);

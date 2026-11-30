@@ -3,7 +3,7 @@
 MATCH void Effect_DrawTexturedQuad(void) {
     POLY_FT4* prim;
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256), 0);
+    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256), NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->unk_09 << 1;
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->timer << 3;

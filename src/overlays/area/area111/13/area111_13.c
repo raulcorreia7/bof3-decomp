@@ -66,7 +66,7 @@ MATCH void Area_RingGrowDraw(void* position, s32 radius1, s32 radius2) {
 
     for (i = 0; i < 32; i++) {
         last = point;
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100), 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100), NULL);
         {
             Coord x = {last.vx};
             Coord y = {last.vy};
@@ -146,7 +146,7 @@ MATCH void Area_RelayPlatformDrawSlide(void) {
     long      depth;
     long      flag;
 
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), NULL);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0, sizeof(DR_MODE));
 
     prim = GFX_CURSOR(POLY_FT4);

@@ -485,7 +485,7 @@ MATCH void BMagic_AccessionDrawDome(void) {
             x                            = (g_ScratchPadVectors[3].vx << 9) + SELF(PartyMember)->pos.x.fixed;
             y                            = (g_ScratchPadVectors[3].vy << 9) + SELF(PartyMember)->pos.y.fixed;
             tpage                        = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
-            SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+            SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
             Area_CellAddPrim(x, y, 1, sizeof(DR_MODE));
             prim = GFX_CURSOR(POLY_F4);
             SetPolyF4(prim);
@@ -538,7 +538,7 @@ MATCH void BMagic_AccessionDrawFlare(void) {
         x                            = (g_ScratchPadVectors[3].vx << 9) + SELF(PartyMember)->pos.x.fixed;
         y                            = (g_ScratchPadVectors[3].vy << 9) + SELF(PartyMember)->pos.y.fixed;
         tpage                        = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
         Area_CellAddPrim(x, y, 1, sizeof(DR_MODE));
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
@@ -644,7 +644,7 @@ MATCH void BMagic_AccessionDrawRay(u8 azimuth, u8 polar) {
         x                         = (g_ScratchPadVectors[1].vx << 9) + SELF(PartyMember)->pos.x.fixed;
         y                         = (g_ScratchPadVectors[1].vy << 9) + SELF(PartyMember)->pos.y.fixed;
         tpage                     = getTPage(TPAGE_DEPTH_4BIT, SELF(PartyMember)->param.tick, 320, 256);
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, NULL);
         Area_CellAddPrim(x, y, 2, sizeof(DR_MODE));
         prim = GFX_CURSOR(LINE_F2);
         SetLineF2(prim);

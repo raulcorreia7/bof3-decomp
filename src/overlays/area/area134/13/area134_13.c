@@ -920,7 +920,7 @@ MATCH void Area_ZubloRingDrawSegment(s32* center, s32 radius, u16 angle, s32 off
 
     i = 0;
     do {
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 896, 256) & HALF_MASK, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 896, 256) & HALF_MASK, NULL);
         Area_CellAddPrim(center[0] + offset_x, center[1] + offset_y, 0, 0x18);
         packet = GFX_CURSOR(POLY_F3);
         SetPolyF3(packet);
