@@ -24,8 +24,6 @@ extern s32 g_BMagicMeteorStrikeFragmentRiseSpeeds[];
 
 /* D_801F0C78 */
 extern Callback g_BMagicMeteorStrikeFragmentStepRoutines[];
-/* func_801F01B8 */
-void            BMagic_MeteorStrikeDrawFragment(void);
 
 /* D_801F0C84 */
 extern Callback g_BMagicMeteorStrikeRingStepRoutines[];
@@ -45,7 +43,5 @@ extern StepHandlers3 D_801EEC04;
 extern MagicModule   g_BMagicModule;
 /* func_801EFD84 */
 void                 BMagic_MeteorStrikeSlotUpdate(void);
-/* func_801F07D4 */
-void                 BMagic_MeteorStrikeDrawRing(void);
 
 #endif

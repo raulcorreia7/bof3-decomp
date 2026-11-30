@@ -18,11 +18,4 @@ void Battle_StepRangeToward(s32, s32, s32, s32, s32);
 extern Callback    g_BMagicHypnotizeChildRoutines[];
 extern MagicModule g_BMagicModule;
 
-void func_801EF180(void);
-/* func_801EF2D4 */
-void BMagic_HypnotizeDrawRays(void);
-void func_801EF5C0(void);
-/* func_801EF6C0 */
-void BMagic_HypnotizeDrawQuads(void);
-
 #endif

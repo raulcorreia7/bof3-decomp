@@ -1,6 +1,11 @@
 /* magic169: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic169_03.h"
 
+static void BMagic_BenedictionDrawHalo(void);
+static void func_801EF860(void);
+static void BMagic_DrawRingQuads(void);
+static void BMagic_DrawRingTriangles(void);
+
 /* func_801EEC38 */
 MATCH void BMagic_BenedictionTask(void) {
     StepHandlers4 handlers;
@@ -17,7 +22,7 @@ MATCH void BMagic_BenedictionTask(void) {
     BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, func_801EF860);
 }
 
-MATCH void func_801EED8C(void) {
+MATCH static void func_801EED8C(void) {
     u16* src;
     u16* dst;
     u16  i;
@@ -35,7 +40,7 @@ MATCH void func_801EED8C(void) {
 }
 
 /* func_801EEEB0 */
-MATCH void BMagic_BenedictionSpawn(void) {
+MATCH static void BMagic_BenedictionSpawn(void) {
     u8           i;
     u8           row = 0;
     u32          slot;
@@ -61,7 +66,7 @@ MATCH void BMagic_BenedictionSpawn(void) {
     }
 }
 
-MATCH void func_801EEFE0(void) {
+MATCH static void func_801EEFE0(void) {
     u8 timer;
 
     if (SELF(PartyMember)->param.tick == 0) {
@@ -76,7 +81,7 @@ MATCH void func_801EEFE0(void) {
 #include "shared/Effect_StartPlaying.h"
 
 /* func_801EF070 */
-MATCH void BMagic_BenedictionDrawHalo(void) {
+MATCH static void BMagic_BenedictionDrawHalo(void) {
     POLY_FT4* prim;
     s16*      shade;
     s32       tpage;
@@ -105,14 +110,14 @@ MATCH void BMagic_BenedictionDrawHalo(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF254(void) {
+MATCH static void func_801EF254(void) {
     StepHandlers6 handlers;
 
     BMAGIC_DISPATCH_STEP_HANDLERS(D_801EEC14, header.step);
 }
 
 /* func_801EF2CC */
-MATCH void BMagic_BenedictionChildStart(void) {
+MATCH static void BMagic_BenedictionChildStart(void) {
     u8           count;
     u8           i;
     u8           slot;
@@ -145,7 +150,7 @@ MATCH void BMagic_BenedictionChildStart(void) {
     }
 }
 
-MATCH void func_801EF444(void) {
+MATCH static void func_801EF444(void) {
     PartyMember* battler;
     u8           timer;
     PartyMember* work;
@@ -162,7 +167,7 @@ MATCH void func_801EF444(void) {
     }
 }
 
-MATCH void func_801EF4FC(void) {
+MATCH static void func_801EF4FC(void) {
     s32 cue;
 
     g_PaletteFades[SELF(PartyMember)->timer].offset.r++;
@@ -182,7 +187,7 @@ MATCH void func_801EF4FC(void) {
 
 /* Darkens the palette fade row the effect timer indexes and, when its wait runs out, frees the battler byte 0x04 names and tells the battle UI. */
 /* func_801EF688 */
-MATCH void BMagic_BenedictionChildFade(void) {
+MATCH static void BMagic_BenedictionChildFade(void) {
     u8           count;
     u8           unk04;
     PartyMember* battler;
@@ -201,7 +206,7 @@ MATCH void BMagic_BenedictionChildFade(void) {
     }
 }
 
-MATCH void func_801EF7D0(void) {
+MATCH static void func_801EF7D0(void) {
     if (SELF(PartyMember)->param.tick == 0) {
         BATTLE_ACTIVE_WORK->param.tick -= 1;
         if (Battle_SlotIsBlocked(SELF(PartyMember)->unk_04) & BYTE_MASK) {
@@ -211,14 +216,14 @@ MATCH void func_801EF7D0(void) {
     }
 }
 
-MATCH void func_801EF860(void) {
+MATCH static void func_801EF860(void) {
     SYS_DISPATCH_TASK(D_801F0420, 1, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_DrawRings.h"
 
 /* func_801EFA18 */
-MATCH void BMagic_BenedictionMoteLaunch(void) {
+MATCH static void BMagic_BenedictionMoteLaunch(void) {
     s32  phase;
     s32  speed;
     s16* angle_cell;

@@ -4,7 +4,7 @@
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
 /* func_801EEC70 */
-MATCH void BMagic_WarShoutStart(void) {
+MATCH static void BMagic_WarShoutStart(void) {
     u16          i;
     u8           slot;
     PartyMember* task;
@@ -47,7 +47,7 @@ MATCH void BMagic_WarShoutStart(void) {
 }
 
 /* func_801EEE14 */
-MATCH void BMagic_WarShoutRally(void) {
+MATCH static void BMagic_WarShoutRally(void) {
     u8           i;
     u8           slot;
     PartyMember* work;
@@ -96,7 +96,7 @@ MATCH void BMagic_WarShoutRally(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF114 */
-MATCH void BMagic_WarShoutMoteRun(void) {
+MATCH static void BMagic_WarShoutMoteRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicWarShoutMoteRoutines + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -106,7 +106,7 @@ MATCH void BMagic_WarShoutMoteRun(void) {
 }
 
 /* func_801EF1AC */
-MATCH void BMagic_WarShoutMoteAppear(void) {
+MATCH static void BMagic_WarShoutMoteAppear(void) {
     u8           timer;
     s8           tint;
     PartyMember* work;
@@ -143,7 +143,7 @@ MATCH void BMagic_WarShoutMoteAppear(void) {
 }
 
 /* func_801EF3BC */
-MATCH void BMagic_WarShoutMoteRise(void) {
+MATCH static void BMagic_WarShoutMoteRise(void) {
     PartyMember* work;
 
     Script_AnimStepLoop();
@@ -170,7 +170,7 @@ MATCH void BMagic_WarShoutMoteRise(void) {
 
 /* Circles the effect round the battler on its two counters, bobbing it by a radius of 0x800, and at the 256th step darkens it and advances the step. */
 /* func_801EF590 */
-MATCH void BMagic_WarShoutMoteCircle(void) {
+MATCH static void BMagic_WarShoutMoteCircle(void) {
     PartyMember* work;
     s8           tint;
 
@@ -195,7 +195,7 @@ MATCH void BMagic_WarShoutMoteCircle(void) {
 }
 
 /* func_801EF710 */
-MATCH void BMagic_WarShoutMoteFade(void) {
+MATCH static void BMagic_WarShoutMoteFade(void) {
     PartyMember* work;
     s8           tint = -0x80;
 
@@ -218,7 +218,7 @@ MATCH void BMagic_WarShoutMoteFade(void) {
 #include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
 
 /* func_801EF8B8 */
-MATCH void BMagic_DispatchEffectStepAt11(void) {
+MATCH static void BMagic_DispatchEffectStepAt11(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 11), 2, g_Self);
 }
 

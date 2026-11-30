@@ -2,7 +2,7 @@
 #include "magic082_03.h"
 
 /* func_801F00DC */
-MATCH void BMagic_SteroidsSpikeSpin(void) {
+MATCH static void BMagic_SteroidsSpikeSpin(void) {
     s32 value;
     s32 value2;
     u8  value3;

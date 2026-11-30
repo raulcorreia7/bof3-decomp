@@ -1,6 +1,9 @@
 /* magic092: code that recurs in other battle magic overlays. */
 #include "magic092_03.h"
 
+static void Effect_DrawFlameColumn(void);
+static void BMagic_FireblastDrawGlow(void);
+
 /* func_801EF580 */
 MATCH void BMagic_FireblastDrawShadow(void) {
     POLY_G3* prim;
@@ -46,7 +49,7 @@ MATCH void BMagic_FireblastSlotUpdate(void) {
 }
 
 /* func_801EF840 */
-MATCH void BMagic_FireblastFlameUpdate(void) {
+MATCH static void BMagic_FireblastFlameUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicFireblastFlameStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
@@ -57,7 +60,7 @@ MATCH void BMagic_FireblastFlameUpdate(void) {
 #include "overlays/bmagic/shared/Effect_StartAtTarget.h"
 
 /* func_801EF940 */
-MATCH void BMagic_FireblastFlameGrow(void) {
+MATCH static void BMagic_FireblastFlameGrow(void) {
     EFFECT_ADVANCE_AT_COUNT(4, 0x11);
 }
 
@@ -70,7 +73,7 @@ MATCH void BMagic_FireblastFlameGrow(void) {
 #include "overlays/bmagic/shared/Effect_DrawFlameColumn.h"
 
 /* func_801F0260 */
-MATCH void BMagic_FireblastGlowUpdate(void) {
+MATCH static void BMagic_FireblastGlowUpdate(void) {
     PartyMember* work;
     u16          x;
     u16          y;
@@ -96,7 +99,7 @@ MATCH void BMagic_FireblastGlowUpdate(void) {
 #include "overlays/bmagic/shared/Effect_AppearAtTarget.h"
 
 /* func_801F038C */
-MATCH void BMagic_FireblastGlowGrow(void) {
+MATCH static void BMagic_FireblastGlowGrow(void) {
     EFFECT_ADVANCE_AT_COUNT(2, 0x10);
 }
 
@@ -106,7 +109,7 @@ MATCH void BMagic_FireblastGlowGrow(void) {
 
 /* Draws the glow fan at the effect point. */
 /* func_801F04BC */
-MATCH void BMagic_FireblastDrawGlow(void) {
+MATCH static void BMagic_FireblastDrawGlow(void) {
     POLY_G3* prim;
     s32      angle;
     s32      i;

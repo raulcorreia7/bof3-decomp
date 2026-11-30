@@ -1,10 +1,15 @@
 /* magic125: one source file; the bytes show no boundary inside this image. */
 #include "magic125_03.h"
 
+static void BMagic_DispatchEffectModeAt8(void);
+static void BMagic_DivineBreathBeamDrawWall(void);
+static void BMagic_DivineBreathMoteDrawStar(void);
+static void BMagic_DivineBreathMoteDrawRing(void);
+
 void BMagic_DivineBreathStart(void);
 
 /* func_801EEC04 */
-MATCH void BMagic_DivineBreathTask(void) {
+MATCH static void BMagic_DivineBreathTask(void) {
     PartyMember* saved_task;
     PartyMember* saved_battler;
     u8           i;
@@ -15,7 +20,7 @@ MATCH void BMagic_DivineBreathTask(void) {
 }
 
 /* func_801EED04 */
-MATCH void BMagic_DivineBreathStart(void) {
+MATCH static void BMagic_DivineBreathStart(void) {
     u8 slot;
     u8 i;
 
@@ -42,7 +47,7 @@ MATCH void BMagic_DivineBreathStart(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EEF04(void) {
+MATCH static void func_801EEF04(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 2), 2, g_Self);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         if ((g_FrameCount & 0x1) == 0) {
@@ -77,7 +82,7 @@ MATCH void func_801EEFF8(void) {
 }
 
 /* func_801EF0F8 */
-MATCH void Effect_Rise(void) {
+MATCH static void Effect_Rise(void) {
     PartyMember* work  = SELF(PartyMember);
     u8           timer = work->timer - 1;
     work->timer        = timer;
@@ -94,7 +99,7 @@ MATCH void Effect_Rise(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
 /* func_801EF258 */
-MATCH void BMagic_DivineBreathBeamDrawDisc(void) {
+MATCH static void BMagic_DivineBreathBeamDrawDisc(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;
@@ -131,7 +136,7 @@ MATCH void BMagic_DivineBreathBeamDrawDisc(void) {
 }
 
 /* func_801EF508 */
-MATCH void BMagic_DivineBreathBeamDrawWall(void) {
+MATCH static void BMagic_DivineBreathBeamDrawWall(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;
@@ -178,12 +183,12 @@ MATCH void BMagic_DivineBreathBeamDrawWall(void) {
 /* BMagic_DivineBreathBeamWallRun */
 /* BMagic_DivineBreathBeamWallRun */
 /* func_801EF808 */
-MATCH void BMagic_DivineBreathBeamWallRun(void) {
+MATCH static void BMagic_DivineBreathBeamWallRun(void) {
     BMAGIC_DISPATCH_AND_DRAW(D_801F05EC, BMagic_DivineBreathBeamDrawWall);
 }
 
 /* func_801EF890 */
-MATCH void BMagic_DivineBreathBurstWait(void) {
+MATCH static void BMagic_DivineBreathBurstWait(void) {
     u8 timer;
 
     timer                     = SELF(PartyMember)->unk_09 - 1;
@@ -204,7 +209,7 @@ MATCH void BMagic_DivineBreathBurstWait(void) {
 }
 
 /* func_801EF960 */
-MATCH void BMagic_DivineBreathBurstShrink(void) {
+MATCH static void BMagic_DivineBreathBurstShrink(void) {
     PartyMember* battler;
     s32          speed;
     u8           i;
@@ -231,7 +236,7 @@ MATCH void BMagic_DivineBreathBurstShrink(void) {
     }
 }
 
-MATCH void func_801EFAB0(void) {
+MATCH static void func_801EFAB0(void) {
     s32 level;
     u8  counter;
 
@@ -250,12 +255,12 @@ MATCH void func_801EFAB0(void) {
 }
 
 /* func_801EFB48 */
-MATCH void BMagic_DispatchEffectModeAt8(void) {
+MATCH static void BMagic_DispatchEffectModeAt8(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 8), 1, g_Self);
 }
 
 /* func_801EFB8C */
-MATCH void BMagic_DivineBreathMoteRun(void) {
+MATCH static void BMagic_DivineBreathMoteRun(void) {
     s32 tpage;
 
     SYS_DISPATCH_BYTE((g_BMagicEffectModeRoutines + 9), SELF(PartyMember)->header.step);
@@ -273,7 +278,7 @@ MATCH void BMagic_DivineBreathMoteRun(void) {
 }
 
 /* func_801EFCE4 */
-MATCH void BMagic_DivineBreathMoteLaunch(void) {
+MATCH static void BMagic_DivineBreathMoteLaunch(void) {
     s32 phase;
 
     if (--SELF(PartyMember)->unk_09 == 0) {
@@ -297,7 +302,7 @@ MATCH void BMagic_DivineBreathMoteLaunch(void) {
 }
 
 /* Orbits the effect around its battler, the radius shrinking each frame, and releases the battler once the radius is gone. */
-MATCH void func_801EFE8C(void) {
+MATCH static void func_801EFE8C(void) {
     s32 phase;
 
     SELF(PartyMember)->unk_09 += 1;
@@ -316,7 +321,7 @@ MATCH void func_801EFE8C(void) {
 }
 
 /* func_801EFFC8 */
-MATCH void BMagic_DivineBreathMoteDrawStar(void) {
+MATCH static void BMagic_DivineBreathMoteDrawStar(void) {
     POLY_G3* prim;
     s32      i;
 
@@ -343,7 +348,7 @@ MATCH void BMagic_DivineBreathMoteDrawStar(void) {
 }
 
 /* func_801F020C */
-MATCH void BMagic_DivineBreathMoteDrawRing(void) {
+MATCH static void BMagic_DivineBreathMoteDrawRing(void) {
     POLY_G4* prim;
     s32      i;
 

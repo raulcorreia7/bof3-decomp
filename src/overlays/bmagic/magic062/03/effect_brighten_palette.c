@@ -7,12 +7,12 @@
 #include "overlays/bmagic/shared/Effect_BrightenPalette.h"
 
 /* func_801EF078 */
-MATCH void Effect_NextStep(void) {
+MATCH static void Effect_NextStep(void) {
     BMagic_AdvanceEffectStep(2);
 }
 
 /* func_801EF0C0 */
-MATCH void BMagic_CelerityApply(void) {
+MATCH static void BMagic_CelerityApply(void) {
     s32          i;
     PartyMember* owner;
     u8           slot;
@@ -38,7 +38,7 @@ MATCH void BMagic_CelerityApply(void) {
 }
 
 /* func_801EF2A0 */
-MATCH void BMagic_CelerityEnd(void) {
+MATCH static void BMagic_CelerityEnd(void) {
     u16* flags;
 
     if (SELF(PartyMember)->param.tick == 0) {
@@ -79,7 +79,10 @@ MATCH void func_801EF2F0(s32 stat) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF508(void) {
+static void func_801EF678();
+static void func_801EF934(void);
+
+MATCH static void func_801EF508(void) {
     SYS_DISPATCH_BYTE(D_801F0C18, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrix();
@@ -95,7 +98,7 @@ MATCH void func_801EF508(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
 
-MATCH void func_801EF678(void) {
+MATCH static void func_801EF678(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;
@@ -128,7 +131,7 @@ MATCH void func_801EF678(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-MATCH void func_801EF934(void) {
+MATCH static void func_801EF934(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;
@@ -170,7 +173,7 @@ MATCH void func_801EF934(void) {
 }
 
 /* func_801EFBBC */
-MATCH void BMagic_DispatchEffectStepAt5(void) {
+MATCH static void BMagic_DispatchEffectStepAt5(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 5), 2, g_Self);
 }
 
@@ -178,7 +181,7 @@ MATCH void BMagic_DispatchEffectStepAt5(void) {
 
 #include "overlays/bmagic/shared/Effect_LaunchFromRing.h"
 
-MATCH void func_801EFD80(void) {
+MATCH static void func_801EFD80(void) {
     s32          timer;
     s32          vel;
     PartyMember* task;
@@ -205,7 +208,7 @@ MATCH void func_801EFD80(void) {
     }
 }
 
-MATCH void func_801EFE74(void) {
+MATCH static void func_801EFE74(void) {
     s32          timer;
     s32          vel;
     PartyMember* task;

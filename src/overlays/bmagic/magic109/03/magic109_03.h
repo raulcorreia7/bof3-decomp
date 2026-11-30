@@ -50,9 +50,6 @@ ASSERT_SIZE(Magic109Task, 0x68);
 
 extern StepHandlers4 D_801EEC04;
 
-/* func_801EF0F8 */
-void BMagic_SwirlDraw(s32 twist);
-
 /* The screen point the swirl starts from, by g_Battle.scroll_dir. */
 extern Offset2 g_BMagicSwirlStartPoints[];
 

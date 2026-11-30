@@ -3,7 +3,7 @@
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-MATCH void func_801EEC70(void) {
+MATCH static void func_801EEC70(void) {
     u8           i;
     u8           slot;
     PartyMember* work;
@@ -49,7 +49,7 @@ MATCH void func_801EEE70(void) {
     }
 }
 
-MATCH void func_801EEEE8(void) {
+MATCH static void func_801EEEE8(void) {
     PartyMember* actor;
     PartyMember* work;
     u8           count;
@@ -76,6 +76,6 @@ MATCH void func_801EEEE8(void) {
 #include "overlays/bmagic/shared/Effect_CountUpTimersByTwoNextStep.h"
 
 /* func_801EF0A0 */
-MATCH void Effect_CountDownTimer(void) {
+MATCH static void Effect_CountDownTimer(void) {
     BMagic_CountDownEffectTimer(1);
 }

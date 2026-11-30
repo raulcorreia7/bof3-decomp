@@ -4,7 +4,7 @@
 void BMagic_DeathStart(void);
 
 /* func_801EEC04 */
-MATCH void BMagic_DeathTask(void) {
+MATCH static void BMagic_DeathTask(void) {
     PartyMember* saved;
     PartyMember* swap;
     s32          count;
@@ -25,7 +25,7 @@ MATCH void BMagic_DeathTask(void) {
 }
 
 /* func_801EECE4 */
-MATCH void BMagic_DeathStart(void) {
+MATCH static void BMagic_DeathStart(void) {
     PartyMember* work;
     u8           i;
     u32          row;
@@ -61,14 +61,14 @@ MATCH void BMagic_DeathStart(void) {
 
 #include "overlays/bmagic/shared/Effect_MarkDamagedOnZeroTick.h"
 
-MATCH void func_801EEEE0(void) {
+MATCH static void func_801EEEE0(void) {
     BMagicOrbit* work;
 
     work = g_BMagicOrbit;
     D_801EF9C0[work->header.mode]();
 }
 
-MATCH void func_801EEF24(void) {
+MATCH static void func_801EEF24(void) {
     SYS_DISPATCH_BYTE(D_801EF9C4, g_BMagicOrbit->header.step);
     if (g_BMagicOrbit->header.flags != 0 && g_BMagicOrbit->header.step != 0) {
         Effect_SetOrbitModelMatrix();

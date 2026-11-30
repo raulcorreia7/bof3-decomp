@@ -9,10 +9,5 @@ extern Callback    D_801EF81C[];
 extern MagicModule g_BMagicModule;
 /* func_800AF3A0 */
 void               Battle_StepRangeToward(VECTOR pos, s16 step);
-/* func_801EF234 */
-void               BMagic_DreamBreathMoteDraw(void);
-/* func_801EF5C8 */
-void               BMagic_DreamBreathMotePushMatrix(void);
-void               func_801EF6A0(void);
 
 #endif

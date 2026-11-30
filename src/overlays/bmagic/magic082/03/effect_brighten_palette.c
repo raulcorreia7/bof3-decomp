@@ -4,12 +4,12 @@
 #include "overlays/bmagic/shared/Effect_BrightenPalette.h"
 
 /* func_801EF0C4 */
-MATCH void Effect_NextStep(void) {
+MATCH static void Effect_NextStep(void) {
     BMagic_AdvanceEffectStep(2);
 }
 
 /* func_801EF10C */
-MATCH void BMagic_SteroidsFade(void) {
+MATCH static void BMagic_SteroidsFade(void) {
     u8  timer;
     u32 slot;
 
@@ -95,7 +95,10 @@ MATCH s32 BMagic_SteroidsPickVariant(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF5B0(void) {
+static void BMagic_SteroidsRingDrawBand(void);
+static void BMagic_SteroidsRingDrawDisc(void);
+
+MATCH static void func_801EF5B0(void) {
     SYS_DISPATCH_BYTE(D_801F0D1C, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrix();
@@ -113,7 +116,7 @@ MATCH void func_801EF5B0(void) {
 
 /* Draw the magic082 disc as a fan of sixteen shaded triangles, grey at the centre and tinted at the rim by the colour row the effect picks, both scaled by the effect timer byte. */
 /* func_801EF720 */
-MATCH void BMagic_SteroidsRingDrawDisc(void) {
+MATCH static void BMagic_SteroidsRingDrawDisc(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;
@@ -155,7 +158,7 @@ MATCH void BMagic_SteroidsRingDrawDisc(void) {
 
 /* Draw the magic082 ring as sixteen shaded quads between two radii, tinted at the inner edge by the second colour table and dark at the outer one. */
 /* func_801EFA00 */
-MATCH void BMagic_SteroidsRingDrawBand(void) {
+MATCH static void BMagic_SteroidsRingDrawBand(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;
@@ -200,7 +203,7 @@ MATCH void BMagic_SteroidsRingDrawBand(void) {
 }
 
 /* func_801EFD30 */
-MATCH void BMagic_DispatchEffectStepAt5(void) {
+MATCH static void BMagic_DispatchEffectStepAt5(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 5), 2, g_Self);
 }
 
@@ -208,7 +211,7 @@ MATCH void BMagic_DispatchEffectStepAt5(void) {
 
 #include "overlays/bmagic/shared/Effect_LaunchFromRing.h"
 
-MATCH void func_801EFEF4(void) {
+MATCH static void func_801EFEF4(void) {
     s32          timer;
     s32          vel;
     PartyMember* task;
@@ -235,7 +238,7 @@ MATCH void func_801EFEF4(void) {
     }
 }
 
-MATCH void func_801EFFE8(void) {
+MATCH static void func_801EFFE8(void) {
     s32          timer;
     s32          vel;
     PartyMember* task;

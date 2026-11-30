@@ -14,7 +14,7 @@ MATCH void BMagic_TemptationUpdate(void) {
 }
 
 /* func_801EED28 */
-MATCH void BMagic_TemptationInit(void) {
+MATCH static void BMagic_TemptationInit(void) {
     u16*         dst;
     u16*         src;
     u16*         row_dst;
@@ -47,7 +47,7 @@ MATCH void BMagic_TemptationInit(void) {
 }
 
 /* func_801EEE8C */
-MATCH void BMagic_TemptationSpawnActors(void) {
+MATCH static void BMagic_TemptationSpawnActors(void) {
     u8           count;
     u8           i;
     u8           slot;
@@ -75,7 +75,7 @@ MATCH void BMagic_TemptationSpawnActors(void) {
 }
 
 /* func_801EEF8C */
-MATCH void BMagic_TemptationSpawnTargetEffects(void) {
+MATCH static void BMagic_TemptationSpawnTargetEffects(void) {
     s32 i;
     s32 j;
     u8  slot;
@@ -158,8 +158,10 @@ MATCH void BMagic_TemptationSpawnTargetEffects(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
+static void BMagic_TemptationDrawGlow(s32 x, s32 y, s32 radius, s32 color);
+
 /* func_801EF31C */
-MATCH void BMagic_TemptationFlashUpdate(void) {
+MATCH static void BMagic_TemptationFlashUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicTemptationFlashStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -173,7 +175,7 @@ MATCH void BMagic_TemptationFlashUpdate(void) {
 }
 
 /* func_801EF404 */
-MATCH void BMagic_TemptationFlashStart(void) {
+MATCH static void BMagic_TemptationFlashStart(void) {
     s32 i;
 
     BMAGIC_MARK_SELECTED_SIDE(2);
@@ -189,7 +191,7 @@ MATCH void BMagic_TemptationFlashStart(void) {
 }
 
 /* func_801EF578 */
-MATCH void BMagic_TemptationFlashRise(void) {
+MATCH static void BMagic_TemptationFlashRise(void) {
     u8 timer_next;
 
     timer_next               = SELF(PartyMember)->timer + 2;
@@ -203,7 +205,7 @@ MATCH void BMagic_TemptationFlashRise(void) {
 #include "overlays/bmagic/shared/Effect_CountUpAndStep.h"
 
 /* func_801EF628 */
-MATCH void BMagic_TemptationFlashWait(void) {
+MATCH static void BMagic_TemptationFlashWait(void) {
     if (g_BattleEffectBattler->param.tick < 2U) {
         SELF(PartyMember)->param.tick = 1;
         SELF(PartyMember)->header.step += 1;
@@ -211,7 +213,7 @@ MATCH void BMagic_TemptationFlashWait(void) {
 }
 
 /* func_801EF67C */
-MATCH void BMagic_TemptationFlashEnd(void) {
+MATCH static void BMagic_TemptationFlashEnd(void) {
     s32 i;
 
     if (SELF(PartyMember)->unk_09 != 0) {
@@ -225,7 +227,7 @@ MATCH void BMagic_TemptationFlashEnd(void) {
 }
 
 /* func_801EF7D4 */
-MATCH void BMagic_TemptationDrawGlow(s32 x, s32 y, s32 radius, s32 color) {
+MATCH static void BMagic_TemptationDrawGlow(s32 x, s32 y, s32 radius, s32 color) {
     POLY_G3* prim;
     POLY_G4* quad;
     s32      tpage;
@@ -263,7 +265,7 @@ MATCH void BMagic_TemptationDrawGlow(s32 x, s32 y, s32 radius, s32 color) {
 }
 
 /* func_801EFCA0 */
-MATCH void BMagic_TemptationDrawFlash(void) {
+MATCH static void BMagic_TemptationDrawFlash(void) {
     POLY_F4*      prim;
     s32           tpage;
     volatile s32* shade;
@@ -281,12 +283,12 @@ MATCH void BMagic_TemptationDrawFlash(void) {
 }
 
 /* func_801EFE0C */
-MATCH void BMagic_TemptationSlotUpdate(void) {
+MATCH static void BMagic_TemptationSlotUpdate(void) {
     SYS_DISPATCH_TASK(g_BMagicTemptationActorStepRoutines, 1, g_Self);
 }
 
 /* func_801EFE50 */
-MATCH void BMagic_TemptationActorUpdate(void) {
+MATCH static void BMagic_TemptationActorUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicTemptationActorStepRoutines + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -296,7 +298,7 @@ MATCH void BMagic_TemptationActorUpdate(void) {
 }
 
 /* func_801EFEE8 */
-MATCH void BMagic_TemptationActorPlace(void) {
+MATCH static void BMagic_TemptationActorPlace(void) {
     PartyMember* caster;
     PartyMember* work;
     PartyMember* battler;
@@ -347,7 +349,7 @@ MATCH void BMagic_TemptationActorPlace(void) {
 }
 
 /* func_801F0140 */
-MATCH void BMagic_TemptationActorFly(void) {
+MATCH static void BMagic_TemptationActorFly(void) {
     s32 value;
 
     Script_AnimStepLoop();
@@ -366,7 +368,7 @@ MATCH void BMagic_TemptationActorFly(void) {
 }
 
 /* func_801F021C */
-MATCH void BMagic_TemptationActorEnd(void) {
+MATCH static void BMagic_TemptationActorEnd(void) {
     Script_AnimStepLoop();
     SELF(PartyMember)->scale.x += 0x800;
     SELF(PartyMember)->scale.y += 0x800;

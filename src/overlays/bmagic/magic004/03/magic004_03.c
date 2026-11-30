@@ -5,8 +5,11 @@
 
 #include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.h"
 
+static void func_801EF490(void);
+static void Effect_DrawScreenFade(void);
+
 /* func_801EEC98 */
-MATCH void BMagic_ThundrStrikeStart(void) {
+MATCH static void BMagic_ThundrStrikeStart(void) {
     PartyMember* battler;
     PartyMember* task;
     PartyMember* owner;
@@ -51,7 +54,7 @@ MATCH void BMagic_ThundrStrikeStart(void) {
 }
 
 /* func_801EEF8C */
-MATCH void BMagic_ThundrStrikeTint(void) {
+MATCH static void BMagic_ThundrStrikeTint(void) {
     PartyMember* battler;
     u8           selector;
 
@@ -74,7 +77,7 @@ MATCH void BMagic_ThundrStrikeTint(void) {
 }
 
 /* func_801EF158 */
-MATCH void BMagic_ThundrStrikeHit(void) {
+MATCH static void BMagic_ThundrStrikeHit(void) {
     u16 cue;
 
     if (SELF(PartyMember)->param.tick == 0) {
@@ -89,7 +92,7 @@ MATCH void BMagic_ThundrStrikeHit(void) {
 }
 
 /* func_801EF1F0 */
-MATCH void BMagic_ThundrStrikeFade(void) {
+MATCH static void BMagic_ThundrStrikeFade(void) {
     PartyMember* battler;
     u8           selector;
 
@@ -118,7 +121,7 @@ MATCH void BMagic_ThundrStrikeFade(void) {
 }
 
 /* func_801EF3E0 */
-MATCH void BMagic_ThundrStrikeEnd(void) {
+MATCH static void BMagic_ThundrStrikeEnd(void) {
     u8           slot;
     PartyMember* battler;
 
@@ -135,7 +138,7 @@ MATCH void BMagic_ThundrStrikeEnd(void) {
     Effect_Reset();
 }
 
-MATCH void func_801EF490(void) {
+MATCH static void func_801EF490(void) {
     switch (g_Battle.action_id) {
         case ABILITY_THUNDER_STRIKE:
             SELF(PartyMember)->unk_03 = 0;
@@ -212,7 +215,7 @@ MATCH void BMagic_ThundrStrikeCopyRun(void) {
 #include "overlays/bmagic/shared/Effect_SetDuration.h"
 
 /* func_801EF9E8 */
-MATCH void BMagic_ThundrStrikeCopyPlay(void) {
+MATCH static void BMagic_ThundrStrikeCopyPlay(void) {
     u8 counter;
 
     Script_AnimStepOnce();
@@ -231,7 +234,7 @@ MATCH void BMagic_ThundrStrikeCopyPlay(void) {
 #include "overlays/bmagic/shared/Effect_LowerTickerStepOnReady.h"
 
 /* func_801EFAD4 */
-MATCH void Effect_End_801EFAD4(void) {
+MATCH static void Effect_End_801EFAD4(void) {
     Effect_Reset();
 }
 
@@ -242,7 +245,7 @@ MATCH void Effect_End_801EFAD4(void) {
 #include "overlays/bmagic/shared/Effect_StepWhileTickUnderTwo.h"
 
 /* func_801EFBEC */
-MATCH void BMagic_ThundrStrikePlaceAtActor(void) {
+MATCH static void BMagic_ThundrStrikePlaceAtActor(void) {
     PartyMember* work;
 
     work                      = SELF(PartyMember);
@@ -273,7 +276,7 @@ MATCH void BMagic_ThundrStrikePlaceAtActor(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EFD84(void) {
+MATCH static void func_801EFD84(void) {
     u8 count;
 
     count = SELF(PartyMember)->unk_09;

@@ -14,7 +14,7 @@ MATCH void BMagic_LavaburstTask(void) {
 }
 
 /* func_801EED18 */
-MATCH void BMagic_LavaburstStart(void) {
+MATCH static void BMagic_LavaburstStart(void) {
     PartyMember* owner;
     s32          i;
     u8           slot;
@@ -68,7 +68,7 @@ MATCH void BMagic_LavaburstStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF0A8 */
-MATCH void BMagic_LavaburstChildRun(void) {
+MATCH static void BMagic_LavaburstChildRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicLavaburstChildRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags & 0x1) {
@@ -87,7 +87,7 @@ MATCH void BMagic_LavaburstChildRun(void) {
 }
 
 /* func_801EF174 */
-MATCH void BMagic_LavaburstChildLaunch(void) {
+MATCH static void BMagic_LavaburstChildLaunch(void) {
     PartyMember* work;
     PartyMember* sprite;
     s16*         angle;
@@ -140,7 +140,7 @@ MATCH void BMagic_LavaburstChildLaunch(void) {
 }
 
 /* func_801EF420 */
-MATCH void BMagic_LavaburstChildRise(void) {
+MATCH static void BMagic_LavaburstChildRise(void) {
     PartyMember* work;
     PartyMember* owner;
     u8           count;
@@ -179,7 +179,7 @@ MATCH void BMagic_LavaburstChildRise(void) {
     }
 }
 
-MATCH void func_801EF5C0(void) {
+MATCH static void func_801EF5C0(void) {
     s16* state;
     u16  angle;
     u8   timer;
@@ -201,7 +201,7 @@ MATCH void func_801EF5C0(void) {
     }
 }
 
-MATCH void func_801EF674(void) {
+MATCH static void func_801EF674(void) {
     u8 timer;
 
     timer = SELF(PartyMember)->timer;
@@ -213,7 +213,7 @@ MATCH void func_801EF674(void) {
     }
 }
 
-MATCH void func_801EF6D8(void) {
+MATCH static void func_801EF6D8(void) {
     PartyMember* work;
 
     if (SELF(PartyMember)->unk_04 == 0) {

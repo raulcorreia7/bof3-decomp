@@ -1,7 +1,7 @@
 /* magic062: code that recurs in other battle magic overlays. */
 #include "magic062_03.h"
 
-MATCH void func_801F00EC(void) {
+MATCH static void func_801F00EC(void) {
     s16* angle;
     u16  phase;
     u8   count;

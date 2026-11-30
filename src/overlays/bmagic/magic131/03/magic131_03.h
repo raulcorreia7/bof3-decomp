@@ -31,25 +31,6 @@ extern u16* D_800B499C[][2];
 /* D_801EEC04 */
 extern Callback g_BMagicKaiserBreathModeRoutines[];
 
-/* func_801F030C */
-void BMagic_KaiserBreathDrawFlash(void);
-/* func_801F06B4 */
-void BMagic_KaiserBreathDrawRings(void);
-/* func_801F0D44 */
-void Effect_SetActorMatrix_801F0D44(void);
-/* func_801F0DF4 */
-void BMagic_KaiserBreathDrawBeam(void);
-/* func_801F10F4 */
-void BMagic_KaiserBreathRunParticle(void);
-/* func_801F1844 */
-void BMagic_KaiserBreathDrawGlow(void);
-/* func_801F1A58 */
-u8   BMagic_KaiserBreathAllocParticle(void);
-/* func_801F1AC4 */
-void BMagic_KaiserBreathFreeParticle(void);
-/* func_801F1B14 */
-void BMagic_KaiserBreathProjectParticle(void);
-
 /* D_801F1BD4 */
 extern Callback      g_BMagicKaiserBreathDragonStepRoutines[];
 /* D_801F1BF4 */

@@ -3,6 +3,10 @@
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrixQuarterRoll.h"
 
+static void Effect_SetActorMatrix_801F1DC0(void);
+static void BMagic_DrawGlowRingInner(void);
+static void BMagic_DrawGlowRingOuter(void);
+
 /* Draws seventeen steps of four quads: the ring sways with its phase (param byte 0x0B) and its radius jitters by jitter_mask. */
 /* func_801F14D0 */
 MATCH void BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask) {
@@ -113,7 +117,7 @@ MATCH void BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask
 }
 
 /* func_801F1C3C */
-MATCH void BMagic_AccessionGlowUpdate(void) {
+MATCH static void BMagic_AccessionGlowUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicAccessionGlowStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix_801F1DC0();
@@ -124,7 +128,7 @@ MATCH void BMagic_AccessionGlowUpdate(void) {
 }
 
 /* func_801F1CCC */
-MATCH void BMagic_AccessionGlowStart(void) {
+MATCH static void BMagic_AccessionGlowStart(void) {
     PartyMember* work  = SELF(PartyMember);
     PartyMember* actor = g_BattleEffectBattler;
     s32          z;
@@ -139,7 +143,7 @@ MATCH void BMagic_AccessionGlowStart(void) {
 }
 
 /* func_801F1D28 */
-MATCH void BMagic_AccessionGlowGrow(void) {
+MATCH static void BMagic_AccessionGlowGrow(void) {
     PartyMember* work;
     s32          value;
 
@@ -156,7 +160,7 @@ MATCH void BMagic_AccessionGlowGrow(void) {
 
 #include "overlays/bmagic/shared/Effect_RiseUntilTimerZero.h"
 
-MATCH void Effect_SetActorMatrix_801F1DC0(void) {
+MATCH static void Effect_SetActorMatrix_801F1DC0(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
@@ -170,7 +174,7 @@ MATCH void Effect_SetActorMatrix_801F1DC0(void) {
 #define GLOW_RING_OUTER g_ScratchPad.cells.halves[2]
 #define GLOW_RING_SHADE g_ScratchPad.cells.halves[5]
 
-MATCH void BMagic_DrawGlowRingInner(void) {
+MATCH static void BMagic_DrawGlowRingInner(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;
@@ -207,7 +211,7 @@ MATCH void BMagic_DrawGlowRingInner(void) {
 }
 
 /* The outer half of the glow ring: the ring from 64 to 128 past the effect radius, fading out at its outer edge. */
-MATCH void BMagic_DrawGlowRingOuter(void) {
+MATCH static void BMagic_DrawGlowRingOuter(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;

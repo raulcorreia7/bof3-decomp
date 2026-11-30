@@ -1,6 +1,9 @@
 /* magic043: one source file; the bytes show no boundary inside this image. */
 #include "magic043_03.h"
 
+static void BMagic_DispatchEffectMode(void);
+static void BMagic_WardOfLightMoteDraw(void);
+
 /* func_801EEC18 */
 MATCH void BMagic_WardOfLightTask(void) {
     StepHandlers5 handlers;
@@ -14,7 +17,7 @@ MATCH void BMagic_WardOfLightTask(void) {
     BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_DispatchEffectMode);
 }
 
-MATCH void func_801EED30(void) {
+MATCH static void func_801EED30(void) {
     PartyMember* actor;
     PartyMember* work;
     u16*         src;
@@ -50,7 +53,7 @@ MATCH void func_801EED30(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
 }
 
-MATCH void func_801EEEF0(void) {
+MATCH static void func_801EEEF0(void) {
     PartyMember* battler;
     u8           value;
 
@@ -66,7 +69,7 @@ MATCH void func_801EEEF0(void) {
 }
 
 /* func_801EEF98 */
-MATCH void BMagic_WardOfLightBrighten(void) {
+MATCH static void BMagic_WardOfLightBrighten(void) {
     u8 count;
 
     g_PaletteFades[SELF(PartyMember)->timer].offset.r += 2;
@@ -81,7 +84,7 @@ MATCH void BMagic_WardOfLightBrighten(void) {
 }
 
 /* func_801EF0B4 */
-MATCH void BMagic_WardOfLightFade(void) {
+MATCH static void BMagic_WardOfLightFade(void) {
     u8*          selector;
     u8           slot;
     PartyMember* work;
@@ -132,38 +135,38 @@ MATCH void BMagic_WardOfLightFade(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF3A4 */
-MATCH void BMagic_WardOfLightMoteRun(void) {
+MATCH static void BMagic_WardOfLightMoteRun(void) {
     BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801EFC8C, BMagic_WardOfLightMotePushMatrix, BMagic_WardOfLightMoteDraw);
 }
 
 /* func_801EF42C */
-MATCH void BMagic_WardOfLightMoteLaunch(void) {
+MATCH static void BMagic_WardOfLightMoteLaunch(void) {
     u8 count;
 
     count                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = count;
     if ((count & BYTE_MASK) == 0) {
-        SELF(PartyMember)->facing  = g_BattleEffectBattler->facing;
-        SELF(PartyMember)->work[0] = 0x20000;
-        SELF(PartyMember)->work[1] = 0;
+        SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
+        SELF(PartyMember)->unk_0C = 0x20000;
+        SELF(PartyMember)->unk_10 = 0;
         Effect_RotatePosition(SELF(PartyMember));
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->work[0];
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->work[1];
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->unk_0C;
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->unk_10;
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + TO_COORD(256);
-        SELF(PartyMember)->work[0]     = -0x1000;
-        SELF(PartyMember)->work[1]     = 0;
+        SELF(PartyMember)->unk_0C      = -0x1000;
+        SELF(PartyMember)->unk_10      = 0;
         Effect_RotatePosition(SELF(PartyMember));
-        SELF(PartyMember)->work[2] = ratan2(g_BattleEffectBattler->pos.x.fixed - g_AreaScrollTargetX, g_BattleEffectBattler->pos.y.fixed - g_AreaScrollTargetY);
-        SELF(PartyMember)->unk_09  = 0;
-        SELF(PartyMember)->timer   = 0;
+        SELF(PartyMember)->unk_14 = ratan2(g_BattleEffectBattler->pos.x.fixed - g_AreaScrollTargetX, g_BattleEffectBattler->pos.y.fixed - g_AreaScrollTargetY);
+        SELF(PartyMember)->unk_09 = 0;
+        SELF(PartyMember)->timer  = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }
 
 /* func_801EF55C */
-MATCH void BMagic_WardOfLightMoteGrow(void) {
-    SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
-    SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
+MATCH static void BMagic_WardOfLightMoteGrow(void) {
+    SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->unk_0C;
+    SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->unk_10;
     SELF(PartyMember)->unk_09 += 1;
     SELF(PartyMember)->timer += 2;
     if (SELF(PartyMember)->timer == 16) {
@@ -172,23 +175,23 @@ MATCH void BMagic_WardOfLightMoteGrow(void) {
 }
 
 /* func_801EF5E0 */
-MATCH void BMagic_WardOfLightMoteFly(void) {
+MATCH static void BMagic_WardOfLightMoteFly(void) {
     PartyMember* work;
     u8           count;
 
     work         = SELF(PartyMember);
     count        = work->unk_09 + 1;
     work->unk_09 = count;
-    work->pos.x.fixed += work->work[0];
-    work->pos.y.fixed += work->work[1];
+    work->pos.x.fixed += work->unk_0C;
+    work->pos.y.fixed += work->unk_10;
     if (count == 24) {
         SELF(PartyMember)->header.step++;
     }
 }
 
-MATCH void func_801EF64C(void) {
-    SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->work[0];
-    SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->work[1];
+MATCH static void func_801EF64C(void) {
+    SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->unk_0C;
+    SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->unk_10;
     SELF(PartyMember)->unk_09 += 1;
     SELF(PartyMember)->timer -= 2;
     if (SELF(PartyMember)->timer == 0) {
@@ -198,7 +201,7 @@ MATCH void func_801EF64C(void) {
 }
 
 /* func_801EF72C */
-MATCH void BMagic_WardOfLightMotePushMatrix(void) {
+MATCH static void BMagic_WardOfLightMotePushMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
@@ -211,7 +214,7 @@ MATCH void BMagic_WardOfLightMotePushMatrix(void) {
 
 /* Draws the ring of eight shaded quads around the caster; the shades flicker while the action is 0x2B. */
 /* func_801EF7F8 */
-MATCH void BMagic_WardOfLightMoteDraw(void) {
+MATCH static void BMagic_WardOfLightMoteDraw(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;

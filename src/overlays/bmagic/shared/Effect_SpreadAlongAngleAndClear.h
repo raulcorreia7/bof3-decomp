@@ -1,5 +1,5 @@
 /* Moves the effect outward along its angle, raises it, and clears the actor when the counter ends; verify every image after a change. */
-MATCH void Effect_SpreadAlongAngleAndClear(void) {
+MATCH static void Effect_SpreadAlongAngleAndClear(void) {
     s32  phase;
     s32  b;
     s16* angle_cell;

@@ -1,6 +1,9 @@
 /* magic144: code that recurs in other battle magic overlays. */
 #include "magic144_03.h"
 
+static void Effect_DrawFlameColumn(void);
+static void BMagic_WallOfFireDrawGlow(void);
+
 /* func_801EF294 */
 MATCH void BMagic_WallOfFireDrawShadow(void) {
     POLY_G3* prim;
@@ -46,7 +49,7 @@ MATCH void BMagic_WallOfFireSlotUpdate(void) {
 }
 
 /* func_801EF554 */
-MATCH void BMagic_WallOfFireFlameUpdate(void) {
+MATCH static void BMagic_WallOfFireFlameUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicWallOfFireFlameStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
@@ -57,7 +60,7 @@ MATCH void BMagic_WallOfFireFlameUpdate(void) {
 #include "overlays/bmagic/shared/Effect_StartAtTarget.h"
 
 /* func_801EF654 */
-MATCH void BMagic_WallOfFireFlameGrow(void) {
+MATCH static void BMagic_WallOfFireFlameGrow(void) {
     EFFECT_ADVANCE_AT_COUNT(4, 0x11);
 }
 
@@ -70,7 +73,7 @@ MATCH void BMagic_WallOfFireFlameGrow(void) {
 #include "overlays/bmagic/shared/Effect_DrawFlameColumn.h"
 
 /* func_801EFF74 */
-MATCH void BMagic_WallOfFireGlowUpdate(void) {
+MATCH static void BMagic_WallOfFireGlowUpdate(void) {
     PartyMember* work;
     u16          x;
     u16          y;
@@ -96,7 +99,7 @@ MATCH void BMagic_WallOfFireGlowUpdate(void) {
 #include "overlays/bmagic/shared/Effect_AppearAtTarget.h"
 
 /* func_801F00A0 */
-MATCH void BMagic_WallOfFireGlowGrow(void) {
+MATCH static void BMagic_WallOfFireGlowGrow(void) {
     EFFECT_ADVANCE_AT_COUNT(2, 0x10);
 }
 
@@ -105,7 +108,7 @@ MATCH void BMagic_WallOfFireGlowGrow(void) {
 #include "overlays/bmagic/shared/Effect_TickCounter.h"
 
 /* func_801F01D0 */
-MATCH void BMagic_WallOfFireDrawGlow(void) {
+MATCH static void BMagic_WallOfFireDrawGlow(void) {
     POLY_G3* prim;
     s32      i;
     s32      tpage;

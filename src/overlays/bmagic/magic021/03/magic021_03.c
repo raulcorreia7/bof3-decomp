@@ -1,6 +1,9 @@
 /* magic021: one source file; the bytes show no boundary inside this image. */
 #include "magic021_03.h"
 
+static void BMagic_DispatchEffectModeAt1(void);
+static void Effect_DrawScreenFade(void);
+
 /* func_801EEC28 */
 MATCH void BMagic_BonebreakTask(void) {
     StepHandlers3 handlers = g_BMagicBonebreakStepRoutines;
@@ -13,7 +16,7 @@ MATCH void BMagic_BonebreakTask(void) {
     BMAGIC_RUN_EFFECT_SLOTS(D_801EFE14, BMagic_DispatchEffectModeAt1);
 }
 
-MATCH void func_801EED30(void) {
+MATCH static void func_801EED30(void) {
     BattleEffect* slot;
     PartyMember*  work;
     u32           index;
@@ -59,7 +62,7 @@ MATCH void func_801EED30(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF020(void) {
+MATCH static void func_801EF020(void) {
     StepHandlers6 handlers;
 
     handlers = D_801EEC10;
@@ -71,7 +74,7 @@ MATCH void func_801EF020(void) {
 
 #include "overlays/bmagic/shared/Effect_SetDuration.h"
 
-MATCH void func_801EF104(void) {
+MATCH static void func_801EF104(void) {
     PartyMember* work;
     u32          slot;
     u8           i;
@@ -96,14 +99,14 @@ MATCH void func_801EF104(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF208(void) {
+MATCH static void func_801EF208(void) {
     if (Script_AnimStepOnce() != 0u) {
         Battle_MarkDamaged(g_Battle.target_selector);
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     }
 }
 
-MATCH void func_801EF260(void) {
+MATCH static void func_801EF260(void) {
     if ((u8)SELF(PartyMember)->unk_09 < 0xCU) {
         Effect_DrawScreenFade();
         SELF(PartyMember)->unk_09 += 4;
@@ -120,19 +123,19 @@ MATCH void func_801EF2CC(void) {
 }
 
 /* func_801EF328 */
-MATCH void Effect_End(void) {
+MATCH static void Effect_End(void) {
     Effect_Reset();
 }
 
 #include "overlays/bmagic/shared/Effect_DrawScreenFade.h"
 
 /* func_801EF534 */
-MATCH void BMagic_DispatchEffectModeAt1(void) {
+MATCH static void BMagic_DispatchEffectModeAt1(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 1, g_Self);
 }
 
 /* func_801EF578 */
-MATCH void BMagic_BonebreakMoteRun(void) {
+MATCH static void BMagic_BonebreakMoteRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicBonebreakMoteRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
@@ -142,7 +145,7 @@ MATCH void BMagic_BonebreakMoteRun(void) {
 }
 
 /* func_801EF600 */
-MATCH void BMagic_BonebreakMoteLaunch(void) {
+MATCH static void BMagic_BonebreakMoteLaunch(void) {
     PartyMember* actor;
     PartyMember* work;
     s16*         radius_cell;
@@ -174,7 +177,7 @@ MATCH void BMagic_BonebreakMoteLaunch(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpByTwoAndStep.h"
 
-MATCH void func_801EF7A0(void) {
+MATCH static void func_801EF7A0(void) {
     PartyMember* work;
 
     work        = SELF(PartyMember);
@@ -187,7 +190,7 @@ MATCH void func_801EF7A0(void) {
 }
 
 /* func_801EF7FC */
-MATCH void BMagic_BonebreakMoteDrawFan(void) {
+MATCH static void BMagic_BonebreakMoteDrawFan(void) {
     POLY_G3* prim;
     s32      tpage;
     s32      i;
@@ -227,7 +230,7 @@ MATCH void BMagic_BonebreakMoteDrawFan(void) {
 
 /* Draw the magic021 ring as sixteen shaded quads between two radii around the effect, tinted on the inner edge by the timer and dark on the outer one. */
 /* func_801EFA48 */
-MATCH void BMagic_BonebreakMoteDrawRing(void) {
+MATCH static void BMagic_BonebreakMoteDrawRing(void) {
     POLY_G4* prim;
     s32      tpage;
     s32      i;

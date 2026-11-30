@@ -1,5 +1,12 @@
 #include "magic060_00.h"
 
+static void BMagic_IdentifyDrawEnemyStats(void);
+static void Effect_DrawText(u8* text, s32 x, s32 y);
+static void BMagic_IdentifyDrawCaption(u8* text, s32 x, s32 y);
+static void BMagic_IdentifyDrawName(u8* text, s32 x, s32 y);
+static void BMagic_IdentifyDrawNumber(s32 value, s32 x, s32 y);
+static void func_801EF470(u8 item_id, u8 category, s32 y);
+
 /* func_801EEC34 */
 MATCH void BMagic_IdentifyTask(void) {
     StepHandlers5 handlers;
@@ -9,7 +16,7 @@ MATCH void BMagic_IdentifyTask(void) {
 }
 
 /* func_801EECA4 */
-MATCH void BMagic_IdentifyStart(void) {
+MATCH static void BMagic_IdentifyStart(void) {
     PartyMember* work;
     PartyMember* work2;
     u32          slot;
@@ -28,7 +35,7 @@ MATCH void BMagic_IdentifyStart(void) {
 }
 
 /* func_801EED68 */
-MATCH void BMagic_IdentifyWaitOpen(void) {
+MATCH static void BMagic_IdentifyWaitOpen(void) {
     u32          slot;
     PartyMember* work;
 
@@ -43,7 +50,7 @@ MATCH void BMagic_IdentifyWaitOpen(void) {
 }
 
 /* func_801EEE00 */
-MATCH void BMagic_IdentifyShowTimed(void) {
+MATCH static void BMagic_IdentifyShowTimed(void) {
     u8 timer;
 
     if (g_Battle.target_selector < 3U) {
@@ -59,7 +66,7 @@ MATCH void BMagic_IdentifyShowTimed(void) {
 }
 
 /* func_801EEE84 */
-MATCH void BMagic_IdentifyShowUntilInput(void) {
+MATCH static void BMagic_IdentifyShowUntilInput(void) {
     if (g_Battle.target_selector < 3) {
         BMagic_IdentifyDrawPartyName();
     } else {
@@ -72,7 +79,7 @@ MATCH void BMagic_IdentifyShowUntilInput(void) {
 }
 
 /* func_801EEF04 */
-MATCH void BMagic_IdentifyEnd(void) {
+MATCH static void BMagic_IdentifyEnd(void) {
     u16* flags;
 
     if (SELF(PartyMember)->param.tick == 0x80) {
@@ -82,7 +89,7 @@ MATCH void BMagic_IdentifyEnd(void) {
 }
 
 /* func_801EEF50 */
-MATCH void BMagic_IdentifyRoll(void) {
+MATCH static void BMagic_IdentifyRoll(void) {
     s32 value;
     s32 threshold;
     u8  identified;
@@ -123,7 +130,7 @@ MATCH void BMagic_IdentifyRoll(void) {
 }
 
 /* Sets the bit of the targeted enemy's id in g_IdentifiedEnemies. */
-MATCH void Effect_MarkTargetIdentified(void) {
+MATCH static void Effect_MarkTargetIdentified(void) {
     u8 id;
 
     id = ENEMY_COMBATANT(g_Battle.target_selector).enemy_id.byte.type;
@@ -131,7 +138,7 @@ MATCH void Effect_MarkTargetIdentified(void) {
 }
 
 /* Whether the bit of the targeted enemy's id is set in g_IdentifiedEnemies. */
-MATCH bool Effect_TargetIsIdentified(void) {
+MATCH static bool Effect_TargetIsIdentified(void) {
     u8 id;
 
     id = ENEMY_COMBATANT(g_Battle.target_selector).enemy_id.byte.type;
@@ -139,7 +146,7 @@ MATCH bool Effect_TargetIsIdentified(void) {
 }
 
 /* func_801EF174 */
-MATCH void BMagic_IdentifyDrawPartyName(void) {
+MATCH static void BMagic_IdentifyDrawPartyName(void) {
     u8 id;
 
     /* kept: retail reloads the target row at each access; a PartyMember* local changes the bytes. */
@@ -160,7 +167,7 @@ MATCH void BMagic_IdentifyDrawPartyName(void) {
 }
 
 /* func_801EF2DC */
-MATCH void BMagic_IdentifyDrawEnemyStats(void) {
+MATCH static void BMagic_IdentifyDrawEnemyStats(void) {
     u8 slot;
 
     slot = g_Battle.target_selector - BATTLE_PARTY_CHARACTERS_COUNT;
@@ -181,7 +188,7 @@ MATCH void BMagic_IdentifyDrawEnemyStats(void) {
     func_801EF470(g_BattleEnemyBattlers[slot].drops[1].item & BYTE_MASK, g_BattleEnemyBattlers[slot].drops[1].item >> 8, 172);
 }
 
-MATCH void func_801EF470(u8 item_id, u8 category, s32 y) {
+MATCH static void func_801EF470(u8 item_id, u8 category, s32 y) {
     /* FAKE: the record pointer must stay in s0 through the switch; an unpinned local scales the table index in v1, and the best pure-C body differs in 11 instructions at the same 0x120-byte size. */
     FAKE_REG(u8*, record, "s0");
 
@@ -207,7 +214,7 @@ MATCH void func_801EF470(u8 item_id, u8 category, s32 y) {
     }
 }
 
-MATCH void Effect_DrawText(u8* text, s32 x, s32 y) {
+MATCH static void Effect_DrawText(u8* text, s32 x, s32 y) {
     POLY_FT4* prim;
     s32       mode;
     s32       x1;
@@ -246,7 +253,7 @@ MATCH void Effect_DrawText(u8* text, s32 x, s32 y) {
 }
 
 /* func_801EF76C */
-MATCH void BMagic_IdentifyDrawCaption(u8* text, s32 x, s32 y) {
+MATCH static void BMagic_IdentifyDrawCaption(u8* text, s32 x, s32 y) {
     POLY_FT4* prim;
 
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_FOREGROUND, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 0x140, 0x100));
@@ -267,7 +274,7 @@ MATCH void BMagic_IdentifyDrawCaption(u8* text, s32 x, s32 y) {
 }
 
 /* func_801EF924 */
-MATCH void BMagic_IdentifyDrawName(u8* text, s32 x, s32 y) {
+MATCH static void BMagic_IdentifyDrawName(u8* text, s32 x, s32 y) {
     POLY_FT4* prim;
     s32       mode;
     s32       x1;
@@ -307,7 +314,7 @@ MATCH void BMagic_IdentifyDrawName(u8* text, s32 x, s32 y) {
 
 /* Draws a five-digit number as 12x12 glyphs, leading zeros hidden. */
 /* func_801EFB00 */
-MATCH void BMagic_IdentifyDrawNumber(s32 value, s32 x, s32 y) {
+MATCH static void BMagic_IdentifyDrawNumber(s32 value, s32 x, s32 y) {
     POLY_FT4* prim;
     u16       digit;
     u32       scale;

@@ -1,15 +1,24 @@
 /* magic172: one source file; the bytes show no boundary inside this image. */
 #include "magic172_03.h"
 
+static void BMagic_MagicBallInit(void);
+static void BMagic_MagicBallDrawBoltWide(s32 angle, s32 spread);
+static void BMagic_MagicBallDrawBoltNarrow(s32 angle, s32 spread);
+static void BMagic_MagicBallDrawDisc(void);
+static void BMagic_MagicBallDrawRing(void);
+static void BMagic_MagicBallDrawWaveInner(void);
+static void BMagic_MagicBallDrawWaveOuter(void);
+static void BMagic_MagicBallDrawTrail(void);
+
 /* func_801EEC04 */
-MATCH void BMagic_MagicBallUpdate(void) {
+MATCH static void BMagic_MagicBallUpdate(void) {
     Callback handlers[2] = {BMagic_MagicBallInit, Effect_MarkDamagedOnZeroTick};
 
     SYS_DISPATCH_TASK(handlers, 1, g_Self);
 }
 
 /* func_801EEC5C */
-MATCH void BMagic_MagicBallInit(void) {
+MATCH static void BMagic_MagicBallInit(void) {
     PartyMember* work;
     PartyMember* target;
     u8           slot;
@@ -49,7 +58,7 @@ MATCH void BMagic_MagicBallInit(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEE7C */
-MATCH void BMagic_MagicBallCoreUpdate(void) {
+MATCH static void BMagic_MagicBallCoreUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicMagicBallCoreStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         switch (SELF(PartyMember)->header.step) {
@@ -101,7 +110,7 @@ MATCH void BMagic_MagicBallCoreUpdate(void) {
 }
 
 /* func_801EF158 */
-MATCH void BMagic_MagicBallCorePlace(void) {
+MATCH static void BMagic_MagicBallCorePlace(void) {
     PartyMember* actor;
     PartyMember* work;
     s32          angle;
@@ -120,7 +129,7 @@ MATCH void BMagic_MagicBallCorePlace(void) {
 }
 
 /* func_801EF210 */
-MATCH void BMagic_MagicBallCoreFly(void) {
+MATCH static void BMagic_MagicBallCoreFly(void) {
     VECTOR       pos;
     PartyMember* actor;
     s32          diff;
@@ -152,7 +161,7 @@ MATCH void BMagic_MagicBallCoreFly(void) {
 }
 
 /* func_801EF3A4 */
-MATCH void BMagic_MagicBallCoreBurst(void) {
+MATCH static void BMagic_MagicBallCoreBurst(void) {
     u8 counter;
     u8 timer;
 
@@ -169,7 +178,7 @@ MATCH void BMagic_MagicBallCoreBurst(void) {
 }
 
 /* func_801EF430 */
-MATCH void BMagic_MagicBallCoreFade(void) {
+MATCH static void BMagic_MagicBallCoreFade(void) {
     u8 timer_next;
 
     SELF(PartyMember)->param.tick += 4;
@@ -185,7 +194,7 @@ MATCH void BMagic_MagicBallCoreFade(void) {
 #include "overlays/bmagic/shared/Effect_TickOnTimerZero.h"
 
 /* func_801EF518 */
-MATCH void BMagic_MagicBallTrailUpdate(void) {
+MATCH static void BMagic_MagicBallTrailUpdate(void) {
     g_BMagicMagicBallTrailStepRoutines[SELF(PartyMember)->header.step]();
     if (SELF(PartyMember)->header.flags & SELF(PartyMember)->header.step) {
         Battle_ProjectRange();
@@ -194,7 +203,7 @@ MATCH void BMagic_MagicBallTrailUpdate(void) {
 }
 
 /* func_801EF590 */
-MATCH void BMagic_MagicBallTrailPlace(void) {
+MATCH static void BMagic_MagicBallTrailPlace(void) {
     PartyMember* actor;
     PartyMember* work;
     s32          angle;
@@ -213,7 +222,7 @@ MATCH void BMagic_MagicBallTrailPlace(void) {
 }
 
 /* func_801EF650 */
-MATCH void BMagic_MagicBallTrailFly(void) {
+MATCH static void BMagic_MagicBallTrailFly(void) {
     PartyMember* actor;
     VECTOR       pos;
 
@@ -233,7 +242,7 @@ MATCH void BMagic_MagicBallTrailFly(void) {
 #include "overlays/bmagic/shared/Effect_TickOnTimerNegative.h"
 
 /* func_801EF7CC */
-MATCH void BMagic_MagicBallDrawDisc(void) {
+MATCH static void BMagic_MagicBallDrawDisc(void) {
     POLY_G3* prim;
     u16      x;
     u16      y;
@@ -266,7 +275,7 @@ MATCH void BMagic_MagicBallDrawDisc(void) {
 }
 
 /* func_801EFA2C */
-MATCH void BMagic_MagicBallDrawRing(void) {
+MATCH static void BMagic_MagicBallDrawRing(void) {
     POLY_G4* prim;
     u16      x;
     u16      y;
@@ -304,7 +313,7 @@ MATCH void BMagic_MagicBallDrawRing(void) {
 }
 
 /* func_801EFD04 */
-MATCH void BMagic_MagicBallDrawWaveInner(void) {
+MATCH static void BMagic_MagicBallDrawWaveInner(void) {
     POLY_G4* prim;
     u16      x;
     u16      y;
@@ -342,7 +351,7 @@ MATCH void BMagic_MagicBallDrawWaveInner(void) {
 }
 
 /* func_801EFFE8 */
-MATCH void BMagic_MagicBallDrawWaveOuter(void) {
+MATCH static void BMagic_MagicBallDrawWaveOuter(void) {
     POLY_G4* prim;
     u16      x;
     u16      y;
@@ -380,7 +389,7 @@ MATCH void BMagic_MagicBallDrawWaveOuter(void) {
 }
 
 /* func_801F02C8 */
-MATCH void BMagic_MagicBallDrawBoltWide(s32 angle, s32 spread) {
+MATCH static void BMagic_MagicBallDrawBoltWide(s32 angle, s32 spread) {
     LINE_G2* prim;
     u16      x;
     u16      y;
@@ -392,7 +401,7 @@ MATCH void BMagic_MagicBallDrawBoltWide(s32 angle, s32 spread) {
 }
 
 /* func_801F05E8 */
-MATCH void BMagic_MagicBallDrawBoltNarrow(s32 angle, s32 spread) {
+MATCH static void BMagic_MagicBallDrawBoltNarrow(s32 angle, s32 spread) {
     LINE_G2* prim;
     u16      x;
     u16      y;
@@ -404,7 +413,7 @@ MATCH void BMagic_MagicBallDrawBoltNarrow(s32 angle, s32 spread) {
 }
 
 /* func_801F0908 */
-MATCH void BMagic_MagicBallDrawTrail(void) {
+MATCH static void BMagic_MagicBallDrawTrail(void) {
     POLY_G3* prim;
     u16      x;
     u16      y;

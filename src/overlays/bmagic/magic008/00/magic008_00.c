@@ -10,7 +10,7 @@ MATCH void BMagic_SkillStrikeGrowUpdate(void) {
 }
 
 /* func_801EED5C */
-MATCH void BMagic_SkillStrikeGrowInit(void) {
+MATCH static void BMagic_SkillStrikeGrowInit(void) {
     BattleEffect* slot;
     PartyMember*  work;
     u32           index;
@@ -55,7 +55,7 @@ MATCH void BMagic_SkillStrikeGlowUpdate(void) {
 }
 
 /* func_801EF0B8 */
-MATCH void BMagic_SkillStrikeGlowInit(void) {
+MATCH static void BMagic_SkillStrikeGlowInit(void) {
     BattleEffect* slot;
     PartyMember*  work;
     u32           index;
@@ -82,7 +82,7 @@ MATCH void BMagic_SkillStrikeGlowInit(void) {
 }
 
 /* func_801EF324 */
-MATCH void BMagic_SkillStrikeGlowEnd(void) {
+MATCH static void BMagic_SkillStrikeGlowEnd(void) {
     u16* battle_flags;
 
     if (SELF(PartyMember)->param.tick == 0xFF) {
@@ -103,7 +103,7 @@ MATCH void BMagic_SkillStrikeDashUpdate(void) {
 }
 
 /* func_801EF3F0 */
-MATCH void BMagic_SkillStrikeDashInit(void) {
+MATCH static void BMagic_SkillStrikeDashInit(void) {
     BattleEffect* slot;
     PartyMember*  work;
     u32           index;
@@ -137,11 +137,11 @@ MATCH void BMagic_SkillStrikeDashInit(void) {
 #include "overlays/bmagic/shared/Effect_RestorePaletteAndReleaseActive.h"
 
 /* func_801EF6AC */
-MATCH void BMagic_SkillStrikeDashEnd(void) {
+MATCH static void BMagic_SkillStrikeDashEnd(void) {
     EFFECT_RESTORE_PALETTE_AND_RELEASE_ACTIVE();
 }
 
-MATCH void Effect_StartPlaying_801EF728(void) {
+MATCH static void Effect_StartPlaying_801EF728(void) {
     u16* flags;
 
     BATTLE_RAISE_EFFECT_PLAYING();
@@ -156,7 +156,7 @@ MATCH void func_801EF75C(void) {
 }
 
 /* func_801EF7C8 */
-MATCH void BMagic_SkillStrikeTwoBlowsInit(void) {
+MATCH static void BMagic_SkillStrikeTwoBlowsInit(void) {
     BattleEffect* slot;
     PartyMember*  work;
     u32           index;
@@ -179,11 +179,11 @@ MATCH void BMagic_SkillStrikeTwoBlowsInit(void) {
 }
 
 /* func_801EF9D4 */
-MATCH void BMagic_SkillStrikeTwoBlowsEnd(void) {
+MATCH static void BMagic_SkillStrikeTwoBlowsEnd(void) {
     MAGIC008_RELEASE_ACTIVE_AT_END();
 }
 
-MATCH void Effect_StartPlaying_801EFA40(void) {
+MATCH static void Effect_StartPlaying_801EFA40(void) {
     u16* flags;
 
     BATTLE_RAISE_EFFECT_PLAYING();
@@ -199,8 +199,11 @@ MATCH void BMagic_SkillStrikeThreeBlowsUpdate(void) {
 
 #include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.h"
 
+static u32  BMagic_SkillStrikeFollowUp(void);
+static void Effect_DrawScreenFade(void);
+
 /* func_801EFAD4 */
-MATCH void BMagic_SkillStrikeThreeBlowsInit(void) {
+MATCH static void BMagic_SkillStrikeThreeBlowsInit(void) {
     BattleEffect* slot;
     PartyMember*  work;
     u32           index;
@@ -220,11 +223,11 @@ MATCH void BMagic_SkillStrikeThreeBlowsInit(void) {
 }
 
 /* func_801EFC90 */
-MATCH void BMagic_SkillStrikeThreeBlowsEnd(void) {
+MATCH static void BMagic_SkillStrikeThreeBlowsEnd(void) {
     MAGIC008_RELEASE_ACTIVE_AT_END();
 }
 
-MATCH void Effect_StartPlaying_801EFCFC(void) {
+MATCH static void Effect_StartPlaying_801EFCFC(void) {
     u16* flags;
 
     BATTLE_RAISE_EFFECT_PLAYING();
@@ -239,7 +242,7 @@ MATCH void BMagic_SkillStrikeUpdate(void) {
 }
 
 /* func_801EFD90 */
-MATCH void BMagic_SkillStrikeInit(void) {
+MATCH static void BMagic_SkillStrikeInit(void) {
     BattleEffect* slot;
     PartyMember*  work;
     u32           index;
@@ -277,7 +280,7 @@ MATCH void BMagic_SkillStrikeInit(void) {
 }
 
 /* func_801F0018 */
-MATCH void BMagic_SkillStrikeSpawnFollowUp(void) {
+MATCH static void BMagic_SkillStrikeSpawnFollowUp(void) {
     PartyMember* actor;
     PartyMember* work;
     u8           slot;
@@ -315,7 +318,7 @@ MATCH void BMagic_SkillStrikeSpawnFollowUp(void) {
 #include "overlays/bmagic/shared/Effect_StartOnZeroTick.h"
 
 /* func_801F0230 */
-MATCH u32 BMagic_SkillStrikeFollowUp(void) {
+MATCH static u32 BMagic_SkillStrikeFollowUp(void) {
     return g_Battle.action_id == ABILITY_MIND_FLAY ? BMAGIC_SKILL_STRIKE_FOLLOW_UP_MIND_FLAY : BMAGIC_SKILL_STRIKE_FOLLOW_UP_NONE;
 }
 
@@ -335,7 +338,7 @@ MATCH void BMagic_SkillStrikeGrowRun(void) {
 }
 
 /* func_801F0330 */
-MATCH void BMagic_SkillStrikeGrowStart(void) {
+MATCH static void BMagic_SkillStrikeGrowStart(void) {
     SELF(PartyMember)->scale.x = COORD_ONE;
     SELF(PartyMember)->scale.y = COORD_ONE;
     SELF(PartyMember)->unk_48  = 2;
@@ -344,7 +347,7 @@ MATCH void BMagic_SkillStrikeGrowStart(void) {
 }
 
 /* func_801F037C */
-MATCH void BMagic_SkillStrikeGrowScaleUp(void) {
+MATCH static void BMagic_SkillStrikeGrowScaleUp(void) {
     PartyMember* work = SELF(PartyMember);
     u8           timer;
 
@@ -359,7 +362,7 @@ MATCH void BMagic_SkillStrikeGrowScaleUp(void) {
 }
 
 /* func_801F03FC */
-MATCH void BMagic_SkillStrikeGrowStrike(void) {
+MATCH static void BMagic_SkillStrikeGrowStrike(void) {
     u8 counter;
 
     Script_AnimStepOnce();
@@ -373,7 +376,7 @@ MATCH void BMagic_SkillStrikeGrowStrike(void) {
 }
 
 /* func_801F047C */
-MATCH void BMagic_SkillStrikeGrowWait(void) {
+MATCH static void BMagic_SkillStrikeGrowWait(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         SELF(PartyMember)->unk_09 = 0xF;
@@ -382,7 +385,7 @@ MATCH void BMagic_SkillStrikeGrowWait(void) {
 }
 
 /* func_801F04DC */
-MATCH void BMagic_SkillStrikeGrowScaleDown(void) {
+MATCH static void BMagic_SkillStrikeGrowScaleDown(void) {
     Actor* work;
     u8     timer;
 
@@ -398,7 +401,7 @@ MATCH void BMagic_SkillStrikeGrowScaleDown(void) {
 }
 
 /* func_801F0548 */
-MATCH void Effect_End(void) {
+MATCH static void Effect_End(void) {
     Effect_Reset();
 }
 
@@ -415,7 +418,7 @@ MATCH void BMagic_SkillStrikeGlowRun(void) {
 
 /* Starts the effect: semi-transparent, tinted, at the scroll target on the battler's depth. */
 /* func_801F05FC */
-MATCH void BMagic_SkillStrikeGlowStart(void) {
+MATCH static void BMagic_SkillStrikeGlowStart(void) {
     PartyMember* work;
     s8           value;
 
@@ -441,7 +444,7 @@ MATCH void BMagic_SkillStrikeGlowStart(void) {
 }
 
 /* func_801F0710 */
-MATCH void BMagic_SkillStrikeGlowBrighten(void) {
+MATCH static void BMagic_SkillStrikeGlowBrighten(void) {
     u8 count;
 
     SELF(PartyMember)->unk_5D += 3;
@@ -456,7 +459,7 @@ MATCH void BMagic_SkillStrikeGlowBrighten(void) {
 }
 
 /* func_801F07D4 */
-MATCH void BMagic_SkillStrikeGlowStrike(void) {
+MATCH static void BMagic_SkillStrikeGlowStrike(void) {
     u8 counter;
 
     Script_AnimStepOnce();
@@ -471,7 +474,7 @@ MATCH void BMagic_SkillStrikeGlowStrike(void) {
 }
 
 /* func_801F0864 */
-MATCH void BMagic_SkillStrikeGlowWait(void) {
+MATCH static void BMagic_SkillStrikeGlowWait(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
         SELF(PartyMember)->unk_09 = 0x20;
@@ -480,7 +483,7 @@ MATCH void BMagic_SkillStrikeGlowWait(void) {
 }
 
 /* func_801F08C4 */
-MATCH void BMagic_SkillStrikeGlowDim(void) {
+MATCH static void BMagic_SkillStrikeGlowDim(void) {
     u8 counter;
 
     SELF(PartyMember)->unk_5D -= 3;
@@ -503,14 +506,14 @@ MATCH void BMagic_SkillStrikeEffectUpdate(void) {
 }
 
 /* func_801F09D0 */
-MATCH void BMagic_SkillStrikeEffectStart(void) {
+MATCH static void BMagic_SkillStrikeEffectStart(void) {
     SELF(PartyMember)->unk_09      = func_800AFF98();
     SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     Area_AddGridActor();
 }
 
 /* func_801F0A20 */
-MATCH void BMagic_SkillStrikeEffectSwing(void) {
+MATCH static void BMagic_SkillStrikeEffectSwing(void) {
     u8 timer;
 
     timer                     = SELF(PartyMember)->unk_09 - 1;
@@ -528,7 +531,7 @@ MATCH void BMagic_SkillStrikeEffectSwing(void) {
 }
 
 /* func_801F0AC8 */
-MATCH void BMagic_SkillStrikeEffectHit(void) {
+MATCH static void BMagic_SkillStrikeEffectHit(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Battle_MarkDamaged(g_Battle.target_selector);
         BATTLE_ACTIVE_WORK->param.tick -= 1;
@@ -538,7 +541,7 @@ MATCH void BMagic_SkillStrikeEffectHit(void) {
 }
 
 /* func_801F0B44 */
-MATCH void BMagic_SkillStrikeEffectEnd(void) {
+MATCH static void BMagic_SkillStrikeEffectEnd(void) {
     if (SELF(PartyMember)->unk_09 < 0xCU) {
         if (g_Battle.action_id != ABILITY_FEIGN_SWING) {
             Effect_DrawScreenFade();
@@ -563,7 +566,7 @@ MATCH void BMagic_SkillStrikeDashRun(void) {
 }
 
 /* func_801F0E54 */
-MATCH void BMagic_SkillStrikeDashStart(void) {
+MATCH static void BMagic_SkillStrikeDashStart(void) {
     s8 tint;
 
     SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
@@ -586,7 +589,7 @@ MATCH void BMagic_SkillStrikeDashStart(void) {
 }
 
 /* func_801F0FA4 */
-MATCH void BMagic_SkillStrikeDashFlicker(void) {
+MATCH static void BMagic_SkillStrikeDashFlicker(void) {
     u8 value;
 
     if (g_FrameCount & 0x1) {
@@ -606,7 +609,7 @@ MATCH void BMagic_SkillStrikeDashFlicker(void) {
 }
 
 /* func_801F1090 */
-MATCH void BMagic_SkillStrikeDashStrike(void) {
+MATCH static void BMagic_SkillStrikeDashStrike(void) {
     u8 value;
 
     if (g_FrameCount & 0x1) {
@@ -628,14 +631,14 @@ MATCH void BMagic_SkillStrikeDashStrike(void) {
 }
 
 /* func_801F117C */
-MATCH void BMagic_SkillStrikeDashWait(void) {
+MATCH static void BMagic_SkillStrikeDashWait(void) {
     if ((Script_AnimStepOnce() & BYTE_MASK) != 0u) {
         SELF(PartyMember)->header.step += 1u;
     }
 }
 
 /* func_801F11C4 */
-MATCH void BMagic_SkillStrikeDashFade(void) {
+MATCH static void BMagic_SkillStrikeDashFade(void) {
     SELF(PartyMember)->unk_5D -= 3;
     SELF(PartyMember)->unk_5E -= 3;
     SELF(PartyMember)->unk_5F -= 3;
@@ -646,7 +649,7 @@ MATCH void BMagic_SkillStrikeDashFade(void) {
 }
 
 /* func_801F1274 */
-MATCH void Effect_End_801F1274(void) {
+MATCH static void Effect_End_801F1274(void) {
     Effect_Reset();
 }
 
@@ -664,14 +667,14 @@ MATCH void BMagic_SkillStrikeTwoBlowsRun(void) {
 #include "overlays/bmagic/shared/Effect_SetDuration.h"
 
 /* func_801F1384 */
-MATCH void BMagic_SkillStrikeTwoBlowsStrike(void) {
+MATCH static void BMagic_SkillStrikeTwoBlowsStrike(void) {
     u8 timer;
 
     MAGIC008_COUNT_DOWN_MARK_DAMAGED(2);
 }
 
 /* func_801F1400 */
-MATCH void BMagic_SkillStrikeTwoBlowsWait(void) {
+MATCH static void BMagic_SkillStrikeTwoBlowsWait(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         if (SELF(PartyMember)->header.step == 5) {
             g_BattleEffectBattler->param.tick = 0xFF;
@@ -681,7 +684,7 @@ MATCH void BMagic_SkillStrikeTwoBlowsWait(void) {
 }
 
 /* func_801F1474 */
-MATCH void BMagic_SkillStrikeTwoBlowsHit(void) {
+MATCH static void BMagic_SkillStrikeTwoBlowsHit(void) {
     /* FAKE: retail reserves 16 bytes of frame that no statement uses; pure C differs only in that frame. */
     FAKE_STACK_PADS(u8, 16);
     u8 count;
@@ -690,7 +693,7 @@ MATCH void BMagic_SkillStrikeTwoBlowsHit(void) {
 }
 
 /* func_801F16E8 */
-MATCH void Effect_End_801F16E8(void) {
+MATCH static void Effect_End_801F16E8(void) {
     Effect_Reset();
 }
 
@@ -705,19 +708,19 @@ MATCH void BMagic_SkillStrikeThreeBlowsRun(void) {
     }
 }
 
-MATCH void Effect_SetDuration_801F17BC(void) {
+MATCH static void Effect_SetDuration_801F17BC(void) {
     BMAGIC_RELOAD_TIMER_AND_STEP();
 }
 
 /* func_801F1804 */
-MATCH void BMagic_SkillStrikeThreeBlowsStrike(void) {
+MATCH static void BMagic_SkillStrikeThreeBlowsStrike(void) {
     u8 timer;
 
     MAGIC008_COUNT_DOWN_MARK_DAMAGED(2);
 }
 
 /* func_801F1880 */
-MATCH void BMagic_SkillStrikeThreeBlowsWait(void) {
+MATCH static void BMagic_SkillStrikeThreeBlowsWait(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         if (SELF(PartyMember)->header.step == 8) {
             g_BattleEffectBattler->param.tick = 0xFF;
@@ -727,7 +730,7 @@ MATCH void BMagic_SkillStrikeThreeBlowsWait(void) {
 }
 
 /* func_801F18F4 */
-MATCH void BMagic_SkillStrikeThreeBlowsHit(void) {
+MATCH static void BMagic_SkillStrikeThreeBlowsHit(void) {
     /* FAKE: retail reserves 16 bytes of frame that no statement uses; pure C differs only in that frame. */
     FAKE_STACK_PADS(u8, 16);
     u8 count;
@@ -740,6 +743,6 @@ MATCH void BMagic_SkillStrikeThreeBlowsHit(void) {
 }
 
 /* func_801F1BCC */
-MATCH void Effect_End_801F1BCC(void) {
+MATCH static void Effect_End_801F1BCC(void) {
     Effect_Reset();
 }

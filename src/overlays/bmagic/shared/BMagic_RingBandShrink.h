@@ -1,6 +1,6 @@
 /* Ring band mode 1: raises the phase (byte 0x0B) by 1 and the wave height (byte 0x0A) by 2 per frame while the radius step falls by 2; at BMAGIC_RING_BAND_SHRINK_LIMIT advances header.mode. */
 /* func_801EF09C (magic055), func_801EF09C (magic091) */
-MATCH void BMagic_RingBandShrink(void) {
+MATCH static void BMagic_RingBandShrink(void) {
     u8 counter;
 
     SELF(PartyMember)->param.tick += 1;

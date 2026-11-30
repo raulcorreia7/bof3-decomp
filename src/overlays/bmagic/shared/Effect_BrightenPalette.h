@@ -1,4 +1,4 @@
-MATCH void Effect_BrightenPalette(void) {
+MATCH static void Effect_BrightenPalette(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r++;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g++;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b++;

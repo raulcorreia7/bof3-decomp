@@ -3,7 +3,7 @@
 #include "overlays/bmagic/shared/Effect_LaunchSparkleBurst.h"
 
 /* func_801EF058 */
-MATCH void BMagic_VigorActorStart(void) {
+MATCH static void BMagic_VigorActorStart(void) {
     PartyMember* battler;
     u8           slot;
     u8           index;
@@ -29,12 +29,16 @@ MATCH void BMagic_VigorActorStart(void) {
 
 #include "overlays/bmagic/shared/Effect_EndRecovery.h"
 
+static void Effect_SparkleDrawDisc(void);
+static void Effect_SparkleDrawRays(u16 angle, u16 radius);
+static void Effect_SparkleDrawWedges(u16 angle, u16 radius);
+
 /* func_801EF710 */
 MATCH void BMagic_DispatchEffectModeAt1(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 1, D_801F20DC);
 }
 
-MATCH void func_801EF754(void) {
+MATCH static void func_801EF754(void) {
     StepHandlers3 handlers;
     u8            radius;
 
@@ -52,7 +56,7 @@ MATCH void func_801EF754(void) {
 
 #include "overlays/bmagic/shared/Effect_SparkleLaunch.h"
 
-MATCH void func_801EFA50(void) {
+MATCH static void func_801EFA50(void) {
     s32 wave;
     u16 phase;
     u8  tick;
@@ -60,7 +64,7 @@ MATCH void func_801EFA50(void) {
     BMAGIC_SWAY_ADVANCE_WORK(D_801F20DC)
 }
 
-MATCH void func_801EFB00(void) {
+MATCH static void func_801EFB00(void) {
     u16 phase;
     u8  timer;
 

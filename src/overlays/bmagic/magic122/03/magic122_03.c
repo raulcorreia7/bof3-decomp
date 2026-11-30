@@ -5,13 +5,13 @@ void BMagic_FlameBreathBeamDrawTextured(void);
 void BMagic_FlameBreathStart(void);
 
 /* func_801EEC04 */
-MATCH void BMagic_FlameBreathTask(void) {
+MATCH static void BMagic_FlameBreathTask(void) {
     Callback handlers[2] = {BMagic_FlameBreathStart, func_801EEDFC};
     SYS_DISPATCH_TASK(handlers, 1, g_Self);
 }
 
 /* func_801EEC5C */
-MATCH void BMagic_FlameBreathStart(void) {
+MATCH static void BMagic_FlameBreathStart(void) {
     PartyMember* battler;
     PartyMember* task;
     PartyMember* owner;
@@ -71,7 +71,7 @@ MATCH void BMagic_FlameBreathStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEEA0 */
-MATCH void BMagic_FlameBreathBeamRun(void) {
+MATCH static void BMagic_FlameBreathBeamRun(void) {
     SYS_DISPATCH_BYTE(g_BMagicFlameBreathBeamRoutines, SELF(PartyMember)->header.step);
     if (g_BattleEffectBattler->param.tick != 0xFF) {
         if (SELF(PartyMember)->header.step != 0) {
@@ -82,7 +82,7 @@ MATCH void BMagic_FlameBreathBeamRun(void) {
 }
 
 /* func_801EEF2C */
-MATCH void BMagic_FlameBreathBeamAim(void) {
+MATCH static void BMagic_FlameBreathBeamAim(void) {
     PartyMember* battler;
     PartyMember* work;
 
@@ -133,7 +133,7 @@ MATCH void BMagic_FlameBreathBeamAim(void) {
 }
 
 /* func_801EF158 */
-MATCH void BMagic_FlameBreathBeamWiden(void) {
+MATCH static void BMagic_FlameBreathBeamWiden(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -153,7 +153,7 @@ MATCH void BMagic_FlameBreathBeamWiden(void) {
 #include "overlays/bmagic/shared/Effect_CountUpAndFinishAt136.h"
 
 /* func_801EF324 */
-MATCH void BMagic_FlameBreathBeamDrawTextured(void) {
+MATCH static void BMagic_FlameBreathBeamDrawTextured(void) {
     POLY_GT4* prim;
     s32       tpage;
     s32       i;
@@ -238,7 +238,7 @@ MATCH void BMagic_FlameBreathBeamDrawTextured(void) {
 
 /* Draws the trail: for each step, two Gouraud quads either side of a path that swings on a sine, widening with the step. */
 /* func_801EFBA8 */
-MATCH void BMagic_FlameBreathBeamDrawGlow(void) {
+MATCH static void BMagic_FlameBreathBeamDrawGlow(void) {
     POLY_G4* prim;
     s32      iteration;
     s32      inner_angle;

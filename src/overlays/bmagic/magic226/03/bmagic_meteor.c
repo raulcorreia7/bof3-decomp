@@ -7,13 +7,16 @@
 
 #include "overlays/bmagic/shared/BMagic_DrawDarkRing.h"
 
+static void BMagic_MeteorStrikeDrawFragment(void);
+static void BMagic_MeteorStrikeDrawRing(void);
+
 /* func_801EFD84 */
 MATCH void BMagic_MeteorStrikeSlotUpdate(void) {
     SYS_DISPATCH_TASK(g_BMagicMeteorStrikeSlotModeRoutines, 1, g_Self);
 }
 
 /* func_801EFDC8 */
-MATCH void BMagic_MeteorStrikeFragmentUpdate(void) {
+MATCH static void BMagic_MeteorStrikeFragmentUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicMeteorStrikeFragmentStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
@@ -23,7 +26,7 @@ MATCH void BMagic_MeteorStrikeFragmentUpdate(void) {
 
 /* Starts the meteor's arc. */
 /* func_801EFE48 */
-MATCH void BMagic_MeteorStrikeFragmentLaunch(void) {
+MATCH static void BMagic_MeteorStrikeFragmentLaunch(void) {
     s16* angle_cell;
     s32  phase;
 
@@ -44,7 +47,7 @@ MATCH void BMagic_MeteorStrikeFragmentLaunch(void) {
 
 /* Moves the effect in a circle of radius 2 around its origin by the angle byte 0x0B, arcs it in z with its velocity, and relaunches the arc every 16 frames from the rise speed the ticker picks. */
 /* func_801EFF88 */
-MATCH void BMagic_MeteorStrikeFragmentRise(void) {
+MATCH static void BMagic_MeteorStrikeFragmentRise(void) {
     s16* angle_cell;
     s32  phase;
     u8   count;
@@ -69,7 +72,7 @@ MATCH void BMagic_MeteorStrikeFragmentRise(void) {
 
 /* Rocks the effect by the angle its ticker selects, drifts it along z by its velocity, and clears it when its counter runs out. */
 /* func_801F00B0 */
-MATCH void BMagic_MeteorStrikeFragmentFall(void) {
+MATCH static void BMagic_MeteorStrikeFragmentFall(void) {
     s16* angle_cell;
     s32  angle;
     s8   timer;
@@ -92,7 +95,7 @@ MATCH void BMagic_MeteorStrikeFragmentFall(void) {
 }
 
 /* func_801F01B8 */
-MATCH void BMagic_MeteorStrikeDrawFragment(void) {
+MATCH static void BMagic_MeteorStrikeDrawFragment(void) {
     POLY_FT4* prim;
 
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), NULL);
@@ -114,12 +117,12 @@ MATCH void BMagic_MeteorStrikeDrawFragment(void) {
 }
 
 /* func_801F04D4 */
-MATCH void BMagic_MeteorStrikeRingUpdate(void) {
+MATCH static void BMagic_MeteorStrikeRingUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW(g_BMagicMeteorStrikeRingStepRoutines, BMagic_MeteorStrikeDrawRing);
 }
 
 /* func_801F055C */
-MATCH void BMagic_MeteorStrikeRingPlace(void) {
+MATCH static void BMagic_MeteorStrikeRingPlace(void) {
     PartyMember* src;
     PartyMember* dst;
     s32          z;
@@ -140,7 +143,7 @@ MATCH void BMagic_MeteorStrikeRingPlace(void) {
 }
 
 /* func_801F061C */
-MATCH void BMagic_MeteorStrikeRingRise(void) {
+MATCH static void BMagic_MeteorStrikeRingRise(void) {
     PartyMember* src;
     PartyMember* work;
     u8           count;
@@ -158,7 +161,7 @@ MATCH void BMagic_MeteorStrikeRingRise(void) {
 }
 
 /* func_801F068C */
-MATCH void BMagic_MeteorStrikeRingFade(void) {
+MATCH static void BMagic_MeteorStrikeRingFade(void) {
     PartyMember* battler;
     PartyMember* task;
 
@@ -178,7 +181,7 @@ MATCH void BMagic_MeteorStrikeRingFade(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
 /* func_801F07D4 */
-MATCH void BMagic_MeteorStrikeDrawRing(void) {
+MATCH static void BMagic_MeteorStrikeDrawRing(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;

@@ -14,7 +14,4 @@ extern MagicModule   g_BMagicModule;
 
 void func_801DE8C0(s8 index, s8 record_type, u8* text);
 
-/* func_801EF55C */
-void BMagic_ForetellDrawTiles(void);
-
 #endif

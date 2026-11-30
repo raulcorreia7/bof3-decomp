@@ -171,7 +171,4 @@ extern char D_801D0C2C[];
 extern u8   D_801D8780[];
 extern u8   D_801D8EE0[];
 
-/* The panel cells this unit gives a role: each names the panel record it reads. */
-#define PANEL_EQUIP_CATEGORY(panel) ((panel).v.work[0])
-
 #endif

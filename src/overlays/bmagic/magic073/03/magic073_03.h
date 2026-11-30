@@ -8,10 +8,6 @@
 extern StepHandlers6 D_801EEC04;
 extern BMagicEffect* D_801F21F0;
 
-/* func_801EED18 */
-void BMagic_VitalizeSpawn(void);
-void func_801EEF50(void);
-
 u8 func_801F04A4(void);
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */

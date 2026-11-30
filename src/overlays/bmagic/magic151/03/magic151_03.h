@@ -31,10 +31,6 @@ extern s8          D_801EB0B1[];
 extern s32         D_801EC364;
 extern s32         D_801EC368;
 extern s32         D_801EC36C;
-/* func_801EEE38 */
-void               BMagic_AccessionSoloUpdate(void);
-/* func_801EF318 */
-void               BMagic_AccessionMergeUpdate(void);
 
 /* D_801EEC10 */
 extern StepHandlers5 g_BMagicAccessionSoloStepRoutines;
@@ -46,12 +42,6 @@ extern StepHandlers6 g_BMagicAccessionSequenceStepRoutines;
 void                 func_800A68A4(void);
 void                 func_801DE190(u8 slot);
 void                 func_801DE1B0(u8 slot);
-/* func_801F026C */
-void                 BMagic_AccessionDrawDome(void);
-/* func_801F0648 */
-void                 BMagic_AccessionDrawFlare(void);
-/* func_801F0D0C */
-void                 BMagic_AccessionDrawRay(u8 azimuth, u8 polar);
 /* func_801F14D0 */
 void                 BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask);
 
@@ -67,8 +57,5 @@ extern Callback    g_BMagicAccessionBandStepRoutines[];
 /* D_801F250C */
 extern Callback    g_BMagicAccessionGlowStepRoutines[];
 extern MagicModule g_BMagicModule;
-void               Effect_SetActorMatrix_801F1DC0(void);
-void               BMagic_DrawGlowRingInner(void);
-void               BMagic_DrawGlowRingOuter(void);
 
 #endif

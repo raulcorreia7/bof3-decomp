@@ -3,7 +3,10 @@
 /* func_801EFF44 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EFF88(void) {
+static void func_801F012C(void);
+static void func_801F0428(void);
+
+MATCH static void func_801EFF88(void) {
     SYS_DISPATCH_BYTE(D_801F0BBC, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         func_801F012C();
@@ -12,7 +15,7 @@ MATCH void func_801EFF88(void) {
 
 #include "overlays/bmagic/shared/Effect_ClearTimerNextStep.h"
 
-MATCH void func_801F0030(void) {
+MATCH static void func_801F0030(void) {
     u8 count;
 
     count                     = SELF(PartyMember)->unk_09 + 1;
@@ -23,7 +26,7 @@ MATCH void func_801F0030(void) {
     }
 }
 
-MATCH void func_801F0090(void) {
+MATCH static void func_801F0090(void) {
     PartyMember* work;
 
     MAGIC060_ADVANCE_AT_EFFECT_PARAM(0x83);
@@ -34,7 +37,7 @@ MATCH void func_801F0090(void) {
 /* The shade the screen tile fades to. */
 #define SCREEN_SHADE g_ScratchPad.cells.words[1]
 
-MATCH void func_801F012C(void) {
+MATCH static void func_801F012C(void) {
     TILE* tile;
 
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256));
@@ -51,21 +54,21 @@ MATCH void func_801F012C(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256));
 }
 
-MATCH void func_801F0254(void) {
+MATCH static void func_801F0254(void) {
     SYS_DISPATCH_BYTE(D_801F0BCC, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         func_801F0428();
     }
 }
 
-MATCH void func_801F02CC(void) {
+MATCH static void func_801F02CC(void) {
     if (g_BattleEffectBattler->param.tick == 1) {
         SELF(PartyMember)->unk_09 = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }
 
-MATCH void func_801F031C(void) {
+MATCH static void func_801F031C(void) {
     u8 count;
 
     count                     = SELF(PartyMember)->unk_09 + 1;
@@ -76,13 +79,13 @@ MATCH void func_801F031C(void) {
     }
 }
 
-MATCH void func_801F037C(void) {
+MATCH static void func_801F037C(void) {
     PartyMember* work;
 
     MAGIC060_ADVANCE_AT_EFFECT_PARAM(0x83);
 }
 
-MATCH void func_801F03BC(void) {
+MATCH static void func_801F03BC(void) {
     PartyMember* active;
 
     SELF(PartyMember)->unk_09 = SELF(PartyMember)->unk_09 - 2;
@@ -94,7 +97,7 @@ MATCH void func_801F03BC(void) {
 }
 
 /* Draws the turning grey square at the screen centre: four corners a quarter turn apart on a circle that grows with byte 0x09, shaded by a third of it. */
-MATCH void func_801F0428(void) {
+MATCH static void func_801F0428(void) {
     POLY_G4* prim;
     u8       shade;
 
@@ -121,11 +124,11 @@ MATCH void func_801F0428(void) {
 }
 
 /* func_801F07E8 */
-MATCH void BMagic_DispatchEffectStepAt11(void) {
+MATCH static void BMagic_DispatchEffectStepAt11(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines + 11, 2, g_Self);
 }
 
-MATCH void func_801F082C(void) {
+MATCH static void func_801F082C(void) {
     PartyMember** actor;
 
     actor = &g_Battle.selected_actor;
@@ -135,7 +138,7 @@ MATCH void func_801F082C(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801F08B8(void) {
+MATCH static void func_801F08B8(void) {
     if (g_FrameCount & 1) {
         g_PaletteFades[SELF(PartyMember)->param.tick].offset.r += 1;
         g_PaletteFades[SELF(PartyMember)->param.tick].offset.g += 1;
@@ -146,7 +149,7 @@ MATCH void func_801F08B8(void) {
     }
 }
 
-MATCH void func_801F09E0(void) {
+MATCH static void func_801F09E0(void) {
     if (g_FrameCount & 1) {
         g_PaletteFades[SELF(PartyMember)->param.tick].offset.r -= 1;
         g_PaletteFades[SELF(PartyMember)->param.tick].offset.g -= 1;

@@ -1,6 +1,9 @@
 /* magic158: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic158_03.h"
 
+static void func_801EED04(void);
+static void BMagic_CharmMoteDraw(void);
+
 #include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.h"
 
 #include "overlays/bmagic/shared/func_801EED04.h"
@@ -14,12 +17,12 @@
 /* BMagic_CharmMoteRun */
 /* BMagic_CharmMoteRun */
 /* func_801EEF34 */
-MATCH void BMagic_CharmMoteRun(void) {
+MATCH static void BMagic_CharmMoteRun(void) {
     BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(D_801EF788, func_801EF2F0, BMagic_CharmMoteDraw);
 }
 
 /* At the ticker's zero, places the effect half a cell from the battler by the angle byte 0x0B and starts its rise from a random tint row. */
-MATCH void func_801EEFBC(void) {
+MATCH static void func_801EEFBC(void) {
     u8   count;
     s32  phase;
     s32  entry;
@@ -48,7 +51,7 @@ MATCH void func_801EEFBC(void) {
 }
 
 /* func_801EF140 */
-MATCH void BMagic_CharmMoteToOwner(void) {
+MATCH static void BMagic_CharmMoteToOwner(void) {
     u8 count;
     u8 timer;
 
@@ -66,7 +69,7 @@ MATCH void BMagic_CharmMoteToOwner(void) {
     }
 }
 
-MATCH void func_801EF1C8(void) {
+MATCH static void func_801EF1C8(void) {
     s16* angle_cell;
     u8   phase;
 
@@ -94,7 +97,7 @@ MATCH void func_801EF2F0(void) {
 }
 
 /* func_801EF3EC */
-MATCH void BMagic_CharmMoteDraw(void) {
+MATCH static void BMagic_CharmMoteDraw(void) {
     POLY_F4* prim;
     long     depth;
     long     flag;

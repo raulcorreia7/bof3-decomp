@@ -3,8 +3,11 @@
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
+static void func_801F0164(void);
+static void BMagic_DrawGlowRing(void);
+
 /* func_801EEC84 */
-MATCH void BMagic_BlizzardStart(void) {
+MATCH static void BMagic_BlizzardStart(void) {
     u16* dst;
     u16* src;
     u32  i;
@@ -33,7 +36,7 @@ MATCH void BMagic_BlizzardStart(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
-MATCH void func_801EEDD8(void) {
+MATCH static void func_801EEDD8(void) {
     u8 timer;
 
     timer                     = SELF(PartyMember)->unk_09 - 1;
@@ -65,7 +68,7 @@ MATCH void func_801EEEE4(void) {
     }
 }
 
-MATCH void func_801EEFB8(void) {
+MATCH static void func_801EEFB8(void) {
     u8 timer;
 
     timer                     = SELF(PartyMember)->unk_09 - 1;
@@ -132,7 +135,7 @@ MATCH void func_801EEFB8(void) {
 }
 
 /* func_801EF2CC */
-MATCH void BMagic_BlizzardShardGrow(void) {
+MATCH static void BMagic_BlizzardShardGrow(void) {
     SELF(PartyMember)->unk_09 += 2;
     SELF(PartyMember)->timer += 2;
     if (SELF(PartyMember)->unk_09 == g_BMagicBlizzardShardGrowStepRoutines[SELF(PartyMember)->unk_04]) {
@@ -146,7 +149,7 @@ MATCH void BMagic_BlizzardShardGrow(void) {
 
 #include "overlays/bmagic/shared/Effect_CountDownAndFinish.h"
 
-MATCH void func_801EF43C(void) {
+MATCH static void func_801EF43C(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
@@ -158,7 +161,7 @@ MATCH void func_801EF43C(void) {
 }
 
 /* func_801EF4FC */
-MATCH void BMagic_BlizzardShardDrawCrystal(void) {
+MATCH static void BMagic_BlizzardShardDrawCrystal(void) {
     POLY_FT3* tri;
     POLY_FT4* quad;
     long      depth;
@@ -223,7 +226,7 @@ MATCH void BMagic_BlizzardShardDrawCrystal(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
 /* func_801EFB3C */
-MATCH void BMagic_BlizzardShardDrawFan(void) {
+MATCH static void BMagic_BlizzardShardDrawFan(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;
@@ -259,7 +262,7 @@ MATCH void BMagic_BlizzardShardDrawFan(void) {
 #define GLOW_RING_GREEN g_ScratchPad.cells.halves[7]
 
 /* A ring of 8 additive quads around the effect position, from 16 times the effect timer (byte 0x0A) plus 16 out to plus 128, coloured at the inner edge and fading out. */
-MATCH void BMagic_DrawGlowRing(void) {
+MATCH static void BMagic_DrawGlowRing(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;
@@ -298,7 +301,7 @@ MATCH void BMagic_DrawGlowRing(void) {
     }
 }
 
-MATCH void func_801F0164(void) {
+MATCH static void func_801F0164(void) {
     u8 i;
 
     MAGIC096_SUM_X = MAGIC096_SUM_Y = MAGIC096_SUM_Z = MAGIC096_SUM_COUNT = 0;

@@ -1,12 +1,16 @@
 /* magic044: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic044_03.h"
 
+static void func_801EEC5C(void);
+static void Effect_RecordTrail();
+static void Effect_ClearTrail();
+
 /* func_801EEC04 */
-MATCH void BMagic_EvilEyeTask(void) {
+MATCH static void BMagic_EvilEyeTask(void) {
     BMagic_DispatchTaskPair(func_801EEC5C, func_801EEDA0);
 }
 
-MATCH void func_801EEC5C(void) {
+MATCH static void func_801EEC5C(void) {
     PartyMember* task;
     PartyMember* work;
     u16*         src;
@@ -45,7 +49,7 @@ MATCH void func_801EEC5C(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EEE44(void) {
+MATCH static void func_801EEE44(void) {
     SYS_DISPATCH_BYTE(D_801F0A1C, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->unk_04 != 0) {
         if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -58,7 +62,7 @@ MATCH void func_801EEE44(void) {
     }
 }
 
-MATCH void func_801EEEFC(void) {
+MATCH static void func_801EEEFC(void) {
     PartyMember* source;
     PartyMember* record;
     PartyMember* work;
@@ -110,7 +114,7 @@ MATCH void func_801EEEFC(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH void func_801EF138(void) {
+MATCH static void func_801EF138(void) {
     VECTOR       pos;
     PartyMember* actor;
     s32          diff;
@@ -149,7 +153,7 @@ MATCH void func_801EF138(void) {
 }
 
 /* func_801EF320 */
-MATCH void BMagic_EvilEyeBeamTrail(void) {
+MATCH static void BMagic_EvilEyeBeamTrail(void) {
     PartyMember* work;
     u32          slot;
     u8           count;
@@ -184,7 +188,7 @@ MATCH void BMagic_EvilEyeBeamTrail(void) {
 #include "overlays/bmagic/shared/Effect_EndTrail.h"
 
 /* func_801EF4E0 */
-MATCH void BMagic_EvilEyeBeamDrawThin(void) {
+MATCH static void BMagic_EvilEyeBeamDrawThin(void) {
     POLY_G4* prim;
     s32      k;
     s32      tpage;
@@ -239,7 +243,7 @@ MATCH void BMagic_EvilEyeBeamDrawThin(void) {
 }
 
 /* func_801EFA4C */
-MATCH void BMagic_EvilEyeBeamDrawWide(void) {
+MATCH static void BMagic_EvilEyeBeamDrawWide(void) {
     POLY_G4* prim;
     s32      k;
     s32      tpage;

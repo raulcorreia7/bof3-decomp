@@ -87,14 +87,17 @@ MATCH void BMagic_ShieldGemDispatch(void) {
 }
 
 /* func_801EFE98 */
-MATCH void BMagic_ShieldGemUpdate(void) {
+MATCH static void BMagic_ShieldGemUpdate(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 7), 2, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_LaunchFromRing.h"
 
+static void BMagic_SetXFixed(s32 radius);
+static void BMagic_ShieldDrawGem(void);
+
 /* func_801F0010 */
-MATCH void BMagic_ShieldGemRise(void) {
+MATCH static void BMagic_ShieldGemRise(void) {
     s32          timer;
     s32          vel;
     PartyMember* task;
@@ -122,7 +125,7 @@ MATCH void BMagic_ShieldGemRise(void) {
 }
 
 /* func_801F0104 */
-MATCH void BMagic_ShieldGemFall(void) {
+MATCH static void BMagic_ShieldGemFall(void) {
     s32          timer;
     s32          vel;
     PartyMember* task;
@@ -146,7 +149,7 @@ MATCH void BMagic_ShieldGemFall(void) {
 }
 
 /* func_801F01F8 */
-MATCH void BMagic_ShieldGemSpinUp(void) {
+MATCH static void BMagic_ShieldGemSpinUp(void) {
     s32 spin_ticks;
     s32 radius;
     s32 sound;
@@ -190,7 +193,7 @@ MATCH void BMagic_ShieldGemSpinUp(void) {
 }
 
 /* func_801F038C */
-MATCH void BMagic_ShieldGemOrbit(void) {
+MATCH static void BMagic_ShieldGemOrbit(void) {
     s16* angle;
     u16  phase;
     u8   count;
@@ -217,7 +220,7 @@ MATCH void BMagic_ShieldGemOrbit(void) {
 }
 
 /* func_801F050C */
-MATCH void BMagic_ShieldDrawGem(void) {
+MATCH static void BMagic_ShieldDrawGem(void) {
     POLY_G3* prim;
     u8*      start;
     s32      depths[16];
@@ -300,7 +303,7 @@ MATCH void BMagic_ShieldDrawGem(void) {
     func_800AF0F8(x, y, depths, start, 4, sizeof(POLY_G3), 0);
 }
 
-MATCH void BMagic_SetXFixed(s32 radius) {
+MATCH static void BMagic_SetXFixed(s32 radius) {
     POLY_G3* poly;
     s32      tpage;
     s32      i;

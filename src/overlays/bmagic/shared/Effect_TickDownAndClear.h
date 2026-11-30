@@ -5,6 +5,6 @@
     BMAGIC_TICK_EFFECT_WORK();       \
     Effect_Reset()
 
-MATCH void Effect_TickDownAndClear(void) {
+MATCH static void Effect_TickDownAndClear(void) {
     EFFECT_TICK_DOWN_AND_CLEAR();
 }
