@@ -10,18 +10,18 @@ data only those functions use. The retail bytes show where an object ends ([evid
 where they show nothing, the image or engine module is one unit, the smallest grouping that needs no
 invented history.
 
-| Item                               | Rule                                                                                                                                                                                                                                     |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| unit file                          | the bodies in address order, after the image or module header include and the unit's own data; one `c` row of the image's `splat.yaml` at its first function                                                                             |
-| unit name                          | an image with one unit: `<archive>_<slot>.c`; several units: `<role>.c` in lower snake case for what the unit does (`battle_hooks.c`); an unknown role: the offset name (`6FD0.c`) until the functions are known                         |
-| header                             | one per image (`<archive>_<slot>.h`) and one per engine module (`<module>.h`), as [layout](layout.md#lowest-scope-wins) says; a unit has no header of its own                                                                            |
-| shared source                      | a body or run of bodies that several images link: one body header under `src/overlays/<group>/shared/` or `src/shared/`, included where it sits in each unit; the unit is the only includer in its image, so no thin wrapper file exists |
-| same source, other table           | each image keeps its unit and includes the shared body; the value that differs is a setting in the image header ([shared bodies](../.agents/skills/decomp/references/refactor.md#shared-bodies))                                         |
-| `.rodata`                          | compiler-made: jump tables and literals stay inside the unit; the zero fill before the next unit's tables is a row of its own (a one-word data file today)                                                                               |
-| `.data`, `.bss`                    | a table only one unit uses is defined in that unit, `static` once no other unit reads it; a table several units read stays in the image's data file with one `extern` in the image header                                                |
-| draft (`NON_MATCHING`)             | stays inside its unit with its `#else INCLUDE_ASM`; the split writes one assembly file per function of a `c` row, each with the unit's header                                                                                            |
-| hand assembly (`asm/<image>/hand`) | its own row and object, as in the original link                                                                                                                                                                                          |
-| PsyQ member                        | the SDK object itself (`config/sdk/library-units.jsonl`); it bounds the game objects around it                                                                                                                                           |
+| Item                               | Rule                                                                                                                                                                                                                                                           |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| unit file                          | the bodies in address order, after the image or module header include and the unit's own data; one `c` row of the image's `splat.yaml` at its first function                                                                                                   |
+| unit name                          | an image with one unit: `<archive>_<slot>.c`; several units: `<role>.c` in lower snake case for what the unit does (`battle_hooks.c`); a role read from the bodies when the functions are unnamed; no unit file or `c` row is named by an address or an offset |
+| header                             | one per image (`<archive>_<slot>.h`) and one per engine module (`<module>.h`), as [layout](layout.md#lowest-scope-wins) says; a unit has no header of its own                                                                                                  |
+| shared source                      | a body or run of bodies that several images link: one body header under `src/overlays/<group>/shared/` or `src/shared/`, included where it sits in each unit; the unit is the only includer in its image, so no thin wrapper file exists                       |
+| same source, other table           | each image keeps its unit and includes the shared body; the value that differs is a setting in the image header ([shared bodies](../.agents/skills/decomp/references/refactor.md#shared-bodies))                                                               |
+| `.rodata`                          | compiler-made: jump tables and literals stay inside the unit; the zero fill before the next unit's tables is a row of its own (a one-word data file today)                                                                                                     |
+| `.data`, `.bss`                    | a table only one unit uses is defined in that unit, `static` once no other unit reads it; a table several units read stays in the image's data file with one `extern` in the image header                                                                      |
+| draft (`NON_MATCHING`)             | stays inside its unit with its `#else INCLUDE_ASM`; the split writes one assembly file per function of a `c` row, each with the unit's header                                                                                                                  |
+| hand assembly (`asm/<image>/hand`) | its own row and object, as in the original link                                                                                                                                                                                                                |
+| PsyQ member                        | the SDK object itself (`config/sdk/library-units.jsonl`); it bounds the game objects around it                                                                                                                                                                 |
 
 ## Evidence
 
@@ -178,6 +178,16 @@ cannot hold, and no function boundary is proven. `plchar` folds at its recurrenc
 runs and so at least two objects, but no boundary between them is proven; its 68 files stay. A
 split of `commu02` at its one recurrence edge and of `commu05` at its duplicate string moved bytes,
 so both stay as they are until the edge is placed inside its interval.
+
+Area and battle magic images fold the same way. A run that recurs in other images after relocations
+is its own unit and takes one name in every image: `area_screen`, `area_screen_slide`,
+`area_screen_update`, `area_flock`, `area_camera`, `area_palette_fades`, `area_advance_countdown`,
+`area_scene_init_actor` (area), `effect_brighten_palette`, `effect_sparkle_fade`, `effect_sparkle`,
+`bmagic_alloc_effect`, `bmagic_ring_band`, `bmagic_ring_disc`, `bmagic_fire_shadow`,
+`bmagic_vitalize_actor`, `effect_draw_textured_quad` (battle magic). The first unit of an image is
+`<archive>_<slot>.c`. A function that needs `FAKE_DECL_SELF_VOLATILE` is its own unit, because the
+define is per unit; `area099/13` is the example. An image whose draft row names a function file
+(`magic060/00`, `func_801EFCE8`) keeps that file until the draft is matched.
 
 Files counted include data files and headers. bmagic and plchar already hold one or a few units
 per image.

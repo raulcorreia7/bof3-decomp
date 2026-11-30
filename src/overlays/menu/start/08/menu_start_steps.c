@@ -1,0 +1,715 @@
+/* The start menu steps: new game defaults, the first steps and the command step 6. */
+#include "start_08.h"
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+#include "menu/save_data.h"
+#include "area/map.h"
+
+/* The unit reads these globals at both widths, so each function declares the one it needs. */
+#define EXTERN_PARTY_CURSOR_S8 extern s8 D_80148656
+#define EXTERN_PARTY_CURSOR_U8 extern u8 D_80148656
+
+/* Seeds the save image from one starting point of the D_801EBA44 table. */
+#ifdef NON_MATCHING
+NON_MATCHING void func_801D0F2C(u8 start) {
+    u8*       stage;
+    u8*       cell;
+    u8*       src;
+    u8        member;
+    u16       item;
+    u8        kind;
+    u8        id;
+    u8        vital;
+    s32       i;
+    s32       j;
+    SaveData* save;
+    u8*       row;
+
+    g_SaveData.area_id      = D_801EBA44[start].area;
+    g_SaveData.entry_x      = D_801EBA44[start].entry_x;
+    stage                   = g_PartyStage;
+    g_SaveData.entry_y      = D_801EBA44[start].entry_y;
+    g_SaveData.entry_facing = D_801EBA44[start].facing;
+    src                     = D_801EBA44[start].party;
+    for (i = 0; i < 3; i++) {
+        member = src[i];
+        if (member != 0xFF) {
+            stage[i] = member & 0x7F;
+        } else {
+            stage[i] = 0xFF;
+        }
+    }
+    if (start >= 9) {
+        g_Characters[g_CharSlotView[7]].character_id         = 7;
+        g_Characters[g_CharSlotView[7]].base.surprise_chance = 0x37;
+        g_Characters[g_CharSlotView[7]].base.evasion         = 8;
+        g_Characters[g_CharSlotView[7]].base.accuracy        = 0x64;
+        g_Characters[D_80181B18].character_id                = 8;
+        g_Characters[D_80181B18].base.evasion                = 0xC;
+    }
+    EMI_PartyLoadArchives(SP_REF(u8, 0), SP_REF(u8, 1), SP_REF(u8, 2), 0);
+    g_PartySize = 0;
+    src         = D_801EBA44[start].party;
+    for (i = 0; i < 3; i++) {
+        member = *src;
+        if (member != 0xFF && (member & 0x80) == 0) {
+            Party_MemberJoin(member);
+        } else {
+            g_PartyFieldOrder[i]  = 0xFF;
+            g_PartyBattleOrder[i] = 0xFF;
+        }
+        src++;
+    }
+    for (i = 0; i < 7; i++) {
+        g_Characters[i].party_flags |= D_801EBA44[start].party_flags[i];
+        if (D_801EBA44[start].exp[i] != 0) {
+            g_Characters[i].exp = D_801EBA44[start].exp[i];
+        }
+        Char_ApplyLevelUps((u8)i);
+    }
+    Char_RebuildPartyStats();
+    g_Zenny = D_801EBA44[start].zenny;
+    for (i = 0; i < 8; i++) {
+        item = D_801EBA44[start].items[i];
+        kind = item >> 8;
+        id   = item & 0xFF;
+        if (id != 0xFF) {
+            Item_Add(kind, id, 1, 0);
+        }
+    }
+    for (i = 0; i < 16; i++) {
+        vital = D_801EBA44[start].vitals[i];
+        if (vital != 0xFF) {
+            Item_VitalAdd(vital);
+        }
+    }
+    for (i = 0; i < 0x10; i++) {
+        g_SaveData.scene_event_flags[i] = D_801EC214[start][i];
+    }
+    save = &g_SaveData;
+    for (i = 0; i < SCENARIO_COUNT; i++) {
+        row = g_SaveData.scene_flag_rows[i];
+        if (i < start) {
+            row[0]                           = D_801EC174[i][0];
+            g_SaveData.scene_flag_rows[i][1] = D_801EC174[i][1];
+            g_SaveData.scene_flag_rows[i][2] = D_801EC174[i][2];
+            g_SaveData.scene_flag_rows[i][3] = D_801EC174[i][3];
+            g_SaveData.scene_flag_rows[i][4] = D_801EC174[i][4];
+            g_SaveData.scene_flag_rows[i][5] = D_801EC174[i][5];
+            g_SaveData.scene_flag_rows[i][6] = D_801EC174[i][6];
+            g_SaveData.scene_flag_rows[i][7] = D_801EC174[i][7];
+        } else {
+            save->scene_flag_rows[i][7] = 0;
+            save->scene_flag_rows[i][6] = 0;
+            save->scene_flag_rows[i][5] = 0;
+            save->scene_flag_rows[i][4] = 0;
+            save->scene_flag_rows[i][3] = 0;
+            save->scene_flag_rows[i][2] = 0;
+            save->scene_flag_rows[i][1] = 0;
+            row[0]                      = 0;
+        }
+    }
+    for (i = 0; i < 6; i++) {
+        for (j = 3; j >= 0; j--) {
+            g_BattleTargetRows[i][j] = 0xFF;
+        }
+    }
+    for (i = 0; i < 0xC; i++) {
+        for (j = 3; j >= 0; j--) {
+            D_80145518[i][j] = 0xFF;
+        }
+    }
+    g_SaveData.found_genes = D_801EBA44[start].unk_58;
+    if (D_801EBA44[start].unk_58 != 0) {
+        Char_AbilityAdd(0x97, D_80181B17, 0, 0);
+    }
+    for (i = 0; i < 3; i++) {
+        D_801454F4[i][0] = 0;
+        D_801454F4[i][1] = 0;
+        D_801454F4[i][2] = 0;
+    }
+    cell = &D_801454FF;
+    for (j = 0; j < 3; j++) {
+        *cell-- = 0;
+    }
+}
+#else
+INCLUDE_ASM(func_801D0F2C);
+#endif
+
+/* D_801448D8 spelled from g_Characters so the block base stays one symbol. */
+#define START_PARTY ((SaveData*)((u8*)g_Characters - DECOMP_OFFSETOF(SaveData, characters)))
+#define RECORDS     (g_Characters)
+
+MATCH void Party_InitDefaults(void) {
+    u8 index;
+    u8 willpower;
+
+    for (index = 0; index < CHAR_INDEX_WHELP; index++) {
+        RECORDS[index]                                = g_NewGameCharacters[index];
+        willpower                                     = (g_Characters[index].level << 4) / g_NewGameWillpowerCurves[index].level_divisor + g_NewGameWillpowerCurves[index].base;
+        START_PARTY->characters[index].base.willpower = willpower;
+        START_PARTY->characters[index].willpower      = willpower;
+        g_Characters[index].stats.willpower           = willpower;
+    }
+    RECORDS[D_80181B1A] = g_NewGameCharacters[CHAR_INDEX_WHELP];
+}
+
+MATCH void Menu_DispatchStep(void) {
+    SYS_DISPATCH_BYTE(g_MenuStartStepRoutines, g_MenuStep.step);
+}
+
+/* func_801D177C */
+MATCH void Menu_StartStep0(void) {
+    s8         i;
+    s8         j;
+    Character* chr;
+
+    D_80148655 = 0;
+    D_80148662 = 0;
+    D_80148663 = 0;
+    D_80148664 = 0;
+    D_8014866A = 0;
+    D_80148669 = 0;
+    D_80148668 = 0;
+    D_80148665 = 0;
+    for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
+        ((s8*)&D_80148668)[i] = 0;
+    }
+    for (i = 0; i < g_Game.party_size; i++) {
+        Char_RebuildStats(&g_Characters[g_CharSlot[g_PartyFieldOrder[i]]]);
+    }
+    i = 0;
+    while (i < (Party_CountOrder(PARTY_ORDER_FIELD) & BYTE_MASK)) {
+        s_PartyCharacterIds[i] = g_PartyFieldOrder[i];
+        D_801ED613[i]          = g_PartyBattleOrder[i];
+        i++;
+    }
+    for (; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
+        s_PartyCharacterIds[i] = 0xFF;
+        D_801ED613[i]          = 0xFF;
+    }
+    D_80148661 = 0;
+    i          = 0;
+    chr        = g_Characters;
+    for (; i < 8; i++) {
+        if (chr->hp < (chr->stats.max_hp >> 2)) {
+            chr->status |= STATUS_LOW_HP;
+        } else {
+            chr->status &= ~STATUS_LOW_HP;
+        }
+        chr++;
+    }
+    for (i = 0; i < 5; i++) {
+        s_ChoiceMenuCursors[i] = 0;
+        s_ChoiceMenuValues[i]  = 0;
+    }
+    for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
+        u8* row;
+
+        j   = 0;
+        row = s_SkillOrderCursors[i];
+        for (; j < 4; j++) {
+            row[j] = 0;
+        }
+    }
+    for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
+        u8* row0;
+        u8* row1;
+
+        j    = 0;
+        row0 = s_SkillOrderTypes[i];
+        row1 = s_SkillOrderGroups[i];
+        for (; j < 6; j++) {
+            row0[j] = 0;
+            row1[j] = 0;
+        }
+    }
+    D_801ED891 = 0;
+    D_801ED890 = 0;
+    if (D_80148660 == 1) {
+        g_MenuStep.step     = 5;
+        g_MenuStep.sub_step = 5;
+    } else {
+        func_801D1FDC();
+        g_MenuStep.sub_step = 0;
+        g_MenuStep.step++;
+    }
+}
+
+/* func_801D1B24 */
+MATCH void Menu_StartStep1(void) {
+    SYS_DISPATCH_BYTE(D_801EC380, g_MenuStep.sub_step);
+}
+
+MATCH void func_801D1B60(void) {
+    u8*  saved_work;
+    u8*  step;
+    u16* counter;
+    s8*  selection;
+    s32  input;
+    u16  i;
+    u8   type;
+    u16  total;
+    u8   value;
+
+    Menu_DrawClutStrip(g_WindowClut);
+    saved_work               = SELF_BYTES;
+    g_UIPanelTasks[9].unk_0A = (s8)D_80148655;
+    type                     = D_801EC38C[(s8)D_80148655];
+    SELF_SET(g_Game.members);
+    g_UIPanelTasks[10].u.addr.unk_10 = (s16)type;
+    if ((g_SaveData.return_point.pending == 0 && ((g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) || g_GameAreaId == AREA_ID_DESERT_OF_DEATH_MAP) && (func_801B6470(type) & BYTE_MASK)) ||
+        (g_SaveData.return_point.pending != 0 && (func_801D2190() & BYTE_MASK))) {
+        g_UIPanelTasks[9].unk_0C = 0;
+    } else {
+        g_UIPanelTasks[9].unk_0C = 1;
+    }
+    SELF_SET(saved_work);
+    input = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & (PADLright | PADLleft));
+    if (input & PADLleft) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
+        D_80148654 = 0;
+        D_80148655 = D_80148655 - 1;
+        if ((s8)D_80148655 < 0) {
+            D_80148655 = 6;
+        }
+    }
+    if (input & PADLright) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
+        D_80148654 = 0;
+        D_80148655 = D_80148655 + 1;
+        if ((s8)D_80148655 >= 7) {
+            D_80148655 = 0;
+        }
+    }
+    if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
+        func_801D21F4();
+        step     = &D_80148651;
+        counter  = &g_GameEntrySubstate;
+        total    = *counter + 1;
+        value    = *step + 2;
+        *step    = value;
+        *counter = total;
+        return;
+    }
+    if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
+        selection = (s8*)&D_80148655;
+        if (*selection == 6) {
+            if (g_UIPanelTasks[9].unk_0C == 0) {
+                func_801D21F4();
+                D_8014869C = 1;
+                /* FAKE: retail takes the step counter's address before the increment. */
+                (*(CampMenuStepCounter*)&g_GameEntrySubstate).value++;
+                D_80148651++;
+                return;
+            }
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
+            return;
+        }
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
+        D_80148654               = 5;
+        g_UIPanelTasks[7].state  = 1;
+        g_UIPanelTasks[8].state  = 1;
+        g_UIPanelTasks[9].state  = 1;
+        g_UIPanelTasks[10].state = 1;
+        if (*selection == 0) {
+            for (i = 0; i < (Party_CountOrder(PARTY_ORDER_FIELD) & BYTE_MASK); i++) {
+                g_UIPanelTasks[i + 4].state = 1;
+            }
+        } else if ((s8)D_80148655 == 5) {
+            for (i = 0; i < (Party_CountOrder(PARTY_ORDER_FIELD) & BYTE_MASK); i++) {
+                g_UIPanelTasks[i + 4].state = 7;
+            }
+        } else {
+            for (i = 0; i < (Party_CountOrder(PARTY_ORDER_FIELD) & BYTE_MASK); i++) {
+                g_UIPanelTasks[i + 4].state = 2;
+            }
+        }
+        {
+            u8* last = &D_80148651;
+            *last    = *last + 1;
+        }
+    }
+}
+
+MATCH void func_801D1F38(void) {
+    u8* timer;
+
+    Menu_DrawClutStrip(g_WindowClut);
+    timer = &D_80148654;
+    if (TIMER_EXPIRED(*timer)) {
+        *timer              = 5;
+        g_MenuStep.sub_step = 0;
+        g_MenuStep.state    = 0;
+        D_80148653          = 0;
+        g_MenuStep.step     = D_80148655 + 2;
+    }
+}
+
+MATCH void func_801D1FB4(void) {
+    Menu_DrawClutStrip(g_WindowClut);
+}
+
+MATCH void func_801D1FDC(void) {
+    s32            i;
+    u8             count;
+    u32            index;
+    MenuPanelTask* panel;
+
+    UI_PanelResetTasks();
+    i = 0;
+    for (;;) {
+        count = Party_CountOrder(PARTY_ORDER_FIELD);
+        index = i & BYTE_MASK;
+        if (index >= count) {
+            break;
+        }
+        panel = &g_UIPanelTasks[4 + index];
+
+        panel->unk_0A = i;
+        i += 1;
+        panel->panel  = 6;
+        panel->active = 1;
+        panel->mode   = MENU_START_MODE_CHARACTER;
+        panel->state  = 0;
+        panel->pos.vx = 98;
+        panel->pos.vy = index * 0x36 + 0x3E;
+        panel->unk_0B = 0;
+        panel->unk_0C = 0;
+    }
+    panel         = &g_UIPanelTasks[7];
+    panel->panel  = 6;
+    panel->mode   = MENU_START_MODE_ZENNY;
+    panel->state  = 0;
+    panel->active = 1;
+    panel++;
+    g_UIPanelTasks[7].pos.vx = 200;
+    g_UIPanelTasks[7].pos.vy = 16;
+    panel->panel             = 6;
+    panel->mode              = MENU_START_MODE_PLAY_TIME;
+    panel->state             = 0;
+    panel->active            = 1;
+    panel++;
+    panel->mode          = MENU_START_MODE_CAMP_ICONS;
+    D_80148454           = 0x10;
+    D_80148456           = 0x10;
+    panel->panel         = 6;
+    panel->state         = 0;
+    panel->active        = 1;
+    panel->pos.vx        = 104;
+    panel->pos.vy        = 42;
+    D_8014849A           = 4;
+    panel->unk_0A        = 0;
+    panel->unk_0B        = 0;
+    panel->unk_0C        = 0;
+    panel->u.addr.unk_10 = 0;
+    D_80148499           = 6;
+    D_8014849B           = 0;
+    panel++;
+    panel->active        = 1;
+    panel->pos.vx        = 115;
+    panel->pos.vy        = 16;
+    panel->u.addr.unk_10 = 0;
+}
+
+MATCH s32 func_801D2190(void) {
+    u8 value;
+    u8 code;
+
+    value = Area_CellGetCode(g_Game.members[0].pos.x.part.integer, g_Game.members[0].pos.y.part.integer);
+    code  = value & 0xF0;
+    /* Code 0xA0 and code 0xAF are walkable. */
+    if ((u8)(code + 0x60) >= 2U && code != 0xAF && code != 0x91) {
+        return 1;
+    }
+    return 0;
+}
+
+MATCH void func_801D21F4(void) {
+    u8 saved[PARTY_SLOT_COUNT][3];
+    u8 i;
+    u8 j;
+    u8 count;
+    u8 unmatched;
+
+    count = 0;
+    for (i = 0; i < PARTY_SLOT_COUNT; i++) {
+        if (s_PartyCharacterIds[i] != CHAR_ID_BLANK) {
+            j = 0;
+            do {
+                if (g_PartyFieldOrder[j] != CHAR_ID_BLANK && s_PartyCharacterIds[i] == g_PartyFieldOrder[j]) {
+                    unmatched = 0;
+                    goto add; /* a match skips the not-found flag */
+                }
+                j++;
+                unmatched = 1;
+            } while (j < PARTY_SLOT_COUNT);
+        add:
+            count += unmatched;
+        }
+    }
+    if (count != 0)
+        D_80148661 = 1;
+    for (i = 0; i < PARTY_SLOT_COUNT; i++) {
+        for (j = 0; j < 3; j++)
+            saved[i][j] = D_801454F4[i][j];
+    }
+    for (i = 0; i < PARTY_SLOT_COUNT; i++) {
+        if (g_PartyBattleOrder[i] != CHAR_ID_BLANK) {
+            j = 0;
+            do {
+                if (D_801ED613[j] != CHAR_ID_BLANK && g_PartyBattleOrder[i] == D_801ED613[j]) {
+                    D_801454F4[i][0] = saved[j][0];
+                    D_801454F4[i][1] = saved[j][1];
+                    D_801454F4[i][2] = saved[j][2];
+                    unmatched        = 0;
+                    goto rewritten; /* a match skips the not-found flag */
+                }
+                j++;
+                unmatched = 1;
+            } while (j < PARTY_SLOT_COUNT);
+        rewritten:
+            if (unmatched != 0) {
+                D_801454F4[i][0] = 0;
+                D_801454F4[i][1] = 0;
+                D_801454F4[i][2] = 0;
+            }
+        }
+    }
+}
+
+/* func_801D2410 */
+MATCH void Menu_RunStartStep6(void) {
+    SYS_DISPATCH_BYTE(g_MenuStartStep6StepRoutines, g_MenuStep.sub_step);
+}
+
+/* func_801D244C */
+MATCH void Menu_StartStep6Step0(void) {
+    EXTERN_PARTY_CURSOR_U8;
+    Menu_DrawClutStrip(g_WindowClut);
+    func_801D29A4();
+    D_80148656 = 0;
+    D_80148654 = 8;
+    D_80148651 += 1;
+    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+}
+
+/* func_801D24AC */
+MATCH void Menu_StartStep6Step1(void) {
+    EXTERN_PARTY_CURSOR_S8;
+    u8 count;
+
+    UI_MessageSetVariable(0, 5, g_Characters[g_CharSlot[g_PartyFieldOrder[D_80148656]]].name);
+    g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0x12;
+    Menu_DrawClutStrip(g_WindowClut);
+    count      = D_80148654;
+    D_80148654 = count + 0xFF;
+    if (count == 0) {
+        D_80148651 += 1;
+    }
+}
+
+/* func_801D2564 */
+MATCH void Menu_StartStep6Step2(void) {
+    EXTERN_PARTY_CURSOR_S8;
+    s32  selection_index;
+    u8*  panel_data;
+    s8*  selection;
+    s32  input;
+    u8   count;
+    u8   old_selection;
+    s8   new_selection;
+    u16* pad_state;
+    u16  pad_buttons;
+
+    panel_data = &g_WindowClut;
+    Menu_DrawClutStrip(*panel_data);
+    panel_data += 0x15;
+    selection                 = &D_80148656;
+    selection_index           = *selection;
+    g_UIPanelTasks[19].active = 1;
+    g_UIPanelTasks[19].pos.vx = g_UIPanelTasks[selection_index + 4].pos.vx;
+    g_UIPanelTasks[19].pos.vy = g_UIPanelTasks[selection_index + 4].pos.vy;
+    UI_MessageSetVariable(0U, 5U, g_CharSlot[g_PartyFieldOrder[selection_index]] * 0xA4 + panel_data);
+    g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0x12;
+    input                                                     = INPUT_REPEATED(g_PadStates[0].pressed, (PADLup | PADLdown));
+    count                                                     = Party_CountOrder(PARTY_ORDER_FIELD);
+    old_selection                                             = *selection;
+    if ((input & PADLup) != 0) {
+        new_selection = old_selection - 1;
+        *selection    = new_selection;
+        if (new_selection < 0) {
+            *selection = count - 1;
+        }
+    } else if ((input & PADLdown) != 0) {
+        new_selection = old_selection + 1;
+        *selection    = new_selection;
+        if (new_selection >= count) {
+            *selection = 0;
+        }
+    }
+    if (old_selection != D_80148656) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
+    }
+    pad_state   = &g_PadStates[0].pressed;
+    pad_buttons = *pad_state;
+    if (pad_buttons & g_InputMasks[MENU_INPUT_CONFIRM]) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+        func_801D2AC8();
+        g_UIPanelTasks[19].active = 0;
+        D_80148654                = 8;
+        D_80148651 += 1;
+        /* FAKE: keep pad reload after state updates. */
+        FAKE_BARRIER();
+        pad_buttons = *pad_state;
+    }
+    if (pad_buttons & g_InputMasks[MENU_INPUT_CANCEL]) {
+        s32 i;
+
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+        i = 0;
+        while (i < Party_CountOrder(PARTY_ORDER_FIELD)) {
+            g_UIPanelTasks[i + 12].state = 1;
+            i++;
+        }
+        g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].state = 1;
+        g_UIPanelTasks[19].active                          = 0;
+        D_80148654                                         = 8;
+        D_80148651 += 2;
+    }
+}
+
+/* func_801D27CC */
+MATCH void Menu_StartStep6Step3(void) {
+    EXTERN_PARTY_CURSOR_S8;
+    u8* records;
+    u8* panel_data;
+    panel_data = &g_WindowClut;
+    Menu_DrawClutStrip(*panel_data);
+    records = panel_data + 0x15;
+    UI_MessageSetVariable(0, 5, g_CharSlot[g_PartyFieldOrder[D_80148656]] * 0xA4 + records);
+    g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0x12;
+    if (D_80148654 == 0) {
+        if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+            func_801D2C7C();
+            D_80148654 = 8;
+            D_80148651 -= 2;
+        }
+    } else {
+        D_80148654 -= 1;
+    }
+}
+
+/* func_801D28C8 */
+MATCH void Menu_StartStep6Step4(void) {
+    u8* counter;
+    u8  count;
+    s32 i;
+
+    Menu_DrawClutStrip(g_WindowClut);
+    counter = &D_80148654;
+    count   = *counter;
+    count--;
+    *counter = count;
+    if (count == 0) {
+        func_801D2D74();
+        i = 0;
+        while (i < Party_CountOrder(PARTY_ORDER_FIELD)) {
+            g_UIPanelTasks[i + 4].state = 4;
+            i++;
+        }
+        g_UIPanelTasks[7].state  = 2;
+        g_UIPanelTasks[8].state  = 2;
+        g_UIPanelTasks[9].state  = 2;
+        g_UIPanelTasks[10].state = 2;
+        D_80148654               = 0;
+        g_MenuStep.step          = 1;
+        g_MenuStep.sub_step      = 0;
+    }
+}
+
+MATCH void func_801D29A4(void) {
+    s32            i;
+    u8             count;
+    u32            index;
+    MenuPanelTask* panel;
+
+    i = 0;
+    for (;;) {
+        count = Party_CountOrder(PARTY_ORDER_FIELD);
+        index = i & BYTE_MASK;
+        if (index >= count) {
+            break;
+        }
+        panel         = &g_UIPanelTasks[12 + index];
+        panel->panel  = 6;
+        panel->mode   = MENU_START_MODE_STATS;
+        panel->state  = 2;
+        panel->active = 1;
+        panel->pos.vx = 320;
+        panel->pos.vy = g_UIPanelTasks[index + 4].pos.vy;
+        panel->unk_0A = i;
+        i += 1;
+    }
+    panel                                               = &g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION];
+    panel->panel                                        = 6;
+    panel->mode                                         = MENU_START_MODE_MESSAGE;
+    panel->state                                        = 2;
+    panel->active                                       = 1;
+    panel->pos.vx                                       = 20;
+    g_UIPanelTasks[11].pos.vy                           = -0x14;
+    panel->u.addr.unk_10                                = 0;
+    g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].panel = 6;
+    g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].mode  = MENU_START_MODE_CURSOR_FRAME;
+    panel += 8;
+    panel->active = 0;
+    panel->unk_0A = 0;
+    panel->unk_0B = 1;
+}
+
+MATCH void func_801D2AC8(void) {
+    EXTERN_PARTY_CURSOR_S8;
+    u8  i;
+    s8* panel;
+
+    for (i = 0; i < (Party_CountOrder(PARTY_ORDER_FIELD)); i++) {
+        if (i == D_80148656) {
+            g_UIPanelTasks[i + 4].state                     = 5;
+            g_UIPanelTasks[i + MENU_PANEL_CARD_FIRST].state = 3;
+        } else {
+            g_UIPanelTasks[i + 4].state                     = 7;
+            g_UIPanelTasks[i + MENU_PANEL_CARD_FIRST].state = 5;
+        }
+    }
+    panel                    = &D_8014854C;
+    g_UIPanelTasks[15].panel = 6;
+    g_UIPanelTasks[15].mode  = MENU_START_MODE_EQUIPMENT;
+    g_UIPanelTasks[15].state = 2;
+    *panel                   = 1;
+    panel += 0x24;
+    g_UIPanelTasks[15].pos.vx = BATTLE_PARTY_STRIDE;
+    g_UIPanelTasks[15].pos.vy = 116;
+    g_UIPanelTasks[16].mode   = 7;
+    g_UIPanelTasks[16].panel  = 6;
+    g_BattleChoicePhase       = 2;
+    g_UIPanelTasks[15].unk_0A = D_80148656;
+    *panel                    = 1;
+    /* D_80148574 stays an address symbol: a g_UIPanelTasks[16] view changes the code. */
+    D_80148574                = -100;
+    g_UIPanelTasks[16].pos.vy = 120;
+    g_UIPanelTasks[17].mode   = 8;
+    g_UIPanelTasks[16].unk_0A = D_80148656;
+    g_UIPanelTasks[17].panel  = 6;
+    D_80148597                = 2;
+    panel += 0x24;
+    *panel                    = 1;
+    D_80148598                = -100;
+    g_UIPanelTasks[17].pos.vy = 168;
+    g_UIPanelTasks[17].unk_0A = D_80148656;
+}

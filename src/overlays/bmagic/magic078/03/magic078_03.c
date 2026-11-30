@@ -1,0 +1,435 @@
+/* magic078: one source file; the bytes show no boundary inside this image. */
+#include "magic078_03.h"
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+/* func_801EEC04 */
+MATCH void BMagic_LeechPowerTask(void) {
+    Callback handlers[2] = {func_801EECFC, Effect_PlayOnIdleTick};
+    s32      tpage;
+
+    tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
+    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_BATTLE_SCENE, tpage);
+
+    SYS_DISPATCH_BYTE(handlers, SELF(PartyMember)->header.mode);
+
+    tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
+    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_BATTLE_SCENE, tpage);
+}
+
+MATCH void func_801EECFC(void) {
+    PartyMember* actor;
+    PartyMember* battler;
+    u8           first;
+    u8           slot;
+
+    /* kept: retail rescales the slot index and re-reads g_BattleEffects at every store; a row pointer changes the bytes. */
+    actor                               = g_Battle.selected_actor;
+    first                               = Battle_AllocEffect(1, 0xD);
+    g_BattleEffects[first].target.party = SELF(PartyMember);
+    g_BattleEffects[first].header.mode  = 0;
+    g_BattleEffects[first].arg.unk_09   = 0;
+    battler                             = g_BattleEffectBattler;
+    g_BattleEffects[first].pos.x.fixed  = battler->pos.x.fixed;
+    g_BattleEffects[first].pos.y.fixed  = battler->pos.y.fixed;
+    g_BattleEffects[first].pos.z.fixed  = battler->pos.z.fixed + TO_COORD(512);
+    slot                                = Battle_AllocEffect(1, 0xD);
+    g_BattleEffects[slot].target.effect = &g_BattleEffects[first];
+    g_BattleEffects[slot].unk_4C        = SELF(PartyMember);
+    g_BattleEffects[slot].header.mode   = 1;
+    g_BattleEffects[slot].arg.unk_09    = 0;
+    g_BattleEffects[slot].pos.x.fixed   = actor->pos.x.fixed;
+    g_BattleEffects[slot].pos.y.fixed   = actor->pos.y.fixed;
+    g_BattleEffects[slot].pos.z.fixed   = actor->pos.z.fixed + TO_COORD(256);
+    SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
+    SELF(PartyMember)->param.unk_0B = 0;
+    SELF(PartyMember)->header.mode += 1;
+}
+
+#include "overlays/bmagic/shared/Effect_PlayOnIdleTick.h"
+
+/* func_801EEEE4 */
+
+#include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
+
+/* func_801EEF28 */
+MATCH void BMagic_LeechPowerShellTask(void) {
+    s32 tpage;
+
+    tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
+    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_BATTLE_SCENE, tpage);
+
+    if (SELF(PartyMember)->header.step < 3) {
+        if ((g_FrameCount & BYTE_MASK) == 0x40) {
+            SELF(PartyMember)->unk_0C = 0x1000;
+        } else {
+            SELF(PartyMember)->unk_0C = (g_FrameCount & 0x3F) << 6;
+        }
+    }
+
+    SYS_DISPATCH_BYTE((g_BMagicEffectModeRoutines + 2), SELF(PartyMember)->header.step);
+
+    if (g_BattleEffectBattler->param.unk_0B != 0xFF) {
+        func_801EFEB8();
+        BMagic_LeechPowerShellDraw();
+        PopMatrix();
+    }
+
+    tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
+    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_BATTLE_SCENE, tpage);
+}
+
+/* func_801EF08C */
+MATCH void BMagic_LeechPowerShellGrow(void) {
+    u8 count;
+
+    count = SELF(PartyMember)->unk_09;
+    if ((count & BYTE_MASK) == 0xC) {
+        SELF(PartyMember)->timer = 15;
+        SELF(PartyMember)->header.step += 1;
+        return;
+    }
+    SELF(PartyMember)->unk_09 = count + 1;
+}
+
+#include "overlays/bmagic/shared/Effect_CountDownAndStep.h"
+
+/* func_801EF12C */
+MATCH void BMagic_LeechPowerShellAim(void) {
+    s32 angle;
+    s32 target;
+    s32 dir;
+
+    angle = ratan2(g_Battle.selected_actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed, g_Battle.selected_actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed);
+    dir   = SELF(PartyMember)->unk_0C;
+    if (dir < 0) {
+        dir += 0x3F;
+    }
+    dir >>= 6;
+    target = angle & 0xFFF;
+    if (target < 0) {
+        target += 0x3F;
+    }
+    if (dir == (target >> 6)) {
+        SELF(PartyMember)->timer = 15;
+        SELF(PartyMember)->header.step += 1;
+    }
+}
+
+MATCH void func_801EF1CC(void) {
+    u8 count;
+
+    count                    = SELF(PartyMember)->timer - 1;
+    SELF(PartyMember)->timer = count;
+    if (count == 0) {
+        BATTLE_ACTIVE_WORK->param.unk_0B = 1;
+        SELF(PartyMember)->header.step   = SELF(PartyMember)->header.step + 1;
+    }
+}
+
+/* func_801EF228 */
+MATCH void BMagic_LeechPowerShellWaitOrb(void) {
+    if (g_BattleEffectBattler->param.unk_0B == 2) {
+        SELF(PartyMember)->timer = 0;
+        SELF(PartyMember)->header.step += 1;
+    }
+}
+
+MATCH void func_801EF278(void) {
+    SELF(PartyMember)->timer += 8;
+    if (SELF(PartyMember)->timer >= 129U) {
+        SELF(PartyMember)->header.step += 1;
+    }
+}
+
+/* func_801EF2CC */
+MATCH void BMagic_LeechPowerShellEnd(void) {
+    u8 count;
+
+    count                     = SELF(PartyMember)->unk_09 - 1;
+    SELF(PartyMember)->unk_09 = count;
+    if (!(count & BYTE_MASK)) {
+        g_BattleEffectBattler->param.unk_0B = 0xFF;
+        Effect_Reset();
+    }
+}
+
+/* Draws the two leech rings and the centre quads and links both primitive runs into the map cell by depth. */
+/* func_801EF318 */
+MATCH void BMagic_LeechPowerShellDraw(void) {
+    POLY_F4* prim;
+    s32      ring;
+    u8*      base;
+    u8*      line_base;
+    s32      values[16];
+    s32      line_values[12];
+    long     depth;
+    long     flag;
+    LINE_F4* line;
+    s32      seg;
+    s32      tpage;
+    s32      x;
+    s32      y;
+
+    tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
+    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+    Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
+
+    base                        = g_GfxPrimCursor;
+    line_base                   = base + 16 * sizeof(POLY_F4);
+    line                        = (LINE_F4*)line_base;
+    g_ScratchPad.cells.words[0] = SELF(PartyMember)->unk_09 * 10;
+    g_ScratchPad.cells.words[1] = SELF(PartyMember)->unk_09 * 7;
+
+    for (ring = 0; ring < 2; ring++) {
+        g_ScratchPadVectors[1].vx = FIXED_MUL(rcos(D_801F08B8[ring]), g_ScratchPad.cells.words[1]);
+        g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(0x180), FIXED_MUL(rsin(D_801F08B8[ring]), g_ScratchPad.cells.words[0]));
+        g_ScratchPadVectors[1].vz = FIXED_MUL(rsin(0x180), FIXED_MUL(rsin(D_801F08B8[ring]), g_ScratchPad.cells.words[0]));
+        g_ScratchPadVectors[3].vx = FIXED_MUL(rcos(D_801F08B8[ring + 1]), g_ScratchPad.cells.words[1]);
+        g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(0x180), FIXED_MUL(rsin(D_801F08B8[ring + 1]), g_ScratchPad.cells.words[0]));
+        g_ScratchPadVectors[3].vz = FIXED_MUL(rsin(0x180), FIXED_MUL(rsin(D_801F08B8[ring + 1]), g_ScratchPad.cells.words[0]));
+        for (seg = 1; seg < 7; seg++) {
+            prim = (POLY_F4*)g_GfxPrimCursor;
+            SetPolyF4(prim);
+            SetSemiTrans(prim, 1);
+
+            g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
+            g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;
+            g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz;
+            g_ScratchPadVectors[1].vx = FIXED_MUL(rcos(D_801F08B8[ring]), g_ScratchPad.cells.words[1]);
+            g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(D_801F089C[seg]), FIXED_MUL(rsin(D_801F08B8[ring]), g_ScratchPad.cells.words[0]));
+            g_ScratchPadVectors[1].vz = FIXED_MUL(rsin(D_801F089C[seg]), FIXED_MUL(rsin(D_801F08B8[ring]), g_ScratchPad.cells.words[0]));
+
+            g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx;
+            g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;
+            g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz;
+            g_ScratchPadVectors[3].vx = FIXED_MUL(rcos(D_801F08B8[ring + 1]), g_ScratchPad.cells.words[1]);
+            g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(D_801F089C[seg]), FIXED_MUL(rsin(D_801F08B8[ring + 1]), g_ScratchPad.cells.words[0]));
+            g_ScratchPadVectors[3].vz = FIXED_MUL(rsin(D_801F089C[seg]), FIXED_MUL(rsin(D_801F08B8[ring + 1]), g_ScratchPad.cells.words[0]));
+
+            func_801EFE14(line, &line_values[ring * 6 + (seg - 1)], g_ScratchPadVectors[0], g_ScratchPadVectors[1], g_ScratchPadVectors[3], g_ScratchPadVectors[2]);
+            line++;
+            values[ring * 6 + seg - 1] = RotAverage4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1,
+                                                     (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
+
+            setRGB0(prim, 0x10, 0x10, 0x80);
+            /* The flash brightens one segment per frame; from step 5 the segment fades with the timer. */
+            if (SELF(PartyMember)->header.step == 3 && ((g_FrameCount & 0x1C) >> 2) == seg) {
+                setRGB0(prim, 0x30, 0x30, 0x40);
+            }
+            if (SELF(PartyMember)->header.step >= 5) {
+                setRGB0(prim, SELF(PartyMember)->timer + 0x10, 0x10, 0x80 - SELF(PartyMember)->timer);
+            }
+            g_GfxPrimCursor += sizeof(POLY_F4);
+        }
+    }
+
+    for (ring = 0; ring < 4; ring += 2) {
+        for (seg = 0; seg < 6; seg += 3) {
+            prim = (POLY_F4*)g_GfxPrimCursor;
+            SetPolyF4(prim);
+            SetSemiTrans(prim, 1);
+
+            g_ScratchPadVectors[0].vx = FIXED_MUL(rcos(D_801F08B8[ring]), g_ScratchPad.cells.words[1]);
+            g_ScratchPadVectors[0].vy = FIXED_MUL(rcos(D_801F089C[seg]), FIXED_MUL(rsin(D_801F08B8[ring]), g_ScratchPad.cells.words[0]));
+            g_ScratchPadVectors[0].vz = FIXED_MUL(rsin(D_801F089C[seg]), FIXED_MUL(rsin(D_801F08B8[ring]), g_ScratchPad.cells.words[0]));
+
+            g_ScratchPadVectors[1].vx = FIXED_MUL(rcos(D_801F08B8[ring]), g_ScratchPad.cells.words[1]);
+            g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(D_801F089C[seg + 3]), FIXED_MUL(rsin(D_801F08B8[ring]), g_ScratchPad.cells.words[0]));
+            g_ScratchPadVectors[1].vz = FIXED_MUL(rsin(D_801F089C[seg + 3]), FIXED_MUL(rsin(D_801F08B8[ring]), g_ScratchPad.cells.words[0]));
+
+            g_ScratchPadVectors[2].vx = FIXED_MUL(rcos(D_801F08B8[ring]), g_ScratchPad.cells.words[1]);
+            g_ScratchPadVectors[2].vy = FIXED_MUL(rcos(D_801F089C[seg + 1]), FIXED_MUL(rsin(D_801F08B8[ring]), g_ScratchPad.cells.words[0]));
+            g_ScratchPadVectors[2].vz = FIXED_MUL(rsin(D_801F089C[seg + 1]), FIXED_MUL(rsin(D_801F08B8[ring]), g_ScratchPad.cells.words[0]));
+
+            g_ScratchPadVectors[3].vx = FIXED_MUL(rcos(D_801F08B8[ring]), g_ScratchPad.cells.words[1]);
+            g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(D_801F089C[seg + 2]), FIXED_MUL(rsin(D_801F08B8[ring]), g_ScratchPad.cells.words[0]));
+            g_ScratchPadVectors[3].vz = FIXED_MUL(rsin(D_801F089C[seg + 2]), FIXED_MUL(rsin(D_801F08B8[ring]), g_ScratchPad.cells.words[0]));
+
+            values[12 + (ring / 2) * 2 + seg / 3] = RotAverage4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1,
+                                                                (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
+
+            setRGB0(prim, 1, 1, 0x80);
+            if (SELF(PartyMember)->header.step >= 5) {
+                setRGB0(prim, SELF(PartyMember)->timer + 1, 1, 0x80 - SELF(PartyMember)->timer);
+            }
+            g_GfxPrimCursor += sizeof(POLY_F4);
+        }
+    }
+
+    x = SELF(PartyMember)->pos.x.fixed;
+    y = SELF(PartyMember)->pos.y.fixed;
+    func_800AF0F8(x, y, values, base, 16, sizeof(POLY_F4), 2);
+    x = SELF(PartyMember)->pos.x.fixed;
+    y = SELF(PartyMember)->pos.y.fixed;
+    func_800AF0F8(x, y, line_values, line_base, 12, sizeof(LINE_F4), 2);
+    g_GfxPrimCursor = (u8*)line;
+}
+
+MATCH void func_801EFE14(LINE_F4* prim, s32* out, SVECTOR v0, SVECTOR v1, SVECTOR v2, SVECTOR v3) {
+    long p;
+    long flag;
+
+    SetLineF4(prim);
+    PSX_SET_SEMI_TRANSPARENT(prim);
+    setRGB0(prim, 0x40, 0x40, 0xC0);
+    *out = RotAverage4(&v0, &v1, &v2, &v3, (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p, &flag);
+}
+
+MATCH void func_801EFEB8(void) {
+    PartyMember* work;
+    SVECTOR      pos;
+    SVECTOR      rot;
+    MATRIX       matrix;
+    long         flags;
+
+    PushMatrix();
+    work = SELF(PartyMember);
+    setVector(&rot, 0, 0, 0);
+    if (work->slot == 13) {
+        rot.vz = work->unk_0C;
+    }
+    setVector(&pos, (work->pos.x.fixed >> 9) - 0x4000, (work->pos.y.fixed >> 9) - 0x4000, -COORD_INT(work->pos.z) / 2);
+    RotTransMatrix(&pos, matrix, &flags);
+    Camera_SetModelMatrix(&rot, &matrix);
+}
+
+/* func_801EFF84 */
+MATCH void BMagic_LeechPowerOrbTask(void) {
+    s32 tpage;
+
+    tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
+    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_BATTLE_SCENE, tpage);
+
+    if (SELF(PartyMember)->header.step != 0) {
+        BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_LeechPowerOrbDrawRings);
+    }
+
+    SYS_DISPATCH_BYTE(D_801F08C4, SELF(PartyMember)->header.step);
+
+    tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
+    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_BATTLE_SCENE, tpage);
+}
+
+MATCH void func_801F00A0(void) {
+    if (SELF(PartyMember)->unk_4C->param.unk_0B == 1) {
+        SELF(PartyMember)->timer = 0;
+        SELF(PartyMember)->header.step += 1;
+    }
+}
+
+/* func_801F00EC */
+MATCH void Effect_PlayCueAtTick(void) {
+    u8 count;
+
+    count = SELF(PartyMember)->unk_09;
+    if ((count & BYTE_MASK) == 8) {
+        SND_SEQueueSelection(0x101);
+        SELF(PartyMember)->header.step += 1;
+        return;
+    }
+    SELF(PartyMember)->unk_09 = count + 1;
+}
+
+MATCH void func_801F014C(void) {
+    func_800AF2B4(g_BattleEffectBattler, 0x30);
+    COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(SELF(PartyMember)->pos.z) + 0x10;
+    if (func_800AF5FC(g_BattleEffectBattler, 0x1C000) != 0) {
+        SELF(PartyMember)->timer = 30;
+        SELF(PartyMember)->header.step += 1;
+    }
+}
+
+/* func_801F01D0 */
+MATCH void Effect_PlayCueOnTimeout(void) {
+    PartyMember* work;
+
+    work        = SELF(PartyMember);
+    work->timer = work->timer - 1;
+    if (work->timer == 0) {
+        SND_SEQueueSelection(0x102);
+        SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
+    }
+}
+
+/* func_801F0230 */
+MATCH void BMagic_LeechPowerOrbMerge(void) {
+    PartyMember* linked;
+
+    linked = SELF(PartyMember)->unk_4C;
+    func_800AF2B4(g_BattleEffectBattler, 8);
+    if (func_800AF5FC(g_BattleEffectBattler, 0x4000) != 0) {
+        linked->param.unk_0B     = 2;
+        SELF(PartyMember)->timer = 0;
+        SELF(PartyMember)->header.step += 1;
+    }
+}
+
+/* func_801F02B4 */
+MATCH void BMagic_LeechPowerOrbEnd(void) {
+    u8 timer;
+
+    timer                    = SELF(PartyMember)->timer + 1;
+    SELF(PartyMember)->timer = timer;
+    if (timer == 8) {
+        Effect_Reset();
+    }
+}
+
+/* Draws a sphere of 8 bands of 16 additive flat quads around the actor, radius four times byte 0x09; from step 5 the quads fade with the timer. */
+/* func_801F02FC */
+MATCH void BMagic_LeechPowerOrbDrawRings(void) {
+    POLY_F4* prim;
+    long     depth;
+    long     flag;
+    s32      ring;
+    s32      i;
+    s32      angle;
+    s32      tpage;
+    s32      x;
+    s32      y;
+
+    g_ScratchPad.cells.words[0] = SELF(PartyMember)->unk_09 << 2;
+    for (ring = 0; ring < 8; ring++) {
+        g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(0), FIXED_MUL(rcos((ring + 4) * 0x100), g_ScratchPad.cells.words[0]));
+        g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(0), FIXED_MUL(rcos((ring + 4) * 0x100), g_ScratchPad.cells.words[0]));
+        g_ScratchPadVectors[1].vz = FIXED_MUL(rsin((ring + 4) * 0x100), g_ScratchPad.cells.words[0]);
+        g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(0), FIXED_MUL(rcos((ring + 5) * 0x100), g_ScratchPad.cells.words[0]));
+        g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(0), FIXED_MUL(rcos((ring + 5) * 0x100), g_ScratchPad.cells.words[0]));
+        g_ScratchPadVectors[3].vz = FIXED_MUL(rsin((ring + 5) * 0x100), g_ScratchPad.cells.words[0]);
+        i                         = 1;
+        do {
+            angle                     = i << 8;
+            g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
+            g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;
+            g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz;
+            setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(angle), FIXED_MUL(rcos((ring + 4) * 0x100), g_ScratchPad.cells.words[0])),
+                      FIXED_MUL(rcos(angle), FIXED_MUL(rcos((ring + 4) * 0x100), g_ScratchPad.cells.words[0])), FIXED_MUL(rsin((ring + 4) * 0x100), g_ScratchPad.cells.words[0]));
+            g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx;
+            g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;
+            g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz;
+            setVector(&g_ScratchPadVectors[3], FIXED_MUL(rsin(angle), FIXED_MUL(rcos((ring + 5) * 0x100), g_ScratchPad.cells.words[0])),
+                      FIXED_MUL(rcos(angle), FIXED_MUL(rcos((ring + 5) * 0x100), g_ScratchPad.cells.words[0])), FIXED_MUL(rsin((ring + 5) * 0x100), g_ScratchPad.cells.words[0]));
+            x     = (g_ScratchPadVectors[3].vx << 9) + SELF(PartyMember)->pos.x.fixed;
+            y     = (g_ScratchPadVectors[3].vy << 9) + SELF(PartyMember)->pos.y.fixed;
+            tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
+            SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+            Area_CellAddPrim(x, y, 2, sizeof(DR_MODE));
+            prim = (POLY_F4*)g_GfxPrimCursor;
+            SetPolyF4(prim);
+            PSX_SET_SEMI_TRANSPARENT(prim);
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                          &depth, &flag);
+            if (SELF(PartyMember)->header.step < 5) {
+                setRGB0(prim, 0x80, 0x10, 0x10);
+            } else {
+                setRGB0(prim, -127 - (SELF(PartyMember)->timer << 4), 17 - (SELF(PartyMember)->timer << 1), 17 - (SELF(PartyMember)->timer << 1));
+            }
+            Area_CellAddPrim(x, y, 2, sizeof(POLY_F4));
+            i++;
+        } while (i < 17);
+    }
+}
+
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.h"

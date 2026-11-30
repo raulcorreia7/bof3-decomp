@@ -45,5 +45,5 @@ MATCH u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
-#include "overlays/boss/shared/Boss_ChooseBattleEnding3.h"
-#include "overlays/boss/shared/Boss_EndBattle2.h"
+#include "overlays/boss/shared/Boss_ChooseBattleEndingSet3.h"
+#include "overlays/boss/shared/Boss_EndBattleSet2.h"

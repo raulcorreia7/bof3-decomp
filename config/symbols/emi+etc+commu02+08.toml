@@ -63,7 +63,19 @@ FairyCasino_DrawRecordFrame = { addr = 0x801D4910, type = "func", source = "Draw
 FairyCasino_DrawGuessRecord = { addr = 0x801D4AE0, type = "func", source = "Draws the eight record rows: filled rows up to the current one, dimmed blanks after it." }
 FairyCasino_DrawGuessTiles = { addr = 0x801D4EA4, type = "func", source = "Draws the three digit tiles of one guess row, the picked one raised." }
 FairyCasino_DrawAnswerTiles = { addr = 0x801D4F88, type = "func", source = "Draws the three answer tiles, face up or face down." }
+Fairy_RunWordPhraseEvent = { addr = 0x801D5034, type = "func", source = "Overlay entry of commu02 scene event 2: dispatches g_Commu02Event2StepRoutines on the step byte D_801F294C." }
+Fairy_RunWordPhraseStart = { addr = 0x801D5070, type = "func", source = "Step 0 of event 2: dispatches the fade-out and BGM start sub-steps." }
+Fairy_FadeOutForWordPhrase = { addr = 0x801D50AC, type = "func", source = "Event 2 sub-step: fades the screen out." }
+Fairy_StartWordPhraseBgm = { addr = 0x801D50E4, type = "func", source = "Event 2 sub-step: saves the BGM, switches to BGM 0x67 and plays it." }
+Fairy_RunWordPhraseShow = { addr = 0x801D5194, type = "func", source = "Step 1 of event 2: dispatches the roll, reveal, wait, restore and message sub-steps." }
+Fairy_RollWordPhrase = { addr = 0x801D51D0, type = "func", source = "Event 2 sub-step: rolls message words per row and picks the two words of the phrase D_801DB0AD and D_801DB0AE." }
+Fairy_RevealWordPhrase = { addr = 0x801D5788, type = "func", source = "Event 2 sub-step: wipes the phrase in over the screen; a held button speeds it up." }
+Fairy_WaitWordPhraseKey = { addr = 0x801D5924, type = "func", source = "Event 2 sub-step: shows the phrase until any button is pressed." }
+Fairy_RestoreWordPhraseBgm = { addr = 0x801D5978, type = "func", source = "Event 2 sub-step: restores the saved BGM and the area draw flags." }
+Fairy_EndWordPhraseMessage = { addr = 0x801D5A48, type = "func", source = "Event 2 sub-step: shows CANNOT_HELP and ends the event." }
 Fairy_EndCommuScene = { addr = 0x801D5A9C, type = "func", source = "Last slot of g_Commu02Event2StepRoutines; adds 1 to g_SceneEventStep unless g_GameStateIndex is GAME_REQUEST_MESSAGE, which hands the village on to its next step." }
+Fairy_RollWordIndex = { addr = 0x801D5AD0, type = "func", source = "Rolls an index below the limit, biased low." }
+Fairy_DrawWordPhrase = { addr = 0x801D5B2C, type = "func", source = "Builds and draws the phrase text of the two words D_801DB0AD and D_801DB0AE." }
 Fairy_RunNickname = { addr = 0x801D5D5C, type = "func", source = "Overlay entry of event 3: dispatches g_Commu02Event3StepRoutines; its messages are the AREA175 NICKNAME set." }
 Fairy_StartEventMessage = { addr = 0x801D5D98, type = "func", source = "starts area message 0xEE and advances the event step once" }
 Fairy_RunNameFairy = { addr = 0x801D5DF4, type = "func", source = "Step 1 of event 3: the nickname screens of the fairies (Fairy_FindActiveJob rows)." }
@@ -72,36 +84,62 @@ Fairy_NameFairySlideIn = { addr = 0x801D5E94, type = "func", source = "Slides th
 Fairy_NameFairyPick = { addr = 0x801D5F7C, type = "func", source = "Left and right walk the fairies by Fairy_CountFairies; confirm picks, cancel leaves." }
 Fairy_NameFairyAsk = { addr = 0x801D6124, type = "func", source = "Two-choice cursor after the pick; confirm moves on, cancel steps back." }
 Fairy_NameFairySlideOut = { addr = 0x801D62C8, type = "func", source = "Slides the header bar and fairy list away." }
+Fairy_NameFairyWaitPickAnswer = { addr = 0x801D6390, type = "func", source = "Event 3 fairy step: after the pick message, answer 0 goes to the generated name, else to the typed name." }
 Fairy_RunNameFairyConfirm = { addr = 0x801D640C, type = "func", source = "Sub-step 6 of event 3 step 1: the nickname confirmation." }
 Fairy_NameFairyStartConfirm = { addr = 0x801D6448, type = "func", source = "Calls Fairy_GenerateName and starts MSG_AREA175_CONFIRM_NICKNAME." }
 Fairy_NameFairyWaitConfirm = { addr = 0x801D64E0, type = "func", source = "Waits for the CONFIRM_NICKNAME answer: yes goes on, no restarts." }
+Fairy_NameFairyApplyGenerated = { addr = 0x801D6574, type = "func", source = "Event 3 fairy step: slides the box out, then stores the generated name." }
 Fairy_RunNameFairyEntry = { addr = 0x801D65F8, type = "func", source = "Sub-step 7 of event 3 step 1: the name entry grid." }
 Fairy_NameFairyEntrySlideIn = { addr = 0x801D6634, type = "func", source = "Slides the letter grid and legend in and loads the fairy's name." }
 Fairy_NameFairyEntryEdit = { addr = 0x801D67F0, type = "func", source = "Edits the five-letter name on the grid with func_801DA114." }
 Fairy_NameFairyEntrySlideOut = { addr = 0x801D68AC, type = "func", source = "Slides the grid out, then starts ASK_LIKE_NICKNAME or BYE_SEE_YOU." }
 Fairy_NameFairyWaitLike = { addr = 0x801D6AC8, type = "func", source = "Waits for the ASK_LIKE_NICKNAME answer." }
+Fairy_NameFairyApplyEntered = { addr = 0x801D6B60, type = "func", source = "Event 3 fairy step: slides the box out, then stores the typed name." }
 Fairy_NameFairyQuit = { addr = 0x801D6BE4, type = "func", source = "Slides the header bar and fairy list out and starts BYE_SEE_YOU." }
 Fairy_RunNameMember = { addr = 0x801D6CDC, type = "func", source = "Step 2 of event 3: the nickname screens of the joined party members." }
 Fairy_NameMemberSlideIn = { addr = 0x801D6D18, type = "func", source = "Slides the header bar and joined member boxes in." }
 Fairy_SelectMember = { addr = 0x801D6E70, type = "func", source = "the party-member pick step: confirm stores the 0xF1 handshake byte and advances, cancel returns to step 8, the pad moves the cursor over the joined characters and the display redraws" }
+Fairy_NameMemberAsk = { addr = 0x801D708C, type = "func", source = "Two-choice cursor after the member pick; confirm moves on, cancel steps back." }
 Fairy_NameMemberSlideApart = { addr = 0x801D7234, type = "func", source = "Slides the joined members apart: the picked one eases into its grid cell, the rest slide out to the sides." }
+Fairy_NameMemberWaitPickAnswer = { addr = 0x801D73F8, type = "func", source = "Event 3 member step: after the pick message, answer 0 goes to the generated name, else to the typed name." }
 Fairy_RunNameMemberConfirm = { addr = 0x801D7474, type = "func", source = "Sub-step 6 of event 3 step 2: the nickname confirmation." }
 Fairy_NameMemberStartConfirm = { addr = 0x801D74B0, type = "func", source = "Calls Fairy_GenerateName and starts MSG_AREA175_CONFIRM_NICKNAME." }
 Fairy_NameMemberWaitConfirm = { addr = 0x801D7548, type = "func", source = "Waits for the CONFIRM_NICKNAME answer: yes goes on, no restarts." }
+Fairy_NameMemberApplyGenerated = { addr = 0x801D75DC, type = "func", source = "Event 3 member step: slides the member window out, then stores the generated name." }
 Fairy_RunNameMemberEntry = { addr = 0x801D7660, type = "func", source = "Sub-step 7 of event 3 step 2: the name entry grid." }
 Fairy_NameMemberEntrySlideIn = { addr = 0x801D769C, type = "func", source = "Slides the letter grid in and loads the member's name." }
 Fairy_NameMemberEntryEdit = { addr = 0x801D7878, type = "func", source = "Edits the name on the grid with func_801DA114." }
 Fairy_NameMemberEntrySlideOut = { addr = 0x801D7934, type = "func", source = "Slides the grid out, then starts ASK_LIKE_NICKNAME or BYE_SEE_YOU." }
 Fairy_NameMemberWaitLike = { addr = 0x801D7B50, type = "func", source = "Waits for the ASK_LIKE_NICKNAME answer." }
+Fairy_NameMemberApplyEntered = { addr = 0x801D7BE8, type = "func", source = "Event 3 member step: slides the member window out, then stores the typed name." }
+Fairy_NameMemberSlideOutBye = { addr = 0x801D7C6C, type = "func", source = "Event 3 member step: slides the member windows out and shows BYE_SEE_YOU." }
 Fairy_StartEndMessage = { addr = 0x801D7DD4, type = "func", source = "starts area message 0xF6 when the sub-step is zero" }
 Fairy_EndCommuScene_801D7E30 = { addr = 0x801D7E30, type = "func", source = "Last slot of g_Commu02Event3StepRoutines; adds 1 to g_SceneEventStep unless g_GameStateIndex is GAME_REQUEST_MESSAGE; same bytes as Fairy_EndCommuScene." }
 Fairy_CountFairies = { addr = 0x801D7E64, type = "func", source = "Returns the number of fairy rows of g_FairyJobs whose active byte is nonzero, out of 60." }
 Fairy_FindActiveJob = { addr = 0x801D7EA0, type = "func", source = "walks the 0x3C g_FairyJobs rows and returns the index of the Nth active job, or 0xFF" }
+Fairy_DrawFairySlotRow = { addr = 0x801D7EF0, type = "func", source = "Draws the row of 20 empty fairy cells." }
+Fairy_DrawFairyCountBar = { addr = 0x801D8058, type = "func", source = "Draws the fairy count window: the cell row and one filled cell per fairy." }
+Fairy_DrawHeaderMessage = { addr = 0x801D812C, type = "func", source = "Draws the header bar and the message D_801DB0C8 in it." }
+Fairy_DrawStatSlots = { addr = 0x801D81A4, type = "func", source = "Draws the four stat cell rows of a fairy box." }
+Fairy_DrawFairyBox = { addr = 0x801D830C, type = "func", source = "Draws the box of one fairy: its name, or the typed name in the other mode, and four channel bars." }
+Fairy_DrawStatBar = { addr = 0x801D851C, type = "func", source = "Draws one channel bar of a fairy box." }
+Fairy_DrawCellSprite = { addr = 0x801D875C, type = "func", source = "Draws one cell sprite of the commu02 menu sheet." }
+Fairy_DrawCursorTriangle = { addr = 0x801D88A4, type = "func", source = "Draws the cursor triangle at (x, y)." }
 Fairy_GenerateName = { addr = 0x801D8968, type = "func", source = "Builds the fairy's name in D_801DB080 from one random half of each of the two name tables in the loaded text bank." }
 Menu_DrawHeaderBar = { addr = 0x801D8A40, type = "func", source = "Draws the window of a menu header bar from x, y, width and height with the window style g_WindowStyle." }
 Menu_DrawPortrait = { addr = 0x801D8F8C, type = "func", source = "Draws a 40x48 character portrait from g_MenuPortraitAtlas record atlas_index at sprite_x, sprite_y, shaded dark when shade_mode is nonzero." }
+Fairy_DrawMemberWindow = { addr = 0x801D90D8, type = "func", source = "Draws the window of a party member: portrait and name, or the typed name in the other mode." }
+Fairy_DrawMemberGrid = { addr = 0x801D9210, type = "func", source = "Draws the windows of all joined members in two columns." }
+Fairy_CountJoinedMembers = { addr = 0x801D92B0, type = "func", source = "Returns the number of joined party members." }
 Party_GetJoinedCharacter = { addr = 0x801D92F4, type = "func", source = "Returns the g_Characters index of the arg-th character whose party_flags has PARTY_FLAG_JOINED, counting the 7 characters in order, or 0xFF when fewer have joined." }
+Fairy_DrawCursorFrame = { addr = 0x801D9348, type = "func", source = "Draws the 127 by 53 cursor frame, blinking when color is set." }
+Fairy_DrawNameGrid = { addr = 0x801D94D0, type = "func", source = "Draws one page of the name-entry letter grid and its cursor." }
+Fairy_DrawStatLegend = { addr = 0x801D97C8, type = "func", source = "Draws the stat legend panel." }
 Menu_DrawPanelIcon = { addr = 0x801D9AC8, type = "func", source = "Draws one menu icon cell at x, y from atlas position u, v with clut and the grey level color, through MenuDrawPanelIcon." }
+Fairy_DrawWindowFrame = { addr = 0x801D9B80, type = "func", source = "Draws a window frame of sprites around the rectangle." }
+Fairy_UpdateNameEntry = { addr = 0x801DA114, type = "func", source = "Moves the letter cursor on the pad and returns the finish flag." }
+Fairy_ApplyMemberName = { addr = 0x801DA7A4, type = "func", source = "Stores the typed name on the picked member and shows NICKNAME_REMINDER." }
+Fairy_ApplyFairyName = { addr = 0x801DA8E8, type = "func", source = "Stores the typed name on the picked fairy and shows NICKNAME_REMINDER." }
 g_Commu02Event0StepRoutines = { addr = 0x801DABCC, source = "the 3 step handlers of the commu02 scene event 0, called by func_801D0C50 (the overlay entry) and indexed by the commu step byte D_801F294C" }
 g_Commu02Event0Step0StepRoutines = { addr = 0x801DABD8, source = "2 sub-step handlers of step 0 of the commu02 scene event 0, called by func_801D0C8C (the step 0 handler) and indexed by the commu sub-step byte D_801F294D" }
 g_Commu02Event0Step1StepRoutines = { addr = 0x801DABE0, source = "13 sub-step handlers of step 1 of the commu02 scene event 0, called by func_801D0DA4 (the step 1 handler) and indexed by the commu sub-step byte D_801F294D" }

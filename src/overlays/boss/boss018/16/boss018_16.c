@@ -294,13 +294,13 @@ MATCH void Boss_EndBattle(void) {
     Battle_ShowActorEntry(4);
 }
 
-#include "overlays/boss/shared/Boss_InstallBattleHooks2.h"
+#include "overlays/boss/shared/Boss_InstallBattleHooksSet2.h"
 
-MATCH u8 Boss_RunBattleEvent2(u32 mode) {
+MATCH u8 Boss_RunBattleEventSet2(u32 mode) {
     BOSS_RUN_BATTLE_EVENT_BODY(mode);
 }
 
-MATCH void Boss_ChooseBattleEnding2(void) {
+MATCH void Boss_ChooseBattleEndingSet2(void) {
     s8 next_step;
 
     if (!(g_Battle.outcome.result & BATTLE_RESULT_VICTORY)) {
@@ -344,7 +344,7 @@ block_11:
     return;
 }
 
-MATCH void Boss_EndBattle2(void) {
+MATCH void Boss_EndBattleSet2(void) {
     u8* row;
 
     row = D_801EB6B2;
@@ -358,13 +358,13 @@ MATCH void Boss_EndBattle2(void) {
     Battle_ShowActorEntry(4);
 }
 
-#include "overlays/boss/shared/Boss_InstallBattleHooks3.h"
+#include "overlays/boss/shared/Boss_InstallBattleHooksSet3.h"
 
-MATCH u8 Boss_RunBattleEvent3(u32 mode) {
+MATCH u8 Boss_RunBattleEventSet3(u32 mode) {
     BOSS_RUN_BATTLE_EVENT_BODY(mode);
 }
 
-MATCH void Boss_ChooseBattleEnding3(void) {
+MATCH void Boss_ChooseBattleEndingSet3(void) {
     s8 step;
 
     if (!(g_Battle.outcome.result & BATTLE_RESULT_VICTORY)) {
@@ -406,7 +406,7 @@ block_11:
     D_801FD6FE = D_801EB6C6;
 }
 
-MATCH void Boss_EndBattle3(void) {
+MATCH void Boss_EndBattleSet3(void) {
     u8* row;
 
     row = D_801EB6B2;

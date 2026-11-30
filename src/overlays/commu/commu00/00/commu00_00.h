@@ -19,8 +19,8 @@
 #define FAIRY_CULTURE_MAX                     6
 
 /* The exploration trip types: the success roll each one needs
- * (D_801EEC04, read signed by func_801EF784) and the label cap that bounds
- * its random label roll (D_801EEC08, read by func_801F03D0). */
+ * (D_801EEC04, read signed by Fairy_ResolveExploreTrips) and the label cap that bounds
+ * its random label roll (D_801EEC08, read by Fairy_RollType8Labels). */
 #define FAIRY_EXPLORE_TRIP_NEAR               0
 #define FAIRY_EXPLORE_TRIP_MIDDLE             1
 #define FAIRY_EXPLORE_TRIP_FAR                2
@@ -37,7 +37,7 @@
 #define FAIRY_JOB_PROGRESS_COPY               0xA
 
 /* The fairy job row: 8 bytes, the stride the village code walks
- * (func_801EF110, func_801EFA50). */
+ * (Fairy_UpdateFoodStock, Fairy_QueueCopyJobs). */
 #define FAIRY_JOB_SIZE                        0x8
 #define FAIRY_VARIANT_SIZE                    0x6
 #define FAIRY_VILLAGE_OVERLAY_HEADER_SIZE     0xC
@@ -101,8 +101,8 @@ ASSERT_SIZE(FairyVariant, FAIRY_VARIANT_SIZE);
 /* The payload prologue at 0x801EEC00: the type-0 EMI loader compares the
  * first word with the archive TOC's cached first word
  * (@source: wiki:formats/emi). The two threshold arrays are read as signed
- * bytes: D_801EEC04[0..2] by func_801EF784 and D_801EEC08[0..2] by
- * func_801F03D0. */
+ * bytes: D_801EEC04[0..2] by Fairy_ResolveExploreTrips and D_801EEC08[0..2] by
+ * Fairy_RollType8Labels. */
 typedef struct FairyVillageOverlayHeader {
     OverlayHeader overlay;                                         /* 0x00; module id 0x18 */
     s8            explore_threshold[FAIRY_EXPLORE_TRIP_COUNT + 1]; /* 0x04 D_801EEC04; 65, 55, 15: the success roll per trip type */
@@ -202,7 +202,7 @@ extern u8           D_801455C6;
 extern u8           D_801457A9[];
 extern u8           D_801457AA[];
 extern u8           D_801457AB[];
-extern s32          D_801457EC; /* end of the group table at 0x801457AC; func_801EF52C and func_801EFEA8 compare a row pointer
+extern s32          D_801457EC; /* end of the group table at 0x801457AC; Fairy_ProgressType5Rooms and Fairy_ProgressType11Rooms compare a row pointer
                            against it */
 extern u8           D_80145E30[];
 extern u8           D_80145E48[];
@@ -219,8 +219,8 @@ extern u16          D_801F2514[];
 extern u8           D_801F2523[];
 /* The copy-class cells of the overlay's data block: each class's max price,
  * battle count and multiplier. The retail materializes every cell through its
- * own symbol and steps six bytes per class (func_801EFA50). */
-extern u8           D_801F2560; /* the bar limit byte; func_801EFEA8 reads it with lbu at 0x801EFF14 and 0x801EFFE8 */
+ * own symbol and steps six bytes per class (Fairy_QueueCopyJobs). */
+extern u8           D_801F2560; /* the bar limit byte; Fairy_ProgressType11Rooms reads it with lbu at 0x801EFF14 and 0x801EFFE8 */
 extern u8           D_801F2568[][3];
 extern u8           D_801F25A4[][3][3];
 /* D_801F25EC */
@@ -260,63 +260,103 @@ void func_801D5034(void);
 void func_801D5D5C(void);
 void Fairy_InitVillage(void);
 void Fairy_AddRooms(void);
-void func_801EEEF0(u32 row_index);
-void func_801EF110(s32 battle_count);
-void func_801EF214(void);
-void func_801EF52C(void);
-s32  func_801EF784(void);
-s32  func_801EFA50(void);
-s32  func_801EFEA8(void);
+/* func_801EEEF0 */
+void Fairy_RunVillageUpkeep(u32 row_index);
+/* func_801EF110 */
+void Fairy_UpdateFoodStock(s32 battle_count);
+/* func_801EF214 */
+void Fairy_RaiseType4SubtypeLevel(void);
+/* func_801EF52C */
+void Fairy_ProgressType5Rooms(void);
+/* func_801EF784 */
+s32  Fairy_ResolveExploreTrips(void);
+/* func_801EFA50 */
+s32  Fairy_QueueCopyJobs(void);
+/* func_801EFEA8 */
+s32  Fairy_ProgressType11Rooms(void);
 void Fairy_JoinVillage(void);
-void func_801F01F4(void);
-void func_801F0320(void);
+/* func_801F01F4 */
+void Fairy_LoseRandomFairy(void);
+/* func_801F0320 */
+void Fairy_SumClearBuildPower(void);
 void Fairy_StartJobs(void);
-void func_801F0718(u8 source_index, u8 task_index);
+/* func_801F0718 */
+void Fairy_SetupJobActor(u8 source_index, u8 task_index);
 /* func_801F08D8 */
 void Fairy_SpawnWorker(u8 source_index, u8 task_index);
-void func_801F0BF4(u8 task_index);
-void func_801F0C6C(u8 task_index, u8 record_type_index);
-void func_801F0D3C(u8 task_index, u8 record_type_index);
-void func_801F0E1C(u8 task_index, u8 record_type_index);
-void func_801F0EC8(u8 task_index);
-void func_801F0F08(u8 source_index, u8 task_index, u8 record_type_index);
-void func_801F0FBC(u8 source_index, u8 task_index, u8 record_type_index);
-void func_801F1064(u8 task_index, u8 record_type_index);
-void func_801F1110(u8 task_index, u8 record_type_index);
-void func_801F1204(u8 task_index, u8 record_type_index);
-void func_801F1254(u8 task_index);
-s32  func_801F1294(u8* active_ui);
-s32  func_801F12C8(volatile Actor* slot);
+/* func_801F0BF4 */
+void Fairy_SetLabelRoomType0(u8 task_index);
+/* func_801F0C6C */
+void Fairy_SetLabelRoomType4(u8 task_index, u8 record_type_index);
+/* func_801F0D3C */
+void Fairy_SetLabelRoomType5(u8 task_index, u8 record_type_index);
+/* func_801F0E1C */
+void Fairy_SetLabelRoomType6(u8 task_index, u8 record_type_index);
+/* func_801F0EC8 */
+void Fairy_SetLabelRoomType7(u8 task_index);
+/* func_801F0F08 */
+void Fairy_SetLabelRoomType8(u8 source_index, u8 task_index, u8 record_type_index);
+/* func_801F0FBC */
+void Fairy_SetLabelRoomType9(u8 source_index, u8 task_index, u8 record_type_index);
+/* func_801F1064 */
+void Fairy_SetLabelRoomType10(u8 task_index, u8 record_type_index);
+/* func_801F1110 */
+void Fairy_SetLabelRoomType11(u8 task_index, u8 record_type_index);
+/* func_801F1204 */
+void Fairy_SetLabelRoomType12(u8 task_index, u8 record_type_index);
+/* func_801F1254 */
+void Fairy_SetLabelRoomType13(u8 task_index);
+/* func_801F1294 */
+s32  Fairy_StartCommu01Scene(u8* active_ui);
+/* func_801F12C8 */
+s32  Fairy_StockShopFromJob(volatile Actor* slot);
 s32  Fairy_ShowPlayRecordMessage(void);
-s32  func_801F13B8(void);
-s32  func_801F1444(u8* active_ui);
-s32  func_801F1484(u8* active_ui);
-s32  func_801F14C4(u8* active_ui);
-s32  func_801F14F8(u8* active_ui);
-s32  func_801F1538(u8* active_ui);
-s32  func_801F1578(u8* active_ui);
-s32  func_801F15B8(u8* active_ui);
-s32  func_801F15F8(u8* active_ui);
-void func_801F1638(void);
+/* func_801F13B8 */
+s32  Fairy_ShowDrawerRecordMessage(void);
+/* func_801F1444 */
+s32  Fairy_StartGiftScene(u8* active_ui);
+/* func_801F1484 */
+s32  Fairy_StartExploreRewardScene(u8* active_ui);
+/* func_801F14C4 */
+s32  Fairy_StartCommu02Scene(u8* active_ui);
+/* func_801F14F8 */
+s32  Fairy_StartCommu02SceneVariant1(u8* active_ui);
+/* func_801F1538 */
+s32  Fairy_StartNicknameScene(u8* active_ui);
+/* func_801F1578 */
+s32  Fairy_StartCommu03Scene(u8* active_ui);
+/* func_801F15B8 */
+s32  Fairy_StartFarewellStream(u8* active_ui);
+/* func_801F15F8 */
+s32  Fairy_StartCommu04Scene(u8* active_ui);
+/* func_801F1638 */
+void Fairy_ResumeActiveActor(void);
 void func_801F1684(void);
-void func_801F16F8(void);
+/* func_801F16F8 */
+void Fairy_AskHelpTopic(void);
 void Fairy_LoadCommu01(void);
 /* func_801F17A4 */
 void Fairy_EndEventLoad(void);
 void Fairy_ReloadPartySprites(void);
-void func_801F1874(void);
+/* func_801F1874 */
+void Fairy_EndCommu01(void);
 void Fairy_GrantGift(void);
-void func_801F1AFC(void);
-void func_801F1B30(void);
+/* func_801F1AFC */
+void Fairy_EndGiftScene(void);
+/* func_801F1B30 */
+void Fairy_WarnGiftItemsFull(void);
 void Fairy_RollExploreReward(void);
 void Fairy_LoadCommu02(void);
 /* func_801F1F10 */
 void Fairy_RunCommu02Events(void);
-void func_801F1F4C(void);
+/* func_801F1F4C */
+void Fairy_EndCommu02Load(void);
 void Fairy_LoadCommu03(void);
-void func_801F205C(void);
+/* func_801F205C */
+void Fairy_GrantCopyResult(void);
 void Fairy_LoadCommu04(void);
 void Fairy_LoadCommu05(void);
-void func_801F235C(void);
+/* func_801F235C */
+void Fairy_EndCommu05Load(void);
 
 #endif

@@ -1,3 +1,4 @@
+/* The screen slide, zoom and HUD banner routines shared by the area overlays. */
 #include "area033_13.h"
 
 #include "overlays/area/shared/WorldMap_SelectKeyScript.h"

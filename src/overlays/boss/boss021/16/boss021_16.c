@@ -102,7 +102,7 @@ MATCH u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
-#include "overlays/boss/shared/Boss_ChooseBattleEnding3.h"
+#include "overlays/boss/shared/Boss_ChooseBattleEndingSet3.h"
 
 MATCH void Boss_EndBattle(void) {
     u8* work;

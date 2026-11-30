@@ -1,0 +1,908 @@
+/* The inn menu and its rest steps, and the save menu steps that follow. */
+#include "shop_00.h"
+#include "area/map.h"
+
+/* Mode table for the shop's current menu state, indexed by the shared shop-state byte g_MenuStep.sub_step. */
+
+/* func_801D39BC */
+MATCH void Menu_RunInn(void) {
+    SYS_DISPATCH_BYTE(g_InnStepRoutines, g_MenuStep.sub_step);
+}
+
+/* func_801D39F8 */
+MATCH void Menu_InnStep0(void) {
+    u8 count;
+    u8 selection;
+
+    /* The state byte is read before the delay counter is stored: the original schedule interleaves the two accesses in that order. */
+    count      = D_80148651;
+    D_80148654 = 4;
+    D_80148651 = count + 1;
+    D_801E60F0 = 0;
+    D_80148652 = 0;
+    if (g_GameRequestFlags == AREA_LOAD_FLAG_SHOP || g_GameAreaId == AREA_ID_BLACK_SHIP || g_GameAreaId == AREA_ID_BOAT_AFTER_BLACK_SHIP || g_GameAreaId == AREA_ID_DESERT_ENTRANCE_CAMP) {
+        selection  = D_8014865C;
+        D_8014865C = -2;
+        D_8014865F = selection;
+    }
+    if (D_8014865C == -2) {
+        D_80148651 = 3;
+        D_80148652 = 0;
+    }
+}
+
+/* Step table dispatched by the shop state counter. */
+
+/* func_801D3AA8 */
+MATCH void Menu_RunInnMenu(void) {
+    SYS_DISPATCH_BYTE(g_InnMenuStepRoutines, g_MenuStep.state);
+}
+
+/* func_801D3AE4 */
+MATCH void Menu_InnMenuStep0(void) {
+    u8* counter;
+    u8  cursor;
+    u8  count;
+    u8  next;
+
+    counter = &D_80148654;
+    cursor  = *counter;
+    Menu_DrawHeaderBar(MENU_HEADER_X, (0x12 - cursor * 20) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle);
+    count = *counter;
+    count--;
+    *counter = count;
+    if (count == 0) {
+        next       = D_80148652;
+        D_8014865B = 1;
+        D_80148652 = next + 1;
+        if (D_8014865C != -1) {
+            UI_MessageRequest(MSG_SYSTEM_ASK_WHAT_TO_DO_ALT);
+        }
+    }
+}
+
+/* func_801D3B98 */
+MATCH void Menu_InnMenuStep1(void) {
+    u8 count;
+
+    MENU_DRAW_HEADER();
+    if (D_8014865C != -1) {
+        TEXT_Format(g_UITextFormatBuffer, D_801D0C1C, D_80148699 * 10);
+        UI_MessageSetVariable(0, 8, g_UITextFormatBuffer);
+        WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0xA1);
+        Menu_DrawZennyWindow(MENU_ZENNY_WINDOW_X, MENU_ZENNY_WINDOW_Y, 0, g_Zenny);
+    }
+    if (g_UIWindowChannel & FRONTEND_FLAG_CONFIRM) {
+        count      = D_80148652;
+        D_80148654 = 6;
+        D_80148652 = count + 1;
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+    }
+}
+
+/* func_801D3C9C */
+MATCH void Menu_InnMenuStep2(void) {
+    u8* counter;
+    u8  count;
+
+    counter = &D_80148654;
+    func_801D6D6C(0x6E - *counter * 48, 0x4C);
+    MENU_DRAW_HEADER();
+    if (D_8014865C != -1) {
+        WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0xA1);
+        Menu_DrawZennyWindow(MENU_ZENNY_WINDOW_X, MENU_ZENNY_WINDOW_Y, 0, g_Zenny);
+    }
+    count = *counter;
+    count--;
+    *counter = count;
+    if (count == 0) {
+        D_80148652 += 1;
+    }
+}
+
+/* func_801D3D84 */
+MATCH void Menu_InnMenuStep3(void) {
+    u8   mode;
+    u8   prev;
+    u8*  rate;
+    u32* gold;
+
+    func_801D6D6C(0x6E, 0x4C);
+    MENU_DRAW_HEADER();
+    if (D_8014865C != -1) {
+        WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0xA1);
+        Menu_DrawZennyWindow(MENU_ZENNY_WINDOW_X, MENU_ZENNY_WINDOW_Y, 0, g_Zenny);
+    }
+    prev = D_801E60F0;
+    if (g_PadStates[0].pressed & PADLup) {
+        mode       = prev - 1;
+        D_801E60F0 = mode;
+        if ((s8)mode < 0) {
+            D_801E60F0 = 2;
+        }
+    } else if (g_PadStates[0].pressed & PADLdown) {
+        mode       = prev + 1;
+        D_801E60F0 = mode;
+        if (mode >= 3) {
+            D_801E60F0 = 0;
+        }
+    }
+    if (prev != D_801E60F0) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
+    }
+    if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
+        mode       = D_801E60F0;
+        D_80148654 = 0;
+        D_801E60F4 = 0;
+        if (mode == 0) {
+            rate = &D_80148699;
+            gold = &g_Zenny;
+            if (*gold >= *rate * 10) {
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
+                *gold -= *rate * 10;
+                D_80148652 += 2;
+                return;
+            }
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
+            D_80148652 += 1;
+            return;
+        }
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
+        D_80148652 += 2;
+        return;
+    }
+    if ((g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) == 0) {
+        return;
+    }
+    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+    D_80148654 = 0;
+    D_801E60F4 = 1;
+    D_80148652 += 2;
+}
+
+/* func_801D3FD4 */
+MATCH void Menu_InnMenuStep4(void) {
+    func_801D6D6C(0x6E, 0x4C);
+    MENU_DRAW_HEADER();
+    if (D_8014865C != -1) {
+        Menu_DrawZennyWindow(MENU_ZENNY_WINDOW_X, MENU_ZENNY_WINDOW_Y, 0, g_Zenny);
+    }
+    WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0xA2);
+    if (g_PadStates[0].pressed != 0) {
+        D_80148652 -= 1;
+    }
+}
+
+/* func_801D408C */
+MATCH void Menu_InnMenuStep5(void) {
+    u8* counter;
+    u8* state;
+    s8  count;
+    s16 incr;
+
+    counter = &D_80148654;
+    func_801D6D6C(*counter * 48 + 0x6E, 0x4C);
+    MENU_DRAW_HEADER();
+    if (D_8014865C != -1) {
+        Menu_DrawZennyWindow(MENU_ZENNY_WINDOW_X, MENU_ZENNY_WINDOW_Y, 0, g_Zenny);
+    }
+    count    = *counter;
+    count    = count + 1;
+    *counter = count;
+    if ((count & BYTE_MASK) == 6) {
+        if (D_801E60F4 != 0) {
+            count      = D_80148651;
+            *counter   = 0;
+            D_80148651 = count + 3;
+        } else {
+            if (D_801E60F0 == 0) {
+                *counter = 0x2D;
+            } else {
+                *counter = 0;
+            }
+            state      = &D_80148651;
+            D_80148652 = 0;
+            incr       = *state + 1;
+            *state     = D_801E60F0 + incr;
+        }
+    }
+}
+
+/* Step table dispatched by the shop state counter. */
+
+/* func_801D41B0 */
+MATCH void Menu_RunInnRest(void) {
+    SYS_DISPATCH_BYTE(g_InnRestStepRoutines, g_MenuStep.state);
+}
+
+/* File-local declarations: shared fill-style byte, shop selection byte, the 4-entry result table and helpers owned by this target or the executable overlay. */
+
+/* func_801D41EC */
+MATCH void Menu_InnRestStep0(void) {
+    s16 i;
+    s16 index;
+    s16 value;
+    u8  count;
+
+    MENU_DRAW_HEADER();
+    if (D_8014865C != -1) {
+        WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0xA4);
+    }
+    count      = D_80148654 - 1;
+    D_80148654 = count;
+    if ((count & BYTE_MASK) == 0) {
+        D_80148652 += 1;
+        UI_ModeSet(UI_MODE_FADE_OUT);
+        for (i = 0; i < 4; i++) {
+            index             = i;
+            value             = SsIsEos(0, index);
+            D_801E6100[index] = value;
+            if (value != 0) {
+                SsSepPause(0, index);
+            }
+        }
+    }
+}
+
+/* func_801D430C */
+MATCH void Menu_InnRestStep1(void) {
+    u8* counter;
+
+    if (WINDOW_EFFECT_IDLE()) {
+        func_801D6E94();
+        counter = &g_MenuStep.state;
+        *counter += 1;
+    } else if (D_8014865C != -1) {
+        MENU_DRAW_HEADER();
+        WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0xA4);
+    }
+}
+
+/* func_801D43A4 */
+MATCH void Menu_InnRestStep2(void) {
+    u8 count;
+
+    func_801D6E94();
+    SND_XAStartStream(0, 1);
+    count      = D_80148652;
+    D_80148654 = 0x96;
+    D_80148652 = count + 1;
+}
+
+/* func_801D43F0 */
+MATCH void Menu_InnRestStep3(void) {
+    ETC_ADVANCE_CUE_AFTER_COUNTDOWN(D_80148652);
+}
+
+/* func_801D446C */
+MATCH void Menu_InnRestStep4(void) {
+    s16 i;
+
+    MENU_DRAW_HEADER();
+    if (WINDOW_EFFECT_IDLE()) {
+        func_801D68D0(1);
+        D_8014865B           = 1;
+        D_80148652           = D_80148652 + 1;
+        g_InputRepeatButtons = 0;
+        g_InputRepeatDelay   = 0;
+        if (D_8014865C != -1) {
+            UI_MessageRequest(MSG_SYSTEM_ASK_SAVE_MORNING);
+        }
+        for (i = 0; i < 4; i++) {
+            if (D_801E6100[i] != 0) {
+                SsSepReplay(0, i);
+            }
+        }
+    }
+}
+
+/* func_801D456C */
+MATCH void Menu_InnRestStep5(void) {
+    s32 confirm;
+
+    MENU_DRAW_HEADER();
+    if (D_8014865C != -1) {
+        confirm = g_UIWindowChannel & FRONTEND_FLAG_CONFIRM;
+    } else {
+        WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0x1D);
+        confirm = Menu_ChooseYesNo() & BYTE_MASK;
+    }
+    if (confirm != 0) {
+        D_80148652 += 1;
+    }
+}
+
+/* func_801D4614 */
+MATCH void Menu_InnRestStep6(void) {
+    u8 count;
+
+    MENU_DRAW_HEADER();
+    if (D_8014865B == 0) {
+        count      = D_80148651;
+        D_80148654 = 0;
+        D_80148652 = 0;
+        D_80148651 = count + 2;
+    } else {
+        count      = D_80148651;
+        D_80148654 = 0;
+        D_80148652 = 0;
+        D_80148651 = count + 1;
+    }
+}
+
+/* Mode table for the shop's active mode, indexed by the shared shop-state byte g_MenuStep.state. */
+
+MATCH void SAVE_DispatchState(void) {
+    SYS_DISPATCH_BYTE(g_SaveStepRoutines, g_MenuStep.state);
+}
+
+/* func_801D46E0 */
+MATCH void Menu_SaveStep0(void) {
+    u8* counter;
+    u8  count;
+
+    MENU_DRAW_HEADER();
+    counter  = &g_MenuStep.state;
+    count    = *counter;
+    *counter = count + 1;
+}
+
+/* func_801D472C */
+MATCH void Menu_SaveStep1(void) {
+    u8* state;
+    u8  count;
+
+    D_801E6110 = 0;
+    D_801E60EC = SAVE_WAIT_PROBE;
+    MENU_DRAW_HEADER();
+    D_801E6080 = 0;
+    /* Pointer form: retail keeps one base register across the counter read and the store, which symbol accesses would re-materialize. */
+    state      = &g_MenuStep.state;
+    count      = *state;
+    *state     = 0x13;
+    D_80148654 = 2;
+    D_801E6094 = count + 1;
+}
+
+/* func_801D47AC */
+MATCH void Menu_SaveStep2(void) {
+    s32 first_status;
+    s32 second_status;
+    u8  count;
+
+    MENU_DRAW_HEADER();
+    WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, D_801E60EC + 0x85);
+    g_SaveCardPort = 0;
+    SAVE_AccessFile(0, 0, 0, 0, 0);
+    first_status   = g_SaveCardStatus;
+    g_SaveCardPort = 1;
+    SAVE_AccessFile(0, 0, 0, 0, 0);
+    second_status = g_SaveCardStatus;
+    if (first_status == CARD_EVENT_OK || first_status == CARD_EVENT_NEW) {
+        if (second_status == CARD_EVENT_OK || second_status == CARD_EVENT_NEW) {
+            D_801E608C     = 1;
+            g_SaveCardPort = 0;
+            D_801E6088     = 0;
+            D_801E60F8     = 3;
+        } else {
+            g_SaveCardPort = 0;
+            D_801E6088     = 0;
+            D_801E608C     = 0;
+            D_801E60F8     = 1;
+        }
+    } else if (second_status == CARD_EVENT_OK || second_status == CARD_EVENT_NEW) {
+        D_801E6088     = 1;
+        D_801E608C     = 1;
+        g_SaveCardPort = 1;
+        D_801E60F8     = 2;
+    } else {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
+        D_80148652 = 0xC;
+        D_801E60F8 = 0;
+        return;
+    }
+    count      = D_80148652;
+    D_80148654 = 4;
+    D_80148652 = count + 1;
+}
+
+/* func_801D4970 */
+MATCH void Menu_SaveStep3(void) {
+    u8* counter;
+    u8  count;
+
+    counter = &D_80148654;
+    count   = *counter;
+    if (count == 4) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+    }
+    MENU_DRAW_HEADER();
+    SAVE_DrawPortTabs(98 - *counter * 48, 76, D_801E60F8, g_SaveCardPort, 1);
+    count = *counter;
+    count--;
+    *counter = count;
+    if (count == 0) {
+        D_80148652 = D_80148652 + 1;
+    }
+}
+
+/* func_801D4A3C */
+MATCH void Menu_SaveStep4(void) {
+    u32  prev;
+    u8   prev_byte;
+    u16* pad;
+    u8*  mode;
+    u8   count;
+
+    MENU_DRAW_HEADER();
+    WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0x98);
+    SAVE_DrawPortTabs(98, 76, D_801E60F8, g_SaveCardPort, 1);
+    prev      = g_SaveCardPort;
+    prev_byte = prev;
+    if ((g_PadStates[0].pressed & (PADLup | PADLdown)) != 0) {
+        if (prev == D_801E6088) {
+            g_SaveCardPort = D_801E608C;
+        } else {
+            g_SaveCardPort = D_801E6088;
+        }
+        if (prev_byte != g_SaveCardPort) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
+        }
+    }
+    pad = &g_PadStates[0].pressed;
+    if ((*pad & g_InputMasks[MENU_INPUT_CONFIRM]) != 0) {
+        D_801E60EC = SAVE_WAIT_SCAN;
+        mode       = &g_MenuStep.state;
+        count      = *mode;
+        *mode      = 0x13;
+        D_80148654 = 2;
+        D_801E6094 = count + 1;
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
+    }
+    if ((*pad & g_InputMasks[MENU_INPUT_CANCEL]) != 0) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+        D_801E6080       = 1;
+        g_MenuStep.state = 6;
+    }
+}
+
+/* func_801D4BBC */
+MATCH void Menu_SaveStep5(void) {
+    u8* mode;
+    u8  count;
+    u8  flag;
+
+    MENU_DRAW_HEADER();
+    WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, D_801E60EC + 0x85);
+    SAVE_DrawPortTabs(98, 76, D_801E60F8, g_SaveCardPort, 1);
+    SAVE_AccessFile(0, 0, 0, 0, 0);
+    if (g_SaveCardStatus == CARD_EVENT_OK) {
+        func_801D6F00();
+        if (g_SaveSlotCount != 0) {
+            func_801D7208();
+            mode            = &g_MenuStep.state;
+            count           = *mode;
+            g_SaveSlotCount = 3;
+            g_SaveSlotFirst = 0;
+            *mode           = count + 1;
+            return;
+        }
+        flag             = D_801E60FC;
+        g_SaveCardStatus = flag ? SAVE_WRITE_STATUS_NO_FILE : CARD_EVENT_CAPACITY;
+    }
+    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
+    g_MenuStep.state = 0xC;
+}
+
+/* func_801D4CF0 */
+MATCH void Menu_SaveStep6(void) {
+    u8* counter;
+    u8  count;
+
+    counter = &D_80148654;
+    SAVE_DrawPortTabs(98 + *counter * 48, 76, D_801E60F8, g_SaveCardPort, 1);
+    MENU_DRAW_HEADER();
+    count    = *counter + 1;
+    *counter = count;
+    if (count == 4) {
+        if (D_801E6080 != 0) {
+            D_80148652 = 0x12;
+        } else {
+            D_80148652 = D_80148652 + 1;
+        }
+    }
+}
+
+/* func_801D4DB4 */
+MATCH void Menu_SaveStep7(void) {
+    u8* counter;
+    u8  count;
+
+    counter = &D_80148654;
+    count   = *counter;
+    if (count == 4) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+    }
+    MENU_DRAW_HEADER();
+    SAVE_DrawSlots((SAVE_SLOTS_X - *counter * 0x50), SAVE_SLOTS_Y, 1);
+    count = *counter;
+    count--;
+    *counter = count;
+    if (count == 0) {
+        D_80148652 = D_80148652 + 1;
+    }
+}
+
+/* File-local declarations: shared fill-style byte, shop panel/selection bytes, the panel flag byte, the pad state halfwords and helpers owned by this target or the executable overlay. */
+
+/* func_801D4E74 */
+MATCH void Menu_SaveStep8(void) {
+    s32 buttons;
+    u8  prev;
+    u8  index;
+
+    MENU_DRAW_HEADER();
+    WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0x9D);
+    SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 1);
+    buttons = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & (PADLup | PADLdown));
+    prev    = g_SaveSlotFirst;
+    if ((buttons & PADLup) != 0) {
+        index           = prev - 1;
+        g_SaveSlotFirst = index;
+        if ((s8)index < 0) {
+            g_SaveSlotFirst = g_SaveSlotCount + (D_801E60FC != 0 && g_SaveSlotCount != 3) - 1;
+        }
+    } else if ((buttons & PADLdown) != 0) {
+        index           = prev + 1;
+        g_SaveSlotFirst = index;
+        if (index > g_SaveSlotCount + (D_801E60FC != 0 && g_SaveSlotCount != 3) - 1) {
+            g_SaveSlotFirst = 0;
+        }
+    }
+    if (prev != g_SaveSlotFirst) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
+    }
+    if ((g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) != 0) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
+        if (g_SaveSlots[g_SaveSlotFirst].bytes.card_index == GAME_NONE) {
+            if (D_801E60FC != 0) {
+                D_8014865B = 0;
+                D_80148652 = 0xD;
+            } else {
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
+                D_80148652       = 0xC;
+                g_SaveCardStatus = CARD_EVENT_CAPACITY;
+            }
+        } else {
+            D_8014865B = 0;
+            D_80148652 = D_80148652 + 1;
+        }
+    } else if ((g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) != 0) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+        D_80148652 = 0xB;
+    }
+}
+
+/* func_801D50C0 */
+MATCH void Menu_SaveStep9(void) {
+    u8 count;
+
+    MENU_DRAW_HEADER();
+    WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0x9F);
+    SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0);
+    if ((Menu_ChooseYesNo() & BYTE_MASK) != 0) {
+        if (D_8014865B != 0) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
+            count      = D_80148652;
+            D_801E60EC = SAVE_WAIT_OVERWRITE;
+            D_80148652 = 0x13;
+            D_80148654 = 2;
+            D_801E6094 = ++count;
+        } else {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+            D_80148652--;
+        }
+    }
+}
+
+/* shop_00.h declares SAVE_AccessFile void; this unit reads its s8 result. */
+
+/* func_801D51B8 */
+MATCH void Menu_SaveStep10(void) {
+    u8* name;
+
+    name = &g_WindowStyle;
+    Menu_DrawHeaderBar(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, *name);
+    WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, D_801E60EC + 0x85);
+    SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0);
+    SAVE_AccessFile(0, 0, 0, 0, 0);
+    if (g_SaveCardStatus == CARD_EVENT_OK) {
+        TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_SaveSlotFirst);
+        if (((SaveAccessCallback)SAVE_AccessFile)(1, g_UITextFormatBuffer, 1, 1, 0) != -1) {
+            TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_SaveSlotFirst);
+            D_801E6108 = D_80145AE5 + 0xD1;
+            SAVE_BuildSlotImage();
+            TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_SaveSlotFirst);
+            if (((SaveAccessCallback)SAVE_AccessFile)(1, g_UITextFormatBuffer, 2, SAVE_FILE_SIZE, 0) != -1) {
+                func_801D6CE4(g_SaveSlotFirst, name - 0x7A);
+                g_SaveCardStatus = SAVE_WRITE_STATUS_SAVED;
+                g_MenuStep.state = 0xC;
+                D_80148654       = 0x3C;
+                D_801E60F0       = 2;
+                return;
+            }
+        }
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
+    }
+    g_MenuStep.state = 0xC;
+}
+
+/* func_801D5390 */
+MATCH void Menu_SaveStep11(void) {
+    u8* cursor;
+    u8  step;
+
+    MENU_DRAW_HEADER();
+    cursor = &D_80148654;
+    SAVE_DrawSlots((*cursor * 0x50 + SAVE_SLOTS_X), SAVE_SLOTS_Y, 0);
+    step    = *cursor + 1;
+    *cursor = step;
+    if (step == 4) {
+        if (D_801E6080 == 0) {
+            g_MenuStep.state = 1;
+        } else {
+            g_MenuStep.state = 0x12;
+        }
+    }
+}
+
+/* func_801D543C */
+MATCH void Menu_SaveStep12(void) {
+    s32 resource;
+    u8* timer_p;
+    u8  next;
+    u8  panel_timer;
+
+    resource    = 0;
+    panel_timer = 18;
+    switch (g_SaveCardStatus) {
+        case CARD_EVENT_TIMEOUT:
+            resource = 3;
+            break;
+        case CARD_EVENT_NEW:
+            resource    = 4;
+            D_801E607C  = 0;
+            D_8014865B  = 0;
+            panel_timer = 15;
+            break;
+        case CARD_EVENT_ERROR:
+            resource = 5;
+            break;
+        case CARD_EVENT_CAPACITY:
+            resource = 6;
+            break;
+        case SAVE_WRITE_STATUS_NO_FILE:
+            MENU_DRAW_HEADER();
+            panel_timer = 8;
+            UI_TextDraw(28, 22, 0, TEXT_LENGTH_MAX, UI_MessageGetText(GAME_TEXT_NO_SAVE_FILE));
+            SAVE_DrawPortTabs(98, 76, D_801E60F8, g_SaveCardPort, 1);
+            g_SaveSlotCount                 = 3;
+            D_801E60FC                      = 0xF;
+            D_8014865B                      = 0;
+            g_SaveSlotFirst                 = 0;
+            g_SaveSlots[2].bytes.card_index = GAME_NONE;
+            g_SaveSlots[1].bytes.card_index = GAME_NONE;
+            g_SaveSlots[0].bytes.card_index = GAME_NONE;
+            break;
+        case SAVE_WRITE_STATUS_WRITE_FAILED:
+            resource = 7;
+            break;
+        case SAVE_WRITE_STATUS_FORMAT_FAILED:
+            resource = 8;
+            break;
+        case SAVE_WRITE_STATUS_SAVED:
+            MENU_DRAW_HEADER();
+            panel_timer = 11;
+            UI_TextDraw(28, 22, 0, TEXT_LENGTH_MAX, UI_MessageGetText(GAME_TEXT_SAVE_COMPLETE));
+            SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0U);
+            D_801E6080 = 1;
+            D_801E6110 = 1;
+            break;
+        case SAVE_WRITE_STATUS_FORMATTED:
+            MENU_DRAW_HEADER();
+            panel_timer = 8;
+            UI_TextDraw(28, 22, 0, TEXT_LENGTH_MAX, UI_MessageGetText(GAME_TEXT_INIT_COMPLETE));
+            SAVE_DrawPortTabs(98, 76, D_801E60F8, g_SaveCardPort, 1);
+            g_SaveSlotCount                 = 3;
+            D_801E60FC                      = 0xF;
+            D_8014865B                      = 0;
+            g_SaveSlotFirst                 = 0;
+            g_SaveSlots[2].bytes.card_index = GAME_NONE;
+            g_SaveSlots[1].bytes.card_index = GAME_NONE;
+            g_SaveSlots[0].bytes.card_index = GAME_NONE;
+            break;
+        case SAVE_WRITE_STATUS_CREATED:
+            MENU_DRAW_HEADER();
+            panel_timer = 11;
+            UI_TextDraw(28, 22, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x96));
+            SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0U);
+            D_801E6080 = 1;
+            D_801E6110 = 1;
+            break;
+        case 11:
+            MENU_DRAW_HEADER();
+            panel_timer = 8;
+            UI_TextDraw(28, 22, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x8BU));
+            SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0U);
+            break;
+        default:
+            resource = 9;
+            break;
+    }
+    if (resource != 0) {
+        MENU_DRAW_HEADER();
+        UI_TextDraw(28, 22, 0, TEXT_LENGTH_MAX, UI_MessageGetText(resource + 0x85));
+    }
+    if ((g_PadStates[0].pressed != 0) || (((g_SaveCardStatus == SAVE_WRITE_STATUS_CREATED) || (g_SaveCardStatus == SAVE_WRITE_STATUS_SAVED)) &&
+                                          (timer_p = &D_80148654, next = *timer_p - 1, *timer_p = next, ((next & BYTE_MASK) == 0)))) {
+        D_80148654 = 0;
+        if ((g_SaveCardStatus != SAVE_WRITE_STATUS_SAVED) && (g_SaveCardStatus != SAVE_WRITE_STATUS_CREATED)) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
+        }
+        g_MenuStep.state = panel_timer;
+    }
+}
+
+/* func_801D5790 */
+MATCH void Menu_SaveStep13(void) {
+    u8 prev;
+
+    g_SaveSlotCount = 3;
+    MENU_DRAW_HEADER();
+    WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0x90);
+    SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0);
+    if (Menu_ChooseYesNo() & BYTE_MASK) {
+        if (D_8014865B != 0) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
+            prev       = D_80148652;
+            D_801E60EC = SAVE_WAIT_CREATE;
+            D_80148652 = 0x13;
+            D_80148654 = 2;
+            D_801E6094 = prev + 1;
+            return;
+        }
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+        D_80148652 -= 5;
+    }
+}
+
+/* shop_00.h declares SAVE_AccessFile void; this unit reads its s8 result. */
+
+/* func_801D5894 */
+MATCH void Menu_SaveStep14(void) {
+    char date_label[24];
+    char save_name[64];
+
+    g_SaveSlotCount = 3;
+    MENU_DRAW_HEADER();
+    WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, D_801E60EC + 0x85);
+    SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0);
+    SAVE_AccessFile(0, 0, 0, 0, 0);
+    if (g_SaveCardStatus == CARD_EVENT_OK) {
+        TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_SaveSlotFirst);
+        TEXT_Format(g_UITextFormatBuffer, D_801D0C68, g_PlayClock.hours, g_PlayClock.minutes, g_PlayClock.seconds);
+        strcpy(save_name, (char*)g_UITextFormatBuffer);
+        TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_SaveSlotFirst);
+        strcpy(date_label, (char*)g_UITextFormatBuffer);
+        if (((SaveAccessCallback)SAVE_AccessFile)(1, date_label, 0x200, 0, 0) != -1) {
+            D_801E6108 = g_SaveSlotFirst + 1;
+            SAVE_BuildSlotImage();
+            if (D_801E60FC != 0) {
+                D_801E60FC -= 1;
+                D_801E610C += 1;
+            }
+            if (((SaveAccessCallback)SAVE_AccessFile)(1, date_label, 2, SAVE_FILE_SIZE, 0) != -1) {
+                g_SaveCardStatus = SAVE_WRITE_STATUS_CREATED;
+                g_MenuStep.state = 0xC;
+                D_80148654       = 0x3C;
+                D_801E60F0       = 2;
+                return;
+            }
+        }
+        if (g_SaveCardStatus == CARD_EVENT_ERROR) {
+            g_SaveCardStatus = SAVE_WRITE_STATUS_WRITE_FAILED;
+        }
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
+    }
+    g_MenuStep.state = 0xC;
+}
+
+/* func_801D5AD0 */
+MATCH void Menu_SaveStep15(void) {
+    u8  count;
+    s8* flag;
+
+    MENU_DRAW_HEADER();
+    WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0x91);
+    SAVE_DrawPortTabs(98, 76, D_801E60F8, g_SaveCardPort, 1);
+    if ((Menu_ChooseYesNo() & BYTE_MASK) != 0) {
+        flag = &D_8014865B;
+        if (*flag != 0) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
+            count = g_MenuStep.state;
+            *flag = 0;
+            count++;
+        } else {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+            count = 4;
+        }
+        g_MenuStep.state = count;
+    }
+}
+
+/* func_801D5BB0 */
+MATCH void Menu_SaveStep16(void) {
+    u8 prev;
+
+    MENU_DRAW_HEADER();
+    WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0x92);
+    SAVE_DrawPortTabs(98, 76, D_801E60F8, g_SaveCardPort, 1);
+    if (Menu_ChooseYesNo() & BYTE_MASK) {
+        if (D_8014865B != 0) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
+            prev       = D_80148652;
+            D_801E60EC = SAVE_WAIT_FORMAT;
+            D_80148652 = 0x13;
+            D_80148654 = 2;
+            D_801E6094 = prev + 1;
+        } else {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+            D_80148652 = 4;
+        }
+    }
+}
+
+/* func_801D5CB0 */
+MATCH void Menu_SaveStep17(void) {
+    MENU_DRAW_HEADER();
+    WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, D_801E60EC + 0x85);
+    SAVE_DrawPortTabs(98, 76, D_801E60F8, g_SaveCardPort, 1);
+    SAVE_AccessFile(0, 0, 0, 0, 0);
+    if (g_SaveCardStatus == CARD_EVENT_OK || g_SaveCardStatus == CARD_EVENT_NEW) {
+        if (func_801EF200() != 0) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
+            g_SaveCardStatus = SAVE_WRITE_STATUS_FORMAT_FAILED;
+        } else {
+            g_SaveCardStatus = SAVE_WRITE_STATUS_FORMATTED;
+        }
+    }
+    g_MenuStep.state = 0xC;
+}
+
+/* File-local declarations: shared fill-style byte, shop panel/state bytes, the panel mode/flag bytes and helpers owned by this target or the executable overlay. */
+
+/* func_801D5D98 */
+MATCH void Menu_SaveStep18(void) {
+    u8  count;
+    u8* panel_state;
+
+    MENU_DRAW_HEADER();
+    panel_state  = &D_80148652;
+    *panel_state = 0;
+    if (D_801E60F0 == 2 || D_8014865C == -2) {
+        if (D_80143BB4 != 0 && D_801E6110 == 0) {
+            g_InputRepeatButtons = 0;
+            g_InputRepeatDelay   = 0;
+            D_8014865B           = 0;
+            *panel_state         = 0x14;
+            UI_MessageRequest(MSG_SYSTEM_ASK_WHAT_TO_DO);
+        } else {
+            count      = D_80148651;
+            D_80148654 = 0;
+            D_80148651 = count + 1;
+        }
+    } else {
+        D_80148651   = 1;
+        *panel_state = 1;
+    }
+}

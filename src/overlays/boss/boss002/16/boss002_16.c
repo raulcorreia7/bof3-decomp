@@ -161,13 +161,13 @@ MATCH void Boss_ChooseBattleEnding(void) {
 MATCH void Boss_EndBattle(void) {
 }
 
-#include "overlays/boss/shared/Boss_InstallBattleHooks2.h"
+#include "overlays/boss/shared/Boss_InstallBattleHooksSet2.h"
 
-MATCH u8 Boss_RunBattleEvent2(u32 mode) {
+MATCH u8 Boss_RunBattleEventSet2(u32 mode) {
     return 0;
 }
 
-MATCH void Boss_ChooseBattleEnding2(void) {
+MATCH void Boss_ChooseBattleEndingSet2(void) {
     if (FIELD(u32, &g_Battle.outcome.result, 0x0) & 0x6) {
         Battle_CopyActorEntry(0, (PartyMember*)g_BattleEnemyBattlers, 0);
         g_ScriptVars[0] = 0x6D;
@@ -178,17 +178,17 @@ MATCH void Boss_ChooseBattleEnding2(void) {
     }
 }
 
-MATCH void Boss_EndBattle2(void) {
+MATCH void Boss_EndBattleSet2(void) {
     Battle_ShowActorEntry(0);
 }
 
-#include "overlays/boss/shared/Boss_InstallBattleHooks3.h"
+#include "overlays/boss/shared/Boss_InstallBattleHooksSet3.h"
 
-MATCH u8 Boss_RunBattleEvent3(u32 mode) {
+MATCH u8 Boss_RunBattleEventSet3(u32 mode) {
     return 0;
 }
 
-MATCH void Boss_ChooseBattleEnding3(void) {
+MATCH void Boss_ChooseBattleEndingSet3(void) {
     if (g_Battle.outcome.result & BATTLE_RESULT_VICTORY) {
         g_ScenarioState.step = 5;
         Battle_EndVictory();
@@ -197,5 +197,5 @@ MATCH void Boss_ChooseBattleEnding3(void) {
     }
 }
 
-MATCH void Boss_EndBattle3(void) {
+MATCH void Boss_EndBattleSet3(void) {
 }

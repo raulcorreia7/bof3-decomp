@@ -27,8 +27,8 @@ void Boss_EnemyScriptModeEnemy3(s32 mode);
 /* func_800C1F4C */
 void Boss_EnemyScriptModeEnemy4(s32 mode);
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss008+16.toml. */
-void Boss_ChooseBattleEnding4(void);
-void Boss_EndBattle4(void);
+void Boss_ChooseBattleEndingSet4(void);
+void Boss_EndBattleSet4(void);
 void func_800C236C(u8 phase);
 /* D_801EB630 */
 

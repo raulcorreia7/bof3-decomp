@@ -11,7 +11,7 @@ MATCH void PlChar_RunStepScript(void) {
 }
 
 /* func_801CF338 */
-MATCH void PlChar_RunStep4(void) {
+MATCH void PlChar_RunGarrFieldTaskMode(void) {
     SYS_DISPATCH_TASK(D_801CFFCC, 2, g_Self);
 }
 
@@ -33,7 +33,7 @@ MATCH void PlChar_RunGarrFieldTask(void) {
 #include "overlays/plchar/shared/PlChar_ProbeFacingFollower.h"
 
 /* func_801CF924 */
-MATCH void PlChar_RunStep5(void) {
+MATCH void PlChar_RunMomoRouteMode(void) {
     SYS_DISPATCH_TASK(D_801CFFD4, 2, g_Self);
 }
 

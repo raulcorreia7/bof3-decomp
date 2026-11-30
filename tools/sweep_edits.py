@@ -15,7 +15,12 @@ or case, a local stored once with a constant or copy in its declaration, at the 
 or just above its first use, one local reused for a second such value, an argument group
 `&X[0], &X[1]` or `&r.a, &r.b` through one pointer local and back, a separate local per loop that
 sets it first, `c ? M : 0` for `-(c) & M`, a call both arms end with moved after the join
-through a local set in each arm (and back). Each variant is compiled with `MATCH_SRC` into a private object, past the object cache, and scored on the
+through a local set in each arm (and back). Three classes change several places in one edit:
+a value of locals and parameters gets its own local from one of its uses on, with one swap of
+neighbouring statements in that run; `c = *p++;` whose copy is read by the next statements is
+dropped, the readers read `*p` and the last `*p++`; a byte or halfword pointer local set once to
+`&X` inside a typed global record or table (the unit's `-gstabs` types) is retyped to the record,
+or dropped with each access spelled as the member. Each variant is compiled with `MATCH_SRC` into a private object, past the object cache, and scored on the
 `tools/match.sh --diff` listing: the two instruction streams are aligned on their opcodes by a
 longest common subsequence (branch targets as labels, call targets by name), and the score is the
 instructions missing plus extra plus the aligned ones whose operands differ; 0 is a byte match.
@@ -254,7 +259,8 @@ class Function:
         t = self.toks
         k = a
         while k < b and (
-            t[k].text in TYPES or t[k].text in ("const", "struct", "union", "enum")
+            t[k].text in TYPES
+            or t[k].text in ("const", "volatile", "struct", "union", "enum")
         ):
             k += 1
         if k == a:
@@ -1949,6 +1955,730 @@ def g_join_call(f: Function):
         )
 
 
+# --- unit types: the -gstabs view of the draft's unit, for record and member spellings -----
+
+_UNIT: dict = {}  # ref and source of the draft being swept, set by sweep() and climb()
+_STABS: dict[str, dict] = {}
+
+
+class _Stabs:
+    """Struct, union, array and integer types of one unit, from its `-gstabs` compile."""
+
+    def __init__(self, strings: list[str]) -> None:
+        self.types: dict[int, tuple] = {}
+        self.names: dict[str, int] = {}
+        for s in strings:
+            m = re.match(r"([^:]*):[tT](\d+)", s)
+            if m:
+                self.names.setdefault(m[1], int(m[2]))
+            if m and "=" in s:
+                self.pos, self.s = s.index(":") + 2, s
+                try:
+                    self._type()
+                except (IndexError, ValueError):
+                    pass
+
+    def _num(self) -> int:
+        m = re.compile(r"-?\d+").match(self.s, self.pos)
+        self.pos = m.end()
+        return int(m[0])
+
+    def _type(self):
+        n = self._num()
+        if self.pos < len(self.s) and self.s[self.pos] == "=":
+            self.pos += 1
+            self.types[n] = self._def()
+        return n
+
+    def _def(self):
+        s, c = self.s, self.s[self.pos]
+        if c.isdigit():
+            return ("alias", self._type())
+        self.pos += 1
+        if c in "su":
+            size, fields = self._num(), []
+            while s[self.pos] != ";":
+                end = s.index(":", self.pos)
+                name = s[self.pos : end]
+                self.pos = end + 1
+                ty = self._type()
+                self.pos += 1
+                off = self._num()
+                self.pos += 1
+                bits = self._num()
+                self.pos += 1
+                fields.append((name, ty, off, bits))
+            self.pos += 1
+            return ("struct" if c == "s" else "union", size, fields)
+        if c == "a" and s[self.pos] == "r":
+            self.pos += 1
+            self._type()
+            self.pos += 1
+            lo = self._num()
+            self.pos += 1
+            hi = self._num()
+            self.pos += 1
+            return ("array", lo, hi, self._type())
+        if c == "r":
+            self._type()
+            self.pos += 1
+            lo = self._num()
+            self.pos += 1
+            hi = self._num()
+            self.pos += 1
+            return ("int", lo, hi)
+        if c == "*":
+            self._type()
+            return ("pointer",)
+        raise ValueError(c)
+
+    def resolve(self, n):
+        seen = 0
+        while n in self.types and self.types[n][0] == "alias" and seen < 20:
+            n, seen = self.types[n][1], seen + 1
+        return self.types.get(n)
+
+    def size(self, n) -> int | None:
+        d = self.resolve(n)
+        if not d:
+            return None
+        if d[0] in ("struct", "union"):
+            return d[1]
+        if d[0] == "array":
+            e = self.size(d[3])
+            return e and e * (d[2] - d[1] + 1)
+        if d[0] == "pointer":
+            return 4
+        span = d[2] - d[1]
+        return 1 if span < 0x100 else 2 if span < 0x10000 else 4
+
+    def leaf(self, n, bit: int, bits: int, signed: bool) -> str | None:
+        """The member path at bit offset `bit` of type n for a `bits`-wide access."""
+        d = self.resolve(n)
+        if not d:
+            return None
+        if d[0] in ("struct", "union"):
+            for name, ty, off, width in d[2]:
+                if off <= bit < off + width:
+                    got = self.leaf(ty, bit - off, bits, signed)
+                    if got is not None:
+                        return f".{name}{got}"
+            return None
+        if d[0] == "array":
+            e = self.size(d[3])
+            if not e:
+                return None
+            k, rest = divmod(bit, e * 8)
+            got = self.leaf(d[3], rest, bits, signed)
+            return None if got is None else f"[{k + d[1]}]{got}"
+        if (
+            d[0] == "int"
+            and bit == 0
+            and self.size(n) * 8 == bits
+            and (d[1] < 0) == signed
+        ):
+            return ""
+        return None
+
+
+def _unit_stabs(ref: str, source: Path) -> _Stabs | None:
+    """The types of the unit that links `source` into the ref's image."""
+    key = f"{ref}:{source}"
+    if key in _STABS:
+        return _STABS[key]
+    _STABS[key] = None
+    target = ref.split("@")[0]
+    ld = ROOT / "build/ld" / (target.replace("/", "+") + ".ld")
+    if not ld.exists():
+        return None
+    m = re.search(rf"(src\+\S*\+{re.escape(source.name)}\.o)\(\.text\)", ld.read_text())
+    if not m:
+        return None
+    obj = m[1]
+    srcdir = ROOT / obj[: -len(source.name) - 2].replace("+", "/")
+    cmd = (
+        subprocess.run(
+            ["ninja", "-C", "build/meson", "-t", "commands", obj],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        .stdout.strip()
+        .splitlines()
+    )
+    if not cmd:
+        return None
+    line = re.sub(r" -MMD -MP -MF \S+", "", cmd[-1]).replace(" -gcoff", " -gstabs")
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "unit.o"
+        line = line[: line.rindex(" -c ")] + f" -I{srcdir} -c {source} -o {out}"
+        subprocess.run(
+            line,
+            shell=True,
+            cwd=ROOT / "build/meson",
+            capture_output=True,
+            env={**os.environ, "BOF3_CC_CACHE": "0"},
+            check=False,
+        )
+        if not out.exists():
+            return None
+        dump = subprocess.run(
+            [str(ROOT / "bin/internal/binutils/objdump"), "-G", str(out)],
+            capture_output=True,
+            text=True,
+            check=False,
+        ).stdout
+    strings = [
+        x.split(None, 6)[6]
+        for x in dump.splitlines()
+        if " LSYM " in x and len(x.split(None, 6)) == 7
+    ]
+    _STABS[key] = _Stabs(strings)
+    return _STABS[key]
+
+
+# --- compound edits: one edit changes every place a change needs at once ------------------
+
+VALUE_OPS = {"+", "-", "*", "<<", ">>", "&", "|", "^"}
+LOCAL_TYPES = ("s32", "s16", "u16")
+WIDTH = {
+    "s8": (8, True),
+    "u8": (8, False),
+    "s16": (16, True),
+    "u16": (16, False),
+    "s32": (32, True),
+    "u32": (32, False),
+}
+
+
+def _indent(f: Function, k: int) -> str:
+    """The whitespace that starts the line holding token k."""
+    line = f.text.rfind("\n", 0, f.toks[k].start) + 1
+    return f.text[line : f.toks[k].start]
+
+
+def _last_decl_end(f: Function) -> int:
+    """Character offset just after the last top-level declaration, else after the opening brace."""
+    tops = [d for d in f.decls if d[3] == 1]
+    return f.toks[tops[-1][1]].end if tops else f.toks[f.body].end
+
+
+def _plain_value(f: Function, a: int, b: int) -> bool:
+    """Tokens a..b are locals or parameters, numbers, value operators and parentheses only, with
+    at least one operator: the value reads no memory and calls nothing."""
+    t = f.toks
+    params = {t[p[1]].text for p in f.params()}
+    ops = False
+    for k in range(a, b + 1):
+        x = t[k]
+        if x.kind == "ident":
+            if (
+                x.text not in f.locals
+                and x.text not in params
+                or _address_taken(f, x.text)
+            ):
+                return False
+        elif x.kind == "number" or x.text in "()":
+            continue
+        elif x.text in VALUE_OPS:
+            ops = True
+        else:
+            return False
+    return ops
+
+
+def _value_spots(
+    f: Function, words: list[str], a: int, b: int
+) -> list[tuple[int, int]]:
+    """(first, last) of every whole occurrence of the token run `words` in tokens a..b."""
+    t, n, out = f.toks, len(words), []
+    k = a
+    while k + n - 1 <= b:
+        if [z.text for z in t[k : k + n]] == words and (
+            t[k - 1].text in ("=", "(", ",", "return", "[")
+            and t[k + n].text in (";", ")", ",", "]")
+        ):
+            out.append((k, k + n - 1))
+            k += n
+        else:
+            k += 1
+    return out
+
+
+def g_local_move(f: Function):
+    """A value of locals and parameters read in several statements gets its own local, set just
+    before the use it starts from, together with one swap of neighbouring statements in the run
+    that sets it (or none); every later use in the same block reads the local."""
+    t = f.toks
+    runs = _runs(f)
+    found = {}
+    for s in (s for s in f.statements if s[2] == "expr"):
+        lhs = next((k for k in range(s[0], s[1]) if t[k].text in ASSIGN), s[0] - 1)
+        for k in range(lhs + 2, s[1] - 1):
+            if t[k].text not in VALUE_OPS:
+                continue
+            left, right = operand(t, k - 1, False), operand(t, k + 1, True)
+            if not left or not right or left[0] <= lhs:
+                continue
+            if t[left[0] - 1].text not in ("=", "(", ",", "return", "[") or t[
+                right[1] + 1
+            ].text not in (
+                ";",
+                ")",
+                ",",
+                "]",
+            ):
+                continue
+            if _plain_value(f, left[0], right[1]):
+                words = [z.text for z in t[left[0] : right[1] + 1]]
+                found.setdefault(" ".join(words), (words, s))
+    name = _fresh(f, "v")
+    decl_at = _last_decl_end(f)
+    order = []
+    for words, s in found.values():
+        close = matching(t, _block_open(f, s[0]))
+        spots = []
+        for a, b in _value_spots(f, words, s[0], close):
+            if any(
+                _writes_name(f, w, s[0], a) for w in words if re.match(r"[A-Za-z_]", w)
+            ):
+                break
+            spots.append((a, b))
+        if len(spots) >= 2:
+            order.append((len(spots), words, spots))
+    order.sort(key=lambda x: -x[0])
+    for _, words, spots in order:
+        text = " ".join(words)
+        for i in range(min(3, len(spots) - 1)):
+            first = _statement_at(f, spots[i][0])
+            if first is None or first[2] != "expr":
+                continue
+            run = next((r for r in runs if first in r), [first])
+            block = matching(t, _block_open(f, first[0]))
+            if any(not (first[0] <= p <= block) for p, _ in spots[i:]):
+                continue
+            used = spots[i:]
+            inside = {p: q for p, q in used if run[0][0] <= p <= run[-1][1]}
+
+            def spelled(st, lead, inside=inside):
+                out, at = "", t[st[0]].start
+                for p, q in sorted(inside.items()):
+                    if st[0] <= p <= st[1]:
+                        out += f.text[at : t[p].start] + name
+                        at = t[q].end
+                out += f.text[at : t[st[1]].end]
+                return (lead + out) if lead else out
+
+            texts = [
+                spelled(
+                    st, f"{name} = {text};\n{_indent(f, st[0])}" if st == first else ""
+                )
+                for st in run
+            ]
+            swaps = [None] + [
+                j
+                for j in range(len(run) - 1)
+                if not _depends(f, run[j], run[j + 1])
+                and not any(
+                    _writes_name(f, w, run[j][0], run[j + 1][1] + 1)
+                    for w in words
+                    if w in f.locals
+                )
+            ]
+            for j in swaps:
+                order_t = list(texts)
+                if j is not None:
+                    order_t[j], order_t[j + 1] = order_t[j + 1], order_t[j]
+                for ty in LOCAL_TYPES:
+                    edit = [(decl_at, decl_at, f"\n    {ty} {name};")]
+                    edit += [
+                        (t[st[0]].start, t[st[1]].end, new)
+                        for st, new in zip(run, order_t, strict=True)
+                        if new != f.span(st[0], st[1])
+                    ]
+                    edit += [
+                        (t[p].start, t[q].end, name) for p, q in used if p not in inside
+                    ]
+                    moved = (
+                        ""
+                        if j is None
+                        else f", swap {f.span(run[j][0], run[j][1])[:24]} down"
+                    )
+                    yield (
+                        f"local {ty} {name} for {text[:24]} ({len(used)} uses){moved}",
+                        tuple(edit),
+                    )
+
+
+def g_read_increment(f: Function):
+    """`c = *p++;` whose copy local c is read only by the next statements of its run: the
+    statements read `*p` themselves, the one moved last reads `*p++`, and c goes."""
+    t = f.toks
+    for run in _runs(f):
+        for n, s in enumerate(run):
+            w = [z.text for z in t[s[0] : s[1] + 1]]
+            if len(w) != 6 or w[1:3] != ["=", "*"] or w[4:] != ["++", ";"]:
+                continue
+            c, p = w[0], w[3]
+            if c not in f.locals or _address_taken(f, c) or _address_taken(f, p):
+                continue
+            uses = [u for u in f.uses(c) if u > f.locals[c][1][1] and u != s[0]]
+            users = []
+            for u in uses:
+                st = next((x for x in run[n + 1 :] if x[0] <= u <= x[1]), None)
+                if (
+                    st is None
+                    or t[u + 1].text in ASSIGN | {"++", "--"}
+                    or t[u - 1].text in ("++", "--")
+                ):
+                    users = None
+                    break
+                if st not in users:
+                    users.append(st)
+            if not users:
+                continue
+            window = run[n + 1 : run.index(users[-1]) + 1]
+            if any(
+                p in [z.text for z in t[x[0] : x[1] + 1]]
+                and x not in users
+                or any(len(wr) != 1 for wr in _writes(f, x))
+                or any(
+                    t[k].kind == "ident" and t[k + 1].text == "("
+                    for k in range(x[0], x[1])
+                )
+                for x in window
+            ):
+                continue
+            d = f.locals[c][1]
+            single = not any(z.text == "," for z in t[d[0] : d[1]])
+
+            def spelled(st, with_inc, uses=uses, p=p):
+                out, at = "", t[st[0]].start
+                for u in (u for u in uses if st[0] <= u <= st[1]):
+                    out += f.text[at : t[u].start] + (
+                        f"*{p}++" if with_inc else f"*{p}"
+                    )
+                    at = t[u].end
+                return out + f.text[at : t[st[1]].end]
+
+            for carrier in users:
+                if sum(1 for u in uses if carrier[0] <= u <= carrier[1]) != 1:
+                    continue
+                others = [x for x in users if x != carrier]
+                rest = [x for x in window if x not in users]
+                for order in (
+                    [x for x in window if x != carrier] + [carrier],
+                    others + [carrier] + rest,
+                ):
+                    if any(
+                        window.index(x) > window.index(y) and _depends(f, x, y)
+                        for i, x in enumerate(order)
+                        for y in order[i + 1 :]
+                    ):
+                        continue
+                    texts = [
+                        spelled(x, x == carrier) if x in users else f.span(x[0], x[1])
+                        for x in order
+                    ]
+                    edit = [(t[s[0]].start, t[run[n + 1][0]].start, "")]
+                    edit += [
+                        (t[x[0]].start, t[x[1]].end, new)
+                        for x, new in zip(window, texts, strict=True)
+                    ]
+                    if single:
+                        start = f.text.rfind("\n", 0, t[d[0]].start)
+                        edit.append((start, t[d[1]].end, ""))
+                    if order[-1] == carrier:
+                        label = f"{c} = *{p}++ read in place, {f.span(carrier[0], carrier[1])[:30]} last"
+                    else:
+                        label = f"{c} = *{p}++ read in place, its readers first, {f.span(carrier[0], carrier[1])[:30]} with the ++"
+                    yield label, tuple(edit)
+
+
+_ADDRS: dict[str, dict[str, int]] = {}
+
+
+def _addresses(target: str) -> dict[str, int]:
+    """Symbol name to address, the image's own and the executable's."""
+    if target not in _ADDRS:
+        names = {**link_names("exe/slus_004_22"), **link_names(target)}
+        _ADDRS[target] = {n: a for a, n in names.items()}
+    return _ADDRS[target]
+
+
+def _path_offset(stabs: _Stabs, n: int, words: list[str]):
+    """(byte offset, type) of the member path `.a[2].b` (as tokens) inside type n."""
+    off, k = 0, 0
+    while k < len(words):
+        d = stabs.resolve(n)
+        if not d:
+            return None
+        if words[k] == "." and d[0] in ("struct", "union"):
+            field = next((x for x in d[2] if x[0] == words[k + 1]), None)
+            if field is None:
+                return None
+            off, n, k = off + field[2] // 8, field[1], k + 2
+        elif (
+            words[k] == "["
+            and d[0] == "array"
+            and re.fullmatch(r"0x[0-9A-Fa-f]+|\d+", words[k + 1])
+        ):
+            size = stabs.size(d[3])
+            if not size or words[k + 2] != "]":
+                return None
+            off, n, k = off + (int(words[k + 1], 0) - d[1]) * size, d[3], k + 3
+        else:
+            return None
+    return off, n
+
+
+def _homes(stabs, homes, typed, address: int, bits: int, signed: bool, store: bool):
+    """(home, element index or None, member path) of each typed global holding `address`,
+    nearest first."""
+    for base, home in homes:
+        if not address - 0x10000 < base <= address:
+            continue
+        kind = typed(home)
+        if not kind or kind[0] not in stabs.names:
+            continue
+        n, off = stabs.names[kind[0]], address - base
+        size = stabs.size(n)
+        if not size:
+            continue
+        index = None
+        if kind[1]:
+            index, off = divmod(off, size)
+            if index >= (_array_len(home) or 0):
+                continue
+        elif off >= size:
+            continue
+        path = stabs.leaf(n, off * 8, bits, signed) or (
+            store and stabs.leaf(n, off * 8, bits, not signed)
+        )
+        if path:
+            yield home, index, path
+
+
+_DIMS: dict[str, int | None] = {}
+
+
+def _array_len(name: str) -> int | None:
+    """The element count of a global table declared `extern T name[N];`, N a number or a
+    numeric `#define`."""
+    if not _DIMS:
+        defines, decls = {}, {}
+        for header in sorted(ROOT.glob("include/**/*.h")) + sorted(
+            ROOT.glob("src/**/*.h")
+        ):
+            body = header.read_text(errors="replace")
+            for m in re.finditer(
+                r"^#define\s+(\w+)\s+\(?(0x[0-9A-Fa-f]+|\d+)\)?\s*$", body, re.M
+            ):
+                defines.setdefault(m[1], int(m[2], 0))
+            for m in GLOBAL_DECL.finditer(body):
+                if m[3]:
+                    decls.setdefault(m[2], m[3].strip("[] "))
+        for n, dim in decls.items():
+            _DIMS[n] = defines.get(dim) or (
+                int(dim, 0) if re.fullmatch(r"0x[0-9A-Fa-f]+|\d+", dim) else None
+            )
+        _DIMS.setdefault("", None)
+    return _DIMS.get(name)
+
+
+def g_record_pointer(f: Function):
+    """A scalar pointer local set once to `&X` and read only as `*p` or `p[N]`, where X lies in a
+    typed global record or table: every access spelled as that record's member, either through
+    the local retyped to the record (`p->m`, `p[1].m`, the table's own spellings near it too) or
+    with the local dropped."""
+    if not _UNIT:
+        return
+    t = f.toks
+    ref, source = _UNIT["ref"], _UNIT["source"]
+    stabs = _unit_stabs(ref, source)
+    if not stabs:
+        return
+    unit = source.read_text(errors="replace")
+    local = {
+        m[2]: (re.sub(r"\s+", " ", m[1]).strip(), bool(m[3]))
+        for m in GLOBAL_DECL.finditer(unit)
+    }
+
+    def typed(name):
+        return local.get(name) or global_type(name)
+
+    addrs = _addresses(ref.split("@")[0])
+    homes = sorted(
+        (
+            (a, n)
+            for n, a in addrs.items()
+            if not n.startswith(("D_", "func_", "jtbl_"))
+        ),
+        reverse=True,
+    )
+    for p, (_, d) in f.locals.items():
+        ty = _decl_type(f, p)
+        if not ty or ty[1]:
+            continue
+        words = ty[0].replace("*", " * ").split()
+        words = [w for w in words if w not in ("volatile", "const")]
+        if words[1:] != ["*"] or words[0] not in WIDTH:
+            continue
+        bits, signed = WIDTH[words[0]]
+        sets = [
+            s
+            for s in f.statements
+            if s[2] == "expr" and t[s[0]].text == p and t[s[0] + 1].text == "="
+        ]
+        if len(sets) != 1 or t[sets[0][0] + 2].text != "&":
+            continue
+        s = sets[0]
+        target = [z.text for z in t[s[0] + 3 : s[1]]]
+        if not target or target[0] not in addrs:
+            continue
+        off = 0
+        if len(target) > 1:
+            kind = typed(target[0])
+            if not kind or kind[0] not in stabs.names:
+                continue
+            n = stabs.names[kind[0]]
+            if kind[1]:
+                stabs.types[-1] = ("array", 0, (_array_len(target[0]) or 1) - 1, n)
+                n = -1
+            got = _path_offset(stabs, n, target[1:])
+            if not got:
+                continue
+            off = got[0]
+        address = addrs[target[0]] + off
+        end = matching(t, _block_open(f, s[0]))
+        accesses = []
+        for u in f.uses(p):
+            if u <= d[1] or u == s[0]:
+                continue
+            if not s[1] < u < end:
+                break
+            prev, nxt = t[u - 1].text, t[u + 1].text
+            if (
+                prev == "*"
+                and t[u - 2].kind == "punct"
+                and t[u - 2].text not in (")", "]")
+                and nxt not in ("[", "++", "--")
+            ):
+                accesses.append(((u - 1, u), 0, nxt in ASSIGN))
+            elif nxt == "[":
+                close = matching(t, u + 1)
+                inner = "".join(z.text for z in t[u + 2 : close])
+                if not re.fullmatch(r"-?(0x[0-9A-Fa-f]+|\d+)", inner):
+                    break
+                accesses.append(
+                    ((u, close), int(inner, 0) * bits // 8, t[close + 1].text in ASSIGN)
+                )
+            else:
+                break
+        else:
+            if not accesses:
+                continue
+            yield from _record_pointer_edits(
+                f,
+                p,
+                d,
+                s,
+                end,
+                accesses,
+                address,
+                bits,
+                signed,
+                stabs,
+                homes,
+                typed,
+                addrs,
+            )
+
+
+def _record_pointer_edits(
+    f, p, d, s, end, accesses, address, bits, signed, stabs, homes, typed, addrs
+):
+    t = f.toks
+    options = {}
+    for (a, b), delta, store in accesses:
+        for home, index, path in _homes(
+            stabs, homes, typed, address + delta, bits, signed, store
+        ):
+            options.setdefault(home, []).append(((a, b), index, path))
+    homes_ok = [h for h, got in options.items() if len(got) == len(accesses)][:2]
+    for home in homes_ok:
+        got = options[home]
+        hk = typed(home)
+        if any(z.text == "," for z in t[d[0] : d[1]]):
+            continue
+        drop = [
+            (
+                t[a].start,
+                t[b].end,
+                f"{home}[{i}]{path}" if i is not None else f"{home}{path}",
+            )
+            for (a, b), i, path in got
+        ]
+        decl_line = (f.text.rfind("\n", 0, t[d[0]].start), t[d[1]].end, "")
+        set_line = (f.text.rfind("\n", 0, t[s[0]].start), t[s[1]].end, "")
+        yield (
+            f"{p} dropped, its accesses spelled as {home} members",
+            tuple(drop + [decl_line, set_line]),
+        )
+        first = (
+            (address - addrs[home]) // stabs.size(stabs.names[hk[0]]) if hk[1] else None
+        )
+        via = []
+        for (a, b), i, path in got:
+            k = (i or 0) - (first or 0)
+            via.append(
+                (
+                    t[a].start,
+                    t[b].end,
+                    f"{p}->{path[1:]}" if k == 0 else f"{p}[{k}]{path}",
+                )
+            )
+        name_at = next(k for k in range(d[0], d[1]) if t[k].text == p)
+        retype = (t[d[0]].start, t[name_at - 1].end, f"{hk[0]}*")
+        rhs = [f"&{home}[{first}]" if first is not None else f"&{home}"]
+        if first is not None:
+            at = addrs[home] + first * stabs.size(stabs.names[hk[0]])
+            rhs += [
+                f"&{n}"
+                for n, a in addrs.items()
+                if a == at and n != home and typed(n) == (hk[0], False)
+            ]
+        near = []
+        if first is not None:
+            for k in range(s[1], end):
+                if (
+                    t[k].text == home
+                    and t[k + 1].text == "["
+                    and re.fullmatch(r"\d+", t[k + 2].text)
+                    and t[k + 3].text == "]"
+                    and t[k + 4].text == "."
+                    and 0 <= int(t[k + 2].text) - first < 4
+                ):
+                    j = int(t[k + 2].text) - first
+                    near.append(
+                        (t[k].start, t[k + 4].end, f"{p}[{j}]." if j else f"{p}->")
+                    )
+        for r in rhs:
+            head = (retype, (t[s[0] + 2].start, t[s[1] - 1].end, r), *via)
+            yield f"{p} as {hk[0]}* = {r}", head
+            for x in near[:4]:
+                yield (
+                    f"{p} as {hk[0]}* = {r}, {f.text[x[0] : x[1]]} through {p}",
+                    (*head, x),
+                )
+            if len(near) > 1:
+                yield (
+                    f"{p} as {hk[0]}* = {r}, every {home}[] near it through {p}",
+                    (*head, *near),
+                )
+
+
 CLASSES = {
     "a-type": g_retype,
     "b-increment": g_increment,
@@ -1969,6 +2699,9 @@ CLASSES = {
     "s-sched": g_sched,
     "t-alloc": g_alloc,
     "u-join-call": g_join_call,
+    "v-local-move": g_local_move,
+    "w-record-pointer": g_record_pointer,
+    "x-read-increment": g_read_increment,
 }
 
 
@@ -2177,6 +2910,7 @@ def sweep(
     workdir=None,
 ):
     """Score every variant of one draft on private copies; return the result records."""
+    _UNIT.update(ref=ref, source=source)
     base = source.read_text()
     start, end = function_span(base, name)
     text = base[start:end]
@@ -2276,6 +3010,7 @@ def climb(ref, name, source, judge=measure, workdir=None, steps=12):
     Class r-header retypes an s8/u8/s16/u16 global or member of the image's own header and is
     kept only while every other MATCH user of the symbol still matches. Returns one record: the
     path of edits with each step's score, the final score, the diff and the needs-type sites."""
+    _UNIT.update(ref=ref, source=source)
     base = source.read_text()
     start, end = function_span(base, name)
     text = orig = base[start:end]

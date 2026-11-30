@@ -10,7 +10,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #include "overlays/plchar/shared/PlChar_ProbeFacingClearance.h"
 
 /* func_801CFCA4 */
-MATCH void PlChar_RunStep5(void) {
+MATCH void PlChar_RunRyuAdultRouteMode(void) {
     SYS_DISPATCH_TASK(D_801D09D0, 2, g_Self);
 }
 

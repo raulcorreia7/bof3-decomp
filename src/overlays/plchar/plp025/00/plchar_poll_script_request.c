@@ -15,7 +15,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 /* func_801CFB30 */
-MATCH void PlChar_RunStep6(void) {
+MATCH void PlChar_RunLinkSlotMode(void) {
     SYS_DISPATCH_TASK(D_801CFFE0, 2, g_Self);
 }
 

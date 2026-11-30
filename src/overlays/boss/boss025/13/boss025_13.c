@@ -386,16 +386,16 @@ MATCH void func_800C2680(void) {
     g_Game.party_size = 3;
 }
 
-MATCH void Boss_InstallBattleHooks2(void) {
-    g_Battle.choose_ending_hook = Boss_ChooseBattleEnding2;
-    g_Battle.end_hook           = Boss_EndBattle2;
-    g_Battle.boss_event_hook    = Boss_RunBattleEvent2;
+MATCH void Boss_InstallBattleHooksSet2(void) {
+    g_Battle.choose_ending_hook = Boss_ChooseBattleEndingSet2;
+    g_Battle.end_hook           = Boss_EndBattleSet2;
+    g_Battle.boss_event_hook    = Boss_RunBattleEventSet2;
     D_801FE4F0                  = 0;
     D_801FE4E8                  = 0;
     D_801FE4EF                  = 0;
 }
 
-MATCH u8 Boss_RunBattleEvent2(u32 mode) {
+MATCH u8 Boss_RunBattleEventSet2(u32 mode) {
     s16 hp_change;
 
     switch (mode & BYTE_MASK) {
@@ -453,7 +453,7 @@ MATCH u8 Boss_RunBattleEvent2(u32 mode) {
     return 0;
 }
 
-MATCH void Boss_ChooseBattleEnding2(void) {
+MATCH void Boss_ChooseBattleEndingSet2(void) {
     BOSS_SEND_PARTY_TO_ENDING_POSE(0)
     BOSS_SEND_PARTY_TO_ENDING_POSE(1)
     BOSS_SEND_PARTY_TO_ENDING_POSE(2)
@@ -463,7 +463,7 @@ MATCH void Boss_ChooseBattleEnding2(void) {
 
 #include "overlays/boss/shared/Boss_SetEndWindowBody.h"
 
-MATCH void Boss_EndBattle2(void) {
+MATCH void Boss_EndBattleSet2(void) {
     BOSS_SET_END_WINDOW_BODY();
 }
 

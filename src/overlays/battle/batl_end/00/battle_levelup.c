@@ -1,0 +1,322 @@
+/* The level-up panel and the result window of the victory screen. */
+#include "batl_end_00.h"
+
+/* The level-ups the party member gains: the stat rows the flag selects, or the level count
+ * for flag 0; each gain adds its level-up modifier and a negative total reports no gain. */
+/* func_801EF928 */
+MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
+    s32 level;
+    s32 new_level;
+    s32 i;
+    s32 exp;
+    s32 work;
+    s16 delta;
+
+    delta = 0;
+    work  = 0;
+    i     = 1;
+    level = g_Characters[(u8)id].level;
+    exp   = g_Characters[(u8)id].exp;
+    while ((u8)i < LEVEL_GROWTH_LEVEL_COUNT) {
+        work += g_LevelGrowth[(u8)id][(u8)i].exp;
+        if (exp < work) {
+            break;
+        }
+        i++;
+    }
+    new_level = i;
+
+    switch ((u8)flag) {
+        case 0:
+            if ((u8)new_level - level <= 0) {
+                return 0;
+            }
+            return (u8)new_level - level;
+        case 1:
+            for (i = level; (u8)i < (u8)new_level; i++) {
+                delta = delta + g_LevelGrowth[(u8)id][(u8)i].hp + (s8)g_Characters[(u8)id].level_up_modifiers[0];
+            }
+            if (delta < 0) {
+                return 0;
+            }
+            return delta;
+        case 2:
+            for (i = level; (u8)i < (u8)new_level; i++) {
+                delta = delta + g_LevelGrowth[(u8)id][(u8)i].ap + (s8)g_Characters[(u8)id].level_up_modifiers[1];
+            }
+            if (delta < 0) {
+                return 0;
+            }
+            return delta;
+        case 3:
+            for (i = level; (u8)i < (u8)new_level; i++) {
+                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].power_defense >> 4) + (s8)g_Characters[(u8)id].level_up_modifiers[2];
+            }
+            if (delta < 0) {
+                return 0;
+            }
+            return delta;
+        case 4:
+            for (i = level; (u8)i < (u8)new_level; i++) {
+                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].power_defense & 0xF) + (s8)g_Characters[(u8)id].level_up_modifiers[3];
+            }
+            if (delta < 0) {
+                return 0;
+            }
+            return delta;
+        case 5:
+            for (i = level; (u8)i < (u8)new_level; i++) {
+                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].agility_intelligence >> 4) + (s8)g_Characters[(u8)id].level_up_modifiers[4];
+            }
+            if (delta < 0) {
+                return 0;
+            }
+            return delta;
+        case 6:
+            for (i = level; (u8)i < (u8)new_level; i++) {
+                delta = delta + (g_LevelGrowth[(u8)id][(u8)i].agility_intelligence & 0xF) + (s8)g_Characters[(u8)id].level_up_modifiers[5];
+            }
+            if (delta < 0) {
+                return 0;
+            }
+            return delta;
+    }
+    return delta;
+}
+
+extern ModeRoutines6 D_801EEC28;
+
+MATCH void func_801EFD98(void) {
+    ModeRoutines6 handlers = D_801EEC28;
+
+    handlers.modes[g_UIPanelCurrent->mode]();
+}
+
+MATCH void func_801EFE10(void) {
+    Callback handlers[2];
+
+    handlers[0] = Battle_DrawLevelUpRows;
+    handlers[BATTLE_PANEL_TASK->state]();
+}
+
+/* Draws the level-up result rows: one per stat gain, then the ability rows the next level teaches. */
+/* func_801EFE5C */
+MATCH void Battle_DrawLevelUpRows(void) {
+    s32 y;
+
+    y = 0x2C;
+    Battle_DrawResultWindow(0x14, 0x28, 0x118, g_UIPanelCurrent->unk_09);
+    if (Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 1) != 0) {
+        sprintf((char*)g_TextVariables[2], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 1));
+        if (Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 1) == 1) {
+            UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x7C));
+        } else {
+            UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xC));
+        }
+        y += 0x10;
+    }
+    if (Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 2) != 0) {
+        sprintf((char*)g_TextVariables[3], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 2));
+        if (Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 2) == 1) {
+            UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x7D));
+        } else {
+            UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xD));
+        }
+        y += 0x10;
+    }
+    if (Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 3) != 0) {
+        sprintf((char*)g_TextVariables[4], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 3));
+        if (Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 3) == 1) {
+            UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x78));
+        } else {
+            UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(8));
+        }
+        y += 0x10;
+    }
+    if (Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 4) != 0) {
+        sprintf((char*)g_TextVariables[5], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 4));
+        if (Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 4) == 1) {
+            UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x79));
+        } else {
+            UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(9));
+        }
+        y += 0x10;
+    }
+    if (Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 5) != 0) {
+        sprintf((char*)g_TextVariables[6], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 5));
+        if (Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 5) == 1) {
+            UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x7A));
+        } else {
+            UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xA));
+        }
+        y += 0x10;
+    }
+    if (Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 6) != 0) {
+        sprintf((char*)g_TextVariables[7], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 6));
+        if (Battle_GetLevelUpGain(g_UIPanelCurrent->unk_0A, 6) == 1) {
+            UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x7B));
+        } else {
+            UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0xB));
+        }
+        y += 0x10;
+    }
+    if (g_LevelGrowth[g_UIPanelCurrent->unk_0A][g_UIPanelCurrent->unk_0B].ability != 0) {
+        SYS_CopyString(g_TextVariables[8], (u8*)g_Abilities[g_LevelGrowth[g_UIPanelCurrent->unk_0A][g_UIPanelCurrent->unk_0B].ability].name, ABILITY_NAME_LENGTH);
+        UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x12));
+        y += 0x10;
+    }
+    if (g_LevelGrowth[g_UIPanelCurrent->unk_0A][g_UIPanelCurrent->unk_0B].extra_ability != 0) {
+        SYS_CopyString(g_TextVariables[9], (u8*)g_Abilities[g_LevelGrowth[g_UIPanelCurrent->unk_0A][g_UIPanelCurrent->unk_0B].extra_ability].name, ABILITY_NAME_LENGTH);
+        UI_TextDraw(0x1E, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x13));
+    }
+}
+
+/* The window colour of the current window style: one 15-bit colour word in the panel colour bank. */
+#define WINDOW_STYLE_COLOR MEM(u16, AREA_PALETTE_ARENA_33A00 + 8 + (((*(s8*)&g_WindowStyle) << 6) | 0x20))
+
+/* Draws a victory result window's frame: a half-transparent tile in the window colour, the top and bottom edge
+ * shapes and the four border lines. */
+/* func_801F039C */
+MATCH void Battle_DrawResultWindow(s16 x, s16 y, s16 width, s16 height) {
+    TILE* tile;
+    u16   color;
+    s32   r;
+    s32   g;
+    s32   b;
+
+    GFX_ADD_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
+    tile = (TILE*)g_GfxPrimCursor;
+    SetTile(tile);
+    setXY0(tile, x, y + 2);
+    setWH(tile, width, height);
+    setRGB0(tile, (WINDOW_STYLE_COLOR & 0x1F) * 8, (WINDOW_STYLE_COLOR >> 2) & 0xF8, (WINDOW_STYLE_COLOR >> 7) & 0xF8);
+    SetSemiTrans(tile, 1);
+    GFX_AddPrim(1, 0x10);
+    color = WINDOW_STYLE_COLOR;
+    r     = (color & 0x1F) << 3;
+    g     = (color >> 2) & 0xF8;
+    b     = (color >> 7) & 0xF8;
+    func_801D9AB4(x, y, 8, 1);
+    func_801D9AB4(x, y + height + 2, 9, 1);
+    func_801DA5A8(x + 2, y + 2, x + width - 3, y + 2, r, g, b);
+    height++;
+    func_801DA5A8(x + 2, y + 3, x + 2, y + height, r, g, b);
+    Battle_DrawBlendedLine(x + width - 3, y + 2, x + width - 3, y + height, r, g, b);
+    Battle_DrawBlendedLine(x + 2, y + height, x + width - 3, y + height, r, g, b);
+}
+
+MATCH void func_801F0650(void) {
+    u8  slot;
+    u16 item;
+    u16 x_offset;
+    u16 y_offset;
+
+    Battle_DrawResultWindow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, 280, g_UIPanelCurrent->unk_09);
+    for (slot = 0; slot < g_Battle.outcome.drop_count; slot++) {
+        item = g_Battle.outcome.drops.items[slot];
+        if (item != 0) {
+            x_offset = (slot & 0x1) * 138 + 5;
+            y_offset = (slot >> 1) * 13 + 4;
+            func_801F0A74(g_UIPanelCurrent->pos.vx + x_offset, g_UIPanelCurrent->pos.vy + y_offset, 0, item >> 8, item & BYTE_MASK, g_Battle.outcome.drops.item_counts[slot], 0);
+        }
+    }
+}
+
+MATCH void func_801F0768(void) {
+    Callback table[2] = {func_801F07C0, func_801F07E0};
+
+    table[BATTLE_PANEL_TASK->state]();
+}
+
+MATCH void func_801F07C0(void) {
+    g_UIPanelCurrent->state += 1;
+}
+
+MATCH void func_801F07E0(void) {
+    u8 i;
+    /* FAKE: retail keeps the row coordinate in s5 across the panel call. */
+    FAKE_REG(u8, y, "s5");
+    u8* buffer;
+    u8* text;
+
+    y = 0x2C;
+    Battle_DrawResultWindow(0x14, 0x28, 0x118, g_UIPanelCurrent->unk_09);
+    /* FAKE: keep the row coordinate live across the panel call. */
+    FAKE_USE(y);
+    if (g_Battle.party_count != 0) {
+        i      = 0;
+        buffer = (u8*)g_TextVariables[2];
+        do {
+            text = g_Game.members[i].chr.name;
+            UI_TextDraw(0x19, y, 0, 5, text);
+            if (g_Game.members[i].chr.level != 0x63) {
+                sprintf((char*)buffer, D_801EEC44, Char_GetExpToNextLevel(i));
+                UI_TextDrawAscii(0x50, y, 0, buffer);
+                UI_TextDraw(0x85, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x15));
+                sprintf((char*)buffer, D_801EEC48, g_Game.members[i].chr.level + 1);
+                UI_TextDrawAscii(0x118, y, 0, buffer);
+            } else {
+                UI_TextDraw(0x55, y, 0, TEXT_LENGTH_MAX, UI_MessageGetText(0x41));
+            }
+            i++;
+            y += 0x10;
+        } while (i < g_Battle.party_count);
+    }
+}
+
+MATCH void func_801F097C(void) {
+    Callback table[2] = {func_801F09D4, Battle_DrawVictoryZenny};
+
+    table[BATTLE_PANEL_TASK->state]();
+}
+
+MATCH void func_801F09D4(void) {
+    g_UIPanelCurrent->state += 1;
+}
+
+/* func_801F09F4 */
+MATCH void Battle_DrawVictoryZenny(void) {
+    func_801D8270(0x6E, 0x28);
+    TEXT_Format(D_80149118, D_801EEC4C, g_Zenny);
+    UI_TextDrawAscii(126, 42, 0, D_80149118);
+    UI_TextDraw(182, 42, 0, TEXT_LENGTH_MAX, D_801F0CD0);
+}
+
+MATCH void func_801F0A74(s16 x, s16 y, u8 clut, u8 category, u8 item, u8 amount, u8 shade) {
+    u8* record;
+
+    if (item == 0) {
+        return;
+    }
+    if (amount == 0) {
+        return;
+    }
+    UI_IconDraw((u16)x, (u16)(y + 2), D_801F0CD4[Item_GetIcon(category, item) & BYTE_MASK], shade);
+    record = Item_GetRecord(category, item);
+    UI_TextDraw(x + 10, y, clut, Game_ReadCommand(record) & BYTE_MASK, record);
+    if (amount < 2) {
+        return;
+    }
+    TEXT_Format(g_UITextFormatBuffer, D_801EEC50, amount);
+    UI_TextDrawGlyphString(x + 109, y + 2, clut, g_UITextFormatBuffer);
+}
+
+/* The exp a party member still needs for the next level; 0 once its exp covers the growth row. */
+/* func_801F0BB0 */
+MATCH u32 Char_GetExpToNextLevel(s32 slot) {
+    u8  index;
+    u8  i;
+    u32 total;
+
+    total = 0;
+    index = Battle_GetCharacterSlot(g_Game.members[slot & BYTE_MASK].chr.character_id);
+    i     = 0;
+    while (i <= g_Characters[index].level) {
+        total += g_LevelGrowth[index][i].exp;
+        i++;
+    }
+    if (total < g_Characters[index].exp) {
+        return 0;
+    }
+    return total - g_Characters[index].exp;
+}

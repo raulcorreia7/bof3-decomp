@@ -1,3 +1,4 @@
+/* The flock of birds and the world map clouds shared by the area overlays. */
 #include "area033_13.h"
 
 MATCH void func_801F3FF8(s16 x, s16 y) {

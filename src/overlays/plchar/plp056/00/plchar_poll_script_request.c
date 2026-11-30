@@ -15,7 +15,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
 /* func_801CF338 */
-MATCH void PlChar_RunStep4(void) {
+MATCH void PlChar_RunLinkSlotMode(void) {
     SYS_DISPATCH_TASK(D_801D087C, 2, g_Self);
 }
 
@@ -33,7 +33,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #include "overlays/plchar/shared/PlChar_PollScriptRequest.h"
 
 /* func_801CF728 */
-MATCH void PlChar_RunStep5(void) {
+MATCH void PlChar_RunPecoRouteMode(void) {
     SYS_DISPATCH_TASK(D_801D0888, 2, g_Self);
 }
 

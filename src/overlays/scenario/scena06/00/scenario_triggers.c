@@ -202,13 +202,13 @@ MATCH s8 func_801FD34C(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta
     return D_801FE46C[SELF(Actor)->unk_04](entry, dir_x, dir_y, vz_start, vz_delta, landing_script, flags);
 }
 
-MATCH s8 func_801FD3BC(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags) {
+MATCH s8 func_801FD3BC(Actor* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags) {
     u8  size;
     s32 absX;
     s32 absY;
     u8  span;
 
-    size = g_RouteSpeedScale[((Actor*)entry)->unk_04];
+    size = g_RouteSpeedScale[entry->unk_04];
     if (size == 0) {
         return 0;
     }
@@ -237,7 +237,7 @@ MATCH s8 func_801FD3BC(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta
     return 1;
 }
 
-MATCH s8 func_801FD568(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags) {
+MATCH s8 func_801FD568(Actor* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags) {
     Actor* work;
     s32    speed;
     s16    height;
@@ -263,7 +263,7 @@ MATCH s8 func_801FD568(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta
     }
     if (SELF(Actor)->unk_0A == 0) {
         if (SELF(Actor)->param.unk_0B != 0) {
-            SELF(Actor)->unk_0A = 0x10 / g_RouteSpeedScale[((Actor*)entry)->unk_04];
+            SELF(Actor)->unk_0A = 0x10 / g_RouteSpeedScale[entry->unk_04];
             SELF(Actor)->param.unk_0B -= 1;
         } else {
             Actor_ApplyVelocity();

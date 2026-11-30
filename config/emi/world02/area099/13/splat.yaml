@@ -8,17 +8,9 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, .data, D_801F2C00]
-      - [0x8, c, func_801F2C08]
-      - [0x24, c, Area_ResetCameraOffsetZ]
-      - [0x40, c, func_801F2C40]
-      - [0x168, c, Area_RiseRun]
-      - [0x1AC, c, Area_RiseStart]
-      - [0x1EC, c, Area_RiseStep]
-      - [0x258, c, Area_HopRun]
-      - [0x29C, c, Area_HopStart]
-      - [0x3D4, c, Area_HopStep]
-      - [0x4A8, c, Area_BoumoreToggleSceneFlag31]
-      - [0x4D0, c, func_801F30D0]
+      - [0x8, c, area099_13]
+      - [0x29C, c, area_actor_hop]
+      - [0x3D4, c, area_boumore_cells]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code

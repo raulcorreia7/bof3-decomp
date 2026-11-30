@@ -167,26 +167,38 @@ void FairyCasino_DrawGuessRecord(s16 x, s16 y, u8 flag);
 void FairyCasino_DrawGuessTiles(s16 left, s16 top, u8 icon_row, u8 raised);
 /* func_801D4F88 */
 void FairyCasino_DrawAnswerTiles(s32 x, s32 y, s32 show_values);
+/* Fairy_RollWordIndex */
 /* func_801D5AD0 */
-s32  func_801D5AD0(s32 limit);
-void func_801D5B2C(void);
+s32  Fairy_RollWordIndex(s32 limit);
+/* func_801D5B2C */
+void Fairy_DrawWordPhrase(void);
 /* func_801D7EA0 */
 u8   Fairy_FindActiveJob(u8);
-void func_801D8058(s32 left, s32 top);
-s8   func_801DA114();
-void func_801DA8E8(void);
-void func_801D830C(s32 x, s32 y, u8 kind, u8 mode);
+/* func_801D8058 */
+void Fairy_DrawFairyCountBar(s32 left, s32 top);
+/* func_801DA114 */
+s8   Fairy_UpdateNameEntry();
+/* func_801DA8E8 */
+void Fairy_ApplyFairyName(void);
+/* func_801D830C */
+void Fairy_DrawFairyBox(s32 x, s32 y, u8 kind, u8 mode);
 /* The area text bank indexes of the tables the fairy name halves come from. */
 #define FAIRY_NAME_FIRST_HALF_INDEX  496
 #define FAIRY_NAME_SECOND_HALF_INDEX 560
 /* func_801D8968 */
 void Fairy_GenerateName(void);
-void func_801D90D8(s32 x, s32 y, s32 character, s32 frame_mode);
-void func_801D9348(u16 x, u16 y, s32 color, s32 frame_mode);
-void func_801D94D0(s32 page, s32 left, s32 top, s32 cursor_col, s32 cursor_row);
-void func_801D97C8(s32 unused, s32 x, s32 y);
-void func_801D9B80(s32 x, s32 y, s32 width, s32 height);
-void func_801DA7A4(void);
+/* func_801D90D8 */
+void Fairy_DrawMemberWindow(s32 x, s32 y, s32 character, s32 frame_mode);
+/* func_801D9348 */
+void Fairy_DrawCursorFrame(u16 x, u16 y, s32 color, s32 frame_mode);
+/* func_801D94D0 */
+void Fairy_DrawNameGrid(s32 page, s32 left, s32 top, s32 cursor_col, s32 cursor_row);
+/* func_801D97C8 */
+void Fairy_DrawStatLegend(s32 unused, s32 x, s32 y);
+/* func_801D9B80 */
+void Fairy_DrawWindowFrame(s32 x, s32 y, s32 width, s32 height);
+/* func_801DA7A4 */
+void Fairy_ApplyMemberName(void);
 
 /* Stop the current selection BGM and request the scene cue once the scene is free, then play it when
  * the overlay is ready and step the scene event. A statement macro: the member declares s32 bgm_offset
@@ -207,10 +219,12 @@ void func_801DA7A4(void);
 
 /* func_801D4910 */
 void FairyCasino_DrawRecordFrame(s32 x, s32 y);
-void func_801D8058(s32 left, s32 top);
+/* func_801D8058 */
+void Fairy_DrawFairyCountBar(s32 left, s32 top);
 /* func_801D2908 */
 void FairyCasino_DrawColumnPanels(s16 x, s16 y, u8 mode);
-void func_801D851C(s16 x, s16 y, s32 width, u8 index);
+/* func_801D851C */
+void Fairy_DrawStatBar(s16 x, s16 y, s32 width, u8 index);
 void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
 
 #endif

@@ -267,7 +267,7 @@ MATCH void func_801F78F4(void) {
     if ((SELF(Actor)->vel.x & 0xF) == 0) {
         i = 0;
         do {
-            particle = (SceneParticle*)func_801F7FF8();
+            particle = func_801F7FF8();
             if (particle != NULL) {
                 *(ScenePathPoint*)particle = *(ScenePathPoint*)work;
                 particle->velocity.vx      = (work->points[i].vx - work->focus.vx) >> 4;
@@ -447,14 +447,14 @@ MATCH void func_801F7FCC(void) {
     } while ((index & BYTE_MASK) < 0x80U);
 }
 
-MATCH u8* func_801F7FF8(void) {
+MATCH SceneParticle* func_801F7FF8(void) {
     u8* p;
     u8  i;
 
     p = MEM_PTR(u8, AREA_WORK);
     for (i = 0; i < 128; i++) {
         if (p[SCRATCH_ROW_OFFSET] == 0) {
-            return p;
+            return (SceneParticle*)p;
         }
         p += SCRATCH_ROW_STRIDE;
     }

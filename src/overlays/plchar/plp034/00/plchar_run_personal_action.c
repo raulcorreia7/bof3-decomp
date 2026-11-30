@@ -10,7 +10,7 @@ __asm__(".include \"include/match/macro.inc\"\n");
 #include "overlays/plchar/shared/PlChar_RunStepScriptTeepo.h"
 
 /* func_801CF338 */
-MATCH void PlChar_RunStep4(void) {
+MATCH void PlChar_RunPersonalActionMode(void) {
     SYS_DISPATCH_TASK(D_801D0318, 2, g_Self);
 }
 

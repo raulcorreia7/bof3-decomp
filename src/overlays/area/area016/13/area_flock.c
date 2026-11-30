@@ -1,3 +1,4 @@
+/* The flock of birds and the world map clouds shared by the area overlays. */
 #include "area016_13.h"
 
 /* Holds the text stream's offset in the 0x80010000 block. */

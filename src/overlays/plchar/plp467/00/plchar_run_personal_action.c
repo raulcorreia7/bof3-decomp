@@ -18,7 +18,7 @@ MATCH void PlChar_RunAnimation(void) {
 }
 
 /* func_801CE84C */
-MATCH void PlChar_RunStep3(void) {
+MATCH void PlChar_RunPersonalActionMode(void) {
     SYS_DISPATCH_TASK(D_801D03C4, 2, g_Self);
 }
 
