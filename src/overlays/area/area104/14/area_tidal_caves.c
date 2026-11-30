@@ -57,7 +57,7 @@ MATCH void func_801F4238(void) {
     setVector(q3, x_high + size, y_high + size, 0);
     RotTransPers4(quad, q1, q2, q3, (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
     Area_ApplyTileToQuad(width | WORLD_CLOUD_BRIGHT_PART_WORD, prim, 1);
-    GFX_AddPrim(5, sizeof(POLY_FT4));
+    GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(POLY_FT4));
 
     prim = (POLY_FT4*)g_GfxPrimCursor;
     SetPolyFT4(prim);

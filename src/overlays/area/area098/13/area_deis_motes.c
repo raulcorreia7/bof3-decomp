@@ -48,7 +48,7 @@ MATCH s32 Area_DeisStepMotes(void) {
     u8            buffer[32];
 
     live = 0;
-    GFX_AddDitheredDrawMode(2, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
+    GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
     Camera_SetMatrix(buffer);
     slot = MEM_PTR(FallingSpark, AREA_WORK);
     for (i = 0; i < 16; i += 1, slot++) {

@@ -77,7 +77,7 @@ MATCH void Scene_DrawBandLines(void) {
     if (i < D_1F80000C) {
         cell = d + 1;
         do {
-            GFX_AddDitheredDrawMode(2, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256));
+            GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT_FRONT, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256));
             primitive = (LINE_G2*)g_GfxPrimCursor;
             SetLineG2(primitive);
             PSX_SET_SEMI_TRANSPARENT(primitive);

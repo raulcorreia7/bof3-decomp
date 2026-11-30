@@ -310,7 +310,7 @@ MATCH void func_800C236C(u8 phase) {
         i++;
     } while (i < 64);
 
-    GFX_ADD_LAYER_DRAW_MODE(3, GetTPage(0, 0, 0x3C0, 0));
+    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT, GetTPage(0, 0, 0x3C0, 0));
     i = 0;
     do {
         prim = (POLY_G3*)g_GfxPrimCursor;
@@ -322,7 +322,7 @@ MATCH void func_800C236C(u8 phase) {
         next  = (i + 1) & 0x1F;
         setXY3(prim, enemy->screen_x, enemy->screen_y, enemy->screen_x + ring[i][0], enemy->screen_y + ring[i][1], enemy->screen_x + ring[next][0], enemy->screen_y + ring[next][1]);
         SetSemiTrans(prim, 1);
-        GFX_AddPrim(3, sizeof(POLY_G3));
+        GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_G3));
         i++;
     } while (i < 64);
 }

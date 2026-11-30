@@ -741,7 +741,7 @@ MATCH void Fairy_DrawOverview(void) {
             setXY0(tile, (entry_row << 5) + 0xF4, 0x16);
             setWH(tile, 0x19 - entry_row * 8, 0x0C);
             setRGB0(tile, shade, shade, 0);
-            GFX_AddPrim(1, sizeof(TILE));
+            GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
         }
     }
 
