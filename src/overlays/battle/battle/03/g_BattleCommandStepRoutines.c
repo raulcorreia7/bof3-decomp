@@ -333,12 +333,7 @@ Callback g_BattleTaskStepRoutines[2] = {
 
 /* 0x801EB1BC */
 Callback g_BattlePartyMode6StepRoutines[6] = {
-    (Callback)func_801DFC20,
-    (Callback)Battle_PartyRunMode6Step1,
-    (Callback)func_801DFC20,
-    (Callback)Battle_PartyRunMode6Step3,
-    (Callback)Battle_PartyRunKnockout,
-    (Callback)Battle_PartyRunMode6Step5,
+    (Callback)func_801DFC20, (Callback)Battle_PartyRunMode6Step1, (Callback)func_801DFC20, (Callback)Battle_PartyRunMode6Step3, (Callback)Battle_PartyRunKnockout, (Callback)Battle_PartyRunMode6Step5,
 };
 
 /* 0x801EB1D4 */
@@ -449,9 +444,9 @@ u8 s_BattleFullPartyTargetWeights[6][3] = {
 
 /* 0x801EB3B0 */
 Callback g_BattleEnemyModeRoutines[12] = {
-    (Callback)Battle_EnemyModeInit,        (Callback)Battle_EnemyRunEntrance,      (Callback)Battle_EnemyRequestStance, (Callback)func_801E3638,
-    (Callback)Battle_EnemyModeStartAction, (Callback)Battle_EnemyRunStrike,      (Callback)Battle_EnemyRunHit,      (Callback)Battle_EnemyRunCast,
-    (Callback)Battle_EnemyRunAction,        (Callback)Battle_EnemyRunEscapeStep, (Callback)Battle_EnemyDoNothing,     (Callback)func_801E5288,
+    (Callback)Battle_EnemyModeInit,        (Callback)Battle_EnemyRunEntrance,   (Callback)Battle_EnemyRequestStance, (Callback)func_801E3638,
+    (Callback)Battle_EnemyModeStartAction, (Callback)Battle_EnemyRunStrike,     (Callback)Battle_EnemyRunHit,        (Callback)Battle_EnemyRunCast,
+    (Callback)Battle_EnemyRunAction,       (Callback)Battle_EnemyRunEscapeStep, (Callback)Battle_EnemyDoNothing,     (Callback)func_801E5288,
 };
 
 /* 0x801EB3E0 */
@@ -490,7 +485,7 @@ Callback g_BattleEnemyStrikeStepRoutines[2] = {
 /* 0x801EB40C */
 Callback g_BattleEnemyHitStepRoutines[6] = {
     (Callback)Battle_EnemyEnterStep1,    (Callback)Battle_EnemyRunMode6Step1, (Callback)Battle_EnemyEnterStep1,
-    (Callback)Battle_EnemyRunMode6Step3, (Callback)Battle_EnemyRunDefeat, (Callback)Battle_EnemyRunHpChange,
+    (Callback)Battle_EnemyRunMode6Step3, (Callback)Battle_EnemyRunDefeat,     (Callback)Battle_EnemyRunHpChange,
 };
 
 /* 0x801EB424 */
