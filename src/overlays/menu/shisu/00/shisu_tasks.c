@@ -193,7 +193,7 @@ MATCH void UI_PanelSlideInTaskTop_801D3124(void) {
 /* func_801D3164 */
 MATCH void Shisu_UpdateCommandPanel(void) {
     g_ShisuTask2StepRoutines[g_UIPanelCurrent->state]();
-    Menu_DrawCommandRow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.commands.row, g_UIPanelCurrent->v.commands.selected, 0);
+    Menu_DrawCommandRow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.work[2], g_UIPanelCurrent->v.work[3], 0);
 }
 
 /* func_801D31CC */
@@ -258,7 +258,7 @@ MATCH void func_801D3320(MenuPanelTask* task) {
             shade = 7;
             flag  = 1;
         }
-        if (i != task->v.addr.unk_0A) {
+        if (i != task->v.work[2]) {
             UI_ListDrawItemRow((s16)(task->pos.vx + 7), (s16)((u32)task->pos.vy + (i * 13 + 0x1A)), shade, 0, D_801D9798[i], MEM_PTR(u8, task->item_table)[i], flag);
         } else {
             if (MEM_PTR(u8, task->item_table)[i] != 0) {

@@ -882,4 +882,11 @@ static inline void MenuClearScreenTile(void) {
         D_80148652 += 1;               \
     }
 
+/* The panel cells this unit gives a role: each names the panel record it reads. */
+#define PANEL_MEMBER_ORDER(panel)  ((panel).v.work[2])
+#define PANEL_SALE_CATEGORY(panel) ((panel).v.work[2])
+#define PANEL_SKILL_MEMBER(panel)  ((panel).v.work[2])
+#define PANEL_SALE_ITEM(panel)     ((panel).v.work[3])
+#define PANEL_SALE_COUNT(panel)    ((panel).v.work[4])
+
 #endif

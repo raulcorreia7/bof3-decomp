@@ -1404,4 +1404,12 @@ void Battle_InitEnemy(u8 enemy_slot, u16 enemy_index, s32 x, s32 y);
     Battle_AddMessage(2, 0xFF, temp); \
     g_Battle.ui_mode += 1;
 
+/* The panel cells this unit gives a role: each names the panel record it reads. */
+#define PANEL_EQUIP_CATEGORY(panel) ((panel).v.work[0])
+#define PANEL_ABILITY_TABS(panel)   ((panel).v.work[1])
+#define PANEL_EQUIP_SLOT(panel)     ((panel).v.work[1])
+#define PANEL_ABILITY_MEMBER(panel) ((panel).v.work[2])
+#define PANEL_ABILITY_TYPE(panel)   ((panel).v.work[3])
+#define PANEL_EQUIP_MEMBER(panel)   ((panel).v.work[4])
+
 #endif

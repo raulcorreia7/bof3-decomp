@@ -45,4 +45,9 @@ extern void       func_801F09D4(void);
 extern void       Battle_DrawVictoryZenny(void);
 void              func_801F0A74(s16 x, s16 y, u8 clut, u8 category, u8 item, u8 amount, u8 shade);
 
+/* The panel cells this unit gives a role: each names the panel record it reads. */
+#define PANEL_RESULT_HEIGHT(panel) ((panel).v.work[1])
+#define PANEL_RESULT_COLUMN(panel) ((panel).v.work[2])
+#define PANEL_RESULT_LEVEL(panel)  ((panel).v.work[3])
+
 #endif

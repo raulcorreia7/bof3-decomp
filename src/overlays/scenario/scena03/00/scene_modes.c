@@ -619,7 +619,7 @@ MATCH void Scene_Mode1Run(void) {
             if (g_ScriptVars[0] == 2) {
                 SYS_SetFlag(g_SceneFlags, 2);
                 g_GameFlags |= 0x80;
-                Game_RequestAreaChange(AREA_ID_WYNDIA_CASTLE, TO_COORD(0x29), TO_COORD(0x27), 5);
+                Game_RequestAreaChange(AREA_ID_WYNDIA_CASTLE, TO_COORD(0x29), TO_COORD(0x27), FACING_DOWN);
                 g_GameRequestType        = GAME_NONE;
                 g_GameEntryMode          = 0;
                 g_ScenarioState.state_04 = 3;

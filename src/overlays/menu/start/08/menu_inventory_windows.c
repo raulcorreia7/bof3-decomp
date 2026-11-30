@@ -22,11 +22,11 @@ MATCH void Menu_DrawAbilitiesPanel(MenuPanelTask* task) {
     u8  n;
 
     UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, 154, 160, 0, g_WindowStyle);
-    text = Party_GetAbilities(task->v.abilities.member, task->v.abilities.ability_type, 0);
+    text = Party_GetAbilities(PANEL_ABILITY_MEMBER(*task), PANEL_ABILITY_TYPE(*task), 0);
     y    = task->pos.vy;
     for (n = 0; n < 10; n++, y += 13, text++) {
         if (*text != 0) {
-            disabled = (u8)Char_CanUseAbility(task->v.abilities.type, D_80148656, *text) == 0;
+            disabled = (u8)Char_CanUseAbility(task->v.items.type, D_80148656, *text) == 0;
             color    = -disabled & 0x7;
             if (n == task->flags) {
                 color = 2;
@@ -34,7 +34,7 @@ MATCH void Menu_DrawAbilitiesPanel(MenuPanelTask* task) {
             level   = Char_AbilityGetElement(*text);
             entry   = (u8*)&g_Abilities[*text];
             ability = Char_AbilityGetCost(g_CharSlot[g_PartyFieldOrder[(s8)D_80148656]], *text, 0);
-            if (n == task->flags || n == task->v.abilities.cursor) {
+            if (n == task->flags || n == task->v.items.cursor) {
                 if ((u8)color != 7) {
                     UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), UI_TEXT_DIM, level, entry, ability, 1);
                 }
@@ -44,15 +44,15 @@ MATCH void Menu_DrawAbilitiesPanel(MenuPanelTask* task) {
             }
         }
     }
-    label_x = (u16)task->pos.vx + 0x4E - strlen((const char*)D_801ECC98[task->v.abilities.ability_type]) * 4;
-    UI_TextDraw(label_x, (task->pos.vy + 7), UI_TEXT_NORMAL, MENU_LABEL_LENGTH, (u8*)(D_801ECC98[task->v.abilities.ability_type]));
-    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (task->v.abilities.tabs & 0x2) ? g_MenuListTab2OnSprites : g_MenuListTab2OffSprites, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (task->v.abilities.tabs & 0x1) ? g_MenuListTab1OnSprites : g_MenuListTab1OffSprites, UI_SPRITE_ALT_PAGE);
-    flags = task->v.abilities.tabs;
+    label_x = (u16)task->pos.vx + 0x4E - strlen((const char*)D_801ECC98[PANEL_ABILITY_TYPE(*task)]) * 4;
+    UI_TextDraw(label_x, (task->pos.vy + 7), UI_TEXT_NORMAL, MENU_LABEL_LENGTH, (u8*)(D_801ECC98[PANEL_ABILITY_TYPE(*task)]));
+    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (PANEL_ABILITY_TABS(*task) & 0x2) ? g_MenuListTab2OnSprites : g_MenuListTab2OffSprites, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (PANEL_ABILITY_TABS(*task) & 0x1) ? g_MenuListTab1OnSprites : g_MenuListTab1OffSprites, UI_SPRITE_ALT_PAGE);
+    flags = PANEL_ABILITY_TABS(*task);
     if (!(flags & MENU_LIST_FRAME_MASK)) {
-        task->v.abilities.tabs = 0;
+        PANEL_ABILITY_TABS(*task) = 0;
     } else {
-        task->v.abilities.tabs = flags - MENU_LIST_FRAME_STEP;
+        PANEL_ABILITY_TABS(*task) = flags - MENU_LIST_FRAME_STEP;
     }
     for (n = 0; n < 10; n++) {
         UI_SpriteDraw(task->pos.vx + (n + 5) * 8, task->pos.vy, 1, UI_SPRITE_ALT_PAGE);

@@ -333,7 +333,7 @@ MATCH void func_801F81F8(void) {
     UI_ModeSet(UI_MODE_FADE_IN);
     SYS_ThreadWait(1);
     g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-    SND_BGMPlay(0xA0, 0x64, 0x8);
+    SND_BGMPlay(0xA0, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
     step = &g_ScenarioState.state_04;
     *step += 1;
 }

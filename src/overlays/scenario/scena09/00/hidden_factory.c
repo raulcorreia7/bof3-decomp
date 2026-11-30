@@ -149,7 +149,7 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
                 g_ScriptVars[3] = 0;
                 g_ScriptVars[0] = 1;
                 UI_ModeSet(UI_MODE_SLOW_FADE_IN);
-                g_AreaDrawFlags      = 0x1F;
+                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_ScenarioState.step = 0x23;
             }
             break;
@@ -213,7 +213,7 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
                 g_ScriptVars[3] = 0;
                 g_ScriptVars[0] = 1;
                 UI_ModeSet(UI_MODE_SLOW_FADE_IN);
-                g_AreaDrawFlags      = 0x1F;
+                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_ScenarioState.step = 0x2D;
             }
             break;
@@ -277,7 +277,7 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
             break;
         case 55:
             UI_ModeSet(UI_MODE_SLOW_FADE_IN);
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 0x38;
             break;
         case 56:
@@ -342,7 +342,7 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
             break;
         case 104:
             UI_ModeSet(UI_MODE_LONG_FADE_IN);
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 0x69;
             break;
         case 105:

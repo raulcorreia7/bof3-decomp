@@ -20,7 +20,7 @@ MATCH void Scene_BeydTrainingRun(void) {
                 g_ScriptVars[2]      = 1;
                 g_ScenarioState.step = 2;
                 g_ScenarioState.flags_01 |= 1;
-                Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(14), TO_COORD(60), 0x80);
+                Game_RequestAreaChange(AREA_ID_BEYD_TRAINING, TO_COORD(14), TO_COORD(60), AREA_ENTRY_MAP_LOADING);
                 g_GamePrevSelection = GAME_NONE;
             }
             break;

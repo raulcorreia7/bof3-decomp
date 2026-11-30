@@ -1205,7 +1205,7 @@ MATCH void Scene_Mode2Run(void) {
             break;
         case 6:
             if (g_SysThreads[2].state == 0) {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.step = 7;
             }
@@ -1309,7 +1309,7 @@ MATCH void Scene_Mode2Run(void) {
         case 17:
             if (g_ScriptVars[0] == 0x12) {
                 UI_ModeSet(UI_MODE_FADE_IN);
-                g_AreaDrawFlags          = 0x1F;
+                g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
                 g_AreaCameraAngle.vx     = -0x2AA;
                 g_AreaCameraAngle.vz     = ANGLE_45;
                 g_AreaCameraRefreshCount = 2;

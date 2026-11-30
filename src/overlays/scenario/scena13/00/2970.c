@@ -73,7 +73,7 @@ MATCH void func_801F9570(void) {
         case 26:
             if (g_ScriptVars[0] == 0x18) {
                 UI_ModeSet(UI_MODE_FADE_OUT);
-                SND_StartDecrescendo(0, 1, 100, 0x20);
+                SND_StartDecrescendo(0, 1, BGM_CUE_LEVEL_DEFAULT, 0x20);
                 g_ScenarioState.step = 27;
             }
             break;
@@ -105,7 +105,7 @@ MATCH void func_801F9570(void) {
             break;
         case 30:
             if (g_GameStateIndex == 0) {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.step = 31;
             }
@@ -130,7 +130,7 @@ MATCH void func_801F9A44(void) {
 
     switch (g_ScenarioState.step) {
         case 0:
-            SND_BGMFadeOut(g_SndBGMId, 0x64, 8);
+            SND_BGMFadeOut(g_SndBGMId, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 7));
             g_ScenarioState.step = 1;

@@ -50,13 +50,13 @@ MATCH void Shop_Step9Sub1Step0(void) {
     u8  next;
     u8  row;
 
-    D_80148340                      = 0x32;
-    g_UIPanelTasks[21].active       = 1;
-    g_UIPanelTasks[8].v.addr.unk_0A = 0;
-    g_UIPanelTasks[21].pos.vx       = g_UIPanelTasks[1].pos.vx + 4;
-    g_UIPanelTasks[21].pos.vy       = g_UIPanelTasks[1].pos.vy + (g_UIPanelTasks[1].v.rows.cursor - g_UIPanelTasks[1].v.rows.first) * 0xD + 0x1A;
-    buttons                         = INPUT_REPEATED(g_PadStates[0].pressed, (INPUT_DIRECTIONAL | PADL1 | PADR1));
-    row                             = g_UIPanelTasks[1].v.rows.cursor;
+    D_80148340                  = 0x32;
+    g_UIPanelTasks[21].active   = 1;
+    g_UIPanelTasks[8].v.work[2] = 0;
+    g_UIPanelTasks[21].pos.vx   = g_UIPanelTasks[1].pos.vx + 4;
+    g_UIPanelTasks[21].pos.vy   = g_UIPanelTasks[1].pos.vy + (g_UIPanelTasks[1].v.rows.cursor - g_UIPanelTasks[1].v.rows.first) * 0xD + 0x1A;
+    buttons                     = INPUT_REPEATED(g_PadStates[0].pressed, (INPUT_DIRECTIONAL | PADL1 | PADR1));
+    row                         = g_UIPanelTasks[1].v.rows.cursor;
     if (buttons & PADLup) {
         if (row != 0) {
             g_UIPanelTasks[1].v.rows.cursor = row - 1;
@@ -222,18 +222,18 @@ MATCH void func_801E2650(void) {
 MATCH void func_801E2724(void) {
     u8* flags = D_80148378;
 
-    g_UIPanelTasks[2].panel         = 7;
-    g_UIPanelTasks[2].mode          = 0x10;
-    g_UIPanelTasks[2].state         = 2;
-    D_8014837C                      = BATTLE_PARTY_STRIDE;
-    D_8014837E                      = 0x3F;
-    g_UIPanelTasks[2].v.addr.unk_0A = g_UIPanelTasks[1].flags;
-    *flags                          = 1;
-    g_UIPanelTasks[3].mode          = 0x11;
-    g_UIPanelTasks[3].pos.vx        = 0xB4;
-    g_UIPanelTasks[3].panel         = 7;
-    g_UIPanelTasks[3].state         = 2;
-    g_UIPanelTasks[3].pos.vy        = 0xF0;
+    g_UIPanelTasks[2].panel     = 7;
+    g_UIPanelTasks[2].mode      = 0x10;
+    g_UIPanelTasks[2].state     = 2;
+    D_8014837C                  = BATTLE_PARTY_STRIDE;
+    D_8014837E                  = 0x3F;
+    g_UIPanelTasks[2].v.work[2] = g_UIPanelTasks[1].flags;
+    *flags                      = 1;
+    g_UIPanelTasks[3].mode      = 0x11;
+    g_UIPanelTasks[3].pos.vx    = 0xB4;
+    g_UIPanelTasks[3].panel     = 7;
+    g_UIPanelTasks[3].state     = 2;
+    g_UIPanelTasks[3].pos.vy    = 0xF0;
     flags += 0x24;
     *flags = 1;
 }

@@ -524,7 +524,7 @@ MATCH void func_801F86D8(void) {
             if (g_ScriptVars[0] != 1) {
                 break;
             }
-            g_AreaDrawFlags = 0x1F;
+            g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             UI_ModeSet(UI_MODE_FADE_IN);
             g_ScenarioState.step = 9;
             break;
@@ -750,7 +750,7 @@ MATCH void func_801F8C00(void) {
             break;
         case 17:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.step = 18;
             }
@@ -1312,7 +1312,7 @@ MATCH void func_801FA98C(void) {
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            g_AreaDrawFlags = 0x1F;
+            g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             UI_ModeSet(UI_MODE_FADE_IN);
             g_ScriptVars[0]      = 1;
             g_ScenarioState.step = 4;
@@ -1321,7 +1321,7 @@ MATCH void func_801FA98C(void) {
             if (g_ScriptVars[0] != 6) {
                 break;
             }
-            SND_BGMFadeOut(0x88, 0x64, 4);
+            SND_BGMFadeOut(0x88, BGM_CUE_LEVEL_DEFAULT, 4);
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
             D_801FE9DC               = 1;
             g_ScenarioState.timer_06 = 0x1E;
@@ -1413,7 +1413,7 @@ MATCH void func_801FA98C(void) {
                 break;
             }
             UI_ModeSet(UI_MODE_FADE_OUT);
-            SND_BGMPlay(0x86, 0x64, 0x10);
+            SND_BGMPlay(0x86, BGM_CUE_LEVEL_DEFAULT, 0x10);
             g_ScenarioState.step = 0xE;
             break;
         case 14:
@@ -1667,7 +1667,7 @@ MATCH void func_801FA98C(void) {
             g_ScriptVars[0]++;
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
-            SND_StartDecrescendo(0, 0, 0x64, 8);
+            SND_StartDecrescendo(0, 0, BGM_CUE_LEVEL_DEFAULT, 8);
             slot       = func_8019601C();
             D_801FE9D8 = slot;
             if ((slot & BYTE_MASK) != GAME_NONE) {
@@ -1852,7 +1852,7 @@ MATCH void func_801FA98C(void) {
             if (g_GameStateIndex == 2) {
                 break;
             }
-            g_AreaDrawFlags = 0x1F;
+            g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             UI_ModeSet(UI_MODE_FADE_IN);
             g_ScriptVars[0]++;
             g_ScenarioState.step = 0x32;
@@ -1922,7 +1922,7 @@ MATCH void func_801FC280(void) {
         case 4:
             if (g_SysThreads[2].state == 0) {
                 g_AreaSceneMode = 2;
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_AreaCameraAngle.vx = -0x3B2;
                 g_AreaCameraAngle.vz = ANGLE_45;
@@ -2204,7 +2204,7 @@ MATCH void func_801FCD80(void) {
             break;
         case 22:
             if (g_SysThreads[2].state == 0) {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_ScenarioState.step = 23;
             }
