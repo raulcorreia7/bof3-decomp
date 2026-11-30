@@ -192,7 +192,8 @@ MATCH static void Area_WyndiaBasementPillarSpawn(void) {
     }
 }
 
-MATCH static void func_801F3724(void) {
+/* func_801F3724 */
+MATCH static void Area_SpawnEffectB7(void) {
     SpawnedActor* actor;
     s32           slot;
 
