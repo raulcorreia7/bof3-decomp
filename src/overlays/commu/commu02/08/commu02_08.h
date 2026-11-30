@@ -155,21 +155,9 @@ extern u8             D_801F2944;
 extern u8             D_801F2945;
 extern u8             D_801F294F;
 
-/* func_801D2794 */
-void FairyCasino_DrawCardRow(s32 count, s32 shown, s32 chosen);
-/* func_801D2870 */
-void FairyCasino_ShuffleCards(void);
-/* func_801D2AC4 */
-void FairyCasino_DrawColumnPanel(s16 x, s16 y, u8 column, u8 style);
-
 u8 Party_GetJoinedCharacter(u8);
 
-/* func_801D2CF8 */
-void FairyCasino_DrawCard(s32 x, s32 y, s32 icon);
-
 void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
-/* func_801D2E10 */
-void FairyCasino_HighLowDecline(void);
 /* func_801D2E60 */
 void FairyCasino_DrawCellUnderline(s16 x, s16 y);
 /* func_801D3184 */
@@ -177,32 +165,16 @@ void FairyCasino_DrawZennyWindow(s32 x, s32 y);
 
 /* func_801D32A0 */
 void FairyCasino_DrawValueWindow(s32 x, s32 y, u8 mode);
-/* func_801D4AE0 */
-void FairyCasino_DrawGuessRecord(s16 x, s16 y, u8 flag);
-/* func_801D4EA4 */
-void FairyCasino_DrawGuessTiles(s16 left, s16 top, u8 icon_row, u8 raised);
-/* func_801D4F88 */
-void FairyCasino_DrawAnswerTiles(s32 x, s32 y, s32 show_values);
 /* Fairy_RollWordIndex */
-/* func_801D5AD0 */
-s32  Fairy_RollWordIndex(s32 limit);
-/* func_801D5B2C */
-void Fairy_DrawWordPhrase(void);
 /* func_801D7EA0 */
 u8   Fairy_FindActiveJob(u8);
-/* func_801D8058 */
-void Fairy_DrawFairyCountBar(s32 left, s32 top);
 /* func_801DA114 */
 s8   Fairy_UpdateNameEntry();
 /* func_801DA8E8 */
 void Fairy_ApplyFairyName(void);
-/* func_801D830C */
-void Fairy_DrawFairyBox(s32 x, s32 y, u8 fairy_id, u8 mode);
 /* The area text bank indexes of the tables the fairy name halves come from. */
 #define FAIRY_NAME_FIRST_HALF_INDEX  496
 #define FAIRY_NAME_SECOND_HALF_INDEX 560
-/* func_801D8968 */
-void Fairy_GenerateName(void);
 /* func_801D90D8 */
 void Fairy_DrawMemberWindow(s32 x, s32 y, s32 character, s32 frame_mode);
 /* func_801D9348 */
@@ -232,15 +204,5 @@ void Fairy_ApplyMemberName(void);
         step  = &g_SceneEventState.step;                                                       \
         *step = *step + 1;                                                                     \
     }
-
-/* func_801D4910 */
-void FairyCasino_DrawRecordFrame(s32 x, s32 y);
-/* func_801D8058 */
-void Fairy_DrawFairyCountBar(s32 left, s32 top);
-/* func_801D2908 */
-void FairyCasino_DrawColumnPanels(s16 x, s16 y, u8 mode);
-/* func_801D851C */
-void Fairy_DrawStatBar(s16 x, s16 y, s32 width, u8 index);
-void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
 
 #endif

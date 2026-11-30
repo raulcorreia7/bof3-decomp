@@ -1,10 +1,12 @@
 #include "commu03_06.h"
 
+static void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text);
+
 void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text);
 
 /* The commu03 overlay entry: the shared commu step byte selects the handler. */
 /* func_801D0C44 */
-MATCH void Fairy_RunMusicRoom(void) {
+MATCH static void Fairy_RunMusicRoom(void) {
     SYS_DISPATCH_BYTE(g_Commu03StepRoutines, D_801F294C);
 }
 
@@ -227,7 +229,7 @@ INCLUDE_ASM(Fairy_DrawMusicRoom);
 #endif
 
 /* func_801D1714 */
-MATCH void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text) {
+MATCH static void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text) {
     POLY_FT4* poly;
     u16       color;
     u8        c;
@@ -265,7 +267,7 @@ MATCH void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text) {
     }
 }
 
-MATCH void func_801D18AC(void) {
+MATCH static void func_801D18AC(void) {
     u8* state;
 
     state = &g_SceneEventState.step;

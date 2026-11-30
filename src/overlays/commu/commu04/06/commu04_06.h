@@ -22,7 +22,4 @@ extern MenuChoicePanel g_Commu04ItemPanel; /* g_UIPanelTasks[0] */
 
 /* The overlay's state byte the guarded step advances. */
 
-/* func_801D16A4 */
-void Fairy_SetupCopyItemPanel(void);
-
 #endif
