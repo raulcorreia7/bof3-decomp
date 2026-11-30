@@ -10,8 +10,6 @@ extern u8                 D_801460FB;
 /* D_801FE26C */
 extern u8                 g_PartySlotSelection[];
 extern Callback           D_801FE288[];
-/* D_801FE294 */
-extern Callback           g_SceneStateHandlers[];
 extern SceneActorCallback D_801FE304[66];
 
 /* The party-in-range triggers of scenario_triggers.c: while g_GameCellType is 0, start Scene_ManorAreaPart2Begin when the party position (g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed) lies inside a window around g_Actors[actor_id]. Each macro is one window shape; the members differ only in the distances. */

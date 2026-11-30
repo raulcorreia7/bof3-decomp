@@ -7,8 +7,6 @@
 #include "overlays/scenario/scenario.h"
 
 extern Callback D_801F6DD0[];
-/* D_801F6DDC */
-extern Callback g_SceneStateHandlers[];
 
 /* D_801F6DE0 */
 

@@ -15,15 +15,7 @@ extern volatile s32 D_80147B28;
 extern s8           D_8014865F;
 
 /* D_801FD178 */
-/* D_801FD184 */
-extern Callback g_SceneActorStepHandlers[];
 extern Callback D_801FD190[];
-/* D_801FD198 */
-extern Callback g_SceneActorModeHandlers[];
-/* D_801FD1B8 */
-extern Callback g_SceneFrameHandlers[];
-/* D_801FD1C4 */
-extern Callback g_SceneStateHandlers[];
 /* D_801FD1EC */
 
 extern union {

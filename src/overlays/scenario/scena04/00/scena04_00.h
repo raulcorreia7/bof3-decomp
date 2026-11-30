@@ -123,18 +123,12 @@ extern s16 D_801492DA;
 extern s16 D_801492DC;
 
 /* D_801FA180 */
-/* D_801FA198 */
-extern Callback g_SceneActorModeHandlers[];
 extern s32      D_801FA1A4[];
 extern s32      D_801FA1C4[];
 void            func_80196070(void);
 void            func_801F75BC(u8 weight, u8 shade);
 extern Callback D_801FA1E4[];
 
-/* D_801FA204 */
-extern Callback g_SceneFrameHandlers[];
-/* D_801FA210 */
-extern Callback g_SceneStateHandlers[];
 extern s8       D_801FA21C[];
 extern s8       D_801FA220[];
 /* D_801FA224 */
