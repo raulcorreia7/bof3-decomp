@@ -14,7 +14,7 @@ as `+`. Run each Python tool with `.venv/bin/python tools/<name>.py` or directly
 | Check one image                          | `meson compile -C build/meson check-<image>`                             | same                                                      |
 | List the open functions, shortest first | `tools/worklist.py -n 10 [--image <glob>]`                          | `--help`                                                  |
 | List one lane's open functions in match order | `tools/worklist.py --image <glob> [--except <name>] --order strategy [--measure]` | `--help`                                                  |
-| Write rows for another program           | `<tool> --jsonl` (worklist, quality `--queue`, symbol refs, m2c_sweep) | `--help`                                                  |
+| Write rows for another program           | `<tool> --jsonl` (worklist, quality `--queue`, symbol refs) | `--help`                                                  |
 | Run every check before a push            | `meson compile -C build/meson pre-push`                                  | [pre-push](#pre-push)                                     |
 | Compare one function with retail         | `tools/match.sh <target>@0x<ADDR>`                                       | [match.sh](../docs/toolchain.md#matchsh)                  |
 | Preprocess the context for m2c or a scratch | `tools/m2ctx.py include/common.h -o ctx.c`                            | [m2c](../docs/toolchain.md#m2c)                           |
@@ -25,12 +25,10 @@ as `+`. Run each Python tool with `.venv/bin/python tools/<name>.py` or directly
 | Show GCC's register-allocation dumps     | `tools/rtl_dump.sh <file.c> [letters] [func]`                            | same                                                      |
 | Rank the values that live across a call  | `tools/alloc_priority.py <file.c> <func>`                                | same                                                      |
 | Try several full bodies, stop at a match | `tools/try_variants.py <target>@0x<ADDR> <file.c> variants.py`           | same                                                      |
-| Try every single small edit on drafts    | `tools/sweep_edits.py --worklist FILE --jobs N --pairs --out FILE`       | same                                                      |
 | Print assembly, attempts and C file      | `tools/match_context.sh <target>@0x<ADDR>`                               | same                                                      |
 | Append an attempts row                   | `tools/attempts.py add --function <target>@0x<ADDR> --tried TEXT`        | `--help`                                                  |
 | Try one C body for an assembly function  | `tools/try_body.py <target>@<func> body.c`                               | [try body](#try-body)                                     |
-| Draft open functions with m2c, keep exact | `tools/m2c_sweep.py --sample 200`, `tools/m2c_sweep.py --image <image>` | [m2c sweep](#m2c-sweep)                                   |
-| Write the seed bundle of one function    | `tools/seed.py <target>@<func>`                                          | [m2c sweep](#m2c-sweep)                                   |
+| Write the seed bundle of one function    | `tools/seed.py <target>@<func>`                                          | [seed](#seed)                                             |
 | Find twins in one image                  | `bin/coddog match <target> <func> -t 0.95`                               | [coddog](../docs/toolchain.md#coddog)                     |
 | Find repeated C bodies in the source     | `ripwire src --clones`                                                   | `--help`                                                  |
 | Rename a function or global everywhere   | `tools/symbol.py rename OLD NEW` (an address name: `--image <target> --local`); its layout rows and unit file follow, unless the unit holds other functions: it keeps its name | [rename steps](../docs/naming.md#rename-steps)  |
@@ -84,15 +82,6 @@ Helpers for one function against the retail bytes; each prints its usage with `-
   (`floor(log2(uses)) * uses * 10000 / live length`), its register or `STACK` and the insn that sets it.
 - `try_variants.py` builds each body of a `variants.py` (`NAME` and a dict `V` of tag to function
   text) in place of the function, stops at the first `match:` and otherwise restores the file.
-- `sweep_edits.py` proposes single edits per draft (a local's or parameter's width, `++` or `+= 1`,
-  one cast, one swapped statement, declaration or operand, a loop or if/else form, `break` for
-  `return`, a local split or merged, a call argument or a shared tail moved, a call after the
-  join through a local set in each arm; and compound edits made in one step: a value's own local
-  with a neighbour swap, `c = *p++` read in place, a pointer local retyped to the record it walks
-  or dropped for member spellings), scores each with
-  `MATCH_SRC` in a private copy by an opcode-aligned diff (missing, extra and operand-only
-  instructions) and writes the ones that match or score lower as JSON lines; `--pairs` combines
-  improving edits, `--climb` chains them.
 - `match_context.sh` prints the assembly, the last three rows of `config/attempts.jsonl` and the C
   file that holds the function's `INCLUDE_ASM`.
 
@@ -101,13 +90,12 @@ tools/opcode_diff.py exe/slus_004_22@0x801530D0 2
 tools/alloc_priority.py src/engine/area/map/Area_CellDrawRing.c Area_CellDrawRing
 ```
 
-## m2c sweep
+## Seed
 
-`tools/m2c_sweep.py` drafts open functions with m2c, runs each through `tools/try_body.py` and keeps
-the exact ones in `build/m2c_sweep/results.jsonl`. `tools/seed.py <target>@<func>` writes the draft,
-callers and callees of one function into `work/<image>/<ADDR>/`. Both give m2c a typed work
-cell: the context declares `g_SpadView`, a pointer to the mode's work record, so drafts name members
-instead of `->unkN`; a context without a complete record keeps the raw cell.
+`tools/seed.py <target>@<func>` writes the m2c draft, callers and callees of one function into
+`work/<image>/<ADDR>/`, and keeps a draft that `tools/try_body.py` proves exact. The m2c context
+declares `g_SpadView`, a pointer to the mode's work record, so drafts name members instead of
+`->unkN`; a context without a complete record keeps the raw cell.
 
 ## Lookup
 

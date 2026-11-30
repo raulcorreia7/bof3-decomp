@@ -14,7 +14,7 @@ The bundle is `work/<image>/<ADDR>/`:
     callees.txt  the prototype of each function the assembly calls
     callers.txt  the lines of src/ and the split assembly that call the function (30 at most)
 
-The trial runs `tools/try_body.py` on each m2c draft (tools/m2c_sweep.py); an exact draft stays
+The trial runs `tools/try_body.py` on each m2c draft (tools/m2c_draft.py); an exact draft stays
 in the tree, so polish it and run `meson compile -C build/meson check-<image>`. The bundle is
 scratch under `work/`, which Git ignores.
 """
@@ -26,7 +26,7 @@ import re
 import subprocess
 from pathlib import Path
 
-import m2c_sweep
+import m2c_draft
 import try_body
 from bof3.adapters.cli import run_main
 from bof3.core.paths import ROOT
@@ -41,7 +41,7 @@ JAL = re.compile(r"^\s*/\*.*?\*/\s+jal\s+(\w+)", re.M)
 
 def callees(root: Path, func: Func) -> list[str]:
     """Return one line per called function: its prototype, or ``name  (no prototype)``."""
-    asm = m2c_sweep.asm_path(root, func)
+    asm = m2c_draft.asm_path(root, func)
     names = sorted(set(JAL.findall(asm.read_text(encoding="utf-8")))) if asm else []
     texts = [read(root, f) for f in try_body.closure(root, func.src or "")]
     return [
@@ -70,7 +70,7 @@ def callers(root: Path, func: Func, limit: int = CALLERS) -> list[str]:
 
 def draft(root: Path, func: Func, context: Path) -> tuple[str, str]:
     """Return the best draft and the line that says how it fared."""
-    found = m2c_sweep.drafts(root, func, context, jobs=len(m2c_sweep.VARIANTS))
+    found = m2c_draft.drafts(root, func, context, jobs=len(m2c_draft.VARIANTS))
     if not found:
         return "", "no m2c draft compiles to a definition of the function\n"
     best = None
@@ -95,13 +95,13 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     funcs = load_index(ROOT)
     func = find(funcs, args.target)
-    asm = m2c_sweep.asm_path(ROOT, func)
+    asm = m2c_draft.asm_path(ROOT, func)
     if func.status != "ASM" or not asm or not func.src:
         raise SystemExit(f"seed: {args.target} is not an INCLUDE_ASM function")
     folder = ROOT / "work" / func.image / f"{func.addr:08X}"
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "asm.s").write_text(asm.read_text(encoding="utf-8"), encoding="utf-8")
-    context = m2c_sweep.context(ROOT, func, {})
+    context = m2c_draft.context(ROOT, func, {})
     (folder / "ctx.c").write_text(context.read_text(encoding="utf-8"), encoding="utf-8")
     body, result = draft(ROOT, func, context)
     (folder / "draft.c").write_text(body, encoding="utf-8")
