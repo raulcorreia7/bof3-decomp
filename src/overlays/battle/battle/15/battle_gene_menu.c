@@ -1,0 +1,1739 @@
+/* The gene menu: its archives, picker, gene grid, fusion and combo lists and the gene counts. */
+#include "battle_15.h"
+
+MATCH void func_800A4688(void) {
+    D_800B4CAC[g_Battle.ui_step]();
+}
+
+MATCH void func_800A46C4(void) {
+    D_800B4CC8[g_Battle.ui_mode]();
+}
+
+/* func_800A4700 */
+MATCH void Battle_LoadDraArchive(void) {
+    if (g_BattleChoicePhase == 0) {
+        EMI_ArchiveLoad(EMI_SLOT_BATL_DRA);
+        g_Battle.ui_mode += 1;
+    }
+}
+
+/* func_800A4744 */
+MATCH void Battle_EndDraLoad(void) {
+    if (EMI_IsReady() != 0) {
+        GFX_PaletteCopy(26);
+        GFX_PaletteCopy(27);
+        g_BattleUIState = 0;
+        g_GfxPalettePending++;
+        /* Plain view: a volatile access pins the increment and blocks the
+         * epilogue hoist the original image performs. */
+        g_Battle.ui_step += 1;
+    }
+}
+
+/* FAKE: a second symbol forces the separate %hi/%lo load retail has. */
+
+/* Opens the gene menu and unpacks the found-genes mask into the 3x6 picker flags. */
+/* func_800A47AC */
+MATCH void Battle_OpenMenu(void) {
+    u8            row;
+    u8            col;
+    s32           menu_id;
+    volatile u32* mask;
+    u8(*flags)[6];
+    u32 shifted_mask;
+
+    UI_PanelOpenTask(0x15, 5);
+    menu_id                   = 0x11;
+    g_UIPanelTasks[21].pos.vx = 0x142;
+    g_UIPanelTasks[21].mode   = 0;
+    g_UIPanelTasks[21].state  = 0;
+    g_UIPanelTasks[21].pos.vy = 0x3F;
+    g_UIPanelTasks[21].unk_0A = 0;
+    UI_PanelOpenTask(menu_id, 5);
+    g_UIPanelTasks[17].mode  = 1;
+    g_UIPanelTasks[17].state = 0;
+    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+    row   = 0;
+    flags = D_800B7070;
+    mask  = &g_SaveData.found_genes;
+    for (; row < 3U; row++) {
+        for (col = 0; col < 6U; col++) {
+            shifted_mask    = (*mask) >> (row * 6 + col);
+            flags[row][col] = shifted_mask & 0x1;
+        }
+    }
+    g_InputRepeatButtons        = 0;
+    g_Battle.selection          = 1;
+    g_Battle.cursor.panel_entry = 0;
+    D_801462E7                  = 0;
+    D_801463B2                  = 0;
+    D_801463B4                  = 0;
+    g_Battle.gene_count         = 0;
+    *D_801463B8                 = 0;
+    Battle_SetGeneCount();
+    g_Battle.ui_mode  = 0;
+    g_BattleUIStep_nv = g_BattleUIStep_nv + 1;
+}
+
+MATCH void func_800A4900(void) {
+    D_800B4CD0[g_Battle.ui_mode]();
+}
+
+MATCH void func_800A493C(void) {
+    u8*  state     = &g_Battle.selection;
+    u16* pad_state = &g_PadStates[0].pressed;
+    s32  trigger;
+    u16  held;
+
+    g_BattleMessages[((D_801EC328 - 1) & 0xF)].text = UI_MessageGetText(*state + 0x42);
+    trigger                                         = INPUT_REPEATED(*pad_state, (PADLright | PADLdown | PADLleft));
+    held                                            = *pad_state;
+    if (held & g_InputMasks[BATTLE_INPUT_CANCEL]) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+        g_Battle.ui_mode += 2;
+        return;
+    }
+    if (held & g_InputMasks[BATTLE_INPUT_CONFIRM]) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
+        g_Battle.ui_mode += 1;
+        return;
+    }
+    if (trigger & PADLright) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
+        *state += 1;
+    }
+    if (trigger & PADLleft) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
+        *state -= 1;
+    }
+    if (trigger & PADLdown) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
+        *state = 1;
+        g_Battle.ui_mode += 1;
+        return;
+    }
+    if ((s8)*state < 0) {
+        *state = 2;
+    }
+    if (*state >= 3) {
+        *state = 0;
+    }
+}
+
+/* @initializes several global state variables.
+ */
+MATCH void func_800A4AD0(void) {
+    u8 value = g_BattleSelection;
+
+    g_Battle.ui_mode            = 0;
+    g_Battle.cursor.panel_entry = 0;
+    g_Battle.ui_step            = value + 3;
+    g_Battle.selection          = value | BATTLE_SELECTION_ACTIVE;
+}
+
+/* Sets g_UIPanelTasks[21].state to 2 and increments g_Battle.ui_mode. */
+MATCH void func_800A4B08(void) {
+    u8* counter;
+    u8  value;
+
+    counter                  = (u8*)&g_Battle.ui_mode;
+    value                    = *counter;
+    g_UIPanelTasks[21].state = 2;
+    *counter                 = value + 1;
+}
+
+/* func_800A4B2C */
+MATCH void Battle_LoadRe2Archive(void) {
+    u8* lock;
+
+    lock = &g_UIPanelTasks[21].active;
+    if ((*lock & 0x1) == 0) {
+        Battle_OpenChoicePanel();
+        g_UIPanelTasks[17].active = 0;
+        *lock                     = 0;
+        Battle_ShowMessage(g_BattleMessageSlot);
+        /* FAKE: statement boundary keeps the retail register order and schedule. */
+        do {
+            g_BattleMessageState = 1;
+        } while (0);
+        EMI_ArchiveLoad(EMI_SLOT_BATL_RE2);
+        g_Battle.ui_mode += 1;
+    }
+}
+
+/* func_800A4BB4 */
+MATCH void Battle_EndRe2Load(void) {
+    if (EMI_IsReady() != 0) {
+        GFX_PaletteCopy(27);
+        g_GfxPalettePending     = 1;
+        g_Battle.phase.sub_step = 1;
+        g_Battle.ui_step        = 1;
+        g_Battle.ui_mode        = 0;
+    }
+}
+
+MATCH void func_800A4C08(void) {
+    D_800B4CE4[g_Battle.ui_mode]();
+}
+
+/* Sets g_UIPanelTasks[21].state to 2, clears g_UIPanelTasks[21].unk_0A and increments g_Battle.ui_mode. */
+MATCH void func_800A4C44(void) {
+    u8* counter = (u8*)&g_Battle.ui_mode;
+    u8  count   = *counter;
+
+    g_UIPanelTasks[21].state  = 2;
+    g_UIPanelTasks[21].unk_0A = 0;
+    *counter                  = (count + 1);
+}
+
+MATCH void func_800A4C70(void) {
+    u8*          flag;
+    /* The state byte is accessed through a volatile view: retail orders the
+     * counter load before this RMW and this store before the counter store. */
+    volatile u8* state;
+    u8           count;
+
+    flag = &g_UIPanelTasks[21].active;
+    if ((*flag & 0x1) == 0) {
+        *flag = 0;
+        UI_PanelOpenTask(0x12, 5);
+        g_UIPanelTasks[18].mode                         = 2;
+        g_UIPanelTasks[18].pos.vx                       = -0xA5;
+        g_BattlePanelMode                               = 0;
+        g_UIPanelTasks[18].pos.vy                       = 0x3F;
+        g_BattleTargetCursorCol                         = 0;
+        D_801485CA                                      = 0;
+        g_BattleMessages[((D_801EC328 - 1) & 0xF)].text = UI_MessageGetText(0x59);
+        count                                           = g_BattleUIState + 1;
+        state                                           = &g_Battle.selection;
+        *state |= 0x80;
+        g_BattleUIState = count;
+    }
+}
+
+MATCH void func_800A4D3C(void) {
+    /* FAKE: retail keeps the cursor pair base in a2 for every access; cse folds the +2 word into
+     * g_BattleTargetCursorCol+2. */
+    FAKE_REG(u16*, cursor_words, "a2");
+    u16* padp;
+    u8*  state;
+    u16  pad;
+    s32  input;
+    s16  cursor_col;
+    s16  cursor_row;
+    u16  cursor_total;
+
+    if (g_UIPanelTasks[18].pos.vx != 0x5B) {
+        return;
+    }
+    padp  = &g_PadStates[0].pressed;
+    input = INPUT_REPEATED(*padp, (PADLup | PADLdown | PADL1 | PADR1));
+    pad   = *padp;
+    if (pad & g_InputMasks[BATTLE_INPUT_CANCEL]) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+        state = (u8*)&g_Battle.ui_mode;
+        *state += 1;
+        return;
+    }
+    if (pad & g_InputMasks[BATTLE_INPUT_CONFIRM]) {
+        if (func_800A4FD8() & BYTE_MASK) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
+            g_Battle.ui_mode = 5;
+            return;
+        }
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
+    }
+    if (g_PadStates[0].pressed & PADRleft) {
+        if (g_BattleTargetRows[g_BattleTargetCursorCol + D_801485CA].gate_03 != GAME_NONE) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
+            g_Battle.ui_step = 6;
+            g_Battle.ui_mode = 0;
+            return;
+        }
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
+    }
+    cursor_words = (u16*)&g_BattleTargetCursorCol;
+    /* FAKE: hides the constant base from cse so the row word stays 2(a2). */
+    FAKE_OPAQUE(cursor_words);
+    cursor_col   = cursor_words[0];
+    cursor_row   = cursor_words[1];
+    cursor_total = cursor_col + cursor_row;
+
+    if (input & PADLup) {
+        if (cursor_col + cursor_row > 0) {
+            if (cursor_col == 0) {
+                cursor_words[1] = cursor_row - 1;
+            }
+            if (cursor_col > 0) {
+                cursor_words[0] = cursor_col - 1;
+            }
+        }
+    } else if (input & PADL1) {
+        if (cursor_row >= 3) {
+            cursor_words[1] = cursor_row - 3;
+        } else if (cursor_row == 0) {
+            cursor_words[0] = 0;
+        } else {
+            cursor_words[1] = 0;
+        }
+    } else if (input & PADLdown) {
+        if (cursor_col + cursor_row < 5) {
+            if (cursor_col == 2) {
+                cursor_words[1] = cursor_row + 1;
+            }
+            if (cursor_col < 2) {
+                cursor_words[0] = cursor_col + 1;
+            }
+        }
+    } else if (input & PADR1) {
+        if (cursor_row == 3) {
+            cursor_words[0] = 2;
+        } else if (cursor_row + cursor_col + 3 < 4) {
+            cursor_words[1] = cursor_row + 3;
+        } else {
+            cursor_words[1] = 3;
+        }
+    }
+    if (*(s16*)&g_BattleTargetCursorCol + D_801485CA != cursor_total) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
+    }
+}
+
+/* Four-byte battle slot entries: the gate byte at +0x03 skips the entry, the three
+ * slot bytes at +0x00..+0x02 index the D_800B4C7C value table. */
+
+MATCH bool func_800A4FD8(void) {
+    s32 entry_index;
+    u32 sum;
+    u8  slot_01;
+    u8  slot_02;
+
+    entry_index = g_BattleTargetCursorCol + D_801485CA;
+    if (g_BattleTargetRows[entry_index].gate_03 == GAME_NONE) {
+        return 0;
+    }
+    sum     = D_800B4C7C[g_BattleTargetRows[entry_index].slot_00];
+    slot_01 = g_BattleTargetRows[entry_index].slot_01;
+    if (slot_01 != GAME_NONE) {
+        sum += D_800B4C7C[slot_01];
+    }
+    slot_02 = g_BattleTargetRows[entry_index].slot_02;
+    if (slot_02 != GAME_NONE) {
+        sum += D_800B4C7C[slot_02];
+    }
+    return g_Game.members[g_BattleMessageSlot[5]].chr.ap >= (sum & BYTE_MASK);
+}
+
+MATCH void func_800A50B8(void) {
+    u8* counter;
+    u8  count;
+
+    UI_PanelOpenTask(0x15, 5);
+    g_UIPanelTasks[21].pos.vx = 0x142;
+    g_UIPanelTasks[21].mode   = 0;
+    g_UIPanelTasks[21].state  = 0;
+    g_UIPanelTasks[21].pos.vy = 0x3F;
+    counter                   = (u8*)&g_Battle.ui_mode;
+    count                     = *counter;
+    g_BattlePanelMode         = 2;
+    *counter                  = (count + 1);
+}
+
+MATCH void func_800A5120(void) {
+    u8* state;
+
+    if (!(g_UIPanelTasks[18].active & 0x1)) {
+        state            = &g_Battle.selection;
+        g_Battle.ui_step = 2;
+        g_Battle.ui_mode = 0;
+        *state &= 0x7F;
+    }
+}
+
+MATCH void func_800A5164(void) {
+    s32 i;
+    s32 entry_index;
+    u8  value;
+    u8* entry;
+    u8* counter;
+
+    g_Battle.gene_count = 0;
+    i                   = 0;
+    do {
+        entry_index = MEM(s16, (u32)&g_BattleTargetCursorCol) + FIELD(s16, (&g_BattleTargetCursorCol), 0x2u);
+        entry       = (u8*)&g_BattleTargetRows[entry_index];
+        value       = entry[i & BYTE_MASK];
+        if (value != GAME_NONE) {
+            g_Battle.genes[i & BYTE_MASK] = value;
+            g_Battle.gene_count           = g_Battle.gene_count + 1;
+        }
+        i = i + 1;
+    } while ((i & BYTE_MASK) < 3U);
+
+    Battle_SetGeneCount();
+    g_BattlePanelMode = 2;
+    BATTLE_ACTIVE_MEMBER->u.turn.action_flags.volatile_value |= BATTLER_ACTION_ABILITY_ALT_POSE;
+    counter  = (u8*)&g_Battle.ui_mode;
+    *counter = *counter + 1;
+}
+
+MATCH void func_800A5244(void) {
+    volatile u8* latch;
+
+    latch = &g_UIPanelTasks[18].active;
+    if (!(*latch & 0x1)) {
+        Battle_OpenChoicePanel();
+        g_UIPanelTasks[17].active        = 0;
+        *latch                           = 0;
+        g_BattleChoicePanel.items.active = 0;
+        g_UIPanelTasks[19].active        = 0;
+        EMI_ArchiveLoad(EMI_SLOT_BATL_RE2);
+        g_Battle.ui_step = 4;
+        g_Battle.ui_mode = 3;
+    }
+}
+
+MATCH void func_800A52C4(void) {
+    D_800B4D00[g_Battle.ui_mode]();
+}
+
+/* Sets g_UIPanelTasks[17].state to 2, g_BattleMessageState to 1 and increments g_Battle.ui_mode. */
+MATCH void func_800A5300(void) {
+    u8* counter;
+    u8  value;
+
+    counter                  = (u8*)&g_Battle.ui_mode;
+    g_UIPanelTasks[17].state = 2;
+    value                    = *counter;
+    g_BattleMessageState     = 1;
+    *counter                 = value + 1;
+}
+
+/* The Accession gene grid and the most genes one transformation combines. */
+#define GENE_GRID_ROWS         3
+#define GENE_GRID_COLUMNS      6
+#define GENE_PICK_MAX          3
+
+/* Text ids: gene names, gene help lines, the confirm row's help lines and the blank text. */
+#define GENE_NAME_TEXT         0x4172
+#define GENE_HELP_TEXT         0x45
+#define GENE_HELP_CONFIRM_TEXT 0x57
+#define GENE_HELP_PICK_TEXT    0x58
+#define BLANK_TEXT             0x4000
+
+/* The Accession gene picker: moves the cursor over the gene grid, adds or removes up to GENE_PICK_MAX genes and
+ * confirms when the party member has the AP. */
+MATCH void func_800A5330(void) {
+    u8  row;
+    u8  col;
+    u8  gene_row;
+    u8* cell;
+    u8* grid;
+    u8  gene;
+    s32 text_id;
+    s32 buttons;
+
+    row = g_Battle.cursor.gene.row;
+    if (row != GAME_NONE) {
+        col = g_Battle.cursor.gene.column;
+        if (D_800B7070[row][col] != 0) {
+            Battle_SetSlotEvent(0, 1, 1, 0, GAME_NONE, UI_MessageGetText((u16)(col + (row * GENE_GRID_COLUMNS + GENE_NAME_TEXT))));
+        } else {
+            Battle_SetSlotEvent(0, 1, 1, 0, GAME_NONE, UI_MessageGetText(BLANK_TEXT));
+        }
+    } else {
+        Battle_SetSlotEvent(0, 1, 1, 0, GAME_NONE, UI_MessageGetText(BLANK_TEXT));
+    }
+
+    if (g_PadStates[0].pressed & g_InputMasks[BATTLE_INPUT_CANCEL]) {
+        if (g_Battle.gene_count != 0) {
+            g_Battle.gene_count--;
+            gene                                                           = g_Battle.genes[g_Battle.gene_count];
+            D_800B7070[gene / GENE_GRID_COLUMNS][gene % GENE_GRID_COLUMNS] = 1;
+            Battle_SetGeneCount();
+        } else {
+            g_UIPanelTasks[17].state = 1;
+            g_BattleMessageState     = 2;
+            g_Battle.ui_step         = 2;
+            g_Battle.ui_mode         = 0;
+            g_Battle.selection &= 0x7F;
+        }
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+        return;
+    }
+
+    if (g_PadStates[0].pressed & g_InputMasks[BATTLE_INPUT_CONFIRM]) {
+        if (g_Battle.cursor.gene.row != GAME_NONE) {
+            grid = D_800B7070[0];
+            cell = grid + g_Battle.cursor.gene.row * GENE_GRID_COLUMNS + g_Battle.cursor.gene.column;
+            if (*cell == 0) {
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
+                return;
+            }
+            if (g_Battle.gene_count < GENE_PICK_MAX) {
+                *cell                               = 0;
+                g_Battle.genes[g_Battle.gene_count] = g_Battle.cursor.gene.row * GENE_GRID_COLUMNS + g_Battle.cursor.gene.column;
+                g_Battle.gene_count++;
+                Battle_SetGeneCount();
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
+                if (g_Battle.gene_count == GENE_PICK_MAX) {
+                    g_Battle.cursor.gene.row = GAME_NONE;
+                }
+            } else {
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+            }
+        } else if (g_Battle.gene_count != 0 && BATTLE_ACTIVE_MEMBER->chr.ap >= D_801463B8[0]) {
+            g_Battle.ui_mode += 1;
+            return;
+        } else {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
+        }
+    }
+
+    if ((s8)g_Battle.cursor.gene.row == -1) {
+        if (g_Battle.gene_count != 0) {
+            text_id = GENE_HELP_CONFIRM_TEXT;
+        } else {
+            text_id = GENE_HELP_PICK_TEXT;
+        }
+    } else {
+        gene_row = g_Battle.cursor.gene.row;
+        col      = g_Battle.cursor.gene.column;
+        if (D_800B7070[gene_row][col] != 0) {
+            text_id = gene_row * GENE_GRID_COLUMNS + GENE_HELP_TEXT;
+            text_id += (s16)col;
+        } else {
+            text_id = BLANK_TEXT;
+        }
+    }
+    g_BattleMessages[((D_801EC328 - 1) & 0xF)].text = UI_MessageGetText(text_id);
+
+    buttons = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
+    if ((buttons & PADLup) && (s8)g_Battle.cursor.gene.row >= 0) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
+        g_Battle.cursor.gene.row--;
+    }
+    if ((buttons & PADLdown) && (s8)g_Battle.cursor.gene.row < GENE_GRID_ROWS - 1) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
+        g_Battle.cursor.gene.row++;
+    }
+    if ((s8)g_Battle.cursor.gene.row != -1) {
+        if ((buttons & PADLright) && g_Battle.cursor.gene.column < GENE_GRID_COLUMNS - 1) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
+            g_Battle.cursor.gene.column++;
+        }
+        if ((buttons & PADLleft) && g_Battle.cursor.gene.column != 0) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
+            g_Battle.cursor.gene.column--;
+        }
+    }
+}
+
+/* func_800A581C */
+MATCH void Battle_StartAbilityPose(void) {
+    u8* counter;
+
+    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
+    g_UIPanelTasks[21].state = 2;
+    BATTLE_ACTIVE_MEMBER->u.turn.action_flags.volatile_value |= BATTLER_ACTION_ABILITY_ALT_POSE;
+    counter  = (u8*)&g_Battle.ui_mode;
+    *counter = *counter + 1;
+}
+
+MATCH void func_800A5874(void) {
+    u8*          latch;
+    volatile u8* counter;
+
+    latch = &g_UIPanelTasks[21].active;
+    if ((*latch & 0x1) == 0) {
+        Battle_OpenChoicePanel();
+        g_UIPanelTasks[17].active        = 0;
+        *latch                           = 0;
+        g_BattleChoicePanel.items.active = 0;
+        g_UIPanelTasks[19].active        = 0;
+        EMI_ArchiveLoad(EMI_SLOT_BATL_RE2);
+        counter  = &g_Battle.ui_mode;
+        *counter = *counter + 1;
+    }
+}
+
+MATCH void func_800A58F4(void) {
+    if (EMI_IsReady() != 0) {
+        GFX_PaletteCopy(27);
+        g_GfxPalettePending                                    = 1;
+        g_Battle.selection_latch                               = 0;
+        g_BattleActorTurn->command.type                        = BATTLE_COMMAND_ABILITY;
+        g_BattleMessageSlot[1]                                 = 2;
+        g_Battle.command_count                                 = g_Battle.command_count + 1;
+        g_BattleMessages[((D_801EC328 - 1) & 0xF)].record_type = 1;
+        g_Battle.phase.step                                    = 1;
+        g_Battle.phase.sub_step                                = 0;
+        g_Battle.ui_step                                       = 0;
+        g_Battle.ui_mode                                       = 0;
+    }
+}
+
+MATCH void func_800A59AC(void) {
+    D_800B4D14[g_Battle.ui_mode]();
+}
+
+/* Sets g_UIPanelTasks[21].state to 2, g_UIPanelTasks[21].unk_0A to 1 and increments g_Battle.ui_mode. */
+MATCH void func_800A59E8(void) {
+    u8* counter = (u8*)&g_Battle.ui_mode;
+    u8  value;
+
+    g_UIPanelTasks[21].state  = 2;
+    value                     = *counter;
+    g_UIPanelTasks[21].unk_0A = 1;
+    *counter                  = value + 1;
+}
+
+MATCH void func_800A5A18(void) {
+    u8*          flag;
+    /* The state byte is accessed through a volatile view: retail orders the
+     * counter load before this RMW and this store before the counter store. */
+    volatile u8* state;
+    u8           count;
+
+    flag = &g_UIPanelTasks[21].active;
+    if ((*flag & 0x1) == 0) {
+        *flag = 0;
+        UI_PanelOpenTask(0x13, 5);
+        g_UIPanelTasks[19].mode                         = 3;
+        g_UIPanelTasks[19].pos.vx                       = 0x15B;
+        g_UIPanelTasks[19].state                        = 0;
+        g_UIPanelTasks[19].pos.vy                       = 0x3F;
+        g_UIPanelTasks[19].u.battle.cursor              = 0;
+        g_UIPanelTasks[19].u.battle.row_base            = 0;
+        g_BattleMessages[((D_801EC328 - 1) & 0xF)].text = UI_MessageGetText(0x63);
+        count                                           = g_BattleUIState + 1;
+        state                                           = &g_Battle.selection;
+        *state |= 0x80;
+        g_BattleUIState = count;
+    }
+}
+
+/* The two cursor halfwords at D_801485EC and D_801485EE: the row within the page, then the page. */
+typedef struct BattleMenuCursor {
+    u16 index;
+    u16 page;
+} BattleMenuCursor;
+
+/* Battle menu cursor bounds: the index runs over the three rows of a page and the page over ten pages of three rows;
+ * the target's own header declares none of them under these names. */
+#define CURSOR_INDEX_MAX 2
+#define CURSOR_PAGE_MAX  9
+#define CURSOR_PAGE_STEP 3
+#define CURSOR_TOTAL_MAX 10
+
+MATCH void func_800A5AE4(void) {
+    s16 cursor_index;
+    s16 cursor_page;
+    u16 cursor_sum;
+    /* FAKE: cursor base pinned to a2 so the page word loads as 2(a2); pure C folds it into the constant address
+     * D_801485EE (72.73%). */
+    FAKE_REG(BattleMenuCursor*, cursor, "a2");
+    u16* pad_state;
+    u16  pad_bits;
+    s32  input;
+    u8*  cue_counter;
+
+    if (*(s16*)&g_UIPanelTasks[19].pos.vx != 0x5B) {
+        return;
+    }
+
+    pad_state = &g_PadStates[0].pressed;
+    input     = INPUT_REPEATED(*pad_state, (PADLup | PADLdown | PADL1 | PADR1));
+    pad_bits  = *pad_state;
+
+    if (pad_bits & g_InputMasks[BATTLE_INPUT_CANCEL]) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+        cue_counter  = (u8*)&g_Battle.ui_mode;
+        *cue_counter = *cue_counter + 1;
+        return;
+    }
+    if (pad_bits & g_InputMasks[BATTLE_INPUT_CONFIRM]) {
+        if (func_800A5D00() & BYTE_MASK) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
+            g_Battle.ui_mode = 5;
+            return;
+        }
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
+    }
+
+    cursor = (BattleMenuCursor*)&D_801485EC;
+    /* FAKE: hides the constant base from cse; with the pin it keeps 2(a2) (pure-C best 72.73%). */
+    FAKE_OPAQUE(cursor);
+    cursor_index = cursor->index;
+    cursor_page  = cursor->page;
+    cursor_sum   = cursor_index + cursor_page;
+    if (input & PADLup) {
+        if (cursor_index + cursor_page > 0) {
+            if (cursor_index == 0) {
+                cursor->page = cursor_page - 1;
+            }
+            if (cursor_index > 0) {
+                cursor->index = cursor_index - 1;
+            }
+        }
+    } else if (input & PADL1) {
+        if (cursor_page >= CURSOR_PAGE_STEP) {
+            cursor->page = cursor_page - CURSOR_PAGE_STEP;
+        } else if (cursor_page == 0) {
+            cursor->index = 0;
+        } else {
+            cursor->page = 0;
+        }
+    } else if (input & PADLdown) {
+        if (cursor_index + cursor_page < CURSOR_TOTAL_MAX + 1) {
+            if (cursor_index == CURSOR_INDEX_MAX) {
+                cursor->page = cursor_page + 1;
+            }
+            if (cursor_index < CURSOR_INDEX_MAX) {
+                cursor->index = cursor_index + 1;
+            }
+        }
+    } else if (input & PADR1) {
+        if (cursor_page == CURSOR_PAGE_MAX) {
+            cursor->index = CURSOR_INDEX_MAX;
+        } else if (cursor_page + cursor_index + CURSOR_PAGE_STEP < CURSOR_TOTAL_MAX) {
+            cursor->page = cursor_page + CURSOR_PAGE_STEP;
+        } else {
+            cursor->page = CURSOR_PAGE_MAX;
+        }
+    }
+    if (*(s16*)&D_801485EC + D_801485EE != cursor_sum) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
+    }
+}
+
+/* Four-byte battle slot entries: the gate byte at +0x03 skips the entry, the three
+ * slot bytes at +0x00..+0x02 index the D_800B4C7C value table. */
+
+MATCH bool func_800A5D00(void) {
+    s32 entry_index;
+    u32 sum;
+    u8  slot_01;
+    u8  slot_02;
+
+    /* battle_15.h types the pair as volatile u16; the signed non-volatile view is
+     * required (a volatile 16-bit load is not emitted as lh). */
+    entry_index = *(s16*)&g_UIPanelTasks[19].u.battle.cursor + *(s16*)&g_UIPanelTasks[19].u.battle.row_base;
+    if (D_80145518[entry_index].gate_03 == GAME_NONE) {
+        return 0;
+    }
+    sum     = D_800B4C7C[D_80145518[entry_index].slot_00];
+    slot_01 = D_80145518[entry_index].slot_01;
+    if (slot_01 != GAME_NONE) {
+        sum += D_800B4C7C[slot_01];
+    }
+    slot_02 = D_80145518[entry_index].slot_02;
+    if (slot_02 != GAME_NONE) {
+        sum += D_800B4C7C[slot_02];
+    }
+    return g_Game.members[g_BattleMessageSlot[5]].chr.ap >= (sum & BYTE_MASK);
+}
+
+MATCH void func_800A5DE0(void) {
+    u8* counter;
+    u8  count;
+
+    UI_PanelOpenTask(0x15, 5);
+    g_UIPanelTasks[21].pos.vx = -190;
+    g_UIPanelTasks[21].pos.vy = 0x3F;
+    g_UIPanelTasks[21].mode   = 0;
+    g_UIPanelTasks[21].state  = 0;
+    g_UIPanelTasks[21].unk_0A = 1;
+    counter                   = (u8*)&g_Battle.ui_mode;
+    count                     = *counter;
+    g_UIPanelTasks[19].state  = 2;
+    *counter                  = (count + 1);
+}
+
+MATCH void func_800A5E54(void) {
+    u8* state;
+
+    if (!(g_UIPanelTasks[19].active & 0x1)) {
+        state            = &g_Battle.selection;
+        g_Battle.ui_step = 2;
+        g_Battle.ui_mode = 0;
+        *state &= 0x7F;
+    }
+}
+
+MATCH void func_800A5E98(void) {
+    s32 i;
+    s32 entry_index;
+    u8  value;
+    u8* entry;
+    u8* counter;
+
+    g_Battle.gene_count = 0;
+    i                   = 0;
+    do {
+        entry_index = *(s16*)&g_UIPanelTasks[19].u.battle.cursor + FIELD(s16, (&g_UIPanelTasks[19].u.battle.cursor), 0x2u);
+        entry       = (u8*)&D_80145518[entry_index];
+        value       = entry[i & BYTE_MASK];
+        if (value != GAME_NONE) {
+            g_Battle.genes[i & BYTE_MASK] = value;
+            g_Battle.gene_count           = g_Battle.gene_count + 1;
+        }
+        i = i + 1;
+    } while ((i & BYTE_MASK) < 3U);
+
+    Battle_SetGeneCount();
+    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
+    g_UIPanelTasks[19].state = 2;
+    BATTLE_ACTIVE_MEMBER->u.turn.action_flags.volatile_value |= BATTLER_ACTION_ABILITY_ALT_POSE;
+    counter  = (u8*)&g_Battle.ui_mode;
+    *counter = *counter + 1;
+}
+
+MATCH void func_800A5F80(void) {
+    if (!(g_UIPanelTasks[18].active & 0x1)) {
+        Battle_OpenChoicePanel();
+        g_UIPanelTasks[17].active        = 0;
+        g_UIPanelTasks[19].active        = 0;
+        g_BattleChoicePanel.items.active = 0;
+        g_UIPanelTasks[19].active        = 0;
+        EMI_ArchiveLoad(EMI_SLOT_BATL_RE2);
+        g_Battle.ui_step = 4;
+        g_Battle.ui_mode = 3;
+    }
+}
+
+MATCH void func_800A5FF0(void) {
+    D_800B4D30[g_Battle.ui_mode]();
+}
+
+MATCH void func_800A602C(void) {
+    u8* counter;
+    u8  count;
+
+    g_BattlePanelMode = 3;
+    UI_PanelOpenTask(0x13, 5);
+    g_UIPanelTasks[19].mode              = 4;
+    g_UIPanelTasks[19].state             = 0;
+    g_UIPanelTasks[19].pos.vx            = 0x15B;
+    counter                              = (u8*)&g_Battle.ui_mode;
+    count                                = *counter;
+    g_UIPanelTasks[19].pos.vy            = 0x3F;
+    g_UIPanelTasks[19].u.battle.cursor   = 0;
+    g_UIPanelTasks[19].u.battle.row_base = 0;
+    *counter                             = (count + 1);
+}
+
+/* @increments the global counter at g_Battle.ui_mode if g_UIPanelTasks[19].pos.vx equals 0xA3.
+ */
+MATCH void func_800A60A8(void) {
+    s16*         state;
+    volatile u8* counter;
+
+    state = (s16*)&g_UIPanelTasks[19].pos.vx;
+    if (*state == 0xA3) {
+        counter  = &g_Battle.ui_mode;
+        *counter = *counter + 1;
+    }
+}
+
+MATCH void func_800A60DC(void) {
+    /* FAKE: retail keeps the cursor pair base in a2 for all nine accesses; 76.28% in pure C (cse folds the +2 word
+     * into D_801485EC+2). */
+    FAKE_REG(u16*, cursor_words, "a2");
+    u16* pad_state;
+    s32  input;
+    u16  pad;
+    s16  cursor_col;
+    s16  cursor_row;
+    u16  cursor_total;
+    u8   state;
+    u8*  resource;
+    resource                                        = UI_MessageGetText(0x61);
+    pad_state                                       = &g_PadStates[0].pressed;
+    g_BattleMessages[((D_801EC328 - 1) & 0xF)].text = resource;
+    input                                           = INPUT_REPEATED(*pad_state, (PADLup | PADLdown | PADL1 | PADR1));
+    pad                                             = *pad_state;
+
+    if (pad & g_InputMasks[BATTLE_INPUT_CANCEL]) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+        g_Battle.ui_mode = 5;
+        return;
+    }
+    if (pad & g_InputMasks[BATTLE_INPUT_CONFIRM]) {
+        if ((&D_8014551B)[(*(s16*)&D_801485EC + D_801485EE) * 4] == GAME_NONE) {
+            state = 4;
+        } else {
+            D_801463B4 = 0;
+            state      = 3;
+        }
+        g_Battle.ui_mode = state;
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
+    }
+
+    cursor_words = (u16*)&D_801485EC;
+    /* FAKE: hides the constant base from cse so the row word stays 2(a2), pure-C best 76.28%. */
+    FAKE_OPAQUE(cursor_words);
+    cursor_col   = cursor_words[0];
+    cursor_row   = cursor_words[1];
+    cursor_total = cursor_col + cursor_row;
+
+    if (input & PADLup) {
+        if (cursor_col + cursor_row > 0) {
+            if (cursor_col == 0) {
+                cursor_words[1] = cursor_row - 1;
+            }
+            if (cursor_col > 0) {
+                cursor_words[0] = cursor_col - 1;
+            }
+        }
+    } else if (input & PADL1) {
+        if (cursor_row >= 3) {
+            cursor_words[1] = cursor_row - 3;
+        } else if (cursor_row == 0) {
+            cursor_words[0] = 0;
+        } else {
+            cursor_words[1] = 0;
+        }
+    } else if (input & PADLdown) {
+        if (cursor_col + cursor_row < 11) {
+            if (cursor_col == 2) {
+                cursor_words[1] = cursor_row + 1;
+            }
+            if (cursor_col < 2) {
+                cursor_words[0] = cursor_col + 1;
+            }
+        }
+    } else if (input & PADR1) {
+        if (cursor_row == 9) {
+            cursor_words[0] = 2;
+        } else if (cursor_row + cursor_col + 3 < 0xA) {
+            cursor_words[1] = cursor_row + 3;
+        } else {
+            cursor_words[1] = 9;
+        }
+    }
+
+    if (*(s16*)&D_801485EC + D_801485EE != cursor_total) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
+    }
+}
+
+MATCH void func_800A632C(void) {
+    s32           decoded;
+    u16           pad;
+    u8*           value;
+    volatile u16* pad_state;
+    u8*           page_counter;
+    u16*          effect_flag;
+
+    value                                           = UI_MessageGetText(0x62);
+    g_BattleMessages[((D_801EC328 - 1) & 0xF)].text = value;
+    pad_state                                       = &g_PadStates[0].pressed;
+    decoded                                         = INPUT_REPEATED(*pad_state, (PADLright | PADLleft));
+    pad                                             = *pad_state;
+    if ((pad & g_InputMasks[BATTLE_INPUT_CANCEL]) != 0) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+        page_counter = (u8*)&g_Battle.ui_mode;
+        *page_counter -= 1;
+        return;
+    }
+    if ((pad & g_InputMasks[BATTLE_INPUT_CONFIRM]) != 0) {
+        if (D_801463B4 == 0) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
+            g_BattleUIState += 1;
+        } else {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+            g_BattleUIState -= 1;
+        }
+        return;
+    }
+    if (decoded & (PADLright | PADLleft)) {
+        effect_flag = &D_801463B4;
+        *effect_flag ^= 1;
+    }
+    /* Retail passes the unmasked 32-bit cursor expression; the shared u16
+     * prototype would add a truncation the original does not have. */
+    ((void (*)(s32, s32, s32))UI_CursorDraw)((D_801463B4 * 0x22) + 0xD5, 0x18, 0);
+}
+
+/* Four-byte battle slot rows: the gate byte at +0x03 skips the row, the three
+ * slot bytes at +0x00..+0x02 index the D_800B4C7C value table. */
+
+MATCH void func_800A6488(void) {
+    u8* counter = (u8*)&g_Battle.ui_mode;
+
+    D_80145518[*(s16*)&D_801485EC + D_801485EE].slot_00 = g_BattleTargetRows[g_BattleTargetCursorCol + D_801485CA].slot_00;
+    D_80145518[*(s16*)&D_801485EC + D_801485EE].slot_01 = g_BattleTargetRows[g_BattleTargetCursorCol + D_801485CA].slot_01;
+    D_80145518[*(s16*)&D_801485EC + D_801485EE].slot_02 = g_BattleTargetRows[g_BattleTargetCursorCol + D_801485CA].slot_02;
+    D_80145518[*(s16*)&D_801485EC + D_801485EE].gate_03 = g_BattleTargetRows[g_BattleTargetCursorCol + D_801485CA].gate_03;
+    *counter                                            = *counter + 1;
+}
+
+MATCH void func_800A65BC(void) {
+    /* FAKE: retail keeps the cursor pair base in a2 for every access; cse folds the +2 word into
+     * g_BattleTargetCursorCol+2. */
+    FAKE_REG(u16*, cursor_words, "a2");
+    s16  cursor_col;
+    s16  cursor_row;
+    u16  cursor_total;
+    s32  input;
+    u16  pad;
+    u16* pad_state;
+    u8*  state;
+
+    g_BattleMessages[((D_801EC328 - 1) & 0xF)].text = UI_MessageGetText(0x60);
+    pad_state                                       = &g_PadStates[0].pressed;
+    input                                           = INPUT_REPEATED(*pad_state, (PADLup | PADLdown | PADL1 | PADR1));
+    pad                                             = *pad_state;
+    if (pad & g_InputMasks[BATTLE_INPUT_CANCEL]) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+        state = (u8*)&g_Battle.ui_mode;
+        *state += 1;
+        return;
+    }
+    if (pad & (g_InputMasks[BATTLE_INPUT_CONFIRM] | PADRup)) {
+        if (g_BattleTargetRows[g_BattleTargetCursorCol + D_801485CA].gate_03 == GAME_NONE) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
+        } else {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
+            g_Battle.ui_mode = 2;
+            return;
+        }
+    }
+    if (g_PadStates[0].pressed & PADRup) {
+        if (g_BattleTargetRows[g_BattleTargetCursorCol + D_801485CA].gate_03 != GAME_NONE) {
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
+            g_Battle.ui_mode = 2;
+            return;
+        }
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
+    }
+    cursor_words = (u16*)&g_BattleTargetCursorCol;
+    /* FAKE: hides the constant base from cse so the row word stays 2(a2). */
+    FAKE_OPAQUE(cursor_words);
+    cursor_col   = cursor_words[0];
+    cursor_row   = cursor_words[1];
+    cursor_total = cursor_col + cursor_row;
+
+    if (input & PADLup) {
+        if (cursor_col + cursor_row > 0) {
+            if (cursor_col == 0) {
+                cursor_words[1] = cursor_row - 1;
+            }
+            if (cursor_col > 0) {
+                cursor_words[0] = cursor_col - 1;
+            }
+        }
+    } else if (input & PADL1) {
+        if (cursor_row >= 3) {
+            cursor_words[1] = cursor_row - 3;
+        } else if (cursor_row == 0) {
+            cursor_words[0] = 0;
+        } else {
+            cursor_words[1] = 0;
+        }
+    } else if (input & PADLdown) {
+        if (cursor_col + cursor_row < 5) {
+            if (cursor_col == 2) {
+                cursor_words[1] = cursor_row + 1;
+            }
+            if (cursor_col < 2) {
+                cursor_words[0] = cursor_col + 1;
+            }
+        }
+    } else if (input & PADR1) {
+        if (cursor_row == 3) {
+            cursor_words[0] = 2;
+        } else if (cursor_row + cursor_col + 3 < 4) {
+            cursor_words[1] = cursor_row + 3;
+        } else {
+            cursor_words[1] = 3;
+        }
+    }
+
+    if (*(s16*)&g_BattleTargetCursorCol + D_801485CA != cursor_total) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
+    }
+}
+
+/* Sets g_BattlePanelMode to 4, g_UIPanelTasks[19].state to 2, g_Battle.ui_step to 3 and g_Battle.ui_mode to 2. */
+MATCH void func_800A6870(void) {
+    g_BattlePanelMode        = 4;
+    g_UIPanelTasks[19].state = 2;
+    g_Battle.ui_step         = 3;
+    g_Battle.ui_mode         = 2;
+}
+
+MATCH void func_800A68A4(void) {
+    volatile u8* battler;
+    u8           i;
+    u8           slot;
+    u8           index;
+    u32          flags;
+
+    i = 0;
+    {
+        /* The loop's pointer must die before the first call, or the address is
+         * held in s1 from entry. */
+        volatile u8* loop_battler = &g_Battle.active_battler;
+        for (; i < 8; i++) {
+            g_Game.members[*loop_battler].status.unk_12C[i] = 0;
+        }
+    }
+    battler = &g_Battle.active_battler;
+    g_Game.members[*battler].u.turn.damage_flags.volatile_value &= ~(BATTLER_DAMAGE_REPRISAL | BATTLER_DAMAGE_IMMUNE);
+    g_Game.members[*battler].u.turn.action_flags.volatile_value &= ~(BATTLER_ACTION_ALWAYS_HITS | BATTLER_ACTION_DAMAGE_HALVED | BATTLER_ACTION_HOLY_RESIST_ZERO | BATTLER_ACTION_SELECTION_BONUS |
+                                                                     BATTLER_ACTION_FIRE_RESIST_ZERO | BATTLER_ACTION_CHARGING | BATTLER_ACTION_SELECTED);
+    Battle_RescaleStats(*battler);
+    index                                                    = *battler;
+    flags                                                    = g_Game.members[index].u.turn.action_flags.volatile_value;
+    D_800B6F58                                               = 0;
+    D_800B6F5C                                               = 0;
+    g_Game.members[index].u.turn.action_flags.volatile_value = flags | BATTLER_ACTION_DRAGON_FORM;
+    slot                                                     = func_800A6C2C();
+    if (slot != GAME_NONE) {
+        func_800A7C14(slot);
+        D_800B6F58 = slot + 4;
+        if ((u8)(slot + 4) == DRAGON_FORM_BERSERK_KAISER) {
+            g_Game.members[*battler].u.turn.action_flags.value |= BATTLER_ACTION_DRAGON_FORM_BERSERK;
+        }
+        if (D_800B6F58 == DRAGON_FORM_FAILURE_KAISER) {
+            g_Game.members[*battler].u.turn.action_flags.value |= BATTLER_ACTION_DRAGON_FORM_CONTROLLED;
+        }
+        if (D_800B6F58 == DRAGON_FORM_TRUE_KAISER) {
+            g_Game.members[*battler].u.turn.action_flags.value |= BATTLER_ACTION_DRAGON_FORM_CONTROLLED;
+        }
+    } else {
+        func_800A6E14(0xFF);
+    }
+    i = 5;
+    for (; i != 0; i--) {
+        g_BattleTargetRows[i].slot_00 = g_BattleTargetRows[i - 1].slot_00;
+        g_BattleTargetRows[i].slot_01 = g_BattleTargetRows[i - 1].slot_01;
+        g_BattleTargetRows[i].slot_02 = g_BattleTargetRows[i - 1].slot_02;
+        g_BattleTargetRows[i].gate_03 = g_BattleTargetRows[i - 1].gate_03;
+    }
+    for (i = 0; i < g_Battle.gene_count; i++) {
+        FIELD(u8, &g_BattleTargetRows, i) = g_Battle.genes[i];
+    }
+    for (; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
+        FIELD(u8, &g_BattleTargetRows, i) = 0xFF;
+    }
+    g_BattleTargetRows[0].gate_03 = (D_800B6F5C << 5) + (D_800B6F58 & 0x1F);
+    g_Battle.dragon_form          = D_800B6F58;
+    g_Battle.unk_D6[3]            = D_800B6F5C;
+    Battle_RescaleStats(g_Battle.active_battler);
+}
+
+/* picks the dragon form row whose three gene slots are all free:
+ * func_800A6CF8 reports a slot as free while its gene is the 0xFF wildcard or
+ * already one of the party's, and the first row that passes every slot copies
+ * D_800B4D4C's companion gene into BATTLE_DRAGON_COMPANION and returns the row.
+ * Row 6 asks func_800A6D84 for the battle formation first and returns its
+ * pick when it has one; 0xFF means no row qualified.
+ */
+MATCH u8 func_800A6C2C(void) {
+    u8 row;
+    u8 slot;
+    u8 pick;
+
+    for (row = 0; row < COMBATANT_COUNT; row++) {
+        if (row == 6) {
+            pick = func_800A6D84() & BYTE_MASK;
+            if (pick != 0) {
+                return pick;
+            }
+            row++;
+        }
+        for (slot = 0; slot < BATTLE_PARTY_CHARACTERS_COUNT; slot++) {
+            if ((func_800A6CF8(row, slot) & BYTE_MASK) == 0) {
+                break;
+            }
+        }
+        if (slot == 3) {
+            D_800B6F5C = D_800B4D4C[row];
+            return row;
+        }
+    }
+    return 0xFF;
+}
+
+MATCH bool func_800A6CF8(u8 selection_id, u8 column_index) {
+    u8 value;
+    u8 count;
+    u8 index;
+
+    value = D_800B4D58[selection_id][column_index];
+    if (value == GAME_NONE) {
+        return 1;
+    }
+    count = g_Battle.gene_count;
+    index = 0;
+    if (count != 0) {
+        do {
+            if (g_Battle.genes[index] == value) {
+                return 1;
+            }
+            index++;
+        } while (index < count);
+    }
+    return 0;
+}
+
+MATCH u8 func_800A6D84(void) {
+    u8 index;
+
+    for (index = 0; index < g_Battle.gene_count; index++) {
+        if ((g_Battle.genes[index] == GENE_FUSION) && (g_Battle.living_party_count == 3)) {
+            return func_800A805C();
+        }
+    }
+    return 0;
+}
+
+s8   func_800A7648(s8 index);
+void func_800A7694(s8 affinity_0, s8 affinity_1, s8 affinity_2, s8 affinity_3, s8 affinity_4);
+void func_800A78B8(void);
+
+/* Rebuilds the dragon-form affinities from the queued genes and rescales the active member's stats. */
+MATCH void func_800A6E14(u8 value) {
+    Character* chr;
+    Character* character;
+    s16        percent;
+    s16        stat;
+    u8         i;
+    u8         j;
+
+    for (i = 0; i < g_Battle.party_count; i++) {
+        s_BattleBattlerTemplates[i] = g_Game.members[i];
+    }
+
+    chr       = &g_Game.members[g_Battle.active_battler].chr;
+    character = &g_Characters[g_Game.members[g_Battle.active_battler].character_index];
+
+    for (i = 0; i < 14; i++) {
+        D_800B6F60[i] = 0;
+    }
+    for (i = 0; i < g_Battle.gene_count; i++) {
+        if (g_Battle.genes[i] == 10 || g_Battle.genes[i] == 11 || g_Battle.genes[i] == 12) {
+            continue;
+        }
+        for (j = 0; j < 14; j++) {
+            D_800B6F60[j] += D_800B4D7C[g_Battle.genes[i]][j];
+        }
+    }
+    for (i = 0; i < g_Battle.gene_count; i++) {
+        if (g_Battle.genes[i] == 11) {
+            for (j = 0; j < 10; j++) {
+                D_800B6F60[j] *= -1;
+            }
+        }
+    }
+    for (i = 0; i < g_Battle.gene_count; i++) {
+        if (g_Battle.genes[i] == 10) {
+            for (j = 0; j < 14; j++) {
+                D_800B6F60[j] *= 2;
+            }
+        }
+    }
+    for (i = 0; i < g_Battle.gene_count; i++) {
+        if (g_Battle.genes[i] == 12) {
+            for (j = 0; j < 14; j++) {
+                if (D_800B6F60[j] == 0) {
+                    if (RANDOM_MOD(10) == 0) {
+                        if RANDOM_MASK (1) {
+                            D_800B6F60[j]++;
+                        } else {
+                            D_800B6F60[j]--;
+                        }
+                    }
+                } else if RANDOM_MASK (1) {
+                    if RANDOM_MASK (1) {
+                        D_800B6F60[j]++;
+                    } else {
+                        D_800B6F60[j]--;
+                    }
+                }
+            }
+        }
+    }
+
+    D_800B6F58 = 0;
+    if (D_800B6F60[13] > 0) {
+        D_800B6F58 = 3;
+    } else if (D_800B6F60[11] > 0) {
+        D_800B6F58 = 2;
+    } else if (D_800B6F60[10] >= 2) {
+        D_800B6F58 = 1;
+    }
+
+    percent = D_800B4E78[D_800B6F58][0] + func_800A7648(D_800B6F60[5]);
+    if (percent > 0) {
+        D_801EBEF0.max_hp = func_801DE0F8(character->base.max_hp, percent * 10);
+    } else {
+        D_801EBEF0.max_hp = 1;
+    }
+    stat              = D_801EBEF0.max_hp - ((D_801EBEF0.max_hp * character->fatigue + 5) / 10);
+    chr->base.max_hp  = stat;
+    chr->stats.max_hp = stat;
+    chr->hp           = stat;
+
+    D_801EBEF0.power = chr->base.power;
+    percent          = D_800B4E78[D_800B6F58][1] + func_800A7648(D_800B6F60[6]);
+    if (percent > 0) {
+        stat = Battle_ScaleStat(chr->base.power, percent * 10);
+    } else {
+        stat = 0;
+    }
+    D_801EBEF0.power = stat - D_801EBEF0.power;
+    chr->base.power  = stat;
+    chr->stats.power = stat;
+
+    D_801EBEF0.defense = chr->base.defense;
+    percent            = D_800B4E78[D_800B6F58][2] + func_800A7648(D_800B6F60[7]);
+    if (percent > 0) {
+        stat = Battle_ScaleStat(chr->base.defense, percent * 10);
+    } else {
+        stat = 0;
+    }
+    D_801EBEF0.defense = stat - D_801EBEF0.defense;
+    chr->base.defense  = stat;
+    chr->stats.defense = stat;
+
+    D_801EBEF0.agility = chr->base.agility;
+    percent            = D_800B4E78[D_800B6F58][3] + func_800A7648(D_800B6F60[8]);
+    if (percent > 0) {
+        stat = Battle_ScaleStat(chr->base.agility, percent * 10);
+    } else {
+        stat = 0;
+    }
+    D_801EBEF0.agility = stat - D_801EBEF0.agility;
+    chr->base.agility  = stat;
+    chr->stats.agility = stat;
+
+    D_801EBEF0.intelligence = chr->base.intelligence;
+    percent                 = D_800B4E78[D_800B6F58][4] + func_800A7648(D_800B6F60[9]);
+    if (percent > 0) {
+        stat = Battle_ScaleStat(chr->base.intelligence, percent * 10);
+    } else {
+        stat = 0;
+    }
+    D_801EBEF0.intelligence = stat - D_801EBEF0.intelligence;
+    chr->base.intelligence  = stat;
+    chr->stats.intelligence = stat;
+
+    j          = 0;
+    D_800B6F5C = 0;
+    for (i = 0; i < 5; i++) {
+        if (D_800B6F60[i] > 0) {
+            D_800B6F5C = i + 1;
+            j++;
+        }
+    }
+    if (j >= 2) {
+        D_800B6F5C = 6;
+    }
+    func_800A7694(D_800B6F60[0], D_800B6F60[1], D_800B6F60[2], D_800B6F60[3], D_800B6F60[4]);
+    func_800A78B8();
+}
+
+MATCH s8 func_800A7648(s8 index) {
+    index += 2;
+    CLAMP_MIN(index, 0);
+    if (index >= 5) {
+        index = 4;
+    }
+    return D_800B4E8C[index];
+}
+
+/* Gene-step bonus tables (five-byte rows): the sibling of the affinity-level
+ * table in battle/genes.h, indexed by `clamp(step + 2, 0, 4)`. */
+
+MATCH void func_800A7694(s8 affinity_0, s8 affinity_1, s8 affinity_2, s8 affinity_3, s8 affinity_4) {
+    u8* rec;
+
+    rec = g_Game.members[0].chr.name + g_Battle.active_battler * BATTLE_PARTY_STRIDE;
+
+    {
+        s8 index = affinity_0 + 2;
+        u8 value;
+
+        /* FAKE: plain `if`, not CLAMP_MIN: the macro's do/while(0) loop note bars
+         * the scheduler hoist this slot's clamp needs. */
+        if (index < 0) {
+            index = 0;
+        }
+        if (index >= 5) {
+            index = 4;
+        }
+        value      = s_BattleAffinityLevelBonus[index];
+        rec[0x4B]  = value;
+        rec[0x2B]  = value;
+        D_801EBEFA = value;
+    }
+
+    {
+        s8 index = affinity_1 + 2;
+        u8 value;
+
+        if (index < 0) {
+            index = 0;
+        }
+        if (index >= 5) {
+            index = 4;
+        }
+        value      = s_BattleAffinityLevelBonus[index];
+        rec[0x4C]  = value;
+        rec[0x2C]  = value;
+        D_801EBEFB = value;
+    }
+
+    {
+        s8 index = affinity_2 + 2;
+        u8 value;
+
+        if (index < 0) {
+            index = 0;
+        }
+        if (index >= 5) {
+            index = 4;
+        }
+        value      = s_BattleAffinityLevelBonus[index];
+        rec[0x4D]  = value;
+        rec[0x2D]  = value;
+        D_801EBEFC = value;
+    }
+
+    {
+        u8 value = 2;
+
+        rec[0x4E]  = value;
+        rec[0x2E]  = value;
+        D_801EBEFD = value;
+        rec[0x4F]  = value;
+        rec[0x2F]  = value;
+        D_801EBEFE = value;
+    }
+
+    {
+        s8 index = affinity_4 + 2;
+        u8 value;
+
+        if (index < 0) {
+            index = 0;
+        }
+        if (index >= 5) {
+            index = 4;
+        }
+        value      = D_800B4E9E[index];
+        rec[0x50]  = value;
+        rec[0x30]  = value;
+        D_801EBEFF = value;
+    }
+
+    {
+        u8 value = 2;
+
+        rec[0x51]  = value;
+        rec[0x31]  = value;
+        D_801EBF00 = value;
+    }
+
+    {
+        s8 index = affinity_3 + 2;
+        u8 value;
+        u8 next;
+
+        if (index < 0) {
+            index = 0;
+        }
+        if (index >= 5) {
+            index = 4;
+        }
+        value      = D_800B4E99[index];
+        rec[0x52]  = value;
+        rec[0x32]  = value;
+        D_801EBF01 = value;
+
+        next       = D_800B4E99[index];
+        rec[0x53]  = next;
+        rec[0x33]  = next;
+        D_801EBF02 = next;
+    }
+}
+
+/* Builds the active battler's queued action list: copies up to three gene bytes, appends the combo ids
+ * enabled by the gene flags, then terminates with 0xD9 and clears the rest. */
+MATCH void func_800A78B8(void) {
+    u8* dst;
+    u8  count;
+    u8  i;
+    u8  value;
+
+    dst   = &g_Game.members[0].chr.name[g_Battle.active_battler * BATTLE_PARTY_STRIDE];
+    count = 0;
+    for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
+        value = D_800B4EA4[D_800B6F58][i];
+        if (value == 0) {
+            break;
+        }
+        FIELD(u8, dst + count, 0x70u) = value;
+        count++;
+    }
+    if (D_800B6F60[0] > 0) {
+        count = Battle_AppendComboIds(0, count);
+        if (D_800B6F69 > 0) {
+            count = Battle_AppendComboIds(5, count);
+        }
+        if (D_800B6F63 > 0) {
+            count = Battle_AppendComboIds(0xE, count);
+        }
+    }
+    if (D_800B6F61 > 0) {
+        count = Battle_AppendComboIds(1, count);
+        if (D_800B6F69 > 0) {
+            count = Battle_AppendComboIds(6, count);
+        }
+    }
+    if (D_800B6F62 > 0) {
+        count = Battle_AppendComboIds(2, count);
+        if (D_800B6F69 > 0) {
+            count = Battle_AppendComboIds(7, count);
+        }
+    }
+    if (D_800B6F63 > 0) {
+        count = Battle_AppendComboIds(3, count);
+        if (D_800B6F69 > 0) {
+            count = Battle_AppendComboIds(8, count);
+        }
+    }
+    if (D_800B6F64 > 0) {
+        count = Battle_AppendComboIds(4, count);
+        if (D_800B6F69 > 0) {
+            count = Battle_AppendComboIds(9, count);
+        }
+    }
+    if (D_800B6F6C > 0) {
+        count = Battle_AppendComboIds(0xC, count);
+    }
+    if (D_800B6F6B > 0) {
+        count = Battle_AppendComboIds(0xB, count);
+    }
+    if (D_800B6F69 > 0) {
+        count = Battle_AppendComboIds(0xD, count);
+    }
+    FIELD(u8, dst + count, 0x70u) = 0xD9;
+    for (count++; count < 10; count++) {
+        FIELD(u8, dst + count, 0x70u) = 0;
+    }
+}
+
+MATCH s32 Battle_AppendComboIds(u8 combination, u8 count) {
+    Character* character;
+    u8         limit;
+    u8         i;
+
+    character = &g_Game.members[g_Battle.active_battler].chr;
+    limit     = count;
+    for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
+        u8 j;
+
+        if (D_800B4EB0[combination][i] == 0) {
+            return limit;
+        }
+        for (j = 0; j < limit; j++) {
+            if (character->abilities.attack[j] == D_800B4EB0[combination][i]) {
+                /* id already listed */
+                goto next;
+            }
+        }
+        if (limit == 9) {
+            return limit;
+        }
+        character->abilities.attack[limit] = D_800B4EB0[combination][i];
+        limit++;
+    next:;
+    }
+    return limit;
+}
+
+/* Rebuilds the stat display template from a dragon-form row and applies it to the active member's live record. */
+MATCH void func_800A7C14(u8 slot) {
+    Character* battler;
+    Character* character;
+    u8         ability;
+    u8         ability_id;
+    u8         index;
+    s16        max_hp;
+
+    for (index = 0; index < g_Battle.party_count; index++) {
+        s_BattleBattlerTemplates[index] = g_Game.members[index];
+    }
+
+    battler   = &g_Game.members[g_Battle.active_battler].chr;
+    character = &g_Characters[g_Game.members[g_Battle.active_battler].character_index];
+
+    D_801EBEF0.max_hp     = func_801DE0F8(character->base.max_hp, D_800B4EE0[slot][0] * 10);
+    max_hp                = D_801EBEF0.max_hp - ((D_801EBEF0.max_hp * character->fatigue + 5) / 10);
+    battler->base.max_hp  = max_hp;
+    battler->stats.max_hp = max_hp;
+    battler->hp           = max_hp;
+
+    D_801EBEF0.power     = battler->base.power;
+    battler->stats.power = battler->base.power = Battle_ScaleStat(battler->base.power, D_800B4EE0[slot][1] * 10);
+    D_801EBEF0.power                           = battler->stats.power - D_801EBEF0.power;
+
+    D_801EBEF0.defense     = battler->base.defense;
+    battler->stats.defense = battler->base.defense = Battle_ScaleStat(battler->base.defense, D_800B4EE0[slot][2] * 10);
+    D_801EBEF0.defense                             = battler->stats.defense - D_801EBEF0.defense;
+
+    D_801EBEF0.agility     = battler->base.agility;
+    battler->stats.agility = battler->base.agility = Battle_ScaleStat(battler->base.agility, D_800B4EE0[slot][3] * 10);
+    D_801EBEF0.agility                             = battler->stats.agility - D_801EBEF0.agility;
+
+    D_801EBEF0.intelligence     = battler->base.intelligence;
+    battler->stats.intelligence = battler->base.intelligence = Battle_ScaleStat(battler->base.intelligence, D_800B4EE0[slot][4] * 10);
+    D_801EBEF0.intelligence                                  = battler->stats.intelligence - D_801EBEF0.intelligence;
+
+    D_801EBEF0.resistances[0] = battler->stats.resistances[0] = battler->base.resistances[0] = D_800B4EE0[slot][5];
+    D_801EBEF0.resistances[1] = battler->stats.resistances[1] = battler->base.resistances[1] = D_800B4EE0[slot][6];
+    D_801EBEF0.resistances[2] = battler->stats.resistances[2] = battler->base.resistances[2] = D_800B4EE0[slot][7];
+    D_801EBEF0.resistances[3] = battler->stats.resistances[3] = battler->base.resistances[3] = D_800B4EE0[slot][8];
+    D_801EBEF0.resistances[4] = battler->stats.resistances[4] = battler->base.resistances[4] = D_800B4EE0[slot][9];
+    D_801EBEF0.resistances[5] = battler->stats.resistances[5] = battler->base.resistances[5] = D_800B4EE0[slot][10];
+    D_801EBEF0.resistances[6] = battler->stats.resistances[6] = battler->base.resistances[6] = D_800B4EE0[slot][11];
+    D_801EBEF0.resistances[7] = battler->stats.resistances[7] = battler->base.resistances[7] = D_800B4EE0[slot][12];
+    D_801EBEF0.resistances[8] = battler->stats.resistances[8] = battler->base.resistances[8] = D_800B4EE0[slot][13];
+
+    for (index = 0, ability = 0; index < 8; index++, ability++) {
+        if (ability == CHARACTER_ABILITY_COUNT - 1) {
+            break;
+        }
+        ability_id = D_800B5008[slot][index];
+        if (ability_id == 0) {
+            break;
+        }
+        battler->abilities.attack[ability] = ability_id;
+    }
+    battler->abilities.attack[ability] = 0xD9;
+    for (ability++; ability < CHARACTER_ABILITY_COUNT; ability++) {
+        battler->abilities.attack[ability] = 0;
+    }
+}
+
+/* sig-kept: the retail caller tests the result as a byte. */
+#define Battle_HasGene ((u8 (*)(u8))Battle_HasGene)
+
+/* picks the battle formation: collects the flag byte of each live,
+ * non-active party slot, then accepts one of the six directional pairs,
+ * retrying once with the pair swapped.
+ */
+MATCH u8 func_800A805C(void) {
+    u8 slots[PARTY_SLOT_COUNT];
+    u8 count; /* collected flag count; the swap below reuses its storage */
+    u8 slot;
+    u8 tries;
+
+    count = 0;
+    slot  = 0;
+    do {
+        if (LOBU(g_Battle.active_battler) != slot) {
+            if (Battle_SlotIsBlocked(slot) == 0) {
+                slots[count] = g_Game.members[slot].chr.character_id;
+                count++;
+            }
+        }
+        slot++;
+    } while (slot < PARTY_SLOT_COUNT);
+
+    tries = 0;
+    for (;;) {
+        switch (slots[0]) {
+            case 1:
+            case 8:
+                if (slots[1] == 2 || slots[1] == 6) {
+                    if (Battle_HasGene(7) != 0) {
+                        D_800B6F5C = 1;
+                        return 0xC;
+                    }
+                    return 0xB;
+                }
+                break;
+            case 2:
+                if ((u8)(slots[1] - 4) < 2) {
+                    return 0;
+                }
+                break;
+            case 4:
+                if (slots[1] == 5 || slots[1] == 8 || slots[1] == 1) {
+                    if (Battle_HasGene(5) != 0) {
+                        D_800B6F5C = 1;
+                        return 0x12;
+                    }
+                    return 0x11;
+                }
+                break;
+            case 5:
+                if (slots[1] == 8 || slots[1] == 1 || slots[1] == 6) {
+                    if (Battle_HasGene(0xD) != 0) {
+                        D_800B6F5C = 1;
+                        return 0x14;
+                    }
+                    return 0x13;
+                }
+                break;
+            case 6:
+                if (slots[1] == 2 || slots[1] == 4) {
+                    if (Battle_HasGene(3) != 0) {
+                        D_800B6F5C = 1;
+                        return 0xE;
+                    }
+                    return 0xD;
+                }
+                break;
+        }
+        /* Rotate the two collected flag bytes; the counter's storage carries
+         * the saved first byte, as the original keeps it in that register. */
+        count    = slots[0];
+        slots[0] = slots[1];
+        slots[1] = count;
+        tries++;
+        if (tries >= 2) {
+            return 0xFF;
+        }
+    }
+}
+
+#undef Battle_HasGene
+
+/* func_800A82A0 */
+MATCH bool Battle_HasGene(u8 selection_id) {
+    u8 count;
+    u8 index;
+
+    count = g_Battle.gene_count;
+    index = 0;
+    if (count != 0) {
+        do {
+            if (g_Battle.genes[index] == selection_id) {
+                return true;
+            }
+            index++;
+        } while (index < count);
+    }
+    return false;
+}
+
+/* func_800A82F8 */
+MATCH void Battle_SetGeneCount(void) {
+    s32 index;
+
+    index         = 0;
+    D_801463B8[0] = 0;
+    if (g_Battle.gene_count != 0) {
+        do {
+            D_801463B8[0] = (D_801463B8[0] + D_800B4C7C[g_Battle.genes[index & BYTE_MASK]]);
+            index++;
+        } while ((u32)(index & BYTE_MASK) < g_Battle.gene_count);
+    }
+}

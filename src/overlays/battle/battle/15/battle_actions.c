@@ -1,0 +1,362 @@
+/* The action queue: queueing and committing a command, the random picks and the action sound. */
+#include "battle_15.h"
+#if BOF3_USE_ASM
+__asm__(".include \"include/match/macro.inc\"\n");
+#endif
+
+/* queues one battler action: allocates a queued slot, points it at
+ *           the local or enemy work record, stores the signed magnitude and
+ *           sets the action state from the target's flag byte.
+ */
+/* func_800AAC88 */
+MATCH void Battle_QueueAction(s16 amount, u8 battler_index) {
+    u8 action_slot;
+    u8 target_flags;
+
+    action_slot = Battle_AllocEffect(0, 1);
+
+    g_BattleEffects[action_slot].unk_0B = 0;
+
+    if (battler_index < 3u) {
+        g_BattleEffects[action_slot].target.party = &g_Game.members[battler_index];
+        target_flags                              = g_Game.members[battler_index].u.turn.target_flags;
+    } else {
+        g_BattleEffects[action_slot].target.enemy = (EnemyBattler*)g_BattleEnemies + battler_index;
+        target_flags                              = ENEMY_COMBATANT(battler_index).turn.target_flags;
+    }
+
+    if (amount < 0) {
+        g_BattleEffects[action_slot].target_index.target_index = ABS(amount);
+        g_BattleEffects[action_slot].unk_27                    = 6u;
+    } else {
+        g_BattleEffects[action_slot].target_index.target_index = amount;
+        g_BattleEffects[action_slot].unk_27                    = 0u;
+    }
+
+    if (!(target_flags & BATTLE_HIT_HP)) {
+        g_BattleEffects[action_slot].unk_07 = 4u;
+        return;
+    }
+    if (!(target_flags & BATTLE_HIT_HP_LANDED)) {
+        if (target_flags & BATTLE_HIT_HP_MAX) {
+            g_BattleEffects[action_slot].unk_27 = 6u;
+            g_BattleEffects[action_slot].unk_07 = 2u;
+            return;
+        }
+    }
+    if (amount != 0) {
+        g_BattleEffects[action_slot].unk_07 = 0u;
+        return;
+    }
+    if (!(target_flags & BATTLE_HIT_HP_LANDED)) {
+        g_BattleEffects[action_slot].unk_07 = 3u;
+        return;
+    }
+    g_BattleEffects[action_slot].unk_07 = 0u;
+}
+
+/* allocates a queued battle-action slot, binds it to a battler,
+ * records the signed target index, and selects the action mode from the
+ * battler's status flags.
+ */
+
+/* func_800AAEBC */
+MATCH void Battle_QueueActionEffect(s16 target_index, u8 battler_index) {
+    u8 action_slot;
+    u8 target_flags;
+
+    action_slot                         = Battle_AllocEffect(0, 1);
+    g_BattleEffects[action_slot].unk_0B = 1u;
+
+    if (BATTLER_IS_PLAYER(battler_index)) {
+        g_BattleEffects[action_slot].target.party = &g_Game.members[battler_index];
+        target_flags                              = g_Game.members[battler_index].u.turn.target_flags;
+    } else {
+        g_BattleEffects[action_slot].target.enemy = (EnemyBattler*)g_BattleEnemies + battler_index;
+        target_flags                              = ENEMY_COMBATANT(battler_index).turn.target_flags;
+    }
+
+    if (target_index < 0) {
+        g_BattleEffects[action_slot].target_index.target_index = ABS(target_index);
+        g_BattleEffects[action_slot].unk_27                    = 1u;
+    } else {
+        g_BattleEffects[action_slot].target_index.target_index = target_index;
+        g_BattleEffects[action_slot].unk_27                    = 2u;
+    }
+
+    if (!(target_flags & BATTLE_HIT_AP)) {
+        g_BattleEffects[action_slot].unk_07 = 4u;
+        return;
+    }
+    if (target_flags & BATTLE_HIT_AP_LANDED) {
+        g_BattleEffects[action_slot].unk_07 = 0u;
+    } else if (target_flags & BATTLE_HIT_AP_MAX) {
+        g_BattleEffects[action_slot].unk_27 = 1u;
+        g_BattleEffects[action_slot].unk_07 = 2u;
+        return;
+    } else {
+        g_BattleEffects[action_slot].unk_07 = 0u;
+    }
+}
+
+#ifdef NON_MATCHING
+/* Commits a party battler's queued command: retargets when the battler cannot act on it, then
+ * fills g_Battle.action_type and g_Battle.target_selector for the action handler. */
+/* func_800AB0B8 */
+NON_MATCHING void Battle_CommitCommand(s32 battler) {
+    BattleTurn* turn;
+    u8          target;
+
+    turn                 = &g_Game.members[(u8)battler].u.turn;
+    g_Battle.action_type = turn->command.type;
+    if ((g_Game.members[(u8)battler].chr.status & STATUS_CONFUSED) || (g_Game.members[(u8)battler].u.turn.action_flags.value & (BATTLER_ACTION_CHARGING | BATTLER_ACTION_DRAGON_FORM_BERSERK)) ||
+        (g_Game.members[(u8)battler].u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM_QUEUED)) {
+        if (func_800A9304((u8)battler) != 0) {
+            if (g_Game.members[(u8)battler].u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM_QUEUED) {
+                goto after_retarget;
+            }
+            if ((rand() & 7) >= 3 && g_Battle.living_party_count != 1) {
+                g_Battle.target_selector = Battle_PickRandomPartySlot((u8)battler);
+            } else {
+                g_Battle.target_selector = Battle_TargetNext((rand() & 7) + 3);
+            }
+        }
+        turn->command.type   = BATTLE_COMMAND_ATTACK;
+        g_Battle.action_type = BATTLE_COMMAND_ATTACK;
+        return;
+    }
+after_retarget:
+    if (turn->action_flags.value & BATTLER_ACTION_DRAGON_FORM_QUEUED) {
+        func_800AB570((u8)battler);
+        return;
+    }
+    if (g_Battle.flags & BATTLE_STATE_COMMAND_ARMED) {
+        func_801DD978();
+        return;
+    }
+    target = turn->command.target;
+    if (target & BATTLE_TARGET_BOTH_SIDES) {
+        g_Battle.target_selector = target;
+        return;
+    }
+    switch (turn->command.type) {
+        case 0:
+        case BATTLE_COMMAND_ATTACK:
+            battler = target;
+            if (Battle_SlotIsBlocked(battler) == 0) {
+                g_Battle.target_selector = battler;
+                return;
+            }
+            func_801DD978();
+            return;
+        case BATTLE_COMMAND_ABILITY:
+            if (Battle_SlotIsBlocked(target) == 0) {
+                break;
+            }
+            if ((u8)func_800AB470((u8)battler) != 0) {
+                break;
+            }
+            if (turn->command.target < BATTLE_PARTY_CHARACTERS_COUNT) {
+                if (g_Abilities[turn->command.id].targeting_flags & ABILITY_TARGET_FLAG_OPPONENT) {
+                    func_801DD978();
+                    return;
+                }
+                if (g_Battle.living_party_count == 1) {
+                    g_Battle.target_selector = battler;
+                    return;
+                }
+                g_Battle.target_selector = Battle_PickRandomPartySlot((u8)battler);
+            } else {
+                g_Battle.target_selector = Battle_TargetNext(turn->command.target);
+            }
+            return;
+        case BATTLE_COMMAND_ITEM:
+            if (Battle_SlotIsBlocked(target) == 0) {
+                break;
+            }
+            if ((u8)func_800AB4BC((u8)battler) != 0) {
+                break;
+            }
+            if (turn->command.target < BATTLE_PARTY_CHARACTERS_COUNT) {
+                if (Item_GetFlags(turn->command.id >> 8, turn->command.id & 0xFF) & ITEM_SHOW_NAME) {
+                    func_801DD978();
+                    return;
+                }
+                if (turn->command.target < BATTLE_PARTY_CHARACTERS_COUNT) {
+                    if (g_Battle.living_party_count != 1) {
+                        g_Battle.target_selector = Battle_PickRandomPartySlot((u8)battler);
+                    } else {
+                        g_Battle.target_selector = battler;
+                    }
+                } else if (g_Battle.living_enemy_count != 1) {
+                    g_Battle.target_selector = func_800AB760(turn->command.target);
+                } else {
+                    g_Battle.target_selector = Battle_TargetNext(turn->command.target);
+                }
+            } else {
+                g_Battle.target_selector = Battle_TargetNext(turn->command.target);
+            }
+            return;
+        default:
+            return;
+    }
+    g_Battle.target_selector = turn->command.target;
+}
+#else
+INCLUDE_ASM(Battle_CommitCommand);
+#endif
+
+MATCH bool func_800AB470(u8 battler_index) {
+    u16 value;
+
+    value = g_Game.members[battler_index].u.turn.command.id;
+    if (value == 0x4C)
+        return 1;
+    if (value == 0x4D)
+        return 1;
+    if (value != 0xB4)
+        return value == 0xB5;
+    return 1;
+}
+
+/* @returns 1 if the value at the type_index row in D_80145FAA equals 0xE or
+ * 0x128.
+ */
+MATCH bool func_800AB4BC(s32 type_index) {
+    u16 value;
+
+    value = g_Game.members[type_index & BYTE_MASK].u.turn.command.id;
+    if (value != 0xE)
+        return value == 0x128;
+    return 1;
+}
+
+/* picks the next frontend cursor id: on a half-or-higher 1-in-8
+ * roll (unless the living-player count is 1) it advances the blocked-entry
+ * list through Battle_PickRandomPartySlot, otherwise it rolls 3..10 through Battle_TargetNext,
+ * then stores the chosen id at g_Battle.target_selector.
+ */
+MATCH void func_800AB4F8(s32 excluded_id) {
+    u8 result;
+
+    if ((RANDOM_MASK(7) >= 4) && (g_Battle.living_party_count != 1)) {
+        result = Battle_PickRandomPartySlot(excluded_id & BYTE_MASK);
+    } else {
+        result = Battle_TargetNext(RANDOM_MASK(7) + 3);
+    }
+    g_Battle.target_selector = result;
+}
+
+MATCH void func_800AB570(s32 battler_index) {
+    u8 index;
+    u8 value;
+    u8 result;
+
+    index = battler_index & BYTE_MASK;
+    value = g_Game.members[index].charge_counter;
+    if ((s8)g_Game.members[index].charge_counter >= 6) {
+        value = 5;
+    }
+    if ((RANDOM_MOD(20)) < (s8)value && g_Battle.living_party_count != 1) {
+        result = Battle_PickRandomPartySlot(index);
+    } else {
+        result = Battle_TargetNext(RANDOM_MASK(7) + 3);
+    }
+    g_Battle.target_selector                  = result;
+    g_Game.members[index].u.turn.command.type = BATTLE_COMMAND_ATTACK;
+    g_Battle.action_type                      = BATTLE_ACTION_ATTACK;
+}
+
+/* func_800AB68C */
+MATCH u8 Battle_PickRandomPartySlot(u8 excluded_slot) {
+    u8  choices[8];
+    u8  count;
+    u8  slot;
+    s32 random_value;
+
+    count = 0u;
+    for (slot = 0u; slot < BATTLE_PARTY_CHARACTERS_COUNT; slot++) {
+        if ((Battle_SlotIsBlocked(slot) == 0u) && (excluded_slot != slot)) {
+            choices[count] = slot;
+            count += 1u;
+        }
+    }
+
+    random_value = rand();
+
+    return choices[random_value % count];
+}
+
+#include "overlays/battle/battle/Battle_PickRandomTarget.h"
+
+/* Cue id table: seven SE ids per battle-event flag bit 7. */
+/* Player cue index tables. */
+/* Enemy cue rows: one 0x118-byte row per enemy slot, cue index at +0. */
+
+/* Queues the current battler's battle SE id from the event flag row.
+ */
+/* func_800AB834 */
+MATCH void Battle_PlayActionSound(void) {
+    u8 row;
+    u8 battler;
+
+    row     = LOBU(g_Battle.flags) >> 7;
+    battler = LOBU(g_Battle.active_battler);
+    if (BATTLER_IS_PLAYER(battler)) {
+        SND_SEPlay(D_800B50EC[LOBU(g_Battle.flags) >> 7][D_801C90ED[g_Game.members[battler].chr.equip.weapon * 0x18]]);
+    } else {
+        /* FAKE: the out-of-range all-ones mask is an identity, but its overflow flag
+         * stops fold from distributing (battler - 3) * 0x118, so the index is
+         * subtracted before the multiply as in retail; found by trying rewrites; pure-C
+         * best 94.55% (slot local), plain spelling 67.27%. */
+        SND_SEPlay(D_800B50EC[row][ENEMY_COMBATANT(battler).unk_F1]);
+    }
+}
+
+/* Queues a battler action record from the local or enemy work entry and copies its target offsets and stage id. */
+MATCH void func_800AB910(void) {
+    PartyMember* work;
+    PartyMember* current;
+    u8           slot;
+    u8           target;
+    s32          panel_index;
+
+    slot                               = Battle_AllocEffect(0, 3);
+    g_BattleEffects[slot].target.party = SELF(PartyMember);
+    target                             = g_Battle.active_battler;
+    if ((u32)target < 3) {
+        if (((BattleTurn*)D_80146390)->damage_flags.value & 2) {
+            g_BattleEffects[slot].unk_07 = 7;
+        } else {
+            g_BattleEffects[slot].unk_07 = g_Weapons[g_Game.members[target].chr.equip.weapon].sound;
+        }
+    } else {
+        if (((BattleTurn*)D_80146390)->damage_flags.value & 2) {
+            g_BattleEffects[slot].unk_07 = 7;
+        } else {
+            g_BattleEffects[slot].unk_07 = ENEMY_COMBATANT(target).unk_F1;
+        }
+    }
+    work = SELF(PartyMember);
+    if ((u32)work->slot < 3) {
+        current                        = g_Game.current;
+        g_BattleEffects[slot].screen_x = work->screen_x.value + (s8)g_BattlePanelOffsets[current->chr.character_id * 8 + work->facing * 2];
+        panel_index                    = work->facing * 2 + current->chr.character_id * 8;
+        g_BattleEffects[slot].screen_y = work->screen_y.value + (s8)g_BattlePanelOffsets[panel_index + 1];
+        g_BattleEffects[slot].depth    = work->depth;
+        g_BattleEffects[slot].unk_08   = g_Game.members[work->slot].facing;
+    } else {
+        g_BattleEffects[slot].screen_x = work->screen_x.value + g_BattleCurrentEnemy->panel_offset_x;
+        g_BattleEffects[slot].screen_y = work->screen_y.value + g_BattleCurrentEnemy->panel_offset_y;
+        g_BattleEffects[slot].depth    = work->depth;
+        g_BattleEffects[slot].unk_08   = ENEMY_COMBATANT(work->slot).unk_08;
+    }
+}
+
+MATCH void func_800ABBA4(void) {
+    if (BATTLE_IS_SCRIPTED()) {
+        Battle_LoadScriptedEncounter();
+        return;
+    }
+    Battle_InitEnemies();
+}

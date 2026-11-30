@@ -1,0 +1,261 @@
+/* The effects on battle actors: hiding, fading, scrolling to a target and the effect battler. */
+#include "battle_15.h"
+
+/* Opens the battle choice panel (panel task 16) on its first entry and its cursor frame (panel task 19). */
+MATCH void func_800A8360(void) {
+    MenuChoicePanel* panel;
+
+    panel               = &g_BattleChoicePanel.items;
+    panel->active       = 1;
+    panel->mode         = 1;
+    panel->panel        = 8;
+    panel->state        = 2;
+    panel->drawn_cursor = 0xFF;
+    panel->pos.vx       = -0xAA;
+    panel->group        = 0;
+    panel->group_first  = 0;
+    panel->group_cursor = 0;
+    panel->unk_09       = 0;
+    panel->message_id   = 0;
+    panel->pos.vy       = 0x3F;
+    panel += 3;
+    panel->active = 0;
+    panel->panel  = 8;
+    panel->mode   = 0;
+}
+
+MATCH void func_800A83F8(void) {
+    Callback handlers[2] = {func_800A8450, func_800A84FC};
+
+    handlers[SELF(Actor)->header.mode]();
+}
+
+MATCH void func_800A8450(void) {
+    volatile u8* selection_index;
+    u8           value;
+
+    selection_index                              = &g_Battle.active_battler;
+    g_Game.members[*selection_index].header.mode = 6u;
+    value                                        = 4u;
+    g_Game.members[*selection_index].header.step = value;
+    g_Game.members[*selection_index].unk_03      = value;
+    g_Game.members[*selection_index].unk_04      = 0u;
+    SELF(PartyMember)->header.mode++;
+}
+
+MATCH void func_800A84FC(void) {
+    if (D_801463C2 == 0) {
+        g_BattleState |= BATTLE_STATE_EFFECT_PLAYING;
+        Effect_Reset();
+    }
+}
+
+MATCH void func_800A8540(void) {
+    D_800B50B0[SELF(PartyMember)->header.mode]();
+    if (SELF(PartyMember)->header.flags != 0) {
+        Area_AddGridActor();
+    }
+}
+
+MATCH void func_800A85A8(void) {
+    PartyMember* work;
+
+    work         = SELF(PartyMember);
+    work->unk_20 = work->pos.z.fixed + 0x04000000;
+    Script_Select((work->facing + 0x38) & BYTE_MASK);
+    SELF(PartyMember)->param.unk_0B = 0x10;
+    SELF(PartyMember)->header.mode++;
+}
+
+MATCH void func_800A8610(void) {
+    if (func_801DEE4C() & BYTE_MASK) {
+        Script_Select((SELF(PartyMember)->facing + 0x3C) & BYTE_MASK);
+        SELF(PartyMember)->header.mode++;
+    }
+}
+
+MATCH void func_800A8678(void) {
+    u8* work;
+    u32 offset;
+    u32 value;
+
+    work = SELF_BYTES;
+    if (FIELD(s32, work, 0x3C) < FIELD(s32, work, 0x20)) {
+        FIELD(s32, work, 0x3C) = FIELD(s32, work, 0x3C) + 0x01000000;
+    } else {
+        if (g_Battle.target_selector >= 3u) {
+            FIELD(s32, work, 0x34) = g_AreaScrollTargetCoordX.fixed + ((s8*)g_BattleScrollDeltas)[g_Battle.scroll_dir * 2];
+            offset                 = g_Battle.scroll_dir * 2;
+        } else {
+            FIELD(u8, work, 0x8) ^= 2u;
+            value                  = g_AreaScrollTargetCoordX.fixed + ((s8*)g_BattleScrollDeltas)[(g_Battle.scroll_dir ^ 0x2) * 2];
+            work                   = SELF_BYTES;
+            FIELD(s32, work, 0x34) = value;
+            offset                 = (g_Battle.scroll_dir ^ 0x2) * 2;
+        }
+        FIELD(s32, work, 0x38) = g_AreaScrollTargetCoordY.fixed + ((s8*)g_BattleScrollDeltas)[offset + 1];
+        Script_Select((SELF(PartyMember)->facing + 0x40) & BYTE_MASK);
+        SELF(PartyMember)->header.mode++;
+    }
+    func_801DEE4C();
+}
+
+/* Copies the battle work record into a queued slot and arms the active actor. */
+MATCH void func_800A87D4(void) {
+    u8*              type;
+    u8*              work;
+    BattleWorkImage* slot;
+    u32              index;
+
+    index = Battle_AllocEffect(0, 18);
+    if ((index & BYTE_MASK) != GAME_NONE) {
+        slot                                            = &g_BattleEffects[index & BYTE_MASK];
+        /* one struct copy (the 16-byte block-move loop), read through the non-volatile cell */
+        *slot                                           = *(BattleWorkImage*)g_BattleWorkCell;
+        g_BattleEffects[index & BYTE_MASK].unk_06       = 0;
+        g_BattleEffects[index & BYTE_MASK].effect_type  = 0x12;
+        g_BattleEffects[index & BYTE_MASK].header.mode  = 0;
+        g_BattleEffects[index & BYTE_MASK].header.step  = 0;
+        g_BattleEffects[index & BYTE_MASK].unk_03       = 0;
+        g_BattleEffects[index & BYTE_MASK].unk_04       = 0;
+        g_BattleEffects[index & BYTE_MASK].header.flags = g_BattleEffects[index & BYTE_MASK].header.flags & 0xBF;
+        work                                            = SELF_BYTES;
+        g_BattleEffects[index & BYTE_MASK].target.bytes = work;
+        g_BattleEffects[index & BYTE_MASK].unk_0B       = work[0xB];
+        work                                            = SELF_BYTES;
+        if (work[0xB] != 0) {
+            work[0xB]--;
+        }
+    }
+    type = &g_Battle.target_selector;
+    if (*type < 3) {
+        Battle_MoveRangeToward((BattleRange*)&g_Game.members[*type], 0x50);
+        if (Battle_IsInRangeDepth((BattleRange*)&g_Game.members[*type], 0x10000) != 0) {
+            Script_Select((SELF(PartyMember)->facing + 0x44) & BYTE_MASK);
+            Battle_MarkDamaged(*type);
+            SELF(PartyMember)->header.mode++;
+        }
+    } else {
+        Battle_MoveRangeToward((BattleRange*)&((volatile EnemyBattler*)g_BattleEnemies)[*type], 0x50);
+        if (Battle_IsInRangeDepth((BattleRange*)&((volatile EnemyBattler*)g_BattleEnemies)[*type], 0x10000) != 0) {
+            Script_Select((SELF(PartyMember)->facing + 0x44) & BYTE_MASK);
+            Battle_MarkDamaged(*type);
+            SELF(PartyMember)->header.mode++;
+        }
+    }
+    func_801DEE4C();
+}
+
+MATCH void func_800A8A28(void) {
+    volatile u8* battler;
+    PartyMember* work;
+    u8           index;
+    s32          delta_x;
+    s32          delta_y;
+    s32          delta_z;
+
+    if ((func_801DEE4C() & BYTE_MASK) != 0) {
+        battler = &g_Battle.active_battler;
+        index   = *battler;
+        work    = SELF(PartyMember);
+        delta_x = g_Game.members[index].pos.x.fixed - work->pos.x.fixed;
+        if (delta_x < 0) {
+            delta_x += 0xF;
+        }
+        work->unk_0C = delta_x >> 4;
+        delta_y      = g_Game.members[*battler].pos.y.fixed - work->pos.y.fixed;
+        if (delta_y < 0) {
+            delta_y += 0xF;
+        }
+        work->unk_10 = delta_y >> 4;
+        work->unk_14 = 0x40;
+        work->unk_20 = -8;
+        delta_z      = g_Game.members[*battler].pos.z.fixed - work->pos.z.fixed;
+        if (delta_z < 0) {
+            delta_z += 0xF;
+        }
+        work->unk_18 = delta_z >> 4;
+        work->header.mode++;
+        func_801DEE4C();
+    }
+}
+
+MATCH void func_800A8B40(void) {
+    PartyMember* work;
+
+    work = SELF(PartyMember);
+    work->pos.x.fixed += work->unk_0C;
+    work->pos.y.fixed += work->unk_10;
+    COORD_INT(work->pos.z) += work->unk_14;
+    work->pos.z.fixed += work->unk_18;
+    work->unk_14 += work->unk_20;
+    if (work->unk_14 == -0x40) {
+        work->header.mode++;
+    }
+    func_801DEE4C();
+}
+
+MATCH void func_800A8BD0(void) {
+    u8*   work;
+    void* saved;
+
+    BATTLE_ACTIVE_PARTY.header.flags &= ~ACTOR_FLAG_HIDDEN;
+    work  = (u8*)g_BattleEffectBattler;
+    saved = SELF(void);
+    SELF_SET(work);
+    Script_Select((((PartyMember*)work)->facing + 4) & BYTE_MASK);
+    SELF_SET(saved);
+    Effect_Reset();
+}
+
+MATCH void func_800A8C60(void) {
+    D_800B50CC[SELF(PartyMember)->header.mode]();
+    if (SELF(PartyMember)->header.flags != 0) {
+        Area_AddGridActor();
+    }
+}
+
+MATCH void func_800A8CC8(void) {
+    Script_Select((SELF(PartyMember)->facing + 0x50) & BYTE_MASK);
+    func_801DEE4C();
+    SELF(PartyMember)->unk_29 = 3;
+    SELF(PartyMember)->unk_09 = 8;
+    SELF(PartyMember)->header.mode++;
+}
+
+/* Battle-readiness helper lifted with target emi/battle/battle/03. */
+/* EXE-side pointer to the shared battle state record. */
+
+MATCH void func_800A8D3C(void) {
+    func_801DEE4C();
+    if (g_BattleEffectBattler->header.mode == 5) {
+        Effect_Reset();
+    }
+}
+
+MATCH void func_800A8D80(void) {
+    D_800B50D4[SELF(PartyMember)->header.mode]();
+    if (SELF(PartyMember)->header.flags != 0) {
+        Area_AddGridActor();
+    }
+}
+
+MATCH void func_800A8DE8(void) {
+    PartyMember* work;
+
+    work = SELF(PartyMember);
+    work->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
+    work         = SELF(PartyMember);
+    work->unk_5C = 3u;
+    work         = SELF(PartyMember);
+    work->unk_5D = -(work->param.unk_0B * 16);
+    work         = SELF(PartyMember);
+    work->unk_5F = -(work->param.unk_0B * 16);
+    work         = SELF(PartyMember);
+    work->unk_5E = -(work->param.unk_0B * 16);
+    work         = SELF(PartyMember);
+    work->unk_09 = 8u;
+    work         = SELF(PartyMember);
+    work->header.mode++;
+    Script_AnimStepOnce();
+}

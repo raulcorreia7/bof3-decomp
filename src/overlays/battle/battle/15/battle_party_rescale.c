@@ -1,0 +1,376 @@
+/* The rescaling of party stats and panels, the learned abilities and the formation stats. */
+#include "battle_15.h"
+
+/* Rescales one battler's stats: player slots defer to the player
+ * stat routine; enemy slots scale their power, defense, agility and intelligence and their
+ * reprisal, critical, evasion and accuracy from the base stats by the stat modifier bytes,
+ * copy the resistances and apply the row's doubling and zeroing flags.
+ */
+/* func_800A9BD8 */
+MATCH void Battle_RescaleStats(u8 slot) {
+    if (slot < BATTLE_PARTY_CHARACTERS_COUNT) {
+        Battle_RescalePanel(&g_Game.members[slot].chr, slot);
+    } else {
+        slot -= BATTLE_PARTY_CHARACTERS_COUNT;
+
+        g_BattleEnemyBattlers[slot].stats.power           = Battle_ScaleStat(g_BattleEnemyBattlers[slot].base.power, (g_BattleEnemyBattlers[slot].stat_multipliers[0] * 2) + 100);
+        g_BattleEnemyBattlers[slot].stats.defense         = Battle_ScaleStat(g_BattleEnemyBattlers[slot].base.defense, (g_BattleEnemyBattlers[slot].stat_multipliers[1] * 2) + 100);
+        g_BattleEnemyBattlers[slot].stats.agility         = Battle_ScaleStat(g_BattleEnemyBattlers[slot].base.agility, (g_BattleEnemyBattlers[slot].stat_multipliers[2] * 2) + 100);
+        g_BattleEnemyBattlers[slot].stats.intelligence    = Battle_ScaleStat(g_BattleEnemyBattlers[slot].base.intelligence, (g_BattleEnemyBattlers[slot].stat_multipliers[3] * 2) + 100);
+        g_BattleEnemyBattlers[slot].stats.reprisal_chance = Battle_ScaleRate(g_BattleEnemyBattlers[slot].base.reprisal_chance, (g_BattleEnemyBattlers[slot].stat_multipliers[4] * 2) + 100);
+        g_BattleEnemyBattlers[slot].stats.critical_chance = Battle_ScaleRate(g_BattleEnemyBattlers[slot].base.critical_chance, (g_BattleEnemyBattlers[slot].stat_multipliers[5] * 2) + 100);
+        g_BattleEnemyBattlers[slot].stats.evasion         = Battle_ScaleRate(g_BattleEnemyBattlers[slot].base.evasion, (g_BattleEnemyBattlers[slot].stat_multipliers[6] * 2) + 100);
+        g_BattleEnemyBattlers[slot].stats.accuracy        = Battle_ScaleRate(g_BattleEnemyBattlers[slot].base.accuracy, (g_BattleEnemyBattlers[slot].stat_multipliers[7] * 2) + 100);
+
+        g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_FIRE]     = g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_FIRE];
+        g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_FROST]    = g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_FROST];
+        g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_ELECTRIC] = g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_ELECTRIC];
+        g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_EARTH]    = g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_EARTH];
+        g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_WIND]     = g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_WIND];
+        g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_HOLY]     = g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_HOLY];
+        g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_PSIONIC]  = g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_PSIONIC];
+        g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_DEATH]    = g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_DEATH];
+
+        if (g_BattleEnemyBattlers[slot].turn.action_flags.value & 0x4000) {
+            g_BattleEnemyBattlers[slot].stats.power = g_BattleEnemyBattlers[slot].stats.power * 3;
+        }
+        if (g_BattleEnemyBattlers[slot].turn.action_flags.value & BATTLER_ACTION_SELECTION_BONUS) {
+            u16 total;
+            u16 bonus;
+
+            total                                     = g_BattleEnemyBattlers[slot].stats.power;
+            bonus                                     = g_BattleEnemyBattlers[slot].stats.defense;
+            g_BattleEnemyBattlers[slot].stats.defense = 0;
+            g_BattleEnemyBattlers[slot].stats.power   = total + bonus;
+        }
+        g_BattleEnemyBattlers[slot].stats.power   = Battle_ScaleStat(g_BattleEnemyBattlers[slot].stats.power, 100);
+        g_BattleEnemyBattlers[slot].stats.defense = Battle_ScaleStat(g_BattleEnemyBattlers[slot].stats.defense, 100);
+    }
+
+    if (g_BattleEnemyBattlers[slot].turn.action_flags.value & BATTLER_ACTION_HOLY_RESIST_ZERO) {
+        g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_HOLY] = 0;
+    }
+    if (g_BattleEnemyBattlers[slot].turn.action_flags.value & BATTLER_ACTION_FIRE_RESIST_ZERO) {
+        g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_FIRE] = 0;
+    }
+}
+
+/* Rescales the active battler's panel values: blends the four stat
+ * quotes and the four element gauges toward their row tables, mirrors the
+ * panel bytes and applies the element and status modifiers.
+ */
+/* func_800A9FC4 */
+MATCH void Battle_RescalePanel(Character* rec, s32 slot) {
+    s32 party_slot;
+    s32 member_offset;
+    s32 member_slot;
+
+    party_slot    = slot & BYTE_MASK;
+    member_offset = party_slot * BATTLE_PARTY_STRIDE;
+
+    rec->stats.power           = Battle_ScaleStat(rec->base.power, (FIELD(s8, &g_Game.members[0].status.field.flags.value, member_offset) * 2) + 0x64);
+    rec->stats.defense         = Battle_ScaleStat(rec->base.defense, (FIELD(s8, &D_80145FBD, member_offset) * 2) + 0x64);
+    rec->stats.agility         = Battle_ScaleStat(rec->base.agility, (FIELD(s8, &D_80145FBE, member_offset) * 2) + 0x64);
+    rec->stats.intelligence    = Battle_ScaleStat(rec->base.intelligence, (FIELD(s8, &D_80145FBF, member_offset) * 2) + 0x64);
+    rec->stats.reprisal_chance = Battle_ScaleRate(rec->base.reprisal_chance, (FIELD(s8, &D_80145FC0, member_offset) * 2) + 0x64);
+    rec->stats.critical_chance = Battle_ScaleRate(rec->base.critical_chance, (FIELD(s8, &D_80145FC1, member_offset) * 2) + 0x64);
+    rec->stats.evasion         = Battle_ScaleRate(rec->base.evasion, (FIELD(s8, &D_80145FC2, member_offset) * 2) + 0x64);
+    rec->stats.accuracy        = Battle_ScaleRate(rec->base.accuracy, (FIELD(s8, &D_80145FC3, member_offset) * 2) + 0x64);
+
+    rec->stats.resistances[0] = rec->base.resistances[0];
+    rec->stats.resistances[1] = rec->base.resistances[1];
+    rec->stats.resistances[2] = rec->base.resistances[2];
+    rec->stats.resistances[3] = rec->base.resistances[3];
+    rec->stats.resistances[4] = rec->base.resistances[4];
+    rec->stats.resistances[5] = rec->base.resistances[5];
+    rec->stats.resistances[6] = rec->base.resistances[6];
+    rec->stats.resistances[8] = rec->base.resistances[8];
+
+    if (g_Game.members[party_slot].u.turn.action_flags.volatile_value & BATTLER_ACTION_DRAGON_FORM_QUEUED) {
+        g_Game.members[party_slot].chr.stats.power = g_Game.members[party_slot].chr.stats.power * 3;
+    }
+    if (g_Game.members[party_slot].u.turn.action_flags.volatile_value & BATTLER_ACTION_CHARGING) {
+        g_Game.members[party_slot].chr.stats.power = g_Game.members[party_slot].chr.stats.power * 3;
+    }
+    if (g_Game.members[party_slot].u.turn.action_flags.volatile_value & BATTLER_ACTION_SELECTION_BONUS) {
+        u16 total;
+        u16 bonus;
+
+        total                                        = g_Game.members[party_slot].chr.stats.power;
+        bonus                                        = g_Game.members[party_slot].chr.stats.defense;
+        g_Game.members[party_slot].chr.stats.defense = 0;
+        g_Game.members[party_slot].chr.stats.power   = total + bonus;
+    }
+    if (g_Game.members[party_slot].u.turn.action_flags.volatile_value & BATTLER_ACTION_DRAGON_FORM) {
+        if (g_Battle.dragon_form == 0x16) {
+            g_Game.members[party_slot].chr.stats.evasion         = g_Game.members[party_slot].chr.stats.evasion + 0x1E;
+            g_Game.members[party_slot].chr.stats.critical_chance = g_Game.members[party_slot].chr.stats.critical_chance + 0x1E;
+            g_Game.members[party_slot].chr.stats.evasion         = Battle_ScaleRate(g_Game.members[party_slot].chr.stats.evasion, 100);
+            g_Game.members[party_slot].chr.stats.critical_chance = Battle_ScaleRate(g_Game.members[party_slot].chr.stats.critical_chance, 100);
+        }
+    }
+
+    member_slot = slot & BYTE_MASK;
+
+    if (g_Game.members[member_slot].u.turn.action_flags.volatile_value & BATTLER_ACTION_HOLY_RESIST_ZERO) {
+        g_Game.members[member_slot].chr.stats.resistances[RES_INDEX_HOLY] = 0;
+    }
+    if (g_Game.members[member_slot].u.turn.action_flags.volatile_value & BATTLER_ACTION_FIRE_RESIST_ZERO) {
+        g_Game.members[member_slot].chr.stats.resistances[RES_INDEX_FIRE] = 0;
+    }
+    g_Game.members[member_slot].chr.stats.power   = Battle_ScaleStat(g_Game.members[member_slot].chr.stats.power, 0x64);
+    g_Game.members[member_slot].chr.stats.defense = Battle_ScaleStat(g_Game.members[member_slot].chr.stats.defense, 0x64);
+}
+
+/* The header mode byte the picked slot's work record carries. */
+#define BATTLE_PICKED_SLOT_MODE 0xA
+
+MATCH s32 func_800AA368(void) {
+    u8            candidates[BATTLE_PARTY_CHARACTERS_COUNT];
+    u8            count;
+    u8            slot;
+    u8            pick;
+    u8            mask;
+    u8            active;
+    BattleAction* action;
+
+    action = g_Battle.action;
+    mask   = (u8)((D_801CA71C[action->unk_02].mask >> 9) & 1);
+    active = g_Battle.target_selector;
+    /* FAKE: keeps the count clear at the head of the branch (it fills the branch delay slot, not the load delay). */
+    FAKE_BARRIER();
+    count = 0;
+    if (active & 0xC0) {
+        for (slot = 0; slot < BATTLE_PARTY_CHARACTERS_COUNT; slot++) {
+            if (mask != 0) {
+                if ((u8)func_800AA5F4(slot) != 0) {
+                    goto accept_multi_candidate;
+                }
+                goto next_multi_candidate;
+            } else {
+                if ((u8)func_800AA7A0(slot) == 0) {
+                    goto next_multi_candidate;
+                }
+            }
+        accept_multi_candidate:
+            candidates[count] = slot;
+            count++;
+        next_multi_candidate:;
+        }
+    } else {
+        if (active < BATTLE_PARTY_CHARACTERS_COUNT) {
+            if (mask != 0) {
+                if ((u8)func_800AA5F4(active) != 0) {
+                    goto direct_selected;
+                }
+                goto collect_fallback;
+            }
+            if ((u8)func_800AA7A0(active) == 0) {
+                goto collect_fallback;
+            }
+        direct_selected:
+            g_Game.members[g_Battle.target_selector].u.turn.damage_flags.volatile_value |= BATTLER_DAMAGE_UNK_3;
+            g_Game.members[g_Battle.target_selector].header.mode = BATTLE_PICKED_SLOT_MODE;
+            return 1;
+        }
+    collect_fallback:
+        for (slot = 0; slot < BATTLE_PARTY_CHARACTERS_COUNT; slot++) {
+            if (mask != 0) {
+                if ((u8)func_800AA5F4(slot) != 0) {
+                    goto accept_fallback_candidate;
+                }
+                goto next_fallback_candidate;
+            } else {
+                if ((u8)func_800AA7A0(slot) == 0) {
+                    goto next_fallback_candidate;
+                }
+            }
+        accept_fallback_candidate:
+            candidates[count] = slot;
+            count++;
+        next_fallback_candidate:;
+        }
+    }
+    if (count == 0) {
+        return 0;
+    }
+    pick                             = candidates[RANDOM_MOD(count)];
+    g_Game.members[pick].header.mode = BATTLE_PICKED_SLOT_MODE;
+    g_Game.members[pick].u.turn.damage_flags.volatile_value |= BATTLER_DAMAGE_UNK_3;
+    return 1;
+}
+
+MATCH bool func_800AA5F4(s32 slot) {
+    slot &= BYTE_MASK;
+    if (Battle_SlotIsBlocked(slot) & BYTE_MASK) {
+        return 0;
+    }
+    if (!(g_Game.members[slot].u.turn.damage_flags.volatile_value & BATTLER_DAMAGE_COMMAND_ENTERED)) {
+        return 0;
+    }
+    if (g_Game.members[slot].u.turn.command.target != LOBU(g_Battle.active_battler)) {
+        return 0;
+    }
+    if (Battle_HasLearnedAbility(*(u8*)&g_Battle.action->unk_02) & BYTE_MASK) {
+        return 0;
+    }
+    if (func_800AA8A4(slot) & BYTE_MASK) {
+        return 0;
+    }
+    if (g_CharSlot[g_Game.members[slot].chr.character_id] != 6) {
+        slot = D_800B50DC[g_Abilities[g_Battle.action->unk_02].type >> 4];
+    } else {
+        slot = D_800B50E4[g_Abilities[g_Battle.action->unk_02].type >> 4];
+    }
+    return ((RANDOM_MOD(slot)) & BYTE_MASK) == 0;
+}
+
+/* reports whether the selection confirm step may play a random cue:
+ * the slot must be free, its panel flag bit 0 set, its id equal to the active
+ * selection, and the sub-check must report 0.
+ */
+MATCH bool func_800AA7A0(u8 slot) {
+    s32 random_range;
+    u8  sub;
+
+    if (Battle_SlotIsBlocked(slot) != 0) {
+        return 0;
+    }
+    if ((g_Game.members[slot].u.turn.damage_flags.value & BATTLER_DAMAGE_COMMAND_ENTERED) == 0) {
+        return 0;
+    }
+    if (g_Game.members[slot].u.turn.command.target != g_Battle.active_battler) {
+        return 0;
+    }
+    sub = func_800AA8A4(slot);
+    if (sub == 0) {
+        random_range = 2;
+        return RANDOM_MOD(random_range) == 0;
+    }
+    return 0;
+}
+
+/* Whether the party has already learned the ability `bit_index` (its bit in g_LearnedAbilities). */
+/* func_800AA874 */
+MATCH u32 Battle_HasLearnedAbility(u32 bit_index) {
+    u32 word;
+    u32 bit;
+    u32 off;
+
+    bit_index &= BYTE_MASK;
+    off  = (bit_index >> 5) * 4U;
+    bit  = 1U << (bit_index & 0x1F);
+    word = *(u32*)((u8*)g_LearnedAbilities + off);
+    return ((word & bit) != 0);
+}
+
+MATCH bool func_800AA8A4(s32 battler_index) {
+    s32 index;
+    u8* row;
+
+    index = 0;
+    row   = g_Game.members[(battler_index & BYTE_MASK)].chr.abilities.skill;
+    for (; (u32)(index & BYTE_MASK) < 10; index++) {
+        if (row[index & BYTE_MASK] == 0) {
+            return false;
+        }
+    }
+    return true;
+}
+
+/* scans the three local battle records: live slots with the pending
+ * flag either arm the selection action bit or clear the flag, and the routine
+ * reports whether it armed one. */
+MATCH s32 func_800AA8FC(void) {
+    s32 i;
+    s32 off;
+    s32 result;
+    u32 flags;
+    u16 type;
+    u8  slot;
+
+    result = 0;
+    for (i = 0; (i & BYTE_MASK) < 3U; i++) {
+        slot = i;
+        if ((Battle_SlotIsBlocked(slot) & BYTE_MASK) == 0) {
+            off   = slot * BATTLE_PARTY_STRIDE;
+            flags = g_Game.members[slot].u.turn.damage_flags.value;
+            if (flags & 0x8) {
+                if ((Battle_HasLearnedAbility((u8)g_Battle.action->unk_02) & BYTE_MASK) == 0) {
+                    type = g_Battle.action->unk_02;
+                    if (D_801CA71C[type].mask & 0x200) {
+                        Char_AbilityAdd(type, slot, 0, 1);
+                        Char_AbilityAdd(g_Battle.action->unk_02, (&g_Game.members[0].character_index)[off], 0, 0);
+                        type = g_Battle.action->unk_02;
+                        BIT_ARRAY_SET(g_LearnedAbilities, type);
+                    }
+                    result = 1;
+                }
+            } else {
+                g_Game.members[slot].u.turn.damage_flags.value = flags & ~8;
+            }
+        }
+    }
+    return result;
+}
+
+/* Absolute-address globals referenced only here. Left undefined in this
+ * translation unit so address math lowers to %hi/%lo relocation pairs like
+ * the original object code; definitions resolve via the module symbol list. */
+
+/* Party formation shared with the camera task; 1=attack, 2=defense, 3=chain,
+ * 4=magic. Read once per selection-phase tick (see Battle_RollActionDamage.c). */
+
+/* applies the formation's stat changes to the party during the selection phase.
+ * Char_AddStat moves a 0..999 stat by a delta; by formation (1=attack, 2=defense, 3=chain, 4=magic) the
+ * base power, defence, reprisal chance, agility or intelligence of the party rows is eased.
+ */
+/* func_800AAA74 */
+MATCH void Battle_ApplyFormationStats(void) {
+    u16 value;
+    u16 copy;
+    u8  slot;
+
+    switch (g_PartyFormation) {
+        case PARTY_FORMATION_ATTACK:
+            Char_AddStat(&g_Game.members[0].chr.base.power, (g_Game.members[0].chr.base.power >> 1u));
+            Char_AddStat(&g_Game.members[0].chr.base.defense, -((g_Game.members[0].chr.base.defense >> 2u)));
+            Char_AddPercent(&g_Game.members[0].chr.base.reprisal_chance, g_Game.members[0].chr.base.reprisal_chance);
+            return;
+        case PARTY_FORMATION_DEFENSE:
+            if (g_Battle.party_count != 0u) {
+                slot = 0u;
+                do {
+                    if (Battle_SlotIsBlocked(slot) == 0u) {
+                        Char_AddStat(&g_Game.members[slot].chr.base.agility, -((g_Game.members[slot].chr.base.agility >> 2u)));
+                    }
+                    slot += 1u;
+                } while (slot < g_Battle.party_count);
+            }
+            return;
+        case PARTY_FORMATION_CHAIN:
+            if (g_Battle.party_count != 0u) {
+                slot = 0u;
+                do {
+                    if (Battle_SlotIsBlocked(slot) == 0u) {
+                        value                                 = g_Game.members[slot].chr.base.defense;
+                        copy                                  = g_Game.members[0].chr.base.agility;
+                        /* plain store: this driver owns the stat; only readers on the
+                         * camera side need volatile ordering */
+                        g_Game.members[slot].chr.base.agility = copy;
+                        Char_AddStat(&g_Game.members[slot].chr.base.defense, -((value >> 1u)));
+                    }
+                    slot += 1u;
+                } while (slot < g_Battle.party_count);
+            }
+            break;
+        case PARTY_FORMATION_MAGIC:
+            Char_AddStat(&g_Game.members[2].chr.base.intelligence, (g_Game.members[2].chr.base.intelligence >> 1u));
+            Char_AddStat(&g_Game.members[0].chr.base.intelligence, -((g_Game.members[0].chr.base.intelligence >> 2u)));
+            Char_AddStat(&g_Game.members[1].chr.base.intelligence, -((g_Game.members[1].chr.base.intelligence >> 2u)));
+            break;
+    }
+}
+
+/* Local weak bindings (same mechanism as symbols.c) so the diff link step
+ * resolves these addresses; they do not affect compilation. */
