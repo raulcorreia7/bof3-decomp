@@ -13,6 +13,6 @@ MATCH static void PlChar_StartSpawnedActorTurn(void) {
     }
     Script_Request((SELF(Actor)->direction >> 1) + 0x42);
     /* FAKE: retail reads SND_SEPlay as void(s32). */
-    ((void (*)(s32))SND_SEPlay)(SELF(Actor)->unk_2C + 0x100);
+    ((void (*)(s32))SND_SEPlay)(SELF(Actor)->script_section + 0x100);
     SELF(Actor)->header.step++;
 }

@@ -232,7 +232,7 @@ typedef struct Actor {
     u8              draw_layer;        /* 0x29 - the ordering-table layer GFX_AddPrim files its primitives in */
     u8              mirror;            /* 0x2A - sprite: mirror flag, 0 or 1 (Area_DrawObjectSprite) */
     u8              rotation;          /* 0x2B - sprite: row of g_SpriteCellRotations that Area_AddGridActor reads (3 entries per row) */
-    u16             unk_2C;            /* 0x2C */
+    u16             script_section;    /* 0x2C - the section of g_Scripts the actor's script_record is looked up in; AreaActorDef.script_section is copied here */
     u16             screen_x;          /* 0x2E - HUD banner and marker screen x */
     s16             screen_y;          /* 0x30 - HUD banner and marker screen y */
     s16             unk_32;            /* 0x32 - signed: every matched user loads it with lh */

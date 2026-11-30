@@ -28,7 +28,7 @@ MATCH static void func_801CE698(void) {
         }
     }
     /* FAKE: retail reads SND_SEPlay as void(s32). */
-    ((void (*)(s32))SND_SEPlay)(SELF(Actor)->unk_2C + 0x100);
+    ((void (*)(s32))SND_SEPlay)(SELF(Actor)->script_section + 0x100);
     Script_Request((((s32)(SELF(Actor)->direction - 1) / 2) + 0x42) & 0xFF);
     SELF(Actor)->param.value = 0;
     SELF(Actor)->work[3]     = 0;

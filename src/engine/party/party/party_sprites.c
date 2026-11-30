@@ -35,7 +35,7 @@ found:
 
     first                         = SELF(Actor);
     masked                        = index & BYTE_MASK;
-    first->unk_2C                 = masked;
+    first->script_section         = masked;
     value                         = MEM(s32, 0x8003B800u + masked * 4);
     first->active_flags           = 1;
     next                          = SELF(u8) + 0x27u;

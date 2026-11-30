@@ -80,7 +80,7 @@ void Scene_ReplacePassportWithOldPassport(void);
     func_801F8534();                                         \
     SELF(Actor)->script_pc += RANDOM_MASK(BYTE_MASK);        \
     if ((SELF(Actor)->frame_cells & 3) == 0) {               \
-        SELF(Actor)->unk_2C += 1;                            \
+        SELF(Actor)->script_section += 1;                    \
     }                                                        \
     (count)                  = SELF(Actor)->unk_32 + 1;      \
     (timer)                  = SELF(Actor)->frame_cells - 1; \
@@ -100,7 +100,7 @@ void Scene_ReplacePassportWithOldPassport(void);
         SELF(Actor)->script_pc += RANDOM_MASK(BYTE_MASK); \
         func_801F81F4(SELF(Actor)->script_pc);            \
     }                                                     \
-    SELF(Actor)->unk_2C = 0;                              \
+    SELF(Actor)->script_section = 0;                      \
     SND_SEPlay(cue);                                      \
     SELF(Actor)->header.mode += 1;
 

@@ -277,7 +277,7 @@ MATCH static void Scene_Scenario15DissolveSpawnCopy(void) {
         parent = SELF(Actor);
         g_Self = actor;
         if (actor->active_flags & 1) {
-            if (actor->unk_2C == 0) {
+            if (actor->script_section == 0) {
                 Script_Begin(0x4D, 0x1C);
                 SELF(Actor)->mirror = 0;
             } else {

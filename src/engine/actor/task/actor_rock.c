@@ -660,17 +660,17 @@ MATCH void Actor_ProjectileTrailStart(void) {
 
     index = D_80145E9B;
     SELF(Actor)->header.flags |= ACTOR_FLAG_SKIP_PALETTE_STAGE;
-    SELF(Actor)->active_flags = 1;
-    record                    = (Actor*)&g_SpawnedActors[index];
-    SELF(Actor)->unk_2C       = record->unk_2C;
-    SELF(Actor)->clut_select  = 0x7B;
-    SELF(Actor)->palette_8bit = PALETTE_TYPE_CELLS_2;
-    SELF(Actor)->sheet_page   = 0x1D;
-    SELF(Actor)->sheet_row    = 0;
-    SELF(Actor)->unk_4C       = record->unk_4C;
-    SELF(Actor)->rotation     = 1;
-    SELF(Actor)->draw_layer   = record->draw_layer;
-    SELF(Actor)->unk_48       = 0;
+    SELF(Actor)->active_flags   = 1;
+    record                      = (Actor*)&g_SpawnedActors[index];
+    SELF(Actor)->script_section = record->script_section;
+    SELF(Actor)->clut_select    = 0x7B;
+    SELF(Actor)->palette_8bit   = PALETTE_TYPE_CELLS_2;
+    SELF(Actor)->sheet_page     = 0x1D;
+    SELF(Actor)->sheet_row      = 0;
+    SELF(Actor)->unk_4C         = record->unk_4C;
+    SELF(Actor)->rotation       = 1;
+    SELF(Actor)->draw_layer     = record->draw_layer;
+    SELF(Actor)->unk_48         = 0;
     {
         Actor* work;
         Actor* next;

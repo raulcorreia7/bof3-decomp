@@ -19,24 +19,24 @@ MATCH static s32 Area_AngelTowerRingRun(void) {
 MATCH static void Area_AngelTowerRingStart(void) {
     Actor* actor;
 
-    actor              = SELF(Actor);
-    actor->unk_2C      = 0x20;
-    actor->angle.x     = 0;
-    actor->angle.y     = 0;
-    actor->angle.z     = 0;
-    actor->header.mode = actor->header.mode + 1;
+    actor                 = SELF(Actor);
+    actor->script_section = 0x20;
+    actor->angle.x        = 0;
+    actor->angle.y        = 0;
+    actor->angle.z        = 0;
+    actor->header.mode    = actor->header.mode + 1;
 }
 
 /* func_801F2C9C */
 MATCH static s32 Area_AngelTowerRingGrow(void) {
     u16 remaining;
 
-    remaining           = SELF(Actor)->unk_2C - 1;
-    SELF(Actor)->unk_2C = remaining;
+    remaining                   = SELF(Actor)->script_section - 1;
+    SELF(Actor)->script_section = remaining;
     SELF(Actor)->angle.x += 4;
     SELF(Actor)->angle.y += 4;
     if (!(remaining & HALF_MASK)) {
-        SELF(Actor)->unk_2C = 0x10;
+        SELF(Actor)->script_section = 0x10;
         SELF(Actor)->header.mode += 1;
     }
 }
@@ -46,12 +46,12 @@ MATCH static void Area_AngelTowerRingWait(void) {
     u16    timer;
     Actor* actor;
 
-    actor         = SELF(Actor);
-    timer         = actor->unk_2C - 1;
-    actor->unk_2C = timer;
+    actor                 = SELF(Actor);
+    timer                 = actor->script_section - 1;
+    actor->script_section = timer;
     if (!(timer & HALF_MASK)) {
-        actor->unk_2C      = 12;
-        actor->header.mode = actor->header.mode + 1;
+        actor->script_section = 12;
+        actor->header.mode    = actor->header.mode + 1;
     }
 }
 
@@ -60,13 +60,13 @@ MATCH static void Area_AngelTowerRingRise(void) {
     Actor* work;
     u16    timer;
 
-    work         = SELF(Actor);
-    work->unk_2C = timer = work->unk_2C - 1;
+    work                 = SELF(Actor);
+    work->script_section = timer = work->script_section - 1;
     work->pos.z.fixed += TO_COORD(64);
     work->angle.x -= 6;
     work->angle.y += 6;
     if (timer == 0) {
-        work->unk_2C = 0x18;
+        work->script_section = 0x18;
         work->header.mode++;
     }
 }
@@ -75,12 +75,12 @@ MATCH static void Area_AngelTowerRingRise(void) {
 MATCH static void Area_AngelTowerRingShrink(void) {
     u16 remaining;
 
-    remaining           = SELF(Actor)->unk_2C - 1;
-    SELF(Actor)->unk_2C = remaining;
+    remaining                   = SELF(Actor)->script_section - 1;
+    SELF(Actor)->script_section = remaining;
     SELF(Actor)->angle.x += 3;
     SELF(Actor)->angle.y -= 3;
     if (!(remaining & HALF_MASK)) {
-        SELF(Actor)->unk_2C = 0x10;
+        SELF(Actor)->script_section = 0x10;
         SELF(Actor)->header.mode += 1;
     }
 }
@@ -92,8 +92,8 @@ MATCH static void Area_AngelTowerRingAim(void) {
     s32     pos[3];
     MATRIX  matrix;
 
-    SELF(Actor)->unk_2C -= 1;
-    if (SELF(Actor)->unk_2C == 0) {
+    SELF(Actor)->script_section -= 1;
+    if (SELF(Actor)->script_section == 0) {
         Camera_SetMatrix(&matrix);
         pos[0] = SELF(Actor)->pos.x.fixed;
         pos[1] = SELF(Actor)->pos.y.fixed;
@@ -101,9 +101,9 @@ MATCH static void Area_AngelTowerRingAim(void) {
         Camera_ProjectPoint(pos, from);
         pos[1] += COORD_ONE;
         Camera_ProjectPoint(pos, to);
-        SELF(Actor)->angle.z = ratan2(to[0].vy - from[0].vy, to[0].vx - from[0].vx) + ANGLE_90;
-        SELF(Actor)->unk_2C  = 30;
-        SELF(Actor)->vel.y   = 0;
+        SELF(Actor)->angle.z        = ratan2(to[0].vy - from[0].vy, to[0].vx - from[0].vx) + ANGLE_90;
+        SELF(Actor)->script_section = 30;
+        SELF(Actor)->vel.y          = 0;
         SELF(Actor)->header.mode += 1;
     }
 }
@@ -119,7 +119,7 @@ MATCH static void Area_AngelTowerRingFall(void) {
         work->angle.x = 8;
     }
     SELF(Actor)->angle.y += 6;
-    if (--SELF(Actor)->unk_2C == 0) {
+    if (--SELF(Actor)->script_section == 0) {
         Actor_Clear();
     }
 }

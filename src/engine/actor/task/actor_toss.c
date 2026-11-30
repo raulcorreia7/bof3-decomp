@@ -104,7 +104,7 @@ MATCH void Actor_AnimOnceStart(void) {
     s32    flag;
 
     flag = 1;
-    Area_SceneSelectRecord(SELF(Actor)->unk_2C);
+    Area_SceneSelectRecord(SELF(Actor)->script_section);
 
     SELF(Actor)->unk_48 = flag;
 
