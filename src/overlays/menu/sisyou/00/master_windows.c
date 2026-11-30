@@ -51,12 +51,12 @@ MATCH void Menu_DrawStatPanel(u16 panel_x, u16 panel_y, u8 palette_index) {
         UI_MessageSetVariable(0, 8, UI_MessageGetText(x30));
         WinDrawCueText(xb, panel_y + 34, 0x34);
     }
-    UI_SpriteDrawRun(panel_x, panel_y, D_801D3FE8, 0);
+    UI_SpriteDrawRun(panel_x, panel_y, g_MenuStatFrameLeft, 0);
     for (i = 0; i < 16; i++) {
-        UI_SpriteDrawRun(panel_x + (i * 8), panel_y, D_801D4014, 0);
+        UI_SpriteDrawRun(panel_x + (i * 8), panel_y, g_MenuStatFrameMiddle, 0);
     }
 
-    UI_SpriteDrawRun(panel_x, panel_y, D_801D4020, 0);
+    UI_SpriteDrawRun(panel_x, panel_y, g_MenuStatFrameRight, 0);
 }
 
 MATCH void Menu_DrawMasterPartyRow(u16 x, u16 y, u8 entry, u8 icon) {
@@ -111,7 +111,7 @@ MATCH void Menu_DrawMasterPartyRow(u16 x, u16 y, u8 entry, u8 icon) {
     TEXT_Format(g_UITextFormatBuffer, g_MenuMaxValueFormat, record->stats.max_ap);
     UI_TextDrawGlyphString(text_x, text_y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
 
-    UI_SpriteDrawRun(x, y, D_801D3F58, 0);
+    UI_SpriteDrawRun(x, y, g_MenuCharacterFrameSprites, 0);
     Menu_DrawExperienceLine((x + 20), (y + 18), entry, record->level, record->exp);
     GFX_AddDrawMode(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
     Menu_DrawPanelIcon((x + 9), (y + 5), (u8)(icon + 3), 30, GetClut(16, STAGE_PALETTE_Y), 128);

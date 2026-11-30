@@ -45,6 +45,10 @@ Master_SetNameVariable = { addr = 0x801D39CC, type = "func", source = "copies th
 Master_LessonGrant = { addr = 0x801D3A24, type = "func", source = "Step 1 of g_MasterLessonStepHandlers, referenced nowhere else; its role is the index" }
 Master_LessonNext = { addr = 0x801D3E70, type = "func", source = "Step 2 of g_MasterLessonStepHandlers, referenced nowhere else; its role is the index" }
 Menu_ApplyMasterMode = { addr = 0x801D3ED0, type = "func", source = "Writes the actor mode g_MenuMasterActorModes[g_SceneEventSelection] into the header of g_Actors[g_ScriptVars[3]] and closes the panel." }
+g_MenuCharacterFrameSprites = { addr = 0x801D3F58, source = "Sprite run of the character panel frame, drawn by Menu_DrawMasterPartyRow." }
+g_MenuStatFrameLeft = { addr = 0x801D3FE8, source = "Sprite run of the left end of the stat panel border, drawn by Menu_DrawStatPanel." }
+g_MenuStatFrameMiddle = { addr = 0x801D4014, source = "Sprite run repeated 16 times along the stat panel border, drawn by Menu_DrawStatPanel." }
+g_MenuStatFrameRight = { addr = 0x801D4020, source = "Sprite run of the right end of the stat panel border, drawn by Menu_DrawStatPanel." }
 g_MenuLabelPower = { addr = 0x801D4038, source = "Text of the power label, drawn by Menu_DrawStatPanel at the left of the first stat row." }
 g_MenuLabelDefense = { addr = 0x801D403C, source = "Text of the defense label, drawn by Menu_DrawStatPanel at the left of the second stat row." }
 g_MenuLabelIntelligence = { addr = 0x801D4040, source = "Text of the intelligence label, drawn by Menu_DrawStatPanel at the second column of the first stat row." }

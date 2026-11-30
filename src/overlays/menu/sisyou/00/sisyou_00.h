@@ -13,10 +13,6 @@
 #define MASTER_MENU_FMT_BC_SIZE         8
 #define MASTER_MENU_ATLAS_COUNT         12
 #define MASTER_SKILL_SIZE               2
-#define MASTER_MENU_SPRITE_BANK_SIZE    0x90
-#define MASTER_MENU_SPRITE_090_SIZE     0x2C
-#define MASTER_MENU_SPRITE_0BC_SIZE     0x0C
-#define MASTER_MENU_SPRITE_0C8_SIZE     0x18
 #define MASTER_MENU_LABEL_SIZE          4
 #define MASTER_MENU_LABEL_LONG_SIZE     8
 #define MASTER_MENU_MESSAGE_ID_COUNT    18
@@ -96,10 +92,7 @@ extern u8                 D_801D0C04[];
 extern u8                 g_MenuCurrentValueFormat[];
 /* D_801D0C10 */
 extern u8                 g_MenuMaxValueFormat[];
-extern u8                 D_801D3F58[MASTER_MENU_SPRITE_BANK_SIZE];
-extern u8                 D_801D3FE8[MASTER_MENU_SPRITE_090_SIZE];
-extern u8                 D_801D4014[MASTER_MENU_SPRITE_0BC_SIZE];
-extern u8                 D_801D4020[MASTER_MENU_SPRITE_0C8_SIZE];
+extern SpriteRunPart      g_MenuCharacterFrameSprites[47];
 /* D_801D4044 */
 extern u8                 g_MenuLabelAgility[MASTER_MENU_LABEL_SIZE];
 /* D_801D4048 */
