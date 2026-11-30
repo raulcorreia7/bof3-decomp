@@ -30,7 +30,7 @@ MATCH void UI_PanelSlideInTaskTop_801E2988(void) {
 /* func_801E29C8 */
 MATCH void Menu_CommandsPanel(void) {
     g_ShopCommandsStepRoutines[g_UIPanelCurrent->state]();
-    Menu_DrawCommandRow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.commands.row, g_UIPanelCurrent->v.commands.selected, 0);
+    Menu_DrawCommandRow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.work[2], g_UIPanelCurrent->v.work[3], 0);
 }
 
 /* func_801E2A30 */
@@ -88,8 +88,8 @@ MATCH void Menu_CursorFramePanel(void) {
 MATCH void Menu_EquipStatPanel(void) {
     g_ShopEquipStatStepRoutines[g_UIPanelCurrent->state]();
     /* FAKE: retail reads g_CharSlot as u8[]. */
-    Menu_DrawEquipStatWindow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, ((u8*)g_CharSlot)[g_PartyFieldOrder[g_UIPanelCurrent->v.addr.unk_0A]], g_UIPanelCurrent->v.addr.unk_0B,
-                             g_UIPanelCurrent->v.addr.unk_0C);
+    Menu_DrawEquipStatWindow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, ((u8*)g_CharSlot)[g_PartyFieldOrder[g_UIPanelCurrent->v.work[2]]], g_UIPanelCurrent->v.work[3],
+                             g_UIPanelCurrent->v.work[4]);
 }
 
 /* func_801E2C9C */
@@ -135,7 +135,7 @@ MATCH void Shop_EquipStatPanelSlideToMember(void) {
 /* func_801E2DB4 */
 MATCH void Menu_EquipmentPanel(void) {
     g_ShopEquipmentStepRoutines[g_UIPanelCurrent->state]();
-    Menu_DrawEquipmentPanel(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_CharSlot[g_PartyFieldOrder[g_UIPanelCurrent->v.member.order]]);
+    Menu_DrawEquipmentPanel(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_CharSlot[g_PartyFieldOrder[PANEL_MEMBER_ORDER(*g_UIPanelCurrent)]]);
 }
 
 /* func_801E2E30 */
@@ -279,11 +279,11 @@ MATCH void func_801E3284(MenuPanelTask* task) {
     s32 price;
     u8* text;
 
-    entry = (u8*)task->item_table + task->v.addr.unk_0B * 2;
+    entry = (u8*)task->item_table + task->v.work[3] * 2;
     group = entry[1];
     key   = entry[2];
 
-    price = Shop_ApplyPercent(Item_GetPrice(group, key) & HALF_MASK, task->v.addr.unk_0A);
+    price = Shop_ApplyPercent(Item_GetPrice(group, key) & HALF_MASK, task->v.work[2]);
     icon  = Item_GetRecord(group, key);
 
     UI_WindowDraw((task->pos.vx + SHOP_COUNTS_SHADOW_OFFSET) & HALF_MASK, (task->pos.vy + SHOP_COUNTS_SHADOW_OFFSET) & HALF_MASK, SHOP_COUNTS_WINDOW_WIDTH, SHOP_COUNTS_WINDOW_HEIGHT, 0,
@@ -292,10 +292,10 @@ MATCH void func_801E3284(MenuPanelTask* task) {
     UI_TextDraw((task->pos.vx + SHOP_COUNTS_NAME_X), (task->pos.vy + SHOP_COUNTS_NAME_Y), UI_TEXT_NORMAL, Game_ReadCommand(icon) & BYTE_MASK, icon);
 
     text = g_UITextFormatBuffer;
-    TEXT_Format(text, D_801D0E90, price * task->v.addr.unk_0C);
+    TEXT_Format(text, D_801D0E90, price * task->v.work[4]);
     UI_TextDrawGlyphString((task->pos.vx + SHOP_COUNTS_TOTAL_X), (task->pos.vy + SHOP_COUNTS_TOTAL_Y), UI_TEXT_NORMAL, text);
 
-    TEXT_Format(text, D_801D0E98, task->v.addr.unk_0C);
+    TEXT_Format(text, D_801D0E98, task->v.work[4]);
     UI_TextDrawGlyphString((task->pos.vx + SHOP_COUNTS_NUMBER_X), (task->pos.vy + SHOP_COUNTS_QUANTITY_Y), UI_TEXT_NORMAL, text);
     UI_TextDraw((task->pos.vx + SHOP_COUNTS_NAME_X), (task->pos.vy + SHOP_COUNTS_HELD_LABEL_Y), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(SHOP_TEXT_HELD_LABEL));
 
@@ -377,8 +377,8 @@ MATCH void func_801E37F4(MenuPanelTask* task) {
     s16   offset;
 
     discount = task->flags;
-    category = task->v.sale.category;
-    item_id  = task->v.sale.item_id;
+    category = PANEL_SALE_CATEGORY(*task);
+    item_id  = PANEL_SALE_ITEM(*task);
     price    = Shop_GetSellPrice(category, item_id, discount);
     record   = Item_GetRecord(category, item_id);
     UI_WindowDraw((task->pos.vx + SHOP_DESC_SHADOW_OFFSET) & HALF_MASK, (task->pos.vy + SHOP_DESC_SHADOW_OFFSET) & HALF_MASK, SHOP_DESC_PANEL_WIDTH, SHOP_DESC_PANEL_HEIGHT, 0, g_WindowStyle);
@@ -387,9 +387,9 @@ MATCH void func_801E37F4(MenuPanelTask* task) {
     buffer = (char*)g_UITextFormatBuffer;
     TEXT_Format(buffer, D_801D0E88, price);
     UI_TextDrawGlyphString(task->pos.vx + SHOP_DESC_PRICE_X, task->pos.vy + SHOP_DESC_PRICE_Y, UI_TEXT_NORMAL, buffer);
-    TEXT_Format(buffer, D_801D0E90, price * task->v.sale.count);
+    TEXT_Format(buffer, D_801D0E90, price * PANEL_SALE_COUNT(*task));
     UI_TextDrawGlyphString(task->pos.vx + SHOP_DESC_TOTAL_X, task->pos.vy + SHOP_DESC_LINE2_Y, UI_TEXT_NORMAL, buffer);
-    TEXT_Format(buffer, D_801D0E98, task->v.sale.count);
+    TEXT_Format(buffer, D_801D0E98, PANEL_SALE_COUNT(*task));
     UI_TextDrawGlyphString(task->pos.vx + SHOP_DESC_QUANTITY_X, task->pos.vy + SHOP_DESC_LINE2_Y, UI_TEXT_NORMAL, buffer);
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 896, 256) & HALF_MASK);
     for (i = 0; i < SHOP_DESC_BORDER_COLUMNS; i++) {
@@ -472,7 +472,7 @@ MATCH void UI_PanelSlideRight_801E3E0C(void) {
 /* func_801E3E4C */
 MATCH void Menu_CharacterPanel(void) {
     g_ShopCharacterStepRoutines[g_UIPanelCurrent->state]();
-    Menu_DrawCharacterWindow((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.member.order, 0, 0);
+    Menu_DrawCharacterWindow((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, PANEL_MEMBER_ORDER(*g_UIPanelCurrent), 0, 0);
 }
 
 /* func_801E3EB4 */
@@ -505,11 +505,11 @@ MATCH void func_801E3F5C(MenuPanelTask* panel) {
     if (*count != 0) {
         do {
             color = D_801E5EFC[D_801E5F0D[i]];
-            if (i == panel->v.pick.prev) {
+            if (i == panel->v.work[3]) {
                 row = i * 0x10 + 0x1A;
                 UI_TextDraw(((u16)panel->pos.vx + 7), ((u16)panel->pos.vy + row), UI_TEXT_DIM, TEXT_LENGTH_MAX, (u8*)color);
                 UI_TextDraw(((u16)panel->pos.vx + 7), ((u16)panel->pos.vy + row - 2), UI_TEXT_HIGHLIGHT, TEXT_LENGTH_MAX, (u8*)color);
-            } else if (i == panel->v.pick.cursor) {
+            } else if (i == panel->v.selection.cursor) {
                 row = i * 0x10 + 0x1A;
                 UI_TextDraw(((u16)panel->pos.vx + 7), ((u16)panel->pos.vy + row), UI_TEXT_DIM, TEXT_LENGTH_MAX, (u8*)color);
                 UI_TextDraw(((u16)panel->pos.vx + 7), ((u16)panel->pos.vy + row - 2), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)color);

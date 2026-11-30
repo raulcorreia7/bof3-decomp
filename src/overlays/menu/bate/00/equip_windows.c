@@ -14,9 +14,9 @@ MATCH void func_801D1244(void) {
     u8  next;
     u8* cursor;
 
-    category                       = g_UIPanelTasks[0].v.equip.category;
+    category                       = PANEL_EQUIP_CATEGORY(g_UIPanelTasks[0]);
     cursor_x                       = (u16)D_80148334;
-    row                            = g_UIPanelTasks[0].v.equip.cursor;
+    row                            = g_UIPanelTasks[0].v.rows.cursor;
     first                          = LOBU(D_8014833A);
     g_UIPanelTasks[1].flags        = 0;
     g_UIPanelTasks[4].pos.vx       = cursor_x + 7;
@@ -26,46 +26,46 @@ MATCH void func_801D1244(void) {
     g_UIPanelTasks[3].u.message.id = 221;
     buttons                        = INPUT_REPEATED(g_PadStates[0].pressed, (INPUT_DIRECTIONAL | PADL1 | PADR1));
     func_801D1FA0();
-    old_cursor = g_UIPanelTasks[0].v.equip.cursor;
+    old_cursor = g_UIPanelTasks[0].v.rows.cursor;
     if (buttons & PADLup) {
         if (old_cursor != 0) {
-            g_UIPanelTasks[0].v.equip.cursor = old_cursor - 1;
+            g_UIPanelTasks[0].v.rows.cursor = old_cursor - 1;
         }
-        if (g_UIPanelTasks[0].v.equip.cursor < g_UIPanelTasks[0].v.equip.first) {
+        if (g_UIPanelTasks[0].v.rows.cursor < g_UIPanelTasks[0].v.rows.first) {
             g_UIPanelTasks[0].u.addr.unk_10 = 240;
         }
     } else if (buttons & PADLdown) {
         if (old_cursor < 127) {
-            g_UIPanelTasks[0].v.equip.cursor = old_cursor + 1;
+            g_UIPanelTasks[0].v.rows.cursor = old_cursor + 1;
         }
-        if (g_UIPanelTasks[0].v.equip.cursor >= g_UIPanelTasks[0].v.equip.first + 9) {
+        if (g_UIPanelTasks[0].v.rows.cursor >= g_UIPanelTasks[0].v.rows.first + 9) {
             g_UIPanelTasks[0].u.addr.unk_10 = 16;
         }
     } else if (buttons & PADL1) {
-        first_row = g_UIPanelTasks[0].v.equip.first;
+        first_row = g_UIPanelTasks[0].v.rows.first;
         if (first_row == 0) {
-            g_UIPanelTasks[0].v.equip.cursor = 0;
+            g_UIPanelTasks[0].v.rows.cursor = 0;
         } else if (first_row < 9) {
-            g_UIPanelTasks[0].v.equip.cursor = old_cursor - first_row;
-            g_UIPanelTasks[0].v.equip.first  = 0;
+            g_UIPanelTasks[0].v.rows.cursor = old_cursor - first_row;
+            g_UIPanelTasks[0].v.rows.first  = 0;
         } else {
-            g_UIPanelTasks[0].v.equip.cursor = old_cursor - 9;
-            g_UIPanelTasks[0].v.equip.first  = first_row - 9;
+            g_UIPanelTasks[0].v.rows.cursor = old_cursor - 9;
+            g_UIPanelTasks[0].v.rows.first  = first_row - 9;
         }
     } else if (buttons & PADR1) {
-        last_row = g_UIPanelTasks[0].v.equip.first;
+        last_row = g_UIPanelTasks[0].v.rows.first;
         if (last_row == 119) {
-            g_UIPanelTasks[0].v.equip.cursor = 127;
+            g_UIPanelTasks[0].v.rows.cursor = 127;
         } else if (old_cursor >= 111) {
-            next                             = old_cursor + 119;
-            g_UIPanelTasks[0].v.equip.cursor = next - last_row;
-            g_UIPanelTasks[0].v.equip.first  = 119;
+            next                            = old_cursor + 119;
+            g_UIPanelTasks[0].v.rows.cursor = next - last_row;
+            g_UIPanelTasks[0].v.rows.first  = 119;
         } else {
-            g_UIPanelTasks[0].v.equip.cursor = old_cursor + 9;
-            g_UIPanelTasks[0].v.equip.first  = last_row + 9;
+            g_UIPanelTasks[0].v.rows.cursor = old_cursor + 9;
+            g_UIPanelTasks[0].v.rows.first  = last_row + 9;
         }
     }
-    cursor = &g_UIPanelTasks[0].v.equip.cursor;
+    cursor = &g_UIPanelTasks[0].v.rows.cursor;
     if (old_cursor != *cursor) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
@@ -246,43 +246,43 @@ MATCH void func_801D1C90(void) {
         }
         i++;
     } while (i < 3);
-    g_UIPanelTasks[0].v.equip.slot         = 0;
-    g_UIPanelTasks[0].v.equip.cursor       = 0;
-    g_UIPanelTasks[0].v.equip.first        = 0;
-    g_UIPanelTasks[0].v.equip.category     = 0;
-    g_UIPanelTasks[0].flags                = 0;
-    g_UIPanelTasks[0].u.addr.unk_10        = 0;
-    g_UIPanelTasks[0].item_table           = (s32)D_801D8EE0;
-    g_UIPanelTasks[1].panel                = 2;
-    g_UIPanelTasks[1].mode                 = 3;
-    g_UIPanelTasks[1].state                = 2;
-    g_UIPanelTasks[1].active               = 1;
-    g_UIPanelTasks[1].pos.vx               = -0xAA;
-    g_UIPanelTasks[1].pos.vy               = 0x3E;
-    g_UIPanelTasks[1].v.selection.cursor   = 0;
-    g_UIPanelTasks[1].v.addr.unk_0C        = 7;
-    g_UIPanelTasks[1].v.selection.selected = 0xFF;
-    g_UIPanelTasks[1].flags                = 1;
-    g_UIPanelTasks[1].item_table           = (s32)D_801D8EE0;
-    g_UIPanelTasks[2].panel                = 2;
-    g_UIPanelTasks[2].mode                 = 4;
-    g_UIPanelTasks[2].state                = 2;
-    g_UIPanelTasks[2].active               = 1;
-    g_UIPanelTasks[2].pos.vx               = 0x14;
-    g_UIPanelTasks[2].pos.vy               = -0x14;
-    g_UIPanelTasks[2].u.addr.unk_10        = 0;
-    g_UIPanelTasks[2].u.addr.unk_12        = 0x118;
-    g_UIPanelTasks[3].panel                = 2;
-    g_UIPanelTasks[3].mode                 = 4;
-    g_UIPanelTasks[3].state                = 3;
-    g_UIPanelTasks[3].active               = 1;
-    g_UIPanelTasks[3].pos.vx               = 0xA4;
-    g_UIPanelTasks[3].pos.vy               = -0x14;
-    g_UIPanelTasks[3].u.addr.unk_10        = 0;
-    g_UIPanelTasks[3].u.addr.unk_12        = 0x80;
-    g_UIPanelTasks[4].panel                = 2;
-    g_UIPanelTasks[4].mode                 = 1;
-    g_UIPanelTasks[4].active               = 0;
+    g_UIPanelTasks[0].v.work[1]             = 0;
+    g_UIPanelTasks[0].v.rows.cursor         = 0;
+    g_UIPanelTasks[0].v.rows.first          = 0;
+    PANEL_EQUIP_CATEGORY(g_UIPanelTasks[0]) = 0;
+    g_UIPanelTasks[0].flags                 = 0;
+    g_UIPanelTasks[0].u.addr.unk_10         = 0;
+    g_UIPanelTasks[0].item_table            = (s32)D_801D8EE0;
+    g_UIPanelTasks[1].panel                 = 2;
+    g_UIPanelTasks[1].mode                  = 3;
+    g_UIPanelTasks[1].state                 = 2;
+    g_UIPanelTasks[1].active                = 1;
+    g_UIPanelTasks[1].pos.vx                = -0xAA;
+    g_UIPanelTasks[1].pos.vy                = 0x3E;
+    g_UIPanelTasks[1].v.selection.cursor    = 0;
+    g_UIPanelTasks[1].v.work[4]             = 7;
+    g_UIPanelTasks[1].v.selection.selected  = 0xFF;
+    g_UIPanelTasks[1].flags                 = 1;
+    g_UIPanelTasks[1].item_table            = (s32)D_801D8EE0;
+    g_UIPanelTasks[2].panel                 = 2;
+    g_UIPanelTasks[2].mode                  = 4;
+    g_UIPanelTasks[2].state                 = 2;
+    g_UIPanelTasks[2].active                = 1;
+    g_UIPanelTasks[2].pos.vx                = 0x14;
+    g_UIPanelTasks[2].pos.vy                = -0x14;
+    g_UIPanelTasks[2].u.addr.unk_10         = 0;
+    g_UIPanelTasks[2].u.addr.unk_12         = 0x118;
+    g_UIPanelTasks[3].panel                 = 2;
+    g_UIPanelTasks[3].mode                  = 4;
+    g_UIPanelTasks[3].state                 = 3;
+    g_UIPanelTasks[3].active                = 1;
+    g_UIPanelTasks[3].pos.vx                = 0xA4;
+    g_UIPanelTasks[3].pos.vy                = -0x14;
+    g_UIPanelTasks[3].u.addr.unk_10         = 0;
+    g_UIPanelTasks[3].u.addr.unk_12         = 0x80;
+    g_UIPanelTasks[4].panel                 = 2;
+    g_UIPanelTasks[4].mode                  = 1;
+    g_UIPanelTasks[4].active                = 0;
 }
 
 /* Applies the equipment menu's trial set to the record it edits. */
@@ -318,7 +318,7 @@ MATCH void func_801D1FA0(void) {
     u8 slot;
 
     slot = g_UIPanelTasks[0].flags;
-    if (Item_GetEquipability(g_UIPanelTasks[0].v.equip.category, slot) & 0x1) {
+    if (Item_GetEquipability(PANEL_EQUIP_CATEGORY(g_UIPanelTasks[0]), slot) & 0x1) {
         D_80148511 = 0;
     } else {
         D_80148511 = 1;

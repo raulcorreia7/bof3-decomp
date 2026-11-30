@@ -1086,4 +1086,21 @@ void func_801E7720(s16 tile_x, s8 tile_type);
         task->state  = 0;              \
     }
 
+/* The panel cells this unit gives a role: each names the panel record it reads. */
+#define PANEL_EQUIP_CATEGORY(panel)   ((panel).v.work[0])
+#define PANEL_ABILITY_TABS(panel)     ((panel).v.work[1])
+#define PANEL_EQUIP_SLOT(panel)       ((panel).v.work[1])
+#define PANEL_ABILITY_MEMBER(panel)   ((panel).v.work[2])
+#define PANEL_COMMAND_ROW(panel)      ((panel).v.work[2])
+#define PANEL_FRAME_SIZE(panel)       ((panel).v.work[2])
+#define PANEL_MEMBER_ORDER(panel)     ((panel).v.work[2])
+#define PANEL_ABILITY_TYPE(panel)     ((panel).v.work[3])
+#define PANEL_COMMAND_SELECTED(panel) ((panel).v.work[3])
+#define PANEL_FRAME_COLOR(panel)      ((panel).v.work[3])
+#define PANEL_MEMBER_ROW(panel)       ((panel).v.work[3])
+#define PANEL_PICK_PREV(panel)        ((panel).v.work[3])
+#define PANEL_EQUIP_MEMBER(panel)     ((panel).v.work[4])
+#define PANEL_MEMBER_SHADED(panel)    ((panel).v.work[4])
+#define PANEL_PICK_DISABLED(panel)    ((panel).v.work[4])
+
 #endif
