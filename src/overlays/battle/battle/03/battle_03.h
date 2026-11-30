@@ -345,7 +345,7 @@ extern Callback         g_BattlePartyMode6Step1PhaseRoutines[];
 /* D_801EB1E0 */
 extern Callback         g_BattlePartyMode6Step3PhaseRoutines[];
 /* D_801EB1F4 */
-extern Callback         g_BattlePartyMode6Step4PhaseRoutines[];
+extern Callback         g_BattlePartyKnockoutStepRoutines[];
 /* D_801EB210 */
 extern Callback         g_BattlePartyMode6Step4PhaseSubRoutines[];
 /* D_801EB218 */
@@ -376,29 +376,29 @@ extern u8               s_BattleFullPartyTargetWeights[6][3];
 /* D_801EB3B0 */
 extern Callback         g_BattleEnemyModeRoutines[];
 /* D_801EB3E4 */
-extern Callback         g_BattleEnemyMode1StepRoutines[];
+extern Callback         g_BattleEnemyEntranceStepRoutines[];
 /* D_801EB3EC */
-extern Callback         g_BattleEnemyMode1Step0PhaseRoutines[];
+extern Callback         g_BattleEnemyAppearStepRoutines[];
 /* D_801EB3F4 */
-extern Callback         g_BattleEnemyMode1Step1PhaseRoutines[];
+extern Callback         g_BattleEnemyEntryMoveStepRoutines[];
 /* D_801EB3FC */
 extern Callback         g_BattleEnemyMode3StepRoutines[];
 /* D_801EB404 */
-extern Callback         g_BattleEnemyMode5StepRoutines[];
+extern Callback         g_BattleEnemyStrikeStepRoutines[];
 /* D_801EB40C */
-extern Callback         g_BattleEnemyMode6StepRoutines[];
+extern Callback         g_BattleEnemyHitStepRoutines[];
 /* D_801EB424 */
 extern Callback         g_BattleEnemyMode6Step1PhaseRoutines[];
 /* D_801EB430 */
 extern Callback         g_BattleEnemyMode6Step3PhaseRoutines[];
 /* D_801EB444 */
-extern Callback         g_BattleEnemyMode6Step4PhaseRoutines[];
+extern Callback         g_BattleEnemyDefeatStepRoutines[];
 /* D_801EB454 */
-extern Callback         g_BattleEnemyMode6Step5PhaseRoutines[];
+extern Callback         g_BattleEnemyHpChangeStepRoutines[];
 /* D_801EB460 */
-extern Callback         g_BattleEnemyMode7StepRoutines[];
+extern Callback         g_BattleEnemyCastStepRoutines[];
 /* D_801EB46C */
-extern Callback         g_BattleEnemyMode8StepRoutines[];
+extern Callback         g_BattleEnemyActionStepRoutines[];
 /* D_801EB478 */
 extern Callback         g_BattleEnemyEscapeStepRoutines[];
 /* D_801EB494 */
@@ -806,7 +806,7 @@ extern void        Battle_PartyRecoilSlide(void);
 extern void        Battle_PartyRecoilApply(void);
 extern void        Battle_PartyRecoilWaitAnim(void);
 /* func_801E0744 */
-extern void        Battle_PartyRunMode6Step4(void);
+extern void        Battle_PartyRunKnockout(void);
 extern void        Battle_PartyKnockoutStart(void);
 /* func_801E0B64 */
 void               Battle_RebuildPartyStats(void);
@@ -892,15 +892,15 @@ void               Battle_DispatchEnemyMode(void);
 /* func_801E320C */
 extern void        Battle_EnemyModeInit(void);
 /* func_801E32AC */
-extern void        Battle_EnemyRunMode1(void);
+extern void        Battle_EnemyRunEntrance(void);
 /* func_801E32F0 */
-extern void        Battle_EnemyRunMode1Step0(void);
+extern void        Battle_EnemyRunAppear(void);
 /* func_801E3334 */
 extern void        Battle_EnemyStartAppear(void);
 /* func_801E3398 */
 extern void        Battle_EnemyGrowIn(void);
 /* func_801E3438 */
-extern void        Battle_EnemyRunMode1Step1(void);
+extern void        Battle_EnemyRunEntryStep(void);
 /* func_801E347C */
 extern void        Battle_EnemyStartEntryMove(void);
 /* func_801E352C */
@@ -923,7 +923,7 @@ extern void        Battle_EnemyRecoilSlide(void);
 extern void        Battle_EnemyRecoilApply(void);
 extern void        Battle_EnemyRecoilWaitAnim(void);
 /* func_801E4760 */
-extern void        Battle_EnemyRunMode6Step4(void);
+extern void        Battle_EnemyRunDefeat(void);
 /* func_801E47A4 */
 extern void        Battle_EnemyStartDefeatEffect(void);
 /* func_801E47E0 */
@@ -933,7 +933,7 @@ extern void        Battle_EnemyFlashDefeat(void);
 /* func_801E48D4 */
 extern void        Battle_EnemyShrinkDefeat(void);
 /* func_801E4928 */
-void               Battle_EnemyRunMode6Step5(void);
+void               Battle_EnemyRunHpChange(void);
 /* func_801E496C */
 extern void        Battle_EnemyApplyHpChange(void);
 /* func_801E4A50 */

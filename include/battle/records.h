@@ -383,12 +383,12 @@ typedef struct BattlePanelTask {
     u8                   state;     /* +0x03 short-menu state word */
     ScreenCoord          x;         /* +0x04 the panel x; battle/battle/15 reads it signed */
     ScreenCoord          y;         /* +0x06 the panel y; battle/battle/15 reads it signed */
-    u8                   unk_08;
-    u8                   unk_09;
-    BattlePanelSelection selection; /* +0x0A the selected battler slot, or the slide mode */
-    u8                   ratio;     /* +0x0B enemy value * 0x37 / divisor, floored at 1 */
-    u8                   unk_0C;
-    u8                   cursor;    /* +0x0D cleared on panel entry */
+    u8                   w;         /* +0x08 the frame width in tiles, as MenuPanelGauge.w */
+    u8                   h;         /* +0x09 the frame height in tiles, as MenuPanelGauge.h */
+    BattlePanelSelection selection; /* +0x0A the selected battler slot (MenuPanelGauge.slot), or the slide mode */
+    u8                   hp_bar;    /* +0x0B the HP bar length: enemy value * 0x37 / divisor, floored at 1 */
+    u8                   ap_bar;    /* +0x0C the AP bar length, as MenuPanelGauge.ap_bar */
+    u8                   cursor;    /* +0x0D cleared on panel entry; MenuPanelTask.flags */
     u8                   pad_0E[4]; /* +0x0E .. +0x11 */
     u16                  row_base;  /* +0x12 the panel list's first row (Battle_DrawCommandList) */
     u16                  hp;        /* +0x14 copied from EnemyBattler.hp; the HP bar's numerator */

@@ -226,38 +226,38 @@ Battle_TryAddStatus = { addr = 0x800A4238, type = "func", source = "battle routi
 Battle_RollHPDamage = { addr = 0x800A4294, type = "func", source = "Rolls the damage of the active battler's hp divided by the divisor, scaled by the random percent table D_800B498C and the target's resistance to the action's element; 0 when the target is damage-immune." }
 Battle_ResetPartyStats = { addr = 0x800A4458, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_RunGeneStep = { addr = 0x800A4688, type = "func", source = "dispatches D_800B4CAC by g_Battle.ui_step; slot 7 of the run-command table" }
-Battle_RunGeneStep0 = { addr = 0x800A46C4, type = "func", source = "dispatches D_800B4CC8 by ui_mode; slot 0 of the gene step table" }
+Battle_RunGeneLoad = { addr = 0x800A46C4, type = "func", source = "dispatches D_800B4CC8 by ui_mode; slot 0 of the gene step table" }
 Battle_LoadDraArchive = { addr = 0x800A4700, type = "func", source = "Loads the BATL_DRA archive when no choice phase is pending and advances ui_state; step 0 of the D_800B4CAC battle UI step table. The archive's job is not proven, so the name keeps the disc label." }
 Battle_EndDraLoad = { addr = 0x800A4744, type = "func", source = "Waits EMI_IsReady for the BATL_DRA stream started by Battle_LoadDraArchive, copies palette rows 0x1A and 0x1B and raises g_GfxPalettePending; step 1 of D_800B4CC8." }
 Battle_OpenMenu = { addr = 0x800A47AC, type = "func", source = "Opens the battle menu." }
-Battle_RunGeneStep2 = { addr = 0x800A4900, type = "func", source = "dispatches D_800B4CD0 by ui_mode; slot 2 of the gene step table" }
-Battle_GeneStep2Mode0 = { addr = 0x800A493C, type = "func", source = "slot 0 of D_800B4CD0, the gene step 2 mode table" }
-Battle_GeneStep2Mode1 = { addr = 0x800A4AD0, type = "func", source = "slot 1 of D_800B4CD0, the gene step 2 mode table" }
-Battle_GeneStep2Mode2 = { addr = 0x800A4B08, type = "func", source = "slot 2 of D_800B4CD0, the gene step 2 mode table" }
+Battle_RunGeneChoice = { addr = 0x800A4900, type = "func", source = "dispatches D_800B4CD0 by ui_mode; slot 2 of the gene step table" }
+Battle_GeneChoicePick = { addr = 0x800A493C, type = "func", source = "slot 0 of D_800B4CD0, the gene step 2 mode table" }
+Battle_GeneChoiceEnter = { addr = 0x800A4AD0, type = "func", source = "slot 1 of D_800B4CD0, the gene step 2 mode table" }
+Battle_GeneChoiceClose = { addr = 0x800A4B08, type = "func", source = "slot 2 of D_800B4CD0, the gene step 2 mode table" }
 Battle_LoadRe2Archive = { addr = 0x800A4B2C, type = "func", source = "Shows the battle message, then streams EMI_SLOT_BATL_RE2 and advances ui_state; step 3 of D_800B4CD0. The archive's job is not proven, so the name keeps the disc label." }
 Battle_EndRe2Load = { addr = 0x800A4BB4, type = "func", source = "Waits EMI_IsReady for the BATL_RE2 stream started by Battle_LoadRe2Archive, copies palette row 0x1B, raises g_GfxPalettePending and resets the UI step; step 4 of D_800B4CD0." }
-Battle_RunGeneStep3 = { addr = 0x800A4C08, type = "func", source = "dispatches D_800B4CE4 by ui_mode; slot 3 of the gene step table" }
-Battle_GeneStep3Mode0 = { addr = 0x800A4C44, type = "func", source = "slot 0 of D_800B4CE4, the gene step 3 mode table" }
-Battle_GeneStep3Mode1 = { addr = 0x800A4C70, type = "func", source = "slot 1 of D_800B4CE4, the gene step 3 mode table" }
-Battle_GeneStep3Mode2 = { addr = 0x800A4D3C, type = "func", source = "slot 2 of D_800B4CE4, the gene step 3 mode table" }
-Battle_GeneStep3Mode3 = { addr = 0x800A50B8, type = "func", source = "slot 3 of D_800B4CE4, the gene step 3 mode table" }
-Battle_GeneStep3Mode4 = { addr = 0x800A5120, type = "func", source = "slot 4 of D_800B4CE4, the gene step 3 mode table" }
-Battle_GeneStep3Mode5 = { addr = 0x800A5164, type = "func", source = "slot 5 of D_800B4CE4, the gene step 3 mode table" }
-Battle_GeneStep3Mode6 = { addr = 0x800A5244, type = "func", source = "slot 6 of D_800B4CE4, the gene step 3 mode table" }
-Battle_RunGeneStep4 = { addr = 0x800A52C4, type = "func", source = "dispatches D_800B4D00 by ui_mode; slot 4 of the gene step table" }
-Battle_GeneStep4Mode0 = { addr = 0x800A5300, type = "func", source = "slot 0 of D_800B4D00, the gene step 4 mode table" }
-Battle_GeneStep4Mode1 = { addr = 0x800A5330, type = "func", source = "slot 1 of D_800B4D00, the gene step 4 mode table" }
+Battle_RunGeneLeftList = { addr = 0x800A4C08, type = "func", source = "dispatches D_800B4CE4 by ui_mode; slot 3 of the gene step table" }
+Battle_GeneLeftListBegin = { addr = 0x800A4C44, type = "func", source = "slot 0 of D_800B4CE4, the gene step 3 mode table" }
+Battle_GeneLeftListOpen = { addr = 0x800A4C70, type = "func", source = "slot 1 of D_800B4CE4, the gene step 3 mode table" }
+Battle_GeneLeftListPick = { addr = 0x800A4D3C, type = "func", source = "slot 2 of D_800B4CE4, the gene step 3 mode table" }
+Battle_GeneLeftListOpenConfirm = { addr = 0x800A50B8, type = "func", source = "slot 3 of D_800B4CE4, the gene step 3 mode table" }
+Battle_GeneLeftListReturn = { addr = 0x800A5120, type = "func", source = "slot 4 of D_800B4CE4, the gene step 3 mode table" }
+Battle_GeneLeftListApply = { addr = 0x800A5164, type = "func", source = "slot 5 of D_800B4CE4, the gene step 3 mode table" }
+Battle_GeneLeftListQuit = { addr = 0x800A5244, type = "func", source = "slot 6 of D_800B4CE4, the gene step 3 mode table" }
+Battle_RunGeneGrid = { addr = 0x800A52C4, type = "func", source = "dispatches D_800B4D00 by ui_mode; slot 4 of the gene step table" }
+Battle_GeneGridBegin = { addr = 0x800A5300, type = "func", source = "slot 0 of D_800B4D00, the gene step 4 mode table" }
+Battle_GeneGridPick = { addr = 0x800A5330, type = "func", source = "slot 1 of D_800B4D00, the gene step 4 mode table" }
 Battle_StartAbilityPose = { addr = 0x800A581C, type = "func", source = "Step 2 of the ability panel step table D_800B4D00: plays common SE 4, sets D_80148627 to 2 and BATTLER_ACTION_ABILITY_ALT_POSE on the active row, and advances ui_state." }
-Battle_GeneStep4Mode3 = { addr = 0x800A5874, type = "func", source = "slot 3 of D_800B4D00, the gene step 4 mode table" }
-Battle_GeneStep4Mode4 = { addr = 0x800A58F4, type = "func", source = "slot 4 of D_800B4D00, the gene step 4 mode table" }
-Battle_RunGeneStep5 = { addr = 0x800A59AC, type = "func", source = "dispatches D_800B4D14 by ui_mode; slot 5 of the gene step table" }
-Battle_GeneStep5Mode0 = { addr = 0x800A59E8, type = "func", source = "slot 0 of D_800B4D14, the gene step 5 mode table" }
-Battle_GeneStep5Mode1 = { addr = 0x800A5A18, type = "func", source = "slot 1 of D_800B4D14, the gene step 5 mode table" }
-Battle_GeneStep5Mode2 = { addr = 0x800A5AE4, type = "func", source = "slot 2 of D_800B4D14, the gene step 5 mode table" }
-Battle_GeneStep5Mode3 = { addr = 0x800A5DE0, type = "func", source = "slot 3 of D_800B4D14, the gene step 5 mode table" }
-Battle_GeneStep5Mode4 = { addr = 0x800A5E54, type = "func", source = "slot 4 of D_800B4D14, the gene step 5 mode table" }
-Battle_GeneStep5Mode5 = { addr = 0x800A5E98, type = "func", source = "slot 5 of D_800B4D14, the gene step 5 mode table" }
-Battle_GeneStep5Mode6 = { addr = 0x800A5F80, type = "func", source = "slot 6 of D_800B4D14, the gene step 5 mode table" }
+Battle_GeneGridQuit = { addr = 0x800A5874, type = "func", source = "slot 3 of D_800B4D00, the gene step 4 mode table" }
+Battle_GeneGridEnd = { addr = 0x800A58F4, type = "func", source = "slot 4 of D_800B4D00, the gene step 4 mode table" }
+Battle_RunGeneRightList = { addr = 0x800A59AC, type = "func", source = "dispatches D_800B4D14 by ui_mode; slot 5 of the gene step table" }
+Battle_GeneRightListBegin = { addr = 0x800A59E8, type = "func", source = "slot 0 of D_800B4D14, the gene step 5 mode table" }
+Battle_GeneRightListOpen = { addr = 0x800A5A18, type = "func", source = "slot 1 of D_800B4D14, the gene step 5 mode table" }
+Battle_GeneRightListPick = { addr = 0x800A5AE4, type = "func", source = "slot 2 of D_800B4D14, the gene step 5 mode table" }
+Battle_GeneRightListOpenConfirm = { addr = 0x800A5DE0, type = "func", source = "slot 3 of D_800B4D14, the gene step 5 mode table" }
+Battle_GeneRightListReturn = { addr = 0x800A5E54, type = "func", source = "slot 4 of D_800B4D14, the gene step 5 mode table" }
+Battle_GeneRightListApply = { addr = 0x800A5E98, type = "func", source = "slot 5 of D_800B4D14, the gene step 5 mode table" }
+Battle_GeneRightListQuit = { addr = 0x800A5F80, type = "func", source = "slot 6 of D_800B4D14, the gene step 5 mode table" }
 Battle_RunGeneStep6 = { addr = 0x800A5FF0, type = "func", source = "dispatches the table at D_800B4D30 by ui_mode; slot 6 of the gene step table" }
 Battle_AppendComboIds = { addr = 0x800A7B40, type = "func", source = "appends the combo ids of one gene combination to the active battler's queued action list, skipping duplicates, and returns the new count" }
 Battle_HasGene = { addr = 0x800A82A0, type = "func", source = "battle routine; role read from the body and its callers" }
@@ -416,11 +416,11 @@ g_BattleAccessoryEffectIds = { addr = 0x800B46E4, source = "The battle effect id
 D_800B470C = { addr = 0x800B470C, size = 0x10, source = "The four byte tables that select a handler in D_800B471C." }
 g_BattleItemEffects = { addr = 0x800B471C, source = "The battle item effects, one handler per effect id: the four g_BattleItemEffectIds tables name the row that selects each handler." }
 g_BattleGeneStepRoutines = { addr = 0x800B4CAC, source = "table Battle_RunGeneStep dispatches by g_Battle.ui_step" }
-g_BattleGeneStep0ModeRoutines = { addr = 0x800B4CC8, source = "table Battle_RunGeneStep0 dispatches by g_Battle.ui_mode" }
-g_BattleGeneStep2ModeRoutines = { addr = 0x800B4CD0, source = "table Battle_RunGeneStep2 dispatches by g_Battle.ui_mode" }
-g_BattleGeneStep3ModeRoutines = { addr = 0x800B4CE4, source = "table Battle_RunGeneStep3 dispatches by g_Battle.ui_mode" }
-g_BattleGeneStep4ModeRoutines = { addr = 0x800B4D00, source = "table Battle_RunGeneStep4 dispatches by g_Battle.ui_mode" }
-g_BattleGeneStep5ModeRoutines = { addr = 0x800B4D14, source = "table Battle_RunGeneStep5 dispatches by g_Battle.ui_mode" }
+g_BattleGeneLoadStepRoutines = { addr = 0x800B4CC8, source = "table Battle_RunGeneLoad dispatches by g_Battle.ui_mode" }
+g_BattleGeneChoiceStepRoutines = { addr = 0x800B4CD0, source = "table Battle_RunGeneChoice dispatches by g_Battle.ui_mode" }
+g_BattleGeneLeftListStepRoutines = { addr = 0x800B4CE4, source = "table Battle_RunGeneLeftList dispatches by g_Battle.ui_mode" }
+g_BattleGeneGridStepRoutines = { addr = 0x800B4D00, source = "table Battle_RunGeneGrid dispatches by g_Battle.ui_mode" }
+g_BattleGeneRightListStepRoutines = { addr = 0x800B4D14, source = "table Battle_RunGeneRightList dispatches by g_Battle.ui_mode" }
 g_BattleGeneStep6Routines = { addr = 0x800B4D30, source = "table Battle_RunGeneStep6 dispatches by its mode, step or sub-step index" }
 D_800B4D7C = { addr = 0x800B4D7C, size = 0xFC, source = "Rows of 14 bytes added to the 14 bytes at D_800B6F60." }
 D_800B4E78 = { addr = 0x800B4E78, size = 0x19, source = "Five rows of five bytes." }

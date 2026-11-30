@@ -428,13 +428,13 @@ MATCH void Battle_EnemyModeInit(void) {
 }
 
 /* func_801E32AC */
-MATCH void Battle_EnemyRunMode1(void) {
-    g_BattleEnemyMode1StepRoutines[SELF(PartyMember)->header.step]();
+MATCH void Battle_EnemyRunEntrance(void) {
+    g_BattleEnemyEntranceStepRoutines[SELF(PartyMember)->header.step]();
 }
 
 /* func_801E32F0 */
-MATCH void Battle_EnemyRunMode1Step0(void) {
-    g_BattleEnemyMode1Step0PhaseRoutines[SELF(PartyMember)->unk_03]();
+MATCH void Battle_EnemyRunAppear(void) {
+    g_BattleEnemyAppearStepRoutines[SELF(PartyMember)->unk_03]();
 }
 
 /* clears local work flag 0x40, selects enemy mode 0, then resets the
@@ -479,8 +479,8 @@ MATCH void Battle_EnemyGrowIn(void) {
 }
 
 /* func_801E3438 */
-MATCH void Battle_EnemyRunMode1Step1(void) {
-    g_BattleEnemyMode1Step1PhaseRoutines[SELF(PartyMember)->unk_03]();
+MATCH void Battle_EnemyRunEntryStep(void) {
+    g_BattleEnemyEntryMoveStepRoutines[SELF(PartyMember)->unk_03]();
 }
 
 /* func_801E347C */
@@ -637,8 +637,8 @@ MATCH void Battle_EnemyModeStartAction(void) {
 }
 
 /* func_801E3A00 */
-MATCH void Battle_EnemyRunMode5(void) {
-    g_BattleEnemyMode5StepRoutines[SELF(PartyMember)->header.step]();
+MATCH void Battle_EnemyRunStrike(void) {
+    g_BattleEnemyStrikeStepRoutines[SELF(PartyMember)->header.step]();
 }
 
 /* func_801E3A44 */
@@ -671,8 +671,8 @@ MATCH void Battle_EnemyEndStrike(void) {
 }
 
 /* func_801E3B68 */
-MATCH void Battle_EnemyRunMode6(void) {
-    g_BattleEnemyMode6StepRoutines[SELF(PartyMember)->header.step]();
+MATCH void Battle_EnemyRunHit(void) {
+    g_BattleEnemyHitStepRoutines[SELF(PartyMember)->header.step]();
 }
 
 /* func_801E3BAC */
@@ -924,8 +924,8 @@ MATCH void Battle_EnemyRecoilWaitAnim(void) {
 }
 
 /* func_801E4760 */
-MATCH void Battle_EnemyRunMode6Step4(void) {
-    g_BattleEnemyMode6Step4PhaseRoutines[SELF(PartyMember)->unk_03]();
+MATCH void Battle_EnemyRunDefeat(void) {
+    g_BattleEnemyDefeatStepRoutines[SELF(PartyMember)->unk_03]();
 }
 
 /* func_801E47A4 */
@@ -997,8 +997,8 @@ MATCH void Battle_EnemyShrinkDefeat(void) {
 }
 
 /* func_801E4928 */
-MATCH void Battle_EnemyRunMode6Step5(void) {
-    g_BattleEnemyMode6Step5PhaseRoutines[SELF(PartyMember)->unk_03]();
+MATCH void Battle_EnemyRunHpChange(void) {
+    g_BattleEnemyHpChangeStepRoutines[SELF(PartyMember)->unk_03]();
 }
 
 /* func_801E496C */
@@ -1042,8 +1042,8 @@ MATCH void Battle_EnemyEndHpChange(void) {
 }
 
 /* func_801E4AE8 */
-MATCH void Battle_EnemyRunMode7(void) {
-    g_BattleEnemyMode7StepRoutines[SELF(PartyMember)->header.step]();
+MATCH void Battle_EnemyRunCast(void) {
+    g_BattleEnemyCastStepRoutines[SELF(PartyMember)->header.step]();
 }
 
 /* func_801E4B2C */
@@ -1106,8 +1106,8 @@ MATCH void Battle_EnemyAdvanceMode(void) {
 }
 
 /* func_801E4D8C */
-MATCH void Battle_EnemyRunMode8(void) {
-    g_BattleEnemyMode8StepRoutines[SELF(PartyMember)->header.step]();
+MATCH void Battle_EnemyRunAction(void) {
+    g_BattleEnemyActionStepRoutines[SELF(PartyMember)->header.step]();
     Battle_EnemyResetWhenEffectPlaying();
 }
 

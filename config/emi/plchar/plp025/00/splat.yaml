@@ -22,4 +22,11 @@ segments:
     align: 4
     subsegments:
       - [0x1BA8, bin, g_PlCharRyuRouteModeStepRoutines]
+      - [0x1BB4, bin, g_PlCharWalkProbeModeRoutines]
+      - [0x1BC0, bin, g_PlCharGarrRouteModeRoutines]
+      - [0x1BCC, bin, g_PlCharGarrFieldTaskModeRoutines]
+      - [0x1BD4, bin, g_PlCharMomoRouteModeRoutines]
+      - [0x1BE0, bin, g_PlCharLinkSlotModeRoutines]
+      - [0x1BEC, bin, g_PlCharRouteModeRoutines]
+      - [0x1BF8, bin, g_PlCharCharacterModeRoutines]
   - [0x1C04]

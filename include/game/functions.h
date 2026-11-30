@@ -60,10 +60,10 @@ void Actor_ShatterStart(void);
 void Actor_ShatterRun(Actor* actor);
 /* func_801A0048 */
 bool Area_RequestLinkAtCell(s32 cell_x, s32 cell_y);
-/* func_801A0514 */
-void func_801A0514(void);
-/* func_801A061C */
-void func_801A061C(void);
+/* Area_QueueActors */
+void Area_QueueActors(void);
+/* Area_QueueBattleActors */
+void Area_QueueBattleActors(void);
 /* func_801A18C8 */
 void func_801A18C8(Actor* record);
 /* func_801A1AE4 */
@@ -82,8 +82,8 @@ void func_801AC1DC(s32* out, u8 selector);
 void UI_CursorDrawName(s32 line_x, s32 line_y, s32 line_length, s32 line_mode);
 /* func_801AF390 */
 s32  func_801AF390(s16 x, s16 y, u8* table, s32 flags);
-/* func_801AF5B0 */
-u8   func_801AF5B0(s32 item_category, s32 character_index, s32 ability_type);
+/* Char_CanUseAbility */
+u8   Char_CanUseAbility(s32 item_category, s32 character_index, s32 ability_type);
 /* func_801AFD10 */
 s32  UI_ScrollList(u8* first_row, u8* scroll_y, u8* extra_rows, u8* scroll);
 /* func_801AFF90 */

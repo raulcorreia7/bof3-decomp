@@ -21,4 +21,10 @@ segments:
     align: 4
     subsegments:
       - [0x11EC, bin, g_PlCharTeepoRouteModeRoutines]
+      - [0x11F8, bin, g_PlCharPersonalActionModeRoutines]
+      - [0x1200, bin, g_PlCharPersonalActionSubModeRoutines]
+      - [0x1214, bin, g_PlCharFacingTurnSubModeRoutines]
+      - [0x1220, bin, g_PlCharReiRouteModeRoutines]
+      - [0x122C, bin, g_PlCharRouteModeRoutines]
+      - [0x1238, bin, g_PlCharCharacterModeRoutines]
   - [0x1244]

@@ -70,7 +70,7 @@ Callback g_ActorTypes[187] = {WorldMap_StepWalk,
                               func_801D1B10,
                               Scene_StepToggleLock,
                               func_801D20C8,
-                              func_8019A3B8,
+                              Actor_ScreenSpriteRun,
                               func_801F70F0,
                               func_801F7440,
                               func_801F7A18,
@@ -89,7 +89,7 @@ Callback g_ActorTypes[187] = {WorldMap_StepWalk,
                               WorldMap_StepFlock,
                               Actor_RockRun,
                               Actor_RunTaskMode,
-                              func_8019A804,
+                              Actor_ScreenSpriteDriftRun,
                               func_801D42A0,
                               func_8019C620,
                               func_801F73B8,
@@ -116,7 +116,7 @@ Callback g_ActorTypes[187] = {WorldMap_StepWalk,
                               Camera_PanZoomRun,
                               Actor_TossRun,
                               (Callback)func_801F2C04,
-                              func_8019DDCC,
+                              Actor_DebrisRun,
                               func_801F2C44,
                               func_801F73BC,
                               func_8019B10C,
@@ -266,15 +266,15 @@ WorldMapRegion g_WorldMapRegions[WORLD_MAP_REGION_COUNT] = {
     {func_801F2DB0, func_801F448C, func_801F4038, func_801F32E0, func_801F4628, &D_801F4C48, AREA_ID_DRAGNIER_WORLD_MAP, {0, 0, 0}},
 };
 
-Callback D_801C8090[3] = {func_8019A3FC, func_8019A53C, func_8019A7D4};
+Callback g_ActorScreenSpriteModeRoutines[3] = {Actor_ScreenSpriteStart, Actor_ScreenSpriteTypeRun, Actor_ScreenSpriteEnd};
 
-u8 s_SceneHandlerIds[8] = {0x00, 0x00, 0x02, 0x01, 0x03, 0x04, 0x00, 0x00};
+u8 s_ActorScreenSpriteScripts[8] = {0x00, 0x00, 0x02, 0x01, 0x03, 0x04, 0x00, 0x00};
 
-Callback D_801C80A4[6] = {func_8019A580, func_8019A580, func_8019A580, func_8019A6AC, func_8019A580, func_8019A630};
+Callback g_ActorScreenSpriteTypeRoutines[6] = {Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink, Actor_ScreenSpriteFade, Actor_ScreenSpriteBlink, Actor_ScreenSpritePlayOnce};
 
-Callback D_801C80BC[3] = {func_8019A3FC, func_8019A848, func_8019A7D4};
+Callback g_ActorScreenSpriteDriftModeRoutines[3] = {Actor_ScreenSpriteStart, Actor_ScreenSpriteDriftTypeRun, Actor_ScreenSpriteEnd};
 
-Callback D_801C80C8[6] = {func_8019A580, func_8019A580, func_8019A580, func_8019A6AC, func_8019A580, func_8019A630};
+Callback g_ActorScreenSpriteDriftTypeRoutines[6] = {Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink, Actor_ScreenSpriteFade, Actor_ScreenSpriteBlink, Actor_ScreenSpritePlayOnce};
 
 Callback g_CameraAnglePanModeRoutines[3] = {Camera_PanAngleStart, Camera_PanAngleStep, Camera_PanAngleEnd};
 
@@ -309,9 +309,9 @@ Callback g_ActorBlockModeRoutines[ACTOR_BLOCK_MODE_COUNT] = {
     /* ACTOR_BLOCK_MODE_SHATTER */ Actor_BlockShatter,
 };
 
-Callback D_801C8164[6] = {func_8019DE10, func_8019E264, func_8019E424, func_8019E780, func_8019E918, func_8019EAD4};
+Callback g_ActorDebrisModeRoutines[6] = {Actor_DebrisBurstRun, Actor_DebrisHopRun, Actor_DebrisRainRun, Actor_DebrisFallRun, Actor_DebrisDriftRun, Actor_DebrisEnd};
 
-Callback D_801C817C[4] = {func_8019DE54, func_8019DF8C, func_8019DFB4, func_8019E1A0};
+Callback g_ActorDebrisBurstStepRoutines[4] = {Actor_DebrisBurstStart, Actor_DebrisBurstEnd, Actor_DebrisPieceStart, Actor_DebrisPieceFly};
 
 u8 s_AreaSEIds[12] = {AREA_ID_MCNEIL_BEFORE_NUE,
                       AREA_ID_CEDAR_WOODS_BUNYAN_BEFORE_NUE,
@@ -326,20 +326,20 @@ u8 s_AreaSEIds[12] = {AREA_ID_MCNEIL_BEFORE_NUE,
                       0x00,
                       0x00};
 
-Callback D_801C8198[2] = {func_8019E2A8, func_8019E36C};
+Callback g_ActorDebrisHopStepRoutines[2] = {Actor_DebrisHopStart, Actor_DebrisHopFall};
 
-Callback D_801C81A0[4] = {func_8019E468, func_8019E4A8, func_8019E5D4, func_8019E6F8};
+Callback g_ActorDebrisRainStepRoutines[4] = {Actor_DebrisRainStart, Actor_DebrisRainSpawn, Actor_DebrisRainPieceStart, Actor_DebrisRainPieceFall};
 
-Callback D_801C81B0[2] = {func_8019E7C4, func_8019E884};
+Callback g_ActorDebrisFallStepRoutines[2] = {Actor_DebrisFallStart, Actor_DebrisFallDrop};
 
-Callback D_801C81B8[2] = {func_8019E95C, func_8019EA60};
+Callback g_ActorDebrisDriftStepRoutines[2] = {Actor_DebrisDriftStart, Actor_DebrisDriftMove};
 
 Callback g_ActorFacingProbeModeRoutines[3] = {func_8019EB38, func_8019EC20, func_8019ED40};
 
-Callback g_ActorValuePopupModeRoutines[4] = {func_8019F310, func_8019F384, func_8019F430, func_8019F4F8};
+Callback g_ActorValuePopupModeRoutines[4] = {Actor_ValuePopupStart, Actor_ValuePopupHold, Actor_ValuePopupFall, Actor_ValuePopupBounce};
 
 Callback g_TaskModeRoutines[105] = {
-    func_8019F9D0,           func_801F7D04,           WorldMap_DrawClouds,     WorldMap_DrawClouds,     func_801F3120,           func_801F4CDC,           (Callback)func_801F2C04,
+    Actor_SelectModeFromParam,           func_801F7D04,           WorldMap_DrawClouds,     WorldMap_DrawClouds,     func_801F3120,           func_801F4CDC,           (Callback)func_801F2C04,
     (Callback)func_801F2C04, func_801F31AC,           (Callback)func_801F2C04, func_801F37B0,           func_801F35FC,           (Callback)func_801F3944, func_801F3D60,
     func_801F2C1C,           func_801F3014,           func_801F2E98,           (Callback)func_801F2C04, (Callback)func_801F2C04, func_801F33B4,           func_80117A30,
     (Callback)func_801F2C04, func_801F3448,           func_801F3BD0,           func_801F4F00,           (Callback)func_801F2C04, func_801F52F8,           func_801F3F34,

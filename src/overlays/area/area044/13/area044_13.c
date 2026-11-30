@@ -153,7 +153,7 @@ MATCH void func_801F318C(u8 facing, u8 actor_index) {
     g_PartyActors[actor_index].vel.y = step_y >> 2;
     for (i = 1; i < g_Game.party_size; i++) {
         SELF_SET(&g_Game.members[i]);
-        slot = func_8014DE78() - 0x1E;
+        slot = Area_FindOverlappingActor() - 0x1E;
         if (slot != actor_index) {
             continue;
         }

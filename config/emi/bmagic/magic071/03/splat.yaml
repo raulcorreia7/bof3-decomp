@@ -8,6 +8,8 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
+      - [0x4, bin, g_BMagicSparkleModeRoutines]
+      - [0x1C, bin, g_BMagicSparkleStepRoutines]
       - [0x28, c, magic071_03]
       - [0x44C, c, effect_sparkle_fade]
       - [0x6DC, c, effect_sparkle]

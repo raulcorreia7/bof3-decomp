@@ -509,7 +509,7 @@ MATCH void func_801E3F5C(MenuPanelTask* panel) {
                 row = i * 0x10 + 0x1A;
                 UI_TextDraw(((u16)panel->pos.vx + 7), ((u16)panel->pos.vy + row), UI_TEXT_DIM, TEXT_LENGTH_MAX, (u8*)color);
                 UI_TextDraw(((u16)panel->pos.vx + 7), ((u16)panel->pos.vy + row - 2), UI_TEXT_HIGHLIGHT, TEXT_LENGTH_MAX, (u8*)color);
-            } else if (i == panel->v.pick.row) {
+            } else if (i == panel->v.pick.cursor) {
                 row = i * 0x10 + 0x1A;
                 UI_TextDraw(((u16)panel->pos.vx + 7), ((u16)panel->pos.vy + row), UI_TEXT_DIM, TEXT_LENGTH_MAX, (u8*)color);
                 UI_TextDraw(((u16)panel->pos.vx + 7), ((u16)panel->pos.vy + row - 2), 0, TEXT_LENGTH_MAX, (u8*)color);

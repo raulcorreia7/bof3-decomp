@@ -21,4 +21,8 @@ segments:
     align: 4
     subsegments:
       - [0x42C, bin, g_BossEnemyScript]
+      - [0x438, bin, g_BossEnemyActions]
+      - [0x440, bin, g_BossModeRoutines]
+      - [0x470, bin, g_BossStepRoutines]
+      - [0x488, bin, g_BossEnemyScriptModeRoutines]
   - [0x494]

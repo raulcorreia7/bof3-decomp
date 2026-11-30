@@ -17,4 +17,5 @@ segments:
     align: 4
     subsegments:
       - [0x820, bin, g_BMagicEffectModeRoutines]
+      - [0x824, bin, g_BMagicGloomFlareStepRoutines]
   - [0x834]

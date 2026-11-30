@@ -8,6 +8,7 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, bin, g_BMagicModule]
+      - [0x4, bin, g_BMagicRingModeRoutines]
       - [0x10, c, magic091_03]
       - [0x374, c, bmagic_ring_band]
       - [0xBB0, c, bmagic_ring_disc]

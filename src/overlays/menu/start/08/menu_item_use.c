@@ -367,8 +367,3 @@ MATCH s32 Menu_Item_Use(u8 save_slot, u8 item_id, u8 record_value) {
     }
     return D_801ED24C[g_SaveRecordTypeCommands[item_id]](save_slot, record_value) & BYTE_MASK;
 }
-
-/* func_801E8D14 */
-MATCH void Menu_RunStartPanel(void) {
-    g_MenuStartPanelModeRoutines[g_UIPanelCurrent->mode]();
-}

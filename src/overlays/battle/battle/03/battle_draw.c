@@ -10,7 +10,7 @@
 /* func_801D94D4 */
 MATCH void Battle_DrawSmallNumber(s32 x, u32 y, s32 clut_index, s32 text_value) {
     u8    index;
-    u8    temp;
+    u8    glyph;
     u8    digit;
     SPRT* packet;
     u16   clut;
@@ -24,10 +24,10 @@ MATCH void Battle_DrawSmallNumber(s32 x, u32 y, s32 clut_index, s32 text_value) 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
 
     do {
-        temp = g_UITextFormatBuffer[index];
-        if (temp != ' ') {
-            g_UITextFormatBuffer[index] = temp - '0';
-            packet                      = GFX_CURSOR(SPRT);
+        glyph = g_UITextFormatBuffer[index];
+        if (glyph != ' ') {
+            g_UITextFormatBuffer[index] = glyph - '0';
+            packet                      = (SPRT*)g_GfxPrimCursor;
             clut                        = GetClut((clut_index & BYTE_MASK) << 4, STAGE_PALETTE_Y);
             packet->clut                = clut;
             setRGB0(packet, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
@@ -58,7 +58,7 @@ MATCH void Battle_DrawNumber(s16 x, s16 y, u8 palette, u16 value) {
     do {
         if (g_UITextFormatBuffer[i] != ' ') {
             g_UITextFormatBuffer[i] -= '0';
-            prim = GFX_CURSOR(SPRT);
+            prim = (SPRT*)g_GfxPrimCursor;
             setClut(prim, palette * 16, STAGE_PALETTE_Y);
             setRGB0(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
             setXY0(prim, x, y);
@@ -78,7 +78,7 @@ MATCH void Battle_DrawDamageLabel(s32 x, s32 y, s32 palette, s32 label) {
 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
 
-    packet       = GFX_CURSOR(SPRT);
+    packet       = (SPRT*)g_GfxPrimCursor;
     clut         = GetClut((palette & BYTE_MASK) << 4, STAGE_PALETTE_Y);
     packet->clut = clut;
     setRGB0(packet, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
@@ -94,12 +94,12 @@ MATCH void Battle_DrawDimOverlay(void) {
     TILE* tile;
 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y));
-    tile = GFX_CURSOR(TILE);
+    tile = (TILE*)g_GfxPrimCursor;
     SetTile(tile);
     setWH(tile, 960, SCREEN_HEIGHT);
     setXY0(tile, 0, 0);
     setRGB0(tile, 40, 40, 40);
-    PSX_SET_SEMI_TRANSPARENT(tile);
+    SetSemiTrans(tile, 1);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }
 
@@ -108,11 +108,11 @@ MATCH void Battle_DrawFadeTile(s16 x, s16 y, u8 size_index) {
     TILE* tile;
 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y));
-    tile = GFX_CURSOR(TILE);
+    tile = (TILE*)g_GfxPrimCursor;
     SetTile(tile);
     setXY0(tile, x, y);
-    LOHU(tile->w) = D_801EAE50[size_index * 2];
-    LOHU(tile->h) = D_801EAE52[size_index * 2];
+    *(u16*)&tile->w = D_801EAE50[size_index * 2];
+    *(u16*)&tile->h = D_801EAE52[size_index * 2];
     setRGB0(tile, g_ScratchPad.cells.bytes[0], g_ScratchPad.cells.bytes[1], g_ScratchPad.cells.bytes[2]);
     PSX_SET_SEMI_TRANSPARENT(tile);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
@@ -122,7 +122,7 @@ MATCH void Battle_DrawPanelShape(s16 x, s16 y, s32 shape_index, s32 shade) {
     POLY_F4* prim;
     s8*      selector;
 
-    prim = GFX_CURSOR(POLY_F4);
+    prim = (POLY_F4*)g_GfxPrimCursor;
     SetPolyF4(prim);
     shape_index = (shape_index & BYTE_MASK) * 0x10;
     setXY4(prim, x + *(s16*)((u8*)&D_801EAD30 + shape_index), y + *(s16*)((u8*)&D_801EAD30 + shape_index + 2), x + *(s16*)((u8*)&D_801EAD30 + shape_index + 4),
@@ -143,7 +143,7 @@ MATCH void Battle_DrawWindowTile(s16 x, s16 y, u8 template_index, u8 shade) {
     TILE* tile;
     s8*   selector;
 
-    tile = GFX_CURSOR(TILE);
+    tile = (TILE*)g_GfxPrimCursor;
     SetTile(tile);
     setXY0(tile, x, y);
     setWH(tile, D_801EAE50[template_index * 2], D_801EAE52[template_index * 2]);
@@ -159,16 +159,16 @@ MATCH void Battle_DrawWindowTile(s16 x, s16 y, u8 template_index, u8 shade) {
 MATCH void Battle_DrawTile(s16 x, s16 y, u8 template_index, u16 packed_color, u8 semi_trans) {
     TILE* tile;
     u16   color;
-    u16   v;
+    u16   height;
 
-    tile = GFX_CURSOR(TILE);
+    tile = (TILE*)g_GfxPrimCursor;
     SetTile(tile);
     setXY0(tile, x, y);
     tile->w = D_801EAE50[template_index * 2];
     color   = packed_color;
-    v       = D_801EAE52[template_index * 2];
+    height  = D_801EAE52[template_index * 2];
     setRGB0(tile, (color >> 7) & 0xF8, (color >> 2) & 0xF8, PSX_COLOR_R(packed_color) * 8);
-    tile->h = v;
+    tile->h = height;
     SetSemiTrans(tile, semi_trans);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }
@@ -179,7 +179,7 @@ MATCH void Battle_DrawGaugeBar(s32 x, s32 y, s32 width, s32 cap_width, u8 varian
     POLY_FT4* poly;
     s32       flag;
 
-    poly = GFX_CURSOR(POLY_FT4);
+    poly = (POLY_FT4*)g_GfxPrimCursor;
     flag = variant;
     SetPolyFT4(poly);
     poly->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y);
@@ -197,7 +197,7 @@ MATCH void Battle_DrawGaugeBar(s32 x, s32 y, s32 width, s32 cap_width, u8 varian
     }
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
 
-    poly = GFX_CURSOR(POLY_FT4);
+    poly = (POLY_FT4*)g_GfxPrimCursor;
     SetPolyFT4(poly);
     poly->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y);
     poly->clut  = GetClut(0xB0, STAGE_PALETTE_Y);
@@ -218,7 +218,7 @@ MATCH void Battle_DrawStatLabel(s32 x, s32 y, s32 label) {
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
 
     texture_u = (label & BYTE_MASK) << 4;
-    sprite    = GFX_CURSOR(SPRT);
+    sprite    = (SPRT*)g_GfxPrimCursor;
     setWH(sprite, 16, 8);
     sprite->clut = STAGE_PALETTE_CLUT;
     setRGB0(sprite, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
@@ -241,7 +241,7 @@ MATCH void Battle_DrawTileSprite(s32 origin_x, s32 origin_y, s32 tile_offset, s3
     s32       palette_index;
     POLY_FT4* primitive;
 
-    primitive      = GFX_CURSOR(POLY_FT4);
+    primitive      = (POLY_FT4*)g_GfxPrimCursor;
     x              = origin_x;
     y              = origin_y;
     palette_offset = tile_offset;
@@ -251,7 +251,7 @@ MATCH void Battle_DrawTileSprite(s32 origin_x, s32 origin_y, s32 tile_offset, s3
     *(volatile u16*)&primitive->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y);
     palette_index &= BYTE_MASK;
     /* FAKE: retail reads g_WindowStyle as s8. */
-    setClut(primitive, (((LOB(g_WindowStyle)) * 2) + palette_index) * 16, STAGE_PALETTE_Y + 1);
+    setClut(primitive, (((*(s8*)&g_WindowStyle) * 2) + palette_index) * 16, STAGE_PALETTE_Y + 1);
     start_x = x;
     setRGB0(primitive, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
     start_y = y;
@@ -280,7 +280,7 @@ MATCH void func_801DA328(s16 x, s16 y, u8 u, u8 v, u8 clut_x) {
 
     clut = clut_x;
     clut &= 0x3F;
-    sprite = GFX_CURSOR(SPRT);
+    sprite = (SPRT*)g_GfxPrimCursor;
     setWH(sprite, 8, 8);
     sprite->clut = 0x7800 | clut;
     setRGB0(sprite, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
@@ -307,7 +307,7 @@ MATCH void Battle_DrawBlendedLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8
     LINE_F2* primitive;
 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
-    primitive = GFX_CURSOR(LINE_F2);
+    primitive = (LINE_F2*)g_GfxPrimCursor;
     SetLineF2(primitive);
     setRGB0(primitive, r, g, b);
     setXY0(primitive, x0, y0);
@@ -321,13 +321,13 @@ MATCH void Battle_DrawPanelLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b
     LINE_F2* primitive;
 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
-    primitive = GFX_CURSOR(LINE_F2);
+    primitive = (LINE_F2*)g_GfxPrimCursor;
     SetLineF2(primitive);
     setRGB0(primitive, r, g, b);
     setXY0(primitive, x0, y0);
     primitive->x1 = x1;
     primitive->y1 = y1;
-    PSX_SET_SEMI_TRANSPARENT(primitive);
+    SetSemiTrans(primitive, 1);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F2));
 }
 
@@ -370,7 +370,7 @@ MATCH u8 func_801DA69C(u32 enemy_index) {
  * from the surviving ones, after sizing the enemy side. */
 MATCH void Battle_BuildCommandOrder(void) {
     BattleRank entries[BATTLE_PARTY_CHARACTERS_COUNT];
-    BattleRank temp;
+    BattleRank held;
     u8         n;
     u16        total;
     u8         i;
@@ -405,9 +405,9 @@ MATCH void Battle_BuildCommandOrder(void) {
         for (n = 0; n < count - 1; n++) {
             for (i = n + 1; i < count; i++) {
                 if (entries[n].value < entries[i].value) {
-                    temp       = entries[n];
+                    held       = entries[n];
                     entries[n] = entries[i];
-                    entries[i] = temp;
+                    entries[i] = held;
                 }
             }
         }

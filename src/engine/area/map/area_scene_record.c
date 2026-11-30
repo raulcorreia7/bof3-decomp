@@ -42,7 +42,7 @@ MATCH bool Area_SceneSelectRecord(s32 wanted_id) {
     return true;
 }
 
-MATCH s8 func_8014DE78(void) {
+MATCH s8 Area_FindOverlappingActor(void) {
     Actor* self;
     s32    range;
     s8     i;

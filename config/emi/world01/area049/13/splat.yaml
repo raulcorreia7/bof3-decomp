@@ -17,5 +17,7 @@ segments:
     vram: 0x8011818C
     align: 4
     subsegments:
-      - [0x118C, bin, D_8011818C]
+      - [0x118C, bin, area049_13_data]
+      - [0x11AC, bin, g_AreaStepRoutines]
+      - [0x11B4, bin, g_AreaStep2Routines]
   - [0x11E0]

@@ -57,7 +57,7 @@ u8 D_801E5D24[8] = "SKILL";
 
 Callback g_AbilityStockCommands[3] = {Menu_PackAbilityStock, Menu_SortAbilityStockByCostDescending, Menu_SortAbilityStockByCostAscending};
 
-u8 D_801E5D38[4] = "Ink";
+u8 D_801E5D38[] = "Ink";
 
 Callback g_ShopStep9StepRoutines[SHOP_STEP9_COUNT] = {Shop_RunStep9Sub0, Shop_RunStep9Sub1, Shop_RunStep9Sub2};
 

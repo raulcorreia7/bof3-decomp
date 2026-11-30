@@ -31,7 +31,7 @@ loop_1:
     return entry;
 }
 
-MATCH void func_801A0514(void) {
+MATCH void Area_QueueActors(void) {
     s32    index;
     s32    slot_u8;
     Actor* entity;
@@ -84,7 +84,7 @@ MATCH void func_801A0514(void) {
     } while (next_u8 < ENTITY_MAX);
 }
 
-MATCH void func_801A061C(void) {
+MATCH void Area_QueueBattleActors(void) {
     u32    index;
     Actor* entity;
     u32    type;

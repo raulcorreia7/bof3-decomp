@@ -471,6 +471,7 @@ Script_AnimStepOnce = { addr = 0x8014DAEC, type = "func", source = "As the loopi
 Script_AnimStageStep = { addr = 0x8014DB98, type = "func", source = "Stages the next two-byte step of the animation stream at +0x50: the delay byte to +0x4A, the frame byte through the frame table at +0x54 to +0x5A, then +0x58 += 2. Called by the loop and one-shot step functions and Script_Seek." }
 Actor_SelectSprite = { addr = 0x8014DC08, type = "func", source = "Selects a sprite record of the actor: its sheet, animation and mirror." }
 Area_SceneSelectRecord = { addr = 0x8014DD3C, type = "func", source = "Finds a scene record by id." }
+Area_FindOverlappingActor = { addr = 0x8014DE78, type = "func", source = "Returns the index of the ready actor of type ten whose range box holds the running actor, or -1." }
 Actor_ReadValue = { addr = 0x8014DFE8, type = "func", source = "Reads a field record value for the actor." }
 SYS_ReadCD = { addr = 0x8014E0A8, type = "func", source = "Reads sectors from the CD." }
 SYS_LoadExe = { addr = 0x8014E0FC, type = "func", source = "Loads the logo executable from the CD." }

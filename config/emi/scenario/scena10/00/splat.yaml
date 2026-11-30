@@ -19,4 +19,9 @@ segments:
     align: 4
     subsegments:
       - [0x7BCC, bin, g_ItemWindowBoxes]
+      - [0x7C0C, bin, g_SceneEntityDispatch]
+      - [0x7C20, bin, g_SceneActorModeRoutines]
+      - [0x7CF4, bin, g_SceneFrameRoutines]
+      - [0x7D00, bin, g_SceneStateRoutines]
+      - [0x7D7C, bin, g_SceneActorDispatch]
   - [0x7DE0]

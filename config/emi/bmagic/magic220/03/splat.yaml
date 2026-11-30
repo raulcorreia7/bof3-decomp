@@ -17,5 +17,6 @@ segments:
     align: 4
     subsegments:
       - [0x1ADC, bin, g_BMagicEffectModeRoutines]
+      - [0x1AE0, bin, g_BMagicGeoBreathChildRoutines]
       - [0x1B10, bin, D_801F0710]
   - [0x3910]

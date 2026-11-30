@@ -107,13 +107,13 @@ void        func_801DE560(u8 event_type, u8 event_value, u8 group, u8 timer, u8*
 void        Battle_EnemyRequestStance(void);
 void        Battle_EnemyRunIdle(void);
 void        Battle_EnemyModeStartAction(void);
-void        Battle_EnemyRunMode5(void);
-void        Battle_EnemyRunMode6(void);
+void        Battle_EnemyRunStrike(void);
+void        Battle_EnemyRunHit(void);
 void        Battle_EnemyEnterStep1(void);
 void        Battle_EnemyRunMode6Step1(void);
 void        Battle_EnemyRunMode6Step3(void);
-void        Battle_EnemyRunMode7(void);
-void        Battle_EnemyRunMode8(void);
+void        Battle_EnemyRunCast(void);
+void        Battle_EnemyRunAction(void);
 void        Battle_EnemyRunEscapeStep(void);
 void        func_801E5288(void);
 void        Battle_EnemyDoNothing(void);

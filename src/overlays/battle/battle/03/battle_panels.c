@@ -26,9 +26,10 @@ MATCH void Battle_DrawPartyPanel(s16 x, s16 y) {
         Battle_DrawGaugeBar(column_x, (s16)(y + 0xE), g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].v.gauge.hp_bar, g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].flags, 0);
         if (g_Game.members[i].chr.stats.max_ap != 0) {
             Battle_DrawPanelLine(column_x, (s16)(y + 0xE), (s16)(x + (g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].v.gauge.ap_bar + 0x14)), (s16)(y + 0xE), 100, 0, 200);
-            if (g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].unk_0E != 0) {
+            if (g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].ap_extra_bar != 0) {
                 Battle_DrawPanelLine((s16)(x + (g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].v.gauge.ap_bar + 0x14)), (s16)(y + 0xE),
-                                     (s16)(g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].unk_0E + (g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].v.gauge.ap_bar + column_x)), (s16)(y + 0xE), 200, 0, 0);
+                                     (s16)(g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].ap_extra_bar + (g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].v.gauge.ap_bar + column_x)), (s16)(y + 0xE), 200,
+                                     0, 0);
             }
         }
         if (g_Game.members[i].chr.status & 0x4000) {
