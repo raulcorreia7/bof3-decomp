@@ -5816,7 +5816,7 @@ next_column:
         task                 = SELF(Actor);
     retry:
         roll   = fish->roll_90;
-        limit  = LIMIT_TABLE[task->unk_06 * FISHING_TYPE_STRIDE];
+        limit  = LIMIT_TABLE[task->work[3] * FISHING_TYPE_STRIDE];
         masked = roll & 0xFFFF;
         if (limit < masked) {
             fish->roll_90 = roll - (limit >> 1);
