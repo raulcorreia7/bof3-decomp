@@ -72,16 +72,16 @@ MATCH void Game_FadeBlackUpdate(void) {
 }
 
 MATCH void func_801A3A08(void) {
-    Actor* work;
+    Actor* actor;
     u16    mode;
 
-    work = SELF(Actor);
-    if (!(work->header.flags & ACTOR_FLAG_HIDDEN)) {
-        mode = work->work[3];
+    actor = SELF(Actor);
+    if (!(actor->header.flags & ACTOR_FLAG_HIDDEN)) {
+        mode = actor->work[3];
         /* Retail shares one dispatch tail for both mode tests. */
         if ((u8)mode == 1 || (u32)(mode - 3) < 2)
             goto dispatch;
-    } else if (work->work[3] == 4) {
+    } else if (actor->work[3] == 4) {
         goto dispatch; /* Retail shares one dispatch tail for both mode tests. */
     }
     if (((g_CurrentActor)->unk_94 & 0x7F) != 0x7F) {
