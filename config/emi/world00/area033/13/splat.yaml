@@ -7,7 +7,7 @@ segments:
     align: 4
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
-      - [0x0, .data, g_AreaModuleId]
+      - [0x0, .data, overlay_header]
       - [0x4, c, area033_13]
       - [0x394, c, area_scene_init_actor]
       - [0x420, c, area_screen]

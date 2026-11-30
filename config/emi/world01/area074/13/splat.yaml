@@ -1,20 +1,19 @@
 sha1: 016c3eff116106a3292dfa2bf0eb168801dcf071
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x801F2C00
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
-      - [0x0, .data, g_AreaModuleId]
-      - [0x4, c, area074_13]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
+      - [0x0, .data, overlay_header]
+  - name: main
     type: code
-    start: 0x2CC
-    vram: 0x801F2ECC
+    start: 0x4
+    vram: 0x801F2C04
     align: 4
+    section_order: [.text, .data, .rodata, .bss]
     subsegments:
-      - [0x2CC, .data, D_801F2ECC]
+      - [0x4, c, area074_13]
+      - [0x2CC, .data, area074_13]
   - [0x108C]
