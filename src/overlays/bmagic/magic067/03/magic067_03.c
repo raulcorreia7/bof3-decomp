@@ -313,7 +313,7 @@ MATCH static void BMagic_DispatchEffectStepAt12(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnZeroTick.h"
 
-MATCH void func_801F038C(void) {
+MATCH static void func_801F038C(void) {
     StepHandlers3 handlers;
 
     handlers = D_801EEC18;

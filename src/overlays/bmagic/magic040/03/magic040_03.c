@@ -79,7 +79,7 @@ MATCH static void BMagic_EnlightenApply(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EEF8C(void) {
+MATCH static void func_801EEF8C(void) {
     StepHandlers4 handlers = D_801EEC10;
     u8            next_09;
 

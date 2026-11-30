@@ -38,7 +38,7 @@ MATCH void BMagic_DispatchEffectModeAt1(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 1, D_801F21F0);
 }
 
-MATCH void func_801EF768(void) {
+MATCH static void func_801EF768(void) {
     StepHandlers3 handlers;
     u8            radius;
 

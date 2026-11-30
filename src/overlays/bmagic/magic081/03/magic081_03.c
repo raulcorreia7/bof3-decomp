@@ -95,7 +95,7 @@ MATCH static void BMagic_RottenBreathEnd(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF058(void) {
+MATCH static void func_801EF058(void) {
     StepHandlers3 handlers;
 
     handlers = D_801EEC14;

@@ -45,9 +45,6 @@ void BMagic_SuperComboAfterimageSpawn(void);
 
 /* The target column of g_BattleEffects: each store forms its own slot base. */
 extern BattleEffectTargetColumn D_801EC3A4[];
-
-/* D_801EEC04 */
-extern StepRoutines5 g_BMagicSuperComboStrikeStepRoutines;
 /* D_801EEC18 */
 extern StepHandlers4            g_BMagicSuperComboAfterimageStepRoutines;
 /* D_801F0A84 */
@@ -63,21 +60,14 @@ void                            BMagic_SuperComboDrawButton(s32 button);
 /* A palette fade colour per row: the signed red, green and blue steps. */
 /* D_801F0A78 */
 extern RGBS8 g_BMagicSuperComboAfterimageTints[];
-/* D_801F0A84 */
-extern u8    g_BMagicSuperComboPressTimes[];
-/* D_801F0A98 */
-extern u8    g_BMagicSuperComboButtonMasks[];
 
 /* The letter count of each label, which centres it, and its glyph codes, 0 at the end and 0xFF for a space. */
 /* D_801F0A9C */
-extern u8       g_BMagicSuperComboLabelLengths[];
+extern u8 g_BMagicSuperComboLabelLengths[];
 /* D_801F0AA0 */
-extern u8       g_BMagicSuperComboLabels[][13];
+extern u8 g_BMagicSuperComboLabels[][13];
 /* D_801F0AD4 */
-extern u8       g_BMagicSuperComboButtonCluts[];
-/* D_801F0AD8 */
-extern Callback g_BMagicSuperComboModeRoutines[];
-extern u8       D_801F0B04[];
+extern u8 g_BMagicSuperComboButtonCluts[];
 
 /* The boxes by index: the four label backdrops, then the button glyph's; each the corner and the size. */
 /* D_801F0B10 */
@@ -88,5 +78,15 @@ extern BattleEffect D_801F0B38[];
 extern MagicModule  g_BMagicModule;
 #define BMAGIC_EFFECT_SLOTS D_801F0B38
 #define BMAGIC_EFFECT_COUNT 32
+
+/* func_801F0078 */
+void BMagic_SuperComboHitImageSpawn(void);
+
+/* func_801F0164 */
+void BMagic_SuperComboDrawLabel(s32 label_index);
+/* func_801F0550 */
+void BMagic_SuperComboDrawHitCount(s32 hits);
+/* func_801F07B0 */
+void BMagic_SuperComboDrawBox(s32 box_index);
 
 #endif

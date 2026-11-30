@@ -110,7 +110,7 @@ MATCH static void BMagic_BenedictionDrawHalo(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF254(void) {
+MATCH static void func_801EF254(void) {
     StepHandlers6 handlers;
 
     BMAGIC_DISPATCH_STEP_HANDLERS(D_801EEC14, header.step);

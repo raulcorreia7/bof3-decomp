@@ -407,7 +407,7 @@ MATCH static void Effect_End(void) {
 }
 
 /* Run the magic064 step, then draw every live ring under one draw mode. */
-MATCH void func_801F009C(void) {
+MATCH static void func_801F009C(void) {
     StepHandlers5 handlers;
     s32           tpage;
     u16           i;

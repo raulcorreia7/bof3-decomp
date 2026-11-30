@@ -54,7 +54,7 @@ MATCH static void func_801EEF44(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF03C(void) {
+MATCH static void func_801EF03C(void) {
     StepHandlers3 handlers;
 
     handlers = D_801EEC10;

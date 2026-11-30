@@ -71,7 +71,7 @@ MATCH static void BMagic_KyrieStart(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EEFBC(void) {
+MATCH static void func_801EEFBC(void) {
     StepHandlers4 handlers;
 
     handlers = D_801EEC04;
