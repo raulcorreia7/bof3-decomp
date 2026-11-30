@@ -9,9 +9,9 @@
 /* The facing step bytes the cell walk advances by: x and y, one byte per facing. */
 extern s8 D_80181B00[][2];
 /* D_801F4890 */
-extern u8 g_AreaModeRoutines[];
+extern u8 g_AreaModeHandlers[];
 /* D_801F489C */
-extern u8 g_AreaRelayPlatformSlideStepRoutines[];
+extern u8 g_AreaRelayPlatformSlideStepHandlers[];
 /* One byte per cell of the 7x7 cell grid, read by func_801F46A8. */
 extern u8 D_801F5BC8[7][7];
 extern u8 D_801F5BFC[][4];

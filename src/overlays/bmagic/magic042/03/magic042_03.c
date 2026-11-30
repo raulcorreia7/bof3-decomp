@@ -36,8 +36,8 @@ MATCH static void BMagic_BurstInit(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEDE8 */
-MATCH static void BMagic_BurstFlareUpdate(void) {
-    StepRoutines5 handlers;
+MATCH void BMagic_BurstFlareUpdate(void) {
+    StepHandlers5 handlers;
 
     handlers = g_BMagicBurstFlareStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);

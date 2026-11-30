@@ -223,7 +223,7 @@ typedef enum MasterStep {
     MASTER_STEP_APPLY_MODE = 6, /* Menu_ApplyMasterMode */
 } MasterStep;
 
-/* The rows of g_GameModeRoutines, the full-screen modes Game_RunMain runs. */
+/* The rows of g_GameModeHandlers, the full-screen modes Game_RunMain runs. */
 typedef enum GameMode {
     GAME_MODE_NEW_GAME     = 0,
     GAME_MODE_AREA_LOAD    = 1,

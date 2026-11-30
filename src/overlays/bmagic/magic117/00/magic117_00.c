@@ -45,8 +45,8 @@ MATCH static void BMagic_RestDim(void) {
 #include "shared/Effect_PlayOnce.h"
 
 /* func_801EF000 */
-MATCH static void BMagic_RestTaskB(void) {
-    StepRoutines4 handlers;
+MATCH void BMagic_RestTaskB(void) {
+    StepHandlers4 handlers;
 
     handlers = g_BMagicRestTaskBStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);

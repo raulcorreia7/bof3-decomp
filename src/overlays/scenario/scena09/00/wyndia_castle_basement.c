@@ -2,7 +2,7 @@
 #include "scena09_00.h"
 
 /* func_801FAE0C */
-MATCH void Scene_WyndiaCastleBasementPart2Run(void) {
+MATCH static void Scene_WyndiaCastleBasementPart2Run(void) {
     u8* request;
 
     switch (g_ScenarioState.step) {
@@ -467,7 +467,7 @@ MATCH void Scene_WyndiaCastleBasementPart2Run(void) {
             g_ScenarioState.step = 149;
             break;
         case 149:
-            if (g_GameStateIndex != 0) {
+            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
                 break;
             }
             g_ScenarioState.step = 150;
@@ -485,7 +485,7 @@ MATCH void Scene_WyndiaCastleBasementPart2Run(void) {
 }
 
 /* func_801FBC78 */
-MATCH void Scene_WyndiaCastleBasementPart3Run(void) {
+MATCH static void Scene_WyndiaCastleBasementPart3Run(void) {
     u8* step = &g_ScenarioState.step;
 
     switch (*step) {
@@ -505,7 +505,7 @@ MATCH void Scene_WyndiaCastleBasementPart3Run(void) {
 }
 
 /* func_801FBD0C */
-MATCH void Scene_WyndiaCastleBasementPart1Run(void) {
+MATCH static void Scene_WyndiaCastleBasementPart1Run(void) {
     u8* timer;
 
     timer = &g_ScenarioState.step;

@@ -5,10 +5,10 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern StepRoutines5 D_801EEC04;
+extern StepHandlers5 D_801EEC04;
 
 /* D_801EEC18 */
-extern StepRoutines4 g_BMagicThundrStrikeCopyStepRoutines;
+extern StepHandlers4 g_BMagicThundrStrikeCopyStepRoutines;
 extern u8            D_801EFE10[];
 extern u8            D_801EFE11[];
 extern u8            D_801EFE12[];

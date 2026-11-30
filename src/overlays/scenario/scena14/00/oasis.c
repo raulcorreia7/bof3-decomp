@@ -3,7 +3,7 @@
 #include "area/map.h"
 
 /* func_801F88DC */
-MATCH void Scene_OasisRun(void) {
+MATCH static void Scene_OasisRun(void) {
     u8* mode;
 
     switch (g_ScenarioState.step) {
@@ -88,7 +88,7 @@ MATCH void Scene_OasisRun(void) {
             g_ScenarioState.step = 10;
             break;
         case 10:
-            if (g_GameStateIndex != 0) {
+            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
                 break;
             }
             Game_SetScriptActive();
@@ -100,7 +100,7 @@ MATCH void Scene_OasisRun(void) {
             g_ScenarioState.step = 11;
             break;
         case 11:
-            if (g_GameStateIndex != 0) {
+            if (g_GameStateIndex != GAME_REQUEST_IDLE) {
                 break;
             }
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;

@@ -3,7 +3,7 @@
 
 /* func_801F2C04 */
 MATCH s32 Area_AngelTowerRingRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaAngelTowerRingModeRoutines, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaAngelTowerRingModeHandlers, SELF(Actor)->header.mode);
     if (SELF(Actor)->header.mode != 0) {
         Area_AngelTowerRingDraw();
     }
@@ -317,7 +317,7 @@ MATCH void Area_AngelTowerSparkDraw(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3B5C */
 MATCH void Area_AngelTowerSpinRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaAngelTowerSpinRoutines, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaAngelTowerSpinHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F3BA0 */
@@ -663,7 +663,7 @@ MATCH void Area_AngelTowerDrawTrail(s32 turn, s32 count, s32 angle, s32 height) 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F49D4 */
 MATCH void Area_AngelTowerSkyRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaAngelTowerSkyRoutines, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaAngelTowerSkyHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F4A18 */
@@ -983,5 +983,5 @@ MATCH void func_801F5608(void) {
 /* func_801F56EC */
 MATCH void Area_ShowEntryDenied(void) {
     UI_MessageStartArea(SYS_TestFlag(g_SceneFlags, 4) ? MSG_AREA082_ENTRY_DENIED_HOLY_GROUND : MSG_AREA082_ENTRY_DENIED_PERMIT);
-    g_GameStateIndex = 2;
+    g_GameStateIndex = GAME_REQUEST_MESSAGE;
 }

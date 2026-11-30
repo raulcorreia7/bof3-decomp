@@ -1,10 +1,10 @@
 #include "engine/slus/slus.h"
 
-/* Copies the six-entry table at g_UIMessageChoiceModeRoutines to the stack and dispatches the entry selected by the selection byte g_UIMessageChoiceMode. */
+/* Copies the six-entry table at g_UIMessageChoiceModeHandlers to the stack and dispatches the entry selected by the selection byte g_UIMessageChoiceMode. */
 /* func_801518F4 */
 MATCH void UI_MessageDispatchChoiceMode(void) {
-    StepRoutines6 handlers;
+    StepHandlers6 handlers;
 
-    handlers = g_UIMessageChoiceModeRoutines;
+    handlers = g_UIMessageChoiceModeHandlers;
     handlers.steps[g_UIMessageChoiceMode]();
 }

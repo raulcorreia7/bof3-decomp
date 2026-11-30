@@ -297,7 +297,7 @@ MATCH u8 Area_ShardsDraw(void) {
 
 /* func_80117A30 */
 MATCH void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaStepRoutines, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_80117A74 */
@@ -345,7 +345,7 @@ MATCH void Area_DimPalette(s32 scale) {
 
 /* func_80117BF4 */
 MATCH void Area_RunStep2(void) {
-    SYS_DISPATCH_BYTE(g_AreaStep2Routines, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaStep2Handlers, SELF(Actor)->header.step);
 }
 
 /* func_80117C38 */

@@ -5,8 +5,8 @@ static void BMagic_DispatchEffectModeAt5(void);
 static void func_801F030C(void);
 
 /* func_801EEC10 */
-MATCH static void BMagic_HolocaustTask(void) {
-    StepRoutines3 handlers = g_BMagicHolocaustStepRoutines;
+MATCH void BMagic_HolocaustTask(void) {
+    StepHandlers3 handlers = g_BMagicHolocaustStepRoutines;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;

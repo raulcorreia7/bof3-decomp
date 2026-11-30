@@ -14,24 +14,24 @@
 
 /* D_800B6BF0 */
 extern u8            g_BMagicSkillStrikeSpawnFollowUpStepRoutines[];
-extern StepRoutines4 D_801EEC04;
+extern StepHandlers4 D_801EEC04;
 
-extern StepRoutines3 D_801EEC14;
-extern StepRoutines4 D_801EEC20;
-extern StepRoutines4 D_801EEC30;
+extern StepHandlers3 D_801EEC14;
+extern StepHandlers4 D_801EEC20;
+extern StepHandlers4 D_801EEC30;
 /* D_801EEC40 */
-extern StepRoutines3 g_BMagicSkillStrikeThreeBlowsStepRoutines;
+extern StepHandlers3 g_BMagicSkillStrikeThreeBlowsStepRoutines;
 /* D_801EEC4C */
-extern StepRoutines3 g_BMagicSkillStrikeModeRoutines;
-extern StepRoutines6 D_801EEC58;
-extern StepRoutines5 D_801EEC70;
+extern StepHandlers3 g_BMagicSkillStrikeModeRoutines;
+extern StepHandlers6 D_801EEC58;
+extern StepHandlers5 D_801EEC70;
 /* D_801EEC84 */
-extern StepRoutines4 g_BMagicSkillStrikeStepRoutines;
+extern StepHandlers4 g_BMagicSkillStrikeStepRoutines;
 
-extern StepRoutines6  D_801EEC94;
+extern StepHandlers6  D_801EEC94;
 /* D_801EECAC */
-extern StepRoutines7  g_BMagicSkillStrikeTwoBlowsStepRoutines;
-extern StepRoutines10 D_801EECC8;
+extern StepHandlers7  g_BMagicSkillStrikeTwoBlowsStepRoutines;
+extern StepHandlers10 D_801EECC8;
 extern Offset2        D_801F1C04[];
 /* func_800AED5C */
 u8                    Battle_CanTarget(s32 selector, u32 battler_index);

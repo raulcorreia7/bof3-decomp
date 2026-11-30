@@ -18,21 +18,21 @@
 /* The field work row this overlay moves, at scratchpad 0x1F800044. */
 extern Callback D_801D03AC[];
 /* D_801D03B8 */
-extern Callback g_PlCharPecoRouteModeRoutines[];
+extern Callback g_PlCharPecoRouteModeHandlers[];
 /* D_801D03C4 */
-extern Callback g_PlCharPersonalActionModeRoutines[];
+extern Callback g_PlCharPersonalActionModeHandlers[];
 /* D_801D03CC */
-extern Callback g_PlCharPersonalActionSubModeRoutines[];
+extern Callback g_PlCharPersonalActionSubModeHandlers[];
 /* D_801D03E0 */
-extern Callback g_PlCharFacingTurnSubModeRoutines[];
+extern Callback g_PlCharFacingTurnSubModeHandlers[];
 /* D_801D03EC */
-extern Callback g_PlCharRyuAdultRouteModeRoutines[];
+extern Callback g_PlCharRyuAdultRouteModeHandlers[];
 /* D_801D03F8 */
-extern Callback g_PlCharWalkProbeModeRoutines[];
+extern Callback g_PlCharWalkProbeModeHandlers[];
 /* D_801D0404 */
-extern Callback g_PlCharRouteModeRoutines[];
+extern Callback g_PlCharRouteModeHandlers[];
 /* D_801D0410 */
-extern Callback g_PlCharCharacterModeRoutines[];
+extern Callback g_PlCharCharacterModeHandlers[];
 
 extern s32  func_801CF3C0(void);
 /* func_801CF564 */

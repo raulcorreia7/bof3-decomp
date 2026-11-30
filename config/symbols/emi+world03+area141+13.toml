@@ -14,6 +14,6 @@ Area_StartSceneTrigger = { addr = 0x801F4158, type = "func", source = "AREA_STAR
 Area_CellSetRun = { addr = 0x801F4300, type = "func", source = "Writes a horizontal or vertical run of map cells from a cell-run table." }
 Area_SpawnPairAnimated = { addr = 0x801F4400, type = "func", source = "spawns two field actors and starts their script" }
 Area_SpawnOneAnimated = { addr = 0x801F4508, type = "func", source = "spawns one field actor from a record and starts its script" }
-g_AreaRyuDreamTilesRoutines = { addr = 0x801F47E8, source = "table Area_RyuDreamTilesRun dispatches by its mode, step or sub-step index" }
-g_AreaRyuDreamShadeDownRoutines = { addr = 0x801F4DC4, source = "table Area_RyuDreamRunShadeDown dispatches by its mode, step or sub-step index" }
-g_AreaRyuDreamShadeUpRoutines = { addr = 0x801F4DCC, source = "table Area_RyuDreamRunShadeUp dispatches by its mode, step or sub-step index" }
+g_AreaRyuDreamTilesHandlers = { addr = 0x801F47E8, source = "table Area_RyuDreamTilesRun dispatches by its mode, step or sub-step index" }
+g_AreaRyuDreamShadeDownHandlers = { addr = 0x801F4DC4, source = "table Area_RyuDreamRunShadeDown dispatches by its mode, step or sub-step index" }
+g_AreaRyuDreamShadeUpHandlers = { addr = 0x801F4DCC, source = "table Area_RyuDreamRunShadeUp dispatches by its mode, step or sub-step index" }

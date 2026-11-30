@@ -2,8 +2,8 @@
 #include "magic008_00.h"
 
 /* func_801EECF0 */
-MATCH static void BMagic_SkillStrikeGrowUpdate(void) {
-    StepRoutines4 handlers;
+MATCH void BMagic_SkillStrikeGrowUpdate(void) {
+    StepHandlers4 handlers;
 
     handlers = D_801EEC04;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
@@ -47,8 +47,8 @@ MATCH void func_801EEF6C(void) {
 #include "shared/Effect_PlayOnce.h"
 
 /* func_801EF058 */
-MATCH static void BMagic_SkillStrikeGlowUpdate(void) {
-    StepRoutines3 handlers;
+MATCH void BMagic_SkillStrikeGlowUpdate(void) {
+    StepHandlers3 handlers;
 
     handlers = D_801EEC14;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
@@ -95,8 +95,8 @@ MATCH static void BMagic_SkillStrikeGlowEnd(void) {
 }
 
 /* func_801EF384 */
-MATCH static void BMagic_SkillStrikeDashUpdate(void) {
-    StepRoutines4 handlers;
+MATCH void BMagic_SkillStrikeDashUpdate(void) {
+    StepHandlers4 handlers;
 
     handlers = D_801EEC20;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
@@ -149,7 +149,7 @@ MATCH static void Effect_StartPlaying_801EF728(void) {
 
 /* func_801EF75C */
 MATCH void func_801EF75C(void) {
-    StepRoutines4 handlers;
+    StepHandlers4 handlers;
 
     handlers = D_801EEC30;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
@@ -190,8 +190,8 @@ MATCH static void Effect_StartPlaying_801EFA40(void) {
 }
 
 /* func_801EFA74 */
-MATCH static void BMagic_SkillStrikeThreeBlowsUpdate(void) {
-    StepRoutines3 handlers;
+MATCH void BMagic_SkillStrikeThreeBlowsUpdate(void) {
+    StepHandlers3 handlers;
 
     handlers = g_BMagicSkillStrikeThreeBlowsStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
@@ -234,8 +234,8 @@ MATCH static void Effect_StartPlaying_801EFCFC(void) {
 }
 
 /* func_801EFD30 */
-MATCH static void BMagic_SkillStrikeUpdate(void) {
-    StepRoutines3 handlers;
+MATCH void BMagic_SkillStrikeUpdate(void) {
+    StepHandlers3 handlers;
 
     handlers = g_BMagicSkillStrikeModeRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
@@ -327,8 +327,8 @@ MATCH static u32 BMagic_SkillStrikeFollowUp(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801F0294 */
-MATCH static void BMagic_SkillStrikeGrowRun(void) {
-    StepRoutines6 handlers;
+MATCH void BMagic_SkillStrikeGrowRun(void) {
+    StepHandlers6 handlers;
 
     handlers = D_801EEC58;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -406,8 +406,8 @@ MATCH static void Effect_End(void) {
 }
 
 /* func_801F0568 */
-MATCH static void BMagic_SkillStrikeGlowRun(void) {
-    StepRoutines5 handlers;
+MATCH void BMagic_SkillStrikeGlowRun(void) {
+    StepHandlers5 handlers;
 
     handlers = D_801EEC70;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -498,8 +498,8 @@ MATCH static void BMagic_SkillStrikeGlowDim(void) {
 }
 
 /* func_801F0964 */
-MATCH static void BMagic_SkillStrikeEffectUpdate(void) {
-    StepRoutines4 handlers;
+MATCH void BMagic_SkillStrikeEffectUpdate(void) {
+    StepHandlers4 handlers;
 
     handlers = g_BMagicSkillStrikeStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
@@ -555,8 +555,8 @@ MATCH static void BMagic_SkillStrikeEffectEnd(void) {
 #include "overlays/bmagic/shared/Effect_DrawScreenFade.h"
 
 /* func_801F0DA8 */
-MATCH static void BMagic_SkillStrikeDashRun(void) {
-    StepRoutines6 handlers;
+MATCH void BMagic_SkillStrikeDashRun(void) {
+    StepHandlers6 handlers;
 
     handlers = D_801EEC94;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -654,8 +654,8 @@ MATCH static void Effect_End_801F1274(void) {
 }
 
 /* func_801F1294 */
-MATCH static void BMagic_SkillStrikeTwoBlowsRun(void) {
-    StepRoutines7 handlers;
+MATCH void BMagic_SkillStrikeTwoBlowsRun(void) {
+    StepHandlers7 handlers;
 
     handlers = g_BMagicSkillStrikeTwoBlowsStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -698,8 +698,8 @@ MATCH static void Effect_End_801F16E8(void) {
 }
 
 /* func_801F1708 */
-MATCH static void BMagic_SkillStrikeThreeBlowsRun(void) {
-    StepRoutines10 handlers;
+MATCH void BMagic_SkillStrikeThreeBlowsRun(void) {
+    StepHandlers10 handlers;
 
     handlers = D_801EECC8;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

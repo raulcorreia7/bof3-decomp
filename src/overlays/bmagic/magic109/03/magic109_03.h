@@ -48,7 +48,7 @@ ASSERT_SIZE(Magic109Task, 0x68);
 /* Masks a segment index back onto the ring. */
 #define BMAGIC_SWIRL_WRAP         (BMAGIC_SWIRL_SEGMENTS - 1)
 
-extern StepRoutines4 D_801EEC04;
+extern StepHandlers4 D_801EEC04;
 
 /* The screen point the swirl starts from, by g_Battle.scroll_dir. */
 extern Offset2 g_BMagicSwirlStartPoints[];

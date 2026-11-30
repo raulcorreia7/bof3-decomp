@@ -23,19 +23,17 @@
 /* D_801FD5A8 */
 
 /* D_801FD5B4 */
-extern Callback g_SceneActorModeRoutines[];
+extern Callback g_SceneActorModeHandlers[];
 extern u8       D_801FD5C0[];
 
 /* D_801FD5DC */
-extern Callback g_SceneFrameRoutines[];
+extern Callback g_SceneFrameHandlers[];
 /* D_801FD5E8 */
-extern Callback g_SceneStateRoutines[];
+extern Callback g_SceneStateHandlers[];
 /* D_801FD644 */
 
 extern u8 D_801FD668;
 extern s8 (*D_801FD674[])(void);
-
-void func_801F7660(s32 x, s32 y, s32 z, u16 angle);
 
 /* Start the scene script at state 13 with its variables and first step cleared. */
 #define SCENE_ENTER_STATE_13()     \

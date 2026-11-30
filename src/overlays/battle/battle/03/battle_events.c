@@ -3,7 +3,7 @@
 
 /* func_801DE43C */
 MATCH void Battle_UpdateEvents(void) {
-    StepRoutines5    handlers;
+    StepHandlers5    handlers;
     u8               group;
     s8               event_slot;
     BattleEventSlot* slot;

@@ -44,7 +44,7 @@ MATCH void Area_MainHallPanelWaitParty(void) {
         }
     }
     if (found) {
-        if (g_GameStateIndex == 0) {
+        if (g_GameStateIndex == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
         }
         SELF(Actor)->header.step += 1;

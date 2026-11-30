@@ -7,7 +7,7 @@
 #include "overlays/area/worlds/world02.h"
 
 /* D_801F3684 */
-extern u8           g_AreaStepRoutines[];
+extern u8           g_AreaStepHandlers[];
 /* The cell each of the payload's fifteen quads is drawn at. */
 extern AreaQuadCell D_801F3694[];
 

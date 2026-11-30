@@ -4,7 +4,7 @@
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C04 */
 MATCH s32 Area_DragnierPanesRun(void) {
-    SYS_DISPATCH_BYTE(g_AreaDragnierPanesRoutines, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaDragnierPanesHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C48 */

@@ -14,4 +14,4 @@ Area_BlockDropColumn = { addr = 0x801F3BA0, type = "func", source = "drops the b
 Area_BlockRestore = { addr = 0x801F3C4C, type = "func", source = "restores the block cells" }
 Area_ClearSceneFlag37 = { addr = 0x801F4268, type = "func", source = "clears scene flag 37" }
 Area_BlockShiftXBack = { addr = 0x801F43B0, type = "func", source = "shifts the block back along x" }
-g_AreaModeRoutines = { addr = 0x801F44B8, source = "routine table dispatched by Area_RunMode (Mode byte)" }
+g_AreaModeHandlers = { addr = 0x801F44B8, source = "routine table dispatched by Area_RunMode (Mode byte)" }

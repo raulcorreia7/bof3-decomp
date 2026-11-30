@@ -22,8 +22,8 @@ MATCH static void BMagic_WeretigerNextMode(void) {
 }
 
 /* func_801EECFC */
-MATCH static void BMagic_WeretigerRun(void) {
-    StepRoutines12 steps;
+MATCH void BMagic_WeretigerRun(void) {
+    StepHandlers12 steps;
 
     steps = D_801EEC10;
     steps.steps[SELF(PartyMember)->header.step]();
@@ -270,16 +270,16 @@ MATCH static void BMagic_WeretigerEnd(void) {
 }
 
 /* func_801EF78C */
-MATCH static void BMagic_WeretigerChildTask(void) {
-    StepRoutines4 table;
+MATCH void BMagic_WeretigerChildTask(void) {
+    StepHandlers4 table;
 
     table = g_BMagicWeretigerChildStepRoutines;
     SYS_DISPATCH_TASK(table.steps, 1, g_Self);
 }
 
 /* func_801EF7F8 */
-MATCH static void BMagic_WeretigerCopyRun(void) {
-    StepRoutines3 handlers;
+MATCH void BMagic_WeretigerCopyRun(void) {
+    StepHandlers3 handlers;
 
     handlers = g_BMagicWeretigerCopyStepRoutines;
     handlers.steps[SELF(PartyMember)->header.step]();
@@ -407,8 +407,8 @@ MATCH static void Effect_End(void) {
 }
 
 /* Run the magic064 step, then draw every live ring under one draw mode. */
-MATCH static void func_801F009C(void) {
-    StepRoutines5 handlers;
+MATCH void func_801F009C(void) {
+    StepHandlers5 handlers;
     s32           tpage;
     u16           i;
 
@@ -559,8 +559,8 @@ MATCH static void BMagic_WeretigerStreakDrawLine(s16 x0, s16 y0, s16 x1, s16 y1)
 }
 
 /* func_801F0C38 */
-MATCH static void BMagic_WeretigerImageRun(void) {
-    StepRoutines3 handlers;
+MATCH void BMagic_WeretigerImageRun(void) {
+    StepHandlers3 handlers;
 
     handlers = g_BMagicWeretigerImageStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

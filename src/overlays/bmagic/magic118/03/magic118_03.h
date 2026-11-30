@@ -6,7 +6,7 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* D_801EEC04 */
-extern StepRoutines5 g_BMagicBurnStepRoutines;
+extern StepHandlers5 g_BMagicBurnStepRoutines;
 /* D_801EFCD4 */
 extern Callback      g_BMagicUpdateBurnSpritesRoutines[];
 extern MagicModule   g_BMagicModule;

@@ -8,14 +8,14 @@ static void Boss_EndBattle(void);
 
 /* func_800C1814 */
 MATCH static void Boss_RunMode(void) {
-    SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BossModeHandlers, 1, g_Self);
 }
 
 #include "overlays/boss/shared/Boss_SetEnemyScript.h"
 
 /* func_800C18BC */
 MATCH static void Boss_RunStep(void) {
-    SYS_DISPATCH_TASK(g_BossStepRoutines, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BossStepHandlers, 2, g_Self);
 }
 
 MATCH static void func_800C1900(void) {
@@ -43,7 +43,7 @@ MATCH static void func_800C198C(void) {
 
 /* func_800C19C4 */
 MATCH static void Boss_EnemyScriptMode(s32 mode) {
-    g_BossEnemyScriptModeRoutines[(u8)mode]();
+    g_BossEnemyScriptModeHandlers[(u8)mode]();
 }
 
 /* func_800C19FC */

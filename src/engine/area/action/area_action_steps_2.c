@@ -90,9 +90,9 @@ MATCH void AreaAction_None(void) {
 /* func_801AD46C */
 MATCH void AreaAction_RunAltSteps(void) {
     Actor*        work;
-    StepRoutines5 table;
+    StepHandlers5 table;
 
     work  = SELF(Actor);
-    table = g_AreaActionAltStepRoutines;
+    table = g_AreaActionAltStepHandlers;
     table.steps[work->unk_04]();
 }

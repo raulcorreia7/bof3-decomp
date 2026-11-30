@@ -58,7 +58,7 @@ MATCH void Game_RunMain(void) {
     UI_PanelResetTasks();
 
     while (1) {
-        callbacks = g_GameModeRoutines;
+        callbacks = g_GameModeHandlers;
         callbacks[GAME_SEL_STATE->state]();
         Game_UpdateClock();
         SYS_ThreadWait(1u);
@@ -242,7 +242,7 @@ MATCH void Game_MenuUpdate(void) {
     Callback* handlers;
     u16       state;
 
-    handlers = (Callback*)g_GameMenuStepRoutines;
+    handlers = (Callback*)g_GameMenuStepHandlers;
     state    = g_GameEntrySubstate;
     handlers[state]();
 }
@@ -351,7 +351,7 @@ MATCH void Game_UpdateBattle(void) {
     Callback* handlers;
     u16       state;
 
-    handlers = (Callback*)g_GameBattleStepRoutines;
+    handlers = (Callback*)g_GameBattleStepHandlers;
     state    = g_GameEntrySubstate;
     handlers[state]();
 }

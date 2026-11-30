@@ -17,6 +17,6 @@ typedef struct Magic010Task {
 ASSERT_SIZE(Magic010Task, 0xc);
 
 /* Battle flag and the request hand-off these overlays toggle. */
-extern StepRoutines4 D_801EEC04;
+extern StepHandlers4 D_801EEC04;
 extern MagicModule   g_BMagicModule;
 #endif

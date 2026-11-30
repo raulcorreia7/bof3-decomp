@@ -2,8 +2,8 @@
 #include "magic053_03.h"
 
 /* func_801EEC10 */
-MATCH static void BMagic_LavaburstTask(void) {
-    StepRoutines3 handlers = g_BMagicLavaburstStepRoutines;
+MATCH void BMagic_LavaburstTask(void) {
+    StepHandlers3 handlers = g_BMagicLavaburstStepRoutines;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;

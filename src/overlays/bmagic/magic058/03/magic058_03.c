@@ -7,8 +7,8 @@ static s32  func_801EFDD4(void* battler);
 static void func_801EFA78(void);
 
 /* func_801EEC28 */
-MATCH static void BMagic_SanctuaryTask(void) {
-    StepRoutines3 handlers = g_BMagicSanctuaryStepRoutines;
+MATCH void BMagic_SanctuaryTask(void) {
+    StepHandlers3 handlers = g_BMagicSanctuaryStepRoutines;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;
@@ -67,7 +67,7 @@ MATCH static void BMagic_SanctuaryEnd(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH void func_801EEF74(void) {
-    StepRoutines3 handlers;
+    StepHandlers3 handlers;
 
     handlers = D_801EEC10;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -137,8 +137,8 @@ MATCH static void BMagic_DispatchEffectModeAt1(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 1, g_Self);
 }
 
-MATCH static void func_801EF3B0(void) {
-    StepRoutines3 handlers;
+MATCH void func_801EF3B0(void) {
+    StepHandlers3 handlers;
 
     handlers = D_801EEC1C;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

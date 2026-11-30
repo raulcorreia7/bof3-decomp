@@ -4,7 +4,7 @@
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C04 */
 MATCH s32 Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F2C48(void) {
@@ -68,7 +68,7 @@ MATCH void Area_DrawScreenTint(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2EFC */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->unk_04);
 }
 
 MATCH void func_801F2F40(void) {
@@ -207,7 +207,7 @@ MATCH void Area_SceneRunEvent(void) {
             break;
         case 2:
             g_ScriptVars[3]  = 0x20;
-            g_SceneEventMode = 0;
+            g_SceneEventMode = SCENE_EVENT_NONE;
             *step            = 0;
             Game_RequestAreaChange(AREA_ID_MYRIA_STATION_WORKERS, TO_COORD(40), TO_COORD(99), AREA_ENTRY_MAP_LOADING | FACING_UP);
             break;
@@ -237,7 +237,7 @@ MATCH void Area_SceneRunEvent(void) {
             break;
         case 12:
             g_ScriptVars[3]  = 0x20;
-            g_SceneEventMode = 0;
+            g_SceneEventMode = SCENE_EVENT_NONE;
             *step            = 0;
             Game_RequestAreaChange(AREA_ID_CAER_XHAN_LIFT_AREA, TO_COORD(10), TO_COORD(25), AREA_ENTRY_MAP_LOADING | FACING_UP);
             break;

@@ -4,8 +4,8 @@
 static void BMagic_DispatchEffectMode(void);
 
 /* func_801EEC14 */
-MATCH static void BMagic_MagmaBreathTask(void) {
-    StepRoutines4 handlers = g_BMagicMagmaBreathStepRoutines;
+MATCH void BMagic_MagmaBreathTask(void) {
+    StepHandlers4 handlers = g_BMagicMagmaBreathStepRoutines;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;

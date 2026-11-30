@@ -79,8 +79,8 @@ MATCH static void BMagic_MainCannonEnd(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EEFA4 */
-MATCH static void BMagic_MainCannonShellRun(void) {
-    StepRoutines3 handlers;
+MATCH void BMagic_MainCannonShellRun(void) {
+    StepHandlers3 handlers;
 
     handlers  = g_BMagicMainCannonShellStepRoutines;
     g_Scripts = BMAGIC_SCRIPT_TABLE;
@@ -177,8 +177,8 @@ MATCH static void Effect_End(void) {
 }
 
 /* func_801EF52C */
-MATCH static void BMagic_MainCannonBlastRun(void) {
-    StepRoutines3 handlers;
+MATCH void BMagic_MainCannonBlastRun(void) {
+    StepHandlers3 handlers;
 
     handlers  = g_BMagicMainCannonBlastStepRoutines;
     g_Scripts = BATTLE_SCRIPT_TABLE;

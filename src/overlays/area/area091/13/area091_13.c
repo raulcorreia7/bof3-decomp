@@ -38,7 +38,7 @@ MATCH void Area_AnswerMasterFarewell_801F2D28(void) {
 
 /* func_801F2D6C */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->unk_04);
 }
 
 MATCH void func_801F2DB0(void) {

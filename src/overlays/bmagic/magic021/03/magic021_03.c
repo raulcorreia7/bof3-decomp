@@ -5,8 +5,8 @@ static void BMagic_DispatchEffectModeAt1(void);
 static void Effect_DrawScreenFade(void);
 
 /* func_801EEC28 */
-MATCH static void BMagic_BonebreakTask(void) {
-    StepRoutines3 handlers = g_BMagicBonebreakStepRoutines;
+MATCH void BMagic_BonebreakTask(void) {
+    StepHandlers3 handlers = g_BMagicBonebreakStepRoutines;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;
@@ -62,8 +62,8 @@ MATCH static void func_801EED30(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH static void func_801EF020(void) {
-    StepRoutines6 handlers;
+MATCH void func_801EF020(void) {
+    StepHandlers6 handlers;
 
     handlers = D_801EEC10;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

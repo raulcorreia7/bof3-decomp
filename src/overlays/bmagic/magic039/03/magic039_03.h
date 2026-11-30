@@ -6,9 +6,9 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* D_801EEC10 */
-extern StepRoutines6 g_BMagicFocusAuraStepRoutines;
+extern StepHandlers6 g_BMagicFocusAuraStepRoutines;
 /* D_801EEC28 */
-extern StepRoutines3 g_BMagicFocusMoteStepRoutines;
+extern StepHandlers3 g_BMagicFocusMoteStepRoutines;
 
 /* The red, green and blue of each colour row, indexed by the effect byte 0x04: the disc rows, the box rows and the flame rows. */
 extern u8 D_801F0404[][3];

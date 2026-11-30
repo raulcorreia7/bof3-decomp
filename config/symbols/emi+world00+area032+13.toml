@@ -2,8 +2,8 @@
 GFX_AddPrim = { addr = 0x8014E5A0, type = "func", source = "Appends the current primitive to one ordering-table head and advances the shared primitive cursor while the requested byte count fits the active buffer." }
 Area_RunMarker = { addr = 0x801F2C04, type = "func", source = "Dispatches the actor's mode through the marker mode table; the port's area 32 runs effect type 4E." }
 Actor_TrackFocus = { addr = 0x801F2C48, type = "func", source = "Projects the party focus with RotTransPers into the ordering-table screen buffer, stores the result in the work record and advances the handler index." }
-Area_ShrinkDisc = { addr = 0x801F2E64, type = "func", source = "Step 3 of the s_MarkerModeRoutines table in marker_work.c, after the grow step func_801F2D18 and the hold step func_801F2DAC: draws the shaded disc at the task's screen position with the timer as radius, counts the radius down and advances the mode when it goes negative." }
-Area_ClearActor = { addr = 0x801F2EE4, type = "func", source = "Last used step of the s_MarkerModeRoutines table in marker_work.c: calls Actor_Clear to remove the running actor; the same body as Area_ClearActor in scena15 and many other images." }
+Area_ShrinkDisc = { addr = 0x801F2E64, type = "func", source = "Step 3 of the s_MarkerModeHandlers table in marker_work.c, after the grow step func_801F2D18 and the hold step func_801F2DAC: draws the shaded disc at the task's screen position with the timer as radius, counts the radius down and advances the mode when it goes negative." }
+Area_ClearActor = { addr = 0x801F2EE4, type = "func", source = "Last used step of the s_MarkerModeHandlers table in marker_work.c: calls Actor_Clear to remove the running actor; the same body as Area_ClearActor in scena15 and many other images." }
 GFX_DrawShadedDisc = { addr = 0x801F2F04, type = "func", source = "Fans 32 POLY_G3 around (x, y), each spanning 128 of the 4096-step angle and reaching radius through rcos and rsin; the centre vertex uses center_shade, the rim vertices rim_shade." }
 Area_RunMode = { addr = 0x801F30A8, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Actor_Reveal = { addr = 0x801F3480, type = "func", source = "Keeps the actor slot at the work byte 0x0B hidden until the timer at byte 0x09 reaches zero, then shows it, clears the two actor slots at the work bytes 0x03 and 0x04 and sets the handler index at byte 0x01 to 2." }
@@ -11,5 +11,5 @@ Actor_FreePaletteFades = { addr = 0x801F35B4, type = "func", source = "Frees the
 UI_MessageClear = { addr = 0x801F36A0, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 5 and g_SceneEventSelection to 0xFF." }
 Area_RunSubStep = { addr = 0x801F36E4, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_RunSubStep_801F3800 = { addr = 0x801F3800, type = "func", source = "dispatch table indexed by the actor unk_04" }
-g_AreaModeRoutines = { addr = 0x801F3F80, source = "table of Area_RunMode" }
-g_AreaSubStepRoutines = { addr = 0x801F4900, source = "table Area_RunSubStep dispatches by unk_04" }
+g_AreaModeHandlers = { addr = 0x801F3F80, source = "table of Area_RunMode" }
+g_AreaSubStepHandlers = { addr = 0x801F4900, source = "table Area_RunSubStep dispatches by unk_04" }

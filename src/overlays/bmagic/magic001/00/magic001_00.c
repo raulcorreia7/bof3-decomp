@@ -57,8 +57,8 @@ MATCH static void BMagic_NueStompEndWhenChildDone(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF01C */
-MATCH static void BMagic_NueStompChildRun(void) {
-    StepRoutines11 handlers;
+MATCH void BMagic_NueStompChildRun(void) {
+    StepHandlers11 handlers;
 
     handlers = D_801EEC10;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -217,8 +217,8 @@ MATCH static void func_801EF688(void) {
 }
 
 /* func_801EF72C */
-MATCH static void BMagic_NueStompJumpTask(void) {
-    StepRoutines3 handlers;
+MATCH void BMagic_NueStompJumpTask(void) {
+    StepHandlers3 handlers;
 
     handlers = g_BMagicNueStompJumpStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);

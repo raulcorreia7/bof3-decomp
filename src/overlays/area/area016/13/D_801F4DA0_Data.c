@@ -47,7 +47,7 @@ u8 D_801F50E4[28] = {
 };
 
 /* Step handlers. */
-Callback g_AreaCellCodeStepRoutines[5] = {
+Callback g_AreaCellCodeStepHandlers[5] = {
     func_801F3060, func_801F30EC, Area_WidenActor, Area_RequestRestartOnEntryChange, Actor_ZoomOut,
 };
 
@@ -56,14 +56,14 @@ Callback D_801F5114[2] = {
     func_801F34A0,
 };
 
-Callback g_AreaStepRoutines[4] = {
+Callback g_AreaStepHandlers[4] = {
     Actor_SlideScreenLeft,
     Actor_SlideScreenX,
     Area_Update,
     Area_SlideHUDBannerLeft,
 };
 
-Callback g_AreaSubStepRoutines[4] = {
+Callback g_AreaSubStepHandlers[4] = {
     Actor_SetScreenBottom,
     func_801F3750,
     func_801F3828,
@@ -88,7 +88,7 @@ WorldMapMarker D_801F5194[6] = {
 };
 /* clang-format on */
 
-Callback g_AreaModeRoutines[3] = {
+Callback g_AreaModeHandlers[3] = {
     Actor_SpawnFlock,
     Actor_StartFlying,
     Actor_Fly,
@@ -104,7 +104,7 @@ Vec2U16 g_FlockVelocity[4] = {
 
 u8 g_FlockScript[4][2] = {{0x00, 0x00}, {0x00, 0x01}, {0x01, 0x00}, {0x01, 0x01}};
 
-Callback g_AreaMode2Routines[2] = {
+Callback g_AreaMode2Handlers[2] = {
     func_801F4610,
     Area_StepStreamSetDrawMode,
 };

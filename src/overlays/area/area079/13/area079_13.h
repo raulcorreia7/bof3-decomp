@@ -8,7 +8,7 @@
 
 extern u16      D_801F4C70[];
 /* D_801F4C7C */
-extern Callback g_AreaSubStepRoutines[];
+extern Callback g_AreaSubStepHandlers[];
 extern s8       D_801F4C84[];
 
 #endif

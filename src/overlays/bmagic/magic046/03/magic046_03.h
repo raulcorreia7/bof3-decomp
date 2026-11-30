@@ -5,9 +5,9 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern StepRoutines3 D_801EEC10;
+extern StepHandlers3 D_801EEC10;
 
-extern StepRoutines3 D_801EEC1C;
+extern StepHandlers3 D_801EEC1C;
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect  D_801EFF3C[];
 extern MagicModule   g_BMagicModule;

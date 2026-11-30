@@ -5,8 +5,8 @@ static void BMagic_TyphoonDrawFan(void);
 static void BMagic_TyphoonSpiralDraw(void);
 
 /* func_801EEC18 */
-MATCH static void BMagic_TyphoonTask(void) {
-    StepRoutines5 handlers;
+MATCH void BMagic_TyphoonTask(void) {
+    StepHandlers5 handlers;
 
     handlers = g_BMagicTyphoonStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);

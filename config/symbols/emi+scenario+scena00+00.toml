@@ -29,9 +29,9 @@ Scene_DispatchActor = { addr = 0x801FC7D0, type = "func", source = "Entry_04 of 
 Scene_ModeIdle_801FC810 = { addr = 0x801FC810, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_TestStepTrigger = { addr = 0x801FC818, type = "func", source = "Entry_08 of the scena00 handler block: Area_IsStepBlocked passes its handler_x and a nonzero result blocks the step; it starts scripted scenes by g_ScenarioState.state_04 at x 0x2B in area 2 and x 0x14 in area 24." }
 Scene_ClearParty = { addr = 0x801FC8FC, type = "func", source = "Resets the party to Whelp: streams the Whelp EMI family, sets the field and battle orders to 0xFF and g_Game.party_size to 0, sets the low three bits of the menu flags and joins CHAR_ID_WHELP with Party_MemberJoin." }
-g_SceneActorModeRoutines = { addr = 0x801FC980, source = "table Scene_RunActorMode dispatches by its mode, step or sub-step index" }
-g_SceneActorStepRoutines = { addr = 0x801FC988, source = "table Scene_RunActorStep dispatches by its mode, step or sub-step index" }
-g_SceneFrameRoutines = { addr = 0x801FCA10, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
-g_SceneStateRoutines = { addr = 0x801FCA1C, source = "table of Scene_ModeRun" }
+g_SceneActorModeHandlers = { addr = 0x801FC980, source = "table Scene_RunActorMode dispatches by its mode, step or sub-step index" }
+g_SceneActorStepHandlers = { addr = 0x801FC988, source = "table Scene_RunActorStep dispatches by its mode, step or sub-step index" }
+g_SceneFrameHandlers = { addr = 0x801FCA10, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
+g_SceneStateHandlers = { addr = 0x801FCA1C, source = "table of Scene_ModeRun" }
 s_SceneActorDispatch = { addr = 0x801FCA84, source = "scenario actor dispatch table" }
 g_SceneEffect = { addr = 0x801FCA90, source = "Func_801FC01C seeds and func_801FC3A0 steps the 30 slot by 12 cell sample effect." }

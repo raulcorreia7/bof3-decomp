@@ -2,8 +2,8 @@
 #include "magic225_03.h"
 
 /* func_801EEC14 */
-MATCH static void BMagic_TemptationUpdate(void) {
-    ModeRoutines4 handlers = g_BMagicTemptationModeRoutines;
+MATCH void BMagic_TemptationUpdate(void) {
+    ModeHandlers4 handlers = g_BMagicTemptationModeRoutines;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;

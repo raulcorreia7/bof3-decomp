@@ -11,7 +11,7 @@ extern u8                 D_801460FB;
 extern u8                 g_PartySlotSelection[];
 extern Callback           D_801FE288[];
 /* D_801FE294 */
-extern Callback           g_SceneStateRoutines[];
+extern Callback           g_SceneStateHandlers[];
 extern SceneActorCallback D_801FE304[66];
 
 /* The party-in-range triggers of scenario_triggers.c: while g_GameCellType is 0, start Scene_ManorAreaPart2Begin when the party position (g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed) lies inside a window around g_Actors[actor_id]. Each macro is one window shape; the members differ only in the distances. */
@@ -83,8 +83,6 @@ void Scene_TestPartyNearX(u8 actor_id);
 void Scene_TestPartyNearX_801FC734(u8 actor_id);
 void func_801FC7E4(void);
 void func_801FC9CC(void);
-/* func_801FCB54 */
-void Scene_ManorAreaPart2Begin(void);
 void func_801FCBDC(s32 delta);
 
 /* D_80146258: the world input/scheduler lock word; retail reads and writes it as a halfword. */

@@ -54,8 +54,8 @@ MATCH static void BMagic_AstralWarpEnd(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF058 */
-MATCH static void BMagic_AstralWarpImageRun(void) {
-    StepRoutines10 handlers;
+MATCH void BMagic_AstralWarpImageRun(void) {
+    StepHandlers10 handlers;
 
     handlers = D_801EEC10;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

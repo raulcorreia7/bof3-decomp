@@ -1,7 +1,7 @@
 /* scena06: one object of the overlay link; its role is not known yet. */
 #include "scena06_00.h"
 
-MATCH void func_801FA8EC(void) {
+MATCH static void func_801FA8EC(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_ScenarioState.step = 1;
@@ -72,7 +72,7 @@ MATCH void func_801FA8EC(void) {
 }
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
-MATCH void func_801FAB08(void) {
+MATCH static void func_801FAB08(void) {
     switch (g_ScenarioState.step) {
         case 0:
             func_801FCB80(0x91);
@@ -150,7 +150,7 @@ MATCH void func_801FAB08(void) {
                 g_ScenarioState.step = 13;
             }
         case 13:
-            if (g_GameStateIndex == 0) {
+            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 g_ScriptVars[0]      = 0x28;
                 g_ScenarioState.step = 14;
             }
@@ -214,7 +214,7 @@ MATCH void func_801FAB08(void) {
     }
 }
 
-MATCH void func_801FB014(void) {
+MATCH static void func_801FB014(void) {
     SpawnedActor* actor;
     s32           index;
 

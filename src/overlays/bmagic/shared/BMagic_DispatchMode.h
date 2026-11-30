@@ -6,8 +6,8 @@
    func_801EEC28 (magic138), func_801EEC34 (magic039), func_801EEC34 (magic056), func_801EEC38 (magic017), func_801EEC50
    (magic151), func_801EEC64 (magic001), BMagic_DispatchMode (magic050), BMagic_DispatchMode (magic057), BMagic_DispatchMode (magic064)
 */
-MATCH static void BMagic_DispatchMode(void) {
-    StepRoutines3 handlers;
+MATCH void BMagic_DispatchMode(void) {
+    StepHandlers3 handlers;
 
     handlers = D_801EEC00.steps;
     handlers.steps[SELF(PartyMember)->header.mode]();

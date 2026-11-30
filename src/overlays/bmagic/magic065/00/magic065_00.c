@@ -127,8 +127,8 @@ MATCH static void BMagic_PilferEndWhenIdle(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF250 */
-MATCH static void BMagic_PilferCloneTask(void) {
-    StepRoutines4 handlers;
+MATCH void BMagic_PilferCloneTask(void) {
+    StepHandlers4 handlers;
 
     handlers = g_BMagicPilferCloneStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

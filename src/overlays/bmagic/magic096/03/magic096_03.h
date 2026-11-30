@@ -11,7 +11,7 @@
 #define MAGIC096_SUM_Z     g_ScratchPad.cells.words[2]
 #define MAGIC096_SUM_COUNT g_ScratchPad.cells.words[3]
 
-extern StepRoutines5 D_801EEC10;
+extern StepHandlers5 D_801EEC10;
 
 /* The x and y offset from the battler each spawned effect starts at, one row per effect index (byte 0x04). */
 extern Offset2     D_801F0408[];

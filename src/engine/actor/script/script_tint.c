@@ -3,7 +3,7 @@
 
 /* func_801AC9D0 */
 MATCH void Script_TintLightenDispatch(void) {
-    Callback handler = g_ScriptTintLightenStepRoutines[SELF(Actor)->unk_04];
+    Callback handler = g_ScriptTintLightenStepHandlers[SELF(Actor)->unk_04];
     handler();
 }
 
@@ -61,7 +61,7 @@ MATCH void Script_TintLightenStep(void) {
 
 /* func_801ACBC4 */
 MATCH void Script_TintDarkenDispatch(void) {
-    Callback handler = g_ScriptTintDarkenStepRoutines[SELF(Actor)->unk_04];
+    Callback handler = g_ScriptTintDarkenStepHandlers[SELF(Actor)->unk_04];
     handler();
 }
 

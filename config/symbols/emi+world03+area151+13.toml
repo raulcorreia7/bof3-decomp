@@ -30,9 +30,9 @@ Actor_Fly = { addr = 0x801F4494, type = "func", source = "same body as emi/world
 Area_RunMode_801F4538 = { addr = 0x801F4538, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_StepStreamSetDrawMode = { addr = 0x801F46AC, type = "func", source = "Calls Script_AnimStepLoop, which counts the work record's delay byte down and advances its stream at zero, then Area_SetDrawMode, which stages g_AreaDrawMode into the work record." }
 WorldMap_UpdateClouds = { addr = 0x801F46D4, type = "func", source = "Drifts the cloud layer picked by the work row down the map and draws it over the map cells around it, with this image's tables of texture origin and cell size per layer." }
-g_AreaModeRoutines = { addr = 0x801F5440, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }
-g_AreaStepRoutines = { addr = 0x801F5448, source = "table of Area_RunStep" }
-g_AreaSubStepRoutines = { addr = 0x801F5458, source = "table of Area_RunSubStep" }
+g_AreaModeHandlers = { addr = 0x801F5440, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }
+g_AreaStepHandlers = { addr = 0x801F5448, source = "table of Area_RunStep" }
+g_AreaSubStepHandlers = { addr = 0x801F5458, source = "table of Area_RunSubStep" }
 g_FlockVelocity = { addr = 0x801F54E4, source = "Velocity per facing of the world map flock (x, y), read by Actor_StartFlying." }
 g_FlockScript = { addr = 0x801F54F4, source = "Script and script slot per facing of the world map flock, two bytes each; read by Actor_StartFlying." }
 g_WorldMapCloudTexture = { addr = 0x801F5504, source = "Texture window of the cloud layer per layer width: u origins, v origins, then cell sizes, 4 bytes each; read by WorldMap_UpdateClouds." }

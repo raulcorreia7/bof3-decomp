@@ -193,7 +193,7 @@ MATCH void UI_PanelSlideInTaskTop_801D3124(void) {
 /* func_801D3164 */
 MATCH void Shisu_UpdateCommandPanel(void) {
     g_ShisuTask2StepRoutines[g_UIPanelCurrent->state]();
-    Menu_DrawCommandRow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.work[2], g_UIPanelCurrent->v.work[3], 0);
+    Menu_DrawCommandRow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.commands.row, g_UIPanelCurrent->v.commands.selected, 0);
 }
 
 /* func_801D31CC */

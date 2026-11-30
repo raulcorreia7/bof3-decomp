@@ -103,9 +103,9 @@ ASSERT_SIZE(Scene00OverlayHeader, 8);
 
 /* The scenario line colour, copied from D_801F6C04 and passed to func_801F78EC by value. */
 
-/* The shared table block at 0x801FC980..0x801FCA84, read through several overlapping views: g_SceneActorModeRoutines and its sub-tables at +0x08, +0x1C, +0x2C and +0x54 are state-handler pointer arrays. */
+/* The shared table block at 0x801FC980..0x801FCA84, read through several overlapping views: g_SceneActorModeHandlers and its sub-tables at +0x08, +0x1C, +0x2C and +0x54 are state-handler pointer arrays. */
 typedef struct Scene00Tables {
-    Callback       handlers_00[26]; /* 0x000; g_SceneActorModeRoutines, sub-views at +0x08/+0x1C/+0x2C/+0x54 */
+    Callback       handlers_00[26]; /* 0x000; g_SceneActorModeHandlers, sub-views at +0x08/+0x1C/+0x2C/+0x54 */
     s8             unk_68;          /* 0x068 D_801FC9E8 */
     s8             unk_69;          /* 0x069 D_801FC9E9 */
     u8             pad_6A[2];
@@ -113,7 +113,7 @@ typedef struct Scene00Tables {
     u8             speed[12];       /* 0x070; no static reader */
     Callback       unk_7C[4];       /* 0x07C Scene_RunFrame, Scene_DispatchActor, Scene_TestStepTrigger, func_801FC8F4 */
     /* 0x8C */ u32 zero;            /* 0x08C; null terminator */
-    Callback       handlers_90[15]; /* 0x090 g_SceneFrameRoutines; g_SceneStateRoutines at +0x0C */
+    Callback       handlers_90[15]; /* 0x090 g_SceneFrameHandlers; g_SceneStateHandlers at +0x0C */
     u8             table_CC[16];    /* 0x0CC D_801FCA4C */
     u8             table_DC[8];     /* 0x0DC D_801FCA5C */
     u8             pairs[16][2];    /* 0x0E4 D_801FCA64/D_801FCA65 */
@@ -155,9 +155,9 @@ extern s32               D_801468A4;
 extern u32               D_80147B28;
 extern RGBU8             D_801F6C04;
 /* D_801FC980 */
-extern Callback          g_SceneActorModeRoutines[];
+extern Callback          g_SceneActorModeHandlers[];
 /* D_801FC988 */
-extern Callback          g_SceneActorStepRoutines[];
+extern Callback          g_SceneActorStepHandlers[];
 extern Callback          D_801FC99C[];
 extern Callback          D_801FC9AC[];
 extern Callback          D_801FC9D4[];
@@ -165,9 +165,9 @@ extern s8                D_801FC9E8;
 extern s8                D_801FC9E9;
 extern s8                D_801FC9EC[];
 /* D_801FCA10 */
-extern Callback          g_SceneFrameRoutines[];
+extern Callback          g_SceneFrameHandlers[];
 /* D_801FCA1C */
-extern Callback          g_SceneStateRoutines[];
+extern Callback          g_SceneStateHandlers[];
 extern u8                D_801FCA4C[];
 extern u8                D_801FCA5C[];
 extern u8                D_801FCA64[];
@@ -176,58 +176,8 @@ extern u8                D_801FCA65[];
 extern SceneSampleEffect g_SceneEffect;
 
 void func_80164020();
-void func_801F6E04(void);
-void func_801F6E48(void);
-void func_801F7134(s32 chapter_id);
-void func_801F7264(void);
-void func_801F72A0(void);
-void func_801F7350(void);
-void func_801F73A8(void);
-/* func_801F7440 */
-void Scene_RunActorStep_801F7440(void);
-void func_801F7670(void);
-void func_801F78EC(volatile SceneLinePoint to, volatile SceneLinePoint from, RGBU8 color);
-void func_801F7A5C(void);
-void func_801F7B0C(void);
-void func_801F7B80(void);
-void func_801F7C34(void);
 void func_801F7CF0(void);
-void func_801F7DC8(void);
-void func_801F7EE0(void);
-void func_801F8014(void);
-void func_801F8140(void);
-void func_801F82B4(void);
-void func_801F8360(void);
-/* func_801F85A8 */
-void Scene_DrawTriangle(s32 size, s32 angle_x, s32 angle_y, s32 angle_z);
-/* func_801F8748 */
-void Scene_RunActorMode_801F8748(void);
-void func_801F878C(void);
-void func_801F882C(void);
-void func_801F8930(void);
-void func_801F89F0(void);
-void func_801F8AB8(void);
-void func_801F8BCC(void);
 void func_801F8D70(void);
-void func_801F8D90(void);
-/* func_801F913C */
-void Scene_RunFrame(void);
-/* func_801F9178 */
-void Scene_ModeStart(void);
-/* func_801F92DC */
-void Scene_ModeEnterArea(void);
-void func_801F9644(void);
-void func_801F9868(void);
-/* func_801F9B98 */
-void Scene_ModeRun(void);
-/* func_801F9BD4 */
-void Scene_ModeIdle(void);
-/* func_801F9BDC */
-void Scene_ModeIdle_801F9BDC(void);
-void Scene_ModeIdle_801FC810(void);
-void func_801F9BE4(void);
-void func_801F9FB8(void);
-void func_801FA27C(void);
 /* func_801FA7D8 */
 void Scene_DaunaMineWhelpPart1Run(void);
 /* func_801FAF6C */
@@ -241,7 +191,6 @@ void Scene_DaunaMineAdultPart3Run(void);
 /* func_801FB744 */
 void Scene_DaunaMineAdultPart4Run(void);
 void func_801FB924(void);
-void func_801FBE88(void);
 void Scene_DispatchActor(Actor* entity);
 s32  Scene_TestStepTrigger(s32 x);
 

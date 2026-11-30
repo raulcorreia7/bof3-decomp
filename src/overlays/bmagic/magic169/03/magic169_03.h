@@ -7,8 +7,8 @@
 
 extern s16           D_1F800004;
 /* D_801EEC04 */
-extern StepRoutines4 g_BMagicBenedictionStepRoutines;
-extern StepRoutines6 D_801EEC14;
+extern StepHandlers4 g_BMagicBenedictionStepRoutines;
+extern StepHandlers6 D_801EEC14;
 void                 func_800AF764(void);
 extern Callback      D_801F0420[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */

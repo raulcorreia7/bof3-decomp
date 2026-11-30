@@ -5,8 +5,8 @@ static void BMagic_DispatchEffectMode(void);
 static void BMagic_WardOfLightMoteDraw(void);
 
 /* func_801EEC18 */
-MATCH static void BMagic_WardOfLightTask(void) {
-    StepRoutines5 handlers;
+MATCH void BMagic_WardOfLightTask(void) {
+    StepHandlers5 handlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;

@@ -27,7 +27,7 @@ MATCH void func_801F2CF0(void) {
         case 1:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
-                g_SceneEventMode = 0;
+                g_SceneEventMode = SCENE_EVENT_NONE;
                 g_SceneEventStep = 0;
             }
             break;
@@ -35,7 +35,7 @@ MATCH void func_801F2CF0(void) {
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
                 Game_ClearScriptActive();
-                g_SceneEventMode = 0;
+                g_SceneEventMode = SCENE_EVENT_NONE;
                 g_SceneEventStep = 0;
             }
             break;
@@ -52,7 +52,7 @@ MATCH void func_801F2CF0(void) {
                     SND_BGMResume(g_SndBGMId);
                     Game_ClearScriptActive();
                     g_ScriptWorkRecord->unk_7C = 9;
-                    g_SceneEventMode           = 0;
+                    g_SceneEventMode           = SCENE_EVENT_NONE;
                     g_SceneEventStep           = 0;
                 }
             }
@@ -145,6 +145,6 @@ set_result_1:
 
 tail:
     UI_MessageStartArea(message);
-    g_GameStateIndex = 2;
+    g_GameStateIndex = GAME_REQUEST_MESSAGE;
     return result;
 }

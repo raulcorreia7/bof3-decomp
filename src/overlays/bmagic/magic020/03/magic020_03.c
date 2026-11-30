@@ -109,8 +109,8 @@ MATCH static void BMagic_DisembowelEnd(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF3DC */
-MATCH static void BMagic_DisembowelLeadRun(void) {
-    StepRoutines8 handlers = g_BMagicDisembowelLeadStepRoutines;
+MATCH void BMagic_DisembowelLeadRun(void) {
+    StepHandlers8 handlers = g_BMagicDisembowelLeadStepRoutines;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -216,8 +216,8 @@ MATCH static void Effect_End(void) {
 }
 
 /* func_801EF894 */
-MATCH static void BMagic_DisembowelShadowRun(void) {
-    StepRoutines3 handlers;
+MATCH void BMagic_DisembowelShadowRun(void) {
+    StepHandlers3 handlers;
 
     handlers = g_BMagicDisembowelShadowStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

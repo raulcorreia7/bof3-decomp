@@ -10,11 +10,11 @@
 
 /* The state handler tables the dispatchers index. */
 /* D_801F5434 */
-extern u8                  g_AreaModeRoutines[];
+extern u8                  g_AreaModeHandlers[];
 extern Callback            D_801F5454[];
 extern Callback            D_801F545C[];
 /* D_801F5C94 */
-extern Callback            g_AreaSubStepRoutines[];
+extern Callback            g_AreaSubStepHandlers[];
 /* D_801F5C9C */
 extern PartyMemberMessages g_PartyMemberMessages[3];
 

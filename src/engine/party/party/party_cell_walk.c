@@ -6,7 +6,7 @@
 MATCH void Party_CellWalkRun(void) {
     /* INFERRED: g_Game.current is an untyped work record in this TU. Offset 0x12B is a u8 flag (also written by Area_ClimbDismountExit). Promotion to a named field needs a proven struct owner/layout from callers, strides, and field accesses. */
     g_Game.current->u.field.mode.unsigned_value = 5;
-    g_PartyCellWalkStepRoutines[SELF(Actor)->unk_03]();
+    g_PartyCellWalkStepHandlers[SELF(Actor)->unk_03]();
     Script_AnimStepLoop();
 }
 
@@ -259,7 +259,7 @@ MATCH bool func_801B8D18(void) {
 /* Runs the fall sub-step the actor's unk_03 selects. */
 MATCH void Party_FallThroughRun(void) {
     g_Game.current->u.field.mode.unsigned_value = 6;
-    g_PartyFallThroughStepRoutines[SELF(Actor)->unk_03]();
+    g_PartyFallThroughStepHandlers[SELF(Actor)->unk_03]();
 }
 
 /* func_801B90A0 */

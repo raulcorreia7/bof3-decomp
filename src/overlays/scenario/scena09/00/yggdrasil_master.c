@@ -3,7 +3,7 @@
 #include "menu/gameui.h"
 
 /* func_801F8504 */
-MATCH void Scene_YggdrasilMasterPart1Run(void) {
+MATCH static void Scene_YggdrasilMasterPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (D_8014625A & 7) {
@@ -76,7 +76,7 @@ MATCH void Scene_YggdrasilMasterPart1Run(void) {
 }
 
 /* func_801F8770 */
-MATCH void Scene_YggdrasilMasterPart2Run(void) {
+MATCH static void Scene_YggdrasilMasterPart2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (!WINDOW_EFFECT_BUSY()) {
@@ -174,7 +174,7 @@ MATCH void Scene_YggdrasilMasterPart2Run(void) {
             }
             break;
         case 12:
-            if (g_GameStateIndex == 0) {
+            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 g_ScenarioState.step = 0xD;
                 Game_RequestAreaChange(AREA_ID_YGGDRASIL_MASTER, 0x160000, 0x130000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                 SND_BGMPlay(0x79, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
@@ -191,7 +191,7 @@ MATCH void Scene_YggdrasilMasterPart2Run(void) {
 }
 
 /* func_801F8D30 */
-MATCH void Scene_YggdrasilMasterPart3Run(void) {
+MATCH static void Scene_YggdrasilMasterPart3Run(void) {
     u8 slot;
     u8 counter;
 
@@ -348,7 +348,7 @@ MATCH void Scene_YggdrasilMasterPart3Run(void) {
 }
 
 /* func_801F9354 */
-MATCH void Scene_YggdrasilMasterPart4Run(void) {
+MATCH static void Scene_YggdrasilMasterPart4Run(void) {
     u8* step = &g_ScenarioState.step;
     u8* vars;
 

@@ -2,7 +2,7 @@
 #include "area024_14.h"
 
 /* Dispatch handlers, indexed by the scratch dispatch byte. */
-static Callback g_AreaModeRoutines[9] = {
+static Callback g_AreaModeHandlers[9] = {
     Area_DebrisStart, Area_DebrisGlow, Area_DebrisBurst, Area_DebrisHideLeader, Area_ClearActor, Area_ExpandSpriteStep, Area_DriftSpriteStep, Area_AdvanceSpriteStage, Area_AdvanceSpriteStage_801F32F4,
 };
 
@@ -214,7 +214,7 @@ static volatile AreaSprite* D_801F5B00 = 0;
 
 /* func_801F2C14 */
 MATCH void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeRoutines, WORLD00_AREA024_SCRATCH_PTR->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaModeHandlers, WORLD00_AREA024_SCRATCH_PTR->header.mode);
 }
 
 /* func_801F2C58 */

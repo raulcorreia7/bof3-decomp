@@ -10,8 +10,8 @@ static void func_801F00A8();
 static void BMagic_SnapSparkDraw(void);
 
 /* func_801EEC14 */
-MATCH static void BMagic_SnapTask(void) {
-    StepRoutines4 handlers = g_BMagicSnapStepRoutines;
+MATCH void BMagic_SnapTask(void) {
+    StepHandlers4 handlers = g_BMagicSnapStepRoutines;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;

@@ -2,8 +2,8 @@
 #include "magic054_03.h"
 
 /* func_801EEC2C */
-MATCH static void BMagic_HowlingTask(void) {
-    StepRoutines4 table;
+MATCH void BMagic_HowlingTask(void) {
+    StepHandlers4 table;
 
     table = g_BMagicHowlingStepRoutines;
     SYS_DISPATCH_TASK(table.steps, 1, g_Self);
@@ -93,8 +93,8 @@ MATCH static void BMagic_HowlingStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF19C */
-MATCH static void BMagic_HowlingChildRun(void) {
-    StepRoutines6 handlers;
+MATCH void BMagic_HowlingChildRun(void) {
+    StepHandlers6 handlers;
 
     handlers = g_BMagicHowlingChildStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

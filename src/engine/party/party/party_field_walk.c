@@ -4,7 +4,7 @@
 /* func_801B91CC */
 /* Runs the floor damage sub-step the actor's unk_03 selects. */
 MATCH void Party_FloorDamageRun(void) {
-    g_PartyFloorDamageStepRoutines[SELF(Actor)->unk_03]();
+    g_PartyFloorDamageStepHandlers[SELF(Actor)->unk_03]();
 }
 
 /* func_801B9210 */

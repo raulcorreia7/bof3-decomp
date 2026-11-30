@@ -2,7 +2,7 @@
 #include "area/map.h"
 
 /* Dispatch handlers, indexed by work byte +0x01. */
-static Callback s_WallTrailModeRoutines[6] = {
+static Callback s_WallTrailModeHandlers[6] = {
     Area_WallTrailStart, Area_WallTrailSpin, func_801F3164, func_801F31CC, func_801F32B0, func_801F33A8,
 };
 /* Variable-length script records; no reader names a field, so the block stays a byte array. */
@@ -160,7 +160,7 @@ u8 D_801F3ACC[4760] = {
 
 /* func_801F2C30 */
 MATCH void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(s_WallTrailModeRoutines, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(s_WallTrailModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C74 */
@@ -298,7 +298,7 @@ MATCH void func_801F304C(AreaTrail* trail) {
 
 /* func_801F3120 */
 MATCH void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaStepRoutines, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
 MATCH void func_801F3164(void) {

@@ -58,8 +58,8 @@ MATCH s32 func_801EEF3C(void) {
 }
 
 /* func_801EEF80 */
-MATCH static void BMagic_TimedBlowCopyRun(void) {
-    StepRoutines5 handlers;
+MATCH void BMagic_TimedBlowCopyRun(void) {
+    StepHandlers5 handlers;
 
     handlers = g_BMagicTimedBlowCopyStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

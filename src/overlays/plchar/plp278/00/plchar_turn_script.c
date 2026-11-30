@@ -3,7 +3,7 @@
 
 /* func_801CE404 */
 MATCH static void PlChar_RunGarrRouteMode(void) {
-    g_PlCharGarrRouteModeRoutines[SELF(Actor)->header.step]();
+    g_PlCharGarrRouteModeHandlers[SELF(Actor)->header.step]();
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurnGarr.h"

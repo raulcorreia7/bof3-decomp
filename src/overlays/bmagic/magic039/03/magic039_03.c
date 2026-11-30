@@ -67,8 +67,8 @@ MATCH static s32 BMagic_FocusPickVariant(void) {
 static void BMagic_FocusMoteDraw(void);
 
 /* func_801EEFA8 */
-MATCH static void BMagic_FocusAuraRun(void) {
-    StepRoutines6 handlers;
+MATCH void BMagic_FocusAuraRun(void) {
+    StepHandlers6 handlers;
 
     handlers = g_BMagicFocusAuraStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -158,8 +158,8 @@ MATCH static void BMagic_FocusAuraEnd(void) {
 }
 
 /* func_801EF4E4 */
-MATCH static void BMagic_FocusMoteRun(void) {
-    StepRoutines3 handlers;
+MATCH void BMagic_FocusMoteRun(void) {
+    StepHandlers3 handlers;
 
     handlers = g_BMagicFocusMoteStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

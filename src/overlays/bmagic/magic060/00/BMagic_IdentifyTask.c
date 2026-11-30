@@ -8,8 +8,8 @@ static void BMagic_IdentifyDrawNumber(s32 value, s32 x, s32 y);
 static void func_801EF470(u8 item_id, u8 category, s32 y);
 
 /* func_801EEC34 */
-MATCH static void BMagic_IdentifyTask(void) {
-    StepRoutines5 handlers;
+MATCH void BMagic_IdentifyTask(void) {
+    StepHandlers5 handlers;
 
     handlers = g_BMagicIdentifyStepRoutines;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);

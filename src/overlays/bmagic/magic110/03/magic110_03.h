@@ -7,7 +7,7 @@
 
 /* The scratch shade the screen fade draws with. */
 extern s16           D_1F800004;
-extern StepRoutines6 D_801EEC04;
+extern StepHandlers6 D_801EEC04;
 
 /* D_801F0478 */
 extern Callback g_BMagicRagnarokSpriteChildRoutines[];

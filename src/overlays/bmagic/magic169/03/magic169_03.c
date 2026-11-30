@@ -7,8 +7,8 @@ static void BMagic_DrawRingQuads(void);
 static void BMagic_DrawRingTriangles(void);
 
 /* func_801EEC38 */
-MATCH static void BMagic_BenedictionTask(void) {
-    StepRoutines4 handlers;
+MATCH void BMagic_BenedictionTask(void) {
+    StepHandlers4 handlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;
@@ -110,8 +110,8 @@ MATCH static void BMagic_BenedictionDrawHalo(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH static void func_801EF254(void) {
-    StepRoutines6 handlers;
+MATCH void func_801EF254(void) {
+    StepHandlers6 handlers;
 
     BMAGIC_DISPATCH_STEP_HANDLERS(D_801EEC14, header.step);
 }

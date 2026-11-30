@@ -51,7 +51,7 @@ extern u8       D_801FCF30[];
 extern s16      D_801FCF40;
 extern s16      D_801FCF42;
 /* D_801FCF50 */
-extern Callback g_SceneActorModeRoutines[];
+extern Callback g_SceneActorModeHandlers[];
 extern u8       D_801FCF5C[];
 extern Callback D_801FCF70[];
 extern Callback D_801FCF88[];
@@ -59,14 +59,11 @@ extern Callback D_801FCF94[];
 extern Callback D_801FCFA0[];
 extern Callback D_801FCFAC[];
 /* D_801FCFD4 */
-extern Callback g_SceneFrameRoutines[];
+extern Callback g_SceneFrameHandlers[];
 /* D_801FCFE0 */
-extern Callback g_SceneStateRoutines[];
+extern Callback g_SceneStateHandlers[];
 
 /* D_801FD00C */
-
-/* func_801FC5A4 */
-s32 Scene_BeginStep6WhenFourFlagsSet(void);
 
 /* Sets one scene flag bit, then runs Scene_BeginStep6WhenFourFlagsSet. */
 static inline void Scene_SetFlagThenContinue(void* flags, u8 bit) {
@@ -87,7 +84,7 @@ extern s8       D_801FD004[4];
 extern s8       D_801FD008[2];
 extern u8       D_801FD030;
 /* D_801FD038 */
-extern Callback g_SceneScenario3TestCellTriggerRoutines[];
+extern Callback g_SceneScenario3TestCellTriggerHandlers[];
 
 /* The camera nudges of 270.c: step the scroll words by the table entry picked with the low bits of the facing counter. They differ only in table and mask. */
 #define SCENA03_NUDGE_SCROLL(table, mask)                     \
@@ -101,23 +98,6 @@ extern Callback g_SceneScenario3TestCellTriggerRoutines[];
         D_8014600E += (table)[dir] * 16;                      \
     } while (0)
 
-s8 func_801FCD1C(s32 x, s32 y);
-
-void func_801F8170(s32* vertices);
-void func_801F8200(s32* vertices, s32 v0, s32 v1, s32 v2);
-
-void func_801F88FC(Scena03Line* line);
-
 void func_801F7FFC(Scena03Quad* quad);
-
-/* The area probes Scene_Scenario3TestStepTrigger dispatches to: each tests the entry coordinates against the cells of its area. */
-s32 func_801FC7EC(s32 entry_x, s32 entry_y);
-s32 func_801FC8AC(s32 entry_x, s32 entry_y);
-/* func_801FC944 */
-s8  Scene_WyndiaLowerBeginAtStep5(s32 entry_x, s32 entry_y);
-s8  func_801FC9DC(s32 entry_x, s32 entry_y);
-/* func_801FCAB8 */
-s8  Scene_GenmelPart1BeginAtStep16(s32 entry_x, s32 entry_y);
-s8  func_801FCB4C(s32 entry_x, s32 entry_y);
 
 #endif

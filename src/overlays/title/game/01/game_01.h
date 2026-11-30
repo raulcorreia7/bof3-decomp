@@ -42,8 +42,6 @@ extern const u16    D_801D1C70;
 extern const u16    D_801D1C72;
 extern const u16    D_801D1C74;
 
-void Title_Run(void);
-void Title_Begin(void);
 void Title_WaitFade(void);
 void Title_AdvanceFade(void);
 void Title_StartFade(void);
@@ -55,11 +53,6 @@ void Title_UpdateStartButton(void);
 void SND_StartSelectionEffect(void);
 void SND_StopSelectionEffect(void);
 void Title_DrawChoicePrompt(void);
-void Title_DrawChoicePanels(u8 selected, u8 alpha);
-void Title_DrawLabelPair(s16 x, s16 y, u8 selected, u8 alpha);
-void Title_DrawIconPair(s16 x, s16 y, u8 selected, u8 alpha);
-u8*  GFX_BuildGlyphPrimitive(s32 x, s32 y, s32 glyph, s32 palette, u8 flags);
-void GFX_SetPrimitiveAlpha(u8* primitive, u8 alpha);
 void Title_UpdateBannerFade(void);
 void Title_UpdateWindowFade(void);
 

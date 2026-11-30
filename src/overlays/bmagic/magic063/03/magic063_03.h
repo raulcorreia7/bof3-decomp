@@ -5,7 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern StepRoutines5 D_801EEC04;
+extern StepHandlers5 D_801EEC04;
 extern Callback      D_801F040C[];
 
 /* D_801F0440 */

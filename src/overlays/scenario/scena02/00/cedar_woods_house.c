@@ -6,7 +6,7 @@
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801F936C */
-MATCH void Scene_CedarWoodsHouseRun(void) {
+MATCH static void Scene_CedarWoodsHouseRun(void) {
     switch (g_ScenarioState.step) {
         case 0: {
             u8* vars;
@@ -110,14 +110,14 @@ MATCH void Scene_CedarWoodsHouseRun(void) {
             }
             break;
         case 3:
-            if (g_GameStateIndex == 0) {
+            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 SCRIPT_VARS_CLEAR_ALL();
                 Game_ClearScriptActive();
                 SCENARIO_RETURN_TO_START();
             }
             break;
         case 8:
-            if (g_GameStateIndex == 0) {
+            if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 SCRIPT_VARS_CLEAR_ALL();
                 Game_ClearScriptActive();
                 SCENARIO_RETURN_TO_START();

@@ -17,7 +17,7 @@
 #define BMAGIC_RING_BAND_SHRINK_LIMIT 0x10
 
 /* D_801EEC04 */
-extern StepRoutines3 g_BMagicRingModeRoutines;
+extern StepHandlers3 g_BMagicRingModeRoutines;
 /* D_801EFC64 */
 extern Callback      g_BMagicRingBandModeRoutines[];
 

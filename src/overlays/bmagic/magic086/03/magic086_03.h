@@ -5,7 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern StepRoutines6 D_801EEC04;
+extern StepHandlers6 D_801EEC04;
 /* The first scratchpad word: the ring radius BMagic_BarrierDiscDraw stages. */
 extern s32           D_1F800000_WORD[];
 extern Callback      D_801F0360[];

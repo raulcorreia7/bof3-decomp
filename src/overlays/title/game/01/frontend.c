@@ -1,5 +1,7 @@
 #include "game_01.h"
 
+static void Title_Begin(void);
+
 /* The eight frontend state handlers are indexed by the state byte in
  * Title_Run. The table ends where the glyph geometry records begin. */
 static Callback s_TitleStepRoutines[8] = {
@@ -9,7 +11,7 @@ static Callback s_TitleStepRoutines[8] = {
 /* Initializes the frontend overlay state, then runs its perpetual input,
  * state-dispatch, and render/update loop. */
 /* func_801D0C04 */
-MATCH void Title_Run(void) { /* func_801D0C04 */
+MATCH static void Title_Run(void) { /* func_801D0C04 */
     g_SysThreads[1].tail.title_screen.state    = 0u;
     g_SysThreads[1].tail.title_screen.substate = 0u;
     SYS_ClearCurrentThread();
@@ -26,7 +28,7 @@ MATCH void Title_Run(void) { /* func_801D0C04 */
 /* Selects layout bank 2, requests DEMO.EMI, waits for the loader, seeds cue
  * 0x8D, then arms the local fade/window state. */
 /* func_801D0C90 */
-MATCH void Title_Begin(void) { /* func_801D0C90 */
+MATCH static void Title_Begin(void) { /* func_801D0C90 */
     u16 state;
 
     SND_SetBankLayout(2u);

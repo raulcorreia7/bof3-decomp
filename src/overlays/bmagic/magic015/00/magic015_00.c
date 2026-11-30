@@ -2,8 +2,8 @@
 #include "magic015_00.h"
 
 /* func_801EECA0 */
-MATCH static void BMagic_ChargeUpdate(void) {
-    StepRoutines4 table = g_BMagicChargeTaskModeRoutines;
+MATCH void BMagic_ChargeUpdate(void) {
+    StepHandlers4 table = g_BMagicChargeTaskModeRoutines;
 
     SYS_DISPATCH_TASK(table.steps, 1, g_Self);
 }
@@ -64,8 +64,8 @@ MATCH static void BMagic_ChargeEnd(void) {
 #include "shared/Effect_PlayOnce.h"
 
 /* func_801EF248 */
-MATCH static void BMagic_RestTaskB(void) {
-    StepRoutines4 table = g_BMagicRestTaskBStepRoutines;
+MATCH void BMagic_RestTaskB(void) {
+    StepHandlers4 table = g_BMagicRestTaskBStepRoutines;
 
     SYS_DISPATCH_TASK(table.steps, 1, g_Self);
 }
@@ -114,8 +114,8 @@ MATCH static void Effect_StartPlaying_801EF610(void) {
 }
 
 /* func_801EF644 */
-MATCH static void BMagic_FlyingKickUpdate(void) {
-    StepRoutines4 table = g_BMagicFlyingKickTaskModeRoutines;
+MATCH void BMagic_FlyingKickUpdate(void) {
+    StepHandlers4 table = g_BMagicFlyingKickTaskModeRoutines;
 
     SYS_DISPATCH_TASK(table.steps, 1, g_Self);
 }
@@ -170,8 +170,8 @@ MATCH static void Effect_StartPlaying_801EF9B0(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EFA28 */
-MATCH static void BMagic_ChargeLeadUpdate(void) {
-    StepRoutines8 handlers = g_BMagicChargeLeadStepRoutines;
+MATCH void BMagic_ChargeLeadUpdate(void) {
+    StepHandlers8 handlers = g_BMagicChargeLeadStepRoutines;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -295,8 +295,8 @@ MATCH static void Effect_End(void) {
 }
 
 /* func_801EFF1C */
-MATCH static void BMagic_ChargeTrailUpdate(void) {
-    StepRoutines5 handlers;
+MATCH void BMagic_ChargeTrailUpdate(void) {
+    StepHandlers5 handlers;
 
     handlers = g_BMagicChargeTrailStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

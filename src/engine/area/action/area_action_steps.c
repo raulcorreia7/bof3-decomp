@@ -24,9 +24,9 @@ MATCH u16 func_801ACE9C(s32 index) {
 /* func_801ACEBC */
 MATCH void AreaAction_RunSteps(void) {
     Actor*        work;
-    StepRoutines5 table;
+    StepHandlers5 table;
 
     work  = SELF(Actor);
-    table = g_AreaActionStepRoutines;
+    table = g_AreaActionStepHandlers;
     table.steps[work->unk_04]();
 }

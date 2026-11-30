@@ -16,17 +16,14 @@ extern u16 D_8014625A;
 
 extern TriangleOffset D_801FE38C[];
 /* D_801FE3E0 */
-extern Callback       g_SceneFrameRoutines[];
+extern Callback       g_SceneFrameHandlers[];
 /* D_801FE3EC */
-extern Callback       g_SceneStateRoutines[];
+extern Callback       g_SceneStateHandlers[];
 extern u8             D_801FE430[4];
 
 #define SCENE_SPARK_COUNT 32
 
-/* func_801F7574 */
-void Scene_ClearWorkRows(void);
-s32  func_801F75BC(void);
-void func_801F76D0(void);
+s32 func_801F75BC(void);
 
 /* D_801FE434 */
 

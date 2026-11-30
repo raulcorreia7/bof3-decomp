@@ -10,5 +10,5 @@ Scene_Scenario18TestStepTrigger = { addr = 0x801F6CFC, type = "func", source = "
 Scene_SetPartyRyuYoungTeepoRei = { addr = 0x801F6D04, type = "func", source = "Streams the EMI family for young Ryu, Teepo and Rei, empties g_Game.party_size and joins the three with Party_MemberJoin." }
 Scene_ModeIdle_801F6D50 = { addr = 0x801F6D50, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 g_Scenario18Handlers = { addr = 0x801F6D58, source = "The ScenarioHandlers record of scenario 18: g_ScenarioHandlers[18] points at it." }
-g_SceneStateRoutines = { addr = 0x801F6D78, source = "table of Scene_ModeRun" }
+g_SceneStateHandlers = { addr = 0x801F6D78, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801F6D7C, source = "scenario actor dispatch table" }

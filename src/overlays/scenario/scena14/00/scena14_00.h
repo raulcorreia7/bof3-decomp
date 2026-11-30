@@ -16,7 +16,7 @@ extern u8 D_80148660;
 
 extern Callback D_801FC418[];
 /* D_801FC424 */
-extern Callback g_SceneStateRoutines[];
+extern Callback g_SceneStateHandlers[];
 
 extern s8  D_801FC44C[];
 extern u8  D_801FC450[];
@@ -31,12 +31,9 @@ void func_801F4508(void);
 void func_801F4674(void);
 void func_801F4764(void);
 void func_801F7960(void);
-u16  func_801FA904(u8* tags, u16* messages);
 /* D_801FC468 */
 
 bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 layer, s32 vx);
 void func_801F8800(u8 amount);
-/* func_801F8850 */
-void Scene_Mode2Begin(void);
 
 #endif

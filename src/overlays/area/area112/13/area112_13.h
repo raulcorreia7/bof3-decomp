@@ -11,7 +11,7 @@ extern u8 D_80144EF0[];
 
 /* The battle record rows whose first byte is the slot tag. */
 /* D_801F41F8 */
-extern u8 g_AreaStepRoutines[];
+extern u8 g_AreaStepHandlers[];
 
 /* The two cell depths of each depth row: [1] while the task step is 2, else [0]. */
 extern s8                  D_801F4240[][2];
@@ -23,7 +23,7 @@ extern AreaQuadPart        D_801F4294[];
 /* D_801F48FC */
 extern PartyMemberMessages g_PartyMemberMessages[1];
 /* D_801F493C */
-extern u8                  g_AreaModeRoutines[];
+extern u8                  g_AreaModeHandlers[];
 
 void func_801F2EA8(void);
 void func_801F3274(void);

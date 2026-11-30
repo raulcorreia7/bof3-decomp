@@ -6,7 +6,7 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* D_801EEC04 */
-extern StepRoutines5 g_BMagicIdentifyStepRoutines;
+extern StepHandlers5 g_BMagicIdentifyStepRoutines;
 
 /* D_801F0B8C is the twelve-glyph bar four bytes into D_801F0B88, the one-glyph bar. */
 extern u8 D_801F0B64[];

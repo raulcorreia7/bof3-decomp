@@ -8,7 +8,7 @@ static void Boss_EndBattle(void);
 
 /* func_800C1810 */
 MATCH static void Boss_RunMode(void) {
-    SYS_DISPATCH_TASK(g_BossModeRoutines, 1, g_Self);
+    SYS_DISPATCH_TASK(g_BossModeHandlers, 1, g_Self);
 }
 
 /* func_800C1854 */
@@ -18,7 +18,7 @@ MATCH static void Boss_InitEnemyAction(void) {
 
 /* func_800C18B8 */
 MATCH static void Boss_EnemyScriptMode(s32 mode) {
-    g_BossEnemyScriptModeRoutines[(u8)mode]();
+    g_BossEnemyScriptModeHandlers[(u8)mode]();
 }
 
 /* Boss_DoNothing_800C18F0 */

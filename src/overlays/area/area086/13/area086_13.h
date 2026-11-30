@@ -9,7 +9,7 @@
 /* The cell span of each gate position, indexed by the task's cell x. */
 extern AreaCellSpan D_801F364C[];
 /* D_801F3658 */
-extern Callback     g_AreaStepRoutines[];
+extern Callback     g_AreaStepHandlers[];
 
 void       func_801F2DE8(void);
 void       func_801F3070(void);

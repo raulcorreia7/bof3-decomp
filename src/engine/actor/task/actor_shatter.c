@@ -239,11 +239,11 @@ MATCH void Actor_ShatterRunDust(void) {
 }
 
 MATCH void Actor_DebrisRun(void) {
-    g_ActorDebrisModeRoutines[SELF(Actor)->header.mode]();
+    g_ActorDebrisModeHandlers[SELF(Actor)->header.mode]();
 }
 
 MATCH void Actor_DebrisBurstRun(void) {
-    g_ActorDebrisBurstStepRoutines[SELF(Actor)->header.step]();
+    g_ActorDebrisBurstStepHandlers[SELF(Actor)->header.step]();
 }
 
 /* K&R call keeps a0 undisturbed; the callee ignores its mode argument. */
@@ -384,7 +384,7 @@ MATCH void Actor_DebrisPieceFly(void) {
 }
 
 MATCH void Actor_DebrisHopRun(void) {
-    g_ActorDebrisHopStepRoutines[SELF(Actor)->header.step]();
+    g_ActorDebrisHopStepHandlers[SELF(Actor)->header.step]();
 }
 
 MATCH void Actor_DebrisHopStart(void) {
@@ -432,7 +432,7 @@ MATCH void Actor_DebrisHopFall(void) {
 }
 
 MATCH void Actor_DebrisRainRun(void) {
-    g_ActorDebrisRainStepRoutines[SELF(Actor)->header.step]();
+    g_ActorDebrisRainStepHandlers[SELF(Actor)->header.step]();
 }
 
 MATCH void Actor_DebrisRainStart(void) {
@@ -523,7 +523,7 @@ MATCH void Actor_DebrisRainPieceFall(void) {
 }
 
 MATCH void Actor_DebrisFallRun(void) {
-    g_ActorDebrisFallStepRoutines[SELF(Actor)->header.step]();
+    g_ActorDebrisFallStepHandlers[SELF(Actor)->header.step]();
 }
 
 MATCH void Actor_DebrisFallStart(void) {
@@ -569,7 +569,7 @@ MATCH void Actor_DebrisFallDrop(void) {
 }
 
 MATCH void Actor_DebrisDriftRun(void) {
-    Callback handler = g_ActorDebrisDriftStepRoutines[SELF(Actor)->header.step];
+    Callback handler = g_ActorDebrisDriftStepHandlers[SELF(Actor)->header.step];
     handler();
 }
 

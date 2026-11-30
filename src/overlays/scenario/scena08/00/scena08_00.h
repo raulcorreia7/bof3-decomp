@@ -19,10 +19,10 @@ extern u16      D_80146258;
 extern u8       D_80148660;
 /* D_801FE894 */
 /* D_801FE8A0 */
-extern Callback g_SceneActorModeRoutines[];
+extern Callback g_SceneActorModeHandlers[];
 extern Callback D_801FE8D0[];
 /* D_801FE8D8 */
-extern Callback g_SceneActorStepRoutines[];
+extern Callback g_SceneActorStepHandlers[];
 extern Callback D_801FE8E4[];
 
 /* A billboard row of the sprite work table: the world point it stands on, its shade and its size word. */
@@ -45,30 +45,16 @@ ASSERT_SIZE(Scena08Billboard, 0x28);
 
 extern void (*D_801FE8FC[])(FallingSpark* spark);
 
-/* func_801F7DE8 */
-void          Scene_BillboardsClear(void);
-/* func_801F7E14 */
-s32           Scene_BillboardsRun(void);
-/* func_801F8AE8 */
-void          Scene_SparkPoolClear(void);
-/* func_801F8BF8 */
-u8            Scene_SparksRun(void);
-/* func_801F8B14 */
-FallingSpark* Scene_SparkFindFree(void);
-void          Scene_InitSpark(FallingSpark* spark);
-void          func_801F81F4(u16 value);
-void          func_801F823C(s16 x, s16 y, s16 half_height, s16 half_width);
-
-void func_801F9688(void);
+void func_801F823C(s16 x, s16 y, s16 half_height, s16 half_width);
 
 extern Callback D_801FE908[];
 extern Callback D_801FE910[];
 
 extern Callback D_801FE938[];
 /* D_801FE964 */
-extern Callback g_SceneFrameRoutines[];
+extern Callback g_SceneFrameHandlers[];
 /* D_801FE970 */
-extern Callback g_SceneStateRoutines[];
+extern Callback g_SceneStateHandlers[];
 extern u8       D_801FE9A0[];
 /* D_801FE9C0 */
 extern u16      D_801FE9EC[];
@@ -79,26 +65,12 @@ extern s32      D_801FEA78;
 /* The party battle order the transition restores when it ends. */
 extern u8       D_801FEA7C[2];
 
-/* func_801FE800 */
-void Party_JoinRyuNinaReiAdult(void);
-
-/* func_801F8964 */
-void Scene_SparkDraw(FallingSpark* spark);
 /* func_801F8D98 */
 void Trail_Update(Trail* trail);
 
 void Trail_Draw(Trail* trail);
-/* func_801FA32C */
-void Party_RebuildAllStats(void);
 /* func_801FE12C */
 void Scene_ReplacePassportWithOldPassport(void);
-
-void func_801FA19C(WorldPos* pos, s32* vx);
-
-void func_801F9F8C(WorldPos* pos, s32 unused, s16 jitter, s32 layer);
-
-void func_801F85F0(s16 x, s16 y, s16 radius);
-void func_801F8108(s32 x, s32 y);
 
 /* The two screen-effect steps of 348.c. */
 #define SCENA08_SCREEN_EFFECT_STEP(work, step)                                                  \

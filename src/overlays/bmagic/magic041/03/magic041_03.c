@@ -85,8 +85,8 @@ MATCH static void BMagic_BerserkFade(void) {
 static void BMagic_BerserkRingDraw(void);
 
 /* func_801EF1D4 */
-MATCH static void BMagic_BerserkRingRun(void) {
-    StepRoutines3 handlers;
+MATCH void BMagic_BerserkRingRun(void) {
+    StepHandlers3 handlers;
 
     handlers = g_BMagicBerserkRingStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
@@ -136,8 +136,8 @@ MATCH static void func_801EF358(void) {
 }
 
 /* func_801EF3D0 */
-MATCH static void BMagic_BerserkGlowRun(void) {
-    StepRoutines4 handlers;
+MATCH void BMagic_BerserkGlowRun(void) {
+    StepHandlers4 handlers;
 
     handlers = g_BMagicBerserkGlowStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

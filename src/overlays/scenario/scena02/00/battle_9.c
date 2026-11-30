@@ -5,7 +5,7 @@
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801F9678 */
-MATCH void Scene_Battle9Run(void) {
+MATCH static void Scene_Battle9Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_GameFlags |= GAME_FLAG_SCROLL_LOCK;

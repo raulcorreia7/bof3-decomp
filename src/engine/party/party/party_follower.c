@@ -5,7 +5,7 @@
 /* Runs a follower's frame: the per-frame helper, then the mode handler. */
 MATCH void Party_RunFollower(void) {
     func_801C3154();
-    g_PartyFollowerModeRoutines[SELF(Actor)->header.mode]();
+    g_PartyFollowerModeHandlers[SELF(Actor)->header.mode]();
 }
 
 MATCH void func_801BBE98(void) {

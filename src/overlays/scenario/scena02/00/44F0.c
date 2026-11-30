@@ -2,7 +2,7 @@
 #include "scena02_00.h"
 #include "area/map.h"
 
-MATCH void func_801FB0F0(void) {
+MATCH static void func_801FB0F0(void) {
     switch (g_ScenarioState.step) {
         case 0:
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
@@ -56,10 +56,10 @@ MATCH void func_801FB0F0(void) {
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801FB2F8 */
-MATCH void Scene_ModeIdle_801FB2F8(void) {
+MATCH static void Scene_ModeIdle_801FB2F8(void) {
 }
 
-MATCH void func_801FB300(void) {
+MATCH static void func_801FB300(void) {
     u8* step = &g_ScenarioState.step;
 
     if (*step == 0) {
@@ -74,7 +74,7 @@ MATCH void func_801FB300(void) {
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-MATCH void func_801FB36C(void) {
+MATCH static void func_801FB36C(void) {
     switch (g_ScenarioState.step) {
         case 0:
             SCENARIO_MESSAGE_WAIT(MSG_SCENA02_101, 1);

@@ -2,7 +2,7 @@
 #include "scena05_00.h"
 #include "area/map.h"
 
-MATCH void func_801F96E0(void) {
+MATCH static void func_801F96E0(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (!(g_UIWindowChannel & FRONTEND_FLAG_CONFIRM)) {
@@ -54,5 +54,5 @@ MATCH void func_801F96E0(void) {
 }
 
 /* func_801F989C */
-MATCH void Scene_ModeIdle_801F989C(void) {
+MATCH static void Scene_ModeIdle_801F989C(void) {
 }

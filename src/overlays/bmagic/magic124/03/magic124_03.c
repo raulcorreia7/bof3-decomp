@@ -8,8 +8,8 @@ static void BMagic_ThundrBreathThunderSparkDrawFan(void);
 static void BMagic_ThundrBreathThunderSparkDrawRing(void);
 
 /* func_801EEC14 */
-MATCH static void BMagic_ThundrBreathTask(void) {
-    StepRoutines4 handlers;
+MATCH void BMagic_ThundrBreathTask(void) {
+    StepHandlers4 handlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     s32           tpage;

@@ -20,15 +20,15 @@ typedef enum BMagicBoneDanceEffectMode {
 #define BMAGIC_BONE_DANCE_SHAKE_COUNT  3
 
 /* D_801EEC10 */
-extern StepRoutines4 g_BMagicBoneDanceTaskStepRoutines;
+extern StepHandlers4 g_BMagicBoneDanceTaskStepRoutines;
 /* D_801EEC20 */
-extern StepRoutines3 g_BMagicBoneDanceEffectModeRoutines;
+extern StepHandlers3 g_BMagicBoneDanceEffectModeRoutines;
 /* D_801EEC2C */
-extern StepRoutines3 g_BMagicBoneDanceBoneStepRoutines;
+extern StepHandlers3 g_BMagicBoneDanceBoneStepRoutines;
 /* D_801EEC38 */
-extern StepRoutines3 g_BMagicBoneDanceShakeStepRoutines;
+extern StepHandlers3 g_BMagicBoneDanceShakeStepRoutines;
 /* D_801EEC44 */
-extern StepRoutines3 g_BMagicBoneDanceGroundStepRoutines;
+extern StepHandlers3 g_BMagicBoneDanceGroundStepRoutines;
 
 /* D_801EFADC */
 extern u8          g_BMagicBoneDanceShakeFrames[];

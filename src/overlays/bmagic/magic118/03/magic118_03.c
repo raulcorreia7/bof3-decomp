@@ -6,8 +6,8 @@ static void BMagic_DrawBurnFlameTris(void);
 static void BMagic_DrawBurnSprites(void);
 
 /* func_801EEC18 */
-MATCH static void BMagic_UpdateBurn(void) {
-    StepRoutines5 handlers;
+MATCH void BMagic_UpdateBurn(void) {
+    StepHandlers5 handlers;
 
     handlers = g_BMagicBurnStepRoutines;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);

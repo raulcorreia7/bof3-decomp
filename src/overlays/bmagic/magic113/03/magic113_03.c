@@ -2,8 +2,8 @@
 #include "magic113_03.h"
 
 /* func_801EEC24 */
-MATCH static void BMagic_NotingUpdate(void) {
-    StepRoutines8 handlers;
+MATCH void BMagic_NotingUpdate(void) {
+    StepHandlers8 handlers;
 
     BMAGIC_DISPATCH_STEP_HANDLERS(g_BMagicNotingStepRoutines, header.mode);
     BMAGIC_DRAW_IF_ALIVE(BMagic_NotingDrawShadow);

@@ -22,4 +22,4 @@ Area_DebrisDrawModel = { addr = 0x801F3E48, type = "func", source = "draws the m
 Area_TriangleCross = { addr = 0x801F4158, type = "func", source = "cross product of two edges of a triangle" }
 Area_ClearMessage = { addr = 0x801F41D8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ClearMessage_801F41EC = { addr = 0x801F41EC, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-g_AreaModeRoutines = { addr = 0x801F4200, source = "table Area_RunMode dispatches by the scenario state" }
+g_AreaModeHandlers = { addr = 0x801F4200, source = "table Area_RunMode dispatches by the scenario state" }

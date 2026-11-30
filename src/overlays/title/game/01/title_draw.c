@@ -1,5 +1,8 @@
 #include "game_01.h"
 
+static u8*  GFX_BuildGlyphPrimitive(s32 x, s32 y, s32 glyph, s32 palette, u8 flags);
+static void GFX_SetPrimitiveAlpha(u8* primitive, u8 alpha);
+
 /* Each record supplies the glyph's UV origin, size, and CLUT Y. */
 /* clang-format off */
 static const WinGlyphGeometry D_801D1C6C[WIN_GLYPH_GEOMETRY_COUNT] = {
@@ -77,7 +80,7 @@ MATCH void Title_DrawChoicePrompt(void) { /* func_801D11E4 */
  * selection marker. When the popup is open, it pulses the active marker.
  */
 /* func_801D12CC */
-MATCH void Title_DrawChoicePanels(u8 selected, u8 alpha) { /* func_801D12CC */
+MATCH static void Title_DrawChoicePanels(u8 selected, u8 alpha) { /* func_801D12CC */
     u8* primitive;
     s32 tpage;
     s32 pulse;
@@ -120,7 +123,7 @@ MATCH void Title_DrawChoicePanels(u8 selected, u8 alpha) { /* func_801D12CC */
  * selection and alpha controls.
  */
 /* func_801D150C */
-MATCH void Title_DrawLabelPair(s16 x, s16 y, u8 selected, u8 alpha) { /* func_801D150C */
+MATCH static void Title_DrawLabelPair(s16 x, s16 y, u8 selected, u8 alpha) { /* func_801D150C */
     u8* primitive;
     s32 tpage;
 
@@ -147,7 +150,7 @@ MATCH void Title_DrawLabelPair(s16 x, s16 y, u8 selected, u8 alpha) { /* func_80
  * and applies the supplied selection and alpha controls to both primitives.
  */
 /* func_801D16DC */
-MATCH void Title_DrawIconPair(s16 x, s16 y, u8 selected, u8 alpha) { /* func_801D16DC */
+MATCH static void Title_DrawIconPair(s16 x, s16 y, u8 selected, u8 alpha) { /* func_801D16DC */
     u8* primitive;
     s32 tpage;
 
@@ -164,7 +167,7 @@ MATCH void Title_DrawIconPair(s16 x, s16 y, u8 selected, u8 alpha) { /* func_801
  * base separate so the loads retain the retail code shape. */
 
 /* func_801D17D8 */
-MATCH u8* GFX_BuildGlyphPrimitive(s32 x, s32 y, s32 glyph, s32 palette, u8 flags) { /* func_801D17D8 */
+MATCH static u8* GFX_BuildGlyphPrimitive(s32 x, s32 y, s32 glyph, s32 palette, u8 flags) { /* func_801D17D8 */
     u8*   primitive;
     SPRT* sprite;
     u32   geom;
@@ -188,7 +191,7 @@ MATCH u8* GFX_BuildGlyphPrimitive(s32 x, s32 y, s32 glyph, s32 palette, u8 flags
  * frontend primitive.
  */
 /* func_801D18E8 */
-MATCH void GFX_SetPrimitiveAlpha(u8* primitive, u8 alpha) { /* func_801D18E8 */
+MATCH static void GFX_SetPrimitiveAlpha(u8* primitive, u8 alpha) { /* func_801D18E8 */
     primitive[4] = alpha;
     primitive[5] = alpha;
     primitive[6] = alpha;

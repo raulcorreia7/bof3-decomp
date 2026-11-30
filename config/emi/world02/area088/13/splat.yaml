@@ -18,5 +18,5 @@ segments:
     align: 1
     subalign: 1
     subsegments:
-      - [0x2CDC, .data, g_AreaModeRoutines]
+      - [0x2CDC, .data, g_AreaModeHandlers]
   - [0x3682]

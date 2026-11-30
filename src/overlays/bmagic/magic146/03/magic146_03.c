@@ -1,10 +1,8 @@
 /* magic146: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic146_03.h"
 
-static void func_801EF2FC(void);
-
-MATCH static void func_801EEC10(void) {
-    StepRoutines3 handlers = D_801EEC04;
+MATCH void func_801EEC10(void) {
+    StepHandlers3 handlers = D_801EEC04;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;

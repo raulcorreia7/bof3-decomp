@@ -20,27 +20,27 @@ u8 s_PaletteSlotStrides[8] = {0x10, 0x00, 0x20, 0x40, 0x80, 0xCC, 0xCC, 0xCC};
 
 Callback g_GameCampMenuLoad[3] = {Game_LoadCampMenu, func_801E3E88, func_801E1680};
 
-Callback g_GameModeRoutines[12] = {Game_NewGame,          Game_UpdateAreaLoad, Game_UpdateField,   Game_MenuUpdate,        func_801979D4,    Game_UpdateBattle,
+Callback g_GameModeHandlers[12] = {Game_NewGame,          Game_UpdateAreaLoad, Game_UpdateField,   Game_MenuUpdate,        func_801979D4,    Game_UpdateBattle,
                                    Game_CameraLookUpdate, Game_ShopUpdate,     Game_FishingUpdate, Game_AbilityMenuUpdate, Game_ShisuUpdate, Game_SceneCameraUpdate};
 
-Callback g_GameMenuStepRoutines[3] = {Game_MenuLoad, Game_MenuUpdateFrame, Game_MenuReturn};
+Callback g_GameMenuStepHandlers[3] = {Game_MenuLoad, Game_MenuUpdateFrame, Game_MenuReturn};
 
 u8 s_DirectionJitters[4] = {0xFF, 0x00, 0x01, 0x00};
 
-Callback g_GameBattleStepRoutines[8] = {Game_BattleTurnToEncounter, Game_BattleLoadPartySprites, Game_BattleWalkToEncounter, Game_BattleLoadArchive, Game_BattleBeginEntrance, func_801D1014,
+Callback g_GameBattleStepHandlers[8] = {Game_BattleTurnToEncounter, Game_BattleLoadPartySprites, Game_BattleWalkToEncounter, Game_BattleLoadArchive, Game_BattleBeginEntrance, func_801D1014,
                                         Game_ScrollToParty,         Game_ReturnFromBattle};
 
 Step2 s_BattleScrollCellSteps[4] = {{4, 0}, {0, 4}, {-4, 0}, {0, -4}};
 
-Callback g_GameShopStepRoutines[3] = {Game_ShopLoadOverlay, func_80199398, Game_ShopReturn};
+Callback g_GameShopStepHandlers[3] = {Game_ShopLoadOverlay, func_80199398, Game_ShopReturn};
 
-Callback g_GameFishingStepRoutines[4] = {Game_FishingEnd, Fishing_RunFrame, Game_FishingReturn, Fishing_RunShopStep};
+Callback g_GameFishingStepHandlers[4] = {Game_FishingEnd, Fishing_RunFrame, Game_FishingReturn, Fishing_RunShopStep};
 
 Callback g_MenuAbilityOpen[3] = {Game_AbilityMenuLoad, Game_AbilityMenuUpdateFrame, Game_AbilityMenuReturn};
 
-Callback g_GameShisuStepRoutines[3] = {Game_ShisuLoad, Game_ShisuUpdateFrame, Game_ShisuReturn};
+Callback g_GameShisuStepHandlers[3] = {Game_ShisuLoad, Game_ShisuUpdateFrame, Game_ShisuReturn};
 
-Callback g_GameSceneCameraStepRoutines[3] = {Game_RunScene, Game_SceneCameraOrbit, Game_SceneCameraEnd};
+Callback g_GameSceneCameraStepHandlers[3] = {Game_RunScene, Game_SceneCameraOrbit, Game_SceneCameraEnd};
 
 u8 s_MenuLine1Run[12] = {0x00, 0x00, 0x0B, 0x01, 0x00, 0x14, 0x02, 0x00, 0x0C, 0x00, 0x00, 0xFF};
 
@@ -50,15 +50,15 @@ u8 s_MenuLine1FlagRun[12] = {0x00, 0x00, 0x0B, 0x01, 0x00, 0x2D, 0x02, 0x00, 0x0
 
 u8 s_MenuLine2FlagRun[12] = {0x0F, 0x00, 0x09, 0x11, 0x00, 0x0A, 0x12, 0x00, 0x2E, 0x00, 0x00, 0xFF};
 
-Callback g_UIPanelModeRoutines[5] = {UI_PanelRunMenu, UI_CursorDrawPanel, UI_PanelRunOption, UI_PanelRunAction, UI_PanelRunTask};
+Callback g_UIPanelModeHandlers[5] = {UI_PanelRunMenu, UI_CursorDrawPanel, UI_PanelRunOption, UI_PanelRunAction, UI_PanelRunTask};
 
-Callback g_UIPanelStepRoutines[3] = {UI_PanelStepIdle, UI_PanelSlideOutMenu, UI_PanelSlideInMenu};
+Callback g_UIPanelStepHandlers[3] = {UI_PanelStepIdle, UI_PanelSlideOutMenu, UI_PanelSlideInMenu};
 
-Callback g_MenuOptionStepRoutines[3] = {UI_PanelStepIdle, UI_PanelSlideOutOption, UI_PanelSlideLeft};
+Callback g_MenuOptionStepHandlers[3] = {UI_PanelStepIdle, UI_PanelSlideOutOption, UI_PanelSlideLeft};
 
-Callback g_MenuActionStepRoutines[3] = {UI_PanelStepIdle, UI_PanelSlideOutMenu_801997EC, UI_PanelSetPosX};
+Callback g_MenuActionStepHandlers[3] = {UI_PanelStepIdle, UI_PanelSlideOutMenu_801997EC, UI_PanelSetPosX};
 
-Callback g_UIPanelTaskStepRoutines[4] = {UI_PanelStepIdle, UI_PanelSlideOutTask, UI_PanelSlideInTaskTop, UI_PanelSlideInTaskLow};
+Callback g_UIPanelTaskStepHandlers[4] = {UI_PanelStepIdle, UI_PanelSlideOutTask, UI_PanelSlideInTaskTop, UI_PanelSlideInTaskLow};
 
 char g_ItemCategoryLabels[5][8] = {"ITEM" T_END T_END T_END T_END, "WEAPON" T_END T_END, "ARMOR" T_END3, "OPTION" T_END T_END, "VITAL" T_END3};
 
@@ -266,21 +266,21 @@ WorldMapRegion g_WorldMapRegions[WORLD_MAP_REGION_COUNT] = {
     {func_801F2DB0, func_801F448C, func_801F4038, func_801F32E0, func_801F4628, &D_801F4C48, AREA_ID_DRAGNIER_WORLD_MAP, {0, 0, 0}},
 };
 
-Callback g_ActorScreenSpriteModeRoutines[3] = {Actor_ScreenSpriteStart, Actor_ScreenSpriteTypeRun, Actor_ScreenSpriteEnd};
+Callback g_ActorScreenSpriteModeHandlers[3] = {Actor_ScreenSpriteStart, Actor_ScreenSpriteTypeRun, Actor_ScreenSpriteEnd};
 
 u8 s_ActorScreenSpriteScripts[8] = {0x00, 0x00, 0x02, 0x01, 0x03, 0x04, 0x00, 0x00};
 
-Callback g_ActorScreenSpriteTypeRoutines[6] = {Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink, Actor_ScreenSpriteFade, Actor_ScreenSpriteBlink, Actor_ScreenSpritePlayOnce};
+Callback g_ActorScreenSpriteTypeHandlers[6] = {Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink, Actor_ScreenSpriteFade, Actor_ScreenSpriteBlink, Actor_ScreenSpritePlayOnce};
 
-Callback g_ActorScreenSpriteDriftModeRoutines[3] = {Actor_ScreenSpriteStart, Actor_ScreenSpriteDriftTypeRun, Actor_ScreenSpriteEnd};
+Callback g_ActorScreenSpriteDriftModeHandlers[3] = {Actor_ScreenSpriteStart, Actor_ScreenSpriteDriftTypeRun, Actor_ScreenSpriteEnd};
 
-Callback g_ActorScreenSpriteDriftTypeRoutines[6] = {Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink, Actor_ScreenSpriteFade, Actor_ScreenSpriteBlink, Actor_ScreenSpritePlayOnce};
+Callback g_ActorScreenSpriteDriftTypeHandlers[6] = {Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink, Actor_ScreenSpriteFade, Actor_ScreenSpriteBlink, Actor_ScreenSpritePlayOnce};
 
-Callback g_CameraAnglePanModeRoutines[3] = {Camera_PanAngleStart, Camera_PanAngleStep, Camera_PanAngleEnd};
+Callback g_CameraAnglePanModeHandlers[3] = {Camera_PanAngleStart, Camera_PanAngleStep, Camera_PanAngleEnd};
 
-Callback g_CameraZoomPanModeRoutines[3] = {Camera_PanZoomStart, Camera_PanZoomStep, Camera_PanZoomEnd};
+Callback g_CameraZoomPanModeHandlers[3] = {Camera_PanZoomStart, Camera_PanZoomStep, Camera_PanZoomEnd};
 
-Callback g_ActorTossModeRoutines[4] = {Actor_TossStart, Actor_TossLaunch, Actor_TossFall, Actor_ClearSelf};
+Callback g_ActorTossModeHandlers[4] = {Actor_TossStart, Actor_TossLaunch, Actor_TossFall, Actor_ClearSelf};
 
 ActorToss s_ActorTossArcs[3] = {
     {0x300000, 0x80000},
@@ -291,7 +291,7 @@ ActorToss s_ActorTossArcs[3] = {
 Callback D_801C8120[3] = {func_8019B150, func_8019B1E8, Actor_ClearSelf};
 
 /* Rock mode handlers by ActorRockMode, run by Actor_RockRun with header.mode; 6 rows. */
-Callback g_ActorRockModeRoutines[ACTOR_ROCK_MODE_COUNT] = {
+Callback g_ActorRockModeHandlers[ACTOR_ROCK_MODE_COUNT] = {
     /* ACTOR_ROCK_MODE_START */ Actor_RockStart,
     /* ACTOR_ROCK_MODE_WAIT */ Actor_RockWait,
     /* ACTOR_ROCK_MODE_ROLL */ func_8019B704,
@@ -302,16 +302,16 @@ Callback g_ActorRockModeRoutines[ACTOR_ROCK_MODE_COUNT] = {
 
 Callback D_801C8144[4] = {func_8019C664, func_8019C794, func_8019C910, func_8019C954};
 
-Callback g_ActorBlockModeRoutines[ACTOR_BLOCK_MODE_COUNT] = {
+Callback g_ActorBlockModeHandlers[ACTOR_BLOCK_MODE_COUNT] = {
     /* ACTOR_BLOCK_MODE_START */ Actor_BlockStart,
     /* ACTOR_BLOCK_MODE_WAIT */ Actor_BlockWait,
     /* ACTOR_BLOCK_MODE_SLIDE */ Actor_BlockSlide,
     /* ACTOR_BLOCK_MODE_SHATTER */ Actor_BlockShatter,
 };
 
-Callback g_ActorDebrisModeRoutines[6] = {Actor_DebrisBurstRun, Actor_DebrisHopRun, Actor_DebrisRainRun, Actor_DebrisFallRun, Actor_DebrisDriftRun, Actor_DebrisEnd};
+Callback g_ActorDebrisModeHandlers[6] = {Actor_DebrisBurstRun, Actor_DebrisHopRun, Actor_DebrisRainRun, Actor_DebrisFallRun, Actor_DebrisDriftRun, Actor_DebrisEnd};
 
-Callback g_ActorDebrisBurstStepRoutines[4] = {Actor_DebrisBurstStart, Actor_DebrisBurstEnd, Actor_DebrisPieceStart, Actor_DebrisPieceFly};
+Callback g_ActorDebrisBurstStepHandlers[4] = {Actor_DebrisBurstStart, Actor_DebrisBurstEnd, Actor_DebrisPieceStart, Actor_DebrisPieceFly};
 
 u8 s_AreaSEIds[12] = {AREA_ID_MCNEIL_BEFORE_NUE,
                       AREA_ID_CEDAR_WOODS_BUNYAN_BEFORE_NUE,
@@ -326,19 +326,19 @@ u8 s_AreaSEIds[12] = {AREA_ID_MCNEIL_BEFORE_NUE,
                       0x00,
                       0x00};
 
-Callback g_ActorDebrisHopStepRoutines[2] = {Actor_DebrisHopStart, Actor_DebrisHopFall};
+Callback g_ActorDebrisHopStepHandlers[2] = {Actor_DebrisHopStart, Actor_DebrisHopFall};
 
-Callback g_ActorDebrisRainStepRoutines[4] = {Actor_DebrisRainStart, Actor_DebrisRainSpawn, Actor_DebrisRainPieceStart, Actor_DebrisRainPieceFall};
+Callback g_ActorDebrisRainStepHandlers[4] = {Actor_DebrisRainStart, Actor_DebrisRainSpawn, Actor_DebrisRainPieceStart, Actor_DebrisRainPieceFall};
 
-Callback g_ActorDebrisFallStepRoutines[2] = {Actor_DebrisFallStart, Actor_DebrisFallDrop};
+Callback g_ActorDebrisFallStepHandlers[2] = {Actor_DebrisFallStart, Actor_DebrisFallDrop};
 
-Callback g_ActorDebrisDriftStepRoutines[2] = {Actor_DebrisDriftStart, Actor_DebrisDriftMove};
+Callback g_ActorDebrisDriftStepHandlers[2] = {Actor_DebrisDriftStart, Actor_DebrisDriftMove};
 
-Callback g_ActorFacingProbeModeRoutines[3] = {func_8019EB38, func_8019EC20, func_8019ED40};
+Callback g_ActorFacingProbeModeHandlers[3] = {func_8019EB38, func_8019EC20, func_8019ED40};
 
-Callback g_ActorValuePopupModeRoutines[4] = {Actor_ValuePopupStart, Actor_ValuePopupHold, Actor_ValuePopupFall, Actor_ValuePopupBounce};
+Callback g_ActorValuePopupModeHandlers[4] = {Actor_ValuePopupStart, Actor_ValuePopupHold, Actor_ValuePopupFall, Actor_ValuePopupBounce};
 
-Callback g_TaskModeRoutines[105] = {
+Callback g_TaskModeHandlers[105] = {
     Actor_SelectModeFromParam,           func_801F7D04,           WorldMap_DrawClouds,     WorldMap_DrawClouds,     func_801F3120,           func_801F4CDC,           (Callback)func_801F2C04,
     (Callback)func_801F2C04, func_801F31AC,           (Callback)func_801F2C04, func_801F37B0,           func_801F35FC,           (Callback)func_801F3944, func_801F3D60,
     func_801F2C1C,           func_801F3014,           func_801F2E98,           (Callback)func_801F2C04, (Callback)func_801F2C04, func_801F33B4,           func_80117A30,
@@ -361,7 +361,7 @@ u16 D_801C8384[28] = {0x0010, 0x0021, 0x002D, 0x0041, 0x0057, 0x0058, 0x0068, 0x
                       0x0002, 0x0001, 0x0000, 0x0101, 0x0102, 0x0103, 0x0004, 0x0006, 0x0002, 0x0005, 0x0000, 0x0105, 0x0102, 0x0106};
 
 /* Move pace handlers by ActorPace, called by the Actor_Run handlers with header.step; 7 rows. */
-ActorStepCallback g_ActorPaceStepRoutines[ACTOR_PACE_COUNT] = {
+ActorStepCallback g_ActorPaceStepHandlers[ACTOR_PACE_COUNT] = {
     /* ACTOR_PACE_FREE */ (ActorStepCallback)Actor_PaceFree,
     /* ACTOR_PACE_FREE_1 */ (ActorStepCallback)Actor_PaceFree,
     /* ACTOR_PACE_FREE_2 */ (ActorStepCallback)Actor_PaceFree,
@@ -372,7 +372,7 @@ ActorStepCallback g_ActorPaceStepRoutines[ACTOR_PACE_COUNT] = {
 };
 
 /* Field actor mode handlers by ActorMode, run by Actor_RunInteractions with header.mode; 11 rows. */
-ActorModeCallback g_ActorModeRoutines[ACTOR_MODE_COUNT] = {
+ActorModeCallback g_ActorModeHandlers[ACTOR_MODE_COUNT] = {
     /* ACTOR_MODE_WANDER */ (ActorModeCallback)Actor_RunWander,
     /* ACTOR_MODE_FLEE */ (ActorModeCallback)Actor_RunFlee,
     /* ACTOR_MODE_CHASE */ (ActorModeCallback)Actor_RunChase,
@@ -393,9 +393,9 @@ u16 g_ActorFacingAngles[8] = {
     0x0600, 0x0800, 0x0A00, 0x0C00, 0x0E00, 0x0000, 0x0200, 0x0400,
 };
 
-Callback g_GameFadeWhiteStepRoutines[2] = {Game_FadeStartWhite, func_801A3648};
+Callback g_GameFadeWhiteStepHandlers[2] = {Game_FadeStartWhite, func_801A3648};
 
-Callback g_GameFadeBlackStepRoutines[2] = {Game_FadeStartBlack, func_801A386C};
+Callback g_GameFadeBlackStepHandlers[2] = {Game_FadeStartBlack, func_801A386C};
 
 u8 s_ScriptOpcodeLengths[16] = {0x11, 0x10, 0x13, 0x12, 0x11, 0x12, 0x10, 0x11, 0x0C, 0x0D, 0x0E, 0x0E, 0x02, 0x04, 0x07, 0x00};
 
@@ -405,7 +405,7 @@ ScenarioHandlers* g_ScenarioHandlers[20] = {
     (ScenarioHandlers*)&D_801FE880, (ScenarioHandlers*)&D_801FAEDC, (ScenarioHandlers*)&D_801FD1A4,           (ScenarioHandlers*)&D_801FBF34,           (ScenarioHandlers*)&g_Scenario14Handlers,
     (ScenarioHandlers*)&D_801FE5F4, (ScenarioHandlers*)&D_801F8538, (ScenarioHandlers*)&g_Scenario17Handlers, (ScenarioHandlers*)&g_Scenario18Handlers, (ScenarioHandlers*)&g_Scenario19Handlers};
 
-Callback g_SceneStepRoutines[2] = {Scene_ResetEventState, Scene_UpdateEvent};
+Callback g_SceneStepHandlers[2] = {Scene_ResetEventState, Scene_UpdateEvent};
 
 u8 s_EventFlagsReset[16] = {0x08, 0x00, 0x00, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 
@@ -466,9 +466,9 @@ u8 s_ActorScriptLengths[256] = {
     0x05, 0x05, 0x04, 0x06, 0x06, 0x02, 0x04, 0x0B, 0x03, 0x02, 0x02, 0x05, 0x01, 0x01, 0x01, 0x00, 0x01, 0x05, 0x01, 0x01, 0x08, 0x01, 0x01, 0x02, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x02, 0x01,
     0x02, 0x03, 0x03, 0x02, 0x01, 0x01, 0x01, 0x02, 0x02, 0x09, 0x05, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x03, 0x05, 0x04, 0x01, 0x02, 0x07, 0x02, 0x03, 0x05, 0x01, 0x01, 0x01, 0x03, 0x01};
 
-Callback g_ScriptTintLightenStepRoutines[2] = {Script_TintLightenStart, Script_TintLightenStep};
+Callback g_ScriptTintLightenStepHandlers[2] = {Script_TintLightenStart, Script_TintLightenStep};
 
-Callback g_ScriptTintDarkenStepRoutines[2] = {Script_TintDarkenStart, Script_TintDarkenStep};
+Callback g_ScriptTintDarkenStepHandlers[2] = {Script_TintDarkenStart, Script_TintDarkenStep};
 
 AreaActionCallback g_AreaActions[11] = {(AreaActionCallback)AreaAction_RunSteps,    (AreaActionCallback)AreaAction_RunReact,      (AreaActionCallback)AreaAction_None,
                                         (AreaActionCallback)AreaAction_RunAltSteps, (AreaActionCallback)AreaAction_None_801AD69C, (AreaActionCallback)AreaAction_RunFadeSteps,
@@ -1657,14 +1657,14 @@ s8 s_EntityPlacementOffsets[32] = {
     0x00, 0x03, 0x03, 0x00, 0xFE, 0x02, 0x01, 0x04, 0xFD, 0x00, 0x00, 0x03, 0xFE, 0xFE, 0xFC, 0x01, 0x00, 0xFD, 0xFD, 0x00, 0x02, 0xFE, 0xFF, 0xFC, 0x03, 0x00, 0x00, 0xFD, 0x02, 0x02, 0x04, 0xFF,
 };
 
-Callback g_PartyLeaderModeRoutines[15] = {func_801B016C, func_801B0320, Party_RunMoveStep, Game_LeaderSwitchRun, func_801B29BC, func_801B2A70, func_801B2C38, func_801B2D90,
+Callback g_PartyLeaderModeHandlers[15] = {func_801B016C, func_801B0320, Party_RunMoveStep, Game_LeaderSwitchRun, func_801B29BC, func_801B2A70, func_801B2C38, func_801B2D90,
                                           Area_Climb,    func_801D9B14, func_801B3690,     func_801B371C,        func_801B3BFC, func_801F4D9C, func_801C22D8};
 
 Callback D_801CD0E8[3] = {func_801B036C, func_801B0568, func_801B0DA0};
 
 u16 D_801CD0F4[4] = {0x0103, 0x0109, 0x010A, 0x0000};
 
-Callback g_GameLeaderSwitchStepRoutines[5] = {Game_LeaderSwitchGather, Game_LeaderSwitchSpinDarken, func_801B21E8, Game_LeaderSwitchSpinRestore, Game_LeaderSwitchEnd};
+Callback g_GameLeaderSwitchStepHandlers[5] = {Game_LeaderSwitchGather, Game_LeaderSwitchSpinDarken, func_801B21E8, Game_LeaderSwitchSpinRestore, Game_LeaderSwitchEnd};
 
 Callback D_801CD110[2] = {Game_MenuRequest, Game_MenuWaitClose};
 
@@ -1672,11 +1672,11 @@ Callback D_801CD118[2] = {func_801B2AB4, func_801B2B6C};
 
 Callback D_801CD120[4] = {func_801B2DDC, func_801B2FC8, func_801B315C, func_801B31F0};
 
-Callback g_AreaClimbStepRoutines[4] = {Area_GrabLadder, Area_ClimbMount, Area_ClimbLadder, Area_ClimbDismount};
+Callback g_AreaClimbStepHandlers[4] = {Area_GrabLadder, Area_ClimbMount, Area_ClimbLadder, Area_ClimbDismount};
 
-Callback g_AreaClimbMountStepRoutines[5] = {Area_ClimbMountApproachBeginStep, Area_ClimbMountApproachStep, Area_ClimbMountTurnStep, Area_ClimbMountTurnWaitStep, Area_ClimbMountLowerStep};
+Callback g_AreaClimbMountStepHandlers[5] = {Area_ClimbMountApproachBeginStep, Area_ClimbMountApproachStep, Area_ClimbMountTurnStep, Area_ClimbMountTurnWaitStep, Area_ClimbMountLowerStep};
 
-Callback g_AreaClimbDismountStepRoutines[4] = {Area_ClimbDismountBeginStep, Area_ClimbDismountRiseStep, Area_ClimbDismountExitBeginStep, Area_ClimbDismountExitStep};
+Callback g_AreaClimbDismountStepHandlers[4] = {Area_ClimbDismountBeginStep, Area_ClimbDismountRiseStep, Area_ClimbDismountExitBeginStep, Area_ClimbDismountExitStep};
 
 Callback g_PersonalActions[19] = {func_801CFD3C, func_801CFB40, func_801D05EC, func_801CFF64, func_801D0A10, func_801D02B0, func_801D0814, func_801CFAB8, func_801CFE98, func_801D0944,
                                   func_801CFC70, func_801CF8BC, func_801CF5A8, func_801CF8BC, func_801D0368, func_801CF694, func_801D0748, func_801CFA74, func_801D0520};
@@ -1720,7 +1720,7 @@ u8 s_AreaScenePositions[8] = {
 u8 s_AreaCellTypes[12] = {0xC0, 0xA0, 0xA1, 0xAE, 0xAF, 0x91, 0x26, 0x27, 0x28, 0x29, 0x2C, 0xFF};
 
 /* Mode 2 steps of the leader and follower by PartyMoveStep, run by Party_RunMoveStep; 9 rows. */
-Callback g_PartyMoveStepRoutines[PARTY_MOVE_STEP_COUNT] = {
+Callback g_PartyMoveStepHandlers[PARTY_MOVE_STEP_COUNT] = {
     /* PARTY_MOVE_STEP_SCRIPT_WALK */ Party_ScriptWalkRun,
     /* PARTY_MOVE_STEP_ATTACH */ Party_AttachRun,
     /* PARTY_MOVE_STEP_FADE_IN */ Party_FadeInRun,
@@ -1733,12 +1733,12 @@ Callback g_PartyMoveStepRoutines[PARTY_MOVE_STEP_COUNT] = {
 };
 
 /* Script walk sub-steps by unk_03, run by Party_ScriptWalkRun; 6 rows. */
-Callback g_PartyScriptWalkStepRoutines[6] = {Party_ScriptWalkAlign, Party_ScriptWalkRead, Party_ScriptWalkMove, Party_ScriptWalkWaitMessage, Party_ScriptWalkFadeOut, Party_ScriptWalkFadeIn};
+Callback g_PartyScriptWalkStepHandlers[6] = {Party_ScriptWalkAlign, Party_ScriptWalkRead, Party_ScriptWalkMove, Party_ScriptWalkWaitMessage, Party_ScriptWalkFadeOut, Party_ScriptWalkFadeIn};
 
 /* Fade-in sub-steps by unk_03, run by Party_FadeInRun; 2 rows. */
-Callback g_PartyFadeInStepRoutines[2] = {Party_FadeInStart, Party_FadeInWait};
+Callback g_PartyFadeInStepHandlers[2] = {Party_FadeInStart, Party_FadeInWait};
 
-Callback g_PartyJumpStepRoutines[PARTY_JUMP_STEP_COUNT] = {
+Callback g_PartyJumpStepHandlers[PARTY_JUMP_STEP_COUNT] = {
     /* PARTY_JUMP_STEP_START */ Party_JumpStart,
     /* PARTY_JUMP_STEP_LAUNCH */ Party_JumpLaunch,
     /* PARTY_JUMP_STEP_TRAVEL */ Party_JumpTravel,
@@ -1752,24 +1752,24 @@ Callback g_PartyLadderTransits[PARTY_LADDER_TRANSIT_COUNT] = {
 };
 
 /* Up ladder sub-steps by unk_04, run by Party_LadderUpRun; 8 rows. */
-Callback g_PartyLadderUpStepRoutines[8] = {Party_LadderUpGrab,  Party_LadderUpLeave,    Party_LadderUpEnter,     Party_LadderWaitFadeIn,
+Callback g_PartyLadderUpStepHandlers[8] = {Party_LadderUpGrab,  Party_LadderUpLeave,    Party_LadderUpEnter,     Party_LadderWaitFadeIn,
                                            Party_LadderUpClimb, Party_LadderUpDismount, Party_LadderUpExitBegin, Party_LadderUpExit};
 
 /* Down ladder sub-steps by unk_04, run by Party_LadderDownRun; 10 rows. */
-Callback g_PartyLadderDownStepRoutines[10] = {Party_LadderDownApproachBegin, Party_LadderDownApproach, Party_LadderDownTurn,   Party_LadderDownTurnWait, Party_LadderDownLower,
+Callback g_PartyLadderDownStepHandlers[10] = {Party_LadderDownApproachBegin, Party_LadderDownApproach, Party_LadderDownTurn,   Party_LadderDownTurnWait, Party_LadderDownLower,
                                               Party_LadderDownLeave,         Party_LadderDownEnter,    Party_LadderWaitFadeIn, Party_LadderDownDescend,  Party_LadderDownDismount};
 
 /* Walk transit sub-steps by unk_03, run by Party_WalkTransitRun; 5 rows. */
-Callback g_PartyWalkTransitStepRoutines[5] = {Party_WalkExitBegin, Party_WalkExit, Party_WalkEnterBegin, Party_WalkEnterFadeWait, Party_WalkEnter};
+Callback g_PartyWalkTransitStepHandlers[5] = {Party_WalkExitBegin, Party_WalkExit, Party_WalkEnterBegin, Party_WalkEnterFadeWait, Party_WalkEnter};
 
 /* Cell walk sub-steps by unk_03, run by Party_CellWalkRun; 2 rows. */
-Callback g_PartyCellWalkStepRoutines[2] = {Party_CellWalkStart, Party_CellWalkMove};
+Callback g_PartyCellWalkStepHandlers[2] = {Party_CellWalkStart, Party_CellWalkMove};
 
 /* Fall sub-steps by unk_03, run by Party_FallThroughRun; 2 rows. */
-Callback g_PartyFallThroughStepRoutines[2] = {Party_FallThroughStart, Party_FallThroughSpin};
+Callback g_PartyFallThroughStepHandlers[2] = {Party_FallThroughStart, Party_FallThroughSpin};
 
 /* Floor damage sub-steps by unk_03, run by Party_FloorDamageRun; 2 rows. */
-Callback g_PartyFloorDamageStepRoutines[2] = {Party_FloorDamageStart, Party_FloorDamageBlink};
+Callback g_PartyFloorDamageStepHandlers[2] = {Party_FloorDamageStart, Party_FloorDamageBlink};
 
 u8 D_801CD384[128] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0xFE, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
                       0xFE, 0xFF, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFE, 0xFF, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0xFE, 0xFF, 0x00, 0x00, 0x02, 0x00,
@@ -1777,12 +1777,12 @@ u8 D_801CD384[128] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00
                       0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0xFE, 0xFF, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0xFE, 0xFF, 0x00, 0x00, 0x00, 0x00,
                       0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0xFE, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFE, 0xFF, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0xFF, 0xFF};
 
-Callback g_PartyFollowerModeRoutines[15] = {func_801BBE98,      func_801BBFB4, Party_RunMoveStep, func_801BD32C, func_801BD35C, func_801BD38C, func_801BD394, func_801BD5A4,
+Callback g_PartyFollowerModeHandlers[15] = {func_801BBE98,      func_801BBFB4, Party_RunMoveStep, func_801BD32C, func_801BD35C, func_801BD38C, func_801BD394, func_801BD5A4,
                                             Area_ClimbFollower, (Callback)0,   (Callback)0,       (Callback)0,   (Callback)0,   (Callback)0,   func_801C22D8};
 
 Callback D_801CD440[2] = {func_801BC000, Area_StepIdleActorTimer};
 
-Callback g_AreaClimbFollowerStepRoutines[4] = {Area_GrabLadder, Area_ClimbMount, Area_ClimbFollowerLadder, Area_ClimbDismount};
+Callback g_AreaClimbFollowerStepHandlers[4] = {Area_GrabLadder, Area_ClimbMount, Area_ClimbFollowerLadder, Area_ClimbDismount};
 
 Step2 s_CameraScrollDeltas[CAMERA_DIR_COUNT] = {
     {-CAMERA_SCROLL_STEP, 0},
