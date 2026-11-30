@@ -83,7 +83,7 @@ NON_MATCHING void BMagic_TornadoStart(void) {
 
     SELF(PartyMember)->facing  = g_Battle.active_actor->facing;
     SELF(PartyMember)->work[0] = 0x40000;
-    SELF(PartyMember)->unk_10  = 0;
+    SELF(PartyMember)->work[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));
     /* The Coord reads keep the y load behind the x store. */
     SELF(PartyMember)->unk_18      = g_AreaScrollTargetCoordX.fixed + SELF(PartyMember)->unk_0C;
