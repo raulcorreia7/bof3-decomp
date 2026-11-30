@@ -53,7 +53,7 @@ MATCH static void BMagic_ShadowBreathInit(void) {
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_SHADOW_BREATH_EFFECT_ORB;
         g_BattleEffects[slot].unk_0B       = i;
-        g_BattleEffects[slot].arg.unk_09   = i + 1;
+        g_BattleEffects[slot].arg.count    = i + 1;
         SELF(PartyMember)->param.tick += 1;
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x02));
@@ -382,7 +382,7 @@ MATCH static void BMagic_ShadowBreathOrbBurst(void) {
         slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_SHADOW_BREATH);
         g_BattleEffects[slot].target.party = g_BattleEffectBattler;
         g_BattleEffects[slot].header.mode  = BMAGIC_SHADOW_BREATH_EFFECT_PILLAR;
-        g_BattleEffects[slot].arg.unk_09   = 46;
+        g_BattleEffects[slot].arg.count    = 46;
         g_BattleEffectBattler->param.tick += 1;
         for (i = 0; i < BMAGIC_SHADOW_BREATH_BURST_MOTES; i++) {
             slot                                        = BMagic_AllocEffect();

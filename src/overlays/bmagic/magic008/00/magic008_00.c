@@ -297,14 +297,14 @@ MATCH static void BMagic_SkillStrikeSpawnFollowUp(void) {
             slot                               = Battle_AllocEffect(1, 72);
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant;
-            g_BattleEffects[slot].arg.unk_09   = 21;
+            g_BattleEffects[slot].arg.count    = 21;
             g_BattleEffects[slot].unk_0A       = 8;
             SELF(PartyMember)->param.tick++;
         } else {
             slot                               = Battle_AllocEffect(1, 72) & BYTE_MASK;
             work                               = SELF(PartyMember);
             g_BattleEffects[slot].pick.variant = 8;
-            g_BattleEffects[slot].arg.unk_09   = 21;
+            g_BattleEffects[slot].arg.count    = 21;
             g_BattleEffects[slot].unk_0A       = 8;
             g_BattleEffects[slot].target.party = work;
             SELF(PartyMember)->param.tick++;

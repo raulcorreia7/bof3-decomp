@@ -66,7 +66,7 @@ MATCH static void BMagic_ChillStart(void) {
             g_BattleEffects[slot].slot_mode   = 1;
             g_BattleEffects[slot].header.step = 0;
             g_BattleEffects[slot].effect_type = 0x13;
-            g_BattleEffects[slot].arg.unk_09  = 0;
+            g_BattleEffects[slot].arg.count   = 0;
         }
     }
 }

@@ -45,7 +45,7 @@ MATCH static void BMagic_LavaburstStart(void) {
         g_BattleEffects[slot].target.party = owner;
         g_BattleEffects[slot].pick.work    = D_801F0548[i] >> 4;
         g_BattleEffects[slot].unk_0B       = i;
-        g_BattleEffects[slot].arg.unk_09   = D_801F0548[i] + 1;
+        g_BattleEffects[slot].arg.count    = D_801F0548[i] + 1;
         SELF(PartyMember)->param.tick += 1;
     }
     for (i = 0; i < AREA_PALETTE_COLORS; i++) {

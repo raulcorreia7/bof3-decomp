@@ -23,7 +23,7 @@ MATCH static void func_801EED04(void) {
                 slot                               = Battle_AllocEffect(1, 39);
                 g_BattleEffects[slot].target.party = SELF(PartyMember);
                 g_BattleEffects[slot].pick.variant = SELF(PartyMember)->param.tick;
-                g_BattleEffects[slot].arg.unk_09   = i * 8 + 1;
+                g_BattleEffects[slot].arg.count    = i * 8 + 1;
                 g_BattleEffects[slot].pos.x.fixed  = g_BattleEnemyBattlers[i].pos.x.fixed;
                 g_BattleEffects[slot].pos.y.fixed  = g_BattleEnemyBattlers[i].pos.y.fixed;
                 g_BattleEffects[slot].pos.z.fixed  = g_BattleEnemyBattlers[i].pos.z.fixed + 0x800000;
@@ -37,7 +37,7 @@ MATCH static void func_801EED04(void) {
                 slot                               = Battle_AllocEffect(1, 39);
                 g_BattleEffects[slot].target.party = SELF(PartyMember);
                 g_BattleEffects[slot].pick.variant = SELF(PartyMember)->param.tick;
-                g_BattleEffects[slot].arg.unk_09   = i * 8 + 1;
+                g_BattleEffects[slot].arg.count    = i * 8 + 1;
                 g_BattleEffects[slot].pos.x.fixed  = g_Game.members[i].pos.x.fixed;
                 g_BattleEffects[slot].pos.y.fixed  = g_Game.members[i].pos.y.fixed;
                 g_BattleEffects[slot].pos.z.fixed  = g_Game.members[i].pos.z.fixed + 0x800000;
@@ -77,7 +77,7 @@ MATCH static void BMagic_SilenceChildSpawn(void) {
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
         BMAGIC_EFFECT_SLOTS[slot].pick.variant = i;
         BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;
-        BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = i * 2 + 1;
+        BMAGIC_EFFECT_SLOTS[slot].arg.count    = i * 2 + 1;
         BMAGIC_EFFECT_SLOTS[slot].target.party = work;
         SELF(PartyMember)->param.tick++;
     }
@@ -86,7 +86,7 @@ MATCH static void BMagic_SilenceChildSpawn(void) {
         work                                   = SELF(PartyMember);
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 1;
         BMAGIC_EFFECT_SLOTS[slot].pick.variant = i;
-        BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = i * 2 + 1;
+        BMAGIC_EFFECT_SLOTS[slot].arg.count    = i * 2 + 1;
         BMAGIC_EFFECT_SLOTS[slot].target.party = work;
         SELF(PartyMember)->param.tick++;
     }

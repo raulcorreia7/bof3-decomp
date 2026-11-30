@@ -92,10 +92,10 @@ NON_MATCHING void Battle_StartDamageNumber(void) {
         ENEMY_COMBATANT(member).turn.damage_flags.value |= BATTLER_DAMAGE_NUMBER;
     }
     /* The slot pointer is live, so each write reads the running slot again. */
-    D_801EC2E0->unk_0A     = digits;
-    D_801EC2E0->arg.unk_09 = 8;
-    work                   = D_801EC2E0;
-    work->depth            = 0;
+    D_801EC2E0->unk_0A    = digits;
+    D_801EC2E0->arg.count = 8;
+    work                  = D_801EC2E0;
+    work->depth           = 0;
     work->header.mode += 1;
 }
 #else
@@ -104,9 +104,9 @@ INCLUDE_ASM(Battle_StartDamageNumber);
 
 /* func_801E6088 */
 MATCH void Battle_HoldDamageNumber(void) {
-    if (D_801EC2E0->arg.unk_09-- == 0) {
+    if (D_801EC2E0->arg.count-- == 0) {
         D_801EC2E0->header.mode++;
-        D_801EC2E0->arg.unk_09 = 4;
+        D_801EC2E0->arg.count = 4;
     }
 }
 
@@ -118,8 +118,8 @@ MATCH void Battle_RiseDamageNumber(void) {
 
     slot = work = D_801EC2E0;
     slot->pos.y.fixed += TO_COORD(4);
-    count            = slot->arg.unk_09;
-    slot->arg.unk_09 = count + 0xFF;
+    count           = slot->arg.count;
+    slot->arg.count = count + 0xFF;
     if (count == 0) {
         D_801EC2E0->header.mode += 1;
         slot          = D_801EC2E0;
@@ -137,7 +137,7 @@ MATCH void Battle_BounceDamageNumber(void) {
 
     work = D_801EC2E0;
     if ((COORD_INT(work->pos.y) >= work->work[4]) && (work->work[3] != COORD_INT(work->pos.x))) {
-        work->arg.unk_09 = 10;
+        work->arg.count = 10;
         D_801EC2E0->header.mode++;
     } else {
         work = new_var = D_801EC2E0;
@@ -157,9 +157,9 @@ MATCH void Battle_EndDamageNumber(void) {
     u8            count;
     u8            index;
 
-    work             = D_801EC2E0;
-    count            = work->arg.unk_09;
-    work->arg.unk_09 = count + 0xFF;
+    work            = D_801EC2E0;
+    count           = work->arg.count;
+    work->arg.count = count + 0xFF;
     if (count == 0) {
         index = D_801EC2E0->target.party->slot;
         if (index < 3) {

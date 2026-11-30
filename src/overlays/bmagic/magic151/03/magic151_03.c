@@ -282,7 +282,7 @@ MATCH static void BMagic_AccessionSequenceSpawnBand(void) {
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_ACCESSION) & BYTE_MASK;
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = BMAGIC_ACCESSION_EFFECT_BAND;
-    g_BattleEffects[slot].arg.unk_09   = 1;
+    g_BattleEffects[slot].arg.count    = 1;
     g_BattleEffects[slot].target.party = work;
     SELF(PartyMember)->param.tick += 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x02));

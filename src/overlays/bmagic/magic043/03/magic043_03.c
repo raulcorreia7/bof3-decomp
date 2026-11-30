@@ -39,7 +39,7 @@ MATCH static void func_801EED30(void) {
         if (slot != 0xFF) {
             work                                   = SELF(PartyMember);
             BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;
-            BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = i * 8 + 1;
+            BMAGIC_EFFECT_SLOTS[slot].arg.count    = i * 8 + 1;
             BMAGIC_EFFECT_SLOTS[slot].target.party = work;
             SELF(PartyMember)->param.tick += 1;
         }
@@ -107,7 +107,7 @@ MATCH static void BMagic_WardOfLightFade(void) {
                 slot                               = Battle_AllocEffect(1, 72);
                 work                               = SELF(PartyMember);
                 g_BattleEffects[slot].pick.work    = 0;
-                g_BattleEffects[slot].arg.unk_09   = 1;
+                g_BattleEffects[slot].arg.count    = 1;
                 g_BattleEffects[slot].unk_0A       = 0;
                 g_BattleEffects[slot].target.party = work;
                 SELF(PartyMember)->param.tick += 1;
@@ -115,7 +115,7 @@ MATCH static void BMagic_WardOfLightFade(void) {
                 slot                               = Battle_AllocEffect(1, 72);
                 work                               = SELF(PartyMember);
                 g_BattleEffects[slot].pick.work    = 8;
-                g_BattleEffects[slot].arg.unk_09   = 1;
+                g_BattleEffects[slot].arg.count    = 1;
                 g_BattleEffects[slot].unk_0A       = 0;
                 g_BattleEffects[slot].target.party = work;
                 SELF(PartyMember)->param.tick += 1;

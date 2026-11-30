@@ -23,7 +23,7 @@ MATCH static void BMagic_LastResortStart(void) {
     first_slot                                   = Battle_AllocEffect(1, 0x47) & BYTE_MASK;
     g_BattleEffects[first_slot].target.party     = SELF(PartyMember);
     g_BattleEffects[first_slot].header.mode      = 0;
-    g_BattleEffects[first_slot].arg.unk_09       = 0;
+    g_BattleEffects[first_slot].arg.count        = 0;
     g_BattleEffects[first_slot].pos.x            = SELF(PartyMember)->pos.x;
     g_BattleEffects[first_slot].pos.y            = SELF(PartyMember)->pos.y;
     COORD_INT(g_BattleEffects[first_slot].pos.z) = COORD_INT(SELF(PartyMember)->pos.z);
@@ -34,7 +34,7 @@ MATCH static void BMagic_LastResortStart(void) {
         target                             = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 1;
         g_BattleEffects[slot].unk_0B       = (i & 0x3) * 8;
-        g_BattleEffects[slot].arg.unk_09   = ((i >> 2) * 40) + 17;
+        g_BattleEffects[slot].arg.count    = ((i >> 2) * 40) + 17;
         g_BattleEffects[slot].target.party = target;
         g_BattleEffects[slot].pos.x        = SELF(PartyMember)->pos.x;
         g_BattleEffects[slot].pos.y        = SELF(PartyMember)->pos.y;

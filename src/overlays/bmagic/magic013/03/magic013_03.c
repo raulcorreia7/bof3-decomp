@@ -61,7 +61,7 @@ MATCH static void BMagic_SnapBuff(void) {
         slot                               = Battle_AllocEffect(1, 72) & BYTE_MASK;
         work                               = SELF(PartyMember);
         g_BattleEffects[slot].pick.work    = 4;
-        g_BattleEffects[slot].arg.unk_09   = 0x18;
+        g_BattleEffects[slot].arg.count    = 0x18;
         g_BattleEffects[slot].unk_0A       = 4;
         g_BattleEffects[slot].target.party = work;
         SELF(PartyMember)->param.tick += 1;
@@ -125,8 +125,8 @@ MATCH static void BMagic_SnapWaveBurst(void) {
             if (slot != 0xFF) {
                 BMAGIC_EFFECT_SLOTS[slot].target.party = SELF(PartyMember);
                 BMAGIC_EFFECT_SLOTS[slot].header.flags |= 0x41;
-                BMAGIC_EFFECT_SLOTS[slot].unk_0B     = i;
-                BMAGIC_EFFECT_SLOTS[slot].arg.unk_09 = RANDOM_MASK(7) + 1;
+                BMAGIC_EFFECT_SLOTS[slot].unk_0B    = i;
+                BMAGIC_EFFECT_SLOTS[slot].arg.count = RANDOM_MASK(7) + 1;
                 SELF(PartyMember)->param.tick += 1;
             }
         }

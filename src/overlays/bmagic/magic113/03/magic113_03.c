@@ -51,7 +51,7 @@ MATCH static void BMagic_NotingSpawnRings(void) {
         g_BattleEffects[slot].unk_0B           = 0;
         g_BattleEffects[slot].target.party     = work;
         facing                                 = g_BattleEffectBattler->facing;
-        g_BattleEffects[slot].arg.unk_09       = 0;
+        g_BattleEffects[slot].arg.count        = 0;
         g_BattleEffects[slot].unk_0A           = 0;
         g_BattleEffects[slot].facing           = (facing + 2) & 3;
         g_BattleEffects[slot].pos.x            = SELF(PartyMember)->pos.x;
@@ -63,7 +63,7 @@ MATCH static void BMagic_NotingSpawnRings(void) {
         g_BattleEffects[slot].unk_0B           = 1;
         g_BattleEffects[slot].target.party     = work;
         facing                                 = g_BattleEffectBattler->facing;
-        g_BattleEffects[slot].arg.unk_09       = 0;
+        g_BattleEffects[slot].arg.count        = 0;
         g_BattleEffects[slot].unk_0A           = 0;
         g_BattleEffects[slot].facing           = (facing + 2) & 3;
         g_BattleEffects[slot].pos.x            = SELF(PartyMember)->pos.x;
@@ -117,7 +117,7 @@ MATCH static void BMagic_NotingSpawnActors(void) {
             g_BattleEffects[slot].pick.work        = i & 1;
             g_BattleEffects[slot].target.party     = work;
             facing                                 = g_BattleEffectBattler->facing;
-            g_BattleEffects[slot].arg.unk_09       = (i >> 1) * 8 + 1;
+            g_BattleEffects[slot].arg.count        = (i >> 1) * 8 + 1;
             g_BattleEffects[slot].unk_0A           = 0;
             g_BattleEffects[slot].unk_0B           = i >> 1;
             g_BattleEffects[slot].facing           = (facing + 2) & 3;

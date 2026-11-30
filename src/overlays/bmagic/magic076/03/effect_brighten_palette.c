@@ -86,7 +86,7 @@ MATCH static void func_801EF4A8(void) {
                 BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
                 BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;
                 BMAGIC_EFFECT_SLOTS[slot].target.party = battler;
-                BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = RANDOM_MASK(0xF) + 16;
+                BMAGIC_EFFECT_SLOTS[slot].arg.count    = RANDOM_MASK(0xF) + 16;
                 g_BattleEffectBattler->param.tick += 1;
             }
         }

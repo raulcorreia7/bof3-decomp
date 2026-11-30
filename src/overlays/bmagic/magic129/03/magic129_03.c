@@ -40,7 +40,7 @@ MATCH static void BMagic_HolocaustStart(void) {
             g_BattleEffects[slot].unk_0B       = member << 4;
             g_BattleEffects[slot].header.mode  = 0;
             g_BattleEffects[slot].pick.battler = i;
-            g_BattleEffects[slot].arg.unk_09   = 60;
+            g_BattleEffects[slot].arg.count    = 60;
             g_BattleEffects[slot].target.party = work;
             SELF(PartyMember)->param.tick += 1;
         }
@@ -115,7 +115,7 @@ MATCH static void func_801EF3DC(void) {
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
         BMAGIC_EFFECT_SLOTS[slot].target.party = battler;
         BMAGIC_EFFECT_SLOTS[slot].unk_0B       = RANDOM_MASK(0x1F);
-        BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = 1;
+        BMAGIC_EFFECT_SLOTS[slot].arg.count    = 1;
         g_BattleEffectBattler->param.tick += 1;
     }
     timer                        = SELF(PartyMember)->arg.count - 1;

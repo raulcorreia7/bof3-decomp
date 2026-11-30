@@ -35,7 +35,7 @@ MATCH static void func_801EEC5C(void) {
                 g_BattleEffects[slot].target.party = SELF(PartyMember);
                 g_BattleEffects[slot].sub.battler  = side;
                 g_BattleEffects[slot].pick.battler = i;
-                g_BattleEffects[slot].arg.unk_09   = delay;
+                g_BattleEffects[slot].arg.count    = delay;
                 SELF(PartyMember)->param.tick++;
                 delay += 8;
             }
@@ -47,7 +47,7 @@ MATCH static void func_801EEC5C(void) {
                 g_BattleEffects[slot].target.party = SELF(PartyMember);
                 g_BattleEffects[slot].sub.battler  = i;
                 g_BattleEffects[slot].pick.battler = i;
-                g_BattleEffects[slot].arg.unk_09   = delay;
+                g_BattleEffects[slot].arg.count    = delay;
                 SELF(PartyMember)->param.tick++;
                 delay += 8;
             }

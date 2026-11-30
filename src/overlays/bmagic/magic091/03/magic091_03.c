@@ -23,7 +23,7 @@ MATCH static void BMagic_RingStart(void) {
     for (i = 0, delay = BMAGIC_RING_FIRST_DELAY; i < BMAGIC_RING_COUNT; i++) {
         slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_FLARE);
         work                               = SELF(PartyMember);
-        g_BattleEffects[slot].arg.unk_09   = delay;
+        g_BattleEffects[slot].arg.count    = delay;
         g_BattleEffects[slot].target.party = work;
         SELF(PartyMember)->param.tick += 1;
         delay += BMAGIC_RING_STAGGER;

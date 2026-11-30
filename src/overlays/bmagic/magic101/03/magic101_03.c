@@ -44,7 +44,7 @@ MATCH static void BMagic_TyphoonStart(void) {
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
         g_BattleEffects[slot].pick.variant = counter;
-        g_BattleEffects[slot].arg.unk_09   = (((counter >> 2) * 3) << 2) + 1;
+        g_BattleEffects[slot].arg.count    = (((counter >> 2) * 3) << 2) + 1;
         SELF(PartyMember)->param.tick += 1;
         counter += 1;
     } while (counter < 0x10);

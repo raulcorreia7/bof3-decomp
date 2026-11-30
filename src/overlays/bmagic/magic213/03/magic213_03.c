@@ -25,7 +25,7 @@ MATCH static void func_801EED04(void) {
                 g_BattleEffects[slot].header.mode  = 0;
                 g_BattleEffects[slot].pick.battler = index;
                 g_BattleEffects[slot].target.party = work;
-                g_BattleEffects[slot].arg.unk_09   = SELF(PartyMember)->param.tick * 16 + 1;
+                g_BattleEffects[slot].arg.count    = SELF(PartyMember)->param.tick * 16 + 1;
                 SELF(PartyMember)->param.tick += 1;
             }
         }
@@ -37,7 +37,7 @@ MATCH static void func_801EED04(void) {
                 g_BattleEffects[slot].header.mode  = 0;
                 g_BattleEffects[slot].pick.battler = i;
                 g_BattleEffects[slot].target.party = work;
-                g_BattleEffects[slot].arg.unk_09   = SELF(PartyMember)->param.tick * 16 + 1;
+                g_BattleEffects[slot].arg.count    = SELF(PartyMember)->param.tick * 16 + 1;
                 SELF(PartyMember)->param.tick += 1;
             }
         }
@@ -90,7 +90,7 @@ MATCH static void func_801EF048(void) {
             work                                   = SELF(PartyMember);
             BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
             BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;
-            BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = i * 4 + 1;
+            BMAGIC_EFFECT_SLOTS[slot].arg.count    = i * 4 + 1;
             BMAGIC_EFFECT_SLOTS[slot].target.party = work;
             SELF(PartyMember)->param.tick += 1;
         }

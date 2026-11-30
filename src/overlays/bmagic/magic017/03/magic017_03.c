@@ -26,7 +26,7 @@ MATCH static void BMagic_AstralWarpStart(void) {
         g_BattleEffects[index & BYTE_MASK].header.mode  = 0;
         g_BattleEffects[index & BYTE_MASK].header.step  = 0;
         g_BattleEffects[index & BYTE_MASK].unk_0B       = i;
-        g_BattleEffects[index & BYTE_MASK].arg.unk_09   = (i & 0xFE) + 1;
+        g_BattleEffects[index & BYTE_MASK].arg.count    = (i & 0xFE) + 1;
         g_BattleEffects[index & BYTE_MASK].target.party = work;
         SELF(PartyMember)->param.tick++;
     }

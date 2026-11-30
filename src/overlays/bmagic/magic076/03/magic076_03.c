@@ -33,7 +33,7 @@ MATCH static void func_801EED48(void) {
     slot                               = Battle_AllocEffect(1, 98);
     owner                              = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
-    g_BattleEffects[slot].arg.unk_09   = 1;
+    g_BattleEffects[slot].arg.count    = 1;
     g_BattleEffects[slot].target.party = owner;
     SELF(PartyMember)->param.tick += 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));

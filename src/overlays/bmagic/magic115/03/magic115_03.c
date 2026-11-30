@@ -120,7 +120,7 @@ MATCH static void BMagic_RemedyOrbit(void) {
         battler                            = g_BattleEffectBattler;
         g_BattleEffects[slot].header.mode  = 1;
         g_BattleEffects[slot].target.party = battler;
-        g_BattleEffects[slot].arg.unk_09   = (SELF(PartyMember)->arg.count & 0xFC) + 8;
+        g_BattleEffects[slot].arg.count    = (SELF(PartyMember)->arg.count & 0xFC) + 8;
         g_BattleEffects[slot].pos.x.fixed  = SELF(PartyMember)->pos.x.fixed;
         g_BattleEffects[slot].pos.y.fixed  = SELF(PartyMember)->pos.y.fixed;
         g_BattleEffects[slot].pos.z.fixed  = SELF(PartyMember)->pos.z.fixed;

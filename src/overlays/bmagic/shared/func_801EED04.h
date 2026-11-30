@@ -28,7 +28,7 @@ MATCH static void func_801EED04(void) {
             BMAGIC_EFFECT_SLOTS[slot].target.party = SELF(PartyMember);
             BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;
             BMAGIC_EFFECT_SLOTS[slot].header.flags |= BMAGIC_EFFECT_IN_USE | ACTOR_FLAG_HIDDEN;
-            BMAGIC_EFFECT_SLOTS[slot].arg.unk_09 = RANDOM_MASK(0x1F) + 1;
+            BMAGIC_EFFECT_SLOTS[slot].arg.count = RANDOM_MASK(0x1F) + 1;
             SELF(PartyMember)->param.tick++;
         }
     }

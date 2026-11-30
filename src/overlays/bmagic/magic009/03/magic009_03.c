@@ -71,7 +71,7 @@ MATCH static void BMagic_ChlorineRelease(void) {
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             g_BattleEffects[slot].header.mode  = 0;
             g_BattleEffects[slot].unk_0B       = i;
-            g_BattleEffects[slot].arg.unk_09   = i * 4 + 1;
+            g_BattleEffects[slot].arg.count    = i * 4 + 1;
             SELF(PartyMember)->param.tick += 1;
             i++;
         } while (i < 3);

@@ -19,7 +19,7 @@ MATCH void Battle_StartScreenFlash(void) {
     Battle_QueueEvent(1, 0, 0, 30, BATTLER_IS_PLAYER(g_Battle.active_battler) ? D_801EB05B : D_801EB068);
     slot                 = D_801EC2E0;
     g_BattleMessageState = 1;
-    slot->arg.unk_09     = 2;
+    slot->arg.count      = 2;
     slot->work[0]        = 0x100;
     slot->work[1]        = 0;
     D_801EC2E0->header.mode++;
@@ -41,12 +41,12 @@ MATCH void Battle_RaiseScreenFlash(void) {
     slot                     = D_801EC2E0;
     g_AreaCameraRefreshCount = 2;
     slot->work[1] += 8;
-    if (slot->arg.unk_09 != 0) {
-        slot->arg.unk_09 -= 1;
+    if (slot->arg.count != 0) {
+        slot->arg.count -= 1;
         return;
     }
     slot->header.mode += 1;
-    D_801EC2E0->arg.unk_09 = 2;
+    D_801EC2E0->arg.count = 2;
 }
 
 /* func_801E65F8 */
@@ -68,9 +68,9 @@ MATCH void Battle_LowerScreenFlash(void) {
     slot                     = D_801EC2E0;
     g_AreaCameraRefreshCount = 2;
     slot->work[1] -= 8;
-    count = slot->arg.unk_09;
+    count = slot->arg.count;
     if (count != 0) {
-        slot->arg.unk_09 = count - 1;
+        slot->arg.count = count - 1;
         return;
     }
     Effect_Reset();

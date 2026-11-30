@@ -301,7 +301,7 @@ MATCH static void Boss_SpawnEnemyEffect(u8 mode, u8 index) {
     g_BattleEffects[effect_slot & BYTE_MASK].effect_type  = 5;
     g_BattleEffects[effect_slot & BYTE_MASK].header.mode  = mode;
     g_BattleEffects[effect_slot & BYTE_MASK].header.step  = 0;
-    g_BattleEffects[effect_slot & BYTE_MASK].arg.unk_09   = 0;
+    g_BattleEffects[effect_slot & BYTE_MASK].arg.count    = 0;
     g_BattleEffects[effect_slot & BYTE_MASK].target.enemy = g_BattleEnemyBattlers;
     g_BattleEffects[effect_slot & BYTE_MASK].action_step  = index;
 }

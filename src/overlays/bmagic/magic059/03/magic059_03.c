@@ -47,7 +47,7 @@ NON_MATCHING void BMagic_TornadoStart(void) {
         slot                                   = BMagic_AllocEffect();
         BMAGIC_EFFECT_SLOTS[slot].target.party = g_Self;
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
-        BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = i << 3;
+        BMAGIC_EFFECT_SLOTS[slot].arg.count    = i << 3;
         BMAGIC_EFFECT_SLOTS[slot].unk_0B       = 3;
         BMAGIC_EFFECT_SLOTS[slot].work[0]      = speed;
         BMAGIC_EFFECT_SLOTS[slot].work[2]      = 0x800000;
@@ -58,7 +58,7 @@ NON_MATCHING void BMagic_TornadoStart(void) {
         slot                                   = BMagic_AllocEffect();
         BMAGIC_EFFECT_SLOTS[slot].target.party = g_Self;
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
-        BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = phase;
+        BMAGIC_EFFECT_SLOTS[slot].arg.count    = phase;
         BMAGIC_EFFECT_SLOTS[slot].unk_0B       = 2;
         BMAGIC_EFFECT_SLOTS[slot].work[0]      = speed;
         work                                   = SELF(PartyMember);
@@ -70,7 +70,7 @@ NON_MATCHING void BMagic_TornadoStart(void) {
         slot                                   = BMagic_AllocEffect();
         BMAGIC_EFFECT_SLOTS[slot].target.party = g_Self;
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
-        BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = phase;
+        BMAGIC_EFFECT_SLOTS[slot].arg.count    = phase;
         BMAGIC_EFFECT_SLOTS[slot].unk_0B       = 1;
         BMAGIC_EFFECT_SLOTS[slot].work[0]      = speed;
         BMAGIC_EFFECT_SLOTS[slot].work[2]      = 0;

@@ -33,7 +33,7 @@ MATCH static void BMagic_FocusStart(void) {
         g_BattleEffects[slot].target.party = work;
         g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant - 2;
         g_BattleEffects[slot].unk_0B       = i;
-        g_BattleEffects[slot].arg.unk_09   = D_801F041C[i] + 9;
+        g_BattleEffects[slot].arg.count    = D_801F041C[i] + 9;
         SELF(PartyMember)->param.tick += 1;
     }
     BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);

@@ -23,7 +23,7 @@ MATCH static void BMagic_BerserkStart(void) {
         slot                               = Battle_AllocEffect(1, 61);
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
-        g_BattleEffects[slot].arg.unk_09   = count * 8 + 1;
+        g_BattleEffects[slot].arg.count    = count * 8 + 1;
         SELF(PartyMember)->param.tick++;
     }
     slot                               = Battle_AllocEffect(1, 61);

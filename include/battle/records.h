@@ -195,9 +195,10 @@ typedef union BattleEffectDetail {
 
 ASSERT_SIZE(BattleEffectDetail, 1);
 
-/* The byte a spawner sets for its effect (a start count, a grid row); on a battler's home row it is the signed sway of a confused battler, -11 to 12. */
+/* The byte a spawner sets for its effect: the count it starts at, or the row of a menu panel; on a battler's home row it is the signed sway of a confused battler, -11 to 12. */
 typedef union BattleEffectArg {
-    u8 unk_09;
+    u8 count;
+    u8 row;
     s8 sway;
 } BattleEffectArg;
 

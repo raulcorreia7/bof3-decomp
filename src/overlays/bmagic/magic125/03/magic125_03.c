@@ -31,12 +31,12 @@ MATCH static void BMagic_DivineBreathStart(void) {
     slot                               = Battle_AllocEffect(1, 92);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
-    g_BattleEffects[slot].arg.unk_09   = 1;
+    g_BattleEffects[slot].arg.count    = 1;
     SELF(PartyMember)->param.tick += 1;
     slot                               = Battle_AllocEffect(1, 92);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
-    g_BattleEffects[slot].arg.unk_09   = 9;
+    g_BattleEffects[slot].arg.count    = 9;
     SELF(PartyMember)->param.tick += 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x00));
 }
@@ -229,7 +229,7 @@ MATCH static void BMagic_DivineBreathBurstShrink(void) {
             BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
             BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;
             BMAGIC_EFFECT_SLOTS[slot].target.party = battler;
-            BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = (i / 6) * 8 + RANDOM_MASK(7) + 1;
+            BMAGIC_EFFECT_SLOTS[slot].arg.count    = (i / 6) * 8 + RANDOM_MASK(7) + 1;
             g_BattleEffectBattler->param.tick += 1;
         }
         SELF(PartyMember)->header.step += 1;

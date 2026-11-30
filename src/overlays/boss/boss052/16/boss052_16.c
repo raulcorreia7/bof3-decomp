@@ -71,7 +71,7 @@ MATCH static void func_800C19CC(void) {
     g_BattleEffects[effect_slot & BYTE_MASK].header.step = 0;
     g_BattleEffects[effect_slot & BYTE_MASK].slot_mode   = 3;
     g_BattleEffects[effect_slot & BYTE_MASK].effect_type = 4;
-    g_BattleEffects[effect_slot & BYTE_MASK].arg.unk_09  = 0;
+    g_BattleEffects[effect_slot & BYTE_MASK].arg.count   = 0;
     g_BattleEffects[effect_slot & BYTE_MASK].action_step = 3;
 }
 

@@ -25,14 +25,14 @@ MATCH static void BMagic_SteroidsFade(void) {
             slot                               = Battle_AllocEffect(1, 72) & BYTE_MASK;
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant;
-            g_BattleEffects[slot].arg.unk_09   = 1;
+            g_BattleEffects[slot].arg.count    = 1;
             g_BattleEffects[slot].unk_0A       = 0;
             SELF(PartyMember)->param.tick++;
         } else {
             slot                               = Battle_AllocEffect(1, 72) & BYTE_MASK;
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             g_BattleEffects[slot].pick.variant = 8;
-            g_BattleEffects[slot].arg.unk_09   = 1;
+            g_BattleEffects[slot].arg.count    = 1;
             g_BattleEffects[slot].unk_0A       = 0;
             SELF(PartyMember)->param.tick++;
         }

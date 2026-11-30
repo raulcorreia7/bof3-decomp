@@ -26,7 +26,7 @@ MATCH static void BMagic_RagnarokStart(void) {
     slot                               = Battle_AllocEffect(1, 16) & BYTE_MASK;
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
-    g_BattleEffects[slot].arg.unk_09   = 0x28;
+    g_BattleEffects[slot].arg.count    = 0x28;
     g_BattleEffects[slot].target.party = work;
     SELF(PartyMember)->param.tick += 1;
     SELF(PartyMember)->param.tick += 1;

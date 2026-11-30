@@ -55,7 +55,7 @@ MATCH static void BMagic_BenedictionSpawn(void) {
                     work                               = SELF(PartyMember);
                     g_BattleEffects[slot].header.mode  = 0;
                     g_BattleEffects[slot].pick.battler = i;
-                    g_BattleEffects[slot].arg.unk_09   = row * 0x28 + 1;
+                    g_BattleEffects[slot].arg.count    = row * 0x28 + 1;
                     g_BattleEffects[slot].target.party = work;
                     SELF(PartyMember)->param.tick += 1;
                     row++, i++;
@@ -141,7 +141,7 @@ MATCH static void BMagic_BenedictionChildStart(void) {
                 work                                   = SELF(PartyMember);
                 BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
                 BMAGIC_EFFECT_SLOTS[slot].unk_0B       = i;
-                BMAGIC_EFFECT_SLOTS[slot].arg.unk_09   = ((i & BYTE_MASK) >> 2) + 0x10;
+                BMAGIC_EFFECT_SLOTS[slot].arg.count    = ((i & BYTE_MASK) >> 2) + 0x10;
                 BMAGIC_EFFECT_SLOTS[slot].target.party = work;
                 SELF(PartyMember)->param.tick += 1;
             }

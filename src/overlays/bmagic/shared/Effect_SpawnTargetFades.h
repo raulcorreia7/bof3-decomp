@@ -19,7 +19,7 @@
                 g_BattleEffects[slot].target.party = g_Self;                                       \
                 g_BattleEffects[slot].header.mode  = 0;                                            \
                 g_BattleEffects[slot].pick.battler = battler;                                      \
-                g_BattleEffects[slot].arg.unk_09   = count * 28 + 1;                               \
+                g_BattleEffects[slot].arg.count    = count * 28 + 1;                               \
                 count++;                                                                           \
                 SELF(PartyMember)->param.tick += 1;                                                \
             }                                                                                      \
@@ -31,7 +31,7 @@
                 g_BattleEffects[slot].target.party = g_Self;                                       \
                 g_BattleEffects[slot].header.mode  = 0;                                            \
                 g_BattleEffects[slot].pick.battler = i;                                            \
-                g_BattleEffects[slot].arg.unk_09   = count * 28 + 1;                               \
+                g_BattleEffects[slot].arg.count    = count * 28 + 1;                               \
                 count++;                                                                           \
                 SELF(PartyMember)->param.tick += 1;                                                \
             }                                                                                      \

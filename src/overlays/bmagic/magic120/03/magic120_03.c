@@ -16,7 +16,7 @@ MATCH static void BMagic_WhelpBreathInit(void) {
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = BMAGIC_WHELP_BREATH_EFFECT_STREAM;
-    g_BattleEffects[slot].arg.unk_09   = BMAGIC_WHELP_BREATH_AIM_DELAY;
+    g_BattleEffects[slot].arg.count    = BMAGIC_WHELP_BREATH_AIM_DELAY;
     g_BattleEffects[slot].target.party = work;
     slot                               = Battle_AllocEffect(1, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
     battler                            = g_BattleEffectBattler;

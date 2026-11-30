@@ -28,7 +28,7 @@ MATCH static void BMagic_CelerityApply(void) {
             slot                               = Battle_AllocEffect(1, 72);
             owner                              = SELF(PartyMember);
             g_BattleEffects[slot].pick.work    = i;
-            g_BattleEffects[slot].arg.unk_09   = i * 5 + 1;
+            g_BattleEffects[slot].arg.count    = i * 5 + 1;
             g_BattleEffects[slot].unk_0A       = i * 12 + 1;
             g_BattleEffects[slot].target.party = owner;
             SELF(PartyMember)->param.tick++;

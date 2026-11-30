@@ -35,7 +35,7 @@ MATCH static void BMagic_NueStompStart(void) {
     g_BattleEffects[index & BYTE_MASK].header.mode  = 0;
     g_BattleEffects[index & BYTE_MASK].header.step  = 0;
     g_BattleEffects[index & BYTE_MASK].effect_type  = 73;
-    g_BattleEffects[index & BYTE_MASK].arg.unk_09   = 0;
+    g_BattleEffects[index & BYTE_MASK].arg.count    = 0;
     g_BattleEffects[index & BYTE_MASK].target.party = work;
     SELF(PartyMember)->unk_27                       = Battle_CopyCellPalette(g_BattleEffectBattler);
     SELF(PartyMember)->unk_28                       = g_BattleEffectBattler->unk_28;
@@ -258,7 +258,7 @@ MATCH static void BMagic_NueStompJumpStart(void) {
     g_BattleEffects[index & BYTE_MASK].header.mode  = 0;
     g_BattleEffects[index & BYTE_MASK].header.step  = 0;
     g_BattleEffects[index & BYTE_MASK].effect_type  = 79;
-    g_BattleEffects[index & BYTE_MASK].arg.unk_09   = 0;
+    g_BattleEffects[index & BYTE_MASK].arg.count    = 0;
     g_BattleEffects[index & BYTE_MASK].target.party = work;
     SELF(PartyMember)->unk_27                       = Battle_CopyCellPalette(g_BattleEffectBattler);
     SELF(PartyMember)->unk_28                       = g_BattleEffectBattler->unk_28;
