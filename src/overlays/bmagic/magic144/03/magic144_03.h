@@ -20,21 +20,16 @@ typedef enum BMagicWallOfFireSlotMode {
     BMAGIC_WALL_OF_FIRE_SLOT_GLOW  = 1
 } BMagicWallOfFireSlotMode;
 
-/* func_801EED04 */
-void BMagic_WallOfFireInit(void);
-
 /* D_801F04D4 */
 extern Callback g_BMagicWallOfFireTargetStepRoutines[];
 /* D_801F04E4 */
 extern Callback g_BMagicWallOfFireSlotModeRoutines[];
 
-/* D_801F04FC */
-extern Callback g_BMagicWallOfFireGlowStepRoutines[];
-/* func_801EF818 */
-void            Effect_DrawFlameColumn(void);
-
 /* D_801F04EC */
-extern Callback     g_BMagicWallOfFireFlameStepRoutines[];
+extern Callback g_BMagicWallOfFireFlameStepRoutines[];
+
+/* D_801F04FC */
+extern Callback     g_BMagicWallOfFireGlowStepRoutines[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 /* D_801F050C */
 extern BattleEffect g_BMagicWallOfFireEffects[];
@@ -45,8 +40,5 @@ extern MagicModule  g_BMagicModule;
 void BMagic_WallOfFireDrawShadow(void);
 /* func_801EF510 */
 void BMagic_WallOfFireSlotUpdate(void);
-
-/* func_801F01D0 */
-void BMagic_WallOfFireDrawGlow(void);
 
 #endif

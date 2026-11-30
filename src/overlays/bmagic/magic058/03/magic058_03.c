@@ -1,6 +1,11 @@
 /* magic058: one source file; the bytes show no boundary inside this image. */
 #include "magic058_03.h"
 
+static void BMagic_DispatchEffectModeAt1(void);
+static void func_801EF74C(void);
+static s32  func_801EFDD4(void* battler);
+static void func_801EFA78(void);
+
 /* func_801EEC28 */
 MATCH void BMagic_SanctuaryTask(void) {
     StepHandlers3 handlers = g_BMagicSanctuaryStepRoutines;
@@ -13,7 +18,7 @@ MATCH void BMagic_SanctuaryTask(void) {
     BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_DispatchEffectModeAt1);
 }
 
-MATCH void func_801EED30(void) {
+MATCH static void func_801EED30(void) {
     PartyMember* work;
     PartyMember* actor;
     s32          z;
@@ -41,7 +46,7 @@ MATCH void func_801EED30(void) {
 }
 
 /* func_801EEE78 */
-MATCH void BMagic_SanctuaryMessage(void) {
+MATCH static void BMagic_SanctuaryMessage(void) {
     if (SELF(PartyMember)->param.tick == 0) {
         func_801DE8C0(1, 0x3C, UI_MessageGetText(0x14U));
         SELF(PartyMember)->header.mode += 1;
@@ -49,7 +54,7 @@ MATCH void BMagic_SanctuaryMessage(void) {
 }
 
 /* func_801EEEDC */
-MATCH void BMagic_SanctuaryEnd(void) {
+MATCH static void BMagic_SanctuaryEnd(void) {
     if (D_801EC2E4 == 0) {
         Battle_MarkDamaged(g_Battle.target_selector);
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
@@ -70,7 +75,7 @@ MATCH void func_801EEF74(void) {
 }
 
 /* func_801EF008 */
-MATCH void BMagic_SanctuaryRingStart(void) {
+MATCH static void BMagic_SanctuaryRingStart(void) {
     PartyMember* work;
     PartyMember* actor;
     s32          z;
@@ -128,11 +133,11 @@ MATCH void func_801EF080(void) {
 #include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
 
 /* func_801EF36C */
-MATCH void BMagic_DispatchEffectModeAt1(void) {
+MATCH static void BMagic_DispatchEffectModeAt1(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 1, g_Self);
 }
 
-MATCH void func_801EF3B0(void) {
+MATCH static void func_801EF3B0(void) {
     StepHandlers3 handlers;
 
     handlers = D_801EEC1C;
@@ -141,7 +146,7 @@ MATCH void func_801EF3B0(void) {
 }
 
 /* func_801EF454 */
-MATCH void BMagic_SanctuaryMoteWait(void) {
+MATCH static void BMagic_SanctuaryMoteWait(void) {
     PartyMember* work;
     u8           count;
 
@@ -168,7 +173,7 @@ MATCH void BMagic_SanctuaryMoteWait(void) {
 }
 
 /* func_801EF5D4 */
-MATCH void BMagic_SanctuaryMoteSlow(void) {
+MATCH static void BMagic_SanctuaryMoteSlow(void) {
     PartyMember* work;
 
     work         = SELF(PartyMember);
@@ -178,7 +183,7 @@ MATCH void BMagic_SanctuaryMoteSlow(void) {
     }
 }
 
-MATCH void func_801EF61C(void) {
+MATCH static void func_801EF61C(void) {
     PartyMember* work;
     u8           timer;
     work = SELF(PartyMember);
@@ -196,7 +201,7 @@ MATCH void func_801EF61C(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
-MATCH void func_801EF74C(void) {
+MATCH static void func_801EF74C(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;
@@ -233,7 +238,7 @@ MATCH void func_801EF74C(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-MATCH void func_801EFA78(void) {
+MATCH static void func_801EFA78(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;
@@ -271,7 +276,7 @@ MATCH void func_801EFA78(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-MATCH s32 func_801EFDD4(void* battler) {
+MATCH static s32 func_801EFDD4(void* battler) {
     Actor* actor;
     s32    dx;
     s32    dz;

@@ -64,7 +64,7 @@ MATCH void Area_SlideHUDBannerLeft(void) {
 
 /* func_801F3750 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->unk_03);
+    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[0]);
 }
 
 #include "overlays/area/shared/Actor_SetScreenBottom.h"
@@ -77,10 +77,10 @@ MATCH void Area_RunSubStep(void) {
 MATCH void Area_StepHUDBannerDown(void) {
     SELF(Actor)->screen_y += 0xA;
     if (SELF(Actor)->screen_y >= 0xF0) {
-        SELF(Actor)->unk_03 = 0;
+        SELF(Actor)->work[0] = 0;
     }
     if (D_801454F2 == 0 && g_GameStateIndex != GAME_REQUEST_MESSAGE && GAME_SCRIPT_ACTIVE() == 0) {
-        SELF(Actor)->unk_03 = 1;
+        SELF(Actor)->work[0] = 1;
     }
     Area_DrawHUDBanner(92, SELF(Actor)->screen_y);
 }

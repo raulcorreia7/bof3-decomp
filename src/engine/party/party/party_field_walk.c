@@ -4,7 +4,7 @@
 /* func_801B91CC */
 /* Runs the floor damage sub-step the actor's unk_03 selects. */
 MATCH void Party_FloorDamageRun(void) {
-    g_PartyFloorDamageStepHandlers[SELF(Actor)->unk_03]();
+    g_PartyFloorDamageStepHandlers[SELF(Actor)->work[0]]();
 }
 
 /* func_801B9210 */
@@ -15,7 +15,7 @@ MATCH void Party_FloorDamageStart(void) {
     s32 v;
 
     if (SELF(Actor)->tint.bytes.flags != 0) {
-        GFX_PaletteLoad((GAME_PALETTE_STAGE + (SELF(Actor)->unk_05 << 6)), 0);
+        GFX_PaletteLoad((GAME_PALETTE_STAGE + (SELF(Actor)->work[2] << 6)), 0);
         SELF(Actor)->header.flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
         SELF(Actor)->tint.bytes.flags = 0;
         ACTOR_CLEAR_TINT();
@@ -25,7 +25,7 @@ MATCH void Party_FloorDamageStart(void) {
         SELF(Actor)->pos.x.fixed      = (SELF(Actor)->pos.x.fixed + 0x4800) & ~0x7FFF;
         SELF(Actor)->pos.y.fixed      = (SELF(Actor)->pos.y.fixed + 0x4800) & ~0x7FFF;
         COORD_INT(SELF(Actor)->pos.z) = Area_HeightReadStep(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->direction);
-        if (SELF(Actor)->unk_05 == 0) {
+        if (SELF(Actor)->work[2] == 0) {
             v                           = SELF(Actor)->pos.x.fixed;
             g_AreaCamera.scroll_x.fixed = v;
             v                           = SELF(Actor)->pos.y.fixed;
@@ -53,7 +53,7 @@ MATCH void Party_FloorDamageStart(void) {
     SELF(Actor)->unk_0A    = 8;
     Script_Request(SELF(Actor)->direction);
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 8));
-    SELF(Actor)->unk_03++;
+    SELF(Actor)->work[0]++;
 }
 
 /* func_801B9478 */
@@ -86,7 +86,7 @@ MATCH void Party_FloorDamageBlink(void) {
     work->header.flags       = (work->header.flags & ~ACTOR_FLAG_HIDDEN);
     SELF(Actor)->header.mode = 1;
     SELF(Actor)->header.step = 0;
-    SELF(Actor)->unk_03      = 0;
+    SELF(Actor)->work[0]     = 0;
 }
 
 MATCH s32 func_801B9598(void) {
@@ -846,7 +846,7 @@ NON_MATCHING s32 func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1) {
 
     switch (key) {
         case 0x80:
-            if (SELF(Actor)->unk_05 != 0)
+            if (SELF(Actor)->work[2] != 0)
                 return 0xFF;
         case 0x00:
         case 0x60:
@@ -895,7 +895,7 @@ NON_MATCHING s32 func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1) {
                 }
                 if ((code1 & 0xFF) == 0xAF)
                     return 0xA1;
-                if (SELF(Actor)->unk_05 == 0)
+                if (SELF(Actor)->work[2] == 0)
                     return code1 & 0xFF;
                 return 0xFF;
             }

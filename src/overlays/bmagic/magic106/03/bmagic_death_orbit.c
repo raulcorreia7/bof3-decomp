@@ -6,7 +6,7 @@
 #include "overlays/bmagic/shared/Effect_StartOrbit.h"
 
 /* func_801EF16C */
-MATCH void BMagic_DeathSparkConverge(void) {
+MATCH static void BMagic_DeathSparkConverge(void) {
     s32 threshold;
 
     g_BMagicOrbit->radius -= 2;
@@ -29,7 +29,9 @@ MATCH void BMagic_DeathSparkConverge(void) {
 
 #include "overlays/bmagic/shared/Effect_StepOrbit.h"
 
-MATCH void func_801EF418(void) {
+static void func_801EF970(void);
+
+MATCH static void func_801EF418(void) {
     BMAGIC_ORBIT_BATTLER_AND_CLEAR(func_801EF970);
 }
 
@@ -89,7 +91,7 @@ MATCH u32 BMagic_DeathSparkAlloc(void) {
     return 0xFFu;
 }
 
-MATCH void func_801EF970(void) {
+MATCH static void func_801EF970(void) {
     g_BMagicOrbit->header.flags = 0;
     g_BMagicOrbit->header.mode  = 0;
     g_BMagicOrbit->header.step  = 0;

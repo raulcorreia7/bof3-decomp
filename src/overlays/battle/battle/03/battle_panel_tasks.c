@@ -3,9 +3,9 @@
 
 /* func_801E9074 */
 MATCH void Battle_UpdatePanel(void) {
-    BattlePanelModeRoutines handlers;
+    BattlePanelModeHandlers handlers;
 
-    handlers = g_BattlePanelModeRoutines;
+    handlers = g_BattlePanelModeHandlers;
     handlers.modes[g_UIPanelCurrent->mode]();
 }
 
@@ -13,7 +13,7 @@ MATCH void Battle_UpdatePanel(void) {
 MATCH void Battle_UpdatePartyPanel(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BattlePartyPanelStepRoutines;
+    handlers = g_BattlePartyPanelStepHandlers;
     handlers.steps[BATTLE_PANEL_TASK->state]();
 }
 
@@ -44,7 +44,7 @@ MATCH void Battle_HoldPartyPanel(void) {
 MATCH void Battle_UpdateMenuRowsPanel(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BattleMenuRowsPanelStepRoutines;
+    handlers = g_BattleMenuRowsPanelStepHandlers;
     handlers.steps[BATTLE_PANEL_TASK->state]();
 }
 
@@ -172,7 +172,7 @@ MATCH void Battle_UpdateEnemyPanel(void) {
     u16              flags;
     Callback         handlers[4];
 
-    memcpy(handlers, g_BattleEnemyPanelStepRoutines, sizeof(handlers));
+    memcpy(handlers, g_BattleEnemyPanelStepHandlers, sizeof(handlers));
 
     handlers[BATTLE_PANEL_TASK->state]();
 
@@ -278,7 +278,7 @@ MATCH void Battle_UpdateMemberPanel(void) {
     u32           slot;
     u8*           cell;
 
-    handlers = g_BattleMemberPanelStepRoutines;
+    handlers = g_BattleMemberPanelStepHandlers;
     handlers.steps[BATTLE_PANEL_TASK->state]();
     cell = g_Game.members[0].chr.name + BATTLE_PANEL_TASK->selection.slot * BATTLE_PARTY_STRIDE;
     Battle_DispatchPanelTaskStep((((u8*)g_UIPanelCurrent) + 0xB), (cell + 0x1C), (((u8*)g_UIPanelCurrent) + 0x1C), (((u8*)g_UIPanelCurrent) + 0x14), (cell + 0x14), (((u8*)g_UIPanelCurrent) + 0xD),
@@ -429,7 +429,7 @@ MATCH void Battle_DimPanel(void) {
 
 /* func_801EA1E0 */
 MATCH void Battle_DispatchPanelTaskStep(s32 panel_arg0, s32 panel_arg1, s32 panel_arg2, s32 panel_arg3, s32 panel_arg4, s32 panel_arg5, s32 panel_arg6, u8* selector) {
-    BattlePanelTaskStepRoutines local;
+    BattlePanelTaskStepHandlers local;
 
     local = g_BattlePanelTaskForwarders;
     local.steps[*selector](panel_arg0, panel_arg1, panel_arg2, panel_arg3, panel_arg4, panel_arg5, panel_arg6, selector);
@@ -536,7 +536,7 @@ MATCH void Battle_UpdateEventPanel(void) {
     StepHandlers3 handlers;
     u8            index;
 
-    handlers = g_BattleEventPanelStepRoutines;
+    handlers = g_BattleEventPanelStepHandlers;
     handlers.steps[g_UIPanelCurrent->state]();
     Battle_DrawMessagePanelFrame(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy);
     index = BATTLE_PANEL_TASK->selection.slot;
@@ -576,7 +576,7 @@ MATCH void Battle_SlideOutEventPanel(void) {
 
 /* func_801EA7DC */
 MATCH void Battle_UpdateMessagePanel(void) {
-    StepHandlers4 table = g_BattleMessagePanelStepRoutines;
+    StepHandlers4 table = g_BattleMessagePanelStepHandlers;
 
     table.steps[g_UIPanelCurrent->state]();
 }

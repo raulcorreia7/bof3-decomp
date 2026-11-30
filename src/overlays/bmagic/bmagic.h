@@ -29,12 +29,13 @@ typedef struct BattleEffectByteColumn {
     u8 pad[BATTLE_EFFECT_STRIDE - 1];
 } BattleEffectByteColumn;
 
+ASSERT_SIZE(BattleEffectByteColumn, BATTLE_EFFECT_STRIDE);
+
 typedef struct BattleEffectTargetColumn {
     BattleEffectTarget target;
     u8                 pad[BATTLE_EFFECT_STRIDE - sizeof(BattleEffectTarget)];
 } BattleEffectTargetColumn;
 
-ASSERT_SIZE(BattleEffectByteColumn, BATTLE_EFFECT_STRIDE);
 ASSERT_SIZE(BattleEffectTargetColumn, BATTLE_EFFECT_STRIDE);
 
 /* The statements of Effect_SetActorMatrix after its rotation is set; each member declares pos, rot, matrix and flags. */
@@ -425,7 +426,6 @@ extern Callback D_801F08C4[];
 
 /* Per-image effect entry points whose name is a different symbol in another overlay; battle/battle/03 keeps its own view. */
 void func_800AFC54(void);
-void func_801EEC5C(void);
 void func_801EECE4(void);
 void func_801EED1C(void);
 void Effect_MarkDamagedOnZeroTick(void);
@@ -433,12 +433,8 @@ void Effect_StartOnZeroTick(void);
 void func_801EEEC8(void);
 void func_801EEF38(void);
 void func_801EF240(void);
-void func_801EF4F0(void);
-void func_801EF970(void);
 void func_801EFA48(void);
 void func_801F0068(void);
-void BMagic_DrawRingTriangles(void);
-void BMagic_DrawRingQuads(void);
 
 void func_801F006C(void);
 
@@ -446,24 +442,14 @@ void func_801F006C(void);
 u32  BMagic_AllocEffect(void);
 /* Defined in shared/Effect_DrawBolt.h, which a member includes after its first call. */
 void Effect_DrawBolt(void);
-/* Defined in Effect_SparkleDrawRays.h, which a member includes after its first call. */
-void Effect_SparkleDrawRays(u16 angle, u16 radius);
-/* Defined in Effect_SparkleDrawWedges.h, which a member includes after its first call. */
-void Effect_SparkleDrawWedges(u16 angle, u16 radius);
 /* Defined in Effect_SetActorMatrix.h, which a member includes after its first call. */
 void Effect_SetActorMatrix(void);
 /* Defined in Effect_SetActorMatrixQuarterRoll.h, which a member includes after its first call. */
 void Effect_SetActorMatrixQuarterRoll(void);
-/* Defined in Effect_DrawScreenFade.h, which a member includes after its first call. */
-void Effect_DrawScreenFade(void);
-/* Defined in Effect_SparkleDrawDisc.h, which a member includes after its first call. */
-void Effect_SparkleDrawDisc(void);
 /* Defined in Effect_DrawShadedDisc.h, which a member includes after its first call. */
 void Effect_DrawShadedDisc(void);
 /* Defined in Effect_DrawTexturedQuad.h, which a member includes after its first call. */
 void Effect_DrawTexturedQuad(void);
-/* Defined in shared/BMagic_DispatchEffectMode.h, which a member includes after its first call. */
-void BMagic_DispatchEffectMode(void);
 
 /* Count the task timer up by `increment` and advance the step at `limit`. */
 #define BMAGIC_STEP_TIMER(field, increment, limit)                           \
@@ -483,28 +469,18 @@ void BMagic_DispatchEffectMode(void);
 
 /* Prototypes the images of this group share. */
 u32  func_800AF6B8(u32, u32, s32, u32);
-void func_801EED04(void);
 void func_801EED38();
 void func_801EF174();
 void func_801EF250();
 void func_801EF338();
 void func_801F07A8(void);
 void Effect_SetActorMatrixRolled();
-void func_801EF678();
-void func_801EF688();
 void func_801EF724();
 void func_801EF72C();
-void func_801EF7FC(void);
 void func_801EF87C();
 void Effect_SetActorMatrixQuarterRoll();
 void BMagic_DrawDarkRing();
-void func_801EFB90();
-void func_801F00A8();
-void func_801F014C();
-void Effect_RecordTrail();
-void Effect_ClearTrail();
 u32  BMagic_AllocEffect();
 void func_801F0454();
-void func_801F05A4();
 
 #endif

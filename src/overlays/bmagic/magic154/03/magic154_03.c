@@ -6,7 +6,7 @@
 #include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.h"
 
 /* func_801EEC90 */
-MATCH void BMagic_MightyChopStart(void) {
+MATCH static void BMagic_MightyChopStart(void) {
     PartyMember* work;
     u32          slot;
     u32          i;
@@ -34,7 +34,7 @@ MATCH void BMagic_MightyChopStart(void) {
 }
 
 /* func_801EEE94 */
-MATCH void BMagic_MightyChopThrow(void) {
+MATCH static void BMagic_MightyChopThrow(void) {
     u32          i;
     s8           anchor;
     u8           slot;
@@ -66,7 +66,7 @@ MATCH void BMagic_MightyChopThrow(void) {
 }
 
 /* func_801EEFE0 */
-MATCH void BMagic_MightyChopEnd(void) {
+MATCH static void BMagic_MightyChopEnd(void) {
     if (SELF(PartyMember)->unk_09 == 0) {
         Battle_SelectActiveBattlerScript(4, 0);
         BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
@@ -82,7 +82,7 @@ MATCH void BMagic_MightyChopEnd(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF104 */
-MATCH void BMagic_MightyChopBladeRun(void) {
+MATCH static void BMagic_MightyChopBladeRun(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(g_BMagicEffectModeRoutines + 2, SELF(PartyMember)->header.step);
@@ -93,7 +93,7 @@ MATCH void BMagic_MightyChopBladeRun(void) {
 }
 
 /* func_801EF1EC */
-MATCH void BMagic_MightyChopBladeStart(void) {
+MATCH static void BMagic_MightyChopBladeStart(void) {
     u8 timer;
 
     timer                     = SELF(PartyMember)->unk_09 - 1;
@@ -126,7 +126,7 @@ MATCH void BMagic_MightyChopBladeStart(void) {
 }
 
 /* func_801EF380 */
-MATCH void BMagic_MightyChopBladeGrow(void) {
+MATCH static void BMagic_MightyChopBladeGrow(void) {
     PartyMember* work;
     u8           count;
 
@@ -141,7 +141,7 @@ MATCH void BMagic_MightyChopBladeGrow(void) {
 }
 
 /* func_801EF3E4 */
-MATCH void BMagic_MightyChopBladeShrink(void) {
+MATCH static void BMagic_MightyChopBladeShrink(void) {
     PartyMember* work = SELF(PartyMember);
     u8           timer;
     work->scale.x -= 0x4000;
@@ -154,7 +154,7 @@ MATCH void BMagic_MightyChopBladeShrink(void) {
     }
 }
 
-MATCH void func_801EF454(void) {
+MATCH static void func_801EF454(void) {
     SELF(PartyMember)->scale.y -= 0x1000;
     if ((s8)SELF(PartyMember)->unk_5F == -0x80) {
         g_BattleEffectBattler->param.tick -= 1;
@@ -175,7 +175,7 @@ MATCH void BMagic_MightyChopCopyRun(void) {
 #include "overlays/bmagic/shared/Effect_SetDuration.h"
 
 /* func_801EF58C */
-MATCH void BMagic_MightyChopCopyPlay(void) {
+MATCH static void BMagic_MightyChopCopyPlay(void) {
     u8 timer;
 
     timer                     = SELF(PartyMember)->unk_09 - 1;
@@ -194,7 +194,7 @@ MATCH void BMagic_MightyChopCopyPlay(void) {
 }
 
 /* func_801EF648 */
-MATCH void Effect_LowerTickerStepOnReady(void) {
+MATCH static void Effect_LowerTickerStepOnReady(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         BATTLE_ACTIVE_WORK->unk_09--;
         SELF(PartyMember)->header.step++;
@@ -202,6 +202,6 @@ MATCH void Effect_LowerTickerStepOnReady(void) {
 }
 
 /* func_801EF6AC */
-MATCH void Effect_End(void) {
+MATCH static void Effect_End(void) {
     Effect_Reset();
 }

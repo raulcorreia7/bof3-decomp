@@ -15,6 +15,6 @@ MATCH void BMagic_DispatchEffectModeAt6(void) {
 /* BMagic_LavaburstRecordRun */
 /* BMagic_LavaburstRecordRun */
 /* func_801EFD94 */
-MATCH void BMagic_LavaburstRecordRun(void) {
+MATCH static void BMagic_LavaburstRecordRun(void) {
     BMAGIC_DISPATCH_AND_DRAW(D_801F056C, BMagic_LavaburstRecordDraw);
 }

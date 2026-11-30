@@ -35,11 +35,11 @@ MATCH static void func_801F7424(Actor* actor) {
     SetPolyF3(poly);
     PSX_SET_SEMI_TRANSPARENT(poly);
     Camera_ProjectPoint(&actor->unk_18, POLY_XY(poly, 0));
-    poly->x1 = poly->x0 + D_801FE38C[actor->unk_04].dx1;
-    poly->y1 = poly->y0 + D_801FE38C[actor->unk_04].dy1;
-    poly->x2 = poly->x0 + D_801FE38C[actor->unk_04].dx2;
-    poly->y2 = poly->y0 + D_801FE38C[actor->unk_04].dy2;
-    setRGB0(poly, 0, actor->unk_03, actor->unk_03);
+    poly->x1 = poly->x0 + D_801FE38C[actor->work[1]].dx1;
+    poly->y1 = poly->y0 + D_801FE38C[actor->work[1]].dy1;
+    poly->x2 = poly->x0 + D_801FE38C[actor->work[1]].dx2;
+    poly->y2 = poly->y0 + D_801FE38C[actor->work[1]].dy2;
+    setRGB0(poly, 0, actor->work[0], actor->work[0]);
     {
         Coord cell_x = {actor->unk_18};
         Coord cell_y = {actor->unk_1C};
@@ -53,7 +53,7 @@ MATCH static void Scene_ClearWorkRows(void) {
     SparkParticle* particle;
     u8             i;
 
-    particle = (SparkParticle*)(MEM_PTR(u8, AREA_WORK + 0x800) + SELF(Actor)->unk_06 * 0x500);
+    particle = (SparkParticle*)(MEM_PTR(u8, AREA_WORK + 0x800) + SELF(Actor)->work[3] * 0x500);
     for (i = 0; i < SCENE_SPARK_COUNT; i++, particle++) {
         particle->header.active = 0;
     }
@@ -68,7 +68,7 @@ MATCH s32 func_801F75BC(void) {
 
     Camera_SetMatrix(&camera);
     alive    = 0;
-    particle = (SparkParticle*)(MEM_PTR(u8, AREA_WORK + 0x800) + SELF(Actor)->unk_06 * 0x500);
+    particle = (SparkParticle*)(MEM_PTR(u8, AREA_WORK + 0x800) + SELF(Actor)->work[3] * 0x500);
     for (i = 0; i < SCENE_SPARK_COUNT; particle++, i++) {
         if (particle->header.active == 0) {
             continue;
@@ -96,11 +96,11 @@ MATCH static void func_801F76D0(void) {
     u8             i;
 
     FAKE_STACK_PADS(u8, 0x20); /* FAKE: retail reserves 32 unused stack bytes. */
-    mode  = SELF(Actor)->unk_06;
+    mode  = SELF(Actor)->work[3];
     spark = MEM_PTR(SparkParticle, AREA_WORK + 0x800 + mode * 0x500);
     i     = 0;
     do {
-        if (SELF(Actor)->unk_06 == 0) {
+        if (SELF(Actor)->work[3] == 0) {
             setVector(&spark->pos, (RANDOM_MASK(0x1FF) << 8) + 0x120000, (RANDOM_MASK(0x1FF) << 8) + 0x2E8000, TO_COORD(2112) - ((spark->pos.vx - 0x120000) << 7));
             setVector(&spark->velocity, (spark->pos.vx - 0x130000) >> 4, (spark->pos.vy - 0x2F8000) >> 4, (-RANDOM_MASK(0xFF)) << 5);
             spark->velocity.vx -= 0x800;

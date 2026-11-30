@@ -5,13 +5,13 @@
  */
 /* func_801E5824 */
 MATCH void Battle_UpdateEffects(void) {
-    BattleEffectModeRoutines handlers;
+    BattleEffectModeHandlers handlers;
     Callback*                funcs;
     BattleEffect*            effect;
     PartyMember*             target;
     s32                      i;
 
-    handlers = g_BattleEffectModeRoutines;
+    handlers = g_BattleEffectModeHandlers;
     i        = 0;
     funcs    = handlers.modes;
     effect   = g_BattleEffects;
@@ -92,23 +92,23 @@ MATCH void Battle_DoNothing_801E5AEC(void) {
 
 /* func_801E5AF4 */
 MATCH void Battle_RunBattlerEffect(void) {
-    BattleBattlerEffectStepRoutines table = g_BattleBattlerEffectStepRoutines;
+    BattleBattlerEffectStepHandlers table = g_BattleBattlerEffectStepHandlers;
 
     table.steps[D_801EC2E0->effect_type]();
 }
 
 /* func_801E5B8C */
 MATCH void Battle_RunMagicEffect(void) {
-    BattleMagicEffectStepRoutines table;
+    BattleMagicEffectStepHandlers table;
 
-    table = g_BattleMagicEffectStepRoutines;
+    table = g_BattleMagicEffectStepHandlers;
     table.steps[D_801EC2E0->effect_type]();
 }
 
 /* func_801E5C1C */
 MATCH void Battle_RunBossEffect(void) {
-    BattleBossEffectStepRoutines handlers;
+    BattleBossEffectStepHandlers handlers;
 
-    handlers = g_BattleBossEffectStepRoutines;
+    handlers = g_BattleBossEffectStepHandlers;
     handlers.steps[D_801EC2E0->effect_type]();
 }

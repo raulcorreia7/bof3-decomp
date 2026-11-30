@@ -17,15 +17,7 @@ extern StepHandlers4 g_BMagicMindSwordFlashStepRoutines;
 extern s16           D_801F0A30[];
 extern MagicModule   g_BMagicModule;
 
-/* func_801EEC90 */
-void BMagic_MindSwordStart(void);
-
 /* func_800AF3A0 */
 void Battle_StepRangeToward(VECTOR pos, s16 step);
-
-/* func_801F0308 */
-void BMagic_MindSwordSparkDraw(void);
-/* func_801F0790 */
-void BMagic_MindSwordFlashDraw(void);
 
 #endif

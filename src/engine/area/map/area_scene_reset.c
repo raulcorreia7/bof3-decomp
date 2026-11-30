@@ -135,7 +135,7 @@ MATCH void func_80167E00(void) {
         if (!(SELF(Actor)->header.flags & ACTOR_FLAG_IN_USE)) {
             continue;
         }
-        if (SELF(Actor)->unk_06 != 9) {
+        if (SELF(Actor)->work[3] != 9) {
             if (SELF(Actor)->active_flags & 0x10) {
                 SELF(Actor)->draw_layer = 4;
             } else {
@@ -144,7 +144,7 @@ MATCH void func_80167E00(void) {
         } else if (g_AreaDrawMode == GFX_LAYER_BATTLE_SCENE) {
             continue;
         }
-        if (SELF(Actor)->unk_06 == 10) {
+        if (SELF(Actor)->work[3] == 10) {
             Actor_ProjectForDraw();
             continue;
         }

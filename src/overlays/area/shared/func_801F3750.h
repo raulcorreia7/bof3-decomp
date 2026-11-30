@@ -7,7 +7,7 @@ MATCH void func_801F3750(void) {
     scratch = SELF(Actor);
     scratch->screen_y -= 0xA;
     if (scratch->screen_y < 0xC9) {
-        scratch->unk_03++;
+        scratch->work[0]++;
     }
 
     if (D_801454F2 != 0 && SELF(Actor)->param.unk_0B != 0) {
@@ -20,7 +20,7 @@ MATCH void func_801F3750(void) {
         goto done; /* skips the forced write: panel `0x5C` draws next */
     }
 force:
-    SELF(Actor)->unk_03 = 3;
+    SELF(Actor)->work[0] = 3;
 done:
     func_801F40C4(0x5C, SELF(Actor)->screen_y);
 }

@@ -4,7 +4,7 @@
 #include "overlays/bmagic/shared/Effect_StartOrbit.h"
 
 /* func_801EF5CC */
-MATCH void BMagic_SuddenDeathBurstClose(void) {
+MATCH static void BMagic_SuddenDeathBurstClose(void) {
     s32 threshold;
 
     g_BMagicOrbit->radius -= 2;
@@ -27,7 +27,7 @@ MATCH void BMagic_SuddenDeathBurstClose(void) {
 
 #include "overlays/bmagic/shared/Effect_StepOrbit.h"
 
-MATCH void func_801EF880(void) {
+MATCH static void func_801EF880(void) {
     BMAGIC_ORBIT_BATTLER_AND_CLEAR(func_801F03B0);
 }
 

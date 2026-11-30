@@ -13,16 +13,9 @@ extern BattleEffect  D_801EFF3C[];
 extern MagicModule   g_BMagicModule;
 #define BMAGIC_EFFECT_SLOTS D_801EFF3C
 #define BMAGIC_EFFECT_COUNT BATTLE_EFFECT_COUNT
-void func_801EED28(void);
-
-void func_801EF324(void);
 
 /* func_801EF7E8 */
 
-void BMagic_FirebreathBreathMoteDraw(void);
-
 /* func_801EFC48 */
-
-void BMagic_FirebreathBreathMoteDrawFlare(void);
 
 #endif

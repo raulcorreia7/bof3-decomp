@@ -160,14 +160,14 @@ MATCH void func_801F3118(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3414 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
 }
 
 MATCH void func_801F3458(void) {
     if (g_ScriptVars[0] != 1) {
         if (g_GameStateIndex == GAME_REQUEST_BATTLE) {
             SELF(Actor)->header.flags |= ACTOR_FLAG_HIDDEN;
-            SELF(Actor)->unk_04 = 1;
+            SELF(Actor)->work[1] = 1;
         }
         g_ScriptState->cursor -= 2;
     }
@@ -177,7 +177,7 @@ MATCH void func_801F34D0(void) {
     if (g_GameStateIndex != GAME_REQUEST_BATTLE) {
         SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
         Script_Select(SELF(Actor)->direction);
-        SELF(Actor)->unk_04 = 0;
+        SELF(Actor)->work[1] = 0;
     }
     g_ScriptState->cursor -= 2;
 }

@@ -3,7 +3,7 @@
 
 /* func_801D2740 */
 MATCH void Battle_UpdateTurnSetup(void) {
-    g_BattleTurnSetupStepRoutines[g_Battle.phase.step]();
+    g_BattleTurnSetupStepHandlers[g_Battle.phase.step]();
 }
 
 /* func_801D277C */
@@ -93,7 +93,7 @@ MATCH void Battle_TurnSetupWait(void) {
 
 /* func_801D2AA8 */
 MATCH void Battle_UpdateTurns(void) {
-    g_BattleTurnsStepRoutines[g_Battle.phase.step]();
+    g_BattleTurnsStepHandlers[g_Battle.phase.step]();
     if ((g_PadStates[0].held & g_InputMasks[BATTLE_INPUT_CANCEL]) != 0u) {
         g_Battle.flags &= ~BATTLE_STATE_COMMAND_ARMED;
     }
@@ -101,7 +101,7 @@ MATCH void Battle_UpdateTurns(void) {
 
 /* func_801D2B1C */
 MATCH void Battle_RunTurnNext(void) {
-    g_BattleTurnNextStepRoutines[g_Battle.phase.sub_step]();
+    g_BattleTurnNextStepHandlers[g_Battle.phase.sub_step]();
 }
 
 /* The panel row of the acting battler (at g_Battle.active_battler) and of its target (at
@@ -216,7 +216,7 @@ MATCH void Battle_TurnNextStart(void) {
 
 /* func_801D3014 */
 MATCH void Battle_RunTurnAction(void) {
-    g_BattleTurnActionStepRoutines[g_Battle.phase.sub_step]();
+    g_BattleTurnActionStepHandlers[g_Battle.phase.sub_step]();
 }
 
 /* func_801D3050 */
@@ -257,7 +257,7 @@ MATCH void Battle_TurnActionAttack(void) {
 
 /* func_801D31C0 */
 MATCH void Battle_RunTurnActionEscape(void) {
-    g_BattleTurnEscapeStepRoutines[g_Battle.ui_step]();
+    g_BattleTurnEscapeStepHandlers[g_Battle.ui_step]();
 }
 
 /* func_801D31FC */
@@ -282,5 +282,5 @@ MATCH void Battle_TurnEscapeWait(void) {
 
 /* func_801D32C8 */
 MATCH void Battle_RunTurnActionAbility(void) {
-    g_BattleTurnAbilityStepRoutines[g_Battle.ui_step]();
+    g_BattleTurnAbilityStepHandlers[g_Battle.ui_step]();
 }

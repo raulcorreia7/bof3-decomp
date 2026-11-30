@@ -1,8 +1,10 @@
 /* magic092: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic092_03.h"
 
+static void BMagic_FireblastInit(void);
+
 /* func_801EEC04 */
-MATCH void BMagic_FireblastUpdate(void) {
+MATCH static void BMagic_FireblastUpdate(void) {
     PartyMember* saved_task;
     PartyMember* saved_battler;
     u8           i;
@@ -13,7 +15,7 @@ MATCH void BMagic_FireblastUpdate(void) {
 }
 
 /* func_801EED04 */
-MATCH void BMagic_FireblastInit(void) {
+MATCH static void BMagic_FireblastInit(void) {
     u32 i;
     u32 slot;
     u32 count;
@@ -69,12 +71,12 @@ MATCH void BMagic_FireblastInit(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF044 */
-MATCH void BMagic_FireblastTargetUpdate(void) {
+MATCH static void BMagic_FireblastTargetUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW(g_BMagicFireblastTargetStepRoutines, BMagic_FireblastDrawShadow);
 }
 
 /* func_801EF0CC */
-MATCH void BMagic_FireblastTargetSpawn(void) {
+MATCH static void BMagic_FireblastTargetSpawn(void) {
     PartyMember* work;
     u8           count;
     u8           i;
@@ -102,7 +104,7 @@ MATCH void BMagic_FireblastTargetSpawn(void) {
 }
 
 /* func_801EF1F0 */
-MATCH void BMagic_FireblastTargetHit(void) {
+MATCH static void BMagic_FireblastTargetHit(void) {
     void* battler;
     u8    count;
 
@@ -127,7 +129,7 @@ MATCH void BMagic_FireblastTargetHit(void) {
 #include "overlays/bmagic/shared/Effect_StepOnOwnTickFlag.h"
 
 /* func_801EF388 */
-MATCH void BMagic_FireblastTargetEnd(void) {
+MATCH static void BMagic_FireblastTargetEnd(void) {
     u8 count;
 
     count = SELF(PartyMember)->unk_09;

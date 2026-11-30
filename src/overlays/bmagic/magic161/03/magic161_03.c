@@ -4,7 +4,7 @@
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
 /* func_801EEC84 */
-MATCH void BMagic_TimedBlowStart(void) {
+MATCH static void BMagic_TimedBlowStart(void) {
     BattleEffect* slot;
     PartyMember*  work;
     u32           index;
@@ -43,7 +43,7 @@ MATCH void BMagic_TimedBlowStart(void) {
 }
 
 /* func_801EEE9C */
-MATCH void BMagic_TimedBlowWait(void) {
+MATCH static void BMagic_TimedBlowWait(void) {
     if (SELF(PartyMember)->param.tick == 0) {
         g_BattleEffectBattler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
         Battle_SelectActiveBattlerScript(0x18, 0);
@@ -70,8 +70,10 @@ MATCH void BMagic_TimedBlowCopyRun(void) {
 
 #include "overlays/bmagic/shared/Effect_SetDuration.h"
 
+static void BMagic_TimedBlowDrawFlash(void);
+
 /* func_801EF06C */
-MATCH void BMagic_TimedBlowCopyStrike(void) {
+MATCH static void BMagic_TimedBlowCopyStrike(void) {
     u8 count;
 
     Script_AnimStepOnce();
@@ -85,7 +87,7 @@ MATCH void BMagic_TimedBlowCopyStrike(void) {
 }
 
 /* func_801EF0E8 */
-MATCH void BMagic_TimedBlowCopyFlash(void) {
+MATCH static void BMagic_TimedBlowCopyFlash(void) {
     u8 count;
 
     count = SELF(PartyMember)->unk_09;
@@ -102,12 +104,12 @@ MATCH void BMagic_TimedBlowCopyFlash(void) {
 #include "overlays/bmagic/shared/Effect_LowerTickerStepOnReady.h"
 
 /* func_801EF1BC */
-MATCH void Effect_End(void) {
+MATCH static void Effect_End(void) {
     Effect_Reset();
 }
 
 /* func_801EF1DC */
-MATCH void BMagic_TimedBlowDrawFlash(void) {
+MATCH static void BMagic_TimedBlowDrawFlash(void) {
     POLY_G4* prim;
     s32      tpage;
     s32      red;

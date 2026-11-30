@@ -3,14 +3,14 @@
 
 /* func_801A3594 */
 MATCH void Game_FadeDispatchWhite(void) {
-    g_GameFadeWhiteStepHandlers[SELF(Actor)->unk_04]();
+    g_GameFadeWhiteStepHandlers[SELF(Actor)->work[1]]();
 }
 
 /* func_801A35D8 */
 MATCH void Game_FadeStartWhite(void) {
     g_CurrentActor->unk_93 = GFX_PaletteAllocFade(SELF(u8), COLOR_CHANNEL_MAX, COLOR_CHANNEL_MAX, COLOR_CHANNEL_MAX, 1);
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
-    SELF(Actor)->unk_04 = 1;
+    SELF(Actor)->work[1] = 1;
 }
 
 MATCH void func_801A3648(void) {
@@ -32,20 +32,20 @@ MATCH void func_801A3648(void) {
     if ((g_PaletteFades[index].offset.b + g_PaletteFades[index].offset.g + g_PaletteFades[index].offset.r) == 0) {
         GFX_PaletteFreeFade(index);
         g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_FADE_WHITE;
-        SELF(Actor)->header.mode = SELF(Actor)->unk_03;
-        SELF(Actor)->unk_04      = 0;
+        SELF(Actor)->header.mode = SELF(Actor)->work[0];
+        SELF(Actor)->work[1]     = 0;
     }
 }
 
 /* func_801A37D4 */
 MATCH void Game_FadeDispatchBlack(void) {
-    g_GameFadeBlackStepHandlers[SELF(Actor)->unk_04]();
+    g_GameFadeBlackStepHandlers[SELF(Actor)->work[1]]();
 }
 
 /* func_801A3818 */
 MATCH void Game_FadeStartBlack(void) {
     g_CurrentActor->unk_93 = GFX_PaletteAllocFade(SELF(u8), 0, 0, 0, 1);
-    SELF(Actor)->unk_04    = 1;
+    SELF(Actor)->work[1]   = 1;
 }
 
 MATCH void func_801A386C(void) {
@@ -64,8 +64,8 @@ MATCH void func_801A386C(void) {
     if ((g_PaletteFades[index].offset.b + g_PaletteFades[index].offset.g + g_PaletteFades[index].offset.r) == 3 * COLOR_CHANNEL_MAX) {
         GFX_PaletteFreeFade(index);
         GAME_WORK_AREA_PTR->interaction_flags = GAME_WORK_AREA_PTR->interaction_flags & ~ACTOR_INTERACTION_FADE_BLACK;
-        SELF(Actor)->header.mode              = SELF(Actor)->unk_03;
-        SELF(Actor)->unk_04                   = 0;
+        SELF(Actor)->header.mode              = SELF(Actor)->work[0];
+        SELF(Actor)->work[1]                  = 0;
     }
 }
 
@@ -75,11 +75,11 @@ MATCH void func_801A3A08(void) {
 
     work = SELF(Actor);
     if (!(work->header.flags & ACTOR_FLAG_HIDDEN)) {
-        mode = work->unk_06;
+        mode = work->work[3];
         /* Retail shares one dispatch tail for both mode tests. */
         if ((u8)mode == 1 || (u32)(mode - 3) < 2)
             goto dispatch;
-    } else if (work->unk_06 == 4) {
+    } else if (work->work[3] == 4) {
         goto dispatch; /* Retail shares one dispatch tail for both mode tests. */
     }
     if (((g_CurrentActor)->unk_94 & 0x7F) != 0x7F) {

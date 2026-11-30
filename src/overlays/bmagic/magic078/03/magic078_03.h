@@ -11,11 +11,5 @@ extern s32         D_801F08B8[];
 extern MagicModule g_BMagicModule;
 
 void func_800AF0F8(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 count, u8 size, u8 seed);
-void func_801EECFC(void);
-void Effect_PlayOnIdleTick(void);
-void func_801EFE14(LINE_F4* prim, s32* out, SVECTOR v0, SVECTOR v1, SVECTOR v2, SVECTOR v3);
-void func_801EFEB8(void);
-/* func_801F02FC */
-void BMagic_LeechPowerOrbDrawRings(void);
 
 #endif

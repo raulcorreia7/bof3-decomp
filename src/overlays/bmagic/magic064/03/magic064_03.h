@@ -58,29 +58,12 @@ ASSERT_SIZE(Magic064Ring, 0x1C);
 /* The 0xC0 rings; func_801F009C runs each live one through D_801F28B4. */
 #define MAGIC064_RING_COUNT 0xC0
 
+extern u16 D_80149336;
+/* D_8014933D */
+extern u8  g_AreaCellPacketCount;
+
 extern Magic064Ring  D_801F13B4[MAGIC064_RING_COUNT];
 extern Magic064Ring* D_801F28B4;
-
-/* func_801EF8F4 */
-void BMagic_WeretigerCopySpawn(void);
-void func_801F001C(void);
-/* func_801F03D8 */
-void BMagic_WeretigerStreakAlloc(void);
-
-void func_801F0448(void);
-/* func_801F04A0 */
-void BMagic_WeretigerStreakStart(void);
-/* func_801F0B8C */
-void BMagic_WeretigerStreakDrawLine(s16 x0, s16 y0, s16 x1, s16 y1);
-/* func_801F0EEC */
-void BMagic_WeretigerDrawSprite(u32 sprite, s32 blend, s32 color);
-void func_801F103C(void);
-
-extern u16         D_80149336;
-/* D_8014933D */
-extern u8          g_AreaCellPacketCount;
-extern MagicModule g_BMagicModule;
-
-void BMagic_ProjectCell(s32 px, s32 py, AreaCell* out);
+extern MagicModule   g_BMagicModule;
 
 #endif

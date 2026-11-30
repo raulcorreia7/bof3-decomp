@@ -3,7 +3,7 @@
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
-MATCH void func_801EEC88(void) {
+MATCH static void func_801EEC88(void) {
     PartyMember* work;
     PartyMember* saved_work;
     u16*         src;
@@ -30,7 +30,7 @@ MATCH void func_801EEC88(void) {
 }
 
 /* func_801EED60 */
-MATCH void BMagic_MainCannonFire(void) {
+MATCH static void BMagic_MainCannonFire(void) {
     PartyMember* saved_work;
     u8           slot;
 
@@ -60,7 +60,7 @@ MATCH void BMagic_MainCannonFire(void) {
 }
 
 /* func_801EEED8 */
-MATCH void BMagic_MainCannonEnd(void) {
+MATCH static void BMagic_MainCannonEnd(void) {
     PartyMember* saved_work;
 
     saved_work = SELF(PartyMember);
@@ -92,7 +92,7 @@ MATCH void BMagic_MainCannonShellRun(void) {
 }
 
 /* func_801EF04C */
-MATCH void BMagic_MainCannonShellAim(void) {
+MATCH static void BMagic_MainCannonShellAim(void) {
     s32 left;
 
     if (g_Battle.active_battler < 3) {
@@ -138,7 +138,7 @@ MATCH void BMagic_MainCannonShellAim(void) {
 }
 
 /* func_801EF3A0 */
-MATCH void BMagic_MainCannonShellFly(void) {
+MATCH static void BMagic_MainCannonShellFly(void) {
     u8 slot;
 
     SELF(PartyMember)->screen_x.value = SELF(PartyMember)->unk_18 >> 4;
@@ -172,7 +172,7 @@ MATCH void BMagic_MainCannonShellFly(void) {
 }
 
 /* func_801EF50C */
-MATCH void Effect_End(void) {
+MATCH static void Effect_End(void) {
     Effect_Reset();
 }
 
@@ -190,7 +190,7 @@ MATCH void BMagic_MainCannonBlastRun(void) {
 }
 
 /* func_801EF5D0 */
-MATCH void BMagic_MainCannonBlastStart(void) {
+MATCH static void BMagic_MainCannonBlastStart(void) {
     PartyMember* work;
     SELF(PartyMember)->unk_29 = 0;
     SELF(PartyMember)->unk_25 = 0x1D;
@@ -207,7 +207,7 @@ MATCH void BMagic_MainCannonBlastStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF6A4(void) {
+MATCH static void func_801EF6A4(void) {
     if (Script_AnimStepLoop() != 0u) {
         SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     } else {

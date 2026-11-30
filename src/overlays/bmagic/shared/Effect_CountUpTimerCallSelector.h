@@ -1,6 +1,6 @@
 /* Marks the selected battlers pending. */
 /* func_801EF2EC (magic120), func_801EF1C4 (magic122) */
-MATCH void Effect_CountUpTimerCallSelector(void) {
+MATCH static void Effect_CountUpTimerCallSelector(void) {
     PartyMember* work;
     u8           timer;
 

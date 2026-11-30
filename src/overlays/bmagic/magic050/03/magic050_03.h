@@ -11,7 +11,5 @@ extern Offset2     D_801EFAA0[];
 /* D_801EFAF0 */
 extern Callback    g_BMagicPollenMoteRoutines[];
 extern MagicModule g_BMagicModule;
-/* func_801EF898 */
-void               BMagic_PollenMoteDrawSparks(void);
 
 #endif

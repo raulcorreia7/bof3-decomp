@@ -15,8 +15,6 @@ extern Callback     g_BMagicBonebreakMoteRoutines[];
 extern BattleEffect D_801EFE14[];
 #define BMAGIC_EFFECT_SLOTS D_801EFE14
 #define BMAGIC_EFFECT_COUNT 64
-/* func_801EF534 */
-void BMagic_DispatchEffectModeAt1(void);
 
 /* D_801EEC04 */
 extern StepHandlers3 g_BMagicBonebreakStepRoutines;

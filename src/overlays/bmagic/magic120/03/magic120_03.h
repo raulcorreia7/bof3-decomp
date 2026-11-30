@@ -35,22 +35,10 @@ extern u8 g_BMagicWhelpBreathShadePhases[];
 /* D_801F0D0C: the age of each of the six puffs. */
 extern u8 g_BMagicWhelpBreathPuffAges[];
 
-/* func_801F078C */
-void BMagic_WhelpBreathSetEnemyMatrix(void);
-
 void func_800B0118(void);
 
 /* The z half of an enemy battler row. */
 extern u8 D_801EB66E[];
-
-/* func_801EF44C */
-void BMagic_WhelpBreathDrawStream(void);
-/* func_801F0274 */
-void BMagic_WhelpBreathDrawPuffRows(void);
-/* func_801F08AC */
-void BMagic_WhelpBreathDrawShade(void);
-/* func_801F0974 */
-void BMagic_WhelpBreathDrawShadeWedge(void);
 
 /* D_801F0CC4 */
 extern Callback    BMagic_StepRoutines[];

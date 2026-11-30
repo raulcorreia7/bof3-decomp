@@ -15,12 +15,6 @@ extern u8            D_801EFEC4[];
 extern MagicModule   g_BMagicModule;
 
 /* func_800AFB48 */
-u32  Battle_CopyCellPalette(PartyMember* battler);
-/* func_801EFBA0 */
-void BMagic_DisembowelSlashStart(void);
-
-void func_801EFD10(void);
-
-void func_801EFD88(void);
+u32 Battle_CopyCellPalette(PartyMember* battler);
 
 #endif

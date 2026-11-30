@@ -20,12 +20,6 @@ extern MagicModule  g_BMagicModule;
 
 /* func_801EF580 */
 
-void BMagic_SilenceDrawColumn(s32 phase);
-
-void func_801EFF50(void);
-
 /* func_801F0014 */
-
-void BMagic_SilenceDrawTriangle(void);
 
 #endif

@@ -1,13 +1,17 @@
 /* magic012: one source file; the bytes show no boundary inside this image. */
 #include "magic012_00.h"
 
+static void func_801EEC5C(void);
+static void func_801EEEAC(void);
+static void BMagic_BlitzBoltDraw(u8 unused, s32 semi);
+
 /* func_801EEC04 */
-MATCH void BMagic_BlitzTask(void) {
+MATCH static void BMagic_BlitzTask(void) {
     BMagic_DispatchTaskPair(func_801EEC5C, func_801EEEAC);
 }
 
 /* Copies the battler's facing and position. */
-MATCH void func_801EEC5C(void) {
+MATCH static void func_801EEC5C(void) {
     PartyMember* battler;
     PartyMember* work;
     u16          i;
@@ -57,7 +61,7 @@ MATCH void func_801EEC5C(void) {
     SELF(PartyMember)->header.mode++;
 }
 
-MATCH void func_801EEEAC(void) {
+MATCH static void func_801EEEAC(void) {
     if (SELF(PartyMember)->param.tick == 0) {
         if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
             g_Game.members[g_Battle.active_battler].chr.hp >>= 1;
@@ -80,12 +84,12 @@ MATCH void func_801EEEAC(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF03C */
-MATCH void BMagic_BlitzBoltRun(void) {
+MATCH static void BMagic_BlitzBoltRun(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 2, g_Self);
 }
 
 /* func_801EF080 */
-MATCH void BMagic_BlitzBoltStart(void) {
+MATCH static void BMagic_BlitzBoltStart(void) {
     u8 value;
 
     value                     = SELF(PartyMember)->unk_09 - 1;
@@ -106,7 +110,7 @@ MATCH void BMagic_BlitzBoltStart(void) {
 }
 
 /* func_801EF188 */
-MATCH void BMagic_BlitzBoltSeek(void) {
+MATCH static void BMagic_BlitzBoltSeek(void) {
     PartyMember* target;
     VECTOR       pos;
 
@@ -140,7 +144,7 @@ MATCH void BMagic_BlitzBoltSeek(void) {
 }
 
 /* func_801EF3C4 */
-MATCH void BMagic_BlitzBoltBounce(void) {
+MATCH static void BMagic_BlitzBoltBounce(void) {
     s32          angle;
     s32          dz;
     u8           count;
@@ -164,7 +168,7 @@ MATCH void BMagic_BlitzBoltBounce(void) {
 }
 
 /* func_801EF4B8 */
-MATCH void BMagic_BlitzBoltNext(void) {
+MATCH static void BMagic_BlitzBoltNext(void) {
     s32 mode;
     u8  ready;
 
@@ -202,7 +206,7 @@ MATCH void BMagic_BlitzBoltNext(void) {
 #include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
 
 /* func_801EF6A4 */
-MATCH void BMagic_BlitzBoltDrift(void) {
+MATCH static void BMagic_BlitzBoltDrift(void) {
     VECTOR pos;
     u8     count;
 
@@ -221,7 +225,7 @@ MATCH void BMagic_BlitzBoltDrift(void) {
 }
 
 /* func_801EF79C */
-MATCH void BMagic_BlitzBoltDraw(u8 unused, s32 semi) {
+MATCH static void BMagic_BlitzBoltDraw(u8 unused, s32 semi) {
     POLY_FT4* prim;
     s32       tpage;
     u8        trans;

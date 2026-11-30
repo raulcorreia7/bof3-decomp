@@ -705,7 +705,7 @@ MATCH void func_801F4A98(void) {
 
 /* func_801F4B14 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
 }
 
 MATCH void func_801F4B58(void) {
@@ -723,7 +723,7 @@ MATCH void func_801F4B58(void) {
     tint->tint.steps.delta.b      = -0x80;
     tint->tint.steps.delta.g      = -0x80;
     tint->tint.steps.delta.r      = -0x80;
-    SELF(Actor)->unk_04           = 1;
+    SELF(Actor)->work[1]          = 1;
     g_CurrentActor->unk_7E        = (g_CurrentActor->unk_7E - 2);
 }
 
@@ -760,7 +760,7 @@ MATCH s32 func_801F4C28(void) {
         spad4->tint.bytes.rgb.b       = 0;
         spad4->tint.bytes.rgb.g       = 0;
         spad4->tint.bytes.rgb.r       = 0;
-        SELF(Actor)->unk_04           = 0;
+        SELF(Actor)->work[1]          = 0;
         return;
     }
     g_CurrentActor->unk_7E = (g_CurrentActor->unk_7E - 2);

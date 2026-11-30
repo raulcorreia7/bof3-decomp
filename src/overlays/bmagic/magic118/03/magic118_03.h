@@ -11,12 +11,4 @@ extern StepHandlers5 g_BMagicBurnStepRoutines;
 extern Callback      g_BMagicUpdateBurnSpritesRoutines[];
 extern MagicModule   g_BMagicModule;
 
-/* func_801EF194 */
-void BMagic_DrawBurnSprites(void);
-
-/* func_801EF6BC */
-void BMagic_DrawBurnFlameQuads(void);
-/* func_801EFA1C */
-void BMagic_DrawBurnFlameTris(void);
-
 #endif

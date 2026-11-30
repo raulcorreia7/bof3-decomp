@@ -36,13 +36,6 @@ void                 Battle_ClearCellPaletteEntry(PartyMember* record);
 extern Callback      g_BMagicFlyingKickImageStepRoutines[];
 extern MagicModule   g_BMagicModule;
 
-/* func_801F1250 */
-void BMagic_PushGroundMatrix(void);
-/* func_801F131C */
-void BMagic_PushTargetMatrix(void);
-/* func_801F13D4 */
-void BMagic_DrawShadow(void);
-
 /* Fades the tint down to -0x80, then once the effect battler's param is 1 and the fade is done, moves the effect onto that battler and advances. Needs a local `s8 tint`. */
 #define EFFECT_APPEAR_AT_BATTLER()                                                                                                     \
     tint = (s8)SELF(PartyMember)->unk_5D;                                                                                              \

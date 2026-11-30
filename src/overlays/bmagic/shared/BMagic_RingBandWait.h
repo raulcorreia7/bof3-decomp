@@ -1,6 +1,6 @@
 /* Ring band mode 0: counts the start delay (byte 0x09) down; at zero copies the position of the task, sets the radius step to BMAGIC_RING_BAND_RADIUS, clears the wave height and phase and advances header.mode. */
 /* func_801EEFFC (magic055), func_801EEFFC (magic091) */
-MATCH void BMagic_RingBandWait(void) {
+MATCH static void BMagic_RingBandWait(void) {
     u8           delay;
     PartyMember* src;
     PartyMember* work;

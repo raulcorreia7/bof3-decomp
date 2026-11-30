@@ -11,14 +11,14 @@ MATCH void func_800C1804(void) {
 }
 
 MATCH static void func_800C1848(void) {
-    if (SELF(Actor)->unk_05 == 3) {
+    if (SELF(Actor)->work[2] == 3) {
         g_BattleCurrentEnemy->script = D_800C1A4C;
     } else {
         g_BattleCurrentEnemy->script = D_800C1A40;
     }
-    if (SELF(Actor)->unk_05 == 3) {
+    if (SELF(Actor)->work[2] == 3) {
         g_BattleCurrentEnemy->unk_E8 = D_800C1A58;
-    } else if (SELF(Actor)->unk_05 == 4) {
+    } else if (SELF(Actor)->work[2] == 4) {
         g_BattleCurrentEnemy->unk_E8 = D_800C1A60;
     } else {
         g_BattleCurrentEnemy->unk_E8 = D_800C1A68;

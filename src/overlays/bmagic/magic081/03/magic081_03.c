@@ -13,7 +13,7 @@ MATCH void BMagic_UpdateRottenBreath(void) {
 }
 
 /* func_801EED44 */
-MATCH void BMagic_RottenBreathStart(void) {
+MATCH static void BMagic_RottenBreathStart(void) {
     PartyMember*  actor;
     PartyMember*  work;
     BattleEffect* effect;
@@ -48,7 +48,7 @@ MATCH void BMagic_RottenBreathStart(void) {
     saved->header.mode++;
 }
 
-MATCH void func_801EEE74(void) {
+MATCH static void func_801EEE74(void) {
     PartyMember* saved;
 
     saved  = SELF(PartyMember);
@@ -59,7 +59,7 @@ MATCH void func_801EEE74(void) {
     g_Self = saved;
 }
 
-MATCH void func_801EEEDC(void) {
+MATCH static void func_801EEEDC(void) {
     PartyMember* published;
     PartyMember* saved;
     u8           index;
@@ -77,7 +77,7 @@ MATCH void func_801EEEDC(void) {
 }
 
 /* func_801EEF88 */
-MATCH void BMagic_RottenBreathEnd(void) {
+MATCH static void BMagic_RottenBreathEnd(void) {
     PartyMember* saved_work;
 
     saved_work = SELF(PartyMember);
@@ -95,7 +95,7 @@ MATCH void BMagic_RottenBreathEnd(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF058(void) {
+MATCH static void func_801EF058(void) {
     StepHandlers3 handlers;
 
     handlers = D_801EEC14;
@@ -103,7 +103,7 @@ MATCH void func_801EF058(void) {
 }
 
 /* func_801EF0B8 */
-MATCH void BMagic_RottenBreathCloudStart(void) {
+MATCH static void BMagic_RottenBreathCloudStart(void) {
     u32          slot;
     u8           effect_index;
     PartyMember* task;
@@ -123,7 +123,7 @@ MATCH void BMagic_RottenBreathCloudStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF18C(void) {
+MATCH static void func_801EF18C(void) {
     u8 slot;
     u8 tick;
 
@@ -148,8 +148,10 @@ MATCH void func_801EF18C(void) {
 
 #include "overlays/bmagic/shared/Effect_TickOnZeroTick.h"
 
+static void BMagic_RottenBreathMoteDraw(void);
+
 /* func_801EF2F0 */
-MATCH void BMagic_RottenBreathAimRun(void) {
+MATCH static void BMagic_RottenBreathAimRun(void) {
     if (g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) {
         Effect_Reset();
     } else {
@@ -166,7 +168,7 @@ MATCH void BMagic_RottenBreathMoteRun(void) {
 }
 
 /* func_801EF39C */
-MATCH void BMagic_RottenBreathMoteStart(void) {
+MATCH static void BMagic_RottenBreathMoteStart(void) {
     u8 effect_slot;
 
     SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + TO_COORD(1) / 8;
@@ -179,7 +181,7 @@ MATCH void BMagic_RottenBreathMoteStart(void) {
 }
 
 /* func_801EF44C */
-MATCH void BMagic_RottenBreathMoteSwirl(void) {
+MATCH static void BMagic_RottenBreathMoteSwirl(void) {
     s32 angle;
     s32 phase;
     u8  count;
@@ -201,7 +203,7 @@ MATCH void BMagic_RottenBreathMoteSwirl(void) {
 }
 
 /* func_801EF57C */
-MATCH void BMagic_RottenBreathMoteFly(void) {
+MATCH static void BMagic_RottenBreathMoteFly(void) {
     u8 timer;
     func_800AF2B4((BattleRange*)&g_BattleEffects[g_BattleEffectBattler->timer], 3);
     Battle_ProjectRange();
@@ -214,7 +216,7 @@ MATCH void BMagic_RottenBreathMoteFly(void) {
 }
 
 /* func_801EF614 */
-MATCH void BMagic_RottenBreathMoteEnd(void) {
+MATCH static void BMagic_RottenBreathMoteEnd(void) {
     Battle_ProjectRange();
     BMagic_RottenBreathMoteDraw();
     BATTLE_ACTIVE_WORK->param.tick -= 1;
@@ -227,7 +229,7 @@ MATCH void BMagic_RottenBreathMoteEnd(void) {
 
 /* Draws the effect glow as one textured quad around its screen point; the radius grows with the timer up to 0x40. */
 /* func_801EF6A0 */
-MATCH void BMagic_RottenBreathMoteDraw(void) {
+MATCH static void BMagic_RottenBreathMoteDraw(void) {
     POLY_GT4* prim;
     s16*      shade;
     s32       tpage;

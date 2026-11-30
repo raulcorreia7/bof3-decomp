@@ -48,7 +48,7 @@ MATCH bool Game_RequestRockKick(s32 walk_speed) {
     SELF(Actor)->param.unk_0B                   = result;
     SELF(Actor)->header.mode                    = FIELD_TASK_MODE_PERSONAL_ACTION;
     SELF(Actor)->header.step                    = 1;
-    SELF(Actor)->unk_03                         = 0;
+    SELF(Actor)->work[0]                        = 0;
     return true;
 }
 
@@ -74,7 +74,7 @@ MATCH void func_801B60DC(s32 actor_index) {
     s32 index;
 
     index = actor_index & BYTE_MASK;
-    if (g_Actors[index].unk_06 != 9) {
+    if (g_Actors[index].work[3] != 9) {
         g_Actors[index].interaction_flags |= ACTOR_INTERACTION_SCRIPT_PENDING;
         Actor_RequestRoute(SELF(Actor)->direction);
         ACTOR_CLEAR_STEP();

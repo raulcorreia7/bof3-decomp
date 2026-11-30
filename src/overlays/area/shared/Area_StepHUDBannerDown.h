@@ -13,12 +13,12 @@ MATCH void Area_StepHUDBannerDown(void) {
     origin_y       = work->screen_y + 0xA;
     work->screen_y = origin_y;
     if (origin_y >= 240) {
-        work->unk_03 = 0;
+        work->work[0] = 0;
     }
 
     if (D_801454F2 == 0 && g_GameStateIndex != GAME_REQUEST_MESSAGE && GAME_SCRIPT_ACTIVE() == 0) {
-        work         = SELF(Actor);
-        work->unk_03 = 1;
+        work          = SELF(Actor);
+        work->work[0] = 1;
     }
 
     Area_DrawHUDBanner(0x5C, SELF(Actor)->screen_y);

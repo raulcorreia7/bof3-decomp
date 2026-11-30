@@ -14,7 +14,5 @@ extern MagicModule  g_BMagicModule;
 #define BMAGIC_EFFECT_SLOTS       D_801EF724
 #define BMAGIC_EFFECT_COUNT       64
 #define BMAGIC_EFFECT_SPAWN_COUNT 32
-void func_801EF284(void);
-void func_801EF380(void);
 
 #endif

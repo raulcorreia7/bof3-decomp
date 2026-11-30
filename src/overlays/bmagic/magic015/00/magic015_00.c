@@ -11,7 +11,7 @@ MATCH void BMagic_ChargeUpdate(void) {
 #include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.h"
 
 /* func_801EED0C */
-MATCH void BMagic_ChargeInit(void) {
+MATCH static void BMagic_ChargeInit(void) {
     PartyMember* work;
     u32          index;
     PartyMember* owner;
@@ -55,7 +55,7 @@ MATCH void BMagic_ChargeInit(void) {
 #include "overlays/bmagic/shared/Effect_RestorePaletteAndReleaseActive.h"
 
 /* func_801EF150 */
-MATCH void BMagic_ChargeEnd(void) {
+MATCH static void BMagic_ChargeEnd(void) {
     EFFECT_RESTORE_PALETTE_AND_RELEASE_ACTIVE();
 }
 
@@ -70,7 +70,7 @@ MATCH void BMagic_RestTaskB(void) {
     SYS_DISPATCH_TASK(table.steps, 1, g_Self);
 }
 
-MATCH void func_801EF2B4(void) {
+MATCH static void func_801EF2B4(void) {
     PartyMember* work;
     u32          index;
     u8           i;
@@ -103,11 +103,11 @@ MATCH void func_801EF2B4(void) {
 }
 
 /* func_801EF594 */
-MATCH void BMagic_ChargeEnd_801EF594(void) {
+MATCH static void BMagic_ChargeEnd_801EF594(void) {
     EFFECT_RESTORE_PALETTE_AND_RELEASE_ACTIVE();
 }
 
-MATCH void Effect_StartPlaying_801EF610(void) {
+MATCH static void Effect_StartPlaying_801EF610(void) {
     u16* flags;
 
     BATTLE_RAISE_EFFECT_PLAYING();
@@ -121,7 +121,7 @@ MATCH void BMagic_FlyingKickUpdate(void) {
 }
 
 /* func_801EF6B0 */
-MATCH void BMagic_FlyingKickInit(void) {
+MATCH static void BMagic_FlyingKickInit(void) {
     PartyMember* work;
     u32          index;
 
@@ -150,7 +150,7 @@ MATCH void BMagic_FlyingKickInit(void) {
 }
 
 /* func_801EF93C */
-MATCH void BMagic_FlyingKickEnd(void) {
+MATCH static void BMagic_FlyingKickEnd(void) {
     if (SELF(PartyMember)->param.tick == 0) {
         func_800AFC54();
         BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
@@ -159,7 +159,7 @@ MATCH void BMagic_FlyingKickEnd(void) {
     }
 }
 
-MATCH void Effect_StartPlaying_801EF9B0(void) {
+MATCH static void Effect_StartPlaying_801EF9B0(void) {
     u16* flags;
 
     BATTLE_RAISE_EFFECT_PLAYING();
@@ -180,7 +180,7 @@ MATCH void BMagic_ChargeLeadUpdate(void) {
 }
 
 /* func_801EFAE4 */
-MATCH void BMagic_ChargeLeadStart(void) {
+MATCH static void BMagic_ChargeLeadStart(void) {
     if (g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) {
         SELF(PartyMember)->header.step += 1;
     } else {
@@ -194,14 +194,14 @@ MATCH void BMagic_ChargeLeadStart(void) {
 }
 
 /* func_801EFB90 */
-MATCH void BMagic_ChargeLeadWaitAnim(void) {
+MATCH static void BMagic_ChargeLeadWaitAnim(void) {
     if ((Script_AnimStepOnce() & BYTE_MASK) != 0u) {
         SELF(PartyMember)->header.step += 1u;
     }
 }
 
 /* func_801EFBD8 */
-MATCH void BMagic_ChargeLeadStrike(void) {
+MATCH static void BMagic_ChargeLeadStrike(void) {
     PartyMember** actor_cell;
     PartyMember*  record;
     PartyMember*  work;
@@ -227,7 +227,7 @@ MATCH void BMagic_ChargeLeadStrike(void) {
 }
 
 /* func_801EFCC4 */
-MATCH void BMagic_ChargeLeadReturn(void) {
+MATCH static void BMagic_ChargeLeadReturn(void) {
     PartyMember* work;
     s32          dz;
     u8           timer;
@@ -246,7 +246,7 @@ MATCH void BMagic_ChargeLeadReturn(void) {
 }
 
 /* func_801EFD7C */
-MATCH void BMagic_ChargeLeadWaitTrail(void) {
+MATCH static void BMagic_ChargeLeadWaitTrail(void) {
     if (g_BattleEffectBattler->param.tick == 1) {
         SELF(PartyMember)->scale.x = COORD_ONE;
         SELF(PartyMember)->scale.y = COORD_ONE;
@@ -257,7 +257,7 @@ MATCH void BMagic_ChargeLeadWaitTrail(void) {
 }
 
 /* func_801EFDE8 */
-MATCH void BMagic_ChargeLeadStretch(void) {
+MATCH static void BMagic_ChargeLeadStretch(void) {
     u8 timer;
 
     timer = SELF(PartyMember)->unk_09 - 1;
@@ -275,7 +275,7 @@ MATCH void BMagic_ChargeLeadStretch(void) {
 }
 
 /* func_801EFE84 */
-MATCH void BMagic_ChargeLeadRestore(void) {
+MATCH static void BMagic_ChargeLeadRestore(void) {
     PartyMember* work = SELF(PartyMember);
     u8           timer;
 
@@ -290,7 +290,7 @@ MATCH void BMagic_ChargeLeadRestore(void) {
 }
 
 /* func_801EFEFC */
-MATCH void Effect_End(void) {
+MATCH static void Effect_End(void) {
     Effect_Reset();
 }
 
@@ -306,7 +306,7 @@ MATCH void BMagic_ChargeTrailUpdate(void) {
 }
 
 /* func_801EFFC0 */
-MATCH void BMagic_ChargeTrailStart(void) {
+MATCH static void BMagic_ChargeTrailStart(void) {
     u8 timer;
 
     timer                     = SELF(PartyMember)->unk_09 - 1;
@@ -331,14 +331,14 @@ MATCH void BMagic_ChargeTrailStart(void) {
 }
 
 /* func_801F014C */
-MATCH void BMagic_ChargeTrailWaitAnim(void) {
+MATCH static void BMagic_ChargeTrailWaitAnim(void) {
     if ((Script_AnimStepOnce() & BYTE_MASK) != 0u) {
         SELF(PartyMember)->header.step += 1u;
     }
 }
 
 /* func_801F0194 */
-MATCH void BMagic_ChargeTrailApproach(void) {
+MATCH static void BMagic_ChargeTrailApproach(void) {
     PartyMember** selected;
     PartyMember*  work;
 
@@ -355,7 +355,7 @@ MATCH void BMagic_ChargeTrailApproach(void) {
 }
 
 /* func_801F0248 */
-MATCH void BMagic_ChargeTrailReturn(void) {
+MATCH static void BMagic_ChargeTrailReturn(void) {
     u8 timer;
 
     SELF(PartyMember)->pos.x.fixed += FIXED_MUL(rsin(SELF(PartyMember)->unk_0C), 0x2000);
@@ -371,7 +371,11 @@ MATCH void BMagic_ChargeTrailReturn(void) {
 
 #include "overlays/bmagic/shared/Effect_TickDownAndClear.h"
 
-MATCH void func_801F0334(void) {
+static void BMagic_PushGroundMatrix(void);
+static void BMagic_PushTargetMatrix(void);
+static void BMagic_DrawShadow(void);
+
+MATCH static void func_801F0334(void) {
     Callback handlers[7];
 
     __builtin_memcpy(handlers, D_801EEC68, sizeof(handlers));
@@ -390,7 +394,7 @@ MATCH void func_801F0334(void) {
     }
 }
 
-MATCH void func_801F045C(void) {
+MATCH static void func_801F045C(void) {
     PartyMember* task;
     s8           tint;
     u8           timer;
@@ -420,7 +424,7 @@ MATCH void func_801F045C(void) {
     }
 }
 
-MATCH void func_801F0570(void) {
+MATCH static void func_801F0570(void) {
     PartyMember** selected;
     PartyMember*  work;
     s32           dz;
@@ -445,7 +449,7 @@ MATCH void func_801F0570(void) {
     }
 }
 
-MATCH void func_801F0654(void) {
+MATCH static void func_801F0654(void) {
     PartyMember* task;
     s8           tint;
     u8           timer;
@@ -472,7 +476,7 @@ MATCH void func_801F0654(void) {
     }
 }
 
-MATCH void func_801F0770(void) {
+MATCH static void func_801F0770(void) {
     PartyMember* work;
     PartyMember* member;
     PartyMember* flag;
@@ -502,7 +506,7 @@ MATCH void func_801F0770(void) {
     }
 }
 
-MATCH void func_801F0864(void) {
+MATCH static void func_801F0864(void) {
     s32 speed;
 
     if (SELF(PartyMember)->param.tick != 0) {
@@ -541,7 +545,7 @@ MATCH void func_801F0864(void) {
 }
 
 /* func_801F0A94 */
-MATCH void BMagic_FlyingKickImageRejoin_801F0A94(void) {
+MATCH static void BMagic_FlyingKickImageRejoin_801F0A94(void) {
     s8 tint;
 
     EFFECT_APPEAR_AT_BATTLER();
@@ -549,12 +553,12 @@ MATCH void BMagic_FlyingKickImageRejoin_801F0A94(void) {
 
 #include "overlays/bmagic/shared/Effect_RampTintAndFinish.h"
 
-MATCH void func_801F0B8C(void) {
+MATCH static void func_801F0B8C(void) {
     EFFECT_RAMP_TINT_AND_FINISH();
 }
 
 /* func_801F0C30 */
-MATCH void BMagic_FlyingKickImageUpdate(void) {
+MATCH static void BMagic_FlyingKickImageUpdate(void) {
     Callback handlers[7];
 
     __builtin_memcpy(handlers, g_BMagicFlyingKickImageStepRoutines, sizeof(handlers));
@@ -574,7 +578,7 @@ MATCH void BMagic_FlyingKickImageUpdate(void) {
 }
 
 /* func_801F0D48 */
-MATCH void BMagic_FlyingKickImageStart(void) {
+MATCH static void BMagic_FlyingKickImageStart(void) {
     SELF(PartyMember)->unk_14 = 0x80;
     SELF(PartyMember)->unk_20 = -0x10;
     SELF(PartyMember)->unk_27 = BATTLE_ACTIVE_WORK->unk_27;
@@ -584,7 +588,7 @@ MATCH void BMagic_FlyingKickImageStart(void) {
 }
 
 /* func_801F0DB4 */
-MATCH void BMagic_FlyingKickImageRise(void) {
+MATCH static void BMagic_FlyingKickImageRise(void) {
     PartyMember* work;
     s32          dz;
     u8           timer;
@@ -602,7 +606,7 @@ MATCH void BMagic_FlyingKickImageRise(void) {
 }
 
 /* func_801F0E54 */
-MATCH void BMagic_FlyingKickImageStrike(void) {
+MATCH static void BMagic_FlyingKickImageStrike(void) {
     PartyMember** selected;
     u8            count;
 
@@ -625,7 +629,7 @@ MATCH void BMagic_FlyingKickImageStrike(void) {
 }
 
 /* func_801F0F2C */
-MATCH void BMagic_FlyingKickImageFall(void) {
+MATCH static void BMagic_FlyingKickImageFall(void) {
     s32 speed;
     u8  timer;
 
@@ -654,14 +658,14 @@ MATCH void BMagic_FlyingKickImageFall(void) {
 }
 
 /* func_801F1088 */
-MATCH void BMagic_FlyingKickImageRejoin(void) {
+MATCH static void BMagic_FlyingKickImageRejoin(void) {
     s8 tint;
 
     EFFECT_APPEAR_AT_BATTLER();
 }
 
 /* func_801F1180 */
-MATCH void BMagic_FlyingKickImageFade(void) {
+MATCH static void BMagic_FlyingKickImageFade(void) {
     SELF(PartyMember)->unk_5D += 0x10;
     SELF(PartyMember)->unk_5E += 0x10;
     SELF(PartyMember)->unk_5F += 0x10;
@@ -672,12 +676,12 @@ MATCH void BMagic_FlyingKickImageFade(void) {
 }
 
 /* func_801F1230 */
-MATCH void Effect_End_801F1230(void) {
+MATCH static void Effect_End_801F1230(void) {
     Effect_Reset();
 }
 
 /* func_801F1250 */
-MATCH void BMagic_PushGroundMatrix(void) {
+MATCH static void BMagic_PushGroundMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
@@ -697,7 +701,7 @@ MATCH void BMagic_PushGroundMatrix(void) {
 }
 
 /* func_801F131C */
-MATCH void BMagic_PushTargetMatrix(void) {
+MATCH static void BMagic_PushTargetMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
@@ -711,7 +715,7 @@ MATCH void BMagic_PushTargetMatrix(void) {
 }
 
 /* func_801F13D4 */
-MATCH void BMagic_DrawShadow(void) {
+MATCH static void BMagic_DrawShadow(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;

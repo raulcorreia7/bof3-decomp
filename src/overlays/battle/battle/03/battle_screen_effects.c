@@ -5,7 +5,7 @@
 MATCH void Battle_UpdateScreenFlash(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BattleScreenFlashStepRoutines;
+    handlers = g_BattleScreenFlashStepHandlers;
     handlers.steps[((u8*)(D_801EC2E0))[1]]();
 }
 
@@ -126,7 +126,7 @@ MATCH void Battle_PlayPoseActor(void) {
 MATCH void Battle_UpdateScreenFade(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BattleScreenFadeStepRoutines;
+    handlers = g_BattleScreenFadeStepHandlers;
     handlers.steps[((u8*)(D_801EC2E0))[1]]();
 }
 
@@ -176,7 +176,7 @@ MATCH void Battle_HoldScreenFade(void) {
 MATCH void Battle_DispatchScreenEffectMode(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BattleScreenEffectModeStepRoutines;
+    handlers = g_BattleScreenEffectModeStepHandlers;
     handlers.steps[SELF(PartyMember)->header.mode]();
     if (ACTOR_IN_USE(*SELF(PartyMember))) {
         Area_AddActor();

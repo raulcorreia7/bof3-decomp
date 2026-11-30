@@ -47,7 +47,7 @@ MATCH void Area_QueueActors(void) {
         SELF_SET(entity);
 
         if (ACTOR_IN_USE(*entity)) {
-            if (entity->unk_06 != 9) {
+            if (entity->work[3] != 9) {
                 if (entity->active_flags & 0x10) {
                     entity->draw_layer = 4;
                 } else {
@@ -63,7 +63,7 @@ MATCH void Area_QueueActors(void) {
                     Actor* scratch;
                     s32    type;
                     scratch = SELF(Actor);
-                    type    = scratch->unk_06;
+                    type    = scratch->work[3];
                     if (type == 10) {
                         index += 1;
                         Actor_ProjectForDraw();
@@ -94,7 +94,7 @@ MATCH void Area_QueueBattleActors(void) {
     do {
         entity = (Actor*)((u8*)g_Actors + ((index & BYTE_MASK) * ACTOR_SIZE));
         SELF_SET(entity);
-        type = entity->unk_06;
+        type = entity->work[3];
 
         if (type >= 8 || type == 7) {
             if (ACTOR_IN_USE(*entity)) {

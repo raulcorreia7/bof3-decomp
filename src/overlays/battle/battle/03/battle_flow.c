@@ -31,9 +31,9 @@ MATCH void Battle_Update(void) {
 
 /* func_801D112C */
 MATCH void Battle_DispatchMode(void) {
-    BattleModeRoutines handlers;
+    BattleModeHandlers handlers;
 
-    handlers = g_BattleModeRoutines;
+    handlers = g_BattleModeHandlers;
     if (BATTLE_IS_SCRIPTED()) {
         if (g_Battle.phase.mode != BATTLE_MODE_ENTRANCE) {
             g_Battle.boss_event_hook(BOSS_EVENT_TICK);
@@ -166,7 +166,7 @@ MATCH void Battle_Reset(void) {
  */
 /* func_801D17C4 */
 MATCH void Battle_DispatchEntrance(void) {
-    BattleEntranceStepRoutines handlers;
+    BattleEntranceStepHandlers handlers;
 
     handlers = g_BattleEntrances;
     handlers.steps[g_Battle.phase.sub_step]();

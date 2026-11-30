@@ -35,9 +35,5 @@ extern u8          g_BMagicBoneDanceShakeFrames[];
 extern MagicModule g_BMagicModule;
 
 /* The shake phase routines BMagic_BoneDanceShakeRun runs on byte 0x03. */
-/* func_801EF7A0 */
-void BMagic_BoneDanceShakeDown(void);
-/* func_801EF7E0 */
-void BMagic_BoneDanceShakeUp(void);
 
 #endif

@@ -6,12 +6,12 @@ MATCH void Battle_DispatchVictoryStep(void) {
     /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
     u32 index;
 
-    SYS_DISPATCH_INDEX(g_BattleVictoryStepRoutines, index);
+    SYS_DISPATCH_INDEX(g_BattleVictoryStepHandlers, index);
 }
 
 /* func_801EEC94 */
 MATCH void Battle_DispatchVictoryExp(void) {
-    g_BattleVictoryExpStepRoutines[g_Battle.ui_mode]();
+    g_BattleVictoryExpStepHandlers[g_Battle.ui_mode]();
 }
 
 /* func_801EECD0 */
@@ -102,7 +102,7 @@ MATCH void Battle_WaitVictoryLoad(void) {
 
 /* func_801EF018 */
 MATCH void Battle_DispatchVictoryLevelUp(void) {
-    g_BattleVictoryLevelUpStepRoutines[g_Battle.ui_mode]();
+    g_BattleVictoryLevelUpStepHandlers[g_Battle.ui_mode]();
 }
 
 /* Steps g_Battle.selection over the party members, asking Battle_GetLevelUpGain about each member's id. On
@@ -180,7 +180,7 @@ MATCH void Battle_OpenLevelUpPanel(void) {
 
 /* func_801EF30C */
 MATCH void Battle_DispatchVictoryRewards(void) {
-    g_BattleVictoryRewardsStepRoutines[g_Battle.ui_mode]();
+    g_BattleVictoryRewardsStepHandlers[g_Battle.ui_mode]();
 }
 
 /* Ends the battle on the victory screen: applies each member's level-ups, pays out the reward zenny

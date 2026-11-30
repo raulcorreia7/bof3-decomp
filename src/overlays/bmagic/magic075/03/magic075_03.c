@@ -4,7 +4,7 @@
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
 /* func_801EEC70 */
-MATCH void BMagic_PurifyStart(void) {
+MATCH static void BMagic_PurifyStart(void) {
     PartyMember* actor;
     PartyMember* work;
     u32          slot;
@@ -39,7 +39,7 @@ MATCH void BMagic_PurifyStart(void) {
 }
 
 /* func_801EEDE0 */
-MATCH void BMagic_PurifyGlow(void) {
+MATCH static void BMagic_PurifyGlow(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r = SELF(PartyMember)->param.tick * 2;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g = SELF(PartyMember)->param.tick * 2;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b = SELF(PartyMember)->param.tick * 2;
@@ -48,7 +48,7 @@ MATCH void BMagic_PurifyGlow(void) {
     }
 }
 
-MATCH void func_801EEEB0(void) {
+MATCH static void func_801EEEB0(void) {
     u16* flags;
 
     g_PaletteFades[SELF(PartyMember)->timer].offset.r -= 2;
@@ -67,7 +67,7 @@ MATCH void func_801EEEB0(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF038 */
-MATCH void BMagic_PurifyMoteTask(void) {
+MATCH static void BMagic_PurifyMoteTask(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(D_801EF7A0 + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -77,7 +77,7 @@ MATCH void BMagic_PurifyMoteTask(void) {
 }
 
 /* func_801EF0D0 */
-MATCH void BMagic_PurifyMotePlace(void) {
+MATCH static void BMagic_PurifyMotePlace(void) {
     s32          angle;
     s32*         angle_cell;
     u8           count;
@@ -111,7 +111,7 @@ MATCH void BMagic_PurifyMotePlace(void) {
     }
 }
 
-MATCH void func_801EF2A8(void) {
+MATCH static void func_801EF2A8(void) {
     PartyMember* work;
 
     if (Script_AnimStepOnce() != 0u) {
@@ -121,7 +121,7 @@ MATCH void func_801EF2A8(void) {
     }
 }
 
-MATCH void func_801EF2F4(s32 radius) {
+MATCH static void func_801EF2F4(s32 radius) {
     POLY_G3* prim;
     s32      i;
     s32      tpage;
@@ -144,7 +144,7 @@ MATCH void func_801EF2F4(s32 radius) {
     }
 }
 
-MATCH void func_801EF500(s32 outer, s32 inner) {
+MATCH static void func_801EF500(s32 outer, s32 inner) {
     POLY_G4* prim;
     s32      i;
     s32      tpage;

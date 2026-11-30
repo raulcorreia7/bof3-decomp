@@ -28,7 +28,7 @@ MATCH void func_801F363C(void) {
 
 /* func_801F36E4 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
 }
 
 MATCH void func_801F3728(void) {
@@ -44,7 +44,7 @@ MATCH void func_801F3728(void) {
     SELF(Actor)->tint.bytes.flags = flag;
     work                          = SELF(Actor);
     value                         = work->pos.x.fixed;
-    work->unk_04                  = flag;
+    work->work[1]                 = flag;
     counter                       = &g_Game.current->u.field.unk_122;
     value += work->vel.x;
     work->pos.x.fixed = value;
@@ -62,12 +62,12 @@ MATCH void func_801F378C(void) {
         slot->pos.x.fixed += slot->vel.x;
         return;
     }
-    SELF(Actor)->unk_04 = 0;
+    SELF(Actor)->work[1] = 0;
 }
 
 /* func_801F3800 */
 MATCH void Area_RunSubStep_801F3800(void) {
-    SYS_DISPATCH_BYTE(D_801F4908, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(D_801F4908, SELF(Actor)->work[1]);
 }
 
 MATCH void func_801F3844(void) {
@@ -91,7 +91,7 @@ MATCH void func_801F3844(void) {
     value                         = 0x2000;
     work->vel.x                   = value;
     value                         = work->pos.x.fixed;
-    work->unk_04                  = 1;
+    work->work[1]                 = 1;
     base                          = g_CurrentActor;
     work->pos.x.fixed             = value + 0x2000;
     base->unk_7E -= 2;
@@ -119,7 +119,7 @@ MATCH void func_801F3920(void) {
         slot->tint.steps.delta.b      = 0;
         slot->tint.steps.delta.g      = 0;
         slot->tint.steps.delta.r      = 0;
-        SELF(Actor)->unk_04           = 0;
+        SELF(Actor)->work[1]          = 0;
         g_CurrentActor->unk_78        = 2;
     } else {
         work->pos.x.fixed += work->vel.x;

@@ -1,6 +1,9 @@
 /* magic129: one source file; the bytes show no boundary inside this image. */
 #include "magic129_03.h"
 
+static void BMagic_DispatchEffectModeAt5(void);
+static void func_801F030C(void);
+
 /* func_801EEC10 */
 MATCH void BMagic_HolocaustTask(void) {
     StepHandlers3 handlers = g_BMagicHolocaustStepRoutines;
@@ -14,7 +17,7 @@ MATCH void BMagic_HolocaustTask(void) {
 }
 
 /* func_801EED18 */
-MATCH void BMagic_HolocaustStart(void) {
+MATCH static void BMagic_HolocaustStart(void) {
     u16          i;
     u8           slot;
     u32          member;
@@ -52,7 +55,7 @@ MATCH void BMagic_HolocaustStart(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EEFC4(void) {
+MATCH static void func_801EEFC4(void) {
     SYS_DISPATCH_BYTE(D_801F05B8, SELF(PartyMember)->header.step);
     SELF(PartyMember)->param.tick += 1;
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -61,7 +64,7 @@ MATCH void func_801EEFC4(void) {
 }
 
 /* func_801EF058 */
-MATCH void BMagic_HolocaustBeamAim(void) {
+MATCH static void BMagic_HolocaustBeamAim(void) {
     u8 count;
 
     count                     = SELF(PartyMember)->unk_09 - 1;
@@ -101,7 +104,7 @@ MATCH void BMagic_HolocaustBeamAim(void) {
 
 #include "overlays/bmagic/shared/Effect_CountUpTimerByTwoAndStep.h"
 
-MATCH void func_801EF3DC(void) {
+MATCH static void func_801EF3DC(void) {
     PartyMember* battler;
     u8           slot;
     u8           timer;
@@ -122,7 +125,7 @@ MATCH void func_801EF3DC(void) {
     }
 }
 
-MATCH void func_801EF4F0(void) {
+MATCH static void func_801EF4F0(void) {
     PartyMember* work;
     s8           timer;
 
@@ -137,7 +140,7 @@ MATCH void func_801EF4F0(void) {
 }
 
 /* Draws the magic129 whip. */
-MATCH void func_801EF54C(void) {
+MATCH static void func_801EF54C(void) {
     POLY_G4* prim;
     s32      tpage;
     u8       grey;
@@ -279,11 +282,11 @@ MATCH void func_801EF54C(void) {
 }
 
 /* func_801EFF40 */
-MATCH void BMagic_DispatchEffectModeAt5(void) {
+MATCH static void BMagic_DispatchEffectModeAt5(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 5), 1, g_Self);
 }
 
-MATCH void func_801EFF84(void) {
+MATCH static void func_801EFF84(void) {
     s32 tpage;
 
     SYS_DISPATCH_BYTE((g_BMagicEffectModeRoutines + 6), SELF(PartyMember)->header.step);
@@ -299,7 +302,7 @@ MATCH void func_801EFF84(void) {
     }
 }
 
-MATCH void func_801F00D4(void) {
+MATCH static void func_801F00D4(void) {
     s32 value;
     s32 value2;
     u8  value3;
@@ -323,7 +326,7 @@ MATCH void func_801F00D4(void) {
     }
 }
 
-MATCH void func_801F023C(void) {
+MATCH static void func_801F023C(void) {
     PartyMember* work  = SELF(PartyMember);
     u8           timer = work->unk_09 - 1;
     s32          value = work->unk_14 + work->unk_20;
@@ -335,7 +338,7 @@ MATCH void func_801F023C(void) {
     }
 }
 
-MATCH void func_801F029C(void) {
+MATCH static void func_801F029C(void) {
     PartyMember* work  = SELF(PartyMember);
     u8           timer = work->timer - 1;
     s32          value = work->unk_14 + work->unk_20;
@@ -348,7 +351,7 @@ MATCH void func_801F029C(void) {
     }
 }
 
-MATCH void func_801F030C(void) {
+MATCH static void func_801F030C(void) {
     POLY_G3* prim;
     SVECTOR* edge;
     s32      radius;

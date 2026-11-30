@@ -2,7 +2,7 @@
 #include "magic053_03.h"
 
 /* func_801EFE1C */
-MATCH void BMagic_CombustionSparkPlace(void) {
+MATCH static void BMagic_CombustionSparkPlace(void) {
     s32  r;
     s32  direction;
     s16* angle = &D_1F800004;
@@ -19,7 +19,7 @@ MATCH void BMagic_CombustionSparkPlace(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EFF24(void) {
+MATCH static void func_801EFF24(void) {
     PartyMember* task;
     s16*         angle_cell;
     s32          direction;

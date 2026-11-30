@@ -3,7 +3,9 @@
 
 #include "overlays/bmagic/shared/func_801EEC18.h"
 
-MATCH void func_801EEC88(void) {
+static void BMagic_ForetellDrawTiles(void);
+
+MATCH static void func_801EEC88(void) {
     u32          slot;
     PartyMember* task;
 
@@ -20,7 +22,7 @@ MATCH void func_801EEC88(void) {
 }
 
 /* func_801EED50 */
-MATCH void BMagic_ForetellRead(void) {
+MATCH static void BMagic_ForetellRead(void) {
     s32 i;
     s32 percent;
     s32 adjust;
@@ -206,7 +208,7 @@ MATCH void BMagic_ForetellRead(void) {
     }
 }
 
-MATCH void func_801EF44C(void) {
+MATCH static void func_801EF44C(void) {
     u8 timer;
 
     timer                    = SELF(PartyMember)->timer - 1;
@@ -218,14 +220,14 @@ MATCH void func_801EF44C(void) {
 }
 
 /* func_801EF4A8 */
-MATCH void BMagic_ForetellShow(void) {
+MATCH static void BMagic_ForetellShow(void) {
     BMagic_ForetellDrawTiles();
     if (g_PadStates[0].pressed != 0) {
         SELF(PartyMember)->header.mode = 4;
     }
 }
 
-MATCH void func_801EF4EC(void) {
+MATCH static void func_801EF4EC(void) {
     s8 val;
 
     if (D_801EC2E4 == 0) {
@@ -241,7 +243,7 @@ MATCH void func_801EF4EC(void) {
 }
 
 /* func_801EF55C */
-MATCH void BMagic_ForetellDrawTiles(void) {
+MATCH static void BMagic_ForetellDrawTiles(void) {
     TILE* prim;
     s32   tpage;
     s32   i;
@@ -276,12 +278,12 @@ MATCH void BMagic_ForetellDrawTiles(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 /* func_801EF780 */
-MATCH void BMagic_DispatchEffectStepAt1(void) {
+MATCH static void BMagic_DispatchEffectStepAt1(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines + 1, 2, g_Self);
 }
 
 /* func_801EF7C4 */
-MATCH void BMagic_ForetellOrbStart(void) {
+MATCH static void BMagic_ForetellOrbStart(void) {
     SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
@@ -294,7 +296,7 @@ MATCH void BMagic_ForetellOrbStart(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF884(void) {
+MATCH static void func_801EF884(void) {
     u8 count;
 
     BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_ForetellOrbDraw);
@@ -307,7 +309,7 @@ MATCH void func_801EF884(void) {
 }
 
 /* func_801EF908 */
-MATCH void BMagic_ForetellOrbCount(void) {
+MATCH static void BMagic_ForetellOrbCount(void) {
     if (--SELF(PartyMember)->unk_09 == 0) {
         SELF(PartyMember)->unk_09 = 0xF;
         if (--SELF(PartyMember)->timer != 0) {
@@ -321,7 +323,7 @@ MATCH void BMagic_ForetellOrbCount(void) {
     }
 }
 
-MATCH void func_801EF9D0(void) {
+MATCH static void func_801EF9D0(void) {
     u8 timer;
 
     BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_ForetellOrbDraw);
@@ -334,7 +336,7 @@ MATCH void func_801EF9D0(void) {
 }
 
 /* func_801EFA48 */
-MATCH void BMagic_ForetellOrbDraw(void) {
+MATCH static void BMagic_ForetellOrbDraw(void) {
     POLY_FT4* prim;
     s32       tpage;
 

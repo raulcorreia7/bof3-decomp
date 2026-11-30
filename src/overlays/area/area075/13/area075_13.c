@@ -10,7 +10,7 @@ MATCH s32 func_801F2CE4(void) {
     D_801F58CE[SELF(Actor)->param.unk_0B] = SELF(SpawnedActor) - g_SpawnedActors;
     SELF(Actor)->unk_0A                   = 0x80;
     SELF(Actor)->vel.x                    = 0;
-    SELF(Actor)->unk_06                   = 0x1E;
+    SELF(Actor)->work[3]                  = 0x1E;
     SELF(Actor)->tint.steps.delta.r       = -0x80;
     SELF(Actor)->header.mode += 1;
 }
@@ -18,7 +18,7 @@ MATCH s32 func_801F2CE4(void) {
 MATCH void func_801F2D88(void) {
     SELF(Actor)->unk_0A = SELF(Actor)->unk_0A + SELF(Actor)->vel.x;
     SELF(Actor)->vel.x  = 0;
-    func_801F2E64(SELF(Actor)->unk_06, 0);
+    func_801F2E64(SELF(Actor)->work[3], 0);
 }
 
 MATCH void func_801F2DD8(void) {
@@ -31,9 +31,9 @@ MATCH void func_801F2DD8(void) {
         Actor_Clear();
     }
     if (!(SELF(Actor)->tint.bytes.rgb.r & 0x1F)) {
-        SELF(Actor)->unk_06 += 1;
+        SELF(Actor)->work[3] += 1;
     }
-    func_801F2E64(SELF(Actor)->unk_06, 1);
+    func_801F2E64(SELF(Actor)->work[3], 1);
 }
 
 /* The target cell's projected quad and the texture window it is cut from. */
@@ -158,13 +158,13 @@ MATCH void func_801F32FC(void) {
 
 /* func_801F33D0 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
 }
 
 MATCH void func_801F3414(void) {
-    SELF(Actor)->vel.z  = D_801F5810[SELF(Actor)->param.unk_0B];
-    SELF(Actor)->unk_2B = 3;
-    SELF(Actor)->unk_04 = 1;
+    SELF(Actor)->vel.z   = D_801F5810[SELF(Actor)->param.unk_0B];
+    SELF(Actor)->unk_2B  = 3;
+    SELF(Actor)->work[1] = 1;
     g_ScriptState->cursor -= 2;
 }
 
@@ -197,13 +197,13 @@ MATCH void func_801F3530(void) {
 
 /* func_801F35F4 */
 MATCH void Area_RunSubStep_801F35F4(void) {
-    SYS_DISPATCH_BYTE(D_801F5818, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(D_801F5818, SELF(Actor)->work[1]);
 }
 
 MATCH void func_801F3638(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 0));
     g_ScriptState->cursor -= 2;
-    SELF(Actor)->unk_04 = 1;
+    SELF(Actor)->work[1] = 1;
 }
 
 MATCH void func_801F3680(void) {
@@ -211,7 +211,7 @@ MATCH void func_801F3680(void) {
         SELF(Actor)->pos.y.fixed = g_AreaScrollTargetY;
         g_ScriptState->cursor -= 2;
     } else {
-        SELF(Actor)->unk_04 = 0;
+        SELF(Actor)->work[1] = 0;
     }
 }
 

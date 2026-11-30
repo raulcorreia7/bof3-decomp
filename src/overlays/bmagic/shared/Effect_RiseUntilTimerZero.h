@@ -1,5 +1,5 @@
 /* Raises the effect and clears the actor when the counter ends; verify every image after a change. */
-MATCH void Effect_RiseUntilTimerZero(void) {
+MATCH static void Effect_RiseUntilTimerZero(void) {
     PartyMember* work = SELF(PartyMember);
     u8           timer;
 

@@ -24,9 +24,13 @@ A deliberate removal passes with a commit message line between the merge base an
 
     Kept-Removed: <name> <reason>
 
-A dead declaration, one that only the file defining it names, goes with a line that states why:
+A dead declaration goes with a line that states why:
 
     Removed: <name> <reason>
+
+Dead is a typedef, record or other declaration that only the file defining it names, or a `#define`
+with no use anywhere in the tree at the merge base other than its own `#define` lines, in however
+many headers it is defined. A name with any other use fails even with the line.
 
 A record folded into a role typedef (`struct X` replaced by `typedef Generic X;`) passes when the
 typedef's record keeps every named member and typed member of X. Where a member would degrade
@@ -52,7 +56,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from collections import defaultdict
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -409,6 +413,20 @@ def scan(tree: Path, paths: list[str]) -> Entities:
     return found
 
 
+def unused_defines(tree: Path) -> set[str]:
+    """The `#define` names whose every occurrence in the tree is a `#define` line of that name."""
+    seen: Counter[str] = Counter()
+    defining: Counter[str] = Counter()
+    for path in tree.glob("**/*.[ch]"):
+        if tracked(path.relative_to(tree).as_posix()):
+            text = mask(path.read_text(encoding="utf-8", errors="replace"))
+            seen.update(IDENT.findall(text))
+            defining.update(
+                m[1] for line in text.split("\n") if (m := DEFINE.match(line))
+            )
+    return {name for name, count in defining.items() if seen[name] == count}
+
+
 def read_tree(tree: Path) -> tuple[dict[str, set[str]], dict[str, str]]:
     """Per file, the identifiers it uses outside comments and strings; and every define."""
     uses: dict[str, set[str]] = {}
@@ -444,6 +462,7 @@ class Snapshot:
     defines: dict[str, str]
     names: dict[str, set[tuple[str, int]]]
     rows: dict[tuple[str, int], str]
+    unused: set[str] = field(default_factory=set)
     tokens: set[str] = field(init=False)
 
     def __post_init__(self) -> None:
@@ -547,14 +566,17 @@ def compare(
 ) -> list[str]:
     """Every loss or degradation from BEFORE to AFTER, one line each.
 
-    REMOVED names pass outright; DEAD names pass when only one file named them in BEFORE; FOLDS
+    REMOVED names pass outright; DEAD names pass when only one file named them in BEFORE or BEFORE
+    holds them as `#define`s that nothing uses (`unused`); FOLDS
     maps a record to the generic record its role typedef names, as a commit line states.
     """
     folds = folds or {}
     problems: list[str] = []
     old, new = before.entities, after.entities
     removed = set(removed) | {
-        n for n in dead if sum(n in used for used in before.uses.values()) <= 1
+        n
+        for n in dead
+        if n in before.unused or sum(n in used for used in before.uses.values()) <= 1
     }
 
     def gone(name: str) -> bool:
@@ -769,7 +791,10 @@ def main(argv: list[str]) -> int:
         if extra:
             merge(after_entities, scan(trees["after"], extra))
         before = Snapshot(
-            before_entities, *read_tree(trees["before"]), *addresses(base)
+            before_entities,
+            *read_tree(trees["before"]),
+            *addresses(base),
+            unused_defines(trees["before"]),
         )
         after = Snapshot(after_entities, after_uses, after_defines, *addresses(head))
     kept_removed, removed = removals(base, head)

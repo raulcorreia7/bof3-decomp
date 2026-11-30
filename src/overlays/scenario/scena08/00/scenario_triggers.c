@@ -60,9 +60,9 @@ MATCH static void Scene_Mode7Run(void) {
             break;
         case 15:
             if (g_ScriptVars[0] == 0) {
-                g_ScriptWorkRecord->unk_06 = 5;
-                g_ScriptWorkRecord->unk_18 = 1;
-                g_ScriptWorkRecord->unk_1C = 3;
+                g_ScriptWorkRecord->work[3] = 5;
+                g_ScriptWorkRecord->unk_18  = 1;
+                g_ScriptWorkRecord->unk_1C  = 3;
                 Game_ClearScriptActive();
                 g_ScenarioState.state_04 = 0;
                 g_ScenarioState.step     = 0;

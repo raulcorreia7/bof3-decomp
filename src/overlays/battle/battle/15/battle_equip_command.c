@@ -319,7 +319,7 @@ MATCH void Battle_RouteEquipItem(void) {
 
 /* func_80099F90 */
 MATCH void Battle_RunEquipItemMode(void) {
-    g_BattleEquipItemModeRoutines[g_Battle.ui_mode]();
+    g_BattleEquipItemModeHandlers[g_Battle.ui_mode]();
 }
 
 /* func_80099FCC */

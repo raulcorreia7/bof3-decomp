@@ -17,7 +17,6 @@ extern MagicModule   g_BMagicModule;
 #define BMAGIC_EFFECT_COUNT 64
 
 u8   func_801EF2E8(void);
-void func_801EF698(void);
 /* func_801EF8A8 */
 void BMagic_DispatchEffectModeAt6(void);
 

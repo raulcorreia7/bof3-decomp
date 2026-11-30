@@ -1,9 +1,11 @@
 /* magic213: one source file; the bytes show no boundary inside this image. */
 #include "magic213_03.h"
 
+static void func_801EED04(void);
+
 #include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.h"
 
-MATCH void func_801EED04(void) {
+MATCH static void func_801EED04(void) {
     PartyMember* work;
     u16*         dst;
     u16*         src;
@@ -58,7 +60,7 @@ MATCH void func_801EF004(void) {
     SYS_DISPATCH_TASK(D_801EF8A4, 2, g_Self);
 }
 
-MATCH void func_801EF048(void) {
+MATCH static void func_801EF048(void) {
     PartyMember* battler;
     PartyMember* work;
     u8           count;
@@ -97,7 +99,7 @@ MATCH void func_801EF048(void) {
     SELF(PartyMember)->timer = GFX_PaletteAllocFade(battler, 0, 0, 0, 1);
 }
 
-MATCH void func_801EF23C(void) {
+MATCH static void func_801EF23C(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r += 1;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g += 1;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b += 1;
@@ -106,7 +108,7 @@ MATCH void func_801EF23C(void) {
     }
 }
 
-MATCH void func_801EF348(void) {
+MATCH static void func_801EF348(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r -= 1;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g -= 1;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b -= 1;
@@ -123,7 +125,7 @@ MATCH void func_801EF4E0(void) {
     SYS_DISPATCH_TASK(D_801EF8B4, 1, g_Self);
 }
 
-MATCH void func_801EF524(void) {
+MATCH static void func_801EF524(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(D_801EF8B4 + 1, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
@@ -132,7 +134,7 @@ MATCH void func_801EF524(void) {
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
-MATCH void func_801EF5BC(void) {
+MATCH static void func_801EF5BC(void) {
     s32          angle;
     u8           count;
     PartyMember* work;
@@ -164,7 +166,7 @@ MATCH void func_801EF5BC(void) {
     }
 }
 
-MATCH void func_801EF7A0(void) {
+MATCH static void func_801EF7A0(void) {
     PartyMember* work;
 
     if (Script_AnimStepOnce() != 0u) {

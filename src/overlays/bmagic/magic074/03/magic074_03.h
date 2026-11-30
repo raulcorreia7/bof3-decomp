@@ -8,8 +8,6 @@
 extern StepHandlers6 D_801EEC04;
 extern BMagicEffect* D_801F20DC;
 
-/* func_801EED18 */
-void BMagic_VigorSpawn(void);
 /* func_801EF710 */
 void BMagic_DispatchEffectModeAt1(void);
 void func_801F0440(void);

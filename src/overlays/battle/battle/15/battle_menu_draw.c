@@ -21,7 +21,7 @@ MATCH void func_800B0118(void) {
 MATCH void Battle_RunChoicePanelMode(void) {
     ModeHandlers5 handlers;
 
-    handlers = g_BattleChoicePanelModeRoutines;
+    handlers = g_BattleChoicePanelModeHandlers;
     handlers.modes[g_UIPanelCurrent->mode]();
 }
 
@@ -29,7 +29,7 @@ MATCH void Battle_RunChoicePanelMode(void) {
 MATCH void Battle_RunApPanelStep(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BattleApPanelStepRoutines;
+    handlers = g_BattleApPanelStepHandlers;
     handlers.steps[g_UIPanelCurrent->state]();
 }
 
@@ -187,7 +187,7 @@ MATCH void Battle_DrawPanelFrame(s16 x, s16 y, u8 width, u8 height) {
 MATCH void Battle_RunChoiceBoxesStep(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BattleChoiceBoxesStepRoutines;
+    handlers = g_BattleChoiceBoxesStepHandlers;
     handlers.steps[g_UIPanelCurrent->state]();
 }
 
@@ -256,7 +256,7 @@ MATCH void Battle_DrawChoiceBoxes(s16 base_x, s16 base_y) {
 MATCH void Battle_RunGeneListStep(void) {
     StepHandlers5 handlers;
 
-    handlers = g_BattleGeneListStepRoutines;
+    handlers = g_BattleGeneListStepHandlers;
     handlers.steps[g_UIPanelCurrent->state]();
 }
 
@@ -376,7 +376,7 @@ MATCH void Battle_DrawGeneList(void) {
 MATCH void Battle_RunCommandListStep(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BattleCommandListStepRoutines;
+    handlers = g_BattleCommandListStepHandlers;
     handlers.steps[g_UIPanelCurrent->state]();
 }
 
@@ -414,7 +414,7 @@ MATCH void Battle_CommandListSlideOut(void) {
 MATCH void Battle_RunCommandGridStep(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BattleCommandGridStepRoutines;
+    handlers = g_BattleCommandGridStepHandlers;
     handlers.steps[g_UIPanelCurrent->state]();
 }
 
@@ -616,7 +616,7 @@ MATCH void Battle_DrawSelectionFrame(s16 x, s16 y, s32 width, s16 height, u8 col
 
 /* func_800B2088 */
 MATCH void Battle_RunPanelMode(void) {
-    g_BattlePanelModeRoutines[g_UIPanelCurrent->mode]();
+    g_BattlePanelModeHandlers[g_UIPanelCurrent->mode]();
 }
 
 /* func_800B20CC */
@@ -630,7 +630,7 @@ MATCH void UI_CursorDrawPanel(void) {
 
 /* func_800B2104 */
 MATCH void Battle_DrawInventoryPanel(void) {
-    g_BattleInventoryPanelStepRoutines[g_UIPanelCurrent->state]();
+    g_BattleInventoryPanelStepHandlers[g_UIPanelCurrent->state]();
     Menu_DrawInventoryWindow(g_UIPanelCurrent);
 }
 
@@ -677,7 +677,7 @@ MATCH void Battle_PanelSlideOutOption(void) {
 
 /* func_800B2258 */
 MATCH void Battle_RunAbilityListPanel(void) {
-    g_BattleAbilityListPanelStepRoutines[g_UIPanelCurrent->state]();
+    g_BattleAbilityListPanelStepHandlers[g_UIPanelCurrent->state]();
     func_800B2C90(g_UIPanelCurrent);
 }
 
@@ -704,7 +704,7 @@ MATCH void Battle_AbilityListPanelSlideIn(void) {
  */
 /* func_800B232C */
 MATCH void Battle_RunEquipComparePanel(void) {
-    g_BattleEquipComparePanelStepRoutines[BATTLE_PANEL_TASK->state]();
+    g_BattleEquipComparePanelStepHandlers[BATTLE_PANEL_TASK->state]();
     /* FAKE: retail reads g_CharSlot as u8[]. */
     Battle_DrawEquipCompareWindow(((u8*)g_CharSlot)[g_PartyBattleOrder[g_UIPanelCurrent->v.selection.member]], (u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy,
                                   g_UIPanelCurrent->item_table, BATTLE_PANEL_TASK->cursor, g_UIPanelCurrent);
@@ -736,7 +736,7 @@ MATCH void Battle_EquipComparePanelSlideIn(void) {
 
 /* func_800B2478 */
 MATCH void Battle_RunEquipChoicePanel(void) {
-    g_BattleEquipChoicePanelRoutines[g_UIPanelCurrent->state]();
+    g_BattleEquipChoicePanelHandlers[g_UIPanelCurrent->state]();
     Menu_DrawEquipChoiceWindow(g_UIPanelCurrent);
 }
 

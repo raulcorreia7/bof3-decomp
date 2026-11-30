@@ -6,13 +6,13 @@ jtbl_80096914 = { addr = 0x80096914, type = "Callback", source = "The switch tab
 jtbl_80096934 = { addr = 0x80096934, type = "Callback", source = "The switch table of Battle_ScaleEnemyStat: the jump targets of its jr dispatch." }
 jtbl_80096954 = { addr = 0x80096954, type = "Callback", source = "The switch table of func_8009CF80: the jump targets of its jr dispatch." }
 jtbl_80096974 = { addr = 0x80096974, type = "Callback", source = "The switch table of func_800A805C: the jump targets of its jr dispatch." }
-g_BattleCommandGridIconStepRoutines = { addr = 0x800969B8, source = "steps of the type 14 icon effect" }
-g_BattleChoicePanelModeRoutines = { addr = 0x800969E4, source = "modes of the choice panel: AP panel, choice boxes, gene list, command list, command grid" }
-g_BattleApPanelStepRoutines = { addr = 0x800969F8, source = "steps of the AP panel: open, slide in, slide out" }
-g_BattleChoiceBoxesStepRoutines = { addr = 0x80096A08, source = "steps of the choice boxes" }
-g_BattleGeneListStepRoutines = { addr = 0x80096A14, source = "steps of the gene list" }
-g_BattleCommandListStepRoutines = { addr = 0x80096A34, source = "steps of the command list" }
-g_BattleCommandGridStepRoutines = { addr = 0x80096A40, source = "steps of the command grid" }
+g_BattleCommandGridIconStepHandlers = { addr = 0x800969B8, source = "steps of the type 14 icon effect" }
+g_BattleChoicePanelModeHandlers = { addr = 0x800969E4, source = "modes of the choice panel: AP panel, choice boxes, gene list, command list, command grid" }
+g_BattleApPanelStepHandlers = { addr = 0x800969F8, source = "steps of the AP panel: open, slide in, slide out" }
+g_BattleChoiceBoxesStepHandlers = { addr = 0x80096A08, source = "steps of the choice boxes" }
+g_BattleGeneListStepHandlers = { addr = 0x80096A14, source = "steps of the gene list" }
+g_BattleCommandListStepHandlers = { addr = 0x80096A34, source = "steps of the command list" }
+g_BattleCommandGridStepHandlers = { addr = 0x80096A40, source = "steps of the command grid" }
 g_MenuInventoryCountFormat = { addr = 0x80096A4C, source = "the inventory panel's held count and capacity, two right-aligned numbers" }
 jtbl_80096A5C = { addr = 0x80096A5C, type = "Callback", source = "The switch table of Menu_DrawEquipChoiceWindow: the jump targets of its jr dispatch." }
 Battle_RunAttackCommand = { addr = 0x80096A74, type = "func", source = "Runs the Attack command: calls the step its ui_step selects. Entry 0 of the battle command sub-steps." }
@@ -37,13 +37,13 @@ Battle_SelectAbilityEnemyTarget = { addr = 0x80097844, type = "func", source = "
 Battle_SelectAbilityPartyTarget = { addr = 0x800979E4, type = "func", source = "Ability target pick among the party: the both-sides flag gates up/down, left/right move the target with SE 1." }
 Battle_ResetSelectionLatch = { addr = 0x80097C0C, type = "func", source = "the body stores into g_Battle.selection_latch" }
 Battle_SetPhaseStep = { addr = 0x80097CBC, type = "func", source = "the body stores into g_Battle.phase.step" }
-Battle_RunExamineCommandMode = { addr = 0x80097D1C, type = "func", source = "dispatches g_BattleExamineStepRoutines by ui_mode - 4; slot 5 of the command table" }
+Battle_RunExamineCommandMode = { addr = 0x80097D1C, type = "func", source = "dispatches g_BattleExamineStepHandlers by ui_mode - 4; slot 5 of the command table" }
 Battle_SetAbilityTargetSide = { addr = 0x80097D58, type = "func", source = "Sets the action target to the enemy or party side from the ability's opponent flag." }
 Battle_ToggleAbilityTargetSide = { addr = 0x80097DC0, type = "func", source = "Toggles the both-sides target bit on direction input when the ability allows it." }
 Battle_ReturnTrue_80097EB8 = { addr = 0x80097EB8, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_InitAbilityPanel = { addr = 0x80097EC0, type = "func", source = "Initializes the choice panel for an ability command from the message slot and the D_801454F4 entry." }
 Battle_OpenChoicePanel = { addr = 0x80097FE8, type = "func", source = "battle routine; role read from the body and its callers" }
-Battle_RunExamineCommand = { addr = 0x800980A8, type = "func", source = "Runs the Examine command: calls the step its ui_step selects. Entry 3 of g_BattleRunCommandStepRoutines between Item and Defend; the confirm sets BATTLE_COMMAND_EXAMINE and the start shows action name 2, the retail Examine." }
+Battle_RunExamineCommand = { addr = 0x800980A8, type = "func", source = "Runs the Examine command: calls the step its ui_step selects. Entry 3 of g_BattleRunCommandStepHandlers between Item and Defend; the confirm sets BATTLE_COMMAND_EXAMINE and the start shows action name 2, the retail Examine." }
 Battle_StartExamineTarget = { addr = 0x800980E4, type = "func", source = "Aims the Examine at the first enemy Battle_TargetNext gives, shows action name 2 (the retail Examine row of s_BattleActionNames), sets the selection latch and steps the party state." }
 Battle_SelectExamineEnemyTarget = { addr = 0x80098144, type = "func", source = "Examine target pick among the enemy slots: cancel returns to ui_step 3, confirm to 2, left and right move the target with SE 1." }
 Battle_ConfirmExamine = { addr = 0x80098254, type = "func", source = "Plays SE 4, sets the command to BATTLE_COMMAND_EXAMINE with the command-entered flag, counts the command and returns the battle to phase step 1." }
@@ -266,7 +266,7 @@ Battle_ChoicePanelOpen = { addr = 0x800A8360, type = "func", source = "sets the 
 Battle_UpdateMemberActEffect = { addr = 0x800A83F8, type = "func", source = "two-step effect: pose the active member, then wait for pending slots" }
 Battle_EffectActivateMember = { addr = 0x800A8450, type = "func", source = "puts the active party member in mode 6 step 4" }
 Battle_EffectWaitPending = { addr = 0x800A84FC, type = "func", source = "ends the effect once no slot is pending (D_801463C2 is 0)" }
-Battle_UpdateJumpAttack = { addr = 0x800A8540, type = "func", source = "type 15 battler effect; runs g_BattleJumpAttackStepRoutines" }
+Battle_UpdateJumpAttack = { addr = 0x800A8540, type = "func", source = "type 15 battler effect; runs g_BattleJumpAttackStepHandlers" }
 Battle_JumpAttackTakeOff = { addr = 0x800A85A8, type = "func", source = "step 0: raise target z, start the take-off animation" }
 Battle_JumpAttackWaitTakeOff = { addr = 0x800A8610, type = "func", source = "step 1: waits for the animation to end, starts the rise animation" }
 Battle_JumpAttackAscend = { addr = 0x800A8678, type = "func", source = "step 2: z rises to the peak, then picks the landing point beside the target" }
@@ -315,7 +315,7 @@ Battle_EndEffect_800AD9AC = { addr = 0x800AD9AC, type = "func", source = "Effect
 Battle_EndEffect_800ADCA4 = { addr = 0x800ADCA4, type = "func", source = "Effect_Reset only; byte twin of the named bmagic Effect_End routines" }
 Battle_CommandGridIconUpdate = { addr = 0x800ADE6C, type = "func", source = "step 1 of type 14: places the icon of one command slot on the grid cell and starts its animation" }
 Battle_EndEffect_800ADF9C = { addr = 0x800ADF9C, type = "func", source = "Effect_Reset only; byte twin of the named bmagic Effect_End routines" }
-Battle_RunActionEffect = { addr = 0x800ADFBC, type = "func", source = "mode 2 of g_BattleEffectModeRoutines; runs the action's handler once AP is paid" }
+Battle_RunActionEffect = { addr = 0x800ADFBC, type = "func", source = "mode 2 of g_BattleEffectModeHandlers; runs the action's handler once AP is paid" }
 Battle_UpdateDamageDelay = { addr = 0x800AE014, type = "func", source = "two-step effect: wait 60 frames then mark the target damaged" }
 Battle_DamageDelayStart = { addr = 0x800AE06C, type = "func", source = "sets the timer to 60 and advances the mode" }
 Battle_DamageDelayWait = { addr = 0x800AE09C, type = "func", source = "counts the timer down then marks the target damaged and ends" }
@@ -342,7 +342,7 @@ Battle_CopyPalette = { addr = 0x800AFC54, type = "func", source = "battle routin
 Battle_PlayActiveBattlerSE = { addr = 0x800AFC98, type = "func", source = "Plays the active battler's SEs: a party member's two effect SEs, or the enemy SE and selection voice." }
 Battle_CenterCamera = { addr = 0x800AFD9C, type = "func", source = "Centres the battle camera on the living battlers." }
 Battle_SelectStepRule = { addr = 0x800AFF98, type = "func", source = "existing proposal: selects a battle step rule for a player battler" }
-Battle_RunChoicePanelMode = { addr = 0x800B0180, type = "func", source = "dispatches g_BattleChoicePanelModeRoutines by the panel task mode" }
+Battle_RunChoicePanelMode = { addr = 0x800B0180, type = "func", source = "dispatches g_BattleChoicePanelModeHandlers by the panel task mode" }
 Battle_RunApPanelStep = { addr = 0x800B01F0, type = "func", source = "dispatches the AP panel steps by the panel state" }
 Battle_ApPanelOpen = { addr = 0x800B0250, type = "func", source = "sizes the panel and spawns an entry effect per occupied row" }
 Battle_ApPanelSlideIn = { addr = 0x800B0398, type = "func", source = "draws the AP panel and slides it to x 0x42" }
@@ -398,15 +398,15 @@ Menu_DrawPanelIcon = { addr = 0x800B326C, type = "func", source = "Draws one Men
 Battle_DrawEquipCompareWindow = { addr = 0x800B3324, type = "func", source = "battle routine; role read from the body and its callers" }
 Menu_DrawEquipChoiceWindow = { addr = 0x800B3AE8, type = "func", source = "Draws the equip list: gathers the inventory rows of the equipment slot's category (unk_09) that the party member can equip, armor only of the slot's type, into g_MenuEquipChoiceIds and g_MenuEquipChoiceCounts, then draws them with the category title, the choice count and the scroll bar." }
 Battle_DrawUseEquipBoxes = { addr = 0x800B4220, type = "func", source = "battle routine; role read from the body and its callers" }
-g_BattleAbilityCommandStepRoutines = { addr = 0x800B43D4, source = "table Battle_RunAbilityCommand dispatches by g_Battle.ui_step" }
-g_BattleExamineStepRoutines = { addr = 0x800B4418, source = "The Examine command's four step routines (start, pick enemy, confirm, cancel); Battle_RunExamineCommand and func_80097D1C index it." }
-g_BattleItemCommandStepRoutines = { addr = 0x800B4428, source = "table Battle_RunItemCommand dispatches by g_Battle.ui_step" }
-g_BattleItemTargetModeRoutines = { addr = 0x800B4458, source = "table Battle_RunItemTargetMode dispatches by g_Battle.ui_mode" }
-g_BattleItemTargetSideModeRoutines = { addr = 0x800B446C, source = "table Battle_RunItemTargetSideMode dispatches by g_Battle.ui_mode" }
-g_BattleEquipChoiceModeRoutines = { addr = 0x800B447C, source = "table Battle_RunEquipChoiceMode dispatches by g_Battle.ui_mode" }
-g_BattleEquipItemModeRoutines = { addr = 0x800B448C, source = "table Battle_RunEquipItemMode dispatches by g_Battle.ui_mode" }
+g_BattleAbilityCommandStepHandlers = { addr = 0x800B43D4, source = "table Battle_RunAbilityCommand dispatches by g_Battle.ui_step" }
+g_BattleExamineStepHandlers = { addr = 0x800B4418, source = "The Examine command's four step routines (start, pick enemy, confirm, cancel); Battle_RunExamineCommand and func_80097D1C index it." }
+g_BattleItemCommandStepHandlers = { addr = 0x800B4428, source = "table Battle_RunItemCommand dispatches by g_Battle.ui_step" }
+g_BattleItemTargetModeHandlers = { addr = 0x800B4458, source = "table Battle_RunItemTargetMode dispatches by g_Battle.ui_mode" }
+g_BattleItemTargetSideModeHandlers = { addr = 0x800B446C, source = "table Battle_RunItemTargetSideMode dispatches by g_Battle.ui_mode" }
+g_BattleEquipChoiceModeHandlers = { addr = 0x800B447C, source = "table Battle_RunEquipChoiceMode dispatches by g_Battle.ui_mode" }
+g_BattleEquipItemModeHandlers = { addr = 0x800B448C, source = "table Battle_RunEquipItemMode dispatches by g_Battle.ui_mode" }
 g_BattleScrollDeltas = { addr = 0x800B44C0, source = "The camera scroll step of each scroll direction; the battle scroll routines add one entry indexed by g_Battle.scroll_dir." }
-g_BattleEscapeCommandStepRoutines = { addr = 0x800B44C8, source = "table Battle_RunEscapeCommand dispatches by g_Battle.ui_step" }
+g_BattleEscapeCommandStepHandlers = { addr = 0x800B44C8, source = "table Battle_RunEscapeCommand dispatches by g_Battle.ui_step" }
 g_BattleEscapeThresholds = { addr = 0x800B44F0, source = "Escape chances by party and enemy agility difference." }
 g_BattleAbilityEffectIds = { addr = 0x800B44F8, source = "The battle effect id of each ability: func_8009D198 reads the row the ability id selects and runs the handler of g_BattleItemEffects the id names." }
 g_BattleItemEffectIds = { addr = 0x800B45E0, source = "The battle effect id of each ITEM-category item: D_800B470C[0] reads the row the item id selects and D_800B471C runs the handler the id names. The Antidote row holds the cure-poison id, the Firecracker row the Inferno id." }
@@ -415,23 +415,23 @@ g_BattleArmorEffectIds = { addr = 0x800B469C, source = "The battle effect id of 
 g_BattleAccessoryEffectIds = { addr = 0x800B46E4, source = "The battle effect id of each worn accessory: D_800B470C[3] reads the row the accessory id selects; every row is zero, so no accessory has a battle effect." }
 D_800B470C = { addr = 0x800B470C, size = 0x10, source = "The four byte tables that select a handler in D_800B471C." }
 g_BattleItemEffects = { addr = 0x800B471C, source = "The battle item effects, one handler per effect id: the four g_BattleItemEffectIds tables name the row that selects each handler." }
-g_BattleGeneStepRoutines = { addr = 0x800B4CAC, source = "table Battle_RunGeneStep dispatches by g_Battle.ui_step" }
-g_BattleGeneLoadStepRoutines = { addr = 0x800B4CC8, source = "table Battle_RunGeneLoad dispatches by g_Battle.ui_mode" }
-g_BattleGeneChoiceStepRoutines = { addr = 0x800B4CD0, source = "table Battle_RunGeneChoice dispatches by g_Battle.ui_mode" }
-g_BattleGeneLeftListStepRoutines = { addr = 0x800B4CE4, source = "table Battle_RunGeneLeftList dispatches by g_Battle.ui_mode" }
-g_BattleGeneGridStepRoutines = { addr = 0x800B4D00, source = "table Battle_RunGeneGrid dispatches by g_Battle.ui_mode" }
-g_BattleGeneRightListStepRoutines = { addr = 0x800B4D14, source = "table Battle_RunGeneRightList dispatches by g_Battle.ui_mode" }
-g_BattleGeneStep6Routines = { addr = 0x800B4D30, source = "table Battle_RunGeneStep6 dispatches by its mode, step or sub-step index" }
+g_BattleGeneStepHandlers = { addr = 0x800B4CAC, source = "table Battle_RunGeneStep dispatches by g_Battle.ui_step" }
+g_BattleGeneLoadStepHandlers = { addr = 0x800B4CC8, source = "table Battle_RunGeneLoad dispatches by g_Battle.ui_mode" }
+g_BattleGeneChoiceStepHandlers = { addr = 0x800B4CD0, source = "table Battle_RunGeneChoice dispatches by g_Battle.ui_mode" }
+g_BattleGeneLeftListStepHandlers = { addr = 0x800B4CE4, source = "table Battle_RunGeneLeftList dispatches by g_Battle.ui_mode" }
+g_BattleGeneGridStepHandlers = { addr = 0x800B4D00, source = "table Battle_RunGeneGrid dispatches by g_Battle.ui_mode" }
+g_BattleGeneRightListStepHandlers = { addr = 0x800B4D14, source = "table Battle_RunGeneRightList dispatches by g_Battle.ui_mode" }
+g_BattleGeneStep6Handlers = { addr = 0x800B4D30, source = "table Battle_RunGeneStep6 dispatches by its mode, step or sub-step index" }
 D_800B4D7C = { addr = 0x800B4D7C, size = 0xFC, source = "Rows of 14 bytes added to the 14 bytes at D_800B6F60." }
 D_800B4E78 = { addr = 0x800B4E78, size = 0x19, source = "Five rows of five bytes." }
 s_BattleAffinityLevelBonus = { addr = 0x800B4E94, source = "Affinity bonus by affinity level." }
 D_800B4EE0 = { addr = 0x800B4EE0, size = 0x126, source = "Rows of 14 bytes, one per form." }
 D_800B5008 = { addr = 0x800B5008, size = 0xA8, source = "Rows of eight bytes, one per form." }
-g_BattleJumpAttackStepRoutines = { addr = 0x800B50B0, size = 0x1C, source = "modes of the type 15 jump attack" }
+g_BattleJumpAttackStepHandlers = { addr = 0x800B50B0, size = 0x1C, source = "modes of the type 15 jump attack" }
 D_800B50CC = { addr = 0x800B50CC, size = 0x8, source = "Mode handlers of queued battle effect handler 0x10: select the facing script, then run the active effect until its mode 5 releases it." }
-g_BattleUpdateAfterimageRoutines = { addr = 0x800B50D4, source = "table Battle_UpdateAfterimage dispatches by its mode, step or sub-step index" }
+g_BattleUpdateAfterimageHandlers = { addr = 0x800B50D4, source = "table Battle_UpdateAfterimage dispatches by its mode, step or sub-step index" }
 D_800B50DC = { addr = 0x800B50DC, size = 0x8, source = "func_800AA5F4 rolls rand() % entry == 0 with the entry the ability high nibble selects (D_800B50E4 for char 6); needs: what the roll decides" }
-g_BattleLoadScriptedEncounterRoutines = { addr = 0x800B5108, source = "table Battle_LoadScriptedEncounter dispatches by its mode, step or sub-step index" }
+g_BattleLoadScriptedEncounterHandlers = { addr = 0x800B5108, source = "table Battle_LoadScriptedEncounter dispatches by its mode, step or sub-step index" }
 D_800B51E8 = { addr = 0x800B51E8, size = 0x10, source = "Four pairs of halfwords." }
 g_BattleActionSelection = { addr = 0x800B6510, type = "u8", size = 0xE8, source = "Battle action row selector: the action id (the ability index, low byte of g_BattleActionId) picks a row of g_BattleSelections." }
 g_BattleSelections = { addr = 0x800B65F8, source = "Battle selection rows." }
@@ -457,11 +457,11 @@ s_BattleAbilityLine2FlagRun = { addr = 0x800B6DA8, source = "Sprite run for the 
 s_BattlePanelSelectedMarker = { addr = 0x800B6DCC, source = "Sprite run marking the selected panel slot." }
 s_BattlePanelUnselectedMarker = { addr = 0x800B6DD4, source = "Sprite run marking an unselected panel slot." }
 s_BattlePanelValueRun = { addr = 0x800B6DDC, source = "Sprite run for the battle panel values." }
-g_BattlePanelModeRoutines = { addr = 0x800B6E08, source = "modes of the battle list panels" }
-g_BattleInventoryPanelStepRoutines = { addr = 0x800B6E20, source = "steps of the battle inventory panel" }
-g_BattleAbilityListPanelStepRoutines = { addr = 0x800B6E34, source = "steps of the ability list panel" }
-g_BattleEquipComparePanelStepRoutines = { addr = 0x800B6E40, source = "steps of the equip compare panel" }
-g_BattleEquipChoicePanelRoutines = { addr = 0x800B6E50, source = "table Battle_RunEquipChoicePanel dispatches by its mode, step or sub-step index" }
+g_BattlePanelModeHandlers = { addr = 0x800B6E08, source = "modes of the battle list panels" }
+g_BattleInventoryPanelStepHandlers = { addr = 0x800B6E20, source = "steps of the battle inventory panel" }
+g_BattleAbilityListPanelStepHandlers = { addr = 0x800B6E34, source = "steps of the ability list panel" }
+g_BattleEquipComparePanelStepHandlers = { addr = 0x800B6E40, source = "steps of the equip compare panel" }
+g_BattleEquipChoicePanelHandlers = { addr = 0x800B6E50, source = "table Battle_RunEquipChoicePanel dispatches by its mode, step or sub-step index" }
 g_MenuInventoryTitles = { addr = 0x800B6E88, source = "the inventory panel's category titles, ITEM, WEAPON, ARMOR, OPTION and VITAL, by ItemCategory" }
 g_MenuEquipTitles = { addr = 0x800B6F28, source = "the equip list's category titles, ITEM, WEAPON, ARMOR, OPTION and VITAL, by ItemCategory" }
 s_BattlePanelUseLabel = { addr = 0x800B6F3C, source = "Label for the use entry of a battle panel." }

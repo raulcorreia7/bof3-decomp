@@ -38,7 +38,7 @@ MATCH void Area_AnswerMasterFarewell_801F2D28(void) {
 
 /* func_801F2D6C */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->work[1]);
 }
 
 MATCH void func_801F2DB0(void) {
@@ -53,7 +53,7 @@ MATCH void func_801F2DB0(void) {
         return;
     }
     Game_SetScriptActive();
-    SELF(Actor)->unk_04 += 1;
+    SELF(Actor)->work[1] += 1;
 }
 
 MATCH void func_801F2E6C(void) {
@@ -61,7 +61,7 @@ MATCH void func_801F2E6C(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));
         SELF(Actor)->unk_0A       = 0;
         SELF(Actor)->param.unk_0B = 0;
-        SELF(Actor)->unk_04 += 1;
+        SELF(Actor)->work[1] += 1;
     }
 }
 
@@ -136,7 +136,7 @@ MATCH void func_801F312C(void) {
         g_AreaCamera.scroll_y.fixed = TO_COORD(26);
         g_Self                      = actor;
         g_AreaCameraSpeed           = 0x20;
-        actor->unk_04 += 1;
+        actor->work[1] += 1;
     }
     func_801F2ED4(SELF(Actor)->unk_0A * 0xA, 0xFF);
 }
@@ -157,7 +157,7 @@ MATCH void func_801F3228(void) {
         task->pos.y.fixed      = TO_COORD(26);
         COORD_INT(task->pos.z) = -0x100;
         task->header.flags &= ~0x40;
-        SELF(Actor)->unk_04++;
+        SELF(Actor)->work[1]++;
         i = 0;
         do {
             cell      = SELF(Actor)->clut_select;
@@ -206,7 +206,7 @@ NON_MATCHING void func_801F3318(void) {
         SELF(Actor)->param.unk_0B++;
         if (SELF(Actor)->param.unk_0B == 0x10) {
             SELF(Actor)->unk_0A = 0x1E;
-            SELF(Actor)->unk_04++;
+            SELF(Actor)->work[1]++;
         }
     }
     g_GfxPalettePending++;
@@ -219,8 +219,8 @@ INCLUDE_ASM(func_801F3318);
 MATCH void func_801F3504(void) {
     SELF(Actor)->unk_0A -= 1;
     if (SELF(Actor)->unk_0A == 0) {
-        g_ScriptVars[3]     = 1;
-        SELF(Actor)->unk_04 = 0;
+        g_ScriptVars[3]      = 1;
+        SELF(Actor)->work[1] = 0;
         g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
         g_CurrentActor->unk_7E += 1;
         Game_ClearScriptActive();

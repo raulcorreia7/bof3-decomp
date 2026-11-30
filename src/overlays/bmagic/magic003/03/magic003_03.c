@@ -1,8 +1,21 @@
 /* magic003: one source file; the bytes show no boundary inside this image. */
 #include "magic003_03.h"
 
+static void BMagic_DispatchEffectMode(void);
+static void BMagic_SuperComboDrawBox(s32 box_index);
+static void BMagic_SuperComboDrawLabel(s32 label_index);
+static void BMagic_SuperComboDrawButton(s32 button);
+static void BMagic_SuperComboDrawHitCount(s32 hits);
+static void BMagic_SuperComboStrikeSpawn(void);
+static void BMagic_SuperComboAfterimageSpawn(void);
+static void BMagic_SuperComboAfterimageUpdate(void);
+static void BMagic_SuperComboStrikeUpdate(void);
+static void BMagic_SuperComboHitImageSpawn(void);
+static void BMagic_SuperComboHitImagePlay(void);
+static void BMagic_SuperComboHitImageStart(void);
+
 /* func_801EEC28 */
-MATCH void BMagic_SuperComboUpdate(void) {
+MATCH static void BMagic_SuperComboUpdate(void) {
     PartyMember* saved_task;
     PartyMember* saved_battler;
     u8           i;
@@ -13,7 +26,7 @@ MATCH void BMagic_SuperComboUpdate(void) {
 }
 
 /* func_801EED14 */
-MATCH void BMagic_SuperComboInit(void) {
+MATCH static void BMagic_SuperComboInit(void) {
     u32 i;
     for (i = 0; i < BMAGIC_EFFECT_COUNT; i++) {
         BMAGIC_EFFECT_SLOTS[i].header.flags = 0;
@@ -29,7 +42,7 @@ MATCH void BMagic_SuperComboInit(void) {
 }
 
 /* func_801EEDAC */
-MATCH void BMagic_SuperComboShowReady(void) {
+MATCH static void BMagic_SuperComboShowReady(void) {
     u8 timer;
 
     BMagic_SuperComboDrawBox(1);
@@ -43,7 +56,7 @@ MATCH void BMagic_SuperComboShowReady(void) {
 }
 
 /* func_801EEE28 */
-MATCH void BMagic_SuperComboShowGo(void) {
+MATCH static void BMagic_SuperComboShowGo(void) {
     u8 timer;
 
     BMagic_SuperComboDrawBox(2);
@@ -57,7 +70,7 @@ MATCH void BMagic_SuperComboShowGo(void) {
 }
 
 /* func_801EEEA4 */
-MATCH void BMagic_SuperComboPickButton(void) {
+MATCH static void BMagic_SuperComboPickButton(void) {
     u8 delay;
 
     delay                     = SELF(PartyMember)->unk_09 - 1;
@@ -74,7 +87,7 @@ MATCH void BMagic_SuperComboPickButton(void) {
 }
 
 /* func_801EEF4C */
-MATCH void BMagic_SuperComboReadButton(void) {
+MATCH static void BMagic_SuperComboReadButton(void) {
     u8 hits;
     u8 time_left;
 
@@ -105,7 +118,7 @@ MATCH void BMagic_SuperComboReadButton(void) {
 }
 
 /* func_801EF04C */
-MATCH void BMagic_SuperComboWaitResult(void) {
+MATCH static void BMagic_SuperComboWaitResult(void) {
     u8 timer;
 
     timer                     = SELF(PartyMember)->unk_09 - 1;
@@ -117,7 +130,7 @@ MATCH void BMagic_SuperComboWaitResult(void) {
 }
 
 /* func_801EF0A8 */
-MATCH void BMagic_SuperComboShowHitCount(void) {
+MATCH static void BMagic_SuperComboShowHitCount(void) {
     u8 timer;
 
     BMagic_SuperComboDrawBox(0);
@@ -131,7 +144,7 @@ MATCH void BMagic_SuperComboShowHitCount(void) {
 }
 
 /* func_801EF12C */
-MATCH void BMagic_SuperComboStartAttack(void) {
+MATCH static void BMagic_SuperComboStartAttack(void) {
     SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
@@ -147,7 +160,7 @@ MATCH void BMagic_SuperComboStartAttack(void) {
 }
 
 /* func_801EF1FC */
-MATCH void BMagic_SuperComboEndAttack(void) {
+MATCH static void BMagic_SuperComboEndAttack(void) {
     if (SELF(PartyMember)->param.tick == 0) {
         g_BattleActiveActor->header.flags &= ~ACTOR_FLAG_HIDDEN;
         Battle_SelectActiveBattlerScript(4, 0);
@@ -156,7 +169,7 @@ MATCH void BMagic_SuperComboEndAttack(void) {
 }
 
 /* func_801EF268 */
-MATCH void BMagic_SuperComboEnd(void) {
+MATCH static void BMagic_SuperComboEnd(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 2));
     g_Battle.unk_F4[2] = SELF(PartyMember)->timer;
     Battle_MarkDamaged(g_BattleTargetSelector);
@@ -165,7 +178,7 @@ MATCH void BMagic_SuperComboEnd(void) {
 }
 
 /* func_801EF2CC */
-MATCH void BMagic_SuperComboRunEffect(void) {
+MATCH static void BMagic_SuperComboRunEffect(void) {
     Callback handlers[2] = {BMagic_SuperComboStrikeUpdate, BMagic_SuperComboAfterimageUpdate};
 
     SYS_DISPATCH_TASK(handlers, 1, g_Self);
@@ -183,7 +196,7 @@ MATCH void BMagic_SuperComboStrikeUpdate(void) {
 }
 
 /* func_801EF3C8 */
-MATCH void BMagic_SuperComboStrikeStart(void) {
+MATCH static void BMagic_SuperComboStrikeStart(void) {
     s32 x;
     s32 y;
     u32 z;
@@ -209,7 +222,7 @@ MATCH void BMagic_SuperComboStrikeStart(void) {
 }
 
 /* func_801EF478 */
-MATCH void BMagic_SuperComboStrikeJump(void) {
+MATCH static void BMagic_SuperComboStrikeJump(void) {
     u8 timer;
 
     timer = SELF(PartyMember)->unk_09;
@@ -235,7 +248,7 @@ MATCH void BMagic_SuperComboStrikeJump(void) {
 }
 
 /* func_801EF578 */
-MATCH void BMagic_SuperComboStrikeHit(void) {
+MATCH static void BMagic_SuperComboStrikeHit(void) {
     u8 timer;
 
     timer = SELF(PartyMember)->unk_09;
@@ -260,7 +273,7 @@ MATCH void BMagic_SuperComboStrikeHit(void) {
 }
 
 /* func_801EF644 */
-MATCH void BMagic_SuperComboStrikeReturn(void) {
+MATCH static void BMagic_SuperComboStrikeReturn(void) {
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->unk_0C;
     SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->unk_10;
     Script_AnimStepOnce();
@@ -270,7 +283,7 @@ MATCH void BMagic_SuperComboStrikeReturn(void) {
 }
 
 /* func_801EF6CC */
-MATCH void BMagic_SuperComboStrikeEnd(void) {
+MATCH static void BMagic_SuperComboStrikeEnd(void) {
     PartyMember* work;
     u8           step;
 
@@ -294,7 +307,7 @@ MATCH void BMagic_SuperComboAfterimageUpdate(void) {
 }
 
 /* func_801EF7A8 */
-MATCH void BMagic_SuperComboAfterimageStart(void) {
+MATCH static void BMagic_SuperComboAfterimageStart(void) {
     s32 x;
     s32 y;
     u32 z;
@@ -326,7 +339,7 @@ MATCH void BMagic_SuperComboAfterimageStart(void) {
 }
 
 /* func_801EF918 */
-MATCH void BMagic_SuperComboAfterimageJump(void) {
+MATCH static void BMagic_SuperComboAfterimageJump(void) {
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->unk_0C;
     SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->unk_10;
     SELF(PartyMember)->pos.z.fixed += SELF(PartyMember)->unk_14;
@@ -338,7 +351,7 @@ MATCH void BMagic_SuperComboAfterimageJump(void) {
 }
 
 /* func_801EF9AC */
-MATCH void BMagic_SuperComboAfterimageTurn(void) {
+MATCH static void BMagic_SuperComboAfterimageTurn(void) {
     SELF(PartyMember)->unk_0C = -0x2000;
     SELF(PartyMember)->unk_10 = 0;
     Effect_RotatePosition(SELF(PartyMember));
@@ -347,7 +360,7 @@ MATCH void BMagic_SuperComboAfterimageTurn(void) {
 }
 
 /* func_801EF9FC */
-MATCH void BMagic_SuperComboAfterimageEnd(void) {
+MATCH static void BMagic_SuperComboAfterimageEnd(void) {
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->unk_0C;
     SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->unk_10;
     Script_AnimStepOnce();
@@ -365,12 +378,12 @@ MATCH void BMagic_SuperComboAfterimageEnd(void) {
 #include "overlays/bmagic/shared/BMagic_RunEffectStep.h"
 
 /* func_801EFAE0 */
-MATCH void BMagic_SuperComboHitImageUpdate(void) {
+MATCH static void BMagic_SuperComboHitImageUpdate(void) {
     BMAGIC_RUN_EFFECT_STEP(BMagic_SuperComboHitImageStart, BMagic_SuperComboHitImagePlay);
 }
 
 /* func_801EFB8C */
-MATCH void BMagic_SuperComboHitImageStart(void) {
+MATCH static void BMagic_SuperComboHitImageStart(void) {
     PartyMember* actor;
     PartyMember* work;
     u8           timer;
@@ -404,7 +417,7 @@ MATCH void BMagic_SuperComboHitImageStart(void) {
 }
 
 /* func_801EFCF8 */
-MATCH void BMagic_SuperComboHitImagePlay(void) {
+MATCH static void BMagic_SuperComboHitImagePlay(void) {
     PartyMember* work;
 
     Script_AnimStepOnce();
@@ -418,7 +431,7 @@ MATCH void BMagic_SuperComboHitImagePlay(void) {
 #include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.h"
 
 /* func_801EFD4C */
-MATCH void BMagic_SuperComboStrikeSpawn(void) {
+MATCH static void BMagic_SuperComboStrikeSpawn(void) {
     BattleEffect* strike;
     u32           slot;
 
@@ -435,7 +448,7 @@ MATCH void BMagic_SuperComboStrikeSpawn(void) {
 }
 
 /* func_801EFEC8 */
-MATCH void BMagic_SuperComboAfterimageSpawn(void) {
+MATCH static void BMagic_SuperComboAfterimageSpawn(void) {
     BattleEffect* image;
     u32           slot;
     u8            i;
@@ -456,7 +469,7 @@ MATCH void BMagic_SuperComboAfterimageSpawn(void) {
 }
 
 /* func_801F0078 */
-MATCH void BMagic_SuperComboHitImageSpawn(void) {
+MATCH static void BMagic_SuperComboHitImageSpawn(void) {
     PartyMember* battler;
     u8           i;
     u8           slot;
@@ -475,7 +488,7 @@ MATCH void BMagic_SuperComboHitImageSpawn(void) {
 }
 
 /* func_801F0164 */
-MATCH void BMagic_SuperComboDrawLabel(s32 label_index) {
+MATCH static void BMagic_SuperComboDrawLabel(s32 label_index) {
     POLY_FT4* prim;
     s32       tpage;
     u16       x;
@@ -512,7 +525,7 @@ MATCH void BMagic_SuperComboDrawLabel(s32 label_index) {
 }
 
 /* func_801F03F0 */
-MATCH void BMagic_SuperComboDrawButton(s32 button) {
+MATCH static void BMagic_SuperComboDrawButton(s32 button) {
     POLY_FT4* prim;
     s32       tpage;
     u16       x;
@@ -535,7 +548,7 @@ MATCH void BMagic_SuperComboDrawButton(s32 button) {
 }
 
 /* func_801F0550 */
-MATCH void BMagic_SuperComboDrawHitCount(s32 hits) {
+MATCH static void BMagic_SuperComboDrawHitCount(s32 hits) {
     POLY_FT4* prim;
     s32       tpage;
     u16       x;
@@ -576,7 +589,7 @@ MATCH void BMagic_SuperComboDrawHitCount(s32 hits) {
 }
 
 /* func_801F07B0 */
-MATCH void BMagic_SuperComboDrawBox(s32 box_index) {
+MATCH static void BMagic_SuperComboDrawBox(s32 box_index) {
     TILE* tile;
     s32   tpage;
 

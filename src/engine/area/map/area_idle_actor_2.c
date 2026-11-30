@@ -23,28 +23,28 @@ MATCH u8 func_801BC760(void) {
     dir    = SELF(Actor)->direction;
     lead_x = g_Game.members[0].pos.x.fixed + g_Game.members[0].unk_0C * g_Game.members[0].unk_09;
     lead_y = g_Game.members[0].pos.y.fixed + g_Game.members[0].unk_10 * g_Game.members[0].unk_09;
-    if (g_Game.members[SELF(Actor)->unk_05 ^ 3].u.field.mode.unsigned_value != 9) {
-        if (SELF(Actor)->unk_05 == 2) {
+    if (g_Game.members[SELF(Actor)->work[2] ^ 3].u.field.mode.unsigned_value != 9) {
+        if (SELF(Actor)->work[2] == 2) {
             if (g_Game.members[1].pad_06 != 0) {
-                SELF(Actor)->unk_06 = 0;
+                SELF(Actor)->work[3] = 0;
             } else {
-                SELF(Actor)->unk_06 = 1;
+                SELF(Actor)->work[3] = 1;
             }
         } else if (g_PartySize < 3) {
-            SELF(Actor)->unk_06 = 0;
+            SELF(Actor)->work[3] = 0;
         } else {
             tgt_x = g_Game.members[2].pos.x.fixed + g_Game.members[2].unk_0C * g_Game.members[2].unk_09;
             tgt_y = g_Game.members[2].pos.y.fixed + g_Game.members[2].unk_10 * g_Game.members[2].unk_09;
             dx    = abs(SELF(Actor)->pos.x.fixed - lead_x) + abs(SELF(Actor)->pos.y.fixed - lead_y);
             dy    = abs(tgt_x - lead_x) + abs(tgt_y - lead_y);
             if (dy < dx) {
-                SELF(Actor)->unk_06 = 2;
+                SELF(Actor)->work[3] = 2;
             } else {
-                SELF(Actor)->unk_06 = 0;
+                SELF(Actor)->work[3] = 0;
             }
         }
     }
-    member = &g_Game.members[SELF(Actor)->unk_06];
+    member = &g_Game.members[SELF(Actor)->work[3]];
     tgt_x  = member->pos.x.fixed + member->unk_0C * member->unk_09;
     tgt_y  = member->pos.y.fixed + member->unk_10 * member->unk_09;
     span   = TO_COORD(1) + COORD_HALF;
@@ -61,9 +61,9 @@ MATCH u8 func_801BC760(void) {
     if (dx > TO_COORD(6) || (dy = abs(SELF(Actor)->pos.y.fixed - near_y)) > TO_COORD(6)) {
         g_GameState->u.field.counter.unsigned_value = 5;
     } else if (dx > TO_COORD(2) || dy > TO_COORD(2)) {
-        g_GameState->u.field.counter.unsigned_value = g_Game.members[SELF(Actor)->unk_06].u.field.counter.unsigned_value + 1;
+        g_GameState->u.field.counter.unsigned_value = g_Game.members[SELF(Actor)->work[3]].u.field.counter.unsigned_value + 1;
     } else {
-        g_GameState->u.field.counter.unsigned_value = g_Game.members[SELF(Actor)->unk_06].u.field.counter.unsigned_value;
+        g_GameState->u.field.counter.unsigned_value = g_Game.members[SELF(Actor)->work[3]].u.field.counter.unsigned_value;
     }
     state = g_GameState;
     count = state->u.field.counter.unsigned_value;
@@ -334,7 +334,7 @@ MATCH void func_801BD394(void) {
         flag = 1;
     }
     work  = SELF(Actor);
-    slot  = (Actor*)((u8*)g_Game.members + work->unk_06 * BATTLE_PARTY_STRIDE);
+    slot  = (Actor*)((u8*)g_Game.members + work->work[3] * BATTLE_PARTY_STRIDE);
     count = slot->timer;
     x     = slot->pos.x.fixed + slot->vel.x * count;
     y     = slot->pos.y.fixed + slot->vel.y * count;
@@ -361,7 +361,7 @@ MATCH void func_801BD394(void) {
     if (g_Game.current->u.field.mode.unsigned_value == 0) {
         Script_Request(SELF(Actor)->direction);
         SELF(Actor)->timer = 0;
-        Party_BattlersClearState(SELF(Actor)->unk_05);
+        Party_BattlersClearState(SELF(Actor)->work[2]);
         SELF(Actor)->header.mode  = 1;
         SELF(Actor)->param.unk_0B = 0;
         func_801BC000();

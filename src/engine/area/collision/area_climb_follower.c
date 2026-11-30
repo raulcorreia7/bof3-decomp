@@ -19,7 +19,7 @@ MATCH void Area_ClimbFollowerLadder(void) {
     s32 offset;
     s32 value;
 
-    offset   = SELF(Actor)->unk_06 * BATTLE_PARTY_STRIDE;
+    offset   = SELF(Actor)->work[3] * BATTLE_PARTY_STRIDE;
     mode     = (&g_Game.members[0].u.field.mode.unsigned_value)[offset];
     screen_y = FIELD(u16, &COORD_INT(g_Game.members[0].pos.z), offset);
     if (mode == 3) {
@@ -71,7 +71,7 @@ MATCH bool func_801BD938(void) {
     if (g_Game.members[0].u.field.mode.unsigned_value == 9) {
         return 0;
     }
-    slot = SELF(Actor)->unk_05;
+    slot = SELF(Actor)->work[2];
     if (g_Game.members[slot ^ 0x3].u.field.mode.unsigned_value == 9) {
         return 0;
     }

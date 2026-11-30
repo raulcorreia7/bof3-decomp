@@ -4,7 +4,7 @@
 #include "overlays/bmagic/shared/BMagic_DispatchMode.h"
 
 /* func_801EEC70 */
-MATCH void BMagic_SimoonInit(void) {
+MATCH static void BMagic_SimoonInit(void) {
     u32  slot;
     u32  i;
     u16* dst;
@@ -48,13 +48,17 @@ MATCH void BMagic_SimoonInit(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
+static void BMagic_SimoonDrawDome(void);
+static void BMagic_SimoonDrawGlow(void);
+static void BMagic_SimoonDrawShadow(void);
+
 /* func_801EEF0C */
-MATCH void BMagic_SimoonDomeUpdate(void) {
+MATCH static void BMagic_SimoonDomeUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW(g_BMagicSimoonDomeStepRoutines, BMagic_SimoonDrawDome);
 }
 
 /* func_801EEF94 */
-MATCH void BMagic_SimoonDomePlace(void) {
+MATCH static void BMagic_SimoonDomePlace(void) {
     PartyMember* src;
 
     src                                 = g_Battle.selected_actor;
@@ -67,7 +71,7 @@ MATCH void BMagic_SimoonDomePlace(void) {
 }
 
 /* func_801EEFF4 */
-MATCH void BMagic_SimoonDomeGrow(void) {
+MATCH static void BMagic_SimoonDomeGrow(void) {
     u8 counter;
 
     if (SELF(PartyMember)->unk_09 == 4) {
@@ -82,7 +86,7 @@ MATCH void BMagic_SimoonDomeGrow(void) {
 }
 
 /* func_801EF094 */
-MATCH void BMagic_SimoonDomeEnd(void) {
+MATCH static void BMagic_SimoonDomeEnd(void) {
     u8 count;
 
     g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->unk_09 * 4) + 0xC0;
@@ -99,7 +103,7 @@ MATCH void BMagic_SimoonDomeEnd(void) {
 
 /* Draws an eight-band textured dome: band 24 down to 17 is a ring of 32 semi-transparent GT4 quads between the radii and heights that rcos and rsin of the band give for the scratch radius word 0, each quad placed in its area cell. */
 /* func_801EF1D8 */
-MATCH void BMagic_SimoonDrawDome(void) {
+MATCH static void BMagic_SimoonDrawDome(void) {
     POLY_GT4* prim;
     long      depth;
     long      flag;
@@ -169,7 +173,7 @@ MATCH void BMagic_SimoonDrawDome(void) {
 
 /* func_801EF7CC */
 /* Retail writes both radii to params[0], so the inner edge uses whatever params[1] holds. */
-MATCH void BMagic_SimoonDrawRing(void) {
+MATCH static void BMagic_SimoonDrawRing(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;
@@ -208,7 +212,7 @@ MATCH void BMagic_SimoonDrawRing(void) {
 }
 
 /* func_801EFB10 */
-MATCH void BMagic_SimoonGlowUpdate(void) {
+MATCH static void BMagic_SimoonGlowUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicSimoonGlowStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_SimoonDrawGlow();
@@ -216,7 +220,7 @@ MATCH void BMagic_SimoonGlowUpdate(void) {
 }
 
 /* func_801EFB88 */
-MATCH void BMagic_SimoonGlowPlace(void) {
+MATCH static void BMagic_SimoonGlowPlace(void) {
     PartyMember* work;
     u8           timer;
 
@@ -234,7 +238,7 @@ MATCH void BMagic_SimoonGlowPlace(void) {
 }
 
 /* func_801EFC70 */
-MATCH void BMagic_SimoonGlowGrow(void) {
+MATCH static void BMagic_SimoonGlowGrow(void) {
     u8 count;
 
     Battle_ProjectRange();
@@ -247,7 +251,7 @@ MATCH void BMagic_SimoonGlowGrow(void) {
 }
 
 /* func_801EFCF4 */
-MATCH void BMagic_SimoonGlowRise(void) {
+MATCH static void BMagic_SimoonGlowRise(void) {
     PartyMember* work;
     u8           counter;
     s32          drop;
@@ -264,7 +268,7 @@ MATCH void BMagic_SimoonGlowRise(void) {
 }
 
 /* func_801EFD74 */
-MATCH void BMagic_SimoonGlowEnd(void) {
+MATCH static void BMagic_SimoonGlowEnd(void) {
     u8 counter;
 
     Battle_ProjectRange();
@@ -282,7 +286,7 @@ MATCH void BMagic_SimoonGlowEnd(void) {
 
 /* Draw the magic103 tinted glow quad, turning with the effect timer (byte 0x09) around the effect screen point. */
 /* func_801EFE20 */
-MATCH void BMagic_SimoonDrawGlow(void) {
+MATCH static void BMagic_SimoonDrawGlow(void) {
     POLY_GT4* prim;
     s32       tpage;
 
@@ -318,12 +322,12 @@ MATCH void BMagic_SimoonDrawGlow(void) {
 }
 
 /* func_801F02BC */
-MATCH void BMagic_SimoonShadowUpdate(void) {
+MATCH static void BMagic_SimoonShadowUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW(g_BMagicSimoonShadowStepRoutines, BMagic_SimoonDrawShadow);
 }
 
 /* func_801F0344 */
-MATCH void BMagic_SimoonShadowPlace(void) {
+MATCH static void BMagic_SimoonShadowPlace(void) {
     PartyMember* src;
 
     src                            = g_Battle.selected_actor;
@@ -336,7 +340,7 @@ MATCH void BMagic_SimoonShadowPlace(void) {
 }
 
 /* func_801F03A4 */
-MATCH void BMagic_SimoonShadowGrow(void) {
+MATCH static void BMagic_SimoonShadowGrow(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
@@ -354,7 +358,7 @@ MATCH void BMagic_SimoonShadowGrow(void) {
 #include "overlays/bmagic/shared/Effect_CountDownTimerCapped.h"
 
 /* func_801F04E0 */
-MATCH void BMagic_SimoonDrawShadow(void) {
+MATCH static void BMagic_SimoonDrawShadow(void) {
     POLY_G3* prim;
     long     depth;
     long     flag;

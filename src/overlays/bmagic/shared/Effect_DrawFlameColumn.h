@@ -1,6 +1,6 @@
 /* Every change must verify every member. */
 /* func_801EF818 (magic144), func_801EFB04 (magic092) */
-MATCH void Effect_DrawFlameColumn(void) {
+MATCH static void Effect_DrawFlameColumn(void) {
     POLY_GT4* prim;
     s32       i;
     s32       step;
