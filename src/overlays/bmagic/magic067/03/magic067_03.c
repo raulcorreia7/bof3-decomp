@@ -303,7 +303,8 @@ MATCH void BMagic_ChillFlashDraw(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_FOREGROUND, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256));
 }
 
-MATCH void func_801F02A0(void) {
+/* func_801F02A0 */
+MATCH void BMagic_DispatchEffectStepAt12(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines + 12, 2, g_Self);
 }
 

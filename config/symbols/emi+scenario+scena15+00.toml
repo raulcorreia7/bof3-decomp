@@ -12,6 +12,11 @@ Scene_DrawLightPillar = { addr = 0x801F71B0, type = "func", source = "pillar of 
 Area_ClearWorkColumn = { addr = 0x801F75AC, type = "func", source = "Clears one byte of each row in the actor window." }
 Area_AddSpark = { addr = 0x801F75D8, type = "func", source = "Adds one falling spark to the first free row of the 128-spark work table: marks it active, sets its fall speed and places it around the work position at a random angle and radius." }
 Scene_DrawSparks = { addr = 0x801F7748, type = "func", source = "Falls and draws every active light pillar spark, retiring one below the task; returns whether any remain." }
+Scene_RunActorMode = { addr = 0x801F77F8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_RunActorMode_801F7AA8 = { addr = 0x801F7AA8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_RunActorMode_801F8488 = { addr = 0x801F8488, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_RunActorMode_801F87B4 = { addr = 0x801F87B4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_RunActorMode_801F8A5C = { addr = 0x801F8A5C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_ClearActor = { addr = 0x801F9000, type = "func", source = "clears the current actor" }
 Scene_RunFrame = { addr = 0x801F9CAC, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
 Scene_ModeEnterArea = { addr = 0x801F9CFC, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }

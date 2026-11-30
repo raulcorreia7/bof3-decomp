@@ -17,6 +17,7 @@ Effect_CountDownAndMarkDamaged = { addr = 0x801EF0BC, type = "func", source = "C
 BMagic_FireWhipDrawRing = { addr = 0x801EF128, type = "func", source = "FireWhip effect routine: draw ring. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FireWhipDrawTriangle = { addr = 0x801EF280, type = "func", source = "FireWhip effect routine: draw triangle. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DispatchEffectMode = { addr = 0x801EF774, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic114." }
+BMagic_DispatchEffectStepAt3 = { addr = 0x801EF7B8, type = "func", source = "dispatches g_BMagicEffectModeRoutines+3 by header.step" }
 BMagic_FireWhipTrailSpawn = { addr = 0x801EF8C0, type = "func", source = "FireWhip effect routine: trail spawn. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FireWhipDrawTrail = { addr = 0x801EFA80, type = "func", source = "FireWhip effect routine: draw trail. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_ApplyDamageFlags = { addr = 0x801EFF1C, type = "func", source = "wraps Battle_ApplyDamageFlags" }

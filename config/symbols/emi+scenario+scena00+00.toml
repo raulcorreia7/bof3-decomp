@@ -5,8 +5,13 @@ jtbl_801F6C58 = { addr = 0x801F6C58, type = "Callback", size = 0x48, source = "T
 jtbl_801F6CA0 = { addr = 0x801F6CA0, type = "Callback", size = 0xD0, source = "The switch table of func_801FAF6C: 52 jump targets of its jr dispatch." }
 jtbl_801F6D70 = { addr = 0x801F6D70, type = "Callback", size = 0x28, source = "The switch table of func_801FB204: 10 jump targets of its jr dispatch." }
 jtbl_801F6D98 = { addr = 0x801F6D98, type = "Callback", size = 0x28, source = "The switch table of func_801FB924: 10 jump targets of its jr dispatch." }
+Scene_RunActorMode = { addr = 0x801F6DC0, type = "func", source = "dispatches a table by the actor header.mode" }
+Scene_RunActorStep = { addr = 0x801F70F0, type = "func", source = "dispatches a table by the actor step" }
+Scene_RunActorStep_801F7440 = { addr = 0x801F7440, type = "func", source = "dispatches a table by the actor step" }
 Scene_ClearActor = { addr = 0x801F78CC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Scene_RunActorStep_801F7A18 = { addr = 0x801F7A18, type = "func", source = "dispatches a table by the actor step" }
 Scene_DrawTriangle = { addr = 0x801F85A8, type = "func", source = "draws one grey triangle at the scene origin: size sets the first vertex, angle_x, angle_y and angle_z rotate it, and the apex is 0x4F rotated from it" }
+Scene_RunActorMode_801F8748 = { addr = 0x801F8748, type = "func", source = "dispatches a table by the actor header.mode" }
 Scene_RunFrame = { addr = 0x801F913C, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
 Scene_ModeStart = { addr = 0x801F9178, type = "func", source = "Scenario mode 0: sets up the first frame and moves the mode byte on to 1." }
 Scene_ModeEnterArea = { addr = 0x801F92DC, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }

@@ -11,7 +11,8 @@ MATCH void Boss_InitEnemyAction(void) {
     Boss_StartEnemyScriptAction(D_800C1C2C, Boss_EnemyScriptMode, D_800C1C38);
 }
 
-MATCH void func_800C18AC(void) {
+/* func_800C18AC */
+MATCH void Boss_RunStep(void) {
     SYS_DISPATCH_TASK(D_800C1C70, 2, g_Self);
 }
 

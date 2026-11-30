@@ -59,7 +59,8 @@ static Scene00Tables D_801FC980_Tables = {
     },
 };
 
-MATCH void func_801F6DC0(void) {
+/* func_801F6DC0 */
+MATCH void Scene_RunActorMode(void) {
     D_801FC980[SELF(Actor)->header.mode]();
 }
 
@@ -148,7 +149,8 @@ MATCH void func_801F6E48(void) {
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0x11, 0x0C);
 }
 
-MATCH void func_801F70F0(void) {
+/* func_801F70F0 */
+MATCH void Scene_RunActorStep(void) {
     SceneEffect* work;
 
     work = SELF(SceneEffect);
@@ -243,7 +245,8 @@ MATCH void func_801F73A8(void) {
     }
 }
 
-MATCH void func_801F7440(void) {
+/* func_801F7440 */
+MATCH void Scene_RunActorStep_801F7440(void) {
     SceneEffect* work;
 
     work = SELF(SceneEffect);
@@ -397,7 +400,8 @@ MATCH void func_801F78EC(volatile SceneLinePoint to, volatile SceneLinePoint fro
     GFX_AddPrim((u8)SELF(SceneEffect)->ot_index, sizeof(*prim));
 }
 
-MATCH void func_801F7A18(void) {
+/* func_801F7A18 */
+MATCH void Scene_RunActorStep_801F7A18(void) {
     SceneEffect* work;
 
     work = SELF(SceneEffect);
@@ -712,7 +716,8 @@ MATCH void Scene_DrawTriangle(s32 size, s32 angle_x, s32 angle_y, s32 angle_z) {
     *(SceneRotation*)&SELF(Actor)->angle.x = saved;
 }
 
-MATCH void func_801F8748(void) {
+/* func_801F8748 */
+MATCH void Scene_RunActorMode_801F8748(void) {
     D_801FC9D4[SELF(Actor)->header.mode]();
 }
 

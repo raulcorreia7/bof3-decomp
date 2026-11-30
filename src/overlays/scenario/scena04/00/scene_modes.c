@@ -228,7 +228,8 @@ MATCH void func_801F75BC(u8 weight, u8 shade) {
     }
 }
 
-MATCH void func_801F77A8(void) {
+/* func_801F77A8 */
+MATCH void Scene_RunActorMode(void) {
     SYS_DISPATCH_TASK(D_801FA198, 1, g_Self);
 }
 
@@ -293,7 +294,8 @@ MATCH void Scene_ClearActor_801F7A64(void) {
     Actor_Clear();
 }
 
-MATCH void func_801F7A84(void) {
+/* func_801F7A84 */
+MATCH void Scene_RunActorMode_801F7A84(void) {
     SYS_DISPATCH_TASK(D_801FA1E4, 1, g_Self);
 }
 
@@ -618,7 +620,8 @@ MATCH void func_801F817C(void) {
     D_80146872 = 2;
 }
 
-MATCH void func_801F863C(void) {
+/* func_801F863C */
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(D_801FA210, g_ScenarioState.state_04);
 }
 

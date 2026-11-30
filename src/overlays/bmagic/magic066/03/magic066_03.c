@@ -234,7 +234,8 @@ MATCH void BMagic_TsunamiWaveDraw(void) {
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.h"
 
-MATCH void func_801EF834(void) {
+/* func_801EF834 */
+MATCH void BMagic_DispatchEffectStepAt7(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 7), 2, g_Self);
 }
 

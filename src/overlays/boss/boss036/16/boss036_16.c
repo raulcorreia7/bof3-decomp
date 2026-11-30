@@ -193,6 +193,7 @@ MATCH void Effect_AddActor(void) {
     }
 }
 
-MATCH void func_800C2000(void) {
+/* func_800C2000 */
+MATCH void Boss_ResetEffect(void) {
     Effect_Reset();
 }

@@ -39,7 +39,8 @@ MATCH void func_801F7048(void) {
     }
 }
 
-MATCH void func_801F707C(void) {
+/* func_801F707C */
+MATCH void Scene_RunActorMode(void) {
     SYS_DISPATCH_TASK(D_801FE8A0, 1, g_Self);
 }
 
@@ -201,11 +202,13 @@ MATCH void func_801F77B4(Scena08Billboard* sprite) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
 }
 
-MATCH void func_801F7928(void) {
+/* func_801F7928 */
+MATCH void Scene_RunActorMode_801F7928(void) {
     SYS_DISPATCH_TASK(D_801FE8D0, 1, g_Self);
 }
 
-MATCH void func_801F796C(void) {
+/* func_801F796C */
+MATCH void Scene_RunActorStep(void) {
     SYS_DISPATCH_TASK(D_801FE8D8, 2, g_Self);
 }
 
@@ -725,7 +728,8 @@ MATCH void func_801F8D4C(FallingSpark* spark) {
 
 #include "shared/GFX_DrawFan.h"
 
-MATCH void func_801F95D4(void) {
+/* func_801F95D4 */
+MATCH void Scene_RunActorMode_801F95D4(void) {
     SYS_DISPATCH_TASK(D_801FE908, 1, g_Self);
 }
 
@@ -780,7 +784,8 @@ MATCH void func_801F9688(void) {
     } while (i < 16);
 }
 
-MATCH void func_801F986C(void) {
+/* func_801F986C */
+MATCH void Scene_RunActorMode_801F986C(void) {
     SYS_DISPATCH_TASK(D_801FE910, 1, g_Self);
 }
 
@@ -899,7 +904,8 @@ MATCH void func_801F9D30(void) {
     }
 }
 
-MATCH void func_801F9DBC(void) {
+/* func_801F9DBC */
+MATCH void Scene_RunActorMode_801F9DBC(void) {
     SYS_DISPATCH_TASK(D_801FE938, 1, g_Self);
 }
 

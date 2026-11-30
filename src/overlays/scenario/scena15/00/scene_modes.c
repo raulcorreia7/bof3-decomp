@@ -165,7 +165,8 @@ MATCH bool Scene_DrawSparks(void) {
     return alive;
 }
 
-MATCH void func_801F77F8(void) {
+/* func_801F77F8 */
+MATCH void Scene_RunActorMode(void) {
     SYS_DISPATCH_TASK(D_801FE590, 1, g_Self);
 }
 
@@ -222,7 +223,8 @@ MATCH void func_801F79C4(void) {
     Screen_DrawTintLayer(3, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y));
 }
 
-MATCH void func_801F7AA8(void) {
+/* func_801F7AA8 */
+MATCH void Scene_RunActorMode_801F7AA8(void) {
     SYS_DISPATCH_TASK(D_801FE5A0, 1, g_Self);
 }
 
@@ -395,7 +397,8 @@ MATCH void func_801F83AC(Vec2U16* out) {
     out->y -= 37;
 }
 
-MATCH void func_801F8488(void) {
+/* func_801F8488 */
+MATCH void Scene_RunActorMode_801F8488(void) {
     SYS_DISPATCH_TASK(D_801FE5B0, 1, g_Self);
 }
 
@@ -478,7 +481,8 @@ MATCH void func_801F8704(void) {
     SELF_SET(actor);
 }
 
-MATCH void func_801F87B4(void) {
+/* func_801F87B4 */
+MATCH void Scene_RunActorMode_801F87B4(void) {
     SYS_DISPATCH_TASK(D_801FE5C0, 1, g_Self);
 }
 
@@ -538,7 +542,8 @@ MATCH void func_801F8958(void) {
     g_Self = actor;
 }
 
-MATCH void func_801F8A5C(void) {
+/* func_801F8A5C */
+MATCH void Scene_RunActorMode_801F8A5C(void) {
     SYS_DISPATCH_TASK(D_801FE5CC, 1, g_Self);
 }
 

@@ -319,7 +319,8 @@ MATCH void func_801F8170(void) {
     }
 }
 
-MATCH void func_801F81BC(void) {
+/* func_801F81BC */
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(D_801F97A4, g_ScenarioState.state_04);
 }
 
@@ -519,7 +520,8 @@ MATCH s32 func_801F88BC(void) {
     return 0;
 }
 
-MATCH s32 func_801F88C4(void) {
+/* func_801F88C4 */
+MATCH s32 Scene_Scenario17TestArriveTrigger(void) {
     return 0;
 }
 
@@ -830,7 +832,8 @@ MATCH void Scene_ExitToTitle(void) {
     SYS_ThreadReplace(SYS_StartFrontend);
 }
 
-MATCH s32 func_801F96CC(void) {
+/* func_801F96CC */
+MATCH s32 Scene_Scenario17TestStepTrigger(void) {
     return 0;
 }
 

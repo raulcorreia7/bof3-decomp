@@ -397,8 +397,8 @@ ScenarioHandlers* g_ScenarioHandlers[20] = {
     (ScenarioHandlers*)&D_801FC9FC, (ScenarioHandlers*)&D_801FE288, (ScenarioHandlers*)&D_801FE274, (ScenarioHandlers*)&D_801FCFC0,
     (ScenarioHandlers*)&D_801FA1F0, (ScenarioHandlers*)&D_801FD5C8, (ScenarioHandlers*)&D_801FE3C4, (ScenarioHandlers*)&D_801FDDFC,
     (ScenarioHandlers*)&D_801FE950, (ScenarioHandlers*)&D_801FE3CC, (ScenarioHandlers*)&D_801FE880, (ScenarioHandlers*)&D_801FAEDC,
-    (ScenarioHandlers*)&D_801FD1A4, (ScenarioHandlers*)&D_801FBF34, (ScenarioHandlers*)&D_801FC404, (ScenarioHandlers*)&D_801FE5F4,
-    (ScenarioHandlers*)&D_801F8538, (ScenarioHandlers*)&D_801F9728, (ScenarioHandlers*)&D_801F6D58, (ScenarioHandlers*)&D_801F6DBC};
+    (ScenarioHandlers*)&D_801FD1A4, (ScenarioHandlers*)&D_801FBF34, (ScenarioHandlers*)&g_Scenario14Handlers, (ScenarioHandlers*)&D_801FE5F4,
+    (ScenarioHandlers*)&D_801F8538, (ScenarioHandlers*)&g_Scenario17Handlers, (ScenarioHandlers*)&g_Scenario18Handlers, (ScenarioHandlers*)&g_Scenario19Handlers};
 
 Callback g_SceneStepRoutines[2] = {Scene_ResetEventState, Scene_UpdateEvent};
 

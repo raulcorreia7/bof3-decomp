@@ -7,7 +7,9 @@
 
 extern u16 D_800C1B28[];
 
+/* func_800C18AC */
 void func_800C18AC(s32 mode);
+/* func_800C19A4 */
 void func_800C19A4(s32 mode);
 
 #endif

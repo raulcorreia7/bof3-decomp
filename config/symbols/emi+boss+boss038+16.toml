@@ -5,6 +5,8 @@ Battle_CenterCamera = { addr = 0x800AFD9C, alias = true }
 Boss_RunMode = { addr = 0x800C1804, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_DoNothing = { addr = 0x800C1924, type = "func", source = "empty body" }
 Boss_DoNothing_800C192C = { addr = 0x800C192C, type = "func", source = "empty body" }
+Boss_DoNothing_800C1934 = { addr = 0x800C1934, type = "func", source = "empty" }
+func_800C193C = { addr = 0x800C193C, type = "func", source = "dispatches a table by header.mode or header.step" }
 Boss_SetEnemyScript = { addr = 0x800C1980, type = "func", source = "sets boss038 enemy script, mode handler and action table and starts task mode 2" }
 Boss_EnemyScriptMode = { addr = 0x800C19E4, type = "func", source = "boss038 enemy script mode handler" }
 Boss_DoNothing_800C1A1C = { addr = 0x800C1A1C, type = "func", source = "empty body" }

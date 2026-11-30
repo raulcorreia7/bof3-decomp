@@ -17,5 +17,5 @@ segments:
     vram: 0x801F6DBC
     align: 4
     subsegments:
-      - [0x1BC, bin, D_801F6DBC]
+      - [0x1BC, bin, g_Scenario19Handlers]
   - [0x1EC]

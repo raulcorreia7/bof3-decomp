@@ -11,6 +11,7 @@ BMagic_ForetellRead = { addr = 0x801EED50, type = "func", source = "Foretell eff
 BMagic_ForetellShow = { addr = 0x801EF4A8, type = "func", source = "Foretell effect routine: show. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_ForetellDrawTiles = { addr = 0x801EF55C, type = "func", source = "Foretell effect routine: draw tiles. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DispatchEffectMode = { addr = 0x801EF73C, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic068." }
+BMagic_DispatchEffectStepAt1 = { addr = 0x801EF780, type = "func", source = "dispatches g_BMagicEffectModeRoutines+1 by header.step" }
 BMagic_ForetellOrbStart = { addr = 0x801EF7C4, type = "func", source = "Foretell effect routine: orb start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_ForetellOrbCount = { addr = 0x801EF908, type = "func", source = "Foretell effect routine: orb count. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_ForetellOrbDraw = { addr = 0x801EFA48, type = "func", source = "Foretell effect routine: orb draw. Role read from the body, with the port's routine at the same address as evidence." }

@@ -123,7 +123,8 @@ MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
-MATCH void func_801F7518(void) {
+/* func_801F7518 */
+MATCH void Scene_RunActorMode(void) {
     SYS_DISPATCH_TASK(D_801FE820, 1, g_Self);
 }
 
@@ -419,7 +420,8 @@ MATCH void func_801F8550(void) {
     g_ScenarioState.step     = 0;
 }
 
-MATCH void func_801F8694(void) {
+/* func_801F8694 */
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(D_801FE900, g_ScenarioState.state_04);
 }
 

@@ -35,9 +35,11 @@ jtbl_801F73DC = { addr = 0x801F73DC, type = "Callback", source = "The switch tab
 Scene_DispatchEntity = { addr = 0x801F73F8, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801F7400 = { addr = 0x801F7400, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_ClearActor = { addr = 0x801F74CC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Scene_RunActorMode = { addr = 0x801F74EC, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_ClearActor_801F7640 = { addr = 0x801F7640, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_RunFrame = { addr = 0x801F7A78, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
 Scene_ModeEnterArea = { addr = 0x801F7AC8, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
+Scene_ModeRun = { addr = 0x801F83EC, type = "func", source = "dispatches the state_04 table" }
 Scene_ModeIdle = { addr = 0x801F8428, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
 Scene_ModeIdle_801F8554 = { addr = 0x801F8554, type = "func", source = "scene mode 2 of the state_04 table, in the scene_modes unit" }
 Scene_ModeIdle_801F855C = { addr = 0x801F855C, type = "func", source = "scene mode 3 of the state_04 table, in the scene_modes unit" }

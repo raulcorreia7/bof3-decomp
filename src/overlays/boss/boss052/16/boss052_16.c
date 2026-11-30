@@ -36,6 +36,7 @@ MATCH void Boss_EnemyScriptMode(s32 mode) {
 MATCH void Boss_DoNothing(void) {
 }
 
+/* func_800C19C4 */
 MATCH void func_800C19C4(void) {
 }
 
@@ -135,6 +136,7 @@ MATCH void func_800C1E7C(void) {
     }
 }
 
-MATCH void func_800C1F1C(void) {
+/* func_800C1F1C */
+MATCH void Boss_ResetEffect(void) {
     Effect_Reset();
 }

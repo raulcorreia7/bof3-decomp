@@ -8,6 +8,7 @@ MATCH void Boss_RunMode(void) {
 
 #include "overlays/boss/shared/Boss_InitEnemy2.h"
 
+/* func_800C18AC */
 MATCH void func_800C18AC(s32 mode) {
     D_800C1B60[(u8)mode]();
 }
@@ -24,16 +25,19 @@ MATCH void Boss_DoNothing_800C18EC(void) {
 MATCH void Boss_DoNothing_800C18F4(void) {
 }
 
+/* func_800C18FC */
 MATCH void func_800C18FC(void) {
     SYS_DISPATCH_TASK(D_800C1B6C, 1, g_Self);
 }
 
 #include "overlays/boss/shared/Boss_InitEnemy3.h"
 
+/* func_800C19A4 */
 MATCH void func_800C19A4(s32 mode) {
     D_800C1B9C[(u8)mode]();
 }
 
+/* func_800C19DC */
 MATCH void func_800C19DC(void) {
 }
 

@@ -95,7 +95,8 @@ MATCH void BMagic_ThundrBreathDrawOrb(void) {
     } while (i < 8);
 }
 
-MATCH void func_801EF268(void) {
+/* func_801EF268 */
+MATCH void BMagic_DoNothing(void) {
 }
 
 /* func_801EF270 */

@@ -7,6 +7,7 @@
 
 extern u16 D_800C199C[];
 
+/* func_800C18AC */
 void func_800C18AC(s32 mode);
 
 #endif

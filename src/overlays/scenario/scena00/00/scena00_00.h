@@ -179,7 +179,8 @@ void func_801F7264(void);
 void func_801F72A0(void);
 void func_801F7350(void);
 void func_801F73A8(void);
-void func_801F7440(void);
+/* func_801F7440 */
+void Scene_RunActorStep_801F7440(void);
 void func_801F7670(void);
 void func_801F78EC(volatile SceneLinePoint to, volatile SceneLinePoint from, RGBU8 color);
 void func_801F7A5C(void);
@@ -195,7 +196,8 @@ void func_801F82B4(void);
 void func_801F8360(void);
 /* func_801F85A8 */
 void Scene_DrawTriangle(s32 size, s32 angle_x, s32 angle_y, s32 angle_z);
-void func_801F8748(void);
+/* func_801F8748 */
+void Scene_RunActorMode_801F8748(void);
 void func_801F878C(void);
 void func_801F882C(void);
 void func_801F8930(void);

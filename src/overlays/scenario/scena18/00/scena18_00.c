@@ -21,7 +21,8 @@ MATCH void Scene_ModeEnterArea(void) {
     D_80146872 = 2;
 }
 
-MATCH void func_801F6C68(void) {
+/* func_801F6C68 */
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(D_801F6D78, g_ScenarioState.state_04);
 }
 
@@ -34,11 +35,13 @@ MATCH void Scene_ModeIdle(void) {
 MATCH void func_801F6CEC(void) {
 }
 
-MATCH s32 func_801F6CF4(void) {
+/* func_801F6CF4 */
+MATCH s32 Scene_Scenario18TestArriveTrigger(void) {
     return 0;
 }
 
-MATCH s32 func_801F6CFC(void) {
+/* func_801F6CFC */
+MATCH s32 Scene_Scenario18TestStepTrigger(void) {
     return 0;
 }
 

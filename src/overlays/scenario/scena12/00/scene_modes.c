@@ -8,7 +8,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
-MATCH void func_801F71B8(void) {
+/* func_801F71B8 */
+MATCH void Scene_RunActorStep(void) {
     SYS_DISPATCH_TASK(D_801FD184, 2, g_Self);
 }
 
@@ -69,7 +70,8 @@ MATCH void func_801F7348(void) {
     SCENA12_START_SCRIPT();
 }
 
-MATCH void func_801F73CC(void) {
+/* func_801F73CC */
+MATCH void Scene_RunActorStep_801F73CC(void) {
     SYS_DISPATCH_TASK(D_801FD190, 2, g_Self);
 }
 
@@ -103,7 +105,8 @@ MATCH void func_801F75EC(void) {
 
 #include "shared/Menu_DrawHeaderBar.h"
 
-MATCH void func_801F7BA8(void) {
+/* func_801F7BA8 */
+MATCH void Scene_RunActorMode(void) {
     SYS_DISPATCH_TASK(D_801FD198, 1, g_Self);
 }
 
@@ -432,7 +435,8 @@ MATCH void func_801F7F78(void) {
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801F886C(void) {
+/* func_801F886C */
+MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(D_801FD1C4, g_ScenarioState.state_04);
 }
 

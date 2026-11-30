@@ -280,7 +280,8 @@ MATCH void BMagic_ForetellDrawTiles(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
-MATCH void func_801EF780(void) {
+/* func_801EF780 */
+MATCH void BMagic_DispatchEffectStepAt1(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines + 1, 2, g_Self);
 }
 

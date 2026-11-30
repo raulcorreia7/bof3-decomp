@@ -48,6 +48,7 @@ MATCH void Boss_DoNothing(void) {
 MATCH void Boss_DoNothing_800C19E0(void) {
 }
 
+/* func_800C19E8 */
 MATCH void func_800C19E8(void) {
     SYS_DISPATCH_TASK(D_800C2CE8, 1, g_Self);
 }
@@ -90,6 +91,7 @@ MATCH void func_800C1B50(void) {
 MATCH void Boss_DoNothing_800C1B74(void) {
 }
 
+/* func_800C1B7C */
 MATCH void func_800C1B7C(void) {
 }
 
@@ -168,7 +170,8 @@ MATCH void func_800C1DC4(void) {
     Script_AnimStepLoop();
 }
 
-MATCH void func_800C1EE4(void) {
+/* func_800C1EE4 */
+MATCH void Boss_RunStep_800C1EE4(void) {
     SYS_DISPATCH_TASK(D_800C2D94, 2, g_Self);
 }
 
@@ -213,7 +216,8 @@ MATCH void Boss_EnemyScriptMode4(s32 mode) {
     D_800C2DB8[(u8)mode]();
 }
 
-MATCH void func_800C20AC(void) {
+/* func_800C20AC */
+MATCH void Boss_ClearAction(void) {
     g_Battle.action_type = BATTLE_ACTION_NONE;
 }
 

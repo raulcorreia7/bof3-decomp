@@ -105,7 +105,8 @@ MATCH void BMagic_WeretigerBurst(void) {
     SELF(PartyMember)->header.step++;
 }
 
-MATCH void func_801EF0D8(void) {
+/* func_801EF0D8 */
+MATCH void BMagic_DoNothing(void) {
 }
 
 MATCH void func_801EF0E0(void) {
@@ -149,7 +150,8 @@ MATCH void func_801EF20C(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801EF29C(void) {
+/* func_801EF29C */
+MATCH void BMagic_DoNothing_801EF29C(void) {
 }
 
 /* func_801EF2A4 */
@@ -573,7 +575,8 @@ MATCH void func_801F0D34(void) {
     Effect_Reset();
 }
 
-MATCH void func_801F0D64(void) {
+/* func_801F0D64 */
+MATCH void BMagic_DispatchEffectStep(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines, 2, g_Self);
 }
 

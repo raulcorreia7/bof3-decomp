@@ -11,7 +11,8 @@ MATCH void Scene_FreePaletteFades(void) {
     ACTOR_FREE_PALETTE_FADES();
 }
 
-MATCH void func_801F7A9C(void) {
+/* func_801F7A9C */
+MATCH void Scene_RunActorMode_801F7A9C(void) {
     SYS_DISPATCH_TASK(D_801FCF70, 1, g_Self);
 }
 
@@ -110,7 +111,8 @@ MATCH void func_801F7D80(void) {
     }
 }
 
-MATCH void func_801F7DF0(void) {
+/* func_801F7DF0 */
+MATCH void Scene_RunActorMode_801F7DF0(void) {
     SYS_DISPATCH_TASK(D_801FCF88, 1, g_Self);
 }
 
@@ -239,7 +241,8 @@ MATCH void func_801F8200(s32* vertices, s32 v0, s32 v1, s32 v2) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G3));
 }
 
-MATCH void func_801F82E4(void) {
+/* func_801F82E4 */
+MATCH void Scene_RunActorMode_801F82E4(void) {
     SYS_DISPATCH_TASK(D_801FCF94, 1, g_Self);
 }
 
@@ -274,7 +277,8 @@ MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
-MATCH void func_801F844C(void) {
+/* func_801F844C */
+MATCH void Scene_RunActorMode_801F844C(void) {
     SYS_DISPATCH_TASK(D_801FCFA0, 1, g_Self);
 }
 
@@ -324,7 +328,8 @@ MATCH void Scene_ClearActor_801F85DC(void) {
     Actor_Clear();
 }
 
-MATCH void func_801F85FC(void) {
+/* func_801F85FC */
+MATCH void Scene_RunActorMode_801F85FC(void) {
     SYS_DISPATCH_TASK(D_801FCFAC, 1, g_Self);
 }
 

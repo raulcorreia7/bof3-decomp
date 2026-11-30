@@ -5,6 +5,7 @@ Boss_RunMode = { addr = 0x800C1820, type = "func", source = "body runs the table
 Boss_InitEnemyScript = { addr = 0x800C1864, type = "func", source = "body points the enemy at its script, mode handler and steps (Boss_StartEnemyScript)" }
 Boss_EnemyScriptMode = { addr = 0x800C18BC, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_DoNothing = { addr = 0x800C18F4, type = "func", source = "empty body" }
+func_800C18FC = { addr = 0x800C18FC, type = "func", source = "empty" }
 Boss_DoNothing_800C1904 = { addr = 0x800C1904, type = "func", source = "empty body" }
 Boss_RunModeEnemy2 = { addr = 0x800C190C, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
 Boss_EnemyScriptModeEnemy2 = { addr = 0x800C19B4, type = "func", source = "same body as the named Boss_EnemyScriptMode" }

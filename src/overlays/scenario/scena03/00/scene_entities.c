@@ -91,7 +91,8 @@ MATCH void func_801F73BC(void) {
     }
 }
 
-MATCH void func_801F7508(void) {
+/* func_801F7508 */
+MATCH void Scene_RunActorMode(void) {
     SYS_DISPATCH_TASK(D_801FCF50, 1, g_Self);
 }
 

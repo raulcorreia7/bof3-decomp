@@ -655,3 +655,7 @@ Fishing_ShowLocation = { addr = 0x801F2C38, type = "func", source = "Prints the 
 # (src/engine/game/00/game_00.h); a row exists only for a type:func
 # boundary or a sized data-table label.
 # .data tables of the GAME.EMI entry-0 overlay.
+g_Scenario18Handlers = { addr = 0x801F6D58, source = "The ScenarioHandlers record of scenario 18: g_ScenarioHandlers[18] points at it." }
+g_Scenario19Handlers = { addr = 0x801F6DBC, source = "The ScenarioHandlers record of scenario 19: g_ScenarioHandlers[19] points at it." }
+g_Scenario17Handlers = { addr = 0x801F9728, source = "The ScenarioHandlers record of scenario 17: g_ScenarioHandlers[17] points at it." }
+g_Scenario14Handlers = { addr = 0x801FC404, source = "The ScenarioHandlers record of scenario 14: g_ScenarioHandlers[14] points at it." }

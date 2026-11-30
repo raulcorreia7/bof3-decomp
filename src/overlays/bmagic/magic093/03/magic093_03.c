@@ -82,6 +82,7 @@ MATCH void func_801EF02C(void) {
 
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
+/* func_801EF0C4 */
 MATCH void func_801EF0C4(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 2, g_Self);
 }

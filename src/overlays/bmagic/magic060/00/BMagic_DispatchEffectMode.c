@@ -123,7 +123,8 @@ MATCH void func_801F0428(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256));
 }
 
-MATCH void func_801F07E8(void) {
+/* func_801F07E8 */
+MATCH void BMagic_DispatchEffectStepAt11(void) {
     SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines + 11, 2, g_Self);
 }
 

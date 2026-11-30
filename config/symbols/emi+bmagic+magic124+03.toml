@@ -10,6 +10,7 @@ BMagic_ThundrBreathStart = { addr = 0x801EEDD8, type = "func", source = "ThundrB
 Effect_RequestTargetOnTimerZero = { addr = 0x801EEF88, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero asks the target selector for targets (Battle_ApplyDamageFlags with 0x10) and advances header.mode (byte 0x01) in magic124 (ThundrBreath)." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EF050, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic124 (ThundrBreath)." }
 BMagic_ThundrBreathDrawOrb = { addr = 0x801EF0B0, type = "func", source = "ThundrBreath effect routine: draw orb. Role read from the body, with the port's routine at the same address as evidence." }
+BMagic_DoNothing = { addr = 0x801EF268, type = "func", source = "empty" }
 BMagic_DispatchEffectMode = { addr = 0x801EF270, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic124." }
 BMagic_ThundrBreathThunderBoltTask = { addr = 0x801EF2B4, type = "func", source = "ThundrBreath effect routine: thunder bolt task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_ThundrBreathThunderBoltAim = { addr = 0x801EF3FC, type = "func", source = "ThundrBreath effect routine: thunder bolt aim. Role read from the body, with the port's routine at the same address as evidence." }

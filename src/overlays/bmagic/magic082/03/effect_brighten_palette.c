@@ -202,7 +202,8 @@ MATCH void BMagic_SteroidsRingDrawBand(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
 }
 
-MATCH void func_801EFD30(void) {
+/* func_801EFD30 */
+MATCH void BMagic_DispatchEffectStepAt5(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 5), 2, g_Self);
 }
 
