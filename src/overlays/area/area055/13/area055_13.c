@@ -13,7 +13,7 @@ MATCH s32 Area_AnswerMasterWisdomFruit(void) {
     } else {
         g_UIMessageRequest = MSG_AREA055_MASTER_FAREWELL;
     }
-    g_MenuMasterStep = 6;
+    g_MenuMasterStep = MASTER_STEP_APPLY_MODE;
 }
 
 /* func_801F2C88 */

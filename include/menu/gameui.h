@@ -212,6 +212,17 @@ typedef enum GameRequest {
     UI_MessageStartArea(id);                \
     g_GameStateIndex = GAME_REQUEST_MESSAGE
 
+/* The rows of g_MasterMenuStepRoutines, the steps of the master menu g_MenuMasterStep selects; each is named for its handler. */
+typedef enum MasterStep {
+    MASTER_STEP_START      = 0, /* Master_Start */
+    MASTER_STEP_GREETING   = 1, /* Master_RunGreeting */
+    MASTER_STEP_OFFER      = 2, /* Master_RunOffer */
+    MASTER_STEP_ENROLL     = 3, /* Master_RunEnroll */
+    MASTER_STEP_QUIT       = 4, /* Master_RunQuit */
+    MASTER_STEP_LESSON     = 5, /* Master_RunLesson */
+    MASTER_STEP_APPLY_MODE = 6, /* Menu_ApplyMasterMode */
+} MasterStep;
+
 /* The rows of g_GameModeRoutines, the full-screen modes Game_RunMain runs. */
 typedef enum GameMode {
     GAME_MODE_NEW_GAME     = 0,

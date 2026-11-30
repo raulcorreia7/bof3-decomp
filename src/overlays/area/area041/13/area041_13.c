@@ -382,7 +382,7 @@ MATCH void Area_AnswerTradeItems(void) {
         value = 0x64;
     }
     g_UIMessageRequest = value;
-    g_MenuMasterStep   = 6;
+    g_MenuMasterStep   = MASTER_STEP_APPLY_MODE;
 }
 
 /* func_801F3CD4 */
