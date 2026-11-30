@@ -6,18 +6,21 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* The commu04 overlay entry: the shared commu step byte selects the handler,
  * then the menu panels refresh while the game state is still zero. */
-MATCH void func_801D0C04(void) {
+/* func_801D0C04 */
+MATCH void Fairy_RunCopyShop(void) {
     g_Commu04StepRoutines[D_801F294C]();
     if (g_GameStateIndex == GAME_REQUEST_IDLE) {
         UI_PanelUpdateTasks();
     }
 }
 
-MATCH void func_801D0C5C(void) {
+/* func_801D0C5C */
+MATCH void Fairy_RunCopyShopSteps(void) {
     SYS_DISPATCH_BYTE(g_Commu04Step0StepRoutines, D_801F294D);
 }
 
-MATCH void func_801D0C98(void) {
+/* func_801D0C98 */
+MATCH void Fairy_AskCopyItem(void) {
     u8* state = &g_GameStateIndex;
 
     if (*state != GAME_REQUEST_MESSAGE) {
@@ -27,17 +30,19 @@ MATCH void func_801D0C98(void) {
     }
 }
 
-MATCH void func_801D0CF4(void) {
+/* func_801D0CF4 */
+MATCH void Fairy_OpenCopyItemPanel(void) {
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
         UI_PanelResetTasks();
-        func_801D16A4();
+        Fairy_SetupCopyItemPanel();
         D_801D1774 = 4;
         D_801F294D += 1;
     }
 }
 
 /* The fairy job picker: the choice panel walks the item list and confirm stores the pick. */
-MATCH void func_801D0D4C(void) {
+/* func_801D0D4C */
+MATCH void Fairy_PickCopyItem(void) {
     s32 buttons;
     u32 row_limit;
     u32 row_count;
@@ -142,7 +147,8 @@ MATCH void func_801D0D4C(void) {
     }
 }
 
-MATCH void func_801D11DC(void) {
+/* func_801D11DC */
+MATCH void Fairy_CloseCopyItemPanel(void) {
     if (D_801D1774 < 4U) {
         D_801D1774 += 1;
     }
@@ -155,7 +161,8 @@ MATCH void func_801D11DC(void) {
     }
 }
 
-MATCH void func_801D12C8(void) {
+/* func_801D12C8 */
+MATCH void Fairy_ConfirmCopyItem(void) {
     u8* record;
     s32 i;
     u8  flags;
@@ -203,7 +210,8 @@ MATCH void func_801D12C8(void) {
     g_GameStateIndex = GAME_REQUEST_MESSAGE;
 }
 
-MATCH void func_801D1568(void) {
+/* func_801D1568 */
+MATCH void Fairy_StartCopyJob(void) {
     u8* selection;
     u8  step;
     u8  job_index;
@@ -220,7 +228,8 @@ MATCH void func_801D1568(void) {
     }
 }
 
-MATCH void func_801D1628(void) {
+/* func_801D1628 */
+MATCH void Fairy_AskChooseOtherItem(void) {
     u8* state = &g_GameStateIndex;
 
     if (*state != GAME_REQUEST_MESSAGE) {
@@ -231,7 +240,8 @@ MATCH void func_801D1628(void) {
 
 #include "overlays/commu/shared/Fairy_EndCommuScene.h"
 
-MATCH void func_801D16A4(void) {
+/* func_801D16A4 */
+MATCH void Fairy_SetupCopyItemPanel(void) {
     g_UIPanelTasks[0].panel    = 2;
     g_UIPanelTasks[0].mode     = 0;
     g_UIPanelTasks[0].state    = 2;

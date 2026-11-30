@@ -4,14 +4,15 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801D129C(s16 x, s16 y, u8 group) {
+/* func_801D129C */
+MATCH void Fairy_DrawBirthPage(s16 x, s16 y, u8 group) {
     s32 i;
     s16 row_y;
     u8* buffer;
 
     UI_TextDraw(x + 0x28, y, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, MSG_AREA175_POPULATION_CHANGE));
     row_y = y + 0x14;
-    func_801D0F50(x + 8, row_y, 0);
+    Fairy_DrawReportIcon(x + 8, row_y, 0);
     UI_TextDraw(x + 0x18, row_y, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, MSG_AREA175_BIRTH));
     buffer = g_UITextFormatBuffer;
     /* The row-count format and its two captions sit in the unit's data. */
@@ -30,7 +31,8 @@ MATCH void func_801D129C(s16 x, s16 y, u8 group) {
     }
 }
 
-MATCH void func_801D14C8(s16 x, s16 y, u8 group) {
+/* func_801D14C8 */
+MATCH void Fairy_DrawUpdatePage(s16 x, s16 y, u8 group) {
     s32 i;
     s32 j;
     s32 k;
@@ -60,7 +62,8 @@ next:
     }
 }
 
-MATCH void func_801D1670(s16 x, s16 y, u16 u, u16 v, u8 width) {
+/* func_801D1670 */
+MATCH void Fairy_DrawReportStrip(s16 x, s16 y, u16 u, u16 v, u8 width) {
     SPRT* sprite;
 
     sprite = (SPRT*)g_GfxPrimCursor;
@@ -73,7 +76,8 @@ MATCH void func_801D1670(s16 x, s16 y, u16 u, u16 v, u8 width) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 }
 
-MATCH void func_801D1724(u16 x, u16 y) {
+/* func_801D1724 */
+MATCH void Fairy_DrawReportFrame(u16 x, u16 y) {
     s32 dy;
     s32 i;
     s32 j;
@@ -84,17 +88,17 @@ MATCH void func_801D1724(u16 x, u16 y) {
     GFX_SET_DRAW_MODE(tpage);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
     for (i = 0; i < 16; i++) {
-        func_801D1670(x + i * 0x10, y, D_801D199C[i][0], D_801D199C[i][1], 0);
+        Fairy_DrawReportStrip(x + i * 0x10, y, D_801D199C[i][0], D_801D199C[i][1], 0);
     }
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 10; j++) {
             dy    = j * 0x10 + 0x10;
             row_y = y + dy;
-            func_801D1670(x + i * 0x40, row_y, (D_801D19DC[j][0] & 1) << 5, (D_801D19DC[j][0] << 3) & 0xF0, 1);
-            func_801D1670(x + i * 0x40 + 0x20, row_y, (D_801D19DC[j][1] & 1) << 5, (D_801D19DC[j][1] << 3) & 0xF0, 1);
+            Fairy_DrawReportStrip(x + i * 0x40, row_y, (D_801D19DC[j][0] & 1) << 5, (D_801D19DC[j][0] << 3) & 0xF0, 1);
+            Fairy_DrawReportStrip(x + i * 0x40 + 0x20, row_y, (D_801D19DC[j][1] & 1) << 5, (D_801D19DC[j][1] << 3) & 0xF0, 1);
         }
     }
     for (i = 0; i < 16; i++) {
-        func_801D1670(x + i * 0x10, y + 0xB0, D_801D19BC[i][0], D_801D19BC[i][1], 0);
+        Fairy_DrawReportStrip(x + i * 0x10, y + 0xB0, D_801D19BC[i][0], D_801D19BC[i][1], 0);
     }
 }

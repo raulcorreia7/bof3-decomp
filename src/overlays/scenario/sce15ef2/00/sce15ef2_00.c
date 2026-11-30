@@ -5,14 +5,16 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801D0C04(void) {
+/* func_801D0C04 */
+MATCH void Scene_Scenario15GlowRun(void) {
     D_801D1B1C[SELF(Actor)->header.mode]();
     if (SELF(Actor)->header.mode != 0) {
-        func_801D1218(&SELF(Actor)->pos, (s16)SELF(Actor)->vel.x, 7);
+        Scene_Scenario15GlowDraw(&SELF(Actor)->pos, (s16)SELF(Actor)->vel.x, 7);
     }
 }
 
-MATCH void func_801D0C70(void) {
+/* func_801D0C70 */
+MATCH void Scene_Scenario15GlowStart(void) {
     u8* work;
     u8* step;
 
@@ -23,7 +25,8 @@ MATCH void func_801D0C70(void) {
     step[1]++;
 }
 
-MATCH void func_801D0CA0(void) {
+/* func_801D0CA0 */
+MATCH void Scene_Scenario15GlowGrow(void) {
     Actor* work;
     u8     timer;
 
@@ -37,7 +40,8 @@ MATCH void func_801D0CA0(void) {
     }
 }
 
-MATCH void func_801D0D00(void) {
+/* func_801D0D00 */
+MATCH void Scene_Scenario15GlowHold(void) {
     u8 timer;
 
     timer              = SELF(Actor)->timer - 1;
@@ -48,7 +52,8 @@ MATCH void func_801D0D00(void) {
     }
 }
 
-MATCH void func_801D0D5C(void) {
+/* func_801D0D5C */
+MATCH void Scene_Scenario15GlowShrink(void) {
     Actor* work;
     u8     timer;
 
@@ -61,13 +66,15 @@ MATCH void func_801D0D5C(void) {
     }
 }
 
-MATCH void func_801D0DA4(void) {
+/* func_801D0DA4 */
+MATCH void Scene_Scenario15ScanRun(void) {
     SYS_DISPATCH_TASK(D_801D1B2C, 1, g_Self);
 }
 
 #include "overlays/scenario/shared/Scene_EndScan.h"
 
-MATCH void func_801D0E30(void) {
+/* func_801D0E30 */
+MATCH void Scene_Scenario15ScanSpawn(void) {
     u8 timer;
 
     timer = SELF(Actor)->timer;
@@ -83,20 +90,23 @@ MATCH void func_801D0E30(void) {
     }
 }
 
-MATCH void func_801D0EC4(void) {
+/* func_801D0EC4 */
+MATCH void Scene_Scenario15ScanDrain(void) {
     if (!(Scene_UpdateScanBars(240) & BYTE_MASK)) {
         Actor_Clear();
     }
 }
 
-MATCH void func_801D0EF8(void) {
+/* func_801D0EF8 */
+MATCH void Scene_Scenario15EllipseRun(void) {
     SYS_DISPATCH_TASK(D_801D1B38, 1, g_Self);
     if (SELF(Actor)->header.mode != 0) {
-        func_801D17A0((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, 0x80);
+        Scene_Scenario15EllipseDraw((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, 0x80);
     }
 }
 
-MATCH void func_801D0F68(void) {
+/* func_801D0F68 */
+MATCH void Scene_Scenario15EllipseStart(void) {
     Actor* work;
 
     work                     = SELF(Actor);
@@ -106,7 +116,8 @@ MATCH void func_801D0F68(void) {
     SELF(Actor)->header.mode = SELF(Actor)->header.mode + 1;
 }
 
-MATCH void func_801D0F9C(void) {
+/* func_801D0F9C */
+MATCH void Scene_Scenario15EllipseGrow(void) {
     Actor* work;
     u8     timer;
 
@@ -121,14 +132,16 @@ MATCH void func_801D0F9C(void) {
     }
 }
 
-MATCH void func_801D1008(void) {
+/* func_801D1008 */
+MATCH void Scene_Scenario15EllipseHold(void) {
     if (g_ScriptVars[0] == 9) {
         SELF(Actor)->timer       = 30;
         SELF(Actor)->header.mode = SELF(Actor)->header.mode + 1;
     }
 }
 
-MATCH void func_801D1050(void) {
+/* func_801D1050 */
+MATCH void Scene_Scenario15EllipseShrink(void) {
     Actor* work;
     u8     timer;
 
@@ -142,11 +155,13 @@ MATCH void func_801D1050(void) {
     }
 }
 
-MATCH void func_801D10A4(void) {
+/* func_801D10A4 */
+MATCH void Scene_Scenario15RedGradientRun(void) {
     SYS_DISPATCH_TASK(D_801D1B48, 1, g_Self);
 }
 
-MATCH void func_801D10E8(void) {
+/* func_801D10E8 */
+MATCH void Scene_Scenario15RedGradientStart(void) {
     u8* work;
 
     work    = SELF(u8);
@@ -155,7 +170,8 @@ MATCH void func_801D10E8(void) {
     work[1]++;
 }
 
-MATCH void func_801D1118(void) {
+/* func_801D1118 */
+MATCH void Scene_Scenario15RedGradientFadeIn(void) {
     Scene_DrawRedGradient(-(SELF(Actor)->timer << 4) & BYTE_MASK);
     if (--SELF(Actor)->timer == 0) {
         SELF(Actor)->timer = 16;
@@ -163,13 +179,15 @@ MATCH void func_801D1118(void) {
     }
 }
 
-MATCH void func_801D11A4(void) {
+/* func_801D11A4 */
+MATCH void Scene_Scenario15RedGradientFadeOut(void) {
     u8 timer;
 
     SCENE_RED_GRADIENT_FADE(timer, 0x10, 4);
 }
 
-MATCH void func_801D1218(WorldPos* pos, s16 y, s32 mode) {
+/* func_801D1218 */
+MATCH void Scene_Scenario15GlowDraw(WorldPos* pos, s16 y, s32 mode) {
     DVECTOR  screen;
     DVECTOR  point;
     DVECTOR  size;
@@ -213,7 +231,8 @@ MATCH void func_801D1218(WorldPos* pos, s16 y, s32 mode) {
 
 #include "overlays/scenario/shared/Scene_UpdateScanBars.h"
 
-MATCH void func_801D17A0(s16 half_width, s16 half_height, u8 shade) {
+/* func_801D17A0 */
+MATCH void Scene_Scenario15EllipseDraw(s16 half_width, s16 half_height, u8 shade) {
     POLY_G3* prim;
     u16      tpage;
     s32      phase;

@@ -1,21 +1,21 @@
 #include "commu03_06.h"
 
 void Fairy_EndCommuScene(void);
-void func_801D0C80(void);
-void func_801D0CBC(void);
-void func_801D0D60(void);
-void func_801D0DEC(void);
-void func_801D0E28(void);
-void func_801D1000(void);
-void func_801D1058(void);
-void func_801D1094(void);
-void func_801D1124(void);
-void func_801D1184(void);
+void Fairy_RunMusicRoomOpen(void);
+void Fairy_InitMusicRoom(void);
+void Fairy_SlideInMusicRoom(void);
+void Fairy_RunMusicRoomSelect(void);
+void Fairy_SelectMusicTrack(void);
+void Fairy_PlayMusicTrack(void);
+void Fairy_RunMusicRoomClose(void);
+void Fairy_RestoreMusicRoomBgm(void);
+void Fairy_PlayRestoredBgm(void);
+void Fairy_SlideOutMusicRoom(void);
 
-Callback    g_Commu03StepRoutines[3]      = {func_801D0C80, func_801D0DEC, func_801D1058};
-Callback    g_Commu03Step0StepRoutines[2] = {func_801D0CBC, func_801D0D60};
-Callback    g_Commu03Step1StepRoutines[2] = {func_801D0E28, func_801D1000};
-Callback    g_Commu03Step2StepRoutines[4] = {func_801D1094, func_801D1124, func_801D1184, Fairy_EndCommuScene};
+Callback    g_Commu03StepRoutines[3]      = {Fairy_RunMusicRoomOpen, Fairy_RunMusicRoomSelect, Fairy_RunMusicRoomClose};
+Callback    g_Commu03Step0StepRoutines[2] = {Fairy_InitMusicRoom, Fairy_SlideInMusicRoom};
+Callback    g_Commu03Step1StepRoutines[2] = {Fairy_SelectMusicTrack, Fairy_PlayMusicTrack};
+Callback    g_Commu03Step2StepRoutines[4] = {Fairy_RestoreMusicRoomBgm, Fairy_PlayRestoredBgm, Fairy_SlideOutMusicRoom, Fairy_EndCommuScene};
 static char s_gap_801D18F4[4]             = ">>>";
 static u8   s_gap_801D18F8[8]             = {
     0x81, 0x00, 0x00, 0x00, 0x82, 0x00, 0x00, 0x00,

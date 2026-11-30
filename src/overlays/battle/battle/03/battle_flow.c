@@ -1,0 +1,291 @@
+/* The battle loop: the mode and step dispatch, the reset, the opening panels and the intro. */
+#include "battle_03.h"
+
+/* func_801D1014 */
+MATCH void Battle_Update(void) {
+    s32 status = g_Battle.flags;
+
+    if (!(status & BATTLE_STATE_WINDOW_BUSY) && ((g_UIPanelTasks[0].active == 0) || (g_Battle.phase.mode == BATTLE_MODE_RESULT)) &&
+        ((g_Battle.outcome.event_flags & 0x2) == 0 || (g_Battle.phase.mode == BATTLE_MODE_RESULT))) {
+        Battle_DispatchMode();
+    }
+    Battle_UpdateParty();
+    Battle_UpdateEnemies();
+    Battle_UpdateEvents();
+    Camera_Update();
+    Battle_UpdateEffects();
+    Battle_UpdatePartyActors();
+    Battle_UpdateEnemyActors();
+    if (BATTLE_IS_SCRIPTED()) {
+        func_801A0514();
+    } else {
+        func_801A061C();
+    }
+    Area_UpdateParty();
+    Actor_DispatchAll();
+    GFX_PaletteUpdateAnimations();
+    func_8019625C();
+    UI_PanelUpdateTasks();
+    Area_SceneDraw();
+}
+
+/* func_801D112C */
+MATCH void Battle_DispatchMode(void) {
+    BattleModeRoutines handlers;
+
+    handlers = g_BattleModeRoutines;
+    if (BATTLE_IS_SCRIPTED()) {
+        if (g_Battle.phase.mode != BATTLE_MODE_ENTRANCE) {
+            g_Battle.boss_event_hook(BOSS_EVENT_TICK);
+        }
+    }
+    handlers.modes[g_Battle.phase.mode]();
+}
+
+/* func_801D11D8 */
+MATCH void Battle_DispatchStep(void) {
+    Callback handlers[2] = {Battle_Reset, Battle_DispatchEntrance};
+
+    handlers[g_Battle.phase.step]();
+}
+
+/* Resets the battle: clears the battle state, the living player
+ * count and the per-slot rows, then hands the first live battler the work
+ * pointer.
+ */
+/* func_801D1228 */
+MATCH void Battle_Reset(void) {
+    u8*  living_count;
+    u8*  count_ptr;
+    u16* mirror;
+    u16* stage;
+    u8   slot;
+    u8   index;
+
+    Battle_ClearEventSlots();
+    slot          = 0;
+    living_count  = &g_Battle.living_party_count;
+    *living_count = 0;
+    if (g_Battle.party_count != 0) {
+        count_ptr = living_count;
+        do {
+            if (!(Battle_SlotIsBlocked(slot & BYTE_MASK) & BYTE_MASK)) {
+                *count_ptr += 1;
+            }
+            slot += 1;
+        } while ((u32)(slot & BYTE_MASK) < (u8)g_Battle.party_count);
+    }
+    g_BattleMessageSlot           = (u8*)g_Game.members;
+    g_Battle.panel_widths[0]      = 8;
+    g_Battle.selection            = 0;
+    g_Battle.cursor.panel_entry   = 0;
+    D_801462E7                    = 0;
+    g_Battle.panel_slot           = 0;
+    g_Battle.flags                = 0;
+    g_Battle.outcome.result       = 0;
+    D_801463D0                    = 1;
+    g_Battle.outcome.reward_zenny = 0;
+    g_Battle.outcome.reward_exp   = 0;
+    g_Battle.outcome.attempts     = 0;
+    g_Battle.boss_flags           = 0;
+    D_801463BA                    = 0;
+    g_Battle.pending_status       = 0;
+    g_Battle.outcome.drop_count   = 0;
+    D_801463C2                    = 0;
+    g_Battle.unk_EA[1]            = 0;
+    g_Battle.unk_EA[0]            = 0;
+    g_Battle.action_lock          = 0;
+    g_Battle.unk_F4[3]            = 0;
+    g_Battle.selection_latch      = 0;
+    g_Battle.dragon_form          = 0;
+    g_AreaCameraHeightDelta       = 0;
+    func_800ABBA4();
+    Battle_ClearEffectSlots();
+    func_801DDB7C();
+    for (slot = 0; slot < 3; slot++) {
+        if (ACTOR_IN_USE(g_Game.members[slot])) {
+            g_Game.members[slot].chr.base = g_Game.members[slot].chr.stats;
+            if (g_Game.members[slot].chr.hp < (u32)(g_Game.members[slot].chr.stats.max_hp >> 2)) {
+                g_Game.members[slot].chr.status = g_Game.members[slot].chr.status | 0x2000;
+            } else {
+                g_Game.members[slot].chr.status = g_Game.members[slot].chr.status & 0xDFFF;
+            }
+            g_Game.members[slot].u.turn.damage_flags.value          = 0;
+            g_Game.members[slot].u.turn.action_flags.volatile_value = 0;
+            g_Game.members[slot].u.turn.command.type                = 0;
+            g_Game.members[slot].u.turn.counter                     = 0;
+            g_Game.members[slot].charge_counter                     = 0;
+            g_Game.members[slot].status_counter                     = 0;
+            g_Game.members[slot].focus_counter                      = 0;
+            g_Game.members[slot].unk_139                            = 0;
+            for (index = 0; index < 8; index++) {
+                g_Game.members[slot].status.unk_12C[index] = 0;
+            }
+        }
+    }
+    Battle_ApplyFormationStats();
+    for (slot = 0; slot < 3; slot++) {
+        if (ACTOR_IN_USE(g_Game.members[slot])) {
+            g_Game.members[slot].chr.stats = g_Game.members[slot].chr.base;
+        }
+    }
+    for (slot = 0; slot < 0x10; slot++) {
+        mirror              = GAME_PALETTE_MIRROR_U16;
+        stage               = (u16*)GAME_PALETTE_STAGE;
+        mirror[0xF0 + slot] = stage[0xF0 + slot];
+    }
+    GFX_PaletteCopy(0x1A);
+    GFX_PaletteCopy(0x1B);
+    for (slot = 0; slot < 0xB; slot++) {
+        if (slot < 3) {
+            if (ACTOR_IN_USE(g_Game.members[slot])) {
+                SELF_SET(&g_Game.members[slot]);
+                goto found; /* joins the shared work-pointer exit */
+            }
+        } else if (!(Battle_SlotIsBlocked(slot) & BYTE_MASK) && (g_Battle.encounter != 37)) {
+            SELF_SET(g_BattleEnemies + ((slot * 36u - slot) * 8u));
+        found: /* the live battler's work pointer */
+            GFX_PaletteUploadRows();
+        }
+    }
+    if (BATTLE_IS_RANDOM()) {
+        EMI_ArchiveLoad(g_GameAreaId + EMI_SLOT_ENEMY);
+        slot = 0;
+    }
+    for (slot = 0; slot < 0x10; slot++) {
+        g_Battle.unk_84[slot] = 0;
+    }
+    if (BATTLE_IS_SCRIPTED()) {
+        g_Battle.boss_event_hook(BOSS_EVENT_BATTLE_RESET);
+    }
+    g_Battle.phase.step += 1;
+}
+
+/* Copies the four entrance sub-step words at 0x801D0C1C to the stack
+ * and dispatches the entry the sub-step byte 0x801462E2 selects.
+ */
+/* func_801D17C4 */
+MATCH void Battle_DispatchEntrance(void) {
+    BattleEntranceStepRoutines handlers;
+
+    handlers = g_BattleEntrances;
+    handlers.steps[g_Battle.phase.sub_step]();
+}
+
+/* Reserves the battle stage's selection panel entries and fills one ring record per active battler
+ * from its stage tables.
+ */
+/* func_801D1828 */
+MATCH void Battle_OpenPanels(void) {
+    u8* group;
+    u8  slot;
+    u8  battler;
+    u8  first;
+    u8* counter;
+    s32 index;
+    s16 panel_x;
+    s16 panel_y;
+
+    D_801EBF04               = 0;
+    D_801EC328               = 0;
+    slot                     = UI_PanelOpenTask(0x14, 3) & BYTE_MASK;
+    D_80148332[slot].mode_00 = 7;
+    D_80148332[slot].x_02    = 0x14;
+    D_80148332[slot].unk_01  = 0;
+    D_80148332[slot].y_04    = -0x16;
+    group                    = &g_Battle.outcome.surprise;
+    if (*group == 1) {
+        Battle_AddMessage(2, 0x30, UI_MessageGetText(BATTLE_TEXT_INITIATIVE_PARTY));
+    }
+    if (*group == 2) {
+        Battle_AddMessage(2, 0x30, UI_MessageGetText(BATTLE_TEXT_INITIATIVE_OPPONENT));
+    }
+    for (battler = 0; battler < BATTLE_PARTY_CHARACTERS_COUNT; battler++) {
+        if (ACTOR_IN_USE(g_Game.members[battler])) {
+            UI_PanelOpenTask((battler + MENU_PANEL_BATTLER_FIRST) & BYTE_MASK, 3);
+            D_80148332[MENU_PANEL_BATTLER_FIRST + battler].mode_00 = 5;
+            D_80148332[MENU_PANEL_BATTLER_FIRST + battler].unk_01  = 0;
+            first                                                  = g_Game.members[battler].facing;
+            index                                                  = first * CHAR_ID_GARR + g_Game.members[battler].chr.character_id * 8;
+            panel_x                                                = g_Game.members[battler].screen_x.value + g_BattlePanelOffsets[index];
+            panel_x                                                = D_801EAEA4[(g_Battle.scroll_dir & 0xFE) ^ 0x2] + panel_x;
+            D_80148332[MENU_PANEL_BATTLER_FIRST + battler].x_02    = panel_x;
+            /* The y lookup reloads the row bytes; the x store may have changed them. */
+            index                                                  = g_Game.members[battler].facing * CHAR_ID_GARR + g_Game.members[battler].chr.character_id * 8;
+            panel_y                                                = g_Game.members[battler].screen_y.value + (g_BattlePanelOffsets + 1)[index] + 0xC;
+            D_80148332[MENU_PANEL_BATTLER_FIRST + battler].battler = battler;
+            D_80148332[MENU_PANEL_BATTLER_FIRST + battler].unk_06  = 0;
+            D_80148332[MENU_PANEL_BATTLER_FIRST + battler].unk_07  = 0;
+            D_80148332[MENU_PANEL_BATTLER_FIRST + battler].y_04    = panel_y;
+        }
+    }
+    Battle_OpenPartyPanel(0);
+    Battle_PlaceEnemyPanels();
+    counter = &g_Battle.phase.sub_step;
+    *counter += 1;
+}
+
+/* func_801D1AB4 */
+MATCH void Battle_WaitForUI(void) {
+    u8* counter;
+
+    if (g_UIPanelTasks[1].state == 1) {
+        /* Retail materialises &g_Battle.phase.sub_step once and reads and writes the
+         * sub-step byte through it; a direct `+= 1` repeats lui. */
+        counter = &g_Battle.phase.sub_step;
+        *counter += 1;
+    }
+}
+
+/* func_801D1AE8 */
+MATCH void Battle_InitPanels(void) {
+    s32 i;
+    s32 index;
+    u8* counter;
+
+    func_801D9388(0);
+    i = 0;
+    if (g_Battle.outcome.surprise >= 2u) {
+        g_UIPanelTasks[2].state = 2u;
+        do {
+            index                        = i & BYTE_MASK;
+            g_Battle.panel_widths[index] = 0;
+            i += 1;
+        } while ((i & BYTE_MASK) < 7u);
+    } else {
+        do {
+            index                        = i & BYTE_MASK;
+            g_Battle.panel_widths[index] = 0x10;
+            i += 1;
+        } while ((i & BYTE_MASK) < 7u);
+    }
+    /* Retail keeps the sub-step byte's address in a register for the increment;
+     * a direct `+= 1` repeats lui. */
+    counter = &g_Battle.phase.sub_step;
+    *counter += 1;
+}
+
+/* func_801D1B94 */
+MATCH void Battle_EnterIntro(void) {
+    u8* value;
+    u8  mode;
+    u8* counter;
+
+    /* Retail materialises &g_Battle.outcome.surprise once and reloads the group byte where the
+     * source reads it twice; a scalar read repeats lui. */
+    value = &g_BattleOutcome.surprise;
+    if (((*value >= 2) || (g_UIPanelTasks[2].state == 1)) && ((func_801DE92C() & BYTE_MASK) == 0) && (EMI_IsReady() != 0)) {
+        mode = 2;
+        if (*value < 2) {
+            mode = 1;
+        }
+        func_801D93E4(mode);
+        func_801D9428(2);
+        /* Retail keeps the mode byte's address in a register for the increment;
+         * a direct `+= 1` repeats lui. */
+        counter                 = &g_Battle.phase.mode;
+        g_Battle.phase.step     = 0;
+        g_Battle.phase.sub_step = 0;
+        *counter += 1;
+    }
+}

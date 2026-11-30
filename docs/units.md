@@ -189,6 +189,16 @@ is its own unit and takes one name in every image: `area_screen`, `area_screen_s
 define is per unit; `area099/13` is the example. An image whose draft row names a function file
 (`magic060/00`, `func_801EFCE8`) keeps that file until the draft is matched.
 
+Menu and battle overlays fold by role. A unit takes the name of what its functions do (`menu_save_slots`,
+`battle_round_end`); its `.rodata` and `.data` rows take the unit's name, and a data table that the
+draft measurement must still see stays in its own `<unit>_data.c`, since `tools/match.sh` does not
+cover a draft whose data its own unit defines. The window kit that recurs in the menu overlays is one
+name in every image: `menu_windows`, `menu_equip_windows`, `menu_inventory_windows`. A function that
+declares a global at another width than its image header, or that defines a macro before the header
+include (`TASK_VOLATILE`, `FAKE_DECL_SELF_VOLATILE`), either spells the declaration through a one-line
+macro in its unit or is its own unit. A header that holds a function body keeps the position of that
+function in its unit, because the include sets the link order.
+
 Files counted include data files and headers. bmagic and plchar already hold one or a few units
 per image.
 

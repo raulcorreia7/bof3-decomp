@@ -1,0 +1,130 @@
+/* The turn cursor, the stat and rate scaling and the pending state of the battle slots. */
+#include "battle_03.h"
+
+/* func_801DDFEC */
+MATCH void Battle_GetTurnCursor(u32 battler_index) {
+    u32 index;
+    u32 battler;
+    u32 substate;
+
+    if ((battler_index & BYTE_MASK) >= 3u) {
+        return;
+    }
+    index = g_Battle.turn_cursor - 1u;
+    /* enter the scan at its bound test */
+    goto check;
+    for (;;) {
+    body:
+        battler = g_Battle.turn_order[index & BYTE_MASK];
+        if (battler == (battler_index & BYTE_MASK)) {
+            if (g_Game.members[battler].u.turn.command.type != BATTLE_COMMAND_ITEM) {
+                return;
+            }
+            substate = g_Game.members[battler].u.turn.command.id;
+            if ((substate >> 8) != 0u) {
+                return;
+            }
+            func_801DDE7C(g_Game.members[battler].u.turn.choice, substate);
+            return;
+        }
+        index += 1u;
+    check:
+        if ((index & BYTE_MASK) < g_Battle.turn_count) {
+            /* next ranked owner */
+            goto body;
+        }
+        return;
+    }
+}
+
+/* func_801DE0AC */
+MATCH s16 Battle_ScaleStat(s32 stat, s32 percent) {
+    s32 value;
+
+    value = (stat * percent) / 100;
+    if (value >= 1000) {
+        value = 999;
+    }
+    CLAMP_MIN(value, 0);
+    return value;
+}
+
+MATCH s16 func_801DE0F8(s32 base, s32 percent) {
+    s32 value;
+
+    value = (base * percent) / 100;
+    if (value >= 10000) {
+        value = 9999;
+    }
+    CLAMP_MIN(value, 0);
+    return value;
+}
+
+/* func_801DE144 */
+MATCH s16 Battle_ScaleRate(s32 base, s32 percent) {
+    s32 value;
+
+    value = (base * percent) / 100;
+    if (value >= 101) {
+        value = 100;
+    }
+    CLAMP_MIN(value, 0);
+    return value;
+}
+
+MATCH void Battle_SetSlotPending(u32 slot) {
+    u16* pending_bits = &D_801463C2;
+
+    *pending_bits |= BIT(slot);
+}
+
+MATCH void Battle_ClearSlotPending(u32 slot) {
+    u16* pending_bits = &D_801463C2;
+
+    *pending_bits &= ~(1u << slot);
+}
+
+/* Arms a queued action for every live battler: copies the battler's work
+ * record into the next free queued slot and seeds the slot's handler-index bytes.
+ */
+MATCH void func_801DE1D4(void) {
+    u8  index;
+    u32 slot;
+    s32 enemy;
+
+    for (index = 0; index < COMBATANT_COUNT; index++) {
+        if (index < 3) {
+            if (!ACTOR_IN_USE(g_Game.members[index])) {
+                continue;
+            }
+            if (g_Game.members[index].u.turn.action_flags.value & BATTLER_ACTION_OWN_MODE) {
+                continue;
+            }
+            slot                                          = Battle_AllocEffect(0, 7);
+            *(BattleWorkImage*)&g_BattleEffects[(u8)slot] = *(BattleWorkImage*)&g_Game.members[index];
+            (&g_BattleEffects[(u8)slot])->target.party    = &g_Game.members[index];
+            SELF_SET(&g_Game.members[index]);
+        } else {
+            if (Battle_SlotIsBlocked(index)) {
+                continue;
+            }
+            enemy = index - 3;
+            if (g_BattleEnemyBattlers[enemy].turn.action_flags.value & BATTLER_ACTION_OWN_MODE) {
+                continue;
+            }
+            slot                                          = Battle_AllocEffect(0, 7);
+            *(BattleWorkImage*)&g_BattleEffects[(u8)slot] = *(BattleWorkImage*)&g_BattleEnemyBattlers[enemy];
+            (&g_BattleEffects[(u8)slot])->target.enemy    = (EnemyBattler*)g_BattleEnemies + index;
+            SELF_SET((EnemyBattler*)g_BattleEnemies + index);
+        }
+        (&g_BattleEffects[(u8)slot])->effect_type = 7;
+        (&g_BattleEffects[(u8)slot])->unk_06      = 0;
+        (&g_BattleEffects[(u8)slot])->header.mode = 0;
+        (&g_BattleEffects[(u8)slot])->header.step = 0;
+        (&g_BattleEffects[(u8)slot])->unk_29      = 3;
+        (&g_BattleEffects[(u8)slot])->unk_5C      = 0;
+        (&g_BattleEffects[(u8)slot])->unk_5D      = 0;
+        (&g_BattleEffects[(u8)slot])->unk_5F      = 0;
+        (&g_BattleEffects[(u8)slot])->unk_5E      = 0;
+    }
+}

@@ -19,11 +19,16 @@ extern Commu05State D_801D19F0;
 /* The page shown, counted across the three lists. */
 extern s8           D_801D19F4;
 
-void      func_801D0F50(s16 x, s16 y, u8 row);
-void      func_801D1048(s16 x, s16 y, u8 group);
-void      func_801D129C(s16 x, s16 y, u8 group);
-void      func_801D14C8(s16 x, s16 y, u8 group);
-void      func_801D1724(u16 x, u16 y);
+/* func_801D0F50 */
+void      Fairy_DrawReportIcon(s16 x, s16 y, u8 row);
+/* func_801D1048 */
+void      Fairy_DrawDeathPage(s16 x, s16 y, u8 group);
+/* func_801D129C */
+void      Fairy_DrawBirthPage(s16 x, s16 y, u8 group);
+/* func_801D14C8 */
+void      Fairy_DrawUpdatePage(s16 x, s16 y, u8 group);
+/* func_801D1724 */
+void      Fairy_DrawReportFrame(u16 x, u16 y);
 extern u8 D_801457E8[][5];
 extern u8 D_80145E30[];
 

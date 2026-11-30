@@ -4,18 +4,21 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-void func_801D1714(s16 x, s16 y, u32 clut, u8* text);
+void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text);
 
 /* The commu03 overlay entry: the shared commu step byte selects the handler. */
-MATCH void func_801D0C44(void) {
+/* func_801D0C44 */
+MATCH void Fairy_RunMusicRoom(void) {
     SYS_DISPATCH_BYTE(g_Commu03StepRoutines, D_801F294C);
 }
 
-MATCH void func_801D0C80(void) {
+/* func_801D0C80 */
+MATCH void Fairy_RunMusicRoomOpen(void) {
     SYS_DISPATCH_BYTE(g_Commu03Step0StepRoutines, D_801F294D);
 }
 
-MATCH void func_801D0CBC(void) {
+/* func_801D0CBC */
+MATCH void Fairy_InitMusicRoom(void) {
     s32 i;
     s32 j;
 
@@ -31,23 +34,26 @@ MATCH void func_801D0CBC(void) {
     D_801F294D++;
 }
 
-MATCH void func_801D0D60(void) {
+/* func_801D0D60 */
+MATCH void Fairy_SlideInMusicRoom(void) {
     u8 value;
 
     value      = D_801D1948 - 1;
     D_801D1948 = value;
-    func_801D1250(0x32, (s16)(0x28 - ((value & BYTE_MASK) * 0x32)));
+    Fairy_DrawMusicRoom(0x32, (s16)(0x28 - ((value & BYTE_MASK) * 0x32)));
     if (D_801D1948 == 0) {
         D_801F294D = 0;
         D_801F294C += 1;
     }
 }
 
-MATCH void func_801D0DEC(void) {
+/* func_801D0DEC */
+MATCH void Fairy_RunMusicRoomSelect(void) {
     SYS_DISPATCH_BYTE(g_Commu03Step1StepRoutines, D_801F294D);
 }
 
-MATCH void func_801D0E28(void) {
+/* func_801D0E28 */
+MATCH void Fairy_SelectMusicTrack(void) {
     volatile u16* pad;
     s32           index;
     s32           count;
@@ -72,7 +78,7 @@ MATCH void func_801D0E28(void) {
                 D_801D1940 = count;
             }
         }
-        func_801D1250(0x32, 0x28);
+        Fairy_DrawMusicRoom(0x32, 0x28);
     } else {
         held = *pad;
         if ((held & PADRdown) != 0) {
@@ -91,25 +97,28 @@ MATCH void func_801D0E28(void) {
             D_801F294D = 0;
             D_801F294C += 1;
         }
-        func_801D1250(0x32, 0x28);
+        Fairy_DrawMusicRoom(0x32, 0x28);
     }
 }
 
-MATCH void func_801D1000(void) {
+/* func_801D1000 */
+MATCH void Fairy_PlayMusicTrack(void) {
     if (EMI_IsReady()) {
         s16 idx = D_801D1940;
         u8  cue = D_801D1918[idx];
         SND_BGMPlay(cue, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         D_801F294D = 0;
     }
-    func_801D1250(0x32, 0x28);
+    Fairy_DrawMusicRoom(0x32, 0x28);
 }
 
-MATCH void func_801D1058(void) {
+/* func_801D1058 */
+MATCH void Fairy_RunMusicRoomClose(void) {
     SYS_DISPATCH_BYTE(g_Commu03Step2StepRoutines, D_801F294D);
 }
 
-MATCH void func_801D1094(void) {
+/* func_801D1094 */
+MATCH void Fairy_RestoreMusicRoomBgm(void) {
     s32 bgm_offset;
 
     if (g_SndBGMId != BGM_NONE) {
@@ -119,25 +128,27 @@ MATCH void func_801D1094(void) {
         }
     }
     SND_BGMRequest(D_801D1944);
-    func_801D1250(0x32, 0x28);
+    Fairy_DrawMusicRoom(0x32, 0x28);
     D_801F294D += 1;
 }
 
-MATCH void func_801D1124(void) {
+/* func_801D1124 */
+MATCH void Fairy_PlayRestoredBgm(void) {
     if (EMI_IsReady() != 0) {
         SND_BGMPlay(D_801D1944, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         D_801D1948 = 0;
         D_801F294D += 1;
     }
-    func_801D1250(0x32, 0x28);
+    Fairy_DrawMusicRoom(0x32, 0x28);
 }
 
-MATCH void func_801D1184(void) {
+/* func_801D1184 */
+MATCH void Fairy_SlideOutMusicRoom(void) {
     u8 count;
 
     count      = D_801D1948 + 1;
     D_801D1948 = count;
-    func_801D1250(0x32, (s16)(0x28 - count * 0x32));
+    Fairy_DrawMusicRoom(0x32, (s16)(0x28 - count * 0x32));
     if (D_801D1948 == 4) {
         MESSAGE_START_WAIT(MSG_AREA175_THANKS_COME_BACK);
         D_801F294D += 1;
@@ -149,7 +160,8 @@ MATCH void func_801D1184(void) {
 #ifdef NON_MATCHING
 /* Draws the fairy's leave-taking screen: the cue's text in the two windows, the
  * volume labels and the left and right volume bars. */
-NON_MATCHING void func_801D1250(s16 x, s16 y) {
+/* func_801D1250 */
+NON_MATCHING void Fairy_DrawMusicRoom(s16 x, s16 y) {
     s16       vol_l;
     s16       vol_r;
     s32       i;
@@ -171,11 +183,11 @@ NON_MATCHING void func_801D1250(s16 x, s16 y) {
     func_801AED54(x + 0x48, y + 0x3C, 0x7C, 0xE, 1);
 
     if (g_SndMono == 0) {
-        func_801D1714(x + 0x10, y + 0x40, 0, D_801D1904);
+        Fairy_DrawFontText(x + 0x10, y + 0x40, 0, D_801D1904);
     } else {
-        func_801D1714(x + 0x10, y + 0x40, 0, D_801D1908);
+        Fairy_DrawFontText(x + 0x10, y + 0x40, 0, D_801D1908);
     }
-    func_801D1714(x + 0x20, y + 0x54, 0, D_801D190C);
+    Fairy_DrawFontText(x + 0x20, y + 0x54, 0, D_801D190C);
     UI_TextDrawString(x + 0x44, y + 0x54, 0, 3, D_801D18F4);
     UI_TextDrawString(x + 0x5C, y + 0x54, 3, 1, D_801D18F8);
     UI_TextDrawString(x + 0x94, y + 0x54, 0, 3, D_801D18F4);
@@ -215,10 +227,11 @@ NON_MATCHING void func_801D1250(s16 x, s16 y) {
     }
 }
 #else
-INCLUDE_ASM(func_801D1250);
+INCLUDE_ASM(Fairy_DrawMusicRoom);
 #endif
 
-MATCH void func_801D1714(s16 x, s16 y, u32 clut, u8* text) {
+/* func_801D1714 */
+MATCH void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text) {
     POLY_FT4* poly;
     u16       color;
     u8        c;

@@ -319,14 +319,14 @@ MATCH void func_801F7D54(void) {
     }
 }
 
-MATCH u8* func_801F7DAC(void) {
+MATCH AreaSprite* func_801F7DAC(void) {
     u8* p;
     u8  i;
 
     p = MEM_PTR(u8, AREA_WORK);
     for (i = 0; i < 64; i++) {
         if (p[SCRATCH_ROW_OFFSET] == 0) {
-            return p;
+            return (AreaSprite*)p;
         }
         p += SCRATCH_ROW_STRIDE;
     }
@@ -406,7 +406,7 @@ MATCH void func_801F802C(void) {
     AreaSprite* work;
     u32         angle;
 
-    work = (AreaSprite*)func_801F7DAC();
+    work = func_801F7DAC();
     if (work != NULL) {
         work->flags    = 1;
         work->count    = 0;

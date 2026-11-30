@@ -144,7 +144,7 @@ void func_801F7CF0(SceneParticle* particle);
 
 void func_801F7FCC(void);
 
-u8* func_801F7FF8(void);
+SceneParticle* func_801F7FF8(void);
 
 s8 func_801F9DF4(s32 x, s32 y);
 

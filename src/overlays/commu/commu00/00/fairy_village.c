@@ -12,7 +12,7 @@ MATCH void Fairy_InitVillage(void) {
 
     if (g_GameAreaId != g_GameLastAreaId) {
         active_count = Fairy_CountFairies();
-        func_801F03D0();
+        Fairy_RollType8Labels();
         active_count &= BYTE_MASK;
         D_80145E44                      = 0;
         g_FairyVillagePendingQueueCount = 0;
@@ -35,15 +35,15 @@ MATCH void Fairy_InitVillage(void) {
             D_801455C0 = g_GameAreaId;
         } else {
             Fairy_AddRooms();
-            func_801EF110(active_count);
-            func_801EF214();
-            func_801EF398();
-            func_801EEEF0(active_count);
-            func_801EF784();
-            func_801EFA50();
-            func_801EF52C();
-            func_801EFEA8();
-            func_801F0320();
+            Fairy_UpdateFoodStock(active_count);
+            Fairy_RaiseType4SubtypeLevel();
+            Fairy_RaiseType4BaseLevel();
+            Fairy_RunVillageUpkeep(active_count);
+            Fairy_ResolveExploreTrips();
+            Fairy_QueueCopyJobs();
+            Fairy_ProgressType5Rooms();
+            Fairy_ProgressType11Rooms();
+            Fairy_SumClearBuildPower();
         }
     }
     Fairy_StartJobs();
@@ -78,8 +78,9 @@ MATCH void Fairy_AddRooms(void) {
     }
 }
 
-/* Runs the village upkeep for one row count: Fairy_JoinVillage per 10 battles or func_801F01F4 per 20 since the D_801455AC and D_801455B0 stamps. */
-MATCH void func_801EEEF0(u32 row) {
+/* Runs the village upkeep for one row count: Fairy_JoinVillage per 10 battles or Fairy_LoseRandomFairy per 20 since the D_801455AC and D_801455B0 stamps. */
+/* func_801EEEF0 */
+MATCH void Fairy_RunVillageUpkeep(u32 row) {
     s8*  fairy_count;
     s32  slots;
     s32  fairies;
@@ -129,7 +130,7 @@ MATCH void func_801EEEF0(u32 row) {
                     if (first - i == 1) {
                         break;
                     }
-                    func_801F01F4();
+                    Fairy_LoseRandomFairy();
                 }
                 D_801455B0 = g_BattleCount;
             }
@@ -145,7 +146,8 @@ MATCH void func_801EEEF0(u32 row) {
     }
 }
 
-MATCH void func_801EF110(s32 battle_count) {
+/* func_801EF110 */
+MATCH void Fairy_UpdateFoodStock(s32 battle_count) {
     u32 dec;
     s32 total;
     s32 i;
@@ -188,7 +190,8 @@ MATCH void func_801EF110(s32 battle_count) {
     }
 }
 
-MATCH void func_801EF214(void) {
+/* func_801EF214 */
+MATCH void Fairy_RaiseType4SubtypeLevel(void) {
     s32 count;
     s32 total;
     s32 room;
@@ -235,7 +238,8 @@ MATCH void func_801EF214(void) {
     }
 }
 
-MATCH void func_801EF398(void) {
+/* func_801EF398 */
+MATCH void Fairy_RaiseType4BaseLevel(void) {
     s32 sum = 0;
     s32 count;
     s32 outer;
@@ -283,8 +287,9 @@ MATCH void func_801EF398(void) {
     }
 }
 
+/* func_801EF52C */
 #ifdef NON_MATCHING
-NON_MATCHING void func_801EF52C(void) {
+NON_MATCHING void Fairy_ProgressType5Rooms(void) {
     s32 more_group_rows;
     s32 active_job_count;
     /* FAKE: the group byte offset stays in a3 so the table bases stay direct; the plain form is 139 rows off. */
@@ -362,7 +367,7 @@ NON_MATCHING void func_801EF52C(void) {
     } while (more_group_rows != 0);
 }
 #else
-INCLUDE_ASM(func_801EF52C);
+INCLUDE_ASM(Fairy_ProgressType5Rooms);
 #endif
 
 /* The exploration success roll of each trip type, copied out of the overlay header. */
@@ -371,7 +376,8 @@ typedef struct FairyTripRolls {
 } FairyTripRolls;
 
 /* Queues finished exploration trips and removes fairies lost on a trip. */
-MATCH s32 func_801EF784(void) {
+/* func_801EF784 */
+MATCH s32 Fairy_ResolveExploreTrips(void) {
     FairyTripRolls threshold;
     s32            entry;
     s32            room;
@@ -429,7 +435,8 @@ MATCH s32 func_801EF784(void) {
 }
 
 /* Queues every copy job the village can afford; unk_03's high nibble is the state: 1 waiting, 2/3/4 result. */
-MATCH s32 func_801EFA50(void) {
+/* func_801EFA50 */
+MATCH s32 Fairy_QueueCopyJobs(void) {
     s32 room;
     s32 room_offset;
     s32 job;
@@ -528,7 +535,8 @@ MATCH s32 func_801EFA50(void) {
     }
 }
 
-MATCH s32 func_801EFEA8(void) {
+/* func_801EFEA8 */
+MATCH s32 Fairy_ProgressType11Rooms(void) {
     s32 record_count_low_byte;
     s32 more_group_rows;
     s32 queue_scan_offset;
@@ -660,7 +668,8 @@ MATCH void Fairy_JoinVillage(void) {
     }
 }
 
-MATCH void func_801F01F4(void) {
+/* func_801F01F4 */
+MATCH void Fairy_LoseRandomFairy(void) {
     u8 index;
     u8 start;
     u8 flag;

@@ -1,0 +1,223 @@
+/* The screen flash, the pose actor and the screen fade. */
+#include "battle_03.h"
+
+/* func_801E63C0 */
+MATCH void Battle_UpdateScreenFlash(void) {
+    StepRoutines3 handlers;
+
+    handlers = g_BattleScreenFlashStepRoutines;
+    handlers.steps[((u8*)(D_801EC2E0))[1]]();
+}
+
+/* func_801E6420 */
+MATCH void Battle_StartScreenFlash(void) {
+    BattleEffect* slot;
+
+    Battle_QueueEvent(1, 0, 0, 30, BATTLER_IS_PLAYER(g_Battle.active_battler) ? D_801EB05B : D_801EB068);
+    slot                 = D_801EC2E0;
+    g_BattleMessageState = 1;
+    slot->arg.unk_09     = 2;
+    slot->unk_0C         = 0x100;
+    slot->unk_10         = 0;
+    D_801EC2E0->header.mode++;
+}
+
+/* func_801E64B4 */
+MATCH void Battle_RaiseScreenFlash(void) {
+    BattleEffect* slot;
+    s32           value;
+
+    g_AreaCameraOffsetZ -= D_801EC2E0->unk_0C;
+    GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
+    if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
+        value = D_801EC2E0->unk_10;
+        Battle_DrawTile(0, 0, 11, ((value << 10) + (value << 5) + value) & HALF_MASK, 1);
+    } else {
+        Battle_DrawTile(0, 0, 11, (D_801EC2E0->unk_10 << 10) & 0xFC00, 1);
+    }
+    slot                     = D_801EC2E0;
+    g_AreaCameraRefreshCount = 2;
+    slot->unk_10 += 8;
+    if (slot->arg.unk_09 != 0) {
+        slot->arg.unk_09 -= 1;
+        return;
+    }
+    slot->header.mode += 1;
+    D_801EC2E0->arg.unk_09 = 2;
+}
+
+/* func_801E65F8 */
+MATCH void Battle_LowerScreenFlash(void) {
+    BattleEffect* slot;
+    s32           value;
+    u8            count;
+
+    g_AreaCameraOffsetZ += D_801EC2E0->unk_0C;
+    GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
+    if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
+        /* Replicates the slot's +0x10 cell into all three 5-bit color channels. */
+        value = D_801EC2E0->unk_10;
+        Battle_DrawTile(0, 0, 11, ((value << 0xA) + (value << 5) + value) & HALF_MASK, 1);
+    } else {
+        /* Only the red channel of the scaled color is kept. */
+        Battle_DrawTile(0, 0, 11, (D_801EC2E0->unk_10 << 0xA) & 0xFC00, 1);
+    }
+    slot                     = D_801EC2E0;
+    g_AreaCameraRefreshCount = 2;
+    slot->unk_10 -= 8;
+    count = slot->arg.unk_09;
+    if (count != 0) {
+        slot->arg.unk_09 = count - 1;
+        return;
+    }
+    Effect_Reset();
+}
+
+/* func_801E6724 */
+MATCH void Battle_UpdatePoseActor(void) {
+    Callback handlers[2] = {Battle_StartPoseActor, Battle_PlayPoseActor};
+
+    g_Scripts = BATTLE_SCRIPT_TABLE;
+    handlers[SELF(PartyMember)->header.mode]();
+    g_Scripts = AREA_SCRIPT_TABLE;
+}
+
+/* func_801E679C */
+MATCH void Battle_StartPoseActor(void) {
+    PartyMember* work;
+    u8*          table;
+
+    SELF(PartyMember)->unk_29 = 0;
+    SELF(PartyMember)->unk_25 = 0x1D;
+    SELF(PartyMember)->unk_26 = 0;
+    SELF(PartyMember)->unk_24 = 0x84;
+    SELF(PartyMember)->unk_27 = D_801EB4A4[SELF(PartyMember)->unk_07] + 0xB0;
+    SELF(PartyMember)->unk_28 = 0;
+    work                      = SELF(PartyMember);
+    work->unk_2B              = 0;
+    work->unk_2C.value        = 0;
+    if (SELF(PartyMember)->unk_07 != 6) {
+        if ((u32)(SELF(PartyMember)->facing - 1) < 2) {
+            SELF(PartyMember)->unk_2A = 1;
+        } else {
+            SELF(PartyMember)->unk_2A = 0;
+        }
+    } else if (SELF(PartyMember)->facing & 0x1) {
+        SELF(PartyMember)->unk_2A = 1;
+    } else {
+        SELF(PartyMember)->unk_2A = 0;
+    }
+    SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
+    table                          = D_801EB4B0 + (SELF(PartyMember)->unk_07 << 1);
+    Script_Select(table[SELF(PartyMember)->facing >> 1]);
+    Area_AddActor();
+}
+
+/* func_801E68EC */
+MATCH void Battle_PlayPoseActor(void) {
+    if (Script_AnimStepLoop() & BYTE_MASK) {
+        Effect_Reset();
+        return;
+    }
+    Area_AddActor();
+}
+
+/* func_801E6930 */
+MATCH void Battle_UpdateScreenFade(void) {
+    StepRoutines3 handlers;
+
+    handlers = g_BattleScreenFadeStepRoutines;
+    handlers.steps[((u8*)(D_801EC2E0))[1]]();
+}
+
+/* func_801E6990 */
+MATCH void Battle_StartScreenFade(void) {
+    PartyMember* work;
+
+    SELF(PartyMember)->unk_09 = 0;
+    work                      = SELF(PartyMember);
+    work->header.mode++;
+}
+
+/* func_801E69C0 */
+MATCH void Battle_RaiseScreenFade(void) {
+    u8 value;
+    u8 next;
+
+    value                       = SELF(PartyMember)->unk_09;
+    D_1F800002                  = value;
+    D_1F800001                  = value;
+    g_ScratchPad.cells.bytes[0] = value;
+    Battle_DrawFadeTile(0, 0, 11);
+    next                      = SELF(PartyMember)->unk_09 + 1;
+    SELF(PartyMember)->unk_09 = next;
+    if (next == 0xFFu) {
+        SELF(PartyMember)->header.mode += 1;
+    }
+}
+
+/* func_801E6A54 */
+MATCH void Battle_HoldScreenFade(void) {
+    volatile PartyMember* work;
+    u8                    value;
+
+    ScratchPad* sp;
+
+    work               = SELF(PartyMember);
+    value              = work->unk_09;
+    sp                 = SPAD(0u);
+    sp->cells.bytes[2] = value;
+    sp->cells.bytes[1] = value;
+    sp->cells.bytes[0] = value;
+    Battle_DrawFadeTile(0, 0, 11);
+}
+
+MATCH void func_801E6AA0(void) {
+    StepRoutines3 handlers;
+
+    handlers = D_801D0F38;
+    handlers.steps[SELF(PartyMember)->header.mode]();
+    if (ACTOR_IN_USE(*SELF(PartyMember))) {
+        Area_AddActor();
+    }
+}
+
+MATCH void func_801E6B28(void) {
+    volatile u8* global;
+    u32          type;
+
+    Area_SceneSelectRecord(0x18);
+    SELF(PartyMember)->unk_24 = 0x80;
+    SELF(PartyMember)->unk_2A = 0;
+    global                    = (u8*)(PARTY_STATE_PTR);
+    type                      = *(u16*)((*(u32*)((global + 0x6380u)) + 2u));
+    if ((D_801CA71C[type].mask & 0x200u) != 0u) {
+        Script_Select(0);
+    } else {
+        Script_Select(2);
+    }
+    SELF(PartyMember)->header.mode += 1;
+}
+
+MATCH void func_801E6BC8(void) {
+    if (Script_AnimStepLoop() != 0u) {
+        SELF(PartyMember)->header.mode++;
+        SELF(PartyMember)->unk_09 = 0x10;
+    }
+}
+
+MATCH void func_801E6C20(void) {
+    volatile u16* gate;
+    u8            count;
+    u16           half;
+
+    Script_AnimStepOnce();
+    count                     = SELF(PartyMember)->unk_09 - 1;
+    SELF(PartyMember)->unk_09 = count;
+    if (count == 0u) {
+        gate        = &g_Battle.flags;
+        half        = (*gate | 0x20u);
+        *(u16*)gate = half;
+        Effect_Reset();
+    }
+}

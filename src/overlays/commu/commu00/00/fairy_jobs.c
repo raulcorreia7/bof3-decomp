@@ -4,7 +4,8 @@
 
 /* 60 rows of 9 bytes (0x21C bytes); only the leading byte is read here. */
 
-MATCH void func_801F0320(void) {
+/* func_801F0320 */
+MATCH void Fairy_SumClearBuildPower(void) {
     u8* sum_10;
     u8* sum_11;
     s32 i;
@@ -35,7 +36,8 @@ MATCH void func_801F0320(void) {
     }
 }
 
-MATCH void func_801F03D0(void) {
+/* func_801F03D0 */
+MATCH void Fairy_RollType8Labels(void) {
     u8  caps[3];
     s32 row;
     s32 count;
@@ -102,8 +104,8 @@ MATCH void Fairy_StartJobs(void) {
 
         type = g_FairyJobs[record].type;
         if (type == FAIRY_JOB_IDLE) {
-            func_801F0BF4(task);
-            func_801F0718(record, task);
+            Fairy_SetLabelRoomType0(task);
+            Fairy_SetupJobActor(record, task);
             task++;
         } else if (type < FAIRY_JOB_HUNT) {
             Fairy_SpawnWorker(record, task);
@@ -120,7 +122,7 @@ MATCH void Fairy_StartJobs(void) {
             }
 
             g_Actors[task].unk_7C = label;
-            func_801F0718(record, task);
+            Fairy_SetupJobActor(record, task);
             task++;
         } else if (type == FAIRY_JOB_BUILD) {
             scene = g_GameAreaId;
@@ -135,7 +137,7 @@ MATCH void Fairy_StartJobs(void) {
             }
 
             g_Actors[task].unk_7C = label;
-            func_801F0718(record, task);
+            Fairy_SetupJobActor(record, task);
             task++;
         }
     }
@@ -160,7 +162,8 @@ MATCH void Fairy_StartJobs(void) {
 /* Per-task rows of three bytes; byte 2 is the mode selector and bytes 0-1 seed
  * the packed coordinate pair. */
 
-MATCH void func_801F0718(u8 source_index, u8 task_index) {
+/* func_801F0718 */
+MATCH void Fairy_SetupJobActor(u8 source_index, u8 task_index) {
     s16 distance;
 
     g_Self              = &g_Actors[task_index];
@@ -217,47 +220,47 @@ MATCH void Fairy_SpawnWorker(u8 source_index, u8 task_index) {
     Script_DispatchSelector(SELF(Actor)->direction);
     switch (g_FairyRooms[variant_index * 8]) {
         case 0:
-            func_801F0BF4(task_index);
+            Fairy_SetLabelRoomType0(task_index);
             break;
 
         case 4:
-            func_801F0C6C(task_index, record_index);
+            Fairy_SetLabelRoomType4(task_index, record_index);
             break;
 
         case 5:
-            func_801F0D3C(task_index, record_index);
+            Fairy_SetLabelRoomType5(task_index, record_index);
             break;
 
         case 6:
-            func_801F0E1C(task_index, record_index);
+            Fairy_SetLabelRoomType6(task_index, record_index);
             break;
 
         case 7:
-            func_801F0EC8(task_index);
+            Fairy_SetLabelRoomType7(task_index);
             break;
 
         case 8:
-            func_801F0F08(source_index, task_index, record_index);
+            Fairy_SetLabelRoomType8(source_index, task_index, record_index);
             break;
 
         case 9:
-            func_801F0FBC(source_index, task_index, record_index);
+            Fairy_SetLabelRoomType9(source_index, task_index, record_index);
             break;
 
         case 10:
-            func_801F1064(task_index, record_index);
+            Fairy_SetLabelRoomType10(task_index, record_index);
             break;
 
         case 11:
-            func_801F1110(task_index, record_index);
+            Fairy_SetLabelRoomType11(task_index, record_index);
             break;
 
         case 12:
-            func_801F1204(task_index, record_index);
+            Fairy_SetLabelRoomType12(task_index, record_index);
             break;
 
         case 13:
-            func_801F1254(task_index);
+            Fairy_SetLabelRoomType13(task_index);
             break;
     }
 
