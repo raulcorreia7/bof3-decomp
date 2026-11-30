@@ -96,13 +96,13 @@ MATCH void Battle_JumpAttackAscend(void) {
     } else {
         if (g_Battle.target_selector >= 3u) {
             member->pos.x.fixed = g_AreaScrollTargetCoordX.fixed + ((s8*)g_BattleScrollDeltas)[g_Battle.scroll_dir * 2];
-            offset            = g_Battle.scroll_dir * 2;
+            offset              = g_Battle.scroll_dir * 2;
         } else {
             member->facing ^= 2u;
-            value             = g_AreaScrollTargetCoordX.fixed + ((s8*)g_BattleScrollDeltas)[(g_Battle.scroll_dir ^ 0x2) * 2];
+            value               = g_AreaScrollTargetCoordX.fixed + ((s8*)g_BattleScrollDeltas)[(g_Battle.scroll_dir ^ 0x2) * 2];
             member              = SELF(PartyMember);
             member->pos.x.fixed = value;
-            offset            = (g_Battle.scroll_dir ^ 0x2) * 2;
+            offset              = (g_Battle.scroll_dir ^ 0x2) * 2;
         }
         FIELD(s32, member, 0x38) = g_AreaScrollTargetCoordY.fixed + ((s8*)g_BattleScrollDeltas)[offset + 1];
         Script_Select((SELF(PartyMember)->facing + 0x40) & BYTE_MASK);
@@ -170,20 +170,20 @@ MATCH void Battle_JumpAttackReturnStart(void) {
     if ((func_801DEE4C() & BYTE_MASK) != 0) {
         battler = &g_Battle.active_battler;
         index   = *battler;
-        member    = SELF(PartyMember);
+        member  = SELF(PartyMember);
         delta_x = g_Game.members[index].pos.x.fixed - member->pos.x.fixed;
         if (delta_x < 0) {
             delta_x += 0xF;
         }
         member->work[0] = delta_x >> 4;
-        delta_y       = g_Game.members[*battler].pos.y.fixed - member->pos.y.fixed;
+        delta_y         = g_Game.members[*battler].pos.y.fixed - member->pos.y.fixed;
         if (delta_y < 0) {
             delta_y += 0xF;
         }
         member->work[1] = delta_y >> 4;
         member->work[2] = 0x40;
         member->work[5] = -8;
-        delta_z       = g_Game.members[*battler].pos.z.fixed - member->pos.z.fixed;
+        delta_z         = g_Game.members[*battler].pos.z.fixed - member->pos.z.fixed;
         if (delta_z < 0) {
             delta_z += 0xF;
         }

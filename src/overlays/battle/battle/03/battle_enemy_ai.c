@@ -481,7 +481,7 @@ MATCH void Battle_EnemyGrowIn(void) {
         member->scale.y += member->work[0];
         member->work[0] += member->work[3];
     } else {
-        member->unk_48                   = 0;
+        member->unk_48                 = 0;
         SELF(PartyMember)->header.mode = 3;
         SELF(PartyMember)->header.step = 0;
         SELF(PartyMember)->sub.step    = 0;
@@ -543,7 +543,7 @@ MATCH void Battle_EnemyRunEntryMove(void) {
     member = SELF(PartyMember);
     member->pos.x.fixed += member->work[0];
     y                       = member->pos.y.fixed + member->work[1];
-    member->pos.y.fixed       = y;
+    member->pos.y.fixed     = y;
     value                   = Area_HeightSample(member->pos.x.fixed, y);
     work2                   = SELF(PartyMember);
     COORD_INT(work2->pos.z) = value;
@@ -884,10 +884,10 @@ MATCH void Battle_EnemyRunRecoil(void) {
 MATCH void Battle_EnemyRecoilStart(void) {
     PartyMember* member;
 
-    member                                     = SELF(PartyMember);
+    member                                   = SELF(PartyMember);
     BATTLE_CURRENT_ENEMY_PTR->turn.hp_change = 0;
-    member->work[0]                            = -0x2000;
-    member->work[1]                            = 0;
+    member->work[0]                          = -0x2000;
+    member->work[1]                          = 0;
     Effect_RotatePosition(member);
     SELF(PartyMember)->timer = 4;
     Battle_IsEnemyBlocked();

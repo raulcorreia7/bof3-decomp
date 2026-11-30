@@ -101,15 +101,15 @@ MATCH void Battle_PartyModeInit(void) {
     volatile PartyMember* out;
     volatile PartyMember* tail;
 
-    member                                = SELF(PartyMember);
-    member->unk_29                        = 4;
+    member                              = SELF(PartyMember);
+    member->unk_29                      = 4;
     out                                 = SELF(PartyMember);
-    member->work[0]                       = 0;
-    member->work[1]                       = 0;
-    member->work[2]                       = 0;
-    member->work[3]                       = 0;
-    member->work[4]                       = 0;
-    member->work[5]                       = 0;
+    member->work[0]                     = 0;
+    member->work[1]                     = 0;
+    member->work[2]                     = 0;
+    member->work[3]                     = 0;
+    member->work[4]                     = 0;
+    member->work[5]                     = 0;
     out->facing                         = g_Battle.scroll_dir;
     SELF(PartyMember)->unk_48           = 0;
     tail                                = SELF(PartyMember);
@@ -671,10 +671,10 @@ MATCH void Battle_PartyRecoilStart(void) {
         SELF(PartyMember)->timer    = 0;
         return;
     }
-    member                                = SELF(PartyMember);
+    member                              = SELF(PartyMember);
     *(u16*)(((u32)enemy_work + 0x11Cu)) = 0;
-    member->work[0]                       = 0;
-    member->work[1]                       = -0x2000;
+    member->work[0]                     = 0;
+    member->work[1]                     = -0x2000;
     Effect_RotatePosition(member);
     SELF(PartyMember)->timer = 4;
     Battle_IsPartyMemberBlocked();
@@ -723,14 +723,14 @@ MATCH void Battle_PartyRecoilApply(void) {
 
         /* FAKE: volatile byte view keeps the reload separate from the branch
          * test load. */
-        countdown         = FAKE_VOLATILE(u8, member->timer);
-        position_x        = member->pos.x.fixed;
-        delta_x           = member->work[0];
-        position_y        = member->pos.y.fixed;
-        delta_y           = member->work[1];
-        countdown         = countdown - 1;
-        position_x        = position_x - delta_x;
-        position_y        = position_y - delta_y;
+        countdown           = FAKE_VOLATILE(u8, member->timer);
+        position_x          = member->pos.x.fixed;
+        delta_x             = member->work[0];
+        position_y          = member->pos.y.fixed;
+        delta_y             = member->work[1];
+        countdown           = countdown - 1;
+        position_x          = position_x - delta_x;
+        position_y          = position_y - delta_y;
         member->pos.x.fixed = position_x;
         member->pos.y.fixed = position_y;
         member->timer       = countdown;
