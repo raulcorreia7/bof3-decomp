@@ -142,15 +142,15 @@ MATCH void func_800AD71C(void) {
 
         self                      = SELF(PartyMember);
         self->unk_2B              = 0;
-        other                       = SELF(PartyMember);
+        other                     = SELF(PartyMember);
         self->unk_2C.signed_value = 2;
-        other->unk_2A               = 0;
+        other->unk_2A             = 0;
     }
     self                 = SELF(PartyMember);
     self->pos.z.fixed    = 0;
     self->screen_x.value = g_UIPanelTasks[21].pos.vx + 0x14;
-    count                  = self->header.mode;
-    label                  = g_UIPanelTasks[21].pos.vy;
+    count                = self->header.mode;
+    label                = g_UIPanelTasks[21].pos.vy;
     self->header.mode    = count + 1;
     self->screen_y.value = label + 0x12;
     Script_Select(0x13);
