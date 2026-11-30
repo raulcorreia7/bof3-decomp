@@ -55,7 +55,7 @@ Callback g_BattleTurnNextStepRoutines[2] = {
 
 /* 0x801EAC2C */
 Callback g_BattleTurnActionStepRoutines[6] = {
-    (Callback)Battle_TurnActionPass,    (Callback)Battle_TurnActionAttack,    (Callback)Battle_TurnActionPass,
+    (Callback)Battle_TurnActionPass,      (Callback)Battle_TurnActionAttack,     (Callback)Battle_TurnActionPass,
     (Callback)Battle_RunTurnActionEscape, (Callback)Battle_RunTurnActionAbility, (Callback)Battle_RunTurnActionItem,
 };
 
@@ -333,12 +333,7 @@ Callback g_BattleTaskStepRoutines[2] = {
 
 /* 0x801EB1BC */
 Callback g_BattlePartyHitStepRoutines[6] = {
-    (Callback)func_801DFC20,
-    (Callback)Battle_PartyRunMode6Step1,
-    (Callback)func_801DFC20,
-    (Callback)Battle_PartyRunMode6Step3,
-    (Callback)Battle_PartyRunMode6Step4,
-    (Callback)Battle_PartyRunHpChange,
+    (Callback)func_801DFC20, (Callback)Battle_PartyRunMode6Step1, (Callback)func_801DFC20, (Callback)Battle_PartyRunMode6Step3, (Callback)Battle_PartyRunMode6Step4, (Callback)Battle_PartyRunHpChange,
 };
 
 /* 0x801EB1D4 */
