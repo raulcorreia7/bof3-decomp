@@ -2,10 +2,10 @@
 /* func_801D0204 (plp016), func_801D0628 (plp026), func_801D042C (plp056), func_801CF900 (plp267), func_801CF324
    (plp467), func_801CF704 (plp567), func_801CF108 (plp678) */
 MATCH static void PlChar_ClearModeIfUnused(void) {
-    Actor* self = SELF(Actor);
+    Actor* work = SELF(Actor);
 
-    if ((g_SpawnedActors[self->param.actor_slot].header.flags == 0 || g_SpawnedActors[self->param.actor_slot].header.mode == 1) && g_AreaCameraMoving == 0) {
-        self->unk_2B                       = 0;
+    if ((g_SpawnedActors[work->param.actor_slot].header.flags == 0 || g_SpawnedActors[work->param.actor_slot].header.mode == 1) && g_AreaCameraMoving == 0) {
+        work->unk_2B                       = 0;
         g_Game.current->u.field.mode.value = 0;
     }
     Script_AnimStepLoop();
