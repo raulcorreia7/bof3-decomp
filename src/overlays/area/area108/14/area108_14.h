@@ -10,9 +10,25 @@
 #include <rand.h>
 
 /* The vertex rows and the per-row transform state the stage animates. */
-#define AREA108_VERTEX_DEST  MEM_PTR(u8, AREA_WORK + 0x7A8)
-#define AREA108_STATE_BASE   MEM_PTR(AreaTransform, AREA_WORK + 0x280)
-#define AREA108_STATE_OFFSET MEM_PTR(u16, AREA_WORK + 0x284)
+#define AREA_ZOMBIE_DRAGON_SHARDS 16
+#define AREA_ZOMBIE_DRAGON_PIECES 55
+
+/* The zombie dragon's tables: the 16 shards, then the transform state and the split vertex row of each of its 55 model
+ * pieces; each table starts where the one before ends. */
+typedef struct AreaZombieDragonWork {
+    AreaSprite    shards[AREA_ZOMBIE_DRAGON_SHARDS];   /* 0x000, ends at 0x280 */
+    AreaTransform states[AREA_ZOMBIE_DRAGON_PIECES];   /* 0x280, ends at 0x7A8 */
+    AreaVertex    vertices[AREA_ZOMBIE_DRAGON_PIECES]; /* 0x7A8 */
+} AreaZombieDragonWork;
+
+ASSERT_OFFSET(AreaZombieDragonWork, states, 0x280);
+ASSERT_OFFSET(AreaZombieDragonWork, vertices, 0x7A8);
+
+#define AREA_ZOMBIE_DRAGON_WORK AREA_WORK_AS(AreaZombieDragonWork)
+
+#define AREA108_VERTEX_DEST     ((u8*)AREA_ZOMBIE_DRAGON_WORK->vertices)
+#define AREA108_STATE_BASE      AREA_ZOMBIE_DRAGON_WORK->states
+#define AREA108_STATE_OFFSET    ((u16*)&AREA_ZOMBIE_DRAGON_WORK->states[0].base_z)
 
 /* The cell the party leader's choice commits and the bit the event sets. */
 extern s16 D_80147B26[];

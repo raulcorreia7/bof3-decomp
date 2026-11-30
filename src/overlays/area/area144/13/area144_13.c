@@ -160,7 +160,7 @@ MATCH static void Area_DragnierFadePanes(void) {
     FAKE_HOLD(thirty, 30);
     FAKE_HOLD(three, 3);
     FAKE_HOLD(shade, 240);
-    entry = MEM_PTR(volatile u8, AREA_WORK + 0x16);
+    entry = (volatile u8*)&g_LightRows->color.b;
     for (; i < 6; i++) {
         entry[2]  = one;
         entry[3]  = thirty;
@@ -264,10 +264,10 @@ MATCH static u8 Area_DragnierStepPanes(void) {
     active = 0;
     Camera_SetMatrix(&world);
     for (i = 0; i < 14; i++) {
-        Camera_ProjectPoint((s32*)&D_801F3D80[i], (DVECTOR*)(AREA_WORK + 0xA8) + i);
+        Camera_ProjectPoint((s32*)&D_801F3D80[i], g_LightPoints + i);
     }
     Camera_SetMatrix(&screen);
-    record = (u8*)AREA_WORK;
+    record = (u8*)g_LightRows;
     for (i = 0; i < 6; record += 0x1C, i++) {
         if (record[0x18] == 0) {
             continue;

@@ -36,9 +36,11 @@ typedef struct LightRow {
 ASSERT_OFFSET(LightRow, color, 0x14);
 ASSERT_SIZE(LightRow, 0x1C);
 
-#define g_LightRows   ((LightRow*)AREA_WORK)
+#define LIGHT_ROW_COUNT 6
+
+#define g_LightRows     AREA_WORK_AS(LightRow)
 /* The 14 projected points of D_801F3D80, after the six rows. */
-#define g_LightPoints ((DVECTOR*)(AREA_WORK + 0xA8))
+#define g_LightPoints   MEM_PTR(DVECTOR, AREA_WORK + LIGHT_ROW_COUNT * sizeof(LightRow))
 
 /* A 16-byte point row of the table at D_801F3D80. */
 typedef VECTOR AreaPoint;

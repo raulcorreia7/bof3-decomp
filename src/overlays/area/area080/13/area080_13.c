@@ -22,7 +22,7 @@ MATCH void func_801F2C48(void) {
     work = SELF(Actor);
     WorldPos_Copy(&work->pos, &D_80146954);
 
-    ring       = (AreaRing*)AREA_WORK;
+    ring       = AREA_WORK_AS(AreaRing);
     D_801F44A0 = ring;
     setVector(&ring->base, work->pos.x.fixed, work->pos.y.fixed, work->pos.z.fixed + TO_COORD(2048));
     setVector(&ring->center, work->pos.x.fixed, work->pos.y.fixed, work->pos.z.fixed);
