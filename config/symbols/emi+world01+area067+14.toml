@@ -35,3 +35,4 @@ Area_Actor1StepLeft = { addr = 0x801F445C, type = "func", source = "actor 1 x - 
 Area_StopSequence = { addr = 0x801F4478, type = "func", source = "stops the sequence" }
 Area_ProbePartySlot0Type4 = { addr = 0x801F449C, type = "func", source = "Area_ProbeParty of that party slot and probe type" }
 Area_StartGeneFoundEvent = { addr = 0x801F45E4, type = "func", source = "Scene_StartEvent(44) is SCENE_EVENT_GENE_FOUND" }
+g_AreaModeHandlers = { addr = 0x801F4624, source = "routine table dispatched by Area_RunMode (Mode byte)" }

@@ -12,7 +12,7 @@ extern s8       D_80146BF7;
 extern s8       D_80146BF8;
 extern s16      D_80146BFE;
 /* D_801F4FD4 */
-extern u8       g_AreaModeHandlers[];
+extern Callback g_AreaModeHandlers[];
 extern u8       D_801F57B0[][0x11];
 /* D_801F5808 */
 extern u8       g_AreaSubStepHandlers[];
@@ -52,5 +52,8 @@ extern u8                  D_801F58D1;
 extern u8 D_801F58D2;
 
 extern u8 D_801F58D3;
+s32       func_801F2CE4(void);
+void      func_801F2D88(void);
+void      func_801F2DD8(void);
 
 #endif

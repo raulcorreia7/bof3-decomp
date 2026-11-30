@@ -17,5 +17,6 @@ segments:
     align: 4
     subsegments:
       - [0x13E4, .data, g_WellTimeLimits]
-      - [0x13F4, .data, payload]
+      - [0x13F4, .data, g_AreaModeHandlers]
+      - [0x1460, bin, area068_13_payload]
   - [0x2218]

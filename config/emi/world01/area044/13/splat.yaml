@@ -20,5 +20,5 @@ segments:
     vram: 0x801F39BC
     align: 4
     subsegments:
-      - [0xDBC, .data, payload]
+      - [0xDBC, bin, area044_13_payload]
   - [0x13D8]

@@ -13,7 +13,7 @@ MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
-MATCH static void func_801F2D08(void) {
+MATCH void func_801F2D08(void) {
     SpawnedActor* slot;
     u8            i;
 
@@ -47,7 +47,7 @@ MATCH void func_801F2DCC(void) {
     }
 }
 
-MATCH static void func_801F2E94(void) {
+MATCH void func_801F2E94(void) {
     if (!(Area_UpdateEffectRows() & BYTE_MASK)) {
         Actor_Clear();
     }

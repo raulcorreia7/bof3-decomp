@@ -31,7 +31,7 @@ MATCH void func_801F2C6C(void) {
     }
 }
 
-MATCH static void func_801F2CC8(void) {
+MATCH void func_801F2CC8(void) {
     Actor* work;
 
     func_801F31F4(0x80);
@@ -46,7 +46,7 @@ MATCH static void func_801F2CC8(void) {
     }
 }
 
-MATCH static void func_801F2D44(void) {
+MATCH void func_801F2D44(void) {
     s32 val;
 
     val = SELF(Actor)->vel.x;
