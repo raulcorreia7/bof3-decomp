@@ -7,29 +7,30 @@
 #include "overlays/scenario/scenario.h"
 #include "engine/game/00/game_00.h"
 
-extern u8       D_80144908[];
-extern u8       D_8014490B[];
-extern u8       D_801468E4[];
+extern u8  D_80144908[];
+extern u8  D_8014490B[];
+extern u8  D_801460FB;
+extern u8  D_801460FB;
+extern u8  D_8014623B;
+extern u8  D_8014623B;
+extern u16 D_80146258;
+extern u16 D_80146258;
+extern u8  D_801468E4[];
+extern u32 D_80147B5C;
+
+extern u32      D_80147B5C;
 /* D_801FBEF0 */
 extern Callback g_SceneEntityDispatch[];
 /* D_801FBEFC */
 extern Callback g_SceneActorModeHandlers[];
+
 extern Callback D_801FBF10[];
-extern u8       D_801FBF20[];
+
+extern u8                 D_801FBF20[];
 /* D_801FBF48 */
-extern Callback g_SceneFrameHandlers[];
+extern Callback           g_SceneFrameHandlers[];
 /* D_801FBF54 */
-extern Callback g_SceneStateHandlers[];
-
-void func_801F70DC(void);
-void func_801F7568(void);
-void func_801F9E70(u16 phase);
-
-extern u8 D_801460FB;
-
-extern u8                 D_8014623B;
-extern u16                D_80146258;
-extern u32                D_80147B5C;
+extern Callback           g_SceneStateHandlers[];
 extern u8                 D_801FBF78[];
 extern u8                 D_801FBF98[];
 /* D_801FBFB8 */

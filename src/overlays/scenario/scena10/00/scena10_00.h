@@ -63,8 +63,6 @@ extern u8  D_801FE970[3];
 extern u16 D_801FE974[3];
 extern u8  D_801FE9D8;
 extern u8  D_801FE9DC;
-u8         func_801FA5EC(void);
-s32        func_801FA644(void);
 /* D_801FE97C */
 
 /* The two end-of-pan actors of func_801FC900: spawn a type 0x13 actor on layer 0x40 with the given x and z scene rotation and the current y. */
@@ -106,11 +104,5 @@ s32        func_801FA644(void);
         }                                                                     \
         return (none);                                                        \
     } while (0)
-
-void func_801F6FAC(void);
-void func_801F781C(u16 x, u16 y, u16 width, u16 height);
-void func_801F79E8(u16 x, u16 y);
-u16  func_801FD278(void);
-u8   func_801FE2B0(void);
 
 #endif

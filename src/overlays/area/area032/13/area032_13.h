@@ -7,7 +7,7 @@
 
 extern u8       D_801468E4[];
 /* D_801F3F80 */
-extern Callback g_AreaModeRoutines[];
+extern Callback g_AreaModeHandlers[];
 
 void func_801F2DAC(void);
 /* func_801F2E64 */

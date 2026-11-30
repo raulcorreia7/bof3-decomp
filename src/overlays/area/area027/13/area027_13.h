@@ -11,7 +11,7 @@
 #define RESET_SENTINEL 0xFFFF
 
 /* D_801F3ABC */
-extern Callback g_AreaStepRoutines[];
+extern Callback g_AreaStepHandlers[];
 
 /* func_801F2C74 */
 void      Area_WallTrailStart(void);

@@ -65,9 +65,6 @@ extern Callback g_SceneStateHandlers[];
 
 /* D_801FD00C */
 
-/* func_801FC5A4 */
-s32 Scene_BeginStep6WhenFourFlagsSet(void);
-
 /* Sets one scene flag bit, then runs Scene_BeginStep6WhenFourFlagsSet. */
 static inline void Scene_SetFlagThenContinue(void* flags, u8 bit) {
     SYS_SetFlag(flags, bit);
@@ -101,23 +98,6 @@ extern Callback g_SceneScenario3TestCellTriggerHandlers[];
         D_8014600E += (table)[dir] * 16;                      \
     } while (0)
 
-s8 func_801FCD1C(s32 x, s32 y);
-
-void func_801F8170(s32* vertices);
-void func_801F8200(s32* vertices, s32 v0, s32 v1, s32 v2);
-
-void func_801F88FC(Scena03Line* line);
-
 void func_801F7FFC(Scena03Quad* quad);
-
-/* The area probes Scene_Scenario3TestStepTrigger dispatches to: each tests the entry coordinates against the cells of its area. */
-s32 func_801FC7EC(s32 entry_x, s32 entry_y);
-s32 func_801FC8AC(s32 entry_x, s32 entry_y);
-/* func_801FC944 */
-s8  Scene_WyndiaLowerBeginAtStep5(s32 entry_x, s32 entry_y);
-s8  func_801FC9DC(s32 entry_x, s32 entry_y);
-/* func_801FCAB8 */
-s8  Scene_GenmelPart1BeginAtStep16(s32 entry_x, s32 entry_y);
-s8  func_801FCB4C(s32 entry_x, s32 entry_y);
 
 #endif

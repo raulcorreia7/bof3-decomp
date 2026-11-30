@@ -3,20 +3,23 @@
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
-MATCH void func_801F73A0(void) {
+static void Scene_ClearWorkRows(void);
+static void func_801F76D0(void);
+
+MATCH static void func_801F73A0(void) {
     Scene_ClearWorkRows();
     func_801F76D0();
     SELF(Actor)->timer = 0xFF;
     SELF(Actor)->header.mode++;
 }
 
-MATCH void func_801F73F0(void) {
+MATCH static void func_801F73F0(void) {
     if (!(func_801F75BC() & BYTE_MASK)) {
         Actor_Clear();
     }
 }
 
-MATCH void func_801F7424(Actor* actor) {
+MATCH static void func_801F7424(Actor* actor) {
     POLY_F3* poly;
     /* FAKE: retail reserves 16 more frame bytes than the two cell positions take; no statement uses them. */
     FAKE_STACK_PADS(u8, 16);
@@ -46,7 +49,7 @@ MATCH void func_801F7424(Actor* actor) {
 }
 
 /* func_801F7574 */
-MATCH void Scene_ClearWorkRows(void) {
+MATCH static void Scene_ClearWorkRows(void) {
     SparkParticle* particle;
     u8             i;
 
@@ -87,7 +90,7 @@ MATCH s32 func_801F75BC(void) {
     return alive;
 }
 
-MATCH void func_801F76D0(void) {
+MATCH static void func_801F76D0(void) {
     SparkParticle* spark;
     u8             mode;
     u8             i;
@@ -117,17 +120,17 @@ MATCH void func_801F76D0(void) {
 }
 
 /* func_801F78D0 */
-MATCH void Scene_RunFrame(void) {
+MATCH static void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
 }
 
-MATCH void func_801F790C(void) {
+MATCH static void func_801F790C(void) {
     D_80146872 = 1;
 }
 
 /* starts the scene events of the area and cell the party enters */
 /* func_801F7920 */
-MATCH void Scene_ModeEnterArea(void) {
+MATCH static void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_WYNDIA_LOWER) {
         if (SYS_TestFlag(g_SceneFlags, 0x2E) && !SYS_TestFlag(g_SceneFlags, 0x2F)) {
             Game_SetScriptActive();
@@ -396,15 +399,15 @@ MATCH void Scene_ModeEnterArea(void) {
 }
 
 /* func_801F83D8 */
-MATCH void Scene_ModeRun(void) {
+MATCH static void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
 /* func_801F8414 */
-MATCH void Scene_ModeIdle(void) {
+MATCH static void Scene_ModeIdle(void) {
 }
 
-MATCH void func_801F841C(void) {
+MATCH static void func_801F841C(void) {
     u8* step = &g_ScenarioState.step;
 
     switch (*step) {

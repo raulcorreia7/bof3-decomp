@@ -14,7 +14,7 @@
 /* The scratchpad work pointer the palette pass reads. */
 /* The state handler banks the step dispatchers index. */
 /* D_801F3DFC */
-extern u8 g_AreaMyriaFightFadeStepRoutines[];
+extern u8 g_AreaMyriaFightFadeStepHandlers[];
 /* The script steps the scene entry starts, one per count phase. */
 extern u8 D_801F43AC[];
 extern s8 D_801F43B0[];
@@ -59,7 +59,7 @@ extern u8 D_801F43C0[];
 /* The scene seeds, one per scene index. */
 extern AreaSceneSeed D_801F43D8[];
 /* D_801F43EC */
-extern Callback      g_AreaModeRoutines[];
+extern Callback      g_AreaModeHandlers[];
 
 /* The state update's fallback handler. */
 /* The image's setup pass. */

@@ -8,7 +8,7 @@
 
 extern u8  D_801F407C[];
 /* D_801F4084 */
-extern u8  g_AreaModeRoutines[];
+extern u8  g_AreaModeHandlers[];
 extern u16 D_801F4F5C[];
 extern u8  D_801F4F68[];
 

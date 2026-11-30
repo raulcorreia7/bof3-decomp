@@ -16,5 +16,5 @@ segments:
     vram: 0x801F5734
     align: 4
     subsegments:
-      - [0x2B34, .data, g_AreaAngelTowerRingModeRoutines]
+      - [0x2B34, .data, g_AreaAngelTowerRingModeHandlers]
   - [0x36EC]

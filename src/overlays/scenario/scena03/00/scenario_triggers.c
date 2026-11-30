@@ -1,9 +1,18 @@
 /* scena03: scenario triggers. */
 #include "scena03_00.h"
+
+static s32 Scene_BeginStep6WhenFourFlagsSet(void);
+static s8  Scene_WyndiaLowerBeginAtStep5(s32 entry_x, s32 entry_y);
+static s32 func_801FC8AC(s32 entry_x, s32 entry_y);
+static s8  Scene_GenmelPart1BeginAtStep16(s32 entry_x, s32 entry_y);
+static s32 func_801FC7EC(s32 entry_x, s32 entry_y);
+static s8  func_801FC9DC(s32 entry_x, s32 entry_y);
+static s8  func_801FCB4C(s32 entry_x, s32 entry_y);
+static s8  func_801FCD1C(s32 x, s32 y);
 #include "area/map.h"
 
 /* func_801FB268 */
-MATCH void Scene_Mode7Run(void) {
+MATCH static void Scene_Mode7Run(void) {
     u8  slot;
     s8  staged_index;
     s8  staged;
@@ -137,7 +146,7 @@ MATCH void Scene_Mode7Run(void) {
 }
 
 /* func_801FB8A4 */
-MATCH void Scene_Mode8Run(void) {
+MATCH static void Scene_Mode8Run(void) {
     u8 slot;
 
     switch (g_ScenarioState.step) {
@@ -379,7 +388,7 @@ MATCH void Scene_Mode8Run(void) {
 }
 
 /* func_801FC1D0 */
-MATCH s32 Scene_SpawnStandInAtMember(s32 member_index) {
+MATCH static s32 Scene_SpawnStandInAtMember(s32 member_index) {
     s32    actor_index;
     s16    height;
     u8     option_flags;
@@ -434,18 +443,18 @@ MATCH s32 Scene_SpawnStandInAtMember(s32 member_index) {
     return 1;
 }
 
-MATCH void func_801FC3B4(void) {
+MATCH static void func_801FC3B4(void) {
     SCENA03_NUDGE_SCROLL(D_801FD004, 3);
 }
 
-MATCH void func_801FC410(void) {
+MATCH static void func_801FC410(void) {
     SCENA03_NUDGE_SCROLL(D_801FD008, 1);
 }
 
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
 /* func_801FC4AC */
-MATCH void Scene_WyndiaLowerBegin(void* entity, void* bits) {
+MATCH static void Scene_WyndiaLowerBegin(void* entity, void* bits) {
     Game_SetScriptActive();
     SYS_SetFlag(bits, 20U);
     g_ScenarioState.state_04 = 4;
@@ -453,27 +462,27 @@ MATCH void Scene_WyndiaLowerBegin(void* entity, void* bits) {
 }
 
 /* func_801FC4F4 */
-MATCH void Scene_SetFlag16ThenContinue(void* entity, void* flags) {
+MATCH static void Scene_SetFlag16ThenContinue(void* entity, void* flags) {
     Scene_SetFlagThenContinue(flags, 0x10);
 }
 
 /* func_801FC520 */
-MATCH void Scene_SetFlag17ThenContinue(void* entity, void* flags) {
+MATCH static void Scene_SetFlag17ThenContinue(void* entity, void* flags) {
     Scene_SetFlagThenContinue(flags, 0x11);
 }
 
 /* func_801FC54C */
-MATCH void Scene_SetFlag18ThenContinue(void* entity, void* flags) {
+MATCH static void Scene_SetFlag18ThenContinue(void* entity, void* flags) {
     Scene_SetFlagThenContinue(flags, 0x12);
 }
 
 /* func_801FC578 */
-MATCH void Scene_SetFlag19ThenContinue(void* entity, void* flags) {
+MATCH static void Scene_SetFlag19ThenContinue(void* entity, void* flags) {
     Scene_SetFlagThenContinue(flags, 0x13);
 }
 
 /* func_801FC5A4 */
-MATCH s32 Scene_BeginStep6WhenFourFlagsSet(void) {
+MATCH static s32 Scene_BeginStep6WhenFourFlagsSet(void) {
     if ((D_80144EA2 & 0xF) == 0xF) {
         Game_SetScriptActive();
         g_ScenarioState.step     = 6;
@@ -483,7 +492,7 @@ MATCH s32 Scene_BeginStep6WhenFourFlagsSet(void) {
     return 0;
 }
 
-MATCH void func_801FC5FC(void) {
+MATCH static void func_801FC5FC(void) {
     Item_VitalAdd(VITAL_ITEM_FLIER);
     MESSAGE_START_WAIT(MSG_SCENA03_047);
     SND_BGMPause(g_SndBGMId);
@@ -496,11 +505,11 @@ MATCH void func_801FC5FC(void) {
 }
 
 /* func_801FC688 */
-MATCH void Scene_ModeIdle_801FC688(void) {
+MATCH static void Scene_ModeIdle_801FC688(void) {
 }
 
 /* func_801FC690 */
-MATCH s32 Scene_GenmelPart2Begin(void) {
+MATCH static s32 Scene_GenmelPart2Begin(void) {
     Game_SetScriptActive();
     g_ScenarioState.state_04 = 6;
     g_ScenarioState.step     = 0;
@@ -508,7 +517,7 @@ MATCH s32 Scene_GenmelPart2Begin(void) {
 }
 
 /* func_801FC6C4 */
-MATCH s32 Scene_Mode7Begin(void) {
+MATCH static s32 Scene_Mode7Begin(void) {
     Game_SetScriptActive();
     g_ScenarioState.timer_06 = 30;
     g_ScenarioState.state_04 = 7;
@@ -517,7 +526,7 @@ MATCH s32 Scene_Mode7Begin(void) {
 }
 
 /* func_801FC704 */
-MATCH s8 Scene_Scenario3TestStepTrigger(s32 entry_x, s32 entry_y) {
+MATCH static s8 Scene_Scenario3TestStepTrigger(s32 entry_x, s32 entry_y) {
     /* kept: the LOHU halfword compare matches retail; the plain u16 lvalue adds four bytes. */
     switch (g_GameAreaId) {
         case AREA_ID_WYNDIA_LOWER:
@@ -536,7 +545,7 @@ MATCH s8 Scene_Scenario3TestStepTrigger(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-MATCH s32 func_801FC7EC(s32 entry_x, s32 entry_y) {
+MATCH static s32 func_801FC7EC(s32 entry_x, s32 entry_y) {
     u8 state;
 
     if (SYS_TestFlag(g_SceneFlags, 1) == 0) {
@@ -558,7 +567,7 @@ MATCH s32 func_801FC7EC(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-MATCH s32 func_801FC8AC(s32 entry_x, s32 entry_y) {
+MATCH static s32 func_801FC8AC(s32 entry_x, s32 entry_y) {
     if (SYS_TestFlag(g_SceneFlags, 7) == 0) {
         if (((entry_y >> 0x10) - 7) < 2U) {
             if (entry_x == TO_COORD(92)) {
@@ -575,7 +584,7 @@ MATCH s32 func_801FC8AC(s32 entry_x, s32 entry_y) {
 }
 
 /* func_801FC944 */
-MATCH s8 Scene_WyndiaLowerBeginAtStep5(s32 entry_x, s32 entry_y) {
+MATCH static s8 Scene_WyndiaLowerBeginAtStep5(s32 entry_x, s32 entry_y) {
     if (SYS_TestFlag(g_SceneFlags, 21) == 0) {
         if (entry_y == TO_COORD(65) + COORD_HALF) {
             if (((entry_x >> 0x10) - 32) < 4U) {
@@ -590,7 +599,7 @@ MATCH s8 Scene_WyndiaLowerBeginAtStep5(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-MATCH s8 func_801FC9DC(s32 entry_x, s32 entry_y) {
+MATCH static s8 func_801FC9DC(s32 entry_x, s32 entry_y) {
     if (SYS_TestFlag(g_SceneFlags, 24) == 0) {
         if (entry_x == TO_COORD(58) + COORD_HALF) {
             if (((entry_y >> 0x10) - 60) >= 2U) {
@@ -623,7 +632,7 @@ MATCH s8 func_801FC9DC(s32 entry_x, s32 entry_y) {
 }
 
 /* func_801FCAB8 */
-MATCH s8 Scene_GenmelPart1BeginAtStep16(s32 entry_x, s32 entry_y) {
+MATCH static s8 Scene_GenmelPart1BeginAtStep16(s32 entry_x, s32 entry_y) {
     if (SYS_TestFlag(g_SceneFlags, 26) != 0) {
         if ((entry_x >> 0x10) == 21) {
             if (((entry_y >> 0x10) - 52) < 2U) {
@@ -636,7 +645,7 @@ MATCH s8 Scene_GenmelPart1BeginAtStep16(s32 entry_x, s32 entry_y) {
     return 0;
 }
 
-MATCH s8 func_801FCB4C(s32 entry_x, s32 entry_y) {
+MATCH static s8 func_801FCB4C(s32 entry_x, s32 entry_y) {
     if (SYS_TestFlag(g_SceneFlags, 0x1B) == 0) {
         if (g_GameCellType != 2) {
             return 0;
@@ -670,14 +679,14 @@ MATCH s8 func_801FCB4C(s32 entry_x, s32 entry_y) {
 #include "overlays/scenario/shared/Scene_ShowMessage.h"
 
 /* func_801FCCDC */
-MATCH s8 Scene_Scenario3TestArriveTrigger(s32 x, s32 y) {
+MATCH static s8 Scene_Scenario3TestArriveTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_MOUNT_BOUMORE_SECOND) {
         return func_801FCD1C(x, y);
     }
     return 0;
 }
 
-MATCH s8 func_801FCD1C(s32 x, s32 y) {
+MATCH static s8 func_801FCD1C(s32 x, s32 y) {
     if (SYS_TestFlag(g_SceneFlags, 30) == 0) {
         if (y == TO_COORD(73)) {
             if ((FIX_INT(x) - 14) < 4U) {
@@ -694,7 +703,7 @@ MATCH s8 func_801FCD1C(s32 x, s32 y) {
 
 /* needs: D_801FD030 and g_SceneScenario3TestCellTriggerHandlers declarations. */
 /* func_801FCDB4 */
-MATCH s8 Scene_Scenario3TestCellTrigger(s32 entry_x, s32 entry_y) {
+MATCH static s8 Scene_Scenario3TestCellTrigger(s32 entry_x, s32 entry_y) {
     s8  index;
     s32 result;
 
@@ -709,7 +718,7 @@ MATCH s8 Scene_Scenario3TestCellTrigger(s32 entry_x, s32 entry_y) {
 }
 
 /* func_801FCE18 */
-MATCH void Scene_Mode7BeginWithMessage(void) {
+MATCH static void Scene_Mode7BeginWithMessage(void) {
     MESSAGE_START_WAIT(MSG_SCENA03_025);
     Game_SetScriptActive();
     g_ScenarioState.timer_06 = 30;
@@ -718,7 +727,7 @@ MATCH void Scene_Mode7BeginWithMessage(void) {
 }
 
 /* func_801FCE6C */
-MATCH void Party_ResetToRyuYoung(void) {
+MATCH static void Party_ResetToRyuYoung(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_GARR, 0);
     g_PartyFieldOrder[0]  = 255;
     D_80144F5B            = 255;
@@ -731,7 +740,7 @@ MATCH void Party_ResetToRyuYoung(void) {
 }
 
 /* func_801FCEDC */
-MATCH void Party_JoinNinaYoung(void) {
+MATCH static void Party_JoinNinaYoung(void) {
     Party_MemberJoin(CHAR_ID_NINA_YOUNG);
 }
 

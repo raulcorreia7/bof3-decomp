@@ -5,7 +5,7 @@
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801FBDBC */
-MATCH void Scene_GarrFightPart1Run(void) {
+MATCH static void Scene_GarrFightPart1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if ((g_UIWindowChannel & 2) == 0) {
@@ -167,7 +167,7 @@ MATCH void Scene_GarrFightPart1Run(void) {
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801FC2F0 */
-MATCH void Scene_GarrFightPart2Run(void) {
+MATCH static void Scene_GarrFightPart2Run(void) {
     u8* state;
 
     state = &g_ScenarioState.step;

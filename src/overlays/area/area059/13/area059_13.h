@@ -11,7 +11,7 @@
 #define g_ScriptWorkRecord ((Actor*)g_ScriptWorkRecord)
 
 /* D_801F3824 */
-extern u8 g_AreaModeRoutines[];
+extern u8 g_AreaModeHandlers[];
 
 void Area_DrawLightPillar(s32* pos);
 

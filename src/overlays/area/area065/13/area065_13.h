@@ -12,7 +12,7 @@ extern WorldMapKey D_801F4DB4[11];
 /* The spawn step handler table indexed by the record's step byte. */
 extern Callback       D_801F5274[];
 /* D_801F5288 */
-extern u8             g_AreaModeRoutines[];
+extern u8             g_AreaModeHandlers[];
 extern u8             D_801F5290[];
 extern u8             D_801F52A0[];
 extern WorldMapMarker D_801F5308[6];

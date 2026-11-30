@@ -104,5 +104,5 @@ MATCH void Fishing_ShowLocation(void) {
 /* Area_StepByCellCode */
 /* func_801F2EEC */
 MATCH void Area_StepByCellCode(void) {
-    AREA_STEP_BY_CELL_CODE(g_AreaCellCodeStepRoutines);
+    AREA_STEP_BY_CELL_CODE(g_AreaCellCodeStepHandlers);
 }

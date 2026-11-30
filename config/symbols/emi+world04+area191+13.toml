@@ -16,4 +16,4 @@ Area_CloseTalk = { addr = 0x801F30DC, type = "func", source = "Reactivates the s
 Area_RunSubStep = { addr = 0x801F31A0, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_DesertCampFirstStartEntryEvent35 = { addr = 0x801F3658, type = "func", source = "area191 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_SelectIndexedEntry = { addr = 0x801F3924, type = "func", source = "AREA_INDEXED_ENTRY" }
-g_AreaDesertCampTintModeRoutines = { addr = 0x801F3C54, source = "routine table dispatched by Area_DesertCampTintRun (Mode byte)" }
+g_AreaDesertCampTintModeHandlers = { addr = 0x801F3C54, source = "routine table dispatched by Area_DesertCampTintRun (Mode byte)" }

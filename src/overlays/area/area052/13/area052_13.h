@@ -11,7 +11,7 @@
 #define SCRATCH_ROW_STRIDE 0x18
 
 /* D_801F44B8 */
-extern u8 g_AreaModeRoutines[];
+extern u8 g_AreaModeHandlers[];
 extern s8 D_801F5071;
 
 /* One of the sixteen effect rows at the area work window: a rising, fading

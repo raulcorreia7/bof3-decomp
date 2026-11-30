@@ -2,14 +2,14 @@
 #include "scena11_00.h"
 #include "area/map.h"
 
-MATCH void func_801F70BC(void) {
+MATCH static void func_801F70BC(void) {
     u8* entity;
 
     g_SceneEntityTypeHandlers[entity[1]]();
     g_AreaCameraRefreshCount = 2;
 }
 
-MATCH s32 func_801F7104(void) {
+MATCH static s32 func_801F7104(void) {
     s32 mode;
 
     D_801481F8.x             = 0;
@@ -24,7 +24,7 @@ MATCH s32 func_801F7104(void) {
     return mode;
 }
 
-MATCH void func_801F7178(void) {
+MATCH static void func_801F7178(void) {
     u16 angle;
     s16 scroll;
 
@@ -40,7 +40,7 @@ MATCH void func_801F7178(void) {
     }
 }
 
-MATCH void func_801F7200(void) {
+MATCH static void func_801F7200(void) {
     u16 angle;
     s16 scroll;
 
@@ -57,18 +57,18 @@ MATCH void func_801F7200(void) {
 }
 
 /* func_801F7288 */
-MATCH void Scene_RunFrame(void) {
+MATCH static void Scene_RunFrame(void) {
     SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
 }
 
 /* func_801F72C4 */
-MATCH void Scene_ModeStart(void) {
+MATCH static void Scene_ModeStart(void) {
     g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
     D_80146872      = 1;
 }
 
 /* func_801F72E4 */
-MATCH void Scene_ModeEnterArea(void) {
+MATCH static void Scene_ModeEnterArea(void) {
     u8*           sub;
     u8            index;
     SpawnedActor* record;
@@ -239,10 +239,10 @@ MATCH void Scene_ModeEnterArea(void) {
 }
 
 /* func_801F7748 */
-MATCH void Scene_ModeRun(void) {
+MATCH static void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
 /* func_801F7784 */
-MATCH void Scene_ModeIdle(void) {
+MATCH static void Scene_ModeIdle(void) {
 }

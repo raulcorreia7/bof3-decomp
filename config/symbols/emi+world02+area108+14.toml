@@ -40,7 +40,7 @@ Area_PauseBGM = { addr = 0x801F4EBC, type = "func", source = "pauses the BGM" }
 Area_ResumeBGM = { addr = 0x801F4EE4, type = "func", source = "resumes the BGM" }
 Area_TestCellFacing = { addr = 0x801F4F60, type = "func", source = "finds the cell and facing entry" }
 Area_DoNothing = { addr = 0x801F56E0, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-g_AreaZombieDragonShardsModeRoutines = { addr = 0x801F56E8, source = "routine table dispatched by Area_ZombieDragonShardsRun (Mode byte)" }
-g_AreaZombieDragonDiscModeRoutines = { addr = 0x801F56FC, source = "routine table dispatched by Area_ZombieDragonDiscRun (Mode byte)" }
-g_AreaStepRoutines = { addr = 0x801F5718, source = "table of Area_RunStep" }
-g_AreaSubStepRoutines = { addr = 0x801F63C4, source = "table of Area_RunSubStep" }
+g_AreaZombieDragonShardsModeHandlers = { addr = 0x801F56E8, source = "routine table dispatched by Area_ZombieDragonShardsRun (Mode byte)" }
+g_AreaZombieDragonDiscModeHandlers = { addr = 0x801F56FC, source = "routine table dispatched by Area_ZombieDragonDiscRun (Mode byte)" }
+g_AreaStepHandlers = { addr = 0x801F5718, source = "table of Area_RunStep" }
+g_AreaSubStepHandlers = { addr = 0x801F63C4, source = "table of Area_RunSubStep" }

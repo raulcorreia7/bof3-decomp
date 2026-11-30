@@ -4,14 +4,14 @@
 
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
-MATCH void func_801F71A4(void) {
+MATCH static void func_801F71A4(void) {
     /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
     u32 index;
 
     SYS_DISPATCH_INDEX(D_801FE288, index);
 }
 
-MATCH void func_801F71D8(void) {
+MATCH static void func_801F71D8(void) {
     *g_Scenario2Flags = 0;
     g_ScriptVarsWord  = 0;
     D_80146872        = 1;
@@ -20,7 +20,7 @@ MATCH void func_801F71D8(void) {
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801F71FC */
-MATCH void Scene_ModeEnterArea(void) {
+MATCH static void Scene_ModeEnterArea(void) {
     u8* flags_byte;
     u16 area_id;
 
@@ -236,7 +236,7 @@ MATCH void Scene_ModeEnterArea(void) {
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801F7A60 */
-MATCH void Scene_ModeRun(void) {
+MATCH static void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.state_04);
 }
 
@@ -275,5 +275,5 @@ MATCH void func_801F7A9C(void) {
 }
 
 /* func_801F7C30 */
-MATCH void Scene_ModeIdle(void) {
+MATCH static void Scene_ModeIdle(void) {
 }

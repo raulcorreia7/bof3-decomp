@@ -16,7 +16,7 @@
 
 /* The scena04 opening: the map flyover, the camera actors and the area change that follows it. */
 /* func_801F8F98 */
-MATCH void Scene_Mode2Run(void) {
+MATCH static void Scene_Mode2Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_ScenarioState.timer_06 != 0) {
@@ -243,7 +243,7 @@ MATCH void Scene_Mode2Run(void) {
     }
 }
 
-MATCH void func_801F9CFC(void) {
+MATCH static void func_801F9CFC(void) {
     s32 offset = D_801FA220[(g_FrameCount >> 1) & 0x3];
 
     g_AreaCameraRefreshCount = 2;
@@ -252,17 +252,19 @@ MATCH void func_801F9CFC(void) {
 
 #include "overlays/scenario/shared/Scene_DispatchActor.h"
 
-MATCH s32 func_801F9D88(void* entity, void* flags) {
+static s8 func_801F9DF4(s32 x, s32 y);
+
+MATCH static s32 func_801F9D88(void* entity, void* flags) {
     SYS_SetFlag(flags, 0);
     return 0;
 }
 
-MATCH s32 func_801F9DAC(void) {
+MATCH static s32 func_801F9DAC(void) {
     return 0;
 }
 
 /* func_801F9DB4 */
-MATCH s8 Scene_Scenario4TestStepTrigger(s32 x, s32 y) {
+MATCH static s8 Scene_Scenario4TestStepTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_MOMO_TOWER_FIRST_FLOOR) {
         return func_801F9DF4(x, y);
     }
@@ -270,7 +272,7 @@ MATCH s8 Scene_Scenario4TestStepTrigger(s32 x, s32 y) {
 }
 
 /* Momo Tower first floor: start the scripted event for the cell the party steps on, from its facing and the scene flags. */
-MATCH s8 func_801F9DF4(s32 x, s32 y) {
+MATCH static s8 func_801F9DF4(s32 x, s32 y) {
     if (SYS_TestFlag(g_SceneFlags, 2) == 0) {
         if ((FIX_INT(x) - 0x57) < 4U && (FIX_INT(y) - 0x13) < 3U) {
             g_ScratchPad.cells.bytes[0] = g_Game.members[0].facing;
@@ -315,7 +317,7 @@ MATCH s8 func_801F9DF4(s32 x, s32 y) {
 #include "overlays/scenario/shared/Scene_DispatchByPosition.h"
 
 /* func_801FA074 */
-MATCH void Scene_Mode2Begin(void) {
+MATCH static void Scene_Mode2Begin(void) {
     Game_SetScriptActive();
     g_ScenarioState.timer_06 = 0xA;
     g_ScenarioState.state_04 = 2;
@@ -323,7 +325,7 @@ MATCH void Scene_Mode2Begin(void) {
 }
 
 /* func_801FA0B4 */
-MATCH void Party_ResetToRyuNinaYoung(void) {
+MATCH static void Party_ResetToRyuNinaYoung(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, 0);
     g_PartyFieldOrder     = 255;
     D_80144F5B            = 255;
@@ -339,5 +341,5 @@ MATCH void Party_ResetToRyuNinaYoung(void) {
 #include "overlays/scenario/shared/Scene_SetPartyRyuYoungNinaYoungMomo.h"
 
 /* func_801FA178 */
-MATCH void Scene_ModeIdle_801FA178(void) {
+MATCH static void Scene_ModeIdle_801FA178(void) {
 }

@@ -6,7 +6,7 @@
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
 /* func_801F8740 */
-MATCH void Scene_Battle8Part1Run(void) {
+MATCH static void Scene_Battle8Part1Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             if (g_ScriptVars[0] == 3) {
@@ -128,7 +128,7 @@ MATCH void Scene_Battle8Part1Run(void) {
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801F8C78 */
-MATCH void Scene_Battle8Part2Run(void) {
+MATCH static void Scene_Battle8Part2Run(void) {
     u8  slot;
     u8* actor_slot_address;
 
@@ -221,7 +221,7 @@ MATCH void Scene_Battle8Part2Run(void) {
 #include "overlays/area/shared/Actor_SeedPartySlot.h"
 
 /* func_801F9134 */
-MATCH void Scene_Battle8Part3Run(void) {
+MATCH static void Scene_Battle8Part3Run(void) {
     switch (g_ScenarioState.step) {
         case 0:
             Game_SetScriptActive();

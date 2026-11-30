@@ -593,7 +593,6 @@ void Actor_FreePaletteFades(void);
 void Actor_Reveal(void);
 void Actor_TrackFocus(void);
 void GFX_DrawShadedDisc(s16, s16, s16, u8, u8);
-void Scene_ClearActor(void);
 
 /* The flock tables the area flocks share: four velocities and their script rows. */
 extern Vec2U16 g_FlockVelocity[4];

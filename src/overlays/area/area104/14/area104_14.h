@@ -17,11 +17,11 @@ extern WorldMapKey     D_801F6980[1];
 extern u8              D_801F6984[];
 extern Callback        D_801F6A64[];
 /* D_801F6A78 */
-extern u8              g_AreaModeRoutines[];
+extern u8              g_AreaModeHandlers[];
 /* D_801F6A80 */
-extern u8              g_AreaStepRoutines[];
+extern u8              g_AreaStepHandlers[];
 /* D_801F6A90 */
-extern u8              g_AreaSubStepRoutines[];
+extern u8              g_AreaSubStepHandlers[];
 
 /* The map arrow sprite's width, height, u and v per sprite id. */
 extern u8 D_801F6AA0[];

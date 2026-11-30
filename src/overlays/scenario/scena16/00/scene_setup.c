@@ -2,6 +2,11 @@
 #include "scena16_00.h"
 #include "area/map.h"
 
+static void func_801F6F30(void);
+static void func_801F6EB0(void);
+static void func_801F6E30(void);
+static void GFX_PaletteCopyCapped(u32);
+
 #define SCN_MODE_HANDLER_FIRST  5
 #define SCN_STATE_HANDLER_FIRST 8
 
@@ -26,7 +31,7 @@ ASSERT_SIZE(ScenarioCallbacks, 0x40);
 static ScenarioCallbacks D_801F8538;
 
 /* func_801F6C90 */
-MATCH void Scene_RunFrame(void) {
+MATCH static void Scene_RunFrame(void) {
     s8 mode;
 
     mode = D_80146872;
@@ -34,7 +39,7 @@ MATCH void Scene_RunFrame(void) {
 }
 
 /* func_801F6CCC */
-MATCH void Scene_ModeStart(void) {
+MATCH static void Scene_ModeStart(void) {
     u16 flags;
 
     Scene_RunScenario(0u);
@@ -58,7 +63,7 @@ MATCH void Scene_ModeStart(void) {
 
 /* Current area id (u16) and the frontend popup word cell, both fixed by the shipped image layout. */
 
-MATCH void func_801F6D90(void) {
+MATCH static void func_801F6D90(void) {
     u16 area_id;
 
     area_id = g_GameAreaId;
@@ -83,7 +88,7 @@ MATCH void func_801F6D90(void) {
     D_80146872 = 2;
 }
 
-MATCH void func_801F6E30(void) {
+MATCH static void func_801F6E30(void) {
     u32 state;
 
     g_AreaCameraAngle.vx = 256;
@@ -102,7 +107,7 @@ MATCH void func_801F6E30(void) {
 
 /* Flag byte at 0x80143F03, read through the plain u8 view: the volatile SCENA16_D_80143F03 declaration would add a masking instruction here. */
 
-MATCH void func_801F6EB0(void) {
+MATCH static void func_801F6EB0(void) {
     if (SYS_TestFlag(g_SceneFlags, 0) == 0) {
         g_AreaDrawFlags = 0u;
         SYS_SetFlag(g_SceneFlags, 0);
@@ -116,7 +121,7 @@ MATCH void func_801F6EB0(void) {
     }
 }
 
-MATCH void func_801F6F30(void) {
+MATCH static void func_801F6F30(void) {
     u8   object_index;
     u16* base;
 
@@ -151,7 +156,7 @@ MATCH void func_801F6F30(void) {
     }
 }
 
-MATCH void func_801F7144(void) {
+MATCH static void func_801F7144(void) {
     s8 state;
 
     state = g_ScenarioState.state_04;
@@ -159,10 +164,10 @@ MATCH void func_801F7144(void) {
 }
 
 /* func_801F7180 */
-MATCH void Scene_ModeIdle_801F7180(void) {
+MATCH static void Scene_ModeIdle_801F7180(void) {
 }
 
-MATCH void func_801F7188(void) {
+MATCH static void func_801F7188(void) {
     u8* sel_ptr;
     u32 selection;
     u32 selection_offset;
@@ -189,7 +194,7 @@ MATCH void func_801F7188(void) {
 }
 
 /* Boundary: the reviewed range stops at 0x801F743C, but this routine runs to the shared epilogue at 0x801F777C (0x801F7230..0x801F7790). */
-MATCH void func_801F7230(void) {
+MATCH static void func_801F7230(void) {
     switch (g_ScenarioState.step) {
         case 0: {
             u8* next;
@@ -353,7 +358,7 @@ MATCH void func_801F7230(void) {
     }
 }
 
-MATCH void func_801F7790(void) {
+MATCH static void func_801F7790(void) {
     u8* state;
     u8  object_index;
 
@@ -494,7 +499,7 @@ MATCH void func_801F7790(void) {
 
 /* local: this consumer reads the cell as u8; the shared declaration is u32. */
 
-MATCH void func_801F7CC4(void) {
+MATCH static void func_801F7CC4(void) {
     u8* state;
     u8  object_index;
 
@@ -679,29 +684,29 @@ MATCH void func_801F7CC4(void) {
     }
 }
 
-MATCH void func_801F8358(void* record) {
+MATCH static void func_801F8358(void* record) {
     u8 callback_index;
 
     callback_index = ((Actor*)record)->callback_index;
     D_801F8538.event.events[callback_index](record, g_SceneFlags);
 }
 
-MATCH s32 func_801F8398(void) {
+MATCH static s32 func_801F8398(void) {
     return 0;
 }
 
-MATCH s32 func_801F83A0(void) {
+MATCH static s32 func_801F83A0(void) {
     return 0;
 }
 
-MATCH s32 func_801F83A8(void) {
+MATCH static s32 func_801F83A8(void) {
     return 0;
 }
 
 #include "overlays/scenario/shared/GFX_PaletteCopyCapped.h"
 
 /* func_801F845C */
-MATCH void Scene_RestorePalette(void) {
+MATCH static void Scene_RestorePalette(void) {
     s32 i;
 
     i = 0;
@@ -715,7 +720,7 @@ MATCH void Scene_RestorePalette(void) {
 #include "overlays/scenario/shared/Scene_ClearParty.h"
 
 /* func_801F8530 */
-MATCH void Scene_ModeIdle_801F8530(void) {
+MATCH static void Scene_ModeIdle_801F8530(void) {
 }
 
 /* 16 handlers at 0x801F8538. Scene_RunFrame and func_801F7144 select from

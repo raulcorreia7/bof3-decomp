@@ -39,7 +39,7 @@ extern u8       D_801F6138[];
 /* The key-state word and its mask partner (gameui.h names it g_PadStates[0].pressed). */
 /* The state handler banks the step dispatchers index. */
 /* D_801F6238 */
-extern Callback g_AreaDesertMapSkyRoutines[];
+extern Callback g_AreaDesertMapSkyHandlers[];
 /* The x of the five edges between the four marker quads, and the bottom y at each edge. */
 extern u16      D_801F6240[];
 extern u8       D_801F624C[];
@@ -92,6 +92,6 @@ void Char_AddFatigue(void);
 void func_801F6088(void);
 
 /* D_801F62F4 */
-extern Callback g_AreaDesertMapLeaderRoutines[];
+extern Callback g_AreaDesertMapLeaderHandlers[];
 
 #endif

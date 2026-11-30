@@ -21,9 +21,9 @@ extern Callback D_8011818C[];
 extern Callback D_80118194[];
 extern Callback D_8011819C[];
 /* D_801181AC */
-extern Callback g_AreaStepRoutines[];
+extern Callback g_AreaStepHandlers[];
 /* D_801181B4 */
-extern Callback g_AreaStep2Routines[];
+extern Callback g_AreaStep2Handlers[];
 
 /* The fixed x/y pair and the flag bit a scene spawns its helper actors with,
  * both indexed by the task's cell column. */
