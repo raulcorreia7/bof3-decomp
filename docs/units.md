@@ -199,6 +199,25 @@ include (`TASK_VOLATILE`, `FAKE_DECL_SELF_VOLATILE`), either spells the declarat
 macro in its unit or is its own unit. A header that holds a function body keeps the position of that
 function in its unit, because the include sets the link order.
 
+The engine (`game/00` and the executable) folds by owner: a unit sits in the folder its functions'
+prefix names and takes the name of what they do (`actor_toss`, `game_update`, `area_cell_tiles`); its
+`.data` files are `<unit>_data[_n]` in the image folder and its `.rodata` rows take the unit's path.
+A unit never crosses a `data_N` segment or a `.text` segment break of the layout, because each
+`data_N` is one retail object and the link keys an object by its first row. These stay their own
+unit:
+
+- a function with a `section_placements` row in `target.toml` (the link keys the placement by the
+  function's own unit name; folding it drops its jump table);
+- a function with a second entry point inside its asm file (`func_801642CC`, `func_801642F4` in
+  `lz77_decode`): the per-function split cuts at the inner label and shortens the image;
+- a draft whose call needs the header's old-style declaration (`func_801B6674` calls
+  `func_801B6470` with arguments);
+- the functions of a second `.text` segment whose `check-matches` rows disappear in a unit
+  (`Camera_SetEncounter` and its four `func_801C7...` neighbours).
+
+An `#undef` of a header macro at the end of a function file is dropped when the file joins a unit,
+and a relative include of a moved file is rewritten from `src/`.
+
 Files counted include data files and headers. bmagic and plchar already hold one or a few units
 per image.
 
