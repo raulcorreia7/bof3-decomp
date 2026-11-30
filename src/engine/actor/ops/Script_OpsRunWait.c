@@ -41,16 +41,16 @@ MATCH u8 Script_OpsRunWait(ScriptState* state, ScriptStream base, u8 value) {
             g_ScratchPad.cells.bytes[1] = g_CurrentActor - g_PartyActors;
             if (g_ScratchPad.cells.bytes[1] >= 5)
                 g_ScratchPad.cells.bytes[1] = 4;
-            frames = (base + state->cursor)[7];
+            frames = SCRIPT_ARG8(base, state, 7);
             if (frames != 0) {
                 g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].frames_z = g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].frames_xy = frames;
-                g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].delta.z = (s16)((base + state->cursor)[5] << 8 | (base + state->cursor)[6]) / g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].frames_z;
-                g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].delta.y = (s16)((base + state->cursor)[3] << 8 | (base + state->cursor)[4]) / g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].frames_z;
-                g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].delta.x = (s16)((base + state->cursor)[1] << 8 | (base + state->cursor)[2]) / g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].frames_z;
+                g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].delta.z = (s16)SCRIPT_ARG16(base, state, 5) / g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].frames_z;
+                g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].delta.y = (s16)SCRIPT_ARG16(base, state, 3) / g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].frames_z;
+                g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].delta.x = (s16)SCRIPT_ARG16(base, state, 1) / g_ActorTurnRamps[g_ScratchPad.cells.bytes[1]].frames_z;
             } else {
-                SELF(Actor)->angle.z = (s16)((base + state->cursor)[5] << 8 | (base + state->cursor)[6]);
-                SELF(Actor)->angle.y = (s16)((base + state->cursor)[3] << 8 | (base + state->cursor)[4]);
-                SELF(Actor)->angle.x = (s16)((base + state->cursor)[1] << 8 | (base + state->cursor)[2]);
+                SELF(Actor)->angle.z = (s16)SCRIPT_ARG16(base, state, 5);
+                SELF(Actor)->angle.y = (s16)SCRIPT_ARG16(base, state, 3);
+                SELF(Actor)->angle.x = (s16)SCRIPT_ARG16(base, state, 1);
             }
             state->flags |= 8;
             state->cursor += 7;
@@ -71,7 +71,7 @@ MATCH u8 Script_OpsRunWait(ScriptState* state, ScriptStream base, u8 value) {
             g_ActorTurnRamps[(s8)g_ScratchPad.cells.bytes[1]].flags ^= 1;
             break;
         case ACTOR_SCRIPT_WAIT_SET_UNK_06:
-            state->callback_index = (base + state->cursor)[1];
+            state->callback_index = SCRIPT_ARG8(base, state, 1);
             state->cursor += 1;
             break;
         case ACTOR_SCRIPT_WAIT_UNLOCK_SCROLL:
@@ -100,7 +100,7 @@ MATCH u8 Script_OpsRunWait(ScriptState* state, ScriptStream base, u8 value) {
             return value;
         case ACTOR_SCRIPT_WAIT_CALL_AREA_SCRIPT:
             area = g_AreaLoads[g_GameAreaId];
-            ((AreaScriptCallback*)area->unk_3C)[(base + state->cursor)[1]](area);
+            ((AreaScriptCallback*)area->unk_3C)[SCRIPT_ARG8(base, state, 1)](area);
             value = SELF(Actor)->direction;
             state->cursor += 1;
             break;
