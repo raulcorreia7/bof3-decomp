@@ -46,20 +46,17 @@ MATCH static void Area_SparksEnd(void) {
 
 /* func_801F2D3C */
 MATCH static void Area_SparksInit(void) {
-    s32 index;
-    s8* row;
-    s8* tail;
+    s32          index;
+    SpriteSpark* spark;
 
-    row   = (s8*)AREA_WORK;
+    spark = AREA_WORK_SPRITE_SPARKS;
     index = 0;
-    tail  = (s8*)(AREA_WORK + 2);
     do {
-        *row     = 0;
-        tail[-1] = 0;
-        *tail    = 0;
-        tail += 0x18;
+        spark->active = 0;
+        spark->unk_01 = 0;
+        spark->life   = 0;
+        spark++;
         index += 1;
-        row += 24;
     } while ((index & HALF_MASK) < 0x100U);
 }
 
@@ -123,7 +120,7 @@ MATCH static s32 Area_SparksStep(void) {
     active     = 0;
     D_801F5310 = 0;
     Camera_SetMatrix(&camera);
-    spark = MEM_PTR(SpriteSpark, AREA_WORK);
+    spark = AREA_WORK_SPRITE_SPARKS;
     i     = 0;
     do {
         if (spark->active != 0) {

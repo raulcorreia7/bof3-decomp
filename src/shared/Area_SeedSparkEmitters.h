@@ -6,7 +6,7 @@
         u16           i;                                                                   \
         SparkEmitter* emitter;                                                             \
                                                                                            \
-        emitter = g_SparkEmitters;                                                         \
+        emitter = AREA_WORK_EMITTERS;                                                      \
         for (i = 0; i < SPARK_EMITTER_COUNT; i++) {                                        \
             emitter->active = 1;                                                           \
             emitter->unk_01 = 0;                                                           \

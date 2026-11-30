@@ -75,7 +75,10 @@ ASSERT_SIZE(SpriteSpark, 0x18);
 ASSERT_OFFSET(SparkEmitter, timer, 0x03);
 ASSERT_OFFSET(SpriteSpark, z_delta, 0x14);
 
-#define g_SparkEmitters ((SparkEmitter*)(AREA_WORK + 0x1800))
+/* The work-memory tables of the spark family, each defined once here: the area images that keep one use these. */
+#define AREA_WORK_SPARKS        MEM_PTR(AreaSpark, AREA_WORK)   /* AREA_SPARK_COUNT rows */
+#define AREA_WORK_SPRITE_SPARKS MEM_PTR(SpriteSpark, AREA_WORK) /* SPRITE_SPARK_COUNT rows */
+#define AREA_WORK_EMITTERS      MEM_PTR(SparkEmitter, AREA_WORK + SPRITE_SPARK_COUNT * sizeof(SpriteSpark))
 
 /* The spin-effect work record the overlay's sprite pass draws. */
 typedef struct SpinEffect {

@@ -272,23 +272,19 @@ MATCH static void Scene_ClearActor_801D16BC(void) {
     Actor_Clear();
 }
 
-/* kept: retail steps the row and tail pointers apart; a SpriteSpark walk changes the bytes. */
 /* func_801D16DC */
 MATCH static void Scene_Scenario15SparksClear(void) {
-    s32   index;
-    s8*   row;
-    void* tail;
+    s32          index;
+    SpriteSpark* spark;
 
-    row   = (s8*)AREA_WORK;
+    spark = AREA_WORK_SPRITE_SPARKS;
     index = 0;
-    tail  = (void*)(AREA_WORK + 2);
     do {
-        *row                     = 0;
-        *(s8*)((u8*)(tail) + -1) = 0;
-        *(s8*)(tail)             = 0;
-        tail += 0x18;
+        spark->active = 0;
+        spark->unk_01 = 0;
+        spark->life   = 0;
+        spark++;
         index += 1;
-        row += 24;
     } while ((index & HALF_MASK) < 0x100U);
 }
 
@@ -353,7 +349,7 @@ MATCH static s32 Scene_Scenario15SparksStep(void) {
 
     active = 0;
     Camera_SetMatrix(&camera);
-    spark = MEM_PTR(SpriteSpark, AREA_WORK);
+    spark = AREA_WORK_SPRITE_SPARKS;
     i     = 0;
     do {
         if (spark->active != 0) {
