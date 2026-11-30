@@ -220,7 +220,7 @@ MATCH void BMagic_InfernoFlameColumnDrawDisc(void) {
     s32      green;
     s32      blue;
 
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     g_ScratchPad.cells.halves[0] = FIXED_MUL(rsin((SELF(PartyMember)->param.tick & 0x1F) << 7), 16) + 0x100;
     red                          = SELF(PartyMember)->unk_09 * 10;
@@ -255,7 +255,7 @@ MATCH void BMagic_InfernoFlameColumnDrawBand(void) {
     u8       blue;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     g_ScratchPad.cells.halves[0] = FIXED_MUL(rsin((SELF(PartyMember)->param.tick & 0x1F) << 7), 16) + 0x100;
     g_ScratchPad.cells.halves[1] = FIXED_MUL(rsin((SELF(PartyMember)->param.tick & 0x1F) << 7), 16) + 0x180;
@@ -389,7 +389,7 @@ MATCH void BMagic_InfernoFlameSparkDraw(void) {
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->screen_y.value;
     tpage                        = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(DR_MODE));
 
     prim = GFX_CURSOR(POLY_GT4);

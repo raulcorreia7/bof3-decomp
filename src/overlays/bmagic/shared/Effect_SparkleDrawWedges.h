@@ -9,7 +9,7 @@ MATCH void Effect_SparkleDrawWedges(u16 angle, u16 radius) {
     g_ScratchPad.cells.ray.y = EFFECT_SPARKLE_TASK->unk_22;
 
     tpage = getTPage(0, 1, 320, 256);
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);
+    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, NULL);
     Area_CellAddPrim(EFFECT_SPARKLE_TASK->pos.x.fixed, EFFECT_SPARKLE_TASK->pos.y.fixed, 2, sizeof(DR_MODE));
 
     g_ScratchPad.cells.ray.shade.r = EFFECT_SPARKLE_TASK->timer_05 * 6;

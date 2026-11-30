@@ -95,7 +95,7 @@ MATCH void BMagic_MeteorStrikeFragmentFall(void) {
 MATCH void BMagic_MeteorStrikeDrawFragment(void) {
     POLY_FT4* prim;
 
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->unk_5E * 6;
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->timer;
@@ -212,7 +212,7 @@ MATCH void BMagic_MeteorStrikeDrawRing(void) {
         x                         = (g_ScratchPadVectors[2].vx << 9) + SELF(PartyMember)->pos.x.fixed;
         y                         = (g_ScratchPadVectors[2].vy << 9) + SELF(PartyMember)->pos.y.fixed;
         tpage                     = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
         Area_CellAddPrim(x, y, 0, sizeof(DR_MODE));
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);

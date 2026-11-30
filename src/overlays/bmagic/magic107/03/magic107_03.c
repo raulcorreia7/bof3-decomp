@@ -108,7 +108,7 @@ MATCH void BMagic_SleepDrawStem(void) {
     s32*     shade;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     prim = GFX_CURSOR(LINE_G3);
     SetLineG3(prim);
@@ -143,7 +143,7 @@ MATCH void BMagic_SleepDrawFan(void) {
 
     semi  = SELF(PartyMember)->header.mode & 1;
     tpage = getTPage(TPAGE_DEPTH_4BIT, semi, 320, 256);
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     g_ScratchPad.cells.words[0] = 32;
     setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.words[0]), FIXED_MUL(rcos(0), g_ScratchPad.cells.words[0]), 448);
@@ -187,7 +187,7 @@ MATCH void BMagic_SleepDrawDome(void) {
 
     semi  = SELF(PartyMember)->header.mode & 1;
     tpage = getTPage(TPAGE_DEPTH_4BIT, semi, 320, 256);
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
     g_ScratchPad.cells.words[0] = 32;
     for (row = 8; row >= 5; row--) {
@@ -260,7 +260,7 @@ MATCH void BMagic_SleepDrawTrail(void) {
         g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz;
         setVector(&g_ScratchPadVectors[3], 0, FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[1]), FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[1]));
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
@@ -303,7 +303,7 @@ MATCH void BMagic_SleepDrawTrailLines(void) {
         g_ScratchPadVectors[3].vy   = (u32)(rcos(g_ScratchPad.cells.words[2]) * 3) >> 5;
         g_ScratchPadVectors[3].vz   = (u32)(rsin(g_ScratchPad.cells.words[2]) * 3) >> 5;
         tpage                       = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
         prim = GFX_CURSOR(LINE_G4);
         SetLineG4(prim);

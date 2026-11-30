@@ -11,7 +11,7 @@ MATCH s32 Area_AnswerMasterApprenticeOffer(void) {
         g_UIMessageRequest = MSG_AREA061_MASTER_OFFER_APPRENTICE;
     } else {
         g_UIMessageRequest = MSG_AREA061_MASTER_ASK_QUIT;
-        g_MenuMasterStep   = 6;
+        g_MenuMasterStep   = MASTER_STEP_APPLY_MODE;
     }
 }
 

@@ -2,6 +2,9 @@
 
 #include "overlays/commu/shared/Fairy_CountFairies.h"
 
+static void Fairy_SetupJobActor(u8 source_index, u8 task_index);
+static void Fairy_SpawnWorker(u8 source_index, u8 task_index);
+
 /* 60 rows of 9 bytes (0x21C bytes); only the leading byte is read here. */
 
 /* func_801F0320 */
@@ -163,7 +166,7 @@ MATCH void Fairy_StartJobs(void) {
  * the packed coordinate pair. */
 
 /* func_801F0718 */
-MATCH void Fairy_SetupJobActor(u8 source_index, u8 task_index) {
+MATCH static void Fairy_SetupJobActor(u8 source_index, u8 task_index) {
     s16 distance;
 
     g_Self              = &g_Actors[task_index];
@@ -193,7 +196,7 @@ MATCH void Fairy_SetupJobActor(u8 source_index, u8 task_index) {
 /* Variant rows: 8 record indices, 3 variants each, 3 bytes per variant. */
 
 /* func_801F08D8 */
-MATCH void Fairy_SpawnWorker(u8 source_index, u8 task_index) {
+MATCH static void Fairy_SpawnWorker(u8 source_index, u8 task_index) {
     u8  variant_index;
     s32 record_index;
     u8  index;

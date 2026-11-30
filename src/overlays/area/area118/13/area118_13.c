@@ -485,7 +485,7 @@ MATCH void Area_FactoryDrawWallLine(void) {
     s32      tpage;
 
     tpage = getTPage(1, 0, 320, 256);
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
     prim = GFX_CURSOR(LINE_F2);
     SetLineF2(prim);
@@ -502,7 +502,7 @@ MATCH void Area_FactoryDrawWallLine(void) {
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(LINE_F2));
 
     tpage = getTPage(1, 0, 320, 256);
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, tpage, 0);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, tpage, NULL);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
 }
 

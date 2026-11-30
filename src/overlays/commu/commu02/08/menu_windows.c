@@ -4,6 +4,8 @@
 
 #include "shared/Menu_DrawPortrait.h"
 
+static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
+
 /* func_801D90D8 */
 MATCH void Fairy_DrawMemberWindow(s32 x, s32 y, s32 character, s32 frame_mode) {
     u8  slot;
@@ -224,7 +226,7 @@ MATCH void Fairy_DrawStatLegend(s32 unused, s32 x, s32 y) {
     func_801AF390((s16)left, (s16)top, g_MenuPortraitAtlas + 0xC8, 0);
 }
 
-MATCH void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color) {
+MATCH static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color) {
     MenuDrawPanelIcon(x, y, u, v, clut, color);
 }
 

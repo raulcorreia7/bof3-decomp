@@ -260,31 +260,11 @@ void func_801D3568(void);
 void func_801D5034(void);
 void func_801D5D5C(void);
 void Fairy_InitVillage(void);
-void Fairy_AddRooms(void);
-/* func_801EEEF0 */
-void Fairy_RunVillageUpkeep(u32 row_index);
-/* func_801EF110 */
-void Fairy_UpdateFoodStock(s32 battle_count);
-/* func_801EF214 */
-void Fairy_RaiseType4SubtypeLevel(void);
 /* func_801EF52C */
 void Fairy_ProgressType5Rooms(void);
-/* func_801EF784 */
-s32  Fairy_ResolveExploreTrips(void);
-/* func_801EFA50 */
-s32  Fairy_QueueCopyJobs(void);
-/* func_801EFEA8 */
-s32  Fairy_ProgressType11Rooms(void);
-void Fairy_JoinVillage(void);
-/* func_801F01F4 */
-void Fairy_LoseRandomFairy(void);
 /* func_801F0320 */
 void Fairy_SumClearBuildPower(void);
 void Fairy_StartJobs(void);
-/* func_801F0718 */
-void Fairy_SetupJobActor(u8 source_index, u8 task_index);
-/* func_801F08D8 */
-void Fairy_SpawnWorker(u8 source_index, u8 task_index);
 /* func_801F0BF4 */
 void Fairy_SetLabelRoomType0(u8 task_index);
 /* func_801F0C6C */
@@ -307,31 +287,6 @@ void Fairy_SetLabelRoomType11(u8 task_index, u8 record_type_index);
 void Fairy_SetLabelRoomType12(u8 task_index, u8 record_type_index);
 /* func_801F1254 */
 void Fairy_SetLabelRoomType13(u8 task_index);
-/* func_801F1294 */
-s32  Fairy_StartCommu01Scene(u8* active_ui);
-/* func_801F12C8 */
-s32  Fairy_StockShopFromJob(volatile Actor* slot);
-s32  Fairy_ShowPlayRecordMessage(void);
-/* func_801F13B8 */
-s32  Fairy_ShowDrawerRecordMessage(void);
-/* func_801F1444 */
-s32  Fairy_StartGiftScene(u8* active_ui);
-/* func_801F1484 */
-s32  Fairy_StartExploreRewardScene(u8* active_ui);
-/* func_801F14C4 */
-s32  Fairy_StartCommu02Scene(u8* active_ui);
-/* func_801F14F8 */
-s32  Fairy_StartCommu02SceneVariant1(u8* active_ui);
-/* func_801F1538 */
-s32  Fairy_StartNicknameScene(u8* active_ui);
-/* func_801F1578 */
-s32  Fairy_StartCommu03Scene(u8* active_ui);
-/* func_801F15B8 */
-s32  Fairy_StartFarewellStream(u8* active_ui);
-/* func_801F15F8 */
-s32  Fairy_StartCommu04Scene(u8* active_ui);
-/* func_801F1638 */
-void Fairy_ResumeActiveActor(void);
 void func_801F1684(void);
 /* func_801F16F8 */
 void Fairy_AskHelpTopic(void);

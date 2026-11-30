@@ -134,7 +134,7 @@ MATCH void Scene_Scenario15FanDrawPanels(s32 value) {
     i                  = 0;
     do {
         tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y);
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, 0);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
         {
             Coord cell_x = {front[0]};
             Coord cell_y = {front[1]};
