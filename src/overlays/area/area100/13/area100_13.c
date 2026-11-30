@@ -20,7 +20,7 @@ MATCH s32 func_801F2CC0(void) {
 
     SELF(Actor)->pos.x.fixed = TO_COORD(10);
     SELF(Actor)->pos.y.fixed = TO_COORD(99);
-    value                    = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) << 16;
+    value                    = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed));
     SELF(Actor)->pos.z.fixed = value;
     SELF(Actor)->header.mode++;
 }
@@ -47,7 +47,7 @@ MATCH void func_801F30B4(void) {
     Actor* work;
     s32    value;
 
-    value             = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) << 16;
+    value             = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed));
     work              = SELF(Actor);
     work->pos.z.fixed = value;
     work->vel.z       = 0;

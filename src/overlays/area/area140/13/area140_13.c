@@ -62,13 +62,13 @@ MATCH void func_801F2EC0(void) {
     Actor* work;
 
     work = SELF(Actor);
-    if (abs(g_Game.members[0].pos.x.fixed - ((((s32)COORD_INT(work->pos.x) + 1) << 16) | 0x8000)) > TO_COORD(2)) {
+    if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD((s32)COORD_INT(work->pos.x) + 1) | COORD_HALF)) > TO_COORD(2)) {
         goto advance;
     }
     if (abs(g_Game.members[0].pos.y.fixed - ((s32)COORD_INT(work->pos.y) << 16)) <= TO_COORD(2)) {
         goto call;
     }
-    if (abs(g_Game.members[0].pos.y.fixed - (((s32)COORD_INT(work->pos.y) + 1) << 16)) <= TO_COORD(2)) {
+    if (abs(g_Game.members[0].pos.y.fixed - TO_COORD((s32)COORD_INT(work->pos.y) + 1)) <= TO_COORD(2)) {
         goto call;
     }
 advance:
@@ -165,7 +165,7 @@ MATCH void Area_BlockRoomLiftWaitFlag(void) {
 
     direction = SELF(Actor)->direction;
     if (direction != SYS_TestFlag(g_SceneEventFlags, (s32)SELF(Actor)->param.scene_event_flag) &&
-        (s8)Area_BlockRoomMemberNear(SELF(Actor)->pos.x.fixed | 0x8000, SELF(Actor)->pos.y.fixed | 0x8000) < 0) {
+        (s8)Area_BlockRoomMemberNear(SELF(Actor)->pos.x.fixed | COORD_HALF, SELF(Actor)->pos.y.fixed | COORD_HALF) < 0) {
         Area_CellSetPalette((s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1), (s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1));
         SELF(Actor)->header.step += 1;
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {

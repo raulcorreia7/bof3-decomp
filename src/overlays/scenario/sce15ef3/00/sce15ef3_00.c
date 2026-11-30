@@ -127,7 +127,7 @@ MATCH void Scene_Scenario15BeamStart(void) {
 
     SELF(Actor)->pos.x.fixed = TO_COORD(24) + COORD_HALF;
     SELF(Actor)->pos.y.fixed = TO_COORD(18);
-    SELF(Actor)->pos.z.fixed = (Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) << 16) + TO_COORD(0x800);
+    SELF(Actor)->pos.z.fixed = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed)) + TO_COORD(0x800);
     SELF(Actor)->screen_x    = 0x80;
     SELF(Actor)->screen_y    = 0x180;
     SELF(Actor)->unk_32      = 0;

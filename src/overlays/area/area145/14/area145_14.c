@@ -227,7 +227,7 @@ MATCH void func_801F38E0(void) {
     work->pos.y.fixed         = TO_COORD(99);
     result                    = Area_HeightSample(work->pos.x.fixed, TO_COORD(99));
     depth_target              = SELF(Actor);
-    depth_target->pos.z.fixed = result << 16;
+    depth_target->pos.z.fixed = TO_COORD(result);
     depth_target->header.mode++;
 }
 
@@ -595,7 +595,7 @@ MATCH u8 func_801F4CF0(u16 frame) {
 
     result = 1;
     if (frame < 5) {
-        y = 4358144 - (frame << 16);
+        y = 4358144 - TO_COORD(frame);
     } else {
         y = 4030464;
     }
@@ -634,7 +634,7 @@ MATCH u8 func_801F4DA4(u32 frame) {
         mx = limit;
     }
     x  = g_PartyActors[0].pos.x.fixed + dx * (u16)mx;
-    dy = D_80181B00[D_801F5CDC[off]][1] << 16;
+    dy = TO_COORD(D_80181B00[D_801F5CDC[off]][1]);
     my = elapsed;
     if (limit < t) {
         my = limit;

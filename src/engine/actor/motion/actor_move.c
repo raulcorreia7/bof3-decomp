@@ -66,7 +66,7 @@ MATCH void func_801C5874(void) {
             }
             range *= 2;
             g_AreaCameraSpeed       = (g_RouteSpeedScale[D_80143FC0] * 8);
-            step                    = (D_80143F84 - (Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY) << 16)) / ((0x80 / g_AreaCameraSpeed) * (range >> 16));
+            step                    = (D_80143F84 - TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY))) / ((0x80 / g_AreaCameraSpeed) * (range >> 16));
             g_AreaCameraHeightDelta = 0;
             D_80143F4A              = 3;
             g_ScrollHeight          = g_AreaCameraHeight;

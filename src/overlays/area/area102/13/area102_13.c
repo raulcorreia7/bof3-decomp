@@ -143,7 +143,7 @@ MATCH void func_801F32A8(void) {
     distance                   = Area_HeightSample(from->pos.x.fixed, from->pos.y.fixed);
     position                   = SELF(Actor);
     COORD_INT(position->pos.z) = distance;
-    offset_distance            = Area_HeightSample(position->pos.x.fixed + 0x8000, position->pos.y.fixed - 0x8000);
+    offset_distance            = Area_HeightSample(position->pos.x.fixed + COORD_HALF, position->pos.y.fixed - COORD_HALF);
     gate                       = SELF(Actor);
     if (COORD_INT(gate->pos.z) < offset_distance) {
         gate->vel.x = 0;
@@ -184,8 +184,8 @@ MATCH void func_801F3490(void) {
 
     for (i = 0; i < 2; i++) {
         work  = SELF(Actor);
-        x     = work->pos.x.fixed + (i + 1) * (work->vel.x << 16);
-        y     = work->pos.y.fixed + (i + 1) * (work->vel.y << 16);
+        x     = work->pos.x.fixed + (i + 1) * TO_COORD(work->vel.x);
+        y     = work->pos.y.fixed + (i + 1) * TO_COORD(work->vel.y);
         index = Game_GetPartySize(x, y, 0);
         if (index < 0) {
             continue;

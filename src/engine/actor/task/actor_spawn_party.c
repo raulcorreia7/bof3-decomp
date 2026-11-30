@@ -109,9 +109,9 @@ MATCH void Actor_SpawnAttachedFixedFlags(u8* script) {
     SELF(Actor)->header.flags = ACTOR_FLAG_IN_USE;
 
     work                                               = SELF(Actor);
-    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_x = work->pos.x.fixed = (script[6] << 16) | (script[5] != 0 ? 0x8000 : 0);
+    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_x = work->pos.x.fixed = TO_COORD(script[6]) | (script[5] != 0 ? COORD_HALF : 0);
 
-    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = work->pos.y.fixed = (script[8] << 16) | (script[7] != 0 ? 0x8000 : 0);
+    g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = work->pos.y.fixed = TO_COORD(script[8]) | (script[7] != 0 ? COORD_HALF : 0);
 
     g_Actors[g_ScratchPad.cells.halves[0]].unk_88 = 0;
 

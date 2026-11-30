@@ -97,7 +97,7 @@ MATCH void func_801F2EA8(void) {
     }
     for (x = D_801F4218[COORD_INT(SELF(Actor)->pos.x)].x0; x < D_801F4218[COORD_INT(SELF(Actor)->pos.x)].x_end; x++) {
         for (y = D_801F4218[COORD_INT(SELF(Actor)->pos.x)].y0; y < D_801F4218[COORD_INT(SELF(Actor)->pos.x)].y_end; y++) {
-            height                                                                                                    = Area_HeightSample(x << 16, y << 16);
+            height                                                                                                    = Area_HeightSample(TO_COORD(x), TO_COORD(y));
             value                                                                                                     = (-(COORD_INT(SELF(Actor)->pos.z) * 2) - height) / 32;
             ((AreaMapBundleBytes*)MAP_BUNDLE_BASE)->bytes[g_AreaMapHeightOffset * 4 + x + y * AREA_MAP_BUNDLE->width] = value;
         }
@@ -290,8 +290,8 @@ MATCH bool func_801F3CF0(void) {
     s32 delta_y;
 
     for (i = 0; i < g_Game.party_size; i++) {
-        x = (g_Game.members[i].pos.x.fixed + g_Game.members[i].unk_0C * g_Game.members[i].unk_09) >> 16;
-        y = (g_Game.members[i].pos.y.fixed + g_Game.members[i].unk_10 * g_Game.members[i].unk_09) >> 16;
+        x = FIX_INT(g_Game.members[i].pos.x.fixed + g_Game.members[i].unk_0C * g_Game.members[i].unk_09);
+        y = FIX_INT(g_Game.members[i].pos.y.fixed + g_Game.members[i].unk_10 * g_Game.members[i].unk_09);
         for (j = 0; j < 4; j++) {
             delta_x = abs(x - D_801F492C[j].x);
             delta_y = abs(y - D_801F492C[j].y);

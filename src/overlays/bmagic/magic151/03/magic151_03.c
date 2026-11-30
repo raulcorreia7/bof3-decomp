@@ -200,7 +200,7 @@ MATCH void BMagic_AccessionMerge(void) {
     g_Game.members[0].pos.z.part.integer = Area_HeightSample(g_EncounterOriginX, g_EncounterOriginY);
     D_801EC364                           = g_EncounterOriginX;
     D_801EC368                           = g_EncounterOriginY;
-    D_801EC36C                           = Area_HeightSample(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed) << 16;
+    D_801EC36C                           = TO_COORD(Area_HeightSample(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed));
     g_Game.members[1].header.flags       = 0;
     g_Game.members[2].header.flags       = 0;
     g_Battle.active_battler              = 0;

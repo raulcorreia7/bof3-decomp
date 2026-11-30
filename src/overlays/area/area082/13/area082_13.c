@@ -93,7 +93,7 @@ MATCH void Area_AngelTowerRingAim(void) {
         pos[1] = SELF(Actor)->pos.y.fixed;
         pos[2] = SELF(Actor)->pos.z.fixed;
         Camera_ProjectPoint(pos, from);
-        pos[1] += 0x10000;
+        pos[1] += COORD_ONE;
         Camera_ProjectPoint(pos, to);
         SELF(Actor)->angle.z = ratan2(to[0].vy - from[0].vy, to[0].vx - from[0].vx) + ANGLE_90;
         SELF(Actor)->unk_2C  = 30;

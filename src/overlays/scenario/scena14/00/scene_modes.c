@@ -129,7 +129,7 @@ MATCH void Scene_ModeEnterArea(void) {
                     actor->header.flags = 1;
                     actor->type         = 0x98;
                     actor->pos.y.fixed  = 0x268000;
-                    actor->pos.z.fixed  = (Area_HeightSample(actor->pos.x.fixed, 0x268000) << 16) + 0x800000;
+                    actor->pos.z.fixed  = TO_COORD(Area_HeightSample(actor->pos.x.fixed, 0x268000)) + 0x800000;
                 }
             }
         }

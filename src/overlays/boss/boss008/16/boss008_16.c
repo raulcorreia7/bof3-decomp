@@ -63,8 +63,8 @@ MATCH void func_800C1AB4(void) {
     if (work->unk_09 == 0x30) {
         work->unk_48  = 2;
         spad          = SELF(PartyMember);
-        spad->scale.x = 0x10000;
-        spad->scale.y = 0x10000;
+        spad->scale.x = COORD_ONE;
+        spad->scale.y = COORD_ONE;
         SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 2));
         SELF(PartyMember)->unk_04++;
     } else {

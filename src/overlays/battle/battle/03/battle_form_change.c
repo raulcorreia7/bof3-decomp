@@ -147,7 +147,7 @@ MATCH void Battle_RebuildFormBattler(void) {
     g_Game.members[SELF(PartyMember)->slot].u.turn.damage_flags.value |= BATTLER_DAMAGE_FORM_EFFECT_PLAYING;
     g_BattleEffects[SELF(PartyMember)->slot].pos.x.fixed = g_AreaEncounterPlacement.party[SELF(PartyMember)->slot].x.fixed;
     g_BattleEffects[SELF(PartyMember)->slot].pos.y.fixed = g_AreaEncounterPlacement.party[SELF(PartyMember)->slot].y.fixed;
-    g_BattleEffects[SELF(PartyMember)->slot].pos.z.fixed = Area_HeightSample(g_BattleEffects[SELF(PartyMember)->slot].pos.x.fixed, g_BattleEffects[SELF(PartyMember)->slot].pos.y.fixed) << 16;
+    g_BattleEffects[SELF(PartyMember)->slot].pos.z.fixed = TO_COORD(Area_HeightSample(g_BattleEffects[SELF(PartyMember)->slot].pos.x.fixed, g_BattleEffects[SELF(PartyMember)->slot].pos.y.fixed));
     if (g_Game.members[SELF(PartyMember)->slot].chr.character_id == CHAR_ID_RYU_ADULT || g_Game.members[SELF(PartyMember)->slot].chr.character_id == CHAR_ID_RYU_YOUNG) {
         g_Game.members[SELF(PartyMember)->slot].chr.ap                    = D_801EB4C8;
         g_Game.members[SELF(PartyMember)->slot].chr.status                = D_801EB4CC;
@@ -194,7 +194,7 @@ MATCH void Battle_EndFormChange(void) {
     g_BattleEffectBattler->header.flags &= ~ACTOR_FLAG_HIDDEN;
     stage = g_BattleEffectBattler;
     step  = stage->scale.x;
-    if (step != 0x10000) {
+    if (step != COORD_ONE) {
         stage->scale.x = step + 0x2000;
         return;
     }
@@ -232,7 +232,7 @@ MATCH void Battle_StartFormRestore(void) {
     g_Game.members[SELF(PartyMember)->slot].u.turn.damage_flags.value |= BATTLER_DAMAGE_FORM_EFFECT_PLAYING;
     g_BattleEffects[SELF(PartyMember)->slot].pos.x.fixed = g_AreaEncounterPlacement.party[SELF(PartyMember)->slot].x.fixed;
     g_BattleEffects[SELF(PartyMember)->slot].pos.y.fixed = g_AreaEncounterPlacement.party[SELF(PartyMember)->slot].y.fixed;
-    g_BattleEffects[SELF(PartyMember)->slot].pos.z.fixed = Area_HeightSample(g_BattleEffects[SELF(PartyMember)->slot].pos.x.fixed, g_BattleEffects[SELF(PartyMember)->slot].pos.y.fixed) << 16;
+    g_BattleEffects[SELF(PartyMember)->slot].pos.z.fixed = TO_COORD(Area_HeightSample(g_BattleEffects[SELF(PartyMember)->slot].pos.x.fixed, g_BattleEffects[SELF(PartyMember)->slot].pos.y.fixed));
     if (g_Game.members[SELF(PartyMember)->slot].chr.character_id == CHAR_ID_RYU_ADULT || g_Game.members[SELF(PartyMember)->slot].chr.character_id == CHAR_ID_RYU_YOUNG) {
         g_Game.members[SELF(PartyMember)->slot].chr.ap                    = D_801EB4C8;
         g_Game.members[SELF(PartyMember)->slot].chr.status                = D_801EB4CC;
@@ -273,7 +273,7 @@ MATCH void Battle_EndFormRestore(void) {
 
     BATTLE_ACTIVE_WORK->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
     value = BATTLE_ACTIVE_WORK->scale.x;
-    if (value != 0x10000) {
+    if (value != COORD_ONE) {
         BATTLE_ACTIVE_WORK->scale.x = value + 0x2000;
         return;
     }

@@ -37,7 +37,7 @@ MATCH void Area_DeisInitMote(FallingSpark* slot) {
     slot->life_reload   = 0x20;
     slot->pos.vx        = SELF(Actor)->pos.x.fixed + ((RANDOM_MASK(BYTE_MASK)) << 10) - 0x20000;
     slot->pos.vy        = SELF(Actor)->pos.y.fixed;
-    slot->pos.vz        = SELF(Actor)->pos.z.fixed + ((RANDOM_MOD(0x300)) << 16);
+    slot->pos.vz        = SELF(Actor)->pos.z.fixed + TO_COORD(RANDOM_MOD(0x300));
 }
 
 /* func_801F4E7C */

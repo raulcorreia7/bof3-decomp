@@ -1265,7 +1265,7 @@ MATCH void FairyCasino_DrawAnswerTiles(s32 x, s32 y, s32 show_values) {
 
     if ((u8)show_values) {
         i      = 0;
-        draw_y = y << 16;
+        draw_y = TO_COORD(y);
         draw_x = x;
         do {
             FairyCasino_DrawCard((s16)draw_x, FIX_INT(draw_y), g_Commu02Scratch.bytes[i]);
@@ -1274,7 +1274,7 @@ MATCH void FairyCasino_DrawAnswerTiles(s32 x, s32 y, s32 show_values) {
         } while (i < 3);
     } else {
         i      = 0;
-        draw_y = y << 16;
+        draw_y = TO_COORD(y);
         draw_x = x;
         do {
             FairyCasino_DrawCard((s16)draw_x, FIX_INT(draw_y), 0xFF);
@@ -2289,15 +2289,15 @@ MATCH void Fairy_DrawFairyCountBar(s32 left, s32 top) {
     base_x = x;
     UI_WindowDraw(base_x, y, 172, 26, UI_WINDOW_OPEN_TOP_LEFT, g_WindowStyle);
     i      = 0;
-    grid_x = x << 16;
+    grid_x = TO_COORD(x);
     Fairy_DrawFairySlotRow(FIX_INT(grid_x), y);
     count = Fairy_CountFairies() & BYTE_MASK;
     if (count > 0) {
-        y_fixed = (y + 9) << 16;
+        y_fixed = TO_COORD(y + 9);
         n       = count;
         grid_x  = 7;
         do {
-            Fairy_DrawCellSprite((s16)(base_x + grid_x), y_fixed >> 16, 1);
+            Fairy_DrawCellSprite((s16)(base_x + grid_x), FIX_INT(y_fixed), 1);
             i++;
             grid_x += 8;
         } while (i < n);

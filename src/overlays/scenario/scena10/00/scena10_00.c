@@ -561,7 +561,7 @@ MATCH void func_801F86D8(void) {
                 actor->type         = 0x20;
                 actor->pos.x.fixed  = MEM_PTR(Coord3, D_801468BC)->x.fixed;
                 actor->pos.y.fixed  = MEM_PTR(Coord3, D_801468BC)->y.fixed;
-                actor->pos.z.fixed  = (Area_HeightSample(actor->pos.x.fixed, actor->pos.y.fixed) << 16) + 0x800000;
+                actor->pos.z.fixed  = TO_COORD(Area_HeightSample(actor->pos.x.fixed, actor->pos.y.fixed)) + 0x800000;
             }
             g_ScenarioState.step = 12;
             break;
@@ -726,7 +726,7 @@ MATCH void func_801F8C00(void) {
                     actor->type         = 0x69;
                     actor->pos.x.fixed  = g_Game.members[0].pos.x.fixed;
                     actor->pos.y.fixed  = g_Game.members[0].pos.y.fixed;
-                    actor->pos.z.fixed  = Area_HeightSample(actor->pos.x.fixed, actor->pos.y.fixed) << 16;
+                    actor->pos.z.fixed  = TO_COORD(Area_HeightSample(actor->pos.x.fixed, actor->pos.y.fixed));
                 }
                 g_ScenarioState.timer_06 = 0x1E;
                 g_ScenarioState.step     = 13;
@@ -782,7 +782,7 @@ MATCH void func_801F8C00(void) {
                     actor->type         = 0x64;
                     actor->pos.x.fixed = actor->camera_angle.x = g_Game.members[0].pos.x.fixed;
                     actor->pos.y.fixed = actor->camera_angle.y = g_Game.members[0].pos.y.fixed;
-                    actor->pos.z.fixed = actor->camera_angle.z = (Area_HeightSample(actor->pos.x.fixed, actor->pos.y.fixed) << 16) + TO_COORD(0x80);
+                    actor->pos.z.fixed = actor->camera_angle.z = TO_COORD(Area_HeightSample(actor->pos.x.fixed, actor->pos.y.fixed)) + TO_COORD(0x80);
                 }
                 g_ScenarioState.step = 20;
             }
