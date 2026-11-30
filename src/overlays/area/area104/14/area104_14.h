@@ -16,7 +16,8 @@ extern u8              D_801F2C08[];
 extern WorldMapKey     D_801F6980[1];
 extern u8              D_801F6984[];
 extern Callback        D_801F6A64[];
-extern u8              D_801F6A78[];
+/* D_801F6A78 */
+extern u8              g_AreaModeRoutines[];
 /* D_801F6A80 */
 extern u8              g_AreaStepRoutines[];
 /* D_801F6A90 */
@@ -28,7 +29,8 @@ extern u8 D_801F6AA0[];
 /* The word the torch flame's palette swap writes each eighth frame. */
 extern u16 D_800396C6;
 extern u8  D_801F6B10[];
-extern u8  D_801F6B18[];
+/* D_801F6B18 */
+extern u8  g_AreaMode2Routines[];
 
 /* The three x then three y corners of each of the four triangles the torch flame draws. */
 extern u16 D_801F6B2C[][6];

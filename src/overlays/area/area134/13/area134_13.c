@@ -248,7 +248,7 @@ MATCH void func_801F34DC(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3560 */
 MATCH void Area_RunMode_801F3560(void) {
-    SYS_DISPATCH_BYTE(D_801F57A4, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaMode2Routines, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F35A4(void) {
@@ -577,7 +577,7 @@ MATCH void Area_ClearActor_801F41B0(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F41D0 */
 MATCH void Area_RunMode_801F41D0(void) {
-    SYS_DISPATCH_BYTE(D_801F581C, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaMode3Routines, SELF(Actor)->header.mode);
 }
 
 /* func_801F4214 */
@@ -618,7 +618,7 @@ MATCH void Area_QuadEmitterEnd(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F4344 */
 MATCH void Area_RunMode_801F4344(void) {
-    SYS_DISPATCH_BYTE(D_801F5828, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaMode4Routines, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F4388(void) {
@@ -685,7 +685,7 @@ MATCH void Area_ClearActor_801F453C(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F455C */
 MATCH void Area_RunMode_801F455C(void) {
-    SYS_DISPATCH_BYTE(D_801F5838, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaMode5Routines, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F45A0(void) {

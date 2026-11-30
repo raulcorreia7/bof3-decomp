@@ -33,10 +33,12 @@ extern Callback g_AreaModeRoutines[];
 extern Callback g_AreaStepRoutines[];
 /* D_801F5458 */
 extern Callback g_AreaSubStepRoutines[];
-extern Callback D_801F54D8[];
+/* D_801F54D8 */
+extern Callback g_AreaMode2Routines[];
 /* D_801F54E4 */
 /* D_801F54F4 */
-extern Callback D_801F54FC[];
+/* D_801F54FC */
+extern Callback g_AreaMode3Routines[];
 
 /* The work-mode steps the request wrapper runs. */
 

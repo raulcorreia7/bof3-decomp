@@ -158,8 +158,10 @@ extern RGBU8             D_801F6C04;
 extern Callback          g_SceneActorModeRoutines[];
 /* D_801FC988 */
 extern Callback          g_SceneActorStepRoutines[];
-extern Callback          D_801FC99C[];
-extern Callback          D_801FC9AC[];
+/* D_801FC99C */
+extern Callback          g_SceneActorStep2Routines[];
+/* D_801FC9AC */
+extern Callback          g_SceneActorStep3Routines[];
 extern Callback          D_801FC9D4[];
 extern s8                D_801FC9E8;
 extern s8                D_801FC9E9;

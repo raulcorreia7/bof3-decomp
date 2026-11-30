@@ -61,8 +61,8 @@ MATCH void BMagic_ThundrStrikeTint(void) {
     if (SELF(PartyMember)->param.unk_0B < 2) {
         BMAGIC_SELECT_TARGET_BATTLER();
         SELF(PartyMember)->unk_5D = D_801EFE10[SELF(PartyMember)->unk_04 * 3];
-        SELF(PartyMember)->unk_5E = D_801EFE11[SELF(PartyMember)->unk_04 * 3];
-        SELF(PartyMember)->unk_5F = D_801EFE12[SELF(PartyMember)->unk_04 * 3];
+        SELF(PartyMember)->unk_5E = g_BMagicThundrStrikeTintStep2Routines[SELF(PartyMember)->unk_04 * 3];
+        SELF(PartyMember)->unk_5F = g_BMagicThundrStrikeTintStep3Routines[SELF(PartyMember)->unk_04 * 3];
         GFX_PaletteFreeFadeTarget(battler);
         SELF(PartyMember)->timer = GFX_PaletteAllocFade(battler, (s8)SELF(PartyMember)->unk_5D, (s8)SELF(PartyMember)->unk_5E, (s8)SELF(PartyMember)->unk_5F, 0);
         Battle_SelectActiveBattlerScript(4, 0);

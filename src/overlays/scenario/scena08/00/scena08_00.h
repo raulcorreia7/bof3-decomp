@@ -21,7 +21,8 @@ extern u32      D_801F6C00;
 /* D_801FE894 */
 /* D_801FE8A0 */
 extern Callback g_SceneActorModeRoutines[];
-extern Callback D_801FE8D0[];
+/* D_801FE8D0 */
+extern Callback g_SceneActorMode2Routines[];
 /* D_801FE8D8 */
 extern Callback g_SceneActorStepRoutines[];
 extern Callback D_801FE8E4[];
@@ -62,10 +63,13 @@ void          func_801F823C(s16 x, s16 y, s16 half_height, s16 half_width);
 
 void func_801F9688(void);
 
-extern Callback D_801FE908[];
-extern Callback D_801FE910[];
+/* D_801FE908 */
+extern Callback g_SceneActorMode3Routines[];
+/* D_801FE910 */
+extern Callback g_SceneActorMode4Routines[];
 
-extern Callback D_801FE938[];
+/* D_801FE938 */
+extern Callback g_SceneActorMode5Routines[];
 /* D_801FE964 */
 extern Callback g_SceneFrameRoutines[];
 /* D_801FE970 */

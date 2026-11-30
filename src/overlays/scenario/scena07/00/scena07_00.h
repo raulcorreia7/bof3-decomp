@@ -18,14 +18,22 @@ extern u32      D_801F6C00;
 /* D_801FDD3C */
 extern Callback g_SceneActorStepRoutines[];
 extern Callback D_801FDD48[];
-extern Callback D_801FDD50[];
-extern Callback D_801FDD70[];
-extern Callback D_801FDD8C[];
-extern Callback D_801FDDAC[];
-extern Callback D_801FDDB4[];
-extern Callback D_801FDDC0[];
-extern Callback D_801FDDC8[];
-extern Callback D_801FDDD0[];
+/* D_801FDD50 */
+extern Callback g_SceneActorStep2Routines[];
+/* D_801FDD70 */
+extern Callback g_SceneActorStep3Routines[];
+/* D_801FDD8C */
+extern Callback g_SceneActorStep4Routines[];
+/* D_801FDDAC */
+extern Callback g_SceneActorStep5Routines[];
+/* D_801FDDB4 */
+extern Callback g_SceneActorStep6Routines[];
+/* D_801FDDC0 */
+extern Callback g_SceneActorStep7Routines[];
+/* D_801FDDC8 */
+extern Callback g_SceneActorStep8Routines[];
+/* D_801FDDD0 */
+extern Callback g_SceneActorStep9Routines[];
 extern void (*D_801FDDF0[])(FallingSpark* spark);
 
 /* One 32-byte row of the effect table at AREA_WORK + 0x95C; a row is free while active is 0. */

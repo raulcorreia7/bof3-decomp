@@ -13,21 +13,27 @@
 #define BMAGIC_SKILL_STRIKE_FOLLOW_UP_MIND_FLAY 7
 
 extern u8            D_800B6BF0[];
-extern StepRoutines4 D_801EEC04;
+/* D_801EEC04 */
+extern StepRoutines4 g_BMagicSkillStrikeGrowStepRoutines;
 
-extern StepRoutines3 D_801EEC14;
-extern StepRoutines4 D_801EEC20;
+/* D_801EEC14 */
+extern StepRoutines3 g_BMagicSkillStrikeGlowStepRoutines;
+/* D_801EEC20 */
+extern StepRoutines4 g_BMagicSkillStrikeDashStepRoutines;
 extern StepRoutines4 D_801EEC30;
 /* D_801EEC40 */
 extern StepRoutines3 g_BMagicSkillStrikeThreeBlowsStepRoutines;
 /* D_801EEC4C */
 extern StepRoutines3 g_BMagicSkillStrikeModeRoutines;
-extern StepRoutines6 D_801EEC58;
-extern StepRoutines5 D_801EEC70;
+/* D_801EEC58 */
+extern StepRoutines6 g_BMagicSkillStrikeGrowStep2Routines;
+/* D_801EEC70 */
+extern StepRoutines5 g_BMagicSkillStrikeGlowStep2Routines;
 /* D_801EEC84 */
 extern StepRoutines4 g_BMagicSkillStrikeStepRoutines;
 
-extern StepRoutines6  D_801EEC94;
+/* D_801EEC94 */
+extern StepRoutines6  g_BMagicSkillStrikeDashStep2Routines;
 /* D_801EECAC */
 extern StepRoutines7  g_BMagicSkillStrikeTwoBlowsStepRoutines;
 extern StepRoutines10 D_801EECC8;

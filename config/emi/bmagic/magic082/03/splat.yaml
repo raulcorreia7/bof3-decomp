@@ -21,8 +21,8 @@ segments:
     vram: 0x801F0C9C
     align: 4
     subsegments:
-      - [0x209C, bin, D_801F0C9C]
-      - [0x20CC, bin, D_801F0CCC]
+      - [0x209C, bin, g_BMagicSteroidsSpikeDrawStepRoutines]
+      - [0x20CC, bin, g_BMagicSteroidsSpikeDrawStep2Routines]
       - [0x20FC, bin, D_801F0CFC]
       - [0x2108, bin, D_801F0D08]
       - [0x2114, bin, g_BMagicEffectModeRoutines]

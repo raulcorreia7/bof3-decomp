@@ -3,7 +3,7 @@
 
 /* func_801F2C04 */
 MATCH s32 Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(D_801F58DC, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F2C48(void) {
@@ -232,7 +232,7 @@ MATCH void func_801F3C50(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3F80 */
 MATCH void Area_RunMode_801F3F80(void) {
-    SYS_DISPATCH_BYTE(D_801F61B4, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaMode2Routines, SELF(Actor)->header.mode);
 }
 
 #include "overlays/area/shared/Actor_NextStep.h"

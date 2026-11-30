@@ -60,6 +60,14 @@ Party_RemoveThirdMember = { addr = 0x801FDBCC, type = "func", source = "Removes 
 Party_RemoveCompanions = { addr = 0x801FDBF4, type = "func", source = "Removes Garr and clears the joined flag of young Nina, Momo, Peco and Garr." }
 g_SceneEntityDispatch = { addr = 0x801FDD14, source = "scenario entity dispatch table" }
 g_SceneActorStepRoutines = { addr = 0x801FDD3C, source = "table Scene_RunActorStep dispatches by its mode, step or sub-step index" }
+g_SceneActorStep2Routines = { addr = 0x801FDD50, source = "routine table dispatched by Scene_RunActorStep_801F700C (Step byte); numbered by address among the image's tables of that name" }
+g_SceneActorStep3Routines = { addr = 0x801FDD70, source = "routine table dispatched by Scene_RunActorStep_801F73C4 (Step byte); numbered by address among the image's tables of that name" }
+g_SceneActorStep4Routines = { addr = 0x801FDD8C, source = "routine table dispatched by Scene_RunActorStep_801F75F4 (Step byte); numbered by address among the image's tables of that name" }
+g_SceneActorStep5Routines = { addr = 0x801FDDAC, source = "routine table dispatched by Scene_RunActorStep_801F786C (Step byte); numbered by address among the image's tables of that name" }
+g_SceneActorStep6Routines = { addr = 0x801FDDB4, source = "routine table dispatched by Scene_RunActorStep_801F79EC (Step byte); numbered by address among the image's tables of that name" }
+g_SceneActorStep7Routines = { addr = 0x801FDDC0, source = "routine table dispatched by Scene_RunActorStep_801F7B9C (Step byte); numbered by address among the image's tables of that name" }
+g_SceneActorStep8Routines = { addr = 0x801FDDC8, source = "routine table dispatched by Scene_RunActorStep_801F7D28 (Step byte); numbered by address among the image's tables of that name" }
+g_SceneActorStep9Routines = { addr = 0x801FDDD0, source = "routine table dispatched by Scene_RunActorStep_801F7E24 (Step byte); numbered by address among the image's tables of that name" }
 g_SceneFrameRoutines = { addr = 0x801FDE10, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateRoutines = { addr = 0x801FDE1C, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801FDF8C, source = "scenario actor dispatch table" }

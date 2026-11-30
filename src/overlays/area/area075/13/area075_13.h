@@ -13,9 +13,11 @@ extern s8       D_80146BF8;
 extern s16      D_80146BFE;
 extern u8       D_801F4FD4[];
 extern u8       D_801F57B0[][0x11];
-extern u8       D_801F5808[];
+/* D_801F5808 */
+extern u8       g_AreaSubStepRoutines[];
 extern u8       D_801F5810[];
-extern u8       D_801F5818[];
+/* D_801F5818 */
+extern u8       g_AreaSubStep2Routines[];
 extern Callback D_801F5820[];
 
 /* A pose sequence: step and duration pairs, and how many the sequence holds. */

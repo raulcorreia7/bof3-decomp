@@ -157,7 +157,7 @@ MATCH void func_801F32FC(void) {
 
 /* func_801F33D0 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(D_801F5808, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaSubStepRoutines, SELF(Actor)->unk_04);
 }
 
 MATCH void func_801F3414(void) {
@@ -196,7 +196,7 @@ MATCH void func_801F3530(void) {
 
 /* func_801F35F4 */
 MATCH void Area_RunSubStep_801F35F4(void) {
-    SYS_DISPATCH_BYTE(D_801F5818, SELF(Actor)->unk_04);
+    SYS_DISPATCH_BYTE(g_AreaSubStep2Routines, SELF(Actor)->unk_04);
 }
 
 MATCH void func_801F3638(void) {

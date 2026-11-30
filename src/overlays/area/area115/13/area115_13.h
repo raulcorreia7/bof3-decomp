@@ -24,8 +24,10 @@ extern u8                 D_801F4F84[]; /* one four-byte sprite cell per id: w, 
 #define AREA_HUD_SPRITE_CELLS D_801F4F84
 extern WorldMapMarker D_801F4FDC[6];
 #define AREA_HUD_MASK_TABLE D_801F4FDC
-extern Callback D_801F4FF4[];
-extern Callback D_801F5018[];
+/* D_801F4FF4 */
+extern Callback g_AreaMode2Routines[];
+/* D_801F5018 */
+extern Callback g_AreaMode3Routines[];
 
 /* func_801F34CC */
 void Area_RunStep(void);

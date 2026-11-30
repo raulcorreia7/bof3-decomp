@@ -13,7 +13,7 @@ MATCH void Scene_FreePaletteFades(void) {
 
 /* func_801F7A9C */
 MATCH void Scene_RunActorMode_801F7A9C(void) {
-    SYS_DISPATCH_TASK(D_801FCF70, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneActorMode2Routines, 1, g_Self);
 }
 
 MATCH void func_801F7AE0(void) {
@@ -113,7 +113,7 @@ MATCH void func_801F7D80(void) {
 
 /* func_801F7DF0 */
 MATCH void Scene_RunActorMode_801F7DF0(void) {
-    SYS_DISPATCH_TASK(D_801FCF88, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneActorMode3Routines, 1, g_Self);
 }
 
 MATCH void func_801F7E34(void) {
@@ -243,7 +243,7 @@ MATCH void func_801F8200(s32* vertices, s32 v0, s32 v1, s32 v2) {
 
 /* func_801F82E4 */
 MATCH void Scene_RunActorMode_801F82E4(void) {
-    SYS_DISPATCH_TASK(D_801FCF94, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneActorMode4Routines, 1, g_Self);
 }
 
 MATCH void func_801F8328(void) {
@@ -279,7 +279,7 @@ MATCH void Scene_ClearActor(void) {
 
 /* func_801F844C */
 MATCH void Scene_RunActorMode_801F844C(void) {
-    SYS_DISPATCH_TASK(D_801FCFA0, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneActorMode5Routines, 1, g_Self);
 }
 
 MATCH void func_801F8490(void) {
@@ -330,7 +330,7 @@ MATCH void Scene_ClearActor_801F85DC(void) {
 
 /* func_801F85FC */
 MATCH void Scene_RunActorMode_801F85FC(void) {
-    SYS_DISPATCH_TASK(D_801FCFAC, 1, g_Self);
+    SYS_DISPATCH_TASK(g_SceneActorMode6Routines, 1, g_Self);
 }
 
 #include "shared/Actor_TrackFocus.h"

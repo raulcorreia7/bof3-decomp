@@ -6,7 +6,7 @@
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C90 */
 MATCH void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(D_801F5434, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F2CD4(void) {
@@ -47,7 +47,7 @@ MATCH void func_801F2E58(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2E88 */
 MATCH void Area_RunMode_801F2E88(void) {
-    SYS_DISPATCH_BYTE(D_801F5454, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaMode2Routines, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F2ECC(void) {
@@ -214,7 +214,7 @@ MATCH void func_801F3618(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F389C */
 MATCH void Area_RunMode_801F389C(void) {
-    SYS_DISPATCH_BYTE(D_801F545C, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaMode3Routines, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F38E0(void) {

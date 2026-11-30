@@ -30,3 +30,7 @@ Area_SubCameraOffsetX2 = { addr = 0x801F51BC, type = "func", source = "Subtracts
 Area_ResetCameraOffsetX = { addr = 0x801F51E4, type = "func", source = "Zeroes g_AreaCameraOffsetX, the X shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_ResetCameraOffsetY = { addr = 0x801F53D0, type = "func", source = "Zeroes g_AreaCameraOffsetY, the Y shift of the camera, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 g_AreaModeRoutines = { addr = 0x801F5744, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }
+g_AreaMode2Routines = { addr = 0x801F57A4, source = "routine table dispatched by Area_RunMode_801F3560 (Mode byte); numbered by address among the image's tables of that name" }
+g_AreaMode3Routines = { addr = 0x801F581C, source = "routine table dispatched by Area_RunMode_801F41D0 (Mode byte); numbered by address among the image's tables of that name" }
+g_AreaMode4Routines = { addr = 0x801F5828, source = "routine table dispatched by Area_RunMode_801F4344 (Mode byte); numbered by address among the image's tables of that name" }
+g_AreaMode5Routines = { addr = 0x801F5838, source = "routine table dispatched by Area_RunMode_801F455C (Mode byte); numbered by address among the image's tables of that name" }

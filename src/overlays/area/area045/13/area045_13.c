@@ -116,7 +116,7 @@ MATCH void Area_StepByCellCode(void) {
 
 /* func_801F341C */
 MATCH void Area_RunMode_801F341C(void) {
-    SYS_DISPATCH_BYTE(D_801F534C, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaModeRoutines, SELF(Actor)->header.mode);
 }
 
 #include "overlays/area/shared/Actor_NextStep.h"

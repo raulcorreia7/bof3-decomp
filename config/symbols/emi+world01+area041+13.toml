@@ -18,4 +18,6 @@ Area_RunSubStep = { addr = 0x801F3E3C, type = "func", source = "dispatch table i
 Area_ClearCellCodes = { addr = 0x801F41F8, type = "func", source = "a run of Area_CellSetCode calls" }
 Area_StartScrollRoute = { addr = 0x801F4230, type = "func", source = "Area_ScrollStartRoute call" }
 Area_StartMasterEvent = { addr = 0x801F4250, type = "func", source = "Scene event mode SCENE_EVENT_MASTER" }
+g_AreaStepRoutines = { addr = 0x801F42DC, source = "routine table dispatched by Area_RunStep_801F2C04 (Step byte); numbered by address among the image's tables of that name" }
+g_AreaStep2Routines = { addr = 0x801F42EC, source = "routine table dispatched by Area_RunStep (Step byte); numbered by address among the image's tables of that name" }
 g_AreaSubStepRoutines = { addr = 0x801F567C, source = "table of Area_RunSubStep" }
